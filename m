@@ -1,93 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A3E2606A325
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 15:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 915CC606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 16:37:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w3UxV989
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=WMVs8/AN
 Received: by kanga.kvack.org (Postfix)
-	id 029216B05B2; Sat, 28 Nov 2026 10:44:12 -0500 (EST)
+	id 86EA56B05B0; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F1C2E6B05B3; Sat, 28 Nov 2026 10:44:11 -0500 (EST)
+	id 81F246B05B1; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E5A5A6B05B4; Sat, 28 Nov 2026 10:44:11 -0500 (EST)
+	id 6E87E6B05B2; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BE3B46B05B2
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 10:44:11 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2FD17A80C4
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 15:44:11 +0000 (UTC)
-X-FDA: 85484949102.08.DDBCCE3
-Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 94429160008
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 15:44:07 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=w3UxV989;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf08.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.97 as permitted sender) smtp.mailfrom=enze.li@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 4498F6B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0C4FF406F1
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 16:37:18 +0000 (UTC)
+X-FDA: 85485082956.27.5F104F8
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 3880C40003
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 16:37:15 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="WMVs8/ A";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf11.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795880649;
-	b=AjZJ3zFOKNewvPmhoPHT2lmvchxjwKJHKTYaosUP0d4ySTK1KTKGVUuBqFpmYt/IT7AWpd
-	KT3N/YxTsQ0VpoUbWAaWlvFBJT2rh74HzxRKBXfPx6XOQ7TiWYq0Grl8iYDR3MM44h9GSK
-	x+vWFFnxvu2fVb6caYhywHEuyZ+BMYc=
+	t=1795883836;
+	b=FxKelU6u5jukS3eW0/gNLW2Vtg0C5ilWS/0+MMAhTHa7IBiJEBNnAQ+dOVbM/h7VTypkn2
+	LV7fU27Mjf4jCvIEDidetUOnSBxaizzTao3EJTDKsJF6ZldJhvPCU5ODR8im2agHy8KmHj
+	LzUeT+neMaFO1Q86y0uTYPdf0hIA9ms=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795880649;
+	s=arc-20220608; t=1795883836;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZR6I+uCGRcQT3VQP/n8Qi6FOu1zxOzGggkpwg44+RMU=;
-	b=0f62x3TKWQcc8OCLHzz6n0CBMl519KieiXx+wD98BBVmVzm2R4X728DnrS1t/T+4/FczFA
-	PDS70bLkFCqY1t/mqjrSvkQRHxg5VVIVDMDP0I0SIGkegCaa3bE9SpGaTuDmIAK4u0L/2+
-	9RvmKq6tD1WBInX088OyGQD6bYMFmp0=
+	bh=PSugv26hSO3nTw6NP1ZPqYzhL0ju0QuL8ubdlysmRtA=;
+	b=lsWBUPes6/+qegCrG6b5b+Smrpjo/SgYCtbGt3CIw4fcsTtlVjpbJ1ZVoDGdmQ5ZxyBWwV
+	vBLrK2phaOiEuSVKkvrX0qQ+voMRcll8sWCFEaBz1j6NFlHFGMp08B0xnoN9EYxELjojwc
+	elwOdp2q70jswucg3DMnnN4NaOntIn8=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=w3UxV989;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf08.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.97 as permitted sender) smtp.mailfrom=enze.li@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=pQk3MK1YmTmi6DnhfbMUaQc8WxCiV16KAvJkYzlxz64=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795880645; v=1; x=1796485445;
- b=w3UxV989u08Hi1TqQe8xz2hFBAxKVo/PEWM+we6NDoByeshAYdPF8/whKdRVqmxZRodl+lsV
- Kj7r31AHwtOWEj3QKkODXuLYLmXeFP3tQxLhydAc8QeagyzXndo65eJebNxnD3HBPIGvoyzuLND
- PHjAcLZB9bXcjFPXw1AyD36c=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id cede9c7748931972;
-	Sat, 28 Nov 2026 15:44:05 +0000
-X-Mizu-Trace-ID: cede9c7748931972
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fd2dbc28-cd64-4e66-a6f8-63733786fd2f@linux.dev>
-Date: Sat, 28 Nov 2026 23:44:02 +0800
+	imf11.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="WMVs8/ A";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf11.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=PSugv26hSO3nTw6NP1ZPqYzhL0ju0QuL8ubdlysmRtA=; b=WMVs8/
+	ANOYQcyfhELxIlejfN5uVVKi6Sw4zQMSxcLSHs4v0gNDa4QkEvVcn29dlMBmryYm4A+fEgRCzqMiC
+	+C+MDnZE7t7fNFK4NvxSTD7m+PPD0n34IUYoSXw0AvkKoYuhFOSvRwodV/ZZ5m4nByGgFm1ZsYJ73
+	411IMYy8dh1NvL0WElT7jD3xvzrxlHZ6VJKJYpONBvICT8xR5MKvgqHyReoqGrS9JXsFjYeRHjM0X
+	/O5apS5r1YAB27LqRARXDOQEg4X95VygSU1aqThkmiJ3AWOXPQ7j/+KYLi3ck18TjRlUOW8dwpyi8
+	szCZxo23PIOl4VJpAMYdjgF+mNlQ==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xXLPm-00000000T6n-241E;
+	Sat, 28 Nov 2026 16:36:42 +0000
+Message-ID: <8b372e6dbcdc0d8cec43b832fdb94971deee9c19.camel@surriel.com>
+Subject: Re: [PATCH] mm/vmpressure: exclude costly-order reclaim from socket
+ pressure accounting
+From: Rik van Riel <riel@surriel.com>
+To: Xueyuan Chen <xueyuan.chen21@gmail.com>, David Hildenbrand	
+ <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport	
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko	
+ <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, Barry Song	
+ <baohua@kernel.org>, "JP Kobryn (Meta)" <jp.kobryn@linux.dev>, Johannes
+ Weiner	 <hannes@cmpxchg.org>, Jakub Kicinski <kuba@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Date: Sat, 28 Nov 2026 11:36:42 -0500
+In-Reply-To: <20261127-socket_pressure-v1-1-1d3a60c1dbb7@gmail.com>
+References: <20261127-socket_pressure-v1-1-1d3a60c1dbb7@gmail.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 23/27] mm/damon/sysfs: implement submit command for
- report producer
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: damon@lists.linux.dev, linux-mm@kvack.org,
- Aveline Noir <jm5905938@gmail.com>
-References: <20261124153636.91854-1-sj@kernel.org>
- <20261124153636.91854-24-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <enze.li@linux.dev>
-In-Reply-To: <20261124153636.91854-24-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 94429160008
-X-Stat-Signature: i9reihhsky69b9e61bwejwqhefeaozs1
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1795880647-438196
-X-HE-Meta: U2FsdGVkX18JOkB6wxWjhDojPuWdu1p3ccXc2qsGJepWpzE4xxezm/LsmSBg7wYvualQpcSZ1DucayDC4l1QeBZ0gKTZ1peW8jpuu7vTbR96UDeCs1YyH61CSYtSvH+IULV/KwQ1EcYSIXV3GGQTtcXXfK0MeJB9jMg2ZwTftF9XtPuJnhmT+xcew+SYLstgn6RFbeBGlyLsJYMQXcssrpLSpW7GFtPIsaLaPWZIBAUm9BhTzXWvEtHzs4SDvD4RKXCbLiQsUOfZ5oU9kOI1b0GUNpm7bgYNz8/IbuGsR0zzgFaG9VJZo77Hf66xZ6WysVLvCx1iZLC6f8ldIQOKt4aJOJwmhy3ufzx+kuhyWWuzbxrg9CJZAyOBtr7K2+L9szj7eYSMsVwKHCLOFojcsQRxOtNwas6uPTguj+fMVIckmBkA3tM0uLsl9SBUx58HOT4sDkHQbXxjGpGS+Bd/04Pudk2JKAei2BGEZPn3goFXVB+LkekHGYA9Gq7WBiao502/VIgMAk/xNmefSwExijIArkMrPpqR0qoXDp1EnXIJYoAKd4hDDePJziyCEw6kbCOl/JpMZQNgG5xn8sluspXfjSGwfl+3Go/XE01T7ob0YhA7AexBP3ihAmr/CRVXuKMzFqdirj3ZmB5S5Xx+VR68TUpPqH6kB0OxLaow280BQ9arQsDVPRP/Y3gPsGFKHssJY+0cMSWoMyUVtPqrHnoI7GrRDQezijhlzOzaBMfct8oSMFNvGyIzW3CCD3UAELh3Szu5mCJcBp9bYfVR1TPotzmgL1h36yXSdiMjm7zu8+6A6ZlbBTQEaeALfmZZRG/pZj8TTXbkFamwezjgQfPRKXfhgoqTvjNgcFH0ayvq3GUOtHLII3RjC3iX5zP8viJycyxnPOvMAs5lfP928Ocm76XYmGYd3FS4jvJyWdixPMJLrLkgWmFt0cAwfnhdz7T+be5lulFL2pbDr6T
- ZUJQXgEe
- I4dXjXhDNDVc1+6A4RXe8eoKwKKwmahrGdIWhklmTf4P4xZeAycEI+LxS+GaZBDhsU+mSq5ruiBIMN9cfOI44OiAGNP2umKPubuIdttPqMJtXo8aEaEWLiN8wpT3hbqTbjKYafzv0r9jJyRYKD9LQOOTYjOROB4UaLKjHmfw3QUQ0Evp333bt7USKrUQpyLWExW2Cj5whCdfOhwT6vs9JZrRzuGEws7Snsc7+GIfK0n7zwyyXeKFQEpmNwoLS+KiXPBuX79U7ej/uA46tLeWIQMLIG0lgudeN0ndYLJ3DAo3yP1Wd+07sfZQDUE3ORkS64dl0BWmeKnAY9f1umzpdSj7I/g8r4/x2gEk61Dn4Xkf4MAmxFeZlFF05gDGWVJD4ZBvq/BcNYPTdKV8jpse1BucPfQnjGj2a1oNp2fyq5acsxqyDcjOJk3+JYygQPmIv/8zn9ZYQ8wHrd+22Ut9vAayxfgcDtme7E15oPRF3t3kD77UMs9HZjmL2yachhZTLMbCo4XGDp/+ZExffKRq446YrNA==
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 3880C40003
+X-Stat-Signature: 4g5miyx3hfhoioqapd794t57a1dzqib1
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795883835-2353
+X-HE-Meta: U2FsdGVkX1+NbTIt+YsGznakrtSqGPHXBnGyvJqA0CV+TKsYK2Z6y4sSP5EZbdUkLmuZJlOWFOhxsg1JcyytnzJ8jmOND/fQ64cG+WJNzvNL/k+J5gyJEyKCylOBg4JiS8at+3MNwhBDNQ0Y64Fj3I1hETuguONd58Q3nCrdnukUXPgpybk0kE1d5HMjgvWwkaHSj43sj74Cuqpc5FubxBgPhjOdQZ7Wzn/6aqWmpJV2zKkMN4Lps2zRNRE7dgep+9DVaaai0kpGUJ51LXIkAz2t+Bxbvq4G5G6EB1q3rtHgGeeUhGQJ07ltqhZYgPhYKFTlGnTbl0Mjn80jRe0KyvsfsV+ceeaVnEu5NWhOd84IWy3fV0wCIjUnRmCuyOabq9VQJYNinsatQWEzWVy8cx3NNMIboqIiwVlg0h4etJw+/5lXUZxDNVQdjeKxq1Tw4pmT9TFhBLwzw4d6f5RkUyuDr44NZlIWKo+p5sGwAoQRn3TdaWp0eDZDWP1UtGKtJZo49+I8uqcDT51hYzOWz8mc1LFBCw6SdMWC4jIIQEACTCaZ4D9wKhmcRPnajRaFfhuTdp9s8ZoLXfPoFTAyDoirDkkOlkPiVke5WHk4mS50rIvMSAGF9PDhdn2nI3kvzfK8xZpJBUd+0lwrNAYnzyC4LBmhXJrzc4zik1XP5q9oK1y//nDKTU3KXQ/Cvx+dUHBUtjh2fmOpX4Eo5HPATWnCHPHRy5rYoNNP+xo5Ai+qC/yiFuGqdCIaT6rb7pkEbSgUMSm/p/ZEFOhlpjO52hyKGrmbqkBGbf2E2ECTb/Ld5f8aTWVWjupRLUDHOsHUjd5IvDYEYXxVOHJqTTZ7DYSQ2Xud3fwnGuGd0Bv2Rk2vLCUAXP6FWVJpYReGgDuBMgLzDl5BJ53nKIUkL8Ehj1fJAgFB0srpuw4Fbj5RkuMEi7YRkEC6s/8zXNNGY4vt+oLAQolIN91S4tm4arL
+ 1DLSM+lC
+ 3IlzHihVWZSR3FChfHDdiQAsWrHUpsI6us5tSZPjVlK24AWU6EjpkFFSxFtXyvas+fG6IefFbIR8BhmjDqn/bYy734KQlMPE2/W4O7GzmVPtr9bbzbYxgR1K/NOZWrVp1/Ps1NjSUgcO710B2xpkSVosgiBWTRjsHrETLQEMDlBcoS09ye9sxkkg2X4XwGldeEWHEjtlxtMv9YBAAjnGgUZxbSoq6ZPn4efSkQ4GPBOddhCmnt8BYVY8YjVatIYgGjg44QaTm+wT3acNZsE6dE4ydy7K2tHM69PhxkoruMpSziCoKArU/jbY7qLiRZPbfG5r1bbN9GiEsPnceTRg2c65U0QdoBdF9ZcMBL4/N81JyE0jw7ZFmg1mOYweAS+qxvjTq/q5bqvIwjxxXajtNaTA+5wLhtYnYLgHvrcq6kLczAwGiFcSvkt6paOR+Q7CYVgAHeEuseeZfAVZfmf/rchfmaVLuTNtJrGsGhdxhSxeyhmU7VSpOEx0rrhc1WG6wU8uUGP4XbpgBVgHcgR6KyPFJs9OKzHYtO9NjQ+FUDGuIDobjiP8tZBhJegdpmd1/kuyxmveAPnhrb9NUcBQSU2/EhA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,18 +127,20 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/11/24 23:36, SJ Park wrote:
-> Let users manually submit a report of a data attribute for a given
-> address range of memory.  Let producer_state receive "submit" input for
-> that.  For the input, generate the report based on user inputs that are
-> written to the appropriate sysfs files and submit to DAMON using the
-> core API, damon_submit_report().
-> 
-> Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-> Signed-off-by: SJ Park <sj@kernel.org>
+On Fri, 2026-11-27 at 20:27 +0800, Xueyuan Chen wrote:
+> vmpressure() accumulates reclaim statistics but only checks the order
+> of the last sample when closing a window. As a result, costly-order
+> reclaim can still trigger socket pressure indirectly or discard
+> accumulated low-order reclaim statistics.
+>=20
+> Skip costly-order reclaim before updating the counters.
+>=20
+> Fixes: f2a950170f7a ("mm/vmpressure: skip socket pressure for costly
+> order reclaim")
+> Signed-off-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+>=20
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-Reviewed-by: Enze Li <lienze@kylinos.cn>
-
-Thanks,
-Enze
+--=20
+All Rights Reversed.
 
