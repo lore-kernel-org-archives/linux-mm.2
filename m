@@ -1,94 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96591606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93572606A321
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ektxQW6w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdQx4eDJ
 Received: by kanga.kvack.org (Postfix)
-	id 371366B05B8; Sat, 28 Nov 2026 18:02:05 -0500 (EST)
+	id 93F336B05B1; Sat, 28 Nov 2026 18:03:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2FAFA6B05BA; Sat, 28 Nov 2026 18:02:05 -0500 (EST)
+	id 917366B05B2; Sat, 28 Nov 2026 18:03:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 19BF06B05BB; Sat, 28 Nov 2026 18:02:05 -0500 (EST)
+	id 854936B05BB; Sat, 28 Nov 2026 18:03:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E7A9C6B05B8
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:02:04 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 805EAA07CD
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:02:03 +0000 (UTC)
-X-FDA: 85486052526.13.73B02CE
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 212E56B05B1
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:03:01 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B1218807C8
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:03:00 +0000 (UTC)
+X-FDA: 85486054920.18.C101E1F
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id F26F8C0014
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:02:01 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ektxQW6w;
+	by imf18.hostedemail.com (Postfix) with ESMTP id 071091C0010
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:02:58 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MdQx4eDJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795906922;
-	b=pBO0oJZTAOFdUppWO6VmQLVbNJTNNiUpArKQ34jkAVZb/KfXQM/9GnVmXhH5qzl1VUY/dE
-	sasAoL+jz6ODEShRvVid6H6ivUWVVdf2ks8Hm6q48XWbBLvbG1RRJbcK0w7gi59O/9fouK
-	iJDRt6+FEFmbh4ioSqnyHFObholtEIM=
+	t=1795906979;
+	b=qMSkCnY86ulloIm1SL+T4lmh13ayZnqI6DAvD6N0H9qB1FiowUSfutNuSXcVKiLLvSCt8y
+	klUHp7VrM5jx8E2uC71T/zzb4WDKvxRePobTdTpd7T41i34lvi9rb0Hfb2jm7odEkFIkNZ
+	oAiK8lJo3k2lyPa07bppiHTMFchSqO4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795906922;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=QmvkBrtrH2O+jjCSf/h2HIykHfHHHBru7ffhr1zPAkI=;
-	b=u2tJHJWAOzC/h8Od4kYOiQgqLcmGfLjRKU6x2qHxkhe/c6TZ+Vx2T44ZusyN47QbDP2TKR
-	Wji/aILuxcQmFEuTCTYSbAY+D0cvwjnNIv9P5pGlmcRjlrqFniuKX+0M5735MQ5kyChrdR
-	JSD5GOhGTdkI7UNoURjLpSkb4lbHR5g=
+	s=arc-20220608; t=1795906979;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=TRAVfOYu3EbEU3rN4GtFMEZg2AgnLOrfcQMMQijGdSw=;
+	b=BfgbaC20wzaUggu07yLuiMkIcinKWLP9d0Fz4FFDcL/CB90kTbT0Gk0wMSYhGhRwBZmPEt
+	b4py+9hulI1V6344F8bzBAewRZO8QX3c7bgdeO9IH+RG2ZeTqJTabxchZ4JEFRSd7xQRlC
+	rsflNeAf+4Rz1Bju+lNKyemMNJEpHPM=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ektxQW6w;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MdQx4eDJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D396C6118D;
-	Sat, 28 Nov 2026 23:02:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7F61F000C1;
-	Sat, 28 Nov 2026 23:02:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 805B76116B;
+	Sat, 28 Nov 2026 23:02:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F6C1F00893;
+	Sat, 28 Nov 2026 23:02:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795906920;
-	bh=QmvkBrtrH2O+jjCSf/h2HIykHfHHHBru7ffhr1zPAkI=;
-	h=From:To:Cc:Subject:Date;
-	b=ektxQW6wqh1kMw1f2pfhTwXFz29lixwLnCsw1YBY6dDAl9yyYIHHaNnCIZAoeZE+Q
-	 r+F1qQ9vR6IpO7T0AMmGDRyqE8/w0D3YZ8X+3FjEEo8QBTu8SrK1W/5NMDtpDsLmLU
-	 QiqaZDKU7/GqWgsr+y34cTsywJpPkeCaSVsFidyCto3Tn7gZOA0Eti6Qtye+4A+tbX
-	 TdoHJ8Gd4KfZcs8mPn/bdZhvT4XK6ByjTLopY4e+4TCIp0YWqg5BTZ7A6JnYtCN9+Z
-	 ZH4lfzY0zxnQL4GtKjWbFKTA+QUCL4znBuJOjGpgXpsl65YUqQNYCUhObp4GlMuhEl
-	 WqThUxk75iTmw==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
-	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [RFC PATCH 0/2] mm/damon/Kconfig: update documentation for features and kunit scopes
-Date: Sat, 28 Nov 2026 15:01:50 -0800
-Message-ID: <20261128230153.590355-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1795906978;
+	bh=TRAVfOYu3EbEU3rN4GtFMEZg2AgnLOrfcQMMQijGdSw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MdQx4eDJKyDlVE48C8kXvZiC4FzVGVUtXZxc/GOhKKjTpos84SSzYhPequXZ0PFNT
+	 qigIGILI8d6vdc30WeanECW1lFMmzaKrp3Z79u4w+x+WokMra5V88gWa1tQVtpbdjo
+	 jAA0UvOjTJMPw7yxRcDClLMRF/QPk3GlqIdPk4lmaKExK+leWGPiqlFFxJxwZ/I1Lr
+	 pZHu70nsG82Gvaxmg7qJzL1+WXZMKc/+u/r1DUPfrhpEn2Yr5aDtnllf0RKgtBk3uP
+	 UdI5DR3VbJCRCNQheB4U2nwc8ZbID74ALWNc1pi6/o43zWODx7kCCvR3JoDDjRzQOF
+	 lSXvuDILdAWww==
+Message-ID: <sashiko-outbox-239132@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 10/11] sched/numa: bound cpuset trace masks by
+ nr_node_ids
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yury Norov" <ynorov@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org, "Rasmus
+ Villemoes" <linux@rasmusvillemoes.dk>, "David Hildenbrand" <david@kernel.org>, "Gregory
+ Price" <gourry@gourry.net>, "Zi Yan" <ziy@nvidia.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Rakie
+ Kim" <rakie.kim@sk.com>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Muchun
+ Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Kairui Song" <kasong@tencent.com>, "Thomas
+ Bogendoerfer" <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Jens Axboe" <axboe@kernel.dk>, "Peter Zijlstra" <peterz@infradead.org>, "Mel
+ Gorman" <mgorman@suse.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org
+Cc: "Liam R. Howlett" <liam@infradead.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Baoquan He" <baoquan.he@linux.dev>, "Barry
+ Song" <baohua@kernel.org>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Mike Rapoport" <rppt@kernel.org>, "Qi
+ Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Wei
+ Xu" <weixugc@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Yury Norov" <yury.norov@gmail.com>
+In-Reply-To: <20261127230128.111933-11-ynorov@nvidia.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-11-ynorov@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 28 Nov 2026 23:02:56 +0000
 X-Rspam-User:
-X-Stat-Signature: o58m1sci7x14hdqokncuy9bbbmf55sjc
-X-Rspamd-Queue-Id: F26F8C0014
+X-Stat-Signature: ckjdzt7d8ckqg1hrtkh9ddbq8pn379y1
+X-Rspamd-Queue-Id: 071091C0010
 X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795906921-398322
-X-HE-Meta: U2FsdGVkX18obJ0y0ySHb2p1nZL8Tt8FcxsMPccCKDiWQmdU6Pg6wbnbik6z5vQDOOyuAwUzuSHuWYYFwh1qW7NKIlieyKwytdIACmjsSXpXLLsr4XvWuy46Vo9YhcRmpcQ2//gLSP2HlRqe5CPk7Dq88/ajSeIaiqep5F4nIsyMWbQ5m1FKCjpVHZeABXrraMMShntzTj0LFXhF0pl7XXcG+QQExHU47m1Vkdfob27NtDLmS/pqmjAnhDW7VVFl+6kAbJIV4ycfgHQnekAwPIozQr+iUEQYxNH1+wNb76GX4Uxc3ZxnTO+WpHaxFvy2l95mYqo/3KNQicgwDyCenBTQmlSN8GuSuuqgYK/JOw+RroL1wtEJcEJLy7gmPCkxihrPOk48H+1k8/3IKoqHOloQpkZpwfKEeSUJsOQR1CyyqcBNk6dEW7D3p9tBt0y3mLtKfgjUbppuD9lucyACcszxFgp9miu5cbC21cHuyTQZlBQftfIoNO1j8CYrzWziTMSTbH/cPHyuQbpeVGy8KX3vjsJ+VLRXCMgFfjoMs/BzUMYb0LjcQ8QOHDjq+WNN9AjrYFUciiF1/PKggtodp6wzjJeF7a03ngAruSMe3KIZ02ftcLfs3VxBOX6m/jh5nMJginJvEsnhpNn0wvJAg8PDAY82KEu/E52MywS0E11300OLRG3iH25/ckaB/s6aQ3H0K8MxZx66ya37CkWqSgbnj70W8k0CC/j2IuWWCJ2aneLLd3uUymnfdaeu1prWqPdHpgubbhAlFAAepFbCPQ3MduaoRgyvkgmsvIqV1AwogET9IkABQ5vQOYbC8zf6bTw+M4O6zMBMfaivB4MCEiFoyTd+m3/NqWhgJCeAwz5oBpLE3Iy15w6BvB+8sYKndNCwJMP5dtrlYJXch8D9/hgUCv1FmGq38NVKGXCJyb4T0CE6MTHfQPb/kWDlAq3Qc23EzcQILxb25+leMQY
- CAvcI/zs
- WmjRSVwA0aRIxrjHGScjZhur3EpyfpuvUX7Ai9wAIvkxk9yQTdp/811sCZaOybSICZBADS6l8YOLfmUbT3cylmlpqIIRFF6BjJXKjfeCEuMyofRqA6/5XR9AyBkRadt5sjYjk/MI6zUAx0GbePIpFhBanFb68lRhYp3FqlMeUXohdROeKs9gFoQq+FP7CtwDNSXm+ZPgO7tkrk0yQXaMbdCZFuVEVQziu0dh4/s8P4KU+g/e99AaXv3doBhDDXSykhMbxETtedtBd/ttlkPT6Nr50P4ymCWHsKcAZ2P1mLs+kpF2uLFmhS9M2KuVeEBTTl5pFfJogFxBl9JxMY/GpfO/6FHoTsaU6IQqKfiTXrkAA6t25yZLfm7vbV/17xSv89cI3ImzO+2x4jpuInRc2M5rNkT+dCEUu3ifxKpZZADuWmcigIjmQFE2Rda4DNJ5kgxzcr5MCyMhE6dE=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795906978-279824
+X-HE-Meta: U2FsdGVkX1/pZTGedXNewlpbbTYApf86Ojde28wUcBH19uXbPS34MH9Q3lAPfCxcOYIbo8CVlSs3kfGZ2Zc9hFsw4206cfIwzrjaFfwJo8LGyIl1FE4NP9xhI9fgkD5rL+HCA0N7oqqyrvsP/VRhnAeAgNiQwexwxWfR/5s4pEEH8uFzWAZysreVsmgTPSJ3+IpLpeR8UlMqhA/sIb5GfTray435PFn/svSp+NZWquWwpEV7mSFC2lE/ijE+S1FWrWZGg1WK/t1YkG6YrD/4Bc8pP/zBwk1PODCh1YeS8W0lyfAE/wiVPtJf2SbX5JYIiOVhmBjU4L58AgrBoaSIy8Jd56X6X19gFWHAOB2+X6BOKCpuSDrjQeaWZ4He6PvG0WxHi14LnoYj+bAqFtbYbxverYNZhhqZmFqZvbRQp4v14mJF3mElghHc2bIla2RSLeAOTteAwphg+0IaCMuIHoWDupKEPdquKMa93XJiBEulAma5aDHD5qM+OBtS77dZtihmlh2JfsKdpVRelVJ8CTqlPXStgm8sMzx/aCQbvb5hyGdk6U7DV3ZsLUKtorgLe9Xu7SjETABO2Vjx0vnoEPwT3W5oUJ2UeVNAqxoFB0tMYQdv3is+2rYzEc1pisy7WbV7h640zy0OFhsWR/431lt+V9j46BlUejTZVi0u+iJgDsJ5wNKKAFOD4nhD4A0w/0Mx7hB9xi/cFJAszODRRoL5Bd4EIuKxOE9z5YH6YDiSqAPD6kfPwa0y6hoSAqATERu5/QrWXzkzN7LeO5Ebjc5j57E5sGKcziMBFolmauuzrML0zUOXrHpZ4afhLkh9Oblr9T9TshonPDI3gAzznHLjkp1gE6PhxPDQJnE8mQtkIyafJoeIRN81CQ3UvyiXMIfJvi0eyy9OZ0/Lc4P5M/vS6A6VuiOPTz8BhMgsIop9sqAn5iaqQlPrOZV+S1/EJl18pJGDnv0399qY6Sn
+ zTNYQkwi
+ y6W/mIJ67XBbGd8XsM0mmO8hul++YGJF61LZOcgdZmkGilkXdoGa9nDYb3uKcWYdTLYvE6Ent6APlKJT2+VJ0IGzI31q8kSNnUOkyFnWGzbG18DXsaMRuz4rFY2XvWp7oM/n9T2HSKCuhhS0LLt4lcFjamvagaD+bRoMQZrELMQpEFKUWObSh2ZIbiA14IENguDnN18sgAEZJWLrhY/woxwEXEft1H+l0Zr4a2nK5Inv1Jke/OpWbETPcIPg+ZYfttlLwkrfI9Hm34zWmyWEkyaidAEGT2fFactspGrumxdG7AnvA3/tdoLcpE1d4L2WhZMP69qD1BGkUSZDLv+3tzWoGTEuFXVATrzEq7hAVFiFRbaw4fn55MGHMWzbYEHO7tbkLaZLMWTEn5sNrIWORdSJo8z8/zFHTSuG+qfydhnJqJK+0B4iggltkeRBPurerPSY6Gs8wkrFxXFmgd83FUPDSNvz8cySDWyLNaIo929QXdIJnS9lsPWbDCoaJdI2zwu5c9/27+x31+rz2Zbn7t1/YKxs+bFgqLiakSNesKnZL+akrphcvw2kfN6uSqtzzp/xTAZrvuSZ9Pud7YmQbaBV5J1fxI13UH4JVHgCu/ZjMVqFliNsuGXBWLL2V7LYVgQavaxn2UZ2iG+RGeaF/ZcaI+Atc8XqoLZiFjdPnPidpIOwwYkF4a+MFqz9wpN/IHTXhQ/uzl4OrsV6w/Z19gyubZAlTbyb0eFTa4Tmtr7T/5KPrP6R5WyymfcXR3p/X5VOkgjsa74iq2Iwcgvmygj/sxWOk52Dq8EBQrNHImMGf3D46HGjksZ8P5ueipIs0DyQto0vwd7i9xIIfSY9Amll1bbXcKk8Gqh+yfjKadY0eGwfJjB0gM0e9DpRtCxi9D3kRr5O438ZL5K9gS57qBzQRgjfPCG1JKm1I8/Zdp9dxjIu3RMXpLhZDRg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,24 +107,66 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-At the beginning, DAMON was doing only data access monitoring.  DAMON
-evolved a lot to do many more works in addition to the access
-monitoring.  Kconfig documentation is not updated for the fact.  It also
-does not clearly explain the kunit test scopes.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sched/numa: unresolvable nr_node_ids in
+  sched_skip_cpuset_numa TP_printk()
+--
 
-Update the documentation for all features via patch 1.  Clarify the
-kunit test scope via patch 2.
+commit 9899bfb4a5bbc8bb11767c04c29e4c3bd6fcb50c
+Author: Yury Norov <ynorov@nvidia.com>
 
-SJ Park (2):
-  mm/damon/Kconfig: update for features other than access monitoring
-  mm/damon/Kconfig: clarify kunit scope of kunit configs
+sched/numa: bound cpuset trace masks by nr_node_ids
 
- mm/damon/Kconfig | 33 ++++++++++++++++-----------------
- 1 file changed, 16 insertions(+), 17 deletions(-)
+This commit updates the sched_skip_cpuset_numa trace event to copy
+mem_allowed using nodes_copy_and_extend() and pass nr_node_ids instead of
+MAX_NUMNODES to TP_printk().
 
+> diff --git a/include/trace/events/sched.h b/include/trace/events/sched.h
+> index 535860581f159..38a2a10cba429 100644
+> --- a/include/trace/events/sched.h
+> +++ b/include/trace/events/sched.h
+> @@ -793,8 +793,9 @@ TRACE_EVENT(sched_skip_cpuset_numa,
+>  		__entry->ngid		 =3D task_numa_group_id(tsk);
+>  		BUILD_BUG_ON(sizeof(nodemask_t) !=3D \
+>  			     BITS_TO_LONGS(MAX_NUMNODES) * sizeof(long));
+> -		memcpy(__entry->mem_allowed, mem_allowed_ptr->bits,
+> -		       sizeof(__entry->mem_allowed));
+> +		/* Clear unused bits in the fixed-size trace field. */
+> +		nodes_copy_and_extend(*(nodemask_t *)__entry->mem_allowed,
+> +				      *mem_allowed_ptr);
+>  	),
+> =20
+>  	TP_printk("comm=3D%s pid=3D%d tgid=3D%d ngid=3D%d mem_nodes_allowed=3D%=
+*pbl",
+> @@ -802,7 +803,7 @@ TRACE_EVENT(sched_skip_cpuset_numa,
+>  		  __entry->pid,
+>  		  __entry->tgid,
+>  		  __entry->ngid,
+> -		  MAX_NUMNODES, __entry->mem_allowed)
+> +		  nr_node_ids, __entry->mem_allowed)
 
-base-commit: 23cd682622886800b912219e307cf46a99f69c10
--- 
-2.47.3
+[Severity: Medium]
+Does passing nr_node_ids to TP_printk() break userspace trace parsers readi=
+ng
+the sched_skip_cpuset_numa format file?
+
+When MAX_NUMNODES > 1, nr_node_ids is a runtime C variable rather than a
+preprocessor constant.  Stage 7 stringifies TP_printk() arguments directly =
+into
+the tracefs format file, emitting the literal identifier nr_node_ids into
+print fmt where tools like libtraceevent, perf, and trace-cmd cannot resolve
+it when decoding raw trace records.
+
+Since nodes_copy_and_extend() already zeroes all bits from nr_node_ids up to
+MAX_NUMNODES in __entry->mem_allowed, keeping MAX_NUMNODES in TP_printk() w=
+ill
+still format only the active runtime bit range via %*pbl while keeping the
+tracefs format file valid.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261127230128.1119=
+33-1-ynorov@nvidia.com?part=3D10
 
