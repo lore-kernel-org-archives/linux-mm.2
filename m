@@ -1,170 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B510C606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 22:46:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BDAF7606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 22:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LjfiF14P
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I4cM5EOj
 Received: by kanga.kvack.org (Postfix)
-	id A2DCC6B05B0; Sat, 28 Nov 2026 17:46:25 -0500 (EST)
+	id C362B6B05B0; Sat, 28 Nov 2026 17:52:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9DE1A6B05B1; Sat, 28 Nov 2026 17:46:25 -0500 (EST)
+	id BE6D86B05B1; Sat, 28 Nov 2026 17:52:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 87EFC6B05B2; Sat, 28 Nov 2026 17:46:25 -0500 (EST)
+	id AD5816B05B2; Sat, 28 Nov 2026 17:52:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1F9E56B05B0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 17:46:25 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A81E816077B
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:46:24 +0000 (UTC)
-X-FDA: 85486013088.16.B8BC5E4
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	by imf26.hostedemail.com (Postfix) with ESMTP id B0EF5140004
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:46:22 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LjfiF14P;
-	spf=pass (imf26.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.131 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 85DF76B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 17:52:14 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 197A640791
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:52:14 +0000 (UTC)
+X-FDA: 85486027788.25.EC7B6D7
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 464D1A000C
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:52:12 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=I4cM5EOj;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf25.hostedemail.com: domain of rientjes@google.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=rientjes@google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795905982;
-	b=59KceVTZvktiPe87m4MH4X8kto787Vm3AQxAKxBQ5Uu5buXmQ2XnV5JT8E2QuDmUvAcFpv
-	S0xHQvL/ZTlzEuSRs1Ydrs69e9p/wgvvINb5nhze/HqRd3df9IuHOifpVVpaZ4Ud/tbH2M
-	HRNrXwX6qOTDrX27Qq/Q7e8X7VDPF6U=
+	t=1795906332;
+	b=DcnSfjj1ZmhuU3VNdE2167QNw5SXYnKg+Y4qIrwDsE4uZwMWTC8rlLyu4/LRW8KcS1ZwPb
+	vgWvR6lfYrRTl2yB6mYay3REoMU3tMBijpGAbhqe0s5xg7VLk7oLLu/Pe88+5MSbiX5grH
+	mI2pb+j0NrOQgIo0N4p6fKElBv4wrhA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795905982;
+	s=arc-20220608; t=1795906332;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nrezj/Vw82k8vChB0nni3Yulby60MtCtHuFn95tP6TA=;
-	b=kRDYJJa7fr4m0vH1xMP4ZNuVVvWYPJaemf6iud1zowGEZT2rTlXZ7iESiHiD3Bu6h7kdVG
-	CY4KqIii44RCLzGBCSjfzDzQEa+GLUMn4QdoMLkssnedWPmb8HRF8MHs181a8J0Kf2Xcau
-	S3rhdP9SlYVu8f1usB3yHDuk35auQg0=
+	bh=OIiqSWEANx1pSE+AhZGIp11aaFKV2Uwywb7AafyW+xg=;
+	b=ed5DIYFdEjyhZJh2vzAl2Snm1wioLw4/a1JkhDpBfRaDgbf+ZNyFrZc73oHNk+qljuCuSj
+	5NXL5hKsQ56O6zI9e2lFNdkE1PJ9aTPwzHDtdEEM3w0Xbs9hsTcVm65y+3/d0ptE8SB9Ik
+	se1HMSnC3CKft4S4QHyNRHF/8zSEZ1o=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LjfiF14P;
-	spf=pass (imf26.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.131 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b595602a4dso2089137b3.1
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:46:22 -0800 (PST)
+	imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=I4cM5EOj;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf25.hostedemail.com: domain of rientjes@google.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=rientjes@google.com
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2ee254f6eefso459865ad.0
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795905982; x=1796510782; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nrezj/Vw82k8vChB0nni3Yulby60MtCtHuFn95tP6TA=;
-        b=LjfiF14PlJpUM4z7AhLs9Wi6kzEsbFZWE0hJidzEd5D/YeBPmhj5ih1YW98TWwZQhY
-         Wocgx+1hfboEWoMMdBhK2b7ZE/m2eyShECzwyuOPNnJLvIQNl2+WgutVhLh2J25G88u5
-         B1UoBZ4txPYm3fkhwFKBXqWrVQGps6HzOp1dUOHnQPusyWqF/8Kdk+zH/ABj76Ap+GKS
-         EIHiTgwu5gOgWmgaXaoi2K5elOEvjMobKs992tchxlmHStagpiNVwEKFb18ZnNX7wXP4
-         0fCRcqH576cAai82iFGroQpq4YeuLdX4tWl1ImG851ESKe5pwdmEInnQ0ndk8w4EQABB
-         XJKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795905982; x=1796510782;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1795906331; x=1796511131; darn=kvack.org;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nrezj/Vw82k8vChB0nni3Yulby60MtCtHuFn95tP6TA=;
-        b=e9EzC8iM2ibgO3HGE9hiaG2CgSJEC6mzabiS6ACb+aLeVzLZRE2Fahw1oADIFWZyY4
-         /3qwv9DgICNOl2mjygyFhzOmip5k2+3XvF3OOBjTuhm+XxwlRpiwwVsClLajwKAba8Oo
-         zIPxMZEHrcx6feLa2RCgtpmT3sMu7858N6NgQENTaSieiMQYoD7YLH+2rpN8DvV1SAlc
-         HIVdlVcc55IAFTA2h1wAbisVDbkyCEtgR7fUsQMSwVA+NrFDvWDUN65uS3hg3WKRfA91
-         9lln1+uB+yi86AmP3STaB4t3Mn2X072Bi8/7VXe2hF/46ueiXyCA0xZLqwn9rieDcW3O
-         Bbtg==
-X-Forwarded-Encrypted: i=1; AL+hErHhKxGJckXBcL+beWcYaIJpiecxawGIboMwW0X2aCG2fqxCTgAPWV+K6/QRSO1HgZAxNmjsgwPngw==@kvack.org
-X-Gm-Message-State: APuU4Z+D77lZRtpg18c+Kjn2YARMEG+R9n1OzWuZsfKtC2ZE74jdS8XX
-	lOJB6xQKO93kJUC8UYFnF5s3XdO2GwDGYJy21TugseJQVDELTXarL1E=
-X-Gm-Gg: AZFdTZfQCQdGj8JmJ6Z6ugAf1qIb2Cr+hbtmtve327bk4ZtUD7mr+Lgwmlpmc0xl3TJ
-	Q7to0dn3UlrM5CZx7ShJ9ZfHJ/t4Q+/u/a8fc7eds7lnNHlteXcZgLrCucnXqFK0j3xpxBxz8PY
-	bQ7wyfJbr5070k9RYhDlNKzQZnYneBgC+ONJx0hZX86eSitkTiZ6i1o7FwIBj6ucEU2KGhOclwM
-	WTdpF/IoHFufhfvkq3etjl28KozN9yX1bBsnzZJ8XWehNqaocqHVNpY3GwWbIR4MFDZyY1p7HWJ
-	7JiMmhBscMFiCGGrFm0dA5HGYqLmZTU7bqhL3+bfUFXh856RUl4yiusCJ57jV8mACdcoh8gJZKm
-	iBruy3XuqwnzrmUFFwY9udllfOJ19apxJZvWNO04GKk4A57kJWOXMSel1ZhnyJ4aWuzUzDXCA99
-	Ykcm4G/gGWnXDnOROLcbrTeA5DUBn9pXAPgA8JTL+u0DMZoTKp2l8DzCV1LIHMusmgEI+TUs6Kp
-	wz767LWJYLTfyGzUVhjKnvjS2odl53x819qqWZA/bGlHt1/gRYcZoNoYoUMx5pHJe9gQdSyMlpE
-	m5gCKFvEu+IOI57I5uAtHa8nZpyiKs3Vr/BxybCuyOEJoWia/7HOwQJhV2+VWtYs2OjX4dvwN8M
-	nS2eesonW82OZxA==
-X-Received: by 2002:a05:690c:9b0f:b0:8b4:dccd:6ddb with SMTP id 00721157ae682-8b52047d59bmr93867187b3.50.1795905981550;
-        Sat, 28 Nov 2026 14:46:21 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:930:7703:322a:a2])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520ca0cf8sm107688427b3.29.2026.11.28.14.46.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 14:46:21 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: Shivank Garg <shivankg@amd.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Rakie Kim <rakie.kim@sk.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Karim Manaouil <kmanaouil.dev@gmail.com>,
-	Frank van der Linden <fvdl@google.com>,
-	Teja Vojjala <tejavojjala@google.com>,
-	Pravin Tamkhane <pravintamkhane@google.com>,
-	Kinsey Ho <kinseyho@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Vinod Koul <vkoul@kernel.org>,
-	Bharata B Rao <bharata@amd.com>,
-	SeongJae Park <sj@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Xuezheng Chu <xuezhengchu@huawei.com>,
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
-	Dave Hansen <dave.hansen@intel.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	Rik van Riel <riel@surriel.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
-	Fan Ni <nifan.cxl@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Nathan Lynch <nathan.lynch@amd.com>,
-	Frank Li <Frank.li@nxp.com>,
-	Dan Williams <djbw@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Mike Day <michael.day@amd.com>,
-	dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Frank Li <Frank.Li@kernel.org>
-Subject: Re: [PATCH RFC v6 0/5] Accelerate page migration with batch copying and hardware offload
-Date: Sat, 28 Nov 2026 14:46:16 -0800
-Message-ID: <20261128224616.66122-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20260630-shivank-batch-migrate-offload-v6-0-da95d7e8b8a2@amd.com>
-References: <20260630-shivank-batch-migrate-offload-v6-0-da95d7e8b8a2@amd.com>
-Content-Type: text/plain; charset="us-ascii"
+        bh=OIiqSWEANx1pSE+AhZGIp11aaFKV2Uwywb7AafyW+xg=;
+        b=I4cM5EOjt56dW6iJWWk8Ns4Z9bi3NMueE/hjPC8faK6PGszFwAEiFWbBwWigu9ke0X
+         PgOpBHgN9ZwihWqcxIeNHCq2mE9ZfQiEIG2zCMnhvrKK6kkp6afSvwiOY2qCOTB3IYxJ
+         8zpa1oHeWnzRd5HW7RQiMbcGUsJG/YG+hufnhQ9Wp4GA593jsztoFH0eCxRCGCANwzGU
+         XS4RoP9/0qefIiy798Oe3HNxumTSY8YOrtdkgeXhmFPopYsWbGdiLbRHND2uK7VG9xEX
+         KcXCRsHu2qRoNa9nGXkJOeIRvjsj+dEvVNV7Y/cE4NlnJ0CZiQ7YHZiXo3tMk0q4l8Yl
+         +vsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795906331; x=1796511131;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OIiqSWEANx1pSE+AhZGIp11aaFKV2Uwywb7AafyW+xg=;
+        b=tcikjLHd/iWUpQLh4SEIjiCMxWgKJuJKVXPUWJE5uAbmrSJmONPUkcQr5+pUpn/bak
+         7Sf92rEXkaGVuzShq6De8F9j7A+bO9bHgYRoZA3AEazyln9ZxYHNjxI91Wvk+14uVIHv
+         XcHtJDPJ4w2v90UP8po/YV7PGNV/ijuNdiXqjDBFLsjUZfrMninfqBjFIrdIyiNVECX3
+         KWbJVv4+HVON6d6oEjra/uaZeE22sKD9Hvt3sfzFu+c3kewNm9cs9SWYDZLECIXn1TDb
+         /geHnyLcb0M914DzrnhsKWRqjJSqv6rkd35xUcoh3xCidAABW3xIi85dEiKSIHXxkymy
+         l+TA==
+X-Forwarded-Encrypted: i=1; AL+hErF35VlGD0Y0rStJK0wLpwVO7B94TFEsyPFOHxUg4oyNR8y4yXDo6DErxrRzuIcbH5HWl9pU6WZv1Q==@kvack.org
+X-Gm-Message-State: APuU4Z8xiq3m9fvEOJwnbtex0NkKzasEySOfNI+e7N7gLktIola9z2cQ
+	NZNcWw3T0FhbYZBsb1hOaScrYOolzLdXhq1b/MwdlAvegjSt0EFYMA7bAVVmdIxLFg==
+X-Gm-Gg: AZFdTZe7rTBYOUR4gqzDgnOrHTp0Tg0h/apus80MYe+HwTaR9u0x4qFpQbDPJwBlLiz
+	u+Tynl3QUn/6ZmMUKxT5Ue8b8K8YdwuOCA2K4QpZIopShavB8/XDtdEgyBJl8RHVbIG0LiGIuzd
+	pvIIpGdr43Si/40v0/hfl8PiR/429my8LqkijqJAD4rxgk8DPiClRDLdvkFr6xggg77XVDtBZDS
+	OnkwNArXHieDc5l1Yls5IYPw98PoWxB75d1ut2ALsMjHyoqIrU0CcfhTX2Oyv0X03R/wuvMCafC
+	4zmb7NEEAnNH5YkyYjkvToM+ne4oOSgfW92h6GqT1s96poYW8gXCdzo1uUlUnfC4m5z/pLzgb33
+	9/oLoB4qR68kg01nNh3vSvKN0SecBo1qwMFCtiC0oiuuLRel7UJF9TaY/jLJc2elMOaQsmFhbkZ
+	pEA9HyLlrtWC/r0Afbk+1UaXI2s4maC2WyJXFMwavCeW9za5yprVNSvNgvvIPCGeRfuxRIGPfTD
+	VJtbkF/aE8kd/F0jqTaoV/p1kN0Ya8EghkcQnm+4R3HtW3o3gfdcIuRdcYTTGHpNLEhK9nlgPL3
+	/Ogt3pzbmKj0fz5tz+G3Xt3sWE/H8yGcBTYSTT5NQM3aoAoBua7yMo3g6iGkFN8XjSqmz8dh21W
+	7ww5sk/17SHrXHJchQlHr1qaDCeLyzAS/n4Wl0Qx0oMoZQ0em0S8Svg6892JvVeLdpUWum23MGa
+	NqKXJsRIXU7rBudnyYa0cGEG3kn0gLUfsQ80AFm7HyTodojkuK6fJ4JApgN1afheqAkcM=
+X-Received: by 2002:a17:903:19c5:b0:2cf:9ec1:ea6e with SMTP id d9443c01a7336-2f0665697e2mr25175015ad.8.1795906330266;
+        Sat, 28 Nov 2026 14:52:10 -0800 (PST)
+Received: from [2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705] ([2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0742996aesm111551935ad.11.2026.11.28.14.52.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 14:52:09 -0800 (PST)
+Date: Sat, 28 Nov 2026 14:52:07 -0800 (PST)
+From: David Rientjes <rientjes@google.com>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+cc: Andrew Morton <akpm@linux-foundation.org>, 
+    "David Hildenbrand (Arm)" <david@kernel.org>, 
+    Christoph Lameter <cl@gentwo.org>, 
+    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+    Sarthak Sharma <sarthak.sharma@arm.com>, 
+    Johannes Weiner <hannes@cmpxchg.org>, 
+    Suren Baghdasaryan <surenb@google.com>, 
+    Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+    Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+    Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [patch 0/2] mm: kunit: complete the 2009 mm test suite
+ trifecta
+In-Reply-To: <c7a2b0d5-352f-4106-bb86-f1629bf2a264@kernel.org>
+Message-ID: <1a21a221-7fc5-d5cb-ad77-afb32faef014@google.com>
+References: <0cf294b9-0ce1-dc6f-7cac-b589c9060271@google.com> <c7a2b0d5-352f-4106-bb86-f1629bf2a264@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: B0EF5140004
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: 464D1A000C
+X-Stat-Signature: o1sjzd3uezkfthcrj3p56bujepg5in7y
 X-Rspam-User:
-X-Stat-Signature: c6a1t9tmefdmh677eqbcykmnhfa83g65
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1795905982-475272
-X-HE-Meta: U2FsdGVkX1+MNfyScLLpkun5cFvx7qV5IglADQD+qIOiPhQX0U26qPubM6PVDu9PGHzdm2iYazW3uEPmKmBrl1wNNG1eZWhpzDqvbD98toMkxzZcxWEvS2UXNwgsSIKT9iM6SYUturDaq5juGy3g7GY8NbrqpACa2uNQPCT0fJpUZnjJjz2BmEFwz0zutVWurk9eoHcnb554Derxzqcr5unkJb9fGiGTxhcSysFGAnpMuOlSQ5bkMe6k2jCEl9a9wVT4/KCzrw6V/EUfrdU+eG9uzepdgR5YAQ8wfoNV4BCDhoqvnbNiQ/7xJD3Ew5m6f6UVpfAC0sWpjkRav2a7H/+HqJhltq9txpKFdjFBQLos8m5uuWdN3XNrKCUBaFQfv+eVvxHfphu5JlLNjg9mAJVfapalnIH3vrmToE1pfKnEy0k6NWTWGyuaE0SxsuYq7Y2dhMdMG7k2snhWTMWuL8CSrrteaZo+Ksj4elKrJFxvMEN2TrZxcL7o/SSuy0f5tOqAtv4QgzW2PQFR0iQTxXK++ooapiv20Rrr/J5R9/GARngtG3XnH0mQncfE+vO+0YlcUA93au5BlRQ8GsTZhvZZAZ9nT8r+bPErxmgsGrvP+ywOhbI+xn3P6lii3+i0kZz+8NrXZYgQQI7Cl6S+1rPETON+BKM+O4xbkouk18qgqGhY5MXFQcKq9lqJqbczcBUtXlKh7MRfrDsSunR3kj1jt5y2eRYDST47+eQqd9rJEyFX8d4TIoisIk1li9pXo91XF72iiOn8EdFsVTvYV3S9SW/MgJtB1RjfMh0Ig3KMRvTQ1qI9TfLr2oS84UbJqoZY9cAgxE8rPYJPBxpnMC8AsQ0i3XQlXqslvgpTpokcWuNcSlX2PlTx+fK7ZLgzhwZ4uSlcoXlfrYJSCQSqHToGcrSzuP9pk2bbRL4iJpiqb8aeLcYOrVxuMiF7pSCuGsBljWiCA6RAjVOR9uK
- cMRJ5u6y
- Q16/e7dV2KX9GqsBWI8lC+qm3c6iBstzlGIwRxJ2gPu3LGHeqdRihCn+3GxcBHDJyqZ1oVVB4MOlNsA90ztKk+lLgu7Agpf+xtjjCgwjLU8mlzsaZFdhZ2XykKCVnm+9E4I3JEhCIs8u+VT0dDL9XfTUycU5LRN54eMlKTe2mpRfHV6xVNocRLqf5BTTynN0wuy3EhPoQhndmg0farijHogF52mhvJFgVBSSXtJkr3M+8pvHm3dIY17zf7WQJzqeuw+pHd84mwEuDIPJr09nO7ueK/erOOP0RsaQXz16W3uXnqxoWv9ZaopzmDvz9o+bsM+LauStmwUFoePzBGbk11vQUQSf26lR3SRBTbcr/AbtLFJ3LGtIsu1G+kElDi3D6EasOmu6+f0ctgsw4Y87vdraT0O/6rUohZJ+7HQVTCzVUlyBaIHwP4z1Z0iOC446hxvTQCjOD8UxhI1yoQS3NkEwz7Dw3ri4fHpYEDfcltFGyAzX2a5YqQtoQH3SUH2BV/C/oot6DuUzbAs+cHX0kO1aDiGlCcZKhjMg/DYZrHBTxqJmo0LY0zatOrqIhq7Vz49ph+3FFO3/w1Oq+9vxNry3/bn56ProsqxiJ/Pi0Kai7UnCYVrNbZ7nP7D4Xi6huYDe7ftztA3DpdYD5DpFAs00W0Fj1rviIjaMeuPkilG9MX0uyatbRmTpjaBq1sxLRubBDZ5qy8vfesDb7aexulpL3xSbRN5gbkK9Bxjc4F95cA3fhQtC1l4eDdT1VKuxxrfL1sPrGWgLK4ODKOMc1dBDUTV3cS3t//qYhyHKdNz8DyBJaTTbIayLwqw==
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1795906332-747020
+X-HE-Meta: U2FsdGVkX1/d8DT8pATFBKIIOBHtoZNa1zeuXXkU/gw68LioKo/hfKEwDjPQNvxMRv9MIwzWfUSl+5suIvfs+Fkg15f2xjfigOzPT51k/11kadCsuwDSdf18V10RAJNPZSrMIQreQo3SaXkobgERc0HWNAGw7+S9ao1QZLgRzxMqgu2FehZSMcBNtJdeJS1hiULy/eNMy5prfS0w83K9JxSeFTt51c6pj9BG0NjqVMNEESvp89Kb8KyeRy/RH77eerC55uSPf1Jive3XkDoinql1QRiOQ4uAjVwJYrQA03evDXCbSkLsxiYSe9gtYWt5sDTkiC/DhQLaCGfjUYrFFV0s+ULuQ8ayxg167Q+xMPtfygf73LWc78LhxDF5wG3D0ifeOywT113GLUyIzyX5Y6k6t4oNSoxn6Hzyz722yRimwiLLY+5y7x1c+OO8WfI+Giqh7oWxaJ3YZ+1Ll9PF0A63WgwET1MdhSyhRFCMGi71fAOuFE4Fpj9lXCP+QXTMpcfbRBOBrExao7EXIVUnt4bgpka/9Bka8cCUhADnfbxWq4PUvbkSGPgG1A+LI+ChEv0mD/mobSpeH/XByWRMAB1nOHhdYkiapUknsmNVjE97+iFmQfvnzsQ0ybzoff7lJNK192zUcelNRCW/7CpRiFkO0omle6cZYvdcgxYtDsz2ukTSNRSaqcuLRtnSelAJBSWODIMw9QvCZnUzvfe+BdU75WJtym0lue4TapXHVANVkQhJ+id4Y5D6+Zq4UNy5Zpq+kN+yyo1F05BmIbrlIAaVFQU+fnMdkkqll8Qd5sk1CRN/3+RRsasoSC1PKM4M1f7VMo8iywrbAjCNcjaHfv77cp6E46/eVoqrk8jCeEQLWXutTwXLo2TFFv6yiptpx6NpggydGDPNB8Ca8fLAkXC6pQ8JCEXp0prACRGpp0yphctpQQrEZkyAGVKjg+D6xOO4b6HiGPhHZPEq6aO
+ PdZZliEo
+ b8bztZnWHJNUblsHKmiUIBTlP0X1GTelSZxaNMy5mzQ2pcilgWc7oPrRs3sBEVALoCCGCooilQC0fkku4j1APnUGeYXfvbIuay7kfCtZxz2Yqh4txYb2f9cOZ7kh5URWzSnEubp5vBM0WSLtRQQi4dymQxqioi70eCVcmUN0+IKhy30UNZ3NtiKY8BRns1Qz99/11iY371W6oam6OeDnTIvaYPh4Yo4OrwyRYEAjdAH7LvS7JwW6zqIjcS1sdt9yn5cP+AsiHeOmuSVpBmyYt4X2mTkWWHZ0GhUCYwtdQ6TnM8Nz8ku9qlixGK7p7GENBMXgvQDSZWVlqV9ZNI3QteNj4AaCJOxtI1C6SE+7aVBnYjZEMgJJccAC8qowEAXtpWWfbjgajoUgI8psSbns9XpR2KsXLFNCFundEjYNx8P9uMpzW1SGQeD+Ek0LKnfYErrnIfCrBGv1sN/VGNFCHsYxCDDgaskkKoZxbB4R+7t5gnjfPRXIscKH+2cCE0maBHVql7R321AZGoa1IxJaBtdKdZ9BJuVHFyBYlW6YCuFMwUClUWxw5ktFx+V2TGmW7PV4oKJWABSebeZikdz6fkHdNt8Ptlv7o3utWxyl9UTtT5ndV9/58PrYFYBJtB2SKW6Ywohub7On9C90bTPzhg207BgEFE9yC3Ryf03PnMq+djTY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -173,289 +133,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 30 Jun 2026 07:28:36 +0000, Shivank Garg wrote:
-> By batching the copy phase, we create an opportunity for hardware
-> acceleration. This series builds the framework and provides a DMA
-> offload driver (dcbm) as a reference implementation, targeting bulk
-> migration workloads where offloading the copy improves throughput
-> and latency while freeing CPU cycles.
+On Sun, 22 Nov 2026, Vlastimil Babka (SUSE) wrote:
 
-Hi Shivank,
+> On 11/22/26 01:08, David Rientjes wrote:
+> > Follow-up to "mm: vmstat_kunit: add synthetic benchmark for mm stats"
+> > staged in mm-unstable.
+> > 
+> > These are two additional tests from 2009 that we've been carrying
+> > internally since then.  They were converted to use KUnit just like the
+> > vmstat variant.
+> 
+> Please send series in a way that patches have in-reply-to the cover letter
+> (git, b4 does it).
+> 
 
-Following our DAMON perf-event access-sampling RFC v4 [1] for tiered
-DRAM and CXL memory, I evaluated v6 on the demotion and promotion path.
-Below are the test setup, findings on channel lifetime, completion
-ordering, and fault recovery, and a proposal for follow-up work.
+Sure, I'll resend with threading.
 
-How I tested
-------------
-Setup:
-- Kernel: v6 on mm-new.
-- Systems and memory: an AMD EPYC system (for SDXI) and an Intel Xeon
-  system (for DSA), each with DRAM and a CXL Type 3 memory expander.
-- Providers:
-  * AMD SDXI: Nathan's v4 driver [7], 16 channels.
-  * Intel DSA: the idxd driver, 4 devices, with Vinicius's idxd fixes
-    v2 [3]. Its 7/8 (6/6 in v1 [2]) keeps a DSA channel usable after
-    dmaengine_terminate_*(), which held channels rely on.
+> Is the slab one current? Christoph indicated in [1] he might have an evolved
+> version?
+> 
 
-Configurations compared:
-- CPU copy: baseline migration with DMA offload disabled.
-- v6 as posted: dcbm as submitted in this series.
-- v6 with dcbm changes, called "held channels" below:
-  * Hold DMA channels while offloading is enabled (instead of
-    requesting and releasing channels on every batch), and release
-    held channels when a provider unbinds.
-  * Wait for every descriptor on out-of-order DMA engines (instead of
-    putting a completion callback only on the last descriptor).
-  * Recover from faulted channels in three steps:
-    - Replace a faulted channel after its timeout.
-    - Drain all failed channels in parallel. v6 terminates them one
-      by one.
-    - Fall back to CPU copy when failed channels cannot be replaced.
-    Section 3 compares held channels with and without these steps.
+This version has simply been evolved in-house since 2009 and based on the 
+upstream feedback for the vmstat kunit variant.  If Christoph has a new 
+version, I think that can be proposed as a follow up.
 
-Workloads and metrics:
-- move_pages() throughput (GB/s over the whole syscall):
-  * 1 GiB of 2 MiB THPs, DRAM -> CXL.
-  * Each migrate_pages() call moves one THP.
-  * GB/s = bytes migrated / wall time of the move_pages() call.
-  * This covers all the syscall does: page lookup and isolation, then
-    unmap, copy and remap inside migrate_pages().
-- DAMON migrate_cold and migrate_hot throughput (GB/s inside
-  migrate_pages() only):
-  * 4 GiB of 2 MiB folios. Cold moves DRAM -> CXL, hot CXL -> DRAM.
-  * GB/s = bytes migrated / time inside migrate_pages().
-  * The time comes from the tracepoints mm_migrate_pages_start and
-    mm_migrate_pages.
-  * kdamond also monitors between its migrations, so its wall time is
-    not a migration rate.
-- The two GB/s are not comparable with each other. Each is compared
-  only across the configurations below.
-- NUMA hint-fault promotion latency (us):
-  * NUMA balancing in memory-tiering mode (numa_balancing=2).
-  * The task is pinned to the CPUs of the DRAM node.
-  * Its memory is first placed on the CPU-less CXL node.
-  * Each hint fault promotes one 2 MiB THP or 4 KiB page, inside the
-    fault. Every traced fault promoted one folio.
-  * Latency = median ftrace function-graph duration of
-    handle_mm_fault() for the task.
-- Reliability tests:
-  * Mixed batches on DSA: each batch is one 2 MiB THP + sixteen
-    4 KiB pages.
-  * Provider removal under load: SDXI unbind, DSA work-queue disable
-    and DSA device unbind, 20 runs each.
-  * Injected descriptor faults on SDXI:
-    - A test-only debug build of dcbm points one copy descriptor of a
-      batch at an unmapped IOVA (SDXI in an IOMMU DMA domain).
-    - The descriptor faults and stops its SDXI context, so its
-      completion never arrives.
-    - Done with 1 dead descriptor, and with 16 at once (one per
-      channel).
-    - Load during move_pages(): 4 processes moving 64 MiB each, or
-      1 GiB calls.
-    - Load during reclaim demotion: a 144 GiB fill of a 128 GiB DRAM
-      node.
-    - Load during NUMA hint-fault promotion: 8 faulting tasks.
-  * Forced completion timeouts on DSA, 20 runs:
-    - A DSA page fault completes with an error instead of hanging, so
-      the same injection does not apply there.
-    - Instead, the debug build makes one batch time out, with its
-      descriptors finished or still in flight.
-- Configurations alternated within one boot, unless marked otherwise.
-- Numbers are medians of 3 runs. Data checks found 0 mismatches.
-
-> 2. SDXI as a second migrator [11]. SDXI is a generic memcpy engine
->    without DMA_PRIVATE, so channel acquisition uses dma_find_channel()
->    rather than dma_request_chan_by_mask(); I have a local DCBM variant
->    working and will post once SDXI settles.
-
-On Follow-up 2 in your cover letter [6]:
-- v6 works with SDXI v4 [7] out of the box without dma_find_channel().
-- When no shared-pool client holds a memcpy device, the DMAengine core
-  marks it private automatically on the first exclusive channel request
-  (even though SDXI does not set DMA_PRIVATE at probe).
-
-What I saw and where it comes from
-----------------------------------
-1. Channel lifetime: per-batch allocation vs. holding channels
-   What I saw:
-   - 2 MiB SDXI move_pages(), each migrate_pages() call moving one
-     THP (CPU copy 15.63 GB/s):
-     * v6: 4.42 GB/s on 1 channel, 4.41 GB/s on 8.
-     * Held channels: 26.25 GB/s on 1 channel, 25.63 GB/s on 8.
-   - 2 MiB SDXI DAMON migrate_cold (CPU copy 20.70 GB/s):
-     * v6: 41.38 GB/s on 1 channel, dropping to 33.09 GB/s on 8.
-     * Held channels: 43.02 GB/s on 1 channel, 43.21 GB/s on 8.
-   - 2 MiB SDXI DAMON migrate_hot (CPU copy 14.36 GB/s):
-     * v6: 37.43 GB/s on 1 channel, dropping to 28.98 GB/s on 8.
-     * Held channels: 40.88 GB/s on 1 channel, 41.59 GB/s on 8.
-   - SDXI NUMA hint-fault promotion, median fault (CPU copy 147 us
-     for a 2 MiB THP, 4 us for a 4 KiB page):
-     * v6: 479 us for 2 MiB, 424 us for 4 KiB.
-     * Held channels: 67 us for 2 MiB, 13 us for 4 KiB.
-   - SDXI unbind under move_pages() load:
-     * v6: every run warned (19/19 runs with a log), and 4 of 20 runs
-       reset the machine. The warnings were of two kinds:
-       - a channel request reached the provider while it was being
-         torn down (ida_free WARN in its channel allocation, once
-         followed by a NULL pointer dereference);
-       - a batch still held its channel when the provider unregistered
-         it ("... called while 1 clients hold a reference").
-     * Held channels, with the bus-unbind notifier shown in my reply
-       to 4/5: 20/20 clean.
-   - DSA work-queue disable and device unbind under load:
-     * v6: under this load it blocks on a full work queue first
-       (section 2). On a lighter load, idxd warned that v6 still held
-       a channel of the work queue being disabled.
-     * Held channels, with the same notifier: 20/20 each, 0 WARNs.
-
-   Where it comes from:
-   - v6 requests and releases up to the configured channel limit
-     (nr_dma_chan) on every batch, splitting the batch across them.
-   - On SDXI, each channel request and release starts and stops a
-     hardware context over MMIO and the admin ring.
-   - So the per-batch cost depends on the provider: it is large where a
-     channel request starts hardware state, as on SDXI.
-   - Because move_pages() and NUMA hint faults pass one folio per
-     batch, v6 uses only one channel per batch and pays a hardware
-     context start/stop for every single folio.
-   - On multi-folio DAMON batches with 8 channels (nr_dma_chan=8),
-     starting and stopping 8 contexts on every batch takes 23-25 % of
-     migrate_pages() time (vs. 4 % when starting/stopping 1 context),
-     which accounts for the whole 1 -> 8 channel drop.
-   - Holding channels while offloading is enabled (offloading=1)
-     eliminates that per-batch context setup. With held channels, 1 and
-     8 channels both reach about 43 GB/s on DAMON migrate_cold.
-   - A 4 KiB hint fault still takes 13 us with held channels, against
-     4 us with CPU copy, so small folios are better left to the CPU on
-     this path.
-   - A per-batch request can start while the provider is being torn
-     down, and a batch in flight holds its channel across the unbind;
-     the WARNs above show both. Held channels are exposed to the same
-     unbind for as long as they are held. In every case the client has
-     to drop its channels before
-     the provider tears them down, and the DMAengine core has no
-     removal callback that tells it to.
-   - Registering a bus-unbind notifier to drain in-flight batches and
-     release held channels (with your channel-reference fixes [4])
-     passed 20/20 SDXI unbinds and 20/20 DSA work-queue disables plus
-     20/20 device unbinds with 0 WARNs:
-
-  workload / test             | CPU copy   | v6 (1/8 ch) | held (1/8 ch)
-  ----------------------------+------------+-------------+--------------
-  SDXI move_pages 2M (GB/s)   | 15.63      | 4.42 / 4.41 | 26.25 / 25.63
-  SDXI DAMON cold 2M (GB/s)   | 20.70      |41.38 / 33.09| 43.02 / 43.21
-  SDXI DAMON hot 2M (GB/s)    | 14.36      |37.43 / 28.98| 40.88 / 41.59
-  SDXI hint fault 2M/4K (us)  | 147 / 4    | 479 / 424   | 67 / 13
-  SDXI unbind under load      | -          | 19/19 WARN  | 20/20, 0 WARN
-  DSA WQ disable / dev unbind | -          | see above   | 20/20 + 20/20
-
-   The code-level details and a question on channel-holder
-   notification follow in my reply to 4/5.
-
-2. Completion ordering: ordered (SDXI) vs. unordered (Intel DSA)
-   What I saw:
-   - On Intel DSA with held channels, in mixed batches (one 2 MiB THP
-     + sixteen 4 KiB pages), when the last descriptor's callback ran,
-     the hardware completion record of at least one earlier descriptor
-     was still unwritten in 172/438 batches (39 %) on 1 channel and
-     162/1740 (9 %) on 4 channels, on a kernel with lock debugging. On
-     a kernel without it the rates were 14.1 % and 1.1 %.
-   - With completion counted on every descriptor, 0 of 3266 channel
-     lists (the descriptors of one batch on one channel) completed
-     early, in the same boot.
-   - On a 4 KiB demotion run with 1 held DSA channel, migration blocked
-     in 5/5 runs after 109 folios, with all 128 work-queue descriptors
-     allocated, vs. 0/5 blocked runs (at most 32/128 in use) with
-     per-descriptor interrupts.
-
-   Where it comes from:
-   - v6 sets an interrupt and completion callback only on the last
-     descriptor of each channel's scatter-gather list.
-   - That relies on in-order completion. It holds on ordered engines
-     like SDXI, which fences its interrupt descriptor behind all
-     earlier descriptors.
-   - Out-of-order engines like Intel DSA (Karim's v5 point [5]) can
-     finish small 4 KiB copies at the end of a batch and run the
-     callback while a 2 MiB copy at the front is still running.
-   - In addition, the DSA driver frees a software descriptor on normal
-     completion only when that descriptor requested an interrupt.
-   - Requesting an interrupt and counting every descriptor on unordered
-     channels eliminated both early completion (across 3266 channel
-     lists) and descriptor exhaustion on DSA, while keeping one
-     interrupt per channel list on SDXI:
-
-  DSA test (held channels)    | last-descriptor     | per-descriptor
-  ----------------------------+---------------------+-------------------
-  mixed 2M+4K early (1/4 ch)  | 39 % / 9 %          | 0 / 3266 lists
-  4K demotion WQ exhaustion   | 5/5 blocked         | 0/5 blocked
-
-   The diff follows in my reply to 4/5.
-
-3. Timeouts and fault recovery with held channels (SDXI, DSA)
-   What I saw, per recovery step:
-   - Replace a faulted channel (1 faulted channel among 16, 1 GiB
-     move_pages() calls of THPs):
-     * Kept in the pool: 645 s for the first call, 655 s for each
-       later one.
-     * Replaced after its timeout: 10.4 s, then 0.05 s per call.
-   - Drain failed channels in parallel (4 processes moving 64 MiB
-     each, 16 channels):
-     * v6's one-by-one cleanup, 16 faulted descriptors: 140.4-140.5 s
-       per round of the four moves.
-     * One-by-one cleanup, function-wide errors (GSV_ERROR, 7 events
-       across boots): 183-323 s per round, with hung-task reports.
-     * Parallel drain: 20.1-20.3 s per round, and all 16 function
-       errors within 20.52 s with 0 hung tasks.
-     * Parallel drain from reclaim demotion: 8/8 runs clean, with the
-       drain on a WQ_MEM_RECLAIM workqueue.
-   - On DSA with idxd v2, a forced timeout on a held channel recovered
-     in 20/20 runs. Without Vinicius's 7/8 [3] it never did (2/2).
-   - Still open: on the NUMA hint-fault path, 1 faulted descriptor
-     stalls all 8 faulting tasks for 19-20.5 s (up to 30.5 s with 16).
-
-   Where it comes from:
-   - A faulted SDXI descriptor stops its context, so no completion
-     arrives and dcbm waits out its 10 s timeout.
-   - A faulted channel left in the pool makes every later batch on it
-     repeat that wait.
-   - One-by-one cleanup adds a drain of up to 10 s per failed channel.
-     Parallel drain overlaps them into one 10 s window:
-
-  SDXI fault test (16 ch)     | without the step    | with the step
-  ----------------------------+---------------------+-------------------
-  replace: 1 fault, 1G moves  | 645s, then 655s     | 10.4s, then 0.05s
-  drain: 16 dead (4x64M load) | 140.4-140.5s (3/3)  | 20.1-20.3s (3/3)
-  drain: function error       | 183-323s, hung (7)  | <=20.52s, 0 (16)
-  reclaim demotion, 1 dead    | -                   | 8/8 clean
-  hint fault, 1 / 16 dead     | -                   | 19-20.5s / 30.5s
-
-   The code-level details and the fallback-policy questions follow in
-   my reply to 4/5.
-
-How to proceed
---------------
-- In a reply to patch 4/5 that follows this one, I give the inline
-  code context, the small unordered-completion diff, and the design
-  questions for each of the three topics above.
-- I see your migration refactor [8] reworks the batch path that v6
-  hooks into. Its RFC version also suggested that migrate_control
-  could carry the copy-engine choice. I am happy to re-run these
-  tests on v7 once it is rebased on that work.
-- Would you like to fold the unordered-completion check into v7 for
-  providers like Intel DSA, and have me post the held-channel and
-  fault-recovery changes separately as a stacked RFC?
-
-Thanks,
-Ravi
-
-[1] https://lore.kernel.org/linux-mm/20261005-damon-perf-rfc-v3-send-2026-10-03-v4-0-b03452e137f3@gmail.com/
-[2] https://lore.kernel.org/all/20261012-wt-idxd-fixes-v1-0-30a35a445077@intel.com/
-[3] https://lore.kernel.org/all/20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com/
-[4] https://lore.kernel.org/all/20260822-dmaengine-kref-fix-v5-0-d4a4ee47d927@amd.com/
-[5] https://lore.kernel.org/all/20260619160725.lfcxrbj5go67qy6u@wrangler/
-[6] https://lore.kernel.org/all/20260630-shivank-batch-migrate-offload-v6-0-da95d7e8b8a2@amd.com/
-[7] https://lore.kernel.org/all/20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com/
-[8] https://lore.kernel.org/all/20261119-migrate-refactor-shivank-v2-0-f4535bd0bc52@amd.com/
+> [1] https://lore.kernel.org/all/2e88a1d0-3a36-cfd5-3e4b-79cf4c8aae0b@gentwo.org/
+> 
+> > ---
+> >  MAINTAINERS                 |    2 
+> >  mm/Kconfig                  |   26 ++++++
+> >  mm/Makefile                 |    2 
+> >  mm/tests/page_alloc_kunit.c |  490 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+> >  mm/tests/slab_kunit.c       |  614 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+> >  5 files changed, 1134 insertions(+)
+> 
+> 
 
