@@ -1,95 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E834B606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 14:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE0F1606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 14:41:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NEuLHbxn
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z6ADb/Ba
 Received: by kanga.kvack.org (Postfix)
-	id 0F1D26B05B5; Sat, 28 Nov 2026 09:34:33 -0500 (EST)
+	id CE6B46B05B0; Sat, 28 Nov 2026 09:41:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0A1E86B05B6; Sat, 28 Nov 2026 09:34:33 -0500 (EST)
+	id C49FB6B05B1; Sat, 28 Nov 2026 09:41:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EFA686B05B7; Sat, 28 Nov 2026 09:34:32 -0500 (EST)
+	id B5F276B05B2; Sat, 28 Nov 2026 09:41:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id D11916B05B5
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 09:34:32 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id C01DAA06DC
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:34:31 +0000 (UTC)
-X-FDA: 85484773542.12.7BEC8D0
-Received: from mta0.migadu.com (out-143.mta0.migadu.com [91.218.175.143])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 37697C0007
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:34:28 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=NEuLHbxn;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9AC8A6B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 09:41:14 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5D06F1606A5
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:41:13 +0000 (UTC)
+X-FDA: 85484790426.18.9697DD5
+Received: from mta0.migadu.com (out-190.mta0.migadu.com [91.218.175.190])
+	by imf08.hostedemail.com (Postfix) with ESMTP id D7D9F160008
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:41:09 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Z6ADb/Ba";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.143 as permitted sender) smtp.mailfrom=enze.li@linux.dev
+	spf=pass (imf08.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.190 as permitted sender) smtp.mailfrom=enze.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795876470;
-	b=V9SusFPlUjViaTbLfmh1kU0q1qpRM/meEtDAxc0mcRAzE2rSxd6Dtk/l94Z12qZ103gPaH
-	dH55hFayxICyx+FlsDdHbT157kMRdKd2GqYztYh0W1TDPFzPtwHJwNQzizrcgbLtDkWh+i
-	qTOumkZhhGQ70rcvutSy8gBDRNq6M+E=
+	t=1795876871;
+	b=FZx5DkWPerk03hlMVq2PeVvSgx5sOnZLYQfCy/jB5yzbTJEDtORVgPwEofGG2xD2WIyPag
+	EhSJdMV5rgn16eO1YSQ9Pvq78B/Zpo/NGqt3tN9tJQeo4RFryBy6Rz1oy0CyhbOdzIl7l5
+	816Ht1I+08u771i6ydqXjLTjwZ6QpWs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795876470;
+	s=arc-20220608; t=1795876871;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+G1jLcr3134Eux+nXrQYFILdYqvnyXIGhQVTAS4PcRE=;
-	b=D1t8pJJ4L/AzCKnMFwdTu1M4IljmBRvyOdFPAOActDcfH98OXR1lrJLX73KGSnYC567S2o
-	Tp3yGSvKLfKhi8J+X6BOgPL7SB5uqyEpY+aMQ2Uvlmyb1UVPnSzjdAHYCOk7ZYIt4uSrKk
-	q4iMP5WA8woeGONAgWyFsQDBAztUBcI=
+	bh=fM+ahEeqKs8FLRHjmBhR+K9wt/5y9sA9jAlfvq0QIDU=;
+	b=w1CZ+fhpViCC+MwBXp5qaYUR7H3mf50m96Wfoen9JRwFKKgMgG6b2PAfe1KAOpT1Qr7nGv
+	syBRijebet4vV6bwdeBzpUQ2J7wiG+IZYmXT14ScAtdJFT8j7HBdZhlCkVHFJy4rlgi2j0
+	nJp/nC61V1p7Z+KMkMbgA9UGydI0MW8=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=NEuLHbxn;
+	imf08.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Z6ADb/Ba";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf22.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.143 as permitted sender) smtp.mailfrom=enze.li@linux.dev
+	spf=pass (imf08.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.190 as permitted sender) smtp.mailfrom=enze.li@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=OGqZHTvCPGuSQx6d2HorrF/8zb/bM/HvqnkBfl7o0h4=;
+DKIM-Signature: a=rsa-sha256; bh=KIOYNIemMNQZRAQWh54GvWsLqrBhOpqFgcy6WYprPTQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795876466; v=1; x=1796481266;
- b=NEuLHbxnjRMdyxHYT4ExPEDcGGUmF4zp8boOnW9H/2pLWDMO38t5JKPiojgCYOLZn7wZU4Yt
- SveWHD4dejsmtvrXSEedjB5pGltRtjrfhYxcU6CBhME55thLYb9Q9IqorpWVEKI3Tw8Alm+U8hu
- tCZf78/UfSSHBML1keAPfCv0=
+ t=1795876868; v=1; x=1796481668;
+ b=Z6ADb/BaxO4ftZSvXfy0vJ3bquX7q+FSbGQiaztwUn9WJ/51kdAXP3kXT1CSSsjRdD2Mem9S
+ 2AaNfTmhVK7wZ/gMVTDxEdq0Upqi/pXHA9nDq0wY4pwVabOtkYUf28rnsxolTCad6m7mPT3ThJJ
+ HaBtglpEMFMCnezyfyqMEppk=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 4f2e8987d2a0524c;
-	Sat, 28 Nov 2026 14:34:26 +0000
-X-Mizu-Trace-ID: 4f2e8987d2a0524c
+Received: by smtp.migadu.com with ESMTPS id eff9e04e158dbf52;
+	Sat, 28 Nov 2026 14:41:08 +0000
+X-Mizu-Trace-ID: eff9e04e158dbf52
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <fd32ec26-d66e-4539-b653-2f0f11662638@linux.dev>
-Date: Sat, 28 Nov 2026 22:34:19 +0800
+Message-ID: <072b879e-0d39-4ec2-84bc-a2f2bcbc63c9@linux.dev>
+Date: Sat, 28 Nov 2026 22:41:04 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 18/27] Docs/admin-guide/mm/damon/usage: update for
- REPORT_MADE probe filter
+Subject: Re: [PATCH v2 19/27] Docs/ABI/damon: update for REPORT_MADE probe
+ filter
 To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>,
- Shuah Khan <skhan@linuxfoundation.org>, damon@lists.linux.dev,
- linux-doc@vger.kernel.org, linux-mm@kvack.org,
+Cc: damon@lists.linux.dev, linux-mm@kvack.org,
  Aveline Noir <jm5905938@gmail.com>, Lian Wang <lianux.mm@gmail.com>
 References: <20261124153636.91854-1-sj@kernel.org>
- <20261124153636.91854-19-sj@kernel.org>
+ <20261124153636.91854-20-sj@kernel.org>
 Content-Language: en-US
 From: Enze Li <enze.li@linux.dev>
-In-Reply-To: <20261124153636.91854-19-sj@kernel.org>
+In-Reply-To: <20261124153636.91854-20-sj@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: cacjwma1a81sumox6wbus7sfo53apeob
-X-Rspamd-Queue-Id: 37697C0007
-X-Rspamd-Server: rspam06
-X-Rspam-User:
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: D7D9F160008
+X-Stat-Signature: c7wsf15ghnj6inexcsekx3yec1ieacx7
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795876468-882030
-X-HE-Meta: U2FsdGVkX19GFSvP2kvuIP86uDFm90/097ukQuD28M+zsMNUqI93JtgSkolNcDrt8TqYgQM32wc2/EkNaAersY4gGul5SQKdwR5XOswzGOGXxd3Z1BKngRvCc1p8cC1M16mnJh/qolAxwE5fjNjvKMwsOYOS5XHMsPhDHQa8+WE7u6/x0RkrqUl0r/zd4bLHJR66rQ2YX5FYDlwOEjGSDTeE2WQ+MSTpQNZjJLXXzG+HCw+2uT83k1tN6Kzl46i62d5MWNxE9edqMIcx/OntTc7fJpnDz4kn8G2TC/RZUGbXpsmWl9LDj/ZEoUsBNK8+rv4TbmQBC/t6kj/zAbV8PB6Rxv1uKuWFMaoMlIDCAEJM/JyVPyhbFBDbi4aqqEgajgMZQKpMlElw1FzTaxkQlmWObErKIGe/GMoRKVdzjVFwoENNvhgSD2rqv8Dpc32+B2Y60gJXXXgEUwuu7yR9e0O0m/6yOxN8iRxax0zS92NAL+V7S+VMpIx/FmfYjwMfdrVvWW7fUWNtacZ56wBVBAgy78t7haJEX75eR+wPUAA+4tELlQF58mDf+8ZX3lwwCOJuO+yW8GE4WRsC3yrAec9gxCFwLUek6wZ8csAEXnzMv30Hz/DmnvS611fYnKvRMtMOi5R6U82GJTnrNJVOOd4EvlgKqcLME5ocr07lBoxLAsQD+7nFBg/4Wrokkf2xKYqGziK4yd/4/DBAnECZgSEHB2zcwKv4iivwwo3voYNNhTaUNt3LhLsuYs4WCxm095XLuXRILS2JzUZ0nlpFBPIEz20j7QAhKL+SGggkv//vC8eMlgnj9xGsW0FN7sgIAIHQ7jIMTvS+IvrogSxgj/9kE+TyE6SVOOPwfeSHiErz6mognC1hlNa1dUl+qb2UsI+m94HF/l8513/gWeHVJTxCGyd+B6IBulkeLQNn74JyNUrGwA6xR8Y83pci+H4GT/Yj5KuKln5b6fFsuap
- rfPlyWNj
- wCRIt9p7dkmwPqE1xqT/yDzf6HNKwK4yM7DVburEe46iK/PPT2m/upcHO/AhhsINi79HgN5By47bhmAgoFXKUaZHyDr6MrbzGlm+51PCiTOfRw3FR2vpPcIXDUaWYmptkpd43y2gdbGF+plo6pq6iCs+CAk9IfnuHGbo+b1ZoMXcmhX5Llk7tvMUMJ2eKc5hHCBH5hUY9NMWUkPqt2tQeEVU/FUtPCpGn7ZrRmNtCMOwCYnOiMLIwY8z9oDP7j17XyUvAIG722HloexWAW+9Aga/vLd9hR1VwCGgvQaPM5xFEIejjvtzZw0B300/EEDe6yoI1Gp4350VDPqs2GrbkeUUzfW5iIYfP+Lp+wgAR9QgTZ5P6H1HjgJqAbNsTkXUZVMC1t7R7vlilc/vUfv6EPm9uYk+Fxh1YspxSLJuzMkM4TmC7KGFoBAjvvwweMHq7e5xwkMOJCERTLeBjpodVGR4lEdxQ3ADqEY/pTXHWo5YlAzziTmToVWRJym4PfccF/71PsRrVV6wKoW2hzcWdK7i/jwNYuEBYZPFHp6QZK6sj3X8Nl8P9BoaF98xdb6gL90ACQ75p6ns0WEC7PZJjjXnW3IaCHoyy3zaLH+SvbjbRb0ipJPAX9vdOdImYLwunOx2LEnbjlR/XYltZJYDUy9FBfn3GFjcZnXqN0sJpnRIZM4xLpBHUpBFtpM9MyMaoItXfkKsY+pVN3BDXk6UTRCMDCfy4vfePyiYB
+X-Rspam-User:
+X-HE-Tag: 1795876869-900669
+X-HE-Meta: U2FsdGVkX19YhpCD2C6WV3hSH78u3v+08gO86sTLT42tCkhBfxS9+ZKfnqXq1tqqN8q/wnNUBALmF7j11dyp8kZHxqMqmdXuFSbOKgtfKshYTsTbPIKFjNExiJKdKvzEVHVFqADE5e6q0P8wNyX9LuceIizTWac87GgZympFqvmgnpaONuQqyD0P9fngHyBnSqPf5/M93zFKPmQxj2qHVopLr+XcE6bhStfDnWWwiK9jXmp+fDTjD+5Spz5xxpAf7ROdsX/wigJZEQja8R4ZUqzGU93AtdKu4ZJ1eecpCmhTuVvA85Jx93Qh9/KxC+AniVE1E6h/MlfTvKJGO28T/ZC0EmxrMDieag+cDUpso6zWSCSfHk/xbRxdtGaHoRipx+mE8gYxoRhHFh8JsOAgjSDk5YiyK2XkwGikidY9YOCql+6DRy9svAS8vRYd8uVWOpufEU5u+X7G0+p3Dl9sE6VB1JrcIqm1ELE3L1KmLHLiraLKAi74XbLYEmvG0nEwigH38biry70/LD1z1IfJjwFWzaTDfoBkK0pKsCamuusZa0odhQvmsbVNeuGuKNxSbSSq2Rjw/P0VP4ea9b63HqOMm5Q4cxuEgngh3shoFFxB1AbS5WAqdSzFd4EfdqMVpK89PYGRABPPn4DwL2EFCahmyjo4tUy/sCSw81l8ikjTaCbvBNTkUq9sy3z9riRCJzW3KJsMRiiuwU2js6UI9t4EsE30Gu0y6f4lDecl2vd6khQJmxRCPpVKJSnDamEHBwaZ8dFFopikKhpHgMY05gQdGNQ4QpwTdXXpwMR8zqYXF/NBi/Sa1QD2KJq6V4uE+so3wlcLVDhWunChKXHQ07ffw8VAJn/fjM0DO8huXdKz05kZx9qivvpjG4iKW7dOP3ySyMEpyn4+dWOnQh7qI2wCwJ6oj+fDxkfT8uaKjTT5FxddBR6yL9MumDXQpGd7C8ZidGKTBnro9DTCecS
+ AbnjrVfY
+ MsjSmm0gnl/zmL8othOob2uKxEK5H+OX4Dat+DEaT3U0FjovJomd31l0//E+u3hO5YTfuX4X1RBSUwYqS1lk7gUzo8uM0Rhxi241obCGeZ8TrYpYm6j1oXF94sWiImykq6/OqVyyaI2t+jFfCmUbH9Mp28VQ35gkjL39a5AGei2nXsRw+prMgPV0sQ8Vq417kMshaBOZ31x28Cq1qMhJ5QmRgRZcGAzNZ1bUU5TG1SMmAqdi/wMMNZv2Wd5F7WGPgCn9SVjNzG2ZeBh1vbktcQOyYWPRoeERcakSGg/2HliSOGnW7rgkKnxWVllxnSxX5iWn64VNRhclquzygEqJLaojKCGqmpjE3knotdTfuXbWmBaUu671L08FxWNFZUUpqGwv0ByY2SnyKyuD55iJh1rQirDRpJ5wQNFWLxLx3C4dsGDfKxTXnYJkMb/yRvCfx5VdX0alzlF2uHaMKPjpLcxlly99hVOWmWDTYF693hSjI4IgfBgy2YpkigiBCBSSX5pSzmEsapK4rhMhMMzSiaYJRUjooK4BevlDrvr1nk8TtVW27V5IJr+IQkOxXo2Gm22k2qmkA68XP4sRvMCZFAK+RSbfxx9csN342wu/pIgFKUnWf1z6OtzIS2Z/60r7bBVZx0gE0Cvqmu9w/nIoJ2Xrkl8vs09fTDw69KAdmlYXunCw/EF3z1849AwMMM/p4uLRfIWb+sgVQIIk7JALxZBl27oGIavb3/sKm
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,7 +97,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026/11/24 23:36, SJ Park wrote:
-> Update DAMON usage document for the newly added REPORT_MADE type probe
+> Update DAMON ABI document for the newly added REPORT_MADE type probe
 > filter support.
 > 
 > Reviewed-by: Aveline Noir <jm5905938@gmail.com>
@@ -110,4 +108,5 @@ Reviewed-by: Enze Li <lienze@kylinos.cn>
 
 Thanks,
 Enze
+
 
