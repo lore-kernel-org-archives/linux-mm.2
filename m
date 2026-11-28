@@ -1,124 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 915CC606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 16:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 714FD606A323
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 16:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=WMVs8/AN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKWFooM/
 Received: by kanga.kvack.org (Postfix)
-	id 86EA56B05B0; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
+	id 344516B05B2; Sat, 28 Nov 2026 11:40:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 81F246B05B1; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
+	id 2F4CF6B05B3; Sat, 28 Nov 2026 11:40:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E87E6B05B2; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
+	id 1E3986B05B4; Sat, 28 Nov 2026 11:40:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4498F6B05B0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 11:37:19 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0C4FF406F1
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 16:37:18 +0000 (UTC)
-X-FDA: 85485082956.27.5F104F8
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 3880C40003
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 16:37:15 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="WMVs8/ A";
-	dmarc=pass (policy=quarantine) header.from=surriel.com;
-	spf=pass (imf11.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 91E4B6B05B2
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 11:40:02 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 91777A838A
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 16:40:00 +0000 (UTC)
+X-FDA: 85485089760.30.E1A5BF0
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id E517780009
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 16:39:58 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nKWFooM/";
+	spf=pass (imf02.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795883836;
-	b=FxKelU6u5jukS3eW0/gNLW2Vtg0C5ilWS/0+MMAhTHa7IBiJEBNnAQ+dOVbM/h7VTypkn2
-	LV7fU27Mjf4jCvIEDidetUOnSBxaizzTao3EJTDKsJF6ZldJhvPCU5ODR8im2agHy8KmHj
-	LzUeT+neMaFO1Q86y0uTYPdf0hIA9ms=
+	t=1795883999;
+	b=KP8hEvF2OXeWr3KVoiOM7i96XcEfIGTBR8pXG0dunWZtuzh+Vs2SlLsc19TywivXP5OiVG
+	RNlDndhYqS8QLK80Q6MPqY4FHwLLfVckpqRuAzVFMAkV7reYOh5ZMI5zZuJp4YNFrqMkFV
+	+v84nt92IhphA70sMQTotzdOR+9l3zg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795883836;
+	s=arc-20220608; t=1795883999;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PSugv26hSO3nTw6NP1ZPqYzhL0ju0QuL8ubdlysmRtA=;
-	b=lsWBUPes6/+qegCrG6b5b+Smrpjo/SgYCtbGt3CIw4fcsTtlVjpbJ1ZVoDGdmQ5ZxyBWwV
-	vBLrK2phaOiEuSVKkvrX0qQ+voMRcll8sWCFEaBz1j6NFlHFGMp08B0xnoN9EYxELjojwc
-	elwOdp2q70jswucg3DMnnN4NaOntIn8=
+	bh=Xmj5oVcG3ZMhpzMx9V8DGIeVZkPO3QyI7dk0nE0g6aE=;
+	b=fvX10qv1SpznT0h383cGFA3ENTfMD+JTL5CmGFFtf6wTpy4TAQCIVebJCFRokIEvJ0cFmB
+	RIBnhhKuSCqDdkc+KP2kIA8F7DcfmjSBXBkR3Ezz0utm4Vjiy4NDF7vOMDW0LJiHOk0hG6
+	DXRXLE2gR3N3hAN2pnP50SRQJoB/VJQ=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="WMVs8/ A";
-	dmarc=pass (policy=quarantine) header.from=surriel.com;
-	spf=pass (imf11.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=PSugv26hSO3nTw6NP1ZPqYzhL0ju0QuL8ubdlysmRtA=; b=WMVs8/
-	ANOYQcyfhELxIlejfN5uVVKi6Sw4zQMSxcLSHs4v0gNDa4QkEvVcn29dlMBmryYm4A+fEgRCzqMiC
-	+C+MDnZE7t7fNFK4NvxSTD7m+PPD0n34IUYoSXw0AvkKoYuhFOSvRwodV/ZZ5m4nByGgFm1ZsYJ73
-	411IMYy8dh1NvL0WElT7jD3xvzrxlHZ6VJKJYpONBvICT8xR5MKvgqHyReoqGrS9JXsFjYeRHjM0X
-	/O5apS5r1YAB27LqRARXDOQEg4X95VygSU1aqThkmiJ3AWOXPQ7j/+KYLi3ck18TjRlUOW8dwpyi8
-	szCZxo23PIOl4VJpAMYdjgF+mNlQ==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xXLPm-00000000T6n-241E;
-	Sat, 28 Nov 2026 16:36:42 +0000
-Message-ID: <8b372e6dbcdc0d8cec43b832fdb94971deee9c19.camel@surriel.com>
-Subject: Re: [PATCH] mm/vmpressure: exclude costly-order reclaim from socket
- pressure accounting
-From: Rik van Riel <riel@surriel.com>
-To: Xueyuan Chen <xueyuan.chen21@gmail.com>, David Hildenbrand	
- <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport	
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko	
- <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, Barry Song	
- <baohua@kernel.org>, "JP Kobryn (Meta)" <jp.kobryn@linux.dev>, Johannes
- Weiner	 <hannes@cmpxchg.org>, Jakub Kicinski <kuba@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Date: Sat, 28 Nov 2026 11:36:42 -0500
-In-Reply-To: <20261127-socket_pressure-v1-1-1d3a60c1dbb7@gmail.com>
-References: <20261127-socket_pressure-v1-1-1d3a60c1dbb7@gmail.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nKWFooM/";
+	spf=pass (imf02.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CC1E542336;
+	Sat, 28 Nov 2026 16:39:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02CBB1F00897;
+	Sat, 28 Nov 2026 16:39:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795883997;
+	bh=Xmj5oVcG3ZMhpzMx9V8DGIeVZkPO3QyI7dk0nE0g6aE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=nKWFooM/99UZc3nMM8dhy5+pchlXWnzblw1BIM6mYzA6LTHOSU1sM6pPviNuuKekm
+	 vePaUIaCuvueIrLnTbqh/J2MJIcNTNBrLs9cJYrksU+kvs4gQjhSturwzYa+PRYUq2
+	 DHlaQAG652HC86XLbpu8HyPnfJofUYY9RiolyqAAZ/MIxYtEZpqx3ZrO+UrD4g1DUd
+	 YG3NPHT0j/s1Jrp1TsaRllREXrcilKBhiixEJmB2a56KiYGCua7ZBpD3EJN5NSx8MC
+	 5IBTRkRoo4l3SJtgZGTZ91399ktjQOeTGKJsFHvU1K7WnXhIQ7ZpfTAY5uWu27O8Ge
+	 LQn10Y2qr+zug==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <awhVoDXluqpncgcd@arm.com>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-5-aneesh.kumar@kernel.org>
+ <awQd81MwZqi55gf8@arm.com> <yq5aa4mybbmv.fsf@kernel.org>
+ <20261124134621.GI9566@ziepe.ca> <awhVoDXluqpncgcd@arm.com>
+Date: Sat, 28 Nov 2026 22:09:33 +0530
+Message-ID: <yq5ao6b83o6y.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 3880C40003
-X-Stat-Signature: 4g5miyx3hfhoioqapd794t57a1dzqib1
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: E517780009
+X-Stat-Signature: 1fxhr8u93jtza4s5an44a9a936hxxrhm
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1795883835-2353
-X-HE-Meta: U2FsdGVkX1+NbTIt+YsGznakrtSqGPHXBnGyvJqA0CV+TKsYK2Z6y4sSP5EZbdUkLmuZJlOWFOhxsg1JcyytnzJ8jmOND/fQ64cG+WJNzvNL/k+J5gyJEyKCylOBg4JiS8at+3MNwhBDNQ0Y64Fj3I1hETuguONd58Q3nCrdnukUXPgpybk0kE1d5HMjgvWwkaHSj43sj74Cuqpc5FubxBgPhjOdQZ7Wzn/6aqWmpJV2zKkMN4Lps2zRNRE7dgep+9DVaaai0kpGUJ51LXIkAz2t+Bxbvq4G5G6EB1q3rtHgGeeUhGQJ07ltqhZYgPhYKFTlGnTbl0Mjn80jRe0KyvsfsV+ceeaVnEu5NWhOd84IWy3fV0wCIjUnRmCuyOabq9VQJYNinsatQWEzWVy8cx3NNMIboqIiwVlg0h4etJw+/5lXUZxDNVQdjeKxq1Tw4pmT9TFhBLwzw4d6f5RkUyuDr44NZlIWKo+p5sGwAoQRn3TdaWp0eDZDWP1UtGKtJZo49+I8uqcDT51hYzOWz8mc1LFBCw6SdMWC4jIIQEACTCaZ4D9wKhmcRPnajRaFfhuTdp9s8ZoLXfPoFTAyDoirDkkOlkPiVke5WHk4mS50rIvMSAGF9PDhdn2nI3kvzfK8xZpJBUd+0lwrNAYnzyC4LBmhXJrzc4zik1XP5q9oK1y//nDKTU3KXQ/Cvx+dUHBUtjh2fmOpX4Eo5HPATWnCHPHRy5rYoNNP+xo5Ai+qC/yiFuGqdCIaT6rb7pkEbSgUMSm/p/ZEFOhlpjO52hyKGrmbqkBGbf2E2ECTb/Ld5f8aTWVWjupRLUDHOsHUjd5IvDYEYXxVOHJqTTZ7DYSQ2Xud3fwnGuGd0Bv2Rk2vLCUAXP6FWVJpYReGgDuBMgLzDl5BJ53nKIUkL8Ehj1fJAgFB0srpuw4Fbj5RkuMEi7YRkEC6s/8zXNNGY4vt+oLAQolIN91S4tm4arL
- 1DLSM+lC
- 3IlzHihVWZSR3FChfHDdiQAsWrHUpsI6us5tSZPjVlK24AWU6EjpkFFSxFtXyvas+fG6IefFbIR8BhmjDqn/bYy734KQlMPE2/W4O7GzmVPtr9bbzbYxgR1K/NOZWrVp1/Ps1NjSUgcO710B2xpkSVosgiBWTRjsHrETLQEMDlBcoS09ye9sxkkg2X4XwGldeEWHEjtlxtMv9YBAAjnGgUZxbSoq6ZPn4efSkQ4GPBOddhCmnt8BYVY8YjVatIYgGjg44QaTm+wT3acNZsE6dE4ydy7K2tHM69PhxkoruMpSziCoKArU/jbY7qLiRZPbfG5r1bbN9GiEsPnceTRg2c65U0QdoBdF9ZcMBL4/N81JyE0jw7ZFmg1mOYweAS+qxvjTq/q5bqvIwjxxXajtNaTA+5wLhtYnYLgHvrcq6kLczAwGiFcSvkt6paOR+Q7CYVgAHeEuseeZfAVZfmf/rchfmaVLuTNtJrGsGhdxhSxeyhmU7VSpOEx0rrhc1WG6wU8uUGP4XbpgBVgHcgR6KyPFJs9OKzHYtO9NjQ+FUDGuIDobjiP8tZBhJegdpmd1/kuyxmveAPnhrb9NUcBQSU2/EhA==
+X-HE-Tag: 1795883998-796029
+X-HE-Meta: U2FsdGVkX193oynqWoBWQ8BkB2fzN17Ha+IxxGyaIT0OtNDekuuGDsY0rGozMpgrrnZcNLZPEJUDXzAe2b0ihmClQ1ZIpxItb/DUmkt3ZkjFtL5TrJV7dPk5kvNaEQmuaiM7WOTGsip9s/sS+bwC07Yr+nayQjsPPm1JIS7VZbT95X1IfpxPSMgrDelm8Zgh4BQ05lO6TWo0fKpiC6hIthnWbNf4Biy+RT4m+cN13gpL2DfP+Cr5wGLApaEYDoh0BLfsXYKpqpQOUbRUmBRz/ROTI8J5L3uyM74XA5py42SBGT6LQ/POXvwOGbIj5dYgvCF/0qvz2ExkhxNcELNMUdFk/jRbZKQ94X+/DQ7HTCRLyewUZYFx3JFmJtRK1DIt2UrLNa0ZS97+WRm7+zIWOcC08h5/hNKUIYx94+juzjUcNf62qx8GUFCgaJQPk9JTPHSGmBXmEraQ73ZO4V7NxEBQobHDE2fLVKQVdiUVnKH1zAULMHYSwFn1bKNBOHmkjc4rFyIpyKlPaJf38bGT4mlIbrE+LSw4JGB8bp3OZZ395Vbd0puLO4KBSh0v5PLvrHTTfMuRf+veFwu2OaXWb5QG7MzN0u5fdKaC13BNiiVZhFCYz62o0j0CKl0rH1taToubYonL3BPaDcTobVSQ+HQbgEfYGLPtJqS35pbGMjOBj1q0MMbVJxrPABuaBkm2NnSr80lltrgYGFH5yU/MVsYF0YTL6y2fbu2r4d3xRyUc8gN+1PRFyPJRqSO1P5Md/XlNvnY7aPmesl1JZ+OQlH2s29cADBbgb+jqng0859yBkcudIXF5JrzDTdQsG8OxGFBv1KqHdzibHCknwaHQESlO1bGp174GV8VCKSUId89AMBE5cPCrZmNJr2Nxhwo4l43grcdReQ+sMvKYR31urqILWVNLPnuPEJNNz9oXBwsUpZnbNYYWOw8yL43CihBdwCMaBzP9LVrthFCttsv
+ WZBHJ0x2
+ 6PDzyD/AJWRkzCmPKnmu+zEDMt4ljkNtaqZikDxPGKDgf7M7rGYvYQva0guLL9lX1LrAghGYMC/JIF0po3jKaqkpCH/6UsivlEsDSYBV0id82o8eEMVN2sYCJIv9xRh9RjXWP07jqaTPKZCXnwm/61qZFGwqODhQRIrJPjSja2DqWk6L7qZincDlSug8HO/Nsaj2Z88cUHdM+O9Cpk2sy6ig1Et4U3yoFB8wJ2B1lgMC35gUKwIXFyd5ejAv71JFl4REtk9c0LRWEzcA1GbYBZh40H8+90eKToMT1JUQ428w1hogQzBoe5CN78qTMKgqwD2rIMoh0rILirV3b6d/C8X/EwSMRXZn7OLvy8Xnffh/tThW8pB/Niv2qmVGDx5i+YsQELBp+M/SeW6tASKB2sPmzY4fs6Oz//vm/9TQxGKAdLrN4/MYJA406ma+l02QdPM6GImZC1IvjCsNpkP60wgVbw6EOYFiDeVmN19/jSklx0VxdmXSsAH3gCKrrdyHvDSxDHoJ46hxmh9HiYMmxDl8RGIMaLmrKZRvkg7umaq4/kh/prY0Fqmr1b+X8TXmIfRUL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,20 +151,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 2026-11-27 at 20:27 +0800, Xueyuan Chen wrote:
-> vmpressure() accumulates reclaim statistics but only checks the order
-> of the last sample when closing a window. As a result, costly-order
-> reclaim can still trigger socket pressure indirectly or discard
-> accumulated low-order reclaim statistics.
->=20
-> Skip costly-order reclaim before updating the counters.
->=20
-> Fixes: f2a950170f7a ("mm/vmpressure: skip socket pressure for costly
-> order reclaim")
-> Signed-off-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
->=20
-Reviewed-by: Rik van Riel <riel@surriel.com>
+Catalin Marinas <catalin.marinas@arm.com> writes:
 
---=20
-All Rights Reversed.
+> On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
+>> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
+>> 
+>> > Taking Jason's feedback into account, we could have the allocator
+>> > request compound pages and recover the actual allocation order with
+>> > compound_order(). That would avoid passing an order to free:
+>> > 
+>> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
+>> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
+>> > void free_cc_shared(void *addr);
+>> 
+>> It probably shouldn't be order here, that is hard to use. Just size_t
+>> len
+>> 
+>> And round up internally
+>
+> Minor point in favour of keeping the '_pages' naming and order is that
+> it makes it more obvious what alignment is returned for code that needs
+> it like the ITS. Otherwise we can just document it, I don't have a
+> strong opinion either way (only that it's simpler than what was proposed
+> earlier).
+>
+
+Thanks. I'll keep the byte-based interface for now and document the
+returned alignment:
+
+void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
+void *alloc_cc_shared(gfp_t gfp, size_t len);
+void free_cc_shared(void *addr);
+
+This leaves room for a kmalloc-style shared buffer cache in the future,
+where allocations could come from already-shared backing memory. Callers
+would request a byte count without needing to know the underlying
+allocation order.
+
+For now, the implementation will round up the size internally, allocate
+compound pages, and share the entire allocation. Will add this to the
+kernel doc?
+
+ * Allocate a physically contiguous block of at least @len bytes, rounded
+ * up to the sharing granule and then to a power-of-two number of pages.
+ * The physical base address is aligned to the full allocation size.
+ * The entire allocation is shared and zeroed.
+
+-aneesh
 
