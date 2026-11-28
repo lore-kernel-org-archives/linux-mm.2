@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3585606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 14:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6D86606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 14:27:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GSalBFN8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PtSw2TDC
 Received: by kanga.kvack.org (Postfix)
-	id A48F66B05B0; Sat, 28 Nov 2026 09:19:53 -0500 (EST)
+	id AA5A26B05B2; Sat, 28 Nov 2026 09:27:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D2BB6B05B1; Sat, 28 Nov 2026 09:19:53 -0500 (EST)
+	id A56B56B05B3; Sat, 28 Nov 2026 09:27:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 89CCB6B05B2; Sat, 28 Nov 2026 09:19:53 -0500 (EST)
+	id 96C556B05B4; Sat, 28 Nov 2026 09:27:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 67F9F6B05B0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 09:19:53 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id EEDA7A06A7
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:19:52 +0000 (UTC)
-X-FDA: 85484736624.28.525206E
-Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
-	by imf16.hostedemail.com (Postfix) with ESMTP id C5CBE18000C
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:19:50 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=GSalBFN8;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7A8BE6B05B2
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 09:27:13 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id DE809A82DB
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:27:12 +0000 (UTC)
+X-FDA: 85484755104.18.2BC49C0
+Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
+	by imf25.hostedemail.com (Postfix) with ESMTP id A1E8FA000C
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:27:10 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=PtSw2TDC;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf16.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.2 as permitted sender) smtp.mailfrom=enze.li@linux.dev
+	spf=pass (imf25.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.62 as permitted sender) smtp.mailfrom=enze.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795875591;
-	b=dS7RSbnVjm7i/cpYDRQv5ubqJ3TFOJxYNwpIrjrNldpLu9XmDscNI4fO0UrqL/9KRPztHc
-	dEbCFGAwAvsV6FYx8maRUn1xVhnODsNPnJUzaCpDEOkJQY5aBSnt3ipVNvOwJ7enYnvjEn
-	Mc/fKoSkjtrga1BFIzrWyFdvzZReqyI=
+	t=1795876031;
+	b=7gVF70XUqGEFEoUjPQA2uxGQTYJ6JlZokkFPGGr3C/r6VI7bpwptLHUGMwMHqJ5r7o6Eg0
+	ASzswBikxFXZOB/w6vsirZ02CslYo8c4/CghtMPCq+0hXmOGfqnNyZpYjD/fI/Uvx9bTnI
+	KI2ik8LVVW0SJx4K5ayllP5MxoXH+kA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795875591;
+	s=arc-20220608; t=1795876031;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dbZu9LhtAY9fAB4M/fShiLFpFkzD+AOHvT8BfiKRcMk=;
-	b=8TDVY10zldgVdqqZUO4YSfsRbyvCvxCGboy7kYYPNbA5Fb+jzJ1Vz61K86O8RU+rij42Ay
-	hI7EFdaqek6zad+v2CYI1zwnuuCAeMGfiMrQyoZnpCImftwkkLTVUKLVO/gktql4FfsdLa
-	yc3Cu+OX2zKndEoQhKMak6xlBqlqMxM=
+	bh=6YxoHD8EjvwNzsR5djM/Ziwv7IE/NIkQh5YxPmJQqnM=;
+	b=PgAD6vlYNaJDOy/TSm2644CLWUaxUY6ZfAxVS6+WKklpgfgyfwz0F1W2DcvrfQhCWIR0+2
+	5UsipYXpCaHuW2+tPJXVJJObloO6iqsPW+CRnTCnQEmqsEjpPFbXScrReqwCCbcahavV8r
+	g6D7xOEjgtAKG0I8FtfUUpXZ7uXEh7w=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=GSalBFN8;
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=PtSw2TDC;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf16.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.2 as permitted sender) smtp.mailfrom=enze.li@linux.dev
+	spf=pass (imf25.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.62 as permitted sender) smtp.mailfrom=enze.li@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=r3WIVml6i03PpVxPUqPo6XvC72P/NOx2GbY9IUuQQPo=;
+DKIM-Signature: a=rsa-sha256; bh=4iVLmZMWa4TmUPMVJYNzqUOoeGWgk4BWGeE5J2RaRK0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795875589; v=1; x=1796480389;
- b=GSalBFN8yCpldYRQ0fjOVUqFILKRC4w9Qye8owds2C9oYpOXSB5sK8oBtCFrH4NOOcoc/27L
- KGHs8way/vi9yBhrbTqrfl6djxu8NgVXnqzYUQNP2s/U8CzQt4I88GwvnzZh2B8vnogLLbWTyDj
- 8W8Jnvj68QgtLF410f64AG3w=
+ t=1795876029; v=1; x=1796480829;
+ b=PtSw2TDC7PjphsML8CmyNK5FbC7DXbBMvSzykBPvD5Fq9THosx1DGN2/EH0Gb3GMp1EoQeHs
+ HdHtK3eR0WZTmKYDKcTwCE8jF6H6NJQeyQ5GiCJxesIvjIub3JIMp30HtgXCzxE1X5Lr1T8FoM7
+ os2rZijOpwMzF7/r6wzjDojc=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 492dc661d09d12a0;
-	Sat, 28 Nov 2026 14:19:48 +0000
-X-Mizu-Trace-ID: 492dc661d09d12a0
+Received: by smtp.migadu.com with ESMTPS id 7e42a4fff7619fbe;
+	Sat, 28 Nov 2026 14:27:09 +0000
+X-Mizu-Trace-ID: 7e42a4fff7619fbe
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <c1722b36-3adf-46ea-9ae9-b72de998f9b1@linux.dev>
-Date: Sat, 28 Nov 2026 22:19:40 +0800
+Message-ID: <8b85137b-d3c5-46f1-b232-a4df47f086c1@linux.dev>
+Date: Sat, 28 Nov 2026 22:27:00 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 15/27] mm/damon/sysfs: add filter_report_type file
- under probe filter directory
+Subject: Re: [PATCH v2 16/27] mm/damon/sysfs: support REPORT_MADE type probe
+ filter setup
 To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
 Cc: damon@lists.linux.dev, linux-mm@kvack.org,
  Aveline Noir <jm5905938@gmail.com>, Lian Wang <lianux.mm@gmail.com>
 References: <20261124153636.91854-1-sj@kernel.org>
- <20261124153636.91854-16-sj@kernel.org>
+ <20261124153636.91854-17-sj@kernel.org>
 Content-Language: en-US
 From: Enze Li <enze.li@linux.dev>
-In-Reply-To: <20261124153636.91854-16-sj@kernel.org>
+In-Reply-To: <20261124153636.91854-17-sj@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: C5CBE18000C
 X-Rspam-User:
-X-Stat-Signature: cdcxgtakb5c4brk4w3e3err35ycmpfwk
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: A1E8FA000C
+X-Stat-Signature: e794fizcf3ykdwnjoycangpjosb1iqjx
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795875590-904679
-X-HE-Meta: U2FsdGVkX18ePcyG7tLIyZjfkKtI1D6njrimr+j8iqWBab5e/V+WdkY+VqHJHN3/oRCSVxNE8VYkueuPeErGYDEXjI2ZIRBIb+fm9cov3xl8+WjVGln8PpiAgKhX4d4J5/bVLz/XlPbxhPXJJQ7/xDfSQoqA1R0+Zs8D9kbYQb4phFv7zvsE8A+Jx83dvqwzfWBVmqI9XI8gCgbudfbtIXobBqBESDNaLW/pVBr7SHTgRD7TGLDJ6x4xx+2ZlKCbnmMlTMf4myNXjx0Au0O39AXE8z4ZeBBD3oJOUbIW26LEKq7C5OaPMKo9s0Gv8gMYeBJ7dZaTwsXSvmealoZyxLGxTqhDYwDqtN10byndcLxRyiWjWsau1/y6qfPVlc7x0GCOLudbxTUv1kt8U1RRVXsWh5lP8juiDOAIWceKld3brovEGyiJwPOnHL4v93YlDNXjRuzbS/B3NeetPLTr0r9B11U9AyNdyQCiYmuGYjxr/oodUYXAtNNyejmAllBgXeb+YDbdp5HupOlnAloeWIWXsdusTWyVAYw+cm6dapgEpvWp7E4eNS1ae1lL1KUv2CiuQSs8VK+19GWbdR96proHXMuTR7XgHcx15YK0j2DbSBeK/n46P5pKlwqFpKSpPefEwTiXaPhfwgF2RuAQJNVBsRJ5FwIO34huqWbK+uwd2EBWHyZunT4KXrRT5ZKqv7Bor4jyAztj2HuivnxUB9ur0ChXYTGgbDxYDg+YMKPscxm4MH/7unVI9IHgpgkmS1Fm/f/7C6Yjz/7l54TBMYLQbEY75XRHiR8Z0CrJjVsQ3hJ4TU83KijuU/k7R2KBtp5EdYg9ZyXZbjYTiH0CuP4/Rc/e9CK/CZMSKuzvsA9Q4UW+8WXuqJeMVJigUXC7uU+5yWSiejfOrM+ysMG9AvuH1wuzJ9B7HjCjUTXHBKxgIv5EZ9lJNw8/xrMg7RoyDlH8/1xOZ5OMEkeC3id
- iAJ3X2Un
- 52hOgNhE+1nU/2pnRO65xzTVdIsCgO+6XPWL7GnJX1mbiMjy9aOkj/3RAYVV5TbA7YX4eS0M3KIIwdaVQ92gUUeoznKZKUl5aVJ2f5o8/9I0IUQT/Wr7SvRtZVX/CGpjFCdL9GGgbupOJnxdJjkQuIPc5yhoHmVX25P7HksXDgwRK5NP7SNn3/asvJsn0/4cPxShxHcfTu9WksbEwCUI8dU9HBdnjaODkEcwhbg1MgoW5al0bF120CLpDb8lxaH7HHEyqdRzgM5XXdMdW/4aFodCwtKBjYhx+T5qRPwtCE3ocfr0KHVspdDq4hsN0n1zEaxKXvbA5EQ02BRrob/EaKzLoVDZkn3mHp7y+akL6+VmoR5IrQznuQzSYzyD/1kxUob4/L0p4C7/wpzie6qSDOPEcxK99LSKV4gOucSbJgE0WIRSP8nWGre4BlA1zFO+v0i43VFIYvpcguzOGrsVsPz7iGLu5ZkPvQzNRQdtgqNzhQ0yWgApxF7GiM8VZH+ySQ0UQzC4Oij6PdiiOoP7zEiH7/vtd9g7ayoZZB7NcJZOuoqNEmOBO5zxeJsMEsgwvrSbQv4cLDf+Y9qW3jIOmO2PVFSZLWiFFFHiVTyAL274zb10MpMBDpaJb4B95ySYOEp5vFCS4oeSQZnF+fjOgSZAL8A==
+X-HE-Tag: 1795876030-265419
+X-HE-Meta: U2FsdGVkX19Cua7AFO3xzt+N6txzWoQL/7KVy60te2USEQCQktM8ma6CgJ/KuHCDRRl3DMO1LAnlqdts5spWnU+Pc3Nfe+TN33fjfXuL+SkwibwT4XWCaYscBGWmDhM4ZyOf1Wk+HovnzYZVPigl0AJCg9DbCndcLfBHw0+B2kqRe/BOO6xcyMjRD5Fw0hfhFJn2Y4tYvxf+uETkwx8h6k8dNQ8HgCP7tDeWGCzldVCbQsEOKl3r0fbnYZGz6uGHhYOL9hS2PsoR+JmutvZDerTqunFfiiHaR2aLdPbiGomQ6C6hnp/0XGn9ZkMnUeWHLIT6EdRn+a7nOs0Be09hvd9SOIlPO/TL3llMVQLlP9velFhyUhURAS3vogOAGV5PLMezV9d+3akuKNK4yldjpZMRd2d6NWdW0uO4YppWyrBspTKeYJ3CCD45sjFdlXfYucysZb95NS8nGEkC1v+EaDrFX/n6Qnuf/A/YVC4h651SRJv5ZplEF6/qkYBTceAlTzgGLnbCxuzhXch5XP6oktqVe6qBMOkZnofbCawXS62iplI05IqVbKdFk2IBweXwlAiJlZYUmPamdnqIBMbvHvm7RgFURPMMme33DoV+yAusPO9FRw/dfuRvnBKq+OheEDJKC0et0DBrYTmyNzogIZ6e9VORN0RjhmSjEVz4V3iFKL/ySvT7Z0tVaF3UHowrufi6PgS/odsHO+dsNLtLj2wdJAxeX+iVpCXnNNcmRrToPsDF5hw9564rv9GZ5YrCf61HGO+RtSOgB6FLWaYikwCVgPxY5uUZB9nwrX40fLDx+byEPFjmK3qK/6C+jeKrPTL4XQCKmvGJO6QQifEH2dixDGMKvCH/V/1X/hscGY3zRPpCiRs+IQN9CsjuohOv5SMi8acsBiahVUsqkAEqqaNwguyAnZQXJkn1WAnqMfAtB/yPxKyW59t69tcBYmvBzXanl09j0NpXKZhzdg7
+ 9xJcizyC
+ +W+SvuHP8VfsxkAYDwc30kjM8Geb3cZZHAZow4BwJc0PV44Z6EfLNxgxB2e+j13JVqUDEN6yFBWDNeEGPJ1omSUOdl8gCi/i8oQ7iMJejK3O2lUzaZ9ohJtjD6ELsA0fSYv3FqnBeP8WP08wGNkgM6Z+FgZofpOWuHIvhryMq3SBKUWt38IvkRPovRd3TiqQ5iBXBMB3Nn7HeYeTYyXRX9eOsKwToS278iCfqGYDNPzc0LfiHYO1amjT2a1s6MuKxQtAJro1ln4RiqeVSHOIYlkM9HmVW5mq0cfsfHZaUUOvuDUFjndPCtJ5+MaoL30OLLFU/VX7Nko1a2zDYQzl4hZ152jlUhwi5oFpwo/C1/pSrU1uJPr5HW8cflicS6PQDMu23xDSuvIlhyqKQ5ZE0bpOmG7ND8cUCs047Z/P6mhjDAb44SQPNK/QkrM5RY8pNAQGDa14zAILKDUSykn2oBKc0nzjLMDQPMwRW8joKT5HyTab1HvZzv5lVzOELM+xzni96upy3Hq1El+v2TfS7462qvdBARHnRJaPi6yj/eub6iHhfjxhqK9QXNQaPS+RuC9aTdi62FvLiSGk/mxdrkwMkOBjZy3Wzeuos0qP+PsmhrTTlwqzsEfo4zvJRQNDgSvRXjnhK314FeyZF4G7MNvgLmA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,11 +97,9 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026/11/24 23:36, SJ Park wrote:
-> Add a sysfs file, filter_report_type, under probe filter directory.  It
-> receives damon_report_type from the user.  Reuse
-> damon_sysfs_report_type_name struct for user keyword matching.  Move the
-> definition instead of forward declaration, as the code change is small
-> enough at this stage.
+> Accept user keyword "report_made" to probe filter type file.  Set the
+> damon_filter->type as REPORT_MADE for the input.  Setup
+> damon_filter->report_type with the filter_report_type user input.
 > 
 > Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 > Reviewed-by: Lian Wang <lianux.mm@gmail.com>
