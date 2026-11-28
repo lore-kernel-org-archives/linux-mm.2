@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DE79606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CF16606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giILd4la
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZypFNHP8
 Received: by kanga.kvack.org (Postfix)
-	id D331B6B05BA; Sat, 28 Nov 2026 14:00:50 -0500 (EST)
+	id 0621C6B05BB; Sat, 28 Nov 2026 14:00:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CE3F76B05BB; Sat, 28 Nov 2026 14:00:50 -0500 (EST)
+	id F061F6B05BC; Sat, 28 Nov 2026 14:00:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BACB36B05BC; Sat, 28 Nov 2026 14:00:50 -0500 (EST)
+	id D59E16B05BD; Sat, 28 Nov 2026 14:00:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9568C6B05BA
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:00:50 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 823891406E5
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:00:45 +0000 (UTC)
-X-FDA: 85485444450.09.E7A13DC
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8BA676B05BB
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:00:51 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 114691C3E0F
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:00:46 +0000 (UTC)
+X-FDA: 85485444492.05.B547EF4
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id E952B10000B
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:00:43 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=giILd4la;
+	by imf16.hostedemail.com (Postfix) with ESMTP id 5B1A8180006
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:00:44 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZypFNHP8;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1795892444;
-	b=saCjY0y11AT3GLEocv+zWxkNkgksCAes807qzO7IB25w5g+gf5hqD0VoJo/uQyLowhCtMo
-	tLadt03K+C9tPunjxDaE5As1KZ1kCmFipH7dM6ZWlT1+UJunf8X+aYChlNBOCpwYazpim9
-	v8v+1FgC7VrUpsvA4T9Jz/RpB5WO3Q0=
+	b=yS+sE5loNvGcqEN54PoFLCBnmhYH2HBUx+RzBteZ/eNFfG85M9AdEZUpiED74r9GOysMMI
+	DalBOFCkVdGrGaQ4qJpsXCk1tyrnkxv2+iVmnUPPHt1R7dAKWiTm7piQL2ATRWaqImpKXH
+	kjtTy1eEA3ZeAQbgM6bkIWA1YRoRiZc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1795892444;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qUZ1Sh0+x+PxUSd04DpLnU3Boe55h78UdXb2EcapTys=;
-	b=ytDRPNGCEECIAnut0JnXykOiJs/QNX3vAPTjstEa/RWBQNLZJ4dcHDpHmuRDp4+2kFJ9Q7
-	wprCu3U4RMYw9jaAFgD6hkIWo5XabcWNBbzGO3j3B9R2ks+a8H1rVds38U7eBoyoOmqyl0
-	Rf5kPjF5I4eBIF0/A4TId3Av/1eNqww=
+	bh=9U9C62lmOkyzoqlQRfq1910+hM/DPzph/zq/GHK+ls0=;
+	b=PggT50QhLWmRSKxCK4IdEewe8cqzGvuOwrh7AYc1zhPGjyFahDJeCz0LurCd00TyDsbaHZ
+	yhY+eYVCZndOkmXnfiop6CzucKjCt7igJWdREsH3cM1QOnDSECJooP7LD35128TilN07jy
+	cXuUSMLCA4EPmm1pwdWbUZ9YM/ikDZM=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=giILd4la;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZypFNHP8;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61B4040984
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7AD1F00893;
+	by sea.source.kernel.org (Postfix) with ESMTP id EFB0144EB4;
+	Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8C071F00897;
 	Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1795892442;
-	bh=qUZ1Sh0+x+PxUSd04DpLnU3Boe55h78UdXb2EcapTys=;
+	bh=9U9C62lmOkyzoqlQRfq1910+hM/DPzph/zq/GHK+ls0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=giILd4laJn1arNGe2gjeEkdUzhMop+yNprr6o/vG2XYa01P+WsX/oh/2Tr712+Npz
-	 kLiqMppcExF3Bykis+Ao1p6cwe9x/bDqgRh9fPY8YLWS4skkNkluOJDT8lDutveBil
-	 PPVFzEAwiEmE5x4Vn2kM8XB5m1x8QW2KVlOGzsddijAS7E9wh9uxgiexttaL0rMEvp
-	 wAKfYN9JEmYPGNFAi98PdnpFkpyt6z6GPqnBb4U5aJw2uTkEaVQRbcADAmB2dfU4Tr
-	 fo8ulXS99TheW0QgmuR8xWat1FFEFd7AuGHxAyMAjoMLxeratvPDZM9KmwtigF/0e3
-	 4vhhI4zHIgbhw==
+	b=ZypFNHP8baaBWJLByYKfEiC2xPS9489ZxO2ss64YtRBk+rvDFGKvuE4zx9l/fMN/E
+	 LtxUPZL+Wjx74NMJc9FGrTGllX43zlJJNReCFcH4JG/gLOF3P05hLgyv0eqKXraxis
+	 FVi+o1N4OA78Tr5QUPVDPqRPTqexqNCt1SLuvNmR4Ij8tvHAk6qNMTTgXv8LU1WOQN
+	 NE3CDRhHLR/vYxjqVXnBnnJNDAjC6fO4+jrrzxARzy+u+6pIhw9z+wycVMRavI9yd5
+	 d0UGYL/EhVYGFEMEbKQtqskJwipTL3oLIhztGUUqsEjp6FqOWNEWJtnDqtjZdVuJ3i
+	 eaYEkULYS/SDg==
 From: SJ Park <sj@kernel.org>
 To: 
 Cc: SJ Park <sj@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	damon@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: [RFC PATCH v4 5/7] selftests/damon/damos_apply_interval: remove unused variables
-Date: Sat, 28 Nov 2026 11:00:30 -0800
-Message-ID: <20261128190033.164440-6-sj@kernel.org>
+Subject: [RFC PATCH v4 7/7] mm/damon: update file intro comments to call DAMON just DAMON
+Date: Sat, 28 Nov 2026 11:00:32 -0800
+Message-ID: <20261128190033.164440-8-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128190033.164440-1-sj@kernel.org>
 References: <20261128190033.164440-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 7curpieipo93odohuammyuxwfmxwrqn5
+X-Rspamd-Queue-Id: 5B1A8180006
 X-Rspam-User:
-X-Stat-Signature: ttcpcrd1bsbujjg48hxwq9nwtib4gfnc
-X-Rspamd-Queue-Id: E952B10000B
-X-Rspamd-Server: rspam10
+X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795892443-747440
-X-HE-Meta: U2FsdGVkX1/iEXeaGMnNr1CEWI8UtWX45FFfmbp3SBx4xQAigFL5WUt5pBe26dspXyiAmNdYQfrfOhDXtLSaw5BPj9bU7wrhOrO0hSCTb6sN/OPz9o+iZ8MD+sI6cCPDusn+2Jz6GjHAjKQaq3XkGOwpsxcANXna34kHmzHLRGhNddst2xJXdzdw8pYObKhXwIW7pQbLRz0U47aw/zIYX6a70yLTtP3mqIPaRPJuSLKfRkbku+ZgnydKbrEObkSNTg+LUgnuPRgd6EA+T4B4m5CoT6Ve5fRu549sTs3vXhvz9yhkj9sdQDqt44A6TABj7kVxGRqQD0kNt59S0qJ7oliXcItC8LV08+4JPCSg7GcHVOwf0+B+lcetaNvcr2ww++MGHBsrJ6HG7p2UQImbsdEp/Z7dS47B5rVJx+OSMTXXNvHg5sL/ivUpno6ezkza+vdaupr6mynl/FrdZ4ueyBaDX/LffuG81zgjPvLG31expMY+IXO8DUMS8xXgvqGXDrAsqo2GjCSoKc6CV+KO+DfKbIwXPWgcp6yAGl7bX0rfvNng37hMvCzwW4MjqMZDw+ZXVfRP0AXVXuX5sqJh/msc3udNs8z5MAA+IlxjQJhOzOTZsXk4bCP9GzW/wiqGiSKXlz+L6THICzBK3Y9VnIxkzxG000XBEb1mJZE5br3npTSRpZPpJ1JcQYLzHYrffrCQ8Z4VHfAzw0GHSuNIb5fHy4GqjHhwZQo57CJuh7aJjTvu9WTMZZV8eRNd8tMBksw3/rxTgKR2N9x/vNtq7r0kfVcRr2Coc0PngWsshfHQQesJL9Ix8XIYOvJrmNx0fQ32DJ8mfAZ+s6V4UnqBa6maGI8z1oby+N5mBJOCSpjM0vrIr2MZctKsldqrzJBUd1RzgoDnME0Z1qvTHc60VUxN1O38byKL3wne9iB99wbFenQlM7Efy9WS2/ZEOF76pea/r3zopTSnNDCDKRn
- sBQBbmAA
- Xknr16HmpmZsaaolWXDGbqR5AYgys4Z8EeaQA/Bkajx/WmgTRc3iFSd/E3RifVW/d232249B6jgbTJ9xycshAZqeJAT9k1RXlO727QgtnPpQUyGRPbo/sewZ/cxNXbi+MNSLtuNh73EkAKP345W7Oj2ZJOIegyJEy8JjTW6Umo/MB3Cq8ne0xkO4ElzJq+I2E43M44l2ImpwTyIjaQ13EO8vm2SHFqyq6xPwh1lXS0TTpdmvj8E+R/PITPQvqBlcq7WYhKxdGpyuTsThwyOom/hYwgX9/jxLbxK/x8g/nBXtUW47W5hSRy+5eWaZxmLxEOGEGHwCzHZ2t38rt4l2as4PL093LKC2PegmkYBbn/qg6qly7K3DXwky1yh03SJr92DBzuThngxJuGN5FMteA0sbVOya6d+Qm/dVMjhsg9uXE8oB8VbP6q71fV+WHYe7Rp9V0k+lpBaT8OWtNr6fQiYdFMt+vQaimsswSocgAsTtUMwszpxvPoMl2Ba53YemImi9UDxjgBTsuoO/PNmb1e3gkKVM20YoO3uFEXxtUhvxR6+Qwl+fxwXxTkWfRPoeoZtvG
+X-HE-Tag: 1795892444-531341
+X-HE-Meta: U2FsdGVkX19ioI+uNO6RDGehe2Jxx4MxAnNfpYPJFrz/UrpLeKdH4wUcncHLadXOwNaw5yE61HXNLmQR881HMdtQjjC4oQW3ThkVQX74Q4WVSOnkEIayaPdpEmrJeQbgzmSI1/qa5pV/1ZrT1PfR6Cv9U3j5ESbYurTunQWXtmx4CfX0Y7rqqPy7N27nYxwBPsscWojzaEIHsRlbk8fkXKw/I2dKhZNRd5o3CG12bXB9SLoyjKKGAqnGPfzZQvaEPzh2gO0bjC7S/dV+E7QCrDSMwzIEG+C1TTCLmkdV5YmOIL58YT8f0N5QEn23BiVk6BgFCb5Q9GUmJVYr1dvf2wo7lBoaZ7B65AtbdIHkI5QU5QAMdPEVtaRBbM2k7gnabZkzIPzWOQ9EoIAB3z8Th3vmpnPwabvjCxl07xy2GeJkoxyEdfhBPcDipDpPx7/DBbihWrj2mX9YceG7SNjOvK7P719+t3ycF5RUOE0hSSay/FmUIQfciuYy7sq9UZuy7rHkXBSz6G2D+bQbRMhqJNB7jgFF1KS732DgLhC1jlfUSrtF4VyY6yKIsCWABKe4ix7iqery5QH1V4Gv0iOgs7vSQ9s8/t2LKfJ9hfBDSZ+djj+MZI4xbQhBSBTCB7XIDOcqQj8IiD7AvSpw3umYj525B+Hto8ERFSM8yeIaXUw/pd9t0TCs8sppa5QSttXYN1n+sPyeHEYWiUmHJ6TUWxW0N1lJ1uGhdlpqqPcTDawRh/NnxgvPdjsPAy9tvqfAoWu2Jcih2jO4cgRggjXATwRHFvdODfjePTJ54BewR3ct0QqfkVDSojjHdFtAln7VIFyDN/klpQ1qYEtr1XanuVxLWKBhz4nbcWnd94xvPUo6JSMZ/mFzRd7hFHz3gG3dShFT9ShjGKDNYOra0aOhsazz62hfouInNz9RaHNSFRBYCTqhSv4iouX+aw4hh2GH+VQ0cU+v9WdI2XNhdBk
+ wOiRAvm0
+ dizh3t//9jWHCkiO7dkZ/xPysitj2pVyonfefm1zWTJfKNIdcadEkrCIa8iRY0HU/NMj5aj1Nr7f/9DoUZmJS82ayfsT7d4RWDUEFgdhPPjCjhr/RoNTmbSGzx9lvKPrqnGef6hlWGrFDadcKfPq0UpADqjx1PLiohr1iKvEJLZNNh07nPNaimfdwRtHxEOGLtk15SYCrWocIRW7lztZwP0MEKjIxs7lwJazyHt1mJUQIJgQ0hjOvyqDOuCtQAQezpAnHLevIugkPLGUSDOqoYTMa6UhSVUOx+JwIQGg0qVTCP6+ORIsdbd65vukmBr+XxmDKngayBURiADdmNjqFihCmjWg7esHtLjPIC4tgprSBg2dRJSq2O2YJxTX/664OeoN1cLITXRRnt62Z0RVAd4OdNQITw61aUFPkaDzzhUlS6zcPuXf2w6y02o/5zrFD7YpSa5GhWk1qX6rGKnMQfbKq0w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,29 +95,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-wss_collected and nr_quota_exceeds in damos_apply_interval.py are
-assigned to but never used.  Remove.
-
-The issue is found using flake8.
+DAMON source file intro comments call DAMON as Data Access Monitor.
+Since the introduction of DAMOS, DAMON has been somewhat more than a
+Data Access Monitor.  Update the comments to call it just DAMON.  Also
+some of the comments are not appropriate.  Update those together.
 
 Signed-off-by: SJ Park <sj@kernel.org>
 ---
- tools/testing/selftests/damon/damos_apply_interval.py | 2 --
- 1 file changed, 2 deletions(-)
+ mm/damon/core.c              | 2 +-
+ mm/damon/ops-common.c        | 2 +-
+ mm/damon/ops-common.h        | 2 +-
+ mm/damon/tests/core-kunit.h  | 2 +-
+ mm/damon/tests/paddr-kunit.h | 2 +-
+ mm/damon/tests/sysfs-kunit.h | 2 +-
+ mm/damon/tests/vaddr-kunit.h | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-index 0bf7768b2006..0ad110be0fb9 100755
---- a/tools/testing/selftests/damon/damos_apply_interval.py
-+++ b/tools/testing/selftests/damon/damos_apply_interval.py
-@@ -42,8 +42,6 @@ def main():
-         print('kdamond start failed: %s' % err)
-         exit(1)
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index b791a2621bd6..fa32ebf7ad09 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * Data Access Monitor
++ * DAMON Core
+  */
  
--    wss_collected = []
--    nr_quota_exceeds = 0
-     while proc.poll() == None:
-         time.sleep(0.1)
-         err = kdamonds.kdamonds[0].update_schemes_stats()
+ #define pr_fmt(fmt) "damon: " fmt
+diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+index 2216a0023154..38720794c9fc 100644
+--- a/mm/damon/ops-common.c
++++ b/mm/damon/ops-common.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * Common Code for Data Access Monitoring
++ * Common Code for DAMON Operation Set
+  */
+ 
+ #include <linux/hugetlb.h>
+diff --git a/mm/damon/ops-common.h b/mm/damon/ops-common.h
+index ee2705825100..aabcf09ff501 100644
+--- a/mm/damon/ops-common.h
++++ b/mm/damon/ops-common.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Common Code for Data Access Monitoring
++ * Common Code for DAMON Operation Set
+  */
+ 
+ #include <linux/damon.h>
+diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
+index 4446574a3565..73c3bd6a9612 100644
+--- a/mm/damon/tests/core-kunit.h
++++ b/mm/damon/tests/core-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON Core Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_KUNIT_TEST
+diff --git a/mm/damon/tests/paddr-kunit.h b/mm/damon/tests/paddr-kunit.h
+index 2b11f0e67a12..547e1b3c989f 100644
+--- a/mm/damon/tests/paddr-kunit.h
++++ b/mm/damon/tests/paddr-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON Physical Address Space Operation Set Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_PADDR_KUNIT_TEST
+diff --git a/mm/damon/tests/sysfs-kunit.h b/mm/damon/tests/sysfs-kunit.h
+index 16373ba751db..c2bba2e01301 100644
+--- a/mm/damon/tests/sysfs-kunit.h
++++ b/mm/damon/tests/sysfs-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON sysfs Interface Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_SYSFS_KUNIT_TEST
+diff --git a/mm/damon/tests/vaddr-kunit.h b/mm/damon/tests/vaddr-kunit.h
+index d61b503e319a..979e459327bf 100644
+--- a/mm/damon/tests/vaddr-kunit.h
++++ b/mm/damon/tests/vaddr-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON Virtual Address Space Operation Set Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_VADDR_KUNIT_TEST
 -- 
 2.47.3
 
