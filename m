@@ -1,111 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A685606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 20:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50076606A321
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 20:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iy9J1gDM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqE0KswP
 Received: by kanga.kvack.org (Postfix)
-	id 4B5D16B05B5; Sat, 28 Nov 2026 15:15:20 -0500 (EST)
+	id 4C7186B05B0; Sat, 28 Nov 2026 15:39:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 48D0F6B05B6; Sat, 28 Nov 2026 15:15:20 -0500 (EST)
+	id 4777D6B05B1; Sat, 28 Nov 2026 15:39:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A3A46B05B7; Sat, 28 Nov 2026 15:15:20 -0500 (EST)
+	id 366266B05B2; Sat, 28 Nov 2026 15:39:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A94706B05B5
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 15:15:19 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 06BBC14072B
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 20:15:19 +0000 (UTC)
-X-FDA: 85485632358.22.DBB863D
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 163116B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 15:39:05 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 95338160556
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 20:39:04 +0000 (UTC)
+X-FDA: 85485692208.19.08BEB03
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 5A53710000F
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 20:15:17 +0000 (UTC)
+	by imf05.hostedemail.com (Postfix) with ESMTP id E05B7100008
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 20:39:02 +0000 (UTC)
 Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Iy9J1gDM;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AqE0KswP;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795896917;
-	b=581RJcVx6qpz1L3SR0hsXn1l4OMeKDal7RGH011pWJ0FFq6b3UjlTsq1MfqofwilPmZn0n
-	tlyBiO/I44Ixtf+brFthJRyjyhP8IoBtNRAnvy8WYzFHFiDzcyJMg8XDI+hV4eKU4J638Q
-	RYZw/fIWhfuU3eZAIoLpx4mxocRXXec=
+	t=1795898343;
+	b=Tl1FhQ0PvR3b05qMNRmiaolo9SEMWLUJfwwShRq5H8GOM5Opxs4GVgtGHdWd2skMkDqgB/
+	EnNvcH0O0EC0zORxbzbXRtQ+ejltfq5K/PIlwzB6dzsLLx1ZiLoSvRB3+6YU90k7Jb7mf2
+	luTAAGE1UPA3VTnJfMqhEVHko7jETLU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795896917;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1795898343;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HD2lmg+xzyF6h3SrOMmzz4uAR2tkrovuGIgL7PCTWZg=;
-	b=6LxuptXFGQ0J/H9hOuuMXljW6A/yCaLMZdySevp1I4++YuwpF4c8YM7JXlKQtcfv4Hm2XP
-	AXjTsj0/Bz1xV0BT3olw0VLYBTL3CbglY67EBCvDY2mZYSAW+ggtjkL7Wh0LpEwDmMLy3M
-	cHpfd69daWsuRnayvK/VJc08kLeJcgI=
+	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
+	b=EuIZC3WriKKIgKBKJ6QeDJ1C9IHQJyzOb65JQVztB+V+khPxxAQ783nEZugmL0u9hLaSMR
+	pyK0tlt4oYiiqok5PEYPYxz4zVh791EJYlTfy5XUI0LuPH73OS0CoM/11uy/2jiK5JOUj5
+	l0NqGaDr9kNcYYD53X44qHlWNY12E34=
 ARC-Authentication-Results: i=1;
 	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Iy9J1gDM;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AqE0KswP;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A98A940F09;
-	Sat, 28 Nov 2026 20:15:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4891F000C1;
-	Sat, 28 Nov 2026 20:15:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 5E24E41519;
+	Sat, 28 Nov 2026 20:39:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B9941F000C1;
+	Sat, 28 Nov 2026 20:39:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795896916;
-	bh=HD2lmg+xzyF6h3SrOMmzz4uAR2tkrovuGIgL7PCTWZg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Iy9J1gDMCveJ47BCa6nQ13Dko4rFKB03JevV7KZoCgBtpY8xVNwCzSsYiiSykcVj8
-	 aAKhGfJikLv3NUOYu3ElgfWPwNl7lx8ML6gM5bFa5zqxzGZeMZeqVgQko3FtH5bnoC
-	 pdde+3rdRNzulQQis5E9CP9yyF+aWAn5UVAe9CNIIvIHj5AipMQktVIZWEDN0PCEI0
-	 5Fw4BFYEZYR4cqsWhleD5aS0dtGFsC+AtSawsSzEQ69BKdH8JzaxqbuGfUQ5pfK7QQ
-	 B5WAeVr7h+77e3iVTz13gvELGK7zcG40B3NNJxCxYo+oDhVr0p929/6aTV1tH9dFaR
-	 RWBJKOgRAySxA==
-Message-ID: <sashiko-outbox-239015@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 10/10] context_tracking,x86: Quiesce kernel text
- patching IPIs when tracking CR3 switches
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Valentin Schneider" <vschneid@redhat.com>, linux-mm@kvack.org, x86@kernel.org
-Cc: =?utf-8?b?UGV0ZXIgWmlqbHN0cmEgKEludGVsKQ==?= <peterz@infradead.org>, "Nicolas
- Saenz Julienne" <nsaenzju@redhat.com>, "Thomas Gleixner" <tglx@linutronix.de>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, "H.
- Peter Anvin" <hpa@zytor.com>, "Andy Lutomirski" <luto@kernel.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Paolo
- Bonzini" <pbonzini@redhat.com>, "Arnd Bergmann" <arnd@arndb.de>, "Frederic
- Weisbecker" <frederic@kernel.org>, "Paul E. McKenney" <paulmck@kernel.org>, "Jason
- Baron" <jbaron@akamai.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ard
- Biesheuvel" <ardb@kernel.org>, "Sami Tolvanen" <samitolvanen@google.com>, "David
- S. Miller" <davem@davemloft.net>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>, "Joel
- Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett" <josh@joshtriplett.org>, "Boqun
- Feng" <boqun.feng@gmail.com>, "Uladzislau Rezki" <urezki@gmail.com>, "Mathieu
- Desnoyers" <mathieu.desnoyers@efficios.com>, "Mel Gorman" <mgorman@suse.de>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Masahiro Yamada" <masahiroy@kernel.org>, "Han
- Shen" <shenhan@google.com>, "Rik van Riel" <riel@surriel.com>, "Jann Horn" <jannh@google.com>, "Dan
- Carpenter" <dan.carpenter@linaro.org>, "Oleg Nesterov" <oleg@redhat.com>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Clark Williams" <williams@redhat.com>, "Tomas
- Glozar" <tglozar@redhat.com>, "Yair Podemsky" <ypodemsk@redhat.com>, "Marcelo
- Tosatti" <mtosatti@redhat.com>, "Daniel Wagner" <dwagner@suse.de>, "Petr
- Tesarik" <ptesarik@suse.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Dan
- Beimborn" <Dan.Beimborn@qube-rt.com>, "Pak Hung Vincent Chiu" <pak-hung.chiu@qube-rt.com>
-In-Reply-To: <20261127201221.434876-11-vschneid@redhat.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
- <20261127201221.434876-11-vschneid@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 20:15:13 +0000
-X-Rspamd-Queue-Id: 5A53710000F
-X-Stat-Signature: 8es811ipnpit7m6zg8aoafmmc1qr9bkn
+	s=k20260515; t=1795898341;
+	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AqE0KswPPPjxNTLA3Xf0ncqxNX42I99y2HzsWS9dmqN8f3E01TwlVpaYLHRRgb/JI
+	 mFx1+aEnJrUYDiW2YdRbCruH8cBHCes4U3Cq9gdUq4idVEY9l6TemZr+M6blBugM86
+	 wEBhXt2H6NdQRthvGkEfvH1zwBxhCbWoF5mMyO+cRm0+HYRBMIYr2q4bvZ3kSx9Pwa
+	 wI1nJ2ffOxnfYB6Anl2a+0lwOgKFyrhLEaWKeCq/CnYY2VMD5fAmBjZ5D/BQAOFepx
+	 j8ayR/peCwFX80sSYRQujuCFsEKUKlqVqPerlNMZgAxUovN6Q45n3pqoD+cRoUV757
+	 XHha9MnA+mnXw==
+Date: Sat, 28 Nov 2026 22:38:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
+	Jeff Layton <jlayton@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Message-ID: <aws74ZoYgKwql5q7@kernel.org>
+References: <20261122193539.3334213-1-jarkko@kernel.org>
+ <awYJnFNt9kkBqj59@kernel.org>
+ <awsVeNYhLWEhZYId@kernel.org>
+ <awsvKemo8ZZQGu7e@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awsvKemo8ZZQGu7e@kernel.org>
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: E05B7100008
 X-Rspam-User:
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1795896917-336145
-X-HE-Meta: U2FsdGVkX1+zvoZNZKfD3ilLOg9BOE99w1RCAvBW8WXqBok1gg7v2zaC9CgFGduIi4EgKZ4U0ws692D9FHXAkRe+T4fBcHh+e3XP8YEtfWacyCD2JIvsmD/YrzvySNl62AezTS4i1jMfuacxtRiC317Is3/jwmMr2IlD0fiE+39bdFGn09JQOtgcLfQcMqaGzeYf6JNSBcnMDyIUksBQbtb9/izVSloEE6kp14lxzVOTsBaorZVMOkKwqt/Vmm7Maf0GagjQS8FWyVyVQDItEzlMtWvihXiMiSNjkDdbbIDqPkUUV6LlJXEeLS6aWzxKyeB2ZqsNgcBYs7wBKaH9jV81P8EcfEWdSmvCTey0BX9j8fgCc4rzY3h4iuWgW3S759JCxnwnm2uECl1Oq/Mh7STKhw3p5CjYBJ9LHxIVLeEWpN7056ORnbIshLmAf+1Y+2aB0mLzZgMResTgOrIgeQOQcAlQRhkYuT5+lddceRgcqOwFrcIPBjV7f4+63q/lvHnBWapJoYTn8mVf/YfvlpOf8JNfi1Y+DfDOFMGpBlttF9VruhIxd6NKdhh8dgbHcYYH0UYy2c7gQXL4KIws/i1kh7L6x9e9WnOCyGjjiO4h6Ca8itG84iEU0qJD0wtZuWDjGPdg0WvpwvOt30O63ZmG1Ug4X2fq7DBs+XYBBVgqSkouNgkZ/alRX4BEAseqhEJmF1jjODyRhqHgdWYf8JkXOpt6a/UTGEmLU+f21y5MBYESKdDGHh0PlS3358G04cF9fs5mYOkCJUFKK+1OeB/k4NccY27WuTwTb5SnxuhQpzoRl8T5+3sMvgNqjJOggRArrVif6/leqFbaTk5i4N0Cd1umJOVfnF5fO5G/nhFixU1dPJNw0QSWBPzrJCyOLA5jBBW5Zk2NjLItKe8Y0unIhGuXO9bcWZncxQop8GNS6f+2FHeuLtJiC9jHHXO9OIx9sUaz0UX+RASH8TQ
- hNuJ+IyD
- eEANYGj/M1beGeiK7k/PYV7ApR/W9UxwoyTHbCK+Q8c1bXoM1yjP/6o5Sbl73QXbyuUtsJNitDxUUu2gdTrRK0LHaKNMXTAS47FagDgvYWPeuHiQKdzmHRUS3ZgMe4CG6+iwJw3GFQ5NI21K+EkivJFjb8Qs0uQieiJGslUDzeXbVfLcWa0aB2Q6S5iZcdQ23+iIM4NZaqfaA/nEgWFD7+QC5OibmkaPzodWFj2VlFx3LDDdKIIr3XninjzQrGG7KpEu35OpMf1ibFZvWtHHf57nhYZH/+lPQqOHquzW9tE5FU4xRe4+ezBIAMVT9oI8LcbwfkxOPmnuVaa96VWsHG13NR6yJCDZPZHbhMkWlyUWm+ozWmMForkJUXxmKTJLe7SeDtqjI+3p37RCjn8Yr3JXFCM7CEyUFfCvpxdYeCwAJD3O4HgiOOETDi0/HcmnYn33qHjBp23yfkxNz2q+1Zsr8BQdyg/gBF/1ABk4pzK8Jmi+GaFU0m8T+hGRXfSbZ9uNWR9oO+jzL69+zlrYseyQyuXLMPCH9N9W7bXF19akQniBo9gHgtr4mmwB/4KtxjDuEQk30uxftFGRg+yJMXU0NxJetDo/TkgMr14MtG8zvkB8QIwUxlb2INgqST6tIRIjpl4FMZe316SDXTfdmLv/kfTLhMoWeO9D3WAxz7Q2o4yPMgMb6u/ZXLXYKIH0uhobyY/m3GmZgej1DVinQ9r2SzpAf9qt498J9Zdl2RLm9H68fVJBpBr4NP2MeJ5mlzvbRnqpGzX7s29XsVEPDbgMis62uxGe4xG3ikJKffQrlDIqyCM9QRU37D2rKSS3iF6m0cA9bNt0MWZohofkP5JG8RfT6XIypODOvyzhVEhBh6hnAEa27D1Gk1gGY4VE2JTqTYNG30G/qjfGvjKy915JKWp5BOwb+8ZvSqd4xp4Xdp/AekSjP3FGl+lVbY0C+5Ef39RIAPcZZb4U084TIfoRybr6h
- buLdUIc2
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: hk49txcte8m95p9ddzy8459y6pg5813t
+X-HE-Tag: 1795898342-991785
+X-HE-Meta: U2FsdGVkX19qAfIM4ky5L78W00cgEwkeJ48EfPldd8JNXz20BhzhIVu5dNPcNT+V2RZNnQfGDc98eJvIEgyyE6lMNZkCJwkjVHpyQon7InIR8Rwzbg+driWScO4zeLl1It6fo67gnt2o/79L19q8/9aOphU0RvxuzQ2jFpEzI3VVgv1iDFotcket9uZvPCB4baSiKMY/RxYobdAMeakRLLsgQtuQB9C8g5DngCEiQjmkDcFuUwIxtwYcitmlgo20lrGETz7M/BFkLFbD3LimjpDF0D93i621I0oQq9xVHj61kcmB+pd0wplwidDAbxZsv0qVcMf6/dQ0dbVydD3o18pfW0anNa+WX/+95jCMHnapiMG9kToWacu5DXB9LFp/VNKEIy+gueu1oo9aGwC1CwOJemsVb70ER19XsfwePAEwt9VpdHWvKAmJUGSrrOSMxjHFrjMFCx1fJlZfkkJbiAAI/dQIF5TRoUutkKNBGvVfQc+AQdrm7e3Lmn3y+sKpAzVBwaowExBwBnK8c3fuIXt+lgzvMBxgemNujTJIjPm1WVP7Qdm5UqGNyyvgRONsaIbPsEL4sSlWpCuLeblVNWXHv/VCVCEMOb4blHg/Qk6IimmIDbI9cThOc4BkI8EIBj5r0sMcDxfu1nDFjyXIcYM3tTUUqkYgNyMfPBH7X9BdxQNm5Rv1OOKi+2EKXI/ozwmdtvAT2E5jSDXjeyJSadLQ5RSgDSxLRmUn4qx0Fngbr6BG6STvj+rg1vdw2cdjHNDEWM/q0SWL2cCNSwov+aU2ju0sYGpGcxH6NQbRaxq+bsV2EIOnqC1YgEwp8f4OmMG5ZDzGtL73kbqh7/+vYY0R+MgQjoJ8ymK3OvEWVsjTFscrq0xkTm753RSSRo4+6mypUA04hSUFIz2LN/clvSwImTG/jB8ux9xH9HZcValpU3goG7SU1lj34IhQZoLKYOdKl43uOjDS+ITU7sV
+ qkvCIJLe
+ CHzSRp0Gi897fAl9KNeNlivBYuBjkjyx4BP20/6CWvkJYI/KS2mtq2z4R7hvTa+EXts5NqCaUwtFW53Zu7WI/cXCqHZwTda/c5unerr9aDttmuUW4ILdXeH59NfO8s+04cumRvafK4Wetjgimj//172C2l4rjNm+OVBtooT/Ck8LZo2lHur5APcXwijabck2lFE0OxBYHUA9/y8Iw+AcAZ2gjvUmI5DzPwyDulFEoWUXiNG+aAsr2ciyyx7KjajBD/sY8+t36XJeBLedTCOUa9US7hcaUGew/NUT1pZNmzcTMnSft+bygz7FUI8PFy2GHi1SE4ygYBQWlQh/b85krmx1EqyFyV/5TFsORuIcDkDexQgQMI3g5EWs1/EQRuO7Ii9wsDknICFaLrETQEdfW+Me74j+pOxLk0j2AyOspX/78+H5Ncl1WlojWy72OgnuDEkJx/No7rOPJM38eLZzTBwRCLqqFpkyUywvdJfpP5FWh7ew=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,223 +118,55 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] x86/alternative: missed sync_core() IPI during NMI/IST in CR3
-  exit window
-- [High] x86/alternative: double fault when smp_text_poke_batch_finish()
-  patches entry
-- [High] x86/pti: user PTI page tables map pcpu_hot sharing
-  kernel_cr3_loaded page
---
+On Sat, Nov 28, 2026 at 09:44:46PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Nov 28, 2026 at 07:55:08PM +0200, Jarkko Sakkinen wrote:
+> > On Wed, Nov 25, 2026 at 12:03:08AM +0200, Jarkko Sakkinen wrote:
+> > > 1. Rebased RFC v7 patches with refined LSM support and fixes to the
+> > >    known issues as of today:
+> > >    https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=userland
+> > > 2. SystemD patches:
+> > >    https://github.com/jarkkojs/systemd/commits/userland/
+> > 
+> > Bubblewrap: https://github.com/jarkkojs/bubblewrap/commits/userland
+> > 
+> > README.md update explains all this:
+> > 
+> > 	When supported by the running kernel, bubblewrap opportunistically uses
+> > 	userns_set_idmap() to configure user namespace ID mappings and
+> > 	userland_open() with CLONE_INTO_USERLAND to populate the sandbox mount
+> > 	namespace directly without pivot_root(), falling back to
+> > 	/proc/<pid>/{uid_map,setgroups,gid_map} and classic namespace cloning
+> > 	otherwise.
+> > 
+> > Podman ought to be similar wiring as SystemD so that does not have as
+> > much demonstrative value (but would be equally trivial to accomplish).
+> 
+> README.md update for Podman:
+> 
+> 	On Linux kernels supporting `userns_set_idmap(2)` and
+> 	`userland_open(2)`, Podman opportunistically configures user namespace
+> 	ID mappings via `userns_set_idmap(2)` (falling back to
+> 	`/proc/<pid>/{setgroups,uid_map,gid_map}` otherwise) and provides a
+> 	built-in `userland` runtime (`--runtime=userland`, also used
+> 	opportunistically for default pod infra containers with private user
+> 	namespaces) that populates detached mount namespaces and spawns
+> 	container processes directly via `CLONE_INTO_USERLAND` without an
+> 	embryonic init process.
+> 
+> https://github.com/jarkkojs/podman/commits/userland/
 
-commit ec3303ea2095c7cee59dcdba3812d5ac034b296c
-Author: Valentin Schneider <vschneid@redhat.com>
+You can clearly build an engineering practice for integration,
+given that they all follow the same pattern and do not fight
+with the old world.
 
-context_tracking,x86: Quiesce kernel text patching IPIs when tracking CR3 s=
-witches
+These features clearly so signs of life so at least some of
+the feasible qualities should be part of Cells at minimum.
 
-This commit introduces smp_text_poke_sync_each_cpu_quiescable() to skip
-sending sync_core() IPIs to isolated CPUs that have kernel_cr3_loaded set
-to user mode, while falling back to broadcasting the IPI when patching
-.entry.text.
+That said, these features would WFM as they are. They cover
+the job. Not perfect but at least with ~2000 LOC there's a target
+fix instead having targets scattered everywhere in the kernel
+tree.
 
-> diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
-> index 582c6d8307d15..283c94394c0b9 100644
-> --- a/arch/x86/kernel/alternative.c
-> +++ b/arch/x86/kernel/alternative.c
-[ ... ]
-> @@ -2636,11 +2638,46 @@ static void do_sync_core(void *info)
->  	sync_core();
->  }
-> =20
-> +static void __smp_text_poke_sync_each_cpu(smp_cond_func_t cond_func)
-> +{
-> +	on_each_cpu_cond(cond_func, do_sync_core, NULL, 1);
-> +}
-> +
->  void smp_text_poke_sync_each_cpu(void)
->  {
-> -	on_each_cpu(do_sync_core, NULL, 1);
-> +	__smp_text_poke_sync_each_cpu(NULL);
->  }
-> =20
-> +#ifdef CONFIG_TRACK_CR3
-> +/*
-> + * This returns true if the IPI must be sent to @cpu;
-> + *
-> + * do that if @cpu is a housekeeping CPU, or if it is already executing
-> + * in kernelspace.
-> + */
-> +static bool kernel_cr3_poke_quiesce_cond(int cpu, void *info)
-> +{
-> +	if (housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE))
-> +		return true;
-> +
-> +	return atomic_read(&per_cpu(kernel_cr3_loaded, cpu)) & KERNEL_CR3_IN_KE=
-RNEL;
-> +}
-> +
-> +void smp_text_poke_sync_each_cpu_quiescable(void)
-> +{
-> +	/*
-> +	 * Pairs with the MOV CR3 serializing instruction in SWITCH_TO_KERNEL_C=
-R3
-> +	 *
-> +	 * Ensures any previous operations are visible on a remote CPU
-> +	 * entering the kernel and updating CR3, if this one decides to quiesce
-> +	 * the IPI.
-> +	 */
-> +	smp_mb();
-> +
-> +	__smp_text_poke_sync_each_cpu(kernel_cr3_poke_quiesce_cond);
-> +}
-> +#endif
-
-[Severity: High]
-Can kernel_cr3_poke_quiesce_cond() skip an isolated CPU while it is
-executing an NMI or IST handler in kernel mode?
-
-In commit "x86/mm/pti: Drive kernel_cr3_loaded", SWITCH_TO_USER_CR3 and
-PARANOID_RESTORE_CR3 clear kernel_cr3_loaded to KERNEL_CR3_IN_USER before
-writing the user page table value to %cr3:
-
-arch/x86/entry/calling.h:SWITCH_TO_USER_CR3
-	TRACK_CR3_KERNEL_EXIT
-	mov	%cr3, \scratch_reg
-    ...
-	mov	\scratch_reg, %cr3
-
-arch/x86/entry/calling.h:SAVE_AND_SWITCH_TO_KERNEL_CR3
-	bt	$PTI_USER_PGTABLE_BIT, \scratch_reg
-	jnc	.Ldone_\@
-
-	PARANOID_TRACK_CR3_KERNEL_ENTRY \scratch_reg \save_reg
-	ADJUST_KERNEL_CR3 \scratch_reg
-	movq	\scratch_reg, %cr3
-
-.Ldone_\@:
-
-If an NMI or IST exception arrives during that window, %cr3 still holds
-the kernel page table (PTI_USER_PGTABLE_BIT is 0):
-
-CPU0                              CPU1 (isolated)
-                                  SWITCH_TO_USER_CR3
-                                    TRACK_CR3_KERNEL_EXIT
-                                      kernel_cr3_loaded =3D 0
-                                    <NMI / IST>
-                                      paranoid_entry
-                                        SAVE_AND_SWITCH_TO_KERNEL_CR3
-                                          bt $PTI_USER_PGTABLE_BIT
-                                          jnc .Ldone
-                                      exc_nmi()
-smp_text_poke_batch_finish()
-  text_poke(...)
-  kernel_cr3_poke_quiesce_cond(1)
-    reads kernel_cr3_loaded =3D=3D 0
-    skips sync_core() IPI
-                                        executes patched kernel text
-                                          <-- unsynchronized icache
-
-Because SAVE_AND_SWITCH_TO_KERNEL_CR3 branches to .Ldone without setting
-KERNEL_CR3_IN_KERNEL or writing %cr3, CPU1 runs the entire NMI or IST C
-handler with kernel_cr3_loaded =3D=3D 0 and no serializing MOV CR3 on entry=
- or
-exit, so it can fetch partially patched instructions.
-
-[Severity: High]
-Does defining and mapping kernel_cr3_loaded in commit "x86/mm/pti:
-Introduce kernel_cr3_loaded" also expose pcpu_hot in user PTI page tables?
-
-arch/x86/mm/pti.c defines kernel_cr3_loaded with
-DEFINE_PER_CPU_PAGE_ALIGNED(atomic_t, kernel_cr3_loaded), which aligns the
-start of the 4-byte atomic_t to PAGE_SIZE in .data..percpu..page_aligned
-without padding its size to a full page.  Because arch/x86/mm/pti.o is the
-last object contributing to .data..percpu..page_aligned and PERCPU_INPUT()
-in include/asm-generic/vmlinux.lds.h only aligns the next section to a
-cacheline:
-
-include/asm-generic/vmlinux.lds.h:PERCPU_INPUT
-	*(.data..percpu..page_aligned)					\
-	. =3D ALIGN(cacheline);						\
-	__per_cpu_hot_start =3D .;					\
-	*(SORT_BY_ALIGNMENT(.data..percpu..hot.*))			\
-
-__per_cpu_hot_start (including pcpu_hot with __stack_chk_guard,
-current_task, and cpu_current_top_of_stack) is placed at offset 64 of the
-same 4KB page as kernel_cr3_loaded, and pti_clone_user_shared() maps that
-entire 4KB page into the user page tables.
-
-> @@ -2808,6 +2845,7 @@ noinstr int smp_text_poke_int3_handler(struct pt_re=
-gs *regs)
->   */
->  void smp_text_poke_batch_finish(void)
->  {
-> +	void (*sync_fn)(void) =3D smp_text_poke_sync_each_cpu_quiescable;
->  	unsigned char int3 =3D INT3_INSN_OPCODE;
->  	unsigned int i;
->  	int do_sync;
-> @@ -2844,11 +2882,20 @@ void smp_text_poke_batch_finish(void)
->  	 * First step: add a INT3 trap to the address that will be patched.
->  	 */
->  	for (i =3D 0; i < text_poke_array.nr_entries; i++) {
-> -		text_poke_array.vec[i].old =3D *(u8 *)text_poke_addr(&text_poke_array.=
-vec[i]);
-> -		text_poke(text_poke_addr(&text_poke_array.vec[i]), &int3, INT3_INSN_SI=
-ZE);
-> +		void *addr =3D text_poke_addr(&text_poke_array.vec[i]);
-> +
-> +		/*
-> +		 * There's no safe way to defer IPIs for patching text in
-> +		 * entry, record whether there is at least one such poke.
-> +		 */
-> +		if (is_kernel_entrytext((unsigned long)addr))
-> +			sync_fn =3D smp_text_poke_sync_each_cpu;
-> +
-> +		text_poke_array.vec[i].old =3D *((u8 *)addr);
-> +		text_poke(addr, &int3, INT3_INSN_SIZE);
->  	}
-> =20
-> -	smp_text_poke_sync_each_cpu();
-> +	sync_fn();
-
-[Severity: High]
-Can patching a static branch in .entry.text at runtime via
-smp_text_poke_batch_finish() cause a double fault on CPUs entering or
-exiting the kernel?
-
-When housekeeping_update() enables housekeeping_overridden at runtime (for
-example, when creating an isolated cpuset partition),
-smp_text_poke_batch_finish() writes INT3 (0xCC) to the static branch sites
-inside TRACK_CR3_KERNEL_ENTRY, TRACK_CR3_KERNEL_EXIT,
-PARANOID_TRACK_CR3_KERNEL_ENTRY, and PARANOID_TRACK_CR3_KERNEL_EXIT, and
-then broadcasts sync_fn():
-
-arch/x86/entry/entry_64.S:entry_SYSCALL_64
-	swapgs
-	movq	%rsp, PER_CPU_VAR(cpu_tss_rw + TSS_sp2)
-	SWITCH_TO_KERNEL_CR3 scratch_reg=3D%rsp
-	movq	PER_CPU_VAR(cpu_current_top_of_stack), %rsp
-
-arch/x86/entry/calling.h:SWITCH_TO_KERNEL_CR3
-	ALTERNATIVE "jmp .Lend_\@", "", X86_FEATURE_PTI
-	mov	%cr3, \scratch_reg
-	TRACK_CR3_KERNEL_ENTRY
-	ADJUST_KERNEL_CR3 \scratch_reg
-	mov	\scratch_reg, %cr3
-
-A CPU that hits this transient INT3 traps into asm_exc_int3 at CPL 0 while
-%cr3 still points to the user page tables (and in entry_SYSCALL_64 and
-entry_SYSCALL_compat, while %rsp holds the raw %cr3 value because X86_TRAP_=
-BP
-does not use an IST stack).  error_entry sees CS at CPL 0 and skips
-switching to the kernel CR3 or kernel GSBASE, so pushing the exception
-frame or calling exc_int3() faults immediately and escalates to a double
-fault.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261127201221.4348=
-76-1-vschneid@redhat.com?part=3D10
+Br, Jarkko
 
