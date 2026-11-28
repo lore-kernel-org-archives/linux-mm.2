@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11667606A321
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 22:54:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CD8F606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 22:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WRtNBxb3
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cmRfovmb
 Received: by kanga.kvack.org (Postfix)
-	id 055116B05B5; Sat, 28 Nov 2026 17:54:53 -0500 (EST)
+	id 7B03B6B05B0; Sat, 28 Nov 2026 17:58:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 02BC96B05B6; Sat, 28 Nov 2026 17:54:52 -0500 (EST)
+	id 787496B05B7; Sat, 28 Nov 2026 17:58:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E5DDC6B05B7; Sat, 28 Nov 2026 17:54:52 -0500 (EST)
+	id 675F16B05B8; Sat, 28 Nov 2026 17:58:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A1DE06B05B5
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 17:54:52 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0BE6240791
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:54:52 +0000 (UTC)
-X-FDA: 85486034424.28.C11DDF9
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 3E8CD4000A
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:54:50 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=WRtNBxb3;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 3A3056B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 17:58:36 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 92FBA1C410E
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:58:35 +0000 (UTC)
+X-FDA: 85486043790.04.C623BA9
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	by imf19.hostedemail.com (Postfix) with ESMTP id D2D331A000B
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:58:33 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=cmRfovmb;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf12.hostedemail.com: domain of rientjes@google.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=rientjes@google.com
+	spf=pass (imf19.hostedemail.com: domain of rientjes@google.com designates 209.85.214.174 as permitted sender) smtp.mailfrom=rientjes@google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795906490;
-	b=LutCU0kIPzve9U9ah9s4DUZcyr0pxiwvIOjsqGt77cgH3Ng4mpeOc52D6jmj6Sores9wEQ
-	UH3IMgEY3C7exnVMUtSViST5wMTmxoRGbZVr5nyXAY+xXmvnkq+uFgpOS0ez2WucSdyCrS
-	wSQfnoG4Q/RFMbvraVF0o4bYkVK8t/w=
+	t=1795906714;
+	b=fqxb+IWZAD/3ZZyujWFrkPmMT5mmYJIyFke6Pto+WFOJnwDXetQlBqa+vvzRdjeR6alRhn
+	bembyLTJmz36/9lUVBNthCc3xkiCd3BZyHuYEFrndgtuBxmdCgV1ywgstLC6YzS7oxg5VA
+	X6x3a9QS3VnwidCgDCTULxV1DmZ9SVE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795906490;
+	s=arc-20220608; t=1795906714;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=FWoGJyOOx8MBudK/SXFqYhSZuLve62rb6ctG2QCZRF0=;
-	b=DoAqNqDgVipM+CUD6sKl9U3RUwvv80bUlQ5l2FI3ARsvgOxZaGaE37mfLvNvUgql95yy0z
-	fZtFnUYDeQSqaswLSrYxLv1acIb5W/pURnuru/inHjqA9JcDBIU8vR5dKcn9FI4dX5huiv
-	7dZUC/vx/k4epS0vKIxq6+UbLjI3yqs=
+	 references:dkim-signature; bh=eZ/C0MjLctzDUF6Twskdb3vgozRB4N9gCenz5ZATy2M=;
+	b=onqoipn4H1Ss/wH8OZzRkJh3RGNSw1fXQYeivbNHNyEkJ4m+M9pUT5qRRzUyhKUND9CtaQ
+	bspiuIpF9mfnRLAr5NVvYroaNA7n5/KUvFJ4GBkYA/jil5pKQMhp1P3ks4qD5FZiEMJbeS
+	e/BE8vBbun8vbddMkNVKGZogzGBX9G4=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=WRtNBxb3;
+	imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=cmRfovmb;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf12.hostedemail.com: domain of rientjes@google.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=rientjes@google.com
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f048bc09d7so477955ad.0
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:54:49 -0800 (PST)
+	spf=pass (imf19.hostedemail.com: domain of rientjes@google.com designates 209.85.214.174 as permitted sender) smtp.mailfrom=rientjes@google.com
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2ee254f6eefso460065ad.0
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:58:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795906489; x=1796511289; darn=kvack.org;
+        d=google.com; s=20260707; t=1795906712; x=1796511512; darn=kvack.org;
         h=content-type:mime-version:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FWoGJyOOx8MBudK/SXFqYhSZuLve62rb6ctG2QCZRF0=;
-        b=WRtNBxb363ndvzHPIS1u/SQEd/nQfNt7wS74SLcad7YWa1k/yHGJWzbW1YvD/KBjht
-         LysKBj17T2n5Nh0UdIHR5lBgq35v+LweiKfMJZM6z34cKK7CFJ6KmGR3XALaafOIqjZl
-         muZWHt5ttyvI4SVzgAarjGJ+28Do4MHnFR4tsdqOVbRYUWgHRBtAF/1YZnGRl/ah76UU
-         VWz6VaauX0XvcNXgPjECVdQ219SERqJRLBZmC6D8UFYHmU0CN/aXJ9Tsq3HivJVgxm01
-         plIL+SApsOWgMEYlHflEtuT6In5Aw1CZPVpHTW4d1E0keKvkpCUExtikGTDkLy8l/5ug
-         fqbQ==
+        bh=eZ/C0MjLctzDUF6Twskdb3vgozRB4N9gCenz5ZATy2M=;
+        b=cmRfovmb4A9AAypCMNAZg+PgAfHGF0jkXFakIq4mY7IVrespmYLvTekVUcULS9Xune
+         A4xn+BYmHYldt+5YKSyPPqtz0+FfqfMt5M4FvZzAgaKFt4K6Y++C+jnSW22r/EohAFSZ
+         DMlNNT5nOBLm0XRBE6GHT0ba7NcjrdAQ9o3MY6OlYNpdX8mlBjYG5cNi+ifDA5Uty8I2
+         sh1eGVyql+O0AxLuGTfoxvPX6+K8EW5Xme517tzEVwVA1x9+JeZ4o1iKZ+Ai9IOySTSC
+         c+PBF5J1KRdZxYIfLGgg7RvgyIQEqZHt26tCSQyn336nGJogVwQt6H6XpM3cGKHQlIlT
+         DYoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795906489; x=1796511289;
+        d=1e100.net; s=20260707; t=1795906712; x=1796511512;
         h=content-type:mime-version:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=FWoGJyOOx8MBudK/SXFqYhSZuLve62rb6ctG2QCZRF0=;
-        b=w71yffK76XLkGhrw4vGIxeOuwIfJgFvKhTTLYFlkjrFPU3aHfEMawXSiCphIkMasK1
-         YTkt2tlSEae546M3mvQNwXEDdpA/vJFQoEmrDlQ0OMMfIh+m+H/OVLT3O+5JaNLxmPhL
-         5Q3Zwv4J1X7oZZZNFD2HeYED4haodfw3c61qnz6NVj4XDo/vNDx7yMa47juITBgcngtI
-         yc6tD6Gitcw3sk/dUXBexkorzb1w0Kz+bKt55IB2OOto1wgAzPCjohRcZKMqnn/E8nxs
-         zAvujyI7GN1zZHW2ZzPTGlG3m5rk04cVqTvQmwQLs4r3FtFYM32XZLU2J3+G6JFGWxQy
-         ok/g==
-X-Forwarded-Encrypted: i=1; AL+hErE0nwbkpNJ5DZ3eumc7esPCvnPpj9PPWg/LX+jVWKi9Nfn3M+CK20QIY8IJ8pLyyRaDP1YBnZvZrA==@kvack.org
-X-Gm-Message-State: APuU4Z/wGYNjDPlKu4UIKEGIX6DP0NceP6cYtoGYDSXAyAg/OZ+XFGO8
-	KuvY1m1bPiibGjsdFwXsGEuzuPuwBZztG13icaCu6ZGjAuIZjnrMwSthPnk4OYjugw==
-X-Gm-Gg: AZFdTZfQpYEr4kPlHeeRtCuz8NYbSURrhgHTk6tWq1iN+q5bB+Zx0Fon15JQoLEVzLf
-	w63sfZ7Zv3XTwIucIFZc44/+5k1RfV42l/SvdZQneoByG49QlbdQZ8Zn4rZeojISi7akgAgSxv+
-	XcZO11jbfqQew2jFTVDrTsPeW9PhL6yAVLMmyqEJ1Mx+GLtxWZk/41QrH8Qu8o/Fsbp8z0v226E
-	JcTK3VHLTKA2uOD5T+3TcD2YkR1UfzkOF2e9IOxeADxkWbzp6G6FjAR38mFeucnzKyq1LcdQY9U
-	HrK4CMNcXMiKtztvVVh41i/tUTzlVkoDvBklnON9N/OLtHArXe5kllpQ0IpwBn9XGjV+MdFCKLS
-	HBlHK+1nWHZjbvBshwDxqFG3Di6QA2f42XN3LeB8nkJvelzIrv6F8ECjqVb8j1WtCOseoc2rO1j
-	4EEfDN327sxCzJ3xxm/HO35Sel6fo1bZxZpR+y8O9y9M+xgj9Wt3a46NxPR+N+Aw0E6FT3NdjFt
-	0VUJSfS1LjZRoWOwnPpf8a2cewiQyFeAfM5PHpXRRBKQMmsTGVlp0O87dbhnu7iXiwXOPs74BJ8
-	yH57cUiu/lxCCrLayMuHsTcONe9EinL7dHHdoUgFTigYBGMyw2TYmKNxE65pY7a5EbNW5Hgnuu1
-	IsBfUkajhgn1DxbjRYKRWf9Yo6RWaOIxWFrB61kaK1f2+0UysVTNBmWoQ9C5Pv45XTn6MVlnzED
-	ed+UOUpsLvFO5aj1hY9bqJy8cUt2evUjQqxVgtxBjw/HWLGw==
-X-Received: by 2002:a17:902:f707:b0:2f0:4077:5eef with SMTP id d9443c01a7336-2f0666c5355mr26811245ad.13.1795906488402;
-        Sat, 28 Nov 2026 14:54:48 -0800 (PST)
+        bh=eZ/C0MjLctzDUF6Twskdb3vgozRB4N9gCenz5ZATy2M=;
+        b=erfCnJSu2cxAr+zIu/rT92a+aLDUuM8B44F75j741H6t9lip7xQrxqLJM4uctosFZy
+         H+qI264WlL75ugCfRfCcYdjRApI5/bdJzs9tq9KE1cWZ13brtPpVK0FojI5sNhNNQ5R+
+         UkFYHMTUWXug724oOuU0DbMkBgh8FqDN6rjWAYqmt81bHI5LuZeoW+T6pCGM12am7kj4
+         PCk0ZH49t8qtmh5lUi4saKHmiKfnXIJ9w+6LjDpsXIpI0dS2JLjkh/oc1adbdWbqOww8
+         YZGWNhxQoFsF1jCu/h7j+s6w6OvfrCQSfRknHcKjKwo6zUC0zE/SIqtWGgjDHPwbGoQY
+         Qn8w==
+X-Forwarded-Encrypted: i=1; AL+hErGGkhahcb+B6m08JYtZEv9AwQ3heMsD4hZ6G6wzX/Yrczsx9IYt2t77dQR0mhj/tu78ymMpnBccIg==@kvack.org
+X-Gm-Message-State: APuU4Z93LqEOTotpA1oilr0iGr4JGAP9gXiVgpuDx8iXDtW2vOmdKdGR
+	7CHIl+jRQMsbCIsDoi+jEMqSQ63OBEzm/uiAigbt4X9wrjnak8TLqY6i+Pbs/5SVnw==
+X-Gm-Gg: AZFdTZdGtRkJ7t+8loj9jhT4o1s9sacBV00aI30B8O6bwqVcjZDDM/gn06xxjMYdbzi
+	HR/ILihBdZGyOkU0P3tkw4/axUbOjz6BAlrp2L9+Vzdwg10YIQEYr3oHxxL2sKNWjgdUtz0Tibi
+	qHBD77Bov/rMrBDenRvH0euC7PU3CrHUwGCrOkYIvlImcSIaGHZVKEq8F0zgHC0JHaJevj28LA+
+	rlFwwGn8C2y14eqbHmYrC+RW5iZNxlANjNIdwddaVI7p9hR2eQMc+4h0IVxc+TXhGQtGyHwZieM
+	K7wZ3m3fIaKUGLGLSPBsc35sL0KEOOye31MKvi2gVMKw+lPa5q7kUg1hvTPWHBHDLtEZ6fxK6Je
+	PCH4rk5gQoz0UWhL0CJn+UTC8Wt0maUnyBvfYYkjOJQ6jqZXbqialUTVO5/qwY9exv5b/+IRicG
+	p5EQzx0q88Z6ngUqAaCUbhGdkoOkHRnwsneVGawbPZ0icfa3rA92rWWLQxnz26xhNHEeEr1ffQq
+	2Ydj+kPBUfnRd9Jr1EUecw0Js7UK+xIzKNh52h3KPhY+xlq3+ZxILS7WT6w87NL1tGHtKWtOnh3
+	dTR4yRLnUIj4ApDsXXhrsnvstY0RuDzEWz7lZZwDdDG92nkRBzf6PMPpYs/jj1A2wfRg2EYuKzj
+	uzKQMlH0cztSRh38NK/JHZxgzV29nJ1jRaSQc/xrXxWlsm3du+g+kZkSQ7siT/HADgAdJBCTTDy
+	Pthv3EUh5Yja6YO1mE9Q6Kk0oWsGx4pX1Bif3QEuHWDXfLT7pSamVtLygg2Co7O1nLvBho
+X-Received: by 2002:a17:902:d98f:b0:2ef:d8bd:38fa with SMTP id d9443c01a7336-2f0666fc5b2mr27465625ad.16.1795906711835;
+        Sat, 28 Nov 2026 14:58:31 -0800 (PST)
 Received: from [2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705] ([2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b420e1307csm44073179a91.7.2026.11.28.14.54.47
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm47629713a91.4.2026.11.28.14.58.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 14:54:47 -0800 (PST)
-Date: Sat, 28 Nov 2026 14:54:46 -0800 (PST)
+        Sat, 28 Nov 2026 14:58:31 -0800 (PST)
+Date: Sat, 28 Nov 2026 14:58:30 -0800 (PST)
 From: David Rientjes <rientjes@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
     "David Hildenbrand (Arm)" <david@kernel.org>, 
@@ -103,25 +103,25 @@ cc: Christoph Lameter <cl@gentwo.org>,
     Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
     Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
     linux-kernel@vger.kernel.org
-Subject: [patch resend 2/2] mm: slab_kunit: add synthetic benchmark for the
- slab allocator
-Message-ID: <f837d290-60bc-5d90-24b8-5e7fb08e0e08@google.com>
+Subject: [patch resend 1/2] mm: page_alloc_kunit: add synthetic benchmark
+ for the page allocator
+Message-ID: <4e414d2f-945e-cf5d-b9c6-2084d3950f5f@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: 3E8CD4000A
-X-Stat-Signature: rteice88rnbbewow9qp8rnuzq89ndryq
+X-Stat-Signature: rrans53jdna4oy9dd9sw48cjqtuwcteq
+X-Rspamd-Queue-Id: D2D331A000B
+X-Rspamd-Server: rspam06
 X-Rspam-User:
 X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1795906490-621622
-X-HE-Meta: U2FsdGVkX1+WSnTFZe4x3o3+q1mqTSlz3AP7v+P2f6KVTce/NMC9EgRHMW1AIlUYNsVDcbHdO2D3MzmzNVNY1PFepp2b2G9jYOUn8tmWVjnIvhUPepzXD1jP3PAj8vI2p/pAHduMGxdmNPxlfypE0HptPrgiwkMmeD0zHCZm8d8dqSCR9AwvZ1vfm93tmJcStgpTu7YhgBJAC7pT0z7pMdA0jmnVvHQ0qiqipPm8zeFJ3a426DeaNLUoTPXohtah6z4hIAFIuTbqmpBw4SNrw7QkqER9z5I3E8Y/nK4YlXy4EZRlMIDJG1d/ZFi0mW8/sJQpiE7isfvwK6eD75Q7zmlDtgVxAvdq9aQOBb/I52I/5lK6IubLO/3hliroHexcjPYVM2J9LqtHTYI0j10XIRIrpeTFFkb73jhjkPEow8jbocja9wUs8k8c5cSLbtFOibYoQj7CwqorCNZHdAGlfN8Dz95Dd3kmDLdtdSvWDf4EF73OGNR37qVOaZLDiiz48N19hbTdOO0AKvIbg1EWoHBoqFTaYKMUJNcMWOwqA6FpMgVQNfkdqF+vV2oamWqKZ9QInu2i/4sB0Q5XpAC7SbSpmUfbbujMwv+RXLTPbVMep+ygEx3A3lruUim3tu685VDHb1Mo7PXPzQoUcunAOKf3yt8KVeV7YUzu9NcBFf5hiygVrjkiLWGMoKZsvn6nJQhgfnX9MUzV5XjHVGqsUmW5dd+OVEhRXZiUWpcQkekWFamDmJFTysFlOGBeWnEVp4oBVUdfhMJj7ICNksu2HtQczewdkPHeWj03F8d18v7q8tvhM69hJCA3hzz7VDzw5xlCGn80DqVLLaUBb0VrEZE3lv9qwfKR/E/xLd4eXAq3tiqSiY/zwEiXV9IRofOWM731QjIpmcW141tlfr4qZUygvDo+rSBrTiRtVcXuV6PDHW7RPhiD/k2XatzseiWHb0q/FdE76wpfHZXac5r
- nIRxzbNE
- nXrpBN2EUUzyQVw/ayHCaPqf4TY91E4068Tv34MraZCyFGE6KLzpVEhi0mb6EW/HPbsxcXjsN3Urv8RSmnCi8T7QPfUPjGJvDZ0g8gJ+uc7CUq0GNfgKizfrSEffkgBfIri4K6CDYNb1kEpoMPcQry1zBWhVNCUVdcA+dLlWsy/Uz6fMiOrqdVm9yA7rtLS0EqsK8GjPwW76ZE4bAgyQ0BxmaJRxjMaoApmhIfrr5C5Joqg0SuWvy802iA9Jiezr9AHQHVYk5sCZ/l3SESiGAZH4CZ588YpEgqKYfCllJHGnCHRs0e/9LHXK3T4MMwIwBrjz+YzvNJT6luF2oiWw8H7b+LAbzrmlwtr63ASZYSjqQOxQ0ld8ybgO9bXQZt0DNwuvCuSGQENSCehtqE4oF5cQ1AZ0fQQ43tcNSQLH39VvrkwQ/40O68l2tAhNlSMoofsDhoW+RnmOs1AcfD8lqBWAtGe1TBnKXXEIhPoZ/6U0i9Ay9AbOTKY8VPU+fQwnIvWjzsX+Jbv1kRgq/fUxSGLAE5BQebJAgSMoUY31hS8CZWN9tiLm4VC/V4+AElTCbRtO0AnKy+YYAEv69bDdi+3A4iK4NTBQeDwvFqNttrB6+G3PC9rE2Y4ODX+XmyAX/DlJbEaNeG75cB/uiYYzEL5uZlydSdwm0aFcRaU7XabtUJn6yBh24Qp0unNdhrpC8+bs6r+g/s/ROMfDWwq/oNFSvW76Yr/xfe8Y0OtKtxzFM2+kdUZ5hu5eMetGKL4Ds6A4aKSHjH7tpt4d3nm6fz4yLPgAZal+gF1tCKTFYWCKClBj8bCaDU26lOw==
+X-HE-Tag: 1795906713-514434
+X-HE-Meta: U2FsdGVkX18IEjKG0N7IVtFUX6MPZvdRUHeR0xCAP5KObZWGUSBayeEvpTChOrOrCHB6aWfOOk0VI40P/TvGQMA2Df6VU9tu1q/r2ty1p4AmRCvK1ANvp3Yojdj1BfV1ie5MNiXx7m4MjYfgAOMlPKpEMQXgsn4wUdTDgZj77Qv+mZsI0kdbY/i8XMqP3ZdC3vdh80lKtlXWQJ51GpMxjFIxP0elW+dqGlWowiwiWR9cflOhR9esGVFwQ46aB+lSxbog6F3q/ivRGp0KclisFJqmCtZD2jJwwYcbOZ0gcHVSHJh+tYhrKcjGEUm6GI8ZXydoU0JLUnW2xuz+vqbqttpVwyWAAuhHVdPy6CQFSWEc5jvaJtQ2uh0dlnrYsRvycxiOZ0vZBPhJE9bzwsib3Vz00pHrq3tNvyn9bw4lxKyemrySBgbxb/hvjF4rVk5KNXcz2DsMh7qitfvvt1tyKxvCYKjJ9U+ZZM8MiOZ/6AUB1OGsb5DSlXyWIoo4qIjo9YJX8BCxLh/xXdu980y4LVEHANgpXJ/dv+kDSSt0uKzPPtTuOs2you0nyfKSYHoZF9tEFaT+9vmQgQIXXR80HnUEgNHLSme475pZuNYQmpYfT02dbNNkqlcWzFpQYvGq3bEi+NQUChgNpbAZ0Z2gIyc6OUWMZHLU7aUbi+l2pRR45iSf4zH90jYyoJqUbWG0UggZXyss9Mv+3MVXuq5/4x8eQ02J8E3cg/W29+pbW9VIGvpHcHakmP5pgldJaLa/UQyMstJRlyB1D0vZwIGT0GST3A6LtsxqRJYrENYHRFCPypz58kYMXXaP5aQaBBdBFblosWZnwFM5m0hwdAAP+WMzkRa9n9WkO9FXAcX9AT8yJnFsGXwQVlUlXYqaesEsJmmWos9UKKclA4QCP+49Fk6iM0GreXWVHWXmrpAy1/JaSRDfLbyMxF5iLK7zgMRntfAtc0eQWbMz/yH3PIe
+ sNvQhLBx
+ jcK1v/memvmpgbzPSJ6OL6EUOWM+Bb5nKjziEcZWNoQ1Soyd1n80g5+kTS6mAt2EfHZUpBudEZNhURkjBL56g6ASiqy7Bgz2Ir+5PSyksEDlesakeuABjc7Htlk7TM1gRuxtY1/Y+2ZgyV8KrsL8PYPTTRnj1Ak3jlUNLiINHieKIxVXu9PzK9KVOahHsJSqJTfXld1wIJBh3Yf2tCmmuDYwZOXcgTQtuUWhUlwlMVu4ocETzd76sn12/ZmEOfFUgZKU9Ok/hyncI0duHwikjhDYUeeAUIFHPKcdIajliGXGY3pcZ2bETPeSt/CIGp7+TjKk1eZwivmC+rmXbv/4EOiPfPmuQyGBmFZUXt19UKc9HSGE0U7gsJfIN5IZf6jd3GvhEGJIPkB4a8Q6YbsdSZzIg2U5LYI5PetZZHuFtzUva6Y0lj/ZwMOixXng0POFzcr2PgnTAovFsDTxCBiBWEA1JTS7lu1xL4hANdd+rrwlQSE4Ql82VXd1TUUiYJBMGPHWbsWntWV7QbI373GhJuc/3LIeSHuSIzYCBZlaNoJLhLEppxQkdnYNcK1BEnvtHz+0cf6r5dPk18FgHg0oKgzbUv8SP4pg0b8TPBpzGhEeFiRj228Yq8OOf1yaoUvsIz3kOP4rEDD0gUX0ra+X2jq1bSE19vjU+2lSEvywM9QblkMiAev6sOVG2Ho9BVQVnv/cpMwnSGxzvZsMERxR9SGGL7EOmW41ctqm0ygHictmfQ/0cQaNj0xpaZw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,11 +133,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Christoph Lameter <cl@gentwo.org>
 
 Add a synthetic benchmark that can be used to measure performance of the
-slab allocator.  This is used to analyze any improvements or regressions
-in kmalloc() and kfree(), which are used throughout the kernel in hot code
-paths.
+page allocator.  This is used to analyze any improvements or regressions
+in the allocation and free paths, which are among the hottest paths in MM.
 
-This is the third of three tests that measure the execution times of
+This is the second of three tests that measure the execution times of
 critical MM functions anticipated to be used by developers to measure the
 impact of any core changes that would end up causing workload performance
 issues.  Google has carried these tests internally and kept them updated
@@ -146,96 +145,85 @@ since Christoph posted them back in 2009 for this purpose.
 This can also be used to detect regressions over time, from kernel
 version to kernel version, independent of development use cases.
 
-The benchmark covers, for kmalloc object sizes that are powers of two:
+The benchmark covers, for each page order:
 
- - allocating a batch of objects and then freeing them, from a single
-   thread
- - allocating and immediately freeing an object, from a single thread
+ - allocating a batch of pages and then freeing them, from a single thread
+ - allocating and immediately freeing a page, from a single thread
  - both of the above concurrently on all online CPUs
- - allocating objects on all CPUs but one and freeing them all from that
+ - allocating pages on all CPUs but one and freeing them all from that
    one CPU (remote free)
- - allocating objects on one CPU while all other CPUs concurrently free
-   them (1 alloc N free)
 
 Allocations use __GFP_NORETRY | __GFP_NOWARN so that the benchmark does not
 invoke the oom killer on small systems; if memory runs out, the results
-are reported for the objects that could be allocated.
+are reported for the pages that could be allocated.
 
-This is a performance benchmark and is complementary to the functional
-tests in lib/tests/slub_kunit.c.
-
-The test is run by KUnit or doing modprobe slab_kunit directly.
+The test is run by KUnit or doing modprobe page_alloc_kunit directly.
 
 Sample output (abbreviated):
  KTAP version 1
  1..1
      KTAP version 1
-     # Subtest: slab
-     # module: slab_kunit
-     1..6
-     # slab_test_kmalloc_then_kfree: size 8: 10000 ops: kmalloc -> 996 cycles (248 ns/op), kfree -> 449 cycles (111 ns/op)
+     # Subtest: page_alloc
+     # module: page_alloc_kunit
+     1..5
+     # page_alloc_test_alloc_then_free: order 0: 1000 ops: alloc_pages -> 4074 cycles (1008 ns/op), __free_pages -> 1240 cycles (298 ns/op)
      ...
-     ok 1 slab_test_kmalloc_then_kfree
-     # slab_test_kmalloc_kfree_pair: size 8: 10000 ops: kmalloc/kfree pair -> 832 cycles (206 ns/op)
+     ok 1 page_alloc_test_alloc_then_free
+     # page_alloc_test_alloc_free_pair: order 0: 1000 ops: alloc/free pair -> 3036 cycles (746 ns/op)
      ...
-     ok 2 slab_test_kmalloc_kfree_pair
-     # slab_test_concurrent_kmalloc_then_kfree: size 8: 4 cpus, 40000 ops: kmalloc -> 951 cycles (236 ns/op), kfree -> 530 cycles (131 ns/op)
+     ok 2 page_alloc_test_alloc_free_pair
+     # page_alloc_test_concurrent_alloc_then_free: order 0: 4 cpus, 4000 ops: alloc_pages -> 4880 cycles (1208 ns/op), __free_pages -> 4832 cycles (1171 ns/op)
      ...
-     ok 3 slab_test_concurrent_kmalloc_then_kfree
-     # slab_test_concurrent_kmalloc_kfree_pair: size 8: 4 cpus, 40000 ops: kmalloc/kfree pair -> 1071 cycles (263 ns/op)
+     ok 3 page_alloc_test_concurrent_alloc_then_free
+     # page_alloc_test_concurrent_alloc_free_pair: order 0: 4 cpus, 4000 ops: alloc/free pair -> 3695 cycles (892 ns/op)
      ...
-     ok 4 slab_test_concurrent_kmalloc_kfree_pair
-     # slab_test_remote_free: size 8: 4 cpus, 30000 ops: kmalloc -> 1118 cycles (280 ns/op), remote kfree -> 420 cycles (103 ns/op)
+     ok 4 page_alloc_test_concurrent_alloc_free_pair
+     # page_alloc_test_remote_free: order 0: 4 cpus, 3000 ops: alloc_pages -> 5763 cycles (1442 ns/op), remote __free_pages -> 1707 cycles (414 ns/op)
      ...
-     ok 5 slab_test_remote_free
-     # slab_test_alloc_n_free: size 8: 4 cpus, 30000 ops: kmalloc -> 902 cycles (223 ns/op), remote wait+kfree -> 2705 cycles (665 ns/op)
-     ...
-     ok 6 slab_test_alloc_n_free
- # slab: pass:6 fail:0 skip:0 total:6
- # Totals: pass:6 fail:0 skip:0 total:6
- ok 1 slab
+     ok 5 page_alloc_test_remote_free
+ # page_alloc: pass:5 fail:0 skip:0 total:5
+ # Totals: pass:5 fail:0 skip:0 total:5
+ ok 1 page_alloc
 
 Signed-off-by: Christoph Lameter <cl@gentwo.org>
 Signed-off-by: David Rientjes <rientjes@google.com>
 ---
- MAINTAINERS           |   1 +
- mm/Kconfig            |  14 +
- mm/Makefile           |   1 +
- mm/tests/slab_kunit.c | 614 ++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 630 insertions(+)
- create mode 100644 mm/tests/slab_kunit.c
+ MAINTAINERS                 |   1 +
+ mm/Kconfig                  |  12 +
+ mm/Makefile                 |   1 +
+ mm/tests/page_alloc_kunit.c | 490 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 504 insertions(+)
+ create mode 100644 mm/tests/page_alloc_kunit.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 8747eff14532..b38d38916e46 100644
+index cc8e9dc4c98f..8747eff14532 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -18012,6 +18012,7 @@ F:	mm/mempool.c
- F:	mm/slab.h
- F:	mm/slab_common.c
- F:	mm/slub.c
-+F:	mm/tests/slab_kunit.c
- F:	scripts/gdb/linux/slab.py
- F:	tools/cgroup/memcg_slabinfo.py
- F:	tools/include/linux/slab.h
+@@ -17927,6 +17927,7 @@ F:	mm/page_reporting.h
+ F:	mm/show_mem.c
+ F:	mm/shuffle.c
+ F:	mm/shuffle.h
++F:	mm/tests/page_alloc_kunit.c
+ F:	scripts/gdb/linux/page_owner.py
+ F:	tools/mm/page_owner_filter.c
+ F:	tools/mm/page_owner_sort.c
 diff --git a/mm/Kconfig b/mm/Kconfig
-index 1fa0c824fbe9..0cfdf3dac0f0 100644
+index d6131fb7c1e6..1fa0c824fbe9 100644
 --- a/mm/Kconfig
 +++ b/mm/Kconfig
-@@ -1504,6 +1504,20 @@ config PAGE_ALLOC_KUNIT_TEST
+@@ -1492,6 +1492,18 @@ config VMSTAT_KUNIT_TEST
  
  	  If unsure, say N.
  
-+config SLAB_KUNIT_TEST
-+	tristate "KUnit test for the slab allocator" if !KUNIT_ALL_TESTS
++config PAGE_ALLOC_KUNIT_TEST
++	tristate "KUnit test for the page allocator" if !KUNIT_ALL_TESTS
 +	depends on KUNIT
 +	default KUNIT_ALL_TESTS
 +	help
 +	  Enable this option to test and benchmark the performance of the
-+	  slab allocator: allocating and freeing kmalloc objects of various
-+	  sizes from a single thread, concurrently on all CPUs, and freeing
-+	  objects on a different CPU than the one that allocated them.
-+
-+	  For functional tests of the slab allocator, see SLUB_KUNIT_TEST.
++	  page allocator: allocating and freeing pages of each order from a
++	  single thread, concurrently on all CPUs, and freeing pages on a
++	  different CPU than the one that allocated them.
 +
 +	  If unsure, say N.
 +
@@ -243,24 +231,24 @@ index 1fa0c824fbe9..0cfdf3dac0f0 100644
  	bool
  
 diff --git a/mm/Makefile b/mm/Makefile
-index 9e0c4c6c6cbb..11b695539357 100644
+index f49994e61b03..9e0c4c6c6cbb 100644
 --- a/mm/Makefile
 +++ b/mm/Makefile
-@@ -151,4 +151,5 @@ obj-$(CONFIG_TMPFS_QUOTA) += shmem_quota.o
+@@ -150,4 +150,5 @@ obj-$(CONFIG_EXECMEM) += execmem.o
+ obj-$(CONFIG_TMPFS_QUOTA) += shmem_quota.o
  obj-$(CONFIG_LAZY_MMU_MODE_KUNIT_TEST) += tests/lazy_mmu_mode_kunit.o
  obj-$(CONFIG_VMSTAT_KUNIT_TEST) += tests/vmstat_kunit.o
- obj-$(CONFIG_PAGE_ALLOC_KUNIT_TEST) += tests/page_alloc_kunit.o
-+obj-$(CONFIG_SLAB_KUNIT_TEST) += tests/slab_kunit.o
++obj-$(CONFIG_PAGE_ALLOC_KUNIT_TEST) += tests/page_alloc_kunit.o
  obj-$(CONFIG_MEM_ALLOC_PROFILING) += alloc_tag.o
-diff --git a/mm/tests/slab_kunit.c b/mm/tests/slab_kunit.c
+diff --git a/mm/tests/page_alloc_kunit.c b/mm/tests/page_alloc_kunit.c
 new file mode 100644
-index 000000000000..7aae29196fd3
+index 000000000000..3cb78514c060
 --- /dev/null
-+++ b/mm/tests/slab_kunit.c
-@@ -0,0 +1,614 @@
++++ b/mm/tests/page_alloc_kunit.c
+@@ -0,0 +1,490 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
-+ * KUnit synthetic performance benchmark for the slab allocator.
++ * KUnit synthetic performance benchmark for the page allocator.
 + *
 + * (C) 2009 Linux Foundation, Christoph Lameter <cl@gentwo.org>
 + * (C) 2026 Google LLC, David Rientjes <rientjes@google.com>
@@ -270,6 +258,7 @@ index 000000000000..7aae29196fd3
 +#include <linux/cpu.h>
 +#include <linux/cpumask.h>
 +#include <linux/err.h>
++#include <linux/gfp.h>
 +#include <linux/kthread.h>
 +#include <linux/ktime.h>
 +#include <linux/math64.h>
@@ -281,20 +270,16 @@ index 000000000000..7aae29196fd3
 +#include <linux/timex.h>
 +#include <linux/topology.h>
 +
-+#define TEST_COUNT 10000
++#define TEST_COUNT 1000
 +
-+/* Object sizes used by the single threaded tests */
-+#define TEST_MIN_SIZE 8
-+#define TEST_MAX_SIZE (PAGE_SIZE << 2)
-+
-+/* Largest object size used by the concurrent tests, which run on every CPU */
-+#define CONCURRENT_MAX_SIZE PAGE_SIZE
++/* Highest order used by the concurrent tests, which allocate on every CPU. */
++#define CONCURRENT_MAX_ORDER min(5, MAX_PAGE_ORDER)
 +
 +/*
 + * This is a benchmark, not a stress test: fail the allocation rather than
 + * retry hard or invoke the oom killer if the system is short on memory.
 + */
-+#define TEST_GFP (GFP_KERNEL | __GFP_NOWARN | __GFP_NORETRY)
++#define TEST_GFP (GFP_KERNEL | __GFP_COMP | __GFP_NOWARN | __GFP_NORETRY)
 +
 +#define BENCH_FMT_LEN 48
 +
@@ -344,82 +329,78 @@ index 000000000000..7aae29196fd3
 +}
 +
 +/*
-+ * Test 1: Allocate TEST_COUNT objects of each size, then free them all.
++ * Test 1: Allocate TEST_COUNT pages of each order, then free them all.
 + */
-+static void slab_test_kmalloc_then_kfree(struct kunit *test)
++static void page_alloc_test_alloc_then_free(struct kunit *test)
 +{
 +	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
 +	struct bench_stat alloc, free;
++	struct page **pages;
++	unsigned int order;
 +	unsigned int nr, i;
-+	size_t size;
-+	u8 **objs;
 +
-+	objs = kunit_kcalloc(test, TEST_COUNT, sizeof(*objs), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, objs);
++	pages = kunit_kcalloc(test, TEST_COUNT, sizeof(*pages), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, pages);
 +
-+	for (size = TEST_MIN_SIZE; size <= TEST_MAX_SIZE; size <<= 1) {
++	for (order = 0; order <= MAX_PAGE_ORDER; order++) {
 +		bench_start(&alloc);
 +		for (nr = 0; nr < TEST_COUNT; nr++) {
-+			u8 *p = kmalloc(size, TEST_GFP);
++			struct page *page = alloc_pages(TEST_GFP, order);
 +
-+			if (!p)
++			if (!page)
 +				break;
 +
-+			/* Use object */
-+			*p = 22;
-+			objs[nr] = p;
++			/* Touch page */
++			memset(page_address(page), 22, 4);
++			pages[nr] = page;
 +		}
 +		bench_stop(&alloc, nr);
 +
 +		bench_start(&free);
-+		for (i = 0; i < nr; i++) {
-+			u8 *p = objs[i];
-+
-+			*p = 23;
-+			kfree(p);
-+		}
++		for (i = 0; i < nr; i++)
++			__free_pages(pages[i], order);
 +		bench_stop(&free, nr);
 +
 +		if (!nr) {
-+			kunit_info(test, "size %zu: unable to allocate objects\n", size);
++			kunit_info(test, "order %u: unable to allocate pages\n", order);
 +			continue;
 +		}
 +
-+		kunit_info(test, "size %zu: %u ops: kmalloc -> %s, kfree -> %s\n",
-+			   size, nr, bench_fmt(alloc_buf, &alloc),
++		kunit_info(test, "order %u: %u ops: alloc_pages -> %s, __free_pages -> %s\n",
++			   order, nr, bench_fmt(alloc_buf, &alloc),
 +			   bench_fmt(free_buf, &free));
 +	}
 +}
 +
 +/*
-+ * Test 2: Allocate an object of each size and immediately free it, TEST_COUNT
++ * Test 2: Allocate a page of each order and immediately free it, TEST_COUNT
 + * times.
 + */
-+static void slab_test_kmalloc_kfree_pair(struct kunit *test)
++static void page_alloc_test_alloc_free_pair(struct kunit *test)
 +{
 +	char buf[BENCH_FMT_LEN];
 +	struct bench_stat pair;
++	unsigned int order;
 +	unsigned int nr;
-+	size_t size;
 +
-+	for (size = TEST_MIN_SIZE; size <= TEST_MAX_SIZE; size <<= 1) {
++	for (order = 0; order <= MAX_PAGE_ORDER; order++) {
 +		bench_start(&pair);
 +		for (nr = 0; nr < TEST_COUNT; nr++) {
-+			u8 *p = kmalloc(size, TEST_GFP);
++			struct page *page = alloc_pages(TEST_GFP, order);
 +
-+			if (!p)
++			if (!page)
 +				break;
-+			kfree(p);
++			__free_pages(page, order);
 +		}
 +		bench_stop(&pair, nr);
 +
 +		if (!nr) {
-+			kunit_info(test, "size %zu: unable to allocate objects\n", size);
++			kunit_info(test, "order %u: unable to allocate pages\n", order);
 +			continue;
 +		}
 +
-+		kunit_info(test, "size %zu: %u ops: kmalloc/kfree pair -> %s\n",
-+			   size, nr, bench_fmt(buf, &pair));
++		kunit_info(test, "order %u: %u ops: alloc/free pair -> %s\n",
++			   order, nr, bench_fmt(buf, &pair));
 +	}
 +}
 +
@@ -428,24 +409,23 @@ index 000000000000..7aae29196fd3
 + * run phase 1 at the same time and, once every thread has completed it, run
 + * phase 2 at the same time.
 + */
-+struct slab_ctx;
++struct page_alloc_ctx;
 +
-+struct slab_thread {
-+	struct slab_ctx *ctx;
++struct page_alloc_thread {
++	struct page_alloc_ctx *ctx;
 +	struct task_struct *task;
 +	unsigned int cpu;
-+	u8 **objs;
++	struct page **pages;
 +	struct bench_stat alloc;
 +	struct bench_stat free;
 +};
 +
-+struct slab_ctx {
-+	struct slab_thread *threads;	/* indexed by CPU */
-+	void (*phase1)(struct slab_thread *t);
-+	void (*phase2)(struct slab_thread *t);
-+	size_t size;
-+	unsigned int single_cpu;	/* CPU with a special role, if any */
-+	bool producer_done;		/* 1 alloc N free only */
++struct page_alloc_ctx {
++	struct page_alloc_thread *threads;	/* indexed by CPU */
++	void (*phase1)(struct page_alloc_thread *t);
++	void (*phase2)(struct page_alloc_thread *t);
++	unsigned int order;
++	unsigned int free_cpu;	/* CPU doing the frees for remote free */
 +	struct completion ready;
 +	struct completion start1;
 +	struct completion done1;
@@ -453,179 +433,96 @@ index 000000000000..7aae29196fd3
 +};
 +
 +/*
-+ * Allocate TEST_COUNT objects and later free them all again.
++ * Allocate TEST_COUNT pages and later free them all again.
 + */
-+static void kmalloc_then_kfree_phase1(struct slab_thread *t)
++static void alloc_then_free_phase1(struct page_alloc_thread *t)
 +{
 +	unsigned int nr;
 +
 +	bench_start(&t->alloc);
 +	for (nr = 0; nr < TEST_COUNT; nr++) {
-+		u8 *p = kmalloc(t->ctx->size, TEST_GFP);
++		struct page *page = alloc_pages(TEST_GFP, t->ctx->order);
 +
-+		if (!p)
++		if (!page)
 +			break;
 +
-+		/* Use object */
-+		*p = 14;
-+		t->objs[nr] = p;
++		/* Touch page */
++		memset(page_address(page), 14, 4);
++		t->pages[nr] = page;
 +	}
 +	bench_stop(&t->alloc, nr);
 +}
 +
-+static void kmalloc_then_kfree_phase2(struct slab_thread *t)
++static void alloc_then_free_phase2(struct page_alloc_thread *t)
 +{
 +	unsigned int nr = t->alloc.ops;
 +	unsigned int i;
 +
 +	bench_start(&t->free);
-+	for (i = 0; i < nr; i++) {
-+		u8 *p = t->objs[i];
-+
-+		*p = 13;
-+		kfree(p);
-+	}
++	for (i = 0; i < nr; i++)
++		__free_pages(t->pages[i], t->ctx->order);
 +	bench_stop(&t->free, nr);
 +}
 +
 +/*
-+ * Allocate an object and immediately free it, TEST_COUNT times.
++ * Allocate a page and immediately free it, TEST_COUNT times.
 + */
-+static void kmalloc_kfree_pair_phase1(struct slab_thread *t)
++static void alloc_free_pair_phase1(struct page_alloc_thread *t)
 +{
 +	unsigned int nr;
 +
 +	bench_start(&t->alloc);
 +	for (nr = 0; nr < TEST_COUNT; nr++) {
-+		u8 *p = kmalloc(t->ctx->size, TEST_GFP);
++		struct page *page = alloc_pages(TEST_GFP, t->ctx->order);
 +
-+		if (!p)
++		if (!page)
 +			break;
 +
-+		/* Use object */
-+		*p = 12;
-+		kfree(p);
++		/* Touch page */
++		memset(page_address(page), 12, 4);
++		__free_pages(page, t->ctx->order);
 +	}
 +	bench_stop(&t->alloc, nr);
 +}
 +
 +/*
-+ * Allocate TEST_COUNT objects on every CPU except one, and then free all of
-+ * the objects from that one CPU.
++ * Allocate TEST_COUNT pages on every CPU except one, and then free all of the
++ * pages from that one CPU.
 + */
-+static void remote_free_phase1(struct slab_thread *t)
++static void remote_free_phase1(struct page_alloc_thread *t)
 +{
 +	/* Perform no allocations on the freeing CPU */
-+	if (t->cpu == t->ctx->single_cpu)
++	if (t->cpu == t->ctx->free_cpu)
 +		return;
 +
-+	kmalloc_then_kfree_phase1(t);
++	alloc_then_free_phase1(t);
 +}
 +
-+static void remote_free_phase2(struct slab_thread *t)
++static void remote_free_phase2(struct page_alloc_thread *t)
 +{
-+	struct slab_ctx *ctx = t->ctx;
++	struct page_alloc_ctx *ctx = t->ctx;
 +	unsigned int nr = 0;
 +	unsigned int cpu, i;
 +
 +	/* All frees are completed on a single CPU */
-+	if (t->cpu != ctx->single_cpu)
++	if (t->cpu != ctx->free_cpu)
 +		return;
 +
 +	bench_start(&t->free);
 +	for_each_online_cpu(cpu) {
-+		struct slab_thread *remote = &ctx->threads[cpu];
++		struct page_alloc_thread *remote = &ctx->threads[cpu];
 +
-+		for (i = 0; i < remote->alloc.ops; i++) {
-+			u8 *p = remote->objs[i];
-+
-+			*p = 16;
-+			kfree(p);
-+		}
++		for (i = 0; i < remote->alloc.ops; i++)
++			__free_pages(remote->pages[i], ctx->order);
 +		nr += remote->alloc.ops;
 +	}
 +	bench_stop(&t->free, nr);
 +}
 +
-+/*
-+ * Allocate TEST_COUNT objects for each of the other CPUs on a single CPU (the
-+ * producer) while all of the other CPUs (the consumers) free the objects as
-+ * soon as they are handed over.
-+ */
-+static void alloc_n_free_produce(struct slab_thread *t)
++static int page_alloc_thread_fn(void *data)
 +{
-+	struct slab_ctx *ctx = t->ctx;
-+	unsigned int nr = 0;
-+	unsigned int cpu, i;
-+
-+	bench_start(&t->alloc);
-+	for (i = 0; i < TEST_COUNT; i++) {
-+		for_each_online_cpu(cpu) {
-+			u8 *p;
-+
-+			if (cpu == t->cpu)
-+				continue;
-+
-+			p = kmalloc(ctx->size, TEST_GFP);
-+			if (!p)
-+				goto out;
-+
-+			/* Use object */
-+			*p = 17;
-+			/* Pairs with smp_load_acquire() in the consumer */
-+			smp_store_release(&ctx->threads[cpu].objs[i], p);
-+			nr++;
-+		}
-+	}
-+out:
-+	bench_stop(&t->alloc, nr);
-+	/* No more objects will be handed over, e.g. if an allocation failed */
-+	smp_store_release(&ctx->producer_done, true);
-+}
-+
-+static void alloc_n_free_consume(struct slab_thread *t)
-+{
-+	struct slab_ctx *ctx = t->ctx;
-+	unsigned int nr;
-+	u8 *p;
-+
-+	bench_start(&t->free);
-+	for (nr = 0; nr < TEST_COUNT; nr++) {
-+		for (;;) {
-+			/*
-+			 * Check whether the producer is done before looking
-+			 * for the object so that no object is missed.
-+			 */
-+			bool done = smp_load_acquire(&ctx->producer_done);
-+
-+			/* Pairs with smp_store_release() in the producer */
-+			p = smp_load_acquire(&t->objs[nr]);
-+			if (p)
-+				break;
-+			if (done)
-+				goto out;
-+			cpu_relax();
-+		}
-+
-+		*p = 18;
-+		kfree(p);
-+	}
-+out:
-+	bench_stop(&t->free, nr);
-+}
-+
-+static void alloc_n_free_phase1(struct slab_thread *t)
-+{
-+	if (t->cpu == t->ctx->single_cpu)
-+		alloc_n_free_produce(t);
-+	else
-+		alloc_n_free_consume(t);
-+}
-+
-+static int slab_thread_fn(void *data)
-+{
-+	struct slab_thread *t = data;
-+	struct slab_ctx *ctx = t->ctx;
++	struct page_alloc_thread *t = data;
++	struct page_alloc_ctx *ctx = t->ctx;
 +
 +	complete(&ctx->ready);
 +	wait_for_completion(&ctx->start1);
@@ -651,18 +548,18 @@ index 000000000000..7aae29196fd3
 + * Returns the number of CPUs that the test ran on, or -errno if the test
 + * could not be run.
 + */
-+static int slab_run_concurrent(void (*phase1)(struct slab_thread *t),
-+			       void (*phase2)(struct slab_thread *t),
-+			       size_t size,
-+			       struct bench_stat *alloc,
-+			       struct bench_stat *free)
++static int page_alloc_run_concurrent(void (*phase1)(struct page_alloc_thread *t),
++				     void (*phase2)(struct page_alloc_thread *t),
++				     unsigned int order,
++				     struct bench_stat *alloc,
++				     struct bench_stat *free)
 +{
-+	struct slab_ctx ctx = {
++	struct page_alloc_ctx ctx = {
 +		.phase1 = phase1,
 +		.phase2 = phase2,
-+		.size = size,
++		.order = order,
 +	};
-+	struct slab_thread *t;
++	struct page_alloc_thread *t;
 +	unsigned int nr_threads = 0;
 +	unsigned int cpu, i;
 +	int ret = 0;
@@ -681,22 +578,22 @@ index 000000000000..7aae29196fd3
 +
 +	/* Keep the set of online CPUs stable while the test is running */
 +	cpus_read_lock();
-+	ctx.single_cpu = cpumask_first(cpu_online_mask);
++	ctx.free_cpu = cpumask_first(cpu_online_mask);
 +
 +	for_each_online_cpu(cpu) {
 +		t = &ctx.threads[cpu];
 +		t->ctx = &ctx;
 +		t->cpu = cpu;
-+		t->objs = kvcalloc_node(TEST_COUNT, sizeof(*t->objs),
-+					GFP_KERNEL, cpu_to_node(cpu));
-+		if (!t->objs) {
++		t->pages = kvcalloc_node(TEST_COUNT, sizeof(*t->pages),
++					 GFP_KERNEL, cpu_to_node(cpu));
++		if (!t->pages) {
 +			ret = -ENOMEM;
 +			goto out;
 +		}
 +
-+		t->task = kthread_create_on_node(slab_thread_fn, t,
++		t->task = kthread_create_on_node(page_alloc_thread_fn, t,
 +						 cpu_to_node(cpu),
-+						 "slab_kunit/%u", cpu);
++						 "pa_kunit/%u", cpu);
 +		if (IS_ERR(t->task)) {
 +			ret = PTR_ERR(t->task);
 +			t->task = NULL;
@@ -725,7 +622,7 @@ index 000000000000..7aae29196fd3
 +		t = &ctx.threads[cpu];
 +		if (t->task)
 +			kthread_stop(t->task);
-+		kvfree(t->objs);
++		kvfree(t->pages);
 +
 +		bench_add(alloc, &t->alloc);
 +		bench_add(free, &t->free);
@@ -737,139 +634,106 @@ index 000000000000..7aae29196fd3
 +}
 +
 +/*
-+ * Test 3: Concurrently allocate TEST_COUNT objects on all CPUs, then
++ * Test 3: Concurrently allocate TEST_COUNT pages on all CPUs, then
 + * concurrently free them.
 + */
-+static void slab_test_concurrent_kmalloc_then_kfree(struct kunit *test)
++static void page_alloc_test_concurrent_alloc_then_free(struct kunit *test)
 +{
 +	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
 +	struct bench_stat alloc, free;
-+	size_t size;
++	unsigned int order;
 +	int cpus;
 +
-+	for (size = TEST_MIN_SIZE; size <= CONCURRENT_MAX_SIZE; size <<= 1) {
-+		cpus = slab_run_concurrent(kmalloc_then_kfree_phase1,
-+					   kmalloc_then_kfree_phase2,
-+					   size, &alloc, &free);
++	for (order = 0; order <= CONCURRENT_MAX_ORDER; order++) {
++		cpus = page_alloc_run_concurrent(alloc_then_free_phase1,
++						 alloc_then_free_phase2,
++						 order, &alloc, &free);
 +		KUNIT_ASSERT_GT(test, cpus, 0);
 +
 +		if (!alloc.ops) {
-+			kunit_info(test, "size %zu: unable to allocate objects\n", size);
++			kunit_info(test, "order %u: unable to allocate pages\n", order);
 +			continue;
 +		}
 +
-+		kunit_info(test, "size %zu: %d cpus, %llu ops: kmalloc -> %s, kfree -> %s\n",
-+			   size, cpus, alloc.ops, bench_fmt(alloc_buf, &alloc),
++		kunit_info(test, "order %u: %d cpus, %llu ops: alloc_pages -> %s, __free_pages -> %s\n",
++			   order, cpus, alloc.ops, bench_fmt(alloc_buf, &alloc),
 +			   bench_fmt(free_buf, &free));
 +	}
 +}
 +
 +/*
-+ * Test 4: Concurrently allocate and immediately free objects on all CPUs.
++ * Test 4: Concurrently allocate and immediately free pages on all CPUs.
 + */
-+static void slab_test_concurrent_kmalloc_kfree_pair(struct kunit *test)
++static void page_alloc_test_concurrent_alloc_free_pair(struct kunit *test)
 +{
 +	struct bench_stat pair, unused;
 +	char buf[BENCH_FMT_LEN];
-+	size_t size;
++	unsigned int order;
 +	int cpus;
 +
-+	for (size = TEST_MIN_SIZE; size <= CONCURRENT_MAX_SIZE; size <<= 1) {
-+		cpus = slab_run_concurrent(kmalloc_kfree_pair_phase1, NULL,
-+					   size, &pair, &unused);
++	for (order = 0; order <= CONCURRENT_MAX_ORDER; order++) {
++		cpus = page_alloc_run_concurrent(alloc_free_pair_phase1, NULL,
++						 order, &pair, &unused);
 +		KUNIT_ASSERT_GT(test, cpus, 0);
 +
 +		if (!pair.ops) {
-+			kunit_info(test, "size %zu: unable to allocate objects\n", size);
++			kunit_info(test, "order %u: unable to allocate pages\n", order);
 +			continue;
 +		}
 +
-+		kunit_info(test, "size %zu: %d cpus, %llu ops: kmalloc/kfree pair -> %s\n",
-+			   size, cpus, pair.ops, bench_fmt(buf, &pair));
++		kunit_info(test, "order %u: %d cpus, %llu ops: alloc/free pair -> %s\n",
++			   order, cpus, pair.ops, bench_fmt(buf, &pair));
 +	}
 +}
 +
 +/*
-+ * Test 5: Concurrently allocate TEST_COUNT objects on all CPUs but one, then
-+ * free all of the objects from that one CPU.
++ * Test 5: Concurrently allocate TEST_COUNT pages on all CPUs but one, then
++ * free all of the pages from that one CPU.
 + */
-+static void slab_test_remote_free(struct kunit *test)
++static void page_alloc_test_remote_free(struct kunit *test)
 +{
 +	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
 +	struct bench_stat alloc, free;
-+	size_t size;
++	unsigned int order;
 +	int cpus;
 +
 +	if (num_online_cpus() < 2)
 +		kunit_skip(test, "remote free requires at least 2 online CPUs");
 +
-+	for (size = TEST_MIN_SIZE; size <= CONCURRENT_MAX_SIZE; size <<= 1) {
-+		cpus = slab_run_concurrent(remote_free_phase1,
-+					   remote_free_phase2,
-+					   size, &alloc, &free);
++	for (order = 0; order <= CONCURRENT_MAX_ORDER; order++) {
++		cpus = page_alloc_run_concurrent(remote_free_phase1,
++						 remote_free_phase2,
++						 order, &alloc, &free);
 +		KUNIT_ASSERT_GT(test, cpus, 0);
 +
 +		if (!alloc.ops) {
-+			kunit_info(test, "size %zu: unable to allocate objects\n", size);
++			kunit_info(test, "order %u: unable to allocate pages\n", order);
 +			continue;
 +		}
 +
-+		kunit_info(test, "size %zu: %d cpus, %llu ops: kmalloc -> %s, remote kfree -> %s\n",
-+			   size, cpus, alloc.ops, bench_fmt(alloc_buf, &alloc),
++		kunit_info(test, "order %u: %d cpus, %llu ops: alloc_pages -> %s, remote __free_pages -> %s\n",
++			   order, cpus, alloc.ops, bench_fmt(alloc_buf, &alloc),
 +			   bench_fmt(free_buf, &free));
 +	}
 +}
 +
-+/*
-+ * Test 6: Allocate objects on one CPU while all other CPUs concurrently free
-+ * them.  The cost of a free includes the time that a consumer spent waiting
-+ * for the producer to hand over the object.
-+ */
-+static void slab_test_alloc_n_free(struct kunit *test)
-+{
-+	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
-+	struct bench_stat alloc, free;
-+	size_t size;
-+	int cpus;
-+
-+	if (num_online_cpus() < 2)
-+		kunit_skip(test, "1 alloc N free requires at least 2 online CPUs");
-+
-+	for (size = TEST_MIN_SIZE; size <= CONCURRENT_MAX_SIZE; size <<= 1) {
-+		cpus = slab_run_concurrent(alloc_n_free_phase1, NULL,
-+					   size, &alloc, &free);
-+		KUNIT_ASSERT_GT(test, cpus, 0);
-+
-+		if (!alloc.ops) {
-+			kunit_info(test, "size %zu: unable to allocate objects\n", size);
-+			continue;
-+		}
-+
-+		kunit_info(test, "size %zu: %d cpus, %llu ops: kmalloc -> %s, remote wait+kfree -> %s\n",
-+			   size, cpus, alloc.ops, bench_fmt(alloc_buf, &alloc),
-+			   bench_fmt(free_buf, &free));
-+	}
-+}
-+
-+static struct kunit_case slab_test_cases[] = {
-+	KUNIT_CASE(slab_test_kmalloc_then_kfree),
-+	KUNIT_CASE(slab_test_kmalloc_kfree_pair),
-+	KUNIT_CASE(slab_test_concurrent_kmalloc_then_kfree),
-+	KUNIT_CASE(slab_test_concurrent_kmalloc_kfree_pair),
-+	KUNIT_CASE(slab_test_remote_free),
-+	KUNIT_CASE(slab_test_alloc_n_free),
++static struct kunit_case page_alloc_test_cases[] = {
++	KUNIT_CASE(page_alloc_test_alloc_then_free),
++	KUNIT_CASE(page_alloc_test_alloc_free_pair),
++	KUNIT_CASE(page_alloc_test_concurrent_alloc_then_free),
++	KUNIT_CASE(page_alloc_test_concurrent_alloc_free_pair),
++	KUNIT_CASE(page_alloc_test_remote_free),
 +	{}
 +};
 +
-+static struct kunit_suite slab_test_suite = {
-+	.name = "slab",
-+	.test_cases = slab_test_cases,
++static struct kunit_suite page_alloc_test_suite = {
++	.name = "page_alloc",
++	.test_cases = page_alloc_test_cases,
 +};
-+kunit_test_suite(slab_test_suite);
++kunit_test_suite(page_alloc_test_suite);
 +
 +MODULE_LICENSE("GPL");
 +MODULE_AUTHOR("Christoph Lameter <cl@gentwo.org>");
-+MODULE_AUTHOR("Mathieu Desnoyers <mathieu.desnoyers@efficios.com>");
 +MODULE_AUTHOR("David Rientjes <rientjes@google.com>");
-+MODULE_DESCRIPTION("KUnit benchmark test for the slab allocator");
++MODULE_DESCRIPTION("KUnit benchmark test for the page allocator");
 
