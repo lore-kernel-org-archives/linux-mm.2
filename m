@@ -1,127 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59D7C606A326
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 18:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30FDA606A323
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 18:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=KQl9EJDo
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=oV7M2ylC
 Received: by kanga.kvack.org (Postfix)
-	id 6EAC66B05B0; Sat, 28 Nov 2026 13:22:52 -0500 (EST)
+	id CDEF26B05B1; Sat, 28 Nov 2026 13:22:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 69B376B05B1; Sat, 28 Nov 2026 13:22:52 -0500 (EST)
+	id CB62D6B05B2; Sat, 28 Nov 2026 13:22:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 58B516B05B2; Sat, 28 Nov 2026 13:22:52 -0500 (EST)
+	id BA5096B05B3; Sat, 28 Nov 2026 13:22:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 264546B05B0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 13:22:52 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A8CEDC0718
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 410086B05B1
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 13:22:54 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BCCB080761
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:22:53 +0000 (UTC)
+X-FDA: 85485349026.12.52DA3AB
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	by imf11.hostedemail.com (Postfix) with ESMTP id C76D040006
 	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:22:51 +0000 (UTC)
-X-FDA: 85485348942.05.951F3AA
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	by imf24.hostedemail.com (Postfix) with ESMTP id B116B180007
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:22:49 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=KQl9EJDo;
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=oV7M2ylC;
 	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf24.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.179 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+	spf=pass (imf11.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.51 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795890170;
-	b=gdDZ7rPl9UQzO6EFsQfSzxa9BNEH4YIGLGTJ6cwtgVWUgAn0mXChkNKMCm7xuXIsHKJ1ku
-	J2DLO0+rch/1aNUlirDpvr/hdnAm3CqUlg+40YXfnRnshpvcXdJBKgUAb3rmsudvGA6Lon
-	yd5L9JP9sEqRkVH0fphKBrdAAH/qxBQ=
+	t=1795890172;
+	b=TNGwupwoRC37MmwZTE6tpIaBP0dUCiHZiSsHBRKdn3w+lAazqhjL2n4LfEPylSig0jdjxk
+	Jeoa19x9Q9uAKh1WQWvinG7A8WOdp5uQy17gB2MtD+O8iozlAp0vyEp2AfaP1n2jiK0y+K
+	KQGZ0WW8e8Sb0W3JBfXUEGVI5WPpABE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795890170;
+	s=arc-20220608; t=1795890172;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=aV005nlXwa4FadjJiJVdiBlTfLpXomA4NMKCwUnRk8c=;
-	b=HDAJpk3NkfkbmmsUIiPv6EhZAiQliRc+moQ95suo9U5xOFV4EdKg7puscr+3spahSzcKf8
-	SSLVRnVKYCtW+ajVORD68H0n5nkHbPPb+cTMY8WEuBF39RsaMKtxd0uFHOYtuIur0YAdQ9
-	d+N6aUAxE4XQVHPPox5AhMDqfVMD0us=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=GewxSseQFxX2ua2oMn+xv7RIH0WTAoO3BcD1a5gffko=;
+	b=O89t5R21sGD+V6HguqqBdr5BF3V5uRFZaU1meSN1XBpCoq/GbrrWuSUry0edJkHMThzS/i
+	wW+hiM8YyUsxiqeP6PJDeJ400QK9GVcwAuZIiCSemoqUl5SpH8RqevOr86xM7Da+RjU1ps
+	MFFpH5B8slFQK1M0wAyNIj+sH1UXzxw=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=KQl9EJDo;
+	imf11.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=oV7M2ylC;
 	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf24.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.179 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b503e2a87bso93227567b3.3
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 10:22:49 -0800 (PST)
+	spf=pass (imf11.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.51 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67dabd38cdfso9159973d50.2
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 10:22:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795890169; x=1796494969; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=aV005nlXwa4FadjJiJVdiBlTfLpXomA4NMKCwUnRk8c=;
-        b=KQl9EJDoiRkjGapCiOOZzl+gTGz7O4HbZifVYlyzpKTWLxtd5b/GOyYch7vlWYLl5y
-         TwQ9+OVoq6pNjZa3tvWKEd8iJWucHNyDKVtNgEvWGJzRZmDAuzErCNjH6+9ixeiCYHXC
-         7s8y4n/pO8xK4e2MgwJHKdpPRnmXOnAAkzbTI=
+        d=chrisdown.name; s=google; t=1795890171; x=1796494971; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GewxSseQFxX2ua2oMn+xv7RIH0WTAoO3BcD1a5gffko=;
+        b=oV7M2ylCyu8tPC0o3hci/IkIrIM/gWXYgTelaRKVgXeKpwPSCKzIo33ImhZifqpn3b
+         8g1fNQzD32apxyKCnm8RBHDYnfZQK9GHyyzY4tNF0/VXkPHaYKioBMlA2jkAgqABM0e9
+         wLEWkiLeJSCTVCZzAoe2+w6L5v2YR5UdtcpqQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890169; x=1796494969;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=aV005nlXwa4FadjJiJVdiBlTfLpXomA4NMKCwUnRk8c=;
-        b=avfiANepT2m3ZgaIk217RwChQwkL5Dw3stF3SduwQFgpqzh3YqO4fuE14iUAvSPYZi
-         rlmOSFFzXW2SItYRcwMb5bI5xkGTedwPhpOLglpkNqfJZYTIlcBr1BYET70TQ3+tYQ3l
-         YaaSw0/GvA0NMtfmqiNUlB9YjnX0bWywwqVQoodGz1/LulWik8ZinjW6TdtK41r308ZM
-         1Fg1CdBdKeeL3JjDslrShv2VTwIlqA5Sjcj2NshwBtufUbrwCHUXWyy/8nW0NMsOYAMD
-         npF2h37bjnZk+L8EADrqsigvQRUZx+MKprxoSa9LkF72zGhCRG544gQpio5gDfOb2sz/
-         yP/g==
-X-Forwarded-Encrypted: i=1; AL+hErF2xj63eiFA3T/UEX44LVf6NRKgMhDxvYPSywByM/zR9A15VF1PsEPid1xly6frmBlbSjc6KWTjHQ==@kvack.org
-X-Gm-Message-State: APuU4Z9q7GYxlOo6XoeDrZcjHxu2Tef1VgPZOqKcjQcZPeozaxx1FfyR
-	fvu8rZoZKIt72bFClFTxvk6GJrEo2rPGFCe7FamVLz3cmeZnan0pSoIlYJMAkBixqSo=
-X-Gm-Gg: AZFdTZfXs79YrT7ZXc7nvcDec4LbsP9M/4dZ3QVRqga8OkAlIz8oyq1fdjl2OtbmpOj
-	hXRO0YceLAwxFt24WTWQyvWxBpFynqWzKkmqO87DzbGRYRv9d/jud37siXTxsXa5e0BdVvEW83s
-	ealIEyEFPxLDQQUQl16Ip51mJcd6xJ38tNUH6fcme2le5Vk3b/u0zDqtx0KW6jYDffYRy7FkxXV
-	2D4/difY+iyRd+xykfyKSBqjceEDCMJsi05CjvpU0LdmNPY6OgDRwbWJhizz4HWi1LMJ//1spHR
-	G99+sfbOte9jgGSy10imP7fDJTah1eZgOAWIzU4WClHkcYNBb6z4HIbzHRydPr7cIz2oFVHHz0Y
-	c+e+YPT4qHtOyHq56cGY1yVnUCE2F09v8eqCgSYLt4sDfEPBKyNJEtXo3lSg2EtguBvSNaYkM38
-	+FbBmYSKPOZSi98liD+l4RjIXJfX19IUCrjyBGJzVCpRn23R4DS17jk+Dv0WHZo/+2cQ1GBwdIB
-	brdLwzXCBqZ5qFosagbLnMY3gNGZ8Pq48ngClthKZbyszbsdSm5UPiNSVjwZTqPxGJ1e3t2zICP
-	YsWzW63u2Sa/My/r7XClCx+0DC0do4PdKjhlIS9uUvXWyv4qENDivRzXPq/Q5nLDAvSzSWUz5ip
-	E+LsDfdgDOlJq3Gu1NnbTnMxRNkuOffCo9AfS4SnTscnn4G8CKFdMx+P6VOaOVofV3EoilRCCY0
-	kngf0GZMEPkUXnFBEWTP9DA/HM+kbviCzZSFLj57gzJQDdv6QOubYFUR/kdhu6pAEisc03Z13T/
-	3Z4QdwHwVcwt7TLpCWUxg0=
-X-Received: by 2002:a05:690c:e3d2:b0:8b4:f326:c4e3 with SMTP id 00721157ae682-8b5204afe1amr116815887b3.39.1795890168721;
-        Sat, 28 Nov 2026 10:22:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795890171; x=1796494971;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GewxSseQFxX2ua2oMn+xv7RIH0WTAoO3BcD1a5gffko=;
+        b=BNzEWdD7zO2RdpaaXfKUVhmh8m538hYE6JUWrzGDsHcEir8/zlpf3+x/hdeQCmMgqs
+         b/ijNSM+j0aTRErD732JP0N1FCm/kQcVWHn71Emvr9FtBw6QlgqJ7UUA+x24DUZEytRc
+         7ej2f+1syNMgmCQHJSZIPm8IBiF86bzAyGeywDZT4vxkoIzHFMricaEe4a1pqPfERwJ+
+         /WdJ4ZJtxvLgsneli71mJd4Bxthtya6zQlYr42pIlFFszFceSYaRTsY7r/kSQRqVhue6
+         Lfc1VlVckQ0ZLzuN+56DiCBcxj5wyX7kYPPu+4CaoGDvHXb/NNsIyeIOEGWW6jIyTgNF
+         bj/g==
+X-Forwarded-Encrypted: i=1; AL+hErGbj5c44Dh7okLtPMWqHkC4zOAqTYqCL8wm7Z6vKzNGrP2jWjUicDaVB7UB7vZP5RVbBQZNjt0kVw==@kvack.org
+X-Gm-Message-State: APuU4Z9JwPDsDvuwk4MiQtR/cxuz8V0wBThR50//VZHSyyczfhhxrBZb
+	dAipv6gQ8HaQEKGcv48L/c12TONpujtRaGsJvAiyz9KukCjhG2uQORjJo/z4gv41bwg=
+X-Gm-Gg: AZFdTZeEUGZYQnycEY1ndLWKj2Ca3IVKj8VmxOLHMq4D4KwAMukPu3wbtvYiC/pxTQ5
+	9in4IwygVpEUP6W9jehlJdV4KdQPExyKgc4t7nMrJK9kMuNnyki/ETIukUdPKHtRd1xvX9p92Hq
+	3i8M2QGDXMmuDk0uB5+oS66GSiZn5VoKWXCcvFT55Cn3kbZiHSe0RdBVxEmCVcfyVpZ0bIQPdOy
+	NtphFyhuSSKGw7fdmEJJUzTXEYNdckkCOqGl8MhiiZQ6Qs4UEaK2KWHVGX/9dvIk8MBrdU0JOHt
+	6g6Pa8kfxM996LTRmhagWYFSo4nhhVDUQscKX86fHtF1geEpiYWjWJQ8RGA/VbcHnEgJwI/Ya2Q
+	mc7++PT6xR5+cvMEc4JwZDL3hr2qIlED6ewt0vVtIDZS4Pxbc0+o+pjXiOhI1L7OatJGEdKjwQ3
+	93/MuPBJCn1Tvj9/qfOVGfF526vQq1Aq0FK41oL2R1JdKPzJTozkqsfspE15T9z97DNyO0bIwus
+	kBHqH0na6fgn3FNG3WOFDdq3RhXNoUSgXY19Px+6c1GA0UH9sH9e5uAFJfIMe5Z5CaXt9GRkEvy
+	sWWd6ylRnvHJtvf5OwAf2OFY/n42ZhmUzH+KHO6RoPEscv31VBF1Ro/Bb1o3YxrgPuNSDytpZ60
+	KOUIaMqWdW9Kz0SIGwnO/C93jeHuB8EdKgthyz3FNKzkPQvwWyQ2jWf92+Li0z9fSPSOi4sxURY
+	P8BPZirOIsel0X8/I4Yx72YAUoUGM0TQS1bkIW2VunFEorLYqGMrFGxctbyoDPXb1iIj+YFq33O
+	E3EdBCIBCyzGmshbQtGAMI=
+X-Received: by 2002:a05:690e:d5b:b0:67d:be3c:959b with SMTP id 956f58d0204a3-67df44405b4mr9993593d50.70.1795890170939;
+        Sat, 28 Nov 2026 10:22:50 -0800 (PST)
 Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520330e86sm110398447b3.38.2026.11.28.10.22.47
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33a1cddsm13017612d50.18.2026.11.28.10.22.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:22:47 -0800 (PST)
-Date: Sat, 28 Nov 2026 10:22:46 -0800
-Message-ID: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
+        Sat, 28 Nov 2026 10:22:49 -0800 (PST)
+Date: Sat, 28 Nov 2026 10:22:48 -0800
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2] kfence: don't allow static keys mode on x86
-To: Alexander Potapenko <glider@google.com>,
-    Marco Elver <elver@google.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>,
-    Andrew Morton <akpm@linux-foundation.org>,
-    Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    kasan-dev@googlegroups.com,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    kernel-team@meta.com
+To: Marco Elver <elver@google.com>
+Cc: Alexander Potapenko <glider@google.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	kasan-dev@googlegroups.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH] kfence: Allow selecting static keys mode at boot
+In-Reply-To: <CANpmjNNwaeFmVxfPsvdVSc33_DoF_Gcz9DpjGWf6PLD_GZwAyw@mail.gmail.com>
+References: <auA7FdubFEDVPB7v@chrisdown.name>
+	<CANpmjNMunLgXHRqXgW3LnniCX50CLbLYsE3DpY7h=cuvu2vSkA@mail.gmail.com>
+	<20261114150201.d428c3847d573be1@chrisdown.name>
+	<CANpmjNNwaeFmVxfPsvdVSc33_DoF_Gcz9DpjGWf6PLD_GZwAyw@mail.gmail.com>
+Message-ID: <awsb-F0cUJ5fIP2V@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Stat-Signature: a8f5ur55jqnimw1rwztmym7o7hageu4c
-X-Rspamd-Queue-Id: B116B180007
 X-Rspam-User:
-X-Rspamd-Server: rspam03
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: 1nksa41nnnhdcr1si5ro3a8bsyzwjhzg
+X-Rspamd-Queue-Id: C76D040006
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1795890169-54323
-X-HE-Meta: U2FsdGVkX1+MNcaIoAq8eqzw+76L/CZSfCk6LT5mJnduqr5sjeR0f0ptfrMGuB38Qtqg/bZ4V5klnhAUNEladY3z1h51jreZfDPAr4GcRIWpjHOw9Ep4Gh97We4kxRzkQx7yuXIrqUIOAVr72wg+c8Cwk6p8CkD//LALPAoTPMJsKQLEySjMW/80vsT86ov6x5QOWVgG4/OVinsxze4vaADlfYlGPBm7+C6VgrfGG2wPPYyctwt64bPwDeKG1jGrx+dMC2OulTTKjYmMBWrnBxfBsmj1G5EUrv5LmPSbsgbr4f0IPNNE8P3cESAGUcuUvtd8R6S/O+0HZMben8BI59kFIUcVbDEIzkQhPfxaRTs/hFnOJXXT7JT6SJ0vr9Uf67G4wkVvuA30Njs0qqbfS011o+eEwvM1L3rd8CwqVfIKI54qbgVMswL3etC+tNKg9dLvnGZ/DO5AXmvREGdMfQkoXGUsL2jrd7bEJZsIrFcI/A2u58iW9QPeecYX1wdRhuHGXgXw2/E02IKX3TcW6Hyrrp+MVW0snzizif/shfbTndJkZ+lv55rjjSK/Wsg3igcRvjlWtpi42VBZ8ErrUphoYa/t4BWA/4TwWc0sicTGXsK2OmfwTrDW+1l8fWvqP7zH6V7dkowurzXlpYtGhMRwgLw0B1vFZqPHnHEhMGZbK+3BQ6bCgojzJjMeaDj7NzoYge2SFDOMR+2hQP6wsxsr558CW0E9T/f1vGOvm3Usd/TnaVkMz6gASR/5nNY/02fSiFRMJewCWr0Sej2FNRJ5h02RQxmMBkiJLo5OjLQT/t23YXYtR87IHB9qFv1gTeuY4b4h1s3BgM90sPe+hRfE/0UZNCl1hdXEqm2A34CuL40bMYExUKKJ5dvOZLGPe3KhVjjyBlRS/yJT3+coLFzC7fnQyXJM6gWP+IyGx3/kfSitfF37aP2QCCFyZv8vokmid7Rm50GAV0WxDPX
- 0Hb4ypMo
- gYCSsjpRVZm5XLPePynfrPC191DqPA71kxRgjxOln19iqzNht+JojqIgcu/OMmPA/eygExfSaNdyPN6y/ZHpB3+7aedoMYeEW1R5lW4eTTVUVReuOhx8XxHmqG+cUdcgFR99bAyz1ENIxjYgs+Vedbzv3Lm14yMoOMjCTqsHeUVEQnUqnvmFYyLfpsKFaT8yzWF/QORVv7IFOGLZJqV/ux0pxGnoSUSDe1FIbceTr41Z/3eYzuKXc+g9WNoa1BUREWbvtVXEUbcODc4PZ8Z0sT1g9MHTH+NPKYegcKiZ9MRLyvrTTrjTwJg3h92OsK5unXPwN0GXBq03PubGSXaheJZYDa41leF1uGfY8KbhTiyBcAZhJGJ9n7/OAed61c7MhNr0Juj1S5ZcQKjva6qpXeyX27iL1dz4OOMSLMebEZzWSZVuDRx3jwNC/ZuvrWysJb5RkXZg8kX5tV6USQV6049RcwxnZb5Hz4R6lHiF008hEeZM1Lr0xguQDqabZv2Uu+b/HoG9leFpUZFQLiRWEDUzSwPi5eZyQuTU4//9bS1JiXV6PnmfleJZJ6t89RzcwzZYQRM3LbMjFM4Bx+ZYFrPbQs/omVJvXh56fwJSJ0Y+Na9MeAANwuG1ks72Ci41pV4nKu8KCcu0+FoiFQ1Cuk4zrL+INvDVm/MG4
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1795890171-532539
+X-HE-Meta: U2FsdGVkX19inHj985wdXHu5a9qX5/hBXls5m5MwIb8C+B59TeQ/NMRLJYEpAIr+kHQGy8njmhxHS/A2nxYPvljFe4mD/cCuZkiPnK2PVXWicPm2SaZm3KuPX55e57BOUplUqphzu0pzB21TMdIQHQTz6izXgJt1+Fyd5UktRytLv4IH5bjnS7eXNDZwQ14zS9lLaj8LklkrQugtRdQYh+/z/WKJWQ8n5DJYcUrhFFc8n/04fO8O4RpvQWp7SiqQ5ME89myMJSg8C/aibJ/yyMW8XmTc5OKNL7CznAlFTDwpukKXR6ptEB5N42DozPVVqIRVLT+/WYcaghxiUChCwHjWYoo07Rj3cDmeh1KyqKLyZE+2uOYDLpLuTMmI1t1lH2nWQW+hnCMq5WcYkJn0TIllp/XPnFNvB4Q0XRDaidp4513zkUvZMM87KLBXxKNAdybPteXl4mGP99LoF6XEtH3OrXe8LGSQSdR1/GhY7W4991tS3lGDnWp/Cu8/32ZadGdoWZG1aFNTQ/W+467G8oNPfO38U4YQvIRRlQW7durr6X7q2jwXuTa5RWaagN4He4N5BMlVVoy/w5D6xyqwEo58hVw/WE1r+C18ZZ3Heau0r6FmzuCBkJE9TfaDGg8XKer3oq5lJwJePAuX0kbzqbXiwtC3+C8vU9QOBEuUbHBfWhzqTLoe01AoK7lAz6ss5aAYvIr9ZfaAul8TF83GmgdjLQqSyK/D2ofYI73V+f0mw0u2KeyuibRucISGXD1CCNjpTDAnE5h8bnIl+rgQGAXXrmqHhlXd1Hv50lZ+UW3DsIn6Q6+B/RtpjGxWlR7Wkd1rEBTikfdTAnzeKTjzN8xN0BkDX3xhzXgKuOwsaz7f5OJ7vMrNoi/2kJPu86Bs7+H7o0q4f0pKhgchCPh88u9Z9SDNrVv3gZ0bK7Qkkc40ntvEaeuJ+QKsZFa0dfqlZv5LUfqMVVh9GIJiWp2
+ /riuch+8
+ /fN4QMZko9JQHXK106hiDElPY2nUalgzAAPbcuWpUJ1zmURYLGGRcXbnPcavjx+N1rRzeNSubBdI8lEi9DBG/vOe+oo9AQ9rr5S67aDCJWCf+DY+0SRaID5wXVslZOBPE3ejzCD3tWQhKU2SNu/p0rHzze8k4jm37Sssi7/kpGEfy4zSzlcwMLb6pZCu0XOlW6u4Ez9auRIXB/Fiuz3klQDxu6xPQG0urbUOWDbaHSc6Zrv59JcHYUQg/nL21XWGn9FipnR0iKZcG0lBfnrW6cWbkARZlnSxW2YmkTAUf3LIw8IoKe+l5a5Q4yhcpYYofmspGHkucp+Qg3XNP1o29aCpI25JcyIzg9QjmeVAwGivJRkGmawSdJ50r/oa6sQxjf5LrHjUYCRqc3GzE7/+dWB+tb7JADmByW66tu1ayFU/QK9YGGfJSbwnY030wWtX0DzfNN/+wexzlp3Me/vzCGne7axYb/GjaOoMBAJjOFqCX9L1xOPgQ2UOyYto0DVsxrbDYsJtbUtmOl4EPRXXiQXxMhxfbU1DBfyXczJvgi2ptzFbqUx4U8vmElXP3gDg1Y9seRm6XusOCR1VKU+xpBIWtNi57cyMcYCusD0uVV31ssY8w7KJlhlCv18cskx+WpNRV2VzET/Sdcoo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,68 +131,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KFENCE can gate allocations by toggling a static key for each sample, or
-by leaving the key enabled and checking an allocation gate. Static keys
-mode saves a load and compare per allocation, but sends IPIs to all CPUs
-each time it toggles the key, which is twice per sample interval.
+Hi Marco,
 
-On x86 the saving is too small to be worth that. In an 8 CPU x86 VM, a
-kmem_cache_alloc()/kmem_cache_free() pair takes 8.0ns in static keys
-mode, which is the same as with KFENCE off. With the dynamic branch it
-takes 8.4ns. A kmalloc()/kfree() pair takes 13.3ns in all three.
+Marco Elver writes:
+>While eventual deletion would be my preference, what you say here
+>doesn't make sense. "One kernel across the fleet" does not necessitate
+>deleting this Kconfig option from the upstream kernel. You control
+>your .config, and the Kconfig option is default-off nor is anyone
+>forced to enable it.
 
-So static keys mode saves about half a nanosecond per allocation at
-best. At a million allocations a second on a CPU, that accounts for
-0.05% of it. Toggling the key, on the other hand, takes milliseconds on
-machines with hundreds of CPUs and can hurt tail latencies, which is why
-commit 4f612ed3f748 ("kfence: default to dynamic branch instead of
-static keys mode") made the dynamic branch the default.
+Sorry, I think I wasn't clear, I wasn't suggesting that we delete it
+upstream :-) My point was that we want one kernel across the fleet, and
+turning the option off in our own config gets us there.
 
-Given this, let's stop offering CONFIG_KFENCE_STATIC_KEYS on x86. x86
-configs that have it set will get the dynamic branch from now on. Other
-architectures keep the option for now, because we don't have numbers for
-them yet.
+>An intermediate step would be to e.g. not make
+>CONFIG_KFENCE_STATIC_KEYS selectable on certain architectures where we
+>are sure it causes more problems (global IPIs on systems with 100s of
+>CPUs) than performance improvements. We could do that for x86, and I'd
+>Ack that right away.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
-v1 at https://lore.kernel.org/r/auA7FdubFEDVPB7v@chrisdown.name
+Sounds good to me. I'll send a v2 which does that for x86 and leaves the
+other architectures alone.
 
-v2: Drop the boot parameter and stop offering CONFIG_KFENCE_STATIC_KEYS
-    on x86 instead (Marco)
+Thanks!
 
- Documentation/dev-tools/kfence.rst | 3 ++-
- lib/Kconfig.kfence                 | 1 +
- 2 files changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/dev-tools/kfence.rst b/Documentation/dev-tools/kfence.rst
-index b03d1201ddae..88acca8a00e6 100644
---- a/Documentation/dev-tools/kfence.rst
-+++ b/Documentation/dev-tools/kfence.rst
-@@ -264,7 +264,8 @@ through the main allocator's fast-path by relying on static branches via the
- static keys infrastructure. The static branch is toggled to redirect the
- allocation to KFENCE. Depending on sample interval, target workloads, and
- system architecture, this may perform better than the simple dynamic branch.
--Careful benchmarking is recommended.
-+Careful benchmarking is recommended. This option is not available on x86, where
-+it saves too little to be worth the IPIs that toggling the static branch sends.
- 
- KFENCE objects each reside on a dedicated page, at either the left or right
- page boundaries selected at random. The pages to the left and right of the
-diff --git a/lib/Kconfig.kfence b/lib/Kconfig.kfence
-index 6fbbebec683a..0b11010934b6 100644
---- a/lib/Kconfig.kfence
-+++ b/lib/Kconfig.kfence
-@@ -60,6 +60,7 @@ config KFENCE_DEFERRABLE
- config KFENCE_STATIC_KEYS
- 	bool "Use static keys to set up allocations" if EXPERT
- 	depends on JUMP_LABEL
-+	depends on !X86 # Saves too little to be worth the IPI broadcasts
- 	help
- 	  Use static keys (static branches) to set up KFENCE allocations. This
- 	  option is only recommended when using very large sample intervals, or
-
-base-commit: 23cd682622886800b912219e307cf46a99f69c10
--- 
-2.56.1
-
+Chris
 
