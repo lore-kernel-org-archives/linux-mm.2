@@ -1,125 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 411B1606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:03:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83549606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5UGQawn
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hapOxxC5
 Received: by kanga.kvack.org (Postfix)
-	id 263A76B05C1; Sat, 28 Nov 2026 14:03:30 -0500 (EST)
+	id 526546B05B0; Sat, 28 Nov 2026 14:22:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 214316B05C2; Sat, 28 Nov 2026 14:03:30 -0500 (EST)
+	id 4D70A6B05B1; Sat, 28 Nov 2026 14:22:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 12A9B6B05C3; Sat, 28 Nov 2026 14:03:30 -0500 (EST)
+	id 3C6876B05B2; Sat, 28 Nov 2026 14:22:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E05ED6B05C1
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:03:29 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 281411A03D6
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:03:29 +0000 (UTC)
-X-FDA: 85485451338.14.911B0EC
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 5117540009
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:03:27 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=X5UGQawn;
-	spf=pass (imf27.hostedemail.com: domain of evanfengff@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=evanfengff@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C02C86B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:22:18 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3280F16071F
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:22:18 +0000 (UTC)
+X-FDA: 85485498756.18.1D59900
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 4927918000C
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:22:16 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hapOxxC5;
+	spf=pass (imf16.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795892607;
-	b=g1wmag3dcZsD4FLVwukNk2fe+CyUXp2Hwkuz0V6qTgtGE85h9Uo/Yp4AowxEde346vkXyv
-	vB+kpWCEnElKCJUrXM8iR2xTE6PczMIIBa5iBQBgqBXr4kYT0BaS9uedokpxbk/BIW7egk
-	lQAuYfW9OFL0HMvXht5s+BAu+euws2I=
+	t=1795893736;
+	b=bucNXLq6KuFq582RfO9yrWZKXA2FziR6ASCLShgOpckJ/BlTNJE3bpBuxGNu9I1vhAaaxA
+	0wBfVjsM4dQ/sIDxMckFC3QRef1cggdnYFtBivcpAJusZPJ0snN5/XnbDWxKPRUX0EESIl
+	G7DVHwCQE8h2h7jE+2bwyi8iukPLdxU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795892607;
+	s=arc-20220608; t=1795893736;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
-	b=DsfuJRHV+MCvDXEN/8p3cJqicVOtCMphuz3OEjBxHBlW6dH3H2EDHcHAaENmdWabY/BmFC
-	JkBKVB6pPKhS03J7YFX90qy6Zr/tQ3AK33SxUJgOiv986Jk3Ruk8gVnUKbmcaeoNiGYxwP
-	OGENLY2lESYu+G+ghEx0LPdTx9vUdxI=
+	bh=JETgnnuy/TYspCBqj3YJA1BqZ7//3+jC5nTRA+HallU=;
+	b=fLjKSrCYhQHPMqVQ5YQDjey7tSGkVi9a1YiSlaApunX10A0x48mm5mqEjxfAJ3Fc72JLYX
+	v4XS83PPJx7k4CFUuZ7YmTNnnabW+nlivYqtddJD3oZk3KFmbNn6wINyXmUAJDnKcuVU0P
+	AKFiDxcwI2mkpewEe4PuAtuiCKtXS6M=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=X5UGQawn;
-	spf=pass (imf27.hostedemail.com: domain of evanfengff@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=evanfengff@gmail.com;
+	imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=hapOxxC5;
+	spf=pass (imf16.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso6500144a91.2
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 11:03:27 -0800 (PST)
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so93545855e9.3
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 11:22:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795892606; x=1796497406; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1795893735; x=1796498535; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
-        b=X5UGQawnA4fv9ylJYBbCYjp/YBgBe81mLsfqNN1BS3OttvAE0JEq01AdWEXiKzyrcl
-         RFQCCxo3VxSHQykkum9XBddiMJb80xx7rhHnGaO8d9pODe33sbfgYHC4BLxHO1sTgEjA
-         TRZ13eifHtFxu6x0JAaRqFsV2b8uLdZox6aUmJmaJ2TNwmPkQo/GYuIXFmg+885dvorJ
-         D16PUw3jz43Quf+tZdRAyfuzi7QsO3Tn1iOICwg5F728u3gpMKfFD/71Ve/6QgQCYoYH
-         gNL9JuYKNbhZpk/gCZecKhvesvHjQ4fwcT40aYCB5c5XMvLNKdc3n8BM3NBg2IjR34gp
-         9k0g==
+        bh=JETgnnuy/TYspCBqj3YJA1BqZ7//3+jC5nTRA+HallU=;
+        b=hapOxxC5N2un6Y4mo1/Kpr2XTffhyY4xqJ5F3vTuXUVnfkKbI8pe/GKVUVivTkUzlT
+         c+9mnV2oOdPbd7k1Ot8lC+4wVNC810JllBJEw9qBZltrVvHK6qDsR6dxlEqIZvOIcmOG
+         zRsQHJ+z6UBNhCnLsnmWfqc80YiOCx4k3vQQFH6hy3SM2hBJu9ivfeEEH8ggbSmc28ek
+         eUoKx04KQMu/jP3G77co9jkf8L5blYv8ijQ/GNDU+CiTl+PBmNbLsh47oDGeQtFS/JC5
+         v98Rs18ObN+oKjBdh+ORmHBFhPKH9rgcP2KFZY1256tQwZpwwg3+rQ3YjkV5W5PqDvhD
+         xFQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795892606; x=1796497406;
+        d=1e100.net; s=20260707; t=1795893735; x=1796498535;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
-        b=XT3fdw7ml9GWNbH5ALcDH5PNE5Q9VYpg+4wiPecizWB0VlLLEeeNy0j+GmfpcmCBRN
-         w7RVccXC4yzXtmMJu2UQtE46BxqAKGNzA0gT01U7vz14m5jMx6UT6Dx7N9fPaikEJBO3
-         nlCUccb7q8Bn6z/eQL/j8yEZ9P5iIsoK6CPHkRttnaQ0Q96bKWa2t1XvLoUIMQCusX/a
-         TGzw2Cy5xgpAIYhJMiiJHjMptlg72KYHyMFfd0axjeM7vaxDfx19K0ZnyKK7TkcWExj2
-         NVouXzEvmZB5vvEHWibYnh5K7G8PBSiVRsO7b4o3+6Uqe2zODyOqWHN15yTAa7PXt9tw
-         PP3g==
-X-Forwarded-Encrypted: i=1; AL+hErEo3u4h/9Llu2XVl1tp0PtbJjZHjUjpOQtBWK2x3ooukCwQbfw+coGMYN0JJol9WKE/iX70C3kIIg==@kvack.org
-X-Gm-Message-State: APuU4Z+mEQofmE3ThNnE79GDorPhDK3QQYXMF6dC1HFFfYh+Xlre1NHU
-	E20PpPb4t0XfrmuEi+Fm2yArKnSRODLKoqN9rkI6s5W54HP6xx4M3PBd
-X-Gm-Gg: AZFdTZexuU4CvcjxwrxZ+QN/DbCWkf9IhIYwPlxnVwrJA+/JkpT/PDOGP6TaDfAua10
-	3qjCbLzenFzrE5Nhu1O6Y0ghuoaCPdjhj8h6xxe8TvaGuQrmYDuRKeq3ESR0t/j4/5oxCTDM4Oz
-	cHPef+OjSTO9tAOBtB99U53aqhvEeeB+YZKWj33lzPU2kXKE18u8PNGG/pURpbxiuV3JX78KlWg
-	Sy8oI3mJMGhRDEuSjAOhs+fwj/Wbcj8hnJx2b2dAWnIii/85UpRtRiQ3HUqqmafrYiY/UWtwDTH
-	PqA9O0w4cqB7KfKYmESD8bR3F4cWHjFItcXkzoftGvId8nOwOnLE4NObAaSdIBRrbCVfuIIFv//
-	lkV5wcgn5NQ0pVFDJ4Ud1Zwsu07IbyTwyygA8vo1ZBMkPRGvsEWlDWfNSQecRffu68rO9mZYG0C
-	qE8Es/MEg9gdkdQJ+WIrXvJUc/9Pt4Y6Dh4RVr60A8VclOmvmv4/RKUvYBqBmmDd/RswoTQqOPN
-	WXdifaGiu1hcQCYF2B66+NWl6mM+0z1D9Sgq+kcJvak0EyL4KgXCRMMx6KJlrscAk6TULETRiMb
-	8CGR8mxumq1POQ3KorlwSeF6Ahg1iO71nRZ3aRdeTNqatG8fKc3JvDkGQ2D5KPuE3PSbSgXy3u3
-	6H5rbzxkfrG5d+2oqXTjF2C0eJTOM6a6PhBPP5xrezN1Ir0rUTix21/M5BZYhsKwTNNnJ4Pu/SD
-	ku/JB/ZRuZ69jb1puNQ4llTe0=
-X-Received: by 2002:a17:90b:4ad2:b0:3a4:7730:33dd with SMTP id 98e67ed59e1d1-3b41c99525fmr29215736a91.58.1795892606038;
-        Sat, 28 Nov 2026 11:03:26 -0800 (PST)
-Received: from localhost.localdomain (206.135.124.34.bc.googleusercontent.com. [34.124.135.206])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm44912571a91.13.2026.11.28.11.03.18
+        bh=JETgnnuy/TYspCBqj3YJA1BqZ7//3+jC5nTRA+HallU=;
+        b=SigvCzkc13MufAiQuCrgyFavdVjca7azJGS+xVr3QXvH4EERfOejVfjNFfmrwNKlEw
+         LLcHWHMzBKMxWPcXE0+0+INlIDrDjgs6BdE0Z+7j8G/LAWiZ6Yre3zx95sEgupV1M0uC
+         /NLlxq9ptpIfGY09ppDGwWgT8DkFGqlTjdN7gdlkZk1vEWZ3oKZoNXiBiqIUfZ0eqgOs
+         EWJxQr/jn/a/jJPV2OzVZ0RoFL1pOgTLk+3H5re1R+NXfRTzXJkWjRerUKJuifkSQwzC
+         YTb535/hTMeruJbEfPTnVYeFqPVvpwBWlObqQ4w+uqVQQf0rd6sMChR4JUq6EEFYc7v5
+         uNaA==
+X-Forwarded-Encrypted: i=1; AL+hErGioUb+rt+n4tC1z+4r5DsepUzry53VRzQmWSp5fTCmkduZqfJMOc+sUaVD9rTZzAa1M6AwpxOSTg==@kvack.org
+X-Gm-Message-State: APuU4Z8+/QacqmUGuqYummcNwyoFsl3GXmOxjVrTLO6LwQGW19hFSQQ3
+	heDXWfVUBGGYl+/YUzqFlLpNFW4lJfMfxQ9PUJYKIC5rjviecWkmOhqA
+X-Gm-Gg: AZFdTZfxL8l4pi4vnxDhlHjQqHRZ/BJP6x3c9N8dmShCxAGe0fcmoFSMNCAC5Q3Krza
+	AyD16G7cUY4yiftlpmHiS12tIUJj7za94/WCSzQ2a6Gf9svMuRYOqnvOxuNS0tRDZSq1sjl5/k2
+	FnYnsvw3Dh5qMybz13HS4FE64/9DifoKcrG2uKfzZEavk5cdQwWBMusMiHfng4jIzR74BCGPtky
+	4vPbg6o10Pk0YLQNAVSjciMxJdTvZAmyHP5iJHFey3Ymn3bIX8d/XKtWiopjJPT1n3D0qaJHmZT
+	Y1KUnB3w6a56UTPMHulv41qaIeQfphG0ddqhMLjEwis4n44G+RS2bkUF+mXoi+0CeXiVmarpPkE
+	NaCjjKx6VVMMRhnTA2MzDNdr5ggHvD/swNuzab0G/ot130rQ42KQ5EpRcjXqLL0LiDDcBu7IiIQ
+	xCZnuOcpxiDW7S3ExYDMSgZRaeuDu1+kEZPsuoONU+7bPUoMbM76aWQUUAnoVu23YxzZAbeI0Im
+	6jZ5jdKwUO+ezUqEE66aOyTb+k0V+cQRKbr0PDtQOZ5h1J6uG23gfC/xI29q66djF5LHz2xPl7U
+	H4ToCFnAuA2EX5jIcj08SmRtv5UiBECC0Ab791Gc63ObUOEE6Raj79ejkpmw/IIgoeugGyG1xJJ
+	OkM7IsJoxzzTWnxkHOgSvGZgJpng4jnzqKss6j2T6XIJE3yzBHFzuw441LWDrUaBwkR6tnnV1W2
+	C38SWzJ1lYpX00PEb2VHVHD6n5OUWLuo+L7pL3oQ==
+X-Received: by 2002:a05:600c:4f84:b0:4bb:5f3b:25a9 with SMTP id 5b1f17b1804b1-4bb88820f39mr536768845e9.30.1795893734417;
+        Sat, 28 Nov 2026 11:22:14 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a02-3100-a9a0-e301-d19e-76f1-f69d-bf77.310.pool.telefonica.de. [2a02:3100:a9a0:e301:d19e:76f1:f69d:bf77])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm779630445e9.5.2026.11.28.11.22.12
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 11:03:25 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Hugh Dickins <hughd@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Greg Thelen <gthelen@google.com>,
+        Sat, 28 Nov 2026 11:22:13 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	peterz@infradead.org,
+	linux-kernel@vger.kernel.org,
+	mingo@redhat.com,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	paulmck@kernel.org,
+	boqun@kernel.org,
+	shuah@kernel.org,
+	kees@kernel.org,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	oleg@redhat.com,
+	bestswngs@gmail.com,
+	xmei5@asu.edu,
+	xujiakai24@mails.ucas.ac.cn,
 	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tmpfs: reset the memory policy on remount with mpol=default
-Date: Sat, 28 Nov 2026 11:03:02 -0800
-Message-Id: <20261128190302.24895-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261127161049.aa45a628196a82f90021b0f0@linux-foundation.org>
-References: <20261127230015.30733-1-evanfengff@gmail.com> <20261127161049.aa45a628196a82f90021b0f0@linux-foundation.org>
+	linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Dominik Maier <dmnk@google.com>
+Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and affinity
+Date: Sat, 28 Nov 2026 20:22:02 +0100
+Message-Id: <20261128192202.93895-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <87bj79s11m.ffs@fw13>
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com> <87bj79s11m.ffs@fw13>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
 X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 5117540009
-X-Stat-Signature: xaputpndu1wp6idjdnam7d9hkhguesky
+X-Rspamd-Queue-Id: 4927918000C
+X-Stat-Signature: o6esxymzum7a55cfyd3ubo4c3ejcz66j
 X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1795892607-357581
-X-HE-Meta: U2FsdGVkX19ukDtTmTyijTfxeimGg338dUyXCCf6zaNyjK2vAtBSlhimA/GMhFEJGKlhU64Zn4wFkA+pPp1min9PkrwEbU37NRLjIqIAsBR0Te8FFzMI/B/XQh2p1N7zjqZ2XRsZZPOJwujD2watj7KO7FKUU+cjGYtHj+tTD0Ob3PXZial8JOrRXFRCoPuPcJlHuIC1dbSTvuByynKuai/rIA1v0PmvvcbGigZ1o/0PcpsLCkPo1Azf/TMHt89FAOK9ZSaOBQUopkXP/NqX08QO5fxXpECo7+UoC6aluK2/YLAyN0rWGoNIWgJKtIL1VYQeIN+C08vPcf4fKMobqXqSoL/M1jDN5n4fZ7t3dAyZkBxvDC1/dG2f9CW0a0aQcOmAaOo99thPqu5JkHihzzZqatioJUV/iVg9Y4Fm8PFglyRLSUBzLTDFNqO6mQTCgkZiJ0J1miOyIj8wRU8JjC+mQUlz9pJsnUBwNGZYFwX1mJl4GAx6NO53k4Mu+4jLtRyjSVUIdhhp/3DvWoE2OVZMFRFJ4KmzBXVl54TZstIxWt3KhBY7UxIS/atSz6i/jD2EyYWlzCSTQ7HKnlUryL5mksBUnzCp/wo1q2JYvL9naoSvE5j+YnUPVgbJS3We2VeqILFqoeVMzlSZRyhNu5Dhrs4XTbu/MQZJsebMogBYz50cS+mzEl/EvzppseRaokY3/XBMRAGCU3s5QtiDz7ljkLxYvPau7zL7opyTf9rqaci12H/rZjRAot4hXjm5F8BPDGwEtASfwthWF9pXlUq7FGhByTTpJAlc5qKK/xK30SmGRpjCY9K8tPNmM1oiLUTNkmwGf1dxwxytDKxbkQ3otvtZZRrapbVrNIOkqzZleOsLYYhD7rdSwtHDUIxgobsr7ydVuHXNfHnfsTbWtaa2V7XOWDbdNMnYd/rUm751ESKDknfKMWW/8OwTYCaLUySmm+rd+tSZp9ypm7G
- 9XDTRfQx
- 6Mlwl6k9GUfnhdnqtiRWxyYceXMAWm2wLOq2qEcORiu0S3f3wn971iuQbkrG44ZD9QzrSw9zLVj3aLkJC9n34nyWkwGOf/iM+rJUHZNw0xlp7+zv+jcgNCABDKlaL0qje2zFfdWMTGFNVQwvmGxkOad7TSed9V4hKvqm18CoSujNQRt5Lt0DLhV/snLx5Rv+RB93ctWa52Wj3LfWc0oZjZHqUPU+XIcgc9Do7Fd/OIAtAgCC+gscFZvr/jKmLNNmSfGu7LhfX9/FcUjv/jGOGuJlJgn694wTAPrIo3+Z0/HQcJGm6sK/VZwSgLnDEK2cyjhuVjVgNjVHP2Nwv6xc8Bc8+wzoLTb7vAhz1fnKa7QilM+HoALV7iZHuOMwoBOj8gXVCEhKXgl1IvXLDBi6Wto9Nj7g2q8UTMtGQZB74NkhCGQgpXZ6Y08+R7oTQUqKD84jR/gYgE3v3JA7AOug1IbtjOj4seHRwrzwb7PX3zbUeN7+5T1wVFY/D3XbXhjJIZB5FFgtMrj2iNw/GvTimrNZPmtna2Cij5PzE5uT6fixWK8q0PhSGVZ+Ab2NVcrojelpEr7c6qQQSP567PnZVOqxviIpxj2kEHYhhLH1IGDbuX3LZOTKui8Oiabv+yMGhJ7NhHpx3A3MTRfjE3ca0a0hEg57uXzAHma7J
+X-HE-Tag: 1795893736-255561
+X-HE-Meta: U2FsdGVkX19kIqm8Jao6sSwrkYP3lWXhrYYtqSLidZtxSavmqns1ri0bwvixIHg1ao2anAbaFR67rG8MT8DHg0AMzyKbzwd0y2TfcQ7eDaydX5tqL9tOOv8BjpndMiyQbsd5DfGAEeRxw236tyukPytbMvDi5TYXhWujJLIf/tM5jueRcqMcqDyS3cYg0uEvhXT5Re2qZOo74EaYTAwrgD8q2J+FVG1dJePbqVXGJHLZbCLJzZtTnS5ti0RDnZ5kv6LbA4tLugeeNtO/+Mv1zKnvsIJ/T0vntVL4mmA8Roeg18IfWWoS1Cgyoq575RmZbShfs4VlFrlu+OXT4HPfaQ425lX8iOVWePQmso1L+5aTHUc93f4VQEg3OwGR9nfKBcRfqUuXhaw+CdDrL05hJEV4ZWs6WNvRR7q+pDe5vSEZvPGrmyTMohf8W1tSr39H6/bloRgBQYWti2ZAwvMQDXkUzrjaOUeSY1hDeMYtuMly+F51LcKHRE9Fnnof7R7I+AL3qG1Rts083GI3aUvybmTJB5MeIzoJ865IiyXdRC76QKSSoMTZrU6yh/ek1/7Wwax+QUzzNgV+4m4lGPvFrDgKe+Ob3WsYjcDpp+llA00jgtjdhR72vMocWctXcodK6scwgNffaolboFZ4F0uiT5QAWk9RxGhdbjhO+7SyPkAZi8LhEOg61UCVuZ8JMjCcLw7CyGKqQxcM+7AqASQRS4pbh5mwqAS70RObx8vcA7TPmK+qCoLhJN2tJEkRqVhSp8Z6NXPC2Y73vGIE2NX+nHPSnjDfM3REDV0tXoJ2u9hrf1bnCtmVIRutHA3XgLduvr+2in/dcEOVlX9oEuDJZZJTyVmAXbPt6s7MX+gKQksAhqgA3AUzEIpdXHyR8VdrikKenm4DZQM+ZZsp4aimFhvEMp+s19KExO2DpZTYJmHb4uBLT054Ib9mZWuiqnaw0rsf53zIICyeHGEikaL
+ k1B0W1MN
+ KpuqezkVLieiQCzzA+xc7Hd6PPEgl0LIoYA153R7GRnivhwJcmJNvTm1L/aSVf3QLNliaG9K9BeSZRk+diywnUJIokM+Spyx/7ImFU/h8w6w7II/gPxvnqH3CN8ECcXTjXUzOsRca513s6qaWxF7ZvdVBiBrjnq7FkaOnG27PG5SLzeYyLFWYAUOTgHdmzvgYyor/CPMBBBNYXCcULFyVlytoZ1A/9F6d+SV8II6r3pU9dlvyYxZwM1r2d8qwLEGZOVVvQl3nRBRCdboZuC52vxizOPyohhfkHLRWnQWmDq92DfcfWhIwiLgqO7X6BYskKZWBU1C9Rz3RdM4G8YJPu7sNSsePsZ2/7K6VxtqLjSUM4gde0qCGs6yh3CD/+bOhpJ54U8wTK2lFmVZM0vucIFVlkI+g5213ECugb/Jhg52v3jWuTQcE+iu6fHDAENSwVdqdQrXyHkfuwixZKHQ6HS+6/Eb328QjLa2eBq85Mg3G11aQq7iWaWwvGFxAq6xnYKnOGdecjyJFJLlTqgtrOPKDTKYL9oREySlJStXi2/3Op11OgpgyKvLKyeQKT/ysd7WPRw81O3BTde/ioM8YaaAWUDx8IDyWaP+tEQOfwdLHKbjfiOPO9KctVypZt3j64u+s4RJFleJ7UBZRWj0MVaJCVmv/l2H+whAID2AsaVJ4Auk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,22 +150,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 16:10:49 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+On Sat, 28 Nov 2026 11:28:05 +0100, Thomas Gleixner wrote:
+> +	/*
+> +	 * Reactivating MM CID is only required for the success case. The
+> +	 * exec()'ing task deactivates MM CID after bprm->point_of_no_return has
+> +	 * been set true, so any failure after that point will prevent the task
+> +	 * from going back to user space.
+> +	 */
+>  	sched_mm_cid_after_execve(current);
 
-> So aiui, remounting with mpol=default "succeeds", but new file
-> policies still get the old mempolicy instead of using the "process
-> allocation policy"?
+That doesn't hold under ptrace.
 
-Yes. The remount returns 0, /proc/mounts keeps the old mpol=, and
-files created after it are still allocated by the old policy. In a
-2-node guest, after mount mpol=interleave:0-1 and remount,mpol=default,
-a new 32 MB file was still 16 MB on each node. With the patch it is
-all on the node of the writing task.
+bprm_execve() uses force_fatal_sig(SIGSEGV), so a tracer can suppress the
+SIGSEGV with PTRACE_CONT(pid, 0) and let the task return to user space with
+mm_cid.active == 0 and mm_cid == MM_CID_UNSET.
 
-> hp2:/usr/src/mm> egrep -r "mempolicy|mpol" tools/testing/selftests/mm
+I reproduced this on tip/sched/core (arm64 KVM, RT and !RT). A traced
+child unregisters its rseq area and calls execve() on a static ELF with
+an invalid e_entry, which fails in load_elf_binary() after
+begin_new_exec() has already run. 
 
-I can write a selftest for the tmpfs mpol= option if that is welcome.
+The tracer catches SIGSEGV, sets PC to the mapped _start, and continues with
+signal 0. The child then registers a new rseq area and reads mm_cid:
+
+  baseline (RT and !RT):    rseq_rc=0, mm_cid=0x00000000
+  your patch (RT and !RT):  rseq_rc=0, mm_cid=0x80000000
+
+I also ran Mathieu's tests on the same kernels (2 and 4 vCPUs, RT and !RT,
+PROVE_LOCKING=y):
+
+- execve_test case 1 (07/17): fails on baseline (0x80000000), passes on
+  all four configs with your patch.
+- execve_test case 2 (08/17): fails on 2 vCPUs (mm_cid 1 on CPU 1).
+- execve_test case 3 (17/17): fails on !RT baseline, skips on all four
+  configs with your patch.
+- exec_affinity_test case 2 (12/17): still fails on 4 vCPUs.
 
 Thanks,
-Yifan
+Karl
 
