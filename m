@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C010A606A327
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51AD160A261B
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:59:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3a6aFKX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbSxrPO
 Received: by kanga.kvack.org (Postfix)
-	id 5311C6B05C7; Sat, 28 Nov 2026 18:59:18 -0500 (EST)
+	id 1D65D6B05C8; Sat, 28 Nov 2026 18:59:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 508F26B05C8; Sat, 28 Nov 2026 18:59:18 -0500 (EST)
+	id 15FF36B05C9; Sat, 28 Nov 2026 18:59:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 41F2B6B05C9; Sat, 28 Nov 2026 18:59:18 -0500 (EST)
+	id 04E9B6B05CA; Sat, 28 Nov 2026 18:59:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1B17C6B05C7
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:59:18 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 84E22C0761
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:59:17 +0000 (UTC)
-X-FDA: 85486196754.30.E59427E
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D0B896B05C8
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:59:21 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 524B012060A
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:59:21 +0000 (UTC)
+X-FDA: 85486196922.29.26BC0A7
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf11.hostedemail.com (Postfix) with ESMTP id D44BC40007
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:59:15 +0000 (UTC)
+	by imf11.hostedemail.com (Postfix) with ESMTP id 8A76C40002
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:59:19 +0000 (UTC)
 Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G3a6aFKX;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kAbSxrPO;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
 	spf=pass (imf11.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795910356;
-	b=kv/1c0jmRk7xsoaJdjtyvOSUPpVU5aWuf8gacD0MGDOb7PPGhoXobWbnIY29H03N1lP43R
-	BZTMUD6qmMS66OTYhKYH9j31nNVuhBPguhAz+VqUHECtGNYvK9fwiJAiC7EJg3x7FJrwYZ
-	zwuSL+avnARnD7qIeWi6eRdSn8M2eVo=
+	t=1795910359;
+	b=0CSDesAlCB8zoDlSjmavp/JBEuzBV2v6XmWCIz627VXcDWVnKyba3SY0LJvDvlUfxL672F
+	wFl8O9ivWloJcBnihO1RKic6RKPDS6DZSNUdCYjhxvKF1CcF1VSxRJVIXLWwbAoBJ6oi2u
+	bDtAATgjOPmQnriwKO5yZdttfomhMvY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795910356;
+	s=arc-20220608; t=1795910359;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/ipDVjPVI+9hYYecYKxafjd74wGNDtiCWUhVhpb40TA=;
-	b=NXv2caCFQD2+8nVTwblIQejj3XUy3HFUPCQV5RL75ZNK+xOdeW4L8JVAumDSf0jAUKhIMM
-	DSJERPf/nyiGYO3UCQ42LLk5Rf/0L78+TxqqzV1GTR1BGLU7k9mxLGJboXtz2UbSTkIRDL
-	w6c02FaKl4hM71PN7QcS8c0yP6RfNuA=
+	bh=E45sgLkJnX7CjJ8+6VXA6+9n7kEiy6+dPnXjwnle4Yo=;
+	b=nPYf7dQfJxX+qKNNg11BIL8qaa9dMjD4kpnc3dE3FWvQrb/GlAXptv3W9I4bOhsB7C4qwh
+	Zml/mKf4+JMUQPUumFGhSIywYQyv9d1QuC6aThCuGvppaNs+MOyUm2zAusOC39Yq3xw1Mi
+	zLXB2ibn02Cpjv6yy2481woHUO9LfEI=
 ARC-Authentication-Results: i=1;
 	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G3a6aFKX;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kAbSxrPO;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
 	spf=pass (imf11.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 2C22B43BCA;
-	Sat, 28 Nov 2026 23:59:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 10FDB1F0089B;
-	Sat, 28 Nov 2026 23:59:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id F1DC5419B0;
+	Sat, 28 Nov 2026 23:59:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1A56D1F00A2D;
+	Sat, 28 Nov 2026 23:59:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910354;
-	bh=/ipDVjPVI+9hYYecYKxafjd74wGNDtiCWUhVhpb40TA=;
+	s=k20260515; t=1795910358;
+	bh=E45sgLkJnX7CjJ8+6VXA6+9n7kEiy6+dPnXjwnle4Yo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G3a6aFKXC/URMfVD7aAa0YNNHWhvrHzQLfLSnyKAGHKFUjb4NktqzTfujccxY+vFL
-	 tX9250ZkfDqm+4XXUeSJQa2pVlZHhPHvFuVLNgxNtwXjATowrmr2lNIRSyHeNUytnu
-	 CxNpGyY6/VafzjDdYO6160pCoFLJ5I/bpR/Sy/InjwKmwOxIU97oc/tL2RjGjiBp2a
-	 KRHZFKT2Rq9cGk7fh+edVSKTAjK/GIgQFa787RBujEDPnpdtVerb0v82+S92Qb5fa9
-	 kJ6gThkpXDFFMQQWS5+OIRB1t9g4LW+VSDCLtXZEDisc8CyQThPy90ph6LZjkQ9S5r
-	 EItbJ6jEHx9Yg==
+	b=kAbSxrPO35BchiQ8mgri6etd7GU8hblA6Hbli5TPWmk0NklFouuXPsGAyZ+8r4TRR
+	 fl7rEYALaSUomnStxhHAiIJbVDeULfyeERyF8gFfGS0RRJ0h13CsIjuTqLNpBcj4Cj
+	 kfMfLLc4bSb5cZFyR+Rm0tFGx2p0a5tiqs/PtTI7m6ekzo1JBPSBkLfZzmdRhMEp48
+	 zSPGi7TksQeI7W3CMsSLpZtaIhGorFP75vFzs1vnXVyg8RL0y2drIJEDn8MH6v3DAE
+	 +10NSvT8DxOlDOqgFkMCNxc/zCmNa0syrQeqpeOB0J2tli+jOl7JUq2rnWbBf0dTRI
+	 GwnYX48hRi/ug==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -103,27 +103,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 14/29] userland: Add userland_open() system call
-Date: Sun, 29 Nov 2026 01:57:53 +0200
-Message-ID: <20261128235808.2369970-15-jarkko@kernel.org>
+Subject: [RFC PATCH v8 15/29] userland: Add USERLAND_GET_NSFD ioctl
+Date: Sun, 29 Nov 2026 01:57:54 +0200
+Message-ID: <20261128235808.2369970-16-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: D44BC40007
+X-Stat-Signature: fqpmco65auk91b7k3efsxaoku7bs81zr
+X-Rspamd-Queue-Id: 8A76C40002
+X-Rspamd-Server: rspam06
 X-Rspam-User:
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: wqkn3tqij3msurimaeggebp9owbkxoe5
-X-HE-Tag: 1795910355-732386
-X-HE-Meta: U2FsdGVkX1+s3MJD02BoGM8ZgtBmi8ymGl7NQjHUJ2iKl/o27A5Ey7DL7HgwaNZ67ntlv3/ZnyxL2EBTkd1hrKB3U0eRPocReFCxbmJlUGIacAd+K7PqCGyhCB1/oZBKjzvX3GYe8CRTMkAByFiCg317JyBXiW4MnUbqHWQVlaAL7/W2B60WPDRmSvC2LnrGvcRfW0OXsWoHSZ06jd+QlMNXz8tRxXLj4+57iSEy8vbm9cxZu2XSx2VBtUdlRWSGxLvrEpzYyr0VO9nQw+6bCVN2wQ9Dtz1h+Vou5gNr/otMKnd5IsNUmuk4we+GImQrq9ubLJYQ0p2JvgTl/VpXaRq1OMWUVtIDmP7AUuTuGznh24I3UnvWLvk/zMFFcdiaIOTplegJl4lhpi1nQZiKLIQX5i6+tyEHap7zCyG9pMv3QXK/AJGEni+xl6GBLRtzK2NcR1PfCyrcXl0H0MzP50V806kQ7Db3063/vNk6TsQQwDytvyGNRh8VrUb6TBbmAsvAdCl0rW9hgW2pxsR9ancraVZ9sC6vIdxINt6rlXsI8ZCh1cfBNs4BuiApPeb25jrl7y5BrCl6ihZlTGc5FKKFXbci0uPEkUSY+9BeKKFQkYwrFenxZxfmjxVQwHTtxp6xmLlL0lU6JYYpkAHdB83W2HL07p176j/EAuVNJSHPoG+iaasA2i1i+sWZ71m/zQ0PtCjjqCerg51a1oFpqnSBh53TsxPnOrIEs/2iTztbNYdde0eWu9BVBWo8DfwyRKZUCYjs5vuDM1qBNzttLPW0NQj1ysyFw2/N/A1fe79HXkcOg6b+lOAq+tKx7yT0Yn3McH5qbvDwh8fAlrU8uaw1+YO/9yuFB0j2YntkeswEUO/jy/V6cneBHknWEl5AlLr5nbsqZuqvaBfJzKEPlqFojZMhusrhH2v8BIm45YX5j8MBOgO3Cwsowhbp7xGmxuHMhrAcEL3ICK9k3xj
- yLpleCz6
- /yaVhzRermeX+SwlG/NbwVf9gqhK7HmpkLliBpdWyEZ08gGZq6/dv7qJod0g5VPPqKXaTMigDUoEIYzKzVvOt8K6HzN2Lq+Y8K71J/nccOdcQpxpT5MSQT8Vh8A6NXn1WiuJK9lQ4JUqvNv1InCxYsBjXX6PpoirErP1QSQXN7dwW+08lozAbt1cLzTMXuhE3EK6xdyUu/SFjCsUmUyIGGF9gx+HpGt3jWxvslftQkoKB1cjur4vsZ0x+dR/TNS2vceJz6CFGq+58E+zw+Q4QFl+dgdpwI7myp9EgW2rRTI4K06tTgnc76rg0zBXqM3+5c5dYQ/zd5OmNcYZyhHbaBeqjpZQU0FpFJLmGEqXZUYN0cW4vCF5awSMF7OEcM4csFouwBBL/xMyPblnqO5qEkjuwRYluKNsNtHHd4ZYBIqC2i7ker190h6ir691JFga0MW2ht5Jwc+qmX65pjsa0J9C3RqTlHuQZT4Q8aFvCDhrNlzMarYIj22pDI6O5acVR9zJVuO8jQSBe7tO4ziQ5ASTZOhk/66fAcoEfbXtIa76XIIuXX+g3CodzOgtbup7ikIXi
+X-HE-Tag: 1795910359-849076
+X-HE-Meta: U2FsdGVkX19occyEqbvM1i8FpZKTe3069Rnj7lG8CU2rZT0kj43HbHHUjc0djQd6W0ybWZJp4t4bmBxZBLJq0RMsabljHnh9/6KDI3U1VlMLf97AcivJFo3zS/O/OjCk2PC5aEUSTv/oSQkr78PJT3PQoQcpwam+PooFBYDb/YJF3M2hPvAzVc3tnJSiIu9ObNviEa92WHsKVYRCzLzP2GU58LI0pbeF9IRjSGOWQjtPQ0ptPEXQt4mx+n1sObGNruPvV9Gas9/h2YUQ6TVsSIQv5H5WWZkJMRXaw4u0auRsQ0SuNP8yrCRTJ5Q8MV/AuIhMRukjXUW7xEblTmS3PtMjj9BMCflD3Zl5VOuUSjIIhWSiwoP7pyQMNb/VY0Ip5GMjvQ7etF5rqVNFnAOE7skqZ4xWe83tFabz6mXOPe7TXikmGyMjpckR56WUnvplcjAMiVxgg7hxMP+uxgfioIHzwd8vrPZBNKW6MidHVtsacfqJ0bPm0OrbXexwJLzTHkOh8CyXen9XsUnqOacElfviWMIXLqBdiSbKTFnJ2szokdtJ+etvMUn/CmP6u0JiSlB1lfdy4oAfYNklzxJ2ctYqXccsciq/yeGuLbpnt0wAecoYUiFmmYD/gbAb1mEvZxYX4bfnr9VzT//UXaDDtJC8IZ3CkZVa5OztoewOJV1GBWygDx9p6He3STg6C9pGbdh+9tAZLG3wYbJZZ4mlfNjP2uAUkdrIJQJJdOubyIATdUS/e7a5Q/YI1nTRw7bM/YfPb5outZ9EEqxL/tqXB2TQNTVc94ijHP/avTDJHhq1tqZ/E0X5t6W6sW22/JY39gKex2R/g07tqpkyn8dyQKZ1YqMwYiu5YWeMwOIPPIOwT2dfziK120uOGp32qJHN+97q71hV6Xk7wMy0jxmmoNKoR0jd2A8G9ZxWW0qKsxwBEa5xb+ERcJrC/IQHy1z1Czs31dImzQCjRWVQhzX
+ l/0ozs6K
+ 8/j1SFIU9L0avbfma9D8M9Fo6ay9rK4FogcQPkN5iGKPsSyu6D7Z5EoRQH73lPVhoIEKWE6sMtP0E6qkmzSNZVHzXP0CauK6Rk2lmWzbKykVpSJHIbaWwWkSIwThkp3pNiFucQ6Hps8uTrNf8uJt1dW5dMhS6OSEZ4Cu4iAeQENH1M1YM84LJaqzkiGHulPEEVaF97EWKvqYeXoYLYm0A6IITnrlfEsu0SAvs40QTsp4F+/I+zflO4sB01cX8zaR0x7HM+hQ4rF3wYtbBqq5QCJ3ioxY2rQOg/n2X2lrLZm8+LtwR+X5eaRBFzh/BNyYSAM0q2TF2ibos5AOcaKZkUkV2f9s/ilzEQ+aAMNuS/qSIZWykCxnr8xHUOpkokCz+0uAetlvrnfkXc5svNteRrVpcjLjplSCXNek4yY1+PBN8/t8IVFTmHRRfbtVFosMgrxgZNZ5n5iZ9Li8jeDd6zY+PsOb6+BXNvkFAMt3eKQ+t7thWeUfIW3IBqClE1f+hUgCWSlPt6tE4ACmm92/GvO8Jw0X+FRzESiyY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,167 +132,192 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Setting up an isolated namespace environment from a multithreaded
-manager process currently requires helper processes to call unshare()
-and pass file descriptors back over sockets.
+Standalone namespace operations such as userns_set_idmap() and
+move_mount(..., MOVE_MOUNT_T_MNTNS) operate on nsfs file descriptors,
+requiring a way to obtain member namespace fds from a userland file
+descriptor before any process has entered it.
 
-Add the userland_open() system call to allocate a userland owning a
-fresh user namespace alongside dedicated empty mount
-(CLONE_EMPTY_MNTNS), PID, UTS, IPC, network, cgroup, and time
-namespaces, and return its anonymous-inode file descriptor. Because a
-userland encapsulates process lifecycle and mount delegation rather than
-an nsfs namespace entity, keep it separate from namespace creation APIs.
-Finalize the nsproxy time namespace and pin active references for the
-lifetime of the userland.
+Add the USERLAND_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
+descriptor for a requested member namespace when the caller holds
+CAP_SYS_ADMIN in the userland's user namespace, additionally requiring
+an ancestor active PID namespace and a running init process for
+CLONE_NEWPID.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/syscalls.h |   1 +
- kernel/sys_ni.c          |   3 ++
- kernel/userland.c        | 108 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 112 insertions(+)
+ fs/internal.h                 |  1 -
+ include/linux/nsfs.h          |  1 +
+ include/uapi/linux/userland.h | 19 +++++++++
+ kernel/userland.c             | 76 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 96 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
-index 72308cc11908..2ea8ebd71743 100644
---- a/include/linux/syscalls.h
-+++ b/include/linux/syscalls.h
-@@ -1010,6 +1010,7 @@ asmlinkage long sys_lsm_get_self_attr(unsigned int attr, struct lsm_ctx __user *
- asmlinkage long sys_lsm_set_self_attr(unsigned int attr, struct lsm_ctx __user *ctx,
- 				      u32 size, u32 flags);
- asmlinkage long sys_lsm_list_modules(u64 __user *ids, u32 __user *size, u32 flags);
-+asmlinkage long sys_userland_open(unsigned int flags);
+diff --git a/fs/internal.h b/fs/internal.h
+index 3f2fbac40f8e..ee3f796241ac 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -250,7 +250,6 @@ extern void mnt_pin_kill(struct mount *m);
+  * fs/nsfs.c
+  */
+ extern const struct dentry_operations ns_dentry_operations;
+-int open_namespace(struct ns_common *ns);
+ struct file *open_namespace_file(struct ns_common *ns);
  
  /*
-  * Architecture-specific system calls
-diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
-index e3202e7cc2a1..fca9663d09b7 100644
---- a/kernel/sys_ni.c
-+++ b/kernel/sys_ni.c
-@@ -399,3 +399,6 @@ COND_SYSCALL(rseq_slice_yield);
+diff --git a/include/linux/nsfs.h b/include/linux/nsfs.h
+index 731b67fc2fec..40912c1eb5ff 100644
+--- a/include/linux/nsfs.h
++++ b/include/linux/nsfs.h
+@@ -23,6 +23,7 @@ bool ns_match(const struct ns_common *ns, dev_t dev, ino_t ino);
+ int ns_get_name(char *buf, size_t size, struct task_struct *task,
+ 			const struct proc_ns_operations *ns_ops);
+ void nsfs_init(void);
++int open_namespace(struct ns_common *ns);
  
- COND_SYSCALL(uretprobe);
- COND_SYSCALL(uprobe);
+ #define __current_namespace_from_type(__ns)				\
+ 	_Generic((__ns),						\
+diff --git a/include/uapi/linux/userland.h b/include/uapi/linux/userland.h
+index ecc9cc3fb539..16b540fe80c9 100644
+--- a/include/uapi/linux/userland.h
++++ b/include/uapi/linux/userland.h
+@@ -7,6 +7,8 @@
+ #ifndef _UAPI_LINUX_USERLAND_H
+ #define _UAPI_LINUX_USERLAND_H
+ 
++#include <linux/ioctl.h>
 +
-+/* kernel/userland.c */
-+COND_SYSCALL(userland_open);
-diff --git a/kernel/userland.c b/kernel/userland.c
-index b7aa6caecafd..22575f60e682 100644
---- a/kernel/userland.c
-+++ b/kernel/userland.c
-@@ -133,3 +133,111 @@ void userland_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
- 	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
- 	userland_put(c);
- }
-+
-+static struct user_namespace *userland_create_user_ns(void)
-+{
-+	struct user_namespace *user_ns;
-+	struct cred *new;
-+	int ret;
-+
-+	new = prepare_creds();
-+	if (!new)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ret = create_user_ns(new);
-+	if (ret < 0) {
-+		abort_creds(new);
-+		return ERR_PTR(ret);
-+	}
-+
-+	user_ns = get_user_ns(new->user_ns);
-+	abort_creds(new);
-+	return user_ns;
-+}
-+
-+static struct userland *userland_create(unsigned int flags)
-+{
-+	u64 clone_flags = CLONE_NEWNS | CLONE_EMPTY_MNTNS | CLONE_NEWPID |
-+			  CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC |
-+			  CLONE_NEWNET |
-+			  (IS_ENABLED(CONFIG_TIME_NS) ? CLONE_NEWTIME : 0);
-+	struct user_namespace *user_ns;
-+	struct nsproxy *ns;
-+	struct userland *c;
-+	int ret;
-+
-+	c = kzalloc_obj(*c, GFP_KERNEL);
-+	if (!c)
-+		return ERR_PTR(-ENOMEM);
-+
-+	init_waitqueue_head(&c->waitq);
-+	spin_lock_init(&c->lock);
-+	refcount_set(&c->usage, 1);
-+	c->flags = flags;
-+
-+	user_ns = userland_create_user_ns();
-+	if (IS_ERR(user_ns)) {
-+		ret = PTR_ERR(user_ns);
-+		goto err_put;
-+	}
-+	c->user_ns = user_ns;
-+	ns_ref_active_get(user_ns);
-+
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
-+		ret = -EPERM;
-+		goto err_put;
-+	}
-+
-+	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
-+	if (IS_ERR(ns)) {
-+		ret = PTR_ERR(ns);
-+		goto err_put;
-+	}
-+
-+	if (ns->time_ns != ns->time_ns_for_children) {
-+		get_time_ns(ns->time_ns_for_children);
-+		put_time_ns(ns->time_ns);
-+		ns->time_ns = ns->time_ns_for_children;
-+	}
-+	c->ns = ns;
-+	nsproxy_ns_active_get(ns);
-+
-+	return c;
-+
-+err_put:
-+	userland_put(c);
-+	return ERR_PTR(ret);
-+}
+ /**
+  * enum userland_flags - Flags for userland_open()
+  * @USERLAND_KILL_ON_CLOSE:	Send %SIGKILL to userland init on final fd
+@@ -21,4 +23,21 @@ enum userland_flags {
+ 	USERLAND_CLOEXEC	= 0x00000002,
+ };
+ 
++#define USERLAND_IOCTL_MAGIC	0xB9
 +
 +/**
-+ * sys_userland_open - Open a new userland
-+ * @flags: Combination of &enum userland_flags values
++ * DOC: USERLAND_GET_NSFD
 + *
-+ * Allocate a userland owning a fresh child user namespace (with the caller's
-+ * effective UID and GID as owner and initially empty ID mappings) and dedicated
-+ * empty mount, PID, UTS, IPC, network, cgroup, and time namespaces. Control
-+ * operations authorize against capabilities in the userland's owning user
-+ * namespace.
++ * ``ioctl(userland_fd, USERLAND_GET_NSFD, nstype)`` opens an ``nsfs`` file
++ * descriptor (with ``O_CLOEXEC``) for the member namespace identified by
++ * ``nstype`` (one of ``CLONE_NEWNS``, ``CLONE_NEWCGROUP``,
++ * ``CLONE_NEWUTS``, ``CLONE_NEWIPC``, ``CLONE_NEWUSER``, ``CLONE_NEWPID``,
++ * ``CLONE_NEWNET``, or ``CLONE_NEWTIME``).
 + *
-+ * Return: Userland file descriptor on success, negative error code on failure.
++ * Requires ``CAP_SYS_ADMIN`` in the userland's user namespace.
++ * Opening ``CLONE_NEWPID`` additionally requires running in an ancestor
++ * active PID namespace and that userland init is running.
 + */
-+SYSCALL_DEFINE1(userland_open, unsigned int, flags)
++#define USERLAND_GET_NSFD	_IO(USERLAND_IOCTL_MAGIC, 0x01)
++
+ #endif /* _UAPI_LINUX_USERLAND_H */
+diff --git a/kernel/userland.c b/kernel/userland.c
+index 22575f60e682..8e4b527fa0ea 100644
+--- a/kernel/userland.c
++++ b/kernel/userland.c
+@@ -23,6 +23,8 @@
+ #include <linux/slab.h>
+ #include <linux/syscalls.h>
+ #include <linux/uaccess.h>
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
+ #include <linux/mnt_namespace.h>
+ #include <linux/nsproxy.h>
+ #include <linux/ns_common.h>
+@@ -31,6 +33,8 @@
+ #include <linux/pid_namespace.h>
+ #include <linux/time_namespace.h>
+ #include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
+ #include <linux/idr.h>
+ #include <uapi/linux/userland.h>
+ 
+@@ -63,6 +67,76 @@ static __poll_t userland_poll(struct file *file, poll_table *wait)
+ 	return mask;
+ }
+ 
++static long userland_get_nsfd(struct userland *userland, unsigned long nstype)
 +{
-+	struct userland *c;
-+	int fd;
++	struct ns_common *ns = NULL;
 +
-+	if (flags & ~USERLAND_ALL_FLAGS)
++	if (nstype > UINT_MAX)
 +		return -EINVAL;
++	if (!ns_capable(userland->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
 +
-+	c = userland_create(flags);
-+	if (IS_ERR(c))
-+		return PTR_ERR(c);
++	if (nstype == CLONE_NEWPID) {
++		if (!pidns_is_ancestor(userland->ns->pid_ns_for_children,
++				       task_active_pid_ns(current)))
++			return -EXDEV;
++		if (READ_ONCE(userland->state) != USERLAND_RUNNING)
++			return -ESRCH;
++	}
 +
-+	fd = anon_inode_getfd("userland", &userland_fops, c,
-+			      O_RDWR |
-+			      (flags & USERLAND_CLOEXEC ? O_CLOEXEC : 0));
-+	if (fd < 0)
-+		userland_put(c);
++	scoped_guard(spinlock, &userland->lock) {
++		switch (nstype) {
++		case CLONE_NEWNS:
++			ns = from_mnt_ns(userland->ns->mnt_ns);
++			break;
++		case CLONE_NEWCGROUP:
++			ns = to_ns_common(userland->ns->cgroup_ns);
++			break;
++		case CLONE_NEWUTS:
++			ns = to_ns_common(userland->ns->uts_ns);
++			break;
++		case CLONE_NEWIPC:
++			ns = to_ns_common(userland->ns->ipc_ns);
++			break;
++		case CLONE_NEWUSER:
++			ns = to_ns_common(userland->user_ns);
++			break;
++		case CLONE_NEWPID:
++			ns = to_ns_common(userland->ns->pid_ns_for_children);
++			break;
++		case CLONE_NEWNET:
++			ns = to_ns_common(userland->ns->net_ns);
++			break;
++		case CLONE_NEWTIME:
++#ifdef CONFIG_TIME_NS
++			ns = to_ns_common(userland->ns->time_ns);
++			break;
++#else
++			return -EOPNOTSUPP;
++#endif
++		default:
++			return -EINVAL;
++		}
 +
-+	return fd;
++		if (!__ns_ref_get(ns))
++			return -ESRCH;
++	}
++
++	return open_namespace(ns);
 +}
++
++static long userland_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
++{
++	struct userland *userland = file->private_data;
++
++	switch (cmd) {
++	case USERLAND_GET_NSFD:
++		return userland_get_nsfd(userland, arg);
++	default:
++		return -ENOIOCTLCMD;
++	}
++}
++
+ static int userland_release(struct inode *inode, struct file *file)
+ {
+ 	struct userland *userland = file->private_data;
+@@ -85,6 +159,8 @@ static int userland_release(struct inode *inode, struct file *file)
+ 
+ static const struct file_operations userland_fops = {
+ 	.poll		= userland_poll,
++	.unlocked_ioctl	= userland_ioctl,
++	.compat_ioctl	= userland_ioctl,
+ 	.release	= userland_release,
+ };
+ 
 -- 
 2.47.3
 
