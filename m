@@ -1,92 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CF16606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 411B1606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZypFNHP8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5UGQawn
 Received: by kanga.kvack.org (Postfix)
-	id 0621C6B05BB; Sat, 28 Nov 2026 14:00:52 -0500 (EST)
+	id 263A76B05C1; Sat, 28 Nov 2026 14:03:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F061F6B05BC; Sat, 28 Nov 2026 14:00:51 -0500 (EST)
+	id 214316B05C2; Sat, 28 Nov 2026 14:03:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D59E16B05BD; Sat, 28 Nov 2026 14:00:51 -0500 (EST)
+	id 12A9B6B05C3; Sat, 28 Nov 2026 14:03:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8BA676B05BB
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:00:51 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 114691C3E0F
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:00:46 +0000 (UTC)
-X-FDA: 85485444492.05.B547EF4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 5B1A8180006
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:00:44 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZypFNHP8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id E05ED6B05C1
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:03:29 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 281411A03D6
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:03:29 +0000 (UTC)
+X-FDA: 85485451338.14.911B0EC
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 5117540009
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:03:27 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=X5UGQawn;
+	spf=pass (imf27.hostedemail.com: domain of evanfengff@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=evanfengff@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795892444;
-	b=yS+sE5loNvGcqEN54PoFLCBnmhYH2HBUx+RzBteZ/eNFfG85M9AdEZUpiED74r9GOysMMI
-	DalBOFCkVdGrGaQ4qJpsXCk1tyrnkxv2+iVmnUPPHt1R7dAKWiTm7piQL2ATRWaqImpKXH
-	kjtTy1eEA3ZeAQbgM6bkIWA1YRoRiZc=
+	t=1795892607;
+	b=g1wmag3dcZsD4FLVwukNk2fe+CyUXp2Hwkuz0V6qTgtGE85h9Uo/Yp4AowxEde346vkXyv
+	vB+kpWCEnElKCJUrXM8iR2xTE6PczMIIBa5iBQBgqBXr4kYT0BaS9uedokpxbk/BIW7egk
+	lQAuYfW9OFL0HMvXht5s+BAu+euws2I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795892444;
+	s=arc-20220608; t=1795892607;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9U9C62lmOkyzoqlQRfq1910+hM/DPzph/zq/GHK+ls0=;
-	b=PggT50QhLWmRSKxCK4IdEewe8cqzGvuOwrh7AYc1zhPGjyFahDJeCz0LurCd00TyDsbaHZ
-	yhY+eYVCZndOkmXnfiop6CzucKjCt7igJWdREsH3cM1QOnDSECJooP7LD35128TilN07jy
-	cXuUSMLCA4EPmm1pwdWbUZ9YM/ikDZM=
+	bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
+	b=DsfuJRHV+MCvDXEN/8p3cJqicVOtCMphuz3OEjBxHBlW6dH3H2EDHcHAaENmdWabY/BmFC
+	JkBKVB6pPKhS03J7YFX90qy6Zr/tQ3AK33SxUJgOiv986Jk3Ruk8gVnUKbmcaeoNiGYxwP
+	OGENLY2lESYu+G+ghEx0LPdTx9vUdxI=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZypFNHP8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EFB0144EB4;
-	Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8C071F00897;
-	Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892442;
-	bh=9U9C62lmOkyzoqlQRfq1910+hM/DPzph/zq/GHK+ls0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZypFNHP8baaBWJLByYKfEiC2xPS9489ZxO2ss64YtRBk+rvDFGKvuE4zx9l/fMN/E
-	 LtxUPZL+Wjx74NMJc9FGrTGllX43zlJJNReCFcH4JG/gLOF3P05hLgyv0eqKXraxis
-	 FVi+o1N4OA78Tr5QUPVDPqRPTqexqNCt1SLuvNmR4Ij8tvHAk6qNMTTgXv8LU1WOQN
-	 NE3CDRhHLR/vYxjqVXnBnnJNDAjC6fO4+jrrzxARzy+u+6pIhw9z+wycVMRavI9yd5
-	 d0UGYL/EhVYGFEMEbKQtqskJwipTL3oLIhztGUUqsEjp6FqOWNEWJtnDqtjZdVuJ3i
-	 eaYEkULYS/SDg==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [RFC PATCH v4 7/7] mm/damon: update file intro comments to call DAMON just DAMON
-Date: Sat, 28 Nov 2026 11:00:32 -0800
-Message-ID: <20261128190033.164440-8-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128190033.164440-1-sj@kernel.org>
-References: <20261128190033.164440-1-sj@kernel.org>
+	imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=X5UGQawn;
+	spf=pass (imf27.hostedemail.com: domain of evanfengff@gmail.com designates 209.85.216.42 as permitted sender) smtp.mailfrom=evanfengff@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso6500144a91.2
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 11:03:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795892606; x=1796497406; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
+        b=X5UGQawnA4fv9ylJYBbCYjp/YBgBe81mLsfqNN1BS3OttvAE0JEq01AdWEXiKzyrcl
+         RFQCCxo3VxSHQykkum9XBddiMJb80xx7rhHnGaO8d9pODe33sbfgYHC4BLxHO1sTgEjA
+         TRZ13eifHtFxu6x0JAaRqFsV2b8uLdZox6aUmJmaJ2TNwmPkQo/GYuIXFmg+885dvorJ
+         D16PUw3jz43Quf+tZdRAyfuzi7QsO3Tn1iOICwg5F728u3gpMKfFD/71Ve/6QgQCYoYH
+         gNL9JuYKNbhZpk/gCZecKhvesvHjQ4fwcT40aYCB5c5XMvLNKdc3n8BM3NBg2IjR34gp
+         9k0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795892606; x=1796497406;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
+        b=XT3fdw7ml9GWNbH5ALcDH5PNE5Q9VYpg+4wiPecizWB0VlLLEeeNy0j+GmfpcmCBRN
+         w7RVccXC4yzXtmMJu2UQtE46BxqAKGNzA0gT01U7vz14m5jMx6UT6Dx7N9fPaikEJBO3
+         nlCUccb7q8Bn6z/eQL/j8yEZ9P5iIsoK6CPHkRttnaQ0Q96bKWa2t1XvLoUIMQCusX/a
+         TGzw2Cy5xgpAIYhJMiiJHjMptlg72KYHyMFfd0axjeM7vaxDfx19K0ZnyKK7TkcWExj2
+         NVouXzEvmZB5vvEHWibYnh5K7G8PBSiVRsO7b4o3+6Uqe2zODyOqWHN15yTAa7PXt9tw
+         PP3g==
+X-Forwarded-Encrypted: i=1; AL+hErEo3u4h/9Llu2XVl1tp0PtbJjZHjUjpOQtBWK2x3ooukCwQbfw+coGMYN0JJol9WKE/iX70C3kIIg==@kvack.org
+X-Gm-Message-State: APuU4Z+mEQofmE3ThNnE79GDorPhDK3QQYXMF6dC1HFFfYh+Xlre1NHU
+	E20PpPb4t0XfrmuEi+Fm2yArKnSRODLKoqN9rkI6s5W54HP6xx4M3PBd
+X-Gm-Gg: AZFdTZexuU4CvcjxwrxZ+QN/DbCWkf9IhIYwPlxnVwrJA+/JkpT/PDOGP6TaDfAua10
+	3qjCbLzenFzrE5Nhu1O6Y0ghuoaCPdjhj8h6xxe8TvaGuQrmYDuRKeq3ESR0t/j4/5oxCTDM4Oz
+	cHPef+OjSTO9tAOBtB99U53aqhvEeeB+YZKWj33lzPU2kXKE18u8PNGG/pURpbxiuV3JX78KlWg
+	Sy8oI3mJMGhRDEuSjAOhs+fwj/Wbcj8hnJx2b2dAWnIii/85UpRtRiQ3HUqqmafrYiY/UWtwDTH
+	PqA9O0w4cqB7KfKYmESD8bR3F4cWHjFItcXkzoftGvId8nOwOnLE4NObAaSdIBRrbCVfuIIFv//
+	lkV5wcgn5NQ0pVFDJ4Ud1Zwsu07IbyTwyygA8vo1ZBMkPRGvsEWlDWfNSQecRffu68rO9mZYG0C
+	qE8Es/MEg9gdkdQJ+WIrXvJUc/9Pt4Y6Dh4RVr60A8VclOmvmv4/RKUvYBqBmmDd/RswoTQqOPN
+	WXdifaGiu1hcQCYF2B66+NWl6mM+0z1D9Sgq+kcJvak0EyL4KgXCRMMx6KJlrscAk6TULETRiMb
+	8CGR8mxumq1POQ3KorlwSeF6Ahg1iO71nRZ3aRdeTNqatG8fKc3JvDkGQ2D5KPuE3PSbSgXy3u3
+	6H5rbzxkfrG5d+2oqXTjF2C0eJTOM6a6PhBPP5xrezN1Ir0rUTix21/M5BZYhsKwTNNnJ4Pu/SD
+	ku/JB/ZRuZ69jb1puNQ4llTe0=
+X-Received: by 2002:a17:90b:4ad2:b0:3a4:7730:33dd with SMTP id 98e67ed59e1d1-3b41c99525fmr29215736a91.58.1795892606038;
+        Sat, 28 Nov 2026 11:03:26 -0800 (PST)
+Received: from localhost.localdomain (206.135.124.34.bc.googleusercontent.com. [34.124.135.206])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm44912571a91.13.2026.11.28.11.03.18
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 11:03:25 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Hugh Dickins <hughd@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Greg Thelen <gthelen@google.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tmpfs: reset the memory policy on remount with mpol=default
+Date: Sat, 28 Nov 2026 11:03:02 -0800
+Message-Id: <20261128190302.24895-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261127161049.aa45a628196a82f90021b0f0@linux-foundation.org>
+References: <20261127230015.30733-1-evanfengff@gmail.com> <20261127161049.aa45a628196a82f90021b0f0@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 7curpieipo93odohuammyuxwfmxwrqn5
-X-Rspamd-Queue-Id: 5B1A8180006
 X-Rspam-User:
-X-Rspamd-Server: rspam03
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795892444-531341
-X-HE-Meta: U2FsdGVkX19ioI+uNO6RDGehe2Jxx4MxAnNfpYPJFrz/UrpLeKdH4wUcncHLadXOwNaw5yE61HXNLmQR881HMdtQjjC4oQW3ThkVQX74Q4WVSOnkEIayaPdpEmrJeQbgzmSI1/qa5pV/1ZrT1PfR6Cv9U3j5ESbYurTunQWXtmx4CfX0Y7rqqPy7N27nYxwBPsscWojzaEIHsRlbk8fkXKw/I2dKhZNRd5o3CG12bXB9SLoyjKKGAqnGPfzZQvaEPzh2gO0bjC7S/dV+E7QCrDSMwzIEG+C1TTCLmkdV5YmOIL58YT8f0N5QEn23BiVk6BgFCb5Q9GUmJVYr1dvf2wo7lBoaZ7B65AtbdIHkI5QU5QAMdPEVtaRBbM2k7gnabZkzIPzWOQ9EoIAB3z8Th3vmpnPwabvjCxl07xy2GeJkoxyEdfhBPcDipDpPx7/DBbihWrj2mX9YceG7SNjOvK7P719+t3ycF5RUOE0hSSay/FmUIQfciuYy7sq9UZuy7rHkXBSz6G2D+bQbRMhqJNB7jgFF1KS732DgLhC1jlfUSrtF4VyY6yKIsCWABKe4ix7iqery5QH1V4Gv0iOgs7vSQ9s8/t2LKfJ9hfBDSZ+djj+MZI4xbQhBSBTCB7XIDOcqQj8IiD7AvSpw3umYj525B+Hto8ERFSM8yeIaXUw/pd9t0TCs8sppa5QSttXYN1n+sPyeHEYWiUmHJ6TUWxW0N1lJ1uGhdlpqqPcTDawRh/NnxgvPdjsPAy9tvqfAoWu2Jcih2jO4cgRggjXATwRHFvdODfjePTJ54BewR3ct0QqfkVDSojjHdFtAln7VIFyDN/klpQ1qYEtr1XanuVxLWKBhz4nbcWnd94xvPUo6JSMZ/mFzRd7hFHz3gG3dShFT9ShjGKDNYOra0aOhsazz62hfouInNz9RaHNSFRBYCTqhSv4iouX+aw4hh2GH+VQ0cU+v9WdI2XNhdBk
- wOiRAvm0
- dizh3t//9jWHCkiO7dkZ/xPysitj2pVyonfefm1zWTJfKNIdcadEkrCIa8iRY0HU/NMj5aj1Nr7f/9DoUZmJS82ayfsT7d4RWDUEFgdhPPjCjhr/RoNTmbSGzx9lvKPrqnGef6hlWGrFDadcKfPq0UpADqjx1PLiohr1iKvEJLZNNh07nPNaimfdwRtHxEOGLtk15SYCrWocIRW7lztZwP0MEKjIxs7lwJazyHt1mJUQIJgQ0hjOvyqDOuCtQAQezpAnHLevIugkPLGUSDOqoYTMa6UhSVUOx+JwIQGg0qVTCP6+ORIsdbd65vukmBr+XxmDKngayBURiADdmNjqFihCmjWg7esHtLjPIC4tgprSBg2dRJSq2O2YJxTX/664OeoN1cLITXRRnt62Z0RVAd4OdNQITw61aUFPkaDzzhUlS6zcPuXf2w6y02o/5zrFD7YpSa5GhWk1qX6rGKnMQfbKq0w==
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 5117540009
+X-Stat-Signature: xaputpndu1wp6idjdnam7d9hkhguesky
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1795892607-357581
+X-HE-Meta: U2FsdGVkX19ukDtTmTyijTfxeimGg338dUyXCCf6zaNyjK2vAtBSlhimA/GMhFEJGKlhU64Zn4wFkA+pPp1min9PkrwEbU37NRLjIqIAsBR0Te8FFzMI/B/XQh2p1N7zjqZ2XRsZZPOJwujD2watj7KO7FKUU+cjGYtHj+tTD0Ob3PXZial8JOrRXFRCoPuPcJlHuIC1dbSTvuByynKuai/rIA1v0PmvvcbGigZ1o/0PcpsLCkPo1Azf/TMHt89FAOK9ZSaOBQUopkXP/NqX08QO5fxXpECo7+UoC6aluK2/YLAyN0rWGoNIWgJKtIL1VYQeIN+C08vPcf4fKMobqXqSoL/M1jDN5n4fZ7t3dAyZkBxvDC1/dG2f9CW0a0aQcOmAaOo99thPqu5JkHihzzZqatioJUV/iVg9Y4Fm8PFglyRLSUBzLTDFNqO6mQTCgkZiJ0J1miOyIj8wRU8JjC+mQUlz9pJsnUBwNGZYFwX1mJl4GAx6NO53k4Mu+4jLtRyjSVUIdhhp/3DvWoE2OVZMFRFJ4KmzBXVl54TZstIxWt3KhBY7UxIS/atSz6i/jD2EyYWlzCSTQ7HKnlUryL5mksBUnzCp/wo1q2JYvL9naoSvE5j+YnUPVgbJS3We2VeqILFqoeVMzlSZRyhNu5Dhrs4XTbu/MQZJsebMogBYz50cS+mzEl/EvzppseRaokY3/XBMRAGCU3s5QtiDz7ljkLxYvPau7zL7opyTf9rqaci12H/rZjRAot4hXjm5F8BPDGwEtASfwthWF9pXlUq7FGhByTTpJAlc5qKK/xK30SmGRpjCY9K8tPNmM1oiLUTNkmwGf1dxwxytDKxbkQ3otvtZZRrapbVrNIOkqzZleOsLYYhD7rdSwtHDUIxgobsr7ydVuHXNfHnfsTbWtaa2V7XOWDbdNMnYd/rUm751ESKDknfKMWW/8OwTYCaLUySmm+rd+tSZp9ypm7G
+ 9XDTRfQx
+ 6Mlwl6k9GUfnhdnqtiRWxyYceXMAWm2wLOq2qEcORiu0S3f3wn971iuQbkrG44ZD9QzrSw9zLVj3aLkJC9n34nyWkwGOf/iM+rJUHZNw0xlp7+zv+jcgNCABDKlaL0qje2zFfdWMTGFNVQwvmGxkOad7TSed9V4hKvqm18CoSujNQRt5Lt0DLhV/snLx5Rv+RB93ctWa52Wj3LfWc0oZjZHqUPU+XIcgc9Do7Fd/OIAtAgCC+gscFZvr/jKmLNNmSfGu7LhfX9/FcUjv/jGOGuJlJgn694wTAPrIo3+Z0/HQcJGm6sK/VZwSgLnDEK2cyjhuVjVgNjVHP2Nwv6xc8Bc8+wzoLTb7vAhz1fnKa7QilM+HoALV7iZHuOMwoBOj8gXVCEhKXgl1IvXLDBi6Wto9Nj7g2q8UTMtGQZB74NkhCGQgpXZ6Y08+R7oTQUqKD84jR/gYgE3v3JA7AOug1IbtjOj4seHRwrzwb7PX3zbUeN7+5T1wVFY/D3XbXhjJIZB5FFgtMrj2iNw/GvTimrNZPmtna2Cij5PzE5uT6fixWK8q0PhSGVZ+Ab2NVcrojelpEr7c6qQQSP567PnZVOqxviIpxj2kEHYhhLH1IGDbuX3LZOTKui8Oiabv+yMGhJ7NhHpx3A3MTRfjE3ca0a0hEg57uXzAHma7J
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,106 +128,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DAMON source file intro comments call DAMON as Data Access Monitor.
-Since the introduction of DAMOS, DAMON has been somewhat more than a
-Data Access Monitor.  Update the comments to call it just DAMON.  Also
-some of the comments are not appropriate.  Update those together.
+On Fri, 27 Nov 2026 16:10:49 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/core.c              | 2 +-
- mm/damon/ops-common.c        | 2 +-
- mm/damon/ops-common.h        | 2 +-
- mm/damon/tests/core-kunit.h  | 2 +-
- mm/damon/tests/paddr-kunit.h | 2 +-
- mm/damon/tests/sysfs-kunit.h | 2 +-
- mm/damon/tests/vaddr-kunit.h | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+> So aiui, remounting with mpol=default "succeeds", but new file
+> policies still get the old mempolicy instead of using the "process
+> allocation policy"?
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index b791a2621bd6..fa32ebf7ad09 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * Data Access Monitor
-+ * DAMON Core
-  */
- 
- #define pr_fmt(fmt) "damon: " fmt
-diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-index 2216a0023154..38720794c9fc 100644
---- a/mm/damon/ops-common.c
-+++ b/mm/damon/ops-common.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * Common Code for Data Access Monitoring
-+ * Common Code for DAMON Operation Set
-  */
- 
- #include <linux/hugetlb.h>
-diff --git a/mm/damon/ops-common.h b/mm/damon/ops-common.h
-index ee2705825100..aabcf09ff501 100644
---- a/mm/damon/ops-common.h
-+++ b/mm/damon/ops-common.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Common Code for Data Access Monitoring
-+ * Common Code for DAMON Operation Set
-  */
- 
- #include <linux/damon.h>
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index 4446574a3565..73c3bd6a9612 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Core Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_KUNIT_TEST
-diff --git a/mm/damon/tests/paddr-kunit.h b/mm/damon/tests/paddr-kunit.h
-index 2b11f0e67a12..547e1b3c989f 100644
---- a/mm/damon/tests/paddr-kunit.h
-+++ b/mm/damon/tests/paddr-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Physical Address Space Operation Set Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_PADDR_KUNIT_TEST
-diff --git a/mm/damon/tests/sysfs-kunit.h b/mm/damon/tests/sysfs-kunit.h
-index 16373ba751db..c2bba2e01301 100644
---- a/mm/damon/tests/sysfs-kunit.h
-+++ b/mm/damon/tests/sysfs-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON sysfs Interface Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_SYSFS_KUNIT_TEST
-diff --git a/mm/damon/tests/vaddr-kunit.h b/mm/damon/tests/vaddr-kunit.h
-index d61b503e319a..979e459327bf 100644
---- a/mm/damon/tests/vaddr-kunit.h
-+++ b/mm/damon/tests/vaddr-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Virtual Address Space Operation Set Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_VADDR_KUNIT_TEST
--- 
-2.47.3
+Yes. The remount returns 0, /proc/mounts keeps the old mpol=, and
+files created after it are still allocated by the old policy. In a
+2-node guest, after mount mpol=interleave:0-1 and remount,mpol=default,
+a new 32 MB file was still 16 MB on each node. With the patch it is
+all on the node of the writing task.
+
+> hp2:/usr/src/mm> egrep -r "mempolicy|mpol" tools/testing/selftests/mm
+
+I can write a selftest for the tmpfs mpol= option if that is welcome.
+
+Thanks,
+Yifan
 
