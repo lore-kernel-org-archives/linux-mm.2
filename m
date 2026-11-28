@@ -1,120 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 004CD606A33A
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 13:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 696AC606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 13:40:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C36ShocY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IFOtw7i8
 Received: by kanga.kvack.org (Postfix)
-	id 222826B05B0; Sat, 28 Nov 2026 08:00:32 -0500 (EST)
+	id 44F546B05B0; Sat, 28 Nov 2026 08:40:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1D21A6B05B1; Sat, 28 Nov 2026 08:00:32 -0500 (EST)
+	id 426E16B05B1; Sat, 28 Nov 2026 08:40:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0C08B6B05B2; Sat, 28 Nov 2026 08:00:32 -0500 (EST)
+	id 33E546B05B2; Sat, 28 Nov 2026 08:40:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9EEE46B05B0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 08:00:31 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 144EE120653
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 13:00:30 +0000 (UTC)
-X-FDA: 85484536620.24.560F397
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 1CE604001B
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 13:00:27 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=C36ShocY;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf12.hostedemail.com: domain of 3atAKawkKCJUIzGJCHz6J5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--tarunsahu.bounces.google.com designates 209.85.218.70 as permitted sender) smtp.mailfrom=3atAKawkKCJUIzGJCHz6J5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--tarunsahu.bounces.google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 181976B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 08:40:51 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id A2C91A82A1
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 13:40:50 +0000 (UTC)
+X-FDA: 85484638260.28.D45F59C
+Received: from mta0.migadu.com (out-243.mta0.migadu.com [91.218.175.243])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 94226C0003
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 13:40:48 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IFOtw7i8;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf10.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.243 as permitted sender) smtp.mailfrom=enze.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795870828;
-	b=tMlnymGQCeKJ2TONhlrORpukYJDReq3OYKw2GUGQy7I08lnWZMYfl9Y+k49zyjehHuVPuw
-	fUKVyZbZMUkq7eYEK3Os7vPCQYagoOm79WNho+DZyl466j4QdpFSE9auk3aGMFnD2YpHlN
-	0Rfo09wlyGyoGNZo0TobKQIrXgmRw8g=
+	t=1795873249;
+	b=Hsfaa9ureSGys3wEStQgRynk6tDxlCJqgRAdMNfCAwgGlVnLoDoMV/aCTmmbL7rcKSOq58
+	Nf3427rVNHd8OgU3bgEXN2dDmCAMdtdJ/0QLJTJUbD7aYYiHpX81ywmf3uMIerT/bZWYkE
+	l0/tcOKX4TC3Xnd0cvM0E3em9ud+rv0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795870828;
+	s=arc-20220608; t=1795873249;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=d6BkAp7ECdk7km8IXzswx291+eDVbqVT1bK4nfJre9c=;
-	b=k5Jt/aaCxo8EcReHdWRFpsPqBJgcCiSZICFh+jmRxxGLuPC7YIKKGGPn7nUDrbBD9HUnRR
-	aFXGUfpmDGZwGcRw12H7vf/FyuxPSNZz1SMl6tJzt9UbnIR3/Kqb/uW886Z3ldIKjDhVv3
-	QSRU4je24PkqIM5vFTS5CJby+4HQnOM=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=59kavunW8LyjkjSF4Diw/vrEnxOdJMIelzC9bb6PrU8=;
+	b=YSL1/nXKVl7QfjDEb3P0YgAYBbj/C0BZZjFde5Gd/HlUToaCIjXBVPzXUbJoiFfTzEHa3h
+	k+VKiMxib2AiCoW0e/rJSdeh8ST/dN1ngmC/xnwuTHQDzufs4Jo2oNwI/OXn9u0crsO4tJ
+	8zZbDRcaNVhHC6u4WmL5VVaSCuZgUWs=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=C36ShocY;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf12.hostedemail.com: domain of 3atAKawkKCJUIzGJCHz6J5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--tarunsahu.bounces.google.com designates 209.85.218.70 as permitted sender) smtp.mailfrom=3atAKawkKCJUIzGJCHz6J5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--tarunsahu.bounces.google.com
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c429d9d05f0so839998966b.1
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 05:00:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795870826; x=1796475626; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d6BkAp7ECdk7km8IXzswx291+eDVbqVT1bK4nfJre9c=;
-        b=C36ShocYQnicmgd92J/ZPMw8q/Xgaa4/jMpigDIqyoCMWdOboC40iuoSPzDmwSSMtg
-         JgHuG7khNN+S3EpTHG5aeh2Hk245UAMngb1oob5f3MzEgW8oVh13sXhuArW1u3TqJHbU
-         UvUHqg+SIe4ipT8t5itKdx2XO8Yhmn45LBTxI3un8ZBUNQ/7jZnRtS9XJuLck0ruONA2
-         6F02s9dG9IP9iXsxk3Km9DbWix8lXcqakaPEZCTGUNLXUmUf2Ohl/yPx5nB0oGzbHCge
-         73ccgXlIZzHje7j0lcbQTuaMX41MUJAzJnzeDKo5pey4wS8Ri1Do4yUtAGworF232xCM
-         fWpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795870826; x=1796475626;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d6BkAp7ECdk7km8IXzswx291+eDVbqVT1bK4nfJre9c=;
-        b=E1rLbmpglLsyRyaizaD/tchDwFa/WAmbpzAeYmnlwYVA7d9wOY7gNiBlO2baJyiK9D
-         lK5UcKMcJQVrJgKuq3qX3nVTMuBWMD1EvfmYdl69N6UNO4E0hPaG1gTcj2dF5V+B0BXl
-         HojQ1Il01sinyL18XEg0kYq+Dgw4CjRnl/m9N6aovpReBH4aKi6FW1B5KKtRu07N4wpc
-         QopfBLf0BzxUcGT0uAUiyYgry6IfxQQkAV+sUdWwFo2enALAtHgln7kkGNzRW7OvfQOZ
-         H0bbE1LaVygd2B86feVIZgcdly1oPt0dCFIZhtDd+tbBWrQtxtxwD4pEy1Zm3tPGAyA+
-         oULw==
-X-Forwarded-Encrypted: i=1; AL+hErGLJ5USpvwi6jhG68UfK3Tx2FLmlGlQI8K5P/8NTMhqqPQ3yMlhvzk8qIPiL4PnBnS/Y+TNEJkRiQ==@kvack.org
-X-Gm-Message-State: APuU4Z9FIX+Yd++id9GZe1A50Drgz0pQq4AsKMiYRhF4Hy0vcLSCrL8C
-	lZIJf+qs4K0n8pmrsud55EHn9BVM5ocg7btJzBmmdng6mlmhEcueGk7q+5zJiPLlLON6jlloVoX
-	y3MxT4i76S8PeHnCf+A==
-X-Received: from ejtf9.prod.google.com ([2002:a17:906:4949:b0:c31:8840:5c0c])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:3d21:b0:c51:24a4:1dfb with SMTP id a640c23a62f3a-c513ac7edecmr1624478866b.40.1795870826056;
- Sat, 28 Nov 2026 05:00:26 -0800 (PST)
-Date: Sat, 28 Nov 2026 13:00:25 +0000
-In-Reply-To: <avnuP7SWE2BdBFBL@kernel.org>
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IFOtw7i8;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf10.hostedemail.com: domain of enze.li@linux.dev designates 91.218.175.243 as permitted sender) smtp.mailfrom=enze.li@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=bowxPvRUpYPlMXpx2e8T2qMXXwEiiSanIx8EdBqT4nk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795873246; v=1; x=1796478046;
+ b=IFOtw7i8pLu28vpzQYQMRHTeg79BYZXojeyqrTJ29Wyd5JEUAD+LjYood7THg3B5ua3ooblZ
+ vRQqcH+AOHmX5cUY6+Zm1zNCIKfLuZCJV7vT9g7zUVuAnuj+pfoe0TtAhJbleHtlw3HrL3w1vBY
+ 7TXz25TG3RueigdjlYAuIIn8=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id dc97ec7138e0b151;
+	Sat, 28 Nov 2026 13:40:28 +0000
+X-Mizu-Trace-ID: dc97ec7138e0b151
+X-Migadu-Flow: FLOW_OUT
+From: Enze Li <enze.li@linux.dev>
+To: muchun.song@linux.dev,
+	osalvador@suse.de,
+	david@kernel.org,
+	akpm@linux-foundation.org
+Cc: linux-mm@kvack.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: [PATCH v2] mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+Date: Sat, 28 Nov 2026 21:39:54 +0800
+Message-ID: <20261128133954.87349-1-enze.li@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-3-tarunsahu@google.com>
- <avnuP7SWE2BdBFBL@kernel.org>
-Message-ID: <9huzpkvpglg6.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 02/19] kho: block: Record the entry size in the block header
-From: tarunsahu@google.com
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, robin.murphy@arm.com, maz@kernel.org, 
-	will@kernel.org, David Matlack <dmatlack@google.com>, Alexander Graf <graf@amazon.com>, 
-	seanjc@google.com, jgg@nvidia.com, loganodell@google.com, arnd@arndb.de, 
-	dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: 1CE604001B
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: kmoymytewbtj8ep37mzz7r9maqzhn6t3
+X-Rspamd-Queue-Id: 94226C0003
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: wpxr9e3j41gr638bpf45das9oeqtgch9
-X-HE-Tag: 1795870827-899377
-X-HE-Meta: U2FsdGVkX1+vTN91zEhVHzLouu5XJGnnu0/DxQYtv/E1VLPxIt6y9PYrZLpXa8HdjhO2qviczZCAwflPVll3zBRf/L9+PYF/H3aYuXUJt5Kk5TUWQzqQBBMN+6YGtU6PbMBv4xoPh7yhvxWA7NySMXRtNzQxpH9Ql34UFGnKgz3s7xbTXs861abCSTwxlzJghlEAujwVSYuLLTD9SDRWmf8ixGp6pFEOFXb1GgEM7FPAPr/QitbJBdZUAIkKyYODAX+op8ElL/6pxOlnYTxbKU/iqgOCOlK5c7jiTv2cwluPndpLx0Gt6LPnqzbvtys3t8yvvXqY/yXHHnD5pRmdrP6HpBVCfC54iw6a9/2Ugrt1Z1R2rbHreTynuRK737f9o/ekIyvdBLIvR1QENAoG0XkCp7eX+YEoGvp7FWhzk4ktzxB4fomUJJw3OBBwxD42uTj7/IB3u28Ap6bhZokVtWV+NfX7q7TZLXZpZBYGjgscWAtsxP8JRAejmrL6OIx+3O11ZPaURKCOY+doakck7jiRf67JZhkZ0ugow61H1VgSaVkC5MxgEtCAOrgqFaRs7Y5oa5j36+/DGb405sTD9POkj4Avwi2aPzO7tp9f1NAfpYA6AUnQNM9gIsSylyjmZynK5mEF0VDJT2Fq9beHJnxlhUO+221pPFJjXIevO9tyw6RUOoctCGjfkNiHHStokUCalHL87pIX34D3s0Uy65itGzW8CQEym7a2DKs/+FAiejIT9vvtjCwfmSk8TU48tq63ZGAYhuKh2b3SwlVEgAGtPVMK3gAiBuZobir04jDGJka13BPXd7Sg00FvaD3u6DwDz3O95w/Eijl8ZmgwVJ77xunutX7bo8dVreN+7hC+9nCKqmKTtA1iA2TvbF/EmIDI9yLrZowu6jjMCECKhDVs1VFlGFJFZX2yGXZeGuMJv66f9Hm78maOqLSCnZ0g++/zx7CjQeFD5NVTQ3t
- 3rHA/roW
- 4Ys/Vnviwovbj2covuiOMx06kV9TpeQ5KQA7GfQXTnu8Sk7LCwGWtKvOalBBBkwjeyxHizd3a6O55fYGgjBQwNnSvcftdb2svzLLBECo7ZsDdPp4R7NeIkrBVRp6vbLWSOHQNOZ5U930W7mIrpFf8rdRkmlbgZhuM8aP8ViDOkkr//i/Ca5tkMD6vSR3uqCx4xQvi9CAP60fXvqpobRyA7KLBCcYlCix9tzbZAGxni23gxX/lR0Sv2bRoFHIB+LNuFH56gcOibVvJe2EJSgWP6nBi2Pry8ySSTlrrzsNkthEIs6P85aadm2fiXQJqDhqRy6IXddTOvAPXYgamKU8YDGyPYAD89eru9NrHmM7E9xi8bPzL2CDJT5rnjnZ6NygfnxgnJ3CuxAZo+2ud0igbOlq6LFVfmVUBZ12c8tJauRQUQX2d1/LYJH4Rz6w8FfiulFCYOCw5NQsjmrBAevDt3CqbpixzsbUpe2MWsNGODPFs4DoDOzqOG5gGsZMX4JoXKe6r/C6+Me8dfvaU7Ss5wx0rH98GfCHQ/+MkO2hCZjoiBsDKI4QFEjT76xnUw3vBdftSTZn0/i0JN+9w7/EFqpGhZTbIwXjHDWEj/DH1bMejdGqDHfXcLMgCF0ufY6QCT5MlZmB9bYgruCaY3fKkMfpjGv5eeiUNhqqXeiG1XhhJNh+P/DU5nUWSmD826PZBnofCzFW0WtY98qAaBCdSzZ0LVb9oSqUJ+p4nRUkRnerwRNYTZuPrTIKZwtbDEG+8kPAKL8uMyCZ1Zoe10uyD0YMb3DhLLtFOA9/d+bMOTonr+eU=
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1795873248-714044
+X-HE-Meta: U2FsdGVkX1+/zKQMbr5uqDH0sAOLpt3Xc2nuBKJ19XjdLKmBXMzW1BJGcYYY34fouTkP634WA/Rd5qRKiDNm6SCWuTiB5uX/WSYoaJRq7IQvP/vj8aMOXOY1/ediuzk8/uTlkhwmm1K+G3fOqAqKzLFRlvi+yKZuWmYINwaahWRZoCIB2T2iJlgnLkTFx0EbGJIMvUBNWo717zeA+ITrMdflaCOvwE/KX+KzW4F1mc93tU1c+/nwV8+hICAscjJOt0q+BNQxixfzqtuiBsLcVMaykJ+8R7svYQ/SMVuVon4lpOOhB5/8BDq0AzuMoxQ90jz+GXriuat3bxoHRK7gX2oNUeYE7cgF2vexiWpXYayU96986FHsCF2DnCHsVcKq7Lxj5FNsF5RADVaG5v897Mv0nlGEDlm8UIKrsE3MC0eSXLtjW94XrgkHPaL1lieKLMQlwjkm8nsnsUZIjmOgZT+mD0Jo3oQ81XIAfOJtBcaEhIw64rLN7q01wlBG3UjF7cB80CFBWLSQRhJaglLy3GSXhkQ7yC4rBch7vt+zwrJTWfihbqaFdOm2DcSosRF7Lm3yQxTuY8LFy/mQpVSROITkjwKEjxQD5A7MA0mFKSM7hbZ4PcRR+6FVoZ6CenHvX/iTprWJj22OGC/46nrZfGSKrEjPmbKuQCV5iAp9gRRHaHYzTyFYBIf4cj9+zGaHXLBepdp1qsswgPuAOAqj6l74W6T2dQluNbI39VqPh45h0B8G2LpcdBe8onlofSbDDSEU3lqx7FHMAv6YtSdPLjpruqTDDCaN+w1F27i+xEYeUPSkCtA7NA0GTk3twd2+RVdY4xKOjuAe9qTE7Z0Ne5evvdDoySkAVD2Z9rdCDv0y43xeK+b3/goJARaXjqrWK31DQK1gWvV4quXS390GTm1cD/PC9TFB/LptEsa7e1dI8RTmkzwCMphDnGoHrJ9EArbR0lEKToXQlHEdpa/
+ F9i5EVzk
+ UnB2QmK93o7Z4tpFAM4v5B19OcvK/qY6UqABHUaGqbrZDuQYHMDW7qkaENwt22oZmTT+AIfOcrbEIFuoUOrVyjSGAentkM6sjT3w0csIt/AI+JWxq8gi8Xu6dZBFHihb93z1QeLabAFK+EQapLzx9CcjRzu4xAftnF50X45gYQlnONOfCO87Sn5Zv845Iza+MVlH1L3kZ8iGG1tnv/zeAXB9GzuxTLTNVCgr+dt/vjdJJ9oNoDgcrmrBvHizTevyAhXzbgpG0N//uWs1P7qxq41FAB3WIcjDXkoIW4+B0L3wFmirLsILXI1cTlguV7BQmKDTNbkZqzOn0qp4Y+eGbFlmo8yuPyQBnd7m6vprN93qj/2j7WfBQC3c14srIlQ75jRxN/iuxMYcBlmYCcUv6cnfS42NQRX0a1jurOj4GVYTK3vZbL1lW5aAsHJfwY/usTIiCkjzjsevTUceTIkSNKWitQ5kC73XriS9OZPhJrM80pobrSDirE7psZoSPUSA9enPJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,78 +92,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Mike Rapoport <rppt@kernel.org> writes:
+From: Enze Li <lienze@kylinos.cn>
 
-> On Tue, Nov 10, 2026 at 05:01:45AM +0000, Tarun Sahu wrote:
->> Subsystems using the KHO Serialization Blocks framework currently do
->> not record the serialized entry size in the block header. The entry size
->> is only known to individual callers, which must track and store it in an
->> owning serialized data structure. If a newer source kernel adds fields
->> to an entry, the changed entry size breaks the stride when an older
->> target kernel iterates over blocks.
->> 
->> Add an entry_size field to struct kho_block_header_ser. On the outgoing
->> side, record bs->entry_size into every block header during allocation.
->> During restoration, derive the entry stride directly from the block
->> header instead of relying on caller-supplied dimensions. The
->> kho_block_set_init() interface remains unchanged. A zero entry size,
->> or one that differs between blocks of a set, is rejected during
->> restoration.
->> 
->> This change modifies the serialized layout of struct kho_block_header_ser
->
-> Imperative voice please.
+Every other place that accounts a new huge page already calls
+account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one
+out, still open-coding the same two increments.  Swap it over.
 
+The helper is defined further down the file, so add a forward
+declaration for it.
 
-Okay, Will take care of that everywhere. Thanks
->
->> and shifts the offset of serialized entries within preserved blocks.
->> Bump KHO_FDT_COMPATIBLE from kho-v4 to kho-v5 so that pre-v5 and post-v5
->> kernels cleanly reject mismatched handover state during boot. Also
->> update the stale compatible string example in the documentation.
->> 
->> Suggested-by: Pratyush Yadav <pratyush@kernel.org>
->> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
->> ---
->>  include/linux/kho/abi/block.h          | 10 ++++----
->>  include/linux/kho/abi/kexec_handover.h |  6 ++---
->>  kernel/liveupdate/kho_block.c          | 32 +++++++++++++++++++++++---
->>  3 files changed, 38 insertions(+), 10 deletions(-)
->> 
->> @@ -264,8 +274,21 @@ int kho_block_set_restore(struct kho_block_set *bs, u64 head_pa)
->>  	}
->>  
->>  	while (next_pa) {
->> +		u64 capacity;
->> +
->>  		ser = phys_to_virt(next_pa);
->> -		if (!ser->count || ser->count > bs->count_per_block) {
->> +		if (!ser->entry_size || (entry_size && ser->entry_size != entry_size)) {
->> +			pr_warn("Block contains invalid entry size: %llu\n",
->> +				ser->entry_size);
->> +			err = -EINVAL;
->> +			goto err_destroy;
->> +		}
->> +		entry_size = ser->entry_size;
->> +		bs->entry_size = entry_size;
->> +		capacity = (KHO_BLOCK_SIZE - sizeof(*ser)) / bs->entry_size;
->> +		bs->count_per_block = capacity;
->
-> Nit: can't we just initialize bs->count_per_block directly and drop
-> 'capacity' and the change of the following line?
->
-> We are not very strict with 80-chars limit in kho/luo anyway.
->
-Sounds good. I will update it.
+No functional change intended.
 
-~Tarun
->> +
->> +		if (!ser->count || ser->count > capacity) {
->>  			pr_warn("Block contains invalid entry count: %llu\n",
->>  				ser->count);
->>  			err = -EINVAL;
->
-> -- 
-> Sincerely yours,
-> Mike.
+Reviewed-by: Muchun Song <muchun.song@linux.dev>
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+---
+v2:
+  Resend now that David's fix (commit 51154a62373b, "mm/hugetlb:account
+  temporary folios separately") has landed, as discussed in v1 [1].
+  Rebased on top of mm-new.
+
+[1] https://lore.kernel.org/linux-mm/20261027060446.289404-1-lienze@kylinos.cn/
+
+ mm/hugetlb.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 4386425b5ce5..92cfcd469813 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -142,6 +142,7 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
+ 				unsigned long end, struct folio *folio,
+ 				zap_flags_t zap_flags);
+ static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
++static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio);
+ 
+ static inline bool subpool_is_free(struct hugepage_subpool *spool)
+ {
+@@ -1489,8 +1490,7 @@ void add_hugetlb_folio(struct hstate *h, struct folio *folio,
+ 				BIT(HPG_cma)), folio);
+ 
+ 	INIT_LIST_HEAD(&folio->lru);
+-	h->nr_huge_pages++;
+-	h->nr_huge_pages_node[nid]++;
++	account_new_hugetlb_folio(h, folio);
+ 
+ 	if (adjust_surplus) {
+ 		h->surplus_huge_pages++;
+-- 
+2.53.0
+
 
