@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 405DE606A681
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF99A606A6B3
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:59:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfY7joaJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOn8BcT+
 Received: by kanga.kvack.org (Postfix)
-	id 61B8E6B05C0; Sat, 28 Nov 2026 18:59:02 -0500 (EST)
+	id 7A21D6B05C1; Sat, 28 Nov 2026 18:59:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5F3026B05C1; Sat, 28 Nov 2026 18:59:02 -0500 (EST)
+	id 77A186B05C2; Sat, 28 Nov 2026 18:59:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 494546B05C2; Sat, 28 Nov 2026 18:59:02 -0500 (EST)
+	id 6696C6B05C3; Sat, 28 Nov 2026 18:59:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2AB676B05C0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:59:02 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A9E051C408C
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:56 +0000 (UTC)
-X-FDA: 85486195872.15.BF1B93A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 2C29180007
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:55 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EfY7joaJ;
-	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 424086B05C1
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:59:05 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id B38C7140620
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:59:04 +0000 (UTC)
+X-FDA: 85486196208.25.0E7F4AA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 12BF9180005
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:59:02 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TOn8BcT+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795910335;
-	b=WV0AZWz9F4Q+AcVBH/lfhKTeBCyj2c4u3FTxBI829oV7NBX8J3dcp4G2Fav9pdfKJIoSI8
-	T3Q5pCGHkTtuhEZoVBfDFYki3+fY1+Nbelp6pI7qQAboh8rAhjv3kSxVcD8jEFOaHgNFCX
-	3gFRzZGgL8LVuydl+qPF8Mu4hWml6ZQ=
+	t=1795910343;
+	b=Pgwn/XOFs1e3AQ+fWbEo54WLb+Fk9GMMrN6/OF9MBM3khpuCHzFg5WAJYU+U9ZFBgTreDl
+	qT2POTDcV5dRQhc2nOanioW+qDkaODKnG2HRbXx/If4CJcP2ExF643GUTA0X3prDGorC5r
+	wPbLLI+VZmhUBuQqX4FTCvPvfvfed5E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795910335;
+	s=arc-20220608; t=1795910343;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=t2jCrn0XBQDnJAlb1mgk9niYn/JkZAyZykFy426bAJE=;
-	b=YJ75U+H30nJokbK39x5n0OfLpilryzA6oniFv1FJxMLcAjor1WznucQU4HKF6UzW4wucsd
-	5jxBiY9SG9s78JXwSSojyTxLDwOnUeKBGNSjjZxDtAoGg8t4h/zppZL4ws5AUDcMN+Ra5b
-	JB8pPSaQSnr3YVs5B0f4PIGtCIgklCA=
+	bh=ujYt3pxK39YV6xgrJ9ycAzI8XphJxsY1pHf5v0/Q8cY=;
+	b=gerL6oBOlYSsih0KONsd47qaDrKJAqE91RjDuaM3ASj3OLqhTk2dUThD4Sn64uYiJn6G6Z
+	o9sc5XK1bBOUC1hb2InfcFqASBXSEstRO92MSB4SbzvY9r9Gzrm93YOfWan6faVHN4Bhiw
+	NaKmwAt+GqMovwf9NTCkHxuJ2j5VUHs=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EfY7joaJ;
-	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TOn8BcT+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id B78106122E;
-	Sat, 28 Nov 2026 23:58:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B648B1F00919;
-	Sat, 28 Nov 2026 23:58:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 2F6E74029B;
+	Sat, 28 Nov 2026 23:59:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 614031F00899;
+	Sat, 28 Nov 2026 23:59:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910334;
-	bh=t2jCrn0XBQDnJAlb1mgk9niYn/JkZAyZykFy426bAJE=;
+	s=k20260515; t=1795910342;
+	bh=ujYt3pxK39YV6xgrJ9ycAzI8XphJxsY1pHf5v0/Q8cY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EfY7joaJ7q3GeOM6fXJg3bTRCE69QVZDU8CjxmcUy/PU3XsOe3+pz+bc1xqORaoWp
-	 hOBXcUTKqneVFH2NyPuC6mwTFhEz/SGcueQZ15qKfMAAm3GUJkivnTLNbqkoFAi7DP
-	 eq7JglhzPNF4iq3tFO/4blERjtdCp4YmAYTvyzXXkA5rO/K87EQ5t36irV2d7YlvuK
-	 YHlMapH/vazDPirD2pS0pqZHJkCketXh9sYbhH1MhFTgN0ZKVafLgDrQalSCo/8IIP
-	 OmWkjgAZ66r1pAsGVfRbzPHeeGsQDGLxzluatglaSxSNGVNKQng+Q+aN1UNPsMA/IR
-	 gkPS7BVZIm9Rw==
+	b=TOn8BcT+ijwtTD/vKJ5qB+6u3OcXPW6sBsz9EggqQP5s1mVCHVPU9wbnmdcU055R8
+	 TPKEVmiOSnlcWtg8xoHgSDrE47IsosNtKmmqopkiOw9X61fVXduLeSqNGdiG5n/aq/
+	 GFpzvd/38Va9xdQaSKP0k205fcK8qBVmF68AZb5CuJqCv2rmWzAOIOjHDQbj+H6dVv
+	 XqUxLoZX0qRm7y9vb3Xhsd85dBh2yOYhunHWP7AK914GHEDyHn4Zf5g3MLNk0FC1kc
+	 7rtE/bSG1rdtAkA44oCqzawM9E477ikXjChQb5SAeNxW5xHZezK1ndQ6ThavLfc0G8
+	 izVZKh9seOxLw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -103,9 +103,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 09/29] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-Date: Sun, 29 Nov 2026 01:57:48 +0200
-Message-ID: <20261128235808.2369970-10-jarkko@kernel.org>
+Subject: [RFC PATCH v8 11/29] nsproxy: Expose create_new_namespaces()
+Date: Sun, 29 Nov 2026 01:57:50 +0200
+Message-ID: <20261128235808.2369970-12-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
@@ -113,17 +113,17 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2C29180007
-X-Stat-Signature: e5g37hd8jkqj7x5h8s8ew8rg8e7y6phf
-X-Rspamd-Server: rspam12
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 12BF9180005
+X-Stat-Signature: bysnuwdyqwbwmaedsm5pgtwhkhuskxp6
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795910334-117393
-X-HE-Meta: U2FsdGVkX1/MXvJm6mu0nhKvDZQNnoJ4fjRvbq3oktWcosLGHgYqFdTrF5AUOZao3bbzWGboLEd+PrUaxVrCpDoO/r0YmR1iyBy0a5KoTwGSOfOsREDwFFpaiqnbCAUBGDDCc0DGeVwQQzmMRQKngvfB8GMMOW1w8udJIjwcH7ulYH/tEwmw+w3hw8EYk6IGtnWk6D43PfepSKWNvjOTjwpIvLE+MRNH4WtFGM/51eH0jbPyxRNsyCCUtGFIuUGXVkeswnqqdKvHZ706V89dlh2XGcU0vjIsEmXPd18WEu9II/vgbc2Qq8j6vdZVTzeR706fmNxwdgQ6Sm49INenDHxDnEgLucJBHL2kruTVTNP6z3tX6+wZLVgEXjWEIQXbwkYjNUeVyUuzueXACqGgbCsliyJI+tMFDyBz11uT8BCVFnk38foWveqEkgVVJiCVGi2MRdtOmapllc7sIjrdRdt2g+EP2ofrH4imB5cz+FjyEdLuMvmlDCOXgvLH4DmtjjnDRSz4cVPWmuUkLjB8rHItfPbFSdLQD+s+tSheW7at7LlcL3gXOTdxwgJ60Y2kkC5KYDVKU4g2CRb27a2ALXHzghAQwUtJk+H9z+HOA46OgdqshJrtHplguONVgxeO0KK/csBbI6HsYyfrBTneQdcEzf7+5ms0ZDGaXyLW7CdrFAMRxNEG6dzDxPT2kewuc8Wem4XgfRubmykoiho4aeD+HHRbS2CyxyaxqZ6OtFe7goj24oGQ55XFsB/S3n+K8K7PbsCOnXSFTSo40iLXhiXUhR187ktiau/AT5Lc4h/PzVhg2Ht4Fw6JO5vl6dgXN+PD9oPewU/61Cu6x1f0Pr6X4XjjSmIyx5/KqFP7EU7v581xzL2Q0oeshuhuKbjeuMu0tstb4o65BpK6ERqxAXVnVpJmnxkzpJSNqpuYtuzJtK19bWHlp+f8K5mZ+Oj3E7i2rRPM/bNfsSKD80x
- MXT6FiQG
- gSzvRoJ/BWZTATS1biMX8qfVwvZ8jpJRE1pt/h2kdlNTKGxh0hN4F5z08IcPXhXZIWO2StPD+9MlFAK8uwKIzKb4FLDgmiHd/xTImkXaIMGc/sjlgpHU9fpnJ4BO0jNrjYm1aQuQXFr47qIzGaav0qlRgBkoYLVNad+acN8J/UU/kfbGygvyq6QUJiyBA3GOZNd2+qit/Yw2JmgSwe1iCgcxIyPQ3gmnFj3d7VmgVHzG9liPNO0RFYq/QWCXMEBZh4UH4+pb8P+j7ZSsD0sBNR8kUg/moJiLYstWjLZFPBK0qRjSkfWG9gPVM8jJyg7cK+e3XfWeus5Vu7oVbKTKQldngtC/ejKxG4S8tOv5bUaO16IOpjrLzX60H/IMC04E0Fd6SF7vmRCSHPeECSfZrnwwSmmi6qLF77H4XTnyFPsy3kE1skO53ZirXZRlYyo5KHuLa8WFGUDLL+IotpZZ55gPwI5yZfE3Vs+v0tYoVAquxDdfk4j+9Kwe0fUXTTNsv9IPdmEDq7wJPFp+7vR6WJG2l7qwsL7iKwrw5
+X-HE-Tag: 1795910342-213279
+X-HE-Meta: U2FsdGVkX1/xyKe+rCYfXOcDQYxO/9mgQMHssc05qdVNxTRx4zUhzYoqXORVK0bDMmdAHyTIAadMOd8DTqm5F6YzcTcj6kBjXL6+rw40g6Evs49bam2XDKGHt3kLWH+NDmeVn64DKLqF0b2UX/bMG2GdYVd46wzbD2sX9Ey+24QoELgdem5WfSkPiToqbdF2/4R4J8ZfsTvSEVj+PEi5t8IlXiHjd7veKx+q9kpoWW2ZCsVrK4wa5SoYtZg3Bk4czjhHyHH+EgBB48lCwPjKglb5bzGHh359zroxw8fUJ/ofnxRS6zJPDAzECw5dR24AZVo7hXxIpvNlxN33Q3U/TnfqhKWmD6hwECvp662pAoFKmSGhanWvsMv9j0PKlptS4yk7ECKF4yO0hovJPXyiOnE4EUbDGuO7gD4CHlFH1VqfigN3TFlQNsomhjvzXoErPnGcrfnU0bzfXRVqLih+evfCzX4rDblS2uKwbNM6CeLPwJYz9L6OInvGWu7GhQGAZ59fhr8F7gnNm5WO0MEGNg1GzSgftTzQ2VF6yFwgD8RCgBFkuJ70yscU2zt7tOmC5fo5xZrm8eQCisMgQ5ZbsnS8jjCJRS3Rb0G453eNrK/oX4/ix+HzgJ0ysWzDn6K3uK197VQ7K7DFdz1fk2Viwd/k48ENs2pK9hrL/p6XLXCddZdzr0/sKFKmqchJVokBLTsGXkJzUFFwg3l3e6iGrhl4vg67PMiU9cv6pw2vL90Sc10Gpnkz9bVk37mX9YKhLZYQ7Dfi4NMKa5BUiS+w/3kvpnp0mj6tyY/vsDd31V+e995KoDLomQN8RA/IPecY/jE5pmOMzZnwtA9M9vUaa18Xq52qLLl53M60KAR0i/DnIyIA4w2OVQUDtA0FuqE9+yHVTFbXEuzjyJuDNu4w0dy7fp3sni9ysV/SjeMtFzdA2szVWRBCT7MS7jWm7Nj2UUekxNNAPCMhHfyHzPh
+ uVVY9OuA
+ mtC3wlufHHPdDEOBtubO+NXBu2o7HovtVwvrh3U7dENIKsE9p9IQOTvOOTfTUhevSU9Nz0AZVxsrYaFEiUVXLKOYnMEe4zugkMV92DLVrjg8FwvdYYICP3R3b7afBFged96eJnc8MUXFDrBB94pltuFSHUbqzpBRB/+xETmU/aZHe2pASU/89GBi9oi336uHsOlXe4mmwjyJw849PVuvmo2PLsTppcet8tM1rOFPhup9lylNFGBJN8SgLEJvseVeRVAnhqyX6Kvbt00fCpDrmFa287CQhvddAq86Aij/u5GJEYhEnnVCI4JCJVwqEXaDUvHht84uuSifDQMyHoL5a5LvnMIJqNIMeFzDkpfFTkOf5fqb6gbQIQr3kY7qkXT7AdxuAgg4lz5UXtGstlR4c1XaE5fLWjL0XjZnozmAlU6jCszT3ntDWM9GBIoOsg8iH1ujmiuT8Po5n6uphLXnCXiOz3/8ddsRrwoGVgKdBiUd3G2hdV8umWnaWql7k5cfo0TsSEzc8js6mNvHExMGYGGxmvQYFweO8rzR94iBTgRwXIzvZDBpwTjNDYZS3VkfJh0Ec
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,93 +132,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
-recursively loopback-cloned from the caller's mount namespace rather
-than moved or attached from a detached anonymous mount.
+create_new_namespaces() is currently static to kernel/nsproxy.c,
+preventing callers outside kernel/nsproxy.c from constructing a child
+nsproxy without mutating a task.
 
-Pass flags through aa_move_mount() and mediate MOVE_MOUNT_CLONE as
-MS_BIND | MS_REC while keeping from_path so AppArmor checks both source
-and destination paths against recursive bind rules.
+Expose create_new_namespaces() in <linux/nsproxy.h> so userland_open()
+can allocate a detached namespace set from current.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/apparmor/include/mount.h |  2 +-
- security/apparmor/lsm.c           |  2 +-
- security/apparmor/mount.c         | 12 +++++++-----
- 3 files changed, 9 insertions(+), 7 deletions(-)
+ include/linux/nsproxy.h | 4 ++++
+ kernel/nsproxy.c        | 6 +++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
-index 46834f828179..d771ee240d42 100644
---- a/security/apparmor/include/mount.h
-+++ b/security/apparmor/include/mount.h
-@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
- 		      const char *old_name);
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path);
-+		  const struct path *to_path, unsigned int flags);
+diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
+index dc2447f5f092..d611c40cb4ce 100644
+--- a/include/linux/nsproxy.h
++++ b/include/linux/nsproxy.h
+@@ -12,6 +12,7 @@ struct ipc_namespace;
+ struct pid_namespace;
+ struct cgroup_namespace;
+ struct fs_struct;
++struct user_namespace;
  
- int aa_new_mount(const struct cred *subj_cred,
- 		 struct aa_label *label, const char *dev_name,
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index aefa71bc1cd2..797944de8273 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
- 	label = __begin_current_label_crit_section(&needput);
- 	if (!unconfined(label))
- 		error = aa_move_mount(current_cred(), label, from_path,
--				      to_path);
-+				      to_path, flags);
- 	__end_current_label_crit_section(label, needput);
+ /*
+  * A structure to contain pointers to all per-process
+@@ -92,6 +93,9 @@ static inline struct cred *nsset_cred(struct nsset *set)
+  *
+  */
  
- 	return error;
-diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-index 4ed7b9136beb..8d3db6bfdfb6 100644
---- a/security/apparmor/mount.c
-+++ b/security/apparmor/mount.c
-@@ -423,13 +423,15 @@ int aa_mount_change_type(const struct cred *subj_cred,
- 
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path)
-+		  const struct path *to_path, unsigned int flags)
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs);
+ int copy_namespaces(u64 flags, struct task_struct *tsk);
+ void switch_cred_namespaces(const struct cred *old, const struct cred *new);
+ void exit_nsproxy_namespaces(struct task_struct *tsk);
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..3c4161515c3c 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -85,9 +85,9 @@ void deactivate_nsproxy(struct nsproxy *ns)
+  * Return the newly created nsproxy.  Do not attach this to the task,
+  * leave it to the caller to do proper locking and attach it to task.
+  */
+-static struct nsproxy *create_new_namespaces(u64 flags,
+-	struct task_struct *tsk, struct user_namespace *user_ns,
+-	struct fs_struct *new_fs)
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs)
  {
- 	struct aa_profile *profile;
- 	char *to_buffer = NULL, *from_buffer = NULL;
-+	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
-+				  (MS_BIND | MS_REC) : MS_MOVE;
- 	int error;
- 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
--	ad.mnt.flags = MS_MOVE;
-+	ad.mnt.flags = mnt_flags;
- 
- 	AA_BUG(!label);
- 	AA_BUG(!from_path);
-@@ -441,12 +443,12 @@ int aa_move_mount(const struct cred *subj_cred,
- 	if (!to_buffer || !from_buffer)
- 		goto out;
- 
--	if (!our_mnt(from_path->mnt))
-+	if (!(flags & MOVE_MOUNT_CLONE) && !our_mnt(from_path->mnt))
- 		/* moving a mount detached from the namespace */
- 		from_path = NULL;
- 	error = fn_for_each(label, profile,
- 			match_mnt(profile, to_path, to_buffer, from_path,
--				  from_buffer, NULL, MS_MOVE, NULL, false,
-+				  from_buffer, NULL, mnt_flags, NULL, false,
- 				  &ad));
- out:
- 	aa_put_buffer(to_buffer);
-@@ -467,7 +469,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
- 	if (error)
- 		return error;
- 
--	error = aa_move_mount(subj_cred, label, &old_path, path);
-+	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
- 	path_put(&old_path);
- 
- 	return error;
+ 	struct nsproxy *new_nsp;
+ 	int err;
 -- 
 2.47.3
 
