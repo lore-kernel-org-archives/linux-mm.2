@@ -1,147 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83549606A31C
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3B1C606A31C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 19:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hapOxxC5
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LK6yINZ8
 Received: by kanga.kvack.org (Postfix)
-	id 526546B05B0; Sat, 28 Nov 2026 14:22:19 -0500 (EST)
+	id 6EE196B05B2; Sat, 28 Nov 2026 14:34:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4D70A6B05B1; Sat, 28 Nov 2026 14:22:19 -0500 (EST)
+	id 69ECE6B05B3; Sat, 28 Nov 2026 14:34:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C6876B05B2; Sat, 28 Nov 2026 14:22:19 -0500 (EST)
+	id 5B5846B05B4; Sat, 28 Nov 2026 14:34:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C02C86B05B0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:22:18 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3280F16071F
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:22:18 +0000 (UTC)
-X-FDA: 85485498756.18.1D59900
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 4927918000C
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:22:16 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hapOxxC5;
-	spf=pass (imf16.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 371E66B05B2
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 14:34:04 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id AECD6140726
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:34:03 +0000 (UTC)
+X-FDA: 85485528366.01.D86673B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id E873D160003
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:34:01 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=LK6yINZ8;
+	spf=pass (imf08.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795893736;
-	b=bucNXLq6KuFq582RfO9yrWZKXA2FziR6ASCLShgOpckJ/BlTNJE3bpBuxGNu9I1vhAaaxA
-	0wBfVjsM4dQ/sIDxMckFC3QRef1cggdnYFtBivcpAJusZPJ0snN5/XnbDWxKPRUX0EESIl
-	G7DVHwCQE8h2h7jE+2bwyi8iukPLdxU=
+	t=1795894442;
+	b=D+1h9cL2q8jndT2bjHZXsYyj/Y8Tl9+XjpMb5Cwk6hxVykRBnA0QheCCs/AZka2c9N4jzI
+	aKRp43vlebfqpOfzBHqhlAjNVjiLkZ24C7qeu9lcDafa9/118d0/kS406J04pUQUSBpDaO
+	PKHqO5X8yJmlkiaOdkaUYRBVpsILnYc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795893736;
+	s=arc-20220608; t=1795894442;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JETgnnuy/TYspCBqj3YJA1BqZ7//3+jC5nTRA+HallU=;
-	b=fLjKSrCYhQHPMqVQ5YQDjey7tSGkVi9a1YiSlaApunX10A0x48mm5mqEjxfAJ3Fc72JLYX
-	v4XS83PPJx7k4CFUuZ7YmTNnnabW+nlivYqtddJD3oZk3KFmbNn6wINyXmUAJDnKcuVU0P
-	AKFiDxcwI2mkpewEe4PuAtuiCKtXS6M=
+	bh=WUb0G6rO4UkvcvDTmP7ryxSR1FuYKWgugsGQzM6GTtc=;
+	b=5xrS3+1qrtB7m7dTt9sn9ynZB0iaOSIiPKtoK8e6SZEwsFpcMH2oPcNt0s7d3uuX3pKRlW
+	Jo+P8v/TDlEdzwaqp5eGRN7mKwZ3NtFUyGRlA/baPU2xOnc0sf5kDv1mkIV5pFw8ARnnfE
+	T8V8ohOPVfCxnV53Q7RbwExalVagK7g=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hapOxxC5;
-	spf=pass (imf16.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so93545855e9.3
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 11:22:16 -0800 (PST)
+	imf08.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=LK6yINZ8;
+	spf=pass (imf08.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6AA0B405CD;
+	Sat, 28 Nov 2026 19:34:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5AA51F000C1;
+	Sat, 28 Nov 2026 19:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795893735; x=1796498535; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JETgnnuy/TYspCBqj3YJA1BqZ7//3+jC5nTRA+HallU=;
-        b=hapOxxC5N2un6Y4mo1/Kpr2XTffhyY4xqJ5F3vTuXUVnfkKbI8pe/GKVUVivTkUzlT
-         c+9mnV2oOdPbd7k1Ot8lC+4wVNC810JllBJEw9qBZltrVvHK6qDsR6dxlEqIZvOIcmOG
-         zRsQHJ+z6UBNhCnLsnmWfqc80YiOCx4k3vQQFH6hy3SM2hBJu9ivfeEEH8ggbSmc28ek
-         eUoKx04KQMu/jP3G77co9jkf8L5blYv8ijQ/GNDU+CiTl+PBmNbLsh47oDGeQtFS/JC5
-         v98Rs18ObN+oKjBdh+ORmHBFhPKH9rgcP2KFZY1256tQwZpwwg3+rQ3YjkV5W5PqDvhD
-         xFQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795893735; x=1796498535;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JETgnnuy/TYspCBqj3YJA1BqZ7//3+jC5nTRA+HallU=;
-        b=SigvCzkc13MufAiQuCrgyFavdVjca7azJGS+xVr3QXvH4EERfOejVfjNFfmrwNKlEw
-         LLcHWHMzBKMxWPcXE0+0+INlIDrDjgs6BdE0Z+7j8G/LAWiZ6Yre3zx95sEgupV1M0uC
-         /NLlxq9ptpIfGY09ppDGwWgT8DkFGqlTjdN7gdlkZk1vEWZ3oKZoNXiBiqIUfZ0eqgOs
-         EWJxQr/jn/a/jJPV2OzVZ0RoFL1pOgTLk+3H5re1R+NXfRTzXJkWjRerUKJuifkSQwzC
-         YTb535/hTMeruJbEfPTnVYeFqPVvpwBWlObqQ4w+uqVQQf0rd6sMChR4JUq6EEFYc7v5
-         uNaA==
-X-Forwarded-Encrypted: i=1; AL+hErGioUb+rt+n4tC1z+4r5DsepUzry53VRzQmWSp5fTCmkduZqfJMOc+sUaVD9rTZzAa1M6AwpxOSTg==@kvack.org
-X-Gm-Message-State: APuU4Z8+/QacqmUGuqYummcNwyoFsl3GXmOxjVrTLO6LwQGW19hFSQQ3
-	heDXWfVUBGGYl+/YUzqFlLpNFW4lJfMfxQ9PUJYKIC5rjviecWkmOhqA
-X-Gm-Gg: AZFdTZfxL8l4pi4vnxDhlHjQqHRZ/BJP6x3c9N8dmShCxAGe0fcmoFSMNCAC5Q3Krza
-	AyD16G7cUY4yiftlpmHiS12tIUJj7za94/WCSzQ2a6Gf9svMuRYOqnvOxuNS0tRDZSq1sjl5/k2
-	FnYnsvw3Dh5qMybz13HS4FE64/9DifoKcrG2uKfzZEavk5cdQwWBMusMiHfng4jIzR74BCGPtky
-	4vPbg6o10Pk0YLQNAVSjciMxJdTvZAmyHP5iJHFey3Ymn3bIX8d/XKtWiopjJPT1n3D0qaJHmZT
-	Y1KUnB3w6a56UTPMHulv41qaIeQfphG0ddqhMLjEwis4n44G+RS2bkUF+mXoi+0CeXiVmarpPkE
-	NaCjjKx6VVMMRhnTA2MzDNdr5ggHvD/swNuzab0G/ot130rQ42KQ5EpRcjXqLL0LiDDcBu7IiIQ
-	xCZnuOcpxiDW7S3ExYDMSgZRaeuDu1+kEZPsuoONU+7bPUoMbM76aWQUUAnoVu23YxzZAbeI0Im
-	6jZ5jdKwUO+ezUqEE66aOyTb+k0V+cQRKbr0PDtQOZ5h1J6uG23gfC/xI29q66djF5LHz2xPl7U
-	H4ToCFnAuA2EX5jIcj08SmRtv5UiBECC0Ab791Gc63ObUOEE6Raj79ejkpmw/IIgoeugGyG1xJJ
-	OkM7IsJoxzzTWnxkHOgSvGZgJpng4jnzqKss6j2T6XIJE3yzBHFzuw441LWDrUaBwkR6tnnV1W2
-	C38SWzJ1lYpX00PEb2VHVHD6n5OUWLuo+L7pL3oQ==
-X-Received: by 2002:a05:600c:4f84:b0:4bb:5f3b:25a9 with SMTP id 5b1f17b1804b1-4bb88820f39mr536768845e9.30.1795893734417;
-        Sat, 28 Nov 2026 11:22:14 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-a9a0-e301-d19e-76f1-f69d-bf77.310.pool.telefonica.de. [2a02:3100:a9a0:e301:d19e:76f1:f69d:bf77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm779630445e9.5.2026.11.28.11.22.12
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 11:22:13 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	peterz@infradead.org,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	paulmck@kernel.org,
-	boqun@kernel.org,
-	shuah@kernel.org,
-	kees@kernel.org,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	oleg@redhat.com,
-	bestswngs@gmail.com,
-	xmei5@asu.edu,
-	xujiakai24@mails.ucas.ac.cn,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Dominik Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and affinity
-Date: Sat, 28 Nov 2026 20:22:02 +0100
-Message-Id: <20261128192202.93895-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <87bj79s11m.ffs@fw13>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com> <87bj79s11m.ffs@fw13>
+	d=linux-foundation.org; s=korg; t=1795894440;
+	bh=WUb0G6rO4UkvcvDTmP7ryxSR1FuYKWgugsGQzM6GTtc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LK6yINZ8hIFuNqX8x0ij5M6YFKARUYyKoeVpBy/Qj4OjKcnebhEyv3jXLWvsGVZmX
+	 TeUVNq5yCI7SoBnYR8eXm2hhl7e/BOeelFlrYfRPmFJPc+d3hSvWVybyi0P3gMj288
+	 wLEkNEpUkdg3FtMTCnzuJJLHg0ipl2J68qMG1vDM=
+Date: Sat, 28 Nov 2026 11:33:59 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Greg Thelen
+ <gthelen@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tmpfs: reset the memory policy on remount with
+ mpol=default
+Message-Id: <20261128113359.b00a515c68fed161efb7fc37@linux-foundation.org>
+In-Reply-To: <20261128190302.24895-1-evanfengff@gmail.com>
+References: <20261127230015.30733-1-evanfengff@gmail.com>
+	<20261127161049.aa45a628196a82f90021b0f0@linux-foundation.org>
+	<20261128190302.24895-1-evanfengff@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: E873D160003
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 4927918000C
-X-Stat-Signature: o6esxymzum7a55cfyd3ubo4c3ejcz66j
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1795893736-255561
-X-HE-Meta: U2FsdGVkX19kIqm8Jao6sSwrkYP3lWXhrYYtqSLidZtxSavmqns1ri0bwvixIHg1ao2anAbaFR67rG8MT8DHg0AMzyKbzwd0y2TfcQ7eDaydX5tqL9tOOv8BjpndMiyQbsd5DfGAEeRxw236tyukPytbMvDi5TYXhWujJLIf/tM5jueRcqMcqDyS3cYg0uEvhXT5Re2qZOo74EaYTAwrgD8q2J+FVG1dJePbqVXGJHLZbCLJzZtTnS5ti0RDnZ5kv6LbA4tLugeeNtO/+Mv1zKnvsIJ/T0vntVL4mmA8Roeg18IfWWoS1Cgyoq575RmZbShfs4VlFrlu+OXT4HPfaQ425lX8iOVWePQmso1L+5aTHUc93f4VQEg3OwGR9nfKBcRfqUuXhaw+CdDrL05hJEV4ZWs6WNvRR7q+pDe5vSEZvPGrmyTMohf8W1tSr39H6/bloRgBQYWti2ZAwvMQDXkUzrjaOUeSY1hDeMYtuMly+F51LcKHRE9Fnnof7R7I+AL3qG1Rts083GI3aUvybmTJB5MeIzoJ865IiyXdRC76QKSSoMTZrU6yh/ek1/7Wwax+QUzzNgV+4m4lGPvFrDgKe+Ob3WsYjcDpp+llA00jgtjdhR72vMocWctXcodK6scwgNffaolboFZ4F0uiT5QAWk9RxGhdbjhO+7SyPkAZi8LhEOg61UCVuZ8JMjCcLw7CyGKqQxcM+7AqASQRS4pbh5mwqAS70RObx8vcA7TPmK+qCoLhJN2tJEkRqVhSp8Z6NXPC2Y73vGIE2NX+nHPSnjDfM3REDV0tXoJ2u9hrf1bnCtmVIRutHA3XgLduvr+2in/dcEOVlX9oEuDJZZJTyVmAXbPt6s7MX+gKQksAhqgA3AUzEIpdXHyR8VdrikKenm4DZQM+ZZsp4aimFhvEMp+s19KExO2DpZTYJmHb4uBLT054Ib9mZWuiqnaw0rsf53zIICyeHGEikaL
- k1B0W1MN
- KpuqezkVLieiQCzzA+xc7Hd6PPEgl0LIoYA153R7GRnivhwJcmJNvTm1L/aSVf3QLNliaG9K9BeSZRk+diywnUJIokM+Spyx/7ImFU/h8w6w7II/gPxvnqH3CN8ECcXTjXUzOsRca513s6qaWxF7ZvdVBiBrjnq7FkaOnG27PG5SLzeYyLFWYAUOTgHdmzvgYyor/CPMBBBNYXCcULFyVlytoZ1A/9F6d+SV8II6r3pU9dlvyYxZwM1r2d8qwLEGZOVVvQl3nRBRCdboZuC52vxizOPyohhfkHLRWnQWmDq92DfcfWhIwiLgqO7X6BYskKZWBU1C9Rz3RdM4G8YJPu7sNSsePsZ2/7K6VxtqLjSUM4gde0qCGs6yh3CD/+bOhpJ54U8wTK2lFmVZM0vucIFVlkI+g5213ECugb/Jhg52v3jWuTQcE+iu6fHDAENSwVdqdQrXyHkfuwixZKHQ6HS+6/Eb328QjLa2eBq85Mg3G11aQq7iWaWwvGFxAq6xnYKnOGdecjyJFJLlTqgtrOPKDTKYL9oREySlJStXi2/3Op11OgpgyKvLKyeQKT/ysd7WPRw81O3BTde/ioM8YaaAWUDx8IDyWaP+tEQOfwdLHKbjfiOPO9KctVypZt3j64u+s4RJFleJ7UBZRWj0MVaJCVmv/l2H+whAID2AsaVJ4Auk=
+X-Stat-Signature: wdofp6uqiespu1wtabq33eziexkfoqth
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795894441-470983
+X-HE-Meta: U2FsdGVkX18vsuij4GKpA3wMeN2Bx3Gsph7EGX/vwLWNxoZVWsbavwxBpi7//f6TC0EGEofnAmz7Ukw9LKmFKDnSqDsJCnKFC2pU0c509xyYcXHNWzR7heR0BtYoPajbfDNLy5KjnF+FbSCRlLTvDM1xWls7k2O2VkkFSjchldm7k1PV/dc8yVTdIscddMpo5OlUR9rUWi/FsCLlVloGEWenOR8G1oDZaxtdlSWd2vADvF20ylRjh8/cyu2sJiCPOWntax+OEERsjbQf7pxnI1S2/6v3zprT8gY/+NwyuTeg2C2htm8tKl4I34Pnvq5FDHv3Km/mLGD6sQGCWkm39YNQAhdIf4QyiB+ZwMqWi2d+m5Pk4JpCLN1pG62jNn552t7zXsap0sXGbtemBYMveO7gi3E08ySOATTKwEQb2fYXGXapEl0Zpdhw6I7lGV4mnX4T/fqfUdk/kkEm5tym2XZtCptBEpYKxL1yAzXNpsKV5s8vOZAfWSqbnX0Bj0eOMGw0LiStzyrSxQIPBaPMVDk1icDxrPnp9diyV4W1g+4LzD1kTchegJ/MRGPgEaYJCzz5oIOgAeCTmgG2d1r0/0m0hOuqvXzi9MfMXGhELlmrxasdVht78FUVyLrniF8KU0su5xnZyz1fZkUu4QC1EZLCyFoaVBz5r93I7GWLPOvO5y+huER0wg3815rvcWsYPvtVfYvIKOyaF/zb8ndmMVHaEduB+5Iu4FnSyzqZEbIjqFAXTjwBpzysNZlNxtWi+mGzPZcpyyDO0Qn3o94TMCQ3nhi09xE62c2qc0h+zVSBUCem0sbZ8vV1s8GAxGw/l0rOhH4mAtNeXWFHR7T0axney7nDRTkd3H6Wk9l5ClFr0letDg5VgWSMLipRtAeDA/NkcjVMhmfZXyNRN0UcHb0WtVUMIkYVXuCCs+n3ELzLIhOZVeX2Qw4B7tVMuaZv6q9yVWdMCLk/ljWSqAc
+ 4RssAzjL
+ Glhh9LoXBGXO/B31nzXhN+Wn4KBNvpC53quSeWGdeLo93dK5aDpzg9+BOez0IpNWKZk0MxJsXVq0YHc42IqTxG28jReKUAt0W3eDb57tKlNkHF4QCFnEfWgxbwxpLmcYNLVFSkfsd8trxaxl9QDSBFzTpzd8nBBd7gVE9p5ahW8e/HLTesCkwmrPcUBOTHwzj0quJSunTehbUeSfxKlxpD1xQ9kz8VUjOPPW0oOpoQmUbR6rGS44bTOrcd33aTiUcY6L10QqwQ8g71Y75b4LLP6CxMt8Ua5ChKACzI1uXLF5C768DRdS/l//jT0MlWG5nnM0hNznBCmI/t6BeVRQlfD5YKsOMDcwR9QApOZfP2pvc8584x7xANulkpiZioNdmIYwRYoys14BrpQ+JH5HEEK4fuBx3RJer8yYnvWcSR84n/t4iEx4N9PBi9rN4h20ztQQ1XYxYMyenM6/elMMx8D50jRH+0F/sJj7O
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,42 +96,11 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 11:28:05 +0100, Thomas Gleixner wrote:
-> +	/*
-> +	 * Reactivating MM CID is only required for the success case. The
-> +	 * exec()'ing task deactivates MM CID after bprm->point_of_no_return has
-> +	 * been set true, so any failure after that point will prevent the task
-> +	 * from going back to user space.
-> +	 */
->  	sched_mm_cid_after_execve(current);
+On Sat, 28 Nov 2026 11:03:02 -0800 Yifan Feng <evanfengff@gmail.com> wrote:
 
-That doesn't hold under ptrace.
+> > hp2:/usr/src/mm> egrep -r "mempolicy|mpol" tools/testing/selftests/mm
+> 
+> I can write a selftest for the tmpfs mpol= option if that is welcome.
 
-bprm_execve() uses force_fatal_sig(SIGSEGV), so a tracer can suppress the
-SIGSEGV with PTRACE_CONT(pid, 0) and let the task return to user space with
-mm_cid.active == 0 and mm_cid == MM_CID_UNSET.
-
-I reproduced this on tip/sched/core (arm64 KVM, RT and !RT). A traced
-child unregisters its rseq area and calls execve() on a static ELF with
-an invalid e_entry, which fails in load_elf_binary() after
-begin_new_exec() has already run. 
-
-The tracer catches SIGSEGV, sets PC to the mapped _start, and continues with
-signal 0. The child then registers a new rseq area and reads mm_cid:
-
-  baseline (RT and !RT):    rseq_rc=0, mm_cid=0x00000000
-  your patch (RT and !RT):  rseq_rc=0, mm_cid=0x80000000
-
-I also ran Mathieu's tests on the same kernels (2 and 4 vCPUs, RT and !RT,
-PROVE_LOCKING=y):
-
-- execve_test case 1 (07/17): fails on baseline (0x80000000), passes on
-  all four configs with your patch.
-- execve_test case 2 (08/17): fails on 2 vCPUs (mm_cid 1 on CPU 1).
-- execve_test case 3 (17/17): fails on !RT baseline, skips on all four
-  configs with your patch.
-- exec_affinity_test case 2 (12/17): still fails on 4 vCPUs.
-
-Thanks,
-Karl
+That sounds useful, thanks!
 
