@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05799606A333
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6608D606A32C
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfF8R/hT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX9iwdBV
 Received: by kanga.kvack.org (Postfix)
-	id ECD646B05B2; Sat, 28 Nov 2026 18:58:26 -0500 (EST)
+	id ECD136B05B5; Sat, 28 Nov 2026 18:58:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EAA1C6B05B3; Sat, 28 Nov 2026 18:58:26 -0500 (EST)
+	id EA4336B05B6; Sat, 28 Nov 2026 18:58:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DB9CD6B05B5; Sat, 28 Nov 2026 18:58:26 -0500 (EST)
+	id D93596B05B7; Sat, 28 Nov 2026 18:58:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B37B06B05B2
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:58:26 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 37475140620
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:26 +0000 (UTC)
-X-FDA: 85486194612.03.1434BCD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 84FB7140002
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:24 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="DfF8R/hT";
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 91D216B05B5
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:58:31 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CFD3BA07AB
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:30 +0000 (UTC)
+X-FDA: 85486194780.20.379FDD5
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 357BF180003
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:29 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gX9iwdBV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795910304;
-	b=OBNsYyMq+MnKlYAeRXfgTyT/sNCrT8LyDbqmKQ4PfdREb/2eoDc7qvcgPR9htITbOjHElg
-	CTVZsbTIxD3fqJZAnuuqeh44kXOgK8plVB13V0hzECjB5++IAAY+X/C/fKZEWOvDB/pafr
-	gPY/douH91StFvK2XIzi4Xz4hbpwfiQ=
+	t=1795910309;
+	b=KgGKSXDX+aqwmdFDUPdbQ4g1yCpGs0PDV63QGEqP5ygdbs0x8ps571Pr5kQuadqwXuQn9q
+	qdzrhH/exnZQU/njzb2hKc01B+X8dXfV4VrYPECWdip4/djEmW7bSkmHYjFDQZZIuJD6A9
+	cul6wnIr1/4k/omEzof5Qdmg8h1jUU8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795910304;
+	s=arc-20220608; t=1795910309;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PxWsspzEioIIwUqnuiIeYKp1fTe5D8PzGx83Wd5XdHY=;
-	b=zosGt0k69poBSLXdzX01hWNhJ88LbUPRrc0R/CwllzPfv4/ez+oDzMBieiq8zcZM19wwsk
-	XkqMKF+eO6uvNZBuPoOfppA7XHITUqo6DNJIuRHTCmyjoKbuMftpEqP5g108vCS67K32rs
-	dvjvZm0y08pRSya/TP6i/ecpGlExrq8=
+	bh=WTm92FlTnZ4onKXtXE8bdQStO05026F9bcqI2ruaTwg=;
+	b=ImBL6c+6jQEIh4PcxVl38r9Y7mO4whAd0ydilv1vJQeauv3py7hK2G/kPJIFBHAL2mdUx5
+	0+HYS8gLyMmcff9E/78U92m2mW/xPhurKzGPUC4X8XAK7R9lDidbReKoaM0By8E5mA4oPU
+	fGvqKuYVomd+tF9IGWnZr5gRwzYb/bw=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="DfF8R/hT";
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gX9iwdBV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id AD75F43E29;
-	Sat, 28 Nov 2026 23:58:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D658F1F0089A;
-	Sat, 28 Nov 2026 23:58:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id B9D8D60E5A;
+	Sat, 28 Nov 2026 23:58:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B361D1F00893;
+	Sat, 28 Nov 2026 23:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910303;
-	bh=PxWsspzEioIIwUqnuiIeYKp1fTe5D8PzGx83Wd5XdHY=;
+	s=k20260515; t=1795910307;
+	bh=WTm92FlTnZ4onKXtXE8bdQStO05026F9bcqI2ruaTwg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DfF8R/hT+OOFFyq4nvT9YdtfgoNkxYVzdVvW2PiBPIH1V2vkFzhqEJFqM+oU27+QN
-	 zc4sVuNlzekCTcg62XUEzazV6SWQzWNwDVFTUYz0AwkLMOx3e1JQPGaJzQ/M8ujG7c
-	 oUSN1RyNCrF3vNGCftM4yM/iv/9hFET+CjfFLKNlltIbGRgHQKn4a4oLYQ96SmRAGV
-	 FW0eZ1Sy3CXDC2HMZJo3xek3WHY/Vve1EwCrMy9NCQelQBKDc8GJ+D1ZaQ5l6G4/Mn
-	 cJiNjI0z49aSe095pv4sOo8nvtMOvI1tAHuwoRx6XKT4BPnA9qNL17vcD73mHZtjmu
-	 qOcLY/cw5ADtg==
+	b=gX9iwdBV0RD/a5XCEpOYUHMIGjcL3pU11TogD1r0x+HVVh8ydHCfz8CBtdWUpCCdt
+	 ybWrEJyxAXAD/Y/lBtyXAHruIyF5gN9lPF68/SC8ezr8Zqg9i5Ma9jgycutfhm1WEi
+	 iRJt6Zp3lz0xMjUosuUf+LhTES6S763vovI88N6bb6UbAm/cVgy8Rdew9ukU2B47el
+	 e/tBW5wtpEhd9oz5Gj4VI94H1khmvHruf0KCmQPca/G03A730P+9fh/tdyjickIkDn
+	 8KxcyU3dAwkQZMmeAwRXAr6UcBUBt0QL3Ds93PxKFVhQsjL8O5PpnzM/8qpTWukFWa
+	 0ingeQgtFKq5Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -103,27 +103,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 01/29] userns: Factor out idmap validation and commit helpers
-Date: Sun, 29 Nov 2026 01:57:40 +0200
-Message-ID: <20261128235808.2369970-2-jarkko@kernel.org>
+Subject: [RFC PATCH v8 02/29] userns: Add userns_set_idmap() system call
+Date: Sun, 29 Nov 2026 01:57:41 +0200
+Message-ID: <20261128235808.2369970-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: in35qgfeg7xr3jkefekfx4ssge3cnmdx
-X-Rspamd-Queue-Id: 84FB7140002
-X-Rspamd-Server: rspam06
 X-Rspam-User:
+X-Stat-Signature: 3r1hm566j11ioh45txoxqrkbisoqrns6
+X-Rspamd-Queue-Id: 357BF180003
+X-Rspamd-Server: rspam10
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795910304-863380
-X-HE-Meta: U2FsdGVkX19CP6ATeXTwEvsXxmGJFkDZO97JeQwUx5SJqaN4zQ5zGs3Ya5zTPWhM0IrtYp21A6w6Rv21fIeSQvRTefwjgdNgN7uTXLSCcT83wzPVevEQ9g/1zCJjbdNRo0K99xVxQLZDznE0x8w5hiWfeHSubEO8RmUmXzzEdaU8rA2dvJCklQs7mha90NU9Ol4IWA2O3N1RYF2tlJ674O7EW5Fi10zofTsVdKoJr8C6xRIN4kiawyowi8ZjubM4rN+8wgQMWfk572a77DEmpfCq98CQ/xxQ7pXr2oxc7UNb/0WJOzZlUYOw4RjkNTaMGwbxHXcPAs14Bbyqwvkf2gE+64w9wPpIWdmOkTVM3cezw//OvdwpYETugIZxtCz3RZXGsoD+2yVXMWn6Hmy18h3x0xjgBOAs5ovOZNxRq8wEr6Tdwu/N0ao0NqJQ/ps9EsUWsNMu1z1Tnk32iERxfv+eHCU+/b0XL437UehAx2U/j5z9LU8Y7IUv9q8LPfqb3cwqQujLkhObKJ2XuXG0UcqKS8zkm53DKCLN0RO0nqw3HUp9xJ3szJalXQPTITYB1FzowTCy21wVc87R6Tt9n/JO61qQOoKlkvXMLSHSf//055+19WDuyBGYFpIOWkH5JCGkmtyDiUXG9HnyBUEz0UFWqe2RoU13ySY4YrBV1jtwoibuPRCQSWH3UaOU6HZcTfpmW9zFdZTO9sqrrwHkKldSCTYZQR/yEaStgzbDEb3VlL/GPJvVAGeWtLwWvYZJ3nHXeAk31VG9SbP1BW2hcORY0qeCaaTDVlHilAdUa10AUakQn5t28G5JncF+0D/MfQwIt8B3yIRGozd8rb5DWIjZHulWWfndx545S9DfzKBwea5sp9QsyxKuFGGtNJdGDaPOC1cfqMB4D/H3CP06W4kUZf9DE9VgNtxSfMJinyabrPgUN0kA2TNYrryT9+0p3RkKg88t0X3wwF6Ci07
- kaYcd50G
- iAza4e3p1QUkpUPhMBuzgulI1KaPuL1HPDeBv98ldMRD0LUktxyQS6Pd1VW2tWOvZk3qswrBIf1n3LEdrYmJeYN0zf3IIzze3NEyWp9yCAUqFgkzaZvSLRMsDkBGCfRMeObp5Wt44GRaj8+2VezmWG7tPBCJpiWm/CGgiW/fSpPBTSfTHbnDcgecDa31X8jHH+nhoXr5yqe5X2mkKjdFR6Mqa1z1xxi41ZJRtnMBoI3Yimjs/2BJr6BrUdtZiNAAn+fI4JWCqDcePNuLaUgRYzBaZYpJI7SHw2K60K8Me/WmAd/Ai0NbYsvbXdT2tZ/v6vCGV8PG9uv9NJ7Er45szpPsiNe+6VPOBq1Jk6Qfp9SF5+tbn6/Se7irm2lfIlVdvS86bDyfuw/LZCyhsJ62l4JHZJrvIlU2mX1V4triNsDka6g8YlTebYmRo7COGArrq4MT4CzuUsshLuqk4tVJyOvBVOV8d5BNsp9OJl0R8WG9tUMvUE5J56NAfSA==
+X-HE-Tag: 1795910309-899835
+X-HE-Meta: U2FsdGVkX1/e4nmIqHcHz00hnzYAaoOxZYsxzpCrvhnM/h5y464JG1yYgLBjuVGyTMhKR7fdJJ3KYXZbpO1TBErnM0ByZoqkKCB54XX9CObdDsodZHKKnKFfXjH+OH+H11chHJ9032F2eLgXOiTMlSMSZwOesHDQUgH8qiFBkJ5PnQYBt4Av/IUVrZZVFyz85HUmQi7wq6lvWov0LEr8tiMrOcaQCsYsGTlY7+fRaeiKroZCiqn019BK4pDRuTcqmd+/Wb7l9mGHCByz9/lCsAyEOGSmh2dfX+0rCPrIjaYMPon8yi97sdgNuxm0Ld1KfkJFbKz5tAiD4FyPGwlZ0MZfrjcDofRAwjTRYyb3QALh5KCfW76ddKeojL0LfqKwU5DW6h9xKs1bST47QFOo1U/xjyc64gGK2Kq/4e38iFiKWa90g46pCmcU+BATftvlTCS7NWpc7u+mTVbuTekkkmRE4pTXiVNxogY+40AgHyUTk71wd/WOPZKCCJXO0StMQOhsT45MQMnx3wjRd5yZkF5az/YV6/DJ0PCeCwphyS+hX8OLbdEf1WuDjxpJKHkV42ML3SIYz9zRgICu1J36udxwcS/NxCToxjQHUJbJs9vT9M7Jlhf1IV5b1RG6Y5gNlAZkySX5+TDxyXO8FDcv+/ze3gx/VM7av8SERwUXBWXHYPM0WDmPw731pjwepVCOI1SVo7AqbxsqkvzefXtWjM3kTqb4tv9PWZoZOefrVDwi75tuiM6TF66n5ADl+wTxal3v9DOOGc8M0RlwOVUACP4asg456DZFjmsSf/qIqjTcbbtGBDzCxRoNjGW9puGYKEEDak5ac1tVmBa9F/PolM2dYThEJ9RD49L/o9b0tVA7oXy+gL6sJtUxEnZKK1xSpSkRRJAh3kCA8SfQLsFXYetG4c6LQo7vHPJ3PbPp7X2nEgjyTn1Dnv7TAc9EWpAiwKvxkjFXXiioqEVqa4j
+ INR9T7v0
+ oM88pfHaF73+ed8VNOQIki0qwAqqdqZTwqTHYvRP2e2QIivbddL1PKMClwpRP7FLdUJ9MDUPnW3wUkQHLJtioeHfBwxXEq+zaoqonOc8jZu6leM9vQ/m9lftXdREEFEEHZ79adn2fK1h+5Goa/+qcKJZj3NW0CdTRuOS1EFjmGm5kfxFIu697JHQojTM0RLALsMMtbm0mg9Ld2GfYZhAG/JlEt71MfJd2kTT0YBmvGchBQ76OWwPd391kOUr6LzYLdOBEU16xv7UnVrRKNUZqrsY4O6rFb1f+2SJt3eI3GmVUk0BBl8SWpVEBIxeguwT0RwR/boxwEYr7pa9hsLRnQbN0B+kwNwa08FPxDFNHHG42Ru+VqtOMDlkJzJdQqXAHlgtaY+SfbW5NJXVq00nzxWiiIjARRJbNZs1OCN6WTGahpSc+rncups/TgjBWzrhJr2ASaMnYi9ixHyWX102YgebKxLd9hm8S6U+riNhVZz1E4uVFPiwfe0l79YX8Vw+Jy9Z+bYW83mv5FyhOlFkUXNj54e7TXhO8Rwmk
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,322 +132,380 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-map_write() and its permission helpers validate extent ranges, check
-root and unprivileged self-mappings, translate parent ID ranges, sort
-extents, and install the resulting map inline for procfs text writes,
-preventing non-procfs callers from reusing the same validation and
-commit path.
+Configuring UID, GID, and project ID mappings currently requires writing
+formatted text to /proc/<pid>/{uid_map,gid_map,projid_map,setgroups},
+which depends on a live task in /proc and enforces write(2) file-opener
+CAP_SETUID/CAP_SETGID checks that prevent passing an unprivileged userns
+file descriptor over SCM_RIGHTS to a dedicated CAP_SETUID/CAP_SETGID
+mapping helper.
 
-Extract idmap_maps_root(), unpriv_idmap_permitted(),
-validate_and_insert_extent(), free_new_idmap(), resolve_new_idmap(), and
-commit_new_idmap() with no functional change.
+Add userns_set_idmap() to atomically configure setgroups policy and UID,
+GID, and project ID extents directly on a CLONE_NEWUSER nsfs file
+descriptor. Expose USERNS_SETGROUPS_ALLOWED in uapi/linux/nsfs.h as the
+flags bitmask when installing a GID mapping so setgroups(2) is disabled
+by default unless explicitly preserved. Require CAP_SYS_ADMIN over the
+target user namespace in either the caller's or the file opener's
+credentials, and check parent ID-range capabilities strictly against the
+caller's credentials.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- kernel/user_namespace.c | 229 +++++++++++++++++++++-------------------
- 1 file changed, 122 insertions(+), 107 deletions(-)
+ include/linux/syscalls.h       |   4 +
+ include/linux/user_namespace.h |   2 -
+ include/uapi/linux/nsfs.h      |  46 +++++++
+ kernel/sys_ni.c                |   1 +
+ kernel/user_namespace.c        | 226 +++++++++++++++++++++++++++++++++
+ 5 files changed, 277 insertions(+), 2 deletions(-)
 
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 552d9710a0d5..72308cc11908 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -77,6 +77,7 @@ struct cachestat;
+ struct statmount;
+ struct mnt_id_req;
+ struct ns_id_req;
++struct userns_idmap;
+ struct xattr_args;
+ struct file_attr;
+ 
+@@ -909,6 +910,9 @@ asmlinkage long sys_clock_adjtime32(clockid_t which_clock,
+ 				struct old_timex32 __user *tx);
+ asmlinkage long sys_syncfs(int fd);
+ asmlinkage long sys_setns(int fd, int nstype);
++asmlinkage long sys_userns_set_idmap(int fd,
++				     const struct userns_idmap __user *map,
++				     size_t size, unsigned int flags);
+ asmlinkage long sys_pidfd_open(pid_t pid, unsigned int flags);
+ asmlinkage long sys_sendmmsg(int fd, struct mmsghdr __user *msg,
+ 			     unsigned int vlen, unsigned flags);
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 91232053775d..b4a50edfe003 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -35,8 +35,6 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+ 
+-#define USERNS_SETGROUPS_ALLOWED 1UL
+-
+ #define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
+ 
+ struct ucounts;
+diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
+index e5909266ec3f..f919b19a2c74 100644
+--- a/include/uapi/linux/nsfs.h
++++ b/include/uapi/linux/nsfs.h
+@@ -44,6 +44,52 @@ struct mnt_ns_info {
+ #define NS_GET_MNTNS_ID		_IOR(NSIO, 5,  __u64)
+ #define NS_GET_ID		_IOR(NSIO, 13, __u64)
+ 
++/**
++ * struct userns_idmap_extent - Single ID mapping range for userns_set_idmap()
++ * @first: First ID inside the target user namespace.
++ * @lower_first: First ID inside the parent user namespace.
++ * @count: Number of consecutive IDs in the range.
++ * @reserved: Reserved for future use; must be zero.
++ */
++struct userns_idmap_extent {
++	__u32 first;
++	__u32 lower_first;
++	__u32 count;
++	__u32 reserved;
++};
++
++/**
++ * enum userns_flags - User namespace flags
++ * @USERNS_SETGROUPS_ALLOWED: Allow setgroups(2) inside the user namespace
++ *                            once its GID mapping is established.
++ */
++enum userns_flags {
++	USERNS_SETGROUPS_ALLOWED	= (1 << 0),
++};
++
++/**
++ * struct userns_idmap - Arguments for userns_set_idmap()
++ * @nr_uid_extents: Number of entries in @uid_extents.
++ * @nr_gid_extents: Number of entries in @gid_extents.
++ * @nr_projid_extents: Number of entries in @projid_extents.
++ * @reserved: Reserved for future use; must be zero.
++ * @uid_extents: User pointer to array of &struct userns_idmap_extent for UIDs.
++ * @gid_extents: User pointer to array of &struct userns_idmap_extent for GIDs.
++ * @projid_extents: User pointer to array of &struct userns_idmap_extent for
++ *                  project IDs.
++ */
++struct userns_idmap {
++	__u32 nr_uid_extents;
++	__u32 nr_gid_extents;
++	__u32 nr_projid_extents;
++	__u32 reserved;
++	__aligned_u64 uid_extents;
++	__aligned_u64 gid_extents;
++	__aligned_u64 projid_extents;
++};
++
++#define USERNS_IDMAP_SIZE_VER0 40 /* sizeof first published struct */
++
+ enum init_ns_ino {
+ 	IPC_NS_INIT_INO		= 0xEFFFFFFFU,
+ 	UTS_NS_INIT_INO		= 0xEFFFFFFEU,
+diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
+index c8be0abaa407..e3202e7cc2a1 100644
+--- a/kernel/sys_ni.c
++++ b/kernel/sys_ni.c
+@@ -172,6 +172,7 @@ COND_SYSCALL_COMPAT(fadvise64_64);
+ COND_SYSCALL(lsm_get_self_attr);
+ COND_SYSCALL(lsm_set_self_attr);
+ COND_SYSCALL(lsm_list_modules);
++COND_SYSCALL(userns_set_idmap);
+ 
+ /* CONFIG_MMU only */
+ COND_SYSCALL(swapon);
 diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index cd748e1cbace..caba2ac33077 100644
+index caba2ac33077..e5054e273e93 100644
 --- a/kernel/user_namespace.c
 +++ b/kernel/user_namespace.c
-@@ -884,6 +884,22 @@ VISIBLE_IF_KUNIT int uid_gid_map_sort(struct uid_gid_map *map)
- }
- EXPORT_SYMBOL_IF_KUNIT(uid_gid_map_sort);
+@@ -22,7 +22,11 @@
+ #include <linux/fs_struct.h>
+ #include <linux/bsearch.h>
+ #include <linux/sort.h>
++#include <linux/file.h>
+ #include <linux/nstree.h>
++#include <linux/proc_fs.h>
++#include <linux/syscalls.h>
++#include <uapi/linux/nsfs.h>
  
-+static bool idmap_maps_root(const struct uid_gid_map *new_map)
-+{
-+	unsigned int idx;
-+
-+	for (idx = 0; idx < new_map->nr_extents; idx++) {
-+		const struct uid_gid_extent *e;
-+
-+		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
-+			e = &new_map->extent[idx];
-+		else
-+			e = &new_map->forward[idx];
-+		if (e->lower_first == 0)
-+			return true;
-+	}
-+	return false;
-+}
- /**
-  * verify_root_map() - check the uid 0 mapping
-  * @file: idmapping file
-@@ -900,22 +916,9 @@ static bool verify_root_map(const struct file *file,
- 			    struct user_namespace *map_ns,
- 			    struct uid_gid_map *new_map)
- {
--	int idx;
- 	const struct user_namespace *file_ns = file->f_cred->user_ns;
--	struct uid_gid_extent *extent0 = NULL;
--
--	for (idx = 0; idx < new_map->nr_extents; idx++) {
--		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
--			extent0 = &new_map->extent[idx];
--		else
--			extent0 = &new_map->forward[idx];
--		if (extent0->lower_first == 0)
--			break;
--
--		extent0 = NULL;
--	}
- 
--	if (!extent0)
-+	if (!idmap_maps_root(new_map))
- 		return true;
- 
- 	if (map_ns == file_ns) {
-@@ -938,6 +941,103 @@ static bool verify_root_map(const struct file *file,
- 	return true;
+ static struct kmem_cache *user_ns_cachep __ro_after_init;
+ static DEFINE_MUTEX(userns_state_mutex);
+@@ -1176,6 +1180,228 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 	return ret;
  }
  
-+static int validate_and_insert_extent(struct uid_gid_map *new_map,
-+				      struct uid_gid_extent *extent)
-+{
-+	if ((extent->first == (u32)-1) || (extent->lower_first == (u32)-1))
-+		return -EINVAL;
-+
-+	if ((extent->first + extent->count) <= extent->first)
-+		return -EINVAL;
-+	if ((extent->lower_first + extent->count) <= extent->lower_first)
-+		return -EINVAL;
-+
-+	if (mappings_overlap(new_map, extent))
-+		return -EINVAL;
-+
-+	if (new_map->nr_extents >= UID_GID_MAP_MAX_EXTENTS)
-+		return -EINVAL;
-+
-+	return uid_gid_map_insert_extent(new_map, extent);
-+}
-+
-+static void free_new_idmap(struct uid_gid_map *new_map)
-+{
-+	if (new_map->nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
-+		kfree(new_map->forward);
-+		kfree(new_map->reverse);
-+	}
-+	memset(new_map, 0, sizeof(*new_map));
-+}
-+
-+static int resolve_new_idmap(struct uid_gid_map *new_map,
-+			     struct uid_gid_map *parent_map)
-+{
-+	unsigned int idx;
-+
-+	if (new_map->nr_extents == 0)
-+		return -EINVAL;
-+
-+	for (idx = 0; idx < new_map->nr_extents; idx++) {
-+		struct uid_gid_extent *e;
-+		u32 lower_first;
-+
-+		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
-+			e = &new_map->extent[idx];
-+		else
-+			e = &new_map->forward[idx];
-+
-+		lower_first = map_id_range_down(parent_map,
-+						e->lower_first,
-+						e->count);
-+		if (lower_first == (u32)-1)
-+			return -EPERM;
-+
-+		e->lower_first = lower_first;
-+	}
-+
-+	return uid_gid_map_sort(new_map);
-+}
-+
-+static void commit_new_idmap(struct uid_gid_map *map,
-+			     struct uid_gid_map *new_map)
-+{
-+	if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
-+		memcpy(map->extent, new_map->extent,
-+		       new_map->nr_extents * sizeof(new_map->extent[0]));
-+	} else {
-+		map->forward = new_map->forward;
-+		map->reverse = new_map->reverse;
-+	}
-+	/*
-+	 * Pairs with smp_rmb() in map_id_range_down(), map_id_range_up(),
-+	 * and m_start().
-+	 */
-+	smp_wmb();
-+	map->nr_extents = new_map->nr_extents;
-+	memset(new_map, 0, sizeof(*new_map));
-+}
-+
-+static bool unpriv_idmap_permitted(const struct user_namespace *ns,
-+				   const struct cred *cred, int cap_setid,
++static bool caller_idmap_permitted(struct user_namespace *ns, int cap_setid,
 +				   unsigned long ns_flags,
 +				   const struct uid_gid_map *new_map)
 +{
-+	u32 id;
++	const struct cred *cred = current_cred();
 +
-+	if (new_map->nr_extents != 1 || new_map->extent[0].count != 1 ||
-+	    !uid_eq(ns->owner, cred->euid))
-+		return false;
++	if (cap_setid == CAP_SETUID && idmap_maps_root(new_map)) {
++		if (cred->user_ns == ns) {
++			if (!ns->parent_could_setfcap)
++				return false;
++		} else {
++			if (!ns_capable(ns->parent, CAP_SETFCAP))
++				return false;
++		}
++	}
 +
-+	id = new_map->extent[0].lower_first;
-+	if (cap_setid == CAP_SETUID)
-+		return uid_eq(make_kuid(ns->parent, id), cred->euid);
-+	if (cap_setid == CAP_SETGID)
-+		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
-+		       gid_eq(make_kgid(ns->parent, id), cred->egid);
-+	return false;
++	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns_flags, new_map))
++		return true;
++
++	if (!cap_valid(cap_setid))
++		return ns_capable(ns, CAP_SYS_ADMIN) ||
++		       ns_capable(ns->parent, CAP_SETUID);
++
++	return ns_capable(ns->parent, cap_setid);
 +}
 +
- /*
-  * Parse the decimal u32 at *pos, up to the next whitespace or NUL, and
-  * leave *pos pointing at that character.
-@@ -966,8 +1066,7 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- {
- 	struct seq_file *seq = file->private_data;
- 	struct user_namespace *map_ns = seq->private;
--	struct uid_gid_map new_map;
--	unsigned idx;
-+	struct uid_gid_map new_map = {};
- 	struct uid_gid_extent extent;
- 	char *kbuf, *pos, *next_line;
- 	ssize_t ret;
-@@ -1002,8 +1101,6 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- 	 */
- 	mutex_lock(&userns_state_mutex);
- 
--	memset(&new_map, 0, sizeof(struct uid_gid_map));
--
- 	ret = -EPERM;
- 	/* Only allow one successful write to the map */
- 	if (map->nr_extents != 0)
-@@ -1052,98 +1149,28 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- 		if (*pos != '\0')
- 			goto out;
- 
--		/* Verify we have been given valid starting values */
--		if ((extent.first == (u32) -1) ||
--		    (extent.lower_first == (u32) -1))
--			goto out;
--
--		/* Verify count is not zero and does not cause the
--		 * extent to wrap
--		 */
--		if ((extent.first + extent.count) <= extent.first)
--			goto out;
--		if ((extent.lower_first + extent.count) <=
--		     extent.lower_first)
--			goto out;
--
--		/* Do the ranges in extent overlap any previous extents? */
--		if (mappings_overlap(&new_map, &extent))
--			goto out;
--
--		if ((new_map.nr_extents + 1) == UID_GID_MAP_MAX_EXTENTS &&
--		    (next_line != NULL))
--			goto out;
--
--		ret = uid_gid_map_insert_extent(&new_map, &extent);
-+		ret = validate_and_insert_extent(&new_map, &extent);
- 		if (ret < 0)
- 			goto out;
- 		ret = -EINVAL;
- 	}
--	/* Be very certain the new map actually exists */
++static int prepare_caller_idmap(struct user_namespace *ns, int cap_setid,
++				unsigned long ns_flags,
++				struct uid_gid_map *new_map,
++				struct uid_gid_map *parent_map)
++{
++	if (!caller_idmap_permitted(ns, cap_setid, ns_flags, new_map))
++		return -EPERM;
 +
- 	if (new_map.nr_extents == 0)
- 		goto out;
- 
- 	ret = -EPERM;
--	/* Validate the user is allowed to use user id's mapped to. */
- 	if (!new_idmap_permitted(file, map_ns, cap_setid, &new_map))
- 		goto out;
- 
--	ret = -EPERM;
--	/* Map the lower ids from the parent user namespace to the
--	 * kernel global id space.
--	 */
--	for (idx = 0; idx < new_map.nr_extents; idx++) {
--		struct uid_gid_extent *e;
--		u32 lower_first;
--
--		if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
--			e = &new_map.extent[idx];
--		else
--			e = &new_map.forward[idx];
--
--		lower_first = map_id_range_down(parent_map,
--						e->lower_first,
--						e->count);
--
--		/* Fail if we can not map the specified extent to
--		 * the kernel global id space.
--		 */
--		if (lower_first == (u32) -1)
--			goto out;
--
--		e->lower_first = lower_first;
--	}
--
--	/*
--	 * If we want to use binary search for lookup, this clones the extent
--	 * array and sorts both copies.
--	 */
--	ret = uid_gid_map_sort(&new_map);
-+	ret = resolve_new_idmap(&new_map, parent_map);
- 	if (ret < 0)
- 		goto out;
- 
--	/* Install the map */
--	if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
--		memcpy(map->extent, new_map.extent,
--		       new_map.nr_extents * sizeof(new_map.extent[0]));
--	} else {
--		map->forward = new_map.forward;
--		map->reverse = new_map.reverse;
--	}
--	smp_wmb();
--	map->nr_extents = new_map.nr_extents;
--
-+	commit_new_idmap(map, &new_map);
- 	*ppos = count;
- 	ret = count;
- out:
--	if (ret < 0 && new_map.nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
--		kfree(new_map.forward);
--		kfree(new_map.reverse);
--		map->forward = NULL;
--		map->reverse = NULL;
--		map->nr_extents = 0;
--	}
--
-+	free_new_idmap(&new_map);
- 	mutex_unlock(&userns_state_mutex);
- 	kfree(kbuf);
- 	return ret;
-@@ -1213,20 +1240,8 @@ static bool new_idmap_permitted(const struct file *file,
- 	/* Don't allow mappings that would allow anything that wouldn't
- 	 * be allowed without the establishment of unprivileged mappings.
- 	 */
--	if ((new_map->nr_extents == 1) && (new_map->extent[0].count == 1) &&
--	    uid_eq(ns->owner, cred->euid)) {
--		u32 id = new_map->extent[0].lower_first;
--		if (cap_setid == CAP_SETUID) {
--			kuid_t uid = make_kuid(ns->parent, id);
--			if (uid_eq(uid, cred->euid))
--				return true;
--		} else if (cap_setid == CAP_SETGID) {
--			kgid_t gid = make_kgid(ns->parent, id);
--			if (!(ns->flags & USERNS_SETGROUPS_ALLOWED) &&
--			    gid_eq(gid, cred->egid))
--				return true;
--		}
--	}
-+	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns->flags, new_map))
-+		return true;
- 
- 	/* Allow anyone to set a mapping that doesn't require privilege */
- 	if (!cap_valid(cap_setid))
++	return resolve_new_idmap(new_map, parent_map);
++}
++
++static int parse_user_idmap_extents(__u64 uptr, __u32 nr_extents,
++				    struct uid_gid_map *new_map)
++{
++	const struct userns_idmap_extent __user *uext = u64_to_user_ptr(uptr);
++	unsigned int i;
++	int ret;
++
++	if (!nr_extents || nr_extents > UID_GID_MAP_MAX_EXTENTS || !uptr)
++		return -EINVAL;
++
++	for (i = 0; i < nr_extents; i++) {
++		struct userns_idmap_extent kext;
++		struct uid_gid_extent extent;
++
++		if (copy_from_user(&kext, &uext[i], sizeof(kext)))
++			return -EFAULT;
++		if (kext.reserved)
++			return -EINVAL;
++
++		extent.first = kext.first;
++		extent.lower_first = kext.lower_first;
++		extent.count = kext.count;
++
++		ret = validate_and_insert_extent(new_map, &extent);
++		if (ret < 0)
++			return ret;
++	}
++	return 0;
++}
++
++/**
++ * sys_userns_set_idmap - Configure ID mappings on a user namespace fd
++ * @fd: File descriptor referencing a %CLONE_NEWUSER ``nsfs`` namespace
++ * @map: User pointer to &struct userns_idmap configuration
++ * @size: Size of @map structure in bytes (%USERNS_IDMAP_SIZE_VER0 to %PAGE_SIZE)
++ * @flags: Bitmask of &enum userns_flags values (%USERNS_SETGROUPS_ALLOWED)
++ *
++ * Atomically configure UID, GID, and project ID mappings (and, when
++ * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy) of
++ * @fd. Requires ``CAP_SYS_ADMIN`` over the target user namespace in the
++ * caller's or @fd opener's credentials, with parent ID ranges authorized
++ * against the caller's credentials.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++SYSCALL_DEFINE4(userns_set_idmap, int, fd,
++		const struct userns_idmap __user *, map,
++		size_t, size, unsigned int, flags)
++{
++	struct uid_gid_map new_uid = {}, new_gid = {}, new_projid = {};
++	struct userns_idmap req = {};
++	struct ns_common *ns_common;
++	struct user_namespace *ns;
++	unsigned long new_flags;
++	struct file *filp;
++	bool file_ok;
++	int ret;
++
++	BUILD_BUG_ON(sizeof(struct userns_idmap) != USERNS_IDMAP_SIZE_VER0);
++
++	if (flags & ~USERNS_SETGROUPS_ALLOWED)
++		return -EINVAL;
++
++	CLASS(fd, f)(fd);
++	if (fd_empty(f))
++		return -EBADF;
++
++	filp = fd_file(f);
++	if (!proc_ns_file(filp))
++		return -EINVAL;
++
++	ns_common = get_proc_ns(file_inode(filp));
++	if (ns_common->ns_type != CLONE_NEWUSER)
++		return -EINVAL;
++	ns = to_user_ns(ns_common);
++
++	if (!map || size < USERNS_IDMAP_SIZE_VER0)
++		return -EINVAL;
++	if (unlikely(size > PAGE_SIZE))
++		return -E2BIG;
++	ret = copy_struct_from_user(&req, sizeof(req), map, size);
++	if (ret)
++		return ret;
++	if (req.reserved)
++		return -EINVAL;
++	if (!req.nr_uid_extents != !req.uid_extents ||
++	    !req.nr_gid_extents != !req.gid_extents ||
++	    !req.nr_projid_extents != !req.projid_extents)
++		return -EINVAL;
++	if (!req.nr_uid_extents && !req.nr_gid_extents &&
++	    !req.nr_projid_extents)
++		return -EINVAL;
++	if ((flags & USERNS_SETGROUPS_ALLOWED) && !req.nr_gid_extents)
++		return -EINVAL;
++
++	if (!ns->parent)
++		return -EPERM;
++	if (current_user_ns() != ns && current_user_ns() != ns->parent)
++		return -EPERM;
++
++	file_ok = (filp->f_cred->user_ns == ns ||
++		   filp->f_cred->user_ns == ns->parent) &&
++		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
++	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
++		return -EPERM;
++
++	if (req.nr_uid_extents) {
++		ret = parse_user_idmap_extents(req.uid_extents,
++					       req.nr_uid_extents, &new_uid);
++		if (ret < 0)
++			goto out_free;
++	}
++	if (req.nr_gid_extents) {
++		ret = parse_user_idmap_extents(req.gid_extents,
++					       req.nr_gid_extents, &new_gid);
++		if (ret < 0)
++			goto out_free;
++	}
++	if (req.nr_projid_extents) {
++		ret = parse_user_idmap_extents(req.projid_extents,
++					       req.nr_projid_extents,
++					       &new_projid);
++		if (ret < 0)
++			goto out_free;
++	}
++
++	mutex_lock(&userns_state_mutex);
++	new_flags = ns->flags;
++	ret = -EPERM;
++
++	if (req.nr_uid_extents && ns->uid_map.nr_extents != 0)
++		goto out_unlock;
++	if (req.nr_gid_extents && ns->gid_map.nr_extents != 0)
++		goto out_unlock;
++	if (req.nr_projid_extents && ns->projid_map.nr_extents != 0)
++		goto out_unlock;
++
++	if (req.nr_gid_extents) {
++		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
++		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
++			goto out_unlock;
++		if (!(flags & USERNS_SETGROUPS_ALLOWED))
++			new_flags &= ~USERNS_SETGROUPS_ALLOWED;
++	}
++
++	if (req.nr_uid_extents) {
++		ret = prepare_caller_idmap(ns, CAP_SETUID, new_flags, &new_uid,
++					   &ns->parent->uid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++	if (req.nr_gid_extents) {
++		ret = prepare_caller_idmap(ns, CAP_SETGID, new_flags, &new_gid,
++					   &ns->parent->gid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++	if (req.nr_projid_extents) {
++		ret = prepare_caller_idmap(ns, -1, new_flags, &new_projid,
++					   &ns->parent->projid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++
++	if (new_flags != ns->flags)
++		WRITE_ONCE(ns->flags, new_flags);
++	if (req.nr_uid_extents)
++		commit_new_idmap(&ns->uid_map, &new_uid);
++	if (req.nr_gid_extents)
++		commit_new_idmap(&ns->gid_map, &new_gid);
++	if (req.nr_projid_extents)
++		commit_new_idmap(&ns->projid_map, &new_projid);
++
++	mutex_unlock(&userns_state_mutex);
++	return 0;
++
++out_unlock:
++	mutex_unlock(&userns_state_mutex);
++out_free:
++	free_new_idmap(&new_uid);
++	free_new_idmap(&new_gid);
++	free_new_idmap(&new_projid);
++	return ret;
++}
++
+ ssize_t proc_uid_map_write(struct file *file, const char __user *buf,
+ 			   size_t size, loff_t *ppos)
+ {
 -- 
 2.47.3
 
