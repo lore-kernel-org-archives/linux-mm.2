@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62FAC606A326
-	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1521B606A327
+	for <linux-mm@archiver.kernel.org>; Sat, 28 Nov 2026 23:58:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1zurjGu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhtWG6n6
 Received: by kanga.kvack.org (Postfix)
-	id 30D536B05B7; Sat, 28 Nov 2026 18:58:38 -0500 (EST)
+	id 57E066B05BA; Sat, 28 Nov 2026 18:58:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 296646B05B9; Sat, 28 Nov 2026 18:58:38 -0500 (EST)
+	id 52F016B05BB; Sat, 28 Nov 2026 18:58:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1D38D6B05BA; Sat, 28 Nov 2026 18:58:38 -0500 (EST)
+	id 444B86B05BC; Sat, 28 Nov 2026 18:58:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D9D716B05B7
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:58:37 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 728AF80788
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:37 +0000 (UTC)
-X-FDA: 85486195074.13.DDCB932
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id D430F40007
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:35 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f1zurjGu;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id E57606B05BA
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 18:58:41 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5B24DA07AB
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:41 +0000 (UTC)
+X-FDA: 85486195242.02.998D524
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id BACFD1C0008
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:58:39 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IhtWG6n6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf21.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795910316;
-	b=3j+fwOoB6R4cooD5y45+hGCgovvJwg5R/sHOHzaeAh3kigXIECt1YI5tD30XfBqLosv9qH
-	BdYnvmkb85UO56o/QLs6kgTAKMcQfdfdJlPt3t6FtfIXkHWnM+LgBbJL4iiWaf786g3Sl5
-	bBNxvLJ1NIkJeuc6yy0hTZ96dYTkbR8=
+	t=1795910319;
+	b=bUwPcRSLBh7qXPp+wZtnqgi2h6oFkOyoeP62MNzuHRygYDkc2jckB1xmnEkqEyKe7YNC3U
+	pIvCJPyz5So5/fWBnEapXveEycvJ5IzF2y4zu4mbtWq/SjFFQpx0NB0hj+7ekWJ694tS2B
+	LGuzDRefhLGUkk6/PuMqd/W8dZ9zokg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795910316;
+	s=arc-20220608; t=1795910319;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vM1mKrQLSyzANBNyG1aKfJTP501fkwwz9TXQLi7bGuQ=;
-	b=6agiE2/PgcNY/ztfycoBDlaapO2ShGiKV+kCoZCCtnJ8p4dl13TsQL7Dlv2aY/1CCToK4i
-	MDS8KlHEFq+41I00gVQurM0UhtqO7kT76Rgv+h04OLXVg6cXJT5zpD5ECuSORAbhojVzCh
-	8fpZIQKQLnoEROI94epxSVDsscCp3xY=
+	bh=l3BxF7eKc8H9WX2SeKI00rPkbSvVT1UJBee/DhqmTQQ=;
+	b=jkvkIL+oyfhULNxAWlYxLSMbN7jqNFocZBgO/A4afa7e7mSj00r9rvYqKUt0djpP1LYg3l
+	/5pOHeh9lqthh3+RHa4RzipA14hm30PUBJJAsZGguvQxyrcg+Ho4QqqSpzukTa2PfC2GHN
+	g+7wWhPfgaroGSTvQHssoNiLh5Zyzv8=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f1zurjGu;
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IhtWG6n6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf21.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 3864740908;
-	Sat, 28 Nov 2026 23:58:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 67B721F00898;
-	Sat, 28 Nov 2026 23:58:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 5710761285;
+	Sat, 28 Nov 2026 23:58:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 47FCF1F0089A;
+	Sat, 28 Nov 2026 23:58:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910315;
-	bh=vM1mKrQLSyzANBNyG1aKfJTP501fkwwz9TXQLi7bGuQ=;
+	s=k20260515; t=1795910319;
+	bh=l3BxF7eKc8H9WX2SeKI00rPkbSvVT1UJBee/DhqmTQQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f1zurjGuG+jFAemhtf714844hN3bCGSIgprksPnWr4EH43I1FzM9qyxqDQImOaPTr
-	 0rCKGgFhSzccC4aC3ntyFTkuBa4XhDq2gXio4AlchUr1JuNU9ByAtHyQf4eay3LuoA
-	 in3bAYq+bdOQTfxVKTrT9S1HZmNt+mlZ+sORXdt6HvOeCFKuwAMwriQCp1oxNJYeEb
-	 LymPviPO7lVLSBM7uD7ZjAsf5Ig7rCAx+fY60jT0HW2xdtB7epNeajS7TG80FRrV++
-	 dx9InwtsNXBNVuhATWFpr9vJ9Luitok8qmJ2hj2Hi5LWaCDQEvBmatPF5Ks6aa7AZR
-	 U9stOui1yG+rA==
+	b=IhtWG6n6tLpdx9bggMJJU2tUyq3QINyhXRRSi8z581DkByoX4NkXfHOswz5rTeNZu
+	 arKUkWZJ/nssWsG9Qk2g24hz5r+vvEWZdQTPv30j1FZOnWI3gOagqWFBveE5FfXK6m
+	 zT+GpfEBMG4qYXxTmLCgf1jC2xMkVG49ighqq6WkodOCqMMVOu4p0mBQWytGUabeh7
+	 /PyTomNqM/d3WSpnZc4kwMWxwPVqV99vQQA42eto7VCSViZaiw7yy1yTk5qswGbK0Y
+	 AFIYhdLa+SJ1DrddJMDbHMPzqXq3L9k9EXccEaUGM6rDUeurHwE67IsIEVxUhdlD7Q
+	 lxH6WxEXmck8Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -103,27 +103,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 04/29] mount: Add mnt_ns_get_root()
-Date: Sun, 29 Nov 2026 01:57:43 +0200
-Message-ID: <20261128235808.2369970-5-jarkko@kernel.org>
+Subject: [RFC PATCH v8 05/29] mount: Enforce mount_too_revealing() for foreign mntns
+Date: Sun, 29 Nov 2026 01:57:44 +0200
+Message-ID: <20261128235808.2369970-6-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: kz9h9ue5gs53s8f1t74rfkd6smzw9188
-X-Rspamd-Queue-Id: D430F40007
-X-Rspamd-Server: rspam06
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: BACFD1C0008
 X-Rspam-User:
+X-Stat-Signature: 4wnzyypuoh6fn43rxcgiz6afsx9wx4kf
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795910315-795538
-X-HE-Meta: U2FsdGVkX1+aSl105AR5BJoVl6d+6twws5hUxTZsp2SdkH4CalQPr6qkAXJ8rFZ7+6gVLgbdSnh3Lhq6Ktg1TmVb+JZP9W44vMoX0hagn80A1OckgzcxJaVHOBZneUyZOZFsSvRovvEw6BOdpSxzcuOIzL5O1cwvQv+q/5KTDRSdbMMxDcAvJ0WfK8SgjTTAZanHU1lBP/OCEk1BlunLMpdA93Gll9yGJBfYqPyuyZ6ptDamS9G40IQP4wB7cibyz5zFqq10I/FVXwjX7jRUZlpHoTvkYXGbg0tKs6YJcpnb9hJXLHQciTWjVqEu40XM+duuiZ1U0UXLJcMpZYIgEFEWj11E9D3VPFZ1TzG+hDFDAXCgnHqWSoNuy1m+cZqGSzA1jIuKQ7MiEd+Qza0vvL7Yb2DRF5pUo5osemoFg2a1tIdDbhR3hplL030vH+7bw+QAn+tkYtr/eouJ8oZ1VxFKwXfLEr2MthKrlQuiv6s5pjitLY8Ma8jJcnlKjwvWVGKzH/lzoHyJVdkLNaKBvXKnOuot41Dc0kQb7LWlEiekITeVDJ1+C59qvQeJdvUStxAO9JvwsYOC0Tya8hRViY3lN1lvWmIcZzsKvX/qv8Rb7hvg+Q+7ZHkpRUCqi/Ko0vkA3Y2NtPvpOZ5ml+pbCQYO5LPKSKFipMaWxxrFZ2M4P3c1KgUboTGWkXeN9bEaQbuS11CONJtir6XrlAu6cafqMLHBjsv85xAnlVlO2XKArzpG+7h2bqhsgzRNseLt+fVrxZX2C+C+h8g8baTFaFeoAH6/ZMjzYK44vjhv1k7LaDZncb3mzhWe7o/8oUENmW6JCSqcv8KfcElocEGdygSIdXicD8pxcwPPUlxXarO+Glovxd1bP37+Ax2BWHIDaQxJQOrE4VhRsn3yWXQPdau1r+vDW5/Wr9EmqA2glOapq8IKMNH7VqncpU8oZQO5mzxQiHvHmMQ6wvBXH6n
- xayZkjBJ
- YRVbTndc8inbRsIO1BgCCwOYUNONhTuhbxH5d6gSEQSfe/5dF2sxpmtdD9ONp7s8MAnm3s4oWGQslV9ISpSGIOPofG7m9m1I2b8hLoPIeVfwfrkQpPJ9ZzOzO7KSwloBoEhIUeE0S+b2lJ62as+tRAzu5rCg+Mtt70h8Q8lWcxOiJ0Le8f5rstcffKz44OgPV95E3LoLi8cOMwA62Fivt+kau2rBh3gixY07pk6DC9tM4XJuqzfW8apMx9JhlUOCdvWHN70vx3T0Eku60XHx0sO0PjFOGQPwON5mb15F2jNMKv8jWzFyYtOxKgnpQT4XmLN90sA552r5WY7EYvep2XNzLAwQ5hYg20xkJRBYA6xq5ahpqRSwyAUuBdpc7EvaqiRWNn/jeL0EjRnmVyaEz1fjLcn7SQTniroGJ6VbH+lsvyi+v/BgbPzZrDAWojsyuJaA1Vh66PByF+/kdoIxanAhoG0tzSD6KwkVE1R5WVLD8kONqGWAkvVj1tpHb5QNMJ5rvXresXnScQVWDVpS28zPQk+YooU0Dg59YBZB2FnpxJ3346GaWGOhglAkxEA4vUwJA
+X-HE-Tag: 1795910319-633994
+X-HE-Meta: U2FsdGVkX18eq2JkasXGlmRNltUb3cHYE4OOgFfq7DQjw7oLe8vwQLKiZFTFboyu1i6lW7UD0zrL46Bp10vnryYQvf3Mkd/39gIILRafWV7ZXXAwulGDIRdGcCJriGTuT4JGPuvWZTRtb5vSOL4SBWprQGWlHwbWmitcxHQM9toO3MgYFqkCv6ARxu83EJY8SdzkRs7WE+87G9WpJimMZYDmrL5UT8JU6ZMXTVBtS/oJISYUWCeyH9TdqPmTBFwvoWzBsijkll4yD27jruICZzeCdwsWJMQc8aZAQ4v0QVuhnV8KpuLHsZexi49coeoN6fM9XWo1AuRWk9CyI1h5HJBzIoCddBEQuWP4Bcrl9q5UZjY4xywSXI3J8htpKwwqGFmcTzIf/O8zBLxXR3YLo31rCakUIg00C2chZZ2YARiD960xDz8Puwxji668kfnw00vV551eaqC17OYUlhimMZ3vNSq9peBbQfZc06xcmNoqMNADBaVcwhUiY04RBQLZpDys1QsJx+eyUIkYtNhE8Cvb702bfOegfvvW7zQ6WajqDYqqIcNcMTgzNJYMk2nUd09LX7TKS/zWXDEqdzvuF4DtMuKM9waD3KDdpN0xEQfxA6U7/33y/PY4mDxqx8MWj7JSPTp9+hffigvKFjqBm7lVE+VD7W7JCGFBFmZzmMZHeHLcFPZKIBH0KZu7Vc5pS2JOvrw93l+wDjRafR7y7h80WIeKgz142B9u01K5EnwBmrx25+hosXrfxym1MtA1XFMNnwoyqKChZI3itDYLTQ+81qZ8VFxVvw22nTJQaYhT6VLwBsnQl5iGUE0pPBLqPC7WFK3IirrmLi7HhEZZQAwxwaO0H+kMLp8IiYmzI+6OF/wvcABGeGEnDMWiCJvzVuoCybWAApsKG653wf+WWSUkqoXl1GbY/GERJMI4X/KA/L9BxnnAM0fvAb2mbloeJoVyOgd8bT1YT931M8n
+ LbsuVJ8d
+ G6FfAiBfnQnSJcQ2w7cH+pYmfGUmMlxgSw0xcH87QA8KBS2pP0szn2VS0NA1/lTPSHgbJ7FWKpwDosLGzeHvgXl74xZ5SeqUI8J51xgsM+ceYCw7uGbItkAIVi1GN2al21P4+aKxFpeLabqGNY+VPRHPjuoUT0zsPm9GXsSd8Sl0+fiFxIf/po1sNzUbuUVD9gchphb/aytzOW3BaU4Zn1c/s0LHdX6cxwVj1PDUOOnltlFV8sKnJX/b3wBoPadERq37gUp5/0UCvfaei3AHp8v+K7YL7XxtaBRMLBf2zjNbCpByyRVd2QoB6H00wN4v0QrAdTszUtZ/ptcsMLudSj5IIQyPEFSreWL4e5MrgMHlBVZHRvIPkm3oWRaaURrMKIB03GxTBolalpDxm/RAfc8uQkJBSw7f9yNVYAxEVmax5Fh5HCFH74dkvNeOu4Y4qvoVCwnJdglPSBKAOO4736CpHSUPCwLsSRsvotxhHPPlcpnsSF1HYRot6qbRELE8TMZjx1mGg8D5fTOFn7Mk9eZDcnaj0WT2Pnbf+HmsGIgHMJXE98weZ/tV3Tg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,70 +132,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Empty mount namespaces created with CLONE_EMPTY_MNTNS start with only an
-internal nullfs root mount until a real root filesystem is mounted over
-it, and external callers have no helper to resolve the live root path of
-an unentered mount namespace.
+mount_too_revealing() skips visibility checks whenever
+current->nsproxy->mnt_ns belongs to init_user_ns, assuming the caller
+holds CAP_SYS_ADMIN in its current mount namespace. That assumption does
+not hold when an unprivileged caller creates mounts for a child user
+namespace while running in init_mnt_ns or another foreign mount
+namespace.
 
-Add mnt_ns_get_root() to look up "/" with LOOKUP_DOWN from the mount
-namespace's base root mount and return -ENOENT if no filesystem has been
-mounted over the initial nullfs root yet.
+Require CAP_SYS_ADMIN in init_user_ns before bypassing
+mount_too_revealing() for init_mnt_ns, reject chrooted callers lacking
+CAP_SYS_ADMIN in their current mount namespace, and treat existing
+mounts and child overmounts in a foreign mount namespace as locked
+during mnt_already_visible() checks.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c                | 16 ++++++++++++++++
- include/linux/mnt_namespace.h |  2 ++
- 2 files changed, 18 insertions(+)
+ fs/namespace.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
-index aecd05ac0170..781380945d78 100644
+index 781380945d78..1bb9f90a6523 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -6708,6 +6708,22 @@ static void mntns_put(struct ns_common *ns)
- 	put_mnt_ns(to_mnt_ns(ns));
+@@ -6580,7 +6580,7 @@ bool current_chrooted(void)
+ 
+ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 				const struct super_block *sb,
+-				int *new_mnt_flags)
++				int *new_mnt_flags, bool foreign_ns)
+ {
+ 	int new_flags = *new_mnt_flags;
+ 	struct mount *mnt;
+@@ -6606,11 +6606,16 @@ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 			continue;
+ 
+ 		/* A local view of the mount flags */
+-		mnt_flags = mnt->mnt.mnt_flags;
++		mnt_flags = READ_ONCE(mnt->mnt.mnt_flags);
+ 
+ 		/* Don't miss readonly hidden in the superblock flags */
+ 		if (sb_rdonly(mnt->mnt.mnt_sb))
+ 			mnt_flags |= MNT_LOCK_READONLY;
++		if (foreign_ns) {
++			if (mnt_flags & MNT_READONLY)
++				mnt_flags |= MNT_LOCK_READONLY;
++			mnt_flags |= MNT_LOCK_ATIME;
++		}
+ 
+ 		/* Verify the mount flags are equal to or more permissive
+ 		 * than the proposed new mount.
+@@ -6629,7 +6634,7 @@ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 		list_for_each_entry(child, &mnt->mnt_mounts, mnt_child) {
+ 			struct inode *inode = child->mnt_mountpoint->d_inode;
+ 			/* Only worry about locked mounts */
+-			if (!(child->mnt.mnt_flags & MNT_LOCKED))
++			if (!foreign_ns && !(READ_ONCE(child->mnt.mnt_flags) & MNT_LOCKED))
+ 				continue;
+ 			/* Is the directory permanently empty? */
+ 			if (!is_empty_dir_inode(inode))
+@@ -6649,14 +6654,19 @@ static bool mount_too_revealing(const struct super_block *sb, int *new_mnt_flags
+ 	const unsigned long required_iflags = SB_I_NOEXEC | SB_I_NODEV;
+ 	struct mnt_namespace *ns = current->nsproxy->mnt_ns;
+ 	unsigned long s_iflags;
+-
+-	if (ns->user_ns == &init_user_ns)
+-		return false;
++	bool foreign_ns;
+ 
+ 	/* Can this filesystem be too revealing? */
+ 	if (!(sb->s_type->fs_flags & FS_USERNS_MOUNT_RESTRICTED))
+ 		return false;
+ 
++	foreign_ns = !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN);
++	if (ns->user_ns == &init_user_ns && !foreign_ns)
++		return false;
++
++	if (foreign_ns && current_chrooted())
++		return true;
++
+ 	s_iflags = sb->s_iflags;
+ 	if ((s_iflags & required_iflags) != required_iflags) {
+ 		WARN_ONCE(1, "Expected s_iflags to contain 0x%lx\n",
+@@ -6671,7 +6681,7 @@ static bool mount_too_revealing(const struct super_block *sb, int *new_mnt_flags
+ 	if (s_iflags & SB_I_RESTRICTED_VARIANT)
+ 		return false;
+ 
+-	return !mnt_already_visible(ns, sb, new_mnt_flags);
++	return !mnt_already_visible(ns, sb, new_mnt_flags, foreign_ns);
  }
  
-+int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
-+{
-+	int err;
-+
-+	err = vfs_path_lookup(mnt_ns->root->mnt.mnt_root, &mnt_ns->root->mnt,
-+			      "/", LOOKUP_DOWN, root);
-+	if (err)
-+		return err;
-+	if (root->mnt == &mnt_ns->root->mnt) {
-+		path_put(root);
-+		*root = (struct path){};
-+		return -ENOENT;
-+	}
-+	return 0;
-+}
-+
- static int mntns_install(struct nsset *nsset, struct ns_common *ns)
- {
- 	struct nsproxy *nsproxy = nsset->nsproxy;
-diff --git a/include/linux/mnt_namespace.h b/include/linux/mnt_namespace.h
-index 0acd1089d149..98188d1f7428 100644
---- a/include/linux/mnt_namespace.h
-+++ b/include/linux/mnt_namespace.h
-@@ -8,6 +8,7 @@
- 
- struct mnt_namespace;
- struct fs_struct;
-+struct path;
- struct user_namespace;
- struct ns_common;
- 
-@@ -15,6 +16,7 @@ extern struct mnt_namespace init_mnt_ns;
- 
- extern struct mnt_namespace *copy_mnt_ns(u64, struct mnt_namespace *,
- 		struct user_namespace *, struct fs_struct *);
-+int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root);
- extern void put_mnt_ns(struct mnt_namespace *ns);
- DEFINE_FREE(put_mnt_ns, struct mnt_namespace *, if (!IS_ERR_OR_NULL(_T)) put_mnt_ns(_T))
- extern struct ns_common *from_mnt_ns(struct mnt_namespace *);
+ bool mnt_may_suid(struct vfsmount *mnt)
 -- 
 2.47.3
 
