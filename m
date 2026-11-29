@@ -1,90 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15E44606A323
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 07:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D052606A326
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 07:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AI4J/Ibh
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dc78UcKS
 Received: by kanga.kvack.org (Postfix)
-	id 100DB6B05B0; Sun, 29 Nov 2026 02:27:55 -0500 (EST)
+	id 713936B05B0; Sun, 29 Nov 2026 02:41:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0B1CF6B05B1; Sun, 29 Nov 2026 02:27:55 -0500 (EST)
+	id 6EB0F6B05B1; Sun, 29 Nov 2026 02:41:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F09A56B05B2; Sun, 29 Nov 2026 02:27:54 -0500 (EST)
+	id 601266B05B2; Sun, 29 Nov 2026 02:41:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D61926B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:27:54 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 581F7120240
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:27:54 +0000 (UTC)
-X-FDA: 85487327268.16.95EB7F3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id BCED0C000B
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:27:51 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="AI4J/Ibh";
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 2CA5C6B05B0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:41:08 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9560712025B
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:41:07 +0000 (UTC)
+X-FDA: 85487360574.18.803871D
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 7C9C980004
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:41:05 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=mailbox.org header.s=mail20150812 header.b=dc78UcKS;
+	dmarc=pass (policy=reject) header.from=mailbox.org;
+	spf=pass (imf02.hostedemail.com: domain of manuelebnerli@mailbox.org designates 80.241.56.171 as permitted sender) smtp.mailfrom=manuelebnerli@mailbox.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795937271;
-	b=1GIX7jOTsa0QJxopTYVmh9+pQXWEEOmJ5SgGqpddSbg4OM7s7PCm+fn4m3BdI0t0jdIpSl
-	fT5j5aSeyk+HSVspbhCHtfyhKxst4kLMQqTyheAdpnyiRJ97DlNg+O8OKbF9QpwdYD+pEN
-	6VA8kYOZ610jQq3pXiMDSI/8y4LjhG8=
+	t=1795938066;
+	b=tAAJ5E5qBYdVAfxLxUc523brkmtBnBhSoerWilNtUi3A1cL20ePRlwD7aUz02jdnysqgH3
+	znfIZzKFbj1L5WQNPs6gE5lGqaPm9WJzckLIomJWCkBIub31tAfp6q3R6F7IRfzhjZSZ0D
+	NPzACn08ZzxDvLB0/IluPvp4ZZ54BNU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795937271;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1795938066;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yQ5GPXQWKBQ62gmzTwlyv27dABr3+XoYK3Dkgguhx1Q=;
-	b=Ds6g9XNz/fLdhm/p6cqULj963AuDcMMnLQ7zc8Rs8CapoKQ9JOfkT3ux3a7vWWyq40AJ91
-	ITZeAM1++0siiksmubP2VRIEHe+B9O3L9+nobNCCD04petrT4gVb4FlgX334dQdOA0FPrx
-	riMiHUT8YGn5SybsTlMMXdLJdjaMHFA=
+	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
+	b=ci0n5pnHqZjyftMk4EJVQaEjAzllddKtmGV9+3Z5zuh7Ql6jyKoEOGZvBZhLh7Vaxk+CVb
+	/aM3TQBbWi406Qnpy/V6yFaUj/KeFMAJGUMEIGqSNg7rfZ9IgNIyqtEd+wTCs7fq1IogSK
+	T/aEiCxX6XrHBlZEHx8NcNKvdBJhx94=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="AI4J/Ibh";
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AC58942AC1;
-	Sun, 29 Nov 2026 07:27:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3F41F0089B;
-	Sun, 29 Nov 2026 07:27:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937270;
-	bh=yQ5GPXQWKBQ62gmzTwlyv27dABr3+XoYK3Dkgguhx1Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AI4J/IbhxzBkhybEE/acIKlHCc3mwIijN8HDLQHwZDtdGTd0UfhAUa1PCLct/wqH/
-	 PJ9O+WLrZS/GaPrn/Njze4I04Jh+0QsR4WjGpQWdnrIVGCr6IISprL5UBIhA3hAZUm
-	 qb7i8N6srQ84woW6uMrcLwLXIOh1WwVoDBUUYWEhrx9Ql6xCfSiTeH1MDyuPxKev8g
-	 9WEUqRdd/wVs6SKklx7A66Xbet9fPM5sJLy0i0Iks56jZV4GPOTi5aPitWrg7VP3No
-	 IfQGEjp3uxCiF2sJd46B+J251eEK61xwrS+e7JHxdV+uY7F+1RO7pRQeeNLNCBRQel
-	 56A7nLPSC8XqQ==
-Message-ID: <sashiko-outbox-239362@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] selftests/liveupdate: add seal-after-preserve kexec
- test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Long Wei" <longwei27@huawei.com>, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org
-Cc: shuah@kernel.org, akpm@linux-foundation.org, linux-mm@kvack.org, kexec@lists.infradead.org, hewenliang4@huawei.com
-In-Reply-To: <20261128072444.1114964-3-longwei27@huawei.com>
-References: <20261128072444.1114964-1-longwei27@huawei.com>
- <20261128072444.1114964-3-longwei27@huawei.com>
-Content-Type: text/plain; charset=utf-8
+	imf02.hostedemail.com;
+	dkim=pass header.d=mailbox.org header.s=mail20150812 header.b=dc78UcKS;
+	dmarc=pass (policy=reject) header.from=mailbox.org;
+	spf=pass (imf02.hostedemail.com: domain of manuelebnerli@mailbox.org designates 80.241.56.171 as permitted sender) smtp.mailfrom=manuelebnerli@mailbox.org
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcfGH5hwyzMlmW;
+	Sun, 29 Nov 2026 08:40:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1795938061;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
+	b=dc78UcKSbdcYbpkJz4dBdb7M3nUmjgT37L7fJ7HQaSxCYr/j1/k4g0PrsrGvD8nSYZle3E
+	m6soAUpxPsgFctwR049zr75FmF9pil2HUSpWRKM1WmUEq9l5X1Tp3JmvIpUZYUQI1jQdiN
+	NgaCO/XgMVnSOHqjJqx6kU5s5UFjo2po8TJm+K6ge7QTBr0yDWYVT/CzPZBCA9ofX/S+Zb
+	lEd+kUrpQXajCtZ4IvI96mtr19+RP+1mv3CVWnVlAa36zvv4uEMAX1GWQ4JRRWxvNYMK90
+	A1SY8lh8qYo9Qt2/GPfBSo1BJMvSeZ+lowOdtNjFlLNCANVjWDqCc3iI2oFoRA==
+Message-ID: <64a9e601da9b44bd8f8b141023c5b214b89cc34e.camel@mailbox.org>
+Subject: Re: [PATCH v2] slab: fix the kernel-doc of kmalloc_flex() on
+ counter overflow
+From: Manuel Ebner <manuelebnerli@mailbox.org>
+To: arina.kharlamova@mbzuai.ac.ae, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan	 <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Kees Cook	 <kees@kernel.org>, "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Hao Li <hao.li@linux.dev>,  Christoph Lameter	
+ <cl@gentwo.org>, David Rientjes <rientjes@google.com>, Roman Gushchin	
+ <roman.gushchin@linux.dev>
+Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+	linux-mm@kvack.org
+Date: Sun, 29 Nov 2026 08:40:44 +0100
+In-Reply-To: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
+References: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 07:27:49 +0000
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MBO-RS-ID: 56d5ac669de922cbc2b
+X-MBO-RS-META: b69k6u3kbq11k6j7quksn1sm15d5snb7
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 7C9C980004
+X-Stat-Signature: xkjhsnxq5rxk1nu4rcziaj9wrd1ra4zo
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: BCED0C000B
-X-Stat-Signature: w11htm1z6gzgtkmd76qx3mkhk3jfccqa
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1795937271-716421
-X-HE-Meta: U2FsdGVkX1/+bTV+QF9rk03zq6sKzmZtAorzF+c47FrFmPlnvX3Zu/0TSzgjDhuxN0o/z0znuJU6tqFt7L+PFavqW/UpwsGnKuT8T3p2pJDzWoJtHuIYkMAhXNJ+7o3pLjS2kTpsDgnHeN1/w8tb6qeN3tfpq7mDO5dt8tq11wX3hyovfZPBpSX+BGAvHDJ+08aK8Pp8Wo38RWbKflLApVUMVqnyU7DBaBBoYkRZDZ31+OH7hasmhPm/jv9RatqY3dazVeMMf5D5gJsRU6bxCHc+I1elhkeMZvW476px1KQgShM+kGRxe3OoTIB6offnwOfQYVjI5TMPKXapJPiKG6ZqaiO3SVEAlak8Ay0sRSxHyJUbH1n4s4RKUAWofg7g1jW10YmVRlfwSOuPGH3/YmjzcjI3hZgihjd6nwDzZWGMZz2XfP66TvnmagRDinb5thgAblxs1CXtgqOhLQcT5Q4TLGB+EjtT+OU7+HtRwYxY6+JfdI/z/jjGtPaJDFDTdr3LWrmz0RuA9Rh5jJnpXb7aMXFxGty5CGrz76ZxDf2O0UZ8IYnS9FXw+C9/FIlhtWxXvp2Whgn0LGcC8OVfnPomJ7ourkTx5BQKUlUfRVYnv5MKS2e12XwIFbgcTytDl/PlVFAvrBt8C9wZNzKnW3gk+tVGEMMSFHkh97M43f+9T070c2uFCuBuemyLEK/xL8mgLCpvFDxKmpiB4XuXWu/dZ2VjWf0SeyX5gTAUQQ4aUyHet+OgGJ8uGqEYl/R7fQW310CmAgIfJryIufD9gC2Iz/UxYIYcRL/mlIAYtEFpPZC4SUrcxwQjlYXDR/v/7tRPZklCKggVBDiDIT9+7maEA4sNUfNV9XxdCY/HLdHx7xuze6KvIHaOjflnSPhds+j6UHl6pppFAFY/ZRh08QuDDZFR7E/2QDSyIUtp1BKMgUyiNYlMK0b0AzJrSHOFzV6x1KwTLoxgWslR/pw
- THLIz3aM
- uVBgFJS7QsMV0DeJFU03tI+bF2la7Wa9/xXsUuJ+3rtL8d2i0BXWaP7beQk8YdwlVLr0eWXc3IZbYL5dOybzJYV7YxTPtzvrQXA7D8k0SEJFTQf5Kyb5Br2ngVfDltv7LmaHqrowmAY1FNs/Xi7ByRhw0ZhkeXTTWbYpwXxqVVhNCNix7ZMKeBZlkvFC9LpUhlnMjPG8CswhC66M4NxMDbM5a4vasHaoqB3+fjhztTv3SeKFP+ImeoC3J67ZnMowDmx0URLJFRycozHZv+cCzRvW+Jro1KqZD4isBC/4y+dZnkPbRorji0DnAcSc+g0LCHve9z6ao5Uj6X+XtB/xq16kEXp/HHZoYuc92u35YHgrC4G7yw3wdYtQhU4zKSUG5L3lByPwUCghPxs8pYb65Jtne97MT6QGWndK2MAvQMG3wZI0191LFWxEvnjXIBQGCG6KKnuQ3EbHp+rImgCeuMDuHYJizcFM+L9yx1tqhqCLhpqtj20xKoXD4UHuFSqqflnidFxDvLavZcMQkFF9Y714sbh2Yq/ytFN92+MpYGIDETfyWJUvKtCMwygMdFKI3wJOS14jLMS5MofkKa+FoH31C6wio2MJFAdmJ1vhO4IehqcBQBqOa0xDGZff1UWTePL1JrDRh/kHxDyMLmjjJHyqfqXvqcAHyxy5WhyWFzVx/gXhragiGYz1El3DoSrJkmGyM0cAzaPShbQPX99ZkpnrPYVDQoIKy9yQTlzLiJjWGlRfJ4qJ6DPdVTFnLHbJHTSEqD3DGlww6vUzkH5GRoiP80Naele4vyHJJWKZJVrt5ivFGfFkPhx/a1Q==
+X-HE-Tag: 1795938065-314785
+X-HE-Meta: U2FsdGVkX1+s4R0RS8sCGr7CtaojnqF/7rqO8qgKwECspWLRb61WkQeLC2VgV+HuUNwd69lXjZt5jZbjknvnGCbNIcbqYv7y1DLkukCY4+e1a3d8JUmzK+rqO2nf8D+z8v/7C/mLv3prsXTSDvK87bvuHryGVWD5atEFT+/06PJ6p9nzEvztC4rpfkFILf6VwK7JfwsTJRYsl3vBh05MTqkrCX93d+ZkY848lCvQIfH4v8Ut+7qrpjMWsrkI1cNfem8Gg4Lo5t6uMlLQUGmfEfAUiJbZ7JZYa9RLmh8UtqwigGQFssr2o/bTeYnFMWF3IGkYwdALOpZGVbpbsZYrw5wvOv8h3klrb10aGw8SdedvdqumEux+fq4FWVEHm6/UwHD3svMfSxnvTbwsJ6VrS9k/KAhgsFegDjn/adakHgymbVKY1X6FKxM29VyPNhMsPvAy/mC3eSHIPweQcfZYvcfj7Sp8KwAUo8JISTT8SM9OTnWKaemIkdDD6LNN7pWk46+l1hWA90KRfOaTlbfy0GMIhmz3ZYW4m+HG5N4fvBEB8XKqCAdMA9rjYTqwd076lFgJ/Le9ZlXOUndxOlZmzFHqwum3Yvhd9JUr7CzH5IPlu6PXalPX626ubpFS+v8WPT+TtWkJgwCF8JqKZ9hIubOxuyXeT3w43HRpmuQYsKqigcfzef4M6od48ALSGpjfjK4JvihYrKozTAlYBRKXNewMijd+Wm0R4wgczCnMU+67q97a5TBvKrRulF7QFvTzlmjmrFR1bVv+cSosNdPJ78tEfu+beHA7G3wniZWdaDDH2J11MHJNURXX1JfomQYFD95LYJEcK/CxcpnPrKqqameyLDJmIfuwMvyr1S4LcLcRNc9MLUL09TGQozbZJZ11RAXsqfz+Ud9XkJOoVYv1ObyHtIrjP3uLAvzRQkPaOjSQwXr10HsAEtn9Cm+GKxeRJfu9gtJE+wpLeS6QGq8
+ Lk2ZBh4k
+ BcvqpstWzxphAgYSAKvFwIvZKsc05g+zVbJl1V9tpLBCoW1gtnL3qOJr/D1SZSWVYYK4foZFTN36A20H7ctsW+VRPi745Cv6y39b5HuVmwhcc1x9f0gdxmNBNAg1yQymZ0qIHJPrv76RVsl5WBfXI4Pu6yWI3ego7H6LzsaGwOKQKRPSHiW5iRIfScQlkq3BM1vDIg7Pev45ln9TdRIk4fSBI8dVCNgAWgwmcImc7m90NfwtGmxvBpfbMgFDGOaCuweqMqcp4Yx1DJhRk2Jbh2Z1VlCUNNBJoJlTWxYZYeTKIPGnp50W+Cfp89Wm4OjTsATImmr/x7n8FetZHKc9QXo1G1XJ4fGc26QeJKoUaVqfy058B/65QNCO23u/cxLhCVR5J05WUjkvL+cqt2YiXLrZzU9Du/q4fo8XTnBm8NB4avJMFSE/eo/JROCsKqN37EhvrWIM9CQvulPQCQFP7i2dAyZ78sMXa4ahgMwhu2o75MFHj00hjj4p2wPmTgx+xFHg3Ot1q6XuaQgmaLKGrZyJhk+sLSnT72cc/h/qkUMV5JZ/aWFi66vt58JtfgQXiAvOZOCZza3nIowUJfFQdXUyV1Ucupb+QxFVapjuFeEIBUF+X6pBwOQ7WIbHsy2D9A8/ydvphJN2dixRgHRQ4MizH9uyZHRh0kY+ekwJLV2r8GQeTbDrmTzO5Bw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,53 +107,74 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/liveupdate: missing __NR_fcntl64 fallback in
-  LUO_FCNTL_NR
---
+Hi Arina,
 
-commit b099e7f10e3cdd248ce57bd488ae708e0afbe3d7
-Author: Long Wei <longwei27@huawei.com>
+On Sun, 2026-11-29 at 10:04 +0400, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>=20
+> Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
+> in flex allocations") removed the counter overflow check from
+> __alloc_flex(), but the kernel-doc and deprecated.rst still say that the
+> allocation fails if COUNT does not fit in the __counted_by() counter.
+>=20
+> Update them to match the code. While at it, fix the Returns: line of
+> overflows_flex_counter_type(), where true and false are swapped.
+>=20
+> Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling=
+ in flex allocations")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+> Changes in v2:
+> - Shorten the changelog and the comments (Harry Yoo)
+> - Rebase on slab/for-next
+> - Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c=
+8@mbzuai.ac.ae
+> ---
+> =C2=A0Documentation/process/deprecated.rst |=C2=A0 7 +++----
+> =C2=A0include/linux/overflow.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 5 +++--
+> =C2=A0include/linux/slab.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 10 ++++------
+> =C2=A03 files changed, 10 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/Documentation/process/deprecated.rst b/Documentation/process=
+/deprecated.rst
+> index 22a5e62c92ea..ea392cf36fb8 100644
+> --- a/Documentation/process/deprecated.rst
+> +++ b/Documentation/process/deprecated.rst
+> @@ -405,7 +405,6 @@ become, respectively::
+> =C2=A0=09__auto_type ptr =3D kmalloc_obj(struct foo [, gfp] );
+> =C2=A0
+> =C2=A0The argument gfp is optional, the default value is GFP_KERNEL.
 
-selftests/liveupdate: add seal-after-preserve kexec test
+could you add this diff in you patch?
+https://lore.kernel.org/all/20260909141255.1367539-2-manuelebnerli@mailbox.=
+org/
 
-This commit adds a kexec selftest that preserves an unsealed memfd, adds
-F_SEAL_GROW after preservation, and verifies that both the memfd contents
-and the seal survive across a kexec reboot.
+Else looks good to me.
+Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
 
-> diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c=
- b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-> new file mode 100644
-> index 0000000000000..12e6731c9235a
-> --- /dev/null
-> +++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-> @@ -0,0 +1,170 @@
-[ ... ]
-> +/*
-> + * Prefer SYS_fcntl when the libc defines it (glibc, musl); fall back to
-> + * __NR_fcntl which is the only name nolibc provides.
-> + */
-> +#ifdef SYS_fcntl
-> +#define LUO_FCNTL_NR SYS_fcntl
-> +#else
-> +#define LUO_FCNTL_NR __NR_fcntl
-> +#endif
+Thanks
+ Manuel
 
-[Severity: Medium]
-Does LUO_FCNTL_NR fail to compile on 32-bit architectures that use the
-generic syscall table?
-
-In include/uapi/asm-generic/unistd.h, __NR_fcntl is only defined when
-__BITS_PER_LONG =3D=3D 64; 32-bit targets such as riscv32 only define
-__NR_fcntl64 (and SYS_fcntl64 in libc), as seen in
-tools/include/nolibc/sys.h:_sys_dup2().  Without falling back to
-SYS_fcntl64 or __NR_fcntl64, building kselftests on those architectures
-fails with an undeclared __NR_fcntl identifier.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128072444.1114=
-964-1-longwei27@huawei.com?part=3D2
+> -If `ptr->flex_member` is annotated with __counted_by(), the allocation
+> -will automatically fail if `count` is larger than the maximum
+> -representable value that can be stored in the counter member associated
+> -with `flex_member`.
+> +If `ptr->flex_member` is annotated with __counted_by(), the caller must
+> +make sure that `count` fits in the counter member associated with
+> +`flex_member`.
+> diff --git a/include/linux/overflow.h b/include/linux/overflow.h
+>=20
+> [...]
+>=20
+> Best regards,
+> --=C2=A0=20
+> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>=20
 
