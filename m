@@ -1,98 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D447606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA5BD606A329
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlU9EUZK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5yGFSu6
 Received: by kanga.kvack.org (Postfix)
-	id CD2476B05B2; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
+	id B80036B05B6; Sun, 29 Nov 2026 14:14:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C82876B05B3; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
+	id B310B6B05B7; Sun, 29 Nov 2026 14:14:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AD5AA6B05B4; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
+	id A6DB26B05B8; Sun, 29 Nov 2026 14:14:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 888E56B05B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1E59580638
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:08:34 +0000 (UTC)
-X-FDA: 85489092948.28.0217F10
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 19A8C2000A
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:08:30 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BlU9EUZK;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 878576B05B6
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:14:27 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1E7D71C2B4C
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:14:27 +0000 (UTC)
+X-FDA: 85489107774.11.63C622B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 7E83F40009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:14:25 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U5yGFSu6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795979311;
-	b=cdV0XvOg852UXQZuS7WJq1s+IOw8I67NH9Zt/B4u7PZSofOr+OH9gmI47qqKN+RyYM6XV8
-	oVKZhgUKU89AU8TKVic5rjoeoX7eZulJTNLrX7vtPBrLYfEs0wzN+6QEjRwwHSt5u2i2rq
-	/QqO+gbH+PtnWhhfFDZn8b5pFdnSZW8=
+	t=1795979665;
+	b=jyxFtBiUvmiQ4kqCwNxsbmC6Fnynz9s4WmehQ+9FgYZsO9ANlWEPZruu0GoW4GlJ8p+Ljz
+	LFvcmCbYwxl4hMuznklydD0WynitJ5wJdmKSJ7vAwbed5EVo7GEnRebEiEnBUGPk5AthtF
+	FAovcUum6/vVWWJuqJFgnR+TCKZtYtI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795979311;
+	s=arc-20220608; t=1795979665;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wiugPSpBet7k0OKorZlmdNTgz7x6gI7zV9nxg7Xj408=;
-	b=DLbBD/sZxoSyQh4Suz3/eMQgs1el0GrkE1Ij8IypC1dUZh1J/75nyqmp/dN8PNyD5s7XLX
-	o60BvWM8ucmM8haY/aZr26ymgAKVrmwmMZEEUltLbMPE2ul4FiUv6xZOTZlNu+jhdk3zT4
-	tn2zt2+JXW6tuQsyy++rRIvp+Noe6Sw=
+	 in-reply-to:references:dkim-signature;
+	bh=/jK/MBJjFdisyZOhf4bPRzIk34klvPXQJvyG4hnn87E=;
+	b=GsUJ6D4QAYXKUOajT99kOwyXQYIHETnVhwZ/k9AAneEtsUG/oqEryx90iwBetmBswSXBsO
+	aeTPw1RTicK3xtTruf9YMV+GGtqtKZQ/VlUDLga/HNrw2Wv+VuR+zqBXhKTTFwYuCL0mwn
+	/0fTkQoZBq+SdIMBCKaJ/iuiksZcMlE=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BlU9EUZK;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U5yGFSu6;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8CBEE601C8;
-	Sun, 29 Nov 2026 19:08:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D781F000C1;
-	Sun, 29 Nov 2026 19:08:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A2282401BF;
+	Sun, 29 Nov 2026 19:14:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24721F000C1;
+	Sun, 29 Nov 2026 19:14:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979310;
-	bh=wiugPSpBet7k0OKorZlmdNTgz7x6gI7zV9nxg7Xj408=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BlU9EUZKs3XOBvd3WWDDE9AKHi/wI23u+kSLuJmlXE9sMYa/tnA5vCpo/t9ZWpwR/
-	 HN2z7bLOpmWDSQGaDa6BmHbMoAv1ZnMadEWT8Qbr7g7pjRe3JMGceEVh6jzT5p2lig
-	 1LcJdBFmFE6gycUsDNWVYDmZr5aM3dm/UprTzbyzxHaXotXDD1flwH9wY2ylDcy5F1
-	 3XJ5RBIExulspoSARidwRYv1SzrUM77BPlXo1QopN5vSGwO+E9sFyAGnHGn2JeF9xc
-	 25095Ec6U8KOFNsCE0BZTHrRoXouwT3ZhOX+I6F72QDX9bywi3tv1uhT8hxSi7TUSO
-	 ntL8PLzrETefA==
+	s=k20260515; t=1795979664;
+	bh=/jK/MBJjFdisyZOhf4bPRzIk34klvPXQJvyG4hnn87E=;
+	h=From:To:Cc:Subject:Date;
+	b=U5yGFSu6uReD3S0dg0qAYf+8uhDPmDRhZtwyiOhZToYgH1hH58d3Zi0r19HkL7JOz
+	 urlC7LqrEZgD/CLsoKCoXZAfFLodht3Sjkh5D58+jJwY6RCTy7XAtufdRnfEnmppY3
+	 VaIF5VjJykoWE2Tzl/EMeO088bmZlc70gMHy5NIyK40OGzIqSFAqkGVImOqL3W6L0a
+	 7NDig1NdQ/43d95X+6T3KYK6uU1bdvzfl6gk/uCAHupP6O9ByoiujCIEu46kUVJxiP
+	 z92GThxSUPbOX/mBKdMhG8/cZxyNA9Q2dMEPxdLqBQzLm6zCUUPrOopWazzMPlPTfK
+	 KZiWeyIvToR6w==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: SJ Park <sj@kernel.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
+	Shuah Khan <shuah@kernel.org>,
 	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
 	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	David Gow <david@davidgow.net>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 2/2] mm/damon/Kconfig: clarify kunit scope of kunit configs
-Date: Sun, 29 Nov 2026 11:08:16 -0800
-Message-ID: <20261129190821.91390-3-sj@kernel.org>
+	linux-mm@kvack.org
+Subject: [PATCH 0/7] mm/damon: various improvements/cleanups for code, tests and comments
+Date: Sun, 29 Nov 2026 11:14:08 -0800
+Message-ID: <20261129191416.92575-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129190821.91390-1-sj@kernel.org>
-References: <20261129190821.91390-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: 19A8C2000A
+X-Rspamd-Queue-Id: 7E83F40009
 X-Rspam-User:
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: x649unqq7knzn1i3xk7s3rnhfeo8wh8u
-X-HE-Tag: 1795979310-611522
-X-HE-Meta: U2FsdGVkX19bqy64LSlaMyF3VubUjiv3LYqudtFBnem+01YvJdI4+g9p79WgonlhsPrTiLjjDtHzELLHR7/roJajhU3dMXsveha0uXB9p2vR2g4gb8YFObLtXid+0FOl5n2FlZSzGp+zwTHk4155N46LoSCgwV9wNXsS3io/kkdmXknTBEi0qX+Bu8dP6vHcWWuTKsLGrO9fiXDgHd89M93Y+9aFPaWsCzamuaWkwCO96oJ1V4oPFbMkyXi29KMbOrlouWKnC/AL2vbzDz2qUMfEYST4gJJNB1sdmCU/9IbjQl32fpH6DJ8e49cCfOrlcoufXSZsq6mGXTdcLo5hU3NOh/Dx/7V0i3YpccHYBo3oo2Ek1T20iQ0I3eR5UYmZfQ1zze5zkeZjzxMv5lXldxQ49Gdpza4deFaopWJS1KOFQwuDchmrHsU7ZVbt2a27QaNtDp6kvdfSf47gPwk64aYpJHqW+MD9wXDsOi1JhUVbi3E6iS7mEc9y1SR+82o1vD/YBzfdlbABtVPKQEfrHgYhgyHNErEihcyvBAHwPvYqZ2P7mIHyIwBcwjqHHQxuDEHkIJZtOgkOE/Apuug2CLhekUys9UWAQpccgD8dxDeU/G6B6i6IkRjVgnL460TVLJ3k7iTAWOMk+q0UzGzG/Khsx1rBskO9dj6VkjT4glngufR9wogW3ma+M3bJWa4GIsds6hRzWtmpWMT3jg5fyHtbsmE85Zey7tndjd6sHJDbmrtCmdxPB0jsaWP2nRbqOvFd7XKH46dP7rXqSe6eHg/Mkp/SuHU5VMiEALa9jEkDjpYrmBSmcy88kDpltzUtMlf+FcuqbJfqEhv8q6cxA00ugpjnSxL0kIkQ858jwcr/9VSAJGf752CP6ntzPv7fpHNKpFBPfnLHYJcrBvNRGTC7Ip5eCDZAJvG+D3ttP/tAzLjPteZvL9zERb8D0BX4mWKbnPZRtMrGpra0IFD
- sfoiVAjA
- hVevsB7ACt/Q+3Syt1RcoWan0E7TxWdlA3peSnfYJaz7YaMXUfY+K/JfK3tEFbb0g82fAwxNO17RQJFeSoFk94MGg7ZORpPacpXiOnz9qS4w1PnMmMV5w7amiT2A1Z1L3fKaIjkgxC4ITsg/lvgFFYneoN/0kFYc9T13CnX8ULBYZ5sBS1qDEuxQio97B+4v57BL+9TRjMeGXnc1Wr+dmAmNg3lBznaOFUIikUkAKZ0PTvTEQ1WqmF6tMcBEEB9vMOpdXHQmptsgV+3AYfGk0LmRb9TOsIWB+BdotAdmFNPNmbnmdwgKHex6POByDmDzMlPsxY/krSd+ttjPy5F6o8xfHqrjGxhgogUw76415aFgVwBPgwrjXkg7vtCphIQXSNOKNqYp37ewsKIxUV/6Cx+ha9iSSYFG6r2RTvBEdB1IiTc5Z/OZy0nj6VA+luC+7EmVArmZKEYq9Vd2UP6N6IWpSaguxikeB+D7QsPi4w8WzHWONU0thKpUtLKm1en4NMk3g7NxtJCJeNxU3aZIYDSoUbuh4xv5c0yTM
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: p7orph5rckkcijquhtxkpyjbcx5add7g
+X-HE-Tag: 1795979665-596853
+X-HE-Meta: U2FsdGVkX1/r2tmU1tABQZt2kR4OAhnJXRFcPNnzVmZzWR6gZnnGFFAF0EhSSZ7Jm7+W82az3zDglUk/gMvfsYc/0n362pTIhF2HAtHco0WjWkXJJbaI6wGgKnQ1i4y7NKAVCREEYKoejwXbw8ktJD9w56yqoOQwbhAm4zncI2EQFIN4taJ3vwbTlIxYYfjHN/gi6wsJCKq+Dn2U6aVPsUzh9xkze/W5GJwni8Yy8KJQAfVz2Av7kwRXWxZJW4tewcZARh1GNWmEw/jJZd3z7SZUhft3KgmrrQzzxDEDFrsy0CaLHdfvvM/7AnJCrNvHmqOFkt9FKNzUgekDXLPrpCkKnJwXMR7B9OeoEs2bpqaOpHBw4+CKQRv1Sh7CeEk/3KufY3DuhuEjK2tMPqij0w2+nL2fXOt9dkLP11xOezN7TfHMOUhZHOW0GLwsDs7mcN+K7APjbwNWZFEPgrWvi5bZODf+PKfIBQR6Mbp54tHzQ+2CesTsRXblBuOF9TF1gdJ4QpxYCuDMp+4e298UZNtgAYMnjnEVAufFdN1W4lOamzOIL3LpCb2ULe/YcvN80aeEqyJdCjmiDb58ct+M6o4dIObWRc3hgfy/4kwl+0ycttJg9STcdp3e0XQKQ/06/QfntzY7Io2/1+BAynNkhS9Yht9mv4LxahG9f6tfEf5iovohTL1NKwNwbIrsnaDbh4BmQN85bbKsgf6l2TXPPA8g7AY+1fGexW2QtQESh0ZFphTUbBAD3lTf4kOYPjjSC+duwYxskeyjz69w9VHb/Vs6h2nEfgyp4QrKdpAaVkHa37FKumqc9Cp+E3LczKRMNEJm49ufkaNYSrBJCZlyQANHVInzeBCNMhONtfb1YkqMrTl+7sCLRDQMvL76xnPeqNDblMEYkIC0AVMZgIgb1yzqv/881wwm8BbanfmK97RGuK0lXawu5MNuViDfxIH8LbY7d4Qj5yb7yVmV5Xn
+ 20WspHpl
+ nxLJN0MxllWs4Foc0x257DATKwFW8GxiUB1SYHPVBVkgD5uiQQbkIZjBOH+JSVxn5WrogFRT2AdTf3/KdnS8l4wwk6JOT76119Je7C8NjBix2fGNZbzxuggEqnSp4JLCZ0tRc5g8BRJ1g45eYVILlGxASjJ8RGd82T8/VN2U1w1BarthM+tRwTV7KqFgyUa/YZOb+kd2rFeczxJw13X7UhmrBkyU9l4CCFPcwBZ59cifbQtyOs93RH0Ll3KgUbbZPBEoIhIOZr9rlb5zuXE2JJQIM3/zyvJoTps0HCOhpl6SfwPxs1UqmNhEJDoxfApNGjCTDREwiXXN9ldIIr//YMFoOlbGzhqDO3ScG0zi4egsaG+grswxaEtkbye9GzMzgzZekywhtkspi/eC9YM/mpy+2svukL0wBNR/BviGRwOTYznnTVHw9h/FR0ixIxxCJ8cBtBsTS4oazoTc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,63 +94,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The prompts for DAMON kunit configs are not clearly saying it is for
-kunit tests.  DAMON_KUNIT_TEST is only for the core layer, but the help
-message is not clarifying that.  Clarify those.
+Refactor code, optimize code speed, add missing feature supports, and
+update comments on various areas of DAMON.
 
-Acked-by: David Gow <david@davidgow.net>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Enze Li <lienze@kylinos.cn>
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/Kconfig | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Optimize the efficiency of vaddr damos_migrate action under filter
+failures with patch 1.  Use damos->last_applied on damos_migrate action
+in vaddr and support sz_filter_passed for damos_migrate action in vaddr,
+respectively with patch 2 and 3.  Drop a redundant and racy quota goal
+target value validation in sysfs, in favor of that in the core layer,
+with patch 4.  Drop unused variables and imports from selftests with
+patch 5 and 6.  Update source file intro comments to call DAMON just
+DAMON, via patch 7.
 
-diff --git a/mm/damon/Kconfig b/mm/damon/Kconfig
-index 651b4fd1a844..4c32a6242d51 100644
---- a/mm/damon/Kconfig
-+++ b/mm/damon/Kconfig
-@@ -23,11 +23,11 @@ config DAMON_DEBUG_SANITY
- 	  If unsure, say N.
- 
- config DAMON_KUNIT_TEST
--	bool "Test for damon" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON core" if !KUNIT_ALL_TESTS
- 	depends on DAMON && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
--	  This builds the DAMON Kunit test suite.
-+	  This builds the DAMON Kunit test suite for DAMON core.
- 
- 	  For more information on KUnit and unit tests in general, please refer
- 	  to the KUnit documentation.
-@@ -53,7 +53,7 @@ config DAMON_PADDR
- 	  physical address space.
- 
- config DAMON_VADDR_KUNIT_TEST
--	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON virtual address operations" if !KUNIT_ALL_TESTS
- 	depends on DAMON_VADDR && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
-@@ -65,7 +65,7 @@ config DAMON_VADDR_KUNIT_TEST
- 	  If unsure, say N.
- 
- config DAMON_PADDR_KUNIT_TEST
--	bool "Tets for DAMON physical address operations" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON physical address operations" if !KUNIT_ALL_TESTS
- 	depends on DAMON_PADDR && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
-@@ -85,7 +85,7 @@ config DAMON_SYSFS
- 	  the interface for data access/attribute monitoring and operations.
- 
- config DAMON_SYSFS_KUNIT_TEST
--	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON sysfs interface" if !KUNIT_ALL_TESTS
- 	depends on DAMON_SYSFS && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
+Issues for patches 1 and 3 were found by Sashiko.  Those are
+mild inefficiency and unsupported features, though.  Hence not Cc-ing
+stable.
+
+Changes from RFC v4
+- RFC v4: https://lore.kernel.org/20261128190033.164440-1-sj@kernel.org
+- Rebase to the latest mm-new.
+- Drop RFC tag.
+Changes from RFC v3
+- RFC v3: https://lore.kernel.org/20261127222719.105510-1-sj@kernel.org
+- Avoid NULL dereference when vm_normal_folio() returns NULL, in patch 2.
+- Rebase to the latest mm-new.
+Changes from RFC v2
+- RFC v2: https://lore.kernel.org/20261101171630.81477-1-sj@kernel.org
+- Set last_applied regardless of damos-filtering.
+- Advance entire folio for invalid folio.
+- update subject for unused imports removal.
+- Add source file intro comments update patch.
+- Rebase to the latest mm-new.
+Changes from RFC
+- RFC: https://lore.kernel.org/20261031202614.96036-1-sj@kernel.org
+- Drop charge_target_from fixup consolidation.
+- Add a patch for using last_applied on vaddr migrate action.
+- Add missed damos_va_migrate_private->sz_filter_passed setup.
+- Fix wrong commit message for unused imports removal.
+
+SJ Park (7):
+  mm/damon/vaddr: advance migration attempt in folio level for filter
+    out
+  mm/damon/vaddr: use damos->last_applied for migrate action
+  mm/damon/vaddr: implement sz_filter_passed for migrate_{hot,cold}
+    action
+  mm/damon/sysfs-schemes: drop redundant and racy zero target_value
+    check
+  selftests/damon/damos_apply_interval: remove unused variables
+  selftests/damon: remove unused imports of sys and time modules
+  mm/damon: update file intro comments to call DAMON just DAMON
+
+ mm/damon/core.c                               |  2 +-
+ mm/damon/ops-common.c                         |  2 +-
+ mm/damon/ops-common.h                         |  2 +-
+ mm/damon/sysfs-schemes.c                      |  3 ---
+ mm/damon/tests/core-kunit.h                   |  2 +-
+ mm/damon/tests/paddr-kunit.h                  |  2 +-
+ mm/damon/tests/sysfs-kunit.h                  |  2 +-
+ mm/damon/tests/vaddr-kunit.h                  |  2 +-
+ mm/damon/vaddr.c                              | 27 ++++++++++++-------
+ .../selftests/damon/damos_apply_interval.py   |  2 --
+ .../damon/sysfs_no_op_commit_break.py         |  1 -
+ ...sysfs_update_schemes_tried_regions_hang.py |  1 -
+ 12 files changed, 25 insertions(+), 23 deletions(-)
+
+
+base-commit: b7ee96f81dbca196a4aed69e280a444e8369dac2
 -- 
 2.47.3
 
