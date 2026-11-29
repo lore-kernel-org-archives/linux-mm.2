@@ -1,104 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19A81606A327
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 00:11:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB2E8606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 00:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKsh+Sgx
+	dkim=pass (2048-bit key) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=IJLJVFDZ
 Received: by kanga.kvack.org (Postfix)
-	id 2B4716B05B1; Sat, 28 Nov 2026 19:11:14 -0500 (EST)
+	id EDEDE6B05B0; Sat, 28 Nov 2026 19:24:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 264AF6B05B2; Sat, 28 Nov 2026 19:11:14 -0500 (EST)
+	id E8F546B05B1; Sat, 28 Nov 2026 19:24:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 17ADF6B05B3; Sat, 28 Nov 2026 19:11:14 -0500 (EST)
+	id DA5D46B05B2; Sat, 28 Nov 2026 19:24:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A26DD6B05B1
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:11:13 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id EF4D8407CB
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 00:11:12 +0000 (UTC)
-X-FDA: 85486226784.22.9D1D638
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 3CCC740003
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 00:11:11 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JKsh+Sgx;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id AB5646B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 19:24:23 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C49891C4128
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 00:24:21 +0000 (UTC)
+X-FDA: 85486259922.20.E999A00
+Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 0A11940007
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 00:24:19 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=mit.edu header.s=outgoing header.b=IJLJVFDZ;
+	dmarc=pass (policy=none) header.from=mit.edu;
+	spf=pass (imf12.hostedemail.com: domain of tytso@mit.edu designates 18.9.28.11 as permitted sender) smtp.mailfrom=tytso@mit.edu
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795911071;
-	b=kujA2Hnovo4AQnOhOq7oXZyw/axqSvfSz3bcNCxBtOkdi4VXf19hvVUT7UwuZFH9Ak559s
-	/mc9l4T1VQefGFAdgrHuAS021MS/n4y5t5pK5RWSE+SYIy+Up3trb/UqJGCnI816LJHemG
-	TRH/I8AywWeelx04m/CtSqdntt4WNa0=
+	t=1795911860;
+	b=h1UwEmh9lyRX5Vf+WIlBIBzDgz9GxSCDcOP1BTD2z/5ye8nSYr4++u+0Vqk7pdmWS6uvoA
+	rDd+gJvrk7+y1G+y0EybTYJIwBrDQPUzoCENXjDyLq4hUv6CsCSBBwiKt7+6aJvcUp4YH8
+	ZlIaWwr71oMCkm2pijnaQRrQN16rl+Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795911071;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8T6m8x5OfcBAjrNh3r5xoitt1DJwqNhtz660bzbXerw=;
-	b=7MOTbYULIbRHFK+bVIytkkwmB3lRGlmXHIJDX/KZQsfZDGS4jyCdyZ3BkKrNA9DfV+Ew5L
-	/E/L49Wgs7oZHqifGlLUTp1hXvpTZzSryXfk5jPctBL3vO5bdd706gZ5VURYqdlG0AIwFY
-	4oO/fV0BtoXy736/odmfvzqtmmjliwM=
+	s=arc-20220608; t=1795911860;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=1bk7x3a3seKCIB2CFqf1Nt/DQj5jrewLdDauL0m2YWU=;
+	b=BRYz28YEit9TE33Y5dtLSZrlCN1dJ/evlDAc+ZX0U5fDa6iXko+yKKqzkfAYm83NAqyM5V
+	+9IB980Rr3sM6ZGBMmQ8B+5QDBXqaluKr6vnhKFTYq2PQtT12j9miir2HPEk6YHkBub1GI
+	8dFmaz4JuSY4XzsQLBhpsxuqTGN3VWI=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JKsh+Sgx;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6AC7E42DC2;
-	Sun, 29 Nov 2026 00:11:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF1D61F000C1;
-	Sun, 29 Nov 2026 00:11:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795911070;
-	bh=8T6m8x5OfcBAjrNh3r5xoitt1DJwqNhtz660bzbXerw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JKsh+Sgx2kUginiZ0eACv4ffq6uI6xlYSOyGQsaz2OA+HIwTfIPonsiIq/ObFFsod
-	 hrArhPtqFX3wiGUggArjwbGTn5k73aKaQaI5GlYkdY3qW/l2/OmMMQq2x5La48gikd
-	 afW3ar2Af1H/Q+rQ/IS8dASk3kzsIqkzAOqIiohvIrDVRMw+fiLDiRA4Om0XNHk9Dv
-	 8VCHtMd18rRfBSW8pvY8u+UT8uOAIa3JZf1XWj4A4YC07/6GplE3KI/mTYk0XW3J+I
-	 W06i/8+AuIjGeL6YE6jySadH9TzByOkXTWLuTR97an2/Zk0WowtacG4vryi+q2TnFV
-	 HftrmNTlGTBPg==
-Message-ID: <sashiko-outbox-239173@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v8 09/29] apparmor: Mediate MOVE_MOUNT_CLONE as
- recursive bind
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Andy Lutomirski" <luto@amacapital.net>, "Arnd
- Bergmann" <arnd@arndb.de>, "Christian Brauner" <brauner@kernel.org>, "David
- Howells" <dhowells@redhat.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>, "Hugh
- Dickins" <hughd@google.com>, "James Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jeff
- Layton" <jlayton@kernel.org>, "John Johansen" <john.johansen@canonical.com>, "Jonathan
- Corbet" <corbet@lwn.net>, "Josef Bacik" <josef@toxicpanda.com>, "Kees Cook" <kees@kernel.org>, "KP
- Singh" <kpsingh@kernel.org>, "Lennart Poettering" <lennart@poettering.net>, "Matt
- Bobrowski" <matt@bobrowski.net>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Neal
- Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Pavel
- Tikhomirov" <ptikhomirov@virtuozzo.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Stephen Smalley" <stephen.smalley.work@gmail.com>, "Zygmunt
- Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261128235808.2369970-10-jarkko@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-10-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 00:11:08 +0000
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 3CCC740003
-X-Stat-Signature: jrm5mprquohzskqobx3imrwajbbt6mmk
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	imf12.hostedemail.com;
+	dkim=pass header.d=mit.edu header.s=outgoing header.b=IJLJVFDZ;
+	dmarc=pass (policy=none) header.from=mit.edu;
+	spf=pass (imf12.hostedemail.com: domain of tytso@mit.edu designates 18.9.28.11 as permitted sender) smtp.mailfrom=tytso@mit.edu
+Received: from trampoline.thunk.org (pool-173-48-111-191.bstnma.fios.verizon.net [173.48.111.191])
+	(authenticated bits=0)
+        (User authenticated as tytso@ATHENA.MIT.EDU)
+	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6AT0O6gP014771
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sat, 28 Nov 2026 19:24:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
+	t=1795911850; bh=1bk7x3a3seKCIB2CFqf1Nt/DQj5jrewLdDauL0m2YWU=;
+	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
+	b=IJLJVFDZsBShq+DWlQqPUUKLAdXn7E+ndpMV7n+xSowlgqT3lYC9MxqjSMzibuvsR
+	 2j0uFTxePuGXio5V9nBYnPY3Bp98PuEpkzHjIKw6LWIWpJcOK1i92jKguj9daoRf0q
+	 mv00vuXfKfxd8pkF08q9n5mkl2tQEJJpw25KouNOoEtDYcw0uqKnbUvRqzdPo9MkxA
+	 GjgNQZrFyErub7g16POUNjP69W0ISCbjPJmsyU6rPTkULeNmNTaXU3fYqqAmju7tw/
+	 m6w1oJNM53T4bZHC1ZUaoXFUMAqFfNYyC1yWbCxQndfu0iGJ9b4a7ypugEKaEgyxrn
+	 Oa8y9ZVBmg4VQ==
+Received: by trampoline.thunk.org (Postfix, from userid 15806)
+	id 76D692E011A; Sat, 28 Nov 2026 19:24:06 -0500 (EST)
+Date: Sat, 28 Nov 2026 19:24:06 -0500
+From: "Theodore Ts'o" <tytso@mit.edu>
+To: Ext4 Developers List <linux-ext4@vger.kernel.org>, linux-mm@kvack.org,
+        Matthew Wilcox <willy@infradead.org>
+Subject: generic/255: read(2) returning ENOMEM on 64k file systems
+Message-ID: <awsvBJeU3SGSdklm@mit.edu>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="pkqpdjaqk3uzcnwz"
+Content-Disposition: inline
+X-Rspamd-Queue-Id: 0A11940007
+X-Stat-Signature: 1bsqmyeahrszj9a33dw9e5w6mw86y5wm
 X-Rspam-User:
-X-HE-Tag: 1795911071-145545
-X-HE-Meta: U2FsdGVkX18U+oFkVcOhpTbLW9NgFGM5M2nkDFwQICagJC8z8520YqPZ+ie+20nAU53aoAE+YW7hZwUrBeRgUvmbpoLX0HTa4Fsge3jlJ8uaQ5YNoR2bMahJcF4blWzEfO1qQwhLHGNzx7WZdZwcdj0i3V+ntwY6JnvtZrqGicrqq9nhbQ12ylCbCc2St71if/KJouffhGy+9zEx60+kNDfqrq7PCChCZapp7tW7/CdTy/ihb3fy0iT9WOQ6cjXLgbPaawb1LThO+YnGzSRUVnvGSPcezWOfXqLjSsnJRrWTSABqw22K3w2v5kCqwh2AE5iKaGVgLaunVfuU9jLbPNPs8J7pfmCA/LD+47uJY4W4uITLECyerjAgk7xbnXTTUxiv2pCGQ6uATbDbGtbxmsPzq0pKFYvYWu583o2VrRmBodq0N/l7uZAxPzZdKMw/0TGdE9Vxi2IMaDHyD9dYyVB1yOdMR/64v7b0F50WNy6qmLpiiSKS00NYsh7eJGdEf85g2LN62w0nsdGERU+Azhy74uc3FH90DxKWrCpYZFwL0Sc00n6L0FWI0oGspQmncxw4mtS9GynbceHLdYYcvzCNkTgWkm+mi+5CpCX/fmmR+RC9BcW6TLqhcKL1YGXXcJB2CtWyantwBVBDxkqvpVzkU099Bb7NsbkAdAYwUqbEGOMqze941KxqZ1zcb0aJUVuxL7WBS+XI1GFs5MC3p6r8n7KCYrOkO6z/2sThaIrbvgpLeU1bus7AzjgPRfgWI8lYgc2cNzX3hvAHY12UXlxZrUoYjoJB1o5w7C1bJhZYj/vS110hWV/UoUirWWoprkjKOAlnfGhrjgJI6yRt+injs3fLJo8J+vo7FWUCfUwW5l28UI3yBhLn4ivanICxjmmxWY3v2yhXzqIUeB/22mJbKHyAWruEsaxHbOyxE77DV4lcRXMIUh1qAC/Ppjig3FwkdcG/VSRo0w5CXHa
- W/sd+yzA
- zbF2vWFimRgf4iF2Rz+aDf/IsCAMqJmOEmhiGkiKUwZAz43aQy7pEPLZFqypLiYy5bultvPgvf8DgUbYabqBrXb0LeLDYc59YBpdWCsxEXSkn6rXssPYc8OFudgBpwphnJTE4G14X9gVNlcGbgQmCH0ULg4qD4JaAqrsvuWmMwAFLx+TfpTE5Avldd7HwcOdQX4GQdkzKEn75Wd8kED5KLBsHLDk2kD3GPTuDfPQuQ5IUHgiEE8fQJ+Pcm5rm9mtfuU3NW8Ko7A4SXRsbxXWw308iySDG0pUCT3gHTELs7yWuf1n6GwtvcsAj+atNoxLhs9HJECIFJhrdCYzS8N6F39rxzK6MpkEPpMZG1YY81T6CnzOouKfdkLqkoUtWxjCeGIL8h06KcwPTR9horwbWmap9GyCZbcMd8blA8GjcqbkoVs6dhjlajv7PahrkYoWiWelabGdyEJ5VidGOvlChNYA11nfKPbrBrjSxFyC0rhZwQvSn54xW3Tnky7mYfFih7JXyaIBjpn7/Ng/BUb0p573YGQbGza2oy1Jtwze9HIifISjc6gOVQOoyiImSQ5i9hXzLzFGoIma99qUBsNKa1gy4buneLUqk0NO6d4cg0dYEHtXhI3rbCH0HO/HrN8v5xAHbhATyWOjY4y2yvuxUeg7uDjlsSaeJOApjJn1OQbbCvXupSKYC8h8AS5p7pXcalCyfBqzGlzTvuiAOduMz9+kVxBg7qTdxLU1euYkAJ5Uw+XRdCVmvFssbIEL0hgNXT/4m35vOIgeqOrvs6m+DR7U1lll980GcWTUmsf0rCJF847xvk3Oin5kKVrw14ftUf4X/T2n/O42ZWiThYndFuJefEWWYbKkG9dCVJ6m8NTdxVCIdt8S9nmFUjCP/qRGuMNvJ1AJWNfnXGEnqPCgZIB5wWUcTUwyuZ8L4cUYSPh9zZZdYSXiXkDc1sw==
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1795911859-668114
+X-HE-Meta: U2FsdGVkX19F/qzR+b3NYvc+RwvnONfMBxY8mFblWt+MFP1fAp1eIKyvaSnclLyG7zcI15gDLBCvuUOSwqCR/KxDPpowJZ+DQh2gBkFy9I3pAVV2tWBGVFz452s1KSFLBLsMqa7YlnkaUVW6O9lbkfrEuuky9MW5BwWGJRZNU/s+tc/AKGVZmZDpnHmzivodFlYneiRQiy0xc4tmZcPgi3cPvagz3DzM2E5WMdTXmKwCphpXqy8FIopiZwZoGm1P/iyXiNED8Eqd6CBwHVZtoWvHfbiRpJYWzW8iapc7x6HgRvt1TnabTPXmDKM1Rmi175+AXAYDxQQRiraBwNXwGimFz6V3gKaYZ2sJKEgraBHhOw4et7hR3/87LrfwFrjXVhplFiw+E07PLQcFomaVLxMcr6HkxwGK+BXg6q9xCfZLkZ6fsTHBFvq2C3nlrrMa2H2WdshhKT/jZhI8oiSeFhJCsd2gj00mTcXhSqV+qXn+fkKOnA6rvAAmqMo7tQUm3yrU7idR1Z7O7bGLGlQZ0y4REfynRghLOFp+mAUUlUI62DpN7KG9HJtsF85I9r+ROhm8R9DQXBQwj+jDAZagL6OrIt4wu7JjarpvYZ93qimRmjLQ6D8++L1ImUWQEnWIqMy49agg5dK0o/VeRt4tWC7pebMWLg8JAAEO8yeKPak4o99flcNE3ljxc65AbrZq4FPaqvrQ4ow1sdUMRnpvWdnUEaXaaNaBbV43zelQ08PvNsewDvV9vhsuz82R2odmCJoSWXDkjFe0aPwiSVbOuTLAhtsaXjBvLkubd7HKuywiKfh/2xbyv57pksGUijKZPsz86HfbJG/410o+zXbyBAL8ShMLRyIJ9owUFW5N9WOm2N1PzpRaQfLtRwatT6b0U33v0vEGeWvBNUN3Pw7NLuRA0nRfafSZUJMdopD5sTNp6PAaOmBPaXSacV4B9fONSq6h0sgcgq3oIUo7f83
+ lpha89UW
+ pa6CJg2Uc9m+YJmw5LL4Y6WtH4MqEfATV6nkuAeepTsrTJzXLYl+WbRcRqgvuUl5bqzfDbBnH/9Otm3Jly3AnEh0ahaVJuo3VrC26dswXIxtv+B34N6CqrNi+TqgGTpjTLK6rZb4oG3FGMZ3ZQ7cf6YJd6c0X/Cf07e69hpdnuGx4pcDuqUHymsJqIDPWQvs9I/6rrlC+Uv0UE6rOiEbzCMMi3u0/YSzguT32FFT3rg88DvxE2KVrXgigcVxKkvZzjM789XrHkrP5E7O4Mm3MjAVjcZ6kDwekaJ5CRFcjY+/ys5EHAf077odX5UXg6e+cxFg2byjXAjYB+bPaPKIDIzaICe6dUOwIdbw5vFonqyg8uw2CsAuK4Mi5rLcxifKmsWpOBzZBzYYq228R5hP1rr6bBnuENKu9T/i0vrqfm73g/B6OrvOuh6umX4Vx1Eap9QU6TU+ov42pBEbz6ADivuhmNdJfj7we/nvTTFKdiYBux/Hc2Zkny8jhu809uHpLlbGJ7Yc3WSOYsldVgtAqkyPFEAkrUykL2dgC6PYNP2UNugBGyynFAJUSQVaMhdTmtShx/tcTv45/vyBIaV5U/tQ7ebgkCqIfjaEEVAq52sUFeBcgat3dZ78MLK/C0OsDAsYB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,93 +90,139 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] apparmor: aa_move_mount() fails with -EACCES on foreign
-  target_mnt_ns to_path
---
 
-commit 0fe740e3c444486594296da1a53a300752de0fc2
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+--pkqpdjaqk3uzcnwz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+On systems with a 4k page size, when reading from a file system that
+has a 64k block size, every page cache folio has an order of at least
+4, which is above PAGE_ALLOC_COSTLY_ORDER (== 3).  As a result, any
+memory allocation without __GFP_RETRY_MAYFAIL or __GFP_NOFAIL can be
+very prone to failure, even when there is gigabytes of memory
+available.
 
-This commit passes move_mount() flags through aa_move_mount() and maps
-MOVE_MOUNT_CLONE to MS_BIND | MS_REC while keeping from_path so AppArmor
-checks both source and destination paths against recursive bind rules.
+This is causing the xfstests test generic/251 to fail 50-60% of the
+time on my test appliance when running the ext4/64k configuration.
+It's not clear what the best solution might be.  Please note that this
+is not ext4 specific.  Any file system attempting to use a 64k block
+size on a system with 4k blocks could run into this issue.
 
-> diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-> index 4ed7b9136bebf..8d3db6bfdfb61 100644
-> --- a/security/apparmor/mount.c
-> +++ b/security/apparmor/mount.c
-> @@ -423,13 +423,15 @@ int aa_mount_change_type(const struct cred *subj_cr=
-ed,
-> =20
->  int aa_move_mount(const struct cred *subj_cred,
->  		  struct aa_label *label, const struct path *from_path,
-> -		  const struct path *to_path)
-> +		  const struct path *to_path, unsigned int flags)
->  {
->  	struct aa_profile *profile;
->  	char *to_buffer =3D NULL, *from_buffer =3D NULL;
-> +	unsigned long mnt_flags =3D (flags & MOVE_MOUNT_CLONE) ?
-> +				  (MS_BIND | MS_REC) : MS_MOVE;
->  	int error;
->  	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
-> -	ad.mnt.flags =3D MS_MOVE;
-> +	ad.mnt.flags =3D mnt_flags;
-> =20
->  	AA_BUG(!label);
->  	AA_BUG(!from_path);
-> @@ -441,12 +443,12 @@ int aa_move_mount(const struct cred *subj_cred,
->  	if (!to_buffer || !from_buffer)
->  		goto out;
-> =20
-> -	if (!our_mnt(from_path->mnt))
-> +	if (!(flags & MOVE_MOUNT_CLONE) && !our_mnt(from_path->mnt))
->  		/* moving a mount detached from the namespace */
->  		from_path =3D NULL;
->  	error =3D fn_for_each(label, profile,
->  			match_mnt(profile, to_path, to_buffer, from_path,
-> -				  from_buffer, NULL, MS_MOVE, NULL, false,
-> +				  from_buffer, NULL, mnt_flags, NULL, false,
->  				  &ad));
+The simplest fix which the LLM came up with is the first attached
+patch; it causes mm/filemap.c to use __GFP_RETRY_MAYFAIL when needed.
+This is not a complete fix, however.  The LLM came up with a more
+reliable reproducer which fails nearly 100% of the time (25/26 runs),
+using __GFP_RETRY_MAYFAIL beings it down to 4% of the time (1/23
+runs)[1].
 
-[Severity: High]
-Does match_mnt() fail with -EACCES on to_path for every valid
-MOVE_MOUNT_CLONE call when the profile does not set attach_disconnected?
+[1] https://github.com/tytso/ext4-artifacts/blob/main/2026-11-xfstests-test-fixes/evidence/mm251/findings.md#42-test-results
 
-move_mount() only allows MOVE_MOUNT_CLONE together with
-MOVE_MOUNT_T_MNTNS, where move_mount_mntns() resolves to_path in
-target_mnt_ns, and do_move_mount() requires from_path to be in the
-caller's mount namespace while target_mnt_ns is a different mount
-namespace:
+Using __GFP_NOFAIL makes it completely reliable (of course), as does
+an additional patch which changes direct relcaim to be more aggressive
+if __GFP_RETRY_MAYFAIL is passed (the second attached patch,
+direct-reclaim.patch).
 
-fs/namespace.c:do_move_mount() {
-    ...
-		case MNT_TREE_CLONE:
-			if (!check_mnt(old) || old->mnt_ns =3D=3D target_mnt_ns ||
-			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
-				return -EINVAL;
-    ...
-}
+I believe the first patch shouldn't be _too_ controversial; but it's
+not a complete solution.  Is the second patch is the right way to go,
+or would some other approach would be better?
 
-Because to_path->mnt belongs to target_mnt_ns, our_mnt(to_path->mnt) is
-always false in match_mnt() -> match_mnt_path_str() -> aa_path_name() ->
-d_namespace_path().  Without PATH_CONNECT_PATH, disconnect() returns
--EACCES ("Failed name lookup - disconnected path") and
-match_mnt_path_str() aborts via aa_audit_perm_error() before
-do_match_mnt() is ever reached to evaluate recursive bind rules.
+Thanks in advance for suggestions and comments!
 
-Also, because a valid MOVE_MOUNT_CLONE requires check_mnt(old),
-our_mnt(from_path->mnt) is already true for valid calls, so gating
-!our_mnt(from_path->mnt) with !(flags & MOVE_MOUNT_CLONE) only changes
-behavior for invalid detached or foreign source mounts that
-do_move_mount() will reject with -EINVAL.
+						- Ted
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128235808.2369=
-970-1-jarkko@kernel.org?part=3D9
+P.S.  For more details, you can read (in very exhausting detail) the
+report from the LLM[2].  Other xfstests failures that I'm working
+through can be found here[3].
+
+[2] https://github.com/tytso/ext4-artifacts/blob/main/2026-11-xfstests-test-fixes/evidence/mm251/findings.md
+[3] https://github.com/tytso/ext4-artifacts/blob/main/2026-11-xfstests-test-fixes/xfstests-fixes.md
+
+
+--pkqpdjaqk3uzcnwz
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="fix.patch"
+
+diff --git a/mm/filemap.c b/mm/filemap.c
+index a1b2ca5b933c..053aa6a5e580 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -1956,6 +1956,21 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	return folio;
+ }
+ 
++/*
++ * A folio of the mapping's minimum order is the smallest unit the page cache
++ * can use for this mapping, so there is no smaller order to fall back to and
++ * a failed allocation is reported to userspace as -ENOMEM.  The page allocator
++ * gives up on orders above PAGE_ALLOC_COSTLY_ORDER after a single round of
++ * reclaim and compaction, which happens easily on a fragmented system that
++ * has plenty of reclaimable memory.  Ask it to try harder in that case.
++ */
++static gfp_t filemap_min_order_gfp(gfp_t gfp, unsigned int min_order)
++{
++	if (min_order > PAGE_ALLOC_COSTLY_ORDER && !(gfp & __GFP_NORETRY))
++		gfp |= __GFP_RETRY_MAYFAIL;
++	return gfp;
++}
++
+ /**
+  * __filemap_get_folio_mpol - Find and get a reference to a folio.
+  * @mapping: The address_space to search.
+@@ -2044,6 +2059,9 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
+ 			err = -ENOMEM;
+ 			if (order > min_order)
+ 				alloc_gfp |= __GFP_NORETRY | __GFP_NOWARN;
++			else
++				alloc_gfp = filemap_min_order_gfp(alloc_gfp,
++								  min_order);
+ 			folio = filemap_alloc_folio(alloc_gfp, order, policy);
+ 			if (!folio)
+ 				continue;
+@@ -2652,11 +2670,13 @@ static int filemap_create_folio(struct kiocb *iocb, struct folio_batch *fbatch)
+ 	int error;
+ 	unsigned int min_order = mapping_min_folio_order(mapping);
+ 	pgoff_t index;
++	gfp_t gfp;
+ 
+ 	if (iocb->ki_flags & (IOCB_NOWAIT | IOCB_WAITQ))
+ 		return -EAGAIN;
+ 
+-	folio = filemap_alloc_folio(mapping_gfp_mask(mapping), min_order, NULL);
++	gfp = filemap_min_order_gfp(mapping_gfp_mask(mapping), min_order);
++	folio = filemap_alloc_folio(gfp, min_order, NULL);
+ 	if (!folio)
+ 		return -ENOMEM;
+ 	if (iocb->ki_flags & IOCB_DONTCACHE)
+@@ -4149,7 +4169,10 @@ static struct folio *do_read_cache_folio(struct address_space *mapping,
+ repeat:
+ 	folio = filemap_get_folio(mapping, index);
+ 	if (IS_ERR(folio)) {
+-		folio = filemap_alloc_folio(gfp, mapping_min_folio_order(mapping), NULL);
++		unsigned int min_order = mapping_min_folio_order(mapping);
++
++		folio = filemap_alloc_folio(filemap_min_order_gfp(gfp, min_order),
++					    min_order, NULL);
+ 		if (!folio)
+ 			return ERR_PTR(-ENOMEM);
+ 		index = mapping_align_index(mapping, index);
+
+--pkqpdjaqk3uzcnwz
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="direct-reclaim.patch"
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 6a1af9b92349..66b8d1bcc0fd 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -6680,6 +6680,7 @@ static void shrink_zones(struct zonelist *zonelist, struct scan_control *sc)
+ 			 */
+ 			if (IS_ENABLED(CONFIG_COMPACTION) &&
+ 			    sc->order > PAGE_ALLOC_COSTLY_ORDER &&
++			    !(sc->gfp_mask & __GFP_RETRY_MAYFAIL) &&
+ 			    compaction_ready(zone, sc)) {
+ 				sc->compaction_ready = true;
+ 				continue;
+
+--pkqpdjaqk3uzcnwz--
 
