@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DDED606A325
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E929606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxWd8Yqc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZzKFnKU
 Received: by kanga.kvack.org (Postfix)
-	id 911466B05B2; Sun, 29 Nov 2026 05:13:57 -0500 (EST)
+	id ABE846B05D3; Sun, 29 Nov 2026 05:14:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C1246B05B3; Sun, 29 Nov 2026 05:13:57 -0500 (EST)
+	id A6FC16B05D4; Sun, 29 Nov 2026 05:14:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7B0056B05D3; Sun, 29 Nov 2026 05:13:57 -0500 (EST)
+	id 95E196B05D5; Sun, 29 Nov 2026 05:14:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EACCF6B05B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:13:56 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8B7D81C3D96
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:13:56 +0000 (UTC)
-X-FDA: 85487745672.17.7A7226D
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D85B6B05D3
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:14:16 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 531CD1205D1
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:15 +0000 (UTC)
+X-FDA: 85487746470.25.D1F2350
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id B5B144000E
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:13:54 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QxWd8Yqc;
+	by imf03.hostedemail.com (Postfix) with ESMTP id 761342000B
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:13 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kZzKFnKU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947234;
-	b=0HuAgB5bhp+dREQMXw2fznoIq/PXsh6VlImVH63rhsPnQ6XlumPfRZxW44wMHayNTnbPth
-	8xwGbQEbtkht9wU0YP9mxxOnJLUjN0ZBV9m49v3AQ+MXOcZvTxGxV4a4ZrRwiJklVQwbQ1
-	5wqcY9s2dssovh+VT9QlFJxQYxEGsWg=
+	t=1795947253;
+	b=fYiMuNm1MXHwMbcNiNlAt/vQc/MBhjJr9OFXeo0yid+YPOxVlxFRG/ncHrQkYgf2DNkJIb
+	+L7gxjMt2yXBb4YVwc3SGfkksCN7kJagcGjiwcqtT8dUAw0wtRKXMedy9fD08QwJc3cq9h
+	aiQxxHH0Y9MBiI4kMBrYRnBnA2lh/Bo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947234;
+	s=arc-20220608; t=1795947253;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ODk8dcXrxQGUan4M7eMjOUfEwlPPTn9p2h8blx9eHT4=;
-	b=Vv2K1rymADkd2R+SWdLDmurP5LdXnHVH3tlCUHZrlQFkXT/SD0bJzgolln0BwbKBHYas0g
-	ehsslDz6EOPGBT6hCzFQEhlvORwAFQzU57TkCT/mvMYs2CwhG1tx3TqvYNWDFshqCSJWae
-	7KYnalfHwlj+nSGGbecaXTFJDAGcvWg=
+	bh=0YelYYqPKeHvW8t5bj2/T+0yXrn8o8+jlGRNtVzj5Rw=;
+	b=CQTv1a831j/lXsrRXMPJDek4BSZh48l+PXfKJLhhGiKGRyPaNpa/U+ly3QVi9ibrH2B5Bv
+	q0pYZDE1JbVt00lDTGL+aHixuIYc0at1gRUcV/TZ7uQEiLCJ4x/3DWv5Y1tApn8A1W62t2
+	3cJ98c3D+aSfFb+vApz9D/GyZnPEF1o=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QxWd8Yqc;
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kZzKFnKU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0249442ABC;
+	by sea.source.kernel.org (Postfix) with ESMTP id CA3E241891;
+	Sun, 29 Nov 2026 10:14:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B31A1F00896;
 	Sun, 29 Nov 2026 10:13:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A4161F000C1;
-	Sun, 29 Nov 2026 10:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947233;
-	bh=ODk8dcXrxQGUan4M7eMjOUfEwlPPTn9p2h8blx9eHT4=;
+	s=k20260515; t=1795947252;
+	bh=0YelYYqPKeHvW8t5bj2/T+0yXrn8o8+jlGRNtVzj5Rw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QxWd8Yqc3je0PzypGQNa0YBDiVMUtYNI2dGPQ9EEIFlIUW2fJzeXWHKFfyJpN1zbK
-	 1S1QxKgjdxrEOiyDJXomhlP/cXt49gX5WmAc05i7NJIpk264kQyw3uGOfL3XwVeVfg
-	 TYDTALC9XDrnWS73/9+1Rp5ROZGKq59ZciDLIrn+vA1rHRI6eWJtasynzWP1eu3JGY
-	 HZNI5OCH3uPp2ejp41ZDGH9GbtDEWRwwX4saOrEn1v9/sXx2MGz/dUjATE5vlQ0sS/
-	 XW7wDLpsjVbYRNte1dOZer5n1GmiRLK8LhzC1Muhun1w/tkHa57jgJQwfJTnINlBBQ
-	 sugNc87LLMetA==
+	b=kZzKFnKUQUbqbM39/re+13IB4kOZ6mjApQ8Sp0HVCSmPs/Og6iZlu7M309cp63sXg
+	 k2EZs0w8USr0Gf7x0qgyW5OiqNfXAZ6s5AYzEDy1TxGerzXv/Hzzs5/Y4Om14Ya330
+	 cc8vLoDEr4F6PX1co8pCMfAdQCWQs27VneqhLDntFFVpHsjwWNyUOoq0WcC3YypsRP
+	 utbhzQ5tcCn2hdq5Lx/iaS+ncrffTdIMdK27Iu0dNeC/muROvUMhoHEy0yeVTTRptQ
+	 4qnliDflX4ECXaIem55a73SahLfBZLYfxhVK78QG5a+W2CArq0uio2fE6rS4SMV5e5
+	 uImCrlUf3u7rQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:53 +0100
-Subject: [PATCH 22/32] mm: taint device sections before setting subsections
- valid
+Date: Sun, 29 Nov 2026 11:06:54 +0100
+Subject: [PATCH 23/32] mm/mempolicy: check access under exec_update_lock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-22-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-23-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -117,29 +116,29 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, Oleg Nesterov <oleg@redhat.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5995; i=david@kernel.org;
- h=from:subject:message-id; bh=mRlZsNaB7GhNH3hmDRgaFMHfryjTJWgnRm9cfsPwrBQ=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+oW7xXbsOvSVK+6oHf7ePelX/6cLa8nzGRV9GJ3e
- GzGB45fHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykU4+RYV3wCzuzzpNLpvjy
- f+xRfhC34sWJvWyck3IvnPNPvvdtLQsjw+oDfp7xOzqZPjI/SFJMSjfPM+Eo7L7xQM954cfetYa
- 1vAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3507; i=david@kernel.org;
+ h=from:subject:message-id; bh=6L9fFdPqcD1tbHGDW/ml6/iC+3h4bew3Di8xHeH12Z0=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+oe3vAi55hOSN2WqbYxc9UF7lvp7wp52//4+HHFo
+ 4p3uSIXdJSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRn0sZ/ilGsotynGMsz/qi
+ 1XQp6rA9v6T1ZccTx8WO3YpSFnpXU8DIcGjXe6Pk/m83Obeu7D4YbKB7hG9fQFRv2P6tJ/o4WMO
+ T2AE=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: B5B144000E
-X-Stat-Signature: m5tg7dkdzzn74eyyhjyroifso8k59rga
+X-Stat-Signature: d6uwkc3f8n111564qun8hskw38jq3twx
+X-Rspamd-Queue-Id: 761342000B
+X-Rspamd-Server: rspam06
+X-Rspam-User:
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1795947234-791585
-X-HE-Meta: U2FsdGVkX18e7bCl+Ztyu+sOD1r70T5q2CfXrujhqt1LdsqnSDFzZ4+JuTwfW+Ml+TeVHLgo+ufwMBE+UlWRP8TlrAsV2YYL5C/cj54tk2S6BW1Q0TJB0Rtpk7gw5CTDDpuoD1cyVb8n/ne662JWw2bviNdLL7omM6cMbD42Fv9S0iYcxWH/cqYQ3SY5TCbpiyhVH/lyxLNwbAqLz6dbhWhzW4gP4XCDloUIw1prl7Q2yn97YIPumC+fAu8GpdutL51hEFshge2NL0db9lkpuNKoL3bdAnUhIL4LfR3UeBcTpMaHynmGR+D9yL+uPTV+djbRkCvYoKKeVeKYKiuPXcz2jBCs6IuBPL96DnP3NnrVd/iXBTydbZlSkVetQi4AXRTe3Q5JGt2+d0t76/CZj1GcjrZH3wszgakFsbJkAwhdRxzi8h4hpLqiYEGPyBJDzqAPL4MuD+Ul+l1niXhJ0qAMkZBXFjSfoZfBZqYVXpcq+bN6FyYBSgWL+qKpfG6wRuSUsoGnQ8DJBQ50OYp4HzvsTIe/jxVfJUN1vSUFi0lpSbZNSx1SPEe7wFRaesb9fenaFMOgd3OLwfmh+WdebqwwTD5FGc6/qpTfcz2eoocQQrjYwpUM3ss2Q3ZZ7wYJGekUxVlECnPCV9J+LZz5CM8AtzxVHkSgBPPf9LSq8cTpNf3qFr4dIzrMxaBMp9Ii8PaguBE/PBewK7V/q3NSKLwGHfDKSlmajlRoJp8NVr4ypWbG/+HAkZLVvpVRggen4ePGHEOgrUDzWXOu/AftTtcPouhccI7juzmrkOzfXkOqT0VDJ3qF+JJ28bLcALzU5qISlC7OGZXELMfQHJksZ5V6Ia9+aUW5YVtWpfR2f/SLssRbszZ1HO+2avQRXHnAtr2gtC49n0haj4ZO69L/30mca4NqoBUhQBTc9/7LoKsG8bpoUDYRt5LyoeNGP5rF0X81oWWhaFQ3d1Q4hl6
- FfO/0Ync
- uhiYrWCeFut2U6TQDTB672kxtZHIpfOcEerDri1xv2nwHxw758sVpz8ebIHZjdwJIdip+CLZ+ymb8r9zjKIKAE/QsNFRdCBXMSn+sFi8NIp8i26ZSvBJQt86wCZkYGT/vQSVtRCO3ccslMQCzh82Yeas81uy8Y4xgWWD7mTOThiZcsu/4zYfGr40+dVXjDHPt8QboSqwaZCRrt98RwWNgxPfo6uaM/8r9NGjnAK1pvE92CNa7devrbfT6teYm4T1hJcCiAYnEiT9iU0o88FgzNemxq+5nW7SKT1rChEVGynjZE1ESAk+SfUSmBPa74dmb+tim0MdmBskGQZdvJtyT1riT5rnnrwiBsQOqHLPhlkvr8YKr74hepSuybIL59ORQRnluJvIDDVDyHAMmiDxnImXec/pPHR/g+G9E0d9Zyeq8RQvQ6o3ykVCAyf4/TKpzmSqa9YNE/XhOhwgk2EUgXzKmxzAmJR5Ztioh94yt69zh2WZfb8fP4e4G9QePqo//dhbBf1puCq7OXkmkZwQNezeT7/F3zPwP7eNvUF3H3Jfd5ac=
+X-HE-Tag: 1795947253-263667
+X-HE-Meta: U2FsdGVkX1/HSVbTwDQLLCR+9rOJKlR195O3O0GVc/DEQghDW2RZ6g9KVXhWZg8p+uzm4xycgCo6rrzQaJtN4jjTs9+F+Wy1wRioGVU5zvfpgjXj7m0+D9jJkJEp65pTnRYQoas9eWmq2TTF2hMi8nzU2GGnS85kYVjA/h13vzBU//z+5ut1Zs+DogsKGwIdcH+KWMc3elD5MdKq3BlErDUch7x+rni5t/6T7n9Q9hIICy6tkuU+3xyY97ynpiI2RIsaIcb6Rkvm4oC0M5v3j3+ohODHztc+6WDTMUnMua6lTrvxQodUzJy9ith1Y848YC4Q+nWTUv3GqL5fsQutQbfxsvd6MePrC5NfxbgiFHezlPBjxrKzRRmdFDcrT9uuIML51IdMi6V7urAp81iCSbPXZ/bLA/euUnEk6pciN74rsCLxxtq0wXfrm/AD4V5svpMnbO8weCKcyAh+BKtTICrJGPe8Vtl71BaS6nLNuudtcRGqmLHvMKKFQPPsVCMPYMn0PfQE9s29zr26g6CfoJ8bpENtBVGdUQUKy4VLCGuQK2bQniXGXrbC7ryliUoVNDAFbayUGkeFndua2oBPU47RRGr/iyeyHy35yVI4PZe428fLyxOiJJ+FVml7g+pnGAtPvAyFzuXFyfBc5LtyUN+mYRlu82yROZ2FvX1USXNihzOmg7NAtgHofd7PYB2Rqpb/po+K2dFFBjIzwRy/gx3NMEtm937xLnaCiclVYO6vZEhgAD+IWtNDQvUxOFQ3ZMRf9LMVRTi3K4UhR0GRq5xADn9/zSIVO99m1mxGLe3uPp9Ju5u5tcI7Cx8pEOWJ/9MzkYK5uh570M9jZ2Nf5sb8z5e1yEb1DYA+YKWMjSDsbMVIZCh8YBuRJcCy2OC/y4u6QQkoVMV4VP2GgJpfaU1VF9q+rCfWtuMh0jOQ3rjzgOROByWRgC6ei1r0HO0XuY691fUB/xY6CsJuScs
+ 7tHhMzX3
+ 0OYpjKUR7DDulGnfbDVAnfKJPpoNS748/XV0FJgv+fvgA1wpKE2b1DTqhU8rTIlC/9r1DJzJ/O5yL5h9w11j3QZJbZpdRRocoKW3oIgZ7ev4kRz/cZ/9XOCP/nsX/NZGeS3WAjLZHjgy5FUrwe4sMZ4iSQTuGhnxXl8/MafL56iko0MRXr0Ju5cCZyl2XYrqKiq6BcQYKYyTbr3BPtXCfin1dnjgLC1nywyF3AdGs2Nrb1+T9V+MAWcw56AoN+ayX4TWRjo94LYJolnwLAlLXbK+X1xbHJYw3462bo60Oiyer+RjBzY3qcJVkV2bwyBpQGRFkiolj4/oAp2JYTcuyeM5LvTs2CBuWw/joknGHQjrvBP43064pQfg9d5vCq4drEf5zM3dQlBKc+pbFX8ueU+ka/xre7jZfUYj/rf8gJuV2I/n36AcTyFDD0Gkwb6GMkO5KBEKaqhv1EBWiuHTIMCNHqQ/QiwDbq06DUroW2P2AuOE5ivOkeocm+FkysawHm2P2vgYKJt0lYHMETI4XnLSZHRiEIbm6QBrOtN+1vXXQydIb6C3EoR3R6UBlJgj1kKOKbMgre5IuNdtCDckYqxPe3Smrkz1eE6PMXXQAS42rJSA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,176 +147,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adding ZONE_DEVICE memory to an online section can make the new
-subsections valid before the section is tainted.
+From: Chris Mason <mason@kernel.org>
 
-Consequently, a concurrent pfn_to_online_page() can return an
-uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
+The access check in migrate_pages() can race with concurrent execve(): if
+the target task execs a setuid binary, migrate_pages() can migrate the
+pages of the new mm, which the checks would otherwise deny. The impact
+is limited, but we should just handle it consistently.
 
-Let's fix it by tainting the section in fill_subsection_map() before
-setting the validity bits. Pair the write barrier with test_bit_acquire()
-in pfn_to_online_page() by introducing a new pfn_section_valid_acquire().
+kernel_migrate_pages() calls ptrace_may_access() on the target and takes
+its mm with get_task_mm() later, so the credentials that the check sees
+have to belong to that mm. execve() replaces the mm in exec_mmap() and
+the credentials in commit_creds(), and holds signal->exec_update_lock
+for writing across both.
 
-This has low urgency, as it requires racing with hotplug of ZONE_DEVICE
-memory, which is privileged.
+Let's fix it by holding the target's exec_update_lock for reading until
+we have grabbed the mm, as move_pages() does ever since
+commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race between
+security checks and suid exec").
 
-Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about ZONE_DEVICE section collisions")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Regarding dropping the RCU read lock earlier, as explained by Oleg:
+
+  "kernel_migrate_pages() calls ptrace_may_access() under rcu_read_lock()
+  for no reason. This is a leftover from before the commit 313674661925
+  ("Unify migrate_pages and move_pages access checks"), where
+  rcu_read_lock() was needed to protect __task_cred(task).
+
+  So we can drop the RCU lock right after get_task_struct()."
+
+Waiting for concurrent execve() is not really relevant, and move_pages()
+already does the same.
+
+This has low urgency, as the impact is limited. No need to CC stable.
+
+Fixes: 313674661925 ("Unify migrate_pages and move_pages access checks")
+Reported-by: Oleg Nesterov <oleg@redhat.com>
+Closes: https://lore.kernel.org/r/ahMt6xyUNnacZU8-@redhat.com
+Suggested-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: simplify description and comment ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/linux/mmzone.h |  9 +++++++++
- mm/memory_hotplug.c    | 34 +++++++---------------------------
- mm/sparse-vmemmap.c    | 39 +++++++++++++++++++++++++++++----------
- 3 files changed, 45 insertions(+), 37 deletions(-)
+ mm/mempolicy.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 6442e662aa4f4..8cbe7e28040a5 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -2235,6 +2235,15 @@ static inline int pfn_section_valid(struct mem_section *ms, unsigned long pfn)
- 	return usage ? test_bit(idx, usage->subsection_map) : 0;
- }
- 
-+static inline int pfn_section_valid_acquire(struct mem_section *ms,
-+		unsigned long pfn)
-+{
-+	const int idx = subsection_map_index(pfn);
-+	struct mem_section_usage *usage = READ_ONCE(ms->usage);
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 1d999a037d1b8..1f68a463b3bc7 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1981,6 +1981,12 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+ 		goto out;
+ 	}
+ 	get_task_struct(task);
++	rcu_read_unlock();
 +
-+	return usage ? test_bit_acquire(idx, usage->subsection_map) : 0;
-+}
-+
- static inline bool pfn_section_first_valid(struct mem_section *ms, unsigned long *pfn)
- {
- 	struct mem_section_usage *usage = READ_ONCE(ms->usage);
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 41fcdc04e5404..21e241823e22d 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -353,7 +353,13 @@ struct page *pfn_to_online_page(unsigned long pfn)
- 	if (!online_section(ms))
- 		return NULL;
++	/* Exclude execve() until we have grabbed the MM from this task. */
++	err = down_read_killable(&task->signal->exec_update_lock);
++	if (err)
++		goto out_put;
  
--	if (!pfn_section_valid(ms, pfn))
-+	/*
-+	 * ZONE_DEVICE subsections in an online section can only become valid
-+	 * after the corresponding pgmap was registered and the sections were
-+	 * tainted. Look at the subsection first. The acquire pairs with
-+	 * smp_wmb() in section_taint_zone_device().
-+	 */
-+	if (!pfn_section_valid_acquire(ms, pfn))
- 		return NULL;
+ 	err = -EINVAL;
  
- 	if (!online_device_section(ms))
-@@ -713,19 +719,6 @@ static void __meminit resize_pgdat_range(struct pglist_data *pgdat, unsigned lon
+@@ -1989,28 +1995,28 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+ 	 * Use the regular "ptrace_may_access()" checks.
+ 	 */
+ 	if (!ptrace_may_access(task, PTRACE_MODE_READ_REALCREDS)) {
+-		rcu_read_unlock();
+ 		err = -EPERM;
+-		goto out_put;
++		goto out_unlock;
+ 	}
+-	rcu_read_unlock();
  
- }
- 
--#ifdef CONFIG_ZONE_DEVICE
--static void section_taint_zone_device(unsigned long pfn)
--{
--	struct mem_section *ms = __pfn_to_section(pfn);
--
--	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
--}
--#else
--static inline void section_taint_zone_device(unsigned long pfn)
--{
--}
--#endif
--
- /*
-  * Associate the pfn range with the given zone, initializing the memmaps
-  * and resizing the pgdat/zone data to span the added pages. After this
-@@ -748,19 +741,6 @@ void move_pfn_range_to_zone(struct zone *zone, unsigned long start_pfn,
- 	resize_zone_range(zone, start_pfn, nr_pages);
- 	resize_pgdat_range(pgdat, start_pfn, nr_pages);
- 
--	/*
--	 * Subsection population requires care in pfn_to_online_page().
--	 * Set the taint to enable the slow path detection of
--	 * ZONE_DEVICE pages in an otherwise  ZONE_{NORMAL,MOVABLE}
--	 * section.
--	 */
--	if (zone_is_zone_device(zone)) {
--		if (!IS_ALIGNED(start_pfn, PAGES_PER_SECTION))
--			section_taint_zone_device(start_pfn);
--		if (!IS_ALIGNED(start_pfn + nr_pages, PAGES_PER_SECTION))
--			section_taint_zone_device(start_pfn + nr_pages);
--	}
--
- 	/*
- 	 * TODO now we have a visible range of pages which are not associated
- 	 * with their zone properly. Not nice but set_pfnblock_migratetype()
-diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index 5d7e982f94d0a..643d9d1bfa39f 100644
---- a/mm/sparse-vmemmap.c
-+++ b/mm/sparse-vmemmap.c
-@@ -629,26 +629,45 @@ static bool is_subsection_map_empty(struct mem_section *ms)
- 			    SUBSECTIONS_PER_SECTION);
- }
- 
--static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages)
-+#ifdef CONFIG_ZONE_DEVICE
-+static void section_taint_zone_device(struct mem_section *ms,
-+		struct dev_pagemap *pgmap, unsigned long nr_pages)
-+{
-+	if (!pgmap || nr_pages == PAGES_PER_SECTION)
-+		return;
-+
-+	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
-+	/* Pairs with pfn_section_valid_acquire() in pfn_to_online_page(). */
-+	smp_wmb();
-+}
-+#else
-+static void section_taint_zone_device(struct mem_section *ms,
-+		struct dev_pagemap *pgmap, unsigned long nr_pages)
-+{
-+}
-+#endif
-+
-+static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages,
-+		struct dev_pagemap *pgmap)
- {
- 	struct mem_section *ms = __pfn_to_section(pfn);
- 	DECLARE_BITMAP(map, SUBSECTIONS_PER_SECTION) = { 0 };
- 	unsigned long *subsection_map;
--	int rc = 0;
- 
- 	subsection_mask_set(map, pfn, nr_pages);
- 
- 	subsection_map = &ms->usage->subsection_map[0];
- 
- 	if (bitmap_empty(map, SUBSECTIONS_PER_SECTION))
--		rc = -EINVAL;
--	else if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
--		rc = -EEXIST;
--	else
--		bitmap_or(subsection_map, map, subsection_map,
--				SUBSECTIONS_PER_SECTION);
-+		return -EINVAL;
-+	if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
-+		return -EEXIST;
-+
-+	/* Taint the sections before marking the subsection map valid. */
-+	section_taint_zone_device(ms, pgmap, nr_pages);
-+	bitmap_or(subsection_map, map, subsection_map, SUBSECTIONS_PER_SECTION);
- 
--	return rc;
-+	return 0;
- }
- 
- /*
-@@ -733,7 +752,7 @@ static struct page * __meminit section_activate(int nid, unsigned long pfn,
- 		ms->usage = usage;
+ 	task_nodes = cpuset_mems_allowed(task);
+ 	/* Is the user allowed to access the target nodes? */
+ 	if (!nodes_subset(*new, task_nodes) && !capable(CAP_SYS_NICE)) {
+ 		err = -EPERM;
+-		goto out_put;
++		goto out_unlock;
  	}
  
--	rc = fill_subsection_map(pfn, nr_pages);
-+	rc = fill_subsection_map(pfn, nr_pages, pgmap);
- 	if (rc) {
- 		if (usage)
- 			ms->usage = NULL;
+ 	task_nodes = cpuset_mems_allowed(current);
+ 	if (!nodes_and(*new, *new, task_nodes))
+-		goto out_put;
++		goto out_unlock;
+ 
+ 	err = security_task_movememory(task);
+ 	if (err)
+-		goto out_put;
++		goto out_unlock;
+ 
+ 	mm = get_task_mm(task);
++	up_read(&task->signal->exec_update_lock);
++
+ 	put_task_struct(task);
+ 
+ 	if (!mm) {
+@@ -2027,6 +2033,8 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+ 
+ 	return err;
+ 
++out_unlock:
++	up_read(&task->signal->exec_update_lock);
+ out_put:
+ 	put_task_struct(task);
+ 	goto out;
 
 -- 
 2.56.1
