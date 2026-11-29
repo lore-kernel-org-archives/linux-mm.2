@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFB70606A325
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10F5B606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t6irD41m
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=th1e26WC
 Received: by kanga.kvack.org (Postfix)
-	id 66EDB6B05E1; Sun, 29 Nov 2026 13:36:05 -0500 (EST)
+	id 424E66B05E2; Sun, 29 Nov 2026 13:36:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5A9D26B05E2; Sun, 29 Nov 2026 13:36:05 -0500 (EST)
+	id 3FC816B05E3; Sun, 29 Nov 2026 13:36:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 44AFD6B05E3; Sun, 29 Nov 2026 13:36:05 -0500 (EST)
+	id 2EC8D6B05E4; Sun, 29 Nov 2026 13:36:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 19F166B05E1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:36:05 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B23601A068E
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EB3816B05E2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:36:06 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 45F1AC08E3
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:36:06 +0000 (UTC)
+X-FDA: 85489011132.21.CE935E2
+Received: from mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 5D9FD1C0007
 	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:36:04 +0000 (UTC)
-X-FDA: 85489011048.23.29B7F5C
-Received: from mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
-	by imf14.hostedemail.com (Postfix) with ESMTP id C736910000F
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:36:02 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=t6irD41m;
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=th1e26WC;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.181 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	spf=pass (imf20.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.226 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795977363;
-	b=2NBJ7vRlqOweWOwKQ23EX4DKM21sn5oJxhUVNX0ZtDUjtzB5Kl0ygsBX70chXNTTqVmN3k
-	KOTHXA+3xWkcIZAPG1qjszWBXwjyeeioutC1/U2f9YmV3Dx6M6mAK/F6g0WfTD4RcmfQni
-	tjcW4shwQBN2qzHhfwFL5pHtM/kl45k=
+	t=1795977364;
+	b=Qqv1/8Jykbe1hh54m9MOZZHDeQqwxcwIpDCAJc/9pGsQaQkZsY4uyGgxUPXjv3hKL1rhNy
+	3b3ilMfh6/fQ6GlmNxCw8z8UfcnSMuPgLHlnjuIZZ9M1qAqzn1WA9g1/mzV1jZh7w1QDT9
+	8IPnKvOT3ir74a5Wpl7qF2EGKAjaCFI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795977363;
+	s=arc-20220608; t=1795977364;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+O2GBqH4AtNpEhLN/wm8G+mH0oiuOxFtMBw4u3xFap4=;
-	b=s9bPvoyo6H7meyiUiSJt2L3a6RNYJ6mFxsnREL6pnV2v7oUtibOxkWySfoVq9TokyeIZzq
-	AJjwdjrd7cDdqgG6U9ctGM6BAuc0reHhyHk2gEfcH2xArDjiDsjENfBdNzTBHq6BhR0v/m
-	QwEKb6bFmxUJNtGa/SHulL6/wg2zCzY=
+	bh=EQXOLyTqH3t+R9+uY5VzXm+B3ATYpL9iS+B5Dh3JAFY=;
+	b=us1UdxAqwz7zBeDKIUuQmuEN7wrbcoMeoRB5JwhbvYYFluqBHJnrE3dtxMHcMchVzuYr05
+	zAraVYmouCXxSQCTdp4XrzMZl0KmCYrwphmwNNPqOtuvtAoZt6Z25+7bv+cHR6f9SrDMDO
+	sM7Dg5qsGLv65jug68PwlK2uNsNz0OA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=t6irD41m;
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=th1e26WC;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.181 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	spf=pass (imf20.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.226 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=ncOOK6JyypZCAnH3ny/bc7aTVkOBIfxVMsunmowZ658=;
+DKIM-Signature: a=rsa-sha256; bh=o9tV5SLbWyr+/CMR6/quYXiLR8FQmHMRNb0u0jBM/4E=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795977361; v=1; x=1796582161;
- b=t6irD41m/yQ3ANAZWD/N+vBzYFalv8MS2W85xyzqngqJg3ALPRIt5Pda/gw8eDmeWxXKCYxN
- 1wQ5eMTsoYSJAWY2MRFZDSYlpWTsKr3WV545qsdg8KngaOHOmOtn2W77ePpL3tRtRwaqDiQ3VEo
- ZH1Q1nP3R/KTIg20k9BLkmdA=
+ t=1795977363; v=1; x=1796582163;
+ b=th1e26WCaTGDXApWfzyEMHBAB54go8pWGFRLgsHXpHeBSkmzc0GPDwmDWGij611He/ayWAon
+ 1+tiYmMasbRE973YsisLA39LD750n++qT+xozwlkroeM6PhRJynAcJBFru0PIg6UAo9uDhF8ZSY
+ OX414TLIW6/t+4d0Rim9MmvM=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id b9f44feb3edf7841;
-	Sun, 29 Nov 2026 18:36:01 +0000
-X-Mizu-Trace-ID: b9f44feb3edf7841
+Received: by smtp.migadu.com with ESMTPS id 166a31aad597ddf0;
+	Sun, 29 Nov 2026 18:36:02 +0000
+X-Mizu-Trace-ID: 166a31aad597ddf0
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -75,27 +75,27 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6/9] selftests/cgroup: test cgroup.kill in a threaded cgroup
-Date: Sun, 29 Nov 2026 10:35:21 -0800
-Message-ID: <20261129183524.1052436-7-shakeel.butt@linux.dev>
+Subject: [PATCH 7/9] cgroup: factor out cgroup_kn_break_active() and cgroup_kn_unbreak_active()
+Date: Sun, 29 Nov 2026 10:35:22 -0800
+Message-ID: <20261129183524.1052436-8-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261129183524.1052436-1-shakeel.butt@linux.dev>
 References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: C736910000F
-X-Stat-Signature: ywkhqqm9u1uxpm17osda3sx9rybdor69
+X-Stat-Signature: 5jp3pp5b1yjksabdxpmz5e4og5deftch
+X-Rspamd-Queue-Id: 5D9FD1C0007
 X-Rspam-User:
+X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1795977362-26146
-X-HE-Meta: U2FsdGVkX1/gEwzHQc0tu4Pa9Qo5ZvA6R1XD04/zwbP/FM1OszI6OvtsLWx7aAJ8TcjK2mqixC7fr9sUb8XzTIZqG8tPo6T0UrLWuUOpZ48CC94UkYrSfnmDM92QeK2kbKE+c4t31XV69ZTutdd7lVLhwCC6U6BNSUXY9+36HiVu+gIrHp5lejOyWXsYeGS2RaVOA3/oQtoezdTw2jCY4EaGLGGG/d2se9t28DjTaSoeNpFYJveCdP1ZQGnP3Gdzrx4jlf2GM1GWxBJjnsaIIgnFR+PBpnxOltgzIrK8YC4VGAU15Cwt/F0kbvJmQYRVOGNZ+RieffeP/V4u89woOfj5vfzIvntTgRxS7IhyWx1OIuzlb04ONydZ5Db3iylWTdJ1BFmRLje7dvvSKOumu1KCJu3+0DD0SEMUZmgET/CGhgXcbs0WxxF1/TppsdYCKRQUVKQgpFETnyzLfYBk0xbrVGP90EJ5YhU6JrOaHMoIQ5H7cEzqUACUqIDL046yHixXuEtRyMGgstBV7L8tovVvmpE4DgbtnKEPYcGZXjrZ5oK/3QSeBXY8ZOtkUlAVzJZ4qjfwZdHdyckwHnIH4DHImiEN0ZRGHmH+4Q3Zs4lMOFwKVdoWE/0qFfOMnSnEg3k2rcAMoPvXYwo36KyMycVySubqSgRcSK+7VOkZlPvwslTEnNj+ItxCg/rPWQu7GhSEYiFqo6aAMyMlcjPvC/eIGAzuv1LNlnljcjBskDAWZLGxJIdXq3sLdSOE5cil8SfFdddz26JZIQL6ersPa5M/GxorVYfjf2l5rL+aVTNA1qiQZUUE+j/ahkDDYHJy6WGxpdQBw9um420eG37yqV77Gcryq5Eis4XH2TwjDUT262WsOlzIzjetnXWe7H0xXfC2kstS6dSh3w7hAZNsFxdJslJeRVM5NYRjiWsfLoh1a1rmD0xk7QTuOgFkkODXwgE9ZePEzY30ObWOLgz
- tuuPyvoJ
- yhiwylVMFjpffxthTztqpMGtQ5j9tVImpeRnVT9eGs0LtH3YMtJ2GjRSzP+iGC2Fwf/9HOX1rKBW2PEzhkq8fpzfpb5eewLwCQgD7urBIPFDiyLq3yV/rCVm/YGckDwAteKCJXESXJmwzgYDheC7IG/rveJLSqMtBRRXiWJMJWfCUGcuRqJCbYoV/BKAD++VrE3CwsA/+qRtYSr+vlTxZXXrDReIk+KNLr+3PuIU+hnq2lYcPDazD29UOyJByodoMSvxU0709U8ONJfYQKokvcojVPQsoHxPHahWR/f8M/PLAF/q4ZvmvPq6R4e7/zQBMF+z560hZ7SmQeLLTabOvePdX5qGEcMuX9Jd3R6oME+ODyF0P+9647Ve8d+NUrCSrAvqyyNIE9+C9dOGzm+T74gifeQwZpaiFcQJY+/rtxUl5yUlOj+iCxWfpCJyc5X7gS7G7
+X-HE-Tag: 1795977364-637767
+X-HE-Meta: U2FsdGVkX19TucQggzyD56jNzKnZ2Zm5Bi+6lCEKYKdVmffSRC3U30DhpJu437VJhAcDEq1azYLvpoqwUeEqzpKx/TUKOD4kvb3U5ogHJj33bAPAWyWvfJjYia7fobtM/7zW4zol4U882vBqshCN0w1us+a/tksWHh7rWK0Xp46gfvghvRHBioCiCJ683L/1henSuZthVD5MCBlQl4HB3h/Wgaa6mDdt3PVLh+mya76/24ARzX2IHyFZgTZDThLsHavx0bLfQUpVL2d1XSoGHtUsqY/Pr13uX6sxZSJ+SptidTylaMh++g2kDU/Q2R5cJamVlkFuKrK62nDKIcdJ3Hlf3hMRec1T6zlhUxES/zuacbQJmvpp9jhFlvnSNA9KCEVMBV67H7FJeS3i5Vaj105FgLfNqaLALulXL1rN4FX2jQU4sHzIQcqT1CmWaw9FxtORDLRemfK7WVn6dUUsU22vljjodGlt5IDJnHxW4I/7IJeRxMQ5yzKgQPyMEldIFjI2TF/17XhCzRnBa+QHrzANpckXPRipMgtg8ze605c1NmrMOwajbFEf0frVNgRZvSYFyKVld68y0pmyqUG+9LqODEd7OJDdxiCEHhNqFme9TE/hLXJj2eUCwJeqkgQi2U8xeUpgvXTVqNG2X6AK2qmm7B8l6iP08ruj5h3CpuRhVXxx3okIHmnNkbtfqiZECozTPLAk6odjab/DhTG7mr8lsPH7b5+DQDEar6Wn0f/usDzsRlxhopHIlXd3pASWVFdIWLXa69YTrvR1HgFsAtVBNpNaqu6WJcsddHhWvfsP11r9BEbNbo26fnhQ2ay9efPzXsGjpYQXjU5M0y5GFiTRKrASF6mrMcO+Lbd/namziPoHbav/CdUAOf0rjVWIhrheR5NmET7p7+zQ3/dV0gehT++WJw/Of3IAXJHLp1baTBW1QMzyQvnekOl/K8bcv9XyZ4Kt97gXKKkqNMg
+ 5VcfM37f
+ MkMGawStKmTpRH66I4Eru9Jnn5ZqbfTPJeSz6PwEprsWyqWUYrz6lcniMF/cyWT6FsVcT930AhwEe0SL5MS3bCn0882jUZB5gxWUYSNjdByAtisgbRLbhtUe7anID45mWRLAiMzzntiWcrhR1UJU/HJuvb6N5VQra5cK4gZCrMxiT6zW+byiGsd1Bdx76ss5YhUtDdvhdCraxkGtDs+8Iia3Rl1XlTDZICeS8HGQHJqpHNkvimWNf6N7s54xeauz/Zvs+D+W3F2k/hDyF3Q7J+PYq9Wyu51c+uv/ZYuixOqNHCDSzI3KKAnecbQepR8QbPeUNQtvrpn0czY1BNhV8rEsfxks2zmZ0qgvhAz3jjT6Sga5lXe7ov200p3E3PfyDCE5Kr+OiJMXd+k9mKyyrbvO1b1eKtgN7jhe65XmaILvezPTavMpD051dDNGI5fP0oLo78/ElaqcZxzA6w6VxoEEoRQUxV5uAjCPjYcjrVHOlDq4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,105 +104,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that writing cgroup.kill in a threaded cgroup fails with EOPNOTSUPP
-and kills nothing, and that the thread root can still kill a process whose
-thread was moved into the threaded cgroup.
-
-This is existing behavior. The next patches change how cgroup.kill checks
-for threaded cgroups, and this test shows that the behavior stays the
-same.
+Move the part of cgroup_kn_lock_live() that runs before cgroup_mutex into
+cgroup_kn_break_active(). It pins the cgroup and drops the node's active
+reference. cgroup_kn_unbreak_active() undoes it. Later patches use them in
+writes that don't take cgroup_mutex. No functional change.
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- tools/testing/selftests/cgroup/test_kill.c | 68 ++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ kernel/cgroup/cgroup.c | 52 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 37 insertions(+), 15 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
-index 756bc7193d4b..d3fab2ba732b 100644
---- a/tools/testing/selftests/cgroup/test_kill.c
-+++ b/tools/testing/selftests/cgroup/test_kill.c
-@@ -471,6 +471,73 @@ static int test_cgkill_exited_leader_migrated(const char *root)
- 	return ret;
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 73da6bfb9ebf..e16595905edf 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -1640,6 +1640,37 @@ static u32 cgroup_calc_subtree_ss_mask(u32 subtree_control, u32 this_ss_mask)
+ 	return cur_ss_mask;
  }
  
 +/*
-+ * cgroup.kill is refused in a threaded cgroup, as killing is directed at
-+ * whole processes.  The thread root can still kill a process whose thread
-+ * was moved into the threaded cgroup.
++ * Pin the cgroup of @kn and drop @kn's active reference, so that removing the
++ * cgroup doesn't wait for the caller.  The cgroup stays accessible but can go
++ * offline at any time: the caller checks cgroup_is_dead() under a lock that
++ * removal also takes.  Undo with cgroup_kn_unbreak_active(), or
++ * cgroup_kn_unlock() if cgroup_mutex is held.
 + */
-+static int test_cgkill_threaded(const char *root)
++static struct cgroup *cgroup_kn_break_active(struct kernfs_node *kn)
 +{
-+	char *parent = NULL, *threaded = NULL;
-+	int ret = KSFT_FAIL;
-+	pid_t pid = -ESRCH;
++	struct cgroup *cgrp;
 +
-+	parent = cg_name(root, "cg_test_kill_thread_root");
-+	if (!parent)
-+		goto cleanup;
++	if (kernfs_type(kn) == KERNFS_DIR)
++		cgrp = kn->priv;
++	else
++		cgrp = kn_priv(kn);
 +
-+	threaded = cg_name(parent, "threaded");
-+	if (!threaded)
-+		goto cleanup;
-+
-+	if (cg_create(parent) || cg_create(threaded))
-+		goto cleanup;
-+
-+	if (cg_write(threaded, "cgroup.type", "threaded"))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(parent, child_fn, NULL);
-+	if (pid < 0 || cg_wait_for_proc_count(parent, 1))
-+		goto cleanup;
-+
-+	if (cg_write_numeric(threaded, "cgroup.threads", pid))
-+		goto cleanup;
-+
-+	if (cg_write(threaded, "cgroup.kill", "1") != -EOPNOTSUPP)
-+		goto cleanup;
-+
-+	/*
-+	 * The refused write must not kill the child.  A SIGKILL from it would
-+	 * end the child well within this delay.
-+	 */
-+	usleep(100000);
-+	if (waitpid(pid, NULL, WNOHANG)) {
-+		pid = -ESRCH;
-+		goto cleanup;
-+	}
-+
-+	if (cg_kill_wait(parent))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp_wait(parent, "cgroup.events", "populated 0\n"))
-+		goto cleanup;
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
-+	}
-+	if (threaded)
-+		cg_destroy(threaded);
-+	if (parent)
-+		cg_destroy(parent);
-+	free(threaded);
-+	free(parent);
-+	return ret;
++	/* ensure @cgrp stays accessible and break the active_ref protection */
++	if (!cgroup_tryget(cgrp))
++		return ERR_PTR(-ENODEV);
++	kernfs_break_active_protection(kn);
++	return cgrp;
 +}
 +
- #define T(x) { x, #x }
- struct cgkill_test {
- 	int (*fn)(const char *root);
-@@ -482,6 +549,7 @@ struct cgkill_test {
- 	T(test_cgkill_clone_into_killed),
- 	T(test_cgkill_exited_leader),
- 	T(test_cgkill_exited_leader_migrated),
-+	T(test_cgkill_threaded),
- };
- #undef T
++/* undo cgroup_kn_break_active() */
++static void cgroup_kn_unbreak_active(struct kernfs_node *kn,
++				     struct cgroup *cgrp)
++{
++	kernfs_unbreak_active_protection(kn);
++	cgroup_put(cgrp);
++}
++
+ /**
+  * cgroup_kn_unlock - unlocking helper for cgroup kernfs methods
+  * @kn: the kernfs_node being serviced
+@@ -1660,9 +1691,7 @@ void cgroup_kn_unlock(struct kernfs_node *kn)
+ 		cgrp = kn_priv(kn);
  
+ 	cgroup_unlock();
+-
+-	kernfs_unbreak_active_protection(kn);
+-	cgroup_put(cgrp);
++	cgroup_kn_unbreak_active(kn, cgrp);
+ }
+ 
+ /**
+@@ -1688,26 +1717,19 @@ struct cgroup *cgroup_kn_lock_live(struct kernfs_node *kn, bool drain_offline)
+ 	struct cgroup *cgrp;
+ 	int ret;
+ 
+-	if (kernfs_type(kn) == KERNFS_DIR)
+-		cgrp = kn->priv;
+-	else
+-		cgrp = kn_priv(kn);
+-
+ 	/*
+ 	 * We're gonna grab cgroup_mutex which nests outside kernfs
+ 	 * active_ref.  cgroup liveliness check alone provides enough
+-	 * protection against removal.  Ensure @cgrp stays accessible and
+-	 * break the active_ref protection.
++	 * protection against removal.
+ 	 */
+-	if (!cgroup_tryget(cgrp))
+-		return ERR_PTR(-ENODEV);
+-	kernfs_break_active_protection(kn);
++	cgrp = cgroup_kn_break_active(kn);
++	if (IS_ERR(cgrp))
++		return cgrp;
+ 
+ 	if (drain_offline) {
+ 		ret = cgroup_lock_and_drain_offline(cgrp);
+ 		if (unlikely(ret)) {
+-			kernfs_unbreak_active_protection(kn);
+-			cgroup_put(cgrp);
++			cgroup_kn_unbreak_active(kn, cgrp);
+ 			return ERR_PTR(ret);
+ 		}
+ 	} else {
 -- 
 2.53.1-Meta
 
