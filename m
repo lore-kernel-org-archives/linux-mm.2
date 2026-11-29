@@ -1,91 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E522606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16AD9606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQxQf2sE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDtNFgcO
 Received: by kanga.kvack.org (Postfix)
-	id 69EC66B05B7; Sun, 29 Nov 2026 14:14:28 -0500 (EST)
+	id 936876B05B8; Sun, 29 Nov 2026 14:14:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5DA8D6B05BC; Sun, 29 Nov 2026 14:14:28 -0500 (EST)
+	id 90E1C6B05B9; Sun, 29 Nov 2026 14:14:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 516306B05B9; Sun, 29 Nov 2026 14:14:28 -0500 (EST)
+	id 789436B05BB; Sun, 29 Nov 2026 14:14:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 22E946B05B8
+	by kanga.kvack.org (Postfix) with ESMTP id 4E7596B05B8
 	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:14:28 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B3F931608E1
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id DEE411C2B4C
 	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:14:27 +0000 (UTC)
-X-FDA: 85489107774.14.3E8F0DE
+X-FDA: 85489107774.18.AE749BC
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 1FA09120009
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:14:25 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oQxQf2sE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	by imf14.hostedemail.com (Postfix) with ESMTP id 4EFBB10000C
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:14:26 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UDtNFgcO;
+	spf=pass (imf14.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1795979666;
-	b=d1fd7sAfYKAQe+ddmRgKuy9DwZd9aQ4iTnER2PDM1DOK4AQ03mXgKaeR5oUIxx9qZ9OaRP
-	Da7xCc5QFcJTLefxLYiHnmiiWsIujHJC/1n2PdBmDPhuR+N07vkbyBS809LQWEh6pYQ0kb
-	AJzik1IlDuz6PN+sYZyPdaTP9kTroA8=
+	b=DePt46XQ1ZdgCzvsMSCm8h+cxjvGgbZe7+nVwowLg7DsMoPIajeMyGGR5Re4cmFmmj71w8
+	ikZMPgKWthA7Pq5tUsv9OLOg34Uis2KK4Ir3qQLSQok8wy3SDgmuEREX4UoCoSznjRvlIs
+	QrukjM3YIV5nhrNpmbTqi9tjOL72peo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1795979666;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bdRKRFKagh7ahfwk2gV4n/6foyOOG7uiXbJX19kNPyY=;
-	b=GDIGpmayxl6xM4lCp2tePMAJdQBgWGwgtVduMxqISeKLMcZI9boVVW5OhT3PxhITC0faW/
-	EIW9WAmVkqrE4sN7j9gEv6bJiBhonJcj78VDhQp5wYA3CA0or0NZFfelgCW42YXNDZyByC
-	AhKPBom4UHme56jL/ae8VVQ0rmRjA3A=
+	bh=IxWeI1AnBPXcFCHBx5zggfRRWwnTXk9JMFJgB2yNHlM=;
+	b=KqCup6zkDudqe57Y/hBcPfwdjpAaM6vcgJ9MzzsQq1vh8bEpsoYgHkqH/bE9rRmqDbv/To
+	09lAJ/bTiwUj4u9zKvBRAxCjRVo/8CvYrjXZ7OhXhLqMBpoRNWyGBEyttAU5LhGwPISgYZ
+	cF+Dn2At5h1Fe9c5nW7ExNWz6zhKeVg=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oQxQf2sE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UDtNFgcO;
+	spf=pass (imf14.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 13ACE429FA;
+	by sea.source.kernel.org (Postfix) with ESMTP id A334743342;
 	Sun, 29 Nov 2026 19:14:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C711F00899;
-	Sun, 29 Nov 2026 19:14:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3C41F00896;
+	Sun, 29 Nov 2026 19:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979664;
-	bh=bdRKRFKagh7ahfwk2gV4n/6foyOOG7uiXbJX19kNPyY=;
+	s=k20260515; t=1795979665;
+	bh=IxWeI1AnBPXcFCHBx5zggfRRWwnTXk9JMFJgB2yNHlM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oQxQf2sEWnxp/1iKVlesAZC9ELuRV7zk0sjzdbfYgST0fKdwErGvlPwoWs36b8lLv
-	 xT10lgOXyl5lKWSYH11H3HTufbgTAbegtcTlmQhZTfl/gSZ0GaDhEcyUMHrMNWDons
-	 rPBQZcQeznxE2+EOGR1XPBU0gIGYXfLvHNN/Jth5MZnH9zvWwf9gfV+aEyhbUj10DA
-	 5lDIDm/zYgMupSk0KS14GYBptiRzdMNltQ6BFThL9fQ+iU2zjtF5z9GcEKD9dv86Xu
-	 IBmCKQtf4/gxu2Ips49eny7xq1u8gM3WKsn1xMlXcNzQPCbLxpqZghnGrLs9LyReBS
-	 6t5bKyr6bkMww==
+	b=UDtNFgcO5P46CpFhkDjkdZ7cs3iCXrTvmiFnH8dYhjuFSMlWL35N2iPpU/ohapnMV
+	 QI55HrgeOJEk7FvvAhK1cI+B4iRLWOXmv68Lu6VEka3Vs8mm53AOkHMWs4heezBmaG
+	 ItkvNdt6DtHykaHv4qhpgswPo0ocqnhyLEGKvVycYeYZB6mqZGliQYRsVLlX7fIICH
+	 KcM5lbK/4kBxB7ERK9Smtfv9VIe9Nh2GtZt1g2tP3xykr4TAAh6ssNTIOgWhl7nzfa
+	 +qJLaWolY3xqJkdKR/FYluW7U5DMBiI7nGqf6WbVWUXNZX0o9jqWqG2P5T/aWkKpgW
+	 Nru6Ebd9tTGQg==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: [PATCH 1/7] mm/damon/vaddr: advance migration attempt in folio level for filter out
-Date: Sun, 29 Nov 2026 11:14:09 -0800
-Message-ID: <20261129191416.92575-2-sj@kernel.org>
+Subject: [PATCH 3/7] mm/damon/vaddr: implement sz_filter_passed for migrate_{hot,cold} action
+Date: Sun, 29 Nov 2026 11:14:11 -0800
+Message-ID: <20261129191416.92575-4-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129191416.92575-1-sj@kernel.org>
 References: <20261129191416.92575-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pzkifm7jzdmhrrqbmpxqi1n6fe5w1p5c
-X-Rspamd-Queue-Id: 1FA09120009
-X-Rspamd-Server: rspam06
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 4EFBB10000C
 X-Rspam-User:
+X-Stat-Signature: b7arkizd585re37szskr4dqtaozrttid
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795979665-363953
-X-HE-Meta: U2FsdGVkX18Xt3nMpBASDWxSrqjNrVOUUHd8lISPYIj/NB72RxNBMfaahPD7ixy+nlN3vh8JYoNOdtsMEew5yFdKsNeS1HX8JU6lbEOOFIp4kWY7Y2ir5BsCf0+szWr1kaPoaU5X+vKkIXd/rG5XgG32dNKSSKT7bNmkCHsJfCSebbH1AN3N/xuvQbmaQcm3RkEZodscfMeNEPZv6/R77Qi9JnJYMI9J2ZhW7yjWx/oUhLhlS0ErNfolIdaBdRD0RSz2M+8FuAenjcGk7svXfa22r75IkO5ykxFBlHf7GAdWV4HZxhht+NdyyPOAIQEDCFFTSKhx4z7SJ4/l5jtG6EzDtuzanxKXe9xOBB8fha3rSjVLCKZXh2v2f3KkeYR1Vr+aS+Rkn/kj4J0ma0tuQTfnQFOW0vcoOaTNP1FQqP893xtYPNc0/ESZRAeHHxH3NEX3tvSAgwr+b0u5Vjw1eIV3lXn8a9YEvYfLo6EFe3yBhvLTqGQg64BC+Pz4LL2icwa9SB/G16Nr4JbexlpM+FFbpEmYFvrG8d6MWhNUpsHLjVfXGk9UPd9uWwQHegFq0jg/oNI8S1PKaepkRjCVMqKct5v9zL0S8xJ8YkxMg6MalSL3MTLHKrGNJyyFcyT9qZ+ZLMMU7GiNxAfmwwbYrsUzRmXDPjek0Dz9LfWyfDhcj9CXnmWUGExOhXgJsZ6jxrRwNsR+SP/Y45qE0d3ZWMtcax6K8WcSd4K0yXJkc5xeSJ5r+x0d7gkUM57P+uVT8a7CEvmp5W17YK5RozZ76CAr6nfMWlM4TXUo1KuI4patMHJbhcRZ1kOCfdM9WgghFassuBlqu0prE5ua28iLQ0KvJyWV+l9yTozhVgd8lHZeBlaoMdJGyV+fxKsYgmOKU5QJxEHlnmlk/wgyqAzRO5pBmxHztKHOqlNpVVs7OYZNy+1LB8TiI9FYA9xLGs7iwcoN6vx5yfrOAcvWoyq
- ot65pdd2
- JY9gydptlq/H1Ljc5ViQh7Kyw6m42DWEUNMTpTzN3eqHjRwFhYYkCER9vih/lfb01AEhQlHo0j4GcoB5n+j4/bqCCTWZAEqwHTG2vmz8968xwnc1P4f8n1IHHONZmO5TMXuxLNAMOQs5/HeUFyxXkZpxx6CpP0HvlWB6tXXVKxILTBS4IhUgqzeZx/RwBU/rOuAcedTLJxrBauUrgSw7SsRP7ptImBbHiPFWkAibwCOIIj2EbvJlx9ZRaQ+eylsrQd6owl0wOH67/HS7K8jowpl7/NuTAG/5576RuQzxtPhU9vBwbI4h+SacDGICnEafi6trNIXujb6sE/CZQQcOF0jcRqkfLUYlF7AFSyISCRRUmk8sGSbIDSNxCCaxsSJNG2+R1j7h+GI6FSB/94arGCfXbC0oMH8+ha+s+FnBmxf+2SdxGZeyMCFG9vM0yoJ2V6qr/wa+xPE+1fw23CSuFpWok8J1+QJWihvir6MEgmo8NigtzGRJrYL/eV2qMGYvwEHEivKN7Me8j7P8=
+X-HE-Tag: 1795979666-909847
+X-HE-Meta: U2FsdGVkX1+TqE/EIQ7fc7FlV7CxgRfq/xudU3P8w4bRrK7oSNG7/DWDPwJLi4nGqYZ2nAWWtE4y53k6hyzWXhffGOyb2qTilBrSOIpQyCoBLoXM4nCQMcsVnv+fcdhGs3wsCRNmKeDRvtjRmwEKECaUipuQrg+11VdiyeO4P990ZGp32+TCbRKlmtMvzRZDMPEkMeV1d20sZGv8Sl8X9hI3gGLwA5bMm1ZCI5ROaNCp8MosWqA7+qWnRKCz9dtVCdObK433ibuxiDh4CwZdgqgYdBagW+56BcOG137+F6+oynFznffzDFoTXnwxFdFRX0QVq6V3SvJwXvYu1OHlE/dz5MBNrd7EnuTnvvw/UlUtqFqMpX9MochR7B0H2KBHinBZ0vzuxVOpsEbMZNzIZVmAzXr60LTEGOAHmZJ7wZdxkQuWglQCIh9+XdTy8a5NzDuTi8Pxj+N//LDpcQ5M7TyOBvv0NatVq3xUHc66pGRmwz/XRr1G62HOya/0nSQHGOWiKnjgq7CpHZKXdHFo2YODFTyB0xETtIsHCinc42QecxjMcI7HEjO5RH+DXVwbu5laM7gZ0T0WK3C3355cCqV4IIMIj+NX6T92V/GgtZhuulZChsyhNTX7UUPyYOKEqRhHEtz6f6Qm6seEB/wjzzHG6a6qqMDk6MaIl6718v4kRB9K73EzLqvcN42GG0LkXvjbQA6QdaA8Vil1oR+5Ib15viEhDdu9zImkR0hAv1k5xuFcoiDdxoWCXt9qsxwoNFfQmaP6GAXRGQGby6jP/AfTyeL7YF7HoI6Lyn/Mxou3unxY4l6Emgvj9VhbMYIztTj1aYZY39vyCcbiHw+WhoCegeJbSZ6MaSvVrXfql3wca4P7XoebFB4WRJcfcgI9SFzW/iZhRJGO4CVuVJ0qLJnHe+gp7RyZn1x7foZRxoEFaVXD9/JWpygzXIUzYe40h/T3LRAMOR7c6QBeOQq
+ 8/viL64U
+ hWcz7O50W5rvgAFiyeuKZMCqgRWdB5oWoAVq8oDKBV/J6hA0Dd3nLIYEbPNQzd1Mrk+JN3B8GeQhCk6F75DLAfndF/bXi5TPHLXsmQVWhi01RhulRxlZsMK/I6/LMXkbu2Y47KD8AOm+Ws58PgOFyKVuxbKGdY2NgJDT3zhZK3NqeS9Z0BGm23fUJNrHwZEAomC43xIgVIigX+NyTu2dX/Yuag41PoQBVYkl3COFGh4d0iBY+P3LfRmqL4lKyoBJGzYsFbLNd4iPybBfcNrzkL6nvl81SWWz8UWAXeYjFLWI49G3qVVRCHKrJRIIjbUxVw+P9zWMdpdKPDHZCiYYnYwj8nsAdjfjIwHI43/uhZIbX3MNWN7t32pe3IdxJgrB16FWXbkA47a5McNKBj+aike/mXrMID0pvinwVfo+keRuglNF2vG45Z38ErNY9ih7sGcM0U5kbujnbQYXPtWLDqv8cqY4jnIRxiA+43A+P/kdQsn0abNsVWNq7YxDstwk+kN3fa9xOLphZQ+DQKBgyOb2XhjGZLH56oJNfv9hUw+UYC9vgJqWGtosnRWeZSqo4HKs6
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,41 +94,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-damos_va_migrate_pmd_entry() finds folios to migrate under the given
-pmd, using a loop for the pmd address range.  The loop advances in page
-size if a given folio is excluded by DAMOS ops filters.  DAMOS ops
-filters work in folio granularity.  Hence it is more efficient and makes
-sense to advance in the folio size.
+Support of DAMOS ops filter and sz_filter_passed support is up to each
+operation set.  DAMON_VADDR supports both for only damos_stat action.
+It intentionally does not support those for madvise-based actions
+because applying filters could make it unnecessarily complicated and
+expensive.  The vaddr implementation of migrate_{hot,cold} action does
+support DAMOS ops filters but sz_filter_passed.  There is no real reason
+to not support sz_filter_passed.  Add the support.
 
-Advance the loop in folio size for the ops filter out decision.  For
-that, do the folio size based loop advancement offset update before
-applying DAMOS ops filters.
+Pass the sz_filter_passed pointer to the filter applying logic and
+accumulate the number.
 
-Closes: https://sashiko.dev/#/bug/linux-67c34df7-6dfb-4e18-9ce0-0d26915e5785
+Closes: https://sashiko.dev/#/bug/linux-986e8b64-8e65-4e32-970f-4d3ebdf8206e
 Signed-off-by: SJ Park <sj@kernel.org>
 ---
- mm/damon/vaddr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/damon/vaddr.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/mm/damon/vaddr.c b/mm/damon/vaddr.c
-index 750e643e020f..ca7ce9bd96e7 100644
+index fd649cd335c9..170f77f74e84 100644
 --- a/mm/damon/vaddr.c
 +++ b/mm/damon/vaddr.c
-@@ -883,12 +883,12 @@ static int damos_va_migrate_pmd_entry(pmd_t *pmd, unsigned long addr,
- 		folio = vm_normal_folio(walk->vma, addr, ptent);
- 		if (!folio)
- 			continue;
-+		page_idx = folio_page_idx(folio, pte_page(ptent));
-+		nr = folio_nr_pages(folio) - page_idx;
- 		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
- 			continue;
+@@ -776,6 +776,7 @@ static bool damos_va_filter_out(struct damos *scheme, struct folio *folio,
+ struct damos_va_migrate_private {
+ 	struct list_head *migration_lists;
+ 	struct damos *scheme;
++	unsigned long *sz_filter_passed;
+ };
+ 
+ /*
+@@ -849,6 +850,7 @@ static int damos_va_migrate_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 	struct damos_va_migrate_private *priv = walk->private;
+ 	struct list_head *migration_lists = priv->migration_lists;
+ 	struct damos *s = priv->scheme;
++	unsigned long *sz_filter_passed = priv->sz_filter_passed;
+ 	struct folio *folio;
+ 	spinlock_t *ptl;
+ 	pte_t *start_pte, *pte, ptent;
+@@ -867,6 +869,7 @@ static int damos_va_migrate_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 		s->last_applied = folio;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, NULL, pmd))
+ 			goto huge_out;
++		*sz_filter_passed += folio_size(folio);
  		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
  				migration_lists);
--		page_idx = folio_page_idx(folio, pte_page(ptent));
--		nr = folio_nr_pages(folio) - page_idx;
+ huge_out:
+@@ -897,6 +900,7 @@ static int damos_va_migrate_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 		s->last_applied = folio;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
+ 			continue;
++		*sz_filter_passed += folio_size(folio);
+ 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
+ 				migration_lists);
  	}
- 	pte_unmap_unlock(start_pte, ptl);
- 	return 0;
+@@ -975,6 +979,7 @@ static unsigned long damos_va_migrate(struct damon_target *target,
+ 	priv.migration_lists = kmalloc_objs(*priv.migration_lists, nr_dests);
+ 	if (!priv.migration_lists)
+ 		return 0;
++	priv.sz_filter_passed = sz_filter_passed;
+ 
+ 	for (int i = 0; i < nr_dests; i++)
+ 		INIT_LIST_HEAD(&priv.migration_lists[i]);
 -- 
 2.47.3
 
