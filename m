@@ -1,77 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F52F606A329
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B021D606A325
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:07:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ia5mW5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQETh8qb
 Received: by kanga.kvack.org (Postfix)
-	id 8D9336B05B4; Sun, 29 Nov 2026 05:07:02 -0500 (EST)
+	id D6DB76B05B5; Sun, 29 Nov 2026 05:07:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 889D86B05B5; Sun, 29 Nov 2026 05:07:02 -0500 (EST)
+	id D45916B05B6; Sun, 29 Nov 2026 05:07:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 778CC6B05B6; Sun, 29 Nov 2026 05:07:02 -0500 (EST)
+	id C5BC76B05B7; Sun, 29 Nov 2026 05:07:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1C0A46B05B4
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:07:02 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8334E1605B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:07:01 +0000 (UTC)
-X-FDA: 85487728242.15.160594C
+	by kanga.kvack.org (Postfix) with ESMTP id A89766B05B5
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:07:20 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 435541605AF
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:07:20 +0000 (UTC)
+X-FDA: 85487729040.21.5BE76DD
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id B68E4A000C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:06:59 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J+ia5mW5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id 73E2E40007
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:07:18 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SQETh8qb;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795946819;
-	b=AwhajPu001L5mGeu0AE+bT67l/ATIai1liLrJFJILKbx3rYOmc87LkQC0Tlzvfpd3uxSGi
-	k0kJErT7kkVJBcdeXifRvzWGgmirwFQBmFkkDNg6SlOtSnoiCagnS4m6v8LemRikHNhp6p
-	MbGlC4IIVMSssNgepBaOBsMeF63nrls=
+	t=1795946838;
+	b=7uPeL0/zXutfv+BMaPV9apbbA0xGTrzXPJlYWZ+XJQUhovb7gLmehFUSzwrmcf+SAf++1J
+	5MCzEef37LrxOCakyctA15WF/+/fGqdZ3TpNuxzmf2DfdY6y99M0SGcSiHvNDRMg+WTydb
+	CxLxh1EV2Yey8ZIV5KjcTe4x25cXBTg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795946819;
+	s=arc-20220608; t=1795946838;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
-	b=sw2u2uSnLOzEDXmbZRIbzlocZCH8u55RWrj83qaZgasyrqRwd+fqZ4wvzV0E7U94GX8SZg
-	3XBgpBf7RzTGMFG34WNJKOuZjmKfetjs88YbDABSM5f37G/TiQleQp1HpkPXiuSXqVeZv3
-	jdz2VH3jJL9CmqY1NkBM5kkFGoYFtNs=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=ZyJH1WYiA6kFmRfcWOxojPnW62gqYp97bfOje+XT3hE=;
+	b=zwTM3x1+VBrBrJKpasRfua/d8RvDssVZ1BfLc6xLGakgNo9Qy9If1mARRFuvnkqcvKy75K
+	cZif1fLc5BkwEYbmR84t7sRtxVb3qBGORRxF4J2MXdXZuWMp2hnP9TfWoxLKA+RvXC4duF
+	okenq+2oKN4nSiYlYqQVzTTuB9GpEd4=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J+ia5mW5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SQETh8qb;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3DB5C61137;
+	by tor.source.kernel.org (Postfix) with ESMTP id 03FB860F36;
+	Sun, 29 Nov 2026 10:07:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1E81F00923;
 	Sun, 29 Nov 2026 10:06:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690F11F00899;
-	Sun, 29 Nov 2026 10:06:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946818;
-	bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
-	h=From:Subject:Date:To:Cc;
-	b=J+ia5mW5otAU7MyPzod8/bA5dsLr5kr8wByQpFjIfLb2268Yo+FhqRv5a3RlkMukL
-	 zC38WNh+daOhPhTmBotadGioCH2Chry0ySzZknhVZSSdZHNkHqp0htTHLxr6pLiuz1
-	 zo7DwyQ9Zb96DFyGyHH/5A8fWSWyUdXDzfDE3mqcYQl0ckXYriyPhwvvzSCySSAeFx
-	 GX3w/ae3qqcE2YC7SSGSz3VP21v3jQsA2Ar8FIcn9ATI8yzKPy8nHi5YZ50t+XHWqa
-	 uFUVOlQc5m9t+hUnzBhXtPAS+eih0G2zlhVHuG3vqAsJUjgQc+IOjXpk2KjNSRUOPd
-	 VQL3Fa6fSqA6g==
+	s=k20260515; t=1795946837;
+	bh=ZyJH1WYiA6kFmRfcWOxojPnW62gqYp97bfOje+XT3hE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=SQETh8qb3eHCob/9TwAxdQwpIit3ct2e+hB/ck869pLEr8N8b7gFDUaBa8skbubUX
+	 l9oWzqfCX23F7ns/nuFlchqxK6DPojPA1VnRsE/GLyCDx5pIHIAb2/w3SDWtXCBhV1
+	 iYuegks/Xmceob3boIMK1qGJeobFlvwUeVelRbO7+ssqa4rXmvhRvYPeB2SFToIUC6
+	 uwbDPZEzWC8k6DMhnp8p1k1+jSeH01SWU579Gyqf/rBLGrY97EytFgyu8NSxeth4vw
+	 QDJlm0RHibkgsjLIah/Ct2/B8+5kIwG2seM8ptRQQdWEESqeMIoornEf6VQ7xIZy02
+	 h8i47Jswx1xTw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 00/32] mm: various (urgent?) fixes, part 3
-Date: Sun, 29 Nov 2026 11:06:31 +0100
-Message-Id: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+Date: Sun, 29 Nov 2026 11:06:32 +0100
+Subject: [PATCH 01/32] mm/shmem: count only the swapped pages in the
+ requested range
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBG4asM/9pAJqUKuYqIpMm0nS5UMioF8
- e6l7fLxwTtgUlUMkQ5U2dV0nhCJG0J+pukhTgsiIfjQMrN3d32LjXmuMl5c5znlcC1t6QIawlL
- l54jUD/+27faSvH4fOM8PETI3DnAAAAA=
-X-Change-ID: 20261110-fixes_core_3-701ac25d6d72
+Message-Id: <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
@@ -118,29 +118,28 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- Oleg Nesterov <oleg@redhat.com>
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5601; i=david@kernel.org;
- h=from:subject:message-id; bh=RkWNuf9kjvb3RhG8rxHT33CNZ/Egi2UyQmrt5tqJe70=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2rPSJocO+dmy22Vq5GFH5nfZh/LjnziMym4TaGpU
- 3olV6dFRwkLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABP5HMzI0DdJTyJr2wGW6CN1
- X39cMhc1SHvz/t7S0kOVL1REs1uF1jJ8j58Ze/vg4t8TpNY2n9sxVfsR54YTmpa6a1m1HISVNk1
- kAQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2214; i=david@kernel.org;
+ h=from:subject:message-id; bh=ZCU7/y7MvLJpu4yd6uwekoywpa5Ayt40GV9BCRjTR/E=;
+ b=kA0DAAgWx+nLGEVVu3kByyZiAGsL+Sug2w9wKWldAr8ewxQF4/SqsgnhtXbhPrS9iQryF7Wv1
+ Ih1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsL+SsACgkQx+nLGEVVu3n9qAD9H43t
+ 3VoilWSxMawjj1slHrlTfZjkDD45Bd4U2j/O6ZwA/2JCR5yAizje3lZ0RbDfDkSWPrWp6x6segx
+ aeT6HRb8F
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: hruaczbshgceu49zygydybxb97waoddr
-X-Rspamd-Queue-Id: B68E4A000C
-X-Rspamd-Server: rspam06
 X-Rspam-User:
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 73E2E40007
+X-Stat-Signature: dqk56c8qxm9hqausobxjzq53zq45hcd7
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795946819-65128
-X-HE-Meta: U2FsdGVkX1/kUzSTseecFzuEDjWG5BfOC4490MTqPV4bmAPtBKQASkxJNzORJ85I9bsmCsmI9ZyR9WhKv32la6carI77dc4Ib7z4rvWf9vFTPU9nh0eqYcZak2C2AkhDCltAHJXHYOAAUw8kgffJ2QaiF3heledfa59Tb7Q1pA+z48wm8eInuYRBkKZ2MtTBO+t7JQxlAGq+tjkuumhGq8siarmLdJKNnnUOAU8PX6aGzlBi4yIJNSlW26rXBE/0oPY64VNdnkHhUm9nnseq4oT/U2TA/BBtIKCxAe3GVDGeqoIKXdZWAUJIrsGfMqhBTF4ps4lIHlWSyH9o1ygNDDy4IsWceRyZ5bOETZaZsTj48Jcf/4xbxN+LV/pTtsoZj1otU9tzJFQpH8eqsc9TPYvwqebzqdgufpV0V3p5QJzmupf2zxNIVDZ1lmq+Srw8bBWfz++ZqlcOczw0nmBTIH4qlsS4t1W50t1wXmegZBzPd1dTAzIP3ZVTwOz7TKw/Xe/WL0bcqp0A7Gjpt51tTOUbDFip2yBx7pbVMDc+pnSUPfGdz78Sm4NJeL3NPi9svGK+Dzx7LKSWxXsCr2AiSLymaav14WRH4kYt0iXOSFz4UKLtVep8PRbKHBovU1N9msw/gxxivMfbACv7q66HwlxtXxrZgg73wTQ55S58zr2wbztaT6ZJvy6+re3uWrXKsuxzhYcRovNGecFGD67WxI8aV00fpreQ0/Ixc0dePVxWMuAyfhYJcxc4GA1HTIf91vdyGLtP2ZKdT54X5WmFZzFt8u5Z9l0VUH/Zy8fp/tT4d3qFtTdZQqdrvwe9LWikLB/ud4il5eJ3yCbKm5kIb5vZQ1XaF7SAhnzJUGaNKVRj7fXa1B24QJc+Rg+NniT6iI4Q9mxhFfzzNQrnAYXlxw5Iixc8Ozs6QyuZUAEmtsxG2RYGbR+cOZx3JgD5SaCLTDSqB19vfacuDXb6SBF
- BFYpS5l4
- xo+ZCUc6xV0EQF4Ep4bH0U00oIEBpwfmriT8bmLvkSBu6eU5SCBfnC2D8wlNUejybh95YACrlY+hHDCbyPD0X8RO8ZOWQIK3vpDiSxuBwDnLJGCwNqu5Mhp7/usnt5r3fmzKN6cDWwGNNb0bgJl3NRFhCJK2ChgdhuslSpQuoHhqFOFTaSNHncIVYi/JIgQCnn7tO1PTZtVrKv+ZDe7Wbl3W9jifscZMEaFSVvkKgCgoVSPCUqKARoksTEfpSWpyw8a5Z6F5z8Gf7+zxs/uslkmVC6gMhFdcQml04yAbWK3WmZtTUUzs/f0iQMHOGd5ob+zMyj4ZJFGNSBVFP6wzqfAUZD+4FT45JC0rIIvUxnlqk5asM/z8hWz6Zpl7PtMc9vqFr1Tby+JRAWjBrrfFiUx2a67YH+GpN/5nANP7J0o0nzgr/jpJSZW5xrU9UX1TBEcuIzMHfwf9Nwnqjd4BNUzRoDYPTqwN+xhTglz4jAFoxml9haXvrBrCOV/RqqUh2wPQSprqcNnFE3/c9fKhAgk2h8ujfJCS+7rVpo2aGFxcOSyDzFJaciFgVSESDC96zqa8Fk6uo9ON+mkI=
+X-HE-Tag: 1795946838-254149
+X-HE-Meta: U2FsdGVkX1/NEbNpU0qvE2+KSDDz0gvBN6tgaAVtjtH3Isu3Kg+Rr9DcsEZBQkY3AL+tspemMxrYkiTP9WyDv/2a+Ucx9c05I4lbq7ja+RzdGeh+p81qi60Mepylh2GQkKv1IFF07qkbtodcM30GleUY7x0NE/H7HNvigYIkKs99zGmnKA/nclswvNfx8ybOhNiOeLBEBTEKkvvhL2JR0/O8adBTOChL4OEm5nOHKSj7pSVOl49p2Z89dDEybwUo/lRihhMp0V7pIrRHJmO+3Pbt+wNb4iXtTJYvGczmSsZUxhYvb7GhzAzUuOsZBAkW/+8c+CBpalQvs5LChcXdiO5EnU+sbXAFiQl52zdY2IccBk52JFTsVpkaiKTuaS0lIo85O2dSODiSNqgCNy6U1kuS++TDuWcPt2PWM+yx1UjI/r4P7AJbNhN4rlvKyPDi5MmqM6IW+wlrHVnMm0dJXO1NXuA3pR7WCZR9Tn84okgFINk1Bdal3LZh6mcYgaQyBiZxSCg3VSLkJBuuJy3dbBF7KKQidpobNRd+9Mf88v5XtG79UE+4lQ/itKgZg7jnQStF7kzlESDaiCLEMVrcQ8OCeH/rEX98bjFBhwD1GeqcdKrd/x66TcJZ9OmEvczcpGto4hNyeY+xdXHUDesQZXWijbAxYuh0S8OS6qnvjfeOQ+pUL+yF/gP1MkhGbXEn9nBmyXy/XcSb0ayBXgUu1ErmTZJvPWE0+pldcewaJv9A9NiAM92E+aCeAp3kjtGqS7zAzamEepWMBjK8jStp3CDv95O75ZHxDchOYTVNkFhayPaJdZbZvw+qKYuvFebC6DYmEjMNg4yNyoS9OoZhKiUQqFnKtSvbs4dIeikofRdSqwsruyfWkCHfmstVelIo6spikch5HDaRMa46hgtMGJDtr4dnVrzsjGBQ8+y0fzj/p/J908b1h1bIzPhEHWF7L6J0N894Qxq1mNeWmEq
+ 1LkUGo86
+ fvm5HrIV2xQWCwzlXYLs/XMyrQ1IdXCXxwnPmV39Iu5AuWILHGioOkWLiFMZ8rm+4gZrFPKKU4m84G53a+pklokg2cYqp6ZeKCSU1JDau9jAtcFQrwnPP3mN1qgrgaMBfgktaymkWuso3WfT77DOoeJRh/Tzca1WWm6adWUnyhALPpfSZ2bgEpJyXEgwaaNGF6GPYWTIhXr3/B5PkvCkaudsFEbxxdmJ+v9OwBLmDEbuZEx3fUT9tk7QysWag5JYgHeyGXcvRgrSQ2DnCe6fZwpBRbviMdkkC8Ij2VyMzR7VXSgZuyZusC0vwEeG2HmOS7DMeXVClB3ZtjNXBmIk3oj8t5+4wQY8JYwvNRNVpMxOkBQY3uFU+sBFg1KVaAVIkudsQOZP6qdxk0/peAyoeYE2qYez68ASuTJ9RNn2RNsMowbsKC8Ski32ZIlpjAkbkfN8VF2hSDamwXrAun7wZ2CqjBER+YU6dmAliOGT1gakxbr61yPfxxTkjU007eEIypPD5ddB8d1Cs/Tw31it8+onoS6e8J+HLdYcY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,125 +148,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+shmem_partial_swap_usage() counts whole swap entries even when only part
+of an entry falls within the requested range. Further, when a walk
+starts inside a large entry, xas_pause() can resume beyond its end and
+skip subsequent entries.
 
-this is actually part 3. I didn't indicate part 2 properly, and it
-caused confusion for people monitoring these fixes :)
+Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+smaps_rollup, especially for private writable mappings where the
+function can be called once per empty PTE, but we can also undercount
+it.
 
-So, here is another set of fixes for core MM that I will pick up once
-reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
-KSM things.
+Let's fix it by clamping each entry to the remaining range and advancing
+"start" to avoid counting pages twice, and by using xas_set() to resume
+at the first uncounted index after cond_resched_rcu().
 
-Mostly AI-reported fixes, with some fixes found while redoing some of
-them properly.
+This has low urgency, as it only affects the "Swap" statistics in
+/proc/<pid>/smaps and smaps_rollup. No need to CC stable.
 
-1 fix has high urgency, 12 have medium urgency and 19 have low urgency.
-
-The last patch is not a fix; for a while I thought it would be one. It's
-all confusing. But it's a reasonable locking consistency change in
-migration code.
-
-The really critical ones IMHO are:
-
-- "mm/khugepaged: check the VMA before walking page tables when
-   collapsing" (high)
-- "mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE" (medium)
-- "mm/ksm: don't convert a shared anon folio into a KSM folio" (medium)
-- "mm/memory: don't clear a PUD leaf as bad in a zap" (medium)
-- "mm/migrate_device: don't collect KSM folios" (medium)
-
-I might pick these early to send them to Linus before the merge window.
-OTOH, the merge window is just around the corner ... and the KSM things
-require systems with KSM enabled.
-
-Most fixes are fairly simple, but I consider the following more involved
-and would appreciate some extra careful eyes:
-
-- "mm/ksm: don't convert a shared anon folio into a KSM folio"
-- "mm: taint device sections before setting subsections valid"
-- "mm/khugepaged: check for uffd outside the i_pages lock"
-
-And I am not 100% sure about the following uffd one. It closes a hole
-where UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE behave differently
-than page faults while a hole is punched. But I don't see a more elegant
-solution than just letting these ioctls fail with -EAGAIN, and I am not
-sure about the real impact of the bug and the change:
-
-- "mm/shmem: reject userfaultfd fills during hole punch"
-
-This is based on mm-core/for-next. I did a bunch of testing (selftests,
-some targeted reproducers/tests), but more testing will be highly
-appreciated.
-
-Again, thanks to everyone helping out with moving the flood of fixes
-forward :)
-
+Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-Chris Mason (10):
-      mm/khugepaged: flush file after unlocking folios in collapse_file()
-      mm/khugepaged: store new folio before adding it to LRU
-      mm/khugepaged: check PMD support with the folios locked
-      mm/memory: drop the swap device ref before do_wp_page()
-      mm/migrate_device: don't collect secretmem pages
-      mm/mempolicy: check access under exec_update_lock
-      mm/mempolicy: reject an empty set of allowed nodes
-      mm/ksm: look up the folio again in cmp_and_merge_page()
-      mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE
-      mm/migrate_device: don't collect KSM folios
+ mm/shmem.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-David Hildenbrand (Arm) (22):
-      mm/shmem: count only the swapped pages in the requested range
-      mm/shmem: don't skip parts of a split swap entry when punching holes
-      mm/shmem: reject userfaultfd fills during hole punch
-      mm/shmem: fix commit limit bypass with very large shmem sizes
-      mm/shmem: don't pin inodes with eviction held off in the huge shrinker
-      mm/shmem: seal the size of SysV and shared anon files
-      mm/khugepaged: check the VMA before walking page tables when collapsing
-      mm/khugepaged: check for uffd outside the i_pages lock
-      mm/khugepaged: don't wait for userfaultfd
-      mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
-      mm/huge_memory: split huge zero PMDs on unshare faults
-      mm/huge_memory: don't map huge PFN entries if the arch restricts PFNs
-      mm/memory: don't clear a PUD leaf as bad in a zap
-      mm: consistently check MMF_UNSTABLE when populating in CoW mappings
-      mm/gup: check for fatal signals in memfd_pin_folios()
-      mm/migrate_device: mark folios leaving device memory dirty
-      mm: taint device sections before setting subsections valid
-      mm/mempolicy: don't wait for mems_allowed_seq in kmalloc_nolock()
-      mm/ksm: don't convert a shared anon folio into a KSM folio
-      mm/ksm: use a migration counter to detect KSM folio migration
-      mm/migrate: fix KSM oddity by checking expected refcount without mappings
-      mm/migrate: use consistent folio locking logic
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 99374b6729a4d..fca7c1f6c8574 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1255,14 +1255,32 @@ unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+ 
+ 	rcu_read_lock();
+ 	xas_for_each(&xas, folio, max) {
++		unsigned long nr_pages;
++		pgoff_t first, last;
++
+ 		if (xas_retry(&xas, folio))
+ 			continue;
++
++		/* Obtain the range of the spanned entry. */
++		nr_pages = 1UL << xas_get_order(&xas);
++		first = round_down(xas.xa_index, nr_pages);
++		last = first + nr_pages - 1;
++
++		/* Clamp to the remaining range of interest. */
++		first = max(first, start);
++		last = min(last, max);
++		if (first > last)
++			continue;
++
++		/* Account only clamped range as swapped. */
+ 		if (xa_is_value(folio))
+-			swapped += 1 << xas_get_order(&xas);
+-		if (xas.xa_index == max)
++			swapped += last - first + 1;
++		if (last == max)
+ 			break;
++		start = last + 1;
+ 		if (need_resched()) {
+-			xas_pause(&xas);
++			/* Resume at the first index that is not counted yet. */
++			xas_set(&xas, start);
+ 			cond_resched_rcu();
+ 		}
+ 	}
 
- include/linux/mempolicy.h |   2 +-
- include/linux/mm.h        |  62 ++++++++++++--------
- include/linux/mmzone.h    |   9 +++
- include/linux/oom.h       |  48 ++++++++++++----
- include/linux/shmem_fs.h  |  11 ++++
- ipc/shm.c                 |   2 +
- mm/filemap.c              |   9 +++
- mm/gup.c                  |   5 ++
- mm/huge_memory.c          |  34 ++++++++++-
- mm/khugepaged.c           | 124 ++++++++++++++++++++++++++--------------
- mm/ksm.c                  | 143 ++++++++++++++++++++++++++++++++++++----------
- mm/memory.c               |  46 ++++++++++-----
- mm/memory_hotplug.c       |  34 +++--------
- mm/mempolicy.c            |  38 ++++++++----
- mm/migrate.c              |  73 ++++++++++++-----------
- mm/migrate_device.c       |  34 ++++++++++-
- mm/rmap.c                 |   6 +-
- mm/shmem.c                |  97 ++++++++++++++++++++++++++-----
- mm/slub.c                 |  15 +++--
- mm/sparse-vmemmap.c       |  39 +++++++++----
- mm/userfaultfd.c          |  37 ++++++++++++
- 21 files changed, 635 insertions(+), 233 deletions(-)
----
-base-commit: c6f53520f32302ea64cbcfd7cc25a31081e34548
-change-id: 20261110-fixes_core_3-701ac25d6d72
-
-Best regards,
---  
-David Hildenbrand (Arm) <david@kernel.org>
+-- 
+2.56.1
 
 
