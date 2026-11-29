@@ -1,93 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61B58606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E86E606A32D
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcmXaEfL
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=aQ+ji6FP
 Received: by kanga.kvack.org (Postfix)
-	id 5C1586B05C4; Sun, 29 Nov 2026 13:28:37 -0500 (EST)
+	id 1F1CA6B05C6; Sun, 29 Nov 2026 13:29:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 599296B05C5; Sun, 29 Nov 2026 13:28:37 -0500 (EST)
+	id 1C94E6B05C7; Sun, 29 Nov 2026 13:29:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4D5BD6B05C6; Sun, 29 Nov 2026 13:28:37 -0500 (EST)
+	id 0DFF96B05C8; Sun, 29 Nov 2026 13:29:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 2756B6B05C4
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:28:37 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 90AE3A08CA
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:28:36 +0000 (UTC)
-X-FDA: 85488992232.11.B4CE98C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id D8FF610000F
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:28:34 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DcmXaEfL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D930D6B05C6
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:29:05 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 62EC1A85C4
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:29:05 +0000 (UTC)
+X-FDA: 85488993450.16.E00D754
+Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 2CBB080007
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:29:02 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=aQ+ji6FP;
+	spf=pass (imf02.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 35.155.198.111 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795976915;
-	b=QlctIjWWhOEHPBoGsUmST3iMfv1lRiCBv7Bat1MQQKuppwwpsQx4X+jQJsSm6JELHUUqUD
-	YAbBXsVmeUvLDrC5Wi1OvKhmEVAqe4Ho8oUyw+DlGEmQKkI9NK9KCxO5B04T43rQidvw7A
-	9Us8TyO0C0hVzty1ToXOkgh+lphbxkg=
+	t=1795976943;
+	b=al6RuWeo7PBmn50+06mmOJb7hbBVpRTaMMNQzRkjVDQg5o7uIAetJjONYozslQ5Y97Buna
+	yrf7ODzQkDoTd9GatVRvbqT48YD+jLXYq2b8xBLGeEt6OyIw8/nW0gtMzVpEW5eIyuQYYB
+	2K7Okpm4v3pJxNwo2uIXJOWmkHk4Qn4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795976915;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1795976943;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W5YcOtAwesC4xZYPwgGzk7XNl1VKi9Ili0deBo8Xn7k=;
-	b=ns/1RyGnETcDBwF8FwqnpoFxIKiTmyF30Wjl8tdn7+V3ijHOaVIi0laYLgyQMOHNpwLzHq
-	6h6Jk02EoORq7VsG1UP31pJAVmR5HcprDEGLZJXzh/8bTgALVBB24J3K8udQnH8oDJstkx
-	n4s80h8aAa3fKFCSfoABGrPSwctpsLg=
+	bh=3h7u79xX+G1qiw6bMM9rb079bll7MQ8tqiYwSXj3KJA=;
+	b=Y6b2CUiJYVdoq+IGZasGsFiHDnadYr3a49LuuRRq7XsUf8lrpJXJZ1w+o9dw0xN0nY1wxQ
+	MW3Cc3gn6JIY68vp5hbg8sW6D5/RA0QtR0cyKnLiL4vNMzHA0FPZuwsjR5EYO3yeLPyUxv
+	nVifO1tG866rieETogjn/dXdbjlpnnc=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DcmXaEfL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 21922611C4;
-	Sun, 29 Nov 2026 18:28:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 277FD1F00896;
-	Sun, 29 Nov 2026 18:28:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795976913;
-	bh=W5YcOtAwesC4xZYPwgGzk7XNl1VKi9Ili0deBo8Xn7k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DcmXaEfLh2EHL1zVSskmsBEzr2EBuSkk/ZduYVHLfRagEyMJrXTLy74KsIMMkg9w+
-	 byQA2AT6Yh92eHwdrRT0zBTB9rXvzYEJqb5jNKC68sYkyWxxXRGAl3/kadbG2ZDdU8
-	 VOGJLfHojHTZ9BHRGNiNJgBiqO/J8UmBK2VpI7KO+TfRbxfeEZo1t6cu9+xvZzr5vE
-	 2cJyVHsyTakLkaHOdcLsPdSyCtS06XBrcpECDpqWVpT96xAt3J+Nlsh4DwmpmyJRaY
-	 7mHrHax5BbjTcEBUYFoTzESpQUdLspcdCvSs6LJ5qioqT0/MpevsnOhtUACMOOPchU
-	 W7CdUHrtC6e9g==
-Message-ID: <sashiko-outbox-239902@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/7] kho: Reclaim the metadata page left reserved
- after kexec
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Mike
- Rapoport" <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>
-Cc: "Alexander Graf" <graf@amazon.com>, "Baoquan He" <baoquan.he@linux.dev>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, kexec@lists.infradead.org, linux-mm@kvack.org, kernel-team@meta.com, "Breno
- Leitao" <leitao@debian.org>
-In-Reply-To: <4015fa169046f1ac59bf3d8b0218a2c2e6c7ed22.1795857773.git.chris@chrisdown.name>
-References: <cover.1795857773.git.chris@chrisdown.name>
- <4015fa169046f1ac59bf3d8b0218a2c2e6c7ed22.1795857773.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 18:28:32 +0000
-X-Rspamd-Queue-Id: D8FF610000F
-X-Stat-Signature: dtz9n16fn8994xxghkqzsuwcj53wm5fr
+	imf02.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=aQ+ji6FP;
+	spf=pass (imf02.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 35.155.198.111 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1795976943; x=1827512943;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=3h7u79xX+G1qiw6bMM9rb079bll7MQ8tqiYwSXj3KJA=;
+  b=aQ+ji6FPjoRlep20RCaY4/XBMceWE38KQ+Iz0OSC6+JOcbvPECOfaaP8
+   zJVxG9SfXJO8tSaqSRaFI6ZXYiYLYhpqxVIwxXvIvr1sQ4n5qK8rIm6dF
+   8NgluHiQ+4OEJxOwwcQXIHb1kT0fq2SVKsD1i+3NWX4B1lIgu3QCRf/3Z
+   M4RYZSlsd7OK/L/bVBADT8wRS9NYTfMLSpzRPFgkGIYnY3fX3pBr2bpOs
+   lBO9ciM7hLZLVYPMK/rECfUsg+3f0BPmV7w8pBQ0qr6eCHAonEFJLLDlh
+   38w8BD7H6LX5pXZ3zU0T1haktI/XEJb3J2oB8rtt0QDzCEEVbdmOk2mEo
+   Q==;
+X-CSE-ConnectionGUID: L1abw1YgQgCuW0Fh6JSEpQ==
+X-CSE-MsgGUID: QnYjnD02SnSy/oNS1INGng==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="35329001"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:59 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:27385]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.30.201:2525] with esmtp (Farcaster)
+ id 8529ab13-8acb-4295-b672-b011bae5fd75; Sun, 29 Nov 2026 18:28:59 +0000 (UTC)
+X-Farcaster-Flow-ID: 8529ab13-8acb-4295-b672-b011bae5fd75
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:28:58 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:28:55 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v2 12/23] nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+Date: Sun, 29 Nov 2026 18:21:41 +0000
+Message-ID: <abb7d710c1531069e632e09d556f0ef220434a4d.1795965038.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1794820000.git.graf@amazon.com>
+References: <cover.1794820000.git.graf@amazon.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 2CBB080007
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 5yc1sbxhndkrtsthaigstyxihqotitdo
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1795976914-941602
-X-HE-Meta: U2FsdGVkX192jmgiYoI8xSp8YpsrbxBormawSB1PGN1VZx0LDcP+Q7jXPoz774sQiQZNOGsgnRH2J2e8z181gRdauU8ZQ1Q9G84PQdt2bicNt8LVB+e4tJ0+lZW1opGLprPVCuLcrLIviTsMc1gCXTaCv3YZRnZEKs27ZDVBpAHHCKVtKi75RZye9ESQ3aouHrtDYiiJ1jKf0Cl4QmZmVmLCV94LZSWD7LEnrSLIZuwSCO/HEAnn7EGG13tCz1/XUA2GUZz8Bx7qkuzrla6vJmxodxLtWQBGB9XVNjaYHM2PNOcbY2YM7Z3ajxzeUMRQDbj4SMfJFqoB2/NtlfQlFoTnNGoI86CJqACjC/okia5mSYvdzeSdhZQGhAXzmdxmpx+36ZPhfEeTtuwHtvtjZuFVdhmUx5Fh+G5/ceny97JPuVhyVWPvH9v8Hcco/3qdgrKQ5+ZCT26gDtAESMod+ikPrm6DCmZtkibTuTOd4nh+DxpkUkNH7dfYqCgQ6Ke+o05cn4JVUJ8T1TioR1WNVoDV7ToolQcmwf8w+dkwJUWuAMir2uYqF13JED6LJlselaQ/HjMrV2mFg89cM/cSA9GiD+hTWH69VQhXpDhuXGA77689lTbeCNG47pj10hcQ/vUU8PUdJ4B7jIo+AUV5rgpPhgux7y8wCtsngBB0e/FOsn2cItJie3vQ+s5+XhR9GLDEdgpSA2FfG2E74lUoBbugA60zl9BI6Dw8Tn1ArHhTfs0+oNceKBPb7ZHvRNUygzPvnoKvcCCSkjofdiiffmXMaqQcWwDSEowvm3T8FfmjWtwo5aWtusIqFBiZeqo+aBScwaZSPQ2BvxbmOlCoyrFcojOFYH32I91PLvMDvIoaHPtOHABDvaUUhqhgn/t55b1cJvFglpuGXPYsyf/fO92gU1rxms8z5TuHHbYMDpGRh87MpU2cMUniLG3TVyrPmrNaAlIVDHYYMaKCIi/
- xNFK9ulZ
- QcrCAZ9csXjo1WLubnsEEZ7urTdt6soXHIuClPzPnDUvyC3zBrx9Wpz3jWehpmAt0SN5oxwh4tKCgUN9gEn1s47eUNUE5ri3yupe1LKjZtXpscU2XKx8Q3a8ToIa/nqjA4Y9dOXvXmZuhqZ7RXnKrwvZbKUaK4w6V1gTom2XUBndo6CcutHNLIuyWaN894EDYW2VM5acsq08r1qwFCYLCR/G3TMWOokqHKJlxll64Nu5NBNgtj17EjIwKR3LYYQuKq5zdY+iQqvMf8mFNGRClYuAEo3FWqxkP9R4hVL6KxzWCymdHRCCUnOeI1w5mUNcliiWIz2BImAjewL66FS1UwyzcgzoXQQ78m0/G5/Tr0IrMSq/lt7HHTCEcUGzuft8fiyWVV0xf3ml8bABEs07QwMhP6wyNGGS20Ne46sPliST6frmz8WUoI32ZbimGtjFoivR2cH4SIr1xY3+TeAgLMbBtdYrIj7edAbMAmaNEZ4YemLd8EXlx/iwggPmm4joLCr9v9K3z+Q3arfzFtS5MQyZz6TFlTIZAWHmeQgy/q4sNp6qevwZWZwFU7P6YNg5etcd+VuBBZbFYEKUc2ffocf69ezT319lGhWKj5G6moFyGzJA48F4jtgN4JAo9nYWcB1XO4LgW+FzovQ3aPCH8epS4aoT8E2HSk+CHdFsRYxu40F/bY6KSV94u4xzwXYcocf/zGKRGd6kL1/SlFZBZhnFvfHN8ZxAtDhCx1gaGadFrNe+B5l4L3WnaMpJV0VF47nZEKIXjHkGqV8jTAf/5frSPGjFqJPBjD1baHX6/TQop/fcN+81mvEtnt6F6lsLwtDzXA2Qo1W7M4215q/gKhQ4WcpVIM7HObS6VLrG1ZCBnD67U25oBvl+hZw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795976942-327641
+X-HE-Meta: U2FsdGVkX1/5tYufi6WSry4MU6JxwkwS4ag9E/EXeiHn/oAxWhClEi+58Rx+3UtxcGQ2TJm0+nR9slID8mpxop+xg6vPDhsiACiWprJn1JCS9qVV/WlPMLSxAr6WF1AkovnGpd2VAFcf3HEIfBgzTxb99a4ftBKwJWi4eNY67I5ZMXNfmnHQL1VOJCpKrGcXwkDp03xGQVgBiA9Ejtw/2+lKxBK6wZEyLyTofBwjmQNjGL7Es/3nSgTs7Sp4pND4f5Tz3qyBcxE2L14w3zrgqJRX4w20RVU9LuFZqJqGy3K7kWrdhd09PHsNFUMczWqt0PCtEssREa4JFim4w/h9Wp9SDLytPdQc0rr36vAi/f3RDuO92jZ07TCK358Hr42rAWzfVbr6uCxtYufVKi22bdu0rozKNVoMrlG2CzSSmP7M9Xws113HnSU+mQH4FA79Ei0d8P6AIFcGyBUP1OJPBqbsLf8Sm0ZZ0kBAILjdrxVs6n/kI11xq2dQ0zjH66t7xagYeci6aYFnE8o9A0+u5hzo9UenpvdRWUPHk4BC6faLutsdwpBc9tcksE9NGWR6/Hh1OAMclfcxlVcRZlgVgxkC4RCC2TfuZiMkF1SD3jmfttmWKiVgC+51hS/rt3vLtxPoC8axyGKKrrmvt5LztJqLAFVRxTY6W77ezYFlJSPOPnmZlcgXXNiYp4h74xnso+AAWoUbyhnyvlZReSzv93TxnuySjhL/29gWMO/ZmLMy/5cKnLzc+2CCVL+ottJ2zCR04CtmJGn5PnlaCUY6UJDIC48bxws3oIUkZVi2WUynNsoldme5VTA0oVTAUJBQvZ7U58T7OqIGWiZ2FnKKC4bDB/Y/rNnLNf3Ogo9jmlqHTWAeQ3KzpwZgMXL732coMC19wA0cj99fgPA1M4fpCBbk3zFNPk4o+Hj4K6ZS0IjRjgd5aJPziqoffzsjbEXLThWoKPojQ23muTeOYkB
+ sSZrbvus
+ 7aJUcQ23j7nWeSkH1dDeokzgzXj43V6CYcW+1k6PzKqjW2io4GrK++62aGsloM4Fj6TJl0DJLnUJB0DxAxbaEZphsW0hskVfZdHNVlifahWTRy8r6N+osOuk3RnBs46+4QOQE42jwHrWpG17QsaevZI0q6Q4PhDBX+pHa/WGfDeQi2o2DYQYuDLUNnlLGfu77oCm40aTH6+S+ywtAeMU5Hi3HGtLyl/XzvikTxI/2I/DPhY8XRG87/Pv7lvv9HxkjNM515f2WFENYgR3BtWLl0yRYU0oOdXwNFrjidNy9/+jKk91h5i0G4ohAIbQUZVOemrOpdBhHtaL8PhwMEgLjmLWJ8bTRxmq95uCpPMTZOczOJ1fnRMfzLfnWUU0/D1x/396qkQOpJZnhLpdmLJ1XoqsG/sjo3p/W+Cd8Br3zuWpec716VYU0mqQ++wUssqtjxxgUzjPkSO5eizHEHDNyLs+FPEt2w3j6dxxEQ8sYRaq5CtA3UjrmiYCyNn1ZOvR1ww+bOF39nW9POn250kOv0CuOA/k/1RH25ddvC35Xp1Qn/MFnVGPvvT/QLe1UrM0DDrZPfxaJ3QUNS9He+M00iWWCW/1hha1J2m6Qbws1O21WaZpT3JMK7L7Wqv+pwd5IELz5bOPp4CABkbBaqQXkV4XBuiddCVDTRZ/9E4HUTHcKhc7l3A9Lh6xY6DeYcQO4ZdEzsCniT2AWQV8OXU97vcikn6EU/wo80PqKAy+lmOWYVqkvfz0EOwM2zA837BU/ihHGx00Zz9r0xRqUS0qhnPEzr4S/OZhwXhdlT92Xy+xBJponikrvLi/9LWICdNfxJX+jkcxSHqXCOMFj8roNiJzTbfbwf+XRxj6xk84Bn0UBThw0LowFevhdekgu5yckp4gb2Hfuxa9jQ0mWqw9jwYUu5ZYYqIZ2OvqFGUdM/MLcmRNLuxtZC4kaiYODjwc74c34
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,37 +123,154 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] kho: missing Fixes trailer for metadata page leak in
-  kho_in_kexec_metadata()
---
+A write to ne_cpus checks that no enclave exists, drops
+enclaves_list_mutex and then replaces the CPU pool, so an NE_CREATE_VM
+in between gets an enclave whose release writes into the freed pool.
+Hold the mutex across the check and take the pool out of the driver's
+view before dropping it, and take it and ne_devs.lock killable, as the
+ioctls do. An NE_CREATE_VM that runs while the pool is being replaced
+then sees no pool and is refused, instead of caching the one that is
+going away. The CPUs of the old and the new pool change state only once
+the locks drop: remove_cpu() and add_cpu() take device_hotplug_lock,
+which ACPI hotplug holds around the probe and remove callbacks that
+take ne_devs.lock for writing.
 
-commit 7e9850ca466f4abcb7e3445a206026f7ef5a38d7
-Author: Chris Down <chris@chrisdown.name>
+Fixes: 9c8eb50fe9e2 ("nitro_enclaves: Add logic for terminating an enclave")
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+v1 -> v2:
 
-> kho: Reclaim the metadata page left reserved after kexec
->
-> After a KHO kexec, the new kernel keeps the page holding the previous
-> kernel's kexec metadata reserved for as long as it runs. It only needs
-> the page once, since kho_in_kexec_metadata() copies the previous release
-> and the kexec count out of it at boot, and nothing reads it again.
->
-> Free it with kho_restore_free() once copying is complete.
->
-> Tested-by: Breno Leitao <leitao@debian.org>
-> Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+  - Drop the driver locks before onlining or offlining CPUs (Sashiko)
+  - Refuse an NE_CREATE_VM that races a replace instead of blocking it
 
-[Severity: Low]
-This fixes a metadata page leak in kho_in_kexec_metadata().  Should it
-include:
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 89 ++++++++++++++---------
+ 1 file changed, 55 insertions(+), 34 deletions(-)
 
-  Fixes: 76aa46b9e404 ("kho: kexec-metadata: track previous kernel chain")
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 3d2817455ee25..38fbc09cf6076 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -137,37 +137,6 @@ struct ne_phys_contig_mem_regions {
+ 	struct range  *regions;
+ };
+ 
+-/**
+- * ne_check_enclaves_created() - Verify if at least one enclave has been created.
+- * @void:	No parameters provided.
+- *
+- * Context: Process context.
+- * Return:
+- * * True if at least one enclave is created.
+- * * False otherwise.
+- */
+-static bool ne_check_enclaves_created(void)
+-{
+-	struct ne_pci_dev *ne_pci_dev = NULL;
+-	bool ret = false;
+-
+-	down_read(&ne_devs.lock);
+-
+-	ne_pci_dev = ne_devs.ne_pci_dev;
+-	if (ne_pci_dev) {
+-		mutex_lock(&ne_pci_dev->enclaves_list_mutex);
+-
+-		if (!list_empty(&ne_pci_dev->enclaves_list))
+-			ret = true;
+-
+-		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+-	}
+-
+-	up_read(&ne_devs.lock);
+-
+-	return ret;
+-}
+-
+ /**
+  * ne_free_core_slots() - Free an array of cpumasks that holds the threads of
+  *			  full CPU cores.
+@@ -483,18 +452,61 @@ static void ne_teardown_cpu_pool(void)
+ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ {
+ 	char error_val[] = "";
++	struct ne_pci_dev *ne_pci_dev = NULL;
++	cpumask_var_t *threads_per_core = NULL;
++	unsigned int nr_cores = 0;
+ 	int rc = -EINVAL;
+ 
+ 	if (!capable(CAP_SYS_ADMIN))
+ 		return -EPERM;
+ 
+-	if (ne_check_enclaves_created()) {
++	rc = down_read_killable(&ne_devs.lock);
++	if (rc)
++		return rc;
++
++	ne_pci_dev = ne_devs.ne_pci_dev;
++
++	/*
++	 * Keep the enclave list from gaining an entry while the pool is being
++	 * replaced, so that no enclave ends up holding a core count that
++	 * describes a pool that is already gone. The list lives in the PCI
++	 * device, which is not bound yet when this runs for a value given on
++	 * the kernel command line; nothing can create an enclave then either.
++	 */
++	if (ne_pci_dev) {
++		rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++		if (rc)
++			goto unlock_devs;
++	}
++
++	if (ne_pci_dev && !list_empty(&ne_pci_dev->enclaves_list)) {
+ 		pr_err("%s: The CPU pool is used by enclave(s)\n", ne_misc_dev.name);
+ 
+-		return -EPERM;
++		rc = -EPERM;
++
++		goto unlock;
+ 	}
+ 
+-	ne_teardown_cpu_pool();
++	/*
++	 * Take the pool out of the driver's view while the enclave list is
++	 * still locked, so an enclave created once the locks drop sees no pool
++	 * instead of the one that is going away. The CPUs change state only
++	 * after the locks drop: remove_cpu() and add_cpu() take
++	 * device_hotplug_lock, which ACPI hotplug holds around the probe and
++	 * remove callbacks, and those take ne_devs.lock.
++	 */
++	ne_detach_cpu_pool(&threads_per_core, &nr_cores);
++
++	if (ne_pci_dev)
++		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++
++	up_read(&ne_devs.lock);
++
++	if (threads_per_core) {
++		ne_online_core_slots(threads_per_core, nr_cores);
++
++		ne_free_core_slots(threads_per_core, nr_cores);
++	}
+ 
+ 	rc = ne_setup_cpu_pool(val);
+ 	if (rc < 0) {
+@@ -517,6 +529,15 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ 	}
+ 
+ 	return 0;
++
++unlock:
++	if (ne_pci_dev)
++		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++
++unlock_devs:
++	up_read(&ne_devs.lock);
++
++	return rc;
+ }
+ 
+ /**
+-- 
+2.47.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1795857773.gi=
-t.chris@chrisdown.name?part=3D1
 
