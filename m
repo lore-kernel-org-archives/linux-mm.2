@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0463D606A323
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6CCC606A32A
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/BcjXPE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqcargUA
 Received: by kanga.kvack.org (Postfix)
-	id 086F46B05D6; Sun, 29 Nov 2026 05:14:52 -0500 (EST)
+	id C6EF26B05D8; Sun, 29 Nov 2026 05:15:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 038936B05D7; Sun, 29 Nov 2026 05:14:51 -0500 (EST)
+	id C1E7F6B05D9; Sun, 29 Nov 2026 05:15:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E41956B05D8; Sun, 29 Nov 2026 05:14:51 -0500 (EST)
+	id AE7926B05DA; Sun, 29 Nov 2026 05:15:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B9AFC6B05D6
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:14:51 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 52065C05DA
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:51 +0000 (UTC)
-X-FDA: 85487747982.22.35D2605
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 898A26B05D8
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:15:11 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 128198041E
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:15:11 +0000 (UTC)
+X-FDA: 85487748822.27.D96E003
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 5A67018000D
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:49 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/BcjXPE";
-	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf04.hostedemail.com (Postfix) with ESMTP id 40B2540006
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:15:08 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jqcargUA;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947289;
-	b=KOwJkUOS9cnLXprz2N15Y4GhP98pTHJrAfJw+LEJI0Nnkif/oQF4k18SPUNKAc2cfzMCPt
-	lwVbK5A0zBoxIcen41YK0qTrAvYo9xAKHL0uyvKW2rGF6ZFFOpYiFHw2kkrrEpkIRQJ3uM
-	Fepxu+nCHcwV/ClOpICZSa5Bd1fO9jo=
+	t=1795947308;
+	b=ZOcimf5RQqJ69LI+oFNu507BSC6aoTORdFspV3AHgewQTrhe15syNfJlGZsNR1yccPkZW5
+	XELe+p6vf74kOc0tD1xXtMvkIyK6WSr5L176T57t+sakQsPtr9XGEOKmBclXTxOzgne8mh
+	HQt6Fw3aK3nv7aNFsCM+mRSaeLBsD78=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947289;
+	s=arc-20220608; t=1795947308;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=a99fVqKO+OX4Eo2W/S2nkiEGrvBTRKLHrOMpfIa/gIs=;
-	b=0vaUsK8/3FtsYQ2i2OSSCVuX1aQPJ1ON+Ufh7FhrBb3waM0jFPU8EfuJPFpg3swnCAa7s+
-	lsX8Z+raTovSHSdsqojg5l45MBjm8CiWbjSVqjlWokC4wb99NAmEJ0hujo+kM/f8o/mPby
-	M2NN2Fqut7F8m80IWmXfkHVxM8HHJnU=
+	bh=imLSDSZzkOmTf4TSat63H1MMHmu1zcfIRA5F/Tr9zSg=;
+	b=KJVWLcLCq7LkiFp7TrJ6e59lq1vNRlDzq7EPup9X74cOT3QTw5Rpa+IubQY8Yxt80j9hTi
+	dZo6cj8xfTTfMyh2FHjtlCPpC4FpdKsUHZAIeWaisGCXDWHg6wtlBF+kdiGOJYYSY0WQ+U
+	4goJMNpFe7OHAimc/+5OinlnSCY1Slw=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/BcjXPE";
-	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jqcargUA;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 99862436BD;
+	by sea.source.kernel.org (Postfix) with ESMTP id 88F1443BA0;
+	Sun, 29 Nov 2026 10:15:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F265C1F0089F;
 	Sun, 29 Nov 2026 10:14:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE4E1F00897;
-	Sun, 29 Nov 2026 10:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947288;
-	bh=a99fVqKO+OX4Eo2W/S2nkiEGrvBTRKLHrOMpfIa/gIs=;
+	s=k20260515; t=1795947307;
+	bh=imLSDSZzkOmTf4TSat63H1MMHmu1zcfIRA5F/Tr9zSg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Z/BcjXPEDZ2LAWn9KeaCyZTY9sF55MN6808nf85JTKUEGWA/HJ7yatX+mBKky7AuY
-	 9oeY6h0X0ahbGpnnFo6Lileg4bO0OMoYvDXF/+m2so7/Dtv07SY5hRFIUAWsKfkN9T
-	 3jDywh0/wCASE+1QHOFBc0st3Ims7tmF1sUIOoqY+oIGXGYKrm2W7PIpEooJw45WJX
-	 xTr7Ode60zM2C2E/wnM5UcTXhi6qXFydzysgfvdRpE+LEKYdOJanyRVnyIdSc9FlAP
-	 JNwyprn5QrMgyA7p+5abLAUu1aUIjKttL/8W4sFd6Mwdt3vVVVUFgsPX4mFLRMalIk
-	 WXVEixlSFIAMw==
+	b=jqcargUA5MQtwayG0xfhSIpolvMr3PP6nktxiBktnlb+hLhCkTROfwpbK+u/tAHtD
+	 41BF2ABYAtEBsNVRHdR+hfe4BbNXCj4d2kKWS7b7UjnjM0lkPwZ64Axoj0LzEjRNv0
+	 DnaeOaT42AdXxzhcRR/npgHcR+C2jVkNdW2cOlptwmWOw5+cxSKa6RAbrbXlVEkO/6
+	 vGWHX67/+/XMd6Xzj6ACt0tEsGMNut0och3cqI1izLUK9Y19s0cx21lC8IGBRQwAem
+	 qfA6koRqRbnAgNlbLt65sJQzd03EL2YXBOx5Gj5C1iNWzO+u3wo/OHeIFfJmgh67Bs
+	 aHu4nJhDL3grg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:56 +0100
-Subject: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
+Date: Sun, 29 Nov 2026 11:06:57 +0100
+Subject: [PATCH 26/32] mm/ksm: look up the folio again in
+ cmp_and_merge_page()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -117,29 +117,29 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5531; i=david@kernel.org;
- h=from:subject:message-id; bh=Z0eyk9bwcasMIYqlAKQ1e5XnO8KiFo8YPKh2GLKWpPI=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+qJcjSxHmK3kOp6vVKs5i7b9enxerWB+q5HFmzxV
- Jf+l3i+o5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIn05zAyNMw7Mfv1m+kti7am
- vLgwmbl8+9fM0uhbwturNqxy9/JWsGf473B6+/FLq48c91hzc2rqf7XjBnv1ct1Nb63mjJ/X1tD
- xlh0A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1454; i=david@kernel.org;
+ h=from:subject:message-id; bh=eDqKzdLZQFcABhZMSyOpb4pH81D922PByjC60ECkQVA=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rdKApM1l4gmGz/aQtXV8BRrjcLeTyzWN9d1hH7m
+ 5m1M8Owo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIm0BTMyHAnNqsp+HzO9Ne2q
+ onToF9llK7hmf5WaIMIqwPSkc6tfP8M/e73nm+KT57/+NvnJX7bl9ZIPo/SmxTM3d578fu9rU6M
+ tAwA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 40B2540006
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 5A67018000D
-X-Stat-Signature: 5znrcy359ni3kyytom71xm4o5yoi19bb
+X-Stat-Signature: ug9m5eatehhe1oity187w5ypsb7hnruc
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795947289-468086
-X-HE-Meta: U2FsdGVkX1/2EOvHU7Oq6kkTjUfyQXmbokqNU4btlhEgqVBO19sq88eYjUZU4jeXfiQNahKfoVyee1wDOVAMC02Y9ZyMxlhPpJJMlWTeB5ZvxW9bbpwJKrKfnCY7VYlhTWSJ9vAMccCOFWp3D8A9qfLajgw+ImSrQQ9jpT3o0JcVS2Wdl0byTXJBuvCX4A1YTbPQuxH26B6M9aOxwwi0MdlqKS9tCsZDplnulI4Yh3c1lmwY0mMu1Taw87ZzmDffnE1YmGpj+adzbgyRz18Wa6NVbcQf5+WPnzcvOS5r5zS8DRUBS3SoQp/NUgS7keRreT3wfWDAM3EcFiHHBZY2nbxQtnLxHm1T2NWEJ9fL8tnMIoVXC03D2APTp589zn4dVjFPH9kzMT/wD8cHWKSVlboQOnw1Uhpi0VaF9w65mG9E2XLSBeCgX9rt1N3F8Xtw3XMIL5a5B5co4HhMFJZuJDch7X5S9oYf4YbjSJKho+Ajwfxj/ind0lksp1WPaRc8j1FbLKynYeUIbyK2NwiQUdmPNa8jSZrF3HtgJwbgFZsSMEOPnlOK8dYK96N6pnPxB9Y85TZc2fU7syeKLVuQlel0aRpIqqZLnbMrPwCfpHodM0UZk62NaA06Ven1NAJHXc7AXJ9n00FptdJSJjHFjcBTFB26vEMIAhpqQLMzM8x6W6Xvll9nn3oUX3COe27fvxWa5t371Y6p8WRrkKzzsHI6Ps1kHxLsqDIkw1AMh1ZiSv0RgjlzaN7VRcKBE6lxcxk2zaenQRk0QgFDbz0v3sd3iDv3J53R6t7Jc/Ct2PVVbk8xhFMIxFHr/QpXknqPUhWrrbF7VEZoTnXmmYBw9B/Udf8cyEmeltxkuDwJ7C2LEhj3WwddaaHQrR00prW0/x5hUtDqleARoYMbettl2n8KW6NCTHmqF5PLEhp+IRNVA4NoOpauQF4Tpumf0mUKwDPLecIdKNXcL1Xzn5L
- /eaey5/T
- ZFSWzXm3ZQLT5G3DG4U8qgrbf/ZDt9HqX9/JqGGEm9cVm3Objbrr8WpLvsprytSvCgmd4x562QHg955ColQmcKzbqxPQBkIgO1Afb4tlgA082R1nif97KkLYO8sIA8XpS51mfdyvKoCApWRSQakHnhGcKXWBJvCCin5vAmXVi4rv03BD4zkps6+FRen+Sb5qkfaKnRWVBF/sTXwnZBBSVV78AQXHHpQXy5ec0K0P2C+gnUHGO+eEPzmH7ECbgQDiYSNSuw8Ug3fpg5dKhVxgesGrNHT79l4871W4JodPuuUGKqUAs7zskCnDpKoI4kS5KDQCBO6ZTiaxH7LmDxZKSHz+lUUMw9Y946ikWcktMF24XGEeV1xyY37SxDQgRsil4ZBqJFjshcjpkZCRmYb4zeXfKGpyJCMPWW4ao5t91oW80r+/7Qwr6GczGFj2UwxtiYhKLehvc/49jWO0K/z7l1rfMJhPfMMdybBtw2pw1mlmdBhrT6tSQc+axYxRtB7LrUHEbiTnl86Z7fZvlrCTgQF3x9WzAR4YNoILfJ+nhVxPbBYKO/NdnQ5plJu0siLuRBZLGxDWNOYvQq1Cav3Awuu5nTA==
+X-HE-Tag: 1795947308-941057
+X-HE-Meta: U2FsdGVkX1/oTVPtOmimyAr88H9aASjPN8qRy7g7Zk/IrgWiIPPxu11gSBJTPf3339OVYN14NnMfyKDHHhOX6Ly/Ker9lRCLqWfk2olWw6l2G3oWhZTOsth8pz7J+iruq6fWbgXjX9stT8NXgn2Vq6cH/BdaLpwnftyonfnYEXlbEoksXzpvgrjHUVKIuxiDVt+hOzJraJCPya7IYO+8u+UiICmOkxrsgSwUQ4NCdl9M8iZnhiU6QQKvzJ8XcG3DIOkNYiZTYyOMNvGFTO4fj0YnSkkwklPsmxqZ3K8PO9EbEOSr0CHmzUXVMIsJqxp9GTl/3jV8W/LeSHXM3XDKiEzP3NTuKEY5C/VpLG6WcC738MBI15Dx+aiZcnqDq3t8B/I7546lgCG15PpwVRHZlvORAWIraAbSrl+HRa65CteTihjf3o/069Yxyd7O/uzetMm5XsVXQcIwPrv0XZtFF76HJMo0K68V1B0KSKRCUJQ3+CunD5CiiV3rWGMvapvmdp314GQKT/Sxw5ByzegUObdMLLzvgl1epM1HcOZUpGztEZzJsEvaPW+/bQbl3YO4zbaY/IlOUcrBjNQYLVVVh6qAfM7bDM6XUG22nhZcYflx9vHjyz5a51kwHC+BRm8KHSB5gX46XrrHFSAqirbcDI6pSTtw48e+GZTuSjBsvJZRlDhmGJ7aYzbdVVsaZVSSKFANV+EvLMKa/uIIyxkZRSHT/sYWwTBkyyUHEfKGpXr1NwiwF9NJPf+O/INMRiEzk9khE4offAoSeqXFkVugqjuedlF6WtAacMK3d6/EsUdOHQslVULhhD20qJjntjPgLZwP4AuS2KU4gLM50tX5aFvSoBGnofBk5i26KXBsihtyOAWt7EHd/79gsO1ZWGmShB6Ia9gw/WH6j3HUEvZ7RmxJAFmHVDHeGPkK46kX1eLej++5rpnq+kJWfaAfXhGqnq+8szX7uKEKyg4wA6P
+ 47Z2jPf8
+ /MJDrmVArt9udyEzD5EEEpY2mJ7xjuzfSVlQpw418shqNzMnZrG0GeeSJNe+uAe0GrVOfCoavlobk2+Tj24Y8i4QNGCiuWSid/TnJ3TMEcbKqu85F8GRRRRcojD6tLHdkPc6oP3QEPcrROilq4QvkFdmpe0D3vesiwgcMytUTXlGpu3OooG05eF9qUm2a8FDlA1FB6+DzobwA5TdPIXFd9f4bt8eCGainxjwETnBfVFFD44W2BLuuZf1Rt3AtgtH6nxsa8lkX1bSgtR4YupdJhTumZG8/JLg3JeNgklPqVwrRaV+bVTS60qqja/8uu+biQv5PvSvpnFu5NToF/nlP1fpHijMdhG0Kq8hRcmk/l3UH2hAUSt/uHShCBFaP7Bsw7CULtnIhX64y4jIfy9QBEmfbHKPBCj5SlbVutK8G+s8g+SD8puEUNH6Fxg61E71P7v7vRoSL6N3v49KkCtb9PEeRBKwM1jtVDqzEmIfgVKOpWRimiZh6sN+Fy7vlg2sr5erfqe2gnTYKp/CULfZGZOUSV93X2APc9Re39mpmtO3WUwx8OyLk0clcX3oGAUsgkINPVOSodY/UJRnufJloGqtx3Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,151 +148,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kmalloc_nolock() must not wait for locks, including seqlocks.
-get_from_any_partial() therefore skips read_mems_allowed_begin() if
-spinning is not allowed.
+From: Chris Mason <mason@kernel.org>
 
-However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-mempolicy_slab_node() calls interleave_nodes() or
-weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-since commit 274519ed414b ("mm/mempolicy: protect task interleave
-functions with tsk->mems_allowed_seq"). The same applies to
-apply_strict_numa_policy() with slab_strict_numa.
+try_to_merge_two_pages() gets a page (not a folio) passed and can end
+up splitting a large folio in try_to_merge_one_page().
 
-Consequently, a BPF program that allocates using kmalloc_nolock() within
-the write section of that seqcount, for example in
-cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-the seqcount can then even sleep in atomic context.
+However, cmp_and_merge_page() does not look up the page's folio again
+after possibly splitting it, but compares the stale folio against
+tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
 
-Let's fix it by passing whether spinning is allowed to
-mempolicy_slab_node(), simply using the local node for interleave
-policies if disallowed.
+Consequently, we can end up locking a folio we hold no reference on and
+never unlocking it, but unlocking another folio that someone else might
+have locked instead.
 
-While not perfect, it shouldn't matter in practice, is in line with
-!in_task() handling, and slab interleaving is best-effort either way,
-unless slab_strict_numa is set.
+Let's fix it by looking up the folio after calling
+try_to_merge_two_pages().
 
-This has low urgency, as it requires a BPF program to allocate with
-kmalloc_nolock() while the task's mems_allowed are being updated.
+This has medium urgency, as ksmd can leave a folio locked.
 
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: simplify comment and description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/linux/mempolicy.h |  2 +-
- mm/mempolicy.c            |  8 +++++++-
- mm/slub.c                 | 15 +++++++++------
- 3 files changed, 17 insertions(+), 8 deletions(-)
+ mm/ksm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
-index 828e7de6dee73..93ad83fe25a81 100644
---- a/include/linux/mempolicy.h
-+++ b/include/linux/mempolicy.h
-@@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
- extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
- extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
- 				const nodemask_t *mask);
--extern unsigned int mempolicy_slab_node(void);
-+extern unsigned int mempolicy_slab_node(bool allow_spin);
+diff --git a/mm/ksm.c b/mm/ksm.c
+index 444bb7bb62cfe..90cc83275764d 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -2361,6 +2361,8 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
  
- extern enum zone_type policy_zone;
- 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 746fd0a137515..c93a278d840b3 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
-  * Depending on the memory policy provide a node from which to allocate the
-  * next slab entry.
-  */
--unsigned int mempolicy_slab_node(void)
-+unsigned int mempolicy_slab_node(bool allow_spin)
- {
- 	struct mempolicy *policy;
- 	int node = numa_mem_id();
-@@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
- 		return first_node(policy->nodes);
- 
- 	case MPOL_INTERLEAVE:
-+		/* We'd have to spin on tsk->mems_allowed_seq. */
-+		if (!allow_spin)
-+			return node;
- 		return interleave_nodes(policy);
- 
- 	case MPOL_WEIGHTED_INTERLEAVE:
-+		/* We'd have to spin on tsk->mems_allowed_seq. */
-+		if (!allow_spin)
-+			return node;
- 		return weighted_interleave_nodes(policy);
- 
- 	case MPOL_BIND:
-diff --git a/mm/slub.c b/mm/slub.c
-index 5c33d12470601..f970f1e5a9e6a 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
- 		if (allow_spin)
- 			cpuset_mems_cookie = read_mems_allowed_begin();
- 
--		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
-+		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
-+					 gfp_flags);
- 		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
- 			struct kmem_cache_node *n;
- 
-@@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
- 	return object;
- }
- 
--static __always_inline int apply_strict_numa_policy(int node)
-+static __always_inline int apply_strict_numa_policy(int node,
-+		unsigned int alloc_flags)
- {
- #ifdef CONFIG_NUMA
- 	if (static_branch_unlikely(&strict_numa) &&
- 			node == NUMA_NO_NODE) {
- 
-+		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
- 		struct mempolicy *mpol = current->mempolicy;
- 
- 		if (mpol) {
-@@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
- 			 */
- 			if (mpol->mode != MPOL_BIND ||
- 					!node_isset(numa_mem_id(), mpol->nodes))
--				node = mempolicy_slab_node();
-+				node = mempolicy_slab_node(allow_spin);
- 		}
- 	}
- #endif
-@@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
- 	if (unlikely(object))
- 		goto out;
- 
--	node = apply_strict_numa_policy(node);
-+	node = apply_strict_numa_policy(node, ac->alloc_flags);
- 
- 	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
- 
-@@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
- 	if (!can_spin_trylock())
- 		return NULL;
- 
--	node = apply_strict_numa_policy(node);
-+	node = apply_strict_numa_policy(node, ac->alloc_flags);
- 
- retry:
- 	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
-@@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
- 
- 	do {
- 		cpuset_mems_cookie = read_mems_allowed_begin();
--		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
-+		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
- 		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
- 			struct kmem_cache_node *n;
- 			unsigned int r;
+ 		kfolio = try_to_merge_two_pages(rmap_item, page,
+ 						tree_rmap_item, tree_page);
++		/* We might have split the folio. */
++		folio = page_folio(page);
+ 		tree_folio = page_folio(tree_page);
+ 		/*
+ 		 * If both pages we tried to merge belong to the same (large)
 
 -- 
 2.56.1
