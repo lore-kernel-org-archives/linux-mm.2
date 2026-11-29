@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0F2B606A323
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0463D606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:14:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/uhLPYd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/BcjXPE
 Received: by kanga.kvack.org (Postfix)
-	id DAC7D6B05D4; Sun, 29 Nov 2026 05:14:33 -0500 (EST)
+	id 086F46B05D6; Sun, 29 Nov 2026 05:14:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D55E76B05D5; Sun, 29 Nov 2026 05:14:33 -0500 (EST)
+	id 038936B05D7; Sun, 29 Nov 2026 05:14:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C449E6B05D6; Sun, 29 Nov 2026 05:14:33 -0500 (EST)
+	id E41956B05D8; Sun, 29 Nov 2026 05:14:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 98BBE6B05D4
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:14:33 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2248F1205CD
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:33 +0000 (UTC)
-X-FDA: 85487747226.11.AF6B0B4
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id B9AFC6B05D6
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:14:51 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 52065C05DA
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:51 +0000 (UTC)
+X-FDA: 85487747982.22.35D2605
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 510ECC000C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:31 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="P/uhLPYd";
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf06.hostedemail.com (Postfix) with ESMTP id 5A67018000D
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:14:49 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/BcjXPE";
+	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947271;
-	b=EQmjUgK9ytX2WSizSIGVsVqWYK4SqE57AlCAHhcYzazg3obuV0L5aAYni1ePH/6ENXzo5i
-	Hvt/tPNA4O4tXzxWjp7K12NwdkPwhtKpUhu9an6k77IGj30F+pvtTS9gPM1M5OSljeJhKp
-	CJBYvTvHViRt0TA++WPOKPoOJKRzqO0=
+	t=1795947289;
+	b=KOwJkUOS9cnLXprz2N15Y4GhP98pTHJrAfJw+LEJI0Nnkif/oQF4k18SPUNKAc2cfzMCPt
+	lwVbK5A0zBoxIcen41YK0qTrAvYo9xAKHL0uyvKW2rGF6ZFFOpYiFHw2kkrrEpkIRQJ3uM
+	Fepxu+nCHcwV/ClOpICZSa5Bd1fO9jo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947271;
+	s=arc-20220608; t=1795947289;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=t0uki+pj+GtYc1TGW8FgFtjZzhjBfl96ESE1J9zMFV8=;
-	b=QA2XJeJcX7kITvXSHj5R8jx4lAMigqlh1O44SaUAwAkH1P1KazobwgqaV2CD/sF6X7H70P
-	KXRzdF2B2S/vLD0A6/KTXx4BJSJ1izUUPK5qXZGdLtLeV8UMD650frIp/5duA7A/ziHysS
-	zIkJnEuF2KV+K8x7EpN1u6+rhTDXfDI=
+	bh=a99fVqKO+OX4Eo2W/S2nkiEGrvBTRKLHrOMpfIa/gIs=;
+	b=0vaUsK8/3FtsYQ2i2OSSCVuX1aQPJ1ON+Ufh7FhrBb3waM0jFPU8EfuJPFpg3swnCAa7s+
+	lsX8Z+raTovSHSdsqojg5l45MBjm8CiWbjSVqjlWokC4wb99NAmEJ0hujo+kM/f8o/mPby
+	M2NN2Fqut7F8m80IWmXfkHVxM8HHJnU=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="P/uhLPYd";
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/BcjXPE";
+	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9749D43A23;
+	by sea.source.kernel.org (Postfix) with ESMTP id 99862436BD;
+	Sun, 29 Nov 2026 10:14:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE4E1F00897;
 	Sun, 29 Nov 2026 10:14:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABA51F000C1;
-	Sun, 29 Nov 2026 10:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947270;
-	bh=t0uki+pj+GtYc1TGW8FgFtjZzhjBfl96ESE1J9zMFV8=;
+	s=k20260515; t=1795947288;
+	bh=a99fVqKO+OX4Eo2W/S2nkiEGrvBTRKLHrOMpfIa/gIs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=P/uhLPYdArtmfIQ/EDCidv+rqI2sN3WJAWbJZWB+GiiahZJuaEIVM3SSYaSN9LtUz
-	 hbgs5veHKjCC+JTwuha89uawNhPfRd0T5OUZmicwiHVI+wtVWUkwIYa4Rjew8nXMhu
-	 ZRzHPV2OCxqMRKbmwhLAz3yju/eMepR8F2KSRBzdBlEm65I4U6maT/tCDAUyXvEqRQ
-	 TC27qkGY4KCJg0GEQPbz2AqZ28I8o1PvjxXOUWfEU+Bh8X/QcaTi6HkzrobXf+F47y
-	 UpHeLE0Ezx43w8yBsYrRhgn3Yzo8BwPzb/vM0egpfHQC7lJ52b1bLrPyfXCUgJOL0y
-	 SPxzBsNT8CbEQ==
+	b=Z/BcjXPEDZ2LAWn9KeaCyZTY9sF55MN6808nf85JTKUEGWA/HJ7yatX+mBKky7AuY
+	 9oeY6h0X0ahbGpnnFo6Lileg4bO0OMoYvDXF/+m2so7/Dtv07SY5hRFIUAWsKfkN9T
+	 3jDywh0/wCASE+1QHOFBc0st3Ims7tmF1sUIOoqY+oIGXGYKrm2W7PIpEooJw45WJX
+	 xTr7Ode60zM2C2E/wnM5UcTXhi6qXFydzysgfvdRpE+LEKYdOJanyRVnyIdSc9FlAP
+	 JNwyprn5QrMgyA7p+5abLAUu1aUIjKttL/8W4sFd6Mwdt3vVVVUFgsPX4mFLRMalIk
+	 WXVEixlSFIAMw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:55 +0100
-Subject: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed nodes
+Date: Sun, 29 Nov 2026 11:06:56 +0100
+Subject: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -116,29 +117,29 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2854; i=david@kernel.org;
- h=from:subject:message-id; bh=4bnDqxAHNwg1glIouRze3Aer2wfME55p8a04BHM5+iE=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+r+P6Fgc1OgY/Ks0PJdhYsq7F4+L1LLlFr0c9FEe
- /5lMkxeHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAExEuZThn431tW87PFNZ5+le
- WrzigcDrfeZXNap9NO7lCIjuO6D1zp/hf0jBrllsxw/E+F6SXZCdwH1S4rFozm9ZLjetR6zSfRY
- m3AA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5531; i=david@kernel.org;
+ h=from:subject:message-id; bh=Z0eyk9bwcasMIYqlAKQ1e5XnO8KiFo8YPKh2GLKWpPI=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+qJcjSxHmK3kOp6vVKs5i7b9enxerWB+q5HFmzxV
+ Jf+l3i+o5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIn05zAyNMw7Mfv1m+kti7am
+ vLgwmbl8+9fM0uhbwturNqxy9/JWsGf473B6+/FLq48c91hzc2rqf7XjBnv1ct1Nb63mjJ/X1tD
+ xlh0A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 510ECC000C
 X-Rspam-User:
-X-Stat-Signature: c8g3dqgdt5bhybmrqwnateydxbzo5u8p
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 5A67018000D
+X-Stat-Signature: 5znrcy359ni3kyytom71xm4o5yoi19bb
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795947271-68665
-X-HE-Meta: U2FsdGVkX19Y6Vs9PXOudj7X3pM2MWfZIhfLo0qbSkX6YHlEk28f+RNsfCuvaCkJf2v60Oqm4NnkahRc9VKGjBVv9hDAxXQ2WKJ3GOwhokuiOP3ROw1zlKHLzffV3Croyghpr1CUHrjCd8nrRr97hSx6Zp3KP7/p6Pd1LnttWyvQAKf+mwJzUFpxIW5/Sbs051CvSpLAf7+kJ5c51HFGZog3lstUgr7hP6l5FR3ECIFBLJwwpXl9WKS1+D4LehpdioNtNECQPLgsmS9pVOY8qOqhUSKnXn0ao7P6+RDduWMTPJJZWwZ2JVM4Q+TdeVnB1uiDkbXtg+GlFtj06Blm6Lwf0+h1hFVrONU+O67Bbzmzq6zjExLSpBRC3fa89EaoSeIJPpawO7jGW/t9yawkiYCkQvn97RjW4JUBYCb09Vqd++rt+DbCEoVhOhqqufe8orwZO8cenC6bWDg7OBjIYh+sAts2DNRrK4kuzKF8ivyfN+OG37F3HK2yhZ4+v29xEnsyNzmYX64dchuO0HiAe0fhFpMMhrTqCLXhVHoUuG58J2vFWwLvv6kLK4Obk5oatBRxWIEHeI3k1vhy3nXZ0IIo35B7aXUXsd/LLdkrH8UQsDOlcdVKv7+txjWIU0biGnMYYi+7FcOMLf/LDswtpUN9ewHuJbK0Ij9FSdRC34tpgkKA4Utc1XaseG0FafICUOfkwUZzkP4qD1mVK+TIdIDpV7woRwvGKCuAv3yjbgU5n8pZZwqf68Qt1oOJxl22k71ODldm2FtLP9eGovd6muyvoMq2JRMgPaxiqZWnT6tWhkWV8PC1MPt7pUJgC7hVDwdLTiqZply6nNMze6PphK5tfahP6qk+xP0QVkXZnjyIigG0X+ECvUqbcLMq5LRcqOm5jIQ6aq3Kl555/JU8hq70DJFynzYwLrVl3UzaFS8jl6quixZbYzQKldgpvINVIpqw4n/R3nZ9RAtwqXt
- CB45nZ05
- 5fWIHGTh8iixOSchF1T+n2J9mnflu9jouE3sLGuehAcrU/l/RpVLGTCqGEYGOaWx0Szq4RXZ/5snyOb8nKZZeM4TlEBHsWSA4LKlL92M5x2PMGuhEk3uYyUqsITZAMcIDG8/XT+MLo6InaHt5t62G5Dw+H/Xo//ocWbBekSmOEp3LzwVI1PcE/26GqPR50ZQ2IcmgaI0dPh2ZNDF+GXn59nhUL3jMPQMeL6tUQpsLRxKRExlSLx87CFpSxlRJpnhI1K1OrTD4Zy0FNEjlNAc/lQZ64V7NQa24g8UpE1pmN3BMVQsqdzAsHtzL594TnzSGP6wPWfm344iqR/mXgpuRBDIW7C+iNjydzXksZT8BvyO2JMXIAag6PH4CQGfl4kcItSBn3fuQtySfV7Yv8xjSLGliQc/ULvFx6mNhK3OFQE3fPVWclYxXtnO4EV/h6I6o77aEGv4Bw8TTedxJQoVq3UXhGe33BmpoaxCa5/QoCSKuLX3J3eFN7XySM7uKQ6o20RYp77LJkNRsq3J11Ixu4mqClwrlIs2W/zzRuf+q5qsGAX1/hL4jy44dbNgFS01BBxe+d8jTWpQHEnmDkWNqzKMrug==
+X-HE-Tag: 1795947289-468086
+X-HE-Meta: U2FsdGVkX1/2EOvHU7Oq6kkTjUfyQXmbokqNU4btlhEgqVBO19sq88eYjUZU4jeXfiQNahKfoVyee1wDOVAMC02Y9ZyMxlhPpJJMlWTeB5ZvxW9bbpwJKrKfnCY7VYlhTWSJ9vAMccCOFWp3D8A9qfLajgw+ImSrQQ9jpT3o0JcVS2Wdl0byTXJBuvCX4A1YTbPQuxH26B6M9aOxwwi0MdlqKS9tCsZDplnulI4Yh3c1lmwY0mMu1Taw87ZzmDffnE1YmGpj+adzbgyRz18Wa6NVbcQf5+WPnzcvOS5r5zS8DRUBS3SoQp/NUgS7keRreT3wfWDAM3EcFiHHBZY2nbxQtnLxHm1T2NWEJ9fL8tnMIoVXC03D2APTp589zn4dVjFPH9kzMT/wD8cHWKSVlboQOnw1Uhpi0VaF9w65mG9E2XLSBeCgX9rt1N3F8Xtw3XMIL5a5B5co4HhMFJZuJDch7X5S9oYf4YbjSJKho+Ajwfxj/ind0lksp1WPaRc8j1FbLKynYeUIbyK2NwiQUdmPNa8jSZrF3HtgJwbgFZsSMEOPnlOK8dYK96N6pnPxB9Y85TZc2fU7syeKLVuQlel0aRpIqqZLnbMrPwCfpHodM0UZk62NaA06Ven1NAJHXc7AXJ9n00FptdJSJjHFjcBTFB26vEMIAhpqQLMzM8x6W6Xvll9nn3oUX3COe27fvxWa5t371Y6p8WRrkKzzsHI6Ps1kHxLsqDIkw1AMh1ZiSv0RgjlzaN7VRcKBE6lxcxk2zaenQRk0QgFDbz0v3sd3iDv3J53R6t7Jc/Ct2PVVbk8xhFMIxFHr/QpXknqPUhWrrbF7VEZoTnXmmYBw9B/Udf8cyEmeltxkuDwJ7C2LEhj3WwddaaHQrR00prW0/x5hUtDqleARoYMbettl2n8KW6NCTHmqF5PLEhp+IRNVA4NoOpauQF4Tpumf0mUKwDPLecIdKNXcL1Xzn5L
+ /eaey5/T
+ ZFSWzXm3ZQLT5G3DG4U8qgrbf/ZDt9HqX9/JqGGEm9cVm3Objbrr8WpLvsprytSvCgmd4x562QHg955ColQmcKzbqxPQBkIgO1Afb4tlgA082R1nif97KkLYO8sIA8XpS51mfdyvKoCApWRSQakHnhGcKXWBJvCCin5vAmXVi4rv03BD4zkps6+FRen+Sb5qkfaKnRWVBF/sTXwnZBBSVV78AQXHHpQXy5ec0K0P2C+gnUHGO+eEPzmH7ECbgQDiYSNSuw8Ug3fpg5dKhVxgesGrNHT79l4871W4JodPuuUGKqUAs7zskCnDpKoI4kS5KDQCBO6ZTiaxH7LmDxZKSHz+lUUMw9Y946ikWcktMF24XGEeV1xyY37SxDQgRsil4ZBqJFjshcjpkZCRmYb4zeXfKGpyJCMPWW4ao5t91oW80r+/7Qwr6GczGFj2UwxtiYhKLehvc/49jWO0K/z7l1rfMJhPfMMdybBtw2pw1mlmdBhrT6tSQc+axYxRtB7LrUHEbiTnl86Z7fZvlrCTgQF3x9WzAR4YNoILfJ+nhVxPbBYKO/NdnQ5plJu0siLuRBZLGxDWNOYvQq1Cav3Awuu5nTA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,77 +148,151 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+kmalloc_nolock() must not wait for locks, including seqlocks.
+get_from_any_partial() therefore skips read_mems_allowed_begin() if
+spinning is not allowed.
 
-Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
-by zero when racing with memory offlining. I managed to reproduce this
-in a small VM with excessive set_mempolicy() calls while offlining
-memory:
+However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+mempolicy_slab_node() calls interleave_nodes() or
+weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+since commit 274519ed414b ("mm/mempolicy: protect task interleave
+functions with tsk->mems_allowed_seq"). The same applies to
+apply_strict_numa_policy() with slab_strict_numa.
 
-  Oops: divide error: 0000 [#1] SMP
-  RIP: 0010:bitmap_fold+0x43/0x60
-  Call Trace:
-   ? mpol_relative_nodemask+0x26/0x40
-   ? mpol_set_nodemask+0x43/0x90
-   ? do_set_mempolicy+0x5e/0xe0
-   ? __x64_sys_set_mempolicy+0x6c/0x80
+Consequently, a BPF program that allocates using kmalloc_nolock() within
+the write section of that seqcount, for example in
+cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+the seqcount can then even sleep in atomic context.
 
-mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
-mpol_relative_nodemask() folds the user's nodemask modulo the weight of
-the result.
+Let's fix it by passing whether spinning is allowed to
+mempolicy_slab_node(), simply using the local node for interleave
+policies if disallowed.
 
-If memory offlining just cleared the task's only allowed node in N_MEMORY,
-but cpuset did not update mems_allowed yet, the intersection is empty and
-nodes_fold() divides by zero.
+While not perfect, it shouldn't matter in practice, is in line with
+!in_task() handling, and slab interleaving is best-effort either way,
+unless slab_strict_numa is set.
 
-do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
-well.
+This has low urgency, as it requires a BPF program to allocate with
+kmalloc_nolock() while the task's mems_allowed are being updated.
 
-Let's fix it by failing with -EINVAL early if there is no allowed node
-with memory, just like ->create() would later fail for an empty nodemask.
-
-The same division by zero was originally reported by syzkaller for
-mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
-identified this path in mpol_set_nodemask() [3], but only the rebind
-path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
-to effective_mems, not mems_allowed").
-
-This has low urgency, as it is extremely unlikely to hit in practice.
-
-Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
+Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
 Cc: stable@vger.kernel.org
-Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
-Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
-Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: update description and comment; add reproduction details ]
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/mempolicy.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ include/linux/mempolicy.h |  2 +-
+ mm/mempolicy.c            |  8 +++++++-
+ mm/slub.c                 | 15 +++++++++------
+ 3 files changed, 17 insertions(+), 8 deletions(-)
 
+diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
+index 828e7de6dee73..93ad83fe25a81 100644
+--- a/include/linux/mempolicy.h
++++ b/include/linux/mempolicy.h
+@@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
+ extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
+ extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
+ 				const nodemask_t *mask);
+-extern unsigned int mempolicy_slab_node(void);
++extern unsigned int mempolicy_slab_node(bool allow_spin);
+ 
+ extern enum zone_type policy_zone;
+ 
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 1f68a463b3bc7..746fd0a137515 100644
+index 746fd0a137515..c93a278d840b3 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
-@@ -491,9 +491,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
- 	if (!pol || pol->mode == MPOL_LOCAL)
- 		return 0;
+@@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
+  * Depending on the memory policy provide a node from which to allocate the
+  * next slab entry.
+  */
+-unsigned int mempolicy_slab_node(void)
++unsigned int mempolicy_slab_node(bool allow_spin)
+ {
+ 	struct mempolicy *policy;
+ 	int node = numa_mem_id();
+@@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
+ 		return first_node(policy->nodes);
  
--	/* Check N_MEMORY */
--	nodes_and(nsc->mask1,
--		  cpuset_current_mems_allowed, node_states[N_MEMORY]);
-+	/*
-+	 * If we just offlined the last memory on a node, it might be gone from
-+	 * N_MEMORY before cpuset updates mems_allowed. Just fail in that case.
-+	 */
-+	if (!nodes_and(nsc->mask1,
-+		       cpuset_current_mems_allowed, node_states[N_MEMORY]))
-+		return -EINVAL;
+ 	case MPOL_INTERLEAVE:
++		/* We'd have to spin on tsk->mems_allowed_seq. */
++		if (!allow_spin)
++			return node;
+ 		return interleave_nodes(policy);
  
- 	VM_BUG_ON(!nodes);
+ 	case MPOL_WEIGHTED_INTERLEAVE:
++		/* We'd have to spin on tsk->mems_allowed_seq. */
++		if (!allow_spin)
++			return node;
+ 		return weighted_interleave_nodes(policy);
  
+ 	case MPOL_BIND:
+diff --git a/mm/slub.c b/mm/slub.c
+index 5c33d12470601..f970f1e5a9e6a 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
+ 		if (allow_spin)
+ 			cpuset_mems_cookie = read_mems_allowed_begin();
+ 
+-		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
++		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
++					 gfp_flags);
+ 		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+ 			struct kmem_cache_node *n;
+ 
+@@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
+ 	return object;
+ }
+ 
+-static __always_inline int apply_strict_numa_policy(int node)
++static __always_inline int apply_strict_numa_policy(int node,
++		unsigned int alloc_flags)
+ {
+ #ifdef CONFIG_NUMA
+ 	if (static_branch_unlikely(&strict_numa) &&
+ 			node == NUMA_NO_NODE) {
+ 
++		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
+ 		struct mempolicy *mpol = current->mempolicy;
+ 
+ 		if (mpol) {
+@@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
+ 			 */
+ 			if (mpol->mode != MPOL_BIND ||
+ 					!node_isset(numa_mem_id(), mpol->nodes))
+-				node = mempolicy_slab_node();
++				node = mempolicy_slab_node(allow_spin);
+ 		}
+ 	}
+ #endif
+@@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
+ 	if (unlikely(object))
+ 		goto out;
+ 
+-	node = apply_strict_numa_policy(node);
++	node = apply_strict_numa_policy(node, ac->alloc_flags);
+ 
+ 	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
+ 
+@@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
+ 	if (!can_spin_trylock())
+ 		return NULL;
+ 
+-	node = apply_strict_numa_policy(node);
++	node = apply_strict_numa_policy(node, ac->alloc_flags);
+ 
+ retry:
+ 	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
+@@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
+ 
+ 	do {
+ 		cpuset_mems_cookie = read_mems_allowed_begin();
+-		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
++		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
+ 		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+ 			struct kmem_cache_node *n;
+ 			unsigned int r;
 
 -- 
 2.56.1
