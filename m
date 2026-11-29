@@ -1,144 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59BEB606A329
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 06:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B4DC606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 06:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJ1p7y4l
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXMq1fgf
 Received: by kanga.kvack.org (Postfix)
-	id 689756B05B0; Sun, 29 Nov 2026 01:05:06 -0500 (EST)
+	id 3D2FD6B05B2; Sun, 29 Nov 2026 01:08:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 660ED6B05B1; Sun, 29 Nov 2026 01:05:06 -0500 (EST)
+	id 382D96B05B3; Sun, 29 Nov 2026 01:08:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5781C6B05B2; Sun, 29 Nov 2026 01:05:06 -0500 (EST)
+	id 24AF56B05B4; Sun, 29 Nov 2026 01:08:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2DD906B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 01:05:06 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 27FEE8024C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 06:05:05 +0000 (UTC)
-X-FDA: 85487118570.16.364378A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 04DCC12000A
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 06:05:02 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fJ1p7y4l;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 003226B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 01:08:36 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 74A521401D3
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 06:08:36 +0000 (UTC)
+X-FDA: 85487127432.21.ABFA859
+Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 79D12A0009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 06:08:34 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sXMq1fgf;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.135 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1795932303;
-	b=nA+aM122J2aQ51m6zlZJLFJIqYmtWWQfFEKYJ+Y5FbXOzoxDY/SAiLtKClXy6oRuKBo1PM
-	wpAFuN+1YHZy41KyaiZx1fSfZRP3p72l9ueru8LDG7IcnWEX5U8XZrP5HAqpRflHbN9AV9
-	el16DOzoiGvVS16ogagxkrqeeOd1m8M=
+	t=1795932514;
+	b=PxWgtij4TePv1gT4M7n3IE+PggTdBrkRYigKFlITe+3+YbVAs7TJaqgrRAG2ctsbfcEGX+
+	KF/YtduYEvPr7+HeV1DNcP+gD4K4s2SOA1pCN5RezP9flKe3ZZom64rH9cNZrq4KSh5hGt
+	s5rBKgUiXZZFsKvsNv2JErt1oXkx6Xo=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795932303;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1795932514;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
-	b=bl+6+juzU6GElPrLzKyZHBlZcievclqWrkmoxe4QKYakdRG2WITPWIpF0Q0lfpNvH5/eYV
-	3TqbUYUIS1IjcRbgkcQ+tdq4LKJ1eCRhmIKzX/7wmp/VV+GXOxzE8VIXgMR5J31CD6kKMX
-	nM9A1UpXNJfN0FF7MLj+zWKiNDlDZtg=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=FMSGRQh/MHfZKoCkFZQznb9H3LD6wNh3hSZnNSJyyCE=;
+	b=jcZ7AiM1uK0QechC2iyIbMKwoY8GoYbT842kxu/tNyBDT6Uwc8lWImm0QDoAwHNFLqNRSz
+	Il1t2Ljxy2Nv6wr/Co928Fft/0sUqc3skz5ddNvTlovT/rob28yK8XbuOPNgBy6RUHAdgh
+	+Hd4VXkvdemvsV0w7CABn5aFR5kC9/U=
 ARC-Authentication-Results: i=2;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fJ1p7y4l;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 52E8541B12;
-	Sun, 29 Nov 2026 06:05:01 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795932301;
-	b=bnm31xAnqzAV7OdbbOVV11B64//8nX3nhDPyWRHJAvf5vyiMK3asjpoyyiYfAbVojp/a
-	 Q2ZftIXqVKZG6PwR9az4iCHT9MzbgcirNy+mgXRrVqCOoiPeoAznOu6tVrR3I8eCLF3aL
-	 /DIbWQvIOmTtNHEtcqPxReTlkUpI0in6v6cWE750aAO/QN9ZwtuyePe9OJF2mkwYLhHX4
-	 dnnwPp6AlmBdqlEtYI62jnaubnn6+NhUiqTU/9f/hDnxwer04IcL5+o5z8EXZgNWHHT7G
-	 POzD+XtJU8BX2+3AL53PjRDKMtA9ve7N2Z4oWj1OqFGvdOaabO8h8gahulHhJZOR4BA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795932301;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
-	b=jNgKQjPeKFLIxS1X3CTVEURAqYi68Y0BiP7Bg7gfsWLDjjTDOvB15KvZmqEMyw6X9iUz
-	 6yCjtOnS2Ff2we1hiO+Ce7AviWEyuOwjZP3czzGS0CR8e+9EICB4sbomqpv6vzJHniugu
-	 2H62wtM07uC2GzhHnadEpboWTprzpugWL3+3cn51OMB5jwvB3JsQEhz0g4OXHr+9UJTKv
-	 NhCciVXn00gGU9m6alZQz1vhlP+uL9ncIMjg0QmZOGPm9daGD6/N9ERc5MKUa76XWJrNN
-	 7CICGdCEfeo4NuBNswq2L2UyxNy+oH7UsUqqXFCGoBYDnd6jreCsqAKJVaBumJSv2hg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 95A1C1F000C1;
-	Sun, 29 Nov 2026 06:04:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795932301;
-	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fJ1p7y4lsbvNbJjwQzU1UqNzx/Q2VppZ1T0c92kgkbMkOMVmWyv7kxvykf+WVgMu+
-	 fbnr5a1UiC60kBO4rkIcNTC1KLqItuGSa1qaRdPTfO8zimZpsz12BULD3Beh9muOxb
-	 CcitwLKlyziFzAV4HxZcsJx9/07VhAU9i3mwHvigcGHnJ3cnIpJfCQdSr0CQ92CwxD
-	 rL0BQFLPO7Ha3jLTb5UPdzWpjJX79MWQ49UNH0aFFg7XS46PgaZlk4xUpzoOHb2EOp
-	 r6qua3aIbQ/de2hujq/lW8LgJrTJgV8q0euUpCQ5ZDcYJR8Yk48pwIx8Ojul1wmkzF
-	 1fYvTssraqJzQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5D3B4E35A;
-	Sun, 29 Nov 2026 06:04:56 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 10:04:53 +0400
-Subject: [PATCH v2] slab: fix the kernel-doc of kmalloc_flex() on counter
- overflow
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sXMq1fgf;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.135 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
+Received: by mail-oo2-f7.google.com with SMTP id 46e09a7af769-861b66a5ac3so1259094a34.0
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 22:08:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795932513; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ibMk85C2vKQefp5U1pSBRXN5fe6amGpxmvhdZokWdW2JJqiLtfDTa2SzMGsZ6dqAkU
+         kxFCQhOziJwccjYg3nTeGDfGAAKyYsFaR3MVoxToCoyEu5cg1/5cypA7g0jUXuee8l+C
+         hTqqekvJjXQ9lKMMQ/teqB4JUTB9cupq9rdapi/wobgHz9kCnvCujUPJ8TfGr6bu9JTs
+         VuFDClF7J+gSJPhN0jlZ2IeKMStD42HJR1PZIxenOETrEstHV/qhDwqE6oqRhw3to3AN
+         WkjltsgdP36pxBpNEIdbJD9hjWvo+7kl1FomdN2C6QVHKfSWNqLZQjF5ZOVOVgXz/Oi4
+         /L5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=FMSGRQh/MHfZKoCkFZQznb9H3LD6wNh3hSZnNSJyyCE=;
+        fh=mbiz3FRjzbF8xeyOHC4OxL1I1WdxCi+0/uVzN3/ucvc=;
+        b=cZ/0lPgT3fojtHfvqqw2l18uV5JnJkF1hIYcCTosXLk9SNqwVaLywzXo3iyp8jtX+5
+         fHXA53Qu9UzmoUCjswYFz/Kspnwu80hNyfcLm0C4dRHfPYQCQCSPZWWWxbqZstdXexrV
+         vzRtkka9Z1KICD+HViIR3w57+9Yvl1I74IF+k2aqPJ/RGuZzt+pAYfo6qBBkizm8tAI2
+         eKqrDjgF1af5JRcUdxN0KVyrEotgFH6DpWfXU3vG9c09edHBh/jebD9M2hyMyZqSYXyn
+         U7ZrgXokNwfqj80a+CqFEGfJmvtBoB2ZoAmDvB4w2CsfJyqOvrYQMzr1J+79fszEprjA
+         2eNg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795932513; x=1796537313; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FMSGRQh/MHfZKoCkFZQznb9H3LD6wNh3hSZnNSJyyCE=;
+        b=sXMq1fgfHgPhdBygMRad2LQ5U/1jqKzWmaZOy23G7iftSlWgmqWXimACgwzf3HIBfx
+         EO4uHewLuv5s5yQ2PHwCs1ycu9DDSa9uwTv68pG0FFfnaxycONoyunZ7dDU3ALVlupno
+         TnjHXyph1qMAoubfxZcRrT+HLSRxQOo+T/PhRWrH65gfzwOy9pXFMZ3jHIW7NsSdLBeI
+         jOAnHacJkkVt3Iwx8fiuFdUi3BtQlIutjoD03LM8It4SeNwWH4RIlOTLec3BLndqJVKJ
+         3xNfM+sWMI+Bc6H6EZ7Iml6fi8TKxdZ8AdY2zWTef9bHoz7H08iXkqHZ9+lYKiIqAVj9
+         uocg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795932513; x=1796537313;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FMSGRQh/MHfZKoCkFZQznb9H3LD6wNh3hSZnNSJyyCE=;
+        b=tNDdAUfNzyDMP8u/u2qz1t/l0SIJNv3Odnmp6/XBxX/iLvjcMS92A4aPi3AMWA1j8A
+         PxT3E+L/yvlSWmM9JYsjFMq5vSKshgRrvTJW8BFaCrLAYqLV1s6MrpQXp2yp0cBjFMKq
+         eYtZ0jmEBTA0ODpXVlHX+Y0p2MkQ3qs0FfdNGkmz503mGZ7K+gQ8gik0CotwUrl7aRH8
+         ZIpAUFZYQ6FczHU5w0iH7gs1tGt/X6MiU6gwol6ZqZS7CQttJ0v3WXCOd8u9fLNJBf3i
+         J1+FReun7+hce0S6B4atRvt5DAs00p3xcMFzHYossnmyM11yU0qoa70/XO1IK3KHNK4c
+         jmaQ==
+X-Forwarded-Encrypted: i=1; AL+hErF38snIo8/QT37on1x0D7hqnU3lxI3DWRq83bl1IpBxrvLi1D1U7aWQrjyAknaeiZeBzkepnRwViA==@kvack.org
+X-Gm-Message-State: APuU4Z+DhsA53pgPRizO1dfMU3GUuU4l67umk0SjJit2aKKuuIhCTZC9
+	DPTcSeREDj8TVhgWVQOVY8kobN5FsV98ddIzyL4pGhAIzE0LPaoq7PN0Y5JHYpd0p1zYEQS17ww
+	7f0pby3wqheC1ApukglP7+HNexiG7+ZLD9Y3ccFdxhgsc
+X-Gm-Gg: AZFdTZffTYaal/AMLtiLEXlT8aL8POQTI1q9fGlUwxuuTORSEVM3lSquH9NRJ2VJRQQ
+	yLlBRcwjICuBCNGzzW7dNkICKbl++ysKEpcQo8hi9FKmgsex7cb+V/LEeGc9E3HGzOuCSrIweK9
+	W7QqAmPpK5Nd+RM7C0WBuDh5PDkdYSgB3yKw5J7I28boXZB+Z82+prG7Yt827f7F6bCpNB8rQXM
+	hjZNFfFE+maB/H9sH+mka+makv/+8VksU8pNxRIv1z4ObhSojHZSrEQ6GhqI9jWk7Troutxlbyb
+	16ZKV+RT7x50qQRXCX1705zEjpL0ZceSQx/CiupR4m5etxNwsdX3nrgN0/IKiOYke28GY2zEoud
+	mgY1UmDSNBbKQpwyFjYq7hbLSgrS8j6GeX3NPQoXC5JqGej3X4n94Tc2yPPaZSWLCwjRHvtR9mE
+	vSyiPM7BfK72psaTueXxEl+/IW3Qac4to=
+X-Received: by 2002:a05:6808:190a:b0:573:5cd9:3111 with SMTP id
+ 5614622812f47-57a06b1eb3cmr30543792b6e.9.1795932513216; Sat, 28 Nov 2026
+ 22:08:33 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbUmnaRBceQ/DokwHGaNgWiAq6
- d0F3Lp8yfvvLxA5CEc4ZQsEniXK0K9gDhlQ5/orK/Erg9GmQDRWxbtrlB9IYVlZctp6rQtY9Wf
- gVl576lL/OE7NjWnc9pvRSRyH8N6/Zty8P9kZFaqqRetbYnuk8vxoPpOT3FHuGOqU0hc+4AULt
- QAAAA==
-X-Change-ID: 20261124-slab-doc-1894ca04d006
-To: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>
-Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- linux-mm@kvack.org, Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795932295; l=4445;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=XIKvcz34odH/K3g1Cn7Nbr7etS5HIBTl+aGX9+bQk50=;
- b=XauT25nQ41EyElYKSwBA+IP2VCWXx2wfz9oe5u2uK1sJmoOxAAdW3gMC1pJsjnqaTRP1UkZKz
- cKNJ2Xp1JlvAic/BRieacY7uq4kAS8BkP7vCTjkdpqd7AuZJ63RExVJ
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+References: <91ff543c-613a-4416-9f34-c9efbfc40bd0@linux.dev> <20261129021912.158977-1-sj@kernel.org>
+In-Reply-To: <20261129021912.158977-1-sj@kernel.org>
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sun, 29 Nov 2026 17:08:21 +1100
+X-Gm-Features: Aa3M54rQrlsp4AwiXxQ_DCNdn5sO9hUwC-669cQUy0q-tN9qy663YCzdyjNEU-s
+Message-ID: <CANOyQmGqdxUNgPQ7reEZ7DCVRGnJP9MtVp0RKacpsKS92hKfhw@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 1/4] mm/damon/sysfs: define damon_sysfs_cmd_name
+ type and array
+To: SJ Park <sj@kernel.org>
+Cc: Enze Li <enze.li@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
+	linux-mm@kvack.org, Lian Wang <lianux.mm@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Queue-Id: 79D12A0009
+X-Stat-Signature: 7311cdd8nt46smytxf6zz64a55g676aq
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 04DCC12000A
-X-Stat-Signature: j1mkbuaw349ciejd5iqj7z1s3usjqk3d
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795932302-394806
-X-HE-Meta: U2FsdGVkX1+TmwL+pOQS0NPjyrkZ9MVDb5ECYaz+JqpZIZxJxtdSiUV1todf9aBolXFMxnafOc/KYPGu2d3s/B4NRhf1R/bJloo/dYKV9MdGNXlacpmpUX/+ZtLjayrJtFkP9ytcVI5z7DYDYvODY2t60zPVK4E9XF4Xfw+YYEDOV0ggUTZh98hJKzHquJCVpu8+zOn8jyzODPp6XoxtKavkvz5EInfErxN2V7eQbKmYfGXgUxCQk77flAeFaBSR0xbcmfjLEuC4LPWjy1xpJtxfZ0GwydwMw5kwysPBqw7BP3kSp8HKy1GbaB0oY1fYT0qn47BfXfEA4Twt3caTVFiaNZkAnOHRjvC1ilxAygduUOtvfFgfOSozJ+QVsBrERy/ArVhYGzkDUq3OsuaOr+bB5zkD4QFLQZmk+SNAttCq/eVGCi28u5F6Cwcoa8CjdzB+B5e7z+8g8smQnQDZQcbfAYE+nRGsjce3Mte/YRNg3DyLqdAO9pjBdM1KnZyyRviGxCk9CsGj7UE7WLRQrZdntMK7cCTt2R9rJ+xbUaOAtjVPI10fvzIsGaOJWZuH+6u7sGE+qgi2FH3eL+hHLCdJffki70PrKuSbRnu0fP4ehp4Q+IEEhLzSTVqlBLCM0O69LJOGUNIaeZcd26PTp0IOEucqtNbQCjIMAxk2tuLXM8lMpUCZ3AKB1LshF9uFAxiCP4QLuPAWpGg72JYj8Q72fc/Zg1mrooEzSTqDpy7ABP0Sr8vvWCsrtTFU0E1aTZKKJA7bP5nOTAAzIWnVrYvcNM1QZzEm/CVfXSBWAoYbxlvVP9YI+EFLR+fKhzBNOvGWeVLnhUEo688jztwXHk3w3Yk2lshI/E6eRKdCtmbIVp0LNy+1c6Q/4WAlwAoQrVaR9aDAepgaQ/QNVoGyv89IDW653nCdXcQmdSPr5oiHsuAiCPXcSYMtqhU/lNhm2S1CC+sD2ffrLDX9quN
- gHpRWSXt
- 8lhoeZdjLQyfJRsmDSWRFu1UpwwuEqa0kbx3tf0JnCNH8ZULnrqWgVGL3FHl4Pm/Sf+tiZE0+C3wgLJK8Dq8MhE+BVuTlE/KSZlKeS0lQruXYg8V9IUWCMwZVbYUOT0jTfLlYRXT9iNdq7nHP3q2UWTkKYKwCKuu6Eplimo2i123Z+w1igz+lZJFlzYhdyvwy+RwkNy6AazM+iZZ2e0QknJa8XJJfuDHgBhJFj5Sbrv8t84/fML5SilXSparod4Bek6cysp8Wd9Bp/ArBO5+KR/poYHdMcnQcrWyowj7G6Pda1KChx/epXVltZuTrzTjHz11RNYvEwWQrD4Opi7vuHmCXzG4Dwn+yZ5xybu7+UuVFnfmu0WEixj8s+6NoGnasoiUzKcmppGBMDz6lESz1mEsRJKDjxDZ7ga9oaEFb4P2Hz63XlJ5Jiu4pESrCG1D+1BwOGvvqgBKehQvd0LO4uB9/mhe9OVje+tofFXX6Pd6aSJRjFL3rGOgF1lmKz5FkCfQmLbjp7gB8zCq384DLQU1ZoEan6M73L1HcHkILOIqD93TNanQwqXoY6WWQLn3uw1S8dCOqWLd20/hta0p6eMvGodvAW3TqPN91F4dmidTrvEgm+o8RrImbcG6BlCHSl75/ldJ1Ko4Ol9hJCAnpc/jcdQGd83m+GnlMu05yGGfx5Fh+p2PSBqUbaNsC/SZXeWpqro+g0uy8XJfi0srdCCn3k/Jr8659N3uV/oCex100uuUjyR1/FNexXGBrAcCf0qCfxlXJVVdd3o+2+0Gh5/VGWV5aPYqzbRTgwsfIJLkwnLOioqwgBXF+6JDLu/odV9vb/66GqAiTicn0b0W5kAVoavbhA663+XfHTPiNuQ+JH6Y=
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1795932514-118175
+X-HE-Meta: U2FsdGVkX187vOTngtWxqVUhayEdYDVC8e6J7hsoX3oVDKfn4bfUd+GSLwrT4PgfW6FkldWt9o2yZr3/cIMIOS/0HsULSXHbeLl+3Kugc2cZ3mp7x9yFzkcquTBAV8HdqDTx9V8UHQTNBsqoaAjtBGzA/YhF52S5BfJmZmzXh1XaM2l9ecs38rAdk60iWCPsHMCvqs29RtdTH2xiQ3pA+fyn8lHZSiu24AdTU0JAY65MAaexINl5ZluvcqNTJXQthLakHVhqa587obtznSWsm3AShNVRJxwmbQNw09VqP/J3MI30EJ2HAQk3bcq5wrkQsxNK+chobjFGXMpESiw38jLG3wDAwJyUPyVOpHiuNR2zpphnsVxA94YKk5NwGXb9HgRBKjN6hLHjSTv1ai43iH+YS1p8+50Kf3R4bwQXWKEsmBveNS0xvYztpDiwXiZAXb5uUCIG+AMx7096q2+ykVRLZMU2UzqvVw9mHOTQ+9Ygaf6d5xRCLRbRwr4IVSoEQQaMopbxZwInMv6sQSLm+p97RSGYVrFlMdwqjAnyz5mluC3KH55Z65auSqrgY7OA8hV9n5kUpv7Pyzmfb3ZCfVNqcEhK3CK7EPisRPn/AsIH9Bz3l762b4RqlKuTcsQEJq5pxZjEPxuPYkjll1odUMWWp11Jn/CEdIU87K8wZw5O81+gUKtdd+/7r4EtYD019hsBiuWq5Bf1PsOwO8QMZyXemJdp/eFhRbqAU0rdRb97c9AfzVeFPBxh8RAo9xzAZvyg5DLPT8u4YYOgK6I7pdxvFk3hUP9+Hw7F6TRCtZHDIRZeg60hbr/spKHvWsGjUN5NknsUw4Jj6A3UsgJrl8nSpqVRniPx1ulQTlpwQaxGIExrAMFZDTaF5zfk++djOOcMk9IlPzNd6qLa+sCGMlMHyhgs3Xi0NgA09O38fzjqOlUnPkFZl2FLHJYD+1o6UNgZXFVykso3dHWrrNf
+ 9whGNPXn
+ pr5opWeZNaEkG6ejX3tGnl2hMVKJHXDv6ZNeIasAc5rqaNBBSNm2ZS8tx5kF9BZjpWw47d3fu7DvjKE4XrDQeAbsBD9NqQ3Q8rwANMmvr7Re+VSVMogdLgG6OEprT5xqcwvYi6XUvONQ+Shyi3C4RY2Y9jV1wdUQwbgokC5i+We/NHYnOFu+M7O0Cv3KOotjzdLzesd5witUxUkjWG7NpJuLIOlaLFex4Hlvqw7r2H8cnX3VmhArvYFGlDIWhLLsoqIzuUXhyx/VTB3Sb/2CBjquLwL1mhj+S/zti/vB/2yEZXEXYfywWOKhGvHiK5/2z7jV71Vt1L9p2mKhUd0iGwIGyfCSF9VBbuFxDzrepiakKKPne3zbsKz5EF2dRWfyXJWp0BTBrJhvv+xWK2vca5hbxLmlJBVjFeXkID7DgJnt4VJbBht3bk+5/mVkvfpn3qYA3p2gBKF/yBwu34iEj2zPG/K0MEprmVwZL3rcfj4zVkXQHhKpRoUnMmRKRJCU6/DkgkM7HLMsjNUVjzouekiV/SDgkIVVE/xdrsyf0nJke81fKpxw3iMGi6xgVCvD/jgqlFT9HZ1+AXlWQI+KV/iuWyGkSclTYCOKghLioLhG4YeXbazrdkP76j7AlIv5gYlfjw+/NWn21ODlrzaDzQluKZPBMof1Xvv3f3dxb346w+nK80B9571f+o8TJ21g54GVtWsKvRlFJBDEY3+H1X+QhHpliflBLusPaI6AqohlEQh5BPyuk0mBxfln2lquhhuMgsaC7lcXwDGVOVxPDyejgQqDUZBgCcgAj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,100 +142,12 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Hi SJ,
 
-Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
-in flex allocations") removed the counter overflow check from
-__alloc_flex(), but the kernel-doc and deprecated.rst still say that the
-allocation fails if COUNT does not fit in the __counted_by() counter.
+LGTM :)
 
-Update them to match the code. While at it, fix the Returns: line of
-overflows_flex_counter_type(), where true and false are swapped.
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
-Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling in flex allocations")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
-Changes in v2:
-- Shorten the changelog and the comments (Harry Yoo)
-- Rebase on slab/for-next
-- Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c8@mbzuai.ac.ae
----
- Documentation/process/deprecated.rst |  7 +++----
- include/linux/overflow.h             |  5 +++--
- include/linux/slab.h                 | 10 ++++------
- 3 files changed, 10 insertions(+), 12 deletions(-)
-
-diff --git a/Documentation/process/deprecated.rst b/Documentation/process/deprecated.rst
-index 22a5e62c92ea..ea392cf36fb8 100644
---- a/Documentation/process/deprecated.rst
-+++ b/Documentation/process/deprecated.rst
-@@ -405,7 +405,6 @@ become, respectively::
- 	__auto_type ptr = kmalloc_obj(struct foo [, gfp] );
- 
- The argument gfp is optional, the default value is GFP_KERNEL.
--If `ptr->flex_member` is annotated with __counted_by(), the allocation
--will automatically fail if `count` is larger than the maximum
--representable value that can be stored in the counter member associated
--with `flex_member`.
-+If `ptr->flex_member` is annotated with __counted_by(), the caller must
-+make sure that `count` fits in the counter member associated with
-+`flex_member`.
-diff --git a/include/linux/overflow.h b/include/linux/overflow.h
-index d0f04436343e..2eb5490c2f2c 100644
---- a/include/linux/overflow.h
-+++ b/include/linux/overflow.h
-@@ -566,8 +566,9 @@ static __always_inline size_t __must_check size_sub(size_t minuend, size_t subtr
-  * @FAM: Member name of the FAM within @TYPE.
-  * @COUNT: Value to check against the __counted_by annotated @FAM's counter.
-  *
-- * Returns: true if @COUNT can be represented in the @FAM's counter. When
-- * @FAM is not annotated with __counted_by(), always returns true.
-+ * Returns: true if @COUNT cannot be represented in the @FAM's counter.
-+ * When @FAM is not annotated with __counted_by(), @COUNT is checked
-+ * against size_t.
-  */
- #define overflows_flex_counter_type(TYPE, FAM, COUNT)		\
- 	(overflows_type(COUNT, typeof_flex_counter(((TYPE *)NULL)->FAM)))
-diff --git a/include/linux/slab.h b/include/linux/slab.h
-index ad645967a3ee..5d67144c5a81 100644
---- a/include/linux/slab.h
-+++ b/include/linux/slab.h
-@@ -1092,9 +1092,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
-  * @COUNT: how many @FAM elements to allocate space for.
-  *
-  * Returns: Newly allocated pointer to @TYPE with @COUNT-many trailing
-- * @FAM elements, or NULL on failure or if @COUNT cannot be represented
-- * by the member of @TYPE that counts the @FAM elements (annotated via
-- * __counted_by()).
-+ * @FAM elements, or NULL on failure. @COUNT is not checked against the
-+ * type of the __counted_by() counter of @FAM.
-  */
- #define __alloc_flex(KMALLOC, GFP, TYPE, FAM, COUNT)			\
- ({									\
-@@ -1137,9 +1136,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
-  * @...: optional GFP flags for the allocation (GFP_KERNEL when not specified).
-  *
-  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, NULL on
-- * failure. If @FAM has been annotated with __counted_by(), the allocation
-- * will immediately fail if @COUNT is larger than what the type of the
-- * struct's counter variable can represent.
-+ * failure. If @FAM has been annotated with __counted_by(), the caller
-+ * must make sure that @COUNT fits in the struct's counter variable.
-  */
- #define kmalloc_flex(VAR_OR_TYPE, FAM, COUNT, ...) \
- 	__alloc_flex(kmalloc, default_gfp(__VA_ARGS__), typeof(VAR_OR_TYPE), FAM, COUNT)
-
----
-base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
-change-id: 20261124-slab-doc-1894ca04d006
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
-
+Thanks,
+Aveline
 
