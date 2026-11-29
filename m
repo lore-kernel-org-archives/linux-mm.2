@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B825606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 15:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A896D606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 16:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5J67ymG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TS2bk4TW
 Received: by kanga.kvack.org (Postfix)
-	id 4A9036B05B0; Sun, 29 Nov 2026 10:50:10 -0500 (EST)
+	id 8457C6B05B0; Sun, 29 Nov 2026 11:01:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 480F86B05B1; Sun, 29 Nov 2026 10:50:10 -0500 (EST)
+	id 7F6436B05B1; Sun, 29 Nov 2026 11:01:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3967E6B05B2; Sun, 29 Nov 2026 10:50:10 -0500 (EST)
+	id 70C486B05B2; Sun, 29 Nov 2026 11:01:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 1FE836B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:50:10 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B18F0A0869
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:50:09 +0000 (UTC)
-X-FDA: 85488592938.08.0F3E648
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 21EB6A0006
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:50:07 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 083A36B05B0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 11:01:32 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8A5541A080A
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:01:31 +0000 (UTC)
+X-FDA: 85488621582.30.C31D12B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 8F963A0027
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:01:29 +0000 (UTC)
 Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m5J67ymG;
-	spf=pass (imf15.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TS2bk4TW;
+	spf=pass (imf15.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795967408;
-	b=MqWa6DihOgRaidlkM834NFvqvYm3Me6SmPjyVCDaZmptOmdYR3hjXWhv1k2T5dUF2fZRmv
-	L9XPsfhpUTMw15uamZkWW4kMDKQ22W+mD/5XcJoxaSV9gOtY7FDTV2ageyvpHBPWTc+4oJ
-	ahJQGOltEETLKBYTLscK0obZVIs3Hr0=
+	t=1795968089;
+	b=6OrmLkg4pUt1S/zQgkLGZ0SQXFc/xAFZrbqtAI7WTQ2G7jiINEeVKKBOqDBbyutm2qqigy
+	+YeDhkg6e/iXsXac84PMqSeBiQFmRPa1ZiWczXOQguIrjw0UxZuvwlw7DcPJJSY3QzeUps
+	KG4k/fq7mgv03BlBBYpQ2T1Vee3r9iY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795967408;
+	s=arc-20220608; t=1795968089;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xTeo6h7K3M88QbQhwInRsY9M4A2a3MyNAzsh+de1xZk=;
-	b=InOYWfQx6rlG6xdw8f6jJEolPUoZU7GAiqkGmg3Ot9TYTaM68kpOOk3/U9BL9W5G6TZnMr
-	lhIMM7ydFLaMBRqr2lYt6Zm2KgGlWP/bEiljKff5ZWouV9lWmbmXhuKT4lqcuTFmw5gY/R
-	0CtZ2GCGkY/yjVAfpzMfDr/5NQyVkJg=
+	bh=Z5E1p0flS/CzOycYL1FrYlvIQGhXkzurW4/0KGj9NL0=;
+	b=zpdWk4CW7aMw73TS6FFaUj88O7wNig0Bt/mFSFmHgh8F6RO6hdRVrdgg2m1Ae/4a01GmaX
+	cD69YRD6P6BebdfNqZ3aW/7meG1BXYbqI3w7N73b5r+2LEYF1sczOFoYNe7dTQRT9qeGyN
+	ZcmttioIdVh/MT9bZ6g8lQU6spqYO4w=
 ARC-Authentication-Results: i=1;
 	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m5J67ymG;
-	spf=pass (imf15.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TS2bk4TW;
+	spf=pass (imf15.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 64FAF60E37;
-	Sun, 29 Nov 2026 15:50:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310561F00896;
-	Sun, 29 Nov 2026 15:50:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 81191406EA;
+	Sun, 29 Nov 2026 16:01:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13D3B1F00896;
+	Sun, 29 Nov 2026 16:01:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795967407;
-	bh=xTeo6h7K3M88QbQhwInRsY9M4A2a3MyNAzsh+de1xZk=;
+	s=k20260515; t=1795968088;
+	bh=Z5E1p0flS/CzOycYL1FrYlvIQGhXkzurW4/0KGj9NL0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m5J67ymGsj3Lsg3YBKmstwBdPAYb/XkerZtKtw55U8wWusLmrgNKb59xxcdyXkWEq
-	 7FVbQBzUOwmSfFCspXt6n13un0qA+2FmV9o25I0pf6kEI0RD6+7lc4GM5+Hg+NMOWn
-	 WETO3wQS7i8pD5EkXkLYOh82N8iiGcrET0M+2BCYfoC9Qrd546gwjasB+l8inM3pkR
-	 OeIcoIsnyCFkTnwUHGzD5PpTEAFK5H+vvFmwLc6pox5WyYIlLLRCBsVpDL/G1k5uZs
-	 SVVkCQ2K0BVqmoTIUIpPbzLAObHX7XzQQPxOhK72fxW3ollZfEf4Ldj392qSdDUNPN
-	 Lne/KrVCBGHpg==
-Date: Sun, 29 Nov 2026 17:50:01 +0200
+	b=TS2bk4TWRcWRJypBLdBC1Dg117oirBl7eF9N+Q48GejpjfbNe3rVs63PY1GymJTpF
+	 8ij7XmhvACbcRXmyOCyhQIDCKLCnK/dTjlgRYw46oV1vyFuRcD4Vt6wlC6vbSs+xlf
+	 kbim1UX5K/3iu3V7LJHBqbycfMv1ED8ziKsjUhXuvnHWTdZjJn3rV55GGsZL/dRrGI
+	 rhi1U6i9dT23z8cquVY6UOvT68f7QcVf6GEyB6dFUrDFWvCkHoJNWeE1eUyAkTsBTb
+	 bHVzzE+LBiCS6M50d0/lIyMbZlm/ZmSDIQwG/WGypEqjFXNGoO4KXWhQ+Csg88lvGE
+	 QPLTyaJ1yhuVw==
+Date: Sun, 29 Nov 2026 18:01:22 +0200
 From: Mike Rapoport <rppt@kernel.org>
-To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] mm/secretmem: Keep locked memory accounting until
- inode eviction
-Message-ID: <awxJqR8gJLj_y0h9@kernel.org>
-References: <179586776810.146060.16432032400935006500.c113-v3@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Hagen Paul Pfeifer <hagen@jauu.net>, linux-mm@kvack.org,
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+Message-ID: <awxMUuZo3H-xOYV8@kernel.org>
+References: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179586776810.146060.16432032400935006500.c113-v3@gmail.com>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 21EB6A0006
+In-Reply-To: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
 X-Rspam-User:
-X-Stat-Signature: 1dgcb6s8wtasnj1xo5zppchgt8fq573z
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 8F963A0027
+X-Stat-Signature: fiu8rdnucukd5gow1xkd1kmg6qwgedws
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1795967407-463321
-X-HE-Meta: U2FsdGVkX1+X277cyOcbqhcNfEmO0ypthvznd2Bzn6SnQ8HmEg8JsU0gHAt8yBjBype4DHpCNvy7jiKNKf/fzvdocu50M4DOU1eQxJxqjSYYaNxGsIznCu60//fCWK9ux+9+7mMYAbCtynyQnjno6y0slNv+zgWLB0RrAPP1X7LUN+zzn7AkYJ0CYNnMGIOL89N2n+7YzhS6lSt3mUS/D7E17YNoZYYPomgw8z0Lsa8jO3RfJ6b3CCMQkSRoUUPHxzW3vk3jA96v3P870kcVqOKKYdK/3YBe+iL3jJykQpQzCcm/R+KVA86G95YOsE4xrpN4QycfHkujtIrZIRmRUnq4Zh7qw024WfUAGrdNfC36VVj9A572tuS26Td5BF+Yid138cvRDggpKzdl7WEKLLcvW49r0Y0swTRLdPAvO+Fp2Oyxdwm4F9hSMtsUi7YK7RJaRtt1kYR4TBxqVfYOoAHEIkJ2spbj/FMmhRGUQ7g7cXi5ymnYxmzGQKPbgznCm9ZZBfDNZi4YuilVmu2AX4GdztlZ3putqq64hpNe8Q4P7EmA/cQXzzX7BWzY1XqZwG6TE0rX0LRa8vNQ16Z+siqDrW+zntA8siKzr99w+KSG7EZGRmsvXA3HZ54SEHa8lqYi0xE2b79D+D2hXigQwpxYtCAGpZwQWvqMntopl3hB4voUEMO2nIBZHLYXTv/SgpLfM9SgdyHFHOERJMyXjOl2LBVH4iye/0WI7VOQ9DoN5kGN4Z45fEaAU/SkDWwb7hRXA2Tj2Bsj9A4tc6VXk1gUdihLAV3lNv3/qE74OfxJ+8F6Ng7gt/kBj4bHpla6dzTRdBGadInFGn2boa4RV3KxT819aERVF26d00RiKs++4JSRCMsX04Da+QxJEhmo8BJvEY40iTiJXmMnJUJyyBGUIMlPtNiv2TR1WUBu7Z1t3wxNu68VZYolZacVVjrerkY5xSuIho8+TgMCeYa
- Naj2DWor
- oozdXtPkka6Rc2LRqJVxU/ji8NXpGrK9HpnQ/UeXXe8AYSnrIS0pPCiG3zVizc5Vj0QlHcI43SnSQS1dpBJQoAc8VnGu7h4aQ7qSDdNz+ogbEQqu2777kITl/BCvyQM+anxHm6ULfIkAtkh6tireaN7S1RrwlgDeqYHYYSou5SHVL4Py3KkTN9LH4SSvtalMHXDHFE6SZokDNEYhxAAVYUmj3wSPQRxiujrhr/0ERs5T5a096CZSzeeBClV7utftizNEAzzQXLCTHDSUv3mEbMbKXgmwiMASjlHAO91vkGfrmmrEVwLpLNy48chrmXSXplHL0wttrVR23Fmpxx4cQvZpkYJi0U2+wJVpDunMQfUdiPj0Z/BrhWetwTjdQAEekhUACF5IUt265xyo1EguPLMtg8OyAVzlL/vmuMsNji1EehUg9pazYxaEL1UxvX/6wiROQ3f2mp4xs2Om+VJxCG8Xoi2RhCd45yX6X
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1795968089-501725
+X-HE-Meta: U2FsdGVkX19igHk3G6rQfLG6zanZwbnK7qz6JoojKwwHa5D/pshiwZc5kJWU13aiXWswvw16H/AOKOrP/IjEenmck+7/zrDtU3AfwgrFNZBkJRSb5aBvGXJESBE9kyUkPncfFN6KwGWsh5jonMT+BCyZrpXTBdqb44BCRBa2TC5HyYoJkA/lXfLMDwE07wAlJ0xZy6vyFrjO7oDuynZN7tWhlef1Ww9PtYW9WksjBDl0ekhUz9/ZEbo44Xj0FDTTCMQWcwWo6YqRzzeqyr73JyfeO6o/SgbJiBM7SyvCLTlE7wwQ6RhlHDloF8pnGDuUisk9ca4OBGidpA/+Lpz8PSz2dAVdcwa8Wfz6Ka9YMniHF2tIaq97fEtUQ2PhubwHW1uN1kmCLE47M6FheFsQZhkN/AGqYj2sF1Oty6WRDXcl+XcnfFqlhsUXj5Uus7rnTzPONTzj6WzreLRQJibLQgdYNabeCvWH6WO+EoEJJJqAo4w3SCXShbBbeGQbq7+sstxNPVaOPZKcu57bQPL2hsSWqHnU22toXKWZFqMqD78frYZmQrScCgCZ7Zv4ghdL0LHKH2OU4Io0fIoCEVBJ5BOtfs+OYw2YCqRmAyQ4QCZJ//33gv6ooLQ7KUwWcsCzj1LZYoypqtWW0ldP9ldnjFYF/dLZTvk0ncOwx/nnzcvsaUxoN1GfPL8WOxJF/Shk8vunhSPTjh2QjyGPy6sEjk8idNf6YMP9T40+5CltgulYicRqrP9CxI944SKxZGub7O6i6f4mOsIcnoUF1Zk2ZXFAq2MA1lmqebNZi2keahJNWCSOKJhpH5Rv/j/Tzka4TRCyVEethgH4N8e38qusdqpyxYJwoP9N3dloCLOxmqfr4LY7mUlSTpe/VHkpkKmbN5PM8gFM/n+DSliG4t6syI9+qBN9uLlZNi93JiBNoluqViFs6PBoP0Jib53Oh9R/yY8gahXi92hCKut6b+M
+ MCf9McDB
+ MG4pPNuE1Dgz7C4F8RX1+kg/cV38hVoNUwHxvpW4h5cHtnGeitOaDCxN2c7Y/2q7XB1uo5xquSY6ZmzFX5jLJmSRjciqFu9HmjgigWeGQGRyx6RqbN/a6fHxPq4qZaGF4IbqWDAL+/tgOYdjl7GvyteX3Sr3aegcK8tFKwXfwxhQC9tfvQirokw7lyJ/FZ90+bq5HSyTk+fJ6B4hbeXoarbZuPv9R+bKJE4pDxtWJg4nSN/8Enrv0EiACKRmL/7/947pn7ZTi4T5OQ2zd5XgIgNH4Pi8+m2D7pcT3gkGD7Angv0qdL2bGKrX4XI+Cy6MoT/Uzahx/P3BmcKjDugd8SVd+WOBrEXansjCiYoHW9zWdrTfu5Dj7LRZPNIMenSBXKS/rcLsA9ebj5RdGM+KsVDEOi34yBm7brVBqZlAqjm7qRH08G0fjUPoJ6Bvcb8WbzxeM9B5wAF40Nfra16M2y68ZH76ooaFPDcmvp3xMHmpBmHxRgXvk9e/hBY+JRzgL4JNEwcfUmPPMC+Gj2epLX+xQZFmOfGFa1PWr8U0bkSDDgCA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,40 +96,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kim,
+On Sun, Nov 29, 2026 at 09:47:02AM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> secretmem folios are removed from the directmap. GUP refuses secretmem
 
-On Sat, Nov 28, 2026 at 09:09:28PM +0900, Baek Kyu, Kim wrote:
-> A secretmem inode can outlive its original file. An O_PATH descriptor
-> opened through /proc/self/fd keeps the inode and its unevictable folios
-> alive after the mapping and original descriptor are closed. The file
-> release path nevertheless drops the locked-memory charge, allowing the
-> same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
- 
-...
+Nit: usually direct map is two words :)
 
->  	mapping_set_gfp_mask(inode->i_mapping, GFP_USER);
-> @@ -309,14 +295,14 @@ static struct file *secretmem_file_create(unsigned long flags)
->  	inode->i_mode |= S_IFREG;
->  	inode->i_size = 0;
->  
-> -	atomic_inc(&secretmem_users);
-> -
->  	return file;
-> -err_free_priv:
-> -	secretmem_destroy_inode_priv(inode);
->  err_free_inode:
->  	iput(inode);
->  	return ERR_PTR(err);
-> +err_free_state:
-> +	free_uid(state->user);
-> +	kfree(state);
-> +	return ERR_PTR(err);
+> VMAs for that reason, but hmm_range_fault() hands out secretmem folios
+> to drivers.
+> 
+> Consequently, drivers that are not aware of this might access these
+> folios through the directmap, resulting in a kernel page fault. For
+> example, the rxe ODP code accesses the folios through kmap_local_page()
+> when copying data or performing atomic operations on a memory region.
+> 
+> Let's fix it by refusing secretmem VMAs in hmm_range_fault(), just like
+> GUP does.
+> 
+> This has low urgency, as it requires registering secretmem with a driver
+> that uses hmm_range_fault(), such as rxe ODP.
+> 
+> Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust description and comment ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+> On top of akpm/mm-unstable.
+>
+> @@ -611,6 +612,9 @@ static int hmm_vma_walk_test(unsigned long start, unsigned long end,
+>  	 *
+>  	 * Devices must not gain ordinary write access to shadow stacks.
+>  	 *
+> +	 * secretmem folios have no directmap and drivers are not aware of
 
-I was mistaken, and v1 with if (!state) in secretmem_evict_inode() looked
-better.
+Ditto.
 
-The only thing that was missing there was a comment how we can reach
-secretmem_evict_inode() with zero state.
+I believe Andrew can fix it up while applying.
+
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+> +	 * that; refuse such mappings, just like GUP does.
+> +	 *
+>  	 * If a fault is requested for an unsupported range then it is a hard
+>  	 * failure.
+>  	 */
 
 -- 
 Sincerely yours,
