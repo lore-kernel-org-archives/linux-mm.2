@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7351606A331
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:22:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D366606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=OPlDw+iu
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=A+6gjr6U
 Received: by kanga.kvack.org (Postfix)
-	id DF1B56B05B2; Sun, 29 Nov 2026 13:22:40 -0500 (EST)
+	id B336C6B05B3; Sun, 29 Nov 2026 13:23:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC93D6B05B3; Sun, 29 Nov 2026 13:22:40 -0500 (EST)
+	id AE5006B05B4; Sun, 29 Nov 2026 13:23:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D06CD6B05B4; Sun, 29 Nov 2026 13:22:40 -0500 (EST)
+	id A21C36B05B5; Sun, 29 Nov 2026 13:23:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A78736B05B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:22:40 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 648F2140899
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:22:39 +0000 (UTC)
-X-FDA: 85488977238.04.2C02C38
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 2A9344000A
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:22:36 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=OPlDw+iu;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7B7D36B05B3
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:23:16 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7B9A11C4275
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:23:14 +0000 (UTC)
+X-FDA: 85488978708.08.9ACDD1C
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 24EDD4000A
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:23:11 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=A+6gjr6U;
 	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf12.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
+	spf=pass (imf27.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 44.246.1.125 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795976557;
-	b=s5BisrDEAe+XpTcOJGGClllQvU+FNFfOj477PhyMELB+Vynwa7WgEYCGDJ4B0Zy4Zlu8BX
-	I0b/eNvdwbjzNHcO2NLNOPJAJCd0Rcp+tW86cMnzMFKaY9giQymK+8mmU2gPmL+UNAETYb
-	/uNrRIh7tubQQh0MV4OikK/NiVxMpZs=
+	t=1795976592;
+	b=cpOAGpVatyA2KTXbl/cDgdNQLoIp/+K6PfBujZZrVnyL+rIae0DvIq2c7kD80oaotDDg7g
+	Wcz3VV9sIV2LKkbv6Fi2yAPVAFtOioEDzs4uMmxReqDTDvPRlgf0N8pORiwbm7A6KuAqy/
+	OAXAZ10DekwnEUfodJjQIlTWaHwJ8pQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795976557;
+	s=arc-20220608; t=1795976592;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wCocX7Uw+d2q6mvGr4iXmRmTmgPenXW8tiOZfCPUflY=;
-	b=BnF8tcwVJ3ZIwUeiznuTxZnpKu6yQpetIqBoXm81jQVBS8PaaiAavSlItmywA7OtHpKhFb
-	UmOH8tqSdWMkv0h5F0CaMxg/TJKL/B8yaEv1arhMnUncKahV7bDjmwD9wASav+ujN6qXar
-	OU0Mhfk4bGLJtMuUSaOOUHgXABgZry4=
+	bh=zrHTcQlV4AyVqIqroeNGeen426XVcR1UEvzisJZZJLE=;
+	b=3IqMcl+wzoXFYZAQAQ7JH2vo5iJX0AA0ZAStPAgRgOKn37dr4xM3DEMsynI6jXdGUc9wl3
+	tFWkUzW4vQpkzpr+fF5KO5aUDT50e0PWOpABp/xN4KR+fUYgbF27NwpJl0Z9/xMbcYx76m
+	n+s/VXvCI43PWvsSc/QfzhkPK1BQN7w=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=OPlDw+iu;
+	imf27.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=A+6gjr6U;
 	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf12.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
+	spf=pass (imf27.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 44.246.1.125 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795976557; x=1827512557;
+  t=1795976592; x=1827512592;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=wCocX7Uw+d2q6mvGr4iXmRmTmgPenXW8tiOZfCPUflY=;
-  b=OPlDw+iuvkuIjuuIHUMvn4v07ENr1kyZHlWaUT6aSuLHgY+ekgAoZ7Bu
-   4Qo5JJmnOX+xRj1BZIn7s0+eB6CXBo9sQeIKd6vnO2rvBmMa/OTvkzv2n
-   fDcOpCusFmKljGBh4xC34a/fZN26my/LPj6AYtGjc0bplnROvz6kswJe8
-   QNpXwPjwwr+piQRFEmGbw7Ncy7OcqbNW4LvciUofhP63SvMSQ2YsV0Ebv
-   eLw3YiGq9w0vD554YwPeBP8lCZk7e4lefMBAKcFJVRW9N7UknEak1paYa
-   X2+BJZO/MQinBs40i+Dzi88G63ziofscKl/pHbJu+AxxasVRLo12lTzT5
-   g==;
-X-CSE-ConnectionGUID: N8krSd0KTayoLiAUPpgMgA==
-X-CSE-MsgGUID: Ujpe4kbDT0iewDzbGhbw3w==
+  bh=zrHTcQlV4AyVqIqroeNGeen426XVcR1UEvzisJZZJLE=;
+  b=A+6gjr6UgSevPwo5owJ/XidQXuTWDCTP+ni71pXgOjwyB7J2WKkAj0ZO
+   ggQTiW4o6LTjrSibVLHvFl4pSERilYHpeqbDs8eqnxCdMQXPkKeMb2HsD
+   X0fUxRjmzSzVP6/P80nZU12rHLdDMU/Tk+syUEbZlxM4PFxKJuKiRBeoc
+   5F/M7+h7l7934t42kCDY5hA9RA7+sJ2enJJSaZBGsr4U+9cD/RkOc0Ksc
+   IX9a/L75WOCZADKMYqfMVz2j1UDUyH5+2iUqlxj/w/K+EcIl/+72Hrvo+
+   RvWGAPr0pHnzV1UQQaiEcZkhGFTcDGVDTIt+scRaw+ys5hVuNBaNObCcv
+   A==;
+X-CSE-ConnectionGUID: DOOQeiFGQqCVtS0lwKL5rA==
+X-CSE-MsgGUID: ASWpDROLRrm3wvOesBYlvg==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35242502"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:22:33 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:18729]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
- id c17edc9b-d14a-4941-b2da-9f9490636ae7; Sun, 29 Nov 2026 18:22:33 +0000 (UTC)
-X-Farcaster-Flow-ID: c17edc9b-d14a-4941-b2da-9f9490636ae7
+   d="scan'208";a="35393288"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:23:08 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.111:13354]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
+ id 68fd1d9e-4dd0-40b0-b919-23981bc7cdf6; Sun, 29 Nov 2026 18:23:08 +0000 (UTC)
+X-Farcaster-Flow-ID: 68fd1d9e-4dd0-40b0-b919-23981bc7cdf6
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:22:33 +0000
+ Sun, 29 Nov 2026 18:23:08 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:22:29 +0000
+ Sun, 29 Nov 2026 18:23:04 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 01/23] MAINTAINERS: Take over the Nitro Enclaves driver
-Date: Sun, 29 Nov 2026 18:21:30 +0000
-Message-ID: <3906f3dba8a36200352e732f07a5472d9c690083.1795965038.git.graf@amazon.com>
+Subject: [PATCH v2 02/23] nitro_enclaves: Release the reference on a rejected region page
+Date: Sun, 29 Nov 2026 18:21:31 +0000
+Message-ID: <493c6558a8562dc43118d5924ce1526546319a06.1795965038.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 2A9344000A
 X-Rspam-User:
-X-Stat-Signature: pcrmxpfhaopuk8tgorqmmft3uebgt7ws
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 24EDD4000A
+X-Stat-Signature: b41xssbyw86448bnknsyjn1oiukwn44x
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795976556-591192
-X-HE-Meta: U2FsdGVkX1+xCyJ5Rn0R/U5zANaJdtCo6J6s+GhdYxzCqC5mFCtcpnkDJZVlmShpr7BaWzRrq9JA03I1h3t1BvQGwgoGcGMhGnzCyc1Yzh7zoIdTvoN2s42yD+JcsjfnIWyCvBzrZDD3F31HHu33aXvnIAlVZKFHh2XrDQVJte9TWCCRhi3emmlc761ctgLvy1JGE9gzhtb6IKfgyZTHgKQtrIg+CeeynqHvHq8ZzA17JSmq4gOLWiG/zDlcYWMNK3lst2bHw1zNZto2HdAg/LebXwCprTB+wZVTR/POUHRQUoaicFpT8S9YdfgUuQw+IyOHVKT7gz8oR77HF29xGigcpGLKWfXAskzCLxE1d43wsvrrxyQyjy61nnreXElAqGzqpZh6oPUVEBm5hBjMvwVdqXjyknR6XpYIJ+E4eIpDrl8gNmu4o+tTVAh0WXYcv1uNKxnws9Wtw+pBAXkjJbjBBX63iIeSmT4DJaGso1+q4ANpTFaB71SC/b8ZoV7ssYcR0ix5ZQyQ+fTgIy+O8Sk3+X2H8e+LYvdpQvgKKtJyu/g0h2ld6rzJcaYotgpqRnZejenLf+uVWuusmEvsOuKPSlmL0PCaLuPgyrc/92t8ug5yjl7QrL/VdatBEiq2IDR6b7E4RTsM5YBDkTF2oiPbAdMS2qBaTk/W9oqEk5zuoYmbTYItaoRmaQa8QGwzC6fsMpu9NvfwXchfgpifW40vfg5ZXA7S8SCf4ziQjavQo0pSP2nFOJoX2Eo/gFPDPzsQdR8xmpoQeRyg82amtQNez6AEdhNwyzlHu4jxP28xAdWr110fr5YoRLxyYy1BkjJcgpEJW+QXAvVM49JclraPPdJxMoiHla2/sR2zTBPYMFgE795Isg7CPf9fUvEHR4mSGIltNYaYGcx7yKVnc2qEQylD8gzimhiMvTN3B7E5944Q+riEsnyfDd62iB7EkYkKC73lu5eifTc7oVH
- QdTPONeo
- vDKUHuLA9x5uAiAfmRiQZASUU1n82moYJB8imyqp/L5BtN9DNz2OqGKj4sN0UE6wIdmdjVcHPYagIfmbWvqIf6a8fzY0GYk2b3cn+z9J+bWRXJEVETiEXYzmol6cHeqmjWacqSTLnkNYg+Qknt+5eqtrJUsCqC9jvQ82JezbyRVJc/l+v2a4Eh1Xazv/7QQKyLS7yUy/crBsIXO6POqgS+vOl3O5N8n9quUxNfWnKKszsFR9et5MpjAdTi/NY2CLoC1Md3sc9nqWXNLMAqcrqkFhJ7AYowtcYKSYbvg04XlL4SkJPLwu0pV5W+Of3Z9/spCo6QGJe/slaeKq40PRKYTVRAZjzCU2W/pNSzzNq9jo1fXB1VUKJkkl8HeKlsqLYQXagWhtuWDq50kHPxglShLVnTE0pHLtDNaVCny3PBeFryAaAmJ0xxV24OwvChUgUDepNEgOecBbdiU9O9aFYlpKUH6PrftDiXOqFRte1GtuzF5nhrRZRlmBgAU8zI/bo/lyxHlcELW4iuh89dzxC5lVUjqEaWXH1DeUP6I4dl5Nd6P6OQgu6T9ZsCuOegurrXbKpb9l1j4QOtl4lpPwdFLzy2e+crom8W+g7EglmC18xMu2MkNlRdbfxpYr5rFz2JT9ts139txKBJL1GL18FgArHA0zwaH5qBlHYSnMah+CcFrzKrOulDvn31up8lrqSP5GNFiryffSEEunR1lMbboHfly5KkACf33bgUiqCf2+3e6/O0OBT2hoCqQWIvZTJywh9sb5iBTbLAEQgbTJrv3zOIPdKizQRerwi1UJUD2kde38JFbiWuRv3VQh5l2ELKXaC+UXlliHVP9Cvo0wftk78OMMCDzPEXp41sYoY43H6NytqKuxjqZCOswKQqrmhbCsxZ9dw9JQ4EwplMAxzJgdDPw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795976591-194887
+X-HE-Meta: U2FsdGVkX18njrkwT/63+oZB+do90YuIisfSHTymjA9GUSBuY5s67wRin4ay7avNU6Nil3pkEAYuJ6UXqnOQM7l1mu1kDR91NcsTnfT5uSH/5t5Nrb8JdcegdW3zzHvAALWeESMleJR1mjOENbynmIBBHS7oqcdDdrr6pqYs50aEFuTce5ymyuydKlkuBUvSIj9wzTtyE9HEJRmwIJ2DMMCFNCTxBNGyat1I/uvp5rh38+qLI5RnwUiLL+oW1eUCoVOzwnXysm+8ggNipr2arZeE2zLtVYYo0WU1c47+5Snq4zc9oqKlVA4j85diKfmy8emwh6HSVZV2UvD0KI3G1fwNnDJOxcA2zj4zrKl1s8eChl0jiRgVS70aXr4S2C4nkJdwO3hoSkOV+pp/IetY1J4f+mdi30CN0X3XjHHmo/vJae5A7fNcTpDAfjgqN01lgFDgZBRpZ9D2WuHCm1qg4U9er6dWrvF/cIlaVCC+hQvTucqYYT7+tNs73c+Ud/IlPz28xlEnVNqH++a1Tk6E5Ph0p2YgIw+cGIBzsN8FpawMpgLIj3WzL77jLx3/zd1j/vGe03Hj9ld9J9MB7yLcnfrJY+WsKors9zPgzoiJFeuirq2FvMQuNpI/+QjNTdF9LduBdRXoR9B9NToQJkGCQaM1TdiV3VSKEx93dhFHMHJkMSqA3/Vq+u4uADjLCorQkDmAokt/ihCgj935EOGU1h0cYYg9EiWwmeEoCMlKdLKa2/1IgFfIC+7/lPduLNkJmlZDnQAY7lPZ7WLeQTZj+oItK9qubGXZBkPelTbYTZnsgv4cXR16n+mHWMz+yxuXtMoD/MIZYBrzOTH3kOMeV8rzpiPmFybpkGhBsU9Vu1YUGS1TR9CpIYxf86gflm/WX3uc9sD5fgroObG78Sy0K8NpbufP86N9weZoqFZnuvRKUnCnUmegUsJL3g63Kq6720AsPOIPyPWl70aFUzj
+ TFsscAVU
+ EoS/L2DHbFaGTS0galtN5lvR0Z9scu3C7t+Jra8/8iy0GEj+TGoJzuBLJqkNnBkX0s63obtHULYxe+w42np/5XnY/v6A4gqJtlSbJi3GR/BlkxUwM9QkkwTDiOgxKMWN+LfyHCdHMHC6V4hiOb6RWftBlPnBSHVu7FXYt3td6/Be0mVvl8QFVWobZofNqDiStTC+/+tvyvMpMlsodldfK9XbMIboYz0q/8zUwGtM+Mya4+Ig8evg7EFKvjQJSGC0Ow6IQhQfbiT/fUQy8I4jnf2xHTzcy5chGbrwk22XAAw9MeLcOv0mQA0N3jefzhmxNxZaV15+8/oFYzgYVwU315S8FXAIvk4oU2APD6LCVPPY/drdbbxpDc74U/7FL/KlD1thAqAT16NO/H3n0f36VvKFnCywdb1yIsi6fgIKEu9EX6j0v2Cz4sAXhQPI8VJWr399Jrm09d9nq/K8jbAUunZX8EujeBw/n7ANQXfMaLM3lEg/3VkWI+YIB6OZ93cCkUzjtxTEVF//xhOVY29mEVYOEmwWGPXZgg2nx7jxswVQYfRHsT7Ksoo6iP4Xp286c54ZgtvAgdedfZ2m9wpNhwVaGWX/PjeWVTvZWW+7WX8/B+bnVDzcAVXAMhOrUXvkbRH8Mh7v5TwLBd6G5tXXqaz3792BNlNxis2AsQLlQoXCQfSlT2sVsHXo5tPuIsRYdVWXUlZXyO5eYjUHHc8DxvW+NK1BDN37rlUCy/hu93SwVSaoDAeCBvTeeAsV5uybcGSA/VlqMNJa9/4MQtt74TIdU4WFGEhqf1GzIVBT6UQ2krHS4RAipjQDnFlfvAY5yMgzaj0jiat/BpDRCwEqN/7axjklP3IE4hCMED1hMxvq7SQ4WCVvfVzIi6/d2uP5z6WXd8n9XHpeUoRzEHj/62rcwjqK10sgLtpRzHQgvwg5eijAQXyoQjAroM+g6DzIaZ1wjpVR3dih0cxA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,27 +124,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alexandru Ciobotaru has moved on from Nitro Enclaves, so the driver needs
-a new maintainer. I take it over.
+A process that passes ordinary anonymous memory to
+NE_SET_USER_MEMORY_REGION can leak one page reference each time the driver
+rejects it with NE_ERR_MEM_NOT_HUGE_PAGE. Any process with permission to open
+/dev/nitro_enclaves and create an enclave can repeat that, which may lead
+to situations where the system runs out of memory.
 
+The ioctl takes a reference on one page at a time and only counts it in
+ne_mem_region->nr_pages once that page has passed both of the checks
+that follow, ne_sanity_check_user_mem_region_page() and
+ne_merge_phys_contig_memory_regions(). The put_pages unwind walks
+[0, nr_pages), so it misses the page whose check just failed.
+
+Count the reference as soon as get_user_pages_unlocked() reports it, so
+that the unwind covers it.
+
+Fixes: 7dc9d4309fdb ("nitro_enclaves: Add logic for setting an enclave memory region")
+Cc: stable@vger.kernel.org
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- MAINTAINERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c498..4bff7018dfbd7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19896,7 +19896,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git
- F:	arch/nios2/
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 0d7bdad924b73..a50dc4f737b55 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -963,8 +963,8 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 		gup_rc = get_user_pages_unlocked(mem_region.userspace_addr + memory_size, 1,
+ 						 ne_mem_region->pages + i, FOLL_GET);
  
- NITRO ENCLAVES (NE)
--M:	Alexandru Ciobotaru <alcioa@amazon.com>
-+M:	Alexander Graf <graf@amazon.com>
- R:	The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>
- L:	linux-kernel@vger.kernel.org
- S:	Supported
+-		if (gup_rc < 0) {
+-			rc = gup_rc;
++		if (gup_rc != 1) {
++			rc = gup_rc < 0 ? gup_rc : -EFAULT;
+ 
+ 			dev_err_ratelimited(ne_misc_dev.this_device,
+ 					    "Error in get user pages [rc=%d]\n", rc);
+@@ -972,6 +972,12 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 			goto put_pages;
+ 		}
+ 
++		/*
++		 * Count the reference before the checks below, so that the
++		 * put_pages unwind releases this page as well.
++		 */
++		ne_mem_region->nr_pages++;
++
+ 		rc = ne_sanity_check_user_mem_region_page(ne_enclave, ne_mem_region->pages[i]);
+ 		if (rc < 0)
+ 			goto put_pages;
+@@ -983,8 +989,6 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 			goto put_pages;
+ 
+ 		memory_size += page_size(ne_mem_region->pages[i]);
+-
+-		ne_mem_region->nr_pages++;
+ 	} while (memory_size < mem_region.memory_size);
+ 
+ 	if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
 -- 
 2.47.1
 
