@@ -1,84 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18D19606A333
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ABFE3606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azErJuvO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwgWNXm+
 Received: by kanga.kvack.org (Postfix)
-	id 3AC416B05B3; Sun, 29 Nov 2026 05:32:33 -0500 (EST)
+	id 9F43A6B05B1; Sun, 29 Nov 2026 05:35:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 35D466B05B6; Sun, 29 Nov 2026 05:32:33 -0500 (EST)
+	id 97E046B05B6; Sun, 29 Nov 2026 05:35:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 24B9E6B05B7; Sun, 29 Nov 2026 05:32:33 -0500 (EST)
+	id 7FA796B05B7; Sun, 29 Nov 2026 05:35:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 02A686B05B3
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:32:32 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 81A408041E
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:32:32 +0000 (UTC)
-X-FDA: 85487792544.09.C9F292D
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 3FAFE6B05B1
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:35:16 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id B8E28C0582
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:35:15 +0000 (UTC)
+X-FDA: 85487799390.15.3A5EBEA
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 9E981180003
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:32:30 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=azErJuvO;
+	by imf05.hostedemail.com (Postfix) with ESMTP id EF7F8100002
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:35:13 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YwgWNXm+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795948350;
-	b=Rk5pXEJfVrC0MC768ET52zUuW/FvjUmxBuYdhk7iyfiYcJcREJNknNuUQy1kPfHq00XQQB
-	JEFKnNOnmrQ15R/SYu4G8ehPLUU59DAqEQkTlkbAzUQpe4S8nowDSP65e7SjepiarE/ore
-	k13n/nYgjb1pw0BswP3GyVNGXuf6jqE=
+	t=1795948514;
+	b=My3KMrYmehv+qOCmOA/cujzi1am3/mb1SP83ozswTDK15nToXh65jfHGlBnp7bcpeZEc8E
+	qSFfrzUBCIJaYq0oY0XSPIjszNn2Gt8Bql11NMTkHMC32TwJ+zIS6YnthwrE2n0PUL5Lqj
+	fjovFxllOoWt3GuzKsg6LH2ZYx8vsgg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795948350;
+	s=arc-20220608; t=1795948514;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
-	b=nQ4MWv1EjONvywjb9ul9WIVUEDnWvGasB2GD9mT5wkm/nfOCE6g6O+G40k7vi0lVoIVLAF
-	DekavKZh64DTeG9ngi0Bo6VT4oYJLwa/PfwhwtViTbOzUeN84tEebvsF+fkOGMG0iQyDzs
-	CNjdHx/Fi3BTrrIbQFM/wmYVqi+1XD8=
+	bh=8hjfPDjf1adraZOJtUuTmtk37++17aQC3SOrhiT+U5k=;
+	b=7rhzQH8m7v73xqRevzU0lVW2f8JvrxuGZDAnM16PU4D/PbP2jx7U/+QKiX9Aj9x1U98VAL
+	zfxgEaa8D7xW9w3F5ze4YdB8/u1RirKJsF9ZniEW+kKvgGqezgv1FIEhjpYiK9Nl/3JIsM
+	kwuDnwddZG/wG0WLGefRDdblpA/icLc=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=azErJuvO;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YwgWNXm+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D568A438CB;
-	Sun, 29 Nov 2026 10:32:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1955F1F00896;
-	Sun, 29 Nov 2026 10:32:24 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2F2E144812;
+	Sun, 29 Nov 2026 10:35:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FEE61F000C1;
+	Sun, 29 Nov 2026 10:35:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948349;
-	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=azErJuvOZUdqG2Z791EZHO5nDvTgOXqCxnMw+WfLz4jwsLa1qfMWdLEx4CsWUuaO5
-	 XwFpMuRuk3TcsfTlaSuLw1bn9MFbHR2gbBQoP0cmLuzZ3cTarwovSsL4yyjOuW5YnL
-	 1/R5Yola3Edfw4+ioohBaeRbzhY9IxQz6U9P1mOE9ZSQf5n4A8Rs1txJBb4Nr3CMub
-	 F5ETgCdczW+epmokMG9GERAWQwj2Yuhl191nmIJQLylxioUZ+cWNinrONwZlDe45zT
-	 yGJ2d8EKk9NaTIS82XTIrKXjNyWZyeCJg7imkmJNdstXk5E43nVJumdtOB9nrc/F+j
-	 TK4xyhToNK20A==
-Message-ID: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
-Date: Sun, 29 Nov 2026 11:32:20 +0100
+	s=k20260515; t=1795948513;
+	bh=8hjfPDjf1adraZOJtUuTmtk37++17aQC3SOrhiT+U5k=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=YwgWNXm+ywIdeK6/Gz4njXIAPIH1JUe5WE9o7rdKPOgqtKncyzdjqvDatkj8dmEUc
+	 FwhB5HjIMFJVj1QhN5Th12hjr5SqL/j98nLClnZb/iycHNUh8eV9NXJ8+mhkWh/ytf
+	 rG9P9vSSOXuJc1v2Kr5Cesmg9WRT/vW/DiG+LxE2OdINtdoOolynMHHmT3CPH1T/6G
+	 ikdvqpGmL2P3sXNWZHdULd2di7LYXdVN3igS+apZEj4e0JYGiCkbdymM1weAWzAslJ
+	 OHENLZ1pS68Lurwx4C0dWbGlDiVKOxottJFPf3+hTUmyIODhWaquqBHFExlNZNNCe2
+	 lOa2yeKGXhp6g==
+Message-ID: <3a5c3796-8ab5-4516-bb3a-e1c3993d5b8a@kernel.org>
+Date: Sun, 29 Nov 2026 11:35:06 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
- Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
- <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
- Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
+Subject: Re: [PATCH] mm/hugetlb: stop hashing address_space pointers for fault
+ mutexes
 From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Zhengchuan Liang <zcliangcn@gmail.com>,
+ Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>, Davidlohr Bueso
+ <davidlohr@hp.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <9a97a64f7e7aabc668499c426a2417a77d13a2f4.1795587203.git.zcliangcn@gmail.com>
+ <650e5497-1625-4e05-afc4-9db9472262ae@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -124,22 +121,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
+In-Reply-To: <650e5497-1625-4e05-afc4-9db9472262ae@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: zftr1snzio43s51g56kphtnasez47kaz
-X-Rspamd-Queue-Id: 9E981180003
-X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: EF7F8100002
+X-Stat-Signature: 6kyk7g93e5rhnfcreggjisg773kcizrm
 X-Rspam-User:
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1795948350-396170
-X-HE-Meta: U2FsdGVkX1+AE9VG26WJtV6UO1G0RgdHc0qCm0GOjs7gQbNeal9RV8gxcH41OoQH5PkilZuUZxNGlFyer5ds1IpG0IHtSxa5NCvDBiGF2cR2pk1uCZpckd196K/0dpoJv9ogrrrkJlbsT6aMiyJ06zbpg5HJQ/lwTpb6MnL4diJyNW6IyVqL0TvFkzHLHmXT0NbjqLlgj8s8VPFE8M75gHtDQAkjqdmkzSu/hQhnr845/ECzCiwXkvuLS43nbDLzch1cM8Jve92bFSloqIsvEEVzphQL7kCLUVyQLOwZeY2Rnylazw8FxcUP5iTTzL+fgns9fkYGIdy8762RRUenCZVapsjqgmSqYPTODtJ6pUQ3kihfTdFsbt0i6AfNeNm/mViVOMZD2hZJvZijK5b5n2Ln3MI7FNIvF/aCLsklE2UlksHqfe3pgd/p3wOEYLDmm6Qfpv5BsF4C2lYSlJ6NmKSN5y8ykJJjCPaVPzLPZY/jZoru6xL+OD06HgtDVG74eOj7di0gllNMz8h28iHwVF2ustU0EmlGk8X1bTR8FcF8Aw9I6ZH0ZqEDqno1KYuZQcDm6oQrzmmskmB6DF53lUB4Zn3/8HrzOP9x7p6xr2hI7vDCQrDOVHB/QEPzZG2UuCyH4S1d5yJTJKk8DXUG2sfx+Atnhap686oUHUtYqB6ANxW4/Nd7r26KX/wQ0q51HZd8VCKFpZz6SlMJhHUt1L0AdLVNGS+5Q3C2bOXbcZykwiICbf7OS6xHM51RYXeu73+9hryX+O7Sh4m1EtYBYJ9LcPGeiEZY81mD/wWXPll/sN7z0Wuik4At0MS7k32Hljb9dstjCQ1jbhHQSDpj4CYbc+mQWp4UVLvFtpVf8ax4pSWBNW+7rGdqq/apex9vVWfjWdnVjQr2qLoo17xprseooCN8yH95tMmRdZQVPlItT7MeIj/ysNLimprWRrtVJOr3iZFVYeQtNMAHpxb
- k/o0+FCT
- L5fkTIRGxA13ZHeyZzIC8E6ThHXHnTB47qV98EsQ1FNMF6WGF3zpLNze97I8U+G919QqSY6szh/7jl9prNFqGm0hogV45ybSxUh0IzuALpMV40KRqZD/x/uXzerL4EUT6XZtRel+pBtp3qRlKUHBvMRnq61wyXKZZuK1/GSgH7NpwqA1HB/WEpVsuNQlpd1OYv7lixjHgpR9rIxhyt5hdPCUjveAJl+EqYBYYk7nOU+ArZK+hryzkGbh6jH9znd0XHfcC1wzcgwOjCEeoTM+bZxU0+7OY9wyxB0BZiIt+a4RG7ZYCXOEFkTQCh9t28uVN0DDwRaxlM66dCgZJAmu7xfApfwG1t4xdFlMdzZyfOZXrRR4awpBXkWfRfbHPWmdA8hlE05Zh+WR4xdHW2iGfXaegLzWH9d/yhRVrynWLC6CFN7vALx2o8ruErVyeTETjtTcB96/LrRNORdfQwm1LXQC0jUF2Mvf1/EdMHNMpKVn12nuzC3xqUh9hGOh+cMwiRWhpWFfC7sX6ZBV2B4/BqtIt52hbBKcqFOqed8bEE5ovihasbIesptSUGM1M40DTcfmo/JkuO9toXSQ=
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1795948513-16009
+X-HE-Meta: U2FsdGVkX1/3qyqlhcjMjW0pNXrXqW8we30q1+gQaUODeldwprX8w5kpIMHWwkfZeh/fjPQu+1pTQNtc+4fvXKwHxQs3RL9T93uX42HW4brDJOfQdERYmn5VDrpY/r9kFJiaBykLdcXy+o8uaaTd+hFNx0qtK5rxOyLC8rVqJs5/tlCMHVNe67ujGC2MoYOWBxzBq945FFobqen/ft/5Qier6kkotiTsO9F94M29rZJ/qeHWVa0DFRIAU0s46rpZQYIvk3lav2hqHHdmRc0spPiRYO5nsxixqzhX597VXkxx6abuB0zTsF/lbe0lucGnM7C66XVlrsRmo+u2uERYnedLeE2EruYZP0Mf8NHbXWoy47r2ktjfNlHWNwcP+lrrXQYRUOhHy5FE5gK1Pks2xyzmZHw6iVZ6OQPNr1v225zCU+F7jGZ2+LGdnPD5pIBKJ77JKUxCWCsSK006gZXPsQOJMq1uYkW8u2LpUsGkfe6/3nSvN3h3bfShPB8cxqOsIWtS3F59RppdfLfDO45wuN+Y5t+WqHOWwXDY4Epy8onC/YKU4dR3RibltD9oLc4ZzrGLTuaLvczMAZ7nIczmuprvJh2EirOznA5C+PrE5nu+dqbR/zEtJDR90Xo2AWVXbUD/g3gmGYYKg1NRK17Vs9c8XGurb7krmMA6gqK4txvzIayA+C30LYomYj5oELAe5bfJiRk6JtuhCGFI211fzrMT+T0ChdNeVYXjP2atuKaUymrXi+7cp0ah/8RrNvWc+fCEX8j7XokXx9nKVadXA+UqHSCUVXluZ68ge6/Cel9XDmjTnW+a1s8P5XsX4p1HZmnuJYlmMNeo3D2MPIRTZEpaCSiUUN7jTxEwv3qu++aohEvyA8+o9M7A5NZYG58XP6zPiKg+CTC2Ykfz203bo8ur55wedb1MIVoh6fcii2qmFqQuKShWDGbCVJFnUlBKmmlMSPH6DpwWbNi60Le
+ rtggJ4ur
+ PJ/p5GoQakCBRwbIouB8q/W+/M3CWM9pAo1VFjewdY7BqVyFOGyC93CiTyW29oAt1XyWASLtXF437Agc30uSNnKNAcKw7UvmGw1gOnF/mq05ol8Mo8jLbqP/G1MY/u+Rz21pwM37rHQC2lUAj4M/3n1OImWfCygK16/vKR6CnDBublR5zJYdZkniae3EhTZ6eAsLN8cq88lFM5812hW/wTAKFV1NjTQBGQYF2e2wXU16dAC69ivmEPtoI8/eNExG4CwuioyCJJblO42AcCKLJp6uu5To7Gr+kWFw2i5YNyuGezQV7Gu/Rk1xNbv3yOdWo2Wx0BCW1VrkXQ1PA0I4DRL1clJooyQrWqcDMUxLTZNbDFG/wQaVO44zn7bweKm8V4ojqSlvWJoO7zwg00cXCEQUSLktPq5f80ZCuRSu7lC8D3F7fa2AehR44RXfb2ICPb96rxt5oLEcQXTBJzevG4L/frWl83zmAm5CtU1iyQJJ7VwGntpgwVvQR1KQUW+f7khrHbLh/2g+C2N1SmzniuX1Y44F+/vIg5NgMF6iP3Ptdo5HOpxSgVAf4zKJOLZt49wNSmNcheYAcQ7w=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,130 +145,90 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 05:05, Naman Jain wrote:
-> 
-> 
-> On 11/26/2026 6:42 PM, David Hildenbrand (Arm) wrote:
->> On 11/26/26 06:34, Naman Jain wrote:
->>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
->>> in a single bio") made bio_add_page() reject pages from different
->>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
->>> with compatible DMA mapping requirements.
->>>
->>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
->>> compatible zone device pages") allows these pages in separate bvecs.
->>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
->>> prevents physically contiguous bvecs from different pgmaps from being
->>> merged into one segment.
->>>
->>> But direct I/O now fills a bio using iov_iter_extract_bvecs(), which
->>> retained the original restriction and bypasses bio_add_page().
->>> For a non-atomic request handled by a single bio, only the data before
->>> the pgmap boundary is submitted. The rest is not transferred, and the
->>> request completes with fewer bytes than requested.
->>>
->>> Fix this by moving zone_device_pages_compatible() from blk.h to
->>> memremap.h and using it in iov_iter_extract_bvecs(). This allows
->>> compatible pages to be added as separate bvecs without relaxing the
->>> same-pgmap requirement for PCI P2PDMA.
->>>
->>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
->>> ---
->>>   block/blk.h              | 19 -------------------
->>>   include/linux/memremap.h | 19 +++++++++++++++++++
->>>   lib/iov_iter.c           |  3 ++-
->>>   3 files changed, 21 insertions(+), 20 deletions(-)
->>>
->>> diff --git a/block/blk.h b/block/blk.h
->>> index 50abfd9328861..460c064f1d1b0 100644
->>> --- a/block/blk.h
->>> +++ b/block/blk.h
->>> @@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
->>>   	return true;
->>>   }
->>>   
->>> -/*
->>> - * Check if two pages from potentially different zone device pgmaps can
->>> - * coexist as separate bvec entries in the same bio.
->>> - *
->>> - * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>> - * state from the first segment and applies it to all subsequent segments, so
->>> - * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>> - *
->>> - * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>> - * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>> - */
->>> -static inline bool zone_device_pages_compatible(const struct page *a,
->>> -						const struct page *b)
->>> -{
->>> -	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
->>> -		return zone_device_pages_have_same_pgmap(a, b);
->>> -	return true;
->>> -}
->>> -
->>>   static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
->>>   		struct bio_vec *bprv, unsigned int offset)
->>>   {
->>> diff --git a/include/linux/memremap.h b/include/linux/memremap.h
->>> index c8a4979d4c780..a1d447a847990 100644
->>> --- a/include/linux/memremap.h
->>> +++ b/include/linux/memremap.h
->>> @@ -202,6 +202,25 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
->>>   		folio_is_pci_p2pdma(page_folio(page));
->>>   }
->>>   
->>> +/*
->>> + * Check if two pages from potentially different zone device pgmaps can
->>> + * coexist as separate bvec entries in the same bio.
->>> + *
->>> + * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>> + * state from the first segment and applies it to all subsequent segments, so
->>> + * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>> + *
->>> + * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>> + * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>> + */
->>>
+On 11/26/26 12:20, David Hildenbrand (Arm) wrote:
+> On 11/25/26 07:15, Zhengchuan Liang wrote:
+>> hugetlb_fault_mutex_hash() uses the address_space pointer and page index
+>> to select an entry in a global mutex table. An unprivileged user can
+>> create a no-reserve HugeTLB memfd with an empty huge page pool, build
+>> contention on one index, and time SIGBUS faults at chosen indices.
+>> Pointer-dependent mutex collisions expose equations that recover the
+>> exact address_space address.
 >>
->> Can you convert this to proper kernel doc while at it?
+>> Give each hugetlbfs inode a dedicated random hash seed instead, and hash
+>> the page index with that value. Operations on the same mapping continue
+>> to select the same mutex, while separate mappings retain independent
+>> bucket distributions without encoding an address. The seed is not
+>> relied upon as a secret and is not reused by another hash table.
 >>
->> Also this should all be working on folios instead of pages. But that will need a
->> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
+>> Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+>> ---
+>>  fs/hugetlbfs/inode.c    | 2 ++
+>>  include/linux/hugetlb.h | 1 +
+>>  mm/hugetlb.c            | 9 ++-------
+>>  3 files changed, 5 insertions(+), 7 deletions(-)
 >>
+>> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+>> index 558007fa5e88..72a406b97f9e 100644
+>> --- a/fs/hugetlbfs/inode.c
+>> +++ b/fs/hugetlbfs/inode.c
+>> @@ -35,6 +35,7 @@
+>>  #include <linux/security.h>
+>>  #include <linux/magic.h>
+>>  #include <linux/migrate.h>
+>> +#include <linux/random.h>
+>>  #include <linux/uio.h>
+>>  
+>>  #include <linux/uaccess.h>
+>> @@ -1182,6 +1183,7 @@ static struct inode *hugetlbfs_alloc_inode(struct super_block *sb)
+>>  		hugetlbfs_inc_free_inodes(sbinfo);
+>>  		return NULL;
+>>  	}
+>> +	p->fault_mutex_hash_seed = get_random_u32();
+>>  	return &p->vfs_inode;
+>>  }
+>>  
+>> diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+>> index 58f755e70e96..61d833b7a76c 100644
+>> --- a/include/linux/hugetlb.h
+>> +++ b/include/linux/hugetlb.h
+>> @@ -504,6 +504,7 @@ static inline struct hugetlbfs_sb_info *HUGETLBFS_SB(struct super_block *sb)
+>>  struct hugetlbfs_inode_info {
+>>  	struct inode vfs_inode;
+>>  	struct resv_map *resv_map;
+>> +	u32 fault_mutex_hash_seed;
+>>  	unsigned int seals;
+>>  #ifdef CONFIG_HUGETLB_PMD_PAGE_TABLE_SHARING
+>>  	atomic64_t pmd_sharing_count;
+>> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+>> index ce9c8e57b8e5..6865ff468343 100644
+>> --- a/mm/hugetlb.c
+>> +++ b/mm/hugetlb.c
+>> @@ -6091,13 +6091,8 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+>>  #ifdef CONFIG_SMP
+>>  u32 hugetlb_fault_mutex_hash(struct address_space *mapping, pgoff_t idx)
+>>  {
+>> -	unsigned long key[2];
+>> -	u32 hash;
+>> -
+>> -	key[0] = (unsigned long) mapping;
+>> -	key[1] = idx;
+>> -
+>> -	hash = jhash2((u32 *)&key, sizeof(key)/(sizeof(u32)), 0);
+>> +	u32 seed = HUGETLBFS_I(mapping->host)->fault_mutex_hash_seed;
+>> +	u32 hash = jhash2((u32 *)&idx, sizeof(idx) / sizeof(u32), seed);
 > 
-> IIUC, you want me to change this comment to kernel doc, something like this.
-> 
-> /**
->   * zone_device_pages_compatible() - Check if pages can share a bio
->   * @a: First page
->   * @b: Second page
->   *
->   * Check if two pages from potentially different zone device pgmaps can
->   * coexist as separate bvec entries in the same bio.
->   *
->   * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
->   * mapping state from the first segment and applies it to all subsequent
->   * segments, so P2PDMA pages from different pgmaps must not be mixed in
->   * the same bio.
->   *
->   * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
->   * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->   *
->   * Return: %true if the pages can coexist as separate bvec entries in the
->   * same bio, otherwise %false.
->   */
-> 
-> I can do that in next version. Thanks.
+> Both can be const.
 
+Can you fix that up and add my
 
-Yeah, can we rename the function while moving it? in bio.h the "bio" context was
-quite clear. In memremap.h it's a bit weird.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-If this is all about bios, I'd squeeze that into the filename and make it
-clearer for *what* they are compatible.
+... and add some more details about what we leak and how you reproduced that?
 
+... and then resend? Maybe that makes it easier to get hugetlb maintainer's
+attention :)
 
 -- 
 Cheers,
