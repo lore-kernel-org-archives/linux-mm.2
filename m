@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 525EC606A337
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 15:08:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43E5F606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 15:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tw9dyCER
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AIlMifAx
 Received: by kanga.kvack.org (Postfix)
-	id 734C16B05B8; Sun, 29 Nov 2026 10:08:48 -0500 (EST)
+	id D01AB6B05BB; Sun, 29 Nov 2026 10:08:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6E4EE6B05B9; Sun, 29 Nov 2026 10:08:48 -0500 (EST)
+	id CB2456B05BC; Sun, 29 Nov 2026 10:08:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5D35B6B05BA; Sun, 29 Nov 2026 10:08:48 -0500 (EST)
+	id B79BD6B05BD; Sun, 29 Nov 2026 10:08:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 31D896B05B8
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:08:48 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 75BCE8085F
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:08:47 +0000 (UTC)
-X-FDA: 85488488694.06.5DD702E
-Received: from mta0.migadu.com (out-128.mta0.migadu.com [91.218.175.128])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 5E555100014
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:08:45 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Tw9dyCER;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 8F9BF6B05BB
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:08:54 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 974921C40EC
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:08:52 +0000 (UTC)
+X-FDA: 85488488904.11.C987E15
+Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 71A5218000E
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:08:50 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AIlMifAx;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.128 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+	spf=pass (imf06.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.106 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795964925;
-	b=JLR8CK+X/v4Gt+dSCuxr2QFAC/mjscDLgLEnn84iAV4UR29kwaA01NY4MPCSnkCvLtUSAD
-	LuTgkCychPFqMI4k1PrMjoNTunqkD897giRt6rBvhFWofSK73I5iPsbVEiIh9KJZz7mvX9
-	n+8PmTjuMrnhi81nSk4riYgfI2ALdzU=
+	t=1795964930;
+	b=TqT1Pq5+Bl9BTKy61eN44AvgjcPejBamj6qrqFTBgU4IHo4qLB1cxWglYyk4Thh9PhrNcA
+	6P481PR3t5f385/7Zv375CEdnorZgBuAPyQcP6PH/tGxpb9RtSA+J9it/AMs5T9wqGUVfe
+	XZKLCrfLzyRkHyj0jGqxDvhTFdj/Lh8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795964925;
+	s=arc-20220608; t=1795964930;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KObD6+iBN6T8O3YwNfVU3oThvKdLETGo/xOpoi3TTzE=;
-	b=vSaaYY6r05gKkUdOdzJEWjBjoisGC9bDzAhnm9HuFtnC9QOTzmCyGhcEZtlgU9YrHTEizj
-	+yMb6p5faGMW7H31V9yAa31uuDMHtvtcQJ7byrVjMUccj3lxt/huu57noVqVLPQRXY6RNd
-	pUoU4s204pwSMfP9amMr/Knbzi+mEXQ=
+	bh=cdSgugpkftqzOIkaqIninFyN6NpM7RgXI07YueRjrWI=;
+	b=f7aOi7Q1LXlsDWP1Rrtu025/PYN1BIuqr3iDH5jGfDMMOPHjo/8hKtDPSLMF5giAvIlkga
+	4B0GVcrbPBc71vcVTRBxQ69SeJ75Mtf/7WrLiHl1hYuyxA/VrJKnoZKxrJYT00DzU16lwd
+	9DJQDJWvQtUdT5p5ZaxejLUwppkoHMM=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Tw9dyCER;
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AIlMifAx;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.128 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+	spf=pass (imf06.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.106 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=GzA10W6RZKUzwaRBCRimKZILpU31rOosVTJgXWHg4lw=;
+DKIM-Signature: a=rsa-sha256; bh=6klAZhcqi6Lxv1H5Iuh6bSjCwyF2IL6jR8nNZYpIyqE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795964923; v=1; x=1796569723;
- b=Tw9dyCERnQ+Kpaqjrl8gxvyj2GcGd+wv54XZBBgnC90y30KtQxTXcZ7gpVznSm3Kl31hksVF
- bL2TcBg6TcJE9g29yAmnNYbBJm9wFjWElfrVGuW+8b4/F9sMIgrfJeEGlBpuysnqNdWQuALulOQ
- ormetNL2m63IvOoSOCs8NaRk=
+ t=1795964929; v=1; x=1796569729;
+ b=AIlMifAxG3ytuqOYqZeLolJuFJJWVeWDz5V3lgll5dWi7Gj2XSgK9GQXP64y9MVDDRZhksR3
+ i5l1tXLyUjDoOg25VgifeptfSAkaIlXA1U582xVyV/axsKDA4bcmpn4pAEUv/Focd7qRLoTTCQX
+ qVXjKjED+MthuR2Q2Sb0/sJQ=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id e73b1102ce345e65;
-	Sun, 29 Nov 2026 15:08:43 +0000
-X-Mizu-Trace-ID: e73b1102ce345e65
+Received: by mta11.migadu.com with ESMTPS id 7680b13321e5abf1;
+	Sun, 29 Nov 2026 15:08:49 +0000
+X-Mizu-Trace-ID: 7680b13321e5abf1
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -79,9 +79,9 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v7 06/14] mm, swap: create the xswap device from swapon(2)
-Date: Sun, 29 Nov 2026 23:07:47 +0800
-Message-ID: <20261129150755.191662-7-baoquan.he@linux.dev>
+Subject: [PATCH v7 07/14] mm, swap: refactor swapoff and add xswap_destroy
+Date: Sun, 29 Nov 2026 23:07:48 +0800
+Message-ID: <20261129150755.191662-8-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261129150755.191662-1-baoquan.he@linux.dev>
 References: <20261129150755.191662-1-baoquan.he@linux.dev>
@@ -89,18 +89,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 3wsk43fbc4xs3s6q5mqnert1o634e4tg
+X-Rspamd-Queue-Id: 71A5218000E
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 5E555100014
-X-Stat-Signature: wy7dggk1git5dm9iqmdoekjquo3hsx46
+X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795964925-271983
-X-HE-Meta: U2FsdGVkX18K+krSGjQR6dCjAObdQiYAo8OTIbgU/brFLLhHOtDT8OBBe2jSXNGS+vQ/XKcy4PSq6N4dQKLDg6lSez/KMnq2KuhFcdaMU9efXAlKaEFxG+jS7ynGInmktPLHNU4mU7sxrhsq/5urXekw/MUr1yjAg7aFDohvYaLH6MQbRr/Koo5lRVGunt8Sjzq1Rzx5sbOqBN0fIsANsCprRqX3bMFyhhtmv70PaCjUeQI1S5wyP4/jgXlrELzfKgkyRKKmDt/XopoHCZTVwNk0/H5j8XkLLJzcYVLqpw0KtgYxGOYRxHqHLdhy8T8cRAMU4z7H15279/aRAD7+i0QZeDBgUSNC9nTv2T5Mftp01WKJSjZOEE5PiEJk5+hZ1ZL+Igcy5/TvqcYDBdEN+hqDpsGd7i5D5wIeNUGVGw7+tvuYubJ9TNjvsHBzipR0EHqcSHvy/m5caGMjHjlYfsOKmjaBDoTGiMYmBPbD9YIWkrC1z0QZ1Ude2e5TLIRMfklWmtZ2Ek4Pvupxyv8rrwrsiQbTB4hh0f+NG2GsFWLSUeUX/4O5F2mNoHobh1BQgeSkDzfp0qb7qeuhI+QKN1Se6SkbDE9++4LGoSYWPjH92ejMxZxgZGYyIw9yt5R1laiJg3i8RtYGNKSNlO2TGzMs38atU8Ofjc+QuHP1S8kMLY7Th6CiroOY1uNN9OYSsjVbg2Gxd6zQIYHxXUUPM2Uak/hdvNMzht4cDvd2NMac1y4v3PtVEblbko74WXsUIalp7hzSskl+u6imffVfQcKZ94EI6vrrwRSY2EWsgeUMr9qsUPWh1ZHUwigIVM9Feo9+cTUs8sIWtb4P9GsQr0k1dfUye0E3nV10Ek/lCkzk34491F9UVIVjb15Nv+9PIiG+QCRXabX001BbEl9s/72rV61b9/JNs8JdRfwEN7CUvHD7mnnaStCsykY60l+yU+OATsivLkWrxVgakDq
- 4rMdPPMc
- NgGsgDbiNs3WiMFIXh/CyQC4aYc+e/0pVBn7lHbEm+GJt7bjF0c261HmHUpZNzy8pU/kTZx/UFvJ7NEBGYyo1C12eTiewNh2BrCDMPQg0KnQiunQGmQe7/JGAuZ2lopE3SwQslog+IJQHJd7W2FtrtMoJYD5F6dNuym+2S34rVc4JapQj5yIOddXH/1or9tAtOfN7kNi2pnI2nBjcDGiIEtLeWFojWYBspFr/bYNie9lzNhct9XmEsvzGd+dJg5SVyhqb9bif6mptwGaYBFxuwQHi2Rs+/tSiKkMzYXx9msor9/z7v5tReV7zieShpKxvm5CLGQwIiB3rFc9p01xGHi5sCaSeLrboFtptv9kcP5Dvk7z5CS1xnedfsMHnQ732bhhXQrCASKcQmwLyDkp7RU2YDh6Y1DyJNkNo+ekj8BwGdo0KT0oxoqk5oeFVRer8y652PeFattWewWBhunQTOmk4TaMSXFXrt7TAXVBTKlUequUVDNsmYoXmeDdP/5EyR/twZIP5IZRcprY=
+X-HE-Tag: 1795964930-192263
+X-HE-Meta: U2FsdGVkX19XqlZflay+S1yMczuwzcPiY/nelSaC1RUtxWsvV05XrBXqVLWKbISMa3to4lMtoy3VKagAH/q1+3OjIdiRet4rwmmg1efNoQfPh9+HYp5oohmqc3oa5d57D4CXU6EEPCIdDOQMO06p1TvPKc2fnhBUChuKGK3VQ9ymA8Fr5g5NnqWbUk2krJWHxKLDwRz2yAblokbyZo64RKTxpxe97czT+L6JO72O78DOl1b+zNrffiWMsCDmiDW7JDSvKXA2a6TYN2Q8aA8JZwksuQ1VMVjth+HCKwrdjObd2q2Nvv4KsrKk7fPQGgVT7pHmGOmtmfJMngXHjErPu/R5juToagVWD1FWL8MId9elF2pan5ZDdHr0HW17Ye/mpT9C5YkCwv+rv9A7Rw8zibr4KKnVkNnGfaMHVv7tkhGvrCepGD5UEEiVNYMJe+DVL8/iS/ycSf8enbDQPXrY5d//PuINRrHjmxrYFcfQIBQb37QtZH56vm3izarnAb61tDFy0YusVYZCFE21+iZ89WBC+WXePKdVb4t6RZhDiWpzjNMlANAN7fzhKcaGc/578gWW/nsI0AcNALOtTaPhCZxK8ENqmplamJe76xXeetOIbig6EGYVyalxHvK7+tMRWMRDt75Aztaf8Pn5S/BaZBMhn7+eIEzc5uufB+KLx232kzQAIlduOEbPndwfYZVXYQ/PzhYCXLBtILjZJLst1rWp2+PaAfflIDIj4JDnxy5USunJGt69UvjDRhCUYOwEvM73A+hDrhU+lRmevoBvsFYPs8hgKhElSz0vTawypTu8Ck/b74ImlgI/MuBtIts1WtwOT6bWrXSeoWg2mNVycQeDsJbmCmTDncjy8SvBis9BcEKYAhC/x61YMm6uMgz61yUKu0ua2MgOXMzhbIsXlCZEksxbT5jhNgcmyo/eyIPAVSDKZy2hjCgEOteqwb3k30gMCNJkK23GjkC6awc
+ XJiKhgtH
+ xcW4ku9PIDukVkmRKkR1Anrf6lAwYg/9Zkguxk8E68FVrj9vzo8p5LFKdscYeUZLQuUblXsnIq8+WrM/2vfRM/iVAQCHu++E6I4JMHh92tWKuSB3YWnBwW7t324T3BWY10kAyRp9lzjmC20KbWkRoKestxYfXDwtoDYoUmiOKWH0/XHp4s8DXfk5x5GwosybQepDBWY4by5SIbCP1aB7SL3HBIavfXktFey52Tej96ksrwxVoo1yTHdIcvuFV6bpnddF02TBZMtF8p3OEk3mDjvVNSO8pZYVbRzYAWaWdBfNPOCQ6Nt0YtOiHO/GbIg34xTiGI8RBx1BJT9r3Qt2OcgdCFxO9VOJu6IAVL8FLk9vBcfPA0rGiJOUsv6Hq5utvcfRgGz7eLj16bkLbkggbVVlPz1JXRG6EQ9FQfIqGZ9DvQ/0wY6NoPHAegN4yInQF4mjGFI0id4M2YnYkOs99WEcW6bs7Cfnj3aJwenIdOwHkVOK7SdbSuYe2EfxP+cLORvk+jH2mZwTFwP2UB48s3dvFIXPNmxixC6trei73zZxZ4NKFFhohmAfj2w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,334 +111,268 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Baoquan He <hebaoquan@kylinos.cn>
 
-An xswap device has no backing file, so it has no path for swapon(2) to
-open, and it needs a way to be activated.  Give swapon(2) a name that
-says exactly that:
+Extract __swapoff() from sys_swapoff() so the teardown logic can be
+shared, and make it work for file-less devices.
 
-	swapon("xswap", SWAP_FLAG_PREFER | prio);
+Add xswap_destroy(), reached through the name /proc/swaps prints.
+"xswap" is not a path, so the name cannot be opened, and "swapoff -a"
+passes it back unchanged.
 
-The name is not a path: swapon(2) opens specialfile the usual way first
-and falls back to the device only when that fails with -ENOENT.  A file
-or directory called "xswap" therefore keeps precedence, and only the
-exact string matches, so "./xswap" and absolute paths are files as
-usual.  This is the same rule swapoff(2) uses.  There is no separate
-flag and no second way to create it.
+A real file or directory keeps precedence: only a name that cannot be
+opened (-ENOENT) is taken for the device, so a plain file is never
+mistaken for it.  The name is compared with strcmp() against the one
+name the kernel prints, so there is no parsing.
 
-The call is still an activation: it takes a priority, it fails with
--EBUSY when the device exists, and /proc/swaps shows it as the fixed
-"xswap" next to the real devices.  Discard flags are rejected: there is
-no storage to discard.
-
-The device is sized at twice RAM, and its cluster array is mapped
-lazily, so only the part that is used costs memory.
-
-Hibernation device discovery skips xswap devices: there is no bdev to
-store a resume image.
+Destroy is serialized with create by xswap_ctl_lock, and it refuses a
+device that is pinned for hibernation.
 
 Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
 ---
- include/linux/swap.h |   1 -
- mm/swapfile.c        | 187 +++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 172 insertions(+), 16 deletions(-)
+ mm/swapfile.c | 148 +++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 127 insertions(+), 21 deletions(-)
 
-diff --git a/include/linux/swap.h b/include/linux/swap.h
-index b01f5661b450..ba1bf7e09893 100644
---- a/include/linux/swap.h
-+++ b/include/linux/swap.h
-@@ -21,7 +21,6 @@
- #define SWAP_FLAG_DISCARD	0x10000 /* enable discard for swap */
- #define SWAP_FLAG_DISCARD_ONCE	0x20000 /* discard swap area at swapon-time */
- #define SWAP_FLAG_DISCARD_PAGES 0x40000 /* discard page-clusters after use */
--
- #define SWAP_FLAGS_VALID	(SWAP_FLAG_PRIO_MASK | SWAP_FLAG_PREFER | \
- 				 SWAP_FLAG_DISCARD | SWAP_FLAG_DISCARD_ONCE | \
- 				 SWAP_FLAG_DISCARD_PAGES)
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 912cfa68ba01..4e598ab8da65 100644
+index 4e598ab8da65..1f319e365b68 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -48,6 +48,16 @@
- #include "swap_table.h"
- #include "internal.h"
- #include "swap.h"
-+#define DEF_SWAP_PRIO  -1
-+
-+/*
-+ * Highest priority: xswap must take the page before a real device does.
-+ * At equal priority the list is FIFO, so an earlier real device wins.
-+ */
-+#define DEF_XSWAP_PRIO	SWAP_FLAG_PRIO_MASK
-+
-+/* File-less, so /proc/swaps shows this name; swapoff -a passes it back. */
-+#define XSWAP_NAME	"xswap"
+@@ -69,6 +69,8 @@
  
- #ifdef CONFIG_XSWAP
- /*
-@@ -56,7 +66,18 @@
-  */
- #define XSWAP_GROW_CLUSTERS \
- 	max_t(unsigned long, PAGE_SIZE / sizeof(struct swap_cluster_info), 16)
--#endif
+ static int xswap_create(int prio);
+ static int xswap_create_by_name(const char *name, int swap_flags);
++static int xswap_destroy(void);
++static int xswap_destroy_by_name(const char *name);
+ 
+ /* Serializes create and destroy: at most one xswap device exists. */
+ static DEFINE_MUTEX(xswap_ctl_lock);
+@@ -77,6 +79,11 @@ static inline int xswap_create_by_name(const char *name, int swap_flags)
+ {
+ 	return -ENOENT;
+ }
 +
-+static int xswap_create(int prio);
-+static int xswap_create_by_name(const char *name, int swap_flags);
-+
-+/* Serializes create and destroy: at most one xswap device exists. */
-+static DEFINE_MUTEX(xswap_ctl_lock);
-+#else /* !CONFIG_XSWAP */
-+static inline int xswap_create_by_name(const char *name, int swap_flags)
++static inline int xswap_destroy_by_name(const char *name)
 +{
 +	return -ENOENT;
 +}
-+#endif /* CONFIG_XSWAP */
+ #endif /* CONFIG_XSWAP */
  
  static void swap_range_alloc(struct swap_info_struct *si,
- 			     unsigned int nr_entries);
-@@ -84,7 +105,6 @@ atomic_t nr_real_swapfiles;
- EXPORT_SYMBOL_GPL(nr_swap_pages);
- /* protected with swap_lock. reading in vm_swap_full() doesn't need lock */
- long total_swap_pages;
--#define DEF_SWAP_PRIO  -1
- unsigned long swapfile_maximum_size;
- #ifdef CONFIG_MIGRATION
- bool swap_migration_ad_supported;
-@@ -2334,6 +2354,9 @@ static int __find_hibernation_swap_type(dev_t device, sector_t offset)
- 
- 		if (!(sis->flags & SWP_WRITEOK))
- 			continue;
-+		/* xswap has no bdev to match a resume device */
-+		if (sis->flags & SWP_XSWAP)
-+			continue;
- 
- 		if (device == sis->bdev->bd_dev) {
- 			struct swap_extent *se = first_se(sis);
-@@ -2521,6 +2544,8 @@ int find_first_swap(dev_t *device)
- 
- 		if (!(sis->flags & SWP_WRITEOK))
- 			continue;
-+		if (sis->flags & SWP_XSWAP)
-+			continue;
- 		*device = sis->bdev->bd_dev;
- 		spin_unlock(&swap_lock);
- 		return type;
-@@ -3497,7 +3522,8 @@ static void *swap_start(struct seq_file *swap, loff_t *pos)
- 		return SEQ_START_TOKEN;
- 
- 	for (type = 0; (si = swap_type_to_info(type)); type++) {
--		if (!(si->swap_file))
-+		if (!si->swap_file &&
-+		    !((si->flags & SWP_XSWAP) && (si->flags & SWP_WRITEOK)))
- 			continue;
- 		if (!--l)
- 			return si;
-@@ -3518,7 +3544,8 @@ static void *swap_next(struct seq_file *swap, void *v, loff_t *pos)
- 
- 	++(*pos);
- 	for (; (si = swap_type_to_info(type)); type++) {
--		if (!(si->swap_file))
-+		if (!si->swap_file &&
-+		    !((si->flags & SWP_XSWAP) && (si->flags & SWP_WRITEOK)))
- 			continue;
- 		return si;
+@@ -3360,13 +3367,14 @@ static void flush_percpu_swap_cluster(struct swap_info_struct *si)
  	}
-@@ -3560,7 +3587,13 @@ static int swap_show(struct seq_file *swap, void *v)
- 	inuse = K(swap_usage_in_pages(si));
- 
- 	file = si->swap_file;
--	len = seq_file_path(swap, file, " \t\n\\");
-+	if (file) {
-+		len = seq_file_path(swap, file, " \t\n\\");
-+	} else {
-+		/* The file-less xswap device; one per system. */
-+		len = strlen(XSWAP_NAME);
-+		seq_puts(swap, XSWAP_NAME);
-+	}
- 	seq_printf(swap, "%*s%s\t%lu\t%s%lu\t%s%d\n",
- 			len < 40 ? 40 - len : 1, " ",
- 			swap_type_str(si),
-@@ -3874,7 +3907,7 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
- 		/* xswap: only cluster 0 slot 0 is bad */
- 		err = swap_cluster_setup_bad_slot(si, cluster_info, 0, false);
- 		if (err)
--			goto err_free_vm;
-+			goto err_unmap;
- 
- 		INIT_LIST_HEAD(&si->free_clusters);
- 		INIT_LIST_HEAD(&si->full_clusters);
-@@ -3903,6 +3936,9 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
- 
- 		return 0;
- 
-+err_unmap:
-+		/* swap_cluster_setup_bad_slot() allocates cluster 0's table. */
-+		swap_cluster_free_table(&si->cluster_info[0]);
- err_free_vm:
- 		vfree(si->cluster_info);
- 		si->cluster_vm = NULL;
-@@ -3985,6 +4021,117 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
- 	return err;
  }
  
-+#ifdef CONFIG_XSWAP
++static int swap_info_remove(struct swap_info_struct *p);
++static int __swapoff(struct swap_info_struct *p);
+ 
+ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ {
+ 	struct swap_info_struct *p = NULL;
+-	struct file *swap_file, *victim;
++	struct file *victim;
+ 	struct address_space *mapping;
+-	struct inode *inode;
+ 	int err, found = 0;
+ 
+ 	if (!capable(CAP_SYS_ADMIN))
+@@ -3375,15 +3383,30 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 	BUG_ON(!current->mm);
+ 
+ 	CLASS(filename, pathname)(specialfile);
++	if (IS_ERR(pathname))
++		return PTR_ERR(pathname);
++
+ 	victim = file_open_name(pathname, O_RDWR|O_LARGEFILE, 0);
+-	if (IS_ERR(victim))
+-		return PTR_ERR(victim);
++	if (IS_ERR(victim)) {
++		/*
++		 * /proc/swaps shows a name that cannot be opened; accept it
++		 * so swapoff -a works.  Only -ENOENT means "no such path",
++		 * so a file of that name keeps precedence.
++		 */
++		if (PTR_ERR(victim) != -ENOENT)
++			return PTR_ERR(victim);
++
++		err = xswap_destroy_by_name(pathname->name);
++		if (err == -ENOENT)
++			return PTR_ERR(victim);
++		return err;
++	}
+ 
+ 	mapping = victim->f_mapping;
+ 	spin_lock(&swap_lock);
+ 	plist_for_each_entry(p, &swap_active_head, list) {
+ 		if (p->flags & SWP_WRITEOK) {
+-			if (p->swap_file->f_mapping == mapping) {
++			if (p->swap_file && p->swap_file->f_mapping == mapping) {
+ 				found = 1;
+ 				break;
+ 			}
+@@ -3402,20 +3425,50 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 		goto out_dput;
+ 	}
+ 
+-	if (!security_vm_enough_memory_mm(current->mm, p->pages))
+-		vm_unacct_memory(p->pages);
+-	else {
+-		err = -ENOMEM;
++	err = swap_info_remove(p);
++	if (err) {
+ 		spin_unlock(&swap_lock);
+ 		goto out_dput;
+ 	}
++	spin_unlock(&swap_lock);
++
++	err = __swapoff(p);
++
++out_dput:
++	filp_close(victim, NULL);
++	return err;
++}
++
 +/*
-+ * Create the file-less xswap device, sized at twice RAM.  Called from
-+ * swapon(2) with SWAP_FLAG_XSWAP; there is at most one device per system.
++ * Drop @p from the avail and active lists and undo its accounting.  The
++ * caller must hold swap_lock and have checked that @p is WRITEOK and not
++ * pinned for hibernation.
++ *
++ * Returns 0, or -ENOMEM with swap_lock still held.
 + */
-+static int xswap_create(int prio)
++static int swap_info_remove(struct swap_info_struct *p)
 +{
-+	struct swap_info_struct *si;
-+	unsigned long ram, maxpages;
++	if (!security_vm_enough_memory_mm(current->mm, p->pages))
++		vm_unacct_memory(p->pages);
++	else
++		return -ENOMEM;
++
+ 	spin_lock(&p->lock);
+ 	del_from_avail_list(p, true);
+ 	plist_del(&p->list, &swap_active_head);
+ 	atomic_long_sub(p->pages, &nr_swap_pages);
+ 	total_swap_pages -= p->pages;
+ 	spin_unlock(&p->lock);
+-	spin_unlock(&swap_lock);
++	return 0;
++}
++
++/* Common swap teardown after list removal; shared by sys_swapoff() and
++ * xswap_destroy().
++ */
++static int __swapoff(struct swap_info_struct *p)
++{
++	struct file *swap_file = NULL;
++	int err;
+ 
+ 	wait_for_allocation(p);
+ 
+@@ -3426,7 +3479,7 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 	if (err) {
+ 		/* re-insert swap space back into swap_list */
+ 		reinsert_swap_info(p);
+-		goto out_dput;
++		return err;
+ 	}
+ 
+ 	/*
+@@ -3466,15 +3519,21 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 	kfree(p->global_cluster);
+ 	p->global_cluster = NULL;
+ 	free_swap_cluster_info(p);
++	/*
++	 * The device is off swap_active_head and no longer WRITEOK, so no
++	 * reader can observe these; clearing them here needs no lock.
++	 */
+ 	p->max = 0;
+ 	p->cluster_info = NULL;
+ 
+-	inode = mapping->host;
++	if (swap_file) {
++		struct inode *inode = swap_file->f_mapping->host;
+ 
+-	inode_lock(inode);
+-	inode->i_flags &= ~S_SWAPFILE;
+-	inode_unlock(inode);
+-	filp_close(swap_file, NULL);
++		inode_lock(inode);
++		inode->i_flags &= ~S_SWAPFILE;
++		inode_unlock(inode);
++		filp_close(swap_file, NULL);
++	}
+ 
+ 	/*
+ 	 * Clear the SWP_USED flag after all resources are freed so that swapon
+@@ -3485,13 +3544,10 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 	p->flags = 0;
+ 	spin_unlock(&swap_lock);
+ 
+-	err = 0;
+ 	atomic_inc(&proc_poll_event);
+ 	wake_up_interruptible(&proc_poll_wait);
+ 
+-out_dput:
+-	filp_close(victim, NULL);
+-	return err;
++	return 0;
+ }
+ 
+ #ifdef CONFIG_PROC_FS
+@@ -4114,7 +4170,57 @@ static int xswap_create(int prio)
+ 	goto out;
+ }
+ 
+-/* A name, not a path: only -ENOENT from opening it gets here. */
++/* Tear down the file-less xswap device. */
++static int xswap_destroy(void)
++{
++	struct swap_info_struct *p = NULL;
 +	unsigned int type;
-+	int error;
++	int err;
 +
 +	mutex_lock(&xswap_ctl_lock);
 +
 +	spin_lock(&swap_lock);
++	/* Only a fully enabled device; a half-created one does not count. */
 +	for (type = 0; type < nr_swapfiles; type++) {
 +		struct swap_info_struct *q = swap_info[type];
 +
-+		if (q && (q->flags & SWP_XSWAP)) {
-+			spin_unlock(&swap_lock);
-+			error = -EBUSY;
-+			goto out;
++		if (q && (q->flags & (SWP_XSWAP | SWP_WRITEOK)) ==
++			 (SWP_XSWAP | SWP_WRITEOK)) {
++			p = q;
++			break;
 +		}
 +	}
-+	spin_unlock(&swap_lock);
-+
-+	si = alloc_swap_info();
-+	if (IS_ERR(si)) {
-+		error = PTR_ERR(si);
++	if (!p) {
++		spin_unlock(&swap_lock);
++		err = -ENOENT;
++		goto out;
++	}
++	/* Refuse swapoff while the device is pinned for hibernation */
++	if (p->flags & SWP_HIBERNATION) {
++		spin_unlock(&swap_lock);
++		err = -EBUSY;
 +		goto out;
 +	}
 +
-+	INIT_WORK(&si->discard_work, swap_discard_work);
-+	INIT_WORK(&si->reclaim_work, swap_reclaim_work);
-+
-+	ram = totalram_pages();
-+	maxpages = min_t(unsigned long, ram * 2, swapfile_maximum_size);
-+	/* A cluster index is an unsigned int, so cap the cluster count. */
-+	if (maxpages / SWAPFILE_CLUSTER > UINT_MAX)
-+		maxpages = (unsigned long)UINT_MAX * SWAPFILE_CLUSTER;
-+	/* Cluster-aligned, so no cluster holds a slot past si->max. */
-+	if (maxpages > SWAPFILE_CLUSTER)
-+		maxpages = rounddown(maxpages, SWAPFILE_CLUSTER);
-+	if (maxpages < 2)
-+		maxpages = 2;
-+
-+	si->bdev = NULL;
-+	si->swap_file = NULL;
-+	si->flags |= SWP_XSWAP | SWP_SOLIDSTATE;
-+	si->max = maxpages;
-+	si->pages = maxpages - 1;
-+	/*
-+	 * setup_swap_extents() is file-only, so set ops here; only
-+	 * ops->flags is used, and the IO methods are never called.
-+	 */
-+	si->ops = &swap_bdev_ops;
-+
-+	error = setup_swap_clusters_info(si, NULL, maxpages);
-+	if (error)
-+		goto bad_swap;
-+
-+	error = zswap_swapon(si->type, si->max);
-+	if (error)
-+		goto bad_swap;
-+
-+	mutex_lock(&swapon_mutex);
-+	si->prio = prio;
-+	si->list.prio = -si->prio;
-+	si->avail_list.prio = -si->prio;
-+	enable_swap_info(si);
-+	pr_info("xswap: adding extendable swap device %s (prio %d, %lu pages)\n",
-+		XSWAP_NAME, prio, si->pages);
-+	mutex_unlock(&swapon_mutex);
-+	atomic_inc(&proc_poll_event);
-+	wake_up_interruptible(&proc_poll_wait);
-+
-+	error = 0;
++	err = swap_info_remove(p);
++	spin_unlock(&swap_lock);
++	if (!err)
++		err = __swapoff(p);
 +out:
 +	mutex_unlock(&xswap_ctl_lock);
-+	return error;
-+
-+bad_swap:
-+	kfree(si->global_cluster);
-+	si->global_cluster = NULL;
-+	destroy_swap_extents(si, NULL);	/* safe: xswap never sets SWP_ACTIVATED */
-+	free_swap_cluster_info(si);
-+	si->cluster_info = NULL;
-+	spin_lock(&swap_lock);
-+	si->flags = 0;
-+	spin_unlock(&swap_lock);
-+	goto out;
++	return err;
 +}
 +
-+/* A name, not a path: only -ENOENT from opening it gets here. */
-+static int xswap_create_by_name(const char *name, int swap_flags)
++/* /proc/swaps shows XSWAP_NAME; accept it so swapoff -a works. */
++static int xswap_destroy_by_name(const char *name)
 +{
-+	int prio = DEF_XSWAP_PRIO;
-+
 +	if (strcmp(name, XSWAP_NAME))
 +		return -ENOENT;
 +
-+	if (swap_flags & (SWAP_FLAG_DISCARD | SWAP_FLAG_DISCARD_ONCE |
-+			  SWAP_FLAG_DISCARD_PAGES))
-+		return -EINVAL;
-+	if (swap_flags & SWAP_FLAG_PREFER)
-+		prio = swap_flags & SWAP_FLAG_PRIO_MASK;
-+
-+	return xswap_create(prio);
++	return xswap_destroy();
 +}
-+#endif /* CONFIG_XSWAP */
 +
- SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
++/* The swapon counterpart of xswap_destroy_by_name(). */
+ static int xswap_create_by_name(const char *name, int swap_flags)
  {
- 	struct swap_info_struct *si;
-@@ -4007,26 +4154,36 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 	if (!capable(CAP_SYS_ADMIN))
- 		return -EPERM;
- 
-+	CLASS(filename, name)(specialfile);
-+	if (IS_ERR(name))
-+		return PTR_ERR(name);
-+
-+	swap_file = file_open_name(name, O_RDWR | O_LARGEFILE | O_EXCL, 0);
-+	if (IS_ERR(swap_file)) {
-+		error = PTR_ERR(swap_file);
-+		/*
-+		 * Only -ENOENT is the request name; a file of that name
-+		 * keeps precedence, as it does for swapoff.
-+		 */
-+		if (error == -ENOENT)
-+			return xswap_create_by_name(name->name, swap_flags);
-+		return error;
-+	}
-+
- 	/*
- 	 * Allocate or reuse existing !SWP_USED swap_info. The returned
- 	 * si will stay in a dying status, so nothing will access its content
- 	 * until enable_swap_info resurrects its percpu ref and expose it.
- 	 */
- 	si = alloc_swap_info();
--	if (IS_ERR(si))
-+	if (IS_ERR(si)) {
-+		filp_close(swap_file, NULL);
- 		return PTR_ERR(si);
-+	}
- 
- 	INIT_WORK(&si->discard_work, swap_discard_work);
- 	INIT_WORK(&si->reclaim_work, swap_reclaim_work);
- 
--	CLASS(filename, name)(specialfile);
--	swap_file = file_open_name(name, O_RDWR | O_LARGEFILE | O_EXCL, 0);
--	if (IS_ERR(swap_file)) {
--		error = PTR_ERR(swap_file);
--		swap_file = NULL;
--		goto bad_swap;
--	}
--
- 	mapping = swap_file->f_mapping;
- 	dentry = swap_file->f_path.dentry;
- 	inode = mapping->host;
+ 	int prio = DEF_XSWAP_PRIO;
 -- 
 2.54.0
 
