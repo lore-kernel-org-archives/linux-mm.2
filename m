@@ -1,143 +1,160 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A57460A260E
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 11:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68EFA606A6A0
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 11:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lM2yrBYx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr0/w+h6
 Received: by kanga.kvack.org (Postfix)
-	id 247216B05B0; Sun, 29 Nov 2026 06:37:17 -0500 (EST)
+	id 622516B05B2; Sun, 29 Nov 2026 06:42:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1F6C36B05B1; Sun, 29 Nov 2026 06:37:17 -0500 (EST)
+	id 5D2406B05B3; Sun, 29 Nov 2026 06:42:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0E61A6B05B2; Sun, 29 Nov 2026 06:37:17 -0500 (EST)
+	id 4C1476B05B4; Sun, 29 Nov 2026 06:42:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E09B86B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 06:37:16 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6C1EC14060D
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 11:37:16 +0000 (UTC)
-X-FDA: 85487955672.18.673F605
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 79DF01C0008
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 11:37:14 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=lM2yrBYx;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf20.hostedemail.com: domain of elver@google.com designates 74.125.82.54 as permitted sender) smtp.mailfrom=elver@google.com
+	by kanga.kvack.org (Postfix) with ESMTP id C7E8D6B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 06:42:26 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 35E1D80326
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 11:42:26 +0000 (UTC)
+X-FDA: 85487968692.09.C37D2BC
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 30B5D180015
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 11:42:24 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="yr0/w+h6";
+	spf=pass (imf06.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1795952234;
-	b=3pxMvzd3TOYdyvkA75iIiR5aAfPGtgemm/Pci1ANO48XBhsg5H7WuPOrUoAmMVQiGK3zxV
-	RXvWXS3iB5bLX2bmzXfKNYkS0wXemOSVZg0iuUemSXdjNonspGU9n7yIWXj8AW7IQ0Jih2
-	29fGbnSAPsFrrvdvvNTsMVxfOsgJ9qU=
+	t=1795952544;
+	b=v3IWPfeEU5imhrX31/VzdX2hlVxDvvgODOmjK8K+RYZizQ1iPtmG4VQrJJeIcLRyhC6xRm
+	8a7yMJObyDgL/PSZlzvWW+h4r0ZpwIadmT90V7nnBx5Srq0tGznGut2Y9BWcHJKFG1wrMN
+	llLUINJuZLI0ezVp+ZQHEKTdy29W4z0=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795952234;
+	s=arc-20220608; t=1795952544;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-	b=MlzLazNrAGlEyoicB9vBJnKDTSEe9NlSODCmrbqaSeajyH/PAFl7fPKyibkBxrO2cgNK3V
-	AgL3FGQgCd1OF5eYBc5NYDKn39GfVdLbOHbowOw5HXc+KgSmW+zzci18EwPZTrAs63/ZES
-	yD6kCiG+/7AMaRiC9kc4CJ7i722Cdeg=
+	bh=JjZXLuvb/OzqVxS8QeecNAsHzdB06Fh3XoZoT4kKrQw=;
+	b=DpIK2Gi/3YO078elypuMw1rYRWCAirpdYcqBWH+41JnfbbicZqLTd6xN7PvY9VxYh3HzjE
+	mq60DtLMRiO0ajbi4KftVMQJy8ClPxTIqy31mQYCaYL3Hb8HBVEyk8T/f2PDN6DWSczJ3j
+	PHuzhNJb9VizsZ8G+dkl8p+XlNEy1O8=
 ARC-Authentication-Results: i=2;
-	imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=lM2yrBYx;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf20.hostedemail.com: domain of elver@google.com designates 74.125.82.54 as permitted sender) smtp.mailfrom=elver@google.com
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so3046228c88.0
-        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 03:37:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795952233; cv=none;
+	imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="yr0/w+h6";
+	spf=pass (imf06.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so1522825066b.2
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 03:42:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795952543; cv=none;
         d=google.com; s=arc-20260327;
-        b=Dk8LFVzJL02D59UdCfJO5AdfMIRatQ6vMdmMHFtoCng4zYUJQxC5PCpdifXq4wzEqK
-         WqAK6Alh+WqEFQbvwSds2H5UCgIr9jLGgrFMXb9A7WiV9/YpITMacHyOJ4amgQ3z/h2+
-         eyaIVttaqSa48obq9E0CHAR6y5IfDOIwV+HGum2Hs76gjlfs2ulF6SsZA4BFK23t/9oV
-         MH9fccySd5yzRv9WmjosJ8/03sbi2QptRc6vx7otRgnjQivvWSHXeFD9ZT26gUBWjrxM
-         2yyBirkAgcTmw3RxYgYppjSoR4e0dsIblFutK1MPrTLJ9o7c/BlF2abRvG04Gjs5YGV1
-         8zdQ==
+        b=kcqez3xe9TAwsRUYr5Bi/J0sAvavI89cb/TheMR+GaeJvsHgWdlaoDlZZvnh4r/9kV
+         swU2pvz42GUBMcvME1Sy+1fR1Se/JRP7G1JoftxiOLl3eEtgB/OsL3lAnXgjTOHq08oD
+         YXRdrPpoiRyKHWg4bm9ZOGi2wjZY3X95RNije587S85A4RTfpMmU8MVTnTGgP4XGIJDf
+         hKujZPB+wvVbFz1pejf0v4n0rXDAFR/udFvr7vj/8sVSdEqh0vcuWP9gVYwkdPy9Z0kr
+         EtvMFdXhXOdQvBbYfitSDH/9/ZEEpt0WzAiO5C0AGjtUpc8gUOyE25W35aE+7uAzylSz
+         PEtQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-        fh=jpKIoNjnZulFXzlAW5DcmHWZvz6T7OMlRwsKneA5nQM=;
-        b=X1MaSDqK6RPhnl8PrPTlwTBaKOAe+0DXPkT+1MIJ3oMNVyYSY7A/oFX7I1UOpdqNLZ
-         10a0TO8HuKiDXGOrgkyHz55iX26H5VK6Yok7MDUivXtpnido42hf34dMX+slzDhY7ntO
-         yTPZTyR0WTnlVUnacNXRODXpNPV58m/Z0F1UHcUH9gn6B5loWwwcwyRuCSkhr1/MZDL3
-         3bsk9YK9yI3XdTSGjJXZABFx50fBwvtFiLtPF6AmF4ZxURYf8FL5d3AVHhmNb2Ly5sb/
-         YwInO0uiKb0iRxlGnpKjDfVupOo6HdLftZBNFAzFMAJPZqMv7ZZWvzjSMnWOCsdQqmxA
-         dQ9Q==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JjZXLuvb/OzqVxS8QeecNAsHzdB06Fh3XoZoT4kKrQw=;
+        fh=Ld1wuZPZl7KfqPMnaxioNu4xFjQATC79t9v8sRie9f0=;
+        b=QK7v3AoqOuu3/uapVoFvmIs3fCAEgUE5zKRsaiyc4Qfb+pbul6HZx9/TZURgnpUEOg
+         5NIRJnxwCr6gs1nUwTWpoCZp2RQHVeOn4sO6lk9lzKPgAc0MU94VtnwmzemUO4kiLcbR
+         p0BAcwGtcwQ79kTCue/TBs+Ui1J1qKnvcMp7V04eULKSO3V+4ce6HGL3h5kb5+QaAhct
+         dJOccid5Isu/9AIHiZ6mmgDrlQDHy1dfvSBJGB++qIQIO+BOepigQkayqsXRuyM5uAsd
+         8BJ+2JNgvWMEZtItpmVX/pq/6eEc5C+FPwlIw/kmszIs79LvVD1VAiCa2yKufzPjHvyF
+         z/zQ==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795952233; x=1796557033; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-        b=lM2yrBYxPvFJkK9O/lNltd9amVo+1qarYcMgZI0QkKHR9YGntzCMqNkezIngJspkO7
-         9Yqgh03IrHf3TuxymIPXo7RYOGnlCdGWD6T3RJWibKWfqG/ASjttYxxECXmcmEtxe/mQ
-         pQ/9p1cUIU66yiB1/CQ5KEzQ6BcSxENy6bV7oHUiWutfdUte0reOV0P9gyqomv4xtPmK
-         KTlOM2yRjItlH/GpZx71MznYSyZOWa2K9CJTwvO1AQrFrAZwEnpQI8z+/soVsJWskHEf
-         gAlS3PLKHmEP7namNgE5a03n7rJL8HYIwRQlXwfa10fQX7R2Aycl01lyve6oGl3gTINj
-         97Xw==
+        d=gmail.com; s=20260707; t=1795952543; x=1796557343; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JjZXLuvb/OzqVxS8QeecNAsHzdB06Fh3XoZoT4kKrQw=;
+        b=yr0/w+h6DlJ7QIONlQ8P3yqtTsXqai7ipPDk3uvM/Z0VXlRj1GSEAeI2pbIGCI2av/
+         EPDREQCVb3BQypTVpU9xGFs/PErO55inz1Haf+Zsk4b6wA51AXMygQO6nuNazkgNb4iq
+         RrE0160GOoZzqTH0Lgop7IRx0wkJe6B0BEcz1V0KfzyzPdgxPsTrDz5vSv57uA+xjYwd
+         7AuF/HGkaGcYRXVgVDw2wdGkVMQFsuxRrRZVv8YYJM2HWVco5NG4xnLwWgKCTBY1Mejm
+         9t6/GeWfj3k/dNYSLZdV2186wFw+MRAQYbzTpUDTd1+9LxtdK/cVGAE6u5tVD7zrXzKW
+         v2sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952233; x=1796557033;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-        b=KkJO/wCpMTVu0vnEJd+1xihZ1n2wD8eVgh7R1asFpt2eTEUlRWCsmNItLOWgJAdldS
-         u/ikBSjPC0YIiP0g6kpD3r47X85Hq3FR7C/vxsRhW6Mkipt5P2otGojNJa+bSgZR89OM
-         GdIVvSXfbOiDo/BsthvegHJrJ7ff/eL4/2FgvBAOEDSja7b78sFao64CYHHP8aVeXZOG
-         jciYj604EcZfNKp326Z+viKQoiP73ooHZI/ZX1u4EybYgyRQmxJjZlCOpTfaCSPYGcxg
-         6Zet+FyVjWkB9wTpNGRfQzSBO94B3mhFovVq2dBmU9JaHiddyFaLo24WaPw3Q7rsd7PK
-         NQig==
-X-Forwarded-Encrypted: i=1; AL+hErEy4xHj2aAI+Bjig0QZYDJKf7asrODmwHH2icA68cXs/2I/2q4ShjNyPDSDIvGulp709MW7o774cA==@kvack.org
-X-Gm-Message-State: APuU4Z+R4ZlyjHXygnNZNP+wdz8kOJQ33QwCWOz4DSkBo6nexKr4RMnN
-	ctbZHuRpp/wCtJGNfMoMPbeh5cDEsN7mInJk12yYEgNyMIc1CqPXJbYspFoKCVYC3GFqxBiAG+E
-	2rUwGMdaw6ybyzLVRn4jQV2+rHAccL/1MXqbD9d1u
-X-Gm-Gg: AZFdTZf08wfl7B9Nu+p+Oys1Yn1oZ0MoU53NWSf5DLPVNDaotf5F6vK+LIs3eMapKCp
-	zjhHF+QTLOjLG9ogzljZRa3HvkulQGgxBICFtzrO3mu6HrKikOFNuX10hoIBQBEr/hTXD3EIsHq
-	5t18JOeFRE45GULcfpCkA4oqD4p3nSYnnnDOx2jisLSA2CSNcTCkoAreHT2VCjYA1hQj7XgCrsB
-	xxgllNEGrNflq/dwCFOQtUPVHhNeq8PEDijdD2Xi+8actVtj6jIBmWUvsRUnMMhLA/ls8GWxfUd
-	xRAah/IDpiZMIMQWbLffyVYAB9yMAmlKUe4S/v1DMe9VcnnYsjNg+T7ig7u/jDwmUCDxjy7o/jB
-	cGCDOIB5LiFoYhVoMfbMW+iCgCvofMgPrusv34URymttbna8zht4fTNXm+Cr15+xU1CVlGPMeju
-	4gman1NfkqMmj8
-X-Received: by 2002:a05:7022:1585:b0:147:8a40:cdf3 with SMTP id
- a92af1059eb24-1b5568f00a6mr28283405c88.24.1795952232343; Sun, 29 Nov 2026
- 03:37:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795952543; x=1796557343;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JjZXLuvb/OzqVxS8QeecNAsHzdB06Fh3XoZoT4kKrQw=;
+        b=L0abD/x/9J2KGR3yhYzoHTBJMIEaTmidgAid+MwHqKpeP/X+XFFvbKcVm0oafB6XrQ
+         ZIrD6EcYJDVDPWujORXCisCFMh+HaV8xjK2tIGDy8/f8vcW8yKCrj4Y+2PJy9G/B2jk2
+         YYTxf/UgHc1Yz+o1NOilgB7vba3uBuWmMldplS/YzmZ5j2Qy+PnagsTsiibcjT+rzO8q
+         i+ug6Cn7UGtCufc3qSqUpb10e/wozAGcigBSx9YCreGWTfLbJVNTHSkywO2D2BgA9q/Z
+         Qd8bePyGZHoqG8FfXdMs+eF/HBV2WpQ0ufu7Su/PoJbaYet32z4n4YYQUafFPHX8whVY
+         gJuQ==
+X-Forwarded-Encrypted: i=1; AL+hErGv0Xag6P8Voew6EKRTmvLY+ZC5iVl604JYp+6JpWdELtanMyGQC8mq78dR8GjjrZio0eHhXNIfAw==@kvack.org
+X-Gm-Message-State: APuU4Z8/vNM0nELXdcxcTce1WnZ3u5BBKgFjr2Zao9tFHkvdb6uhnod1
+	BJEtyIA01HthT9p3Dxsgu3KpQQors9R/39aCIGuIHVDTgzb7o73YBWH6KLR00O2JfEp9ufW6zo0
+	0dw8ebhcAshx+/0SrnzS7HMt/c4E4ddQ=
+X-Gm-Gg: AZFdTZcr51QNF7Z95jtG9PM6RhG+NOcFtwz54P1ffogFkfn/S9EGu9Tq0mVrej6U6Fx
+	bPsccexa0SbGQQMj+go8G3l2PQui7+cuaXJo1gYMqjy9WVY1eQd17THGWVRxp5mtYu3vKZLBsBf
+	QJhmLi/w/9m3rA5u65yzvHBVxwfx0zzyGXaPS8c3Cuo8vymxAoGksx59Gufwuv04IE2Q/SGY+4S
+	ck14ssfPKc503WNFquUvM7HlJOQtGMafpIsUXRF4IX2u4bVE1waJxBhe/NIL5GfsKPbVieG4kFx
+	6iRj4P7iqL/M3fQLbtvC5uoC1vnOqYpk8oWT6GKaGrWwkEcsB2oXs+mcHnFAnimpMD5Bp3zbpF8
+	OXtWzsE/wZZk6QGvN4tavR6M3TlPusiRoRXrLWcriKZtqkv5uAL5jtMK1n5cwZWAYF+IS3w==
+X-Received: by 2002:a17:906:4fc7:b0:c51:37ec:380f with SMTP id
+ a640c23a62f3a-c513a1df6e5mr2350307566b.0.1795952542475; Sun, 29 Nov 2026
+ 03:42:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
-In-Reply-To: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
-From: Marco Elver <elver@google.com>
-Date: Sun, 29 Nov 2026 12:36:35 +0100
-X-Gm-Features: Aa3M54p6rfvlAuAiUWARiIsKY4BIW4DatFiNMB1dQvd68AQici1fyEHewWHbKes
-Message-ID: <CANpmjNO5Du0ixPsQVzC7Kbmcha=+si3_4SCk9AdfSh4_ovhTPQ@mail.gmail.com>
-Subject: Re: [PATCH v2] kfence: don't allow static keys mode on x86
-To: Chris Down <chris@chrisdown.name>
-Cc: Alexander Potapenko <glider@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	kasan-dev@googlegroups.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, kernel-team@meta.com, 
-	"the arch/x86 maintainers" <x86@kernel.org>
+References: <20261118-file_folio_flush-v1-0-e9e739ed14e0@kernel.org>
+ <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org> <CAMgjq7DWWCF_iB+GmTciuXr=m=uk7mMmidvY=8yg6MH98X4oPg@mail.gmail.com>
+ <a4e42a3c-de26-40f1-8899-ae3f551ee3de@kernel.org>
+In-Reply-To: <a4e42a3c-de26-40f1-8899-ae3f551ee3de@kernel.org>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Sun, 29 Nov 2026 19:41:43 +0800
+X-Gm-Features: Aa3M54pgJVpgWf1LCFn8fd4Nf2RuJG4qziFAGDU9T8d_ZIsKHDpXXcjdeZDlG4k
+Message-ID: <CAMgjq7BKmLDCAspgLhk=hsXV-qO07NXZRYAXXQ2dGVefgy19yg@mail.gmail.com>
+Subject: Re: [PATCH 4/4] RFC: mm/vmscan: unlock unmapped folios only after the
+ deferred TLB flush
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zhang Peng <zippermonkey@icloud.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Borislav Petkov (AMD)" <bp@alien8.de>, =?UTF-8?B?Q2VuayBZxLFsbWF6?= <cenk@deepfinresearch.com>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>, 
+	Sasha Levin <sasha.levin@oracle.com>, Rik van Riel <riel@redhat.com>, Ingo Molnar <mingo@kernel.org>, 
+	Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrea Arcangeli <aarcange@redhat.com>, 
+	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Queue-Id: 79DF01C0008
-X-Stat-Signature: 4g4b1r1z9dnd51rik3qq7qcdctzfu9pt
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1795952234-32700
-X-HE-Meta: U2FsdGVkX1/hJgy0NKBfTILTWpM779xYV5N+Nt/E7RzP2PxaOXRhRjpG0tAWtoSb1GxMGvs0l16NiJp9I51dio2BLovSESOrI+r2IdN/tbsOo+d+4nZas+g1ghh/1w0mhM+YldUUkWqYgEwMrAViIzI0jXblE2fsVGeGD2RwvxQSwqM7Z50gORPsSy+YbvG+R/YLwPl1BpasZ3qRBkZIswuzbnEFNs9k0TAUj9W9OHFoISoSI/neNSL9A26weg87Xj7nb68Qp2Cun+TQXkYKhzaIks795fW/w1wCaZX9PjlZDL5oEaTTRqHsgZyg56egofRPnC7RFVlesQJzpOQWddisELVAh4ZFXR3vT1fgVxvWhoty033B9b6uJVPRxKcgjTy5/exTM0cTK8wJ1OuugjWyoM4X3MGAAmNzSjH9zgAcAKCGkTOsUyp0XAMwRIPKvrsfebSRQ3gJXNsYg20E0cb2ye4RRukpg+RviXA0c0Gun3+mrnccHVZfgEpWkiiL+0mmCFr9uc6Ne92+19EGNku/YJRSpPnqMGXBB6GN2/vj/9bMRCrWOnNQ29WjR9Q2rwwYbgoK9eMAkeMWCrTZo1LaTJupGjcfIz3Cona0krIh+nKN3kbqF39nsxwtUGGJew3ekMCSVuDIbZx7CrC5rPAB1e8VHEFedZnjOUvo2oNuvPqTj/BtQnBj0ejSZWm/ME1xvS6LrrJpHBXMjb4/jXUoHWgq/VVtBgRAknCk8Ou8Ib23wgAqqrhlvpmSZlXpOkN4fyf9Mm+Be7MWw/5bX+DfO9oaLmiUbT+MffgwLpc1wRKLoS19heG8k2m/0JRlXy73Tg0zdxGTBQqbLmDDyT5pyrF1QbxtNyJ1XbWeKFKQgj2fpgIQqjqegFBR6JENhqlgpOB+pNfFM1fQmHhuKdik7G8EjHblXIL9GgxrJ4P2V18jCfhIwtoxU1LhA07an+jw0QklTgd5dyfw46l
- CNG2B96V
- QdrLGZb0aY26RSwmRqWZfnqe1RLBNoYay9W5VCPlU7u95zMmN3xx2rOXek5j5ykjIZDUwrWR5Xo671YaIWf6MeIGNJANBV7pvJurf8Tpzqmk7bZSTYzg0Vx/t8WYuAQEyIEihO2Ys2/tT7f7XhiF7v+HoEO+mPvbzEuht72tviUCmahZfKuxR99o9aVcr1vCeY/QKy66AvAdNgvPJrfyGTAVHAytkPNs5JQ1+V40MAJBXSaIpKWi3UsRo13nBOWVgF/tUg49AT8pVbmRxXzMJdbkQs3oGgRsyLfoLu7E71Dfg5u9v87LhjH9/HORWz99F/oIwun9DUFi8dAQmrHLCCKJz9PqZ2qrhnBblZNkg05cvhDhpfVDG0TEnVqqDI9gKubfn1sxOg93FYl7xOjiZlJdevKYc9/nYhESmIKXBjf35iQ6knE8uJ0gDI9b1Tl1E5O4eqwKU92U/kcAwjrGp0d8BNXl9x3Sf0GXIhIsVkjOMfXg=
+X-Rspamd-Queue-Id: 30B5D180015
+X-Stat-Signature: 9pdi8no7gzqq9k6bskcya5utxaswq8me
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1795952544-534797
+X-HE-Meta: U2FsdGVkX19deDvqYAvTSas4fi92lZAvlhIg/kB390/E1970J01F93lL+4QsvR1b266iuEyPomNtFALLK6MfedmuU0K+McUB6+wEabj8wXL3I05zTbUEIlBTYtVMBA0WG6aSRBHsJ/+Z6/DZoC4Bu2VSP2CkvaY/xBYQsWCVs9Ysdww6p6/k+bz4qjHYFxRWQS4PZ2FBk7Qw1KeGz/2CNCHUqXwQSF+LXZ/Ecd/RY4lgG8bIXx4O43V1cPUP7vBctr6sg4SuUc2wa4rDiFlpoiaAg6XDnG7YeSf0mO4K5L5xAI0hwL9OT7VPIibpxY6mkI1gCgA7AZjbF1kf357AJeV2TrJwMAi+XmDOQc0oj7OlJIlpT0Vv11GRGb6WZbovAeRttjG23LJfTHayuE6Duefi6Qx838r3rhfERVXjssbcw5EUj6jW34+Jen7F7nzQR2GngimLQ6Qhmr4sIHL9NFPL8om30vQW3H5om2RZ66+iRnPXTKBVSmDufK0Dwuz2TqgUtGd+ELG7Qzmm97t9N+AQoiyEBi+GpYS0SGZpZCznB+5c+OQAsYl4X1oKnkGNqIGwyNvJ4nWD2LiVaMy+AOP2AbVusrwZjpTEsbm3xifsb8Lljt0fYn9QK892dI6QSyJftDcIdzUdE0G2lTANYXscHEGH1Tiu8AiZhVfvnA2EzGvLSlpATrLNM7NCykEc7CiYCOAccg7GMYVbCbcdkLAJv+63vvvIPtxpNUt777hvoy10uBdjBtMEd0IyDIuJPL8rJrdtXJxDDiZiiaP++6DorEEKf/8XSd94A/thhdsUk5z31/86yvGFSXzDkyrxxk5uO4PVgiGGvdDbiphVWVK4Lvhj4eH2MoJl8xXyCbaU+rafB3Nx9jzbMCHq4arvigx65hCMhkqjA70FxthV0B0s7KtMt4gjWtf/Kooqr2Ey52yd0foqQjs8DI42YbdazHKh9e+qoq6X42dAI3g
+ iEowy3ag
+ 3g6y5rDnoUqZIuHEOIk38y3pDbPyLFrVk4hWX0eSTC/PCNpGf/Ktw/hyuchL6dvTqqHso+vlz6wszL6IdCoCjdna3+enUJPUVasPwv6nSMVWB2F985c8s7uOgbPAhEnP2s+yiGMLYnruCHwHRdvfdRZA6R2AH1fZv57Pt4bS9PaG/DNodgAbHgltinRAYrQXLArjOMHKG0kbSTyU24rkuTIYKSkotfakUWYRcP6IEBSq6hD1UkLQW1rfNXoI2dygMpkfxOUSjP4NUO3e8CRD0rJ6FdXycITJYb83QuQNbV66PQoXQldGdnKy+TOa4kA4RwbxBM0v88zXbLk1/1J/irnU8e6b+LKskH5Chrxit4QPIkLXf1+Zh52OdfV5bIZ3QJT4fHAqN9xIWgAOT8TIjGI9t2p8ibZPAVJWzASPX45ZqZd2ST7oME09U084vF4Gy4Cpg1t8IAaxeC7yB6t7z4mKFTfvQ0l18SbIJfx4uAJvmMcYb/jZretoEDIGM7zfZJrL1r7P2gKChvI47bIC131vhLI9lHjiW3rprSpJI0ZluKIED5FAnaLRHr9cNWUAtjiu0FRyPUf0rCZQ7drBspGHRfKG94cMUfX2FRXqWKmasVQd1M2t5/qslYKGkR+DaAg1jZWUS7MzhTrT4MXd5f7v19wJG7He1YuKTxDPINgWEnlUzHp56AWjQz7s2X6oWPKhkLsSfV1LdrgRgveSckbks4w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,85 +163,207 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 at 19:22, Chris Down <chris@chrisdown.name> wrote:
+On Sun, Nov 29, 2026 at 7:30=E2=80=AFPM David Hildenbrand (Arm)
+<david@kernel.org> wrote:
+> On 11/29/26 12:20, Kairui Song wrote:
+> > On Wed, Nov 18, 2026 at 5:22 PM David Hildenbrand (Arm)
+> > <david@kernel.org> wrote:
+> >> try_to_unmap() with TTU_BATCH_FLUSH zaps the PTEs, transfers the PTE
+> >> dirty bit to the folio and defers the TLB flush. Until the TLB is
+> >> flushed, other CPUs might still access the folio through stale TLB
+> >> entries.
+> >
+> > Thanks for taking care of this!
 >
-> KFENCE can gate allocations by toggling a static key for each sample, or
-> by leaving the key enabled and checking an allocation gate. Static keys
-> mode saves a load and compare per allocation, but sends IPIs to all CPUs
-> each time it toggles the key, which is twice per sample interval.
+> Thanks for the review, I'm planning on sending #3 and #4 out soon.
 >
-> On x86 the saving is too small to be worth that. In an 8 CPU x86 VM, a
-> kmem_cache_alloc()/kmem_cache_free() pair takes 8.0ns in static keys
-> mode, which is the same as with KFENCE off. With the dynamic branch it
-> takes 8.4ns. A kmalloc()/kfree() pair takes 13.3ns in all three.
+> >
+> >> Fix it by reclaiming folios in batches of up to 64 folios:
+> >>
+> >>  (a) Lock each folio, check whether we want to reclaim it, and unmap i=
+t.
+> >>      Keep the folio locked if any deferred TLB flush is pending after
+> >>      unmapping it, otherwise unlock it right away.
+> >
+> > I'm not sure locking that many folios at once is safe under pressure.
+> > Our first TLB batch flush series internally kept every folio locked,
+> > but we found that unlock them improved performance further for
+> > some workloads so we switched to the posted version from Peng.
 >
-> So static keys mode saves about half a nanosecond per allocation at
-> best. At a million allocations a second on a CPU, that accounts for
-> 0.05% of it. Toggling the key, on the other hand, takes milliseconds on
-> machines with hundreds of CPUs and can hurt tail latencies, which is why
-> commit 4f612ed3f748 ("kfence: default to dynamic branch instead of
-> static keys mode") made the dynamic branch the default.
+> Yeah, I don't see a way around not destorying performance:
 >
-> Given this, let's stop offering CONFIG_KFENCE_STATIC_KEYS on x86. x86
-> configs that have it set will get the dynamic branch from now on. Other
-> architectures keep the option for now, because we don't have numbers for
-> them yet.
+> I have further below.
 >
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> "Note that khugepaged and batched (async) folio migration already keep up
+> to HPAGE_PMD_NR (e.g., 512 with 4 KiB pages) small folios locked after
+> unmapping them with a deferred TLB flush; migration even allocates new
+> folios, possibly entering direct reclaim, before flushing the TLB and
+> unlocking them. Both also call MMU notifiers while keeping other folios
+> locked, just like we do now."
+>
+> > But to fix the flush issue we do have to keep them locked though.
+>
+> Yes, unfortunately.
+>
+> >
+> > There is no deadlock, but seems fragile. e.g. shmem_get_folio_gfp()
+> > takes a plain folio_lock(), so a thread faulting a parked folio waits f=
+or
+> > the whole batch while holding mmap_lock, and the batch can be
+> > blocked by any non-trylock part of rmap/splitting. The per-folio hold
+> > time is much longer too. Maybe we can optimize other parts later
+> > instead if there is any actual regression.
+>
+> Yes!
+>
+> >
+> >> Allocating swap space can otherwise only sleep when allocating memory
+> >> for the swap table, which cannot enter direct reclaim or compaction,
+> >> as reclaim runs with PF_MEMALLOC.
+> >
+> > I'm trying to make the swap table allocation sleepless, so we no longer
+> > need to worry about that :-D Lian and Chris are pushing on the swap
+> > queue series and it should come after that.
+>
+> That would be nice" :)
+>
+> >
+> >> +               if (!may_sync_discard)
+> >> +                       return -EBUSY;
+> >>                 if (swap_sync_discard())
+> >>                         goto again;
+> >
+> > Hopefully the swap side can get rid of this too. The discard attempt is=
+ a
+> > historical thing to avoid OOM on super slow discarding devices, reclaim
+> > throttling (which is being unified for MGLRU) can handle that instead.
+>
+> Ack!
+>
+> >
+> >> +struct staged_folios {
+> >> +       /* Locked folios, waiting for the TLB flush. */
+> >> +       struct list_head unflushed;
+> >> +       /* Unlocked folios, after the TLB flush (if required). */
+> >> +       struct list_head flushed;
+> >> +       /* Number of folios in the current batch. */
+> >> +       unsigned int nr_folios;
+> >> +};
+> >
+> > Using a list is usually bad for performance IMO, Peng used a folio_batc=
+h,
+> > which I'm also a bit concerned about stack usage-wise.. The overhead
+> > could be trivial though, I tested this series and it's working
+>
+> Yeah, if a batch is a better fit (and we can tolerate stack usage) we sho=
+uld
+> ideally optimize it on top of this here.
+>
+> >
+> > Ultimately I think we want just one or two unified batches for the whol=
+e
+> > reclaim loop: from the very begiing of the call stack,
+> > SWAP_CLUSTER_MAX is 32 which is the typical starting budget
+> > under pressure, close to the folio_batch limit 31 already, and
+> > we have a few of them already too.
+>
+> Ack.
+>
+> >
+> >> +       /* Collect more folios until we have enough or there are no mo=
+re. */
+> >> +       if (staged->nr_folios < MAX_STAGED_FOLIOS && !list_empty(folio=
+_list))
+> >> +               return NULL;
+> >> +
+> >> +       /* Flush the TLB and unlock the folios that waited for the flu=
+sh. */
+> >> +       staged_folios_flush(staged);
+> >
+> > folio_list can get repopulated from shmem (pageout() passes it to
+> > shmem_writeout()), so the loop can leave N already-flushed folios behin=
+d and
+> > get NULL from it. Should be fine, but it blurs the two stages.
+>
+> Yes, I didn't find a simple way to improve that without reshuffling the c=
+ode
+> massively.
+>
+> >
+> >> +       while (!list_empty(folio_list) || !staged_folios_empty(&staged=
+)) {
+> > ...
+> >> +               folio =3D staged_folios_next(&staged, folio_list);
+> >> +               if (folio) {
+> >> +                       nr_pages =3D folio_nr_pages(folio);
+> >> +                       goto reclaim_staged;
+> >> +               }
+> >
+> > This looks... really weird; it will be much cleaner with Peng's cleanup=
+ I
+> > guess.
+>
+> Yes, please do cleanups on top once we have it fixed. This all needs to b=
+e
+> separately cleanly into stages.
+>
+> >
+> >> +reclaim_staged:
+> >> +               if (!folio_trylock(folio))
+> >> +                       goto keep;
+> >> +
+> >> +               /*
+> >> +                * We failed to unmap the folio, or it was mapped agai=
+n while it
+> >> +                * was unlocked.
+> >> +                */
+> >> +               if (folio_mapped(folio))
+> >> +                       goto activate_locked;
+> >> +               /*
+> >> +                * While the folio was unlocked, writeback might have =
+started, or
+> >> +                * it might have been poisoned.
+> >> +                */
+> >> +               if (folio_test_writeback(folio) ||
+> >> +                   folio_contain_hwpoisoned_page(folio))
+> >> +                       goto keep_locked;
+> >
+> > The writeback part may better at least have a folio_set_reclaim() so th=
+ey
+> > don't miss a rotation? Better if we can reuse the pre-stage checks by
+> > splitting that part out properly.
+>
+> Is that something you want me to change in this patch?
+>
+> >
+> > I tested this on x86 under pressure (40 GiB in one process with
+> > swap, 4 processes concurrently, and 4 memcg-limited cgroups reclaiming
+> > concurrently): TLB shootdown IPIs dropped by 90%, wall time by 30%.
+> > Clean page cache seems unchanged, and on arm64 nothing changes
+> > either. Really nice result!
+>
+> Thanks for the test! That's what I was expecting in the common case. It t=
+ook a
+> while for me to figure out how to have the patch minimal and yet not harm
+> performance ... and while it even improve performance for the dirty case.
+>
+> >
+> > So it looks good to me, just a few nits and a lot of cleanup to be done=
+.
+>
+> Thanks! Yes, I hope you guys can figure out cleanups on top of this.
+>
+> Is there anything specific you want me to tackle in this patch before I r=
+esend?
 
-Can you remind me what concrete problem you encountered that prompted all this?
+I just noticed the folio_list issue was also pointed out by Zi, with
+that fixed I think it's good enough.
 
-> ---
-> v1 at https://lore.kernel.org/r/auA7FdubFEDVPB7v@chrisdown.name
->
-> v2: Drop the boot parameter and stop offering CONFIG_KFENCE_STATIC_KEYS
->     on x86 instead (Marco)
->
->  Documentation/dev-tools/kfence.rst | 3 ++-
->  lib/Kconfig.kfence                 | 1 +
->  2 files changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/Documentation/dev-tools/kfence.rst b/Documentation/dev-tools/kfence.rst
-> index b03d1201ddae..88acca8a00e6 100644
-> --- a/Documentation/dev-tools/kfence.rst
-> +++ b/Documentation/dev-tools/kfence.rst
-> @@ -264,7 +264,8 @@ through the main allocator's fast-path by relying on static branches via the
->  static keys infrastructure. The static branch is toggled to redirect the
->  allocation to KFENCE. Depending on sample interval, target workloads, and
->  system architecture, this may perform better than the simple dynamic branch.
-> -Careful benchmarking is recommended.
-> +Careful benchmarking is recommended. This option is not available on x86, where
-> +it saves too little to be worth the IPIs that toggling the static branch sends.
->
->  KFENCE objects each reside on a dedicated page, at either the left or right
->  page boundaries selected at random. The pages to the left and right of the
-> diff --git a/lib/Kconfig.kfence b/lib/Kconfig.kfence
-> index 6fbbebec683a..0b11010934b6 100644
-> --- a/lib/Kconfig.kfence
-> +++ b/lib/Kconfig.kfence
-> @@ -60,6 +60,7 @@ config KFENCE_DEFERRABLE
->  config KFENCE_STATIC_KEYS
->         bool "Use static keys to set up allocations" if EXPERT
->         depends on JUMP_LABEL
-> +       depends on !X86 # Saves too little to be worth the IPI broadcasts
+The folio_set_reclaim part is kind of trivial as the window is really
+short and worst side effect is some barely measurable reclaim
+performance hit, we can handling that by reusing splitted parts of
+shrink_folio_list later I think, that's much cleaner and handle
+throttle as well.
 
-One thing of note: this option is already "if EXPERT", which implies
-DEBUG_KERNEL, so who are we trying to save from making a stupid
-choice? If an "expert" sysadmin decides this is what they want, why
-stop them?
-For production kernels, the general notion of selecting EXPERT or
-DEBUG_KERNEL has always been a little odd, so that begs the question:
-why not leave it just EXPERT-selectable?
-What are we gaining by restricting X86 if it's already constrained with !EXPERT?
-
-As I mentioned in the other thread, I favor ensuring this is not
-selectable on X86, but maybe it's already sufficiently constrained?
-
-The main problem is that x86 systems that are used for testing are now
-artificially constrained from covering these codepaths, to the
-detriment of other architectures where this option is still valid.
-
-Having pondered this a bit longer, I'm quite split on what to do. One
-option is to leave as-is, but does knowing it's constrained by EXPERT
-cover the case you were worried about?
+Thanks!
 
