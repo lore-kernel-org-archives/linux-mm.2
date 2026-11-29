@@ -1,99 +1,169 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0ED95606A325
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 20:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F93F606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 20:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awElyuql
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=grysuR6j
 Received: by kanga.kvack.org (Postfix)
-	id 049656B05B0; Sun, 29 Nov 2026 15:13:49 -0500 (EST)
+	id D94ED6B05B3; Sun, 29 Nov 2026 15:16:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F3C3C6B05B3; Sun, 29 Nov 2026 15:13:48 -0500 (EST)
+	id D46346B05B4; Sun, 29 Nov 2026 15:16:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E52B76B05B4; Sun, 29 Nov 2026 15:13:48 -0500 (EST)
+	id C0D6D6B05B5; Sun, 29 Nov 2026 15:16:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id BD90C6B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:13:48 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id C231EC0917
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:13:47 +0000 (UTC)
-X-FDA: 85489257294.22.7DD2608
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 0E90640006
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:13:45 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=awElyuql;
-	spf=pass (imf27.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 417986B05B3
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:16:16 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id AE80FA08FC
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:16:15 +0000 (UTC)
+X-FDA: 85489263510.04.D457721
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	by imf25.hostedemail.com (Postfix) with ESMTP id BAF3EA0010
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:16:13 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=grysuR6j;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=azpijr@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795983226;
-	b=49fhcB/xz1SvIY6LAP6biVXxtZH8RCg818Fuf/d2RF1MGNvenyzTUd8GRAaslmvwxlhkKM
-	10aHkXqPnf0bWjFDt/J0mLqSnlvI82IDHcVUKxQrc7/W3n+JdGCPkQ1XxFOacvO+YuvSBy
-	CIX7LkmC2KRRz3DeW26YteNg5iadRF8=
+	t=1795983373;
+	b=ovh0ccx76i6LnwZjx4BZy5DVo74ilyqd3ikIVNqfcAB9GWcXAS6ZU/HyCC+a+v3YTWCu3n
+	Bj751Y5Dm+goNEiuNb2Vw+qDQzWOosIFAz62EvH2RB/Me5wBNEfz1WKTeYSwMMnm1rH8S4
+	dAq4/YuDRVOuME3mN67wn5AP+otqQn0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795983226;
+	s=arc-20220608; t=1795983373;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=;
-	b=dDfJGvuFjv+6n8G6iDPFlHlyIjzbos7EoszYvi3giASeGJyhHbCjce2JK6siXQe6ntiRoJ
-	YZW1/MQdLJTXS40wJDg46BE4VzufdpnMFOzhmisJaoK9RxCWxGeOB21TipW9NqRbRPRuP6
-	hsOpds4hX9/fA8yw3ikAoYc8ovyZTjA=
+	bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
+	b=jVpjGl1QynuNqnKMwujWN9YBE18hiGpDdW/UhAoVuyHQUHsLe7UGiUl8dfQTq62Dxnk017
+	jD55gDPTNHckDpkQXWwOoz/HxCTPV+FTeDfJnQ9Zxp1Iz7OlyxZoD0UAvVBpgN8d/+/wWh
+	OYhcK5lfZHqFlbIUzbHQGXsCMsPyJ/0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=awElyuql;
-	spf=pass (imf27.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5F8AE4169F;
-	Sun, 29 Nov 2026 20:13:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52531F000C1;
-	Sun, 29 Nov 2026 20:13:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795983224;
-	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=awElyuqlSKilI9kUmpY00LHjZlcv9MA/9da+9AvCnXWONus6aOInXhikrYZYn0Ih4
-	 pbn1BlJmBTA5Jm/hh4cYm3uKMGywkySzaedrad8ENN9+B3yifseGIUnnKZzsTSTJyw
-	 1C9PjfutFg1s8Z/mEPVqKIFTbJBMethFVdGyg3CGnIxMrzQ5QOBOIvvgBbccaPv84o
-	 EDg9pLo5B2voJYGIBNDf58kKlUM0eY+aZUsJfrG13cHArSWlfQkhEkmktlUk94++om
-	 yvqVLw0w7PfSFPzBeY1VMUtfVnFRNIydtk54q6jzeZAnMRQ3Ma6ZeFQuruOAhssJGv
-	 MJDmRmG/7TVGA==
-Date: Sun, 29 Nov 2026 22:13:36 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable
- from dropped files
-Message-ID: <awyHcLHeKAYz-8-0@kernel.org>
-References: <cover.1795857773.git.chris@chrisdown.name>
- <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=grysuR6j;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4ac95761c85so75249385e9.2
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 12:16:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795983372; x=1796588172; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
+        b=grysuR6jjZOKqj/0twUVCJJg7at2ljBYx2qPJ/ts30TfSz06nZDwEpilnLSWye6ngk
+         U1CuuOJ56juFigotBNiO7TBveFSh/p+5D/cfY8O/GKJnlk5MqDoeBNdoXsFCbEuoFDjp
+         eIjTqBAznZGKvEKIgqM98Zbu+3I8P8FRQwgopiX0QahsXzpQEDNNXztppBpz8UmI3QBy
+         es2bStKoah1QVsa/PxJT9euD2jVruIzQL5l3Qt+RG8b3JtG5jil3iGZvxV3k6GT085As
+         YCQB9nuW/t/WbTtMUEIk6iRW6TJNd8RbnH0fg0D/Agmpfck01vyZw1s3+VoIlm9eUE1e
+         nIpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795983372; x=1796588172;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
+        b=U9V2OjyG/V2KBwroTn+y1c37cBrBvL0bLX5GlhL8Xby26UCLc0EGj93DBMs0kM5htq
+         MyS8PTaTohu8WoESseb8WyqAGwkZWaLXeB3hkqd0vnQCssQnoo9GRFi6NqPceDF0aaDl
+         7R6JknS/JQhbFoTJjoD/xHAFK6SInz5BxtCzCrw8bcV7O1ic8L+LSYT1g2qCuRxsF6i3
+         y9UzKX7XbH/+mDCVDiWrsLLI8sk/2FIntAycGhRnDy+FHxYm+m/eIdh4lNRHsrtSFMzD
+         eCGVtnHXxB8wBMQALiLC1I9jmf9k29v813haKO/rq7XE0l3cWGwL5r6PjaorkpIB1hx4
+         mwMw==
+X-Gm-Message-State: APuU4Z/y8T5HiSjI6lOHiVBISsSysVZtPYdL9MHSfdc73QhxsjGoH7um
+	CNikQfTSTDGkr25Z3cyeo171xOAb9/CxnkJJBGGYskaURts0suNwr6X4
+X-Gm-Gg: AZFdTZeuM6g/4KoanRM9Ok8DXuUnB+cbNlZzkPPEb8FitFSjIMefCnjKRCmBY0EK4Tm
+	NZEBpqSfqwo7EeLxKthF8egWg5kYy/ixzBZIN2y9GL3TcJeV2gaXnObwP4LLjIShJommG/aFj5P
+	2wlPIpoHCCFRlXQC5KYBJbKpFu73AgAXur+5LnYiQSEOnWokOscp7r+uTIZuNuY0VFyPHGp+TPK
+	MmPSwu/MsUWtjF3NW/2o9sHOKW+0LwUCBsvW9rawhKffvr4XAREAOaBLWUy4+UewFTrL1MbGXOj
+	v1L471JcRCwZ9em+CV6cVR3O8fO8DuUBGv9KbMC6OxE+vCoqUH8Ek80zZ/JbOXViKeuSAx2F2O+
+	jF//ESXqnX/RHuJsfekke8woHkS43IRrHnsWa4d0oQd9SiRtUBHiIxRKk7yeaj/vPgKJcmKK0FC
+	XhD/kcNZAvwtqdSTX8MZaYk3nMfWsJgNX4ctdbxDd+gGNjgdLnDJvvPx/KuXILvAbfPyrFMrnBl
+	BSZHCNvi68fv49bv3ts0pmBJqfLm/2wZVfrc75BM1Ml8SMfVBimsrFG4aPj9cig1RqjFPpjOI1P
+	uCrepANLwceV5iYA/zMHzGCv
+X-Received: by 2002:a05:600c:4e0b:b0:4bb:6f45:2a79 with SMTP id 5b1f17b1804b1-4bb88817920mr673569435e9.22.1795983372220;
+        Sun, 29 Nov 2026 12:16:12 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1369686895e9.14.2026.11.29.12.16.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 12:16:11 -0800 (PST)
+Message-ID: <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
+Date: Sun, 29 Nov 2026 21:16:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 0E90640006
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/32] mm/khugepaged: don't wait for userfaultfd
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 5e4qk4uob7xowrdaku9wfdw89m4j1zny
+X-Rspamd-Queue-Id: BAF3EA0010
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Stat-Signature: p1pud4bp3z5grjaebpejxxaccz6z43q8
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1795983225-445610
-X-HE-Meta: U2FsdGVkX18jDdYUNfYkSft6B9Zksdg4aots2dIJJt2iU8nuuhJWCw52b4Q+XUR+Gqjc9en9E/NcOCqIPW8pxG/8p3GE7Lzy2HevNhCZnZEtre3dTeK6km6AkBY+japTiNwVgGvM4qx1eWKP83tIs7rXCzH6ls0BU2b1KPH3V0sYAkVFdEOq+rSbUtHjKgfx+/zxKi1cAKyk4+Ff15Iqpalva8xuRbyev1dQEy8rl8fT6rdWToJmNK1Tw9c7W1PahM8Jpf28jpCyXVdPR8nSZokaiaagG87uIKKfo7+lU9DwrQA4pKNk3Sgnq0nuaemj9qObg0pCvxYTfKJgicTjX7w2K78bvaxMKSRNxoD1aj+aunIq/i/EQvdljt7jz1AZl3Jtpu1q+chhNCfPoYgLgG4FFY3EeGkfx/Bpj09VWByjsokKQGEWeVznFhoRCHzanNt+KAA003YB/JI5zHKL6IGKA9AP8+7UJjDlx9uib/g2v2cND1VAgqcLOI9SF59THbhI1eVLuTxDKwTcAZZnZq6PYEXDNtCmbLRZbflwJ0aLe4lelP953dlmxN8iqXf2y78t49uQDUbF4/pVup5D8IqwHxyflmiBRoSc5lmjQuhXbqUvBbDE0OygSXvXGHw6mZXDzmnbSyJo81E3jALlkQr62hOloIHi5wFsBMqIun/Z1kbHFsop1P/bMrAfFE3//gUuSzOHU70ZD1zf+tgzjfNV0x/U/fx1MQ6gcoI48L2mjy2WDcEn6iy68fYXU+7R/y49SH0VXFvTdmZjV6GxnT61gZh64dqVUZNLCEwSmUZ+2nrbW7HGHjJd/6iRfj12YyAyZ/z+hpuyIOgSBG4gIswtSqWlXMieCM1gCdBaxdZmcJFKq3qWKJYND2+uALibx038PxP29QMlz8qHe1mqAU23i2k6e7h2BEBq4Tn3wXsqBtUKYSp2Obd71y7mgH6Llte8cuo3lCuoy3ndd48
- 2XNC/mWR
- KcovPC2WUnCRfrh4L9+UaaiBufmZXkVleGiNlMk5dEtkBTGf0fQARPmFzILVFWLMb3QtCfFcZ0ax9DjiRcsZZiBOKQSi18iMdqNgLNZ5XcD2uJS4wo53Uso7qWGFlG3WPDKmJa2hPZ6KbOMQ2wrcYmnhbsr+LlAOaBGI/hJ2q01u1mJQErjgKYZSlVkX4GnE0/hWK3NaSCSs23bm9s9Hg6WofCZSQQzMCZtjRUhAFg3U0Jhlhm4nXzRcq5dC8JMeqJ1rdtXGAbBJPKzUR+XPURCjGgjke8356cyZpPhn6BwziKpan7JdxAQBN9TuiYqX1EjFa/KeA3x0S+coGkr49EqNGgk1W8y36gkOrnp8ubitzoDahPw0PVFbcxD17zg6UmMOn/puZneO2IHo2xGAD/sakELHxdpXiABikaMVW0KgxKJx530RoFZSvZK7JAustvDVCnH5UeArEF5lc9JQyr/ub6vfPWDAEy02BOTROVJ7OAnzM1YKz8MA4rvB2cSI1irIITdHIBdXQoGm3zFFxfM6gWimEGACs/ih91GG3qcW6dd7Gde3d/0ERpzCqAo3mFyXb6Kljc0ePBj70/MSh+Y9CmUs+W+c9zJ11tUvDuTyi6oNQzNvdZyJppKX5Yhd87by8f5cTpcJIJWB8GQ6UHr0BWQ==
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795983373-959473
+X-HE-Meta: U2FsdGVkX1+z+nYyTqCevNcv303m9QKyVcuetvdjeECM76aIUOBM2EK/nsoN1caSjWPLwn3IIwGT0KWmkFbOz3JuhfYamRUAHRowe1f9SGiNR1BUn82XfMP2W1psmKSpmeCx0kAaReXZUD1NKTyZQo/iUhcEEZ1KyHgYESGUnbn0jF49RdIEPn7Wgk6IJ5/UyyNcSClIYojGlTaorMy3/fEfjaYDPnx9vmEAU81GCwEATuMTIL0lWq6QNz9xn04DCxG4f3vWLVjVghmwbhcEqCpPBjeRHAJZWC2OQtV1KVMhlnEYw8+nF/e1yEjRuXiynustK201Z9y1Q+SvcTzz8GZhiOFsHKroIEFEzZ3A2SkYA+0MxtqbQekLSev97o/+sQoYkR3iY6uerySBwMRtJRlqD/oLRGgwX9eXWadoahAFjF8xzJdae95HrlqeB3/ceMxdXg4axRXGWT/wDfHo6OaFUpsSxuSq4xQVAZbYy6JTBbZp4I6sUBBetvidegGGGMLKbxl1uDtzA7WWYuk1aB+KpQDdqdO5H/3C+o4T01nHgmwdllNo7dQsc1Xnja7cSUyTETgth83u2O2JsKJ0bVdXMiJObBWA9U6pkidEJZ5mbV1DkZjyx3ByszCsTq0kcQ03k1PchOPt1cQj+uIdRoTqWWO+Blji1T4+mUa63XaiAgAFDQnrLc4wieedLaaHzLMdJVjIefjLThcTH5k6p69s6PbkIrfNau0B0xh83+Wr2I9NJa/Thywr74BcbhJ+c834JN4tIk2YAlXXJpgZzWsVlDq9JUbNSWE9Ue7NKdNvFWkjnPeIRrXkBmtRgSvzwup4OASfmsqUKsJzpSsv5M3wEdbu3qI8a0EYMbRE1gs6cb/YY//lk6UDfCpZLO+mVV+w9L/Fmh4fOVVFne6O/hSjQ+yxvGkq1qUXarXAo/RF2L+VLwVpQgKDlvVBOjiX4m1w71XISvcwRVEoKCu
+ fdqXZLmh
+ iFjOrx099CSS7d8mq+VE7nTSTzuOIta3eBp+KnD2c7rmdN27mnkOIYaBbUthuj2pFCzUOk3O+krSuG+VvgbUjkY+BLgL3h8/bbe9ZQ/5haoDCIJHj/b4KHQKibcEIB7vIiEeLL0oq5Vc6XZj40tCrxlYZsUwPNxOtAgJmddSx0P0gx4rHM0buEPgzCbx3Je9JmbaXKiyPYrVyV66OnsCLBFqsXCuesFK1xIDxG6+pIYyzBuqF3subOslaWTjPCRyvyuI5MsUfYkRwMdYKOu4xsv0nEyx+Bekp3jG+xaRG/wbeGItArHzLoSwjsW4/Ru+qy0S2ZxB9V1Mms9Jz7Y1xirPSDStuF8egRwqFbdSBlTV29gxQmMgkb8JyRF2QhgTBgAcrRaL0Ez+KOieTWBg1RYDEwGtt8GsphsPqTBNL81NKjMolzHb+oxmQk4vd0H7/O0a4fzI0+ftcPoUiZIbdY72XvyBmiiriCFc66xNPTscUNmnJu1dVQebqjlyefhjRtfHdL3iooOcuOqI6jHNzHsAmEImYNvjyAk/UJz0LVDAmB/1B6MSnKRzdriCXJg092BH9d0RI6rer5BURr0iS6tWxT10nWE08YX6Q/HIX/ZwfeF2QNOSq5tbieHziItadtNAIuG1QB3W+Cx1teiJ89Qtq8EhQH4MJgOaKUR2oIl8jVVl7AcSeG2XTMUk1PImgYfNx5yBJK7N7S1YznJy9m6sLag6u2uiSBCXu2VvzXyeDDuxZie7mhAwL0J5G3Fz+4jk5
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,158 +172,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
-
-On Sat, Nov 28, 2026 at 10:27:33AM -0800, Chris Down wrote:
->
-> Subject: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable from dropped files
-
-IMHO the subject should mention sysfs as it's the major user visible change
-here. Another comment about it below.
-
-> At Meta, we want to use live update to upgrade hypervisors in place and
-> preserve service fd stores across systemctl kexec. Our kernel rollout
-> stops automatically when host health checks fail.
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
+> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse. The fault flags
+> are FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
+> TASK_UNINTERRUPTIBLE.
 > 
-> We need it to stop if the new kernel can't give back state that a VMM or
-> service handed over. We also want to track files that userspace never
-> asks for.
 
-We are not as strict as x86 about the imperative mood, but still it's
-preferable :)
- 
-> Today the process that tries a retrieve sees its error, but a fleet
-> collector can't see that error or tell whether a session went unclaimed.
-> Opening /dev/liveupdate to check would itself trigger deserialisation on
-> the first open and can get in the way of the real restorer because the
-> device is exclusive-open. The collector polls procfs and sysfs, so it
-> needs a result it can read after the event.
-> 
-> Let's expose the incoming deserialisation state and aggregate session
-> and file counts under /sys/class/misc/liveupdate/incoming/. A collector
-> can stop the rollout on state=failed or files_failed > 0, and track
-> files that were dropped or are still held. The session owner already
-> knows which VM or service it belongs to, so there is no need to expose
-> session names.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  .../ABI/testing/sysfs-class-misc-liveupdate   | 44 ++++++++++++++++
->  Documentation/userspace-api/liveupdate.rst    |  7 +++
->  MAINTAINERS                                   |  1 +
->  kernel/liveupdate/luo_core.c                  | 50 +++++++++++++++++++
->  kernel/liveupdate/luo_file.c                  | 16 +++++-
->  kernel/liveupdate/luo_internal.h              | 34 +++++++++++++
->  kernel/liveupdate/luo_session.c               |  6 +++
->  7 files changed, 156 insertions(+), 2 deletions(-)
->  create mode 100644 Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-class-misc-liveupdate b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> new file mode 100644
-> index 000000000000..25e3b49d7aeb
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> @@ -0,0 +1,44 @@
-> +What:		/sys/class/misc/liveupdate/incoming/
+maybe is worth mentioning that the hang also needs the range registered
+with MISSING, IMHO.
 
-I wonder if we want to link this from /sys/kernel/liveupdate or that would
-be too much?
+other than that:
 
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:
-> +		Incoming Live Update Orchestrator (LUO) state and counters.
-> +		Present when live update is enabled. Each attribute is read
-> +		independently.
-> +Users:		system monitoring
-> +
-> +What:		/sys/class/misc/liveupdate/incoming/state
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:	read only
-> +		Status of incoming LUO sessions:
-> +
-> +		"none"          No sessions were handed over.
-> +		"pending"       Deserialization has not finished. It
-> +		                starts on the first open of /dev/liveupdate.
-> +		"deserialized"  The sessions can be retrieved.
-> +		"failed"        Deserialization failed. Opening
-> +		                /dev/liveupdate returns -EIO.
-> +Users:		system monitoring
-
-I'd suggest splitting this into two patches: the first would add sysfs
-plumbing and /state and the second would add the counters.
-
-Than it will be easier to bikeshed about sysfs layout, attribute names :)
-
-> +
-> +What:		/sys/class/misc/liveupdate/incoming/sessions
-> +What:		/sys/class/misc/liveupdate/incoming/files
-
-For instance, I suspect that 'sessions' and 'files' would grow new attrs,
-so maybe it's worth giving each a directory?
-
-Even though is more of boilerplate for a little value today, we'd avoid
-multiple file_<attr> and session_<attr> later.
-
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:	read only
-> +		Number of sessions deserialized and number of files in
-> +		those sessions, respectively. Counts can be partial while
-> +		state is "pending" or after it changes to "failed".
-> +Users:		system monitoring
-> +
-> +What:		/sys/class/misc/liveupdate/incoming/files_retrieved
-> +What:		/sys/class/misc/liveupdate/incoming/files_failed
-> +What:		/sys/class/misc/liveupdate/incoming/files_dropped
-
-And these would be 
-
-	/sys/class/misc/liveupdate/incoming/files/count
-	/sys/class/misc/liveupdate/incoming/files/retrieved
-	/sys/class/misc/liveupdate/incoming/files/failed
-	/sys/class/misc/liveupdate/incoming/files/dropped
-
-and we also could easily add 
-
-	/sys/class/misc/liveupdate/incoming/sessions/files_count
-
-sometime later.
-
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:	read only
-> +		Number of successful retrieves, permanent retrieve failures,
-> +		and files discarded at session finish without a recorded
-> +		retrieve outcome, respectively. Retrieves and failures are
-> +		counted when they occur.
-> +Users:		system monitoring
-> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/userspace-api/liveupdate.rst
-> index cdd74627ab75..39bbb91d0dd4 100644
-> --- a/Documentation/userspace-api/liveupdate.rst
-> +++ b/Documentation/userspace-api/liveupdate.rst
-> @@ -45,6 +45,13 @@ For details, see:
->  - `sd_pid_notify_with_fds(3)
->    <https://www.freedesktop.org/software/systemd/man/latest/sd_pid_notify_with_fds.html>`_
->  
-> +Monitoring
-> +==========
-> +
-> +Read ``/sys/class/misc/liveupdate/incoming/`` to monitor incoming
-> +sessions and file retrievals without opening ``/dev/liveupdate``.
-
-Maybe
-
-``/sys/class/misc/liveupdate/incoming`` allows monitoring of incoming
-session and file retrievals without opening ``/dev/liveupdate``.
-
-> +See Documentation/ABI/testing/sysfs-class-misc-liveupdate for the sysfs ABI.
-> +
->  See Also
->  ========
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
 -- 
-Sincerely yours,
-Mike.
+cheers,
+jose a. p-a
 
