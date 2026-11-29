@@ -1,103 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4E7E606A325
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 20:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9DA1606A327
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 20:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwesY494
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sOMRwFZt
 Received: by kanga.kvack.org (Postfix)
-	id E1B926B05B0; Sun, 29 Nov 2026 15:41:23 -0500 (EST)
+	id 9E32F6B05B2; Sun, 29 Nov 2026 15:47:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DCD046B05B1; Sun, 29 Nov 2026 15:41:23 -0500 (EST)
+	id 96CF36B05B3; Sun, 29 Nov 2026 15:47:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C94676B05B2; Sun, 29 Nov 2026 15:41:23 -0500 (EST)
+	id 80DF26B05B4; Sun, 29 Nov 2026 15:47:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4603A6B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:41:23 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id BDA931208F7
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:41:22 +0000 (UTC)
-X-FDA: 85489326804.02.7167AFE
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	by imf24.hostedemail.com (Postfix) with ESMTP id D3D8418000C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:41:20 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=wwesY494;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 38C626B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:47:25 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9ECA1A0900
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:47:24 +0000 (UTC)
+X-FDA: 85489342008.08.4A18B5D
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	by imf17.hostedemail.com (Postfix) with ESMTP id A3A1C40007
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:47:22 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sOMRwFZt;
+	spf=pass (imf17.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795984881;
-	b=oKDVldKK0IDhazIpcRfj+BX1b+fSUk+q+ZYVsSTZEB/1n0ImWHUyixkL0I3sluq3h7LvEr
-	Rs4atek63Ca1Hq1RtsGYZEWKlyB+3OOjMDkiG7j/Mtg8wNs8hiRAtILCTZ5t7Y6x3h22qX
-	mBg9ZmcMCqLp3vaQ8PuC46WP50nrVOM=
+	t=1795985242;
+	b=SXDRf7H2L8tRv6S2xXGs5kbOkraWF4sN0RSAirdI2sEkpRAQVQUC8QW+6eDun9qDEeGqPH
+	tBr3+ZPAfj0LHRYtm5yFKcdqAQfgnc7Wji6SbcozC8XT9h0AvT4uCdax63XvWzZ+2bwYMW
+	+QVbvi5KOx7+QPi9WM+ri0UGebUYvPg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795984881;
+	s=arc-20220608; t=1795985242;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
-	b=Bko6Z/KKRFQNrrW0WlRJ7okHtgHXsIHW7ZZZMiLK3dX1ib/Tp99uH25LwvEjvYR8tcqnFA
-	EmGgwuii3EOWRUwaE61k/ETZTQ0/I+BUFP3ue0NPrYbla9Iu5H/52E9m6NmAb5RpcwkD6W
-	Hn5vrQ4O/51VK9PNDNZaJcGA6Mm2nKY=
+	bh=APFES6StdiqxBzrxTbfgbM++Oc/4m4ShSkwR9CWVtJM=;
+	b=06ZnNCiOoAICxC/9ezY0mNm41tmlAILUyjDQG3pbGy1Q+Oh/T3BU8KVjTG635iYE1bauJr
+	ryYZpQFEZf1DRNqV0Oe5HY+DzL20KAScBq0cTRqmdV+i0Xbq1BsN5czxyoBr6uv7yJQu7S
+	0Y8NucH+q5zlGUJIzxyEOGM9mxrHsNY=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=wwesY494;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso8696311f8f.2
-        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 12:41:20 -0800 (PST)
+	imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sOMRwFZt;
+	spf=pass (imf17.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso69150565e9.2
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 12:47:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795984879; x=1796589679; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1795985241; x=1796590041; darn=kvack.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
-        b=wwesY494RCFAeGN/L2LP/VzLezgpAi0h6p7eY/DpGf3BkWJX81q202G5M3l6oR8XsJ
-         E32HYW/rNv4yJ9TOCtTMKxFEoUE6FYcRPLNQG9HTJLykSYvsW00p9pLIoTMMqM9rWIQU
-         /smo+VXIUeHzicDsvb+ZfyjAARaW+RK6QfqsSPgixY06HVcJFk1o400tJN5X/eTmcX7D
-         M7m1y/H5hTiL1N8ir756VXjeCXWhFcukHdlif7IMnBqg0Ngucu8Dx+5pKBZR/PryjV+W
-         NlAe7k0twzj1033zQmTeJZEKZjS/L3oBdbDRb1l+gw/z3HQe02luowTEe9SPkKOBgKd7
-         f0jg==
+        bh=APFES6StdiqxBzrxTbfgbM++Oc/4m4ShSkwR9CWVtJM=;
+        b=sOMRwFZt9vCrm3Ni0wZWP6OMpr7L6QsVLfpsqWIf02btKZ0slJOD17VqreXAk8gtAy
+         wZkjZTaDXqHUE/ITsVsNmHuQkkQawDj7KBkc/1tIUpjR1IIAI4lEpZIyyR2j5KrROfOQ
+         FNB5fJzySpMdT2fqWJdMcoP47RcdVojle9ijqCwvuymUFBGis+0sqhaM548s/xbiVgZR
+         kiWZiyMmSdkgeNz8ODfubaJ7dyxi75ISqwEj2zDWHyWVZYKN2kjbna4Bh+0MSuzhGgQR
+         ljV16WA9wEjA57m8UmQLvFTF6Xs3ynfjBI/9wLoypg68ql1PEFO8VDb7HyxRQD+WlQqJ
+         z/ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795984879; x=1796589679;
+        d=1e100.net; s=20260707; t=1795985241; x=1796590041;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
-        b=qQGeez6L/LbG/OBeXXJu25PWjT6usAJYt2euBeyD56pA3qy0qWl40vlkFDs4pYmq07
-         hXb0R5k0AGkeg/mXmoohrvgego45Lbb0F4NAdmsDgWsi9V/3BsLBYkmgRFqKCJajWci0
-         3zpVaE3d36aJyEN0wFvSqNLaa9gWSQ9nB45eLkM+ACBWlbNVljLhvZvLBfn6iHBVGycj
-         Lu1ER0Wwpof4J7XjsEkpqgWKPdBksh0B45eIDcTwtioszdsPrphKnKCrJFtWYPAnbvlu
-         OSkwKZOrk7gnsQL0kxx8ZHGj0cWYA3OIkgYysa/5xaymrMAoPfmk2CkM4tQbp0kyJZGK
-         h6kQ==
-X-Gm-Message-State: APuU4Z9PPHTGdAa0wVWjht9aHD8vKNSyFLDcMWCwktAd6CU9kyjA7wrP
-	VfzdN+lXbuE3sigUvJNERiSPuLBfpXwM3UyC7VqI05liJ17nHeb0oN7c
-X-Gm-Gg: AZFdTZfl3Qr/wPbhWtfREPkX+Y8Lirl0ERBuDAyPmoDU/Wy6ZLp8guPJI355lUlSEbW
-	HlgpqjU7p1sZ+I959dgJIHZAW+jfdv2LImcJi0nZh5YAqB4OyV0OVevip3bmHfHBnZuwdicsjM+
-	Mog05qJOV9LEbRB24xyCFBAFGDwyW0nVmomWM6I+0SsdNFb4nJPyum8/ziCL1jLZfdm/WSLRL0u
-	JVjwhYzCl+yjgZegLAmtttyfMFfgncaUH2trIyhRv9TvZscT6e8dNEIxdiJJuFYLSKNPYZmdIIF
-	Z7E3i+XAq/FWBIxSpfVwfOAcP5kilNwsqifKHkM/QUgGX7m6sYNS2hUjMOUrMEgs58vKe/wVfxZ
-	qDz63ZlPhNc83zYbsoO+JjP615gR6IBJbNp3HejMjNmk5NzvOx9QJO87dQty+/M2HmymiuOuKe6
-	ZhxXn+kV3Ps4EcjN7RZ0Qc6akC8PLWTfatUJWPnLfG0+HQnSaxMXSPBydjR0vrry8LNy42cJdma
-	BxZ5TXWAiJ+slTYKW+X1KBr8SyPEImUOKd8BkJ9OnHsUVK2LFufxbGbeMasLEPv0sGf1zqG9RFr
-	5Oa5pedoQex92sVmW1YHOpYc
-X-Received: by 2002:a5d:5888:0:b0:48c:4a62:9af7 with SMTP id ffacd0b85a97d-4abb70d6148mr54471697f8f.28.1795984879213;
-        Sun, 29 Nov 2026 12:41:19 -0800 (PST)
+        bh=APFES6StdiqxBzrxTbfgbM++Oc/4m4ShSkwR9CWVtJM=;
+        b=Tz5prXeJNPMN/ZxjvMo28vx6dXl5/U9lLXfa9c8lQ0HzboZZaf5NBwWd6iOh7qSFjI
+         WCnDwLPawCwpkYpbLQ9MeOVovoMnkKCwUB3TQpI5wOoSBiQxBu1YUyaFfjQlJL3Tit/E
+         BUFJqrkVkIhzgStog1BM1N6W99dwYMUfNwLaaUehzxoi0A5tcclvagHY9GYt24HPr57r
+         sEI4MhGAbqGqbSQdzYR70CEFeTDZ1rRgDAKVDCjAlC4JoA+wQKM/czU5Y4AX7N10jylQ
+         C2FZ52Yd9P3vfrcqIQze1fMbBo5Jjx+Pg14PmiwqulZFIwfUCCqPg+Ift7qdtEh2lRkS
+         BE8A==
+X-Gm-Message-State: APuU4Z9+mUqfyCuYtQ43Lmt5kbaU6nJg3qnNeAONHU2PJLImD+NxK3SL
+	yUAs4S2FBdZw5S/3WBazxpV9UxLGBVkhwEp0mNaCJkNVcyFg22Vp1owv
+X-Gm-Gg: AZFdTZepqzDm4kB+/ceW9yu3mOBXcFG5H4DPuDlTRB4AkiL/AGd06BsJYsah+4fxZWz
+	N86QQgJniHhirAh0zn/nSk/gkTJUbrXeXP3xLD9yyjqq08UNRth1iy6i6d7KgkwqeyESyhyh2p0
+	TxFo3/vqj7ZHAnOAoRw7dJao3cYZHYHNQqivzrgeuQcprKam6ME25XGQD1NGOd8Mljjl5bIOOzd
+	5St5VTZBR3J+kQxrwnhWlxGC0TmDZsMuu3raAZfulbr2fV2uqXE0vgDSnI6w3muZs5RJzh2lYDU
+	OJtd8lJBhd/0oGIcWFI0fTlr516OpB/p/upKqU5KZd7ZWCukLZy6MDFfRBAAmYzzgKe1qY5WxCn
+	Kow5pHKbFDBcaTlmsTu08bDx/bOkM0eLiTpxe7rxC87n+WLKOYvLFbsqBCaTaze33d2ZdO8MyB0
+	UVMw34bd5lWrWMitNPyU7CRYiJ7CsxsliRMZ4+QxjajB1kuab00kQWoQtfNEgSiYf5sqD7Zu6b7
+	36af9rruywTmUy2su+S4iaHpEzUNj//OcVYob4MUH0lMIGmAXLwjz18YPzAqkSovYl7U2JLulGS
+	Ol25V7ZwM8e+YyvDLTuPuBJw
+X-Received: by 2002:a05:600c:19d4:b0:4a1:f377:5c6c with SMTP id 5b1f17b1804b1-4bb8880ac6amr632242175e9.10.1795985240955;
+        Sun, 29 Nov 2026 12:47:20 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57584924f8f.47.2026.11.29.12.41.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm722357445e9.0.2026.11.29.12.47.17
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:41:18 -0800 (PST)
-Message-ID: <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
-Date: Sun, 29 Nov 2026 21:41:14 +0100
+        Sun, 29 Nov 2026 12:47:20 -0800 (PST)
+Message-ID: <5a4cce05-da45-43fd-b85a-730bdc06e157@gmail.com>
+Date: Sun, 29 Nov 2026 21:47:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 15/32] mm/huge_memory: don't map huge PFN entries if the
- arch restricts PFNs
+Subject: Re: [PATCH 16/32] mm/memory: don't clear a PUD leaf as bad in a zap
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Hugh Dickins <hughd@google.com>, Baolin Wang
  <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
@@ -146,25 +145,25 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
  stable@vger.kernel.org, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-16-f66094116801@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-16-f66094116801@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: D3D8418000C
 X-Rspam-User:
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ym3apgo1kjsqygficpntc5fp5d74jz3i
-X-HE-Tag: 1795984880-633409
-X-HE-Meta: U2FsdGVkX18aBIwIEJp6jHtB8qT2reRyHIVB4TjjjRkoLZDgVIicZO/nuq46M4LuUE8vUpHr+vvbV3qGJedZ5bA23vyKMWRMbh+EQ9V7Hu3Nw2kUhpGllra6AjkZDJr/IRaC56jtzfzU58n0Tbg+2SvB6CMfwV5UdTzYu3JN4K7kxzUA83c/DB/VaRpDN6s7GbK88+nUIaeoplD1Jt150LnU3gLfsM2Jm6r07ycMM1hbIvVSK5TFdH+uTKIOhD2wMxfd5EXHPVda1YwB1ypf7RKJxN8dLIAVk/ECZo5h2F+z75THmbgZRPd/Yn4sH05EVndYOfLq2M7qTzjK+nTBsUhJA/Fn/gFt8ZIQ+IXcT0sDMYN4mySWrVWVRYXHXJn3dH0oP4pESg/MXfxRNyeJfHBiw4rMACJeoph4h0peRqZGUP78t9s/Vq7MY0lxK0yCXIICyqwobq6d57f+jL/GJak4qaHCxPcx4aIO2c786GRiFWunwjtqSif7KdpP5MRx0xH/Er/jTADQWgZGPGauz6dnF9MWmEmDO1gGYEdO5foQUZNMHtGz6Mf3mTE3Rmo9b4iw+DoLlUv49ToYbeBLwCMxCg+cI1MJBsffWN5vyhueUjt0epOPtsuYzvcQBmQjQ2UkbJfJgwgt5hnjCricKUUN43B8bMbrPxgXSxNilyPgjHUTeGo3EzNzn+9R1YpRdPXt5/YlmFTkrH/UtiHgJdG60mIL20HywvcDeIxK9F4Fatc0Cl9l3hcg+67C7rcXFhfl/UHRLrPPomxTOhP2QETDDqbNB9hmJYruWnNOgSlmLNuttEuPEIV2Ii0mj/4XedphYpT3ZkFAIIh8bvGx8skT7MKQFC0EqU9YZW7ck4uXk/A5sOJWhEXAC3qU3y6vSUBLqWflEgXwDx1ZQWteq7ODk8AU3t29vQp+tW450v6/6VftOBz6hgN/Nnjb26iwlvOYsmHjXqM5dk2ryn6
- NbgseMm7
- o6RKSfaOyzSYpP7IgSoklOmzzV2Y/2LmQzg6G7sT0f5Cn/rBcutTREb6mvo3I6t4s+XGTR+U/pkagk1PRb07AHK27jaI4nQeYXLlfAOvRzm5IipZRmeHw+lRf5gZUSzi/HBFrEbPMUqJoVHeHUZq/jQkJJNT58fkLDzIxH9Ldg0i/tu1kRZCpzgNHHOOjwucCESZ+831q7KJAHqjP8/SJs2z5Chcnerv9+1lxjhit6DG9C6klNV9p4xMo2HqKXEOPp3KbXq/9Cf6673qKPmqEc29i2Q4OZAFiBpJLEPUsTAclp+41s3QtYv/r3nX01siPaZk8TaMo2ULlHA4zCNIFVuvjmbZYfNaEgW21hp2P7xFZOMU1kNPTprzJ6QmLR/o8njdyHcL1eOqeFAs09XDFLASUl5SCmpGkVbl7NDV0q5YjRJHC99r2Ufp4wWSXFtMwjXBz5+bd1oof4qjMJY/5wmTgWvhmRB72Fvuy38LE1QnUPtwE1hFMo5ucbibDtry3WNf3iZGaVjWdVCHX3EYC6cSOHVPZKICGMs5AIBOIkP45X9RHbarapDk2aCveSPhf9eV4fvz4rxWWzMXflfReDxcd+8uL71UcRz2SrFOxSWnMMuOEhf1053id46rfOv9sc8a9aZCfX3P4L2MzZbeIRRLEETREdenJk94HJwOfRXri4XEXgaRJgQfc6nlGcLcjbtrCgIN9KhMKe9BH4Cf8qkI1V1krmCoH1Woi8Dg76YsHYtMxxQitihxhS3wmWFoJByrI1Ryj1Oj7l2MrgPVfFfD6qo4YP9i4nnK/MkpGO3XrUMw=
+X-Rspamd-Queue-Id: A3A1C40007
+X-Stat-Signature: rxu7yqdj1d4yirdgknkg9fr4t7bejd5b
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795985242-205001
+X-HE-Meta: U2FsdGVkX1/1eDpnNGtO2VZZQh2aAbnTMrD8LTkoWDQV7kH+OEtFdDlNu24CvMBo/lmf92InmhsZ9zN+g6N86KNmfNWib0jyK+NUjeXbR9VxCZIl6EmPZp4Ngskmj9VwQhJ/qU2MjrKu743oEcmuNagNFpfS0Mo7c55bpvOELLruFbGcnyCB3IX0KX/ecnaHuyH+jAbhNNvUyJrPmu/gzmdcZReuIxZG/IGgV2+2hG0Fl5AzDe7aFxdFyUfhVrngYk4dbRGoU8LzwRLvQJdDlLzRPPpIKnHxeoN0ayLkdqQc0jqBFCRp6NT1h/fk5EpEkPPaojmD5FLrckpSx4LepDQmws0eOIpGGLk6bnKQz2MZyp6XPRrwTJXO1QUpnWGJT6OmBN/WMaOXnnHsH/KRPhRxyzWZcfCvqSHszp/TQ4g92hFD1z84NdvYOtjtJot3bmMiH2Usg3DPqb3/qpTUCL+3M3ajiMTC0r99bQJp3k2ac1llYjfkkdVlzvRhh85HG5EALGVhJZ/5vcRd4EnrRyqXVdSdqAVTVcCdwB7p78smnPhsGhmrDTJsVFVPdHlSYNmZm4Z340LNpsNVumxxktOXf0nqfMDK+s6Okey86WJvqjm2wgTab7A+HErFfnnSYkIy3gOm9xX4N/k3diq/wrfiAtbKn2sx2gB5fRhzlYW+ZJxFW7hlcmI5dxWbPGnMOuAs7NOstwUtmPqpCFqoeaWEYJKAd01my8N2osHqIVtUT560dUar2fTw6myxiFSsFQKRC2R9HgtbO7QnuGCsXGa7BzPcFQQNp1rRRLMgBYFn8wbLD3kZfhRsaiJqiC6uqrrGVofSLN1zzsKZjX1coPWu0LgPiHHPive0lEkr3JBYNBzleB9pFn2UmvXGFh7Jp6xNc/G4Fg5e7jw7KE/HV4dJ7DR3wV7r0zOsiPL1BzaV27p8B8O9ZexbA/IIwfJWrOAvgUTgccIpZb358oo
+ oub+yzEl
+ PwLyvj4Hqn0cBXbrY7dnRd5/spefX2XBuXpgTgwvHJp97cjzJkcP1iW/So7tQdzjkBNb4iz5UFDQ0idU7+gUPROEiwXZdPEzq7QtN/Gq9qZ8VrUh7skXruUq9FRsGLJ5SqtFDvsBRN5MnTJu6ngn6cWGZ8qy67qtL1XolX04vjLuxD4c/vk8qjDc8j8QSGanldNM1PErXQI2V0lsNCGEdHsfaSNdA0kWJsVG/RRd6fxohEDLdhnkk3rHhfcDIY5ZnuQh7Mueg2ObfkhxBjXn0TOC0i6QHTj1x69wFd4ieQG6YPAUouOJufLu5JlKBJ7Y4hqjPp3f/24i3FAtezmsWC0oWTAzOXCs+iMc+o6bHhnGOhM2vso375zjquuY2FnPxgQOCfU7tTL3U/kI7+WgA6gGuTC0cNIrHW1rIdsYyI/m9EYu+5taWsP4LYub+5PTda1S9Wq/58T+SVHs6K9UE6wtu1j+YhykCgYkx7eoQepkUaLzGZM+646sjBaVtqZmc8A9gG/Z1EptaN/W56idCx11r79PV/o/boTRH61OGJL/4/Cijqflp7hlzRyiwVylVOGcrkM2JHoBm0YXa4ysGr0FxGpcRMFeFkxIgGccyclW5Iu2Ylbh/4UTKlY06TQjlEdDwBf40P+9nNAk11cOuNfoc43qI5i9M7r7Ug6PtaWFUpe3HP1hxvYD2FfjP/WBfoxtp8eyJDZ4A5qhzqeTnmW/GWDbhesCjxugFMqbBFqKgJdNP/QfBKh7IByj3WS8vvysrK2yklSwiS/2wabMPAHQrww==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -174,61 +173,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> change_huge_pmd() and change_huge_pud() temporarily invalidate huge
-> entries, for example during mprotect(). The invalidated entry is not
-> present, but still contains the PFN.
+> A zap can race with a page fault that installs a PUD leaf, for example
+> with device-dax or VFIO huge pfnmaps: MADV_DONTNEED only holds the VMA
+> lock in read mode, and unmap_mapping_range() only the i_mmap_rwsem in
+> read mode.
 > 
-> On x86 with L1TF, we invert the PFN of a not-present entry, which for a
-> PFN at or above l1tf_pfn_limit() points into the lower half of the
-> physical address space, where RAM might be. That's why
-> pfn_modify_allowed() forbids such entries for unprivileged users. But
-> we never check it when mapping huge PFN entries.
+> zap_pud_range() reads the PUD entry multiple times without holding the
+> PUD lock. If it first observes an empty entry, but a concurrent fault
+> installs a leaf before pud_none_or_clear_bad(), pud_bad() will be true
+> for the leaf, and pud_clear_bad() will clear it:
 > 
-> This was not a problem as long as only DAX used huge PFN mappings,
-> where all PFNs have a memory map. But vfio-pci now maps BARs, which can
-> be at or above the limit, with huge entries.
+>     zap_pud_range()                   __handle_mm_fault()
+>     ===============                   ===================
+>     pud_trans_huge(*pud) is false
+>                                       create_huge_pud()
+>                                         insert_pud()
+>                                           set_pud_at()
+>     pud_none_or_clear_bad()
+>       pud_bad(*pud) is true
+>       pud_clear_bad()
 > 
-> Consequently, an unprivileged user with access to such a BAR can make us
-> temporarily create not-present entries that point at RAM, which is what
-> the L1TF mitigation is supposed to prevent.
+> Consequently, this leaves a stale TLB entry behind, leaks the folio
+> reference, etc. Worse, a concurrent zap_huge_pud() or __split_huge_pud()
+> can then read the cleared entry, and drop the mapcount and a reference
+> of an unrelated folio.
 > 
-> Let's fix it by not mapping huge PFN entries at all in
-> vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
-> restricts PFN modifications, and fall back to PTEs instead. We clear
-> PTEs instead of invalidating them when modifying them, and mprotect()
-> already checks for PROT_NONE PTEs.
+> Let's fix it by reading the PUD entry once, and by reading it again only
+> after we split the leaf or failed to zap it. Skip a PUD leaf just like an
+> empty entry.
 > 
-> This only affects old CPUs that suffer from L1TF; not worth optimizing
-> for.
+> Note that, in contrast to zap_pmd_range(), there is no need to retry if
+> we find a PUD leaf after we split the leaf or failed to zap it: there is
+> no collapse that could move mapped PTEs into a PUD leaf, so such a leaf
+> was installed by a concurrent fault.
 > 
-> This has low urgency, as it requires a CPU affected by L1TF and access
-> to a vfio-pci device.
+> Keep falling through after splitting a PUD leaf, so we would zap any
+> page table that a split might install in the future.
 > 
-> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> This has medium urgency, as it can result in a use-after-free, but
+> requires PUD mappings, such as device-dax or VFIO huge pfnmaps.
+> 
+> Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
 > Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/huge_memory.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 0b4834f843c73..38b16333d3987 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -1732,6 +1732,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
->  	if (unlikely(is_huge_zero_pfn(pfn)))
->  		return VM_FAULT_SIGBUS;
->  
-> +	/*
-> +	 * Disallow huge mappings if we cannot reliably temporarily invalidate
-> +	 * them later.
-> +	 */
-> +	if (arch_has_pfn_modify_check())
-> +		return VM_FAULT_FALLBACK;
 
-if I'm not wrong, that only checks the CPU, not the PFN, so
-drm_gem_shmem RAM pages lose the PMD mappings too. is that okay?
+LGTM:
+
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
 -- 
 cheers,
