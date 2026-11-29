@@ -1,98 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6622606A329
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 05:51:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8247B606A327
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 05:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jKGzC7kW
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=N2bi2pOl
 Received: by kanga.kvack.org (Postfix)
-	id C103D6B05B0; Sun, 29 Nov 2026 00:51:37 -0500 (EST)
+	id 902E26B05B1; Sun, 29 Nov 2026 00:51:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC16B6B05B1; Sun, 29 Nov 2026 00:51:37 -0500 (EST)
+	id 88CA36B05B2; Sun, 29 Nov 2026 00:51:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AB0906B05B2; Sun, 29 Nov 2026 00:51:37 -0500 (EST)
+	id 77BAE6B05B3; Sun, 29 Nov 2026 00:51:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 72CB96B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 00:51:37 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E014612029C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:51:36 +0000 (UTC)
-X-FDA: 85487084592.14.ACC3E01
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 27862C0003
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:51:34 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=jKGzC7kW;
-	spf=pass (imf22.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.178 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D85716B05B1
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 00:51:40 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id F2C68140254
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:51:39 +0000 (UTC)
+X-FDA: 85487084718.15.39E813D
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 0D614C0009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:51:37 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=N2bi2pOl;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf28.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.45 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795931495;
-	b=MjX/aaPyYEp2tPo5WF/53Wq90GSPODbTyxF6YGKhRffgQDUP0Rl1hytqpbJE3dIC3/ASF2
-	0Tf1hwoLnjPKtaLCDVhc+yieVZYi06oOW+FA6/r2fX9pPwTaC/iTZcgtp+UZ7lR11aeSIM
-	YI3+H/tl/VARBFchuLAWIzJbWHaFpS0=
+	t=1795931498;
+	b=XT4YwBb8TSiMuH3PHydk/u7H4Xlr39q4KMrsPWJ1Ahu1aApSv8P3/pcbqBZcOeY0GGyI5S
+	6IhUjixbQbmlEtrlE2bgDLp9fBE9R41kNfzkpfds/+eC+WbYXxO6x3kB3NWFWe1PmBWQMh
+	bovOOUMJUHzk0mnPGxIbAtLYEYVtibg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795931495;
+	s=arc-20220608; t=1795931498;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=+EHkK2WWoQQriF/eZgnM6dyOEXMNGMKDLFUkpV3Guhg=;
-	b=8LWyFbOLyY4pXK2ZpPdvvRhPmEb0FuoeYZM1cRGzr6BEgR+ylMMIXIkJsfDI4HnOaPcmma
-	vaQvCJuKOpgCRBqYrqfKeeBPUCksj4mDmVyW5zIsJCx5X7CCqyokkvKsDhz/OiSgrJlKGW
-	UrZU8SnQYk2aEH4KqyeXZbaSoFo8bqg=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=fDiJt3Qa2qkK9peHAViHxCJNzh/Hj0uhNvgw/EOhWBw=;
+	b=hs9eYOXGPbZ17flrwRdYztF/sKsZqY407KzXF9J/Ec/XS4/w1bMLSnGZonvtN+1ccBwc0T
+	2odCclHkZyeMyz2vsizCjUrELnbU27FLOU2dPZ5+TpQub4K+grPYUWN0tCvb5TdsKqKHP2
+	AiCG4V2tq9Bhm8ye0G13SH3GhYlWE+0=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=jKGzC7kW;
-	spf=pass (imf22.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.178 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4e2fcc300so80927817b3.2
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 21:51:34 -0800 (PST)
+	imf28.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=N2bi2pOl;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf28.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.45 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67be1e468a8so8933903d50.0
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 21:51:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795931494; x=1796536294; darn=kvack.org;
+        d=chrisdown.name; s=google; t=1795931497; x=1796536297; darn=kvack.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+EHkK2WWoQQriF/eZgnM6dyOEXMNGMKDLFUkpV3Guhg=;
-        b=jKGzC7kWzyfkG3dWkemrp4Agba1Zezwyp5FE6kvRucS5tgFYgklEW5SigTnneSoctv
-         C4esKMXT+n1oXQwj2PvSkapJxEUG2gNhBLVugCInnaJL4ZIEH6QBclrMJdbIbN2DOeb5
-         AU0qdDwnA8+3LzrG1C5pIrIzeRoyf3cwPKH4E=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795931494; x=1796536294;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=+EHkK2WWoQQriF/eZgnM6dyOEXMNGMKDLFUkpV3Guhg=;
-        b=S1vRDII5bbsDOT11l4LCoIHdUo7v+EXHLb8su1r5+NVkCA3wzYCTXT/yXiB6HcgiBe
-         g4vcAGQCcw6SsHjcq+Eo3RiZnXPP4X9NhJkJT6uh62urBopZXA2fPU2Obt73yEmZV5ul
-         +R+I7GOS2AHQgou/9yZLeD6c3wtMKoRTwumXEhCNcbNAPIPnBSrs+xgy/wzKseYmjkxR
-         Ld6uH7q2zsnT/nTZRAZageoCXN6yjqNXhUSlTVCB/t93V+ouCC8c3BiYwhs1cL3Yrxj/
-         jKBT6ex7hYt2ALa3pKJ1JF1nsIXtQeZDyb8KqoWtQHQxi5fCDKyKgFs9sKIda24GCimx
-         rj9Q==
-X-Forwarded-Encrypted: i=1; AL+hErG53eWxOL4iHitm9zeha5gkNNN681XLQNOBANTBIsBZWNAPD6YtQj2GPk+iLvNDdkWOxpClkvU+Kg==@kvack.org
-X-Gm-Message-State: APuU4Z9UfFry0RV8gq/DeDXYSQLufv94DlKEW4s3hfC5eg40YHJ+aITP
-	YW5qz2+Cs2TJp9hFLZthjCF9+SMBWKjAwJZcQtodiy5QL0wAl3/IYW6JhFzebDGtg2U=
-X-Gm-Gg: AZFdTZdGFnH1nio72wmTYgzjXCjC0uKOx4yZaekUgCGd0EIl45ZQqbFFxvLL0wnJOes
-	fkks/MXnHZ251nrHhxmH+R8UpKLSh58dsLeF0pkPxC7TfcJ5oWnB9Zs7m+ZWPstMn4VBDXv55/O
-	/tr5APAdjbUTEMNpWaLvcWUi2qL0XGuTdfWt3zaVaEXZpFp8qcRwSAAnEBjcEU2CGd/umkMLjgi
-	uTDavG0kfskqtULttD73+pBqeugOu5fvhrct9qnFhjGnfcnFISq76Ks761YttXR//KAVzIyLEyl
-	uyEdufZBNaFUIEivFq7iUuvdzuLsLVHWxInlwTN6gnE2O3zZNEnRO9YalRIXPFEe7eRP0DVY0n0
-	CI0x4Ei+rlDcXOC7XtTu5rux5r6qVtTU78pSkE4rSLoH9kbNboeVvIlCIZK9FhDNLHdkYKv2WQm
-	E/nECfyap8NRniDEEwQjNd0Y5PWuHPZChY+BHD288+dJ3MKLKcAWSIuWYUgtkH464wJrj3GgQjD
-	FyhS1F4CVzuiUz1rzOeHWoVcpa/71EcJaVMIhN43K6e7KieH4sAJgLUW4+w6Ll/etSnblMfpkxd
-	fKqIMUyz/cp23ouU8Y9nOSoY6O5hfffM/jq+hj/BCn/0F81GAxNwHI57FKmHDUGgPXZdN3K2To0
-	z3eGJcBwsW4HdtcZ4XLan3ZodDXPgAIRwxqqC1HlrzBNfgsjzDCZO+LeHinGr1mBED5gNwtO9lx
-	yhQp/uIzUchNz/BAekTOGSOTAcCR4bcyeF1p2NBBBU6BioUGpFZJ+N1FpYqRnVk5APrDwDsWuJS
-	eTc48vfUrKVWDTjbtti3NQ=
-X-Received: by 2002:a05:690c:3685:b0:8b0:ee4a:326c with SMTP id 00721157ae682-8b520533a1fmr105325437b3.111.1795931494318;
-        Sat, 28 Nov 2026 21:51:34 -0800 (PST)
+        bh=fDiJt3Qa2qkK9peHAViHxCJNzh/Hj0uhNvgw/EOhWBw=;
+        b=N2bi2pOl9uhkE+3mB4EtuPgzg/OhAP+AxYyh7PHvWWpSbfO+H9eTeEpzifQrmnmp73
+         vLx6eCf1rIAKP8lo1LdrrxZDAvHiG/Qs20DLw5KWw45ctZn0E7p+VcZ1SRJgcWXUxKQL
+         0wReQRXGwkwuX8swV/gKVf+Fa85dPpNsw4t4s=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795931497; x=1796536297;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fDiJt3Qa2qkK9peHAViHxCJNzh/Hj0uhNvgw/EOhWBw=;
+        b=VbuKAOPC0N6pu9rd1PzP/ouv2v01+orOa6ElEx2BJJ6JzMLQBasSDUXtxBiybIW65U
+         4phQ0BIT8rqOrdKrI1VGmwHn3tvGFH/uRq9VbTFgwuMH5w3HejfBAkT3xyj8aBM7/ex/
+         NhDSmX8YQ7+F3fJmpMAp4fWXYev+QdO2f8RyjzMpnNGfiLY3HtqonkCI7m3/1OdGNg2u
+         IC6wkoxMFmMc+Otyjc1FpOCwkjN79tCwFNgnSWi3uCHXCpWucOSqCMs8np6qn0kIT5MU
+         HNdIzsZbr9Yz4X6SdgolaHslGPncRjnFYCj35akzskysw9fQyX/qGdMQgUWODSkPjrTV
+         tnSw==
+X-Forwarded-Encrypted: i=1; AL+hErEoRCEVlJhVn9M8gUZdyjva9c8+U4XiLmTLUlzuXvo0X9/fhfkZ7hpi/4tXYf5N4it3mThHgRWteA==@kvack.org
+X-Gm-Message-State: APuU4Z/VltDD2lXQmhEOIduyO6YW64/hq0C780zJoDBglqqdjHQ/290Q
+	W90jXSY1ZXixssxTlPjX9IkLy8IvEzSTKNmk2Wr8rDc48YLVkJXcWBKYL1PiJXg7lME8gFE+cfN
+	uJ1u9AQb/d3SfXDJo5g==
+X-Gm-Gg: AZFdTZduK8Baz4RCg4eQpLNozhKLh5XQX2Df2Aw8Z9MDpWI7eD8VGc+17EA44ofKRxA
+	WaHNMDWKvCBi9Ynk+ucxoN6+DniFlv/p8L3+yIwoLrhFONqnE2fhAD8kN2ztCfQ3+0whBfNTiUk
+	LfFeC+b/htL2geU7quGBR1Zn/LcWUcv4whGg+V1RtRQYSxdvt97ejJru4Cl4/SHDJiqKWTy+Q+A
+	YdIZgs5PprCqIOyhljDjNE4wu6WxcnZEcu9jDOiYbTf5t87jjfPJDLlgqcYzPcOLnxNvRUvFZ92
+	LBEwZY4b7aQvMwPoxdR/smxExItFFwIgbkyDWqoMR+h6fbijaATdrAdCSyS36Vw4bY4Pn4THocy
+	MobMRdWBe1MUeHQU0MP+4a9mF7cFEUru9697OrFYiaTpuJllJ0ZNUb1MMYXwSD1mE29kvAkjLA9
+	BdFOtA1hQ1iLswVohXzvu4E+fhnst1lZ9DojCOK93RidohQP3TVjKy/si8OdU0UJEAfxRKiRu51
+	AFKE1yh68Bl4Mump0lPyHCmuTwIioPQU/wz0w8Arj0E0nhdfVE6OBNdsDZAst5RVgJoRde6TcxA
+	aTw5wVfndS6zbJpVN2+rbthvVV0c3g8SEcB9EvoH4XkevpqlaJCSYSRt6QPAEUnC6gsAyDxqY8X
+	IlOokwpQazw7AXk1uVdFYblOc6mt0uINCXqptMKyh5rOD5aWLImoqz5ADRoqfUhJQT2EHdMRNln
+	HZyGieVkFbejArIyYhP4AfKOaIApteYT3g6qoFh5BdmxCF8hPXjLDan5gEnZ/qaNyALweNMEOVW
+	FVgZhj2pDvym+zhh1Kzo/zDGpEREEApKXAj3QspKEJL
+X-Received: by 2002:a05:690c:9b01:b0:8b4:e2dc:3f18 with SMTP id 00721157ae682-8b5203294d4mr132989647b3.3.1795931497187;
+        Sat, 28 Nov 2026 21:51:37 -0800 (PST)
 Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df335b3aesm13422269d50.12.2026.11.28.21.51.31
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202fb0a2sm111392567b3.27.2026.11.28.21.51.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:51:32 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:51:29 -0800
-Message-ID: <cover.1795891579.git.chris@chrisdown.name>
+        Sat, 28 Nov 2026 21:51:35 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:51:33 -0800
+Message-ID: <3b7ddf9df487575f1fafa7c35d8653ba0181329e.1795891579.git.chris@chrisdown.name>
+In-Reply-To: <cover.1795891579.git.chris@chrisdown.name>
+References: <cover.1795891579.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 0/2] mm/util: use FOLL_ANON in get_cmdline() like
-	/proc/pid/cmdline
+Subject: [PATCH 1/2] mm/util: don't let get_cmdline() stall on file-backed
+ arguments
 To: Andrew Morton <akpm@linux-foundation.org>,
     David Hildenbrand <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>,
@@ -113,18 +118,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Rspamd-Queue-Id: 0D614C0009
+X-Stat-Signature: 3hfhbopae6z9scoyrqce6msp1y1qubzi
 X-Rspam-User:
-X-Rspamd-Queue-Id: 27862C0003
-X-Stat-Signature: sfpbdf1w1uu6b5aimduc46zw1fhhnjeu
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795931494-205373
-X-HE-Meta: U2FsdGVkX18MSudO0W/OCsWlNrYwUwWppT8/QXYCcRbzHb75+W8Td1m5NyBjBLhlN6UAGNE2HUEfOJqWwToOKPIvCGNdi6NI2vLdVVRK1ctaKXHKpsNROq4M1BmIRCSLup9SqUrmIZZand940eVTEmpezdKwYpdhw0Q/8QOOQrcxXhgFvq8fGFpsFex+JO2fdLH/ucmpG5K/PmeoUKyiVNBqeBLcMIYKB/A6LCzTQtLSGjVid9RHwg+6+R777x3lzLr25XRiiR4k9cVE/7DOSh81xcOkX+ZpMO3xU6TVWQ6/gVj7BQS5uLdyHBawYLK5Fo256BjozliY8OQ54V11CwfQgP0ib5Vb8IvZMjfnpQHGJIPShtwNaK9M3SviTBCQ53vxWuKkUZnINE9lGAREFwxThonAbfL9DXaV/f4sPaIh5h0gq1SePTjWgJvWXlIRmTti82Y0gqXncdBlaMIzd7qiupnjv7izUh1qY/Tr7u1Ty/xlhhgT8JkGf2kumZEp8FUjf/GwaYnXoBSFRiEAaazwO8P2F01YpF3AYFaK5N8EmWeyjk/8KrBtPzLsWyCH/ZOffIIKmHGKQj0eHYBHB1KsPCbfHrc3EYtX+bAJYx9la2p7bQGytAi3qIBQGstxWS2bdPb2VGOjjqoppcJsybpAT4qavs3cYURgkk4bXuRpPi2eDVmptODzKuzeKA8ql2l+Lir2OkJzC01ovnH+l9IfpJXH8YtmURb6vbzTvc5hzasPEFB+FoVjisZ/iatVTFFnN/iPivpU/3izTFLq8PAdf4zyKjeDne5zkb6vq5G4NrcsFv0SmdsJFwJ6jTUrS8Jb1ilxkoQ+yfdtYvf9htcevB3E/cremrFKJCFCxM5KDSvYOrKePF2trTmVN+j4KkTVU+C7FqrSsmkjjvxqgtJzgb0V73AqXEg/oWYTFX8fKMw2LIOW6fFJmOBwhUs+JxH6GyRBsr7ZS0xB/J7
- GEzz/Pqw
- i+2pZdVYCjGDEjLWWGBS6v/BP0VlRaQsnALegc0zmQDri+B5Zc6B2diaxY4/sCmDCWoghfVzD1OUJKxoMHUqXXNsNaCe1u/7pHXVjDFxTaMw9YQKICR8Vms9PbuOFN+GZ2+Nx/+R0vEOVe0dP8bJZi3bkW+uSgAYC6Y96+zjaXee0G0XCaiQ3EI5fatiLMI1hOCboASTKSoOK83P2kc1L91urdd2j0Jlia4lYPtftjzhRjNwXamzW7sQvn4D8nkcFE0ZCfrQ7HZo7p7M5d7VS741MOSadGuUB4cCRtlKlTFhqGvlV52qPkdVXtRqXnIO9ZC44qakuYN2qzpcWPHZRJ7nqVgX/7c2PtWJEfhyNYDI3hMEVQ9BdptAbyitOihra4gqn67fS1YW1TDV4o7fBns2pAse5maqWMED1jFagVpEQCGFhida525ga5pOrxfrFt/S+erp7tuD27ZstSF/ZZKZWCJIhW3B8ldZoChJ+z6eSh11hs0NOOj91/S9Myp6Fdot1JTYFmKTYCyC71IMSUlNnSjeR/3PKkHsXViPltWEQMkzpXepBp8hE8KKugTFGVAhKLWvCFeNl1URn8BZboXwiFM7R5ebF/jWVtRPQy/BhZZwYttbiwWBM4GH2X34W3XJIzI1sGKKWE2jx92Sc9TO924jdZtTxdfV58I2wMEOV1Lc2opBdx6oo7HVPFqaRyEKXZ56LRxcUjepcx8c0H9sj9w==
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1795931497-564972
+X-HE-Meta: U2FsdGVkX198OiCSvhWYm79xQprHPA1AmgqCu1PrISI6zY+nMNbGh3IpGYwVnLoXPmVfp57ZpYfVQ8WnWUE5UnB6QNiqR5YWaUlr8/7VcJuemu/2r2RUJXM48yvNm86hv4Yqm+xJlyfvT6zG+UmbpO98rnpPOJJTGwEnfJS7Xss1/PhLB+KXxTvH+Da33n0D2/PplHY9sOJJj2J3wwPwMyvntwHsOOrSaWSGlCrtwTSWAH4QdmBQ86AHZjMTLZHVFTB9+WAwh9HrDVgtjzK4a7jf4mmjcj/dCgXI3G2cY9hh1tWS0OL25gOWLRaU9pUm+cyq1PJ5J/v+/mjyEH7Jti66FYuhTqbKqQLYTqkbPFRUzpOeWPmgSJ90N8rxV889bpWI8BSZAgUJnFfXoRg0liqVde8nncQaELIVPj3F9wqQsa70t4HVEgUqIlNQhoLKKO8qBgEJJDrDkXbFhkGDI1scUjxJOkW10V5lPIjT+QyFOBzcX0ovdlS3WI3r297yS8Noz5h4fMtItGIx7OY4aNrKAznKUho4F/B8f/o6gJgdJsAWEgoHmrDaG/aklOnqdFmZU+awuJYffmHPGZVyacUfRG/95v8dO/d21BLYRzO50AgUDIsuqgbORt1ijT1W5OLxc0m98vo8XTvr+uVnGrgHhzOJWAF/ndRjrHGh6Ee0U7ZXXjYCT+oupoHsFFQXpw67WIQuSbcYu46UgGTCzciTqg4Xy7Fn2NsC3veTrk3ESCs1shg9F/1cLNVl/YsVkOtnTajLBfi/RsqKX6Y7qhoW2EEjlQAjCHiCYUKX9SImog7MxR8ktvEzSvnUhXHcPCQvZRyR4aTmDdjwVCabI1mZ/tAU2LMTmkQfJ4DvNYW0WcgtfFyj+2enZ/bp+czJDCGOXVrsj32quXqjkwF3PWWFTJ7RTM9vw41XoCOYcnGQlsBEMJVS9Ol8GqVZC03EGZNAypmE+Uytl5/NHEF
+ Tm5I/J0Z
+ I96Z5VZr3tdw8B/29T7ujPEWAkwCECtuGIOLlezcHcGJFiGtGL9ew/tblxfAzzLs5s0D5oqI21VvZfykRqxzFziwZQOrCp56JRhzLkKEOtYrEnEMUVlESbnXJxI7jc02bNHHZVM5X9GTqpfY5aycLqcnL7I909ZGlS02b4zfBmEp78mZyttdTMzTEoZ/Y3x6qnySXcYXZtEh1/srYRyIZ8kj7gf2mFsuGcntKhTCYt2E581m/DOTltnALghDntyFZKGJEx8C84YqMdlnE47EMEEYvM2Lov425lrHhkuTyQoaJJT2IvUu5ZQ+8yu7J4KgIi7RozSbCTymaMiOv5Gi3qJiSefZ5f0qpBw4KaLZrR9mulbSB1zdUrR4EilQbZVwuKkIdqhdiVoDVcc1mQG9BJYIIpRnOheCUfcxFknid9TtvDPodx6HCFW0Gf5VJss7sznof3tFnuOi1xI/oOJ/XHfFEdz3N4Fwbq09yLrxEeTIzMs9oPIioAW50ab5yvQKVrVpMyfzaWKbc8fGMTsHEX/FCBhGiMM/1pTQ9zSAb3l+n3iQYXYxKhTul4I+n6SQai2o+B3lvNsGgiR3k6AJpTdENvrxzz1fcPuILDg5MSOtZaBJ6x7uLHPaBxImNeKprzHGKPR4Yd2ynXuPfN7opaGBeIXHZFHZoPgkNDZIZeP4brUky4kKy5YgnNY++Q6P7N/mu23r6HDsOz8WJGSphjJSlcQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,37 +139,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-get_cmdline() reads a task's arguments for audit's proctitle record,
-Yama's ptrace reports, loadpin and the msm and etnaviv GPU hang
-messages. Unlike /proc/pid/cmdline, which has only read anonymous
-memory since 7f7ccc2ccc2e ("proc: do not access cmdline nor environ
-from file-backed areas"), it still reads whatever the task has mapped
-at arg_start. That includes a file on a FUSE filesystem whose server
-can take as long as it likes to answer, and some of those readers are
-other tasks, or msm's hang recovery with gpu->lock held.
+get_cmdline() reads a task's arguments with access_process_vm(), and
+in the setproctitle() case reads on into its environment. Since
+commit 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from
+file-backed areas"), /proc/pid/cmdline and /proc/pid/environ pass
+FOLL_ANON so that they only read anonymous memory, but get_cmdline()
+was left alone and still faults in whatever is mapped there.
 
-Patch 1 passes FOLL_ANON, so get_cmdline() reads the same memory as
-/proc. This is the one for stable.
+The task decides what is mapped at arg_start. It can mmap() a file
+over its arguments, or move arg_start with prctl(PR_SET_MM_MAP), which
+needs no capability. If that file is on a FUSE filesystem whose server
+the user runs, the read blocks for as long as the server holds back
+the reply.
 
-Patch 2 drops FOLL_FORCE, which get_cmdline() only has because it was
-missed when 272ddc8b3735 ("proc: don't use FOLL_FORCE for reading
-cmdline and environment") dropped it from /proc.
+That matters when the reader is somebody else. Yama reads the target's
+command line when it reports a denied ptrace attach, and the msm and
+etnaviv drivers read the command line of the task whose job hung the
+GPU from their hang recovery path, msm with gpu->lock held. So the
+task that hung the GPU can also hold up the recovery.
 
-For device mappings, patch 1 relies on "mm: do not call vm_ops->access
-with FOLL_ANON" from David's vm_ops->access series [1], but it doesn't
-need it to apply or build.
+For example, take a FUSE server that waits three seconds before it
+answers a read, and an unprivileged task that maps a file from it and
+points arg_start there. When another of the user's tasks tries to
+attach to it and Yama denies the attach, ptrace() takes the full three
+seconds to fail:
 
-[1] https://lore.kernel.org/r/20261122-access_shite-v2-1-808d8d2aa700@kernel.org
+    PTRACE_ATTACH returned -1 (Operation not permitted) after 3.002s
+    ptrace attach of "FUSEARGS x"[109] was attempted by "/tmp/cmdtest file /tmp/fm/f"[110]
 
-Chris Down (2):
-  mm/util: don't let get_cmdline() stall on file-backed arguments
-  mm/util: drop FOLL_FORCE from get_cmdline()
+Let's pass FOLL_ANON here too, so that get_cmdline() reads the same
+memory as /proc/pid/cmdline. A task whose arguments are not in
+anonymous memory gets an empty command line (audit logs
+proctitle=(null)), as /proc already shows it. The task decides what
+its arguments say anyway, so this doesn't let it hide anything from
+audit. With this applied, the attach above fails straight away.
 
- mm/util.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+This doesn't help device mappings with a vm_ops->access handler. GUP
+already refuses those, and __access_remote_vm() then falls back to
+->access whatever the flags. [1] stops that fallback for FOLL_ANON,
+and with both applied get_cmdline() no longer reaches device memory
+either.
 
+[1]: https://lore.kernel.org/r/20261122-access_shite-v2-1-808d8d2aa700@kernel.org
 
-base-commit: c6f53520f32302ea64cbcfd7cc25a31081e34548
+Fixes: 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from file-backed areas")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ mm/util.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/mm/util.c b/mm/util.c
+index 338f259b0035..c250aa088046 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1048,7 +1048,8 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
+ 	if (len > buflen)
+ 		len = buflen;
+ 
+-	res = access_process_vm(task, arg_start, buffer, len, FOLL_FORCE);
++	res = access_process_vm(task, arg_start, buffer, len,
++				FOLL_FORCE | FOLL_ANON);
+ 
+ 	/*
+ 	 * If the nul at the end of args has been overwritten, then
+@@ -1064,7 +1065,7 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
+ 				len = buflen - res;
+ 			res += access_process_vm(task, env_start,
+ 						 buffer+res, len,
+-						 FOLL_FORCE);
++						 FOLL_FORCE | FOLL_ANON);
+ 			res = strnlen(buffer, res);
+ 		}
+ 	}
 -- 
 2.56.1
 
