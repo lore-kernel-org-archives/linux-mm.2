@@ -1,129 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99D0C606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 04:01:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 794EA606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 04:04:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmGtf9CR
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ws6eneVt
 Received: by kanga.kvack.org (Postfix)
-	id 5443B6B05BA; Sat, 28 Nov 2026 23:00:55 -0500 (EST)
+	id 462AC6B05BD; Sat, 28 Nov 2026 23:04:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4F41D6B05BB; Sat, 28 Nov 2026 23:00:55 -0500 (EST)
+	id 413A46B05BE; Sat, 28 Nov 2026 23:04:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BC686B05BC; Sat, 28 Nov 2026 23:00:55 -0500 (EST)
+	id 3050F6B05BF; Sat, 28 Nov 2026 23:04:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id EDDCC6B05BA
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:00:54 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5E25B1A0774
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 04:00:54 +0000 (UTC)
-X-FDA: 85486805628.10.12A9289
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 841231C0009
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 04:00:52 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=WmGtf9CR;
+	by kanga.kvack.org (Postfix) with ESMTP id EE8FE6B05BD
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 23:04:48 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 604DC1A076E
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 04:04:48 +0000 (UTC)
+X-FDA: 85486815456.27.726F9C6
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 9389540003
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 04:04:46 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Ws6eneVt;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.219.44 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
+	spf=pass (imf11.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.219.46 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795924852;
-	b=w+HwEcqzc4bovla3tz30OvnLn9XFELUvQomoQ2p1TqHJrW0/ZzadykH5EFWvAvl4NJ2FUl
-	aJryiqTXB59jBdfybFcYOPOoz/+6T8O4TOnzbuj2s0S01jxx4+1ozoEf2jo9ftRsnzBUfu
-	R8PEePZvnqDpoZVdWjIIGp++yyurjSg=
+	t=1795925086;
+	b=5nwYnDu+sNbkJeF1JO4kEWTpXX8oBic0U42Fa3iRLVkowgHmtg0Kcd2YJ1NWKYa1MBHmyv
+	1lVaHthr/TI5NQM4+qWfO4vSyUgQqlfXG0gsJNWT2Kipr+pjr1679BUWY9+SB5Ik+1KgtF
+	jpBDwUPf6LrQQVtWklABYVpUibXAQhs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795924852;
+	s=arc-20220608; t=1795925086;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-	b=XcQKOAo0PdFd765C5yh88HlwhCDfpQAXc5WpaBoKObQ8FL7G2iqjdP33NywnI5EbXtcCAW
-	3PSlvHbv2+0qn63nEIHnI5bIu52SvCT/4oFGfBEAZBiow7NAX5NfscjaRUuZED7Lx3T41W
-	kMcNPX5xvw7kC9Y2qtzyNS4XLwtZNoc=
+	bh=AdGADLrZa7SPtJ/linVLlumVHlByOnewl0yu3xJQxKY=;
+	b=piBQ555Z2crPR/467mIYInAJ8D09k3r/Nh/Ungjsrl43YwbcmeL3/Cen7qeyaQR66g0gu+
+	F/f24zAKjghKZQiZZJ0dOHSTpNxlLVPPziNK9dLcl5/IzFPVLnfDl9OkdJnOt7aGmherBf
+	Nm5PI/5cMbOu3Bj16Wgz6DZPOTSkaQI=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=WmGtf9CR;
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Ws6eneVt;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.219.44 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9217fbf97fbso37133306d6.2
-        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 20:00:52 -0800 (PST)
+	spf=pass (imf11.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.219.46 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9212a5a66f8so76614206d6.2
+        for <linux-mm@kvack.org>; Sat, 28 Nov 2026 20:04:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795924852; x=1796529652; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-        b=WmGtf9CR1uyHiSWX8+uZPDyJffVqdhAPnhB6frAZfXqLRkkerL30iLYxqC+MvXG37x
-         TBknt2tEMTNEizghy0XDl6b9vz/68PAewTKk+7sNHCfeuksUMFvVpujp73ITpe8+L14S
-         rsXzST2AllmjcqWx0utCvLZmbDXtObu3Qdm4TMm2ppYF73dlKDK8W6p41LAHuv8N7y3j
-         n/tqWhdjBx+CAYIVG14slbT/zgj759zCpwJ4qurYfxV1fgtOeyHX1q/ecBbUtX88tdq4
-         ghaRpGXRC65qloxi2zIxSCgW4swYbhHlfZRAmk77ecei1KiCPMQTZkzc7QvHjoiCadAh
-         7dvA==
+        d=gmail.com; s=20260707; t=1795925086; x=1796529886; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AdGADLrZa7SPtJ/linVLlumVHlByOnewl0yu3xJQxKY=;
+        b=Ws6eneVtH9ALcY3VJk9boQdQxENDdJR5JXvpE5oy0iRD0Ldiz4puAnmxylJPO9niN+
+         8UTNQyp5iLFoMJr8+5jodF2dIzyfJEq+wMlrV8zYasWv0KVR4+C9DgaktjcmWaSUmXCB
+         UKEZsqSDCJ4nExO5EpIsuhBpZjw/X6X2uxAtmdmK90O3u8xkwJSTJ0ioxHluNgBRbvCO
+         VeLxvJbH2so1D1hKtaOWRucbFaIWgV4bcj9pVgWsKmkVOzYdpz+UbshOpNB+86KlkWML
+         /8yLlYLo2YBFZmF7jZlegp4zrLP5eeT704Oc+s7pTFX8UP98e9r7+LlTSx2sccdhC2nN
+         igvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924852; x=1796529652;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-        b=SO2xW5mbsa+Mk1YRwbIUw1WhCO37TRiy2J1WoKDryIDkKvNBNt2R5QYHn/acEHRBp6
-         Fo7PBpnpyu0CjUohaqUNuBsSxJY7tA9fJ1HQFap3yq4tX6+CcaWoKxYGbKmgK9a1Nk1c
-         wGNHxGddm2vJGvk+wuY7IISnn3pxEynvlAp6sVhTAyTeR7i7kGsrDOYjWbHV/NGF13ui
-         YuI8653nLq9PV9JFPx1EM04dwmwYfx1FU/ysSiQ5AKYCmQmJ2gUkt3mGoHjITsCjl8/5
-         TKnlamfvBTiouimC30858cG3dx7WuVkK8NOkTg/ul+Tbe8qOCfg1E6mE4hgon/Koe1re
-         YmDA==
-X-Forwarded-Encrypted: i=1; AL+hErFF1/pm8EGaEWI9JgrMFozVUHhgEgdmgT7Z+C4xLSUBGuub4KUs1Lmx/nvZxznI+2olxwMHJ4bTmg==@kvack.org
-X-Gm-Message-State: APuU4Z/+yb3Usp6XPkku/IbkgGbzMHriPMWIYZgtB4wwzKU3xZg6c+dR
-	riN9wwp3nhoUY3O/4EWsDIWccpxqCP4zesTtEPUdB1KwnnkrKiJFF1rB
-X-Gm-Gg: AZFdTZe8UkxkaqztBdr+jLluLNpL2VGemFqa+fSnxIiLMKMqNGu1JlbkwMED+S0krb4
-	8SDnDa+DGPmgFJPNtWAgczEBdbHYiA7lNuB0L2QU/NxZt3npUhF9oik1nlbVIEEAetRee6Gyj/4
-	f4U0ydXlVxKwUo+wLtf1hhEFuUgpn9868m5ND2V7IY0sogPT7KNjm1yPHrs225rruELfk1qNbT8
-	485pf+vEeslXBMTRnzriBAL4/wULznHu15de9WBli7ZqnGM+fuNKdjAvMpsG445jRhr0dReO1mX
-	nE8qtQkuCXumGo9iVWTrunhEgtJXBaDYvEUgYl4rzkJccpdpdquK/9Vj086evleLrndmCX2m6bg
-	N8Fqfwfv8Rtlz7N1s8NAtto9ujGsUBcKY5dunoGi2Au2YG7Xz8n6ekwUlmsogEZAgob7Ho23EmO
-	k+UkGm25fX2ZXAPi8NsHH6FVqm0P/xYDnLKYTuyxN0acJZQElwDYvxhsuQxZXRxFB26ddSjFpLy
-	JFUQSjma+cVHOFfrpOl2CWvCm8Exo6QRyAvAj+XX+ff8NvMRxMJ31UtwZ0yUx9Lu2ad2w3eOXJr
-	jr2iW/RA1BEne81KKVFcRl/RW/jbmQnjqokAs/VJz9iKlVdEqwRASvgBY9xGZxLFjQazS9SDz4g
-	1qLoT
-X-Received: by 2002:a05:6214:5701:b0:921:7c1a:5953 with SMTP id 6a1803df08f44-9217c1a5a29mr248977306d6.14.1795924851679;
-        Sat, 28 Nov 2026 20:00:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795925086; x=1796529886;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AdGADLrZa7SPtJ/linVLlumVHlByOnewl0yu3xJQxKY=;
+        b=Oskxw8IByo5Kvym4j+33pqGeogbWnjg8e6Dz1VJd7B1kvR/eIlsx2vUldadyMAlH76
+         gfbXDjdIclo9e7qAKTlQMbb9zWQyx87aZcIlpXbDWDmF+Mxbnitc8TWPiVkNhHi3t/rS
+         qT169VPzuC8ZI4iNin4DL6h9Vb2hg7S9eFAov8M1ru8oedGHmhajw2qy2/4ZOxB9XZZp
+         lFi3TuJ1vOUmWIthJWkNmo3AYLDMtQFocJvoprW6rco+qY7LgoyVipYUAj1scBXaxHrc
+         CIIdiLmFVt9oIqA56G8fMaJBPXsyIKhllVY1owrYPX+NVlFf02x4m7U2cvE6od+pyM0f
+         DW8g==
+X-Forwarded-Encrypted: i=1; AL+hErE3orxrE8mz7uSkvSILpWrrYAYqk2hsLDAG0CcPBQAX2gtalusm3XzCBeYSXS00t9GuBdDu7zhI5w==@kvack.org
+X-Gm-Message-State: APuU4Z8lcVnV/0bLUjBLfjUOQ/+ufM0uGt53GyVmp3D9w/rTZsqZA2kT
+	yHRWO1QijvXchy+n9KXV5s2KjD1YRpw9HArdjRdQhZ9tkvpVCIH5uErj
+X-Gm-Gg: AZFdTZekhNtxJ4RFfMAnOlNgCgiXjiz1N+bQqSCT/v9QRlukLshuySJygo4rQSLKpS8
+	Hmd77TzJ6VjqBh0ucU+ZtbHyT/bzVp7fI4BY8QI2xbY1KgEF9Octv2yqiRDEsnIRyYH7hI51+06
+	QeBdSm/IlomIms6Q3qu9JNUzW9HPx6L7soKMPCkgVP3JXPsv3C2Skf8lNDSIPPmEtSoVmwi+dQc
+	tnyvHuvHTlrTqUmvg1odcvjAWpKdM0bs/MUtme5I8L2NRsDyE9uB2P/AN2WFSrdPSc6qJA/Obwf
+	jKQjtCnAJ5uBVtWd7si5EgVIrVtywQ1a0WFsqnVE/14BwAm9VIC5Geyhqrr6VvCfbdk4jVeiG2o
+	e9X+G4ZLB6RpCCYwsOljhF+Jv4ILh0A3dO4vjmXF7JotNimGyWIPCsnmyX9owcjnrbKs3HuMv7k
+	r7gBCvt2KU8VDS20iWuHFsoSH0BTupSxFMkpTtl9bgj44dHpj1JHVK1x4HdAcI5KxWlyyMypThC
+	/3z3GYzfJLhYDg9Up5ZKxWFjjfWp9htT1qbjFktNZLxvA9AO/RKvuQ3rHN9+g30oJq8c1I5j+1y
+	kGpxaCaJW51WRupa0PJMT0ei/PFPmljTz2zNJFJhhkOEysa0jbYdeIeMFIwCIVC7Kg/YtZgX+Lq
+	wqBtm
+X-Received: by 2002:ac8:5f50:0:b0:54f:783a:f8d2 with SMTP id d75a77b69052e-55d76aafd80mr567846611cf.62.1795925085686;
+        Sat, 28 Nov 2026 20:04:45 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a058aasm255473836d6.33.2026.11.28.20.00.50
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d788506b0sm244175651cf.17.2026.11.28.20.04.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 20:00:51 -0800 (PST)
+        Sat, 28 Nov 2026 20:04:45 -0800 (PST)
+Date: Sun, 29 Nov 2026 07:04:43 +0300
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-Date: Sun, 29 Nov 2026 07:00:41 +0300
-Message-ID: <20261129040041.37139-4-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
+To: David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] selftests/mm: skip tests when FOLL_FORCE writes are denied
 In-Reply-To: <20261129040041.37139-1-ndokutovich@gmail.com>
 References: <20261129040041.37139-1-ndokutovich@gmail.com>
+Message-ID: <20261129040100.retract.37139-ndokutovich@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 841231C0009
-X-Stat-Signature: rphmqxskz36grpu5zzhoqqiia4dyi1g4
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 9389540003
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1795924852-819719
-X-HE-Meta: U2FsdGVkX19NROtzyHyCkkbio0nNtLKuhxG+j+TaZArCjduCWqNfQAtqV/eEEK4NnFYRiho1Q0hDqDjQEaQy+e0CGEstlKZLs6Z08qYedckRdSOr922Ad8S1F9mFl6Qn+C3HTWuYvU28c4U+oj2fP4yE78xzH/CksH6b4N83LDHUfe7GL27re2DBAKVGNArvT8x2v1WdwFdHxx3HWe5zz9RMPDadenKY3OWklrT98qnO6/XkaMCWvNKnpF4xGhEvYJLVgPAu5ngucSfkWHADqKdE3azWZLSh/9TJAnnL7bglCoWiYYsuYdisM486aZ4g/0s1DBUXoWpxx3saBIzmdBPcnAzJ1A1wHmLhTu7DSIPDEZE/gGiM9AhHxev8vaa6EzBk2PF+mOiBDxOgck6oITgr9lPaTj/2ognME+OJMALYHGfW2Fa72/Yg8ZMfhjZmrvHTRrDpEMdrEyGTpYKpE+RRghQtuBladIBHTerx8/g2dfG1Xm5HX7wPyVeGdw2OX6TLtR3/0C+VkoWo2bx8tN96Dc649sg6X7SDM0Y8XCX63Wf+EtkrU5u+N4tKh6EUCz4fi3C6/6SnGd1T72AX6Q2pk5YqywGNxfKBi7cjwQpCOEd203XckyfTWQiUBF0cpaIu0nNS7P28zwT1E9wL9wiI+n+g197GYi3g1HUDqkro2unlH/pWxR0mTAJT3wh5OC5oZZpELdw+0EiCLdwXNMZih+gZBNyT85VO0l6IvpTYMBmiR3zjxsOEeBKrNFZ6evpPR/4jeMTDH35PPZE/WRv46NgdV0jll0qEasXIZWCJTEmSIuXhGej3TvdEtBZbOmX08uNBLlhoGccKURmrSCJvVbFY+jGbcEBxnD+CxzuS/Jy7G5DnDselvDIL6AVOIuoJ7AVfrFM+T1xKF3ylkqsH+seMW3lZPz5A7Ftc/ApYV4IgciCAd/8eFBCXEpR97SFjYa8eJ2o6WLyWab/
- RXjcYhNK
- 84p3eNJABe6Ejo4TA+jOSa1KjdpOzpQqOv2t/2dLdWPgjGajCpdkqDQbiokex1n1AzmvtSxJEc9/zwxFH2fylE8UuvUkFTFy9kDU6jv9r1JAV16Ae/zLtnvTv+Kcv8kp/PLrkNumcCq5VE4Tuh31rDR25q4952FlvZJtlNEO1ZcKeEI/Hyim+LMAbsmaELOfIjHibeB6oqy9HLkt51UyKWLwycKAjtTgWaAlDvUu/esJHc1Fyhztq2XMV1mk1QOymwHXN9WxSjvWgUV2vWM81E7fXeHBuPTfqfIPGXDcqhxr3n8SwzGMiqYBVTBpBONcD7EBYdOBTOgDewrN3apvf15blfU560zKXql3g0xsyt0Ns5damMj9ieaOUqv7tGF1ih1zJMcPcwuqpzcrSGHYAbVaCUwgdy2iPaezOsbPOLeJp9NDEDwHZWifZzM5hYWPZL6fDc0LzK7WoaQLWibnNMAKeLUOoL6r1qIQ2uw2OsG41kjlAq/zCcLg3+Sb28sUNWAQEvqAu8sw40RSrRzL1a8+iinJ8Puf+W9QmtjqTxDDBa71fr8kje7BXGg2vs1Tk77lBDRF35kSo+lAyNPWGJjtkqj3ZYI94vg4hkp9X8fp4RGasrm/twpTi8pms0q9ea2vPvGRp+QNVnUQvR89iPkfKhCNNikch4/HJ4XaZlAh7vIT7VeayJERS5llQ89C34Fntf+OoIks+8zRikgL5qNzszvcgzy0HK6u9
+X-Stat-Signature: s88airf7ujn41nnxnpcf6tw949jofbnp
+X-Spam-Status: No, score=-1.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1795925086-819311
+X-HE-Meta: U2FsdGVkX1/zMmKBGlDBNbYOYq01ZUN7rceay/ZXGKPFWxbxTGKsBEfruXZo+bFHaIb2AhVxCHYD4fF+xG4cZpUILUMosS2ETi0hzhXjWn7+/qbRG4Bw4aiHFgMUkuRjBIKrX60jui6XfBhb08p+3XXvRDd4E7czxp1xhyY8Tmkb35uHXqT2d8sIjBkYMgNa5EA3c0WmV89bbYBQwQ9zObWUpbr+J+VmcYasC6yDDxVD+cCKManMu92MN2zSISs3TCam1lTbGJT7GVtSqJQ4HJqCioTuaRI0VnvKWTR14qaV0Xx7HHGPgxLx2PyC8RTBkIElrb1JvlXAPBWjWnDo9z/hLiTmSsSrFz6GU+nt5m8khKQKnY3erOLafVFklifJFWlA3vxdepwWi6F/xdtgHlGvIaNPphV0kQEV5e50AwaleIspOMbnQNZtgqjPPw0Cuiozgxrux1OKtlXPQ7X5z61Hk6fpPPA3BRaNC4pkGqm4AdWOzmK2F0225rbqWi+DIjL3R/+PKdlaLay/ximmere9UVvYMFttgZ2/rjKZA4onAspRfztu8wG9skQnQekCkQIrxrBfoNxze71rk01RBCsb6vcSZ3HTFhyTdG/1asefn6SBnurT8aIWW/5kjXzICKMZL1H58/XJ50L0gnNlIBnMAqHXKKUDn+KWVmWlk+bVS7iZJVtGqWKbJJuqq7cwZNrckdb4QvwGid2dQGloZqtRvDiD/dWazCxqu0JVZNBSCDoaAkGpaIt9ksw4EAC5Q7Ab07zeB0YdIycdSZx+Wnm7j/JsefVmGzM8aLV56lJipbG01CpaDO0KkM+klETXaYrfMr69XhMl3NgL+aSY+Rr0aw1Diw0fpkjBgy/kedytEw9Y8L8qa0sadULBDrFGl6P9UIFtR1dACdwuHPUcs43Wnox2LHdgDdMCT/2c4UFs57xQB201S2Al233qbrZdbt5Uaaevdm75zLhymIJ
+ dbRW8TGx
+ OwtWC33mtBKbSTm3rpXV13tCjs80y3bvWKEGSS8oML+4qUNAcr+h4/wszaZ4g4GuB6da8sWvE7pG668iKkTHz1XaB3vOdvOwwoY3qYyxkaAOTlO8roJrJNiu46OWsDRrukjiJMeBh9VgeM8drTfkOIRDkAa93kfemDLk5c7f6n5A4UL3b4uR8T5ZSn0M1SjKSVyplLODdbPwakFGvCWl5kZMnOs4VwAF1bqVWZGnqr0q+Pfi0rLfQt0Oo47bgwrzTMH1/O75lKIrHI7um+DS6aqceTUFdSeQE8HBBCVwIGMJqsKtOQnjtHd0/YAh19U2E9kwWrKY+zrFTp5hHNCQtOoA5AF4jI91UGaXYlHEwX/5aJtU5HltFii/PrGrjJWdGeG03U6aUsDPjMNDN8rzVJ+650wW9nMe234ResRzRKev8RXhEe84rSOsxtv89oxZl8m4yTRF0GuDWXaWVQ02GbuiyxcdkRvkMrDU+FvHsTKUrQrS9gB44Ah+/H75iIISW+xQV3akRXtg6X/sac+jDIwRpBfrBjpB9KIpB0DeMpYSue0vAHrT6E81DrTQGoFUrFEPJeI0nE25z84RKE1eioDE8po9XBPR4VGjEYgxlBQuhp1wRjSJSPHvy3FEwdRQ5u/ZWIulwFancNztxWnkCu6vfTrqGF4yPvu/2mUs+mSnzdAhqEs30RpYS4MMihQJS26Y5LaoKhFl1Tn96h3XrpM9Ik3AP3qW4xEImvnybLbRpAqF/Yvr7Id3YTUq9MPXDbfp2NLruek8f9QplMRWZy6Y/jSnMSjGAtapc3nHdrgjhIKko/WL/YmIgkkxDjfTYVilsK4zlgXM6NsbjfhvB4p41Lw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,43 +127,7 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-test_prot_none() stores a unique value in every page of a PROT_NONE mapping
-through /proc/self/mem, which is a forced write.  With the default
-CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
-
-    not ok 5 ptrace write failed
-
-instead of skipping.  Probe the permission for a PROT_NONE mapping at the
-start of the test and skip when it is denied.
-
-Commit a3907a3169d0 ("selftests/mm: specify requirement for
-PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-mm/config, which applies once that fragment is merged into the kernel
-configuration; this skip additionally keeps an installed binary from
-failing on a kernel that was not built that way.
-
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index 31c06c72203f..5d9dd533a575 100644
---- a/tools/testing/selftests/mm/ksm_functional_tests.c
-+++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -629,6 +629,11 @@ static void test_prot_none(void)
- 
- 	ksft_print_msg("[RUN] %s\n", __func__);
- 
-+	if (proc_mem_force_write_probe(PROT_NONE) == PROC_MEM_FORCE_WRITE_DENIED) {
-+		ksft_test_result_skip("FOLL_FORCE write into a PROT_NONE mapping returned EIO\n");
-+		return;
-+	}
-+
- 	map = mmap_and_merge_range(0x11, size, PROT_NONE, KSM_MERGE_MADVISE);
- 	if (map == MAP_FAILED)
- 		goto unmap;
--- 
-2.43.0
-
+Sorry for the duplicate: this series was sent twice by mistake. The copy
+that starts at <20261129040025.37113-1-ndokutovich@gmail.com> is the one to
+look at; this thread is identical and can be ignored.
 
