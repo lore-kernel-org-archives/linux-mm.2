@@ -1,170 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37CC9606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 20:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9C65606A325
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 21:03:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yd47jZSn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAuB28+8
 Received: by kanga.kvack.org (Postfix)
-	id BF87C6B05B0; Sun, 29 Nov 2026 15:58:33 -0500 (EST)
+	id 6F98C6B05B1; Sun, 29 Nov 2026 16:03:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA93F6B05B1; Sun, 29 Nov 2026 15:58:33 -0500 (EST)
+	id 6A9DA6B05B2; Sun, 29 Nov 2026 16:03:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A98106B05B2; Sun, 29 Nov 2026 15:58:33 -0500 (EST)
+	id 598A26B05B3; Sun, 29 Nov 2026 16:03:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 746886B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:58:33 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0160B1C429E
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:58:32 +0000 (UTC)
-X-FDA: 85489370106.14.602557E
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 21A8D40008
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:58:30 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Yd47jZSn;
-	spf=pass (imf04.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 383906B05B1
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:03:44 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id BA0461A0834
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:03:43 +0000 (UTC)
+X-FDA: 85489383126.13.9DDFF0E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 1F150C0008
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:03:41 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oAuB28+8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795985911;
-	b=wBb7UsOisGRKytNwo1DLeNcB2gB9JQBW8Qr33NlAZ6Bay01anuIjoMMITWlrKfXGBMlQpz
-	1t6ujfl4tgj9bU9jvFgC6Ol86BHLwTIzED8d7UuO6Inm+usVC+mKsBOB3UKi/1ySGtCjcq
-	AZtpovnMSff2LE7/cUheo9YO/poOYic=
+	t=1795986222;
+	b=zPu+UJhja5NfMdwDEwOOPNyEtm1KKPZdBTeLSTtjsSanz375ikXKn5pnx579JnzZzQVAOd
+	6Q4ZqVFBFTYD8khtNtvCwfqIjGU7LDFFneRPraDcFrA3Cw3XuqS/ItzRcVNHQ0UtszxiG1
+	lWrEtqRmBzb7WRCG0RjR/JQ5+O9kZ8Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795985911;
+	s=arc-20220608; t=1795986222;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EtOP1vdwfxryVb/tJEfCPKft4mqde4nAMMOSFL6/wvw=;
-	b=WWtF1oP+5IJ5ji8WmW3wyg2htk+yID7G3qytHjKED4M7T076LpTwuVXix6WoKgDrhkTDbI
-	oypej664NHtqdJvowwzHxgUJIGozAxJu4LPvdW8jl9IT4W7wXuWkMcvZDYUX6XvoED7VpS
-	j+VSVLWt5unH/8bIdZ751lBCmrtGlns=
+	bh=yhedn1nWVpk6eY0lQDFrQl+6Hy69xfRE8zIhQy/AQuM=;
+	b=E7MVndNX4kDSw/f4ICioTPn4ML0A7xGXvFq3DfUj8EVLBcaa0qWCIjzOzgu6c5cHaDz0uz
+	cpZCfB+bbhyMY3WqYpH2ke+mRi/nm02YJY5vCBwC92hk5JAUMraaQ2TMMWdex9DdRqV2kq
+	dJqNixf6xKq0rmVtg613Gjtx6zjVpCM=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Yd47jZSn;
-	spf=pass (imf04.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so5612095f8f.3
-        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 12:58:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795985910; x=1796590710; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EtOP1vdwfxryVb/tJEfCPKft4mqde4nAMMOSFL6/wvw=;
-        b=Yd47jZSnzrBCHLZ+To7rScTzjwsEfuCrtlQdWiZC9JrcsQIxaUxBk2ziIQ8e1WsiOW
-         HOYZgfJLm8DGrNQM2UODYrgP+vFUxDsrkgSELR4kdYWbt4rUz2j4e9W1X70YPWnxvkMa
-         Ip3uK6qjqHycftGITCdPFWspl3egIsPP5ojH666CdV2SHw7M60LhtDyLwJSubJX7bxip
-         zYe9wyuwcC8m/bvRoczGfJweCcbSkr2aAYGJhVXZ88m5tK14WQPiQ+8XTaR4sFgv5paH
-         RDbLBjK5qtg156uzOpiaRNlG+fDi+yQcHZ+89imtTn/DhQbauCbYeYBHMwFNt8irrynj
-         VMQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795985910; x=1796590710;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EtOP1vdwfxryVb/tJEfCPKft4mqde4nAMMOSFL6/wvw=;
-        b=fVeC7u45TD8cm5vd+2qK/9yXl8bZMz6wrNrrvSkH2DV3mRD4WxFWPhSNP7luZyCvMK
-         KI8FwmWZbohR1t4NvtrbufUBqnqNvsLim+AJnxghtQVToSeJSdYN+57J2zQpe8uS5ILU
-         02LC0BFwzZJdmu8Gx5LrrC06iJ05aVfG2TlZN2LvPf3GvKg04O5QPtEEhaaL80MOwszE
-         DhUYsSikTY88qMoY4OtbQ78yrLNpvIosvPjJ8gHaWnnpUMidTP8k3NeNlC0GZii0IpRY
-         GijornFOcLPUErNKiNgTnA+jGMWTbfIMkil0UrN+LywfLGo3RV0ACJPRpMExpHlvHnmk
-         LlCQ==
-X-Gm-Message-State: APuU4Z/++wX88z9/J1T/7iLMe4qRaFRFfN4+OD93EnCAXfrj+kcPsuaA
-	PuIwAIzUmiZOfiJvbrWKspzpZMKaFA7eOwzlgldlXFJEoDvy8IWjLAyI
-X-Gm-Gg: AZFdTZccyqgNCTsC3XbjdphxGvqjZ1Xvt/MTsoBPgFpY7oPhZzv8P17sR4hXRFbG31b
-	LQTAlKa6GxP5N6oQiPpfdYDQ18Ie91/Qy5KXHWVWqbyeVPzUaKX0tlmFePNZtTGl4g3p5mQcyul
-	Ry9p8Cd5HYCMfXsTxVs9pBw45nsqwmCJpvYAkTtIV6EQ92T0EDCVtzZjSP3CwhRyjsJPUhC4okw
-	+5aYFUnoKbXLqJCiqbIoLvgI2MEgnKCmyoOrp3LLH/Hqqq1IBrl1FY8/aVZTCJaux+GV9ezM/ZX
-	yKaVoiGVCCfHOmcfbHFvbHLxxAVUvjS3pccdjttebVR0Uvlq4F978RQrTdbqcItIbDe2v3sQc46
-	XqMckhMHwJQuO20FwqP+qR+g0kGzU3NlooFzvO8T9CPw4MgsKmqXi+3AX8DMqEKW7JlEfZLFSl+
-	NWcHrjaT50A2t5VAd6DDg7Yh+laVBrSZXMcyB+tLuOXa2gzSYEVsdeXxua3+vDl49h+w5xg6YBb
-	EC80D+dFvghpjlMCdbldSTC7jJT/qLwUeCTXgMzyzUe5Zj3MLGr77Gbnc+ac100J5ePuGJ5w84s
-	XxLrmZ/uYiYA+eu3LdRzVPAF
-X-Received: by 2002:a5d:5f52:0:b0:4b7:adf9:409f with SMTP id ffacd0b85a97d-4b9384f26cemr29868229f8f.49.1795985909477;
-        Sun, 29 Nov 2026 12:58:29 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989e3sm61751180f8f.52.2026.11.29.12.58.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:58:28 -0800 (PST)
-Message-ID: <3593414a-266e-452d-9725-f7699f6976e3@gmail.com>
-Date: Sun, 29 Nov 2026 21:58:25 +0100
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oAuB28+8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7F38A60E74;
+	Sun, 29 Nov 2026 21:03:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237881F000C1;
+	Sun, 29 Nov 2026 21:03:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795986221;
+	bh=yhedn1nWVpk6eY0lQDFrQl+6Hy69xfRE8zIhQy/AQuM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oAuB28+8Q5GpcpOFuKof5huLl5X3PLEonNj4S9TK6YwPneBbO9mlfSJxJ7QQhYNq+
+	 B0lzmBVYZA+Ct+SUIJFBDqsdWEqVo57avYjraX2kICl1L53IvmRx+Bkl/HkF4PfATm
+	 O+VKXL+u4PI39srnYWN5kmypyMVrVi8eR/WjDVpM6Op0a/GoS8AhldzmOz81khJiWL
+	 gDjz4MkRqCGajP+uwxf7ZUEtjwLl67PRM+/1+ulRx9IsYjEPNammz6cwHUpXpiMoM4
+	 48Qv9D4TC60qIfhcMoS9ksHBsb7Oc26ISdk+9QhEt3c3TWpFNX+8jlJgAE12MUA4UI
+	 jQTqiWIJmN9Vw==
+Date: Sun, 29 Nov 2026 23:03:31 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/7] kho: Expose rejected handovers that look like
+ cold boots
+Message-ID: <awyTI8AFxYU2YF0D@kernel.org>
+References: <cover.1795857773.git.chris@chrisdown.name>
+ <3131fae711e7e2350689ebf4dbf5cb8209625cf5.1795857773.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 18/32] mm: consistently check MMF_UNSTABLE when populating
- in CoW mappings
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 21A8D40008
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3131fae711e7e2350689ebf4dbf5cb8209625cf5.1795857773.git.chris@chrisdown.name>
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 1F150C0008
 X-Rspam-User:
-X-Stat-Signature: 8hck8m5ck1i6wnd7fsgw7c95ap1qqfhn
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795985910-620745
-X-HE-Meta: U2FsdGVkX1/NP5wQABfZuk5iOtEryInVZOh97Y6u5n9oduSOFdZjmV6pMGt4T6gPgwKXD5xTw5UjAX5zvBB9QUtF9ZKHdSxbOPf/EUTcVedJO6phZPhHJr4CNLlELTLXjjwhKNhxwaEzHyt82WyW8Uuq+Hh9gZ8DUjVBJarm8OCjK5+dG4BuwEZzPbs0LXzj6iYvUM8G811w0OCYwRDWrWSCPV1oshRF5vFL5ZiUMZD9OfV+YHP9hbB8/I59uX5khVxveOOlF9smYpow74es8LUwz5qVUk+JHKGR7niOiPt61t5UB7ww/hVKVc0rITFsMhRdv36rSb/yjzd03KiUY+ubfjvTmVhgDfyENyUVcR9aEvQxNlxUBMBlCyUQfNJ/XI+axFxrEJzup0kGyJ7S1buWRtOsT6QHIT/Rm2HfLMqSlAMVm9oq0/CRbOfDj0uCyFMXGsmwBZd+Z0AFS4IB6mdOaQNyhN0zcQvdrrBN/jFeQtfxayyTV0+er4R8gaG2oEmk8KO2cVXUULJ7f1z3DTw2bO3Gm5KWdPj+GZTI89IZcJzOGJV//COkdp9zkXlgqF9e5s+IHEgRkuUrpn2NEGxwaMI82bM0McUHpDR3kW6rNlgm7jdO4I9WGCxTor0LOli5rF05QYleNp/j1gw3cs8ON8Q3wqourve4F/KUODncjhBmx1gEnHiY3gB+ukLT63UXBo53KlV/K0FIfY51TifjVIsNJa9Xs5nfXhwgBcfQuXy7ADrSkjwBdd/5Jlq/4UP+l6vXQaQ5CEqxwEsIZwpjB9bn+XSQ8FeL0bMYluiZABSINJDoI9qNZiJYaG0aWQ7MMAgHM1hw0+AvWnF2/agkedB9r4sHEJJwWOFN4ZNC39gxgmfBRLvDFLKBpW/wQczHXOxfTx5h/mVpM1mvcx54jlBMxmahE1jMAboFcPk6vcN1tXU1m0Q2/E+XSZdw8dIneJWQ9Um4Ww2N1ug
- rIMLZF3B
- MtDo8WiDuwncgZw/rsIAS6ZquEd+Vo5+nUjYppgRYxvoNElFjCGLARQR0+aivNhaHN0dcDXOMN7IRSybP+aFXe77dKMlshKuy8XwLMpgDQBnw/OgZ3kv/BFIC6hp7iITpnPePUfen+UqiV5wiw5+lgmdHjLF/MAu4FIVJ7tMjQ3H7FnJ3SQrtsjPEiglqec3JhReJ0tL2MD/eSjzsdTPUGGxGXovJNtinWlRlN3cUmrYCPPaSgH6KCste8PRiznL+bl4hxawocDDzVNwT9CY1i34rELD0t7yxDkXi7pZEh4j7pUM59cCYu7oJb3BwgtDWMev5Wg2+dTi08/bfGLIx6PT3qEwPeSXOPtDUAnUlapPt5FNecOrxTdWCL+NMeuCB/U/pyjJxSEKY/9/Xke0dlUNpqrcUS4Y5s1jCFcP/yTdxla4VFQayXURtUFtNp2ajDywYv9LmClue15Y68K6/b87DfFIDz9OTjmzchtIqucQi4oMpJkMFsYyIPzTmWBWnQDAge7jMhmb/W5FH/tTnB1rkrW7oWBNFsG4oJk/cJYDvOGe6GY79qBasMJAF+DZ0tzjXjorujeu/PdP2xh2RrEVRNKFKB1dv9H7ZecD7/BUtDZOUbzGesP2kXWqcZw9dfsPlHjq0J7iUIplm7gKVqqiWUWPT3+tns7hA4ImLLVW5dF0w0E1EE1FTdkm4+W6xjQuskndBnG+BBOY0xOBPp3hiRoCULgYcwWUkUFhLfRtO3Jz0DtyyoZmbCr4KETpk6DQ7upzZzpa2spQf4ISBpiYOpEKZ3jxtWaAzGcnLbmh1CUWSY5dAT5as7MBUr6u6lsKy
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Stat-Signature: x8fmkhpjip7opfyjpuygm4wo9qq5dqqy
+X-HE-Tag: 1795986221-539984
+X-HE-Meta: U2FsdGVkX185s0ATOKRT8BPqknZcxS4KLJor+GrgWq4hzD3HdHzIQ492klKYU5N2Uf98SKJtDpYm09gKldwCIkVADAOQi3vbEA/I4BVA6LPWlV0jKpl+nGer9wXvDdziQQ0ORvMdWYeSKAHobKkn3ym1nxqbJYZee14R+COihyyrcY+8HsEuF2TcakMBCNq/dDPVDvisjHBbGwZMoGIBsCsBDEysF16mk+GbLVW5zCm2wa0H4wbOBgtYLO9szWkNB6wfiPZJ4g6aJkAQtJD8I91ODH/nc2YfuIRXvzdT0tk8U4fdOlMoFinww7ZXE18HN9dyHNrv8DlrqsG6kzKT+zx1vTh14GzCbuqtGYn8Ys05tINOVC5s0nCi57iaE7+o33OL8sNskEZCKlbVbK+KW/VzB5GDZvii1RcZrB8wS1gG/sublW2qlQYeKbkDANalm8l6x356uELwtZuaSBQpyGYPZddJGWg+ZX+pJeRpiwsDRoT1sQYSvHzrrkCQNVmqI8GZ+acN30jp3zv1kk8TY9L85yfDLto1bCDI7t44Hx1LpVoeI87RxdRr6xsjcZ13k4AA/iDxZAfA4ChMT4FFqWir/UwxbNpgyXqlo1uXCC8fWtI0Ww/nLbnt94R0AZO4CDYrukRnJ0/r1Bf6Nfka0CIOsKrmFolcXGpPC4kOBWiK4k7A6TwXLzNuPIz/BUwv73KjMVhs8Rn5NEgPJDxzdkqcTAxeOTg2LvD1cq29QO0V2SHRxREOXZCOkk7B4ejucRjGx3+jhQ0OOWJZJcJQmI+J8njacAtA6vjZQ3a6y7ZBpPxgoy2+ThOZd2s7dLnThipLObZyqiMfGOo+bN2TQVHeyz33zcISHkAaViisl0+TPIsYM1x5FYrxABzujF1ZveP/r8ztgstbWdeOv9Fxmr/GRDVQ1ZKYXVzub7y3CUkwFAzUbXFw/irH/nthCLXqHQPS66F/nQLhK8ZEZnN
+ 9UpARouz
+ kWRFaZzVmKrE2nwecATJzDMZ6MuTPlA8+HUP1jV0jhBSQvBR4rMIUcRVn6pzG9+R3L84m5nCse6jrVWzMS6Pxgx9XLN8zkoLH7V91rJPS8zea48YAGGu9N2LzctwXy8svzBI2KC9l6DZgj2DoEq94DcoYo/OID/JSZ2y/tZyuIneR0faNCynTlS8bQwsFM69ZEpTVDnNjGh8f298YRF7DI6RcT2FLjwbyGYUgDH9pczKzmOC7tVIDbeWHpiLgsWtmtx+d+iWMmL2lsWAYyHjoeJcLbGjUNhkfR9heK1dTlMrb5r71m8ZuWsDUZZXS28CNfcg6zJhYAipvxv4FJ93rqI8oQk7uWwqF8tXM/vBDu+fSRl/8VMNCKoZgMTjJEEY5wf8ViAUgRWLnQWDz2eQSvOSMcsnsy7de322K958V5ygr5CqNUadHWpXF+1Wp5wJbn6aHoVkSWWPaDZsBCYJ5Qp4wvXef3CVj3kXJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -173,52 +102,107 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> The OOM reaper and process_mrelease() zap private mappings of a target
-> MM, including CoW'ed anonymous folios. Re-populating these page table
-> entries is bad: it will look like a memory corruption to anybody still
-> accessing the MM. For example, a read fault could map a pagecache folio
-> where the process previously mapped a CoW'ed anon folio.
-> 
-> We must consistently disallow populating page table entries in CoW
-> mappings if MMF_UNSTABLE is set, and we must check under the page table
-> lock.
-> 
-> We are still missing checks when populating empty page table entries
-> in CoW mappings in:
-> - filemap_map_pages() (fault-around)
-> - do_set_pmd() (fault-around, MADV_COLLAPSE)
-> - the vmf_insert_*() helpers (fs DAX, drivers)
-> - UFFDIO_COPY, UFFDIO_ZEROPAGE, UFFDIO_CONTINUE and UFFDIO_MOVE
-> 
-> Let's fix it by adding these checks. To avoid duplicating code, add
-> vma_may_populate_pgtable() and document it properly. Also extend the
-> documentation of check_stable_address_space().
-> 
-> Also fix the check in finish_fault(), which must really happen under the
-> page table lock to handle races with the OOM reaping correctly.
-> 
-> After reaping, populating page table entries in CoW mappings now
-> consistently fails (e.g., with SIGBUS or -EFAULT).
-> 
-> At some point we should probably consistently just use
-> vma_may_populate_pgtable() when populating; also, we can think about
-> checking for the existence of an anon_vma instead of checking for CoW
-> mappings. We should also make __oom_reap_task_mm() check for
-> vma_is_cow_mapping() instead.
-> 
-> This has low urgency, as the target MM is about to go away anyway. No
-> need to CC stable.
-> 
-> Fixes: aac453635549 ("mm, oom: introduce oom reaper")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Hi Chris,
 
-LGTM:
+On Sat, Nov 28, 2026 at 10:27:38AM -0800, Chris Down wrote:
+> Subject: [PATCH v2 4/7] kho: Expose rejected handovers that look like cold boots
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Maybe
+
+	expose handover status in sysfs
+
+> At Meta, our rollout needs to stop if the new kernel rejects the KHO
+> handover. For example, if it doesn't recognise the handover FDT's
+> compatible string, it can boot normally with all the preserved state
+> lost. LUO's incoming/state reads "none", as on a cold boot. We log
+> "disabling KHO revival", but our fleet collector reads procfs and sysfs
+> and can't rely on kernel logs from every host.
+> 
+> Let's add /sys/kernel/kho/incoming/state so the collector can tell a
+> rejected handover from an ordinary boot. "revived" means the kernel
+> accepted the handover and completed the preserved memory map walk. LUO
+> reports the outcome of restoring sessions separately.
+> 
+> KHO has no sysfs directory yet, so this adds /sys/kernel/kho in its own
+> file, kho_sysfs.c. It is set up separately from kho_init(), because
+> kho_init() returns early when KHO is disabled, and a rejected handover
+> still needs to be reported then.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+>
+> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+
+
+> @@ -1744,6 +1745,7 @@ err:
+
+/* static void __init kho_mem_retrieve(void) */
+
+>  	 */
+>  	kho_in.fdt_phys = 0;
+>  	kho_in.radix_tree.root = NULL;
+> +	kho_in.state = KHO_INCOMING_FAILED;
+>  }
+>  
+>  static __init int kho_out_fdt_setup(void)
+> @@ -1981,6 +1988,7 @@ err:
+>  	 */
+>  	kho_in.fdt_phys = 0;
+>  	kho_in.bootmem_phys = 0;
+> +	kho_in.state = KHO_INCOMING_FAILED;
+>  }
+>  
+>  void __init kho_memory_init(void)
+> @@ -2079,6 +2087,7 @@ unmap_bootmem:
+
+/* void __init kho_populate(phys_addr_t fdt_phys, ...) */
+
+>  unmap_fdt:
+>  	early_memunmap(fdt, fdt_len);
+>  report:
+> +	kho_in.state = populated ? KHO_INCOMING_REVIVED : KHO_INCOMING_FAILED;
+
+This is too early to say "REVIVED" here. 
+
+Although the state stays REVIVED unless we overwrite later with FAILED if
+something goes wrong, I think it's better to make it explicit there.
+
+Maybe even start with FAILED unconditionally in kho_populate() and only
+reset it to REVIVED in kho_memory_init().
+
+That way the state starts with NONE, then if kho_populate() is called we
+know that's a KHO boot, and from there it's FAILED until proven otherwise.
+
+This way we won't need to chase the points that should reset REVIVED to
+FAILED after kho_populate() or check the current state before changing it.
+
+>  	if (!populated)
+>  		pr_warn("disabling KHO revival\n");
+>  }
+> diff --git a/kernel/liveupdate/kexec_handover_internal.h b/kernel/liveupdate/kexec_handover_internal.h
+> index e9685e1ef6d7..b559f5d43116 100644
+> --- a/kernel/liveupdate/kexec_handover_internal.h
+> +++ b/kernel/liveupdate/kexec_handover_internal.h
+> @@ -22,6 +22,14 @@ struct kho_debugfs {};
+>  extern struct kho_bootmem *kho_bootmem;
+>  extern unsigned int kho_bootmem_cnt;
+>  
+> +enum kho_incoming_state {
+> +	KHO_INCOMING_NONE,
+
+This one is never set. Can we stick an explicit state = KHO_INCOMING_NONE
+at the declaration of struct kho_in for clarity?
+
+> +	KHO_INCOMING_REVIVED,
+> +	KHO_INCOMING_FAILED,
+> +};
+> +
+> +enum kho_incoming_state kho_in_state(void);
+> +
+>  #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
+>  int kho_debugfs_init(void);
+>  void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt);
 
 -- 
-cheers,
-jose a. p-a
+Sincerely yours,
+Mike.
 
