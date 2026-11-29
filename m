@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 969E7606A332
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:16:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7784606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj0McRD3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcgU2FTN
 Received: by kanga.kvack.org (Postfix)
-	id BD4686B05E1; Sun, 29 Nov 2026 05:16:23 -0500 (EST)
+	id 14F076B05E3; Sun, 29 Nov 2026 05:16:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B850D6B05E2; Sun, 29 Nov 2026 05:16:23 -0500 (EST)
+	id 0D9DD6B05E4; Sun, 29 Nov 2026 05:16:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A4CD36B05E3; Sun, 29 Nov 2026 05:16:23 -0500 (EST)
+	id F098B6B05E5; Sun, 29 Nov 2026 05:16:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 847F16B05E1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:16:23 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 208D4A05EE
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:23 +0000 (UTC)
-X-FDA: 85487751846.20.FF2B0DD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 6F6D120002
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:21 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mj0McRD3;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C85786B05E3
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:16:44 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 43B0EA82F5
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:41 +0000 (UTC)
+X-FDA: 85487752602.13.10B120B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 6B35680005
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:39 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fcgU2FTN;
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947381;
-	b=jjRNo3m7Cv9E9a0a/CzlmuwaSIYWq6J2J0cf+ulTULOwPDyq8Uz25vUoGqTdN31WCZ1nPM
-	4aXGMVMxqc5PcxJZK2a9KrNsf79y8ql8vAO13qKGQpGv7cmJHUM72NyxR4JJpVIadbiBhZ
-	lRg4npCiOe+VBiPN0DsPcKbEHuUKxT0=
+	t=1795947399;
+	b=sZ0LQZdIXddAFXTLag5bv8Rhgvtblf78YxGeD3q03qevsv2CNUeRk7QsGqkuMbjrL0L5rV
+	Mtolq3UaRYg93m5/LgZMxz2Y7SFnk1E5MDiNaXI1XLBfVIOKAKTmsQW9FkwoKIHyjRaD8z
+	Klsjjl3/VlF3a38MzkS17f0ljQqbk6I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947381;
+	s=arc-20220608; t=1795947399;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7SOLWywnS1YGYszspR2gepWpPyi39NWjcMWuYou0e2o=;
-	b=PltOGtsQ87A77suiO7sg7W3lXyFMjXm/a73UGszJsIbQOcL02DHYpT8JdEq1dweKlDlIA2
-	anY+MWr7TcV2m6FceR0/whCI4bR8qDKNoS5AMONpjEPBfTqECUYCml8m2bcCYpjWbuVucb
-	z/KpRZRxAt5YuHe8CUlvfbO1jcoBVTE=
+	bh=zlGpAs4urz2HHLNzM2+ms1IEwdLG7JDtS9OiHTkWYI8=;
+	b=UgJyxgvMaLU4WURHOthmr2KWzcofiOvKBRVV8h477Yp3ys/QA6Y/2xq3jvAyNmPMyGkL7L
+	S8MltnoyHvmIvkpKFtu73MXJXnWjvd2FSKES/6FVTck09ko6C9dcJHLq08z6eUSsdNEsDN
+	/Dslth0JHV4oPTcssaHQ1MIfHvUllLg=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mj0McRD3;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fcgU2FTN;
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 14221612F9;
+	by sea.source.kernel.org (Postfix) with ESMTP id C44574196F;
+	Sun, 29 Nov 2026 10:16:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBE11F00898;
 	Sun, 29 Nov 2026 10:16:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FD1C1F0089A;
-	Sun, 29 Nov 2026 10:16:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947380;
-	bh=7SOLWywnS1YGYszspR2gepWpPyi39NWjcMWuYou0e2o=;
+	s=k20260515; t=1795947398;
+	bh=zlGpAs4urz2HHLNzM2+ms1IEwdLG7JDtS9OiHTkWYI8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mj0McRD3SkxhRZoZXzSqv8IA1JaFQHV4v1H/z/fC9cPN9M/FV713iW0ORDoyFGxa9
-	 ZEkQjgPybBcYtq/Hw2Qrldc6dQzi8Rwjof0HifLHZ3PqfenYreRQXPx1CbhVq1YfAX
-	 Mtfi0kk2LyNa/9kErcIQEjHBQM4SzWAwwwYwBQGygRoCL1vc4R3SVpMVJ4G0ty/xhQ
-	 02cRpScnmeAjGUs//mT/IHcvfAdxyG9wnwQssE7Xto3u5fTbhGFKSQS1XE2vwSgROc
-	 HQyqguWdsDkyQZ9sm2ExuLUtHc9ihQDQYqjSHFFvTvzDQzVrnR+f2xM89Mok4ItTqT
-	 A0seUq2SeaQNQ==
+	b=fcgU2FTNXXyLJ9KlW8+koEAhK4WZE1l8KXt6Kfy0oFYR3tWnd/a2QG1widbk4TZtr
+	 /I6u6iRVq5ksojfAcCyKL1yEdfzCwAsalSIyGylzYPQnGOkMPuVI9SDh1mUCv7dCc6
+	 FH7sOsDaLH61KOFBpYhyCghPvGSD/zf2cUnYDMgXWKIGOHrTC7F9nbN7ub8UnlvuNE
+	 xxgLE7cvbJLb0vmLanxrJd3KnYlISo80gmHw8IO6vSS1+bMhl62m1wR2SombefiOCa
+	 Z/4cf4V0oTq1Oua3qMLYX/88vBgV3kEQcdsgroQeU7InpiPoMVqHz57E4zcbACjTBX
+	 giG/S67Bu+i7A==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:07:01 +0100
-Subject: [PATCH 30/32] mm/migrate: fix KSM oddity by checking expected
- refcount without mappings
+Date: Sun, 29 Nov 2026 11:07:02 +0100
+Subject: [PATCH 31/32] mm/migrate_device: don't collect KSM folios
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-30-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-31-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -117,29 +116,29 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5312; i=david@kernel.org;
- h=from:subject:message-id; bh=1yX6k9D4lD59saFJIWFNqSw53skOx2qPMb3pvSwf//4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rxsbwO961blPD19yTtt8Uis9eeVXdTjzM2YXh5n
- /u16OtvHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkrhHDP+U+xqmFO6yjJyhZ
- H/PwcDh7rloqppf764+bGYl7w5bz7WFkWBHLKygSfyt/yYWCLZe7Tq87Xueq6XBrXaHeBCmtDY+
- LGQE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2628; i=david@kernel.org;
+ h=from:subject:message-id; bh=BLfe9onF3oAU+UID3FNzbdsyK/SCyd41Rqu2586iBlc=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rZCr0/einO/Or0TKl99Z6qD/5/3WalHlh8qrmky
+ /+CnsOMjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACbSKs7w3+vErLOsUp6fzvpe
+ 4Zv6qudhsvG+Ste/a6Xcp2xKOmfIt5DhF/MbD551t+Y/c59UmfD+fKB/18vL+2Yp8h+99Nm+YYe
+ oJxsA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: 6F6D120002
 X-Rspam-User:
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 6B35680005
+X-Stat-Signature: hiakwe4zokdqgx6ntqia7kmxncq1ptht
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: i4kmrfxukmes9fqyar5tzorr63mgepr6
-X-HE-Tag: 1795947381-616060
-X-HE-Meta: U2FsdGVkX19fJ4g54NnSXMndyGkNlc+5dHRVc7LxLnAv9EuWEgVjQF62AJq43sI5CDAKDt1HxW/LC0dFvGBi6UeYIHLi+26KcB0RkyYm3w8d1nxdGy4nrvHTI/OBZL+l1rGQCW+M2tUxWUN92Smz1TLPPzgnHXFcrB+3slaExJVHrk/BX+vSIIH2yrfbofEax7J9fjJCGppFkyZemZpjBcXrAT6cr3awjLt4KE+mo8of28sazVJQaO+ZQCCCEnV+fesp5XRFSCNTlYjfD5wBRbfN51J87FIkj7tfFsF3uO/4Xv2FxMZm6dPDS5Ookh1rFIaiBgIeZcPo0iL55DYPKAoyoMZ3RxB0LLbXLeZ+e0N6MslveO/W1HwiwFZ5IB4zbkphMn4gjgtdAYxatwXmSd1gRabfd7jF+nfnUrv0I04eMcxPnjp19yvpSjEY2e9FXouXRZkIyCh2P/sXjQStiLtunHk88wNuPzY4ceDA3cjaEfuJqMqV7xIXj3QqM5iNNoIcvybR5LHDwc8Ru+06FqPi/2iWi67Jidei4iymHDBRQWPA7yIMnbxZ+IPN2Y5RF/gl7UN/orzNN+VjiOjcjRReG2teWz203Y5L0+giOMeOgcBP+8Ii+oWt2crr/xu2I6N5XH2hkezdRud0ygj4GPUv0dMtRmxYdYTjTI1dIwwh3QchpwQMRynwTEAKdD4aXzplYfWONWmohEFsdDTcJDR5bhBXYtBoKu9jcNXMdl9d0nAzYG9P414MD9TgWuCWKeeQyAv/n7FiQMYBFk2F0+rf0uXhlBepwJ9jsLan6bSBlm+RnFAResjg93vYAIDf3aspuPgv3JV/tIXsRgGJZtUz3112jJurS0M0tf/VltY2P4KGkLBX6gSg6I/w4RBgGSPVm7o7uFEgruQFkka1LAW7wEVK2BgpEfgnjlly2Y++rEogESVTf0hIo5ZZxxGP5XoBErCmJEnXnxG+j6W
- e9UoR4Ut
- g3zYqMBuIAyEJ2GGmY+ZCJwhwD5uianZDUoeUZth8+LxdnaArKWxX3zAA8Dae8rpedJGn2fhiKqa7KbqAOeGTxY/TesPbvp8x3xoehe6oXAL/45KcYviU+XXeJKNzM1VWntopjL582lWRMx1f8mKxIF4sqrSgFVHe76A6ArwOfWKwZiZ26jb2preTFJCFWnskPnlR0WQO+CUnFHbthhiqbURzoF3IBOu5VJBb6CirnVeu6WP51IxXwQQGr6XU5qtI+yudTGldHSM3mO4G1DNhhOzjNWKNumqDAMsNoD0Rh8n5x9cVnXJ+0XPp0iWYKwa8jcmyI7zYcaCUhTXM1QhFgQLsFCk5Z705feZmkCwq4XHLpXbrayoiDQ9BS8HEJIeeoPorP2eFMhOgV3Wf39eTqna3nCYko/WjsuaP9vwkRb+zOPuxzI0HkJM95rDU5bl9zbzgw1aTx45lPI/zxjc8KjFe26AGVg2qz+OI/YF/L659OXPjMwjYXtOinR+Fjo7gPf4RqgYkUnulSBBMNZR2J5grkgPjUoiKDoyT
+X-HE-Tag: 1795947399-144041
+X-HE-Meta: U2FsdGVkX18fC4Y+vCoZuJr+yLr/6mbfPYFXtQb5sHqzX5RzHRGICMKdDJbiwjV5OwMqWRQ1Rru+30YMY6zgg1AOWTWvaqmGioELaR8tfhHYAu4d4P4WDXPTkZMdaGvvjvpT6zq3pH8zXjrB6Abpdgix5H3LEAJ0pvRHZER2WmwdnJteL+/RUqymFTlJzlxksIjBkFUwAOVQNSlg+rpaCBnzTo5oUTM2wJlDK6GY+Juxxovs1LqmC3+EUs8GkCIoL/9fUQ3tMhvmcXX+laE3y/QJi77fvDnSamJow+t3Qth/gZutcmGZv3s96GfRpmXKXuEoqTWmnJs8WJWYCAsOQ8JhqD6xDl/Saanp8pBs2Jo8HaRylnqEMlfonG2RHOCPiCkwxlxI+tnacP5mIi4yn/Brpleo0oQBs0oUHsO+S7PRYrtqjtaawxDDsgPinARQE9qGafQINbmnmnstCCVaeKZWb8bbs4o8lLj4wZGBiKcoa68N5AW4pNFsrRHWTq1LUyRkocGHBpSc7n9DRfTm+0KJNeBzq7pKrc8221lGq037LFJZdG9FCXnhL5+pBnWixuEWMlca1RhSJ0AnVXGPqxMZ4+hO4/jY+0pwyIrxBGOhCb4ZI/2kJruk2NJisaE+ntVxc6UmWI+3wcSxh+4IKMV6458pEpq/cvqizYH4KlsYgtYpppBo1pztTVEqfk1rfhhtCWfSNfGJtOoXQ+6ubHJc8cJdF6Uby84ALwEKpuTi0NSzCufdaCFmZlDpPqxBRiVB/zoQkZzeoIESo5gcyelQvHW0j93Yt3t/AemTvbBzsDMPJnMUOe/XNmvaazZG2+GUJEPR6ptH6cCQvNIp4gInguNwEsS1lf0jFmHsuEU3aS6YHvHxUApBbNBDv+HgkZp503gpStyHXVRU0NZW2HSryeWGoYKYhuUOKs9nnLKvpUYN/zrTscF53sDM1E9ec4Dl0RPK9XXxjeukFQ/
+ 9ZpsI/Jy
+ CjIuS7SeBBZZDEd6bT810mLS4hAySmidIpnfTCskfF0wAV8S+3cGC9osDzChtA9D1MMjBlqtZF2cSP0CZR35WQuSMECldU8MD7WyjrILmyHtM3nL6grXxfN+SkUVYQXdcdy3nfv0PsBcw2rr6Jt0wx3wY2q3BKgyQQkPmDnIxn6sAj+WFwC822on3Z4W2U6CsYzW6DgjUJQ1myuhwzHrTcu285YBnIUO45+aK5yzfW7E1t67zyAqd9r5M78kqXcHY639AkGSFly0Z6ITmimsr0SJK925Mk7OyEDy2eHnnCMJdOnhXTMMt0r7ZB46Rrr92kJ9KF38R3mi5cTsbGz6Ku/oyqurnbCnYvOCY6Z33fhfTUBOJ026YOE+BGBZSny/IBy61EcQEtfaFCvgR2UvtDPCqqH+rSJbvKL/tdf3ad68DO+RXbm8MDfpdOaDdU3sB0n/vv4OEwHKK9ASa+OqM43ix3nx/OwvKO4tY+rPN79sZgetd6iAdA1vNPh60BnoXd1GvqD4xg0J4pg5vp/4CXQPxDv3iJbNUShId7KXbjvBy0sE2J9YKiZu1PaOzegFPoDlqxDMbLQPHI0ZxNS69kGiH9g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,144 +147,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KSM can add page table mappings to an unmapped folio while it is locked
-and getting migrated. While that is completely inconsistent with
-everything else in MM and should be reworked, changing that is a bigger
-task.
+From: Chris Mason <mason@kernel.org>
 
-When ksmd establishes a new page table mapping, it holds a reference on
-the KSM folio from stable_tree_search() to stable_tree_append(), and
-relies on migration to back off due to the raised reference. However,
-__migrate_folio() considers the mapcount as well, assuming that it is
-simply 0. A mapping that goes away after the mapcount is read and before
-the refcount is read can hide ksmd's reference:
+KSM can add page table mappings to a KSM folio without holding the folio
+lock, and only makes them visible to rmap walks afterwards, when adding
+the rmap_item to the stable node in stable_tree_append().
 
-                                         refcount  mapcount
-    unmapped, held by migration and ksmd        2         0
-    replace_page()                              3         1
-      expected_count = mapcount + 1 = 2
-    write fault, COW                            2         0
-      folio_ref_count() == expected_count
+migrate_vma_collect_pmd() finds such a fresh mapping through its page
+table walk, locks the folio and replaces the PTE by a migration entry.
 
-Consequently, folio_migrate_ksm() clears the stable node of the old
-folio, crashing ksmd when dereferencing a NULL pointer.
+But when restoring the migration entries, remove_migration_ptes() relies
+on an rmap walk, and rmap_walk_ksm() might not yet find that PTE:
 
-Let's fix it for now by not considering page table mappings in
-__migrate_folio().
+    ksmd                            migrate_vma_setup()
+    ====                            ===================
+    try_to_merge_with_ksm_page()
+      replace_page()
+        PTE maps kfolio
+                                    migrate_vma_collect_pmd()
+                                      folio_trylock(kfolio)
+                                      PTE = migration entry
+                                    migrate_device_unmap()
+                                      remove_migration_ptes()
+                                        rmap_walk_ksm() misses it
+                                      folio_unlock(kfolio)
+    folio_lock(kfolio)
+    stable_tree_append()
 
-This has medium urgency, as ksmd can crash due to a NULL pointer
-dereference, although the race should be very hard to hit.
+Consequently, we can leave a stale migration entry behind. If migration
+succeeded, the migration entry will refer to the freed source folio, and
+waiting on that migration entry will trigger a use-after-free.
 
-Fixes: 86ebd50224c0 ("mm: add folio_expected_ref_count() for reference count calculation")
+Let's fix it by not collecting KSM folios in migrate_vma_collect_pmd().
+
+This has medium urgency, as it can result in a use-after-free, but might
+be hard to trigger in practice.
+
+Fixes: 8c3328f1f36a ("mm/migrate: migrate_vma() unmap page from vma while collecting pages")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: clarify comment; simplify and clarify description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/linux/mm.h | 62 ++++++++++++++++++++++++++++++++++--------------------
- mm/migrate.c       |  2 +-
- 2 files changed, 40 insertions(+), 24 deletions(-)
+ mm/migrate_device.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index d09173a94e9cd..a8cb634a227d3 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3212,6 +3212,42 @@ static inline bool folio_maybe_mapped_shared(struct folio *folio)
- 	return test_bit(FOLIO_MM_IDS_SHARED_BITNUM, &folio->_mm_ids);
- }
+diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+index c6473f2e5388b..f98ea2291d532 100644
+--- a/mm/migrate_device.c
++++ b/mm/migrate_device.c
+@@ -418,6 +418,18 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+ 			bool anon_exclusive;
+ 			pte_t swp_pte;
  
-+/**
-+ * folio_expected_unmapped_ref_count - expected refcount ignoring page table
-+ *				       mappings
-+ * @folio: the folio
-+ *
-+ * Like folio_expected_ref_count(), but without references from page table
-+ * mappings: any page table mapping will be detected as an unexpected reference.
-+ *
-+ * Returns: the expected folio refcount, excluding page table mappings.
-+ */
-+static inline int folio_expected_unmapped_ref_count(const struct folio *folio)
-+{
-+	const int order = folio_order(folio);
-+	int ref_count = 0;
++			/*
++			 * rmap_walk_ksm() may not find this PTE to restore
++			 * the migration entry later.
++			 */
++			if (folio_test_ksm(folio)) {
++				if (fault_folio != folio)
++					folio_unlock(folio);
++				folio_put(folio);
++				mpfn = 0;
++				goto next;
++			}
 +
-+	if (WARN_ON_ONCE(page_has_type(&folio->page) && !folio_test_hugetlb(folio)))
-+		return 0;
-+
-+	/* One reference per page from the swapcache. */
-+	ref_count += folio_test_swapcache(folio) << order;
-+
-+	if (!folio_test_anon(folio)) {
-+		/*
-+		 * One reference per page from the pagecache.
-+		 * Use data_race() since folio might not be locked.
-+		 */
-+		ref_count += !!data_race(folio->mapping) << order;
-+		/*
-+		 * One reference from filesystem private data.
-+		 */
-+		ref_count += folio_has_attached_private(folio);
-+	}
-+
-+	return ref_count;
-+}
-+
- /**
-  * folio_expected_ref_count - calculate the expected folio refcount
-  * @folio: the folio
-@@ -3226,7 +3262,8 @@ static inline bool folio_maybe_mapped_shared(struct folio *folio)
-  * the LRU cache does not apply.
-  *
-  * Calling this function on an unmapped folio -- !folio_mapped() -- that is
-- * locked will return a stable result.
-+ * locked will return a stable result, unless it is a KSM folio: KSM can map
-+ * these without the folio lock.
-  *
-  * Calling this function on a mapped folio will not result in a stable result,
-  * because nothing stops additional page table mappings from coming (e.g.,
-@@ -3247,29 +3284,8 @@ static inline bool folio_maybe_mapped_shared(struct folio *folio)
-  */
- static inline int folio_expected_ref_count(const struct folio *folio)
- {
--	const int order = folio_order(folio);
--	int ref_count = 0;
--
--	if (WARN_ON_ONCE(page_has_type(&folio->page) && !folio_test_hugetlb(folio)))
--		return 0;
--
--	/* One reference per page from the swapcache. */
--	ref_count += folio_test_swapcache(folio) << order;
--
--	if (!folio_test_anon(folio)) {
--		/*
--		 * One reference per page from the pagecache.
--		 * Use data_race() since folio might not be locked.
--		 */
--		ref_count += !!data_race(folio->mapping) << order;
--		/*
--		 * One reference from filesystem private data.
--		 */
--		ref_count += folio_has_attached_private(folio);
--	}
--
- 	/* One reference per page table mapping. */
--	return ref_count + folio_mapcount(folio);
-+	return folio_expected_unmapped_ref_count(folio) + folio_mapcount(folio);
- }
- 
- #ifndef HAVE_ARCH_MAKE_FOLIO_ACCESSIBLE
-diff --git a/mm/migrate.c b/mm/migrate.c
-index bae9b801d7fb2..fbe12c4cd8abd 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -914,7 +914,7 @@ static int __migrate_folio(struct address_space *mapping, struct folio *dst,
- 			   struct folio *src, void *src_private,
- 			   enum migrate_mode mode)
- {
--	int rc, expected_count = folio_expected_ref_count(src) + 1;
-+	int rc, expected_count = folio_expected_unmapped_ref_count(src) + 1;
- 
- 	/* Check whether src does not have extra refs before we do more work */
- 	if (folio_ref_count(src) != expected_count)
+ 			if (pte_present(pte))
+ 				flush_cache_page(vma, addr, pte_pfn(pte));
+ 			anon_exclusive = folio_test_anon(folio) &&
 
 -- 
 2.56.1
