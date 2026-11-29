@@ -1,94 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 652D7606A325
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:02:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0D90606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIQXSn2S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUp4phcV
 Received: by kanga.kvack.org (Postfix)
-	id D11C66B05BF; Sun, 29 Nov 2026 14:02:04 -0500 (EST)
+	id CC4806B05C0; Sun, 29 Nov 2026 14:02:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CC2CF6B05C0; Sun, 29 Nov 2026 14:02:04 -0500 (EST)
+	id C4E1F6B05C3; Sun, 29 Nov 2026 14:02:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BFF236B05C1; Sun, 29 Nov 2026 14:02:04 -0500 (EST)
+	id ACC566B05C0; Sun, 29 Nov 2026 14:02:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9EA3F6B05BF
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:02:04 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3018C1408D3
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 855A76B05C0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:02:05 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id DDBA41A0531
 	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:02:04 +0000 (UTC)
-X-FDA: 85489076568.28.3AE7D22
+X-FDA: 85489076568.06.302B48F
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 8F7FE1C0004
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:02:02 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lIQXSn2S;
+	by imf23.hostedemail.com (Postfix) with ESMTP id 5114514000C
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:02:03 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HUp4phcV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795978922;
-	b=HeN29Ex9SIs9LqU7SnD9UAJWDgXY8QDZ/OE9D/q2BW5XfHvty97fy1S5RDKO+MyKYtCtoZ
-	8vXqtMANYBcBOsCdW4VtwKZ+K1x7y4c1I1eBB+Fq/94glKHYF4iR3LvgqMLuBzJ64uJI/X
-	QnkbLXpjSMjKyfkAHCxwMFKlZxMv9bo=
+	t=1795978923;
+	b=INyiuUsZaZkIhILCqtJdsfzyVfPyGhmrUUn/EpGY/4h48UJ/tXcaz8deDwPu51jmxb5Dgc
+	KXjB7SoXZKgIFTFACMa+CCGmKWyDScyluTt7lIWdMirO/SvCY+ZlwpJS8NApHi3xS7Y+iI
+	pIA31Rjj2ABA0s7Hk1ez8UiuNklJ7Hw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795978922;
+	s=arc-20220608; t=1795978923;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kX8rFZPLvCSokm18muNDFkpILHAhDvwwDSOtmUzFVm8=;
-	b=zksfFG+ubgAyCoppD8LbhxJMRR5KQiX3XGSj7rKjUGUnthH56ebPk7Gz9c50yeQ3qZo/2R
-	n3QjsaM2Njf/PjUaFGro8M9dJO0B4Ct1oiq4DCfsbUFVemLuAs+md/vSBfkBNhHYiTgo6S
-	BY70/choa7Zmo0bO/M1ry/R/YZQS5w8=
+	bh=gDH+FD14O5Jqqs3e5dRTUJfRO626XlTlrG4ayI3VIuY=;
+	b=WDDSclDeNGOtXxdrjKBjEdCryz8QUrFW7/3xjd1lBHKumlQuM/4Dj6lQfzD2QySLIiFHQn
+	ubzmczYJYAl5TaL6UB2lqcAEWXH9XuXOneRmt+z6FSgPLIfR2/Cw1Jbg3U5aP4n89I6zmw
+	z7JMun5TaoGM1QJTW80gf4LgNoOm6/0=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lIQXSn2S;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HUp4phcV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2DB0661885;
+	by tor.source.kernel.org (Postfix) with ESMTP id E7E5061883;
 	Sun, 29 Nov 2026 19:02:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A30971F0089A;
-	Sun, 29 Nov 2026 19:02:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C0B21F000C1;
+	Sun, 29 Nov 2026 19:02:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978921;
-	bh=kX8rFZPLvCSokm18muNDFkpILHAhDvwwDSOtmUzFVm8=;
+	s=k20260515; t=1795978922;
+	bh=gDH+FD14O5Jqqs3e5dRTUJfRO626XlTlrG4ayI3VIuY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lIQXSn2Sxd3TlWgS8OUbgm5y7+mlFTzcqPfYcbp1UG2Qq2X5EHwEZQYz0pgAb14YO
-	 o17aG/sxlO0p/K3AOwx1Ql4L4cUEPkmMhfZlasCRTn1lwVpbb8fZX4RRZ1sI6YY+oQ
-	 K+KFQ6i/dftuMgxuCpk8J1i8Q4ByM9hEW5xQghp2W5fb4B7Zil/xlWgpfVpwsELEQB
-	 aakYBO8wdXu0S3wlAMTuBQ101DKfq3M7KvDPlE2GR/3nsf7Dak+ZjvQXULO+RZAC/w
-	 8ZE/DppiIfRg/oE7wPfkMQROe7DlTkwmbDAeAJxhW1n3PmdpR3eU0BqsHPVOMrEdU4
-	 IE/4gMBNYI4ng==
+	b=HUp4phcVnpSX0jWOazBo4jLgbh6x39hNz5rhpk/YmwzWtCC2275p7+oCac/MIpLVx
+	 3lKfL0CHn62NVTYFHfJqEXYxmvCJZWIHG6koswZYElr2XlQ8+JcoA4tymCIB3iJFB2
+	 ZQTibFUgWwXWZFByZxHlh+KL7aJ7PI7+y11s7h91x7zJr/a6bDXcxpGAiTcFj4Dyph
+	 rIoC6dTjswLTAgqpaqbYCmWvfj0dQKxcHXx3On6Y82yBoSCxUNKwBg1qTAdPI3OMUe
+	 +GMP62IukU7VWRPCFU+P/rqQjS/zsENx9ZINxsUxN2hSCTEYg3aGt0q7iU2vJ1lMkt
+	 J0ZV+adc1XYaw==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	Aveline Noir <jm5905938@gmail.com>,
 	Enze Li <lienze@kylinos.cn>,
 	Lian Wang <lianux.mm@gmail.com>
-Subject: [PATCH 1/4] mm/damon/sysfs: define damon_sysfs_cmd_name type and array
-Date: Sun, 29 Nov 2026 11:01:48 -0800
-Message-ID: <20261129190152.89889-2-sj@kernel.org>
+Subject: [PATCH 2/4] mm/damon/sysfs: use damon_sysfs_cmd_names in state_store()
+Date: Sun, 29 Nov 2026 11:01:49 -0800
+Message-ID: <20261129190152.89889-3-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129190152.89889-1-sj@kernel.org>
 References: <20261129190152.89889-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 8F7FE1C0004
-X-Stat-Signature: x5trgzmtqud8cerktcbe4beraaerqcug
+X-Stat-Signature: ssunwp1m3ka7j8xc5g9twcipehkxgcf5
+X-Rspamd-Queue-Id: 5114514000C
 X-Rspam-User:
+X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1795978922-204626
-X-HE-Meta: U2FsdGVkX19KopQ+HiRV2bhrkiRfnS4Rug2D8nP+iGwSxWxBEel6hcf3GBYQPpX7aPWjOAXnuGg1bgASk9xa78OoyjjPU80yR2CI5omUoS3KwyqThRTyvV1R6OWNioiTO/BvlmJ4EWGX/2rgRK46KvIHta6bzAtsP1ajpvoizCTYEgG0ttg9rl3mlhYhxSjFY8b+W/SlS9I500IllmG7wYkCQgxRZOM0p51aDMNJLr0FsugoKPDzUm/17pVYYeAJgDqvZJjgLjcucKMAJL5aWK4cPS1VDJlghOh0W/PpyNfoFsznZj1DJDZ+Wq1lqs3OrkSczeHIitnM/RZVFc21zFYBI+eg5Nm3Bek1V/DVqPCfLn/ScAvJu239gUp5J1l3fG/sR2M1Q87goQnHBZpkY2n7el8UBKUc+Gbf5jfTH3sxroUwnsA+ffh0LBuKEwEBiQLN4cKak239d5Uh1sOczhY183u541jwvV2hO5rDZQxTaVVI9Vm1KONopens3yc07aSHmBPOmYcNVAuO4dsymJpjoiMAWG0opiN6D2SVh6Mqzx5ENVaW3Cw3bR3yjNgTGtq8xCs93CQDxWL/IwbLtiga4t7tJOXd5j5I+wO3gaMp8zsdwiuhCKqpVGdF7HEvcQvHCMm4kxbd1l++GUBXajDmQkOkiaXH2riWTRWztwKZg3PEUItbqZwh065NcTcz+OhvZbXoX/8ZfQKNYm616NJwZdiyobClYRKZ4IIRI8uoHhpSKHVSlvjhE3u64SukK9iiQyA4xwgluBFu6ifNdgB3xFXqQ/GuiU6endnZf/JBx1iwjSCAvsP/mN/WiLErbPXZoDBJ4cPk8AZ0OCC82YNyD67S3/SIX5szqV+ub1qNehVuI5Iep08shrPHjBrtT087BXRSY1gbbY3E5gp3O4Py0kEojVXu9qAeAdTB49EhkBmPxeAfpbmQpe9yaV092Xocyz84oyvASg6LLxR
- 7DOCAy9i
- h4lrA/q42U2b5EkEloFyovoHueUm/yD1ck7PrVfveUVmopw9qDm9hsl1m8kqHmp/WCIiqTIlQMrA9asOCdZixYT+NuySlsq5cDaca0BjfS5/c08p/XDupKmF/v2WjORsw51S3IXKm2CEO5FAh4dy/T6ulbBdWnJjtKXWEHUZF+qE+F6qdP3JgCrY9rwiK6wD5/9MqjtwHPcVV82xrQcs68ASi6URptboYNfQn4hBqnpdRQkg4dUn/+VEbDykUVbwZppfAGSi8C7JC1A80nAzGujsi6FM5v3TMonCr3O9b2cW2Fit5PnTcpvv6FDyB4FRcZAhkG3hzvaDeY8zjqyvC9mffruq/oL0v6w511PslNMGFqlsGoe6rXxvA6gAn8WWm1scoA97a19pBEjC/80Qbf39KFuceNwTUthpKDafp9Q3tcN0O+tGxaN2iFwbcogXvSg1vMz8zlTX0yBpFWAAbRbbyqkx1a1CCiQbF5/klaMs1pMK6XCdyK4GOO1j4uYiyrnPcYlHtDrdUo7QWFg8b4EkJWfBiCK2Z3AWtvGsQTFDBso750TmgORhZru33MvQWYX9T3T3TtYRpW+mBb8b9JBAy2Qh7kJIKh1o0
+X-HE-Tag: 1795978923-814657
+X-HE-Meta: U2FsdGVkX19KxKHl6nkJ7ZXwHNSCHW9X+xsiW3anS2DRCqPwPeVaraxsgGSjpWRPyBbMCkn1fyx4cJS1RayQicVnxbFsvRoR3exBNqtBrHNf0fyGRQegTqF+nV4Z4XzCU3eO3PCIPmTnj1i666UvWlNJ1mnP4uK7msRMUX2ZXDnN9QTL2nauBtV40PEJ2JIo5+eMXZm8n9GjSx+Gqi2yfEeMDY76OFhdiBkWOScMR8iqMSZKAo8HmSwRIGhMVyR7e/4CB+CdkQ9JWe00zAe3AF8okUaORYQ+ZjuWjbmes31Sjr/Mgc1xTWAOQ5UwieGPvUidXi8Nk+fNihMfrySBnZbZ+GsB0a/dOzOfx3tD+dpIKmNqLhXFHkJS0NMXgLG4k44GXT+uythk4QZXTzRhX6g3SvbsmAvh8AjmLUYBb1/1Y0YeGOVvvImVdp3r1BH8WaBRn79A31n4uEF1oJl0A9NPsDNBcnBD8/65T7wgeJAYAdvYxNNGld3Iyp9gi11yeIdJZFFPg9PxRWCUm6TKKsUHXnZ3PKN50QgM5qM696iol7+jJDxRhgPA5Ujy5Y0WaZYIsTF+uWQW/H8u8vN3v/k2MVFL5q61kopmWK5JQlf6bQStGYOOLtfpJFcC1wk/uj1ChBScTRrIJ4COZY0KTqKEGfxQ1g95V7ATyEm8Av7fT+QdoHExoyjtusMMnLcBw9VGBDQ8yc9azylRnb6JVGE55fVmVunBRiAsUWBx5pe/szuGN2YRmUtb+m0juqVmtGNZatQCXjnHoRNmAcSTPGzHyzk6OmtYL/t2gdUwp5DN9Rdi2Wq7J+MQk5XSt+GHMz3Fnulk9UsDpskql/z0H872JH9Ee7fPpncZ65tFb8QsgwWvWd7GQkkDMi94xG7aDe56+XoOzE0NHu/s+AXFd5q6eVIHmLuegstvL4G8Yp5K+EzXeRYthZ5NwmbwTxSf3pq+/bD+D0ONMe05hmf
+ L192eCUu
+ 0i7ORSlPDyNEIh4sS+WDUTc7V6WSZJAUQpX2bDD1CA5LLlCC0wi1DHlQsU1hRI62ssEvTjVoLAsmfijTg+8UwU4zZuDXrtyFVsQm0CcUsUwhXhXwRgYmBoPmZAsqB+RRuzhl9sFUUvnDkHVJYqIuOvlXa9MaYx8v9HTblZxq6LJv2Nt7iqQK1ljtQ9Q5HR7xdvwkygwQpsCR2Npq59cGy0SPHF8YVCjuUFp2ieu8pmC+JY6tsgX0QBsTwcWR2t24FXwxIJ5+j+x9oalezZXQkX8iPWrfDQU3Rt/XhCIA+pPlM7FSq/yJKL3IL+hrROgP2Vv5Z88QUJsQhNrHOVGgnr6I7EwgJ8XPsY8ylOcC4iSq6JFJ/tl+J+6ocW4jVqulZJfnL+Uw4H+/z67AN1bkyl5JfYhXqK9nFNB+T1NIMzX0qiicaVqK2OJ8lKNHriDA3QRGMUTsQ9TS6P0kdg0l+XzLZqA+J0BYVd2vx8fT0y698YvDb5uh4nKmIUiM1xxY3GCfb4uWfbREQowM7m2eC2XsQVUy7iWtcnCh4PoqQyB5rWep9SQMNQ7udDk6dx9kVLYaSVylYgjXjWghVtLxeZncM8IY/HLeyuT0Z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,77 +96,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Define a new struct for kdamond state file user input handling.  The
-struct explains what user inputs are for what kdamond commands.  Define
-an array of the structs for all existing inputs.
+Update kdamond state file write handling function to use
+damon_sysfs_cmd_names instead of damon_sysfs_cmd_strs.
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 ---
- mm/damon/sysfs.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ mm/damon/sysfs.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-index 0049aac6ab97..c76063b703a4 100644
+index c76063b703a4..e0ddf4ed5dbb 100644
 --- a/mm/damon/sysfs.c
 +++ b/mm/damon/sysfs.c
-@@ -2254,6 +2254,54 @@ static const char * const damon_sysfs_cmd_strs[] = {
- 	"update_tuned_intervals",
- };
- 
-+struct damon_sysfs_cmd_name {
-+	enum damon_sysfs_cmd cmd;
-+	char *name;
-+};
-+
-+static const struct damon_sysfs_cmd_name damon_sysfs_cmd_names[] = {
-+	{
-+		.cmd = DAMON_SYSFS_CMD_ON,
-+		.name = "on",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_OFF,
-+		.name = "off",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_COMMIT,
-+		.name = "commit",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_COMMIT_SCHEMES_QUOTA_GOALS,
-+		.name = "commit_schemes_quota_goals",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_STATS,
-+		.name = "update_schemes_stats",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_TRIED_BYTES,
-+		.name = "update_schemes_tried_bytes",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_TRIED_REGIONS,
-+		.name = "update_schemes_tried_regions",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_CLEAR_SCHEMES_TRIED_REGIONS,
-+		.name = "clear_schemes_tried_regions",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_EFFECTIVE_QUOTAS,
-+		.name = "update_schemes_effective_quotas",
-+	},
-+	{
-+		.cmd = DAMON_SYSFS_CMD_UPDATE_TUNED_INTERVALS,
-+		.name = "update_tuned_intervals",
-+	},
-+};
-+
- static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
- 		char *buf)
+@@ -2848,14 +2848,17 @@ static ssize_t state_store(struct kobject *kobj, struct kobj_attribute *attr,
  {
+ 	struct damon_sysfs_kdamond *kdamond = container_of(kobj,
+ 			struct damon_sysfs_kdamond, kobj);
+-	enum damon_sysfs_cmd cmd;
+ 	ssize_t ret = -EINVAL;
++	int i;
+ 
+ 	if (!mutex_trylock(&damon_sysfs_lock))
+ 		return -EBUSY;
+-	for (cmd = 0; cmd < NR_DAMON_SYSFS_CMDS; cmd++) {
+-		if (sysfs_streq(buf, damon_sysfs_cmd_strs[cmd])) {
+-			ret = damon_sysfs_handle_cmd(cmd, kdamond);
++	for (i = 0; i < ARRAY_SIZE(damon_sysfs_cmd_names); i++) {
++		const struct damon_sysfs_cmd_name *cmd_name;
++
++		cmd_name = &damon_sysfs_cmd_names[i];
++		if (sysfs_streq(buf, cmd_name->name)) {
++			ret = damon_sysfs_handle_cmd(cmd_name->cmd, kdamond);
+ 			break;
+ 		}
+ 	}
 -- 
 2.47.3
 
