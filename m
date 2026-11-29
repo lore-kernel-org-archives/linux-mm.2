@@ -1,94 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84870606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5ADB7606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IopLFxyB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVJTphed
 Received: by kanga.kvack.org (Postfix)
-	id 8783F6B05B3; Sun, 29 Nov 2026 14:50:19 -0500 (EST)
+	id 6A73E6B05B5; Sun, 29 Nov 2026 14:51:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 802446B05B4; Sun, 29 Nov 2026 14:50:19 -0500 (EST)
+	id 658226B05B6; Sun, 29 Nov 2026 14:51:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6F0296B05B5; Sun, 29 Nov 2026 14:50:19 -0500 (EST)
+	id 5456D6B05B7; Sun, 29 Nov 2026 14:51:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4463C6B05B3
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:50:19 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C4295408B1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:50:18 +0000 (UTC)
-X-FDA: 85489198116.07.517E58D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 201554000C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:50:17 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IopLFxyB;
-	spf=pass (imf17.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 29AC76B05B5
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:51:30 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id B134D1608E9
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:51:29 +0000 (UTC)
+X-FDA: 85489201098.10.C8797A7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 0448080005
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:51:27 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dVJTphed;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795981817;
-	b=vkYyLSQFaQCVHwke+++4kZKFMF/+ryOfYvlWWtxgnxjnypVxPu9+FhBen71HisiwvaOGtG
-	wYMipm2z4LfcKUH3hdd1XhK6btFeeXraO6aBtySYbBtKxvFVlMJ9OXISh5Q4yjte3PTFpH
-	6C9jylKicBjC5o5OznGkwYXKg82VpJM=
+	t=1795981888;
+	b=GD645LuLP88wSU9qBKgOeujJJCng5v09Oea7P3wpzvdhjpKpKVECiz7k2TSCHlahCcaPwr
+	XlXm+GV1WH8q7KIxMVdD3ozFuiu+7s2q0UmYFAMi398/qCZCushnfp724RifUSWH6sc3jg
+	Fq+bJCUdF/e5tvpf1KKiRIZzU/DzQNU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795981817;
+	s=arc-20220608; t=1795981888;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hEaYUjva22uY88tUdEsSoXel3bQogrGzsAzmZuq68lI=;
-	b=8mChNnBoeCXjyLtA8ATCwuI+DYzSs117vBR3SASJQZzX/CxsEri6BpfMkK+CyfK/2KVCqx
-	GoJtfFiYEkTcArW1M2+defkvqIOKADZsAU77rHvRkPShiWz1gjJVlzg9kWhmsA75UzgMml
-	mOncLTdjNY4s1rgqM73XT7xDX4S7o3A=
+	bh=6c681xm9NKrFnVwb6RjHHZZ5E1r97mn15lXSPIQh1Bs=;
+	b=bHs9zNiwfNSPqNx8iqDREMOcuLuZoqHuvZlmi/N+aYVYEGi2ftuGSfAB+ZCnRyGyuywKQI
+	/gplPIgZlWu9/WyiV4VMtRrMDmkmVnlJ9ICK/Odj1VGZQWLXHxBwo5CLUlBJkB+HoL6Tsk
+	x5sMH4I/JQVpaHxk2pQYJcp0SXpJpT0=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IopLFxyB;
-	spf=pass (imf17.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dVJTphed;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BACE46120B;
-	Sun, 29 Nov 2026 19:50:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8435F1F00896;
-	Sun, 29 Nov 2026 19:50:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EEB1744488;
+	Sun, 29 Nov 2026 19:51:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EADE51F000C1;
+	Sun, 29 Nov 2026 19:51:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795981816;
-	bh=hEaYUjva22uY88tUdEsSoXel3bQogrGzsAzmZuq68lI=;
+	s=k20260515; t=1795981886;
+	bh=6c681xm9NKrFnVwb6RjHHZZ5E1r97mn15lXSPIQh1Bs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IopLFxyBRY1D4XyQG/MWX9mShEzirV7W3fHWxlbwOw31IwT11K0WvY2nenqT+jBQt
-	 0038tEo6NoAkTphWF1Her4Hodi+TdUtLWP/0kg0C08BXeFJfRgY+a94v8L2QwoUIzV
-	 67sgB+XZYrYZZ/cF6kaI6ZWR4Hglcno5/WF9iojv8Ye/Sf2LHa+3PzAWX13mDseBpS
-	 KONy+8VZfsvzJEMklKjDAm5FfaFrjQ+jVqy6iG7Ra7avHaGtA0D62Y5n2YYIiQtO0M
-	 0ntaf/oeqE7JGdTncZiboFivYzIL3aeDlKSHkQH7N6kwyJVn20PESHfLQMZUt8Yqe1
-	 Y+JdwcwauWFOQ==
-Date: Sun, 29 Nov 2026 21:50:10 +0200
+	b=dVJTphed0m9GB9uaKJHucgbNZzwGs7OUWhmiqooArt1goflA7yYNKIlUrLgXAElzZ
+	 7cjkr+O+awZnuw5TMnGTDdPYoJlzAoZyrlXm6hfJ6NN5aNPXL2igfnYc9+SPe5mOdN
+	 IC+37NuulDyHE2SwzRsZnq7mBD/RFYAdVEmaNRwBU1lbmy4EZTPlpl6kWgJQ8VmB0z
+	 6RWuTJmK+ZxHNhrHYrUFaARYlmYOplxfa6WqtlcniYKdiNp7aWLoXWOaugOd5vCAc7
+	 kUq8l91FNa4UEzRpfFrzb6BmvyjmL0gdBBli+dMldTua6yt3Ey8OpM5eEpyQqcB/zf
+	 mnDFX6EdvQoSQ==
+Date: Sun, 29 Nov 2026 21:51:19 +0200
 From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+To: sashiko-reviews@lists.linux.dev
+Cc: Chris Down <chris@chrisdown.name>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
 	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>
-Subject: Re: [PATCH 2/2] kho: count bootmem in CmaTotal
-Message-ID: <awyB8ggE70UIl_1F@kernel.org>
-References: <cover.1795928397.git.chris@chrisdown.name>
- <87b6c744e6413d49872df0ccbc8798c409df51b6.1795928397.git.chris@chrisdown.name>
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, kernel-team@meta.com,
+	Breno Leitao <leitao@debian.org>
+Subject: Re: [PATCH v2 1/7] kho: Reclaim the metadata page left reserved
+ after kexec
+Message-ID: <awyCN49XqQAof3Cn@kernel.org>
+References: <cover.1795857773.git.chris@chrisdown.name>
+ <4015fa169046f1ac59bf3d8b0218a2c2e6c7ed22.1795857773.git.chris@chrisdown.name>
+ <sashiko-outbox-239902@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <87b6c744e6413d49872df0ccbc8798c409df51b6.1795928397.git.chris@chrisdown.name>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 201554000C
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-239902@kernel.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 0448080005
 X-Rspam-User:
-X-Stat-Signature: 9bpp3cpk1af19fry1d8ptemx9sg4rrp1
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: kgf96yx3ehakgoaqpidohmtxb8itexat
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1795981817-722982
-X-HE-Meta: U2FsdGVkX18mfjiiwUryY+TgcesMWTxNsDmsLt7AU1P/11dyzDc9Y7XftBRzu9AF5gjNtTXBexUmGGyDJ9AAV8ibJtTYtBkzjncGYRiSjzMDjGigcFCUOQtuW3tRCelHmXehOGEfZpiPwn7UJBHuwjnPM3qzAB26i9Vh/KBc2Ibsdn7CmgmC2F3IHONSWyPWZ46dJd/yw/8Jd+mURL6nVNDFdkRUwilvo0/g87jEUQkmc03XTHBQi3aFywAQuvSTcRjdU2hJpqa1Kd0TDFBMjcM/wp6J4wmiPXd5BQF/Q+BhYwP8gN1b7eijNs85AQHnfAwSYDLDXRZg8uHrLTHHJNjYa7he6cStMHkh7PxAF+1l1ojXrKfPrPxtnWTIwXmx/Te4u5ul/rdTPnPHQBIBBCWb2ofkCujJZctJvkmauu5D2bd2wW/oQK1ls+V6KVBnOrfUqntSoUZcE7tL2iX4Jw70qQ8gILnFbGQcc+iAUsAJZ7yz9iKw4eYUkbYuHF/pSp2c7oCc7Nc5oR8ntLgxSl6EClJ6/od1Wqd2/+FS3LXC8Ft8LrOkSCt7M164drQacrK6KeZZS7PA81byGhwca8WsyJSl3fOyahhE4nqMrxTyeB7KuquMmdb0IoMNOZvwcl6Muv7PLHylJebWQ9yO2AAevdl2Pp91TKQ9syFAD8NKOHIdS6cUfcq+405W/54IdP0Huogq8gyUYbGwpHfZgNpxqszXyWQuHZNi+r3MlHzm0dN/sHd3IyXev1Fv1cPNcQSXEUfyvdMYEEd3Qo2/YhYxieZySzOwI9nOLYiJ1CtKEp8+H1C9ynvRWb7p4b6b/kYl2bpdlEHFi8f7jj8S8c+N1Fa8Xh73waBeMrQWE1Z7nKCcOJ0Vb0JLUhmH+1PfJVSnHfGUKLjRdjj+2hx7qn3aiIl1rtNe/KqkJiaOKzjXCrxWTskzywoHh9dNYPnqox9GYZT16bnii2McJqu
- RD0Nz/3B
- tDdpJT6RuLo9Yi9Z1/HHNX0BM023h038k81vXsaFlMVZAKMDhGgD/A0sSiHh2NYTjLr2JpAgb94/MBRKCqMJ4pEeZzapw4T8zQAqwc4Spq6GyaQHvucTgtftfNXJDpZgQDnolI8+x4EIos/j7nqXADddKoMSIHt6Si5GEkT3CBnibyTUQUbfN8TmgxTMBIyL2uHDbTS7wuLX7un7D5QPm07yfNqs3D8tcVn8vhUO+YTYOdMFIB9tK5Y+Ax3SNUaZqovH364ba5D8emeOcpHI1eeS+tVeXCGYOtbX8YvNpXTElDj9XmfT5isFYSUkXSJ0hEWw5X8wBjgLA4XkIXd7tqW9CgnfJRg0mGPvwSNZEZjZrcb9PP9Ohe8cG7QvW5BBKr93+Qqig86SpFVsme7DQL0D+zYZsYV5nVAtaoTA9vmxwTHFd3EqlU76efs015W/D7R2/IFxpItIVETQzvX/EyMkfrgU8TeIS9zc2
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1795981887-421172
+X-HE-Meta: U2FsdGVkX19z0kP2osWgQ8N6dIs75P1PdufdhsQQ2VoDWvzGZj0zc8x+KQqcNAxKs2a3GuO+OiAaoIm1Um9cuqAepnCp8C7HsV8PGYfkDnv1+BO4kji7qH+44PDUkxS57aIheMJ3d/MU8qMW5bEBgJwgLMCvF+wEJ24v5bh3o3I1MDLTbe0JQfWO+o7tZt5RrL2YYBeHLEzpa5+gwjq2qQHBI0RMvTnBft52VBVt8ys10DGhWGoDoQMCjDXtDMftgFB7OKcoqOO4U2bLs/12hRGufBdNZtMwxHP+UUDI+zp6ZmtxQ/K2W5+pSF/f+BrFa96tCysTueu4BowudS543Ox0E7pyGadYuM2joiRhGe9KaH4crOtqr8hjasPx+I2TH2lfV3j59izr+fVe9Nw2mS3N1+P9jm4oJHoBp9QXmCoZJQs+ocVjJIGiQTWzQBlKARbOvCSnYhadfhbfRLFiGThth+P5GL6np3xTyNBzBWx0RT12b9ZW22bhtB5c4JlkgXvXcwvqiSnEgjFZ622/X/r/QoCj7RQrwqeFHFnb7RS8levA+YOqrhGIIhrKlrHMJ3ruOXPNQuuUAr2b5G8UzMrjNinchFWuevGbienXpCivCrvwBW9bKK+BKtb6bJ4QnnQiybhTtjp5AU32K01uwE1AbUxwu2dSfQiU9ZtIebvArSc+mp7NLYNN//pnv+KZsG0GEyacwctJjHmP6zllxFbuKJM4EYvboyeIARUvn3NHza4hn6RNhFkVs/928hNphwyS8D1BoQKoF3XYev87E5JyzkeVuTTUxiY2F2FyuxhmlhWrhQS4HlbCp+2FbNQBgoQxc5uM8urt8BmMV/ihqFfvXOyl3RmX/C0mbxzQSLBaxvG87DUhUm3amat7D2n9epEK4AryLRedeYVfY0X3i0HBrEGFfIzXjq/S1lVevy+j/TlW2gdjiDR1YKLw83y+FwfA36jL28vBwYMqxFN
+ 94Jf58JC
+ A0nsfDEyn+Z83v2arJXmjiTLudrm0XAF/UcJK+xlaBVmvdPwjh1+eTqzQPIC/9g8m2bJ3rVfKV2Ec0cn+cH1bGfNdw3w9s6VcZ+1PfUgWYp9MMBdrd9klf7Qi54MTrJys/HZhVRUvzTZ+oJzJQqkwIpkJ/Mgv3ZZJKMO3nMf7s88GUXxG5JOwtnDrV8sSkeQ4K8E3/fYG4YKfvoAOSgt7bIez27cIxwm45r1cndF//oATongC2SW5S1Sb0E4mbYJ8XJVnvhKZRbv3yzoREfy6sL10pjmvNrHHAKWjCBCjZU5xIr7JIYShSpaxrzqN05AaX3XtyadUmgl5TUU4rE3P0jyELVgDyZJIXqqZA0wpmGTaqVfl9jxPIwdGpq2+Dsh+saSt1+T49C4dkdA/Cm+r0zshcQYzKkVKIAeqDB0VPDmyrSmK6rtkNfywU181e+M2Slgtg5oA99ew8xsWNvFDGCx4+oYWN9RZ5lmf2mucC2E3v2LwK6cpyE8i91XqFR8nctLk20bIWLtDau4PG1mvp53Q700B7Ivbf4lThpOLKonYPvCfN091D362p2F7yx0AjVnaX/hABdbFzFWpMzR5NCHkd1iwqqZsvKt1wqasn6fW5Fxd22ARo9I1Qhkxq7064jU+4rcDRWwIYmZBrq2aP4dyKJbT3bw92pFqkikU6EF4ARg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,59 +104,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
-
-On Sat, Nov 28, 2026 at 09:01:51PM -0800, Chris Down wrote:
-> /proc/meminfo shows totalcma_pages as CmaTotal, but cma_new_area(),
-> cma_drop_area() and cma_activate_area() only update it for their own
-> areas. As such, bootmem is never in CmaTotal. Bootmem pageblocks are
-> MIGRATE_CMA though, so their free pages are in CmaFree, and without any
-> other CMA areas CmaFree ends up larger than CmaTotal. For example, with
-> 4 GiB over two nodes and kho_bootmem=32M,512M,256M, which is 1056 MiB of
-> bootmem:
+On Sun, Nov 29, 2026 at 06:28:32PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] kho: missing Fixes trailer for metadata page leak in
+>   kho_in_kexec_metadata()
+> --
 > 
->                  cold boot   after KHO kexec
->     CmaTotal          0 kB              0 kB
->     CmaFree     1071076 kB         988188 kB
+> commit 7e9850ca466f4abcb7e3445a206026f7ef5a38d7
+> Author: Chris Down <chris@chrisdown.name>
+> 
+> > kho: Reclaim the metadata page left reserved after kexec
+> >
+> > After a KHO kexec, the new kernel keeps the page holding the previous
+> > kernel's kexec metadata reserved for as long as it runs. It only needs
+> > the page once, since kho_in_kexec_metadata() copies the previous release
+> > and the kexec count out of it at boot, and nothing reads it again.
+> >
+> > Free it with kho_restore_free() once copying is complete.
+> >
+> > Tested-by: Breno Leitao <leitao@debian.org>
+> > Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
+> > Signed-off-by: Chris Down <chris@chrisdown.name>
+> 
+> [Severity: Low]
+> This fixes a metadata page leak in kho_in_kexec_metadata().  Should it
+> include:
+> 
+>   Fixes: 76aa46b9e404 ("kho: kexec-metadata: track previous kernel chain")
 
-Can you please add a table with counts after the change?
+Nah, it's not worth the hassle.
  
-> Let's add bootmem to totalcma_pages wherever kho_init() adds it to
-> zone->cma_pages, that is, after init_cma_reserved_pageblock() on a cold
-> boot, and in kho_account_incoming_bootmem() on a KHO boot. With this
-> applied, CmaTotal has bootmem accounted correctly after both boots.
-> This happens long after mem_init_print_info(), so the "Memory:" boot
-> line doesn't change.
-> 
-> Fixes: 3dc92c311498 ("kexec: add Kexec HandOver (KHO) generation helpers")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  kernel/liveupdate/kexec_handover.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-> index 7cc87338df24..8efef4a37991 100644
-> --- a/kernel/liveupdate/kexec_handover.c
-> +++ b/kernel/liveupdate/kexec_handover.c
-> @@ -1886,6 +1886,7 @@ static void __init kho_account_incoming_bootmem(void)
->  				continue;
->  
->  			page_zone(page)->cma_pages += pageblock_nr_pages;
-> +			totalcma_pages += pageblock_nr_pages;
->  		}
->  	}
->  }
-> @@ -1950,6 +1951,7 @@ static __init int kho_init(void)
->  		for (pfn = base_pfn; pfn < base_pfn + count;
->  		     pfn += pageblock_nr_pages)
->  			init_cma_reserved_pageblock(pfn_to_page(pfn));
-> +		totalcma_pages += count;
->  	}
->  
->  	WARN_ON_ONCE(kho_debugfs_blob_add(&kho_out.dbg, "fdt",
 > -- 
-> 2.56.1
-> 
+> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1795857773.git.chris@chrisdown.name?part=1
 
 -- 
 Sincerely yours,
