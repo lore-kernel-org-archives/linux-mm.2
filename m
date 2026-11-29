@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51A7F606A32E
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:24:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC43D606A325
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPRyviMB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joyApA7Z
 Received: by kanga.kvack.org (Postfix)
-	id 686F66B05B3; Sun, 29 Nov 2026 05:24:42 -0500 (EST)
+	id B3F8D6B05BF; Sun, 29 Nov 2026 05:25:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 65E306B05BD; Sun, 29 Nov 2026 05:24:42 -0500 (EST)
+	id B17436B05C0; Sun, 29 Nov 2026 05:25:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5736C6B05BE; Sun, 29 Nov 2026 05:24:42 -0500 (EST)
+	id A2DAF6B05C1; Sun, 29 Nov 2026 05:25:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 271A76B05B3
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:24:42 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 99E218014A
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:24:41 +0000 (UTC)
-X-FDA: 85487772762.17.B5C6DC3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id DFA4A40004
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:24:39 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DPRyviMB;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 78F4F6B05BF
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:25:56 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0F44DC05E6
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:25:56 +0000 (UTC)
+X-FDA: 85487775912.16.1FA1B7C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 45037140009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:25:53 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=joyApA7Z;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947880;
-	b=yq/B3qfRIH4POPB+F20gptTf7MUPhZOGe8beCMoHLfur6byFBdSwUPHJleAuIwY4P+vNWV
-	teO3+k+jtTz4zR3yaBC8xwtQa/X4E4ddEposhis2wv/bwrqjN/8l+v7gijmqepH4yDyulq
-	XQMdsVRbvDLmrqcTsWX3RUlIxZ8tvoo=
+	t=1795947953;
+	b=d07Ba208xt4XIvXQeFP3686DPXHv4Jh+12qryiXqBDVLzHwwLStkudADLZtD6BHi/ReyCR
+	S4jgY0jSLDqNDFFhWrKlMZqi90AR3uH5xGYHlJqstzCZG6JNB+cub15Hslx3X7LaHgtmIN
+	KvnB2+h4/UiGCjn1zfiPv2DH4zmGSpA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947880;
+	s=arc-20220608; t=1795947953;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WhDUMKrR8IXxWnhe4ffzVWYiWh5A0hl1IhKyiDij+WM=;
-	b=u8IAmmnJE4Et27xUJ6dg0Ra2EvVlTVa1vv7mJtpoMLrArgyN3cpWogZZOWvwL9a1MD1obh
-	wFQo3FJgctcwK+nHLHSc7GBjjCMT7GQDPIOHAYo2PHFIWB/hly1Tj6kQvWSYLoGsVbL1GY
-	JOmDFJSnmMOlqPvjy/vltC1cMdE48OY=
+	bh=M6TIl5iyMkhI77xROKdcuot8n/0p6PGbL8Tth4YLIEw=;
+	b=Du2IIWontLhFZpAAGgA5a/9Tbzb3OFVGLk+Ze7x/2BMQCUct23hiy+LwqxL43g9O5LAmVc
+	AibkWj1SBdckQveLBFdJYij+pvKipdadKBShwxPowhgVZ2gdTmaqxyVV+i119Hb/rybdTo
+	Rb8qA45RiQVTbrBWyrjxTFLGbQZVCZo=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DPRyviMB;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=joyApA7Z;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1D37F602D3;
-	Sun, 29 Nov 2026 10:24:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96F711F00896;
-	Sun, 29 Nov 2026 10:24:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 62BDA42D8D;
+	Sun, 29 Nov 2026 10:25:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A0A1F00897;
+	Sun, 29 Nov 2026 10:25:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947878;
-	bh=WhDUMKrR8IXxWnhe4ffzVWYiWh5A0hl1IhKyiDij+WM=;
+	s=k20260515; t=1795947952;
+	bh=M6TIl5iyMkhI77xROKdcuot8n/0p6PGbL8Tth4YLIEw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DPRyviMB1TGcdXUd4LZnucAuhJeEhFBzSIZBTy2PU13Nn6dXfzKJjoF9oJRPkFvqC
-	 g9JDMvVdJq0dMibfzbW0o+M/vZJy4BpYJ6m7AlCDMD/APijS586MHzfedwsEziSzS6
-	 CvAn7/RZjGYkCM9wZgWPuqeqKXDl1VJEkYj4oMwdbKGj1aOli64pBOisaCeMOFZwk9
-	 o/oXjfeJ+bcAqwNGRjxWPPmpbYhea4Ohzu3ygN9xOqSxAh3Rmm1DzYMyA2ykEppKhq
-	 gUlKdUMxnh45iPA3rnMc74XBU1ymNgSBL+7u/4Xv8PhVB4rsmub2rSOfSvMyf09F5N
-	 g0KQi3ps0rVeQ==
-Message-ID: <b176b03a-db74-482a-9e23-03354d5a6338@kernel.org>
-Date: Sun, 29 Nov 2026 11:24:26 +0100
+	b=joyApA7Z28xB04IpygVyQqHh3/2M3I0ir2+iRmGiujENaIWHlsUFI+4eDP/cPmpu9
+	 XpojpTkPUadPKxxvm+ryAn2go3rOYdJzcXP4w/SmG+XpFpA13Q9uZcAAt9LrJJgUQa
+	 2IIF2SXIzFTPf69Sa5cBgz9IrLvLr1gfwPhyxmDIml2yJoDZAJWreELSsMQv7rECM9
+	 QGoI3+MZfq6E3ILcvfLQe7BzRo6041xsfx0TOGoOL0Z9c32gI8knrLA2A7c8FeL4Pe
+	 OwD6zYcopUOU7q1fa0N4zP/WYMVvZY76hTeefgZJxBHv22364i14TAZnYL4PufYoJZ
+	 VHQY7n2VidQwA==
+Message-ID: <3e3e3995-b6a0-4838-99ff-b63e80152c88@kernel.org>
+Date: Sun, 29 Nov 2026 11:25:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 3/4] net: skbuff: limit folio refcount when
- splicing pages into skbs
+Subject: Re: [PATCH net v2 1/4] net: skbuff: limit folio refcount when copying
+ skb frag references
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, sdf.kernel@gmail.com, willemb@google.com,
@@ -77,8 +77,8 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pfalcato@suse.de, cel@kernel.org, jlayton@kernel.org,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  stable@vger.kernel.org
-References: <20261126-skb_refcount_overflow-v2-3-a6f600a5634a@kernel.org>
- <179581451032.3135.17667643003292457918@kernel.org>
+References: <20261126-skb_refcount_overflow-v2-1-a6f600a5634a@kernel.org>
+ <179581450836.3135.326843222571201832@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -125,21 +125,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179581451032.3135.17667643003292457918@kernel.org>
+In-Reply-To: <179581450836.3135.326843222571201832@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 8eehyifmxssfh3b9axfsrabj6393hjhw
+X-Rspamd-Queue-Id: 45037140009
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: DFA4A40004
-X-Stat-Signature: ty9m9eaky1b3gr971e1niypouchc7efj
+X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1795947879-623863
-X-HE-Meta: U2FsdGVkX19SIPr1UvVBkcKPtLd0sMc8gFsGwiYUGIJ7HikBD/JIYY8nm7Wx5DgSjo8BOP/WcGaIpdK7bDglGr3obMXOow3AzIJQDKqdu9s2CLSj/lzzUgxZLDrh/vmtkUSfPgBULUamDdw1gyCJFkDi6ge37SFLzIz9Zcn8gV7AoIqx4yhxucRI0Bx0EhGfuDMdk6JP3zCfEFSI8VKWgxpLOVPwGtB/nKOF0TelNwvbzreKdzpxoDpY4QYPjWune7j4tEPgHj4k2iWEjVP9NwuuRWNUGQ6UJPswlpEPS/h5jJF7OMRA3jhBW+M27FNMOVLKBvgUG70nNddhTdVYA6tm3aQYjNkbwJU/YVtlu4OP2AnfTe8GVxQi5Q3/hXqJ0O244/Hui2VyJmEeZlox8FQvK8Shm9bQ3OAYU7OmOWOSpL5e9BFrX5IQDxLfEAHCwMpBX85LOCIlw42usLjyiePuXRusF3mKyRqhhRVhYva05wpGE0tScN0Webrkl5vJsAYEuRLYe2o9+Q/zMfFyDsD2iISdttb3sxV6hLvuNmEi/B7Ryh+erWltJLGI12bDH1ziV9IsQcKw+3n8D85ucb6IqRTobyMpn/mKiwMlu51oyQ8lunXmyDzT+M8+SPRvgzvEDKN7xkiQAsBenBgxGhcicRvKrJbbp5GMroirSDTXqUTZt0bdZgcts4R4+Mvi+9MIJYwutIPgwNrYFwn513iakEWoUuen6DBuEKmv4j83TZ+stPUdPr7ZafwfyYWPdM7Vp2iE1JMjYquG/Ny+prkaNftiEoSUlpX7NcIlPzvjCk3Gq78U226QoiLcntVaDw7b7DKQuZ/pMFpz35XezlhrLKFyT6U5FHffaWFlqAD9GZ2fxtfJNp4HBpqLp1FsRaKtsq4jDVgzV8XoHNy+Y3ttaj+lnhtjOJBLZljHNYAdVIA7GP+B8EvYjPE7DIFkYoZv2AkI4Wkdi6JEqzW
- uM9mUmPP
- VlEVsGTBiODQg1baWP6IYORu1oth6Cd7heodv6jA+0BiJt4WZCu//HtwVjGdH6QARzi74wAhrjQdm3vYD8QvYVRXtA2vdG84Z8PHbmzVYD3dDWsBE/iAcJi+d6J0dEx+VL51275q3unewGA4fZo89O3YajutybO8Ec9Efs8Iz3td/ipZsTb/VDUEr653RNU85PYmS0eF8bW8ELbwmfdojtKE8FtDR/u1a9cXEXiQwC7zG6Fi3lpWv0m9PawsHRtcar9jN/2QTHmTSsZjIIIAoR6Jb3+wk96w0o4dR1yYt9J6iN2ZZNOZRZhhNfut6z+/NxjEHOHhdeglXxVd+YnuJ4JpxdJbPo19x056UE8IVYXN4zDfsDGCyWNDMLlv6HzGFXhDkSxdF0xhtMBpVDKQXxpNW+BkAuGIUxHZSvhA7J7rG3VQ1jgJsvTrrE0bDIZssBijOEHwdISiuCWnsbZz9SLn/QhiNhqY50NNFNfpKe0ARSdBMcMbP+v7eYzdVvBoFJ6bOSrW7nhgZEkE7e4hFu48t7bsSBupjJJVkyxt2pM/lkulYraxiicu+89RQMFlABxiQuB5Lue6z+tP5+uTcGlN3heJjYZarqw1a03aIkknVNjm4bmPrHUWSzMNLBtnloXwDGwJWAoviuWY=
+X-HE-Tag: 1795947953-987676
+X-HE-Meta: U2FsdGVkX1+rFwDXNGSmaVR/xEJwTK8h7M/MuBOR/ipVBmfK/6y0sUWAroet0JEONCJeCm78GzSB2EVnaqoil5PBHWcVrSJ0/WYG4uB+vOG1wLwJsTgaX7MYO+31fisbsNtwV67iu/ww4TisPBB060eTUFiEsiGFNROoKxV8vP22lqHJhjBd1u12wHoHHgGbrR+XNAH4c7ZqCnfOg7cZrPjWuJLULuMmw/Giut/whF98WBIMIQgU3z6gmhsOH1Rj6eGkTrY1VhHWYvJjkQtLFvYjq7U0Q49owExZmkiR2Q24NKtBn9x71mxQsaDxw3NlXcmipU1+os0vuQjWx+9zR+N+yeCJfBv8kxMrfwGhSuskX9bfybTnTnR8CAm4eBeKwmYOq8ZDsba6DwaTHpL3owTLqg4ixFHKOaF1ayAQdm6edxdsXQIjQ+uQNBwy3HYXiv+3ISUmgRSEm0ZJBgrsK4IyPMmxyQ5R98VilK6TPDSbY9C9EtI/rxCY/nAttEhrwtwFJZmHSkkg+k9fkDRcFJJPfKmsjkSE12WqLFtCXqZ6OJtz52wlaJdXiDw7FSfsRlLzlG7f//c1ZTRrxGWMB0OKnx2P/9/UqwhV83hxtWWKscU8ZrTB+mH4vyBHqzE4FP+Ip09wP3qfvNBM+z1JxzxIsIq+R1/qTTNrP51oOK0wFCEV77aGbMBIrggoayY13UALiXAjmF3JhIdHqR+CfwNCfqQLkqSP/Ix7HMMflv4m7+wBRRhPxu0MVYmcEYijcFdpMR4g/692hSCIOHIyVuUDxXImrQy+K4r5yZx8klgHXvnB2ZIJ1mFI1JZim35QoRkHW1HKqxPI3Gv1sC0AtpCm4zkd0fYnqT+/P2A0Mbj/qBkTJYhPUoF/zasc0Azt9tnpWBk3WEGdOIEnMD8VNE3sGMCfAnu5+oVkQZ28WJl0RxbocxtHJqxQHoBvIX9zwMuO/VzFv9NAfrko1pR
+ 2Ld6t0jD
+ j8db3aqZttBboU9eADfBsgltpPtzeI3n8CH1KRhI7biL+kyaqDnf4G+4vlEdS022fYGUt5c0Dir613fr0dVXAsQReUtzHyQdFE4F7K5RhCkPa3Fov7Vo9uaX2jMpEdXhAW6CGBG+xx6NlpP4s9n79xHd0jcv8PhDyYFMWCHLKqY68ZTPSeUHitlfT0/5b2ZVdXhVFBWylHmUIq+xrMh+jBs/DL0oKxpsySPIAEg+DVEF4t2aeGvMrBXix1R+rrpTbHNArR4NrNJA2L2Q+k8zN/TLNVAuEkUnGsYz1kBNe1w1d1iHzOepRG/DMZ4TfiKdjOPTGFvQP2imMlSx/S5UucRQm5Xk0jgzc8wkF9hDid7O+VwPi++104M4myLCqEKye0E+8Mc34WaS5iwdKigoP5cP3FmLeBM5I3zrSlIvmsNntUOWhTAFaMdh3D4n3C3TFUPOO719N+rywJ+jT0CQlmYJ+RlJ3frj3BEofC7Z2ZcFGXABmmcgPIG5ASRUf2JAOwMLbqqXwj75VbpcLlv0xoWueSon6gbCS+mSouE35/xboLfPufEcA8nWeRTiodJHqiLu1OeJ7UsLBW763GXlQ4iz4c4VbTV9RuSyHUTKDsN6cAlB8zracLua6iA2CkNlyA6Wvn3HVVxZAEUs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,21 +149,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/27/26 22:21, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
 > 
-> Critical: 0 · High: 1 · Medium: 0 · Low: 0
+> Low priority / nit picks for your consideration:
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> - [Low] Concern: this commit converts only pskb_expand_head(),
+>   __pskb_copy_fclone(), skb_zerocopy() and pskb_carve_inside_*() to the…
 > 
-> - [High] The refcount-limit fix does not cover kernel TLS, so the case
->   the commit message uses as its example (sunrpc/nfsd sending pagecache…
+> --
+> 
+> net: skbuff: limit folio refcount when copying skb frag references
+> 
+> This commit adds skb_frag_try_ref() and skb_frags_try_ref(). Both take
+> frag page references with try_get_page(), so they refuse a new reference
+> when the folio refcount is at its limit. The commit converts
+> pskb_expand_head(), __pskb_copy_fclone(), skb_zerocopy() and
+> pskb_carve_inside_*() to these helpers, and those functions now fail when
+> a reference can't be taken.
+> 
+>> Let's introduce skb_frag_try_ref() and skb_frags_try_ref(), which use
+>> try_get_page(), and use them in pskb_expand_head(), __pskb_copy_fclone(),
+>> skb_zerocopy() and pskb_carve_inside_*(). All of these can already fail,
+>> and their callers handle that.
+> 
+> [Severity: Low]
+> This isn't a bug, but could the commit message mention the frag reference
+> sites that still use plain skb_frag_ref() at this point in the series?
 
-I think this was answered before and I extended the cover letter.
+I won't be further delaying this patch series because of random minor thing the
+AI nitpicks ;)
 
 -- 
 Cheers,
