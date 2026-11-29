@@ -1,90 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03222606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBB95606A330
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkeJYone
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luID7RzJ
 Received: by kanga.kvack.org (Postfix)
-	id 9AA5B6B05B2; Sun, 29 Nov 2026 13:56:42 -0500 (EST)
+	id D356F6B05B9; Sun, 29 Nov 2026 14:00:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 90D856B05B7; Sun, 29 Nov 2026 13:56:42 -0500 (EST)
+	id CBFBC6B05BB; Sun, 29 Nov 2026 14:00:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 84AC06B05B8; Sun, 29 Nov 2026 13:56:42 -0500 (EST)
+	id BD4FF6B05BC; Sun, 29 Nov 2026 14:00:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 6734A6B05B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:56:42 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 039F41A07E1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:56:41 +0000 (UTC)
-X-FDA: 85489063044.09.6431755
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 8D13B6B05B9
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:00:30 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 811C6A08D8
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:00:29 +0000 (UTC)
+X-FDA: 85489072578.06.DCA364A
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 7B951180006
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:56:40 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hkeJYone;
+	by imf01.hostedemail.com (Postfix) with ESMTP id DEC2B40004
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:00:27 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=luID7RzJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795978600;
-	b=TGmycMuX4froxC5fkomX9hZpaUudMVS1DHxTh0fN1+921imX60uxAs9TdNnWC2q6vDzeoe
-	yHkamlwlPGgyXU1KpfgeWnFHF8DBOqF8eQ7VDtUyXzLiD1QPkxuSUo/MOEPFFZ6gBRilS2
-	6v7EwuJCdXz+tSDepmAOrSank8nqrdo=
+	t=1795978828;
+	b=TZWtQjgOrA2IFGzYJHVFNr7sAZ6Jzr67vTM1XPJLNo1NVZxia8xlHDUjrUAF1pRVyoaV31
+	rQDHv6ipq5OpwVkOJ8PXnqkadSCWHrprYsLLUb7kP9GvKPZ7mcm88WC2yxH0bbut5qA2wk
+	f4pqQyheyU++OL7Mupt06mIvCbWP8eQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795978600;
+	s=arc-20220608; t=1795978828;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=AVwq8XeWO+iAUi07pxcvWjjYioa6pwLmt/4/Me3yi0w=;
-	b=t0gJcTaBVXpj/VoAZwHHCLT6XmyfjqTohPecSeyj6qpF5CqmaqAWDlHS/LUJqSoN2k/U99
-	UAYIIPmhuvoFZKB73OjLhPLG4ovr8T15jXMlE62CFPHDSMGoc4VNNppw50sibwkbS85G8G
-	+vV83+2wOEr5U90mf99zUWtf15P/jrk=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=NWn8NnJqvwskY4gvr7lZHtwEIvyP/q9b40SRndGZnZ8=;
+	b=occHUxuwuMfHW9ECvzj/tHs4HBAjm0wcqllfdgEG9dOSWu2llFQ75DIYOGO7UdbrHE2D8f
+	ve7DPMQjI5M+xgokw2w5Rhdzxm7YWL0KKMRVkSIz/+9HIheMS0eTMdsYZlFPNjtmZ3YaMm
+	GvtdnazvXE0K2abaRvfk4QUa8ouheqc=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hkeJYone;
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=luID7RzJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E919A61819;
-	Sun, 29 Nov 2026 18:56:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791761F00896;
-	Sun, 29 Nov 2026 18:56:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6875261879;
+	Sun, 29 Nov 2026 19:00:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 057881F00919;
+	Sun, 29 Nov 2026 19:00:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978599;
-	bh=AVwq8XeWO+iAUi07pxcvWjjYioa6pwLmt/4/Me3yi0w=;
-	h=From:To:Cc:Subject:Date;
-	b=hkeJYoneXF4t9L6nakrJYRU15GrWq6GA8T3DtF+WjEbGsjiQx+3Q+pAq10+Jrj0yW
-	 pveAml+Daqt0AdGKctzRMplxH98CewsG1/JjM9TAOfV6t+rJs5s00KpBejDRRvREY9
-	 NuEX3Ncy8qksSVoAxjWNHiFtQtfChhltyCnm1BnYe5SvqfLomZ95DChbhbl+mc7qzb
-	 8kf9tRi7tuxspeRYO7gy3Wz4Gel7Y0jrioXR2f5v8JuTi2c+L3gsO8QPj91nLgTr6E
-	 G2PyFVjSpFbDhIPvMDCT1hsCMwdxQrD+uHV73b/CFdWfIWFjgcGos6b8AGtDRq+ZW0
-	 vOu2Xk5lsVisQ==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH mm-hotfixes-unstable] mm/damon/core: do not update stat for core filter rejecting region
-Date: Sun, 29 Nov 2026 10:56:29 -0800
-Message-ID: <20261129185631.89391-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1795978827;
+	bh=NWn8NnJqvwskY4gvr7lZHtwEIvyP/q9b40SRndGZnZ8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=luID7RzJ54oxxKBh7YspgGpfHWeIBgIs9JjOvdKbFCt9Fab9LaGhp/rNQ+VYzIq7d
+	 19wq3Oa0R+1jFrawu+yFE11SF3dKgrxQvTWdDK/Pgqx8VfXnzMOCVO+edIHzyQp3Pq
+	 +Q3aZAlhW6JwgM7N17yfJz2drbyJx1RINyylKf7TqFWWBkXi8JuLuzlk0UQAKbQjfY
+	 1F9Y/eOamKi6/a5iyQqKqnN5FWlQwgndlU2gT7R2IKa/vL2/E5HBIo0KNsGZfxsqq1
+	 VHB4oAZAk1Tr5T47PCBo8XIEJ58J1tDEwhR4IR0WSwQLKyeIBc/5DSv0BpAj4zxGqT
+	 LcbU50+OBEMIQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.6.y] mm: list_lru: fix UAF for memory cgroup
+Date: Sun, 29 Nov 2026 13:59:45 -0500
+Message-ID: <2026-11-28-1-daily-reply-0018@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261128-listlru-66b-v1-1-38119b440740@certik.com>
+References: <20261128-listlru-66b-v1-1-38119b440740@certik.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Stat-Signature: b1zg6tq398jfydc1gkrun1rjbsmet4p9
-X-Rspamd-Queue-Id: 7B951180006
+X-Stat-Signature: z68yzcuetfk6bq6honxnynx5au7ukzbu
+X-Rspamd-Queue-Id: DEC2B40004
 X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795978600-566236
-X-HE-Meta: U2FsdGVkX1+Yc3fIrlY3xbjRRxMMslRkkqFr3h5tRzCwfZ0vYYLcNDpYNnFnRdkGfVXfCsRzS++qOjplWgx1Qmvmv0F9BFt7pFh6GXeL+FWqVWoyE0vDPlPUptC6vabfd6HZ+td6tF21UNVMhWYrGNeQlONVBJsuEfY/42TbXfb5pPrLDig7fTxG7gUPomzAb6dJ3vToYmzlX7KGR9uMqbQYCU1C26PX+J67V3JLev7L2nD7jWLEiQU6W++sdRJDbHOmtfM3K6vYi07RK3xErb+pNesLtHLEdWB5twsjp2MF/KisPTDRhRy+l6McLjDzklrKYh+q0sUUS22XFM2M4vel2uCtNfUbqE5zcL4IJG/NQ03YJYxIEG8Rm+KJHbYKenxukpjAsomezEutdv574/4fsecssFv21ha+A6GA5pcFoi0UtJKPaLalRZVQytwR7if/kUpovjKJnAhc/O5c1mj4JnESeuyYGavVQV12D/+RhD8vqrT8Ez/OlZOu/jFyiWP6oTT7TjossZkWy9lGWzGLRxpxUM33fi9gFNYPsKB8FUxleV+eckf9cZCsp6lch4whzfseNXL3N7puk3xMHKQbohkkQeHkJyHojp+wzzEZfsOMVlSLZgPbtDGkOXUg1bMhibF5k70fKCsZcH0a23c27ngo8GRPTHe1yn82H85wRD9qrCEgMxSbNmUSnVMhSRErDkXzpTBdpdEzE5KEW/G1oSatoFNNS35+x9VocSM4D0K20ahtJ1gmHb77fYpfTwgyrvArVXFOceD/7Eqwrys82V11sOh2jOq02kwxrMyoggRA+r6ds2KywUdDyWgezl9cZnqTJJx49/Fu3T5MvTETSd6ESymhCzSIwRw6dRKMfjWc16aBLieHwvi84QFBb1cGNOxQmLYoU+8HPPLFUdsnqNImHcjdQm3rXifKn13JZ+7uRKkbl8VA0NH1H/nuU58HNMl6+G4prw86G5+
- 9Jr8ooyi
- yUOn5r2csJXRlalu9nEg7xd/nOI4K5gXMo64f5CPRDXU9aB3m1sZ4bUBXN3sLdr0iji0r7xIIs1CgmkgEOP/5IYoA5mCZxTBBbAgy+F81BV2CgytfyEW6owwgGSQi75YDeH9kTKP+Ifm+jpFvBwS2aJvj8o4TbFfgkPH/2fyTgPx6OQBojRiQ/jIlVmQeyjK8LVglExRGvKEzRRuyfO6yIxZh4el5mjAls5NYv5M93lBdGLfin991tgIydhXktPPPDW56RbUNMPoGmHfaWWL4cw0IU5UWdP11yu6q4V+Q5HkyqAbPO7wHSG0n4SJZYVvKdQz9EVcg2uDH7QRuRUZgN8j3pidBCph6vgvsib0OvNHWW+4lMMZ4dUwkKZRZBcijELXUy4cuS8MaPylJl/gi1QVFAgpPZQ+8wkErsb5vdG9eOS2D4ngTyvuFrdJkvQVbqGkQ6wkpMbdlALEslgwEz7+Ino+C8eVVbcE/Hlt+wPbqsHQt5WOvQQx0AziBbZZxeYtF
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1795978827-324128
+X-HE-Meta: U2FsdGVkX1+x3BpvPqzXJhnUFi8nLUyPXSfPD0mk0B0XJoLvZ+w+ezsxfVE6M7qgmhxm8hfNVRgATEDdsyzDorktjVJxT9XE6AR0vxUD1MTPi7lm5UCzxYhJzWG8hC5Pgqod8qkUZ39gf70DiuKXpizhyDE2N3smXQT5lOaF1IXdOdNKZ7bXoD0Q/nLU7ie4vRq3UnYV39EaPxT8sEbTMEEyEZpfDethMOdPZCoxqcNOkBkkBeE4rxjox2lh9NDrLb9Lx/MqSXDUUVA7vs8aZZt3XBehxeDTFDAFNN3kOeN0gKzfnL1ioWHj0vxaHuiWlBGTaSWCIaBJZGBgPYv1zBOpN4ugENVF4zBoBgVcaL7Gc7CV3X+JYtHPJuxVK5o6u3vL7WFllo5aI4qGTee5GJKZMVflGZyZVGW7/dYQZD4z70+d3volUPRE2GFCtDJWCeZMAUdm56bx7ZaeYBqW41bjCev0rcXYsC/jtL29x4rXClqx3f+uWJEExXs5n6s9Qd4GIPC4ZJLgkUmU8m9mhp5Xf3o0SLxUErYWZzpV6EgyYcz9DajWT+VrrrTHMlroLtd1sHGMb8+fnA0t/L1LVXHa2cMyI3GBHpxgDwTyyBBoQbK5Rnzq88TgZZ6xLf4VobgZDrsJ9j2cSfGJco2f8gTtT17EyQObFUO7GzT8Q5Ya71uP0TDb63xRZUYRvQcCnvl15sp7JRlRDULZU+lghSFBzsGIe0+ugiyHoMOVDQeTk4gDHqlii/BfyKoyqKADGbY/9WBa+5RgmRBIb/k70CLLk4CazkAvRNT6HYSPcaCeIEMqjW1l2vpikmYoWbrpZOJRrBEEuOf2u4Aszjr0+PfBVkYU/dyIhwqLpXPESjEIVfqAJaAgjel1NcSsJjBgr56GOdW4zLHFm9vDqpBIzaN5cmJ6OqZooC1qEYLKut/WBeI/OMyuFN37H8xtHft7lMBEZ/BNs3XRf9R+Riv
+ gqgV3K3z
+ 13FXvPEmE3KJezD45ICHtIuvm3NAwpzJAHJ99nCrdaAaFyaLjhMdu3EscUFJQAFO9L6s6PaoKIYPLZV6LIDKsSEl8iGnY1OQX3yolzRWcLpRNAx++CesGZPker2OpI4fMw5PgrIJiBir0FfwMcb90jMGUAsG9MOHZHgnDqnhcTXxNjXBUaxuGIEF82yluRwHxBUr0xzNCLS6wzjg7qHLBR9wLxYnUKrRaCkH01mCF79ixYlM37Fj6A35a/FSWhlisopXUf+VyBtS0lXHz/5OgSHMP3KOKwjA1+fdiGUdbe12FcB4o1rkeiOuNd1ipvc41GF2O6Ma9DD+izlk943d9ZX51QR/fCC/RfgHyYtA3/YGh7eeKIT2OVKSJYPEVuo1Vi+8UOyu0EM7H3vGl4gZcHdDK4AfCyQTZyS2q/0aFqbYAizhwVW7LPAuvUJklZKUZydWIU11ZO5udy6x2kRGzvsjSv39TFAw+zfoJ/I73hC9xp5sHcYY8LgQjhzo8OviorLOo0gkil0k9GM3JAoO4rBTyJdbnEqXHhaxKtdR8HVmiXkwUgSpxF58Xrm9OZgAkrQverTO53ooQYSzW8BJ5ImxMltAy9tZoc8J1sbAUOsdjInE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,63 +99,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core
-filters.  Those are counted as not tried at all.
+> 6.6.y picked up the code this fixes later than the other branches:
+> 0a97c01cd20b came to 6.6.y as 32d7120a499d in 6.6.160, but this
+> follow-up didn't come with it, so 6.6 has the unprotected
+> mem_cgroup_from_slab_obj() calls in list_lru_add_obj() and
+> list_lru_del_obj(). It applies cleanly.
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence,
-be accounted as tried and failed.  As a result, users could show
-confusing stat changes.
+Queued for 6.6, thanks.
 
-Fix by handling core filters before quotas.
-
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
-
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Cc: <stable@vger.kernel.org> # 6.6.x
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-Signed-off-by: SJ Park <sj@kernel.org>
----
-Changes from RFC v2
-- RFC v2: https://lore.kernel.org/20261128185140.163079-1-sj@kernel.org
-- Rebase to the latest mm-new.
-- Drop RFC tag.
-Changes from RFC
-- RFC: https://lore.kernel.org/20261127203938.94339-1-sj@kernel.org
-- Update 'sz' in damos_apply_scheme() after the core filter handling.
-- Rebase to latest mm-hotfixes-unstable.
-
- mm/damon/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 653b25ddea74..a1ac9cd65c33 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 	}
- 
- 	if (c->ops.apply_scheme) {
-+		if (damos_core_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
-@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_core_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
-
-base-commit: 4d66b270dd7eeb692c7d31078b54d37274ad8a0f
 -- 
-2.47.3
+Thanks,
+Sasha
 
