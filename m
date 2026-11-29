@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7784606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:16:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EA08606A325
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcgU2FTN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8WpFJZ7
 Received: by kanga.kvack.org (Postfix)
-	id 14F076B05E3; Sun, 29 Nov 2026 05:16:45 -0500 (EST)
+	id 2D5636B05E5; Sun, 29 Nov 2026 05:17:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0D9DD6B05E4; Sun, 29 Nov 2026 05:16:45 -0500 (EST)
+	id 2864A6B05E6; Sun, 29 Nov 2026 05:17:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F098B6B05E5; Sun, 29 Nov 2026 05:16:44 -0500 (EST)
+	id 175356B05E7; Sun, 29 Nov 2026 05:17:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C85786B05E3
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:16:44 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 43B0EA82F5
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:41 +0000 (UTC)
-X-FDA: 85487752602.13.10B120B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 6B35680005
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:39 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fcgU2FTN;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id A907E6B05E5
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:17:05 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 35EBDC0598
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:59 +0000 (UTC)
+X-FDA: 85487753358.27.39C9EFA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 5E185140009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:16:57 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=M8WpFJZ7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947399;
-	b=sZ0LQZdIXddAFXTLag5bv8Rhgvtblf78YxGeD3q03qevsv2CNUeRk7QsGqkuMbjrL0L5rV
-	Mtolq3UaRYg93m5/LgZMxz2Y7SFnk1E5MDiNaXI1XLBfVIOKAKTmsQW9FkwoKIHyjRaD8z
-	Klsjjl3/VlF3a38MzkS17f0ljQqbk6I=
+	t=1795947417;
+	b=TXTPBm09YOLonvlEXSB03f6awkeicXjO3pW1NeR+HWA7v710MvYsUsGx0/+xYaCQ9ZoEy8
+	TDaQWI+o4fKwdfk64zhEdur0sIg/4AT84gydIIzYF1ifBB38GzfzwZTz5ynsJvh9P+oajS
+	0CXHUuOVUQvhRoAiwza+qRhvS3yLEhY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947399;
+	s=arc-20220608; t=1795947417;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zlGpAs4urz2HHLNzM2+ms1IEwdLG7JDtS9OiHTkWYI8=;
-	b=UgJyxgvMaLU4WURHOthmr2KWzcofiOvKBRVV8h477Yp3ys/QA6Y/2xq3jvAyNmPMyGkL7L
-	S8MltnoyHvmIvkpKFtu73MXJXnWjvd2FSKES/6FVTck09ko6C9dcJHLq08z6eUSsdNEsDN
-	/Dslth0JHV4oPTcssaHQ1MIfHvUllLg=
+	bh=IncpRs0LYIzx25bW+NyjEufClOP69as3iYrx0AHOlB4=;
+	b=izZ0u2weu7eSLMZ6rDCZMVO42VuHpjRaHem3SGVFDl60dmDVCrgKXBM2dfOGe20WPSDwbe
+	aaiLVEzzk8F4Tpg//uB50BpMyqQXtkuvRQLyH6MlmW7m9h7niWTAQr5K1reP7FcTq9eZEv
+	i3trDtFO+HfYb0SwVQjwXWdmnf9AM0o=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fcgU2FTN;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=M8WpFJZ7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C44574196F;
-	Sun, 29 Nov 2026 10:16:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBE11F00898;
-	Sun, 29 Nov 2026 10:16:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D230C61362;
+	Sun, 29 Nov 2026 10:16:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78C8D1F0089C;
+	Sun, 29 Nov 2026 10:16:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947398;
-	bh=zlGpAs4urz2HHLNzM2+ms1IEwdLG7JDtS9OiHTkWYI8=;
+	s=k20260515; t=1795947416;
+	bh=IncpRs0LYIzx25bW+NyjEufClOP69as3iYrx0AHOlB4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=fcgU2FTNXXyLJ9KlW8+koEAhK4WZE1l8KXt6Kfy0oFYR3tWnd/a2QG1widbk4TZtr
-	 /I6u6iRVq5ksojfAcCyKL1yEdfzCwAsalSIyGylzYPQnGOkMPuVI9SDh1mUCv7dCc6
-	 FH7sOsDaLH61KOFBpYhyCghPvGSD/zf2cUnYDMgXWKIGOHrTC7F9nbN7ub8UnlvuNE
-	 xxgLE7cvbJLb0vmLanxrJd3KnYlISo80gmHw8IO6vSS1+bMhl62m1wR2SombefiOCa
-	 Z/4cf4V0oTq1Oua3qMLYX/88vBgV3kEQcdsgroQeU7InpiPoMVqHz57E4zcbACjTBX
-	 giG/S67Bu+i7A==
+	b=M8WpFJZ7xKiQliZz6WPFkWR72uv9rEorC/2Dl443sJ/xa+hnui24WtjXnKERJAAmR
+	 WIvRoxrr8R8Eu7IrcEADuzt7+gZUzjlf/+wn/F0K7mTuUstjyb5grF2r9+qwUQxqIF
+	 saekbraPlH6N6ku2xDncVg1yIjM1x7iwJRArV/1r6z2f3C6AW0bLi/1YLPJ4mqs/ib
+	 uS3L8MfGynNFJ4fpMRvWFWQyOk+LLPGr779j83fO5cddbhoxSM5RUhpadRiLrwGPiM
+	 OcUi6xEwtUb6T9chFEwuzLxvlXOLDljwOewsF/xwMN4mORElz8SyNkjWTO6A2KJOU6
+	 L5s4eBjeX16aw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:07:02 +0100
-Subject: [PATCH 31/32] mm/migrate_device: don't collect KSM folios
+Date: Sun, 29 Nov 2026 11:07:03 +0100
+Subject: [PATCH 32/32] mm/migrate: use consistent folio locking logic
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-31-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-32-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -116,29 +116,28 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2628; i=david@kernel.org;
- h=from:subject:message-id; bh=BLfe9onF3oAU+UID3FNzbdsyK/SCyd41Rqu2586iBlc=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rZCr0/einO/Or0TKl99Z6qD/5/3WalHlh8qrmky
- /+CnsOMjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACbSKs7w3+vErLOsUp6fzvpe
- 4Zv6qudhsvG+Ste/a6Xcp2xKOmfIt5DhF/MbD551t+Y/c59UmfD+fKB/18vL+2Yp8h+99Nm+YYe
- oJxsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4829; i=david@kernel.org;
+ h=from:subject:message-id; bh=8aucmLDxwb9vqGp+/EF6tlOTwYCIyLMEfVoY6By5Lbw=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+qppjdUiDVwSl+Ve7zMbcZs71nZVzfvdHknyMg/+
+ W6BUo9LRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABPJEGT4H3qJPb1by3/rQdbD
+ HwP3eH5ULg3P0eFLLedVrZ3PuFeNk5Hhd6ILwz5zO9FZG0MvzDJwrl1Z7OVx5PNq0bMbhLlrUs9
+ zAgA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 5E185140009
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 6B35680005
-X-Stat-Signature: hiakwe4zokdqgx6ntqia7kmxncq1ptht
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795947399-144041
-X-HE-Meta: U2FsdGVkX18fC4Y+vCoZuJr+yLr/6mbfPYFXtQb5sHqzX5RzHRGICMKdDJbiwjV5OwMqWRQ1Rru+30YMY6zgg1AOWTWvaqmGioELaR8tfhHYAu4d4P4WDXPTkZMdaGvvjvpT6zq3pH8zXjrB6Abpdgix5H3LEAJ0pvRHZER2WmwdnJteL+/RUqymFTlJzlxksIjBkFUwAOVQNSlg+rpaCBnzTo5oUTM2wJlDK6GY+Juxxovs1LqmC3+EUs8GkCIoL/9fUQ3tMhvmcXX+laE3y/QJi77fvDnSamJow+t3Qth/gZutcmGZv3s96GfRpmXKXuEoqTWmnJs8WJWYCAsOQ8JhqD6xDl/Saanp8pBs2Jo8HaRylnqEMlfonG2RHOCPiCkwxlxI+tnacP5mIi4yn/Brpleo0oQBs0oUHsO+S7PRYrtqjtaawxDDsgPinARQE9qGafQINbmnmnstCCVaeKZWb8bbs4o8lLj4wZGBiKcoa68N5AW4pNFsrRHWTq1LUyRkocGHBpSc7n9DRfTm+0KJNeBzq7pKrc8221lGq037LFJZdG9FCXnhL5+pBnWixuEWMlca1RhSJ0AnVXGPqxMZ4+hO4/jY+0pwyIrxBGOhCb4ZI/2kJruk2NJisaE+ntVxc6UmWI+3wcSxh+4IKMV6458pEpq/cvqizYH4KlsYgtYpppBo1pztTVEqfk1rfhhtCWfSNfGJtOoXQ+6ubHJc8cJdF6Uby84ALwEKpuTi0NSzCufdaCFmZlDpPqxBRiVB/zoQkZzeoIESo5gcyelQvHW0j93Yt3t/AemTvbBzsDMPJnMUOe/XNmvaazZG2+GUJEPR6ptH6cCQvNIp4gInguNwEsS1lf0jFmHsuEU3aS6YHvHxUApBbNBDv+HgkZp503gpStyHXVRU0NZW2HSryeWGoYKYhuUOKs9nnLKvpUYN/zrTscF53sDM1E9ec4Dl0RPK9XXxjeukFQ/
- 9ZpsI/Jy
- CjIuS7SeBBZZDEd6bT810mLS4hAySmidIpnfTCskfF0wAV8S+3cGC9osDzChtA9D1MMjBlqtZF2cSP0CZR35WQuSMECldU8MD7WyjrILmyHtM3nL6grXxfN+SkUVYQXdcdy3nfv0PsBcw2rr6Jt0wx3wY2q3BKgyQQkPmDnIxn6sAj+WFwC822on3Z4W2U6CsYzW6DgjUJQ1myuhwzHrTcu285YBnIUO45+aK5yzfW7E1t67zyAqd9r5M78kqXcHY639AkGSFly0Z6ITmimsr0SJK925Mk7OyEDy2eHnnCMJdOnhXTMMt0r7ZB46Rrr92kJ9KF38R3mi5cTsbGz6Ku/oyqurnbCnYvOCY6Z33fhfTUBOJ026YOE+BGBZSny/IBy61EcQEtfaFCvgR2UvtDPCqqH+rSJbvKL/tdf3ad68DO+RXbm8MDfpdOaDdU3sB0n/vv4OEwHKK9ASa+OqM43ix3nx/OwvKO4tY+rPN79sZgetd6iAdA1vNPh60BnoXd1GvqD4xg0J4pg5vp/4CXQPxDv3iJbNUShId7KXbjvBy0sE2J9YKiZu1PaOzegFPoDlqxDMbLQPHI0ZxNS69kGiH9g==
+X-Stat-Signature: 83yio3tor6qbpbfkngum17dw97n7f6r7
+X-HE-Tag: 1795947417-498826
+X-HE-Meta: U2FsdGVkX18Oeaxj636k6tSBFXvfZsvDmgaxZW9thadym+IIpq0omtquxwWm8Qj6cfIt0qxuYNWai2WtwqLIJctEj+SqWCOziyd3C4eSJ2ba8vV+5wf/VYLObNaFkIRZ1eu/H2A3zR+7pb0Glhj5MbC6c6RvRR06A+5uLRZET6tIrL/IZYLazIUYoIJcIKM2857N9Y++W7xxZVOwpLalRpx8Zsc0+oYB6RXKVhmyA1g+UDal9iOIwIWBHjofSPi/2HYsvvcUw+B0oTQM1HZ673kgaJXRzwMUZdkEcWbLHekBr0D3pE0CZLnHfAXMiC/QjukeoAnCy23bDYCZQHqO7tjjYDPde+ZpmTDxRpEcnCkLXLxsBBWHSuznYb1NUf8eSJ8mUtlI4z11saEhah6v5J25a3qR6Z/7gL9D9jxiQ4jZM4Lk4t5vqgs83KQ0PRndgsTPilvGVPfeW9bwqCvt9+5EWX328pIT5SeD83OarhmQM249zPynNqN3ks0DICRKGMs8u0dLlYGJ29JotUMgcdSCC/i95tNvnNU6YkrBjljFAoDHRAzCBU7PQxZQpNwTByWlijoEwtFUfBETmBgZOZ3K2E5UfrSlCfD+kiZdC1osLxArKfnbywm46qsfNpkIdgeq1L7VlaNQg7sC+vssYyex8gpP5c/XMxLuGQlWdyjd0dkKQOZs+91yZtJJXBv9iU2dffURopinOT8vrmUAhP4XV8QKrO+1gWVoSMYy9L7WuD7Dpb6wcRmON8fm73rFbA+mkynzLqoEYr0nU7pqS0zh6RdkdLGysm1W93+pihvBwIQakQ0Ih4XMVWWFpRetacvv5Y3FkcFgrYDxL1RHpzpTWKwArAoN+agFvRuP1WoUfbbRkss1/GR/3KyhRYeeCVEFuTTtAiil+H4pxakfrySdjudaxU1t2NrThd25DGdGs86oIiEaLQG9mbWP31BkN2yhofU2eeJMNKTgyl+
+ 2PYQefIZ
+ 6Wr4OhKlOB4fP23A6EJOdgYs1Ldly0K3wTZN839ad/v3nxAzJg/kGovvqBvBhbhgt+ZfNYaPzAst7/nC16l5HDHPiV7t81gqhncXWtm9cjr9xHKu73alO804EW/h/nqIp7pyXLV9FyN6ESBgxaqrNEDkymInhAn6Eicil0O4gCR/1Ugp0NSD8EAVnhj5zpQMO+whDEuR/pyUOHhWGWAZ7431wvQEjnpykYtwbNBu7gO++PoX5UuRf4PpTQlNVAYGQ9Xp+vIYGkAEpEjMc7bP0ZCo7igQki5HModrqLqW7k/uwO3Sow0f16d1A0FP92HfHr3RuqDBy0HT4LxFWmO0+3phCj8frIGtSb1ddVuCM+FdDF9yJgpRDXvVedfWX9oX34kODWoaN7Fb5O+FJW+FpjRJGy+/HbezKmvgfqMaTZvK6LkYDy/enPMV5qX/IJ9sSjtwhU5J479jNOs98583RBNG/ThsDDpiLe0+ILwtru3+eiKlCrD8KgugVnk/sPQG9u97BFwi7CWzzLDoslgTrcXxQE1MEAowpO4q1IQD0U3RgUlI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,74 +146,139 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+migrate_folio_unmap() never blocks on the folio lock during direct
+compaction to prevent deadlocks, as the allocating task might hold that
+folio lock itself. Further, in MIGRATE_SYNC_LIGHT mode, it does not wait
+for the folio lock of folios that are not uptodate, as that would
+effectively wait for I/O.
 
-KSM can add page table mappings to a KSM folio without holding the folio
-lock, and only makes them visible to rmap walks afterwards, when adding
-the rmap_item to the stable node in stable_tree_append().
+However, try_split_folio() blocks on the folio lock in any mode except
+MIGRATE_ASYNC. Consequently, a task that holds the folio lock of a large
+folio while allocating memory could deadlock when direct compaction tries
+splitting that very folio:
 
-migrate_vma_collect_pmd() finds such a fresh mapping through its page
-table walk, locks the folio and replaces the PTE by a migration entry.
+    folio_lock(A)
+    high-order allocation
+      direct compaction
+        migrate_pages_batch()
+          try_split_folio(A)
+            folio_lock(A)
 
-But when restoring the migration entries, remove_migration_ptes() relies
-on an rmap walk, and rmap_walk_ksm() might not yet find that PTE:
+For example, shmem_swapin_folio() can call shmem_replace_folio() with
+the folio lock of a large swapcache folio held, where it will try
+allocating a folio of the same order. Some conditions make this deadlock
+currently impossible: direct compaction skips folios that are not
+smaller than the requested order.
 
-    ksmd                            migrate_vma_setup()
-    ====                            ===================
-    try_to_merge_with_ksm_page()
-      replace_page()
-        PTE maps kfolio
-                                    migrate_vma_collect_pmd()
-                                      folio_trylock(kfolio)
-                                      PTE = migration entry
-                                    migrate_device_unmap()
-                                      remove_migration_ptes()
-                                        rmap_walk_ksm() misses it
-                                      folio_unlock(kfolio)
-    folio_lock(kfolio)
-    stable_tree_append()
+There are no known cases where we could currently deadlock. But it
+should be the right thing to do to make this locking logic consistent in
+migration code.
 
-Consequently, we can leave a stale migration entry behind. If migration
-succeeded, the migration entry will refer to the freed source folio, and
-waiting on that migration entry will trigger a use-after-free.
+Let's make it consistent by factoring the locking logic of
+migrate_folio_unmap() out into migrate_try_lock_folio() and using it in
+try_split_folio() as well.
 
-Let's fix it by not collecting KSM folios in migrate_vma_collect_pmd().
-
-This has medium urgency, as it can result in a use-after-free, but might
-be hard to trigger in practice.
-
-Fixes: 8c3328f1f36a ("mm/migrate: migrate_vma() unmap page from vma while collecting pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: clarify comment; simplify and clarify description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate_device.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ mm/migrate.c | 71 ++++++++++++++++++++++++++++++------------------------------
+ 1 file changed, 35 insertions(+), 36 deletions(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index c6473f2e5388b..f98ea2291d532 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -418,6 +418,18 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
- 			bool anon_exclusive;
- 			pte_t swp_pte;
+diff --git a/mm/migrate.c b/mm/migrate.c
+index fbe12c4cd8abd..6ef46662bf53f 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1252,6 +1252,37 @@ static void migrate_folio_done(struct folio *src,
+ 		folio_put(src);
+ }
  
-+			/*
-+			 * rmap_walk_ksm() may not find this PTE to restore
-+			 * the migration entry later.
-+			 */
-+			if (folio_test_ksm(folio)) {
-+				if (fault_folio != folio)
-+					folio_unlock(folio);
-+				folio_put(folio);
-+				mpfn = 0;
-+				goto next;
-+			}
++static bool migrate_try_lock_folio(struct folio *folio, enum migrate_mode mode)
++{
++	if (folio_trylock(folio))
++		return true;
++	if (mode == MIGRATE_ASYNC)
++		return false;
 +
- 			if (pte_present(pte))
- 				flush_cache_page(vma, addr, pte_pfn(pte));
- 			anon_exclusive = folio_test_anon(folio) &&
++	/*
++	 * It's not safe for direct compaction to call lock_page. For example,
++	 * during page readahead pages are added locked to the LRU. Later, when
++	 * the IO completes the pages are marked uptodate and unlocked. However,
++	 * the queueing could be merging multiple pages for one bio (e.g.
++	 * mpage_readahead). If an allocation happens for the second or third
++	 * page, the process can end up locking the same page twice and
++	 * deadlocking. Rather than trying to be clever about what pages can be
++	 * locked, avoid the use of lock_page for direct compaction altogether.
++	 */
++	if (current->flags & PF_MEMALLOC)
++		return false;
++
++	/*
++	 * In "light" mode, we can wait for transient locks (eg inserting a page
++	 * into the page table), but it's not worth waiting for I/O.
++	 */
++	if (mode == MIGRATE_SYNC_LIGHT && !folio_test_uptodate(folio))
++		return false;
++
++	folio_lock(folio);
++	return true;
++}
++
+ /* Obtain the lock on page, remove all ptes. */
+ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+ 		enum migrate_mode mode, struct list_head *ret)
+@@ -1262,36 +1293,8 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+ 	bool locked = false;
+ 	bool dst_locked = false;
+ 
+-	if (!folio_trylock(src)) {
+-		if (mode == MIGRATE_ASYNC)
+-			goto out;
+-
+-		/*
+-		 * It's not safe for direct compaction to call lock_page.
+-		 * For example, during page readahead pages are added locked
+-		 * to the LRU. Later, when the IO completes the pages are
+-		 * marked uptodate and unlocked. However, the queueing
+-		 * could be merging multiple pages for one bio (e.g.
+-		 * mpage_readahead). If an allocation happens for the
+-		 * second or third page, the process can end up locking
+-		 * the same page twice and deadlocking. Rather than
+-		 * trying to be clever about what pages can be locked,
+-		 * avoid the use of lock_page for direct compaction
+-		 * altogether.
+-		 */
+-		if (current->flags & PF_MEMALLOC)
+-			goto out;
+-
+-		/*
+-		 * In "light" mode, we can wait for transient locks (eg
+-		 * inserting a page into the page table), but it's not
+-		 * worth waiting for I/O.
+-		 */
+-		if (mode == MIGRATE_SYNC_LIGHT && !folio_test_uptodate(src))
+-			goto out;
+-
+-		folio_lock(src);
+-	}
++	if (!migrate_try_lock_folio(src, mode))
++		goto out;
+ 	locked = true;
+ 	if (folio_test_mlocked(src))
+ 		old_folio_state |= FOLIO_WAS_MLOCKED;
+@@ -1627,12 +1630,8 @@ static inline int try_split_folio(struct folio *folio, struct list_head *split_f
+ {
+ 	int rc;
+ 
+-	if (mode == MIGRATE_ASYNC) {
+-		if (!folio_trylock(folio))
+-			return -EAGAIN;
+-	} else {
+-		folio_lock(folio);
+-	}
++	if (!migrate_try_lock_folio(folio, mode))
++		return -EAGAIN;
+ 	rc = split_folio_to_list(folio, split_folios);
+ 	folio_unlock(folio);
+ 	if (!rc)
 
 -- 
 2.56.1
