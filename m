@@ -1,123 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA5B6606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA4C0606A336
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=jTeC9PHO
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Eeyt9YfF
 Received: by kanga.kvack.org (Postfix)
-	id C12816B05D6; Sun, 29 Nov 2026 13:35:28 -0500 (EST)
+	id D24EC6B05D8; Sun, 29 Nov 2026 13:35:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC32E6B05D7; Sun, 29 Nov 2026 13:35:28 -0500 (EST)
+	id CD5606B05D9; Sun, 29 Nov 2026 13:35:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A8C1A6B05D8; Sun, 29 Nov 2026 13:35:28 -0500 (EST)
+	id BEB916B05DA; Sun, 29 Nov 2026 13:35:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 700646B05D6
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:35:28 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id BD76C1C4212
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:35:27 +0000 (UTC)
-X-FDA: 85489009494.25.7B02129
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 912DF100006
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:35:25 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=jTeC9PHO;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf14.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 44.245.243.92 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 921D96B05D8
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:35:47 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4A52A1208BE
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:35:46 +0000 (UTC)
+X-FDA: 85489010292.24.3BFEB19
+Received: from mta0.migadu.com (out-199.mta0.migadu.com [91.218.175.199])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 42B55A0003
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:35:44 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Eeyt9YfF;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf25.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.199 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795977325;
-	b=mk3SOI2Pjp+yoSNc7Ym54O7Up1ooSuhgXuC2+yUXZMq9eWIoK/zO1V0rF3DaaRVaBqQd71
-	IXkr+U6ChgYH/Pz6va2Dq12irLJpRIi9MQGLBPGnVfGj6bpZ6e3va84JaVeRiZb37f5xmR
-	HFVHKZ/G0C9QJGJkoNOb92AE8vMxMHk=
+	t=1795977344;
+	b=hdgQsgk2s1HpF+mHS1JchAF9B1l22WqkaxveSrj0uciB/KW208TYEB4nqGzd0PO/IzEbxl
+	urF9mThd0pqmC0tGeNYq8cRW/NFMPPT3tJTbmRWrkuYdZ8LKkBjE1dQvXHtnz1WNc849Xp
+	wRzkjXMBp9t3PKBjF+nhR6FcBs3fdI0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795977325;
+	s=arc-20220608; t=1795977344;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dpjNhBbOeeMIRA0yJlCg88Aml+TpmebJNWqt85PYkgM=;
-	b=qWWGAYcF/B8/1JYpopqH0YY/4S48arQeEMVkAX8y6y5Y+NC1esJSy5LjXcW35gLi8zFWn5
-	4KH7EDQQ7FDjA/ec2CfvpVENdIJEmP9QdG3CABEn3EX6lj9fHogo06BDtvqFgqbY5kkHsJ
-	WYCxkD/0dDQlfsyr5xtUbB1d/L18x70=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=WdL0J+Ctoty+olyFevv3/aSFlnta5DaAkoupcjtvgmA=;
+	b=RGQlfw2pTiOZAvzW/Z2tfj150/zirai8+cge3BP6JYT1FjfEPfUhQ3Ki4GKkWOFBsdc79Q
+	m7Vj2mZW/ZuIm/cwQH5Hd+iYm/2poFOkLXWWu0lKYvNOnOug+OwmgIYe5cYJTUBNWmLn7l
+	MI/bVUp8fw620sKq7CniRIcgfhCFJ2Q=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=jTeC9PHO;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf14.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 44.245.243.92 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795977325; x=1827513325;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=dpjNhBbOeeMIRA0yJlCg88Aml+TpmebJNWqt85PYkgM=;
-  b=jTeC9PHO2yGKN22eKmSXVLSgnvtqIXWJMAMXquhkB+u4DJsEVmzTmjwJ
-   8wJeKUxzyN39ue/Dqk4h9LK01KiMJBWArnafN0x9HInv8zKUG0Nj782xr
-   pXVJXv3B89F1Ex8x546W/YkoyeEPUjurYTm2i93UoBx+DW/dYfb9BJm1Y
-   9/nkQ4LE0RCmNRU5w9DWWn4OGwFHxHPknxmwTQ4Y+G6CjZY7tfabYMLIg
-   xAZcAmOJGN2cfjA3JAqFY4huhmL+Bk1P9UI/7UkMEZI1besz1OOSgFnKa
-   6vleJRy9NkbwUSuH5Nkcg9ZgT2+mImTMfAsCYycH/0f/N00QPQcyYzDgh
-   Q==;
-X-CSE-ConnectionGUID: m8ZhxS0IREK2NkUqrT4GIA==
-X-CSE-MsgGUID: NZ1+B8klRxWTADYEVux+pQ==
-X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="34940370"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:35:24 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:21481]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.37.107:2525] with esmtp (Farcaster)
- id 37d03722-cac0-4b5a-baa1-861995f49e2b; Sun, 29 Nov 2026 18:35:24 +0000 (UTC)
-X-Farcaster-Flow-ID: 37d03722-cac0-4b5a-baa1-861995f49e2b
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:35:23 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:35:20 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 23/23] nitro_enclaves: Time the wait for the device to turn off by the clock
-Date: Sun, 29 Nov 2026 18:21:52 +0000
-Message-ID: <33be2afe4194ec3006c927fe46e4eaac7348a07e.1795965039.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1794820000.git.graf@amazon.com>
-References: <cover.1794820000.git.graf@amazon.com>
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Eeyt9YfF;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf25.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.199 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=llK4NWkxp4QpkmX6UxNmzC56pC1zEryRHJN1xeF2aZc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795977342; v=1; x=1796582142;
+ b=Eeyt9YfFdN0kb1rJx9IjO+r+8wSt7LUfxbMcu0ffop1Heq+T90eyuC1taIK/Gg/609r43s9M
+ /d6VItUtQESlXASTBdVl+L9O7suJyxcvQS25T0EzD15z8yhjJlfHi7CPA+LFs6pLPWgc+s3LPNv
+ NszhpO8BuZBHlCtpBZoG7yiQ=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 62e7a7f4c71fdb8b;
+	Sun, 29 Nov 2026 18:35:35 +0000
+X-Mizu-Trace-ID: 62e7a7f4c71fdb8b
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/9] cgroup: don't hold cgroup_mutex for cgroup.kill and cgroup.freeze
+Date: Sun, 29 Nov 2026 10:35:15 -0800
+Message-ID: <20261129183524.1052436-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Stat-Signature: 5a6ajxkukhh6yqf66hgcz4jp5u1q9ak4
-X-Rspamd-Queue-Id: 912DF100006
-X-Rspamd-Server: rspam06
+X-Stat-Signature: 7h9d89umzj9jedbobf15fbzu88erisni
+X-Rspamd-Queue-Id: 42B55A0003
 X-Rspam-User:
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+X-Rspamd-Server: rspam03
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1795977325-91271
-X-HE-Meta: U2FsdGVkX1/RmsvDKHvngRSGJhCvj3XNVkU3wtR5TxXPRo95OeuZ1iE4aAZzgMkc0Gl8YNuEhv1grbBd4tB3aYKym4THJZy1Y5036nWYrsfUUUXBL0ee0b1qfmrt+u2j7PJAxcNDOA2iDcZKjkLs+wm7hvOsoZrUhu9h0rD/PqgSETtizvKy9IGzwz3Og1rcr3BPIusy0brqGrgcsLIXZCLrvZoC9aCCCAEbqJQB4vEdaMhuAR15M02XWsPNFYgW2mvhrq/IzVjGSJ+pFKxQeR83nE/nptiMFv5KHICiCbnFORtaCBrhlEEswSbHJ3NDe/sz8kt4uEZ1ihPxAL9Vqv9zpBanFIKfsfZ4FdklsWOc/O0hVhbuVdzHqtGNY2LNHI4bObvuXbuKA7qhB5P0mztlHH622AMUozYzLndtx1b7KCYX3ZIKaWyyPHjgtVbBEYekiJliIAIxn9cBlVOpA6jpxKCUjDAin54jL5Zusw/husxKZB4g/r2pI8zmmCsV6cKrzB0sucMXbYuHn7cdJrlgjz+uIaU6F1jICvJUgetDxbEnbOC8m94aGqeUsOdBDX0E34FQPj+6cORpCoS0DwmOtC34voAOtYIlDK8KBED0NkLD6yFlQrtXAoIIqn5aI5RhO7nRR+J7vwE4vwfq/8SHzhCHhjYZ59Ch51beSLFPQe7Svfczf4OrezKfStkydRTh3pNGqt6KYn3esRDXPGwmCMhhPU4hjuzNiPNGXbJVhTcER/0PDRLuaiCMJl0FkYutr6J91qtP1uHEf4CStc7PgLD5SSyFMQ8UEJJcXhiR2ihl/FB8g/GsKqhl5inKTg45gBFQdCDyGsWBwwOThqnNkokGWAPqQAKKajiDx77GYUAZv1F4gnuQ+SRXusPilzrvDi4m4oayqEnH1cyflVfZAbCDv8TGmZar9Ndfc1wYkICJR6dqCPs6ZWBapnBkkVGuhF3g5NBcMJjQion
- q8dPzIYT
- 40flo2hy5XKftiTRhjL7gRbMEfUpHiSVH3bqyQIuuKqjzwaXy89UJ6azLH0p0WDDD3WsMXoTe4hmRIxOcqOOtU0td2eV2otVEoC20/7Wis1xhP61EUPfiQp4M7HC9M5hnVVdGRkvWZCmeXYcfsEMTFO3cafk3/2Ym8EXSt+imCEEgpSfbmW4f4fcsyio7CxDamOrKkSe+W9DbtHqeYIyILxgxWKqok4sEP3EuIWNeYFHeEl4B4+4GigeVeH1DhsnxQW+RPAd8ZPPinMEF5kUAM9nbZSuhjng2wIqdHkMIeHaY/vNFWj5m373oVT7e1PoerPHFo/VMTxHmbjFnJPwf1CH10ykfSSJQVj8s3WXNiZY9oTza1GPtl7QOpMHiovW/fQHYRuZLtlo3cipxyBnZyR1wdX4IToQWwbZMW7jflFJ9euQznZkl0CAaIOjqeL4Wrw6AxbZAAhTnorbPfp4DHnn+H8rOc7nl7aXGxYoWxa9DHluc5hTAQ9zou0DF38B142AU55o4XzWH8GkAzAQgv0j6VETF37ARU01XSyOwLO1deHoU1+Ft361PytiOASX1qx61kX+5xTi2bm6k7UUACDmE4y1VE+/6hWNJb3Qk1aeo6ZBbEfgJgcTm/g3idgD2FJ2BL0+rojg7kcZ/W7zhPtxl4f9ekNLwDNqoYZHwMxWSUUgFSAZ6Zg+4mPzWR58wtx5i1kEa1TMqvgd+nRfiegU/ifthqqY4Ooa9xG+qEewTjtlFPwVYA4FnU/7YVHp0G58Z5K/FRSJ8PMnsw/4xN6y6a+Ob2RmcFWSe2A1DtQWUoWRq0o14unAo0LdEGseu9fUSQOjiiCprxKr7hBGzE6Yvq+LVeQgANpq5TcDpt6cSuc+ie3z6w7eyNR1lBYoXJ9UZZ39dYkLonmbvCTQWxtOSHvoV09qJnubiF0z6QYPP4Ayy4aTGUnPregHVqs4VdZoCYydRtSA5Tg3Kw2Xl4NCAWVE8
- H/JUS39R
- hMImdpI4p5ytn30Bzb5g9Q==
+X-HE-Tag: 1795977344-240904
+X-HE-Meta: U2FsdGVkX19UYkL/rscIATOrUk9wmX2dJnfdnKoz0/cq2SQpGrNrNzbRYDTil00oNdLexjoE1t1oD1yb/VELZI2mTyfEWdSH1Hhh2Ry86fl+kI1VF2Hri7GEpVk/OFB1FsM/kerZ9mNJlYRsd+6uzK9elCj5KPVhsRVakcATtihWmxmAkINKd/jPexFjtv1iRpYLNLjJSgz43BkCCp5PL4vFES00aMzUnKfhq0DH0GLQ8bnPYTko0P2Su+TiMOy8D5DsSLmtbIT7tkWgQ0IOLGiku//7ZuIKgwVlTK5OA4kzuPOK6hC5a1wGLf/Ie4PetmlJgycDvbIqnw4R3TDevwcu9fqIqkPwi8mSla44BQhwdRmLfHfJdaangXUwydHvC3NgKzmIAi83vSuEKd2o0Xwckyou5aJQsEdHmf9Tcxr5FhrrS1wW2tzoxUdSq4nr0KFzQZuKVCAiKtJuMYp/OhrwVisUUFklW69WVhznqrO32UciMUNQPtWscV6sdGuv8jb31iM1nYsfLmEGzZl0C1LqemS6sFK/Ou54X/xaRGxQAXPF4RX0c+aqPHz0JW1TVhkmNGAYbSBZBH2MRXJlBPllvFtKfk0aOYWQu5z4mqgY/MvJtEPR9aCOmO7nJpOb23GyV1hrJujKRmqSlb0jGbPs9BaYykOpgrXOT48fVm1Px3rau0pYKt+wG4vcOlgY1URkbP9achsKVdzia5QEs4a8qIUMR8SMzEafJnm8OnZ3WhTs1fDdhyXZ2+SdLOkEgnM390Tlc1FAYACGWsFYaVuFLqhhF6F3LL/bygb0oqQEN4HpwS1F5ycZlybjOqbBk4vfGWj31O5xfh5KcNsVGaVK9CotFDgG+6nYmZ27ORa6yNIdw7AMDaUftcH9UppsKum+QfHT6NauZYgpxb2+epUDqJd+c8nL8amh+q7Q9lq5qY0tu1g5wURG3ZVQcgDYBQ1VIdFzZ2ncUF13OwQ
+ IpOuS+R3
+ kLakTXc69mVhOSrctZuWtgocV6NdrEkH5P6o1zZsDPynT2n4S7/MV7Pt3ULQpXRpa+5CcHbrbGJXStx0R3dBt8day8S1F5XVje7ulue7ca9E8q3jcUVHWZ9xl6uH5ENAaDwb9vt3vySF9CBfO8sTS+O8ti9Q7o0aUZTcIY8iaHtdnRcD7cgk+/PzWV0s3B34u5yu9RA76dPRmSOqzQxguvU0q1Gm2494N2kAfzAOz6ykpfvimF1tRvKqCZ+sI6f/kYU7TV+dYquh30yP729nDLOptGC8FgyeMXMeHeDTfLFNSeeqmspLXpe5J3/CKr9ADUcOPZPFB59Qu6TTVUXMdYfLI0Bz+9M6rtnxkkiqVQCGjfhTwVKd3bVukBOR498W1BvrpbDFXcBsv6q15jr5pmDJhuzRfiC/dYahJZfimnLRWBcPjPXqCi/A/zNWyBw5HX00irMQuKLMjWq5cvsn+ZA5NMcj8RZ4EveZmNRHX5JUL2aQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,74 +102,122 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unbind, shutdown and the next probe give the nitro_enclaves device
-NE_DEFAULT_TIMEOUT_MSECS, 120 s, to turn off. The device turns off only
-once it has stopped every enclave and scrubbed its memory, which can
-take as long as a single ENCLAVE_STOP. ne_pci_dev_disable() also counts
-the wait in 10 ms steps of msleep_interruptible(). At HZ=100 each step
-sleeps two jiffies, so the wait takes 240 s, and with a signal pending
-it does not sleep at all.
+cgroup.kill and cgroup.freeze take cgroup_mutex and hold it while they
+walk every task of the subtree. cgroup.kill is how userspace OOM
+killers, service managers and container runtimes stop a workload, often
+when the system is already under pressure. Waiting for cgroup_mutex
+makes the kill as slow as the slowest cgroup operation on the machine.
 
-Allow the device NE_FREE_TIMEOUT_MSECS, 10 minutes, as for ENCLAVE_STOP,
-and poll the register with readx_poll_timeout(), which keeps a ktime
-deadline.
+In the Meta fleet:
 
-Kiro, an AI coding assistant, found this while timing an unbind on
-hardware.
+ - Over the last ten days we recorded several hung-task reports of
+   tasks blocked for more than 120 seconds in cgroup_kill_write(),
+   waiting for cgroup_mutex. The writers were systemd, two userspace OOM
+   killers (oomd and systemd-oomd), buck2 (a build system) and our
+   container agent.
 
-Fixes: 89308c11ae3b ("nitro_enclaves: Init PCI device driver")
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ - In the reports that named the mutex owner, the owner was a
+   mkdir or rmdir that was itself waiting for kernfs_rwsem to add or
+   remove cgroup files. Two more were a mkdir reclaiming memory while it
+   allocated memcg state.
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index cd8e934e968c3..edc72d4f623e5 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/delay.h>
- #include <linux/device.h>
-+#include <linux/iopoll.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -550,8 +551,7 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- {
- 	u8 dev_disable_reply = 0;
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
--	const unsigned int sleep_time = 10; /* 10 ms */
--	unsigned int sleep_time_count = 0;
-+	int rc;
- 
- 	iowrite8(NE_ENABLE_OFF, ne_pci_dev->iomem_base + NE_ENABLE);
- 
-@@ -560,17 +560,12 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- 	 * state is not immediately set to disabled and going through a
- 	 * transitory state of disabling.
- 	 */
--	while (sleep_time_count < NE_DEFAULT_TIMEOUT_MSECS) {
--		dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--		if (dev_disable_reply == NE_ENABLE_OFF)
--			return;
--
--		msleep_interruptible(sleep_time);
--		sleep_time_count += sleep_time;
--	}
--
--	dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--	if (dev_disable_reply != NE_ENABLE_OFF)
-+	rc = readx_poll_timeout(ioread8, ne_pci_dev->iomem_base + NE_ENABLE,
-+				dev_disable_reply,
-+				dev_disable_reply == NE_ENABLE_OFF,
-+				10 * USEC_PER_MSEC,
-+				NE_FREE_TIMEOUT_MSECS * USEC_PER_MSEC);
-+	if (rc < 0)
- 		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
- }
- 
+ - Over four weeks, a D-state sampler saw cgroup.kill writers waiting
+   for cgroup_mutex for up to 61 minutes.
+
+There is work to shorten the kernfs_rwsem waits, but cgroup.kill doesn't
+need cgroup_mutex in the first place. It needs every task that is in the
+subtree when the kill starts to get SIGKILL, including tasks that fork
+or move while the kill runs. This series keeps that guarantee without
+cgroup_mutex, and moves cgroup.freeze off cgroup_mutex as well. After
+it, these writes don't wait for other cgroup operations (a freeze write
+only waits for other freeze writes), and other cgroup operations don't
+wait for a kill or freeze walk.
+
+Patches 1-4 fix bugs found while auditing these paths. They don't depend
+on the rest and can be taken first. Patches 1-3 are tagged for stable;
+patch 3 needs patch 2.
+
+ 1. A child forked while cgroup.kill walks its parent's cgroup can
+    survive the kill.
+ 2. A cgroup with its own tasks and child cgroups reports frozen=1 while
+    part of its subtree still runs, and can stay frozen=1 after a thaw.
+ 3. rmdir of a cgroup whose last task is still exiting breaks the
+    ancestors' frozen counts, so they can stop reporting frozen=1.
+ 4. cgroup_leave_frozen() tests the freeze trap bit without siglock.
+
+Patch 5 adds a selftest for bug 2, and patch 6 a selftest for
+cgroup.kill in threaded cgroups, which must keep working. Patch 7 splits
+the kernfs active reference handling out of cgroup_kn_lock_live().
+Patch 8 moves cgroup.kill off cgroup_mutex and patch 9 does the same for
+cgroup.freeze.
+
+Without cgroup_mutex, cgroup.kill (patch 8) keeps its guarantees this
+way:
+
+ - Fork: a child forked while a walk runs is killed, as in patch 1, with
+   counters so that several walks can overlap.
+ - Migration: a task that leaves a cgroup in a subtree being killed is
+   killed when the move commits, so moves out of the tree and inside it
+   can't escape. A task that moves in from outside may or may not be
+   killed; it arrived after the kill started.
+ - CLONE_INTO_CGROUP: a child placed outside the subtree by a parent
+   inside it is killed.
+ - Threaded cgroups: a cgroup can't switch to threaded while it is being
+   killed. Otherwise a thread from outside could join it, and killing
+   that thread would kill its whole process.
+
+Two behaviours change, and patch 8 documents both:
+
+ - A process moved out of a tree while the tree is being killed now gets
+   SIGKILL during the move. Before, the move waited until the kill was
+   done.
+ - Writing "threaded" to cgroup.type fails with EBUSY while the cgroup
+   is being killed. Before, it waited until the kill was done. The
+   cgroup has to be empty to switch, so this needs a kill and a switch
+   that run at the same time.
+
+cgroup.freeze (patch 9) gets a mutex of its own for writers. New cgroups
+inherit the freeze state under css_set_lock, and each task is set to the
+state of the cgroup it is in at that moment.
+
+Testing, in an 8 CPU VM with lockdep:
+
+ - reproducers for bugs 1-3: 2 and 3 need no kernel changes, 1 needs a
+   sleep added by a debug patch. Bug 4 was found by reading the code.
+   The selftest in patch 5 fails without patch 2;
+ - race tests that widen each new window with sleeps from the same debug
+   patch. Each passes, and fails with its protection turned off;
+ - a random stress test (freeze, kill, migration, fork, clone3, mkdir
+   and rmdir), followed by checks that the tree freezes and empties;
+ - the test_freezer, test_kill and test_core selftests;
+ - KCSAN in strict mode, with no reports in the changed code.
+
+Shakeel Butt (9):
+  cgroup: kill a child forked while cgroup.kill runs
+  cgroup/freezer: check own tasks and descendants for the frozen state
+  cgroup/freezer: don't update the frozen state of removed cgroups
+  cgroup/freezer: test the freeze trap bit under siglock
+  selftests/cgroup: test the frozen state of a cgroup with tasks and
+    children
+  selftests/cgroup: test cgroup.kill in a threaded cgroup
+  cgroup: factor out cgroup_kn_break_active() and
+    cgroup_kn_unbreak_active()
+  cgroup: don't hold cgroup_mutex for cgroup.kill
+  cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+
+ Documentation/admin-guide/cgroup-v2.rst       |   9 +-
+ include/linux/cgroup-defs.h                   |  24 +-
+ include/linux/cgroup.h                        |   4 +-
+ include/linux/sched/task.h                    |   1 +
+ kernel/cgroup/cgroup.c                        | 347 ++++++++++++++----
+ kernel/cgroup/freezer.c                       | 208 +++++++----
+ tools/testing/selftests/cgroup/test_freezer.c | 105 ++++++
+ tools/testing/selftests/cgroup/test_kill.c    |  68 ++++
+ 8 files changed, 605 insertions(+), 161 deletions(-)
+
+
+base-commit: 14dbe5fa6933de380a1e75dc5ad83c22eef70a0b
 -- 
-2.47.1
+2.53.1-Meta
 
 
