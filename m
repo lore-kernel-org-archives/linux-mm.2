@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E7A0606A32F
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:12:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47B3F606A32E
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:12:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vwtx+0aL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpyZrBX3
 Received: by kanga.kvack.org (Postfix)
-	id BCC966B05B4; Sun, 29 Nov 2026 05:12:22 -0500 (EST)
+	id 6C5136B05CE; Sun, 29 Nov 2026 05:12:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B7D1D6B05CD; Sun, 29 Nov 2026 05:12:22 -0500 (EST)
+	id 674C86B05CF; Sun, 29 Nov 2026 05:12:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A6C126B05CE; Sun, 29 Nov 2026 05:12:22 -0500 (EST)
+	id 53C416B05D0; Sun, 29 Nov 2026 05:12:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 6C7AF6B05B4
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:12:22 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id EAC311C3EC0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:12:21 +0000 (UTC)
-X-FDA: 85487741682.13.0D5A47E
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 92A406B05CE
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:12:41 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1FE928037D
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:12:41 +0000 (UTC)
+X-FDA: 85487742522.11.40D4A48
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 2F63718000C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:12:20 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Vwtx+0aL;
+	by imf27.hostedemail.com (Postfix) with ESMTP id 503E540004
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:12:39 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KpyZrBX3;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947140;
-	b=N8thY+2TJFAhIbnsMxmgrhWi0iwKXgmzDtJkd3lKsAFR/4ztnVARecwfNx/yJyGS3fMjbA
-	K3ShTrqUJiWCj5egbJjtghTbtF2xKMIUYQ2tZIFJ9YlKv3jEVzpS+85nw8V9CPau3/9eUF
-	sBvG+tWPQ+opGxov4AqoSQQQ9GwitJI=
+	t=1795947159;
+	b=rcJfRsryIuAEG/TAnGtc1gdNcaEjaz5OEGwGtp3Iqrx36hglRJT0/YooPpEmdZdLqu0rH4
+	CtqbTxFczEcIjsdIxCZMiRlbtbQ+EJztOG0BANhYbmzjTDGIOSgGx21ePbXxm2BqmFufL2
+	kX33Sr/HOEcjXnfLzUhh19opZFcBUBs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947140;
+	s=arc-20220608; t=1795947159;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=onmcO1nQTjcazgBFRETnpIKx2lkY7XUZF0YchcSTSTc=;
-	b=dqyh5qcsSu+6besM2BadYsiDs0iwfDemmKEgYPfTvwdA5V+aJf7wX7+I0SX/ziUjnkeFfC
-	ew2wM5wcv8iUrG2itBsysHEWLAwiriJa/y6yJcgWEV+7yO5kE+yQyLagSD6TeHIr5gsX8P
-	mhFUat+Nw5K9w8d+F3w4L/tZCqnhYlY=
+	bh=9UFukRnJw+IpdIYU+di5GiJhMfCwfue33MmXd2H9Uco=;
+	b=SCJc87rEeqG6ckViM6DiKfcwQk75uRYOjAT+jUdq6IE43uOOPak+ZcQ1OgjbnCHdMhjXnB
+	HZ3MJTZtE0QJxamfhX5xYBmdULJ/Y4TtF/c1+xytcJz9iGdJSiOOv+YW/bAhoV1aTo/OP0
+	7bFqqp+moI2jq+KDetIEjG4nFw4veaY=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Vwtx+0aL;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KpyZrBX3;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7B546407A7;
-	Sun, 29 Nov 2026 10:12:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B381F000C1;
-	Sun, 29 Nov 2026 10:12:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9B12F43B2F;
+	Sun, 29 Nov 2026 10:12:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C491F00934;
+	Sun, 29 Nov 2026 10:12:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947139;
-	bh=onmcO1nQTjcazgBFRETnpIKx2lkY7XUZF0YchcSTSTc=;
+	s=k20260515; t=1795947158;
+	bh=9UFukRnJw+IpdIYU+di5GiJhMfCwfue33MmXd2H9Uco=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Vwtx+0aLXsRdjaPXPz1RiasgY3HyTdVsTkRSnF9qcTQLIQJZfyF/hl+gSFlbgrSzo
-	 77fSDqtwv6JOr58MRKd+GkB9K763XFLQBjCnKubWp2Qn1x+jQ1u5lAZkUbPbBvAIb/
-	 wGIMQSaE1QOZxsc4w6wsObt3DPc9SZxWQ79okGpkrjr3FYz+PhtIuryZdYfzAC827O
-	 UfBdl/tZ8JIMaO5Fblsv1U2F0qH2GFH1/1vYUX/kL1it+mnloPwBOEuzIpJsq1gvPz
-	 LeJ4eAAFKtVp1XkiqwORDs/tIHSAZl1F3y4MZpNZ7cQR8UYowlYfF/Lfa628KAqnUt
-	 FMAcm79rYxxHA==
+	b=KpyZrBX346DALDuBdtilXWyoor8REO+njYQb0eQI3EWgG0b0o+7AFQVxvkGTX+NpJ
+	 3in+mXQZ+c1MUzpxytoi3Yx8F/0AYSa5MqRvc4EZqWvWeQwapof3snx0Yx//Q2/Eg6
+	 2nAPFdL4XcfXc62yxFVwY6l1WDgeihov3oaArdlQAa4QQWf5RHFTTbeIEltBbCxx8t
+	 RgixAXL+PaU2nf310hKvAU+t68jMHEWds3Tq9d5lbzfF9egMSIu9EnhLIAxyCMhkIn
+	 9AeSCl5sUDrlSuMoc9N35dPAwDLg6kO+fCmQcfT6NcerUvFuwS9vFkgVE3lxLzku5s
+	 NBDpFz2ssn7Fw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:48 +0100
-Subject: [PATCH 17/32] mm/memory: drop the swap device ref before
- do_wp_page()
+Date: Sun, 29 Nov 2026 11:06:49 +0100
+Subject: [PATCH 18/32] mm: consistently check MMF_UNSTABLE when populating
+ in CoW mappings
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-17-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -118,28 +118,28 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2058; i=david@kernel.org;
- h=from:subject:message-id; bh=MTLGBXanUSVC3PzrdOQiV4ZpcxuUxV4/HQOR484hz6U=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+oW9W03lHv+x/msTtR3Vq0P53N/rDt+b/LBWlfNm
- 32/Qip1O0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjITS2G/56NeU1zFIwlZ6cx
- RR/qWzcljC92vkmnW4+pSvK9Q1snpTIyzKhn+6qq9Fzx4cXttnwvy64LJjfujniZP4FHQCJ75t3
- HzAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11198; i=david@kernel.org;
+ h=from:subject:message-id; bh=74Yby+foEoky9iB1nWKyN1xlwRYQRvE9d4dm63inxbk=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rG3zfa+s7GLD2gd970VVIT2R//lcid7M31Ou/TQ
+ rbSFvtJHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykRpiR4eKlH1N8ZXU619UW
+ 8ftp26f/nl8XeGqCxLGlT5fvqznm/5GR4fVqjyWbn2QdvyZrOfFkm8r3qqagxQUuCoW3nV/r1fR
+ vZwQA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Stat-Signature: z1t4ux7qw5wjgg9tfwyg3ufm1jihwywb
+X-Rspamd-Queue-Id: 503E540004
 X-Rspam-User:
-X-Stat-Signature: 8fh7hntch61ezjq4k3jftmx98urnggs7
-X-Rspamd-Queue-Id: 2F63718000C
-X-Rspamd-Server: rspam10
+X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795947140-151555
-X-HE-Meta: U2FsdGVkX1/qPQF0uvbAp9E8fahw+oa5X3pcQGrKyJPFyn9fXqzNNLLa6QQFkaU8nFDyfTTirtDCnfI/s7SsxnSwexvlwLvAP5y/PrEHsrKfgOepdtYxVrNYCAOJ+Hqd3+oJIjZ3ThNf8R523OBW84trV7NdaONbXOMLn+0MiFHqRbHEP9bmHCRJQ2ecqXGKFo8Dl1PUC7fB/G/IUghQGz0ShLSkOuYt/NfhX6L6FbVRetyI6wkqVh2uToxJn+qSjRPX9ARKPujyHgmVdamnt6S8inKubw4wmd2FIGfuE055uGE+K2bMoYJ1eeiIQhHdRcbkHATIngbjA6VeuAfAgjIX/3OpNm2uf61OyUH0Epl5xUPzJtd/lcxpIxelr47xHcejyKpPFqAT0KQfdz939orGWYGvSuccOZ2xWfIYeKcYS+sc7DcG2ocp/Iiq3H7ZlbrlwG4mYeVAz23hmkiwUTd6zDzBx2OKA8J4QtglmZ6ZxH3/lpdHUviFxXf3ZicHjoUUAAATh5WFiGcVmBCqmxu0bhk94VVCNfhl2fvjLXIiCkVF8r4RmbuzgR6fIzkIszBVma5NtJNYKETpeO3QUeXPhSe8ujzZ60xBjDIbYw0wWNkQziQdmqElLfAXGMExH6/09J23jIlL0t+XWnBA/jtiD7d4MF4/izY0vCym6mP6Hvc5zQbyWJ+bLnIRIigXvvrrku6yHxPGOj9qwbhmW7o9jo9qXu3Og7j+W3oAqO4s4sumb0mxforTNKuJFFFuX8WAjTJRd4zAh+y1/YaSDELmZBNtb7DfF3+yuplO/XlrSamVhUPqC0B7LcJzSZIQhihnBglSMkIduEJ5un6cHc4nd9hxFfK932qmnefG4TnCgwrMo3zDuvdHCg+hGlaCTbq0TyQQWA49IarQbcARXv8e/xgS9wrtFU3n8di/xFy3A84/vJi+BA0sFOohC0Bg0Q99u+T2+evU2ODJMU8
- aDn7tphr
- yuKs/fFdSIx4ue1Nr/DiRD0InUu6fhRb+Dg5JC0Wgofk84g+t3qbl4hgTKgDi6VuNqI/BB3I124dsPv8a7LEu+FpofzDfKyWRf2OmWh0eJmHZH5+iJM2H5NWD4655M0Y4iu2VlamXGmaNilSVxec9qPHpYzQgRNa1JFFVZF04Z4tyz0M6oTG1Xi0/KwrZJMJNXsK+U0wa3p2pRurkv3xexJv64mgcnIg+R8VaGUIx5IB7J3DHZ7mtT5B0ZQaB7yHXxKMsRYj+rV+r/PTuw91wCkAjFOs0ET26xSdsA1AJoJfOLBAc9XccTaNTUynv+/Pc2tWQ4EHOl+wEPGNQyoBGmZdaooALb9sIKaRSREn522FN0ldYFCbhZWIG8tVEQz7pTDHzybwZhb7eYKfSAGOZpcwprmRGhZau91yIuxHSv5T8rXdD8VRjLaq/fRcVUIRJ6S8lGpjnuOHdo/rJHfmB167PYTO/mN02F2W5gdfx3FYBRB3ygNz4+Us4Xdm6W18eJSulEPOobvWFMKL+SWZM/hbvYIqYOL285sSWTQU5PFShBau5t529ZEvYZndTTkJGa24kJt5eaY1/yn3CQ4Fort8G2Q==
+X-HE-Tag: 1795947159-57864
+X-HE-Meta: U2FsdGVkX1+zfkHKt27i+dgJJiqpu1IisdzjUkQ65D5UZHL7BEIUTtt4dvAQVfKOqhIz/1Lk4eJVPRM5aRWzJOoy+lsjCYA1tlaaAPaRW0ivomldBlrz64YXSGnS8vMN3X6/li+6k3ZNBYv1ygKeM8JY3UjQhtmK5jQDJpMWLfMS/lv8G0t0DTeefZ43m9LUGTid4FUqEjXPiXib4LUq4faN/Dv+DHYquppqBBpkQf+kwlXk5p1xrkVrXQZFPRkwK600RtzhpVpJoJKble8TDkvpHv8z2lgRF91muGhHfbTmQp/9OphZtvodoLUFAaFW/B/NURVZGUmL2x6p/w9ikXvz99mCR9x13KBqAOkCh1U+ueEpI4H2pO6dpjj41Tfak+vBYivxkMqbQjJH1Sc+V9nIAqM5cj1+gnnG+XiqddRAs05rMQ477NiT/+gf29RlhWW7VkRsiJBozm3kjs/8XPm8d63SWhTEKOyoZvirnykKgP+X7F5UZvqWTsFAmnufWXfkryXIqnDHghzN7SmryjuW9vcca2Ld8/24xkF7HGBiEEoHVtvHO5yvF/0YAUyLxknflVTQ5djXK8CN6tPqeP0TlETZEmRr6q5g9WrCzyJxbMkjEUUOO+cHychfr1mZIAd411GpPIFCRLZDsFWM9uCsLLKrFhnBxSMkjJdLSAWPAAXupRa0APDEcV/3u4TBxcvWhBw521kHSMVx9xBFU7xR4jOKzjl1wfbz02Uj2Nd7xlPDCPZO3n3cpu21fZ1CrWK0fZdTkx+i4emXsQXSd7Vb0iBgaaDd0OpyJ4QugHwSPjfz9b36jUZla2ZCQFGex+6RzgnlwoT6We72JFXIqtqNNLhtZVa6eDfmiz9kJuyCIRNOBkmdIfgzWA9LvViVu1IUaGM38/XAnPNPFu1pw+Z7wvVDtBORe1JtigjJRPh0KB5o0WcMITpVUOOWERAB9VNdw4AvJxFJUiLG5Wr
+ AjEm3x8m
+ n4fRFcZ+lt4Zkd/H1D6Qnvad0coFy3ZjAXNL+OuuJ92b04A67jTWSFJTxFZl1m+LpsOZ/Y65IZjInr9gWeo/A2DyFpcui8eNLm0gcriCNorTmyMBIcvIBKjqPEAO7bygVRZKvdwgRqG/43vzf19iSx89pwVpf9NYbe7tyfNDs5Em5KKDFTA/s5FsVpGXXVvTDXS4gXBTA9bYbZkPt0ZVMKd2uA4Lqn6atViTDcQ74uX3yPeaMOeDAw2BWoAKY52xmbbOJDGmMzbboQ1Ge9RG+1hFDD/5Rnc80wxRdg031P3apWu3S3eDnnGpSidNtc2ttgd8zBOsMJjTtA5c63js8Q71CAFhjU8vF2mn0sUMj2+wfFknOD/xpTxhVSbfqpLOiPyFpgEaeDY9/Jmj3CcscNPpxtE0FhWByDlnciLpQONEFM+dGnKiqxadsSSuczKoqAlcaegEVnoGuJpNLfNlE+zkcyWdXkNSI9KTCP0mT8SKBuQGc/mOfncGoGmTbLMyzq/TSzN6YAaKW0mh1pHQDGyARp9g2TqUEXhoRoaSaTRIF+z1dhQQdtaezCO58w7R2kH24Ww0IUdophfZE1VZe4EkSug==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,64 +148,338 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+The OOM reaper and process_mrelease() zap private mappings of a target
+MM, including CoW'ed anonymous folios. Re-populating these page table
+entries is bad: it will look like a memory corruption to anybody still
+accessing the MM. For example, a read fault could map a pagecache folio
+where the process previously mapped a CoW'ed anon folio.
 
-swapoff kills si->users and waits for the last put_swap_device() with
-wait_for_completion(). do_swap_page() currently holds its reference to the
-swap device until it returns to the caller. If it ends up calling into
-do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
-until the user space handler has processed the event and woken up the
-thread:
+We must consistently disallow populating page table entries in CoW
+mappings if MMF_UNSTABLE is set, and we must check under the page table
+lock.
 
-    do_swap_page()                 swapoff
-    ==============                 =======
-    get_swap_device()
-    set_ptes()
-    folio_unlock()
-    do_wp_page()
-      handle_userfault()
-        schedule()
-                                   try_to_unuse() returns 0
-                                   percpu_ref_kill(&p->users)
-                                   wait_for_completion(&p->comp)
-    put_swap_device()
+We are still missing checks when populating empty page table entries
+in CoW mappings in:
+- filemap_map_pages() (fault-around)
+- do_set_pmd() (fault-around, MADV_COLLAPSE)
+- the vmf_insert_*() helpers (fs DAX, drivers)
+- UFFDIO_COPY, UFFDIO_ZEROPAGE, UFFDIO_CONTINUE and UFFDIO_MOVE
 
-Consequently, swapoff hangs until the user space handler resolves the
-fault.
+Let's fix it by adding these checks. To avoid duplicating code, add
+vma_may_populate_pgtable() and document it properly. Also extend the
+documentation of check_stable_address_space().
 
-Let's fix it by dropping the swap device reference before calling
-do_wp_page().
+Also fix the check in finish_fault(), which must really happen under the
+page table lock to handle races with the OOM reaping correctly.
 
-This has medium urgency, as an unprivileged process can make swapoff hang
-for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
+After reaping, populating page table entries in CoW mappings now
+consistently fails (e.g., with SIGBUS or -EFAULT).
 
-Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: minor code cleanups, adjust comment and description ]
+At some point we should probably consistently just use
+vma_may_populate_pgtable() when populating; also, we can think about
+checking for the existence of an anon_vma instead of checking for CoW
+mappings. We should also make __oom_reap_task_mm() check for
+vma_is_cow_mapping() instead.
+
+This has low urgency, as the target MM is about to go away anyway. No
+need to CC stable.
+
+Fixes: aac453635549 ("mm, oom: introduce oom reaper")
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/memory.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ include/linux/oom.h | 48 ++++++++++++++++++++++++++++++++++++++----------
+ mm/filemap.c        |  9 +++++++++
+ mm/huge_memory.c    | 14 ++++++++++++++
+ mm/memory.c         | 30 ++++++++++++++++++++----------
+ mm/userfaultfd.c    | 22 ++++++++++++++++++++++
+ 5 files changed, 103 insertions(+), 20 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 1bc450cc359ca..7b0aeb102eff7 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5390,10 +5390,12 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 	 * drop the marker for a non-exclusive page.
- 	 */
- 	if ((vmf->flags & FAULT_FLAG_WRITE) && !pte_write(pte) && !rwp_restore) {
-+		/* do_wp_page() may wait for uffd, clean up first. */
-+		put_swap_device(si);
- 		ret |= do_wp_page(vmf);
- 		if (ret & VM_FAULT_ERROR)
- 			ret &= VM_FAULT_ERROR;
--		goto out;
-+		return ret;
+diff --git a/include/linux/oom.h b/include/linux/oom.h
+index 00da05d227e66..a3c16565160a5 100644
+--- a/include/linux/oom.h
++++ b/include/linux/oom.h
+@@ -76,18 +76,28 @@ static inline bool tsk_is_oom_victim(struct task_struct * tsk)
+ 	return tsk->signal->oom_mm;
+ }
+ 
+-/*
+- * Checks whether a page fault on the given mm is still reliable.
+- * This is no longer true if the oom reaper started to reap the
+- * address space which is reflected by MMF_UNSTABLE flag set in
+- * the mm. At that moment any !shared mapping would lose the content
+- * and could cause a memory corruption (zero pages instead of the
+- * original content).
++/**
++ * check_stable_address_space - check whether the address space of an mm is
++ *				still stable
++ * @mm: the mm to check
++ *
++ * Checks whether a page fault on the given mm is still reliable. This is no
++ * longer true once the OOM reaper or process_mrelease() started reaping the
++ * address space, which is reflected by MMF_UNSTABLE being set in the mm. At
++ * that moment, any CoW mapping might have lost content, and populating an
++ * empty page table entry could cause memory corruption (for example, zero
++ * pages instead of the original content).
++ *
++ * Before populating an empty page table entry, use
++ * vma_may_populate_pgtable(), which performs this check only for CoW
++ * mappings. Call this function directly only where the mapping is guaranteed
++ * to be a CoW mapping, such as a private anonymous mapping, or where the
++ * check does not relate to a specific mapping.
+  *
+- * User should call this before establishing a page table entry for
+- * a !shared mapping and under the proper page table lock.
++ * When populating a page table entry, call this under the page table lock,
++ * after checking that the entry is empty and before populating it.
+  *
+- * Return 0 when the PF is safe VM_FAULT_SIGBUS otherwise.
++ * Return: 0 if the address space is stable, VM_FAULT_SIGBUS otherwise.
+  */
+ static inline vm_fault_t check_stable_address_space(struct mm_struct *mm)
+ {
+@@ -96,6 +106,24 @@ static inline vm_fault_t check_stable_address_space(struct mm_struct *mm)
+ 	return 0;
+ }
+ 
++/**
++ * vma_may_populate_pgtable - check whether empty page table entries may be
++ *			      populated
++ * @vma: the VMA to check
++ *
++ * Like check_stable_address_space(), but only performs the check for CoW
++ * mappings, as only these may have lost CoW'ed anonymous folios.
++ *
++ * Return: true if the empty page table entries may be populated, false
++ * otherwise.
++ */
++static inline bool vma_may_populate_pgtable(struct vm_area_struct *vma)
++{
++	if (!vma_is_cow_mapping(vma))
++		return true;
++	return !check_stable_address_space(vma->vm_mm);
++}
++
+ long oom_badness(struct task_struct *p,
+ 		unsigned long totalpages);
+ 
+diff --git a/mm/filemap.c b/mm/filemap.c
+index d730b0ea46678..963eb334dce82 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -49,6 +49,7 @@
+ #include <linux/sched/mm.h>
+ #include <linux/sysctl.h>
+ #include <linux/pgalloc.h>
++#include <linux/oom.h>
+ 
+ #include <asm/tlbflush.h>
+ #include "internal.h"
+@@ -3971,6 +3972,14 @@ vm_fault_t filemap_map_pages(struct vm_fault *vmf,
+ 		goto out;
  	}
  
++	if (unlikely(!vma_may_populate_pgtable(vma))) {
++		ret = VM_FAULT_SIGBUS;
++		pte_unmap_unlock(vmf->pte, vmf->ptl);
++		folio_unlock(folio);
++		folio_put(folio);
++		goto out;
++	}
++
+ 	folio_type = mm_counter_file(folio);
+ 	do {
+ 		unsigned long end;
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 38b16333d3987..83906235c4df2 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -1661,6 +1661,11 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
+ 		goto out_unlock;
+ 	}
+ 
++	if (!vma_may_populate_pgtable(vma)) {
++		ret = VM_FAULT_SIGBUS;
++		goto out_unlock;
++	}
++
+ 	if (fop.is_folio) {
+ 		entry = folio_mk_pmd(fop.folio, vma->vm_page_prot);
+ 
+@@ -1801,6 +1806,11 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
+ 		goto out_unlock;
+ 	}
+ 
++	if (!vma_may_populate_pgtable(vma)) {
++		ret = VM_FAULT_SIGBUS;
++		goto out_unlock;
++	}
++
+ 	if (fop.is_folio) {
+ 		entry = folio_mk_pud(fop.folio, vma->vm_page_prot);
+ 
+@@ -3019,6 +3029,10 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
+ 		err = -EAGAIN;
+ 		goto unlock_ptls;
+ 	}
++	if (!vma_may_populate_pgtable(dst_vma)) {
++		err = -EFAULT;
++		goto unlock_ptls;
++	}
+ 	if (src_folio) {
+ 		if (folio_maybe_dma_pinned(src_folio) ||
+ 		    !PageAnonExclusive(&src_folio->page)) {
+diff --git a/mm/memory.c b/mm/memory.c
+index 7b0aeb102eff7..2b295a84069fc 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -2528,6 +2528,9 @@ static int insert_page_into_pte_locked(struct vm_area_struct *vma, pte_t *pte,
+ 		return 0;
+ 	}
+ 
++	if (!vma_may_populate_pgtable(vma))
++		return -EFAULT;
++
+ 	/* Ok, finally just insert the thing.. */
+ 	pteval = mk_pte(page, prot);
+ 	if (unlikely(is_zero_folio(folio))) {
+@@ -2923,6 +2926,7 @@ static vm_fault_t insert_pfn(struct vm_area_struct *vma, unsigned long addr,
+ 			unsigned long pfn, pgprot_t prot)
+ {
+ 	struct mm_struct *mm = vma->vm_mm;
++	vm_fault_t ret = VM_FAULT_NOPAGE;
+ 	pte_t *pte, entry;
+ 	spinlock_t *ptl;
+ 	int err;
+@@ -2937,6 +2941,11 @@ static vm_fault_t insert_pfn(struct vm_area_struct *vma, unsigned long addr,
+ 	if (!pte_none(entry))
+ 		goto out_unlock;
+ 
++	if (!vma_may_populate_pgtable(vma)) {
++		ret = VM_FAULT_SIGBUS;
++		goto out_unlock;
++	}
++
+ 	/* Ok, finally just insert the thing.. */
+ 	entry = pte_mkspecial(pfn_pte(pfn, prot));
+ 
+@@ -2945,7 +2954,7 @@ static vm_fault_t insert_pfn(struct vm_area_struct *vma, unsigned long addr,
+ 
+ out_unlock:
+ 	pte_unmap_unlock(pte, ptl);
+-	return VM_FAULT_NOPAGE;
++	return ret;
+ }
+ 
+ /**
+@@ -5826,6 +5835,11 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
+ 	if (unlikely(!pmd_none(*vmf->pmd)))
+ 		goto out;
+ 
++	if (!vma_may_populate_pgtable(vma)) {
++		ret = VM_FAULT_SIGBUS;
++		goto out;
++	}
++
+ 	flush_icache_pages(vma, page, HPAGE_PMD_NR);
+ 
+ 	entry = folio_mk_pmd(folio, vma->vm_page_prot);
+@@ -5962,15 +5976,6 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
+ 		page = vmf->page;
+ 
+ 	folio = page_folio(page);
+-	/*
+-	 * check even for read faults because we might have lost our CoWed
+-	 * page
+-	 */
+-	if (!(vma->vm_flags & VM_SHARED)) {
+-		ret = check_stable_address_space(vma->vm_mm);
+-		if (ret)
+-			return ret;
+-	}
+ 
+ 	/* A poisoned page must take its own fault */
+ 	if (folio_contain_hwpoisoned_page(folio))
+@@ -6050,6 +6055,11 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
+ 		goto fallback;
+ 	}
+ 
++	if (!vma_may_populate_pgtable(vma)) {
++		ret = VM_FAULT_SIGBUS;
++		goto unlock;
++	}
++
+ 	if (!is_cow && unlikely(folio_ref_count_over_limit(folio))) {
+ 		ret = VM_FAULT_SIGBUS;
+ 		goto unlock;
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 09e383370b48f..4da0c685aad44 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -32,6 +32,7 @@
+ #include <linux/uio.h>
+ #include <linux/file.h>
+ #include <linux/cleanup.h>
++#include <linux/oom.h>
+ #include <asm/tlbflush.h>
+ #include <asm/tlb.h>
+ #include "internal.h"
+@@ -372,6 +373,11 @@ static int mfill_atomic_install_pte(pmd_t *dst_pmd,
+ 	if (!pte_none(dst_ptep) && !pte_is_uffd_marker(dst_ptep))
+ 		goto out_unlock;
+ 
++	if (!vma_may_populate_pgtable(dst_vma)) {
++		ret = -EFAULT;
++		goto out_unlock;
++	}
++
+ 	if (page_in_cache) {
+ 		if (unlikely(folio_ref_count_over_limit(folio))) {
+ 			ret = -ENOMEM;
+@@ -653,6 +659,10 @@ static int mfill_atomic_pte_zeropage(struct mfill_state *state)
+ 	ret = -EEXIST;
+ 	if (!pte_none(ptep_get(dst_pte)))
+ 		goto out_unlock;
++	if (!vma_may_populate_pgtable(dst_vma)) {
++		ret = -EFAULT;
++		goto out_unlock;
++	}
+ 	set_pte_at(dst_vma->vm_mm, dst_addr, dst_pte, _dst_pte);
  	/* No need to invalidate - it was non-present before */
+ 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
+@@ -1288,6 +1298,10 @@ static long move_present_ptes(struct mm_struct *mm,
+ 		err = -EAGAIN;
+ 		goto out;
+ 	}
++	if (!vma_may_populate_pgtable(dst_vma)) {
++		err = -EFAULT;
++		goto out;
++	}
+ 	if (folio_test_large(src_folio) ||
+ 	    folio_maybe_dma_pinned(src_folio) ||
+ 	    !PageAnonExclusive(&src_folio->page)) {
+@@ -1377,6 +1391,10 @@ static int move_swap_pte(struct mm_struct *mm, struct vm_area_struct *dst_vma,
+ 		double_pt_unlock(dst_ptl, src_ptl);
+ 		return -EAGAIN;
+ 	}
++	if (!vma_may_populate_pgtable(dst_vma)) {
++		double_pt_unlock(dst_ptl, src_ptl);
++		return -EFAULT;
++	}
+ 
+ 	/*
+ 	 * The src_folio resides in the swapcache, requiring an update to its
+@@ -1432,6 +1450,10 @@ static int move_zeropage_pte(struct mm_struct *mm,
+ 		double_pt_unlock(dst_ptl, src_ptl);
+ 		return -EAGAIN;
+ 	}
++	if (!vma_may_populate_pgtable(dst_vma)) {
++		double_pt_unlock(dst_ptl, src_ptl);
++		return -EFAULT;
++	}
+ 
+ 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+ 					 dst_vma->vm_page_prot));
 
 -- 
 2.56.1
