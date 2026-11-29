@@ -1,93 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95A56606A323
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D447606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 19:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Stsj3xmL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlU9EUZK
 Received: by kanga.kvack.org (Postfix)
-	id 271D26B05B1; Sun, 29 Nov 2026 14:08:33 -0500 (EST)
+	id CD2476B05B2; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 24A496B05B2; Sun, 29 Nov 2026 14:08:33 -0500 (EST)
+	id C82876B05B3; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 15FD86B05B3; Sun, 29 Nov 2026 14:08:33 -0500 (EST)
+	id AD5AA6B05B4; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B4FC6B05B1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:08:32 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 888E56B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 14:08:34 -0500 (EST)
 Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2E9424088F
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:08:32 +0000 (UTC)
-X-FDA: 85489092864.28.F25E5A0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 6B213C0008
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1E59580638
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:08:34 +0000 (UTC)
+X-FDA: 85489092948.28.0217F10
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 19A8C2000A
 	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:08:30 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Stsj3xmL;
-	spf=pass (imf10.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BlU9EUZK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795979310;
-	b=XY/VBnegCR7JFjWSZhaDufzZj6hA1xU7u7NrDuU0bCZ5I4hA2ftLzITGhhIqOqnuWh3xZA
-	JZvk2FUPL3Q/53o0e/8pzeXCB/Syp1ir/RGPI1tdgzNwxfe95PZNFU3ECyaNApZqnflGGk
-	E66XQ7TlHGQ3PhynmKCKY0J2BzCJJw4=
+	t=1795979311;
+	b=cdV0XvOg852UXQZuS7WJq1s+IOw8I67NH9Zt/B4u7PZSofOr+OH9gmI47qqKN+RyYM6XV8
+	oVKZhgUKU89AU8TKVic5rjoeoX7eZulJTNLrX7vtPBrLYfEs0wzN+6QEjRwwHSt5u2i2rq
+	/QqO+gbH+PtnWhhfFDZn8b5pFdnSZW8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795979310;
+	s=arc-20220608; t=1795979311;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FnDDxU1E3nklqqo2c9VW8sMkwEVtTu7MQBfepN+5xxQ=;
-	b=4ybGaC1Z8aCRMHEVhdBUdEN4iZj7ey5vKAT9yS0NIcLsMmvVbmYtiYo9ejnqCdRag8pDny
-	AtwJ41tIgLoU7YAPg4i7dSfsKVHtvpyjjoOzRNO+OjQlDr08K5JqaFtglu7InYpPEm/Cng
-	geFzOjThIX8o8jFLmfWKRaANoFrL6Zw=
+	bh=wiugPSpBet7k0OKorZlmdNTgz7x6gI7zV9nxg7Xj408=;
+	b=DLbBD/sZxoSyQh4Suz3/eMQgs1el0GrkE1Ij8IypC1dUZh1J/75nyqmp/dN8PNyD5s7XLX
+	o60BvWM8ucmM8haY/aZr26ymgAKVrmwmMZEEUltLbMPE2ul4FiUv6xZOTZlNu+jhdk3zT4
+	tn2zt2+JXW6tuQsyy++rRIvp+Noe6Sw=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Stsj3xmL;
-	spf=pass (imf10.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BlU9EUZK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BA7EF40DE6;
-	Sun, 29 Nov 2026 19:08:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F41A1F00898;
+	by tor.source.kernel.org (Postfix) with ESMTP id 8CBEE601C8;
+	Sun, 29 Nov 2026 19:08:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D781F000C1;
 	Sun, 29 Nov 2026 19:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979309;
-	bh=FnDDxU1E3nklqqo2c9VW8sMkwEVtTu7MQBfepN+5xxQ=;
+	s=k20260515; t=1795979310;
+	bh=wiugPSpBet7k0OKorZlmdNTgz7x6gI7zV9nxg7Xj408=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Stsj3xmLTgvGhUvmQY+CRhasaQgG1dlA8Uqcbjk1yeUhIJBEgGnHSqkt/pGr4/DMR
-	 hCdIVJJdK7ti0FB6JkFkt8w7JLvcyo4PVeh5UERI3s+iVvF0TmTRGUgzDSds27PboB
-	 AN/uUOj1AlANg2/jBGPQA5bYIBXXFRj7uMpUDveOaE0THAXYrcokrErDg7J7DGa5ss
-	 6mlmWorzFreudEftoEZOOgTrGu+7PjyfQXq8kI6gWEfJWkT1Yfiv9xfyjXxY9qBe7N
-	 oBY3gsE+xDLn2CWFVBnOP0NirfOr8/WXzo8zccP5jH4Bpt65FCNlz4AicxVC1PWose
-	 fj2dT7nh6xUlw==
+	b=BlU9EUZKs3XOBvd3WWDDE9AKHi/wI23u+kSLuJmlXE9sMYa/tnA5vCpo/t9ZWpwR/
+	 HN2z7bLOpmWDSQGaDa6BmHbMoAv1ZnMadEWT8Qbr7g7pjRe3JMGceEVh6jzT5p2lig
+	 1LcJdBFmFE6gycUsDNWVYDmZr5aM3dm/UprTzbyzxHaXotXDD1flwH9wY2ylDcy5F1
+	 3XJ5RBIExulspoSARidwRYv1SzrUM77BPlXo1QopN5vSGwO+E9sFyAGnHGn2JeF9xc
+	 25095Ec6U8KOFNsCE0BZTHrRoXouwT3ZhOX+I6F72QDX9bywi3tv1uhT8hxSi7TUSO
+	 ntL8PLzrETefA==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: SJ Park <sj@kernel.org>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <davidgow@davidgow.net>,
 	damon@lists.linux.dev,
+	kunit-dev@googlegroups.com,
+	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org,
+	David Gow <david@davidgow.net>,
 	Aveline Noir <jm5905938@gmail.com>,
 	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 1/2] mm/damon/Kconfig: update for features other than access monitoring
-Date: Sun, 29 Nov 2026 11:08:15 -0800
-Message-ID: <20261129190821.91390-2-sj@kernel.org>
+Subject: [PATCH 2/2] mm/damon/Kconfig: clarify kunit scope of kunit configs
+Date: Sun, 29 Nov 2026 11:08:16 -0800
+Message-ID: <20261129190821.91390-3-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129190821.91390-1-sj@kernel.org>
 References: <20261129190821.91390-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 6B213C0008
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 19A8C2000A
 X-Rspam-User:
-X-Stat-Signature: s78bgqiufsnhoya7jfqcs1eskwk4qc4p
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795979310-718455
-X-HE-Meta: U2FsdGVkX1/9QlbWxDDNWOBQ8Pw2wFdssuCnujr1+up5i/AvUoQrFxPGKEpdP3YG7zGvigaTL75+GfBSISOWpxgJ7hkYDOH3Y+eNyHtiGpQ6EFpymVaVKih7rSISOYW6FVSkb+fRDcfBCJ8CPXqszO8lCyMzm3IpJSofjVMqoK2sUt4E4NmN0ATtz9K1yB/yOLKabpSGNFFC74QLzdOGSi/I+RxKY/3029wlSCPxygHPLKoHdlQMOX5O1tp0aLoO6wpt5ol0IuOxbbwXAwiC4aSZXNsymISGhMqswxZ4t1gbXoIJcncy8tfqFXGmnKKf1d/sQmwoOunnh6U8z11qyScWfOP0wTSOdaFJ7342+XBdeH0bngLc/1ZAdH47ks2AkKgfOqmFYKO79lz7pMa8+g01V0fDZgtwRket9jeUAG7kIVP9jxkTxaUsBuFWth52RPmmsldQywRpPVmmUkEiC6pRKxIh6dgrj9EgFMd6gn5tefJVRHQUqZUXtvymI7T6jsgLN96+jKkhc0GdAvEN9qwN5DL/YrJo0g45N+AeIZ9D02wVpCvWqfBlywHZkC29/yCs0A8OAzR+pyp5QjrpmVeoKQ3B+REePfH30RtWV+8sym0d+0VTa5Tag4BoxXdwJ+rXbI5GO/9DekWRQTu5bFyzCZwtlzRa/93cgt7hfGGDTVBFoh6XYXThjxLQ5sZOJjC2kpKLS8Vg2qaCsW4OlU2/QbJIzM3k7mXaqsRg+IT5l0PX3WYqiwR+RLQeJzxop/3m5bPTnP0SYEJECLpmAeZOOEqBTEr90q9HpgqdwOKCWEO4ej4yl5PTEfFW52IrghDQSQrKU7lagXlMlwqnriIWtaQoYU4M0zYtpKjn2XMSjp+texrBR6MWpaggi2gIso+FRZllkBTDBK0taZ5S06qQ5OttjJNjiPzj9LGJu+JlmktvH1j0yKaoTg4AysbUbUDovMMhRrNYhJb8hZk
- +JJpZ9Ph
- 8udfGJS5gChFrCd6lm68x40pd8qFeWNYGwMZIz2izHNuhYO2Ca+IoqcNSd2GQQQ//DOh8LfFoQrcafn3fN04+rTaAd+rVxFhtL5yEdWnYHsoaQehWazEq+pw3XewQiWVY4CjNm7WHNV+oSbSb5IwKcrMcFeD1iw8Nr/R14vAYfRCRS2n5jjpS+J1xbeIZqXkQYTkYp+NxKeFhuZ8bGev36UH7Ucz71MU6F76yUpY4W1xpsdOO83RP1ervXwDnMUr0EmuGUYdgf0ZDfiwFnCU/qlDi7s2EvocVWmvC6Ci6OA7xsUT4MzqaCrrNGjKUodKG6yJM0hkkLbFCBq3aTUmRFgwY0c5HaeekwV3T3FZXtgUKKefZmNNTWDZVSmenKrlM0CCMY+Zn7ERNQ2HMva75qv2CaOVMG6lLeUUgfUwwkK5XabHyLD7MFT8FLqIMlRnIocFQcz608XKc9iTWPS3Xv+7QZbtZKm84+inK
+X-Stat-Signature: x649unqq7knzn1i3xk7s3rnhfeo8wh8u
+X-HE-Tag: 1795979310-611522
+X-HE-Meta: U2FsdGVkX19bqy64LSlaMyF3VubUjiv3LYqudtFBnem+01YvJdI4+g9p79WgonlhsPrTiLjjDtHzELLHR7/roJajhU3dMXsveha0uXB9p2vR2g4gb8YFObLtXid+0FOl5n2FlZSzGp+zwTHk4155N46LoSCgwV9wNXsS3io/kkdmXknTBEi0qX+Bu8dP6vHcWWuTKsLGrO9fiXDgHd89M93Y+9aFPaWsCzamuaWkwCO96oJ1V4oPFbMkyXi29KMbOrlouWKnC/AL2vbzDz2qUMfEYST4gJJNB1sdmCU/9IbjQl32fpH6DJ8e49cCfOrlcoufXSZsq6mGXTdcLo5hU3NOh/Dx/7V0i3YpccHYBo3oo2Ek1T20iQ0I3eR5UYmZfQ1zze5zkeZjzxMv5lXldxQ49Gdpza4deFaopWJS1KOFQwuDchmrHsU7ZVbt2a27QaNtDp6kvdfSf47gPwk64aYpJHqW+MD9wXDsOi1JhUVbi3E6iS7mEc9y1SR+82o1vD/YBzfdlbABtVPKQEfrHgYhgyHNErEihcyvBAHwPvYqZ2P7mIHyIwBcwjqHHQxuDEHkIJZtOgkOE/Apuug2CLhekUys9UWAQpccgD8dxDeU/G6B6i6IkRjVgnL460TVLJ3k7iTAWOMk+q0UzGzG/Khsx1rBskO9dj6VkjT4glngufR9wogW3ma+M3bJWa4GIsds6hRzWtmpWMT3jg5fyHtbsmE85Zey7tndjd6sHJDbmrtCmdxPB0jsaWP2nRbqOvFd7XKH46dP7rXqSe6eHg/Mkp/SuHU5VMiEALa9jEkDjpYrmBSmcy88kDpltzUtMlf+FcuqbJfqEhv8q6cxA00ugpjnSxL0kIkQ858jwcr/9VSAJGf752CP6ntzPv7fpHNKpFBPfnLHYJcrBvNRGTC7Ip5eCDZAJvG+D3ttP/tAzLjPteZvL9zERb8D0BX4mWKbnPZRtMrGpra0IFD
+ sfoiVAjA
+ hVevsB7ACt/Q+3Syt1RcoWan0E7TxWdlA3peSnfYJaz7YaMXUfY+K/JfK3tEFbb0g82fAwxNO17RQJFeSoFk94MGg7ZORpPacpXiOnz9qS4w1PnMmMV5w7amiT2A1Z1L3fKaIjkgxC4ITsg/lvgFFYneoN/0kFYc9T13CnX8ULBYZ5sBS1qDEuxQio97B+4v57BL+9TRjMeGXnc1Wr+dmAmNg3lBznaOFUIikUkAKZ0PTvTEQ1WqmF6tMcBEEB9vMOpdXHQmptsgV+3AYfGk0LmRb9TOsIWB+BdotAdmFNPNmbnmdwgKHex6POByDmDzMlPsxY/krSd+ttjPy5F6o8xfHqrjGxhgogUw76415aFgVwBPgwrjXkg7vtCphIQXSNOKNqYp37ewsKIxUV/6Cx+ha9iSSYFG6r2RTvBEdB1IiTc5Z/OZy0nj6VA+luC+7EmVArmZKEYq9Vd2UP6N6IWpSaguxikeB+D7QsPi4w8WzHWONU0thKpUtLKm1en4NMk3g7NxtJCJeNxU3aZIYDSoUbuh4xv5c0yTM
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,80 +101,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DAMON was initially introduced as a data access monitoring tool.  It has
-been extended for access-aware system operations with DAMOS.  Recently
-it has further extended for general data attributes monitoring and
-attributes aware operations.  The Kconfig documentation is still
-introducing DAMON as a data access monitoring framework.  Update the
-documentation.
+The prompts for DAMON kunit configs are not clearly saying it is for
+kunit tests.  DAMON_KUNIT_TEST is only for the core layer, but the help
+message is not clarifying that.  Clarify those.
 
+Acked-by: David Gow <david@davidgow.net>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
 Signed-off-by: SJ Park <sj@kernel.org>
 ---
- mm/damon/Kconfig | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ mm/damon/Kconfig | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/mm/damon/Kconfig b/mm/damon/Kconfig
-index a33f21c56347..651b4fd1a844 100644
+index 651b4fd1a844..4c32a6242d51 100644
 --- a/mm/damon/Kconfig
 +++ b/mm/damon/Kconfig
-@@ -1,13 +1,12 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
--menu "Data Access Monitoring"
-+menu "Data access/attribute monitoring and operation"
- 
- config DAMON
--	bool "DAMON: Data Access Monitoring Framework"
-+	bool "Build DAMON core"
- 	help
--	  This builds a framework that allows kernel subsystems to monitor
--	  access frequency of each memory region. The information can be useful
--	  for performance-centric DRAM level memory management.
-+	  This builds the core of DAMON, which allows efficient data
-+	  access/attribute monitoring and operations.
- 
- 	  See https://www.kernel.org/doc/html/latest/mm/damon/index.html for
- 	  more information.
-@@ -36,22 +35,22 @@ config DAMON_KUNIT_TEST
+@@ -23,11 +23,11 @@ config DAMON_DEBUG_SANITY
  	  If unsure, say N.
  
- config DAMON_VADDR
--	bool "Data access monitoring operations for virtual address spaces"
-+	bool "DAMON operation set for virtual address spaces"
- 	depends on DAMON && MMU
- 	select PAGE_IDLE_FLAG
- 	default DAMON
+ config DAMON_KUNIT_TEST
+-	bool "Test for damon" if !KUNIT_ALL_TESTS
++	bool "KUnit tests for DAMON core" if !KUNIT_ALL_TESTS
+ 	depends on DAMON && KUNIT=y
+ 	default KUNIT_ALL_TESTS
  	help
--	  This builds the default data access monitoring operations for DAMON
--	  that work for virtual address spaces.
-+	  This builds the default DAMON operation set that works for virtual
-+	  address spaces.
+-	  This builds the DAMON Kunit test suite.
++	  This builds the DAMON Kunit test suite for DAMON core.
  
- config DAMON_PADDR
--	bool "Data access monitoring operations for the physical address space"
-+	bool "DAMON operation set for the physical address space"
- 	depends on DAMON && MMU
- 	select PAGE_IDLE_FLAG
- 	default DAMON
- 	help
--	  This builds the default data access monitoring operations for DAMON
--	  that works for the physical address space.
-+	  This builds the default DAMON operation set that works for the
-+	  physical address space.
+ 	  For more information on KUnit and unit tests in general, please refer
+ 	  to the KUnit documentation.
+@@ -53,7 +53,7 @@ config DAMON_PADDR
+ 	  physical address space.
  
  config DAMON_VADDR_KUNIT_TEST
- 	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
-@@ -83,7 +82,7 @@ config DAMON_SYSFS
- 	default DAMON
+-	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
++	bool "KUnit tests for DAMON virtual address operations" if !KUNIT_ALL_TESTS
+ 	depends on DAMON_VADDR && KUNIT=y
+ 	default KUNIT_ALL_TESTS
  	help
- 	  This builds the sysfs interface for DAMON.  The user space can use
--	  the interface for arbitrary data access monitoring.
-+	  the interface for data access/attribute monitoring and operations.
+@@ -65,7 +65,7 @@ config DAMON_VADDR_KUNIT_TEST
+ 	  If unsure, say N.
+ 
+ config DAMON_PADDR_KUNIT_TEST
+-	bool "Tets for DAMON physical address operations" if !KUNIT_ALL_TESTS
++	bool "KUnit tests for DAMON physical address operations" if !KUNIT_ALL_TESTS
+ 	depends on DAMON_PADDR && KUNIT=y
+ 	default KUNIT_ALL_TESTS
+ 	help
+@@ -85,7 +85,7 @@ config DAMON_SYSFS
+ 	  the interface for data access/attribute monitoring and operations.
  
  config DAMON_SYSFS_KUNIT_TEST
- 	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
+-	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
++	bool "KUnit tests for DAMON sysfs interface" if !KUNIT_ALL_TESTS
+ 	depends on DAMON_SYSFS && KUNIT=y
+ 	default KUNIT_ALL_TESTS
+ 	help
 -- 
 2.47.3
 
