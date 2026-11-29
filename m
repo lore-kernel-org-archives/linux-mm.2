@@ -1,123 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 915E2606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 23:13:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D67B3606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 23:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amir.fyi header.i=@amir.fyi header.a=rsa-sha256 header.s=sig1 header.b=OBnfW3VU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgbTlBhr
 Received: by kanga.kvack.org (Postfix)
-	id 818206B05B0; Sun, 29 Nov 2026 18:13:23 -0500 (EST)
+	id 8F82E6B05B0; Sun, 29 Nov 2026 18:43:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7CA196B05B1; Sun, 29 Nov 2026 18:13:23 -0500 (EST)
+	id 8A88B6B05B1; Sun, 29 Nov 2026 18:43:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6DF056B05B2; Sun, 29 Nov 2026 18:13:23 -0500 (EST)
+	id 797C56B05B2; Sun, 29 Nov 2026 18:43:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 407356B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:13:23 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 422C96B05B0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:43:35 -0500 (EST)
 Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4EEB8160927
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 23:13:22 +0000 (UTC)
-X-FDA: 85489709844.04.15FE779
-Received: from outbound.mr.icloud.com (mr-2001a-snip4-11.eps.apple.com [57.103.68.13])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 1DC4FA0011
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 23:13:19 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=amir.fyi header.s=sig1 header.b=OBnfW3VU;
-	dmarc=pass (policy=quarantine) header.from=amir.fyi;
-	spf=pass (imf25.hostedemail.com: domain of me@amir.fyi designates 57.103.68.13 as permitted sender) smtp.mailfrom=me@amir.fyi
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A4F8D1C41E6
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 23:43:34 +0000 (UTC)
+X-FDA: 85489785948.04.8EF57B4
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	by imf07.hostedemail.com (Postfix) with ESMTP id D8B5340009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 23:43:32 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VgbTlBhr;
+	spf=pass (imf07.hostedemail.com: domain of shalasheg@gmail.com designates 209.85.208.174 as permitted sender) smtp.mailfrom=shalasheg@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795994000;
-	b=TKpmhI8NY5NyoANHMy81gZ/CeEkDe0JT3iEyk0kP/H1Cof+HVR62TIVltFtleDHagC+1by
-	58SB9uOH8gBYF+uxieztyV2KQzCIohvMhMdVRVzR6FeNAJF5hjtD4crPUafJ/ix5i5VEKK
-	Njg8LmfCC6m0rBuBC85XinjTXBgbCqM=
+	t=1795995813;
+	b=lb+mz+lLGpopnq3iEFCOuGPk+G6QuFxH+fRUYzUVWNq3GHFFXe7wv8g+u/WMZKxsBRfIPr
+	ikdSHT9VUFMxgC+EoDkfYEdqEEWLZkrcp14rIDtB6pFDiJkNF9ptEYscVxgX4FgRPcjllO
+	75pV3Mk2QSvRn96iSKo1ZKVmO0phqLg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795994000;
+	s=arc-20220608; t=1795995813;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PlVDMRYnko6EBqmJVQHi1N6UTXD5bzeKWbBbK/6p7Xw=;
-	b=eRfYXvaEvVpdQF2daq0sm0la82/D0uzbFY7UXRECM3vmpZxu3nEOkCD2qbIgndF7FXDxf2
-	oqUGtJxLT5KGLUfNIvn/PTnu6RCUdh4LYChIqy+TNGoyJ5u8XCPQ9Ix2oqj5DgNsJq9DVm
-	VQ08vlpNNBBgrS1ggYCGxRe9AKCEYxs=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=kugTaDyBaroI5W024pHsAWRj6usAp9T65njNFIN0FMo=;
+	b=ikIiYlAPE4IIZSHV0fPtMeNXhU+qViVUHliVIbRA1MorYLf1SFcvtCdnc3NVMjX88l+cH8
+	awgHgcDxhIi0tZ4Qxc/1YVAbyN2w1WvicR83S6ITx8VgwBthGYQlDgzJ77d/GI/BgMPQzn
+	T2JHLbQ+FFutHvAp0u1/VsJ51RRG8Eg=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=amir.fyi header.s=sig1 header.b=OBnfW3VU;
-	dmarc=pass (policy=quarantine) header.from=amir.fyi;
-	spf=pass (imf25.hostedemail.com: domain of me@amir.fyi designates 57.103.68.13 as permitted sender) smtp.mailfrom=me@amir.fyi
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-11 (Postfix) with ESMTPS id C896618003E3;
-	Sun, 29 Nov 2026 23:13:16 +0000 (UTC)
-X-ICL-RepId: 01a22995-8dc1-7c14-a5e6-a7532f958c40
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amir.fyi; s=sig1; t=1795993999; x=1827529999; bh=PlVDMRYnko6EBqmJVQHi1N6UTXD5bzeKWbBbK/6p7Xw=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=OBnfW3VUgYhEKfVj4odI4P+YWacImTpXcrrj5Iysc/VQR1zM9AkOzG4x2g8ELbZ3shFledhG5J+grXJChVZ4Kb1jGKeqgP6ygKsSLtCzAP9WPDXuI5mlScOhwH8SIEVJV2l84kgY+2ezo2XbLyQHjPYg2MoXBKunS75QNjfHcWjEJmABpINWu6t7iucIl8Xox6Du+hJV3x3jmWDqTG9WA2GNiyGawPjbNoeg0A/Jv+sgkqNEuoS8Jgb6aB4UElITSgVb/MlA6zptHvfRwIh7xNgFMbrGjpypa+nMsa99yen7hJvX0N71d7PbnwVDpndh3v1xh+MOR4DGpAXqJZeopQ==
-mail-alias-created-date: 1772325270256
-Received: from archlinux.geep-firefighter.ts.net (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-11 (Postfix) with ESMTPSA id D492218001BF;
-	Sun, 29 Nov 2026 23:13:14 +0000 (UTC)
-From: Amir Hosseini <me@amir.fyi>
-To: rppt@kernel.org
-Cc: akpm@linux-foundation.org,
-	edumazet@kernel.org,
-	davem@davemloft.net,
-	brauner@kernel.org,
-	muchun.song@linux.dev,
-	linux-mm@kvack.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below low_limit
-Date: Sun, 29 Nov 2026 23:13:12 +0000
-Message-ID: <20261129231312.1442788-1-me@amir.fyi>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <awgtymEawotNXV8f@kernel.org>
-References: <awgtymEawotNXV8f@kernel.org>
+	imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VgbTlBhr;
+	spf=pass (imf07.hostedemail.com: domain of shalasheg@gmail.com designates 209.85.208.174 as permitted sender) smtp.mailfrom=shalasheg@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3adef977ad9so73467041fa.1
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:43:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795995811; x=1796600611; darn=kvack.org;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kugTaDyBaroI5W024pHsAWRj6usAp9T65njNFIN0FMo=;
+        b=VgbTlBhr7Xp9gZXSAyMuWKaFBtNKvBPiTupAZj4hzI79GIlfQORAIWQ4d0GDT979Rq
+         GtuP6j84LVpaDLS8wjJeOr4kA0m7I7prDLP2O5MSFeZHe9HAUXjphsvzcqohRFQ8FoNZ
+         xidmchhXd6zrL9x9ZANvNIzMTCAZZnd3PjawHJtkf3puOTEwTkMJXnry1chbhifazHJN
+         l6ePSFDDevEcTdE9LA+XjmHXsDujntIhF/Yv0jBRlJrQ+bAWMo3sY91DZoz1VVy9Mor2
+         llPmUagW7VD8wIr5CaS1q4HuyTULM2eAO3cWaG1p2mfzEt1L5Xxu4JBJtGEccRKLVP16
+         3xzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795995811; x=1796600611;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kugTaDyBaroI5W024pHsAWRj6usAp9T65njNFIN0FMo=;
+        b=LI0EhZsFLN2FW+/nJiYe6vyMJf8lH6ymx9r3nrt6/IQ0g17tU4+QZNIe/X7uga86v4
+         pfFCHari8WuvYQPpyt46BzoYLJt6BwwoobIe/i1gJqGyWoU4C9jCmIuw32bxcc9QC94R
+         9xehtMNSoE3dyQuSjrpQNGT1UpSlQlXM+opn9iaF/FJqw4G4+AoK04nekmwRCb+wVjxR
+         CJyTUpTlIA6/acbBXd3rM4Iduh2rIYBBDu8qRi1STRl/dujsWcIJAsC5wf/fyHzMzXb5
+         KjTduFkMEJnbjINqoAg4ZMpndWCpFkGMhX52HFxWg88SN0mMZFnTx7g5Qe03P8JOjmKU
+         4p9g==
+X-Gm-Message-State: APuU4Z8mDTv/ZHttrhDfNytrZuK9nYDeXXTfLEhpiUszzpdEAl6h6vTO
+	euBQWKX49i7j9Ds0T5M3OcO5/1E5bxefqAk5reu3Jl/AAb5Pj7wnNUp1yyS0Tig+
+X-Gm-Gg: AZFdTZfMIExvnT4FQEIFWc0fdzH+8f6dFLUCMt+cS8y6x1hDicwteov1bMDsERMQ3ME
+	4gxAd38g1ijafGu+TVa4VY0KPKYd2pdUKm8nIhw6SNxNxFkTTOG0s0OKTTbtobXpFw6gYiHyDVa
+	Yvejw5D+aFqOsLLrmfHm9Aajv/XWLoKwyhChyLrmg5CYqi5/A6OJ7ZMlzXXeaPauBZSSGOh94Zf
+	C8RlBloNQ5RrNBC5qZXLmn4C4bM8dh7EqUMrqeYZthOzo0/Az6A60gJZh3NHDsgzH2OlTSrn0rf
+	avHJqClQmtPFy36yX5VaCpNYu6YISahE2iu5VSd1FHllV5Yhi7wfyGbZE//yAVyoGW1qBW6s7dC
+	sI2OSV8TXR3D+i0rRMUt4ESiNBeTseJ7ea5n5ZoXPUWwr7CgKRBhXZrSSNcDTIY9/msOQDXVsum
+	8Vl9BGZtd4j0p8WtuldeR6tpQoDmr+MqRhmvHjMF+phEgVxR6XifGHUY4JjVrljJnclQrhx6DCS
+	R/2Fq3ZjmRVk3SN5QFbtoukTVDiUk3yr849i2XuCJoC6Yxy/pB4nPUFyl8RUvMU3To5BD07O9SU
+	f3wS1dcM4z2NeCDGbJfZiIhJi7zMYNK7WWvAufLw1M33i2/bMbtJACF/Sv6Gdjc=
+X-Received: by 2002:a2e:be87:0:b0:3ae:25c8:dca4 with SMTP id 38308e7fff4ca-3ae7fa429f1mr90996951fa.26.1795995810902;
+        Sun, 29 Nov 2026 15:43:30 -0800 (PST)
+Received: from [172.20.10.6] ([31.173.87.203])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8050fdeasm84701541fa.15.2026.11.29.15.43.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 15:43:29 -0800 (PST)
+Message-ID: <0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com>
+Date: Mon, 30 Nov 2026 02:43:26 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: L5hJFUsnq3FLU3Bd3ZKKfxkKE5l7olwS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA5MiBTYWx0ZWRfX/ihe3HWJ8txA
- ov7mstOVQfOLtS7pneMu1JT+UCqBF9ODVPtUZEv6UWvd5XGJc7QKouDh2x4qn0ZyhUSoNOS97Hu
- rSlLjWKZR/k41cz6L79cGfKq5RTAWa++GtqwT1n7WTFsxMBDu5Iz63dKnr6Fyepbf8l7mYaaAN9
- zHY2SM+AGZa9ifNA0wfoj3FQEBkbuItUsbkeDdmQMY4z3gTGmtP3ReU86PuFtF0kptLEDi3kWB0
- 36NExGzPemeSZueXv69JOMPJ3iBNjxu1m7QmBwTsFYxqlsV+CLuOnmVZd6gp0kD224Z+oXdWZX2
- mBvbp06ox3kGi5Gpz2stlgW3oAfQn9S/T9p/qPkUEOHWYT7od6Dj6MJabHbAu0=
-X-Authority-Info-Out: v=2.4 cv=YMwKWhGx c=1 sm=1 tr=0 ts=6b0cb18d
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=AZoGnDOZhPiq548KR6q9:22 a=wr3UKCLlmGLio-K0T5Oz:22 a=0FTeTjWnpOpfqnUf2qkA:9
-X-Proofpoint-GUID: L5hJFUsnq3FLU3Bd3ZKKfxkKE5l7olwS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA5MiBTYWx0ZWRfX8IGScN72+RF0
- /56nJtuq/WZkfobdnT3GW0HpsQdWRbi5rv6Wjcj/q/ATT8g8tiWO04eZSY+JU2jmS8GIULpH3+p
- giNH7Q6LxYP3mt0fK/zsqhmr0RVzeY4=
-X-JNJ: AAAAAAABjq0vkFzlOuGuwWdpD4ljxsTLBWfQRjZTa8Bl9nm9BF1p22WmsYIeLW+A5Vtu0i
- VIYViIqCu06Zn5vW8/AA/w5is8yTlAL5j++AUE7qgYmhWIO6BIwgXjE4s3m8DxMvXlM3O5
- t9Mh/Hm16rACRmEU49RZbht05zxke8Hn7DKP0Yw0mA5r2N/6/HI3+APeDVHIaNUMpGowau
- aL8/boCncZjc8PuXJjSU8BQEKGjeIGBjFzu863wESFbLXnwlzZ3y6vVjHWZxyLqjJBJJ0t
- i3X3lczmp3+5xCKA4UYNcKb1CbYcBAS7YY1ZCfaP+GlJUfcB0zliotjOuOdimQaJROWj3e
- ixlrAjj5TA3qoDEgBxQIlJFsXqvyag3mmqmvsfwrRf2LihQqPVE3ZalxDn5KE+CxFZvs1Q
- V+iTHjyM/EPA8YAPWaqFGJOz4WRVhUsGgQJgqQubp62sfmcFfCvQpOlB9wuEMCRVdYbafr
- 4SG3cSyw7rXL2PUouDGf+K/HBZznfy0QQEsQ1ZPPTy6btFlJmJBL2LAh2EO5rBLF+L5ebv
- QnZ/Iq98FVrPNebIBDeIojkIVkMGw95kKOtnYqQWGYI/i10zqNnP27UlyuFHnG8vXgkf9w
- X7SJaUXuK6m3EFUHmD8/qTCy1+paZQKPo9DQF1k6arQNb0S0SZcWG7y4mOK2tQKKtuUwdl
- 86Yhwnr30hj8UEKMvo1Kp+N5zSXlZOUMclGkBygOgR5NlXh6N/8egbnlSlLwsLVithEFhj
- TCArgBrkh8VBJY11cvsQ7PhKLb37p6CTmJH0f8Qg9z+aH3SMFYL/V2nZDwjckMAcEszqvI
- aphzPVzisrhT0uwYB8OUEuEXvB/AeFN8IBpDCGNUSLZFKPy67VUWxWyp+8RDJXopJ1Zmmp
- UPzCaz1UGhnHrazzyZsvEs1KcQjOtnxaCjBIqJW9MBYAEVvDvfCIrnRuvgjaayWpYNH+qQ
- PdXdEpv7c0ujbm7srYuCeBM5DKZ4u1iOprWmKd4j9SKAlow12YM0Ey9+5ixtwTyjRQGe0d
- WqKMq+9OBzfd/tvva83Vd2xbRbPNL15C4RDai8AuO5TxGz/WeMc1GvX9Uugy+wR5EuSYsd
- Ee84LrzjepfGWTsAefDPm6/QUyR8sw2h/aMX0xOBAZq+uYTK16nTJOsLPdjO+yHnR/+ZQR
- b3zmudb0VNncEJeXDAsea3GYdTYqtceR6xCWeQkt/wYAmQE+66bPn/NlDcMLKgBhON2MIr
- 4ubqqSl0Gt6ikJHg+x4rQ/LnUqo1bKF7GsjKgP1y8hYpx9a3iggfFVeDbzXNxDE=
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 1DC4FA0011
+User-Agent: Mozilla Thunderbird
+From: Egor Shalashnov <shalasheg@gmail.com>
+Subject: [PATCH v3] percpu_ref: replace the global switch lock with hashed
+ locks
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org, dennis@kernel.org, tj@kernel.org,
+ cl@gentwo.org, linux-kernel@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Stat-Signature: b4f5kpcukiqo8ybd17d3oyswexfw6787
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1795993999-112467
-X-HE-Meta: U2FsdGVkX1/ASuLUwcHL9w7MTXbq4nua6Qsjb0Di95kSnxa0Zs0/ixSfXmiauBqot4F0kyX1C/6LTZgSlk7XwcNtT9SQTszyMkOPfPJdq0xn7mDe6a1aXBd2I/FIgrCENkudW5gYxstCJgJCilK4Sz2bDwuYeTtwfJ2p1c+mEIASo/+i+Gp3Si8yfi8AmX6yPR0oJoDhLfHTXZVT4UqZFVX9KutS7mH4bPzU2eJ2R9k00UMsjH+GyIp4v9nUX4Glyk0r539TFyR78k2YuxACcSrKk/VdLHoowrYrvxXat2EUtNVGhIyHjVxPUNtf69RRgWGlkU2D4jqbgOfiLHSxvgFdPBURS63y/sCbwAGCULpYL86AWIO05IGF4rJaYb81B6kX0zj+CmCG4vP4XIasf5ZhQIPs4OEol8NhLYvBv6lVAbo4pj0W6Rs8jOwMSQFjCgC3+KYjXv+9qEedjgODnQqVTa7iYn1+4Gz8LbHKEkuFc9PiSR1BLc7krjDVz7Qdd6FSUSMALlC9L/yo60/kpv21DXaaIW5pflpXDcjIFsapmz0evCMPzbc9P47ouR85M2STaF6HX7FFbti7U4Jr4TXHzzlZ34Qta9MsdbQaEEli4o+uXxrYqx9qlbzGj1TH2mNgwOb338zCJHA2GUip6pGL+pHrkk64VWk+8+V8DZDfkNB/obYi84lWT3ScWlO5WPnLCJq6uGBaQWDf8MKJIH/TdHvOFph83xf4ptzYQpcOLtGAq9LAT74Im3qEhHvupxJerLOYLQaSjf4w8MQnh+UihNJeb6XmgpYZLGnD+e/4P7hTG7IZibaJrrew3yzSm+ZJ4n4NORaHVIVTIRpYH0M85NyXJ9TmFm0ZyydG1GIYstg5gH2HjZeUfHplNTz/iSvisWjlYnsZ5q/peVMVQm52XDlMCV5r/GwdD7AoDN8L9vl9MaARMguOSkqXlXonUXCmkjF28Rg2tLLItfX
- IAWFEt2k
- h/poet3QIhpVlQADWEkrIYgYXVfeSy/tnLSN6EPEObAUzqOZuKfdjR9NLmHYUastLznu4i4d+4zwZh55TOAiCOql2pWDLY+DACe9YlKqsR3ksB4jCdU7Ivz90cc6u/DfIraqJRrfEDZsX/bCevHjSXyDpUkKX0ZzI+5LEazbPRTamC6tz2jZ6ZNu2b7vcaiBqdJPsuqSDjYwK6wERzG3stPYa9nq+dZacLFLrQlgeFql5EKH/3GUeahGF433W2Coj/U8jSfqlfBSyVW5p4a1vCdeDv2+cAst9ybYc43/Zo9tJY0xbduZPXIC67QlRPD0iC6inZLP8g5kkVYo68rrgJWqYGWa0u3/XThfLpm30b82KWmDfaPEUOIwil6DfsDY+L/idWbuOt8XcmS+HZm/J/Y9YIv/4Eg5iiYQvgfM0rN5+hxE8zZ4ykO6qBwPZvttfaFGlTasvRrlGBzSPzXLgdYrrlnHZ8RHfqIr/w5zi0sn80HVFL2z37OCTQAKFDGKuQO4XWCOj5A3Th6guqigBmoudcA==
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: D8B5340009
+X-Stat-Signature: yt5tpdkqbpbd3zt4qa5r58pk6tco8ksg
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1795995812-562703
+X-HE-Meta: U2FsdGVkX1+9t0XSz2ayQYaG0g1bwwvV2wgoV2udXg2uVXlVwOtNJ87/vtat1+e5VrNku4kiU8W/G63LMviIrcoKLX1xeM5yzS9zOeD+xLxlOQbXugqBB6Ffw1MsEMpSDUvahcgwVLXq5ZeG0rVWLB4vIN+hRM7/XscOe/oyys1t9mNU04Bie8rJ+c+eTPO71lsugDTRClZ3y0VPdCPv6cBaDyHmiMxaUros4usElBSuLFFfNcLVdg2xK+pWGw+iAzI+QrKsVVh5Err/VPacOR/IWYBK3hL6V/oV8SXisZilIAeOVC4zIrAv6vceMhZg1nECAPksVP+eOJvNbh7k3pUIkw6CzFaEDMP+obkSJYmGjI/EdSGh30bdr6G8zc0QC2bpeNJSThXLZHM7JMePgX/H6pWjb0JOh8ZC4+UQGqQ8jQSBcGjAVdvHd0e0wXv0TWRiDJjwaBNcmlH7MYwHz7onxuThU8wfZgJPgILaXRA477YRmzfZrY/5jEvzjd+A4KsRHpZA+FkZD6b3TcC045/4Rsfkd+u0jtHcIDMj3CT313/6IuiAd52iSe9TAK2xLy64WDfxwDWhPmsuxdn4YLqMw+CZWNrNUmHbEnVSu0jYJbJcKdLm6emrMAlFn/Ngde6H6Wb433IubGpFxhfBcmTaJSoC73Dla32rGDHcKT5S1pWWifeW22CtpZ5kib/DheacOX0SOM7jLRLwhzJe7GqIGExXsVewKXpQE8xfVsNlrgaPjE0IG8TP6+UGzPWtMtpSw5+hCGc2jpjk6iJl4Kyw7QaKRFTgTTXEh5Ne0HD3K+xdNl8wPPDxquKzVd7NjgE22b7qv0F8W4afvGLHL+Jlh12R8hdCuEOf3I8wIsGqrR7+fC/wQm2Nl0iXXhoGp8zEX4ZYuc54HWnwIDDnx4sdlY+MX0wLJMNVvgkANUsm+eXDlkEKOwB6YXbeqk0q9+a6oaweotEUKJZI9dK
+ SIU6ZFzh
+ Ca1qoTmiXiy7x/nkTxL/Kb9asH9WySB/vsox6eb6gmoLSiAfJ/NqRvIy26daF7cgNe+G87anASWdQBwoxw1buktiveas/iJMtOAjjDH5SluqPWIxgrBzGT4V98Zzaf4rAYfT3/9S/+3XxU1Ik2ulWKKwmlyYaEDBoP1TbKs9oogMuQsy1i/kRYhoQlFWeFsozDo/dk2UQp/d5ynFmg8EZnvbrCvLG8fqBoge1J6rNhlmiAVay4CW7/xGtz7QN8uFj8WAtSZ5P8Zu0w5ZHc6AflTFXwd/YwRXqwEFVlavjN+6sNKbRE/nYFBFnkdpTg1NhcPvWGMPdFZ7Up7ZwBliVN1LR6sa+cmxEa7u5NO3HwK3sgA56sYzqR6BpmqatN0nFJ74vTZMRNaKifbIXlE9oI+UBz5XtoULTL7CiEOkN00P9d1tr44QCJB+BtCoDvQ9uUffc122FLD9FoX621kRPE40Hsh1thCscJPeYqaJPubei/KWtfgqaUTAtKu5vzqiHKW52YkjKPjKwXIJVnIGY0iJALlEQpu7z5ZImc/NhjNd5WdG+BIr+bAAeIVKycANRQjtzdmmU8//+mEnXhPNx+KTa3/hNGx6YFdNBU5FyDCBMEoivYwdvRO1SI0/MgUkA7cMXXsMlA3icNS7+fwQfKw+ZilDoioXzRgOI0cf2BAep5Zzsh0UvNsKXT1LkslGL80iBqB63LYWyDw/xcEKRzq2u5LfMHzyHfG16smYb5+JxcUWMmpxG/uSHZKwvGc/tKoFvLKYzsyWk5G0J7lXxA2IahvUvS5rwOSWh8ADbqeXP2oEdHcxqhY2mdX46PNx5mqV6gQCUyqaEi05UwDpHfXl3dg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,46 +124,256 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 03:02:02PM +0200, Mike Rapoport wrote:
-> This is hard to read :/
+Currently, percpu_ref uses the global percpu_ref_switch_lock to
+protect the mode switching operation. When multiple percpu_ref
+perform mode switching at the same time, the lock may become a
+performance bottleneck.
 
-Sorry about that, I will rewrite it in v2.
+This patch introduces a hashed array of 64 cacheline-separated
+spinlocks to fix this issue without introducing a separate
+spinlock for each percpu_ref.
 
-> So, AFAIU the gist is here is that page allocator fails, let's fallback to
-> vmalloc_huge().
+The contention was observed during full-volume discard in a
+thin-provisioning implementation in an out-of-tree module.
+Logical regions are processed concurrently, each requiring its
+reference to be killed, drained, and reinitialized after processing
+discard. Reinitialization also clears the per-CPU counters while
+holding the switch lock.
 
-The main problem is what happens after the failure. The loop keeps
-halving the table below low_limit, but table_perturb passes no shift or
-mask, so TCP still uses all 65536 entries. The first connect() then
-writes random data past the end of the table. In my test it hit the TCP
-established hash and the kernel crashed.
+In module-local fio discard benchmarks with 128 jobs, one pinned
+to each logical CPU, the 64-lock implementation gave the following
+completion times in seconds:
 
-> The large hashes are normally allocated at boot time when memory is not yet
-> fragmented, so it's very unlikely that page allocator would fail.
+Volume (TB)    Global    Hash64    Speedup
+          1     3.393     0.722      4.70x
+          2     5.039     1.399      3.60x
+          4     8.705     1.471      5.92x
+          8    16.955     2.834      5.98x
+         16    34.056     4.997      6.82x
+         32    67.177     9.467      7.10x
+         64   134.081    20.311      6.60x
+        128   263.881    40.135      6.57x
+        256   543.297    83.590      6.50x
 
-It is rare, but it does happen. hugetlb_init() takes the boot time 2M
-pages from the buddy allocator before inet_init() runs, so with a large
-hugepages= there may be no order-6 block left. Muchun hit this failure
-on a real server, which is why e67b72b90b7e moved table_perturb to
-alloc_large_system_hash(). That works on NUMA because hashdist uses
-vmalloc, but on a single node system the table is halved instead. On
-mainline I could only trigger it with fail_page_alloc. I first saw it
-with the out-of-tree ASI patches, where it happened in 3 of 4 boots
-with 2 vCPUs.
+Signed-off-by: Egor Shalashnov <shalasheg@gmail.com>
+---
+Changes since v2:
+- Use a single lock without hashing on !CONFIG_SMP.
+- Initialize the lock array statically and remove the initcall.
+- Align each array element to an SMP cacheline boundary properly.
+- Replace the custom hash with hash_ptr().
+- Add the workload description and benchmark speedups to the changelog.
 
-> AFAIU, we can just drop the alloc_pages_exact() case and keep memblock for
-> HASH_EARLY and vmalloc_huge() for the rest.
+v2:
+https://lore.kernel.org/linux-mm/c54762a0-ad7a-47ca-b260-29f44c4e1a33@gmail.com/
 
-That would fix this case too, and 64-bit NUMA machines already work this
-way. My only concerns are that on x86 tables smaller than 2M would be
-mapped with 4K pages instead of the direct map's large pages, and that
-32-bit has little vmalloc space, as the comment above HASHDIST_DEFAULT
-says.
+ lib/percpu-refcount.c | 69 +++++++++++++++++++++++++++++++++----------
+ 1 file changed, 54 insertions(+), 15 deletions(-)
 
-Either way, I think the loop should not go below low_limit, so that a
-failure panics instead of corrupting memory. I can send v2 with that and
-whichever vmalloc_huge() change you and Eric prefer.
+diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
+index f8d90689af9f..58089913fda7 100644
+--- a/lib/percpu-refcount.c
++++ b/lib/percpu-refcount.c
+@@ -1,12 +1,15 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ #define pr_fmt(fmt) "%s: " fmt, __func__
+ 
++#include <linux/cache.h>
++#include <linux/hash.h>
+ #include <linux/kernel.h>
+ #include <linux/sched.h>
+ #include <linux/wait.h>
+ #include <linux/slab.h>
+ #include <linux/mm.h>
+ #include <linux/percpu-refcount.h>
++#include <linux/spinlock.h>
+ 
+ /*
+  * Initially, a percpu refcount is just a set of percpu counters. Initially, we
+@@ -36,7 +39,36 @@
+ 
+ #define PERCPU_COUNT_BIAS	(1LU << (BITS_PER_LONG - 1))
+ 
+-static DEFINE_SPINLOCK(percpu_ref_switch_lock);
++#ifdef CONFIG_SMP
++#define NR_LOCKS	64
++#else
++#define NR_LOCKS	1
++#endif
++
++/*
++ * Ensure each lock is in a separate cacheline on SMP.
++ */
++static struct {
++	/* Serializes mode switching and teardown within this hash bucket. */
++	spinlock_t lock;
++} ____cacheline_aligned_in_smp percpu_switch_lock[NR_LOCKS] = {
++	[0 ... NR_LOCKS - 1] = {
++		.lock = __SPIN_LOCK_UNLOCKED(percpu_switch_lock.lock),
++	},
++};
++
++#ifdef CONFIG_SMP
++static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
++{
++	return &percpu_switch_lock[hash_ptr(ref, ilog2(NR_LOCKS))].lock;
++}
++#else
++static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
++{
++	return &percpu_switch_lock[0].lock;
++}
++#endif /* CONFIG_SMP */
++
+ static DECLARE_WAIT_QUEUE_HEAD(percpu_ref_switch_waitq);
+ 
+ static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
+@@ -129,6 +161,7 @@ static void __percpu_ref_exit(struct percpu_ref *ref)
+  */
+ void percpu_ref_exit(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	struct percpu_ref_data *data = ref->data;
+ 	unsigned long flags;
+ 
+@@ -137,11 +170,11 @@ void percpu_ref_exit(struct percpu_ref *ref)
+ 	if (!data)
+ 		return;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 	ref->percpu_count_ptr |= atomic_long_read(&ref->data->count) <<
+ 		__PERCPU_REF_FLAG_BITS;
+ 	ref->data = NULL;
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ 
+ 	kfree(data);
+ }
+@@ -265,9 +298,10 @@ static void __percpu_ref_switch_to_percpu(struct percpu_ref *ref)
+ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
+ 				     percpu_ref_func_t *confirm_switch)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	struct percpu_ref_data *data = ref->data;
+ 
+-	lockdep_assert_held(&percpu_ref_switch_lock);
++	lockdep_assert_held(lock);
+ 
+ 	/*
+ 	 * If the previous ATOMIC switching hasn't finished yet, wait for
+@@ -275,7 +309,7 @@ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
+ 	 * isn't in progress, this function can be called from any context.
+ 	 */
+ 	wait_event_lock_irq(percpu_ref_switch_waitq, !data->confirm_switch,
+-			    percpu_ref_switch_lock);
++			    *lock);
+ 
+ 	if (data->force_atomic || percpu_ref_is_dying(ref))
+ 		__percpu_ref_switch_to_atomic(ref, confirm_switch);
+@@ -306,14 +340,15 @@ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
+ void percpu_ref_switch_to_atomic(struct percpu_ref *ref,
+ 				 percpu_ref_func_t *confirm_switch)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	ref->data->force_atomic = true;
+ 	__percpu_ref_switch_mode(ref, confirm_switch);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic);
+ 
+@@ -352,14 +387,15 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic_sync);
+  */
+ void percpu_ref_switch_to_percpu(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	ref->data->force_atomic = false;
+ 	__percpu_ref_switch_mode(ref, NULL);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_percpu);
+ 
+@@ -383,9 +419,10 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_percpu);
+ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
+ 				 percpu_ref_func_t *confirm_kill)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	WARN_ONCE(percpu_ref_is_dying(ref),
+ 		  "%s called more than once on %ps!", __func__,
+@@ -395,7 +432,7 @@ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
+ 	__percpu_ref_switch_mode(ref, confirm_kill);
+ 	percpu_ref_put(ref);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
+ 
+@@ -409,6 +446,7 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
+  */
+ bool percpu_ref_is_zero(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long __percpu *percpu_count;
+ 	unsigned long count, flags;
+ 
+@@ -416,12 +454,12 @@ bool percpu_ref_is_zero(struct percpu_ref *ref)
+ 		return false;
+ 
+ 	/* protect us from being destroyed */
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 	if (ref->data)
+ 		count = atomic_long_read(&ref->data->count);
+ 	else
+ 		count = ref->percpu_count_ptr >> __PERCPU_REF_FLAG_BITS;
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ 
+ 	return count == 0;
+ }
+@@ -462,10 +500,11 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
+  */
+ void percpu_ref_resurrect(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long __percpu *percpu_count;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	WARN_ON_ONCE(!percpu_ref_is_dying(ref));
+ 	WARN_ON_ONCE(__ref_is_percpu(ref, &percpu_count));
+@@ -474,6 +513,6 @@ void percpu_ref_resurrect(struct percpu_ref *ref)
+ 	percpu_ref_get(ref);
+ 	__percpu_ref_switch_mode(ref, NULL);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
 
-Thanks,
-Amir
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.54.0
 
