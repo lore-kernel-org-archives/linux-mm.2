@@ -1,89 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC687606A32D
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 21:34:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F45F606A325
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 21:48:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBL9ojSD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWqX24wo
 Received: by kanga.kvack.org (Postfix)
-	id BD0D26B05B0; Sun, 29 Nov 2026 16:34:47 -0500 (EST)
+	id 169966B05B0; Sun, 29 Nov 2026 16:48:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA84C6B05B1; Sun, 29 Nov 2026 16:34:47 -0500 (EST)
+	id 11B046B05B1; Sun, 29 Nov 2026 16:48:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AE59D6B05B6; Sun, 29 Nov 2026 16:34:47 -0500 (EST)
+	id 030196B05B2; Sun, 29 Nov 2026 16:48:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8E34C6B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:34:47 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 260891405A3
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:34:47 +0000 (UTC)
-X-FDA: 85489461414.24.B36A5C4
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 7B11A140007
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:34:45 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lBL9ojSD;
+	by kanga.kvack.org (Postfix) with ESMTP id C56496B05B0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:48:46 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3BD0C1408F6
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:48:46 +0000 (UTC)
+X-FDA: 85489496652.15.5D0B3AE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 94B08180009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:48:44 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cWqX24wo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795988085;
-	b=CSiY4yz6XslDLBA2M4SuXWH582P51x7tZGv2jvYF6iedHS+tvtP8ku09j7hLWJsgcZsSXj
-	cRpId5FPWSdaT/My10kQ9/XshBDPkA8JC1sF3JF1LCfWAYZ3bufb+8rgyf1FWk8xcuGtSf
-	ZwD6RFC7ZCPX3o2Y8DprflC0OGj7pOU=
+	t=1795988924;
+	b=cnnnWaPbd/sJQgBvf9HxL54wjKQlQrkfL5txB1X/ZJoGu8dmV9zQzB3Zv6acq6C08F+kJw
+	rA5yiQAZ2W1ADdA60RgSzHWEQwgqJTwJPZxaL0vDjiuTxYLij/zNZcbihnwm+8BvW9m3F7
+	Rfcl7ks85wA91ke4krwX67Cws6hu1eY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795988085;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1795988924;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SZkPMmZt+/ZBASdwPKJvz90tg9vRLV2pdmfIlKUY+/w=;
-	b=rJ1IF3bEYd5gZpzpBzaui9g94Ya+8KSzuAxGN0iWrmzAZ0inOq4QP0xmwGKrAAuB/7hZyu
-	vbvTZluFIl0WtC8syYb3ozwTtm9nG2g/SsQYseIL8Lox6sv9vrqB2g/aP5t1MwNrw3kLqI
-	2rxO1HHHxY74YsuUKiJ4a7XsmmDrCvI=
+	bh=FI7o+YDw9VEwJPQxodXexoEIMHwyfGOJNi7bQ1lq5So=;
+	b=iojwfuaXmcuvuQzUWKEetHwwv+T/UdNuEByoISza5X8bi6abCfT+uNhhSBnzj6IbdMfzxE
+	ecEBSF/tL60Waq6auNIN9qUJrz7LQg9uT0riayjJO/FqH2R7GpQHF+8l8eVpYePd0Gg98n
+	WqtadjvgrL6y/NWawLlDT8XTyacjWjo=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lBL9ojSD;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cWqX24wo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7897361105;
-	Sun, 29 Nov 2026 21:34:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4531F00898;
-	Sun, 29 Nov 2026 21:34:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 244B240DA9;
+	Sun, 29 Nov 2026 21:48:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5591F0089C;
+	Sun, 29 Nov 2026 21:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795988084;
-	bh=SZkPMmZt+/ZBASdwPKJvz90tg9vRLV2pdmfIlKUY+/w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lBL9ojSDTjV7BxlK0YTig1LJ6lIy9Bw9PqIdDeYcRp8LHmu9Q1qXy+ZyaZ8gKhgKE
-	 jD+YyH0PpBu2ZklrSLaTF4h7XkfJQV7HHxeWnJrHhC87bmsOmHJwi/ib7RCljUCxyG
-	 JlSiOKIgDEwdNoZDAvVyoJN/vHN4xrM+wnyYUF3iry6e7v6U20XPj52Rz8n3OygD10
-	 iWlGQTAqSkqpWekzOIkgyegotH+K2sAYhOAGMaYvu7MaePrgD6SlrPP6fzfgZkM0To
-	 AJaIq0uBGyLVXk4STPbJIw3XwiXb4WaLjQkD2Ys9Ax1qPg3TrphoEmi0z0tIcIfNMK
-	 XZFHbH7dANp2g==
-Message-ID: <sashiko-outbox-240055@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] percpu_ref: replace the global switch lock with
- hashed locks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Egor Shalashnov" <shalasheg@gmail.com>, linux-mm@kvack.org
-Cc: akpm@linux-foundation.org, dennis@kernel.org, tj@kernel.org, cl@gentwo.org
-In-Reply-To: <c54762a0-ad7a-47ca-b260-29f44c4e1a33@gmail.com>
-References: <c54762a0-ad7a-47ca-b260-29f44c4e1a33@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 21:34:43 +0000
+	s=k20260515; t=1795988922;
+	bh=FI7o+YDw9VEwJPQxodXexoEIMHwyfGOJNi7bQ1lq5So=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=cWqX24wo0OxQmsIIW+JLmdvSOdhVLyS4UOHUx0OcRywqV5s9aYXcaNeTkPOzo85F2
+	 GrY5+B6beqpVCZqSLFPcUuN9YQAAtyJlUwclRRehW7u3xONPZbtIbF12uUhK57KDXl
+	 uqjmvlrU9Wb8TPbAjnT+AmQSLIoBKJWIX2ybBwwsgm3GLyC3LjSj/98YtiRoZpE5OG
+	 8enbxMNdOl8GjuMiAXjv2TMoDW8VXxjNQp8OcFN5zV/iPaI7jollJvB9zwkJYNAxeu
+	 cYhpZYKo1krfizXIvZNBfpwvBpaEYmCRcZppD8m0lSe4UO4V/rPfALldX1rnahI9kP
+	 ZhyiY9AJcHwiA==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, peterz@infradead.org,
+ linux-kernel@vger.kernel.org, mingo@redhat.com, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org,
+ shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk,
+ brauner@kernel.org, jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com,
+ xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
+ Maier <dmnk@google.com>
+Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
+ affinity
+In-Reply-To: <875wxgshou.ffs@fw13>
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
+ <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
+ <875wxgshou.ffs@fw13>
+Date: Sun, 29 Nov 2026 22:48:39 +0100
+Message-ID: <8733sjs408.ffs@fw13>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 94B08180009
 X-Rspam-User:
-X-Stat-Signature: 7eaczgfk8q5gzuupetf5ozuozx1cc448
-X-Rspamd-Queue-Id: 7B11A140007
-X-Rspamd-Server: rspam10
+X-Stat-Signature: hfnbn7xafgwkp8s1axh7j39o1w845sp8
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1795988085-986757
-X-HE-Meta: U2FsdGVkX18Zl71KbxePgEP6G5JcWOySQNEJTKYItmGABuqGM76vaU7HESqUUXpaUqtj5MUdDR7M33oF9DwMqW2XiDollgqQOaq1pY3ckRmfnsX3Iio8rcu2AL3bDKMsXgmOamlGGey4tz7zVuvk0mFBJ8K0RVl7Czp0FNiN51zvnHqfMOe+FndSKQ7kCGXjbJtqPFlEaD1b+k+Z08VwWwIgAHoO/N2Cwpm6JJTRr7fj5BeQvKOnmd/Tjey7XmnrJpVN1C0FVJTNrl9JmhwGwgMBSbpPOfisstTUWhYWe0rqKi2Mx4CIY8XzjwrchDTdDiKM6xqLESU2Rvi1NJEFfUmMMXpuD12WpGrXqkHGRHzbpd+aFxYAqccuYJ7+t04JPjxkeGqDJreeJUeRq3pur7gIEZXAJMFp3tyaLkO/ryzVilHC3oPvDPehzEH81I58CHQzKBZ+x1UusO6aoDEb7KA88druryuFsvWuoRhWA4LHMSN62k5Yti4G8+TVzWSJNzAVKZYyLW2iKGH98QBMU+UlKOPHWh0N/BXIBBMUTU2z3+Ufy8CRwtHqrivWbpgxcp22OWT3/E9oCykwZCsGv8u8lvOlirQaVk7jrTkI91Ar7wDA5kMO+LCQimyoy8DjbhUJYkEPPNkpB11EGv7W9FdeUyN0RrYsoBHO8plt/3Dcd7S4ZtBUfGwsAeDsWtdB4kxCBaetjnJpOQaxQHyYiWpruA1MmU3tqAP8ehanTjbzEb/Xoji9XfFkN7Fw1kItxjeoaGgwoflKtFoSAlZN7mdxyWgVlqe4hdpRdPZgN2qVZ5+XkntXOwEuZwqrEMteaCz/1T0YvyO7/rxu8JZwSCZcQ/G1Qx4Q6v3kMoVL+wNZTnqhRdA+UNe3StDaTemdUl4sCUCIVDsvTSX5Kcg2Lefe1fUw81Czohphju2/ZTQxjuZElAkCh0G1YZ0JcMt8HarOkOLDzya9AUF1vCf
- 32dBISU/
- 4XpHQH+K8I9b/Pj22touHLPD4pCUjf4wz92tziavqMdw08F/FXWOOp8wN4+w7oxGB4YUvoB3nqDD0xy7R49pnefslwzDdsGpiQL3VvWp1mwv3RDXqLlmDtmA+YBZ2rjSBh2h4zPaFWnW71zTwTU2OLKw0d7IPhPj3FzH44Py3KiczxD1oxxcb6QrRanrzHPsp+9uf38UaH45VjGe012TdQeWy62LnoDg78/CDHVMfvYhWrymHTkyUifAplH7jcIhx540G6vv/UaS2edv61mYZ5EMaHqKJl32jloRX9QMyNwL1EkBNSNjK2QZdyuAAZ7PQ/E8KDgn8dh7mtxQq98iQdj6LU0HNrUHfgzZ38ZKo8bYVlFSojymbKhERmj1jvoA2JitY6lkkiMzATPkOFuchLkRHMh39wraqp7VYocf/MazNtZ+vFq2gknLdymwsptnmV7AWWv+/ONhkCXCXQp4aR7T5YyXzmacGnmEWsGUZkYfVgtcJ0xDxDCFIdMtJ1CMRlZIz5BqRqD5C8RWm2vRX/G0/+K2qtK/lvFjwVLCBmf29nBlI5m/GY+zGyROXH5S1dB7Onb05e12+ivj40G6fvTVvD03TSrfmPktZOfKcGsCgp5Vz0E0N99cLPC58NDHQROitBohlkI6W2zHUVZgZaE5D+zhPDZI05DX1WAVRCo9vtNhYrSl7KZFi4VHdGTWuuXnTIiGcy7LJqzFakbiQE8ebUPmHtGn+mq3U41NhXZTxVPuU3zP4uEmNVQSqYWCyM0vUbPc42Sdw4ntJ9rhAMsLJlw7ZRqeDLN/8npKO2gDByOYS5dWlQX2SSjo9EEjMdwqBs1KY+BRkAnr7jJaPTCdyWlHPvcaqn8spqVuT8Gm4EMA=
+X-HE-Tag: 1795988924-679809
+X-HE-Meta: U2FsdGVkX1/NCLCfM0ixGLiZa0AIWrtm8r0jRdo4c8daN+ShjchNJhoWWUAQx9dY/Xd2lJstw7mZthNNOsAjxSyQFoeGSOJc3D+XOIeVwYRcJbTEn3LlRWg7/WGW5HG2sqgsN3RphIaztXITpdHd/aXeww1kCVHOVcmUjMQ+5+obdJueD6VRdI4m3eDgYxA4u+4N8jYhAD/zuBs7JnaLo+lnA8KeBSO+cB0Zye90poAsl6O/9YMRtl0U0RFJdp4lDTjKz9lqMQe97GZT3BVZmlWrblZp/iUOEX7HOPDHzhZEL5+rBK2fUm1uSMWExt8fJP8LMh8baocgEml/YgcGHyMGUR33rmIMjsKhQFNffy/Cpl2IXOd53Mm2sAyzDxLr5rRFbIMlJFk8WJ8AfTIMGIkjwQbHQau3xBY6aZ01LrDNDAOnxhPsRQMLwe0R7IIczGbCkMRZXak6RYz45GKsSWBob21aYTpd/7E4WZ6mQGPHg1NpQ4NsM7vGIgLnPN59P9QIyi8ZgindS0RswraIxZCuKOAFsb7EeHmiZgEbDD90EopoyGN5326sRMyP00ir+62sPSgze8RssJAuoez1iKJWf4AwwzipG8Y/HJXkcUxTu3Q5M2iCqBBEs5KXPWvTqp7MF7pQWmg2CLUrF0n0w7sP3pfUdxYYeKPr75XDdTmhxpcxLYwhDZNHZI9UWlSk97+cO4ODqgOO3kLPGeUl3bAFrIi6UVMl9DT19rsNFghKb91eb40uTJYdxg++ZpYIfjpHSFMxzNdcp1rq4bNpmwCaVCLD16sb11MM4bq5qZUG0rtyuLisUNNzl8QhtsfWbWdK6Mi0JYrod8Th4qb0/Ag8lA5gBXrXTyr/V6p5QjuPzN9jyB1OCuT3AZblXOFJqn3/hr7E/09kPhake/8xkavgwan2RQ6F3i5Jw9h4wqTy+JFHLT2IHqLif353vcGF9em/vYvmNWaaUYMfkXa
+ upk0ewrY
+ Alsms+BDBQ/s+/7hfnwZ74NSceW2fFaWSjAd2NkeEH8Gbdeb1Ww4dyCnvyzapvTxXwU3c5sF87bU5odUQ/ONYzYfGR/i7DZ44wtbX0QzgeZXXwFIFRnNp1R7+F4f3MLYhvGDcLuhCqpcQgqUn351RRYn3iITUXDMw0/Ftd6/dNBIPorLcykC7s85Cj16+Phqrl/+yE7QKn4qa4xKN9ElX9rioU93rHf7WBLSEFYDQLguyCXmQ6PCr35gxYo7XaLyHJcxd6PQUoYSv0j4x7QFSZuFBLNOYYJB/8g5aWRlI0EqfI74sw+365U50CeMneW8c11HWXSc6DvcnM+haQ1Bv6gjXhFkMzwqOHkb5i5agZlfdCQYb3KpvMAbQHzkOo644aYRfa/qZwJ0d6T/6Hq0vGCE4QMEUvk3kMTwRNKiO9ygU6GxCXpFU2vPGCa33fkSQF5tekJnTdpYRQSBU8B2+BvXbMoK0QiiOU6UbuwdRvl0/MTlW3Zgg4jUhdQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,79 +103,237 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] percpu_ref: uninitialized percpu_switch_lock spinlocks before
-  pure_initcall()
---
+On Sat, Nov 28 2026 at 23:40, Thomas Gleixner wrote:
+> On Sat, Nov 28 2026 at 20:22, Karl Mehltretter wrote:
+>> On Sat, 28 Nov 2026 11:28:05 +0100, Thomas Gleixner wrote:
+>>> +	/*
+>>> +	 * Reactivating MM CID is only required for the success case. The
+>>> +	 * exec()'ing task deactivates MM CID after bprm->point_of_no_return has
+>>> +	 * been set true, so any failure after that point will prevent the task
+>>> +	 * from going back to user space.
+>>> +	 */
+>>>  	sched_mm_cid_after_execve(current);
+>>
+>> That doesn't hold under ptrace.
+>>
+>> bprm_execve() uses force_fatal_sig(SIGSEGV), so a tracer can suppress the
+>> SIGSEGV with PTRACE_CONT(pid, 0) and let the task return to user space with
+>> mm_cid.active == 0 and mm_cid == MM_CID_UNSET.
+>>
+>> I reproduced this on tip/sched/core (arm64 KVM, RT and !RT). A traced
+>> child unregisters its rseq area and calls execve() on a static ELF with
+>> an invalid e_entry, which fails in load_elf_binary() after
+>> begin_new_exec() has already run. 
+>>
+>> The tracer catches SIGSEGV, sets PC to the mapped _start, and continues with
+>> signal 0. The child then registers a new rseq area and reads mm_cid:
+>
+> TBH, I hate ptrace and the completely made up use cases which come with it.
+>
+> I'll think about that tomorrow with brain awake, but I really want to
+> avoid all these corner case conditionals and the re-initialization. This
+> code has already grown too many warts again...
 
-commit a266d7241fd78d3a31f1a9d5601843fafd5034eb
-Author: Egor Shalashnov <shalasheg@gmail.com>
+I found a solution which avoids all the extra handling for a running
+task re-joining an in-use MM/MMCID. Though that still requires
+re-initialization for the stupid ptrace corner case, but that's now
+confined to the after execve() path.
 
-percpu_ref: replace the global switch lock with hashed locks
+Patch below.
 
-This commit replaces the global percpu_ref_switch_lock with a hashed array
-of 64 cacheline-aligned spinlocks initialized from a pure_initcall.
+> - execve_test case 1 (07/17): fails on baseline (0x80000000), passes on
+>   all four configs with your patch.
+> - execve_test case 2 (08/17): fails on 2 vCPUs (mm_cid 1 on CPU 1).
 
-> diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
-> index f8d90689af9f5..2c89bcb56e885 100644
-> --- a/lib/percpu-refcount.c
-> +++ b/lib/percpu-refcount.c
-[ ... ]
-> @@ -36,7 +39,26 @@
-> =20
->  #define PERCPU_COUNT_BIAS	(1LU << (BITS_PER_LONG - 1))
-> =20
-> -static DEFINE_SPINLOCK(percpu_ref_switch_lock);
-> +#define NR_LOCKS	64
-> +
-> +/*
-> + * Ensure each lock is in a separate cacheline.
-> + */
-> +static union {
-> +	/* Serializes mode switching and teardown within this hash bucket. */
-> +	spinlock_t lock;
-> +	char pad[L1_CACHE_BYTES];
-> +} percpu_switch_lock[NR_LOCKS] __cacheline_aligned_in_smp;
+That test is modeled to test Mathiue's implementation details, which are
+different from what I did.
 
-[ ... ]
+My approach is to move the sched_mm_cid_before_execve() invocation
+_after_ de_thread() to avoid the whole 'running task rejoins an active
+MM/MMCID' handling mess in sched_mm_cid_fork().
 
-> @@ -474,6 +503,16 @@ void percpu_ref_resurrect(struct percpu_ref *ref)
->  	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
-> +	spin_unlock_irqrestore(lock, flags);
->  }
->  EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
-> +
-> +static int __init init_percpu_ref_lock(void)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < NR_LOCKS; ++i)
-> +		spin_lock_init(&percpu_switch_lock[i].lock);
-> +	return 0;
-> +}
-> +pure_initcall(init_percpu_ref_lock);
+That means that if execve() fails _before_ that point then nothing
+changes, which causes this test case to fail and according to the ad hoc
+trace_printk()'s I added that's the case.
 
-[Severity: Medium]
-Can a lock in percpu_switch_lock[] be acquired before init_percpu_ref_lock()
-runs?
+Avoiding all the 'running task joins active mm::mm_cid' hackery in
+sched_mm_cid_frok() is definitely preferred and testing for correctness
+of that is not rocket science either.
 
-pure_initcall() only runs during do_basic_setup() -> do_initcalls(), after
-start_kernel() and do_pre_smp_initcalls().  However, start_kernel() already
-uses percpu_ref in cgroup_init() (for example, cgroup_setup_root() and
-mem_cgroup_css_online()), where an early failure unwind calls
-percpu_ref_kill() or percpu_ref_exit() and takes lock_addr(ref) while the
-spinlock_t is still zeroed, triggering a SPIN_BUG_ON() splat or hang under
-CONFIG_DEBUG_SPINLOCK and operating on an uninitialized lockdep_map or
-rt_mutex_base.wait_lock.
+> - execve_test case 3 (17/17): fails on !RT baseline, skips on all four
+>   configs with your patch.
+> - exec_affinity_test case 2 (12/17): still fails on 4 vCPUs.
 
-Initializing percpu_switch_lock[] statically at compile time with
-__SPIN_LOCK_UNLOCKED() (similar to atomic64_lock[] in lib/atomic64.c) would
-avoid the uninitialized window and make the initcall unnecessary.
+This does not address the affinity related issues as I clearly said in
+the previous mail, but I have a different solution for that too which
+I'll send out in reply to this mail.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/c54762a0-ad7a-47ca-=
-b260-29f44c4e1a33@gmail.com?part=3D1
+Thanks,
+
+        tglx
+---
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1171,6 +1171,19 @@ int begin_new_exec(struct linux_binprm *
+ 	 */
+ 	posixtimer_exec();
+ 
++	/*
++	 * Remove the task from the MM CID management which is associated to the
++	 * original MM. This is done here to avoid leaving and rejoining the MM
++	 * CID management _before_ all threads of the the process have been
++	 * terrminated. Doing it here guarantees that the MM has only the
++	 * current task left.
++	 *
++	 * That means independent of a failure/success re-joining the MM MMCID
++	 * mechanism is guaranteed to be uncontended independent whether this
++	 * task managed to swap MMs in exec_mmap() or not.
++	 */
++	sched_mm_cid_before_execve(current);
++
+ 	/* see the comment in check_unsafe_exec() */
+ 	current->fs->in_exec = 0;
+ 
+@@ -1853,7 +1866,6 @@ static int bprm_execve(struct linux_binp
+ 	 */
+ 	check_unsafe_exec(bprm);
+ 	current->in_execve = 1;
+-	sched_mm_cid_before_execve(current);
+ 
+ 	sched_exec();
+ 
+@@ -1866,7 +1878,7 @@ static int bprm_execve(struct linux_binp
+ 	if (retval < 0)
+ 		goto out;
+ 
+-	sched_mm_cid_after_execve(current);
++	sched_mm_cid_after_execve(current, true);
+ 	rseq_execve(current);
+ 	/* execve succeeded */
+ 	current->in_execve = 0;
+@@ -1885,7 +1897,8 @@ static int bprm_execve(struct linux_binp
+ 	if (bprm->point_of_no_return && !fatal_signal_pending(current))
+ 		force_fatal_sig(SIGSEGV);
+ 
+-	sched_mm_cid_after_execve(current);
++	/* Indicate whether the MM has been switched already */
++	sched_mm_cid_after_execve(current, !bprm->mm);
+ 	rseq_force_update();
+ 	current->in_execve = 0;
+ 
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2357,7 +2357,7 @@ static __always_inline void alloc_tag_re
+ /* Avoids recursive inclusion hell */
+ #ifdef CONFIG_SCHED_MM_CID
+ void sched_mm_cid_before_execve(struct task_struct *t);
+-void sched_mm_cid_after_execve(struct task_struct *t);
++void sched_mm_cid_after_execve(struct task_struct *t, bool new_mm);
+ void sched_mm_cid_exit(struct task_struct *t);
+ static __always_inline int task_mm_cid(struct task_struct *t)
+ {
+@@ -2365,7 +2365,7 @@ static __always_inline int task_mm_cid(s
+ }
+ #else
+ static inline void sched_mm_cid_before_execve(struct task_struct *t) { }
+-static inline void sched_mm_cid_after_execve(struct task_struct *t) { }
++static inline void sched_mm_cid_after_execve(struct task_struct *t, bool new_mm) { }
+ static inline void sched_mm_cid_exit(struct task_struct *t) { }
+ static __always_inline int task_mm_cid(struct task_struct *t)
+ {
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -11048,7 +11048,7 @@ static void sched_mm_cid_fork(struct tas
+ 		if (!mm->mm_cid.users) {
+ 			sched_mm_cid_add_user(t, mm);
+ 			t->mm_cid.cid = mm_get_cid(mm);
+-			/* Required for execve() */
++			/* Required for execve() as the task is running */
+ 			pcp->cid = t->mm_cid.cid;
+ 			return;
+ 		}
+@@ -11146,10 +11146,12 @@ void sched_mm_cid_exit(struct task_struc
+ 		}
+ 		/* Last user */
+ 		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
+-			/* Required across execve() */
+-			if (t == current)
+-				mm_cid_transit_to_task(t, this_cpu_ptr(mm->mm_cid.pcpu));
+-			/* Ignore mode change. There is nothing to do. */
++			/*
++			 * Ignore mode change. There is nothing to do as the MM
++			 * is going away in the common case. A potential execve()
++			 * failure which requires to re-join the MM's MM CID
++			 * handles a stale transit in sched_mm_cid_after_execve().
++			 */
+ 			sched_mm_cid_remove_user(t);
+ 		}
+ 	}
+@@ -11166,17 +11168,60 @@ void sched_mm_cid_exit(struct task_struc
+ 	cancel_work_sync(&mm->mm_cid.work);
+ }
+ 
+-/* Deactivate MM CID allocation across execve() */
++/* Deactivate MM CID allocation across execve() switching the MM */
+ void sched_mm_cid_before_execve(struct task_struct *t)
+ {
+ 	sched_mm_cid_exit(t);
+ }
+ 
++static void sched_mm_cid_cleanup_execve(struct task_struct *t, struct mm_struct *mm)
++{
++	WARN_ON_ONCE(mm->mm_cid.mode & MM_CID_ONCPU);
++	mm->mm_cid.mode = 0;
++
++	unsigned int cpu;
++
++	for_each_possible_cpu(cpu)
++		per_cpu(mm->mm_cid.pcpu->cid, cpu) = 0;
++
++	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
++	mm->mm_cid.nr_cpus_allowed = t->nr_cpus_allowed;
++	cpumask_copy(mm_cpus_allowed(mm), &t->cpus_mask);
++}
++
+ /* Reactivate MM CID after execve() */
+-void sched_mm_cid_after_execve(struct task_struct *t)
++void sched_mm_cid_after_execve(struct task_struct *t, bool new_mm)
+ {
+-	if (t->mm)
+-		sched_mm_cid_fork(t);
++	if (!t->mm)
++		return;
++
++	/*
++	 * If the MM has been swapped, nothing to do because t::mm::mm_cid is
++	 * freshly initialized.
++	 */
++	if (unlikely(!new_mm)) {
++		/*
++		 * If the task is still active then the failure happened before
++		 * sched_mm_cid_before_execve() had been invoked. Nothing to do.
++		 */
++		if (t->mm_cid.active)
++			return;
++		/*
++		 * The failure happend after sched_mm_cid_before_execve() and
++		 * before swapping the MM. MM CID might be in transit mode as
++		 * sched_mm_cid_exit() did not do a transfer because @t was the
++		 * last user. In that rare case cleanup the stale state.
++		 *
++		 * Note: The only reason to do this is because PTRACE might
++		 * override the fatal signal which would be sent due to such a
++		 * failure. Otherwise this whole non-sensical exercise would be
++		 * not required at all.
++		 */
++		if (unlikely(t->mm->mm_cid.mode))
++			sched_mm_cid_cleanup_execve(t, t->mm);
++	}
++
++	sched_mm_cid_fork(t);
+ }
+ 
+ static void mm_cid_work_fn(struct work_struct *work)
+
 
