@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0B13606A32A
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 15:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CAE37606A32C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 15:09:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9NPQmo9
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v7LIANrM
 Received: by kanga.kvack.org (Postfix)
-	id 81FB16B05C0; Sun, 29 Nov 2026 10:09:11 -0500 (EST)
+	id E13E96B05C3; Sun, 29 Nov 2026 10:09:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7F7CD6B05C1; Sun, 29 Nov 2026 10:09:11 -0500 (EST)
+	id D9F5C6B05C4; Sun, 29 Nov 2026 10:09:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 70DB16B05C2; Sun, 29 Nov 2026 10:09:11 -0500 (EST)
+	id C8CFA6B05C5; Sun, 29 Nov 2026 10:09:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 394846B05C0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:09:11 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id BBA2A406C7
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:09:10 +0000 (UTC)
-X-FDA: 85488489660.05.1684156
-Received: from mta0.migadu.com (out-152.mta0.migadu.com [91.218.175.152])
-	by imf29.hostedemail.com (Postfix) with ESMTP id B87ED12000C
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:09:08 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=T9NPQmo9;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 9EEAA6B05C2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:09:21 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 23DA7A085E
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:09:16 +0000 (UTC)
+X-FDA: 85488489912.12.2765185
+Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 261F520009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 15:09:13 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=v7LIANrM;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf29.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.152 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.126 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795964949;
-	b=8coRXv5QBPOk+JZLB9KezZ9WSkHRDuxylUJXU0yjukYQn7i335WEkDw+964H6wDgLCjBnR
-	YoNu5jaJPug7k9eHMsfpR0Jfn9SrXpBPFf7CWMTu9ZIq/n+VpX7tiJQ29mfHfBYoIXaIGn
-	zFB3UiY/b4YAb5UJI3e+MMRdv/DUEhU=
+	t=1795964954;
+	b=bi562CkTDlU3tzi0vQJEPx3YE+3Pvhh3Xr/PZVTXfTrS/ubI6nKK2bgczeHqfL0gFS6RGg
+	x6u7/wWI1wj+Q0QCSNuuIyN+Gvljkw9b0XN8gOPPp41QIGJVjZYsfCJB+bQ78EJTnfBBEq
+	7S3IgzUZmpYvCRKkUIrAv7cDOBE33x8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795964949;
+	s=arc-20220608; t=1795964954;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aG77Tt0+HfKSaS8cceIBpOVkgp9+NtupJFY/VfZdPcA=;
-	b=39twFgAclA+U/L5+JoZI8qUfV0WHr2yLgOnwVnB3nqGvmnubp2eyLyuM8ohulR4QojBVV4
-	d4nn6vKbHA+kG4qNCs5Mo1WKPhzR9G/ZzMsslI4YMreiBX1Rw03E1yIAXyh0fiuPKqcuA1
-	JpLf8bzlHIl4SDUCkZzWn9xch6+oP+M=
+	bh=nnDt2se0Jl2qnqhzQxiWSsSV0HaaiaOaLNBM77iWrN0=;
+	b=YS+xYyqjM6koJaxR4rgB/CD6svYgqlSyOyaOUMIjbjyn21I8iLCuIAveoqgiUem0egDNHu
+	hyMHmpATBb5Op7FZCy/mnaXcconYP8cTqg6hppgzSw1iAho+U0ezz9hdYJHKNxxB1/wNXY
+	atvmse7TD0m1enKR1AI4QwqvXJa2xIk=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=T9NPQmo9;
+	imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=v7LIANrM;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf29.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.152 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.126 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=bnqwKFpeU5/2y2rW/HXN7qmHVkG3yeEx8fWuFw3RSKU=;
+DKIM-Signature: a=rsa-sha256; bh=NISRTUlu2kKzai+tNdG/3O6XZyQNoJZbXKPm7WZXqO8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795964947; v=1; x=1796569747;
- b=T9NPQmo97vGOuoiN3+OzhIqJ0MscD7/0v6BSYhwSDocWBiDu8lOI945xVID9cny3VrUh519A
- qKtxMUQCi4hv2wIYTsQO/ii98uKk5EOuDsOMdAMCyYC6ezgmS9IS9u5NJUu/ZXtQqMH/LHqOHuS
- od3XN5kjhPi47DN6lsvXSOd0=
+ t=1795964952; v=1; x=1796569752;
+ b=v7LIANrMEaW+JQpNqQTZpnSdmusD2Ej2vFYXxVX4bvoxMbU+0uc/50yYFswf7R5MjvfjSEus
+ 7uo6286158iludH5ijYUEGUTwM021OMG8hl09FPPgaBqQv9yjf6AtUzysvYNGdomb8fad5ZbGqR
+ 2MuSJhiHcBBMJ2qusXfrUJOg=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id dac2cd4c71c69d74;
-	Sun, 29 Nov 2026 15:09:07 +0000
-X-Mizu-Trace-ID: dac2cd4c71c69d74
+Received: by mta10.migadu.com with ESMTPS id 7133fb63a2177a89;
+	Sun, 29 Nov 2026 15:09:12 +0000
+X-Mizu-Trace-ID: 7133fb63a2177a89
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -79,9 +79,9 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v7 10/14] mm, swap: add CONFIG_XSWAP_DEFAULT_MAX
-Date: Sun, 29 Nov 2026 23:07:51 +0800
-Message-ID: <20261129150755.191662-11-baoquan.he@linux.dev>
+Subject: [PATCH v7 11/14] mm, swap: add xswap grow trigger on cluster allocation
+Date: Sun, 29 Nov 2026 23:07:52 +0800
+Message-ID: <20261129150755.191662-12-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261129150755.191662-1-baoquan.he@linux.dev>
 References: <20261129150755.191662-1-baoquan.he@linux.dev>
@@ -89,18 +89,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 69bk6mekf4ancaksybx1kuoot5p3ppja
-X-Rspamd-Queue-Id: B87ED12000C
+X-Stat-Signature: 3t3e5horzp9q4oqf5ycac3icmfgiocm7
+X-Rspamd-Queue-Id: 261F520009
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795964948-188717
-X-HE-Meta: U2FsdGVkX18ZMxE7gyIcvU9Ur8IOAbhW6wARkukFkk8jM4a/95kJ1hRuiWcXQluIpDEb+ZN1SZ7VJgDBXgQ3Cd33Val1tPEM7+D9o0h++gTKTUa8jBANZ1IStDjx/rD4nLMxMGn9GHOihWv5VyikrMU2UVYIJkt71xSPIW1pMvap8gmRYfRXCJ6SyRB7YR1+eYbm1YDFh2zWZ24L9MXZNkUGkn553Fpd4IlQHrTJCSr1RIrHHWqLVRB9KbUKAuNOD19c8FtBzDNV48MIoALrg7aI4RAlUUkSQjsDk2FViW5Jlc1JEGSgACWu0257mDyWf/VSJ2fu/qlLo6+NxG4EW9bt4Mj0k8xfT4TDS5Nv+WH3docaV4uC3zaYv2HgQtkzYqYeTF/5I0U45YL2vRRrhXQxpCLIoeCFuJECvJNoxxse3bSJbAO8uTNqiuf7OqlLb1Thh8h7n8Kz4Dvw85nPoW9K/LNrV9LsVJx9ZBuC/8jwr3Z4QSkmZVvHKBl/UdVAz+kS5C8pOHMFj23lxlumSo7CjJNPIsP6kNi0Br4+cN4jmgQ1jU1pbUShqYRi8BGUSc2QIqkF6b07xsqozN1KvSvODd2lX8sRvrZNnc3bu8tovbaA9VBrh8gxqNkxq3pXDZlCuth29DbzRf4wwi8K26j10Qx9QWo+PH12TiiSwTLUjbH4bQhsw743ghs71auevectv4iFyy58r+wwS2d5N/ByF/vtXv0MgKeuWqy+MOB1XvLB30GI6rZwNQjRGUG8+drWe9z6KTjGUT/6NwXXr/joCkrT9AZSfUEH4OXjZqF4t66y+pafHaCdM80W4m6LoCt3bmaqmoNyYn02w2mkjMSPgUfSaPW7wl2OhknrTuRYYavFdGzfeVBovyqC6Ewez622w2OyAnJbezZj6YOQ0B5UROjvCcsMHdvaGqZ53FYvFMfxjUFXZyzuMid0AgLBBJMtkrNYu5gxWvXLK7U
- /qQYeHBL
- iLbt+Qj4yZY8qglSuiTpIHEwbZSXtcYdB/fKAvGgB0UgxAgYX3FPrzvT4E4QH9E+lASC2d1BoTfJuLpuO3Y58tqSXe9+0WKbJGOVCy9D0/b7roMKxxQRt7A35jiJTcCZaqCk0kGHZb4bJVK465civyfnq1K0AfPL40KNQj9WNvDCCKf1083L47PYjZnkhHMewxR3reGhfnFiYjMMFAJeuISQRr/vO8ktPDX/T+FxlPxK+MfJG5SrT2wSunApZDmDV3dD4YzftsxkFiHDEOmEhE5Jg7aQcviLEdJuZObfePrGOHl/vAGvV8GTxJyiGtgjWzf4P8WL+hsOvXu5wWfcQZh1JtqPJIRU2jBv2NYPWDXJqvaU1l6yx1RZvHPA1KyaGaLAqOtT5bUqjn1foF36j5odufv78N/TGIBELbexAefm+ob5G/58q8ZWaXsa2suATmflcgz6tbv2qy1hoZYPNhIMV62dsRtvHoyLh+95yTMBrw9S5jQdLK9nWCNzvHDddNLkOFbBDlJpKvdzQHc5H6aCA+bMnDaVNadIJftx6+ch93KZjh4fFH5nJXg==
+X-HE-Tag: 1795964953-982191
+X-HE-Meta: U2FsdGVkX18NPZPkVR1Wr8dXFztrh8VSjrgdMP0AlbZoej5nyvhoiXY46BfLVMRpV8Q4i8xo9u6/LaE6LVJpU3Td0WFpzw8Ig+8kw5xIsOKDYppcDKA80ZUsb1t+VrPWsEtmMBSpMATVwc889znQT6kJxMLGzBTvcLuHUB7LLQo01PwnXbKhriKW7ZvOsGbnrhGX3Au6nBl2SduHJZ8abGVgDdW8UFAttmvr81SSNgI0Ox7jr5LhqbX1aB0FaBuPTVVYCu8irBn8RW5xf05NSvFKbW36LHZe/NZ8ljMqp6eXDZkdwd6KaplhI7Zp7ZdmQpckYNg4soWOLWaMe7ouUP5h2bBEb0VMJQ9Fy3a3S9Tr5m2iGdFnbuprXiyVwZ997D5YqriYizLuhwRk6VjaILUFou8IDXLu62bbk/CyGVgUwrWwrrlzJuQRZ4Xudr4LJyM2nLsfUt+Dnwy5KSxLHSyaAZDdJpXcjCvPUYbxMURT60ju3mEODZTI9kkeUyjIJWDQwJy0NRolzp9IyYp0Itr0mj5GBcBw2n2oJJgvzUDOkLVv9CLWfzfPdImK0dN8Yp9LKiSeSiflVEtfQc5kzjKxqmXbtC8MGDOSyGdddxOGokzu020o8KM+w7hUco9kCdXsIP11MtGzObOrRh2Z6Oarj3gQo+D7WhqVX4jwcNmeJbJeHrENmkNgMll7DWy4LkPaPYItShBAYfY5NIpNTMUaZ10GPFFnqD4RyFy+l2RNY+1M8vxnV0/I+CrHP99i4EI+hybfmcZ83KKmdcJhTl7jnjIglRw3PQhXVHwMcHD9BK2y0Dvj4nV4DdMshKZD+hgzj8f32Zlq1R80GLG+7mkZAKuRH3qJRrGcHuBHFpZx7Bbtj1pxs5o32VS66IaNRFexcTqiG32F3APbTsgNPOxMO312FLbhirBrIIhToa3MEJSGLY5HvTar6RsjoiI1Fk2DyncLILXT9XqfPrQ
+ J/VBRe0w
+ Dk2Jgddy1Suhc264mnNQgua/u6LVvDALXOISOve9iXzPhXW4GhDNokYDyYKamzI0whVCkLYoVIrn9RoTlAQCH7JdcARA4GiqYGuUW3mXULoJwB7pn8mw0WnIslU4tCY9jsdjkqSaqdTYVG8iEwBq7330Usjet8/VVnESln3UkF3UXRtXZXLxlao7abWzb+1dSXHGAG3WStlw7LM2Cd+nnOYl+jbLmAwk8vSaeswTAdP0fxyPWoVQYnq2sFJXcGtxnYkGLhhrode7N16DiGQJvjCPeOHCFzZWhSs3Y2FXH7Ilh9sttWw44WFHKu1xg8TSKAhnLbv9TjyP5WWZQyeFgabD1qg05rX2aiWUkKidgT7iISFwIZK+6t3eA1IWFBlGgB3kyoZZd2h3t7K8Z32ITp5u8Bqqv6mNFaW+IZ20fVmLTZRZ3w+AapvYLlZboBcyxTlpv2tlE+kmYcPuKsfpbxgGUxN7SQZF5KeqG4nf4vlDZFFxvz+3D+1DxGKeCHEVZFx3gbRu99z0inFM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,150 +111,231 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Baoquan He <hebaoquan@kylinos.cn>
 
-Add a build-time default for the size of a new xswap device.  The value
-can be a percentage of RAM, a size in bytes, or "max".  "max" means the
-largest size the device can address.  xswap.max= on the command line
-overrides this default.
+Grow the mapped xswap range before it runs out. When usage reaches 85%
+of the mapped range, map more clusters from cluster_alloc_swap_entry().
 
-The build-time default is clamped to the device limit.  An explicit
-xswap.max= that is too large is refused.
+Grow to about 65% usage. This leaves free space in the mapped range
+before the next grow at 85%, so one grow is not immediately followed by
+another.
 
-If the build-time default cannot be parsed, or is a byte size below one
-cluster, use 200% instead.  A percentage default can still be below one
-cluster after RAM is known.  In that case, device creation fails.
+A burst of concurrent allocators can take every mapped cluster off the
+free list while usage is still below the threshold. When the allocator
+cannot find a cluster, it forces one grow chunk and retries, instead of
+failing while unmapped clusters remain.
+
+Mapping pages can sleep. Grow before the allocation that needs them,
+not after it fails.
 
 Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
 ---
- .../admin-guide/kernel-parameters.txt         |  6 ++--
- mm/Kconfig                                    | 11 ++++++
- mm/swapfile.c                                 | 34 ++++++++++++-------
- 3 files changed, 37 insertions(+), 14 deletions(-)
+ include/linux/swap.h |   1 +
+ mm/swapfile.c        | 135 ++++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 129 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 2b0fc585e0c7..2a28aaa3cb32 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -8736,8 +8736,10 @@ Kernel parameters
- 			off	xmon is disabled.
- 
- 	xswap.max=	[KNL,SWAP]
--			Maximum size of a new xswap device. The value is a
-+			Maximum size of a new xswap device, which is created
-+			with swapon(2) and the spec "xswap". The value is a
- 			size in bytes with an optional KMGTPE suffix, a
- 			percentage of RAM, or "max" for the largest size
--			the device can address.
-+			the device can address. The default is set by
-+			CONFIG_XSWAP_DEFAULT_MAX.
- 			Format: <size>[KMGTPE] | <percent>% | max
-diff --git a/mm/Kconfig b/mm/Kconfig
-index d238a4971b1e..16958240a066 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -131,6 +131,17 @@ config XSWAP
- 	  array is backed by a sparse vmalloc area that is mapped lazily
- 	  in chunks, avoiding static pre-allocation overhead.
- 
-+config XSWAP_DEFAULT_MAX
-+	string "Default maximum size of a new xswap device"
-+	depends on XSWAP
-+	default "200%"
-+	help
-+	  The maximum size of a newly created xswap device. It accepts a
-+	  percentage of RAM (for example "200%"), a size (for example "2T"),
-+	  or "max" for the largest size the device can address.
-+
-+	  xswap.max= on the kernel command line overrides this value.
-+
- config ZSMALLOC
- 	tristate
- 
+diff --git a/include/linux/swap.h b/include/linux/swap.h
+index ba1bf7e09893..55649ad5b145 100644
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -246,6 +246,7 @@ struct swap_info_struct {
+ 	unsigned long		nr_clusters_max;/* total clusters in the xswap address space */
+ 	unsigned long		nr_clusters_mapped; /* currently mapped cluster count */
+ 	struct mutex		xswap_lock;	/* serialize map/unmap operations */
++	atomic_long_t		xswap_grows;	/* grow operations so far */
+ #endif
+ 	struct list_head free_clusters; /* free clusters list */
+ 	struct list_head full_clusters; /* full clusters list */
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 6ce5dbb3b103..074c5114d129 100644
+index 074c5114d129..9dc6bdc1a6de 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -77,9 +77,9 @@ static int xswap_destroy_by_name(const char *name);
- static DEFINE_MUTEX(xswap_ctl_lock);
+@@ -68,6 +68,21 @@
+ #define XSWAP_GROW_CLUSTERS \
+ 	max_t(unsigned long, PAGE_SIZE / sizeof(struct swap_cluster_info), 16)
  
- /*
-- * Size of a new device: xswap.max= if given, otherwise the built-in
-- * default.  A percentage unless bytes is set; "max" asks for the largest
-- * size the device can address.
-+ * Size of a new device: xswap.max= if given, otherwise
-+ * CONFIG_XSWAP_DEFAULT_MAX.  A percentage unless bytes is set; "max" asks
-+ * for the largest size the device can address.
-  */
- static unsigned int xswap_size_pct = 200;
- static unsigned long xswap_size_bytes;
-@@ -87,9 +87,12 @@ static bool xswap_size_max;
- static bool xswap_size_set;	/* xswap.max= was given */
++/*
++ * Grow thresholds, as a percentage of the mapped range in use.  The target
++ * sits below the next grow trigger, so a grow that follows a rise in usage
++ * does not immediately trigger another one.
++ */
++#define XSWAP_GROW_UNTIL	65
++#define XSWAP_GROW_WHEN		85
++#define XSWAP_GROW_CHUNKS	4
++
++static bool xswap_should_grow(struct swap_info_struct *si);
++static unsigned long xswap_grow(struct swap_info_struct *si, bool force);
++static int xswap_map_clusters(struct swap_info_struct *si,
++			      unsigned long start_idx, unsigned long nr,
++			      bool link_free);
++
+ static int xswap_create(int prio);
+ static int xswap_create_by_name(const char *name, int swap_flags);
+ static int xswap_destroy(void);
+@@ -1325,6 +1340,13 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 	if (order && !(si->flags & SWP_BLKDEV))
+ 		return 0;
  
- /*
-- * Parse "200%", "2T" or "max".  @str is not modified.
-+ * Parse "200%", "2T" or "max". @str is not modified. @cmdline tells an
-+ * explicit xswap.max= from the build-time default, which is clamped
-+ * instead of refused when it is too large.
-  */
--static int __init xswap_parse_size(const char *str, const char *what)
-+static int __init xswap_parse_size(const char *str, const char *what,
-+				   bool cmdline)
- {
- 	const char *pct;
- 	char buf[16];
-@@ -118,12 +121,16 @@ static int __init xswap_parse_size(const char *str, const char *what)
- 		bytes = memparse(str, &end);
- 		if (*end || bytes < PAGE_SIZE)
- 			goto bad;
-+		/* A default below one cluster would fail every create. */
-+		if (!cmdline && bytes < (unsigned long)SWAPFILE_CLUSTER * PAGE_SIZE)
-+			goto bad;
- 		xswap_size_bytes = bytes;
- 		xswap_size_pct = 0;
- 		xswap_size_max = false;
++#ifdef CONFIG_XSWAP
++	/* Grow before allocating: mapping pages can sleep. */
++	if ((si->flags & SWP_XSWAP) && (si->flags & SWP_WRITEOK) &&
++	    xswap_should_grow(si))
++		xswap_grow(si, false);
++#endif
++
+ 	if (!(si->flags & SWP_SOLIDSTATE)) {
+ 		/* Serialize HDD SWAP allocation for each device. */
+ 		spin_lock(&si->global_cluster_lock);
+@@ -1397,6 +1419,20 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 		if (found)
+ 			goto done;
  	}
- 
--	xswap_size_set = true;
-+	if (cmdline)
-+		xswap_size_set = true;
- 	return 0;
- bad:
- 	pr_err("xswap: bad %s=%s\n", what, str);
-@@ -132,7 +139,7 @@ static int __init xswap_parse_size(const char *str, const char *what)
- 
- static int __init xswap_max_setup(char *str)
- {
--	xswap_parse_size(str, "xswap.max");
-+	xswap_parse_size(str, "xswap.max", true);
- 	return 1;
- }
- __setup("xswap.max=", xswap_max_setup);
-@@ -4175,11 +4182,7 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
++
++#ifdef CONFIG_XSWAP
++	/*
++	 * A burst of allocators can hold every mapped cluster while usage is
++	 * still below the growth threshold, so grow before retrying.
++	 */
++	if (!found && (si->flags & SWP_XSWAP)) {
++		if (READ_ONCE(si->nr_clusters_mapped) <
++		    READ_ONCE(si->nr_clusters_max))
++			xswap_grow(si, true);
++		found = alloc_swap_scan_list(si, &si->free_clusters,
++					     folio, false);
++	}
++#endif
+ done:
+ 	if (!(si->flags & SWP_SOLIDSTATE))
+ 		spin_unlock(&si->global_cluster_lock);
+@@ -3986,8 +4022,39 @@ static unsigned long read_swap_header(struct swap_info_struct *si,
  }
  
  #ifdef CONFIG_XSWAP
--/*
-- * Create the file-less xswap device, sized by xswap.max= or the built-in
-- * default.  Called from swapon(2) with SWAP_FLAG_XSWAP; there is at most
-- * one device per system.
-- */
-+/* Create the file-less xswap device from swapon(2). */
- static int xswap_create(int prio)
- {
- 	struct swap_info_struct *si;
-@@ -4694,6 +4697,13 @@ static int __init swapfile_init(void)
- {
- 	swapfile_maximum_size = arch_max_swapfile_size();
- 
-+#ifdef CONFIG_XSWAP
-+	/* xswap.max= on the command line overrides the build-time default. */
-+	if (!xswap_size_set)
-+		xswap_parse_size(CONFIG_XSWAP_DEFAULT_MAX,
-+				 "CONFIG_XSWAP_DEFAULT_MAX", false);
-+#endif
++/*
++ * Link the new clusters and publish the larger range in one si->lock
++ * section: linking first makes a cluster visible to an allocator only
++ * after it is on the free list.  @link_free is false for the first
++ * chunk, whose free list is not initialized yet.
++ */
++static void xswap_publish_clusters(struct swap_info_struct *si,
++				   unsigned long start_idx, unsigned long nr,
++				   bool link_free)
++{
++	unsigned long i;
 +
- 	/*
- 	 * Once a cluster is freed, it's swap table content is read
- 	 * only, and all swap cache readers (swap_cache_*) verifies
++	spin_lock(&si->lock);
++	if (link_free) {
++		for (i = start_idx; i < start_idx + nr; i++) {
++			struct swap_cluster_info *ci = &si->cluster_info[i];
++
++			/* A concurrent grower cannot take these: xswap_lock. */
++			if (ci->flags != CLUSTER_FLAG_NONE)
++				continue;
++			list_add_tail(&ci->list, &si->free_clusters);
++			WRITE_ONCE(ci->flags, CLUSTER_FLAG_FREE);
++			ci->order = 0;
++		}
++	}
++	/* Pairs with the smp_load_acquire() in the readers of the range. */
++	smp_store_release(&si->nr_clusters_mapped, start_idx + nr);
++	spin_unlock(&si->lock);
++}
++
+ static int xswap_map_clusters(struct swap_info_struct *si,
+-			      unsigned long start_idx, unsigned long nr)
++			      unsigned long start_idx, unsigned long nr,
++			      bool link_free)
+ {
+ 	/* vm_area_grow_pages() takes an offset into the area, not an address. */
+ 	unsigned long vm_end = PAGE_ALIGN((size_t)(start_idx + nr) *
+@@ -4023,14 +4090,65 @@ static int xswap_map_clusters(struct swap_info_struct *si,
+ 	for (i = start_idx; i < start_idx + nr; i++)
+ 		spin_lock_init(&si->cluster_info[i].lock);
+ 
+-	/*
+-	 * Publish the new mappings and cluster lock initialization before
+-	 * the count; walkers without xswap_lock use smp_load_acquire().
+-	 */
+-	smp_store_release(&si->nr_clusters_mapped, start_idx + nr);
++	/* The mappings and the locks are in place; make them visible. */
++	xswap_publish_clusters(si, start_idx, nr, link_free);
+ 	mutex_unlock(&si->xswap_lock);
+ 	return 0;
+ }
++static bool xswap_should_grow(struct swap_info_struct *si)
++{
++	unsigned long mapped = READ_ONCE(si->nr_clusters_mapped);
++
++	if (mapped >= READ_ONCE(si->nr_clusters_max))
++		return false;
++
++	return swap_usage_in_pages(si) * 100 >=
++	       mapped * SWAPFILE_CLUSTER * XSWAP_GROW_WHEN;
++}
++
++/*
++ * Map more of the cluster_info array, up to GROW_UNTIL in use.  The caller
++ * holds percpu_swap_cluster.lock, which this drops while it sleeps.
++ */
++static unsigned long xswap_grow(struct swap_info_struct *si, bool force)
++{
++	unsigned long mapped = READ_ONCE(si->nr_clusters_mapped);
++	unsigned long nr_new, want;
++	int ret;
++
++	lockdep_assert_held(&this_cpu_ptr(&percpu_swap_cluster)->lock);
++
++	want = DIV_ROUND_UP(swap_usage_in_pages(si) * 100,
++			    XSWAP_GROW_UNTIL * SWAPFILE_CLUSTER);
++	if (want <= mapped) {
++		if (!force)
++			return 0;
++		nr_new = XSWAP_GROW_CLUSTERS;
++	} else {
++		nr_new = rounddown(want - mapped, XSWAP_GROW_CLUSTERS);
++	}
++	if (!nr_new)
++		nr_new = XSWAP_GROW_CLUSTERS;
++	if (nr_new > XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS)
++		nr_new = XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS;
++	nr_new = min(nr_new, READ_ONCE(si->nr_clusters_max) - mapped);
++	if (!nr_new)
++		return 0;
++
++	/*
++	 * Mapping pages can sleep.  The lock only guards the per-cpu
++	 * cluster cache, which this path does not touch.
++	 */
++	local_unlock(&percpu_swap_cluster.lock);
++	ret = xswap_map_clusters(si, mapped, nr_new, true);
++	local_lock(&percpu_swap_cluster.lock);
++	if (ret)
++		return 0;
++
++	atomic_long_inc(&si->xswap_grows);
++	return nr_new;
++}
++
+ #endif /* CONFIG_XSWAP */
+ 
+ static int setup_swap_clusters_info(struct swap_info_struct *si,
+@@ -4060,7 +4178,8 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
+ 		mutex_init(&si->xswap_lock);
+ 
+ 		err = xswap_map_clusters(si, 0, min_t(unsigned long,
+-					XSWAP_GROW_CLUSTERS, nr_clusters));
++					XSWAP_GROW_CLUSTERS, nr_clusters),
++					false);
+ 		if (err)
+ 			goto err_free_vm;
+ 
+@@ -4252,6 +4371,8 @@ static int xswap_create(int prio)
+ 	 */
+ 	si->ops = &swap_bdev_ops;
+ 
++	atomic_long_set(&si->xswap_grows, 0);
++
+ 	error = setup_swap_clusters_info(si, NULL, maxpages);
+ 	if (error)
+ 		goto bad_swap;
 -- 
 2.54.0
 
