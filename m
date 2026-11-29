@@ -1,93 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED39D606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 02:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8CF1606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 02:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TljnfJZc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daqxdtez
 Received: by kanga.kvack.org (Postfix)
-	id 15A696B05B1; Sat, 28 Nov 2026 21:20:35 -0500 (EST)
+	id D03516B05B0; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 130DB6B05B2; Sat, 28 Nov 2026 21:20:35 -0500 (EST)
+	id CB4336B05B1; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0700C6B05B3; Sat, 28 Nov 2026 21:20:35 -0500 (EST)
+	id BC9AE6B05B2; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id DBA596B05B1
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 21:20:34 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 265D1C0730
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:20:34 +0000 (UTC)
-X-FDA: 85486552788.30.AD47114
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9C2CB6B05B0
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 33CA51A0764
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:28:13 +0000 (UTC)
+X-FDA: 85486572066.20.BC2D1EB
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 908C040007
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:20:32 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TljnfJZc;
-	spf=pass (imf07.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf29.hostedemail.com (Postfix) with ESMTP id 8FD5B120006
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:28:11 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=daqxdtez;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795918832;
-	b=5rTAHlODJjA/Fb4JxA3vxIDPlbFqWqv1lGy3s/d1fTVLHyjcEPmT9IB4ZWEUk5SjV3BG3u
-	Lka/Mw6gVk8cu/rFxqkpmRyWI7biuXkKoarAtdyykg8TirOuUtsC9qcr346Q2u3rKDdyuo
-	mxgsgvzLORyS21/fsCdlzKgomS+KJSA=
+	t=1795919291;
+	b=AFazKGMLSIGmzDupgZ0Nb7CAReQZsx5vVwMdgPjeRg4+gFJ8y8jpwU/EBfkpsI1MUWabV5
+	g9glZKwS0OaXUXxygpqmDhgu/q2FUQ/F1WwMaqy8V5dkfxTVuT+fRGB3lK6vH0XWzUEubM
+	zgNfQtN+r8l6Bkvzsk2O0TE7HVLCAq8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795918832;
+	s=arc-20220608; t=1795919291;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZOoAox/aSc1ED3XKHuGW/I7ZjDpWtqDPzuvEWuLfrh4=;
-	b=Bb8fANt1p5mAIq8Jz6gsrK0MKUYbX3cNb4lQlRwtb8INsIJq6D86+rzH41ehTMpzSg618x
-	NY2tBUlzrXKeBBA1FmR/vUlXG9ENPCmNpjfqA5XeRPFj7Ek2eejcTQdol5aSam6OQsi7yd
-	u3uU49TmaZSltu3SyPXD+EwCtLlXSPo=
+	bh=rP+xiQAwOfB9eVMxoS58Z1i9Jwm/25A0LrdeC8cZIA0=;
+	b=MHIMaiAQ7DfNZZyfFHT5+wYStPC3K0kw1+klsdK0ikJ+SQ3Hf7xovq9s2qAQiAYLL3rHoY
+	PWA0fDLlKVtvPh0yIo1h+gO6IRthG5Rr8ajEBHsJfRazc6y9jjoe8lBQ/MHuldvF+5rsyV
+	4yyHXXO6BZ+VvwDO52TE4BdSOuJEdrc=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TljnfJZc;
-	spf=pass (imf07.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=daqxdtez;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BEBB340526;
-	Sun, 29 Nov 2026 02:20:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B621F00897;
-	Sun, 29 Nov 2026 02:20:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BEDCD42382;
+	Sun, 29 Nov 2026 02:28:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C5DA1F00896;
+	Sun, 29 Nov 2026 02:28:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795918831;
-	bh=ZOoAox/aSc1ED3XKHuGW/I7ZjDpWtqDPzuvEWuLfrh4=;
+	s=k20260515; t=1795919290;
+	bh=rP+xiQAwOfB9eVMxoS58Z1i9Jwm/25A0LrdeC8cZIA0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TljnfJZciUy4z6hBDXxpr5ooBz5WrybFzGH+TwE4ynHAXVpdFC8IyC/VxOH1SYCjh
-	 MBEqxt4I+RsAKwqbscbZtyBaXWqpIr22BQxHtpWJ0axf+zU+dJqOADKIj1w0zqhsc+
-	 ijJT1+0CFmYww8UlATynG3XsGdQMakA9sA+rY6tzqe5XUj3+O3o05mYFTmZTaxVUEI
-	 jqRjJxyMExvVEpzzRWauI5b+eo3u0jrvYjW4Y7VF2JVNmceUfFeDZem0TG5omy39lC
-	 WVc5OqdtZI9ht4lTqizg0BqW6ckmk4YW+NHJJvGx6rD+YyfgToA6Lw0jNh+Vz0nm7f
-	 YOdx2G2zbQwmw==
+	b=daqxdtez+6nbs0B7rAc1JJnOGqqcaaNp1/rQ+C3+NFT/drxCKlGL20MYnEFbfBDT1
+	 CuAYkaYiTZbRotpihGnScjn38Gb4+E/G/2+/tQUGFO9boN6v92BlfwzN7HfrwOZE6P
+	 5ZqbwtTAKzrp90xlubIKWU9wHt0Qzilyyy54N/+JQp1qktaZLXG71MOrX65IrbKT59
+	 i5uCUrKZgu8Lm9+S/0gSh9EfxERrsas3Mz2w0p8hGJN9znQ8divEkH1EDINzIiSUn2
+	 YRUKEaciWlK+1gxxYru4LNy9XWMwz5BA6XFNLQBijSnWZ81YOsCJrOnZPDBUbt/fA3
+	 mwN0YFXJtKlbQ==
 From: SJ Park <sj@kernel.org>
 To: Enze Li <enze.li@linux.dev>
 Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	shuah@kernel.org,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	Lian Wang <lianux.mm@gmail.com>
-Subject: Re: [RFC PATCH v2 2/4] mm/damon/sysfs: use damon_sysfs_cmd_names in state_store()
-Date: Sat, 28 Nov 2026 18:20:24 -0800
-Message-ID: <20261129022024.159271-1-sj@kernel.org>
+	linux-kselftest@vger.kernel.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: Re: [PATCH] selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+Date: Sat, 28 Nov 2026 18:27:21 -0800
+Message-ID: <20261129022757.169177-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <4df1f9a9-be82-4f7b-86a8-e75fcb82a27f@linux.dev>
+In-Reply-To: <20261129020003.45921-1-enze.li@linux.dev>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 908C040007
-X-Stat-Signature: zkmbp1gt4tsmxdk71gwu764gh1fkyqha
-X-Rspamd-Server: rspam12
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 8FD5B120006
+X-Stat-Signature: nsheiux394kh1wdnpa66mgss1qy74ta7
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795918832-402845
-X-HE-Meta: U2FsdGVkX1/BP7UKfGUTX9nkkCdTqrWegfZsDEkTq5Bye5rSU2WKiCR4g2lYHi/dS0z3Bqh07tONNcerP6RgtLYlZrKG7ozhPPA8uvAYem/VZJewqxZVXhuwOuuDjBNAHukqIH4TDO4zCDrHpjhhW/a04uv63+xnHEV5ueP5g6PQQR1m8e2N73nEM3BNrCc7mQLSUDt8jUUlCC7gJTzdLCNxlDKuk4K2DbFHj0vnpqTuQuBRV6RWQniY31Jxw9iYNwvzS2DsrfD22dzcbG2Hjjlg+pWHAmOgrvx9JhW1xR/sTz7518a6pVlUuma9E/5juYcPBKxOz+TeIkDre9mIzvxmcDq1nKBRDECtGtl5aGyZGs/cqInX3EQBO0XWJC5IJRlCokMn43F0cKMulKVeU+09vLbdGIRZ5vUsdJykJnxAP/5Pm8Xy/ndfzcBs7Ka4dgHT35+OSsrdoGW1WRC4W2qiOs3lPjx+EByvI18B9CaEwyGP5LLwziKAEFT5iuMxtSTJ47O8Hn+8+zYbn6wrgzHT73v682uZ1WCdpvQIiNtzh2LNBrE/i0LqkQbkteDQZPNnpUd31SUicz1vbNifOvwVQZ1PJyi5nbaIIvYhR2QN9WawKM6wkxF4plgEKbbPdIUcinhOpkQ7GZMCjeKK6JxU3S7sXA18Ad509tBNYsq7JtB2RwFwSHGLZy+U49XjyIrPicBM95Zv5wLzZEzqwchmnWxlpVxqp/WRbOpjqeWGnULD6CNaw5JRxDFobZBBVhUUmL2nS3whIjAMfz3/m6jFbjkJWAWpBOwrf7MOkiR8tT16QntD4EKBLP8JS/EhVSZVKxzMIW9uzxZmZsFDaxreUdFVK1jYtbfO7RVuTNEKPIrPHHtcu0Ql1pH4+WsSIWI4EdNY8MpenT+Wom4iyPRjEOAmrqesQet1ScqVnzG2i6XAOrngh0FWidpz2Ounq4NhV5rQqzgYAM29zsZ
- 1N25hdQw
- iod3V4pwkZZoOOuv38bp95psBmKefeJ7RgeEQCukwpAHb2vSx2bDdIiNl4SYccsh2vzwgJ2rC/gz4b8fKfF8RyyNbXKCsw2UcLOaLg/Z91KM6lj79TYPzI1NA7hFevzXlkLTCluy4/tR1Kn8FCzJLDDboHcx5MBgnGlQZV/cPQHXCzntcbJFNccHymxGdMj4mCfeesIwqQqxMzppK1TYLEiWc5tUYTBgBb+WvfxZ6OQtPJzCLMmZapALdhPw3pCrTB+Qxi4YYWdMsF0UV/578Ox+4/kESU9zqqrVNsZthB08qbanaFzu76tXmPcYU/F6yaEuhpfVNpHhdTTvZX+ol2iFWD3x42YqzJuL3DSEbM4iUrXp8xeCPC2yjVU8gxaSOnT/q2pKqXSqRxVeTOlXL2RFIgP040PxX7ExzRUZPFIFVzD8roJqOxVqg6x0wjsuKLI/IpKr/eXtwVtWgG1E42yPu3VmxDWVFvvhiaQGyvlXPujtGadmGGUeRKk3pTv2lMGFqOSOcDY+PFvSImAOY4rq1JjAIFp4WTS2s5aAZoOqJ1BOyCx9MaTThdrUi3tRpy12RW2x9LUgvzZF5CnaGy0+yDIMckM9Ks23d
+X-HE-Tag: 1795919291-86918
+X-HE-Meta: U2FsdGVkX1+F30bb7iOGnIhmAfYo9p5dgd8cqdkBhUcxaoG0aU0TrAy5dRVfhle4GEl4qUGsJdSIQGfbDDeyV/76yszV15rzQ+TBlYmaelzdTnPfqdpzPJ7CDvaGYm5Mea/vvHm2qw84OT+VAWzP5EUoa5tq33BnI60M+XVOr2nkp15gRlXc2PuEY1yqOsdhnCn19LMvrzgFucmtDJDyQN2i0vd/fQ18KORNoRoiRDX7ALaxNsnxWGHj5qYiVWApwr8ebAnsfYWNVpQxK3bk4E4rpiM0CpL2CrVspOvr/O82WLVfGnSygIYzrDiKB7w/R55LKKmQWWWV5ROb6+TwxNCozXe4jugXwUiIq+m5sCu9xbAgFGOyhfHzWR6YgvJyq526lTF0FH7QiPzsiLGhXj4v2g5U7+x+GW7EcStN3/CI0TlJT+X7k/BT27cKRrjywwtDiLTHf/Y+NSBoXL1EWtdbwkeIrvyZP+cc9do7vuu/Ag0sGQq7dRXAIfayMUHBuRL0YqY+MB+HISKLzELHWQ1H+Mo72ap+H/n39uNzpoTDeFt6VBwXKEFee1X2iXOVGQwGSrVzGJ6/WcMVs8sGaHDrlblTFA6wN6uFYRYe9kWGHxr9VPu/ZnwGKgkyKpP7798dDy0qq4dcuyGjDe/JYgQJBvp/mTkZeZCcTR/g+8yhixb+BU913P+l0zab+/sKhZyYWU0ZM+LMTODrsjr7Vf2Ugd+RxghRO3ktLG1CSSBPYz9sRzLK2OOz0Ifp03nN6u999I9eRh1MPg2XWZQS0ghAUS/oFVP1MWiMeBSEcCoMn25ffAL83zcQrX0sUGTiRyFgqn5/fYxhemw5AYRcfL8OEJzUX9yr4CqEKc/hUDtdt5Q/lPlOad0YXDZ/Z6a5pjEcqcYIEFMUh7d+OfM4QOtnP7JWt9WIqKhiJYSvN8tFS8Ai3wJAgPbY3MEQmDMTHOM1lqQngLpLce6EeW9
+ QsHpg5vm
+ XfQoZB8n1xyNEiFPv5Yq+To7vNi6lcFsof514G5aBiqo/UjcVuvY8ECFzDQkRW9kMXju8FssMA4Z19Epjg4Ip9KeEkwQoshTrbfdA4sPEP3Qrfi6zjYg4emEnBLTVI5Po3hshD5/I/N/AjtZeQ0/Xm01dER1xO1LHkDHY2RyJICPm9nUo/4MT3vs3r3BbUQYjUFEsFJtxlduI9Fh702R08WCp7DqdJbceyFd2hxVya6+kn+21IIGGkWWKRh5kj5sZ3FzUUZQvVYoin/Ipe0aVu/0bAYiLAxJNJf73k7cN1b4ZzrbOmqB4ciCZ95mIkylRqr4Nw2sMVsuE9UeAfokeWxYJ01boWFLDjOHn6Se+K1DPgCYFEMBJ4Sq00v9/2pkOHioL84HXRL6rKDnnHDVCKaVkATSsp26DDiUhj0hFt5wpUtstg7i7Z4dIqkpKsEmzVPyVkZ1l/oi/rQSO/Z0/k/Twe/JwF5dQvT2YULycw3OTxcrYbu3DLZUYkNVPyB9jqniND6V2C0RYw7CRp77a+sEyHg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,27 +97,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026 09:05:10 +0800 Enze Li <enze.li@linux.dev> wrote:
+On Sun, 29 Nov 2026 10:00:03 +0800 Enze Li <enze.li@linux.dev> wrote:
 
-> Hi SJ,
+> From: Enze Li <lienze@kylinos.cn>
 > 
-> On 2026/11/29 06:29, SJ Park wrote:
-> > Update kdamond state file write handling function to use
-> > damon_sysfs_cmd_names instead of damon_sysfs_strs.
->                                  ^^^^^^^^^^^^^^^^^^^^
-> One nit, the commit message here says "damon_sysfs_strs", but the
-> array being replaced is actually "damon_sysfs_cmd_strs".
+> The sysfs_memcg_path_leak test is the only DAMON selftest shell script
+> that does not source _common.sh.  Instead it open-codes the root
+> permission check that check_dependencies() already provides.
+> 
+> Source _common.sh and call check_dependencies() to drop the duplicate.
 
-Good eyes!  I will fix this in the next spin.
+Looks good to me, thank you for cleaning this up!
 
 > 
-> > 
-> > Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-> > Signed-off-by: SJ Park <sj@kernel.org>
-> 
-> Reviewed-by: Enze Li <lienze@kylinos.cn>
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
 
-Thank you for reviews!
+Reviewed-by: SJ Park <sj@kernel.org>
+
+This patch is applied to damon/next [1] tree.  I will repost it soon (~1 week)
+as an mm.git merge request.  So, no action from your side is needed for now.
+
+[1] https://origin.kernel.org/doc/html/latest/mm/damon/maintainer-profile.html#scm-trees
 
 
 Thanks,
