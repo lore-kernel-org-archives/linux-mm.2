@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25EAD606A32C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DDED606A325
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnKa+Fm1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxWd8Yqc
 Received: by kanga.kvack.org (Postfix)
-	id 3E0BC6B05D1; Sun, 29 Nov 2026 05:13:38 -0500 (EST)
+	id 911466B05B2; Sun, 29 Nov 2026 05:13:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 38FAD6B05D2; Sun, 29 Nov 2026 05:13:38 -0500 (EST)
+	id 8C1246B05B3; Sun, 29 Nov 2026 05:13:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 27EA26B05D3; Sun, 29 Nov 2026 05:13:38 -0500 (EST)
+	id 7B0056B05D3; Sun, 29 Nov 2026 05:13:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0420B6B05D1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:13:37 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9074514059A
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:13:37 +0000 (UTC)
-X-FDA: 85487744874.25.DD7FD50
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id D2432120006
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:13:35 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BnKa+Fm1;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EACCF6B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:13:56 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8B7D81C3D96
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:13:56 +0000 (UTC)
+X-FDA: 85487745672.17.7A7226D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id B5B144000E
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:13:54 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QxWd8Yqc;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795947215;
-	b=m8mvT1muwjAKBd/ovP6y0t3DSTjlMo3LtOdWijebRqT2NrCkah0lx36WnInVlFX3IDHBad
-	q5i6Vx29+rRy4E/WcXtf54Pfb3Iwy/Tqk+m6KsWn5FMfMMEJihfNtW06xA3MtOpkHuLMjp
-	tK1/9QVK89kOGauy4/d3pd6QD2ozyeE=
+	t=1795947234;
+	b=0HuAgB5bhp+dREQMXw2fznoIq/PXsh6VlImVH63rhsPnQ6XlumPfRZxW44wMHayNTnbPth
+	8xwGbQEbtkht9wU0YP9mxxOnJLUjN0ZBV9m49v3AQ+MXOcZvTxGxV4a4ZrRwiJklVQwbQ1
+	5wqcY9s2dssovh+VT9QlFJxQYxEGsWg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795947215;
+	s=arc-20220608; t=1795947234;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=p5E431AtlHn+vFE412xheepKIsPi2RijR77gURMwRP4=;
-	b=CAJR6aHbVG3rVyzj/UhNdXuV/09UdleZxUt4rbJvolgHKUGJYgh16nMyyy6SzOBKforJc5
-	i+JZhNoBNeec/ZKCCS6Mk+XAihEaAHZc4yhRoElJEc5Q+eUCdzav/3B9/IzfieeT6HgJpB
-	RA1KcEfCohDJIhR+JKdzem/DmaUTU80=
+	bh=ODk8dcXrxQGUan4M7eMjOUfEwlPPTn9p2h8blx9eHT4=;
+	b=Vv2K1rymADkd2R+SWdLDmurP5LdXnHVH3tlCUHZrlQFkXT/SD0bJzgolln0BwbKBHYas0g
+	ehsslDz6EOPGBT6hCzFQEhlvORwAFQzU57TkCT/mvMYs2CwhG1tx3TqvYNWDFshqCSJWae
+	7KYnalfHwlj+nSGGbecaXTFJDAGcvWg=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BnKa+Fm1;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QxWd8Yqc;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 22065612A0;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0249442ABC;
+	Sun, 29 Nov 2026 10:13:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A4161F000C1;
 	Sun, 29 Nov 2026 10:13:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107A31F00923;
-	Sun, 29 Nov 2026 10:13:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947214;
-	bh=p5E431AtlHn+vFE412xheepKIsPi2RijR77gURMwRP4=;
+	s=k20260515; t=1795947233;
+	bh=ODk8dcXrxQGUan4M7eMjOUfEwlPPTn9p2h8blx9eHT4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BnKa+Fm1hFMVVyObt/wy2GLHOxU2fEPz2SWZqK4JZEjkfqbpZLZa3PY+yHDyH3c6G
-	 8s4Rjm0mqACOrQCT8r6OgiHpLxN1n8txZ2ekGa21ZvL7Wc9Ya6uK7L8fdGHQreBDOo
-	 G6dP5dhNoVpph/+CZQK3q4StSkMNpBd+A1fKtZeDbb3/wqQLKpraT9svYxNvNHsnIY
-	 8+WEl/xzK6xtbRz5WNssbFpkKzJ1HdScV/wwmvh9VeBAc6ClHTOH6oVKEBpGFFeH6n
-	 R2ESx23QecXEPucSW5oeJkI4Oscj012j7NV8vtfmp5jprA5YqQlktxVwk1RqGyiUxT
-	 i8myQcq5xwokg==
+	b=QxWd8Yqc3je0PzypGQNa0YBDiVMUtYNI2dGPQ9EEIFlIUW2fJzeXWHKFfyJpN1zbK
+	 1S1QxKgjdxrEOiyDJXomhlP/cXt49gX5WmAc05i7NJIpk264kQyw3uGOfL3XwVeVfg
+	 TYDTALC9XDrnWS73/9+1Rp5ROZGKq59ZciDLIrn+vA1rHRI6eWJtasynzWP1eu3JGY
+	 HZNI5OCH3uPp2ejp41ZDGH9GbtDEWRwwX4saOrEn1v9/sXx2MGz/dUjATE5vlQ0sS/
+	 XW7wDLpsjVbYRNte1dOZer5n1GmiRLK8LhzC1Muhun1w/tkHa57jgJQwfJTnINlBBQ
+	 sugNc87LLMetA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:52 +0100
-Subject: [PATCH 21/32] mm/migrate_device: mark folios leaving device memory
- dirty
+Date: Sun, 29 Nov 2026 11:06:53 +0100
+Subject: [PATCH 22/32] mm: taint device sections before setting subsections
+ valid
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-22-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -120,26 +120,26 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2940; i=david@kernel.org;
- h=from:subject:message-id; bh=HBo7ew8w4XhI1KugT5VqkFSZoOCOEI40BIVz6OYkzUM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+qmzDXpbdY9+dlz0i22Bb+uz9ixXvSdbK/Lq/OsL
- Up8WenyHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEyE24ThD18qN+fuEOmY0/O0
- fjEH6/ZX1zapnbquuef4nb2HzGQaWRj+aejEbfnoVng2VNz6gvqWzyKbnpt45yrLxMVVfOKcH/O
- aAQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5995; i=david@kernel.org;
+ h=from:subject:message-id; bh=mRlZsNaB7GhNH3hmDRgaFMHfryjTJWgnRm9cfsPwrBQ=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+oW7xXbsOvSVK+6oHf7ePelX/6cLa8nzGRV9GJ3e
+ GzGB45fHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykU4+RYV3wCzuzzpNLpvjy
+ f+xRfhC34sWJvWyck3IvnPNPvvdtLQsjw+oDfp7xOzqZPjI/SFJMSjfPM+Eo7L7xQM954cfetYa
+ 1vAA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: rnkjbg3sqgg1zw178xr1xx8f35fw1r3g
-X-Rspamd-Queue-Id: D2432120006
-X-Rspamd-Server: rspam06
-X-Rspam-User:
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: B5B144000E
+X-Stat-Signature: m5tg7dkdzzn74eyyhjyroifso8k59rga
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795947215-418961
-X-HE-Meta: U2FsdGVkX1+vDlqRqQx1CaZzRGchF+BqCcVhdKELf/1FWbQL3FQUQgOfyHGPbr9Q/L5WUBnaZ0Gjshob/PqExEZGr4U+321xr54PIzC7FR8BTE8JQJtmTAFKyin/8gY04v+1ehIdzKKkCNavvrnUnp9CfLji7mFG/6hFW3n3E6WVV6d67EL1F2yGq5Qf5w253fwDgw/36zwVEFyX6vpsFPa3zMmqjhwkARSE2umyZG6NqUeUCZ6ahPcjDqGvwcUZ6abMRdwrYemxUcwf1slmqw63Xz0t1Q6O73KceBpZ/r1T60sYPwv7HOxJySd0oEiv6U5ECMUIy2vrUUiV5p9azYekDLVB9HFeEHU/q/9e93gJ7FTnEY+iWVAdWL5tbf7kfnuCFGrziKBnRL9IlOfaPG/gaRqk7mKOnYK3Cmg6EZEbb0KJ+ccAL+F7YSr+PzhsIu+l1o8Hmhm/8vYqsIUnw9Ny9ARPmczCrdKGyzduVLJoLPjerYMIQMUeuNLaD078jQ/x8BPecRZC1ZLRqMP552IqsFJnq2Qj2/Q4Wi+ccJvmbJoqZ5kKkaPueHBF6m9zmg3TVHURa3jL9ttUUPT6wm5+Jf8zGwlPkb7XfODkCU0+TE97V/ImbFkvibB59R1OBILUgnNVK3HXcRgzHrcr8aSO6uZKWbRY6CXX9frRQz+YvFQ29PcpoPjdxqg6zXZUDLfh10ZRd3omGI4R6D2wcmtjIHtltU9+ZZdz95s5drk/fMOZxxrjhpodFxAkxVXMNAm7fTmJEwrotLrF3ECIKEHB50zbr6KFzy9gGM8GozpmquMCZ99YIpxYeEO9gGj+Hul0ldyGRY6sVPWh1sO1MubILy8M34o5tT50qUgtDIjDleUNvyrsupmL+V2hp8uuEqZadJHnFwMYtqq57AVRQ2GWkmjJ26hG3G3LfCcTOr0z8AOieIM6oDArVYx1IppGsyVqP8N435PCs68Iic/
- yAEdCJKf
- ZhVHEIVxMEacIIY4iUSs2w64e9T9tN/fWeFmwRypXjO8CMYnmmNDBxENTh2CG8kJG5hxp/nok5OsEtg7iyHL7gYi+ay2sw+KvsSdBc3Mj/OZPIN7eQIewq19DMCIyRy1s2eh+UoiErOxL4T8tuF/T09jXEPxjml94zO9VAW3wuvz4HbwQZaZ92KPhcBAcujg7ucLO2t0A1TRxpLjrFTLroDqKxFAp5rd/XzxugJdvHSEAZJO0WD/Ykp7qHWeYo9ouLv3H2jq0A5euC8nI+OSVA2UO/3xZzAukVtpVwCotjNgU+j5PM9H5KqZFpbFEb+AAVuB6mqFfh5i5X2cRYUCJ0/hrZX4/YMZI1YsYPQwGp2gRbECZXBla8JGZaUAWTGf0PXwQ8LyvefM/JIMU2yY2mCLke+NdYDRJL/I2Z/AlbfbLelLiBkPtyZwXznFK3Yk5scgXG1FZ4ME2rroWd0sOiuYJ1Cx0IIs76/Bh/TrDKJnb16U/Cs7LVgHo+lyaaZVHFO5negn18w20K5cs+McrOaLY3Gg2kQLdZwAxBRNZuwNnTrfjOwlPmXaGVRB5Rcd10q0By52IsPdibVAUG01c9Qz84Q==
+X-Rspam-User:
+X-HE-Tag: 1795947234-791585
+X-HE-Meta: U2FsdGVkX18e7bCl+Ztyu+sOD1r70T5q2CfXrujhqt1LdsqnSDFzZ4+JuTwfW+Ml+TeVHLgo+ufwMBE+UlWRP8TlrAsV2YYL5C/cj54tk2S6BW1Q0TJB0Rtpk7gw5CTDDpuoD1cyVb8n/ne662JWw2bviNdLL7omM6cMbD42Fv9S0iYcxWH/cqYQ3SY5TCbpiyhVH/lyxLNwbAqLz6dbhWhzW4gP4XCDloUIw1prl7Q2yn97YIPumC+fAu8GpdutL51hEFshge2NL0db9lkpuNKoL3bdAnUhIL4LfR3UeBcTpMaHynmGR+D9yL+uPTV+djbRkCvYoKKeVeKYKiuPXcz2jBCs6IuBPL96DnP3NnrVd/iXBTydbZlSkVetQi4AXRTe3Q5JGt2+d0t76/CZj1GcjrZH3wszgakFsbJkAwhdRxzi8h4hpLqiYEGPyBJDzqAPL4MuD+Ul+l1niXhJ0qAMkZBXFjSfoZfBZqYVXpcq+bN6FyYBSgWL+qKpfG6wRuSUsoGnQ8DJBQ50OYp4HzvsTIe/jxVfJUN1vSUFi0lpSbZNSx1SPEe7wFRaesb9fenaFMOgd3OLwfmh+WdebqwwTD5FGc6/qpTfcz2eoocQQrjYwpUM3ss2Q3ZZ7wYJGekUxVlECnPCV9J+LZz5CM8AtzxVHkSgBPPf9LSq8cTpNf3qFr4dIzrMxaBMp9Ii8PaguBE/PBewK7V/q3NSKLwGHfDKSlmajlRoJp8NVr4ypWbG/+HAkZLVvpVRggen4ePGHEOgrUDzWXOu/AftTtcPouhccI7juzmrkOzfXkOqT0VDJ3qF+JJ28bLcALzU5qISlC7OGZXELMfQHJksZ5V6Ia9+aUW5YVtWpfR2f/SLssRbszZ1HO+2avQRXHnAtr2gtC49n0haj4ZO69L/30mca4NqoBUhQBTc9/7LoKsG8bpoUDYRt5LyoeNGP5rF0X81oWWhaFQ3d1Q4hl6
+ FfO/0Ync
+ uhiYrWCeFut2U6TQDTB672kxtZHIpfOcEerDri1xv2nwHxw758sVpz8ebIHZjdwJIdip+CLZ+ymb8r9zjKIKAE/QsNFRdCBXMSn+sFi8NIp8i26ZSvBJQt86wCZkYGT/vQSVtRCO3ccslMQCzh82Yeas81uy8Y4xgWWD7mTOThiZcsu/4zYfGr40+dVXjDHPt8QboSqwaZCRrt98RwWNgxPfo6uaM/8r9NGjnAK1pvE92CNa7devrbfT6teYm4T1hJcCiAYnEiT9iU0o88FgzNemxq+5nW7SKT1rChEVGynjZE1ESAk+SfUSmBPa74dmb+tim0MdmBskGQZdvJtyT1riT5rnnrwiBsQOqHLPhlkvr8YKr74hepSuybIL59ORQRnluJvIDDVDyHAMmiDxnImXec/pPHR/g+G9E0d9Zyeq8RQvQ6o3ykVCAyf4/TKpzmSqa9YNE/XhOhwgk2EUgXzKmxzAmJR5Ztioh94yt69zh2WZfb8fP4e4G9QePqo//dhbBf1puCq7OXkmkZwQNezeT7/F3zPwP7eNvUF3H3Jfd5ac=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,77 +148,176 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Device-private page table entries are weird: they are non-present page
-table entries, and the device can write to the memory without the CPU
-noticing or the CPU page tables reflecting it.
+Adding ZONE_DEVICE memory to an online section can make the new
+subsections valid before the section is tainted.
 
-So there is no dirty bit on the PTE we could sync to the folio. And
-usually, nobody cares about the dirty bit for these folios, as these
-folios are not on the LRU. Device-coherent memory has the same problem:
-it is mapped through present PTEs, but the device writes through its own
-page tables and does not set the PTE dirty bit.
+Consequently, a concurrent pfn_to_online_page() can return an
+uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
 
-There is one problem, though: when we migrate such a clean folio back
-to system RAM, the new folio will be clean, and will be mapped through
-clean PTEs.
+Let's fix it by tainting the section in fill_subsection_map() before
+setting the validity bits. Pair the write barrier with test_bit_acquire()
+in pfn_to_online_page() by introducing a new pfn_section_valid_acquire().
 
-Consequently, reclaim can discard the data if the folio is lazyfree:
+This has low urgency, as it requires racing with hotplug of ZONE_DEVICE
+memory, which is privileged.
 
- (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
-     and clean.
- (2) We migrate the folio to device memory. The new (device) folio is
-     lazyfree and clean.
- (3) The device writes to the folio.
- (4) We migrate the folio back to system RAM. The new folio is still
-     lazyfree, and clean just like the PTE that now maps it.
- (5) Reclaim discards the folio, and the data the device wrote is lost.
-
-Similarly, after fork(), a child that shares such a clean folio can call
-MADV_FREE, which does not check a clean folio for other mappings.
-
-So let's fix it by simply marking folios dirty when migrating them out
-of device memory.
-
-This has low urgency, as it requires MADV_FREE on memory that is
-migrated to device memory and written by the device.
-
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
-Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
-Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
+Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about ZONE_DEVICE section collisions")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate_device.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ include/linux/mmzone.h |  9 +++++++++
+ mm/memory_hotplug.c    | 34 +++++++---------------------------
+ mm/sparse-vmemmap.c    | 39 +++++++++++++++++++++++++++++----------
+ 3 files changed, 45 insertions(+), 37 deletions(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 4d1b2067b60aa..c6473f2e5388b 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -1293,10 +1293,18 @@ static void __migrate_device_pages(unsigned long *src_pfns,
- 			mapping = folio_mapping(folio);
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 6442e662aa4f4..8cbe7e28040a5 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -2235,6 +2235,15 @@ static inline int pfn_section_valid(struct mem_section *ms, unsigned long pfn)
+ 	return usage ? test_bit(idx, usage->subsection_map) : 0;
+ }
  
- 			r = folio_migrate_mapping(mapping, newfolio, folio, extra_cnt);
--			if (r)
-+			if (r) {
- 				src_pfns[i+j] &= ~MIGRATE_PFN_MIGRATE;
--			else
--				folio_migrate_flags(newfolio, folio);
-+				continue;
-+			}
-+			folio_migrate_flags(newfolio, folio);
-+			/*
-+			 * A device can write to device memory without setting
-+			 * any dirty bit, so just consider folios that leave
-+			 * device memory dirty.
-+			 */
-+			if (folio_is_zone_device(folio))
-+				folio_mark_dirty(newfolio);
- 		}
- next:
- 		i += nr;
++static inline int pfn_section_valid_acquire(struct mem_section *ms,
++		unsigned long pfn)
++{
++	const int idx = subsection_map_index(pfn);
++	struct mem_section_usage *usage = READ_ONCE(ms->usage);
++
++	return usage ? test_bit_acquire(idx, usage->subsection_map) : 0;
++}
++
+ static inline bool pfn_section_first_valid(struct mem_section *ms, unsigned long *pfn)
+ {
+ 	struct mem_section_usage *usage = READ_ONCE(ms->usage);
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index 41fcdc04e5404..21e241823e22d 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -353,7 +353,13 @@ struct page *pfn_to_online_page(unsigned long pfn)
+ 	if (!online_section(ms))
+ 		return NULL;
+ 
+-	if (!pfn_section_valid(ms, pfn))
++	/*
++	 * ZONE_DEVICE subsections in an online section can only become valid
++	 * after the corresponding pgmap was registered and the sections were
++	 * tainted. Look at the subsection first. The acquire pairs with
++	 * smp_wmb() in section_taint_zone_device().
++	 */
++	if (!pfn_section_valid_acquire(ms, pfn))
+ 		return NULL;
+ 
+ 	if (!online_device_section(ms))
+@@ -713,19 +719,6 @@ static void __meminit resize_pgdat_range(struct pglist_data *pgdat, unsigned lon
+ 
+ }
+ 
+-#ifdef CONFIG_ZONE_DEVICE
+-static void section_taint_zone_device(unsigned long pfn)
+-{
+-	struct mem_section *ms = __pfn_to_section(pfn);
+-
+-	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
+-}
+-#else
+-static inline void section_taint_zone_device(unsigned long pfn)
+-{
+-}
+-#endif
+-
+ /*
+  * Associate the pfn range with the given zone, initializing the memmaps
+  * and resizing the pgdat/zone data to span the added pages. After this
+@@ -748,19 +741,6 @@ void move_pfn_range_to_zone(struct zone *zone, unsigned long start_pfn,
+ 	resize_zone_range(zone, start_pfn, nr_pages);
+ 	resize_pgdat_range(pgdat, start_pfn, nr_pages);
+ 
+-	/*
+-	 * Subsection population requires care in pfn_to_online_page().
+-	 * Set the taint to enable the slow path detection of
+-	 * ZONE_DEVICE pages in an otherwise  ZONE_{NORMAL,MOVABLE}
+-	 * section.
+-	 */
+-	if (zone_is_zone_device(zone)) {
+-		if (!IS_ALIGNED(start_pfn, PAGES_PER_SECTION))
+-			section_taint_zone_device(start_pfn);
+-		if (!IS_ALIGNED(start_pfn + nr_pages, PAGES_PER_SECTION))
+-			section_taint_zone_device(start_pfn + nr_pages);
+-	}
+-
+ 	/*
+ 	 * TODO now we have a visible range of pages which are not associated
+ 	 * with their zone properly. Not nice but set_pfnblock_migratetype()
+diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+index 5d7e982f94d0a..643d9d1bfa39f 100644
+--- a/mm/sparse-vmemmap.c
++++ b/mm/sparse-vmemmap.c
+@@ -629,26 +629,45 @@ static bool is_subsection_map_empty(struct mem_section *ms)
+ 			    SUBSECTIONS_PER_SECTION);
+ }
+ 
+-static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages)
++#ifdef CONFIG_ZONE_DEVICE
++static void section_taint_zone_device(struct mem_section *ms,
++		struct dev_pagemap *pgmap, unsigned long nr_pages)
++{
++	if (!pgmap || nr_pages == PAGES_PER_SECTION)
++		return;
++
++	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
++	/* Pairs with pfn_section_valid_acquire() in pfn_to_online_page(). */
++	smp_wmb();
++}
++#else
++static void section_taint_zone_device(struct mem_section *ms,
++		struct dev_pagemap *pgmap, unsigned long nr_pages)
++{
++}
++#endif
++
++static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages,
++		struct dev_pagemap *pgmap)
+ {
+ 	struct mem_section *ms = __pfn_to_section(pfn);
+ 	DECLARE_BITMAP(map, SUBSECTIONS_PER_SECTION) = { 0 };
+ 	unsigned long *subsection_map;
+-	int rc = 0;
+ 
+ 	subsection_mask_set(map, pfn, nr_pages);
+ 
+ 	subsection_map = &ms->usage->subsection_map[0];
+ 
+ 	if (bitmap_empty(map, SUBSECTIONS_PER_SECTION))
+-		rc = -EINVAL;
+-	else if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
+-		rc = -EEXIST;
+-	else
+-		bitmap_or(subsection_map, map, subsection_map,
+-				SUBSECTIONS_PER_SECTION);
++		return -EINVAL;
++	if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
++		return -EEXIST;
++
++	/* Taint the sections before marking the subsection map valid. */
++	section_taint_zone_device(ms, pgmap, nr_pages);
++	bitmap_or(subsection_map, map, subsection_map, SUBSECTIONS_PER_SECTION);
+ 
+-	return rc;
++	return 0;
+ }
+ 
+ /*
+@@ -733,7 +752,7 @@ static struct page * __meminit section_activate(int nid, unsigned long pfn,
+ 		ms->usage = usage;
+ 	}
+ 
+-	rc = fill_subsection_map(pfn, nr_pages);
++	rc = fill_subsection_map(pfn, nr_pages, pgmap);
+ 	if (rc) {
+ 		if (usage)
+ 			ms->usage = NULL;
 
 -- 
 2.56.1
