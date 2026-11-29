@@ -1,104 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64010606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 07:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15E44606A323
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 07:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=EIljq6UY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AI4J/Ibh
 Received: by kanga.kvack.org (Postfix)
-	id 6BD8C6B05B2; Sun, 29 Nov 2026 02:01:16 -0500 (EST)
+	id 100DB6B05B0; Sun, 29 Nov 2026 02:27:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 66EDF6B05B3; Sun, 29 Nov 2026 02:01:16 -0500 (EST)
+	id 0B1CF6B05B1; Sun, 29 Nov 2026 02:27:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 55D116B05B4; Sun, 29 Nov 2026 02:01:16 -0500 (EST)
+	id F09A56B05B2; Sun, 29 Nov 2026 02:27:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E91206B05B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:01:15 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 60AFD1402D1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:01:15 +0000 (UTC)
-X-FDA: 85487260110.28.79005D2
-Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 52C4940008
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:01:11 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=EIljq6UY;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf04.hostedemail.com: domain of 847807867@qq.com designates 203.205.221.239 as permitted sender) smtp.mailfrom=847807867@qq.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D61926B05B0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:27:54 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 581F7120240
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:27:54 +0000 (UTC)
+X-FDA: 85487327268.16.95EB7F3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id BCED0C000B
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 07:27:51 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="AI4J/Ibh";
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795935673;
-	b=7e02Jx03qMhLfg6Z5KatETdgAOzYkZAoOnfwYN25iZGf7hkeHudhG83cbB0doLz7ahwedn
-	kjy5fXbF0F4N0sSQYCyaDLx08uKPQG3mMTA7177bTLv7q6tWOgwEAm31aBZx9fuqI5qWP2
-	K9JUm5zYtTiS8A6zbz9znMaJWcql8wg=
+	t=1795937271;
+	b=1GIX7jOTsa0QJxopTYVmh9+pQXWEEOmJ5SgGqpddSbg4OM7s7PCm+fn4m3BdI0t0jdIpSl
+	fT5j5aSeyk+HSVspbhCHtfyhKxst4kLMQqTyheAdpnyiRJ97DlNg+O8OKbF9QpwdYD+pEN
+	6VA8kYOZ610jQq3pXiMDSI/8y4LjhG8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795935673;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=/nxyLlhLJ93kL9oTFhm5f7fN9ls36IONQQMZokb3wCA=;
-	b=OmqR0kKeNUYay3Tv2EbvduzGAbrq6kfcP9+dfkDpXX2kiGVTBhw1zo8Ojwwxt4HjVi2czA
-	D2JuIfjFDPeq4tAiWyQwLe5KF0X+iy6y3opsyvz6nJkuY2Ukr1a/mTnE1lN/bCK0B3AB/v
-	G+QVOYuNY4s37vzib48fKYrV/+kTTN8=
+	s=arc-20220608; t=1795937271;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=yQ5GPXQWKBQ62gmzTwlyv27dABr3+XoYK3Dkgguhx1Q=;
+	b=Ds6g9XNz/fLdhm/p6cqULj963AuDcMMnLQ7zc8Rs8CapoKQ9JOfkT3ux3a7vWWyq40AJ91
+	ITZeAM1++0siiksmubP2VRIEHe+B9O3L9+nobNCCD04petrT4gVb4FlgX334dQdOA0FPrx
+	riMiHUT8YGn5SybsTlMMXdLJdjaMHFA=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=qq.com header.s=s201512 header.b=EIljq6UY;
-	dmarc=pass (policy=quarantine) header.from=qq.com;
-	spf=pass (imf04.hostedemail.com: domain of 847807867@qq.com designates 203.205.221.239 as permitted sender) smtp.mailfrom=847807867@qq.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795935661; bh=/nxyLlhLJ93kL9oTFhm5f7fN9ls36IONQQMZokb3wCA=;
-	h=From:To:Cc:Subject:Date;
-	b=EIljq6UY8WCa60PJZDEuGEx2rAzvucLMKrOMMKcPCxdrGCRLRRHnCV0CmzJbtTlnO
-	 OiJ7jeg2udDr54cF1z2zYTDSdBjWnilLPPVWkDI+2HnUjxmE5pSOtVCefTkLNcgLFb
-	 zodzjMCMAXuHpUCtjOSaakAPrtTkD+rCQF9FNndM=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 3B38EA4; Sun, 29 Nov 2026 15:00:59 +0800
-X-QQ-mid: xmsmtpt1795935659ti120defk
-Message-ID: <tencent_26261313EE14D2462CBFF2E64D2AB8226208@qq.com>
-X-QQ-XMAILINFO: MH5d/PVfwqP9TVmtJ4Lzf6vmHcombwcVwGep5kavS2trDFo6NWfoM0fnukLdrX
-	 aW27GKXlQmBCJ1QJIDY9RhmWXQJCac9bH13TyRqyhRG2Tt4tlobJtIhmik1k7F3NHlhaBROt3I37
-	 jCAzRt+jaie2LJ/kPKSqATtEmliY+FXqNIXPCGgM/WG3xhpE+jsXbuZ6D/DNcw1vGV7NoUv1R+ZE
-	 a7kGhWs2BvxlrtuOY8jKgnnVRcBWx4gSQ+MyXCcL6p4Er8tlFm0BWHYusu6+kxbI4pDti7TEdZgl
-	 uFTml+5VEf2GiicPz0ztvPtbCXOeDFQukI6nhNyXe7k0OJZhv97vwfVL1OcxXfbQsXJr11tqxIgj
-	 GEI3ZBKv38UM7B6pioSwva12LbgzYkY1QaN7T1Q+n8PWDr0Z6EVaBvzP5nmnkQSxMxO81g5xxWmc
-	 RbBXr88EDdh3IYCEKB4PQ0L/EnCpTKZK53jjJ2mq6ulFKmO4nE+GEsszS4wMfmEmk4sBWI1V1zmM
-	 YEhpDWbS1uCQlXyUTl2fhomm/PC+GvldnmjODs1vUu3T2SWApnNeMUi+qokPTWlQFU9Q3hrEVe4B
-	 lrTzgZfOFgHZ55mXeKDIjyfuEzgbU4w9mbJCsqOxUPOTHf1RvsDhRMtJwVgvQOsKZ488yF6hYUnF
-	 I7xSQUlz1hOH7gOMg3CYAOeWjz/QZCBeActF0h+JALJZHkedvDuMujkK4gzlqCwMOv8msccQI18q
-	 1KGwfOqco8sHKpkRpPEa1WQgr0ctzScM87wV8SocSYO0HJiPmFXsQX0/+y9OCM59ff4aUph5dmCa
-	 3obUd2Y6DGIu323j1I3Z24wMWY0dI6FSWHygDeOCriYE9Pw4r5t7Frkh5FNVoWpUr6QXwf1hATP7
-	 d7zGMRogFaOJ/5893FdFIt1sa8eszzX8BOs3TMCEfc8n/uACyxdsLGcin+9yy7qhLTQ1NnZwdPE7
-	 rAP4DTdm1vzI+WpUPxOT7wo2flT3PmCAhjk3t4MwRIEJLGi6tXtwIAXE34gzo2X9ge+KNecgmPu6
-	 mwAKXTUjZxstgk+rb6BPghXe40ai+bTEnrKgb141ybIfI4/rozXb3J9m7Amcs=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Shuai Liu <847807867@qq.com>
-To: willy@infradead.org,
-	linux-fsdevel@vger.kernel.org
-Cc: linux-mm@kvack.org,
-	elver@google.com,
-	syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH] xarray: add READ_ONCE() in xas_find_chunk()
-Date: Sun, 29 Nov 2026 15:01:00 +0800
-X-OQ-MSGID: <20261129070100.1012888-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 52C4940008
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="AI4J/Ibh";
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AC58942AC1;
+	Sun, 29 Nov 2026 07:27:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3F41F0089B;
+	Sun, 29 Nov 2026 07:27:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937270;
+	bh=yQ5GPXQWKBQ62gmzTwlyv27dABr3+XoYK3Dkgguhx1Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AI4J/IbhxzBkhybEE/acIKlHCc3mwIijN8HDLQHwZDtdGTd0UfhAUa1PCLct/wqH/
+	 PJ9O+WLrZS/GaPrn/Njze4I04Jh+0QsR4WjGpQWdnrIVGCr6IISprL5UBIhA3hAZUm
+	 qb7i8N6srQ84woW6uMrcLwLXIOh1WwVoDBUUYWEhrx9Ql6xCfSiTeH1MDyuPxKev8g
+	 9WEUqRdd/wVs6SKklx7A66Xbet9fPM5sJLy0i0Iks56jZV4GPOTi5aPitWrg7VP3No
+	 IfQGEjp3uxCiF2sJd46B+J251eEK61xwrS+e7JHxdV+uY7F+1RO7pRQeeNLNCBRQel
+	 56A7nLPSC8XqQ==
+Message-ID: <sashiko-outbox-239362@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] selftests/liveupdate: add seal-after-preserve kexec
+ test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Long Wei" <longwei27@huawei.com>, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org
+Cc: shuah@kernel.org, akpm@linux-foundation.org, linux-mm@kvack.org, kexec@lists.infradead.org, hewenliang4@huawei.com
+In-Reply-To: <20261128072444.1114964-3-longwei27@huawei.com>
+References: <20261128072444.1114964-1-longwei27@huawei.com>
+ <20261128072444.1114964-3-longwei27@huawei.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 07:27:49 +0000
 X-Rspam-User:
-X-Stat-Signature: e8aoqes1mfjoaio4nrjaawufkio9h16w
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1795935671-535798
-X-HE-Meta: U2FsdGVkX1+t7MUqBy5kbAT9jK4Wnzpd7noognIAPAEedOE1PPyYpatiFQU250ePsrJLUck1UsgYYignSHknXpQjYXyf9ZCNjcPcvUTtqn0ZAxphLfZhSL14aqHrqnQdkA3Jy6x5phN5ahwzOBxca4Sr7Oa0vJbwMWcy3gqRhhg0LmTJcUajmzlrl2aA4vR/JfKSMXuLiCVE062r/kh8HpVCfthTHzHvbt9WYtXHAvu2/FhkPG1XKD61NtlMPNRTfJIqy2ykv9Qfbtbinv45QgXRd85Q7UFNTdef/v4PjCg+bFzo0VvEbiZ21JpwKhlNelVACEP9VVS/E0RBAP7ScjIV7URv9HdqVxPRu0yWmXgF/mHRuFq2TW94pLhllob37Ou/AXQgaubRvAaL3q0dR/nSL+9R5o4lPujITOHlNQQVYVTgX6n43oR04nBZKkSEj6jvMqiZKZzE671gqJ1sDwdncxeW8z3CwuvRoseua8u/afY0k+U/tEcvrb/9PkdWpAVJa1jsd9MZ1Kbb5oQX+KH7zFtX1AWOJx+O7xKmhYH9yYj2RzX7UZaQSBj4wUWH2I9X4Ju7/DM6qwZhYpg1y6KZeuM+mhAgZeVbrCAFy6DdPSgmqwDWC0NNaM0UQiCxHWrwEv6CcLZzPJ47gUNOH0E6q6sspbFJ9HR25Ao5MpHM8lRwcHisvMBT03OhDTtejxEBflfs/4Dp1KpushOdGtv3o9Qye32xrvqfXQiepMkeL9rmKH890RP00A1vRF6NIR9PRDoTWE7LQDFGn8GcJKS/lxZhCnbxd1veRw7OWfgi60asnkLRa5xCooQmRn/4VEgabEccQmKk2NNJCd619+dxOr/xjvbNscGU45Nn7NunfedBt7PA9Q2MvVFwUlvT/S/aLeDPgcQ29b1y7Ja7AEwu/EDTIq7z4mEkyHkS8+AMfPClzKaoz+OEEE6up87gN47J039AHdlkRTc62P3
- f+aWA5/r
- y8ppg9sdPH2XSM7sFH+z5sRX3VOnycRC9J8HkrLkVIe2BHbsdkc0CbwBV6F6nS7ye/fPeUjwgS32KfY1GSH/O1EU3EWe73z7cQOwWqevSzYmAPiUB+wO0ox4XHB2j/bi8LXliYprGm8yALgBryqF7Dn3kMuwjzYXU34MZkcNSG94fZuu+vs5ZQL3DwYhX9IoyMRjA3HIi1M6Qe9pFeBGU1isib91+ufsHVtiVui56hOQ0mxiqxjwC3LS81ZzzOc34me+puJlKlzxUwjRokSvu7JehrFtkgzUCichUzgSsifHw7MqXxr6IqkpChHbuk4BpiJl4rdmVSj660CAHEF24CaMfMQGeesfSzUskks27Sg9NOWTQKsg74ntorYmtKDlDOZuGki4+whif2A2Q4kuqG4skKY7xwz73+ynK6In5FwZwKp4Zad3tFHxQ6tL0P5XVMgDWG/qfTgKzQU2FNJB6l3TD+CMlM+gfePX8nPom5kk5N34lzfrS53QLo7zn7UvVxKocXbFwE9YUaDsvRXu9mLCq9o53wKGR78mMVQPMgbAYR1xMWYKunyU4Lko+hbYUIxjauRInvJcoN3vnYTbBwLaJS20Y4lFj3NUJLqz51l7ncLao9kgRQ+l8v6WLx5NsiE71DK2S3TftY8dbL0Lqgx8nyci4PFKcKoUGmvkt1T5hF9L1I7YiM6+7CiaRqifc2ANLDUR6zaM3PezPx4o8+kM7h6XxJzXgpduE
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: BCED0C000B
+X-Stat-Signature: w11htm1z6gzgtkmd76qx3mkhk3jfccqa
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1795937271-716421
+X-HE-Meta: U2FsdGVkX1/+bTV+QF9rk03zq6sKzmZtAorzF+c47FrFmPlnvX3Zu/0TSzgjDhuxN0o/z0znuJU6tqFt7L+PFavqW/UpwsGnKuT8T3p2pJDzWoJtHuIYkMAhXNJ+7o3pLjS2kTpsDgnHeN1/w8tb6qeN3tfpq7mDO5dt8tq11wX3hyovfZPBpSX+BGAvHDJ+08aK8Pp8Wo38RWbKflLApVUMVqnyU7DBaBBoYkRZDZ31+OH7hasmhPm/jv9RatqY3dazVeMMf5D5gJsRU6bxCHc+I1elhkeMZvW476px1KQgShM+kGRxe3OoTIB6offnwOfQYVjI5TMPKXapJPiKG6ZqaiO3SVEAlak8Ay0sRSxHyJUbH1n4s4RKUAWofg7g1jW10YmVRlfwSOuPGH3/YmjzcjI3hZgihjd6nwDzZWGMZz2XfP66TvnmagRDinb5thgAblxs1CXtgqOhLQcT5Q4TLGB+EjtT+OU7+HtRwYxY6+JfdI/z/jjGtPaJDFDTdr3LWrmz0RuA9Rh5jJnpXb7aMXFxGty5CGrz76ZxDf2O0UZ8IYnS9FXw+C9/FIlhtWxXvp2Whgn0LGcC8OVfnPomJ7ourkTx5BQKUlUfRVYnv5MKS2e12XwIFbgcTytDl/PlVFAvrBt8C9wZNzKnW3gk+tVGEMMSFHkh97M43f+9T070c2uFCuBuemyLEK/xL8mgLCpvFDxKmpiB4XuXWu/dZ2VjWf0SeyX5gTAUQQ4aUyHet+OgGJ8uGqEYl/R7fQW310CmAgIfJryIufD9gC2Iz/UxYIYcRL/mlIAYtEFpPZC4SUrcxwQjlYXDR/v/7tRPZklCKggVBDiDIT9+7maEA4sNUfNV9XxdCY/HLdHx7xuze6KvIHaOjflnSPhds+j6UHl6pppFAFY/ZRh08QuDDZFR7E/2QDSyIUtp1BKMgUyiNYlMK0b0AzJrSHOFzV6x1KwTLoxgWslR/pw
+ THLIz3aM
+ uVBgFJS7QsMV0DeJFU03tI+bF2la7Wa9/xXsUuJ+3rtL8d2i0BXWaP7beQk8YdwlVLr0eWXc3IZbYL5dOybzJYV7YxTPtzvrQXA7D8k0SEJFTQf5Kyb5Br2ngVfDltv7LmaHqrowmAY1FNs/Xi7ByRhw0ZhkeXTTWbYpwXxqVVhNCNix7ZMKeBZlkvFC9LpUhlnMjPG8CswhC66M4NxMDbM5a4vasHaoqB3+fjhztTv3SeKFP+ImeoC3J67ZnMowDmx0URLJFRycozHZv+cCzRvW+Jro1KqZD4isBC/4y+dZnkPbRorji0DnAcSc+g0LCHve9z6ao5Uj6X+XtB/xq16kEXp/HHZoYuc92u35YHgrC4G7yw3wdYtQhU4zKSUG5L3lByPwUCghPxs8pYb65Jtne97MT6QGWndK2MAvQMG3wZI0191LFWxEvnjXIBQGCG6KKnuQ3EbHp+rImgCeuMDuHYJizcFM+L9yx1tqhqCLhpqtj20xKoXD4UHuFSqqflnidFxDvLavZcMQkFF9Y714sbh2Yq/ytFN92+MpYGIDETfyWJUvKtCMwygMdFKI3wJOS14jLMS5MofkKa+FoH31C6wio2MJFAdmJ1vhO4IehqcBQBqOa0xDGZff1UWTePL1JrDRh/kHxDyMLmjjJHyqfqXvqcAHyxy5WhyWFzVx/gXhragiGYz1El3DoSrJkmGyM0cAzaPShbQPX99ZkpnrPYVDQoIKy9yQTlzLiJjWGlRfJ4qJ6DPdVTFnLHbJHTSEqD3DGlww6vUzkH5GRoiP80Naele4vyHJJWKZJVrt5ivFGfFkPhx/a1Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,60 +92,53 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-xas_find_chunk() reads xa_node->marks with a plain dereference while
-concurrent xa_set_mark()/xa_clear_mark() writers use non-atomic
-__test_and_set_bit()/__test_and_clear_bit() under xa_lock. RCU readers
-in xa_find() -> xas_find_marked() -> xas_find_chunk() call this without
-xa_lock, so the plain read races with the locked non-atomic write.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/liveupdate: missing __NR_fcntl64 fallback in
+  LUO_FCNTL_NR
+--
 
-KCSAN flags this as a data race, and Marco Elver notes the failure
-scenario is worse than benign: the compiler can hoist *addr into a
-register on the reader. When a concurrent writer later clears a mark
-bit, the cached stale value causes xas_find_chunk() to keep returning
-the cleared offset. xas_find_marked() then loops forever looking for
-an entry at that offset under rcu_read_lock().
+commit b099e7f10e3cdd248ce57bd488ae708e0afbe3d7
+Author: Long Wei <longwei27@huawei.com>
 
-Load the marks word once via READ_ONCE(*addr) into a local variable,
-then do all bit operations on that snapshot. This silences KCSAN,
-forces a fresh load on each call, and prevents the compiler from
-caching the stale value across iterations.
+selftests/liveupdate: add seal-after-preserve kexec test
 
-Reported-by: syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
- include/linux/xarray.h | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This commit adds a kexec selftest that preserves an unsealed memfd, adds
+F_SEAL_GROW after preservation, and verifies that both the memfd contents
+and the seal survive across a kexec reboot.
 
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index be850174e802e..8c898b846bde8 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -1744,19 +1744,21 @@ static inline unsigned int xas_find_chunk(struct xa_state *xas, bool advance,
- {
- 	unsigned long *addr = xas->xa_node->marks[(__force unsigned)mark];
- 	unsigned int offset = xas->xa_offset;
-+	unsigned long marks;
- 
- 	if (advance)
- 		offset++;
-+	marks = READ_ONCE(*addr);
- 	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
- 		if (offset < XA_CHUNK_SIZE) {
--			unsigned long data = *addr & (~0UL << offset);
-+			unsigned long data = marks & (~0UL << offset);
- 			if (data)
- 				return __ffs(data);
- 		}
- 		return XA_CHUNK_SIZE;
- 	}
- 
--	return find_next_bit(addr, XA_CHUNK_SIZE, offset);
-+	return find_next_bit(&marks, XA_CHUNK_SIZE, offset);
- }
- 
- /**
--- 
-2.43.0
+> diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c=
+ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+> new file mode 100644
+> index 0000000000000..12e6731c9235a
+> --- /dev/null
+> +++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+> @@ -0,0 +1,170 @@
+[ ... ]
+> +/*
+> + * Prefer SYS_fcntl when the libc defines it (glibc, musl); fall back to
+> + * __NR_fcntl which is the only name nolibc provides.
+> + */
+> +#ifdef SYS_fcntl
+> +#define LUO_FCNTL_NR SYS_fcntl
+> +#else
+> +#define LUO_FCNTL_NR __NR_fcntl
+> +#endif
 
+[Severity: Medium]
+Does LUO_FCNTL_NR fail to compile on 32-bit architectures that use the
+generic syscall table?
+
+In include/uapi/asm-generic/unistd.h, __NR_fcntl is only defined when
+__BITS_PER_LONG =3D=3D 64; 32-bit targets such as riscv32 only define
+__NR_fcntl64 (and SYS_fcntl64 in libc), as seen in
+tools/include/nolibc/sys.h:_sys_dup2().  Without falling back to
+SYS_fcntl64 or __NR_fcntl64, building kselftests on those architectures
+fails with an undeclared __NR_fcntl identifier.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128072444.1114=
+964-1-longwei27@huawei.com?part=3D2
 
