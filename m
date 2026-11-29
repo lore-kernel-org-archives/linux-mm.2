@@ -1,84 +1,83 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91FF8606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18D19606A333
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 10:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+GgkX9G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azErJuvO
 Received: by kanga.kvack.org (Postfix)
-	id B1ECD6B05B2; Sun, 29 Nov 2026 05:28:05 -0500 (EST)
+	id 3AC416B05B3; Sun, 29 Nov 2026 05:32:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AF5396B05B5; Sun, 29 Nov 2026 05:28:05 -0500 (EST)
+	id 35D466B05B6; Sun, 29 Nov 2026 05:32:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A0DDE6B05B6; Sun, 29 Nov 2026 05:28:05 -0500 (EST)
+	id 24B9E6B05B7; Sun, 29 Nov 2026 05:32:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7A9676B05B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:28:05 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id ED45C1A05DD
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:28:04 +0000 (UTC)
-X-FDA: 85487781288.11.70557AB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 3507C4000B
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:28:03 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f+GgkX9G;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 02A686B05B3
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 05:32:32 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 81A408041E
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:32:32 +0000 (UTC)
+X-FDA: 85487792544.09.C9F292D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 9E981180003
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 10:32:30 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=azErJuvO;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795948083;
-	b=E7Htk6dw6S1y6fZ6YotlAReeIj8AFutBqHXQhqBg7yJkBTGk2yLKP4GCBgv8SN7pvDlHKG
-	eKNvywynS62T39I0x6ZGavbpsiW4vMTVsacN7BFLJrCtDVKxDeqADvhcJJQmqFQblf/RYI
-	djKdRMq4jp8zA8gIWiI7K7m2mbNotDI=
+	t=1795948350;
+	b=Rk5pXEJfVrC0MC768ET52zUuW/FvjUmxBuYdhk7iyfiYcJcREJNknNuUQy1kPfHq00XQQB
+	JEFKnNOnmrQ15R/SYu4G8ehPLUU59DAqEQkTlkbAzUQpe4S8nowDSP65e7SjepiarE/ore
+	k13n/nYgjb1pw0BswP3GyVNGXuf6jqE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795948083;
+	s=arc-20220608; t=1795948350;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s5Uz0cFMj4tDGkotXrR4oVAYBNhUCJA74TDEeuLCHQI=;
-	b=4rajueVYwz0JyJZPIK25mVTWyEv1XPTDXNCR+aTZwDlg501TmpCP8ht0kZBUPFtD9KBqeC
-	eYZ1q/9vWjLGXruT3rEJA/D0xV4LMwiP5g/0xJe+aGRsfnVfQeSdddmJD/VmoFEVrTZk6G
-	1kVAnReWnW7LXBKbQCT6khOR6FHkQMw=
+	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
+	b=nQ4MWv1EjONvywjb9ul9WIVUEDnWvGasB2GD9mT5wkm/nfOCE6g6O+G40k7vi0lVoIVLAF
+	DekavKZh64DTeG9ngi0Bo6VT4oYJLwa/PfwhwtViTbOzUeN84tEebvsF+fkOGMG0iQyDzs
+	CNjdHx/Fi3BTrrIbQFM/wmYVqi+1XD8=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f+GgkX9G;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=azErJuvO;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C9EB560E0A;
-	Sun, 29 Nov 2026 10:28:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73CA61F000C1;
-	Sun, 29 Nov 2026 10:27:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D568A438CB;
+	Sun, 29 Nov 2026 10:32:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1955F1F00896;
+	Sun, 29 Nov 2026 10:32:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948082;
-	bh=s5Uz0cFMj4tDGkotXrR4oVAYBNhUCJA74TDEeuLCHQI=;
+	s=k20260515; t=1795948349;
+	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=f+GgkX9G/v/G8Q70MY6uOIOeZAC58XP0eJUQRViVHESL28O//vW9pZ9BtsEy2G8VI
-	 gdf5cTsGnKpXJkFbcMIQ8jfcRQny17fSqWgbrW3GsZ5l5vDR5rFctvK9Exn7EKaHtP
-	 9CALK/Xl4Ky80V8UrnnOmAFYgS5jgJSIGD169nhLhTUdmjCLj0RkRMG4tRVIuYYT7I
-	 cdBrqkKZ5jVUqSF/MG0rB9tlMhDl3uOFoTHb1ipSnfmid6J0Yi3zV2xC9ZRKgBfyUl
-	 zWi9wc9ZCwA/6tfsfDI1wwC2jnFZF5Fa4jcwQJPunkVPrkHOEpEra3peb13iLdq3LH
-	 FjK3zBwTmVKvQ==
-Message-ID: <56cabcdc-a228-4e57-b8f2-8a007335a897@kernel.org>
-Date: Sun, 29 Nov 2026 11:27:50 +0100
+	b=azErJuvOZUdqG2Z791EZHO5nDvTgOXqCxnMw+WfLz4jwsLa1qfMWdLEx4CsWUuaO5
+	 XwFpMuRuk3TcsfTlaSuLw1bn9MFbHR2gbBQoP0cmLuzZ3cTarwovSsL4yyjOuW5YnL
+	 1/R5Yola3Edfw4+ioohBaeRbzhY9IxQz6U9P1mOE9ZSQf5n4A8Rs1txJBb4Nr3CMub
+	 F5ETgCdczW+epmokMG9GERAWQwj2Yuhl191nmIJQLylxioUZ+cWNinrONwZlDe45zT
+	 yGJ2d8EKk9NaTIS82XTIrKXjNyWZyeCJg7imkmJNdstXk5E43nVJumdtOB9nrc/F+j
+	 TK4xyhToNK20A==
+Message-ID: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
+Date: Sun, 29 Nov 2026 11:32:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm: free the swap slot of a dirty swapin folio
-To: Alexandre Ghiti <alex@ghiti.fr>, Andrew Morton
- <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org, Barry Song <baohua@kernel.org>,
- Kairui Song <kasong@tencent.com>, Chris Li <chrisl@kernel.org>,
- Nhat Pham <nphamcs@gmail.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Yosry Ahmed <yosry@kernel.org>, Chengming Zhou <chengming.zhou@linux.dev>,
- Baoquan He <baoquan.he@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>,
- Youngjun Park <youngjun.park@lge.com>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>
-References: <20261127142357.1112193-1-alex@ghiti.fr>
+Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
+To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
+ Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
+ <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261126053433.88531-1-namjain@linux.microsoft.com>
+ <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
+ <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -125,21 +124,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127142357.1112193-1-alex@ghiti.fr>
+In-Reply-To: <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: zftr1snzio43s51g56kphtnasez47kaz
+X-Rspamd-Queue-Id: 9E981180003
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Stat-Signature: p8zbauxzodzguwzt5aa9d5sx8itjb3au
-X-Rspamd-Queue-Id: 3507C4000B
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795948083-273244
-X-HE-Meta: U2FsdGVkX1+4vik5qOuQ8kqZxTf2IiENqBr188uzvrCmt+ve+p3yN26dLIuZYILXqlge6kr2+AIqDMEwNPScjXmnZR2VXrZU2f6u85q5GS8OMdKLsIjR7ZIhY4fhuu1S0juPNg4PsEwCcI8OTl3W7z5gkE+xp6Yr3iVtqi0enl/f6Z4tc5+0gkzsG/P/lyudUl5tHHGS712M4VbWwFEExhocmRsRwc+Ln69WZzpZYSf6tpVBkUTVYhkiCvhk0bjBvfte8YGTWsun5wlGUkdgoc1pXDIeHZ5hYamDpf5u3XTiaVFF0H4aLnKnznN/RmlI9XrWzFikRD4fTDOseuAkRXymK2V3BUUS+Y9V3VH6ylSpAxe7kmjLs0vhZQND9+GX3EOMUsTcJZmj9OCLJEVZXysiPSHUyR3ba3muFhCT15oTa/KBVsaHvMx3e5oejlLLIM05g+UeKLFnCEkwqz9mpAuteGm1CvqKKAvfCZZziOkqDiHEkA8tzkEzC03N51zUAulc583bCKb9N/RL8tzm3oIi/i0hY3IEtVDOoVbW2e8kOEcLXASC4c589QcrZ5CvP8yU19UDdNS/6zB+pSQjryuxVsblbdmUFyUtwD64xxiy4TOWhxmhW5eyd5kwKUESX4OVd7fhKjqf2qM7D/uWD58g3Wn7V9txWMcRCaheE0fSxxbR30BnAVyCfvPRw9/xxNM0aSiK0rQAk8PCwqf1PPOXXIKEkfRR8lWU2OZb/fhuVJV1ymxKR6nIq8ny3wJcADRno3K8p61ls5hAJly9Il4w3a4BzASW9WCo7fpkqCeDmOW8LaIAlzAwWzc5oMLhJkf58B3D2qYoFLAQTnhN6/2eHIGXJxu/g7PWZymKnrY0mkChXm60QdU+Q1TKgel2hlVBTEHAdefESJxZDeNpUv+RElEcKjR3imchI9oQX3oSMZPj6A8+6XDsMZDvqq6rZf3+K5K90efOnxlnLRq
- gOFybfLr
- YUgyUbqVwnU4vO2QZo/k8GANJCGPdOAdgUBXP11dU9ZuECcZlTsl0GTSIFk0drFj5w8mDWEDFTVeCOnGgH8LGaVZg1q/tghy2Ivj+8ePMj6T329M6Gx4O924NbTHiSf6wgEwnwAAuvoM3p25zMTr3cLVt2bKxHQTNenDpTNZNk4+27mJgpfpJgXgkrGjnZcXOy2Bb91zXrzuUQm6sH/hZguWKmWBf3PeDFWPuAr9Lgcu6JwmSJdC58ldvRWYvYAvxeT07FUfJUsIrUs+uK0vRzUT7Los08LRlw6w6fewIUtw6Gp3GEF2k2QWS4H2jUoUYVohNarqOJj08w+3KiWIyJ2x5PnuHN/RnzLHROms6zfeJ1Z8BwE8neQz/XLspLzWiC9ExFY0t40MCZoIuUh0PZOdZfSfZm879RkiZjeRsZ9fKQNankOu57vugQ8aweeBojyiglBE+8sc/ZTDOfU4dX27o6oBxbRFk0fk9FDWZ8HZm+2l8s6FaJCDyuuCb6ECp01u6
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1795948350-396170
+X-HE-Meta: U2FsdGVkX1+AE9VG26WJtV6UO1G0RgdHc0qCm0GOjs7gQbNeal9RV8gxcH41OoQH5PkilZuUZxNGlFyer5ds1IpG0IHtSxa5NCvDBiGF2cR2pk1uCZpckd196K/0dpoJv9ogrrrkJlbsT6aMiyJ06zbpg5HJQ/lwTpb6MnL4diJyNW6IyVqL0TvFkzHLHmXT0NbjqLlgj8s8VPFE8M75gHtDQAkjqdmkzSu/hQhnr845/ECzCiwXkvuLS43nbDLzch1cM8Jve92bFSloqIsvEEVzphQL7kCLUVyQLOwZeY2Rnylazw8FxcUP5iTTzL+fgns9fkYGIdy8762RRUenCZVapsjqgmSqYPTODtJ6pUQ3kihfTdFsbt0i6AfNeNm/mViVOMZD2hZJvZijK5b5n2Ln3MI7FNIvF/aCLsklE2UlksHqfe3pgd/p3wOEYLDmm6Qfpv5BsF4C2lYSlJ6NmKSN5y8ykJJjCPaVPzLPZY/jZoru6xL+OD06HgtDVG74eOj7di0gllNMz8h28iHwVF2ustU0EmlGk8X1bTR8FcF8Aw9I6ZH0ZqEDqno1KYuZQcDm6oQrzmmskmB6DF53lUB4Zn3/8HrzOP9x7p6xr2hI7vDCQrDOVHB/QEPzZG2UuCyH4S1d5yJTJKk8DXUG2sfx+Atnhap686oUHUtYqB6ANxW4/Nd7r26KX/wQ0q51HZd8VCKFpZz6SlMJhHUt1L0AdLVNGS+5Q3C2bOXbcZykwiICbf7OS6xHM51RYXeu73+9hryX+O7Sh4m1EtYBYJ9LcPGeiEZY81mD/wWXPll/sN7z0Wuik4At0MS7k32Hljb9dstjCQ1jbhHQSDpj4CYbc+mQWp4UVLvFtpVf8ax4pSWBNW+7rGdqq/apex9vVWfjWdnVjQr2qLoo17xprseooCN8yH95tMmRdZQVPlItT7MeIj/ysNLimprWRrtVJOr3iZFVYeQtNMAHpxb
+ k/o0+FCT
+ L5fkTIRGxA13ZHeyZzIC8E6ThHXHnTB47qV98EsQ1FNMF6WGF3zpLNze97I8U+G919QqSY6szh/7jl9prNFqGm0hogV45ybSxUh0IzuALpMV40KRqZD/x/uXzerL4EUT6XZtRel+pBtp3qRlKUHBvMRnq61wyXKZZuK1/GSgH7NpwqA1HB/WEpVsuNQlpd1OYv7lixjHgpR9rIxhyt5hdPCUjveAJl+EqYBYYk7nOU+ArZK+hryzkGbh6jH9znd0XHfcC1wzcgwOjCEeoTM+bZxU0+7OY9wyxB0BZiIt+a4RG7ZYCXOEFkTQCh9t28uVN0DDwRaxlM66dCgZJAmu7xfApfwG1t4xdFlMdzZyfOZXrRR4awpBXkWfRfbHPWmdA8hlE05Zh+WR4xdHW2iGfXaegLzWH9d/yhRVrynWLC6CFN7vALx2o8ruErVyeTETjtTcB96/LrRNORdfQwm1LXQC0jUF2Mvf1/EdMHNMpKVn12nuzC3xqUh9hGOh+cMwiRWhpWFfC7sX6ZBV2B4/BqtIt52hbBKcqFOqed8bEE5ovihasbIesptSUGM1M40DTcfmo/JkuO9toXSQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,62 +148,130 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 15:23, Alexandre Ghiti wrote:
-> do_swap_page() frees the swap cache of an exclusive folio on a write
-> fault only. But when the folio is already dirty, the copy in its swap
-> slot is stale: the slot only reserves swap space until the folio is
-> reclaimed again or its owner exits, and the folio has to be written out
-> again anyway.
+On 11/27/26 05:05, Naman Jain wrote:
 > 
-> The common case is zswap: zswap_load() drops its compressed copy and
-> dirties the folio, so every zswap read fault leaves such a folio behind.
-> Without zswap, it only happens when reclaim bailed out after adding the
-> folio to the swap cache but before writing it out, or when the swap
-> write failed.
 > 
-> Such folios add up, and they are expensive to free at exit: on a large
-> production workload, the exit time doubled when zswap was enabled. A
-> third of the increase comes from the folios left in the swap cache,
-> each costing about 3x a resident page to tear down; the rest comes from
-> freeing the zswap entries.
+> On 11/26/2026 6:42 PM, David Hildenbrand (Arm) wrote:
+>> On 11/26/26 06:34, Naman Jain wrote:
+>>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+>>> in a single bio") made bio_add_page() reject pages from different
+>>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+>>> with compatible DMA mapping requirements.
+>>>
+>>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+>>> compatible zone device pages") allows these pages in separate bvecs.
+>>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+>>> prevents physically contiguous bvecs from different pgmaps from being
+>>> merged into one segment.
+>>>
+>>> But direct I/O now fills a bio using iov_iter_extract_bvecs(), which
+>>> retained the original restriction and bypasses bio_add_page().
+>>> For a non-atomic request handled by a single bio, only the data before
+>>> the pgmap boundary is submitted. The rest is not transferred, and the
+>>> request completes with fewer bytes than requested.
+>>>
+>>> Fix this by moving zone_device_pages_compatible() from blk.h to
+>>> memremap.h and using it in iov_iter_extract_bvecs(). This allows
+>>> compatible pages to be added as separate bvecs without relaxing the
+>>> same-pgmap requirement for PCI P2PDMA.
+>>>
+>>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+>>> Cc: stable@vger.kernel.org
+>>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+>>> ---
+>>>   block/blk.h              | 19 -------------------
+>>>   include/linux/memremap.h | 19 +++++++++++++++++++
+>>>   lib/iov_iter.c           |  3 ++-
+>>>   3 files changed, 21 insertions(+), 20 deletions(-)
+>>>
+>>> diff --git a/block/blk.h b/block/blk.h
+>>> index 50abfd9328861..460c064f1d1b0 100644
+>>> --- a/block/blk.h
+>>> +++ b/block/blk.h
+>>> @@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
+>>>   	return true;
+>>>   }
+>>>   
+>>> -/*
+>>> - * Check if two pages from potentially different zone device pgmaps can
+>>> - * coexist as separate bvec entries in the same bio.
+>>> - *
+>>> - * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+>>> - * state from the first segment and applies it to all subsequent segments, so
+>>> - * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+>>> - *
+>>> - * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+>>> - * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>>> - */
+>>> -static inline bool zone_device_pages_compatible(const struct page *a,
+>>> -						const struct page *b)
+>>> -{
+>>> -	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
+>>> -		return zone_device_pages_have_same_pgmap(a, b);
+>>> -	return true;
+>>> -}
+>>> -
+>>>   static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
+>>>   		struct bio_vec *bprv, unsigned int offset)
+>>>   {
+>>> diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+>>> index c8a4979d4c780..a1d447a847990 100644
+>>> --- a/include/linux/memremap.h
+>>> +++ b/include/linux/memremap.h
+>>> @@ -202,6 +202,25 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
+>>>   		folio_is_pci_p2pdma(page_folio(page));
+>>>   }
+>>>   
+>>> +/*
+>>> + * Check if two pages from potentially different zone device pgmaps can
+>>> + * coexist as separate bvec entries in the same bio.
+>>> + *
+>>> + * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+>>> + * state from the first segment and applies it to all subsequent segments, so
+>>> + * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+>>> + *
+>>> + * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+>>> + * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>>> + */
+>>>
+>>
+>> Can you convert this to proper kernel doc while at it?
+>>
+>> Also this should all be working on folios instead of pages. But that will need a
+>> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
+>>
 > 
-> So free the swap cache of a dirty folio as well: folio_free_swap() only
-> releases the slot once no other page table references it. The only cost
-> is a new slot allocation on the folio's next reclaim, which write faults
-> already pay.
+> IIUC, you want me to change this comment to kernel doc, something like this.
 > 
-> On the production workload, this patch removed that third: the exit time
-> decreased by about 15%. On a simple microbenchmark, 4 GiB of anonymous
-> memory in a memcg pushed to swap, read back, then SIGKILLed in a QEMU
-> guest (mean +- stddev of 9 runs):
+> /**
+>   * zone_device_pages_compatible() - Check if pages can share a bio
+>   * @a: First page
+>   * @b: Second page
+>   *
+>   * Check if two pages from potentially different zone device pgmaps can
+>   * coexist as separate bvec entries in the same bio.
+>   *
+>   * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
+>   * mapping state from the first segment and applies it to all subsequent
+>   * segments, so P2PDMA pages from different pgmaps must not be mixed in
+>   * the same bio.
+>   *
+>   * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
+>   * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>   *
+>   * Return: %true if the pages can coexist as separate bvec entries in the
+>   * same bio, otherwise %false.
+>   */
 > 
->                      base            patched
->   exit time    989 +- 24 ms       502 +- 28 ms   (-49%)
-> 
-> The cost is paid by folios that keep cycling between zswap and memory:
-> each reclaim allocates a new slot and adds the folio to the swap cache
-> again. On a kernel build in a 600 MiB memcg (-j4, defconfig), this is
-> not measurable (mean +- stddev of 5 runs on bare metal):
-> 
->                        base            patched
->   time (s)        592.4 +- 1.1      592.4 +- 0.9    (+0.0%)
->   sys (s)         256.6 +- 1.5      257.5 +- 1.4    (+0.3%)
-> 
-> In the worst case, random reads over 4 GiB of anonymous memory in a
-> 3 GiB memcg, so that about half the reads are zswap read faults and the
-> task spends all its time in the kernel, throughput drops by 1.1-1.4%
-> (mean +- stddev of 5 runs on bare metal):
-> 
->                        base            patched
->   reads/s, 1 thread   37310 +- 182     36889 +- 77     (-1.1%)
->   reads/s, 8 threads 291937 +- 802    287954 +- 373    (-1.4%)
-> 
-> Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
-> ---
+> I can do that in next version. Thanks.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I'll wait for more review before picking this up.
+Yeah, can we rename the function while moving it? in bio.h the "bio" context was
+quite clear. In memremap.h it's a bit weird.
+
+If this is all about bios, I'd squeeze that into the filename and make it
+clearer for *what* they are compatible.
+
 
 -- 
 Cheers,
