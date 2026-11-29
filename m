@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80BF2606A31C
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 16:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B80F6606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 16:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agy1MfKv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLiDUacN
 Received: by kanga.kvack.org (Postfix)
-	id 1EEB66B05B1; Sun, 29 Nov 2026 11:25:20 -0500 (EST)
+	id 522CB6B05B2; Sun, 29 Nov 2026 11:25:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0DB036B05B2; Sun, 29 Nov 2026 11:25:20 -0500 (EST)
+	id 4D34F6B05B3; Sun, 29 Nov 2026 11:25:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EE4A16B05B3; Sun, 29 Nov 2026 11:25:19 -0500 (EST)
+	id 40F826B05B4; Sun, 29 Nov 2026 11:25:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B03026B05B1
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 11:25:19 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2E73D1C40D7
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:25:19 +0000 (UTC)
-X-FDA: 85488681558.09.2B150DE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 58EF3C000A
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:25:17 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=agy1MfKv;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D54406B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 11:25:22 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B40C180875
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:25:20 +0000 (UTC)
+X-FDA: 85488681600.25.EDD0AD1
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 0B14F80009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 16:25:18 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DLiDUacN;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795969517;
-	b=8Ky2nTX5QoW5izb0fHmmMHoDE713DQgqvQ1HH1zHzr+RKBpq2h7HbqG/eJg64m1CLpDIL/
-	JCjhKPMJ5KP+Nj6lkQys6CYBGXJ7FVS+eQHjXNunQ/G92f7RMlnGyBPAvIlKqG5xcl3Pc+
-	4jBvCgAnPxaURh5kA1HSAGwKxokFuyo=
+	t=1795969519;
+	b=QoGEzVvw1foX6v9ZyUBonNqRGjMf+SMFX3lVvup6UlogIcFGNn68dbI4Knv/Wx5Y4/QfXq
+	gooaNqIXXQZYLsOhg8JwshRh9h7qPUXo8PhPTGTmn5pp+8ychw7S+D3hku3QjcaCti2nCS
+	WkKKeqXuzBDdcMyHHlyS1cnPtB6peIg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795969517;
+	s=arc-20220608; t=1795969519;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yrdxx25UgRaDfmJO0J0ewGeDWEKMaIvttudBnUzz5NQ=;
-	b=djio1WwGf4JBIrXHSciR6tbon9b3bvboa4+sKnX43cCxm7ZI+eeDVaFcUvNZuqBek1LXlw
-	ICOs/6k+h2qqpKnKXZZOquKKpNRrJ03K2/VY1lOiKOvXn9ER/HZZVQaQsDoDdEQaelkP6f
-	EAMlSlEfFnAWmLBSW4+6tNdTUF6Mdoc=
+	bh=tRlOtm+e5qNp8TsYaRaPfeRp2PPY7k5OX8657hZxSEE=;
+	b=FYPfDvdoUar2lGBg292NyZCj4ngTNU+O1ZdmSmuK0wMgTk7iMvGvTYGkW7t8NNIIeybtZG
+	dGlmXlRqCBhPeLh7MAG/7gVMSBBh1j1NXn9Ajk9sj0xddNmiXXGeTLU2XQ0LlxbrCIFkNT
+	iKUq6EbOq0ameXyaARFQ9dh8Z2g8loQ=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=agy1MfKv;
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DLiDUacN;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7AD63430D3;
+	by tor.source.kernel.org (Postfix) with ESMTP id 9EE956147B;
+	Sun, 29 Nov 2026 16:25:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7351F00897;
 	Sun, 29 Nov 2026 16:25:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E10C71F000C1;
-	Sun, 29 Nov 2026 16:25:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795969516;
-	bh=yrdxx25UgRaDfmJO0J0ewGeDWEKMaIvttudBnUzz5NQ=;
+	s=k20260515; t=1795969518;
+	bh=tRlOtm+e5qNp8TsYaRaPfeRp2PPY7k5OX8657hZxSEE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=agy1MfKvFnXpCU0ipCYv9GTu/Rh6+VAYE2CsBih4KfD5nyLRSaCF1kB8mmopGzlDS
-	 qeLCGp4BmO+nM5SQrvHMLiaUQuU8XuGUJeJWPtZOaPDpzOewqS8rKWEwgdZT4UdUO6
-	 CGCjUqnu438TVI+oanHCDeIypLZauFhP+YSqO6qwvAUmUAywyIcLwFk2/wnRoUu9Wv
-	 F/5HFjfoKHEaKQk4kk83+nttz9QgeG1sb51QBydUf4QkTePYuoRJkh9vXMDrtRZ3L+
-	 H3N7e8ebWn369ixs7At2A5tGZ2LHnRWpeNLV49wB5Ab3HNPetc4hYulEX2pbftqhL/
-	 +msvVUFxV9rOA==
+	b=DLiDUacNBw3cIFHiYliXZ4V03K+rrH27yCUcJK0RtxBa01RyNlw260YABK218hRRQ
+	 qMsbE3tyBQgWYLrmdN6KDmAZnpmsTX7J21BQ6h7Tl3IQDVfJ+ZCskh7oNzRXnwwpAA
+	 n1v0M2JvZu+cTNoHE+aWBUxSbxTOdF7TgAe7ymqSxhU/uD4A7iKhXVW9wA9L6YKPZ6
+	 1xc1XM0S8+q/lBXTPVJqZdxY2GjsF4LRucPQxlUCCyi3IH8Z5lCvYW9J5UQ/Nsb1OX
+	 DGbdqw/Jw2q0BFRJw1eyfATQibkY4heIHaHg3gBqbZJa6IExQ89aI5v+pMuK/mg+ML
+	 DVgBED1wFylww==
 From: Mike Rapoport <rppt@kernel.org>
-Date: Sun, 29 Nov 2026 18:25:07 +0200
-Subject: [PATCH 1/2] mm/userfaultfd: account memory allocated for unmap
- events
+Date: Sun, 29 Nov 2026 18:25:08 +0200
+Subject: [PATCH 2/2] mm/userfaultfd: drop fork context reference outside
+ event_wqh.lock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes-uffd-fork-acct-v1-1-f39cc449d92c@kernel.org>
+Message-Id: <20261129-fixes-uffd-fork-acct-v1-2-f39cc449d92c@kernel.org>
 References: <20261129-fixes-uffd-fork-acct-v1-0-f39cc449d92c@kernel.org>
 In-Reply-To: <20261129-fixes-uffd-fork-acct-v1-0-f39cc449d92c@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -77,18 +77,18 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: Chris Mason <mason@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
  Peter Xu <peterx@redhat.com>, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 0B14F80009
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 58EF3C000A
-X-Stat-Signature: 1syhwz3w18ydbwdhieiwmaq17b48aw8c
+X-Stat-Signature: k54nzr5n6bqsj4p3cg4pejr3nbi6azhc
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795969517-918696
-X-HE-Meta: U2FsdGVkX181VcA0AFPGQg962zVmLlNvGfU11/9QZb21kxZmvPr3TTdd3Hmq1IHbkpgtWFW/hghdiPBmM4g24smW7ou0xut7QNXTfQb0Dq5XuZBuAEu8JZDCIVaxoAVkBdKQq6AdWxoXFwturm7Wn20XKkqFjlGG0nV2F4Kkzl2WA62Pl6HK+8YRFOUd7nkedmfhmDByK2VbJwede3PcLDIcB+0eOZhhS2cBhEXNVr6hBvzPrGoPI7QGIT3Mgw6+Mvg9vQvuMSuu2EaX0ZiaBtJDTaO55Hws3U6kJ3tfpcxV60mKEcDikL9Cc1yinbjejLzXn/NxQ26sliTG4Drj56HkysJXKPGtyTooHqrmlm8u24YNpYEN9uml96tZjWIs4MY1zIGuF7pF3WgekD1QaOY5cQuYiyI2MmIVqqFGQBP/A5V/yNyv81QJMynnP3pbGs8g9gEVzMbhVZUCPtD1WhizMq3c1V4D/B46C66RDIDdHPYzNqMBfmyrhUoXCTboi8Q0U673fS03LU38WoV7iKbQxX7lxopdVkomeaCo34kP1RWWP+JklzS/sztXBmCtyWXoqeTQfPoiloo9ijUMstNq6h+4hIEOnoAcs72lUb1xP62/dtfnw5YQFVcc8wvMrDMbhG2aBdsATKiXZe14l1kdUVomSX+aqaELT64fd4z7hz43SEaDGuIa0G8tJzkac5Fveag7BE3PmY5td1X358d1GZi5YzQdTS0hIxKSnpDYXu+D6T7C07Tc0+xEazjYxKGcJtRKbJC6NsDosY3Jy/2Y6NSyu2MTJ48m0gDAb6QVLd4D/0Bqre3XsI+RW7SLLhhb9Q5VAlYWqAiSH/IR831MbhJ52Nsxd9yrqED3nbTnLyIMpQx7tjAU8Q2LW68fAOs7O+uOSKZO3yB4xxDQtHo18bLLeFhQIBVmI63hOVopPi0TyLsOZ960Glj40GtYEuv8/bCxFZJlDS/jN45
- B2Xeb37h
- H/6F093hmf6kGe3B/4ewOllShcjW/CKLxDjE8DMgwKcDLgxPA7HpqiaoIEQ7i/uXyxqCmxJoZv1UuziGQwDE9dAbdeAj8M4vgP0yp5piya6KKfXljvZADU2yZ3sYJmGG/pJMkFwDug10z83AQXWpIV7vWWGDOTX+qEGHCgxauEtx36voJCR2miwZP9FwRuEEK2+rlLU4OsgUe9FtayBPWoJNaESxeFnvADTe6tGepycHxGg6Qq9iMg6/jKyHDs3cCcZqPo52FvuL8ZrPXmhFAp8yMgchc/NwFHdSKY6GNgIazqbQVX+5KnzQjQi9LX6EvlM1U5zqOP5wdP+ip9J05x+FwdpPZoHBHeOhhxnUVxcWf5nZ/2hqRNf9syEDLBMRgzg2Twq5k+PPkbdzkvYcL/rFi86/pgmLAhJhbAORnmN59fufGf5OCHIIsXKDavodWgOEVlNbdvT7PxC2WwzuycW0ttA==
+X-HE-Tag: 1795969518-970085
+X-HE-Meta: U2FsdGVkX1+0nmPqPLP/wBIpA5LwSCdVp8pzlIb/DGU37hX6cdFkzIJ+FVY/LgBMRw5yMGkPgqksOIoyahsaBVng6GF8Ad19OSU+PxH74EvbssEaCSXhpl+gexxR2BVz2vYKRzhavdshln1H2lamMv6m7kX4ot+Xr8jRBLGPNY6Qu7ZlCyA2beCeYpwYlptaoPF+JNuy4uxCywI/UVIU0rfXkJoxY/D2oL9DE6PKSVIb207wTWZFZK9PhBdfTAaPgCMd48AMT93IM42pKt5eqkZHtttmDw82BBprG3x3zBqLLqJBDZkvZmJ6oQQJKVHfg9axQxoep5ngAu0F47pU/wSDQbjsEnBD4I7i9hXtnx2s7gPdJN2lOwwnTtzkeAQF6B/V3c2HyfrB7p/D9tR7JkKdFjF7pIoMCXF7z+Ct728Ri/abW0ZHQbuh1ZUgmP4A1Kgphvk5K0+JJkPTbaAGP6XwKuLGv/oHDgaBggqgxWzWgiMr03p0lNNa89qxMUnPTnjzI1p0NBn9Ha/zPN/4YAzN4fUlicWK1iYLMGf1bZa3TAbBWJqcs3SbcH1fptzftAiZ3I6ncT4h1LLdFCW6ExlpPE5RF+HaGXuqLqfRuTHKSniIMGz6/dO3I+1WzjENEq8eoueEQN3uxqqzYF3XNQLDQ6HajtUNINWsY96ZnO1Lpn6rvthhwSOKAmc50CQhYXR8TOrOA+lWUxPYolaeSrnwXTIXWflhjrY+fGOC6xXW1ze5twsCG3JIWoGBCcf77VM2F8IFiZKwlU0ORExvNbU60Cu7PdyjrFLXGARXZ15isDMx/Cg8mgiKCMQyKxv4clnSWlO7zSAyYkdJ7damzLHUmaIP9fg6gDIAZ6O8AQgwCrjdCCNXLRrcrbOfvFMtNnWgDkOWphfHodpevloypeo2Wq/IK1j0Ko5xa1Sg42NCkOQblkMwnB/UoSLXRFx+0Rz2+lqKVUraRcw+mnQ
+ n2qHsASc
+ /A9FNF8+rJIT9KDCaWojfb+iVJmn1S0mYYwlY5DSfpuSenl0WeqQmL9yZjFKa4UvKOl/j8gCfouXLTs0cGbOlmJXk/L3zLRch5tnViq2eTEZ7tZ7LIH7qvu3JgjKgIamyhg/gKMGL8d32pXsIy2v+ev/o6qRkZlbZ7Cg4DHcb9c/uxDdnAl5cgJ1wX5PGr0growaety7YIhiRLyeXKMdRUW59LAW50I2Ou1YOaLieaYqgbRtBGkOScWp+1Hp6839wUm2+xZMGmSXfTB6eXfLJLREPih44yI7rSzpUiNYfro9OysEfGQ6KxrMXrK89IoZ9tkkTgHNmFRDFuQg3g3q3SfcjH5k2fpBhPEOYz3lzkixTvpc9cJKVcmwytmX7qC3tvrumgErQoZjDD8OOD3oBQjQUDuokexzPVyiVFvAlYKKnrCrRHpje91O/DpWXOFI6jp7jJKI9B61lQY+d52h3/RNxGhW1WW8XrYO5ThJuirrSORhC2NeSumZnjWKpF9pbWefQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,44 +99,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chris Mason <mason@kernel.org>
 
-When memory registered with UFFD_FEATURE_EVENT_UNMAP is unmapped,
-userfaultfd_unmap_prep() allocates a small structure for each userfaultfd
-context that should be notified. These structures are usually freed only
-after the monitor reads the events, so userspace controls how many of them
-are allocated and how long they stay around.
+When userfaultfd_ctx_read() handles UFFD_EVENT_FORK, it takes a temporary
+reference to the userfaultfd context of the child and drops it with
+event_wqh.lock held and interrupts disabled.
 
-They are allocated with GFP_KERNEL, so this memory is not charged to any
-memory cgroup and memory cgroup limits don't apply to it.
+If the forking task is killed and userfaultfd_ctx_read() fails to create a
+file descriptor for the new context, this may be the last reference to that
+context. The context, in turn, may hold the last reference to the mm_struct
+of the child. Dropping it also frees the pgd, and x86 takes pgd_lock, which
+is not IRQ-safe, to remove the pgd from pgd_list.
 
-Use GFP_KERNEL_ACCOUNT to charge this memory to the memory cgroup of the
-task that does the unmap.
+This can deadlock with __split_large_page(), which calls flush_tlb_all()
+with pgd_lock held. Unless the CPU supports INVLPGB, flush_tlb_all() sends
+IPIs and waits for all CPUs, but the CPU running userfaultfd_ctx_read()
+spins on pgd_lock with interrupts disabled.
 
-When the memory cgroup reaches its limit, the allocation can now trigger
-reclaim or the OOM killer there. If the charge fails, it is handled in the
-same way as any other failure of this allocation.
+There is also a possible deadlock with aio. When free_ioctx_users() cancels
+poll requests, it can take fd_wqh.lock in softirq context. event_wqh.lock
+nests inside fd_wqh.lock, so all the locks taken under event_wqh.lock must
+be IRQ-safe.
 
-Fixes: 897ab3e0c49e ("userfaultfd: non-cooperative: add event for memory unmaps")
+The stars have to align for any of this to happen, but it's easy to avoid.
+
+Drop the reference after releasing event_wqh.lock, just like
+userfaultfd_event_wait_completion() does.
+
+Fixes: bfe4037e722e ("aio: implement IOCB_CMD_POLL")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 [rppt: rewrote the changelog]
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/userfaultfd.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/userfaultfd.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 15ad69ec2fc0..2ed520c36f71 100644
+index 2ed520c36f71..25c24424a5e0 100644
 --- a/mm/userfaultfd.c
 +++ b/mm/userfaultfd.c
-@@ -3264,7 +3264,7 @@ int userfaultfd_unmap_prep(struct vm_area_struct *vma, unsigned long start,
- 	    has_unmap_ctx(ctx, unmaps, start, end))
- 		return 0;
+@@ -3547,12 +3547,6 @@ static ssize_t userfaultfd_ctx_read(struct userfaultfd_ctx *ctx, int no_wait,
+ 		ret = resolve_userfault_fork(fork_nctx, inode, msg);
+ 		spin_lock_irq(&ctx->event_wqh.lock);
+ 		if (!list_empty(&fork_event)) {
+-			/*
+-			 * The fork thread didn't abort, so we can
+-			 * drop the temporary refcount.
+-			 */
+-			userfaultfd_ctx_put(fork_nctx);
+-
+ 			uwq = list_first_entry(&fork_event,
+ 					       typeof(*uwq),
+ 					       wq.entry);
+@@ -3588,10 +3582,17 @@ static ssize_t userfaultfd_ctx_read(struct userfaultfd_ctx *ctx, int no_wait,
+ 			 * it succeeded we'll hold it because the new
+ 			 * uffd references it.
+ 			 */
+-			if (ret)
+-				userfaultfd_ctx_put(fork_nctx);
++			if (!ret)
++				fork_nctx = NULL;
+ 		}
+ 		spin_unlock_irq(&ctx->event_wqh.lock);
++
++		/*
++		 * Drop the temporary refcount unlocked, it can be the
++		 * last one and free the child mm.
++		 */
++		if (fork_nctx)
++			userfaultfd_ctx_put(fork_nctx);
+ 	}
  
--	unmap_ctx = kzalloc_obj(*unmap_ctx);
-+	unmap_ctx = kzalloc_obj(*unmap_ctx, GFP_KERNEL_ACCOUNT);
- 	if (!unmap_ctx)
- 		return -ENOMEM;
- 
+ 	return ret;
 
 -- 
 2.53.0
