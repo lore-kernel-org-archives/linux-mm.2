@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9AC9606A680
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEB58606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 18:26:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=MIkHtVLq
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rdpDs+s9
 Received: by kanga.kvack.org (Postfix)
-	id 0B2E56B05BB; Sun, 29 Nov 2026 13:26:11 -0500 (EST)
+	id 0DB576B05BD; Sun, 29 Nov 2026 13:26:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 08B816B05BC; Sun, 29 Nov 2026 13:26:11 -0500 (EST)
+	id 0B2E96B05BF; Sun, 29 Nov 2026 13:26:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EBBAB6B05BD; Sun, 29 Nov 2026 13:26:10 -0500 (EST)
+	id F12446B05BD; Sun, 29 Nov 2026 13:26:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B38146B05BB
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:26:10 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id EEE594088F
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:26:09 +0000 (UTC)
-X-FDA: 85488986058.09.9E4C4A3
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
-	by imf12.hostedemail.com (Postfix) with ESMTP id B16C940009
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:26:07 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=MIkHtVLq;
-	spf=pass (imf12.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 44.246.77.92 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de";
-	dmarc=pass (policy=quarantine) header.from=amazon.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id CA7056B05BD
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 13:26:42 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5B0DD160895
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:26:42 +0000 (UTC)
+X-FDA: 85488987444.24.FF33A5C
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 2DB09C0009
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 18:26:39 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=rdpDs+s9;
+	dmarc=pass (policy=quarantine) header.from=amazon.com;
+	spf=pass (imf22.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 52.26.1.71 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795976768;
-	b=ZXF2kmKyw6VVYz29stTP/GSKO7pGQPoJxwJhc2I9obdlbqlu+nJONEFz3aXQ5eG+3U/5t7
-	viyhy+Vr9HiqXCOiDo8+NIcorEFH5TEJ8pvy2MuO204AZSAUONRyfc+sHwUDiHHZfIPJhJ
-	hlGsKR1qMQD0Ch2XrQhwlJIbXNTSTos=
+	t=1795976800;
+	b=ERRP5zH+Gm4Uyg/WHKFI/J/GOEqdtDa/Su3xkZMYznZ0DZC79jaXPNl6mW9dkJfXt5IWtu
+	GQ9YGwZGIHkvYkhMwFsD3D+owym7tlbWUjQHfcAp2aMjYGaWq6GeZm4jqqPyugGb57zYJU
+	b8FbysT3vNs545h5jpjFQV9GrXtlK1c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795976768;
+	s=arc-20220608; t=1795976800;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xa/Bq6jq9zqEwFicGzHc9DwYx55a+r2GfXTdMQg1ZvY=;
-	b=2EjLyZAvAt9f3zuLMLD/aAdOynyFqOP0rt6J3NmrCLrK/ZeGvSZc36hrSS1rkYJDgzhzKV
-	w+KG76RXwtwXvhWPfO1SdgmXGq9JRvbBWa0qSFgJz2hgszZ2cyC4/Qlw49fWfX0XcY26U9
-	KU9C7RgmAY4SgEefwglDEssBLYG9w7E=
+	bh=7o+or8w+7dGdRlf2BK3Xkfbb0vwtYl/vdJSVwVE8snw=;
+	b=Ep4EdgxkatLM49zsiQ/6axrCrDVop6LuqK867mU264jjoGd0tfyTMsuZXkGWLQtUDX8FVR
+	JMh0MIYVSygKoYBEXQJcnbjn0lHdIRSxGLJooEIxsFISV3S6PRnBdrXfV53Z6P9JO9/AlM
+	l7U/FWklNOdF9D50SO2vxEJaPF24gzg=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=MIkHtVLq;
-	spf=pass (imf12.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 44.246.77.92 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de";
-	dmarc=pass (policy=quarantine) header.from=amazon.com
+	imf22.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=rdpDs+s9;
+	dmarc=pass (policy=quarantine) header.from=amazon.com;
+	spf=pass (imf22.hostedemail.com: domain of "prvs=786c6b92e=graf@amazon.de" designates 52.26.1.71 as permitted sender) smtp.mailfrom="prvs=786c6b92e=graf@amazon.de"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795976767; x=1827512767;
+  t=1795976800; x=1827512800;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=xa/Bq6jq9zqEwFicGzHc9DwYx55a+r2GfXTdMQg1ZvY=;
-  b=MIkHtVLqEXC06xx+z8iOSqiAYoG7/59hTV+6J8GoYmTlWr9aL5mfQisg
-   Mg1diKg4rTRAOHmgL6BpfXBu5Y4BioLF6GBePLPoBxlHdH2m/zXAVb+fy
-   mpPB8W74m/76Cozv7Gh1WnlfJbNcyKvYMjDCnrxtJTiEd2m20rSoVfYe6
-   vBEpFpdb1EB0+HRZwA8/sHKzs/+Ooi4PG41ha0BWR+pxfK7fl2FPGEzGp
-   yBi/GRN6QiPh5TXV8tC1ST6xeICRrMhxaD0y0slsOeaWW+9QUlGaLw0m4
-   EJjXPLGx2Q4aoH+dvqpW/CoXg2bZxn8l7PgjouT560RkdafpOQa95TT8W
-   A==;
-X-CSE-ConnectionGUID: QoS62T5fSBCyWK/5l8PDYQ==
-X-CSE-MsgGUID: 3SUyUlCeSeSmzkdHZwoDmA==
+  bh=7o+or8w+7dGdRlf2BK3Xkfbb0vwtYl/vdJSVwVE8snw=;
+  b=rdpDs+s9GYM1uFb3VXKuKLnFxQM8kxjxxfdyqFbgAc1Hj70/PJDOoJNG
+   Br/EHe8EQDRODVK2Wa+dpzP7aej73jXTrh1Fbhg4R6vE7e3byX5ZvII65
+   zfGvZkxBSbyUTeevXjCVGrXj6UBejVMBFQXLFbDmFdZUC7wT2cgKG8HBE
+   96stAmfrQqhZKbwPAcqmYcEpfESNTpxMw6VfInJFbmxurU4LqOaUhzfJn
+   5NKUFaPqTDU5qnpPo+ldKW8QCamuGbPJlprGbZZ1QpbuAFABOB04Q7a2p
+   8QhQDRQ5/9VJ3eQcuTW66UztnQvHCd9fKJHBrbrI1RBctRAwCxg0xGPMw
+   w==;
+X-CSE-ConnectionGUID: HkD/Hy77QgeDZ50MsnsWpw==
+X-CSE-MsgGUID: g3DVQ4A1SW2DZGlMWKVtaw==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35371081"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:26:04 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:2346]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
- id 2c7b6034-d97a-45aa-ae9e-b889b1eb32a7; Sun, 29 Nov 2026 18:26:04 +0000 (UTC)
-X-Farcaster-Flow-ID: 2c7b6034-d97a-45aa-ae9e-b889b1eb32a7
+   d="scan'208";a="35472699"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:26:39 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:17042]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
+ id 5ddf7b3e-c9fb-42a2-8c77-8015bf86282e; Sun, 29 Nov 2026 18:26:38 +0000 (UTC)
+X-Farcaster-Flow-ID: 5ddf7b3e-c9fb-42a2-8c77-8015bf86282e
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:26:03 +0000
+ Sun, 29 Nov 2026 18:26:38 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:26:00 +0000
+ Sun, 29 Nov 2026 18:26:35 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 07/23] nitro_enclaves: Stop sending commands to a broken device
-Date: Sun, 29 Nov 2026 18:21:36 +0000
-Message-ID: <6a29782085adb4a42be80d861f746d5fa1d14933.1795965038.git.graf@amazon.com>
+Subject: [PATCH v2 08/23] nitro_enclaves: Set up the device state before requesting its interrupts
+Date: Sun, 29 Nov 2026 18:21:37 +0000
+Message-ID: <6996fdeee2f5acda5c1a07f1d97cc83af9b6f0a3.1795965038.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Rspamd-Queue-Id: 2DB09C0009
+X-Stat-Signature: 9chwwfejcjwh9obppsboqfaz3yqr1q56
 X-Rspam-User:
-X-Rspamd-Queue-Id: B16C940009
-X-Stat-Signature: sjaous86ycxm85xnnr6o9cyek8whege5
-X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1795976767-277785
-X-HE-Meta: U2FsdGVkX1/I13FS5sgbsZHygT/mT2TX521epgr79H6qVhcGr0WUiZ6Svn6ON6vbShtL2yj7c8uBOYbNJGER8co5USKsEXDOFB+CzMPXeJaPC7rBp+qymvb6aQO9mzzjLyYQRJBZSlkCasw5R6/yI27Qkujc6cVp8Qqn7CkYcmYiuoFHe5jxGzjcj4fI1vRf5mGV4HAhLzdSSUAnP3VFYUdXS4Xb0k8nLO0gYelfM6tAyqRC9606ipRvVRdnUWgc8OLoOHkmp2x6s70Pgy62yDtivjbYXbClxW1BGl2VdWySNgYf4DRT1d7dBaMsHF8NOevuIt95U3blh4rqzeIkcfBa7B72A91liEyBe7H9VpdxfqfDh4Vw9vgYFESMZVCYXqpj95PZtGhlE1V+IbId0ZzJJACUUNGwSn6WDkt0IsEVyhedJMgQO2eAIDisRSqbm8qinsdFbggV0KE7m4iJhkPpcc9rOoEAFhZdnbMXoAtZOpuEXy6O935vqSO5UKHM43CwwxAdNuJSYkOAzkLCUGeoe+KJ7XCywKMO55H3fn2QTW2IA2J8/88kiAz+qe/Dp1+Xxjt2dyBJbUyLwd5v8BCLNyLcv4gbeFm/Mn1dfAX+TKKnG7kL13rco3jk5zY675LFGyJvuJ3nhr8uyH70Wx0L9kfcyIkNEmiIA4kJShHMA3kPphj7ChwtKlXSbE9/Gsvj6pXiTFDAFgFfeXwJiRJO96a66f5jl5yuDnsqNM01apvbHQs3/ryYECpu5EQmHNbe5kBB2b/qGyv56vNuL3Z6g6/8rhPLLYIG+3+jSfl6jhxgnvr6BHNXSP/VI+fWMbjyfNrAEie59REsi9inwK6k76GhtRky0Q6drsdP8MlJDsp0L0KNDLBgFxzvr2/JgrWYiLJMk2awaydA9Iz7o/OV7K06A/KB91H6+6Wqc1+LOmIumFPyDfPxRRjc1gvKhyx2Hm6EgWSgG1QwwJF
- BPBhzWKJ
- dnvDM8hpKTJNAlKfTZhg1+5HTZSBILA5B1Q3zzzqVwzG8ps8DnnSMz28j2ScnC7P+N+BAO79D2vkJQma4Xbj9Jxr697y8lb7JWIx3PgxHZgEYiM57ms5yipzvRxGvwODNWP0DjdkYjPNqt6LzNGQedzaiNcvNoEAENdD12Dq1qU0kbAWuJ2n9rkkOwVex+5/SFqWyYU+kkj8XWd8ogkoXv683kHRefpZu+YrVDojcuz2ZRuc8A0vS5l22BsdJlnrqTVM5gvkXp/CVS7LZkh45wg88Y8kLnQfSFc0IknFztVz8Hl61ZPdr89qA/BBN46Fh9gI1o+t1Ko49B5QJ6J9MuLlkfSWjCB4/M+ZbJQIhpoaEWgnKGX3i06ilW5HvzbP7/E0cO60NJTfCIhFzbA+JSMHY47qG5Nnb9c9TUcOBUSebZji3Qy1ygpNwY8NJphQ6HIZtDCuEGFvQssxP8KUVR+6DucFNgkLAyVAS7ABlVFnqPuHcC8bQS3tuLIOG0R27P5X3HysRa0N1w0334V2j5GFcO52lzZ0XcShiviXlAixlXLT/HTcSoL6V603NY+bqqVdhPGbw7xkYKK0Mufiwp3Vnyg+B1PGOWJaUhDxQvNG1ZIKVoHZWQL0dSEWI3/kc5Ll73fE6BVRp8oKEjA0kp7X36zf3vmkd8TBvo9kI/eyKMqTx/RzK5VOqrQ6x1MA97w0kT/cNrxkW9msFYeDlZr2Eo+rsmSkY6CliuhkmyRf0J+RoDIdfZkPqHRNiC2X5Ghdfcln+u19FZzYXv7Lb+hXV+0zBo/8pEFFaoogceqSRXPBTumhXPRoL9PsXN7v4SUiBTqryJOG8Yce/nez3XM5yFx59lZ1Nn7QFxHm0VkEfcuiUAySrw9QXB3iRAtYOIMCIKQzkX3DrO4IVAtyrbqhJw843iWc2nZELY2B5aaydgP0=
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1795976799-556228
+X-HE-Meta: U2FsdGVkX1/mK7vewbNLimNm+rJOcmleP52XlUJcYBXCN1TwU9les+2UVy6zAg87BLc+Gg9XhtRu+cTdwFs1hyOkyoBEOOGapkIRjNAx4kbYzRaSb+Cn9CY8VaqJSF1DKopu/uPAvPR91wQkgHoO6esmvBnuJ0g6Q7sb7JzZY+EyWqvPgbcKqqb4czJNrBYtrxlLm4J/uuy7sHHy4Qzpl8yPvTpYKtzuzFICBoMO9rCDb1Oy5346PjUVzcI1QBQJdVWalEI+D1z7OsQgnYFjZFaV2mFw91IODgYUCj7GWjaYRPWBt8ECReu88RvyMAKCQAu3n+7egQpv6e7zyI0RfCuwH2iafkyltRdReyfeMei+wNwOK+iUobz/FCV91GQVgBugh3t4UjkVo7mYCHW0XGTw3ueMeDJAoVAZkppxB5tx/qnt0G4Zmb8kBS4sfA6Nz18jnSxadpB1a5O4sAdchjFifwzYVogVVWTXL8PMhyOdSQiFudyYpLwOYPq6UNKGbetQ0h6wWz/R8BiLsk9Q8cQizURqi2Zq1mGV2uhFEx4Zm8DaEv58Too3P5PRNQRyqE7xRoUJV0lSaF1f+a8TzYYOMIVD6phZNROihQJM6tHkTMElmZsIq/dHMFKuBdRbjKc4b24aETQ+kGYTSgiGUtb7DNIQ1gl7Xq8uN0ekIgeP/iIyy8FgpG6cgmS6q9WApYGZAuj1zq2GlLkQumOFhSq014a/+IwV1x6uKFIk/IgsHz+sGbPfBQPRTCBGjjFhhhn4+iwgZjUNjycQxmUebysp1kYodNdU1svnMXDcM3V2WVIpYYQc0mK1DCbK2eG0H2jaLnvCPwLPit+Ok9PbI+PLj/jXUSFhyUr2qC98btyLCcLMa5IFMp7HVXgrlNrebkXkEZ+Sdpv7cAZos8SadbzQT3bZ6gzl07RsUVztqbpudf2kwAt1XzOMm/oynBhQDMuUX0slc2b/IdDVPXv
+ v4k6uzFx
+ tSsHEf/RNBpjffOPueUO0HwQWi2yNEEMIvQLfHQ6aLF6gf2ZayaQDFbqLAPnCMicHy9MFkrxjyCUypJEPVfB6yTs+BcbLoF9d1XGnaubt7I3ZHLPgzZcHMLiQTj8l7D5nWdbaqMw3o4uafnRXZHEJXrdfYcRsAC9obF4/ai2RHmMsKv2wZa7uMGKuW2Pox7/5ZZX0JAiqthBgcsr+1QS6pVpSM+GLFKyA51zN+WDXC/0cuaCgbn29C4UqO1Q+yEKhCqAQUUYjGdqfd8P66Ggx77kQpVuHjMQdK1v++P6TPGeYSp2tK7qUxJnYbqBY18w6Ox+YriesXs8K1qbsVl8sSdO1WnSVNxJDzF2tK1NjxNMQPQCuHKLbCTFvIUw4UECtryNRhLAvHeYDW26JiSeMruMFTfQYtAwLvgR9yhhiZ6Ca5QLhIFRd+j2r420bArui3TQpniRT8ObKyY+d5tivxySXtmzETStyRKlCxqkn9e0REDrjVUsXqneZIy+zelLMgkGfedL+bcxOfLpS2YByvA6E25Z/arvnHQGULH7pBjFnyo1gNTMlYHpwcfgWYN4bQFfqNnxJ92ynXgmt4JdtfG0ZNZ2YgPCb27lfCNwNdkAej3NJWQQKU2A+hkm2HJptBnb/FxYjWArYu5k4nZWHMyXGiMciZNYEvrzRuYfKHmdKSxPsMkx9NsINwicljApzzVywHshqeEX00e0eiA/o7m6OpSqW6XiE0JzT/Qg9yeJQwnKfCxLjHHqpU6MrMKwPUYlaRV0NRK8bIPEtW47aXJgoQBSroR/ecg4kgzug0SkdEO+fLcTVXvS0WDecQzEqXwjd7BwirDQ+/ICucz+deqiRgvcQ836Ng6M7VGl1W6jVLEwkTis4FXK3QPU3NP+lx1KjaHZkgVKBaqbQP7YnrwRNdbYja9Q6s5hRTLx7nduD91ePSYPbfykjnUVkWJhOJ/km
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,205 +124,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Nitro Enclaves device always answers quickly to its commands. Consider
-it broken if it does not reply to a command within 120s. Except for
-STOP/FREE commands which legitimately may take longer because the
-hypervisor performs cleanup work that may take some time. For those,
-use a 10 minute timeout.
+A nitro_enclaves device left enabled by a previous kernel, for example
+before a kdump capture kernel binds it, may raise an interrupt as soon
+as the driver requests its MSI-X vectors. ne_pci_probe() requests them
+before it initialises the reply wait queue, the enclave list and the
+mutexes the handlers use, so such an interrupt oopses the kernel while
+it binds the device.
 
-Rework the request handler logic to enforce these limits. But still keep
-processes killable during that time. Except for stop commands, which
-are used as part of the slot shutdown sequence and have to block.
+Initialise those fields ahead of ne_setup_msix(). ne_devs.ne_pci_dev
+stays beside misc_register(), because setting it publishes the device to
+the ioctl paths.
 
-If a STOP/FREE command failed to respond in time (10 minutes), the
-device is clearly broken. Switch to a mode then where it no longer
-accepts any new commands.
-
+Fixes: ad2b6980d0d3 ("nitro_enclaves: Handle PCI device command requests")
+Cc: stable@vger.kernel.org
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 20 ++-----
- drivers/virt/nitro_enclaves/ne_pci_dev.c  | 63 ++++++++++++++++++-----
- drivers/virt/nitro_enclaves/ne_pci_dev.h  |  4 ++
- 3 files changed, 59 insertions(+), 28 deletions(-)
+v1 -> v2:
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index b94c300b92e06..45ed6c3d89fdb 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -1500,29 +1500,17 @@ static int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
- 		rc = ne_do_request(pdev, ENCLAVE_STOP,
- 				   &enclave_stop_request, sizeof(enclave_stop_request),
- 				   &cmd_reply, sizeof(cmd_reply));
--		if (rc < 0) {
--			dev_err_ratelimited(ne_misc_dev.this_device,
--					    "Error in enclave stop [rc=%d]\n", rc);
--
-+		if (rc < 0)
- 			return rc;
--		}
- 
- 		memset(&cmd_reply, 0, sizeof(cmd_reply));
- 	}
- 
- 	slot_free_req.slot_uid = ne_enclave->slot_uid;
- 
--	rc = ne_do_request(pdev, SLOT_FREE,
--			   &slot_free_req, sizeof(slot_free_req),
--			   &cmd_reply, sizeof(cmd_reply));
--	if (rc < 0) {
--		dev_err_ratelimited(ne_misc_dev.this_device,
--				    "Error in slot free [rc=%d]\n", rc);
--
--		return rc;
--	}
--
--	return 0;
-+	return ne_do_request(pdev, SLOT_FREE,
-+			     &slot_free_req, sizeof(slot_free_req),
-+			     &cmd_reply, sizeof(cmd_reply));
- }
- 
- /**
+  - Add the Fixes: tag and Cc: stable (Sashiko)
+
+ drivers/virt/nitro_enclaves/ne_pci_dev.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
 diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 199c3c7f8c42e..70fda4d29891f 100644
+index 70fda4d29891f..d2c430d10758f 100644
 --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -46,9 +46,10 @@
- #define NE_CMD_RETRY_TOTAL_MSECS	(40000) /* 40 sec */
+@@ -620,6 +620,13 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
  
- /**
-- * NE_FREE_TIMEOUT_MSECS - How long after a first -EAGAIN ENCLAVE_STOP and
-- *			   SLOT_FREE may still go out. Scrubbing a large enclave
-- *			   can take minutes.
-+ * NE_FREE_TIMEOUT_MSECS - How long the driver waits for the reply to
-+ *			   ENCLAVE_STOP or SLOT_FREE, and how long after a first
-+ *			   -EAGAIN it sends either again. Scrubbing a large
-+ *			   enclave can take minutes.
-  */
- #define NE_FREE_TIMEOUT_MSECS		(600000) /* 10 min */
+ 	pci_set_drvdata(pdev, ne_pci_dev);
  
-@@ -98,13 +99,14 @@ static void ne_retrieve_reply(struct pci_dev *pdev, struct ne_pci_dev_cmd_reply
- /**
-  * ne_wait_for_reply() - Wait for a reply of a PCI device command.
-  * @pdev:	PCI device for which a reply is waited.
-+ * @timeout_msecs:	How long to wait for the reply.
-  *
-  * Context: Process context. This function is called with the ne_pci_dev mutex held.
-  * Return:
-  * * 0 on success.
-  * * Negative return value on failure.
-  */
--static int ne_wait_for_reply(struct pci_dev *pdev)
-+static int ne_wait_for_reply(struct pci_dev *pdev, unsigned int timeout_msecs)
- {
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
- 	int rc = -EINVAL;
-@@ -112,10 +114,13 @@ static int ne_wait_for_reply(struct pci_dev *pdev)
- 	/*
- 	 * TODO: Update to _interruptible and handle interrupted wait event
- 	 * e.g. -ERESTARTSYS, incoming signals + update timeout, if needed.
-+	 *
-+	 * A slot that is being scrubbed holds the reply for minutes, which is
-+	 * no hung task, so wait idle.
- 	 */
--	rc = wait_event_timeout(ne_pci_dev->cmd_reply_wait_q,
--				atomic_read(&ne_pci_dev->cmd_reply_avail) != 0,
--				msecs_to_jiffies(NE_DEFAULT_TIMEOUT_MSECS));
-+	rc = wait_event_idle_timeout(ne_pci_dev->cmd_reply_wait_q,
-+				     atomic_read(&ne_pci_dev->cmd_reply_avail) != 0,
-+				     msecs_to_jiffies(timeout_msecs));
- 	if (!rc)
- 		return -ETIMEDOUT;
- 
-@@ -179,9 +184,23 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
- retry:
- 	/*
- 	 * Use this mutex so that the PCI device handles one command request at
--	 * a time.
-+	 * a time. A slot being freed can hold it for minutes, so let a task
-+	 * that waits for it be killed, unless the task frees a slot itself:
-+	 * release has to do that for a process that is being killed too.
- 	 */
--	mutex_lock(&ne_pci_dev->pci_dev_mutex);
-+	if (ne_cmd_frees_slot(cmd_type)) {
-+		mutex_lock(&ne_pci_dev->pci_dev_mutex);
-+	} else {
-+		rc = mutex_lock_killable(&ne_pci_dev->pci_dev_mutex);
-+		if (rc)
-+			return rc;
-+	}
++	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
++	init_waitqueue_head(&ne_pci_dev->cmd_reply_wait_q);
++	INIT_LIST_HEAD(&ne_pci_dev->enclaves_list);
++	mutex_init(&ne_pci_dev->enclaves_list_mutex);
++	mutex_init(&ne_pci_dev->pci_dev_mutex);
++	ne_pci_dev->pdev = pdev;
 +
-+	if (ne_pci_dev->failed) {
-+		rc = -ENODEV;
-+
-+		goto unlock_mutex;
-+	}
- 
- 	if (deadline && time_after_eq(jiffies, deadline)) {
- 		dev_err_ratelimited(&pdev->dev,
-@@ -197,10 +216,18 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
- 
- 	ne_submit_request(pdev, cmd_type, cmd_request, cmd_request_size);
- 
--	rc = ne_wait_for_reply(pdev);
-+	rc = ne_wait_for_reply(pdev, ne_cmd_frees_slot(cmd_type) ?
-+				     NE_FREE_TIMEOUT_MSECS :
-+				     NE_DEFAULT_TIMEOUT_MSECS);
+ 	rc = ne_setup_msix(pdev);
  	if (rc < 0) {
--		dev_err_ratelimited(&pdev->dev, "Error in wait for reply for cmd type=%u [rc=%d]\n",
--				    cmd_type, rc);
-+		/*
-+		 * A reply does not name the command it answers, so a reply that
-+		 * comes after this would be read as the answer to the next one.
-+		 */
-+		ne_pci_dev->failed = true;
-+
-+		dev_err(&pdev->dev, "No reply for cmd type=%u, not sending more cmds\n",
-+			cmd_type);
- 
- 		goto unlock_mutex;
+ 		dev_err(&pdev->dev, "Error in pci dev msix setup [rc=%d]\n", rc);
+@@ -636,13 +643,6 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto teardown_msix;
  	}
-@@ -242,6 +269,18 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
- 	rc = 0;
  
- unlock_mutex:
-+	/*
-+	 * A device that does not stop or free a slot leaves the driver unable
-+	 * to tell what the slot still uses, so treat it like one that did not
-+	 * answer.
-+	 */
-+	if (rc < 0 && !ne_pci_dev->failed && ne_cmd_frees_slot(cmd_type)) {
-+		ne_pci_dev->failed = true;
-+
-+		dev_err(&pdev->dev, "Slot not freed, cmd type=%u [rc=%d], not sending more cmds\n",
-+			cmd_type, rc);
-+	}
-+
- 	mutex_unlock(&ne_pci_dev->pci_dev_mutex);
+-	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
+-	init_waitqueue_head(&ne_pci_dev->cmd_reply_wait_q);
+-	INIT_LIST_HEAD(&ne_pci_dev->enclaves_list);
+-	mutex_init(&ne_pci_dev->enclaves_list_mutex);
+-	mutex_init(&ne_pci_dev->pci_dev_mutex);
+-	ne_pci_dev->pdev = pdev;
+-
+ 	ne_devs.ne_pci_dev = ne_pci_dev;
  
- 	return rc;
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 6e9f28971a4e0..19e129d14a3a0 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -279,6 +279,9 @@ struct ne_pci_dev_cmd_reply {
-  * struct ne_pci_dev - Nitro Enclaves (NE) PCI device.
-  * @cmd_reply_avail:		Variable set if a reply has been sent by the
-  *				PCI device.
-+ * @failed:			A command got no reply in time, or the device did
-+ *				not stop or free a slot. No command is sent to
-+ *				the device after that.
-  * @cmd_reply_wait_q:		Wait queue for handling command reply from the
-  *				PCI device.
-  * @enclaves_list:		List of the enclaves managed by the PCI device.
-@@ -294,6 +297,7 @@ struct ne_pci_dev_cmd_reply {
-  */
- struct ne_pci_dev {
- 	atomic_t		cmd_reply_avail;
-+	bool			failed;
- 	wait_queue_head_t	cmd_reply_wait_q;
- 	struct list_head	enclaves_list;
- 	struct mutex		enclaves_list_mutex;
+ 	rc = misc_register(ne_devs.ne_misc_dev);
 -- 
 2.47.1
 
