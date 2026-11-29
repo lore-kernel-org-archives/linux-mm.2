@@ -1,130 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1DE4606A686
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 09:14:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CC81606A31C
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 09:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ingeniumdigital.com header.i=@ingeniumdigital.com header.a=rsa-sha256 header.s=google header.b=DSB/aFIY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cO+7FeHp
 Received: by kanga.kvack.org (Postfix)
-	id CA51A6B05B0; Sun, 29 Nov 2026 04:14:50 -0500 (EST)
+	id 39C586B05B0; Sun, 29 Nov 2026 04:44:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C55856B05B1; Sun, 29 Nov 2026 04:14:50 -0500 (EST)
+	id 325AF6B05B1; Sun, 29 Nov 2026 04:44:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B6E8A6B05B3; Sun, 29 Nov 2026 04:14:50 -0500 (EST)
+	id 1ED9B6B05B2; Sun, 29 Nov 2026 04:44:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 901A16B05B0
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 04:14:50 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1A27A140565
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 09:14:50 +0000 (UTC)
-X-FDA: 85487596740.19.D2D1BB3
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 05E8F80004
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 09:14:47 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=ingeniumdigital.com header.s=google header.b="DSB/aFIY";
-	dmarc=none;
-	spf=pass (imf02.hostedemail.com: domain of david@ingeniumdigital.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=david@ingeniumdigital.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EAD8B6B05B0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 04:44:12 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 6FFC6C0537
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 09:44:12 +0000 (UTC)
+X-FDA: 85487670744.20.AD7A3C8
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id C0BA220002
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 09:44:10 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cO+7FeHp;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795943688;
-	b=H+w7uV1+/CuROgHte2CeIiDZ5CI1NNsm8q5P2AdpG2Fmp+t8Q/qsA5xHH4fCyPUi3vbgVZ
-	oPooMR7/Bdj9XbKjdREawJi6H1fcxVaYk5jD9AnI2BzW93rQVVkBzDW4QxLCFaGSfBP+8f
-	SIOjAWa2FhmmyihoypN6n8p2VJ+QDLg=
+	t=1795945450;
+	b=iTK33iLfJHM/XbMQQJSdPPzu/KtBwCZ/E7GjgN7C9QJwngObdpvWCX3GdJgH0Rbud+Fpmh
+	BPEq+FwqzTsoFNvlkD2VjfPuSninOlkIZoPN7nN26zyF8MmHJaQqVpdMk6+UGTlPSgXZUt
+	kcmUYkEoGN4o5+Z1j9PhrYVvrkylWrk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795943688;
+	s=arc-20220608; t=1795945450;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=It8B+x80W/Q4h45QFehD6P0NALbSAyr5/GjV43PIxGs=;
-	b=dhHoGDQxr547P+40Rv5mR0gkcokvYCYDb5cTH7Zvi9TcbFfhlJi5xXNJNuvt1JPZ7Et8YN
-	RhaXLU/H3Nh4HOfSBHWVTJFG1+dm5nhrz1GndPdF6nIIDgKB0Wg92tBs5j0pkYNYCbhkwJ
-	YE0bStk83Y9f4O2DN0gYjx9z8HUKbtQ=
+	bh=/gJ3/KYwQIccGCEkwqOOp4/qL3uKYGb4xChcwrqC74A=;
+	b=4JbK1+qxmU3SfV9AhG8wfx7C8rr4zb4jDqenU+rfckxkyP0N5b8yAiSQLmV/w5atXEQHDj
+	3lCbunkKiXQ5naN5YUrsvJTGJ90yJyVOdZehGO7L0UpwIY+jIFWLFt3rzDxwcLFFumxwG3
+	eeZNAwUMDiw8vKNHBe5V8XjuREhasTg=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=ingeniumdigital.com header.s=google header.b="DSB/aFIY";
-	dmarc=none;
-	spf=pass (imf02.hostedemail.com: domain of david@ingeniumdigital.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=david@ingeniumdigital.com
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8a06cc097c7so5706439b3a.0
-        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 01:14:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ingeniumdigital.com; s=google; t=1795943687; x=1796548487; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=It8B+x80W/Q4h45QFehD6P0NALbSAyr5/GjV43PIxGs=;
-        b=DSB/aFIYYdzeuG/xxUxutXpiHkyp3qPqsSMEwu7b6y7X5jAyZT1pNoXEdNc14lBmuD
-         wFfXI0gdTvSUyRPjx20nabtLrlzAx0NGMD/IbLSXvn2PsIFAXwI9gyuZM9+tBeVdmm/8
-         gSyTP/gykA6kkh4Wgdh3HghW6l/y7ag3lmFnfgFFfrxqMYT08Tdy4pDvc26Z692xImy9
-         dwWoq05wWX6CYc1g9KWznHDJT+E3SPKuLLERAosKl7V9R5h6hf31yl7K+IB5UwGqCXBv
-         w1WCY7mIOrx+Cg1N/tJ2Z4dVSvqrLSzdG/4vccgcnCJxPKwZFunfq/+jDiyYoo0lnF2Z
-         u3DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795943687; x=1796548487;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=It8B+x80W/Q4h45QFehD6P0NALbSAyr5/GjV43PIxGs=;
-        b=NoWAoh1hC882GEVDm/4FoYJjvrOy+K3tyxiVm0sV+kgptdk+MykUc8BpEbNjYnbmuS
-         vbbyKMPzLbjj+RxM0S0q1dRylbdsARJENn5BRI1ArnDLYXjqVwAb0oWKntyr3QDDgPIH
-         3itg/8+mfp2ywClFf2qlCLaD4J2NyVzqxBd4WE0uD4cd25ddtTaemr/58J1CL87bKo3s
-         0xG5rV0nxeZ7voheIQy5oozsLwVnoY4sA+SLrMMitW6PE90cAKqa/W4vbXUlexGHJLJI
-         s/9I2mVRULAS9A1ybuROfSR/Xg9nYPb31gY6MHcPyvZoSLoJyXXvZurGoXvEaaxiSr5w
-         UicQ==
-X-Forwarded-Encrypted: i=1; AL+hErG+B4YipI+4tUvKrWbiokfEVCIcdZPoYJ6FyC334Bc6r2x1W4Utdw/Xsk+l1lFRsGTgdRwRjfxFMQ==@kvack.org
-X-Gm-Message-State: APuU4Z+RLEGb5p1AOGwEB59IdcaFS7UU8LWPRKjeHlLLxpj1ZxnxHsVX
-	gpzl7IOq3Lnz23uj6PZZ0m7RLkIhBdcB5YXO8ZOZkdybiT0zeon/QfPy+uWYZOyzpw==
-X-Gm-Gg: AZFdTZcVn6FRJDkssOKwK/QO4zFTZyBHJq43LIRnOhN8FbJOHDhUbyRVuqjSob+L3Eg
-	h7SdVw2z1fgflYhTEZxPZ5flVSoVdZL39dei1Pz88NixULMNsz+fBmeRZR30+sOCvKe9tCrDsen
-	Eh4oU1/pRhGSJpzsncDgI6cKphRzt3t9PkzdkehA8AnDzveFbCJ4nvgpBvcFnRnzZQpwYBeQLSE
-	DI+Cobh2I9yn3yh5Xb8GkOip82H10WwQPuqgpr7InS4OOpSgbvOtpSasp1W/56LGWZ+wvC9GCXO
-	edXqtLLzwzdXJt9o7JGXYnf3Eh+Czr8E8UjkDlbYnUd3aWAZ0hmVqctjeTia/pMM8xLsrqtgH9O
-	3JdNTUjmIPVHs3hZ5d+0Xa4YtJ9UKZRWmvrNL83YJ2rPsPrh7cuEVMbCruGpQKEESZuJ6/eljgZ
-	IG3k2QjVEjtJpCstMIGJmzm/NrCR514KvuMQKVSOgK7rnSIQz5APwDNTvWdy1xq3I6fxjUIudAN
-	18//LT7TGFdumFsL8RZwn9SqWge8xO5JW/8a0bdOhT6FwrPB/v6EMPSuACoRvgOiB1A6wZdmt78
-	nJMmgiBrg7/qUuC+mou14iMfxIOaNEbBohNHBDSF6Ku8+BsG
-X-Received: by 2002:a05:6a00:2e11:b0:892:e080:4edb with SMTP id d2e1a72fcca58-8c87d51d38amr30257363b3a.60.1795943686573;
-        Sun, 29 Nov 2026 01:14:46 -0800 (PST)
-Received: from ?IPV6:2001:8003:8802:7000::9c4? ([2001:8003:8802:7000::9c4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f11da2sm15054348b3a.55.2026.11.29.01.14.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 01:14:46 -0800 (PST)
-Message-ID: <ea921655-5095-4be3-a734-5e18fb085466@ingeniumdigital.com>
-Date: Sun, 29 Nov 2026 17:14:40 +0800
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cO+7FeHp;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 045E960E54;
+	Sun, 29 Nov 2026 09:44:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D211F000C1;
+	Sun, 29 Nov 2026 09:44:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795945449;
+	bh=/gJ3/KYwQIccGCEkwqOOp4/qL3uKYGb4xChcwrqC74A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cO+7FeHpVC+K1/qOYHjMGJJnQ9OHTS6ov46oy7TTpzJHeb36emTIV3HG283ePqBTK
+	 J6fBswN4h7uBvFX2olTQll1Nd0EJFD0+3PMb0Dfee78Ec37yGVknvk9fg4juJzMlpG
+	 By4i6t/7A+iXjkA0RE3Q9hwScFdGPVpvQoMKgpP4xxX8Lb76yFObmVlw6tjh2tdhrN
+	 m4CiqGkyekpWXzT6EgFPs4GagJKX0zRLT8w45Rb8Zxz7IOM6oqfU2mboHly04mVgkz
+	 q5dMOrnR2jdvZadB6b4F9kDgdreDIrmxFQDq/+PSEURSPn9d6A/a1d1t7et654n6Hh
+	 VuqrOukyELe1A==
+Message-ID: <cd105eca-aec9-4310-8479-4e33cee1f6de@kernel.org>
+Date: Sun, 29 Nov 2026 10:44:00 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 2/2] mm/damon/Kconfig: clarify kunit scope of kunit
- configs
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Brendan Higgins <brendan.higgins@linux.dev>,
- David Gow <davidgow@davidgow.net>, damon@lists.linux.dev,
- kunit-dev@googlegroups.com, linux-kselftest@vger.kernel.org,
- linux-mm@kvack.org
-References: <20261128230153.590355-1-sj@kernel.org>
- <20261128230153.590355-3-sj@kernel.org>
-From: David Gow <david@ingeniumdigital.com>
-Content-Language: fr
-X-Clacks-Overhead: GNU Terry Pratchett
-In-Reply-To: <20261128230153.590355-3-sj@kernel.org>
+Subject: Re: [PATCH 2/2] mm/util: drop FOLL_FORCE from get_cmdline()
+To: Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org
+References: <cover.1795891579.git.chris@chrisdown.name>
+ <ee6684aab8419d0d4c7484673194b61c05bfd388.1795891579.git.chris@chrisdown.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <ee6684aab8419d0d4c7484673194b61c05bfd388.1795891579.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 05E8F80004
-X-Stat-Signature: 6nn6bosgheu7pwd34duuopzoroyx6wgb
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1795943687-748011
-X-HE-Meta: U2FsdGVkX18WOYg6/YtkCRiPf7EZQLwzX3WH+3TuUOopPcB/4QFzWQ+QLsoj7Z2n6UNEaHvd5Jesjc8JtBn1LvlQMFqbLmQZsmEa8Fsf5jU3tzzBPMI4SJsDFQ2aPYmW6ihEUAYJZGt6tol9oR2VIU61/y508Un+7uQoqLCODyHwYT8mhw5ZwX3mpSbidfsx4CEy8kmIzzCaL4RrxpGi2xLxKK787HsEuarvqPYI4b4gXfnE93OpSHMefDooD4aCD4Eb33QybtCFcBYzASwYuz9ZpytEMAFPSOek3jN0xyb7pnb+s+XUroQ81m2uPOh1LCd5+Pwpn1YiASwSqnVDDgrc7zbiHEaMnXzYcn7+157BxzsCEbytaNUtpRBsa7tg5rHJAON0M8dMpTwLsQjiyzIwZIMNZL6m+Zgq3GUh7zE1IoN7ox5q+S2aL07uXn7aPD3uCEPBc1ytyVsHbUrJSub2utb0yJvXkEb2msXA7h+6m6G6ncCScnjPwbSmtPvniEVH554eQeWJwAivvfr+ftRxj+5FCtl7+NCmIupy8mz8oc+VRn83W2l8MnFZH3jHlkSPKoei/KuZ4806WFKBMCNPQvdvr9KGnObKk2A1eXRiNmIN9cNhZSbkHg+MlOOUvPrzXjHY14YDTMJSFI2FsVCGznyL4ImzHHMdO4ywfc+zbZ6JS3JOpdI1plft80PQu18klFewkelB5CvlcsaE1ODksN3ITS+Rqldrg4tHtV591tMyzRonjVXLBvIjDZhF/uC9VY5K31reL/AIAZUmZyWgn1RsEldhRmc4vJ1yN71ZfZhBBrb+ReuHEJlibNvtiBdFrycTstODYa1q6xV2ksEdRqUygqHRgLLRI1B27RtSBSzHDiQl1Cf3oCAflQown++1iV7RbEicq7NMBpgdvAb2hmdCzfSYHSfehkR4DFtPY8bZooF2lkZO51i/gb/Zj3CneFGYgTmJ4Kfbp0s
- zde71WUV
- fNO64DxHQUkIG7BPBW/shm1i5yxEP1RdDX0Cv1C1Vd6kUc+yL2jHdbUEU4uN3fLEI3FgYvqa7hyPa+pHsoIwhmeL+A0LJMysiF2+EeOiI1WNtEM5c6Ba3Djwkx+IarTuJwUVeDvxSmxURW7IPwxXjOE8yCJ1+apxt3RtwVBYPPdZdDxh9G+Q8QsOXJ/2ynMfsnTK57EeYA+jmAwdtkEUaEES1Mu1U5miR/8P35kWJWyPiy1/PJMS3ASsHrNbCQWD+56Wyut7z8Jp2g1DSxQyo6m+KYkSyOAtFUIEqTEZrXgK7693dNxJPMpdrueM3PirTtBRYYnnc6LhyfeXW9jVhOBvcj+CECrL6/nvF6q+KqnUk+36XRdMVoRuvcvbBLphH2lq/GIYhOm9cjCZfQQP1FHX5J5Yoyf92I1cW2rFsaFa1aUjWtBHzlJOMPzR2m/1ZtfGhDreekbiXTIcUcxAifwypQbzAO21YzZ1kX25JOAvoTHlsR0D3GW1VEvggaONF+6h9ELYuY/9wd6v/hO8cYaie91pfFTVD2oZUMdVRFhcbExYjoRLwONeIB27VuDGlo6Lu1vewOQrM9FZeRlGvZ62ihqaEGB6mk+W8yN4MY2NHPJNWWSuq5z+1VX16ctbKArzpw2o2/l3kg15el+MZlZWWNiEGKVmaOKbi
+X-Rspamd-Queue-Id: C0BA220002
+X-Stat-Signature: pcwrb5s9r3366rrxhyomhh7cpynwy1c1
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1795945450-43959
+X-HE-Meta: U2FsdGVkX19VVyejTVLLdLr5f/tDp8slKKssVwe6yaPJ0hFYh5FcGty9UmOp6o19jy6UAUAwqdUkhSZ89brw1qr/lQ0bhp7olO62QhcoIzJ0dPMWKf3e4vhwIJSxodi1RPMOtZ8ayEa/LfsmedlrZPhSco0GpMb2gZDkgAyXaltsxtF+KXgglXEFbq/tlaw25qy7TTD4lUiw4btFwVHp2U2DZOA93d+5McBLil295qV6yvUt4APIkvNRlrsdWjVLfryrkUac864yc3vYm9RJzvXi8A14xuzgX+w2K/cfw0ak5P/nRCjX1CMyxuiLH+aaNnY0Y/pAOu2YyT5yWYOBXT2exCeh/7D7wMLJDdOpXXefbDEyJWNDcoKuGb5B/6QnXqagTZ1uLmHmJxOYb1m+/0lxUwGlPtfSZVbPKO1n8dsOrUfLC78vluil/ZqvvFaeXbeLbCL53f/73Epdw99I8LWj7jhnLcBjDikmSvJh4PPjM3ge7D2r7ASqyUfFdtK5P4jCQC6ZjoALcyNT7strtc66/kwLN6XnSI1iaY7kxeKd+g3idk5oBVf/u2moTr9kar7I/skElM20Y4Dg/ZSJZdT33/1QpRaxPR/r0JgpCFIdKQ+D2fwr0WI6dts39CRBDU3Ae/lM/OQ2LSqY5EY8B981x9K4x2CYcU/tqPXWS1LSeQ1GORanoXg81+J1X3EuOekog13KFZXwdo9JvOc8igFzRy35/QCQ0EZ5v6OcA73IQGkPy6LAaEybLolu4zt7xKckMjcbxaX3f4PRMmAbdYxixpXag39XBRQ7Xwje0egjrG/t9sB76v8ZQq56zaxqo9otLkqotuqQbrC4Puot35ZhBKDsbLcEJCoJshppu4yq8BLM5KtyMKM4Y43svL5dM/dSrOyxEg+OzcUIs6MkLMgPVNdkOFsAeQHUeeoihQZ9YM4bh0dss95R8K5wfiR6dabSeqSvEsbcSbWFqL+
+ /C9cv7l5
+ 1QTnKOIrsFBD6eVt3JsFv7L0L7o/X+BitPG9KtMieHOjlS0lD8VWapBRmzxWqRYnAweTS7GRx5HkeDL/5JN2JB3qp5ZA4JEyL+Fd1AwQnMOyPqFAdtd0+5e40wXwOfvGTuAkic5NsF9f0/X02upCOcYUA8DYubY0bvp8YlXcYUd1Bg08qr//4d6VK8711k9PzISIirSMGSBIpFNeTkDae/kKjuVojVMFcuwOWd7tYiMxtFBqYoNJMOTsp3liCwBZGVl06z4eUsV3ZqDy5vyumiJmnkEdq3ujQlGilFa0t8vgENHf//jyqGWqIA+iJkdFMZUnvmYpb7g1zN7M8/8zShvjQ7tNBUKLgEjuVOqFPleMdw4+Cr04MiLC0KGEV3LQQ1LxQ2ZU5jgqFp3kERUHrYGdWcvteWfK+2Ju5m6VqURa+xo+14TwODqo5QPCE3+RlWS2QufN/9AbSiytRUvyl/0nCjjUwMKTi/OFBMFUMNuHPyAzrJdm4M+iDY+sgmtYOoKnJhjcHvtowQaSaNGxS3NpclxUId1zm/wqehMJO3N9B/00=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,66 +146,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Le 29/11/2026 à 7:01 AM, 'SJ Park' via KUnit Development a écrit :
-> The prompts for DAMON kunit configs are not clearly saying it is for
-> kunit tests.  DAMON_KUNIT_TEST is only for the core layer, but the help
-> message is not clarifying that.  Clarify those.
+On 11/29/26 06:51, Chris Down wrote:
+> get_cmdline() passes FOLL_FORCE, so it reads a task's arguments even
+> after the task has made them unreadable with mprotect(PROT_NONE).
 > 
-> Signed-off-by: SJ Park <sj@kernel.org>
-> ---
+> It has done that from the start, because access_process_vm() used to
+> imply force, and commit f307ab6dcea0 ("mm: replace access_process_vm()
+> write parameter with gup_flags") only made that explicit. Right after
+> that, commit 272ddc8b3735 ("proc: don't use FOLL_FORCE for reading
+> cmdline and environment") dropped it again for /proc/pid/cmdline and
+> /proc/pid/environ, but get_cmdline() was missed.
+> 
+> None of the callers of get_cmdline() are debuggers, and there is no
+> reason for audit or Yama to see arguments that the task itself can't
+> read. Let's drop FOLL_FORCE, which leaves get_cmdline() with the same
+> flags as /proc/pid/cmdline.
 
-Acked-by: David Gow <david@davidgow.net>
+That will now match what we do in get_mm_cmdline(), and I think not using
+FOLL_FORCE would be great. Thanks!
 
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+
+
+I do wonder if there would be a way to have both functions share a common core
+helper. Not completely trivial I guess.
+
+
+-- 
 Cheers,
--- David
 
->  mm/damon/Kconfig | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
-> 
-> diff --git a/mm/damon/Kconfig b/mm/damon/Kconfig
-> index 651b4fd1a844..7054fc8f3196 100644
-> --- a/mm/damon/Kconfig
-> +++ b/mm/damon/Kconfig
-> @@ -23,11 +23,11 @@ config DAMON_DEBUG_SANITY
->  	  If unsure, say N.
->  
->  config DAMON_KUNIT_TEST
-> -	bool "Test for damon" if !KUNIT_ALL_TESTS
-> +	bool "Kunit tests for DAMON core" if !KUNIT_ALL_TESTS
->  	depends on DAMON && KUNIT=y
->  	default KUNIT_ALL_TESTS
->  	help
-> -	  This builds the DAMON Kunit test suite.
-> +	  This builds the DAMON Kunit test suite for DAMON core.
->  
->  	  For more information on KUnit and unit tests in general, please refer
->  	  to the KUnit documentation.
-> @@ -53,7 +53,7 @@ config DAMON_PADDR
->  	  physical address space.
->  
->  config DAMON_VADDR_KUNIT_TEST
-> -	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
-> +	bool "KUnit tests for DAMON virtual address operations" if !KUNIT_ALL_TESTS
->  	depends on DAMON_VADDR && KUNIT=y
->  	default KUNIT_ALL_TESTS
->  	help
-> @@ -65,7 +65,7 @@ config DAMON_VADDR_KUNIT_TEST
->  	  If unsure, say N.
->  
->  config DAMON_PADDR_KUNIT_TEST
-> -	bool "Tets for DAMON physical address operations" if !KUNIT_ALL_TESTS
-> +	bool "KUnit tests for DAMON physical address operations" if !KUNIT_ALL_TESTS
->  	depends on DAMON_PADDR && KUNIT=y
->  	default KUNIT_ALL_TESTS
->  	help
-> @@ -85,7 +85,7 @@ config DAMON_SYSFS
->  	  the interface for data access/attribute monitoring and operations.
->  
->  config DAMON_SYSFS_KUNIT_TEST
-> -	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
-> +	bool "KUnit tests for DAMON sysfs interface" if !KUNIT_ALL_TESTS
->  	depends on DAMON_SYSFS && KUNIT=y
->  	default KUNIT_ALL_TESTS
->  	help
-
+David
 
