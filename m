@@ -1,94 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8CF1606A323
-	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 02:28:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BDCC606A326
+	for <linux-mm@archiver.kernel.org>; Sun, 29 Nov 2026 02:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daqxdtez
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ej4i4k51
 Received: by kanga.kvack.org (Postfix)
-	id D03516B05B0; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
+	id C76C36B05B2; Sat, 28 Nov 2026 21:35:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CB4336B05B1; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
+	id C27F56B05B3; Sat, 28 Nov 2026 21:35:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BC9AE6B05B2; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
+	id B3D8D6B05B4; Sat, 28 Nov 2026 21:35:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9C2CB6B05B0
-	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 21:28:13 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 33CA51A0764
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:28:13 +0000 (UTC)
-X-FDA: 85486572066.20.BC2D1EB
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 916F26B05B2
+	for <linux-mm@kvack.org>; Sat, 28 Nov 2026 21:35:06 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1575CC07ED
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:35:06 +0000 (UTC)
+X-FDA: 85486589412.01.F5A2690
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 8FD5B120006
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:28:11 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=daqxdtez;
+	by imf16.hostedemail.com (Postfix) with ESMTP id 60091180003
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 02:35:04 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ej4i4k51;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1795919291;
-	b=AFazKGMLSIGmzDupgZ0Nb7CAReQZsx5vVwMdgPjeRg4+gFJ8y8jpwU/EBfkpsI1MUWabV5
-	g9glZKwS0OaXUXxygpqmDhgu/q2FUQ/F1WwMaqy8V5dkfxTVuT+fRGB3lK6vH0XWzUEubM
-	zgNfQtN+r8l6Bkvzsk2O0TE7HVLCAq8=
+	t=1795919704;
+	b=22NCIM0Fn0tA54zEkanMpTxYC7X6ulLvSyauytjSZ4grI3uOsIALs1QXVQsyRKY2PBfwzS
+	Qs7yI9uNmosSHXtMKWq6mh2svzzbxfsTOfeX6wpskOUfZ6lRvcSPaY1JcgnhgzeoRgmYht
+	EoqnarX7LAEUH0v/46i5oV5ecF32mcU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1795919291;
+	s=arc-20220608; t=1795919704;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rP+xiQAwOfB9eVMxoS58Z1i9Jwm/25A0LrdeC8cZIA0=;
-	b=MHIMaiAQ7DfNZZyfFHT5+wYStPC3K0kw1+klsdK0ikJ+SQ3Hf7xovq9s2qAQiAYLL3rHoY
-	PWA0fDLlKVtvPh0yIo1h+gO6IRthG5Rr8ajEBHsJfRazc6y9jjoe8lBQ/MHuldvF+5rsyV
-	4yyHXXO6BZ+VvwDO52TE4BdSOuJEdrc=
+	bh=nDzC8u43tqpcEKQ2Gn6/nrDTslEJEfR3lqWqsn+to38=;
+	b=a7EtSHGE4827Sl7mVJe6A93/8pJvovccT4yhXm0dzaTYFpQcUmeRYiZOheS6YmbhRhqHh+
+	eJ++9k8T1wQh//l/dlNSFhKyhnNi7fXLcTnKq12ZF5rdcrktA8awy63+GCeljkQdkggkef
+	rSAQGxHIDal1ldvU0+TA7Uto5prLgQ8=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=daqxdtez;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ej4i4k51;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BEDCD42382;
-	Sun, 29 Nov 2026 02:28:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C5DA1F00896;
-	Sun, 29 Nov 2026 02:28:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 434EA412B3;
+	Sun, 29 Nov 2026 02:35:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6C4FE1F00896;
+	Sun, 29 Nov 2026 02:35:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795919290;
-	bh=rP+xiQAwOfB9eVMxoS58Z1i9Jwm/25A0LrdeC8cZIA0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=daqxdtez+6nbs0B7rAc1JJnOGqqcaaNp1/rQ+C3+NFT/drxCKlGL20MYnEFbfBDT1
-	 CuAYkaYiTZbRotpihGnScjn38Gb4+E/G/2+/tQUGFO9boN6v92BlfwzN7HfrwOZE6P
-	 5ZqbwtTAKzrp90xlubIKWU9wHt0Qzilyyy54N/+JQp1qktaZLXG71MOrX65IrbKT59
-	 i5uCUrKZgu8Lm9+S/0gSh9EfxERrsas3Mz2w0p8hGJN9znQ8divEkH1EDINzIiSUn2
-	 YRUKEaciWlK+1gxxYru4LNy9XWMwz5BA6XFNLQBijSnWZ81YOsCJrOnZPDBUbt/fA3
-	 mwN0YFXJtKlbQ==
-From: SJ Park <sj@kernel.org>
-To: Enze Li <enze.li@linux.dev>
-Cc: SJ Park <sj@kernel.org>,
-	shuah@kernel.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: Re: [PATCH] selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
-Date: Sat, 28 Nov 2026 18:27:21 -0800
-Message-ID: <20261129022757.169177-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129020003.45921-1-enze.li@linux.dev>
-References: 
+	s=k20260515; t=1795919703;
+	bh=nDzC8u43tqpcEKQ2Gn6/nrDTslEJEfR3lqWqsn+to38=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ej4i4k51Erj9PKlNjywTIJnoAeF2AIiVe2UlAGVz/DqJ72h1KTDk1JheEnZKUmeb/
+	 zCeqx98/8MCyaPbL4Tg30MeazoBQYXOSEGLggRHDb/jdloPxgB7qLTM7UoZfwvSD9I
+	 wZi2UzbBqzHdx8ulGkGy8LN5JXJc0rR5F1LsybiWfAb/U28so+T10XSJ4NLfsgo9Zj
+	 w5Uc0bQt92sewfcC68B94NG2mX2gz7LTJbenpxo34RL2CU3DThIyL4eDc46Nmiklpb
+	 V7U4goAZE1XTDNs/wcl2FDP7xIiYWDQTVK4rjFLMIhzZSJjl5T+G7y5+715HfMs7qd
+	 Z12woedM82bww==
+Date: Sun, 29 Nov 2026 04:34:59 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 00/29] userland: Userland containers
+Message-ID: <awuPU1-MMtyDROlE@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 8FD5B120006
-X-Stat-Signature: nsheiux394kh1wdnpa66mgss1qy74ta7
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 60091180003
+X-Stat-Signature: s3exuptwnngdoozxwzaoy16snd9ue5wr
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1795919291-86918
-X-HE-Meta: U2FsdGVkX1+F30bb7iOGnIhmAfYo9p5dgd8cqdkBhUcxaoG0aU0TrAy5dRVfhle4GEl4qUGsJdSIQGfbDDeyV/76yszV15rzQ+TBlYmaelzdTnPfqdpzPJ7CDvaGYm5Mea/vvHm2qw84OT+VAWzP5EUoa5tq33BnI60M+XVOr2nkp15gRlXc2PuEY1yqOsdhnCn19LMvrzgFucmtDJDyQN2i0vd/fQ18KORNoRoiRDX7ALaxNsnxWGHj5qYiVWApwr8ebAnsfYWNVpQxK3bk4E4rpiM0CpL2CrVspOvr/O82WLVfGnSygIYzrDiKB7w/R55LKKmQWWWV5ROb6+TwxNCozXe4jugXwUiIq+m5sCu9xbAgFGOyhfHzWR6YgvJyq526lTF0FH7QiPzsiLGhXj4v2g5U7+x+GW7EcStN3/CI0TlJT+X7k/BT27cKRrjywwtDiLTHf/Y+NSBoXL1EWtdbwkeIrvyZP+cc9do7vuu/Ag0sGQq7dRXAIfayMUHBuRL0YqY+MB+HISKLzELHWQ1H+Mo72ap+H/n39uNzpoTDeFt6VBwXKEFee1X2iXOVGQwGSrVzGJ6/WcMVs8sGaHDrlblTFA6wN6uFYRYe9kWGHxr9VPu/ZnwGKgkyKpP7798dDy0qq4dcuyGjDe/JYgQJBvp/mTkZeZCcTR/g+8yhixb+BU913P+l0zab+/sKhZyYWU0ZM+LMTODrsjr7Vf2Ugd+RxghRO3ktLG1CSSBPYz9sRzLK2OOz0Ifp03nN6u999I9eRh1MPg2XWZQS0ghAUS/oFVP1MWiMeBSEcCoMn25ffAL83zcQrX0sUGTiRyFgqn5/fYxhemw5AYRcfL8OEJzUX9yr4CqEKc/hUDtdt5Q/lPlOad0YXDZ/Z6a5pjEcqcYIEFMUh7d+OfM4QOtnP7JWt9WIqKhiJYSvN8tFS8Ai3wJAgPbY3MEQmDMTHOM1lqQngLpLce6EeW9
- QsHpg5vm
- XfQoZB8n1xyNEiFPv5Yq+To7vNi6lcFsof514G5aBiqo/UjcVuvY8ECFzDQkRW9kMXju8FssMA4Z19Epjg4Ip9KeEkwQoshTrbfdA4sPEP3Qrfi6zjYg4emEnBLTVI5Po3hshD5/I/N/AjtZeQ0/Xm01dER1xO1LHkDHY2RyJICPm9nUo/4MT3vs3r3BbUQYjUFEsFJtxlduI9Fh702R08WCp7DqdJbceyFd2hxVya6+kn+21IIGGkWWKRh5kj5sZ3FzUUZQvVYoin/Ipe0aVu/0bAYiLAxJNJf73k7cN1b4ZzrbOmqB4ciCZ95mIkylRqr4Nw2sMVsuE9UeAfokeWxYJ01boWFLDjOHn6Se+K1DPgCYFEMBJ4Sq00v9/2pkOHioL84HXRL6rKDnnHDVCKaVkATSsp26DDiUhj0hFt5wpUtstg7i7Z4dIqkpKsEmzVPyVkZ1l/oi/rQSO/Z0/k/Twe/JwF5dQvT2YULycw3OTxcrYbu3DLZUYkNVPyB9jqniND6V2C0RYw7CRp77a+sEyHg==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1795919704-582987
+X-HE-Meta: U2FsdGVkX18vn3+Bp6SeYQdWGiJpNSL0np7tRHsDSA2TdaeHMXZthrqTo45K1ltTz2EyFrdzCL8LOLyRHvToEXtcs+/607LqRKTjm1W1t55kM3AY4WJErnMqHHnna6yeakiYbiEPOAAa2eXwM3PQkIsZlxlaA0pDa1wv6OEfg70/XG/J4+bzIIJntnrTgWReAnxWVn3Lh3AY8uiwooj8/A8VL2ehnEd5BhK+bmsX2mRNacbbPJD69au4DNhSg1UNXLvs938MTbr37nKhEEXl4SEvpCvCCznAYA9SQkZvNKsUuZmw7Yg0KTD0+hbfSSH5M/JNo/l1yi6rQQrs24Ltcfbz/xxbGLHG21EilLep0sQ5tuyunK+FMtKLvQYh3p/GRH0rxOQLNoK102RPdAmK8HcTSEHiYZKTmpE4Pr/aMewUlqiaflfu7bEPenoAuZHT1ZXiu2uviFhbbjFOFSZGX9ZHZbPBLlPBb8rkR/lNywN0QTO0BGJdpCQkJ+3xONv/bjhwV74X9zKwfoBlIxBRv39I/wufw9YoAxI6G4c8/4Xo5+KID4Cs5XN1L9lfhRuSz40967Q05Th+PiR2uogZCU/183Jum6qL263KZYpEL8wIz5ITUGFCY/HpkYNVzDDtJNTMOoQSwuv7WDVyc97KFbRAW4uq4Kw4k3bZGUt/8J54bcgMyCQinfvW/PrqI3a4xdzITqwLUefxlm4D1CXIMiIhkLv7CphsVrR1dkifiP+Mzr/GfwUZltV5xZ44P6gdNUQ4PbRjJR6ncWvBX20OjNd3/HVa1/Pbswtc4ZghgHPQwBmQAWmk/ZM3y001JUgw5nlMuGjlt4Ri0Etco5EkpgUeUrQVjp0XY/1J6JsoxOaKv6bhkXs1twugI0DYefeYAeGNdWKw5kIJlLH+8GaiUs176DB1E1zYqkPiieX2YIIbW890EkkCoCGU6T1Myf12HXD+eymVypimjKBYjgh
+ gLHuHP4b
+ IpfmE4gDOHovK7L1Ud8CMt/CAK8LdVC/KObsRHH3O/fNA46jrOgH0fsLRPQoX+XgScrd+uE9hfkTvUZArW1iACBGNYtJ7EovbChqonIOTPgdlKcmrUWDmYAfxGl4Fk++gyNaukDxSRIqGLrrguQHPREa/TR+OtH6AD44PlH7GDR8cOgWkdYmiVkRRUleaSdOpZGcDMowIJBiBw5gchfXPkRb30QQK5t3RPizoULJ7mnXQ3n3QA7M2J/PZqoABcagirV0kCi535z+p9D04IAqW8Is266Dg526bgTDeroUEy9uLTlrJ2DslbRPelijBkL6t4mQvB+GMUWsse9TPR4CwM6vXC1ARBGD9Gc2rzRBqq8d+W32eqZbrNOyIVl0wFlgDYFyb/GcpLCZzJuaZWYAzAMZGpcA/NpZt+ZH4lp/4WGCh46FKEmvcga6jqCN94oUD/W6Qr29z8W5ogQqL2DVSfnibuHz84nmQCyXo1G8NewgszKKWFN8UcXVNnfOQX0qQOokpago0RFBvfZK40hJhG4PrwlWkm4Ip8nLY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,31 +122,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026 10:00:03 +0800 Enze Li <enze.li@linux.dev> wrote:
-
-> From: Enze Li <lienze@kylinos.cn>
+On Sun, Nov 29, 2026 at 01:57:39AM +0200, Jarkko Sakkinen wrote:
+> WIRING
+> ======
 > 
-> The sysfs_memcg_path_leak test is the only DAMON selftest shell script
-> that does not source _common.sh.  Instead it open-codes the root
-> permission check that check_dependencies() already provides.
+> Experimental userspace integrations probe userns_set_idmap() and
+> userland_open() at runtime and fall back to
+> /proc/<pid>/{setgroups,uid_map,gid_map} and classic namespace cloning on
+> older kernels:
 > 
-> Source _common.sh and call check_dependencies() to drop the duplicate.
+> 1. SystemD: atomic ID mapping via userns_set_idmap(), systemd-nspawn
+>    bootstrap via userland_open(), USERLAND_SHARE_NSFD,
+>    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND), plus live
+>    systemd-machined bind mounts and udev device hotplug.
+>    https://github.com/jarkkojs/systemd/commits/userland
+> 2. Bubblewrap: opportunistic userns_set_idmap() and direct sandbox mount
+>    population via userland_open(), FSCONFIG_SET_USERLAND,
+>    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND) without
+>    pivot_root().
+>    https://github.com/jarkkojs/bubblewrap/commits/userland
+> 3. Podman: opportunistic userns_set_idmap() and a built-in "userland"
+>    runtime (--runtime=userland, also used opportunistically for default
+>    pod infra containers) backed by userland_open(), MOVE_MOUNT_T_MNTNS,
+>    CLONE_INTO_USERLAND, waitid(P_USERLAND), and pidfd_send_signal().
+>    https://github.com/jarkkojs/podman/commits/userland
 
-Looks good to me, thank you for cleaning this up!
+Two important pratical consequences:
 
-> 
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
+1. Userland features can be upgraded gradually across OS stack.
+2. Given the self-contained nature of the syscalls, they are relatively
+   easy to backport e.g., for enterprise kernels.
 
-Reviewed-by: SJ Park <sj@kernel.org>
-
-This patch is applied to damon/next [1] tree.  I will repost it soon (~1 week)
-as an mm.git merge request.  So, no action from your side is needed for now.
-
-[1] https://origin.kernel.org/doc/html/latest/mm/damon/maintainer-profile.html#scm-trees
-
-
-Thanks,
-SJ
-
-[...]
+Br, Jarkko
 
