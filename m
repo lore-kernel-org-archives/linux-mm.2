@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50C4A606A329
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 10:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6071606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 10:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0MSdSX8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KeGI0uRo
 Received: by kanga.kvack.org (Postfix)
-	id 7D2066B05B1; Mon, 30 Nov 2026 05:50:04 -0500 (EST)
+	id DC6E46B05B3; Mon, 30 Nov 2026 05:50:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 782596B05B3; Mon, 30 Nov 2026 05:50:04 -0500 (EST)
+	id D776F6B05B6; Mon, 30 Nov 2026 05:50:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 622966B05B9; Mon, 30 Nov 2026 05:50:04 -0500 (EST)
+	id C3FF96B05B9; Mon, 30 Nov 2026 05:50:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 3CACF6B05B1
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:50:04 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C82321609C7
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:50:03 +0000 (UTC)
-X-FDA: 85491465486.25.713EF14
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9A4896B05B3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:50:54 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2AC5B409D8
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:50:54 +0000 (UTC)
+X-FDA: 85491467628.16.CF017A1
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id F3BA91C0009
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:50:01 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O0MSdSX8;
+	by imf28.hostedemail.com (Postfix) with ESMTP id 5E6D5C0012
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:50:52 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KeGI0uRo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796035802;
-	b=8O7XF/1KFpxvdRWj5PgvhwPhq+of7XDyvcW4zAH8pot6HZdBSeI/7BxWue6jp5NR3ixqRT
-	EAFc5xaLCipOj1lISnr47jPg7YU61Jaif9VPzGLuu6WAj/km3jJRFh4oS550RGZ2B69PRD
-	53zcpQ7dlG0i9+uPMbsFAoQv9NaDQJQ=
+	t=1796035852;
+	b=PmRqo2v1B7E7RMXtL61bY8NTj2TnPX26hXFCl0P4MOlyiNM712dETi8xn8CwwtDQTfnM+F
+	oNgeei66DGJ9kZkwRXQt3xKedACVifQuFBpImljzK/6Z5XkEvNWIBjbC8+rCNLrSxvJJRV
+	aY853ESZ7j24zB6EbyFl4tq3bClBxGQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796035802;
+	s=arc-20220608; t=1796035852;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fGfMxlJ9v7yurlHH/b93RRS8h6Eu87KMzvmXqr6fPuo=;
-	b=sQ4wYNXdyTHBsou1Vy6OSURbWWkOCNhbrduNCgYLNCRm1VCSXcU5Lu/R2wcuu7O0J4kb3k
-	F3B6qxnX12wOfzmcsk61oW1A9sSMkFED4311NWDJGBCDSjacno3HQRKIRPaCCPJEWG8adM
-	XJkSDvV7yDMViw3SgC3bzXMh2xitDfg=
+	bh=/N0H2p548fHI/wRJW5aTiYbx46cs9JEcpeK6uQgKZwA=;
+	b=LBRyUTAjZQ03ZYbRpBSA8aY6HKScvjQN/xV89Y4IraY2Ya4cDrqSsKvOg0i/NWoNV8tyvh
+	PjhxjJjUYDwBITpMbHHVzc5xh2WAbnnXufdllnpjqsFVBRoncPzRumdnVqtQXlvu7pJwZT
+	osV+WsHL5l7GdaxEqHNCFlo3Ijku45Y=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O0MSdSX8;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KeGI0uRo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3595B43BA0;
-	Mon, 30 Nov 2026 10:50:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 078451F00898;
-	Mon, 30 Nov 2026 10:49:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AA6F944591;
+	Mon, 30 Nov 2026 10:50:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B097F1F000C1;
+	Mon, 30 Nov 2026 10:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035801;
-	bh=fGfMxlJ9v7yurlHH/b93RRS8h6Eu87KMzvmXqr6fPuo=;
+	s=k20260515; t=1796035851;
+	bh=/N0H2p548fHI/wRJW5aTiYbx46cs9JEcpeK6uQgKZwA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=O0MSdSX8RJbSsCYF4hE1Sw82veTeHBUcxn6fdgM+7pEAJEQOvWaGo20nMppMGt/KF
-	 is1upUk6bd0ou+oBP1cfvHigRu6gRM5AmJQe91eAGr5ekmDJ2UEt/riwUua6umvd2M
-	 I9jFjQxlya/O4T5L14r4DFrNLK4EqiizXks/8SiUfw9bfVCrv5KLtp+5Fstn/QA8Mc
-	 kN8WcNVZdltdqeQ4nK+okbVYS/yd7/pvBmvdQ97+VUJnaeLl55D92HSq3MJKqHBYjY
-	 +rqF5wAHexYx2DsVRRS4BKxxSlk2Q6oHnY6uxd8Qk7RDRhRspUpv1mUXhU7+5R8g43
-	 fcfkeiAzjkf9g==
-Message-ID: <57509747-f762-4ca9-84ee-1ec96b43243a@kernel.org>
-Date: Mon, 30 Nov 2026 11:49:49 +0100
+	b=KeGI0uRokrlF3k6l56IneHkJoRweU2QQD31jFYDt0I8W/tauN1j8cbAAX8qboiHMu
+	 8UjNL/cNsUa2QO1Azjr0iz5tSb6IDigdjNI3HAt6qHXNCBHipv1krt0QhVw90L8+bT
+	 80S2v7MXQFGjqZFs+7sgoRKfbV+vAUZpacwVDcbFGYZcHe1a70S9efvkPyDtBK4EKP
+	 af1biZAQd6AoIEdjpPTiQ/b1Xw/659X0ZVW79iF7Gn23HNzjierfDl3Le7i27P7lei
+	 0PJSs5g/VsT8vDjNaE9KJrD8Qb6Rpcy25zj2s152T8yeNja4SuED5UDaGo5ojgsqnx
+	 4+XtdGx6mt4mQ==
+Message-ID: <35d3068f-6888-4f18-aeff-601c259aad38@kernel.org>
+Date: Mon, 30 Nov 2026 11:50:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] mm/memory: allocate the deposit page table with
- NOFS in do_set_pmd()
+Subject: Re: [PATCH v2 2/3] mm/khugepaged: allocate page tables with NOFS in
+ set_huge_pmd()
 To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
  Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
  <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
@@ -83,7 +83,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
  Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
  linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
 References: <20261127091344.113688-1-azpijr@gmail.com>
- <20261127091344.113688-2-azpijr@gmail.com>
+ <20261127091344.113688-3-azpijr@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -130,21 +130,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127091344.113688-2-azpijr@gmail.com>
+In-Reply-To: <20261127091344.113688-3-azpijr@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: F3BA91C0009
-X-Stat-Signature: j3qzcsosp6wsnbgofxpitrozahx8uomp
+X-Rspamd-Queue-Id: 5E6D5C0012
+X-Stat-Signature: 66zrk19u3sw5pt8n1zx55bae83o5ax57
 X-Rspam-User:
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796035801-850388
-X-HE-Meta: U2FsdGVkX182RoJ/X2rzwkIuPKlwXFTzYqWzWIjNko7ieQKsTd/xzF0n8R6VeYn+Iv7cXtXmhjrUAVwPhfPOR0UKtqA47V0nTR5ok1V5MjMbL9t8Ww/KZNbYGq2OW3A0Cs/QtAusR0pNprZZ+na2xIN8X8L4qrOB4GIqaGsOOPSydgoX/KwEIbmxV/ONckZ5I33S0LC8/DfahBIkIe2CXUDjr9Mj2UWBuXdAzJZA7AojMW+slaXcqsiikffWsY5Allx5/5TYSLTP8/u3ef6UOlvVBSM/zlIDblGNPdlibPrxdzJ9tPD2J3gGue09SsuJQlv6mBLBY1DYSvFzSqBq+qob517XS4RWi/sW2HkA913qmYVNj/J3lP52Qow83NMhoH1YxMlBxCJdOwDp6Bol1+35LTMJ9CkpMxP4T01hY+72oxGAsw03MGXymsIP1VRgueyPkhA2kZRR53GSfjrCazPp78jpv5yEFXtqauBHQDzN0zcpME9UzmBeSknJyHesjvNl7xqrJUFjzkUVX3zY/d8TNQJiwCTh1eqCtHKm7WDWpDz/9DiKTvrmSNtAf0UPji8m4Ru7bpZJiZXZ7+8SfoAVBilPgfa2tVZyQFkQhXZZYgiquMlPMR8K2N56f25H1rmTfwFjgrL+e5Qpkm9vqT8QAooMalEc65uhlc27aUW6R9UAlrrtTXByGwU2rRq1ztibfpG1hEO/zwdxCbhKlOqa44Ni5Nl/XQ6lYItxXlJ5k3BA7ln4qYpPrO7VlxuQtKM7JvjM5KmZjP2TJyiiN2RgT66o1fsK84VooM2jWDTtbgpaYkBzyxm77cL9wAjZxjfK/2BryB8KH8QSLuIDeOz4kXcm9DkqvsBMpvIKndynnEydA9v/s600iPJVEogDhCY8cBRyhhGxmEpi3/uVb6KYBA3ru1ckgBD/YdNJ4LkKh7tZRPurHV4eqsLUZNCK/TszIOhdrDNwfwrpjE/
- XD1LzTMi
- u4LQ7mpklj6/9mHSWSRkWPcKifzt1nhVFWdbQ0VQdw4C+iyf0KvIYwkqo3+27rE4j2xM0GDw0wsTcMe8IzSkOW3J7g+vTFU437pO3egZV5ismNemp+pETawMBZL2u2XBsN7VxbPsTY+amYQ7Lzf44ZqB42MdsPvE5bPxeEGkduSGyoneMxeThaVHgzqLOXsaYyJaOezK3e0/THVksGUyhVx5hq8RCMvYz+VTFNS50h+Sn4JW79sNlW8T2Ctf8m7GPUT7UrsDKV2jzy66RaoIQZy2BDPH+fUNJc1DH7d4MAOTPNyLumUPRofMs05FlLEewmk/aJKn+AUlYMwEOytpqzwN1ozkgeM6HC26Agsl69Zc+IfbUniTPQ5my+7E9CtGggXUtAmzaqmInW7novvQqYog9yls08BSdb2wMw9+WqjbxhavccNjlf8/GXZm3l9jBJoADXh7XE+PsnHV6Y7aPFyGC1aCvQ6X585utY5mmXORnzI+WHV0C2NxbyF4ApgQL/HuHCxjZSxP485qm8efd8sUys5M5RuQEh0CyPkdhwu1o/crouiFX1gzJNEj8vDBpz88FvZvXQT2POqU=
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796035852-942771
+X-HE-Meta: U2FsdGVkX1+JGlHZ5d8kx2ciK9UMFPjLsJ6nJCeXLSxwB3xWleqtsSOtCOZGss2KG5fLllLdI25f9YkHNG+F8McoliUK3NYCyLi7zWh5DiZzBxsJOjiFQ0BYvm6xCP71CbncklFtoGFgGAXOqVEwpLdP5sDdhGj6mdX1+JdMyOuMlva56K32PMYHkHd42VCdqk/5NQJs8ZnjQIfSZgYDJLW2UHxjyxO/61EE3s5VOgQUOHZjOmkBcqEPFoQKiK4kSGXk37NHmmoGMwmjZrBEAjiAtQxr6I+zcSlB0UZZHvK3BW7iMtplLd6nYgtq3Mu6sca/csVshxM/JoJSn6gP9FUVrLz0hbZvzDY6uhcxmGQWAErflf3PzX+CIacFxZht9kmKTo49YNXObZzY9l90aMzNQD9QcRpOFfc7x0qH6Yi77gUn49ItMezrOJlGpzOHQAHj9Cdns0D5+KJgXNPuAcHOtuMszmu1aMa8ahVHG/X3WQ24K/Ep+hcBKa1E+dA1AWdvAXbMwjlQkNOS6dtDN/DOp8hgD7KYAsf1SlHfANYUnuwdMaFGEwCKSEPqL2q1WoUIebC82XdMTK+0uY/a/hkuZO63PsPYJxb7yPEC05XgLsE8y6RALC0szo9nNNsOloi+znY08vtSumm+JlGUes13FCHDOtEJRcVwdXicAILyxWUx5xTutZOpXNK5pyxVXdXWDqQ3WiSh1PmNUObkbJx/FPEEj8OdSwIMEkYa8ttAvsHAx11LxqDbypvdJU9S+UA/ECTgFLTW642FQsqBKiJp3pXUFjpyG1Zr/2BxGRrVxnJnQWgH990e/i9en81uQ70dwhLFmCDnCMiTy2QdNsJdnu4OJ8m3N5V6nGOCFV2aRUjjyrN6QIpNnPcBK0nooize9XpftqRkTV/QKrxLMpuqu+a8qgXN8/lPccof7kPPweY9GkUlzYF1UH3CEitszfuDHIdWTXr0EbKC558
+ AXWCURZ/
+ RgoTiqTOdRoZel7g9GC1QTKYL0IbxTcH4M+CAAwjo/I1AdQa5/rtr91C/bkqb1N/v0fSZqGM5PFXNT5dsdX0C01VPvIYVZIXlnIXvPc0t6L8gRMlQ7HgxtdU/wCZhRgWy86XaniiSyPteK0yQdgC+HSqtCEcar82sxAn9xWm8SoftaoEqzss9Br3undyccYv2sXEHPTEIDEF/082UHKxucIRx0r+oFIsfcnVUHFoVkDG6xe8EQE5onVZrDm1uUx7mCUdjv9lxC9UFi96zhL/0vGJHLtE8bDfqivrZ1Hluc+Mz0OrLzLf9GF9REt9sYKSAoB6OxRdCJV8e8q60Ysf6ScrQcqqvpC3BO/N7QLLa7+z3mOOIxvTL8NrFrvTfZbSCY+I08IJ4CtoVMX9aXRQucp5iTO6QboZt8QKKI4CTL8/Tl+u6dIgFBHj9hGDpGHueJplv2Nn63OO660tlU6rrRPAaYkTUZUt0rOmNihnzv8oibebs+mZl0VrDT88ubdmaOaZUdYFJDFvPPgNq1MHD76p7Ghf7UEIurhTleVKeocxZhjoDgu1IlAyYre2g1K1dDfxSd5Hysv2a2WMONScjS2Q3lEaoUBI62nyp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,29 +154,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/27/26 10:12, Jose A. Perez de Azpillaga wrote:
-> On ppc64 with the hash MMU, do_set_pmd() allocates the page table to
-> deposit when the caller did not preallocate one. Both callers that let
-> it allocate hold the folio lock: set_huge_pmd() in khugepaged never
-> preallocates, and finish_fault() has no preallocated table when the
-> page table was removed after __do_fault() checked the PMD.
+> try_collapse_pte_mapped_thp() calls set_huge_pmd() with the folio
+> locked. When there is no PMD table, set_huge_pmd() allocates the
+> missing p4d/pud/pmd tables there.
 > 
 > Allocating with __GFP_FS while holding a folio lock can deadlock in
-> reclaim, for example the memcg reclaim deadlock on cgroup v1 described
-> in commit 63f3655f9501 ("mm, memcg: fix reclaim deadlock with
-> writeback").
+> reclaim. For example, memcg reclaim on cgroup v1 waits for writeback
+> that may be waiting for the folio lock we hold.
 > 
-> pte_alloc_one() takes no gfp flags, so allocate the table in a NOFS
-> scope.
+> Allocate these page tables in a NOFS scope.
 > 
-> Fixes: 34488399fa08 ("mm/madvise: add file and shmem support to MADV_COLLAPSE")
-> Fixes: 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap or vma lock")
+> Fixes: f8a01513f574 ("mm/khugepaged: do not fail collapse_pte_mapped_thp() on SCAN_PMD_NULL")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 > ---
 
-
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-
 
 -- 
 Cheers,
