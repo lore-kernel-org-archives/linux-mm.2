@@ -1,137 +1,154 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E203A606A330
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 20:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CA19606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 20:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q7vEN0Pm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4x28lYh
 Received: by kanga.kvack.org (Postfix)
-	id 022F16B05B4; Mon, 30 Nov 2026 15:00:26 -0500 (EST)
+	id 7C7866B05B3; Mon, 30 Nov 2026 15:02:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F3BC16B05B5; Mon, 30 Nov 2026 15:00:25 -0500 (EST)
+	id 778176B05B6; Mon, 30 Nov 2026 15:02:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E51776B05B6; Mon, 30 Nov 2026 15:00:25 -0500 (EST)
+	id 640A36B05B7; Mon, 30 Nov 2026 15:02:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id B891A6B05B4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:00:25 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3ABA0A0C26
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:00:25 +0000 (UTC)
-X-FDA: 85492852410.18.A8B4B7F
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 50EC540006
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:00:23 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=q7vEN0Pm;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 43CE56B05B3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:02:35 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D5CF540BFB
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:02:34 +0000 (UTC)
+X-FDA: 85492857828.21.1064266
+Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
+	by imf15.hostedemail.com (Postfix) with ESMTP id C2E0EA001D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:02:32 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=b4x28lYh;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of shaikhkamal2012@gmail.com designates 74.125.82.48 as permitted sender) smtp.mailfrom=shaikhkamal2012@gmail.com
+	spf=pass (imf15.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.138 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796068823;
-	b=wTdYC72s3c7PAvfKiMwruYq+khT4gKIApHvka7732L5zTEd9zXmTm7Mh2vpqNMwZMuL0aF
-	VFyVuoPkhBtl/OSimy5pXPh5S/qk0LMfy3pSDZmhsb2OtjlIGtxUaFPB5nn2RKa3Y8GCQv
-	ofxYlRahjnw22/K/Q5PvlokRMReqNQw=
+	t=1796068952;
+	b=eD+AAr7H3U8B4YCsaHjfIOavdyDsUaETqk/miK3CEggwpn9G0SSoRWzg+eKiB/Mgv3AASm
+	2iN2vgoEh8RBkkOcvnCS5pE7frjA4c5E9fKUFSnhU0Rc/dhAPtcTemyzM4PsQSz564qJfS
+	1G6tOwQLGkSb9mwLRdAbgnySO2M1B/0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796068823;
+	s=arc-20220608; t=1796068952;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=x/2jyYaRj+IB7Olc3HMooLDmYcBI6yiZNNi3XjXMobw=;
-	b=BIo/lTbkGrJscbPMS8q4Th8cv2wIsm7n+I6pBzR+hp+F1YRiHRjMRm8aVrfaCY6sfQYx31
-	MHbSkPOnbjFbOHgn2bf/tGWJvKvUlVeYwNVRthPUU8bMIoUQ1RU6+4sLU9qjldiO22Dy6r
-	+Gh9i36PB4ceBG4BsSFUa2hcSKKgEl0=
+	bh=d4PBCHGxTXE2Ghs1Z5kZGTSVr0KYbC4Mu74desEcwCs=;
+	b=CJqW1jKnJUNHxsJRrjBCelRolkUxyhklPykLZIomqUxNicfTRGgoN08zDn/QALUB0PKNSJ
+	iW17QhtZeTyHWJMjRW6JD+PbCO2z/uJoFswUoP4XXeCv/qrrqFo+TMNCcsN/m5G0hAb1CY
+	n9bR6gSb6RZJJFLOFNYOG1ALZLdmn1Q=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=q7vEN0Pm;
+	imf15.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=b4x28lYh;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of shaikhkamal2012@gmail.com designates 74.125.82.48 as permitted sender) smtp.mailfrom=shaikhkamal2012@gmail.com
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5b910c838so853620c88.1
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:00:23 -0800 (PST)
+	spf=pass (imf15.hostedemail.com: domain of ravis.opensrc@gmail.com designates 74.125.224.138 as permitted sender) smtp.mailfrom=ravis.opensrc@gmail.com
+Received: by mail-yx2-f10.google.com with SMTP id 00721157ae682-8b2fc584e77so18404847b3.1
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:02:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796068822; x=1796673622; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796068952; x=1796673752; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=x/2jyYaRj+IB7Olc3HMooLDmYcBI6yiZNNi3XjXMobw=;
-        b=q7vEN0Pm+qfi6DAST9m+jPsIzo52BzJhGHoSfVAG1lDLx1J3AT6/mxCPX1eg7tpSXu
-         zpb2BET2QLnUi2UZSMoWnC76ORw6HqsGdTadpSUWako6cBrxh4tElzc/Fiz986AJtHsZ
-         2sEOUknBbp0lb2i19y9rBE70QY5/vGIcnlZfI0Y2YYiia1VLdXUFiKoCmP+U9Qw/6C6n
-         G3MqOUrevv8JoiinxOkGPPCqtlc3lJiKlCxzgh24McNioAnbTqnzwww4XkjDFdrLukmy
-         7jtbXq65Oc/COmOht7Wvh5GEj56SYc3dhN9es2aiMnwD95h9vSkomzdZj3LUg7hEidV1
-         iM5w==
+        bh=d4PBCHGxTXE2Ghs1Z5kZGTSVr0KYbC4Mu74desEcwCs=;
+        b=b4x28lYhnUTKIWhuDTgD0HjHAZFJ3QO08jZjnLzZ3n+Or2xzfKUawFvoaDQnAt8oL8
+         Y9rusi3WN1Ft7F1FZ2GRw5ysp89HVZLQvoD/bM7Civo2xIEqNbgCNTDOtmrXFbW4SByc
+         myo6lTZ7QUuzNPc8TnK5erq2c+PGQwwy4z9OpYeVxfDAsVpoVtWeER/Q9fYMHk+FjRAR
+         JPQvLfiT+YAxLHtZUTGnos83XHqFS9XMyMpiL7SN6yVurthpq+jt0zXO+k4EDCVvaDNQ
+         k6VBP37CG9DpJ/I0V9oNFTDyQIRCWTWqlSZPKRVlRiz2Z3abet1dcyL4uYf9gEAgXBhT
+         r7JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796068822; x=1796673622;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796068952; x=1796673752;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x/2jyYaRj+IB7Olc3HMooLDmYcBI6yiZNNi3XjXMobw=;
-        b=XmkyAVyYOBrwdcf+NpDN4HfE8eIXynTxEBzydrY43/ZDx9MUSzXUxDGvbdlz7cTnLw
-         KtZweHVTA5Vy+EQbYEhD8BPv6xmry6+3nuGFP4LxhLTDoolgr7OpRq7uIgC56DaHGDp5
-         SI97pPTmIKdSGIhVDzAVbutTME7pVzrhkb7a6Yy8FJTFwCkCBG9LxXdYjGyQoMe2Hz+N
-         qw5te/t1xdp6+4faFlXNPZQmZKbiNBIwDlahTgtZzCJ4bnD8ximhQjGdS0Ms/j6DSWjT
-         Y13td/P0EHqFYINqwt0aNgpnPt+aNOSkGxaGmxvpaehKJy7w6RYU/VgKP8OVdIov7vpc
-         pQVQ==
-X-Forwarded-Encrypted: i=1; AL+hErGp3LltU9Zdj+11NIv+Jpg0essRjHYin9SxtjJ58WNUmdcijk0pNYKnWoGkAv3vFz6ZF3lyrhzaMQ==@kvack.org
-X-Gm-Message-State: APuU4Z+3xElYdMkPWOvOTSIPmYWLlchOlAGNVFdLAetOZlp8jjnV1BD+
-	KWW5ZRtUQQlNu36WFGsJKkxUL7YOdJ44ZLTR5KEm8UEoh7kr+PSYIjjQ
-X-Gm-Gg: AZFdTZfD/yf4xOmOYoy8HSbmh+r0zEV8YaEluGpGGy7KzHJlvaboriKJ/4to7bOfy7m
-	DS7tRRToH0+mshBUqz03kN7W/cnGdDn75160JkELg3MtlDfBW7YZBeZMi11avSseKTLuHqepADH
-	uS19VrutidOZdVQct71/z+matj0nrWcTqHRfr4xUNqZILeaAWCgTQDay9ckGc0Dx515uSsO8gWb
-	zUoqR1EB2NTf/79mfz36onFD+tQsBlgxYoE37AYS6ib4P6HcEeni1IVl8KkcbexxUve3SBfkrB8
-	AuLswNETvqdsX1BhReIqinJMq6I0keq3+UYTmxF+PSbxKgDwE0up3/s6O8yEerJ1ukvmDRo81kn
-	zsi/emyyVhzyCTUY4lsjCwOYgHeU8lyBJJp/ztkMqdHsIkYRzE6TTBj/lNHx6chClsULfjNBhqx
-	mnc7e8+8XM/SUCh8fQaxnSEevtfMvzk/n+XydTMwu8mJAHUjU8MClvzLJCboK/ZEXaE0FBQnS4B
-	xvDiU47RugWVnObpQ7B4pdxHzQcp7tEQ1FP5gPJkZX7xngFt6TYf2zOXFbGRCRuhpADe+8ztL7l
-	MRnsnYvJbNVdliv+QjqphIjFqcNuq6WgULg=
-X-Received: by 2002:a05:701b:450f:10b0:1b5:22fb:848d with SMTP id a92af1059eb24-1b56f87ae7cmr25753341c88.16.1796068821479;
-        Mon, 30 Nov 2026 12:00:21 -0800 (PST)
-Received: from localhost ([2409:4071:4e9b:468:fff3:802a:1894:6274])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5569bffd2sm74666009c88.0.2026.11.30.12.00.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:00:20 -0800 (PST)
-Date: Tue, 1 Dec 2026 01:30:16 +0530
-From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dan Williams <djbw@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+        bh=d4PBCHGxTXE2Ghs1Z5kZGTSVr0KYbC4Mu74desEcwCs=;
+        b=J0IaHKrsQh3dK24lYprvM2zakySHHqfWeZM8TKvEDwnCs+c+cf1dwBvBVTW3rSFob0
+         +TRtxj58BttKBQ8gucGLWRijPA5ZcZn/HwxOItoKdjlABD9Y2jxcEg311bcHzanhKl2N
+         pmJzvBGobS0U16ptG505R7hiS4UpQhXAWgFNeE9pTFuyo9AAwswevFh2KqgjP8wPaxSj
+         Gmnw2TMO1vJ2QkhyXudXoe+CVxaE/qdDnaX4bypokGqgceBvKsq7Ag3CiyyBnarTgUrV
+         oPF6tRAjsy6x4+/GhYLtTP3kElaKrq/7xJRkC0jQbFno8q4QLAeI3FU3KE1ibQT+A5xU
+         BeSw==
+X-Forwarded-Encrypted: i=1; AL+hErGLWbkOLP8ugCd5qdk6fMLotcq4yIWcn9aZsXAzuhvlPmyxxx4tSGFLX3fgLmuDXF/c80OZdHCPJA==@kvack.org
+X-Gm-Message-State: APuU4Z8+3RvBgu/DP6AQ0HraSddnZLJFhlbxjWOcpQG8JwBgrjH/L/d+
+	yiiudVTS2eMtlb48DDiGQKSo42g1TI/RJrPItuaLN3LWldS0JMDod+c=
+X-Gm-Gg: AZFdTZf8WDowfcU/enhqY5tR2MIQm89bGjSfWhmtigTr2hhcpz+RcJNIBXqQzd3UkvA
+	L7zsGK6YmUmQkT7K7QH1b/XCqKFhESEGg2F3dcf0KBQlgKQIBGDdwuAgs8BAClUcGxi42V1QrU0
+	MFpVXa1IxilyN8qO7bXupVdlEe7CCmiuQuQABpQ6EOs1cT40Gnvkt7xW7NHG8+4MAmLROZ9skeA
+	tHMTXgbGTu74LbJXPtIdCy2uRi2RcLGK9q/71KVV+8B/slFu6jN9L4pAyOrX6ASI4vUz7g2w0Bv
+	CPFl4PkTdt0CGAU/FxRNx8itV8zGeohFrRSCEB56QUUSYj69hH6xT3QilCsJ56RDOxxjQnKRrrR
+	eRBwzk2A9cZ7hUagwnn95kH4JiR0ofb/3XOGf9X5EbEwjMUz8nl0XgdTmNRGNgruQmo47+9+gVv
+	739lEfK6rU5kiwaVbTETRUPVNXdBbP0J6ciS9VM8rCS/nt5BxLcDUcKQ/5Hh57+9dJ5cEWE4Daz
+	2hkmk/o/6eIMey3ax9V1nd2BNSKCQF70m4kl1VnWdmuVXI/pNTQiXausqOYYhvc9AX95SbRpRVg
+	VbsUsuX+s0kJh/yYNreqqGzwWMm1u4PZVOjCGd5KqQ/aNv3Cud7zBoaxpkBZLcFEffxcthWH/bp
+	UyfJ8JDNjaoPVI0Ik
+X-Received: by 2002:a05:690c:6a89:b0:8b4:e2dc:3f13 with SMTP id 00721157ae682-8b52043ba00mr128370737b3.30.1796068951771;
+        Mon, 30 Nov 2026 12:02:31 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:df8:9709:d11b:8e64])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520330e86sm135786677b3.38.2026.11.30.12.02.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 12:02:31 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: Shivank Garg <shivankg@amd.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Rik van Riel <riel@surriel.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
 	Vlastimil Babka <vbabka@kernel.org>,
-	Breno Leitao <leitao@debian.org>, Ira Weiny <iweiny@kernel.org>,
-	Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
 	Suren Baghdasaryan <surenb@google.com>,
 	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
-	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, David Hildenbrand <david@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Kiryl Shutsemau <kas@kernel.org>, Harry Yoo <harry@kernel.org>
-Subject: Re: [RFC PATCH 0/5] cxl, mm: Keep device-reported poison out of the
- page allocator
-Message-ID: <aw3V0ComgMyGq61F@acer-nitro-anv15-41>
-References: <20261010162017.62506-1-shaikhkamal2012@gmail.com>
- <20261016214206.1dc8484a@jic23-hlaptop>
+	Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Karim Manaouil <kmanaouil.dev@gmail.com>,
+	Frank van der Linden <fvdl@google.com>,
+	Kinsey Ho <kinseyho@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Bharata B Rao <bharata@amd.com>,
+	David Rientjes <rientjes@google.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] mm/rmap: batch the unmap of large folios during migration
+Date: Mon, 30 Nov 2026 12:02:27 -0800
+Message-ID: <20261130200227.82773-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261126-migrate-rmap-batch-v3-0-4112998fb472@amd.com>
+References: <20261126-migrate-rmap-batch-v3-0-4112998fb472@amd.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261016214206.1dc8484a@jic23-hlaptop>
-X-Stat-Signature: 4xpkhfiy1y71nwpwtftemwpbfax9ox56
-X-Rspamd-Queue-Id: 50EC540006
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: f3tzfzfrzg18of8bgtgafj4nu75ybfrd
+X-Rspamd-Queue-Id: C2E0EA001D
 X-Rspam-User:
 X-Rspamd-Server: rspam03
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796068823-41879
-X-HE-Meta: U2FsdGVkX19/b615Kb5jpXRtacPXu2rsAzObep9BrAMBCwD+bnNOcsP0qjyaNTReXR6Yibr7AzY6v48s8vE3iSLO9GRM8QwUwRRjD0f/C8jrzuo401yu/8Kdo/UxFCodoLmux/EKfVq4IXNexED/fkIi8JqU7c53pe1wrQNRwUNoNKKLZ1xuzBf4m2qou6aHvCPr4QiewMQHWs6aspFn3te6t1wVTdf4ZFoIwrdAIy5lFasctVRA/mSBV18xlwvHf2HKy//CxpDDesjESfSZu+o8GroV+rWEsX9MSYmXTsg8fuMzTAEE13nksvFJSExvGrwXl6t/h8KrjIdW8CXbLAbdT+CVaK1IvZXDka567PiPLFUFha/z8sCfzC2Q2nx2xJlhEfL9wlDZO6i0zhS0sW9+j97u6s72Q5BhxSOghFKkemOLqCGgXbQllWTA0zhCcv9SKviETr0cck2mTijChWfhNSOcBFxVmuEsxgs7ftHDt55BXq0oBy7ICsoVcNNGdKL3t1bwBAbk9OYf+TKvXIdPI3LRW6A8M9AyQImmMiGl5CqT+YFUrnYoJDWU9GA5P+VHk/Nc7U1xXotCUtMvwvknuCy1tqIyYFz6VMf4xrAbwR/jjRvMsz9GhXjrWLm8/GISzn3ZgIeBXdv7tl/zLCSV3csA5ylgonPHkDe8K+H/F6JwDwUjj9Kc+3Q0do0VM43gDYnWzlAD8fR8DSqM2eYSQsXr3SgQGDk3Mpwnv+QvKN2S3SiTNoO1G6riS5WzJGTAP1kBxQ6DHCGwSsNZWb6U/pIky7LUlFjKGMwI0Kh10hJDEzB91Ra+/biAyoQKcZs4rtcwVhlbt6T6O7F6CtnFCGAzRJ0kph80dGbKfSrDJ/xPwYa+DxRuOhbhT5Eo83stcR4XyUgPNnI6CHYDVGIkxbRjOb38BAO8H5gq6ZRnnlhdSyC3EZwnGNtNkc002/OTyuNoi9kPhgpddSJ
- vDDQOPD6
- vq5o47i9N5nbq5VaECHG+b7uE9MnOzMa6Q6yrmmZ/0VfVuGDOyMkOy0DyqKDz8Yt363p/IoRSASCFQSvkvz6bBcm1Fp4dQ65LiutGBvWiRzI7y7KqUw2tqM+dJpjXn5yx3nAx2yLLUp9xBd0OtjtLSvqnwpVaw10hP2w/MSfbvg45ke6zHuMMqCRgX+jp7uNugymeii3vMZUp7lRJqoaetfBlyZLo3dPvhIFcA1kFmbR4Sh7LmPxBDEe8mcIZfEA+epatBYb+zzwOFrJ+tyAmICgFsq+0N4DsdfM2vFlG2GgRsNZG7L2VfFLTewbHsjLzyBPnDunwjHJuWbnkrf45ePRNoSZPIrJ4Cm7gInQneBdWnrs1fTMGIv6GFX9IpBjEH5BjKLAH/wppvucwQTQDkBI3VAaYE11VPqdkNR+aDz7qkNXCHeDIZo28gxVHKgb4uJceA/juLm623StxXUYaEY5WPRrd7XQGm/fte5uus5E4BedE7Ayq7m+8KvMiLGmoJ89oDYnTOypxVWHCsqtSxDjeCllJ15HRHVHcJ18UTnB6aCBkPyQ4mit/Ie6Aeei6EpDgEMztZT4mPn4Sr5NCmiHQbQxmcsi+Ym8ejhUwAW4hDRKc+Jois4BZEvhn+ZqJJbgkwBpyktcx+2gBQamfoiQkV+ScevYMMhKLbNxJBbpGyhCmxphD6DGnEdJz2Y6US2OPfllim8Ygux2ZQfBWCPWfe0RxkX2f7dIGBMT/BdJbZ2XKZ1k4x7WQWNwmmUkBquvuuWwUbu1QAZ49m3+Gt9WFZFS0yvzSz3Zut7RiOApIOD4=
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796068952-434372
+X-HE-Meta: U2FsdGVkX19Ik8h2BisKmLy2a19INX3qx7sIS/3k3aYUU6M+RkBVcmM71tiD1K+1JzIc7UuJ3wve5ylQ2yQf0NTNY18AbP3UeRbgOv18XtnVuRrW3fbEpyEjrl9BMR0lYe9nKTzuJaFfPU3K5vqQN7kRp2K58DTYCL2ZICA+t0CdFk41xSgOqplbD3X0Z3mOU1CrvJBT3iy1rDkaEkyOzP8OUFWgO1VMJ5q6aZYsgLZlev/wh7ljELfI2ixVwLr7JGmSYd6n4yI5YHYN1ry/9bqde5TbVsbqToy1xB0CCN7Bj5cPH47zvJ9TCmvFCEpsZMFi1gRjKwqRIZpIlHVbPg+Pd+n4YtlD4BcXQyScmUx/UBBvnPqHIs67cDWjdt1wznghwzlFsJj3YJ+OI3yikXidxt6pJpKC3fXgg9QjbVnD1ne4z031qLQzOOP2rRGPWDVbOQUYxjqOly0546aKQ6HMxKxb1amff8k144yX6O14oIkE629TK/+1T76JkAfVZamNqsPDYJ1cFiJLLRYUrjIB+8NAujdMupqz4U8rbdM/dFwnAVIufnI+4Hg2TzUjv3ooCVT0cYDbjplWrApvH5NK/MPp0XO8QY7S28c+NAq7oXT5L2b98kfHs1K7vTGJG5Jeaw3mu9DmnOJPZgPUSzugNfhDsaItk7FefRXBdjmHpmHnGnLSc4ffLBdGKnZXfEiqR5tVSaxpVJBK8NteTI7ES3UmQaS/Cz5qFwXucTZHSIY5gcv1B5bJER9i0M1LV6MUHi5xRyTrAaUKQnxVFbUnjz5jbGjitUmCnUAbUQ3mfHo0MzIjTREh1HcMNXYZYH2Z3Ppn7Y4ag7vXd/I9i6DCnKQ14sC57kl7e1N/hbkt77kJikyDT2989eEP6CtbGmxcWjEiv5oZdK8E1AsrP3bwr21B51vYhtK2WzfycVaMzUlzTM6hBb1o/+Eh+ErT1V+3CZXquPBughoG7mY
+ +bA8aPlI
+ 8WwaoUdQnAqWkIkU5IlJM+mkzyph9vsjkiDMGCl+Mr7oQCpW4INqOfk1o+/E/BqkVgR6bebbRdosSONGOyKpd9m489YYCU2KASbL24x6Lw25wiaTyzHpGNOraJ8bvxt4p901PFSH5kweTiDrT5LfnweVvhh2+6/wfOQzPRxUCf40rZhFEP149O5D+shP8Nj3d+a07huVujShV4uWZJGWyS18zz0mgGLTn60lPqVAszW1PfknQtEilBGJm+06zhoyfzrodVQpDKMAtChEoXjxAKe5AADpNGo+FnHAwY76Sv7yJnngjcLm7hEwlLmh19xTf8r3mJcM39AAtlM7FHilSbRrSl/dZCxJ8t6Tz5InaXUnupihwMFiy8sjczFa8meI+0421/y2DYxTjmM9BnLI9pIfAq2fVDC2xGBkrXacRqVBptqWukcdXKCLf2AtCx6v/6DIgoGwXTGuZVRpd30WR5HwS0cs5b41pnHyWB2XJSj1bNYIbzYl6FmQ8tRkf48Ap9vW9BUv1SI1JUp9pAwp/7XQK7KVRhn3luKcuEGjt7krSIBiSAIExiHATtLUvozL+nHu8EM+Lro+cal0kjGcF9XIaX7cvh37JpVgKRebz6mA5RSy3gREbyZD2RsPNxL/gn7k9eIjBOS1azpsSj//NP4A9EnnKvSb6GnjlLkTvEIgzkvPBPUnjFEdiELcwc3Jin/1GOjAPJypZ7NZx+HnIknZCmy3n9/uzOf8eaux321Cr8Fd9WFjT35c2IlCq3d82QvnC26KikOE9dY4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,173 +157,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Oct 16, 2026 at 09:42:06PM +0100, Jonathan Cameron wrote:
-> On Sat, 10 Oct 2026 21:50:08 +0530
-> Shaikh Kamaluddin <shaikhkamal2012@gmail.com> wrote:
-> 
-> > A CXL memory device keeps its own poison list: the DPAs it knows to be
-> > bad. The list lives on the device, so it survives a host reboot, a power
-> > cycle, and moving the device to another host.
-> 
-> That is a bit too general + needs backing with specific spec references.
-> I'm not sure for instance if there are any guarantees around poison
-> lists for volatile as some errors detected by local ECC will be intermittent
-> anyway.
-> 
-> I may have forgotten it but I don't recall the CXL spec talking at all
-> about any long term tracking of errors in volatile memory across power
-> cycles.  There are interfaces to test memory to detect stuck bits but
-> I don't think there is any requirement to run them at device boot (and
-> we haven't enabled them in linux yet as on demand things).
->
+On Thu, 26 Nov 2026 09:53:00 +0000, Shivank Garg wrote:
+> This series lets try_to_migrate_one() convert a batch of consecutive PTEs
+> that map the same large folio in one go, mirroring what
+> try_to_unmap_one() already does, with some refactoring on the way.
 
-Hi Jonathan,
+Hi Shivank,
 
+I tested v3 on an AMD EPYC system, migrating between DRAM and CXL
+memory. The gains have the shape of your Zen5 table.
 
-Agreed; I conflated the device's poison list with persistence of its
-records. CXL 4.0 Section 8.2.10.9.4.1 requires Get Poison List to return
-currently known poisoned locations. Its reference to volatile and
-persistent partitions concerns the DPA range being queried; it does
-not guarantee that poison records survive a power cycle.
+How I tested
+------------
+- An AMD EPYC system with DRAM and a CXL Type 3 memory expander,
+  booted with mitigations=off as in your runs.
+- Base kernel: your base, mm-core for-next 518cbccb58e4 with Dev's
+  v5 [1]. Each result compares it without and with v3.
+- move_pages() of 1 GiB of anonymous memory, one mTHP size at a time,
+  between DRAM and CXL in both directions.
+- GB/s = 1 GiB / wall time of the move_pages() call. Every word is
+  checked after each move.
 
-For v2, I will say that the series queries each participating decoder
-at region probe and withholds pages covered by records returned then.
-I will remove the claims about survival across power cycles and device
-migration.
+What I saw
+----------
+On the base kernel:
 
-> 
-> > 
-> > Linux reads that list only when user space writes trigger_poison_list.
-> > Nothing reads it when a region is assembled, so with a device that
-> > already has poison:
-> > 
-> >   1. the RAM region is assembled and dax/kmem onlines it;
-> >   2. every frame enters the buddy allocator, including the ones the
-> >      device would have named had anyone asked;
-> >   3. a task is handed one and reads it: machine check, memory_failure(),
-> >      SIGBUS.
-> > 
-> > This series reads the poison list at region probe, before the range is
-> > onlined, and keeps the frames it covers out of the allocator. Nothing is
-> > unmapped or signalled, and no runtime path changes: the frames never
-> > enter the allocator, so this is not forwarding latent poison to
-> > memory_failure().
-> > 
-> > Dependency
-> > ==========
-> > 
-> > This is built on Breno Leitao's hwpoison series [1], which keeps frames
-> > poisoned before a kexec out of the next kernel's allocator. The approach
-> > here, withholding frames as they are onlined rather than taking them
-> > back out later, follows [1]. [1] hooks __free_pages_core(), splits a
-> > block around its bad frames, and marks them with hwpoison_boot_page().
-> > Patch 4 adds a second source to that hook.
-> > 
-> > The two cover different cases. [1] records frames in a bitmap spanning
-> > the RAM the EFI memory map describes. Memory hot-added after boot sits
-> > outside it, and CXL region memory is hot-added after boot. [1] also
-> > carries its record across kexec only, while the device's list survives
-> > reboot and migration.
-> 
-> The CXL region - may be hot added after boot.  Whilst I like that model,
-> on many existing systems the CXL subsystem is just identifying what
-> was already there.
->
+  folio | without v3 | with v3    | gain    | try_to_migrate() ms
+  ------+------------+------------+---------+--------------------
+  4K    | 4.77 GB/s  | 4.81 GB/s  | +0.9 %  | 42.5 -> 41.6
+  16K   | 7.28 GB/s  | 8.36 GB/s  | +14.8 % | 35.2 -> 19.4
+  64K   | 9.18 GB/s  | 11.18 GB/s | +21.9 % | 34.4 -> 15.3
+  256K  | 9.66 GB/s  | 13.22 GB/s | +36.9 % | 36.1 -> 6.4
+  1M    | 10.15 GB/s | 13.54 GB/s | +33.5 % | 32.9 -> 6.0
+  2M    | 17.61 GB/s | 17.30 GB/s | -1.7 %  | 0.33 -> 0.32
 
-Agreed. If firmware marks the range EFI_MEMORY_SP, the CXL driver
-assembles the region and dax/kmem adds it, so it goes through this path.
-If firmware hands it over as normal RAM, it is already online before the
-driver can read the list, and this series doesn't cover that. v2 will say
-so.
+- try_to_migrate() time drops the same way as in your profile.
+- 2M is PMD-mapped and unchanged within noise.
 
-> > 
-> > Applies on next-20260908 plus [1] v5. The num_poisoned_pages_inc()
-> > change agreed for v6 [2] does not touch these patches. Patches 1, 2 and
-> > 5 touch only drivers/cxl; patches 3 and 4 touch mm.
-> > 
-> > Design
-> > ======
-> > 
-> > Which records are withheld. A corrected error never reaches the poison
-> > list, so every record is uncorrectable. Only records with source
-> > Internal, a failure of the device's own media, are withheld. External
-> > poison was written by the host into healthy media and a rewrite recovers
-> > it; Injected poison comes from the Inject Poison test command. Withholding
-> > either would make a recoverable state permanent.
-> 
-> At best a detection of an ECC error in local media is a hint that it
-> might not be cleared by a suitable full cache line write.
-> 
+With the copy offloaded to DMA, the batching matters more, as your v2
+cover expected. For this I used an offload kernel: the base kernel
+plus your offload series v6, with dcbm holding its DMA channels while
+offloading is enabled (results in [2], code in [3]), on an AMD SDXI
+engine. On the offload kernel, CPU copy and DMA copy, each without
+and with v3:
 
-Agreed. I overstated what Source=Internal means: it identifies the
-origin of the poison, not a permanently failed location. This RFC
-withholds a currently reported poisoned page before onlining, but
-does not test whether a full cache-line write can recover it.
+  folio | copy | without v3 | with v3    | gain
+  ------+------+------------+------------+--------
+  256K  | CPU  | 9.73 GB/s  | 12.31 GB/s | +26.5 %
+  256K  | DMA  | 15.53 GB/s | 23.83 GB/s | +53.5 %
+  1M    | CPU  | 10.08 GB/s | 12.66 GB/s | +25.5 %
+  1M    | DMA  | 16.21 GB/s | 25.54 GB/s | +57.6 %
 
-I will correct that description in v2. Recovering such a frame (write a
-full cache line, read it back, and if the data is intact give the frame
-to the allocator again) would be a separate follow-up, not part of this
-series. Is that acceptable, or do you want it in this series?
+The offload kernel moves the whole 1 GiB in one batch (v6 5/5), so
+its CPU numbers are not comparable with the base kernel's table.
 
-> > 
-> > No host-side storage. The device is the source of truth and is re-read
-> > on every probe. When a location is repaired (sPPR, sparing, hPPR) the
-> 
-> It might well be repaired just fine by a host write assuming the CPU
-> arch supports clearing poison that way. Ideally we'd poke it some to 
-> find out whether it is recoverable.
-> 
+Tested-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 
-Agreed. A full cache-line write may also repair the location, if the CPU
-architecture supports clearing poison that way. The cover letter lists
-only sPPR, sparing and hPPR as ways a location gets repaired, so I will
-correct that in v2.
+Thanks,
+Ravi
 
-This RFC does not do that write or check whether the location recovers.
-Trying the write and reading the location back is the follow-up I
-mentioned in my reply above.
-
-> > device drops it from the list, and the next probe onlines the frame
-> > again. A record persisted by the host could not learn about the repair.
-> > 
-> > Volatile ranges. CXL r3.2 8.2.9.8.4.1:
-> > 
-> >   If the device does not support poison list for volatile ranges and any
-> >   location in the requested list maps to volatile, the device shall
-> >   return Invalid Physical Address.
-> > 
-> > A device that returns it, or that has no Get Poison List at all, is
-> > onlined as today with nothing withheld. This is also the reason for the
-> > RAM -EFAULT tolerance poison_by_decoder() has carried, without a comment,
-> > since f0832a586396 ("cxl/region: Provide region info to the cxl_poison
-> > trace event").
-> > 
-> > Incomplete lists. If the device reports overflow, the host stops at
-> > max_errors with more records pending, or a media scan is in progress,
-> > region probe fails rather than onlining on a partial list.
-> 
-> This bit needs shout more about as you just stopped region probe
-> on regions that previously probed (but would potentially return poison
-> on some memory).  I'd put a Note: Will stop regions probing if poison list
-> has overflowed. right at the top of this cover letter. 
-> 
-> I'm not necessarily against this. I need to think a bit more on the impacts.
-> 
-> Certainly an interesting patch set.
->
-
-Agreed. This changes probe behavior for regions that probed before, and
-I buried it in the Design section. v2 will have this note near the top of
-the cover letter:
-
-    Note: A RAM region that previously probed may now fail to probe
-    if Get Poison List reports overflow or the records cannot be
-    retrieved in full.
-
-Thanks for the review.
-
-
-> > prerequisite-patch-id: a23fe88ab4529b6a6669a991e15cf1631311391c
-> > prerequisite-patch-id: 111c69880ed0e148cdda285896c006e8d1fc98a8
-> 
+[1] https://lore.kernel.org/linux-mm/20261123053543.295467-1-dev.jain@arm.com/
+[2] https://lore.kernel.org/all/20261128224616.66122-1-ravis.opensrc@gmail.com/
+[3] https://lore.kernel.org/all/20261128225943.66318-1-ravis.opensrc@gmail.com/
 
