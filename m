@@ -1,97 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47DA8606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5590606A330
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISWCzt9V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BITcF6H2
 Received: by kanga.kvack.org (Postfix)
-	id 6D92F6B05B6; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
+	id BC36A6B05B7; Mon, 30 Nov 2026 11:02:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6AFC26B05B7; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
+	id B74616B05B8; Mon, 30 Nov 2026 11:02:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5EC6C6B05B8; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
+	id A62836B05B9; Mon, 30 Nov 2026 11:02:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 3E3806B05B6
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 58CD64088B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:58:00 +0000 (UTC)
-X-FDA: 85492241520.29.6792D11
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id A75752000C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:57:58 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ISWCzt9V;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8AD396B05B7
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:02:14 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2733F80AE9
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:02:14 +0000 (UTC)
+X-FDA: 85492252188.20.EB3C1C9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 6D7F8160020
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:02:12 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BITcF6H2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796054278;
-	b=gU3alH1aS67YLUKxLDx6Z7TLdJ22FUSKJrRtNlYhHWD+ApxWFc1OYrYGsXmrEFgVTAqga3
-	DZ7UocCvQlETbqSh41ZdwktK1zyqQcPlI8Zh6Y4bs7G/bF2j5ewPRY7HxUTjNEqlhkwN/R
-	tKFxnQoFAjpsOB/8zMlA6J3kSKt5CnA=
+	t=1796054532;
+	b=s12KmwW+RexDsRT/uJ0kCkyt1Cgzj+v2Q2EmuLx8w4wEH4g3M5TaV1FMpnlYXgXURbW1EK
+	/avXRcu7+ygX4IOlDcbx8tCqoh7VR4USHI70fMFe+9OcN5u8G+UjYSUQgGWcN1+52Z1UEO
+	PVWfcZYUDqENoixBKkd1Azx5qsKYpvk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796054278;
+	s=arc-20220608; t=1796054532;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zkgSQ+rEGfq+P3t3IP/Z/D3ZPC6UMqJEFf5ibCqEbLA=;
-	b=mLOE1aD7FWKBD2TbRZgX9a7ReEo8S06h0GzdjetFnD973CEKmwl1GRzXwrUZ9C8Nbdaufy
-	USKBEEPVEHeczq9MTt0VgpCsklFPtMM9CBZ3yftiSUbBOP2zop6rHCOtpKqczCTiq8BEG1
-	NkSE9FeJVZNAq+MSbwMUDkwFKJnx8uE=
+	bh=NhOMobs9bFMNwxetRdJBuZd0G//PdimdXxU+Kkzye8w=;
+	b=Fuzzny0SBR7tX4rYRRilUUr99pootE0/1l4zMpvI1sgIVb/illBvXc5aPpJp46QUNGtIjW
+	gcORS67Sli6BzljM56GGJgflohG7J3Oy2EBnfxwXBTQzCKY680oH7O43rLQqPGhCH1TEOT
+	LdMPOJurfsE3sOdWouwI5uU+1apuyQk=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ISWCzt9V;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BITcF6H2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 242D5621E5;
-	Mon, 30 Nov 2026 15:57:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C091F02EF2;
-	Mon, 30 Nov 2026 15:57:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8AC7A41428;
+	Mon, 30 Nov 2026 16:02:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8261F00898;
+	Mon, 30 Nov 2026 16:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054277;
-	bh=zkgSQ+rEGfq+P3t3IP/Z/D3ZPC6UMqJEFf5ibCqEbLA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ISWCzt9Vz0xhXJUUqfEjHv5AeOL3rieyAztLa+O3Hxat1Nnlv2gYC0gb89lxRdhL7
-	 ooi3hdejrGbyV315WCDCFN27mXx36/N3KgfeLazeIaaXyM65kbYalclqBBVOoHeGDk
-	 KXWYYfG6pL20m4XisRVWqO3ImIRig6Bfnv9xWsJE/TMT29z/LpJmug6OiGe2sSjHCA
-	 ukiktd2XPeXCE6foI8JCeHky4zYUGwwWWQaZhUF6k8GAvkCkHuqqK5xuE8fHzl6Z+B
-	 BtqR+jqb/clVq+ozAWWNWdz7zL7EckcPTVhBACyoE0UX5n5zFujOBIgZ5eHDGDP0fv
-	 agYJMHYtaDsog==
-From: SJ Park <sj@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
-	"Brendan Higgins" <brendan.higgins@linux.dev>,
-	"David Gow" <davidgow@davidgow.net>,
-	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-mm@kvack.org
-Subject: Re: [RFC PATCH 1/3] Revert "mm/damon/tests/core-kunit: test the size charged for a filter-trimmed region"
-Date: Mon, 30 Nov 2026 07:57:48 -0800
-Message-ID: <20261130155750.108630-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-241501@kernel.org>
-References: 
+	s=k20260515; t=1796054531;
+	bh=NhOMobs9bFMNwxetRdJBuZd0G//PdimdXxU+Kkzye8w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BITcF6H2iSghLWzVrQzFXPuIyn/bbilmj1yKgoniWq+/X9N766IbEsHsb6nxUmYJt
+	 IVukgqGgw97uC9lTpQbBRCuQMen1rQAJU1QHivpHcVmerNl0OMuxvzyMESy15afIvx
+	 pICwrAY5Y5b//rbtfQHRUriA7piOsB0ipUT23eaOK4fgakdGihlwccS4sQrfHxmqOy
+	 lc1HTWsHdJQroFK+Qa4SI3PYLtTgwnvVncRtL2D1T0UJHlJAs1VivUTATr/Z/6ivur
+	 es8Z8SszFYWk5BFUKUJAnaaaUY9WrUQVaztfyjc4J2u3TTfkk0wWg6f/qe2i+4+rTd
+	 qzKW9qlfLKOfw==
+Date: Mon, 30 Nov 2026 16:02:04 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Zhenwen Liang <zhenwenliang@google.com>, Zi Yan <ziy@nvidia.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org
+Subject: Re: [PATCH v2] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test
+ before the huge_zero_folio load
+Message-ID: <aw2d4UkU9rH-_GVC@gremlin>
+References: <20261129125223.1182465-1-zhenwenliang@google.com>
+ <0f23727a-400f-44b6-8932-e06179b34ae6@linux.alibaba.com>
+ <ef6a56db-d5ba-41f1-a681-a357fb64abab@kernel.org>
+ <aw2G5Tl82ZQ7bvL8@gremlin>
+ <1c5a7108-297e-4a1f-bece-c1c6be170077@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: A75752000C
-X-Stat-Signature: 9o3dqbb5qh41tq8rx7s3nftddt1o8ugh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1c5a7108-297e-4a1f-bece-c1c6be170077@kernel.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6D7F8160020
 X-Rspam-User:
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: hamxxsqap4mik8pytjwwn114wydtpmwr
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796054278-925295
-X-HE-Meta: U2FsdGVkX18EotXjx5MxV8euSFnJTHkZqgWyc9v0bbDYrXQfAHChyC2sbnOmFkdsgW7RGiLSp9B1OyMRhyv8XM+/c5zRpxugqOcTEySDxCrb1vdVM4IiIw20BTLn1z9JhkbdiQgk/GsqJKeoSNLL+ARbtvZz6uwdFDcEIqIge2aJbEFEfTmvreOPC6keMtGdPBAoZchjg/3FKZVGPMi6MPqkmcRLY8oVMnNTbFH7n1NSgX8JIQIcidtYzWHk0rdooDwI9PpQVHOfEOhWTTqPi2i3XP+55RewyOnfbBcr/bVYqxsZNpzTfj8MMOQ889ImSdqHpmRPJDJ9q44KmUu0iFiRvn+ydZnB0CLivCDhqhBn7jD0RhLTRqxa+iY0zdwIhhMGFt59IiEDgqdWRmv+6abJeu09hIJKd/ZCx4VjV+oOhjSbMsMEGhFxcUrtJ8BKeO28qqc8YLDwhotq2SBu6oESyH4eoFuVVgcrsAzWyjP/VO+kOBzIUnVuIaJAwoLfH7/N4PY4W7DMOYM4ZNHHwUy2NgFaH0NRGqtKRRxm4QUXdj9BmVPL6zLomZhuTofvqKmQT0e/I7RoSUwRioTHC8vrlL6TUKQ2DnIXTgG3FID96LZYl7+vVF6agqRsTIbqbw6zQeHicA04xYTftQFtAwN7cxCjCg8IfeQf3KfsGCJHmR4K7ViS8N6b5CY5IcQ5yAWFtrgmqsJ0SV2FLjJg80xtNIx1h1k6EB9D1JvBVSCee62xwAfXtJ+61Muw+Pwk/sK/FqQ6QKexQ9NnfwsjPD4ZPml1upYf39k6IelaEOwk+YJvRul9Oo/qPSXI1j5WB7l+nzsa0hQgR27UTkhMhhcXkib8y5LzOEF9Mi5PQ34j1/tcvGy152Os6AFcv8LeQz9U/l+h+zhZYJ+RFoLjsrq8RZKsGhtNVVIBM8y452mw5gh+5+LJz3V6gFTGhhsnC/heLiaWf4MgFl7wBp0
- 1KFyS0vr
- WTHSBq6pi/ntMwNnN5cWwe9c1s2NklOLyCYFk50xwMZ7nCy/iyyq9cg5UZsCriPhkvGg3WN0lCBZ3T1uc9OD63UQuaRFCHBCdJcaraVfS6GYuJamulSAaK75XqeQrFMRmogSH0DgZeO4dFpJUXPPjBX0Z0PYVtPEaRXFUB8z2M5PDjVdCZZ0ZhPOGVyRwRRnezer1jNRPxE3w+6U+Pm/YoTWDJdXqbGq+CyqX94Sor5tcV42Dm11lns1XakeDE1DX3+CuJ8entA1XFmgVFRUUpQmaRw0KXul+CntyFfebQpP9ubKJmUjQiQJhR9u6tcrY2rTLUzT+j4Dr1zNqlSdto3zGgGac8PIT5KcNzkdXmVC/NL57EOIPEGOATVTVPhToqN7fOd0ZGXUdylHiUcMdf5kCy5f91A0/TMSNmN1M0LP/qgDU/AmlM1xAPSgQL9eFP75NJw66mfMreHfEIPTiH/eWhzcH5jhuLhU94dePaP53LW3o52EMT+2cbeA1pS2lbZhRWAwO3bq+foPHi9oCwV1m64DLtGN6T5SMI3xKvbSOOIE=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796054532-900576
+X-HE-Meta: U2FsdGVkX1+D8aLcMSpjC9UuKO//R9NlPDL8sUHizVtOgIH/Lptw+8wcbPh4OSyixC9Bco8yHpCMDs7cArgi5/jj+SVMy/rhEI8amCNR+xB04/9mB7tjvBFzuqsy+WD7ZM0m47gFRtgaNAa27bD6xytmy/b7Ppnkwz3/q01WMXsyj66ShywnmYFFkTPHpGaOhNFuxnfrU/VUiQRnAYsLI7uem8Q8w2GcJS9DVPL27LnwtcYKZyxhfEfJHSw115eT/MHMRoYUmckfnHuaynT+Itu8NVh8ABbpGPAK8WxVU3nlaO5txn7bnEixWeWUfxjQ5MfTA9gyXyX845GZygXsbkX5FLR3USxKWo/l+94jcy67hBn36MMF70g37jIKphNLpmERJjNoJBYGPdWhPIEhqNRi7sqQZSxMOSEMvMK2gyO2cSFMgQPycrW6uXcvZDo5hNgnuWUe1KymZCxCWjK7oiyLzN8MWs1QEyNkvu9OJa+gpy0HoVTakBrfJ6nVHRikS3O13ATTl9ePpLaDvjex9CzHtupKWe6vesSXXt6anA4GQzjswwrMAhDYY0VO5H/naxUfO7HEPh6Gpy6CIZVWD41yGTA/Zse+4Nu2T0v40MioT8Cr1w4dYTIPwKHhQzbmX64mzUrQ7MDjd7CMCOHn3RS4CuBw5Pvvz2OgWbgoYTkHxy5NqZRGe+Aya+4fxdXVMGqmLtFdo8YE4lr0ACeWcv9K123pjzmQlcVdwKCZzYFs0A1mhdrS3xIk7ThYtsq6UudMgB/ThaKrng9jUvYbZ4APgpE/J8zRyM7/Mm+CP1CUcLjMNCLaBnSipDgWjRHJlg6NnoItZwvjcvr59xxlW4Ty60pC4aUlBnkdvPQn7nERHri1QwqAnE8DAosGsD0Mk8BgBNH4V0jqQ9dEzH9babHKTWJiiIQW806dp3lnDKLr7kdc+P3A2mOqTAc+EWFFe9D/9b0d4Y6oMNS97Hh
+ qFa02QjZ
+ OWRrK+oCdz8pOxh1SwvPmIaZL8qOw9NQmQLBb/vJA1h2++bJaX13JVXmd7INA4+BIAHL2vr+H1VFO2RwILX0DWCDtYoBlW8PP8EtLuAFWcwf2JGSX4wCPJK+PxQ8MvW8dkvb0ySBPP2+kac842SGTUZrraCzqnIYwSUPI4hzT6iMyIFE/UnuIKJLYH4/buBE0u76BucNopsO5KGQpxOQ9SlXl0RoLQGZmPDvvMlsu7GP78gsD6p/9YOHZesqhpNzjM7K0Q+FRIe5Zou5Tbj0q//tZsKgC8l/ApqcPH1y6/Qw7/Djg/aoVRPz1Lc0VaB+zEjmt2KwzsQvehZ10mLy08te7+WrrJxTf+D9IX9r5LHHpAhqtCZkum9pimHO7quuVzD3GI4Q9RfCXQ9rJZ2CIg+Bs/YPj9NdTys45SNts4rZmEBIbZtXdju98eRbS6nIJ1aQ8BeOuIfUlgSoEoddhbgCFnbj70nLQpNlv07EkZ9pVNiGXd0WvMmQYZlpF19yz0qnSDoIMYispZKssM9aUuCnRiA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,59 +102,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 15:32:49 +0000 sashiko-bot@kernel.org wrote:
+On Mon, Nov 30, 2026 at 04:36:35PM +0100, David Hildenbrand (Arm) wrote:
+> Can you take a look at v3, if your tag applies there or whether you want some
+> changes?
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm/damon: revert removes quota KUnit test
->   damos_test_apply_scheme_quota_sz()
-> --
-> 
-> commit 4862262ff70f1be1e1a5ee23327f2295ebc0c57d
-> Author: SJ Park <sj@kernel.org>
-> 
-> Revert "mm/damon/tests/core-kunit: test the size charged for a filter-trimmed region"
-> 
-> This commit reverts 1c3352282063 ("mm/damon/tests/core-kunit: test the size
-> charged for a filter-trimmed region"), removing its KUnit test cases from
-> mm/damon/tests/core-kunit.h.
-> 
-> > diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-> > index 73c3bd6a96125..5244ac0ffc285 100644
-> > --- a/mm/damon/tests/core-kunit.h
-> > +++ b/mm/damon/tests/core-kunit.h
-> 
-> [ ... ]
-> 
-> > @@ -2780,9 +2467,6 @@ static struct kunit_case damon_test_cases[] = {
-> >  	KUNIT_CASE(damos_test_age_ms_filter_is_core),
-> >  	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
-> >  	KUNIT_CASE(damos_test_filter_out),
-> > -	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
-> > -	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
-> > -	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
-> 
-> [Severity: Low]
-> Does reverting 1c3352282063 ("mm/damon/tests/core-kunit: test the size
-> charged for a filter-trimmed region") in full also drop
-> damos_test_apply_scheme_quota_sz(), which does not test core filters?
+Sigh, I guess that thing about not immediately respinning is not a thing after
+all..
 
-Makes sense.  I will drop only the first two tests.
+I'll take a look.
 
-> 
-> The commit message says 1c3352282063 ("mm/damon/tests/core-kunit: test
-> the size charged for a filter-trimmed region") added two tests that
-> duplicate damos_test_filter_out(), but it added three.  The third test,
-> damos_test_apply_scheme_quota_sz(), uses no filters and instead tests
-> damos_apply_scheme() when c->ops.apply_scheme is NULL, when quota.esz
-> splits a region, and when the remaining quota is smaller than a region,
-> none of which damos_test_filter_out() covers.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261130152242.90137-1-sj@kernel.org?part=1
-> 
-
-
-Thanks,
-SJ
+--
+Cheers, Lorenzo
 
