@@ -1,90 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3E7C606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:08:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRCbNbdn
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76012606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:13:51 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 86BCC6B05BC; Mon, 30 Nov 2026 08:08:42 -0500 (EST)
+	id 5DF706B05BE; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 81C436B05BD; Mon, 30 Nov 2026 08:08:42 -0500 (EST)
+	id 5B7306B05BF; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 732736B05BE; Mon, 30 Nov 2026 08:08:42 -0500 (EST)
+	id 4F4296B05C0; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 525256B05BC
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:08:42 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id E8B4E160A1D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:08:41 +0000 (UTC)
-X-FDA: 85491814842.25.BF0AE7B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 291ED160013
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:08:40 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kRCbNbdn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 2C67F6B05BE
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8D10A160A25
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:13:49 +0000 (UTC)
+X-FDA: 85491827778.14.C531865
+Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 6D1091C0016
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:13:47 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=none;
+	spf=pass (imf21.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796044120;
-	b=pu5V96kr7JuDuYsLeIRrxYRcb02J2aRf0E9OQJMcAEWoZ3teZiiOfHTS+AxcMp8zC3aGvi
-	CzPhgHl4FydUGHfrEjVWkGakGph+PO6speNi/6LM40mufReZkuWYOxAweXtnJ+39Q9JRuF
-	Ml7e9OZR0GsfBgdQsO4Gy4MfF/FtPPc=
+	t=1796044427;
+	b=buFdLrQgrL9/su9B6dVzS0PW6kPp2DISurUEWnZ9Zu6qvSnXQ7gDMYhAi7lgj8odk83vRh
+	4w/Ts8JA86N7xzuFiepfhy7vhafLDrC1AW4YdU3f3CV1vh3SV5zYALX4BUP01iXxhb97HP
+	5ZPEjrXHDtbj9s13C9JPH79kXyVegNU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796044120;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796044427;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CXskFgDZNBnHa3A6/kFxd/xXhgIgLjXKYo+UpHQ8fsg=;
-	b=gBDHZeuRLGIrUMGcvfWw/q202iE7UYWZdjavTf4ocPwb+qQK0EGLc8vHno+qh/zCyORrU2
-	fWN77SV42N71Y9ox9XR5xwrVY52p2LoqrTqqTkKKD4RKoE/pkL4O5PurzOql/Vis99KFae
-	aBSy9Nd3/mCIXQ3UVpgtm2q3WktLeEE=
+	 in-reply-to:in-reply-to:references:references;
+	bh=myX+LvpohOVU9ywyYv92gWa7fvlrHAwV4f6io12cetk=;
+	b=Ft6kvXx7p9XNI1WcaAnrWD/oZlukcIiUyG4YGfE5CTH30wUizBuULVYOwReCs60oP/O9J5
+	lbHTaHw0awP3XdGQ08eRy/8M5PFtkumOLpOFsCN+lDDQoCO5ZXx8yrcneXH1RTZjSt/fC7
+	mG548jj3GRkPnb10C5qkL3iYvmrS+y8=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kRCbNbdn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C487161838;
-	Mon, 30 Nov 2026 13:08:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D331D1F00897;
-	Mon, 30 Nov 2026 13:08:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044118;
-	bh=CXskFgDZNBnHa3A6/kFxd/xXhgIgLjXKYo+UpHQ8fsg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kRCbNbdngewm8beCKJ96V4MmJhIl+oq2AvCWYly3O2FiCkjQCp5TmF4PWTlV3gccR
-	 bnlZLAAxIYQ1ae3SaEXShWh9kkouOYPJKsT2JqBS7WySd4vGC7rPNtp9eovz62Ka7Y
-	 YBF9oZpvSikc/wbK9p9TA7xqna3O5LQw0L2userNNX6spBg/cAtrdcVGxNoUG7JghY
-	 ZVdKlHuwXI6GnD9ecXobGxhe/wR99VB5IXDnu6Pu6V1TU7N5ciqIacLo75I6llTjzR
-	 MtKIcIM4nPa/T6TyCYF3fl5XeyN5ApUJtdlR6XS4UHK+7YACxdleKddVY7tPGo1oz6
-	 q9m+dvpcCrh2w==
-Message-ID: <sashiko-outbox-241159@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] mm/damon/core: preserve region age differences
- during merging
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aveline Noir" <jm5905938@gmail.com>, "SJ Park" <sj@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261130-damon-preserve-region-age-v1-1-8701093ad356@gmail.com>
-References: <20261130-damon-preserve-region-age-v1-1-8701093ad356@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 13:08:37 +0000
-X-Rspamd-Queue-Id: 291ED160013
-X-Stat-Signature: 347q937su78xomgf7hanrugnex35hrr6
+	imf21.hostedemail.com;
+	dkim=none;
+	spf=pass (imf21.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
+X-Envelope-To: linux-mm@kvack.org
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 46667cfb4d2c5ae1;
+	Mon, 30 Nov 2026 13:13:45 +0000
+X-Mizu-Trace-ID: 46667cfb4d2c5ae1
+X-Migadu-Flow: FLOW_OUT
+From: nobody <nobody@kernel.org>
+To: songmuchun@bytedance.com
+Cc: osalvador@suse.de,
+	rppt@kernel.org,
+	david@kernel.org,
+	akpm@linux-foundation.org,
+	muchun.song@linux.dev,
+	lance.yang@linux.dev,
+	qi.zheng@linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 1/6] mm/hugetlb_vmemmap: remove the vmemmap savings boot message
+Date: Mon, 30 Nov 2026 21:13:35 +0800
+Message-ID: <20261130131335.58660-1-nobody@kernel.org>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261124110530.3004071-2-songmuchun@bytedance.com>
+References: <20261124110530.3004071-2-songmuchun@bytedance.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: mzywrg5m8omshwz459bxbsz9btgxwobp
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 6D1091C0016
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Pre-Result: action=add header;
+	module=dmarc;
+	Action set by DMARC
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796044119-964438
-X-HE-Meta: U2FsdGVkX19PKqrN0kk73zeLvLpqeEFQj6PC3o1K7shPD+jigJb2Xa8VeDbGqA8/TPiUyKfViQ4bVXBem9hMo+5mjLuBttnHD89DcQlt/b6DfoW1XifljQHKr/UMoh4Mt5YEz68A5tuUIwRSG1uyi4KVfaqLUVtrvOTcJnF0nn10CDHC43UhBN+CeLch7/lkvmOlj1ZIbO4mDXqavnYaG5ABPvTgAtBE99s68MSPrcRwd3j0SamdAhq42Zjd3seEy+86qERzSWqsFAW4dicneoQT90wdPXG5qgvCYi2EafewcA1ScSbJ5Fd8KBG1zjkO2oadbu3CA4juKjDuTt4E2qt8oG8LTuS5T4KGWAlINbBx/TL3ZYdd7I8IoPQwQmQJ233EgLzzXSG169s+/Rhc1kPZ86B/xU4Owtea70B+xvSZScu6n6Crd46dpNIjDvDGefrwsaIBEQksdzcQzxn5M5Y7XJnHLPnEQzRcMxnxAmfZyvPr2QbWqXvVLzLcBeShdcOXnKQUX7fYXjL6V0sC4vYQcE+ptX7Y5vANhxMZO91vWg8Z5/kEThRfX2yhTO2+dwWkaxfLqEmlgwsyIX1ihkkb+9RtsTuGwPSDxHdz8ZlQMG/+5QVverZ0T5O/cdWR6aYou/dvr3OyAvEY/pDb78I0G2s4I5EBr5B5Euca8QOV40mHLs4fj66tLhLdz3Pmv3Jjyzt1LTGNAuP1tTcEbr0UBR5lCZxEios8Be/mYl/20Ri+ir4gaeBlh3NekX8FfsDpVI8URdiJ/za9k5xcyEFRZp7FdUrR2uDZVOPG/EW4hTD4VULiCjo0FoiumutknYYo4HHqLr+IFG74wHaIx5maxuJuzOR4E+dJZzT1TKgl66PX1Po5VXAJueZAEj2o7iImW0h3EoXARTpM0YpylGbdlfeLKmE6T9T4LlbOcoM/ZWFZC/qDWQAKYQ3Bxu8zwJe2unxRnEzSDR2Zq1j
- LhvFX7jY
- xxCKxXyPFI3uZHbf7LsEt5PPyNL/gW4H+vDpCqYS5qXH9n7Ayxe8s0VPgF/HE2i0ey6QVHInA3Uw76iEzfLp0BAFbkcOkFnG+s6yd457lTaLvL5bxDTRLegrGuijnHwxemT9HtX2FSxH5dpHctqmkj0iXPSnu3YhwDvP+eWEg8xXbGR8gItaZcw4R11Co+tIGqDzeyGQYxqUa/wbSLXSljsa4lDmiMMWNRMhyDtCr4l0JYPdcRWJFYTjP+neNUwJHbTAOlHIsPSaA8RNN1fjKhVLPwdWRJDpvxOeXG4y6g7U1peSV6bTAXxk0LTYhjA1kORhAn+tUqmQpUynn6LCV5WSjRdFAgVEER2KlixKYXXU8sz8wW2Ap0Ag/q48RSeQpvzmG15Hk3Gk0BM1c6Pj5rKyxmQPnsAfT4tEwshVqI3LPOLpJG4zZD+Dws4MDxROlF/w4X5jeCde4xKRjD5y4WO0d1UDIOCiqSbQ6LZbb7Mw8y8xCAbAHqfYR9LBAjy1NDzG9YGxMnxNs3DA0o69CGlYb1RAknePhJxX+JmYD3dq72v+mR4j1EmZYiL8KXmWHbOP/yPFo2rpimxNCUSC9ZExFQ9sBXxcZwCkqZTquKkecNjCJ4p62+BPJI3tWCsiFn7MVRj7UW6X/TbnI1KgKOrkiuiyW4UtV4EAeEl4taYdrr8ay2LJGhepyGP/26BM/gZ8RKHBC5pHbnl/pEdSh9T7UgLo5xTdIpwl7DCyUONmoOP4RLd9gneQVYOXTP5DTxcou6WUXby1qJVtYSxC1IVBUok40Vwm0tW5S3eMOIl6NscOcP6AAok0VGA==
+X-Rspam: Yes
+X-HE-Tag: 1796044427-625760
+X-HE-Meta: U2FsdGVkX19VkjVrKvGZetvQMFbk/nkWgdyZKewFStgtqHSz49icxdjA5LHE0bQ096vo0DfpFPWkZLzbhZ/+bas1KmtJOtdIm8tTY8bgHxMkyON8v3TJsskvP6AmHdWtZppJk6Qr71ECypp1+ewbIGvZmoPAXkQl8noF0TPELtVXDqXdv6vYrXiqVd6dIHLMor2UhZ01KsP7K8McxHx+u51uUmjuGSlMvxoLRWdTs7nxymB6JB/ixu9//pM6g3naPxLPnmCorb4FIjuMAQVOwocuzmUKnZkDzCYxXYOQ4ncyDbOU866qk5fDlSVzm5NPtbyRbwW3wIRWFa5Z37lY9Cqh2+fys3l/QJ+uQC4GaxG1QVc7EdmpVHWGzX4UGqVqXSuVIzjSylSu3DkDcmutPTom/u/J+KA+g5bFHHtw/sJ1Phn8BTsod51DOpgp1NXqauvinYfmcvBgEQZLE9OTV2Q9hiymtQGLD50e06XawT+XrY6iNuHZ5FP6ZuVjBggwtwmamHt7UpyRVHrumk80ZN/sw4WzBveU5mT0IyLZZZlUtGJ+xYjf4WQ5ktKsvsW8Eo6jhI+SeZ6R4c1cU1s9L7MRi5BRMSr0GsvWAFE1KX4IQozsObjdnN9sqi9I52IrCxyC8Bc/Y3VzlupuYPqWoeskUl/MhNrSOd0ko1jW/YqZo3uwIBv1irfV0fVg8OJrbUcYmNGSPubbCG+yYiyvBBcCIn85n14lVD0Ll+mIeNbzT7kjvPQj/jzVeixM1mIprBzNzYZhp35fT9zs+5musSj7wgEcahf6jFk4dwwwMUPP/lBorAn82n6NETXWjN+GqfOCClrxFCn28XPKfYrtgJIM3c2hjPrgW3p0Ddlmpc2mBqL8AGP2TrWW4njTU8PAa2lC1XOM/VQ0fcbtu8dJ8ErJSxml2wEEx2ZdNOfJ9OuFMmoJZ0EaF62MnzU4f0/nvA4wbIohQwwC8l76Ueq
+ I0Feo5yO
+ PYQdSt3uxRXCFHzvWXuHBry2I4Scep8XctEuwMgG3ucR1N2l27a3C+rwNoXTZ0s7TPWqZ206bWRBXsjDz/ean+Dnd8lnIUVuUk6a9Te5qRBq9vyQBYsEQy0z/ABKcPOGvrg7vlmj6QXesxDelhyYsG6O3ImsgxsWV3uItkuL3n1hLCHk5ZV7ho4jGcHPNSN2kkULUG5wm0cuYBV676+PI6pAiNVtt+HwiCsaiw5/mfxzQUxVecy8p062YzN/muvftoTqAddhwFKL6TsAVx1t4NE+E48EuFIDEpuGJOv1PYqTJIprbDKD4qtAG8NZW+UMGDbaS5FOk9a6ul2dyHiIULx/C6bvKwtEWjZit+0AFoTFuKzDejs5EmmOFGoKNafZJ2PuODpuuWwfvLYA1XelEROWVbKR3sL5m7bXdB+YnSt/x+EJcL7D+Iq3ehhBvdy9sfn0CFmghe1dC04/Q1RsQGhyFAiavN+GgaQQb4M+1XA7jeI/h2Bbh/OaWR002/8BOPaH9dXSxtvjTRPHfog97KzJfVuMDY9kw+b9lPQ9CkZoIVI8LL5PRQqZ4Jw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,51 +93,34 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/damon/core: raw nr_accesses check in
-  damon_merge_regions_of()
---
 
-commit 31ad98d8e8cfd0d1ff1566fceab291b4a0aa0418
-Author: Aveline Noir <jm5905938@gmail.com>
+On Tue, Nov 24, 2026 at 07:05:25PM +0800, Muchun Song wrote:
+>The boot message reports the potential vmemmap savings for each HugeTLB
+>page size. It is a static estimate and does not indicate whether HVO is
+>enabled or how much vmemmap memory is actually in use.
+>
+>Users can query vm.hugetlb_optimize_vmemmap for the HVO enable policy
+>and inspect nr_memmap_pages and nr_memmap_boot_pages in /proc/vmstat
+>for the actual vmemmap usage.
 
-mm/damon/core: preserve region age differences during merging
+Nit: these totals include page_ext allocations too, as documented in
+mm/vmstat.c.
 
-This commit skips merging adjacent regions on the first merge pass in
-damon_merge_regions_of() if either region has no accesses and their age
-difference exceeds both 10 aggregation intervals and the younger region's
-age.
+/*
+ * Count number of pages "struct page" and "struct page_ext" consume.
+ * nr_memmap_boot_pages: # of pages allocated by boot allocator
+ * nr_memmap_pages: # of pages that were allocated by buddy allocator
+ */
 
-> diff --git a/mm/damon/core.c b/mm/damon/core.c
-> index b791a2621bd62..70545b3e16ff3 100644
-> --- a/mm/damon/core.c
-> +++ b/mm/damon/core.c
-> @@ -3745,6 +3745,11 @@ static void damon_merge_regions_of(struct damon_ta=
-rget *t, unsigned int thres,
->  			goto set_prev_continue;
->  		if (damon_sz_region(prev) + damon_sz_region(r) > sz_limit)
->  			goto set_prev_continue;
-> +		/* Preserve age differences for DAMOS on the first pass. */
-> +		if (count_age && (!r->nr_accesses || !prev->nr_accesses) &&
-> +		    abs_diff(prev->age, r->age) >
-> +		    max(10U, min(prev->age, r->age)))
-> +			goto set_prev_continue;
+>
+>Remove the boot message and hugetlb_vmemmap_optimizable_size(), which is
+>only used to calculate the reported estimate.
+>
+>Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>---
 
-[Severity: Medium]
-Should this check score and damon_merge_score(prev, false, ctx,
-use_probe_hits) instead of r->nr_accesses and prev->nr_accesses?
+Otherwise, with the const fix Sashiko suggested, LGTM, feel free to add:
 
-When damon_has_probe_weights(ctx) is true, kdamond_fn() skips
-ctx->ops.check_accesses(ctx) and leaves nr_accesses at 0 for all regions.
-As a result, (!r->nr_accesses || !prev->nr_accesses) is always true when
-probe weights are configured, preventing adjacent actively accessed
-regions with non-zero probe-hit scores from merging whenever their ages
-differ.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-damon-pres=
-erve-region-age-v1-1-8701093ad356@gmail.com?part=3D1
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
