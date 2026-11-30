@@ -1,102 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D68A3606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 20:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF8B5606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 20:55:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g/xlY7sU
 Received: by kanga.kvack.org (Postfix)
-	id 025856B05B3; Mon, 30 Nov 2026 15:36:41 -0500 (EST)
+	id DE3A16B05B0; Mon, 30 Nov 2026 15:55:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EF1CE6B05B4; Mon, 30 Nov 2026 15:36:40 -0500 (EST)
+	id D94696B05B1; Mon, 30 Nov 2026 15:55:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DB9C76B05B5; Mon, 30 Nov 2026 15:36:40 -0500 (EST)
+	id C5C066B05B2; Mon, 30 Nov 2026 15:55:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7793F6B05B3
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:36:40 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 216B640C3D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:36:40 +0000 (UTC)
-X-FDA: 85492943760.14.EC0DA56
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 76A4D8000C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:36:38 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mt8n8RA8;
-	spf=pass (imf02.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 99F3E6B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:55:09 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id BB410140C2C
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:55:08 +0000 (UTC)
+X-FDA: 85492990296.18.7FDC37A
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 49FB0C0010
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:55:06 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b="g/xlY7sU";
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf22.hostedemail.com: domain of mst@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mst@redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796070998;
-	b=euoTy1BmdTGYsAPJxgAnatonWdFEsPy+Qkh8DxIu7E17BFYgef/fQ8bVRTQbYGZQhWThL0
-	cXi2NIbVnMJNeIqAzDCLLRgh6tC+MHa7sET2Crko94xK8bBVBO992p+i+dZueq/uztm38/
-	yHd2CZbxd9T4s5vmibVmTtQG9iQMdQw=
+	t=1796072106;
+	b=ix95s0BQbIDOTNyTc9USJolEQ67AATd8giY9hFA6pDe1k7BmOYwgtiqqWKYCg9RQISg+pU
+	2ho66+cD7AMioMy2zbPdcMS0sLJJZz0zOsxV4/ACVd+xKL2yf6mSTn6aUv8NpCBny9Rm09
+	TGuIQEH+9NJ0zkq4Djp/n68cF+TYf2o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796070998;
+	s=arc-20220608; t=1796072106;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
-	b=di3nKBuShKJzlFfS94fo1SC1YkXy6aJiJmdT4GHYPRKeRU/C4dzmFvyKOLIwMWK6uIEqt2
-	+j7G7nD4ZIcaMlCE0cGcNEaO3zR6P+YxlVuKfUGUT1hAJEh52t7G2NLEQL9Ev8+MZL1WQD
-	aZNKyxZ5FREJYqQX8Kfa98nCy/n4ki4=
+	bh=KQvPrbvq2iYtf9D/7eS3ndT7yXakEES4mPXnrhB4mCk=;
+	b=d8rnkaKUh92TGQpB6UPfUkVwjFsjt+7bvXij0akKMFT094IILSZwwUruBon/V2MKsxee5l
+	nl9CO6cqcmDyzU9415rAUY1/pYr3ueTqeXDlKoZSCfW6789jmQc4LQ8ajm5ok9V5gNBmD8
+	YTPJSWmjIbZmbXaxejlEJS6BwPL087A=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mt8n8RA8;
-	spf=pass (imf02.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 834BA43B84;
-	Mon, 30 Nov 2026 20:36:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968111F000C1;
-	Mon, 30 Nov 2026 20:36:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070997;
-	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Mt8n8RA8ih9PkFiJASq6adaGp1uaKCuPJoisRv+JU1Wy0M2FMM72V53GSV7MoteUg
-	 lz/Ucaskp0obaEeKjiIRwgLM+q1K/7P/mkhFo/GumeSkzIZb/cHjKIaHERRXqIICa7
-	 UaX3aRCCivj5oxoP0afFk1feJzPM7TV6hDuRqu+r3cqAsiVZlg59i4VnSmTZXSXh6g
-	 bYpzF39cdtSaEdoFv6nY0o0v/GPc6n6KNy96gReJxTfXhZltZ1L8Asxx72NStBSMQ8
-	 yL8dpvwkBTtIc2WSQ8vVSHy0lMPM3FcInu2bNz+F4bYJ4Rffv38DQaSWyE/2Q28Atn
-	 Z9I8IdslHXaHA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Karl Mehltretter
- <kmehltretter@gmail.com>
-Cc: peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
- juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu,
- xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-In-Reply-To: <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
- <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13> <awyrCYBrJS-CuBE8@gmail.com>
- <87ecc2qs9i.ffs@fw13> <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
-Date: Mon, 30 Nov 2026 21:36:33 +0100
-Message-ID: <87bj76qcoe.ffs@fw13>
+	imf22.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b="g/xlY7sU";
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf22.hostedemail.com: domain of mst@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mst@redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796072106;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KQvPrbvq2iYtf9D/7eS3ndT7yXakEES4mPXnrhB4mCk=;
+	b=g/xlY7sULWwkIiL8gRIBaiGxqTPvn76zw4Aeqc7c5XFjqWyVr9wiMMM8/zHGYG2kReNHGX
+	POH8ROejzwFFhz392Q3c/FbEnrXPe5k4f3K0v0s1Suho7RH8GrzeJwT3hxLaDOtnft/Amj
+	3ehVEoxW19dGX0qhQDxDoRGAgrWsp9w=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-217-xAvSlFgjM5uI52R-ZSz4cA-1; Mon, 30 Nov 2026 20:55:04 +0000
+X-MC-Unique: xAvSlFgjM5uI52R-ZSz4cA-1
+X-Mimecast-MFC-AGG-ID: xAvSlFgjM5uI52R-ZSz4cA_1796072103
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4915ba023d4so7060868f8f.0
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:55:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796072103; x=1796676903;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KQvPrbvq2iYtf9D/7eS3ndT7yXakEES4mPXnrhB4mCk=;
+        b=W8h1a9OvQdRobKUBxkBjIhhzerpH5L0+hWeCikmUpLC5VFtkGXjxFtbz9tj5+atdY4
+         NMrR59LkKPew/OO0V7ZJomwQwU9IAcAgGNNuPBoCW8kcryHLFs6XSxaQB5TtYQ8u4Vqt
+         R8s24WniTAhMZ8llbJ1+LDPW0i4Ro2N2LxSGsOETIVWlWVc584NbBInUAd9kckic3Qyz
+         t2hrVTOocHhldCsoVup8P3NjFCUbThqfonPBrF53rE0tzlFpsQAxP1/652BkCjLhPXth
+         ya/T4uB7ME7e1UkrYsubVl82EJEh1Cgy53VVfJWSq/EYHTTkLi79egJIYYxV6F2Vo0ej
+         0k/A==
+X-Gm-Message-State: APuU4Z+SLbWg8H0sWXb+0PWt2keiRyrKo1DbTon4SF5Pk6vmLRD7flVo
+	FSw/iNwXlDLqdQlH9ULIy1Pd50FBYOUtA4C8lr10E6T7JswkxMMVxmwR3Dnh4GTEt3Vx0Tjq9Ds
+	UOtn9U/5HzU06x0cyi1I3DefDYQBfBKCxH8zMxWKsmcZE+ir98mJ1
+X-Gm-Gg: AZFdTZfhRlCs3eMziQMq2YP8uGu5tR+cpJlNDnTPJmMqxi9JIOJYNOjDzdGkTAGg62V
+	J6rA0ZPMBed1OPjnr86IjJGER532OCVcjV6bIIx5xXDNE3KrXVgh68X9S0Izby/cqifmYjsFEOv
+	fvBM5l7sRIhlHBh6mCpJIgGeyAdPVObIXloLC5Ow7MnOpHe4LzOiUtH3DxQnM7e0G6/depc35oU
+	EtT+GoBIWFS3Asx2wWN1RZgN4mTKtrg+wEBx5GMEfmaCx72OYyGVGxJKWXw8mBeQb4kvXVt3AX4
+	omq+iuMtJVh8o2FX5UmJIuRJiY0X5Kcede5/OLNli5VoyLfD+P2T9KjkaS44wOmTUCReUNCj5J+
+	AXIVnvqyR+DS6xCv26K+3sd/50msET13X/Mdj8bsRRzo=
+X-Received: by 2002:a05:6000:989:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4abaab6344bmr68163545f8f.2.1796072102585;
+        Mon, 30 Nov 2026 12:55:02 -0800 (PST)
+X-Received: by 2002:a05:6000:989:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4abaab6344bmr68163525f8f.2.1796072102024;
+        Mon, 30 Nov 2026 12:55:02 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f1b2sm62000803f8f.25.2026.11.30.12.54.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:55:01 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:54:57 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: linux-mm@kvack.org, Andrea Arcangeli <aarcange@redhat.com>,
+	Dan Williams <dan.j.williams@intel.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Wei Wang <wei.w.wang@intel.com>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Mel Gorman <mgorman@techsingularity.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
+Message-ID: <20261130155348-mutt-send-email-mst@kernel.org>
+References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
+ <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 76A4D8000C
-X-Stat-Signature: makfbz9d14zy99upicdmcsife489n81z
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: pmnShRCN0O1gMjDZW4etCSyZrhnPXzoqbBMWhvzu89I_1796072103
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 49FB0C0010
+X-Stat-Signature: yut4em8e4csqzgrfexkpob35bwfznbzt
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796070998-393741
-X-HE-Meta: U2FsdGVkX18E2bUj5A41esEhMj3TOa2x8zqcgcu6XIeLd8ovus02JhxZHjs75gJw3mgjh8dDch8at88oq78mtMOwJNWH7NFh9A9RG623mKuNhRR/x+kbfbRQxTGFLRFBoqsEozLXWoVR16S0XXHAgfLOGlDbCbbn2mR4SEgu51CZ+UonguiLgFwA8MlTzP73xkMGMCCTv5ZCRfJzthNklXoFFYj2LfxWYlkITHRs3Y1XyGxckxIxX7uDs1Vna6xpicuocoag4F/b7fI4ARkkImLSPLbPqLP59ydIpwEUv4SjrQ41hW9bwKWyPqSMQQTyUeFEl3qr1Y8/nrAw3in9tnFb+oqIIm6GAxnd6jxApKG4wHPkTxeaBH8iVsk0Dj0oH0Rz6hcUk1XfW97I3RiPLLrbvSsekY0/Bw6bWz8Wz2ovOqsMsiiy7qFNyKcRviyiNqInXRC+Bn+DFLQigOqjzrdqpilmvvJmDk755FivJdOZUGlxH1tnIvAwvjTqUCmZ1f7K8YfA96C93iz3DeHuASP0kO4Spq6MF4oZCY98NipvGEpLcqJFFm5z9rge25/Psav1xlQf1KpX38FMpcQWRKKxpYO5JciVCIMoWNICB6iBAYEJLK7yMxAhjsx0lSQkNfOGVUsSr+r/RXWBmZKT+rEZCDEfGU9eehErTZEYo504MOsc4PQJdaKgK3NtjKNZR9DSJNB4zYjGtxaZPaDjgXEz5DR8TkD6+WUPZ3f6ZRDC1BxUP9G2IiudJILhWV+bMIwpWSNDazwQiCVx/+JCmYwN0my6A+oNYqCJ2PmG8hopFUwBwBtGayi+EkRf6MhQbfm2ZWdTjgZGnF14ZDe2K2mxaZ2zAPW+skFCQhvFC9jA79oM+/Ul7H8Few3KA3aUoIZ96xFjFxZd8pziW+K1ha7Q4MerekFv3TqjntKUm6U2rbVcR2FyrGK2f+WHB5WTxqXq6rtAwLLbE/0ff0L
- LkJuPiYp
- XYMLzkctvecYrIwSNJqbDgYfxi1wU3fv5c+R6lw+/tW1NiNMo5WrJL0Iv7oiInkngFSBgcfl91BZbNH+ahuxZylLjMNzW/1Mwqf7C70Gqqoa9gh3/yGCc2XcJa8/Kh6pQInH6qcZ3dx9J7z2Qg4aZxqxFA/VIUv3BHZE3R/lTmprXRX8rs010on+ld1VUYmlUEmjxDFNDDNNC2OqBhIKVCi/MmTYgpsI8RAqlWYGjsQxtQutONcQhQyignO1Sw1Rovj2L8FGI/hrKjZBZcan24IlM6UFTxOOQZr4txuGZgBO7fsdACk5W6KxOYAweR7wgmMN8mmnF69sgKYBhDlAtTJgpUS/qRX8xpOX51IloEqHO27VyPR/OY8qOY6CGpCWeRmwjmc60MtkTSuvsWwSSM9Sj98l/lz+EdaYvwl82kKzI5R/c8H1vnCG5JiZyBfH6LvvA4dAtgjFVw5w7DaEs56x/RQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796072106-521832
+X-HE-Meta: U2FsdGVkX1+yirPk7XzBZQzTz3XFMKVQ/gV/cL40gzB8GBntFWor9n0EpXQuuuA+7RbLnfq7BrYc/8+8RCZCFf8OeV2KYjaLODlxhAEqv5dtBGDRjP0t0COvt/r/yJzYgscjFeoPRFsfzjIfV3vyDB92YG4mUQXFKnmgevA/2oX8cCAW7ChaXkGbqVfVDPlJoxxV3/KTCTsUxJam4VzuAKToDei5KkOyozUCdnqzchBeo9sxxyIMLrYnP1+SfOInB2bhdOruU1MpB+hrbtNrLebvPrPbyx3ln/C5zddlB2YdlJjW+lV47BAgGeOMJLeCZc3NeAvRUQhSlpuwBVxq3QqE1osvXmGJ4pAcArHzIAn1sGpLSkSKeMbTlJicTGTBMac/vmSVkkL7ITg19yWFF09l3WNW+rGvP/AvAeOjgSDQiXPrdyTGII5iFe0Hhyp/80JgOw9t+OOYe8jrrY7cHaTdbxW3L6d4bNSEkKKJuHnwvEtymbgYuMSkLD3B9D/ROhmBCbnC7/DqiXgExFgxMDI/RiKOw2xL+/P1Xv/szhD+/1JbaJM9pW0AcZx0x2Sr4BDEBr0K9Q9JPNeBP/M+WCe3XHkRhqKa6kw2ENrvhTI7YvW3m3nQ3WfwH1mXdKPKOJTDqm6jvzFzTLb67ZXnK5QxYXJXc7E9aUXWPeDYQeV30wAjlX97VejcdG2ZPYlg/KFhb7wdHDQm0224JhcP2+YGCMlllpFMfDR6X9Lnqmt6cV1QZWL/k+VmUDwwgEJ0MyoEF/fc5QHpritx9flWtJo9bn1YLKWADlMDBMm3pCB593hp7jy4SFm8THwP1mYdNqF9wJ0DqJ/wfOGZBrhe4iX89W9kgqReq1huqIRKKF+08GaYBqMVd2RMN4rdCGIaosh/0OzMV19rL+vLcr4IWDPivntq9H3apVy72bWMSGIv3MaulPCu1lQZkSzz7xznKzRVPYRUDHb3YdGumYK
+ xTNYtT/B
+ Z2QR0cG+Erh87797jjYQTYJ+Z30LVykjAnwGZYL5gZ5A/lqmG8tIFwQVHC+SSWetjbggLfqzvHuT2nTKjgO86KqI11QicS6BNZvV4CBkrb2J+Quxcg/OOtV7spXzBBtNVEthz6wpzyEPvgEpBdM42rrbd48QdOUojfOb8jd/a6OnpFLVoPPG6CDhJ/VkhqALpX6dCzH2c4WIZ8cQW3mHfu9++Mhs7OjTDkPtku3kg6o8DJRfjqHPM2phpjmyFdaYSQVAGNLgdOHSt5mRiyTxyUhKcp07Q0EYhgtf8MoTxAuebSQUyZcpoNfwYcYeJQUMeOag4+gwtSv6W45gyD+YTYqEFqbSqYAFDhBiYnZJyY3aM+R6/igg8SO+PzU3RWOZf9l/lxf9oIWWO0lmisHftLEtSxJ+/0LqyjPDpTQS4IoVm8DFbQsrHGRTNAKCJ9HjEWOyR2W2jRaqNZLP76bHHzM9hYORsTh86sGr8m5SqgtPUfS4ZW92vr+WcuAGGbsfpda/jI9Z1hEN0jEMJuAGRzfH/2dzSvTrc68qjrhdfc2mPzpdGcReyh2bKfGbDRlBJeyDPUz9f8a9vGhY34GSTPFIyWJhkQpPUMzNxdzdddZbFEFvboakIbqkmhMoQny27g4ngDVyhbBtbSyIPXFDAaDuXeCIaSVoS/3S0ClKCsGuD8S0mg8GnmCEqgRRQaXwDdlqHftIwmRHPeg/7ewD2kjAD+MNZW8PDIxoFCKvj/3r8rpWWV4zLMk7Pl0g8AuN4JuYvaZ6AGXgnVD4lrr9FeXGorExmzplo/cuORZwnkImn8chfYWAoOf0kz+AYTivGWsIyC0cBGKij6BvSo0+xlIZBYZstlS16pW0DnqWjVa78ePK1s8v7mrOfHfIGLupPOlVxKMQ9o74PM4IAYmRf/w90VjbOCdlNtz94oURE3idhXcw8lNQQ4cHrlBa+T5pV9CfN9yz+MTSbG8VTXZOGXB67Bw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,84 +151,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30 2026 at 13:59, Mathieu Desnoyers wrote:
-> Two small things:
->
->   - In the affinity patch, the !CONFIG_SCHED_MM_CID stub of
->     mm_update_cpus_allowed() has no body: "{ }" is missing. I added it
->     in my split.
->
->   - In this patch, the new comment in the last user branch of
->     sched_mm_cid_exit() says that sched_mm_cid_after_execve() handles
->     a stale transit. That function has no such code in this version.
->     It does not need it: with the hooks in exec_mmap(), a task never
->     rejoins the old mm. So the last sentence of the comment can go.
+On Mon, Nov 30, 2026 at 07:48:25PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Mon, Nov 30, 2026 at 6:03 PM Michael S. Tsirkin <mst@redhat.com> wrote:
+> >
+> > Free buddy pages are excluded from the hibernation image, but the struct
+> > page entries containing their PG_reported flags are saved.  If
+> > PG_reported is set, then after resume, page reporting will never report
+> > these pages. But this is wrong: the restore kernel may have written to
+> > these free pages while loading the image.
+> 
+> Why would that matter?
+> 
+> The image kernel will still regard those pages as free, won't it?
 
-Correct. I missed that one.
+Well there's presumably a point to reporting right?  Specifically, I'm
+using it to free up host memory.  Currently, the host will not free this
+memory, and it could.
 
-> I also checked your two patches with the Spin model I mentioned in the
-> cover letter. It runs up to 3 tasks on 2 or 3 CPUs, with up to 6
-> possible CPUs. No run found a violation of these:
->
->   - The CIDs stay unique and below the number of possible CPUs.
->   - mm_get_cid() never waits.
->   - No affinity change is lost.
->   - The affinity update never reads a freed mm.
->
-> Without your patches, the model finds the known bugs, the 0x80000000
-> CID among them.
->
-> The model found one new case with your affinity patch. It needs 4
-> possible CPUs or more. The mm starts in per CPU mode, and pcpu_thrs
-> was computed for the allowed CPUs of its threads. Then:
->
->   - A new child gets more allowed CPUs before sched_post_fork().
->     Another task can do this with sched_setaffinity() on the new pid.
->     With CLONE_INTO_CGROUP, cpuset_fork() does it with the CPUs of the
->     target cpuset.
->   - mm_update_cpus_allowed() skips the child, which is not active yet.
->   - sched_mm_cid_add_user() adds the child's CPUs to the mm. It drops
->     the return value of __mm_update_cpus_allowed(), so pcpu_thrs is not
->     recomputed.
 
-> pcpu_thrs keeps the value of the smaller mask. So the mm stays in per
-> CPU mode when its user count drops below the threshold of the new
-> mask. Only an affinity change which adds a CPU to the mm recomputes
-> pcpu_thrs later. For example, a process left with 2 threads allowed on
-> 6 CPUs would use CIDs up to 5 instead of 0 and 1. The CIDs stay unique
-> and in bounds.
-
-Indeed.
-
-> This change on top of your affinity patch passes in the model. The
-> selftests give the same results with it:
->
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -11007,8 +11007,12 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
->  	/*
->  	 * Update allowed CPUs to take any affinity change, which happened
->  	 * before sched_mm_cid_fork() acquired the locks, into account.
-> +	 * Adjust the threshold to a wider set, as mm_update_cpus_allowed()
-> +	 * does.
->  	 */
-> -	__mm_update_cpus_allowed(mm, &t->cpus_mask);
-> +	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
-> +	    cid_on_cpu(mm->mm_cid.mode))
-> +		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
->  
->  	t->mm_cid.active = 1;
->  	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
->
-> How do you want to route your patches? You can take them yourself.
-> Or I can carry them in the next version of this series, if you give me
-> your Signed-off-by for them. The selftests would come on top.
-
-Sure, pick them up and fold the fixes in. Just add a Suggested-by: tglx
-tag. That's good enough.
-
-Thanks,
-
-        tglx
-
+> > Clear the flag on save.
+> >
+> > Fixes: 36e66c554b5c ("mm: introduce Reported pages")
+> > Cc: Andrea Arcangeli <aarcange@redhat.com>
+> > Cc: Dan Williams <dan.j.williams@intel.com>
+> > Cc: Dave Hansen <dave.hansen@intel.com>
+> > Cc: David Hildenbrand <david@redhat.com>
+> > Cc: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+> > Cc: Luiz Capitulino <lcapitulino@redhat.com>
+> > Cc: Matthew Wilcox <willy@infradead.org>
+> > Cc: Michael S. Tsirkin <mst@redhat.com>
+> > Cc: Michal Hocko <mhocko@kernel.org>
+> > Cc: Nitesh Narayan Lal <nitesh@redhat.com>
+> > Cc: Oscar Salvador <osalvador@suse.de>
+> > Cc: Pankaj Gupta <pagupta@redhat.com>
+> > Cc: Paolo Bonzini <pbonzini@redhat.com>
+> > Cc: Rik van Riel <riel@surriel.com>
+> > Cc: Vlastimil Babka <vbabka@suse.cz>
+> > Cc: Wei Wang <wei.w.wang@intel.com>
+> > Cc: Yang Zhang <yang.zhang.wz@gmail.com>
+> > Cc: wei qi <weiqi4@huawei.com>
+> > Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+> > ---
+> >  kernel/power/snapshot.c | 5 +++++
+> >  1 file changed, 5 insertions(+)
+> >
+> > diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+> > index d5dba0e50b2eb..82775e91f79c5 100644
+> > --- a/kernel/power/snapshot.c
+> > +++ b/kernel/power/snapshot.c
+> > @@ -1274,6 +1274,11 @@ static void mark_free_pages(struct zone *zone)
+> >                 list_for_each_entry(page, free_list, buddy_list) {
+> >                         unsigned long i;
+> >
+> > +                       /*
+> > +                        * Free page contents are not preserved across hibernation.
+> > +                        */
+> > +                       __ClearPageReported(page);
+> > +
+> >                         pfn = page_to_pfn(page);
+> >                         for (i = 0; i < (1UL << order); i++) {
+> >                                 if (!--page_count) {
+> > --
+> > MST
+> >
 
