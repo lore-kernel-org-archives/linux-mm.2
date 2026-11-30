@@ -1,96 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE7C2606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4828606A32A
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:08:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oa/4iv5/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXEohg8n
 Received: by kanga.kvack.org (Postfix)
-	id D2CD46B05B0; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
+	id 82AE76B05B4; Mon, 30 Nov 2026 11:08:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D04936B05B2; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
+	id 7B3AA6B05B5; Mon, 30 Nov 2026 11:08:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C1A326B05B5; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
+	id 6A1BF6B05BC; Mon, 30 Nov 2026 11:08:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 51F946B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E0C22A0B39
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:06:20 +0000 (UTC)
-X-FDA: 85492262520.10.613BB24
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3B52C6B05B4
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:08:56 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2BBC01A0A5C
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:08:55 +0000 (UTC)
+X-FDA: 85492269030.07.83C8335
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 38E64140017
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:06:19 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="oa/4iv5/";
+	by imf28.hostedemail.com (Postfix) with ESMTP id 65C7DC001A
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:08:53 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FXEohg8n;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796054779;
-	b=zwkqZIev8QjBOPhGEb52Flu24BeInbUB+fYmHLofjuOF/jMKcPfM+l5/vRLaZHLSA47J7W
-	ZRJ7H8UcVSCssJh7ZEYSQ2WPp1w38R+pdHskC/vtF9ugBc6Bk5GY5K6pnR+/QWnKHfPjDd
-	U8Olqje3IF9gNVZ67EKUbf7Pi+OMGS4=
+	t=1796054933;
+	b=mgzd19vQSrPwCiTHtPgCp3CuMabyyxZFx6wxO2Gj66OMA3/dX+UwZ6+DfxiNO+anjtLy/7
+	RVkPlPe27rL2wF4JdqVgtHoyx7SWfZ1nRvc5ctZ+6YeYnnBJFkAkpdrtT68L8z07OGVZsf
+	KpFq1BZTyTg9zLr8SCsZrvsTYC6TUuk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796054779;
+	s=arc-20220608; t=1796054933;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vyTB+woMLMgPEQV2Aw8y+s8LzPSEswQjDJYG9/A9hfE=;
-	b=T6shNJKCUkBDdKa7r3NLVhrNxSfgMTMUaB0HSS92mNcoVyY/Zxd4IzYMjdVCD+YQUPDDgq
-	iYhjDfMWi/YQ+2z70J89NXBLraWdBUWGgupn0y8cIvenil5hY/L2e9wceHdnKBApOgtI/F
-	Svhbjk0/Z+RcMrq5RqWy66vqfVhNLBs=
+	bh=H1t0GagVsJlXR3dOtoBWZ9OlqRpixauiZCPGOv5c0/E=;
+	b=7B6EQ5aIPk+yfsD4SrkRGpXgRHXoMwyUSeINIdc/ewKjpEF3Vh6b2VX+uqj/A144PYFoKP
+	bngDWi1FMHAtrigQo/3dygygbyB1YaWKRDhAWwV2f6KLIW8p1I0qF/ITqA08IKFvdy9Dc5
+	FaTRTXCvEp8i4MxvLGK9sBka/GF70X4=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="oa/4iv5/";
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FXEohg8n;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BDA2360F5F;
-	Mon, 30 Nov 2026 16:06:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4057D1F00896;
-	Mon, 30 Nov 2026 16:06:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D815061ECC;
+	Mon, 30 Nov 2026 16:08:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A92981F00896;
+	Mon, 30 Nov 2026 16:08:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054778;
-	bh=vyTB+woMLMgPEQV2Aw8y+s8LzPSEswQjDJYG9/A9hfE=;
+	s=k20260515; t=1796054932;
+	bh=H1t0GagVsJlXR3dOtoBWZ9OlqRpixauiZCPGOv5c0/E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oa/4iv5/I+LocJ49b7VB4G49S7Cdyt7dhSS8sjAd5BJxrXzJ6Z8wV7qKqrJ1eWujP
-	 3X8Ento4EF9PAm+oHlHxsq20U7nYDqz5RY4KyDyFk9uxZeb97NyP6FQALsZDEGXlRZ
-	 hzYaX8Ka+vvw8QpZbheJJeoqwiykd/9bBnHyZYDlndIYvZjNBvBHobxUCG0/HVJWBn
-	 WULgg+KLsMJultQnT2Qxq0I3IB/NAqoAGq5FnET/aG5d+gBgpUl7TNxLr+4zSQU+tp
-	 cnb30eINVo+aQBXuzbCwDtuUWJR/x3DvgbXd8NgfYBMnqp6uQBwxidiZ3vG7cE5cxH
-	 NzueopRRWX3hQ==
-Date: Mon, 30 Nov 2026 16:06:11 +0000
+	b=FXEohg8n+6cEHiiOrNK3DXrNXqwoShBPU/UbgDjqMKi4iksy88rWbAIlWviMc+KOc
+	 1s5veZ+zmnpmLz/E7uBe/rrCP/0NadAQddtTIrwJpTekE91fg60x7pbOrJjGtpDQQr
+	 ySyArWioeU8e+eTID9r1NqPWTcIKTgSSX3MTZIEs5j/9Gm0//yxHAZC/J6nEdWlmel
+	 L/8h9rN7Idgs5Y+JhB1Hu3WV+iVNdvyA1zqFagYC+AH59/PyA77Uqcj3i3vsRwVJjR
+	 3iBcSfVPJi53wyVMToAQzW84xMnJrfLiLuzQlRvRtnSaWVPDJcQJ7jF8S5DEJiAckQ
+	 yl3vMX3pOOnlg==
+Date: Mon, 30 Nov 2026 16:08:46 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Zhenwen Liang <zhenwenliang@google.com>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>
-Subject: Re: [PATCH v3] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test
- before the huge_zero_folio load
-Message-ID: <aw2eTbXIkgot0Q14@gremlin>
-References: <20261130125301.211855-1-zhenwenliang@google.com>
+To: Chengfeng Lin <lin2530632123@gmail.com>
+Cc: Dev Jain <dev.jain@arm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+Message-ID: <aw2fLfCw1k7_SUUV@gremlin>
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130125301.211855-1-zhenwenliang@google.com>
-X-Rspamd-Queue-Id: 38E64140017
-X-Stat-Signature: wa911j1faze538qzpudhjhc1sfyr7rh3
+In-Reply-To: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 65C7DC001A
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796054779-161737
-X-HE-Meta: U2FsdGVkX19YHz52+iKXIPHTt6FUrspUMux4MzYcjLmwX1Ytil5t9z664f64evb135dmRuRTCu0LVqJDEVL6VVyF6b1YZGxD5+rn1bcIow3IolDDP27rhvANqEBsnJu5h/vFrfrTX1FpGbG4R71j7TjZtFTBixyKtkaTtV0mHg/0iuDzcirIMgPZRvBYeSmInCSVpEzQsLcl1TqT5z0RPDamZKXEro4aosZf5Vpu44ryoE9dQwstFAmbnit0MyA8cRsORahNkwk1jT/ay1jIJfNZxOpT/qmJtZPelvfxF2zhEtsNlUQIQ/tbCVxAPg1bRc4qUx0A+2MctpOKeOBL7nwHpQf9e087yyf44SeEx0FFBfeQuiTwqkXkNZJNWuiVO7v+nMdBGyIaj07THfypX0z3nk2Sv3XUX5KkSIyymDI2ikYhIzyLrf2DvfUKFv11A0WeIbwKnIOxzYn9GIR0O78/JxCIO+311Nr3hVHenSS7wtYBeLpq/hAxX14WxrFSdTlhgpSL5vk1igc92sdNjdgGoLHzKU3WMnHETzbXJ/8e3lPhM7J1b+HNDTyJGQD3w1Ai3YNCa3yDvZpley2woL/5fdXurW+DpKzupQGPE+oSk1WSj557kPFsCgEdERC+a/Alh40AvEd37p/SZkl88cPiUnOHMfKHHlcYU5912/mN3JXL6JJIZlmZodpEJ7iSjPfghXCZuMvpGkKR//0Szebng0AJs40fZSc6xtOvdlv+/ggUNtCt6+VxTelUJ8QTdH4Sy5HqDj4VCOwEqitboYpYEvLvCK2G4Y3tMlQx0/5XxtDOqMmGJHfn7c5+k1lSsNOuy0HJxATby6Jlt5hHvp+9ABS/HeaUpie/pH3YtsbXW2LOzR2B2v+XrftzIdjVH3mw/hBl1rri7DqsVzfrZ3+Jf9Bz2HK5By4hhKxlBWt6TZYVS1L+PFEGtxM1ZdEaq59ouVQoBizV+RRejwN
- yOYJ2tvz
- UltwgyQ/tyMaE8s5X6FYAgsGlpNk0ObWO6jd7CIlwee/vZD+ct/0P/UunjIUf3VJyT4o8JaHAkPuO1DmFRMagoYNOuTpEouH6VjUsK3xXwLORB7tvd+8BiVozmt8VoIyIlEAZegoyH2REt3qB7nSXoX79Wg6s16fz+fNFpudlF9cChhyN9YejW9SFPzlw+iucODHYj6GR6epvSwZtjbhZfLxiC8Tgx+5zIPYMkRCrQjAATYRMUux3eTMMaJf9/xvy1R9NPonxPrzB+a8PUlC5uz1cx8Eqo5AOLs7eC7tw2rwvh7yhc0A3J5PS+DjBo2YpqBjc58QQh26BqDX+LAM9MzNLjEdVYO6lcX8/4mkidR6DqRS1tbaOLtb/LxRMxF54I/ISbFIGpAX4r9JxJfAE9D9t5BuqP1Ys0OV6zwXzTujGOBWqJ/VVC/NOV9A74DPB+TzyQMtUvBA1hDRutsb+qZeAyIJFeU6NZRhL/94/E/4SHxFPTfg2den4lAC2HLrEaaPvjpkHeOl8S+596f+c4G7OHfim/QkQLeHoGotj3rYjX9AOpYHVX7rnfN5XsrbZA4Ia
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: buye4quxdizxowopdigtpe6nqzp4xw5n
+X-HE-Tag: 1796054933-842358
+X-HE-Meta: U2FsdGVkX197XCck4fJNqHwBgyEqRhnXfwFx2NoMZsPFY0k5l7dRsionSR9q3ZkgN/y/7prrbUV54pw+Sp0XDd6CcvkcfbAp1md0jcXCTKeNDYSe/g3lKXnStL0yyxVa0O4AZO43Hy9W5mUCy72z+aWUH9NXpGSYRNDqY1cd+VQSSTt/POCaLNkjr3/UPDqoGFM1TIBGIeCuoK91qHYyHG3QWU48qV0/sGsSxeehD8tI7+cnwKMveH1RiWu5k7RD9yWyZFN+z/JMnKQCZwvp1PxOJmK7YN+xhlCVRAYfDQ0jBNhrUFHV0gXq1peEvBlAFdT3pPwMcHscRnBA94oTw80pdlx9uLzz9doateSv+OjuyW4RuJP1OYx6h0DksCEovsfhPDcDWFagRVdli4JDTGHLPCqfebaVrQB21h7gmeP+h1adX/PEKbEQyzr7I7aodPKqnTnqctgbWkUAtIt8XfgvpTu2Zi5Fv88wZU4hNZUOMlu1780f/ROER4qYrB4jPAhsu8XbpErB7tPte8HMoiNvja36dMpz8dApD2FZTxx4+BLBxz3MZohfxLGnTpJfn5Bwf8tcD2F4PinHxm7Z5YKnRm9OgbmzBVKVQEtpcllNfqD5dC9zPaHMEGXmkb8z/EkWo+3bUrTesC7UqdnC+y6tEMmmug4nblXBnVmmHWOlNJU5ICRGi0ALQa1DOMcl1gAxzlWUBHmVPK0MptvrVsxvPCrkHF/3MBa70vgX+OBIOFQWUYgfiuX50b4nrmlCorKWFYEmpO81khF2xfEa2KZCBIvKd9wQt59N1ZixK0zXfZqErnUNg3EJEXxtRWcVv1mNxr3a39pKWxMg4dAZXFh62A8/MDExD9sxDbY4FBXHtq9QYdLMT1zVtRVXW9gb32L5swX5Hq5YPvohWRsdTmul9tMZSajiqINsHKrDKLgex94u18ZYL8N43g66lMtItiuoWDIJoukbmtP9svf
+ fENmzKZv
+ hSQR9hbZNMyyaBe4h/C+zaMlvzHlUouFtGCbrd4CKO24jP1sAUzFKpejbj3AOINnEPC/DbIcqMcQhySclfC7df2dfuSJ91mDlHSqvLMDG6tNrmr6DYOiFiHwHbhZkLAN6EGKBG7NH0nyvPSRLGyAC/k0dhSt/CYgbKbHMUZ+vpfEE+AlrHlt9grKolt6Wq2oIrv+C9PmS/hpMBSmOksyxSSZYedsqayLB8lohLgB/8d69UWhnmrNKJYJWlz6ZL4MZRjWyU0vWtQSFJK4JvWofYeiI/4A5hpZkJTFwmhuc9ibEuT+VyS4DOYC4k0QX1WCk2XdTSEpacD8NbnzeE7q7yAnZ6Aos7ezRPfFtGlvw+EgWvolvHn4Wxw1EjMptOPddE7CBuas5U39aknH9YaN573kSB+nwbagxOONz585FolrMbKI9x1FxZIw4eB1wHAxrx7C0KInmSM0NhAqjp0teWrMjms/z1i8MeVzh
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,93 +94,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 12:53:01PM +0000, Zhenwen Liang wrote:
-> With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
-> MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
-> huge_zero_folio, ordered only by a control dependency. A reader can see
-> the flag set by another thread of the same mm and still load NULL; the
-> fault then falls back to a normal page. Add mm_flags_test_acquire() and
-> use it for this test; it pairs with the full barrier of
-> mm_flags_test_and_set().
+On Mon, Nov 30, 2026 at 05:21:47PM +0800, Chengfeng Lin wrote:
+> Hi Dev, Pedro and all,
 >
-> Compile-tested only.
+> On bare-metal x86 (i7-12700KF), I tested mprotect() with the libMicro
+> benchmark used by MMTests. Before timing, it writes to a private
+> /dev/zero mapping to populate its pages. It then changes permissions
+> between PROT_NONE and PROT_READ | PROT_WRITE in 128 KiB requests.
+> In a direct-parent / cac1db8c3aad / direct-parent comparison, requests
+> took 8.1-8.3% longer on the commit than on either parent run. I saw this
+> both with and without reading each page before removing access.
 >
-> The problem was found, and this patch prepared, with the help of a
-> formal analysis tool we are developing that uses AI assistance; I have
-> reviewed the analysis and the patch.
+> To isolate one cost, I kept batching enabled on v7.3 and skipped just the
+> two pte_advance_pfn() calls in prot_commit_flush_ptes() when idx is zero.
+> At offset zero the subrange starts at the first PTE, so neither the old
+> nor the new PTE needs its page frame number adjusted. Nonzero offsets,
+> protection commits and TLB flush decisions are unchanged.
 >
-> Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
-> Cc: Lorenzo Stoakes <ljs@kernel.org>
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-
-Little annoyed to have wasted my time replying to v2 only to see there's a v3
-already, and also already taken, but anyway.
-
-FWIW:
-
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> ---
-> v3: Use an acquire bit test instead of smp_rmb() (Baolin Wang, David
->     Hildenbrand); document the pairing barrier (David Hildenbrand, Zi Yan).
->     Dropped Zi Yan's Reviewed-by because the code changed.
-> v2: https://lore.kernel.org/r/20261129125223.1182465-1-zhenwenliang@google.com/
+> Means of nine uninstrumented runs per arm:
 >
->  include/linux/mm.h | 5 +++++
->  mm/huge_memory.c   | 6 +++++-
->  2 files changed, 10 insertions(+), 1 deletion(-)
+>                                    stock before   guard only   stock return
+>   libMicro with read-touch,
+>     us per 128 KiB request            2.462113     2.377241     2.456938
+>   Separate 16-PTE fixture,
+>     ns per NONE + RW round trip      2669.41      2591.66      2676.70
 >
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index 040cff64381b..e26de2ec7b0d 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -929,6 +929,11 @@ static inline bool mm_flags_test(int flag, const struct mm_struct *mm)
->  	return test_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
->  }
+> The first row averages libMicro's default usecs/call medians from all
+> nine runs per arm. libMicro filters batches within each run. With -w,
+> the pages are written before timing. With -t, reading each page before
+> removing access is part of the timed work. The result is time per
+> 128 KiB benchmark request, not syscall-only latency.
 >
-> +static inline bool mm_flags_test_acquire(int flag, const struct mm_struct *mm)
-> +{
-> +	return test_bit_acquire(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
-> +}
-> +
-
-The headers make life difficult with 'stuff you own', at least ostensibly.
-
-mm.h is in MM - CORE, but a ton of VMA flag and mm flag and etc. stuff is there.
-
-I am only aware of this API effectively changing because I happened to be cc-d
-:)
-
-I wonder if we shouldn't split headers out a bit for this kind of thing,
-assuming it doesn't somehow make the header bloat thing even worse.
-
->  static inline bool mm_flags_test_and_set(int flag, struct mm_struct *mm)
->  {
->  	return test_and_set_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index d065b26a94df..139471a861ed 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -395,7 +395,11 @@ static void __init huge_zero_shrinker_exit(void)
+> Request time fell by 3.45% / 3.24% (about 80-85 ns) versus the before/return
+> baselines. In separate observations, all 8,192 batch queries returned one
+> page and all 16,384 PTE advances had offset zero.
 >
->  struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
->  {
-> -	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
-> +	/*
-> +	 * Paired with the full barrier of mm_flags_test_and_set().
-> +	 * The flag implies huge_zero_folio is visible.
-
-This line seems redundant. But not the end of the world given it's taken
-already...
-
-> +	 */
-> +	if (mm_flags_test_acquire(MMF_HUGE_ZERO_FOLIO, mm))
->  		return READ_ONCE(huge_zero_folio);
+> The second row uses another private 128 KiB anonymous mapping, with
+> 64 KiB multi-size THPs, pinned to CPU 4 and with no page access between
+> the two calls. I separately verified 16-PTE batches in both directions.
+> Time per complete round trip fell by 2.91% / 3.18%. These reductions are
+> for the two tested workloads on v7.3.
 >
->  	if (!get_huge_zero_folio())
-> --
-> 2.56.1.839.g22a8290db9-goog
+> For the native workload I used gormanm/libMicro at
+> 976d502afaa2d9b919564d7fa8a08fec286dfc89. The single worker was allowed
+> to run on CPUs 0-19:
 >
+>   taskset -c 0-19 ./mprotect -E -C 0 -D 30000 -B 10000 -L -S -W \
+>       -N mprot_tw128k -l 128k -w -t -f /dev/zero
+>
+> The v7.3 comparison used this diff:
+>
+> --- a/mm/mprotect.c
+> +++ b/mm/mprotect.c
+> @@ -127,8 +127,10 @@ static __always_inline void
+> prot_commit_flush_ptes(struct vm_area_struct *vma,
+>          */
+>         addr += idx * PAGE_SIZE;
+>         ptep += idx;
+> -       oldpte = pte_advance_pfn(oldpte, idx);
+> -       ptent = pte_advance_pfn(ptent, idx);
+> +       if (idx) {
+> +               oldpte = pte_advance_pfn(oldpte, idx);
+> +               ptent = pte_advance_pfn(ptent, idx);
+> +       }
+>
+>         if (set_write)
+>                 ptent = pte_mkwrite(ptent, vma);
+>
+> I checked mainline v7.4-rc5 (fe6ff8d5d675): both advances are still
+> unconditional. I haven't measured that revision. I'd appreciate your
+> thoughts on whether this small change looks useful.
+
+Is this an RFC or a proposed patch or what is it?
+
+I'm a little confused as to what real-world this impacts, and why we would want
+it? It seems like a microbenchmark-based thing that just adds complexity no?
+
+>
+> Thanks,
+> Chengfeng
 
 --
 Cheers, Lorenzo
