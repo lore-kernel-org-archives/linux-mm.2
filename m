@@ -1,94 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D9FA606A325
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB12D606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTJM9cZx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BxSpID7o
 Received: by kanga.kvack.org (Postfix)
-	id 1ADE06B05BB; Mon, 30 Nov 2026 07:30:45 -0500 (EST)
+	id 7A4176B05BD; Mon, 30 Nov 2026 07:31:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1858F6B05BC; Mon, 30 Nov 2026 07:30:45 -0500 (EST)
+	id 77AE96B05BE; Mon, 30 Nov 2026 07:31:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 09B146B05BD; Mon, 30 Nov 2026 07:30:45 -0500 (EST)
+	id 6926A6B05BF; Mon, 30 Nov 2026 07:31:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 960156B05BB
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:30:44 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2D716160991
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:30:44 +0000 (UTC)
-X-FDA: 85491719208.21.EF8E309
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 50F69C0020
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:30:42 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTJM9cZx;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 476A86B05BD
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:31:50 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B8C40A86BD
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:31:48 +0000 (UTC)
+X-FDA: 85491721896.09.9FBDF0E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id E69331C0013
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:31:46 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BxSpID7o;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796041842;
-	b=cdVtZNp6deQJfYmfEygI30bpkR4+Zh+Rfs3c1LPHPhty3ca9o0iipCCwuOKQeaXpvpIBYr
-	TfLZIb5j+/fE13gzAlvetG1cLxcOPJSZLk2j5JW90tLbwQqSK/RpuGzxlXL2Bqsin8MCF7
-	xgcKOdWEUFyCBPZBlcHCsQHAvEeeJs4=
+	t=1796041907;
+	b=a9ulOxRn4Lvqf57Vp2utBkjFj1KIXmiIPFcvsAkKxSFmZ4UgRUtdFVbbME+op8rxkJzRJL
+	b+Hh/U/y4/grRQ4ksTeQEim1N9JaimZnSJYVJix3t/wwI3zGd/XKMoChDFWtgZRArvhZTw
+	ybOKf+9h8wA4T4TAA69SdMv1lcVEoco=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796041842;
+	s=arc-20220608; t=1796041907;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1cjk+4D6/DaqwN37SQjzgr8qUSV1Zihuk8RTh084MDI=;
-	b=NSkIz4rv04co9bQh5he4uQ0t9tYYmowcWbFA+e47H+LQTIFRtBqo4cqYMJ0up4CRGtXjlk
-	Ku60tRbnfONJlDpB0iXN2osUh36pWKHeJax8Qc+BtCeG4raDioljzzA8kxiCBrurVHu3xs
-	EGw4F/E3UVFU49sBlOvYe8SABJPsW7I=
+	bh=GKTj1jQtnyDpszPG7ZS2RyeKsn1mkTgqj4p/uxcr2q4=;
+	b=zvTNZIhZUb2USsWWeBcONNrNjYisfwvXye4+4Sj5GADPNjnB1x8fHdkO3OCR0VRQ/zdH/Q
+	eOE+20OhMrdzZ4gicoIlXXiYhPIIXMGF2WGtitfBwjeq1tPbiE8dVhDaZO+4bGq5zzesB5
+	5rB2VbsbMvtObk1GNmeqz+hGW2s8SlA=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTJM9cZx;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BxSpID7o;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CBDFA61FF2;
-	Mon, 30 Nov 2026 12:30:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5BB31F000C1;
-	Mon, 30 Nov 2026 12:30:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3237241074;
+	Mon, 30 Nov 2026 12:31:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69FD1F00899;
+	Mon, 30 Nov 2026 12:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041841;
-	bh=1cjk+4D6/DaqwN37SQjzgr8qUSV1Zihuk8RTh084MDI=;
+	s=k20260515; t=1796041906;
+	bh=GKTj1jQtnyDpszPG7ZS2RyeKsn1mkTgqj4p/uxcr2q4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dTJM9cZx6bhEp90EANqA/sWI2fi56YVvVQZ6zJ0DqbJqi6OzVGrWMpTFgpggTJwlk
-	 NAs3SSPzs1p6AWOYqcEMetzLm+SftjlVUk1hvzr1cnqC89RcGiJ5+RS1ke9f+xAivS
-	 YQ/+l0tRDB43Sm9s1KCK9yy036rNYMyOE0B9DUC9MLlw/7gEZQEtFHaBqyQD1GJwMw
-	 CBqoEhaEEJZGLnjb8Nli1IdP3KK/pYJIVPe8xnaIAe5KAJeyCK+MuTFvsd4Y9xFV+r
-	 oknfNmxazb1DOaZ7dhZ54V6vNqEkJwAZvY+fEhLxZGCa90PEq5ukAF8vKprFftKR6F
-	 JBLMcvwY/OzSg==
-Message-ID: <245d204c-dd94-4ca9-8676-d277c212806c@kernel.org>
-Date: Mon, 30 Nov 2026 13:30:28 +0100
+	b=BxSpID7oeEnYMX7cfuMBSu400X5AKVYUGEngZO9CnfJCeWiRVzfrS5BqNDBImpqit
+	 o2UhmbxqL802JLFgLn+WgSmWTpj90xMOUD1mns2sDK828eiK35OmAKt0BkNQ0YFnBR
+	 F4MzXqTwfQlNmC725CHO34x+XdtwbSt1SsYhRSjx3XciCjOeyN+9nKlEjOWXHMDdzU
+	 671qH/i1yS0mce3w8Eu2CRvAoQsCr8ngqfkzYN3r6pKKrjtlwIKIL3fIj5rsi8E50n
+	 TxyUsaS4N6y50d5/rt0kPUdqhs6DgP2dKdP53iimiESpOgZG0b5ulNK2NQubSqUIn8
+	 lDhvgd0LwWVjQ==
+Message-ID: <1c61044c-233f-4e89-8dc8-357be561b45b@kernel.org>
+Date: Mon, 30 Nov 2026 13:31:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] mm/madvise: don't declare OOM for MADV_WILLNEED
- swapin
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Jan Harkes
- <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu,
- Andrew Morton <akpm@linux-foundation.org>,
- David Rheinsberg <david@readahead.eu>, Hugh Dickins <hughd@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>,
- David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, =?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?=
- <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>,
- Stephen Rothwell <sfr@canb.auug.org.au>,
- Muhammad Usama Anjum <usama.anjum@arm.com>
-Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org,
- Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Chris Mason <mason@kernel.org>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
+Subject: Re: [PATCH v3] docs: Name the memory hotplug online type configs that
+ exist
+To: TAKANO Mitsuhiro <takano32@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Jonathan Cameron <jic23@kernel.org>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261127190207.245175-1-takano32@gmail.com>
+ <20261127201428.293257-1-takano32@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -135,22 +122,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
+In-Reply-To: <20261127201428.293257-1-takano32@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: mgx4enck73haxz7b6h6huufeer18rrq1
-X-Rspamd-Queue-Id: 50F69C0020
-X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: E69331C0013
+X-Stat-Signature: kfwdyenwyou9e74kkmkh79mkowmhjw8r
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796041842-662474
-X-HE-Meta: U2FsdGVkX1/OX2ICyctSprks7sFq4cEmheDQJb6BzoC66IF0YVBZ03btWAVx9L5wteOhZIhNMYY9t8iWTqe08lo5Ojwu7qToi6NlYUkbbpLf2qKXrobLRItwLTR/ss+Rjz2TN2bYibRAcqxE9jduGscztCRcaS29/44W39vHCEhTqCyA6YIV0H/6DskUNqjrX9hLqxcmU5SeWO4vbElbzV2VgtwO0V2aeLZfo2lt5NcWoZx2QKDLLHb5qdyiXbVnflBFz/R+rMNr3F+wZt39mPaUfTads111GLMJyzvCXdg0FXmfeRQcbQVLPCuMuPV7eEBVzUUAP409gWP3lRWJxt8oUyC4+J01A9PERk3t/hgFCHOkfh8X/vYD79N1R10ZLkOMGVW0baoGIkhFufH+GIcvtVYVvpotILAaC15j6yDYhnYtmHa5xPjxFq2E2QNelXmM91Y9u6vlR2dAWAVtr3PJKou4NHNYHjKEDIMYE0QMixynE8kdYIdxi9HqxO4sMs3gi4jOHwp4dJEhhqR0/qWMzEaYE65niOUE01X1htECkpgzBsH/LwAn11or0y1mcwKo0giilKH4EowVAEjrBvPbIoG7Q6+3vkq+GyxttFlOBvFEdBzQWWn/WRkcNdlp/kJB+4Xqp/1xvfJY6lti1980NSKDF5jb5KeVxaY2eeiJuEb7LHtAoCRGFlyFpWhzijkOcqwER9IOmpAmoGrY8aNF9kFMTbjwb0gVKCBWPojTuoMlIDH6batpxvkV2Ez+YB+qoKvE3HWaIaup06tnnMGgPdHQ9R0JCA6Wf9RaWvDr2t/GvHb5cCC4r2kqOGGM/qdRdAwUDxxTkZVYO2CeXzc+0o4+tsMliW+zOXjew6RyGMNxBCW88TDL+TJWkOMvyOGdJtKXjsc01l1Eb+KWlh2eqoyla1nk3y0Xk7r0MaeTqf0sn6cNbgXydbKdDWhGk1XVX1Ge5sY5vdu3ZJD
- NgTBp0w0
- 0IIjqdqBxaSjOVKy5bqy/rgUwO+2L0EBCmO82dpmePimRwj3RQlA4DoN3W1m6IdVrOmYga/OnhtB8vYndFzFJ2qa4WvMCAZ/i7740BMyW2N1cUq519cOKBCclP5w7vaQQcdYKLvDGDpzb41R2bC1r05SW00ks6qQiOmr8mh3HZBAEMGWrvt141AC1vnFB7vJ5rZv2gHkickzJiLAqHytFws7KhOK9aiihEUs9N7DP6f3R9zetGCQidddbWGF+wBgs8cEwv/hc7ctl79Km8rnUwKk4CY6vq2eT3XvDcFK4TmPCp3za0dhYY+F4Q6ZB5SDMjmeu4rBa7bbFs380ej5zEuwnvtKWL2lH2UYU/hWpVKhTsRlbOunQWeiUhGSaD5zBci2SIhIKOYEWWPVEpK5h/Q8Uv+5MaKbiGqfTcKeXZLwxKTwg9ffwWJQr1C0svgL1h62a/is4beXFuhclJ8vhOPVWJdBeahVOnFeOmS1bhNXlncyctTrbPU7zzn7Jg5+ixapy4WAlK6CXidzEecyluddUVNip1vRUS7r7+YxXyBoIFKE=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796041906-340910
+X-HE-Meta: U2FsdGVkX19e2kN0Bo5drWVc2yibQigDjxLK/FfLH6W94HkcOWNtC+bs2aPo6fpwqYfrFfuJ9+5MTmUymr4BOXO7hgqfIPzaND43UCn+PLHqGrYg4V1HTsXgigH8pBWmbIbxd/RARReHJq6VPbWdoAwr+bB8qeSvzGG/YUj06FXgzYzfsMC/ZFtm0QXLoEsWYG97nn5wGuzJlz+1WQlIxTDd3HkXmUB2QPsmzXaHozFmkX/oy9plj95yHB7IDM9OyI2p78O7x24W7ax2PRqGnxIlsHYXUJjVDE3p8fxFszGl+zCfQrKIokGfso+mnoDrXcUPBIlqysyDYLCS5e0LQ1BZKdMPllaeChfj6y5MzpMAzZRH4zD4e4FhIzdN6oPMVWEA7KESvgXMa/gOSpyOWwD+wNS0XTcqQuYr/djehlcmnbEptST96r7qTrSeCs3GSPogBE0TfBH9wqa9FwjRB+Cxn7IXFDko7OBj5PJ3fbaZKs8ncd9GQG80JFH2k9B338VXRZR14+xFJNX7gmY4y1Alm/vmnxMpiN5UoIWgO+PEeOddYQzyfp6AkEvWpL+OwuPtZJM6LdLzACHG7Tyxys7GoNUxRnjlTtU1V9JLAW6Nb3ElaNvrB94YOGfq67zjLOjWqn/7u702I4O/MJw1u3k2HcHCi+pcgKNt//MHw6qdNHuJgQK9qnjLGUxRFTtsBetyoASU2MDkMK/U9K2OApZunQR/OrZJCd0T+cF4lyYYn+m6rUVka2+T1zVDsSK8e6uIKvqPT9elIYBBct2yAc3bkxka1dGKE8GUtqcJlSe3m45nYa0zpHQr4dcItm1vbsH5bccbjUedgzED+zVbETdRFxa+fdKpVF97aLYAnlVZagipTJj0iUwOJ0hfW9k7ZsBn0b9S91yQD67al7UF5GpT+7LVr2l0oCufnsxAmhGV4PaTqDLw/YB+kNF2SfnJVgoq6TR1WzD6W+WN6dY
+ 0koUloBG
+ ejWQYXtBbVYu7QvWAfmy427+iaOAvogOFSSCDPO5ptCXnjLVsfiPDb305psSjNyox4T2C+CsK+ka5iJ4JAT63Dq9QMT9y2Me0WpRogwwRjba0+Ysh5NbX0UR9N+ieqpZiVnN7pQWv2mtyrBax0204P5I4sP5rKfV6XAdytNNMNQ+O7UoQoB+rcLyPc/KsYwgfYCy45fYP0Ku8pX72aaqn9POa2TXx9ob1Ujt8XFLBkvUlpd4PnfUkb4D73WcT+bhqGhuLeExmyXIAEEAd6zEzX1WygkorDwQd2U+1xm0fDxQtopT+IemSm3o+e5DaotE8Olhxmj2A2xg35CEy6KOKJV3vcGlCeFsj819lLV3JOpIhqq+cJM1tGwT0TyM51YsYU0jxIJ+cGYFpbNBwRlQJyA9ulFgc19qz4ven7RRt1mSeoVGLNhVsIeSIM6ynWJMXteiWi+t9u1NsfmG8zC843xRhDi3NCHjIWhx5+2x46WlCfLk5o4M0Gj1bEeAQSHoM0aD+gjxBGKeGaDHwgAZII0p3Ec1UXmK5oWOtUIpTvvjAuEBuXfGH0xYscA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -159,76 +145,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 20:45, Lorenzo Stoakes (ARM) wrote:
-> From: Chris Mason <mason@kernel.org>
+On 11/27/26 21:14, TAKANO Mitsuhiro wrote:
+> The default online type is a Kconfig choice, so the symbols it defines are
+> CONFIG_MHP_DEFAULT_ONLINE_TYPE_OFFLINE, _ONLINE_AUTO, _ONLINE_KERNEL and
+> _ONLINE_MOVABLE.  There is no CONFIG_MHP_DEFAULT_ONLINE_TYPE symbol, but
+> five files name one.
 > 
-> MADV_WILLNEED on memory in swap can OOM kill a task when the memcg that
-> the swap entries are charged to is at its limit.
+> Where a file lists the config, name the family with a trailing _*.  Where
+> it names a choice value, spell the whole symbol out: early-boot.rst gave
+> the zone choices as _NORMAL and _MOVABLE, which are not suffixes, and it
+> left _ONLINE_AUTO out of the list of values.
 > 
-> The hint is only a prefetch, so it has to give up on a page when memory
-> is short. But swapin_walk_pmd_entry() and shmem_swapin_range() call
-> read_swap_cache_async() with GFP_HIGHUSER_MOVABLE and with the gfp mask
-> of the mapping, so the allocation and the memcg charge can both go as
-> far as the OOM killer.
-
-A lot of the "can trigger OOM killer" AI reports are utter garbage. But this
-here seems like something reasonable to do.
-
+> Verification: a build of the tree defines
+> CONFIG_MHP_DEFAULT_ONLINE_TYPE_OFFLINE and no bare
+> CONFIG_MHP_DEFAULT_ONLINE_TYPE in include/generated/autoconf.h, and grep
+> finds no reference to the bare symbol under Documentation/ afterwards.
 > 
-> The charge goes to the memcg of the swap entry, which need not be the
-> caller's.
-> 
-> The fix used here is to allocate with the gfp mask of readahead, and to
-> flush the block plug when a page fails. madvise_do_behavior() plugs the
-> whole walk, so the swap writes of reclaim can sit in that plug. Their
-> folios stay under writeback, and with no retries the rest of the range
-> can fail as well.
-> 
-> The hint can now skip pages when memory is short, whether in a memcg at
-> its limit or on the system as a whole, since neither the allocation nor
-> the memcg charge is retried any longer.
-> 
-> This applies in particular where reclaim has to write to swap to make
-> room. Skipped pages stay in swap until a fault reads them.
-> 
-> Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ ljs: commit message tweak ]
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 > ---
->  mm/madvise.c | 19 ++++++++++++++-----
->  1 file changed, 14 insertions(+), 5 deletions(-)
-> 
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index ebb4ce7daf6c..8b56f7aea935 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -196,6 +196,8 @@ static int madvise_update_vma(vm_flags_t new_flags,
->  static int swapin_walk_pmd_entry(pmd_t *pmd, unsigned long start,
->  		unsigned long end, struct mm_walk *walk)
->  {
-> +	/* Only a prefetch, as in readahead_gfp_mask() */
-> +	const gfp_t gfp = GFP_HIGHUSER_MOVABLE | __GFP_NORETRY | __GFP_NOWARN;
->  	struct vm_area_struct *vma = walk->private;
->  	struct swap_io_ctx ctx = {};
->  	pte_t *ptep = NULL;
-> @@ -221,10 +223,13 @@ static int swapin_walk_pmd_entry(pmd_t *pmd, unsigned long start,
->  		pte_unmap_unlock(ptep, ptl);
->  		ptep = NULL;
->  
-> -		folio = read_swap_cache_async(&ctx, entry, GFP_HIGHUSER_MOVABLE,
-> -					vma, addr);
-> -		if (folio)
-> +		folio = read_swap_cache_async(&ctx, entry, gfp, vma, addr);
-> +		if (folio) {
->  			folio_put(folio);
-> +		} else {
-> +			/* Reclaim queues its swap writes in our plug */
-> +			blk_flush_plug(current->plug, false);
 
-No idea about that magic. Let's hope it doesn't cause harm :)
+Yeah, why not:Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+I'll pick this in a sec.
 
 -- 
 Cheers,
