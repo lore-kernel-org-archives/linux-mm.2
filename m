@@ -1,78 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4313606A32D
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 10:46:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69291606A325
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 10:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4tA9ezr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjgQky2W
 Received: by kanga.kvack.org (Postfix)
-	id 7A17F6B05B2; Mon, 30 Nov 2026 05:46:12 -0500 (EST)
+	id 474AB6B05B8; Mon, 30 Nov 2026 05:49:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 751CD6B05B7; Mon, 30 Nov 2026 05:46:12 -0500 (EST)
+	id 44C346B05B9; Mon, 30 Nov 2026 05:49:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 668026B05B8; Mon, 30 Nov 2026 05:46:12 -0500 (EST)
+	id 314136B05BA; Mon, 30 Nov 2026 05:49:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3F14B6B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:46:12 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id A6010809D7
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:46:11 +0000 (UTC)
-X-FDA: 85491455742.11.81DA5DF
+	by kanga.kvack.org (Postfix) with ESMTP id B2FAD6B05B8
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:49:21 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 48E63A853E
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:49:21 +0000 (UTC)
+X-FDA: 85491463722.10.7294343
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id DE0D62000A
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:46:09 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=e4tA9ezr;
+	by imf13.hostedemail.com (Postfix) with ESMTP id 8B36320004
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:49:19 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PjgQky2W;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796035570;
-	b=6AAyMPWDvl0FheMyCDEnnVcqw+PNhUgI++4/xSQi063ui2YkOAKRBjySn7s7krBDyKWck9
-	c8NReOJLsXOyOWAPj0gqAiph00pkiZxUoBpm/0tTpEbrJPRP7MqGfJ6hXNn0CDZMRT95Ss
-	PjSNtgeM7kmDV7X77u/XBXVhs0t+Viw=
+	t=1796035759;
+	b=rlPSlNjW2n4oQGumprVoKYvm8SLtdez12M+aMR/E0hazLRiCYmbqDvB5Jiwl/m137/222a
+	+jEP/Vi/WhMwNVg/xwVu33eR1FcJJ02CmuImNMAOzKmum0CpxXE18KQfV2nkhMKwomDE6O
+	z5+9gjBLfEf6E9lzEqU4UsdgK2ypVig=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796035570;
+	s=arc-20220608; t=1796035759;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qWGpxK2ymk5i6XgNpAK22jFNreUeC0sfboqqjsRmxn4=;
-	b=ayYuJXg4gn+WlRsutq1tjYa0725/XzBBFk5ML0w41iABzAnrYOtUK/wiJW/xUhFNP8Ci8I
-	GwzMc/RsDx9FWNm/vP4b8LjUHMjzFw3dok5Y5f0a0oPjUxLInogj89Q9g9QpBBxc4pEfLN
-	6l5f8wheong+Hpsxd30R5WVhXkLFh54=
+	bh=DVbiFRfna/ueuT+4nZ61Z392D/f34D5CorQWS6Qpgt4=;
+	b=VnEVMUhAC7xUccyNUB3ERlRlxM7FZiN83t/7K3m9iDWkubgTJX1vfzTfXFDnFL8b4SbpYy
+	Iw6rB2i0lqS0Kx7TV4l3H/3AqOujmZTRfHeZCu4UbIBqofEVCmqHh7w2j+TUzWYhzTXvhL
+	BGv9R7wwEdpmzO3DzcJDzsbEpzj53/Q=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=e4tA9ezr;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PjgQky2W;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6386A61ECD;
-	Mon, 30 Nov 2026 10:46:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227FC1F00896;
-	Mon, 30 Nov 2026 10:46:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 20DD961271;
+	Mon, 30 Nov 2026 10:49:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D011F00899;
+	Mon, 30 Nov 2026 10:49:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035568;
-	bh=qWGpxK2ymk5i6XgNpAK22jFNreUeC0sfboqqjsRmxn4=;
+	s=k20260515; t=1796035758;
+	bh=DVbiFRfna/ueuT+4nZ61Z392D/f34D5CorQWS6Qpgt4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=e4tA9ezrQYSpQFP6opU5XGt5nHNyAdZAm9p29vNbzjuxPO74XmAJsmArfswqsvmTE
-	 fO2HhWgzV1LaNXOfOpvBeW6d1WLQyBGfzQvFbgipho/bS/HS1RtuVgon8P5dcpQskC
-	 xe5+1ap6sdc2zOAartDvLiWsJJhA7o0HwnxmQBydlD6ekSRkihoFZFdXZR2fcwKC8e
-	 lvHLRLnsDluLNlO1sEPLHzSqTgxF4AsxJjv4yclwm7lBN70lKiohfjD+PdDSibXqpR
-	 6zir+aTNefiV9TFw6T0/3HQa4QtPw+Zj9th4to2fBjC+U/Ozt1VyqJECeFo4A/06yP
-	 Y3pcGLdNAYFoQ==
-Message-ID: <24a62c4b-f4f4-4f6a-aa39-452f7f75fb04@kernel.org>
-Date: Mon, 30 Nov 2026 11:46:03 +0100
+	b=PjgQky2Wqf93ejr5mY6nHFndNFlW5wq5Zg2fspbQkL0ZkhwSdAyyUtrZYVDfhOtPI
+	 hG43etj5KFwLFoGyyXI/sW2TpO91PsJFo/Cnf0tVib5YB/zYs0RlIaWf9mNOeNtPl0
+	 3T7avMHE2Nppkc/a3GhYp88ZLpsK3w4t0TaMlrm7sOWMZTDDHLCM28Jc6t/jN6kZZ+
+	 m5WMMF+tpPgggYm6vtzMye03ERsBlBX3JZAD4Cklz48FbLGkoqxnDWrxrs3hoTbgfd
+	 ZZLXa77frHM7n8jfqPSjFqDUm1un4k8vjsgzCpCjZ5fiWGZRCirszWTP+NeRKokylp
+	 KiAhP5Cv3xCqw==
+Message-ID: <c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org>
+Date: Mon, 30 Nov 2026 11:49:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/userfaultfd: drop fork context reference outside
- event_wqh.lock
-To: Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Chris Mason <mason@kernel.org>, Peter Xu <peterx@redhat.com>,
- linux-mm@kvack.org
-References: <20261129-fixes-uffd-fork-acct-v1-0-f39cc449d92c@kernel.org>
- <20261129-fixes-uffd-fork-acct-v1-2-f39cc449d92c@kernel.org>
+Subject: Re: [PATCH v2 0/3] mm: don't allocate page tables with the folio
+ locked
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
+ <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dev Jain <dev.jain@arm.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>,
+ Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>,
+ Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
+ linux-fsdevel@vger.kernel.org
+References: <20261127091344.113688-1-azpijr@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +129,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261129-fixes-uffd-fork-acct-v1-2-f39cc449d92c@kernel.org>
+In-Reply-To: <20261127091344.113688-1-azpijr@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Stat-Signature: kkfiir1bkgn6hy7dqr1m61x17frxcxkf
-X-Rspamd-Queue-Id: DE0D62000A
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 8B36320004
+X-Stat-Signature: m73i5km4k8rf8y8runmuo4oirj4pcrdc
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796035569-103368
-X-HE-Meta: U2FsdGVkX1+tDzvkSt6FSfxI+wX1vozi56plCFP7iVfCiPL753Ki6BtVkacPgWByUSvbFsYJow4Ci6VNAb78OqofX8fnQtnNqL6Zcl9+yfRwh/AdL12rGFxE1EJ6GtcFrkXpGMEEIV3AL02VInw44WkWrOAOKQKi6G5+t7VaRGSv0lyJVEJ33IxPYMLkHDZQWFhYs0T9ANkONbJp6Wm8v5aPO+4HE9b+Zs6Pp0k5BZPgont4a5pYEg3eE58FDD3vReHUBXnfav0AUZxpdGNXgwYcKjLULeIiwdzKF4VxJbkVqLkbFuvGXIU89SBqbU0fZvq54/3zlkLad1X09rpIrTwm5kBvTFijBjniI0k7hIhPINT3QiA46at1ZMZ8Gtcn6B/v86sHp7ANxR9r+O9zupOwc6BCyoW5Zud1/MJh8xgNb1xHfjk7ZBoQG3gGAEZQqrTQCgzMHWQf2iXfrKoGrN/fvU0z+or7SmQHl4rFcMxd20UbpsEd3IJCfUmecN8J6lAHxUZ2kUWKRhAbSmDkG3yIJOWR4sC1s/Bjp24B4EUY0+PQSAZh+A0KQp6mb+4ws3Y2xU6Fpytisu1usHp2cnANvl7X9kRkuMCFf4Ycc4pvmOt5JtmBOarPzbZEcb4zs3L69XcrrNz5wG1TEf7T7EqEPsxBwCujmaeZNtuToYW9XuUGchFkCSGSQuv4bp7BCtahs6H5vj3WB7uo/kii8/TQV4OdSOtnU5UVCG0WosBEBNB8eDPAiFM5ztXDIGwNVQsTK1NNfHGtBjVnIob7XoBBGxM+CTADPFRHqCOtB1Snzpd3+0fvJT8wclN5fFG8QYE6AkC1KzwMEVrnqWEopKkw7eqcnlKVOl33wKJcGRg33JVkvZtudyAolK9w73OEJ6Dakyp+hA94c0TwAUbrQISxBBTY7gn1wLqfJOeVciZIY3epDzRP6ntsY9Ov/MKokHUQ2NrqISznAliRpW4
- Hlq1uXkj
- MjSOKKU125goHAZbgH9KMhvbvtIv+bN0HjcXJahDGE4xzEadXqWensF04884+WjtLCcRpEUbIQIlwwRpwdEdfAiMJOJ17rsmPlp60AqrlVqEa8auNljZxis+mpTuduD85EXB1M2raq0fkkqtv9hwYAYYSRJtwWUFc1jWEFNLPJO9iU1oOZgmrhenXfWyGRv3fg3zFfD6JfP2Hyu5YXC5y1xkyd7/7ndGKeXw7kCUCd+tqvaJihzPuoA53rgtWX4JyvBVFVlNMuGHIdFkgErbxdDnUzZU+gq9X00jKH36TAtMBNHQHpB5Jz6rVJnoHr1CI1N+qem286UuzPWxgmYbUBCN7f10TV6bbKoXXwJ81iV13x2T9X9Bu5JvT1n+wE5IAV/ylWgVm8rHrA3HsvnOSfVzYQBydJonYO5cj4JLtVbCvlwwNXGQy4slxz5hYTP3sYVWvSqWhqk9elMvGStd89LTiAMyCz4LsuRMSDHRDlJ14dhYDyuOm1hGJIUMhqPgh82vn6e4D29DfEjh0cZ9r7YvsRAEhZAGm7rcgi1K5M8dhEmXzP5tecxmb5e1aukgcSIwCNbGRGX3eFKM=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796035759-485821
+X-HE-Meta: U2FsdGVkX18OJP/QjLcxQz9Hd7jRX1rLjjBAPbZB4LweeQfHO2gUESu0naMyM0rlv0uch/Q9UAHE3bTip2YCJVYH+5pamVteXFDYDY2aUGUiFRBd4LAUPci8nCOsrxHn3xN9uuE9O7pKCXGOu/x8ovUS7/9Omv7H6ms90ZGplwCpsAV+FbnACJ8Lo/HU0xd0xYNA/FX9Wi9A187pVHsl71JYWaOlrDjGkUtLGZmcPJe9udPaS5FwEWPsAWd0cQksOvnta40uiRSKshQfwvIIWWrMCxSxrBMKfabRB8tD0L2EWU+Y1Eki7aZ8UgJ0ILGk9IpP0iDqhJ6rEHbOkqTXYNtgUjHM+tzj4RD231BkRPQ4dSfDfipEVmaqu0rb7gUG3GnEskxaucoLgMe2MDSDEMNnbm6RKRem6BrmmkC9PTCLILQAw8K4kDS+4jG2LkOEs7z/DLB1FMvukskNSW5h/hjvrfpbcRj+XuaS5t98z7FEqkXicEgzeoTf5SRQdUna98a4j9RBssOjM16c6gCp6fERcNgg1KHymH3f8S13gk/r8fMommRFE6/AvQqV3085+rk1OS8UN3lEY/WkpyzCApd4Bd3OnWv2EDqvtKx6yLeI+WFmdjVSHjoqPFvdcfewoon3KlbtyM8uy3znsB/blvETtEzG0PivJ/Uiu78E5ypGamN4snpH18MK6Va48hPiehLXXQoAHbYS2PexOMfugTPpJg8Uk+WueYYW/PoHMOBqX+tlqH0laR/e6aNiBhyHqq2emh0PJDIHSxn3MWCbaozW0nv2cHPw+Umqszm8GhROT1v9BvawFZKswkAZk17k/LVHlMTHHHLl69QIveWTQmqnL2gP7w3RwEVaYD1muvSEWvlVrldRS5jLPxx95z4kwnD8w5rlUDaGiFk5jz/6bfLRXnYlqHP0XTe9I2uwRwzwIxMLjEUfqNkbhKRoJ5btC5+uTkAWq/T1rnkZ5SE
+ E6qZ5jb+
+ CNA7YAATQLQ7LQIfEAaMUVJN4xdyCrvJ+MoVKe0eFLCxy4b6EwKXyCyIiuTUEFLjJyKbCUbD9cvgd5FITBdHY7rK99sBglQiWpvvd15378vT48kKndbbWpTJTNUwxZYKU/usr4KoBem5xm4Fd3QDOQ0641Y6Y85MYLS5HfyLAl7bpEMAcJUIxV4UOdpmG6B/graqO071KS/19H64mXSVHjyEExvnSJBCGO5c6CxOBLPCQDSFGL4O7gaDxeAcMvI/ZMMJtpFUfNMLvtWiq9CkRrMQroflTGIli+Y/Gi7U8iv9hhOonsU4verg0Ng15mM99RoJxnz+Z9IiFgoam0tYBRXC3S6FUJ5NczwWGvYus+KHGYQJE4FN9o2OQD1+qSSK+4bjvJdnBsywOeCxwyVQFmlmaGjvp4+7xc1psUAuxLkTCz5wXpi+TPsPKO0oI1BnMrkCY+VPxK+EKFYXZKop4Ce0PKrK3f+NAMoTYsN4t8KG7Okg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,42 +152,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/29/26 17:25, Mike Rapoport wrote:
-> From: Chris Mason <mason@kernel.org>
+On 11/27/26 10:12, Jose A. Perez de Azpillaga wrote:
+> David asked for the remaining places that allocate with __GFP_FS while
+> holding a folio lock [1]. The fault path and khugepaged still allocate
+> page tables that way.
 > 
-> When userfaultfd_ctx_read() handles UFFD_EVENT_FORK, it takes a temporary
-> reference to the userfaultfd context of the child and drops it with
-> event_wqh.lock held and interrupts disabled.
+> Patch 1 allocates the deposit table in do_set_pmd() in a NOFS scope.
+> Patch 2 does the same for the tables set_huge_pmd() allocates.
+> Patch 3 makes finish_fault() retry the fault instead of allocating when
+> the page table went away after __do_fault() checked the PMD.
 > 
-> If the forking task is killed and userfaultfd_ctx_read() fails to create a
-> file descriptor for the new context, this may be the last reference to that
-> context. The context, in turn, may hold the last reference to the mm_struct
-> of the child. Dropping it also frees the pgd, and x86 takes pgd_lock, which
-> is not IRQ-safe, to remove the pgd from pgd_list.
-> 
-> This can deadlock with __split_large_page(), which calls flush_tlb_all()
-> with pgd_lock held. Unless the CPU supports INVLPGB, flush_tlb_all() sends
-> IPIs and waits for all CPUs, but the CPU running userfaultfd_ctx_read()
-> spins on pgd_lock with interrupts disabled.
-> 
-> There is also a possible deadlock with aio. When free_ioctx_users() cancels
-> poll requests, it can take fd_wqh.lock in softirq context. event_wqh.lock
-> nests inside fd_wqh.lock, so all the locks taken under event_wqh.lock must
-> be IRQ-safe.
-> 
-> The stars have to align for any of this to happen, but it's easy to avoid.
-> 
-> Drop the reference after releasing event_wqh.lock, just like
-> userfaultfd_event_wait_completion() does.
-> 
-> Fixes: bfe4037e722e ("aio: implement IOCB_CMD_POLL")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> [rppt: rewrote the changelog]
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
+> Tested on x86_64 and on ppc64le with the hash MMU in QEMU.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+While doing some digging over the weekend, I think we have another case where we
+allocate with the folio lock held: shmem_replace_folio().
+
+I think the calling code can make the decision (shmem_should_replace_folio)
+without holding the folio lock.
+
+Can you take care of that as well? Can do separately from this series.
 
 -- 
 Cheers,
