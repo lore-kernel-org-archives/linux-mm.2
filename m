@@ -1,106 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3A62606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BC1A606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HL8c1d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/6sA+EQ
 Received: by kanga.kvack.org (Postfix)
-	id E6F9F6B05C2; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
+	id CA2536B05B2; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E1F886B05C3; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
+	id C7B186B05B3; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE89A6B05C4; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
+	id BB7CD6B05B4; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DE8D6B05C2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id ECEDA1A0A62
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:49 +0000 (UTC)
-X-FDA: 85492273818.04.9A8BBB2
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 99A776B05B2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 30796C0B31
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:14:23 +0000 (UTC)
+X-FDA: 85492282806.20.450B79F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id E930240004
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A+HL8c1d;
-	spf=pass (imf27.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf07.hostedemail.com (Postfix) with ESMTP id 1EF1640006
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:14:19 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/6sA+EQ";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796055047;
-	b=BImfG/kqZy69RS/RnwGf1mnatzx+mMuGBtpjQ8zlKA+gSKz+9ddcf8ARBFPV8Anf7OFFW8
-	zwh6OUYZtYorl2w4/p28ojkvP+3bQF8sJVUf5MLefbfFuuQCktkN+QSrN8RL3lpjvBnLez
-	A1d7iHcDXQVPO+hWxtlLd4YkDLYCF9M=
+	t=1796055260;
+	b=R6GZkBS6fY1z/C478rba8GVTSyb/JlALOA8NIH0NJBG9gZmJPRMdEEPtP7OLfdEk2utjt8
+	2XtbMIm9rLUcOp6jeGrjupTtnnk2MUpujPqNP7vLaVGQQ6Gwlb6Nqb1NQWfhT1jY84kEsT
+	mfIk+lRcoiUn32lJ7vlMXOiv9Yik2qs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796055047;
+	s=arc-20220608; t=1796055260;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BgGc00PAYQ1DB09Ha2WfTebYYTt6oGnU7wIGDEjinlk=;
-	b=QjyRZjDXBOxzWhti3ddl8nELnljWIZ8EOLRLKOJVf2D3T+ULsq3DeH1esEOfWrAs3hk7lL
-	lbVy6pBbgqoaHgJ+qmP/Yr4LgfXX+0p1HOvwF7u3uV+HzctgWZsZXZUvITiGGL10np+geS
-	SdmKMwKaLSuvPDPpTwYXiuuXZVglkzw=
+	bh=n3yPeXd+yzKvrZQwxUiV+J1BaKn0evyxllHIREv/7P0=;
+	b=4u1KWmO3xHyixg7QQ9G7BIENj7qkTZrKsgChnEEPaXa44qhz8pOAlsd+msE8denzQ8Y72e
+	iH5M3x42n6Meti4GyakhuYLhqONZ3V+B+EsajQ71puSozMsARWpza6KSWANYxEKhluYuWG
+	RI3Nnj1aHx6PJ0GnFe5SIn6t3R4RXn0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A+HL8c1d;
-	spf=pass (imf27.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/6sA+EQ";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 200AA44180
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7F01F00929
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4BAF14115D;
+	Mon, 30 Nov 2026 16:14:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C42C41F00926;
+	Mon, 30 Nov 2026 16:14:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055045;
-	bh=BgGc00PAYQ1DB09Ha2WfTebYYTt6oGnU7wIGDEjinlk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=A+HL8c1dy4ZYK2p3PmWGyGyC8FPJmP9MmE1vEFMUc6BbF2Yf7kZhBU9koFG0uSpb0
-	 kpN2cW33HkwHevxG0kuqpZsPn/x1ov8/HIfThZgV2wyxO3uoMQBj8hkcUD97yOjgl7
-	 Coj4W0DHkuoN2cfPGwmb/Kc77lpF36CDt0E0xS6XjKoI0RIxK7KeBWieCB5K4gSYno
-	 3/oKpu8njT9GPMhMp6WpeMS9888qZKchp9kpUqziUTWL392O2cBU0VnxlY3hCNM8S1
-	 MhBqHSo3iirLlFajP8UIPUxbo46tk0JfyoUdZH5KCPuaf49O2+cH8xMGVMCdzVLNUV
-	 +o6GwnH51U4Xw==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c506a231b88so1409252166b.3
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:10:45 -0800 (PST)
-X-Gm-Message-State: APuU4Z+fmLbZ0qbYNhrDcZW29MCzfzj4RqZdEmdUXEF1qE4SoEqFhP4C
-	VP8ONj2Cm7JgvDvoUYCh5QQcpR+kAFgICAgAuwePey1irEirtl75kPr2KUMbEC4koARpet3ZmSs
-	O7uNGa4nnH7xrJBqo5FmCDWU/synPu2bR2nLdtkLDNQ==
-X-Received: by 2002:a17:907:d48c:b0:c51:bcdc:15ba with SMTP id
- a640c23a62f3a-c51bcdc16d2mr1248876766b.43.1796055044475; Mon, 30 Nov 2026
- 08:10:44 -0800 (PST)
+	s=k20260515; t=1796055258;
+	bh=n3yPeXd+yzKvrZQwxUiV+J1BaKn0evyxllHIREv/7P0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Z/6sA+EQ76u3aVIgAg8efdEsZIkwZ9jB8Cq63QcGNlgceIc/xZhGveWvD5Ogk79AG
+	 X/g9TNjL8V1f3IEyWzRVidKVRhIfmCfGgEPND0KusQ9zTWRBNbVTqh5MHcoTnylrIm
+	 P+UxbvzJeI9yNfqPxtRaGS/eOoVn7KoyPrh1/aqcZFi5KIAbJjscZdV4bWnfeYvvbs
+	 vG3EFOxHFXk/Xo2B86K+3GoCMV7+NNwsgsTMFw/zO6j/aEFAj9p/MXINSYcxuGNZ26
+	 YxwBluVkF7zbYcBk7kSS0FjlMuO9Rlr+kgM2PYhB6pz6ir3G5GJ8uGxGhVAK1K6gH5
+	 ilsJ+BTuiGMzg==
+Date: Mon, 30 Nov 2026 17:14:14 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: me@amir.fyi, Andrew Morton <akpm@linux-foundation.org>, 
+	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-mm@kvack.org, 
+	Muchun Song <muchun.song@linux.dev>, netdev@vger.kernel.org
+Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below
+ low_limit
+Message-ID: <20261130-parklandschaft-barhocker-riefen-42cadc405795@brauner>
+References: <20261123-mm-hash-low-limit-v1-1-8a803aa8ac70@amir.fyi>
+ <awgtymEawotNXV8f@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <939710bc5e908b4e30d86aecacfca0524ef11d6e.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <939710bc5e908b4e30d86aecacfca0524ef11d6e.1795439990.git.lianux.mm@gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:10:32 -0800
-X-Gmail-Original-Message-ID: <CACePvbWPEbNZFJiph670Vqr7ZfEqFitg5O=9ZcRk+=2yz9jm9g@mail.gmail.com>
-X-Gm-Features: Aa3M54qSU8JY7kd9PpgNqAZKJpgli6l0atzp5sfjHZWesBoJoW7m67H-Ivngrm4
-Message-ID: <CACePvbWPEbNZFJiph670Vqr7ZfEqFitg5O=9ZcRk+=2yz9jm9g@mail.gmail.com>
-Subject: Re: [PATCH v5 15/19] lib/plist.c: remove requeue function
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
-	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <awgtymEawotNXV8f@kernel.org>
+X-Stat-Signature: f3xdky668kqxj11f7kf7g31eehsxa5ci
+X-Rspamd-Queue-Id: 1EF1640006
 X-Rspam-User:
-X-Rspamd-Queue-Id: E930240004
-X-Stat-Signature: 8xsfd657txcgqymoyjmxyoftqw1mhb5m
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam03
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796055046-271704
-X-HE-Meta: U2FsdGVkX19GhEO0v8Nsvc/f8tBmk6ehAHi04q7AuGivYXY3S0Ho7Ksa4rQPOLqiEvm/volanCOdRnGmLFU1RgoWb6+K3ACm4ZT1eUXxZuLGmynQTO1sCfU3faAWwx9L25ismgfhGwmawZunyznyvcOqkebHD8HcH8rrdUU7+JAD/qv5PB/4MAYHr6HNWLm5ij+X03mG0SRtcVThqtuekGfwJCbefUg0OMGGahnY7ImiTKf+NxFaW70ijWGvoQKuPpBoGWjd7Sqn+e/5W26deF10bdtbnyi2vVkb7zVGg1iDgAxZrbM+obGr6uXw4VFDrgnjdQ6vV3COK+pGW4kUyWFf0IABSuvU/yhqrjit61XGkUdHspnDaUJ0EX2wxstiARkjaKc/aH0zcdqt5rcuYn75ooTrnXgrfQTrqGHDytriqov5qCOVtwO5WeIZ7pWBT4624LIjkbo/y0f9QMqU+Gg93ovc36K29bgPMt7ifaX82fDmiYyw1dDBfgPIi4sJgwqRvNcHv5WHxSJyU3A54lMP5sm5JSrq/xWfOc3T25IoEkqs1BLoYfwd7QxAORU2rpqDif42iHmcBSVNWjOczMli7lQHfo7eO79nyGzqjorK2NgoIIjQ8n6AGMQ46hyLyr/anORJecRRdRHslcoXRYkPJqB+o9Oget3sF3T66HIblAUoD8NwFitYoA3UWxJemLKNZSIWbWXDtj2QEzMSSYfKH1NYIB4e6jiOyrU4m9bgYkamhIVbGYUqZHrczdfHluXbZCoTFmw3GtgWrfJfvS8PpBnIV+ZULSbIFhJ7bXY0deVY3IzXiD21UdkDBwxe0sL2jfy7YJf+yKrNDPBdSYVK0XzI4/0BP7DE9DkVli/gnGoKBi9krRbCQ+1uGpFETeUa+3OIhw3uE0UeHXKjiNlYbz3mLV27zPOYQzpRtAugyDVbM/BTNo2UgzhxQf+hGblijrIeXfcRtZCQgO7
- vPx8onKd
- tQTcSlmHwcWkbfMhmLx0UqGXkHy7W79OSKfVq1CEFxHbczNalAG1YBJORRSRt0cl7LllSjDXQNijEiJI2kn/ILkZ32cj6/5LlAoKgYpXYM6JwK+rF3reD/PgukEGh4GKdLdpFBdFbahvtgSLGQK28bicLHz9JLKAkvUx6ozOgPUYrxalcLr90BQKtVKjj6na3NEUobzANCpP8PKZiGP0X1tCEeKTVetwl3GqxJdfIKXUKjxkkaatkE+4SKoYSxOGnxwS7TM2iLfAMdaYvahtdzTNujqbIjvw3jDjY1GlvgisaJ+POw9jgkIJ0cBEr30ZJ3/nEVpKL4SrbZFGkEgPoADQXcmVsHrYyS/5CAoATBfrg3aW9ZmH4mpGFykNFMbghAqCg/F1N+1N0zfzDFt2p2w8LXTqCkNdKXqGa/6v+veoFRhBfzAsaQICsaRZsI6mhOKWatpnOxehoCjIoC792JLu4nhCdrM7TNiX5fKSqv6hR9ZTRBsUlL/9TQHiCL+kltpkzK9xCfYkmW+eSrjALfBFGO2flCM+BijYoXODCCqLhV2H/vX4ipvPcBMgIXqoWQTh5EUjuZMGXH9IhXBzQOt42juL8j/KrlDwsAnk8K5L3WvIY5dOYLthfun2nQl3m0KImibC8kB6naKsGhF4m56vqhA==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796055259-962313
+X-HE-Meta: U2FsdGVkX1+eEB5RkftevW+W5Kle6AbnGmsTBXwurlgjNthrAglB/4zhbbpUlj1V5xTrkbuvYzHTBkKZgu9x5FZH8OdPNpanzRQIe3AlBbk5MQN4kMqKHfPyjACLMYh9c7xb9yuKypeIUZ5XPJf1i6+pszxd8remdam3nbQXHOw9Vw42qWTgecrdQUgRCaTuSOphlZYOkaAJb0J3nkyHieYh4batdvo2wMn6Zm8XR+MpwS4kw/RnAY7uxzy6NwskVs/AlmMc5/XGKX9wikjQv/S9U+rDxvakPEWGkZ5wnhr8dsjzfa62BrusNRJJTScctIowj4+Af6+3g6j5GgeKE9zSd/Ax7nsO7R9IRGeQVMSBKli1YB+IMMC8tYgZPm3vfGS6KuT9tXfGTK2aJhAGm24ZAmn5OyJZ6Hm0c571StgN3xmN7bgw5HgHtp/7k00YWQV24A6w/Q1KZL/B/B89KKDuhCH+xCfGkOKnZ9qxtBMLMlir7uZGpzg6xv5lOr1P+ie55V2FCeL56Qz9qxuJAxZMV8Gxao7/lF6WcrqM8gmvNjunQpK31cUuEEWOa+Ut1lXjb2EfqzBCNCjF8phFZq9BPfLfeq//VbjQbpfR9WllEJABJ+uhaxkjGU9oaEht4LZHT/1VfX4W+4vjLd/wTpt8LP0St5Q4++Nz4GSOMVGHOaHE/d1vGucyp4tyY8uJJPsa7DyoI5rKKuq6MOr+lCPaHpiY8J5TlnZouQoGxbDQm17mPicTx1GuoGAc+c5FF5Y2Bg/H4pe5fjQiG44FmItONiSdaxFPgyZduOnYP/OWX9694Jnr/qCaQ7BvEx2FH10Lw/vPmSmIGJYLbRqNIobLiPHbZvgR1bbc8q3uzkFLeajEYRi806p7Acd1iUq7KOP2eHevOviG0rr0e+KLF9X93PmWbkqJwjO9DdAg3+NUHScfvn4v3Fa+/40aALi9ie96UKFQMUOONl7l1vd
+ az09C2dY
+ hiVVAZFxn9u2X7hxvaGTHVlpk0BuiO8qh381xjmRBfCKNnxqc5H52NtJUkCK0IFe6u5hJXRZ+ynbEk6PxulzwmbWxw4QAFTwt79NfDGHIv/aQq0fVs1FOkB16LD0Bs9sYfyEZFmNKL/MUgZI0TCPc2IOOrpNmqpuxaNCgcyDt++vR8YJdcJiQY86dJcSIkVn4uPNujcNftY1BIk0CztHac5Xsr8nOfnQeXJyMH+Mq9Z9KHJtKF76+pTAgTXUR4euQm3ndzaBMeyZucIYzNjrLNTPOYvN8BvUOYGx0+cGcS8fFzzu+MeLygGexnjotzurcS4lNNlulnZRummfR/azydV4rfx6oBNzFHWoDhOe0q9h8fkjM1v/XyIETi3Z84UoyxCHDk6f7bQUp+nHoaJEUvJrB28vhgXrom2pNyG1UB8eP3ZtDaarRIWpikpkQZVYDtyBfj7OSjFWFTo1mkJJTHvS/OZmr1UNI71UgI21FP2Ff4pKe1TvrI+sqbFUufQtNynP/6C37pxWoQb73DdRLz5CG7jweBWjVyQrpDQ7j1JLHDsUwTCJogp0BByonGIMRpghT
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,141 +96,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 23, 2026 at 6:19=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> From: Kairui Song <kasong@tencent.com>
->
-> Now the last user of plist requeue is gone, this function can be
-> removed.
->
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+On Thu, Nov 26, 2026 at 03:02:02PM +0200, Mike Rapoport wrote:
+> (added Christian)
+> 
+> On Mon, Nov 23, 2026 at 08:15:49PM +0000, Amir Hosseini via B4 Relay wrote:
+> > From: Amir Hosseini <me@amir.fyi>
+> > 
+> > When an allocation fails, alloc_large_system_hash() halves the table and
+> > retries until it is down to a single page.  It does not stop at
+> > low_limit, although commit 31fe62b95866 ("mm: add a low limit to
+> > alloc_large_system_hash") added low_limit precisely so that callers need
+> > not check the size they get back.
+> > 
+> > The TCP source port perturbation table depends on that.  It passes
+> > low_limit == high_limit == INET_TABLE_PERTURB_SIZE and neither
+> > _hash_shift nor _hash_mask, so it cannot learn the real size, and
+> > __inet_hash_connect() fills and indexes INET_TABLE_PERTURB_SIZE entries.
+> > On a single node system hashdist is off and the table needs one order-6
+> > GFP_ATOMIC allocation.  If that fails, e.g. because most memory was
+> > reserved for HugeTLB at boot, the situation commit e67b72b90b7e ("tcp:
+> > use alloc_large_system_hash() to allocate table_perturb") was meant to
+> > handle, the table is silently halved and the first connect() writes up
+> > to 240 KiB of random bytes past its end, typically into the TCP
+> > established hash table:
+> 
+> This is hard to read :/
+>  
+> >   Table-perturb hash table entries: 32768 (order: 5, 131072 bytes, linear)
+> >   ...
+> >   Oops: general protection fault, probably for non-canonical address 0xe480dbf6b420b3d9: 0000 [#1] SMP KASAN
+> >   RIP: 0010:__inet_lookup_established+0x168/0x5d0
+> >   Call Trace:
+> >    <IRQ>
+> >    tcp_v4_rcv
+> >    ip_protocol_deliver_rcu
+> >    ip_local_deliver
+> > 
+> > Stop halving at low_limit.  If the linear allocation still fails, retry
+> > the same size with vmalloc_huge(), which this function already uses for
+> > tables that are too large for the page allocator or when hashdist is
+> > set, and which does not need physically contiguous memory.  If that
+> > fails too, panic as before.
+> 
+> So, AFAIU the gist is here is that page allocator fails, let's fallback to
+> vmalloc_huge().
+> 
+> The large hashes are normally allocated at boot time when memory is not yet
+> fragmented, so it's very unlikely that page allocator would fail.
+> 
+> But there is another question: do we really need physically contiguous
+> memory for the hashes we get from alloc_large_system_hash()?
+> 
+> AFAIU, we can just drop the alloc_pages_exact() case and keep memblock for
+> HASH_EARLY and vmalloc_huge() for the rest.
+> 
+> Eric, Christian, what do you think?
 
-Acked-by: Chris Li <chrisl@kernel.org>
-
-Chris
-
-> ---
->  include/linux/plist.h |  2 --
->  lib/plist.c           | 71 -------------------------------------------
->  2 files changed, 73 deletions(-)
->
-> diff --git a/include/linux/plist.h b/include/linux/plist.h
-> index 16cf4355b5c1..73d359c1a053 100644
-> --- a/include/linux/plist.h
-> +++ b/include/linux/plist.h
-> @@ -132,8 +132,6 @@ static inline void plist_node_init(struct plist_node =
-*node, int prio)
->  extern void plist_add(struct plist_node *node, struct plist_head *head);
->  extern void plist_del(struct plist_node *node, struct plist_head *head);
->
-> -extern void plist_requeue(struct plist_node *node, struct plist_head *he=
-ad);
-> -
->  /**
->   * plist_for_each - iterate over the plist
->   * @pos:       the type * to use as a loop counter
-> diff --git a/lib/plist.c b/lib/plist.c
-> index b0273533c04d..b05ae7ffea87 100644
-> --- a/lib/plist.c
-> +++ b/lib/plist.c
-> @@ -142,65 +142,6 @@ void plist_del(struct plist_node *node, struct plist=
-_head *head)
->         plist_check_head(head);
->  }
->
-> -/**
-> - * plist_requeue - Requeue @node at end of same-prio entries.
-> - *
-> - * This is essentially an optimized plist_del() followed by
-> - * plist_add().  It moves an entry already in the plist to
-> - * after any other same-priority entries.
-> - *
-> - * @node:      &struct plist_node pointer - entry to be moved
-> - * @head:      &struct plist_head pointer - list head
-> - */
-> -void plist_requeue(struct plist_node *node, struct plist_head *head)
-> -{
-> -       struct plist_node *iter;
-> -       struct list_head *node_next =3D &head->node_list;
-> -
-> -       plist_check_head(head);
-> -       BUG_ON(plist_head_empty(head));
-> -       BUG_ON(plist_node_empty(node));
-> -
-> -       if (node =3D=3D plist_last(head))
-> -               return;
-> -
-> -       iter =3D plist_next(node);
-> -
-> -       if (node->prio !=3D iter->prio)
-> -               return;
-> -
-> -       plist_del(node, head);
-> -
-> -       /*
-> -        * After plist_del(), iter is the replacement of the node.  If th=
-e node
-> -        * was on prio_list, take shortcut to find node_next instead of l=
-ooping.
-> -        *
-> -        * prio_list is a headless ring, so from the LAST bucket ->next w=
-raps
-> -        * round to the first one; in that case node_next is the list hea=
-d.
-> -        */
-> -       if (!list_empty(&iter->prio_list)) {
-> -               struct plist_node *first =3D plist_first(head);
-> -
-> -               if (iter->prio_list.next =3D=3D &first->prio_list)
-> -                       goto queue;
-> -               iter =3D list_entry(iter->prio_list.next, struct plist_no=
-de,
-> -                                 prio_list);
-> -               node_next =3D &iter->node_list;
-> -               goto queue;
-> -       }
-> -
-> -       plist_for_each_continue(iter, head) {
-> -               if (node->prio !=3D iter->prio) {
-> -                       node_next =3D &iter->node_list;
-> -                       break;
-> -               }
-> -       }
-> -queue:
-> -       list_add_tail(&node->node_list, node_next);
-> -
-> -       plist_check_head(head);
-> -}
-> -
->  #ifdef CONFIG_DEBUG_PLIST
->  #include <linux/sched.h>
->  #include <linux/sched/clock.h>
-> @@ -238,14 +179,6 @@ static void __init plist_test_check(int nr_expect)
->         BUG_ON(prio_pos->prio_list.next !=3D &first->prio_list);
->  }
->
-> -static void __init plist_test_requeue(struct plist_node *node)
-> -{
-> -       plist_requeue(node, &test_head);
-> -
-> -       if (node !=3D plist_last(&test_head))
-> -               BUG_ON(node->prio =3D=3D plist_next(node)->prio);
-> -}
-> -
->  static int  __init plist_test(void)
->  {
->         int nr_expect =3D 0, i, loop;
-> @@ -269,10 +202,6 @@ static int  __init plist_test(void)
->                         nr_expect--;
->                 }
->                 plist_test_check(nr_expect);
-> -               if (!plist_node_empty(test_node + i)) {
-> -                       plist_test_requeue(test_node + i);
-> -                       plist_test_check(nr_expect);
-> -               }
->         }
->
->         for (i =3D 0; i < ARRAY_SIZE(test_node); i++) {
+I think the dentry and inode cache are unchanged by what you suggest.
+Tables under 2 mb would get mapped with 4 k pages instead of direct-map
+huge pages. That would affect mnt_init() and move it to vmalloc_huge().
+Would probably mean a few tlb misses in lookup_mnt()? That needs to be
+really really fast on mount crossings. So if this doesn't degrade lookup
+performance I don't care that much.
 
