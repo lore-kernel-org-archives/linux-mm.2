@@ -1,93 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FB4B606A32E
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 21:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FAB4606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 21:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxbaKPgU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HPoBVHaq
 Received: by kanga.kvack.org (Postfix)
-	id B7E406B05B0; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
+	id 711516B05B1; Mon, 30 Nov 2026 16:53:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B07616B05B2; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
+	id 64BFD6B05B2; Mon, 30 Nov 2026 16:53:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9CF5D6B05B3; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
+	id 49EB06B05B3; Mon, 30 Nov 2026 16:53:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 655A06B05B0
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 887CF6B05B1
 	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id AD40F140C36
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:53:02 +0000 (UTC)
-X-FDA: 85493136204.29.920CF43
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
-	by imf18.hostedemail.com (Postfix) with ESMTP id E75BE1C0012
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:53:00 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=oxbaKPgU;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.160.48 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1D361120CBC
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:53:03 +0000 (UTC)
+X-FDA: 85493136246.21.6B7258C
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 363D120007
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:53:01 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=HPoBVHaq;
+	spf=pass (imf13.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796075581;
-	b=L76tJ6NSClNrh2LB+suY8pPuWZdtEwOlKDbAn3m6aDy3O9FYmDte2I5ooo2Lc6Qyrbe8nu
-	R4uyBY7atiLh23XAuSUkymoBCgFntY3JdFDxoakel+rF5ezCJ20iIU63K43dTt+L/T2IDD
-	HzN/yzWcznMfWDc0RnrFTim0NOPlkIk=
+	b=KdjvcFxEWSurd7fZWPv72jGApwEUPBDuebQCjNUWkR2D99HuQxCQxArrm/2utfU5odXta4
+	U021HOU8apXaXyibHJAQ61DOLYuOcN65YFI1+ngF4UTZa0IQbw5pFV1lLM0cuPJ1ezLtZL
+	zlbkivCPalT3ZfndGWTGWsyYFsUCYb8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796075581;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=crBbep9JxnWX4DFI4fXcJXfFHAXrJbGX+IDDGSSMoaQ=;
-	b=JI0swFW6TQzfzk2a9NFhfSE6i2fAYgR8KweB4B3Ck+QoKTFh6bIribEefdUekTh3ccBC1z
-	bXUxxAgykgymzsOD+9VKgYjCnCPEwhZ9kpisIU2CHsHN6PHWcaH/LEGBRrB+ppE1kh53II
-	RpPeLSqe+9K8XBFvXlIOCGL3Qn1BuVE=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=cO8nZOdISzjhYBc/AO5vTJwTF/d9IbWx6mzJt4L5a20=;
+	b=wUL09CwqxkdjRIHB/NpXV63UafqFZm89/WxjXNa7/aw6wDVqvbR/Y1pmmVw3LzFdMeYfbs
+	0Ilg7ZJ5+ZHAHRm+2xUnp3iFIamNTBKV/e48bP+a5Sx/BVyglLzQVYoLUZXRRO1/Ou4hvl
+	dD5gx8IZVkffpUBarzubWyWO1xYO6kQ=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=oxbaKPgU;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.160.48 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4a76f0cce5fso4909836fac.2
+	imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=HPoBVHaq;
+	spf=pass (imf13.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-716b58a4365so6166412eaf.3
         for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:53:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796075580; x=1796680380; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=crBbep9JxnWX4DFI4fXcJXfFHAXrJbGX+IDDGSSMoaQ=;
-        b=oxbaKPgUp6oX4xgfQFxMP2dH0vH+BCXftZ9VPXN9cyVfMLrGjRYE+B/qs1zc8UNpYH
-         favWYa3vPUf6kYkcLIvar0wLW/JJQXq4nRXKAZioL22hlB1MYYBvwGKNFneAvzmSNZph
-         9fTvj4jDQIqhP2Eyxbd4evS9umRJVPVhZhtYGVfDQQn19UiOD/ty6uHYFS2+Z/4cKMdJ
-         z8pDTGkUtF/QRAmMCUm4OZuV6sF6/NTw4/SARLAnGYtCp5/YqM1MsXqpZr//JL31gLnQ
-         EUiBpvUbQ8mdFVe6XHseKV6mvzR2SbV0JhZTXdveDtV1amPsoXv2DAQiu4Cz8gEL8AEF
-         ss3Q==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cO8nZOdISzjhYBc/AO5vTJwTF/d9IbWx6mzJt4L5a20=;
+        b=HPoBVHaquxnjRdJZI1hAbQoWiAzsfiDKdBAxoJ8kxKJ5i0rbuWiNJ2OUUssk+Sy+Zv
+         EhxZtZsFKqOvFqnU71asA4NErIvcXZmji3AXbex8JY9quqm4vcqSoqfQxjdxv90nb6PA
+         n+pd5NLkwC+V5qP7wcPgOqKTDbej6VSxmDN4Z9nr3Ov0kQzOHxyI91M0rbKqx/cViY3A
+         O5CwMZutofQVFi7TXewXYRHaUkeDqO5NXM05QTozzWvIQB/iSeelOnPZmdeuRM0iay1T
+         vzLxPVCaXT3C4rhpw2WqhAFBRchfSvKg19x7BFSTnYNBZ8FWvND0wqe76sqbDSWpUuNv
+         ORkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796075580; x=1796680380;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=crBbep9JxnWX4DFI4fXcJXfFHAXrJbGX+IDDGSSMoaQ=;
-        b=cucleZGfp0RTqh1k7uIUuhEp2bjOSnYo/uu2GJe3OL2xb+ogqeWfvabaj2VaHBzZOX
-         C5kJq3dlB2kWGYojcviWt5DpbOIe18S1eX82r3DIXXCAw/4KE3Klqvml5h04oB8vk6Dm
-         GK2IDhL67gZL99vqxMv+e20sai3g0wGsjweYsDRSkf6zeCtx/9AweCsQZd7qjEj2ch4F
-         ZSCh+/hJv1VYXXWivHVdZXG3jcKZyEW/f/MCvx1HDs2uch1FWgrsd3hYZDT0pxHl/zTZ
-         ps2H0i++Vxnb9zkRWf7HAX3CTh/W572WYShMunOLa0f4avaNYXddQ3BZVIYR+modnZ5b
-         XH0g==
-X-Forwarded-Encrypted: i=1; AL+hErHNa65od2dHbMics0M0mfpiFbzH66V763EiBqXGaRtXYtagO9F1ZWtHxcahFZr8q0ejgywhrXFzqA==@kvack.org
-X-Gm-Message-State: APuU4Z/75CxdxQaY+8sRDJRNoNS7iqc/+Qzlkt6CODtsVspL3QPCfVeh
-	F9QDwIB91cqrL+RIWBvQjqxu+mqBxaZPk8BoyKrNZM+sp3p4llqLMdzu
-X-Gm-Gg: AZFdTZeilCmqId9QdFNMJeQjdzJXQLZbOHPKpbtrze5/jh513+gu4PPHB8bloS5ulsa
-	rUXhloEavq4C6cO0odRVcBZ+L32TdhIJnAd9LW/A2dPUTjVtucJrer8GdRCI7Ulv+7tYfz/z2TR
-	z+qgnefaxmdvNLf06rtJWMNh4iWeDjk3GDtMoB2tLPftCVvr9NONgwbdOY4slOmqpB1vsi4kq3W
-	FnkhJgxZM4gPpQPpp3R9+RQkp1kUpfiv0iefgyGcl41TNz69TUyLaHKr9VKxOyGlsgSvgOYOyLD
-	xsAUQmxSiBjLU8k8RVpimA8T/UGmKYogY8DaTt0b6BX0etNTBMIN+6TXgknJ1tO0K0C+IER2Wxx
-	3iAfgAqu4TVmhU6LJgEvZMac+G8OX9VS5f26uKGlx92Qs6WO2pVAt1450ZSHdFyFt9wHW/129lA
-	8nE1j3yJe194V9SYiGJ+3v8kM7RjoS3AkRsd5Vub3D6qSBQfbbBeP7nadWyZINA0VOcCY6ZjwDQ
-	HhL496Wt8yRicW+6aB601+MvHJCHuZuOHDSaigJBgLnq/c6qDltsYZCD5fJwOVElFmxYzZEjvRO
-	Qkr8PqckWAqjcKBeVkn861yvwWnUox1MO90pBxac9giZodGNoDSFm1JjY2Wq
-X-Received: by 2002:a05:6870:20b:b0:4a6:9418:da4e with SMTP id 586e51a60fabf-4bc85bf1952mr34341798fac.60.1796075578978;
-        Mon, 30 Nov 2026 13:52:58 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:53::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc55895b9csm27808096fac.0.2026.11.30.13.52.58
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cO8nZOdISzjhYBc/AO5vTJwTF/d9IbWx6mzJt4L5a20=;
+        b=gsyf3hck9AuzOPbpF/4iPp6ySuzR6zcjEJ9ayd1UkagmOKAwUKbuwusIqpAF024zAV
+         aYgecPSrDo3TnhTGY/IyYz+R6whXKDxh5mQ0/98iIIp07VaX3DSCJRm0Jbcn+VVKoYD5
+         XK7RZoiqy4SutPJJ9mPzkOwrnD5ieFnN/TTlUp68e+e9BKxVe5AoJZHmbmduPD2S7qlQ
+         udQbBG8TmA/vcinSRHiZOVumMnU5QZ+TmgtJv1TCh4EXJMyLT7ST3UzMbZ1NG0SSSC7n
+         pyQsoZFG7kPU8+KEehuEdcxtavB64YBDfBhdGbt3wVAIYbBodRTz2k/LJUWVE59Oaj0r
+         Z57Q==
+X-Forwarded-Encrypted: i=1; AL+hErFqeV1qZtBhIKgqTnM1mhQK4nZdxe36XF+faAzej7vNP3xxJ9gUE8xPXb6l0LfxF0+9q9kyCTJUNg==@kvack.org
+X-Gm-Message-State: APuU4Z9WM5Cflf3hiWmJyDAyFhYqhQprPZaS/DEV6GGnlcED3mCZ83x2
+	Jpu93OqQAg62ejXY1i6bRmfMrnR1+kizhnRtSO0heLlLCrShMEPKqUAg
+X-Gm-Gg: AZFdTZeB1rvcsaP06GzaS0n0dZ/Sj2caQQeiE+S76ifMltYyKHUZ6tD7RUFGRimzcUm
+	T/POt6NUUL+HaUTTTL3MUVeQwddpQC5da2eoCICnwKRM9BfO8mEh9s9t9UJLCmbokYc6b+ia29O
+	4rU4pdjN/PVIomV2VW0T61VD69zWAqRkgdub2ucmYmKIMs8R4WROeXexPhCy0JecJX3pEUT72yg
+	2imkACRProP3ZfrxjnzsPZdZ6n7BGipooVTrja8kCXD45GxZkpoItdIIpdxDqyHFxVtRVPmynMH
+	UUrj70jbNZv4bcp1mLrpk6Gp4Z5pg8+bH0cmaDiWixSJGvTIy0fsaknw2cHkCv+e4nhBu71hnYE
+	EKSKsYX7VQK/uXeFx7zASd4jIJGKA+pykUZoVU5WABvBkGez68ee6Lq/6yM6kZFZnmHjA68VnsV
+	DjOH1c+DQayerfDxUEM7ySsve6EEIWg+0nXbLwTnIVBo8O7BboicNVKJVfU1gjn6E7/HILcm7Xn
+	ku93p6K7Q51SbJoe2HCjOFwsUnnqm68cvujN+Hd6Fmc/vV5KxW5GXe5DOaWoQB+VuOa/y+yDNXG
+	im3g6ZnntfjxlWpkL1OUNG8KKUhfThDHowcdERuFPICFjw7MoX+pMdszFrLA
+X-Received: by 2002:a05:6820:2208:b0:71b:bfdb:92e8 with SMTP id 006d021491bc7-71bbfdb933dmr2570400eaf.20.1796075580122;
+        Mon, 30 Nov 2026 13:53:00 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:14::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b8590ba0fsm10953504eaf.2.2026.11.30.13.52.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:52:58 -0800 (PST)
+        Mon, 30 Nov 2026 13:52:59 -0800 (PST)
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Dave Hansen <dave.hansen@linux.intel.com>,
@@ -110,26 +111,28 @@ Cc: Dave Hansen <dave.hansen@linux.intel.com>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com
-Subject: [RFC PATCH 0/2] Prevent demotions in memcg limit reclaim when toptier has room
-Date: Mon, 30 Nov 2026 13:52:55 -0800
-Message-ID: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+Subject: [RFC PATCH 1/2] mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+Date: Mon, 30 Nov 2026 13:52:56 -0800
+Message-ID: <20261130215258.2202513-2-joshua.hahnjy@gmail.com>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 7548izwosugpbnf5sp1431senrkbj79e
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 363D120007
+X-Stat-Signature: jk987nn5bcujedjgn3wbjzn59zndgtn6
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: E75BE1C0012
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796075580-158493
-X-HE-Meta: U2FsdGVkX1/tQKX6k7pIVVTaIwvTApenDK10WtRZx3wyLsAdgGn/ioflg8ZOl7hppSsZw6zhjcs84eFPiTTMhQIp0t4UU9EpBdPZBP/M7+PE7nMezJq1Cx8EnSRVSpe1D2p9DZAkM3+aE0XPSVHyasSK/gD0oxSMoSM9EcOHIFHWrPU7dST4YWyUaAyll4h2D2RMgpdkQC4cwtzikx5P9jyf5avKuCbj2QBwgWBPiCUrX4G9+lOt1tkU3T/JcvBoQZ5Hyotz/xcjiHh5zqibdrr7Y+35zP6xqjYugACbj9Bq+HaLofyKh4cCFfog4xnpWIa6cgJoHwfGp18y1ZEoI1M9RxtR6sQ7HtUiZhn26EOBD9FQFuBcT2YlBg7VzBmd9QuCMK8TE1cyUpiah1axwPAlvLSXEbeP13GXwzLEeCFY4Mlu8IRoNhmTmVfrtc+hSbaOOw8vd8f+pJgLTyCclSKeVIIaaRM0vIrKcnTgNkqNUu78wTb3Qp1suXw+clxeFVfYlta2v75INpAwzKECKg7KOUn81A17eKRKqf1aYXd6gh62gm+ymyX4ivXV0qaD/dZkjCT9qaxEpvL5uySppOqWS2fbCj+OF4BHPM7G/+NWsoL0ylkMRW42EzveWn0dIUJ6ZqRgHPFi8VUFao65teY6wvbEm5MEF+JWTZaWxZWbulPE0yfoSnR8TL/uMRvOBGuZpWT1/Vzw/tZ7ZTjQLLPcwGEFcwJcNr8ysnsSSJ7J09hGZ8W9auT2lF4UPIBGx936ackgl/YKukfdt/ps28G33dIrawVxvg4sxFAiaOsOUMKtFrJWy+vCoofdFpzIOB+rqupAps5nQ/w8mboosHDpydzIr36mWq/vUBR/BdzGJGEj/GlvjgI3vBq3j+Vz/OR3OLeth+qfchBRTX0MJIjDzG01blE6oNWFla5UuGSgm/4jRFHgSPprK1b+gM2aN/PbxtcgY7SZ2xVxGum
- 6mHULlHz
- e5J9+R39KqRKqtItzd8l+cklvtASCIzleSbHQlHU2Izowk8WfWhJyYtIn/8iuh9tsxE3ne+YVl788G+zkLVmV55NWvsPPEuToP4ec1D3gq3m3P4eH6CnteNFhWutjCGfVxrHN0hWgoI8PEbt+e6dQJZG1c7GGOR+twaOoeOO1p5bRDFBHBnyKNYdNUzJ63IEek++9OZPQzirO2D8qt11EHEcu1lxVSk37Wifey8rFEzKkDzJG11D+bTZuj+CB0wxULF72Bi05mqSJLWeFADRPiXyU5lVPzWvxg8KRJ5cbrsmiymfAt7x8plWpvmK58jZLQrSpyv8R4gCNgQcqRWpJIiob9kjRylr838vxTLtwfvlQEf7OUkLrx3/RUvLRyV77KK5hGE6d4KrogSMHc1jjnrp+AcaoopQcNpdGLf755xM/5CtxzZVGK+ZWXAcgn4wHaNG4YQu+5r7jpVsrbzdrU+TzZeB+vivwWu9QekJrIp8p6DGu9BQ6nnKCEWo4T8u4CwL3b0vf9uIiThnOL//ldi531Ota6dgf0g6rUw+QK4nuLhyeiRBduHFj3aW/GzxgntDgPqc9gyxMlpT8LB9x03WhD9K0kZ+9/csm8tADxOTl0viiNZ2PprqA9odkI1LayIaVecvEvZ7oDCMCUMuPgRcJMsM7xOJtuamDbnYhKdqy7eSbAdxnTEVYE7oYUXT+S0KWhS/XBASEg4N27o9yD3V2NEU8lF89efeY7Uawfbuf96Q=
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796075581-104232
+X-HE-Meta: U2FsdGVkX1+OAbmuqStFd7X8K2ZOuaTUMwiueGnJeTxxLtFh6Kf6DjF0149m0F5mpzHEwjQT7QpkxdlaPUEZgpblh6iQ2VhVIc3Wwsw34BCAMLNpQ5TgHPfYGn3O2vignSCgtK2qWtYmdqN840go3fymbIYdVBTPA0ntJFq7ubTEVGtYzyEXFAbfliztbIdsmWYH9wljdPxY0/0wNqOMJOUhpIdIAwkHt+/oDhI1HSSo6nCNn8c0T0dQ0cjDT/Mb0YtETBrGEtMUumUEwh8H1IkVnTBghf5A8CMuhu/of3PokQMQ/du89x5Z+kXfdfjAkY1Di75znys2J8ANtkPud8PaFBGf2xMrBk3yDUYyT5MY5YdOkhpvTMPw525/CjbPKZl+MZXaqs//NPA71UfqXWeqfhaMiuh1JX/m+6lTHebnwVybCoV0uU6pHX/0kyUQnnJuZ3JbhfhQ0lP6FU1Q/EhGYbQKbmS+nwt0uwjsHzf0DHjTAFGiGgErST5Z6U0lRxTjARH6aFOg/VVkLKRH8w4eJKojZi+jJeuR+COMfpiAZ1vc+XaX8TkAnHmAYA3XB8dxRUlg05toX1XPecRtP5vBrvmAUY7wBjiu6PWMuvy/eeaRPhXqSEBsu3S3MRz4GLADxFZiwtWs+oEkWrshB6Ure1rcZSSmvH7zQYGVH4i7DVnaMxWjOhQLbu++ri+0IdHnV2dTOSFuVhOmt8WYOUAcAfuT66FV2WOXYLPjRK19SGdtrHtUBJyxXEaXfXonCkdJfpxrvho8cT+018ZOkrmzes3FJP9KU8Xkj9oHqjb6TikfKJ9hXDchs4TQSGeXdBdvt/Z3u8aOpRecmNxQcZZ+9lqRFlHzx63pYvF7BFP+b1lXKEC3t9y2QmiMQuBcrCV5+ApSclHIzRZHPDb7xOWJ8PI5avIUYaFmhLQ4EMZ74SrBouWVT8BEKjbzpCp1o48jssfE7L2O8X+CqK+
+ adrG+Bzk
+ pRo0fw8cTtzhDcZwJ2DC05tLieOwn6CakJnyEYMjHh/XwRfLa3Cg3/xDUOuF2YoLqw1b0XPTyztMmtjuTsSW0YrB+aedmf1BYJfNQyBEaPh/CnqTYNclJuki7uhXzcM4HpUQGhGp70uoQ3tC5zcJHVL0L0S8q4G/Rjp+6VYCuVCDdYsWsb93lc2pkVFeZeBIHQfZvgzFx0Ygr0N/Aip1XUcBEXeZG6I3UAy3ccYJ1NJozn+I0Fo7gGl4pr0eg3wjFuf+m/rhmb5FLSlUQ+MNKAVcP9c9OSceLro6bzIxWmWBWXo67r+s0LPXKf6rDEvk96s5DD/ALp6M0zsXPcX7lRPilffKd5/UDwpK55QCTIm57hVqaf67jCkhR3uaBA2yzeHRltFDaEs+yniuBhgCY4HobuKhxErmPGOk+Sd+H9d/cDTBKgY+YpUTZmuIFOMtnGDWQWi8Rm+8gfoyHT+EH6L7BXs6sEeerrmwl0XUUMjDILJTgWHKbDoWbt03M88lOTdHhceejjDstXYMGQ+N/JWTgI5A7Mal4fd07+/7wQKp2BmUxODHdqjT+GivL9euM3SqJ1us6t6sG9phg2sUvWU+OpdWcHDyZv4Tmh7Y39CkrdcZdl9FPiqPg2ufFP3QaIzdvDrkzIMdPI7cBKjb4/viDyD/Ir+gClBEWXPBxedJgJqbjGssfl9oxCqx0pBc1ztuWEePc3Tt7oJPr392Kc8l7tHlAqmK3963q5FBpothDV8P4Ppay6RgsXq5xonON/UrDILsUZ4x4pwM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,44 +141,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On tiered systems, cgroups above their memory limit can still demote and
-count it towards reclaim progress, despite not shrinking the cgroup's
-memory usage. This is so that limit reclaim participates in the
-cross-tier aging pipeline, as explained in
-3f1509c57b1b (Revert "mm/vmscan: never demote for memcg reclaim").
+pgdat_free_space_enough() decides when a top tier node has enough free
+memory that NUMA balancing promotes slow memory pages without applying
+the hot threshold. It is a memory tiering policy, but it lives in
+kernel/sched/fair.c as a static helper, so mm cannot use it.
 
-The revert notes that in the undercommit case where the sum of cgroup
-limits <= toptier memory, "shuffling pages out to lower tiers first to
-reclaim them from there is inefficient".
+Move it to mm/memory-tiers.c and declare it in <linux/memory-tiers.h>,
+next to node_is_toptier(), with a stub that returns false when
+!CONFIG_NUMA_MIGRATION. NUMA balancing depends on CONFIG_NUMA_MIGRATION,
+so its caller always gets the real function.
 
-In Meta production, we have seen this on undercommitted hosts and hosts
-where memcg limits add up to more than DRAM, but bursty usage keeps host
-memory well below DRAM capacity for long periods. Caching workloads on
-these hosts saw pgdemote_direct taking up about 80% of pgsteal_direct,
-so only 1 in 5 reclaimed pages actually lowered the memcg's usage.
-NUMA balancing kept promoting the hot demoted pages back, and this led
-the CXL bandwidth to be completely saturated.
+The next patch uses it in reclaim, so that memcg limit reclaim and
+promotion share one definition of a top tier node with room.
 
-When there is free space in DRAM, prevent demotions from cgroup limit
-reclaim. The cross-node LRU aging pipeline is still kept moving forward
-through proactive reclaim, kswapd, and direct reclaim when the system is
-also pressured.
+No functional changes intended.
 
-Running the same caching workload mentioned above on a pool of 50 hosts,
-throughput increased by about 27%.
-
-Joshua Hahn (2):
-  mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
-  mm/vmscan: don't demote in memcg limit reclaim while the node has room
-
+Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+---
  include/linux/memory-tiers.h | 11 +++++++++++
  kernel/sched/fair.c          | 28 ----------------------------
- mm/memory-tiers.c            | 31 +++++++++++++++++++++++++++++++
- mm/vmscan.c                  |  5 +++++
- 4 files changed, 47 insertions(+), 28 deletions(-)
+ mm/memory-tiers.c            | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 39 insertions(+), 28 deletions(-)
 
-
-base-commit: 9f004372ebeb18fdeb699f9880a0e472df90135b
+diff --git a/include/linux/memory-tiers.h b/include/linux/memory-tiers.h
+index 7999c58629eeb..e32a02f85f517 100644
+--- a/include/linux/memory-tiers.h
++++ b/include/linux/memory-tiers.h
+@@ -56,6 +56,7 @@ void mt_put_memory_types(struct list_head *memory_types);
+ int next_demotion_node(int node, const nodemask_t *allowed_mask);
+ void node_get_allowed_targets(pg_data_t *pgdat, nodemask_t *targets);
+ bool node_is_toptier(int node);
++bool pgdat_free_space_enough(pg_data_t *pgdat);
+ #else
+ static inline int next_demotion_node(int node, const nodemask_t *allowed_mask)
+ {
+@@ -71,6 +72,11 @@ static inline bool node_is_toptier(int node)
+ {
+ 	return true;
+ }
++
++static inline bool pgdat_free_space_enough(pg_data_t *pgdat)
++{
++	return false;
++}
+ #endif
+ 
+ #else
+@@ -116,6 +122,11 @@ static inline bool node_is_toptier(int node)
+ 	return true;
+ }
+ 
++static inline bool pgdat_free_space_enough(pg_data_t *pgdat)
++{
++	return false;
++}
++
+ static inline int register_mt_adistance_algorithm(struct notifier_block *nb)
+ {
+ 	return 0;
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 0c8af1cac2d5b..aadb815960558 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -2764,34 +2764,6 @@ static inline bool cpupid_valid(int cpupid)
+ 	return cpupid_to_cpu(cpupid) < nr_cpu_ids;
+ }
+ 
+-/*
+- * For memory tiering mode, if there are enough free pages (more than
+- * enough watermark defined here) in fast memory node, to take full
+- * advantage of fast memory capacity, all recently accessed slow
+- * memory pages will be migrated to fast memory node without
+- * considering hot threshold.
+- */
+-static bool pgdat_free_space_enough(struct pglist_data *pgdat)
+-{
+-	int z;
+-	unsigned long enough_wmark;
+-
+-	enough_wmark = max(1UL * 1024 * 1024 * 1024 >> PAGE_SHIFT,
+-			   pgdat->node_present_pages >> 4);
+-	for (z = pgdat->nr_zones - 1; z >= 0; z--) {
+-		struct zone *zone = pgdat->node_zones + z;
+-
+-		if (!populated_zone(zone))
+-			continue;
+-
+-		if (zone_watermark_ok(zone, 0,
+-				      promo_wmark_pages(zone) + enough_wmark,
+-				      ZONE_MOVABLE, 0))
+-			return true;
+-	}
+-	return false;
+-}
+-
+ /*
+  * For memory tiering mode, when page tables are scanned, the scan
+  * time will be recorded in struct page in addition to make page
+diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
+index 7fc56a8c66518..caf28ca662f75 100644
+--- a/mm/memory-tiers.c
++++ b/mm/memory-tiers.c
+@@ -299,6 +299,34 @@ bool node_is_toptier(int node)
+ 	return toptier;
+ }
+ 
++/*
++ * For memory tiering mode, if there are enough free pages (more than
++ * enough watermark defined here) in fast memory node, to take full
++ * advantage of fast memory capacity, all recently accessed slow
++ * memory pages will be migrated to fast memory node without
++ * considering hot threshold.
++ */
++bool pgdat_free_space_enough(pg_data_t *pgdat)
++{
++	int z;
++	unsigned long enough_wmark;
++
++	enough_wmark = max(1UL * 1024 * 1024 * 1024 >> PAGE_SHIFT,
++			   pgdat->node_present_pages >> 4);
++	for (z = pgdat->nr_zones - 1; z >= 0; z--) {
++		struct zone *zone = pgdat->node_zones + z;
++
++		if (!populated_zone(zone))
++			continue;
++
++		if (zone_watermark_ok(zone, 0,
++				      promo_wmark_pages(zone) + enough_wmark,
++				      ZONE_MOVABLE, 0))
++			return true;
++	}
++	return false;
++}
++
+ void node_get_allowed_targets(pg_data_t *pgdat, nodemask_t *targets)
+ {
+ 	struct memory_tier *memtier;
 -- 
 2.53.1-Meta
 
