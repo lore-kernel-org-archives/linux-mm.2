@@ -1,126 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1ACF606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 10:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1CE4606A330
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 10:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEVXxXdf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd
 Received: by kanga.kvack.org (Postfix)
-	id D4D6B6B05B0; Mon, 30 Nov 2026 05:31:51 -0500 (EST)
+	id D87246B05B2; Mon, 30 Nov 2026 05:39:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CFE366B05B1; Mon, 30 Nov 2026 05:31:51 -0500 (EST)
+	id D37086B05B3; Mon, 30 Nov 2026 05:39:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BED266B05B2; Mon, 30 Nov 2026 05:31:51 -0500 (EST)
+	id C25906B05B4; Mon, 30 Nov 2026 05:39:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 923566B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:31:51 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7AF11809DE
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:31:50 +0000 (UTC)
-X-FDA: 85491419580.19.0AB68D8
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 827494000B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:31:48 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=TEVXxXdf;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of vitorhg20080@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=vitorhg20080@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 566366B05B2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:39:59 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 73909160967
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:39:58 +0000 (UTC)
+X-FDA: 85491440076.29.EE594F5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id A6656180003
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:39:56 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ejwfhOxd;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796034708;
-	b=FWUOC3fBGrOHTymRs4Uxgx/vudlCmZeX1TH/929AFlUY5O1yWM40sLuhEELDPxZ6myZY24
-	o0r4EIYv9DBrVvkXId2/67O+gQcL7UMwy+2xkP6mu0Pbsqgv+EAUB33NmD/nFyxIsCJhFe
-	kB/M0vky0HZN0uj7E0U/9+iLosTtNqc=
+	t=1796035196;
+	b=iGQuXeW4QSFHo2kKI9BrctuNC9ydMQj1T2fbcNfS6pzu0K/9BwNURvfABspQayhK1lwgor
+	fwjxuMApeKvRxaARl5KwoPENHZskNbFhAeATpU5f+qkg/uMMX1oEw3ttJwni+egEprYwR7
+	Btw+yEokyOOk0hX6kJ1dybU1rWU6TKA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796034708;
+	s=arc-20220608; t=1796035196;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=b+qKZCRz9UpNg0RjJVmXvKzXjGo6KAppN+gfjA0Cmzw=;
-	b=5UP2KIjPZqfZWJKg1Tr0TXhQ4/HnYIuPYOoPZfa/cECcvUnQTB2K3TAjts0Hr9ZofAvsux
-	EVuNM4Rcpui/sQLpoNF9F+8DRYbIXUPgp+SshDx+SJtmiyqJ+xqclYEKTvXzPgCerF8IBa
-	h7gnAEpoIvYMxcNqwlBBRaaEjXH0e9o=
+	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
+	b=Rps+QIDXl13y04RQVBNDTbP/SZLD2ueABhGKGE+4Ms3rfJBBle3TUrY/YIwOOKGV5/Mth5
+	xIm6HH97qQmmsdXF5VhqEK9g/PeP9lL6UUvCkeGRC2k7TeryJ56TWtYZnncZahrhO7zFIc
+	P4YMZ+wmqjO32Iad0LdUSJwsypKs39I=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=TEVXxXdf;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf17.hostedemail.com: domain of vitorhg20080@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=vitorhg20080@gmail.com
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso127041015e9.1
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:31:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796034707; x=1796639507; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b+qKZCRz9UpNg0RjJVmXvKzXjGo6KAppN+gfjA0Cmzw=;
-        b=TEVXxXdfNdLv0VZH0P14p3DJjBVCBpQ6s0F/T8PV7ME4Y7qoP0MvJM+pRXLbyok3jP
-         KW0khxFEJvQPUrWKoM0pJ5TOVrr56lltIRjcKH/C3wFodzTpysvh39V8eg8RkuL7QM+2
-         RlK8MvSz6FtpYBbtrdCESnpEN3laPHN0T3VrfJvAq0fvQ2b+bKo6+EiQkab9Z6p/FOdK
-         +dnjLIL7KY+uF9XcQHBJr9skckgCZL9XinQDslxXh3yZnK6vuKne15hqkTSTOB5kuSeP
-         Kagneb6zY/xDpPPWeFcmlkz97REj+CeRwpMBXag/+IkjqkxOXSMxUYZ2oCsvROuBkBgH
-         1y2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796034707; x=1796639507;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=b+qKZCRz9UpNg0RjJVmXvKzXjGo6KAppN+gfjA0Cmzw=;
-        b=tmv8GIDr4uOI9M9l72ydPIXQrh3xnxuQcORe4eb5+qTRE7jo5QrnaA6LGkHEGTbnX9
-         jNTGu9Bzr3ysIEFxBxe8tsPfZhtACks5ekuVsSTMxtJr/EhWs+hNrTYK5J/ERbqThTCO
-         +CiIjunwupYEDTYmLYZbrgUb4efEQPHXDGPE4CdYytl8QSytIml6tpfnK/toLOWsOUvE
-         TuEzHNtOznRdH2Wm9RKWOFmvyyKMXqfTjr9NvJSCOwrM8SL1eIh6hrUEkn1AIccBr02z
-         ZbK0n2kgJbl1bt6G24/ozhMdWp4Ajv1Yu3PPwPL5SojOqioBrLlmHv4i67TRkkypiMYS
-         P81w==
-X-Gm-Message-State: APuU4Z/+VuSH1TgIWvYLnjhgeZIFPcP3ooV+O+SjnVRRYI+b/KnKoH+a
-	QWlmJVCpdl/mnxlz7BfA7DTWJ65FUVEU1mhpD6jufW0+gKwq739mX6ti
-X-Gm-Gg: AZFdTZczEoH6OqwTRJWuT3fQNrpQK4Hw/Ub9IqZq9iyRzLrimP3I3yu6JPRS7rxNO96
-	fQOUZix3Xu28YuFDqMs1h5oUkBitp1Ab/iQBlqufcTuP8N+ilTSNN6Y+MTu22Z7iDnCCh4fvReH
-	8aKU4PHQJdPgcFHOWgvMykrrR2mtyTF/H5Pm7FSHqhSYiDME+OAucxn9EU6ARbR6P8AOEuU/0K2
-	1prUYrVeOKkbAJoGlj2Zz9LZy4zweyxV+tPP9SdUsxUxRVntg9Ol8vAlHfllRxBB4ZXf6VoUcVt
-	6N+8MWf2A+YyGSpdMdqk57h9Jtc/axhuBAOn+GUoDSqAeA/nYPLBlwrbQDe5C2ousokgc9G8zZI
-	GSUTzWIpHARjZskIgTP3h9bkUSnLwV6LJlpPEULGIJINYlNip5nOqvZamNpI7xE2aqdLGTAYv8F
-	l1yHGqb43KzFQGcpCw+l5AcIgakpaudNw7ibYCsUbOlVP3m0IDJQWfx/1LqhYoOBPfjqpa3nUeW
-	jpTN/HT28tRTXaSeirguxAZsTscwvapKPkq7m8wgPaGNgQIvbeTpDdzVW03MbdG2/72rspE9MuJ
-	fyVMSkJu/AunLsz3ZCdk4Yn7N6X+oNQ6Up9nlf4tgn2aO1PmDJ2Ca9LkKk7QnAmeUCkKhZP4Gqq
-	c
-X-Received: by 2002:a05:600c:6219:b0:4a1:d087:f6ab with SMTP id 5b1f17b1804b1-4bb8880badfmr634609975e9.18.1796034706659;
-        Mon, 30 Nov 2026 02:31:46 -0800 (PST)
-Received: from dom0 (bl20-90-91.dsl.telepac.pt. [2.81.90.91])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1026759855e9.3.2026.11.30.02.31.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:31:46 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:31:43 +0000
-From: =?utf-8?B?VsOtdG9y?= Hugo Silva <vitorhg20080@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-mm@kvack.org, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	jack@suse.cz, kees@kernel.org, david@kernel.org
-Subject: Re: [PATCH RFC v2] riscv: Synchronize instructions written to
- ESP32-P4 PSRAM
-Message-ID: <aw1P3YCtUN13aiRy@dom0>
-References: <20261125233020.1380594-15-vitorhg20080@gmail.com>
- <20261127221346.197911-1-vitorhg20080@gmail.com>
- <sashiko-outbox-239081@kernel.org>
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ejwfhOxd;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AD4A5443C6;
+	Mon, 30 Nov 2026 10:39:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A792B1F00897;
+	Mon, 30 Nov 2026 10:39:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796035195;
+	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ejwfhOxd7AXFOOLaAYS/VTLGvCId1rWx1rZKl7eRO+wbS2U9CUfQ+R5JG+TnZClo8
+	 s1cZhwWqST5wXYjBAoYqRJ5zPTjWEtIsv1JonLZSX/8fZXDoU8k1svEQhv5x0b3smo
+	 yI9GUsAEJecXQZR7YU6lbKUNL8PZQqlzK6eznwA1D6WjSBH+U/L2cOYO9UsWTwmtxi
+	 +inZgAsRr461skY7ZQNEMs0rXI/XAUuWEYTrabO1EVf66ywZvlkhxxLW+BCFBRKlSf
+	 8vqhj7d5oYm7IhjI9UFUcSRknLwf4UAmCfxa5b/1sb/oejzTNeWvTuaBmhb+HhlQUD
+	 XACNrA4FsTs3Q==
+Message-ID: <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+Date: Mon, 30 Nov 2026 11:39:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-239081@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to
+ v7.3-rc1
+To: Hirotaka Yamagata <hiro@pisnp.net>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Chris Li <chrisl@kernel.org>,
+ Kairui Song <kasong@tencent.com>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+ Minchan Kim <minchan@kernel.org>,
+ Alexandre Marciano Gimenez <raging@google.com>,
+ Tatsuyuki Ishi <ishitatsuyuki@google.com>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: hrt9naoe81yu1gxww7k3djtkktdpz65a
+X-Rspamd-Queue-Id: A6656180003
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 827494000B
-X-Stat-Signature: idxcrbay5ff61iexx9bu33a84m6y1b97
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796034708-936150
-X-HE-Meta: U2FsdGVkX18C/NAqjNHUbdnnpQTF7757NCIVNV+cTqxj4UOdDdKYNPq8Jr+6YxseuZVe4A/0+muHXAuKJCUtVb6Inib38E1IYfCjOfiSasi54gKgIqjxmKcf+GdzA8Tcfd/nyk9ty76FYMEDWdQMl8HNAFMrPrDNbgYlwjF4z969LFsYGKbIVJnX4Rk5sgQ8faEKnUFx7on1q6wqrnoT3lo43aHMB14Ahy+l0ZSF/VSBHADMCRamU1fixbkA2PIvCzw9Uh09EcJQEhiRbZlt+LzjD8Xhe+7afnPCRqQFJ386RmQ8fDzI33sixzAcu2YH+r0JlXR1OxmEcsudTTNIPK0uactAQ8IUIMZ7w6XLWRLtyFn21yNzH+0BYgafSXdSqH9/3ttkMtJwR/kLgXcmIrKOYvc+N2lQh0M7QUJyPNOt6LyHraTpoawP7PjBsRKKvzx7ne0pSPULOzOdlN9l3mkt1B6ck/mBO/Ra2vmAVEROGjeSE+gqhl/kdd1A4/aAHWz0XHzretVN7DDuig1b2INQWx9/6/MbjEfvbsDSPRsmkMDUZd4LS8/h0hingA8DGCU7UMP4uvkwBIkKHCzpaPNZKmkaXBV6thwC0j4rgRXJEPNeUEiK6JCoAP4iYx8wFEnSsCcdd6Xmc9sJlH1cIF/y+lEeFPZF/ijhMut+PdAwr4ko19uFXJWd6peLRMRt8hGHftZP1V0S2iczEtrv1f9z7Fa06ikbFe1DZ8tzLloGx7vBr6GgkrmSrA6J88ybNGDwAFtASmnB+uN8gZW229Ajz+tFXpw9bfbxyKZTUTbS3HstN3P4rwFTQDyXd57BXznAY2anhDlxKciygklEklTgK5JrU/TOmgRlNSEgTjtrTXB+9vtXdMbQmClR1jAl4DLnNtdSWIitMtqDWTqzFy58szMorYbEq5X8aPpu/WS3xoVgvruTFiNDR5L/hl0ju9HR1noTLUgDJ8X4Zyf
- +GHYpIRM
- BJwQhf+hlht/HfAVpJoWe+2T6Mg1ER6MfX25yjJGK4gyUUTX5RmheuGRJwrbXXKzWmOECwafYOb9T4npgiVVmElYqSrR5Xtso8lm0WVGTULJbH++xhq0drMDvuVNfxi7eKkAdu96xOvUvhsMEPjM5pul6RHB1YF4HL5Z/rZ2wtMwe4OG81Gm++QKVGSAZH5DP7Y7a56qudAcI8u43TzLHm8qEg9sjU1ux0fTxqJS0Ec+4NYR715X00fQ/AS8RkK/C3oGSVveAiStjtAboCGm4aUX1AXZzd+snxdnANa5ylq4NgcCz5kqPizKvfawL9+p/JTilo8VGrebXITabns6hEEv8fsRuAKEDrWFXa/dS3tMpG/PD6ZxB7dfIgWxkAjOs6E8q0v08vSCT6m4+hkKAXPSniWKLtKvZRSsukrP8QhiRejG6Yl+DNCDRdkeXn8+DhLHDV7yrpw2mgs9/PF88nswVLCU7Y21iR3OfSh/7dtThk+Uf5D7B5YiJUFaUOMFylb23AJsO5uHR8a0xxNwdgOwtTnbWCnyYlGF8Jd97iuXFeflvdC4D3pDD26CevHLMp7FyTe2Tx40ADbaRjfqq92LZlXl3DbSJ6DAubdaO7kSRyhzyENFW1D+1l1EKuCTsn6/WebJ6d6FEJWfINOYGXaxqz3TmKLGP0bSrlyOu/JcQl+ExPHmMhap+zGv78OcgtCivrSYkzZt5nVT51wVMVrK526DNJAodi26JbAVkxD3nkofX8bGOAcUeIScPkpK6buXdAkBLj7M1sepv+qY2KCv7hmwf/swD+Jz/+1O/IwL++hO3y+DJBlTHJ8LzR8yjR9f/zlaIV9UIMvft7EmVcNhMCeC+eLMJ6YLq
+X-Rspamd-Server: rspam03
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796035196-139296
+X-HE-Meta: U2FsdGVkX1/iXMyUkYNT+ZsMVKEjpikLRVYVkKuM5YePdzVdIYwe40j1S6UAr2MTmMIf4Zy/UEX5tkv1eMNDeLYTuRE1tezfHgSmOFRXD3cKEtpdhMrIMd/RRn5vncmjbu8A+Ux9YU5rRUm7X6MFMUj37dR/W2UQzah/uEkqdRn1TJAvTPT00q5X49sD+W4dqmAOVUVR2kB1XaPInmmBRmAJpOrAQM5uSiC/cz+OxaFlRK6ryzgpcfNDIu/IGAjccprfd5fCBdLDVM+dnHDIR3iGuuZSm0CCL1/sw2tOgHbxmDPIupqw6UEOVqGPhPlabTov3dpocfVC+ILsG7zb9hZqa2mcb++t+cIUzyinzZlyHESe7IpCbvpNyxlmbtgjxLihguJA+A7Qmu0/q1SzBMHq6ipKOZleqpdSIa0xjBtCLWx9WoOFuNw/XEbxXkcyDwz2ddQzGGrpsMBr1Q+5WPzASPklc1Q+/fcN8bvzA3caxKLSLp6Sm0O6gulOWvI6Cdx2R/t9ou+yI6O3Q0SRzmQgOYdXLMsygGrSFP13Q3YLMnINw5EajJbeOY8Z3NSIjNl5fTmmYsv1piUfl6Xhut/uSVQFb7g7heENDk6+zr6VaMBzAIxd8IQGDmNOmhqPlt3L8rItO4R1rozVQOMFZh9g3BGkguASYHV17JXt2DQRggxufgiomKI2DE+g+bl3HNzdwEkMtIdWhGexY+/rMEVvYH1cDMPKc5p90t8uZz2CBZw/mK2iepyGWWConXP4eNwtti28S+SgkZAqAJ12bKQhRLa9JFzm4sfd1UDp5RSlpiSe98Ue25Hj4V+sT9xFnK6Hb+9h4qvM6ozivjApKbCP6pV8NPLRSsFZe+rntxWX7lcdWMigyaqJLN8A6SSDM6bGlsQoeDMJYMAiu3KXzLSa6h5YQXJaFJceQrfFOLPriUdlAMO1rdnkakuD5DeuQnH8qq1J8up69Bdtof8
+ qLNxwDgr
+ 9S5DhPT+PW6uu7zieDwWMlMzX+4OiFm9uny11ucBmhSr3QNAuBuJi6GEXaJt4lUI2iI5Shn8EC1aBMKpfwZna75SXStzedJZ8HQOf9nq5/bVo3bNE+MnowGgOuRrf47Xk7ish7tXUacJip0Pp35kx9urg+aJdZgF8Mie0Rte+cXj2OuoV313wuNGOUgH8aDkNFlZ8VilS/RdqXLl+KHr2qLyMrri6gQtrZxLDRJoyM1skwDqr2aP6ikwQHBPCGlJWH2ZK+c67t+xBSKQx9azA8dmezrGIedSiOuVAC128CstTOp+dtBlxQdHMOY7SxuAJpQP0EFFrjG8cs2lF4FOcukc2J0v6kvHzmlgimUPCiGk8eea8zor3hWvJmvmOccwAbxujLbiDwgzyXspREe1doDKMfd+7Ulf9W7qHvU0MV+G9nQUrhIDuhVeo/Bx5GjQKaBgH42GTF41kUewsJOWXuLTYYgTA+vl4Oc5lpWwdfnX61ZnthjF0z07QhlbQqMwi5vjA3WMGl9wrA+OII+/v2wsFrP7MgdWP8YfS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,173 +153,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 10:16:31PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] riscv: unconditional compile-time ESP32-P4 MMIO access in
->   esp32p4_sync_text()
-> - [High] riscv: missing ESP32-P4 PSRAM cache sync in
->   flush_icache_range()
-Preparing a v3 of 14/19.
-> - [Medium] riscv: CONFIG_MMU guard mismatch for esp32p4_sync_text() in
->   patch.c
-Nope. bot got this wrong. Patch 1 of the RFC defines
-CONFIG_RISCV_ESP32P4_CLIC. This depends on RISCV_M_MODE on which in
-turn depends on !MMU. I have checked this with olddefconfig on the full series.
-When CONFIG_MMU=y is set, the Kconfig drops both RISCV_M_MODE and
-RISCV_ESP32P4_CLIC, so the reported combination cannot happen.
-> --
-> 
-> commit e405e543af82d7fb854ccf2765af90d8953d2261
-> Author: Vítor Hugo Silva <vitorhg20080@gmail.com>
-> 
-> riscv: Synchronize instructions written to ESP32-P4 PSRAM
-> 
-> This commit adds ESP32-P4 PSRAM L1D/L2 writeback and L1I invalidation
-> helpers for patched kernel text, executable loading, signal trampolines,
-> NOMMU mappings, and the riscv_flush_icache() syscall.
-> 
-> Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/system/mm_sync.html
-> 
-> > diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm/cacheflush.h
-> > index c2b0a2928f067..a5c20d7d1c9d8 100644
-> > --- a/arch/riscv/include/asm/cacheflush.h
-> > +++ b/arch/riscv/include/asm/cacheflush.h
-> > @@ -85,6 +85,12 @@ static inline void flush_icache_range(unsigned long start, unsigned long end)
-> >  	flush_icache_all();
-> >  }
-> >  
-> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> > +int esp32p4_sync_user_text(unsigned long start, unsigned long end);
-> > +
-> > +#define flush_icache_user_range_checked esp32p4_sync_user_text
-> > +#endif
-> > +
-> 
-> [Severity: High]
-> Does leaving flush_icache_range() as a fence.i-only operation miss kernel
-> paths that write executable text to PSRAM without going through
-> __patch_insn_write() or flush_icache_user_range_checked()?
-> 
-> For example, loadable kernel modules copy and relocate text directly in
-> memory and rely on flush_module_icache() -> flush_icache_range(), and kgdb
-> single-step breakpoints write opcodes via copy_to_kernel_nofault() followed
-> by flush_icache_range().  On ESP32-P4, those paths will not write back
-> L1D/L2 or invalidate L1I, leaving stale instructions in the instruction
-> cache.  Conversely, __runtime_fixup_32() calls patch_insn_write() twice on
-> adjacent 4-byte instructions before calling flush_icache_range(), so
-> hooking __patch_insn_write() runs the five-command MMIO cache sync sequence
-> twice on the same 128-byte cache line for every 32-bit runtime constant.
-> 
-> > diff --git a/arch/riscv/kernel/patch.c b/arch/riscv/kernel/patch.c
-> > index 2b5adf01c5502..7ef5565765e63 100644
-> > --- a/arch/riscv/kernel/patch.c
-> > +++ b/arch/riscv/kernel/patch.c
-> [ ... ]
-> > @@ -173,9 +180,136 @@ static int __patch_insn_set(void *addr, u8 c, size_t len)
-> >  }
-> >  NOKPROBE_SYMBOL(__patch_insn_set);
-> >  
-> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> > +#define ESP32P4_CACHE_BASE		0x3ff10000
-> > +#define ESP32P4_CACHE_SYNC_CTRL		0x98
-> > +#define ESP32P4_CACHE_SYNC_MAP		0x9c
-> > +#define ESP32P4_CACHE_SYNC_ADDR		0xa0
-> > +#define ESP32P4_CACHE_SYNC_SIZE		0xa4
-> > +
-> > +#define ESP32P4_CACHE_INVALIDATE	BIT(0)
-> > +#define ESP32P4_CACHE_WRITEBACK		BIT(2)
-> > +#define ESP32P4_CACHE_SYNC_DONE		BIT(4)
-> > +#define ESP32P4_CACHE_SYNC_MAX_POLLS	1000000
-> > +
-> > +#define ESP32P4_CACHE_L1_I0		BIT(0)
-> > +#define ESP32P4_CACHE_L1_D		BIT(4)
-> > +#define ESP32P4_CACHE_L2		BIT(5)
-> > +
-> > +#define ESP32P4_PSRAM_START		0x48000000UL
-> > +#define ESP32P4_PSRAM_END		0x4c000000UL
-> > +#define ESP32P4_CACHE_MAX_LINE		128
-> [ ... ]
-> > +static int esp32p4_sync_text(void *addr, size_t len, bool fatal)
-> > +{
-> > +	unsigned long start = (unsigned long)addr;
-> > +	unsigned long first, end, flags;
-> > +
-> > +	if (start < ESP32P4_PSRAM_START || start >= ESP32P4_PSRAM_END ||
-> > +	    !len || len > ESP32P4_PSRAM_END - start)
-> > +		return 0;
-> > +
-> > +	first = ALIGN_DOWN(start, ESP32P4_CACHE_MAX_LINE);
-> > +	end = ALIGN(start + len, ESP32P4_CACHE_MAX_LINE);
-> > +
-> > +	/* Allow interrupts between chunks if they were enabled on entry. */
-> > +	while (first < end) {
-> > +		u32 size = min_t(u32, end - first, SZ_32K);
-> > +		int ret;
-> > +
-> > +		local_irq_save(flags);
-> > +		ret = esp32p4_cache_writeback(first, size);
-> > +		if (!ret)
-> > +			ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_I0, first, size,
-> > +						 ESP32P4_CACHE_INVALIDATE, 1);
-> > +		if (ret) {
-> > +			if (fatal)
-> > +				panic("ESP32-P4 text cache sync failed: %d\n", ret);
-> > +			local_irq_restore(flags);
-> > +			return ret;
-> > +		}
-> 
-> [Severity: High]
-> Will a kernel built with CONFIG_RISCV_ESP32P4_CLIC=y poke hardcoded MMIO
-> address 0x3ff10000 when booted on any other RISC-V machine whose memory
-> overlaps 0x48000000..0x4c000000?
-> 
-> esp32p4_sync_text() only checks whether the target address falls within
-> ESP32P4_PSRAM_START..ESP32P4_PSRAM_END before accessing
-> ESP32P4_CACHE_BASE, without verifying at runtime that the running platform
-> is an ESP32-P4.  On any other platform or QEMU machine with RAM in that
-> range, boot-time text patching will fault on 0x3ff10000 or time out and
-> panic().  SYSCALL_DEFINE3(riscv_flush_icache) in
-> arch/riscv/kernel/sys_riscv.c also changes its behavior at compile time
-> under CONFIG_RISCV_ESP32P4_CLIC rather than gating on the running platform,
-> and flush_icache_user_range_checked() adds SoC-specific hooks across
-> generic fs/ and mm/ code instead of using standard architectural cacheflush
-> callbacks.
-> 
-> [ ... ]
-> 
-> > @@ -208,10 +342,14 @@ int patch_text_set_nosync(void *addr, u8 c, size_t len)
-> >  	int ret;
-> >  
-> >  	ret = patch_insn_set(addr, c, len);
-> > -	if (!ret)
-> > -		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
-> > +	if (ret)
-> > +		return ret;
-> >  
-> > -	return ret;
-> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> > +	esp32p4_sync_text(addr, len, true);
-> > +#endif
-> > +	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
-> > +	return 0;
-> >  }
-> >  NOKPROBE_SYMBOL(patch_text_set_nosync);
-> 
-> [Severity: Medium]
-> Does this fail to build if CONFIG_RISCV_ESP32P4_CLIC is enabled alongside
-> CONFIG_MMU=y?
-> 
-> esp32p4_sync_text() and esp32p4_sync_user_text() are defined inside the
-> #else (!CONFIG_MMU) branch of #ifdef CONFIG_MMU in
-> arch/riscv/kernel/patch.c, whereas patch_text_set_nosync(),
-> arch/riscv/include/asm/cacheflush.h, and arch/riscv/kernel/sys_riscv.c
-> reference them outside #ifndef CONFIG_MMU.  In addition,
-> CONFIG_RISCV_ESP32P4_CLIC is not defined in any Kconfig file in the tree.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261127221346.197911-1-vitorhg20080@gmail.com?part=1
+On 11/30/26 09:34, Hirotaka Yamagata wrote:
 
-Thanks,
-Vítor
+Hi,
+
+> This RFC series revives and modernizes the volatile ranges patchset
+> originally proposed by John Stultz and Minchan Kim [1].
+> 
+> Volatile ranges allow userspace caches holding regenerable data (such as
+> decoded image bitmaps or other private caches) to mark private anonymous
+> memory as safe for the kernel to discard under memory pressure,
+> bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+> Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+> which unmarks the range and returns 1 if any pages in the range were
+> purged while volatile (or 0 if all pages remained intact).
+
+We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+
+> 
+> Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+> calling MADV_NONVOLATILE before reuse gives userspace deterministic
+> notification of whether cached data was lost without having to touch
+> every page.
+
+We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
+build something based on that instead?
+
+We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
+case for it. Of course, you can also build it based on MADV_FREE instead.
+
+-- 
+Cheers,
+
+David
 
