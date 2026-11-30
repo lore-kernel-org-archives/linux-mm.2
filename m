@@ -1,72 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85A4B606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0013F606A338
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVJicwf3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acNH+qAK
 Received: by kanga.kvack.org (Postfix)
-	id A5C226B05B2; Mon, 30 Nov 2026 07:28:48 -0500 (EST)
+	id 2482F6B05B4; Mon, 30 Nov 2026 07:29:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A0C996B05B3; Mon, 30 Nov 2026 07:28:48 -0500 (EST)
+	id 21F2D6B05BC; Mon, 30 Nov 2026 07:29:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8FB7F6B05B4; Mon, 30 Nov 2026 07:28:48 -0500 (EST)
+	id 13AF46B05B4; Mon, 30 Nov 2026 07:29:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 6C12F6B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:28:48 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id EC3781C40C5
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:28:46 +0000 (UTC)
-X-FDA: 85491714252.21.22D7099
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 172D512000F
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:28:44 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SVJicwf3;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id A3F096B05B4
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:29:52 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id CC12F12089D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:29:51 +0000 (UTC)
+X-FDA: 85491716982.10.044A97D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id F1B5414000B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:29:49 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=acNH+qAK;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796041725;
-	b=qtw1TjnVh7vcSS6KLbNAE8v69kI6TwSx1uSMHExTd4vPqyOAcB/AuWR3dYOOxAzqJVi403
-	tiC0Flw9STDTdwoL9YjA2lC6habmt1MqVdeqTxmCsJvZrfgsHdzqdaGKX6aHZm8adKTgVC
-	Ay7o/KbRvsQ2LnRanpHWrae6RIw9uSY=
+	t=1796041790;
+	b=baehl7DnDTZsuKqz3MWPhMU3W6Qedgmk5Hw9G27OfoNDXjoACRa6nzm6O8bvWeHJPGYn/u
+	38C3jGaJowYWsS5zZlXEd+6kUmZbUQVVsVNM4pdC5xkxGJ35MOKRUTTtE6jmI3haW+CFgG
+	AnE+1RzQEPBs1svusoue4TozIeZ1Vgc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796041725;
+	s=arc-20220608; t=1796041790;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PDEaG3CvakDmh3LXMkErVEoqjqb7PsNaA66o7/m4zGE=;
-	b=CFZXlTI6KO4NYrO2vTODH0fkxVNumQjHcjuJA5CFmQLlYwc+LuzPxtGMOm0hLf+PrqrptB
-	0e7aDwCHFLzIyqYc285/aCoTooq/JP4XctuN5KoJUPNqRCoeHyjY1w3cn4zHldc9s5u236
-	GcTceNyD+1n93VrFYS+gIW46848LhfA=
+	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
+	b=4vAsBBomQtXW8heoOMcdCLO3ShfjwVBWlqNFWG3s03eTSKgkcFfLfQeW8bvsml1QIuxEbz
+	HoZEEU6ajzgzjFsvCSqUu84j9kqcr19fkVfe9N5PFp+Dv/nL1OvnxUWvjr634GW2ouZab4
+	yMDdovpivbvgna4oN9Sn5ihRwrn8ue8=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SVJicwf3;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=acNH+qAK;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9B18861FBC;
-	Mon, 30 Nov 2026 12:28:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F481F000C1;
-	Mon, 30 Nov 2026 12:28:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2BBCF43C12;
+	Mon, 30 Nov 2026 12:29:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF041F00897;
+	Mon, 30 Nov 2026 12:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041724;
-	bh=PDEaG3CvakDmh3LXMkErVEoqjqb7PsNaA66o7/m4zGE=;
+	s=k20260515; t=1796041788;
+	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SVJicwf3zY2qPmWprxqxDilPWM7J5/mGrYa8EqQO8YugfHBFg1gtSGqWq15Z72IGu
-	 L3+98XXSM2ePeNzd20CrybEJ43nX2JzYls5mXRZfcT17eage9+Lyjuz2x9YOs58jtL
-	 tC6MYfR/dkwAB7Pc5f9gRnIS5C14GeHQHMolPYwgVxUOY4J3q1RTPBl3NnkP6QiSAk
-	 Dn8T1yEy65no+Itv1KLUjurlit0IweyyncA0KKe6rkwKOoXkK78eWcnZHuhIKT2FaE
-	 KzeSBzhD1nYh+VrSo7Ob8ORArgOmM4Yk4fZj1IcIwKDFdsGL+8B8nhJbTbqnDlErzj
-	 pi9Blm1Gsl6NA==
-Message-ID: <fd74f7c0-df00-4a4d-88ff-524498cec916@kernel.org>
-Date: Mon, 30 Nov 2026 13:28:30 +0100
+	b=acNH+qAKenoh/wSzImK7L9hYFrcHmqGz08K/Ah1+MA1+QKJ+upywcm5gNV2DLUq3i
+	 Pk1p2Vh+pXMomuUtMxLKGAl7dMHFZfSeL0oB+oLAhn7rQo7jokwpHWw68KZ3Z6mSMK
+	 j/3RYP6yXrKwgLDpSiqxVM1e2HHraEqiMa3q8VyMNUAe4P8ngmw0J+Av3noC2kHVXs
+	 3a/YgXO6dWD3WbCH+8YgxUcpHVFaCI3kczWSciQjPGW9IaM3Koc/VgJ6nmsykR3iBT
+	 mJGTmFURVxjCkB/YYeITwXcMIFsLPrZye+EdlFVnKIguOWcKGpCCJozkWcRnFvotM2
+	 bdk/53KLHLJAQ==
+Message-ID: <ec30fd2c-0140-4cf6-bc7e-e65dcb7f8896@kernel.org>
+Date: Mon, 30 Nov 2026 13:29:35 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] mm/mprotect: fix unpaired notifier start at address 0
+Subject: Re: [PATCH 4/4] fs/proc/task_mmu: write-protect only with ptrace
+ attach
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Jan Harkes
  <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -87,7 +88,7 @@ Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  Chris Mason <mason@kernel.org>
 References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-3-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -134,21 +135,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-3-e46b2b1eb435@kernel.org>
+In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 172D512000F
-X-Stat-Signature: by7d5bs9zys9pmzks87zqbzwu3cdweqs
-X-Rspamd-Server: rspam12
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: F1B5414000B
+X-Stat-Signature: brd1mcoa36gzcmjuybuntkq9cijrptdw
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796041724-197717
-X-HE-Meta: U2FsdGVkX1+X4DocelBFRi+ooZcOBtmzCeHwDABzdXvTelfGsVOvMeo2bI76dXSOEU7CG4aR0mruoBY3B+aLpaTv1S3oYYGm9Fm22FPPSEBcHc6tG7FS7KuSFNByTl+j4AS+i/aqoA8nl15oyiEBKtXdbWPHmSdS9UVy8beTbi7NpilXX32tKZuEp8xawW2WviHFN4JVJVJzBm+qsAXEs8iy4sCcN/W3VQarKZcyXDhjmHbt2P+JHtzUxz9SG6gfr0B2QzfSmIzVPgLAkW61DlUj5cE4HzuI6PunkckevAMmy6dl8F7X54QwfotAMcObBHoiSApVnGn0s+qG0Qs6mfL9nWHHOsiHN2+vZ0xi7qT2fof/XBY3yAXKngDb1bRXjlH6qs0/zwSTkGFa5pfApcNv/uz+Sw5Mgiyg335lzctql1ef6q4VfHjmI1ij7xz58pRIJGezyWyl9fJmHhOouJF3FjXk5l8uV6advD6pxHUFLAv1ZPC+GdLQcgqlXcFFREaRH07bMl4D8ZkmksYyEdn+P2sBxkYNHm8trBbMIHENjilMQcbrGLfMSkKSP/TYBoKfh5dbheM82JOBjVs6TV9RRX4nBfVW+uY1ep89B60hy27g6FrzzG89WKEO6DqEK28L7OkIsguzx9L0H7CJF0DzZiZy7nGSMvkPjanMPvDYsgbe3KuOCMZYn8V1wY/6WG4zKN48QnkhZjP//SeFe59I6q927buK1MYyuuMsmJDXaPq72/4wP9ykNE0lgwgZvQIeu2JyCIHZyHREP+3xFg4/ZcqwLC1Qq0p+Jt96lISn79nDqgnGOkoe1m5x3eIrb33ALDnY9QU6AoAz5lG1uDj6V8sPXQHKRQnj+6Shrdi9dhLmVhXml0lUDD/wqk9XfDURjgluDvtIW63/GDsbObXEAgsrVrMYwUTHj/FYjLQ4ZtkP6qJPdTF9BWtC3uBXFwL7xlknimhW/L7RK6Z
- 2pup58oc
- sPMa29tE1+CC261I3XXnAY1EmVQGQw3DHq3FXAmK8YeUxkFsc/lEhqtsULE24bdSQaykj1JJSj9orwS5vHMOnfZHNJmMOS7ENXqpOuGrgDmuXxK7nXrAun5eLEqsjk3NTikppajp05TLS8h7LS4r47FpDqsF7Y1i5IV0OhKd0+WFy//weCOSWWlC/Ns/52qdR9erTy3Nvkr4WCotIAZz+0SWP18hgcqEFpM/G/GyNT1bQh2/x1k3pfbobjE97or9Brq+T6uel4Nv32m87qpHUpaQf9Dhdc1v1SXjTo+5dQNXDggyZjTrPGMom/PwSQSbn3STThgTQybo6PIm16I0uHEy+XgbErNz9lYeH1oRRK1mdtSpmGsF1dpw7SjlyqXPXsdBEF20USdqfDfabjh1deLD1UeNnqvYI28wMFFuMKdboZMGZF0lo54MDmH/Tv1pBnjG1oPBsZ9kUF5DW2K+eM8NlinuiUoJnI9B89Dl7ez/1kL8gGKtTTBOat9eT1OuA1gM9
+X-HE-Tag: 1796041789-910137
+X-HE-Meta: U2FsdGVkX195cJaaRkxFOXdETYXLDRQPdSMpl7z4GI2hBVjRKWxUadSirdFERCpJBJUwukLQYNs4LFflgX3ZCoR+Mf49dd6GJ6Vje5dBZeWxwuvgIyioU+WyiyAb13tgyKXw2NhJYWoxlRlQ82cjhPcA+1Yc3c1j5Hsx8YlcWA1Bil1FS3tgsSX450RxTpgGGNU8QWhv4qulzSTum+cmxUyBMmXK8TuUKXyoGyY2fOSjPb18SYqcKUxQ6jrQIjojSpmwRZSk7lVqL6DaWCOFjhcbWd4rmWKxSYPSG4+dMrhThi+c005MG0KMB+VvFCq0lWRX1X0I1rtEXIVpt1joQoa1SicOW6fuV3Y684gqEim6tH5EBc3o9ZTz1HPiRZHoYHn6fI/doxJA2xHL5/pQqSopyeODFzWldoK9gVTRvDiRfDfFiK71ggSP5wKG9hSLEnlPJPYcI9bbs0C3PWLQdGzIjIHBTY7lC7Bun8Z3vi8CMqSiQy132SgFsv4pvn7Fx9dXHojaU46y7S1Y5aNhf8MVpjSUk70qTfCjl8y+UXhcmW2ffEUu9lt76U5iVLXmJ/rXqAg0uXYF5QVuHgbyKcnYLBtyYRlt/mvbG0b333VDBZ+jPLpUArIL8y5JLUDy3sPo2/Dvq0S+YlYVzeNyspbyfo5MzTgwVOm3BnoYypbjOcdoDzcQtH+Yh0Cw0pTjwhMV2SE6lyHlyczxDrxGml6bnCd4F92E13ZVHYK+y5l77pUmvAEX8LyTooi86FnTiakH8XSXBOPcF6ylOyJbVqReGqYzGoNvmymvjlaJeypkTx23xA+qpeofYAxA8ohd57PlIziVTFAZsd7B8vpQDNkuEVIPuf/koS+MrkM1DPI3dQQf7WshQeccy0R8PQbfxck1/V/3eFOh9RYccklyhyixoXzPfm2KPLlYK82nUafwFV+ptvYRlDd7EURBMZozQ1gtWi7ySHtsPKSs94g
+ 4R4fGwqr
+ y0tfQFgOaYXy7umaLI8d703qBjPDXb4K0zlVzAzvr19fbPwJ/n043AZ+oWQe0HFbxqBk04OuJ6hdXmQeK6Ej1cZyVHMO7SvpEeyP9GFseFrQa2aKzGi4ymexPqnkXiUG3lWIGbPCSNjGbyI0H8XUULejlX0LWSNSEiDbKmuVKLDRkBrNtm3PPrPt5elKTKxptf+C6Z8fsKKX/RX6OTrRbhAaRvv+WIjD+RGAh9I9WFpHafrEZmBVVvGSzB853EMu7RywV0Xf0IyUtnHGrbP1BACgaBsH9k6Kz8iHEhxQIbd3RTuRWO4rJLFu9UZ5+uaVF5iDjBltemtjZTuVQQUI8DsGwoI2r+dM8gQQfGam1O3DvmGXMXm2YxONfTSYvRw92M5+enqtCQ6BwtH7dkohWz5nfNqgawQWw4Cx0WZ5FfAOsl2hM5AtFSgb16VBJT8flyh/7EO6Bykv89IgUUwhJaNCfYIb8HTiAMnx1sL+XYmcUo24YJ5wcKFlhRAXbFR4yWR/BbpeU9VgMePzsWe7ud/JkcUGoLRlcX4tx9QLPlsqMIseLrN5vcDeW0Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,22 +159,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/27/26 20:45, Lorenzo Stoakes (ARM) wrote:
-> From: Chris Mason <mason@kernel.org>
+> The abomination known as PM_SCAN_WP_MATCHING, which makes PAGEMAP_SCAN not
+> scan but mutate for eldritch uffd-wp purposes, also lacks a permission
+> check when scanning the mm of another process.
 > 
-> A protection change on a VMA that starts at address 0 can leave an MMU
-> notifier invalidation open forever.
+> It defaults to PTRACE_MODE_READ, which is insufficient for this accursed
+> operation.
 > 
-> Waiters for its end, such as kvm_swap_active_memslots() and
-> mmu_interval_read_begin(), then sleep uninterruptibly and never wake up.
+> Therefore actually check for permissions correctly, and also make sure the
+> mm is as expected when doing so.
 > 
-> Fix by using a boolean value to track this instead of the start address of
-> the range.
+> As it stands, a task may currently manipulate page tables of the remote
+> process, write-protecting uffd-wp marked pages, allocating page tables and
+> splitting THP, and invoking MMU notifiers as needed.
 > 
-> Fixes: a5338093bfb4 ("mm: move mmu notifier call from change_protection to change_pmd_range")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ ljs: commit msg tweak ]
+> The check is made at the time of the ioctl against its caller, as
+> lock_trace() does for other /proc files, rather than at open.
+> 
+> A tracker which passes READ but not ATTACH on another process now gets
+> EACCES for PM_SCAN_WP_MATCHING, whether it opened the pagemap file itself
+> or was handed the descriptor.
+> 
+> Also update the pagemap documentation to reflect the change.
+> 
+> Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
+> Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
