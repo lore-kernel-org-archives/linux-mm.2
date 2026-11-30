@@ -1,129 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 636DB606A68E
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4EDFF606A333
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=frfeyiil
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bl4ivkcz
 Received: by kanga.kvack.org (Postfix)
-	id 723E96B05D5; Mon, 30 Nov 2026 12:22:30 -0500 (EST)
+	id 50C556B05B6; Mon, 30 Nov 2026 12:26:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6FB536B05D6; Mon, 30 Nov 2026 12:22:30 -0500 (EST)
+	id 4BBBB6B05B8; Mon, 30 Nov 2026 12:26:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 59C176B05D7; Mon, 30 Nov 2026 12:22:30 -0500 (EST)
+	id 385CD6B05D7; Mon, 30 Nov 2026 12:26:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2F08B6B05D5
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:22:30 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id CDCE91A0A9B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:22:29 +0000 (UTC)
-X-FDA: 85492454418.02.63788AB
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 00E37C0012
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:22:27 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=frfeyiil;
-	spf=pass (imf10.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796059348;
-	b=vnhIwhreGUInOKsUgn/oSVzfvinTNrWrD/tjD2cyop/zbJUjTRMnYP2KY5B+8g0F9fkqjq
-	xQEoDoDQV1QAym/is7L5jK0tdYQh/ObrNlUi4XnSJP0jlofYRWUbG8xOijMjqxabE1AhYi
-	Z2/qZDRVUuHvjOh8LoA749xkf3rDryI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796059348;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id BB73C6B05B6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:26:57 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3A91480B34
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:26:57 +0000 (UTC)
+X-FDA: 85492465674.22.741EE3D
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010038.outbound.protection.outlook.com [52.101.61.38])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 1F4A14000B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:26:53 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=bl4ivkcz;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	spf=pass (imf17.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 52.101.61.38 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796059614;
+	b=BtS0C/KMrMSdHPiJCukSEcEPFamh8SLlD3yuhRX9DF+6OQ63uRTuTI4Qh9VTayZoS4UV4p
+	BwJ9RCGFUz3yKwl1KZoN/sscwwonvtQbP1iXfIC3GPaveuSWQ2CB2NAjYOoJmrsSTsy7v1
+	BivdSfpQVDHZS2aF4U+pid2tRxLQdKo=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796059614;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9Ysg6MEwVS7VKLwJjiHL7ib19j0E2bn6/f5G51dOAL0=;
-	b=57toBFPrq1m2nb0IFBOxaAGiihFkjANzZp7rx0jKfPtKA7/PbCpI8JrQDtsGjVMyhzSA9V
-	Ps5UDt3VRcjYUD19JzHAmp0I1u+8FcNt8i1WWNVtYwfGCqPGuq0q1orLnveH8US5Qt9um7
-	XypZdnmIKQYdkWI8wq7bga8+aBj5wLk=
-ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=frfeyiil;
-	spf=pass (imf10.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 78FC81655;
-	Mon, 30 Nov 2026 09:22:24 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D0C8D3F86F;
-	Mon, 30 Nov 2026 09:22:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059346; bh=iiExwLtobXiDRkDzhCd4KbgedHi6eyqTW5J2A3p/GoY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=frfeyiilUgOjiOSnKx5kO6WVytJfhok2z+1gNw1kmRbBUFBHtGgNmGK3/zwa0Uivd
-	 UsH2HIRS6o1sX1ziIx1mmB52rCcm0l24Mp5DjbOkHcrgc7Vm0P6OLZ5MWOviCfgTbY
-	 8kfdKeARdoTIAmqNV5somcvHy7g7Edsp/C4CTBpM=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:53 +0000
-Subject: [PATCH v3 20/20] Documentation: mm: clarify behaviour of
- compile-time folded page tables
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
+	b=50xN895Ae6CRQeFopnaK8vI9LUJJaPVp2GzvUZ8cObJEwHL6e1TxL7JGkPedf38cjubXE7
+	4ZB+N5N6O2FZrovZpLLWgvaf09BR8HYDYVZHO26RFUVi5rxEqPue34ckgL79zgeUgpu3o/
+	se0AKUxOby2YJHIgt18Xc8CnVXVG2Nc=
+ARC-Authentication-Results: i=2;
+	imf17.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=bl4ivkcz;
+	dmarc=pass (policy=quarantine) header.from=amd.com;
+	spf=pass (imf17.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 52.101.61.38 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Zm+CozuqD58lkNChqzCbB19wifzSUe9vPyGKMXSCLTn9tkRxEoMXWYFHtiNROGzp3heA/fIWoZP/+wPfKs8Zo156rYxIv7UOWCxhvexvMoVNv7etkfc20Eg+QB1yP0pEFKCyFArmtKLZmpdA+TEFIms9axfirKarwuYj4nV0/MzXku8NDFoqrSuJRYTf6AMrPlZx5an0RYOpkp574aqM1cihkUFD6Wqd81X5djrIJmfYKQffR7sBfyAEw/zBcmcWJ2L0YvyYZDqV6NJtz5ubAB+V/916VYDaEhuYK7pWU75zPcILCfCFpY0d2/GKdOgBYLMhhve7Zb6JYr9dmw/d6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
+ b=UShQwvWAUMylGybS2ytHT9xFQW1p8n4vMJu+WwK/ZML0LocC8o7Me78seXRKtqL9ik6ZFOwH7PR2BO7R2BKF5U9RAKb51ZWi6gcJ/K30K/vfN6Pxu0Me9hLuufHkTKhzP61fg91r7ZhHAlFulHpVnJBspOt3nnkro+gU4aJI8/7C3M0TrCMc+Bvh9JBE2HCCtbGYh7FroRCBky4ucgReuBpQPYp1iPxPuzeNEoLgtnQnwF6gizE/cI3VdJzmtEyF9XX5DoWLedwJ1o0zYUMOiTlket+z+5EROtsLwDijZuaHAOyC2LWb28jtILRb0QvxRx86P0EnqfFzTP2C14/z+A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux-foundation.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
+ b=bl4ivkczy2ti524RUW2vc/8bB+XaoB2Ha+HFzG5Y5GQIo4iKeQq8QYNwb6xt7oQYxRyfnZcnCV4LjO0Vf3r048/T1tuhrclRoLnKkZg67/0x1SE7zZj4JT0h68Z+luyi/2joi92S3ocwvfOmSWgE4cI69EpiqhjI/VQ9XXsIY6Q=
+Received: from DS7PR03CA0268.namprd03.prod.outlook.com (2603:10b6:5:3b3::33)
+ by SN7PR12MB7131.namprd12.prod.outlook.com (2603:10b6:806:2a3::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Mon, 30 Nov
+ 2026 17:26:47 +0000
+Received: from DS8PEPF000000DD.namprd05.prod.outlook.com
+ (2603:10b6:5:3b3:cafe::42) by DS7PR03CA0268.outlook.office365.com
+ (2603:10b6:5:3b3::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 17:26:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ DS8PEPF000000DD.mail.protection.outlook.com (10.167.23.198) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 17:26:47 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 11:26:46 -0600
+Received: from pankaj-M75q.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 11:26:46 -0600
+From: Pankaj Gupta <pankaj.gupta@amd.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
+	<vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
+CC: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>, "Farrah
+ Chen" <farrah.chen@intel.com>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, Pankaj Gupta
+	<pankaj.gupta@amd.com>
+Subject: [PATCH 0/2] mm/page_alloc: fix lazy memory acceptance before watermarks are set
+Date: Mon, 30 Nov 2026 11:26:39 -0600
+Message-ID: <20261130172641.237214-1-pankaj.gupta@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-20-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5250; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=we33pLaWTEXUzxN2eli55cmCuITu+4r4z0c6wIrOlvY=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa//HRzqzgBKYI3BA3FHFrivGoiwrzhLx4E5d
- YoKz/bIjuuJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v/wAKCRBt1cPRWsUx
- M14XC/wIuYGXE9On0UDBkS4ecQsru8eEavEpxzawDSDz9zgVy4mAun3mHwiQ6pTp9EalVxKWrkm
- eAM2h45WMudipgLQfJ3jRtKWjEikzlyUteUp/x5bwOOvEKA2AKgc9XJQV/u8jPhVBl3KQLbPfx3
- j6q+H8vLqwxJOprMe+q87VmGf9sLUo52FXO66RJFnoazluDySroIhUgDbxhd5w2bOQy4i5Yvs8M
- +Pwq113ByoKRzJJ0PIQ1uO50F7tSRKMR5nCR1hBnRSeETGkDBbCP1rFYplxsDdyrRUHNtVwjrWf
- 6eejbpISNjRsiLgWDi0e/jSDLq86AqyAZXsZQkZq/2+tOMkK/r/4kiNUQDX24ZHxN8vBWoaCuu3
- 7fE7vhePBz/AOjEg0O9mY8YqGp/XM00IDjh+Lzhw12+OZ5jwWUyjXrbiaS6qIk1mgEsvRfGvqxi
- FkfwA8QS+oEfIoqfMVBpG+QDORJKjzF03qOBQj35ue06XqkzaGfr9o2Q3N0oqHZbsMW40=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 00E37C0012
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000DD:EE_|SN7PR12MB7131:EE_
+X-MS-Office365-Filtering-Correlation-Id: 02f28484-44a8-431e-6dec-08df4f071c94
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|10067099003|261022075727099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|18002099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	+i3VQvn1OOK4BXqIkjy50qKgPU+MYq7jekrEMOfwWhp3bIUmYRvIO9AACh+mbCfr0qegakuQxnf93ZJYsUHxVOYZiU1BuNd8Z+T1vWffkNFBAk59bJrZlqOvKE+zyz/Ygfhaa62bS+73Nn4kZL2jS9C433O2giiCRk/PaNLhnV0pYFilOdbpPnaFyETB77npNQGzQUNxG/hqFDnSk7W5YyOSLz+dujfYSo/BOme64FhWmR/elEft7PYSyBCdELIfL5LP7WGHvfHcSj1t8tNFA68IPCYreLZGt3NIwDsEFkMKqsuci41B8IstNW3LsotOFYHFDlt+2EztkCadxohWtg6LQGEQeTaVz7Cyf2d0TQXCSM4/VM6XK6yfU0Sub7lbSBw/W/ENcjCUVJ+X+TYwHOgZHAim0qfTlMOhBStDwffYvn9IoNkYo6VP5Y5pDmjfYDsbA3RcZm3VMfTtosVug/7WbgSD5jd6+zldllV2TwszVH+fIAtwUJseR87itPVK/JNKZwpo498uh4Jz1Mlz7OC76NNse3qKGULz96vRVMEMpcdVCgj1g63EF1wcnyrwH4gyyz6750Ho4ztB4ZbfP0L7ZgdKBYs1H6WgjIxv8wKpeaOAUjhHL2jm1qoy2UPCxmRnttlSP8ZNkviVEZknEnrsnXs5aiHwkUxnudecGmaPX1ru7VJng/7bhxyOusjmLetbdIXZWdpJITom8zR6+w==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(10067099003)(261022075727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(18002099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	4prKufupPwqHRqFLT95nY3l0QJ8dSnLK9vcdBohln0rR29aHdHC2tJO0uGS45sflePlf1yOTGnCXmrJLvwbj63xIxCKtqfz8/NwGVxjkeeQOTjTMCLw/DM9mx9hlkv2PWAu8ZLvVIdTlKXMJhg5TqQv5HJnGa7QWT718y1JI0b+C3om7kVvakKiyZyAM8bRZPNft3doDIF0GU2uqJCwEwEanke8U2WjYuJudiEcOdJ/wcH+q3yG1I30tcZObDJbRVfweqJAxn4+PFHBL6txDPWtvBGAGXlWtFyfhW6W3qpHhw/Py0E2xDxm/SO2bmZgFAUrCv2N3LclocGsoy/DYM19lcXEg8HkeQWICSdjdgQbNJ2aOq5nLrjGmJeXdJGTEwsG3GE4QQ4llQwImIvX5AXdst8QP1O91KA2I55X/Sb7wXS8QS9Ym74F4xpSiwika
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:26:47.2001
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02f28484-44a8-431e-6dec-08df4f071c94
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS8PEPF000000DD.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7131
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 1F4A14000B
 X-Rspam-User:
-X-Stat-Signature: t9onw634y5fxpnddzpxkg9nce9ux7qcc
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796059347-635760
-X-HE-Meta: U2FsdGVkX1+CT62U0IbCqvkSt4KmlTUrQSRkFobj/GH4lXj/L0JG1ansfmi34d9g9v+4GwQO9wnz3PhyqrY2+ODwJPyBBr4it4pe1KtfJGiMjkYumzVHfva+NMZebWLw8/r8rwwARE4qBw+LTqGZpqasRBuRZ2eDDwhm45rqkzGiUr/pQDCBh9lbaQFkBJHLNi3Ni44QSMqJP0M6ooshgDABQMlWFDy69ciyLAS183SozAZNoZiBSglGjhAyoK/wFArB4KwOKSxdcOWq4HMEAjaRxHqAhlW9JF8zBtivrADFhLKv60fDgc/pJpJPPd7rfaHK2ub//r7wUQWZZ56P9kTwYef9Qe3vbGx5qjiGRjwwMqUyfkekaoIufF2eVCgX5VEoNMJ4nhlcuxTf315QvUHY59j2yzMCzO1GDjvY88IypKl4XVIwb4Vm+2fE64anwTX7dsrQC0Yvot+HzXZJJMTNPLXXA81Deu95HdrabWwxbw7zxOi/vE5JocJd83aTJOxopN2Lj2YUAkiOWIW7ob7GoY3bpG3njAr010IoImYnxa8ACrGF5/v+rVvFlAZ5B9/A7rtK9xCM2arJ8+jAqBBQoO4pwMgqeudG3lWVJXcE+TmELtVt9btXkYUJr5hpbLsfNQH/YvlD9kzAX6Novzv+4uZAW8zVmc9/PfIPGhGomUQXUItF7lHfi80LUwHAtKMyyNYZ+yRib0OkYgLhSLU7iw+i69Bb3dtJpKQs4Z5MO1ssKLqsaIWrUNnL7bs+b6PfRg/3HPmdoqQ5lh4Kbdjeb2wSuAKHzABCMkel4AFAqQ7opm7F7RCw7f4DGJo0paKe/S8QTBVbZ2cGcODCitbo5UkzNrbGmZk2AThdXHQ+uxx+8G9RkdcHER1tGMOPOJWPOVBXDMBf9VoHgh+6nKLOBppdoOMHD3aisxCMnRQJHAgwJezu18yZxBWpIQvosTvLShJLm8ApmIU7zzE
- LBjgZNyC
- ie7oBH5Ej/YiJojVSmvye+BJquUCLm12aomSFaFUIl2ZxFxGHzFW1gFepkr5h6ZzOr2on7k3bIWAadGOXnS689BxqYeJtxrZC8RLsRK0oVexv4qpKAs3bwuDxb80ssGHSOgwOKK0++MyVvVmWNQ4wWdRm3JhFbwaCbx+EovNw6etn8Phb27xlcVxoR5XZSNWmYPduwIMskr4BwbYP3sKgTP01Agnx23AfK4lzOfTxf5U19oHmvJYgCwDwXFsqeSr+OCLH5unxojxQtYSAw+5t33EWsiy02nzHNy3IKD4aGQE4LYGCTArC8u+LeDiUrND2afDMcImoXaFrjPqP1uCexJHN/MmvenY0kh0NSFwWv0dcgV65f7HNLwdVa6tWJ+2t6nsPjaMNK0CwQiUv05Qg8e78PK85TMldr9f+WSyaJqIc5EuvxVCWoDc4AzXoK/Q4wATlmxsPFfkIAnlwxphcftkV8GahJ9fd8/lL
+X-Stat-Signature: sj7qmwadukxzgr6p5fg9184rzap1qa9x
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796059613-249686
+X-HE-Meta: U2FsdGVkX19/LKyvHEMXe2aQfLnVjmGOC+k4J/KaXLvuNcHdQOhCeNK0W/b1pGWVVElYIjJlzj9ZWwkayC+b5c7Zipq0KIoTr4oz5sQ+pzWi7o+D5QagnYp9BVz0SMSsCVyEMxTJMdPxFvbEGk7Z6KEtchMJHfTJ2t3cd/s9P69NncftZC+aGanFAPJI9j5aLIQmZryPmr9X5710oPciyM6GaegW5KquiWbWoxZpq0I0Osu5q46uqZZXKmLXwcGy73ufRWRhEpRErvWXMgb4ATp51ohPwDPAVGmOGa+3g+M4sc0kv8KsAYpZ7KUJzct+HyJAyNLXDEZidGqClggGPyrVFPwjNAAtVEaPmfQ2ni3yBFKJLxENRNMbmDQtop5YUg4kr5A9POyMi4C5CINqv5PloHB0ul4dK9a+0MBHRvuw+02nFFHwVSSte/vaIdg1uZIhAnvu0AOQMpNv8AF1Ih8s5EALAo/YiteUx+0D1zXvazvCfE+90Jcy0J5bSUL0bXor980dirjOfux4O5UVO2uzAll6qEZaVnwvEGAW8TevTZxseFyGcMaezeGofBvVpX7bU7Vmp7vaSW+GT8u6QkFG4lPx7TgMhbf/6ji7aMGuMhcs+IQoSIVLvGJfDfxEa/G+VhkwDFXcu141/5zm6dxlDZ0r3wDy5VLlkwcCQdqyKufGHC/Ok63d8sy7+DA/nXeH+H3ryD/c6pDlFlyYzBi1OGzV93+vZSf03vFBj2fC4ZUG34Oog1OFH08p0wc/AKXWitLogsCixMP+hgrTYo/FLexom/mBwg/AuKjaEH0dC0N+OSsalwxvq2Aa86/2AoUuOH00zbZ0pF7B48LEwXe1LOeuuRXzE9JppeAxUQ/hj20zsZ4T7TRO1/33vFjgwVkDKjx8F/KirzX0DhGEmEs4rwdZiH9SrurYuPMtdHP240MvrGarC+hgrW7jdvG5Dygw7Bs0rBW9+j+Nm+e
+ iUmd1yjv
+ 6VZeDZZ9c+MM2TE9e/cA7AaHCY0MXAa6KjeVE3uP1tidOH9I+9XblzyZVDGDNz4G4u47egB6clhFgrjBHX5o58kolbUY9fpobQzGeB2/HgB3LbDfT23KZlLqP2f8QuQ8ef4zganI5WvbvxofZmTfrOWxMeSZtdEIenEBoyNjhZRZhRUDFjnoDlDnjDzjMj/fr+11vxuG4ht8iUST7+DtU124J5oOh6CzQj4dPKhW98NV7G3wbI3gujndjVy+i2gaLZY1te0fdd6HxomeKIw7/EgTHVyxdbRPILpfjlU7igmic4Ey9EvdbvC4Egse7vLqhnr7KOhHVODC4/Rp4hGGjQ9+8njWihmKCSCGqYqiNkppBYVgC7/jKZhQvYATKqpmJOfbnzbNVsgzYooV6B6cVQPc/eCqrUcPwWx2phTSUe6MMSTKKyA1WqF4anED3EHsvP2uMo1Yf2pznuLH6BbI8tq0mYmgYm6qlUi+DGPmuka5vcZj8DQBKKZYfLQlncQAi5QmJDNhaGJ4v1ev4PrV0IFD303/GZxh20lbVgFxbKBYqtq7tu2S2ONldu1yruLKpGYk6A9C2Ssbdvs2/CqB1RG7xaOvr69UQJzUwipAskR2D9orX1tEBy7hKTgqX/MXY5eMW5BpSVeVCY8Cr2R8PQNcoHekaG4EYAQDc94O14YGzZ2+G3UgFt+ESSlxYDHNhU7hHHnwgkO70GQwILtbQIY1Dzuhey5ojxxX7ibvN4xjBtLY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,117 +152,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Lazy memory acceptance should accept memory only when it is needed.
+Since commit 800f1059c99e ("mm/page_alloc: fix memory accept before
+watermarks gets initialized"), one MAX_PAGE_ORDER page is accepted on
+every page allocation until the zone watermarks are set. On a 19 GiB
+SEV-SNP guest this accepts about ~14 GiB during boot and hence reduce the
+boot time.
 
-Compile-time folded page tables are not necessarily easy to understand, and even
-people the were once familiar with the concept might need to refresh their memory.
+Patch 1 renames cond_accept_memory() to accept_memory_to_wmark().
 
-Add proper documentation, including a nice diagram, for the current design.
-Mention details about dummy functions, including the recently changed pXdp_get()
-helpers.
+Patch 2 accepts memory before the watermarks are set only when an
+allocation cannot be satisfied.
 
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- Documentation/mm/page_tables.rst | 84 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 75 insertions(+), 9 deletions(-)
+SEV-SNP guest with 19 GiB of memory, memory left unaccepted after boot,
+before and after this change:
 
-diff --git a/Documentation/mm/page_tables.rst b/Documentation/mm/page_tables.rst
-index 126c876282509..d4f3e2e343ca2 100644
---- a/Documentation/mm/page_tables.rst
-+++ b/Documentation/mm/page_tables.rst
-@@ -143,15 +143,81 @@ pointers on each level is architecture-defined.::
- Page Table Folding
- ==================
- 
--If the architecture does not use all the page table levels, they can be *folded*
--which means skipped, and all operations performed on page tables will be
--compile-time augmented to just skip a level when accessing the next lower
--level.
--
--Page table handling code that wishes to be architecture-neutral, such as the
--virtual memory manager, will need to be written so that it traverses all of the
--currently five levels. This style should also be preferred for
--architecture-specific code, so as to be robust to future changes.
-+Not all architectures support 5-level page tables; while for some of them
-+the exact number of supported page table levels is known at compile time,
-+others can determine the number of page table levels at runtime based on
-+hardware support and address space sizes.
-+
-+Generic page table walking code always assumes that 5 levels of page table
-+exist. To make page table walking code not have to worry about that,
-+`compile-time folding` and `runtime folding` of page tables are used.
-+Compile-time folding is mostly handled in common code, whereas runtime folding
-+is exclusively handled in architecture code.
-+
-+This description focuses on generic compile-time folded page tables; for
-+architecture-specific variants, some details can vary, however, without
-+affecting common page table walkers.
-+
-+When walking folded page tables, all upper page table levels up to the supported
-+level are skipped in page table walkers: this is achieved by (a) treating
-+entries in upper page table levels as present and pointing at a page table; and
-+(b) having page table walkers cast the entry pointer to the next-level entry
-+instead of dereferencing that table. From the perspective of a page table
-+walker, the entry points at itself.
-+
-+Assuming compile-time folded 4-level page tables, to achieve (a), pgd_present()
-+and pgd_leaf() are hard-coded to indicate a present page table entry that
-+points at a page table, and to achieve (b) p4d_offset() and
-+p4d_offset_lockless() simply cast the page table entry pointer to the next
-+lower level.
-+
-+In the current design, this is further modeled by having the P4D have a
-+single page table entry::
-+
-+        PGD
-+  --> +------+          NOP4D
-+      | ptr0 |-------> +------+           PUD
-+      | ptr1 |-        | ptr0 |-------> +-----+
-+      | ptr2 | \       +------+         | ptr |-------> ...
-+      | ptr3 |  \                       | ptr |
-+        ...      \                        ..
-+                  \        NOP4D
-+                   +----> +------+           PUD
-+                          | ptr1 |-------> +-----+
-+                          +------+         | ptr |-------> ...
-+                                           | ptr |
-+                                             ...
-+
-+Note that the arrows from PGD to NOP4D represent page-table-walker
-+transitions, not pointers stored in the pgd entries.
-+
-+Using p4d as an example, `nop4d`/`p4d folded` translates to the following:
-+
-+- p4d is considered folded into pgd; both are operating on the same page
-+  table.
-+
-+- Most pgd_* helpers are hard-coded dummy functions that ignore the passed
-+  pgd_t values entirely. Exceptions are pgd_val() and low-level helpers
-+  set_pgd() + pgd_page_vaddr(), which effectively translate to set_p4d()/
-+  p4d_pgtable() to keep existing arch code working.
-+
-+  Architectures must provide p4d_* helpers (unless further common
-+  compile-time folding applies).
-+
-+- PTRS_PER_P4D is hard-coded to 1. Architectures must define PTRS_PER_PGD.
-+
-+To avoid reading a value that will never be used but cannot be entirely
-+optimized out, compile-time folded page table code also makes pXdp_get()
-+return a constant dummy value.
-+
-+In common code, this only affects pXd_val() when used for printing page
-+table entries for debugging purposes. As we don't want architecture code
-+that uses set_pXd(), pgd_page_vaddr() or pXd_pgtable() to accidentally
-+operate on dummy values, the compiler will error out if it detects that the
-+helpers are used with dummy values. For a folded level, pXd_page() must not
-+be used and unconditionally triggers a compiler error. Architecture code must
-+instead call the helpers on the proper first page table level: e.g., set_p4d()
-+instead of set_pgd().
- 
- 
- MMU, TLB, and Page Faults
+             before      after
+  4 vCPUs    3.1 GiB     14.7 GiB
+ 64 vCPUs    2.8 GiB     13.9 GiB
 
+This also reduces the boot time of the guest.
+
+Pankaj Gupta (2):
+  mm/page_alloc: rename cond_accept_memory() to accept_memory_to_wmark()
+  mm/page_alloc: do not accept memory proactively before watermarks are
+    set
+
+ mm/page_alloc.c | 59 +++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 42 insertions(+), 17 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.43.0
+2.34.1
 
 
