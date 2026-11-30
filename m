@@ -1,110 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A329C606A325
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61648606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:44:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYTb2xms
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uli7Su1s
 Received: by kanga.kvack.org (Postfix)
-	id BCFB56B05B0; Mon, 30 Nov 2026 11:42:28 -0500 (EST)
+	id 78F146B05B1; Mon, 30 Nov 2026 11:44:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA7356B05B1; Mon, 30 Nov 2026 11:42:28 -0500 (EST)
+	id 766E86B05B2; Mon, 30 Nov 2026 11:44:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ABCFB6B05B3; Mon, 30 Nov 2026 11:42:28 -0500 (EST)
+	id 67C8D6B05B3; Mon, 30 Nov 2026 11:44:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 85A626B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:42:28 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 22BB640AD3
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:42:28 +0000 (UTC)
-X-FDA: 85492353576.09.6134A2D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 78C31A0016
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:42:26 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 40F756B05B1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:44:53 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D0560A8907
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:44:51 +0000 (UTC)
+X-FDA: 85492359582.17.9248C4E
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	by imf15.hostedemail.com (Postfix) with ESMTP id BE6DCA0013
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:44:49 +0000 (UTC)
 Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FYTb2xms;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796056946;
-	b=f/kEqAoQ5j78cZ36gj4A6OEqlkGywUQwmTZiB/BDVCut7eSWgVPZj5yzLw8igX8TjfvoiV
-	BFx7LzlZRxp70dsBksKyV5Zfzx2dVDDEjMoZcbMTmZJZyMpQ6flGpKRmecwGZ8g2VBEp3G
-	yh7yjkkrfsMaXY6F7QYsln9yw1pCJKc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796056946;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=uli7Su1s;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf15.hostedemail.com: domain of lin2530632123@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=lin2530632123@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796057089;
+	b=LIV1ceht4jL0YN7nFieC0q9W2QCNrbN4Qs+7Tth/qo6GigIIodXLwTng69RPgEFfCOQ4XZ
+	rCxUAsxZiZvq8So4vrbtJlCnVbKfWA/K9Gl+hb2sQo0gk0+xzr7gu6+Nh+Q99H5yijuNEl
+	ZkMxXBRQX2TTIY88cF9qUfXB/Y3k92M=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796057089;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FFFwk5Q6QbvG2GMdSy6yl4FCy+3JeAsUmUmWtlSS6ik=;
-	b=i03l92zFcbZHkvMyPucZoErG3qQTdhdRI9cbffn6GdudpqxuUkkuqG9tRA8IvNUpK5INfj
-	tltjxpXnufM/+8/RUWT9BNmIUpODMZQ1P8fXjEAZ6tEb5bZ2GhJlrpccBMXSV5+VUZBLmb
-	A365av8fW1GDYFcMhFE8aGMWySP940o=
-ARC-Authentication-Results: i=1;
+	bh=hpP8fU9LBPtNIQeyLzmvjh2DgKsVhjxdsJF/fGo/gg4=;
+	b=HVq4f/LNooYzsIjeRYLzpGpkYP/jvIJKdFgde6eOTkyhZ+2IQUOYaQZrv+C6yKo72BcwHA
+	FaiaNzDZvmoPw220d5AfaVBT0GUA7NZOKwB4fi+aBv/bROyK9Kp0wGtWC2GdkeXO8q0EBV
+	5yJkM9dlHWKMVeukT+k/2VUFlhSHAJg=
+ARC-Authentication-Results: i=2;
 	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FYTb2xms;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0C89842DD4;
-	Mon, 30 Nov 2026 16:42:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDA231F00897;
-	Mon, 30 Nov 2026 16:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056944;
-	bh=FFFwk5Q6QbvG2GMdSy6yl4FCy+3JeAsUmUmWtlSS6ik=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FYTb2xmsc5W75u2dZw1K04aoFE5YeK6+RXc6wudgQq7+RMnropbPi3BUhLgjt4HUQ
-	 LL/tggEMY3HJnbH89o4be47VLFy1Ri6ymugHUloOuYaaJDYIQNZy5yeH+fz9I/W2d9
-	 CmK10Pt2/M9aIhf2VbymNQA/9dH31Moi8gO/LTbEObqNy7WCqqcXF9HLcOj74AtVBs
-	 Pg4qWw3yL2SEtdSWmW9zPdztnGnAwn5mtzIpqG/qdWbaCXxvIrOsq4VHRIEueg0AKv
-	 o4c3zP1viEWtPA2x2fW+aFm1M9puaYqhdLoy5Ea3AeWBk/9ALSPUvMmxol+YsIWDMA
-	 FPszSc0/WfKGQ==
-Date: Mon, 30 Nov 2026 16:42:12 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw2moc5e0bz91uHE@gremlin>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw1i4o4RrVpUg3L4@gremlin>
- <8e3cd089-308d-426b-a40b-6f5ec545ec7a@kernel.org>
- <aw2lMLz-q4M9kMKU@yury>
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=uli7Su1s;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf15.hostedemail.com: domain of lin2530632123@gmail.com designates 209.85.167.51 as permitted sender) smtp.mailfrom=lin2530632123@gmail.com
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c10dc41270so11041155e87.2
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:44:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796057088; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QL+xjkSzEpSJFxe6p1myKewc4ctcIXtwRwfoplZ+JfBgmscaecdX+kqKF5rud4c56/
+         5gZbQ4uMgx0fxMqMVWlPx7yy4YWf3U0WAG1BhEPddyJIZwDE4a7vC6koB6bHu3wAD2cR
+         LHL7Vu95Pr88VAC0SkMdVWunajqOdObchP5SA//loSlj4/PHuVU040bZfnjF8F7Lrx9N
+         q/WNqGhqZqNLiX9hXVT8rdrmP6wsJo09HMJ1J5dnv8/Qr6gqf5G+AIQMQThNlbhaBhN3
+         zdzAf7JWY5HMK6bblS5CgL/b4Ugk+sRc5xQt/S+PF1Lq7y+Snt2gpTxAT9k8kZEnfUQF
+         DPZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :references:in-reply-to:mime-version:dkim-signature;
+        bh=hpP8fU9LBPtNIQeyLzmvjh2DgKsVhjxdsJF/fGo/gg4=;
+        fh=F8CbiweMFSFg5Q5QWg1zmRXAyT770BGhDCXUVtqFbt0=;
+        b=KDsfecvDQCL8/ZFUKGi4GA2SHhqJBWnSjtYfikkgoMUo8ft3QrtUphhl3zo5okWWcc
+         NQQgUCjd2Jrjom1WmXo/cUt8YDDuNN5HPtNzjNcR1xtQU32oBpCXYSCpg6vqgK5rEiFG
+         QeGJ1Ow00fMT8wSbU61nNs/SjeD3PMP/h//o9l+x48kUOlViamnsYFAFeXwaniF8Hfml
+         YvCqtmB38jI8wdyP/4z/AemWgXwhoptmcP0eIqj3YjaD6Bgy2hdQpG4MdaUSOkg6mi2N
+         rhmWIUTktPxHI1brtmitSnyUuxktc9Zn1nSKmnW83i/v78G4aFRsCN8POlA0DdVY8JQQ
+         rlag==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796057088; x=1796661888; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hpP8fU9LBPtNIQeyLzmvjh2DgKsVhjxdsJF/fGo/gg4=;
+        b=uli7Su1ste83Ci5fRCAx3+jhR2APxJN/M5CZ5DdzRwpUGy9P9F6OfYb+kKSiYQTaEk
+         8AGkEY0Kvw28IUMtT++FVkSFJZycqgeWkCVucXgyrSmLgaXapAOhUwjOg7flBDj0gQIG
+         I3S8WYpwd7YnaUUmWDu3FzSh48fafTGxDIo77GXvebDBMFHaJV02F/JCJ0SRZbQSiPJZ
+         xhe9ohAH6wAiUAHWi4l6X4SweAS9nuTYpflEO0ARhRBw6yrKN6l4UT+Hc5Bzl0KHMpOS
+         K3pRwLCzcnMcJRcVOaWKpOskIM/Xp8LaiLxsXTTLWEW50cxFONW1GCHRgfVNmw8GiEFZ
+         boEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057088; x=1796661888;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hpP8fU9LBPtNIQeyLzmvjh2DgKsVhjxdsJF/fGo/gg4=;
+        b=BB8lo8tmsb8RLs1RfLm/+Cr3M/zPZbbtht9pr5B+r7YyUZpfvoWjI7mN2fUSp+Jumu
+         P0B1iItT9g+EM+uLjQBjoD1KRlCHbOtGOrgFH4mDTHhpUHqvE5ggRG8tdzSp+k1AoR9z
+         4J16lqBCoGYoGQi1ecazFq0UL1fac56IzQBUy/7z108v1YQl4Z+43QslI0uUFvIIVWnB
+         I3jp7pIUE8tvHm78niNq2xkYO/TQDAd4OwSu/WvyDPbYot6F8fQRhkZyxs6ldpxcdbwJ
+         0CBAPQEhFi+BvJJRPV0TidXqH1vnNBudDQcQUpLsqdBofw1RHPh0N7koOL3ouOiGyZns
+         isfg==
+X-Forwarded-Encrypted: i=1; AL+hErEM73I9uqmbnR8Y1kSRnGHHUKyotBkMwJFhf98CkA2UMzM1yXavUrxrZfu/VvgG8DgdFjP96Nid2g==@kvack.org
+X-Gm-Message-State: APuU4Z+i72DQ5mP6zST1746OHWdDtCiX36I7IvENJo4ftmrbcQ4Ue3fl
+	AufNbAeJO9avUTx7lEkIY39kGOdVNLU9fUQC0fOhJ2Nol4FGT1TIcOWDl4gIwRzBGEX/kfTVBMt
+	6UHuGYgscpUD4HrIzJMhiO20Z8VHL7jo=
+X-Gm-Gg: AZFdTZehtCzbWqvVRNDsGwG6kCdfkEnotDWuA0/YjxRBowbvYve+SE/m9CxCyN/gIcw
+	ABBchrsZj2AUuLeDDEOaPNfRofBvcF85n8xVHSbIEO8VTOODVsCESkHgP5RIJk5kkBWlb5UmyqU
+	LWPHWw13qeD7mgTmww0vEHb9XKukkJ3C1k4cP1ije2o+jA6rwqkGlhUzTQCsvWj2eObhpEb6HHZ
+	irrFuqkkwN+nSc4bLUFYBzspkWZ9DW8IzXMMTrttvP6ZL2yrj3A9cu6CeMgf4QOorXv6M4Fy9vL
+	js7dDfIeNNX0jGF7fyrRwCVbMKZEIJ42uuT82CTCz3fGGdxdQxRXx3oQxEssf+1AphFUJjL6/9Y
+	0jrPqsCQxZHtErKUGUYR7jz/uU5mAT6sC0beBG7W93DL5FSejnOpFC0TwaTVA8cuRWrxug07qPo
+	ZdJrKZQIyfriI=
+X-Received: by 2002:a05:6512:b91:b0:5bf:ce1f:674d with SMTP id
+ 2adb3069b0e04-5c1bc7b5b0amr10450995e87.15.1796057086264; Mon, 30 Nov 2026
+ 08:44:46 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 30 Nov 2026 08:44:45 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2lMLz-q4M9kMKU@yury>
+In-Reply-To: <aw2fLfCw1k7_SUUV@gremlin>
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+ <aw2fLfCw1k7_SUUV@gremlin>
+From: Chengfeng Lin <lin2530632123@gmail.com>
+Date: Mon, 30 Nov 2026 08:44:45 -0800
+X-Gm-Features: Aa3M54oKXPrLPDhY0QJmX18ONGzDd8dyA1VjLWSO3QUSCGlh1c3SO5SQ3rvmNzQ
+Message-ID: <CANGjgdkxcEXQY5ssDB6x9_VFFtYreUJYRz3T1wL63UAiUCMkgA@mail.gmail.com>
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+To: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Dev Jain <dev.jain@arm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: ygdmjtm77bsr9gwi8a4rxpz7qq9qhe15
+X-Rspamd-Queue-Id: BE6DCA0013
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 78C31A0016
-X-Stat-Signature: paisdamq3m1rgy337s7js3599cp766jb
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796056946-961100
-X-HE-Meta: U2FsdGVkX19TXefSk5oC3qBMVZeNg5Qb7QI+dteZxni6SlVg38ZPTb2Lis6H4rLyaoL1+DOP7JFlly8UeDw2U1VGhNGvzdPr7ruLIcOosfy/OlNk/mGxB3t/QdEmceRpJsvDCJnuFn+m+aJ1lTZwZ4vJyhthHqWqKPeCXhrWIcriAPQmfdjgK2ptCfue6Yx8Bnkg7jSkGGEvDDw7TcNbMa8/uXrCrgdVJscKRArCRhEBkx+uNoFpVgfFw+aBUviikVVbO8426IdWXC8SFrPBwQ1tvcikp4GrMq+6CibODdT4jWWcweZnrW0vAJDCN2QtCD2/MLp2UXNkP+uiCgs9IGEI2R5MRUqIiW2a6jAnf8sTpeGOT+1KVpvrDmHIHifgCVA3oq4VNcwmc7Y08Bw6pbnuudguv8u4w3NboEERdVJmCOt2ipaffUD3MIIsfXhpun/exuUQJf/Aq9xGgMjcSjQve4GCRh6HwRyswuhohZx+nucz+STDF5JwhSmM/ExFesieDNgkXnef5El1PENVfCv8WVUEr4RZALhYpo9bra1j4qe+H3wqeW2j4kb4CIR2VhwtFyHEHj68pqj5yuAE3uqlENYfILokOJ//dyB2FqomUhlRYDxsU0JTzmz1dWBMyLhBwRPn28pSJ8BktGNriUagL0fcw25A8u7baWZ1PL+xYzodizvSmz3/hr6BOmsN11lY1xNHDCkEjCL0AkFGU+s6R1eHO+OTSHCWKlvtR+wKn/diKZKuWsEdb1tWCxwcoyGRwB0XUl5sr8hHvL0iVidgml7Pr0lh5Q3KZJC96ww2UB19y9vKNfA3IDnfuxpDqozOw1mxNSt9kquaC7PA4o194VnEky4HQhIPIMJkv/8HSOCY1H1c+o4iP4IXHj0IRAkeZ1wti7AxtUyyI48YQ9QpQGbAiF/Z7oWPOlWVo8y5RQRycqR87ywz5G8KBH3YeQmNPIziZhhH8reOPva
- MceHqTr2
- GpRSNPhXElionMgbRpmK0EU95CafGMkv4zFJ8S39y73QdR2dbgNQI+4kcwzXa++Pm0BJWgjq6cSqLopAdtMgvFgjeK0B9L9kHl+IxijU0czhLghhxkCVNDmLgjw4/dMeXK66MP6N33g5szD9TtlDhjbKfgQqB7myOQTdYX9KKKEpWlnCue3DaqoFePB3bNpzjr8gA3pSTxBYLFmqgMfV617kqdqRmATAcnsyM6UUyAuv+SRHxf6O/Z2rNjLqHy95jJce/HBzKYhOCTpm/iRbeYlcd4goX6Obls64DU2GHpzBBcTv8fjQ1NE+Y/YdYdNR0U/tJmVLtaTzWrtQ3E28u/7Ipg1TWCRS4yk4p67QYlYvy3D2SSDZcNXnhGJOsEcSdkyooaDmls9C1omqtk5WXPAA40IKuuhQ/NWt/a1qGYr4qrEZOu4FC/2anuL2KEVJW7deYUkkLQZaRMtf2DBuVPpznOLK/SizjIPzr/BHn9OCt7efAETLIwq1xrWY2wPUklNDI1Zta8pKRlC/dhheQkDJBNhBGZHJj/koYF7jd8sYBsp40YC/qU1osAJtb2tL2NjHar0GZtfqXe5GYK/Y0xtKuXpsxTL2bB5Vx
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796057089-843672
+X-HE-Meta: U2FsdGVkX1/nTBkZHOQoarIVz59sfd9GmFe9rW5V25R/KekWudQpK8ZVGz7/9pjvn5ese8ZKr4o7n/0uiVis47teM/b2Jd+VfSqPsOACWTKQ5aQpjJy96+e6+siNN5SLPUxmvMRrVExIDCYH7mu0HPgWW9FPrqpwxV0SgVYmOxKm3QhxBg0qdjdzn3mXfVFwDQeEueWHED7ZnESQwmrqxO5E8XNf3vRSjYD57wVMhSlgA+hfNSfVeoSPK0MHViLdEZUzb6P2tX1uVxF0SAYjJTQp6QPjDuBZ76qITEUAQZYVDNyQ+UYiY4eVdP+jM+hMudy7+LOZXyPgj1jI+EjPsmaM1QA3GLjZZLPPu+5RHWzvqIm4tftg4GSC5uBLYzHod+xPZwDzDI7pRzi+HfBM/nDndZv6+gS8XrYhGKeJVqsXbF+oS6/1YczBrqKzIIBgdVgZ6B7pp598mdCpQN49hEt8wLg9GjSSlulpymQhEfBZbPz7jeqqgOoknLgAdDf36TbQQA+Lo/Hgt+Ups0m0BfQ6lWRsVQIDcUNCwk6b6MaliWNzxzQAa83Na1NwiteA3Xgq6Cf2dhlMr2N21PHchbHI/N4TsLDHBEunfakOVaCvAJlQmXQve5vADjc9M+dEM+yi0UnXKq0NddDFQ8xMCfaXUcntgCX6RRt1yHtgiMeV8yEd8KxarbcB/Zw1aeba0QpklyejYvYDhAfXry5LBInTaRqWHrVBWlOuwmMa5J8navmjLuf5IdQaPohTucda4hyDpy0XXflwY1UERBnhDZWh9vA5Pva4/Nqm4gmS/a2sz6X9hdRa3PsPXBq0hMKlFzEZr1CUSYiNtus18TSANq9M9u5lZAVJKJr9ToggugeBLG75WKBq9wniGEU/ZI26kkWR4v3ZOMuob7i0R6acW38tfF861etKa+pGojOTr5580+hg1Zfcihm2U+Bz79WClu0GRlPRnoRCTlRW9DK
+ nisvtEjN
+ /Maf30Sfjhqev6OBKByQKNVJKjQ+hdXnBRQzzBC92rmHDBPnrTo2kCvo36jjGmaf2WLNXqT6GI9couVCtY3r/67NSYg1qE1HOK2EVrdaaVfMcmyssZpGt+ffo07wzVuBgmgQ6nzKyrAqDZdQihqPmxIR+QUx2BYrM1qIaPdfB8X1Mp1PGqXdLLu8K7fJ+nsT74oLzHXVy3vyhNtgwdfdpt1o1FiK3+w2ZPst+fgADlc8g6UVkJsWClOn0lCwGdMbHVWcmE1f8bNpREA1C4SeN4JCqR5TY+KA+otm4Z4A8iK/urIR2pZANFJ7ZZDaKJpHkvifiaiE0hD/lB3cykfPXFLD1lF5vEkjt1y8aK9Yt80qquy8DNK+Bl490OncGXqyaicny+we7IwVnzBf+O38kCy/lU+CUl9BpBjbgTSOO1+0cE/ve2OkVbI3XR5PWqYyKaA7MDMbsGVGVfMLL/ytpzNWJTcHI2nTHvWpP1w+eXVfvwIpDxIyLcC8/udJsTrw/oogAVUjHeNopoFVR2gnLYsMNLbgPpP8U3x6GTZGdE9LBG3MKQYFHPxKMiWedTaw/cEU6aiPnp0JX9/pFdmi4p/6KXk23M9JYDFjFJFlCI/myY1drgJ6XvSvP0SOarUK0EgdViwu26GKcIwooU8Zw3PufapmtFX2A4UUk6weGKQyhO8jMlv7LQbIhypWOsAU4RcBRrReCHEFFkpY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,21 +149,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 11:32:48AM -0500, Yury Norov wrote:
-> > > Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
-> > > looking to take anything non-fixy further this cycle ([0]).
-> > >
-> > > David, what do you reckon?
+Hi Lorenzo,
+
+Thanks for taking a look. I meant to share a microbenchmark result,
+not submit an RFC or patch. Sorry I didn=E2=80=99t make that clear.
+
+I don=E2=80=99t have evidence that this matters in an application workload,
+and the follow-up test actually showed a slowdown when most offsets
+were nonzero. I agree that these results don=E2=80=99t justify adding the
+branch, so I won=E2=80=99t pursue the change.
+
+Best,
+Chengfeng
+
+On Mon, 30 Nov 2026 16:08:46 +0000, "Lorenzo Stoakes (ARM)"
+<ljs@kernel.org> wrote:
+> On Mon, Nov 30, 2026 at 05:21:47PM +0800, Chengfeng Lin wrote:
+> > Hi Dev, Pedro and all,
 > >
-> > It's not a lot of churn, so we might just be able to squeeze it in. No guarantees :)
+> > On bare-metal x86 (i7-12700KF), I tested mprotect() with the libMicro
+> > benchmark used by MMTests. Before timing, it writes to a private
+> > /dev/zero mapping to populate its pages. It then changes permissions
+> > between PROT_NONE and PROT_READ | PROT_WRITE in 128 KiB requests.
+> > In a direct-parent / cac1db8c3aad / direct-parent comparison, requests
+> > took 8.1-8.3% longer on the commit than on either parent run. I saw thi=
+s
+> > both with and without reading each page before removing access.
+> >
+> > To isolate one cost, I kept batching enabled on v7.3 and skipped just t=
+he
+> > two pte_advance_pfn() calls in prot_commit_flush_ptes() when idx is zer=
+o.
+> > At offset zero the subrange starts at the first PTE, so neither the old
+> > nor the new PTE needs its page frame number adjusted. Nonzero offsets,
+> > protection commits and TLB flush decisions are unchanged.
+> >
+> > Means of nine uninstrumented runs per arm:
+> >
+> >                                    stock before   guard only   stock re=
+turn
+> >   libMicro with read-touch,
+> >     us per 128 KiB request            2.462113     2.377241     2.45693=
+8
+> >   Separate 16-PTE fixture,
+> >     ns per NONE + RW round trip      2669.41      2591.66      2676.70
+> >
+> > The first row averages libMicro's default usecs/call medians from all
+> > nine runs per arm. libMicro filters batches within each run. With -w,
+> > the pages are written before timing. With -t, reading each page before
+> > removing access is part of the timed work. The result is time per
+> > 128 KiB benchmark request, not syscall-only latency.
+> >
+> > Request time fell by 3.45% / 3.24% (about 80-85 ns) versus the before/r=
+eturn
+> > baselines. In separate observations, all 8,192 batch queries returned o=
+ne
+> > page and all 16,384 PTE advances had offset zero.
+> >
+> > The second row uses another private 128 KiB anonymous mapping, with
+> > 64 KiB multi-size THPs, pinned to CPU 4 and with no page access between
+> > the two calls. I separately verified 16-PTE batches in both directions.
+> > Time per complete round trip fell by 2.91% / 3.18%. These reductions ar=
+e
+> > for the two tested workloads on v7.3.
+> >
+> > For the native workload I used gormanm/libMicro at
+> > 976d502afaa2d9b919564d7fa8a08fec286dfc89. The single worker was allowed
+> > to run on CPUs 0-19:
+> >
+> >   taskset -c 0-19 ./mprotect -E -C 0 -D 30000 -B 10000 -L -S -W \
+> >       -N mprot_tw128k -l 128k -w -t -f /dev/zero
+> >
+> > The v7.3 comparison used this diff:
+> >
+> > --- a/mm/mprotect.c
+> > +++ b/mm/mprotect.c
+> > @@ -127,8 +127,10 @@ static __always_inline void
+> > prot_commit_flush_ptes(struct vm_area_struct *vma,
+> >          */
+> >         addr +=3D idx * PAGE_SIZE;
+> >         ptep +=3D idx;
+> > -       oldpte =3D pte_advance_pfn(oldpte, idx);
+> > -       ptent =3D pte_advance_pfn(ptent, idx);
+> > +       if (idx) {
+> > +               oldpte =3D pte_advance_pfn(oldpte, idx);
+> > +               ptent =3D pte_advance_pfn(ptent, idx);
+> > +       }
+> >
+> >         if (set_write)
+> >                 ptent =3D pte_mkwrite(ptent, vma);
+> >
+> > I checked mainline v7.4-rc5 (fe6ff8d5d675): both advances are still
+> > unconditional. I haven't measured that revision. I'd appreciate your
+> > thoughts on whether this small change looks useful.
 >
-> It's not a fix, no need to squeeze it in late RCs. I plan to move it
-> myself, and submit PR when the merge window opens.
-
-Err, that was about review resource, not who merges what and where.
-
-Don't merge anything that changes mm code without mm signoff, please.
-
---
-Cheers, Lorenzo
+> Is this an RFC or a proposed patch or what is it?
+>
+> I'm a little confused as to what real-world this impacts, and why we woul=
+d want
+> it? It seems like a microbenchmark-based thing that just adds complexity =
+no?
+>
+> >
+> > Thanks,
+> > Chengfeng
+>
+> --
+> Cheers, Lorenzo
 
