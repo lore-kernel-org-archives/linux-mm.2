@@ -1,93 +1,85 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75BC8606A33A
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 06:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B45A606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 06:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WpfN03M/
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=kncLomAz
 Received: by kanga.kvack.org (Postfix)
-	id 241A76B05B0; Mon, 30 Nov 2026 01:38:05 -0500 (EST)
+	id EB12E6B05B0; Mon, 30 Nov 2026 01:47:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1F2F46B05B1; Mon, 30 Nov 2026 01:38:05 -0500 (EST)
+	id E62026B05B1; Mon, 30 Nov 2026 01:47:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 107F86B05B2; Mon, 30 Nov 2026 01:38:05 -0500 (EST)
+	id D9EE36B05B2; Mon, 30 Nov 2026 01:47:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9BF856B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 01:38:04 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1AA4012082A
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:38:04 +0000 (UTC)
-X-FDA: 85490830488.10.C797120
-Received: from mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 0768B20002
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:38:01 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="WpfN03M/";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.172 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id B7F1A6B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 01:47:07 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1D3D8C09A2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:47:06 +0000 (UTC)
+X-FDA: 85490853252.13.4D4F510
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 906C414000E
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:47:02 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=kncLomAz;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf26.hostedemail.com: domain of zelin.deng@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=zelin.deng@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796020682;
-	b=bDlCB9HK/BJmoFU2A6a2RjMfH7iif+2P5kT8jsz8lzFUVjgVpJMK+kPWiSPYEt4/5V89bP
-	Lr/y8eV2yaowdmxgwgD3J+wQxoZqA0liUa91Kx0wBg/bdsg8gK3ydTJLEzq+9IIEQRv9U4
-	iXVHcPRms1r0IqRyZ2j3bXoofZXc79w=
+	t=1796021224;
+	b=GVHQlC5Vi6n4UArX6XiM+K0y0KKOfXkEYswibGJgzrsXzGcfyr8W8IPfqDC7zK0Gsa6rNn
+	hoh+Pn3fAmpl8+TCwbEjTUxDH1HZlC3GmKlcWvQtGly+OI7pKi9XCvUzuN9unLInpbaE0a
+	zoDzU4IckDC26WTCPU/rE5jvAZCALKI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796020682;
+	s=arc-20220608; t=1796021224;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=KtlKmd+Nb+QClUKjbFpd75qJCi2+iA4jWtz92WDKyIg=;
-	b=psxzpg4zlqTSdiGBTwvot3u91NYlhR+7RxICVP+uDxV8HCKqGPbs7VIuIyfMsARqtg/VUv
-	pgboo3SCLHwZLmC83z8zaJGpMpP18DgCAijzrYmQ28527gnRuqMUtXscKHamnIy8nrN/E9
-	juvtD7yDDGEGHVSn0zUHJklwVTiX0CQ=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=jL7oU57BsS17ib0Gjw9XKtCuom1jbC2DTFkADZrTSqM=;
+	b=r4GooyETD2S0sN0RuHYquwii9A/bgQkzpkcLhL7a/b9i8zBbCkGYtwb8/d3sG4c+83hdjN
+	XClOxIKv+1iwI181OQlI9VSpbkmaN4yaYLVxTVvmREFWkqfsqDMxW8ZfYHWgAd2+zRz8dx
+	XWhAugr7SDPWnGIdijVb+6fGzKUWv5c=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="WpfN03M/";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.172 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=1+FVYB5+DU6fEC3lmCkDU2eS/DjfiIzUxM4MzWyH0xs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796020680; v=1; x=1796625480;
- b=WpfN03M/4HCDlurWIhk37GdSzx4dsIcGtcx+4iRUhJWayb+o1/4Z1z5dZVd7XalqG0K6j/qQ
- +SrZ5DTmoZ8GjhLwH2V0fcyd/+5WJXL9JCt+ty7AAwHx3P2BfI20Ta3zgzHvX0oWBf403wDYKVf
- QyHPPrAnrqtCHIjQeNW6B0ks=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 7b79a2873375582a;
-	Mon, 30 Nov 2026 06:38:00 +0000
-X-Mizu-Trace-ID: 7b79a2873375582a
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 30 Nov 2026 01:37:51 -0500
-Subject: [PATCH] mm/memory_hotplug: return early from try_online_node() for
- online nodes
+	imf26.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=kncLomAz;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf26.hostedemail.com: domain of zelin.deng@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=zelin.deng@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796021220; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=jL7oU57BsS17ib0Gjw9XKtCuom1jbC2DTFkADZrTSqM=;
+	b=kncLomAzQoe7GUKWG8RCLYW5akwidb/JI5lYG63Uz177LPZ+jACzgvKkHjm1jKJsZOjuIPz0XYBKCc+rAQBiUFW0FrFLUIWWKM9Fu9As3KkiDWXDxfekz4ZgY9mUb4ykK0Xi511yhauAwFvoUB72slwv78Zo2ODpk8u/gQAQ2jc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=zelin.deng@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XFfqhoS_1796021215;
+Received: from localhost(mailfrom:zelin.deng@linux.alibaba.com fp:SMTPD_---0XFfqhoS_1796021215 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 14:46:55 +0800
+From: Zelin Deng <zelin.deng@linux.alibaba.com>
+To: linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
+	stable@vger.kernel.org,
+	Zelin Deng <zelin.deng@linux.alibaba.com>
+Subject: [PATCH] mm: vmscan: fix inverted free page check in allow_direct_reclaim()
+Date: Mon, 30 Nov 2026 14:46:52 +0800
+Message-ID: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-feat-memhp-try-online-node-v1-1-b65dd4a9af92@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAL4ZDWsC/x3MQQqDMBAF0KvIrDtgNETSq5QuxPzUAZ1IImIR7
- 97Q5du8iwqyoNCzuSjjkCJJK8yjoWke9QOWUE1d2zlj+pYjxp1XrPPGe/5y0kUUrCmArfPe2zj
- 01k5Ugy0jyvnPX+/7/gGIpTCtbAAAAA==
-To: David Hildenbrand <david@kernel.org>, 
- Oscar Salvador <osalvador@suse.de>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
-X-Stat-Signature: ecue5w15qt75pxqhkppxdgjju1oe1c3h
-X-Rspamd-Queue-Id: 0768B20002
-X-Rspamd-Server: rspam06
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 906C414000E
+X-Stat-Signature: j1ekrz1zquubz7u3ct4iagnh8jqjejdt
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796020681-754571
-X-HE-Meta: U2FsdGVkX1+VF2tKXC2QaPQIzWxI/k2LQyVEUmRRCcR0YAtT26Hlx1f+azMpgWEamxqUlTcST8A4Z8TBaasWgmXHkPewZWkDxjSRm2YKWIV/mwSxKhQICNvigf3KFFoiQWQnPihsh7bUz4ijt5pcPAgodehx1k+c8W3Pd4k44K9qDERC5YytHxOQmwbhToUa1Cc/XdSfJyMwgtFHlsQ0hAhE2NB0oUn8674b0t58dmC0lWqeVJiV4qjiAj7c/xzJAPdGzrJqrX10VYZo8bilU2G2pOIfa8hoXjcUj+Tl9MaH0zK4aqVdC0WGTFbXHf40q8eCS5VZhghR6x3FeMuqCc851njjTAg24Mt7NbrgJWm1LWelCbuvQpOaqL+/hf/jnpAKCm499YvdDg4j8pp7bknGExrO8eGPPANu4xvPJ4XmBhBLNCnG1C0Sn2VamajYfzPhs97R/w2/anfE/2UiM2l6wgOUN6z0yn6gJ7W/9sszSmuT0nj+vH0iIT78SEKrGSXQJX4DAN1/tJzHRNsOC30hDyxI61Bf5JNyVo/BOVVVaC0ON4oFt6BWoBGfHIjDPlCwsT8MOV9XyrpMwDzi3OEHXpoy6QVjSPTIfIMLP+j0l6wm0zGTLxWwibBsNW9rqY8/oI2ltiX2V9vZceNgq2MUdsz0lt3xXLxbtQVZ7Q234l6dyT1OPULyJlu8kn463M4ohu3w0Z6QWhpKTs7mUBg3GyDL2yUi2L/khSy3RjlDZJ0fNqgTYnW959xmVJehhlhWWadv2mHqbA/bz8b7WhEaDHB4hw++lmV/2ljlelTfBKt3l5OCpRsS6vQGWnaZJzuaHCu8+XQLGg/1HjC7uS/tXlRuRBLkW4gfRz0Z8wUIWr+OL6o0bU5qmFT65KcDBvtN0q4KikwOg1o1wJ7aE6yxuOp537IqeDngis6Yyei5CZOhOUmhGXk8+XZJObAmXo69PmXgQsQHAaxX0CU
- YdxD4ytl
- XuSGMr2oCQz4bc4yi5jINv/EyOOOzLTzB/V6AfZmNRyByx+3lAiV/xOkpfAX9dburH2XAgbPbY+Tc4owLUsH0rSoBI+3VPG5zXor9GCBFbD2cavN3Mz7GasQorZve4/JLM0pUtm8Nc983nIoVQ4XLND0WyGy47Kl7gba8+EDK4yNtou8WymKiLn0zZZhVjF7nLvG3OjV8PXCZ8cZvKM91UIZp3c37tZ2n9yB+N2IR5GBImsKeetkp1aSAIC6cycrINQqQchvmfyoetn6yJHaNA+FRsGOto+jl1UVSbiNHiidXrwrhM/dBKaUs5LEzoBngP9eCqjhMjBWCt1QCsiGR2x6nRJAjQTbsLY6gCWx+Nvvhx+cm0CJC6yw2Sj8Sv3qE8MxfOI7/alUAnbH1YKd7w/tRFSDvXRIscl3qHYwpS/lafom0Lj08tZFvk7VpzmdCmw8wlw8aoyKTPEvjkATbNqogY4+m0SV23RnF6jmnXf0EmjPMgMB79ZPz2A==
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796021222-873027
+X-HE-Meta: U2FsdGVkX19bx7tbCoDdleFnGnP3RV5pYn2HFib1SknV3qF66K4QbYO6Jy1pKEeRZz3ubGKUECOGGTorqNstz8EXDPR/aoN1GuxPouuhMMHzB+YSy9DD8SZyPJhOk/PJAVTEvqyIofIc8L5UlHRSgiJDF0LGdnC+hbzFWQP7UTJoBH0J3L8ptuzVdGLy/MZQzi85z0OCR8qR2dUokpPJRWAwuopaQfcJOfW67WzcGYuSaeCRo+ZexZA6hxL8s/C4tmlnQHJin2HAzc5aT0KubcxCCEdS4IncbJRPf4WeoIf5rptCS7SFVF65BeoFGS9iamN6qfy/9n7olOUxSZ7dKH1xUT1pVbiZ3x9/03z+Qaw2lkwwWTu6bmdvPNSb1GU17LCIcdDa2afl5E3t3X3IZ7iwJLwz3TCpOwNU/ieeF50vwbtmAK/7SqTvZgHkJVh0hgMv49KgkixF5GlfDL7Ci+zpGPEpsXO/5KiDuqkRacKwwsh11WLe858cGLhquwOJygZY2dhgL7cNCbGy45bB6GRvKWLUzMsTsTe/8cn7Uti/KxV8VhINVikcfyZS/c7BK8u8c3ael/8QQVyy6fJVDk7A06HHnmvLMBTTtkicS9WV0EsFzH7V2rXddIUzG4cjcOTwbPhVD7pM3P28ZYEkM0rkzqYwinGafMCjGPFAa6bYkd6ZtcaPUwKW1cF+KPOdNuPc7SDITDVAoIspwhJEA4jFnO3fldmMQ8Rezi8HoMM/jH0cZZKOzUA8/62cxbYUemm9H0NC2rAkURCY2BCE1/W7psPSJ/Yjy5Fgwl0yT4OzcvPWOPBHKfn0zfWOBZYtwP2l7JBY1+GN88a9704gsva2wN5FPmnogA53UGL6rmNQF6fGWDroijOf6zVkPSn1PWjeNoVgUEes1XkYt8fHPVpMHthR4TDRN3ALPwySV2VekyNlFtWUk+rCWlPuhTqksNIukLoW8lWem+CA/NF
+ zlwDD6L6
+ VD3dG/TBwW8kL9YPD65zCgp18x73A7X68Kx102sIDEikSaCSqCJy+J/XvE4ZSztSQqizoRxp1ikH2mvt7YQxd/iiVyApJuODsGk5S5iNJIJFmNGtTzdEXmh5oYGKxh5s7FUOJsSqbBTNZsgISvuIN7OArgpO69enVBqLgRb08tOT+kVu6A/oJB+Hkw1KqXi3px1MgBdF3LhU4Bdu4+1jQEVsua7ViI1vHbdzGPJqs5AMelHZdU+x0V0EQErHcIM/4evPLuDyD3zx3iLf7pgy97EZ69eBVwzVDXDzLaWHAT82pcbdUKhFKwolOQtBXRAj6QrTwoFh7BOSTzZxR9dmUYwx+JHRm9d5QCE6MA+qjGDR7+W3jqcN8MYHPH0/5JQT6nY/7tLWrRi+aIrhRtXK8pMWiO1tB6Z5+WIuGxXmn0hwHvlVHhd2j++cjqFBbn4SnAbUXMZQgq95HbTiCXtc14skxpA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,61 +88,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cpu_up() calls try_online_node() for the node of every CPU it brings up,
-so that a CPU on a memoryless node that is not online yet gets its node
-onlined first. try_online_node() takes mem_hotplug_lock for write with
-mem_hotplug_begin() before it checks whether the node is online.
+Commit 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in
+should_reclaim_retry()") removed the free-page fallback from
+zone_reclaimable_pages() and added an explicit check in
+allow_direct_reclaim().
 
-mem_hotplug_lock is a percpu rwsem, and taking it for write waits for an
-RCU grace period unless another writer released it shortly before.
-Bringing a CPU online through sysfs, as done when hot-adding vCPUs to a
-VM, therefore waits for a grace period although the node of the CPU is
-almost always online already.
+Before that change, allow_direct_reclaim() skipped a zone only when it had
+neither reclaimable nor free pages. The new check was inverted: it skips a
+zone when it has no reclaimable pages but does have free pages. It also
+keeps a zone that has neither, adding its watermark without adding any free
+pages.
 
-Check node_online() before taking the lock. A node with present CPUs is
-never offlined, see try_offline_node(), so the node of the CPU being
-brought up cannot go offline concurrently.
+As a result, allow_direct_reclaim() can keep returning false and leave
+direct reclaimers throttled even though free pages are available.
 
-Onlining CPUs of a 32-vCPU VM through sysfs, base and patched kernels
-alternating over 4 rounds of 5 runs, median of the 20 runs and
-interquartile range in parentheses; "single" onlines one CPU 0.3 s after
-taking it offline, "16 in a row" onlines CPUs 16-31 back to back:
+Negate the free-page test to restore the previous behavior while keeping
+free pages out of zone_reclaimable_pages().
 
-  case                 before (ms)           after (ms)   change
-  single          24.8 (24.2-25.9)     16.7 (15.9-17.3)     -33%
-  16 in a row  143.1 (139.8-147.2)  130.0 (127.3-133.7)      -9%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Fixes: 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in should_reclaim_retry()")
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Zelin Deng <zelin.deng@linux.alibaba.com>
 ---
- mm/memory_hotplug.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ mm/vmscan.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 944ea6fd88562..eb50d6e0fe48d 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1299,6 +1299,14 @@ int try_online_node(int nid)
- {
- 	int ret;
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 851d813d0937..71f91a8a003b 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -6858,7 +6858,8 @@ static bool allow_direct_reclaim(pg_data_t *pgdat)
+ 		return true;
  
-+	/*
-+	 * A node with present CPUs is never offlined, see try_offline_node().
-+	 * Skip mem_hotplug_begin(), which waits for an RCU grace period, when
-+	 * the node is already online.
-+	 */
-+	if (node_online(nid))
-+		return 0;
-+
- 	mem_hotplug_begin();
- 	ret =  __try_online_node(nid, true);
- 	mem_hotplug_done();
+ 	for_each_managed_zone_pgdat(zone, pgdat, i, ZONE_NORMAL) {
+-		if (!zone_reclaimable_pages(zone) && zone_page_state_snapshot(zone, NR_FREE_PAGES))
++		if (!zone_reclaimable_pages(zone) &&
++		    !zone_page_state_snapshot(zone, NR_FREE_PAGES))
+ 			continue;
+ 
+ 		pfmemalloc_reserve += min_wmark_pages(zone);
 
----
-base-commit: 2fffa854b7babdaf17e9722636015dacd205039f
-change-id: 20261130-feat-memhp-try-online-node-469994f7344c
-
-Best regards,
+base-commit: 890dc639d8a33e674caa7ea9993dbd2416660447
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.43.7
 
 
