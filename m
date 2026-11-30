@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01146606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05AD2606A32C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R3Vpj2L5
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bqPpoA2L
 Received: by kanga.kvack.org (Postfix)
-	id 0DF366B05B1; Mon, 30 Nov 2026 12:21:17 -0500 (EST)
+	id 3031E6B05CA; Mon, 30 Nov 2026 12:21:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 091B16B05CA; Mon, 30 Nov 2026 12:21:17 -0500 (EST)
+	id 2DA226B05CB; Mon, 30 Nov 2026 12:21:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EE8486B05CB; Mon, 30 Nov 2026 12:21:16 -0500 (EST)
+	id 1F16E6B05CC; Mon, 30 Nov 2026 12:21:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id C06426B05B1
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:21:16 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5890B12014E
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:21:16 +0000 (UTC)
-X-FDA: 85492451352.08.DE6BBA9
+	by kanga.kvack.org (Postfix) with ESMTP id DEE4D6B05CA
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:21:25 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 6C2E8120BA3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:21:25 +0000 (UTC)
+X-FDA: 85492451730.01.5BCF3D1
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 6363CC000B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:21:14 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=R3Vpj2L5;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf28.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	by imf10.hostedemail.com (Postfix) with ESMTP id 80E8DC000C
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:21:23 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=bqPpoA2L;
+	spf=pass (imf10.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796059274;
-	b=IGoDCD69+thFxPhOT1THvarmXah/BpZ+s1bXyZx94ZmcCMcgkWPDCo23bzax62Vo/vkoCy
-	828eh4bPSLbJQeAbQHcdhrt2J7n+LgCM/5AsZj8PLRIg6Rh9xszTB46CLo4Tdwi8t4ZODb
-	eW6DwM2BFIXL93/Yr8V4Oz3yvoQmvJE=
+	t=1796059283;
+	b=JEUoVGyV+67hJOVYdrF9DV0K/LVWNqSdr4C//DDSX1QRi/mg4tfyxDVbl0/Asc1RbqrluF
+	S4f8wIRtvWDuvmViiiHuO01eeizKd/rhv7oZ+GXiSeZrsymQ9wSb5l4Izj4XbezqFwVgka
+	vgJ5ONMyNNGfXU5ju4HaahdmJIgz76w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796059274;
+	s=arc-20220608; t=1796059283;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uQgyD/3e8LQrA0bWc6hqHOpbfhQ2VrgWo68An7acTNk=;
-	b=1JKeoF1tn1F1Id7wqUMlzDGG+6xtuwFpDSzgLrcKZnF5TJQsQTIdC0kCkGfBZVs/3bp/L8
-	+ucID494Oa+tzDvoDHB980RV01DMNlo4ZmzBFDD2LZhwbqFWfxaOlP1wmREyf7wVFERBv6
-	SZ4YavyD6zwCTr9XiX9IMaSMapg7kps=
+	bh=eb9H+uxRvArRVVJKhsUr+93SDYJ1x6sKU3xCIma4RUU=;
+	b=nq94E6nuZ+yz4869x+AbsI3KOabPGaf50rSbIj2EVlq5Yev86cq+/TgoEOVGx8mPOI6eJr
+	YEYXVA3qvJhDBNgG9WetzRYr+fZsB+n8jFUFLT+NNryUgpu3dUh5Uf4LeAyPfx3j993Mn5
+	cjRlT5x3nLxCCHgecf7xYmtJhOAKp0o=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=R3Vpj2L5;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf28.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	imf10.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=bqPpoA2L;
+	spf=pass (imf10.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A6CAD1650;
-	Mon, 30 Nov 2026 09:21:10 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D61051655;
+	Mon, 30 Nov 2026 09:21:19 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 424A23F86F;
-	Mon, 30 Nov 2026 09:21:04 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 82E903F86F;
+	Mon, 30 Nov 2026 09:21:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059273; bh=K0YEV+3XDXltCcZGYmBgBKbsCWU0tq2CF9FozcU0xdM=;
+	t=1796059282; bh=zghhBXP63HUkMVsnVTW1BBI8m5GQHzJyarBmwmrVkLw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=R3Vpj2L5HCM+QIpbsC9jSP83EhTeAWnxFqE46abuk5HfFHWWEEjT1eEsCR0EWl+Rz
-	 1HK68OZxQynjBbU1VUkGVUom/H+aQzGvMYxsgnFBSMDyS3VKW2UoFJrsEWvSHidvbM
-	 idWLwwEamLAV4t+nw5XzyK0R1Ib8gdv8uve5/Brg=
+	b=bqPpoA2LO4c+2vS2LHceazSXVMWc5raP5voIdef0m+DLUpC281Y/20D06CekHyjpJ
+	 tPqJRoWejGCrN3fjZR/9fFKpetZ+Uww0BpWIDiZzJ1ZBbR2I5Acb89zStHpyZ5W9aX
+	 NyEvthEPsGKTPgUdvXXXOyf5Bwy2+ZH4rP5XScE0=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:45 +0000
-Subject: [PATCH v3 12/20] x86/mm: Introduce helper for checking direct map
- 1G page support
+Date: Mon, 30 Nov 2026 17:18:46 +0000
+Subject: [PATCH v3 13/20] x86: mm: use pgtable_level enum in
+ effective_prot_pXd()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-12-456081a8ed0e@arm.com>
+Message-Id: <20261130-dummy_ptxp3-v3-13-456081a8ed0e@arm.com>
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -97,34 +97,33 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>, 
- Sohil Mehta <sohil.mehta@intel.com>
+ linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5614; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=T1W0YK7i91J6z5LawgxlDAhmkPoexZG6y5tpKyymmeA=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/7psBGw9zYSrRhhVN4o+7fSFhmYJD10Stvn
- gvl1raYbU2JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v+wAKCRBt1cPRWsUx
- M31aC/9Jm3sPTNMNzYwaWMoue+FQX/R1B4J5lzh5llPHA+2I+MpTueA5Ots6BFNC2V86sbSRE75
- JwJ+Cc7cf9A9rlYkAR8opdxEpVQwAiMLeR2H2MnNyYUtLnlcZT0oMeNhxLbxjkwXIvEYTbAjUJo
- xV/z6RzAHFBxAm01aj+D7zFjYQbo5ibajrWwxeG27FqHgskAZsu8GdXzfW3RRy4kiOjHPjndSdw
- B6GPalEmQ+pRF+Ctk484FaKCHpFD5tcn+ox1qW89ccmCjU1IWITI++x/ueQArS20BCTZL9coRwK
- 7SMDilkEZYRXgu0SYFvqkUKlOID6JLN/KoNGiI3zGAW1HSlbGEzVTzkhX4MRrPFxD47FMerPqfu
- ToW364pklkVuY8BkP/wzaYy5tI+Vn1abSxEt8N1aZ0pAmtC+V6B12NhybhyHpGJwFIJJMCooKu3
- Dm6w4Xl0TbRPaP5KSNfqMJQBHDwdfLzJvWwelrlXPvapXiXcJ+06hMIiQIH/QGer0YMmI=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2497; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=zghhBXP63HUkMVsnVTW1BBI8m5GQHzJyarBmwmrVkLw=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/7VnPMpwLEqMZ9Po2lV0qQiJlH/TZ1iZL8k
+ ORScNVma8GJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v+wAKCRBt1cPRWsUx
+ M3qxC/46c8KrVwkV7EHubsP+k61RlF2m6yC+Eyjuckq0QP/wHcoCJ8KY7SoATtVmiOODXSUPHBa
+ r5HXSI5y5CeubabXBFRINuy39nfZ7tEsQd2/8+rNwF08GkM9X0VEDCiXzbXj9B0I5yc9RomtTkw
+ ltf9rU7aT0ACOb8plVaB3yL2FJM+y2BowS5M77S2aMGDQhSjCrpW7QcdrHwx3xGV/jVUNKWbIA5
+ rcA5vOXQCN5MTbhdVgRt2yyc62ZpJfOIpa2iKiRRmmwfonmrVDzyXgsXkhFC1zx+w2s4D1LTEZ1
+ h101eOhOmqeZ4xxjvKk30xHjZKeBdq4c/GnzH1UCbSlH3hRkIf08F8fmXDgmmCd9YT7h6nPh2d6
+ ntjND5HvmBwl3flQhf5Z8iceUiSup13GuFBSfYNHPR3q6NLrxcLu/FJXUgyyWq+Ahw9+WBD+s8R
+ czALMXaB026RopI2Alp8eN0vRl4KyqaQBDhc3LPRJZeiiKrIzUiuPShDmpy2hBmN+OyXY=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Rspamd-Queue-Id: 6363CC000B
-X-Stat-Signature: y6zihs1kngp5dqffxcm63irpkrf5dkk6
 X-Rspam-User:
+X-Rspamd-Queue-Id: 80E8DC000C
+X-Stat-Signature: yaq1pxb5qaemf4tyjy9agse3unn1esxj
+X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796059274-991725
-X-HE-Meta: U2FsdGVkX180/ED59UnQNyZu/iQdQpOseY1Rly/VF2cGx2FfN01ArxisELvuENDFAcYoHWUXYSoVoqTOWwOonSg0dfcvsjt1phuexOrUcuG/h01h4/5NxtDubjiy+Npgbq8JRO7zNayAR2Tkt2sjULuXl+Y31u0qUnrTXOIZeCmo0L32rQ7YBsI4whNBIAwlVaC3fZMJhXc3Ml/YAQ3gDOIB+QL11zSgvhrF+WvSGto10wJ7JHJilXpjSSjTyClSUMWTovn5SKmcfNujKuDOJ2mIEKnDqp9TWma3j06ZtV+w8BQPGg9rkNt023YtnIxpbAAEmaPEUNLYamCP/zHDPLB5dytmgeQExr3DNt1leS6P3BY6H3YSJPar+4KMyKSBM2SvNpgDQUOP33O/yLXF53Cn0vNxJXdw/2DJdQbizQ1g0yVrxtwzEp0J6HEHXUcbNE+MhdKOKoj0Xgli9OXNzoxnsg6GvIqPLtH6MGMaktDY2klX3sEUwt4N1soPtAKQfVHnD8dhAiXsEFVG6SG4kBzHvfaOvBz3pWE/GBG5UW99SyhI8RitKMEp91nimK1DDzwjomd0lg0wtLpvC714EgG4fuuyFeDIKxCNc0Q+fruCES4qX7L6Ndn06Mwae+gOq1kLLiSISUp2ANTK4qyEm6aP/1+OorjVaZ0dxWT2K7txgfbBbDDoLrHccuEORlB071R15ZNOUTcUpdTx63EiJRHu1rHWE8BBFQlPTFjvUYplYQmVFLAnqqZ9t5wFaU2ymx/vyVjh3QW/Nplfeer7FdB4WqZIZbWmcTzF4ZXrFBAwMhqF28nudkbHjCvIocMa93ks1+BeCJAyIio9Xj0UV5UomqmtBgpQhMhKhi5XPDdIDkgimoe78p6KjdHq8aDdl7dzU4rbqvmuetvPiw6L0RiFusLfwy3zcRBkx/60+z+/v+boZ9J/vLwE6aS5WJHgQD/EEhfImWsi1BuaBpb
- K7HFAj11
- 5xTicADuKKp3947HopkrMIBtajGPapmmmv+BZdVxy6KhDfuNf3GskdIx+hCjE5s1PeIPn1db2umul0c6ug3C39lmsUmbCMVnwK+8rJ+U8XLyXTopiPSfy8Jc2vCNh1ef1um4coT1PGdwLoIHSbJ5+Rbv8qcXAOEz+oo+f03z0lRnLRnHulGMi7rB0MjxJ/woAiYaPaqT8U4tv7aEOGHYFB6pz/mFYZVRBBQAAfHoJjZlORlvgSEO+2ZOHCCx0N98/sJlTOV4MU12kd5prztsEyZwA6sT4ECLYI/t6vlMoCXqW42Kc6G4MXCWT1Agplze3Y0B75YqRMB2hyd7P5QBKfH4eUoqfdwaLm7lccvBIynX0iIB2E3UFBMPsMGHywg0jv9Flrx4tuFymLcKcCwFbAw1Em6akJ1/kgamHVJumURxyRRJVtrXg+JcPfU6fY5NFYB5P+M198F7cE0IDy32jJI6pj/jgQ7BeASL1i/mOxzBV6xq5kqIIqMrAmsWtMvbRobkmUjfSmjgzdbeBprgjqWBTDQ==
+X-HE-Tag: 1796059283-981276
+X-HE-Meta: U2FsdGVkX19Jis+jZrYOCo1KvmU1gFzSE1yFOuIPgU1zRW9HcqGwtwJRX/x9gWGE4MH2xV0sfUbGycSZ+4nSdzlZfq5XozeS9w/KtT78I4pbpA0aCsWYVrgbsrExTzxm7XVqD2i14QQHrRHlyw20AyF456h+QD39Kg/O1cw/Hbly7En8Hdcvgu4kHxlN0woc3RZ3cmoS0t35Jn1rM5wyT4Gi/xDhLKFU9hic5k+Vzs5sX6MM7xPwW3xZ00e4Z86xQb+qNCxoMPcM+SO06TvMFaeciTq9Zh/sKxF5R3Yoe8VlVhwLKj8wWNjWz7vM/HqY8gBGea+RL/0jkRvI5LruZgm+OeVGhmufnr71j1wMXSDwYKALnGamXA98mguwOv0XtktFnQiUEixD+cYjARkjj/qiPtECxu10V9k74y0BfHFWvBUr6q33lXqHBcmUG4679HbNJwUvWQFQAm6aNUXbTA9gsM7Dy9HBy45qPblSE6ks3/rDoyzib1HseUlTWNxjd3SWRBTOp0ppntehVvfbv+CCL6M6xJwSoJTl+58rpNVWTwXJouK3fUZBF3kVN8fzkUgQCGb3bClTy2a7Q8zw4lw3vBXVzizXSqSO6u4ootiWO+cTyUKpqLvBs2MmscpHWj84ZpgMFjtzSjhZnrfdmWi66iOWUUKbnYVmf1p4BQw5kqww4wpjJvl01hv9+R53WrLHLD8KYaQJX7+O8VeGFijdC2d3dZC1dI+8il9IIX3dYjWdsO/bMfLY0TuEhnZFieCfImSkYebSr5rdKtqJk73NTUrlvASaPUrDkmvd5sccMU9CH1gatLPVMiGXu28MVgsWzfYQM0Tv2NhDEegDxNTFaGaWN2/qIN3ArK8oR/m/wxULhVXC4KuSY8WmJtJTBDS/IKZ9kLLBaOEYHdI3KHh1JqhrqOYUpCDYm92rQ++hkCW0VupuOuxh1JcOsJSbWSfbfuPazG84Gn7JIh7
+ W8xCe4kS
+ 6MBITKMedcOEN6GcFpM3/6dKqoQVB3hD3W4J3UNp850YOHPUN50UGS+1fn+GoxECbe07UEKajaurziSmWaTRhsGl42KWjBMRH6lF6KsjAUpOD96/KiImgocvVF3getIQJG5Cos4km/Lp3t+gWHJ1k8vG5mvcC+ko5AWB+nZYTqn/oUW9fi4FRwfrJIN9ZSp+c2Rffz9xfwT6pi1AbDPDp0ttCYWRhXYZLG20SpBKqKLv4wIDkabpEGAP3IRc1g7BD/TVHzeKwFJvzQ5hI5tELLeSZvBRp4TNW0PqsI/5wIZnLcNk6G1JdxNcgyi634+y3556nP76F9OKLd4LIpH9kDQo1vDZTORhv/gjq1MV2T+NleE5buH3vIqFbIpqzwUKU3J5KArufOJRVFVIFMwje7hghjDYEIJ9eAlzgv7g4LJq/OttZiiEVRE+Es6zTI6ctQAXtVEiog+8WCZOyGI6Vpz4HnrPXkXtr/ZSGtbuayJsTzRQ2wTfUKQUaCDJinGehnbTP3iVXtuM1aQiIPNQrFZ6riWT+GCPPDmcgzEvoVaoI6xqauddK0D9U6yrHBgBJg/5Gnfebt3g3Ss0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,151 +132,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dave Hansen <dave.hansen@linux.intel.com>
+Instead of using hard-coded integers in effective_prot_pXd(), use the
+page-table level enum so that architecture code does not need to know
+the numeric value of each page-table level, while also providing type
+safety.
 
-There is an existing variable (direct_gbpages) that says whether the
-kernel can and should use 1G pages in the direct map. It is driven
-by a bunch of other machinery. At least:
+This also prepares for using generic MM helpers, mm_first_pgtable_level()
+which use symbolic names for page-table levels rather than integers.
 
- 1. Hardware support for 1G pages
- 2. Kconfig support for 1G direct mappings
- 3. Kernel command line overrides
+There should be no functional change.
 
-Most code just checks the 'direct_gbpages' variable itself.  But there
-are cases where 1G mappings are compile-time disabled (via
-X86_DIRECT_GBPAGES) and 'direct_gbpages' is always 0. Unfortunately,
-that constraint is invisible to the compiler.
-
-This opacity has been historically functionally harmless; it only
-leaves a bit of dead code. But, there are plans to tigthen up the
-compile-time checks around folded page table levels. The build will
-break if that dead code appears reachable to the compiler. Making
-the compile-time config visible to the compiler fixes the build.
-
-Add a helper to replace 'direct_gbpages' checks. Check the Kconfig
-option and base CPU support before looking at the variable.
-
-This lets the compiler optimize things better, especially
-collapse_pud_page() where most of the function can now be optimized
-out when the PUD level is folded.
-
-Notes:
-
-Use boot_cpu_has() instead of cpu_feature_enabled(). There's no
-required/disabled features for 1G pages themselves
-(X86_DIRECT_GBPAGES is for kernel mappings only) and the
-static_cpu_has() infrastructure is just gets in the compiler's way.
-
-This makes 64-bit build marginally larger (20 bytes in one compile)
-and 32-bit builds less marginally _smaller_ (~700 bytes).
-
-Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Tested-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Link: https://lore.kernel.org/all/20260902-dummy_ptxp3-v3-15-5d8f5b17c25c@arm.com/ [1]
-Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
+Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 ---
- arch/x86/include/asm/pgtable.h     | 14 ++++++++++++++
- arch/x86/kernel/cpu/common.c       |  2 +-
- arch/x86/kernel/machine_kexec_64.c |  2 +-
- arch/x86/mm/init.c                 |  2 +-
- arch/x86/mm/pat/set_memory.c       |  6 +++---
- 5 files changed, 20 insertions(+), 6 deletions(-)
+ arch/x86/mm/dump_pagetables.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index 000fc6c1ca37c..a277082121878 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -1167,6 +1167,20 @@ static inline int pgd_none(pgd_t pgd)
- #ifndef __ASSEMBLER__
- 
- extern int direct_gbpages;
-+static inline bool direct_gbpages_enabled(void)
-+{
-+	/* Check the direct map config option: */
-+	if (!IS_ENABLED(CONFIG_X86_DIRECT_GBPAGES))
-+		return false;
-+
-+	/* Check the CPU feature: */
-+	if (!boot_cpu_has(X86_FEATURE_GBPAGES))
-+		return false;
-+
-+	/* Check the command-line and early setup variable: */
-+	return direct_gbpages;
-+}
-+
- void init_mem_mapping(void);
- void early_alloc_pgt_buf(void);
- void __init poking_init(void);
-diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 7e4eb704fe704..6e843a68bb46e 100644
---- a/arch/x86/kernel/cpu/common.c
-+++ b/arch/x86/kernel/cpu/common.c
-@@ -2656,7 +2656,7 @@ void __init arch_cpu_finalize_init(void)
- 		 * Right now we don't do that with gbpages because there seems
- 		 * very little benefit for that case.
- 		 */
--		if (!direct_gbpages)
-+		if (!direct_gbpages_enabled())
- 			set_memory_4k((unsigned long)__va(0), 1);
- 	} else {
- 		fpu__init_check_bugs();
-diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
-index c3f4a389992da..0da0e89f2611a 100644
---- a/arch/x86/kernel/machine_kexec_64.c
-+++ b/arch/x86/kernel/machine_kexec_64.c
-@@ -257,7 +257,7 @@ static int init_pgtable(struct kimage *image, unsigned long control_page)
- 		info.kernpg_flag |= _PAGE_ENC;
- 	}
- 
--	if (direct_gbpages)
-+	if (direct_gbpages_enabled())
- 		info.direct_gbpages = true;
- 
- 	for (i = 0; i < nr_pfn_mapped; i++) {
-diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
-index 079f8c7e9e3cd..f0f4a06584c61 100644
---- a/arch/x86/mm/init.c
-+++ b/arch/x86/mm/init.c
-@@ -251,7 +251,7 @@ static void __init probe_page_size_mask(void)
- 		__default_kernel_pte_mask &= ~_PAGE_GLOBAL;
- 
- 	/* Enable 1 GB linear kernel mappings if available: */
--	if (direct_gbpages && boot_cpu_has(X86_FEATURE_GBPAGES)) {
-+	if (direct_gbpages_enabled()) {
- 		printk(KERN_INFO "Using GB pages for direct mapping\n");
- 		page_size_mask |= 1 << PG_LEVEL_1G;
- 	} else {
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index b1d5c5a0ffb41..f27811e6e00bd 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -130,7 +130,7 @@ void arch_report_meminfo(struct seq_file *m)
- 	seq_printf(m, "DirectMap4M:    %8lu kB\n",
- 			direct_pages_count[PG_LEVEL_2M] << 12);
- #endif
--	if (direct_gbpages)
-+	if (direct_gbpages_enabled())
- 		seq_printf(m, "DirectMap1G:    %8lu kB\n",
- 			direct_pages_count[PG_LEVEL_1G] << 20);
+diff --git a/arch/x86/mm/dump_pagetables.c b/arch/x86/mm/dump_pagetables.c
+index 2afa7a23340e9..a18a61e732c3d 100644
+--- a/arch/x86/mm/dump_pagetables.c
++++ b/arch/x86/mm/dump_pagetables.c
+@@ -248,13 +248,13 @@ static void note_wx(struct pg_state *st, unsigned long addr)
+ 		  (void *)st->start_address);
  }
-@@ -1355,7 +1355,7 @@ static int collapse_pud_page(pud_t *pud, unsigned long addr,
- 	pmd_t *pmd, first;
- 	int i;
  
--	if (!direct_gbpages)
-+	if (!direct_gbpages_enabled())
- 		return 0;
+-static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
++static void effective_prot(struct ptdump_state *pt_st, enum pgtable_level level, u64 val)
+ {
+ 	struct pg_state *st = container_of(pt_st, struct pg_state, ptdump);
+ 	pgprotval_t prot = val & PTE_FLAGS_MASK;
+ 	pgprotval_t effective;
  
- 	addr &= PUD_MASK;
-@@ -1737,7 +1737,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
- 	/*
- 	 * Map everything starting from the Gb boundary, possibly with 1G pages
- 	 */
--	while (boot_cpu_has(X86_FEATURE_GBPAGES) && end - start >= PUD_SIZE) {
-+	while (direct_gbpages_enabled() && end - start >= PUD_SIZE) {
- 		set_pud(pud, pud_mkhuge(pfn_pud(cpa->pfn,
- 				   canon_pgprot(pud_pgprot))));
+-	if (level > 0) {
++	if (level > PGTABLE_LEVEL_PGD) {
+ 		pgprotval_t higher_prot = st->prot_levels[level - 1];
+ 
+ 		effective = (higher_prot & prot & (_PAGE_USER | _PAGE_RW)) |
+@@ -268,27 +268,27 @@ static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
+ 
+ static void effective_prot_pte(struct ptdump_state *st, pte_t pte)
+ {
+-	effective_prot(st, 4, pte_val(pte));
++	effective_prot(st, PGTABLE_LEVEL_PTE, pte_val(pte));
+ }
+ 
+ static void effective_prot_pmd(struct ptdump_state *st, pmd_t pmd)
+ {
+-	effective_prot(st, 3, pmd_val(pmd));
++	effective_prot(st, PGTABLE_LEVEL_PMD, pmd_val(pmd));
+ }
+ 
+ static void effective_prot_pud(struct ptdump_state *st, pud_t pud)
+ {
+-	effective_prot(st, 2, pud_val(pud));
++	effective_prot(st, PGTABLE_LEVEL_PUD, pud_val(pud));
+ }
+ 
+ static void effective_prot_p4d(struct ptdump_state *st, p4d_t p4d)
+ {
+-	effective_prot(st, 1, p4d_val(p4d));
++	effective_prot(st, PGTABLE_LEVEL_P4D, p4d_val(p4d));
+ }
+ 
+ static void effective_prot_pgd(struct ptdump_state *st, pgd_t pgd)
+ {
+-	effective_prot(st, 0, pgd_val(pgd));
++	effective_prot(st, PGTABLE_LEVEL_PGD, pgd_val(pgd));
+ }
+ 
  
 
 -- 
