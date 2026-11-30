@@ -1,108 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADE9E606A32F
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 20:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D68A3606A31A
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 20:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=g4NSegjj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8
 Received: by kanga.kvack.org (Postfix)
-	id CCB266B05B2; Mon, 30 Nov 2026 15:35:06 -0500 (EST)
+	id 025856B05B3; Mon, 30 Nov 2026 15:36:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C54C36B05B3; Mon, 30 Nov 2026 15:35:06 -0500 (EST)
+	id EF1CE6B05B4; Mon, 30 Nov 2026 15:36:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B1CBC6B05B4; Mon, 30 Nov 2026 15:35:06 -0500 (EST)
+	id DB9C76B05B5; Mon, 30 Nov 2026 15:36:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7AC326B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:35:06 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B7E3C1A0B3B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:35:05 +0000 (UTC)
-X-FDA: 85492939770.24.4A02B23
-Received: from relay.hostedemail.com (unirelay07 [10.200.18.70])
-	by imf24.hostedemail.com (Postfix) with ESMTP id BDD9B18000E
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:35:03 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	none
+	by kanga.kvack.org (Postfix) with ESMTP id 7793F6B05B3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:36:40 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 216B640C3D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:36:40 +0000 (UTC)
+X-FDA: 85492943760.14.EC0DA56
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 76A4D8000C
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:36:38 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mt8n8RA8;
+	spf=pass (imf02.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796070903;
-	b=FJgGQiTUO/PSz9Qt0+E7VaIbel56bW5DrLnMEiCYRJ8BQXoTzdaCuXtaePVo/HOvaSMNbQ
-	ebJrXyTCqafpLTeYUXytoKTWCIX99ujGJ+sW25qnSpa3OyjfNaYmkdvvMSkttDVmhhHVkK
-	PiepoRIFyWkoowmTbr8uiGTo121SwGE=
+	t=1796070998;
+	b=euoTy1BmdTGYsAPJxgAnatonWdFEsPy+Qkh8DxIu7E17BFYgef/fQ8bVRTQbYGZQhWThL0
+	cXi2NIbVnMJNeIqAzDCLLRgh6tC+MHa7sET2Crko94xK8bBVBO992p+i+dZueq/uztm38/
+	yHd2CZbxd9T4s5vmibVmTtQG9iQMdQw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796070903;
+	s=arc-20220608; t=1796070998;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=j0bXZYLsJmLCKmLEoLChpO4hQnCkxEOpeUb86ZqK5lQ=;
-	b=efVUfsd75/8rvsCeEep0tv1WCEe4azsLn1voACXC4/3liwKw31acSgT5GV1qIWLlxvlQyh
-	x4yYFbDQedJ99XPu6LtMXACouMgdQiueeTwLBEoUpQE0V+FYsgx08tyFj8Wq+ig2Vy2d4y
-	bh37DrvV6ANRDifpylJIsUSKtMgheuA=
+	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
+	b=di3nKBuShKJzlFfS94fo1SC1YkXy6aJiJmdT4GHYPRKeRU/C4dzmFvyKOLIwMWK6uIEqt2
+	+j7G7nD4ZIcaMlCE0cGcNEaO3zR6P+YxlVuKfUGUT1hAJEh52t7G2NLEQL9Ev8+MZL1WQD
+	aZNKyxZ5FREJYqQX8Kfa98nCy/n4ki4=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	none
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0CEB2160C27;
-	Mon, 30 Nov 2026 20:34:59 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 9461819;
-	Mon, 30 Nov 2026 20:34:47 +0000 (UTC)
-Date: Mon, 30 Nov 2026 15:34:46 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Andy Lutomirski" <luto@kernel.org>
-Cc: "Valentin Schneider" <vschneid@redhat.com>, "Linux Kernel Mailing List"
- <linux-kernel@vger.kernel.org>, linux-mm@kvack.org, "the arch/x86
- maintainers" <x86@kernel.org>, "Thomas Gleixner" <tglx@linutronix.de>,
- "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave
- Hansen" <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, "Arnaldo Carvalho de Melo"
- <acme@kernel.org>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Paolo Bonzini"
- <pbonzini@redhat.com>, "Arnd Bergmann" <arnd@arndb.de>, "Frederic
- Weisbecker" <frederic@kernel.org>, "Paul E. McKenney" <paulmck@kernel.org>,
- "Jason Baron" <jbaron@akamai.com>, "Ard Biesheuvel" <ardb@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>, "David S. Miller"
- <davem@davemloft.net>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
- "Joel Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett"
- <josh@joshtriplett.org>, "Boqun Feng" <boqun.feng@gmail.com>, "Uladzislau
- Rezki" <urezki@gmail.com>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Mel Gorman" <mgorman@suse.de>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Masahiro Yamada"
- <masahiroy@kernel.org>, "Han Shen" <shenhan@google.com>, "Rik van Riel"
- <riel@surriel.com>, "Jann Horn" <jannh@google.com>, "Dan Carpenter"
- <dan.carpenter@linaro.org>, "Oleg Nesterov" <oleg@redhat.com>, "Juri Lelli"
- <juri.lelli@redhat.com>, "Clark Williams" <williams@redhat.com>, "Tomas
- Glozar" <tglozar@redhat.com>, "Yair Podemsky" <ypodemsk@redhat.com>,
- "Marcelo Tosatti" <mtosatti@redhat.com>, "Daniel Wagner" <dwagner@suse.de>,
- "Petr Tesarik" <ptesarik@suse.com>, "Shrikanth Hegde"
- <sshegde@linux.ibm.com>, "Dan Beimborn" <Dan.Beimborn@qube-rt.com>, "Pak
- Hung Vincent Chiu" <pak-hung.chiu@qube-rt.com>
-Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
-Message-ID: <20261130153446.56d07d33@gandalf.local.home>
-In-Reply-To: <0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
-	<0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mt8n8RA8;
+	spf=pass (imf02.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 834BA43B84;
+	Mon, 30 Nov 2026 20:36:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968111F000C1;
+	Mon, 30 Nov 2026 20:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070997;
+	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Mt8n8RA8ih9PkFiJASq6adaGp1uaKCuPJoisRv+JU1Wy0M2FMM72V53GSV7MoteUg
+	 lz/Ucaskp0obaEeKjiIRwgLM+q1K/7P/mkhFo/GumeSkzIZb/cHjKIaHERRXqIICa7
+	 UaX3aRCCivj5oxoP0afFk1feJzPM7TV6hDuRqu+r3cqAsiVZlg59i4VnSmTZXSXh6g
+	 bYpzF39cdtSaEdoFv6nY0o0v/GPc6n6KNy96gReJxTfXhZltZ1L8Asxx72NStBSMQ8
+	 yL8dpvwkBTtIc2WSQ8vVSHy0lMPM3FcInu2bNz+F4bYJ4Rffv38DQaSWyE/2Q28Atn
+	 Z9I8IdslHXaHA==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Karl Mehltretter
+ <kmehltretter@gmail.com>
+Cc: peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu,
+ xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
+ Maier <dmnk@google.com>
+Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
+ affinity
+In-Reply-To: <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
+ <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
+ <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13> <awyrCYBrJS-CuBE8@gmail.com>
+ <87ecc2qs9i.ffs@fw13> <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
+Date: Mon, 30 Nov 2026 21:36:33 +0100
+Message-ID: <87bj76qcoe.ffs@fw13>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+L4LcGHOTgyJP+wuzFwiWbz/Ia++H+W8I=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=j0bXZYLsJmLCKmLEoLChpO4hQnCkxEOpeUb86ZqK5lQ=; b=g4NSegjjEB83/Ny6YaKlNCqoqa6C5iTHlnNaxqBUPwrnFC3wyDnUGY3IiZ4vF+d04Z7vPOsB09F5uwF3BWeooO4LAkI8D218zoS72GOqnIAQVX3oM5ukL7muhEsUrb8K1vQ5u/KbIRdRm6o693cD5qu/u1I6UYgiopdayMO+1Uw=
-X-HE-Meta: U2FsdGVkX1/6Igtevuj8pPuDciLV+QsvqFBu5/Oqcuhd7nacdT68It8NNARzF5ZkJHYGUt63VKwdseFf6vl+ZAh84NQGyEWjxPpNCaRxVYF50ORnVu7A4Tmh1nqaZL+g99H7EYSYO4Ob21jFA/yqQrRDA/fmYg9aN5+wSVsYtlXNqhRaJdaplr+8Z7TFAFJfU2Hdg9TV5Fkxh3Y8xfaJXRrDK+Fuzry3Hq41vAyMP4maglHIYpC99+FkKG9Epn+rrWGdmyR0u9GQZCa/wecekG7IBBhoEIgewnN+hQlQPqvN1nMUXZYSuW2J9sYOY6cRvmIvrQCDrlsCRFwihOBF+4Wf3GV59scf
-X-HE-Tag-Orig: 1796070887-364361
+Content-Type: text/plain
 X-Rspam-User:
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: BDD9B18000E
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: ct9h4nqpyb64wihbte3oynq6to13ytg6
-X-HE-Tag: 1796070903-138652
-X-HE-Meta: U2FsdGVkX18vajVZAnlmWXGkv9gmF6NcCUTJdVeVPWGJQ5SkLFCL9TBOhnZ7opI5Qo/8giDUflhlEODICj7M2t96AYgdgLXpTH5L6mDPEMnz7FBwTNJD/wNkeUEpTkSRxo+PGb7/nIu3cQYTxnS/SRHCX35TL484X53wRfoLypAJeLTNKm7nALT49e9e0PvHidBgmBCVt7fBAc1JJ2Yl7ko4h+BTgYjKEcghpV3dKz8tNhqHJBynjj+nZVFlfaYgNKp+PHdVlRWM2K6vB58fUB3xGO0PlLaSN3Jp2U66paEzVMA/7QNmyY2N7A5ED5Cfgwc8MN3mM+Yy1xdxYGnxjKwBUsnZlVM8drNcnfHo+V8cmMXGH6RssFf04r9S6bcGOHFNcxphrGkEVF21V245xxoNddPH/eHz3lz7/UT3SH0zXcUzdzVATCHMYuIj6DGbJ5DqB+LR+pKgZ+uvZoT0xAew+hXtSxM0/DgmH4MFSB0Ek+X5d3u1giq8wTF3BA8Y2vnDNVAB1z8eBmyDGidwHtLmMWQRaWB1keRx481+J0SaPaisPkYg9lobhtiUmVTtKu7umePGvC5lronjaL2OUOPe7INnQAteg8PwaKKFsg/bGpRiwchywADSQZ/2DkGUdTLi5t1is2WbNNTX3KfIcor5RJZ7BIkfAaAxNFvufmOgi9p0ODPJn/plFBtIRiYDL0rUX1nfWZyoXaywABu2sQAb4MeDy279R2oQrxsk8ERKlzBWrC/bIRaZfCINtHf4seAvGkw3bf7CwWDX+NML08AoGCn6l0mnLNSEsAMFvc782VFVMTiGaQNkwzNQusb9/8WQaISZnrDlcuQV7H2dGW1UJvL8nR0hfn2OLZz0yIsCppftWIPcURTvKkLVujnCzsYGoCVUBH76VphaLv2h+VMySFRPs4ioXXabWKbQXCPYZtK/2V8DJlidaxdnLHi57uvgxpQqHESmVezRbW9
- DGhfhvr0
- fx50eVOdO7LLC5X+tqqL+mUkcpaGD080A2TpID4MBlSim6ezijWbZvSlCOBYFd4so7ItI6T8qqr2B3vv/ULP+/mA2h2U1KnpHKKj7OofoWqkDcO+nhLCtROyDqSZ0PmOh+a9709gMXiLOADYRPPHSgBYybTeUo7c8c8gSzH/5G9wD/BBRY5Mz8bq3ACx9WR+g04ov417wuAsIXLpHcgfVx4uQY0qG0m3xezQQ
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 76A4D8000C
+X-Stat-Signature: makfbz9d14zy99upicdmcsife489n81z
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796070998-393741
+X-HE-Meta: U2FsdGVkX18E2bUj5A41esEhMj3TOa2x8zqcgcu6XIeLd8ovus02JhxZHjs75gJw3mgjh8dDch8at88oq78mtMOwJNWH7NFh9A9RG623mKuNhRR/x+kbfbRQxTGFLRFBoqsEozLXWoVR16S0XXHAgfLOGlDbCbbn2mR4SEgu51CZ+UonguiLgFwA8MlTzP73xkMGMCCTv5ZCRfJzthNklXoFFYj2LfxWYlkITHRs3Y1XyGxckxIxX7uDs1Vna6xpicuocoag4F/b7fI4ARkkImLSPLbPqLP59ydIpwEUv4SjrQ41hW9bwKWyPqSMQQTyUeFEl3qr1Y8/nrAw3in9tnFb+oqIIm6GAxnd6jxApKG4wHPkTxeaBH8iVsk0Dj0oH0Rz6hcUk1XfW97I3RiPLLrbvSsekY0/Bw6bWz8Wz2ovOqsMsiiy7qFNyKcRviyiNqInXRC+Bn+DFLQigOqjzrdqpilmvvJmDk755FivJdOZUGlxH1tnIvAwvjTqUCmZ1f7K8YfA96C93iz3DeHuASP0kO4Spq6MF4oZCY98NipvGEpLcqJFFm5z9rge25/Psav1xlQf1KpX38FMpcQWRKKxpYO5JciVCIMoWNICB6iBAYEJLK7yMxAhjsx0lSQkNfOGVUsSr+r/RXWBmZKT+rEZCDEfGU9eehErTZEYo504MOsc4PQJdaKgK3NtjKNZR9DSJNB4zYjGtxaZPaDjgXEz5DR8TkD6+WUPZ3f6ZRDC1BxUP9G2IiudJILhWV+bMIwpWSNDazwQiCVx/+JCmYwN0my6A+oNYqCJ2PmG8hopFUwBwBtGayi+EkRf6MhQbfm2ZWdTjgZGnF14ZDe2K2mxaZ2zAPW+skFCQhvFC9jA79oM+/Ul7H8Few3KA3aUoIZ96xFjFxZd8pziW+K1ha7Q4MerekFv3TqjntKUm6U2rbVcR2FyrGK2f+WHB5WTxqXq6rtAwLLbE/0ff0L
+ LkJuPiYp
+ XYMLzkctvecYrIwSNJqbDgYfxi1wU3fv5c+R6lw+/tW1NiNMo5WrJL0Iv7oiInkngFSBgcfl91BZbNH+ahuxZylLjMNzW/1Mwqf7C70Gqqoa9gh3/yGCc2XcJa8/Kh6pQInH6qcZ3dx9J7z2Qg4aZxqxFA/VIUv3BHZE3R/lTmprXRX8rs010on+ld1VUYmlUEmjxDFNDDNNC2OqBhIKVCi/MmTYgpsI8RAqlWYGjsQxtQutONcQhQyignO1Sw1Rovj2L8FGI/hrKjZBZcan24IlM6UFTxOOQZr4txuGZgBO7fsdACk5W6KxOYAweR7wgmMN8mmnF69sgKYBhDlAtTJgpUS/qRX8xpOX51IloEqHO27VyPR/OY8qOY6CGpCWeRmwjmc60MtkTSuvsWwSSM9Sj98l/lz+EdaYvwl82kKzI5R/c8H1vnCG5JiZyBfH6LvvA4dAtgjFVw5w7DaEs56x/RQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,133 +105,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 11:55:11 -0800
-"Andy Lutomirski" <luto@kernel.org> wrote:
+On Mon, Nov 30 2026 at 13:59, Mathieu Desnoyers wrote:
+> Two small things:
+>
+>   - In the affinity patch, the !CONFIG_SCHED_MM_CID stub of
+>     mm_update_cpus_allowed() has no body: "{ }" is missing. I added it
+>     in my split.
+>
+>   - In this patch, the new comment in the last user branch of
+>     sched_mm_cid_exit() says that sched_mm_cid_after_execve() handles
+>     a stale transit. That function has no such code in this version.
+>     It does not need it: with the hooks in exec_mmap(), a task never
+>     rejoins the old mm. So the last sentence of the comment can go.
 
-> On Fri, Nov 27, 2026, at 12:12 PM, Valentin Schneider wrote:
-> > Christmas comes early this year, here's v10!
-> >  
-> 
-> > Approach
-> > ========
-> >
-> > The heart of this series is the thought that while we cannot remove NOHZ_FULL
-> > CPUs from the list of CPUs targeted by these IPIs, they may not have to execute
-> > the callbacks immediately. Anything that only affects kernelspace can wait
-> > until the next user->kernel transition, providing it can be executed "early
-> > enough" in the entry code as a postponed operation.  
-> 
-> So I had a thought a while ago that I called "exact CT" (exact connection
-> tracing).  Basically the idea was to promote CT from a
-> sort-of-specialized realtime/nohz feature to a core part of the entry and
-> exit path.  I probably sent some emails about it.  The complexity (aside
-> from rearranging a bunch of code) sort of boils down to needing a kind of
-> unfortunate full barrier, and it goes like this:
-> 
-> transition to user mode / quiescent:
-> 
-> we set a percpu [0] quiescent flag saying "I promise that I'm on my way
-> to userspace [1], and I will not access problematic mappings or rely on
-> RCU (or, with your idea) run deferred-pokable code until I transition
-> back".  We need accesses that logically predate this to be logically
-> synchronized with anything remote that reads this flag, so we make it a
-> release.  No big deal, I think.
-> 
-> transition back from user mode / quiescent:
-> 
-> This one is far trickier.  We're going to clear the flag.  But a remote
-> CPU needs to be able to observe that the flag is clear and therefore not
-> IPI us, which (on every architecture I'm familiar) requires smp_mb() or
-> the equivalent.
+Correct. I missed that one.
 
-Note, at least in our use case (and perhaps others), we do not need an
-"exact" moment for not bothering NO_HZ full after it enters user space.
-Heck, RCU needs a few ticks before it will stop bothering a NO_HZ CPU.
+> I also checked your two patches with the Spin model I mentioned in the
+> cover letter. It runs up to 3 tasks on 2 or 3 CPUs, with up to 6
+> possible CPUs. No run found a violation of these:
+>
+>   - The CIDs stay unique and below the number of possible CPUs.
+>   - mm_get_cid() never waits.
+>   - No affinity change is lost.
+>   - The affinity update never reads a freed mm.
+>
+> Without your patches, the model finds the known bugs, the 0x80000000
+> CID among them.
+>
+> The model found one new case with your affinity patch. It needs 4
+> possible CPUs or more. The mm starts in per CPU mode, and pcpu_thrs
+> was computed for the allowed CPUs of its threads. Then:
+>
+>   - A new child gets more allowed CPUs before sched_post_fork().
+>     Another task can do this with sched_setaffinity() on the new pid.
+>     With CLONE_INTO_CGROUP, cpuset_fork() does it with the CPUs of the
+>     target cpuset.
+>   - mm_update_cpus_allowed() skips the child, which is not active yet.
+>   - sched_mm_cid_add_user() adds the child's CPUs to the mm. It drops
+>     the return value of __mm_update_cpus_allowed(), so pcpu_thrs is not
+>     recomputed.
 
-Could we take advantage of that? That is, we do not use smp_mb() until a
-NO_HZ full CPU is fully registered after some time running in user space
-(perhaps way for a RCU synchronization period?). Once a CPU has fully
-registered that a task is running in NO_HZ full, then we can start doing
-more invasive memory synchronizations from other CPUs when it needs to send
-an IPI to this one.
+> pcpu_thrs keeps the value of the smaller mask. So the mm stays in per
+> CPU mode when its user count drops below the threshold of the new
+> mask. Only an affinity change which adds a CPU to the mm recomputes
+> pcpu_thrs later. For example, a process left with 2 threads allowed on
+> 6 CPUs would use CIDs up to 5 instead of 0 and 1. The CIDs stay unique
+> and in bounds.
 
-As NO_HZ tasks tend to not want to ever go into the kernel, we do not care
-if it is expensive when that task returns back from user space.
+Indeed.
 
-> 
-> So I think we clear the quiescent flag and then read the "did anything
-> happen that we need to handle bit".  This could literally be a write,
-> smp_mb(), read, or it could be a CAS (and I haven't really contemplated
-> whether it needs to be a sequentially consistent CAS on architectures
-> (not x86) where this is a real distinction).
-> 
-> And here's why I'm bringing this up.  The unquiesce sequence is kind of
-> expensive (tens of cycles! we used to care about this on syscall
-> return!), but maybe it solves your problem too.  After all, a deferred
-> TLB flush looks a lot like a deferred serializing operation, and those
-> two look at least a little bit like a remote CPU relying on us being
-> RCU-quiescent. (Okay, RCU really is different, since we probably want to
-> increment a *count* of quiescence too, but I think this can be made to
-> fit in.)
-> 
-> And one thing I hate about the current context tracking is that it's sort
-> of glued on and RCU-specific instead of being a real part of the
-> entry/exit sequence.  But maybe it's actually time to change this.
+> This change on top of your affinity patch passes in the model. The
+> selftests give the same results with it:
+>
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -11007,8 +11007,12 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
+>  	/*
+>  	 * Update allowed CPUs to take any affinity change, which happened
+>  	 * before sched_mm_cid_fork() acquired the locks, into account.
+> +	 * Adjust the threshold to a wider set, as mm_update_cpus_allowed()
+> +	 * does.
+>  	 */
+> -	__mm_update_cpus_allowed(mm, &t->cpus_mask);
+> +	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
+> +	    cid_on_cpu(mm->mm_cid.mode))
+> +		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
+>  
+>  	t->mm_cid.active = 1;
+>  	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
+>
+> How do you want to route your patches? You can take them yourself.
+> Or I can carry them in the next version of this series, if you give me
+> your Signed-off-by for them. The selftests would come on top.
 
-+1
+Sure, pick them up and fold the fixes in. Just add a Suggested-by: tglx
+tag. That's good enough.
 
-> 
-> I call my idea "exact" context tracking specifically because I think this
-> stuff should change:
-> 
-> void noinstr __ct_user_enter(enum ctx_state state)
-> {
->         struct context_tracking *ct = this_cpu_ptr(&context_tracking);
->         lockdep_assert_irqs_disabled();
-> 
->         /* Kernel threads aren't supposed to go to userspace */
->         WARN_ON_ONCE(!current->mm);
-> 
->         ^^^^^ excuse me, what is this doing here?
-> 
->         if (!context_tracking_recursion_enter())
->                 return;
-> 
->        ^^^^^^ the x86 and generic code do not have recursion confusion
-> any more
-> 
->         if (__ct_state() != state) {
-> 
-> 
->        ^^^^^ the state transition really should be a foregone conclusion
-> 
->                 if (ct->active) {
-> 
-> In the bad old days of the entry/exit code, we had lots of code paths
-> that didn't really know the state that they were transitioning *from*.
-> These days we keep extremely careful track of exactly what's going on,
-> but CT never got updated.
+Thanks,
 
-Looks like this code could use some TLC!
-
-> 
-> 
-> I would be absolutely delighted to help review this if you write it :)
-> 
-> 
-> [0] We have a weird tradition of actually using per-task flags on the
-> current task for this kind of thing.  This particular use case might
-> require either annoying remote acquisitions of the rq lock or actually
-> using a percpu flag.
-
-This should most definitely be per-cpu flags and not rely on tasks
-themselves.
-
--- Steve
-
-
-> 
-> [1] There's nothing wrong with aborting the transition as long as we
-> still do the reverse transition.
+        tglx
 
 
