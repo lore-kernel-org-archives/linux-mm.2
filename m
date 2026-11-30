@@ -1,112 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C512606A334
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 03:42:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6A44606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 03:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Wi9efE9v
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CpQkzE1r
 Received: by kanga.kvack.org (Postfix)
-	id 3777E6B05B4; Sun, 29 Nov 2026 22:42:17 -0500 (EST)
+	id B0C926B05B2; Sun, 29 Nov 2026 22:54:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 34F0B6B05B5; Sun, 29 Nov 2026 22:42:17 -0500 (EST)
+	id ABD596B05B3; Sun, 29 Nov 2026 22:54:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 28C2B6B05B6; Sun, 29 Nov 2026 22:42:17 -0500 (EST)
+	id 9AC0B6B05B4; Sun, 29 Nov 2026 22:54:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E766D6B05B4
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 22:42:16 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C4CE2140434
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:42:09 +0000 (UTC)
-X-FDA: 85490387178.05.DEED738
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
-	by imf15.hostedemail.com (Postfix) with ESMTP id C5412A0005
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:42:05 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Wi9efE9v;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf15.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.100 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796010128;
-	b=1H2qgd4tTqgoNpmz1NBMAOtetWInINHUATrCD7tSbUbn+Wux7wdI/+BMlWVhAIH1bLRig4
-	fHqEc86pF8lbMmGzITU3pgSKzG7PPZDUg8x0drHJN3X2b8+WVRCxeO3IvZE6cDTcV4o+h/
-	a/6ZPaPuqa57iIuMnzSRjeegl+OVwCU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796010128;
+	by kanga.kvack.org (Postfix) with ESMTP id 6AE196B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 22:54:22 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id CDF011408FC
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:54:21 +0000 (UTC)
+X-FDA: 85490417922.14.DBB7504
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	by imf26.hostedemail.com (Postfix) with ESMTP id C1901140003
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:54:19 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=CpQkzE1r;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf26.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796010859;
+	b=VdWtmSa/1lDthDQwzFVL4rGnUGFg1L3jFtl/156cb4XB5PR59pGxokX05ZQ5OwRdOl3cU3
+	fyrA1r0wclP0rkSCSv/JX8ByRe8/n7ABsFhw2keIs7deJXY07UIywTGp4Yto3bWnlkJ9Jd
+	lM5OM5RHMQsKCxZxGg2yrqjfy9TlH/Y=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796010859;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s6otI8ahxr6fWLXM1cQjry9o38GSpsR133CcK0SNa2Q=;
-	b=NWqCfPMRF643ZTwp2ak+o2DPx/9BXYw1vOGdxMnUWcMn4TrjwCH81Ium0UaZtYV1ZE4g1+
-	ExQo+G+QSB8fIXJAH/DZKnXlB+zYVTn3FLLb69/M2zPlSG8I2FGJfcFSoUFqDX2Id/OO7i
-	En0MC3Eu0PjBCJz4E+kvNxKkSZCiJ+g=
-ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=Wi9efE9v;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf15.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.100 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796010122; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=s6otI8ahxr6fWLXM1cQjry9o38GSpsR133CcK0SNa2Q=;
-	b=Wi9efE9vsstoLQ9Jezyv/hm9GfTT4EzNRdT/zUADD4aCCgG7j7bBBqoK96VD+2RS77LZcDmdACoJtNH82ZQBeOvY8nOViM3SymKM5hFzbMTk3r9A252nZVmRnZ+T9tVkFdeX5XMeBs6TwJEUtdknS+pQy38yhz8vLDKE7VDQWPA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=30;SR=0;TI=SMTPD_---0XFeJH9z_1796010108;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XFeJH9z_1796010108 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 11:41:57 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: tianruidong@linux.alibaba.com
-Cc: catalin.marinas@arm.com,
-	will@kernel.org,
-	rafael@kernel.org,
-	tony.luck@intel.com,
-	guohanjun@huawei.com,
-	mchehab@kernel.org,
-	xueshuai@linux.alibaba.com,
-	tongtiangen@huawei.com,
-	james.morse@arm.com,
-	robin.murphy@arm.com,
-	andreyknvl@gmail.com,
-	dvyukov@google.com,
-	vincenzo.frascino@arm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	ryabinin.a.a@gmail.com,
-	glider@google.com,
-	christophe.leroy@csgroup.eu,
-	aneesh.kumar@kernel.org,
-	naveen.n.rao@linux.ibm.com,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	ashok.raj@oss.qualcomm.com,
-	nikumbh.adi@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	kasan-dev@googlegroups.com
-Subject: Re: [PATCH v15 0/8] arm64: add ARCH_HAS_COPY_MC support
-Date: Mon, 30 Nov 2026 11:41:45 +0800
-Message-ID: <20261130034145.3949645-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260618092124.3901230-1-tianruidong@linux.alibaba.com>
-References: <20260618092124.3901230-1-tianruidong@linux.alibaba.com>
+	bh=ccRdfYKVVf/LhAi8PI5BTmqdIjeXT9PK1vtdM6pdS6g=;
+	b=vos5UImH1uYUR3Ms91odILUDRUm0EUW3q57kZU2ObXIosxxJeBB7c+FTieCqi6WhaJlzMo
+	SFADFh8fepkxOiblMvu4EpijVIzynK8lhwuKyyhSI/zh8wlx8ZlkCbDqBn5ZJb597iJTgc
+	5xpkdlrEhfmLth+EofEi4AAeyVFHnoU=
+ARC-Authentication-Results: i=2;
+	imf26.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=CpQkzE1r;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf26.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4d21051042so645406466b.0
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:54:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796010858; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XnsdjX98X3wsratB/CFuww6ODX6mxFmcvVZsSobpY9W9pswTRHu3s79hCIVX9tmt91
+         I3aclQJcEN4cf80SxGeqBgIhkk3pcEEhCB9q7A1o50qcQnp2htJRRxwWsMzV6LOgsMqN
+         5Yk5heKwcYwiPMgfN9EtWcGKoP71amEf7c5IzapxYu+NbcI0+yG0U/s/AlU1T4LAdnW0
+         x/zRc9RMz7weqjzQXA2+yegBs4fVphsPAtNJSkpAPct2W/z4obEDFZL8G/ib+cuN2P2I
+         anYI3LVuDJL7oLFiFHflYV4/GUqX4AOWdJ8mr0EsE+YPdkweXdv2+JYk8WIG3v/+RyTo
+         8npQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ccRdfYKVVf/LhAi8PI5BTmqdIjeXT9PK1vtdM6pdS6g=;
+        fh=H+ZyYUa8kf7ZbkDfdd6orNnQABjZOugRJrbixOaZjZc=;
+        b=AIFyIhxtx8h3eI8H64zQi2u2LmHbuAu9SGqL1173hfF0cA1p5E90+F47fte9MJQd2V
+         FgbhFb/C2LDyjBS9ceoSgJS8gCKJEv5JA9awOy20SSwPSH3zMxtHUlMnXz1htz7ziejj
+         sXmUympiyPKWEAUun1XFeEYkaH89Zx7aFOsE5KNeHcMIJRHgXK9RRm0vl8XZIiCWLhD0
+         aicqDNpL3nrVB+ULh4tLebf42raPI3+QnpzrdoYosXTdmljmdnbKmuQayRm3fKfFnxJy
+         YPuxKNd4B5k1LQakgoo2F1KOtP7ofSYZW4ebXqZ3k2/s5wzKEh+WoqRnu/V0UrqDzq50
+         tA1A==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796010858; x=1796615658; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ccRdfYKVVf/LhAi8PI5BTmqdIjeXT9PK1vtdM6pdS6g=;
+        b=CpQkzE1rrcGo5CKOLzJvKR0UuDr5kx6udAkb7x+eDF7gXrT1LSOfZoWy1zFKgKpA6w
+         vIzcYVa1OdkQ7D+mDG/ht0MqSydlERrjLMtCcmNP8TykM1oWVBeWjU0BGERl2xh6LQO5
+         iWBZqnaqemlHNVF8QXM7C9LY1zBPLw6k/F86U+8dM5QP0rbeCUdJs6oDE73hYcCG9xzf
+         FRvtfWY94S8RgoRX61HRC0gVwbs0n6vPlT7YdmE3tDCc8JD0qtDhV08yn9b0Ijl2g+Ad
+         7PmRF8Zc00pXmYnOc/xVMiqVpeaBYLf6ACpVuIPsMJgs5lR5q6jFv+P2R/znaUkLDA0J
+         IOqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796010858; x=1796615658;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ccRdfYKVVf/LhAi8PI5BTmqdIjeXT9PK1vtdM6pdS6g=;
+        b=xW+XNgltE1ObKpcdk1FSp2J16RqbqmybiOtC27I2iJclZ/ojOGZV72DCRzFVuLy86O
+         TXasQT0WUxVt8U/VWcgjR7W8IJe52wzfodAgPVzXSC2MLdswcNSZ63DAJrTnIrMLQMMU
+         eb0oHB1z0ruNYIQrP6oTDff1VEa8OMwpcNjRExsD0lN+B+wGBcc0xh3/JGOt6l68nLBW
+         1rT+NElA86JbyL5wpnY7aIT5dcOpKlgQherdn6uIhJIVoEFw74vhTpfXt9O8PUsyF4GT
+         xL4u6I8rduF50hgNE0GTuSpl/jhkTZybBoZX70nsSRUCeenEKm07WEQBDWdpfeK/7Tuc
+         5+Mg==
+X-Forwarded-Encrypted: i=1; AL+hErGFa3TyRc0NxDN9EAMUdP34XZ6vwhRpIeADCGT/cyPcxMofhmGhtMLNnOIjuTxHRu/7EKLRwFif8w==@kvack.org
+X-Gm-Message-State: APuU4Z/h+L+EiUsO1gFXdHsMtkQxEf5UI/CZpqXSeFWslNNiPrp11Amb
+	PsBXk6vr/RmZ8H79ELXszzuivWPwJJTyMAluXM21bK8F9meYuilHgRNx9BTkN1jrnHGc8Sl+tb2
+	voS5Rd6VItgFiaQy0MuKJsGVEETCbvC4=
+X-Gm-Gg: AZFdTZfVuWo6OncGDoSCPj7HUL7hgTTCSe2voQiOgkJSEULSAZhdhvQKq3BfRLmBhx5
+	5oOCRPSyo9oHyBazjCR5V9VuUx6j7/dpoGwJ37jZVWVk9B6ZD5MO2DKeKTfoHCH2tQNfl8jHRzc
+	8Ln+YRKw0M71jvzutiLOB7tEdfJ06WxiLBaDUjN8yiNYRzl0Ysrhl4WIt0T5w1+ecSG35qp6lMW
+	P0LwOJ01wc/jrKZzUP73Orb9YAE9ft2wwjKuZSy5VT8qCWGRmsB0CHmX1f/4mUGkCOuyWqUD+x8
+	raxvjvyOXxsJiNeS7m8JIJBeD1FBHIhB4qmnCV6Fe1uSQWMuT4oj1p5xDJ6G0duolos4F8RbjZV
+	yCJGFMM4xnTqU6u1rj24sAHddfAX5piD3SggGxgqdjdYC26LJq9/DgCzNteoztc9l3A+3zw==
+X-Received: by 2002:a17:907:e98a:b0:c51:9ab1:d1e8 with SMTP id
+ a640c23a62f3a-c519ab1d4ccmr1246381966b.47.1796010858117; Sun, 29 Nov 2026
+ 19:54:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: C5412A0005
-X-Stat-Signature: 38jmqs8oqbsha7oukdqhe8fccajx3n8w
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+References: <20261129143759.96221-1-baohua@kernel.org>
+In-Reply-To: <20261129143759.96221-1-baohua@kernel.org>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Mon, 30 Nov 2026 11:53:41 +0800
+X-Gm-Features: Aa3M54pwG8J59MHNwJyf0ZzVixFghgDMBTfcYL-1qEbRV-hNU5twTCeBjP_W4v0
+Message-ID: <CAMgjq7B9LAmAc5j2x-uAvws9StmT9LjiMbNi=sx1_VfZRXzD4g@mail.gmail.com>
+Subject: Re: [PATCH 0/3] mm/mglru: fix a few reclaim issues
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>
+Cc: akpm@linux-foundation.org, hannes@cmpxchg.org, mhocko@kernel.org, 
+	qi.zheng@linux.dev, shakeel.butt@linux.dev, axelrasmussen@google.com, 
+	yuanchu@google.com, weixugc@google.com, baoquan.he@linux.dev, 
+	baolin.wang@linux.alibaba.com, mason@kernel.org, david@kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, ridong.chen@linux.dev, 
+	yuzhao@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: C1901140003
+X-Stat-Signature: 5k4tp93mk1a5n3kx1wxgswdbs4m3n7iy
 X-Rspam-User:
-X-HE-Tag: 1796010125-165555
-X-HE-Meta: U2FsdGVkX1+jmE+SsZEQh0K4In7e2kb284XmE7zCmSKxFdwyNuUjukkELVsWrp0g40OBSHPbLB0OLNCczHXZQVksnvq4vOwVj3JSnXSQstxM3OsKr3lm9lLx5LjZ1so+a+DJ26QXG8XZS2WJoef0/qvvaYzYSHSxaonwwPvs2YMS5TKtfaZHTnlT2dbELYhEWqhX/ulRHNZwx5I/em94CPHcxb34CKZwmLQ85/+tJqOqQzpUndwSP8EhDtoJwwUPa3N0v0U0f0YfPInmqT84P5OYwq9eBEjapk/ud4IsdZ5U5fY0ItMRhtYe+RWWt2rO+F8w349+EWcQBcByhFugUbRp+ikdVPE+p2r8VOh301lM9qi1G0st/G/TFYlWDLMgVM8ldRBbnabS0NtdUIY1VHRRl+IYpq0RnngAN9YimzGZcIK4S14QC233qvrYNdhsHiq+IfBHTyRVwy3OoiSfvd94Q8Fo6BXXlw/9i8rR9UpJGAYuUIs3I/6ZhowTL4A0EB9+R30MxWZpXciO6wRM/vSM5BI6YuXrdXMP5xak68j6uJSezq3AUWWZNH1G36BqeYl7v/MfmJHlYc1bieN5xYazRIm1Zm/SlsOvPDoOcXlRy0uOgXRR4iP5njpdvIiLT3rhoNEO4ap827AhJ+yw5LvXDM7rdJ1sJ8vwIIuL3FNQyX2HyzEqgYUZjRrQsdBeWuoyfqOjrDZcDHCCZzxbUyU7mDtkLv/k2fpcKD6+bz7jNUkbc4NBHogGpUsg1u8nxMQ8vhspNqG8iZUxDi/0GZsKUZ/6qO8UkQmvyE8L0+S3AXoneGszmlymVoy9hoJ06a19i66nZ2jl7DZ4e11PnnaULf5gTfAWa2LS4wachNfjRtubKs1hPi9c4fnu5TbdrO9FEEUrVcM+adV30ic0GvNHYzzvDi78v2hlIcpOFwVYF/rS7fCZX07wB9VPIWugXirGItzZyzGQF3zJowz
- T1aaB1yC
- U0EoKdO8q+So+CnzzOiWNvO8a76CcoOjZ7ux/ad/B+WjM5K0PradWZmvwnxD3KIoKELpln36KhsY1dGfs0VNodlq5cOM8m4zyE8ca0MMiAIzV2PXBs+8hSh0gS1IrTF/+BnF9rfoPc6lvKCl8pHHKWT+SZyCsG4oHg0Ny6A/Ms3DGaAp4Z3ECofafvagv3zui/X5ztKNnEMczTv6JBHJUfNSeZFIK3GXouARzU0h2W6LFstaBTJWIr/iOSp+N+E0myoWcHnHgHe5iiKiu8zMVV40ruaCU8UpbXsgE88/yDF0gOUAxGfes3/wrE2uS6EFDyxF+knihl15Hu7JBsUGd7tjXxdOy6rOLKQPtDKR2x/RVKloCEH7rsUBwNudmWA+B89i+83po3K+UimaPYGDXlacHumTvOUIl7l8LTjI8bNFg8zzIBjjU9TdbgGicrUfEF3bBLoEXVQXbYiBvjjraJl+07TrEvC3CulAdro6B68y+rsXxgSyvT8cYwy1Yq4u5PMhqml4KjGCPwqpgo+TK+/4FItvq0cyUwyGll429zU6l9Cmj7zU0ekh8UQuKg4i+8+kb6L9f105ONvo=
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796010859-533181
+X-HE-Meta: U2FsdGVkX19y0nee1fSWfbTWgwwH2H2YTnO0yOXGHDfPaihYS7HcXCUvtBbolj9hiQPA1ZDZc7iO0e9NdzMkQAoYBJvNBl0Jm04WigtKYTRjI0Eah0w4ayiaejh/IcnaToVCaW97WG71212KzmOzPxxBmdZH392NyDCQoUV1CP9p7fKlKaWy1ugsTh89zC6IUyqslEc0TZKvuFHyeCIIFavFwVV6RtzPGGisqq9zKwZaV8mqrt/HDCSPIfVwkU8B2/hbhxqzq/Ns4/ZLqr7ILWo3Gom/7mCjLq/9KEdR6h8cRmILNmgCi4XAatBy6GuOkLe57Os5/G9u7LufKmgXEGfEiNFwCplpFZK3XDYzm0bp7WPpVIcGD3nJmbBomJy6ggYIlc0Yh8LxHuUSMYd2lbiv+vxywhmOtd9KNtDwzoyPVsCV/2pFJ87zGG74SSS/q4tWvEn9FVF3Mf2YqNOSwSUSPQsF/EkaEOk9xXyWFazC0wHnFZPpWPcQtDXZuVl5IGcClVgmtF4vw4IZBXGztviz9uFvHHqaVbR+eGAoQ0XXVzbp033R6wbotIic6SlHpdyVfc7wHdebcJ00z2F84WiWbgHHBZzBHG0W0/oSDK2VGebBijjQKf+4zuhrxoBgH2XyHNcv4193ahGs1U6PbGi+zqrbnz2V+PZuYUwS4PL0XzP7bdtrNo27USiv3aGbbUCv364Qu2O3J6T3E0ufj7inMG6HbGbv4rz+42bvj9jMQWt2b5z27FnFhidf4xaHtfcMHroNIKFXcJKoO4qlrqQjEg1ivGsJYk4ATRYOG6mrzw/abmm7mCx1ZMIRrSPdZKigh8q2XrJ8xkgSLlBhPiro0DPaRECLvS8EKfHXLWlbcb8kRalCZau3s5TkPd3T4wF7C1lT2r/O4TLd7OOPQwQZ+QviVPappYlBIakIQv83buSgXA/9cnzN3Du+zQRpDVLCXi5XNuwS9r0BbIR
+ m7urCpR7
+ HLXHNSJWfa3zDI09zTORBWjxOVs/iyeRWts8A1d14T+tdYuYRnP4AFJkOmSzEiLRXrFwnjSkRsu20+RsIHPGpizcfU2sUEapo/5EHqT9i8ewlxG/8luiLc3648u7Efix2iQctr/hhXIdyPHnGuVRxGzbE5xx/3P76BKbSYptXqC4TWAhVOhgRxnMhoGnC5cLfJz21RP61gGqR7Kdge2oaf+Rbc8rEimarO5PZLcG3Qm7rHSslfhI/WAiX+1OSLENRDzy3beBSIthVCHWBq2SrUS3BqkDSXtPJGneaavikN3Ubt1l+DJU9h3LBURQ+XWNcGrpUzTez0fgMq3+WW+AkqIKrtczXvtqLkxt1Xo1dWxcupF2ObDpwXzoSqjNrK0CBBkRjU5nTOX1iHH8WBpOBZ/jHfP0gOgNcVX5y/2ZVEKBXZaVn99YpKYE69cn8eVOVOMpJH1qZfb8w1iY7dOPbExJb5o0drEk5bewvyLn5fnszC/6XRfOAdjP7i1rxNf6mFDaAvXhaKcaz7nF5Qaf3gzolTawlMITkaScVSAUa4WmkxBnor+O452O+A+wW9xZ1bprAGW0ctpUTrzDcOWlO8KS7YZxVQrzNRqod0Org8Tbdd8pj1RbmQARCmUdRI9pEdG9UkJud12iYsaZFlJWknnCvr5XktzFkOYBU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,42 +148,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ruidong,
+On Sun, Nov 29, 2026 at 10:38=E2=80=AFPM Barry Song (Xiaomi) <baohua@kernel=
+.org> wrote:
+>
+> This series contains three MGLRU fixes originally proposed by Chris
+> Mason and passed on to us by David Hildenbrand.
+>
+> The issues addressed are:
+>
+> 1. Reparented folios becoming unreclaimable due to generation accounting
+>    falling outside the parent's [min_seq, max_seq] range.
+> 2. A potential deadlock between reclaim and compaction when isolating
+>    folios.
+> 3. Missing vmpressure notifications for global reclaim on cgroup v1.
+>
+> Kairui and I have reviewed the fixes and made minor adjustments where
+> necessary.
+>
+> The series is based on mm-new.
+>
+> Chris Mason (3):
+>   mm/mglru: count all generations as evictable
+>   mm/mglru: test PG_lru before taking a folio reference
+>   mm/mglru: report root reclaim to memory.pressure_level
+>
+>  mm/vmscan.c | 24 +++++++++++++++++++++---
+>  1 file changed, 21 insertions(+), 3 deletions(-)
 
-On Thu, 18 Jun 2026, Ruidong Tian wrote:
-> This series continues Tong Tiangen's work on arm64 ARCH_HAS_COPY_MC
-> support. We encounter the same problem, and from a forward-looking
-> perspective, large-memory ARM machines will suffer more from this class
-> of issues, which motivates us to push this feature upstream.
+Thanks Barry!
 
-Are you still planning to respin this series?
+These commits are valid bugfixes and in good shape, so:
 
-I would like to help move it forward. Ashok's July 2 comments appear to
-need addressing in the next version:
-
-- Patch 5/9: satisfy the tree-wide caller audit condition attached to
-  Ashok's Reviewed-by for the highpage return value change.
-- Patch 6/9: address the ACPI_APEI_SEA Kconfig dependency, MOPS
-  documentation, build and fixup issues, MTE failure state, and poison
-  queue/offline ordering.
-
-There is also Adi's non-APEI copy_mc_to_kernel() patch:
-
-  https://lore.kernel.org/all/20261028045028.72644-1-nikumbh.adi@gmail.com/
-
-It conflicts with v15, but Adi has offered to rework it on top of your
-series. So far it appears to have only automated review, not maintainer
-acceptance. Would the maintainers prefer non-APEI recovery to remain a
-separate follow-up, or should its requirements be considered in the next
-version of this series?
-
-If you are already preparing v16, I can help with review, the caller
-audit, and build/KUnit coverage. If not, would you be open to me assisting
-with a respin? Any such respin should preserve the original authorship and
-existing tags whose conditions still hold, while major rewrites should
-receive fresh review. The per-version changes and review history should be
-documented in the cover letter.
-
-Best regards,
-Jiangtian
+Acked-by: Kairui Song <kasong@tencent.com>
 
