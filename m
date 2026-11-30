@@ -1,95 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1B56606A31A
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 21:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FB4B606A32E
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 21:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tpKYe1Wf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxbaKPgU
 Received: by kanga.kvack.org (Postfix)
-	id D81E96B05B0; Mon, 30 Nov 2026 16:21:14 -0500 (EST)
+	id B7E406B05B0; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D59AC6B05B1; Mon, 30 Nov 2026 16:21:14 -0500 (EST)
+	id B07616B05B2; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C6F756B05B3; Mon, 30 Nov 2026 16:21:14 -0500 (EST)
+	id 9CF5D6B05B3; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id AE7F76B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:21:14 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3B8F61A0B61
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:21:14 +0000 (UTC)
-X-FDA: 85493056068.13.66E052C
-Received: from mta1.migadu.com (out-206.mta1.migadu.com [95.215.58.206])
-	by imf28.hostedemail.com (Postfix) with ESMTP id CF916C0009
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:21:11 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=tpKYe1Wf;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.206 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 655A06B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:53:03 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id AD40F140C36
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:53:02 +0000 (UTC)
+X-FDA: 85493136204.29.920CF43
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	by imf18.hostedemail.com (Postfix) with ESMTP id E75BE1C0012
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:53:00 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=oxbaKPgU;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.160.48 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796073672;
-	b=rr/Iga3heeT2r9AT3hI6Avz68dvBXktsuYB+q2jO3cp+s4ubC/sypqebcrgKsL1AOFezOu
-	1CoXo3aj93TGY2CNnEE7SUkvNxtcUsrzoi9mnCocEZ8V5wGy5oFasJAFmeLI/SLD+2ycns
-	UqCIpAcBzbjOwC1q3ZCEzmo5Va+tPEQ=
+	t=1796075581;
+	b=L76tJ6NSClNrh2LB+suY8pPuWZdtEwOlKDbAn3m6aDy3O9FYmDte2I5ooo2Lc6Qyrbe8nu
+	R4uyBY7atiLh23XAuSUkymoBCgFntY3JdFDxoakel+rF5ezCJ20iIU63K43dTt+L/T2IDD
+	HzN/yzWcznMfWDc0RnrFTim0NOPlkIk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796073672;
+	s=arc-20220608; t=1796075581;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zvX2XaqDj+OzqL/7VhVoeuON7ye9RW3RArnB5rmWagg=;
-	b=N8rT72TG1UjeLlwDMn12ttitB+QWmnjTk8Gl/bzP9lfKgO/pMSpFLfC91s0a/zAuVSH372
-	yQe0WrEbMihONfyAdirGC7d18LNhIcvT2s1sRWeCWg0r4/rT7l0Qo67AsyvXSEO1/dFeDC
-	/GJFxGghz/Z6vPvpSGh7J2SjXIMfvE0=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=crBbep9JxnWX4DFI4fXcJXfFHAXrJbGX+IDDGSSMoaQ=;
+	b=JI0swFW6TQzfzk2a9NFhfSE6i2fAYgR8KweB4B3Ck+QoKTFh6bIribEefdUekTh3ccBC1z
+	bXUxxAgykgymzsOD+9VKgYjCnCPEwhZ9kpisIU2CHsHN6PHWcaH/LEGBRrB+ppE1kh53II
+	RpPeLSqe+9K8XBFvXlIOCGL3Qn1BuVE=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=tpKYe1Wf;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf28.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.206 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=Fe1EQ0ys6EfbBo6b4hJ/qucjYuDsiGele/zxQIny1kQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796073670; v=1; x=1796678470;
- b=tpKYe1WflZ9q2iYoAG9T6roCJenXV+ROqma5H3xUZHW5G2nYpK+kXKctC3Ni0KILzS6nxl9i
- UQ1FpwWyttHPBKeUVqWxRnGN0t2CvtphL5UfggscD8sv0sJOidO76p/6qvsqonAwdU4tzXsB4bg
- cHDLA7dFegZ8gaw3J4LI3jTs=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 8aa683d52de08d13;
-	Mon, 30 Nov 2026 21:21:09 +0000
-X-Mizu-Trace-ID: 8aa683d52de08d13
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 13:21:04 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, linux-mm@kvack.org
-Subject: Re: [PATCH 8/9] cgroup: don't hold cgroup_mutex for cgroup.kill
-Message-ID: <aw3nKu6wCJqmNZiG@linux.dev>
-References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
- <20261129183524.1052436-9-shakeel.butt@linux.dev>
- <sashiko-outbox-241838@kernel.org>
+	imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=oxbaKPgU;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.160.48 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4a76f0cce5fso4909836fac.2
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:53:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796075580; x=1796680380; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=crBbep9JxnWX4DFI4fXcJXfFHAXrJbGX+IDDGSSMoaQ=;
+        b=oxbaKPgUp6oX4xgfQFxMP2dH0vH+BCXftZ9VPXN9cyVfMLrGjRYE+B/qs1zc8UNpYH
+         favWYa3vPUf6kYkcLIvar0wLW/JJQXq4nRXKAZioL22hlB1MYYBvwGKNFneAvzmSNZph
+         9fTvj4jDQIqhP2Eyxbd4evS9umRJVPVhZhtYGVfDQQn19UiOD/ty6uHYFS2+Z/4cKMdJ
+         z8pDTGkUtF/QRAmMCUm4OZuV6sF6/NTw4/SARLAnGYtCp5/YqM1MsXqpZr//JL31gLnQ
+         EUiBpvUbQ8mdFVe6XHseKV6mvzR2SbV0JhZTXdveDtV1amPsoXv2DAQiu4Cz8gEL8AEF
+         ss3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075580; x=1796680380;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=crBbep9JxnWX4DFI4fXcJXfFHAXrJbGX+IDDGSSMoaQ=;
+        b=cucleZGfp0RTqh1k7uIUuhEp2bjOSnYo/uu2GJe3OL2xb+ogqeWfvabaj2VaHBzZOX
+         C5kJq3dlB2kWGYojcviWt5DpbOIe18S1eX82r3DIXXCAw/4KE3Klqvml5h04oB8vk6Dm
+         GK2IDhL67gZL99vqxMv+e20sai3g0wGsjweYsDRSkf6zeCtx/9AweCsQZd7qjEj2ch4F
+         ZSCh+/hJv1VYXXWivHVdZXG3jcKZyEW/f/MCvx1HDs2uch1FWgrsd3hYZDT0pxHl/zTZ
+         ps2H0i++Vxnb9zkRWf7HAX3CTh/W572WYShMunOLa0f4avaNYXddQ3BZVIYR+modnZ5b
+         XH0g==
+X-Forwarded-Encrypted: i=1; AL+hErHNa65od2dHbMics0M0mfpiFbzH66V763EiBqXGaRtXYtagO9F1ZWtHxcahFZr8q0ejgywhrXFzqA==@kvack.org
+X-Gm-Message-State: APuU4Z/75CxdxQaY+8sRDJRNoNS7iqc/+Qzlkt6CODtsVspL3QPCfVeh
+	F9QDwIB91cqrL+RIWBvQjqxu+mqBxaZPk8BoyKrNZM+sp3p4llqLMdzu
+X-Gm-Gg: AZFdTZeilCmqId9QdFNMJeQjdzJXQLZbOHPKpbtrze5/jh513+gu4PPHB8bloS5ulsa
+	rUXhloEavq4C6cO0odRVcBZ+L32TdhIJnAd9LW/A2dPUTjVtucJrer8GdRCI7Ulv+7tYfz/z2TR
+	z+qgnefaxmdvNLf06rtJWMNh4iWeDjk3GDtMoB2tLPftCVvr9NONgwbdOY4slOmqpB1vsi4kq3W
+	FnkhJgxZM4gPpQPpp3R9+RQkp1kUpfiv0iefgyGcl41TNz69TUyLaHKr9VKxOyGlsgSvgOYOyLD
+	xsAUQmxSiBjLU8k8RVpimA8T/UGmKYogY8DaTt0b6BX0etNTBMIN+6TXgknJ1tO0K0C+IER2Wxx
+	3iAfgAqu4TVmhU6LJgEvZMac+G8OX9VS5f26uKGlx92Qs6WO2pVAt1450ZSHdFyFt9wHW/129lA
+	8nE1j3yJe194V9SYiGJ+3v8kM7RjoS3AkRsd5Vub3D6qSBQfbbBeP7nadWyZINA0VOcCY6ZjwDQ
+	HhL496Wt8yRicW+6aB601+MvHJCHuZuOHDSaigJBgLnq/c6qDltsYZCD5fJwOVElFmxYzZEjvRO
+	Qkr8PqckWAqjcKBeVkn861yvwWnUox1MO90pBxac9giZodGNoDSFm1JjY2Wq
+X-Received: by 2002:a05:6870:20b:b0:4a6:9418:da4e with SMTP id 586e51a60fabf-4bc85bf1952mr34341798fac.60.1796075578978;
+        Mon, 30 Nov 2026 13:52:58 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:53::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc55895b9csm27808096fac.0.2026.11.30.13.52.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 13:52:58 -0800 (PST)
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	Gregory Price <gourry@gourry.net>,
+	Zi Yan <ziy@nvidia.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com
+Subject: [RFC PATCH 0/2] Prevent demotions in memcg limit reclaim when toptier has room
+Date: Mon, 30 Nov 2026 13:52:55 -0800
+Message-ID: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-241838@kernel.org>
-X-Stat-Signature: dre66xt4kghm7osdmwid6asnf7syp96s
-X-Rspamd-Queue-Id: CF916C0009
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 7548izwosugpbnf5sp1431senrkbj79e
 X-Rspam-User:
-X-HE-Tag: 1796073671-190845
-X-HE-Meta: U2FsdGVkX1/CaBfB2V4TM6QtmewIv3Bihbxvu6QdYffBIfvxoDcdjgcWzea0pM9uIi7Y4zOYdY3yh+uxL2+Nx2en/eVgWFh6J8LJnmvCVD7d/M3R0ssfeAgLYTEJF3vuON7zqRcPKOkf8bIdPOIDgoOLg/grdM/m8y1NTQlIXKfcYpl9qWF1ZD4xeTjBiCsfD0PawGItPp8sm83WHuuNW0ypGyC+6jVpfnXSWD5CJWB6AZb3wyV19YWOgv9M8gvD2N6Cye+fOfF0DNwAg1kBA2s0aVJvHK4nHP6eKhUHFjm+Hso1l08bCcldZ4HXuID7kDWpyaPaJUcgY0w4QK4brAsoR3L0OefoRkcsWueE92J9EqmXdY80Jx5+loxjKSAcuXSXQWH1dz8KufwpxxmmGABnxS4FFbPV+R5m83zudWsotGH4A9E0UGsNIeNBl+2by86auxy/Ghzzj7c1Cn0Hb87N/6mBWm9P7vx9WHETUxDaKYMDRqdKLTNG5ah3gqnH9kuE+TNYxF+9WeGU1LCb6apB9uAWFK9/Z0GZqKBEeSFTTVmuFypBNDi2qrhzNPTQXPftmFb2vjmuJ7r5iCWM+8yGZS0gtO1iFiCtDUTfld5+MRNfAF2QAowo4b+MfNelmWm3DwEJJqVrw8iCOXzcJVJLYd9mRSKfqI/DFSmXgXkGDnq7mHuZWSP1bOdQ3bxQ4Is9rAVyaCXs2TkPWb5Rjrff+QFYXIEqp/3Hty7duz0hzJ5LvJd0SZ+BaEFmvnxotWewF7nvYJytggoNZCs7l64VYcTHaauBu8s1FGE8fi0HjT6J8UoK967XF9Ow9f5PfTfE4uFxDqJ/A/2Qo+EDlya/c1T7opP4n/g1Mh/YXES8o2anlv0T6QAlyVmdsl7BEREIQWr4mZQ5FfEviNlkP/YQY4YzOyi3Nk4SGuCRaLM4pJT5V3IAeQYHi1mt6RYM4m+KhQCsc7LK2Cai5tL
- 635nw6Zl
- 6rvJi4BXV5rCxYA1amIRsMNtBFiUjJXFb/HWypHdtCLulZvCJhbtENv1fUnB9rPo+XPEh+LKQj2/qOPmrMEOoLHaFyvaJ19jip4ZL9rzd5Ut1h4vN7e5LAm3nU3ecBrJepJKn/FQtxB785uyxUEq0DfX/WlUQtYfGysrCGYIpQpO6AOuHZzjPKKvHQcKBkTsw4TUNckrbuDeH/8FOsvpuRC55hDpUj8m2qKwo5uS0k1qXOVIr1CD0m8CGhJLN3jCQq8ZvCcytXoacPs6pLCEkmiNq+8mlVL8RXt1vLQlrRytxmFIUfIekH2ZFTdoU2HeTIkHKSW7AUQNjgNy2eXg0v+qODV3ftM5bwKDeJGks7wvcdBek+58whWGthuAJw+2APXLw2OS5zsTgU68e9li85RQZlp1DnbwZvCENmWlPOFBHr0auWkbuWrYWjXDcLTWnl0r5C7UwhCQG5Ju9/0nSJk14rWiAHlr15M+roSq/JQABwgDmSYzr18qD654BdTxySoRRntRlt3R33wLzy0ywaoKUmFB7mq5ucUpENEnjy+lc8DE=
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: E75BE1C0012
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796075580-158493
+X-HE-Meta: U2FsdGVkX1/tQKX6k7pIVVTaIwvTApenDK10WtRZx3wyLsAdgGn/ioflg8ZOl7hppSsZw6zhjcs84eFPiTTMhQIp0t4UU9EpBdPZBP/M7+PE7nMezJq1Cx8EnSRVSpe1D2p9DZAkM3+aE0XPSVHyasSK/gD0oxSMoSM9EcOHIFHWrPU7dST4YWyUaAyll4h2D2RMgpdkQC4cwtzikx5P9jyf5avKuCbj2QBwgWBPiCUrX4G9+lOt1tkU3T/JcvBoQZ5Hyotz/xcjiHh5zqibdrr7Y+35zP6xqjYugACbj9Bq+HaLofyKh4cCFfog4xnpWIa6cgJoHwfGp18y1ZEoI1M9RxtR6sQ7HtUiZhn26EOBD9FQFuBcT2YlBg7VzBmd9QuCMK8TE1cyUpiah1axwPAlvLSXEbeP13GXwzLEeCFY4Mlu8IRoNhmTmVfrtc+hSbaOOw8vd8f+pJgLTyCclSKeVIIaaRM0vIrKcnTgNkqNUu78wTb3Qp1suXw+clxeFVfYlta2v75INpAwzKECKg7KOUn81A17eKRKqf1aYXd6gh62gm+ymyX4ivXV0qaD/dZkjCT9qaxEpvL5uySppOqWS2fbCj+OF4BHPM7G/+NWsoL0ylkMRW42EzveWn0dIUJ6ZqRgHPFi8VUFao65teY6wvbEm5MEF+JWTZaWxZWbulPE0yfoSnR8TL/uMRvOBGuZpWT1/Vzw/tZ7ZTjQLLPcwGEFcwJcNr8ysnsSSJ7J09hGZ8W9auT2lF4UPIBGx936ackgl/YKukfdt/ps28G33dIrawVxvg4sxFAiaOsOUMKtFrJWy+vCoofdFpzIOB+rqupAps5nQ/w8mboosHDpydzIr36mWq/vUBR/BdzGJGEj/GlvjgI3vBq3j+Vz/OR3OLeth+qfchBRTX0MJIjDzG01blE6oNWFla5UuGSgm/4jRFHgSPprK1b+gM2aN/PbxtcgY7SZ2xVxGum
+ 6mHULlHz
+ e5J9+R39KqRKqtItzd8l+cklvtASCIzleSbHQlHU2Izowk8WfWhJyYtIn/8iuh9tsxE3ne+YVl788G+zkLVmV55NWvsPPEuToP4ec1D3gq3m3P4eH6CnteNFhWutjCGfVxrHN0hWgoI8PEbt+e6dQJZG1c7GGOR+twaOoeOO1p5bRDFBHBnyKNYdNUzJ63IEek++9OZPQzirO2D8qt11EHEcu1lxVSk37Wifey8rFEzKkDzJG11D+bTZuj+CB0wxULF72Bi05mqSJLWeFADRPiXyU5lVPzWvxg8KRJ5cbrsmiymfAt7x8plWpvmK58jZLQrSpyv8R4gCNgQcqRWpJIiob9kjRylr838vxTLtwfvlQEf7OUkLrx3/RUvLRyV77KK5hGE6d4KrogSMHc1jjnrp+AcaoopQcNpdGLf755xM/5CtxzZVGK+ZWXAcgn4wHaNG4YQu+5r7jpVsrbzdrU+TzZeB+vivwWu9QekJrIp8p6DGu9BQ6nnKCEWo4T8u4CwL3b0vf9uIiThnOL//ldi531Ota6dgf0g6rUw+QK4nuLhyeiRBduHFj3aW/GzxgntDgPqc9gyxMlpT8LB9x03WhD9K0kZ+9/csm8tADxOTl0viiNZ2PprqA9odkI1LayIaVecvEvZ7oDCMCUMuPgRcJMsM7xOJtuamDbnYhKdqy7eSbAdxnTEVYE7oYUXT+S0KWhS/XBASEg4N27o9yD3V2NEU8lF89efeY7Uawfbuf96Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,50 +138,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 06:36:20PM +0000, sashiko-bot@kernel.org wrote:
-[...]
-> Can a task in a subtree being killed escape SIGKILL if its migration
-> fails before this commit point?
-> 
+On tiered systems, cgroups above their memory limit can still demote and
+count it towards reclaim progress, despite not shrinking the cgroup's
+memory usage. This is so that limit reclaim participates in the
+cross-tier aging pipeline, as explained in
+3f1509c57b1b (Revert "mm/vmscan: never demote for memcg reclaim").
 
-Yes, Tejun reported the same issue. The bug is in css_task_iter and has
-been there since commit 5ee01f1a7343 ("cgroup: fix race between task
-migration and iteration"), so v2 fixes it in a separate patch.
+The revert notes that in the undercommit case where the sum of cgroup
+limits <= toptier memory, "shuffling pages out to lower tiers first to
+reclaim them from there is inefficient".
 
-[...]
-> Does checking only cgrp->nr_subtree_kills miss kills running on an
-> ancestor or a descendant of cgrp?
-> 
-> cgroup_kill() increments nr_subtree_kills only on the top cgroup of the
-> kill.  If an ancestor of cgrp is being killed, cgrp->nr_subtree_kills is
-> 0, so cgroup_enable_threaded(cgrp) succeeds instead of returning -EBUSY
-> while the ancestor's kill walks cgrp.
-> 
+In Meta production, we have seen this on undercommitted hosts and hosts
+where memcg limits add up to more than DRAM, but bursty usage keeps host
+memory well below DRAM capacity for long periods. Caching workloads on
+these hosts saw pgdemote_direct taking up about 80% of pgsteal_direct,
+so only 1 in 5 reclaimed pages actually lowered the memcg's usage.
+NUMA balancing kept promoting the hot demoted pages back, and this led
+the CXL bandwidth to be completely saturated.
 
-This case is fine. cgrp joins the domain of its parent, which is inside
-the ancestor's tree, so any thread that can join cgrp belongs to a
-process that is entirely inside the tree being killed. This needs the
-ancestor to be a valid domain, which v2 makes sure of (see below).
+When there is free space in DRAM, prevent demotions from cgroup limit
+reclaim. The cross-node LRU aging pipeline is still kept moving forward
+through proactive reclaim, kswapd, and direct reclaim when the system is
+also pressured.
 
-> Conversely, in a hierarchy root -> A -> B -> C where B is a thread root
-> (B->dom_cgrp == B, CGRP_THREADED clear) and C is threaded (C->dom_cgrp
-> == B), a kill on B sets B->nr_subtree_kills = 1 while
-> A->nr_subtree_kills is 0.  If A, B, and C are empty,
-> cgroup_enable_threaded(A) passes this check and updates dsct->dom_cgrp
-> for all threaded descendants of A, moving C->dom_cgrp from B to root.  A
-> thread of a process in root can then join C via cgroup.threads and have
-> its whole outside process killed by the ongoing kill of B.
+Running the same caching workload mentioned above on a pool of 50 hosts,
+throughput increased by about 27%.
 
-Yes, this one is real and reproducable. v2 went out before this
-review and still has it. In v3, a switch to threaded will fail with EBUSY
-while the cgroup, or any cgroup below it, is being killed.
+Joshua Hahn (2):
+  mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+  mm/vmscan: don't demote in memcg limit reclaim while the node has room
 
-It also showed a related bug in mainline. After A switches, B is "domain
-invalid", but C can still take threads of outside processes, and
-cgroup.kill of B kills those processes. v3 will add a separate fix that
-refuses cgroup.kill below a threaded cgroup.
+ include/linux/memory-tiers.h | 11 +++++++++++
+ kernel/sched/fair.c          | 28 ----------------------------
+ mm/memory-tiers.c            | 31 +++++++++++++++++++++++++++++++
+ mm/vmscan.c                  |  5 +++++
+ 4 files changed, 47 insertions(+), 28 deletions(-)
 
-I will wait for sashiko review for v2 before sending out the v3 (and maybe
-couple of days). 
+
+base-commit: 9f004372ebeb18fdeb699f9880a0e472df90135b
+-- 
+2.53.1-Meta
 
 
