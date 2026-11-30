@@ -1,101 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36678606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A8AE606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:54:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnX+1GmB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Obk/lsyK
 Received: by kanga.kvack.org (Postfix)
-	id 3F8B16B05B6; Mon, 30 Nov 2026 13:53:03 -0500 (EST)
+	id C61306B05B8; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3A9986B05B7; Mon, 30 Nov 2026 13:53:03 -0500 (EST)
+	id C38FE6B05B9; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 29BFB6B05B8; Mon, 30 Nov 2026 13:53:03 -0500 (EST)
+	id B75696B05BA; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 005DF6B05B6
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:53:02 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7B638A07D7
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:53:02 +0000 (UTC)
-X-FDA: 85492682604.04.83D9385
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8F27A6B05B8
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 22EF140BB4
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:54:34 +0000 (UTC)
+X-FDA: 85492686468.06.611F092
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id CFD53C0009
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:53:00 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YnX+1GmB;
-	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id 6AC5E40008
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:54:32 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Obk/lsyK";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796064780;
-	b=KZ41IXy4zGPO7XEQaWrlUoA8rwWECfkqNTXcyTKUt252Yh21H1sKi46a1j0ha4QKHcMq7H
-	gH6SRtNqE9G7Dn52XSZKKGqrP3pMEXJh5b/fbtDAVaTLRW6RQDifSORAtYftE1UWov6SvY
-	LuUWVFtceHg8MRMnJwFSrgaOl4zlsj8=
+	t=1796064872;
+	b=4xXkwdXgBj2UT0+B4qPrt7i/dDWj90nL6SmOZ4zLkAvKKzCciqyfyx9xXwjambSvGTRniM
+	Ff0IKsxJ7cLRb2tJ95OzqJt7P2hTg+AIwF3jDu1CbfM5qvwUpumW3Crt4LaOkpZTTzBu5x
+	qx4/MOpOQkr4/lOMOjUSjuOvlv2XENk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796064780;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796064872;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8IjyNfsl6UPtZ3gHyHpMOImZ/Gi+un+v7NsaCMgGs88=;
-	b=S1GuZAPEJketw5ATnkdBvIL2oiK3EIylwMLOgXDFzPN5TaWcUQ16f26NdyV+9VqjD0gLZf
-	FwNgKlntzS2iBLWtfJYrp3Sh67pssr3a6C8ECFAzwktNwx9/fZ4yC7dLPYj81eoBBIoA9d
-	8JTXz2CbxQZ2Zfll0ccpNBlTUfND2lY=
+	bh=k59q6gRaMz+akniVC33N1qqOVWU9l802w5K/iR5l9F8=;
+	b=wlRwcKAefMhCf1w8hYGw0wRmERRQ6ELpBZZzVulXYC9w63xvPdpjM+Ab1uMFTJVokgBUEA
+	mjX5n/MfbKhCk/vzzESTT6YBl1mLY5OPWRM/VYPslgNDVokJb8J7AOcQbzB5Ac/WXCptUk
+	kie55lU7aPxSNauvsJFzGOsVFLaj5oo=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YnX+1GmB;
-	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Obk/lsyK";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 60E2060A79;
-	Mon, 30 Nov 2026 18:52:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04DA1F000C1;
-	Mon, 30 Nov 2026 18:52:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D84866021D;
+	Mon, 30 Nov 2026 18:54:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38D31F0089B;
+	Mon, 30 Nov 2026 18:54:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796064779;
-	bh=8IjyNfsl6UPtZ3gHyHpMOImZ/Gi+un+v7NsaCMgGs88=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YnX+1GmBg9Xv3PUUCIw7U+bb7mjtTggoHB2GJfwviAwBnfP+XKtr+5VnPj+UI8riA
-	 1LdMexbiFhcBdtYw3+31jQQO38cZ4+ps8CgjgZb6J9jkcDsRcedjMk1+mKpHF/GVtT
-	 qfbv6ReeSLropQ/fiOlpSRUMUdj4Our/7j+LhS+wF2PTxjLF9O8dmysy5veJJ9LEyx
-	 dgm9YsXydajuzlUMrlhMdqNwx2ZxrrEAhJSV3XJZFTr2q97AXqV8A9J50reTg14uBp
-	 Nr80Zwj9N+9JsxuTbTQdf4NoUTgYZ9D7HoZbucauZL1mizqCLhXUI+LmmsEuPKNLqP
-	 +krin10dFq4jg==
-Date: Mon, 30 Nov 2026 18:52:50 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe <zokeefe@google.com>, 
-	Hugh Dickins <hughd@google.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dev Jain <dev.jain@arm.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Rik van Riel <riel@surriel.com>, 
-	Song Liu <songliubraving@fb.com>, linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] mm/memory: don't allocate in finish_fault() with
- the folio locked
-Message-ID: <aw3Cg8PSkVACPejT@gremlin>
-References: <20261127091344.113688-1-azpijr@gmail.com>
- <20261127091344.113688-4-azpijr@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127091344.113688-4-azpijr@gmail.com>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: CFD53C0009
+	s=k20260515; t=1796064871;
+	bh=k59q6gRaMz+akniVC33N1qqOVWU9l802w5K/iR5l9F8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Obk/lsyKFDSm0iEB7cPgmnAK4xZD7sNLQnnitBUCqzlFq4K/ztyEFAlU1QkqG+5Bl
+	 +6x4AVUD2Iz756Fef5wBy9f3BkvLLGCPJ8exF8I1kLbG+3DIqKMSYDDn4G5LMusvkW
+	 SVIM+qCUHHmmKmq1+TlLDVlSsP2HWSLhYz7tIhNy/GUr1Dj4CNlNdsEXtwmNNPw2Dc
+	 UEeawKeEd/3CCLswyvzwgyl3qEwvG0XWQt+sHorEUV7C3jy2VsEJpEnew4zzUnD+Qh
+	 oz4RMvgXAjXtstF1xoNH/jQctmZ0t3rNfKXe5nvelGBY9mSxXoKcD3nO4Q0840VO0M
+	 hwUjCrmZ9vRdA==
+Message-ID: <sashiko-outbox-241883@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] mm/vmscan: don't give swap to an anon folio that
+ nothing maps
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "David Hildenbrand" <david@kernel.org>
+Cc: "Michal Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Kairui
+ Song" <kasong@tencent.com>, "Nhat Pham" <nphamcs@gmail.com>, "Usama Arif" <usama.arif@linux.dev>, "Hugh
+ Dickins" <hughd@google.com>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org
+In-Reply-To: <20261130182755.666042-5-shakeel.butt@linux.dev>
+References: <20261130182755.666042-1-shakeel.butt@linux.dev>
+ <20261130182755.666042-5-shakeel.butt@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 18:54:30 +0000
+X-Rspamd-Queue-Id: 6AC5E40008
+X-Stat-Signature: 5jdfuc1y8tqdnfmg5x7qkssban9dfmod
 X-Rspam-User:
-X-Stat-Signature: ahp9z7qgbuuqq4q1sk753q4e8nh1ijuf
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796064780-356222
-X-HE-Meta: U2FsdGVkX1+e30B20n19mSookB/RhowR9A3fVF8G6cpa8j8iuqnYhjy1K36y1XFvqHuyBldtpv8I5VewQ+pWo3MTtB+ORbh0jTiuXn9msFzevpGTFYe4Re1mgO9Ks8FWA7BK2L52++xU9VV5uEiKzNqZfW02WiZDPLuvRFcthq8h3pi6Q6Hfpk1cb+CeQE5eb8lkcMWTS8OwYFP/FRY/omTxXa6lvqBfHCAmhWqLIfDes4zlMeEysUosdx6O6lpt4FLSd22uxzAlypI1HPF8o0UNwrmmzwjENemVFEki8uARQXYDCw7W19Ufl7x22Oj2N/ZJ5z0aCRHtFGAB8IOYAjDGRLgXZ8u+VNC7J6JCT5PXhtwT2KIjoKxTW0lveIsp3Yj6pzPVnaY4hf9q4aDPkaziEaAScGlGz62SXkssTxe+LsvrbZgcyL5LQtHG3ZtSWtfWY9PlOD0V3AG8V6cR5MSpWF0C7fNGX8QbRE09bbKewc5mqYrzwdjY6e68WJXW51ApBWxTZcY37PGDVyowf9CS+sAABVQRVOIjpvj6RCItW56tUF4ZFVATR5P65K8vOU0gWpY9JwX5xTd/Ro32O2yC6QMYggi5Zo3tBP53SoOiCY4a410A3d5krKpfAdfXrDR31x7Fj6hUhbQwUCKaRaHid+n2/wmqfnYx2F47IPZtqGeEKxeQfEmQZhG2qGMa4c9DfTGermZjL2lKXgY2gEUJtoMFxv7x3jv4EhR6mZ/5xEEIxsh4tpi7uJNkVEBKli/vpYSe/KlXYZP8lykF1UeCxbQCc1bdpa0HIcHgi33CJvcblHKGcfGDwkdVAesGSeXYmWYnv7PsaIbGPHJ56LwLbbI8EpRsDaDdqB21HOp7PG3QCdNjK6b2NDoUsCu6k2RWH0dP17e/zFmWzmUlc2Q+XR/CbJ6Zk1YdyPwFTjRPj/Z47kR9vUNV5UY+jCGPodP/VRqzOiqaSLjoq9s
- zJ8XqXNa
- BvuDRe7OFJsyrdDb2qDHVWPT1CJHWzhjnsahspZQAbdnByZU/NeXpArEdXZBdXGjHNkJQ1Dir6zohz7cjBEnt6O1N4UEj60nE5lki2obfnXEwsPRKzRc24R3c1nEaME5+LOeqs2uWNSTIsj/xl5ZKNl1bTUtWSZr3ahWWsooJ36IcKMJN8klgxfI0HCIF15JyXw6T+k5ZpYUI42Yf9S3NjgYok1aGwPJ3oa7OBnZviGtseX6ijbHakG8tAY6ckRVclnhpgHaGowv0bKcUPbyM2pPl19annCR9slHSX2WUEUn7ign6qumKw0I3Xcz3ugNRISf2+Q6Ss8sdmPTDKfXGPJqSenLUAiQThegZL1JMbF4vP1FQlQ8aenpsueX+CwbpNFGPA9LFPm0HQbllI9g66RgZkJVqH3uPdfJU/qbJZtdZUyBEEuxYEsAQ3YZbvoBjQ5gfyvAou91qTcP4kLsKag+GTLnfBMvBJfw/HwE+NtnY0xEV0N5UsHVadxe6jNymvkijZhIwqJKW8YURReFr6jXqiCngg+vgkpoiBimsH7GR2xKmkGlWDwq6WG31B49jVRpz
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796064872-795167
+X-HE-Meta: U2FsdGVkX19ziyWCz38y/1OS6+ak+cwo+AM8lWVdkyvIAcTrN+PXrY6elzdhT7M5BFEXWro5Lbf354ZKg3sFBQRJ9rMoyShiy49kTJvD4G/FuLGQCdc/HGH5kKg5+MKHspmJ89NnFhDTmR4xRh1UQuDWWwUmXmu3Iq7N1LSlkY1gNB8FNctt6zrOQD4uGe+NtxQaLeedmnrWaIan0lZBSJJC3GB1hhPgDg8n8cpHe1UhnHvtCi/YFvjNAPQUcTL1D60oS5rghj4ke8nTK8V6XQFc00tJktiCXyLWJ4g15YUfR3n8/JpXSC0vxH/FBkDLJhQlxVKToVjstRXhwbyV8nx4nQJ+waAWXXyzo0dU8z0L3UAq3N6OsNAVt7nVrlqNyyo4gIdKM1qLFvLcP+U2X/fiiELVLRTTdFQdZonkUNWG4HxMxW5aEQu/vZ67JHKSsmOGugXogRstKj+aOWpMBB8IyL3L8l4tgCD4oiaKBPXTLvDW2TEM9fuR+yOXSaJUQGbxjTk5jkyepdqP4DGElh2VnWpsDzeV7gobG3lGM3UhVLPr2jo2BOyKyhec6YHNQI2YzuRs/cAPVF/+JO8jw20z+XY3q6F/6J8XJn/aEOCvnwRfMjWkqknq7ldUmzhI+J7wqM93SeHLMVURifMYWnlGGcv+j1oAix5b3HURKU4bnKKkEA4WhTwulmLCRgE35Rn1k6h4FsJHRnn9L7W38bfxF9SK3BM8sWb0TeaqTbsWwITPlF6IX2oi+KzqV8PTvwtqWYdIhps10vZccnnZ/frYHyVJnf4pUHgUlgafJ6xzlMjDzEzEKM3oNLJcwT/QUBNk/4UgXah9PsDY7qVm4wFqnMNd5EJypkO334thSZxabCEGnXtg66UbHP/cVfd866wUjqgtwB+llBKcnfHM+pvsMb/9nVhJWxGKXLJ/gfOixGlo7YeI5be3U2hkft9wMk6jg/ydmESC471IfbM
+ KVvgvCea
+ zZU3afXxEtmpwhAbXM9iv4Y4mFy9hub8xqr//KRN5bHnB8OMsBDMifgU2HHs36G5+NXDy04T+R2AER2ukGhnQcTUBK7Z9HJKZoWPS8baRpcIGFxgXADL9SGofb9Kqmr7buysoi2SKMKQ4dnSgxxffo0CBpLkqe9IBVM2vdQQ3UmBXRrFuvqeOeILE8D6cEAQUV3cHjcQV0YlN+ciNcVgRdPd5EIdrdRfLz2+4WskCPh2Ub8EWjVfrYjdcmCLCBLFmlybR9Exkzfb7hkNlWHV+gQ2lAVXCCDZxVrB6VYrQenLAs/SNWaGVOaPOPc08AFDestyda7NFSmLmGpcTRyXsX7TZp7+0fswdtRSxmz46xsf4HQZRT3Lp/sEQ230OdisEjw9NMUMeXJzPqt4piKJzc+MyFehFjbxaEVTeWwtm0VYl/c9vo613K7fdbaz8Rkoe+3ekufNaOb2ngXK80Au11gyUTsdLvqVz3ngy7nM5lvd/qjICA2DdwDhDhzM41YODXsAHAHSGUSWhVJRZkiPA+Q4p9Aj9tPwzW/NpBdgJsCMlgObHb53EbUfm2lMVTf95AM/GgnduoJQY6OLPnsWEvrrbmlQt+SSyvYVnXFs1wfDp98xeCnJ8n4qHhQXqOgMqWjLwzFKd8Wh8DzeETYJSxMUgmlxCaYMLv2jp1/2UhjiYE/79zQjWPxiDwnZqcf6zkJV3IqDgwe+kOwJHG5xIbHWOo96xMfqZh0kxdPi8PcBOvH/sD6DWznEBC5ONesBJdS2ZxLaV24edk2LV6waYkuhL0o6Iz0mgmxiC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,105 +97,99 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri, Nov 27, 2026 at 10:12:16AM +0100, Jose A. Perez de Azpillaga wrote:
-> __do_fault() preallocates a page table only when the PMD is empty, so
-> that finish_fault() does not have to allocate one with the folio locked.
-
-This is written in a sort of way, so as to automatically confused,
-whoever reads it, with its comma.
-
-How about:
-
-	__do_fault() tries to avoid page table allocation in finish_fault()
-	by pre-allocating one if the PMD is empty.
-
-	However, it is no longer safe to assume that a page table found
-	here (thus avoiding pre-allocation) remains in place, since < stuff
-	about locks below >
-
-?
-
-> Since retract_page_tables() no longer takes the mmap and VMA locks, the
-> page table can be removed while the fault waits in ->fault().
-> finish_fault() then finds an empty PMD without a preallocated table, and
-> calls pte_alloc() with the folio locked.
->
-> Allocating with __GFP_FS while holding a folio lock can deadlock in
-> reclaim, for example the memcg reclaim deadlock on cgroup v1 described
-> in commit 63f3655f9501 ("mm, memcg: fix reclaim deadlock with
-> writeback").
-
-Do we have to have this example in every commit message? :)) I mean I guess
-fine. I just find cgroup v1 very deprecate-y.
-
->
-> If the folio can't be mapped with a PMD, return VM_FAULT_NOPAGE instead,
-> as we already do when pte_offset_map_lock() fails. The retried fault
-> preallocates the page table before locking the folio.
-
-Is that safe from this race, or does it just mean you could go on a
-VM_FAULT_NOPAGE loop again? Maybe worth mentioning?
-
-It feels like the pre-faulting mechanism is now a sort of best-effort thing
-since it can't now correctly detect if it's necessary or not. Maybe worth a
-comment at the point of pre-allocation saying that?
-
->
-> Fixes: 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap or vma lock")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> ---
-> Changes in v2:
-> - return VM_FAULT_NOPAGE after trying do_set_pmd() (David)
-> - drop the ppc64 sentence, do_set_pmd() is handled on its own now
->
-> v1: https://lore.kernel.org/20261125100058.15200-3-azpijr@gmail.com
->
->  mm/memory.c | 12 ++++++++----
->  1 file changed, 8 insertions(+), 4 deletions(-)
->
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 05d03b32ce52..dd0cb09ba7ef 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -6000,10 +6000,14 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
->  				return ret;
->  		}
->
-> -		if (vmf->prealloc_pte)
-> -			pmd_install(vma->vm_mm, vmf->pmd, &vmf->prealloc_pte);
-> -		else if (unlikely(pte_alloc(vma->vm_mm, vmf->pmd)))
-> -			return VM_FAULT_OOM;
-> +		/*
-> +		 * The page table was removed after __do_fault() found it, so
-> +		 * nothing was preallocated. Allocating with the folio locked
-> +		 * can deadlock in reclaim, so retry the fault instead.
-> +		 */
-
-"Dearest Diary, Today I deadlocked on an allocation and it was the most
-wondrous deadlock evah!11"
-
-Let's maybe deschlop here, e.g.:
-
-		/*
-		 * Page table retraction can happen after we decided there was
-		 * no need to prealloc and the folio is locked, so to avoid
-		 * deadlock against concurrent reclaim, just retry the fault.
-		 */
-
-OK not fewer words but I think clearer :)
-
-> +		if (!vmf->prealloc_pte)
-> +			return VM_FAULT_NOPAGE;
-> +		pmd_install(vma->vm_mm, vmf->pmd, &vmf->prealloc_pte);
->  	}
->
->  	nr_pages = folio_nr_pages(folio);
-> --
-> 2.56.1
->
-
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/vmscan: unadjusted sc->nr_scanned in shrink_folio_list()
+  after folio split
+- [Medium] mm/vmscan: redundant shrink_folio_list() retry in MGLRU
+  evict_folios()
 --
-Cheers, Lorenzo
+
+commit adf73a464f11b1c23175eec0f7510cddfa8d6dc1
+Author: Shakeel Butt <shakeel.butt@linux.dev>
+
+mm/vmscan: don't give swap to an anon folio that nothing maps
+
+This commit skips swap allocation in shrink_folio_list() for unmapped
+anonymous folios that are not in the swap cache, and frees newly allocated
+swap slots if the folio becomes an orphan during the unmap step.
+
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 99cb209797b4b..ddc1584d06eda 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+
+[ ... ]
+
+> @@ -1331,6 +1332,19 @@ static unsigned int shrink_folio_list(struct list_=
+head *folio_list,
+>  				    split_folio_to_list(folio, folio_list))
+>  					goto activate_locked;
+>  			}
+> +			/*
+> +			 * If nothing maps the folio, its last mapping went
+> +			 * away, usually because its process exited, and no page
+> +			 * table or shmem entry refers to it. It is freed when
+> +			 * the last reference goes away. Giving it swap would
+> +			 * only leave it in the swap cache if something else
+> +			 * still holds a reference. KSM can map a KSM folio
+> +			 * again; a later pass swaps it out then. This comes
+> +			 * after the split above, so it also skips an unmapped
+> +			 * first page of a partially mapped folio.
+> +			 */
+> +			if (!folio_mapped(folio))
+> +				goto keep_locked;
+
+[Severity: Medium]
+When split_folio_to_list() splits a partially mapped large folio and its
+first page is unmapped, does jumping to keep_locked overcount
+sc->nr_scanned by nr_pages - 1?
+
+shrink_folio_list() initially adds the full large folio's nr_pages to
+sc->nr_scanned, and each split tail page added to folio_list is counted
+again when the loop pops it.  Jumping to keep_locked skips the post-split
+fixup after the swap allocation block:
+
+mm/vmscan.c:shrink_folio_list() {
+    ...
+		if ((nr_pages > 1) && !folio_test_large(folio)) {
+			sc->nr_scanned -=3D (nr_pages - 1);
+			nr_pages =3D 1;
+		}
+    ...
+}
+
+Inflating sc->nr_scanned skews vmpressure reporting, reclaim throttling
+checks, and kswapd scan targets.
+
+[Severity: Medium]
+Under MGLRU, does jumping to keep_locked before folio_mark_dirty() cause
+evict_folios() to run a second shrink_folio_list() pass on every unmapped
+non-swapcache anonymous folio?
+
+Because unmapping an anonymous folio does not set PG_dirty, returning via
+keep_locked leaves the folio inactive, unmapped, clean, and not under
+writeback.  evict_folios() treats any such folio as one that finished
+writeback while isolated and retries shrink_folio_list() on it before
+move_folios_to_lru() can drop reclaim's reference:
+
+mm/vmscan.c:evict_folios() {
+    ...
+		/* retry folios that may have missed folio_rotate_reclaimable() */
+		if (!skip_retry && !folio_test_active(folio) && !folio_mapped(folio) &&
+		    !folio_test_dirty(folio) && !folio_test_writeback(folio)) {
+			list_move(&folio->lru, &clean);
+			continue;
+		}
+    ...
+}
+
+The retry hits goto keep_locked again without reclaiming the folio and
+counts nr_pages in sc->nr_scanned a second time.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130182755.6660=
+42-1-shakeel.butt@linux.dev?part=3D4
 
