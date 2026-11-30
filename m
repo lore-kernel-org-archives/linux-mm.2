@@ -1,116 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19060606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 05:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75BC8606A33A
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 06:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=ZT4Xb7In
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WpfN03M/
 Received: by kanga.kvack.org (Postfix)
-	id F09B46B05B0; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
+	id 241A76B05B0; Mon, 30 Nov 2026 01:38:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EB80A6B05B1; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
+	id 1F2F46B05B1; Mon, 30 Nov 2026 01:38:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DA78C6B05B2; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
+	id 107F86B05B2; Mon, 30 Nov 2026 01:38:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6E7E26B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id D9C54140815
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:39:21 +0000 (UTC)
-X-FDA: 85490682522.12.61FE88D
-Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 11B62A000C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:39:18 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=ugreen.com header.s=pkvm2402 header.b=ZT4Xb7In;
-	dmarc=pass (policy=none) header.from=ugreen.com;
-	spf=pass (imf15.hostedemail.com: domain of warren.xiong@ugreen.com designates 18.194.254.142 as permitted sender) smtp.mailfrom=warren.xiong@ugreen.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 9BF856B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 01:38:04 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1AA4012082A
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:38:04 +0000 (UTC)
+X-FDA: 85490830488.10.C797120
+Received: from mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 0768B20002
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:38:01 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="WpfN03M/";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf31.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.172 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796017160;
-	b=gSDcapjqwT2DhxWAtClk2mdQVGyMi7iVGVQFHrfM7DVt9abw7/gr0Vhz6vYOt0UhmsjX8q
-	+rt7cLBrXsFWLNyat8ocvagj6F/8vN4nvjv2oaMDPrGTkR2bbfJhB6chaHVgkRaA6aaTSv
-	F+xMbLNtE+2nU+Xbqj+5qrdkzH1QBbs=
+	t=1796020682;
+	b=bDlCB9HK/BJmoFU2A6a2RjMfH7iif+2P5kT8jsz8lzFUVjgVpJMK+kPWiSPYEt4/5V89bP
+	Lr/y8eV2yaowdmxgwgD3J+wQxoZqA0liUa91Kx0wBg/bdsg8gK3ydTJLEzq+9IIEQRv9U4
+	iXVHcPRms1r0IqRyZ2j3bXoofZXc79w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796017160;
+	s=arc-20220608; t=1796020682;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=3KTyYB5xLzpPvCPijBZP4kr2AIBeS4rDqRykNV2fEEM=;
-	b=V/xLXwU8c4ric57H0CUd62rzX+R4furBcjExfmYgnZmVxnr3GVor/v9uYOP+5Re4tHu3t7
-	vfFuUcSdxHJOqvcvXsbyJlaGibcSLsxyxAwrcdpN5IgJC/3+LPb4t+PkJPsUhx6wqeZ0PR
-	F/67W3JhnAhxK+mu/yE7glsV1QbpT04=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=KtlKmd+Nb+QClUKjbFpd75qJCi2+iA4jWtz92WDKyIg=;
+	b=psxzpg4zlqTSdiGBTwvot3u91NYlhR+7RxICVP+uDxV8HCKqGPbs7VIuIyfMsARqtg/VUv
+	pgboo3SCLHwZLmC83z8zaJGpMpP18DgCAijzrYmQ28527gnRuqMUtXscKHamnIy8nrN/E9
+	juvtD7yDDGEGHVSn0zUHJklwVTiX0CQ=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=ugreen.com header.s=pkvm2402 header.b=ZT4Xb7In;
-	dmarc=pass (policy=none) header.from=ugreen.com;
-	spf=pass (imf15.hostedemail.com: domain of warren.xiong@ugreen.com designates 18.194.254.142 as permitted sender) smtp.mailfrom=warren.xiong@ugreen.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ugreen.com;
-	s=pkvm2402; t=1796017110;
-	bh=3KTyYB5xLzpPvCPijBZP4kr2AIBeS4rDqRykNV2fEEM=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=ZT4Xb7InK70aZ5lIO0i8Vkm1bm0AanMLNnSn7nWNmfqxnkIizsCctOdPu8ALbnc2I
-	 U9mHtiGS0M/OJ85ikToiyeDQR1YqgMY8l1dDnVd9PjWwODJjJ9P6bYF6QZZOntjHPq
-	 RSznABygVnjKHl0RxE/GSyLW0f+lgC8DKE9riVhM=
-X-QQ-mid: esmtpgz10t1796017109t2d18e27c
-X-QQ-Originating-IP: AbWcKxE/ZX/xNicK2dk3M3deMNGITP3dMBOEe1MuYbM=
-Received: from ubuntu404.. ( [113.98.201.214])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 13:38:22 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5041811747078848254
-EX-QQ-RecipientCnt: 10
-From: Warren Xiong <warren.xiong@ugreen.com>
-To: akpm@linux-foundation.org,
-	david@kernel.org
-Cc: shuah@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Warren Xiong <warren.xiong@ugreen.com>
-Subject: [PATCH] selftests/mm: check errno for MAP_FIXED_NOREPLACE collisions
-Date: Mon, 30 Nov 2026 13:38:20 +0800
-Message-ID: <AD4070258BC5165A+20261130053820.66354-1-warren.xiong@ugreen.com>
-X-Mailer: git-send-email 2.43.0
+	imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="WpfN03M/";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf31.hostedemail.com: domain of qiliang.yuan@linux.dev designates 95.215.58.172 as permitted sender) smtp.mailfrom=qiliang.yuan@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=1+FVYB5+DU6fEC3lmCkDU2eS/DjfiIzUxM4MzWyH0xs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796020680; v=1; x=1796625480;
+ b=WpfN03M/4HCDlurWIhk37GdSzx4dsIcGtcx+4iRUhJWayb+o1/4Z1z5dZVd7XalqG0K6j/qQ
+ +SrZ5DTmoZ8GjhLwH2V0fcyd/+5WJXL9JCt+ty7AAwHx3P2BfI20Ta3zgzHvX0oWBf403wDYKVf
+ QyHPPrAnrqtCHIjQeNW6B0ks=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 7b79a2873375582a;
+	Mon, 30 Nov 2026 06:38:00 +0000
+X-Mizu-Trace-ID: 7b79a2873375582a
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 30 Nov 2026 01:37:51 -0500
+Subject: [PATCH] mm/memory_hotplug: return early from try_online_node() for
+ online nodes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:ugreen.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MSyoPQEuxKCuJcaRrNAMKt+VDPi5ZTYLXHeYPnK6uULb0J47zyIog6yg
-	AtjdckUnFxfKdvzHkYQFTgaImaJ/s4OFYSRsJ20KoaauUHk8L0QVYgF3ZNP3l6GMV27/Hin
-	44n3YIqquoIlOITu/FFSnKbvK5VftoGeal1IBD7Y97b+Jpn1tFgO5DDukzjeN/PYeubQJ2Z
-	pakXlE8SnoFiG/O8jmzL1S2wTsp1BKXFjQIdk7nyPXv2B3od1srQiMu4QsEtu0Raf7QoqPR
-	Be22BDAlILf8CyQGXPEVOJoHtqY07U95gpgqSFaV3He8lvU0HWMy/lCLTFUzJJO9akYEzwp
-	beppUIFv+xFkRPGoxTWvanSNYj/BAGvr9VdCThp7wEdeu69Mr1kn03wZgVruNfIgHowyUJ9
-	4OHt6se0R0NktNy+JX336DldzLapKXIPibj3RXaRBa0516/2ISZgGvQBe4Dtm+nRvRM2Htf
-	y/fkWMGdScrXbXo37OicYZQv8nwCBxkg/QEH+n2x+ogIZdgl9QlmiiMX8xqR7piMiZ5sH8K
-	GiIu1Q/VRz8EtF3U4t3brrU5aLghMo7jeo5VRC1XRMygahhYIK51SJbu4WXAPxYW8XX5n5L
-	3fzaT+JemOLqu9fbH9peVKzlQlxs208WEzI6aImBS1uxCAVX8II7UxfjHhfmAXldVpTY2RZ
-	KywD4fE6HhZatCpe9O3sLSzncv9dLgCyHyLXRzhWm79INF1NnM2O6rG9wXyidB9iXAYF01D
-	ojedCULQtwwfZyo5LCxPLOXXTmwlGUHA9MN2TdOK/OPOjFkRn8dQk7dbVPPcg67aJR4Js8e
-	jDhrB8M3jw3EWYo0Nt8tMBdTrGXizruXCDxv7RKFklgELA5+yF1Vra8lyXTRvhzeGn9Cfw1
-	u6lai7di0AgR1qMYsEP5x6gUH1etfKyEf7jM5yIt6sQL3zthRtrTRAtbxOxkWXZatW+0DMM
-	1BXuJmTtmNE1Ktu0zDD7Jgk/nKlielOXRYPRFTesVG28Pca80hu99vqGkoMrLVpTwBXt5KP
-	y00qzc7CFp8I0a77h5eGDYeoqpBGY=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
-X-Stat-Signature: rnqahi8xmhgj1eurf95qadcay9nj9z9h
-X-Rspamd-Queue-Id: 11B62A000C
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-feat-memhp-try-online-node-v1-1-b65dd4a9af92@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAL4ZDWsC/x3MQQqDMBAF0KvIrDtgNETSq5QuxPzUAZ1IImIR7
+ 97Q5du8iwqyoNCzuSjjkCJJK8yjoWke9QOWUE1d2zlj+pYjxp1XrPPGe/5y0kUUrCmArfPe2zj
+ 01k5Ugy0jyvnPX+/7/gGIpTCtbAAAAA==
+To: David Hildenbrand <david@kernel.org>, 
+ Oscar Salvador <osalvador@suse.de>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
+X-Stat-Signature: ecue5w15qt75pxqhkppxdgjju1oe1c3h
+X-Rspamd-Queue-Id: 0768B20002
 X-Rspamd-Server: rspam06
 X-Rspam-User:
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796017158-641248
-X-HE-Meta: U2FsdGVkX1/hcs5qhBb8KaxCXk0jBvc6BwRg5EkGh2Hel6v9GgqyT3cyJAvxzjqECPFjDfeYSLc0fqOVev3gBARfRqftMddZ0QYwblBm1VmhwH0AtNmWU9z27cj00suiCfhZR9q6VzaxF/APrjrNH0AoSFqggQiUAClIZE+//ruXuboEip6Drii/2xYmI+dOdMZxzcSjfPlPMS2KtMXlwM8fMv9xzto4AaiTNQTRXX+90j4K3fcFPbgHE7DqnUt5E8Dpu2E3pKyEQeIxbl/6msbqZKX8Vd7qvmxtoX0tgghAnB+bAF0XMk9W7cRU4Nd3c8LP/Z/f7gulqY/cgPEp366esKpl2hdFa9tAiclrMxzpRv7alT2fYwc74J+WJHzCC+JQ6U8w9KQB7xA9Tjs2ZunupbI6cE0Kl80r5thvEjlttukve1cB+ghMBTvP59S7IoyXSFv5GcNymUCZb7msvS6egEyH25tIodnc9J4r2myyrdDRyXIcuz6smhJfmf+c+Paaghrrgu5CyTblFRy/4iu8mw0rUCUE0Ot5ORAsoav3bseOCBixEvB3Uosr6SDf8txrHqcP8PvhhMqRLM2i0T3ZqpvzM1O/xwxyZ9ZI44hZ49Tgam9nRWDP3kslBRlAVKz3Kab0lfAI3aeujiuncgE09MM3QJHNMPRr+fxAQIaigtVHzAZlSFFDuHhhLk+nslhvzyVwub+sbn6ZK3Kdh0QjIRnwucdbH5AtmziVUYI3Jc+D0+2qbaFv0ZBPOzgJQs2ViW2Fs7BvJ81g86S/x5AIZFFrWKVQYVzcTKy0MybtFvnVzqjqYxa3V5Vkd6yNuQ/h9dSnFJOLOdhaT09/667/3egHoyuhyUE8YUUYIDLezm1vk5z5rVx0bVn0bY7uNwd0Mq8WdyTunEAaS4my2seIkf5oo8iDLUfCHfrGy4H4C/BzPNvo3v3kJrpO8NRqCOwI9a/57dEi49+/gga
- 4jbGHWzz
- Es1PdPFev8DTOlkwAfLXSNUBSO+I4yNsUmME17RyB3D7FZ1wr2aVxej213d/cWzcO36dBbthdvyZZ5h8nWM8FJYDc+pBLl8jvGT8PlYgIcvUaiFESA0pzLgbrjLNaDNLAykkmS/LCF7oF87MELAagIDwRchv8yQ8eYtBmpro8M8zowUJqmBUl3Q60A/obNMXOw1f4Gb6UidpWuWIRzvLdh/4YnYf8OUoahn7RPBPW7XiRY5XXirilAybLGxbOVZHChaP38iTsHuHX6KbMbHRhodluZGNilsfVdPvsorW28Ls6ZXjiYX35NdqNz/b/Fapo1FvKopZmzkv852Dz4G3/ICk2EUpEadYxS0O0LJlR2QAj9FJN/5NnQDCe/Yc+FTRy2Z9EVyPNxboDl7hTXngS/LEx1YrVyz44frzKskHxpO+Uq6xFyO5tv3nwG02/Sok9KfbAbv8PnlTI0Pc1Rj6SwKMUCDRb9OXeuGxUmpUMsmxyD8GHYeqr9NyXlOcZdRZQPLBqq6rnDtPYUkphOb6xyT597Cd/a6PKANXSGQ3k1One4TGxJ6CLtB3WnhLnyPR/2XYunbrTXzL6dm7cDMp4ujnbwhk9uGPPiI8MuqTL38ACJd8=
+X-HE-Tag: 1796020681-754571
+X-HE-Meta: U2FsdGVkX1+VF2tKXC2QaPQIzWxI/k2LQyVEUmRRCcR0YAtT26Hlx1f+azMpgWEamxqUlTcST8A4Z8TBaasWgmXHkPewZWkDxjSRm2YKWIV/mwSxKhQICNvigf3KFFoiQWQnPihsh7bUz4ijt5pcPAgodehx1k+c8W3Pd4k44K9qDERC5YytHxOQmwbhToUa1Cc/XdSfJyMwgtFHlsQ0hAhE2NB0oUn8674b0t58dmC0lWqeVJiV4qjiAj7c/xzJAPdGzrJqrX10VYZo8bilU2G2pOIfa8hoXjcUj+Tl9MaH0zK4aqVdC0WGTFbXHf40q8eCS5VZhghR6x3FeMuqCc851njjTAg24Mt7NbrgJWm1LWelCbuvQpOaqL+/hf/jnpAKCm499YvdDg4j8pp7bknGExrO8eGPPANu4xvPJ4XmBhBLNCnG1C0Sn2VamajYfzPhs97R/w2/anfE/2UiM2l6wgOUN6z0yn6gJ7W/9sszSmuT0nj+vH0iIT78SEKrGSXQJX4DAN1/tJzHRNsOC30hDyxI61Bf5JNyVo/BOVVVaC0ON4oFt6BWoBGfHIjDPlCwsT8MOV9XyrpMwDzi3OEHXpoy6QVjSPTIfIMLP+j0l6wm0zGTLxWwibBsNW9rqY8/oI2ltiX2V9vZceNgq2MUdsz0lt3xXLxbtQVZ7Q234l6dyT1OPULyJlu8kn463M4ohu3w0Z6QWhpKTs7mUBg3GyDL2yUi2L/khSy3RjlDZJ0fNqgTYnW959xmVJehhlhWWadv2mHqbA/bz8b7WhEaDHB4hw++lmV/2ljlelTfBKt3l5OCpRsS6vQGWnaZJzuaHCu8+XQLGg/1HjC7uS/tXlRuRBLkW4gfRz0Z8wUIWr+OL6o0bU5qmFT65KcDBvtN0q4KikwOg1o1wJ7aE6yxuOp537IqeDngis6Yyei5CZOhOUmhGXk8+XZJObAmXo69PmXgQsQHAaxX0CU
+ YdxD4ytl
+ XuSGMr2oCQz4bc4yi5jINv/EyOOOzLTzB/V6AfZmNRyByx+3lAiV/xOkpfAX9dburH2XAgbPbY+Tc4owLUsH0rSoBI+3VPG5zXor9GCBFbD2cavN3Mz7GasQorZve4/JLM0pUtm8Nc983nIoVQ4XLND0WyGy47Kl7gba8+EDK4yNtou8WymKiLn0zZZhVjF7nLvG3OjV8PXCZ8cZvKM91UIZp3c37tZ2n9yB+N2IR5GBImsKeetkp1aSAIC6cycrINQqQchvmfyoetn6yJHaNA+FRsGOto+jl1UVSbiNHiidXrwrhM/dBKaUs5LEzoBngP9eCqjhMjBWCt1QCsiGR2x6nRJAjQTbsLY6gCWx+Nvvhx+cm0CJC6yw2Sj8Sv3qE8MxfOI7/alUAnbH1YKd7w/tRFSDvXRIscl3qHYwpS/lafom0Lj08tZFvk7VpzmdCmw8wlw8aoyKTPEvjkATbNqogY4+m0SV23RnF6jmnXf0EmjPMgMB79ZPz2A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,65 +96,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MAP_FIXED_NOREPLACE selftest checks whether overlapping mmap()
-calls fail without verifying the expected EEXIST error.
+cpu_up() calls try_online_node() for the node of every CPU it brings up,
+so that a CPU on a memoryless node that is not online yet gets its node
+onlined first. try_online_node() takes mem_hotplug_lock for write with
+mem_hotplug_begin() before it checks whether the node is online.
 
-Check errno in all four overlapping mapping cases to prevent false
-passes when mmap() fails for unrelated reasons.
+mem_hotplug_lock is a percpu rwsem, and taking it for write waits for an
+RCU grace period unless another writer released it shortly before.
+Bringing a CPU online through sysfs, as done when hot-adding vCPUs to a
+VM, therefore waits for a grace period although the node of the CPU is
+almost always online already.
 
-All nine tests pass on Linux 7.0.0-31-generic (x86_64). Injecting
-ENOMEM with strace into each of the four overlapping mmap() calls
-independently results in exit status 0 before the change and 1
-afterwards.
+Check node_online() before taking the lock. A node with present CPUs is
+never offlined, see try_offline_node(), so the node of the CPU being
+brought up cannot go offline concurrently.
 
-ChatGPT assisted with the analysis, code changes and test design.
+Onlining CPUs of a 32-vCPU VM through sysfs, base and patched kernels
+alternating over 4 rounds of 5 runs, median of the 20 runs and
+interquartile range in parentheses; "single" onlines one CPU 0.3 s after
+taking it offline, "16 in a row" onlines CPUs 16-31 back to back:
 
-Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
+  case                 before (ms)           after (ms)   change
+  single          24.8 (24.2-25.9)     16.7 (15.9-17.3)     -33%
+  16 in a row  143.1 (139.8-147.2)  130.0 (127.3-133.7)      -9%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- tools/testing/selftests/mm/map_fixed_noreplace.c | 8 ++++++++
+ mm/memory_hotplug.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/tools/testing/selftests/mm/map_fixed_noreplace.c b/tools/testing/selftests/mm/map_fixed_noreplace.c
-index 11241edde..e9bb3ce94 100644
---- a/tools/testing/selftests/mm/map_fixed_noreplace.c
-+++ b/tools/testing/selftests/mm/map_fixed_noreplace.c
-@@ -95,6 +95,8 @@ int main(void)
- 		dump_maps();
- 		ksft_exit_fail_msg("Error:1: mmap() succeeded when it shouldn't have\n");
- 	}
-+	if (errno != EEXIST)
-+		ksft_exit_fail_msg("Error:1: expected EEXIST, got %d\n", errno);
- 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
- 	ksft_test_result_pass("Second mmap() 5*PAGE_SIZE at base\n");
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index 944ea6fd88562..eb50d6e0fe48d 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -1299,6 +1299,14 @@ int try_online_node(int nid)
+ {
+ 	int ret;
  
-@@ -114,6 +116,8 @@ int main(void)
- 		dump_maps();
- 		ksft_exit_fail_msg("Error:2: mmap() succeeded when it shouldn't have\n");
- 	}
-+	if (errno != EEXIST)
-+		ksft_exit_fail_msg("Error:2: expected EEXIST, got %d\n", errno);
- 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
- 	ksft_test_result_pass("mmap() 2*PAGE_SIZE at base+PAGE_SIZE\n");
- 
-@@ -132,6 +136,8 @@ int main(void)
- 		dump_maps();
- 		ksft_exit_fail_msg("Error:3: mmap() succeeded when it shouldn't have\n");
- 	}
-+	if (errno != EEXIST)
-+		ksft_exit_fail_msg("Error:3: expected EEXIST, got %d\n", errno);
- 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
- 	ksft_test_result_pass("mmap() 2*PAGE_SIZE  at base+(3*PAGE_SIZE)\n");
- 
-@@ -150,6 +156,8 @@ int main(void)
- 		dump_maps();
- 		ksft_exit_fail_msg("Error:4: mmap() succeeded when it shouldn't have\n");
- 	}
-+	if (errno != EEXIST)
-+		ksft_exit_fail_msg("Error:4: expected EEXIST, got %d\n", errno);
- 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
- 	ksft_test_result_pass("mmap() 2*PAGE_SIZE bytes at base\n");
- 
++	/*
++	 * A node with present CPUs is never offlined, see try_offline_node().
++	 * Skip mem_hotplug_begin(), which waits for an RCU grace period, when
++	 * the node is already online.
++	 */
++	if (node_online(nid))
++		return 0;
++
+ 	mem_hotplug_begin();
+ 	ret =  __try_online_node(nid, true);
+ 	mem_hotplug_done();
+
+---
+base-commit: 2fffa854b7babdaf17e9722636015dacd205039f
+change-id: 20261130-feat-memhp-try-online-node-469994f7344c
+
+Best regards,
 -- 
-2.43.0
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
 
