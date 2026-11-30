@@ -1,93 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BC1A606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:14:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ABABD606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/6sA+EQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvpP699p
 Received: by kanga.kvack.org (Postfix)
-	id CA2536B05B2; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
+	id 9E8076B05B0; Mon, 30 Nov 2026 11:15:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C7B186B05B3; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
+	id 9C01D6B05B4; Mon, 30 Nov 2026 11:15:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BB7CD6B05B4; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
+	id 8B07F6B05B7; Mon, 30 Nov 2026 11:15:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 99A776B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:14:23 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 30796C0B31
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:14:23 +0000 (UTC)
-X-FDA: 85492282806.20.450B79F
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5EC866B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:15:55 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id DCD26409C4
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:15:54 +0000 (UTC)
+X-FDA: 85492286628.08.FAD7641
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 1EF1640006
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:14:19 +0000 (UTC)
+	by imf07.hostedemail.com (Postfix) with ESMTP id D4BDD4000A
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:15:52 +0000 (UTC)
 Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/6sA+EQ";
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KvpP699p;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796055260;
-	b=R6GZkBS6fY1z/C478rba8GVTSyb/JlALOA8NIH0NJBG9gZmJPRMdEEPtP7OLfdEk2utjt8
-	2XtbMIm9rLUcOp6jeGrjupTtnnk2MUpujPqNP7vLaVGQQ6Gwlb6Nqb1NQWfhT1jY84kEsT
-	mfIk+lRcoiUn32lJ7vlMXOiv9Yik2qs=
+	t=1796055353;
+	b=p7qzrTO0ZXy1Tf5txSHrdsNzLFGKtvBm4TitgUos2MAg9tR+7uXO2BECmMq9zUn01/5pjq
+	1PCBbU6pWGCCRaoxkF4UCqZftbkTYw+4kUB65S5oKBDLXtycpgK2X7x3nmO/mJn6HL2YzG
+	R7uk1D+fG1nr0lWJV8BVFMU/UdXHTQs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796055260;
+	s=arc-20220608; t=1796055353;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=n3yPeXd+yzKvrZQwxUiV+J1BaKn0evyxllHIREv/7P0=;
-	b=4u1KWmO3xHyixg7QQ9G7BIENj7qkTZrKsgChnEEPaXa44qhz8pOAlsd+msE8denzQ8Y72e
-	iH5M3x42n6Meti4GyakhuYLhqONZ3V+B+EsajQ71puSozMsARWpza6KSWANYxEKhluYuWG
-	RI3Nnj1aHx6PJ0GnFe5SIn6t3R4RXn0=
+	bh=AH89oo5cI1RclbtBTjnKu/NYeJ2Nb6ZvSemQKppNlv0=;
+	b=pgD72hHPycDDcPMamdzXwQ/37UiIgfw2QeTvNpLP5Fp3vXeeEunxk06VmodZjkKkTzPaiZ
+	T8mrt/GeQU1TT3lgCKhSk9Uutv104PTYay4fI9A/lCFFGWlWnNjlVs3u/ykEgv9xf+QLFa
+	knLyRiKP3kG5pIQ+Vgu+6nA1hEugsm0=
 ARC-Authentication-Results: i=1;
 	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/6sA+EQ";
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KvpP699p;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4BAF14115D;
-	Mon, 30 Nov 2026 16:14:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C42C41F00926;
-	Mon, 30 Nov 2026 16:14:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0D2374177F
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:15:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6321F00932
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:15:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055258;
-	bh=n3yPeXd+yzKvrZQwxUiV+J1BaKn0evyxllHIREv/7P0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z/6sA+EQ76u3aVIgAg8efdEsZIkwZ9jB8Cq63QcGNlgceIc/xZhGveWvD5Ogk79AG
-	 X/g9TNjL8V1f3IEyWzRVidKVRhIfmCfGgEPND0KusQ9zTWRBNbVTqh5MHcoTnylrIm
-	 P+UxbvzJeI9yNfqPxtRaGS/eOoVn7KoyPrh1/aqcZFi5KIAbJjscZdV4bWnfeYvvbs
-	 vG3EFOxHFXk/Xo2B86K+3GoCMV7+NNwsgsTMFw/zO6j/aEFAj9p/MXINSYcxuGNZ26
-	 YxwBluVkF7zbYcBk7kSS0FjlMuO9Rlr+kgM2PYhB6pz6ir3G5GJ8uGxGhVAK1K6gH5
-	 ilsJ+BTuiGMzg==
-Date: Mon, 30 Nov 2026 17:14:14 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: me@amir.fyi, Andrew Morton <akpm@linux-foundation.org>, 
-	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-mm@kvack.org, 
-	Muchun Song <muchun.song@linux.dev>, netdev@vger.kernel.org
-Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below
- low_limit
-Message-ID: <20261130-parklandschaft-barhocker-riefen-42cadc405795@brauner>
-References: <20261123-mm-hash-low-limit-v1-1-8a803aa8ac70@amir.fyi>
- <awgtymEawotNXV8f@kernel.org>
+	s=k20260515; t=1796055351;
+	bh=AH89oo5cI1RclbtBTjnKu/NYeJ2Nb6ZvSemQKppNlv0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KvpP699pb478bmhHLMD+LeCzztt+5nPGUOgGgZtH1uPXjF1LnA2PkY/+0uhTXsl4x
+	 +Z9t+ZuKhKXWgbMo2gknIGsjvlpA+3DQvZewQkV9B0I9G0II9sMPSDGjCFQkRNUicb
+	 aBr+UtfXQmGRH4OOpuNg3xPIM80fh7lhu70vSkQX3HFFXFg4B+gTl4JeZIBuTMUwC4
+	 D9xOQxEKmj+wEyN12VJrYYPmrrMAx4ula2XMow4PNelMlSYkh3kyO3+qxQ8NrcH6pQ
+	 h2yrezFSXOKgdha+GiqcEuT+gThLNNU6x1ddWd6/y7Bst/JdcT1CaSIrFOCltrdoqC
+	 VGohmp/VFSAWQ==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c50aaad19fbso1150231566b.0
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:15:51 -0800 (PST)
+X-Gm-Message-State: APuU4Z+X9eh+kZzCA/lzs4lk0fmD+E3AubSiIKlm2zKJAlwplfFyjFHe
+	FQsW62s4vgGjk7wzfHDI7Nb8Jgxf5iA3QtJ/otpGLt+jE/TtC7cG/3A5xPvooWXVmeNUGRJytKr
+	QsNdtMpAOfrDvg/sZsarDDchQppgady22kJrCwmP7gw==
+X-Received: by 2002:a17:906:cb83:b0:c46:645f:cedc with SMTP id
+ a640c23a62f3a-c513aada3bcmr2146930266b.46.1796055350646; Mon, 30 Nov 2026
+ 08:15:50 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <awgtymEawotNXV8f@kernel.org>
-X-Stat-Signature: f3xdky668kqxj11f7kf7g31eehsxa5ci
-X-Rspamd-Queue-Id: 1EF1640006
+References: <cover.1795439990.git.lianux.mm@gmail.com> <227a1e9b7213652ee5eca947d2f1c3da88462dde.1795439990.git.lianux.mm@gmail.com>
+In-Reply-To: <227a1e9b7213652ee5eca947d2f1c3da88462dde.1795439990.git.lianux.mm@gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Mon, 30 Nov 2026 08:15:38 -0800
+X-Gmail-Original-Message-ID: <CACePvbU+rUmogkPu0VXihaS_7dovftuto8wGYad8RvPXCDCo=g@mail.gmail.com>
+X-Gm-Features: Aa3M54olEE8-c7mW1si96jVBgzN32bXsF8TAE6WhxAOUbmfkK5535YfoIg8loxc
+Message-ID: <CACePvbU+rUmogkPu0VXihaS_7dovftuto8wGYad8RvPXCDCo=g@mail.gmail.com>
+Subject: Re: [PATCH v5 16/19] mm/swap: reuse per-CPU queue readers across
+ priority changes
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
+	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: ds8cr97e7manikik4qwsc8taspn65fer
+X-Rspamd-Queue-Id: D4BDD4000A
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Rspamd-Server: rspam03
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796055259-962313
-X-HE-Meta: U2FsdGVkX1+eEB5RkftevW+W5Kle6AbnGmsTBXwurlgjNthrAglB/4zhbbpUlj1V5xTrkbuvYzHTBkKZgu9x5FZH8OdPNpanzRQIe3AlBbk5MQN4kMqKHfPyjACLMYh9c7xb9yuKypeIUZ5XPJf1i6+pszxd8remdam3nbQXHOw9Vw42qWTgecrdQUgRCaTuSOphlZYOkaAJb0J3nkyHieYh4batdvo2wMn6Zm8XR+MpwS4kw/RnAY7uxzy6NwskVs/AlmMc5/XGKX9wikjQv/S9U+rDxvakPEWGkZ5wnhr8dsjzfa62BrusNRJJTScctIowj4+Af6+3g6j5GgeKE9zSd/Ax7nsO7R9IRGeQVMSBKli1YB+IMMC8tYgZPm3vfGS6KuT9tXfGTK2aJhAGm24ZAmn5OyJZ6Hm0c571StgN3xmN7bgw5HgHtp/7k00YWQV24A6w/Q1KZL/B/B89KKDuhCH+xCfGkOKnZ9qxtBMLMlir7uZGpzg6xv5lOr1P+ie55V2FCeL56Qz9qxuJAxZMV8Gxao7/lF6WcrqM8gmvNjunQpK31cUuEEWOa+Ut1lXjb2EfqzBCNCjF8phFZq9BPfLfeq//VbjQbpfR9WllEJABJ+uhaxkjGU9oaEht4LZHT/1VfX4W+4vjLd/wTpt8LP0St5Q4++Nz4GSOMVGHOaHE/d1vGucyp4tyY8uJJPsa7DyoI5rKKuq6MOr+lCPaHpiY8J5TlnZouQoGxbDQm17mPicTx1GuoGAc+c5FF5Y2Bg/H4pe5fjQiG44FmItONiSdaxFPgyZduOnYP/OWX9694Jnr/qCaQ7BvEx2FH10Lw/vPmSmIGJYLbRqNIobLiPHbZvgR1bbc8q3uzkFLeajEYRi806p7Acd1iUq7KOP2eHevOviG0rr0e+KLF9X93PmWbkqJwjO9DdAg3+NUHScfvn4v3Fa+/40aALi9ie96UKFQMUOONl7l1vd
- az09C2dY
- hiVVAZFxn9u2X7hxvaGTHVlpk0BuiO8qh381xjmRBfCKNnxqc5H52NtJUkCK0IFe6u5hJXRZ+ynbEk6PxulzwmbWxw4QAFTwt79NfDGHIv/aQq0fVs1FOkB16LD0Bs9sYfyEZFmNKL/MUgZI0TCPc2IOOrpNmqpuxaNCgcyDt++vR8YJdcJiQY86dJcSIkVn4uPNujcNftY1BIk0CztHac5Xsr8nOfnQeXJyMH+Mq9Z9KHJtKF76+pTAgTXUR4euQm3ndzaBMeyZucIYzNjrLNTPOYvN8BvUOYGx0+cGcS8fFzzu+MeLygGexnjotzurcS4lNNlulnZRummfR/azydV4rfx6oBNzFHWoDhOe0q9h8fkjM1v/XyIETi3Z84UoyxCHDk6f7bQUp+nHoaJEUvJrB28vhgXrom2pNyG1UB8eP3ZtDaarRIWpikpkQZVYDtyBfj7OSjFWFTo1mkJJTHvS/OZmr1UNI71UgI21FP2Ff4pKe1TvrI+sqbFUufQtNynP/6C37pxWoQb73DdRLz5CG7jweBWjVyQrpDQ7j1JLHDsUwTCJogp0BByonGIMRpghT
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796055352-776989
+X-HE-Meta: U2FsdGVkX18hAcFDmYEdOCi+WY0fz7OOmkpR07UtgJEBRSOyZjBpPzgL95XOZRopt5d2HfTMtZurlH8R6trpL9WmIyqpamOXB0khIvwFxV4PJAPk3z9GGax7d6U+Cs2laLLEVSx6PDBtE1esqxlbCRYhsxwh9+8zHsZOVLm3A63CJViPNl7viPo33Oci0soFaNlFJg+8adzIBIgXxFumVuhvHRY8vT7b6esO25c1QVIq+AXMmg7vzXJfoPgmqbxkZalKiOfB3QCdMcI1TwRMsM9PaGupUSB2/1JszHjAUtnmPY/dlvQJH9L1C+Zk7+/+jjkU95BmxG/+V6uYT2/zoHDzIxpUezD6JJ5j09ndUAXZrTqzNRnh1xxihU3rYh6AnvAHYI/twEvb/6v+cHgRZSEV0ECM5AwgbD5u9soRuCRSGCSKWUU6qcDMvpXVl1xdFYnzMkA2iw7CZLH8CcTvp+ojWypBrP6hQyUHSlBboEbQCAN3+75j27t9sEBhJlLNjPBF7aDskKhGQRYAYeIRmKjEf3dsNFCRqwI+QEtgcKSlqBdKrrwjZ2OhJ1sqBnzzcYNwYMeOR4DaqrlC38qsrcGzfLKH8ZXKlRwu9ZW/2a9ouL+PAhSEFJhHvKCkdtixOedXKDQtZy07Axej27Mki7cN45gR0LZW3LM6hpkRwMM7JFca8DnfPVM1jNt5Cc6L2S1BAcVUFq1Co8mkXnG5ufeu+2CdvNrL2vBvkkqBo422cvUdTSEtnj0VVZU6/aa/3iY/zT2sghmG/vOaFilDgp8T+2hR2sZ07BzGk7D3ffz+plBmoRdb4auHhFsW3im1YfauVk4lj9Cbfr4To/4rTfLAN3Umpl6OqdCPu+KM/GuvzThJIYGKSnXRnykM0RDyXuwE9tzqjwf3M4Wlqpz3bS1FrLXfZ31EYXs7u0IO34+Sqkj6ilOmMslneBtYeNvLH9KhXDaa8OO6dz4nJO+
+ be9wEgaD
+ Ql8kjlAp4cQePR4kzH+7rv6cONJZWHMhRUl4XxicPrFhFyzhJZ6jTCuKNY1z+xPDG258h3YXhKC4kNXwyMEZkU6ENizOn5QD1jKJBGCkRc+36E++mTT7RqDWYVS2j4M6yJTtXUi9zvgdr2e+CArJH5EK7aWehQcAxRTzSXXpmMADoYxgn66Pl+7QMDK0E2JU0zrvM6LBZ8f2OERCGsid6ZgIAMmVce8AhTfHDpx1AHUjtqAIpnv+wf5dQigzCONDSHPvTFaeLNBP0Yvb5c9EcLdV0F2ui0AjbA8FG82BByR0YW/VmgJ1sfytZYKqFK+xUFTnwFAjqqGCfEt5bU1zCjbVf+IE+9ZlSm4JLoFHN+TaSVwBrIvLN9fNqjQSP0aT8zz8jfreITzk83Spq56P+dfFhofFXeRqyPl8F+2k+e6WxvBqEsRPWeQOm16Q28zfSsF5H83xzB84rMP1GuCBu4gnIkooS4x2LcgYpJXUfBaL7WXQ+5GxV5MNAUgg61LId0ZgcVXdHkK0Bswt7n2v7zeSevSCFyYcAGghrZc28i0xmZ+hMOWyP0O1cgpTM930F0276Jm6xngvs0XsgPV/xkFelv5Ya3YC2a4x17w2lUlgFagX00QVOGv6FpXbgJDLh8dDJXbECvn7vreI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,66 +110,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 03:02:02PM +0200, Mike Rapoport wrote:
-> (added Christian)
-> 
-> On Mon, Nov 23, 2026 at 08:15:49PM +0000, Amir Hosseini via B4 Relay wrote:
-> > From: Amir Hosseini <me@amir.fyi>
-> > 
-> > When an allocation fails, alloc_large_system_hash() halves the table and
-> > retries until it is down to a single page.  It does not stop at
-> > low_limit, although commit 31fe62b95866 ("mm: add a low limit to
-> > alloc_large_system_hash") added low_limit precisely so that callers need
-> > not check the size they get back.
-> > 
-> > The TCP source port perturbation table depends on that.  It passes
-> > low_limit == high_limit == INET_TABLE_PERTURB_SIZE and neither
-> > _hash_shift nor _hash_mask, so it cannot learn the real size, and
-> > __inet_hash_connect() fills and indexes INET_TABLE_PERTURB_SIZE entries.
-> > On a single node system hashdist is off and the table needs one order-6
-> > GFP_ATOMIC allocation.  If that fails, e.g. because most memory was
-> > reserved for HugeTLB at boot, the situation commit e67b72b90b7e ("tcp:
-> > use alloc_large_system_hash() to allocate table_perturb") was meant to
-> > handle, the table is silently halved and the first connect() writes up
-> > to 240 KiB of random bytes past its end, typically into the TCP
-> > established hash table:
-> 
-> This is hard to read :/
->  
-> >   Table-perturb hash table entries: 32768 (order: 5, 131072 bytes, linear)
-> >   ...
-> >   Oops: general protection fault, probably for non-canonical address 0xe480dbf6b420b3d9: 0000 [#1] SMP KASAN
-> >   RIP: 0010:__inet_lookup_established+0x168/0x5d0
-> >   Call Trace:
-> >    <IRQ>
-> >    tcp_v4_rcv
-> >    ip_protocol_deliver_rcu
-> >    ip_local_deliver
-> > 
-> > Stop halving at low_limit.  If the linear allocation still fails, retry
-> > the same size with vmalloc_huge(), which this function already uses for
-> > tables that are too large for the page allocator or when hashdist is
-> > set, and which does not need physically contiguous memory.  If that
-> > fails too, panic as before.
-> 
-> So, AFAIU the gist is here is that page allocator fails, let's fallback to
-> vmalloc_huge().
-> 
-> The large hashes are normally allocated at boot time when memory is not yet
-> fragmented, so it's very unlikely that page allocator would fail.
-> 
-> But there is another question: do we really need physically contiguous
-> memory for the hashes we get from alloc_large_system_hash()?
-> 
-> AFAIU, we can just drop the alloc_pages_exact() case and keep memblock for
-> HASH_EARLY and vmalloc_huge() for the rest.
-> 
-> Eric, Christian, what do you think?
+On Mon, Nov 23, 2026 at 6:20=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
+te:
+>
+> Inserting a new priority allocates a replacement per-CPU reader array
+> even when earlier ring removal left enough storage. An unnecessary
+> allocation can add swapon work or fail despite sufficient capacity.
 
-I think the dentry and inode cache are unchanged by what you suggest.
-Tables under 2 mb would get mapped with 4 k pages instead of direct-map
-huge pages. That would affect mnt_init() and move it to vmalloc_huge().
-Would probably mean a few tlb misses in lookup_mnt()? That needs to be
-really really fast on mount crossings. So if this doesn't degrade lookup
-performance I don't care that much.
+Yes I noticed that problem as well. I am not a big fan of the always
+allocate when change topology.
+
+>
+> Track the installed reader capacity and retain its high-water mark
+> until the queue becomes empty. Reuse existing storage when the new ring
+> fits, initializing every valid ring index for the new topology. Prepare
+> larger storage outside the writer only when growth is required and
+> recheck capacity under the writer before publishing.
+>
+> Preserve the existing prepare/install ownership and failure rollback
+> protocol. Device removal continues to avoid per-CPU shrinking allocation
+> under the writer.
+
+I did not review this patch very deeply mostly due to considering an
+alternative approach to simplify the current swap queue that does not
+involve dynamic allocation of swap queue structures.
+
+I will discuss that idea later. If that works, this patch will most
+likely change a lot.
+
+Chris
+
+>
+> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+> ---
+>  mm/swapfile.c | 28 ++++++++++++++++++----------
+>  1 file changed, 18 insertions(+), 10 deletions(-)
+>
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 7d932035c961..0c4452fa53ae 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -201,6 +201,8 @@ struct swap_queue_cursor {
+>  };
+>
+>  static __percpu struct swap_queue_reader *swap_queue_readers;
+> +/* Keep the high-water capacity until the last priority ring is removed.=
+ */
+> +static unsigned int swap_queue_readers_capacity;
+>
+>  static inline bool swap_device_masked(struct swap_info_struct *si)
+>  {
+> @@ -240,7 +242,7 @@ static bool swap_queue_needs_readers(int prio)
+>                         return false;
+>         }
+>
+> -       return true;
+> +       return swap_queue_len >=3D swap_queue_readers_capacity;
+>  }
+>
+>  /*
+> @@ -288,13 +290,15 @@ static void swap_queue_reset_readers(void)
+>         }
+>  }
+>
+> -static void swap_queue_install_readers(struct swap_queue_reader __percpu=
+ *readers)
+> +static void swap_queue_install_readers(struct swap_queue_reader __percpu=
+ *readers,
+> +                                      unsigned int capacity)
+>  {
+>         int cpu;
+>
+>         lockdep_assert_held_write(&swapon_rwsem);
+>         free_percpu(swap_queue_readers);
+>         swap_queue_readers =3D readers;
+> +       swap_queue_readers_capacity =3D capacity;
+>         if (!readers)
+>                 return;
+>
+> @@ -430,7 +434,8 @@ static int swap_queue_add(struct swap_info_struct *si=
+,
+>         }
+>
+>         /* No ring at this priority: insert a new one at pos. */
+> -       if (!*readers || nr_readers <=3D swap_queue_len)
+> +       if (swap_queue_len >=3D swap_queue_readers_capacity &&
+> +           (!*readers || nr_readers <=3D swap_queue_len))
+>                 goto failed;
+>         new_queue =3D kmalloc_array(swap_queue_len + 1, sizeof(*swap_queu=
+e), gfp);
+>         if (!new_queue)
+> @@ -458,8 +463,12 @@ static int swap_queue_add(struct swap_info_struct *s=
+i,
+>         memalloc_noreclaim_restore(noreclaim_flag);
+>         kfree(old_queue);
+>
+> -       swap_queue_install_readers(*readers);
+> -       *readers =3D NULL;
+> +       if (swap_queue_len > swap_queue_readers_capacity) {
+> +               swap_queue_install_readers(*readers, nr_readers);
+> +               *readers =3D NULL;
+> +       } else {
+> +               swap_queue_reset_readers();
+> +       }
+>         return 0;
+>
+>  add_to_ring:
+> @@ -502,10 +511,9 @@ static void swap_queue_del(struct swap_info_struct *=
+si)
+>         }
+>
+>         /*
+> -        * Shrinking the small topology arrays is optional. Keep reader s=
+torage
+> -        * until a new priority is inserted or the queue is empty: per-CP=
+U
+> -        * allocation must not run under this writer's noreclaim scope, w=
+hich
+> -        * can grant backing pages reserve access.
+> +        * Shrinking the small topology arrays is optional. Keep reader c=
+apacity
+> +        * until the queue is empty: per-CPU allocation must not run unde=
+r this
+> +        * writer's noreclaim scope, which can grant backing pages reserv=
+e access.
+>          */
+>         gfp =3D GFP_NOIO | __GFP_HIGH | __GFP_NOMEMALLOC;
+>         noreclaim_flag =3D memalloc_noreclaim_save();
+> @@ -548,7 +556,7 @@ static void swap_queue_del(struct swap_info_struct *s=
+i)
+>                         swap_queue =3D NULL;
+>                 }
+>                 if (!swap_queue_len)
+> -                       swap_queue_install_readers(NULL);
+> +                       swap_queue_install_readers(NULL, 0);
+>         }
+>         spin_unlock(&swap_queue_update_lock);
+>
 
