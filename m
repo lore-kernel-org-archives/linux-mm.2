@@ -1,78 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8AD6606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 11:13:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A051F606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 11:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvD6Qid4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIAlUqfx
 Received: by kanga.kvack.org (Postfix)
-	id F31B06B05B1; Mon, 30 Nov 2026 06:13:05 -0500 (EST)
+	id C9AC56B05B9; Mon, 30 Nov 2026 06:13:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EE2966B05B9; Mon, 30 Nov 2026 06:13:05 -0500 (EST)
+	id C72146B05BA; Mon, 30 Nov 2026 06:13:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DFA366B05BA; Mon, 30 Nov 2026 06:13:05 -0500 (EST)
+	id B87DC6B05BB; Mon, 30 Nov 2026 06:13:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AE29C6B05B1
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:13:05 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 408EE1C4400
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:13:05 +0000 (UTC)
-X-FDA: 85491523530.26.5513049
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 6E074A0013
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:13:03 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cvD6Qid4;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 9A53E6B05B9
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:13:37 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DDD3A120A2F
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:13:36 +0000 (UTC)
+X-FDA: 85491524832.14.D3DAE8B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 2AB4320006
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:13:35 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WIAlUqfx;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796037183;
-	b=6jUIjhMH8ElAuStkOG80CbaiaflSwHic7t+AxUKNMjSFPmO7q69eeMVUbwGs0OGY1jIKWJ
-	VPAvUKVxb7qHG2DTGZ3OYCW0QGFNfaqWcU6527Iu0DWYuhPkVt+lrFERMq4zLVYkMRIbhv
-	MeEq2FL2rVcgG0HJtN1sm6Prw5m4kCU=
+	t=1796037215;
+	b=UpDQnZKAXhQFkyqVUTw7Jm7jF+R+54qVst4OTw+ks3aXcWb1ag1AxoWpqVkmpyz1iKPq5y
+	QkLc6U1gPr9+gd3cRzMB9zeV8b7f7y7DcuUiaR2pbWRvpmTmzHuzCtTSYySjrX1Y5N9skR
+	+o3oj62DFx7LDHCthTJzRxnzJwghgFA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796037183;
+	s=arc-20220608; t=1796037215;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9untXeFUAyaxVsIjLujhhrBwDSA9Laa9Xj/qCA2F84I=;
-	b=8O2OQbXi+4jo1g4p2WClZUW21LCZamvvGeNkWLr1xBtO35J6va3V9nrNNodfLNOWUeD1sZ
-	dU2e3IRXU8MIazbEIz7zRtAV/1MErIbp9oxop7xEpsi0PzhFJKh9D3ClkBsjK/A+tmS/fd
-	Jwl78Gvo/ENm79nYNQjmVZcAumJv++A=
+	bh=SnI64FfAIEzsW/gAmhs/TGQTKPMrJ1PnQmqGTSLksAE=;
+	b=TYhT1Ywc/v43nLOxl5a5gUxUDac5JiciO+x/WGVomzlMFO2Yq6x2SlxAqezZ5u9UgChnTN
+	mkAaU+/Vl3+BDtW5gmb9MifvNpPVm4j2p9xAb+uVsNCWFgrKYDjR7KOOvHaWSuTITvHEvH
+	3w5OT6yU3Vrvp87ruesM6j/bczkBchk=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cvD6Qid4;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WIAlUqfx;
+	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A03AD411DC;
-	Mon, 30 Nov 2026 11:13:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A151F00926;
-	Mon, 30 Nov 2026 11:12:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AE53C61811;
+	Mon, 30 Nov 2026 11:13:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FBD1F00899;
+	Mon, 30 Nov 2026 11:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796037182;
-	bh=9untXeFUAyaxVsIjLujhhrBwDSA9Laa9Xj/qCA2F84I=;
+	s=k20260515; t=1796037213;
+	bh=SnI64FfAIEzsW/gAmhs/TGQTKPMrJ1PnQmqGTSLksAE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cvD6Qid4TTpE1+jWpxWD5sGyNXGS2FQCWDiqr31/AOkbNg9Avwr0qCrCvR/6/eLFn
-	 9PYTqG40jaQsa2b7ip7f83ofwkgUUVeAiVT1FElAsvln5MoKkDFKmDkrrOeyLdIx0g
-	 kzSvcRfBbtTZUNLPgDCMtPPZpU+StNtquILZvJC7aETpezCFDHMzhIlbH9SqGI9Ik0
-	 hjyfxfoiq1ByxmxWcFvOPWDCHnJioQYGZ8UmYaqA5zj/FLcYCGj4HWWvLH/CviyETl
-	 Vu5bKoGNIX4SYbsH2MFoko2eEyTDyeeyHGhUss0yDlvjqV9KumPMRTzUc6G0bKQWvj
-	 o9kG8t66r1tMA==
-Message-ID: <8c078bdf-6c85-4dce-b2cc-fa282f1bfe97@kernel.org>
-Date: Mon, 30 Nov 2026 12:12:56 +0100
+	b=WIAlUqfxbZOf8lXxGiPK7sCCwr1jL0/6uIP2w4RgASwV1yiR5BM1n/r77/o3VKV/S
+	 MQTYPpV6LMXSYZPbiqDaA5dZfs4apt/y5Ltj6He3KHxCwQzMrcQfoiiTY3JgXU2FWd
+	 hxVczfku2TbV4lTjikWu55f2ou6J1xeA2DAnAvtai3HMQ8QI3GQOZSaRC2e2m0CU9O
+	 BDs6WBwrUncr1JhTtxeSDy9NERvopZWCZsBmwXrv1EIX/miIQNwpwhDsXWNecov133
+	 DSkHPRS3LQjueHVKEMH+7MMZNFcPJvM5FudXXHIK4jOlT1DjwyGHVNV0MRXmeDcws1
+	 YFPnkp49CiLUQ==
+Message-ID: <61e206e6-45a6-4fd9-83bf-cb19f28ebc51@kernel.org>
+Date: Mon, 30 Nov 2026 12:13:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/mm: improve memory hotplug test reliability
-To: Rama Krishna Katta <ramakrishna.katta@arm.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org
-Cc: Annam Sai Manisha <Annam.SaiManisha@arm.com>,
- Oscar Salvador <osalvador@suse.de>, Shuah Khan <shuah@kernel.org>,
- linux-cxl@vger.kernel.org
-References: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
+Subject: Re: [PATCH] tmpfs: escape the space in the mpol mount option
+To: Andrew Morton <akpm@linux-foundation.org>,
+ Yifan Feng <evanfengff@gmail.com>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Gregory Price <gourry@gourry.net>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261128233747.60722-1-evanfengff@gmail.com>
+ <20261128181319.fefb285a551d3e477a38237f@linux-foundation.org>
+ <20261130020905.79031-1-evanfengff@gmail.com>
+ <20261129181245.b72c78f8e75252dbe582dbbe@linux-foundation.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +123,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
+In-Reply-To: <20261129181245.b72c78f8e75252dbe582dbbe@linux-foundation.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 6E074A0013
 X-Rspam-User:
-X-Stat-Signature: qfw87maoa1jz83ow5q1akfqxbnaz97ma
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 2AB4320006
+X-Stat-Signature: xhbbuf3q41eqmcs3k4w49b9amrsrum87
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796037183-519280
-X-HE-Meta: U2FsdGVkX1+uysqzGHXdoYm9QW3RNTcWKeH+xD3GT21FgaihRqTMormcTbq+qWorYOtreugphTWCv6ktOkWH26zjffWa7/+Hl3dWKNUtvstYou8rpeZiKl2w2ulOKXgqfspZb6bmV1KE4/Ci/rVUDLfMojazVH7WyW6yNAndlTKw+JOFeWBqGI+OA++UrZTK98YzKaSgGhlos0JlsFJ05SUuP894rgS2rIBMaONFgxljWCdmVcSx5QKOsm7vM3UwGvcnIe5gQTU5IyOU+fqodbdaTsgRE7o3AjYubkeikkfZjqWw1WHu+54GirOL7P3DFXGYEA5+0TOo3QANQfZFGb+ZPkQl75c67ycIQDkdxfQe1/6Hw4hJo5lkuGrF4x2q0UyaAhwk8QB9YlygF3OGhIZ6vG7TCqiB21k9WC5eSV/csD1SxgPwfgtrI0N2xkM/+9yc7Iw0NmDv3CgLqGw00qYyJbdbzdwQrulNSIJNi0MBR40hv8djQEWjjOY8FXDVe9KZKds8KxQf8pXImHvOBB7kq6GPVCyLxn1OOj0qTVdqF2bCPrn1nyqDlx5xDFJ+3dyKp4I/W+Nax3zAEmXQu4nlWEvWUD6V8Luxv5yyp2qXEUpxgxx6Ps7owUQ94l9Dz+ckW9H3F7o0kUi7h4ZqdiyAPfnWMzpOBT0ezT+7a9UVg4SolnkIUvuIs9nh4lTZAkFu19wkVlwd+BxWw7lY3EaM1ghQ0l0FlInbttkaKSJtc5smIPah+EF+YRvhCG3ideVHMGuCx5swi1Mflucf9oi/sY0k3aVYZqiNqDWeImRdBWG34xi8x/DwNUAAGHDHycDYg6xNGPZ9MRRA+jI4amd+ZADOXRz1E0pbJOemF11a77vcLePxTfuhCB/5RRoQMlo30qSuPMaKglAlt+cYn9H4/khcjvinokWT1OjkalCn3M100e9tALIPT3uA3+LoV8s0vBttVeriZAaOWUf
- 6jYPgdyk
- lFnHm6+Mbd/86C8i/XZ7Tw09d3Uq7XnN4S6VgJGaZPjFgd92QvKBNkP0+k3psTtjXZDEiR4GIGmVqRvRDdBMd2FjBg58movsNdarfK9UgGDEQchenNh10eqddzI0zi0tyRnifOH/vsVl5tHQCPGoxianz39yNzqZahy2GBGIoDn1Ini7CRuiIJeSJSlq6YqqOvQvGRn1uRXC0DzFaq3ZIal+8mclnm7uM4pGVdNDK82N9yoZskVWWAPY0xo1gSjsRsBxs5zGG5G5fj4to/MF1BdYlWi4pmRM3/Xpm92rBDHtAWChWgX6EqR+gOFULmIKspGwdZr0jAcgX+UNzl9U8uwIRgylF05U+lLSvz0lkJRwvpYYVAxiTr30W38r8sPuFRmm7qOQ4qLUJgwnTR9DBMlm0MlFuec4swWBSPGARu+2Ebg9l/7HU4bQzi8f82CEpgsDKibi5sTa3yMbBufGPlhMi357tXWcQ2VLsQS2PL/f0kFgslZDp8F12NrR2pH+QXrxU
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796037215-873360
+X-HE-Meta: U2FsdGVkX18hlUewQLhlbpXhELDN5JNQHZHVFoosjTYVJWUWDfbHHZHgx9MEi/pI+sqWSZgv7+eTiDRMQ0r8ISgzTwwH6RrrjlEjAe4nYa8irfXm4xM8EW/kjD9VRJt8VkwOezcDyxm1p47oKMv8HaqasPTPrA+SXSybZIwYp+hWW63asZKfFaHGjB7ryeiK4FrsUJmUE1zJky2WLNGm11VK84kqMVU/R872yH4TsMp/7+ZMRoWjYGJl1ANY91ufKl27laa3ZmGx5/bo0CZGbpDJkNx83G9ba4+mscXheySYaiVl7mWwv0mHVQku9R0MjDw3BFC0iDWG2C3Z3l5bEMMR5AsWdHPUxv/w8YrMwQ+U6uE6/Nqlz+fW3qaMJdMp6ztdax2ARXu683ubBKlt6KJOMftsn/UjsonZGWQ/ti67B85G4U2oWuhJNG7goqrjMtQw2tJFI71XVsMRvGBrtFXfwzgzcPrBjaJpFbPj32YdiB0mNDhDwv0NMcN0ElPpRRN7dTWaChx6Kh5CVyksn1eQdWO1pq0tjC5M2Wt1i5i4pNaf3ES6J/nr7i6i/FImrYuzy/HD6glUGfmGG/c/KOR/nm+y4R2sAc7r+1tU85oMS3Fj2wngO42wWUaDffnUbWLlIZNCltqos8NH0MlJoAe9td6ze+gZUNSRMtALXSnN8d9CAJWQcQL90qy0RfGeOFZ2l2DtlrA8F86YXlVgKk06I0DkgyUrIWMHFfUUEZaEVuVqpbbdH19eFPkYCKJaYIDFDdZxOpNjlz6cWfpRzizZzFRvJHDFcF2r65EFoDUzdRymE5rF5OCcsNch91rZ1/hNdtAI6UoO/wj58rBA/C1The3EtdrDC6/q7ltMsnfBksBEJRtdLajEWLaKDWbuNAOyOUQTWNsOhNEbW8TvLmbKminjAsivkZj0bj+Y1WlkYUbZnIPlnfpMWNDclrqTM6yMj/akcN70PytUKP0
+ Y7u7fLqx
+ Zp5Nhi5uk6FPSnapbARmOVUVLrgL2Yrg0stqTOdW+nnrrfR4WjxFt/ihIz5XLldBIJ6w4YBdMx2dpCRdawmiuYxbClmGqp2k3c5/RRvvrEoCqBvYU87JJmoCBlzRK4Z9+KEEoo0R3q2CHc+xNUf9lyPdnIgYFZYgHOqCKcy7ywGxt3iphTF6as98l5+1Q3lwiTQcK/gm02wpgK7RCK5c0LCYXmH87/xkS5h172Opd/omvSF6eslnp12v/Ytrj6IsCG1iMCBoqRlQD8uCrRYcPbYNhP44r7WzHawaymUcJo8ggElE/o1kDorDL0p+vMIfrKArBI2Z67Ki95N1cWASZ9GlTBEYg8ilN6rgT66imE3aQHAO18tfBQQRki9J/8wEwWq0Rc+PfzvuLCBjIsdWN27BRHPXdhAe7LOrSgXTKx+oF2lleAOJ5lzIzpTxe6zCirmBKSXYpEEt+lyB4ER31oZ33p7BJZVe2QA5aetgaiVaEjreBb3unp+s73gPHcDAjsszM4ziq4GucriUjWp/MbNgcpEGL+ii44sbpiXXZeMCX1y0V2N8mXQ171Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,65 +146,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/29/26 22:11, Rama Krishna Katta wrote:
-> The memory hotplug selftest relies on user-supplied parameters and on the
-> removable sysfs attribute when selecting memory blocks to exercise. The
-> attribute does not guarantee that a block can actually be offlined, which
-> makes the test unreliable when blocks contain unmovable allocations.
+On 11/30/26 03:12, Andrew Morton wrote:
+> On Sun, 29 Nov 2026 18:09:05 -0800 Yifan Feng <evanfengff@gmail.com> wrote:
 > 
-> Convert the test to KTAP output and select a bounded set of blocks by
-> actually attempting to offline them. Limit each offlining attempt to 10
-> seconds, online selected blocks into ZONE_MOVABLE, and skip the test when
-> no suitable block is found. Exercise notifier error injection when the
-> module is available.
+>> On Sat, 28 Nov 2026 18:13:19 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+>>
+>>>
+>>> what's in /proc mounts at this point?
+>>
+>>   none /mnt tmpfs rw,relatime,inode64,mpol=prefer (many):0-1 0 0
+>>
+>> That is seven fields where six are expected. findmnt and getmntent()
+>> stop at the space, so the options they return end in "mpol=prefer".
+>>
+>>> and what does /proc/mounts look like after making this change?
+>>
+>> After the mount:
+>>
+>>   none /mnt tmpfs rw,relatime,inode64,mpol=prefer\040(many):0-1 0 0
+>>
+>> After the remount with size=128M:
+>>
+>>   none /mnt tmpfs rw,relatime,size=131072k,inode64,mpol=prefer\040(many):0-1 0 0
+>>
+>> findmnt and getmntent() decode the \040, and the options they return
+>> end in "mpol=prefer (many):0-1".
 > 
-> Preserve each selected block's initial online state and restore it at the
-> end of the test or when the test exits early. Limit sysfs discovery to
-> numeric memory block directories.
+> Great, thanks.
 > 
-> Register the script as a regular kselftest program and make
-> run_full_test an alias for the standard runner.
+>> I can send a v2 with these lines in the changelog if you prefer.
 > 
-> Example test results on arm64 vs x86:
-> x86:
-> 
->   TAP version 13
->   # Trying to offline up to 4 memory block(s):
->   # 1 is already offline
->   # Offlining 102 succeeded
->   # Offlining 105 succeeded
->   # Offlining 106 succeeded
->   1..7
->   # Test scope: 4 memory block(s)
->   ok 1 Online memory to ZONE_MOVABLE
->   ok 2 Offline memory
->   ok 3 Offline memory with error injection
->   ok 4 Offline memory
->   ok 5 Reonline memory with error injection
->   ok 6 Reonline memory with error injection to ZONE_MOVABLE
->   ok 7 Restore memory state
->   # Totals: pass:7 fail:0 xfail:0 xpass:0 skip:0 error:0
-> 
-> arm64 (no suitable memory blocks found):
-> 
->   TAP version 13
->   # Trying to offline up to 4 memory block(s):
->   # Selected memory blocks:
->   1..0 # SKIP unable to offline any memory
-> 
-> The x86 run passes all seven tests, including notifier error injection
-> and memory-state restoration. The arm64 run skips because no memory
-> block could be selected; it does not exercise the seven test cases.
-> 
+> If you could please.  I expect David will be processing this patch.
 
-Yes, thanks, this needed a rewrite.
-
-Given that I was involved in the review off-list:
-
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-
-I'd appreciate some more review, although it might be hard to motivate people to
-review memhp selftests :)
+Yes please.
 
 -- 
 Cheers,
