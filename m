@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E03E606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F2AA606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:28:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qumBxi+w
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BDIaeAqa
 Received: by kanga.kvack.org (Postfix)
-	id 746146B05B4; Mon, 30 Nov 2026 13:28:22 -0500 (EST)
+	id B89C06B05B6; Mon, 30 Nov 2026 13:28:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 71BDF6B05B5; Mon, 30 Nov 2026 13:28:22 -0500 (EST)
+	id B613A6B05B7; Mon, 30 Nov 2026 13:28:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 632A06B05B6; Mon, 30 Nov 2026 13:28:22 -0500 (EST)
+	id A29986B05B8; Mon, 30 Nov 2026 13:28:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E12CF6B05B4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:28:21 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 6B640120C0A
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3A19E6B05B6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:28:24 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CD0AEA04D3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:28:23 +0000 (UTC)
+X-FDA: 85492620486.24.7C9BEAC
+Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 6E7FA20009
 	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:28:21 +0000 (UTC)
-X-FDA: 85492620402.23.C78FAFA
-Received: from mta1.migadu.com (out-151.mta1.migadu.com [95.215.58.151])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 48B8340004
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:28:19 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=qumBxi+w;
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=BDIaeAqa;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.151 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	spf=pass (imf03.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.156 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796063299;
-	b=eXeculvMPQ/DCqwy/lgoVLqzJ9I1P1kAEgGMy7ALXsgcc4B+0oQIIIn2b2alOFiXz8/WD4
-	hLa+oJD3Rr/VhXCWZMKgOC8nmLTRap/E4RMHI5oe/JqDge678vaE9yE5W5zHMj4ZK8k2XI
-	fWKZU5mw7S6eujve17g2p0D/mpGubw0=
+	t=1796063302;
+	b=wzklS+dDIw32aZPFhwipzFnC8z6+DyY7BjFxajENHLn9+PaqBFhzHV21K8xBoJmeGtNlbB
+	46JP7pXPMnhbTv8GzPakfwbDOKpHGgfHvdFUV5Ema8m2BeWKLaRc1z9hF8TD9abUNHVwM1
+	Nusj7yThmwXVU7XFeEeHB2zSmY5r+mU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796063299;
+	s=arc-20220608; t=1796063302;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=N00YG8Rj4eWcJIRawwpNfBVCApuQJ1sUbXidxvT8rZE=;
-	b=zb61x+dpoot8uIgXx4k17hoR/SIqaJdykoX/q3diLvmaibmJICvZlZzO0jl98okowG9H6c
-	JvxYKCpx0BHNwrJ5Ud3gvPjaVAZ9Ud5N2gpws4pOwift0wEWkQvR4lP7SFc4eDsVjkSB3K
-	7jTjj3qrJGAqHH2a0ECtlXY/vBK6FJc=
+	bh=IP0K/zOGY2Fk+qvhAH1plQY2/Mf3KJLXdj1fWUATcqQ=;
+	b=ThhoakUkNK3P3C6BmxS2SBXTrNnGwySqAH2yIPk5ApqLtP0N0sNU4fYOmiJbNhS0J0/OjI
+	APJ1561dEBgGfoKIV7e2TEsqdObibcM5kqrLeN+pEilkHDB7UPZhuXOHcuS51oh04Xtbxg
+	wZED65eVn+oA5f8iwmw8h9ySTsKQjww=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=qumBxi+w;
+	imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=BDIaeAqa;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.151 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	spf=pass (imf03.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.156 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=uno0oXq10DGeLp5ZEiS45qpoa+LylO0cqVC6pYKYuWo=;
+DKIM-Signature: a=rsa-sha256; bh=MVAGnbl0kLKRk721yl+Wr+H6hHjumYFUsKoeFc+QOEw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796063297; v=1; x=1796668097;
- b=qumBxi+weuxRZrI/KljA0fzRrwI4/kYytnzEhLF5VlF8FfSvMQRJlmoT25D0DvC/nq6hDRgA
- L6IeLz3pee27oUIvBx1WJAgFNI1kVKYh72cvIymKgOYZ2vvW6H8Bpa4MUgqtAOtiurBxZSmkMBJ
- ODl7H6BzA+IZswtcrx+ifwd0=
+ t=1796063299; v=1; x=1796668099;
+ b=BDIaeAqaWKRqMGXvOLjtKT9UntQHt9cAmYs2ElN3OpcaMzf4a3TkP7ApJiIF+LLigD2eJqcl
+ p32++403INh9rceSvVhPHcp/1e4JZjL7uuKqTO+6qDbhxATCdcdy98K2yJlQt8EPQnfW7lCme6H
+ FybiGorJmIXWNMBoptBryJBo=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 9527fc6b882a848e;
-	Mon, 30 Nov 2026 18:28:17 +0000
-X-Mizu-Trace-ID: 9527fc6b882a848e
+Received: by smtp.migadu.com with ESMTPS id fa9d83d3bf3e968a;
+	Mon, 30 Nov 2026 18:28:19 +0000
+X-Mizu-Trace-ID: fa9d83d3bf3e968a
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>,
@@ -76,27 +76,27 @@ Cc: Michal Hocko <mhocko@kernel.org>,
 	Meta kernel team <kernel-team@meta.com>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/4] mm/memory: free the swap cache folio that a KSM copy leaves behind
-Date: Mon, 30 Nov 2026 10:27:54 -0800
-Message-ID: <20261130182755.666042-4-shakeel.butt@linux.dev>
+Subject: [PATCH 4/4] mm/vmscan: don't give swap to an anon folio that nothing maps
+Date: Mon, 30 Nov 2026 10:27:55 -0800
+Message-ID: <20261130182755.666042-5-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261130182755.666042-1-shakeel.butt@linux.dev>
 References: <20261130182755.666042-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ysq35p9ijmhsjbtfqahfa4cywtuhgzgt
-X-Rspamd-Queue-Id: 48B8340004
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6E7FA20009
 X-Rspam-User:
-X-Rspamd-Server: rspam03
+X-Stat-Signature: epoabzebxdfrwkxzke91bdxuxdchbnbm
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796063299-604658
-X-HE-Meta: U2FsdGVkX1+YwUd2AfANdCLBbw9xG16awG9whFnP/DzPlw+FCa1B2MnHgkQvs3gHBLUJJXPYCYJKdhc4TlDCgWBYS/PdC2SKswBVOqWYbObyKiNsk20JrGzdbLvEPXADPW7k7NVNCUpX/fEjYQMNH7oY+39yu4Q3EwEwVnMTC7IO/jQfPrJht8LidFMgGztY3hSNHFApJSZJhHeZXFsHMwJdfnjNb3gXAo4z8JwkfwZM3Y5T4VTSzgcs5XBXhNkv5eEzIpfPeI/rieUdDkCWVVhNpqWF4chWxor+8+cryaw45fTkDNvRBqGChtgcsa2RewypkJXTboALe77/KVuHpgw3fQvAzVTbOux7nUZNw/Ozsbmrf+aHyBOX4VGzti4o0xlYO+wmZmr/8m2cmsvxf2XaftSu7/L+Wf//MbGF+P47cesmHmS6o2SnerIzsn1e3w0tfRDdKxSceX4ojmojB1NwZhQ4Vue3x0Y8mWVdZzk3rLHvOE5r1nzsvmFRGLOfAWm4zQh5Uyt31NavmsPycgsz2u0VzBSkahHdghC3dm4pQZn3rWtEmAc+gB11PIzK4FNdOWZG5wu2H2NOpCWHQpu+lCWEKsdl45fDX5ikszYAsm+/Jiz3zcWG/LoqaVotJnVPvIm+TGbHoXDK1f9SgzfzOg1X9LVd0V3pnAFlSOVXSZBdyPxGxmN+ZOg7q4+F+8V5UFNwjVMCy96/7dWuEwX4BkBf9mqGplMqNFlCQrJlWWyOOszC1itcgk+E1+aBPeNVLxSIU/gueggXpkfSwdeJ0KUwM0vMvVMw2V2Cswj4dI2kBbEW+s8ewqpHidHSMao4MziAwlJD0vmkwP9XcsBFkq3bgRl+BXd6Mgg3XwrHp4yVHLGejrCJVTIkt9nYP8eLNNNcfI7852nSgta8UR3v6ZfoZvlQtKqFWKxH1hVZo7Xv9igCHMQOroFSy7D1+burx9CsC3mFA0OpVKx
- 6CTURMZI
- 03EfNDhTzqYpekhTdMD1WSdQJXjW/NVkgsOlZvWQaEg0JJMn2o3ZnRtsMcEuh4nWlGgA9YrQ0osET4XMQ2uaMQnamyL7g1qRQYgCoUGWZNmKKqKuYNkeubNy4oHEhu34TG0PbTlCGEcdXQTBy4X2OjMr+kQJjpMhCDOO6z5tqObBN2N+qpGI5VcciKH96znbIIDikRt9Azezy+ve1Qr4ESvhjHA5ElenMfE2A+5HmYwlpEqgsTxznPIjtDInIO9fHqUU1UXLIdpElCFqzIYGKFPW40WoDxYWt+Kp6fgL8MzfeKXtnP0ZuuDzMAprAj9eAMxE2bbecRvLrQQaXOfx+0rZSZ8yUnB1ncAIhnnF8GWY/nkTFvizPUCnnBfHWpHW64+IHTosIHg2ZbdS18Swi333J6GuTFX2TAh90P92K1ta8Im6Xhp1uq5/m++cHwNG/AT+b
+X-HE-Tag: 1796063301-732581
+X-HE-Meta: U2FsdGVkX1/shtNSOo5rXQpWmTfLlBib1LH7wh3mRAYaa1V2gPo/1LbYDvvPtb672LlbvqVMwYnmdkevI8zOoItYtkMkSFfnGpHyH/btF19fT8idZUhBVW9Xt0ctLBd4mqdSLlApStIw7x6yCgeQK9QDje3+gbdi0IRdcOt2HEldfAFA43YOPUqaOF7B0O1mj3dFnkm8I6ti4oB5dNINk7b9WEW4sQdnsCbXnp9TCEvPVwdCsbmhFdpq4Dmkw/7bAhFYxO3y4uYgLY3qlkdTgNmno2nqd5sZlrBn5iU+lU0hLVcc92MiDcg3Vk7EGlltOQu5z8PyADUxe3achFdF1hYwAfFFd/+WScNuEA8+hx0GEC3dyYfr66XhrSNbAneFGOIlNpuRtaEE5QoRIz+aD/ItOQ/qmlX12USjZR2LgbUh7T8WzwpbN5s1Pd1w4pybyyZ05LqnZKGhs9RSdpQdv9fl+aH/u4L6DNkZ+40rnmmbbxTuwSq11MqnEh+tcQkxhYHBlpujTZhcviWXOrEd1ssJd2mPl081ngVWtLmqwpB0OV8uFoZ8FXhUFYhJJbBJz3LCUiHImfqdMJzZOFYqZzmIWoW8Pb2UwmdH90NQoYtsfDK97PIz268sJfWLEQakOJ4/UeWykYRia88LXAaMEwzzbl4UZRmdw56c5mRglm9fC3v91Nj15Rkmoxn4ey+ZD7k2GP7s/be3EYUzK+6+ex31RYnGHdzh4wc7gE7qDHgvRFlkU0MTAP9MiDyvjRTptnPtv+JD9dzzKmVCNjfd6WNqEAjcFO6CN062te+PxVSWFxfslt40dymAzUuyP1egVaZOWVU2Ijz2KHtDd2IRFBReP4luFg7re4gBMdfHA3tNl59QO9yFAbWCAUhGwPtbiR2pSzsCRJlCgNS/pqua0ZZuFFMs9Fvt5vj5C92s9HjCfGTrfghVWttdW2Ax7f9lBIUssPlJ7m43Kg4b85r
+ 1rZPGecJ
+ yWQkr+ejemfis1f0w+hVtWdhkAtPWousViRcjbUdvEMXbF+TdurnAI1opAffcWfCj3TCncuKVpn6/ZCVjbHZZOKIeZfjb1Dys52UjUk6jIrPFRvQkVVZRPxd3xD8nPQFxvnmo0MYcjRoQXQmXNFQqVy07AmCkH72Q4BSsKHnFvnta9qeu8ARKYGIRjsokqCz3IO3FQo4rlClacHPzaTfcBNWQ/DOoAR/Ss3PmV11OYUIVD+kraFrumtW6mC0GiL8wogIdouiYu31iJy8bHKPHw7kQmsBPMOfDs1A+qHUPLMKyjlPsK5aha6qOhey9Ae9/D+5gUqONJU65PAuM1ShL39yyfGhwRylOVod9TBuBW3NUXs+bcmjgFKabE5tl6K7MTGjKF96ZAvZ9m3WwGpNUE+7wlTSvrF6OdnifFRWhqR31nzlwSTVXg5WcMJkGB+GdPpbm
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,54 +105,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When do_swap_page() finds a swap cache folio that it may not map,
-ksm_might_need_to_copy() gives it a copy to map instead. This happens
-for a KSM folio that lost its stable node or while KSM is unmerging, and
-for a folio that another process mapped into an unrelated anon_vma.
-do_swap_page() maps the copy and drops the swap count of the original,
-which stays in the swap cache. If that was the last reference to its
-slots and nothing maps it, the original is an orphan. Only LRU reclaim
-would free it, and with it its slots and their memcg ID.
+When a process exits while reclaim has some of its folios isolated, the
+folios lose their mappings, but reclaim's reference keeps them alive.
+shrink_folio_list() still gives such a folio swap. If something else
+also holds a reference, such as the exiting task's TLB gather, pageout()
+returns PAGE_KEEP. The folio then goes back to the LRU in the swap
+cache, unmapped and with no slot references. No swap count ever dropped,
+so nothing queues it. It is an orphan from the start, and keeps its
+slots and memcg ID until reclaim comes back, which may not happen below
+a cgroup protected by memory.low.
 
-This happens to KSM pages that unrelated processes share. After the
-page is swapped out, the first process to fault maps the swap cache
-folio into its own anon_vma. If that process exits, every later fault on
-the slot by an unrelated process gets a copy, and the last one leaves
-the original behind.
+In a VM that runs short-lived cgroups under global memory pressure, 53
+of the 64 orphans left after three runs got their swap this way, 51 of
+them from kswapd.
 
-Free the original with folio_free_orphan_swap() while it is still
-locked; if it is under writeback, that queues it. The check covers all
-slots of the folio, because one of the sharing processes can swap the
-slot in as part of a large folio, and the copy takes only one page.
+An unmapped anon folio that is not in the swap cache has no page table
+or shmem entry pointing to it, so don't give it swap. It is freed when
+the last reference goes away, often reclaim's own. A KSM stable node
+holds no reference, but KSM can map a KSM folio again; a later pass
+swaps it out then. The check runs right before the swap allocation,
+after the split of a partially mapped folio, so it also catches an
+unmapped first page of such a folio. An unmapped folio that is still
+held elsewhere is kept or activated as before; only the swap allocation
+is gone.
 
-Two unrelated processes share 4,096 KSM pages, which are swapped out.
-One faults them in and exits, then the other faults them in. That left
-4,096 orphans before this patch and none after. The test used only
-small folios.
+The last mapping can also go away after that check, while reclaim holds
+the folio lock, so the exiting task's free_swap_cache() can't free the
+folio. So check again after the unmap step: if the folio got swap in
+this pass and is now an orphan, free its slots with
+folio_free_orphan_swap() and keep it.
 
-Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
+shrink_list() in Linux 2.6.12-rc2 already allocated swap before checking
+page_mapped(), so there is no Fixes tag.
+
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- mm/memory.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/vmscan.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 82e1ec8e44e7..67b7564a0623 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5368,6 +5368,12 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 99cb209797b4..ddc1584d06ed 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1128,6 +1128,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 		struct folio *folio;
+ 		enum folio_references references = FOLIOREF_RECLAIM;
+ 		bool dirty, writeback;
++		bool new_swap = false;
+ 		unsigned int nr_pages;
  
- 	folio_unlock(folio);
- 	if (unlikely(folio != swapcache)) {
-+		/*
-+		 * The copy is mapped and the slot's count was dropped. If
-+		 * nothing maps swapcache and its slots have no references
-+		 * left, only reclaim would remove it from the swap cache.
-+		 */
-+		folio_free_orphan_swap(swapcache);
+ 		cond_resched();
+@@ -1331,6 +1332,19 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				    split_folio_to_list(folio, folio_list))
+ 					goto activate_locked;
+ 			}
++			/*
++			 * If nothing maps the folio, its last mapping went
++			 * away, usually because its process exited, and no page
++			 * table or shmem entry refers to it. It is freed when
++			 * the last reference goes away. Giving it swap would
++			 * only leave it in the swap cache if something else
++			 * still holds a reference. KSM can map a KSM folio
++			 * again; a later pass swaps it out then. This comes
++			 * after the split above, so it also skips an unmapped
++			 * first page of a partially mapped folio.
++			 */
++			if (!folio_mapped(folio))
++				goto keep_locked;
+ 			ret = folio_alloc_swap(folio);
+ 			if (ret) {
+ 				int __maybe_unused order = folio_order(folio);
+@@ -1366,6 +1380,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			 * flag for the folio solves the problem.
+ 			 */
+ 			folio_mark_dirty(folio);
++			new_swap = true;
+ 		}
+ 
  		/*
- 		 * Hold the lock to avoid the swap entry to be reused
- 		 * until we take the PT lock for the pte_same() check
+@@ -1419,6 +1434,17 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			}
+ 		}
+ 
++		/*
++		 * If the folio got swap above but is an orphan now, its last
++		 * mapping went away in the meantime, before try_to_unmap() or
++		 * while it ran. No swap count will drop for it, and the
++		 * unmapping task's free_swap_cache() found it either not yet
++		 * in the swap cache or locked by us; it may have queued it.
++		 * Free the slots and keep the folio, as above.
++		 */
++		if (new_swap && folio_free_orphan_swap(folio))
++			goto keep_locked;
++
+ 		/*
+ 		 * Folio is unmapped now so it cannot be newly pinned anymore.
+ 		 * No point in trying to reclaim folio if it is pinned.
 -- 
 2.53.1-Meta
 
