@@ -1,105 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E977C606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 14:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C3C0606A680
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 14:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzuoDG4G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAvU8/my
 Received: by kanga.kvack.org (Postfix)
-	id 17E146B05B1; Mon, 30 Nov 2026 09:10:00 -0500 (EST)
+	id E03F16B05B3; Mon, 30 Nov 2026 09:10:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 12F706B05B2; Mon, 30 Nov 2026 09:10:00 -0500 (EST)
+	id DB41B6B05B6; Mon, 30 Nov 2026 09:10:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 045786B05B3; Mon, 30 Nov 2026 09:10:00 -0500 (EST)
+	id CF0E66B05B7; Mon, 30 Nov 2026 09:10:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D97DE6B05B1
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 09:09:59 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 70A95160A96
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:09:59 +0000 (UTC)
-X-FDA: 85491969318.13.38EE121
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id AFE0F6B05B3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 09:10:29 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 48A93A0A9B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:10:29 +0000 (UTC)
+X-FDA: 85491970578.07.09FB430
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id EB44B120003
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:09:57 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UzuoDG4G;
-	spf=pass (imf29.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf05.hostedemail.com (Postfix) with ESMTP id A8672100010
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:10:27 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FAvU8/my";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796047798;
-	b=vH7SjNmx77Bg+g4c1ysn6kmjQ/DuwtcS7ceoMPcVtlH9/lBb0b7axwFRjymb6P9K+Sux/h
-	fvC3PFuf7dAd0mozLXreq4jywJcxGlfRo8iWk1ybmfkMMALXGy4rUDvkUUCORTkIzTRkW3
-	ArjOpp2pqdFt0cW+PD5Os6BSpchob3w=
+	t=1796047827;
+	b=AdhG/mCHNHzOS/UJX7kFdy4f4miWqtJ8riIa1nz10dMyhEih98QbfJ1P9gMmJdY7dzyW3F
+	UfE2X9XOh80Sa7TdRcraCg6TmZS13Yr8SoS9Z0ln+Nqle1uFgPOwl4k3gfaROkeIqBcMXS
+	8/h4ZrrjP7KudfPHXePPLTyBYImhDuo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796047798;
+	s=arc-20220608; t=1796047827;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RLFSJBOduv3ilwZvmdbEJZCX88+K2nag+XMkIoaoSyQ=;
-	b=JWG0npClBeKUJnBprf5Ynk2Fw01hl5CWAZxF6CnNQJwhIDCHQxpdV9vpIPw0bL1l46EA9R
-	LY3n/Z7/Z+tT0GwumV1R2DtIKKwjEyKGgeX8mOkZCIsI1zA+QUAjlr4ov4/b51kGGHGDij
-	AK2VHwsijQAvmIyRK+VkpmiskvegiVo=
+	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
+	b=0HFWJxI97sEg5c4JGyLltq+klCnXuvODRlIWs5ZpVjScipZpK2Cl7/wuTouy3CQ/N+zhSF
+	64ozVS4EwyTIy1xTQkoEDwuEJ92c3HoFpGsE3tpdF715BOMSmugoRfnVa8Yt4uZTkuCKP2
+	/pWUw6fAaC5khRHsK/zRhwqG12zhMls=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UzuoDG4G;
-	spf=pass (imf29.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FAvU8/my";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 69DFE60D22;
-	Mon, 30 Nov 2026 14:09:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B9321F00897;
-	Mon, 30 Nov 2026 14:09:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 48F5860D22;
+	Mon, 30 Nov 2026 14:10:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0231F008A0;
+	Mon, 30 Nov 2026 14:10:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047797;
-	bh=RLFSJBOduv3ilwZvmdbEJZCX88+K2nag+XMkIoaoSyQ=;
-	h=Date:From:To:Subject:References:In-Reply-To;
-	b=UzuoDG4GXjuRe7A2tKFtsc5g1KVFf1qWos9hpwxaCDeBz3HbKyW+ulmr5dsU3P3GL
-	 yqh77dlKTKIT2j4ZFusrIBUuTM3dRZByf9iAcYl26+JotaVCCZvninjSbF1LYMhsiZ
-	 RD1sTNu+ePe1n0XlxONwkXu6AQcG+BBMS5qBE2pKKgsE+zVNryVexL17ba+PAT6zLq
-	 t/P9cdgp1jV7hgzui4L6efo91Q0mALpBi5TEoGoUXaZNiJ9U7NgYPU9b2/xptz+SAS
-	 NYe8PnnWHbF37dKrmdBCyy5iITH9ILM40IdBciLSll2iY7lsDAzccqDXuhyECTlBr6
-	 nNrESJPeGN/Xw==
-Date: Mon, 30 Nov 2026 14:09:47 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
-	David Rheinsberg <david@readahead.eu>, Hugh Dickins <hughd@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
-	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
-	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, linux-mm@kvack.org, 
-	Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
- container's mapping
-Message-ID: <aw2C8WBSm1gD9u5z@gremlin>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
- <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
- <20261128010821.irhzl7qcqahz6onx@cs.cmu.edu>
- <20261127222308.a372076fef9e470ea264cbb5@linux-foundation.org>
- <20261128194020.lc5sblsbe6pvv5mm@cs.cmu.edu>
+	s=k20260515; t=1796047826;
+	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FAvU8/myAkz9yN6t+U9o4LqqJhsBJ3WwplD57ZOEkD0NxPiTzSXXC9TKv+ycTO772
+	 /bEDZqBLAV0sgrRSB51rbhbzvmqTfdS5zUCLdn2IkBFgzK+JESZYRbdAuhaWyQlJDz
+	 YEoj5ZsVCJHA4DszkYTNPexqxvUUzJ1ZhwqLYLpWou85IgDlxawxQ9hBF2MzdGPjjF
+	 3n0A+XVdQ4Mu4AiB5gfZDlFwsN5FVFmjeEjqnqNcuyXTKZVZ2UednsI2Pu+p5HuRLH
+	 dXaZQyK9p64cRaK2cxktAFqLyEKaIIFMHfyneLj6CZUJLAxb5J/rCkQEAW9Vy4M+Kl
+	 fNIESz2ByR4Pg==
+Date: Mon, 30 Nov 2026 14:10:24 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/slab: drop __GFP_NOFAIL when refilling sheaves
+Message-ID: <aw2Ah-_g0LGyRXpo@thinkstation>
+References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
+ <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128194020.lc5sblsbe6pvv5mm@cs.cmu.edu>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: EB44B120003
-X-Rspam-User:
-X-Stat-Signature: nf13s1wbg7t6ouhkcztjgts8wekaxs96
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: A8672100010
+X-Stat-Signature: k9bcpnkspm8695hfyi7mb5i9xmm3cr66
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796047797-366530
-X-HE-Meta: U2FsdGVkX18DkYeRu6HeWCMVWcvVChV8wR00LIvyoNJVO3mHr+S79EE09EOoMMTUXNekiJbkT5oIc0ue8IkSdAfzelMWPncs82WA04mqVMCZQZ1S6/KO9VDAW/6QT7ST895+bvEuupz+kXl5MmIvUEUKpfm3b4f3xT3q+8nDgpGHd0keMRaMTxNc357tY8HxD0zKz9lmBSFcNiY1d/OvIbpjCoQt6bmCvdQD9TwBYhRX1bH0jedZClWg8yajDcZAaDCwPlwJiJpEW08qQFg+8iaewqjFE7hghntMwpxj74KOxh48lSUafrl4cfyRtQ/KJxGIvzTfZcKsou0wjUfu0cu59lU5eNm416fcXDYxWKA6qIXRb22kLRn8gSYkjVyq0R6yg4oywFxG8Zn/oLM4ewWoVMQnv3mW/KchAJYw2VdA+Bn/A9aJE0I1dcy26L9aTEKibxnHiMFgBSzh/syhtpEYfdTkEGTWU4iN5CZ96d5qXRbXKHIceAtCnP1FEKlSUC/YCyHnVM2XNF+oC7FWrH/6mIY8iGHWpnyq5R0esxn/n+tDSCFOPhTj+HjCO8whras8kPUEbKmD/Q6mzgXJczuvk6Sp++OEMq+9xBzmOo7mR8ykWO7d5etuoyw7NA2GHejAVnRWvKj92BzM7a3XC1+USzFRrfGPfUvPmq8v0cF7jurF8rZRq0SoyF+f8AP1+WkVxY7FDxbmrrNDxCyRgH8x2U2nfqt4a/WV9VWxvU6xEFqU2fcbEj+Ftx4kxJbPU+HKFeGwcRJBpA3YhlTSTNBqSjhuLuOCPgl999oBr2lwJp+ccvR/+voaaQZeAKJO7XFyCGTPHE4xlTBEcZYSdrkEN/wrRy6KBVr9cIgm6pPdbCqFEKv9Plx4/2lFInOMylEVc1e/AH84JDziiAzTe9lwOfAvpT1XJymJXbS+6PI87sWJ3KjZAI/8hlOsW7Cn64by6PMumd0Q3a7UmUN
- fQwgyhlU
- 3vbOtV1kd9dFbJvpIEtGKuF+nbGWs4Tw1Jo+26ckD8F9bMEOIG4Q6PSdM+ST1L6wEtGVVzY2VsswPzPByr/Im9ox2FzVHs9OKxIX1g/ia56BG9Ua08G0dcbEJXyrP+grmrN8BVV6R8e/Ls/b4rzK3Rhei3MlrLH0fdmJEaMDx/P6YKUvEOQzLPWTGPm7igZ7Z+qd9HJ7LSFSSns99DEmaTWWo+X50v1C1D6nilakVYGPqj5JQOQdMwGFKPBV3DgYZ7MpTKIILyh0Reviu5tOJqqzfLrCeeoCa9W2P2IO8W7EFgdCaSvm67NsRzh6ECyjlvKFbo17JVj4bWrrwIMKiCrGdG128avgD0Zcdup7ljoDlGKHo6FrW0GdbRXUJqinnSk2XK3wIWFOU8hOrVEQhFOMXk43WF+ss1Hcr7UcIiWYUySNYL2/IyKnfnTKHPTmy79Y/Tncs/KPvriYI3kVZvit4ch9LYy6y5YswAQby7zxb64w8i7037Ku4bV1pQKOiuc9WLKDEDI0lcc84AIwjyuq4wA==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796047827-497463
+X-HE-Meta: U2FsdGVkX1/fGq9O6MGsA+GBySBmxIUUQQQ6nwHO4idfuy3oMGRS7fK5MrCeBAHzABkXiMXQzKUvMvZVM9GyIB4Ya67nUPpnYFEofTipGmGes0fBJXJLiFt13iWtg8W/vQdK6dV+5cRnIuKd/qLeX6s6+mIduYllWfAWQKnjRA3XrQMSWeNmbBdIKVK6f1E1Rl4q84ief1fdnHrt3cSoLDbZTD6/PAn4i6+fUBAvMnbfDtfNMYaOhJgG63OSQk5KJpBqQ9V+sTut6SHKn1xTxh2IRSUf3VEOIb51UAgRb9PnYrGhi2As8rWOwXpn6Q4VxtIzMsoN20qIdvpUlVjBeDw8DvgCIzqRZn0/BpR1PrR32dAEN/FpcZexnK0O23G7RQeFW0lEZMTGMJBAlzf0rujWtDBWFDY6QkZhTVEBHs1izH+HRYWFeQe6058n003O567UtWQm17FVDGis9KC+mNsGciP6xycytv/e20qXVzXZXaiPgBhNU7rp5QNnXyYYvwEDJabAWriHgMXvsebqrcXLJQRZfz45ACLaneIRxXer+10MPfL575iontOAqf7qkv0PBD96p+6zuG4Z4fOidgZkgVODTg/tIAoc8IBbyKACz5pI50vWkk3lwypcJEwahAIB733HGhD1hrdaIwoczRSIxLBRUXrTeeWWGzTw6IrOj3J6dPwVRFOJc3snImBpYTXwyM+4i7wTzIkqQ9sCYcjwL0dbuvwRRWk/eGFB4rim32GMiHgqmmYb+6YweSBtnvLDgfWcbwBtcKIISVL9uyvXHCssecrc120cBVloWIeeFgUKRiFzEucNggjCItHOLasCAWCZT7QxDbiUM5iqIU5l6SJmziPlGIsOuhI0jNKmKl/KiMQxmrhV3Kqoq9YxnExYwRZlpa1poStE4NG4QK1bjeV/8e4I4tAwG7gFNPnYqAzmrVNJam/8vRC1OS3oWUeOxdMYORusyEeazEr
+ 8T6OG0Gx
+ klPEN6O6nDBXejLik8Up4j73JMHRviVdnQq0s5O3HF19r3Dilf31A9RZQBajUQaKTsyAwzto69S7NlirCEf0lDp5IhYDI5xXu+Xe6DkibyWiWBzl/nQtpto3UtMHwfmnUDy+9bNrW6wm4XnxJQo42B9oc3G4Kg4UOJ6YoXtn7MbwyKLWh/NsKcyAhraefGx8R/TCq6U+qObNV/VfoqREsdG4SfYr9YOiP0gEDC93Tma+NX6eurbWU7XTdyJGWn77dRbxKqgs1nC6seZUteJ7X+IQDIHGoMTIWLOMGjFJM8JhD1vMN5A8WlOsCjiN4XCwb9Kj8inPWFOBJY6Ut2egb0PfJFAGFljmw8hfvvZ92r+vFNVPg65zXVKMlsNcEFA8Cx2OfEW05DE91+gpNZ7vvY6qTmpbY8946yqssZhF8pv8Ml1TLC4GGuctjsIpq0Q5yg4Ar79SyA4WnO4rCrGTbPCbW6sv/J7yO42nYE3pXsP+4MtD9VHTdyihJJJ3aHuup9VJ01szTAHLH1UE3NAdxvWoc5kBR8bGMeJd+6J3raVnhU9hR4I7Or+cyuBKLaZVKnXzYSvpo+izYopE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,25 +96,96 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 02:40:20PM -0500, Jan Harkes wrote:
-> Now I am really confused as to what the use of file->f_mapping actually
-> is. I thought I understood how this mmap stuff worked, but clearly I do not.
+On Fri, Nov 27, 2026 at 09:12:30PM +0100, Vlastimil Babka (SUSE) wrote:
+> A __GFP_NOFAIL slab allocation in a low memory situation may end up
+> refilling a whole sheaf from slabs (possibly newly allocated), passing
+> the __GFP_NOFAIL to all underlying allocations. This can make the low
+> memory condition worse and it's unnecessary, given there's a fallback.
+> 
+> Given how we use __GFP_MEMALLOC for the refill, there are also some
 
-In general, you shouldn't touch this at all :)) This class of bug is really
-'mmap() is getting pointers to stuff it shouldn't get, and mmap hook changing
-internal state that should not be changed'.
+s/__GFP_MEMALLOC/__GFP_NOMEMALLOC/
 
-The other stacked file systems use a fundamentally different approach, but it's
-all very forgivable because coda did it first, and before any of that machinery
-was in place.
+> undesirable corner cases, as reported by Chris Mason. If the allocation
+> happens in a PF_MEMALLOC task (which it should not in the first place,
+> but there's no guarantee), the following can occur:
+> 
+>     refill_sheaf(gfp | __GFP_NOMEMALLOC)
+>       __alloc_pages_slowpath()
+> 	WARN_ON_ONCE(nofail && PF_MEMALLOC)
+>         retry:
+>         reserve_flags = 0           /* __GFP_NOMEMALLOC */
+>         goto nopage                 /* PF_MEMALLOC */
+>         goto retry                  /* __GFP_NOFAIL */
+> 
+> The allocation will loop without reclaim and no access to memory
+> reserves.
+> 
+> Additionally the slab page may be marked pfmemalloc, which the sheaf
+> refill does not expect and handle:
+> 
+>     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
+>       new_slab()
+>         __alloc_pages_may_oom()
+>           if (gfp_mask & __GFP_NOFAIL)
+>             ALLOC_NO_WATERMARKS   the slab is then pfmemalloc
+>       alloc_from_new_slab()       its objects go into the sheaf
+> 
+> Improve or prevent all of the above by dropping __GFP_NOFAIL for the
+> sheaf refill. Also perform all adjustments before potentially calling
+> alloc_empty_sheaf(). While that one already clears __GFP_NOFAIL, it
+> should also get the __GFP_NOMEMALLOC | __GFP_NOWARN flags, since a
+> fallback exists.
+> 
+> One consequence is that the WARN_ON_ONCE(nofail && PF_MEMALLOC) in the
+> page allocator will now only be reachable from the fallback and thus in
+> case such a caller is introduced, might lurk undetected for a while. If
+> people think it's an issue, we can duplicate the warning here as well.
+> 
+> Reported-by: Chris Mason <mason@kernel.org>
+> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
 
-I am gradually modernising mmap() into mmap_prepare(), and as part of that I'll
-have to fix up all the machinery. I guess I'll make suggestions then as to how
-to bring coda into the fold, though it may need a carve-out for backwards
-compatibility.
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-One for the future though! :)
+>  mm/slub.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 145a32c334cb..5fd148f11efd 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -4807,13 +4807,20 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+>  	if (!allow_spin)
+>  		return NULL;
+>  
+> +	/*
+> +	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
+> +	 * succeed, nor to warn on failure. Leave that to the fallback.
+> +	 */
+> +	gfp &= ~__GFP_NOFAIL;
+> +	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
+> +
+>  	if (!empty) {
+>  		empty = alloc_empty_sheaf(s, gfp, alloc_flags);
+>  		if (!empty)
+>  			return NULL;
+>  	}
+>  
+> -	if (refill_sheaf(s, empty, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
+> +	if (refill_sheaf(s, empty, gfp)) {
+>  		/*
+>  		 * we must be very low on memory so don't bother
+>  		 * with the barn
+> 
+> -- 
+> 2.56.1
+> 
 
---
-Cheers, Lorenzo
+-- 
+Cheers,
+Harry / Hyeonggon
 
