@@ -1,107 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4597C606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 11:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63243606A330
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAqOR7AW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dh3ajVOb
 Received: by kanga.kvack.org (Postfix)
-	id 54CCC6B05B0; Mon, 30 Nov 2026 06:51:19 -0500 (EST)
+	id 5B8456B05B0; Mon, 30 Nov 2026 07:04:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4FDA66B05B1; Mon, 30 Nov 2026 06:51:19 -0500 (EST)
+	id 58FCC6B05B1; Mon, 30 Nov 2026 07:04:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3ECFB6B05B2; Mon, 30 Nov 2026 06:51:19 -0500 (EST)
+	id 47F2B6B05B2; Mon, 30 Nov 2026 07:04:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C298E6B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:51:18 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 570111A096B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:51:18 +0000 (UTC)
-X-FDA: 85491619836.03.CDD85D0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id B3FFA20004
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:51:16 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nAqOR7AW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 26A746B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:04:15 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id A43F740A26
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:04:14 +0000 (UTC)
+X-FDA: 85491652428.07.70FF217
+Received: from mta0.migadu.com (out-3.mta0.migadu.com [91.218.175.3])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 9D1F2180017
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:04:10 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Dh3ajVOb;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf16.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.3 as permitted sender) smtp.mailfrom=hao.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796039476;
-	b=aNMWlCTKdm8M1Pa0Hm83P5TaGkTCIaFHmC57ou6Xzwbxm73uPvWxuWMZBZpI9o8zAmjCUE
-	V+TE9xe0qmPqO3BTgxsHOW5OKUpB3pBwkupHLZ46PrjsiryNqElUhfhRpnKLGnYeSMuQE7
-	VCiRkc3xwb43QMXg1s5NK1usG5Ol/1o=
+	t=1796040253;
+	b=2MUPz79tCKybOo/+Kz3vSDgpaIpE2lwDzX2hX3szBJsCQBi17jaAI10pmiemXHJz4cWU2g
+	Ek6ytzVw2FLh8eXZEKehOcQ6KLY4NXd7AioySW0AOpeBh844FBvccVvmT8CgI6MA9U97+N
+	+B24tCQyCd8F+Vge/ll+L+hsSsRXodc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796039476;
+	s=arc-20220608; t=1796040253;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9DyK6h6CJiWyKcEVoUZFipZfzZTHRYThVPvyONO977s=;
-	b=WQWyHY/FJbUJ4t5Ip7qIsGPXLcsSODkug6P20fkQcNdcGync4glvAAypX3X0cN8VqHPTaP
-	/hGtzLTbx5gqsiyUyzNUYPmhK4dEaquzRp15n3DbOEpXxWNXXJRPjO51bwDNcPiQh2ooAQ
-	aKyKAWr5nc+fAX6zI6K1BZ5rW5M+HSg=
+	bh=1op+hQTq9CCm6PnSc8fZyq/0A0yvbWqkc/2uDInu3GM=;
+	b=SWrUagI505nUynmzSBliOdSqTZjjZH+ZREi7Dcc95ZIm+Fz51QzQ8rAQN3qXjE6VgbIcxt
+	kfVQWXLSKYDStI2MeKF9/4qUqYICZvR41BJAP2TmbdPVAr+Xf/VjFT6VBn4rS7FJW+DJYG
+	dAcGNprSEqsiC2+5a12pGa+sSl1BhAw=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nAqOR7AW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0BEBA611C2;
-	Mon, 30 Nov 2026 11:51:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D42D1F00926;
-	Mon, 30 Nov 2026 11:51:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039475;
-	bh=9DyK6h6CJiWyKcEVoUZFipZfzZTHRYThVPvyONO977s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nAqOR7AWOUFUrfCH9og+Zo00svz8Hz3jtzCi6ti8eZuCCGpkU608zW2htlDV/tlSC
-	 EPNJ316hqYQmdPFVq9Vv7H+Y2drkPeXZmb9K+dcwBlK0LvI2DnnHkAwD/qysTQK+tX
-	 0EIGfxTfGT2meEMNHQ62lTlnvXmJ8LABmMV3lmIL0UjpQHmdKE2pNek2N+y9m/ZNKm
-	 DkJOGVRLpzQqgnq6JkcCz3vL8lqSvI30l8se3dRQGnASS44xCuWtwwnbxTkEJi5+UY
-	 GDwI4xakjssSQ9BDR9nTEMDSy7lr9haQ/L3rImAeUKOrl/Muy0zb0Re/irH2S1zDTJ
-	 dCoRQM8nfjNSw==
-Date: Mon, 30 Nov 2026 11:51:02 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw1i4o4RrVpUg3L4@gremlin>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Dh3ajVOb;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf16.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.3 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=QKL1ICgAofQbVeysANafnUnctPpVlCRJy+Nu7rlhkOw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796040248; v=1; x=1796645048;
+ b=Dh3ajVObxbv0zUOKqGfy7VgZNtie0Jq3JbHAHCN4q7DVrjjSo84cJdc3WbLDEbpKBAX6zd/a
+ Os4EkG+POIrjrkqREHjwrd7bTi/sScI3jXE3jlPaRAzugY70pXZpHQl1Ilj62NuJpoJZ0MTa0Pj
+ CiWCFXTH6g1rOPEF/gL7iFbY=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id ad41fe9010971c73;
+	Mon, 30 Nov 2026 12:04:08 +0000
+X-Mizu-Trace-ID: ad41fe9010971c73
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 12:03:56 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, Chris Down <chris@chrisdown.name>, 
+	Kees Cook <kees@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] mm/slab: add own entry points for
+ kmem_buckets_alloc() family
+Message-ID: <aw1ciiXYI06gegvd@fedora>
+References: <20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org>
+ <20261124-kmalloc-entry-rework-v1-2-37b1631a67b5@kernel.org>
+ <awzs9-yvJGGPHQwO@fedora>
+ <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
+ <6f13cfd3-29a5-473e-af36-8f7b8ea635f3@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
+In-Reply-To: <6f13cfd3-29a5-473e-af36-8f7b8ea635f3@kernel.org>
 X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: B3FFA20004
+X-Rspamd-Queue-Id: 9D1F2180017
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 6ppi8k7aobb56yehf5bpw3kn9xrmmbyw
-X-HE-Tag: 1796039476-783878
-X-HE-Meta: U2FsdGVkX19VaAFQsODBsn+mN0yQvcR85MYlE2y5mneT77Tu5n9GugDYgTgk86Gmm5QYxpU/JucGkhGs/qYzu0xP+HNkSYGzKWgjm5J1whwJF02f7g8lZ2c1KSBVX5wPzmCTcEmxaFd4MKVHb8kdf3KpU+gactMXHef3CCxdgctpSaeUpkMLN3T5jcX/4hvEFtJR2PUsH9YRSiZbB5O5JS9EyE42ukxc+HcHY0ZrntvqKb7mg/n6Q/R8EJ1ludWVu423yvwiFafR9jx3GcKwG8Xu8mZFozmO/H+wgMmiUwnLHDA12JGRwZfCHSDyQD+C3jVr6+G596N7/KzNPOX5i14EIgm300pAbZxoc1h2j0Z5vEyCBJQw74CgmpFbSTReKWFStD995wlkHj0JQF877tlXN6XMaVMRjPnGXqxDhZPW+T2lTA5UIlE0YooYjiPPBdKl0vrv/FfjhqSuf6HXyamQiPg49wY75hflWnJD4Ybf79P+n6q4hYaj55zzcLmbyppfjYF1kNhPQC9bRHM6tg6BaqQv8svyh3vbO36pHRwhks0tdEALFH6dJOc2BvA2ICSkplkMUUMxqvlTdqVT6Bm7ggOPuJPK/Jq9Ov1GSDsdS3t5Rg5zSBgw0GFRrwkG7R/4rfo6a4KyceNUta2AdfmlloYVg8nFYGTO32mQ8mhksEOl3DcqB3FYmHLpn4210K3XbxSSLPtv74UiZle7Z6qsRML5QbDnzpkOaL8JA7StyMkeiMxTQsKAckV1FXWVItOZV8N71K7F7nzSWntZFhnRbpVJLhTgbCMqfbQ3wffa+ADTW1s9rrhQS9LPaMhca/4eQGFlEkB3Lnab7jUEbLtrIEP/HPo/bt6Eck1cyHgeoheL1xSGJLjzZhrS95GU25OcB8y1C8facg7SBo63NyDMHMkiMwnROu0zFSd0La8mGQKhTCUgbfIc1mJP4+gCw5c3jjl1+7JBYu+sRAQ
- eHTYT25n
- 2zD+VrZo6ZUlNl3/Jk+pEbAMIjefAuIVdZyODXkIrIhKmAj0lnzWznMNYMzyIVH14jF6TLiohoEs6uoAr3OxnBUiCEA7NdooC1EYfquAfoo+G3iwJ38gIGSs7ZNWceYOopr8RIEDVF9Pvtf7K/sUmSVSf2XonM/u2olCl6apXYi2nsAHsF3nvSSE0I63d54tgG4K1cyW0D75qZXBeqKhgg3oRMHAYu2bbZ+BAXdUNqH9FzuOiJIH0pqWHuPT4Hf62FpVWule+iqMEREIYdD4cChoESVmIDSUyc3X4PU3bKN4mvdzYNnur3pvmpTfuognTb5QXZR05Vn3yYCxL5zxGs3Yls+drNZ7eMzQN3vw6pWM1aKquTPDhW6Dlu7gcMZjT3QQE4c3bpCVfCinl1a1FAoccfqUfiR2oPc5hRfl1I5Eixri4JL7N0kvCgXOBKb1AGrrvgYhgtDbWAEycHS0iPTS1b+Zn285VXeVZ2qnlH2SZxBWaoZ1ZGHFJ+pV0gWFy6ZCw7FVNE0usay0Rc34f6Ye2gl/BUsf/lWLM0Kd2rH1b2RfBzXaB7ahznKedD4cGYapBR8ntG2KEZq46hahyIAhDdZge4f6InbhAyag7Wu3DGqKScr3SU9ScNA==
+X-Stat-Signature: 9s5fgh5ecuh9oj65uuuskkjbqpoegqcp
+X-HE-Tag: 1796040250-55286
+X-HE-Meta: U2FsdGVkX18n/cPxvovq5J1P+TpS0J6tAKJAWSZaYjQ+Pj50u3PFMGYS26vuvClh1HiJVjo8k97rpQqvc9MAgqiLSDuKfDJOCBL9aPQAHbyB19KSCVfYweV07qOmp6AMlKOX4AwhxRu3bzg/1CDlw0fTKMEvvYfV5lN5TsBwHdBPyCEVXJzP0FfGYk51sJy/AeEJ6Ez93Y95WMRt668rELKezz8INYopefP6N0aZJJ1cCZPCGe0iXse4Vz7e772l+msVrFHBxpFA5fnJ5UohTl+9e34YVBmEst133yQX/WVdmqyzMRR+wAkGtscJHtfnBhKVQGrNLMVf6mc5HwY6AmCjnWOMyvc0dimB7GqadCXhS+kGOtYmmv48qj3qgMttr6AhjTI045HANn+PQRwZPUG12UamDOx4M9ojZR3AUWY5KZG3BHAEAA9ineHtBDtehzXEtf/W7F09815LkcKoLwKtrJG+PZcNPzuOIDi5ukf86TygS7oUpGDiZvjH2SvPcoFcXAUBWZjOW0EJNSu7J6rW5d+XHPfX769dSoopjCyzK8noZ4D8mG9bNWoKo5t8lVkFAu9U3AmvzBQ6s1Lqb4x9unXFlZmB5pYq1LVw35e3Jvg3lnU+KbyzJ2KCOrYbZtfZAPMcsrvzl6IwCwwabUWhB7p/o89fTjXXNZHaYBJPS/g5PtzGcKiU4QcIpVlpZYl7jpVQ4KSmsuFjtzhMVEUjFypTcnzMIbsVr2jkbUtmdnw7vJ988ZMhOzdMsjYGrOSHGncrncJzA0CX1Gnu0BFe2S2XlCM2tVTDf7CbvRGnD80WHZxtFgIA6JwAFOidJMznyyrIKTGS47JjR9wGMgVckkTg11ycjRswGUY9KrTsqvZ8ccg9LpEmTOKb7PgyG3UjE40P+AIBMB1/pSbFR5KBr2mHfIoOgD/w2yptxy7w25JoNnP6VBPzjbHLNAacxCAxkK9VwfLTDh7tL3i
+ YAZE9oil
+ Adfrx/zhX7m0FTnIbv1M1SeAcexIoquPL3VhMu2SXbUXUqwFWlZzoGUr7a3nVceseN1HoIl99SR12wK6DmLGXHAIWRjqejZmLUxB3CZIk/d25vvQ0eh2wSUxGtzKCxU1BbN7YsAQIUmn9vLgCQP1NpQteteC5KEijM97QrmdG+8Ik7T9DP+nfIQzELqjIbpdm4WCzSoZPcfdYeal7T9kAdcxPM+405we0zPHEkvhpGi+5M88sobPkoBddqhOprFQ0E6F9SKjpoNAYr8Z3jjq6WafmAvsvultoIXA7fhhFqXAN+np2SqWhq3JfgQ5Yt9GFo2SsK2HTvWC3gPHrj2Ml3S6Yv+PLf9jmQDmn/mOOyfa9QT2S8thrlo2rbu5kwwsujSa8IaiUYPC7Okl1fYFWdYLt/8fMDgpN3iPbTJiNTHSDhkQigj+Bho5TlbqU4aJKa+6XsSr015yEMn8zCxDCVCTSlDsULRjTljQH/81VbgSb57iKPx4fcBJHV6bx9dlXPGgypUlr+oEA2aNxTOH7OA1PAA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,50 +98,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> nr_node_ids describes the runtime node ID usage.
->
-> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> actual number of nodes is typically smaller. All nodemask functions
-> currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> on every traversing operation.
->
-> This series switches the kernel to runtime length of nodemasks, which
-> also saves up to 8K of .text for minimal config, and accelerates basic
-> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
->
-> Yury Norov (11):
->   nodemask: add 'small' and 'large' compile-time sizes
->   nodemask: pass nodemask length to node search functions
->   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
->   mm/mempolicy: preserve full-width userspace nodemasks
->   mm: switch to runtime nodemask length
->   MIPS: IP27: switch nmi_dump to runtime nodemask length
->   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
->   mtip32xx: switch next_online_node() to runtime nodemask length
->   nodemask: add nodes_copy_and_extend()
->   sched/numa: bound cpuset trace masks by nr_node_ids
->   nodemask: add cpumask-style operation size bounds
->
->  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
->  drivers/acpi/numa/srat.c          |   2 +-
->  drivers/block/mtip32xx/mtip32xx.c |   2 +-
->  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
->  include/trace/events/sched.h      |   7 +-
->  mm/hugetlb_internal.h             |   2 +-
->  mm/mempolicy.c                    |  55 +++++++++-----
->  mm/mmzone.c                       |   2 +-
->  mm/vmscan.c                       |   2 +-
->  9 files changed, 123 insertions(+), 73 deletions(-)
+On Mon, Nov 30, 2026 at 09:38:03AM +0100, Vlastimil Babka (SUSE) wrote:
+> On 11/30/26 09:31, Vlastimil Babka (SUSE) wrote:
+> > On 11/30/26 04:34, Hao Li wrote:
+> >> On Tue, Nov 24, 2026 at 05:30:03PM +0100, Vlastimil Babka (SUSE) wrote:
+> >>>  
+> >>> +void *__kmem_buckets_valloc_noprof(kmem_buckets *b, size_t size,
+> >>> +		unsigned long align, gfp_t flags, int node)
+> >>> +{
+> >>> +	void *ret;
+> >>> +	const struct slab_alloc_context ac = {
+> >>> +		.caller_addr = _RET_IP_,
+> >>> +		.orig_size = size,
+> >>> +		.alloc_flags = SLAB_ALLOC_DEFAULT,
+> >>> +	};
+> >>> +
+> >>> +	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
+> >>> +		b = NULL;
+> >>> +
+> >>> +	/*
+> >>> +	 * It doesn't really make sense to fallback to vmalloc for sub page
+> >>> +	 * requests
+> >>> +	 */
+> >>> +	ret = __do_kmalloc_node(b, kmalloc_gfp_adjust(flags, size),
+> >>> +				node, (kmalloc_token_t){}, &ac);
+> >>> +	if (ret || size <= PAGE_SIZE)
+> >>> +		return ret;
+> >>> +
+> >>> +	return __kvmalloc_fallback(size, align, flags, node,
+> >>> +				__builtin_return_address(0));
+> >>> +}
+> >> 
+> >> It looks like __kmalloc_node_noprof, __kmalloc_node_track_caller_noprof, and
+> >> __kvmalloc_node_noprof are exported without any module users.
+> >> 
+> >> Could we unexport them, or do we need to export their counterparts as well for
+> >> consistency?
+> > 
+> > We must unexport them before hch notices.
+> 
+> But seriously, also we should be careful. How confident are you e.g. in the
+> case of __kmalloc_node_noprof? It can end up called by anything doing
+> kmalloc_node() if the size isn't constant, or the compiler fails to
+> recognize it as such. But I think there are actually many callers that are
+> not constant?
+> 
 
-Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
-looking to take anything non-fixy further this cycle ([0]).
+Ah, you're right. My brain blanked and I only checked direct calls...
 
-David, what do you reckon?
+That said, kmem_buckets_create() is also exported while the new
+__kmem_buckets_*_noprof() functions aren't exported, so a module could create
+buckets but no longer allocate from them. Since no modules use
+kmem_buckets_create (I'm more confident about this one :P), do we need to
+unexport kmem_buckets_create() before hch notices? ;)
 
---
-Cheers, Lorenzo
-
-[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+-- 
+Thanks,
+Hao
 
