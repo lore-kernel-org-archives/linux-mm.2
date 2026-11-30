@@ -1,157 +1,200 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00859606A69B
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 19:18:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5B88606A33F
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 19:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aW6qNRtZ
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GsRk2KQ+
 Received: by kanga.kvack.org (Postfix)
-	id F2F186B05B0; Mon, 30 Nov 2026 14:18:15 -0500 (EST)
+	id BC8776B05B1; Mon, 30 Nov 2026 14:31:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EDEC96B05B1; Mon, 30 Nov 2026 14:18:15 -0500 (EST)
+	id B78616B05B2; Mon, 30 Nov 2026 14:31:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DA7AA6B05B2; Mon, 30 Nov 2026 14:18:15 -0500 (EST)
+	id A404B6B05B3; Mon, 30 Nov 2026 14:31:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AE2DB6B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:18:15 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3D70AA89E8
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:18:15 +0000 (UTC)
-X-FDA: 85492746150.06.9A49DBE
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 6A0E112000A
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:18:13 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=aW6qNRtZ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf29.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.45 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796066293;
-	b=EazV7V4cr6MgTO7uAzPzFi9aApXwi3oU0ICyqsVbOgeZmG+1WaL40FDY79sUm6SEzFt2ti
-	H5qEhvI4pB6vn5A7GgBp/2wWRxNVcv5lQnCyxE84QVWs25WwuEvoNi+7M1SJhhBtQtQ27f
-	Dbpa8DqpUhWCB0rkpWkE451Qz4U+4FQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796066293;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 75A6C6B05B1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:31:37 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 707F7160B84
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:31:35 +0000 (UTC)
+X-FDA: 85492779750.29.5E709E5
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020125.outbound.protection.outlook.com [52.101.191.125])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 436E640011
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:31:32 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=selector1 header.b=GsRk2KQ+;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=none) header.from=efficios.com;
+	spf=pass (imf04.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 52.101.191.125 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796067092;
+	b=rOdO17+kGCtvJzCPtG2TcFL+qJcbxYVtimQdjcfQhb0YxJI8u8qiR5rQt9Slrzw8pv7V+r
+	WeG5NnLdyl2yMMgLkOJofRNRl2AYiBEuyLITB+CPDMJVeEiuTje1SRupxmdKIpwZf+Pr6T
+	N2jN95rLPiVL/Ek1V9wntVNQrUzAcvc=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796067092;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
-	b=l5EeohStoJBEkDU7tja028rF3kDzZCTdDTc43idshbrrjPOA5gnHQR1z/3QUR+nq2INGvC
-	EqPGyNW2PSbkIJ/kETpVSPkxMzVzDmpL+4RHiK0wC/lHDqj688zLSwDNvkmT9yMZm/w4ex
-	ZZ/GX8cRjEB4wyfy+yaYHaiLMY6zcBk=
-ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=aW6qNRtZ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf29.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.45 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-84a248254f4so6387533a34.0
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:18:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796066292; x=1796671092; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
-        b=aW6qNRtZ7udIoipVSrY8FmBlqyPMsSgmqZEjU1umXSS0KGD3fxsQr8oNpZyz89qkNM
-         1ar6+8qAZHx3T73Y1UJsfyx+Wl19gjdXkASssYUGHw60kWmIXsNXVOy/3NOYhU8oksj6
-         AiK3Dyn4VM+HZp+y5YbBNbgkv+McDf2T5pQxgl02CDoNh8APkzhA5HVhTL/XgAyUaRML
-         VZ8BOYwjlh2iC7kNqfX7YLV2r+q3kEEw9a/ZHp0KLRQra0uGLYAsmSmsLTsty/Wowr9i
-         my6UpnuHn0vRWAnDhWLuGARc3bWyFGgaMsQuF5fCJpSJ6Z8P4aVncyaILIET7fwRg7RC
-         lIgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796066292; x=1796671092;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
-        b=N3JbZN7BfBTu5s9bim+b/mKb3OM54zwhI1gK+J7XQxDkDqm9AufSXdI5LNxHAIM8xA
-         6LPVvlCAFi/3I3El+jON7WbxzSiUcUinP66WNILJE+2yRdCYwE6wX93HTLA8a4AKoUjX
-         T67rDgUaW2pYZL15GfaGrDjiHPg+tXrSXmQuUya4oec0P/xRIbmalwJ4m8qKSsGeY/Kw
-         FToVxCDLjRpGyYNWiuwHeh9jT16uZ90lgq5XcSk+qJIblly8jmyhAJTZMtmsbUjERBoI
-         zTcpW8RtiAumIHjC2YvnoTMSLyzCwFiCDQaX1ps1Rjez4eC9kGbYxjYGhxDzUMiGeyCE
-         Ha3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFi9BPg+Wq93NxW85XS6lC3pvR2cJt66eoSsR4L3htqxm2wRoZCD0NWQ5tlnVVP9oH0GYapIPvE3A==@kvack.org
-X-Gm-Message-State: APuU4Z8pSfh/JkrMyp1Wtb9mSlWs9/KriIg1/l4XOFVhem/Bb2PHg442
-	eu83Mj6/w2wdPV1uovusSW0nXLBRGqjtCd/QYXsXOcChxaqKURwbX1RA
-X-Gm-Gg: AZFdTZffUKkDaD6vbgRe9GFqre/hLSZgpzprUKp0/KXy8Pcxz8mt3g5M7jEKuJ2xGUJ
-	keMw3pZsfVvrod0nV1RwA3S+gWJ8Xa0HzYNLfUu69DbjNwoTxINznoGhgbmm8wkB8v4ugtBa8Dk
-	ZGsF1aemeXk+D7WPIpRo1WzPg4aBj7fB2r0tsNQVZz+1KNLjsgV/ZST/SJ6m4jb0bs3J26YffiT
-	sVIJ9esJRP2tl2IXVwvS4GCtdxgHDotTqAYbGgUy6AKdX236JlcRd7XojSwS3t1Ir/LJZtEcwP/
-	4DrBu9g/Ao7bJ6OgS0S4dL1XmrVqrd+VokWCfqmGi5wfjKD6p68vVSIfszqC5qfHYejlZHpnPGR
-	HT4Q/j4upzAlDRa0RGmiqV/CxHpHIS0vWdZfTNQTmUMtkeOOeQAR3aIPI1f04NW2Hkm1OocKSJc
-	rolHBzC1YFEOYoLgmVzZMMXJ6cq8G8KMvIKqGkJXokr9HxwoKrFLf6z28q5ra6O/DRR/qAZg2gP
-	NzKH9128JdCBI2pxnFGWCkReHeBJ2QRVm3D4CS3p//z1LIdbl+3K/1OA3ruGkxE6FcaqhOufAUT
-	UiL0fPesdVBdleXlb6uO9yFsc1Pe1Vyrv/u4LRn4dZjDK5xNXSmc55RMYEsC0rdHr4B/8DRzKQo
-	+Dq56
-X-Received: by 2002:a05:6830:82f6:b0:862:bc33:da95 with SMTP id 46e09a7af769-86315995c28mr35880490a34.20.1796066292301;
-        Mon, 30 Nov 2026 11:18:12 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:a::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316910337sm23287210a34.23.2026.11.30.11.18.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:18:11 -0800 (PST)
-Date: Mon, 30 Nov 2026 11:18:11 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
-Mail-Followup-To: Yury Norov <ynorov@nvidia.com>, 
-	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
+	bh=Zf3xVZQ6YoNiys9HcvFKVUWjPHIrhVxiTee18NoXZGM=;
+	b=pBPD5be9MoUxB16xuY3p40KfXNJNa0IWTaI6aRHscvbkJSCp3iJYr5JgS+Uf7c47EPTVCX
+	dnIUBEag6CA6G3AGMXZ7WcS/voCBa2rAmAwZUBBp8O8vsbGHf8MvLhRbJ55nT8w1fpnMkx
+	89MhlPND0LeBqSLjfq8E1Wri5ERMyFc=
+ARC-Authentication-Results: i=2;
+	imf04.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=selector1 header.b=GsRk2KQ+;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=none) header.from=efficios.com;
+	spf=pass (imf04.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 52.101.191.125 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=n67k8Zk0YZ/9jAD+bjzV69YBNTviHK6gJwvGW0GxigexzPM+ltAHEJjl3euQiA++EwdJOnKHDmFePtjP+JS+HJ37NekoWMs4ET7nhyFIhsdFTz2dgi/zwH9Qvec45qC61Cddg/gd/e0imI7+f45VNvHr7TNW6vdFI/9nAuv1U4F/VwruMl2imEOPezqgm0AOi82cL+gaONFf3P/BYVhcv3QC7l8bnU926bN6l2D8/WlYemvB9sHH9GnKu89k3tFe5gcNUef2kYjsJJtZerV4kA1mYdEAHz94wUpTZRfsNOxdpIPJVDwQFxePLjC8E6vdBBkuw4MOA0nnT+Yffkrw2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Zf3xVZQ6YoNiys9HcvFKVUWjPHIrhVxiTee18NoXZGM=;
+ b=Xtqphx/6E0G/l1qo4gWMc0BjByHVmKMVhWn85T6ih/eJt2zek3yDb8jIio9PAOcC8Fx6crUoomzZGpPvyO0HOLhE1kLGiySLCXtx47bQP1tqj3O0cCca9aorCZR9S67WPL2HYwYCs6f6ERT+F1GomeFoR8hgHBjgkfaCWkHtltmV8uvDnFvLhHrK8tVetQzlwsMQKjB3Yzmq5cXL+471FPeGU3rFGLBOaqVJ5iOnXgDl2mjZTzwDTUmQT4ctygdNGFWZtzmu2kkvblg4YRSCjFYM7a0tB2WFEq+eeJtxlPL6fUq1n2Tal6d1Qz1DNKg57K5rcnlGOC/Q8Pe6n2Gsrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Zf3xVZQ6YoNiys9HcvFKVUWjPHIrhVxiTee18NoXZGM=;
+ b=GsRk2KQ+B89+iNTWv7QkEjSG8X9zjLn6PkimPYvjEcy4LycKu/ZNT1FarnAErwCpvfVlogznrFyMSFkj9fW53gKOrElytwmt7CcrmiZkUdFF3YIGQyn9TeB/jUaHOHuRIc4VvdyXwxCLivEL8GfXSxKciIb404n/16195FRjPZ2Lds5iIV/oh9jstF21FX3RT6nxOEccg3UIvS/MzTDbo+87aRDK7eKwxHD2r6J3G09DijpRc4ePdRA7IGINiZOjy9iN3smiXl/Qvbe9gHm4Xz6b5RAzwpcOy6q/Ur/BC8SBOvZlyn1zdQRs1bM8Y6uVhjn4gcMu3UF1t1iAQxlFAw==
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT3PR01MB9122.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:7f::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 19:31:20 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 19:31:20 +0000
+Message-ID: <cb598f55-5140-4ebc-a14c-aedb5a808b15@efficios.com>
+Date: Mon, 30 Nov 2026 14:31:18 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
+To: Steven Rostedt <rostedt@goodmis.org>, Dave Hansen <dave.hansen@intel.com>
+Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Josh Poimboeuf <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Arnd Bergmann <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+ Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett
+ <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
+ Uladzislau Rezki <urezki@gmail.com>, Mel Gorman <mgorman@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Masahiro Yamada <masahiroy@kernel.org>, Han Shen <shenhan@google.com>,
+ Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>,
+ Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov <oleg@redhat.com>,
+ Juri Lelli <juri.lelli@redhat.com>, Clark Williams <williams@redhat.com>,
+ Tomas Glozar <tglozar@redhat.com>, Yair Podemsky <ypodemsk@redhat.com>,
+ Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner <dwagner@suse.de>,
+ Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Dan Beimborn <Dan.Beimborn@qube-rt.com>,
+ Pak Hung Vincent Chiu <pak-hung.chiu@qube-rt.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+ <bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
+ <20261130124446.72136a89@gandalf.local.home>
+ <75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
+ <20261130135027.364e6272@gandalf.local.home>
+ <85c2ea19-a274-4a64-b8bb-b30ba3b7ef55@intel.com>
+ <20261130141551.48e2a4a2@gandalf.local.home>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <20261130141551.48e2a4a2@gandalf.local.home>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQBPR0101CA0239.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:66::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: 6A0E112000A
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT3PR01MB9122:EE_
+X-MS-Office365-Filtering-Correlation-Id: d76c1fec-768b-4209-db98-08df4f1882d4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|4143699003|22082099003|20046099003|18002099003|3023799007|261022105027099003|10067099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261021135927099003|261022075727099003|261021121427099003|261021123027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	G1W/05k+54DADfbqW0lLVT9g8TUoehmRJrxwaMquNRCZi0oI7XiPGlaYznNFHUi1hg+qLxE+CHtYsR4Y39/u+cUIG8pz5/Av7Zxh1nxbJqrnP9mJtXhigMmVvirwTLBY1n05kOelbts466TS1qmrfSMELbM+WfYXqS7WeA52+dp0BOHDBMYKuoS2IEnc2w6PasmYhyAR8AXUmklnFHUh2Lc4ODZxp9p4GN26yaLSCPStBU2SJTgua+dOcYXRmRo5cWX/gUCAsJ/E+UQKNWq9mi+HklPCy78PCGrblRMfTWeMoDb17IKCqJpDdolaCY8pko5UqKn1ZTk+qHLF1KR9MjEoGoKuJfPopIPon9GgD/kabe+J61f4O0yYByXTIpr9A0L0SBg6sXCyIcfSryc+wgwQGi7+Kdq+j8sFr4Yi62la6MNwtxmWtHn6y4lTJbMFeR9umZZnkVahn5bV1WHspLH25bWePQY0vbGkev6l1CbMJNNAytNQYVkhaW7TtW7ULFh4IERHvaVDgTDK43VYjDO/60ttIQR33+30BhDYnEE9ROTt9+zcVvmpums6qvQrt8UecN7ictk9och50JoNny6Ur3rj0rax+mN+dCPiN8A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(4143699003)(22082099003)(20046099003)(18002099003)(3023799007)(261022105027099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261021135927099003)(261022075727099003)(261021121427099003)(261021123027099003)(261028144727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TWZ3SDdOdWEzZzdoOFJadDN5TnMwQzdvakx3Skd6bjdhLzdHdHFsMkZBbkN2?=
+ =?utf-8?B?NkdHM3FQemd2VVVubk14c1FPeVc0c0JhNzhJbjU1YUwwdndzRGNjYlNmaDVI?=
+ =?utf-8?B?SkdTMHJtTlFUS0d4T2dHMVA5ckFvL2lsaUwwR2RPWFpBbk5oVTg4eER5TEpQ?=
+ =?utf-8?B?dFhEdTJoT2dseTV6Wkg5ZkVMait1RkozdU9zZ3VzbFFoclo1Mm9tbVBiWG8z?=
+ =?utf-8?B?dXh2SkxYN0dhZVF0SVc2R0kwY001dS9qdEYzL3ZaN2ZYalkwckxrVEozL0sv?=
+ =?utf-8?B?MWtVK1doa2V3QkdVakUxck1pTWRxRWtZQk5yQlVxNDRoL0wvclZxVWdXRkVz?=
+ =?utf-8?B?QmtUbUpYUzUrVkI1ZVBoejlYYkVuYUdnR2EwbytNYTJ4V2I4MHRQenBIVmpt?=
+ =?utf-8?B?ODJYdkFuKzlaZW8xeGhiakN4V002SVM4dkEvMGZSbDcySnJwdFpvVDIrdXI3?=
+ =?utf-8?B?ZXlDVUNqaVFqUm9VTjM4ZkxVRElZR3dUT2V4SXRyMTJiZDR6UDlGRFkzaWZR?=
+ =?utf-8?B?L09iMm5KMkMvYW1QZEpiUGlZWXo0azNEaTk5d1lYcFArSjJUakJTWXE1elhq?=
+ =?utf-8?B?Z0hDRmsvTjFTcGNiYnFWU0VaSXRGTDBJMjQ2dnJsaGZoMnhwYUNlZVlWVzVh?=
+ =?utf-8?B?endjZ2t1ZGF6dDNSOEgzS0xia1F1U1RIYkZ1K2E1NTJFcVd2NXAzZGNUSFBv?=
+ =?utf-8?B?cDZyUlI4WHZuT3hwSXdBMTM5U0MwSDR6U3RnUXhRMGxjcW44RnZmWXR3a0o2?=
+ =?utf-8?B?bFVDS3E3SndXejFYa0ljdEpSTkdPenhtSFQxZ2o4Q3orcGZrbUxXajZPcnpS?=
+ =?utf-8?B?MXZHWDFuNDNXNi81VE83NXlpNWttSzJUMzJnQU9MeXBjMS81QUxiVFBWMEVm?=
+ =?utf-8?B?elpEQ1dvZ09tSXE0Z1IweEF5U212K3hucUtma3dBeWJzVk1NU2FDS2RudHcr?=
+ =?utf-8?B?b1hwMEhFNW1CUmdsTVdsRXYrWTVQak5CRFJ0ckdJSE9ZS0ZiTlFpQ3dVVkVm?=
+ =?utf-8?B?dVl5REpwaXZ0aDZLRjZGOS9QK2g1bHdjNEVkR0lac3RrM3JJZkRJdWpFSGdU?=
+ =?utf-8?B?UHBKbkNtTjRFaE9LK2M0QW05Y0ZNUGNubWl2bXVPL2o2OHNIbzU3alptcDNz?=
+ =?utf-8?B?UDQ1RUNicHg3UkNxQzA1OWFScHY4U050SmxpSWJyeFRDdGFjUzNLSlN2SUpi?=
+ =?utf-8?B?V3FuN0RyWjJKNUY5OVJ0NUJET29taDBJZ2Nic3RpclRTWnA0bDV5RXptNmdN?=
+ =?utf-8?B?U1hJZXNkaFlzS0NadGNyeXh1bTVkM25XOXM2bFZjVmFqUFF1M1lLZndZM0Nt?=
+ =?utf-8?B?YlFVZWhFb3poZjhOZGRsb3hpNkNHT1lZNHZCRzZXYk9BTDlyR0l4czcydnpp?=
+ =?utf-8?B?eHhlcldPN2xGaG05RVZQQ1Y0c3BrWVM3c1dTaXYxbXhNaitCNFRXZW5lRkdL?=
+ =?utf-8?B?dHFVM1ZwUDBSTEFvbVlJL0dRdWdqbUVNRFRZS1Z6cnUycmwvUHdwekdPOWc5?=
+ =?utf-8?B?UHVwTTJMaG0xdVc1WndnVk9aQm1OS1hXT2Y0aUFlR21wOUNHZTBFQzJ5K2xR?=
+ =?utf-8?B?RVd4Ums0YzJSZmxDRmttOXp6c2R4UkdNWkZKUzdEbTJEdEpYOG1QazlBQXVw?=
+ =?utf-8?B?bmkzSmNoVjVqa2lTL05HdlVPSEMzWE5HcWtPaTJEdXlwK3VTT1lzL0tEUS8z?=
+ =?utf-8?B?K2F3V0xKMWVPQ1YrUzZZR01qOERSZG05ZzdxWnBRQkFwTzlYMlo4amFYOGsr?=
+ =?utf-8?B?ckVsYXBTNzlwM2lLeHhzKytyQ2ZUdk83bHY0ZVVITFBEL3cvaGxheUpSUFYv?=
+ =?utf-8?B?OGI2OUtHaURJbEt6WU5xZHJacVBXZU1vQTVoVWtQNTlKb000aTBFS0RQU2FQ?=
+ =?utf-8?B?T013ODFNOHJsakcrd0VEMkVReExuZjhxa1JDR2ViZTVmRDV2TndhaGMzVGRM?=
+ =?utf-8?B?L1ZqZWRJNWx5VWxLSEEvTGhWbFFjRHdHeHdPVGw3MVVyUVRSVWorNFVwWU5B?=
+ =?utf-8?B?blVsVUwxYXRUSzJZZGlGQlh6Q1hpb0ZxajRHOTY2RFlkRHd6cGQ5Y3prVlpQ?=
+ =?utf-8?B?cmFlS1c5ZDNYMCtQbCtNbVNLRmx4ZkJvQzdWZnRDQVlaWkJTUER6bVVDUCt2?=
+ =?utf-8?B?OHQ4SytrSXorZVhINkV2SVJ4cVFway9ReUpuOXJXbUc2UzZrUndKWGdnLzU1?=
+ =?utf-8?B?bnJ4RHkvcWRjM2RQUVFLK2cvR3RVaEo0NzREaldOL0tBc09iRlVldTMyQko5?=
+ =?utf-8?B?Y1pPQng3L3cvcWE1NUZnNVdEdWxNOVcxdGFoSXMyRFBXSmJkNWI0KzZHcytP?=
+ =?utf-8?B?YUVmRkZyVkNPc2ozWTJVUWI5Rko1SXJadGdHU20wRWgzcUZaMnBSemhQQytk?=
+ =?utf-8?Q?H6q/uzAwTG6awkDU=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d76c1fec-768b-4209-db98-08df4f1882d4
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:31:20.3589
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /YxQMqvxfiljg6HUgJlAoLFEBl96MJsjRQnwonqgVoTV9ZVMz+od3IxbxjS2ShiPSnzfcCiwUN4VXNueuRmatAFRZsXoNEMnLMTXbaYuXdA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT3PR01MB9122
 X-Rspam-User:
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: jj8iyxahry73wsmxa71neqodwdbo9hgn
-X-HE-Tag: 1796066293-18963
-X-HE-Meta: U2FsdGVkX1/hHdMraJw7UFq/1B/Jkn118ueJeR+xNvsbmGjv5v0ad0QJ97jqzJfP1JOqZk9nBSkpnpcNV9se9gZvZOS1CBGm0CN3OaA9AllEwfCvzKpmoq/QnPRjTbGjYMMKLERyQbr2JoVXenTvB23I4lgfKMVNm2T7ftQ9sjo91buI7GskXUNrc0mVUkaEN6luCcuewAjDqE+UrDSrFcqe8susYThOrTVWOayjoTLoO3zn0+AKetWNHev07pyaLT78OlHvCC9VhJNLOvZYmQAMrhcAMh2UMyoq5AQwra1PBupDX5PITp9IBBf73h2xClW7RX5HfNAdzVcyM1lB+F3vAPx2wa5767r/gZv1JqpyoglEvaXymPmohYLtTa3e9HTIRUWtxoXsNlvvfTKxyojx09fxhWCvlsQz80VkBm3cnxygz0wAqdGzAnwfAYr6wfAR6B0Z9KfrkBMv/GPrrPTiaDwmV6yKFZ4FrsFSfE+NTP+UAKCqW7Z8/h7yTzVFsy2kMHV26W8yl3mPjxEWdWbWmocLSXaxJ8clZ+JwvTCx+mvQgsFtdH7eEyxiRACvL4a2JyDcUDiouJoFIv2uLLBPXAgTY2yoRFVxmnO8Xh3u1O6lL41uyfwzjxt1dYTKIjtIKMyWbqst85hrp38wgBF/tEJ2plAk8r3KfEHEHpPUwblM0s2uZJLo1+FpbqSPqtE0/TitoqhyvJtVXC7bmnWzx3bNZ+yBTtnJrXSQcxUu7neW6wjtbcOIsm2mMDCC1N6S4qDFxs2BiuxKvRdVfVtq4tRKZrBtqRKAibfumwI9wWsTcHUSk5dFN55W7OOdB3X6izyZfbjiMC5kK6YjH/TsF5aBa5FPSaweihxJAOXQ0IUJtsva8o1pz2/W8imLnyVfzgnmVZwp35ySfzKnsRNheveEXsNbb/eV3DPhM9Lec16KATs/qqOky3s7jMKQQgRK2AK0D1R35y7QTUS
- b65Ypvty
- HX3kvqIt1nFU0LIjGXKoknsQb826GbfD8eFbb2N1GiaPO+Y4xOT5/J9s2ex62T2L8NAKs2Yuu+xa8vOt1TATrH/6RUmo/n8ww6iL5TvgO140DqEwIkKP00svI9nM+RYIyKMDNjRqIhfLl8YDeiWT98K3zWrBZYpPuIz6bwe465EW+EmTLCuVcqw19REfT/zH6nv9wQnTwvFg0QdQNZE8RBcZtpjKWYhJhsfwU7jdyEc3KzNDNx1TZUSUVUr69dlIwLbt+nhuCJmtDRCLkKxLFNwO2+dFjMyq5BPQl2eJN6iaD+9NnqGmrbjDhSCdqFaUxYRGyDHzs1jLX2oCPdoTDFNuIF0oiTE9l0185/J1AVvz+QB1MypJn27AXrxrheWFfa26gPMCOesD2nH3BkLFuIfUgDyuOU+aiduYVSLoT1OMvE+D3DTlmt56Kj4B/dCjxJY8cYwSPH55A80cqPg7cz0O1ONESCHth5COHjCdbsDod7Mw6AppIjJetqhaZWVWVKzkfWcbBi84k1Mqa1vpFajaste6kv6DyOdQ+O3OnScDYizClB+e06PkXG+jHOZhfUxMmMVKZPEMZH7zMZol4uc2twZdICoL89mHswSkUqgBALVaPJnN9RlaB+bElxIBqjHgtWyONuQqVUxZF8YiCZAIhSf37avVyd6T6YFLZSIp93xhVhbuKLlyyzWOF0+bNFJ4Wy5h8/tCEQcfOTfrIvT7A9cOFWFqGtx8Igxn6i/iB3qzM14xJaN5gZI7a72Oo1Wgk4UTiUr8bgLO29wABSqEBfX/fxggroJsoc25Po5SH1Dwr+8B2x/yi8bsMduwhLP5SeWR0oH8Px6w/UbPux/vfsYnf3eEhUbKV+01rB1vsBgE=
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 436E640011
+X-Stat-Signature: q6wtw8qqo1pyfezrqx6g3pa4ztdsrdqw
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796067092-118342
+X-HE-Meta: U2FsdGVkX19vRChni45EOeED5OWR21NEx4RV9SSF+3HiI1U7bTy6iRJ/VhBugLHHms3cvrExGO2kE/zZ8oyQY/2YlXdKdEAeHD+YBwInzJWwOgQMN+aZKxRAcxAavJhH3t1SVTDaHC5tLcCbT+4uCbl/OI1Ncmw1nKmP0fTEF+ThgTGqP/TRPblLBJhEtytp3hRr7gQ74kvAkfHnMsR2SQbPHQqmz83ZZMEEkr9l/ohdGKwXOot+53w8EqNx5V48gbMZEHcbKC2owpcZAUsscHupXl/ePhSx8sQiaHINsN/rM1UlWU2AyPmt8mfWw0/ah8gUoJlO7XsQJevmTjkYzmbob5jJXlJwEczwUPjoqdzsREs2KqTkiCzhYk6HWYu9IDITbEDSivInB3ntx8PqwgejCSSZDlaay47D/lDwNgFRp0p7G5QhuHdmnPvHsRO6nM3/m0OllarPoaP9aq/p98CKluHhKlGcHGjc0SxQN/9QF47rYoRQXYLK9bMZQu4/+Sa9ETQO2osv0rkIo0YLtqsWahYsZr3y42DulbJWZwczFdUsrRsAGJ8J6XmdQkykAnkSIa3AtSyxbH0S4vP6RXIkiurT6w85/Jg49PyXohP/ZFMCnzEtNSJvVRrREZtUnayCMrs1/5arIAc2VQstFJhuddr/BjPBRc/mVdkLPt+P7Qa0C8jd5l1gcCadAWa+oS04v3OAUY3rquL5fEZjildldZi9e298n+KGazRIKGR3XegtDlDWLYSVSGJeSYmgtRp74fL9y7XSuSpGiB+caJxzr/UgZx2d1LKxV9Sv2al41R99VRMXwRoIRpdnanvDwZHkUjMNMj2HN1hrlEfQEWen0eeUYaGVYTdpiu6CRvRpG7iYrvyfZPeHngWkr+0hyBBHbV0Q0754qqfyHaWOem2kE0v4XQXH14V/dyuFT4bTXD10gP0l4/AG6T0Gy82gdUktRvl+v5AmyTWF3AD
+ ip+7bxon
+ qAtPvrPhrmiZmnOOMLgDUP960aCAEP4jaqwmnVhysadRP0euva4QCxmWIv6xPpN/couPFTfHcVqeaqebE1vin7ywhNvP5g0xHDMlWKLSjCnnMcxPOqT5yqS52aFFreCaKEj6iQmKDH8vj2RGSsywpfRHNcsp5igN78sjIU5kFP7eR0jjQ7dmXnCWYchivLISkngJW9abiquBDOtI8+GX8bK/IW+0XoQpgckP4zFyE3Le4tXZWBcTuAQwf/00dFweYJlgJAwDG4UWxzzikokPZrFqcTzbsJtkM+2fPsVACRObS10k2jakRfKkO0jIoMyki4HW07rA1AUndscn97by7dk3i/ixkEAY/mL0dxUdlzgRQUDsVezNr/PXaHUGLja0UMoqDg7P2Dl0xC36soLOWNWYV4GFYG0mbzavKf4AbBgk+VYF9jKWC8O7q3fci2FuZzYgR+EKBUcsDjzYSRmEA3tEGZNwH3+xy2+74l6ZFFU+KGstxDOUr1FcKW/6VIp3uDT1BctzmTRT04JMcpQKG302tsliBSptpCkCP92DSUTkbqD2V12s/TP3+QTCxrJO1FYZxy1XAUc/FTh6SkCU9v3fKeWX1EoC+eWU6ZQX4/NBBHyb+3rpJOe1EJUYqocrQjcc9diw7HrqZAq0RtVZHtEUtMt3w4+edS/T/EnIjnAIn7+LJ5JiA/QkmssHDKTHBwMKdtiB1CX8GO1OvAB5A3UMnot0hHNyqKUWEouCZmXtQ+sAMVtf6IANDuJ5qfPOyTCBVBPOrK7d6/F40QOrEWIbq+obBHjuqSLs6QRf/d1tT/Z7JQAh+aJM3ba0OIDGNT5o2d2fNAXCrjVKWpnSBfD9HCmZ5DDJUp0l85XdIi5bPvkAYgFAT+qVaiH/4f6LmFTMVlZ1Xb2SbD6XVxMfXOwJoJNny09r2tuKwUlcGqIv85TAmVH0pFQ1byA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -160,84 +203,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 08:48:24AM -0800, Joshua Hahn wrote:
-> On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > nr_node_ids describes the runtime node ID usage.
-> > 
-> > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> > actual number of nodes is typically smaller. All nodemask functions
-> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > on every traversing operation.
-> > 
-> > This series switches the kernel to runtime length of nodemasks, which
-> > also saves up to 8K of .text for minimal config, and accelerates basic
-> > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+On 2026-11-30 14:15, Steven Rostedt wrote:
+> On Mon, 30 Nov 2026 11:04:24 -0800
+> Dave Hansen <dave.hansen@intel.com> wrote:
 > 
-> Hi Yury,
+>> On 11/30/26 10:50, Steven Rostedt wrote:
+>>>> A. Get a Meltdown-free CPU.
+>>>>    Pro: Simpler kernel maintenance forever
+>>>>    Con: Lots of otherwise-fine CPUs can't avoid the IPIs  
+>>> I guess my question is why does a Meltdown-free CPU not need the IPIs?  
+>>
+>> Oh, that is a good question. I was forgetting how this thing actually works.
+>>
+>> I was wrong: meltdown-free CPUs don't get to skip the IPIs. They just
+>> don't have to worry about the per-cpu data structures being unmapped
+>> when they come back in to the kernel.
+>>
+>> But there did end up being some substantial complexity with the per-cpu
+>> variables to make PTI work correctly. That's the part I was reacting to.
+>>
+>> My overall reaction is still the same, though: too much pain for too
+>> little gain. There has to be a simpler way to do this.
 > 
-> Thanks for the series. I think it looks good and a 4x speedup on the
-> nodemask operations is pretty awesome. I had a question that was a bit
-> orthogonal to this series, I wanted your opinion on right-sizing
-> MAX_NUMNODES.
+> I will say that there's a big demand for this in my new industry where we
+> run most our work in user space under NO_HZ mode where people get really
+> upset when their applications get interrupted by the kernel.
 > 
-> Something that's been bugging me is how much memory is wasted by
-> statically allocating MAX_NUMNODES sized arrays, e.g:
+> Without this, just enabling tracing (including perf) on any CPU causes a
+> big disruption to the system.
 > 
-> - mm/page_alloc.c: node_load[MAX_NUMNODES]
-> - mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
-> - mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
->                     hugetlb_cma_size_in_node[MAX_NUMNODES]
-> 		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
-> ... etc ...
-> 
-> In addition to the script to build the configs to match the local
-> configs... I was wondering if you've thought about this side of the
-> problem too. To be honest I'm not sure if there is much we can do, but
-> I thought I would just bring it up : -)
+> Maybe there's a simpler way to do this, but this isn't a niche market. It's
+> pretty much all of the financial industry and likely other use cases as well.
 
-On reflecting on this over lunch...
+My understanding of the high level dilemma here is as follows:
 
-I did a quick check and it turns out that the static overhead associated
-with wastage coming from MAX_NUMNODES >> nr_node_ids isn't really that
-big. I do believe the real cost comes in the nodemask iterations, which
-you handle here.
+1- the kernel needs to learn about quiescence of all CPUs (e.g. context
+   synchronizing instructions) when it does code patching.
 
-Sorry for the noise, I should have checked before commenting!
+2- currently IPIs are sent to each non-idle CPU to achieve this.
 
-> Thanks, Yury. As for the series I agree with Lorenzo, I think some
-> additional context for the cover letter would help me think about these
-> changes.
-> 
-> Have a great day!
-> Joshua
-> 
-> > Yury Norov (11):
-> >   nodemask: add 'small' and 'large' compile-time sizes
-> >   nodemask: pass nodemask length to node search functions
-> >   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
-> >   mm/mempolicy: preserve full-width userspace nodemasks
-> >   mm: switch to runtime nodemask length
-> >   MIPS: IP27: switch nmi_dump to runtime nodemask length
-> >   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
-> >   mtip32xx: switch next_online_node() to runtime nodemask length
-> >   nodemask: add nodes_copy_and_extend()
-> >   sched/numa: bound cpuset trace masks by nr_node_ids
-> >   nodemask: add cpumask-style operation size bounds
-> > 
-> >  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
-> >  drivers/acpi/numa/srat.c          |   2 +-
-> >  drivers/block/mtip32xx/mtip32xx.c |   2 +-
-> >  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
-> >  include/trace/events/sched.h      |   7 +-
-> >  mm/hugetlb_internal.h             |   2 +-
-> >  mm/mempolicy.c                    |  55 +++++++++-----
-> >  mm/mmzone.c                       |   2 +-
-> >  mm/vmscan.c                       |   2 +-
-> >  9 files changed, 123 insertions(+), 73 deletions(-)
-> > 
-> > -- 
-> > 2.53.0
-> > 
-> > 
+3- NO_HZ userspace is allergic to IPI delays.
+
+
+How about the following idea:
+
+Introduce a new vDSO which can be called periodically from NO_HZ userspace
+to note kernel quiescence for that CPU. It would do so by incrementing a
+counter in the rseq per-thread area from userspace. Observing this counter
+increment would allow the kernel to detect that this CPU was running in
+userspace at some point between the two loads of that field from the kernel.
+Those loads from the kernel would happen from remote CPUs. The running thread
+on the NO_HZ CPU would be guaranteed stable by the rq lock.
+
+Let me know if this may work, or if I'm missing the point entirely.
+
+Thanks!
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
 
