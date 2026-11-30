@@ -1,117 +1,153 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1886B606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 03:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2531C606A325
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 03:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y/scKT1z
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yz5QPkDw
 Received: by kanga.kvack.org (Postfix)
-	id 1E6EC6B05B2; Sun, 29 Nov 2026 22:21:02 -0500 (EST)
+	id A76B76B05B4; Sun, 29 Nov 2026 22:22:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 171426B05B3; Sun, 29 Nov 2026 22:21:02 -0500 (EST)
+	id A27F86B05B5; Sun, 29 Nov 2026 22:22:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 038306B05B4; Sun, 29 Nov 2026 22:21:01 -0500 (EST)
+	id 8C97E6B05B6; Sun, 29 Nov 2026 22:22:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id B21106B05B2
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 22:21:01 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1738DA091B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:21:00 +0000 (UTC)
-X-FDA: 85490333880.08.C9A1B9B
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 49009180003
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:20:58 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="Y/scKT1z";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf16.hostedemail.com: domain of pocj8ur4in@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=pocj8ur4in@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D7C606B05B4
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 22:22:41 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3F4E4A865E
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:22:40 +0000 (UTC)
+X-FDA: 85490338080.25.859C613
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 6248B140003
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:22:38 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Yz5QPkDw;
+	spf=pass (imf26.hostedemail.com: domain of safinaskar@gmail.com designates 209.85.128.54 as permitted sender) smtp.mailfrom=safinaskar@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796008858;
-	b=4lLN4B19Y+WTJRPd0eIdz9UT2UkCH18BbHzNKqCLpG58L+wr/YlfmBgYKAuc/mHouPdLPq
-	7ZznaSKsVvaUeMqJXQowSzTI0gu81Lg8xWdiXYK2O8tHw0mHeWf+Dm3aDs0GIEGhsQnYGM
-	uXJgzqaOgG6JxzjhzMTmxZ0G3EVo+xg=
+	t=1796008958;
+	b=1BCBfol3keauDsLsnUbN+6+NKzaT2AVph08J7EcoNE4aHEeXAAL1m8JRpDPheSj6f/3zMr
+	EVw+WJk5V//CAiOBTeZeiyRbbD+X2W6CdAnDOYc5UbktLm18zK3JnbAMFyibkDuyXTMXDC
+	e/+y9KISkZauCqcKfODhT+uCpD23+Z8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796008858;
+	s=arc-20220608; t=1796008958;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=t4/jgDWgSk3Q8F88A3unW3wVUI0Qv9T6IN3/KvX7xIs=;
-	b=6kDqbMm2ioN3AUR3sRe2znb0suvxPhTK6DJX2WtOYHn0HDtPGEPXPCNnRCYCemk8yuLkmP
-	Vc5i5AYBJZkMXRHmb9lo9kvfolcrF4FAKLt6ppQ4tKkm+k1bwpgwx7USAoNbES7q+BlBcq
-	PAq7arlLmvtWErDsMk6uP5Si2kzOhkg=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+	b=kPruMqVM3BgLDn/IA4WkkCRzXADIoJ5KBzQIgctWhrrDeMq1i0XP3aLiJQhQn6C3Xj68ti
+	nXXYEgGSicTfyInn9jJZuxwKEBL2oCdA82GOZmkL04wtqzgCdn33waAziwqawWEmA5+Oxa
+	VI2HG4Hng9zSOA0bjJKVWlQcrN55gd8=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="Y/scKT1z";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf16.hostedemail.com: domain of pocj8ur4in@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=pocj8ur4in@gmail.com
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a3c08d6928so14969371c88.0
-        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:20:58 -0800 (PST)
+	imf26.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Yz5QPkDw;
+	spf=pass (imf26.hostedemail.com: domain of safinaskar@gmail.com designates 209.85.128.54 as permitted sender) smtp.mailfrom=safinaskar@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so82583525e9.1
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:22:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796008857; x=1796613657; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t4/jgDWgSk3Q8F88A3unW3wVUI0Qv9T6IN3/KvX7xIs=;
-        b=Y/scKT1zD7b1SU6uuhmndQFwOH5MCTRmc3ClGsrXaVqgS1slZQC6WC9AlBMn1/QQps
-         mxfY5N7ub9hEQcKg5nx+2szbXNvN2K1x1xtyfxhyGXUrvxwdM2f9IA7Wlg4Vv9aQmrlg
-         ZbCwOZQEJJMfdOMO7zUclSt/3Mkcp1mxLU2S9ihW8xe5ejIaxMQwoInEELhkmlfhvB5u
-         KIUN2UeDvtxa9kVzpFa5BQKL7q5+Wi2Qdag66nvJJa8DAGrZu3BHPP5aT4X+2dXiuRe7
-         THISHLZi29jeA2FwmqoCSFFG7OhLxX6sbrsoZO9YDbe0qjGNTejMnTyLbIABfRAX5RWq
-         4VlA==
+        d=gmail.com; s=20260707; t=1796008957; x=1796613757; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+        b=Yz5QPkDwXtMH7rw4/h7KD7kDPdUwjQMUtWVB7aMFrEWVdQ9D29L5w9SkCTMxSd+UuX
+         PwxQVEcEX7SZObY9ntHF0E5srkv9m0kV+krdqyZh++rVwnyqbMIPzsAiYSSZbGQuL7Bl
+         LaMD3iY3GXK7LvdXrkgeV7Q3sNN+7WVFeaSu51AEbnyqdquHSCgGSRhK+0xnEhGywcZQ
+         C8fdLfOtifqL7Wel7ZvueW+WV85DLf0NgtX5iu6RRZn36YMwRJ+GGYgOJU1pHG32zfTh
+         r/OpgvOm3Popz1AFMl0l7/wP4bfw/pW0/w3JCWhUjX9/+XUJJJwfnZMUmG8q9klCY0a9
+         taJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008857; x=1796613657;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=t4/jgDWgSk3Q8F88A3unW3wVUI0Qv9T6IN3/KvX7xIs=;
-        b=QkASWcBkThj8pXOdtAOIn4xrE/K+fyFsy3VjpTRgmkui/CHuMITWSkMR9oxm6cZkTN
-         9P9mcMgKIfcJluO5qotX6Jiyct7+yVNEtLEgzkj4gwNK/N0VjWtc97Xspm2ZFAw0jgxP
-         ynnxMWUPF2CvjlePnf1jCnU9cqpY9eysZrb3GB0u4u3EIfNmVLnwKgfsd1oU/t2Y1QT+
-         mLJ9UaxhKYNB3txFe6QQMoGwXm+0+lbQgZcmCJx4KVxISM0EUjV7iisc7DqysEi++Uis
-         3ATOO2c0BfPLLZInjSBdWggr56vEjaNPmq2TS9kRwluT1CJLEX9ED/suovjcgSik+3W2
-         EZJg==
-X-Forwarded-Encrypted: i=1; AL+hErFRGUyKrn5IWEMbJq6zWwtl5ngPEPLItpBvwShwFRRrCqXuoztPXJQ3+cDJF365cYl/rcOmAkypQw==@kvack.org
-X-Gm-Message-State: APuU4Z/CW9pFWRTSKiuVuxrR3g4tqB3nWyoYOLJ7pFaqz+oIRQoO+uZt
-	g0hq2sKi7OywGsNhLcxceWT4w/g1XIfT5Qzs8hz9R6OM1kCG3KKtPk9g
-X-Gm-Gg: AZFdTZcodWDKR8UnTVOicHbDRp4RboA71ZG9k9CPzHAQ8wSwK/hJ05zd14+f/tn5aGL
-	vbZbjpuhKvuEfOukBHt+OqUPc69dSBJCMESwzCAKBXQdlFWb2SpSsPN1yvFrV9eGrBlhuLQLSnb
-	mky+tTmOw9WvMYeLtrTB95tBA2EUyMAV/EwNAvU5ducaktwRT4FlEB70o3Aircz56zrho2AcMcc
-	VA5z74vlyMsGsQ2U/1gFAzjrYlA/s0blEDtC6RiA+qn6Y6lvuGE5Ny0bU1kG0ZR3+ri0kGX+3tL
-	r/yhL8jW76lbZ8v8Pe3nfgfSRRaOjYQVO3nuxyVV5vdsdBfD3NFEXVSHE46S+5Cw7idRtLV5w1w
-	99lfZTedKQOPDhcfArnU+V8ACln/aTcNjVftPO9euiM7bZ8NPtNAc4idS7ylCi/ey6YCmC035XP
-	s4OkY4UAB5WRpXHM81UzGKKCxoFry4E85luUInGIZL+aGGHekUSOE7OIytvWC5SHgfMeCRXVBww
-	avBD8tML4O0dbTyHtBklLYjRuZmFXu80kpg8GVtQQbkMvFvEDASjSB1iHU1X3FejAjOPomBnqL7
-	ZOBrUMsz2SIikwVMy9m4dKyR+/lUx6QCEdo=
-X-Received: by 2002:a05:7301:4281:b0:386:a193:9afa with SMTP id 5a478bee46e88-386a1939c38mr28504891eec.11.1796008856804;
-        Sun, 29 Nov 2026 19:20:56 -0800 (PST)
-Received: from [192.168.45.62] ([218.48.198.193])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm118552910eec.11.2026.11.29.19.20.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:20:56 -0800 (PST)
-From: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>
-Cc: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>, David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 RESEND] mm/secretmem: Keep locked memory accounting until inode eviction
-Date: Mon, 30 Nov 2026 12:20:21 +0900
-Message-ID: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
+        d=1e100.net; s=20260707; t=1796008957; x=1796613757;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+        b=Z6eLCVBTnsAZeXdG5h9PDa1dWd4R52yqmFoyUyDbjs6wxDPIKJr/fLLuJYc7hiRdyi
+         tYxosqziZ4zaoVYOfzbUeh+vwJME45pEfqnSx9qpsfHfPWkDyncaP4ix1RS5QUUx63gt
+         zgcqmLuAdXt0chP3hQ2BiRzzF97PsiokSH6TiXdEwxnHNcJmufS0fr1lwtX0+EXP6nY/
+         QNrFTaprRc8mr38iGnCvvDWs86tgWfR1Rv9NeAAi0CcVJJVs0EKoxnrZerQm+HT3hqxj
+         kyk3sKIgQ+x9nZSYKwz6SNDjSG4B86S8XkZPl75qNK1a8vuR4jfQ/pvXStF4ptcz4Gpt
+         10Kg==
+X-Forwarded-Encrypted: i=1; AL+hErG5CQZNTrA8YwRzy6Qz5ltUMhtBZB8/DwOiOYS3MqSHHVlnKV0H163xOLOx1rrdqvyG1DAprBlCbA==@kvack.org
+X-Gm-Message-State: APuU4Z9uQI9GHQ4dXuN3etiAQX1PvnqdV3N8FmSz/KbnMKikpG+kG8wT
+	w3tsoKIfJrPVu396DKBTAAmkhEQoQ2XPtK/DURtuJX+SReL7NDq+7Nza
+X-Gm-Gg: AZFdTZccvhfK/tfYusfkXrZiy5ytwIYMUHs1QV0EFZ/VWoJ1oHHmRHIesyKEgwgm6A7
+	m9dBTdwJm+VUUheCXpc1gyMCkJmnvlVd9A6CV6/FqO8wXfTWQYjQr2Rsiha9lMYF7wXG8l7cctQ
+	oDPlwiiC7eKWY+uxM4NCmlIzlb4IUb5r9Q6tf20EVuU20qzV1x0W1Krbvycb1OHLfLPqqc1mn5w
+	CTNjyPdNq1T90UmPlGsV7w8bMBH7CPyBRKWu8FQyUQHDUKJBO00mbzm6e0twa5DGb2s0IH8HQld
+	OegRfn4irEM0BZZfv4aqF9slTVXBSajTGjzOvlwsVT/TilCS4KPjS/5c8oc1qdcydkUF32Dtmp6
+	puwZ/FNkb1LysH3wgUmKZMUqX3TguPVYuzFx01jw4vOH2weaitE7wKG7ZODaaCghn+n1jsw6wdr
+	kWy8AwC5Qf4i5n40YomLSXpYEPSvhlvDb7IDNGptsucNOQ3y3wzPtgFLGXQij9KAS+Si8s7blO/
+	Rj7CCsg7nrO92KoTG3mw+j3YsUScPukEpJXcqx5TwT5QmFWnyJ8TDUiX5CzepStUvX084P4BP9T
+	CeqQwmyL+yKhY1f0OCO/BL+Ubg==
+X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr712482085e9.5.1796008956584;
+        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
+Received: from localhost ([212.73.77.104])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884911e3sm1102537545e9.6.2026.11.29.19.22.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
+From: Askar Safin <safinaskar@gmail.com>
+To: jarkko@kernel.org
+Cc: aleksa@amutable.com,
+	alex@amutable.com,
+	alexei.starovoitov@gmail.com,
+	arnd@arndb.de,
+	bpf@vger.kernel.org,
+	brauner@kernel.org,
+	containers@lists.linux.dev,
+	corbet@lwn.net,
+	dhowells@redhat.com,
+	ebiggers@kernel.org,
+	giuseppe@scrivano.org,
+	hughd@google.com,
+	jack@suse.cz,
+	jlayton@kernel.org,
+	josef@toxicpanda.com,
+	kees@kernel.org,
+	kpsingh@kernel.org,
+	lennart@poettering.net,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	luto@amacapital.net,
+	neal@gompa.dev,
+	oleg@redhat.com,
+	paul@paul-moore.com,
+	ptikhomirov@virtuozzo.com,
+	safinaskar@gmail.com,
+	sergeh@kernel.org,
+	skhan@linuxfoundation.org,
+	viro@zeniv.linux.org.uk,
+	zygmunt.krynicki@canonical.com
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Date: Mon, 30 Nov 2026 06:22:22 +0300
+Message-ID: <20261130032222.3688140-1-safinaskar@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <awqkft-e6Tbj7dbJ@kernel.org>
+References: <awqkft-e6Tbj7dbJ@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 49009180003
-X-Stat-Signature: rqhzr9hfmimgjwgyqnxmeckxieo7niyd
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 6248B140003
+X-Stat-Signature: sbqajszoh4muorwdeuehgw7cqk78k979
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796008858-532054
-X-HE-Meta: U2FsdGVkX19Q/K7qWa4DGAIRzDC9VnHbPzS3kBERdv1QeVRxPm27epxPDe8IrgSpuYE5eiRCSzgwrmPMuN70FjENBCWWqq+BK7tkrsloQc70JxKL8JSFZwkef+2qn1YXliH1scX2y02K8KFfiNNuh2th+MJfr0A808QPW3FBkmY1i4x4DrDnFVf1pIYX/UfJlbeKsykACm/lUOMsYU4rwhZPcTnXmesa7eAOXp0V0ucUkfK2sp3pEgIaL1llshzI+7EXwSQRwtBdeARbRaBfcRYkfxAxKln6TKDRgSNv+9rvpdPYSnT6dkc7pmSk2AaY6y+ZZPxqIk9gc2tiSviNktW8dhaAyZI2YiXJs0ys9T9MDlYwAX9gjnyftSham79XAj8+Hu5wfcJaEzdGv+yGGOVOLX+kh462fV6ggsyRRHs0Gflu4OBh6YJR4UbyRwbDi9xtmdJ+SgEhuZWMFLsn24oFiaApRcou7FAThVzsotPT2wj3x+g2jjo9m/duUGst9yKz7oehJGwid/IbTQaw5FMKxojDw7HDvapJguqptgxHbB9LIVf3Ky3YzMJblKK9Kg2/y7nH+D+aXUMJUTNH/z/j3KwEMBVsQv1+nODrkTlTpBBlgP2OcV3DnIqy6N+ii0XAv4JdMiDyGPFhZD+IopipycYozMwJRgBt2weJStfDDrsoAcp3UXrd4toHNP65qTkfkX8k4obKcD0dUp/irzi//QUYquT1+WVzzkUQvWNcQb4X6Oi+wBCxOdlrkuJ0viCID1Y4IbCob1ANtDtCUwShv7Az38vxMZ3NGtmlToK50MiqmlfQlIROA80ytgdgc6ZMNu2e6rYmObNPt+yn0csBSbi1rF94yHtySwK9+CqG+aOIqzldPHwgCylu82QJEn2lJk2xzdCRXSF21fZKtSg6yY9qTFkhxudtlVb9K2G3HJeat0Txvj/DkiNjPes933ioK1QEAdYy4mVczRK
- HFvVLJul
- ohTohvfgP7SvCy16IDw3Ha2d0C+BIzkUVJTbE8ty3ckTdd2SRWk5kTEmJrBYnSWWOBhUGB/r6Wv0QxDnWM7GwdWrjawoq+fjgIV/q+iDCD2GWKGG99Lfahm8rocK4rwrbfg/tGca2vrALjnwLZWJJvumAa38XoziWQQbV6cQzBcuJZEqx+2iQCLn5lvK17Q9vgKLWMHMyU9hyf9HzdXYQPlWhZLCWMB9TokrNC8fdbPMOl4TgUjctz6FxYXt0X+nCCujYyXWXA5E7JRkLyQ6eLIIqRdRAEQQmfzL/sV7loVL3oGcC4Lra8/+PjVCErXI8+poCQZ+hv2ng68ALNZppN+cUhOJTPWBZUmqYv6a+4aTUgaUb31lFHv6Xoc1nLPEWjn5FHtC3pEEYdhkBMdEa3ykI7ao5AxUBpzDBhPg5GirMEnXBRljNmHrQACewohQZPHdNzUOQ5V5e6cOX9jYHjAfrjRRo6e1+f1DoIu6TgIajJ2QIM49qw/V6SJgqT2kItjzzwwJ8GeN/WrLjt9leXdoQrIzJ+isV0WB01dtJJInvnDLo+k68Lt0iOUvVQGDk33wu1X2YJuEtebGOWSWnNRD2bgZgMWly0AHJCffwn0/XlhyA/sKzcc0YPIGCpLZJfd5ywHHGGwxeq5akK/+M3ykfeQmYjsC0FNqMPWjXp6HWnsrylhAHa5wztFybR6glAvLxV6Al/Hpx/SnNJBeKNRqm9GloJM+Wl2mREdYhONDC8wA=
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796008958-155267
+X-HE-Meta: U2FsdGVkX19aNG50QDN9o00qhZV9Py1DtRE89AGTbhSn/KcQ/T8GEbB8dgxFaG6opoVahMA6jIH5Vq2WUvc9BgQxWS6qBrqiaxOCFrMWcyxrCIunBEQSpPjLcGGzOVEQW3gy4cH53cOLfukA7fP9T2Bxn9bwZal/vWk+LeTqT1GiQi5PS9odHyQu4p/AZypAdLtNuwGLIsGs4z3mGyC/XWNpg1EKzx2vW17V7AvPAcZhK4KHzicrlcruqL1tgB57qBr/6kGXFuv4bfNsI3AglGNLSsEj7W79AlUhxQTp1gChPPao+O7M+4L6Z78ea4j4r8shv7fHudNI72xZRo/rZQg/JzZ+w2OdzPe8/4zHVaasjzbx7u8luozPZieVvRrsw5v2zpQBVyG9etyDX+n17c5zxZhBJ41lrFy9wIeYsD6Y5+LTtsa1Qk6D2Podtei5Nevzrcml9gEvSZpZC11GX3hR6TMtzsrktPPZBiDWgrxCzLapfsrj1KR2okZXfGj+nMrWa0SN1f3h8nmfAknNlPqTxHL1ONosQV8SfH5jHd0URUbkSpHrmPhhrIKbGQmXnR+uqMHneTXAVgtIGoy5l5z5jUkK6IYrAlnI07mlHIuxSKmbjDt9MUtIuG08FVpBTx1BbwWWL8ixDVGmhF4yEhaCCIU0Lrj/UVwQ+ItC7zNu6pxutC4Voa6eIl4yZUo+SPTOPXOj/YGlPfPMZTkehHiD+PzsTdD6bRg8MDIwXfx/4HFOK5x3q1c1GCvbph/MBrZVJAUHgEWTjhQpKnkcK/et2hE56rHcMlxejCHJTo074x0P9iwl/eI7U6hXyq3KHoxY13V5mK/hVsYuJ+7WCPZUUqxTa9FTQVDGmyKvHENhPZZVi9J7CfA3Ynhmwna3skxSU5HFDWW3f9hPVmLNPlMaIAo4bvvJeeMOz2khv4bFvNyrCn/wYNm7mgmi3/MxBPVa6kd3W6AX6HtN/RF
+ 2gBCX5lu
+ exsx3TbsJCU2GjSCBirNBulfauPxpOy5zzFdahJ3sGirGJiwM9LHBvEd/YP7buzgLIXojgJR+VMrxFGmOum28icRUqpgXz1HN1U7D42rYMuuU+k56fXyo/3IY54Vc5oB/V1SSzD8Fw5+u1Sgcdj18uSM6CXekWK92bSnyUx0oUXqFeKbRiEr0YA0f7Mzrt9RWOjA/6v/YJSnOEkEs2zd+sPVkk44HfQ8F38uhYhhu5z03fo8++TXzD33oWcg2jM1Jn8QDrYOSqw1OftVhAveOGQuWf2lcX/UQ6CxyYK2NY8gfF/iKRF8zyiDKVyp7oKAmMnzRDv2KfN/TZJr/dIKIBMMSDj5Zl6w7sHStWOHKC4h6SNB9+qUCmHGwqvpV/o4qeUSoBrByKbJSVzgANHgtXlQi7mBex2DGV7TfnPoYDwKLa5QEDLDA4inIW1bFzUALkDYM6pFUzbx/34W1Vuzt0EDHnUFL7CwX0dknqttny8glr4ASTRxWEP6ZTGSGxdnvF/0SoJzTRA3BnHQ8fS9Ss5kG0xPK4BmNGPkgdX/KHmhJjfeJGbfvz3nMpQ/vbvFbulSWdvoiNmwWXSTx+UnHGurK0rvvq4hul2+ujwVIKPwQvKG5M5SoTe0qy9/97Lz5TFerz7DUYiOaKe6+QdoYE4RfL+j1TOec2CS1RuOhUyo22OCWTHYswG9NmlQZ2ovzIcAFR+rm1Q3DU2Rx+u4PcTD0HYXCf9t3Hf0SNg4XNHjNSWXRgh4Q8urPWTHH9dlcrI+5Qf8xB/fF/IQVBbTl9iMQTiUpgHzHWcxidXOI7eJGZZdaytvZeQG2rr0uy8HLWjj2KRQpZRwP95hHkIcf/EnqTC60c5DEIZKkbQxBvu3rlQ628UJS68mEvHytB/3sz7XxaecuLr9nDZLrmM8SvxCGhQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,133 +156,149 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A secretmem inode can outlive its original file. An O_PATH descriptor
-opened through /proc/self/fd keeps the inode and its unevictable folios
-alive after the mapping and original descriptor are closed. The file
-release path nevertheless drops the locked-memory charge, allowing the
-same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
+Jarkko Sakkinen <jarkko@kernel.org>:
+> We all have things that I like but let's talk about facts instead.
 
-Move private-state and locked-memory accounting cleanup to inode eviction,
-after truncating the page cache. Keep secretmem_users active over the same
-lifetime so the hibernation guard covers retained secret pages.
+Let me clarify: I don't mean that we necessary need to have
+embyotic state. I meant that we should not have time window, when
+we execute code of container manager and in the same time we are
+already inside container. This can be achieved by different ways, such
+as embryotic state or (somehow) by atomic fork+exec.
 
-Initialize private state after creating the secure inode. The filesystem
-root and an inode evicted before state attachment have no private state,
-so skip private cleanup in those cases. Once state is attached, iput()
-handles file-creation failures and releases the user reference on eviction.
+Every time I say I like embryotic state I really mean that I want
+any kind of mechanism, which prevents that window.
 
-Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
----
-Resend: the previous v4 delivery wrapped the diff; no code changes.
+When I first learned about fork+exec in UNIX, I thought that this is
+very ugly design. Later I learned that this is needed to adjust
+state before exec, for example, opening and closing descriptors, etc.
 
-Link to previous v4: https://lore-kernel.gnuweeb.org/lkml/CAGDrb2WMTPt2Aj30TtUPyWn_VtUaaTmpmphERgdWLY-9zY80NA@mail.gmail.com/
+So I started to believe that fork+exec is clever design.
 
-Changes in v4:
-  - Restore private-state allocation after secure inode creation.
-  - Explain why inode eviction can encounter a NULL private state.
+But then I have read "A fork() in the road"
+( https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf )
+(disclaimer: this article comes from Microsoft)
+and I changed my opinion.
 
-Link to v3: https://lore-kernel.gnuweeb.org/linux-mm/179586776810.146060.16432032400935006500.c113-v3@gmail.com/
+Now I again believe that fork+exec is bad design. This is UNIX legacy.
 
-On arm64 QEMU/KVM, an 8 KiB RLIMIT_MEMLOCK allowed the original kernel
-to fault a third 4 KiB secretmem page while O_PATH retained two pages.
-This patch rejected that fault until the last O_PATH reference closed.
-Injected security-init, state-allocation, and file-allocation failures
-returned the expected errors and released attached state at inode eviction.
-The hibernation guard remained active while O_PATH retained the inode.
-W=1 used KCFLAGS=-Wno-error for unrelated GCC 16 warnings; secretmem.c
-had none. KASAN, lockdep, a full hibernation cycle, and long-running
-concurrency were not tested.
+Proper design should be what authors of this article proposing. Here is
+text from that article:
 
- mm/secretmem.c | 30 +++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+> While a spawnlike API is preferred for most instances of starting a new
+> program, for full generality it requires a flag, parameter, or
+> helper function controlling every possible aspect of process
+> state. It is infeasible for a single OS API to give complete
+> control over the initial state of a new process. In Unix today,
+> the only fallback for advanced use-cases remains code executed after fork, but clean-slate designs [e.g., 40, 43] have
+> demonstrated an alternative model where system calls that
+> modify per-process state are not constrained to merely the
+> current process, but rather can manipulate any process to
+> which the caller has access. This yields the flexibility and
+> orthogonality of the fork/exec model, without most of its
+> drawbacks: a new process starts as an empty address space,
+> and an advanced user may manipulate it in a piecemeal fashion, populating its address-space and kernel context prior to
+> execution, without needing to clone the parent nor run code
+> in the context of the child. ExOS [43] implemented fork in
+> user-mode atop such a primitive. Retrofitting cross-process
+> APIs into Unix seems at first glance challenging, but may
+> also be productive for future research.
 
-diff --git a/mm/secretmem.c b/mm/secretmem.c
-index b3f79ad56..706ef6e1b 100644
---- a/mm/secretmem.c
-+++ b/mm/secretmem.c
-@@ -189,14 +189,7 @@ static void secretmem_destroy_inode_priv(struct inode *inode)
- 	free_uid(state->user);
- 	kfree(state);
- 	inode->i_private = NULL;
--}
--
--static int secretmem_release(struct inode *inode, struct file *file)
--{
- 	atomic_dec(&secretmem_users);
--	secretmem_destroy_inode_priv(inode);
--
--	return 0;
- }
- 
- static int secretmem_mmap_prepare(struct vm_area_desc *desc)
-@@ -216,7 +209,6 @@ bool vma_is_secretmem(struct vm_area_struct *vma)
- }
- 
- static const struct file_operations secretmem_fops = {
--	.release	= secretmem_release,
- 	.mmap_prepare	= secretmem_mmap_prepare,
- };
- 
-@@ -274,6 +266,7 @@ static int secretmem_init_inode_priv(struct inode *inode)
- 
- 	state->user = get_uid(current_user());
- 	inode->i_private = state;
-+	atomic_inc(&secretmem_users);
- 	return 0;
- }
- 
-@@ -296,7 +289,7 @@ static struct file *secretmem_file_create(unsigned long flags)
- 				 O_RDWR | O_LARGEFILE, &secretmem_fops);
- 	if (IS_ERR(file)) {
- 		err = PTR_ERR(file);
--		goto err_free_priv;
-+		goto err_free_inode;
- 	}
- 
- 	mapping_set_gfp_mask(inode->i_mapping, GFP_USER);
-@@ -309,11 +302,7 @@ static struct file *secretmem_file_create(unsigned long flags)
- 	inode->i_mode |= S_IFREG;
- 	inode->i_size = 0;
- 
--	atomic_inc(&secretmem_users);
--
- 	return file;
--err_free_priv:
--	secretmem_destroy_inode_priv(inode);
- err_free_inode:
- 	iput(inode);
- 	return ERR_PTR(err);
-@@ -335,6 +324,20 @@ SYSCALL_DEFINE1(memfd_secret, unsigned int, flags)
- 	return FD_ADD(flags & O_CLOEXEC, secretmem_file_create(flags));
- }
- 
-+static void secretmem_evict_inode(struct inode *inode)
-+{
-+	truncate_inode_pages_final(&inode->i_data);
-+	clear_inode(inode);
-+	/* The root has no state; failed setup can call iput() before attachment. */
-+	if (inode->i_private)
-+		secretmem_destroy_inode_priv(inode);
-+}
-+
-+static const struct super_operations secretmem_super_ops = {
-+	.statfs		= simple_statfs,
-+	.evict_inode	= secretmem_evict_inode,
-+};
-+
- static int secretmem_init_fs_context(struct fs_context *fc)
- {
- 	struct pseudo_fs_context *ctx;
-@@ -342,6 +345,7 @@ static int secretmem_init_fs_context(struct fs_context *fc)
- 	ctx = init_pseudo(fc, SECRETMEM_MAGIC);
- 	if (!ctx)
- 		return -ENOMEM;
-+	ctx->ops = &secretmem_super_ops;
- 
- 	return 0;
- }
+I totally agree with this. And this is exactly what Bacik proposes.
+
+Note: I don't mean that I agree with Bacik's design fully.
+I just want to point out that I agree with his embryo design.
+I also have a lot of objections to his patchset, you can see my answers to
+his patchset.
+
+Bacik wrote in cover letter (about existing containers):
+> and a task can be half way between two sets of
+> namespaces at any given moment, which is where a depressing number of
+> our bugs come from.
+
+He meant here set of namespaces of container manager and set of namespaces
+of container itself.
+
+And I agree. We should not have that half-state. And this is why
+we should have embryotic state.
+
+There already were a lot of attempts to finally fix fork+exec. Namely:
+- https://lwn.net/Articles/908268/ (Introducing io_uring_spawn)
+- https://lore.kernel.org/all/20241209234316.4132786-1-krisman@suse.de/
+- https://lore.kernel.org/all/20260528095235.2491226-1-me@linux.beauty/
+- https://lore.kernel.org/all/cover.1784204592.git.me@linux.beauty/
+
+> CVE-2019-5736 was also not a sibling process racing the pre-execve
+> window: it happened inside execve() itself via binfmt_script resolving
+> container-controlled #!/proc/self/exe.
+
+Okay, my mistake here.
+
+> CLONE_INTO_USERLAND rejects CLONE_VM, CLONE_FILES, CLONE_FS, and
+> CLONE_SIGHAND, keeps exec_state->user_ns in the caller's outer user
+> namespace, and resets exec_state->dumpable to suid_dumpable (0) when
+> installing userland->user_ns. Until execve(), ptrace_may_access() checks
+> CAP_SYS_PTRACE against the outer user_ns, so processes inside the
+> userland cannot ptrace the child or access /proc/<pid>/{exe,mem,fd}.
+
+All this sounds like kludges, instead of proper design, i. e. embryos.
+
+> I mean just saying but wwanting an embryonic task state in Linux is
+> backwards architecturally for any possible topic.
+
+We should break free from UNIX legacy.
+
+Please, read this: https://prog21.dadgum.com/74.html .
+Especially this part:
+
+> Enough time has passed since the silly days of crazed Linux advocacy
+> that I'm comfortable pointing out the three reasons Unix makes sense:
+>
+> 1. It works.
+> 2. It's reliable.
+> 3. It stays constant.
+>
+> But don't--do not--ever, make the mistake of those benefits being a reason
+> to use Unix as a basis for your technical or design aesthetic. <...>
+> Use Unix-like systems because of the three benefits above, and
+> simultaneously realize that it's a crusty old system from a bygone era.
+> If you put it up on a pedestal as a thing of beauty, you lose all hope
+> of breaking away from a sadly outdated programmer aesthetic.
+
+Next.
+
+> The build phase on struct userland (USERLAND_INIT, before any task
+> exists) lets clone3(CLONE_INTO_USERLAND) stay an atomic copy_process()
+> step and execve() stay as it is.
+>
+> It fully lives in the *pre-existing syscall paths*".
+
+Did you actually read Bacik's patchset? Know your enemy! :)
+
+His changes to clone and exec codepaths are susprisiongly small, too.
+"copy_process" stays. Changes to "copy_process" are minimal.
+
+In his patchset we first do full-blown kernel_clone. The most
+significant change is that new process has no (userspace) MM.
+But it has kernel stack and can execute kernel code.
+New task immediately starts executing kernel code (just as kernel
+threads usually do). Then it calls kernel_execve and executes userspace
+binary. Everything is very similar to user-mode-helpers.
+
+So effectively (in Bacik's patchset) we keep usual fork and exec code paths. We just do not
+execute parent userspace code between fork and exec.
+
+Also, "It fully lives in the *pre-existing syscall paths*" is not
+necessary something good. We should not be afraid of making big changes.
+
+Also, I just asked Claude about your fork and exec implementation,
+and it found a bug in your exec design:
+
+> One exception: if the process has no read permission on the binary,
+> would_dump() [during execve] moves bprm->user_ns up through parent namespaces
+> until it reaches one that is privileged over the file.
+> In that case exec_state->user_ns after exec can still be an outer namespace,
+> and dumpable stays at suid_dumpable.
+
 -- 
-2.55.0
-
+Askar Safin
 
