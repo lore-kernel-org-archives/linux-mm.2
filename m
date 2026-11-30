@@ -1,106 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C27BC606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE7C2606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcr9iS4A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oa/4iv5/
 Received: by kanga.kvack.org (Postfix)
-	id F23D36B05B6; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
+	id D2CD46B05B0; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EFBB96B05BD; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
+	id D04936B05B2; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E11B26B05BE; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
+	id C1A326B05B5; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C69B66B05B6
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 51F946B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:06:21 -0500 (EST)
 Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 438D840B31
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:04:22 +0000 (UTC)
-X-FDA: 85492257564.10.F2C3909
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 878B0C000D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:04:20 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=mcr9iS4A;
-	spf=pass (imf10.hostedemail.com: domain of 3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com designates 209.85.128.72 as permitted sender) smtp.mailfrom=3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E0C22A0B39
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:06:20 +0000 (UTC)
+X-FDA: 85492262520.10.613BB24
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 38E64140017
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:06:19 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="oa/4iv5/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796054660;
-	b=b9uK6A27TR7X8fso3FSoqUS+xcl+L6HRdeFnmQcYG+FcLbzqUMlv5jT+ZzoWjxpRxJy+mf
-	PsJpYV1Q10l+3cf4vaHWlfyshtp4zZlXt5E09tYQJqqg0VKMarBWbVbzsyUyWizIsi1TNQ
-	2d+3HMD2FUgvjEkQ+dBW2E14KfOQeoI=
+	t=1796054779;
+	b=zwkqZIev8QjBOPhGEb52Flu24BeInbUB+fYmHLofjuOF/jMKcPfM+l5/vRLaZHLSA47J7W
+	ZRJ7H8UcVSCssJh7ZEYSQ2WPp1w38R+pdHskC/vtF9ugBc6Bk5GY5K6pnR+/QWnKHfPjDd
+	U8Olqje3IF9gNVZ67EKUbf7Pi+OMGS4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796054660;
+	s=arc-20220608; t=1796054779;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=AKR3RyQX5uLHfVdw8uc0lz/8vGPfHB8wvP/ucnuC9MU=;
-	b=SVMADK1ZBgRZLvUpDroUjCmFe7oRqcgE7iOHA+mBqRs1x8CNScl2aPBfMRF+3TIqrnppxS
-	yRuEjPuUvEoOwnlhAvQNe1HEW5jb3L5f5wz9h97aSCxeYswm8Z0SKAvqcO3uzCOwEfSTHi
-	Ffn8nAF3UqdA9CuQrN78ZHEKFL3/k2o=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=vyTB+woMLMgPEQV2Aw8y+s8LzPSEswQjDJYG9/A9hfE=;
+	b=T6shNJKCUkBDdKa7r3NLVhrNxSfgMTMUaB0HSS92mNcoVyY/Zxd4IzYMjdVCD+YQUPDDgq
+	iYhjDfMWi/YQ+2z70J89NXBLraWdBUWGgupn0y8cIvenil5hY/L2e9wceHdnKBApOgtI/F
+	Svhbjk0/Z+RcMrq5RqWy66vqfVhNLBs=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=mcr9iS4A;
-	spf=pass (imf10.hostedemail.com: domain of 3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com designates 209.85.128.72 as permitted sender) smtp.mailfrom=3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a35db2d6b3so76519695e9.3
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:04:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054659; x=1796659459; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AKR3RyQX5uLHfVdw8uc0lz/8vGPfHB8wvP/ucnuC9MU=;
-        b=mcr9iS4AkyhcZPYngfL803FW+fciznvt8ycl8059dzZryy3AzejtalG41QmNvigcCj
-         biD7hyzeRPGZA2WWdA1lyoavuGxEi6LVtnHLTzk+wjQZzH7Q0G0yowMJeQVRJWIgKSwk
-         t/rBnWJCpcRYYrRoVkmsojYm4obGXs4Wg0H3217fhPPbGD90rZS3xCdlO9MguQQfKneH
-         PFSygdVqJ/xK3Uf9grA5u8eEDVB39PdOm32gx8sD2pqkxer02apfu9/FPyHEeaNNoCQr
-         AU3dJ8zVmQPq5eBpvljm7bZX1Koviw2Dy31+mRw3q/oYNiwGwVXtbBJhQQvDGARwfK6F
-         1pQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054659; x=1796659459;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AKR3RyQX5uLHfVdw8uc0lz/8vGPfHB8wvP/ucnuC9MU=;
-        b=bbdJvL578LyHTofyfFACKI2mKaQpTVIy1pRQ8eCdfd5CwMQOV4EDwpiiorasstwYaa
-         u2ug/2bBKaR+20eb2UfnYD01vmGPB4eQb6kBqjxJlUh5ymg0qDXKoJE7/Up+bYpNiKAI
-         lYhM0a70FvgmRirSF/RwoFQR3u8xTVH40cxpSH9n3yu1jJh0BVtAtOKnrXHtbxu7oRPE
-         xw7gDHg0AeXIx6eCFndyRYYLTmRgE8gonNgWEDmO5ujZjs/k1s2WlWM5ibaZ/h3C52ce
-         4pZRLPt+GPUZq/6dp1Bd78ZtynEVZAzD5U4uX3SG5I/h7f/KMtZkqMTPKoy02BarVf1d
-         jzQw==
-X-Forwarded-Encrypted: i=1; AL+hErEZflHN+d2s9I1DakzzuixXGUj+mPUC+Ij6nWPnmGb55bHfN/a8l4VeYUFCEFJaqCSvWU43wbAD6g==@kvack.org
-X-Gm-Message-State: APuU4Z/3lLtcMYCjDr4BgrAH632hk+ZF6PvXB0CyDvzcsN3IFvLowvjc
-	2YLPor5YptBWHR9mBVUKsfVk2Hq8FAcfRmfcliFM0nDt8mEMoczRZUkV+g17j47qA1DVLzjucw=
-	=
-X-Received: from wmcn22.prod.google.com ([2002:a05:600c:c0d6:b0:4a1:f1e1:c6d6])
- (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:c84:b0:4a8:9a2f:d27
- with SMTP id 5b1f17b1804b1-4bb8881f47emr706398795e9.25.1796054658731; Mon, 30
- Nov 2026 08:04:18 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:04:17 +0100
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="oa/4iv5/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BDA2360F5F;
+	Mon, 30 Nov 2026 16:06:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4057D1F00896;
+	Mon, 30 Nov 2026 16:06:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054778;
+	bh=vyTB+woMLMgPEQV2Aw8y+s8LzPSEswQjDJYG9/A9hfE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oa/4iv5/I+LocJ49b7VB4G49S7Cdyt7dhSS8sjAd5BJxrXzJ6Z8wV7qKqrJ1eWujP
+	 3X8Ento4EF9PAm+oHlHxsq20U7nYDqz5RY4KyDyFk9uxZeb97NyP6FQALsZDEGXlRZ
+	 hzYaX8Ka+vvw8QpZbheJJeoqwiykd/9bBnHyZYDlndIYvZjNBvBHobxUCG0/HVJWBn
+	 WULgg+KLsMJultQnT2Qxq0I3IB/NAqoAGq5FnET/aG5d+gBgpUl7TNxLr+4zSQU+tp
+	 cnb30eINVo+aQBXuzbCwDtuUWJR/x3DvgbXd8NgfYBMnqp6uQBwxidiZ3vG7cE5cxH
+	 NzueopRRWX3hQ==
+Date: Mon, 30 Nov 2026 16:06:11 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Zhenwen Liang <zhenwenliang@google.com>
+Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>
+Subject: Re: [PATCH v3] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test
+ before the huge_zero_folio load
+Message-ID: <aw2eTbXIkgot0Q14@gremlin>
+References: <20261130125301.211855-1-zhenwenliang@google.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261130160417.2643255-1-dmnk@google.com>
-Subject: [PATCH] hugetlbfs: cap shared mmap reservation at i_size under F_SEAL_GROW
-From: Dominik Maier <dmnk@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>
-Cc: Lance Yang <lance.yang@linux.dev>, linux-mm@kvack.org, dmnk+artist@google.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130125301.211855-1-zhenwenliang@google.com>
+X-Rspamd-Queue-Id: 38E64140017
+X-Stat-Signature: wa911j1faze538qzpudhjhc1sfyr7rh3
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 878B0C000D
-X-Stat-Signature: 1hf6sqi5ydido53cy3ic8kbggruckzfp
-X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796054660-109670
-X-HE-Meta: U2FsdGVkX18oX6HmlpuxPfgEkVPjybuXYkb5y3FP/o6gqS4u8LNp9GOyt+uVFtj67GCIPtprFbUAaD+GsRiyTrPVlM+orAYBwsUQjfa5USTz1hkl4eDL6gkJfv38dXE4xFtqAmxB0RYPfx5iblUvi8IFysCDqyGjGAYe/l9m8UAk8/LuESCPL5rLTK0bscqWjMN6cudGrWVdiH2q6T59QuCA9aYjY6U5UPQKWl0Hf2U+yGbP/wYhAi/ESNxcpgTKAxGA4k2sLhTNvgs2sgm/bBKdpWXYADcXUbnImRwg9Vn0AufJsPUrLqKrl1yrC7jc1lGh9nYV5E0X5IkgYeod24hVzoLPVOInTWYiobHClHNUK/6apr+yKis92cW/EWqdErKtuHJ6zbi0BGN/PhQ7TSwkwYeq7aIRhwfOo9AcbbZTvl5edX0Qw9zeQUd/j2KvxskUf37WGJqgMmtW59Sbllygi4QhOofScmgVlDb08dZq54kFn/0zQae5Ritp9BN+q+93ocTlO4UmRCQOLQV9x7chQ6fFYRgcPsPICUm7q3l1/3OP7lh61yVtd+XiAhFHVvQQ4cfmYGCZ2R+VGaPzgCvOQjLc7sZ1tcGUb1NgsMBZrBX3KJmkK3QddXORmQLGInzJKwU9Gj7bik0AIMR0/YEyjmx+YpFmId4B9yr0oRLQqxgcqawYWEgDtx7COrUMGRd2bVybUDihEj34pMYDHsllMR0/+X9yLNxbAeiIug3Zrto+TtaUlRNwTRXpB8kcOOCYcXwQ0rnxY/BYP6ZrXv7Q4N69ikijhUZQfYV5fXg15q+jxvPForOIq7boWGtjCgHbC5bK4OlZ4ij9D0+ndW6NcUg5vFppfx4ueYQWFltJlu+a10e42wBON4UhEY7wtf85mItLenhF70vIwKrq+kWMkD1IHTmnuFBfibVLRhSyABqrTBw36fM2HKjZJ/586+TwqRyVZSzIfiHb26s
- PV+02dxs
- u79jDgn/nMFDjrboZpudMycSiV8p9elAOZ99iGNMlApNHQoDjddDyex4v89kx40zdblynYFhU3BnPH+jtwzpfh9daD0pXgXo76ABmi8SXCX/BiZEs13JF4KRu6mYhjdrU0N3q4N1Q61JbBGYviYCFuwwAtZMu0dvsHs/7l174d4/UAAKorOw1FtkvNvKzaTBkMwgWZEIETaZvO4dA4yH4oavLWqSktm8NIgrHsIV4pf2jmCQzLGtu9SVUD4toZaXWYzNianBi6yCkAv37xvIA1ZiqD38btnK6VZOi7MAwAC6cCRjnDdiq/YpyE/tWK+r/2G5WehkPOYJmErj0aE5kl7c3cje3JovXHCycXeYS30MlVESLjs00BymHDJBKw/btW64EkH5dqUNFCpL+/GwbDFUD/3E0ZGajZd2BiwcPEphd3x4h0oUrEn8LWadzut6N27jmNQpm0SywNBjOZPa1Omq2pnldlPF5B6dFQcl46Y8uI73cYaGy87oT2eVmrdtWLujXX4cJADH6Aqzre7K+AjEU/uFRTZ5xH8s7g3conaQJBHvH+QEHIeOz95wzQZMH88AonOV9LAce6C2pchNHgynrzPPe9C4ksUXcpKZYCB1m5CNEsG+lRd4JGZ18Zx+hkN70ISC3H/irVnM6NfXkT6rysMxV6ag9EW3SdMt6LiuPdKToqcNGZOYikizrNq68jO5Gmioyezdear1+fGyjeMkruLNb5C1pUZ1A34n/JDH6zRVdLZk6i5XZryGH5sO/sqfAShJv8bpe7lTh2BBDtzYqFqRkDNowYlh7Y1hlPKLF0wd7vodp5CN57Pu65V7E7UXYxoq83F1pAFTGLeNm0pmm85Cn0+WkFl+iTPjdrrGdGaqaNIZNsMW1HdyxcjZvep7xlzIOL2/w0qM8eiEh0y9vQqT0FNyGDJkSlaCRd38smTwAe3VKSFcL1A==
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796054779-161737
+X-HE-Meta: U2FsdGVkX19YHz52+iKXIPHTt6FUrspUMux4MzYcjLmwX1Ytil5t9z664f64evb135dmRuRTCu0LVqJDEVL6VVyF6b1YZGxD5+rn1bcIow3IolDDP27rhvANqEBsnJu5h/vFrfrTX1FpGbG4R71j7TjZtFTBixyKtkaTtV0mHg/0iuDzcirIMgPZRvBYeSmInCSVpEzQsLcl1TqT5z0RPDamZKXEro4aosZf5Vpu44ryoE9dQwstFAmbnit0MyA8cRsORahNkwk1jT/ay1jIJfNZxOpT/qmJtZPelvfxF2zhEtsNlUQIQ/tbCVxAPg1bRc4qUx0A+2MctpOKeOBL7nwHpQf9e087yyf44SeEx0FFBfeQuiTwqkXkNZJNWuiVO7v+nMdBGyIaj07THfypX0z3nk2Sv3XUX5KkSIyymDI2ikYhIzyLrf2DvfUKFv11A0WeIbwKnIOxzYn9GIR0O78/JxCIO+311Nr3hVHenSS7wtYBeLpq/hAxX14WxrFSdTlhgpSL5vk1igc92sdNjdgGoLHzKU3WMnHETzbXJ/8e3lPhM7J1b+HNDTyJGQD3w1Ai3YNCa3yDvZpley2woL/5fdXurW+DpKzupQGPE+oSk1WSj557kPFsCgEdERC+a/Alh40AvEd37p/SZkl88cPiUnOHMfKHHlcYU5912/mN3JXL6JJIZlmZodpEJ7iSjPfghXCZuMvpGkKR//0Szebng0AJs40fZSc6xtOvdlv+/ggUNtCt6+VxTelUJ8QTdH4Sy5HqDj4VCOwEqitboYpYEvLvCK2G4Y3tMlQx0/5XxtDOqMmGJHfn7c5+k1lSsNOuy0HJxATby6Jlt5hHvp+9ABS/HeaUpie/pH3YtsbXW2LOzR2B2v+XrftzIdjVH3mw/hBl1rri7DqsVzfrZ3+Jf9Bz2HK5By4hhKxlBWt6TZYVS1L+PFEGtxM1ZdEaq59ouVQoBizV+RRejwN
+ yOYJ2tvz
+ UltwgyQ/tyMaE8s5X6FYAgsGlpNk0ObWO6jd7CIlwee/vZD+ct/0P/UunjIUf3VJyT4o8JaHAkPuO1DmFRMagoYNOuTpEouH6VjUsK3xXwLORB7tvd+8BiVozmt8VoIyIlEAZegoyH2REt3qB7nSXoX79Wg6s16fz+fNFpudlF9cChhyN9YejW9SFPzlw+iucODHYj6GR6epvSwZtjbhZfLxiC8Tgx+5zIPYMkRCrQjAATYRMUux3eTMMaJf9/xvy1R9NPonxPrzB+a8PUlC5uz1cx8Eqo5AOLs7eC7tw2rwvh7yhc0A3J5PS+DjBo2YpqBjc58QQh26BqDX+LAM9MzNLjEdVYO6lcX8/4mkidR6DqRS1tbaOLtb/LxRMxF54I/ISbFIGpAX4r9JxJfAE9D9t5BuqP1Ys0OV6zwXzTujGOBWqJ/VVC/NOV9A74DPB+TzyQMtUvBA1hDRutsb+qZeAyIJFeU6NZRhL/94/E/4SHxFPTfg2den4lAC2HLrEaaPvjpkHeOl8S+596f+c4G7OHfim/QkQLeHoGotj3rYjX9AOpYHVX7rnfN5XsrbZA4Ia
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,65 +99,94 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Shared mmap() on a growth-sealed hugetlbfs file still reserves huge
-pages past EOF, pinning pages that can never be faulted in.
+On Mon, Nov 30, 2026 at 12:53:01PM +0000, Zhenwen Liang wrote:
+> With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
+> MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
+> huge_zero_folio, ordered only by a control dependency. A reader can see
+> the flag set by another thread of the same mm and still load NULL; the
+> fault then falls back to a normal page. Add mm_flags_test_acquire() and
+> use it for this test; it pairs with the full barrier of
+> mm_flags_test_and_set().
+>
+> Compile-tested only.
+>
+> The problem was found, and this patch prepared, with the help of a
+> formal analysis tool we are developing that uses AI assistance; I have
+> reviewed the analysis and the patch.
+>
+> Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
+> Cc: Lorenzo Stoakes <ljs@kernel.org>
+> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 
-With F_SEAL_GROW set, mmap() no longer extends the file size, but it
-still reserves pages up to the end of the mapping. On shared mappings,
-those reservations beyond EOF stay recorded on the inode across munmap()
-and remain charged against huge page pools and cgroups until the file is
-truncated or closed.
+Little annoyed to have wasted my time replying to v2 only to see there's a v3
+already, and also already taken, but anyway.
 
-Cap the shared reservation end offset at the sealed file size so mmap()
-succeeds without reserving unreachable huge pages.
+FWIW:
 
-Fixes: ff62a3421044 ("hugetlb: implement memfd sealing")
-Cc: stable@vger.kernel.org
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Dominik Maier <dmnk@google.com>
----
-Based on mm-new (atop "hugetlbfs: do not grow a sealed file in mmap()").
-Follows up on: https://lore.kernel.org/linux-mm/603ff6af-104a-4b00-8f66-94d7f79fa540@kernel.org/
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Found with an AI-assisted code review tool (ARTIST) and verified in
-QEMU/KVM across F_SEAL_GROW shared/private mappings and unsealed files.
- fs/hugetlbfs/inode.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> ---
+> v3: Use an acquire bit test instead of smp_rmb() (Baolin Wang, David
+>     Hildenbrand); document the pairing barrier (David Hildenbrand, Zi Yan).
+>     Dropped Zi Yan's Reviewed-by because the code changed.
+> v2: https://lore.kernel.org/r/20261129125223.1182465-1-zhenwenliang@google.com/
+>
+>  include/linux/mm.h | 5 +++++
+>  mm/huge_memory.c   | 6 +++++-
+>  2 files changed, 10 insertions(+), 1 deletion(-)
+>
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index 040cff64381b..e26de2ec7b0d 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -929,6 +929,11 @@ static inline bool mm_flags_test(int flag, const struct mm_struct *mm)
+>  	return test_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
+>  }
+>
+> +static inline bool mm_flags_test_acquire(int flag, const struct mm_struct *mm)
+> +{
+> +	return test_bit_acquire(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
+> +}
+> +
 
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index f1a8208ffc81..3454d51f78e8 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -101,6 +101,7 @@ static int hugetlbfs_file_mmap(struct file *file, struct vm_area_struct *vma)
- {
- 	struct inode *inode = file_inode(file);
- 	loff_t len, vma_len;
-+	long from, to;
- 	int ret;
- 	struct hstate *h = hstate_file(file);
- 	vma_flags_t vma_flags;
-@@ -150,10 +151,14 @@ static int hugetlbfs_file_mmap(struct file *file, struct vm_area_struct *vma)
- 	if (inode->i_flags & S_PRIVATE)
- 		vma_flags_set(&vma_flags, VMA_NORESERVE_BIT);
- 
--	if (hugetlb_reserve_pages(inode,
--				vma->vm_pgoff >> huge_page_order(h),
--				len >> huge_page_shift(h), vma,
--				vma_flags) < 0)
-+	from = vma->vm_pgoff >> huge_page_order(h);
-+	to = len >> huge_page_shift(h);
-+	if (vma_test(vma, VMA_MAYSHARE_BIT) &&
-+	    (HUGETLBFS_I(inode)->seals & F_SEAL_GROW))
-+		to = max_t(long, from,
-+			   min(len, inode->i_size) >> huge_page_shift(h));
-+
-+	if (hugetlb_reserve_pages(inode, from, to, vma, vma_flags) < 0)
- 		goto out;
- 
- 	ret = 0;
+The headers make life difficult with 'stuff you own', at least ostensibly.
 
-base-commit: 0bbbdf85abf48b019cb8dd7a6e87f0a8995fdcd2
--- 
-2.56.1.911.g883d8bcb20-goog
+mm.h is in MM - CORE, but a ton of VMA flag and mm flag and etc. stuff is there.
 
+I am only aware of this API effectively changing because I happened to be cc-d
+:)
+
+I wonder if we shouldn't split headers out a bit for this kind of thing,
+assuming it doesn't somehow make the header bloat thing even worse.
+
+>  static inline bool mm_flags_test_and_set(int flag, struct mm_struct *mm)
+>  {
+>  	return test_and_set_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index d065b26a94df..139471a861ed 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -395,7 +395,11 @@ static void __init huge_zero_shrinker_exit(void)
+>
+>  struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
+>  {
+> -	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
+> +	/*
+> +	 * Paired with the full barrier of mm_flags_test_and_set().
+> +	 * The flag implies huge_zero_folio is visible.
+
+This line seems redundant. But not the end of the world given it's taken
+already...
+
+> +	 */
+> +	if (mm_flags_test_acquire(MMF_HUGE_ZERO_FOLIO, mm))
+>  		return READ_ONCE(huge_zero_folio);
+>
+>  	if (!get_huge_zero_folio())
+> --
+> 2.56.1.839.g22a8290db9-goog
+>
+
+--
+Cheers, Lorenzo
 
