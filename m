@@ -1,91 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0B23606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:09:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12997606A32E
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB5B/viH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRI5bySn
 Received: by kanga.kvack.org (Postfix)
-	id C144C6B05B7; Mon, 30 Nov 2026 10:09:48 -0500 (EST)
+	id A8E536B05B8; Mon, 30 Nov 2026 10:09:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BEC526B05B8; Mon, 30 Nov 2026 10:09:48 -0500 (EST)
+	id A66126B05B9; Mon, 30 Nov 2026 10:09:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B29686B05B9; Mon, 30 Nov 2026 10:09:48 -0500 (EST)
+	id 92D926B05BA; Mon, 30 Nov 2026 10:09:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 84CC26B05B7
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:09:48 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0996C809A3
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 0A85C6B05B8
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:09:54 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E9FF9120AE2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:09:49 +0000 (UTC)
+X-FDA: 85492120098.16.85AADAF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 30FAF10001A
 	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:09:48 +0000 (UTC)
-X-FDA: 85492120056.02.5C347B3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 43193140019
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:09:46 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="MB5B/viH";
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jRI5bySn;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796051386;
-	b=Ukn/sCzhS6SOhOW1hxbcNgfpiPpVz19+CSwqTAOkwlsiEoGn70Dnp3gPWK235Q1/02+yj0
-	g25UI0CinVAIdHGM1q4dYO8cQf2cVw02ftwMz69tSLged9Q3et2ENpmsB1sUBLbv6fzu7z
-	vo0IM8mKJzFVPRN26tXLXUJt0sHhB0Q=
+	t=1796051388;
+	b=wo5C9vkvsqwUiKBRqQSsNWBEIoYi9cxD6QuBplzFmBbuAKplS0xtQMhxlNz+yCQcmXmVUS
+	TrLsTonAM3jBVIfrXeXDasSCrI3vlb0212+a0f+d2xCVCKizxQQ+hsjF8xfTtnH533cTxc
+	1KueuOV0br4lQBIIIK2iThIp+t2Shu4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796051386;
+	s=arc-20220608; t=1796051388;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=K6IEN8+BYEJFVS3q+jwOrq/t/C8jkpDAYydYZJdCao0=;
-	b=ODqk97cZ4No1i+Qp27IIRLRM/g+YxGfz5ZbgBkVSUL6/DzW1LsjJ9KJfOdOwI8J6X2/Pwq
-	hQ54Bx2ESW/IGzsVNBh57sDfsBkuKSvmR3TmibPpdqzkOXFOUB1gZGHHKW/wWXYPlryCfi
-	5kUry7LKQMrUXUqd3QP+nad9gE/o/Ec=
+	bh=7mhpHzgfpnxKFVUGMpf1CFipe7f7TC4bR+HJj4lqSpE=;
+	b=lDM2H5WcNCRyXo73kXTeygUtLrQ+6rWF/iLyA8yrAy+XfJZaFMTp31c8xjdyO8fPJXAosm
+	/Bz+cTc16dzLQn0EnOdpIehbzlLks2FOVy9eNO+/hVIdrEqKpe4TyAawh+s7Ym5vQvil7S
+	rPqrlauyQx8imwzN+m6PrEWP1G35hZk=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="MB5B/viH";
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jRI5bySn;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 86B6A42286;
+	by tor.source.kernel.org (Postfix) with ESMTP id 5FF4B61CCF;
+	Mon, 30 Nov 2026 15:09:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57091F0089A;
 	Mon, 30 Nov 2026 15:09:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946961F00896;
-	Mon, 30 Nov 2026 15:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051385;
-	bh=K6IEN8+BYEJFVS3q+jwOrq/t/C8jkpDAYydYZJdCao0=;
+	s=k20260515; t=1796051386;
+	bh=7mhpHzgfpnxKFVUGMpf1CFipe7f7TC4bR+HJj4lqSpE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MB5B/viHlzC0iFA4Aa4GpgeTJaOg5+0gF88cDU+CXUBxO8nDphWLX+0tcbZsae7Bq
-	 O6WXfx7QmBnPhWICrcePttgdMHyQgO2AtG6JtP3iGOCem/P2l0wxsmeN5NMUqL+/L9
-	 mIiEh5il/ZWGGWxTMsEZSVRzfR3FwrV4b6aqS73s4YDfN/6tRCGcTD2mLmMO9j/1W8
-	 1rm08e/cSGFuDekZx7NpsNge9FA0bADqcq32SK4RxXgc4zQ+wwnUq8Xs/f5Qib7TW0
-	 QilVAqAjqjlgu2vh/wClYeWIwcOGQT9e4LyX7fKMPwyG8MUfM8NQkbzABt/v7nNVtu
-	 OzOaBnNnzDvHA==
-Message-ID: <sashiko-outbox-241470@kernel.org>
+	b=jRI5bySnYWnUy0tKJUEKCan5iA+hQjycjxwqGCgP1948i53ptfExgFtUcGgPhw6ao
+	 AGfxPOb6a40ozkWWUJ6UQeQk3Av6XHA35qvWrELcfrp/iyH4nKV5P2PNQnbqfJt8ub
+	 5BIkUABI33hcCXt7SIInCG6m0y9Mu5+8+AGHX8eCNp3vutL1mrBXFEgumppzHBLQT9
+	 vxMoImx5XUlY4/IRnKAajsLtR4OQN6XOlzESfdODLDY4NtlEUoPmjOJ7dxaX7uHHyB
+	 YfgTb+NHns8vNgD8FIdy2uP9xP2EeHSdnx3I5xHJTB5fBwuE6ZY74CX3nft48FfCed
+	 I+YWzGm484P0w==
+Message-ID: <sashiko-outbox-241472@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 11/14] mm, swap: add xswap grow trigger on cluster
- allocation
+Subject: Re: [PATCH v7 13/14] mm, swap: do not give an xswap slot to a
+ cgroup that cannot zswap
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Baoquan He" <baoquan.he@linux.dev>, linux-mm@kvack.org
 Cc: akpm@linux-foundation.org, david@kernel.org, chrisl@kernel.org, kasong@tencent.com, urezki@gmail.com, hannes@cmpxchg.org, corbet@lwn.net, nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com, shikemeng@huaweicloud.com, yosry@kernel.org, chengming.zhou@linux.dev, kunwu.chan@gmail.com, klarasmodin@gmail.com, "Baoquan
  He" <hebaoquan@kylinos.cn>
-In-Reply-To: <20261129150755.191662-12-baoquan.he@linux.dev>
+In-Reply-To: <20261129150755.191662-14-baoquan.he@linux.dev>
 References: <20261129150755.191662-1-baoquan.he@linux.dev>
- <20261129150755.191662-12-baoquan.he@linux.dev>
+ <20261129150755.191662-14-baoquan.he@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 15:09:44 +0000
-X-Rspamd-Queue-Id: 43193140019
-X-Stat-Signature: g7a5j44kpzbw4h4k1f6o7hqjw6sj9h1k
+Date: Mon, 30 Nov 2026 15:09:45 +0000
+X-Stat-Signature: bo9b4y9yhyzdzi8i7ck4o4k45o6z1jt8
+X-Rspamd-Queue-Id: 30FAF10001A
 X-Rspam-User:
+X-Rspamd-Server: rspam03
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796051386-440650
-X-HE-Meta: U2FsdGVkX1+p7WU4Sycfl/TsZqU+IaqmtXbJypNnozd5ceHLhFKm0Vzl69yGYmCdQKOsC5bVW8PavvZe+X3VTHGNWHaXI+iIf+MFI7UA335aFz/Vtx74VJ7vR8/PzjjS5qCLFP3xGlbjY8XqgvIfiUdEV5LwLAaYHXCMyduK686x+kBeHxoihjiwqTemBi0W6w+KfKaq7xOxVymgRe4h4NVyk5x2et9+yA52k6O55QVLwN4Zf3wr9TG9Z2Ld3ncmeya7HygF+5J7WJj8k3VDv5CEmuWCJqMkGhz/+bR0GSfbEUnXCNNCdg7SVHnEGk498nLijllOsj3kngsNxciVDUqK2tePVpqapELWVB3N14/gfV8jQFMkwdEwIKl6Bp/tb0rEEaelxdSD5yWV1CVYMq9cf+eoSwJGQiqT16htzMMh2URnFdSuQajwk/sswKHjHMu5iEPRYmsH88QOCvvoO3pkRGouNhpWY8CO+F8aJCQN55Z+fWiZiY6tfecmBpr9x/hbT0uB/PztvuapuGjRh2kzfyLzjkyfJ64Uh4G7TLrzmOfpmpmFA/DBZFGTKbG/rslbrne4lWr9KjF7i3Nf2Tl1cQ4u1kKaVDTvyC7JeqmCrm9WaDelvC7Kkfzf3OZXZPGo6NwZ73RelRFHNzTOyuV7ueB9aSRjibP+LsHvx/Z/Tpk4T9RkUoI77XGxoXuimkVV2HRnETllhSleN/HRYTHL9i68qm2TyYQDAR/1u17TXN99EeJEFZ/ovzMgEqzZTQU41d7IU4yzCz6efGsl90lfkFZXAYgGQLm3Aa7J77T9aNDiZdYlgLg4x3Sn815UfzfUBBWcYlZQHrC3eB28vy+D3kSOZYg82uFrzPaoxSVLwh/QXnrMOhZFTbH+BRYGb2iNg/mH0UJ3W5FLV090HHwoJFttlUYF5B4tWyglF+CZgKc+IBSj36eAW3eoL2Lz7rSCNhN1nn00tXBL7s6
- dQBWrEiM
- mOnepXnS7E17T7H5yZs0wDbWEtek88BZgwwSv/FCUeGBCF4bZbzOMQQzaCpGs80xs64BGCJehzgkWbafDzuBf6X2E6nFZ1HUNpu6jhPQPzb1F56YVkvlqE3OfejtysFjMN5atSsiJ5uJ20NlKIjb1jCGoXWnA1TmAmgu6SbXYjAf4J2cqvVb1cpDRBVQfSQQ/kDqtGvnEUt+rrR99fmNiykSKwxuJ8mlAwD9FmybG6+Z9EFBjwFEMx7FszIbSzYMbHClTsOOlyTW5qQh3iP33gZETnso/pkvGY3fv4CMafeeCusu1x0BLdfFFQZP7Itg8TCmGLR0O4IeSeeyAx6Kz8KsINbSST+RSXcWoOn0Orvt3SbojwW1WH9kLY4qDUF+stGP6AdjOzkizr/zvErafv2zv4NTqrq1SE7FdC05uwwNqE6Wn1VpsyDU62WW8vg6dbfIrBjyFq/KHPNsX+d6/IhUwYnzt80s4OwTR0cqxqdADpo6sYhapjrhv3YtTbtYrhOXeBUSf21Qye+wAe3s4ogb+vPTZ6ohb5YSILc18UJxxKsYlvUzIdgjPednqWqqAkgR5HiuMd7ybCTzgV/FABDUNrLc71n6rKIi72UnURzPZR0TdFRl3e0us9VgGRdDsNmmzlncGr55Fb4xe8h4FJ8tcUTIxF+fWKRIwI6gXKYNwgn7C/uEc0s/bEGkjDYavpAr8rTus4a4+foYQ0ca5+1jXm2NHRVVg59lmSuoVPT2TnQUitTrOYD8NVnjn4ZxgknlWLNHiWMPoBQnMTf0DF7I2sUfyHtvtpO4ERhLcf9QDlvgRUeCpFaXSQW/jy2s90mVW6NvLNqOQNY/q9gOoyi6GMaROsVHCmT9iS6D4PHqjxXM=
+X-HE-Tag: 1796051388-398292
+X-HE-Meta: U2FsdGVkX1+URIGPFItc2mLVKUtlKxYUke8uJ7ILcj0m3/Cy8ojiby2HhzPUCTvvldeENjJislkYCY8evTufoj5cT7ZrAsqwuZ9fcoOFIauKCzE9WoabPCr5P7tHnhCuNpQPgAJb3xLEWMfb2G4WlUsdqF1LBjQ15ELrZgwE1ykrZbLy/jyjGVJmzP+gI47fkh+pEMr5mGxn1wkh1hnOqtQeIQCQEEtWee4iwaGlUKQNabdbizGrxhgTHGEoqjmcElXx1cIPiMj0+Dkm5Izc+7xp/OhrtinOAIuJEl5Pts9PWj6dIu+JfpKQYusdeq59kA3deYnp/CwieZOFQJU+6UWycx2pSqhXOvsVbz6KKcIdIyyKuQSzb7nZ5V5oSTLwXkAGXnnOuE4jeY2CTPyX/GUmXzumV+kKWdykO8f8DiicgAyERi4Mbb5H2t50Zfze/3FREBxwL3sGp/2GRvnxu4N+0kFWIoPxw6nPrI/5sA62zSdrLkv0H++xOxbzODiqXMCAvRX7Nkf+k53JverzO1OyQNzbn9QNgGTe+m6atbG6MfPo9u24FMotiXit/ABCIUzJpiR9O0xvQ4JFKaBTrEWzzPMJO/vcnih+8a5zEFf2pvOwYWD7wyHvvIB1gXoK8Lo9DtrN8vqO4J0s0DJO2ItSl7v1NN2/VP8r5tdJLr45cRKfYh+4KoXRqfye/Fc2sANHonUCS2K7n+ybvBOsdlG3Vr2aWLFI6rtzkBYJzjGc/XbK2Z9VqVGo80Mh6X3Tc1T9Hb7O8jlr6P+2RcKAktW0FOTRx5mBZMnakPaPdMstFETzk6Lpfe5rVbHeMgwLdkiUqWmH/6OE7Ln+nD2w02P0hzIVwgoaZLBcOke0VifMexjQeMwJoknAmddEzvAUdDa5clXCzmik0XjDl/18kIDaVeRFPF6o/2QwckLEq6WwGSe9NMowliidtvyIklH3B2R0mpV3a/K8mmSL4/0
+ 0vuXMJAP
+ 8q5LQCe1hvfYp0FbreYjz5Urn4rFWBeHAmZSKDf47uwg4l2QOtozpEXWFobV/cKt7xuSukWvim+UsX4BXL09OnjU2SJ4ozrQaSkZJ6dVFqsxf3mwBMtgYjLFUR8CgnNIKczklvHBrO3lgMW8Ggkosmf/9O0DUtZAP+DfKhDO00JzH2dcFlauFfnNYzO4m9uJ9j+zuP4ga8E7fbOiERXej/nr+1rNc9kUnYXgZelZRacnkWyCMowrbWfbuDseIGpLwh3I0rAU1Uq70hSJ+z6b+/9ABciC568wGT1SSoJUUBsFSO1SRoYP52y8Awmx0mgdb1KOCgsU+pz8dASL2fXXbyLhz0RFYuczyHLSReo4979iPRVhE2qghdCJnA5y7vqiWte4/XUuQTnxXWvNBug8f/qMGkaI7g8sg2JiwIFeS3Vru7AZI8BBuX1AesMMuG7YOL1hPzRyv0iltq/vXJrgF8lZFCqNhB+uHsLzrc/b2hKyse8qnCzoAff9kL6CLSc7aMHEd2Rgg24QL4PsUemxGYHZKAjeaNIT0DDYTnfem+A9phjfclKZsWQcqx1YeS8WhHXLRM8Wuxk6hdwRNuOFAspKKmyTfPDCHpa/nBnd2JlQDDkKxFaqQRwoL/cJis88Nnnn1QdOj4S1p/FdqMmelI7ycro9zX75EJHKL91Dt+CAw0SBzwr4UKluSYEgizInck9hKjb0gmvwNOzGDMhVWL1J1BT7mKXBUaW7xmNE6HOoUnVP7uM+2BjMYk4JuAdE3B2ge/Zsqpkac1cPgjkzzcMDVo6LujcxmJWiEwfL7Aeir0tOtljQaAgiIZdCPDxAmHEy6TLXnArAFazXwxzb1tO9YcWEjw/iW+EgE8iwNJZCuzw4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,259 +97,155 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] mm: missing SWP_WRITEOK check in cluster_alloc_swap_entry()
-  fallback grow
-- [Medium] mm: premature xswap allocation failure on concurrent
-  xswap_grow() bursts
-- [Medium] mm: swap: xswap_grow() 4-chunk cap defeats XSWAP_GROW_UNTIL
-  target
+- [High] mm, swap: no_cache in alloc_swap_scan_cluster() fragments SSD
+  free clusters
+- [Medium] mm, swap: early goto failed in folio_alloc_swap() skips
+  MEMCG_SWAP_FAIL
+- [Medium] mm, swap: folio_alloc_swap() returns -E2BIG when real
+  swapfiles are full
 --
 
-commit d8e2d7959fb110ba7aca71775df5f4699fac8fc6
+commit 635affe850d5047e3d0a27127b5b71819aadffb6
 Author: Baoquan He <hebaoquan@kylinos.cn>
 
-mm, swap: add xswap grow trigger on cluster allocation
+mm, swap: do not give an xswap slot to a cgroup that cannot zswap
 
-This commit adds proactive and fallback grow triggers in
-cluster_alloc_swap_entry() to map additional xswap cluster_info pages and
-publish new clusters onto free_clusters as swap usage rises.
+This commit skips xswap devices during swap slot allocation when the
+folio's cgroup cannot accept another zswap page, falling back to physical
+swap devices instead.
 
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 074c5114d129a..9dc6bdc1a6dec 100644
+> index 8b2082bdac082..3a84dbd7a54c6 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
-> @@ -68,6 +68,21 @@
->  #define XSWAP_GROW_CLUSTERS \
->  	max_t(unsigned long, PAGE_SIZE / sizeof(struct swap_cluster_info), 16)
-> =20
-> +/*
-> + * Grow thresholds, as a percentage of the mapped range in use.  The tar=
-get
-> + * sits below the next grow trigger, so a grow that follows a rise in us=
-age
-> + * does not immediately trigger another one.
-> + */
-> +#define XSWAP_GROW_UNTIL	65
-> +#define XSWAP_GROW_WHEN		85
-> +#define XSWAP_GROW_CHUNKS	4
 
 [ ... ]
 
-> @@ -1325,6 +1340,13 @@ static unsigned long cluster_alloc_swap_entry(stru=
-ct swap_info_struct *si,
->  	if (order && !(si->flags & SWP_BLKDEV))
->  		return 0;
-> =20
-> +#ifdef CONFIG_XSWAP
-> +	/* Grow before allocating: mapping pages can sleep. */
-> +	if ((si->flags & SWP_XSWAP) && (si->flags & SWP_WRITEOK) &&
-> +	    xswap_should_grow(si))
-> +		xswap_grow(si, false);
-> +#endif
+> @@ -1197,7 +1199,7 @@ static bool swap_prefer_free_cluster(struct swap_in=
+fo_struct *si)
+>  static unsigned long alloc_swap_scan_cluster(struct swap_info_struct *si,
+>  					     struct swap_cluster_info *ci,
+>  					     struct folio *folio,
+> -					     unsigned long offset)
+> +					     unsigned long offset, bool no_cache)
+>  {
+>  	unsigned long next =3D SWAP_ENTRY_INVALID, found =3D SWAP_ENTRY_INVALID;
+>  	unsigned long start =3D ALIGN_DOWN(offset, SWAPFILE_CLUSTER);
+> @@ -1238,6 +1240,9 @@ static unsigned long alloc_swap_scan_cluster(struct=
+ swap_info_struct *si,
+>  	relocate_cluster(si, ci);
+>  	swap_cluster_unlock(ci);
+>  	if (si->flags & SWP_SOLIDSTATE) {
+> +		if (no_cache &&
+> +		    this_cpu_read(percpu_swap_cluster.si[order]) !=3D si)
+> +			return found;
+>  		this_cpu_write(percpu_swap_cluster.offset[order], next);
+>  		this_cpu_write(percpu_swap_cluster.si[order], si);
+>  	} else {
+
+[Severity: High]
+Does skipping the percpu_swap_cluster update when no_cache is true fragment
+si->free_clusters on SWP_SOLIDSTATE physical swap devices?
+
+For SWP_SOLIDSTATE devices, relocate_cluster() moves a newly allocated,
+partially used cluster straight to si->frag_clusters[ci->order], relying on
+percpu_swap_cluster to retain the cursor for the remaining free slots.
+When a cgroup with !may_zswap falls back to a physical SSD while
+percpu_swap_cluster.si[order] is NULL or points to the higher-priority
+xswap device, returning early discards next.  The next !may_zswap
+allocation on that CPU misses swap_alloc_fast() and re-enters
+cluster_alloc_swap_entry(), which drains another fresh cluster from
+si->free_clusters before consulting si->frag_clusters[order].  Each
+order-0 allocation therefore strands a 2 MiB free cluster on
+si->frag_clusters[0] with only 1 of 512 slots used, exhausting free
+clusters for large folio allocations.
+
+Conversely, if percpu_swap_cluster.si[order] already equals the physical
+device si (for example, left over with offset =3D=3D 0 after a previous
+cluster filled up), this check is false and caches next on the physical
+device, causing subsequent may_zswap allocations on this CPU to use the
+lower-priority physical device instead of xswap.
 
 [ ... ]
 
-> @@ -1397,6 +1419,20 @@ static unsigned long cluster_alloc_swap_entry(stru=
-ct swap_info_struct *si,
->  		if (found)
->  			goto done;
+> @@ -2017,10 +2063,17 @@ int folio_alloc_swap(struct folio *folio)
+>  		}
 >  	}
-> +
-> +#ifdef CONFIG_XSWAP
-> +	/*
-> +	 * A burst of allocators can hold every mapped cluster while usage is
-> +	 * still below the growth threshold, so grow before retrying.
-> +	 */
-> +	if (!found && (si->flags & SWP_XSWAP)) {
-> +		if (READ_ONCE(si->nr_clusters_mapped) <
-> +		    READ_ONCE(si->nr_clusters_max))
-> +			xswap_grow(si, true);
-> +		found =3D alloc_swap_scan_list(si, &si->free_clusters,
-> +					     folio, false);
-> +	}
-> +#endif
-
-[Severity: Medium]
-Should this fallback grow also check si->flags & SWP_WRITEOK, and should
-xswap_publish_clusters() recheck SWP_WRITEOK under si->lock?
-
-Once swap_info_remove() clears SWP_WRITEOK during swapoff, every list scan
-in cluster_alloc_swap_entry() fails because isolate_lock_cluster() bails
-out when SWP_WRITEOK is clear.  An in-flight order-0 allocator reaching
-this fallback then mistakes !found for cluster exhaustion and calls
-xswap_grow(si, true), sleeping to allocate and map new cluster_vm pages,
-linking new clusters onto si->free_clusters, and advancing
-si->nr_clusters_mapped on a device being torn down.
-
->  done:
->  	if (!(si->flags & SWP_SOLIDSTATE))
->  		spin_unlock(&si->global_cluster_lock);
-> @@ -3986,8 +4022,39 @@ static unsigned long read_swap_header(struct swap_=
-info_struct *si,
->  }
 > =20
->  #ifdef CONFIG_XSWAP
-> +/*
-> + * Link the new clusters and publish the larger range in one si->lock
-> + * section: linking first makes a cluster visible to an allocator only
-> + * after it is on the free list.  @link_free is false for the first
-> + * chunk, whose free list is not initialized yet.
-> + */
-> +static void xswap_publish_clusters(struct swap_info_struct *si,
-> +				   unsigned long start_idx, unsigned long nr,
-> +				   bool link_free)
-> +{
-> +	unsigned long i;
+> +	/*
+> +	 * Only xswap devices exist and this folio cannot use them; there is
+> +	 * no slot to find.
+> +	 */
+> +	if (!may_zswap && !atomic_read(&nr_real_swapfiles))
+> +		goto failed;
 > +
-> +	spin_lock(&si->lock);
-> +	if (link_free) {
-> +		for (i =3D start_idx; i < start_idx + nr; i++) {
-> +			struct swap_cluster_info *ci =3D &si->cluster_info[i];
-> +
-> +			/* A concurrent grower cannot take these: xswap_lock. */
-> +			if (ci->flags !=3D CLUSTER_FLAG_NONE)
-> +				continue;
-> +			list_add_tail(&ci->list, &si->free_clusters);
-> +			WRITE_ONCE(ci->flags, CLUSTER_FLAG_FREE);
-> +			ci->order =3D 0;
+>  again:
+>  	local_lock(&percpu_swap_cluster.lock);
+> -	if (!swap_alloc_fast(folio))
+> -		swap_alloc_slow(folio);
+> +	if (!swap_alloc_fast(folio, may_zswap))
+> +		swap_alloc_slow(folio, may_zswap);
+>  	local_unlock(&percpu_swap_cluster.lock);
+> =20
+>  	if (!order && unlikely(!folio_test_swapcache(folio))) {
+> @@ -2028,6 +2081,20 @@ int folio_alloc_swap(struct folio *folio)
+>  			goto again;
+>  	}
+> =20
+> +	/*
+> +	 * The gate was skipped when there was no device; one may have
+> +	 * appeared since, so ask the slot itself.
+> +	 */
+> +	if (unlikely(!zswap_checked && folio_test_swapcache(folio) &&
+> +		     (__swap_entry_to_info(folio->swap)->flags & SWP_XSWAP))) {
+> +		zswap_checked =3D true;
+> +		may_zswap =3D folio_may_zswap(folio);
+> +		if (!may_zswap) {
+> +			swap_cache_del_folio(folio);
+> +			goto again;
 > +		}
 > +	}
-> +	/* Pairs with the smp_load_acquire() in the readers of the range. */
-> +	smp_store_release(&si->nr_clusters_mapped, start_idx + nr);
-> +	spin_unlock(&si->lock);
-> +}
 > +
->  static int xswap_map_clusters(struct swap_info_struct *si,
-> -			      unsigned long start_idx, unsigned long nr)
-> +			      unsigned long start_idx, unsigned long nr,
-> +			      bool link_free)
->  {
->  	/* vm_area_grow_pages() takes an offset into the area, not an address. =
-*/
->  	unsigned long vm_end =3D PAGE_ALIGN((size_t)(start_idx + nr) *
+>  	/* Need to call this even if allocation failed, for MEMCG_SWAP_FAIL. */
+>  	if (unlikely(mem_cgroup_try_charge_swap(folio))) {
+>  		swap_cache_del_folio(folio);
 
-[ ... ]
+[Severity: Medium]
+Does jumping directly to failed when !may_zswap && !nr_real_swapfiles skip
+MEMCG_SWAP_FAIL accounting in mem_cgroup_try_charge_swap()?
 
-> @@ -4023,14 +4090,65 @@ static int xswap_map_clusters(struct swap_info_st=
-ruct *si,
->  	for (i =3D start_idx; i < start_idx + nr; i++)
->  		spin_lock_init(&si->cluster_info[i].lock);
+In addition, because again is placed after that check, if the post-allocati=
+on
+!zswap_checked path detects !may_zswap after racing with xswap activation,
+goto again bypasses the !nr_real_swapfiles shortcut and scans the swap
+lists even when no real swapfiles exist.
+
+> @@ -2045,6 +2112,13 @@ int folio_alloc_swap(struct folio *folio)
+>  	if (mem_cgroup_get_folio_swap_margin(folio) <=3D 0)
+>  		return -ENOMEM;
 > =20
-> -	/*
-> -	 * Publish the new mappings and cluster lock initialization before
-> -	 * the count; walkers without xswap_lock use smp_load_acquire().
-> -	 */
-> -	smp_store_release(&si->nr_clusters_mapped, start_idx + nr);
-> +	/* The mappings and the locks are in place; make them visible. */
-> +	xswap_publish_clusters(si, start_idx, nr, link_free);
->  	mutex_unlock(&si->xswap_lock);
->  	return 0;
->  }
-> +static bool xswap_should_grow(struct swap_info_struct *si)
-> +{
-> +	unsigned long mapped =3D READ_ONCE(si->nr_clusters_mapped);
-> +
-> +	if (mapped >=3D READ_ONCE(si->nr_clusters_max))
-> +		return false;
-> +
-> +	return swap_usage_in_pages(si) * 100 >=3D
-> +	       mapped * SWAPFILE_CLUSTER * XSWAP_GROW_WHEN;
-> +}
-> +
-> +/*
-> + * Map more of the cluster_info array, up to GROW_UNTIL in use.  The cal=
-ler
-> + * holds percpu_swap_cluster.lock, which this drops while it sleeps.
-> + */
-> +static unsigned long xswap_grow(struct swap_info_struct *si, bool force)
-> +{
-> +	unsigned long mapped =3D READ_ONCE(si->nr_clusters_mapped);
-> +	unsigned long nr_new, want;
-> +	int ret;
-> +
-> +	lockdep_assert_held(&this_cpu_ptr(&percpu_swap_cluster)->lock);
-> +
-> +	want =3D DIV_ROUND_UP(swap_usage_in_pages(si) * 100,
-> +			    XSWAP_GROW_UNTIL * SWAPFILE_CLUSTER);
-> +	if (want <=3D mapped) {
-> +		if (!force)
-> +			return 0;
-> +		nr_new =3D XSWAP_GROW_CLUSTERS;
-> +	} else {
-> +		nr_new =3D rounddown(want - mapped, XSWAP_GROW_CLUSTERS);
-> +	}
-> +	if (!nr_new)
-> +		nr_new =3D XSWAP_GROW_CLUSTERS;
-> +	if (nr_new > XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS)
-> +		nr_new =3D XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS;
-
-[Severity: Medium]
-Does clamping nr_new to XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS defeat the
-XSWAP_GROW_UNTIL (65%) hysteresis target once si->nr_clusters_mapped
-reaches 13 chunks?
-
-Bringing usage from 85% down to 65% requires growing by at least 4/13 of
-mapped.  Once mapped exceeds 13 * XSWAP_GROW_CLUSTERS (~2.16 GiB with 48
-byte swap_cluster_info), want - mapped is always larger than 4 chunks, so
-xswap_grow() maps at most 4 chunks per call, keeping usage near 85% and
-causing back-to-back synchronous xswap_grow() calls on subsequent
-cluster_alloc_swap_entry() invocations.
-
-> +	nr_new =3D min(nr_new, READ_ONCE(si->nr_clusters_max) - mapped);
-> +	if (!nr_new)
-> +		return 0;
-> +
 > +	/*
-> +	 * Mapping pages can sleep.  The lock only guards the per-cpu
-> +	 * cluster cache, which this path does not touch.
+> +	 * Only xswap devices exist and the folio cannot use them; splitting
+> +	 * cannot help.
 > +	 */
-> +	local_unlock(&percpu_swap_cluster.lock);
-> +	ret =3D xswap_map_clusters(si, mapped, nr_new, true);
-> +	local_lock(&percpu_swap_cluster.lock);
-> +	if (ret)
-> +		return 0;
+> +	if (!may_zswap && !atomic_read(&nr_real_swapfiles))
+> +		return -ENOMEM;
 > +
-> +	atomic_long_inc(&si->xswap_grows);
-> +	return nr_new;
-> +}
+>  	return order ? -E2BIG : -ENOMEM;
+>  }
 
 [Severity: Medium]
-Can a burst of concurrent allocators still fail in
-cluster_alloc_swap_entry() while unmapped clusters and free slots in
-si->frag_clusters[0] remain?
+Can folio_alloc_swap() still return -E2BIG for a !may_zswap large folio
+when all real swapfiles are full?
 
-CPU0                                  CPU1
-cluster_alloc_swap_entry()
-  xswap_grow(si, true)
-    mapped =3D si->nr_clusters_mapped
-    xswap_map_clusters(si, mapped, ...)
-      mutex_lock(&si->xswap_lock)
-      vm_area_grow_pages()
-                                      cluster_alloc_swap_entry()
-                                        xswap_grow(si, true)
-                                          mapped =3D si->nr_clusters_mapped
-                                          xswap_map_clusters(si, mapped, ..=
-.)
-                                            mutex_lock(&si->xswap_lock)
-      xswap_publish_clusters()
-      mutex_unlock(&si->xswap_lock)
-                                            start_idx !=3D nr_clusters_mapp=
-ed
-                                            return -EAGAIN
-
-While CPU0 sleeps in vm_area_grow_pages(), any concurrent allocator that
-also enters xswap_grow() snapshots the same si->nr_clusters_mapped and
-blocks on si->xswap_lock, only to abort with -EAGAIN after CPU0 publishes
-one chunk.  In the fallback path, each waking thread then scans only
-si->free_clusters once, even though any newly published cluster from which
-another CPU has allocated a single slot is immediately moved by
-relocate_cluster() to si->frag_clusters[0] with SWAPFILE_CLUSTER - 1 free
-slots remaining.  If concurrent allocators drain si->free_clusters before
-a waiter reaches alloc_swap_scan_list(si, &si->free_clusters, ...),
-cluster_alloc_swap_entry() returns 0 despite free slots in
-si->frag_clusters[0] and unmapped clusters below si->nr_clusters_max.
+del_from_avail_list() only decrements nr_real_swapfiles on swapoff, not
+when a real swap device fills up, while get_nr_swap_pages() includes free
+pages on xswap devices.  If real swapfiles are active but full and xswap
+still has free pages, both get_nr_swap_pages() <=3D 0 and !nr_real_swapfiles
+are false, so folio_alloc_swap() returns -E2BIG and causes callers to split
+the large folio even though order-0 swap allocation cannot succeed either.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129150755.1916=
-62-1-baoquan.he@linux.dev?part=3D11
+62-1-baoquan.he@linux.dev?part=3D13
 
