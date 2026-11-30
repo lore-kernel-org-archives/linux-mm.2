@@ -1,56 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76012606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6191A606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:15:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HbqFHmUI
 Received: by kanga.kvack.org (Postfix)
-	id 5DF706B05BE; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
+	id 34AEE6B05B1; Mon, 30 Nov 2026 08:15:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5B7306B05BF; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
+	id 321C36B05B8; Mon, 30 Nov 2026 08:15:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4F4296B05C0; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
+	id 2381C6B05BF; Mon, 30 Nov 2026 08:15:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2C67F6B05BE
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:13:50 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8D10A160A25
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:13:49 +0000 (UTC)
-X-FDA: 85491827778.14.C531865
-Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 6D1091C0016
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:13:47 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=none;
-	spf=pass (imf21.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BA5816B05B1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:15:29 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 43323409DD
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:15:29 +0000 (UTC)
+X-FDA: 85491831978.17.79EE401
+Received: from mta0.migadu.com (out-73.mta0.migadu.com [91.218.175.73])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 064E1100007
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:15:26 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=HbqFHmUI;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf05.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.73 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796044427;
-	b=buFdLrQgrL9/su9B6dVzS0PW6kPp2DISurUEWnZ9Zu6qvSnXQ7gDMYhAi7lgj8odk83vRh
-	4w/Ts8JA86N7xzuFiepfhy7vhafLDrC1AW4YdU3f3CV1vh3SV5zYALX4BUP01iXxhb97HP
-	5ZPEjrXHDtbj9s13C9JPH79kXyVegNU=
+	t=1796044527;
+	b=utPFKk6oS3K43ieQDlobVXscmdOqrTqqEpOZSBmmzNx38NRDDz2QcO11hT7bAYDaRyiZsX
+	tQiyMaI/6J5GLgSSMzY7gjmw2r/I6mN/+Qk6jC27B9b7JHmUndyKtyhj5pC/lHbOyX5FYr
+	GeAzuNv6AY0kmDPHv2voh/eitm5bX/s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796044427;
+	s=arc-20220608; t=1796044527;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
 	bh=myX+LvpohOVU9ywyYv92gWa7fvlrHAwV4f6io12cetk=;
-	b=Ft6kvXx7p9XNI1WcaAnrWD/oZlukcIiUyG4YGfE5CTH30wUizBuULVYOwReCs60oP/O9J5
-	lbHTaHw0awP3XdGQ08eRy/8M5PFtkumOLpOFsCN+lDDQoCO5ZXx8yrcneXH1RTZjSt/fC7
-	mG548jj3GRkPnb10C5qkL3iYvmrS+y8=
+	b=Q+1LTN67dkrysUgFDtf3ZxQ1q24II7gjhgoXWRRBQfBLxdR6acXPmvIolMlEdpMNYruPrp
+	iAYAZC91Sc8LKNb947AGzuQZCGHuewDkKzoo3dS/2majyC/yiSzGKCd6YB7Kmb3Q5qnXuV
+	RJZdAMD4ASS7wdz837roRF+StVpNY1A=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=none;
-	spf=pass (imf21.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=HbqFHmUI;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf05.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.73 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=myX+LvpohOVU9ywyYv92gWa7fvlrHAwV4f6io12cetk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796044525; v=1; x=1796649325;
+ b=HbqFHmUIUP32YmoKozDk+ZqqNRZpZkJM6HusKM2GZ99ZbDoy6+JG+EqfidvKYhDj1z/wWsDa
+ G3oFhjQm+j55FGEMTmWiTIuJcZ5OfFEXkv/dHYqhY0SxwOeHUh/v4z+q1YXyK1QymWnuzdwCGzM
+ 7BN/AUPKheUQuV8ZZ2YkQNN8=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 46667cfb4d2c5ae1;
-	Mon, 30 Nov 2026 13:13:45 +0000
-X-Mizu-Trace-ID: 46667cfb4d2c5ae1
+Received: by smtp.migadu.com with ESMTPS id faf70526a950bc30;
+	Mon, 30 Nov 2026 13:15:24 +0000
+X-Mizu-Trace-ID: faf70526a950bc30
 X-Migadu-Flow: FLOW_OUT
-From: nobody <nobody@kernel.org>
+From: Lance <lance.yang@linux.dev>
 To: songmuchun@bytedance.com
 Cc: osalvador@suse.de,
 	rppt@kernel.org,
@@ -61,8 +70,8 @@ Cc: osalvador@suse.de,
 	qi.zheng@linux.dev,
 	linux-mm@kvack.org
 Subject: Re: [PATCH 1/6] mm/hugetlb_vmemmap: remove the vmemmap savings boot message
-Date: Mon, 30 Nov 2026 21:13:35 +0800
-Message-ID: <20261130131335.58660-1-nobody@kernel.org>
+Date: Mon, 30 Nov 2026 21:15:13 +0800
+Message-ID: <20261130131513.59142-1-lance.yang@linux.dev>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261124110530.3004071-2-songmuchun@bytedance.com>
 References: <20261124110530.3004071-2-songmuchun@bytedance.com>
@@ -70,22 +79,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: mzywrg5m8omshwz459bxbsz9btgxwobp
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 6D1091C0016
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Pre-Result: action=add header;
-	module=dmarc;
-	Action set by DMARC
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 064E1100007
 X-Rspam-User:
-X-Rspam: Yes
-X-HE-Tag: 1796044427-625760
-X-HE-Meta: U2FsdGVkX19VkjVrKvGZetvQMFbk/nkWgdyZKewFStgtqHSz49icxdjA5LHE0bQ096vo0DfpFPWkZLzbhZ/+bas1KmtJOtdIm8tTY8bgHxMkyON8v3TJsskvP6AmHdWtZppJk6Qr71ECypp1+ewbIGvZmoPAXkQl8noF0TPELtVXDqXdv6vYrXiqVd6dIHLMor2UhZ01KsP7K8McxHx+u51uUmjuGSlMvxoLRWdTs7nxymB6JB/ixu9//pM6g3naPxLPnmCorb4FIjuMAQVOwocuzmUKnZkDzCYxXYOQ4ncyDbOU866qk5fDlSVzm5NPtbyRbwW3wIRWFa5Z37lY9Cqh2+fys3l/QJ+uQC4GaxG1QVc7EdmpVHWGzX4UGqVqXSuVIzjSylSu3DkDcmutPTom/u/J+KA+g5bFHHtw/sJ1Phn8BTsod51DOpgp1NXqauvinYfmcvBgEQZLE9OTV2Q9hiymtQGLD50e06XawT+XrY6iNuHZ5FP6ZuVjBggwtwmamHt7UpyRVHrumk80ZN/sw4WzBveU5mT0IyLZZZlUtGJ+xYjf4WQ5ktKsvsW8Eo6jhI+SeZ6R4c1cU1s9L7MRi5BRMSr0GsvWAFE1KX4IQozsObjdnN9sqi9I52IrCxyC8Bc/Y3VzlupuYPqWoeskUl/MhNrSOd0ko1jW/YqZo3uwIBv1irfV0fVg8OJrbUcYmNGSPubbCG+yYiyvBBcCIn85n14lVD0Ll+mIeNbzT7kjvPQj/jzVeixM1mIprBzNzYZhp35fT9zs+5musSj7wgEcahf6jFk4dwwwMUPP/lBorAn82n6NETXWjN+GqfOCClrxFCn28XPKfYrtgJIM3c2hjPrgW3p0Ddlmpc2mBqL8AGP2TrWW4njTU8PAa2lC1XOM/VQ0fcbtu8dJ8ErJSxml2wEEx2ZdNOfJ9OuFMmoJZ0EaF62MnzU4f0/nvA4wbIohQwwC8l76Ueq
- I0Feo5yO
- PYQdSt3uxRXCFHzvWXuHBry2I4Scep8XctEuwMgG3ucR1N2l27a3C+rwNoXTZ0s7TPWqZ206bWRBXsjDz/ean+Dnd8lnIUVuUk6a9Te5qRBq9vyQBYsEQy0z/ABKcPOGvrg7vlmj6QXesxDelhyYsG6O3ImsgxsWV3uItkuL3n1hLCHk5ZV7ho4jGcHPNSN2kkULUG5wm0cuYBV676+PI6pAiNVtt+HwiCsaiw5/mfxzQUxVecy8p062YzN/muvftoTqAddhwFKL6TsAVx1t4NE+E48EuFIDEpuGJOv1PYqTJIprbDKD4qtAG8NZW+UMGDbaS5FOk9a6ul2dyHiIULx/C6bvKwtEWjZit+0AFoTFuKzDejs5EmmOFGoKNafZJ2PuODpuuWwfvLYA1XelEROWVbKR3sL5m7bXdB+YnSt/x+EJcL7D+Iq3ehhBvdy9sfn0CFmghe1dC04/Q1RsQGhyFAiavN+GgaQQb4M+1XA7jeI/h2Bbh/OaWR002/8BOPaH9dXSxtvjTRPHfog97KzJfVuMDY9kw+b9lPQ9CkZoIVI8LL5PRQqZ4Jw==
+X-Stat-Signature: qy1kuwjd6t9rogw3w86ykb73puy3tp5r
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796044526-182672
+X-HE-Meta: U2FsdGVkX1/7fbdggYzmFCOJFXtLn6W8pKye5Kz1aK8+hy9U7g1wQkU4PRf20hY9JpmIy2Y7gC59DKZo7lrFkIxAz0AdEqP8Mg0Mor5nINLDOqD1mRutpVKZ+wfcrYTdVl3dlNE01THjHz4h/ND3VSYwaMGZxHIYZVyS0eiyEJtmk5rMykUgPUOEsVw/+iKSJNzuvs6/1AhlLueLVwS9T7cV3mhH3mAK8tRxu4a5tsANwd1ppB3kgN23vteEK0wAGw2KQ8ND5IYx12B0tUN5yrlzWkvh1pLJ1jS7OwoVCxUwjOJHAyfPeq3/0Ez7e6qi/e/dRDQ/orxkCCLLj4hSfNnNFyB/a4U3aaaufYzYjOQExT6pe0b4t5SuIn5i3qhNsBi2lBmMwY3dAtkoxMgbVjfeZWpSA5ynyv2IW0E4bMzXg59cHoYnO3tWxvU0jmkbLjYk7Ow7LN4jouwUIuTsglBFcXEBNVQ21kQ8L1QwS+6L955RDPskvcNDyn+UJbFF52+/2+7kkrWArak+nWhY3wJaNihMOxH4ewK5cfnDFOn3hzdzy9c4pDJxYYAHcvd/P0fPrIQQQBpb4eWuek0ETWgm+PeRA6UB8nn5fE5BkBtexwlIhDbBGI1hgttCllW5/0H9I3x3jmSrLcT1gkizdCbtc7IL/83Eps6o+XYMkG7Y/Xm5vuTZlYsFpff4EsjViAsrwXZm+ZSGnIkhAogooqyyRxna0mjeCo9UbpvYpnDP1Ay9KpQu7XTgB5BmiGKBEyCCyLA3nnBb2hu+R40ZScI2BJYhVaWbXX5MbQZKOTMRwnkcMTMbpy5yp9IONt6ZyYl+7vA0/hvzuyyiocIr882K3lCYT37UXPg0VZlVUenUqhcmXcBSffmI4BUDwDjrTo1Vq1W708PqIL+8hDv8Lpd12kvLaLWja9yN9hmj98wB0nfWschWmrIpuAGRITFAG74iyiJvnagxjyUr0xR
+ +mgLUbo9
+ WcKnj2MDOgRDUGq5uwKE8+6nAcb/NRfN7mzam0nkeIF5iMVzLPow8LY6aIhE9drkgiMNHnVjGBu40grZoPwM6kaANcJ/R+9SW+8i4w7Rsv9KdQmxGGjQkLqBd8y8gt22eUvlrnu4TRt2sM26xZ9QwGa3N8khPTh49ZHZ82jorGT2yGWozUUSHeVY2PyaSmEQM7VxkZVMFgcQaahnn//gPWJVqjZHcZbh8kR1Uc//D6D7qoXqn2xBx591pW+Lb+lB8owFipBqlbjH/vHy1LeYKlBr602uX56LIBIdmNAZCRTLsaunMe5t1LibDNIsExlKex4RJIR/IXhwDaiwkdzjuizACmj1ZpS8wqHxILvtj0Cfpn+p+Qji7Uq9KevZkI6mEIU9xfURVhNOzvZi0i/Q5f0T+144hdUTGCeiStf/zIhF/tNXXHadA7Ki0jgRwFGQC7LBMExw/mX/OfoJFozBrQefVwBag8Dfi2wjrVfOcxrQHSoPViOhdnnJKa+I/T2fUVgkt9iTuIM53meA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
