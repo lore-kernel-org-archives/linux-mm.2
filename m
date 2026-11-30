@@ -1,149 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18665606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 04:02:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A372606A336
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 04:19:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTA2CoP5
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=iKFpZHqL
 Received: by kanga.kvack.org (Postfix)
-	id 04AC76B05B6; Sun, 29 Nov 2026 23:02:39 -0500 (EST)
+	id 21EED6B05B2; Sun, 29 Nov 2026 23:19:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F3CF06B05B7; Sun, 29 Nov 2026 23:02:38 -0500 (EST)
+	id 1F6B56B05B3; Sun, 29 Nov 2026 23:19:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E04C46B05B8; Sun, 29 Nov 2026 23:02:38 -0500 (EST)
+	id 0E5E26B05B4; Sun, 29 Nov 2026 23:19:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B3BB96B05B6
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 23:02:38 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 69A11120986
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 04:02:37 +0000 (UTC)
-X-FDA: 85490438754.07.6AC3840
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 749D2100004
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 04:02:35 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=JTA2CoP5;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf05.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.182 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796011355;
-	b=oYzmG/bxPZQY2T7pt4B/ziTSTmvGqcT84MQWDShVViIuDSB48Ml2y6M7ANNYe7cGubHnwd
-	DPAmO+zYTS+Q13dboC8O++/2YjrylKn5taElRRhhy6NfrOEarzmCSwpvF8ONrQlEpJs+hR
-	5O3byhzCBXJ1rdjoKlGKZQZOzjOZXyk=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796011355;
+	by kanga.kvack.org (Postfix) with ESMTP id D6C7F6B05B2
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 23:19:28 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 6EC1212047B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 04:19:28 +0000 (UTC)
+X-FDA: 85490481216.16.90AD583
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 82FB1180004
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 04:19:26 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=iKFpZHqL;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf24.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.49 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796012366;
+	b=APaOSLxQP4Kmw1RNtVzrbrrDEgmHlf/WOcTBxdl/c72uv3EKipbbX4AGryuPVWS9Q87+Vx
+	EkqIdJNzKpbRLHLhGBY+owNxM9QGLlErPkuO1/3pqIfw8to02QbBqXsoDNiSms3ffOMAIN
+	dOKBFDpGPIMN8UTimY0Kg3qTdn9uzoY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796012366;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=K1PyUFDqQkWb8lwb4LV/P+fdLeZg40BPGIwqXQy7xR0=;
-	b=WXKWxQMg8QZvxtX1S7qkXjgF5SCo2VloM47fQm4E+SP2okkGWZRfxqSG7Ub4kKVaM/woJR
-	eryHC2RIqMUM15YjRLA86RguHJIBSYqiFC9/9NCSCt2NFyTQCYXgnxADHs8dafa6StVIMz
-	rQqLnyJ5yH8izvBiQzkdicHcm5wc2AA=
-ARC-Authentication-Results: i=2;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=JTA2CoP5;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf05.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.182 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso83217621fa.1
-        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:02:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796011353; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jw4lfp3sRaZif1ryJs0nvJ5sXOGvkeL3q6+wHr31+7DitGcKIXnQq77m39VZgKdJZb
-         HGA1kGrs3EcG+KQO9fvT6HKbjxJ6ihVGK1R+RjBNL9HWKrvr1ijFJlrYY3FwonSkEjCO
-         Jn8lPzEhR5TyhuI9VTUVglUsSTLVgFQ7hGvPEXpHaZk+RAnDbAAULcJ6KTCtR6CiFwSm
-         ui148cmHpCylyX+NnQTwLKyZYrr27Rpi2LV4+76J4m2wMV008tZvg0s+QRUpB7X2h9En
-         W7p0rWzahQtb7HOr91GsKdATgLGeu8VCemnOg/7QdbLny4MadYRi4q68hoIap8zUDwb3
-         /k2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=K1PyUFDqQkWb8lwb4LV/P+fdLeZg40BPGIwqXQy7xR0=;
-        fh=fM5MVWb2P8fPFrMk4qmMkEUS7R8cBTfW5VhOaTPRtQc=;
-        b=Kv2gdbu4SMPjokEGNgD6u9ag4G7QVlmDr2+2mhZSj5KqaTn+pta04jmIFZKP59Zpgw
-         u6rRbzpZybEQE+RDd4X26IJ/Ht8XYYqwVQMfmDmUQew87TdTct3yImC4pOqEZCjFEruE
-         5GOzZusqa0FQ9cZ4TvnAttfFvW5RaiYO964NN2jHOWWHwIY9QYT1e55NYMbcuSMoSQ8n
-         Zrf38bZDjrg78pMC0b6YHjrzEjgXh3SkSol45u2UF/X2wRKTM8S7CeXXb1iyLFmYEZOg
-         PciSdnxuT0FoNi5l9KUcsqPz3X8s1Zn+05Ebh8nUgc4iMKS7taoWthY9lXQOEauIhYyu
-         xLsA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=p6+ieLLj5jw6EFiExKNyb2dtzLj92VNMsOmpzfUZ/9s=;
+	b=4vnsKFTNEWu+jwm7d8olQTvZ6ocZPIoZ5y1lxiXt7ennvhFxTWs9sXIeRqv4/u7ukeWUU7
+	QTIFUj9uBwbX3Iup24bS1CWeQqmiLtgeJZemLrcV3/4fULK9QrFj6gulgLOk5Ojx4hvaZ4
+	OK1y0cYAfRTQjKQla3u6WFu4P+nexBY=
+ARC-Authentication-Results: i=1;
+	imf24.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=iKFpZHqL;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf24.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.49 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67c24619b19so8485633d50.2
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:19:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796011353; x=1796616153; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K1PyUFDqQkWb8lwb4LV/P+fdLeZg40BPGIwqXQy7xR0=;
-        b=JTA2CoP5HvTqmbUXAHvYt3f0nw2rbzbt9of5vTmfIOVqfttBfdeKVTskZdKFha9gDS
-         BHyYQSDyiNnZVgfgEj9UUSctCLSsFO5YNCn3XiX0tGpXHft35sr2xYsA5C96j4wc9q/A
-         FDszHJheRHrW+mXC6N33aeewVnoPyVkD0NIXojIj7UM9nd/qXM0bH3AQfJI4LChj8Vsv
-         w/2a+bonCG/9LhFMln0zpGyXec7h3B2UrLF2NDPxZZJIV6dpOJTNbVlMlIPVVD6UH9kc
-         cy5GOdrsafYPlOtkQC3EQMFrh0YHJQhfcPe7H0r4qCBj0A2Twz5j3oKJvdjM/FmWuL81
-         ehZg==
+        d=chrisdown.name; s=google; t=1796012365; x=1796617165; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=p6+ieLLj5jw6EFiExKNyb2dtzLj92VNMsOmpzfUZ/9s=;
+        b=iKFpZHqLRGuED9UFatEBygaTakbxUnS1Uwjuvton1dHJWZx2SrI5Db+ur3g5zPGQTV
+         InM8ni6hfmdnIgyDcYQg6jv71WamSWXeOHMl8dgBBbwoH6w4vJtHdPXc9d8mvV5+E1em
+         NnKwtlWvjEU0dCjz/v9en0hfFXYcvr7kKa68Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796011353; x=1796616153;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K1PyUFDqQkWb8lwb4LV/P+fdLeZg40BPGIwqXQy7xR0=;
-        b=TFwQHkrxwtgMknIsnj/2MjtBzlSm8wlZ5g662ThtvThO//eRvcf+FOWMDBWaUUYjCr
-         aF6Kdsv+98TJ0hTKJme5FU2qlG1Xi0oWn/Zt619KKtkpbbHkGzSO1JOPSYLAVWMV0WF5
-         TG6JKG6f/5S/EN+RmUNBaZzrZulHSaupnnfVvwFWJCTjiHH21oqw5WTahv4bbwYVlPY+
-         0IZvPJ8NjzHp5UEqQsCCwGHdfRJ8O60ioBb2s97vNwVPbjkFfuHUhvfFavA8MnFk4I6/
-         PB7xQdUIjljQwgVJv7g7Mhrc1ZLA1eOBw2ZKMoQz0afKWNcgpqVxQp33pz4I4NdO4PII
-         DOQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFalksE3OVEVMOtobIxr5pM4i3aBQYsW0ZwmOKnnXvrbKZrPcc1BdhwiWUbuclmAh/u2TMybR1aMg==@kvack.org
-X-Gm-Message-State: APuU4Z8RFytT6Mu9gJmhEfsTk3pCr+OSetSwHVMxjOsAalg9Ew7F/Rem
-	m7XCBC93C2L0cM7ndvjKpTxolnZO2s9Sv7xpUxRUv8Qy948YDRagjoUmVw4zwCuDTpn/GIIU07S
-	BORz8sWJ9vmoaZSVLLNdSHuqNb9NJVTM=
-X-Gm-Gg: AZFdTZdneZzRcdzAEWMl47IPy1G8c6uvRv9iDzOF+rC0U1zIkrqcjf14lLeZjiSkrjt
-	0MTMf31uSPEUWB2to0AjVgq9svSxh+s8h/WcT0IlpH8hv+JZLXZtlNyc8fh8DQxk8QFw45eu8MR
-	aZU7rv8bFPIgCffjZdYpwNiYHwkyKBNyrue0De3TLB2uXhs5Rnm/5JmvPKFuyQtS3zcX+UpX99s
-	xKFOInoP9Kg5CIeof1WyQ9Xl0UKil1wr7ruEF8xTwoD15Uj1bRcBi8hQSOE0p3tekGo/NMeIGSc
-	vw/HTnVtxZ1uXMt3eKU0X7T4mpPuTgVAaeRPlnXwXTAcHyvFvCA0s9yb9fihffm71dnVuzV84OM
-	zAvtwSAQvvGZmXBQQux4ppv8+wg6xHot1ZaGdhTvee2KMxkULrhWIZgorkQ==
-X-Received: by 2002:a05:6512:224a:b0:5bf:a287:dabd with SMTP id
- 2adb3069b0e04-5c1bc801218mr9570308e87.36.1796011353178; Sun, 29 Nov 2026
- 20:02:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796012365; x=1796617165;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=p6+ieLLj5jw6EFiExKNyb2dtzLj92VNMsOmpzfUZ/9s=;
+        b=zuArWG6nPg00UTGIGSebDzCV4nEHwnIqGLt86UHQF99EIVRVFs3OI4TTym4ICQSDs/
+         BcDGn/QYRJSrkbc7sXzMPDkXhlKGSn5YBI8ZXHK3u5bHhJfL6arwpBU1hO2nzvFaDbaQ
+         1t8bHlqeALSLkHZqVEXw6r3hRUdciGrY5494GpmG7LhJdqeo6yNlMT6vG7Bt3EZC4gx0
+         T5emiesigFjcA7ib/8b0IhwDv8fNytxImIo3VWKW/+clM2pSKhn9NzmOZ+DH2Urbgefi
+         7znbrkvvUCjxwf7OOxzRi7/D18v+znUg1gpDpza3UNbed1yVzgvdR9S4F8EyGzMrLfNO
+         YdDw==
+X-Forwarded-Encrypted: i=1; AL+hErGXFEKR6A5ByTjj+dMmlttGf86KMWsDX3JL5frb0ON9ZmoWJSK+ZOYxN7sIWrsETXzD14LjCUml+w==@kvack.org
+X-Gm-Message-State: APuU4Z8HBMfVcU3kKyEXCj9RZw79bRbYy4mnAyX8XvmhHx13BItSZfSX
+	R3C2emOOH99V5+J1+03FmN0D36s0k5FBKqiEH2ag/GNqZhkADOxepdKBD1e5HPeNA0w=
+X-Gm-Gg: AZFdTZfEQ/xh8F3Qawu1ta8APUes//lipOT5zg2qRJxT0rbuOr5DGUxxGYTuD0B6/se
+	5pYS4eIbDGRHi9hobokQFzgaxqLksRJZ1CTB/YsRecvyw2nN70h27ERE1WHeErZyGWnRbBSLgxb
+	ditSwY5prNitiwRelrDSauDlv9H2f15d9d9/WrW6FBYipi0dRJJzo2iCA4uR6ZSDe2iR5AM0ap9
+	xST/HWZjX4fPFbEBEJg4v3B/Z4sQo411yJ7Onh3QSXxR3jFDoU/lo2fBDWno/LPgLAGvtTJ8zPM
+	O/wBSD6BfkgQGleKOu0S3vdtZFGd2GhFCVI9CripTB12PeTqZ5NhggIhUAVke/VUexPI77QT3Av
+	f4bmlV1a+NNSfr7+ulnb6rVvJ5sXOCcp9E5/VUAU5NWpfzBKRonf0srXx3e4ZDWmciU916YLxzF
+	31Q3FFF62Hl+Bqe/Reb7r7RhfDH6TARbYLsq1x+r53MZt0XA0iQjZ0hvHslvZAQ/EKy8RNfjC57
+	bv5i4/sLDmF/sFU/lF2ahQJPIzcdBE7Bq1PwoNGgv5T2vdM4wUQhAbUJ4n1GIy2F4lJlnJivBl/
+	pcuPk+oYrz8iTGc6/OEdItemAHshndCXEFhJI671HR1SzPmMofjOC6bk/hLi3Q1c5owB33Zctm8
+	jp+cVkksSaYn107RWDpuhiAtrDs6FsZGoEX5ixW9HAIr7xWZJY5+jds4JU6Q5le+/7vtXhfx5f+
+	8uc1n7DU/UZFyZb53HFN7moe/FDJ4Q/RWwCDztcuhAWlPuAeXZJ2R+I3kg3Lv4OZ8esdTTHL6up
+	yCSvnjn1eUByCCtd15D7zM=
+X-Received: by 2002:a05:690e:5d1:b0:67d:bdcc:4236 with SMTP id 956f58d0204a3-67df449a6a6mr9559140d50.75.1796012365490;
+        Sun, 29 Nov 2026 20:19:25 -0800 (PST)
+Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3354fe3sm14604613d50.10.2026.11.29.20.19.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:19:24 -0800 (PST)
+Date: Sun, 29 Nov 2026 20:19:22 -0800
+Message-ID: <cover.1796006500.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/2] mm, kho: count KHO bootmem in CmaTotal and in
+	zoneinfo's cma
+To: Mike Rapoport <rppt@kernel.org>,
+    Pasha Tatashin <pasha.tatashin@soleen.com>,
+    Pratyush Yadav <pratyush@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>,
+    kexec@lists.infradead.org,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    David Hildenbrand <david@kernel.org>,
+    sashiko-bot@kernel.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261106072412.7909-1-kanchanapsridhar2026@gmail.com>
- <20261106072412.7909-4-kanchanapsridhar2026@gmail.com> <sashiko-outbox-202709@kernel.org>
- <CACpmpodxjJ3ZQt4xOsWfWQNjgMtPzKx0oGMy+mJTU1wxVWdMUw@mail.gmail.com>
- <awQCFZSSng2LLGnX@gondor.apana.org.au> <CACpmpocCqenTNv62dGoeSLP2zs-AXJYhXM-tj2cytm4zQTj1cA@mail.gmail.com>
- <awafBxDtUoIQW9iR@gondor.apana.org.au> <CACpmpocWW7pWGYiF==DupmZDB0-jETu32C3-9NYY8nssKcDm-g@mail.gmail.com>
- <awfGfqMK8FfrMNvz@gondor.apana.org.au> <CACpmpod012iO48=dMSKOBXACwYVgiWw4A+2pjARG1qYSz=7ZJA@mail.gmail.com>
- <awzjOAKZ1-6w4Hdk@gondor.apana.org.au>
-In-Reply-To: <awzjOAKZ1-6w4Hdk@gondor.apana.org.au>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Sun, 29 Nov 2026 20:02:20 -0800
-X-Gm-Features: Aa3M54qHUGDMPm6fFnNy3-MFpd_yf9d8MemkPrO2GhjZbMxR_XMMrfD5heJLjqc
-Message-ID: <CACpmpoe7MWgaJS1KVFqxAS_xOD+cY0XY6Dz8dEmZGCQ6kw6p6g@mail.gmail.com>
-Subject: Re: [PATCH v3 3/8] crypto: acomp - Add trivial segmentation wrapper.
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: sashiko-reviews@lists.linux.dev, hannes@cmpxchg.org, yosry@kernel.org, 
-	nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, 
-	linux-mm@kvack.org, davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 749D2100004
-X-Stat-Signature: o6gyxzc6tab18xqtmyphktswxpwci6os
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Stat-Signature: j6kd5aa3p9498756xg4pwq8z15egsfra
+X-Rspamd-Queue-Id: 82FB1180004
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796011355-9593
-X-HE-Meta: U2FsdGVkX1/or46JzqGvABYHPiUKzCGtR2PzPqYa0ZSpPqvYbLhCzeamcZitt7Hl82mY0kNY5CeonKlunvYlMxWMUJidC1aSW8pe6Q1NPHqxd7moSxSOtWL8joSbxdOkN4aL0q7QZ0BttW/aVsgwv1qI6KCtVNmeKOz/sKVdcccOwtr70HegJYW+rvC+3pBu13lzCa6Qmtn2KtCvbiU/TW5UikHNRr/xzSOjfVj8bkSEyznWTD+4ufiRJMzuVt0Vr1/XNU4C1OSfUqqWaIGuAHulirq/aZN27Wse/+hsJQVDmQRujSYoxB/+6oinpj/FfGW3eVxLDCRQ7etTE9ZgLbpzrzCSBzi2KqYKTeJjqUwsZZ+XlbkyVE73nLLwA7EbTcWnRyrEY/p5hn5f50yzUMNdq3ekL89xit3gYD2l0hg38g7jxn+7GnbJGWPSgrtAG1ua+cDEejzlNjOy63EiB0NDYawAiVCV1e1jpFM0asE7FrWKcmCxxFEEhH9ItiWqT0tPRFRoiWLyIeQrL2f+ulaezhQH2xDWaP/BdEzOAavGVd68FYZip/cVnYwpJSmnMB8VMH8FcKarsToc2A9CuaUBY7BBk0l6hK0PKYlcA6p7f69/gO9HqJ0vhtbiMPYOPW0KVd2iP8LyAg5LNLsYrAHDizQItfBl/EwK+Z7UEM6T2EBDPNqSzIWCo8pAKtTMlvxrlBvEwWt3Hi/GcX03j1Pe2XsRDPG8whJ0aY4bv6K74Q3/B69XOTo0jk4xMCwDgORc0RzPaMZY/UuYI7nPJrVgMUw0r5WxjxLHgGmKqvwbilUAiCDQycTaGagQZ/HTO7BQr3dg29cTpwPSjXITrkp/+Dmx679zwwx/iNroDSnH0xg4NyXaBSqYk+QbDyi0MchlKYIJm5sZVmmU//J4yW2AilzH/eoTAtn8ma6jrArOfw6yzWQCJ8AJ3aSfqYeaJb0wj9sV2GADfP3nRq0
- 93R5MNQi
- f47BeTao5ZSk6PXQ8vx4nTSzGN0nUDwUXIlzDl/JGt2sRuXAQPiUG6DbprpuBeBL5sLtwkHsai9jCKivh6/1viayudW09q3C53pmSe7LBp/0WE3viiilzob2XO/plFEef+35i5Ufr64Pvcd918BoEEvq7FjUQqCJfY9hI7pA/22RzjvaGafj1UPgQSjDEfOsOpHURf783irTDPOTdYXZFtCefL8C1L4h2SxsAcRociHrYuvOnuP93wBHUAfwr3Tk7TZmcLiRkZDg8SsHnkR7mOd6edO2PfeqttfR4p6SJNQyrzFWLJeCT8JEM5J/yrzQmYFGJXoEIOVywPHNmUmhhtlqyvmPCO/UD10UAe9KoiYHgGof5VOAZraCyJXyA1WTsfztc++YLADpK4TOAygDbt8fR/a8FEFc/8PiAzIj//VVSd1xL4Iy3bf46aH1itML8LMjWwyVfIz/RBKj94Lh4nyTDKWfkn+CW911daZDj0a9AzRsxjGWGrgcgX2iQfUVDykbOqrqe5xak5T1V58tELu25xwRq6xJgRLqUMoAqxELQXNpbJ+Rgt5rvVtISLonm94Ben5J9C/5rQzuBnBQLaCRTdEqAJY/lcP2tAgs6piy89ncP2PuQ5wbi/Auwz/hNkNenJ3S1EtpZ9Ng=
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796012366-597080
+X-HE-Meta: U2FsdGVkX1+cC5S+z7+ksbrgr5DTu5IAUfM+0QC4ZKUVZdSDn9voxXniYNYx4/9MZ7nCpxhuVFmpMzhAMpORmnFxE9gu5uI1ZGZOIUHCUkDTc/qJO7hKiqIQ7OEt2lmyU4ouqt2D6u00SkkyV/THk1xUNqutmwnLbQxt+vTLC/OpM70+Ht/eQygMPae8Woyf3j61NImmSYmjfewfrt8LN5HhmSAGq5xPVHALMLUVsvIeEaujnMtqekpkSwcA+nlgxWzej6oqy3nazyfGl9EEw2VJ/AqcQiB3ncXSBj4wLVK+8T4QwGDWHkfFXmQMkd3OTse7uOfEzk/3M36aPaL1i8G2G7l682+QiTtXKDknIXvHKNnGWjse45giqIitKTrom3JMWZ8rB8RW2oEOvEcI6DnHc13d2R2Z1OdcsDOhfcpt4C6uMx3ab6Q3VDWZ+rgvDlux0zyuO3IORuF8z9zjEA93myyVrFXGvuFAb6SAlmhBaCWiZjCEdWvgoU+OFMFBkq01KN5JIAfc8u/yNb79vMQ5nyDIKJ4wvgtO2w/XSQX/1UrMb0K6zlZzgMrQTwCJGVPE9j8JvVghbWpQTyp6cX9Mr+XApj5/EwZs9O82seb7liyLlDbcIszowkDCDRdDtqRV2tnc0Tea0Pi5WapFeFzHg54F4qSlP+5zTxlHuZqar3c4fFvjME5t/ZJNnGUTp0vr3bvvZq88YFHE8g+oRazdBAlOoz5aS222gIzl3uJjf+MxXKe60BEfYgZUY1w5Z3ixr9intCgJr6ZzqtydekUFrVFr4F9Id8tWYIj6JQPpHuLukA8PP2n1XxmYqgWk7ZcwNHbdZk1uFWokm/oehw0hCsQs1NRKmkM/aVDgrhPHuxNpjG6tqhRvrOqqks93ECGQDm/DSmrmprOLxSCYbpdlyJ52a/XdzCmxBSu4hztQJ8C2QETlHsf+IkUN7vdPoj88JAofOrp5OrpboP9
+ 3uYeq8lW
+ h3p6priKGijKig5BCWtyBuUJpc6V7NTjbYptO9tC5VwZNEuK27K5epIIEA0IF832y73NxF4IOxL+C7ipQs7BXK9NVKXTAzb448aUchljJQjwWsV/5qGtLlNxSvNkn6taan23+7YP8iGQR7u77qaEOtxwicj98VtpRjHqgIPFaLtwrTBl9J/scdIphpXwVxxXAH4hTWj0noVvfSJW176LUim5zzQSLF0ANQciliSoy3VpHJMixUFkjBAK5aDt9KwuhUAY9N9IjxVf/NHlqgTeYy44BayW54DHKGFjoD4ua1dzgn14EOzkZja7UItjNTiffMQnzOVfoQ9CSOgUPpNccdyT23HaPveJpqEVCdX+ejbCt90Udc61AnGiJNPJUlSsvipriJl2JK7OszNUTsOesHuDYLSciN4vuVFuW3OHfZopIpsEy83tztz1ezN9xXtFbQjWKGhgqlkMR4AHRR76G3vwSd4Ka7rU75IGISkD5NIDop/S06GlgSISrAnBx3DTr4p+sLGOZQxdE6FML+lyjI1hVFsjjq7G+p3PU5F09CJz0x+3re/Y2c5xcAFTWxwhcovfNmx4atsfNhVqSW/KpXRLAoVPOvsNRM4WB6Vi6lhZFGbK3SaIQZEP0Emjpfj4kdYov6UiqLs1EibrcU6mGTPol98wzxTfjimPx
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,35 +127,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 6:45=E2=80=AFPM Herbert Xu <herbert@gondor.apana.or=
-g.au> wrote:
->
-> On Sat, Nov 28, 2026 at 12:41:17PM -0800, Kanchana P. Sridhar wrote:
-> >
-> > > Also how about moving these API guards into the top-level compression
-> > > and decompression functions instead of in the shared path.
-> >
-> > That is a good question. I think it is a matter of balancing between
-> > code complexity of the top-level compress/decompress API, and
-> > encapsulating some of that complexity in acomp_do_req_chain(). Would
-> > it be Ok to address this after the patch-series is merged?
->
-> I think we should do it in the patch rather than as a follow-on
-> because the same problem will affect the driver-side too.
->
-> Either the driver will have to do its own check or it will run
-> into the same issue if someone decides to call it with an illegal
-> combination like virtual dst + unit_size !=3D 0.
+KHO bootmem is handed to the buddy allocator in MIGRATE_CMA pageblocks,
+so its free pages show up in CmaFree, but two of the CMA counters leave
+it out. CmaTotal in /proc/meminfo never includes it, and the cma line in
+/proc/zoneinfo includes it after a cold boot but goes to 0 after a KHO
+kexec.
 
-Sure, this makes sense. I will add this in v5.
+Patch 1 counts bootmem in zone->cma_pages after a KHO kexec, as
+kho_init() already does on a cold boot. Patch 2 then adds bootmem to
+totalcma_pages after both kinds of boot.
 
-Thanks,
-Kanchana
+After a KHO kexec, part of bootmem is still held by early boot, like the
+kernel image and initrd that kexec loaded there and some of the memmap.
+Those pages are counted too, because they're still in MIGRATE_CMA
+pageblocks and some of them come back as free CMA pages later on, such
+as the init sections and memmap pages freed by hugetlb vmemmap
+optimisation. Leaving them out would let CmaFree overtake CmaTotal
+again.
 
->
-> Thanks,
-> --
-> Email: Herbert Xu <herbert@gondor.apana.org.au>
-> Home Page: http://gondor.apana.org.au/~herbert/
-> PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+The bootmem added to both counters comes from kho_init(), which runs long
+after mem_init_print_info(), so the "Memory:" boot line doesn't change.
+
+This came up in the thread about making bootmem visible to monitoring
+[0].
+
+v2:
+
+- Rebase onto the liveupdate tree's next, where kexec_handover.c is now
+  kho_core.c
+- Say that kho_init() bypasses bootmem initialisation on a KHO boot
+  (Mike)
+- Add a comment on why pageblocks in CMA areas are skipped (Mike)
+- Add before and after tables from a KHO kexec to both patches (Mike)
+
+v1: https://lore.kernel.org/r/cover.1795928397.git.chris@chrisdown.name
+
+[0]: https://lore.kernel.org/r/2vxz4id3wgu7.fsf@kernel.org
+
+Chris Down (2):
+  kho: count bootmem in zoneinfo's cma after a KHO kexec
+  kho: count bootmem in CmaTotal
+
+ kernel/liveupdate/kho_core.c | 39 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+
+base-commit: 0f80f5e2823eed06bd38315ca5077701e739017a
+-- 
+2.56.1
+
 
