@@ -1,121 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DF05606A325
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 02:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D519606A32C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 03:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NaderJnT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qexqTWD3
 Received: by kanga.kvack.org (Postfix)
-	id 0BD0F6B05B4; Sun, 29 Nov 2026 21:52:11 -0500 (EST)
+	id 90D0B6B05B0; Sun, 29 Nov 2026 22:18:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 095076B05B5; Sun, 29 Nov 2026 21:52:11 -0500 (EST)
+	id 8BD2C6B05B1; Sun, 29 Nov 2026 22:18:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F13846B05B6; Sun, 29 Nov 2026 21:52:10 -0500 (EST)
+	id 7D3366B05B2; Sun, 29 Nov 2026 22:18:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C00976B05B4
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:52:10 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 37D40402B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:52:10 +0000 (UTC)
-X-FDA: 85490261220.06.3658DCD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 65D5C2000B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:52:08 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=NaderJnT;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796007128;
-	b=OZdPsQ9d1HjHks737dAHBLczbBniEurvYRfbsvIcv08kC1XA12kMG+rZbBCWvodtEe7U2I
-	krhcNuzGfQKtOQm0UrPdKl1fMxqhLPAQmYFdlUcJ7iTaUYBEIkMzFJihJ9w52DZew8nJBa
-	GmwS5EG1CgMCYktcFgNPVQLUw949Yes=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796007128;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0A2B96B05B0
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 22:18:07 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6F1B01408C3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:18:06 +0000 (UTC)
+X-FDA: 85490326572.28.82A6960
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 8C5A720005
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:18:04 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qexqTWD3;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf31.hostedemail.com: domain of pocj8ur4in@gmail.com designates 209.85.221.179 as permitted sender) smtp.mailfrom=pocj8ur4in@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796008684;
+	b=QeAi1dApHPvr8QuPd8xSlUxpLVXXnIJQCKkayjICWS/ST2+dzD06Qf+iteRbmKaT21N0ig
+	4oBeRfgTn28TLA9/ryC20NK7/J0uehs+oJt0+OJJIZawAHCGi6xxpSBueuWgNhGPIfmFl8
+	vV88rpvBg45C+mAcHABBRADR0Ohhcgs=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796008684;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LCYwV2UZY94fogJKsEGUwRYwzPHHcWizjMco9U4N2JA=;
-	b=tyOjimPcfrvfkDwwITN0KPRp2Fw5v69CD7qv2TRgV779j3IOW4CjxnaQfmQSqkIvvVabiF
-	9/GQJ4tCdz4VtLCFvSApo5dweEtZrUGd4osO9T7Nu0YsIhGDxHj8JjNrCeavRV8cZ9uRf+
-	rwMIOkovU8w1WEnHPOmD/BrbPFqB/4w=
-ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=NaderJnT;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 88BE84034E;
-	Mon, 30 Nov 2026 02:52:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04A3B1F0089A;
-	Mon, 30 Nov 2026 02:52:04 +0000 (UTC)
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+	b=cu3DWUgSGZMhhPLvRDc+k8cDPSHYNz9MFhwNEsgD8U6ap6wcES8ra+9Au3WLSA1Pb08ZdO
+	CxOFPQxogBYOiywcxX4DJlkTFJn1ri1ishS7+PjI32Z3pXxXtvIV7SFQz6UJIOOY23Ya+8
+	TirWv+Qxlvr2uX1oO3PwqF3fpqsbxCo=
+ARC-Authentication-Results: i=2;
+	imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qexqTWD3;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf31.hostedemail.com: domain of pocj8ur4in@gmail.com designates 209.85.221.179 as permitted sender) smtp.mailfrom=pocj8ur4in@gmail.com
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5eac319a6c2so6819516e0c.0
+        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 19:18:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796008683; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N4rqhUbPFEc0jFyDHliPgcE+f2Qqxemk+YONel1pwfOjeIrFIvdnSVbvzEjQeGOKdJ
+         ql7L/qmCVXyGx3CAMOyoHWwu71Oiucc5L46660fj+Ezlo0TRc5k3v7SVZ9TTYBrAa2+W
+         5aWbCrCqB6DtVhoCbO28XwuL4pJp4pKLYCqt+sti9mUm0FHgkWUJYtA9N6lukMQQcSTY
+         Z3WFoKqFGWUDnwo3TaIp7o2t8igBb+wpBl23T+nJNczmmOjA60mCyQZX00745RmaQiky
+         hUkuhpPSEfvrLlRl0yUzEHkNDBeDelcYmO4sWyVbClzLMccfN3XgB1q8UU7x6V/UrBw4
+         D3eA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+        fh=9dsDaEWyiqr9zpff6CF43YDbfKjD0w+4N66xl2tYnUE=;
+        b=rYyF0ekzNQssupGAOu0XkFbPptyZpWhIuaQZ0boIFI3gSJdFxcOfymqkZ6tTlakubn
+         DInUpkj4RUJ443ymkWdOX5Ikg81XyQ3zSgLDOl5zyR1PIxTLMHfO8aQ2+Ve1UYQ21StC
+         SELmwHGAUzKTdH9wETc5nYsB929cNRDkv3XtgVHPYJ4JxIE4+pQr+Hq3mVpiCZspf54M
+         axgw8GcBiSI2unQk60cS6Le7we6KQ/hm0oLcIK6Y1TsoHzAarzZI2ZzjCiHojQM3ygkx
+         JJSu9zDxXHyUDjJllztyhc9MgajicePe7ZYGFuUr6qTzRR1Kr7CTg7v8LCn2GYY5Suin
+         +N8A==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796007127;
-	bh=LCYwV2UZY94fogJKsEGUwRYwzPHHcWizjMco9U4N2JA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NaderJnT+1r8YxsOLT+tIXmHVGbp4tykE9eGBZqSHjzPtNTuDl3SL8rVejtwjHsF/
-	 KdCHqeGX3Q2XxarV2NnfFHVHkGJLBMr3syaUtSGGhCEhx8tJN2EMwkLqTSTwT5v9/9
-	 +kRP2IhnV6bz+XWW1k2JoBP+YbEy0DpQm9p5B2y8=
-Date: Sun, 29 Nov 2026 18:52:04 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
- Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz
- <mike.kravetz@oracle.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh
- Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, Mike
- Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, Dave McCracken
- <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke
- <agl@us.ibm.com>, Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel
- <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn
- <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, James Houghton
- <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan
- <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato
- <pfalcato@suse.de>, Gregory Price <gourry@gourry.net>, Zi Yan
- <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim
- <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, Matthew
- Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Wanpeng Li
- <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, Kenneth W
- Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, Michal
- Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>, Joern Engel
- <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Michal
- Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V"
- <aneesh.kumar@linux.vnet.ibm.com>, KAMEZAWA Hiroyuki
- <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov"
- <kirill@shutemov.name>, Sasha Levin <sasha.levin@oracle.com>, Guillaume
- Morin <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
- linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton
- <akpm@osdl.org>, linux-doc@vger.kernel.org, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
-Message-Id: <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796008683; x=1796613483; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+        b=qexqTWD3lBLs7Nig18WRbb1KVeBPt+hyhJO5aUaKgyb6fRgB4MHnyXdOAfbcm3sKwK
+         EWjJoVWLMHt1Xh+H70gcUNmaCXrE5zRqXnFX0u1TQ9sDuAM8O3khTUNi/QwhJb3vhsr2
+         hQjvB2Drh98Igwql2//zGHcRvi+OFyb7+uPSyrF2RwquLekhy9bUv6grDVYxICSERx+F
+         vOsSk8fARiKz7G2s9sSQvjXeZ9QFTe6x/lj5nVOIcjmUbVRrhZrvWHfBtVKP97UXnzV/
+         XT0WqIgWBIvmcE3BHR48s9IkD/2HuKmjX4hEClvc1CtaCqaVodlBAwRfE/JiPSrOYChT
+         cTjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796008683; x=1796613483;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+        b=0DnavCMfHOuRQtISGRhHk6JzO6Ulzv+iHnyW/COsETq/TS231bMxe/LHsqX1gIPpf5
+         POFw5R4Q1lygTe3KTH6c25ZHazOzDn0LixqwGcQVdWgAMPJKWgECdy0JGHLJoJXWph5q
+         RNfRaRs5DD75rII7RCbtC1n1mNAC/WOLc/UMxseQ5k6cbaezWhzb6ZB0S9m2lL05OHFA
+         IseK1x7dOhbX63DF00GX/5M7iiwtz0+qY+JqjZDFtvnYd8WhmamhRYdsWePme9Vt/uz3
+         ykXe10fDcSWm4A60KJjPB7hhkdCjjOYsIHgS+Bo0TTar9gJOlc/xQAVviMG/Gdndnc9v
+         SB8Q==
+X-Forwarded-Encrypted: i=1; AL+hErGRCgo5rDyWQznlqTImfs2HMoAE2BtxSEGo8mdY85Gfgelj+tgfuRE3cPRiaO93mBzyXMpEyt4KPg==@kvack.org
+X-Gm-Message-State: APuU4Z9WmL4yLyk5wYDwzDqOzz2NnzobOjRlSWncqshMkbxiOt+3J5VJ
+	o2qFS6wdPH3hsfIIAr7BjLplYGG7VTkA6lCjnn1QDhj2DGEJED3xquCL24AjnnbtktidrCHFeAz
+	fB2eqbVAg4uQ/1zMgeG06vr3pC66BxWw=
+X-Gm-Gg: AZFdTZc64swAztMtLvIMqNozV5Qk3Cc/jfA8wd8qJjDMwQVswQC01znlJnNgWPYI97r
+	7WvkaA6bZl8KtW6+MsZRERVXjnJrIPXt9eZzXAduAQkYOu0ZsW+bSWRc4R0Z25Qz6BmUOlvgbWL
+	6o2vPustzqjd2jmmH08GLlPQe/WIjMY8UfK3HDHgfn9AYna0qRmBY5SrxwyEGuaAurQKIZ+F+hx
+	AL/4Hr1ey5CQhGuOxfLBm+bOvphwuVmBmaxRRX7iXXneqn9Z2bhs5bRHWxhGrg/oe6EFELCFyp+
+	VJ4uD93Abg3i25vwWBjaVLz9b5BNwwiJopSZ62VIokvhIzVCNl4HKH48buD2q8EMH5+YXiZK1xP
+	OMdgzd5efLDcWzJRbkFfFibAsQrA952UAI75qLd6F57kwxDaJejG2og==
+X-Received: by 2002:a05:6122:4687:b0:5d0:1207:b693 with SMTP id
+ 71dfb90a1353d-5ee8adf6ba3mr21336186e0c.1.1796008683596; Sun, 29 Nov 2026
+ 19:18:03 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 30 Nov 2026 03:18:03 +0000
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 65D5C2000B
-X-Stat-Signature: z6nwujn3woecse659h6t9t3fetctg3s9
+MIME-Version: 1.0
+From: pocj8ur4in@gmail.com
+Date: Mon, 30 Nov 2026 03:18:03 +0000
+X-Gm-Features: Aa3M54olAdi_EajcBuEKv13zl1eoVdfYXblQMKI4AA6l71oc0iglybsAHUGmG10
+Message-ID: <CAGDrb2WMTPt2Aj30TtUPyWn_VtUaaTmpmphERgdWLY-9zY80NA@mail.gmail.com>
+Subject: [PATCH v4] mm/secretmem: Keep locked memory accounting until inode eviction
+To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>
+Cc: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Stat-Signature: 559m3m36muy9hbhd1frwweq5csmwzr3y
+X-Rspamd-Queue-Id: 8C5A720005
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796007128-630047
-X-HE-Meta: U2FsdGVkX18V6sY23kKO1zQs2SYzJV6pg7z2KvQ7sG/AdW4pWxyCU36kppxvTFs2M3JjGxaNp3B2gmkGWZVIEfMZvbR0zmjngxMWYbjQMpd3mBceeXwhyc0Q5Y9SpIMfYgDkog3Ac5ag2VIixpda+lRbvqlxBosQe4NaIS0lfgglUZbkD/DLzQH5waqbLWzBUwk23V8zUX+ZbUVQLsJlCXYGaVwm4UkvZIlvoUGxGUBx0eZycoZZqYSy9FATj/BLwFEOKSRqRbh1TLMmf5cfhZwSnuyg+X2zhUU5ArlHt+YYqsUm6esqYsbUck6NXmKPVwS+tcqmLrTbGMA3ieescQj7Pvo5zn/K0ZHx0myjwDy75w16cVfBJlBRMzdEY+DHDXC9j7dkEHUJln0mcUfWuNXE9GQoWhLFIMGQTCDVceJc6temeYDvJ0oS/Ssnt4Nqv/84ScMFtSC3+mMQ0fC+WgcMLjRj6jJqHMTiramu2audLSxoYWA9EOSt2YJF0TIQ0QHox9EHjGrJm99r5pnOgRG0+imJ4T5q0NITPmkjDpjwGu4tDyQODoKcMD9v00r4lcg0zfIz6iFdasRqFQLrEZGrecrKVv3N/NnZeIhUk8MJBz3U6YLutmCxzfCtRcizNDWEb7wpslii7+xmBC0WsSxJ2BXXdYfHFnZGH5tyY96DMxlxCaHXvbt72Y6d1oJfhZfHeE1e/8mMBj1p7CtXil/tmSehZTEjNTkS+F0pBlN2ovA+xytzij8CJ05kLlvFXsV/xzv3kFnFfJS+eH2NVJUom2XZbb5ZistW1UP+eaXKHUyxlOFtD65CbgrU5yc0LHpGoxbtex9GSo4pZO/imIK/1vEIajJrpp9OucmouefF9QGqx+oMdu9JSLWQUSxaGOlMCDqskzwWcEbuGxro5Sez8dfdnvPNfJXFBE2xASOgP1S4dhA916ktnpuUc65eRwonsDqu131VzC8t/2U
- fPeVDjfg
- 8GW3Y7HgdsA9ZTxZnsO8pbvalf59mwAPIxAngm503+grs+1UvFFBzOsFCEsRAD4o4QQii/7249hb7y9czumTA845OatSIzYXGD41DCZz64Ifm+ex2WFnpVh2dD7on7iBDijgYxY7OlaQjj0+oiMJk81RWRPY9wFmVmy4XF5da4yFJOivinsP52chA0ondzufE8c6gNCO0JCzSVSbHNy/Ji9zpuvc4kFxrsYRTY4RcCm/dRHfuk6/lrMcUV1cNXqDVsCCOI/s9fHTuwaL9zzR7O4HcJxrgz0bM3vZKpZ75hUPoOYTra27CyYDgHNSXxP4sk3eid2GYyEr2zQZJazDgvqMPyzIzezExnF9pMW+DBSuAYYp08NWxCQS/wOKg7wahyLQiXyzmgSDxEIHrIXG2pJsHQIvQ8WvJL/x5QsodooLjaL+KhaAXEcps7YJIthHntJeKSKlSErtFwbYCYW3Wq2S4lVIZkMegR+GtuogibD65cBRQKIOUJX9IazafcARReiRVbYMpxNo5P5bCxRUxtCBoZQ==
+X-HE-Tag: 1796008684-73408
+X-HE-Meta: U2FsdGVkX1/S0IN8+ziSS8lcMcHttr+fYPDZFS/Tfn+IKRcemldldH5qZH1cVBhb2qtMyWxtf7ka54feR43DgCzJQG7PF+lXKESslDWx2eya0fzyQTvv0jeVrtCFYv7iQE69cMB9/j2b2ERLnkLhSJ9mpM3xGT9G8IY+Gz5OfQ++3+JBywSBcEjma8parcpnBw+cRcaOP6ohec9dxDbkOadphPdmobbH3pftbcg4rBDo5K4JUuZBfnLAYBprTZ7eWLf8RYbuArtpNVFrAnKtk4vtkF7bS/UjT6VeqjJzuCkryQ6pzNWXHSpvjjt1ENdW0Xr2OdIqHhb5nG0GIe7onOW3tpeHISYgIrRKu1x0jF+rheN7CHOnvyknQjFoMQcg1ijB8h2OZoQ3QdD8vs4Kfi53PBsoEraizksYeU5GDZ7v6A8qiRNUWvLTbaij8yIUK0eKNBkoBUnWyYzphxDCzFUPg4mU52T5zq3c9H+zxShRcNqHfKaaSDoq6CpbxPXK5Xuyp4QJTio5SItCgwezi/uvsn5jY0YKjYKc64fhXQss+3gv1CYFnSQ0qJ1mrZhEn5wxE1DHJoo/T75C09abg86LS0ZtNW9SusTA6UUQro6bMbzdjL0X6Zjxd+nxyPRLGpiKhZsTxsvzu1GmqSKqGY9G8oZT71gWa8N9daqskJ8e15bUFMWGm+rLVvt295IeXCzClmqvbPQUlypQ814t+0zMoP0AFyNsKJX127CG3XB9k55VXz6LomSK4f1VX3Vm05uOjRIbBHZEH/9IefH8PlYEbbRsbnEUTil+bvYmxbaMhn8MddWZYZhe2k4epF2suxDVKNbAECh7pfpISa8jx5ebP6c+H+2l+ERApeat8CbjYd8PlEMXtfQ6dfAzIL6ztqX80ZfKgVE+cgVAe0GQcf35lFLhliup8TBN2DFpDmEAGOH9Uz3tJUQ8MV2Ll56m+B1uE1gBwOmZiD00Ein
+ kP/okU00
+ ggvq0k+ig9NZQ6IHvobzOzKcz0hj5uKGhVWKK9v/E+X0Q4lcq9AtyJq6c0s0W/f74pMm3DXsXRn5or7s9gqqZOh5IdX8FtE8AXPqEqWo/+wFTFgCfxg31WbIu0uT7tF5CZ/58C7s/kmTs9tJZ5VUr3bQGjzN52ZmCxmzmOw/I9S2awVToDbi7hxyn/wNa8oZP7XkfAejo2fSlaj8Vb1whG1CmuJREYinrbTv2vfAWMi7MuOPcj4i0x+sWjut8GcTT2HqBblI82ilHKqN2d+TtCTCI5gFTDtSVD9IH4ArMgb/sAAOpPICDvI3Ts3mTb/Y2/TRuAacDPmM4lcWDJMf0UMXagMM7hVBuOtZORAFDUUh4ZCp6Te5OADwm0rlbmqaXAAViW6A4vGyfEOHzueSfENYc9fwe9q4suG1BxZzLuYcHq/HUI1VOuL/eb6tmKv7aJ3w4WoAtkG8qkiXwQrI/ilEFZFNLPYpxJtqDKNaaWIiDO6SJ00JSQFNV8cm+S+pfy6Wf0/cL/PMBlx4POMDCiARiniZ9+Yt9QO/BR+drDSbWoRGDV+ifu3r+T2ugcU6Q7pjPOra92LRXOxYFBDpclzlyZLZdlmWjqdRlX0wpQf33tjFV5iAST1yo6xRf8gcStBiXZh4PX4Lnbs7gJnCxgnBPEGyDEKtU6yrKs7/O3ud/43xYRcIblLoAozmUNqcR1ASj2xBHKnIVxOg/FWnhkDpIWmmL2k509Bh3
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,40 +138,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 23:32:58 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+A secretmem inode can outlive its original file. An O_PATH descriptor
+opened through /proc/self/fd keeps the inode and its unevictable folios
+alive after the mapping and original descriptor are closed. The file
+release path nevertheless drops the locked-memory charge, allowing the
+same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
 
-> Hi,
-> 
-> some more hugetlb fixes,
+Move private-state and locked-memory accounting cleanup to inode eviction,
+after truncating the page cache. Keep secretmem_users active over the same
+lifetime so the hibernation guard covers retained secret pages.
 
-What's a "fix"?
+Initialize private state after creating the secure inode. The filesystem
+root and an inode evicted before state attachment have no private state,
+so skip private cleanup in those cases. Once state is attached, iput()
+handles file-creation failures and releases the user reference on eviction.
 
-> this time not as horrible and confusing stuff as
-> last time:
-> 
->  - Patch #1: a hotfix for v7.4
->  - Patch #2 - #18: a bunch of non-urgent fixes
->  - Patch #19 - #20: two related improvements
->  - Patch #21: an RFC for a hugetlb cgroup fix
+Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+---
+Changes in v4:
+  - Restore private-state allocation after secure inode creation.
+  - Explain why inode eviction can encounter a NULL private state.
 
-I queued #1 as a 7.4-rcX hotfix and presented the rest as a 20 patch
-next-merge-window thing.
+Link to v3: https://lore-kernel.gnuweeb.org/linux-mm/179586776810.146060.16432032400935006500.c113-v3@gmail.com/
 
-> I think patch #21 is the right thing to do, but I am not really a cgroup
-> expert.
+On arm64 QEMU/KVM, an 8 KiB RLIMIT_MEMLOCK allowed the original kernel
+to fault a third 4 KiB secretmem page while O_PATH retained two pages.
+This patch rejected that fault until the last O_PATH reference closed.
+Injected security-init, state-allocation, and file-allocation failures
+returned the expected errors and released attached state at inode eviction.
+The hibernation guard remained active while O_PATH retained the inode.
+W=1 used KCFLAGS=-Wno-error for unrelated GCC 16 warnings; secretmem.c
+had none. KASAN, lockdep, a full hibernation cycle, and long-running
+concurrency were not tested.
 
-I added a note-to-self to ping cgroup peeps.
+ mm/secretmem.c | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-> Patch #19 deserves a closer look from our VMA locking experts :)
+diff --git a/mm/secretmem.c b/mm/secretmem.c
+index b3f79ad56..706ef6e1b 100644
+--- a/mm/secretmem.c
++++ b/mm/secretmem.c
+@@ -189,14 +189,7 @@ static void secretmem_destroy_inode_priv(struct
+inode *inode)
+ 	free_uid(state->user);
+ 	kfree(state);
+ 	inode->i_private = NULL;
+-}
+-
+-static int secretmem_release(struct inode *inode, struct file *file)
+-{
+ 	atomic_dec(&secretmem_users);
+-	secretmem_destroy_inode_priv(inode);
+-
+-	return 0;
+ }
 
-you know who you are.  Added a note for this also.
+ static int secretmem_mmap_prepare(struct vm_area_desc *desc)
+@@ -216,7 +209,6 @@ bool vma_is_secretmem(struct vm_area_struct *vma)
+ }
 
-> Patch #1 should go into v7.4, the rest can wait for the next merge
-> window.
-> 
-> Tested with hugetlb selftests and some targeted tests that reproduce
-> some of these issues.
+ static const struct file_operations secretmem_fops = {
+-	.release	= secretmem_release,
+ 	.mmap_prepare	= secretmem_mmap_prepare,
+ };
 
-Slurped, thanks.  I suppressed the 1200 emails this would have
-produced!
+@@ -274,6 +266,7 @@ static int secretmem_init_inode_priv(struct inode *inode)
+
+ 	state->user = get_uid(current_user());
+ 	inode->i_private = state;
++	atomic_inc(&secretmem_users);
+ 	return 0;
+ }
+
+@@ -296,7 +289,7 @@ static struct file *secretmem_file_create(unsigned
+long flags)
+ 				 O_RDWR | O_LARGEFILE, &secretmem_fops);
+ 	if (IS_ERR(file)) {
+ 		err = PTR_ERR(file);
+-		goto err_free_priv;
++		goto err_free_inode;
+ 	}
+
+ 	mapping_set_gfp_mask(inode->i_mapping, GFP_USER);
+@@ -309,11 +302,7 @@ static struct file
+*secretmem_file_create(unsigned long flags)
+ 	inode->i_mode |= S_IFREG;
+ 	inode->i_size = 0;
+
+-	atomic_inc(&secretmem_users);
+-
+ 	return file;
+-err_free_priv:
+-	secretmem_destroy_inode_priv(inode);
+ err_free_inode:
+ 	iput(inode);
+ 	return ERR_PTR(err);
+@@ -335,6 +324,20 @@ SYSCALL_DEFINE1(memfd_secret, unsigned int, flags)
+ 	return FD_ADD(flags & O_CLOEXEC, secretmem_file_create(flags));
+ }
+
++static void secretmem_evict_inode(struct inode *inode)
++{
++	truncate_inode_pages_final(&inode->i_data);
++	clear_inode(inode);
++	/* The root has no state; failed setup can call iput() before attachment. */
++	if (inode->i_private)
++		secretmem_destroy_inode_priv(inode);
++}
++
++static const struct super_operations secretmem_super_ops = {
++	.statfs		= simple_statfs,
++	.evict_inode	= secretmem_evict_inode,
++};
++
+ static int secretmem_init_fs_context(struct fs_context *fc)
+ {
+ 	struct pseudo_fs_context *ctx;
+@@ -342,6 +345,7 @@ static int secretmem_init_fs_context(struct fs_context *fc)
+ 	ctx = init_pseudo(fc, SECRETMEM_MAGIC);
+ 	if (!ctx)
+ 		return -ENOMEM;
++	ctx->ops = &secretmem_super_ops;
+
+ 	return 0;
+ }
+-- 
+2.55.0
 
