@@ -1,129 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B1F5606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 11:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4597C606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 11:51:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAqOR7AW
 Received: by kanga.kvack.org (Postfix)
-	id 221396B05B0; Mon, 30 Nov 2026 06:19:39 -0500 (EST)
+	id 54CCC6B05B0; Mon, 30 Nov 2026 06:51:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1D17A6B05B6; Mon, 30 Nov 2026 06:19:39 -0500 (EST)
+	id 4FDA66B05B1; Mon, 30 Nov 2026 06:51:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0C2836B05B9; Mon, 30 Nov 2026 06:19:39 -0500 (EST)
+	id 3ECFB6B05B2; Mon, 30 Nov 2026 06:51:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D6BB26B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:19:38 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 697F31C4341
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:19:38 +0000 (UTC)
-X-FDA: 85491540036.26.4F22DCF
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 93F3F180012
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:19:36 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=VomwTzKO;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf24.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C298E6B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:51:18 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 570111A096B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:51:18 +0000 (UTC)
+X-FDA: 85491619836.03.CDD85D0
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id B3FFA20004
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:51:16 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nAqOR7AW;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796037576;
-	b=BQ2K5k69/bVURyccr6qgP5nwhGOc52lFZWwx06sZ5pchenttBat+RC8Hc6ulpUq4S3xOi1
-	HaCqzGrY+hOLCYU4SsWFMC2iBVKc/KpteVUnYne9FLB2BJH8CpwVP5GqXCSlkh8k9Rtf8/
-	LAesU0Wap9lf8VAuuH65aq0hs3i4qEo=
+	t=1796039476;
+	b=aNMWlCTKdm8M1Pa0Hm83P5TaGkTCIaFHmC57ou6Xzwbxm73uPvWxuWMZBZpI9o8zAmjCUE
+	V+TE9xe0qmPqO3BTgxsHOW5OKUpB3pBwkupHLZ46PrjsiryNqElUhfhRpnKLGnYeSMuQE7
+	VCiRkc3xwb43QMXg1s5NK1usG5Ol/1o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796037576;
+	s=arc-20220608; t=1796039476;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=p7Y1DyV/kqbUizIYGmYMaLKFuXDHQS8eT4F2KcCSr2Q=;
-	b=lfF+e50Pvx0p7F4BqMpct9cWsK8DjkuiA0z/wQdbV2PErEn2PUlwHurSsBj2Bu3G/8SnWb
-	RQGU7nbcHrb+XgeGyiZvc4FqIyGV6y8iATAUWBqm3u0QjMwn5An0BySi6KU1XZ9vK0nMmF
-	rUiQw5mxNGRiF8q46zLKVyE032MFRZY=
+	bh=9DyK6h6CJiWyKcEVoUZFipZfzZTHRYThVPvyONO977s=;
+	b=WQWyHY/FJbUJ4t5Ip7qIsGPXLcsSODkug6P20fkQcNdcGync4glvAAypX3X0cN8VqHPTaP
+	/hGtzLTbx5gqsiyUyzNUYPmhK4dEaquzRp15n3DbOEpXxWNXXJRPjO51bwDNcPiQh2ooAQ
+	aKyKAWr5nc+fAX6zI6K1BZ5rW5M+HSg=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=VomwTzKO;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf24.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CA2711691;
-	Mon, 30 Nov 2026 03:19:32 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3766A3F86F;
-	Mon, 30 Nov 2026 03:19:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796037575; bh=FHz9TzexS7b1JesroGotDL2fwEiG/DgFhwJzUINF25o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=VomwTzKOlLNr87M+zHTd2j8tR780i09lFu6fZDR9+QSiS3NiBwOSUyxZuZly4udBM
-	 iN2HnPVUFaRWZxFAEsi3THSIbwdx/nIF4PqM7vOeTdAdF8+AKQNGX6GsNOxkHd15Er
-	 hRW516ochssZeju7Ill66Da8jZ6J6IY9YjTZZJWY=
-Date: Mon, 30 Nov 2026 11:19:25 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org
-Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw1bvZVSJ9qoXNdM@e129823.arm.com>
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
- <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
- <aw1AzFgKKoBU6X2u@e129823.arm.com>
- <f61256de-7b63-4de4-bfb7-19308753d4a4@kernel.org>
- <aw1Vnpe8pS_KqwxJ@e129823.arm.com>
- <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nAqOR7AW;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0BEBA611C2;
+	Mon, 30 Nov 2026 11:51:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D42D1F00926;
+	Mon, 30 Nov 2026 11:51:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796039475;
+	bh=9DyK6h6CJiWyKcEVoUZFipZfzZTHRYThVPvyONO977s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nAqOR7AWOUFUrfCH9og+Zo00svz8Hz3jtzCi6ti8eZuCCGpkU608zW2htlDV/tlSC
+	 EPNJ316hqYQmdPFVq9Vv7H+Y2drkPeXZmb9K+dcwBlK0LvI2DnnHkAwD/qysTQK+tX
+	 0EIGfxTfGT2meEMNHQ62lTlnvXmJ8LABmMV3lmIL0UjpQHmdKE2pNek2N+y9m/ZNKm
+	 DkJOGVRLpzQqgnq6JkcCz3vL8lqSvI30l8se3dRQGnASS44xCuWtwwnbxTkEJi5+UY
+	 GDwI4xakjssSQ9BDR9nTEMDSy7lr9haQ/L3rImAeUKOrl/Muy0zb0Re/irH2S1zDTJ
+	 dCoRQM8nfjNSw==
+Date: Mon, 30 Nov 2026 11:51:02 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw1i4o4RrVpUg3L4@gremlin>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
 X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: 93F3F180012
+X-Rspamd-Queue-Id: B3FFA20004
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: wbr94w4so4jw99gzgqet5a565ojohcop
-X-HE-Tag: 1796037576-761844
-X-HE-Meta: U2FsdGVkX1/+wHI5VAA93poMcN9BV5rkD9/rGAgOAd74L4dhkxswmk6TM4sDRyhcxejy/qg+8+VtRLbFklFML8MC//5iXHgJO45eoO43z9pGMQxlr0eETH3LvcZhUo6u2nr+NuWFnsrwDrS4/6LTbrxmsm5qS2l3ngDjBPJD5ZdVsRwDnWZ0o57Hr9GXZ09uFrigDB4xCawfqFir7Im8BUbDW8Z+4wHPc/rDtxx7A0HX/8NbMGgFbdAvab2grsn/vbgQokYKw+xZ3EpFNlX5V0oWX8Qwn5F+JvPmhh53GpLLxaW3We3uLYQpXLZ6kVCBcJDjJ4lWwz5AEwtIbJpL5co315yD6AVNgArZiBsSDDRcaKiqAeyXjArulaZXVpzCxU1dCrUfUfJ/6CL4wuJ3pApd0BVv/Ozgn3Chh2ClPZlZQ6jFPLGnzp6DDk8ojnkGsftmCNcoJtL2KlgC1f/VoiUtcamEYIGBaVUulKFIrI826sXIZfyfTzRAe8gNosDMZQYLfjxxgJkPXJdy8MdokaLFULcTrVb4TaAOJVeksUU1EM0CPmNX3NZPgYuYDjuQ/sVWj8dlN5FhGQk+SbPeHteXMizNKLIm+G8At/5j4Wk/zgqjQzMckFGx/D/xUiruEwqAo9UYVM1qmEyQWOOHkGNqLyxSDFqwctKwQtOIxIQtWt7xTmDr5niGzteuZ7Ntv9lknZ6OhqYfV4La8CLRibGw1bApAZgbJ/OgfEhvhO/mNTIJlYBqctCP007qOjtEJHCZLaoGSk0uHM9oVoX0Mib7aZjr+bU6130V1KuFcWlJ3881bI44eFGYx04iqoOCOuAN6Jzp1WBW6OBc/U39gaasrpFbZj24sN7+nj2BKeyXRBDnaudEyQ/5wHinvf7blSmviRkKNizeniGp4j5lKxq3cVTqveWZcpdnorTXxdWHhrMwD+wqOC8XzQZL8X8iue7nM59BcWedv8oEcsS
- U5Fa8edy
- sGaDQ8dUrDNyLrsqynGKtm4uBc9gTEidOgdl7/C8OEy4ojHYU1zOffKZ23+tGt0l+2JBjIjj+cbriGxcgizsY/mHu0Npg8SSk9VD9O1lo8HBM5F0SW2eqJrk9SpOREo2rqyn4tbfmz4UpZAWRn8IGk1IfISRJHL5fJk7Eq6pUFxY5a2I4i85VlhnQyCBG9plDucvhnAUP+zgLySknUYaGkmbT1xUSNYLbk5GOelVK2SyatwNgWMaAik4AOk7adGN4jpqRgd8AbA+axjb7SKh29dlwkZKn0vrEvvMQOdac36AFsSlPcI7WF4yJ+TUdDCZH5RI4m0fd3nve+WkjdpFL3JqBkbkPNQUhjhVPLtpHYS1Tovg+rgbLproNMRabWhRzNBfPMD/1nnIgYWghaGc7r0ydsAZbx8SW2RulYHs+LIaNsYTWpIYH6anZDaUD65hMqI0iA33tuBnlgg0=
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: 6ppi8k7aobb56yehf5bpw3kn9xrmmbyw
+X-HE-Tag: 1796039476-783878
+X-HE-Meta: U2FsdGVkX19VaAFQsODBsn+mN0yQvcR85MYlE2y5mneT77Tu5n9GugDYgTgk86Gmm5QYxpU/JucGkhGs/qYzu0xP+HNkSYGzKWgjm5J1whwJF02f7g8lZ2c1KSBVX5wPzmCTcEmxaFd4MKVHb8kdf3KpU+gactMXHef3CCxdgctpSaeUpkMLN3T5jcX/4hvEFtJR2PUsH9YRSiZbB5O5JS9EyE42ukxc+HcHY0ZrntvqKb7mg/n6Q/R8EJ1ludWVu423yvwiFafR9jx3GcKwG8Xu8mZFozmO/H+wgMmiUwnLHDA12JGRwZfCHSDyQD+C3jVr6+G596N7/KzNPOX5i14EIgm300pAbZxoc1h2j0Z5vEyCBJQw74CgmpFbSTReKWFStD995wlkHj0JQF877tlXN6XMaVMRjPnGXqxDhZPW+T2lTA5UIlE0YooYjiPPBdKl0vrv/FfjhqSuf6HXyamQiPg49wY75hflWnJD4Ybf79P+n6q4hYaj55zzcLmbyppfjYF1kNhPQC9bRHM6tg6BaqQv8svyh3vbO36pHRwhks0tdEALFH6dJOc2BvA2ICSkplkMUUMxqvlTdqVT6Bm7ggOPuJPK/Jq9Ov1GSDsdS3t5Rg5zSBgw0GFRrwkG7R/4rfo6a4KyceNUta2AdfmlloYVg8nFYGTO32mQ8mhksEOl3DcqB3FYmHLpn4210K3XbxSSLPtv74UiZle7Z6qsRML5QbDnzpkOaL8JA7StyMkeiMxTQsKAckV1FXWVItOZV8N71K7F7nzSWntZFhnRbpVJLhTgbCMqfbQ3wffa+ADTW1s9rrhQS9LPaMhca/4eQGFlEkB3Lnab7jUEbLtrIEP/HPo/bt6Eck1cyHgeoheL1xSGJLjzZhrS95GU25OcB8y1C8facg7SBo63NyDMHMkiMwnROu0zFSd0La8mGQKhTCUgbfIc1mJP4+gCw5c3jjl1+7JBYu+sRAQ
+ eHTYT25n
+ 2zD+VrZo6ZUlNl3/Jk+pEbAMIjefAuIVdZyODXkIrIhKmAj0lnzWznMNYMzyIVH14jF6TLiohoEs6uoAr3OxnBUiCEA7NdooC1EYfquAfoo+G3iwJ38gIGSs7ZNWceYOopr8RIEDVF9Pvtf7K/sUmSVSf2XonM/u2olCl6apXYi2nsAHsF3nvSSE0I63d54tgG4K1cyW0D75qZXBeqKhgg3oRMHAYu2bbZ+BAXdUNqH9FzuOiJIH0pqWHuPT4Hf62FpVWule+iqMEREIYdD4cChoESVmIDSUyc3X4PU3bKN4mvdzYNnur3pvmpTfuognTb5QXZR05Vn3yYCxL5zxGs3Yls+drNZ7eMzQN3vw6pWM1aKquTPDhW6Dlu7gcMZjT3QQE4c3bpCVfCinl1a1FAoccfqUfiR2oPc5hRfl1I5Eixri4JL7N0kvCgXOBKb1AGrrvgYhgtDbWAEycHS0iPTS1b+Zn285VXeVZ2qnlH2SZxBWaoZ1ZGHFJ+pV0gWFy6ZCw7FVNE0usay0Rc34f6Ye2gl/BUsf/lWLM0Kd2rH1b2RfBzXaB7ahznKedD4cGYapBR8ntG2KEZq46hahyIAhDdZge4f6InbhAyag7Wu3DGqKScr3SU9ScNA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,65 +110,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 12:07:17PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 11:53, Yeoreum Yun wrote:
-> > On Mon, Nov 30, 2026 at 11:40:18AM +0100, David Hildenbrand (Arm) wrote:
-> >> On 11/30/26 10:24, Yeoreum Yun wrote:
-> >>> Hi David,
-> >>>
-> >>>
-> >>> Thanks. I'll add with
-> >>>
-> >>>   Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
-> >>>
-> >>> where applied pXd_offset_lockless() with stack value in the generic implemenation.
-> >>
-> >> Is this something we want to CC stable and merge early?
-> > 
-> > Agree. But I'm testing build on the latest mm-unstable again.
-> 
-> Please send against mm-core/for-next :)
-> 
-> > After above. I'd like to send the v3 series with below commit message
-> > for this patch:
-> > 
-> >   mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-> > 
-> >   The default helpers fallback to pud_offset(), passing a pointer to the
-> >   stack value.
-> > 
-> >   Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> >   but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> >   pointer to the stack value like the default handlers would.
-> > 
-> >   With this patch, Drop the arm64 custom variant that did that. As it documents:
-> > 
-> >           Note: reusing the original pointer means that it may be
-> >           dereferenced the same (live) page-table entry multiple times.
-> >           This is safe because it is still only loaded once in the
-> >           context of each level and the CPU guarantees same-address
-> >           read-after-read ordering.
-> > 
-> >   Do not document this, as the double read will be removed in the next patch.
-> > 
-> >   Also, this patch fixes the pXd leaf recheck in fast GUP to read the live
-> >   entry rather than a stack copy, ensuring that concurrent mapping changes
-> >   are detected when the pXd level is folded.
-> > 
-> >   Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
-> >   Cc: <stable@vger.kernel.org>
-> >   Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> > 
-> > Or, do you want to post this patch separately first?
-> 
-> Is it possible to move this fix to #1 in the series? then we can easily decide
-> what to do.
+On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> nr_node_ids describes the runtime node ID usage.
+>
+> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> actual number of nodes is typically smaller. All nodemask functions
+> currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> on every traversing operation.
+>
+> This series switches the kernel to runtime length of nodemasks, which
+> also saves up to 8K of .text for minimal config, and accelerates basic
+> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+>
+> Yury Norov (11):
+>   nodemask: add 'small' and 'large' compile-time sizes
+>   nodemask: pass nodemask length to node search functions
+>   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
+>   mm/mempolicy: preserve full-width userspace nodemasks
+>   mm: switch to runtime nodemask length
+>   MIPS: IP27: switch nmi_dump to runtime nodemask length
+>   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
+>   mtip32xx: switch next_online_node() to runtime nodemask length
+>   nodemask: add nodes_copy_and_extend()
+>   sched/numa: bound cpuset trace masks by nr_node_ids
+>   nodemask: add cpumask-style operation size bounds
+>
+>  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
+>  drivers/acpi/numa/srat.c          |   2 +-
+>  drivers/block/mtip32xx/mtip32xx.c |   2 +-
+>  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
+>  include/trace/events/sched.h      |   7 +-
+>  mm/hugetlb_internal.h             |   2 +-
+>  mm/mempolicy.c                    |  55 +++++++++-----
+>  mm/mmzone.c                       |   2 +-
+>  mm/vmscan.c                       |   2 +-
+>  9 files changed, 123 insertions(+), 73 deletions(-)
 
-Okay. once checked based on mm-core/for-next, I'll post v3 with above.
+Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
+looking to take anything non-fixy further this cycle ([0]).
 
-Thanks ;)
+David, what do you reckon?
 
--- 
-Sincerely,
-Yeoreum Yun
+--
+Cheers, Lorenzo
+
+[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
 
