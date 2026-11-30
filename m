@@ -1,143 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF72A606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 11:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B1F5606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 11:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AC/DVxDm
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO
 Received: by kanga.kvack.org (Postfix)
-	id E51A36B05B5; Mon, 30 Nov 2026 06:17:41 -0500 (EST)
+	id 221396B05B0; Mon, 30 Nov 2026 06:19:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DDAC96B05B7; Mon, 30 Nov 2026 06:17:41 -0500 (EST)
+	id 1D17A6B05B6; Mon, 30 Nov 2026 06:19:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CCA4B6B05B9; Mon, 30 Nov 2026 06:17:41 -0500 (EST)
+	id 0C2836B05B9; Mon, 30 Nov 2026 06:19:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 9941D6B05B5
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:17:41 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1E9ECA0A36
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:17:41 +0000 (UTC)
-X-FDA: 85491535122.30.0E89BFB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 640BC20008
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:17:39 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="AC/DVxDm";
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D6BB26B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:19:38 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 697F31C4341
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:19:38 +0000 (UTC)
+X-FDA: 85491540036.26.4F22DCF
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 93F3F180012
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:19:36 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=VomwTzKO;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf24.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796037459;
-	b=QCQwXkaS7+8DMGbJ/UfUgZqlCwadFjUU0gYVamzMM9S7US2q7raCTW1S+vpGZxx4ikL3+h
-	ew41hQAjXvLq2X03qoL01Ejj0T+1lWEaZk44RrRXLSrYDNnaHxMd/SFpdGLdOfVVmsUS2V
-	em2L3fU3M69C6Dvx2d2l8ypu2iaAO5M=
+	t=1796037576;
+	b=BQ2K5k69/bVURyccr6qgP5nwhGOc52lFZWwx06sZ5pchenttBat+RC8Hc6ulpUq4S3xOi1
+	HaCqzGrY+hOLCYU4SsWFMC2iBVKc/KpteVUnYne9FLB2BJH8CpwVP5GqXCSlkh8k9Rtf8/
+	LAesU0Wap9lf8VAuuH65aq0hs3i4qEo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796037459;
+	s=arc-20220608; t=1796037576;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tMyzLMxoMNQeZOPPQM24X35Fl9qBwPzMI255vrjMdsg=;
-	b=xVUQEqSEjTbln/yHz2MPo43cWHF9HBN0PrjLAQn6qCB0mvEpiuoN66WgCXXOJHWhLXp+Fg
-	mm7T/sl7iI1YzSSFtDeVyy0Ku0oWpusO6SFx6WgLYpzrcZ9j1BJmB5tT5kthTCGUWSMXqF
-	k2a8trkYwPzQ5ZSGKIp4ih/oonrGRxo=
+	bh=p7Y1DyV/kqbUizIYGmYMaLKFuXDHQS8eT4F2KcCSr2Q=;
+	b=lfF+e50Pvx0p7F4BqMpct9cWsK8DjkuiA0z/wQdbV2PErEn2PUlwHurSsBj2Bu3G/8SnWb
+	RQGU7nbcHrb+XgeGyiZvc4FqIyGV6y8iATAUWBqm3u0QjMwn5An0BySi6KU1XZ9vK0nMmF
+	rUiQw5mxNGRiF8q46zLKVyE032MFRZY=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="AC/DVxDm";
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E3AC160F7C;
-	Mon, 30 Nov 2026 11:17:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4750D1F00896;
-	Mon, 30 Nov 2026 11:17:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796037458;
-	bh=tMyzLMxoMNQeZOPPQM24X35Fl9qBwPzMI255vrjMdsg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AC/DVxDmCFw8Abqu5MYoDu+oaJeip+J+N4m+KZ6IS7uG126oT5PMCuzn2opA8HBiW
-	 9fWZ+3Q50zwFMxy7peghvWkRkuQAu6TEjhsLoLHkrtXf5iBJHRBtf+bTeKhizboRL7
-	 Xz1Vx8U2UVjDf8bPUCy9BficDoYLuhXw9+JzkawPri20rY20PK7E44mBqarQr4U/RH
-	 /6VIO+9I5A4r7dcllCZKx3V8LNNuMxx6DLyKMXerOjoGxIUo7pXrFqbLFiBQU/6e/g
-	 +qXzyvZRoqynfn9XOq+HZdBCA5LPunEMEnQNx2iWFLfPDs3FflfqvtLSUwQ4q+suLO
-	 R4ASUVlD9vDlA==
-Message-ID: <dcde5fc1-05df-43e5-af15-82cb20c923ba@kernel.org>
-Date: Mon, 30 Nov 2026 12:17:32 +0100
+	imf24.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=VomwTzKO;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf24.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CA2711691;
+	Mon, 30 Nov 2026 03:19:32 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3766A3F86F;
+	Mon, 30 Nov 2026 03:19:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796037575; bh=FHz9TzexS7b1JesroGotDL2fwEiG/DgFhwJzUINF25o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=VomwTzKOlLNr87M+zHTd2j8tR780i09lFu6fZDR9+QSiS3NiBwOSUyxZuZly4udBM
+	 iN2HnPVUFaRWZxFAEsi3THSIbwdx/nIF4PqM7vOeTdAdF8+AKQNGX6GsNOxkHd15Er
+	 hRW516ochssZeju7Ill66Da8jZ6J6IY9YjTZZJWY=
+Date: Mon, 30 Nov 2026 11:19:25 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Message-ID: <aw1bvZVSJ9qoXNdM@e129823.arm.com>
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+ <aw1AzFgKKoBU6X2u@e129823.arm.com>
+ <f61256de-7b63-4de4-bfb7-19308753d4a4@kernel.org>
+ <aw1Vnpe8pS_KqwxJ@e129823.arm.com>
+ <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] selftests/mm: add a probe for FOLL_FORCE writes
- through /proc/self/mem
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261129040025.37113-1-ndokutovich@gmail.com>
- <20261129040025.37113-2-ndokutovich@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <20261129040025.37113-2-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 640BC20008
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 93F3F180012
 X-Rspam-User:
-X-Stat-Signature: te9ctrase9msoq7mcipwxpizkwgwqzfn
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796037459-933386
-X-HE-Meta: U2FsdGVkX19n4vz88s8WilY85OCcTyVSV0h3CO5o+S/AiUrXxI36SYWx5uJrbBV+/Et6jTYGm4M7E1CoBHAT2gPevSR/sj89fhrvPZWosk5F2PkvcnJ0KI3iRGiDVjPWDTVUb6eRdShwHJ1GP3csvBmurteg1vM4GHpCEEaRWEhOSOqKNGxL5xE1yKy44RGPL2P/bOAJRQqqsH3kZOHOoCk06hGs1qSqKu0+yyMlSwUAGhirIP+4petreecbws8hscu/Sv3gJOCJWBRnuKc5ctDEscnVckCv5kaXACEcndKDWLRWzQq8WNdrYNK3Smy3RQEj2DSb7b2VnqYY2ZPIZswm4CglF2ZS/rViygO4BWJW+cT2ka1VNXczZGAG3WLjjDnE9VYKbgUJHuYAGxHrtCC6is+6Lb3a6zOZXocAw7CGN+N1gpVSb1NAPtR/lKtWFQxLx+gw9k1McsgV5jiIf27jslOUI87047Wk/3czxObsNcGkAas2VDJ/xb+cCOe0KwbHhHezmOcy9t+J6FyfimsyhgRaGr3HyE93FCQSdBCbRnatqf0gIQ7NAEiMUH+krUVk6dslHkI2tRh701XP3Ovp40FKrgeOw9pvXbqbEpJwwxQsX9LiUnvOeMSYU8/JDjWLFhRbS/M/MMjdHMI6NsxiMy4x5rhvf02hagg5amlFGthFBdONDJRZDOzboT8ETSQDR8SBAR9KjAaanUnteVg38WYcjXe5aHACBhBWNSo2H8XeTtqRpSgv/xMBkqL1ga0fo7L4RJBst+Tg/QetFE+bqMCrzkSD4LTVcUvp2v+t465GL7waHEgMGvq3R3A6FhesJryuV8r+JjZzZJqoRfP12+jCXUQXv4ijo0n+f1R1gXZr+dXOFvloUcoi6G2ymxxIdzaZSOpCq8Cf2nNBt9C1i10Qwk1KWMwiFeFwimpV0+bQe6NhdxNGTuWqYRCpUvcOlbCpaTRQHWY0qLP
- JZqN3oaT
- 5BqvrQ4Ke3Gqjmu65o+W21t/P/ap1txBMvoouyW1SDQlJfu1PKkiP/6Pv7d4Vt12Lx8yQL/Ejw99wo1KtVoIFYRlbSQYl3pSbOD0/npg8A+6IohY5HrORmhOiJw/dC4z75hNzogDlf1S41Bjsm1kSLUTL4mxi+iVTDTIp9utJFVbqOuY2lk+jSFWQYYOQclyZmW1hcpW8/FE8A0NqYmjTe2TOzGM/o/Cj7tKS0A3nJ1r9H7LRVxvt4mGJq8cOA/DdqT6dhacdy7zcaNXIJIgehVSKsnYVceTvVUX7S0zoSRmidTBtrEzvyGTTx6lKU63unQP1qwNc+0eZ5cERweI402QIzFdudamdTo/IIwyDKTm6lcx0WJlHEhcj5OtWRSHWgDAM0n9ZxINDM/BCqZAD7qPdlBEzq7qKUycFh20M7lJZ9dz3/GllgbKgCpHXtw4lyCeSQD4leAtors4NoH80F0tUjaSeuK/9MIXLSiR43lBH3brWAdRR7hGy584OABPOLYPYYG119NHAwhYsjpoTuOSlp2pcS6CltQPdNhclcVyWrcg=
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: wbr94w4so4jw99gzgqet5a565ojohcop
+X-HE-Tag: 1796037576-761844
+X-HE-Meta: U2FsdGVkX1/+wHI5VAA93poMcN9BV5rkD9/rGAgOAd74L4dhkxswmk6TM4sDRyhcxejy/qg+8+VtRLbFklFML8MC//5iXHgJO45eoO43z9pGMQxlr0eETH3LvcZhUo6u2nr+NuWFnsrwDrS4/6LTbrxmsm5qS2l3ngDjBPJD5ZdVsRwDnWZ0o57Hr9GXZ09uFrigDB4xCawfqFir7Im8BUbDW8Z+4wHPc/rDtxx7A0HX/8NbMGgFbdAvab2grsn/vbgQokYKw+xZ3EpFNlX5V0oWX8Qwn5F+JvPmhh53GpLLxaW3We3uLYQpXLZ6kVCBcJDjJ4lWwz5AEwtIbJpL5co315yD6AVNgArZiBsSDDRcaKiqAeyXjArulaZXVpzCxU1dCrUfUfJ/6CL4wuJ3pApd0BVv/Ozgn3Chh2ClPZlZQ6jFPLGnzp6DDk8ojnkGsftmCNcoJtL2KlgC1f/VoiUtcamEYIGBaVUulKFIrI826sXIZfyfTzRAe8gNosDMZQYLfjxxgJkPXJdy8MdokaLFULcTrVb4TaAOJVeksUU1EM0CPmNX3NZPgYuYDjuQ/sVWj8dlN5FhGQk+SbPeHteXMizNKLIm+G8At/5j4Wk/zgqjQzMckFGx/D/xUiruEwqAo9UYVM1qmEyQWOOHkGNqLyxSDFqwctKwQtOIxIQtWt7xTmDr5niGzteuZ7Ntv9lknZ6OhqYfV4La8CLRibGw1bApAZgbJ/OgfEhvhO/mNTIJlYBqctCP007qOjtEJHCZLaoGSk0uHM9oVoX0Mib7aZjr+bU6130V1KuFcWlJ3881bI44eFGYx04iqoOCOuAN6Jzp1WBW6OBc/U39gaasrpFbZj24sN7+nj2BKeyXRBDnaudEyQ/5wHinvf7blSmviRkKNizeniGp4j5lKxq3cVTqveWZcpdnorTXxdWHhrMwD+wqOC8XzQZL8X8iue7nM59BcWedv8oEcsS
+ U5Fa8edy
+ sGaDQ8dUrDNyLrsqynGKtm4uBc9gTEidOgdl7/C8OEy4ojHYU1zOffKZ23+tGt0l+2JBjIjj+cbriGxcgizsY/mHu0Npg8SSk9VD9O1lo8HBM5F0SW2eqJrk9SpOREo2rqyn4tbfmz4UpZAWRn8IGk1IfISRJHL5fJk7Eq6pUFxY5a2I4i85VlhnQyCBG9plDucvhnAUP+zgLySknUYaGkmbT1xUSNYLbk5GOelVK2SyatwNgWMaAik4AOk7adGN4jpqRgd8AbA+axjb7SKh29dlwkZKn0vrEvvMQOdac36AFsSlPcI7WF4yJ+TUdDCZH5RI4m0fd3nve+WkjdpFL3JqBkbkPNQUhjhVPLtpHYS1Tovg+rgbLproNMRabWhRzNBfPMD/1nnIgYWghaGc7r0ydsAZbx8SW2RulYHs+LIaNsYTWpIYH6anZDaUD65hMqI0iA33tuBnlgg0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,91 +132,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/29/26 05:00, Nikolai Dokutovich wrote:
-> A write through /proc/self/mem into a mapping that is not writable is
-> performed by the kernel as a forced write.  Since commit
-> 41e8149c8892 ("proc: add config & param to block forcing mem writes")
-> such a write is refused with -EIO unless the writing task is tracing the
-> target task, the kernel was built with
-> CONFIG_PROC_MEM_ALWAYS_FORCE, or it was booted with
-> proc_mem.force_override=always.  Commit 599bbba5a36f ("proc: make
-> PROC_MEM_FORCE_PTRACE the Kconfig default") made the refusal the default,
-> so it is the common case on distribution kernels.
+On Mon, Nov 30, 2026 at 12:07:17PM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 11:53, Yeoreum Yun wrote:
+> > On Mon, Nov 30, 2026 at 11:40:18AM +0100, David Hildenbrand (Arm) wrote:
+> >> On 11/30/26 10:24, Yeoreum Yun wrote:
+> >>> Hi David,
+> >>>
+> >>>
+> >>> Thanks. I'll add with
+> >>>
+> >>>   Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+> >>>
+> >>> where applied pXd_offset_lockless() with stack value in the generic implemenation.
+> >>
+> >> Is this something we want to CC stable and merge early?
+> > 
+> > Agree. But I'm testing build on the latest mm-unstable again.
 > 
-> Commit a3907a3169d0 ("selftests/mm: specify requirement for
-> PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config
-> for dedicated selftest builds.  That fragment is merged into the kernel
-> configuration only when it is requested, so it does not cover a test
-> binary run against a distribution kernel.
+> Please send against mm-core/for-next :)
 > 
-> Add a helper that reports whether such a write is permitted.  A refused
-> forced write transfers zero bytes and mem_rw() reports it as -EIO; any
-> other zero-byte remote access reports the same.  The helper therefore
-> treats -EIO as a refusal, but keeps every other outcome separate, so a
-> caller skips only on that error and a real fault in the test below still
-> fails.
+> > After above. I'd like to send the v3 series with below commit message
+> > for this patch:
+> > 
+> >   mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+> > 
+> >   The default helpers fallback to pud_offset(), passing a pointer to the
+> >   stack value.
+> > 
+> >   Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> >   but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> >   pointer to the stack value like the default handlers would.
+> > 
+> >   With this patch, Drop the arm64 custom variant that did that. As it documents:
+> > 
+> >           Note: reusing the original pointer means that it may be
+> >           dereferenced the same (live) page-table entry multiple times.
+> >           This is safe because it is still only loaded once in the
+> >           context of each level and the CPU guarantees same-address
+> >           read-after-read ordering.
+> > 
+> >   Do not document this, as the double read will be removed in the next patch.
+> > 
+> >   Also, this patch fixes the pXd leaf recheck in fast GUP to read the live
+> >   entry rather than a stack copy, ensuring that concurrent mapping changes
+> >   are detected when the pXd level is folded.
+> > 
+> >   Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+> >   Cc: <stable@vger.kernel.org>
+> >   Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > 
+> > Or, do you want to post this patch separately first?
 > 
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  tools/testing/selftests/mm/vm_util.c | 42 ++++++++++++++++++++++++++++
->  tools/testing/selftests/mm/vm_util.h | 16 +++++++++++
->  2 files changed, 58 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
-> index 515031b8283d..f80188f500a2 100644
-> --- a/tools/testing/selftests/mm/vm_util.c
-> +++ b/tools/testing/selftests/mm/vm_util.c
-> @@ -1119,3 +1119,45 @@ void shm_limits_prepare(unsigned long length)
->  		shmall = val;
->  	}
->  }
-> +
-> +enum proc_mem_force_write proc_mem_force_write_probe(int prot)
-> +{
-> +	const size_t pagesize = getpagesize();
-> +	ssize_t ret;
-> +	char data = 1;
-> +	char *mem;
-> +	int fd;
-> +
-> +	mem = mmap(NULL, pagesize, prot, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-> +	if (mem == MAP_FAILED)
-> +		return PROC_MEM_FORCE_WRITE_UNKNOWN;
-> +
-> +	fd = open("/proc/self/mem", O_RDWR);
-> +	if (fd < 0) {
-> +		munmap(mem, pagesize);
-> +		return PROC_MEM_FORCE_WRITE_UNKNOWN;
-> +	}
-> +
-> +	if (lseek(fd, (off_t)(uintptr_t)mem, SEEK_SET) == (off_t)-1) {
-> +		close(fd);
-> +		munmap(mem, pagesize);
-> +		return PROC_MEM_FORCE_WRITE_UNKNOWN;
-> +	}
-> +
-> +	ret = write(fd, &data, 1);
-> +	if (ret < 0)
-> +		ret = -errno;
-> +	close(fd);
-> +	munmap(mem, pagesize);
-> +
-> +	if (ret == 1)
-> +		return PROC_MEM_FORCE_WRITE_ALLOWED;
-> +	/*
-> +	 * A denied forced write transfers zero bytes and mem_rw() reports
-> +	 * that as -EIO.  So does any other zero-byte remote access, hence
-> +	 * the refusal is only recognized, not proven.
-> +	 */
-> +	if (ret == -EIO)
-> +		return PROC_MEM_FORCE_WRITE_DENIED;
-> +	return PROC_MEM_FORCE_WRITE_UNKNOWN;
+> Is it possible to move this fix to #1 in the series? then we can easily decide
+> what to do.
 
-Also, just cache the result internally in some static variable, so we don't
-cache it in the callers.
+Okay. once checked based on mm-core/for-next, I'll post v3 with above.
+
+Thanks ;)
 
 -- 
-Cheers,
-
-David
+Sincerely,
+Yeoreum Yun
 
