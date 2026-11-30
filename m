@@ -1,108 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 789B3606A32D
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 347E7606A337
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHq2IrFo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bADwKhDE
 Received: by kanga.kvack.org (Postfix)
-	id 826736B05B4; Mon, 30 Nov 2026 07:20:17 -0500 (EST)
+	id 0D55A6B05B5; Mon, 30 Nov 2026 07:21:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7D6636B05B5; Mon, 30 Nov 2026 07:20:17 -0500 (EST)
+	id 0AD136B05B6; Mon, 30 Nov 2026 07:21:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6EC046B05B6; Mon, 30 Nov 2026 07:20:17 -0500 (EST)
+	id F05276B05B7; Mon, 30 Nov 2026 07:21:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 535B46B05B4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:20:17 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D9BC21209EA
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:20:16 +0000 (UTC)
-X-FDA: 85491692832.02.7F57711
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 3AC5D40002
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:20:15 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dHq2IrFo;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id CB1806B05B5
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:21:16 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 68D731C43DB
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:21:16 +0000 (UTC)
+X-FDA: 85491695352.16.EE6AE3D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id AE58C8000E
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:21:14 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bADwKhDE;
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796041215;
-	b=XSLSG0Rp4/v/hzUTDYiDonLxkqR6CS0xj3LeDy8aJKw3Ua1NIZcawCsCHVb9brFC2zN6jO
-	SbARGKAygCowm+8pD8IYqytO73tdZNEbm+2fr1c//DVogCf9XlNbZUOJo7olDuBMZjYcYi
-	71JKFylTem520t9ltw/0898ot9SQKAU=
+	t=1796041274;
+	b=uxSotAzue2FMpqIUJJ9o0pPNIBOijb+8lUXV7ZipgOm+GmgJYjoQY7ioxjelF1A/Rq/CgX
+	6K+crPHISrX1lpWMxI7PS5zs9WLxd62nMAAUY9w/QBp+tt5lIslY1eHkGo0Gxz5vD0jAjH
+	DtzOkqBz9QH6uzuR+pyJDguWkOhaTdw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796041215;
+	s=arc-20220608; t=1796041274;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ttb93U2rdoPKLTcwUl32mSjuQiM8G+oL6gin97nWw24=;
-	b=FTX6c62EgGOlgthxbA8SE92dcJiKuAuGp62ZJsaRDKhy7O/U2jaTgxQ1ybL42fizSKF/s2
-	Y494n5AE/jv3eXJ1cZl30odjj0XhbV+T3zdosj6cn30ACcNil5pvJHMEbDKm+nLBREE0Bo
-	yF/0MK/0P4I0bMqpgjYduUq7rgf+UoQ=
+	bh=0EwkAEJsAlZBWLIeXhZPSjTx+gML6H7O8b/WElmM710=;
+	b=75s4zRzvy5tgGVYzcZgjGp4uHBFnPt5b/vc3gDGSiZBcAwZjqt2hLMhZEwAaFcFFySJl2G
+	8U3Q8JRBejXXNts/RK/ybWkDcLF+yYNnYEY8opRBhryPe2nvG8DelmA4gCc13m3No+7SQ5
+	brAzvEuKhXEuRc47+0E4PUwxgcIy9zc=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dHq2IrFo;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bADwKhDE;
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B9E8741123;
-	Mon, 30 Nov 2026 12:20:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F1E1F00A25;
-	Mon, 30 Nov 2026 12:20:03 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3E82061F97;
+	Mon, 30 Nov 2026 12:21:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E382D1F008A0;
+	Mon, 30 Nov 2026 12:21:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041213;
-	bh=ttb93U2rdoPKLTcwUl32mSjuQiM8G+oL6gin97nWw24=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dHq2IrFoushrHwSjUlUXj3xMO9SWeeI7S63wrGtH22LtppsUfKcSHTWgE0qFVukC8
-	 r+qkFFp+AMdE8I5dnzd6ol+NKYG8pOt4F3moL184ORdkphnaeRzvue6GTXyaUqyLAB
-	 TVFtePhh8q//j7MgUsflmH8NxUw0Kizujlhq6jPo/5zlpSAGviPrRshpRUF9YbBXm/
-	 mqcfvEH0qOlio587HgtiXzmDYv+83H5s1gohKbxDzPS+JGdn82vWhNdBsN2S35F8U8
-	 0m4ZZxBt0lcHOzKCFZcWUSeIpyQ3KfUFEK7FaJfbB5B6aLHetyelW+VH4hkczQOquD
-	 xV4RaCUj+RQHw==
-Date: Mon, 30 Nov 2026 12:20:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw1lKtNfLdFQpm9b@gremlin>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw1i4o4RrVpUg3L4@gremlin>
+	s=k20260515; t=1796041273;
+	bh=0EwkAEJsAlZBWLIeXhZPSjTx+gML6H7O8b/WElmM710=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=bADwKhDElU7D5zmtOUY7uej3gxDrXqiYXgkC8fTHCCuSHoGtUwMmgZN9fu6EytLzy
+	 0Vrew9YVhbY53tGPQfOKxVXlgBZMnrh43Zw9KVIQyuXq7vTsZ4o+PN2qHPTPDJMjj4
+	 ZT0vFscJSvRIJ7nYsmMhV1Hm+V2dofxGBxb1tubLG0+Y/7QuSaotv96jf3kFaWdREu
+	 WbLs2goNEkYS+HGg1sElIJh9a+9Bi9KOrYzQfIW4fe6IwJSCUel5Uaeok6dQGhMEwr
+	 4Ci4jTVxI3KYtWJYohuzo0ml9LgjLt89QXOnAlJDP1I58eUfiOY1/IfWieAFwyScs6
+	 T1n2o1FRyTELQ==
+From: David Hildenbrand <david@kernel.org>
+To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Yifan Feng <evanfengff@gmail.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Greg Thelen <gthelen@google.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261127230015.30733-1-evanfengff@gmail.com>
+References: <20261127230015.30733-1-evanfengff@gmail.com>
+Subject: Re: [PATCH] tmpfs: reset the memory policy on remount with
+ mpol=default
+Message-Id: <179604127062.6633.5931355318618012725.b4-ty@b4>
+Date: Mon, 30 Nov 2026 13:21:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw1i4o4RrVpUg3L4@gremlin>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 X-Rspam-User:
-X-Stat-Signature: gqhhw718cp6a8emxw5rkts5kfhzqc9do
-X-Rspamd-Queue-Id: 3AC5D40002
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: AE58C8000E
+X-Stat-Signature: 8jq8douz5owt1wg8ynrq3qnxirexa6sm
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796041215-668948
-X-HE-Meta: U2FsdGVkX1+WZHvP5nJ2hI9ZHWrpyRnOYv6lm7Y1X1An1iOlp0V2FF0qzzgaruMh8HxzCXjr7qd1SlC3zRiqeNman0Qerwiv4kZtuPL4p1/Kv/6vziy34pYZN8ObS7UqJ2BcaWQVTbJ2O0I+Ts95LfvT6mBRbTOMMbX72sUiD1AQUULsWsf0voB5PtSUwskGXyh4H8lPolDz+rAC7sJIzYF/ncsdhaj+88AXl12rAvUvSRn5KZsvsWbzcNEcFjInaSX570jd985c4FoA+NdGKOIW8J7u+E7zqGqkwQ86We5MClX5tO/esA55mS7kmtqbWaD7ztHyxLLUBKjZiH50taKmNU1hiXNZcwKkCbbyLk4RN1ORrBfMAImW5UQSP/LMK+gNnxVOEFlGVg/Pw+BudjX6r2XcAIwQXoM+re8NFXMqzVd5FrDrVlospRpiqopUtCVl3l5IP3ArqRoJhsSJpZ/GYPxHsH+4Pyh+8/ITeI1CEuxom4KXj0VATA4kQ5zPUheonnOuv20R1zePHIe5lZddTmxV3cH30aOV/b3O7JfQsZIvXR1p6udUvVLF6rgISJVLDnonPWDudDCDfDy5SW+Ebf+lOXtnGbKR/TsKvLTdgg4kaisMGxofHs+xg8xZfNEfRW6rh3Rw/G7KBpU+kwawgUuiRtAWY8V3yhfxGRwu5w2dur3jVBzQK69LJVXluIMY6+d8AyaTEMm4n0FbGUhY4RTBSDmnh5eGZx6/xZvrUeKv922L97ZjpYp09D+rDkZGwO6AnlSzQJeFdMUN3fYakXmJp1LITLNqsTzqe/TK9W4/0WN75uClG4xFK0nYiaMrJ7c5xTyOZRvjneaPJTmbB1eD2UBfLwBPvGW73t+SehyADrqwdhAxmn92ga7z719WI1LnkElSgrOTPJjycCzc7z+EsrF8/a44sHlANxBHDsmPelxmwQO+t28lh5V3y5A4ww3eLsV2ORiiNWr
- 4OioBbuW
- xfQaDOGEITdK98EnMMDjzSsEXBhqHneLaomMvizBjYl1VPMJVKtLt90Bd5/H0l7bN0at3NyeC9xcSV1zpu/ZJJn9F4fHh8r8NlR27eO7zNglciEKVJDN7DDCdKQxwGuEEMeMvRiJc4Ja1UqaB9qiJupnM0IqudGzZYvWwVGBRLMlbpLDNMJg8R6V4dgjw+dhQBbk26wV7i4zX3GbOxZagejPVshvWn0si+Qi/zbvXU1QemGWHPzhP/t5UP9XMZoAiqNhzTnvM9W0yQ1LNR+1j2UaCM2053XKRQZ7nC+F+oTCocidaxbhzo8w874kP/Oc5v9rjYQcMIa6mXkseXGbNuZ9nHRYfdE53qdv55HkEXQMHqR9pDpbxga8ZJ1jDqU0usLYB0Tgk2q+uQbsD5kuIGpIgtxx4XdlIpTKEA9S6oATb/eQgfit+ewYJNVzsjDa3VXxkZdb5lmngXMwKfOlcsxE8y9/EPnqXJAaRAfsOI0xMHLOECbPQIPmkGsuB6Wq0Hpw/MM6vjwNcrO5cEftCPyEQikbSEzNG4nrqvMX+wLrWK0503ydpPb4IL19X8KiVAA6yQmQNiyuq/WePgNmMF1rS8Uf8VN+OKTBP3YvobIDpe+iZJd59ubdoBw==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796041274-717699
+X-HE-Meta: U2FsdGVkX1/LhhRr/IIWxM1eiU3T65SLpwILaAnIjwhVx/kAZ6FoRbVvj17OSTqPbxnCPZEc7bz5lpDDbATf9Wa4j5X5uOBV9pNZ9bFeN9X8LJ+wqB+Aj2fb5tSDSK35p/R2HDfIHwzWhX0JT53Wklo/Ujr0WBkc2OTaE/pHgohaJdQqOR3lGpXCh07MfQiRoH5ibPThaBJVoj38GrwZVEcbTOhqrnfWTfaHzY4RsNMXRBZ846CnhF8+KNttDmPpQII7hXvJrOEdVRurA+qC/+rcRKz0eWXBondG43ZbLxCcOi2QZWKzlG4MSMSejc/D2D0wR34uHE323FaoNXh308t61nPBnka5uk/DGSY6j+AapTaW+ktytEoLby63q+R836HEr4MdIflhQIqd0Aypz2JYiq8PbyEokjsAoF4TM+/t8hZ4+OFVWoZgJozAU2JyE2H3xLzgYVidjC9F05gagoqnH1HIfwyNkgL7tvc6zTpie2yq8Z1eV4ebOtGkZvk4z8jIuQz/X6oRtL6hWvIKNOSX6JJuhYhOgyGWlybi09bjumH7gMTeydJLBQ0eH1TnU6mRM7P7ZcI6HlQeU6MqZCdMM+aiCS0yusYoOhup4HxVWILln18tbtcZf3r2VflYUyfvpBkP2n6g+MDhgPERmB8f5RR5QypOXeK6tkCM/ONqojhqs2bQEVlCH5AtAtMBjobqm7UUYWmKPB5QMWhBtxkpi9wrc2mn9S53f9iqqryXwkBqeARKfB8YsPURTuBVZCLJSF9NWpDbmrrmjlR3Y+ga4HjBR8Mn4fxMJi8QHfE41/qyrfiv60l8JJVDva8mHupI8lsc1Zyovw+SUg/SSALStrF0z/Dopj3IZ/ML1pkcZxTSIwNnM+giAsJIRj0i6a1r03qWg2cxFGrihPytXvAYAr291dstDd5t7BNLn05HcEpSOuN1uMb3a0202GHMSB2qx6wZ8ano1dfqBFy
+ Z6O6YBjR
+ oF2bZHLZXl/g+e75hP+fIfduy2Tjp+/sHzTi97Z+dEb4LrFfFprdh5ebVF/iuEbX87wPmzU8RYSHzmLC77pSqGvs7deybez1QEWQ5qsp9WSx12OMAhTuRS+rA+ovWvJ2tsNjonLid5eDvVX5UNwa/IRxuoN2jWqN74014KfuzaWGJjA6cDH2pezfFSDjO4Hqeg35IPUgmkgdIeg8wKvpweNFFikdaLt9ZV5CPTiwzGzdG1OKpbjTitbLDZn0AayAwTV1pquZ55d1tgDo2dF4MpN8CGln0K3Ilx+jthzow/IV6kv/zfyZK3LJ9J+Y6zVhL3W5xKZ66+t0cwpfoWNow4Ya3a3qjtIOWJFm4AvyIv4CHvoptCaax4QdavqD08zIT/RjrWR37ZB+LTDp60UgFMy/pOhxlTtteCB9JmJ4LRT6Ak0JDSavb2e6rRISMCN4bJ7FP0sJ2bi5AZmLltb8Hrh92HQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,54 +99,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 11:51:02AM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > nr_node_ids describes the runtime node ID usage.
-> >
-> > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> > actual number of nodes is typically smaller. All nodemask functions
-> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > on every traversing operation.
-> >
-> > This series switches the kernel to runtime length of nodemasks, which
-> > also saves up to 8K of .text for minimal config, and accelerates basic
-> > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+On Fri, 27 Nov 2026 15:00:15 -0800, Yifan Feng wrote:
+> mpol_parse_str() returns a NULL policy for "default", and
+> shmem_reconfigure() takes a NULL ctx->mpol to mean that no mpol option
+> was given.  So a remount with mpol=default succeeds but keeps the old
+> policy:
+> 
+>   # mount -t tmpfs -o mpol=bind:1 none /mnt
+>   # mount -o remount,mpol=default /mnt
+>   # grep /mnt /proc/mounts
+>   none /mnt tmpfs rw,relatime,mpol=bind:1 0 0
+> 
+> [...]
 
-Also, in general, this cover letter is pretty incomplete.
+Applied, thanks!
 
-What is the motivation here? Is it purely cleanup? I mean I don't think
-anybody's hitting perf hot paths because of this? Or did you encounter something
-in a real workload that was impacted somehow?
+tree: mm/core.git
+branch: shmem-7.5.misc
 
-8K of .text being saved is also surely neither here nor there also? I think if
-it's a cleanup it should say so because 'saves 8K and speeds up operations
-nobody cares about' isn't hugely motivating.
+Applied patches will appear soon in mm-next, followed by linux-next.
 
-What are the user-visible changes?
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
 
-Is MAX_NUMNODES retained and used for something else? How do the configs change?
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
 
-What testing did you do? I do worry about somebody somewhere making assumptions
-about MAX_NR_NODES that this potentially breaks.
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
 
-Also can hot-onlining CPUs or weird CXL stuff break anything here? Do the locks
-suffice etc.?
+[1/1] tmpfs: reset the memory policy on remount with mpol=default
+      https://git.kernel.org/mm/core/c/cbd42552
 
-Asking claude to dig in it seems like it doesn't touch anything like that, also
-probably worth saying that in the cover letter too.
+-- 
+Cheers,
 
->
-> Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
-> looking to take anything non-fixy further this cycle ([0]).
->
-> David, what do you reckon?
->
-> --
-> Cheers, Lorenzo
->
-> [0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+David
 
---
-Cheers, Lorenzo
 
