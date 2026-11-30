@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0013F606A338
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D9FA606A325
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 12:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acNH+qAK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTJM9cZx
 Received: by kanga.kvack.org (Postfix)
-	id 2482F6B05B4; Mon, 30 Nov 2026 07:29:53 -0500 (EST)
+	id 1ADE06B05BB; Mon, 30 Nov 2026 07:30:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 21F2D6B05BC; Mon, 30 Nov 2026 07:29:53 -0500 (EST)
+	id 1858F6B05BC; Mon, 30 Nov 2026 07:30:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 13AF46B05B4; Mon, 30 Nov 2026 07:29:53 -0500 (EST)
+	id 09B146B05BD; Mon, 30 Nov 2026 07:30:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A3F096B05B4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:29:52 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id CC12F12089D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:29:51 +0000 (UTC)
-X-FDA: 85491716982.10.044A97D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id F1B5414000B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:29:49 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=acNH+qAK;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 960156B05BB
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:30:44 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2D716160991
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:30:44 +0000 (UTC)
+X-FDA: 85491719208.21.EF8E309
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 50F69C0020
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:30:42 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTJM9cZx;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796041790;
-	b=baehl7DnDTZsuKqz3MWPhMU3W6Qedgmk5Hw9G27OfoNDXjoACRa6nzm6O8bvWeHJPGYn/u
-	38C3jGaJowYWsS5zZlXEd+6kUmZbUQVVsVNM4pdC5xkxGJ35MOKRUTTtE6jmI3haW+CFgG
-	AnE+1RzQEPBs1svusoue4TozIeZ1Vgc=
+	t=1796041842;
+	b=cdVtZNp6deQJfYmfEygI30bpkR4+Zh+Rfs3c1LPHPhty3ca9o0iipCCwuOKQeaXpvpIBYr
+	TfLZIb5j+/fE13gzAlvetG1cLxcOPJSZLk2j5JW90tLbwQqSK/RpuGzxlXL2Bqsin8MCF7
+	xgcKOdWEUFyCBPZBlcHCsQHAvEeeJs4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796041790;
+	s=arc-20220608; t=1796041842;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
-	b=4vAsBBomQtXW8heoOMcdCLO3ShfjwVBWlqNFWG3s03eTSKgkcFfLfQeW8bvsml1QIuxEbz
-	HoZEEU6ajzgzjFsvCSqUu84j9kqcr19fkVfe9N5PFp+Dv/nL1OvnxUWvjr634GW2ouZab4
-	yMDdovpivbvgna4oN9Sn5ihRwrn8ue8=
+	bh=1cjk+4D6/DaqwN37SQjzgr8qUSV1Zihuk8RTh084MDI=;
+	b=NSkIz4rv04co9bQh5he4uQ0t9tYYmowcWbFA+e47H+LQTIFRtBqo4cqYMJ0up4CRGtXjlk
+	Ku60tRbnfONJlDpB0iXN2osUh36pWKHeJax8Qc+BtCeG4raDioljzzA8kxiCBrurVHu3xs
+	EGw4F/E3UVFU49sBlOvYe8SABJPsW7I=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=acNH+qAK;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTJM9cZx;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2BBCF43C12;
-	Mon, 30 Nov 2026 12:29:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF041F00897;
-	Mon, 30 Nov 2026 12:29:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CBDFA61FF2;
+	Mon, 30 Nov 2026 12:30:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5BB31F000C1;
+	Mon, 30 Nov 2026 12:30:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041788;
-	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
+	s=k20260515; t=1796041841;
+	bh=1cjk+4D6/DaqwN37SQjzgr8qUSV1Zihuk8RTh084MDI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=acNH+qAKenoh/wSzImK7L9hYFrcHmqGz08K/Ah1+MA1+QKJ+upywcm5gNV2DLUq3i
-	 Pk1p2Vh+pXMomuUtMxLKGAl7dMHFZfSeL0oB+oLAhn7rQo7jokwpHWw68KZ3Z6mSMK
-	 j/3RYP6yXrKwgLDpSiqxVM1e2HHraEqiMa3q8VyMNUAe4P8ngmw0J+Av3noC2kHVXs
-	 3a/YgXO6dWD3WbCH+8YgxUcpHVFaCI3kczWSciQjPGW9IaM3Koc/VgJ6nmsykR3iBT
-	 mJGTmFURVxjCkB/YYeITwXcMIFsLPrZye+EdlFVnKIguOWcKGpCCJozkWcRnFvotM2
-	 bdk/53KLHLJAQ==
-Message-ID: <ec30fd2c-0140-4cf6-bc7e-e65dcb7f8896@kernel.org>
-Date: Mon, 30 Nov 2026 13:29:35 +0100
+	b=dTJM9cZx6bhEp90EANqA/sWI2fi56YVvVQZ6zJ0DqbJqi6OzVGrWMpTFgpggTJwlk
+	 NAs3SSPzs1p6AWOYqcEMetzLm+SftjlVUk1hvzr1cnqC89RcGiJ5+RS1ke9f+xAivS
+	 YQ/+l0tRDB43Sm9s1KCK9yy036rNYMyOE0B9DUC9MLlw/7gEZQEtFHaBqyQD1GJwMw
+	 CBqoEhaEEJZGLnjb8Nli1IdP3KK/pYJIVPe8xnaIAe5KAJeyCK+MuTFvsd4Y9xFV+r
+	 oknfNmxazb1DOaZ7dhZ54V6vNqEkJwAZvY+fEhLxZGCa90PEq5ukAF8vKprFftKR6F
+	 JBLMcvwY/OzSg==
+Message-ID: <245d204c-dd94-4ca9-8676-d277c212806c@kernel.org>
+Date: Mon, 30 Nov 2026 13:30:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] fs/proc/task_mmu: write-protect only with ptrace
- attach
+Subject: Re: [PATCH 2/4] mm/madvise: don't declare OOM for MADV_WILLNEED
+ swapin
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Jan Harkes
  <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -88,7 +88,7 @@ Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  Chris Mason <mason@kernel.org>
 References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -135,21 +135,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
+In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: mgx4enck73haxz7b6h6huufeer18rrq1
+X-Rspamd-Queue-Id: 50F69C0020
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: F1B5414000B
-X-Stat-Signature: brd1mcoa36gzcmjuybuntkq9cijrptdw
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796041789-910137
-X-HE-Meta: U2FsdGVkX195cJaaRkxFOXdETYXLDRQPdSMpl7z4GI2hBVjRKWxUadSirdFERCpJBJUwukLQYNs4LFflgX3ZCoR+Mf49dd6GJ6Vje5dBZeWxwuvgIyioU+WyiyAb13tgyKXw2NhJYWoxlRlQ82cjhPcA+1Yc3c1j5Hsx8YlcWA1Bil1FS3tgsSX450RxTpgGGNU8QWhv4qulzSTum+cmxUyBMmXK8TuUKXyoGyY2fOSjPb18SYqcKUxQ6jrQIjojSpmwRZSk7lVqL6DaWCOFjhcbWd4rmWKxSYPSG4+dMrhThi+c005MG0KMB+VvFCq0lWRX1X0I1rtEXIVpt1joQoa1SicOW6fuV3Y684gqEim6tH5EBc3o9ZTz1HPiRZHoYHn6fI/doxJA2xHL5/pQqSopyeODFzWldoK9gVTRvDiRfDfFiK71ggSP5wKG9hSLEnlPJPYcI9bbs0C3PWLQdGzIjIHBTY7lC7Bun8Z3vi8CMqSiQy132SgFsv4pvn7Fx9dXHojaU46y7S1Y5aNhf8MVpjSUk70qTfCjl8y+UXhcmW2ffEUu9lt76U5iVLXmJ/rXqAg0uXYF5QVuHgbyKcnYLBtyYRlt/mvbG0b333VDBZ+jPLpUArIL8y5JLUDy3sPo2/Dvq0S+YlYVzeNyspbyfo5MzTgwVOm3BnoYypbjOcdoDzcQtH+Yh0Cw0pTjwhMV2SE6lyHlyczxDrxGml6bnCd4F92E13ZVHYK+y5l77pUmvAEX8LyTooi86FnTiakH8XSXBOPcF6ylOyJbVqReGqYzGoNvmymvjlaJeypkTx23xA+qpeofYAxA8ohd57PlIziVTFAZsd7B8vpQDNkuEVIPuf/koS+MrkM1DPI3dQQf7WshQeccy0R8PQbfxck1/V/3eFOh9RYccklyhyixoXzPfm2KPLlYK82nUafwFV+ptvYRlDd7EURBMZozQ1gtWi7ySHtsPKSs94g
- 4R4fGwqr
- y0tfQFgOaYXy7umaLI8d703qBjPDXb4K0zlVzAzvr19fbPwJ/n043AZ+oWQe0HFbxqBk04OuJ6hdXmQeK6Ej1cZyVHMO7SvpEeyP9GFseFrQa2aKzGi4ymexPqnkXiUG3lWIGbPCSNjGbyI0H8XUULejlX0LWSNSEiDbKmuVKLDRkBrNtm3PPrPt5elKTKxptf+C6Z8fsKKX/RX6OTrRbhAaRvv+WIjD+RGAh9I9WFpHafrEZmBVVvGSzB853EMu7RywV0Xf0IyUtnHGrbP1BACgaBsH9k6Kz8iHEhxQIbd3RTuRWO4rJLFu9UZ5+uaVF5iDjBltemtjZTuVQQUI8DsGwoI2r+dM8gQQfGam1O3DvmGXMXm2YxONfTSYvRw92M5+enqtCQ6BwtH7dkohWz5nfNqgawQWw4Cx0WZ5FfAOsl2hM5AtFSgb16VBJT8flyh/7EO6Bykv89IgUUwhJaNCfYIb8HTiAMnx1sL+XYmcUo24YJ5wcKFlhRAXbFR4yWR/BbpeU9VgMePzsWe7ud/JkcUGoLRlcX4tx9QLPlsqMIseLrN5vcDeW0Q==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796041842-662474
+X-HE-Meta: U2FsdGVkX1/OX2ICyctSprks7sFq4cEmheDQJb6BzoC66IF0YVBZ03btWAVx9L5wteOhZIhNMYY9t8iWTqe08lo5Ojwu7qToi6NlYUkbbpLf2qKXrobLRItwLTR/ss+Rjz2TN2bYibRAcqxE9jduGscztCRcaS29/44W39vHCEhTqCyA6YIV0H/6DskUNqjrX9hLqxcmU5SeWO4vbElbzV2VgtwO0V2aeLZfo2lt5NcWoZx2QKDLLHb5qdyiXbVnflBFz/R+rMNr3F+wZt39mPaUfTads111GLMJyzvCXdg0FXmfeRQcbQVLPCuMuPV7eEBVzUUAP409gWP3lRWJxt8oUyC4+J01A9PERk3t/hgFCHOkfh8X/vYD79N1R10ZLkOMGVW0baoGIkhFufH+GIcvtVYVvpotILAaC15j6yDYhnYtmHa5xPjxFq2E2QNelXmM91Y9u6vlR2dAWAVtr3PJKou4NHNYHjKEDIMYE0QMixynE8kdYIdxi9HqxO4sMs3gi4jOHwp4dJEhhqR0/qWMzEaYE65niOUE01X1htECkpgzBsH/LwAn11or0y1mcwKo0giilKH4EowVAEjrBvPbIoG7Q6+3vkq+GyxttFlOBvFEdBzQWWn/WRkcNdlp/kJB+4Xqp/1xvfJY6lti1980NSKDF5jb5KeVxaY2eeiJuEb7LHtAoCRGFlyFpWhzijkOcqwER9IOmpAmoGrY8aNF9kFMTbjwb0gVKCBWPojTuoMlIDH6batpxvkV2Ez+YB+qoKvE3HWaIaup06tnnMGgPdHQ9R0JCA6Wf9RaWvDr2t/GvHb5cCC4r2kqOGGM/qdRdAwUDxxTkZVYO2CeXzc+0o4+tsMliW+zOXjew6RyGMNxBCW88TDL+TJWkOMvyOGdJtKXjsc01l1Eb+KWlh2eqoyla1nk3y0Xk7r0MaeTqf0sn6cNbgXydbKdDWhGk1XVX1Ge5sY5vdu3ZJD
+ NgTBp0w0
+ 0IIjqdqBxaSjOVKy5bqy/rgUwO+2L0EBCmO82dpmePimRwj3RQlA4DoN3W1m6IdVrOmYga/OnhtB8vYndFzFJ2qa4WvMCAZ/i7740BMyW2N1cUq519cOKBCclP5w7vaQQcdYKLvDGDpzb41R2bC1r05SW00ks6qQiOmr8mh3HZBAEMGWrvt141AC1vnFB7vJ5rZv2gHkickzJiLAqHytFws7KhOK9aiihEUs9N7DP6f3R9zetGCQidddbWGF+wBgs8cEwv/hc7ctl79Km8rnUwKk4CY6vq2eT3XvDcFK4TmPCp3za0dhYY+F4Q6ZB5SDMjmeu4rBa7bbFs380ej5zEuwnvtKWL2lH2UYU/hWpVKhTsRlbOunQWeiUhGSaD5zBci2SIhIKOYEWWPVEpK5h/Q8Uv+5MaKbiGqfTcKeXZLwxKTwg9ffwWJQr1C0svgL1h62a/is4beXFuhclJ8vhOPVWJdBeahVOnFeOmS1bhNXlncyctTrbPU7zzn7Jg5+ixapy4WAlK6CXidzEecyluddUVNip1vRUS7r7+YxXyBoIFKE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -159,34 +160,75 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/27/26 20:45, Lorenzo Stoakes (ARM) wrote:
-> The abomination known as PM_SCAN_WP_MATCHING, which makes PAGEMAP_SCAN not
-> scan but mutate for eldritch uffd-wp purposes, also lacks a permission
-> check when scanning the mm of another process.
+> From: Chris Mason <mason@kernel.org>
 > 
-> It defaults to PTRACE_MODE_READ, which is insufficient for this accursed
-> operation.
+> MADV_WILLNEED on memory in swap can OOM kill a task when the memcg that
+> the swap entries are charged to is at its limit.
 > 
-> Therefore actually check for permissions correctly, and also make sure the
-> mm is as expected when doing so.
-> 
-> As it stands, a task may currently manipulate page tables of the remote
-> process, write-protecting uffd-wp marked pages, allocating page tables and
-> splitting THP, and invoking MMU notifiers as needed.
-> 
-> The check is made at the time of the ioctl against its caller, as
-> lock_trace() does for other /proc files, rather than at open.
-> 
-> A tracker which passes READ but not ATTACH on another process now gets
-> EACCES for PM_SCAN_WP_MATCHING, whether it opened the pagemap file itself
-> or was handed the descriptor.
-> 
-> Also update the pagemap documentation to reflect the change.
-> 
-> Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> The hint is only a prefetch, so it has to give up on a page when memory
+> is short. But swapin_walk_pmd_entry() and shmem_swapin_range() call
+> read_swap_cache_async() with GFP_HIGHUSER_MOVABLE and with the gfp mask
+> of the mapping, so the allocation and the memcg charge can both go as
+> far as the OOM killer.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+A lot of the "can trigger OOM killer" AI reports are utter garbage. But this
+here seems like something reasonable to do.
+
+> 
+> The charge goes to the memcg of the swap entry, which need not be the
+> caller's.
+> 
+> The fix used here is to allocate with the gfp mask of readahead, and to
+> flush the block plug when a page fails. madvise_do_behavior() plugs the
+> whole walk, so the swap writes of reclaim can sit in that plug. Their
+> folios stay under writeback, and with no retries the rest of the range
+> can fail as well.
+> 
+> The hint can now skip pages when memory is short, whether in a memcg at
+> its limit or on the system as a whole, since neither the allocation nor
+> the memcg charge is retried any longer.
+> 
+> This applies in particular where reclaim has to write to swap to make
+> room. Skipped pages stay in swap until a fault reads them.
+> 
+> Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ ljs: commit message tweak ]
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+>  mm/madvise.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+> 
+> diff --git a/mm/madvise.c b/mm/madvise.c
+> index ebb4ce7daf6c..8b56f7aea935 100644
+> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+> @@ -196,6 +196,8 @@ static int madvise_update_vma(vm_flags_t new_flags,
+>  static int swapin_walk_pmd_entry(pmd_t *pmd, unsigned long start,
+>  		unsigned long end, struct mm_walk *walk)
+>  {
+> +	/* Only a prefetch, as in readahead_gfp_mask() */
+> +	const gfp_t gfp = GFP_HIGHUSER_MOVABLE | __GFP_NORETRY | __GFP_NOWARN;
+>  	struct vm_area_struct *vma = walk->private;
+>  	struct swap_io_ctx ctx = {};
+>  	pte_t *ptep = NULL;
+> @@ -221,10 +223,13 @@ static int swapin_walk_pmd_entry(pmd_t *pmd, unsigned long start,
+>  		pte_unmap_unlock(ptep, ptl);
+>  		ptep = NULL;
+>  
+> -		folio = read_swap_cache_async(&ctx, entry, GFP_HIGHUSER_MOVABLE,
+> -					vma, addr);
+> -		if (folio)
+> +		folio = read_swap_cache_async(&ctx, entry, gfp, vma, addr);
+> +		if (folio) {
+>  			folio_put(folio);
+> +		} else {
+> +			/* Reclaim queues its swap writes in our plug */
+> +			blk_flush_plug(current->plug, false);
+
+No idea about that magic. Let's hope it doesn't cause harm :)
+
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
