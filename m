@@ -1,169 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA2F4606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DD38606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=V2xH1fw7
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kJdsoYsj
 Received: by kanga.kvack.org (Postfix)
-	id 983AD6B05B3; Mon, 30 Nov 2026 13:06:04 -0500 (EST)
+	id BD31D6B05B5; Mon, 30 Nov 2026 13:08:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9351E6B05B4; Mon, 30 Nov 2026 13:06:04 -0500 (EST)
+	id B84D56B05B7; Mon, 30 Nov 2026 13:08:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7FBCB6B05B5; Mon, 30 Nov 2026 13:06:04 -0500 (EST)
+	id A73F16B05B8; Mon, 30 Nov 2026 13:08:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4BAD66B05B3
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:06:04 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 21F0240BB6
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:06:03 +0000 (UTC)
-X-FDA: 85492564206.02.FC71E45
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
-	by imf13.hostedemail.com (Postfix) with ESMTP id F26E920015
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:06:00 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=V2xH1fw7;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.172 as permitted sender) smtp.mailfrom=gourry@gourry.net
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796061961;
-	b=G0Lxdg8vZOSmpmxM/BFRRVMPCTDEy+Js5FNIOLrLlbTOl1tTjfB3KuuunN+nqJfH+euK9j
-	LwPuw17FqR+QQazVKDPROBtizsdfkuaLInj45yQgRLq2C6rHUqOY7blpBRpiIXBIchIyxd
-	Kwu08FtrqieD7Fu+EVlKbFnsNGUCGTs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796061961;
+	by kanga.kvack.org (Postfix) with ESMTP id 4610B6B05B5
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:08:44 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id DDB1840BBE
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:08:43 +0000 (UTC)
+X-FDA: 85492570926.27.F5F52D3
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	by imf07.hostedemail.com (Postfix) with ESMTP id CA24340005
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:08:41 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=kJdsoYsj;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf07.hostedemail.com: domain of souravpanda@google.com designates 209.85.160.179 as permitted sender) smtp.mailfrom=souravpanda@google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796062121;
+	b=Evgb8Iou1ss8vudlSEyWEJPvnc+6if2jGknAhAfiD2B5aQwYJPJGpX27pVoXt3ed7byD8H
+	XtRx/MOeeTeVGP8MvbPvjP3mgM4Yaox9yqouZYhrzm9MktjXeUOA0oZ3dASZ/3QOXoBTTf
+	Zs+Ucl/Y5v4ZIp9Hv1IqoExXhgKf9l0=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796062121;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sKi6fvpWv87sjPgx/74ObjS0fRKwU9qy1L81lRgIYE8=;
-	b=ukpHjwycrPnOveRSRA+L3IoujPu4m/v6oxIr9ObV3GFjdYOIJUXAvkVwZ3E/5bW71XtXM8
-	rYyt63tbDZzEnL+qN0o/k0QWXygXY4nfd9pxBqmEo4zekvaYWJE0dp/PaWH3V6lOBd/0mv
-	pB5BRXWd0opasOcOT+q/7eJ1DVndsYU=
-ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=V2xH1fw7;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.172 as permitted sender) smtp.mailfrom=gourry@gourry.net
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-536717a4d83so90643761cf.2
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:06:00 -0800 (PST)
+	bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
+	b=TiYCYUM2dAlM7QepVSfaULefIFEaSJmj0/V3TOQZ1nkf9/NkoOaY8ffzaW8PAe7KXg8Scv
+	PbtNVCBFz1dn83NDZCPHgfrjTQPaFL5u64HTakL2vrqrJPAzDa/MTODoh70wGbrMV3nHrA
+	pTWLwyUnJIcSjvZ+GhMLIj5RNFSEN68=
+ARC-Authentication-Results: i=2;
+	imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=kJdsoYsj;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf07.hostedemail.com: domain of souravpanda@google.com designates 209.85.160.179 as permitted sender) smtp.mailfrom=souravpanda@google.com
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55be673e029so2431671cf.1
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:08:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796062121; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QrVy6pvNrevYAOdVYETP12vkU9ySs3gYPv2xAl2uPRm4xrClOX/oNwIulieoGHECoX
+         GVPjGfwb+vqqsTBWSyO9Hf9AQOF9VBXIx0uUMx9nBV9bD1JZ3tksx0eaSuLk/Y86Yc5D
+         BQKisQI7osme3OzZoNUUbOI/tLt7NFNJUUc8nFXjxT1sJDRyeIIWJqfLrNgkH7a5i/7i
+         RzmviK8DW8j/lNaCUDe1oxlzWFdXTRrGCZYSMz6quFDMPSvmYuq6GqhwtgvjYI4JIMXK
+         s+l9+sfNE1KOdVRx1kZmk7vcpNyeLJdKqJn8m86TK3QFalTqMP3gua9kdEdLXDVVIdrk
+         3I9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
+        fh=c24OPXaGlJZ+3KBZ9No90JVTnEVu44kFYtlk+y49r+4=;
+        b=PZwkckjpMrxyo8BKUi7tDX2yx0spFfVJ2qmTe2mLmC1Md2osAq1nrhoA8LKuXj1rfM
+         TIyzepb7rNwsJdMi0dTs5h8T3uwFj29Hyg/Ym+8kporrknKV8yfslP1nmw3jk1N2ZBOU
+         ezkoWvQSNDmOuOV2waCiTlSggyn7DdxTWqRgxf6npysxCOGYWDhM2cpfl1tFWYMaSt1H
+         GrXARXmlX9MTlB3T6FKCqYl20s3DZMDGFPkpd28CiiUzObEBOMtwY2B2GrrrOo2wsB9U
+         CMWc5j3YFwqG5RH8qwhPSgzo2GsbL7v3Jv8pbJp8Ok6jbEPwQ0b1z0oAllZB4dHeU1/t
+         BVIA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796061960; x=1796666760; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sKi6fvpWv87sjPgx/74ObjS0fRKwU9qy1L81lRgIYE8=;
-        b=V2xH1fw7CDoVq4D/KXlWNQS7ZuGbOcP0XstJBZzQBypvyim7dLoXHBqN9SP3UcX//u
-         xIaycmwxbGv5+bXy6B0QkMC334xMaRFNwgHscBIh+/9be/ylALJAyAn25wqg5Zeec+XQ
-         7c3K9cGFDe2y26T+EeJ7b6Cv1XwbZUqPG8r5lbdfkoakuAZMFCnoZA7FyWWhACXIDFN/
-         00TCn90K3UOSXwSBkyrM2HTGDpwdYtSxjbvwzz7cXVvXDxnYE4kwzJi8z6IXWJy48vpp
-         L9IGwM2WTkwJkoMATG/WDdH9x+8w8ZkDXUEIhEcarvVAmCVAUQrgYCYVBh6YNR1DBd+T
-         +T/Q==
+        d=google.com; s=20260707; t=1796062121; x=1796666921; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
+        b=kJdsoYsjAU4fwvWvpr82ujLseF06jp5S1taKqu52bPreqy6s622YzPU+2KVB3qpig6
+         iYDbl3U8knuj/kW1eBymsQ/fxym5m5LKt4c1mK32xaOOshEKqjs5MEAHmmKc6R99ylXJ
+         Iy8d5xQ9Z1zmfabRlCm38wXcRvKzezH4RL4NyYP9i+Kop0znUplJq/3qiC/7t3fjv6/I
+         pi++nRlUOaoVgtZ+MwWKE/BrTnwiMs03HL9ANKbJjqUiZQCKZqKKz3ttHatHZ1uy5YTL
+         BLFnTRiq7vWtKpjilFnYqCx7NJSfhU6/LxPKt/nHd0QBjnaaDdEsumltPQiIV44USv3K
+         442g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061960; x=1796666760;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796062121; x=1796666921;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sKi6fvpWv87sjPgx/74ObjS0fRKwU9qy1L81lRgIYE8=;
-        b=S8NRXJDTY1sLXiQekMkvHHiXrz4Bc1MrYqVEtFbLSQytztCQp8QvnYZccVvIU7skZG
-         C7v80JqczjeRX+46BkO0106Nki7NvrJPn5X+RDtVY6xi01RcPCd6Dy/rpyx/Rc5WrLap
-         bpwTasx/Cl5BUurTJNB5lIyA3p6UFLCtsF3bOLQKc4ZEQKf2sSRTEdBSbV7d1kGiSw3I
-         9qtQX6Omu4+vxBn0TwsEse5rk8KaaPOQ0i3Oxed3feIYkU6Ycc36XzI2jbrNvkVGO11/
-         MNACtrreFqPt5BZsuacicC7Yp21AW8LdpVYTYEpxFIYrqF7tOPQwRCS93VEyS9epcFtj
-         2NMQ==
-X-Forwarded-Encrypted: i=1; AL+hErHbtWzHYE07K54vdfiWu7QP+OFSQOi5Yd7L9UjKX/10u83XXlsOTBMk11xAtZZsIxa+niL932XAcA==@kvack.org
-X-Gm-Message-State: APuU4Z/tQYBKiVJyAk/YMrNITVEs5b5pJux2WcomWVPZfFepiQ9UaO6o
-	XKiMzkV0tv0oxu7FTOg7SG0J8Q/msMmijobTOKYgIkYPZzoqyoWPHBHPIIpvYRidhQQ=
-X-Gm-Gg: AZFdTZcKks55kdIONZg2J0NRlrBnNXN5+zOEJunypalzCDMPYzsKrSQdm9EylBQNtWT
-	PD5Od1diumnYrhO5lTn1qnw3mbyB4GeIg4HByS75UEWkSHsaXUYm3vod/+GiFY+HKcrj2yG4Ypt
-	OtK7AyJpITBxKlLzsxPLgG9TWaK/FJ+OGqDYt7Lp43MNUtygh6LXzJSXZkKzUydlVVxRMVrQxje
-	sWPn04RXlJFuXC8+XC6uV1jspmwj1a6vNlqa/jQdaVIwIsdXQRdUVhtuVwi/x7je5txyV0INEMl
-	7JE/9Mv4sNBtgWIS2o8XadKJ6nwUY3Qh3ZcuZjMB1tdBMJpjOXOL2uPsJsf0LFB+ttbjmE4TD5T
-	sQltmIRr/8SC1tqRQOLlE0iY3UgqxcPQUmCD8uI1SCyyxLn1dYZF0gvVUT81N7R9fxBcaZYift+
-	Nk8VMeMo0fcSlib759EXaayrXhreLErPJDuTXkbgWOmaKmd8NwvVjcqbAY35hXCsYK5UOkMFwP/
-	o6j+/dgOPVhS9y/3ffIDb1AjlDjjpfWqRiE2YcnD6NluT7RS0reu8+OPVcBK2sFJ+Rezu8FgMQr
-	EgcUzBdmRXrX5VN+yLpfeHqAV6sg1Ja74GoQKLoaxJoTgHGr6xBeJlCLGruGCmWOPW7y3JQkIHJ
-	t1pXhHtY=
-X-Received: by 2002:ac8:5f90:0:b0:536:65b5:744b with SMTP id d75a77b69052e-55d76ad1899mr701612961cf.63.1796061959965;
-        Mon, 30 Nov 2026 10:05:59 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dbeae112bsm135845151cf.8.2026.11.30.10.05.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:05:59 -0800 (PST)
+        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
+        b=VudGEB+uQmw1+a8DE/zHWFCGVB/GhCLVjjgDxQq/KSMDRecUwr/Me4RIoya9vjVflw
+         6MYFcjMyyXpb5BYpQafG/I+W+kicaloLrDVWKW74QmcwQ1B9hm5vyaYWGuaHTivatWPC
+         gqMuW5K4Oh24GrXUHGycn77OXDwYUwHW81tbeo0dnham1PqFmcaDbnhNyHukZ1jS0tpn
+         Hv1h4P5T4aUf3/EX5+MIVexNiMpILyX1gt+ry5Dij0SvTunzg46gU4udieaqxA+xVGoG
+         PzvBFt8/MExbIzzikQO9TdG1ociWcPd5k/ap3ghrbSJRbOgZ8/YKxUP0RJ2T6Hr9GFUI
+         x3cQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2rAompeUvTN7bABzcw8IsoD8LbwD66ZWp9zaiOJ+E3UXtzwTWfkAAvRpAelZDr+DHjiaE45ZiNw==@kvack.org
+X-Gm-Message-State: APuU4Z+ZIGxAPHNYn1h28lCC7zJ3u+wJuz73kmF5iA4Bq6GSOe27YGjh
+	7+LWjnULfEI5X13TlnMupC65xIxrXQWi+1kSD+rYY8hRYIVzfpigEwx35QTcKhnBJLFnRvlLtLp
+	kmHHJAVC6QHaXHDbuhgqgBnH/6Hum6izZ87JVbkqY
+X-Gm-Gg: AZFdTZdAWpTh4jhJcPqVUavlDWayr8rDjnwXEh1JbRPo3qcoPShwNXc9ZlT0ZJfFe1o
+	BuFDgSt8JfEeWro1n4qQC9D9fnswkaAyWPkCAZ6v+Q6jmVd8KTvb+iA5qSfsGJFu3N9tRplTnID
+	UfbOxrWQbjdJ5z3H2K7St/EUlsDVtuz+h625+lorVoRDTdTWOn8ipzBxNC7eCiVY7rhMLstjr2U
+	EOkvEAxYNSxU1vtlJpnKkbXncgtT8J4OFAxuS3RsEckfoZ2Zrv3EGfJkJXH3yO3xGYRZKXCYITs
+	GjcvnQ31qXEnaz/b6Gg0W4yGyk3ZiFCVgWrRvXzIwd5oCb/ugpnCcE1IVeqYP7FsX2dJlpicgR6
+	ST0YkuKwDMAAKJEoZn/WwMHTpWy56mAI7qgA8jgA+nH3ahaXzHbUE1aQTzaKdr/n3DKcFLBMFek
+	bWem2ycaJlp6vcTk9LGcbiqpINdg==
+X-Received: by 2002:a05:622a:1b94:b0:532:eff8:3491 with SMTP id
+ d75a77b69052e-55d89075962mr145463541cf.14.1796062119844; Mon, 30 Nov 2026
+ 10:08:39 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed
- nodes
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
-Date: Mon, 30 Nov 2026 13:05:56 -0500
-Message-Id: <179606195672.412063.17561164874502119.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: F26E920015
-X-Stat-Signature: 7u7mt7jibbyd8uu7sac3adq8y3hqrd48
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+References: <20261130012354.1894611-1-souravpanda@google.com>
+ <20261130012354.1894611-4-souravpanda@google.com> <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
+In-Reply-To: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
+From: Sourav Panda <souravpanda@google.com>
+Date: Mon, 30 Nov 2026 10:08:28 -0800
+X-Gm-Features: Aa3M54rOjEDqUXZo4Ytyw0SRN3fTUyxnJOc-6E01gf3JAZXQ7EIf1tg5rnEUnBQ
+Message-ID: <CANruzcTZZhrkmczVD_gEG89odJ7ahBBOZEr_nsd+R+2vyvPJLA@mail.gmail.com>
+Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
+ implementing ->fallocate()
+To: Jan Kara <jack@suse.cz>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org, iweiny@kernel.org, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: CA24340005
+X-Stat-Signature: nhkpijix6eiey3ff1xh6fho5dt5d9osq
 X-Rspam-User:
-X-HE-Tag: 1796061960-3868
-X-HE-Meta: U2FsdGVkX19wQYuWiyJC+AVjgxIRW8w61zvTaSre8SXlLe//lJjYiy6VJjkEsb6hYtwwjuvJvRki4t9p2lGgDVyTem0sW82aYcSPToSc3JyEkaAfzit9nL4mFbiLMO5cMi12s0RFRa4Oi1jHcRSi0SNOkf9UC79Bi24ORHkUHs2ODEUTiWO0EFUDu3WhG5C4KqyOJ1gIdiwuzPMPNL9Jibw47XdZYr/+j0c3sbza71o8DPVTnQRluE5+YFzFhsKZkOuGSwJFjckHXoe223c5lPI24jKuHpDYg4w5UHHjZBp4PqqnyS2Rh69+gz58azrDRj8h6mv5GFpy7ZIEuqCGQCi/Z6PTHYyBaRy4qNZnrAxTZ1xIkFouKZE9wQRtMqORcWg4jM+Enko4gswbf9v2D2J6K6eZNvHOwwEz17WpUKqq8Tl+Saf/9+u4KMUuwurECpHny0iXbiakDQIhehsx5wsykDUEO6F9jhBmxExysaWnVYEjMJapzbRqQINiNNwzSEqfltrnCZdXDsxKbfI6U3BF3XLTXBU3U9x+M1Q1wIwiqaUcNhTLLeOpV8Om8yLCdBBWeWhbDNnxQP6DL7xBefdOs4jIBEXuEfDw3boOsKZFbGtKpJzgoW84aFTIzgO6GmNrT+CkfpUcYdCHEOZm9PszVTfdZiMOx2aDtGf/DdYBRWGrYc9NX6XzYIpFdq74SC3iv6kdT3cUN5h/7Oe68m/ThAyfHz3o83ApAPSTkcvHKLuxjdeOdYRUie5UAJNz5nqCv6a9B2IG3iI8qGuLouGq3JnC5mUvGrw9MGvI8qH7EjHhq/N7qwCKg4DDrws6IW7CnCH/jiWsYK8cPVBvqGe5FRNVGdgHBzD9TxW9NoH+kNDOVFIjMW+OcP9kbmVXMdmHrhJgSCwJIykx/AYMimEyNgYz6etlOQZWBK1QmCpeocHDK9Su+3T2uYPHXSKaRIB3UaYeDKYGOVNj3ns
- o+bYAn6j
- bY7E2EfU/c3je7S2KUmvKaOUD8408X1EUCcCOSv7oA6X4HM0S4b4GJXVb2EroN3K+cntAbxBcdHh14srcrf8dfCzhfNo5eWNsKelzx1tj/OI6rQsGhl/t4JjUMKZNlOWOGFBe5dgsnI+Uw7Da34AjfWIrd0ByBy/cXGkH9zS2LkFdH51CtThz0FZCKEo4vnMBaGjaeSpQ7badg9L5TUUAf/ygaZZXYIKZDJWlI46vGLZkRJOnJ4I/QDwWCIfDC697mwTUGSkczVcxnFpHAplBIVqVHE353iHpqvRr34BNZRFTQSMxVwTlhFlk+Uxu+Si0/tmnoS23LwasUAnfZie2UniJHjy6yBUl5UuVMB5gk7ahWTSkg9M44+CyyXucsCo57kl0X/v1qG7V+8PJ/sN5VlJnE6uIW6PgiXTafnsGe8G4rLzpzLgCHmG4whfh95QjWpQgCJ9gjB6fGQrmgQAW7xOUOwzdp7QdjAvV5fMHh9/ZRNkzBTjMrCUe6RGJS4Uh7uHXy3pcqK9lHUCKG95Cn6GIyBwrIWmxBE42nVk8waFVL13uOPgAFoaIluOJpuW3ITK/eKf5kElnWDFXQvr1/nKPfXUHqQ5KPpQKqld1oWbR8wLd7i5xozOQ4sZOkadawYyVZ3DJN42s/u0=
+X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796062121-581007
+X-HE-Meta: U2FsdGVkX1+g8DgaxIs5X9mzPWbGCeqhOseV0MlkVnd1p/fDlil579rGmxcS+S3qg6uT5wc7r6xm8lt2tzE3kB7t4djmoJJW2Lh5V5vTHzvzAkosuVsywIrosNKyb/hudXXXpWQJiltgiiI5wARnarlJaEe+yqVYsCfZgxcuf6MN5t4ER2oTlbzwPlhxhhDl86cYhAtviyxvLO4rlB/MntUG15KRUBsf18C3X6/ru0Mfz+h9I/TxEgHyIHo8qe7ItzyawSnz5B1WLxhJDCmRepSdaz6c7duwSZ3DBMhhlvlCWTqR2qq7Jg2aAdrC4K4mAyfyk0YrEMoc9JCF2VVm4TxjssUHYF2LKVmAg3d1xrPYQAdb5vVInAjZfti/Wlwqa8ZB0peaWBRiGN1CU/9jHzxQVz5vnLhQxMcAeoHnw8D8pD4JGSQ9m9N22UNlfu2AeLhABsqtmXgNC2TrMx72/zk1iDB6/AzN4FR6RE3ABBy/kfUVEHT83ijMws58yqC8anMOPtu+9YkW/kQSHUkcYSm3RIfeYnt+ttV0vBrK+DScniwBpepQQL82NkOAbKRUcvA8Na+/uotlij8rIJYVdtjyBR0IG5aKEDUlKneVQLv3n0xrxulZMSSgD7wRcsd9wbjHC+Gs7WWCmyQJ9e5MvktPJ9RZR3b7Z1BNaGSthKPdJcd0mKMGm7jT4MA8pwhwJQKI00hJz4FYE9W7YmChQsRj6CUUm0VUUUbUbtvQSYOUuF+Y5gQdp74Ahl6S4RnIKTafK9ibAXFZ3iT5Ow2FENJR/l++/zMk14kgFGJFF8IkYhXHZIcJBprUZ4UC88zv252EAOab6uNb7C79uOxmrYV5MO4slTlMnNAqx13A33C6XsczAAOOWDDtciUmLWtyfuA3KbhbZ+4DwMxvOdb25hZIMhRXFrJHsge/6WhYTEh2KG+q8duwig7QFz0iw/2qF7qIYjv8A0hX1syVQK3
+ Tg5MowBD
+ 6Otn0F3GOAPAKscafx0PZerJZdvMJ52bY/KpeAr+0NvV4oFFmAAF70c2YAMDxQK+xsxza/PxIkefISaG8/k+TRiOLClSBfy7Y311nUtl3UjmKPaOFpFE/3DCGOTKcMhe1VQJ3XM6PAFKUhjWAI0+UIWusIjQq96HBziol3QB+FZAlRRo/tSjIQikkdGws6HVT7VBoT4upPrJJltvFcYup2GZjidHCYp8aCy0q6OVqVlh9aoy1JfJeni1mfdoHniXSfNEsjXPyfVP57vB5Kve0w8Y2NA1sa3VhbtU7TNTTMyNe2pIKR30DdlNEBmU7H0zokIisLLs3Od7g65ADLuykUdCuy0JA/g5fe+cqtDBGKNRbz6vQCacmhPH3QT+7AcforUAzmJA6Hz4F1TtEPG5sfWzNj8uHo0yYIDWSsdpnqkflQYvD63soJLGFbzJcQ6BbUQq5wiIA/lOV5KjZbnTZcY7lHSDnuJ+oUs2DO++/2fxqQcNTpZybHsPrjEDnLjR3yg13VzdJK9AjD7g9qQsgMO3jUUb7HcmMu/BwiM7TdZDJPNhVN9W1F30QVdXJa2ETom8tthPwKunI4PF9NxR/t7l/nk2dGAkzGDdIMHej2qCyUkO1yBI7xp1hRg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -172,57 +153,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
-> by zero when racing with memory offlining. I managed to reproduce this
-> in a small VM with excessive set_mempolicy() calls while offlining
-> memory:
-> 
->   Oops: divide error: 0000 [#1] SMP
->   RIP: 0010:bitmap_fold+0x43/0x60
->   Call Trace:
->    ? mpol_relative_nodemask+0x26/0x40
->    ? mpol_set_nodemask+0x43/0x90
->    ? do_set_mempolicy+0x5e/0xe0
->    ? __x64_sys_set_mempolicy+0x6c/0x80
-> 
-> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
-> mpol_relative_nodemask() folds the user's nodemask modulo the weight of
-> the result.
-> 
-> If memory offlining just cleared the task's only allowed node in N_MEMORY,
-> but cpuset did not update mems_allowed yet, the intersection is empty and
-> nodes_fold() divides by zero.
-> 
-> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
-> well.
-> 
-> Let's fix it by failing with -EINVAL early if there is no allowed node
-> with memory, just like ->create() would later fail for an empty nodemask.
-> 
-> The same division by zero was originally reported by syzkaller for
-> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
-> identified this path in mpol_set_nodemask() [3], but only the rebind
-> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
-> to effective_mems, not mems_allowed").
-> 
-> This has low urgency, as it is extremely unlikely to hit in practice.
-> 
-> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
-> Cc: stable@vger.kernel.org
-> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-> Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
-> Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
-> Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: update description and comment; add reproduction details ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Mon, Nov 30, 2026 at 5:55=E2=80=AFAM Jan Kara <jack@suse.cz> wrote:
+>
+> On Mon 30-11-26 01:23:52, Sourav Panda wrote:
+> > vfs_fallocate() returns -ENODEV for anything that is not a regular file
+> > or a block device, before it looks at f_op->fallocate.  Let a character
+> > device through when its driver implements ->fallocate().  All other
+> > character devices keep returning -ENODEV, and since no character device
+> > in the tree implements ->fallocate() today, nothing changes for existin=
+g
+> > drivers.
+> >
+> > The first user is device-dax, in a later patch, where punching a hole
+> > releases device memory.  An ioctl could do that too, but
+> > madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
+> > FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
+> > through ->fallocate() lets an allocator release part of a device-dax
+> > mapping with the madvise() call it already uses for shmem.
+> >
+> > The permission and sanity checks in vfs_fallocate() are unchanged and
+> > still run before the driver is called.
+> >
+> > Signed-off-by: Sourav Panda <souravpanda@google.com>
+> > ---
+> >  fs/open.c | 8 +++++++-
+> >  1 file changed, 7 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/fs/open.c b/fs/open.c
+> > index bb484b07390ac..0f31caf9e7597 100644
+> > --- a/fs/open.c
+> > +++ b/fs/open.c
+> > @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, lof=
+f_t offset, loff_t len)
+> >       if (S_ISDIR(inode->i_mode))
+> >               return -EISDIR;
+> >
+> > -     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> > +     /*
+> > +      * Character devices that implement ->fallocate() (device-dax use=
+s it
+> > +      * for discard, see drivers/dax/device.c) are allowed through; al=
+l other
+> > +      * character devices keep -ENODEV.
+> > +      */
+> > +     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> > +         !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
+>
+> I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
+> we'll return EOPNOTSUPP a few conditions below. Yes, the error would chan=
+ge
+> from ENODEV to EOPNOTSUPP but I don't think that really matters and if
+> we're going to support fallocate() for char devices, then better keep it
+> consistent with e.g. block devices.
+>
+>                                                                 Honza
 
-Acked-by: Gregory Price (Meta) <gourry@gourry.net>
 
--- 
-~Gregory
+Agreed, that is simpler!
 
+I was trying to keep the errno unchanged for existing character
+devices, but being consistent with block devices makes more sense.
+
+I'll switch to a plain S_ISCHR() check.
+
+Thanks for the review!
+Sourav
+
+>
+> --
+> Jan Kara <jack@suse.com>
+> SUSE Labs, CR
 
