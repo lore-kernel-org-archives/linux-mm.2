@@ -1,99 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 653AA606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 02:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0096D606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 02:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2P2ODwUh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyK73D5a
 Received: by kanga.kvack.org (Postfix)
-	id E06106B05B3; Sun, 29 Nov 2026 21:35:43 -0500 (EST)
+	id 0A7876B05B4; Sun, 29 Nov 2026 21:39:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DDF876B05B4; Sun, 29 Nov 2026 21:35:43 -0500 (EST)
+	id 051946B05B5; Sun, 29 Nov 2026 21:39:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CCBCD6B05B5; Sun, 29 Nov 2026 21:35:43 -0500 (EST)
+	id E82496B05B6; Sun, 29 Nov 2026 21:39:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 991976B05B3
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:35:43 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1FCBD16091C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:35:38 +0000 (UTC)
-X-FDA: 85490219556.04.DC79623
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 78C0320002
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:35:35 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=2P2ODwUh;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf13.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.223 as permitted sender) smtp.mailfrom=longwei27@huawei.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BFE746B05B4
+	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 21:39:45 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4F40A1A08B1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:39:45 +0000 (UTC)
+X-FDA: 85490229930.29.F1976E5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 6B467C000D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:39:43 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nyK73D5a;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796006136;
-	b=HuAiwkt9XGBqX5x6D+jLUwFrQGPR7nJ9HFH3eww05aTFgv6svlfgeDRtshL0rbYscTC0ZS
-	0dOWlYlQHYIqLGV3KliNja2dO/gypcGP3CK8Xs3ESxWE9Xk5zItokiFvPEpGjmADRRzCTk
-	g5NwKyWdIUCZlm+tIQH48fPpQjJtyBQ=
+	t=1796006383;
+	b=JJCXLtiBOxBIvl8/iUmDiQloNCxL0BGrJOYVD5dDJPTyMUCyhk3iIj3A2RfrcON5Ks+lBJ
+	aFx2M+FKoU3JLQiXG1b12XwOxNB+7n13sfZgA8iVSYPZKgG0/aZ1+ZNaVXmfngwniFSw2U
+	2M7/YUZSrKmAqQ5l0TkgIgwNaDDLRGk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796006136;
+	s=arc-20220608; t=1796006383;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+WVXZ6L1lJwDMNtPb0Fx5MDcr0JewDFS4VWbs2LS8Hw=;
-	b=KwDgDPuUp0XpgFXDEJZJZmYTZViZ0JXIjg4Buuh0Ug0ZnDOc3B3gkZPYjAr/4zfCBxO8+V
-	b8Dc100byl0RC7F7YMikRXocrFVkDAiExFHzDEjA655dGDwRDfXS3/nyTN8so6UN92qG7z
-	2uy4wb/7wPRae1ZrsS1NWGKL/QlFi+s=
+	bh=a2jXwPvAVe7G5CXqyEttRbqCkWd2EXIq/viWDKUB6Pc=;
+	b=XCp9LK0s//ZL7hm/isNN9B8UaptDrz3fiQYuf9vv5lM1Ee1HW9bgZ8J/WAs/9FKeM/6Tha
+	XRyDpHfxHBd3MZB+ga0eWU8tznDSnCKvys4aJFGlA8C9HJpPmaB/7jPhVDZooE2vQl+idU
+	UQJvdiTGwBc0W4UYfieEMBYwkVt2q48=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=2P2ODwUh;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf13.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.223 as permitted sender) smtp.mailfrom=longwei27@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=+WVXZ6L1lJwDMNtPb0Fx5MDcr0JewDFS4VWbs2LS8Hw=;
-	b=2P2ODwUhtXcjGANc0sJwuDGb1UXRRBiIgLr3AyWnmBNaEZAkjboiPRyBeqNYamFjamYpVSsz3
-	wHKS7tYx7BFwzJhE5N6zNsyXtKBGWUaZT+XzHVDuf/Cboe8u+UrNzFjyQGvV6bmXy4ppU++UU48
-	mdrtxqVDr0mLkUOc87lEUsA=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jd7Qw1hQpzmV7D;
-	Mon, 30 Nov 2026 10:35:04 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id E813640578;
-	Mon, 30 Nov 2026 10:35:30 +0800 (CST)
-Received: from localhost.localdomain (10.50.159.234) by
- kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Mon, 30 Nov 2026 10:35:30 +0800
-From: Long Wei <longwei27@huawei.com>
-To: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>
-CC: <shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>, Long Wei
-	<longwei27@huawei.com>
-Subject: [PATCH v2 2/2] selftests/liveupdate: add seal-after-preserve kexec test
-Date: Mon, 30 Nov 2026 10:32:47 +0800
-Message-ID: <20261130023247.2728481-3-longwei27@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130023247.2728481-1-longwei27@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nyK73D5a;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 3E76D416D9;
+	Mon, 30 Nov 2026 02:39:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 07A861F0089C;
+	Mon, 30 Nov 2026 02:39:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796006381;
+	bh=a2jXwPvAVe7G5CXqyEttRbqCkWd2EXIq/viWDKUB6Pc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nyK73D5aNTpmrlynW9orxAOIlj9xXVYGy8XEKrp4KO3I0t4WTEYpI9xtIaZdzeSih
+	 5ZxIgsxM/CwfwjYNMo0U+HOcPG4P0+PQuOeYqNED61XGCM2mXoKbcySFDB6gyd8SSA
+	 vUM1R+DgJqkUBe0hgKkw2f/0az8NJSAiEo/5DCYxPY5/5Hd3mrx+Dj8lwC95O3PfFL
+	 sF9HjgkzyMXOVMVmQ3NBaIcgSvwFG+aFqtzlpocY6DXuVUqKZ9X1C5ghnVgE7AUwtd
+	 VRTM4ud8ZIZHy3Pv5vtgGwsAE/Aw1x0HLS5/ylgpgYqIbpredR7qD5V+JrDhuIy1Ur
+	 DdHQWpjWMIsww==
+Date: Mon, 30 Nov 2026 04:39:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <awzh6QL5y30wmTHr@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awzSm7-0rV-fR9bx@kernel.org>
 X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 78C0320002
-X-Stat-Signature: oqhqd8entc55gjwfwf77937hczwem56x
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Rspamd-Queue-Id: 6B467C000D
+X-Stat-Signature: fiyx63en7e11sj7ksoobowfm3peohy6r
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-HE-Tag: 1796006135-234745
-X-HE-Meta: U2FsdGVkX19VQ8p81Qp2pG5x6Eqam8li4z7gPsINyUUFDSWie/0jSYxz2rq7gmnHBulnmhkPPArs1JgYZt+GDEuSpeFOfGkXJ2YujPMML1+IYw4gp5JPGfn94vJyvfyZxXbJXWTTV0TVfJ3A0ugA3qFsL1nRafxOdh7pQAoca9ftM9XgtqciI9L5B7AhmHDlofhYEkAVZwdnmcaMK2kxFdCprVYwlwZWzCmcgFQPFhoWQKSIfylx5ALmX2uO9aCuMPaX9cIVwfLq7VKk+jsTY5ATl4xucd+/Yc+H0zbCC4+T7v6VCs7CkQNeDySbgP+1OsZap8uWyqyOYAQ5h5Ymj1YLG2n62KiTRiHGmr3z0lS+N7CvCHISi76Zplv8A7IR/qti8gJSDju3LiVkla9vsxP5xY9jOuReQULa/a397Ii6OYJvczzCkQZHdnEP0xBRRRMk1dSvP7VHlorObLFtdBXgxSpWTYt/RPrF++7R6Mtxpe0CxkbaoM55fz+Ynw+jd24MM+SLUvDxO+YzZNYktq+U7kg3JoUVdp96fu8+rhofQoQo4FTRMeOhbHAW3BaGzfqtC5UaYPpyQFNuyMBqSHYgo3bOAD1mzUDXios5rDYncBaw1P3eqFE7HUggP1BHbpwpbbJREbfOAHZK3mV0pl5Q4qbhkMswDob8kf4q6JAt2VSu1lo0b4tfKMPVovva406QLhCt0iLf4qePFSkphquAir8x8564zDvZzjoxXn/M2ESAh4niezKbdbkKRt/8HOmg22PA4chcffIOWpG/SIFdbvuYQDwqTaC4SRbQPtjkGS4jpWuWBV6q23siTc5WwmQgsFi48dCDAuctmgmSIHp8QSS4YZGQBwa59CopwNWDQx8tki1SX3zRKHhcRlP/KhXOKtp64S6oqeuJp7awVymBWSFWvSIymUbIFNzCSZffA5s0ekbTQe0eMfZEw34QK9eOLHEV3o4bJw6QYO6
- OLBWksWe
- tfu0qa2vtvEwBo5lUkjB1025STkIhbf7RXWnAzos7DDKgsbUNbjLtumWMtgAYy4BnvBbM2eMggMlFwntpqmqNuPUvVnsdf3F/CpwVNouOjAe7CARnMIunmOU1WJ0/Bm7ElQV6zHLHl64L44Ujfsffg9FcMOmuXYhq1pOubT25PIn3WwCb70h0gGlgR7JKEg0y9q1RfPKO4nBiNKsHryf8HyZg5Yi0SDB9AwDzoW7GLefKU/Ng4/4vZ5Ow0fmw3Yvea1h4jiJNbrFHYX3RIGBFR9US2sZ/kFBsUrIAHLgDPWlYq8fy67E5scHtyo3TMXCMtQh66HXo5f6W8vENaIeIWqzeh55AfuOskm6g8NZvsgOSUoPibI1W2/kOiHIXBTfAIILKYSaxP++6DDhz7JlUlpm21ipYKgb92hQP4zezM8d7EaJJElO1bL/t2CKQZHAWaX4V7/dsaegs5+zdbhMlinF6yQ==
+X-HE-Tag: 1796006383-660202
+X-HE-Meta: U2FsdGVkX1+tnUSWjeIC2W0YZisc9wUcQHr5w5P4Y/U19KhVzOGHh8CuUcJ+H0k4BzfRCkL/m821glTDc46TBpo0VDvJWLc9PoGW5NwcIHQKeQGEgFKuEVRylBYthwyvswzwicci5QMhSrfSqNYzHuwPIYQDy3/UmDqQMZ8RPBfHsSDcKGOELbHh0swb5gLZgmij9j4sWr86u18MgmPh93husuLuki/w98DWtSiwrtdr2ldYlZUvprVFzYt12saDSNKs6NZSQfnrGgs9z0sjuxejZQbhI44fD5zLPT7wNb808IHQjwc2Uc/QEh5dbMsjHDMGIGOEbZP31Kfr9fYMXUujHACyqlCQLOdYXp0Q80VkdmIvqM6KGFyvnZM+d4PIWZ71AOflGtqat8ijizDdThGLstvMYdgrf7cAapBJoyR7IFGwlJr1Xu9oKTnGFaKv+lxjgwlFMa5i/vI0VllAsJOl+HytxDkeOj1/VQcYpoPdjlbgFWno1ONdaTZKyUgMUQVfzfxxA8EoiW8+lEIsqpnyrzXK+LPwURW0pyp7NepvXwzGxfG6Eb+QZVKX9aF4pJ++B1DB3TGBu+H+OACSwTDS07d8zqjqT39DY82ee/jkAwhQvDB/XX83y1N4JwF1NAG8tv6JWx8XM8Jih7rAPCQyq348iturGbyaZnaKHSuzSRiqQPRP83h/Fe+H+KZsvvAg2/ShpDLC665Qx+1+wgDX95PAFCIoXFJfNdOL1WumL6FqhZkYEaPAtbadQBqUSUaj7Gkbc6HAJrQ9Q40qMkoXtZuUKzwWOPA+ADtiNCeOf2DWW3K1XuRqrUbAli6Ujp04lZiQwYciHaf1syMZWjlCDfoE0CpGqmbgGF/gDcnCEkWgSvqLyEu5quZNNP7d+9AFmSvbAvXAqapht5svk2Pv6RzKtXNtiVI8gxxXU2HSO4Er3q2A8BDTFXFxLjBEYDR35Ft904EJJK9x5fj
+ rxxZokkS
+ D1NZsm4smCURdWizGzTZesNbuHf5Gb3gWuro99wJ5UN7Kvg0ok2C629RMQRM+B59NhCGv5W9dP4yql09l/+tebO+6rdXWhzifItWO2oq+m5RFwcbowRtJP1xhXDpKc10E6mktQRHL+/9S14+ATheMSQBkULwM/AYcdO8UIMSO0NyjDxQJ+rdwdbIjr0YVpaAJfsbZvylYMGPPmH+4N/frr38gcOxsJ6aXMHXrxO+S0QsMJkKJa1HTkL5M9OgGg+VNUImwjQHTYCcNgiK4UlYRd9z5qYQ9rgHRXd5Mn4NASgXrosp2OKmnfqcstMHRFxdkXQs3g8qIDtMnD5r6cSF0AAg4PTMSjdySeCN4fxeFp4MEFu3UNK6A5F82iA+G8qlvIdNoaWaO40RkI9fykNpRGtiEWpBWoH9S7YsiJ6sOGqkyv+z29Vfj/qig6ZhQ774FlFvlSmTJz2mmEPKMb7DCBYMBP9YlriYC3+qey/QPI4tSvf/joXcyqIXUGb7hdtsD1HspCsNDmiDOBG/5ffVJW9wXqujLv9NhXUZFKaJsWwEONdsM0ACVTB2pjQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,226 +124,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add luo_seal_after_preserve, a kexec test that preserves an unsealed
-memfd, adds F_SEAL_GROW *after* the preserve (which used to be silently
-lost across the handover), and verifies after the kexec reboot that
-both the data and the seal survived.
+On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > Verify the userland_open() control object, namespace sharing,
+> > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > and userns_set_idmap() uAPI and security invariants across privileged,
+> > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 
+> 
+> At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> 
+> 	$ make
+> 	  make help                 Show this help
+> 	  make list                 List available defconfigs
+> 	  make download             Prime the download cache
+> 	  make sdk                  Build and cache SDK toolchains
+> 	  make configure            Force <BOARD> configuration
+> 	  make savedefconfig        Save minimal <BOARD> defconfig
+> 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> 	  make ssh                  Open an SSH session to <BOARD>
+> 	  make burn                 Write existing image to DEVICE (does not build)
+> 	  make clean                Remove build artifacts
+> 	  make clean-sdk            Remove cached SDK toolchains
+> 	  make lint                 Run linters
+> 
+> "userland" target builds a a hybrid ISO containing a bootc/composefs
+> based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> environment because I needed something like that for testing lockdown
+> hibernate patches.
+> 
+> Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> BOARD=tpmdd_amd64" running the kselftest:
+> 
+> 	TAP version 13
+> 	1..1
+> 	kselftest: Running tests in userland
+> 	# timeout set to 45
+> 	# selftests: userland: test_smoke.sh
+> 	# TAP version 13
+> 	# 1..17
+> 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> 	# ok 5 UserlandUapiTest.test_create_flags
+> 	# ok 6 UserlandUapiTest.test_get_nsfd
+> 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> 	# ok 13 UserlandUapiTest.test_share_nsfd
+> 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> 	ok 1 selftests: userland: test_smoke.sh
+> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> 
+> Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> 
+> Generally I plan to make it model based stochastic test with seed
+> printed at start so that failures can be replayed.
+> 
+> I've used model based testing lately very successfully in my Landstrip
+> stateless parametric agent sandbox (compatible with Anthtropic's policy
+> format): https://github.com/landstrip/landstrip
+> 
+> It feels like right way to go so that the syscall interface can be
+> actually stressed.
 
-The test creates its own memfd instead of using the
-create_and_preserve_memfd() helper because the helper creates the memfd
-without MFD_ALLOW_SEALING, which makes it unsealable forever.  It is
-registered in TEST_GEN_PROGS_EXTENDED and TEST_NAMES so it runs in the
-vmtest CI.
+It's also "crypto-ready" architecture. I.e. given that entities are
+inspired by confidential computing workloads, there's a clean staging
+phase, and that provides integration points for having cryptograhic
+measurement, if that is ever wanted. Obviously, that would be still
+non-trivial problem but architecture is doing best effort on helping
+to resolve it.
 
-Signed-off-by: Long Wei <longwei27@huawei.com>
----
- tools/testing/selftests/liveupdate/Makefile   |   1 +
- .../liveupdate/luo_seal_after_preserve.c      | 170 ++++++++++++++++++
- .../selftests/liveupdate/run-vmtests.sh       |   1 +
- 3 files changed, 172 insertions(+)
- create mode 100644 tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-
-diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-index 634211c66652..03bb09bb9867 100644
---- a/tools/testing/selftests/liveupdate/Makefile
-+++ b/tools/testing/selftests/liveupdate/Makefile
-@@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
- TEST_GEN_PROGS_EXTENDED += luo_multi_session
- TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
- TEST_GEN_PROGS_EXTENDED += luo_stress_files
-+TEST_GEN_PROGS_EXTENDED += luo_seal_after_preserve
- 
- TEST_FILES += do_kexec.sh
- 
-diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-new file mode 100644
-index 000000000000..19239a55ca37
---- /dev/null
-+++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-@@ -0,0 +1,170 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+/*
-+ * Copyright (c) 2026, Huawei.
-+ * Long Wei <longwei27@huawei.com>
-+ *
-+ * A selftest to validate that a seal added to a memfd with F_ADD_SEALS
-+ * after the memfd is preserved is transferred across a kexec reboot.
-+ *
-+ * Note: the create_and_preserve_memfd() helper cannot be used here because
-+ * it creates the memfd without MFD_ALLOW_SEALING, which makes the memfd
-+ * unsealable forever.
-+ */
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/syscall.h>
-+#include <unistd.h>
-+
-+#include <libliveupdate.h>
-+
-+#ifndef F_ADD_SEALS
-+#define F_ADD_SEALS 1033
-+#endif
-+#ifndef F_GET_SEALS
-+#define F_GET_SEALS 1034
-+#endif
-+#ifndef F_SEAL_GROW
-+#define F_SEAL_GROW 0x0004
-+#endif
-+#ifndef MFD_ALLOW_SEALING
-+#define MFD_ALLOW_SEALING 0x0002U
-+#endif
-+
-+/*
-+ * 32-bit architectures using the generic syscall table only have
-+ * __NR_fcntl64; 64-bit ones only have __NR_fcntl.
-+ */
-+#ifdef __NR_fcntl64
-+#define LUO_FCNTL_NR __NR_fcntl64
-+#else
-+#define LUO_FCNTL_NR __NR_fcntl
-+#endif
-+
-+#define STATE_SESSION_NAME "seal_after_preserve_state"
-+#define STATE_MEMFD_TOKEN  0x1000
-+
-+#define TEST_SESSION_NAME  "seal_after_preserve_session"
-+#define TEST_MEMFD_DATA    "seal-after-preserve"
-+#define TEST_MEMFD_TOKEN   0x1001
-+
-+/* Unsealed, non-empty memfd open for sealing. */
-+static int create_sealable_memfd(void)
-+{
-+	long page_size = getpagesize();
-+	void *map = MAP_FAILED;
-+	int mfd = -1, ret = -1;
-+
-+	mfd = memfd_create("seal_test", MFD_ALLOW_SEALING);
-+	if (mfd < 0)
-+		return -errno;
-+
-+	if (ftruncate(mfd, page_size)) {
-+		ret = -errno;
-+		close(mfd);
-+		return ret;
-+	}
-+
-+	map = mmap(NULL, page_size, PROT_WRITE, MAP_SHARED, mfd, 0);
-+	if (map == MAP_FAILED) {
-+		ret = -errno;
-+		close(mfd);
-+		return ret;
-+	}
-+	snprintf(map, page_size, "%s", TEST_MEMFD_DATA);
-+	munmap(map, page_size);
-+
-+	return mfd;
-+}
-+
-+/* Stage 1: Executed before the kexec reboot. */
-+static void run_stage_1(int luo_fd)
-+{
-+	int session_fd, mfd, seals;
-+
-+	ksft_print_msg("[STAGE 1] Creating state file for next stage (2)...\n");
-+	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
-+
-+	ksft_print_msg("[STAGE 1] Creating test session '%s'...\n",
-+		       TEST_SESSION_NAME);
-+	session_fd = luo_create_session(luo_fd, TEST_SESSION_NAME);
-+	if (session_fd < 0)
-+		fail_exit("luo_create_session");
-+
-+	ksft_print_msg("[STAGE 1] Preserving unsealed test memfd...\n");
-+	mfd = create_sealable_memfd();
-+	if (mfd < 0)
-+		fail_exit("create unsealed sealable memfd");
-+
-+	if (luo_session_preserve_fd(session_fd, mfd, TEST_MEMFD_TOKEN))
-+		fail_exit("preserve unsealed memfd");
-+
-+	if (syscall(LUO_FCNTL_NR, mfd, F_ADD_SEALS, F_SEAL_GROW) < 0)
-+		fail_exit("F_ADD_SEALS(F_SEAL_GROW) after preserve");
-+
-+	seals = syscall(LUO_FCNTL_NR, mfd, F_GET_SEALS, 0);
-+	if (seals < 0)
-+		fail_exit("F_GET_SEALS");
-+	if (!(seals & F_SEAL_GROW))
-+		fail_exit("F_SEAL_GROW missing (F_GET_SEALS=0x%x)", seals);
-+
-+	ksft_print_msg("[STAGE 1] F_SEAL_GROW added after preserve (seals=0x%x).\n", seals);
-+
-+	close(luo_fd);
-+	daemonize_and_wait();
-+}
-+
-+/* Stage 2: Executed after the kexec reboot. */
-+static void run_stage_2(int luo_fd, int state_session_fd)
-+{
-+	int session_fd, mfd, seals, stage;
-+
-+	ksft_print_msg("[STAGE 2] Starting post-kexec verification...\n");
-+
-+	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
-+	if (stage != 2)
-+		fail_exit("Expected stage 2, but state file contains %d", stage);
-+
-+	session_fd = luo_retrieve_session(luo_fd, TEST_SESSION_NAME);
-+	if (session_fd < 0)
-+		fail_exit("luo_retrieve_session");
-+
-+	ksft_print_msg("[STAGE 2] Restoring and verifying test memfd (token=%d)...\n",
-+		       TEST_MEMFD_TOKEN);
-+	mfd = restore_and_verify_memfd(session_fd, TEST_MEMFD_TOKEN,
-+				       TEST_MEMFD_DATA);
-+	if (mfd < 0)
-+		fail_exit("restore_and_verify_memfd for test memfd");
-+
-+	seals = syscall(LUO_FCNTL_NR, mfd, F_GET_SEALS, 0);
-+	if (seals < 0)
-+		fail_exit("F_GET_SEALS");
-+	if (!(seals & F_SEAL_GROW))
-+		fail_exit("F_SEAL_GROW silently lost across kexec (seals=0x%x, expected 0x%x)",
-+			  seals, F_SEAL_GROW);
-+
-+	ksft_print_msg("[STAGE 2] F_SEAL_GROW survived the kexec (seals=0x%x).\n", seals);
-+
-+	close(mfd);
-+
-+	if (luo_session_finish(session_fd) < 0)
-+		fail_exit("luo_session_finish for test session");
-+	close(session_fd);
-+
-+	ksft_print_msg("[STAGE 2] Finalizing state session...\n");
-+	if (luo_session_finish(state_session_fd) < 0)
-+		fail_exit("luo_session_finish for state session");
-+	close(state_session_fd);
-+
-+	ksft_print_msg("\n--- SEAL-AFTER-PRESERVE KEXEC TEST PASSED ---\n");
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	return luo_test(argc, argv, STATE_SESSION_NAME,
-+			run_stage_1, run_stage_2);
-+}
-diff --git a/tools/testing/selftests/liveupdate/run-vmtests.sh b/tools/testing/selftests/liveupdate/run-vmtests.sh
-index c3d828cfd63b..fbc853d981db 100755
---- a/tools/testing/selftests/liveupdate/run-vmtests.sh
-+++ b/tools/testing/selftests/liveupdate/run-vmtests.sh
-@@ -20,6 +20,7 @@ TEST_NAMES=(
- 	"luo_multi_session"
- 	"luo_stress_files"
- 	"luo_stress_sessions"
-+	"luo_seal_after_preserve"
- )
- 
- function usage() {
--- 
-2.43.0
-
+Br, Jarkko
 
