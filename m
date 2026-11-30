@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3869D606A685
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16E11606A325
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hh5eXM4W
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IOiVt86D
 Received: by kanga.kvack.org (Postfix)
-	id 016796B05C8; Mon, 30 Nov 2026 12:35:20 -0500 (EST)
+	id 630816B05CA; Mon, 30 Nov 2026 12:35:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F307B6B05C9; Mon, 30 Nov 2026 12:35:19 -0500 (EST)
+	id 5E1616B05CC; Mon, 30 Nov 2026 12:35:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DF86E6B05CA; Mon, 30 Nov 2026 12:35:19 -0500 (EST)
+	id 4F73C6B05CD; Mon, 30 Nov 2026 12:35:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B45216B05C8
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:35:19 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3118BC0AAC
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:35:19 +0000 (UTC)
-X-FDA: 85492486758.14.83CDEF4
-Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 218332000B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:35:16 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=hh5eXM4W;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf03.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B83D36B05CA
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:35:26 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4CAF6A7BC4
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:35:26 +0000 (UTC)
+X-FDA: 85492487052.28.4A8746D
+Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 28BCD4000A
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:35:23 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IOiVt86D;
+	spf=pass (imf11.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.164 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796060117;
-	b=zG4Vgil6HhERSD8KjktkJjdhh7nqPccoUKcYWS6qFr96wKzOLrQ+WD0T759r+kKuOrAM9p
-	QPsg7E5CBNi+Dti8QkaU44DuyDybRDJKfpIxtBo8KllGGxn43qDk8knXxxmc6T/L0HwpCF
-	9ucHWwFzsxXgO1PewDX9KuySLvXoEJo=
+	t=1796060124;
+	b=XQSXe4vreoYESYWqS24OG5xJQ0KXng/RAZSihO+Ro4OcSjrdE7g+4U/Msk2Rt1cxB3ADmK
+	gUWAkkT2CVYKIaIcc45K0eTiyzqbp+bMLnVqH4jQ+0D6iTrpL1XKboE16vl7eeqqRy5d5s
+	7BZ0vnSYRfLiv5HFt2zcq+P+GF3Wd64=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796060117;
+	s=arc-20220608; t=1796060124;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oRpgu0OAlPd9WKCVhxdNzRja5vdk3DOgt8hyzwypjQs=;
-	b=ihFzgGznKGKVqIbuRzGSyh4xAAs5rxolQbHxp4NSW/Z8BRc/KyzuPiktRXfC3j6mZulOCf
-	38Fi/m8o87r6+sQ0Uf4bHlzEhus+Qp/GUaG+5IyzbkCpDVFXOHfSPJ+KPX95xcNGyl9nEX
-	fWzzGpluz1HT2qfac9es8iTGQVNyhT4=
+	bh=AOW2VPmGGdscfP0LMhHIqZbTD8FNIQIR4q0ekjUhuAs=;
+	b=EVrj8tAMpRwbzGDUcIRBOBhuCjaGTt1jpdss2I0JlMF+KpcvdoVA4TvnZkpDplFW0VWTYi
+	S++HT1J15VL2qeDm8eWoa/brp1CWRv0ShrcoS+0ngiFhdvZgIumIhH1nAHZ5LylV5eMplQ
+	Fzyl8Rp6aT7tv2pBz1Fhz3tsgXtVKk0=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=hh5eXM4W;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf03.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IOiVt86D;
+	spf=pass (imf11.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.164 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=TsoQr9smTVjVgi2DC3FKp5HxfLzQ7wF/XfnEK4OcXWY=;
+DKIM-Signature: a=rsa-sha256; bh=9tccXtbcmhXitMZruX0znSW5iqRxMKp9w4rxnQ7nB0A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796060115; v=1; x=1796664915;
- b=hh5eXM4Wntm1LGxOZHNzABcwcHpndmG1Q2jaq3HKKU9rTIjlW9sXig2Hfe1x6BOxuAFv/+x2
- e9+wfe3BooaKDTcZknP4AqD4yIdobuMTkm9nGO4Dlp21Ol/3SdPYF3QG3Ula7tYCn2tz3ki4aIw
- dyVDBkEXL9qZtTLmhh3tnMyo=
+ t=1796060122; v=1; x=1796664922;
+ b=IOiVt86Di2H1lqjceoEubTA+fMtzVlav86llyjMD6HNfM2ikrV1X943wwyfZVN30ToaPUq7P
+ 50s2L+xNUddsBqu/jOpujFpKMbVPmUIvMhzU6t0UByQ88iSQlZ7tMixheIQvAzE7I57tohvFi2/
+ X3bEepbNQuD9KeiNuQKenI/8=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id d9aa66a63954938a;
-	Mon, 30 Nov 2026 17:35:13 +0000
-X-Mizu-Trace-ID: d9aa66a63954938a
+Received: by smtp.migadu.com with ESMTPS id 06ec0f8c036b55a1;
+	Mon, 30 Nov 2026 17:35:17 +0000
+X-Mizu-Trace-ID: 06ec0f8c036b55a1
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -75,27 +75,27 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 05/11] cgroup/freezer: test the freeze trap bit under siglock
-Date: Mon, 30 Nov 2026 09:34:19 -0800
-Message-ID: <20261130173425.4117363-6-shakeel.butt@linux.dev>
+Subject: [PATCH v2 06/11] selftests/cgroup: test cgroup.procs reads across a failed migration
+Date: Mon, 30 Nov 2026 09:34:20 -0800
+Message-ID: <20261130173425.4117363-7-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
 References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 218332000B
-X-Stat-Signature: r5mfkhnohdq34nu33ytfpweotewgkd99
 X-Rspam-User:
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 28BCD4000A
+X-Stat-Signature: rtabbjuxxxeewurjqmxc9gwie45gicgd
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796060116-13302
-X-HE-Meta: U2FsdGVkX1+Y5f6dtuaAKUG85WekVFuunw6/aeX02lf4F54ajyts6JyzWE+ZYm9ftMdibpYGOl9fPWJZvNsVMv+9KYkmEBNtkcrial2b3b0FQMPU7PnLNOjV9RRTxzPMdswqz6Od1nx6Jlwrt4T+8pNWMUOveivK7uOEbiVXtTKEXs+uzXY0pcyQcIYXHtbDk3PVqiQJXg9kfOijXPCQPiQB8yN/wr13+A5GPoshgcP7hY6btQkN/B/bxF6KnIplG16RNSSwq9UBHIMa3EWLxRG+ltBZk9TtLkXZFEOXs1FzufZ5jJUgvTLCSq6H4C5QDJTcXeg5E2dTmNtPw4vwQcIpIX/Ps8Oqa3zwbcxZWYEo6lZ/Ctlwnw01xKRpQ5hHhjS8+jtAvNrhP5kfk4Oi4a0Hq+EW95lOCfIq3Y8+1CRyVhlGLEi1sjwX04Qt0al34N+9mMWhd3rQyJuswKxS3cBxeEGvndg/40j/1Pl5Kzn4eCXm0v/IZOxQEmeTFdGPnr8JbpYcmWjLcDjOq9lJVI3UakQ6hz0l3AStza1WugieydKx4ghV/0jPjDPWEFPj2kgIosipyeKqMXVDu4rywxyHBmIzM3RcVrgACi4DmUxGlfYkX+FtAW9JpO4xxmwzO/jctQ2EFFUnLv6fo5D8EkTFG5rjl85NwM0StGhvlPTlLcFK/ZaCjXn1YmB1v9kQfonHzXPSOt0De2VU/dFSt3BzHwDzhjCEBXdV1rPsYyvt2eLwCni7QQrHpkYRz/APNdkGx6G0hGeHTRpJ9Ie/X89g0dGLLsj8h4cjJXzDcVJnyUINR4a65FXqmBZjD6AvJ0LdTUwAu6r3LGmiSy+ShsELoPydpA+p9hOZaNWVwA5D4SYDvZbpgSXus/+dNUrv+hr6ANgXAHHSpRVrCzrIUPVsJqW10mYkd4Kl3Kyswh/VB5NU3yNIC86/oMVBTVKWlWp4t9qB+EPL29Xr5z1
- oJPa5iKG
- EupZe47C7szjBBHXdfRjpzVjf2QOUW8sVhyFt6bJhl795te8EGholYOY1XpM/3ZVZFVlzeCoowdnfyOXOXxzP+F03V57Q9Pe7+AuFsL3A5rXXKLbV04mo0I6bT8E/dHL2bykpQCQGnUu0uj2VWdkIsvpJxrR3KPx9KknApYfQNZ22ovu4RZCVh0I0IjxxmBTDJT9Zgn5RajB3S/aWKC3OkmIRwzEBfZvYdSShl5jndi/MkJqj0XX/XytJdh0sHBo6ml9lf6/PcXQ2ZxRuJMmwfwiPG4Yw2JsnASCntzjOIPRp0QdUSGdRBvHdpZqU7XoQKVSIxsztHxwIuxP1iXECIaHC2+CRkLpKQrjovT51K7y6JzRUhCMVyRo6A7Zpqhe94l+ffYzormsBDqfz09HL0Wqfg60OO95JHbj0wFWr7fauX41DMejcqlaQMXmzAY12AFRC
+X-HE-Tag: 1796060123-955498
+X-HE-Meta: U2FsdGVkX1/Uo5q07PP6qrgjahWMcTBcYkJpWPw2SpNTRqQlYMCxeSkFQ9KHt67h1c6H4dgLyouFVBc4MbdH0PzMh7vxmVUQ88oMRdb2e2UmEtwJ1uxKqiLUPNkf7iSBkpQeMCkqcGSi+JU2Z6YQxxmWNZrJ5VdUJi/qLI8s8d54Z9XuPXIKd1UorRDHxPiS7pDnXIiFAr1kig6OkAk24F1EgfTehWRa7unDOe/rKDNflOiAg9RC+k0BfBwGNJcwsBGDY9ZQBGhqTRtHmL9RLi3vb5HI7QMtV7X365LvJ8IBsLb15kXWj/rh8thcWhXzhrEKb1i0FDrcBXTjB9RHy/A6wv7AKEU+ZrGanFCqSgqSguS+IuwbAAcYQxhA4IJfEjT41LiZlgpuFL+W5abnLlvwsRfWxp05+zsEhWiHf0aMT6fVlZfK65ZHmplnNPynwUfcxbOJVZJjDrdImcRF/tS182IWgwt/WxVTQ82kVVRmV34nCnwyn3bDOJxjDh/XH5GKpq7/AJJHTYDlrdAsIbI5BnyQxJ7yb2hiC6bGGa68XbhEtAGPOJdgBSjktXGNgaNfynDAguVuFWQK3CDr9vcNfQ0MRUoGcTczLpdnDtUE5TpraDSVhaOA8DQvlw31fmLjpSD7AqneEv5hiqrUgZ2/MmFLBuNV0MWBRxwRhmbGPfdirNECoSUSm1wX1ND8kHWh80Y978783wHd9Xue17zWX9UvoDHL9Z3Tn4nvT0mrm9AX3dVi5irSFh1pVFVBVLvCDajWDBF3xEKS2jIicBWlLxWGIJK1pKtxyuvg6kE3DoH6aQQIT3vFhI7uNH0mGpharZn67xk+J1TjEtoUTHRepkTObZYQ8VwziP9vKp3P1qYcxzkgMMIeuM2/Eme16zr8aUZVroaev7HhLSvtWR1mZNKmm0bl33Fx1BekFqSbU1kvPLokHmhk/As3FzUzxD09+79yXVd9CpaAZRP
+ cfUvjrls
+ JMH/JoNIpeblueeIPUkBM0aNLs2Rfy3LGIlbgRJL9LvM5YNmNUbLfY3XCVl5u4lyaqndqiN2IcI2op4rsuxB7mN3rDCuYtLhyXo2SJcvzcbrd1FCHPQ/HWVPdp1BNZdT5iVmTwXD/o2D646KopSElyFPWCP7r3rzmKmbVHLO4JwyQIMEmYAE3H8hYtZXCy7bMv9cg/Yx+yEcduRnMFiOmkFox3XiNo0Pv2NeY5m5/NzEQbadFeQJ8MCwFcj89AWxy2PGChEIn9kNr40MUR3hMDXSiVCC1YFd/FxFp4ll7dd6YMyqKXEkswPQkzYv4JcoAIDUTWSmyEHZtpWV20r7TqebfhnVROSr3sBSCARZ2CQSIyGn5P0PMQRhElZD3nminr8dkQU9O86oZIVDg2oMNyWnPrGb34zqqcdHYSZLr6Oi2CH6IGondEHY28vMdW6wv/TS7
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,48 +104,203 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a task leaves the frozen state while its cgroup is still freezing,
-for example a vfork parent, cgroup_leave_frozen() sets JOBCTL_TRAP_FREEZE
-and TIF_SIGPENDING so that the task traps again. It tests
-JOBCTL_TRAP_FREEZE without siglock.
+cgroup.procs keeps its task iterator between reads. A failed migration
+used to make the iterator skip the last process of a css_set.
 
-cgroup_freeze_task() sets that bit and then TIF_SIGPENDING, both under
-siglock. If the task sees only the first store, it can return to user
-space while it is counted as frozen, until the wakeup kick arrives. Take
-siglock before the test. The window is a few instructions wide, and this
-was not reproduced.
+Read one byte of cgroup.procs, so that the iterator waits on the last of
+three processes. Then fail a migration of that process, and check that
+the rest of the read still lists it. cpuset makes the migration fail: a
+partition with one CPU gives that CPU to a child partition, which leaves
+its other child without CPUs. The test is skipped if this can't be set
+up.
 
-Fixes: cb2c4cd87874 ("cgroup: prevent spurious transition into non-frozen state")
+The test fails without "cgroup: don't lose a task in css_task_iter when
+a migration fails".
+
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- kernel/cgroup/freezer.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ tools/testing/selftests/cgroup/test_core.c | 154 +++++++++++++++++++++
+ 1 file changed, 154 insertions(+)
 
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index a85f8897ffa2..b905df5e416b 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -127,10 +127,17 @@ void cgroup_leave_frozen(bool always_leave)
- 		cgroup_update_frozen(cgrp);
- 		WARN_ON_ONCE(!current->frozen);
- 		current->frozen = false;
--	} else if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+	} else {
-+		/*
-+		 * Test the trap bit under siglock: cgroup_freeze_task() sets it
-+		 * before signal_wake_up() sets TIF_SIGPENDING, and a vfork
-+		 * parent returns to user space right after this.
-+		 */
- 		spin_lock(&current->sighand->siglock);
--		current->jobctl |= JOBCTL_TRAP_FREEZE;
--		set_thread_flag(TIF_SIGPENDING);
-+		if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+			current->jobctl |= JOBCTL_TRAP_FREEZE;
-+			set_thread_flag(TIF_SIGPENDING);
+diff --git a/tools/testing/selftests/cgroup/test_core.c b/tools/testing/selftests/cgroup/test_core.c
+index 53592bf309fa..01c268672d6d 100644
+--- a/tools/testing/selftests/cgroup/test_core.c
++++ b/tools/testing/selftests/cgroup/test_core.c
+@@ -9,6 +9,7 @@
+ #include <sys/stat.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
++#include <ctype.h>
+ #include <dirent.h>
+ #include <fcntl.h>
+ #include <sched.h>
+@@ -739,6 +740,158 @@ static int test_cgcore_thread_migration(const char *root)
+ 	return ret;
+ }
+ 
++/* Return the highest CPU number in a cpu list like "0-3,8-11", or -1. */
++static int cpulist_last(const char *list)
++{
++	const char *p = list + strlen(list);
++
++	while (p > list && !isdigit(p[-1]))
++		p--;
++	while (p > list && isdigit(p[-1]))
++		p--;
++	return isdigit(*p) ? atoi(p) : -1;
++}
++
++/* Is @pid on a line of its own in @buf? */
++static bool pid_listed(const char *buf, pid_t pid)
++{
++	const char *p = buf;
++	char *end;
++
++	while (*p) {
++		if (strtol(p, &end, 10) == pid && end != p && *end == '\n')
++			return true;
++		p = strchr(p, '\n');
++		if (!p)
++			break;
++		p++;
++	}
++	return false;
++}
++
++/*
++ * A migration that fails must not make a cgroup.procs reader miss a process.
++ *
++ * cgroup.procs keeps its task iterator between reads.  Read one byte, so that
++ * the iterator waits on the last process, then fail a migration of that
++ * process: cpuset refuses tasks for a cgroup without CPUs.  The process never
++ * left the cgroup, so the rest of the read must list it.
++ */
++static int test_cgcore_procs_failed_migration(const char *root)
++{
++	char *parent = NULL, *full = NULL, *empty = NULL, *cg = NULL;
++	char cpus[256], cpu[16], buf[4096];
++	bool cpuset_enabled = false;
++	pid_t pids[3] = { 0 };
++	int ret = KSFT_FAIL;
++	int fd = -1, i, last;
++	ssize_t len, n;
++
++	if (cg_test_v1_named)
++		return KSFT_SKIP;
++
++	parent = cg_name(root, "cg_test_fail");
++	full = cg_name(root, "cg_test_fail/full");
++	empty = cg_name(root, "cg_test_fail/empty");
++	cg = cg_name(root, "cg_test_src");
++	if (!parent || !full || !empty || !cg)
++		goto cleanup;
++
++	/*
++	 * Make "empty" a cgroup without CPUs: "parent" is a partition with one
++	 * CPU, and its child partition "full" takes that CPU.
++	 */
++	ret = KSFT_SKIP;
++	if (cg_read_strstr(root, "cgroup.subtree_control", "cpuset")) {
++		if (cg_write(root, "cgroup.subtree_control", "+cpuset"))
++			goto cleanup;
++		cpuset_enabled = true;
++	}
++	if (cg_read(root, "cpuset.cpus.effective", cpus, sizeof(cpus)))
++		goto cleanup;
++	last = cpulist_last(cpus);
++	if (last <= 0)
++		goto cleanup;
++	snprintf(cpu, sizeof(cpu), "%d", last);
++
++	if (cg_create(parent) || cg_write(parent, "cpuset.cpus", cpu) ||
++	    cg_write(parent, "cpuset.cpus.partition", "root") ||
++	    cg_read_strcmp(parent, "cpuset.cpus.partition", "root\n") ||
++	    cg_write(parent, "cgroup.subtree_control", "+cpuset") ||
++	    cg_create(full) || cg_write(full, "cpuset.cpus", cpu) ||
++	    cg_write(full, "cpuset.cpus.partition", "root") ||
++	    cg_read_strcmp(full, "cpuset.cpus.partition", "root\n") ||
++	    cg_create(empty) ||
++	    cg_read_strcmp(empty, "cpuset.cpus.effective", "\n"))
++		goto cleanup;
++
++	ret = KSFT_FAIL;
++	if (cg_create(cg))
++		goto cleanup;
++
++	/* Move the processes in one by one, so that they are listed in order. */
++	for (i = 0; i < 3; i++) {
++		pids[i] = fork();
++		if (pids[i] < 0)
++			goto cleanup;
++		if (!pids[i]) {
++			while (1)
++				pause();
 +		}
- 		spin_unlock(&current->sighand->siglock);
- 	}
- 	spin_unlock_irq(&css_set_lock);
++		if (cg_enter(cg, pids[i]))
++			goto cleanup;
++	}
++
++	/* Without a failing migration there is nothing to test. */
++	if (cg_enter(empty, pids[2]) != -ENOSPC) {
++		ret = KSFT_SKIP;
++		goto cleanup;
++	}
++
++	fd = cg_open(cg, "cgroup.procs", O_RDONLY);
++	if (fd < 0)
++		goto cleanup;
++	if (read(fd, buf, 1) != 1)
++		goto cleanup;
++	len = 1;
++
++	if (cg_enter(empty, pids[2]) != -ENOSPC)
++		goto cleanup;
++
++	while ((n = read(fd, buf + len, sizeof(buf) - 1 - len)) > 0)
++		len += n;
++	if (n < 0)
++		goto cleanup;
++	buf[len] = '\0';
++
++	for (i = 0; i < 3; i++)
++		if (!pid_listed(buf, pids[i]))
++			goto cleanup;
++
++	ret = KSFT_PASS;
++
++cleanup:
++	if (fd >= 0)
++		close(fd);
++	for (i = 0; i < 3; i++) {
++		if (pids[i] > 0) {
++			kill(pids[i], SIGKILL);
++			waitpid(pids[i], NULL, 0);
++		}
++	}
++	cg_destroy(cg);
++	cg_destroy(empty);
++	cg_destroy(full);
++	cg_destroy(parent);
++	if (cpuset_enabled)
++		cg_write(root, "cgroup.subtree_control", "-cpuset");
++	free(cg);
++	free(empty);
++	free(full);
++	free(parent);
++	return ret;
++}
++
+ /*
+  * cgroup migration permission check should be performed based on the
+  * credentials at the time of open instead of write.
+@@ -941,6 +1094,7 @@ struct corecg_test {
+ 	T(test_cgcore_populated),
+ 	T(test_cgcore_proc_migration),
+ 	T(test_cgcore_thread_migration),
++	T(test_cgcore_procs_failed_migration),
+ 	T(test_cgcore_destroy),
+ 	T(test_cgcore_lesser_euid_open),
+ 	T(test_cgcore_lesser_ns_open),
 -- 
 2.53.1-Meta
 
