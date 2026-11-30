@@ -1,84 +1,84 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88AA3606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3A62606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ihai4xMf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HL8c1d
 Received: by kanga.kvack.org (Postfix)
-	id AC3A66B05C0; Mon, 30 Nov 2026 11:09:48 -0500 (EST)
+	id E6F9F6B05C2; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A74026B05C1; Mon, 30 Nov 2026 11:09:48 -0500 (EST)
+	id E1F886B05C3; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 962796B05C2; Mon, 30 Nov 2026 11:09:48 -0500 (EST)
+	id CE89A6B05C4; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2C56E6B05C0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:09:47 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 92EBF40AFB
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:09:47 +0000 (UTC)
-X-FDA: 85492271214.24.6B4299B
+	by kanga.kvack.org (Postfix) with ESMTP id 5DE8D6B05C2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:10:50 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id ECEDA1A0A62
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:49 +0000 (UTC)
+X-FDA: 85492273818.04.9A8BBB2
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 8EE9D140009
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:09:45 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ihai4xMf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id E930240004
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A+HL8c1d;
+	spf=pass (imf27.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796054985;
-	b=YSbNn9GZJDyzLLx1oXYDfj4Kp2qj7DEKIAs0abzorR/030qp8kPT+XpnAl9W+yV+7bi1cv
-	n4yrv7xGVyNOn90sMujtwI2wdvprHzYlyI5eLsyz6nHrgLl89vWvCBGEtidNEE+5SbvBsm
-	USmaXNGB1olOLJ7top7fA64hXgbDCSQ=
+	t=1796055047;
+	b=BImfG/kqZy69RS/RnwGf1mnatzx+mMuGBtpjQ8zlKA+gSKz+9ddcf8ARBFPV8Anf7OFFW8
+	zwh6OUYZtYorl2w4/p28ojkvP+3bQF8sJVUf5MLefbfFuuQCktkN+QSrN8RL3lpjvBnLez
+	A1d7iHcDXQVPO+hWxtlLd4YkDLYCF9M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796054985;
+	s=arc-20220608; t=1796055047;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8MO4qtXkR0JX57RA3ECj1zOCJBsZx4iwtUYk83f0ynA=;
-	b=ynC2V398YWvVIl6C4nAn7vnrg9XQnZHPSFvAU1hADsy3VNu96qPmnXY1gErnWdz6lR9aww
-	PYfIJMoO97wJ3YQ2yOFBFJiEusA8pscNp1Ao5A03THFPaaFrieN02PEBDvMBhvrUa1CJsE
-	0I8dqdF/CyE+4S8o0jrZWxLHAew7Fyg=
+	bh=BgGc00PAYQ1DB09Ha2WfTebYYTt6oGnU7wIGDEjinlk=;
+	b=QjyRZjDXBOxzWhti3ddl8nELnljWIZ8EOLRLKOJVf2D3T+ULsq3DeH1esEOfWrAs3hk7lL
+	lbVy6pBbgqoaHgJ+qmP/Yr4LgfXX+0p1HOvwF7u3uV+HzctgWZsZXZUvITiGGL10np+geS
+	SdmKMwKaLSuvPDPpTwYXiuuXZVglkzw=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ihai4xMf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=A+HL8c1d;
+	spf=pass (imf27.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AB1D74476A
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:09:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F5031F00897
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:09:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 200AA44180
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7F01F00929
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:10:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054984;
-	bh=8MO4qtXkR0JX57RA3ECj1zOCJBsZx4iwtUYk83f0ynA=;
+	s=k20260515; t=1796055045;
+	bh=BgGc00PAYQ1DB09Ha2WfTebYYTt6oGnU7wIGDEjinlk=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Ihai4xMfCoXRrJZhF6DAjbNWUS67jgncQgR3PsQ07LZd9osKXdRiZRWsjr4ynDCi6
-	 2VCxnu4To3RE7YjbLLu7I7Sh9OqllEiW1p3CqOq0vxqu+MXRg7pmjW42lch9ChkYxS
-	 UH463eHS8bIE/G+k3BNVkIdNFgviZyn/JQ6WfATluo617SNtfR3XrpZE2wPgbX0brt
-	 HqR9rlwWmuojzYI0zxhq5rsHY6QjLP/I/a03wmabrchNdgK4GMohT6bpiKxkZmSE0b
-	 UMqLbuulBRLmSO++wczH67iblUNSbdy3BAIML/E2M9j7JBcQ3eEVIhR6YliLIARktX
-	 2pnq3DS4pALJQ==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5188e17487so765848066b.2
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:09:44 -0800 (PST)
-X-Gm-Message-State: APuU4Z+C/J9fVFfbwH6Wtu2XIJUTceSET1fO7xFIT7++qKDEU2q7XVrA
-	JM2u7zHQAWoubnzupK0FcWY20/8s0S6cAxpwAHCZ6Bd62SR0AMvEqu9itOn67SkfXyaTQgQJ9fC
-	04j1GD177ZJCFO4R5IBDG+13hNLAOOar2KceBrlWZjg==
-X-Received: by 2002:a17:907:3d10:b0:c2e:3a72:ffbd with SMTP id
- a640c23a62f3a-c513ac8d785mr2798393466b.41.1796054982974; Mon, 30 Nov 2026
- 08:09:42 -0800 (PST)
+	b=A+HL8c1dy4ZYK2p3PmWGyGyC8FPJmP9MmE1vEFMUc6BbF2Yf7kZhBU9koFG0uSpb0
+	 kpN2cW33HkwHevxG0kuqpZsPn/x1ov8/HIfThZgV2wyxO3uoMQBj8hkcUD97yOjgl7
+	 Coj4W0DHkuoN2cfPGwmb/Kc77lpF36CDt0E0xS6XjKoI0RIxK7KeBWieCB5K4gSYno
+	 3/oKpu8njT9GPMhMp6WpeMS9888qZKchp9kpUqziUTWL392O2cBU0VnxlY3hCNM8S1
+	 MhBqHSo3iirLlFajP8UIPUxbo46tk0JfyoUdZH5KCPuaf49O2+cH8xMGVMCdzVLNUV
+	 +o6GwnH51U4Xw==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c506a231b88so1409252166b.3
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:10:45 -0800 (PST)
+X-Gm-Message-State: APuU4Z+fmLbZ0qbYNhrDcZW29MCzfzj4RqZdEmdUXEF1qE4SoEqFhP4C
+	VP8ONj2Cm7JgvDvoUYCh5QQcpR+kAFgICAgAuwePey1irEirtl75kPr2KUMbEC4koARpet3ZmSs
+	O7uNGa4nnH7xrJBqo5FmCDWU/synPu2bR2nLdtkLDNQ==
+X-Received: by 2002:a17:907:d48c:b0:c51:bcdc:15ba with SMTP id
+ a640c23a62f3a-c51bcdc16d2mr1248876766b.43.1796055044475; Mon, 30 Nov 2026
+ 08:10:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <31eee155bb6d4100e78a071cc101b6afd48feb17.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <31eee155bb6d4100e78a071cc101b6afd48feb17.1795439990.git.lianux.mm@gmail.com>
+References: <cover.1795439990.git.lianux.mm@gmail.com> <939710bc5e908b4e30d86aecacfca0524ef11d6e.1795439990.git.lianux.mm@gmail.com>
+In-Reply-To: <939710bc5e908b4e30d86aecacfca0524ef11d6e.1795439990.git.lianux.mm@gmail.com>
 From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:09:30 -0800
-X-Gmail-Original-Message-ID: <CACePvbV=CFMZ0T47nQr7+c=CNMC2U2ugGEr2KTEQGD_FauejFg@mail.gmail.com>
-X-Gm-Features: Aa3M54oi0H-A7nt_gyRNQsUTibk6diTEIjfYgCyNWXoFsHZfnylXhO7Qn-IepdQ
-Message-ID: <CACePvbV=CFMZ0T47nQr7+c=CNMC2U2ugGEr2KTEQGD_FauejFg@mail.gmail.com>
-Subject: Re: [PATCH v5 14/19] mm/swap: drop swap active plist
+Date: Mon, 30 Nov 2026 08:10:32 -0800
+X-Gmail-Original-Message-ID: <CACePvbWPEbNZFJiph670Vqr7ZfEqFitg5O=9ZcRk+=2yz9jm9g@mail.gmail.com>
+X-Gm-Features: Aa3M54qSU8JY7kd9PpgNqAZKJpgli6l0atzp5sfjHZWesBoJoW7m67H-Ivngrm4
+Message-ID: <CACePvbWPEbNZFJiph670Vqr7ZfEqFitg5O=9ZcRk+=2yz9jm9g@mail.gmail.com>
+Subject: Re: [PATCH v5 15/19] lib/plist.c: remove requeue function
 To: Lian Wang <lianux.mm@gmail.com>
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
@@ -90,17 +90,17 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Stat-Signature: 1ucn6zdyatxisfdb4z1khrr786rhji1t
-X-Rspamd-Queue-Id: 8EE9D140009
-X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: E930240004
+X-Stat-Signature: 8xsfd657txcgqymoyjmxyoftqw1mhb5m
+X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796054985-986478
-X-HE-Meta: U2FsdGVkX1+g/Y2Kzayb2CkQ1re2wiDG72JAkmkcEVvO+VqIeFh+9bUyxZQqC8+T3vhLeFAA2YvOwie6xswVLn9EF+fQTCbiqeYXkMH7VBxbFfFgX2PdD8IGQ8GderAKphy5c2mYIMK3L5zo0aEheDR4+O02TLOL+RIrLJJr9FcnhXIS+Sy6lPFceDwE+qi8ymg1uLKuuozOiQPqSJyQsFg/nKklHGdU+ddQBzaKS9/STUM82yiKcVZ79X9CVERaHVNBYTtF7SUNJ9/d+hibmPR0hvcMHPnY7gdmAqWWhkl9eF2+R70lACXEZPPWdd6HXaVfHiMzgBiny1Xdg0AkSJDPe4kWDCzqKHyGYNvrP1eq9yhWe9Q6W9wBOCxrggQbL2AaTWKDTEFdARULGWnwF8kAoAKw4BT9IumHuQXYRLV9t/Nw2ZGb4JShN6audnGI+oVfP488AQrjIx7mY0prOkeIpGTzTlmlTo9r6aOPGCPHr6lsMGdth0QGtWbC8gQobwM22HNn+Tp1HHvZY6So+XwHlI9xxCa3WmynEaP7BdHesTni+Phy1kN1hpNuLMlY4dJbQSLciYwou2GsxA3Cw7vIBzUcCeaW/FSELfv0UYyjGvZqZ8OPmeMpC0qhhN20BANd+7jjbgjnC6faqPQAHZU6qMgxeFh31+jjKK0iC+Rw09fY9aeQMbdnk4ryUdB0rOPGH96rgGFn4PALCJZP9JcPVcnOHJQuNL8I3R9bzB26IIG/7aXI0xAklR3NLfEdbQMoaT1dp4n9URFS0EWLsrqsPzUPq1W1V+k4BWBOLkWyzD4z6THAenf/PlTuV6gkPbEb61iJ1Zx5wxmREHxisLYjhnuf/0EfhNAic3WnhneWhEvwDcIjwgxDJ6xS2Vxx3gqhPjMzdsM3tl21XggUJVpOnQAuxEBMIDl8ZgulGKx38W2veKmG+1/iC2OnnKPL44eslNCkKed4+sMOox4
- z/4icVcN
- q5WkD4rQ37JdK/M5q4SaOXCtM3nF/0O74yVzrpGdUdCdLZEZpGIE+JGxL8brdqxflFYo2UuvfEboDXwLEzXRQUDka1KcAie1g4cxJWud363c711hCfY4xffXFlmjJpsQe0Jyov3by6P0EPlfZuqaQNR5SCc0TRI943DNQhccEdZlt1H8mcxawGKn9Ppa70wvsrQNqpwQZaPpZjyeELl/ly6vSUyXLpJdvxyqtEOP1D+0Pallhm8/w/Pi4IhvGF8MGQZD3Zx018jaD5FvW/eio1iohSXY8X4xSg8d/0aQj80/I2fS5bC/G37yog/TLDhd/IqZfWj5X+ZEvQaY141Rnt1TOLd1Jka4byIPg5065cyGfo+A85d1F6WUexNFyc5C4DDZEAZcvwR7pdeiqn58hdbq1r/bT5meUeA/HJ1oTcknhxj32DFqUPKsoW0OGJXm5cETvbiZ7R5ucboUSd5NWKNTv0oZ+xxYxLaN8sTnU4aV1R2YSDu9Ezp1vtlNYkxPZysJnxaCbHZvqC9nUS4VlmU3OChK1DrhxGFK/4arLeRt4sLXiJ1JPtzhINKD/ymPJtH+RWX0dB56NPtsuIrP9QNMOMb7dKvN98AA0SPeYHGJLm1RCKiXZGUAn/peCCfr37IDV
+X-HE-Tag: 1796055046-271704
+X-HE-Meta: U2FsdGVkX19GhEO0v8Nsvc/f8tBmk6ehAHi04q7AuGivYXY3S0Ho7Ksa4rQPOLqiEvm/volanCOdRnGmLFU1RgoWb6+K3ACm4ZT1eUXxZuLGmynQTO1sCfU3faAWwx9L25ismgfhGwmawZunyznyvcOqkebHD8HcH8rrdUU7+JAD/qv5PB/4MAYHr6HNWLm5ij+X03mG0SRtcVThqtuekGfwJCbefUg0OMGGahnY7ImiTKf+NxFaW70ijWGvoQKuPpBoGWjd7Sqn+e/5W26deF10bdtbnyi2vVkb7zVGg1iDgAxZrbM+obGr6uXw4VFDrgnjdQ6vV3COK+pGW4kUyWFf0IABSuvU/yhqrjit61XGkUdHspnDaUJ0EX2wxstiARkjaKc/aH0zcdqt5rcuYn75ooTrnXgrfQTrqGHDytriqov5qCOVtwO5WeIZ7pWBT4624LIjkbo/y0f9QMqU+Gg93ovc36K29bgPMt7ifaX82fDmiYyw1dDBfgPIi4sJgwqRvNcHv5WHxSJyU3A54lMP5sm5JSrq/xWfOc3T25IoEkqs1BLoYfwd7QxAORU2rpqDif42iHmcBSVNWjOczMli7lQHfo7eO79nyGzqjorK2NgoIIjQ8n6AGMQ46hyLyr/anORJecRRdRHslcoXRYkPJqB+o9Oget3sF3T66HIblAUoD8NwFitYoA3UWxJemLKNZSIWbWXDtj2QEzMSSYfKH1NYIB4e6jiOyrU4m9bgYkamhIVbGYUqZHrczdfHluXbZCoTFmw3GtgWrfJfvS8PpBnIV+ZULSbIFhJ7bXY0deVY3IzXiD21UdkDBwxe0sL2jfy7YJf+yKrNDPBdSYVK0XzI4/0BP7DE9DkVli/gnGoKBi9krRbCQ+1uGpFETeUa+3OIhw3uE0UeHXKjiNlYbz3mLV27zPOYQzpRtAugyDVbM/BTNo2UgzhxQf+hGblijrIeXfcRtZCQgO7
+ vPx8onKd
+ tQTcSlmHwcWkbfMhmLx0UqGXkHy7W79OSKfVq1CEFxHbczNalAG1YBJORRSRt0cl7LllSjDXQNijEiJI2kn/ILkZ32cj6/5LlAoKgYpXYM6JwK+rF3reD/PgukEGh4GKdLdpFBdFbahvtgSLGQK28bicLHz9JLKAkvUx6ozOgPUYrxalcLr90BQKtVKjj6na3NEUobzANCpP8PKZiGP0X1tCEeKTVetwl3GqxJdfIKXUKjxkkaatkE+4SKoYSxOGnxwS7TM2iLfAMdaYvahtdzTNujqbIjvw3jDjY1GlvgisaJ+POw9jgkIJ0cBEr30ZJ3/nEVpKL4SrbZFGkEgPoADQXcmVsHrYyS/5CAoATBfrg3aW9ZmH4mpGFykNFMbghAqCg/F1N+1N0zfzDFt2p2w8LXTqCkNdKXqGa/6v+veoFRhBfzAsaQICsaRZsI6mhOKWatpnOxehoCjIoC792JLu4nhCdrM7TNiX5fKSqv6hR9ZTRBsUlL/9TQHiCL+kltpkzK9xCfYkmW+eSrjALfBFGO2flCM+BijYoXODCCqLhV2H/vX4ipvPcBMgIXqoWQTh5EUjuZMGXH9IhXBzQOt42juL8j/KrlDwsAnk8K5L3WvIY5dOYLthfun2nQl3m0KImibC8kB6naKsGhF4m56vqhA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,192 +114,136 @@ te:
 >
 > From: Kairui Song <kasong@tencent.com>
 >
-> Remove swap_active_head and the associated plist_node. Device identity
-> lookups can use the writable swap_info iterator without ordering.
->
-> Keep priority ordering for the block-cgroup swap throttle target by
-> walking the priority queue under the topology reader. Choose the first
-> unmasked, writable, non-offlist device with a backing block device.
-> Check OFFLIST as well as the pointer tag because full transitions can
-> temporarily leave an unmasked entry, and keep the explicit WRITEOK
-> check. The disable transition already publishes its mask before
-> releasing the topology writer.
->
-> This read-only lookup does not consume per-CPU allocation quotas or
-> change retry cursors. It avoids making the throttle disk depend on
-> swapon's swap-type assignment order when devices have different
-> priorities.
+> Now the last user of plist requeue is gone, this function can be
+> removed.
 >
 > Signed-off-by: Kairui Song <kasong@tencent.com>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 > Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
->  include/linux/swap.h |  1 -
->  mm/swapfile.c        | 60 +++++++++++++++++++++++---------------------
->  2 files changed, 32 insertions(+), 29 deletions(-)
->
-> diff --git a/include/linux/swap.h b/include/linux/swap.h
-> index d31f3f023d36..ce8a800751ca 100644
-> --- a/include/linux/swap.h
-> +++ b/include/linux/swap.h
-> @@ -263,7 +263,6 @@ struct swap_info_struct {
->         struct percpu_ref users;        /* indicate and keep swap device =
-valid. */
->         unsigned long   flags;          /* SWP_USED etc: see above */
->         signed short    prio;           /* swap priority of this type */
-> -       struct plist_node list;         /* entry in swap_active_head */
->         signed char     type;           /* strange name for an index */
->         unsigned int    max;            /* size of this swap device */
->         struct swap_cluster_info *cluster_info; /* array, one entry per c=
-luster */
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index d28dd10c92cc..7d932035c961 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -42,7 +42,6 @@
->  #include <linux/completion.h>
->  #include <linux/suspend.h>
->  #include <linux/zswap.h>
-> -#include <linux/plist.h>
->
->  #include <asm/tlbflush.h>
->  #include <linux/leafops.h>
-> @@ -91,12 +90,6 @@ bool swap_migration_ad_supported;
->  static const char Bad_file[] =3D "Bad swap file entry ";
->  static const char Bad_offset[] =3D "Bad swap offset entry ";
->
-> -/*
-> - * all active swap_info_structs
-> - * protected with swapon_rwsem, and ordered by priority.
-> - */
-> -static PLIST_HEAD(swap_active_head);
-> -
->  static inline struct swap_info_struct *__swap_iter(int *i, unsigned long=
- flag)
->  {
->         lockdep_assert_held(&swapon_rwsem);
-> @@ -3533,7 +3526,6 @@ static void __swap_device_enable(struct swap_info_s=
-truct *si)
->         spin_unlock(&si->lock);
->         atomic_long_add(si->pages, &nr_swap_pages);
->         total_swap_pages +=3D si->pages;
-> -       plist_add(&si->list, &swap_active_head);
->         add_to_avail_list(si);
->  }
->
-> @@ -3553,9 +3545,8 @@ static int swap_device_disable(struct address_space=
- *mapping,
->         int err =3D -EINVAL;
->
->         percpu_down_write(&swapon_rwsem);
-> -       plist_for_each_entry(si, &swap_active_head, list) {
-> -               if ((si->flags & SWP_WRITEOK) &&
-> -                   si->swap_file->f_mapping =3D=3D mapping) {
-> +       for_each_avail_swap(si) {
-> +               if (si->swap_file->f_mapping =3D=3D mapping) {
->                         err =3D 0;
->                         break;
->                 }
-> @@ -3581,8 +3572,6 @@ static int swap_device_disable(struct address_space=
- *mapping,
->         spin_lock(&si->lock);
->         del_from_avail_list(si, true);
->         spin_unlock(&si->lock);
-> -
-> -       plist_del(&si->list, &swap_active_head);
->         total_swap_pages -=3D si->pages;
->         atomic_long_sub(si->pages, &nr_swap_pages);
->
-> @@ -3907,7 +3896,6 @@ static struct swap_info_struct *alloc_swap_info(voi=
-d)
->                  */
->         }
->         p->swap_extent_root =3D RB_ROOT;
-> -       plist_node_init(&p->list, 0);
->         p->flags =3D SWP_USED;
->         percpu_up_write(&swapon_rwsem);
->         if (defer) {
-> @@ -4317,12 +4305,7 @@ SYSCALL_DEFINE2(swapon, const char __user *, speci=
-alfile, int, swap_flags)
->         if (swap_flags & SWAP_FLAG_PREFER)
->                 prio =3D swap_flags & SWAP_FLAG_PRIO_MASK;
->
-> -       /*
-> -        * The plist prio is negated because plist ordering is
-> -        * low-to-high, while swap ordering is high-to-low
-> -        */
->         si->prio =3D prio;
-> -       si->list.prio =3D -si->prio;
->
->         /*
->          * Publish swap_file before making the percpu ref live, then add =
-the device
-> @@ -4450,7 +4433,33 @@ int swap_dup_entry_direct(swp_entry_t entry)
->  #if defined(CONFIG_MEMCG) && defined(CONFIG_BLK_CGROUP)
->  static bool __has_usable_swap(void)
->  {
-> -       return !plist_head_empty(&swap_active_head);
-> +       return READ_ONCE(total_swap_pages) > 0;
-> +}
-> +
-> +static struct swap_info_struct *swap_queue_first_usable_bdev(void)
-> +{
-> +       struct swap_prio_ring *ring;
-> +       struct swap_info_struct *si;
-> +       unsigned int ring_idx, dev_idx;
-> +
-> +       lockdep_assert_held(&swapon_rwsem);
-> +       for (ring_idx =3D 0; ring_idx < swap_queue_len; ring_idx++) {
-> +               ring =3D swap_queue[ring_idx];
-> +               for (dev_idx =3D 0; dev_idx < ring->size; dev_idx++) {
 
-It seems this pattern is repeat a lot. Maybe consider create a
-for_each macro to does the two level of loop. You will need an
-end_for_each macro to terminate the two levels of looping.
-
-> +                       si =3D READ_ONCE(ring->dev[dev_idx]);
-> +                       if (swap_device_masked(si))
-> +                               continue;
-> +                       si =3D swap_device_unmask_ptr(si);
-> +                       if (!(READ_ONCE(si->flags) & SWP_WRITEOK))
-> +                               continue;
-> +                       if (atomic_long_read(&si->inuse_pages) &
-> +                           SWAP_USAGE_OFFLIST_BIT)
-> +                               continue;
-A lot of this test logic should be part of the for each macro as well.
-
-> +                       if (si->bdev)
-> +                               return si;
-> +               }
-> +       }
-> +       return NULL;
->  }
->
->  void __folio_throttle_swaprate(struct folio *folio, gfp_t gfp)
-> @@ -4474,14 +4483,9 @@ void __folio_throttle_swaprate(struct folio *folio=
-, gfp_t gfp)
->                 return;
->
->         percpu_down_read(&swapon_rwsem);
-> -       plist_for_each_entry(si, &swap_active_head, list) {
-> -               if ((si->flags & SWP_WRITEOK) &&
-> -                   !(atomic_long_read(&si->inuse_pages) &
-> -                     SWAP_USAGE_OFFLIST_BIT) && si->bdev) {
-> -                       blkcg_schedule_throttle(si->bdev->bd_disk, true);
-> -                       break;
-> -               }
-> -       }
-
-I think if you create the new for each loop macro using the swap
-queue. That will match to the orighnal plist_for_each_entry pretty
-well. The code diff will be smaller and easier to review.
+Acked-by: Chris Li <chrisl@kernel.org>
 
 Chris
 
-> +       si =3D swap_queue_first_usable_bdev();
-> +       if (si)
-> +               blkcg_schedule_throttle(si->bdev->bd_disk, true);
->         percpu_up_read(&swapon_rwsem);
+> ---
+>  include/linux/plist.h |  2 --
+>  lib/plist.c           | 71 -------------------------------------------
+>  2 files changed, 73 deletions(-)
+>
+> diff --git a/include/linux/plist.h b/include/linux/plist.h
+> index 16cf4355b5c1..73d359c1a053 100644
+> --- a/include/linux/plist.h
+> +++ b/include/linux/plist.h
+> @@ -132,8 +132,6 @@ static inline void plist_node_init(struct plist_node =
+*node, int prio)
+>  extern void plist_add(struct plist_node *node, struct plist_head *head);
+>  extern void plist_del(struct plist_node *node, struct plist_head *head);
+>
+> -extern void plist_requeue(struct plist_node *node, struct plist_head *he=
+ad);
+> -
+>  /**
+>   * plist_for_each - iterate over the plist
+>   * @pos:       the type * to use as a loop counter
+> diff --git a/lib/plist.c b/lib/plist.c
+> index b0273533c04d..b05ae7ffea87 100644
+> --- a/lib/plist.c
+> +++ b/lib/plist.c
+> @@ -142,65 +142,6 @@ void plist_del(struct plist_node *node, struct plist=
+_head *head)
+>         plist_check_head(head);
 >  }
->  #endif
+>
+> -/**
+> - * plist_requeue - Requeue @node at end of same-prio entries.
+> - *
+> - * This is essentially an optimized plist_del() followed by
+> - * plist_add().  It moves an entry already in the plist to
+> - * after any other same-priority entries.
+> - *
+> - * @node:      &struct plist_node pointer - entry to be moved
+> - * @head:      &struct plist_head pointer - list head
+> - */
+> -void plist_requeue(struct plist_node *node, struct plist_head *head)
+> -{
+> -       struct plist_node *iter;
+> -       struct list_head *node_next =3D &head->node_list;
+> -
+> -       plist_check_head(head);
+> -       BUG_ON(plist_head_empty(head));
+> -       BUG_ON(plist_node_empty(node));
+> -
+> -       if (node =3D=3D plist_last(head))
+> -               return;
+> -
+> -       iter =3D plist_next(node);
+> -
+> -       if (node->prio !=3D iter->prio)
+> -               return;
+> -
+> -       plist_del(node, head);
+> -
+> -       /*
+> -        * After plist_del(), iter is the replacement of the node.  If th=
+e node
+> -        * was on prio_list, take shortcut to find node_next instead of l=
+ooping.
+> -        *
+> -        * prio_list is a headless ring, so from the LAST bucket ->next w=
+raps
+> -        * round to the first one; in that case node_next is the list hea=
+d.
+> -        */
+> -       if (!list_empty(&iter->prio_list)) {
+> -               struct plist_node *first =3D plist_first(head);
+> -
+> -               if (iter->prio_list.next =3D=3D &first->prio_list)
+> -                       goto queue;
+> -               iter =3D list_entry(iter->prio_list.next, struct plist_no=
+de,
+> -                                 prio_list);
+> -               node_next =3D &iter->node_list;
+> -               goto queue;
+> -       }
+> -
+> -       plist_for_each_continue(iter, head) {
+> -               if (node->prio !=3D iter->prio) {
+> -                       node_next =3D &iter->node_list;
+> -                       break;
+> -               }
+> -       }
+> -queue:
+> -       list_add_tail(&node->node_list, node_next);
+> -
+> -       plist_check_head(head);
+> -}
+> -
+>  #ifdef CONFIG_DEBUG_PLIST
+>  #include <linux/sched.h>
+>  #include <linux/sched/clock.h>
+> @@ -238,14 +179,6 @@ static void __init plist_test_check(int nr_expect)
+>         BUG_ON(prio_pos->prio_list.next !=3D &first->prio_list);
+>  }
+>
+> -static void __init plist_test_requeue(struct plist_node *node)
+> -{
+> -       plist_requeue(node, &test_head);
+> -
+> -       if (node !=3D plist_last(&test_head))
+> -               BUG_ON(node->prio =3D=3D plist_next(node)->prio);
+> -}
+> -
+>  static int  __init plist_test(void)
+>  {
+>         int nr_expect =3D 0, i, loop;
+> @@ -269,10 +202,6 @@ static int  __init plist_test(void)
+>                         nr_expect--;
+>                 }
+>                 plist_test_check(nr_expect);
+> -               if (!plist_node_empty(test_node + i)) {
+> -                       plist_test_requeue(test_node + i);
+> -                       plist_test_check(nr_expect);
+> -               }
+>         }
+>
+>         for (i =3D 0; i < ARRAY_SIZE(test_node); i++) {
 
