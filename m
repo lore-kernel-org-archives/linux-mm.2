@@ -1,97 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A36B3606A333
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 14:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0959D606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 14:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+77tGNf
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iv05aDHg
 Received: by kanga.kvack.org (Postfix)
-	id C71E36B05B0; Mon, 30 Nov 2026 09:40:37 -0500 (EST)
+	id D862F6B05B2; Mon, 30 Nov 2026 09:42:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C22586B05B1; Mon, 30 Nov 2026 09:40:37 -0500 (EST)
+	id D36CD6B05B3; Mon, 30 Nov 2026 09:42:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B38236B05B2; Mon, 30 Nov 2026 09:40:37 -0500 (EST)
+	id C73A66B05B4; Mon, 30 Nov 2026 09:42:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 8CCAE6B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 09:40:37 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0F656C0A99
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:40:37 +0000 (UTC)
-X-FDA: 85492046514.03.C2CD2C8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 1F365180012
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:40:34 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 570326B05B2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 09:42:20 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id F3AF11C4385
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:42:19 +0000 (UTC)
+X-FDA: 85492050798.05.3C27C36
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 40746180016
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:42:18 +0000 (UTC)
 Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c+77tGNf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	dkim=pass header.d=google.com header.s=20260707 header.b=iv05aDHg;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf06.hostedemail.com: domain of 3R4sNawcKCPIqcffYgVaiiafY.Wigfchor-ggepUWe.ila@flex--willemb.bounces.google.com designates 209.85.219.70 as permitted sender) smtp.mailfrom=3R4sNawcKCPIqcffYgVaiiafY.Wigfchor-ggepUWe.ila@flex--willemb.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796049635;
-	b=JrsJt+LLWsVVa8YeY15mOcUHeo8RUdtJMYvpXjQMuzOcg8YoxqrHrvy4fQQqJFQ463Dsw+
-	h5WYwGYmvMsYuzku+WIciCZ4Sze7d2AQ2PqsYo3x8m1gAebw9lS48rQX0NqRMn/OcKsUDV
-	UQgGLtoGaU0VGNmU4l+Cb2+FtGYG4ss=
+	t=1796049738;
+	b=kUyaRLwFIsjhXLkwgnrpSRXafj2dtc3zqacccNRxnB15rYTkT3lHM0/u5nOBpQKCgkx1DD
+	kC+uhrsHCrOOxUEzzGNeLjqDhV4T9xPqPVnbTbQ1nR/22BYsjPYSeCsbfpyfi+CP6LDISO
+	sleE5WMv15LP2UisikNXTqnnlNRM0x8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796049635;
+	s=arc-20220608; t=1796049738;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZmenU9AGsFP3zIu/rVkdgSFz9jHMTLj9C5Le2/n4wAM=;
-	b=rgsUSLEaahMfM14WNVZd9l0q3aYEgElDdYpSIN81WHkzW328P7Xp5dgKW9twazGL4ME96l
-	eIAJN6pail+0mSFt1J6JlTBMjXxKuqGQEqZgUkBSBlb9kBBhwGi1Hq51fYFogiOmjq8lQ0
-	H0wsbVzsPjUUZ6mSKeOE6q+jkn0h1zI=
+	bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
+	b=UbD0ot8IpGtItCB1Ok4Ab7Sz+SdJnmB3uRGxluzaWKDSEKAGqUkk+Vr4q+F3ISg0FqfzIE
+	VR5XjfkxTUGMUtjCSeM3+yZ/wB6ih3oJF/BgiIPIvIu1XnNX4v5ImXWYJR3JzaFahp3mWS
+	jvmr4yZw4gYZghbr2FUWh4YGp3N7+34=
 ARC-Authentication-Results: i=1;
 	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c+77tGNf;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 39F3142DFD;
-	Mon, 30 Nov 2026 14:40:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 864DB1F000C1;
-	Mon, 30 Nov 2026 14:40:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049634;
-	bh=ZmenU9AGsFP3zIu/rVkdgSFz9jHMTLj9C5Le2/n4wAM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c+77tGNfsdWFmkn71lvS51psTO3piGjggrryBLx5e+zHlbAzxzmskGNkhfloDV97W
-	 ljNItQC8H4bnUF+F48JhGVYC7p4UeboLDXJicyDRGtwxXZHs1vniTsNBWnFua3m7IQ
-	 lMMTcx6qsldfWq89SPg4oL2G+RtcB6k115Zg4JRi9EwFUC1f1C7IxJHRFds1tc/Eay
-	 nCHkW0cBh+Rejy+bHRK/pTZbnsEWj2B8ZUH2NeZzq9jxOrz2M+pu/qVgnEA9pDUSZk
-	 2jrVkA54/yuXZ8ZTg5svH0gdB3YAQy/9P9ILEiyWpw4M0GAg5fg0PDfLjs0NiIYVEN
-	 w0Bh5B/fhEddQ==
-Date: Mon, 30 Nov 2026 14:40:27 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Zhenwen Liang <zhenwenliang@google.com>, Zi Yan <ziy@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org
-Subject: Re: [PATCH v2] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test
- before the huge_zero_folio load
-Message-ID: <aw2G5Tl82ZQ7bvL8@gremlin>
-References: <20261129125223.1182465-1-zhenwenliang@google.com>
- <0f23727a-400f-44b6-8932-e06179b34ae6@linux.alibaba.com>
- <ef6a56db-d5ba-41f1-a681-a357fb64abab@kernel.org>
+	dkim=pass header.d=google.com header.s=20260707 header.b=iv05aDHg;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf06.hostedemail.com: domain of 3R4sNawcKCPIqcffYgVaiiafY.Wigfchor-ggepUWe.ila@flex--willemb.bounces.google.com designates 209.85.219.70 as permitted sender) smtp.mailfrom=3R4sNawcKCPIqcffYgVaiiafY.Wigfchor-ggepUWe.ila@flex--willemb.bounces.google.com
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9210bbc04abso199341156d6.2
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:42:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796049737; x=1796654537; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
+        b=iv05aDHgA1eGmyKNk67XobQtahEeunKYcuKIcyuhy4BkL1K0IRg0Y8ApiRaZRzHuza
+         +pDCruHapEDGJLYH+5zFejuwr14qV89bmuLvIvjCKJBXwny1cjpi/5A2QAMqgzGOS1UC
+         QDTnVC9kQoDjT9VWpkOLX2hdApdED99OOrWrGSDXwE77V2V4vRUI0jxdWK7SgMzaIELo
+         E7/fzDyE8w3buxqHN1wMNVoP9zmrG/581GXBp6Ei5pBvjqlXaatRna4Q3X8Xb+u2Wt5s
+         7zIt/56JXwJQIHKoHIaQP5pWJXsqXWoZysgCMVvTsLAIMdEiTozAHHTrR4oyuI47JtKR
+         EXkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796049737; x=1796654537;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
+        b=NMo1NsQYRSMrB5m56P0s9XqP5CXZ0hv1P5i9kUY/98ZqIjJsm++aDrvhQV8/PhcIOO
+         U7qIBY3cTyeKNKyT8vZnucr0/lLJC/Y3i/1s8XkfVHHu3TuEFrqpc0KB/9zCYW0XOnZ3
+         I+m2vQtiN0GX/8ugpPDa7URGbij9I1c06fLKaEDhEoVyJ+1KU4bGaKeIetXwC7w6bE6H
+         Q3rgNDTxPY/YVkpYLhPa4g5qmmQMES3x6QFNsFEdYshwbRm/GayhvxoThK1/C4fKh0Xl
+         pSpzcp/6NRC5GcrZr4b6FM/Xhh/W7eSmtWwQwMvSfiLUD1tCGPWlbc/Bu9ytyZzVNeEF
+         EPcQ==
+X-Forwarded-Encrypted: i=1; AL+hErE7RDIhCouizwzqL7iRaq1uIGNPlaW7N+Xu6FQZlaiU/VOjxSKpTmKddQ0M4SLozkjNlrn/foH1fQ==@kvack.org
+X-Gm-Message-State: APuU4Z+3rQPlamUVblFbfPOexMCW7JSTpy6CV0enFF9qTATnUIjXk1SQ
+	/S6E1Qoojy5EWdv+6+UJY2TOpfaWK8ESVXXtqH4mmeJT2Y9+NnVYIVCXE1Hpe7ZsxMbQEsybTWy
+	Q4r7Ufjix+g==
+X-Received: from qkcbk10-n1.prod.google.com ([2002:a05:620a:72ca:10b0:945:fedd:e5df])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4443:b0:949:7c8c:54c7
+ with SMTP id af79cd13be357-949bab7e84dmr6299979085a.72.1796049735977; Mon, 30
+ Nov 2026 06:42:15 -0800 (PST)
+Date: Mon, 30 Nov 2026 09:42:15 -0500
+In-Reply-To: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ef6a56db-d5ba-41f1-a681-a357fb64abab@kernel.org>
-X-Stat-Signature: zyae995htasignrqghtn44uf8kojg3mw
-X-Rspamd-Queue-Id: 1F365180012
+Mime-Version: 1.0
+References: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
+Message-ID: <willemb.135c84bda1f65@google.com>
+Subject: Re: [PATCH net v2 0/4] net: skbuff: limit pagecache folio refcount
+From: willemb@google.com
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Stanislav Fomichev <sdf.kernel@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Kiryl Shutsemau <kas@kernel.org>, Song Liu <songliubraving@fb.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Rik van Riel <riel@surriel.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Pedro Falcato <pfalcato@suse.de>, Chuck Lever <cel@kernel.org>, 
+	Jeff Layton <jlayton@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+X-Stat-Signature: enkfr6j5raoiqo854dk1ofnh5umfyow4
+X-Rspamd-Queue-Id: 40746180016
 X-Rspam-User:
 X-Rspamd-Server: rspam03
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796049634-621581
-X-HE-Meta: U2FsdGVkX18jA4wGyFlEnb7cDYR7rXcTj8Ob3LGmdRYnMU7xfSjSMaYrHMN9mp2NBf4dJgi7yxRHrtln6tFReIu1RQrXwRl0V+FKvfKb9djBZD1572Q0FCU/gXYALVogRRdXShFZ8dP3tlicVndZl/6r25hnUPPVJgz4Z1fzrydfwaGVxdc9jEe6BctRUU/QhbxPr5T1bwatMJPk+2TkXkh0LYKIBz2U0CisUkx2oYKM/ReTdRlGNksTJescCPPif0mHPaAmWEW56CsLE3Zo4JLZb9417NSYoyRNjWgBLE3xJ2L7dwaWrClsFcpE9hVpSoFqQf2AEiip3r8LEobrpn5N3DP13wZZ274UpYnC3mUOXU3cEcFwUv5jK69VlTE66IeWRoas3fh59+yY4Ir4vrMidHuFxFaf6LvLeDRSFTeNlh6rby/vU2cpQ6RhUxjuybwQWo+1CFT/NNPF8hHWdfU8s2HRXArwzQjXHUQS5dTKkIaaq8x5IcoOURs1T07mZIC+2E3m647r6iAWhDvZFmnTZiv/MUxIRJl8wCAw5KqXZ6oMHpUxGWf1LYOzt7AlTvRbMoZxf6kYqLw7lvjyJ4igi4klIPCJ/U+lLo0UMZtE80PQbTaWHHiYyeCTMmehQUsaz7Neew6wOpbCJsIZ51A9Gdl9yGIC5Njd8RJ21dWBbUV+3lHein6olwqV2vM578ljoiF/EqaLro8cJRKs2NXSytZEBrRB7nYaqPMuXdDln4fdJgFrfjvnETZyk8yCAcL9x+ggW7MZmg/sdT3drbW1tpenWFpzkrCQMFmwstR4J9KrH1EeY0zxLxs5EPyp3UcWYCHSHyDqz8ER5vgkKlRQmmOIUDM0ObRJ04j5wBeULkjVXYlQDF5hEm881hS++adjynJoyAAEPfR/bvJtqVxVF69vSHN4u+fNEX+69V5KUyp4yX0nWdBSxPK5JNZKITLa549ra7DVuv0hGrZ
- 9Et9EGQY
- kvh3rgIr9tqO9P0Drt7TKm+dktwnTKUIF/c6epsg2AjMdyT5d4cK6ZVZQje7fJB3KFzk1DRM+/D+GTw06PkCn4ss2n6a4KTncY+GTGLggGY1nC7RWXvJennrBEZq5Zx9ZEAvZEe5bsG0B4QSCgi4A+3oV/gJf9QeeNVNm4vSAkVt8pPTFc/h9HmECmdjIOAh2FKreP51ZN61MASJMRTn2nkgb8LNgljX00vbhCghP0H/wnSfrxCxzahfWCOdBkKqvI7gbHZoW0vc98UMa6tScCrnGrs/1J5zzFM1Ovb7hQr3dxQt1CfQIgxkB8XB6XUX3kFe5Si2YlKlOMgFzblRjvfF7RPOyLYXvWEy5qfXJDTylip7Zmk2osqnQma6br+8y6+0vZaCjMJmJwEcFQQ64xJ6iL/tAUFPYKDJWswoAFx05eOmCTmFMJDrI2AfaX+GoI/utMH4ExrBMzyWb8k2pGsdL+/LAs7GnMJ/qvOu7pks6UOcrTSWUNe6yEXk5/kwdhuhCaY3cGanerTkGNlApJxEmULvJQf/4CoK2OgLsSVB25mnkrIXj0pmAkZ0ZprDIDg+O
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796049738-810217
+X-HE-Meta: U2FsdGVkX1++nNhJllDAGtC169+4qHTHnI7+0n5Y60UWmu/V0HgjQ7fGzeXJoXXhsMVs/ICVnUOpH4NgB49tXHdjDTALhiv0D9DLH5lMMFzJOBf4cjZ23CpCq8KrT4mQpwlGwFb2M03/qtsRoux/kgJsU5AIpf8xMJ8z0NuctZhQ761G4KPDqR6thclzIfBowtCtiUa0Kn2fMGp3tdnumKs251zleCVz9ypjgfIbfIANxn0/SryL503UaTBUNmfIJODHS0jDje/dBg01zJv9SMzsur7mYuzYix6QsoPvapP6QoQyThNQn+YBnGcw2LkHQBXtGXr2EnxAtJRay4OlsBU/xIwUhW0gK8D6k/cC7jV+1z9epKoYosj4Y1rd8skhYo8Fb6DnekdNXVsXsZ4BPFzBRS7QGFkxgWWfjyseE1xZ89wKcOotrU2S3EbM9dHuU5zGdIzezEXICHcdvZ1HvD1NEYjFwMgl6Fr/UCgNXYMYK7nMkg5D+Ma3WAkDixGEcnq3wnqu7/dvtF3qRHNhL0O4upho5OnVSrMI/3+TYMFgcMOxy6MbT0RLDtGAlmLz9aIBDRsOyhbsayLQnkOm3xbn/F2SVJoAy+sKchjFyNWrac/RHzGTJSqSTddt3uMHC+VHbspMJ6ci3AJZcGJ/40ERrBfECClV+h+mAzFDPhiDL5wKF5bGEokTe8i5KhTMXKLUqk8PqXAmvl9zKAYOcH+ymOknQYbF6s/ZrNZDTZJQ8d7yF717xYHn9zi1VSngvw25oW3ad3cJNf8BYcMuQiX9nhmXHciZhvqiGhPe7+aFI5L0rbFe/ucqeYq+u+RtUw9SbUp5EDVRZPgW6yaEtOUpWcMWrb3SGKJXkDYmBYgAt5qccEhS9VVv+1GwvIuz9tFZYsOF1KchsR/9JmLc7VSQ37BP5TlyxkrUAbekQTHjrDuwfRQVscigCkT0lkcjRIGYJznVBmm+YIj+q+S
+ 6RZ5nAFJ
+ lQ5PaJ/7brMLqtBFj73xVdPsuSJjTY2bbP4hbpDNttfLc3LHQtpofcdt+qy1rqEhs3+wrCr8UkrLxYOs5fg2AB3yfn6uE+IfNq3na4re9LDHtpW3+D/WtLW6wnq1WkX3016EU5LQAmePTUgYUu2RgJ/b5l4fLp8cbDT3a821b/KkzFoBexzpRbXBitRH6eN3TWEGZPqqya/BOz/Xb0C7vVVvNYkrba2vNKsAx6y0yjQG+bcP83lI1fCb63pvQOL3RAWzmMd0LYMn4IwjNrI+xZryZDFAWUvzq9anqXOhCDxFRi985L2nXPzTr+lE80BxBUodB6n1Hg4lY0DeKK6iepmho5Fkt6G3j6LSKC9vRvXp3xs5LL442shqtoiacw2KF2S2f4Yu+Txx0oNjziPkburz45Ye+g0LolR3gFacqXHlAEGiIbNzKSZ7NsIq9l74blldj3I585LV9SMYZoFkTy7a9+z7d80pKOFOpmxQjiGPmuEXIkEUhD16RcaHB7akn1o3bRcsNaAyp9f8sFjMMGWR8L7T5h84+q1orLsxyWUDgPEFCqMZB+wzKBrGoEGMGeGmLm3GX9qFW6fTnARuEM1Q93A+84YqPxFEGhu6z3mHjkD0SHaWv1qKew5PBZDeYUfMkRnnkZfiJpgtiDrCQkq/8sQ86S98T9ofrdMto018n2WNB5QEtPrVtME/4KSbEd2CJpKDZibMuoV4yQjZUDPq9c+IClXlj1NyCWoeFk5cSkJEzs9t+4Sw6KQkfvvLjAICucvNOxpiCi+jQfS/P2viuNWr0arpgTsxnBp64QXlyjfmp6nMcp8b3P2WuaSKQ7/yIXW0Fmnc2pODlt3XOYmepJuMJhXNhB0u2v9EBIzYJqbRMtX+TgCnLUMOJcQdY73rcHNxnQftb7xar2446CMy3rg0N1jmGsxi1XcMA/NqiHWL25+ZVH+lKLrzrtXlAKuqsHKtZWoQ34FJWPwaEmVZcRwsd
+ v0aoTlsF
+ qK7L5uMkGiI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,114 +122,132 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 01:23:44PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 09:11, Baolin Wang wrote:
-> >
-> >
-> > On 11/29/26 8:52 PM, Zhenwen Liang wrote:
-> >> With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
-> >> MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
-> >> huge_zero_folio, ordered only by a control dependency. A reader can see
-> >> the flag set by another thread of the same mm and still load NULL; the
-> >> fault then falls back to a normal page. Add smp_rmb(), paired with the
-> >> full barrier of mm_flags_test_and_set().
-> >
-> > Yes, this is possible. But ...
-> >
-> >>
-> >> The problem was found, and this patch prepared, with the help of a
-> >> formal analysis tool we are developing that uses AI assistance; I have
-> >> reviewed the analysis and the patch.
-> >>
-> >> Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
+David Hildenbrand (Arm) wrote:
+> Hi,
 
-I am not sure it really matter that much. The window is tiny, and the outcome is
-something has smaller folios, it's not a big deal.
+> This is v2 of the remaining folio refcount overflow fixes that should go
+> through the net tree, ideally soon. They address the known cases where
+> networking can still overflow the folio refcount by taking unbounded
+> references.
 
-I definitely wouldn't cc: stable anyway.
+> The series is based on Linus' tree, which includes the MM prerequisite
+> c6c9a4c1c9a16 ("mm: limit pagecache folio refcount when splicing into
+> pipes") that adds the refcount limit checks to try_get_page().
 
-> >> Cc: Lorenzo Stoakes <ljs@kernel.org>
-> >> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-> >> ---
-> >> v2: Shorten the changelog (David Hildenbrand). No code change.
-> >> v1: https://lore.kernel.org/r/20261129024728.282267-1-zhenwenliang@google.com/
-> >>
-> >>   mm/huge_memory.c | 5 ++++-
-> >>   1 file changed, 4 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> >> index 75e8641bf9ff..c31fc1c7d01e 100644
-> >> --- a/mm/huge_memory.c
-> >> +++ b/mm/huge_memory.c
-> >> @@ -395,8 +395,11 @@ static void __init huge_zero_shrinker_exit(void)
-> >>
-> >>   struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
-> >>   {
-> >> -	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
-> >> +	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm)) {
-> >> +		/* Paired with the full barrier of mm_flags_test_and_set(). */
-> >> +		smp_rmb();
-> >>   		return READ_ONCE(huge_zero_folio);
-> >> +	}
+> More details in [1], but in essence:
 
-This whole thing is another byproduct of the mess that is the non-preallocated
-huge zero folio. How I hate it... Utterly cursed :)
+> There are ways to overflow the folio refcount and cause trouble either
+> by letting it go negative or letting it go all the way back to 0.
 
-There was a significant bug with how all that was implemented that flummoxed
-many mm developers (because memory barriers always do that).
+> This is particularly easy with large pagecache folios, where page table
+> mappings can "easily" create many references. The MM changes limit
+> references from page tables, GUP and pipes, and leave some headroom for
+> races, other bounded refcount users etc.
 
-I still feel like we should still default to that :) need to un-RFC my patch on
-that.
+> However, skbs can easily multiply folio references, so any such skb path
+> that can take unbounded folio references must also obey the new limits: we
+> must use try_get_page() to obtain an additional folio reference and handle
+> failures accordingly.
 
-Anyway I agree it's more cromulent to use an acquire test here. Thanks Baolin.
+> Patch #1 introduces skb_frag_try_ref() and skb_frags_try_ref() and uses
+> them when copying skb frag references. Patch #2 covers rearranging
+> frags. Patches #3 and #4 cover splicing pages into skbs and splicing data
+> from sockets into pipes.
 
+> We use existing failure paths where possible. Socket splicing returns
+> the bytes already spliced, or -EFAULT if no data could be spliced because
+> try_get_page() failed.
 
+> Net paths that take folio references that I don't touch because the
+> references are either bounded or the paths are not relevant in practice:
 
-> >
-> > Not a fan of adding a separate rmb() barrier. Why not use the acquire
-> > bit test? Something like:
-> >
-> > static inline bool mm_flags_test_acquire(int flag, const struct
-> > mm_struct *mm)
-> > {
-> > 	return test_bit_acquire(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
-> > }
->
-> That looks better indeed. Micht still want to document the corresponding barrier.
+>   - skb_split(): each reference needs a new socket-charged skb.
+>   - IP-TFS reassembly: each reference needs a new inner skb.
+>   - io_uring zerocopy send: each piece is charged >= 4 KiB of TCP memory.
+>   - kTLS software splicing: only transfers references from the pipe.
+>   - kTLS device offload: pushing the record fails in skb_append_pagefrags()
+>     (patch #3), so a socket can exceed the limit by about one record.
+>   - AF_XDP zerocopy TX, nfsd splice reads, sockmap / sk_msg, espintcp:
+>     bounded, or require privileges / special setups.
+>   - Other driver-specific paths: not looked into for now, as I can neither
+>     test them nor see if they actually trigger unbounded references.
+>   - page_pool and net_iov frags: not pagecache pages.
 
-More than might please :) Any use of the arcane arts (memory barriers) must
-specify what it is paired with, otherwise it becomes something that people are
-afraid to touch.
+> The original refcount overflow problem was reported by Anthropic; we
+> knew that it was possible in theory, but didn't expect to have easy ways
+> to trigger it. After fixing the splice issue, I used AI to identify
+> other unbounded folio refcount users, and it flagged various skb-related
+> paths. I made it actually reproduce unbounded references. These patches
+> address the paths that were actually reproduced.
 
-But I think you don't want that in the mm_flags_test_acquire() function you want
-it at the caller.
+> I ran tests before and after applying the changes, using a kernel with
+> reduced folio refcount limits. These tests focused on exercising the new
+> error paths and checking that the refcount limits were respected.
 
-So something like:
+> These tests covered AF_PACKET, nft dup, NFQUEUE, software GSO
+> segmentation, TCP receive coalescing with dropped ACKs, and socket
+> splicing.
 
-< ... add mm_flags_test_acquire() to mm.h ... >
+> I also ran the following networking selftests successfully:
 
-struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
-{
-+	/* Paired with full barrier of mm_flags_test_and_set(). */
--	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
-+	if (mm_flags_test_acquire(MMF_HUGE_ZERO_FOLIO, mm))
-		return READ_ONCE(huge_zero_folio);
+>   - net:tls
+>   - net:udp_splice_checksum
+>   - net:udpgso.sh
+>   - net:msg_zerocopy.sh
 
-	if (!get_huge_zero_folio())
-		return NULL;
+> If there are any further tests I can run, please let me know; help with
+> testing would be appreciated as well, as I only have access to limited
+> hardware and have limited net experience in general.
 
-	if (mm_flags_test_and_set(MMF_HUGE_ZERO_FOLIO, mm))
-		put_huge_zero_folio();
+> [1]  
+> https://lore.kernel.org/linux-mm/20261112-refcount_overflow_stable-v4-0-ad3deef0bd23@kernel.org/
 
-	return READ_ONCE(huge_zero_folio);
-}
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+> Changes in v2:
+> - "net: skbuff: limit folio refcount when copying skb frag references"
+>    - Fix skb_zerocopy() kernel-doc indentation
+> - "net: skbuff: limit folio refcount when splicing pages into skbs"
+>    - Mention nfsd connection teardown in the description
+> - "net: skbuff: limit folio refcount when splicing from sockets"
+>    - Propagate the error through an "err" pointer
+>    - Document the skb_splice_bits() return value
+>    - Update the description accordingly
+>    - Drop Pedro's Ack
+> - Extend the cover letter
+> - The GVE issue sashiko reported has already been fixed in commit
+>    3946899dbeac ("gve: fix RX page refcount overflow from INT_MAX
+>    pagecnt_bias").
+> - Link to v1:  
+> https://patch.msgid.link/20261118-skb_refcount_overflow-v1-0-5551b4954c3f@kernel.org
 
-That version LGTM so feel free to add:
+> ---
+> David Hildenbrand (Arm) (4):
+>        net: skbuff: limit folio refcount when copying skb frag references
+>        net: skbuff: limit folio refcount when rearranging skb frags
+>        net: skbuff: limit folio refcount when splicing pages into skbs
+>        net: skbuff: limit folio refcount when splicing from sockets
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>   include/linux/skbuff_ref.h |  53 ++++++++++++++++++++
+>   net/core/skbuff.c          | 117  
+> +++++++++++++++++++++++++++++----------------
+>   net/ipv4/tcp_output.c      |   8 ++--
+>   3 files changed, 134 insertions(+), 44 deletions(-)
+> ---
+> base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
+> change-id: 20261117-skb_refcount_overflow-75a0034e469e
 
-To that!
+> Best regards,
+> --
+> David Hildenbrand (Arm) <david@kernel.org>
 
---
-Cheers, Lorenzo
+For the series:
+
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+
+Thanks, David. Btw, definitely no expectation that all sashiko low
+severity comments get a response, let alone are addressed.
+
+The series has a merge conflict. Just figuring out how to best
+handle that, but an LGTM in the meantime.
 
