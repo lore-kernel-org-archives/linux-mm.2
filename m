@@ -1,192 +1,161 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A08E606A68E
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38840606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lkhIeypg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voCYCJfY
 Received: by kanga.kvack.org (Postfix)
-	id 43B0A6B05B3; Mon, 30 Nov 2026 10:55:28 -0500 (EST)
+	id 378F86B05B2; Mon, 30 Nov 2026 10:56:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3EB1E6B05B4; Mon, 30 Nov 2026 10:55:28 -0500 (EST)
+	id 34FCC6B05B5; Mon, 30 Nov 2026 10:56:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2B2BA6B05B5; Mon, 30 Nov 2026 10:55:28 -0500 (EST)
+	id 23EFC6B05B6; Mon, 30 Nov 2026 10:56:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 056FF6B05B3
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:55:27 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8520C1C41F9
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:55:27 +0000 (UTC)
-X-FDA: 85492235094.06.9DE9E26
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 8740A2000C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:55:25 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=lkhIeypg;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9E9B86B05B2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:56:10 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6A07380ACF
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:56:09 +0000 (UTC)
+X-FDA: 85492236858.18.C6F62FE
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 73333C0012
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:56:07 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=voCYCJfY;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796054125;
-	b=ja9IOz6OeHKcuwD2lR23Wwws1a8plLfjdCsRbY3HBNy55a4Dfsdwy5j/9ZSgMXqZ6GJ84U
-	KfduMtZRisrNH1VjwWEJHBKfbX7elDFgIspypMJbxOZuIQdd06tVze3DeXFK6uMfqqdMhn
-	z6LJd7wsIDO5EBKWN6KxqEoY6+oomUs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796054125;
+	spf=pass (imf10.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.49 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796054167;
+	b=OI9IYbdSkP8LHy42zGmouA7DAlzAOQWdSWayOyPCo0jfBiRIIIsmcWWeYmTmixsY7y2Oi1
+	K5gN3546I4+Zgq7lingkLm9M9YmN5TQd5n7YMsBmHWKcEoof7r3wC5uTO13l1RfbneiHXO
+	dqs+K91V9hlU2PabNhTeetO9cbmWjQg=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796054167;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-	b=RdkfZlMHCEXePp3JD8e+sXL0aPnNR+eoJrF4SbcKK4ZQouc6QjoosCl1OroB9u/tgw0XrB
-	FteQMK1TYK7VkpZyux+zLhLHh8FouqozcgEI3usEpg+P98zPXyn9sbo0FQS/o/gaXHHHKi
-	LCOiEGCHKqu2f3tt30pjThPUfPJhTpk=
-ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=lkhIeypg;
+	bh=vGdj1Jzc2FPEOXs2AOJ7AUhJ2VdPIPp+vA3XQMfg2rQ=;
+	b=238xvh8piwAQL+rAWRQ6XjwHxKRFZ29iW4u3lMpZqFu94BAd1Fh1O2q9nIXZhDtgOPZb9K
+	tVI/P0HLqi3jG7xx8rAxM+Qm2EzAhnkHgjywie1not24RNrsPd7aR4CRDaPbo8MQNd5pgD
+	4lMl/wkMaPw2EM11AVnSegQ8IVIf0Hw=
+ARC-Authentication-Results: i=2;
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=voCYCJfY;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71b945cc4a6so2226614eaf.2
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:55:25 -0800 (PST)
+	spf=pass (imf10.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.49 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c51373ae637so731523366b.3
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:56:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796054166; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bj3yxmy0cIDe8NnxCMh3LbAhLkX6IIqAjUzlv8gnK7xizUDQ9fJMoe2qhl94qp/nox
+         Mm+Ob3L2e+VwHkyPNG4BL8MrntgoqnWGhxg8tZy/5bH8VyKe3n20Bs7ySbz+eE2QQpZ2
+         L5Zrrpn+tFcpx0j1fUBZEXpRVP8WsRVR9rMNJGRcYzM89bFDb7Bke1QNgRZcC52eoDux
+         w5Rc72wmkhwxwZ6EiXoSz9octUgZrJDAmIPVfemEEmyYwmAVDNfDqREWSATa56XbyQN8
+         X9Im4qLugIJDWuTCk1ms2yM9KtWRXp7PzVHzXvzVeu0clU7rs8wD5LOPtHncidJElarY
+         nryg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vGdj1Jzc2FPEOXs2AOJ7AUhJ2VdPIPp+vA3XQMfg2rQ=;
+        fh=2Qzu8DyiZ22IExV6tvGYn14ueTBhtudXcBm1nhxeHaQ=;
+        b=TF/h2rlJlHUypZtYrfvDwGCvmb4v2WxGataaJO+XPOiiFB8Wx8l+Po/EMYB105kc4h
+         1CncVx38nkjaDq8FuZgUbP4Us+BFrVU4gLyScAaxH2GY9wJyq4Um+yBNqf+eid9NyPt5
+         4weUvqWA7ycgTXwrbFq2v1LB+wGsJrUsZjkQN2NVH0bHINcSh/6SNvP0ibIMpJW2pcGX
+         /l7lo5jn+L6WpjhRW0WxYC+FBQOn4puLrwBPVWVZJn6mk+sm7LgLkMawd4+ilqFX+NLM
+         sGY0Awwf3gYTkVbDj3S/6qgOSAdrOG/0xZVmJGZfFgg7KHKi0Io97TmLFOoWkmlRokXi
+         NTEQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796054124; x=1796658924; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-        b=lkhIeypgc07IdgwJz1I53nc/90gpCkZseb73L4ojV3DBege3l/QDN4RB6MtoGP84JM
-         93W6UnmIlsMv76ls+Rix7F4rDW+QT+q2mgkpSsaaOvu7xB1C+Bzr3i9R4glQXtZ8TQMx
-         5ff5rJ4Em7H4C4Ey+D+ILWYsYqmmxrcvNpTHEYHQ/CZc+Dee6/f/FpwY3WRh0WweWUpO
-         0XM+gd5eZTi2Dwn9XibbfmInJSl32JqJjV5jjfnlqhAqpBXfYdOttLdB9C1oXIkQXt9g
-         Ej0s/59ac+WUBtPN/oCGHURBmXo5JM+dNt8Ybp+ZNOmH0L9t9164c3gRGqKjQ/TqSROv
-         IKAA==
+        d=gmail.com; s=20260707; t=1796054166; x=1796658966; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vGdj1Jzc2FPEOXs2AOJ7AUhJ2VdPIPp+vA3XQMfg2rQ=;
+        b=voCYCJfYHgGwDxGIPpW6asfJej53PIjWfNlOfSQCNlqcEn8l4kGkD8cMz3YNPmEgoE
+         ALWryczQKarTINDqW8FPQ5kOQ9iTl7gulUm+5nGaF/ezYvWX48o49oSwbfraCdQgAGHH
+         MktSMiHnEkhetmxHSfJAncMW8dlrWoOBPzLaW+TCky8IoHfcjiiDovY/5Xz5OKyLmYeF
+         hyPs5MC/dqn20XHe6UqBQd8tsXBeT1qr+plAA6+8hnm7nt5L99SJJPX/nYvpOatgxEOn
+         VzqnRVY2ZofrM6yCdOkXDsP9tx5+WsabcgLUvu6kqmQv0XbZ16pjyQKnN2T5MYBfs+fD
+         uIyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054124; x=1796658924;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-        b=Thti7MROZUVxwEuwEEFuQlpxVBeQslfDd5+R9/d41AmTrzoMpQp12wmdZU16R8mjMh
-         VUkFIf614aAL2oWdbMspm1+wJXbnorqJ2UJi0rgC4KYN+uqnhvuiazRkbLd/NHDwwsmy
-         4xUOSUQCdYFRpnHWig79s9LfTxN6rtqPE7Uu1V4GCjKegGfy9tdVX36JXmgyEGwbMbqT
-         Q3bdhhNE141Whdma0sb7N5gqCyy2zODXmK24GB01uwZjiBzbe+/RJo8fnqfMB9UIFT1z
-         svE1JyTebBEpwlqX2qZGgvdXJHFaBy+OQnKrn3fjfoIZXLlrqfQ/FjI5FKmBkjADQbs5
-         HrVg==
-X-Forwarded-Encrypted: i=1; AL+hErHOHbitOHdwdZ/nvv/4oycq7eNA1kEfm3HOVX20vKXSWwi/xNCswqH6tdivpLkBVjLc0gK/n6ngdA==@kvack.org
-X-Gm-Message-State: APuU4Z+STtieqrLAhM2OOW0tDo6W5JoQWfupDbLSTbb6OutwAjgrdOOq
-	piKg7I0B2X7+oJ99Y2Eqmmg1+maBPT9oPeen0oQsnGTm2B9AGzeZPL6e
-X-Gm-Gg: AZFdTZdbxhQdw0s7LBwtmCtE25YfMg0kF9bNPLDzRNAvMP4tixjaevaP+D3PZTrk4VJ
-	HOwSckKTE4WhdIdcxGmkAsiQv0IhcaMaxrq4T2LGSlx7+K1Q068ITjGKtQ0gP7xLCM9Ssl1lguv
-	1fMwr2t8IYSsTpiD3Bls//R44gblUPJVESJbHB/NAvPZTF9CgI1h6fbZV/cJHkPqlwLMkrHSHFP
-	06YjCNc1LcTwgC6r5iWgTaefiAvl2qbygB5DHjTtyn3cDyrsmveFKVFNbVojgUeoyGXufU2k/Gf
-	C1PziyuWwul1J9n0uqhasyCosKXxvL/+Q22p4k1ZRaqj/ufffxY1iaFh/iwUl1B/LtpkIlqlWdb
-	0wz6DiMSI9FjyvSz/d6MWBYTLz7iwj6CMPqmRtFCUL+OdG6s0t9RKloPWGnZ02pbn1D2IWnNHef
-	l2nEHJZu+x8aAR6TOcO6xPXod1ge7TEBRAZQx7cbBjvQKxvcsZuDWH+3PwUJ8ZGX47Y6FkOTDRB
-	xnGUw7P5GaJRSWbgudygKjnasDATdYRfyYYA9NRdjlYut2kaMPz/9bDW//PqiVCssYzHrVPqRQj
-	+vhdv3vVEWDCdrNcTzkxxYIE5/cFO2t5gnQvfE3fGH8K9OMSvf0BEut9lIDh
-X-Received: by 2002:a05:6820:441a:b0:6da:9dae:a2a with SMTP id 006d021491bc7-71b39571fdbmr26894275eaf.55.1796054124419;
-        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:44::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380c6815sm22645860eaf.12.2026.11.30.07.55.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
-Date: Mon, 30 Nov 2026 07:55:23 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
-Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+        d=1e100.net; s=20260707; t=1796054166; x=1796658966;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vGdj1Jzc2FPEOXs2AOJ7AUhJ2VdPIPp+vA3XQMfg2rQ=;
+        b=C21YJzewAaWWZdONQC+lKWYKbLsu4IHvyfVZriXC7L2bpcGTyUpYbDG69uJDJtyFjB
+         8DEFtlKshSLsN9rVeL3q9Mc63uZ58iAMYaTIcUAJ5AmUeVAbAke0xH6XckjPWxi3bpnB
+         iJik9TAP8LhiwZ8npiXJ5Rv1QaCqW3cb+tOfKIakyZM01rFSINgPbCTl6I5fOJOL4hqa
+         RCA4zkcSWFgAAvPIGmxqRMUI6WnyOPWV+vcl//Y9J8mRwzI9+wzKBq9Z35im+b33oEGB
+         C/h4BG3i3ll7TZ4aKbxBKO/9z4M6ll8YL6d2Yr0qCy4BuSN5qY6yH4S7gkP7Rmo7TseE
+         SyNw==
+X-Gm-Message-State: APuU4Z85scoxHKj8DYcB1P8eP9beb+1pD0mZWg6yh3lnbDRfAoQ4vJ5q
+	EFFmnlQjgDkUMmQiXnB/ZfcYPnV4Ukm+EX1Z+Hs4PfbIARl3lfdNZ48XRsdRQPAfcv5ufiU1OvV
+	2O64AJbDtTVfQbqn+UibQ9aL3/gn/Rvs=
+X-Gm-Gg: AZFdTZfz2k84fKJ89b0n+ssDD2xI04v+sWTOyM4Z3IXPn1iDuKInEaiB5Y/gdQvWokV
+	zYgmqQCsXETYOpLQXIeJnfxbMHB03tVailowlcTP3EbVd4E2xXNHJmWXXevP6zO+lqsUQHTJh39
+	Q3SDPV5ToZ0WNJH9NwKO5TqzETPFghiaUZShtjKjVUFwq14FHhCv73db9/46XqSL8Rga/aAKtDQ
+	YQJHNEAMp+DveWJ8EDlAUra0pjQBMhlzJD0ULm0nuNXewQudNrTM5TKblUB3v46TTTuSglMzzGu
+	0EO9PMOcAgB3jfCR07KYsHbdM8B+GJ+HNF2LeatSFHlDEbP/L3smt5g9obEBpO0MBS1g7u483TY
+	NZDx0+eCNe8O9HD/vdF+1cXF8JJdPVdp4D3AA+apHsxHV3TLSHIszupNuFHNqDBLptXmOFw==
+X-Received: by 2002:a17:907:3e88:b0:c26:1648:a06b with SMTP id
+ a640c23a62f3a-c513aae0416mr2780461066b.38.1796054165690; Mon, 30 Nov 2026
+ 07:56:05 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: 8740A2000C
-X-Rspam-User:
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
+ <20261124-mglru-fg-v6-7-8ffea39934a6@tencent.com> <04b1403e-8c34-4045-a75f-6c40df113af3@gmail.com>
+In-Reply-To: <04b1403e-8c34-4045-a75f-6c40df113af3@gmail.com>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Mon, 30 Nov 2026 23:55:28 +0800
+X-Gm-Features: Aa3M54qnfrSq7id4k2CWR3e5017uD6u2PbtYy1yYz8qOsNUvGAPCN5x0em4a3dw
+Message-ID: <CAMgjq7AML1LeAm84P6dSA1Gd+2GxDObQf6h9_W-c9HnxVVXgaA@mail.gmail.com>
+Subject: Re: [PATCH v6 07/18] mm/mglru: frequency guided workingset promotion (MGLRU-FG)
+To: Vernon Yang <vernon2gm@gmail.com>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
+	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
+	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, 
+	Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org, 
+	cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
+	Tianyi Chen <hi@tychen.cc>, Ridong Chen <ridong.chen@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 73333C0012
+X-Stat-Signature: c34kuxbgdcdpfk36k637c9bgzi43yock
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: ahqrrpyo3irteujef6cj19qj1ji4n9n8
-X-HE-Tag: 1796054125-972843
-X-HE-Meta: U2FsdGVkX19fix1vdDT/LV+csc9qRP/TrgOODYD5b/Z9F3BRj088Sy8uSX+osC/675rHbo+pf1CP/Zh2sUgKqUs44e/FDTsA6nBvFL7mTSFF/Fn3FD71FtDGadVRITIUauLl+BYf0X11eHg3YBLtWAG81nwkLbMZZTDM2AbjShK1xAJLbrRYJN2ua6x8n3K81l+f/qdfPOYWk0wfzovMmWz/rDkmKHrFAIYLnBbN0FTOx0wnR7Vgio0cglpyR0ddbfyzkEYGtehzE9sc8HXfOJhMYO4RbzFhblJWNntM7bWFilSx3sU+BcRvDLbQLPM8f7Q5mWAzVDpHsLuYoGpmGJyYpnTHSuYeo4C4cUkVU2DTMcYmz9jkJaHG599EMyMQv46VqAyDecD+odKA68ZVUAxKlqqthSANwmqZjDAELxbdnUdne5/ZTW0DVVCxZ2HSAVTrpsjX/7LJ/2LFwmMCoQQzNBMsMPKEVY5d2iSSiQ43s4FsI3yXsf6JGfM5M87C+LCk4b4Sw2PIPK3C6Vc42f/depXY+kcIekg4qHJyr15ymxXWWjwrpj9URk/JHtG0K5kqsry/RKJ+eR4gUE7HlPaE4mqHX1Mg9U+P79RE2QnBc2x6LY8he6MfWhqSanTeSF6AeeQnx6J4nDE39z3rCBEvtPy6j9nOx6Ijc8JB0NkyT3T22adaAZlLsptlp/1DRTJFClbNgrwT0jQDSfa7CUI38W55K4Zo87PaBvxHiR3DxoXmmLCeV7gH1uxYZW40zJpD3dh93yLZRdRwjZ+oBofZ1rqR2A4Agt1LmHFrvwUF1bkaDyzqejNxUyn6B/H4gpuTYELrKe7M2T/l+aEUkxpy/AaJwtJXnO9nHrka7UxXxkF/0xQ1i5SQkQgnAeL6z/ynuO6SQTGs+vs/WSsaYtdHI2LBlqyVEI19VYrpOvv04h2w3Apcv5nMUyyIB03qUsMsi+21ygNXTx39SLE
- CI3BeK50
- Ktug2uDgRvm63KAtd7Xhg7PsQYGwkCxLbsQa9SWmE6xBIBblL922nkOOG4z85iqO+8dupj4fG4H5TA8+nCtPEXrLwuW9hBA9zBAOG9sunaEm4rS8oSeEitPbt9AuLeOGLMb7seLl2Pu84KRbCEQqTKnI1Y/972xGuNuEGVg+y1/45HYTIaCk6iaaW0ZaLHXcA3gSDHCbVMfbPUaU+282FYn3Ew3bcngLiTku98yILCDMANFgPoLY7KnE3wU1mitnUoaGX3yvJTQzJ0mm9H1T4jwUrnJU9eY0kQqN6pMzYenjswEUXGX8Q5qZRZ0HFuTr56MPI3YT8Ac9QjCMG5Wu8Z4DJGOA/epApD+Oz7QIQ3goOqPcAbYHocxqU56SPh6K7iuVUpppCarQJ8I8ePiQkOsmQjAaHKN5UxSuBz+g2MzA64Md04gLAmhd9mdQaP6qiUHL9KoSTQHOz7dQ/l+xteG+AHb6wDb1GMVrtbUOPSAoJ0k6ASiVaIkpBQpbtobsUxZgQSiWewZz2iGqwMf4pLeTJoAxLDGBSz3RVeQIilpqo1lkueL5p3Go8LJWd4cFk5YG3dYIqxWkM2iiIopcFm+T+EOuRQeP2jZsFF+SCfDhromHsKfPrBqrogCSYreihk1RWmnQNFWlYs60UWMeAWKLXP1PTlx7Uau5HCp8e3Xn4nZ29l+6lc9pH3cRmW7N2+MYHNUempMe5cQQBe4R3J4nFFBwPstuEtghiacUN0cTjGzLEyE1VdD5ZlsyyHUQC56lHW/6k2qtlQxjn/rZzlThhn8N2SH5Q7dSZVPTv8/sIg43UkEHpdX+UvQ/QsiOydn6MUfdFwkox3I4=
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796054167-967122
+X-HE-Meta: U2FsdGVkX18XUSX+q41sax3c6Aez8wRyAnF+/nQJZLi+HPG3tQ7UYjl8DR+J4Nmf6eit2kp2MK8XYxzmtSwFNmhGgvsV/Ei+p5PIsj+40cpRgqxQeEed9cJp0b6PPw+W+LTPby/JBpRaT8+WKjF6SlCp3WQEliWJsM6X/8hU66lvB5vegtODzyMbEhMAkIliG7b3pBySyRRER/hzWFRNS8Rf/rl2tEh0KmLZ0RDLA/fzLuoos/4+aJA11DKcUzgZ1Xa8XvXDwt0VCM6ujBZyUJJ8JhoXWm2fGDisJRJnaXdH2VhwJaEerhRs+J9HHLjnEybQbvkD8E0IjK9iaGFBcBk+38apwFD1mRZA2eejH3mCqwaoLuuWd2L6xqtPEbHfqJKMXd88Hj93U8o08dULByfbr9YraXmLA/jEhkD7NdS2tdg8nUx9TMG81ipqUUcItZuGLeCdmF7jV2gYuiOX0CEBw0QeHy2cXeJqI6IvJeSG0pOBymfjkrQJDMX3MQdCySuBpKzktryc/s8qG8MeWCtomEaCdKZC+FED/Qj06R8UrdbOx0r26Zqn3Ay4NI+xCXTrX593aXHlQmJJfGrpOGm4x0RRjZWH4vK2xICpS1b6APgmunic0zwPnGQh4zbOHclI0RVaUFFWqo/xcLaWibkoFS2xiOD4e46BNd+0qQn2jjJUovnovI0k6TjKnPuKzO4ypNeJxsULDTD6/jiOtXSRsf470zdJxjUBruiJxk0dSBd1wgeJfDOCPN7YGhZ7YmOCZGf3rwP8NYrAoPXj0f8RPNOly765bxB20MhovmWMQnMxltE+D1S8YrmeyMBgJ1oWb9ecXHky5wJGgSn5VN/BRKDYYLjwihYwhJ8ZFn7oWorZ/stWR3KjkzkGvFgOxbL2hYUb9Yfn60bgdqHgWJ5X4c5Q6J0z6UeqkLgaSWtN7ASSXlkPtCn95Smt/5rCVXxRQa4BHG3preEFk6n
+ zJcSQaQx
+ 1em8ZwSxVGYJRNJCSwFqEPl74mg724LB+BG5vqr9pf18XAxHdO06J2Wk5YhrYSnpJXt5ngW16dbruNWrHavCjQzzO2y77x+NjVI6G6HC8uU9yI63yb1sgwgq7uIbfdB/+J2aB9CIBzLsV7tDRlznm2QunvMzpq3wAO81lOPh9bNuQgKXdF7rR6CHaED1BPi9pdBvhfqgAk8eqWw6DAxQ8dt2We3SGruOywSV1reYlAb2ghJ82tmo80YflWNIHz4JjDEyHYXF/UJKSY3alF8WeMOA7eh0b0dTTXpT+XAOhNqPZheiJT5m92yHv9D96q9RYUt8PbF3Ev6meBVXz0z0ZsraViS6uMmGNdrWvbULIxqNmQ+NH3+fKBgY36uO3uO+70qkIjUA7jPWkt+jKq2ePltb8sZJ1fjUtEvevlAsGetprMNEtFdjrZX5hAn9lQc5Iam/MjufEjeFxQ0iLo8fiMAGtMIjS+LvfLHEAQ2f4xZzxZTJ89vp0W8TFEivdDEVBd+3NuMfNEXoSO/P4xghDX1JQyJ7a+3+1z4Pyu4eGd2DCZvhczdRI8X57Hf4NE/h8AAqA/1dyUXHuET0zirkfxuZ4XpT6EM6smDiXzXYFpkIzCJeqC3FtwFaREOWXJazXW0tQDsrGdv4UT3HINi1mz23dI0wqtXP0Am5KK2XVgdSJpgkLZEOzlgiOkR8WNGMQL9AMz8bPiMnSM7FFXiotw+Bsc76OIqwkh+g+iK4lnUVpB710nAi/UAk5YA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -195,161 +164,299 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
-> kmalloc_nolock() must not wait for locks, including seqlocks.
-> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> spinning is not allowed.
-> 
-> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> mempolicy_slab_node() calls interleave_nodes() or
-> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> functions with tsk->mems_allowed_seq"). The same applies to
-> apply_strict_numa_policy() with slab_strict_numa.
-> 
-> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> the write section of that seqcount, for example in
-> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> the seqcount can then even sleep in atomic context.
-> 
-> Let's fix it by passing whether spinning is allowed to
-> mempolicy_slab_node(), simply using the local node for interleave
-> policies if disallowed.
-> 
-> While not perfect, it shouldn't matter in practice, is in line with
-> !in_task() handling, and slab interleaving is best-effort either way,
-> unless slab_strict_numa is set.
+On Mon, Nov 30, 2026 at 10:43=E2=80=AFPM Vernon Yang <vernon2gm@gmail.com> =
+wrote:
+>
+> On Tue, Nov 24, 2026 at 02:52:59AM +0800, Kairui Song via B4 Relay wrote:
+> > From: Kairui Song <kasong@tencent.com>
+> >
+> > [...]
+> >
+> > diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+> > index 4e85bb520f76..27ba7fa6ddd6 100644
+> > --- a/include/linux/mmzone.h
+> > +++ b/include/linux/mmzone.h
+> > @@ -453,57 +453,103 @@ enum lruvec_flags {
+> >  #define MAX_NR_GENS          4U
+> >
+> >  /*
+> > - * Each generation is divided into multiple tiers. A folio accessed N =
+times
+> > - * through file descriptors is in tier order_base_2(N). A folio in the=
+ first
+> > - * tier (N=3D0,1) is marked by PG_referenced unless it was faulted in =
+through page
+> > - * tables or read ahead. A folio in the last tier (MAX_NR_TIERS-1) is =
+marked by
+> > - * PG_workingset. A folio in any other tier (1<N<5) between the first =
+and last
+> > - * is marked by additional bits of LRU_REFS_WIDTH in folio->flags.
+> > + * Each generation is divided into multiple tiers. A folio's reference=
+d
+> > + * count maps to a tier as shown below (with one extra refs bit):
+> >   *
+> > - * In contrast to moving across generations which requires the LRU loc=
+k, moving
+> > - * across tiers only involves atomic operations on folio->flags and th=
+erefore
+> > - * has a negligible cost in the buffered access path. In the eviction =
+path,
+> > - * comparisons of refaulted/(evicted+protected) from the first tier an=
+d the rest
+> > - * infer whether folios accessed multiple times through file descripto=
+rs are
+> > - * statistically hot and thus worth protecting.
+> > + * MGLRU (frequency guidance)
+> > + *  Refs  Tier  |- Refs: observed accesses, capped on promotion.
+> > + *   0      0   |- Mostly cold pages, readahead, etc. [1]
+> > + *   1      0   |=3D LRU_REFS_REFERENCED: Used at least once. [2]
+> > + * -WORKINGSET-+|- Workingset floor, unless explicitly reset. [3]
+> > + *   2      1<-+|=3D LRU_REFS_WORKINGSET: Classical workingset, access=
+ed twice, protected. [4]
+> > + *   3      2   |- LRU_REFS_PROTECTED: Protected workingset, promoted =
+pages capped at here. [5]
+> > + *   4      2   |
+> > + *   5      3   |- The tier here is MAX_NR_TIERS - 1
+> > + *   6      3   |
+> > + *   7      3   |=3D LRU_REFS_MAX: Promotion candidate. [6]
+> > + * -PROMOTION->-/
+> >   *
+>
+> Excellent design! Unifying the scattered PG_referenced and PG_workingset
+> bits. Thank you very much for your hard work.
 
-In general this one looks good to me but I just want to note that below,
-we turn the strict slab_strict_numa into a best-effort case when
-spinning is not allowed. Maybe something that is worth documenting?
+Thank you for the review and comment!
 
-Otherwise, LGTM:
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> >
+> > [...]
+> >
+> > +/**
+> > + * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote=
+ it.
+> > + * @folio: The folio being accessed.
+> > + * @flags: The type of ref: FD access, or mapped access optionally wit=
+h
+> > + * executable access.
+> > + *
+> > + * Used by both cache access (flags =3D=3D 0) and page table access (f=
+lags =3D=3D
+> > + * LRU_REF_MAPPED, optionally with LRU_REF_EXEC).
+> > + * Context: The caller must keep the folio alive by a reference or the=
+ page
+> > + * table lock of a mapped folio.
+> > + */
+> > +void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+> > +{
+> > +     int max_gen;
+> > +     int type, refs, old_gen, gen;
+> > +     unsigned long new_flags, old_flags, max_seq;
+> > +     struct lru_gen_folio *lrugen;
+> > +     struct lruvec *lruvec =3D NULL;
+> > +
+> > +     type =3D folio_is_file_lru(folio);
+> > +     old_flags =3D READ_ONCE(*folio_flags(folio, 0));
+> > +     do {
+> > +             new_flags =3D old_flags;
+> > +             old_gen =3D lru_get_gen_flags(old_flags);
+> > +             refs =3D lru_get_refs_flags(old_flags) + 1;
+> > +             gen =3D old_gen;
+> > +             if (old_gen < 0)
+> > +                     goto out;
+> > +             /*
+> > +              * Lock the lruvec if the folio is on-list. We are alread=
+y
+> > +              * doing lazy promotion so in theory we don't need this,
+> > +              * but for now, concurrent aging would still corrupt the
+> > +              * size counters.  This is a temporary limitation and
+> > +              * will be lifted very soon, so the lock here is not a
+> > +              * performance concern.
+> > +              */
+> > +             if (!lruvec) {
+> > +                     lruvec =3D lruvec_live_lock_irq(folio_lruvec(foli=
+o));
+> > +                     lrugen =3D &lruvec->lrugen;
+> >               }
+> > +             max_seq =3D READ_ONCE(lrugen->max_seq);
+> > +             max_gen =3D lru_gen_from_seq(max_seq);
+> > +             if (old_gen =3D=3D max_gen)
+> > +                     goto out;
+> >
+> > -             folio_set_lru_refs(folio, 1);
+> > -             return false;
+> > -     }
+> > +             if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
+> > +                     /* Promote second page table access or executable=
+ */
+> > +                     if (refs > LRU_REFS_REFERENCED || flags & LRU_REF=
+_EXEC)
+> > +                             gen =3D max_gen;
+> > +                     /* First access only defers eviction of an old ge=
+neration */
+> > +                     else if (lru_gen_is_old(lruvec, type, old_gen))
+> > +                             gen =3D (old_gen + 1) % MAX_NR_GENS;
+> > +                     refs =3D min(refs, LRU_REFS_PROTECTED);
+> > +             } else if (refs > LRU_REFS_MAX) {
+> > +                     /* LRU refs counting overflow, bump the gen */
+> > +                     gen =3D (old_gen + 1) % MAX_NR_GENS;
+> > +                     refs =3D LRU_REFS_PROTECTED;
+> > +             } else if (lru_gen_is_old(lruvec, type, old_gen) &&
+> > +                        lru_refs_is_workingset(refs)) {
+> > +                     /* Defer eviction of just accessed workingset */
+> > +                     gen =3D (old_gen + 1) % MAX_NR_GENS;
+> > +                     refs =3D min(refs, LRU_REFS_PROTECTED);
+> > +             }
+> > +out:
+> > +             refs =3D min(refs, LRU_REFS_MAX);
+> > +             lru_set_refs_flags(&new_flags, refs);
+> > +             if (gen !=3D old_gen)
+> > +                     lru_set_gen_flags(&new_flags, gen);
+> > +             if (new_flags =3D=3D old_flags)
+> > +                     break;
+> > +     } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flag=
+s));
+> >
+> > -     /* Promote on second access */
+> > -     if (folio_lru_refs(folio) > 1) {
+> > -             folio_set_workingset(folio);
+> > -             folio_set_lru_refs(folio, 0);
+> > -     } else {
+> > -             folio_mark_accessed(folio);
+> > -     }
+> > -     return true;
+> > +     if (gen !=3D old_gen)
+> > +             lru_gen_update_size(lruvec, folio, old_gen, gen);
+> > +     if (lruvec)
+> > +             lruvec_unlock_irq(lruvec);
+> > +}
+> > +
+> > +/**
+> > + * folio_inc_lru_refs_walk - Update the folio's LRU refs and lazily pr=
+omote it.
+> > + * @folio: The folio.
+> > + * @lruvec: The lruvec the folio belongs to.
+> > + * @vma_flags: The flags of the VMA being walked.
+> > + * @new_gen: The gen the folio is moved to; may be unchanged.
+> > + * @type: Returns the folio's type: file or anon.
+> > + *
+> > + * Similar to folio_inc_lru_refs(), but for the page table walker and =
+the
+> > + * look-around. The LRU size accounting is batched by the caller for
+> > + * better performance.
+> > + *
+> > + * Return: The old generation the folio belongs to if the folio is sti=
+ll
+> > + * on the LRU and not in the newest generation, or -1 otherwise. -1 me=
+ans
+> > + * the folio should not be promoted and @new_gen is not set.
+> > + */
+> > +static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec =
+*lruvec,
+> > +                                const vma_flags_t *vma_flags,
+> > +                                int *new_gen, int *type)
+> > +{
+> > +     unsigned long new_flags, old_flags =3D READ_ONCE(*folio_flags(fol=
+io, 0));
+> > +     int refs, gen, max_gen, ret;
+> > +     unsigned long max_seq;
+> > +
+> > +     do {
+> > +             max_seq =3D READ_ONCE(lruvec->lrugen.max_seq);
+> > +             max_gen =3D lru_gen_from_seq(max_seq);
+> > +             gen =3D lru_get_gen_flags(old_flags);
+> > +             refs =3D lru_get_refs_flags(old_flags) + 1;
+> > +             *type =3D folio_flags_is_file_lru(&old_flags);
+> > +             new_flags =3D old_flags;
+> > +
+> > +             if (gen >=3D 0 && gen !=3D max_gen) {
+> > +                     ret =3D gen;
+> > +                     /* Promote second page table access or executable=
+ */
+> > +                     if (lru_refs_is_workingset(refs) || is_exec_file_=
+folio(folio, vma_flags))
+> > +                             *new_gen =3D max_gen;
+> > +                     /* First access only defers eviction of an old ge=
+neration */
+> > +                     else if (lru_gen_is_old(lruvec, *type, gen))
+> > +                             *new_gen =3D (gen + 1) % MAX_NR_GENS;
+> > +                     else
+> > +                             *new_gen =3D gen;
+> > +                     lru_set_gen_flags(&new_flags, *new_gen);
+>
+> I see that when folio_inc_lru_refs() sets gen, it checks
+> `if (gen !=3D old_gen)`, a similar check may be needed here as well.
+>
+> > +                     lru_set_refs_flags(&new_flags, min(refs, LRU_REFS=
+_PROTECTED));
+>
+> The old refs may also already be equal to LRU_REFS_PROTECTED, do we need
+> to check that as well?
+>
+> But I also looked at the implementation code for
+> lru_set_gen_flags()/lru_set_refs_flags(), which are simple clear/set
+> operations, so I'm wondering whether the check is really necessary?
 
-> This has low urgency, as it requires a BPF program to allocate with
-> kmalloc_nolock() while the task's mems_allowed are being updated.
-> 
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  include/linux/mempolicy.h |  2 +-
->  mm/mempolicy.c            |  8 +++++++-
->  mm/slub.c                 | 15 +++++++++------
->  3 files changed, 17 insertions(+), 8 deletions(-)
-> 
-> diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
-> index 828e7de6dee73..93ad83fe25a81 100644
-> --- a/include/linux/mempolicy.h
-> +++ b/include/linux/mempolicy.h
-> @@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
->  extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
->  extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
->  				const nodemask_t *mask);
-> -extern unsigned int mempolicy_slab_node(void);
-> +extern unsigned int mempolicy_slab_node(bool allow_spin);
->  
->  extern enum zone_type policy_zone;
->  
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 746fd0a137515..c93a278d840b3 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
->   * Depending on the memory policy provide a node from which to allocate the
->   * next slab entry.
->   */
-> -unsigned int mempolicy_slab_node(void)
-> +unsigned int mempolicy_slab_node(bool allow_spin)
->  {
->  	struct mempolicy *policy;
->  	int node = numa_mem_id();
-> @@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
->  		return first_node(policy->nodes);
->  
->  	case MPOL_INTERLEAVE:
-> +		/* We'd have to spin on tsk->mems_allowed_seq. */
-> +		if (!allow_spin)
-> +			return node;
->  		return interleave_nodes(policy);
->  
->  	case MPOL_WEIGHTED_INTERLEAVE:
-> +		/* We'd have to spin on tsk->mems_allowed_seq. */
-> +		if (!allow_spin)
-> +			return node;
->  		return weighted_interleave_nodes(policy);
->  
->  	case MPOL_BIND:
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 5c33d12470601..f970f1e5a9e6a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
->  		if (allow_spin)
->  			cpuset_mems_cookie = read_mems_allowed_begin();
->  
-> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
-> +		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
-> +					 gfp_flags);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
->  
-> @@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
->  	return object;
->  }
->  
-> -static __always_inline int apply_strict_numa_policy(int node)
-> +static __always_inline int apply_strict_numa_policy(int node,
-> +		unsigned int alloc_flags)
->  {
->  #ifdef CONFIG_NUMA
->  	if (static_branch_unlikely(&strict_numa) &&
->  			node == NUMA_NO_NODE) {
->  
-> +		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
->  		struct mempolicy *mpol = current->mempolicy;
->  
->  		if (mpol) {
-> @@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
->  			 */
->  			if (mpol->mode != MPOL_BIND ||
->  					!node_isset(numa_mem_id(), mpol->nodes))
-> -				node = mempolicy_slab_node();
-> +				node = mempolicy_slab_node(allow_spin);
->  		}
->  	}
->  #endif
-> @@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
->  	if (unlikely(object))
->  		goto out;
->  
-> -	node = apply_strict_numa_policy(node);
-> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
->  
->  	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
->  
-> @@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
->  	if (!can_spin_trylock())
->  		return NULL;
->  
-> -	node = apply_strict_numa_policy(node);
-> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
->  
->  retry:
->  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
-> @@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
->  
->  	do {
->  		cpuset_mems_cookie = read_mems_allowed_begin();
-> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
-> +		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
->  			unsigned int r;
-> 
-> -- 
-> 2.56.1
-> 
+I tend not to bloat the code too much for too trivial optimizations..,
+aging produces new gen, so a next aging is very likely to have to
+promote privous folios IMO :-)
+
+>
+> > +             } else {
+> > +                     ret =3D -1;
+> > +                     lru_set_refs_flags(&new_flags, min(refs, LRU_REFS=
+_MAX));
+> > +             }
+> > +             if (new_flags =3D=3D old_flags)
+> > +                     break;
+> > +     } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flag=
+s));
+> > +
+> > +     return ret;
+> > +}
+> > +
+> > +/**
+> > + * folio_inc_lru_refs_isolated - Update the folio's LRU refs
+> > + * @folio: The folio.
+> > + * @vma_flags: The flags of all the VMAs that referenced the folio.
+> > + *
+> > + * Similar to folio_inc_lru_refs(), but the folio is isolated.  Only u=
+sed
+> > + * on mapped folios upon the final eviction RMAP walk. Since the folio=
+ is
+> > + * isolated, folio promotion needs to be done by the caller.
+> > + *
+> > + * Return: true if the caller should activate the folio, false to put =
+it
+> > + * back in an older gen and wait for a second chance.
+> > + */
+> > +static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma=
+_flags_t *vma_flags)
+> > +{
+> > +     unsigned long new_flags, old_flags =3D READ_ONCE(*folio_flags(fol=
+io, 0));
+> > +     unsigned int refs;
+> > +
+> > +     do {
+> > +             new_flags =3D old_flags;
+> > +             refs =3D lru_get_refs_flags(old_flags) + 1;
+> > +             lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECT=
+ED));
+>
+> When the old refs already be equal to LRU_REFS_PROTECTED, the following
+> checks may also be needed.
+>
+>                 if (new_flags =3D=3D old_flags)
+>                         break;
+
+Same here I'm not sure if this is likely, folio_inc_lru_refs may hit
+folio in newest gen with max refs frequently, while here we are
+evicting cold folios.
+
+>
+> > +     } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flag=
+s));
+
+But I think we really need to have a variant of try_cmpxchg later, to
+skip the barrier when the old equals the new, speculatively.
+
+Anyway, really thank you for the careful review!
 
