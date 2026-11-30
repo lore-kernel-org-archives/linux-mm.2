@@ -1,135 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04364606A32D
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBE75606A682
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:46:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YVmGBu5g;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=I36dtSUB;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MmNRva28;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbgcbPwa
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zNuFmdcF;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KuvIp8ye;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=r6F0wEfu;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QQNFBqHI
 Received: by kanga.kvack.org (Postfix)
-	id 26EEA6B05B4; Mon, 30 Nov 2026 08:38:15 -0500 (EST)
+	id B85BA6B05B0; Mon, 30 Nov 2026 08:46:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 21F9D6B05B5; Mon, 30 Nov 2026 08:38:15 -0500 (EST)
+	id B5C4C6B05B1; Mon, 30 Nov 2026 08:46:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 10F6C6B05B6; Mon, 30 Nov 2026 08:38:15 -0500 (EST)
+	id A72C66B05B2; Mon, 30 Nov 2026 08:46:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DDF316B05B4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:38:14 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7EBCC1A09AD
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:38:14 +0000 (UTC)
-X-FDA: 85491889308.02.B248F10
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3A7396B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:46:56 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id CDDF9A6F4D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:46:55 +0000 (UTC)
+X-FDA: 85491911190.28.4C12FC8
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 65C7780012
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:38:12 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=YVmGBu5g;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=I36dtSUB;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=MmNRva28;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=MbgcbPwa;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf30.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=pfalcato@suse.de
+	by imf31.hostedemail.com (Postfix) with ESMTP id 4CE5620004
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:46:53 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=zNuFmdcF;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=KuvIp8ye;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=r6F0wEfu;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=QQNFBqHI;
+	dmarc=none;
+	spf=pass (imf31.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796045892;
-	b=PtfNiluWi1Z4vofvrXpx7YAqeatUO+RR98bNxYlJtPxjw1xwioGbbuzRmDg7L+yJJr+5ik
-	mCAxgdRHOL0hN+YvO+JccNksCWlrIkNvhFJcN2GR6ctL0Ygbe0MqloAsn3KL8odJRX2CV2
-	rsSysB1nnretzV9e+dmZXCxg/lPZit4=
+	t=1796046413;
+	b=AIC6GR/MgrwkMWqeik1gHdIOUBA+Q1/1CzqzF4IUHXIDuqpJ15vD6H0+S9JYZy3bupPe6C
+	sC8U1TpSHbGsH7duvMdsijhyZtazm1T23ICvl42ycWaPOqr0nj8uYAXbTLdh8nLEGRg7b5
+	xP42MAwBveuzhdZYMi+lAc49z4xunFU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796045892;
+	s=arc-20220608; t=1796046413;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0ZInLICfR01KIowH/jhQw6NSiXszZWEAbBfzwcgdFHU=;
-	b=3ZbQ0lyHDy0S3OtNc0v3bCidq4JEmI0agLENJCuBH7DAdsHHU4MxlVN/Nh1mqLziv/aLqc
-	6+S1Wc0HFxODVnfnO/xqNC6a0Rg9lxndM3qKHqsjxElO196BOUa4geS2j8SFWWwiD6IJ+M
-	RnHPHsyZbBQKhzsQ8RBromgYU6y8C+w=
+	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
+	b=ubl2SGywLYOVGv5w6Zuq+eXdlFFaVoWv53p49ogGTmV6f6KIgtTQhss2WpAM3yOcofxTWN
+	MIZ5WGcg5HNf6gnTNypclpN3tGFmZCNsOfmO3Mn9qHXLnLqmL2teWgniIwbV+/ieGCfc8E
+	xMeGhjtDQiW+nIrWxhhjIplf6cwrFwI=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=YVmGBu5g;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=I36dtSUB;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=MmNRva28;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=MbgcbPwa;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf30.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=pfalcato@suse.de
+	imf31.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=zNuFmdcF;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=KuvIp8ye;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=r6F0wEfu;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=QQNFBqHI;
+	dmarc=none;
+	spf=pass (imf31.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id D67121F458;
-	Mon, 30 Nov 2026 13:38:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796045891; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 7496E1F786;
+	Mon, 30 Nov 2026 13:46:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046411; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=0ZInLICfR01KIowH/jhQw6NSiXszZWEAbBfzwcgdFHU=;
-	b=YVmGBu5g0apXe942sWHtRhQfOf0T4F6Zp4bVfJARP3vrTcUfo8CIeNLnTc0du/3mkMp9JF
-	uZ64O5xtQoayTajCWM+njNWswAjLt2vqxOs6e19zWmBtCiTaJcvb7fwDkJerCZ8p+aBWnu
-	B+6b14nLhCOaMXmHyoqZpp+L9JDRYM4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796045891;
+	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
+	b=zNuFmdcFBpkFi5JqvmqgiZBqgeaVMs75wcnHBiUzr7gvJVuLX7wKKI4QdQSjVN8rUlKSFn
+	ZA8ZTwxJkHA4h8Lhg5P0Zsh400CgwL/nIr5MhGSidJC6UpI2AtazzzpTXIq5jFYO5vRK9I
+	cjYByHf7a0ENd0uh7Bf/jvaK6qWTr7A=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046411;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=0ZInLICfR01KIowH/jhQw6NSiXszZWEAbBfzwcgdFHU=;
-	b=I36dtSUBVm3eV0WmQj0mDhlFUbc8Rr0bmgqoL6R74KovAXISfxdsKq+yLuiyC6+eT/J3k5
-	VSJkpqDM8nK9IBCQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796045889; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
+	b=KuvIp8yeqnsuTwrDJm6md5N/qxMy1ExJRpiRe+Sc6NnjhyydI2RopWMmBeIo1P7J7l/7+F
+	X6KIT6CdsASc9kDQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046410; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=0ZInLICfR01KIowH/jhQw6NSiXszZWEAbBfzwcgdFHU=;
-	b=MmNRva28Ndcr6lv1QV5w6ZYGeW0CaF2D+01dAJe9R0VIFPoKNfoKSsxE6NBdTu8HQTcuSB
-	T1vAux+cC2gOwRALcP1xBJZZTgne/yy0BoozAQtZI0bvCPuKgk0ntY7W9bNlPHh2XTTIU6
-	xYcfEnR7/FgGu6u58CHmkV7nfm0fy/I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796045889;
+	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
+	b=r6F0wEfua35x1oOxJzVKp+vH6O3ougXnpxlYiY/bruilJPiwNFkirYRBjxi1g497YpEwwO
+	SGQW/ZCEN2KdzveOjgbLs1F3tldjvLMQblUlum22tDPLPXPmwqwVC5nSc0fT00QSTpl7RV
+	dkH92oecKhGQa6e2RPwRWo/+JoXgfkM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046410;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=0ZInLICfR01KIowH/jhQw6NSiXszZWEAbBfzwcgdFHU=;
-	b=MbgcbPwafvX7vKKKSL1zvXHLAYGBKuEooQIf+lpHhsAjN4Bt+uJGepNYmN/zz33ldMtT8O
-	KachHxy0AeFWK6Dw==
+	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
+	b=QQNFBqHIOc5rupN+DuupyT9UM7S5gOiT/ba4xWTyL5AkwkUVFWnvT6T6JBrdPyIyXwmB86
+	p/dKWqNHRyGe8zAg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6FAB813408;
-	Mon, 30 Nov 2026 13:38:09 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3A0D313408;
+	Mon, 30 Nov 2026 13:46:50 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id +p2RD0F8DWtmXAAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:38:09 +0000
-Date: Mon, 30 Nov 2026 13:38:07 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: stable@vger.kernel.org
-Cc: david@kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH 6.12.y 0/6] Backport of "mm: limit pagecache folio
- refcount"
-Message-ID: <aw170CVKtyqrh2Rz@pedro-suse.tail5790ac.ts.net>
-References: <20261130132456.391567-1-pfalcato@suse.de>
+	id 1MsIBkp+DWv/ZQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:46:50 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id A88C651385; Mon, 30 Nov 2026 14:46:45 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:46:45 +0100
+From: Jan Kara <jack@suse.cz>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>, 
+	Ying Huang <huang.ying.caritas@gmail.com>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	ZhangPeng <zhangpeng362@huawei.com>, Hannes Reinecke <hare@suse.de>, 
+	Christian Brauner <brauner@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>, 
+	John Garry <john.garry@linux.dev>, Zhang Yi <yi.zhang@huawei.com>, Baokun Li <libaokun1@huawei.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, Theodore Ts'o <tytso@mit.edu>, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] mm/filemap: update the folio order range atomically
+Message-ID: <w6wjmsp36ouwkvre6ma52zsoe6f2vbli72ib6v7iqruwyfx3mv@wwcvaky6o45n>
+References: <20261129-filemap_fixes-v1-0-1546675e3c97@kernel.org>
+ <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130132456.391567-1-pfalcato@suse.de>
-X-Rspamd-Action: no action
-X-Spam-Score: -13.51
+In-Reply-To: <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
 X-Spam-Level: 
-X-Rspamd-Queue-Id: 65C7780012
-X-Stat-Signature: n7igmexr8g57a1y4a9uxgoumo5ykti3b
+X-Rspamd-Action: no action
+X-Spam-Score: -11.51
+X-Rspamd-Queue-Id: 4CE5620004
+X-Stat-Signature: zouebmzea56ha8hrxsnpzdon4bidcphu
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1796045892-81790
-X-HE-Meta: U2FsdGVkX1+hSrF6fmZ59WX/rSkHtRfOS63aay0tyBBsudlJo4E2wFO9YYfXHRV5my3zsgJsvM1I1wvANeNryp3B96IokXmpOhyQFQ0RctJ1PpLWy/aTREGRvgA5B/zvHc8IozkmMo+TF8VvC7Nyv/vJllwvnlwMw1gc1GksGTfDrZ1CGOiVAdDIwRMPkVHMJLwX3S2bJwIgTFtPF9TYYmmRKYLXLN64RK3cQo0Lnp4En8dXQYPVw/p0x06FCyLVwfNEyPruHQNXs8Z+hsfzgC3foac/IbhDfjzxRPa3D/09nilnlaIvpUO+TGy8CHNVvt4mL7Xe3QJW1/lGKIVN9lbrEvWyolFX3/tEYRf8bl0oxNLfsaj/LQZCj8axCnWjCpf7kp8wIADXqobvHGt6EzbsNqNSHIIvwkfxIzvDBMEqyLZ7CiOoozNOT9WbEVMLwHt+iX2TaS67bxYx95jR/zpJlUguGlVbKS3lqyjlN8Dl9WQI1lJ8leTqFVDg2+EcIUrLmFJ1YZKMi8exrdlmNhV6orlib0HlZrvPVqosqgqgljzTz9Xuevvefm6jllO9zVOBC/t1SqY+CMZyvs9t657EL1tIDBoHvW1N0q+tBFmeuXxl3qn5cPBvhkrQQ1bsBntCIRPrYZnud+PWS5PE3PinSf0YTuBAftbKbtvW7D2ldlXxOuR7HW7lKzZGe5Nj8EP4z15D/6XfCfMo1P11lIPuO9oNKdt6YYgWU/v8txkXIWiuGU/uz1MLVV67LLl08BTPJBiEgD1ObkWujWXXXf8IQ1hghbiPj6W3OP3h6MKWrX6764R+nF8YOehW38S3TYhiU33v8pAT8BJndOGdH4DxBL5X5CTS4KH0IMPt4UVnTEPNuzNNf2B4TLfNYWcNJWXRDAHrdyawRmLqwXXp/X7o+h8OognAdPeX6033w4ZMpu4N799QJ+bifbYoRVRi4vzElDP/t0Bay2pnw+s
- COOS3aB4
- fxlEmRRtV0xFS+t7+mynL3Bl50Fg3MoYaDowJ5C9cqFGBS2AbeEXR7m0HnCUjprz5VqLhSu/OWk0GevQzz6wQnDXwJD/ZDIT+RO+x8aydm1PSXNzQw3+jtYMkHMp62+LhBHTOHWdEEaLLuaKsUlyZm/65GudwsiGsrfWAA3Lu0MfPS+2lLy/jVpwAXG9qwq7x2BEfMLXksl+iG54hfF+LDq0Pg6bTw+jObM/9MHfzOIRCdBfB/ERhVccmVT9mOOEnpcd35ztu6559UtMqojit46iwnUXMo8eJ6YWNG5yOJTJ6HZzt8oXmdInJMLVhExhFJH9dmxh8q8DRliXAhz6yEMsEp2/GpN1doLxQnQ/3znDtV6c2tOZLzmq6Wn17VGWO+ElAhxwE4E4NpprAv3/cwULztWdpaLJ5EJ4q9dOZzhK1pJMNi/TUW5uTBrPBC2zA4cMWKeaBL06M8abtOy3RMtYTifojLlJPRB7opoFKZA/HS2ySLZHlQrE+5g==
+X-HE-Tag: 1796046413-290452
+X-HE-Meta: U2FsdGVkX1/TKy2XilQi5X2/tEl+THroCFBY7fydQnmSRWg0dDU4fzQQJf+0XQi1jWkpteG3hki5nrbmt7C6skI68C7H+K1Mu/VF9fax3L4rpJcfJZUHfIASANK/vvQRZ5wQgEipe8V2b7BEG74ZBWntLeTl5EgOoGKPAs56xWSvkAdGAFtHKfeimuyj7DlvuaJVJSg//v15u7sLw5hBgShRKr+Be09KJcDxze5QiMRAWSlG8eFXWIUcDw5j00enTYGCDD0Z2z0pSBCH0FcUni0tAJHInFIr33fu24ksSlMC2sm7c9CyuRsnVmtorN+LTHFjmSzcNaN4Qq60Xp87Y/aCndhBrsmyL9hmgbxcln/NlZis8VwCVCy3DC8MeWNX2ZCddOEUXg7NiGdeKd646J2+3pYR1GHKrBNOZD562Cdo3WYIrybXlU7FAivA+zLc+aeJEaPWlDuNQ3Fnc1BmWzWKrGK4cqVPmmxYoyeDEcEQvhs4ggcFZVXOQP9LnyRQkOEHEM7Fqiz0GFKZtH4Pu8M/UXI47JhV7sin2V7aU0GX50UOkbefLDXJj/oGRnR/VK1+q2ibtDpYzOb0XauZSvnj2DbhwVUmabshafUKPHZzPGeleX0N3/83duz5v01qDF+vF1iznuAwZuGoRSbWxfD8N64Pyi3ghi8RNLvSPJNb3BQ6SqaR9Si1EXg3gGHKajjAhEJClA/B0tz9iJL09mVWE6b/lesjISTWen8uy/gBikpW4x+22b45N2h0mkfn6Y0Xb9rOq0xaIc+XvhRe9pZbgPZCrBTbeZvPQV0GZU0ebgrwN2xoL8yhYRLtFX0qb6R3rh2XXwB6dAvxOCQPXbBxWPec04EkN9mgKcH8blk2Eroq4hySDVZBgeyKb+ZfJgl5yF+wHtPAAijFOuROfDdfkO+zAhA/Cn9quW303AXMESUr8xvRupMpLjwvh+0bieRarIWqMMXtTZM0Kda
+ E14eWFME
+ pCSOeVxNPGVfa+3245dyz+LQWgEk+Ib4HCMWpiEvTBWSxYx2N6gwhQJg/FtZ8nQevJmGiXbLhbE2FBOFsi9+Wjytuhw3Xc4fRnduJ7hzTAkUr4RQX/cxDPxXhkNVLsYFlccWxje+0iv7skSvADovOOV0sJxVXREgyARmX3WjeLd4Gm2pByxh/oHvfTzVBUJbe5NL0iuV/0kgm8HBTiTRqGs3m1v0ashL5KBlItfX+8rnOwhbR2Pe+hOjNrX2DlvPlMCFQeXXFZ+l7L+pk6yBRqtxdXThtN1mf7NN7PNB+tUbxY5C0CkOXZfUgeNDUTxEPPYFjpKiOAN3qUt/PPAuOd/3wyAfqC5zEmlAhqJ2FeZ7gWNvEFqGhWZiNgOzi+dKySdncOApdnpq5MKdv3z+WLSK3oNETkQOrC6neycrgwvVC2y4jQBBZeBW6KVZT5oRDOg6pAowH2Puwc1ENPqcFFK1EINKw93il0/pb7s6Z2fZRqKrsfcQYXGI6IjN7DbSjWqyTxpQjpatvpUeImtwR0V35KV3avdJaR3aYHPMYSa6wA1A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,71 +147,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-+CC linux-mm
+On Sun 29-11-26 10:05:10, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> mapping_set_folio_order_range() updates mapping->flags with a plain load
+> and store, assuming that nobody can modify the flags concurrently.
+> However, set_blocksize() and ext4_change_inode_journal_flag() call it on
+> active inodes, and none of their locks protects from concurrent
+> mm_take_all_locks():
+> 
+>     set_blocksize()               mm_take_all_locks()
+>     ===============               ===================
+>     load mapping->flags
+>                                   test_and_set_bit(AS_MM_ALL_LOCKS)
+>                                   down_write(i_mmap_rwsem)
+>     store mapping->flags
+>                                   mm_drop_all_locks()
+>                                     bit is clear, no up_write()
+> 
+> Consequently, we can lose concurrent setting/clearing of AS_MM_ALL_LOCKS,
+> resulting in i_mmap_rwsem staying write-locked forever or being released
+> by another task.
+> 
+> Let's fix it by updating the order bits atomically, and document what
+> callers on an active inode still have to ensure.
+> 
+> This has medium urgency, as an unsuspecting admin can trigger it,
+> leaving i_mmap_rwsem locked forever.
+> 
+> Fixes: 3c20917120ce ("block/bdev: enable large folio support for large logical block sizes")
+> Fixes: 58fd191f99f3 ("ext4: make data=journal support large block size")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Of course I had to mess up when playing with send-email CC supression :)
-Please see https://lore.kernel.org/stable/20261130132456.391567-1-pfalcato@suse.de/
-for the full backports.
+Yeah, I wanted to do this for a while but didn't get to it. Feel free to
+add:
 
-On Mon, Nov 30, 2026 at 01:24:50PM +0000, Pedro Falcato wrote:
-> Hi,
+Reviewed-by: Jan Kara <jack@suse.cz>
+
+								Honza
+
+> ---
+>  include/linux/pagemap.h | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
 > 
-> here's the backport of the "mm: limit pagecache folio refcount" (or part of
-> it) to v6.18. This wasn't particularly trivial, all patches Kind Of Apply,
-> except where they don't.
-> 
-> This includes two patches which are dependencies (not present in the v6.18
-> series).
-> 
-> Also note that this doesn't include the iommufd patch, as it blamed commit
-> was only introduced in 6.13.
-> 
-> These backports do not include the net fixes, which haven't hit
-> mainline yet.
-> 
-> I'm probably stopping here. I tried on our (downstream) 6.4 kernel and
-> nothing applies. I fully expect it to not apply on 6.6 LTS, and other
-> vintage kernels.
-> 
-> Anyway, please consider for stable.
-> 
-> To: stable@vger.kernel.org
-> Cc: linux-mm@kvack.org
-> Cc: "David Hildenbrand (Arm)" <david@kernel.org>
-> 
-> David Hildenbrand (Arm) (4):
->   mm: limit pagecache folio refcount when mapping pages
->   mm: limit pagecache folio refcount when splicing into pipes
->   mm/mmu_gather: flush pending references early before the folio limit
->   mm/gup: limit pagecache folio refcount when grabbing references
-> 
-> Matthew Wilcox (Oracle) (1):
->   filemap: Add folio_next_pos()
-> 
-> Max Kellermann (1):
->   mm: constify pagemap related test/getter functions
-> 
->  fs/fuse/dev.c             |  5 ++-
->  fs/ocfs2/alloc.c          |  2 +-
->  include/asm-generic/tlb.h |  6 +--
->  include/linux/mm.h        | 89 +++++++++++++++++++++++++++++++++------
->  include/linux/pagemap.h   | 66 +++++++++++++++++------------
->  mm/filemap.c              | 29 ++++++++-----
->  mm/gup.c                  | 32 +++++++++-----
->  mm/huge_memory.c          | 10 +++++
->  mm/internal.h             |  4 +-
->  mm/memory.c               | 39 ++++++++++++++---
->  mm/migrate.c              | 11 +++++
->  mm/mmu_gather.c           | 10 +++--
->  mm/shmem.c                |  7 ++-
->  mm/userfaultfd.c          |  4 ++
->  mm/util.c                 | 26 ++++++++++++
->  15 files changed, 259 insertions(+), 81 deletions(-)
+> diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
+> index 73af18a373670..0363ce1b1e5ab 100644
+> --- a/include/linux/pagemap.h
+> +++ b/include/linux/pagemap.h
+> @@ -411,8 +411,8 @@ static inline size_t mapping_max_folio_size_supported(void)
+>   * something the core cannot know).
+>   * Do not tune it based on, eg, i_size.
+>   *
+> - * Context: This should not be called while the inode is active as it
+> - * is non-atomic.
+> + * Context: Safe to be called while the inode is active. However, the page
+> + * cache must be empty and must be kept empty while setting the order range.
+>   */
+>  static inline void mapping_set_folio_order_range(struct address_space *mapping,
+>  						 unsigned int min,
+> @@ -430,8 +430,8 @@ static inline void mapping_set_folio_order_range(struct address_space *mapping,
+>  	if (max < min)
+>  		max = min;
+>  
+> -	mapping->flags = (mapping->flags & ~AS_FOLIO_ORDER_MASK) |
+> -		(min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX);
+> +	set_mask_bits(&mapping->flags, AS_FOLIO_ORDER_MASK,
+> +		      (min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX));
+>  }
+>  
+>  static inline void mapping_set_folio_min_order(struct address_space *mapping,
+> @@ -448,8 +448,7 @@ static inline void mapping_set_folio_min_order(struct address_space *mapping,
+>   * indicate that the VFS can use large folios to cache the contents of
+>   * the file.
+>   *
+> - * Context: This should not be called while the inode is active as it
+> - * is non-atomic.
+> + * Context: See mapping_set_folio_order_range().
+>   */
+>  static inline void mapping_set_large_folios(struct address_space *mapping)
+>  {
 > 
 > -- 
-> 2.56.0
+> 2.56.1
 > 
-
 -- 
-Pedro
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
 
