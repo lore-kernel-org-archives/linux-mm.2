@@ -1,107 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F358606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C27BC606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/Z/rg9y
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcr9iS4A
 Received: by kanga.kvack.org (Postfix)
-	id 4980D6B05B9; Mon, 30 Nov 2026 11:02:27 -0500 (EST)
+	id F23D36B05B6; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 449476B05BA; Mon, 30 Nov 2026 11:02:27 -0500 (EST)
+	id EFBB96B05BD; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3381E6B05BB; Mon, 30 Nov 2026 11:02:27 -0500 (EST)
+	id E11B26B05BE; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 7E9A96B05B9
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:02:26 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id A55D3A0B20
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:02:25 +0000 (UTC)
-X-FDA: 85492252650.12.94C88DE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 4604C40011
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:02:23 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="T/Z/rg9y";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C69B66B05B6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:04:22 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 438D840B31
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:04:22 +0000 (UTC)
+X-FDA: 85492257564.10.F2C3909
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 878B0C000D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:04:20 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=mcr9iS4A;
+	spf=pass (imf10.hostedemail.com: domain of 3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com designates 209.85.128.72 as permitted sender) smtp.mailfrom=3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796054543;
-	b=kjPmHsKkFsNl6rueGivyzfZaMLlTUN73FF/DKUcCAbB2VTktC0ZQ4f7VXBeOTUpo2nCyTc
-	alNUJwpMQcSEnhFtG6LcdprwkeXTnc0gLZp/6BKSRjFwMhhkfJzNO2V+XK9sfBrlGnG6Tb
-	ZQaKslIgvQHqCmHsezyL9yJrK2cIh5E=
+	t=1796054660;
+	b=b9uK6A27TR7X8fso3FSoqUS+xcl+L6HRdeFnmQcYG+FcLbzqUMlv5jT+ZzoWjxpRxJy+mf
+	PsJpYV1Q10l+3cf4vaHWlfyshtp4zZlXt5E09tYQJqqg0VKMarBWbVbzsyUyWizIsi1TNQ
+	2d+3HMD2FUgvjEkQ+dBW2E14KfOQeoI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796054543;
+	s=arc-20220608; t=1796054660;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DD+enpvXwyPsNA0DXB9ool1OLSiimE1+mcINjzAigl4=;
-	b=xfW87v1UOijoqV6Nk7DpuxAiFGi1lW83TSskvAgYimcVzsXtGk2YVBs+H+tRBVwRoDZgvD
-	6/VdTh7cNbdwZekklmQ15hSV9TTKPJsbtcxBnlvzSUngXEgqoc7ZDBjmdS+fUKXtj6wD9I
-	yHtb59/RtLPrtCCAmDD0Qiyr3ySgmZ0=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=AKR3RyQX5uLHfVdw8uc0lz/8vGPfHB8wvP/ucnuC9MU=;
+	b=SVMADK1ZBgRZLvUpDroUjCmFe7oRqcgE7iOHA+mBqRs1x8CNScl2aPBfMRF+3TIqrnppxS
+	yRuEjPuUvEoOwnlhAvQNe1HEW5jb3L5f5wz9h97aSCxeYswm8Z0SKAvqcO3uzCOwEfSTHi
+	Ffn8nAF3UqdA9CuQrN78ZHEKFL3/k2o=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="T/Z/rg9y";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7B7084445B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:02:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F5E1F00896
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:02:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054542;
-	bh=DD+enpvXwyPsNA0DXB9ool1OLSiimE1+mcINjzAigl4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=T/Z/rg9y5HfoRNMbbH86eW1dHlD5O9bsqEH1YZF4j7dobKPEl2UzRSAM/uoqIcflI
-	 CTzxCEFBZXL9RBJ3dy2oSBtwKf7KlDSuSY/yfXLKpLKJBuq9vOyRyQuEsezAzZXcZB
-	 THUiAxvJhcCZdU2U8U5zG/czwoybG+NDqlpGNrvPsdzxVz//xdlqW0K0hbf0RMdFT4
-	 WjTlPGBuX6nBmu57TgL4EAb6pd6/7mba7W2ez41E+JBBku0skbw2KlZdF25GiEkMJ7
-	 XZPV0gJfl8eJMO9CqbC8bnVtNAiedKvfzVmqOI8kHVOQsgZLeLplRfSx3oz7VA2LM/
-	 OpcMXg3uHhYkg==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso12540545a12.2
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:02:21 -0800 (PST)
-X-Gm-Message-State: APuU4Z8dqygqzvUZ+y4/u1z8fcwZvpjFChh2B47qQ6aRs6ZAYIfm8tA5
-	M23213vWFQ/eNu3KiGmA0Fjq62Uer7spTI9lvaCu/3uQqnJ2jvecxAzugxgKVaAfWZPvh+5/5kw
-	6ZE5ayRX7GpF/BgPK9A00hXpFhV1AXbRGTX6uYIFHDg==
-X-Received: by 2002:a17:907:5c8:b0:c52:16ce:c353 with SMTP id
- a640c23a62f3a-c5216cec455mr206917666b.18.1796054540636; Mon, 30 Nov 2026
- 08:02:20 -0800 (PST)
+	imf10.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=mcr9iS4A;
+	spf=pass (imf10.hostedemail.com: domain of 3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com designates 209.85.128.72 as permitted sender) smtp.mailfrom=3gp4NawQKCFU09A73BB381.zB985AHK-997Ixz7.BE3@flex--dmnk.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a35db2d6b3so76519695e9.3
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:04:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796054659; x=1796659459; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AKR3RyQX5uLHfVdw8uc0lz/8vGPfHB8wvP/ucnuC9MU=;
+        b=mcr9iS4AkyhcZPYngfL803FW+fciznvt8ycl8059dzZryy3AzejtalG41QmNvigcCj
+         biD7hyzeRPGZA2WWdA1lyoavuGxEi6LVtnHLTzk+wjQZzH7Q0G0yowMJeQVRJWIgKSwk
+         t/rBnWJCpcRYYrRoVkmsojYm4obGXs4Wg0H3217fhPPbGD90rZS3xCdlO9MguQQfKneH
+         PFSygdVqJ/xK3Uf9grA5u8eEDVB39PdOm32gx8sD2pqkxer02apfu9/FPyHEeaNNoCQr
+         AU3dJ8zVmQPq5eBpvljm7bZX1Koviw2Dy31+mRw3q/oYNiwGwVXtbBJhQQvDGARwfK6F
+         1pQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054659; x=1796659459;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AKR3RyQX5uLHfVdw8uc0lz/8vGPfHB8wvP/ucnuC9MU=;
+        b=bbdJvL578LyHTofyfFACKI2mKaQpTVIy1pRQ8eCdfd5CwMQOV4EDwpiiorasstwYaa
+         u2ug/2bBKaR+20eb2UfnYD01vmGPB4eQb6kBqjxJlUh5ymg0qDXKoJE7/Up+bYpNiKAI
+         lYhM0a70FvgmRirSF/RwoFQR3u8xTVH40cxpSH9n3yu1jJh0BVtAtOKnrXHtbxu7oRPE
+         xw7gDHg0AeXIx6eCFndyRYYLTmRgE8gonNgWEDmO5ujZjs/k1s2WlWM5ibaZ/h3C52ce
+         4pZRLPt+GPUZq/6dp1Bd78ZtynEVZAzD5U4uX3SG5I/h7f/KMtZkqMTPKoy02BarVf1d
+         jzQw==
+X-Forwarded-Encrypted: i=1; AL+hErEZflHN+d2s9I1DakzzuixXGUj+mPUC+Ij6nWPnmGb55bHfN/a8l4VeYUFCEFJaqCSvWU43wbAD6g==@kvack.org
+X-Gm-Message-State: APuU4Z/3lLtcMYCjDr4BgrAH632hk+ZF6PvXB0CyDvzcsN3IFvLowvjc
+	2YLPor5YptBWHR9mBVUKsfVk2Hq8FAcfRmfcliFM0nDt8mEMoczRZUkV+g17j47qA1DVLzjucw=
+	=
+X-Received: from wmcn22.prod.google.com ([2002:a05:600c:c0d6:b0:4a1:f1e1:c6d6])
+ (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:c84:b0:4a8:9a2f:d27
+ with SMTP id 5b1f17b1804b1-4bb8881f47emr706398795e9.25.1796054658731; Mon, 30
+ Nov 2026 08:04:18 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:04:17 +0100
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:02:09 -0800
-X-Gmail-Original-Message-ID: <CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com>
-X-Gm-Features: Aa3M54qTEr34LDQSSJOlLxy8TZWPJOBWS41y4nMil1yODPipmN4Hts4KOxSBvDE
-Message-ID: <CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com>
-Subject: Re: [PATCH v5 13/19] mm/swap: bound synchronous discard outside the
- allocation reader
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
-	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261130160417.2643255-1-dmnk@google.com>
+Subject: [PATCH] hugetlbfs: cap shared mmap reservation at i_size under F_SEAL_GROW
+From: Dominik Maier <dmnk@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>
+Cc: Lance Yang <lance.yang@linux.dev>, linux-mm@kvack.org, dmnk+artist@google.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 4604C40011
-X-Stat-Signature: h4i8cxdhq1bk3cqa4qyru33xrrj64g37
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 878B0C000D
+X-Stat-Signature: 1hf6sqi5ydido53cy3ic8kbggruckzfp
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796054543-330542
-X-HE-Meta: U2FsdGVkX19P52mEute5QDrlnOTdyH0gyYHQuIT1CB7LXD+Ix8+L8FGDWIu+Zwykb54iBJrlYAXnpKMOfekXTqiBHkBnMxBqQGAeWK/WFgSQLxAux0B5KqUiLiUDqk408et761cxoyRf/0+sxt6HwtFqvNmKQIuZsxhexQ0u3lWhYY6IEAP6iJEYSYQtdWBDHBBsHtS6VeofIbvGGiMq1nRTV8MT1nwQ0ybFWPRYLDFmdCJSnH3FSLAMsCL7pYkktpi0MrjDmM3i9ilJySkO8ChWljhqsMy4uOBtxTlnN/qbsGnBFr6RmGY8Vm4xFmLZqrX1zeTVaqk0qMFKPcEj+s5Bx5L3IWJWvroRcOipk968j2UY9Ta5ZmUCshxKRzt6nH5OMElFyl/4V2cA//hQze5HWEOZbMStlW0blcUPbMUgN16QqGwdPYS5TxbbrQLQ3H6yPHkbkjkyG+gcwYLZPkK+Ef/jOnzUzKgpPlR6iLpJQM3dNeFWWiyU7f+9/mQMd62T8KashlDT5DgDiTZ3JNzFX8n6FqEfDrH7WXjTIu/8zBfPoi/zQPWimK17PwgZmUt3jB/ndbZNfBT8V2RBFGg0dIQutQL5pD840AfV3RgcWW0syFk1DMYCKRD3ymrwdBHdfgLjEUlT6ZHLEV8iB8BDil4mmbc7VHUhlegAKVJazuCqoHUabMzHo9+J6mg3/6naRl69n8gIs4wlEX0mtxjqt3C72MfrNcCLfGfv7JXEwWVjOTmkBlcW4bq70cg4+miLujj9bNEiIsGMpd0B6sfgYmZCcDD0lVeuHPkmg7mihEC2jLeaotn7Lk49d1o/ygSdbUaMyOigZSzbps+do1cXQD22hSnJaMjTWMu07wPOAQD7dKEym4WvS9wkAyYWp+ipkpShiltaZaYrCPD17Tiw2J+NA4+HkNDNtxqzy+YmEKy2KZABM0sQfbrYjAuR14c1PjEaMOrF8afkzBJ
- wd2z/lIa
- iImeUkox4eWp0WK7E2F/+2a5JqWaOWkywkaRm7DyCleCBOHHeZZrdnEHxN9ANcKguGtmXrlE9JE4ofX8g/TpCYZMATl2qavrbqfB+Q03bhBovICEMxZjeDyWpZf3n9/9wfQEyvT0xo0mrK3FF/bkP/NK9GXGgdhAhek6bWABBJf/YCYtX2IKLeDnwk+2ua8wSqGpE7y8x8e9UOvMxKd9GHGXt/wkIexkorFKq198iF9jHcfdVIs9EGohPEHyJIECGRhgLGIV6ZoBPJJFtfl4BMKw4/SXh+zlocxNc9KuYsjLeP5dWeieQN73hmIHpiVMnggaRwAfNLYvT2VKR5Anu5n0YehbaHlzaV8oPm5B7RU/XAb4OCI7AtG6M1/GXG+kPXoYQygkGIoZIQtcKrsUT7Nhnzi4YW70ER6IzSmkFaouqLFuQSAHFfcN29jG6rBj9mtXgONJpH0nZ7NTlq4VXcfl0zyA87ovmiN6t34UHTXIkY21ueeOqZDGNAZadlR1Io8GFWQ2FEWzGkJW+ONLqAS0RtJ6xcczlk/So/DNq1XT6OI8WuDQ8q0+w0M9UfZuTkm+1rO414jqXA0HT/oqv3CXXgauTIAyrGdE0KAi11rFEiMR3cTMy9IIRwuP50L1timl5Qb/54CQS5nWuQAVQLcFQog==
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796054660-109670
+X-HE-Meta: U2FsdGVkX18oX6HmlpuxPfgEkVPjybuXYkb5y3FP/o6gqS4u8LNp9GOyt+uVFtj67GCIPtprFbUAaD+GsRiyTrPVlM+orAYBwsUQjfa5USTz1hkl4eDL6gkJfv38dXE4xFtqAmxB0RYPfx5iblUvi8IFysCDqyGjGAYe/l9m8UAk8/LuESCPL5rLTK0bscqWjMN6cudGrWVdiH2q6T59QuCA9aYjY6U5UPQKWl0Hf2U+yGbP/wYhAi/ESNxcpgTKAxGA4k2sLhTNvgs2sgm/bBKdpWXYADcXUbnImRwg9Vn0AufJsPUrLqKrl1yrC7jc1lGh9nYV5E0X5IkgYeod24hVzoLPVOInTWYiobHClHNUK/6apr+yKis92cW/EWqdErKtuHJ6zbi0BGN/PhQ7TSwkwYeq7aIRhwfOo9AcbbZTvl5edX0Qw9zeQUd/j2KvxskUf37WGJqgMmtW59Sbllygi4QhOofScmgVlDb08dZq54kFn/0zQae5Ritp9BN+q+93ocTlO4UmRCQOLQV9x7chQ6fFYRgcPsPICUm7q3l1/3OP7lh61yVtd+XiAhFHVvQQ4cfmYGCZ2R+VGaPzgCvOQjLc7sZ1tcGUb1NgsMBZrBX3KJmkK3QddXORmQLGInzJKwU9Gj7bik0AIMR0/YEyjmx+YpFmId4B9yr0oRLQqxgcqawYWEgDtx7COrUMGRd2bVybUDihEj34pMYDHsllMR0/+X9yLNxbAeiIug3Zrto+TtaUlRNwTRXpB8kcOOCYcXwQ0rnxY/BYP6ZrXv7Q4N69ikijhUZQfYV5fXg15q+jxvPForOIq7boWGtjCgHbC5bK4OlZ4ij9D0+ndW6NcUg5vFppfx4ueYQWFltJlu+a10e42wBON4UhEY7wtf85mItLenhF70vIwKrq+kWMkD1IHTmnuFBfibVLRhSyABqrTBw36fM2HKjZJ/586+TwqRyVZSzIfiHb26s
+ PV+02dxs
+ u79jDgn/nMFDjrboZpudMycSiV8p9elAOZ99iGNMlApNHQoDjddDyex4v89kx40zdblynYFhU3BnPH+jtwzpfh9daD0pXgXo76ABmi8SXCX/BiZEs13JF4KRu6mYhjdrU0N3q4N1Q61JbBGYviYCFuwwAtZMu0dvsHs/7l174d4/UAAKorOw1FtkvNvKzaTBkMwgWZEIETaZvO4dA4yH4oavLWqSktm8NIgrHsIV4pf2jmCQzLGtu9SVUD4toZaXWYzNianBi6yCkAv37xvIA1ZiqD38btnK6VZOi7MAwAC6cCRjnDdiq/YpyE/tWK+r/2G5WehkPOYJmErj0aE5kl7c3cje3JovXHCycXeYS30MlVESLjs00BymHDJBKw/btW64EkH5dqUNFCpL+/GwbDFUD/3E0ZGajZd2BiwcPEphd3x4h0oUrEn8LWadzut6N27jmNQpm0SywNBjOZPa1Omq2pnldlPF5B6dFQcl46Y8uI73cYaGy87oT2eVmrdtWLujXX4cJADH6Aqzre7K+AjEU/uFRTZ5xH8s7g3conaQJBHvH+QEHIeOz95wzQZMH88AonOV9LAce6C2pchNHgynrzPPe9C4ksUXcpKZYCB1m5CNEsG+lRd4JGZ18Zx+hkN70ISC3H/irVnM6NfXkT6rysMxV6ag9EW3SdMt6LiuPdKToqcNGZOYikizrNq68jO5Gmioyezdear1+fGyjeMkruLNb5C1pUZ1A34n/JDH6zRVdLZk6i5XZryGH5sO/sqfAShJv8bpe7lTh2BBDtzYqFqRkDNowYlh7Y1hlPKLF0wd7vodp5CN57Pu65V7E7UXYxoq83F1pAFTGLeNm0pmm85Cn0+WkFl+iTPjdrrGdGaqaNIZNsMW1HdyxcjZvep7xlzIOL2/w0qM8eiEh0y9vQqT0FNyGDJkSlaCRd38smTwAe3VKSFcL1A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,374 +109,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 23, 2026 at 6:19=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> From: Kairui Song <kasong@tencent.com>
->
-> The synchronous discard fallback drains a list that freeing paths can
-> keep replenishing. Limit each foreground step to one cluster, retaining
-> CLUSTER_FLAG_DISCARD while I/O is in flight and returning the cluster to
-> the free list only after completion. The background worker continues to
-> process the remaining list.
->
-> Keep synchronous discard outside the topology reader. Enter this fallback
-> only after a complete normal order-0 allocation walk fails. A higher-
-> priority device with only pending discard work does not force synchronous
-> I/O if a lower-priority device satisfies that walk.
->
-> Find a writable discard-capable device under the reader and take its live
-> reference, then release the reader before issuing I/O. Drop the reference
-> after completion and restart allocation with a fresh cursor, so a
-> concurrent topology change cannot leave stale ring state. This also sees
-> discard work produced by the preceding reclaim scans.
->
-> Track the swap types already processed during this folio allocation and
-> check each candidate at most once per fallback search. An empty check
-> does not consume the I/O budget. Each swap type can complete at most one
-> synchronous cluster discard, bounding successful retries by MAX_SWAPFILES
-> even if membership changes. Do not keep discarding until this task wins
-> a free cluster from a peer.
->
-> Large folios retain the existing same-priority retry and split boundary;
-> their reader-held cluster walk does not issue synchronous discard. The
-> budget bounds work count, not device I/O completion latency.
->
-> Link: https://lore.kernel.org/all/CAMgjq7CsYhEjvtN85XGkrONYAJxve7gG593TFe=
-OGV-oax++kWA@mail.gmail.com/
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Co-developed-by: Lian Wang <lianux.mm@gmail.com>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
->  mm/swapfile.c | 175 ++++++++++++++++++++++++++++----------------------
->  1 file changed, 100 insertions(+), 75 deletions(-)
->
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 1f31a3ae75d6..d28dd10c92cc 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -6,6 +6,7 @@
->   *  Swap reorganised 29.12.95, Stephen Tweedie
->   */
->
-> +#include <linux/bitmap.h>
->  #include <linux/blkdev.h>
->  #include <linux/mm.h>
->  #include <linux/sched/mm.h>
-> @@ -583,6 +584,26 @@ static long swap_usage_in_pages(struct swap_info_str=
-uct *si)
->         return atomic_long_read(&si->inuse_pages) & SWAP_USAGE_COUNTER_MA=
-SK;
->  }
->
-> +/*
-> + * Serialize the allocation on single CPU or globally to avoid
-> + * fragmentation and make the workflow easier to follow.
-> + */
-> +static void swap_alloc_lock_device(struct swap_info_struct *si)
-> +{
-> +       if (si->flags & SWP_SOLIDSTATE)
-> +               local_lock(&si->percpu_cluster->lock);
-> +       else
-> +               spin_lock(&si->global_cluster->lock);
-> +}
-> +
-> +static void swap_alloc_unlock_device(struct swap_info_struct *si)
-> +{
-> +       if (si->flags & SWP_SOLIDSTATE)
-> +               local_unlock(&si->percpu_cluster->lock);
-> +       else
-> +               spin_unlock(&si->global_cluster->lock);
-> +}
-> +
->  /* Reclaim the swap entry anyway if possible */
->  #define TTRS_ANYWAY            0x1
->  /*
-> @@ -914,12 +935,8 @@ static int swap_cluster_alloc_table(struct swap_info=
-_struct *si,
->
->  lock:
->         if (!locked) {
-> -               if (si) {
-> -                       if (si->flags & SWP_SOLIDSTATE)
-> -                               local_lock(&si->percpu_cluster->lock);
-> -                       else
-> -                               spin_lock(&si->global_cluster->lock);
-> -               }
-> +               if (si)
-> +                       swap_alloc_lock_device(si);
->                 spin_lock(&ci->lock);
->         }
->         lockdep_assert_held(&ci->lock);
-> @@ -1022,10 +1039,7 @@ swap_cluster_populate(struct swap_info_struct *si,
->          * which could give allocator hooks and failure cleanup reserve a=
-ccess.
->          */
->         spin_unlock(&ci->lock);
-> -       if (si->flags & SWP_SOLIDSTATE)
-> -               local_unlock(&si->percpu_cluster->lock);
-> -       else
-> -               spin_unlock(&si->global_cluster->lock);
-> +       swap_alloc_unlock_device(si);
->
->         gfp =3D (GFP_KERNEL | __GFP_HIGH | __GFP_NOMEMALLOC) &
->                 ~__GFP_DIRECT_RECLAIM;
-> @@ -1132,44 +1146,40 @@ static struct swap_cluster_info *isolate_lock_clu=
-ster(
->  }
->
->  /*
-> - * Doing discard actually. After a cluster discard is finished, the clus=
-ter
-> - * will be added to free cluster list. Discard cluster is a bit special =
-as
-> - * they don't participate in allocation or reclaim, so clusters marked a=
-s
-> - * CLUSTER_FLAG_DISCARD must remain off-list or on discard list.
-> + * Discard one cluster. After the discard is finished, the cluster will =
-be
-> + * added to the free cluster list. Discard clusters are special because =
-they
-> + * don't participate in allocation or reclaim, so CLUSTER_FLAG_DISCARD m=
-ust
-> + * remain set while a cluster is either queued or being discarded.
->   */
-> -static bool swap_do_scheduled_discard(struct swap_info_struct *si)
-> +static bool swap_discard_one_cluster(struct swap_info_struct *si)
->  {
->         struct swap_cluster_info *ci;
-> -       bool ret =3D false;
->         unsigned int idx;
->
->         spin_lock(&si->lock);
-> -       while (!list_empty(&si->discard_clusters)) {
-> -               ci =3D list_first_entry(&si->discard_clusters, struct swa=
-p_cluster_info, list);
-> -               /*
-> -                * Delete the cluster from list to prepare for discard, b=
-ut keep
-> -                * the CLUSTER_FLAG_DISCARD flag, there could be percpu_c=
-luster
-> -                * pointing to it, or ran into by relocate_cluster.
-> -                */
-> -               list_del(&ci->list);
-> -               idx =3D cluster_index(si, ci);
-From a review standpoint, moving the while loop body to a separate
-function doesn't add much value, as it results in a large diff output
-without significant real code change. Is there any technical benefit
-to moving the loop body into one function? If there is one, I prefer
-to see the move as two steps; step one is just a pure move with no
-functional change. That patch is very easy to review. Then the follow
-up one is the actual behavior change. Right now this loop body move is
-causing a lot of diff output; I need to carefully compare the original
-behavior.
+Shared mmap() on a growth-sealed hugetlbfs file still reserves huge
+pages past EOF, pinning pages that can never be faulted in.
 
-Ah, I see the following place using the discard one from the swap
-queue. In that case, making two patches helps reduce the review
-overhead. Just Nitpicking.
+With F_SEAL_GROW set, mmap() no longer extends the file size, but it
+still reserves pages up to the end of the mapping. On shared mappings,
+those reservations beyond EOF stay recorded on the inode across munmap()
+and remain charged against huge page pools and cgroups until the file is
+truncated or closed.
 
-> +       if (list_empty(&si->discard_clusters)) {
->                 spin_unlock(&si->lock);
-> -               discard_swap_cluster(si, idx * SWAPFILE_CLUSTER,
-> -                               SWAPFILE_CLUSTER);
-> -
-> -               spin_lock(&ci->lock);
-> -               /*
-> -                * Discard is done, clear its flags as it's off-list, the=
-n
-> -                * return the cluster to allocation list.
-> -                */
-> -               ci->flags =3D CLUSTER_FLAG_NONE;
-> -               __free_cluster(si, ci);
-> -               spin_unlock(&ci->lock);
-> -               ret =3D true;
-> -               spin_lock(&si->lock);
-> +               return false;
->         }
-> +
-> +       ci =3D list_first_entry(&si->discard_clusters,
-> +                             struct swap_cluster_info, list);
-> +       /*
-> +        * Delete the cluster from the list, but keep CLUSTER_FLAG_DISCAR=
-D
-> +        * set while the discard is in flight. A percpu cluster may still
-> +        * point to it, or relocate_cluster() may encounter it.
-> +        */
-> +       list_del(&ci->list);
-> +       idx =3D cluster_index(si, ci);
->         spin_unlock(&si->lock);
-> -       return ret;
-> +
-> +       discard_swap_cluster(si, idx * SWAPFILE_CLUSTER, SWAPFILE_CLUSTER=
-);
-> +
-> +       spin_lock(&ci->lock);
-> +       ci->flags =3D CLUSTER_FLAG_NONE;
-> +       __free_cluster(si, ci);
-> +       spin_unlock(&ci->lock);
-> +       return true;
->  }
->
->  static void swap_discard_work(struct work_struct *work)
-> @@ -1178,7 +1188,8 @@ static void swap_discard_work(struct work_struct *w=
-ork)
->
->         si =3D container_of(work, struct swap_info_struct, discard_work);
->
-> -       swap_do_scheduled_discard(si);
-> +       while (swap_discard_one_cluster(si))
-> +               cond_resched();
->  }
->
->  static void swap_users_ref_free(struct percpu_ref *ref)
-> @@ -1607,15 +1618,11 @@ static unsigned long cluster_alloc_swap_entry(str=
-uct swap_info_struct *si,
->         if (order && !(si->flags & SWP_BLKDEV))
->                 return 0;
->
-> -       if (si->flags & SWP_SOLIDSTATE) {
-> -               /* Fast path using per CPU cluster */
-> -               local_lock(&si->percpu_cluster->lock);
-> +       swap_alloc_lock_device(si);
-> +       if (si->flags & SWP_SOLIDSTATE)
->                 offset =3D __this_cpu_read(si->percpu_cluster->next[order=
-]);
-> -       } else {
-> -               /* Serialize HDD SWAP allocation for each device. */
-> -               spin_lock(&si->global_cluster->lock);
-> +       else
->                 offset =3D si->global_cluster->next[order];
-> -       }
->
->         if (offset !=3D SWAP_ENTRY_INVALID) {
->                 ci =3D swap_cluster_lock(si, offset);
-> @@ -1683,10 +1690,7 @@ static unsigned long cluster_alloc_swap_entry(stru=
-ct swap_info_struct *si,
->                         goto done;
->         }
->  done:
-> -       if (si->flags & SWP_SOLIDSTATE)
-> -               local_unlock(&si->percpu_cluster->lock);
-> -       else
-> -               spin_unlock(&si->global_cluster->lock);
-> +       swap_alloc_unlock_device(si);
->
->         return found;
->  }
-> @@ -1881,33 +1885,50 @@ static int swap_alloc_entry(struct folio *folio)
->  }
->
->  /*
-> - * Discard pending clusters in a synchronized way when under high pressu=
-re.
-> - * Return: true if any cluster is discarded.
-> + * Discard outside the topology reader, holding only the selected device=
-'s
-> + * live reference across I/O. Each successful retry starts a fresh queue=
- walk.
->   */
-> -static bool swap_sync_discard(void)
-> +static bool swap_discard_for_alloc(unsigned long *discarded)
+Cap the shared reservation end offset at the sealed file size so mmap()
+succeeds without reserving unreachable huge pages.
 
-Again, please do not name the function from the caller's usage
-perspective. Name it after what the function does. Here it is just
-using the swap
->  {
-> -       bool ret =3D false;
-> -       struct swap_info_struct *si, *next;
-> +       DECLARE_BITMAP(checked, MAX_SWAPFILES) =3D {};
-> +       struct swap_info_struct *si, *candidate;
-> +       unsigned int i, j;
-> +       bool done;
-> +       int type;
->
-> -       percpu_down_read(&swapon_rwsem);
-> -start_over:
-> -       plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-> -               percpu_up_read(&swapon_rwsem);
-> -               if (get_swap_device_info(si)) {
-> -                       if (si->flags & SWP_PAGE_DISCARD)
-> -                               ret =3D swap_do_scheduled_discard(si);
-> -                       put_swap_device(si);
-> +       for (;;) {
-> +               candidate =3D NULL;
-> +               percpu_down_read(&swapon_rwsem);
-> +               for (i =3D 0; i < swap_queue_len && !candidate; i++) {
-> +                       struct swap_prio_ring *ring =3D swap_queue[i];
-> +
-> +                       for (j =3D 0; j < ring->size; j++) {
-> +                               si =3D swap_device_unmask_ptr(READ_ONCE(r=
-ing->dev[j]));
-> +                               type =3D si->type;
-> +                               if (test_bit(type, discarded) || test_bit=
-(type, checked))
-> +                                       continue;
-> +                               __set_bit(type, checked);
-> +                               if ((READ_ONCE(si->flags) & (SWP_WRITEOK =
-| SWP_PAGE_DISCARD)) !=3D
-> +                                   (SWP_WRITEOK | SWP_PAGE_DISCARD))
-> +                                       continue;
-> +                               if (get_swap_device_info(si)) {
-> +                                       candidate =3D si;
-> +                                       break;
-This loop looks for a swap device that has something to discard. I
-notice the break here will cause the outer loop to retry and possibly
-overwrite the candidate pointer again. Is that the intended behavior?
+Fixes: ff62a3421044 ("hugetlb: implement memfd sealing")
+Cc: stable@vger.kernel.org
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Dominik Maier <dmnk@google.com>
+---
+Based on mm-new (atop "hugetlbfs: do not grow a sealed file in mmap()").
+Follows up on: https://lore.kernel.org/linux-mm/603ff6af-104a-4b00-8f66-94d7f79fa540@kernel.org/
 
-> +                               }
-> +                       }
->                 }
-> -               if (ret)
-> -                       return true;
-> +               percpu_up_read(&swapon_rwsem);
-> +               if (!candidate)
-> +                       return false;
->
-> -               percpu_down_read(&swapon_rwsem);
-> -               if (plist_node_empty(&next->list))
-> -                       goto start_over;
-> +               type =3D candidate->type;
-> +               done =3D swap_discard_one_cluster(candidate);
+Found with an AI-assisted code review tool (ARTIST) and verified in
+QEMU/KVM across F_SEAL_GROW shared/private mappings and unsealed files.
+ fs/hugetlbfs/inode.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Ah, this is where it calls `swap_discard_one_cluster`.
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index f1a8208ffc81..3454d51f78e8 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -101,6 +101,7 @@ static int hugetlbfs_file_mmap(struct file *file, struct vm_area_struct *vma)
+ {
+ 	struct inode *inode = file_inode(file);
+ 	loff_t len, vma_len;
++	long from, to;
+ 	int ret;
+ 	struct hstate *h = hstate_file(file);
+ 	vma_flags_t vma_flags;
+@@ -150,10 +151,14 @@ static int hugetlbfs_file_mmap(struct file *file, struct vm_area_struct *vma)
+ 	if (inode->i_flags & S_PRIVATE)
+ 		vma_flags_set(&vma_flags, VMA_NORESERVE_BIT);
+ 
+-	if (hugetlb_reserve_pages(inode,
+-				vma->vm_pgoff >> huge_page_order(h),
+-				len >> huge_page_shift(h), vma,
+-				vma_flags) < 0)
++	from = vma->vm_pgoff >> huge_page_order(h);
++	to = len >> huge_page_shift(h);
++	if (vma_test(vma, VMA_MAYSHARE_BIT) &&
++	    (HUGETLBFS_I(inode)->seals & F_SEAL_GROW))
++		to = max_t(long, from,
++			   min(len, inode->i_size) >> huge_page_shift(h));
++
++	if (hugetlb_reserve_pages(inode, from, to, vma, vma_flags) < 0)
+ 		goto out;
+ 
+ 	ret = 0;
 
-> +               if (done)
-> +                       __set_bit(type, discarded);
-> +               put_swap_device(candidate);
-> +               if (done)
-> +                       return true;
->         }
-> -       percpu_up_read(&swapon_rwsem);
-> -
-> -       return false;
->  }
->
->  static int swap_extend_table_alloc(struct swap_info_struct *si,
-> @@ -2211,12 +2232,16 @@ int folio_alloc_swap(struct folio *folio)
->                 }
->         }
->
-> -again:
->         swap_alloc_entry(folio);
->
->         if (!order && unlikely(!folio_test_swapcache(folio))) {
-> -               if (swap_sync_discard())
-> -                       goto again;
-> +               DECLARE_BITMAP(discarded, MAX_SWAPFILES) =3D {};
-> +
-> +               while (swap_discard_for_alloc(discarded)) {
-> +                       swap_alloc_entry(folio);
-> +                       if (folio_test_swapcache(folio))
-> +                               break;
-> +               }
+base-commit: 0bbbdf85abf48b019cb8dd7a6e87f0a8995fdcd2
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-Do we need two different ways to discard? It would be  nice if we
-could unify the two some how. I haven't tried it myself.
-
-Chris
->         }
->
->         /* Need to call this even if allocation failed, for MEMCG_SWAP_FA=
-IL. */
 
