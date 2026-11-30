@@ -1,109 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 336EF606A336
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B375C606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=SxvIK6gK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9Yr9+Qs
 Received: by kanga.kvack.org (Postfix)
-	id 62D406B05B5; Mon, 30 Nov 2026 03:35:54 -0500 (EST)
+	id 6A78A6B05BB; Mon, 30 Nov 2026 03:38:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 604446B05B7; Mon, 30 Nov 2026 03:35:54 -0500 (EST)
+	id 657796B05BC; Mon, 30 Nov 2026 03:38:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 540306B05B8; Mon, 30 Nov 2026 03:35:54 -0500 (EST)
+	id 547566B05BD; Mon, 30 Nov 2026 03:38:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1D96B6B05B5
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:35:54 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 23BD06B05BB
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:38:11 -0500 (EST)
 Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 604928096C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:53 +0000 (UTC)
-X-FDA: 85491127386.05.7DCA865
-Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 5E6248000B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:51 +0000 (UTC)
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 9D912A8683
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:38:10 +0000 (UTC)
+X-FDA: 85491133140.05.187BC29
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id D6AD18000C
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:38:08 +0000 (UTC)
 Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=SxvIK6gK;
-	spf=pass (imf30.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
-	dmarc=pass (policy=none) header.from=pisnp.net
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R9Yr9+Qs;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796027751;
-	b=oAm6qMfM3bRWU2hImkopuZpZSEPtgQHVYY9/sgr7aVu7ny8bXiWKSOiIbaEa35X1CGlydQ
-	Fh/yEi4VEBBtjaYDXW/gOxnD9R4bM8Sb6KUSC0pcD+yhikCo69/TPknH2lEf7xILjxMFrf
-	6lmg+plV3QRB73y8TVj7BGW3BcR2coE=
+	t=1796027889;
+	b=qXpndFT45FOICDvPHlEh/nv75XlC+MRRwN82gZCEPqexseFX13GCJ0LJP0QWi+Jirgx7hc
+	r5hsQqiwVtIOPzZPxCD7KC/4E3vSAbhTTpnUkp0EXS8LvEqSdhNHJnBBVzoCI0yhSO0mdT
+	P/Z+R+oR0vvkQAPIKL4yq0ZDZtCngPM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796027751;
+	s=arc-20220608; t=1796027889;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=90u9fVyxdH6EsN+Jhgib+0CM36rvdsrUEhbDyX/08Qk=;
-	b=wCjn2cp9/AvMXxka+I288WJygEncRgHGA1bdVlvEAYfXNyGoPEgvZ8MQY5Xty2fkp2HjMY
-	O//I5cTU8J/4JvfMpSNxpYwpExF2ZpQyZtzevj5azshDGTQuu9CQskkFRX2Oyq6E2gqLhA
-	S7vy+vfmy6b50/w5ayFZ61IafeskrP0=
+	bh=rY3lRM1or6BFKx8HwbtuBejPa3MpMuDAYlzBwaquICA=;
+	b=MbC2JaHKiT4l40xyUxkJkbXLa5YfZlX5NV9PZpdmEADCKFU3N1uCPYKKBi2Z7VwOLxr0B1
+	CrWgd8F5LpoUCU1cb+4MZXwJw/XJt3cg2sVCh+tXQUgwV135XLIKH4Y/SlAqLzuW10It5S
+	13zmw+zFGAgahBpM/8DSbZD6r2w8Kg8=
 ARC-Authentication-Results: i=1;
 	imf30.hostedemail.com;
-	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=SxvIK6gK;
-	spf=pass (imf30.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
-	dmarc=pass (policy=none) header.from=pisnp.net
-Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YrdB026379;
-	Mon, 30 Nov 2026 17:34:53 +0900 (JST)
-	(envelope-from hiro@pisnp.net)
-Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
-	(authenticated bits=0)
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfQ026202
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Mon, 30 Nov 2026 17:34:52 +0900 (JST)
-	(envelope-from hiro@pisnp.net)
-DKIM-Signature: a=rsa-sha256; bh=90u9fVyxdH6EsN+Jhgib+0CM36rvdsrUEhbDyX/08Qk=;
-        c=relaxed/relaxed; d=pisnp.net;
-        h=From:Message-ID:To:Subject:Date;
-        s=rs20260908; t=1796027693; v=1;
-        b=SxvIK6gKRttQDiUS0Fe2S/EXM3xbF3YzV2f5sq5DKkSFBupW1WwLoR++BQQ+Rt8D
-         oA46jBOjjBTJiqhRfNBadik+rAxBkunSrkFEMRTHGXl/uqXCfA/C7piDj5NXm/hv
-         JkwfAp48TWG8kTva5BA+OQCnMQTb4ryJ/MEy7iLJgkjJPFzlJvZ+elV4NoE6KveA
-         v8ybI2O8IlMcxalnCtsJzsyn+IpvMoRSNTEpmAdwfmCyrJoEt4PtXat3y5qswUzN
-         gEqN+kM3/4KyOphlgkvzBqUkXqCI3RFxHyRQWc//U5LyrktIULwsEsYiyDzDnqb2
-         ufziOf4n7pBb0uEvkOzeow==
-From: Hirotaka Yamagata <hiro@pisnp.net>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
-        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
-        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
-        Roman Gushchin <roman.gushchin@linux.dev>,
-        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
-        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
-        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
-        Minchan Kim <minchan@kernel.org>,
-        Alexandre Marciano Gimenez <raging@google.com>,
-        Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: [RFC PATCH v1 3/4] mm/volatile: purge volatile anonymous folios during reclaim
-Date: Mon, 30 Nov 2026 17:34:06 +0900
-Message-ID: <20261130083407.2669584-4-hiro@pisnp.net>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R9Yr9+Qs;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BD41640C4E;
+	Mon, 30 Nov 2026 08:38:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3051F0089C;
+	Mon, 30 Nov 2026 08:38:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027887;
+	bh=rY3lRM1or6BFKx8HwbtuBejPa3MpMuDAYlzBwaquICA=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=R9Yr9+QsVq3U9YiPf8RzT3oeJ6nAmZXgnuC+KY8Z/x88LvLRgnW3XBx3TLLKEShhk
+	 bjkPzYMYnxpmwjGKMaMs1VeoTJ9zemV67+UT7HEOKLzO2IVRGZ2zH4MRynlM1E/hXW
+	 c+0aTKvNGLhz9GEmQctcbMgaJgPSMzLTOlEvEmZLLhiskrqOynHdO+73LwvPTe4Cds
+	 F5W/1O+qjipTKX6NpqTy+69o/6HzR0TSbjttFUdUPHEKObG2xrQr/4f9rqyTFirOU7
+	 v8nQHQVa/MZ+Zd+3D4+f0Vjos/O6sqobRUjqD9CpPPWgYlb8TLwbtSMnvtnc7b2AoH
+	 AToDc250Uf7ZQ==
+Message-ID: <6f13cfd3-29a5-473e-af36-8f7b8ea635f3@kernel.org>
+Date: Mon, 30 Nov 2026 09:38:03 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Anti-Virus-Server: fsav115.rs.sakura.ne.jp
-X-Virus-Status: clean
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] mm/slab: add own entry points for
+ kmem_buckets_alloc() family
+Content-Language: en-US
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+To: Hao Li <hao.li@linux.dev>
+Cc: Harry Yoo <harry@kernel.org>, Chris Down <chris@chrisdown.name>,
+ Kees Cook <kees@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ David Rientjes <rientjes@google.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org>
+ <20261124-kmalloc-entry-rework-v1-2-37b1631a67b5@kernel.org>
+ <awzs9-yvJGGPHQwO@fedora> <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: D6AD18000C
+X-Stat-Signature: 8ggaiicwwjnkhi11ytf5ga1dmh9zf8wo
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 5E6248000B
-X-Stat-Signature: anwnnhazsiwg1coqffarx8cjqgtbd73i
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796027751-402965
-X-HE-Meta: U2FsdGVkX1/Is8OiCJ66HnqewezxClpv2MFHK9llGKKxjDV6XfAHH0Ppc2PJZdJkMN6qTpkYIYwaDYhU81RwkTUSJx1+HPKiF5wDhwnyZb5qOil15rhZNrIq6NaY7DT9/8SoHsQhTr23pVXOfGoQy7HJSeFOYNEM6YCxpde7ZcDYdbR9QxqF0Fh/kExA7zCkpUT61o1aJSAS8Qd0IMSyXEm2lmxsmHNqdZriz4aF2t4cW/otN7CUru80vSACBBxEFWZ+8nn+g9nc1oIY0U5cy4T4JmKmcPlbREYnYIiLHDi+sbjn1pqk7y56bsOjzJB5D4X8n/ortSO6D31MtffpUPxaPyAK592miGQxm++n1glxg1HO7OaevzbvGFbEY23bo4edHwwLUMWEY8NkrZlb4tS3RTsn4QLZmPo7jtCx719dXrcpVEjc3ia2DC1lUmMpjZo5f9YCf05rCv8ZXovaiC4jfwQzcSY5XzgjywxlykY1RRbeglIEGAPuQFuKsO/L0XihrXzLClc3+xXKwmuAsCTlhVrulqcy1Czp/o6StDKOQ1stjU7Nlzsrlajq7u6eqwPU2L7WoTU4wJQz8F305zHhC/cptXydOyPIJ3kwZky77TdUxdfoxunUY3LoYBIaIxkXnNIeEHve8/VS/4cRjJ7A+sQYoiMetYDkPuqrxGKXlqbGn+gnuvWzCsfpDYj+pEA9UfRpIGy1whOskCZCK7A8/IKh44apCOQJS9uCCkWmwqNZKUP6hlajJ3bWLcEf3nsw9NGe2IyYzalXzbZzPKBeUn+lDPQfPT3KbYzLnxsnNpKYxE3awa9o29ldO2axn1RZznmsIFVRVO+43fMKCPe0esr3xBFQPINqcC2i8/tJnLDe6Y+9kigAlI/yPRXSf0TwJD1z7erBzbiQrWb2RXy/OMO89aotojS/ORuoyrA9OSvGhDALi5/EFdw1dKCY1IHQhOTEltx2xkA2JD1
- uTMPCAgp
- MVi4RV+oyt9ygYCWyvD/kzhGA/ePpGAhZ2a2/in9Xuf9qCnJ9acJ5FyS9ODhzFFE8O2M2k4XrR1fCCjPAuM1rzsVGpvu1imdrSX9wppmt+XMxz0mm/n/BXGL37iGHdq+HPIfeuZTKXRHCZosdNIc6w+z4Uqb3BC0QhhHkEmsdS5loRKc5OGwLJ4gZBgPermEXSR6eUiOnBD7eYSyuPhwAKDetETTGRHH4+SKAPxbqrCTgL+S9tyocbFVwYpx4ek9H/0X1FPXoERyjYXHSQTnBZuE3Bg1FzAGCKxdnZbLCyJN87V98jg2rhS/rGnbSqAbOcqFRdGKj7/XslCbW57EeENpoPYdSCK9kqo5zHsWBeVtMjzJllyOXZ8LhBvGOg/PNOrwhYBe7CPpp0t3g9gByA3YCNtseOVGmt56zEMr6MVWqa3Q6af2m5Ro/tW/SYTvRpHWKk9RGJ4kGownu/Krfud2HpXBrY49OC1PL/q8Efk+w/to/O/xqC+5hTtxC60XbCBCujjfJbXJ26zWeEkqBHAA4AqaM2oKu3C70NKY9j1tRsKROvCewz9Jb3zLDDUuA4zmIiEiJoUYk38j40lIKcSHo1w==
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796027888-8232
+X-HE-Meta: U2FsdGVkX1+Z3cadS7Xs64kPJODoPX4t9CtcebQg90KLroiobypCThGIM1H1f40SPW1dWeHMryBB2EMmwy2vGQj2gV/xy0ynbchl8eR/x/BebyVz3C53S/1U+xq4Aqa7196MgI5xem5OtgKgKGmhy5fn/HjyTyjzw5wYv33Yz8m/RkbmBYlsC1IvIvUj25qxi4twQpkDjrqWol4VK7nQh1DIAWS1w0ezd0RC8smTr3uh8Oa9aaDgopqCnyFvh60tS87MEcOPcyEaKOHPjAF+v5jwDmxTDD5OS9HHT88LSNUgycSQSGHV+RWNrDXvu0kfAWoFNY21y4Yvde3kiRbaADBiLTZQjvgtkIZOHRkapJ97eITENOa9u7JFH4CYVB5Hzy9jH2BXZXIBZ643YXSmoSJL/IP+AuqUbHl4iuhKQTjl/2TMrHCdKWxl8OYfjWnnTQnSctZx5gjPqEZmXSm8Bv7CWse4iIBlSJP1Nap0dp465QByfsKbp8Fw2JC0anN7LZmDDdzIhW8RCXJ+bHrZegOGXC6B+u4UUT12n5sbGSDbLsKiABeIBGpnDN/PgqM5llQuyFD85yWgKdLCTiYmhIsCe/XQy+ok95AnvNn1NRP07SnJrPn9PdrI7dcU3rmHULbsWlklyxs3O9b/0rXnDb2Nv1qDrt/tD4eOgtSxP2itLLxOogYWueESJ44TmXRLIm/F6pur7xo/7B7TbqczFiVi3rNfnxpNaPYrmjk/0HBxCTEbFNuwSFhOfGbSMaL0xPqFE2yzZYEyUDQlNkraD+eXSZ+MUQIFfXgwBfmMJpw6zIljniv7m/UBm6XpfFkpK3umteZkQ10fklPOe61HA5sH3WCJHqYZsFQKGD+kjYMuZC4u6pKzKm6V+jQYpTTJ20r2OCTri2dH9B0DWdbI37LeE58LzZ9bpoCGVe5NqW/ag4fAy5tzYus5YN5e9accHfU+E9byR+8vshK1P6r
+ PKKo/jiJ
+ oO02LXC6+Rs5xIayXZlBcg8HAiiVF8IintbIK0SEy0tl75GqiD5ABOWEMsvqIr267RdjXkIk06lurlWICeMmPssCLNbQEVEFIWJmNHVGkA5rdXMbUaeH4nklhsHxG7SAc5HB2J9+uBWjMk1ZpEhq1jxJHc7EMPNpRKa3yLnbkdDP8QSZBNoCMmiPwmK2WhEWuEZPwYIFy6j4DyFOiFcaF55nLw+9dG2NL3LFJclJFL61ZDU1pIA4TxoJ2JCQmJ8j/iZL/xmA/eiZjf+mZ2p4NYnwQjonXAORMZDoD9dCkJSFfz/fKOXRgZ507M4Q4srWM22HVJ1Dabjk9wqQFVVwub33He/zd+w55vqlMaa9ln3dAQ3MZMEmJzwGVUqBFpGcmRAVMv1Qe9LrNERyNraeMn3+crOBSOyfmpy9LCHqu8A5bizi7gI5l6xREXNMxLgEJ8vZA4lzPZc9b23iYxQvdfSPID8cYp7ldPV5B8Znz5HT+WGjyzFNP0LuJgEU4M7HzeVHT3HCyEV7usou/upAAq2IggQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,344 +141,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Connect the VM_VOLATILE VMA state and PTE_MARKER_PURGED entries to page
-reclaim and MADV_NONVOLATILE:
+On 11/30/26 09:31, Vlastimil Babka (SUSE) wrote:
+> On 11/30/26 04:34, Hao Li wrote:
+>> On Tue, Nov 24, 2026 at 05:30:03PM +0100, Vlastimil Babka (SUSE) wrote:
+>>>  
+>>> +void *__kmem_buckets_valloc_noprof(kmem_buckets *b, size_t size,
+>>> +		unsigned long align, gfp_t flags, int node)
+>>> +{
+>>> +	void *ret;
+>>> +	const struct slab_alloc_context ac = {
+>>> +		.caller_addr = _RET_IP_,
+>>> +		.orig_size = size,
+>>> +		.alloc_flags = SLAB_ALLOC_DEFAULT,
+>>> +	};
+>>> +
+>>> +	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
+>>> +		b = NULL;
+>>> +
+>>> +	/*
+>>> +	 * It doesn't really make sense to fallback to vmalloc for sub page
+>>> +	 * requests
+>>> +	 */
+>>> +	ret = __do_kmalloc_node(b, kmalloc_gfp_adjust(flags, size),
+>>> +				node, (kmalloc_token_t){}, &ac);
+>>> +	if (ret || size <= PAGE_SIZE)
+>>> +		return ret;
+>>> +
+>>> +	return __kvmalloc_fallback(size, align, flags, node,
+>>> +				__builtin_return_address(0));
+>>> +}
+>> 
+>> It looks like __kmalloc_node_noprof, __kmalloc_node_track_caller_noprof, and
+>> __kvmalloc_node_noprof are exported without any module users.
+>> 
+>> Could we unexport them, or do we need to export their counterparts as well for
+>> consistency?
+> 
+> We must unexport them before hch notices.
 
-1. In shrink_folio_list(), once a folio has been selected for reclaim by
-   normal LRU/MGLRU aging, call purge_volatile_folio() before allocating
-   swap space. It returns PURGE_DONE (free the folio), PURGE_RETRY (keep
-   it for a later attempt) or PURGE_NONE (reclaim it normally).
-2. In __purge_volatile_folio(), skip non-anonymous and KSM folios. For a
-   mapped folio, walk its anon_vma rmap under the anon_vma read lock and
-   check that every VMA mapping it has VM_VOLATILE set; if one does not
-   (e.g. after fork()), reclaim the folio normally. Otherwise unmap an
-   order-0 folio with TTU_PURGE to install PTE_MARKER_PURGED entries,
-   free its swap cache entry and freeze its refcount so that
-   shrink_folio_list() frees it.
+But seriously, also we should be careful. How confident are you e.g. in the
+case of __kmalloc_node_noprof? It can end up called by anything doing
+kmalloc_node() if the size isn't constant, or the compiler fails to
+recognize it as such. But I think there are actually many callers that are
+not constant?
 
-   folio_ref_freeze() can fail on a reference taken without pinning
-   (speculative or FOLL_GET references, PFN walkers); such a holder
-   keeps the old contents, as after MADV_DONTNEED. The markers are in
-   place by then, so return PURGE_RETRY and let shrink_folio_list() keep
-   the folio, as it does when __remove_mapping() cannot freeze the
-   refcount, rather than swap it out. On the next attempt the folio is
-   unmapped and out of the swap cache, so the rmap walk is skipped and
-   only the freeze is retried. This also frees any other unmapped,
-   swap-backed anonymous folio outside the swap cache that reclaim meets
-   once volatile ranges are in use; no PTE or swap entry refers to such
-   a folio, so nothing is lost.
 
-   A folio that may be DMA-pinned is not purged: __purge_volatile_folio()
-   returns PURGE_NONE for it, so the regular pin handling keeps or
-   activates it, and it is not reported by the mm_purge_volatile_folio
-   tracepoint. try_to_unmap(TTU_PURGE) also backs off on a racing GUP
-   pin, and the folio is kept for a later pass. Mlocked mappings are
-   respected: try_to_unmap() keeps a folio mapped by a VM_LOCKED VMA and
-   moves it to the unevictable LRU.
-3. In madvise_volatile() for MADV_NONVOLATILE, walk the range with
-   walk_page_range() to find and clear PTE_MARKER_PURGED entries, and
-   return 1 if any page in the range was purged. If the call fails after
-   changing part of the range, it returns the error and leaves the
-   markers in place, so a retry reports them.
-
-Guard purge_volatile_folio() with a static branch (volatile_ranges_key)
-so that systems not using volatile ranges do not pay for it in the
-reclaim path. The first MADV_VOLATILE that passes validation enables it
-after dropping mmap_lock. The mvolatile.h declarations depend on
-CONFIG_64BIT && CONFIG_MMU, matching mm/Makefile.
-
-Cc: John Stultz <jstultz@google.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Alexandre Marciano Gimenez <raging@google.com>
-Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
----
- include/linux/mvolatile.h |  32 +++++++-
- mm/mvolatile.c            | 156 +++++++++++++++++++++++++++++++++++++-
- mm/vmscan.c               |  14 ++++
- 3 files changed, 199 insertions(+), 3 deletions(-)
-
-diff --git a/include/linux/mvolatile.h b/include/linux/mvolatile.h
-index bc8828c8e6c4..bf2625aad07b 100644
---- a/include/linux/mvolatile.h
-+++ b/include/linux/mvolatile.h
-@@ -2,17 +2,47 @@
- #ifndef _LINUX_MVOLATILE_H
- #define _LINUX_MVOLATILE_H
- 
-+#include <linux/jump_label.h>
- #include <linux/mm_types.h>
- 
--#ifdef CONFIG_64BIT
-+/**
-+ * enum purge_result - outcome of purge_volatile_folio()
-+ * @PURGE_NONE: not purgeable, reclaim the folio normally (still locked).
-+ * @PURGE_RETRY: purgeable, but a transient reference prevented the purge;
-+ *	keep the folio for a later attempt (still locked).
-+ * @PURGE_DONE: purged; the folio is unlocked, out of the swap cache and its
-+ *	refcount is frozen to zero.
-+ */
-+enum purge_result {
-+	PURGE_NONE,
-+	PURGE_RETRY,
-+	PURGE_DONE,
-+};
-+
-+/* mm/mvolatile.o is built only for 64BIT && MMU, see mm/Makefile. */
-+#if defined(CONFIG_64BIT) && defined(CONFIG_MMU)
-+DECLARE_STATIC_KEY_FALSE(volatile_ranges_key);
-+
- int madvise_volatile(struct mm_struct *mm, unsigned long start,
- 		     unsigned long end, int behavior);
-+enum purge_result __purge_volatile_folio(struct folio *folio);
-+
-+static inline enum purge_result purge_volatile_folio(struct folio *folio)
-+{
-+	if (!static_branch_unlikely(&volatile_ranges_key))
-+		return PURGE_NONE;
-+	return __purge_volatile_folio(folio);
-+}
- #else
- static inline int madvise_volatile(struct mm_struct *mm, unsigned long start,
- 				   unsigned long end, int behavior)
- {
- 	return -EINVAL;
- }
-+static inline enum purge_result purge_volatile_folio(struct folio *folio)
-+{
-+	return PURGE_NONE;
-+}
- #endif
- 
- #endif /* _LINUX_MVOLATILE_H */
-diff --git a/mm/mvolatile.c b/mm/mvolatile.c
-index fbe1028aaf5c..c111bc4f111d 100644
---- a/mm/mvolatile.c
-+++ b/mm/mvolatile.c
-@@ -18,6 +18,46 @@
- #include "internal.h"
- #include "vma.h"
- 
-+/* Enabled by the first MADV_VOLATILE, never disabled. */
-+DEFINE_STATIC_KEY_FALSE(volatile_ranges_key);
-+
-+struct mvolatile_walker {
-+	int page_was_purged;
-+};
-+
-+static int mvolatile_check_purged_pte(pte_t *ptep, unsigned long addr,
-+				     unsigned long next, struct mm_walk *walk)
-+{
-+	struct mvolatile_walker *vw = walk->private;
-+	pte_t pte = ptep_get(ptep);
-+
-+	if (!pte_present(pte)) {
-+		softleaf_t entry = softleaf_from_pte(pte);
-+
-+		if (softleaf_is_purged_marker(entry)) {
-+			vw->page_was_purged = 1;
-+
-+			/* Clear the marker, the next access maps a zero page. */
-+			pte_clear(walk->mm, addr, ptep);
-+		}
-+	}
-+	return 0;
-+}
-+
-+static const struct mm_walk_ops mvolatile_walk_ops = {
-+	.pte_entry = mvolatile_check_purged_pte,
-+	.walk_lock = PGWALK_RDLOCK,
-+};
-+
-+static int mvolatile_check_purged(struct mm_struct *mm, unsigned long start,
-+				 unsigned long end)
-+{
-+	struct mvolatile_walker vw = { .page_was_purged = 0 };
-+
-+	walk_page_range(mm, start, end, &mvolatile_walk_ops, &vw);
-+	return vw.page_was_purged;
-+}
-+
- static int check_volatile_range(struct mm_struct *mm, unsigned long start,
- 				unsigned long end, int behavior)
- {
-@@ -79,14 +119,17 @@ static int check_volatile_range(struct mm_struct *mm, unsigned long start,
-  * The whole range is checked before any VMA is changed, so unmapped holes,
-  * unsupported VMAs and VMA splits beyond max_map_count fail with nothing
-  * changed. Only an allocation failure while splitting or merging a VMA can
-- * leave a prefix of the range changed.
-+ * leave a prefix of the range changed; %MADV_NONVOLATILE then returns the
-+ * error without consuming purged pages, so that a retry reports them.
-  *
-- * Return: 0 on success or a negative errno.
-+ * Return: 0 on success, 1 if %MADV_NONVOLATILE found purged pages in the
-+ * range, or a negative errno.
-  */
- int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long end, int behavior)
- {
- 	VMA_ITERATOR(vmi, mm, start);
- 	struct vm_area_struct *vma, *prev;
-+	bool validated = false;
- 	int ret = 0;
- 
- 	if (start >= TASK_SIZE || end > TASK_SIZE)
-@@ -98,6 +141,7 @@ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long en
- 	ret = check_volatile_range(mm, start, end, behavior);
- 	if (ret)
- 		goto out;
-+	validated = true;
- 
- 	vma = vma_iter_load(&vmi);
- 	prev = vma_prev(&vmi);
-@@ -137,7 +181,115 @@ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long en
- 		prev = vma;
- 	}
- 
-+	if (behavior == MADV_NONVOLATILE)
-+		ret = mvolatile_check_purged(mm, start, end);
-+
- out:
- 	mmap_write_unlock(mm);
-+	/* Outside mmap_lock: static_branch_enable() takes cpus_read_lock(). */
-+	if (validated && behavior == MADV_VOLATILE &&
-+	    !static_key_enabled(&volatile_ranges_key))
-+		static_branch_enable(&volatile_ranges_key);
- 	return ret;
- }
-+
-+/**
-+ * __purge_volatile_folio() - Discard a folio only mapped by volatile VMAs
-+ * @folio: locked folio isolated for reclaim
-+ *
-+ * If every VMA mapping the order-0 anonymous @folio is volatile, replace its
-+ * PTEs with PTE_MARKER_PURGED markers, drop its swap cache and freeze its
-+ * refcount.
-+ *
-+ * Context: Caller holds the folio lock; @folio is not on the LRU.
-+ * Return: see &enum purge_result.
-+ */
-+enum purge_result __purge_volatile_folio(struct folio *folio)
-+{
-+	struct anon_vma *anon_vma;
-+	struct anon_vma_chain *avc;
-+	pgoff_t pgoff_start, pgoff_end;
-+	bool mapped = false;
-+
-+	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-+	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(folio), folio);
-+
-+	if (!folio_test_anon(folio) || folio_test_ksm(folio))
-+		return PURGE_NONE;
-+
-+	/* Like swap-out, keep a folio the pin holder may still be using. */
-+	if (folio_maybe_dma_pinned(folio))
-+		return PURGE_NONE;
-+
-+	/*
-+	 * An earlier attempt may have installed the markers and dropped the
-+	 * swap cache, and then failed to freeze the refcount. The folio can no
-+	 * longer be found through its anon_vma, but no PTE or swap entry refers
-+	 * to it either, so just retry the freeze. Lazyfree folios take their
-+	 * own path in shrink_folio_list().
-+	 */
-+	if (!folio_mapped(folio)) {
-+		if (!folio_test_swapbacked(folio) || folio_test_swapcache(folio) ||
-+		    folio_test_large(folio))
-+			return PURGE_NONE;
-+		goto freeze;
-+	}
-+
-+	anon_vma = folio_lock_anon_vma_read(folio, NULL);
-+	if (!anon_vma)
-+		return PURGE_NONE;
-+
-+	pgoff_start = folio_pgoff(folio);
-+	pgoff_end = pgoff_start + folio_nr_pages(folio) - 1;
-+
-+	/*
-+	 * Keep the contents if any VMA mapping the folio, e.g. in a child
-+	 * after fork(), is not volatile.
-+	 */
-+	anon_rmap_tree_foreach(avc, anon_vma, pgoff_start, pgoff_end) {
-+		struct vm_area_struct *vma = avc->vma;
-+
-+		if (!vma_is_volatile(vma)) {
-+			anon_vma_unlock_read(anon_vma);
-+			return PURGE_NONE;
-+		}
-+		mapped = true;
-+	}
-+	anon_vma_unlock_read(anon_vma);
-+
-+	/* Not expected for a mapped folio, but never purge without a VMA. */
-+	if (!mapped)
-+		return PURGE_NONE;
-+
-+	/* Only order-0 folios are supported for now. */
-+	if (folio_test_large(folio))
-+		return PURGE_NONE;
-+
-+	try_to_unmap(folio, TTU_PURGE | TTU_SYNC);
-+
-+	/*
-+	 * try_to_unmap_one() backs off if the folio got pinned meanwhile or is
-+	 * mapped by a VM_LOCKED VMA; in the latter case it restores the mlock,
-+	 * so the folio goes to the unevictable LRU. Some mappings may already
-+	 * hold markers, so retry rather than swap the folio out.
-+	 */
-+	if (folio_mapped(folio))
-+		return PURGE_RETRY;
-+
-+	/* Other PTEs still refer to the swap entry, the data must stay. */
-+	if (folio_test_swapcache(folio) && !folio_free_swap(folio))
-+		return PURGE_NONE;
-+
-+freeze:
-+	/*
-+	 * Like __remove_mapping(), back off on a transient reference. No new
-+	 * pin can be taken from here on; the holder of a reference taken
-+	 * without pinning (speculative or FOLL_GET) keeps the old contents,
-+	 * as after MADV_DONTNEED.
-+	 */
-+	if (!folio_ref_freeze(folio, 1))
-+		return PURGE_RETRY;
-+
-+	folio_unlock(folio);
-+	return PURGE_DONE;
-+}
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index f11491ee9ed5..b72078a37930 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -59,6 +59,7 @@
- #include <linux/mmu_notifier.h>
- #include <linux/parser.h>
- #include <linux/swap_ops.h>
-+#include <linux/mvolatile.h>
- 
- #include <asm/tlbflush.h>
- #include <asm/div64.h>
-@@ -1252,6 +1253,19 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 			continue;
- 		}
- 
-+		/*
-+		 * Discard folios only mapped by volatile VMAs instead of
-+		 * allocating swap for them.
-+		 */
-+		switch (purge_volatile_folio(folio)) {
-+		case PURGE_DONE:
-+			goto free_it;
-+		case PURGE_RETRY:
-+			goto keep_locked;
-+		case PURGE_NONE:
-+			break;
-+		}
-+
- 		/*
- 		 * Anonymous process memory has backing store?
- 		 * Try to allocate it some swap space here.
--- 
-2.56.1.839.g22a8290db9-goog
 
 
