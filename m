@@ -1,91 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2E2F606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A33A6606A331
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4T0bHV7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCC/zz/J
 Received: by kanga.kvack.org (Postfix)
-	id B511A6B05B4; Mon, 30 Nov 2026 10:09:45 -0500 (EST)
+	id 5ABE66B05B6; Mon, 30 Nov 2026 10:09:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B26806B05B6; Mon, 30 Nov 2026 10:09:45 -0500 (EST)
+	id 583496B05B7; Mon, 30 Nov 2026 10:09:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9F0C66B05B7; Mon, 30 Nov 2026 10:09:45 -0500 (EST)
+	id 4722D6B05B8; Mon, 30 Nov 2026 10:09:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2C95A6B05B4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:09:45 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 9F7BFA72E5
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:09:44 +0000 (UTC)
-X-FDA: 85492119888.05.D4CC94E
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id CCE0D6B05B6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:09:46 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 58D60A0ADC
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:09:46 +0000 (UTC)
+X-FDA: 85492119972.24.D170AF3
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id E43F480015
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:09:42 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T4T0bHV7;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf03.hostedemail.com (Postfix) with ESMTP id 9A9AE2000F
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:09:44 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CCC/zz/J";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796051383;
-	b=mJ13SSAk73a0qXeAXU0L02xi4m+KcIwxxXy1ZSWMDuy2oVIHze8p4k3jNljExZ9uAKERoN
-	uqJKKY295N76qwHPGFKsqlLE9wyBIXh56y6Ixs++RN0i/q7spQ6W49/vfbH4Fg7y25qGis
-	diCNyKepik+oKdX1XQZ+mDZTFhTuRjk=
+	t=1796051384;
+	b=L5ZUd9Y/mI/rYvyrX9mF1rqgqiDp4YzoVhNooBnusdOVLJpu/2TkbL+4tcGWPo7z7uAB9i
+	chIRkMLFRtYSXo9ioY2dVYCjRKstpdmvSKKb6GKY7PXmi4UWTjugY3/XwYeTGULy2PmPmS
+	eHTePH74a2ApDdkAwjs2x6wwbp6JzQ8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796051383;
+	s=arc-20220608; t=1796051384;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IvOy3IcsJ+062ja7vxWRvOX7HQM79ZxC7CPoUuCCjL0=;
-	b=R0sTC5sfFaYfiEfzatksteKHt8/qv68OO41y2xE+UzDNtPcO9oJMXfCEvJCKEXHvZMmswT
-	BghhE+C9v/b9fxDTbsEu/RMPITGyMKTysun3od31KmWh+5F/xKKZZj45fjhEwTfvnrhjyU
-	u/f4hNiwmF+DpS6kuhbxWWzClauA4UQ=
+	bh=WPKKQBMqxdKzOHLzjAdAzcG1cwKsrmT/G8MxdOmZS4Y=;
+	b=RaZ/9bD2WrJuTXKDIfmip38m3oSQmT7dD74fQG7N2yR9/Y5VtHe52I931GR6qXi8QowMKP
+	/GXyTR6ouJ3C1As7wa2Madf9IYDh4TAnxOcqL+Aep9L5xKB1ed1JQEZGmGyeTJLhNlJuNP
+	25pNjCZrclg/7b5oyW0IEXb9AzdhT/w=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T4T0bHV7;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CCC/zz/J";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3DAE640126;
+	by sea.source.kernel.org (Postfix) with ESMTP id DCD8A40F09;
+	Mon, 30 Nov 2026 15:09:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3FC1F008A0;
 	Mon, 30 Nov 2026 15:09:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2581F0089B;
-	Mon, 30 Nov 2026 15:09:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051381;
-	bh=IvOy3IcsJ+062ja7vxWRvOX7HQM79ZxC7CPoUuCCjL0=;
+	s=k20260515; t=1796051383;
+	bh=WPKKQBMqxdKzOHLzjAdAzcG1cwKsrmT/G8MxdOmZS4Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T4T0bHV7TJbfxn7qCgyemGZw4ppA3EymiDRXYLXzsbCjn6vthuNVuumBn6Gfw3Der
-	 22emhjILCXlIQ4vIyVorXHJmxQBmGABKJs4ZyY3p7U43zEDxmFuGXgBUYT4LKyAFFb
-	 6ESs0UuYsReXBvLPA7rn83YXtL//mwWf20iIbMG47AfiWaYvXJhYk9ml3PjAfNtpez
-	 l+9ZKj7vAbPePzpVQV0Uf4oyz8/vsQR1Mbr30xW/OnQ00SlEoaumu3Y44a5vA4rGR4
-	 GKKvGvO3/fIQqcI5ocmmW2lpw0E0+QnMgqc+AvpXQYRa7bosR9rAkWQNRdiQzKLtIl
-	 lWZgTJcCEpCwA==
-Message-ID: <sashiko-outbox-241465@kernel.org>
+	b=CCC/zz/JsgIHwZsUkS/9HkRoI31+34BUuXrwetCjxe2q9WwoWM9tI5E7CvxuHUvDF
+	 Sxst8ErF6sX9Othiu9lsdm16EDOiou8xNDkEyNXrxTPoegpyxNkmdVIGVSe2tcOpAs
+	 yz8Q6WhGMlfB9JV1QyRzSrBg8t5pAu2nY5OTBrOF0RMb8ccudh6Ebvge6NUUlFTZEo
+	 FoKCghdDEDx4yBubgPxYSf1EmoSYcDg4uLZjrHIfqsVLcOEI972dq8NUBmlP+gr4ut
+	 0I7NAbf7dM7Orm/75Oi5W1a8F1NzcTPAnqTzTb4tcoaFdaWHUvd6R+aXhlOP9FDKsr
+	 vymGiyab4gmfQ==
+Message-ID: <sashiko-outbox-241468@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 06/14] mm, swap: create the xswap device from
- swapon(2)
+Subject: Re: [PATCH v7 09/14] mm, swap: let the command line set the xswap
+ device size
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Baoquan He" <baoquan.he@linux.dev>, linux-mm@kvack.org
 Cc: akpm@linux-foundation.org, david@kernel.org, chrisl@kernel.org, kasong@tencent.com, urezki@gmail.com, hannes@cmpxchg.org, corbet@lwn.net, nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com, shikemeng@huaweicloud.com, yosry@kernel.org, chengming.zhou@linux.dev, kunwu.chan@gmail.com, klarasmodin@gmail.com, "Baoquan
  He" <hebaoquan@kylinos.cn>
-In-Reply-To: <20261129150755.191662-7-baoquan.he@linux.dev>
+In-Reply-To: <20261129150755.191662-10-baoquan.he@linux.dev>
 References: <20261129150755.191662-1-baoquan.he@linux.dev>
- <20261129150755.191662-7-baoquan.he@linux.dev>
+ <20261129150755.191662-10-baoquan.he@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 15:09:40 +0000
+Date: Mon, 30 Nov 2026 15:09:42 +0000
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 9A9AE2000F
 X-Rspam-User:
-X-Rspamd-Queue-Id: E43F480015
-X-Stat-Signature: kzm5bpoaoydrthputtpuzxigzoenqf13
-X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796051382-663970
-X-HE-Meta: U2FsdGVkX1+C/x30oWM2RY5s6ZV7BjvsTzE8tiVB/TwkVVQLYk7aLjnsiH4r3VRVKxxL5EHkdUW1wNPjGrCh3g2Y5ep6RvHhrVzEtUPkMkubUwIyW8O3V4dybsjXu5xChBsJnzXFVCCYyPo9qWPJ+uAXils5f5ZfeZ0PHBeqKmLYHPKuw5o435fRNfLp5QeaqFHwwOb8X38gCZ+/tWMUzwtDFVPjfcwuIT3sF9MZhscQy1SZ8ieRHD7UO70XGKGeBFRbizvJpl1ELWS4heP6yrCRzyPLoJsq7GZxYN0Qswb6FiQCOjhHb7bsvOYlni1aKv2Leq4KxNlrjUDN8uoLjb8GgEpG9/s0/ZuyH1cQLeIAXmQig9+pbvn+t5ZchFtb1hyrzd5GRukbXmnxDqdpgXsT23UjON0izKC3sjKVw23xokV3355Gnz684E7iCQr+t+OuKi0kf8rbUerjEMHQLKsSJZgV0p1fMy59v18hwoQVr/a8qwGSuN40167kO1UvkXQqyKQzH2vVT0cFRjU+zuPj7IF01CU4TmZb7YWGlaj8uYJvq8uS/cxc2cwPzCpuq+M4jW9Eu2Pu8RERBu56lY/6wsj+zcFF6h5f0TO6hxagvIgodUUTX8JeoNzX37ydVoVchUTJRh2e5dqWze4BCNy740XnC5qXCsfTQS0cM2Xg+x5jrSpv+T4gmz+hwV2raf3ZDcPOuw9IVJi9C8Xbf4Zlu+HpTvsHD/enNyVY9Z+cspD6F4IqqKaibZcFtQ5afLPGipgAlmlESuQaaErFff4HG2rlphM+NX8arUI1mzGDmtH+Av6svdWVDfZsbMQtTLm0xr3T5jTweq/eTmON7miOu2uM/iHjvO7sojdvwBZIVXYG9hkMBBFxKk8tZGxCfjiGW7gZpcXFlXGiM/KA07TuevyBLPvhxo1Ebru5crS1GDPT0RxQgkAo3NT5nIO7kZuW8c2lXNvuXpO+GwK
- nRJ1KEwj
- KUfKnHvc0LHuCnPKWG7x0ye7dHLGB0qafrhG/MGDzj2dN7en7gup6hFvz1RoxNHpe1Gk/tZ15vKx4ifMbk+ygYEM8XhsPViHWbbS0D+DTgbAEz120vSeQZTZ2CIw3AOAUNFA5qvcFg3XhgCoHxwZyxufeAqK+/CFqg0AIOHpXAX6O+zBSUEzxyBma60WbLOm1W7TboCxUhuvAPm/4q6axmWBaOwyqDPThYxe7qZn2+NxrR2256Rb6A4LxgLjCib2+tCN1xiZcz1JgE9fd30wuJxXixOHqvnirLJle1PiUkRGfB8+W0EIeGOWWR4m1PLgpY7wHn2m1itWgKF388ikthrAcSmsgYsYQg5UBgyxClf99L1VCW5FQPBOHpqlkrk+SxL71mrC7w16mDohR34MqYHoHE9xTfoJ22usosyNjkFvmRMWjF1DyTf988sYpoSfDTdv8c5F3jGrz/eFX6ey/S6NX3IkNR3iM4JW85XNhKAA1pg++bFDJQbAoYisxVtn9yOyoBaJdIUcNzkrWyRYKKCtocHObh8MG1Me/FBx9bdNmeGoGpwsTwUVJVDq9sojT8VlX/5f1uCAnOGtHvrmpVWfOYmo4+53nrG76Xiv6hEbHs3G9ihnE6pILNyw0bWClV/qvoUqyX9Er2H6jkQSbzVEOPZFdNuGvQcCmRa4eQLVg+TspLGGmwr8cbmnk7TTgM4SRFYMsJKID+3CJTpQQh8L/LQEOwCPVDuPpjV2z1hUazZVtwpRBARzTBwOHlQMQnilowBb3FXcNb923Ai/E9aU3CfwIHypddPGXg5tWqI1Lr0WjzCUpumZAnglPspseclh8jwvlL0H+kyN+mGjDL0eGdKK5497Xhn3GzPHxO5ClyL8=
+X-Stat-Signature: bmxjyawytja7qmbzp4xtyxa34n9us9xu
+X-HE-Tag: 1796051384-3234
+X-HE-Meta: U2FsdGVkX1925vipbNgZRY/rQniBGheeTrb6Isl4v/6/7NNMKXXuKA/Fdq1bvLbV9z333qwwHPRYj71ia5jm/85hFeB9UHVq2gSdStCZ4jVpn/WbHZp5LKjBmgSErg01G/zsKzdOipL4vv5rKhAuEr/gqexFnHJnzD9+EpYsjzonrJFXq+6hqen1CSgeFAACtN5LWUApbMa/7q473922uapml6yLqkoq61vRY8yUuzb/hH4owVT6HcppNYTi1erAlmCj7a9qRjlRzg5MF2Kzza8lhwu/Gys+d6nCiRwhSF+GQb6xf99oacj6p6ln8L/FqInQzOBrd30dQeNnRrjATDhVk52i3ViwdL6m/YXUiQ+ZJ+mpRRKRpYT9eSm+OGEqa638/hma7Ga2g0wqOmQBvSoAbhWYRaI3PnvGK+rHt1FrV78znqtkfpHu5ogwz7POSw3DpAm2HE3Cilv04Nwul8T3bPFxTaENCcbhVdMPWtptHtN8kPDE41Q1p6sIt765EHlgoA/y811CKEZ0A35aS6I2B45fW1Z8wWcxvDSHVrUtfzxSkFxe091minpovifLhJ5ItrARi/Gv12W6MURseeO8fYt5XCmKe5VGDtuWS0uX5TzAaMr5Gl0qYnBTvvmNM/p3qWO4fWpKk1kt+lm8EFmLgE70T223haV4MhYzM1OERKYG5Igt4wfRZ2fav3UvhCSpHRmyK1rlBy7d6zExTS5g0ltZp/2ZvHGWHKgFa2gFjw6rSBa1KGuqpoFkzYGui30f5z8dAxTskWNd6cRml82vsMD54/r4k7Ph9d6h3jguG9AjQX6PUZzb1ULtUbnNmtJy1ClAwlyWt7+bU6nWS6da0QxdlA0hxGDeq0DBxIbK50P1guDpMXimKVAnQNS5+2CTTTR7QxH14BaWLN9ISQXqaIMBTSLLjYmudQbDsCzQv8pPwKX/i45a/kP4Y1KD1t71GbKXCSUjMVgBzWn
+ d+WvNDUu
+ 6tZ24S1JX9AO5qz1lI3v0ci04uG2uXT9mmUhyX0q75XW1piE5/SULQntbwy9jvvTuk1SR2zMhSNV3tIxTdVCieoYYsnBq/9cYrZ5ewm4lumyPB9hCsOLTAqSq0NJBDiJporbEWeGL/pdr+haadsFUik9dPKwq1O+U5gU1CmoALNyPVesusfy/e2s4EZ1jOR0345J7bthTAl5fcvKxoajQoa9vpLHFUcuMH0emFw85hNojPfaX7ZDkRCmYA1ai7swCLqE2zSaoemz7Y0Ri0jYlTEB0PqtMV3nPGyVezPZHiMwRO9jlgySoRvj2bVvnmKjXq23rAOakIarYm5asrrUlGxWJwXK31WGXxvP6U2C6bP/mIZ6do78KbHrBUUvy1VEdhC4dnceKaZThqJ83u/aZjdYZbwDE6jkZVnjEiGTdSJtD+tmDM1viNgxbraMU4btTczCPZmz/oylXNwqpcODpYbF1Jv6M6ga0b+ehipiZyOqn39QK934PfpJYYo1HNlgQpFOyRhS9c6G5KSYQmTZeKVvrk9HuNOIffQJH0PiK1XOBOPpH7PKNr9gJf8R3/JULWq5h3/1cSWDtt1l8eb2OdoMO+tj2mu8sfJ8O1hu3Pg+v+1Wz3X1mVAqqQ+WrZV2m/OLUqO9hWQq68jdfTxb4NKeiyjBZCXgUwJhdA265yiZS8pPg38QGmzk1rFS2GTh6Iwu7rRAnqjPzLg+H648qugXpNON5/jEou3sZ+lTXEmufNuV94Tcol0BA1SnkAQL1Az6YRBbnqwjaiYaCJ51B53kNGHmUYsRUDY5/Th59v7PG2IYEgCNPfC1yJGYGlvnIDlPomjufva3goHqBrMzdd8REzL68SU4qOo5cVTqWWaI8gGo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,120 +97,83 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm, swap: xswap_create() breaks large-folio swapout by
-  omitting SWP_BLKDEV
+- [Medium] mm, swap: multi-GiB eager zswap allocation in xswap_create()
+  on xswap.max=3Dmax
 --
 
-commit 282f185a2ad0b754fef5ebdb7c9c3e00cfa24f2b
+commit 907eeff02d0e504aa197c941cec5a5a165686a5e
 Author: Baoquan He <hebaoquan@kylinos.cn>
 
-mm, swap: create the xswap device from swapon(2)
+mm, swap: let the command line set the xswap device size
 
-This commit adds support for activating a file-less xswap device via
-swapon("xswap", ...), sized at twice RAM with lazily mapped clusters.
+This commit adds the xswap.max=3D kernel command-line parameter to configure
+the size of new xswap devices as a percentage of RAM, a byte size, or
+"max".
 
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 912cfa68ba01a..4e598ab8da656 100644
+> index ba899e349e992..6ce5dbb3b1035 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
-
 [ ... ]
-
-> @@ -3985,6 +4021,117 @@ static int setup_swap_clusters_info(struct swap_i=
-nfo_struct *si,
->  	return err;
->  }
-> =20
-> +#ifdef CONFIG_XSWAP
 > +/*
-> + * Create the file-less xswap device, sized at twice RAM.  Called from
-> + * swapon(2) with SWAP_FLAG_XSWAP; there is at most one device per syste=
-m.
+> + * The most a device can address, whatever xswap.max=3D asked for.  An x=
+swap
+> + * slot is still a swap entry, so the swap offset limit applies even tho=
+ugh
+> + * the data never goes through a physical address.
 > + */
-> +static int xswap_create(int prio)
+> +static unsigned long xswap_size_limit(void)
 > +{
-> +	struct swap_info_struct *si;
-> +	unsigned long ram, maxpages;
-> +	unsigned int type;
-> +	int error;
+> +	unsigned long limit =3D swapfile_maximum_size;
 > +
-> +	mutex_lock(&xswap_ctl_lock);
+> +	/* A cluster index is an unsigned int. */
+> +	if (limit / SWAPFILE_CLUSTER > UINT_MAX)
+> +		limit =3D (unsigned long)UINT_MAX * SWAPFILE_CLUSTER;
 > +
-> +	spin_lock(&swap_lock);
-> +	for (type =3D 0; type < nr_swapfiles; type++) {
-> +		struct swap_info_struct *q =3D swap_info[type];
+> +	return limit;
+> +}
 > +
-> +		if (q && (q->flags & SWP_XSWAP)) {
-> +			spin_unlock(&swap_lock);
-> +			error =3D -EBUSY;
-> +			goto out;
-> +		}
-> +	}
-> +	spin_unlock(&swap_lock);
+> +static unsigned long xswap_size_pages(void)
+> +{
+> +	unsigned long long pages;
 > +
-> +	si =3D alloc_swap_info();
-> +	if (IS_ERR(si)) {
-> +		error =3D PTR_ERR(si);
-> +		goto out;
-> +	}
-> +
-> +	INIT_WORK(&si->discard_work, swap_discard_work);
-> +	INIT_WORK(&si->reclaim_work, swap_reclaim_work);
-> +
-> +	ram =3D totalram_pages();
-> +	maxpages =3D min_t(unsigned long, ram * 2, swapfile_maximum_size);
-> +	/* A cluster index is an unsigned int, so cap the cluster count. */
-> +	if (maxpages / SWAPFILE_CLUSTER > UINT_MAX)
-> +		maxpages =3D (unsigned long)UINT_MAX * SWAPFILE_CLUSTER;
-> +	/* Cluster-aligned, so no cluster holds a slot past si->max. */
-> +	if (maxpages > SWAPFILE_CLUSTER)
-> +		maxpages =3D rounddown(maxpages, SWAPFILE_CLUSTER);
-> +	if (maxpages < 2)
-> +		maxpages =3D 2;
-> +
-> +	si->bdev =3D NULL;
-> +	si->swap_file =3D NULL;
-> +	si->flags |=3D SWP_XSWAP | SWP_SOLIDSTATE;
+> +	if (xswap_size_max)
+> +		return xswap_size_limit();
 
 [Severity: Medium]
-Does leaving SWP_BLKDEV unset on the xswap device break large-folio
-swapout across the system once xswap is activated?
+Can setting xswap.max=3Dmax cause xswap_create() to allocate multiple
+gigabytes of physical memory upfront in zswap_swapon() or exhaust vmalloc
+address space in setup_swap_clusters_info()?
 
-cluster_alloc_swap_entry() rejects order > 0 allocations unless
-SWP_BLKDEV is set:
+On 64-bit systems, xswap_size_limit() caps si->max at UINT_MAX *
+SWAPFILE_CLUSTER (~2.2 trillion pages with 4K pages and CONFIG_THP_SWAP=3Dy,
+or ~35.2 trillion pages with 64K pages).  xswap_create() then passes
+si->max to zswap_swapon(), which eagerly allocates and initializes one
+struct xarray per ZSWAP_ADDRESS_SPACE_PAGES (16,384) pages:
 
-mm/swapfile.c:cluster_alloc_swap_entry() {
+mm/zswap.c:zswap_swapon() {
     ...
-	if (order && !(si->flags & SWP_BLKDEV))
-		return 0;
-    ...
-}
+	nr =3D DIV_ROUND_UP(nr_pages, ZSWAP_ADDRESS_SPACE_PAGES);
+	trees =3D kvzalloc_objs(*tree, nr);
+	if (!trees) {
+		pr_err("alloc failed, zswap disabled for swap type %d\n", type);
+		return -ENOMEM;
+	}
 
-Because xswap defaults to DEF_XSWAP_PRIO (0x7fff), it sits at the head of
-swap_avail_head.  When swap_alloc_slow() tries the xswap device first for
-a large folio, cluster_alloc_swap_entry() fails and swap_alloc_slow()
-immediately returns on folio_test_large(folio) without trying any
-lower-priority SWP_BLKDEV devices:
-
-mm/swapfile.c:swap_alloc_slow() {
-    ...
-		if (get_swap_device_info(si)) {
-			cluster_alloc_swap_entry(si, folio);
-			put_swap_device(si);
-			if (folio_test_swapcache(folio))
-				return;
-			if (folio_test_large(folio))
-				return;
-		}
+	for (i =3D 0; i < nr; i++)
+		xa_init(trees + i);
     ...
 }
 
-As a result, folio_alloc_swap() fails with -E2BIG for every large folio,
-forcing reclaim to split all large folios into order-0 pages on swapout.
-Should cluster_alloc_swap_entry() also allow SWP_XSWAP (e.g. checking
-!(si->flags & (SWP_BLKDEV | SWP_XSWAP)))?
+At that limit, trees requires 134,217,728 xarrays (2 GiB of physical RAM
+on 4K-page systems, or 32 GiB on 64K-page systems) initialized in an
+unscheduled loop before any page is swapped, failing with -ENOMEM on
+smaller machines.  In addition, setup_swap_clusters_info() reserves
+UINT_MAX * sizeof(struct swap_cluster_info) (~192 GiB) of vmalloc virtual
+address space via get_vm_area(), which exceeds the entire vmalloc space on
+39-bit VA configurations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129150755.1916=
-62-1-baoquan.he@linux.dev?part=3D6
+62-1-baoquan.he@linux.dev?part=3D9
 
