@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED081606A330
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C99AF606A331
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFiz8Efy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3O28DJm
 Received: by kanga.kvack.org (Postfix)
-	id AFF506B05BE; Mon, 30 Nov 2026 10:26:05 -0500 (EST)
+	id E66A16B05B6; Mon, 30 Nov 2026 10:31:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AD5F96B05BF; Mon, 30 Nov 2026 10:26:05 -0500 (EST)
+	id E3E826B05B7; Mon, 30 Nov 2026 10:31:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A13616B05C0; Mon, 30 Nov 2026 10:26:05 -0500 (EST)
+	id D7B226B05B8; Mon, 30 Nov 2026 10:31:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8251D6B05BE
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:26:05 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id F20AE1A0A1D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:26:04 +0000 (UTC)
-X-FDA: 85492161048.30.B02CCC6
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 54DA52000D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:26:03 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mFiz8Efy;
-	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B82156B05B6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:31:34 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BE5BA80A15
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:31:33 +0000 (UTC)
+X-FDA: 85492174866.25.0926ED1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 240AC12000B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:31:31 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C3O28DJm;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796052363;
-	b=v0AhAuyWjOBPAh1GnWSuB04TCeSkWyFHnj9nU1/il2KVrHNqOOSYNDSMBAM8YPt4V+SWOh
-	f0oEtQo2rGQ5Jf1J2J0O9jLHmCpT5kmzoZBsxA0lJXTccEY9HmRCzYMf81kNgJ4aP/qFQV
-	FIt4WN4tFQdSsxV18PZNfvMH+FS/vQk=
+	t=1796052692;
+	b=J3ECFT8lYSc302ZnzSvYg6TBiICNm1xsEGyZpPV8Nn0E2H0ikWS8THyMtULn2J4pFEt3of
+	6+zJVhqoXuATIB6+UbDiZvikIn2gzXIFarNquJ/YnOtIptyDMfX/Z/9uZQ7Y3Z8h20pcsL
+	IycJSGgUkwZEoq7sx0XdWjDPv7AOaVk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796052363;
+	s=arc-20220608; t=1796052692;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rVF7PiKZ2j7PLuzbaxKez9WM5PqqgHnz2m76FNd1p5I=;
-	b=y0+YsrSJ5SPQQ9Fl3J5I5Xg5hIaaCVO2w7iJygLJ8rQqPFJ0iPr1Z0Dcgtm3XsCcSAUUDK
-	SBpDBCC5Siw2qq6kmC2Hs48ndF03IcMr+44dOXJP16LSpI+DlvEajOhbGu2yCWxHVTVsVo
-	1YTjFu7xsiPVdAHXS0suTdyfOm0tIt0=
+	bh=wz9lOtFC8dKwhFObUGqQrGXXzKXNF7cq9KS3o2rO6MI=;
+	b=NfOSYqIuq1rgUg6Qw9ZrweKlXtP1HQHwWhjAAHI99tJBdhTdACnjv4dwmYkP8D384Ychr6
+	+LKOzBa9tExbwzUwIyQK8ZmJk2syvhEE3FDbSQXDFR0+UMmMQaHr9/sp24/JlbJlGmests
+	R6rf0uuwfgtSFRg2BsuhmdUZ1F8Ykw8=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mFiz8Efy;
-	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C3O28DJm;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C460F62197;
-	Mon, 30 Nov 2026 15:26:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97461F00A22;
-	Mon, 30 Nov 2026 15:26:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4A16644121;
+	Mon, 30 Nov 2026 15:31:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337EB1F0089A;
+	Mon, 30 Nov 2026 15:31:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052362;
-	bh=rVF7PiKZ2j7PLuzbaxKez9WM5PqqgHnz2m76FNd1p5I=;
+	s=k20260515; t=1796052690;
+	bh=wz9lOtFC8dKwhFObUGqQrGXXzKXNF7cq9KS3o2rO6MI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mFiz8EfyGbp0uIPpYHf5yR9rQJPSqlW3HD06cM6aHQe7v59BPlHQWoM6fzU/Xq8w3
-	 k92306rum2UDNKkTjtqA3hrYBPsWJU+QFRqvvUvSjT87/mMMg1u0/zKssE0wKtAwd2
-	 6IDmUfU+EFKbPR+qoE/iSqEqyeLjw5b0zt9pA7HPERfGEi2KNsSGEQmrenk9ryjPFg
-	 xiRAr66z1yY1G1h80QJfn0PpIoHn37zmct62IPbhMEf6alBeJ/ZTpo+kF82B9+a1AX
-	 sqHmEemKIe/+fWpibUxgvnhsOUb1J5d7kW+xloMgtcQjrsz00IiOXXaBpUDplMeH1b
-	 d0tiwGYQTwRHQ==
-Date: Mon, 30 Nov 2026 15:26:00 +0000
+	b=C3O28DJmHBZbtE/pWbL85N6IhP6FV+U0ep11R1kDYf/5isr7yT78gFF5LA1mGkUGB
+	 SAPCg7aYtw/NjCMn5H9QiA7g3xf8+l8+AaGQESh3Rv7DL5uvGEWh6TKwG/nEktW4O3
+	 PZaJ9ioMSNLQ8VtxDjJ35/zBAWHo/JaxsApWCn6HU0QA8gSOGGSIM/5tyugKIdGUfM
+	 CeVia7rZpU/UjqV4iklEk/mWPAYWrDCLccceCLkD3e2Un5QG8hjbeSseOEvJOXzg4C
+	 B1bldm2EsFFMSS9QdZyXOW/FpGaZGfTH1AnJxD77WqAV7xZgY8dyR2hgpxY1gkcaDg
+	 cA40xuwLF3W8Q==
+Date: Mon, 30 Nov 2026 15:31:28 +0000
 From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+To: sashiko-reviews@lists.linux.dev
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
 	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, Chris Mason <mason@kernel.org>
 Subject: Re: [PATCH 4/4] mm/slab: clear stale layout values in
  calculate_sizes()
-Message-ID: <aw2UiK1TKQ4YTP4g@thinkstation>
+Message-ID: <aw2VqU98l6TQoQIC@thinkstation>
 References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
  <20261127-slab-ai-fixes-v1-4-cf13b6be6692@kernel.org>
+ <sashiko-outbox-238287@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-slab-ai-fixes-v1-4-cf13b6be6692@kernel.org>
+In-Reply-To: <sashiko-outbox-238287@kernel.org>
+X-Rspamd-Queue-Id: 240AC12000B
+X-Stat-Signature: a7ibcxg7c4ry4j9ufe8zociccmkpur1k
 X-Rspam-User:
-X-Rspamd-Queue-Id: 54DA52000D
-X-Stat-Signature: jk8sp71eo5fagy47dm9nkkrgdsmrznms
-X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796052363-544552
-X-HE-Meta: U2FsdGVkX1/jiQQP/eozcFyrIMedxe/enJAo5NsJkciQ+0NA2pJerysGQEiDdT16OoU3Lq18BkuSYFFf2e31p9c6iTS2JgBklHzafZl7dn3bxtjRkF49qpI3+zmtdOZt0tgqfSfFAjgl4JdYECoa0iQbCDCQjiJkiFZeWZjL1qhizsYmiDzIC1cW7XMgIZsouAkphRcGBIVO+4CcxzzJYc/xC0P5t0Sc/lEXmTFZXpQOz65vnwXB8QC3KhpRX107PEzIRyvSg01p5StEkh4U7eMIT7QLYQMW6Y48UEL9iOjodFblVxlXDM8iVArVNDtKFC3a8KSZEwhr9Ai1aVdYteSITPWMG/qaoUSaykJ8jAbq/Yh7UcO7YQB1q2n8nIfJvGcIHZBLsBc8fBkWbj1sTWAmQRlxj+56V/RNgX3+FnAShRqhTb9ndnGLDGiPuYV9BDi40ZHrOEao5rebqkADuxFKM45Zm+/71JJ94L3p0XJci7JGNxPZH/Of7cHisRU9cGBJhOMjUY9e5125BqXbrdEY/A1RhO0eHerGf8RSvPQmJZxY9tSvEhCQugpToqZssLoPRhy+Bvoi35CeX77sBE/+4Ne6aBhRdcxkSDsFkhrQ7sXtiI0ZPInCTW2HS9edkaz7N9UNloETGMMnlMSrw0x2Z3zX5WB9/sosCzWINl94JV/ZmieuaIpQxXZKHwAV1VF6Mv0OqkJTQDl07xtb5qhJDnCLzlJQu45bbBZ4Zy4I28tFG0BWrRtcSpF4bhVLwd65luFWg91uIbI6u0fyuEsFGbXU0rfn4SMmXoJhlijqRbLIYyciHY2XIwE3wDd7VAHJVrfgMFQGTVDOw2s11Pgu3ghsE41kmBFR8hshmJqfhiM9vFAYClEJqIETz3oT7of9nZOc+tYmtTBZ1MWfIo6J1LtuEGyVpkWhNluSd/k8oGKbXXEU+Ycs972wIm7jpn5ED/oEwpi5WFIANAj
- OdLTS0tL
- 0rubJ6AvisfS2tVwjhPwC8JmzowrZsl5Z5dAn2ylu6RGKe7NJGBx3ZTUm/0gdxFSUEi9BsP/KzOXiJdIuYAOR2+nO6FZuNCx20k5eRaarfKlIjFLZKHjMKbFH1Bu2G9ejBbAFSn4llLWxl/ERhaRWl3nvt71dhKk6Hb5aD8TP5K4w6NNTxjJgwer8ude+ySpSOdKjav3yfDL5LLVT7ZSvgRSasTjChDUZLvvixbOit+IlQ7LZL5DMEeYceAHZvOorHrQSVRvvzaE8hI5yoI9yz3xA34dfqwrliu42L4G2bmVRVkTrLyHlkfPfagu7beBjEoqW2m88hSmzTmahb226jW7kzr1dzZuOtel+9uZrqvCeIoSyGFKSrhCgjwmsSiywOMR+Zfu/ZkryjQ/OBD4P3I2x3S26WJhX9df0+HcjcN54B3i8NhsTw9SMA9blWxXfAQb1lE8wg8iv+jsoH0WazrRADnRNChpwK33PhR6wGzpsSAPCHFzn1aTRy4Robuh7W99TAoTJBfpxYyUKee8G+18VgBX6sUHU/ygD/ieDJ4cCFddE0I7NqZQ48pr51QFG/Uif96UG1B/hO2A=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796052691-49084
+X-HE-Meta: U2FsdGVkX1+VcxZfI9VM3rRPofvf64+2wA8blbHRPlAqRJ3wpueXwkkDlbQQBaFORPf2Zh7NbQAhCATR6ytrNkoB1DnzpNWkC0Tt36HP21ZOTvcXmMsujLplsavXDQTAZzOfFAWgXw5Jo4GaJG8wUL8SrXpQMLHrdtFJSbRiFUOKT1VrXNx7ZvdYhY7WFrNFAy0E9DBflluDLZ1KZ0rY28wCD6nFkyLwBXPLMXM2MbsrswwtSsxoQlKmngCLe7iAO8IU4ikMkrSHr/UfvlNI1SyqeMQkmEK0QR/J9sAG/kIXqlLU321iaIatTrAxr/WiVGrcg7in0+PeGXEvObGLUuW/DheuVYRxdafP1To7rZCfIP8XIwib885w0ETmIFUeMDWeybDg8Se9Kmv4pXmodEK9zd4DIh8/Ig0hictmWHXdmHVtCKQzjPPQWO2yR4X6a3cPUjVeH9JI4kSw//NVFngnrlMfTPGIBt1OK4O69GU2E3vO59IMEDXkJQzq1ymthnQ7+wbKcehsNgHT0za2ChBKCJgs5pow/yaVYKz8ZiOpNnz4EEXeNSrZZSF83DyDdDnrtWf7RMOMivUtHXmOVh6mNON13sTYQbKFWwQHoiTj5A+l2yoQ8uWLFElplYo+QcseimmVsBNPUG5ztn3WAXDH9O6zWK2JhCvm7u8xjLFYZYimojHPJZOjIWR2O/u6pi3hJ2WvVm3swARJf3dp/7janYuQ2Mp6N4QwrgCz1RG6+D4FC/l92ZWYIwpOn/lguQeC3c9gZF+VGinxGhUmwfrRMxkBe6ovkqlhYWJ17yXheP7yzPnHJIex52Oag6SR+KF8k1HjEpYYVdV5XqINYoC73MFdURY1oFq/4fwHdtSNfc73fDCrThl4sLJ82IVfOXik0vqH9le/loNZBh2Ck6bEMDpU/6UK53TYC1JA1A6bEQYGm7OKSPZzYIOlHUuiW5vk+o9QCc2i+uf7qoT
+ qmoeBzgW
+ GeAew6fg/DH6yAiEFci0Z6x84UMZEfRfUbjgMAMBUMoCSG5RHRiDJPfcySnDbhvRNfSa+GBYXZAPWuxxzOhaQQo2OgREMJH2GKjdQLAx2GOH7jhdVdlxkntyACtjDp4e2uRCmFpXa+apZLftSoUAhv6bvWRjBavk82zodxIuEEKRuQ6ZyVHmZj8nPm7W3YXmnQXTQJxAJj0XamC0NleklQy8A6K+swBbVyIwip9s+QudY8ceBnNvJNEbnWiLkpdPjWZc6O7VooFD3KQqD/3j/+/vaCeciHJ8vbPPJGruOswQwsnlzns8lNeTOHKNA3TtmPXwjoIXhTsJYGOTjTZDf0qW2HIawqqdtL/Vihk+TH30hCabnxglHSOEJcPd++Uy43sj1UBHRvc/JZm2Q7OFqhcfSC5uVlAlV/LR5qw/1ZKzYL8S2VAMBHe/r+5qRR5CA+XGqd1WZYq1L0ZFnRHwK6bHznYIZlsmNjI6rYtBczeQZrL7ZW2rRq3k28NDeBCvSmV3RZXDpoC4zhjpekoAwOul8i4/ftGhrZqrRTSw3Awx6YjU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,46 +98,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 09:12:33PM +0100, Vlastimil Babka (SUSE) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Fri, Nov 27, 2026 at 09:16:00PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm/slab: late SLAB_NO_MERGE in do_kmem_cache_create() skips
+>   obj_ext in object
+> --
 > 
-> With O in slab_debug, SLUB can place the slabobj_ext of an object out
-> of bounds: in another object, or past the end of the slab.
+> commit e36d70bf4b2fe1e8cc089823e91c1a5b0b9817ea
+> Author: Chris Mason <mason@kernel.org>
 > 
-> If debug metadata raises the minimum order of a cache,
-> do_kmem_cache_create() drops the metadata flags and runs
-> calculate_sizes() again, which has to recompute the whole layout. But
-> calculate_sizes() only ever sets SLAB_OBJ_EXT_IN_OBJ and s->red_left_pad
-> when they apply and never resets, so the values of the first run stay,
-> and alloc_slab_obj_exts_early() uses both. For kmalloc-cg-4k with
-> slab_debug=FZPUO, 4K pages and no KASAN:
+> mm/slab: clear stale layout values in calculate_sizes()
 > 
->                               first run    second run
->                               =========    ==========
->     s->size                   12288        4096
->     alignment padding         yes          none
->     SLAB_OBJ_EXT_IN_OBJ       set          still set
->     s->red_left_pad           4096         still 4096
+> This commit resets SLAB_OBJ_EXT_IN_OBJ and s->red_left_pad in
+> do_kmem_cache_create() before recalculating cache sizes when debug metadata
+> flags are dropped due to an increased minimum slab order.
 > 
->     slabobj_ext of object i
->         = slab + s->red_left_pad + s->inuse + i * s->size
->         = object i + 2
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index 9bb031f9a41fd..003023b6f8dc6 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+> > @@ -8860,8 +8860,16 @@ int do_kmem_cache_create(struct kmem_cache *s, const char *name,
+> >  		 * order increased.
+> >  		 */
+> >  		if (get_order(s->size) > get_order(s->object_size)) {
+> > +
+> >  			s->flags &= ~DEBUG_METADATA_FLAGS;
+> > +			/*
+> > +			 * Reset fields that the previous run may have set and
+> > +			 * now might be different.
+> > +			 */
+> > +			s->flags &= ~SLAB_OBJ_EXT_IN_OBJ;
+> >  			s->offset = 0;
+> > +			s->red_left_pad = 0;
+> > +
+> >  			if (!calculate_sizes(args, s))
+> >  				goto out;
+> >  			/* Created as unmergeable, so it has to stay so */
 > 
-> The fix used here is to reset both values before the second run. The
-> s->offset is already reset that way.
+> [Severity: Low]
+> Should SLAB_NO_MERGE be set on s->flags before the second calculate_sizes()
+> call rather than after it?
 > 
-> [vbabka: consolidate the resets in the caller]
+> calculate_sizes() only sets SLAB_OBJ_EXT_IN_OBJ when the cache is
+> unmergeable:
 > 
-> Fixes: a77d6d338685 ("mm/slab: place slabobj_ext metadata in unused space within s->size")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> Co-developed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
+> mm/slub.c:calculate_sizes() {
+>     ...
+> 	if (slab_args_unmergeable(args, s->flags) &&
+> 			(aligned_size - size >= cache_obj_ext_size(s)))
+> 		s->flags |= SLAB_OBJ_EXT_IN_OBJ;
+>     ...
+> }
+> 
+> For a cache that was only unmergeable because of DEBUG_METADATA_FLAGS,
+> clearing DEBUG_METADATA_FLAGS and SLAB_OBJ_EXT_IN_OBJ before setting
+> SLAB_NO_MERGE makes slab_args_unmergeable(args, s->flags) return false
+> during the second calculate_sizes() call.  Even when the non-debug object
+> layout still has enough alignment padding, SLAB_OBJ_EXT_IN_OBJ is not
+> re-enabled and slab allocations fall back to separate slabobj_ext arrays.
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+True but I don't really care TBH :)
+It's fine either way (to me).
 
 -- 
 Cheers,
