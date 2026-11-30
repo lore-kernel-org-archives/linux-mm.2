@@ -1,101 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1469E606A33B
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 07:28:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DFE0D606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 07:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gUUirWX6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya6hLtAC
 Received: by kanga.kvack.org (Postfix)
-	id 239F16B05B0; Mon, 30 Nov 2026 02:28:18 -0500 (EST)
+	id B1B406B05B0; Mon, 30 Nov 2026 02:49:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1E9F26B05B1; Mon, 30 Nov 2026 02:28:18 -0500 (EST)
+	id ACB566B05B1; Mon, 30 Nov 2026 02:49:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 100EA6B05B2; Mon, 30 Nov 2026 02:28:18 -0500 (EST)
+	id 9C39A6B05B2; Mon, 30 Nov 2026 02:49:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id DF65D6B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:28:17 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D14D6B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 02:49:26 -0500 (EST)
 Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 57555A098C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:28:17 +0000 (UTC)
-X-FDA: 85490957034.20.58BE787
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 164F28000A
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:28:13 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=gUUirWX6;
-	spf=pass (imf02.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id BCEE3140930
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:49:23 +0000 (UTC)
+X-FDA: 85491010206.20.5519C9D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 2EE9F80002
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 07:49:22 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ya6hLtAC;
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796023695;
-	b=jmOLMlbUfJXi0Ke74orns2RJFrMrIWrqlzlEWyDuhXtR7HeMKW2XRpCd854ePZDYl4/Q4D
-	d5FkBXQhOnWUsPYOwg5ZHcQ03IUZMp6/P1F1wIYFLVD3Gx/MWLROqTzn/hho5sX2YlOk6r
-	Fq+5hoZOKFvoBgVghZX7sPSSzJERLXs=
+	t=1796024962;
+	b=qBDCNvRzBsOhztCoMgTvn1EtopkTE2qBNUx7FKit8DURqWzyAr/Zi2ZU5AkUBWtSuZcrBq
+	yywljVR+ZMdLVJSMwb2tDj7681qCAD2B2sWqD8l9cQkKloojyPjCmvUba50hArdWjKg7wy
+	bbh9S/aHRjrljVaUFSrE/F2rEtaNF9I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796023695;
+	s=arc-20220608; t=1796024962;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XZkP+HmvPG7aOlSBATRE9LFQsRR27lb1fEN2GJrVoaM=;
-	b=da8NXP/fPP7A6Yc2sDhHxbMNIaptGYhsa7jG0QH30ZYPTBPpTHLRG1+BsYNfL/YWihy70Y
-	BKKGPQTonoBIn9+kNsiGUKwwj8uTWbS5TL3vSrb6LWUatThlYINQYic5xkH5MhPEOKVlKj
-	XS4yHkYBWOyMIpUdpHt22WMe6XuhGLM=
+	bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=;
+	b=WgugtIrrO+f3/HwBaropQ0Qp2tEiPyZhzS+LdIwWjz8XUfpvCXVClrOBTKWAoKh6ndMw/1
+	PysWcMEVEEfnJtTwkYg/LkxcHp8Sfm1AoeEFSerpE8gwQTILlfq9f0UgLg2+upn+/JTzq8
+	KItlUM7dvJMlKigBQnqIs2QiVTsYgfw=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=gUUirWX6;
-	spf=pass (imf02.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796023689; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=XZkP+HmvPG7aOlSBATRE9LFQsRR27lb1fEN2GJrVoaM=;
-	b=gUUirWX6HoVclL1yTKDtLdY4EghJPNkbNFpfXn/sT/654BJTOWQN6HT6BtlljmUEsNBFCxu5QctLXMOnMh/zJJ5A00ezjSVHz1JaYZ2YmlxSAs53DuZBUtElhHba8JtsrCqXDHo/o6/LTLQOMSD427O00bee1rSFJu5npaEQR04=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=26;SR=0;TI=SMTPD_---0XFh3uEd_1796023687;
-Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFh3uEd_1796023687 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 15:28:08 +0800
-Message-ID: <d4d0c90f-4abb-45c0-ae7d-26febaab2835@linux.alibaba.com>
-Date: Mon, 30 Nov 2026 15:28:06 +0800
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ya6hLtAC;
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4D53D43231;
+	Mon, 30 Nov 2026 07:49:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAE1F000C1;
+	Mon, 30 Nov 2026 07:49:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796024960;
+	bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ya6hLtACenEG0Oz51q9epKD/pCwo1Knnpy2yBX/UxAWoYIyUrXS1kjTyCu2EYSsBd
+	 +I3ZLD41sEO16Cq3rq4ZP73jui3HEqi9NnNqpi1/HgcMTyD/8n31euEUSMHU9dnsPJ
+	 3HmFmQBcQkmFXOsbtWju8BYBUSjOYj1qPIUMapvqChpsLbggbga0aJKp/k3BO+xw5W
+	 6ShHoTjktEdUoA5iQnyXXV2mGms3GqY50W8WbrT0JLIQ0upZ9OQhIt16p6jrnSI5FG
+	 CptCwEIxrbWr/1gRmnR/t5tqwTAQ4b9agRwK0PyK4gEzLE6prH9stExqrj7JGTZn+N
+	 AOe2VjcDiDevQ==
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Chris Down <chris@chrisdown.name>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 0/2] mm, kho: count KHO bootmem in CmaTotal and in zoneinfo's cma
+Date: Mon, 30 Nov 2026 09:49:13 +0200
+Message-ID: <179602494088.246013.16082861920715935273.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796006500.git.chris@chrisdown.name>
+References: <cover.1796006500.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] mm/memory: don't allocate in finish_fault() with
- the folio locked
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
- <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Dev Jain <dev.jain@arm.com>
-Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>,
- Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>,
- Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261127091344.113688-1-azpijr@gmail.com>
- <20261127091344.113688-4-azpijr@gmail.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261127091344.113688-4-azpijr@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 2EE9F80002
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 164F28000A
-X-Stat-Signature: m7ge9trice5egjfrw44nxu5hje3rccsd
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796023693-296957
-X-HE-Meta: U2FsdGVkX1/wqHc1ovhwtjYTpdxnarnLgp8sToYg8yb0r1XnADIv+W3TPrnzbBaaA7hf7qts7i3zAIaj38pmjCHSyMMikkOrCKL0SCJNXzkLuSfEO/NuCA+zEGDfbCc97wcw0q+9yMDqvnOdGoCNPaMtlu3lNbpgyA/wTBxJ5MneEWODarAsfWALxwtPUqDHwzhqzSHGOGG9O+Llju0Rwzhm+z2pJog1wZFe0BP2KIKJPJ+cOo4pmJbHqeMewiLsbPEgyOew9BFHDpDkZeaTSZY2cwDvLfOTbWsGX2wPLj3lTtQO3FhuGIibRsra0kusQren8ux2TjEX6STqpFpysNuzr0okh4dkkeLHRxb8zsJmGlr3DXtDn/lB2F+A4u5DltVLrdFt75m5efM+P7bbThSz5MmxJ4tmHChPc5w6dy1/FvoFKFKm+eHkfoO9S89wTXX9EOyewBdN/jVUQZHEG4TXj1PvBqSetcqV9bTcatcxmujEZ/HKepXYStaHPUr8WmvWW2eQVqhoSMcIgQuli5tDQq3+B4STQ5H7c+N6R8OqoHRkUcLuFPCHQDqKoIbFiuM3TZMOvvWTOHNyYxEG2K371oJZRuURi7hKTJz+8umlcUBAFk6/g54SKc9QUZynlxDouiKdXOUAgE7Z9DMRnIIEhmFg6clrpipLEEvMe8KjKLdGvnj7ZVuVKryZNF7YB4fpI9R9ME9PTjmvtRNSgA577bnbg6zuwDj96W4lMCkQQDUPoidBSAlAg4ARODkw2MlGlnxJESCUeanGp2lpZ+GW4t/Hm6thRUYRHtqOsAZN0uTUyrlvcvQPCHfMkPlhE1pYktndnTMQL8etF3F3TdLq3h5HwXQYT8w1QmAfJI0NwFJWazd6tSRMwJuBZk6jo74ovnmGwpw/MWp5iWuMxVpU3ahRQa7JAOUi5wYmZN8bIw9V9qox5KJ+UOaGd22HBRSSSNwaWhjVszuP0p2
- Yt/TtuV8
- 18Fa3RQAGcxrtb4jfUR8hwRI05FTy+dXJ3HpHv9842ZE38lsct3q5yTxg7HteSmUkdQWCEWJqnJV+KIB7szteGC1oTh4E56LfsgXOnBUZPFtrOEWbaFRRmJZSJ4tcRhbSrbFii9rUuWkdTBCkz9LRAT1pE41KpZ1/GAvkzLN5W3hzYnK4wZLJVTiG7ky3mphzKiEKLEzfVP1rHxNpgGEIEM5jXVMK8CjblygxM71OAX/jkltlwqyw9ekIzzJIuBiIDKozy8IT+Aky+TMZKY7GMDuyYTURApqJ6Pg09cTZ+7PfCWFzYwNXpAs0aYy51D/kG8AcSB2MTASP2AlPYzUZ/Ku2A73u9hnWjmNwHoWfmqrO6l0ENEpFklQAHPJbGkSUn5s5QA5qR2js2S1YXZ7Ck5Fxzuo3ZBkv2CTrOyO0kGudBsD2z3HGZJVgdM1NhHdOtL46Anpz99Jz5UX5j+sN/0ThZHFdv/URZ4Fr1IWyDA7Z+UW4MnjMFHj67o0SHMse5tBkxChlnZpCr5V8nqcA07WDQ7tZlwDUzME0IU4U2yU3FIE=
+X-Stat-Signature: 91awqbs5pac6i91ah3kbdo91j8wrzoqy
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1796024962-634998
+X-HE-Meta: U2FsdGVkX1/AOgBPM1roMd1lrv/iz4W+yCMJIlSY3HJgyAdpUhXZ64ltBi03T3gMibHxfUB2VU5m/Bs4M3mUQ6814bLNEtSgtrJhsOFPMmT/WLf5UcZETbME9wlyUkeFj9y0/w+Jg5mTHyJIGwFB4gOHvK28skZvC5WtfgMaOnxEeb5ILWlfyXutWQ4lbBofNPef8iAKWlz20okrZKbb1yjGpSGxtubDopIdjfJIBvkZdHS2KcIWEI7zMSk6a5RG1KRmLN1tQDS2voWX1nLV+DfXb9AFEVL62A6eFjY0blTifPLnxycV6BYahwEgTkpTTsOT3QGUTruBsuWjPaXl4sbyFYw5LP35DsMiC8ByONQqYQJwHIWFcr+4ZkF08TvByZcfxMNMxxiXOSHCKuS6zFJjuvEDFdm/oh/kIoLB8SvuTakKX89gTgW3NsLF+hkDVDgQAr8gvk2HOG/RpMnkugGjenyJHg1I1NgtSP9fajFm+0vzCXIEXmhIRm149teev5mRN4sc1KnIRcrwxG4CfFKc7NkMiglYYHU5YFqURZ4JH46LLq09+pE7k+ZjYiXVhbYTiNLI9jNFiZfeACRoEkc5VWooSjXh0YAnsad21/uL9cJ4mNX6VcjuPsJtBbRZj4L1wzmau5ZFLosDQ5Yt+UhaULF1UeaR9uDyFAnRZAjbXYp1yETRfyJk8HARZ7MNBpytYdJq1rdUhp1Kv14q3EWJOlXqJrs2t0a+HJrUU+/31bLIheWz4npVy8HX9r67FZ+o5fZtcOGYUC1CMk3orrk7McDbUdGqPZnjH+UJJ4aypFGPXdq2SIOW3qZdHWrihJSthTEd7jo6Q/aZ+7Xe2BqxOLCPmMK0LTFhZx0ow2eR3Vn/vDdOZWsmHsK1/rlFUquRSWpkl+ib16qqjsi6e2JEFE5I50I+Ve+sunDPfO45CabxINNHdoMbMwZV5SPNtpirj4FSLGBbYfqmumw
+ rpWaOwE7
+ 1WcFnvLDogd6sBIPyfJKt6FLZqrf6hOEXBHwLD8MDUPBEdsBChGGM+EUqizyfel8agEqKMQxF9xwp7DTeQ8jkq5OZfSahsuLOXlCXMm+pP6XlG92Q6nwxAYKqxE29QVRgoFSsIyNBesM/yGbM8pZxaRRFjcvehZ8IE0v30WMmEivVLJx+NrtCPC4dtgfl3crDXw8JyQE/BK0ihxYYoVI9iF/cv0p4bqC52T2rZKkHPmO764my5SMrd0rfK6FcCSXY6P5LLdEaWIP9w8TrZwSzLEqFSTMNEeSE5eFMqvGcmhJYaH+cb+bGAw1/nTDdDXm68Lmhq12O+BvLUaiSTBdcDcV965ssrF1L+n3padiNgemu2yiEXc+FG3CDT3Sk/cwotY1Wuv/HDkpwyx1d73Glu72ErRr3l8Rbt5KF4CAkDiKBZtBJYPUGzUh43rmHYUxs22qU2roXl79vu9XuMlpkrds4Qw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,31 +102,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
+On Sun, 29 Nov 2026 20:19:22 -0800, Chris Down wrote:
+> KHO bootmem is handed to the buddy allocator in MIGRATE_CMA pageblocks,
+> so its free pages show up in CmaFree, but two of the CMA counters leave
+> it out. CmaTotal in /proc/meminfo never includes it, and the cma line in
+> /proc/zoneinfo includes it after a cold boot but goes to 0 after a KHO
+> kexec.
+> 
+> Patch 1 counts bootmem in zone->cma_pages after a KHO kexec, as
+> kho_init() already does on a cold boot. Patch 2 then adds bootmem to
+> totalcma_pages after both kinds of boot.
+> 
+> [...]
 
-On 11/27/26 5:12 PM, Jose A. Perez de Azpillaga wrote:
-> __do_fault() preallocates a page table only when the PMD is empty, so
-> that finish_fault() does not have to allocate one with the folio locked.
-> 
-> Since retract_page_tables() no longer takes the mmap and VMA locks, the
-> page table can be removed while the fault waits in ->fault().
-> finish_fault() then finds an empty PMD without a preallocated table, and
-> calls pte_alloc() with the folio locked.
-> 
-> Allocating with __GFP_FS while holding a folio lock can deadlock in
-> reclaim, for example the memcg reclaim deadlock on cgroup v1 described
-> in commit 63f3655f9501 ("mm, memcg: fix reclaim deadlock with
-> writeback").
-> 
-> If the folio can't be mapped with a PMD, return VM_FAULT_NOPAGE instead,
-> as we already do when pte_offset_map_lock() fails. The retried fault
-> preallocates the page table before locking the folio.
-> 
-> Fixes: 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap or vma lock")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> ---
+Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+[1/2] kho: count bootmem in zoneinfo's cma after a KHO kexec
+      commit: 87e70b5804ca0a315fd9f1539eff7f3d09a02674
+[2/2] kho: count bootmem in CmaTotal
+      commit: 0ec4b690e8cd27e58764892d8889f0046fdb3bd1
+
+tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
+branch: liveupdate-7.5
+
+--
+Sincerely yours,
+Mike.
+
 
