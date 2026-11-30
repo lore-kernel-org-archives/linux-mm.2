@@ -1,122 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDC45606A329
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 06:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4520C606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 06:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8QbQvXg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBDctZeW
 Received: by kanga.kvack.org (Postfix)
-	id 20D286B05B2; Mon, 30 Nov 2026 01:49:46 -0500 (EST)
+	id 6AE716B05B0; Mon, 30 Nov 2026 01:56:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1BDE56B05B3; Mon, 30 Nov 2026 01:49:46 -0500 (EST)
+	id 65EFB6B05B1; Mon, 30 Nov 2026 01:56:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0ACB16B05B4; Mon, 30 Nov 2026 01:49:46 -0500 (EST)
+	id 59BA76B05B4; Mon, 30 Nov 2026 01:56:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E32626B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 01:49:45 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4AA6AC099A
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:49:45 +0000 (UTC)
-X-FDA: 85490859930.22.9DA13E4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 97B6F1A000D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:49:43 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C8QbQvXg;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 2D57F6B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 01:56:12 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1927E12014E
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:56:11 +0000 (UTC)
+X-FDA: 85490876142.13.928537F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 8229E10000F
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 06:56:09 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iBDctZeW;
+	spf=pass (imf14.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796021383;
-	b=6SXqfIr3horccmZWuxDd3K1vYQXsDHD3N+ZdeAQ37KkrM9Fd+gfm3CLwqVeecxvK+jEg/B
-	1L7sKRooP2I9NRxhTUglYxt0+P3b8jJJVcSHFt8kzygTFS2fKP35whOkhQV5uy4FlXMvIM
-	P3tUM7OOkQOuFji/E5y8uNyciTwU1iM=
+	t=1796021769;
+	b=rvSht4CWljnri5rSkL+v+fMQHxhqCvSsf1lVmaisErlKhqanbbsQfUjIKfpHypuzSdmrsF
+	+6iqNinDno7OV8c28AEwhR094EuL064DkDqCi+M0soiigbU06arh0HXTb1U5Bq+vJMcWBy
+	wSPrXK/UFmFd4TFtSA6a1ZSmjaMkfaE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796021383;
+	s=arc-20220608; t=1796021769;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
-	b=hJ2wxFyxAHbCCFRPdrWEVZve2JgIEWOoKq+WI5KRKqtv9umZZwaVGygxotbwD+KNfem/zf
-	tfoWMJKCiEJgFlbNA5sSEq7M4HA0uFVnLSZvVb7K8YzGFM12u87/PeNSh1EoSGYPzd2DrG
-	CwMIgTed7yMuCHdjVapDUhvX+0ARmxw=
+	bh=0j217IwFUFotmT/CA4XxIx+FQFLCx8YeCgYRZcYAggo=;
+	b=HSR82kue0Fphb82FQviF8YWfe7zyOwkNRGgoSp8WpNLcTUoZL7lD65BwkPx/+F6yWw4b1X
+	96KDFcBwzifck9orbjrDDIzxbeJEZcIGMBGm2QrxEg/mYdn3swwhdfFAPi6iWJM7YgkSvd
+	0k/dtKrE9iaRxP+6scRLqQqKhAdn+U8=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C8QbQvXg;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iBDctZeW;
+	spf=pass (imf14.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 72F3D42A36;
-	Mon, 30 Nov 2026 06:49:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2F53B1F00897;
-	Mon, 30 Nov 2026 06:49:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4693960D4D;
+	Mon, 30 Nov 2026 06:56:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7931F00897;
+	Mon, 30 Nov 2026 06:56:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796021381;
-	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
+	s=k20260515; t=1796021768;
+	bh=0j217IwFUFotmT/CA4XxIx+FQFLCx8YeCgYRZcYAggo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C8QbQvXggG+3nAhSgt9Bx3SGoY9HbAbrccaURiZ3zj6rrLUUhBl7T4X7z7/sjgnpq
-	 Ql6u7F7To46IH3U7rsyC9jH2cLFcoVvbMSnEnYdoKj1x3fXaPIpGSMxQR9RcF3G3Om
-	 ruyw3bjo6ZReA/h1pKFdUW7lfaPkBp28oQorEsp8rnV2TFGwEZmf2NKnVkl2r2yhIC
-	 k8Ttf3hmaXm1YCs5u/jYFA3Pg32bJuZUEwigowP4Z+0Vesz0oLW1f5JZRTyoaWXXHD
-	 15YLig/yCPTzIs0rIwEXWrN/k/4fITQUnVAgPmYEIOhsLp9NhimFx8y9Fe/bHwuBm2
-	 3Sm9qkGVi18qw==
-Date: Mon, 30 Nov 2026 08:49:38 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw0cgk4LT71qxZj1@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
+	b=iBDctZeWIa7y53xSPpParl1oxGM8FrSB5B44Uy17kwx6yW6E1Yg4k8SpEuS7gy5DI
+	 CUJmIKl+8BwQgLhqmBam9U/6tnSjm7zd5+brSzyQfDZIAkj2LkuSSubEejA3phQLRh
+	 n01T1AXDCS7pu7bJtt7859R4DXB1XY0gqFqM2HyT7eCPiWAbPh0/tamNFC33yYI8hs
+	 DSshUYXJLvQgZ888CGKqk8vCGVusOXm4cDNSGBu/Kp4/CJTuOkLijotwDIuVjbfPQf
+	 wYyXYdJbMTDkRh70zCPDbV94RdToom0TOc27W0m00SUaUWp4SDaCXlZq2RbbrtC9RQ
+	 jMk6iTXS8W4bg==
+Date: Mon, 30 Nov 2026 08:56:02 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 RESEND] mm/secretmem: Keep locked memory accounting
+ until inode eviction
+Message-ID: <aw0eAjsIRpOweF2z@kernel.org>
+References: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awzh6QL5y30wmTHr@kernel.org>
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: 97B6F1A000D
+In-Reply-To: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
 X-Rspam-User:
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 8229E10000F
+X-Stat-Signature: 63jizzh7tdyry35prs78is1g9cin81it
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 3gdkafnc4aruy74tdmwbu5oa47r1zwky
-X-HE-Tag: 1796021383-41370
-X-HE-Meta: U2FsdGVkX1+bueevYGivayCiXRuoN0hwwgdan8Hy6z3I/UwnWYTPMzLoX6H1Anhy8Pe8EEPR0U7baXUWOoHKNsJ3vDbbshLoeIzvikpcYVdXmzj5PttEUg45E9bKU1AvJJHoBK14IYcm3PgzcJPoHxitdpbWhpmUdK8PmH5dY2ZtYG23LzEtTwNpIIA+NTCnRtLupuk/Ig0R8l3DzcHpBnCQoo7m4ysUp0Ca6W2xLv3uqV6C33Q5A3gWFGKSAu6mMBv3/gmlDv1VBFdRAkB5XLGHtcYz6eQxZQvDcN/gktrEoWUvYlpn2gNttm40Jm57acojboCta/zWcJXP3YKGNLqZtChxbDzXtc6EE6gIjclws+2nPj77FkZL8hNCZxLGxIl0zgM/e4fdWmaRdlMQCOS1BNqbr14POc7FL7yrJ7oF9ak6vKUcUOXOn71QUWm7YDPYRuu9TVvvyCMPEd6si4iSDR1jsEbeOiSh/kQMuvMJy6iK8kJlD1pDCi6cjAw0iYKGoMI4wFwEeweugv2MJpBfg0r2u2/qxCYKylgQZwcGMc62ol5OeboYhHrXtwgraxy3TKQyG21cl6/G105nQvBRdNackR7meBmj/w4pMo9kTPKRMiZKMxbbhWZ83xtXnDiWLyVwlCdX5+L+3UCf7bJ0ExNJ3Jq1z+HQF5Q+nNn/Ot1yFctyb1JrYGY4aSceIIcGBody1xx3c9RxDVdHTt8K2HOPsrmWQYb323zuqygGdtMmK3ljiCFdwwbx2Qhtnxymvb2bX6qhDBEMtIIDQTD/IWl8xR6pD2T8kkSLwJkqqfuFMxLHvEEJa4q+8/aIgLb5jMq699ve6EtXVoIcW3/HHOyG1lUF20veT1zZGvEREgnFXl22K1K4UPzuOk2hKO0HWN6V14dLswUt2EEbdOhWmYrbimgbB887u2ovMDwHMGapKF1WJFDkKf6ud8ftVS1lRE77/NkCZJoep8u
- 1lmH7w3a
- cx7WV/hoSNJaYreZAzdG7R8U6xWO2bLw8WtbG+hnYOjpDLP1zqDknsRRNCZW8+/TCsUXDFla/Z4X64Lty31P65k0KfEmQhx762eLwE4/iWq6jJcovF8yiIw/wkBl0sY4AmOVNW448/TBX/fjrGfku8gUGRkkcBPd3orv+8VX8pC7HfoXU1aNxESC1FPESxI5EF4/zHpUv7cOnShcntESU1wig1iL6W7nVGm6KKTJPWAOXgVirne2L0FEmIO2USbSh/Nb0Etd8+u5S21hbUJij/7VOgKqoBEJDFDb8bELsCB+glmwtvY3UEmzAUMD+k8D6F8J32h1sYRpZztPFXCT+FPdokmKVuf+6GG8yFZLrVVGureeA1AawLOckKl2u9nYk7WdKJjkSwja6xwlXsxiWahjNXxXyQjAEUqLWP9ntF8M9511LUTlsNMAeiyCyXm6Ho/+UoZVjhHfGnosfTBMHW8aa+VxtawjhOgkKlAo2Q/bFvAt9C+bC4NfcZC1uTPa3foG9BnA5mxcQHog8j2Lb8Tf3h27DR+pY8kjXDfwsvOb7sDQ83DBPqPbNcw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796021769-549365
+X-HE-Meta: U2FsdGVkX1+BenRRYzzC5CG67gP+BS1h9bhvSE1QUS/sW4GokEgkKX3O50ytxgzFyJhqaNVtza5L8YZY/vRebf8GfI+SpEXxP9DviJv3FoBUgQvpvejcuqIhAWEx+pqJx4VYGQB35t0F2cRilrWkqQeorucz2OEcUeybCDzNrfC7aajS22m0YH1deLAdGHvP81UZ0z2YmuH7/pTSEc2bS7awCGr/exptL+z711V/nZHH8vaBneaiOfM0Ly2DKFq2Xoh8q4eYq5EeYo5Z8FvmqJ/ExcAvmYtk6tNFW3WXPqYWggqxkCx/X9Dc1XmWivq9roY/00XSOaC9od/FviZMfP8TOBViV+Sy+Wx2KYGfUQeEJMeLFBx3zVIiVIDCB40X74djNtQjqIfEs/RusXZRO0pWobRUcwGfQJQdre4dqofu4PToY/n0Opd1XqDu5jCsWn//RAep082z8JEv7HFx8ornZ6eP6gEyIr2b7k5emF6jfH2hDDr3rKIqv1uxfekBeVKIldbKwgVOsyBOnYZHgc7QqZ9tByvuijT7FnDiQY6syO3cpxdg56L6iMnelMNKwwExyCSsrEDOcx9NXeJ7VHOEqlqHnmu0Lqma3R4WTxIJ5ch/8wmzZbjdnndZJW3Js2WZfsjf0M6g+oyDaoA7sGL29E/77mt5Yd4Ko5weSk8ggJWGhSgAjowEQQRDRtzkh9HkorC3lIlrrUDAW76N+ryxSrfvD6ndHgTuW/ct1XoRBtO41x1urCuOaPoGbyHKEUtrc3B1t5ERWq8AcndcmCnboNWHCdEvjBgrBcLNlGE8ass7WSaYBRUeIleORFHYcijz5JE0UkcKAIbQBoMUsc1++nfgSYKMqjwCi9aqpM4lqbgh68BKhH6VeTU1vLQQ4m0UN9V0XX6Kwmou3lwLBbIPveViH5z1LK2EiCjFbTIcP8WXR/QtU+kmTP/SzLCLwZaiWERCFpWNGsOKzX/
+ 3KlCTRfe
+ UCkaC/8Wu1Pg/Esu8koyyjt22PRJRlFCCukFLEy+JiGzC19vtOU0MgDI5OIBD2HzmlFafiigQlD9PXNGlpkOfFPnstSm/dtJQfztIWdkZj3JsUxP1o1o9O61EYq48jqhHcIZ+C0XCjWPmv+dsW8O04276Z1y8x2O6shvf6xHz9Qqsyr+GcCsphe0pLVLy7R8Axag1SUjwQrnih9rvcPX05IsXDtoj+LhxZi2AKp1epxl1ZGMLmYlxjS1LMQC6y8zcjOc+t12KgcBQfoKP7aohwjuuatbIcgscqW4GugOsVeJm+FDByrYqmoACgKpu/ZtsJUu9AM5Pp8J2CcY3NdoTRq7MUpNvvYPZGIZKwJmJ+VWu8lYe4dI4cUFyXH+XtLOQT2/TChD7/E+Wj34d4p54F7n9qZRDvdmgz3k/N3IO90E86TG1bgdtO35hAcoX7MvaCtUF7rYVgcLJ1ZtWZZJva5QC/ExiqlULUdRE0FF+wVa97WmX9KyHoYxVnNpjJKRKq3FsA+kHIA1JW44=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,106 +96,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > Verify the userland_open() control object, namespace sharing,
-> > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > 
-> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > 
-> > 
-> > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > 
-> > 	$ make
-> > 	  make help                 Show this help
-> > 	  make list                 List available defconfigs
-> > 	  make download             Prime the download cache
-> > 	  make sdk                  Build and cache SDK toolchains
-> > 	  make configure            Force <BOARD> configuration
-> > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > 	  make ssh                  Open an SSH session to <BOARD>
-> > 	  make burn                 Write existing image to DEVICE (does not build)
-> > 	  make clean                Remove build artifacts
-> > 	  make clean-sdk            Remove cached SDK toolchains
-> > 	  make lint                 Run linters
-> > 
-> > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > environment because I needed something like that for testing lockdown
-> > hibernate patches.
-> > 
-> > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > BOARD=tpmdd_amd64" running the kselftest:
-> > 
-> > 	TAP version 13
-> > 	1..1
-> > 	kselftest: Running tests in userland
-> > 	# timeout set to 45
-> > 	# selftests: userland: test_smoke.sh
-> > 	# TAP version 13
-> > 	# 1..17
-> > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > 	# ok 5 UserlandUapiTest.test_create_flags
-> > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > 	ok 1 selftests: userland: test_smoke.sh
-> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > 
-> > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > 
-> > Generally I plan to make it model based stochastic test with seed
-> > printed at start so that failures can be replayed.
-> > 
-> > I've used model based testing lately very successfully in my Landstrip
-> > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > format): https://github.com/landstrip/landstrip
-> > 
-> > It feels like right way to go so that the syscall interface can be
-> > actually stressed.
+On Mon, Nov 30, 2026 at 12:20:21PM +0900, Baek Kyu, Kim wrote:
+> A secretmem inode can outlive its original file. An O_PATH descriptor
+> opened through /proc/self/fd keeps the inode and its unevictable folios
+> alive after the mapping and original descriptor are closed. The file
+> release path nevertheless drops the locked-memory charge, allowing the
+> same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
 > 
-> It's also "crypto-ready" architecture. I.e. given that entities are
-> inspired by confidential computing workloads, there's a clean staging
-> phase, and that provides integration points for having cryptograhic
-> measurement, if that is ever wanted. Obviously, that would be still
-> non-trivial problem but architecture is doing best effort on helping
-> to resolve it.
+> Move private-state and locked-memory accounting cleanup to inode eviction,
+> after truncating the page cache. Keep secretmem_users active over the same
+> lifetime so the hibernation guard covers retained secret pages.
+> 
+> Initialize private state after creating the secure inode. The filesystem
+> root and an inode evicted before state attachment have no private state,
+> so skip private cleanup in those cases. Once state is attached, iput()
+> handles file-creation failures and releases the user reference on eviction.
+> 
+> Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
+> Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-This could be useful actually in lockdown-hibernate. It could have
-more zeroing host OS state mode as long as boostrap can decrypt
-the container after powering up back from S4.
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Unconsidered idea, and partly off-topic but had to write this down
-as lockdown-hibernate is active review process.
+> ---
+>  mm/secretmem.c | 30 +++++++++++++++++-------------
+>  1 file changed, 17 insertions(+), 13 deletions(-)
 
-I.e., possibly in addition to PCR 5 trampoline, it should have
-"container mode".
-
-Br, Jarkko
+-- 
+Sincerely yours,
+Mike.
 
