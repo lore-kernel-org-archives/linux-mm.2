@@ -1,94 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35262606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06494606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:17:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=TkTTLF1g
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=XMoxDGej
 Received: by kanga.kvack.org (Postfix)
-	id 50C806B05B2; Mon, 30 Nov 2026 03:11:46 -0500 (EST)
+	id B316B6B05B0; Mon, 30 Nov 2026 03:17:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4BCEC6B05B3; Mon, 30 Nov 2026 03:11:46 -0500 (EST)
+	id AE2836B05B1; Mon, 30 Nov 2026 03:17:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3D25E6B05B4; Mon, 30 Nov 2026 03:11:46 -0500 (EST)
+	id 9F8206B05B2; Mon, 30 Nov 2026 03:17:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 188396B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:11:46 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id C12A2A0996
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:11:44 +0000 (UTC)
-X-FDA: 85491066528.27.47B8D97
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 37661140007
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:11:39 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=TkTTLF1g;
-	spf=pass (imf23.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+	by kanga.kvack.org (Postfix) with ESMTP id 7D90F6B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:17:06 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 59349A099D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:17:05 +0000 (UTC)
+X-FDA: 85491080010.03.7FE81ED
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 2C7F6140006
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:17:03 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=desiato.20200630 header.b=XMoxDGej;
+	spf=pass (imf09.hostedemail.com: domain of peterz@infradead.org designates 90.155.92.199 as permitted sender) smtp.mailfrom=peterz@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796026302;
-	b=NRXNED9jhsXhUUkc4QjKf1GQ/s36AdEHtssRbLl8qrqcIExGqX0M9feVqQEQmALGfzXJag
-	Iu+fhOkxyiU5kR9oSs8jOc/t/J3ZVUGviFbwrhRqnn5JL5LdC41I22FfRv5My71vjqJXl8
-	4HkCWseeB3m9likpYXnTXyRx0jDAVXA=
+	t=1796026623;
+	b=hMBSO44La45bRZYSFPU91QGHaPTUpGpfWhSiTfZ4lKU4iO6Lj2PYkRQPoXe+Q5rLgiovzM
+	SphQQpV6uq25Rb69kkuZucT/srXHy1t/cWsE+jzcDMlnDJjq5OVP0n0CXwc1m7AKu4HkMH
+	fnQpgvwIf0F70J9C+WJQxkvMNUbtgEE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796026302;
+	s=arc-20220608; t=1796026623;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=beuhqKgVsN+a3sloeghmcyIPNkfWxpbeGIHQp6hZbTQ=;
-	b=TgGxhVJtP7KxgQf5IqJ5YbDQnfxf0rNkqBnYzgwXj2BOlHnMyZDxsMRuvW+4hbMMTPfDNS
-	4n3Mn68AWv7z/wH4tlgYlNAnk36Qt3TJTH4/+kOuZSuPBGWGXZIGM8nthIYQ9dPd8qkLAf
-	CGgSjhn+FxkccWzRA2zeOaqFLt9YZQg=
+	bh=U9rcrvXS8Y1Zug9v/kshrXajSIZjIbxuCXbqZ+cw5Uo=;
+	b=RwlXBh3YciumnI9XZNUYbbqfYaV7XBjVyAhv9vnN84vuncJ95ey2n2cLOrWM6wAC14cpsj
+	W0cCqxS3xrLB1ClzrVgDT3nd7neeRqML/A7pChAr0K+HM4h0GQvNTYN0/ZbSVk+PqSodf4
+	QYoxCzFgxD/6hV1glpbfvQKPhulED4o=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=TkTTLF1g;
-	spf=pass (imf23.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796026295; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=beuhqKgVsN+a3sloeghmcyIPNkfWxpbeGIHQp6hZbTQ=;
-	b=TkTTLF1gF+cPHQHMxb+FvfmoP0o48xpN9pYv1+rKJuPOJYSAJmDLRGpSv5RuLUNqtqGlxElPhBi1n5qPSQ8H09+Q9hdkxI8MdFTkrO0AiYXyhxAdmNEedTpnzYxYjDFaRwozkEdVXr6Wz8DQ3XIhh8iL2SdGwTVIR752f0Inxtg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R321e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XFhK3O3_1796026293;
-Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFhK3O3_1796026293 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 16:11:34 +0800
-Message-ID: <0f23727a-400f-44b6-8932-e06179b34ae6@linux.alibaba.com>
-Date: Mon, 30 Nov 2026 16:11:33 +0800
+	imf09.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=desiato.20200630 header.b=XMoxDGej;
+	spf=pass (imf09.hostedemail.com: domain of peterz@infradead.org designates 90.155.92.199 as permitted sender) smtp.mailfrom=peterz@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=U9rcrvXS8Y1Zug9v/kshrXajSIZjIbxuCXbqZ+cw5Uo=; b=XMoxDGejfbROgEeMm2PO3U1j2O
+	OD0OSpyPm9mahE1f0jVsoxwpThCrb0JF2taH6ql9ATwUhOnbmYgPZt0MUh+mHZPah5lOM3wiMPDAB
+	HmaeGYPuFEvHVxVLZl1VaqyfVloOACX9Nqs7YyHuaxJNGai6d1btYWWGEOS9CDhOQdguYzaSVI9Kb
+	ugSC55/J5Zv9xTR9isTdhAHRMLbDFnehM/QWXahCfukZp8FofgAJz0au96guXowKBqqjbvedqEZNP
+	YXDnGlKld23Zm+p89SDfhhm6nxIjwIPVRsViWGfZApx5H3GYOvnHguWP4v1R4bf7bsxLxopa6u11g
+	gLuObBLw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXwZH-00000009emZ-2nBh;
+	Mon, 30 Nov 2026 08:16:59 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id A38623011E4; Mon, 30 Nov 2026 09:16:58 +0100 (CET)
+Date: Mon, 30 Nov 2026 09:16:58 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Marco Elver <elver@google.com>
+Cc: Chris Down <chris@chrisdown.name>,
+	Alexander Potapenko <glider@google.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, kasan-dev@googlegroups.com,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, kernel-team@meta.com,
+	the arch/x86 maintainers <x86@kernel.org>
+Subject: Re: [PATCH v2] kfence: don't allow static keys mode on x86
+Message-ID: <20261130081658.GK2668804@noisy.programming.kicks-ass.net>
+References: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
+ <CANpmjNO5Du0ixPsQVzC7Kbmcha=+si3_4SCk9AdfSh4_ovhTPQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test
- before the huge_zero_folio load
-To: Zhenwen Liang <zhenwenliang@google.com>,
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org,
- Lorenzo Stoakes <ljs@kernel.org>
-References: <20261129125223.1182465-1-zhenwenliang@google.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129125223.1182465-1-zhenwenliang@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CANpmjNO5Du0ixPsQVzC7Kbmcha=+si3_4SCk9AdfSh4_ovhTPQ@mail.gmail.com>
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 37661140007
-X-Stat-Signature: pe16sz4hfb18euxy11juirmthnz9f6ni
-X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796026299-371350
-X-HE-Meta: U2FsdGVkX1/GoStlcvQlRJbo6yuNU/SUvk1ro3YCvaEghbyNLnVvoboJZq33JhD6Sx1ZftkZxPI+0Slp5/F/H9C8v0fS0LuYl55S62JlDW+JmHrWvpZJ8iw2+smKLKWPxFDcewpo4igNNcuyJ0L5MX2Kc8MNVqnk+/sNfoYHuGESJfBTocJ7ARz+E8CiFCt1SjV5x6y3jffWlczJxIQyG24K61rRGPbAPy25aNxTuEODipOrCq2GFrcxKyzVdA758wMuImnXLkAJVz8B7qxgLQkRIyy98v8dg97s+OIfyfvyiyl1GLZ93v8dvImksPzQS+K+kzRODw8UN5thkVW0uMDM8FeNhOnEJhENOEELuPWKWf3+ygRsTejmtJ41pt/NozZvBN6l8XKPOBooeHj/Ht4PpQ7D/e8uOxgT7K4P6CVw05FU+i/hiQEAu0M0ZkCE++poWbEqy+vWZHom9IR2MpwfnFYCupENSDlfFMSg+rmcuNUauwOfLmcBcnQJPKJsBM3BfaZMb5c0AYoReC2sHB3KovRl/Y/eEBMMvNboih6b2ZzMJa4g71zM3Pupaz2nfpFf4uO34jeLzH1RjVn+cPv7+Kz0+FG4PLYDhL9TlIx0rQWvZdhJ9uASobSofiUInPG2Pt0mosbTeuMC6OjIibuXHLa+K6LQz4XpiP/FhPrFnPnOsx2U0OOJWyXTZnHUqVD3jUC/B12l4qDGjRP/v2ktJ7RHZpl27+yyWWXkrT+jUUxQYFaMgVQ2hmBubu+xARl7f+aExhXxqms6ihr4K1nPknINt6isw45i2ENC8gB39VSZvUBOWIZ6WQRPPYt3UK1wLiSIq8eU9lKWWHLND5rssSx/acIZwchL2nsuDjziKeOya1eeAYOlyD4okAcaG4dxiB5ouJhJP5HhFCgHyJMyaPDPNTq+iJm4z7zCD3Q+jeUe7e82K5bYhJ5UEwjgbYUS9F4NufU8maCM58U
- oWcrykK0
- or4xqE1QU11tBqa8ximAaQ8KNkxkX5AH5cUJAACWTr82k+lKRC1XHZtEQTRt066/X39Lhg6RDp9nwJ6IIjLrym0hVc95nGVoUy39jUiHAKQKp0Kp5KM+UmelrrfuglGWUTmWgwE+B6cwertPjnwwMKJjCI84GiTtgb2sxE18vyuWPs5xG/Od6Sj9zqtSSfb1FOlOiQu3CAVZhWi7ARcyzaJBlxJYsd7MYHgwgrtz6XjTrMDzvljAvZK4GIG5A8pviWubSPS0hdr5k5v2hRhX4tlI892Db2pvHEYcthUCJujx3MD9YlQkkASOippmV/wE3QVl/x/hoelRK58kEdOODQu8Evj8CsHRVQIcWleMkmhyRueIGwVORTJmADqHJ0gqYVruTJFJ8Gq/bAL8nwjyNSjzVR6TER4FDQRZoENUX0X28jEMnQmlkSG1KnvvLGvPLdn2SUbOr4FUpUfJzUx7an+v6doG6h20GkNj0j7UeD1rUwat0MFzFNd4UEv47YCgDyGL2H6yKe1YgSbhJDyfOBs0W7Ua0PJzD8Dyl6CCLSf1J+wd6oabgcATyYg==
+X-Rspamd-Queue-Id: 2C7F6140006
+X-Stat-Signature: ygzuy53ybzrxms5x4ym6d4oyb9wkarno
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796026623-759832
+X-HE-Meta: U2FsdGVkX1/1aplvFFvYSXkSLPVAjL4etZ6/EK4xcaeR3XnLrNosK2kw1IRn02COPtEBsMosv+EfSK6uHSv6yQh7gIggvwXq93/kzj9tdc0hG9TB184m3vV6bJ2NTgHj8Ar+jr/xp1WpGZYEujFaLM3/6BBc4opfgT7ewSrCqqvwbgfw3z3bwaUkSCbQF9b0PZ0XeWddaDK49UGKN0NJnJUJPL4TgokkCNY/6zq4TUP4RMONstDguVEJoAmyKUnI9XcDiQ1fbhLQJziNTAaiQfwoDUPOJJK0R1vwe5Sdc3UciP9SxlFS53g1qMq+TQ0AiYXT0Sr9qtfI0ZKO8JwW85J4xSpsExckRGY/eoX4KEonBX/hmjSGI2SIjLey5frLGEgxt6rGUx7SfWctFj5RTtoqLFXVAUxr/4HK2CRxW2oUIJ2LS/i07wPEbpDw4VoQBZno4kuetNNK08TkpD3RwJVMxPrmx9sTBYsvqDd+99LJ2UF2jL7yar8cLwvOzp+PvyfrcJTjaZE6z4k933WxN34zB91w5a15MOh2w9Hb3MBVXtWt4G6RgJkpQRXSkrEzxPEAOjHep4K09PPo4bqShPcOlW4CxDf7i++uz4e0WdT9dGUKMCkz/0FntrBBZz1w4Gxw1tFN6Bw5iwUXdTFHRRgIILfPhjAhiWvEwdGSugQQPwvFFG3KPjRsrOhipIwE1vUW/w1/hs2RLwkACrlmoe2oMWqpma2K2pxfwTVEICg+sTWimXhVFLJ5bpdkBzwKZYCE+pHHI6GspDcFZNVTde9iowWd9MisP5Kb8abXF1FPf09tq7Lzo8x5Xzx+uZDnoxto8DaapCY3DsEEvT8Z2LeAyTQztLnBZwBEz+S9lt7AuplgRhkS/llw7UZioMIoIDD8Jah91IXbEE10zajDJRYYsJVoEOWCDEj4GmRNepCwi3qkT78XMPKTZtUVIE8FGdV8ZtsemlARyqqEn9B
+ QJy854x7
+ M8JeQylxLVz4NiBvc5Jz2UtK/+DFKqlRYJ3X6fC65wY2iINN80/CG2uUNvc9KikbFCHb1/c22C1hBurwikaMXHIyjsfhiKuCASyiJhpdQl54FxVRSzp85+P5DxZtuxtLoCweGr4Hlo9i9EyaB1yWbP1UUgfU2F8wiknCk8IYj78alLBf0m74Huxu0Nrs4nJfuDFeEq1AV7QOo0VtU49hkUrnp+gdXakdFv5Uf/MmaItHE4SHMiiC0BailGPy8fu0GiK5TUFha8asC07CREhdQkQFpwovb1SG7hYSaaZ9ISl3coPP3Uxc5OFXZ6Tw3jXVRTCmG5bSf9RbIDS2VaunC6ifVHiv/4jXBc3bB5tdEh84O7mo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,54 +102,10 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sun, Nov 29, 2026 at 12:36:35PM +0100, Marco Elver wrote:
+> The main problem is that x86 systems that are used for testing are now
+> artificially constrained from covering these codepaths, to the
+> detriment of other architectures where this option is still valid.
 
-
-On 11/29/26 8:52 PM, Zhenwen Liang wrote:
-> With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
-> MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
-> huge_zero_folio, ordered only by a control dependency. A reader can see
-> the flag set by another thread of the same mm and still load NULL; the
-> fault then falls back to a normal page. Add smp_rmb(), paired with the
-> full barrier of mm_flags_test_and_set().
-
-Yes, this is possible. But ...
-
-> 
-> The problem was found, and this patch prepared, with the help of a
-> formal analysis tool we are developing that uses AI assistance; I have
-> reviewed the analysis and the patch.
-> 
-> Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
-> Cc: Lorenzo Stoakes <ljs@kernel.org>
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-> ---
-> v2: Shorten the changelog (David Hildenbrand). No code change.
-> v1: https://lore.kernel.org/r/20261129024728.282267-1-zhenwenliang@google.com/
-> 
->   mm/huge_memory.c | 5 ++++-
->   1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 75e8641bf9ff..c31fc1c7d01e 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -395,8 +395,11 @@ static void __init huge_zero_shrinker_exit(void)
->   
->   struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
->   {
-> -	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
-> +	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm)) {
-> +		/* Paired with the full barrier of mm_flags_test_and_set(). */
-> +		smp_rmb();
->   		return READ_ONCE(huge_zero_folio);
-> +	}
-
-Not a fan of adding a separate rmb() barrier. Why not use the acquire 
-bit test? Something like:
-
-static inline bool mm_flags_test_acquire(int flag, const struct 
-mm_struct *mm)
-{
-	return test_bit_acquire(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
-}
+Yeah, this is bad.
 
