@@ -1,71 +1,71 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66563606A325
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04F5B606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 17:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AhbE9mUY
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=c93BQQ9r
 Received: by kanga.kvack.org (Postfix)
-	id 87D4C6B05BC; Mon, 30 Nov 2026 12:19:48 -0500 (EST)
+	id 262E66B05BD; Mon, 30 Nov 2026 12:20:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8557D6B05BD; Mon, 30 Nov 2026 12:19:48 -0500 (EST)
+	id 23A396B05BE; Mon, 30 Nov 2026 12:20:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 76A3C6B05BE; Mon, 30 Nov 2026 12:19:48 -0500 (EST)
+	id 150746B05BF; Mon, 30 Nov 2026 12:20:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 20FE46B05BC
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:19:48 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 9C7D740AE9
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:19:47 +0000 (UTC)
-X-FDA: 85492447614.10.4BF649E
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id A24176B05BD
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 12:20:01 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2455C120BA1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:19:56 +0000 (UTC)
+X-FDA: 85492447992.18.ED4F4D6
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf27.hostedemail.com (Postfix) with ESMTP id B7E1740019
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:19:45 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=AhbE9mUY;
+	by imf15.hostedemail.com (Postfix) with ESMTP id F3E0DA0012
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:19:53 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=c93BQQ9r;
 	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf27.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	spf=pass (imf15.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796059185;
-	b=vdONaAbA+APhpLYIJnIJDNC7lR51lmteIacqMVCedTdeva5TzmjNEnGWctwgebI2pz4lev
-	VWS+Z62m+2dS6dTplLG5MTN04lWC0/NrF/fBst3RRW6NxXaUQM8qNIBwxhvwS4tuyiZa1d
-	rzIvSyPIdThg2611vUkEEQJpN4kNd+U=
+	t=1796059194;
+	b=P2iVATKP96bLfGonFuTfc/hwt92RyhCilMNRFPhcCOX50PIMJD7jK/kTGKJPnKKOSQ5K+o
+	ottZWoInRh0qfPo0xbF3mvGpPmPTn+J3FqMZ3tBOweDSDMBtpTnAgynJAfF7I+C0kSYtaF
+	f66mKDlM1guxy7Nqzvn6A33I6CKmjkI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796059185;
+	s=arc-20220608; t=1796059194;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Kp/z3MU7YGBqtXkYJdrZFPtXjtQiMfjPy6zAGRI75f8=;
-	b=vgnoCGLvJf4rqm4+nLWUQVRctYPDvKBG6H8nY7asKDG5kBdjkdg7W/zw7jSH1J/BDFyfiU
-	6mcUHWyKYI/28EiJf7GZR1ufsZ624H3JRrngJDvxVSGa1CtTQ0T8j6b/+pK+FwLx/H5BU1
-	uhL7GKDZ1tempFJx6KRGYgwoexBGGOM=
+	bh=iPgeco6QWHwjQByiNB9RkhOOleyP2xs/e2xCzbuUZiE=;
+	b=qD8WlpdqvbUHChp55WUPRb6h8H8c2Qlga8WNj7PdGhhaJZcmb2jyeRuJ3wNMDQVqOhNHNN
+	g1OWuHsG3e/CQcy1ovIG02Zred1OPwwky94H/ltl4S2xOlJ7ikb37CWvLBICcWWBd8EqS1
+	prhT5QnA0LZrp6Bc3wJGtpPYn1o+WP0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=AhbE9mUY;
+	imf15.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=c93BQQ9r;
 	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf27.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	spf=pass (imf15.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C34031650;
-	Mon, 30 Nov 2026 09:19:41 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 43694169C;
+	Mon, 30 Nov 2026 09:19:50 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4799A3F86F;
-	Mon, 30 Nov 2026 09:19:36 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9E3273F86F;
+	Mon, 30 Nov 2026 09:19:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059184; bh=vEzrqCWaH6sVkcTMp6OI/QOpWZT9yXWBiNbXxiv6lmA=;
+	t=1796059192; bh=MWIk55sq3Xl5IhFPSCZgQqnLya5ldzX0H6ZlzYM7l/s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=AhbE9mUYvXO1zBNmWDYn71ng1vhE5NpWemPvTvERcAFwZSfASc0tOoPoJvnVmVnR2
-	 JFQ1mPXwKCm0NZVx1Y0RJBJLHlfSXqUO4mh2pT3dMoOd3QJf2FMRcIOc/0qIw7yCS4
-	 8DRoMzRZCmNiO6+Sit2fzdSUKG2uJuKh3JRuf3RU=
+	b=c93BQQ9rbtZAuukZJrG7leV0qJcE19PJFjFOY92hXcodXjA53AYouTi07sRCkqzSG
+	 ZM0e9p4uEGNuhNiAznaB7Qrs7KfG98QraWiNCUmznVQ398T+nunk/BEdkJt9LEm/7m
+	 yXErpNXWaYBSxCZlRF/rhU+WB7Lh3b2GMiAKDNts=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:35 +0000
-Subject: [PATCH v3 02/20] ARM: mm: make nommu pgd_t a scalar
+Date: Mon, 30 Nov 2026 17:18:36 +0000
+Subject: [PATCH v3 03/20] ARM: mm: make 2-level pgd_t a scalar
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-2-456081a8ed0e@arm.com>
+Message-Id: <20261130-dummy_ptxp3-v3-3-456081a8ed0e@arm.com>
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -98,31 +98,31 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
  linux-openrisc@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1081; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=ODmKgHrv0SlU2okc3grPddikJ1BO4DLAINSWVDYQruI=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/2xjm5MAIK2dj+1Xjwv6T6EIkmyNlwzeThr
- NRX0gWWoNWJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9gAKCRBt1cPRWsUx
- M+5JC/9/Xu5K+xhLi7eAWh9ftOjmLBQKb9NCZKHRLQCOLHB2F0OfQAdfg04XsxGaXiRc3/T2Dqy
- Kersf/gV/wWRNYUq9eqY+stCRfSpF9/vY23891WibaZDdi0W0trMXrmbPSxkLoUShHxCRvMTmLo
- rx+dY/6jDzk0mMs3sJHoilALgaWMQOMHU/18SAreM2OuHjnAI1usPccwSyhiwb4XsXISexPWXMy
- tXhaL3DmUAUTKbZFmIGqaYSm60HJMGcoXYqFJ8bO5Y7Fe/5dVLgBVYwQTtOR43bnR0Wt4FfqQWb
- O0/+VSjNP4ytKRIPsWVTw4s15vDTxny2dtklh+oG/nM2BjTknjZM+3rxV5iwh/8H+VtHkwHZ8xn
- N4PeMRKDAk5lm0BJF8YBM1TDMwmDtDjb5Kpnsj5oO2y21RkIYZltGCxwYSInUASlQBK+aYad0Ol
- XQYy2yTK2u/gpi24QE48FHlNaO+D5JZ6dFuZF7csIHjmdm1x+reu4w7NXu9eeMQwZBq1o=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2019; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=4Z0osGAP3S0civxPu6dKKFX1qsd70Ol0fauRungSauY=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/2lrez2YZCxkheW49zuv/5DLoEWYmbzt+qK
+ tyaZaRCEBCJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9gAKCRBt1cPRWsUx
+ M26kDACd5mSqumndHKoFWpuHlCvCkSqS6+O9fo+qDX5uMPCJJOv1qJpkLkkLcClwVRs/KmvVAf6
+ Wbt1uu6ErfLU2UmvYmL1dr1EPFFMydQwEafyQAyM8vnPs3lW+iEILWXQ/fhWTHKNT4AzBmjhEfc
+ JLX8kW6AVPo2OYaMoPvbWzmWjKYFYki6obqtUmJtTYnCEnuge0x9QmmYhhZboiaLJaJjO4XaQXv
+ CwerIwd+EvAlwqdLbpx1+WQTwCG/kj5DhlogREW99JM4G3UIhvHsH50RoKgaZwWacrfvWWfocNA
+ XBJV7le1wSIVuu6wHsubOOnz3g8PxYr5GGPAqlzed1bB4Phy47XbhqkIQFQjw7sTtxgNJBZH0u4
+ zFr5wtlmnrceesLBhm6ly3WS6r5xcfdfhVD9mNvzsZgyj4OHTNj+CpUkGtRTJWPcfSjHNQ2G58o
+ ZbzXli8eZWpibvjVy04KIyRyxexugRqPHJIsex5/84tjojCwIjv7A1fyutQZYMJP4YV5s=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Stat-Signature: ko9czdb8kzfdby7rnhsr4hjn711di36q
-X-Rspamd-Queue-Id: B7E1740019
-X-Rspamd-Server: rspam06
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: F3E0DA0012
 X-Rspam-User:
+X-Stat-Signature: cehzjcfwtnefddnoaaezjyxzaeazun9m
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796059185-9246
-X-HE-Meta: U2FsdGVkX1/2KVQF1UMXXbtvKcEcG8xXDCqB6hsWDGc/oXAim6aoHZ3jcRub1ReG6ihSNAeGibrCQ459bqg8w31N86DWNHk2/iZS0XBrWJ8Huu2dopCIjfoT1Mg8zyVXXe06tWQ99zBZipmdQMQ9+1i/2ovqEGq8b6UduRfW6rG7uvnR1TbBjAn72kVVIMtDQN00ua2IXDicWZIiKlrCuYvzLNKHmQSQlqAcBsoZEffUHqJZOb4x2KSfUD3ZzS8UVMD91bLFDjWN9ItOibaR/nN0bGHDWfLjOBPwZKP4OaHTA9+GUYQzxJEG9ex0QUc39O2Pba3G2HvC3NudkTvWst/28QZwZzZl/M9eCBX6RAeESoVTuZRxZQ3epgQZsK1UAlqbabBiRCLnHQ3LGX4HdYjj+h27QM9YeBTRjNoI9cjmBOiBh7AndIs3qkW8pZnRxCDgmKx9EMOCoL2cwkk370SVcCd/6tdMRvs2tjT74DKdiieagFlr7th7jWuWPFr8hZvzdq5TU7wlp8HxTCZfoRyB6E2JBq5qB4IzGyV5/GY40XxCY/UYCC1utfGtjlJr0ra+jF7nM2Zr2m62JOf9gPOPbsqxix/4Sp1aesedFj+oVXvXlsEVlzZSljjVYwQppprpuzvYYCDLGY8iO1lMErOlxGlABXifRIBUUxYN8D3SU6qRVoVmM1t8QtnGkM9cxAS9+QYzmVDy1zzNccvdC5z4HYYmKnCXsyWQLC4RNj8h7Eoweq0/iT1DNl8O/6+SVL6sRmm+4HGyiMGOvBWNzQa+UmfosX62f70G7Ve6CM9CzdbBW5IUgZTp8oUVhd6zQBEWSadk0Aoy6pC6CMn96MDK0t9Y15QsPNoXpMR72DdeZBaZar0jkI44eV5HG/VNli7q9K4ffCO0XQqtR7WMbckhtV3KpJqqD0x4eVJACArgdfhtUt5uJj5gGq8PBwqwH3BMECgA7nwQw+OtnsT
- Jw9brio3
- 9YRdQDCKKRR3bilIqzHVs4vNC+1GJXqYj29LbTAc7AAcXpRALtpSFTQseK0livFn+CWkLh7RFggyxnHSrGd/j1Gp+Bt0bA4kHjovg10EGab5QXcWfkMXLLxY3oKPQ8tRROC1MSyDlwicXctWZzSeSv7m6XObHoaRiZGn9A4EqtoOMHCaD+TnRTMIES2d6KsjLdaPQ5Kch+D0CDhOASRklMF/lBleufhdHiSSwZI39INTe2MScFUwJkeOr3PZr1LLRN8VSzPV4nl8Nf0Sr3qG0pjehqnsmQf0oErbtlAmDWqXLkzTwpB1uR24C+HpwOn3LbseqTE56JTEZMB4tgdsAY4KNKEn/8cAP8vH/DIaH0PBXwnUNgcqLgTwlMx4GhVtyFjkXm629SasRSS2gCQebCchuQjdPKtgLuvapxCdPSGSedas=
+X-HE-Tag: 1796059193-26701
+X-HE-Meta: U2FsdGVkX188NoCrMr58WWNM8/X4PAq8WXSXO4p2QYjYcKHbCdKBjGIK2ta8dKDrKz2SLdhirtxMDbEkb2IKKz5Io5CdI09N2lmyxmq4REfqv/3y/H7VSE9lNXc3s2md0B/ENxR94nHjMFlpFFV0uj8TniOo6LB326GJqmsTUqmFtgVVOzAWHzpwhiV9ivm5guI2WrE210hOTTrc7+GKHhkTTjKuGrJeTf5How9F6sB4l4UQIqJGwdXWxsgnP7+9hoCpI+X1wQihk3vZih6Ln6Sfhb7viWwOumXgiEo3YkhpsuVMxrg/DvepYHe24obw538KtmV/E07bu8IJ+3764yvWgvCOsvdE3NnMRZVkqVEWbSs2FtzMPN3Q073knhFCb+Fo+5UvTR7MQP7fodk+Iep4OGeDjjFsMOMlZklexBFMvLYrtHlkU/aIj06BTv3+Gp5x+FOsLX7r12j4h2ZAQbuNO/eWzYHvyP3m8nqTZK2sLi4I6Zh3omjll/WkU9wsAZZiCvLNfRUjn1ABiWfwIaF8mfz7nN9WCKkU6/EMDDtcSChQALcgCQ4ZKtiWbZnnD8gT/ay74MICpSIT9QfhZGMp4Qn/vJJ/OOVcz/LM6IJJjMJTtxUkcznHkJCdlWOksA8rvnj4Aj/8HgM19kRxsRAejLBOgiCIYQd2rPj/axXDqA9CIEOc7OJlkziLzwFU90TqCRuFPLSCjJb479m9M0NWWSO6FHaEKsxIBJbND3uT/Ec4lbjxYYAXVKEZfoMn54cLJYRcxnzJuHKdSJkhg8KTMc0lzAJWr/9fAIJnTer3dL1IhbBpCFQZFEi8aeIIKSyd/XDK9uBVqDiNoTSj2SaeiE1l5CaUvneKhxOHUxE1uZOtpSR5z6uVdJS+LKHg4QrVGglXip0y5V2JmN+fSy+C30MI3VZXJssJJXnM8cr9vEn9xH9tqyU4jkg7RgerOWzI8431Pw5NfzTudEe
+ EpCiZ/tX
+ UxHlrQWbcvRdVy+PVlTnU81yS3OtacSvTeIRB6oD5FYwBz47bJIhWflTR0Ae6aIwz4apSA4bpvMhADsIBrv/pdu1l1AWNtrPDO6nGXYa06/Y9nLmuJ6YTn+xezwOjPNSEQRPHsHoVdHyeK6CNE+hsNnkoLhmhsUwOfEA/gqx/2rqanf0XTU8p6O8NMSUrPGmfr4nmeP3DB1/g3ghTEFXAAnAuqPIjfkjXMeEHciuLXCSgbJ3P4E77TNYlYyb4R7N6vj0ypM/4jytHRmm4QgqSPdNPwBbELbJ9+ITBYK3etRsHkfq3hXhESr7lxQSYW4E/eUDRkzxZzA6arKn58zji1O2Jr5YWMpSGK+pG73TgeOxzDS/iPCo9JaqhpAVGqlQ4BpD7qYGGLcXlwDfzN8uTVs1EDFJoOM6GE/HX/NA/UgEzPsw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,36 +133,63 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-As pgd_t is returned  from a function, like pgdp_get(). pgd_t shouldn't be
-an array.
+As pgd_t is returned from a function like pgdp_get(), pgd_t shouldn't
+be an array.
 
-There is no need to match the actual arm page tables, because with nommu
-there are no page tables. It's all just in place to make the compiler
-happy. Making it a scalar will make the compiler happy.
+So, just use an u64, and extract the right 32bit value in pgd_val().
 
-So let's just use an u32.
+Leave the STRICT_MM_TYPECHECKS case alone for now.
+
+As an alternative, the STRICT_MM_TYPECHECKS approach could be used here
+as well, but using an u64 looks conceptually cleaner, even though
+pgd_val() gets a bit more involved.
 
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- arch/arm/include/asm/page-nommu.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm/include/asm/pgtable-2level-types.h | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm/include/asm/page-nommu.h b/arch/arm/include/asm/page-nommu.h
-index e74415c959bea..88659b38e2364 100644
---- a/arch/arm/include/asm/page-nommu.h
-+++ b/arch/arm/include/asm/page-nommu.h
-@@ -18,12 +18,12 @@
+diff --git a/arch/arm/include/asm/pgtable-2level-types.h b/arch/arm/include/asm/pgtable-2level-types.h
+index 650e793f41429..805044ea315b7 100644
+--- a/arch/arm/include/asm/pgtable-2level-types.h
++++ b/arch/arm/include/asm/pgtable-2level-types.h
+@@ -25,7 +25,7 @@ typedef struct { pteval_t pgprot; } pgprot_t;
+ 
+ #define pte_val(x)      ((x).pte)
+ #define pmd_val(x)      ((x).pmd)
+-#define pgd_val(x)	((x).pgd[0])
++#define pgd_val(x)      ((x).pgd[0])
+ #define pgprot_val(x)   ((x).pgprot)
+ 
+ #define __pte(x)        ((pte_t) { (x) } )
+@@ -36,14 +36,28 @@ typedef struct { pteval_t pgprot; } pgprot_t;
+ /*
+  * .. while these make it easier on the compiler
   */
- typedef unsigned long pte_t;
- typedef unsigned long pmd_t;
--typedef unsigned long pgd_t[2];
-+typedef unsigned long pgd_t;
- typedef unsigned long pgprot_t;
++typedef u64 pgdval_t;
++
+ typedef pteval_t pte_t;
+ typedef pmdval_t pmd_t;
+-typedef pmdval_t pgd_t[2];
++typedef pgdval_t pgd_t;
+ typedef pteval_t pgprot_t;
  
  #define pte_val(x)      (x)
  #define pmd_val(x)      (x)
 -#define pgd_val(x)	((x)[0])
-+#define pgd_val(x)      (x)
++
++static inline pmdval_t pgd_val(pgd_t pgd)
++{
++	/*
++	 * A PGD entry actually corresponds to two PMD entries in the PMD table.
++	 * Both PMD entries point to PTE tables residing in the same physical page,
++	 * but at different offsets. See include/asm/pgtable-2level.h for details.
++	 *
++	 * Historically, pgd_val() has returned the lower of the two PMD entries.
++	 */
++	return (*(pmdval_t (*)[2])&pgd)[0];
++}
++
  #define pgprot_val(x)   (x)
  
  #define __pte(x)        (x)
