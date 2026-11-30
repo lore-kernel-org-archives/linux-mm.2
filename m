@@ -1,93 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7129D606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47DA8606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:58:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwkHTcjX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISWCzt9V
 Received: by kanga.kvack.org (Postfix)
-	id E50C06B05B5; Mon, 30 Nov 2026 10:56:37 -0500 (EST)
+	id 6D92F6B05B6; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E27106B05B6; Mon, 30 Nov 2026 10:56:37 -0500 (EST)
+	id 6AFC26B05B7; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D3CE36B05B7; Mon, 30 Nov 2026 10:56:37 -0500 (EST)
+	id 5EC6C6B05B8; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id AB11B6B05B5
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:56:37 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2D4C5120B01
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:56:37 +0000 (UTC)
-X-FDA: 85492238034.04.FEA96DE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 85285C0003
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:56:35 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IwkHTcjX;
-	spf=pass (imf22.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3E3806B05B6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:58:01 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 58CD64088B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:58:00 +0000 (UTC)
+X-FDA: 85492241520.29.6792D11
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id A75752000C
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:57:58 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ISWCzt9V;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796054195;
-	b=upOvU3XD1L4x3k8CbqDAom/aw9N1fSLJC8d9HyqDjYBkIy/3AlQ4bCSiKuTEA5c2/VObk0
-	xZ6920OYw1SRub1TA0JymxCjYM/H0f0nMnKM05Mth+xbn+5i1adkRncgk+4cArhzNZHBCl
-	BA4ZTiUnb4fclsTuRTN7gRwn49XgYlU=
+	t=1796054278;
+	b=gU3alH1aS67YLUKxLDx6Z7TLdJ22FUSKJrRtNlYhHWD+ApxWFc1OYrYGsXmrEFgVTAqga3
+	DZ7UocCvQlETbqSh41ZdwktK1zyqQcPlI8Zh6Y4bs7G/bF2j5ewPRY7HxUTjNEqlhkwN/R
+	tKFxnQoFAjpsOB/8zMlA6J3kSKt5CnA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796054195;
+	s=arc-20220608; t=1796054278;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=g2C8iGiDaQlDKox5ChXQWmO5VvmMwCg8J46nqzWAqcg=;
-	b=E8GNWiDRf/tvNVB1yvh4a91b1niBXWmqTQ96Rd9XktQIol7+xqSPlWxcyrUCBQNPChZLL3
-	NytIrZ3PEamP7vqHxYkhfk27CaXY6gBLZaLHWXA7hDTHKowxNADjFB3h4onycbwXLa+w0r
-	xfdgYuvObv2ZSTesbHtkOhdO3fFbhMs=
+	bh=zkgSQ+rEGfq+P3t3IP/Z/D3ZPC6UMqJEFf5ibCqEbLA=;
+	b=mLOE1aD7FWKBD2TbRZgX9a7ReEo8S06h0GzdjetFnD973CEKmwl1GRzXwrUZ9C8Nbdaufy
+	USKBEEPVEHeczq9MTt0VgpCsklFPtMM9CBZ3yftiSUbBOP2zop6rHCOtpKqczCTiq8BEG1
+	NkSE9FeJVZNAq+MSbwMUDkwFKJnx8uE=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IwkHTcjX;
-	spf=pass (imf22.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ISWCzt9V;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A16134114F;
-	Mon, 30 Nov 2026 15:56:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8851F0089A;
-	Mon, 30 Nov 2026 15:56:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 242D5621E5;
+	Mon, 30 Nov 2026 15:57:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C091F02EF2;
+	Mon, 30 Nov 2026 15:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054194;
-	bh=g2C8iGiDaQlDKox5ChXQWmO5VvmMwCg8J46nqzWAqcg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IwkHTcjXRmto91GdyHUJ4auMBrNBIwksasvTfXGYiqn8QNCQo4u7wsw5oP7pzRGZ/
-	 AQMJCA7gEnp/xsgr1JWVIIcRRWKYiXpFZ+YmRybUA2OyOo/9m6hkgdQsQTf36zra9X
-	 s+SQyKSCwN73CHIFN8JmBBU6EDK7WT6HfqTaeq9njIRJmRX9NWbor2IZkgbvZiJt68
-	 LEbmMgygCRDk5/VezCMDedUhHniQnkRVMgjfmm5y4wm5f6P9xOEHk9RthTZWSRd4AZ
-	 k+X/pMN+RX7OVX8YWLR34Ys+NOl8GItlPr4lv5z9s7GDD9J7DbwYaT2RurxuJIlL+4
-	 B5fQscWP4kDJA==
-Date: Mon, 30 Nov 2026 15:56:32 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Qi Wu <shijing.wuqi@linux.alibaba.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org
-Subject: Re: [PATCH] mm: page_alloc: do not capture HIGHATOMIC pages
-Message-ID: <aw2YvsxiydxuBY4B@thinkstation>
-References: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com>
+	s=k20260515; t=1796054277;
+	bh=zkgSQ+rEGfq+P3t3IP/Z/D3ZPC6UMqJEFf5ibCqEbLA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ISWCzt9Vz0xhXJUUqfEjHv5AeOL3rieyAztLa+O3Hxat1Nnlv2gYC0gb89lxRdhL7
+	 ooi3hdejrGbyV315WCDCFN27mXx36/N3KgfeLazeIaaXyM65kbYalclqBBVOoHeGDk
+	 KXWYYfG6pL20m4XisRVWqO3ImIRig6Bfnv9xWsJE/TMT29z/LpJmug6OiGe2sSjHCA
+	 ukiktd2XPeXCE6foI8JCeHky4zYUGwwWWQaZhUF6k8GAvkCkHuqqK5xuE8fHzl6Z+B
+	 BtqR+jqb/clVq+ozAWWNWdz7zL7EckcPTVhBACyoE0UX5n5zFujOBIgZ5eHDGDP0fv
+	 agYJMHYtaDsog==
+From: SJ Park <sj@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: SJ Park <sj@kernel.org>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"Brendan Higgins" <brendan.higgins@linux.dev>,
+	"David Gow" <davidgow@davidgow.net>,
+	damon@lists.linux.dev,
+	kunit-dev@googlegroups.com,
+	linux-mm@kvack.org
+Subject: Re: [RFC PATCH 1/3] Revert "mm/damon/tests/core-kunit: test the size charged for a filter-trimmed region"
+Date: Mon, 30 Nov 2026 07:57:48 -0800
+Message-ID: <20261130155750.108630-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-241501@kernel.org>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 85285C0003
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: A75752000C
+X-Stat-Signature: 9o3dqbb5qh41tq8rx7s3nftddt1o8ugh
 X-Rspam-User:
-X-Stat-Signature: 8a866qjc7t855finxfa9o71g9c9ayfi4
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796054195-748570
-X-HE-Meta: U2FsdGVkX1+jjip8ZHJnnBzgsLlSWVjLurbXPa510I+XyeWuJJXKNoTOf4unAgaxJBvVtsBIES0b0mFDabmV8xvDPwqbgZN43e2K1Pm8KJXhfuDM3IzDr+hqe+Yp7umxOp5QJY6UMvUOdrAP6r4NVkmKKFr/nZlqc/GQyp2Wwf0OYbqmT0gHEJzK30yDWyvoe1MYG1XsUFAEmAjKK0PEziVaFobLgteZiqBixxWV18Q8Xq02PPyqyGCCSa2tU/JLLoOmgpHQBu9hVimuMkC5M1klDepVNkytPluUn+iiNyPYCVYSt6bJ79OBH2IIvPcMkPI4yG2B9xMfrjW4l3L2By3Xbh5HZrQ339vg3+X7YY+U9gDKG8gcmo5eLCD6D35yra6XN3lE+ZcupcBie3hjhDE3u5d0rh4U0C2MCFPpJ4s4hNJSKxnsRm/uPGKabxEyfb5KEWHDZlPXJWserX+M1PgvSrcztUzTncGf1Sd2f1ho+UWrZGng/F+rnfHHstG561pDeSBXKH56ZLaAsh8RnKMaws+h1gpq8h9NQzyemY5DwC2SE1K85SVNn1ZDaNJeu6rKyFM+6L5UzkV/5Q0Du/ldtL5CgLBIzc5OqgbjJAyohew6cDtZRJOA0ojWTYrr8+nF0yVzwMUkCKJQYs1EGu4aDmfg9wObq6fHSf//ASwtkd8azww1hKmwu3Wu6j9I26QN0qDWk5xjICpsl703lGss5nbSakJ0VzMDJDdJJKJ5IOUbqcQhMSwOqn+zvox5nmCGznj2HDP1W123UAKk/R87RdfdCQbQ3WV3QbzM+A7QhOJnZFhTOLqbEPoJrX1B3KK5xg5az1pPJWt2N7tnAPZXA2/y1LIn9hWloljpaKEkoLztlbt5muzTGriHWSRweJmiojhUTXvDCMtOfWSJ12ZLO3Cqx6KCHmcnoCOixtdFd/OWUCoRgIPF9eCRVOEh2/6oM9LSFYBVni8FaHu
- iS7ToqsZ
- ZsZ7pL/uGKhiAA54/+UIodiYweqKB5GeWfI6RPIX1Q3OF0YQ5pfEgNiMNZc4UVHAkPOFchPAXdU/L9ZC77s6qjk074OSed4bjflBZVl7t3VMgvetPVQoBc02IUf5rBQ7xPuZ3a32J3SREUO/nad1Be63qQIcSeRHKB6ysmxqt8uLVSY2FFyU7FZLtmjVb/g47QH9irkSxK3n2X1ad5a3o1Y/LCtFSZAMplNu05r9Dm2+I3e2dITM31a3UFDWZoxfot15BvORhVpOBSi0QMt9vbWDAgYDpJXvmitwg91ESaqnccMWAdS0x4Q2zngPO7k73Tl3f/7ggm0Z5F+F88Q+bGZH1LxWgDGxFKilN499DhKmWRpuJUKHJsfswB0bX+uJpxkVxc+zNuG3r0aKa3oJ5ebEoSiH1TNi63xQ49dLn9i2T/Mx9/Y9TbfvaY/FghiQdzKq8gHpQ0YySs2YkWvn2/Ue4ax4QUBE74iVdIkl0lbYjeU3GP4lxohjnNxfMbBk5Al6pB7zIoEfX4FRplQ/Ha1Fp3yVvcL5f83vOnVCckbCVPVhwFG+81D/OkglLyN+v2WW0
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796054278-925295
+X-HE-Meta: U2FsdGVkX18EotXjx5MxV8euSFnJTHkZqgWyc9v0bbDYrXQfAHChyC2sbnOmFkdsgW7RGiLSp9B1OyMRhyv8XM+/c5zRpxugqOcTEySDxCrb1vdVM4IiIw20BTLn1z9JhkbdiQgk/GsqJKeoSNLL+ARbtvZz6uwdFDcEIqIge2aJbEFEfTmvreOPC6keMtGdPBAoZchjg/3FKZVGPMi6MPqkmcRLY8oVMnNTbFH7n1NSgX8JIQIcidtYzWHk0rdooDwI9PpQVHOfEOhWTTqPi2i3XP+55RewyOnfbBcr/bVYqxsZNpzTfj8MMOQ889ImSdqHpmRPJDJ9q44KmUu0iFiRvn+ydZnB0CLivCDhqhBn7jD0RhLTRqxa+iY0zdwIhhMGFt59IiEDgqdWRmv+6abJeu09hIJKd/ZCx4VjV+oOhjSbMsMEGhFxcUrtJ8BKeO28qqc8YLDwhotq2SBu6oESyH4eoFuVVgcrsAzWyjP/VO+kOBzIUnVuIaJAwoLfH7/N4PY4W7DMOYM4ZNHHwUy2NgFaH0NRGqtKRRxm4QUXdj9BmVPL6zLomZhuTofvqKmQT0e/I7RoSUwRioTHC8vrlL6TUKQ2DnIXTgG3FID96LZYl7+vVF6agqRsTIbqbw6zQeHicA04xYTftQFtAwN7cxCjCg8IfeQf3KfsGCJHmR4K7ViS8N6b5CY5IcQ5yAWFtrgmqsJ0SV2FLjJg80xtNIx1h1k6EB9D1JvBVSCee62xwAfXtJ+61Muw+Pwk/sK/FqQ6QKexQ9NnfwsjPD4ZPml1upYf39k6IelaEOwk+YJvRul9Oo/qPSXI1j5WB7l+nzsa0hQgR27UTkhMhhcXkib8y5LzOEF9Mi5PQ34j1/tcvGy152Os6AFcv8LeQz9U/l+h+zhZYJ+RFoLjsrq8RZKsGhtNVVIBM8y452mw5gh+5+LJz3V6gFTGhhsnC/heLiaWf4MgFl7wBp0
+ 1KFyS0vr
+ WTHSBq6pi/ntMwNnN5cWwe9c1s2NklOLyCYFk50xwMZ7nCy/iyyq9cg5UZsCriPhkvGg3WN0lCBZ3T1uc9OD63UQuaRFCHBCdJcaraVfS6GYuJamulSAaK75XqeQrFMRmogSH0DgZeO4dFpJUXPPjBX0Z0PYVtPEaRXFUB8z2M5PDjVdCZZ0ZhPOGVyRwRRnezer1jNRPxE3w+6U+Pm/YoTWDJdXqbGq+CyqX94Sor5tcV42Dm11lns1XakeDE1DX3+CuJ8entA1XFmgVFRUUpQmaRw0KXul+CntyFfebQpP9ubKJmUjQiQJhR9u6tcrY2rTLUzT+j4Dr1zNqlSdto3zGgGac8PIT5KcNzkdXmVC/NL57EOIPEGOATVTVPhToqN7fOd0ZGXUdylHiUcMdf5kCy5f91A0/TMSNmN1M0LP/qgDU/AmlM1xAPSgQL9eFP75NJw66mfMreHfEIPTiH/eWhzcH5jhuLhU94dePaP53LW3o52EMT+2cbeA1pS2lbZhRWAwO3bq+foPHi9oCwV1m64DLtGN6T5SMI3xKvbSOOIE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,68 +100,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 10:23:50PM +0800, Qi Wu wrote:
-> compaction_capture() filters CMA and isolated pages but not
-> MIGRATE_HIGHATOMIC. A captured page bypasses the buddy freelists, so it
-> escapes the ALLOC_HIGHATOMIC check in rmqueue_buddy() and the
-> nr_free_highatomic watermark accounting: a plain blocking allocation
-> can consume a page reserved for atomic allocations. HIGHATOMIC pages
-> reach the hook through PCP drains, which re-read the pageblock type
-> before calling __free_one_page().
-> 
-> The gap has existed since capture was introduced; commit 7e8756d7ad22
-> ("mm: page_alloc: fix non-movable reclaim storm in defrag_mode")
-> widened it by sending non-movable order-0 allocations through direct
-> compaction when defrag_mode is enabled.
-> 
-> Refuse HIGHATOMIC pages like CMA. The page then enters the freelists
-> and the allocation falls back to get_page_from_freelist(), where the
-> reserve checks apply.
-> 
-> Found and drafted with AI assistance (Qoder); build-tested only.
+On Mon, 30 Nov 2026 15:32:49 +0000 sashiko-bot@kernel.org wrote:
 
-The idea of this patch makes sense to me, but would you please at least
-try to reproduce the problem before claiming it _fixes_ the problem :)
-
-> Fixes: 5e1f0f098b46 ("mm, compaction: capture a page under direct compaction")
-> Cc: stable@vger.kernel.org
-
-... especially when backporting a patch to -stable.
-
-> Signed-off-by: Qi Wu <shijing.wuqi@linux.alibaba.com>
-> ---
->  mm/page_alloc.c | 4 ++++
->  1 file changed, 4 insertions(+)
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm/damon: revert removes quota KUnit test
+>   damos_test_apply_scheme_quota_sz()
+> --
 > 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index 2fef4092c913..4443d715df2d 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -735,6 +735,10 @@ compaction_capture(struct capture_control *capc, struct page *page,
->  	    is_migrate_isolate(migratetype))
->  		return false;
->
-> +	/* HIGHATOMIC pages are reserved for atomic allocations. */
-> +	if (migratetype == MIGRATE_HIGHATOMIC)
-> +		return false;
-> +
->  	/*
->  	 * Do not let lower order allocations pollute a movable pageblock
->  	 * unless compaction is also requesting movable pages.
+> commit 4862262ff70f1be1e1a5ee23327f2295ebc0c57d
+> Author: SJ Park <sj@kernel.org>
 > 
-> base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+> Revert "mm/damon/tests/core-kunit: test the size charged for a filter-trimmed region"
 > 
-> Notes (not part of the commit log):
-> - Checked against akpm mm-unstable (890dc639d8a3): compaction_capture()
->   is identical there. The in-flight freetype_t rework and the
->   "claim blocks captured for non-movable use" RFC touch this function
->   but are not queued yet, so this applies cleanly to both trees.
-> - The hit rate of this path can be observed with the
->   mm_page_alloc_extfrag tracepoint (fallbackmt=HIGHATOMIC).
+> This commit reverts 1c3352282063 ("mm/damon/tests/core-kunit: test the size
+> charged for a filter-trimmed region"), removing its KUnit test cases from
+> mm/damon/tests/core-kunit.h.
+> 
+> > diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
+> > index 73c3bd6a96125..5244ac0ffc285 100644
+> > --- a/mm/damon/tests/core-kunit.h
+> > +++ b/mm/damon/tests/core-kunit.h
+> 
+> [ ... ]
+> 
+> > @@ -2780,9 +2467,6 @@ static struct kunit_case damon_test_cases[] = {
+> >  	KUNIT_CASE(damos_test_age_ms_filter_is_core),
+> >  	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
+> >  	KUNIT_CASE(damos_test_filter_out),
+> > -	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
+> > -	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
+> > -	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
+> 
+> [Severity: Low]
+> Does reverting 1c3352282063 ("mm/damon/tests/core-kunit: test the size
+> charged for a filter-trimmed region") in full also drop
+> damos_test_apply_scheme_quota_sz(), which does not test core filters?
+
+Makes sense.  I will drop only the first two tests.
+
+> 
+> The commit message says 1c3352282063 ("mm/damon/tests/core-kunit: test
+> the size charged for a filter-trimmed region") added two tests that
+> duplicate damos_test_filter_out(), but it added three.  The third test,
+> damos_test_apply_scheme_quota_sz(), uses no filters and instead tests
+> damos_apply_scheme() when c->ops.apply_scheme is NULL, when quota.esz
+> splits a region, and when the remaining quota is smaller than a region,
+> none of which damos_test_filter_out() covers.
+> 
 > -- 
-> 2.47.3
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261130152242.90137-1-sj@kernel.org?part=1
+> 
 
--- 
-Cheers,
-Harry / Hyeonggon
+
+Thanks,
+SJ
 
