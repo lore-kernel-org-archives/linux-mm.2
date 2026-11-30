@@ -1,142 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F3F1606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8686F606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 13:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bi99y0rL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkH7jD/O
 Received: by kanga.kvack.org (Postfix)
-	id 7CC566B05B1; Mon, 30 Nov 2026 08:24:24 -0500 (EST)
+	id A1CA36B05B0; Mon, 30 Nov 2026 08:27:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 77D4B6B05B2; Mon, 30 Nov 2026 08:24:24 -0500 (EST)
+	id 9CDED6B05B3; Mon, 30 Nov 2026 08:27:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6458E6B05B3; Mon, 30 Nov 2026 08:24:24 -0500 (EST)
+	id 8E92D6B05B4; Mon, 30 Nov 2026 08:27:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E7C9E6B05B1
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:24:23 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7A45F1A09C2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:24:23 +0000 (UTC)
-X-FDA: 85491854406.20.9731586
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 7DF8940009
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:24:21 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Bi99y0rL;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf07.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.201 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796045061;
-	b=gz9sLepneANETyzbry4+hrql71mPxDrZ32vx547TMta7LD9UIBWES6wOzDUa3gWsnYb5qO
-	iyJgbBIhQzQYkFClkCxQSt/m4gNZXHBmZy1PQv1+ip7xyVEWvtgId+iGnnU439Tdra7fW7
-	9tlYfelGDCCMeqC9u6zFnnzPlSS5shY=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796045061;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6F6E06B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:27:09 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8AA411C40C6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:27:08 +0000 (UTC)
+X-FDA: 85491861336.01.A26BE59
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf16.hostedemail.com (Postfix) with ESMTP id E8D3E18000A
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:27:06 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="YkH7jD/O";
+	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796045227;
+	b=6+7eTRYUELmntfjfP3OyXVLs1R3HNfOkwTTycCxQ7D8ywGAi1akYJwDwEPm0uEn1x4op4S
+	/ne38c9sL7Bw0gIo2ir2YzCohfAevArFUhgKR4blvZXUBl70I1Um4DHGWzHlV2GjDxfswr
+	8PpcsD4THkDrGBKXTrZtGUb/ggiz158=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796045227;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-	b=xEh/yz9N0NnuFcMTbmkHRYoB4qfEw88s5HomUMEF1gkEt5z1CeeOn6P5GPBin2l+FcaCjt
-	YIRHxp5X/mHZU/tjkaRT0BtnooQ6WHdX/ALeDBEgQ1g/b1Lf4rE8gvUvv3aZ++EYsSpM53
-	JzGJI/bACdE00lEBBYZkTEtQz3BqIJo=
-ARC-Authentication-Results: i=2;
-	imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Bi99y0rL;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf07.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.201 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57ec8937737so262578b6e.0
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:24:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796045060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ax5k7sOdIFnT7YCiII4ifz4kRdkUhSMkfZ1N/PZxV1d9/m25QrYSOaPIt8e5JUzZ8/
-         VNEOIqCjXPrvtdIWJTnGl9BPwUTsiZh1KDe/shFNC424ukrGVwA9AsoaKFv10GNgx7RX
-         H5p/oxbIrb6pMAXoIbtOfV/tFofT0PLCV4SnOkYwjGNa4NWFVZgFKO+6k4WHArNDdSWB
-         bUL8p3J1NY1ILb3PKvQK5Oep9WduhZLjXutPlFGLWqk/NeNc40jYuj22Df9fpuor9Smo
-         y+brkoZ9t2UdCpCCDnypgKXllc7zP0+yuDy0J5/DKSBEDVSixe49jmIVlWdBk0xhsjAr
-         VQ6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-        fh=hs/jr7MPh5HwtIBviOaMBgDw0vORBpPq39YTtkt5z7A=;
-        b=YMWJVWCowtUx+I/hykrcmVUFK9TZRd1pfRJQnfnQoUz7nUv3pVBtZwc+4779YH8qWi
-         l72guele3rR4jgkzdGsAXUmrNbbGlVOLeFs6ftakgOiaPEkoiHgc6TVUxmN86kIDGbLm
-         RdqnU2hw54cfN3im4cGTU6xgwlE1pObTBPbBWIRx+z05P7qKtFZFQ3SgozUyBW0RzgWz
-         rzEeAOroNJN0sbwUbRxinSD5vFiGKmeXaxwn55kd+c13EAul9UT4tdzl586ipnTGJuhq
-         59dAewB1gIFDs4OGwgTZgljiWqYxQC87InwNPEvDmR3sjK78291YPyNTd/NrSvWkqfl7
-         xxPg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796045060; x=1796649860; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-        b=Bi99y0rLvlZqjPXYxFCbuVXUR7Yh9IvchRfF4gejVTK8omyzE3X8NalD53+NcIxWfg
-         FDGMCqnhvoreaaxa5Lt4yFaeio+nziKgAFshnqVMgblz2DT3RFe/0EHEcY7R0fficKG3
-         nGxch0LJEMNcnfPAa7Vf5+s4Pt/w6I6478m4RI1Qpki3rR7KghLsrAnsBDF1RPe1UojH
-         DK9hOfvxtyyc99Aqoq5tNykgovwmiisbUxbZHmOucBpN70Pgktx/Ru7yPuMVtfReJ74y
-         UG3Txw+NW3azWIH1HbfNhdyrRz4Gw6OAjtTrjFkITNm+9uo4NK3yJNmL/FvXtpK6fC75
-         INbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045060; x=1796649860;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-        b=SULq3cTQ/TCjeHGNY/T8wc2C5mHJmAG2umNoDoKbSVHU5C8R9gOr1wKBSlcg2RBGma
-         AMISsUjeRidTjNsdNHChGOjM4XTTN1fXtZJ8crBekZpIHS1q6CrUCw7dCD/psZBO5X9z
-         DH8ZmUBd+uQnNYs1bFPEVz4Yi7Ht3MLq7jmBvgrmKhkFlWRl+vVL84mjUOXp0Ln/ych9
-         9+zOYtQMuNjmgbsxCz6r87AMnUDAsoqa7lnZ9xcSTm13IVYpOvLmUUflEJOdfdZwCWA8
-         ZHzwU1FNLYmmAL5kmorOduk6xyjbEA8WaJ8KoI4orImPeIHortMGXyLWAiXn25uYTTuU
-         2ivQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/Ps9uyxYDDTSV3O1MBAu/1mbg0H2lgj1fTRp2kTyIUEbSx+JKR4Ore/HX7TiTY5AO4SVYMXKgyg==@kvack.org
-X-Gm-Message-State: APuU4Z9qULgl9N9ZwSX6qGLiJ5qf7Z0QW/QJptWFyPCc0/sIcDph8WMz
-	6thN0syFvTvp/vYPyhm5/DXDbvs7J3GTKgeM4QTMilXQs5nQHpe5s+AUQ7y1NqzUSHpAUpJ+otA
-	G7TMpd//4Aob4reFnddGfcx0srerlRV8=
-X-Gm-Gg: AZFdTZf0PaeydVEi685WZE36EG5hV4XGLbfB6/xWRKBL4m9QI7CWqz1qqIrunr/P/mQ
-	cgCjKjQxr69FS/4u/dG9TbwFw8NfHghNqVYQ25urE0yn19196HNnkCO70tnxjnU4pkMNbIF0FG7
-	t67G0RCQpdWFsz4AGabsZu1URVNGfRFXCl5W9cnxG2TD9WccUwLiWafbgGVxbAKtEE+qKstb9Wx
-	PG0yk9ABDok6vD/xOTT9XjZrwVOgEvQ64sGjGQZJi4iPOrIBjdDZm9WzJqF5fqmASms9PqKrtwY
-	0+Nid+2tvTI8ONN5d0YqJMZF6ovi9qeshOwy1Kyns4BN1wrqERQTJWd3JWTRaNzTe9MXyLyF1y3
-	rrJ/rdw5dJmFIxy1s3Jufb/EFwwoXC+3zz5HES8gZljw9QhvuRbtJD1BKkBmjyS/FxKPXSqhN4T
-	GmW0PZg0UqCwjCYKPbLSEA05SXl3o=
-X-Received: by 2002:a05:6808:1985:b0:576:68e:26f8 with SMTP id
- 5614622812f47-57a06c1b11dmr35520778b6e.8.1796045060489; Mon, 30 Nov 2026
- 05:24:20 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 30 Nov 2026 08:24:19 -0500
-In-Reply-To: <sashiko-outbox-241159@kernel.org>
-References: <20261130-damon-preserve-region-age-v1-1-8701093ad356@gmail.com> <sashiko-outbox-241159@kernel.org>
+	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
+	b=l2jZk9NlbCVeKKBd0C5HdFoZPPT8H7h570KTxdwwH7DIagcRxcxb6MKKGF6L+us6o6JHLw
+	j53iYUlDE+JyoBDafnigAyN8akJGuLihfsr4WrixPffJnvJ39U/iFs86jJAandpVbHWXng
+	/DEMR+Wkbx3yodGGY44GP04/PQzHYWg=
+ARC-Authentication-Results: i=1;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="YkH7jD/O";
+	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5805560E60;
+	Mon, 30 Nov 2026 13:27:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E1E1F000C1;
+	Mon, 30 Nov 2026 13:27:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796045224;
+	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YkH7jD/O33RA6Xj6fF8uHseiX44nvR76XcqoZ99L2zwRcc2RB3gwnpsQesm8TofbJ
+	 ZNcCKfwVYKrs0c9NK59bRRIzFymk1OdOUfEu7cMMoIlZmH4f6XDVAr2OoZWAqqIcJN
+	 kqwQQB2PCpuJTngYiKvyS0lluL/7rbLoGj99qBPjxIqXAMScv5rxdHopSGV5jUyUvg
+	 XNF/6KJJGTo2kK+1wFTuQF48fpzZ7xbfbXXQUQc4lXw7OcNWs8QHmfYdj6lAr1f3q8
+	 TIwjGkGQYXajpzF44lTDGKWSbKxx1TpdU0eaFTRi0ju2N0EhZeZkpjZrUS81UMN2+B
+	 QOx8QIGEDDpCw==
+Date: Mon, 30 Nov 2026 13:27:02 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Salvatore Dipietro <dipiets@amazon.it>
+Cc: linux-kernel@vger.kernel.org, hch@infradead.org, abuehaze@amazon.com, 
+	akpm@linux-foundation.org, alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, 
+	dgc@kernel.org, dipietro.salvatore@gmail.com, djwong@kernel.org, 
+	hannes@cmpxchg.org, jackmanb@google.com, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
+	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
+	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
+	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev, kas@kernel.org
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <aw12ZA6QugnWNSnX@thinkstation>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 30 Nov 2026 08:24:19 -0500
-X-Gm-Features: Aa3M54p_XtwkgLws9kGiOllUKp-SU8kw1iDUSt8_aPzcNHiky6gZsUSHwtR4V2M
-Message-ID: <CANOyQmE=9sksbrGi+Mtv-f0yS=Wm-nuYt2XqYXvf=EFhvDrsUg@mail.gmail.com>
-Subject: Re: [PATCH RFC] mm/damon/core: preserve region age differences during merging
-To: sashiko-reviews@lists.linux.dev, sj@kernel.org, akpm@linux-foundation.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: fnocwoxpin44okrudpqcm3j5zitrwbmd
-X-Rspamd-Queue-Id: 7DF8940009
-X-Rspamd-Server: rspam06
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261001082152.2879289-1-dipiets@amazon.it>
 X-Rspam-User:
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796045061-77580
-X-HE-Meta: U2FsdGVkX1/3UxDVAWbJNzj2NydZ1jhUGQXpmc2DUKO4hYUD++H3Vxuq72htFaexHq3IZ7UZFqwioqWtkNkQIZ+UzltDvEXms5zm4j9Ktx4P3DUDBswk7I+92TSmVw27kOETlXDn+XWO6WC+L6N3F5Et9G/SVraeZB6drYJArxKQdNxxDuT5fMprXZnEOKhgbjgECZ4TGB0+KCHytLSOaRHkiotskIRs0/wfx154zZImPhSdGiwxVZQ8UAsP96YHMZkCQoYjw6Gl+pzja5CAljp83Htj7a5cNFqBIYg6KdjBpUeSKdgq2eSLj7DAGYuwJVsvAvUHZG+tctZpmUeBewgqfjJE7lz+OqnBUvHbAvIIuM0RoY0DkgGn+eX9/QPqtl5nFRA6/JgUBTT99jhs88VJ0BbqNEpdlGCgznCQ+K9T4+WZl3SJ3SxSjLYK36+977DyYLvTKi008Tkvs3cfJkqd8rpIUD0abTXz0WKS7ZFukIdBV5gm92p3heKuj3SpNfyHs40O8T2/bs1SEtwR02t8tHTVZlWgeG+XyPDS0pF7w+A1WfwlUEqE1BVihG19Hmn1br+DM992u1HXHhLYe2t7OmgjSndOrbltM6ikLoUzm9qCMRToufb0/XnyE7opByF0dGpaRQ171Z6fBiHUBUWAhrR27xHDt+DkqJc7p2FZAD7Fj3YyUrS9RRVUvZAh8QvmJBiBQv46AQHiFaXzjScU58SPAEk7S0Ofm0Oy6etjw6liA4sSJW0dEcJ+p6vvZxZQZ9x5W9HLCz588rYDXwVgMD5jTNVre4uEpwnz+F9uzFVt49AKNlG+LqcYBs+IbAuAA8vqb+zWcYbwGU7kPsO8YL7wRMJhFLetzAKssvWKO+fjhYSj7Fw53J1XJmOHnt4w1N1J9DBVeauXNS6O8rDg/Wgj01MgKWSQPySQB3O1SssOdUB89REbEijaaWJyOSSfJNy06Nh+Kzw5eVz
- zpEqSKaz
- 0Sy+2LCinEVnNXqnS9tqd00pi5Bd2ID9GtfQILfJxYGvqLGeCeIpiBNUnY6oP99J0uci6OJw036b/S6ble12oeprMfXm2K0ZZyWF8aXbtfz6M9Re1xJdE2kX88vSEy5ew1lAlAfR+Bugsz7PfjTPiibP2aHcZWcZDvg+FqTKlNq7mB7GR8bAMbVlJdpTbY3gO7xCbaCVUydZH/iHVHJuIXNbT0DT5Z8gzYTBYhZ811W7LrDiPLGzYq+1oi5ojct1AlrMOQySZI4D8cIeglgxEUI4ea/dCFY/gHhmfaiuQTN+erbxouBYAXZr3J3LyPDRaDKig06G4szOLgxICafnLPvtZ2fFzoa45opLDhnA73nUWftW41JKM/wIDhU3W0QtXvBeIty4NkjS5VWyJXxyURduKdeM08AGVt21hqS7j/A90LYBEo/tHp1zv7QkeAX2fabFQPj7tmo/f7vjX56WPw++BZEbFYzpE4F7lmjq+5ICoBqHo2N5mCJeD5osQ/4u3fGg91S7b9JWEdvDpzJf76shpk/q0L2RTstHZCAoq7kXrMBQ3vKVPAzQE+pAyOlQ0U78+aT9h9csk3GpiFuuo9/h0xihU4rEiFdisJFRtQ7gkDqrUejQvfSuaO1GmVLvifoheOhulayCBHimlzOayazmWVsXfJ1kOURbLCuSfDG0sq7VX+/PA8O/9DI0jyrG4+OhZYe5avdk++0deRYskZIpdpjrlkFGvZkQxmi3MBwkezJo=
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: E8D3E18000A
+X-Stat-Signature: t7pzdzsc6s9manpzus9rjjtxttbpb5jc
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796045226-341689
+X-HE-Meta: U2FsdGVkX1/RwywS5bYkpLpQXw1gZd8qXOTtduo9vDFZHCPO594LNvwzDVhtUf24RRFsdTAz717jMTI9byaxzTf84aSVP9Y2dLXJnoEPpReSAralnMqTe3RgoswTuHI9DAVlX10FcOjm0R3OO0LVPa41O4OUw/Xx4buA2yHWAqyOeJWK659yYMRPADQ3qqTVO8kU+8CC3Ym8roAAZrKIpvRJmjkKHohDuZop2Txiqb3dRTgHGk5GF31qNGkI9RpdiroXZAp9An5oOpIntuJIw+mQQCGvfohqA7J4eTQp0FH4bobMCdRu/BjKKygn14no81fhQvenbIho1ast/dAg/ZVPfieXn9C671EfDvqkRCMCJGNxouhuRsyBRdGLkPvGrVqUB1aV0ylTKPJ0hPQaiRMhwdkW6W97OGa+LDHzKqXs5OlmIxXT/emfSBIRrf4M8zzCiakTqrICIIXVpkoV3megskgC/lAOMa7WbaZMi+VqPbnmd2KzLTcg1iGTbFluLFXU4S9cJSpS3VVtM4D2pPqgsOxK6asDv2D5BBnGtYUem3gscfe7q/lxu7WXNnPW4y5fvIemwJlEtS7VpUkIBFrU2/anaIAFkPnhiM4iSHMg1nzZgGzp/QuE5xhgVClE7gFoF/K52SJdTKgNOwDJmpyZqgPEw9YmFKggMfQY+XqJ8h2FY1mBKjIfMxl/XUwqwLtdvgKYMRgfhNIrgsvRaHH87ssGJAa48DV5zLiwojoT0iWs9j1BJS52FKdU1FILXfD7olt3Ppr3wUueixU5Iq46hmS6DZP9IwtNfEk94VjJ1LXC+K8O4+Vtm8MBPCI5FWoBayhu4fSu0ok2G3/5KiRu8u6tehyAve23TlmxfpTFecMQHnFy+V+w99a5rTNzZ7Cpw7Tlqz43OiB26tJuaEoUzVLVhS4ZdV0/r4NTBNNOZUIZ03L9AUVMBpyK3Sd+d3N/OsOPvQg7J4lNHT3
+ DHILJTun
+ +kq9BzVmd6d+/r3dEuwIFG5crajAOFMcNGWx90r08Eo0TbMYy+wTyWyb6LgCLUs4QiKcAD34AlVJYJ9Eg8uwozqOOMwVJ4OEb2xST0R/l4yBaLttBja7zUS+g5AWtl1MPUBXZ2KraC/HYtZhhJaEHzoGOjg+792oF4OlrQa90jRciksBrHYKpnHhNotaYsA63kSPZBLAKGhuUL/nQNIR3nkAcW8tVJy9De5GbEmKoES3rDg4xt4usxTlxbpmmH42/TC++7y+93GNkFE8cvEc2lckEtmgLQ2Na8jIqwGLHrudFXEABGYBL47oDGSAD9cn1E4TgeXKiq9wVEBROMrAgsep46RoMTa2MGHvF7YK8cLTljroEGsD3/oycJpX0hhHsMHvmCez1BcvxJy0A+BUDNUBSZaQPns0MjaS7JwbYmKtlZ0efRgmEIXvBdYiYOMul92sOBkpqypzt9N4kJ8K6EnHZBZyQD/QFpnznvzD8jVHp4LuwBj1nkFZrw9l88sUJCuhX4hsJp7c4MafiXGpBvPcCaVpzwO36PW8ut1vxHdejyErmHsSQKtudCdBgCOWaQCpKUdEsNVQP2Szb+eDj2/JsYeradefzfkWMUCbZgyfWAY+Nl2zgQtV3phFRnVOlOtfYS7ASyNxkiyq8z4xmLMlhNWrOur0oNYH3V8Ou7DGTBtGzL9UUwUk0sbw+IZFrSGF+fOV58u/+bLxXx2WQL9rqZ/igdDPMBYiDx/HxXUHtHGAKhDw+d+V9d768jDHOwkd1clFuwusXL3VDZ9FvwIq9Ft8hj9vlNwZWokBrjpbI9IfQMoSPiVQkGoy3Y/yosCVopAmWYGIQLymGf8KAnQnsIv2ODukYNDwEvldrLyK9PSiVHSRmwivJ6lcPAEQH2vcMG6e6V3Rtn5jzfJlvnatmVksYq6OJ+SoSmOEeCrue/RkdMu9A/yp2/NYEaxirGjOHDDTrhmWTNxP1ok0l1cmQFXnl
+ qyqQfgoO
+ K5bIsiDWUmO1K00xQae5qH0b7G382o307nYcH/9Pe/q6TPazAQspXpQ1dq3Zq5VX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,59 +103,158 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 01:08:37PM +0000, sashiko-bot@kernel.org wrote:
-> Should this check score and damon_merge_score(prev, false, ctx,
-> use_probe_hits) instead of r->nr_accesses and prev->nr_accesses?
+On Thu, Oct 01, 2026 at 08:21:51AM +0000, Salvatore Dipietro wrote:
+> Commit 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
+> introduced high-order folio allocations in the iomap buffered write
+> path.  When memory is fragmented, each failed costly-order allocation
+> enters __alloc_pages_slowpath() which runs direct reclaim, direct
+> compaction and drain_all_pages(), causing a 0.38x throughput drop on
+> PostgreSQL pgbench (simple-update) with 1024 clients on a 96-vCPU arm64
+> system.
+> 
+> The root issue is that direct reclaim and direct compaction are too
+> expensive for hot allocation paths that have fallbacks to smaller
+> allocations.  __filemap_get_folio_mpol() already marks higher-order
+> allocations with __GFP_NORETRY | __GFP_NOWARN, signalling that the
+> caller can handle failure.  However, the page allocator still enters the
+> full blocking slowpath for costly orders with __GFP_NORETRY, which is
+> unnecessarily aggressive when the caller will simply retry at a lower
+> order.
+> 
+> For costly-order allocations with __GFP_NORETRY, clear
+> __GFP_DIRECT_RECLAIM at the very start of the slowpath, before
+> can_direct_reclaim, can_compact and the nofail checks are evaluated.
+> This makes the entire slowpath treat the request as non-blocking: no
+> direct reclaim, no direct compaction and no drain_all_pages() IPI
+> across every CPU.  Reclaim and compaction move to the background
+> instead: kswapd is still woken for reclaim, and it wakes kcompactd for
+> defragmentation.  The system keeps its long-term health while the
+> latency-critical direct allocation path no longer stalls.
+> 
+> Allocations that also request __GFP_THISNODE are exempted.  That flag
+> pairing identifies the local-node-first THP attempt issued by
+> alloc_pages_mpol() (mempolicy.c), which relies on direct compaction to
+> form transparent huge pages.
+> 
+> Clearing __GFP_DIRECT_RECLAIM makes these allocations reach the
+> !can_direct_reclaim bailout, which since commit 4c0ed883e051
+> ("mm/page_alloc: fix defrag_mode for non-reclaimable allocations") drops
+> ALLOC_NOFRAGMENT and retries instead of failing when defrag_mode is on.
+> With vm.defrag_mode=1 a __GFP_NORETRY allocation could therefore succeed
+> by fragmenting another migratetype's pageblock.  That is the wrong trade
+> for a caller that has already communicated it can handle failure and has
+> a cheap lower-order fallback, so exclude __GFP_NORETRY from the
+> relaxation.  The exclusion is not restricted to costly orders: any
+> __GFP_NORETRY caller has said it can cope with failure, so failing is
+> preferable to fragmenting for all of them.
+> 
+> Test environment:
+>   Hardware:  AWS EC2 m8g.24xlarge (96 vCPU, arm64)
+>              12x 1TB IO2 32000 IOPS RAID0 XFS
+>   OS:        AL2023
+>   Kernel:    v7.3-rc1
+>   Database:  PostgreSQL 18.4
+>   Workload:  pgbench simple-update, 1024 clients, 96 threads, 1200s
+> 
+> Results (average of 3 runs, TPS):
+> 
+>   Config                                       Avg TPS   % vs baseline
+>   v7.3-rc1 baseline (vm.defrag_mode=0)          58,602               -
+>   v7.3-rc1 + this patch (vm.defrag_mode=0)     157,246         +168.3%
+>   v7.3-rc1 baseline (vm.defrag_mode=1)         109,012               -
+>   v7.3-rc1 + this patch (vm.defrag_mode=1)     157,778          +44.7%
+> 
+> Link: https://lore.kernel.org/all/20260403193535.9970-1-dipiets@amazon.it/T/#t [v1]
+> Link: https://lore.kernel.org/linux-mm/20260420161404.642-1-dipiets@amazon.it/T/#u [v2]
+> Link: https://lore.kernel.org/all/20260710143437.12379-1-dipiets@amazon.it/T/#u [v3]
+> Link: https://lore.kernel.org/all/20260904115629.3993331-1-dipiets@amazon.it/T/#u [v4]
+> Link: https://lore.kernel.org/all/20260911142102.2294202-1-dipiets@amazon.it/T/#u [v5]
+> Fixes: 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
+> Cc: stable@vger.kernel.org
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: David Hildenbrand <david@redhat.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Johannes Weiner <hannes@cmpxchg.org>
+> Cc: Matthew Wilcox <willy@infradead.org>
+> Cc: Christoph Hellwig <hch@lst.de>
+> Cc: Dave Chinner <dgc@kernel.org>
+> Cc: Ritesh Harjani <ritesh.list@gmail.com>
+> Cc: Zi Yan <ziy@nvidia.com>
+> Cc: Dmitry Ilvokhin <d@ilvokhin.com>
+> Cc: linux-mm@kvack.org
+> Cc: linux-fsdevel@vger.kernel.org
+> Cc: linux-xfs@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+> Signed-off-by: Salvatore Dipietro <dipiets@amazon.it>
+> ---
 
-Makes sense. I'll address this in the next revision.
+Hi, just wondering...
 
-Thanks,
-Aveline
+>  mm/page_alloc.c | 21 ++++++++++++++++++---
+>  1 file changed, 18 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 12fac9084c48..64d09964ca77 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -4784,10 +4784,10 @@ static inline struct page *
+>  __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  						struct alloc_context *ac)
+>  {
+> -	bool can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
+> -	bool can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
+> -	bool nofail = gfp_mask & __GFP_NOFAIL;
+>  	const bool costly_order = order > PAGE_ALLOC_COSTLY_ORDER;
+> +	bool can_direct_reclaim;
+> +	bool can_compact;
+> +	bool nofail;
+>  	struct page *page = NULL;
+>  	unsigned int alloc_flags;
+>  	unsigned long did_some_progress;
+> @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  	bool can_retry_reserves = true;
+>  	unsigned long alloc_start_time = jiffies;
+>  
+> +	/*
+> +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> +	 */
+> +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> +	    !(gfp_mask & __GFP_THISNODE))
+> +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
 
-On Mon, 30 Nov 2026 13:08:37 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/damon/core: raw nr_accesses check in
-> damon_merge_regions_of()
-> --
->
-> commit 31ad98d8e8cfd0d1ff1566fceab291b4a0aa0418
-> Author: Aveline Noir <jm5905938@gmail.com>
->
-> mm/damon/core: preserve region age differences during merging
->
-> This commit skips merging adjacent regions on the first merge pass in
-> damon_merge_regions_of() if either region has no accesses and their age
-> difference exceeds both 10 aggregation intervals and the younger region's
-> age.
->
-> > diff --git a/mm/damon/core.c b/mm/damon/core.c
-> > index b791a2621bd62..70545b3e16ff3 100644
-> > --- a/mm/damon/core.c
-> > +++ b/mm/damon/core.c
-> > @@ -3745,6 +3745,11 @@ static void damon_merge_regions_of(struct damon_=
-target *t, unsigned int thres,
-> > goto set_prev_continue;
-> > if (damon_sz_region(prev) + damon_sz_region(r) > sz_limit)
-> > goto set_prev_continue;
-> > + /* Preserve age differences for DAMOS on the first pass. */
-> > + if (count_age && (!r->nr_accesses || !prev->nr_accesses) &&
-> > + abs_diff(prev->age, r->age) >
-> > + max(10U, min(prev->age, r->age)))
-> > + goto set_prev_continue;
->
-> [Severity: Medium]
-> Should this check score and damon_merge_score(prev, false, ctx,
-> use_probe_hits) instead of r->nr_accesses and prev->nr_accesses?
->
-> When damon_has_probe_weights(ctx) is true, kdamond_fn() skips
-> ctx->ops.check_accesses(ctx) and leaves nr_accesses at 0 for all regions.
-> As a result, (!r->nr_accesses || !prev->nr_accesses) is always true when
-> probe weights are configured, preventing adjacent actively accessed
-> regions with non-zero probe-hit scores from merging whenever their ages
-> differ.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-damon-pr=
-eserve-region-age-v1-1-8701093ad356@gmail.com?part=3D1
+Does this apply when the order is not costly but reclaim_compact_order
+is promoted to a costly order by defrag_mode?
+
+> +	can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
+> +	can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
+> +	nofail = gfp_mask & __GFP_NOFAIL;
+> +
+>  	if (unlikely(nofail)) {
+>  		/*
+>  		 * Also we don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
+> @@ -4918,8 +4930,11 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  		 * Reclaim/compaction cannot run, so defrag_mode's strategy
+>  		 * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. Allow
+>  		 * fallbacks rather than failing the allocation outright.
+> +		 * Not for __GFP_NORETRY: those have a cheap lower order
+> +		 * fallback, so failing beats fragmenting.
+>  		 */
+>  		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+> +		    !(gfp_mask & __GFP_NORETRY) &&
+>  		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+>  			alloc_flags &= ~ALLOC_NOFRAGMENT;
+>  			goto retry;
+> 
+> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+> -- 
+
+-- 
+Cheers,
+Harry / Hyeonggon
 
