@@ -1,138 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BA6F606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DFA0606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cz7d9vm0
+	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=iF+0w0TU
 Received: by kanga.kvack.org (Postfix)
-	id 5FB9C6B05B0; Mon, 30 Nov 2026 03:32:01 -0500 (EST)
+	id C94AE6B05B2; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5AC716B05B1; Mon, 30 Nov 2026 03:32:01 -0500 (EST)
+	id C6C866B05B3; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 49B906B05B2; Mon, 30 Nov 2026 03:32:01 -0500 (EST)
+	id BA9436B05B4; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D58236B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:32:00 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5B64B1209A4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:32:00 +0000 (UTC)
-X-FDA: 85491117600.01.F5F970D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 9B63E40005
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:31:58 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cz7d9vm0;
-	spf=pass (imf04.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 6A6AC6B05B2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DFBBF1209A1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:48 +0000 (UTC)
+X-FDA: 85491127176.12.BE9AC28
+Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
+	by imf15.hostedemail.com (Postfix) with ESMTP id A58A2A000D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:46 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=iF+0w0TU;
+	spf=pass (imf15.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
+	dmarc=pass (policy=none) header.from=pisnp.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796027518;
-	b=FTj/v5yd8NMvmfm9PRW+Ev7cWm4888QcDpLIlpw5fOk6rWAWwjQLGDi/wx8NOwdZQE1V2x
-	dtAAY/0GmZ3IloDZg+7UV6Wbq2Cj23G3Trwa0ZksLSzjWImwlnxMcP8OqWdld2pnhYQ2+7
-	j48PgIIN95mjNOj5LGU9eS7Um2gB7C0=
+	t=1796027747;
+	b=mElTazTcLajcWhnmjxi+iBhUbZcXJCeM+hEJGVNPKlXLP4u6dZGqSWP4eIwBYJmPf+znwx
+	Z9gPI11JNHnvZzsGYUSFyW/ufK9J0M8xh852LtSm1bNgfzQ0Jp2GIP2+4E7JzdbFAfcs0l
+	LteGIiZt74RsaV5kuAqDYNaKZtnvxFs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796027518;
+	s=arc-20220608; t=1796027747;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dBDTrSu1bON7E5polBISf5sDmmAUjP2+MYUoYpbtU2g=;
-	b=wRJFKLprWNIYY+Q8pEi+ZNG22dn0Dbci8xxTaVD0bXXyOlf3uYaU7rQBz0/Yv29zZ9sV2z
-	29sZ44/mhiP0DqRbmaZg9BihFfVeYTjlylQ9EwS764KmXvPe1adzaVz0j4YhdLcdBRZj5C
-	8oftKHbIgLTxPQUT5tjzsgtmlhRSwko=
+	bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
+	b=NdOCjOq0mlhoJ9IulgQ75vgKTGCc0SMnkonFg4dj7jmTEIYng+Z4A0mMAp2+iG+xf+5PHq
+	7rjnVElkhi/ZIsBBi7lG2zOk0nGqodO1LnfuMXhD7d8EnmljZOT8604E/g/GE4BVVTs8wE
+	Pw6QVb7kUJJAOgLS4kAF4668tVei7FA=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cz7d9vm0;
-	spf=pass (imf04.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 01CB261DE0;
-	Mon, 30 Nov 2026 08:31:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41BE1F00897;
-	Mon, 30 Nov 2026 08:31:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027517;
-	bh=dBDTrSu1bON7E5polBISf5sDmmAUjP2+MYUoYpbtU2g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Cz7d9vm00b5vuwWWiKPPSbaUDTBy7HSEZfLFkETnGXW7Ex717Bd/O27EgpkPDhCBN
-	 JVuO5LDbdYJ9nhyPlXud59ty1O9MPR9GRi8bBCYpxXMuRy97GGXP1SF3o7A+uVBNYa
-	 fqAr5rPR6TwmbQdOiied12XZNy0VM38Iq5iJB21cTBg9gIwisMl658se/s2A10vxMQ
-	 DYLdhB0IqP/nZE0eK1B9Usfbzn0BBzLbLNzqYASO9UtUmTZs3fYe5/SeDJBscFrcY8
-	 9zhlK23OaQEkd1XMv3PeNU7YJESMgMdh3BS6EFNVLKf8AeYBPBC+5FrpVhTkgwZvte
-	 tXHmdthmwxoLw==
-Message-ID: <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
-Date: Mon, 30 Nov 2026 09:31:53 +0100
+	imf15.hostedemail.com;
+	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=iF+0w0TU;
+	spf=pass (imf15.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
+	dmarc=pass (policy=none) header.from=pisnp.net
+Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8Yqbc026366;
+	Mon, 30 Nov 2026 17:34:52 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
+	(authenticated bits=0)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfP026202
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+	Mon, 30 Nov 2026 17:34:51 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+DKIM-Signature: a=rsa-sha256; bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
+        c=relaxed/relaxed; d=pisnp.net;
+        h=From:Message-ID:To:Subject:Date;
+        s=rs20260908; t=1796027692; v=1;
+        b=iF+0w0TUsnMFiUy3GEtNDrXTaRiVG4m6/wD+bFDDmOBT19aLq7a8G0aEoYP8d19A
+         wW8bdlaCQ2hTqoPee5HwtIUvqnpNBAs3FzELb+vfyb/kdvBY1aVem3SQCAtpI+m5
+         OEsLTAv8TJYNwU0leWwd/JHAoP3MQNLSnbSxzo/YxwX/SCQllAHSXXpxYtCjXK//
+         ExXZURDIV5E8jUQg514jn45j5DK1DbxeAexbVU1YJw9AFMtdFhgNmA8tv330Py1y
+         Jo2f/VoYAMNgPAtSbaBouYv7SDXuMLYw7u0aaV/i6JBkw640Pc33ia7Vol9busNv
+         DTdbrZdsOqfpRMKcOzmrVQ==
+From: Hirotaka Yamagata <hiro@pisnp.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
+        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+        Roman Gushchin <roman.gushchin@linux.dev>,
+        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+        Minchan Kim <minchan@kernel.org>,
+        Alexandre Marciano Gimenez <raging@google.com>,
+        Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Subject: [RFC PATCH v1 2/4] mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
+Date: Mon, 30 Nov 2026 17:34:05 +0900
+Message-ID: <20261130083407.2669584-3-hiro@pisnp.net>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] mm/slab: add own entry points for
- kmem_buckets_alloc() family
-To: Hao Li <hao.li@linux.dev>
-Cc: Harry Yoo <harry@kernel.org>, Chris Down <chris@chrisdown.name>,
- Kees Cook <kees@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org>
- <20261124-kmalloc-entry-rework-v1-2-37b1631a67b5@kernel.org>
- <awzs9-yvJGGPHQwO@fedora>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <awzs9-yvJGGPHQwO@fedora>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Anti-Virus-Server: fsav114.rs.sakura.ne.jp
+X-Virus-Status: clean
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9B63E40005
-X-Stat-Signature: bqiihg7dnqujr4g4pjam4dyx3e7kdu6o
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796027518-959938
-X-HE-Meta: U2FsdGVkX1+fR1Gj+yN9YkpcEkjatj+DUvbJV8GvVoY83x8qckoBYc8Q2FOLwmVpw3kanv9CjhhJArZfHilxXmuZvmVYlX1dHNfxmTJVbGXbiq6o3RcFyXfbkZOcbvYmV31WTsMYwBQPzmrbY2OuFQR5RUGU5u6EIccgL5yK69Si8dp/s73xsdvXUZ6QFTLk2UpJR39NG4R5+w0BoisHwCCWItDEbUtdPM+k0982JFenDtHCTkmhyyTxAFaUApO4C9mG3R2QFycrRq0UQcBA3BeQZTbLium1RFJxh1EHlB5lKw7DeLkY7/2cuwNEYHzoJgevluUPXvZORbkhWYqv8gG2Jqt8mtOZvs89M2tIGWXch+GImocov2MB/iINmWaFKwJQVq4R5U+WU747WsNwU+SGWHL3CN/eJn5p7nj+21ve+JaE/DkKiL4MtzRnvgUshf8w26KLJqfuDP/U5qUkX6saj6eD3WCBYxeJ133eKiXRFvN68Z0MfpQSGSlY1x26YT0/oYic+NqcnAhLjupTYdr5JApojOw8WHBhmtedVl+VGAQ8TvYNAPns3LF7D2ClB9jp+f3yptuq0nBrUeB2Gj1mVWs93mILx0261s8Ef2z0MhbvEYYhpo1be1vjfPiMUG5GIApDLyiB2g7xZTQ8z+7eElDod2aJ9PAooYAJlJS0QRsYCtUva1vJy3/YOmtdQdwIaSJl7Gb5R7UfudLsVbFLnaEoIKq/TuDzX/i6gjyV7NaVy/eX1LnjXWbaxwh6j0TPtpFmSX+8I7k9QQGzuzVT1WazVMCtQFi9dTf06eWeN4hx5514KKtdrDpeqgcf+Uw6/f5IQYqVFKj2/v/lKGHhuWEKWuxeQ+UR11MidVAePcFnu3VUIsfl1uycA3VMYFuhhR3sFV5r1Kda1WJyGbHrZ7JOoPA3/2K4PJpTQxJXYeqLL9jC+l8fj+qqzICojH2MI5W1LVJY/SeFgwC
- mLGCjhII
- s9OKDn4AgTsoqRVuK+UZLOEZ57oBCxmebvUckyfOZmjefO0JPeT2YfOPmpcrF8r8jhiw+VMfLW74cq/J5eadLaJZfE1DHDICiELXFpEk8zInkK5LFESCisa72Sv+VwXkcE4zEERfp+tllrxSbRnF/iOkXJoLmi7IrFzijn2TQjqgaVcbvOFgOwVokyZ10SXz1tOX2P9ZqCYJThOyreMmSwDZXMOs0HDlELQnsZhkVDdtAZ0lDh8gRMEVLqUFEqxxvbM2LWR6fjxgva+HSsaUkpGeP0hzVtIkPuNjLm2P04CYrhY6jABGzYrnU8IAe5wM97XZK3fhqRfNidKSpVMulo4TpbJofki+L3gidjPa852qy1au4ptJ2/WcoBf9LYlZ3nAbhiTXaPgy2rbomQaiN6O+S65vtOYOZYOHQ2Xgnz3OLEbc4uAqFDErVFMgW8+hR0hPbyIEmhEbhgJME3Npb86N2CQJyw8ivYNkcE/b9azbj8pPIKHgbDpqb7FoB/nc5ORT1T4aVihrvN2OkSua/AyxKmA==
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: A58A2A000D
+X-Stat-Signature: 5hmyx8qhci4sn7fszjujuweahrqrjsf3
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796027746-725418
+X-HE-Meta: U2FsdGVkX1/Zw5298NxuDTwK11cXzOFpHXCO/LXMf0KrVK1lOiAcLvUyA+MW+xAzNz0iS2oL2bB9Pg8uks6hSOBAPg7M022VsuvbxXkUjic9vH5KKrfQm0fvY9BDWKfeQParpaPHQF08o86s/goS8dXgcGwPcWkqxjvtxBdX2MOe7tc9z+/81oRJ2XdlpVabqCwhdKuIsGjj8hC2otBpGBLTJjyF4NsK5a1yhDBLAH2krKxhvHulpVnwhODk2CMa/AnikrlpRiMnElDs8khUPD6EGHZ8+9LgjKelf/Vg40cKMNIin5n9mN0e+0SfhI7H+S6N1J7SKVmbBo6ZWnVQgdpbx7kLmAaSTWVmgWNntCysAXJHvP6i/KLu1ygs5aSwi1de+Tnsz3rftPJIA2ZalWykqp1ad4UFRW91TiAbLXAFjdaIrefGS5YNhERUxttn0No4T/ullevTJYpor7SJSaj7Zg1c437/KqvreLkdtkKCRIrwfL8l40eyftFGi1s4vcEgRaeBzFPTrbdK0Y3d1FXXQWlddvO3o8IWd+De1/7BFhaaryYG5I6DsDmImXjXezzUG/txDHSBWjn1B66JP+xIOXsZ64Nyo34fVPr+rxpwhV9OrYT2CeYy6QFDWofP7KrESbKBW7wcbRRLBuzsCvYzNtIe0viZcg/kwcMDT2gjn5c5UHWsSd49blWEEVyuI7QKSDWsMa0dUqHG7FOATYUBoPn51I/PyHHOeeejoHjZPU3i3d/vN7beydwHjp6RDjXLrUoysjW3SLcvHEHFPCBGCaK1VmWmPEyKtTTGZgLPZoAUFtMISeQZ/pctXiJU0lpuGBHDzPh106/MJxYSJXl9L1NooNF4TEK6TE/3ArVCXdedZ6VB+VsGl87Y7efrkCsLu7jNhg31ZGpjdBf4JQn65h5kEcInf6+XGONwvnp9kCzaE9ZCcvJyOyM4Q+GSow17aepWO15LlUgMWYb
+ fjlX76se
+ HPCUwhqnHBkcDWt24wB9lKB0tEiFkC7fMZ9mPUUX102++O6IxALiO7IRIqxfh+RMaxuM8V/E9jE163POFg5b78aJNvxdAZtEObuQacKOUWwGRqIVcjDMsCB4c170SuPjkdnTHecF8Ukyf/z26nZpIeTKQYuk4uvzYGV/Mk+4YeXHfT1qVaszrl4ohnX5J80/pTTCv/1w9bFXTZ1izGkY6KmK5W1sri4/LaNZyMXzZ9+QUJxOhQrtUhfRcS4F5k4HodVeh29vPx84Recn1D/oHeIvRC0ujzU+pHiF9Ml655qhyrrf4tOxQwcKkDT0wOv1mzcHdPmSNZtGpeLHXB9dA985LZRlFfmBlG7GucFgnBogcBwl3bjm4erIIW+U5QXl5/25t4zGSQyIqD3t5l71EUdSknKWN5IJTVrNN2cQES8jl+bXeJ7wNhAjDTazn2bjr79fG2P7+k9N62zfijrPnpqqVkFINzdBOvg8eCeIxbK6b0sBlJkHD3lvoQMzFDKcGuk54IDK2cTjL0XqDrxYPuqXDFaWJJJVmqvn4cA+xTZPzEis4eaQyWRmc/hLoIXds+PRmnNTshvGQaXBAaqBIiFyO9OjwrESCBt2cpqU5LtdJCyEli6Zp09fWaDdCk3yPnDDv
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,42 +112,235 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 04:34, Hao Li wrote:
-> On Tue, Nov 24, 2026 at 05:30:03PM +0100, Vlastimil Babka (SUSE) wrote:
->>  
->> +void *__kmem_buckets_valloc_noprof(kmem_buckets *b, size_t size,
->> +		unsigned long align, gfp_t flags, int node)
->> +{
->> +	void *ret;
->> +	const struct slab_alloc_context ac = {
->> +		.caller_addr = _RET_IP_,
->> +		.orig_size = size,
->> +		.alloc_flags = SLAB_ALLOC_DEFAULT,
->> +	};
->> +
->> +	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
->> +		b = NULL;
->> +
->> +	/*
->> +	 * It doesn't really make sense to fallback to vmalloc for sub page
->> +	 * requests
->> +	 */
->> +	ret = __do_kmalloc_node(b, kmalloc_gfp_adjust(flags, size),
->> +				node, (kmalloc_token_t){}, &ac);
->> +	if (ret || size <= PAGE_SIZE)
->> +		return ret;
->> +
->> +	return __kvmalloc_fallback(size, align, flags, node,
->> +				__builtin_return_address(0));
->> +}
-> 
-> It looks like __kmalloc_node_noprof, __kmalloc_node_track_caller_noprof, and
-> __kvmalloc_node_noprof are exported without any module users.
-> 
-> Could we unexport them, or do we need to export their counterparts as well for
-> consistency?
+When a volatile anonymous page is discarded under memory pressure, the
+page table must record that the page was purged so that:
+1. Accessing the purged address while still volatile raises SIGBUS.
+2. A subsequent MADV_NONVOLATILE call can detect that data in the range
+   was discarded, clear the marker, and notify userspace.
 
-We must unexport them before hch notices.
+Introduce PTE_MARKER_PURGED (BIT(3)) using the PTE marker infrastructure
+and wire up its lifecycle across core mm paths:
+- Deliver VM_FAULT_SIGBUS in handle_pte_marker() when faulting on a
+  PTE_MARKER_PURGED entry.
+- Preserve PTE_MARKER_PURGED across fork() in copy_pte_marker() and
+  ignore it during mprotect() in change_softleaf_pte().
+- Drop PTE_MARKER_PURGED unconditionally in zap_nonpresent_ptes() on
+  munmap() or MADV_DONTNEED.
+- Add TTU_PURGE to enum ttu_flags so try_to_unmap_one() installs a
+  PTE_MARKER_PURGED entry when unmapping a purged volatile page; like
+  swap-out, it backs off when an anon-exclusive page may be pinned.
+- Make khugepaged and MADV_COLLAPSE skip PTE markers (other than
+  uffd-wp) at scan time, so that collapse does not try to swap in purged
+  markers.
 
+Cc: John Stultz <jstultz@google.com>
+Cc: Minchan Kim <minchan@kernel.org>
+Cc: Alexandre Marciano Gimenez <raging@google.com>
+Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
+---
+ include/linux/leafops.h   | 14 ++++++++++++++
+ include/linux/mm_inline.h |  5 +++--
+ include/linux/rmap.h      |  1 +
+ include/linux/swapops.h   | 18 +++++++++++++++++-
+ mm/khugepaged.c           | 17 +++++++++++++++++
+ mm/memory.c               |  5 +++++
+ mm/mprotect.c             |  6 ++++--
+ mm/rmap.c                 | 14 ++++++++++++++
+ 8 files changed, 75 insertions(+), 5 deletions(-)
+
+diff --git a/include/linux/leafops.h b/include/linux/leafops.h
+index 4c1476ae3234..1408c1086c71 100644
+--- a/include/linux/leafops.h
++++ b/include/linux/leafops.h
+@@ -464,6 +464,20 @@ static inline bool softleaf_is_guard_marker(softleaf_t entry)
+ 	return softleaf_to_marker(entry) & PTE_MARKER_GUARD;
+ }
+ 
++/**
++ * softleaf_is_purged_marker() - Is this leaf entry a purged marker?
++ * @entry: Leaf entry.
++ *
++ * Returns: true if the leaf entry is a purged marker, otherwise false.
++ */
++static inline bool softleaf_is_purged_marker(softleaf_t entry)
++{
++	if (!softleaf_is_marker(entry))
++		return false;
++
++	return softleaf_to_marker(entry) & PTE_MARKER_PURGED;
++}
++
+ /**
+  * softleaf_is_uffd_wp_marker() - Is this leaf entry a userfautlfd write protect
+  * marker?
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index 621c8653d8f7..f9ec2defc7b2 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -556,8 +556,9 @@ static inline pte_marker copy_pte_marker(
+ 		softleaf_t entry, struct vm_area_struct *dst_vma)
+ {
+ 	const pte_marker srcm = softleaf_to_marker(entry);
+-	/* Always copy error entries. */
+-	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD);
++	/* Always copy error and purged entries. */
++	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD |
++				  PTE_MARKER_PURGED);
+ 
+ 	/* Only copy PTE markers if UFFD register matches. */
+ 	if ((srcm & PTE_MARKER_UFFD_WP) && userfaultfd_wp(dst_vma))
+diff --git a/include/linux/rmap.h b/include/linux/rmap.h
+index 0b332770abee..88b69a2dce96 100644
+--- a/include/linux/rmap.h
++++ b/include/linux/rmap.h
+@@ -102,6 +102,7 @@ enum ttu_flags {
+ 					 * do a final flush if necessary */
+ 	TTU_RMAP_LOCKED		= 0x80,	/* do not grab rmap lock:
+ 					 * caller holds it */
++	TTU_PURGE		= 0x100, /* convert pte to purged marker entry */
+ };
+ 
+ #ifdef CONFIG_MMU
+diff --git a/include/linux/swapops.h b/include/linux/swapops.h
+index e7d0d529f3e0..1aa2baaed49e 100644
+--- a/include/linux/swapops.h
++++ b/include/linux/swapops.h
+@@ -298,7 +298,13 @@ typedef unsigned long pte_marker;
+  * PROT_NONE, rather than if they were a memory hole or equivalent.
+  */
+ #define  PTE_MARKER_GUARD			BIT(2)
+-#define  PTE_MARKER_MASK			(BIT(3) - 1)
++/*
++ * Indicates that a volatile anonymous page mapped by this PTE was purged
++ * under memory pressure. MADV_NONVOLATILE clears it and reports the purge;
++ * see handle_pte_marker() for faults before MADV_NONVOLATILE.
++ */
++#define  PTE_MARKER_PURGED			BIT(3)
++#define  PTE_MARKER_MASK			(BIT(4) - 1)
+ 
+ static inline swp_entry_t make_pte_marker_entry(pte_marker marker)
+ {
+@@ -320,6 +326,16 @@ static inline swp_entry_t make_guard_swp_entry(void)
+ 	return make_pte_marker_entry(PTE_MARKER_GUARD);
+ }
+ 
++static inline swp_entry_t make_purged_swp_entry(void)
++{
++	return make_pte_marker_entry(PTE_MARKER_PURGED);
++}
++
++static inline pte_t make_purged_entry(void)
++{
++	return make_pte_marker(PTE_MARKER_PURGED);
++}
++
+ struct page_vma_mapped_walk;
+ 
+ #ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 11ff98d55c76..24cb60230746 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1200,6 +1200,14 @@ static enum scan_result __collapse_huge_page_swapin(struct mm_struct *mm,
+ 		    pte_present(vmf.orig_pte))
+ 			continue;
+ 
++		/* Installed since the scan, see collapse_scan_pmd(). */
++		if (pte_is_marker(vmf.orig_pte)) {
++			pte_unmap(pte);
++			mmap_read_unlock(mm);
++			result = SCAN_PTE_NON_PRESENT;
++			goto out;
++		}
++
+ 		/*
+ 		 * TODO: Support swapin without leading to further mTHP
+ 		 * collapses. Currently bringing in new pages via swapin may
+@@ -1667,6 +1675,15 @@ static enum scan_result collapse_scan_pmd(struct mm_struct *mm,
+ 			continue;
+ 		}
+ 		if (!pte_present(pteval)) {
++			/*
++			 * Markers such as purged or guard markers do not map a
++			 * page that could be swapped in; faulting on them only
++			 * raises a signal. uffd-wp markers are handled below.
++			 */
++			if (pte_is_marker(pteval) && !pte_is_uffd_wp_marker(pteval)) {
++				result = SCAN_PTE_NON_PRESENT;
++				goto out_unmap;
++			}
+ 			if (++unmapped > max_ptes_swap) {
+ 				result = SCAN_EXCEED_SWAP_PTE;
+ 				count_collapse_event(HPAGE_PMD_ORDER, THP_SCAN_EXCEED_SWAP_PTE,
+diff --git a/mm/memory.c b/mm/memory.c
+index 8b0c2c735d3d..eecb84bf76a6 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1919,6 +1919,8 @@ static inline int zap_nonpresent_ptes(struct mmu_gather *tlb,
+ 		 */
+ 		if (!zap_drop_markers(details))
+ 			return 1;
++	} else if (softleaf_is_purged_marker(entry)) {
++		/* Unlike guard markers, purged markers are always dropped. */
+ 	} else if (softleaf_is_hwpoison(entry) ||
+ 		   softleaf_is_poison_marker(entry)) {
+ 		if (!should_zap_cows(details))
+@@ -4736,6 +4738,9 @@ static vm_fault_t handle_pte_marker(struct vm_fault *vmf)
+ 	if (marker & PTE_MARKER_GUARD)
+ 		return VM_FAULT_SIGSEGV;
+ 
++	if (marker & PTE_MARKER_PURGED)
++		return VM_FAULT_SIGBUS;
++
+ 	if (softleaf_is_uffd_wp_marker(entry))
+ 		return pte_marker_handle_uffd_wp(vmf);
+ 
+diff --git a/mm/mprotect.c b/mm/mprotect.c
+index 2888ee638d87..7e725c9ce215 100644
+--- a/mm/mprotect.c
++++ b/mm/mprotect.c
+@@ -247,10 +247,12 @@ static long change_softleaf_pte(struct vm_area_struct *vma,
+ 		/*
+ 		 * Ignore error swap entries unconditionally,
+ 		 * because any access should sigbus/sigsegv
+-		 * anyway.
++		 * anyway.  Purged markers carry no protection
++		 * information.
+ 		 */
+ 		if (softleaf_is_poison_marker(entry) ||
+-		    softleaf_is_guard_marker(entry))
++		    softleaf_is_guard_marker(entry) ||
++		    softleaf_is_purged_marker(entry))
+ 			return 0;
+ 		/*
+ 		 * If this is uffd-wp pte marker and we'd like
+diff --git a/mm/rmap.c b/mm/rmap.c
+index d1819fd69938..a3273a9a7d22 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -2359,6 +2359,20 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+ 			pteval = swp_entry_to_pte(make_hwpoison_entry(page));
+ 			dec_mm_counter(mm, mm_counter(folio));
+ 			set_pte_at(mm, address, pvmw.pte, pteval);
++		} else if (flags & TTU_PURGE) {
++			/*
++			 * Like swap-out, back off if the page may be pinned.
++			 * See folio_try_share_anon_rmap(): clear PTE first.
++			 */
++			if (PageAnonExclusive(page) &&
++			    folio_try_share_anon_rmap_pte(folio, page)) {
++				set_ptes(mm, address, pvmw.pte, pteval, nr_pages);
++				goto walk_abort;
++			}
++			pteval = make_purged_entry();
++			dec_mm_counter(mm, mm_counter(folio));
++			set_pte_at(mm, address, pvmw.pte, pteval);
++
+ 		} else if (likely(pte_present(pteval)) && pte_unused(pteval) &&
+ 			   !userfaultfd_armed(vma)) {
+ 			/*
+-- 
+2.56.1.839.g22a8290db9-goog
 
 
