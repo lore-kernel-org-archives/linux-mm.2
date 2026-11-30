@@ -1,149 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C17C606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 19:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6E2A606A331
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 19:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5HZM5sr
+	dkim=pass (2048-bit key) header.d=soleen.com header.i=@soleen.com header.a=rsa-sha256 header.s=google header.b=ITZYLvLT
 Received: by kanga.kvack.org (Postfix)
-	id B3A826B05B3; Mon, 30 Nov 2026 14:55:38 -0500 (EST)
+	id D3B4D6B05B0; Mon, 30 Nov 2026 14:57:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AEC666B05B4; Mon, 30 Nov 2026 14:55:38 -0500 (EST)
+	id CEC8D6B05B1; Mon, 30 Nov 2026 14:57:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9DA1E6B05B5; Mon, 30 Nov 2026 14:55:38 -0500 (EST)
+	id C030A6B05B2; Mon, 30 Nov 2026 14:57:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6A6306B05B3
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:55:38 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E3993140BF2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:55:37 +0000 (UTC)
-X-FDA: 85492840314.18.7DC838D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id CDAFB14000E
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:55:35 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z5HZM5sr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of luto@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=luto@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 4B3916B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:57:49 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id DDBC7A8A28
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:57:48 +0000 (UTC)
+X-FDA: 85492845816.04.3B683AF
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 2578240002
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:57:47 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=soleen.com header.s=google header.b=ITZYLvLT;
+	dmarc=pass (policy=reject) header.from=soleen.com;
+	spf=pass (imf04.hostedemail.com: domain of pasha.tatashin@soleen.com designates 209.85.128.180 as permitted sender) smtp.mailfrom=pasha.tatashin@soleen.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796068535;
-	b=BCqnXbw9nQa1GzlLHJWBci/di5VW6nlwiRPaBMYQ2QGKWlCghsAUmEbTDxqD+RYlaVOX4n
-	w1ZtQliFHtUGrs9Lzim+JmwsykYsu0PImMHiK0ePZzVvB4JNzGCfRK6oMNv9NObNywTjAj
-	q/hgjIQ9hdgBQ/gfkVj5Bic0CTgWdKk=
+	t=1796068667;
+	b=rMGQOFzzh+v385X3DKJHeJqAqNMeGrWdpVhjdeF7p1uUf0fHMhlZ/aB7ILoTxoiiArDhau
+	T7VNUIlYEzgqbD2+O7IikahVRyp7vKpzBOfbp1/D9Ir5ig083NeHBpDahJ0oL5TWRzs/YY
+	5PbMkQ7804mZBnSxkdjhiAeDIYCIn0k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796068535;
+	s=arc-20220608; t=1796068667;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Qu/wVtWpC1CEdcVxKVjjndxyL4cw1R1nnw4XOvvo4FI=;
-	b=53f/lyRD/Aeakge2p10bqYEOQ+cw54tc7RnZgdhH64CMpSP/lsMDDA0BK6Eew9jTA+u/+D
-	JdbMIzvXmE8UFiuv3AKA1kegrw8UCZJW9JmryZcOTFXZ8FQKefsBrIhVxc2uT2PaDmy/S4
-	+A+IWrSP/gZyxN0ASb+JQPOxOynhD1s=
+	 message-id:message-id:to:to:cc:mime-version:mime-version:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Y9p5r9gXYZMiq8dC4s4XX0VupCtKHljZzkUKsKxNTac=;
+	b=XCwn/RGRMoheap/mQT+mfnlN7WXMUwUY5Yc22Ph8yBjAHy0c9euPKMETQWHfPNx8AROP4F
+	Zgw510cvZUV3V0OWFJ8xsocAWNgt1hxQfwgwaBb7WEJ8TNmiCI+ZUb84cFq3NU0Uw1PM/w
+	a1aNLYNT5DO4TIHPDctFz1oTGuH/5Fk=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Z5HZM5sr;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of luto@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=luto@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D10E062068;
-	Mon, 30 Nov 2026 19:55:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F541F008A0;
-	Mon, 30 Nov 2026 19:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068534;
-	bh=Qu/wVtWpC1CEdcVxKVjjndxyL4cw1R1nnw4XOvvo4FI=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Z5HZM5sr/GTkl/qc6M5pvTu7Bq7+8BjHkHHXUhro6xv1lFMtbsHY1m1zeFP8/xcMa
-	 OaCDVTIS6N50nWdHKujuEO1Qq82mXwZWnEIPaURUi8KcMjsnZEquk1bGGbI4tWO7w4
-	 7H5sqLEVpt6UqPJj4pmtIlmLtc7oy/alavVUN8aiR0Krd/ACY/KK3qyUeXdqiedHE9
-	 o/0118BIfYVtdKYecXYWSDR88biFd732/k6sonjt2G/AARSLdMJ8TgPWRThCVh2Fp+
-	 xhwMZKRBhJCOO7juZKsQySqXSEG58IbkA4COg1VZRsjajwIKwGQexm2nvbf1+RW6m5
-	 GQoAEnTbiXAdw==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 9776AF40068;
-	Mon, 30 Nov 2026 14:55:31 -0500 (EST)
-Received: from phl-imap-02 ([10.202.2.81])
-  by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 14:55:31 -0500
-X-ME-Sender: <xms:s9QNa6K61SSwKKbYyIu3gLxvrXvo6cJsfqpuQZo-PZYCwyO7Kr4Nyw>
-    <xme:s9QNa8_WlBnjttyzBWM0i44WIhVzopF-K9NhfpINSf3Yol_zd80zUbzzv_3nzyLih
-    wqufZHvU4r0miLpFw6Apf_svNZCuFqlXo1yZEmob1EvbMNNI8wztCYB>
-X-ME-Proxy-Cause: dmFkZTF+xr7Lnnzq97lxKUIW522mMatso0FPJw04e1BuJCHEkrRqtly2yoj5qrNJP8Hapj
-    WFJatagP98XoLosG3vjnYdUlIPaa5wcrWxRQ2qZumdyG272AQGwNrdzSaYF5WVJloV+nva
-    S8Edp6fFzVcTqEsHe6FyyKjr5uMh/hAt1DhFFcumndlfhtCs94oxkcSVZZDDiz5yxq9IzX
-    QdWUjMzvTqTHo7bPNXFPj4pMD2ZXM35oLhh4Kx04BvQjSZADR+lKXf8+cEgw8WqdwnuS/3
-    j3dyWUQ7RYAoG3lS+YxeMorItzwdSmICDuLNuSZ6AsGNNRGpKMr1weBQi/dhMgTuWGDwO+
-    J84XBBwhoRgmpOU16srzCoYipSmxunjjuEd1l41cEZrtGp0pIdk72CrspYWofrduyUBY01
-    SkQCC4Jckcizj0eOS0tfXowHN1EdEfXMMX+n9Xf1565YazjUkRxAHwqVivHeQH6cajp/aF
-    RttFQy4fjVzfMXVgCgzalsZfmBGcc0xPyDKxEgpq788vnpSiutcDxHt3b8E1vON8jhr6ll
-    GGRWv3pNcADudW0oslncj6aPrlHXPYtGLvS/7imgmrlNo8c1aje9NIGVYUl0GVtuLsBJWv
-    YjF6Sz2RIb4TbVjhbvZV7zd1ghxVNBm4W3y9lBAgnCe4H9xALGKynGebRdqw
-X-ME-Proxy: <xmx:s9QNa1s-oDIE845Jr2TLXj96GrqVpOzVFRK1Cl8LJtyru22p0hYXzg>
-    <xmx:s9QNa05RjPsR2knT4AaSenJbLQJVjJRwA7z-Q2E2TD6QEEN0xvs1hQ>
-    <xmx:s9QNaxnp4ZFJC8_QM8UEFPw-Y1qi9pkHZNnrg3EMoBnZ2_kk4KsM1g>
-    <xmx:s9QNa7epWBYj-lelRK8G9sZo6NZ7-UgE4MHU7kWAA8cuTkVuUtCtNQ>
-    <xmx:s9QNa3Q8qZeJpDqtd7USXf8hiYHG-VyrOb7k6Kn1YEdU7WATwLbUZxGj>
-Feedback-ID: ieff94742:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 6BDD3700065; Mon, 30 Nov 2026 14:55:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	imf04.hostedemail.com;
+	dkim=pass header.d=soleen.com header.s=google header.b=ITZYLvLT;
+	dmarc=pass (policy=reject) header.from=soleen.com;
+	spf=pass (imf04.hostedemail.com: domain of pasha.tatashin@soleen.com designates 209.85.128.180 as permitted sender) smtp.mailfrom=pasha.tatashin@soleen.com
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4e04eda5aso80282487b3.1
+        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:57:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=soleen.com; s=google; t=1796068666; x=1796673466; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y9p5r9gXYZMiq8dC4s4XX0VupCtKHljZzkUKsKxNTac=;
+        b=ITZYLvLTdbAN4l7tF1DSrSMdfyc2my7C6wfPYM+nnrA/oJWSTph87j9xebvxRZ0R7q
+         qCkgLGJPMwPouRWKLd3T0nCBLQCmVuCBy0g5CUXZRL5rx7TuWCC1rNp+Q2/kzHtkzIZm
+         h4JmCzFCkvH/7zlF8kcl266iCg1YLKheUN+x4P1T+Nj07S8Id20SaaGSm7xSx7ZY7RLk
+         mIRhvUDSoVpiT+y44ZSTZHD5Pz7wjn+pfCl2eHLxu1e7shSpYMUub8GDefI7YNt70bz4
+         NolRg55Ce+e2az9gWREtZCjMfO/maH1cA9PpSzubKIRt2aoVVM950bTd65/aKkgPnh6W
+         70NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796068666; x=1796673466;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Y9p5r9gXYZMiq8dC4s4XX0VupCtKHljZzkUKsKxNTac=;
+        b=1UWfuyPfd2tS6y5REl8vmst2L4+fG4cuNHrzxpy/8HUnVRUn+DHhjCff0Xec3lylO+
+         eQ7rwpISGIPrw0FDyF69mX1njKGpxrStCGdpduTOrL9JuzsBECvIu54Tyvep8Xcq6IxB
+         /MBZCiX9EOZxzAR7ByAiQgb4ED+T6ZvisCIEmI4vUqFBDnzGdqQD8JMVFTZ88i435VDG
+         0G261gM+PwTBqOSvjScC2lCcamRwxhXxx3iEPm94zFf7grZGDTTlrxb7uZDfAHeb74K9
+         IGnsZKpSZ3HHSKZk6klHUSwQ8A5xIK9PDhZzMagSseB1X20Gk3jJkYGHgDkafQzx0LOk
+         gJ+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEv92DJgBhSLIrd/DTM4oEaUEUNcSrCwmBvBrIoIv34NmxZDoV9QZxwcP1OUyG52BsBKlRAN2oobw==@kvack.org
+X-Gm-Message-State: APuU4Z+EJXCNYDpaAUcmMjn2yp1p7p+NlMCgRj5gLhzLP25kCBbiWvi3
+	fHZekCu3w3oNmubcOCqvx81KF3+u9+KM7x3/nx7KXBHf+t3mOKWgEueZBHTKkwv8LWg=
+X-Gm-Gg: AZFdTZcWdv2qNUxLBbnxwm2WIrbe58Hb7G4cAG/5nIrzskXRmUg/dE1U31jwC3dYGPn
+	SvgVGyR4UfIFRKcQhclaXg8L9VXyfstVvf70b79XfHuWiBc2QX09L3aBFaFH/lFp1QqoRJHEv+W
+	sAWIxNiJ76bE6rOk+Pe3Ql0q5gcLmq08dLOX6JJj7xwMo2yN4kP1Ls1VNIysUnurJ0SSq8PgD6f
+	ZOppxaqNA354sbbYjBCTVrMXHpfX+RHuWg7iaTN2TlOjcOoERC1sSenZW/rwmHXwfpkQb1uOG+o
+	8VMVfmrl9dMbvCu30c+OwdY1VLf9jQJXxJ8K4ohL4F2V6LHezryWeCegvApVbpY1Svtnp5Ko+yu
+	KWjF5esF4WWtQC80JPb1Q22VBUBKqT5CqzyiZGkhh7ig7Q1dSi8XFeNGFdX4yFa6h2n94ixOwav
+	1xnfIFAC+lEnx37hAp3/4A8PSb6xJwxdW28PYLZ6AQ/WBKVPRUl9ioSdognC+wVGpJpKsDEspgA
+	jj9QQHqe4qbAQ82Xgkh4TZk9abVH0mXDwEwv+cJu/UlnWV9/YtczWYDVR2VqTEVVSB6EYSdNcVB
+	a3audhieDlZDAFgZ7mZSYl3jRxV/JFbZ0ASnU7MzDeFX4We9ep3T7m4nJrVTMd72o4WifJ1f6nt
+	sUyYEnttdilYfNhTwOLKhp5nh13c90zeR/fstYqJiwBsfuBIttxcz
+X-Received: by 2002:a05:690e:134a:b0:67e:64ae:90be with SMTP id 956f58d0204a3-67e64ae970dmr7566059d50.66.1796068666018;
+        Mon, 30 Nov 2026 11:57:46 -0800 (PST)
+Received: from soleen.c.googlers.com.com (57.233.150.34.bc.googleusercontent.com. [34.150.233.57])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df31fa545sm15766501d50.2.2026.11.30.11.57.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 11:57:45 -0800 (PST)
+From: Pasha Tatashin <pasha.tatashin@soleen.com>
+To: rppt@kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	pasha.tatashin@soleen.com,
+	dmatlack@google.com,
+	kexec@lists.infradead.org,
+	pratyush@kernel.org
+Subject: [PATCH] MAINTAINERS: add irc channel for live update and kexec
+Date: Mon, 30 Nov 2026 14:57:43 -0500
+Message-ID: <20261130195743.2953832-1-pasha.tatashin@soleen.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: Ag4FU-lxcIVg
-Date: Mon, 30 Nov 2026 11:55:11 -0800
-From: "Andy Lutomirski" <luto@kernel.org>
-To: "Valentin Schneider" <vschneid@redhat.com>,
- "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>,
- linux-mm@kvack.org, "the arch/x86 maintainers" <x86@kernel.org>
-Cc: "Thomas Gleixner" <tglx@linutronix.de>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Josh Poimboeuf" <jpoimboe@kernel.org>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Arnd Bergmann" <arnd@arndb.de>,
- "Frederic Weisbecker" <frederic@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, "Jason Baron" <jbaron@akamai.com>,
- "Steven Rostedt" <rostedt@goodmis.org>, "Ard Biesheuvel" <ardb@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>,
- "David S. Miller" <davem@davemloft.net>,
- "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
- "Joel Fernandes" <joelagnelf@nvidia.com>,
- "Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun.feng@gmail.com>,
- "Uladzislau Rezki" <urezki@gmail.com>,
- "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,
- "Mel Gorman" <mgorman@suse.de>, "Andrew Morton" <akpm@linux-foundation.org>,
- "Masahiro Yamada" <masahiroy@kernel.org>, "Han Shen" <shenhan@google.com>,
- "Rik van Riel" <riel@surriel.com>, "Jann Horn" <jannh@google.com>,
- "Dan Carpenter" <dan.carpenter@linaro.org>,
- "Oleg Nesterov" <oleg@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>,
- "Clark Williams" <williams@redhat.com>, "Tomas Glozar" <tglozar@redhat.com>,
- "Yair Podemsky" <ypodemsk@redhat.com>,
- "Marcelo Tosatti" <mtosatti@redhat.com>, "Daniel Wagner" <dwagner@suse.de>,
- "Petr Tesarik" <ptesarik@suse.com>,
- "Shrikanth Hegde" <sshegde@linux.ibm.com>,
- "Dan Beimborn" <Dan.Beimborn@qube-rt.com>,
- "Pak Hung Vincent Chiu" <pak-hung.chiu@qube-rt.com>
-Message-Id: <0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
-In-Reply-To: <20261127201221.434876-1-vschneid@redhat.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
-Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: CDAFB14000E
-X-Stat-Signature: gcziwmdamcfct9fpjao1ajsapu6mf95h
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 2578240002
 X-Rspam-User:
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796068535-869947
-X-HE-Meta: U2FsdGVkX18rlhhLF7sal+GltlOeIweLqxz4FlpXdjRX1cUbokZL2X/tv4xblumPxwCf+x6Hl/AxetbOFQBHtr/TMjLIcM29fBsbc1mBpKTgfaZN0MdQQbUKQSUnDg83qKsPg0t2r1oAa7SuSAfxVQxmFafEkrmzkXQzhPmBQKQ9KpeDEORHAMg8P1kkuu/1a3KcCq9J88cM3kOmXR/zDdGh7ZFccI7FxEEvaMM3rQz40VyBPrjEp6Pd5OVO8m6WzFg0edUQaHEO3OfMZXH8GAO0RNmG7jbzBeqL4rYviH7Jw95i9z0QE9t0V5MOOUDpAR2Aak3W0t79ejI1p1nEOLPoHg98esnfkEu9JTKSGWCRJMzoUPJ4G8QCQ3Md5IUp8KST71X8ELvIyL3jsab69CK4QP78eduD3xfQkpvT2YszEQGd120ARknrkkNbjuBKjctIPWql+JhllGtOPzYPs3PEYwZv69pFiaKZyxDB6uGZUbBrd2mWcBs7TdnkTzy/PtpWsWyoD37Q1APZKm7L0e+WXiM/trMfqYU9EQowP/7a9J14nG0VTL2XpVZ5wAstef/zH1oUG/UPxRwdSY5U2oeGHm5bvxkWZJolCapjq5HAAy6RSkym2wJw0+eKSjyrfzgArFv9O3gqr2RsDxWAoIO737LB3CXmow4DbvRo4Gda6UgBjgobpdKcSOkrVzORgJCfW3DuCa6E2g4JmIF/o+4eB1BeXG0RAR+l6I26yZ+cNqAk9rf++pKgv0REIp56+XUvgCljUabkT1OJDPRJGJoqwHfrit0jW/DZhUkG77IZTDFD1lVc23ZOMW+ZZm5ZTMBR/YzZN1ap1Ql5oShtDfAD2UhfuEKU6Z05XFQetPsZoBcOD/VBNB0gTUf8w/+figxsg0VtsQTlND5Y3+akOudZ1lVF1rZuA/Ah5lMbLv0JMYu2Qm5t8kAHA7ItmUpqU/mvBeLvItsJXO4VjDs
- rIjaaqWw
- 0sZVry1iGkOWn+M9Bx0DzckCniZMzGEUa35TSA0tWd0O3rBRV8v1fuSU9xU+TrLUAWjBJ0Jsu5GMVk61Nl0dfJJQ1HWGNpyYvgcJ+H+zRELqHg93Ibd4qEies97s6//5zDiedazwSc2LjsTTB2jax2bF9SUPfGy0m3nBuTLTCvNtPrDSR/1AzJJagCZZtT0PZYxfjNrbIe4UNtXS/3HuG3dpge+tgBTqNPKgmUpt8G8iy4rTaOXem2Cr5cyC/tSdcQTl3ANbOz4HkX0143MKCIN2PCDpfaR8LO4BP8YusCR5L0sX+xf9F4Dn3d2yBUb2ZCoOs7b/K7ctE62yAB2IL6pZ4kXq971xx0Z8z/Qz1DFX/RYYkblOn1lWuCr97lA/4XXBCtOxOBvO5rWh2pTQdmVtiAlsMt5ogDij0sE2O8cH1SesbUOl2SMwPfqTwALVEjOJl5DvSI9Z+bm/3seA8wyXSqYl6Afk4WxVNDrs2puoHCEyKgp/Sy3cGp5c2MY/PPD04TnxM1rk5z1Ug5QTT+A+VekbAH6ZY/zc2
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 1tgqygb6j9ayhztqy9xrqzxobgsdxsfx
+X-HE-Tag: 1796068666-671500
+X-HE-Meta: U2FsdGVkX1/riNTaukSWgFBSvXLNonCmr8MYRldIJMg2ydhHe/iEhDDfXVbcpIYRtib8iHoujjx3NRgYHuOOjr61L2GnUUobhwoho0AtnC3ESy+NHbQ2IMvsAJGMeRkTQ8Ny1AOpqmPwTj9aKF366XJZSmwX9NdoRzo2ValRQnqY2xdt21cnNJZecdOi9DzD0zhhWid5IJtbWAAL8Zm8Jx9hZwND9ptdFacxX+BjaEMz37N+gclSpcFYOsSHIy14mnmWYWJjfHqS/+jg5JvGPe1C4opqZ7C7yREfthaVYDuTxVaQw4YCA2NZk+W8tLAnK/nTcT+ltpmVqLU7T6z87YeDV5veMoSinlhGsSXvhB1KMx8i+E+WUO4oGCFDoZXhC9E8GM/B8KWbB7xx1dqJQbhn25ydb9Bv+ntT74cwWZRfODtO8dSTTiogBtQIUwTzcCWCktN1vlvbj14szr/JkD4a8jvYfqamyyoignyM4EJPHypGzJub/cE3nFZohEwrk5IMmSEtD+EuV1V/C/hVUfsFZs8G6S1itBNJ4Ja2FGYOR7TdhbwXovxnudVYmI2OFcqhIYrXJpy/1yZnV77hiDHyfV7umWljQU57oTtWHS0GK60uAUWufKeQpHN1CAf52eEbdFkgosvYJcHE0YCuRn8GFDchOu3iXGqEj7wkLT73S/SSCiVvyvTyn4JpyaP+yPYyFDkNJedh04kyn+MV/r6M1gHwAFeOFcm9utkCJYt8jThArNkEVOQa+fshEiwRx4uQR/wGjhfAsaC6KDKbLmUP/DAGnIKzzCA7dbCa1WUS0X/q9doyG4Hdcf13Ca8uMqANKd6lORI+EXPegq/pZWVhgf+pK1UCqZ9Kc1Crf4Fuuk5Bv8Qcf33LD2q8wFqy83nYVUcEbYJeTGOTo7mUrHUFDMxC/jhVMj4yLgeIQbV5+sVTe6FobZAxvQogeKZPfk44DZvBZKtJG7xzM/v
+ zaq14h0h
+ LbTUQuMhwEI/WPt4oygtO9y92JO3jxxNlIaHwf/goZduu6MkjDDXol27VQXIZEXE3R75PMtQpaC6Z2BulC6SgMb+ZTrg9o6lAmfl3paUNfREwlTfIohxtzcyLGabVKPSxjaJTO7RdilLHeMjtwa+VkAH2xRpSx/Sh+jHfr4DecK8JvfYarqr5XYlo2WLFCt8ATjK+7Q9DD6+x8iEXzEdFHfp8plhiCxRdEDMqNNHlSZIoAQHv9Bxv0AZChb35yQ5OPAa+a6akG6utuy7gqMcFKx8O6JNO4h+2v9P7AWL4O0GcDEbuo7faPQo2Pt9TjM6SuVaA7kNFuTenEGDo1nIKE7B3PjayARcsRBJbn2za7wVk8MAq7nEYM+7nN+tKxsiobG1aDMYe1FX8kFbpsgR9Dv4/jONWHMFctCrXmy4WwO+hAn/8BtGA4vwni3pNLwJ7560Qaxerz/1pFh47kmh/R5cKoQGWF7UAEJDSj5Xr8ImGhDlvZ14WQ4JQ8BX9/iCFnGVTqRGlgWPa/Ihs2EYyUvmaxxdhljR87AiCYd8MeAqLl11vfMQtfZ6qx0d7oyvSvBfeBW594Tg4Nmle8fPfMjMKLCb0wQn6QSqXY+AuxLe+QfQQDTfTk71JO4gQpvNzEsChGAA65CXSpMkYEG6cVjBjbDG6AHEETabVUBd91nHPgt8EA/ot14orf4avwFWvCfLs1vzqMv7tJxlmPEXi9hO/lpdfm48+ZF7vUBESxxBL/LR/Ve6S/+CercCVi9MoJMotK7Z8c+3EIK2fMXMI3gAzRA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,66 +125,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026, at 12:12 PM, Valentin Schneider wrote:
-> Christmas comes early this year, here's v10!
->
+Add the #liveupdate irc channel (irc://irc.oftc.net/liveupdate) to the
+MAINTAINERS entries for KDUMP, KEXEC, KHO, LIVE UPDATE, and PCI LIVE
+UPDATE.
 
-> Approach
-> ========
->
-> The heart of this series is the thought that while we cannot remove NOHZ_FULL
-> CPUs from the list of CPUs targeted by these IPIs, they may not have to execute
-> the callbacks immediately. Anything that only affects kernelspace can wait
-> until the next user->kernel transition, providing it can be executed "early
-> enough" in the entry code as a postponed operation.
+This came out of a discussion at the Live Update upstream meeting to
+help sync the Live Update roadmap.
 
-So I had a thought a while ago that I called "exact CT" (exact connection tracing).  Basically the idea was to promote CT from a sort-of-specialized realtime/nohz feature to a core part of the entry and exit path.  I probably sent some emails about it.  The complexity (aside from rearranging a bunch of code) sort of boils down to needing a kind of unfortunate full barrier, and it goes like this:
+Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
+---
+ MAINTAINERS | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-transition to user mode / quiescent:
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 1572f6c905aa..61d85c2a7831 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14418,6 +14418,7 @@ M:	Pratyush Yadav <pratyush@kernel.org>
+ R:	Dave Young <ruirui.yang@linux.dev>
+ L:	kexec@lists.infradead.org
+ S:	Maintained
++C:	irc://irc.oftc.net/liveupdate
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+ F:	Documentation/admin-guide/kdump/
+ F:	fs/proc/vmcore.c
+@@ -14764,6 +14765,7 @@ M:	Pasha Tatashin <pasha.tatashin@soleen.com>
+ M:	Pratyush Yadav <pratyush@kernel.org>
+ L:	kexec@lists.infradead.org
+ W:	http://kernel.org/pub/linux/utils/kernel/kexec/
++C:	irc://irc.oftc.net/liveupdate
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+ F:	include/linux/kexec.h
+ F:	include/uapi/linux/kexec.h
+@@ -14777,6 +14779,7 @@ R:	Alexander Graf <graf@amazon.com>
+ L:	kexec@lists.infradead.org
+ L:	linux-mm@kvack.org
+ S:	Maintained
++C:	irc://irc.oftc.net/liveupdate
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+ F:	Documentation/admin-guide/mm/kho.rst
+ F:	Documentation/core-api/kho/*
+@@ -15522,6 +15525,7 @@ M:	Pratyush Yadav <pratyush@kernel.org>
+ L:	kexec@lists.infradead.org
+ L:	linux-kernel@vger.kernel.org
+ S:	Maintained
++C:	irc://irc.oftc.net/liveupdate
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+ F:	Documentation/core-api/liveupdate.rst
+ F:	Documentation/mm/memfd_preservation.rst
+@@ -21553,6 +21557,7 @@ R:	Pratyush Yadav <pratyush@kernel.org>
+ L:	kexec@lists.infradead.org
+ L:	linux-pci@vger.kernel.org
+ S:	Maintained
++C:	irc://irc.oftc.net/liveupdate
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+ F:	Documentation/PCI/liveupdate.rst
+ F:	drivers/pci/liveupdate.c
+-- 
+2.56.1.839.g22a8290db9-goog
 
-we set a percpu [0] quiescent flag saying "I promise that I'm on my way to userspace [1], and I will not access problematic mappings or rely on RCU (or, with your idea) run deferred-pokable code until I transition back".  We need accesses that logically predate this to be logically synchronized with anything remote that reads this flag, so we make it a release.  No big deal, I think.
-
-transition back from user mode / quiescent:
-
-This one is far trickier.  We're going to clear the flag.  But a remote CPU needs to be able to observe that the flag is clear and therefore not IPI us, which (on every architecture I'm familiar) requires smp_mb() or the equivalent.
-
-So I think we clear the quiescent flag and then read the "did anything happen that we need to handle bit".  This could literally be a write, smp_mb(), read, or it could be a CAS (and I haven't really contemplated whether it needs to be a sequentially consistent CAS on architectures (not x86) where this is a real distinction).
-
-And here's why I'm bringing this up.  The unquiesce sequence is kind of expensive (tens of cycles! we used to care about this on syscall return!), but maybe it solves your problem too.  After all, a deferred TLB flush looks a lot like a deferred serializing operation, and those two look at least a little bit like a remote CPU relying on us being RCU-quiescent. (Okay, RCU really is different, since we probably want to increment a *count* of quiescence too, but I think this can be made to fit in.)
-
-And one thing I hate about the current context tracking is that it's sort of glued on and RCU-specific instead of being a real part of the entry/exit sequence.  But maybe it's actually time to change this.
-
-I call my idea "exact" context tracking specifically because I think this stuff should change:
-
-void noinstr __ct_user_enter(enum ctx_state state)
-{
-        struct context_tracking *ct = this_cpu_ptr(&context_tracking);
-        lockdep_assert_irqs_disabled();
-
-        /* Kernel threads aren't supposed to go to userspace */
-        WARN_ON_ONCE(!current->mm);
-
-        ^^^^^ excuse me, what is this doing here?
-
-        if (!context_tracking_recursion_enter())
-                return;
-
-       ^^^^^^ the x86 and generic code do not have recursion confusion any more
-
-        if (__ct_state() != state) {
-
-
-       ^^^^^ the state transition really should be a foregone conclusion
-
-                if (ct->active) {
-
-In the bad old days of the entry/exit code, we had lots of code paths that didn't really know the state that they were transitioning *from*.  These days we keep extremely careful track of exactly what's going on, but CT never got updated.
-
-
-I would be absolutely delighted to help review this if you write it :)
-
-
-[0] We have a weird tradition of actually using per-task flags on the current task for this kind of thing.  This particular use case might require either annoying remote acquisitions of the rq lock or actually using a percpu flag.
-
-[1] There's nothing wrong with aborting the transition as long as we still do the reverse transition.
 
