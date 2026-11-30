@@ -1,95 +1,180 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A8AE606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:54:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE506606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Obk/lsyK
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=coeG3mZT
 Received: by kanga.kvack.org (Postfix)
-	id C61306B05B8; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
+	id 16B696B05B9; Mon, 30 Nov 2026 13:57:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C38FE6B05B9; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
+	id 1428A6B05BA; Mon, 30 Nov 2026 13:57:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B75696B05BA; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
+	id 0315A6B05BB; Mon, 30 Nov 2026 13:57:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F27A6B05B8
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:54:34 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 22EF140BB4
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:54:34 +0000 (UTC)
-X-FDA: 85492686468.06.611F092
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 6AC5E40008
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:54:32 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Obk/lsyK";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796064872;
-	b=4xXkwdXgBj2UT0+B4qPrt7i/dDWj90nL6SmOZ4zLkAvKKzCciqyfyx9xXwjambSvGTRniM
-	Ff0IKsxJ7cLRb2tJ95OzqJt7P2hTg+AIwF3jDu1CbfM5qvwUpumW3Crt4LaOkpZTTzBu5x
-	qx4/MOpOQkr4/lOMOjUSjuOvlv2XENk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796064872;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D17D66B05B9
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:57:18 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 6DE07A8733
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:57:18 +0000 (UTC)
+X-FDA: 85492693356.12.2CA2821
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020102.outbound.protection.outlook.com [52.101.191.102])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 71408180011
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:57:15 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=selector1 header.b=coeG3mZT;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=none) header.from=efficios.com;
+	spf=pass (imf24.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 52.101.191.102 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796065035;
+	b=bmPlM/N0zdchQiITi48oUYz8FL32vWSq+E2t1oFpKLjVUEXIIESsArFkOROESm9tVRnpB4
+	g5Le24EH+lDQRJIxpgxF6uB5TmAtBAUpjWgwjCTI5fMVF/ytphW5MbFVNMFAq1B6HAvMY9
+	JIAKw/77ORxerz/b78PZJrxFjwV40jI=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796065035;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=k59q6gRaMz+akniVC33N1qqOVWU9l802w5K/iR5l9F8=;
-	b=wlRwcKAefMhCf1w8hYGw0wRmERRQ6ELpBZZzVulXYC9w63xvPdpjM+Ab1uMFTJVokgBUEA
-	mjX5n/MfbKhCk/vzzESTT6YBl1mLY5OPWRM/VYPslgNDVokJb8J7AOcQbzB5Ac/WXCptUk
-	kie55lU7aPxSNauvsJFzGOsVFLaj5oo=
-ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Obk/lsyK";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D84866021D;
-	Mon, 30 Nov 2026 18:54:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38D31F0089B;
-	Mon, 30 Nov 2026 18:54:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796064871;
-	bh=k59q6gRaMz+akniVC33N1qqOVWU9l802w5K/iR5l9F8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Obk/lsyKFDSm0iEB7cPgmnAK4xZD7sNLQnnitBUCqzlFq4K/ztyEFAlU1QkqG+5Bl
-	 +6x4AVUD2Iz756Fef5wBy9f3BkvLLGCPJ8exF8I1kLbG+3DIqKMSYDDn4G5LMusvkW
-	 SVIM+qCUHHmmKmq1+TlLDVlSsP2HWSLhYz7tIhNy/GUr1Dj4CNlNdsEXtwmNNPw2Dc
-	 UEeawKeEd/3CCLswyvzwgyl3qEwvG0XWQt+sHorEUV7C3jy2VsEJpEnew4zzUnD+Qh
-	 oz4RMvgXAjXtstF1xoNH/jQctmZ0t3rNfKXe5nvelGBY9mSxXoKcD3nO4Q0840VO0M
-	 hwUjCrmZ9vRdA==
-Message-ID: <sashiko-outbox-241883@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] mm/vmscan: don't give swap to an anon folio that
- nothing maps
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "David Hildenbrand" <david@kernel.org>
-Cc: "Michal Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Kairui
- Song" <kasong@tencent.com>, "Nhat Pham" <nphamcs@gmail.com>, "Usama Arif" <usama.arif@linux.dev>, "Hugh
- Dickins" <hughd@google.com>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org
-In-Reply-To: <20261130182755.666042-5-shakeel.butt@linux.dev>
-References: <20261130182755.666042-1-shakeel.butt@linux.dev>
- <20261130182755.666042-5-shakeel.butt@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 18:54:30 +0000
-X-Rspamd-Queue-Id: 6AC5E40008
-X-Stat-Signature: 5jdfuc1y8tqdnfmg5x7qkssban9dfmod
+	bh=HQBZJ8np7+BzNhq4esyq/RMrqH30h8W2TABYPS5jE/k=;
+	b=nTeMiQ6WXdX/kOIdgVqREkcKxVY5765mNx7kDrdnPD8WBaY5dC/SqKC4bfQ9MfxNIlyUG0
+	RK9GX8fiAT2+vpOQxeBT4VCB7lp0BVLL50h2AiTVh0oKpfrKNGVTFtVFsx08vVtx2JnppL
+	u4v6+eiqMr8tdzGpTFdi3r6ot+uwlHk=
+ARC-Authentication-Results: i=2;
+	imf24.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=selector1 header.b=coeG3mZT;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=none) header.from=efficios.com;
+	spf=pass (imf24.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 52.101.191.102 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r6HPXtiPUOcAHvjx/EKM/m+vtabr/lrqAc+TKukJ27gN/hrUKAMq29NJg7vKBDnHSDi97mQaaBjPsvP8KYr5nUA1edl72G6s16hI9JoMr6Y5gh0bDcNVlEMRHzLj1k1tzitazmYPJIKYM9t0uEEa4htr8UPS11635mCsKe019Q3vg0M3F5rJ3W5oJl4CkUbpMYLFSJ/cgUleB8nkIzty6dZITAa4EcMhWYaIcA35YzP504JfqBX4ZkGHRtDhGkIHjxukV5Gv/jZYmqGijKNZHHl/t5jAA9/RqBDl6EK+ZEz6jeu0J7ibSytN/b/P++eP07XvBUmTyQOX5r1NNFm/eQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HQBZJ8np7+BzNhq4esyq/RMrqH30h8W2TABYPS5jE/k=;
+ b=MWCyf83L4QBJLv24Vbx20/nvRGSwHrHRgd3Qbp0ds5B8GMj2y5Gh/c7EVW28v3mK9cK+qPjeb6ATpBJXh8LsD12NkAAu71ARCncUjlMEALcuCt4vDL2dx3lYSKnEYvUJJcICCaeQf1rtNsvbreWFtyzzg4cfhrVNA8yLG2yYd0Ov3o81k9PWGrxtpoueQgTEchRS1L8GDe2z2+PladWcLPqsFE0D7HIrtm8Jc3FPjwl5Y8U3T8Kac6FvqcDL4PtnRGnKawt0B5UlUrVFx/iXK3yXQZ/zpPuVjg0BvydPlynTEzzcOmaY6L+mTGylHG0gUFspEO449YIAx+IAvRJbQA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HQBZJ8np7+BzNhq4esyq/RMrqH30h8W2TABYPS5jE/k=;
+ b=coeG3mZTo77pMUY3PIWHfjY58XYbunTYK4yO4PArZfMbmZtRtma1w4geP7rY/rWV750q4uh5Oe+qo/Bsn8DiONoX30k1hqTYIHc8GxtbTUqngiHVoP56qesPobBDD3kj/65qm65q+HtS4J5Mk1AyqS4m4AE8yn0EJvQipNY0ibtdErVMvaWccHCUw6A17XpdIUoB6r3Aq9Mbf2JJrUeFuvvdQO0gSPABwC+ss2v4FdsnrqjnKjPH2fS1N2kyC/i918wgim8wydpILSQEBCX+OwyVY2i+jEQ1D6A/a3Lxc1TIec0fsfEcJ7WpDr3Zc0b6H5Iit78m7yx5JFKGfZJCww==
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YQ1PR01MB447994.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c00:10e::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 18:57:10 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 18:57:10 +0000
+Message-ID: <e2238131-dc9f-4799-a853-f43cc00bf37f@efficios.com>
+Date: Mon, 30 Nov 2026 13:57:09 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/17] sched/mmcid: Give no concurrency ID to user workers
+To: Thomas Gleixner <tglx@kernel.org>, peterz@infradead.org
+Cc: linux-kernel@vger.kernel.org, mingo@redhat.com, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org,
+ shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk,
+ brauner@kernel.org, jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com,
+ xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ stable@vger.kernel.org
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
+ <11039c504295ef6ee0eef55981993d8f5d1f40ce.1794932121.git.mathieu.desnoyers@efficios.com>
+ <87y0abqp5f.ffs@fw13>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <87y0abqp5f.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0366.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:fd::11) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQ1PR01MB447994:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6611b959-e8fa-4c17-6383-08df4f13bccf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|10067099003|56012099006|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	6+RRfSiLQ5ZueCAOKE9MBVtL2GfgVqxa40qt1TKaz0tZrofqtEgUTmvNojHFdyL/mno5t4qnyqvaLi27FWANrLBNudwDtkTts4pP2Pph0weOopT7G2jxGYR5dG6TXxRibn5Qq8m4Cap4ATGbPv44LNo9jyJFJKupc8sSCDjD/ieJnMNWu0rNVioYKZNlIKpDlaTDI0bh9q1rravkiDU+1ctvgPnTq0T6ehUrEP+r/MA8kBH+tPOguxpEt2nCi3BNZXcpncdiJrfUp7uY1WQIw4hTKBJBhDxmf72uVtcQVH8hvsDaSL8FWT0J8RZ5YyHd2fNxOSBT6wHYnpUJ3MQUQn8g0CNVOmhhBQVdcgwLGdZXPW+615MUc29KCRQqKoRAsl59Gm2L9WS19Y99zVDKC6pu3T5n0BYmoN7gF/Y/BklO8Ugy3iNhReHMjZjP0oDJ4RVHHiV9etCuMWXpLucOBV4z9v5B3FJ05wKjMDVV61UI0zqPjYFGxesmHpCQTWBcmolFuOoczBAcGjEEzsve4T/gDyNNYAxCXz13Zwtrdj8vgQowCUv4tCoIrV13tcOn/eiiUafR2VWLDUrhQProNsT+Y+W4+zIO35W3TRLyKCk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(10067099003)(56012099006)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bTJqa1lBQTU0RHRndXR6WVRWNEVGd0U1MGdEMWx5dFNwNjZYQ1hodWpjeE1J?=
+ =?utf-8?B?V3J4TUtvTktsa3lGd0ZaMkpqOFh2SXA3RVpCUXVXaENKTDZORmtuc3NwemlB?=
+ =?utf-8?B?dXRRZmo4Wk5JRURtRXFVVmpHS3VpdXdWME8vWW1jbjNGQWE5S3lxQW5BbkpZ?=
+ =?utf-8?B?UkF4ZXpjdkUrdndWazEwOW43c3NJTkhZbklrSThYOFAzK3FxY1NwNHpqRmlv?=
+ =?utf-8?B?M3ZtU21TT1BqYm54WFdWUDBMejJYZ1dnVlkra0R2VjZJelVjRFhBVHJyZXg1?=
+ =?utf-8?B?MXd3Y25Ic2RRMUhCdjRHa2xqZXhUYUhWMEpXS0g2OGxZUGxqQ3F6bzgrRkFC?=
+ =?utf-8?B?US9QcStYNHh0aWpwVlV1SWhTZ1dqZ2tlMWFISVJ0Vk96OTNMWFBoSmE1L2Nk?=
+ =?utf-8?B?VXBqdDJ6SHNVaGM3cFNiTEp0OXF0dDk0aUgxTU9teGZRcExuaVF4MnZwSmhh?=
+ =?utf-8?B?TCtGTnJNVTVtL2x4RDlPUVJVaWRsYzcxQXJrMGl2eGxCUnFPTG9EamM1NFhU?=
+ =?utf-8?B?RmFZZU1MSkpPNHQ0a2t0TXdUYXdKYUJ6OGJYVkk0Q2xpaWhQdjZGdGIySEE5?=
+ =?utf-8?B?M21JL1R2elBjeFQyRzIxbU9iUXc1L2FkZnJnb2NLMDkxbU1wVlJXNFRWamNi?=
+ =?utf-8?B?Q0ZQYVlNa01wK2F5OEdqK3NpRWNhUU1reDVYMzB2a1JUaXFYcmZYd0ozVi9G?=
+ =?utf-8?B?NHM1MXhnYUpaRkpCZFdUY3BwdHVYRzczeGpmUWdQclhtdVpaSG9mSkFmODNy?=
+ =?utf-8?B?KzJEZjk2ME12NmlMczZLOWdMNjdBRURvWXV0d1lpU25VQzhLUWErS0xMVzJw?=
+ =?utf-8?B?NmJ1RFhieS9vQVRZWVNLYUs1ZnVkRUhhRE9sS3lwTEoweU5VWWxkcC9QbHBs?=
+ =?utf-8?B?TXAvRmgyYjhpaEdtQ1VwcnViamxURGR2dWI4RUxLekwxSGRXQ3YxQ1dZaDdl?=
+ =?utf-8?B?eVR3YlpsUVNpYWVycDlVcXAySFU1WjBHdmdEb09PUmVmSCtPaWVRNExZUzRo?=
+ =?utf-8?B?eGZvUi9PenFvWVgvMHJBMFJTa1l0eURvT2NITEQyMXJ0Yk9HQ2ZCTDlQVER5?=
+ =?utf-8?B?RzRyU1o0Z0VzRllRU2pVZU1CdmVJWE5EMk5QQmQ3N0hCcTBVRG5ISHNMdlg4?=
+ =?utf-8?B?ZXByRWsvZU4yUlNkRHRSMTZnMVBoaS8vWXF5VkdXZ05aYThHcHhKMURkbmcv?=
+ =?utf-8?B?cHVaeG0rSFc2MUwwYWwyQkpqSUUyWURJcWRjUjlXbGUwU0ZPTit6RnVOVjZI?=
+ =?utf-8?B?cWk2VEpXNXBTaCtvdnVwTGJVUExJcXIreWdSQjhQVm5PQUU1QzZaaWhseVVV?=
+ =?utf-8?B?K2xJSHFvVkRMSll3ZmVwMXY5cWtRWFBKOGY4VlpRbHBTL2dGOFNFdWw2WkFh?=
+ =?utf-8?B?OVlKbnFOWlAzbEZXTmNmN2tCcjdSNngwaTR3VGdCSWFIUUx1am9qZFhsTXRO?=
+ =?utf-8?B?dkpqV1llbkZYa09YeWhEQjBONUthQTNoS1h1emtIcUdVcldMSlpYcEZlUUxE?=
+ =?utf-8?B?cUk2ZzBKYVBXU1VqU2tBNUx1TGdJVEZPejlUQ3BmN0tuM0lmbXFuMEhhUVJV?=
+ =?utf-8?B?SG9VNjZNbGtiUlhxT002cmJPZHRjbE5YYzlSZGRHL2xwaWRzb1ZuNGRYNGM3?=
+ =?utf-8?B?NnhJMnBuTHF2UG51VldRZ2hOdlpsd2trNUw0U25zVS9XMGhLejRqTDhzYkdU?=
+ =?utf-8?B?WTZhVW50R2FnTUJhT09pSUdjc2l1M2V5YnErTWxlVVhwbWRQc3JuL3BPdkRm?=
+ =?utf-8?B?SmRMQzEvUU4yZ0VjWDRlNGVQTTRYWkpIU25Gb1JYYkVBcDV6N052TlBDUE9J?=
+ =?utf-8?B?M0lUeC9lSFJRL1NQZTcxK3ZqUTVJd2RoOGlMKy93VFRpaGdMQ3diZngyRTdC?=
+ =?utf-8?B?MnVNUmpLQnlxL2lqdjhCUHlkbEJhTWJhZkMwYUx4YndoVlBTa2RDc05Ta1Bk?=
+ =?utf-8?B?d0lXcmdpUVZnQmhoU2p1REkzWm9xWldtV0lOcHBPQ3JjaEgybHd4Q2lUVERt?=
+ =?utf-8?B?bTZsd1V6Y296eFRJWWNYUVF6VjQ4M3Y2NG1jQ29oRTZUR1hRVG0rd3BDMnl6?=
+ =?utf-8?B?MWhZdXUyRmtseFl3d01RMjJ1Nno3K1BaYXFJSklDRmlhM0JCaEkreUFPckFG?=
+ =?utf-8?B?a0hMeVl6cFo1S2Z5cDhvRWhjbFBQWmxIZXdHWlFCVS83ZTZUZzdjN1dwbnls?=
+ =?utf-8?B?UnVlK1FBWjhEbW9mbWtDZWVUajBDUERSc2haUTd0cFRVaGVXZ3UzODBPeVBq?=
+ =?utf-8?B?am5Kakl3VGdPSzNqWWFaVE1VNTVydUxjOEpCRXc2NlNTM2hOdzM4TEJ1eVc1?=
+ =?utf-8?B?a3JNZHAyZ2NFM25tRm5OcXNjYlVvRUpkUlZzaG9SOVRDMEVtSVNtQk9sazMr?=
+ =?utf-8?Q?Z8Q0Y/xyhb7cSPgTh+LbrDByl1+wy5ChzBrhc?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6611b959-e8fa-4c17-6383-08df4f13bccf
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 18:57:10.1590
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nnp5F7lt9UMnoWeoDHbycGzPK78d6Xv+q8JsEEO1b4fetGCoKzxgobimPr6jib7fYVoyxgZWgjWuYD2QtFnwEZvZoeZoO+qiglAIb3SCxdQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQ1PR01MB447994
+X-Rspamd-Queue-Id: 71408180011
+X-Stat-Signature: angypqfsmgzym8ue8bt3giqz9sxnuk4i
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1796064872-795167
-X-HE-Meta: U2FsdGVkX19ziyWCz38y/1OS6+ak+cwo+AM8lWVdkyvIAcTrN+PXrY6elzdhT7M5BFEXWro5Lbf354ZKg3sFBQRJ9rMoyShiy49kTJvD4G/FuLGQCdc/HGH5kKg5+MKHspmJ89NnFhDTmR4xRh1UQuDWWwUmXmu3Iq7N1LSlkY1gNB8FNctt6zrOQD4uGe+NtxQaLeedmnrWaIan0lZBSJJC3GB1hhPgDg8n8cpHe1UhnHvtCi/YFvjNAPQUcTL1D60oS5rghj4ke8nTK8V6XQFc00tJktiCXyLWJ4g15YUfR3n8/JpXSC0vxH/FBkDLJhQlxVKToVjstRXhwbyV8nx4nQJ+waAWXXyzo0dU8z0L3UAq3N6OsNAVt7nVrlqNyyo4gIdKM1qLFvLcP+U2X/fiiELVLRTTdFQdZonkUNWG4HxMxW5aEQu/vZ67JHKSsmOGugXogRstKj+aOWpMBB8IyL3L8l4tgCD4oiaKBPXTLvDW2TEM9fuR+yOXSaJUQGbxjTk5jkyepdqP4DGElh2VnWpsDzeV7gobG3lGM3UhVLPr2jo2BOyKyhec6YHNQI2YzuRs/cAPVF/+JO8jw20z+XY3q6F/6J8XJn/aEOCvnwRfMjWkqknq7ldUmzhI+J7wqM93SeHLMVURifMYWnlGGcv+j1oAix5b3HURKU4bnKKkEA4WhTwulmLCRgE35Rn1k6h4FsJHRnn9L7W38bfxF9SK3BM8sWb0TeaqTbsWwITPlF6IX2oi+KzqV8PTvwtqWYdIhps10vZccnnZ/frYHyVJnf4pUHgUlgafJ6xzlMjDzEzEKM3oNLJcwT/QUBNk/4UgXah9PsDY7qVm4wFqnMNd5EJypkO334thSZxabCEGnXtg66UbHP/cVfd866wUjqgtwB+llBKcnfHM+pvsMb/9nVhJWxGKXLJ/gfOixGlo7YeI5be3U2hkft9wMk6jg/ydmESC471IfbM
- KVvgvCea
- zZU3afXxEtmpwhAbXM9iv4Y4mFy9hub8xqr//KRN5bHnB8OMsBDMifgU2HHs36G5+NXDy04T+R2AER2ukGhnQcTUBK7Z9HJKZoWPS8baRpcIGFxgXADL9SGofb9Kqmr7buysoi2SKMKQ4dnSgxxffo0CBpLkqe9IBVM2vdQQ3UmBXRrFuvqeOeILE8D6cEAQUV3cHjcQV0YlN+ciNcVgRdPd5EIdrdRfLz2+4WskCPh2Ub8EWjVfrYjdcmCLCBLFmlybR9Exkzfb7hkNlWHV+gQ2lAVXCCDZxVrB6VYrQenLAs/SNWaGVOaPOPc08AFDestyda7NFSmLmGpcTRyXsX7TZp7+0fswdtRSxmz46xsf4HQZRT3Lp/sEQ230OdisEjw9NMUMeXJzPqt4piKJzc+MyFehFjbxaEVTeWwtm0VYl/c9vo613K7fdbaz8Rkoe+3ekufNaOb2ngXK80Au11gyUTsdLvqVz3ngy7nM5lvd/qjICA2DdwDhDhzM41YODXsAHAHSGUSWhVJRZkiPA+Q4p9Aj9tPwzW/NpBdgJsCMlgObHb53EbUfm2lMVTf95AM/GgnduoJQY6OLPnsWEvrrbmlQt+SSyvYVnXFs1wfDp98xeCnJ8n4qHhQXqOgMqWjLwzFKd8Wh8DzeETYJSxMUgmlxCaYMLv2jp1/2UhjiYE/79zQjWPxiDwnZqcf6zkJV3IqDgwe+kOwJHG5xIbHWOo96xMfqZh0kxdPi8PcBOvH/sD6DWznEBC5ONesBJdS2ZxLaV24edk2LV6waYkuhL0o6Iz0mgmxiC
+X-HE-Tag: 1796065035-983578
+X-HE-Meta: U2FsdGVkX1/yqa0FDDuLWOXEd4ruwMq1TYOcjSw5zK/ywA9pPttSXzqKYjrlXxnG8RGMEhq3UCN9UROXDGxgh/lpZIeX9mPD0CXssKVDw75l+GWPWkLPf0oORNCMGQPVLqYv7ivJd8vtmikH5g2ZIOGCGEZUhDmnZsksYNBawYp74icA/tMjJKOorvn254/SwFe4xw822GT+Am0togOGWLvdob47Fp77xXlV9209nNrLRphtjwDLD+IVdWWNPdtHYD0a/+pqo3B6Vsa/ewjmpDUOIxaOb1kt7diSPhQi3BysAnqFrK5keT4LkSimHVGZNFxdrdnJBtOiVqj7t5RgfBGRpwc9/4CVtYTMyN5cs1+xy6JX/Er/qRoylPQDwhzg51H3ZErqds+cASYy4fkvcWGjeysayQwqPrx0drmpa5M8tBcvLwiDcWzGpNXgE2D0B6fA2RzsF8YRMiDAfkXJujuw3842fO5xi3K/Mdsb4EFyZNW/QbBinsK4tIOAUwimmvqmacCUxFpysfqZOItNkKtIMOL24bQHbgvtiHZhank+qTiqqniuZn+sNx8DQDXypOsRMLAFjIuj2DoNdIAUsg4lKCMRsfMTEC4Lh5ijwlUqY6yksxxs4nFwRE3kaHp6ACRB9INzGDOlFAtiSCgVG2gTKCtC0h4wJxL7gjVDMEl+ZZe+VAa1bc1Vk1Gz7j3uh3y89qUQn10LhfGG1WwmSvuZKIzg2kna7DyEkN3iRGxDdJo+YX2HATWjMYUpZfjnLpLMbicGK3f44NCsdWzrVU+Ge5De7tVK/mG2iS3e+bZQSOdUMBPXzlkUQz6TxzE4e7fRAfb44IvEFzoNyQtFPSUOpHUzr2kzSZi7EyStpe8GUFUCLkX7AsGNTr5MzjbrzEG9d68+NN4FhjCvTgu2Y+TSRour1EuaLXdyXbB/Z5UEOghTxQlg3PLGLdonJ57PzUTmeg9Qc0JVBGjez2D
+ JvNKE8Xo
+ vRXiHmbkCflHAtfjDeyxV/Z5kAytdqM9Knba8mTdOe4A/Dq2c9KXUT0NnfKT8fwKXdhYzRMQN2RUZX2S34iwEWuzc9qk/l1tnXiJkgUsLygYuHtjiIMoftNoUbOfQ0LUrxHd93I3uViy8t++QPyrng1HzXFyTiD1XOtJkWfaWcAy+6vZbRV7tOyWeEfrprxhh0GrbcW3se8QWaiIAk8bqM6YtGk66/zmZfSEzhDRBhQJIb/tXZt9DFWKQSoxgAT2MtnOCsA4WV/dQNd9vp1LgDr5yDkFq+c5IYjzY2NVNGp1a4F5jin8EkiuTlyD/OPFnT1isKKlT9DEu7DTrB3CD2yEGMFzGCXUBHdIANAmZ6gMdHE4ATgSLWCqlWLTsuwjBboJYb3PqpeLZ8Q0YF6S8tCuUfVsVYT9wIL8eyO+hIDt1FoqEfac4jSaSyVAJPTE1r332J0ZDWoL5tMzL4t7fO8WqHd5a2GlNz5Kj1R2qf9UTUNpIMZoID5yAbS0nzQ03ooETWEgV+CAQI4wzZo+B+TbKZC+0E9LFnO1H1N3+FGVAD8KR4r5d6n66cOxAH5vALy4lyuObndgkjsV8gTczzSGSyi4ALz/A1MRop4eX9XdeLXPXPpuUnsxeyqP9I42Yjxo96NcQkcaRr/k4OAxArdtTqoTc1Qpel0JNUWbhUEeLGCuV7e9T1mO1Dy+1rx651+ajyYRDXgSIfzhxUK+lesr6I1v/H1RzqrysAXWcW4l8l3nw7r2SwGrPGGH+TEGdNSRNQKRMhhRwC6qThlz175Rfsx2ULQ2U4WSO8z7xaFzQZSA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,99 +182,20 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm/vmscan: unadjusted sc->nr_scanned in shrink_folio_list()
-  after folio split
-- [Medium] mm/vmscan: redundant shrink_folio_list() retry in MGLRU
-  evict_folios()
---
+On 2026-11-29 16:54, Thomas Gleixner wrote:
+> That's not a fix. That's an optimization and has zero impact on
+> correctness.
 
-commit adf73a464f11b1c23175eec0f7510cddfa8d6dc1
-Author: Shakeel Butt <shakeel.butt@linux.dev>
+I agree. I will drop the Fixes: tag and the Cc: stable.
 
-mm/vmscan: don't give swap to an anon folio that nothing maps
+Thanks,
 
-This commit skips swap allocation in shrink_folio_list() for unmapped
-anonymous folios that are not in the swap cache, and frees newly allocated
-swap slots if the folio becomes an orphan during the unmap step.
+Mathieu
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 99cb209797b4b..ddc1584d06eda 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
 
-[ ... ]
-
-> @@ -1331,6 +1332,19 @@ static unsigned int shrink_folio_list(struct list_=
-head *folio_list,
->  				    split_folio_to_list(folio, folio_list))
->  					goto activate_locked;
->  			}
-> +			/*
-> +			 * If nothing maps the folio, its last mapping went
-> +			 * away, usually because its process exited, and no page
-> +			 * table or shmem entry refers to it. It is freed when
-> +			 * the last reference goes away. Giving it swap would
-> +			 * only leave it in the swap cache if something else
-> +			 * still holds a reference. KSM can map a KSM folio
-> +			 * again; a later pass swaps it out then. This comes
-> +			 * after the split above, so it also skips an unmapped
-> +			 * first page of a partially mapped folio.
-> +			 */
-> +			if (!folio_mapped(folio))
-> +				goto keep_locked;
-
-[Severity: Medium]
-When split_folio_to_list() splits a partially mapped large folio and its
-first page is unmapped, does jumping to keep_locked overcount
-sc->nr_scanned by nr_pages - 1?
-
-shrink_folio_list() initially adds the full large folio's nr_pages to
-sc->nr_scanned, and each split tail page added to folio_list is counted
-again when the loop pops it.  Jumping to keep_locked skips the post-split
-fixup after the swap allocation block:
-
-mm/vmscan.c:shrink_folio_list() {
-    ...
-		if ((nr_pages > 1) && !folio_test_large(folio)) {
-			sc->nr_scanned -=3D (nr_pages - 1);
-			nr_pages =3D 1;
-		}
-    ...
-}
-
-Inflating sc->nr_scanned skews vmpressure reporting, reclaim throttling
-checks, and kswapd scan targets.
-
-[Severity: Medium]
-Under MGLRU, does jumping to keep_locked before folio_mark_dirty() cause
-evict_folios() to run a second shrink_folio_list() pass on every unmapped
-non-swapcache anonymous folio?
-
-Because unmapping an anonymous folio does not set PG_dirty, returning via
-keep_locked leaves the folio inactive, unmapped, clean, and not under
-writeback.  evict_folios() treats any such folio as one that finished
-writeback while isolated and retries shrink_folio_list() on it before
-move_folios_to_lru() can drop reclaim's reference:
-
-mm/vmscan.c:evict_folios() {
-    ...
-		/* retry folios that may have missed folio_rotate_reclaimable() */
-		if (!skip_retry && !folio_test_active(folio) && !folio_mapped(folio) &&
-		    !folio_test_dirty(folio) && !folio_test_writeback(folio)) {
-			list_move(&folio->lru, &clean);
-			continue;
-		}
-    ...
-}
-
-The retry hits goto keep_locked again without reclaiming the folio and
-counts nr_pages in sc->nr_scanned a second time.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130182755.6660=
-42-1-shakeel.butt@linux.dev?part=3D4
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
 
