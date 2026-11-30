@@ -1,179 +1,137 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04845606A32C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E95E0606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ByxIFwnq
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7QGVv70C;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7QGVv70C
 Received: by kanga.kvack.org (Postfix)
-	id 1E2FF6B05B0; Mon, 30 Nov 2026 13:41:37 -0500 (EST)
+	id 130746B05B0; Mon, 30 Nov 2026 13:48:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1BB456B05B1; Mon, 30 Nov 2026 13:41:37 -0500 (EST)
+	id 0B95A6B05B1; Mon, 30 Nov 2026 13:48:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0D0E86B05B4; Mon, 30 Nov 2026 13:41:37 -0500 (EST)
+	id EC2826B05B2; Mon, 30 Nov 2026 13:48:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D8F426B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:41:36 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 77A4F160BBA
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:41:36 +0000 (UTC)
-X-FDA: 85492653792.03.8635EEE
-Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 8C5D4180014
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:41:34 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=ByxIFwnq;
-	spf=pass (imf24.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.46 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id B751B6B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:48:29 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 257EBA0BDD
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:48:29 +0000 (UTC)
+X-FDA: 85492671138.19.2B75A41
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 089AE100014
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:48:25 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=7QGVv70C;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=7QGVv70C;
+	dmarc=pass (policy=none) header.from=suse.de;
+	spf=pass (imf14.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=pfalcato@suse.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796064094;
-	b=5aJNAvt9mGa4/ttfetXD5n8csGJ7nk9LWB5d/gZvJbVW5C7QJQE3van/Renjv0Ocz6l0vW
-	IQ0xadFenAnQv0e749MRjq677uU1MCzjBpdO2ncRark4LUgJtAU02dB9LED0dt76yGuppQ
-	VO6FKaSlXQ9dxRVIIknlrXBoeodJ578=
+	t=1796064506;
+	b=3CoFDXctXhtBmKE4lzsOla6xpszxmfzDCHB7EZpK3zZmVYM0iXX+3uVCcAikTP8DfVhzEI
+	l0JRa3axSvh/jGnsIC2nShB5Zw7mqOt7FpF20Z7k80020QJWv9HNW9rUVbTt2Q72IefI7X
+	oRBfWkDoi22QKZSKo0KmUCYqopvFbs4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796064094;
+	s=arc-20220608; t=1796064506;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
-	b=hIysSQG1gtvaDohSv3EbfpbDyv3c3U1H2leNiaxpOFpu/LaVu3TTKn4Kjp/1cen6HMLoKe
-	gUuEqYQD4rGwyUYxvza4lb/X7lMqPcQVN2dq3AfPiYXaePr95tz8OfMiHMlPtvTgYHvsSY
-	aaS23bZR0DbsupomqjzuSGKGAM9svFs=
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=kNnLRFgv0fQbOprgnAIh1mmLxL2uhGGgZjk3YCXYA/KQ0/q0JrEpzz73vbOaOPC9MZecGN
+	hY2PIfwL24wtrDEWoIryh3m698NOUNyfwQTwTy8V089uy97fW/v5mw6fzBVNROUK+m90qX
+	1Zw9a/OADVGYugj/R4KiOqtRQa8Ny4U=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=ByxIFwnq;
-	spf=pass (imf24.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.46 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-9851592ada1so2918915241.0
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:41:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796064093; x=1796668893; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
-        b=ByxIFwnqFtnPpNs7Tgem7STW2clkLpbEGL7MHt1bzrcpO75N/K/uGp90sFUoYgdhLl
-         dgEjD7ufObdY1cp//kGxJZ+wn8qtp6qqO63LKYeCZqVv4Z0F5jeN3MMyHwjqOePbAGm0
-         jfnIwc7pNpK47zIY13cB0lyOL4yU1aNWQ76bDhI+wHrDP11XnNK+26vIMHZzeM9zTIgW
-         GfB7YtJ6sN4XZRGFHO7adTZoNXswI2KjlA8RKLJ8H3NKsG+4K8LVuuie9niXGLHG7l3O
-         CK+h/I2de6bhGE8QI2JQuuibwa3eent+l1cc3XHcml7IHU7h9U2kNPWv281fOXHM/wP/
-         uc+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064093; x=1796668893;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
-        b=Cj3JHlXevRpj+pQQEH5UkcLll2LT8zDXBDqxqOwufTP6a+jdlFbf+ZfMPr4ExDpRR+
-         nmhCOQ4FVlKQusMTzfTpNUt0x1wF7xg+ZH2wHfjbg+hCU4YvV6pQWOeApqXy2RH1y0m2
-         viSzhoWIVtPiNnsXvMhJvlJE2dYBj0/9fFlc7sxw4vA4GDY8v6fRu8PzvgqtCz5oNlmr
-         kY+OLLQ/wauLa8/S2UUyNBc3DlJze4z+xAa6i+Rybe0ZoI5MLUxb78pVQ/avdLdYstug
-         Wu3V6L8OmxFb/p+hjzvLfRQFYc6EAscNPUtUCDgVKDcf+b2wxt45TT/n8Q5nKnm91hpc
-         bn9g==
-X-Forwarded-Encrypted: i=1; AL+hErHbDw8aHUPNz6GGIIPo+KSAoNwmJC1JmKccVaJ+aw8I8BtqZsblEawDaFGEbnHHD4/evNJtzigx3Q==@kvack.org
-X-Gm-Message-State: APuU4Z/tpnEFZNWNKj548/I+2EsJ046/Yiw4Qg9AtbCe9l9G+iIJoxPw
-	SQ4i2OTM6KDW0ozQz7sH31CEXQ2cD/dFGodV17b2MTDAPVdXKwGuQLEFuouEo/BFkTg=
-X-Gm-Gg: AZFdTZcL8fuSrRCWugizgW2dS1AzJptUgYVOF6lWNaPyw9hOQ9v1YLED/643opjnDBr
-	5NPiHYUe6blG2sZoYEu6+S5FytuyFZoTivlrpXIjJBIUXVWl6nMULOmyE5YjWsigYrbzhkhNYgy
-	LryXZi9/s6tU0ZoO6Aanupl20csAGNqBz7yvihWIhaEL7U6Jai2XyqZ1HCGrA96SzpVJS2Bn/Nq
-	nlQqvDpsanAMt6f0zNZldIQRzA7cLbbvGdB8vnXjIMUoggZ1gw757dImiAvE2yB5FJaOpb5/A6z
-	TL+C3mjFEyH2urb51KOPs1y5DawPZhkb6Mthn8vW5nvM2xKxf+iuMeHpfq+CF2Ld1ZHLQF7Obso
-	yrDnBWs27eFQB/8aNlEbEeCA++TZKlZW8H2FgTUkvqZtMpIo4nQdxisihww1KjdlEa1bbC7Csqn
-	zweH9zS2Y1scSUUR+dlTu4Z8ETqTSukQc+Ai/LudP6gd2wNkLWlFfDHnPxdjmKcFVk//XxV18O+
-	PGpxtTAl8EGYtr2noLvPVO2s5e9tfcJHdywJzUtDSU93RrVHgmmon5UaECJKPZAtV8uISP9sDIZ
-	lUdVTknq1pj6F+fpMgTiOTs5Ek7kqi0C2Hyr7t9Ozs/+LNPiYd5wCWeGoE39T9hp3D4KTlNzIh2
-	fMhxmR2s=
-X-Received: by 2002:a05:6102:2ad4:b0:7a7:196a:84ea with SMTP id ada2fe7eead31-7d744311a7fmr20975026137.34.1796064093365;
-        Mon, 30 Nov 2026 10:41:33 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b081csm299192426d6.7.2026.11.30.10.41.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:41:32 -0800 (PST)
+	imf14.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=7QGVv70C;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=7QGVv70C;
+	dmarc=pass (policy=none) header.from=suse.de;
+	spf=pass (imf14.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=pfalcato@suse.de
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 1981F1FABC;
+	Mon, 30 Nov 2026 18:48:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796064504; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=Ne4sqPlERM6jSiOafThOBUYY6x/CeUGpeG/LiqcA8eFnTNa8eCiSCaRCt3UO8t1gO+lrQz
+	9h7X6qiNuEclXu6aiU92/oWjWyKTPlTX9JMoD10bSsn4NemfyffSJJod5USf5+P74Tz4WK
+	Mx8jXChlHb4FOZvJSQjtP6d+feXb3PQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796064504;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=7QGVv70CS/A67SEmHB020EBb1HRMovcxyyOq73xJv3opW5rN+koVt8FdOnHCVOHajz4OOG
+	RTak2rbjhbU+ZYAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796064504; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=Ne4sqPlERM6jSiOafThOBUYY6x/CeUGpeG/LiqcA8eFnTNa8eCiSCaRCt3UO8t1gO+lrQz
+	9h7X6qiNuEclXu6aiU92/oWjWyKTPlTX9JMoD10bSsn4NemfyffSJJod5USf5+P74Tz4WK
+	Mx8jXChlHb4FOZvJSQjtP6d+feXb3PQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796064504;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=7QGVv70CS/A67SEmHB020EBb1HRMovcxyyOq73xJv3opW5rN+koVt8FdOnHCVOHajz4OOG
+	RTak2rbjhbU+ZYAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 32E7013408;
+	Mon, 30 Nov 2026 18:48:23 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id D3KSAPfEDWttHgAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 18:48:23 +0000
+Date: Mon, 30 Nov 2026 18:48:21 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: Chengfeng Lin <lin2530632123@gmail.com>
+Cc: Dev Jain <dev.jain@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-mm@kvack.org, "Liam R. Howlett" <liam@infradead.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+Message-ID: <aw3ErpDOoG3FBr-C@pedro-suse.tail5790ac.ts.net>
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 00/60] Private NUMA nodes
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
- Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
- Youngjun Park <youngjun.park@lge.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
- driver-core@lists.linux.dev, damon@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org
-In-Reply-To: <awcbCkFUNfBp3ANM@yury>
-References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
- <awMdeK8O-5mffg2m@yury>
- <179537469194.412063.13456998694958645706.b4-reply@b4>
- <awNavE8dAGr-amfQ@yury>
- <179542121527.412063.3452837736734095837.b4-reply@b4>
- <awcbCkFUNfBp3ANM@yury>
-Date: Mon, 30 Nov 2026 13:41:30 -0500
-Message-Id: <179606409008.412063.14078709203102662193.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 8C5D4180014
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+X-Spam-Level: 
+X-Rspamd-Action: no action
+X-Spam-Score: -13.51
 X-Rspam-User:
-X-Stat-Signature: dprudp8997pbokejjhna6r78qw6tntwu
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 089AE100014
+X-Stat-Signature: dopt4csodrjbz1bkme3n5r6diitnc9o7
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796064094-238044
-X-HE-Meta: U2FsdGVkX1/uvxL0iqOZMZrzzW4TXGP5C/yWB9L+d2xT6HREjdFv/1VQIilPosfkHu9hn7gDCbOxw08j04mYbO/AcVWIwDPWiWDsKUhw7IXl72GxkSPGeYZ3w4LRg80t+PMF4QtD/eARbjZ8/YqTui+td+r2B+/uA6sbv1aBUnjtcHyfRVGtMQzuP8G60Qs2+RTMfFjWeUoCoRR2egBrX74cd3ySsoNnWvHDn80etE0q8vhN8EUeYuNX+VqafsIxMCF2Qz6r5xZPip/xa5/53Zir4BiGo1roQ7w1Xq2PseRJUzAR0sn8yThQ8w60M9ta3ez2iWYiSPFQvY1npimysZ7s/BCz1Evyv2JgzyZ6CEqaPJAzPoirhQlvEdJNM+IvyCXPVdFO46XXE2oyAskv6XbWOektRZ2sFU4/dlAD9gpm3eKMyDmSEkmVqJx4FAjrmDnqvThGHviwunMEttCKVpNo/QwtzJhovpM8hshXbx4T9swmtzW+uqYXgLRUDfto8ewSS5drLFilYPIqL7qJdQnlQSAbwWKJvkoZq6XFHlOcWT94uzHFmaTx5wlVuFsuH4Bw3m3X2QF6oXTLe9UsOGgPtsiiQhyGjNIkTFO5wJfHDCYFcwZJHGCZGrCYR86Z80aj8vnJClNfkf6njrPhUHstUlwf6WFp2pJuP4kSyw7GucVuDY0xziDUiegS5oBvAb2NquPC5eBgqX+etsv/MNwncsi7P7C00eu+ecFZlgB2O0Dd55YVRNoNatyysoLVieXrDmGvVAlyxRSSRa+fbSiLdW9EC4ub0/7+vXhMinz3fsh0o7/xykBv2P3boxLLM1nxQa81cXYBOteiiO2GyuuNbTtg40wem1pEEoZzGjnCNWQD5XdXHnmw+/8vq9vZoXtCr1BviIrzCUdzLHPOaWxOp7Bc5Dkj3Nevx2TunvtOo9ra58wPzH73sknPwjTGDSJHuREq01sELBAc7JQ
- pEgBI4lE
- dR2f7eFpwHjN1LvRRTlSoWwpjG7+4yJzVlm5jkMxeVD7RjbF19Cx4wE0Oxc0FoifBFt/hIpP8/mNZeVNgL/c7am43Q9p6TdD0KBh3pyLLbrrM8/VfhJSDHAnxOYpcwX1lo2wWaIK/B2aslgWZrBa5R2u3UaWIWKMwDpyfN+bFuvc57MD/Z/OPcbpejiSfWRxi9a/Yr2VxKvymdYMaNzpg/Sq8vjckIYSowqoszWn4dRac1z3XszgFxEc/fvyoAsrHg1PBPivf6CB+Rn1aDAeK9nX753ZJjBnrR7+RUcfqzk46Uk1yeAzQwJ0n29Xq6qQZO/NIhkl11zRJlJSieM5T2ErVhzgxL+S9lvfxLSZdp+1vxwDojiogy47/4sXTWBB8Kjbxb4Yt7Y1jzzaEk5XgfJIaSz8l+damJT0RVjs2WmKua3NV6YVzgJzkKUT23zRAdzC1mqDcR90yhW2We397b1qf2onaw7w5q3/QvVJXXesWnkGIK4s7ZofqHu4aR+gXSPVktd0q0Czo3Yp3w8cJ/s+kDZ8knRAj6KtKcAfe9K74sRL8xGPqMv8FKDItjHgKLKJ8iVzPM28NJy5Ywm61yyqnMg==
+X-HE-Tag: 1796064505-975771
+X-HE-Meta: U2FsdGVkX18RUzNMcyahoXpuzgWJ4jJHYBRqPk+6qtF2a7xvf+BAxooF3w/8E2/7UHG2marI6XWboBOGRSpAqb8VmfPtt4YG935fHvo9LbpNlF1ueMFkTeqROG7TPfdIATL/JAPE3QfMS2Mm44qzEv8p4wuzChk3446ckq3O1GLMapSXU+qG2nLnL6MKWg8GZ+rc02UcjuBW+oGBo0xSwwknrkRcJDVpw7ETdqlowpmTFqcwxXyBdlTIGduYfhXYAleoSmFRSYsr93sia1QneW2FOWIvHBFSdCK9vy98KKEWRN+DtURr9eBZXUEf2RBg8N4eLQbahSf0JcnxjmgHbVwdRORCL9pB3vaqYUsnHvkXsdlAEMhwuEJyH5CMtErSNQtk37nXIwzbQ/U7EAn3V3Po1e+xuy+qJoPnKDOehLaLHuBwD2ILgh+YkrEAXGMqjqZZq2envGYpRr1n2H+Q6+bQ7EYbGv8IU2I+iRN2c3An8TAxE4pYVUw2ando8Pdhd5IwJO4YOUN/1s5WwHh6H5j+dBI9roaIng+s8DWHWt8zED5BTQ0Air4BLpqX9RFH8a3RnzSQBqrHUm3pOpbEsfzsaMFPEhd1jrKnpt7olSuCD5Ni/WKGS2/BohIvAn29gs+EoYR+Ku/mQPVVjUn+sKcnsngUXcbAr+34KMVRpX8obAvSvTVq2PWuFS+T6wrkJWfCTCZYLrVnunU+Tn8bsjsU9F0VF6Y99Kq2OTyHIPKxzOhDqUrD9jX0OtySbkR8DH0fl3JaVOefmlQLAtL7GrUpdYrR7ouReHm6UwmTpxnYI3oKdFAyeyA+qPBieL1vIWgqRPsh3nrpOHdnCGNojRoE+IU5252LU18oB0GgAJSPT5I3h6BUpsHV+rafugjyKAo3UQNGbHtLqVHd7+gFu8Jsnff45oWkbw+K+cRRokWkq8VckSGXpHugiNiRuE3+Gv2/EfQvULKeg2sDrSG
+ fNbcgbNJ
+ J5boyatut9CImgiusqkbOtp8P9Xjj+6hqzUT8L11yhMaC51hefjVXbu3lrtFZcGNKgQMmoWHKGar54uDEuvkIw7IFWal2e3S0OOEPpfyGB9TBHF4IzkFlv/VQL1LJjX0wt03AoMP8cPdV6dHCb6WaiUiACwuoo+5OsUqO5K8Y9lW1lc+lz81xqc6vkxmG3iNhWsdS+qOu3RKgZzcMsXjBDW1CH8eQUi02Dsj0WV87c7WimgxZtK/TELLFV9zF2qn883ctI2rkn3rtTyh5aMI3xxd1nC8lNk8c/ZVr5zEvcIJES1eav8aRoG986MsTi8zI7cgFVuWPS3N0f5w+HiE9bZ2kEFv2eg2BG1rtkjcrMWCE2o6M2i5yaa3kC57mdgAlcK4DDZydPLk7fuKyYh1GEMQE1EL7IrrL2nTo
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -182,115 +140,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-25 12:29 -0500, Yury Norov wrote:
-> > 
-> > Patch count is not what we want to be optimizing for here.
-> > 
-> > Your branch carries the same code (+3 lines net actually).
+On Mon, Nov 30, 2026 at 05:21:47PM +0800, Chengfeng Lin wrote:
+> Hi Dev, Pedro and all,
 > 
-> Line count is neither the metrics.
+> On bare-metal x86 (i7-12700KF), I tested mprotect() with the libMicro
+> benchmark used by MMTests. Before timing, it writes to a private
+> /dev/zero mapping to populate its pages. It then changes permissions
+> between PROT_NONE and PROT_READ | PROT_WRITE in 128 KiB requests.
+> In a direct-parent / cac1db8c3aad / direct-parent comparison, requests
+> took 8.1-8.3% longer on the commit than on either parent run. I saw this
+> both with and without reading each page before removing access.
 > 
-
-Right, i'm pointing out it doesn't appreciably reduce complexity.
-
-It's the same code just shuffled around.
-
-> > It also broke get_mempolicy(MPOL_F_MEMS_ALLOWED) - it now returns
-> > memoryless nodes even if the system doesn't have a private node.
-> >
-> > > The more important thing is that N_MEMORY and the proposed N_MEMORY_NOALLOC
-> > > is a disjoint, contrary to N_MEMORY and N_MEMORY_COMMON.
-> > 
-> > The proposal here is not novel - version 5 was also disjoint:
-> > https://lore.kernel.org/linux-mm/20260720193431.3841992-5-gourry@gourry.net/
+> To isolate one cost, I kept batching enabled on v7.3 and skipped just the
+> two pte_advance_pfn() calls in prot_commit_flush_ptes() when idx is zero.
+> At offset zero the subrange starts at the first PTE, so neither the old
+> nor the new PTE needs its page frame number adjusted. Nonzero offsets,
+> protection commits and TLB flush decisions are unchanged.
 > 
-> Alright, this is the important piece of information, and it's not
-> highlighted in the cover letter at all.
+> Means of nine uninstrumented runs per arm:
 > 
-> For the next iteration, please use the [PATCH v7] tag to highlight that
-> there's some history and background for the current design.
->
-
-I recently shifted my workflow to use b4 prep branches and didn't
-realize it didn't pick up the versioning, this will get fixed.
-
-> >    N_MEMORY and N_MEMORY_PRIVATE are mutually exclusive states.
-> > 
-> > I moved away from that because it changes the definition of N_MEMORY.
-> > 
-> > The subset model is easy to understand
-> > 
-> > N_MEMORY               - a node has memory
-> >  -> N_HIGH_MEMORY      - subset of N_MEMORY
-> >  -> N_NORMAL_MEMORY    - subset of N_MEMORY
-> >  -> N_MEMORY_COMMON    - subset of N_MEMORY
-> >  -> N_MEMORY_PRIVATE   - subset of N_MEMORY
-> >                          (COMMON and PRIVATE partition N_MEMORY)
-> >  -> N_MEMORY_<FEATURE> - subset of N_MEMORY
-> >                          all N_MEMORY_COMMON
-> > 			 some N_MEMORY_PRIVATE
-> > 
-> > It's additive. Users pick the set of nodes they want for their purpose
-> > and don't have to cobble sets together or remember special helpers.
-> > Users don't even need to know about private nodes most of the time
-> > (mempolicy being the one major exception here).
+>                                    stock before   guard only   stock return
+>   libMicro with read-touch,
+>     us per 128 KiB request            2.462113     2.377241     2.456938
+>   Separate 16-PTE fixture,
+>     ns per NONE + RW round trip      2669.41      2591.66      2676.70
 > 
-> Do you support private nodes for HIGH_MEMORY? 
->
-
-no in-tree architecture supports NUMA=Y and HIGHMEM=y
-
+> The first row averages libMicro's default usecs/call medians from all
+> nine runs per arm. libMicro filters batches within each run. With -w,
+> the pages are written before timing. With -t, reading each page before
+> removing access is part of the timed work. The result is time per
+> 128 KiB benchmark request, not syscall-only latency.
 > 
-> Does it mean that COMMON and PRIVATE is disjoint in this model(s)?
+> Request time fell by 3.45% / 3.24% (about 80-85 ns) versus the before/return
+> baselines. In separate observations, all 8,192 batch queries returned one
+> page and all 16,384 PTE advances had offset zero.
 
-Yes
+This doesn't match my expectations. What architecture is this? pte_advance_pfn()
+is a fairly simple function with (AIUI) a fairly simple, predictable branch.
 
-> If so, the COMMON is excessive.
-
-No.  COMMON is the set of nodes that don't include private.
-
-i.e. the set of nodes services / walkers / etc should use by default
-unless that service explicitely has been made to support private memory.
-
-Without common, anywhere you touch N_MEMORY needs to explicitly exclude
-N_MEMORY_PRIVATE.  Rather than make everyone know that, you have them
-walk N_MEMORY_COMMON instead.
-
-> 
-> I didn't understand the N_MEMORY_<FEATURE> passage. Can you please
-> elaborate on the 'all this, some that' part?
-> 
-
-consider COMPACTION
-
-compaction.c walks N_MEMORY_COMMON by default after the first set of
-conversions.  This means private memory is never touched by compaction.
-
-Later we introduce N_MEMORY_COMPACTION and compaction.c walks
-N_MEMORY_COMPACTION.
-
-A private-memory node-owner then registers the node with compaction
-support and compaction.c is allowed to walk / touch that node's memory
-because the feature gets turned on.
-
-COMMON nodes are automatically opted into every feature (because they're
-common memory - the kernel manages the memory by default).
-
-
-> If common and private is a disjoint, you need a single flag to cover
-> both states. Or I miss something on it?
-> 
-> Also, it looks like the 'COMMON' memory is one that available to MM
-> allocator and other API. Maybe N_MEMORY_MM then, if you still need the
-> name?
-
-N_MEMORY_(MEMORY_MANAGEMENT) lol
-
-N_MEMORY_MANAGED but that's equally confusing. this can be adjusted
-whenever in the series, since it's a big find/replace.  I'm not attached
-to any specific name.
+What's the difference in codegen? Could it be some artifact of code alignment?
 
 -- 
-~Gregory
-
+Pedro
 
