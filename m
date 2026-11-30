@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DFA0606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:35:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D597606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 08:35:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=iF+0w0TU
+	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=PyqJPP0z
 Received: by kanga.kvack.org (Postfix)
-	id C94AE6B05B2; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
+	id A71DD6B05B3; Mon, 30 Nov 2026 03:35:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C6C866B05B3; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
+	id 9FBC16B05B4; Mon, 30 Nov 2026 03:35:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BA9436B05B4; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
+	id 9397A6B05B5; Mon, 30 Nov 2026 03:35:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 6A6AC6B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:35:49 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id DFBBF1209A1
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:48 +0000 (UTC)
-X-FDA: 85491127176.12.BE9AC28
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2A3DE6B05B3
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 03:35:51 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 934668093A
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:50 +0000 (UTC)
+X-FDA: 85491127260.05.E76E305
 Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
-	by imf15.hostedemail.com (Postfix) with ESMTP id A58A2A000D
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:46 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=iF+0w0TU;
-	spf=pass (imf15.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
+	by imf14.hostedemail.com (Postfix) with ESMTP id 7A69C100006
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:35:48 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=PyqJPP0z;
+	spf=pass (imf14.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
 	dmarc=pass (policy=none) header.from=pisnp.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796027747;
-	b=mElTazTcLajcWhnmjxi+iBhUbZcXJCeM+hEJGVNPKlXLP4u6dZGqSWP4eIwBYJmPf+znwx
-	Z9gPI11JNHnvZzsGYUSFyW/ufK9J0M8xh852LtSm1bNgfzQ0Jp2GIP2+4E7JzdbFAfcs0l
-	LteGIiZt74RsaV5kuAqDYNaKZtnvxFs=
+	t=1796027749;
+	b=2EwZn3UErM0v45wjwYNkkp6FZGbe2p6n9L0CG3jF0Nxxm2Ignq4NiO2lKJjU2qowUn8Sfv
+	Vgh6SuwG3Eb82V/8p3LFoMl7Zji7acv1P+TcqBJgziGpYHxn/fQIVcPl4bP79inD6N+Nzc
+	3yN1pgK+kduWWCpiWNPycdEObk0qmLM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796027747;
+	s=arc-20220608; t=1796027749;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
-	b=NdOCjOq0mlhoJ9IulgQ75vgKTGCc0SMnkonFg4dj7jmTEIYng+Z4A0mMAp2+iG+xf+5PHq
-	7rjnVElkhi/ZIsBBi7lG2zOk0nGqodO1LnfuMXhD7d8EnmljZOT8604E/g/GE4BVVTs8wE
-	Pw6QVb7kUJJAOgLS4kAF4668tVei7FA=
+	 in-reply-to:references:dkim-signature;
+	bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
+	b=cEyVcH/zZmrd7VwHH3XZ6VhwiV/RiT8fMjl1o5AbbD1LkVLC/2vX03bn7VRWNraGBuji+E
+	aDYwJCDNo0qu+ijEXR/KUFZdafuqEH0a6wke53UEiiRXtb8W1KFLLpfEucCjErswMloFRA
+	9TkztjXhFQkPJEEPtcg+HY7I4AX+v7A=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=iF+0w0TU;
-	spf=pass (imf15.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
+	imf14.hostedemail.com;
+	dkim=pass header.d=pisnp.net header.s=rs20260908 header.b=PyqJPP0z;
+	spf=pass (imf14.hostedemail.com: domain of hiro@pisnp.net designates 49.212.243.145 as permitted sender) smtp.mailfrom=hiro@pisnp.net;
 	dmarc=pass (policy=none) header.from=pisnp.net
 Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8Yqbc026366;
-	Mon, 30 Nov 2026 17:34:52 +0900 (JST)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YoM6026340;
+	Mon, 30 Nov 2026 17:34:50 +0900 (JST)
 	(envelope-from hiro@pisnp.net)
 Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
 	(authenticated bits=0)
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfP026202
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfN026202
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Mon, 30 Nov 2026 17:34:51 +0900 (JST)
+	Mon, 30 Nov 2026 17:34:49 +0900 (JST)
 	(envelope-from hiro@pisnp.net)
-DKIM-Signature: a=rsa-sha256; bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
+DKIM-Signature: a=rsa-sha256; bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
         c=relaxed/relaxed; d=pisnp.net;
         h=From:Message-ID:To:Subject:Date;
-        s=rs20260908; t=1796027692; v=1;
-        b=iF+0w0TUsnMFiUy3GEtNDrXTaRiVG4m6/wD+bFDDmOBT19aLq7a8G0aEoYP8d19A
-         wW8bdlaCQ2hTqoPee5HwtIUvqnpNBAs3FzELb+vfyb/kdvBY1aVem3SQCAtpI+m5
-         OEsLTAv8TJYNwU0leWwd/JHAoP3MQNLSnbSxzo/YxwX/SCQllAHSXXpxYtCjXK//
-         ExXZURDIV5E8jUQg514jn45j5DK1DbxeAexbVU1YJw9AFMtdFhgNmA8tv330Py1y
-         Jo2f/VoYAMNgPAtSbaBouYv7SDXuMLYw7u0aaV/i6JBkw640Pc33ia7Vol9busNv
-         DTdbrZdsOqfpRMKcOzmrVQ==
+        s=rs20260908; t=1796027690; v=1;
+        b=PyqJPP0zqwsOergsVkqEzlC8vae6iWPzHogSRQF/rARdehVuVS2PdWqJn3pzBC8n
+         LN6EKo17JxUPi6nqp4G4k+w3ax7so1cmQXsUYC/4JrABLLJQscGhPPBX2SdytS35
+         /73yplUChq0dEhcXVoN/nXb5v2vREhYNDy7ZUMYBuDS2cKEs738/DskNI2mmquH/
+         gbI5Slvq0U+GVRxZvxZ33ILh6SeNHaKKHPWDZiQnStMvHq/5tjNjF48/BVaKpAwH
+         G3Cub3d0FljpcLxQWY+A4g0IfC6jF38FNnSQDysax0g0dxGwcDmWvNOMSWxVPaee
+         JQz8ACCqzCYkEwI1ujQ6JA==
 From: Hirotaka Yamagata <hiro@pisnp.net>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
@@ -81,29 +81,27 @@ Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
         Minchan Kim <minchan@kernel.org>,
         Alexandre Marciano Gimenez <raging@google.com>,
         Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: [RFC PATCH v1 2/4] mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
-Date: Mon, 30 Nov 2026 17:34:05 +0900
-Message-ID: <20261130083407.2669584-3-hiro@pisnp.net>
+Subject: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to v7.3-rc1
+Date: Mon, 30 Nov 2026 17:34:03 +0900
+Message-ID: <20261130083407.2669584-1-hiro@pisnp.net>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Anti-Virus-Server: fsav114.rs.sakura.ne.jp
 X-Virus-Status: clean
+X-Anti-Virus-Server: fsav415.rs.sakura.ne.jp
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: A58A2A000D
-X-Stat-Signature: 5hmyx8qhci4sn7fszjujuweahrqrjsf3
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796027746-725418
-X-HE-Meta: U2FsdGVkX1/Zw5298NxuDTwK11cXzOFpHXCO/LXMf0KrVK1lOiAcLvUyA+MW+xAzNz0iS2oL2bB9Pg8uks6hSOBAPg7M022VsuvbxXkUjic9vH5KKrfQm0fvY9BDWKfeQParpaPHQF08o86s/goS8dXgcGwPcWkqxjvtxBdX2MOe7tc9z+/81oRJ2XdlpVabqCwhdKuIsGjj8hC2otBpGBLTJjyF4NsK5a1yhDBLAH2krKxhvHulpVnwhODk2CMa/AnikrlpRiMnElDs8khUPD6EGHZ8+9LgjKelf/Vg40cKMNIin5n9mN0e+0SfhI7H+S6N1J7SKVmbBo6ZWnVQgdpbx7kLmAaSTWVmgWNntCysAXJHvP6i/KLu1ygs5aSwi1de+Tnsz3rftPJIA2ZalWykqp1ad4UFRW91TiAbLXAFjdaIrefGS5YNhERUxttn0No4T/ullevTJYpor7SJSaj7Zg1c437/KqvreLkdtkKCRIrwfL8l40eyftFGi1s4vcEgRaeBzFPTrbdK0Y3d1FXXQWlddvO3o8IWd+De1/7BFhaaryYG5I6DsDmImXjXezzUG/txDHSBWjn1B66JP+xIOXsZ64Nyo34fVPr+rxpwhV9OrYT2CeYy6QFDWofP7KrESbKBW7wcbRRLBuzsCvYzNtIe0viZcg/kwcMDT2gjn5c5UHWsSd49blWEEVyuI7QKSDWsMa0dUqHG7FOATYUBoPn51I/PyHHOeeejoHjZPU3i3d/vN7beydwHjp6RDjXLrUoysjW3SLcvHEHFPCBGCaK1VmWmPEyKtTTGZgLPZoAUFtMISeQZ/pctXiJU0lpuGBHDzPh106/MJxYSJXl9L1NooNF4TEK6TE/3ArVCXdedZ6VB+VsGl87Y7efrkCsLu7jNhg31ZGpjdBf4JQn65h5kEcInf6+XGONwvnp9kCzaE9ZCcvJyOyM4Q+GSow17aepWO15LlUgMWYb
- fjlX76se
- HPCUwhqnHBkcDWt24wB9lKB0tEiFkC7fMZ9mPUUX102++O6IxALiO7IRIqxfh+RMaxuM8V/E9jE163POFg5b78aJNvxdAZtEObuQacKOUWwGRqIVcjDMsCB4c170SuPjkdnTHecF8Ukyf/z26nZpIeTKQYuk4uvzYGV/Mk+4YeXHfT1qVaszrl4ohnX5J80/pTTCv/1w9bFXTZ1izGkY6KmK5W1sri4/LaNZyMXzZ9+QUJxOhQrtUhfRcS4F5k4HodVeh29vPx84Recn1D/oHeIvRC0ujzU+pHiF9Ml655qhyrrf4tOxQwcKkDT0wOv1mzcHdPmSNZtGpeLHXB9dA985LZRlFfmBlG7GucFgnBogcBwl3bjm4erIIW+U5QXl5/25t4zGSQyIqD3t5l71EUdSknKWN5IJTVrNN2cQES8jl+bXeJ7wNhAjDTazn2bjr79fG2P7+k9N62zfijrPnpqqVkFINzdBOvg8eCeIxbK6b0sBlJkHD3lvoQMzFDKcGuk54IDK2cTjL0XqDrxYPuqXDFaWJJJVmqvn4cA+xTZPzEis4eaQyWRmc/hLoIXds+PRmnNTshvGQaXBAaqBIiFyO9OjwrESCBt2cpqU5LtdJCyEli6Zp09fWaDdCk3yPnDDv
+X-Rspamd-Queue-Id: 7A69C100006
+X-Stat-Signature: m3nj1k9kjq8xr47qny33zkfaj31fyg95
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796027748-961679
+X-HE-Meta: U2FsdGVkX1+7XeaXzWg5wW/iqQOKAq5c6sXVCR97FYDMMlKCams+BZdEnPhZs/KjTij1XFmJZdmTvoH1nipZws/DazwiI8sgNpv0EvHmxj2XaLKvll+bL8wiVT/6/33n7N99a5laV8cYHU0/dReZeTdArsL0LO01VvMPYChxuT4CVYYmP7gmIbLWFQ7Tqq7ePaAtcccayc/Zu3vgcTTM9a8kCB1mtbUcWEzHU1/J64RoGMNc66aihoqwXUYrKzk0xwlYKQJnN7wV9NnP6EjteSOXhwo+JtaIM2VeRyE+lpqb5FwF7F6ncecFpPg83DBlDoArTwca9GjKtARrG8AFsVIExClhqVf7LU8lG3O2Cn0G/mwHE/Km0NPt8wzd8sPPzH6kjNeFVWLIaX0n+P7zNmDtnqqlBYXzfXJHG/6TRZfRgjdxvVdeXYtwqQ2TCRuRhVhIoVDopn3oO+dbuJ7+sSQwrGhca5A0iwnBLZn8cJmsXlKXkSP+tpMIZsjtA1PcUBP9tEQdikju8FyeYkeFg350KsqTqeeImXMn5n9kZ+qBw1Xh/zdzc8CJ2X8b7dm2onSpSe3TGTf8L7uXS3WYyIRlZDgemUZ6fa2K+nasrkZgLRGQSmbOf12Nei7WLIm2pcQJY4z/aw0DwreXUeBXnkWDOmZALlfgRvrG0Q0FO3k+5Kojts7uRlkwuo6I70JQYN27r4pinNFXc8DRkvs6o7T6APnGOAmlIB/vzyKtoHVVqVwzWmHgCGoVwToIfJ+13bG7TKIyzlso8uHvCoM2Ej4uk+w/rSlG1idTxrrS4TmapWaBxA9uhB6cYQk9BqqInkXSW5cj4A/r4fRHKN+qgeelasJ9PXU4Dy8EVsoqFCUgwHQpqBh5kUT3q2X6M5/5FqM/+Lb/RIsziejox+AHhRXmrbz+I8l2r2raCgpMcHnsiJ9ManURF5OogwJXW6hEad2umWR0fSNi57LAayr
+ 0WImOx2J
+ WPBdbBovrL1R4dpVMypNTK1MADqrj50m2GGwtcNMCqnKwkYyrAE+CM3qRP9uN7okvdDThAnVaaoU6TieZWxqFkZkXHRv3hxpqVWQylhvbNB9r8yR3KhfJ5BCEy1PGDjzqesH8fwzt3/ro8uUSblgbDdcAodIRwkz44SPrWvj+tdaMlppcbefQUvxx+F/o49fIQsuA0L9c1AzKoue/WHllO0IGAl/bLsOR5QbT5VYz388PPN7HPvlKNB4behW3koKhIOOm13doSHN8cVzy0NQWtxeVoSCUvvpuqgrfb10eWnwMgMwINVd/f3GgDthbfvfF+Vz1b9PSfbMWdwvzKbsP5YQC1Dn5b7QJH7OkdAy4B31V3BdBMShDKQw05VlsFGgva+puEUZQUG70U9fyZUF97p7O49nDvp9STZfFfb66d9ZESXqP4LTBD5qoRMJoMbF35KNI2DVO39BWMg8Z/Fyc84nvmuvjqbRa0bDG5WX151N8TEFD33tygyhUkUzLMqouxkukfAVr1gVYDNoeTgEPlZfYkoBa+YY+XS//9vw+7QOFQ73zR8xsaw5nP4L2hGxzC+NcO+P50Qx+2nuK2P4+3BD0ukUPVHRVjPUzXzphC3EUkCE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,235 +110,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a volatile anonymous page is discarded under memory pressure, the
-page table must record that the page was purged so that:
-1. Accessing the purged address while still volatile raises SIGBUS.
-2. A subsequent MADV_NONVOLATILE call can detect that data in the range
-   was discarded, clear the marker, and notify userspace.
+This RFC series revives and modernizes the volatile ranges patchset
+originally proposed by John Stultz and Minchan Kim [1].
 
-Introduce PTE_MARKER_PURGED (BIT(3)) using the PTE marker infrastructure
-and wire up its lifecycle across core mm paths:
-- Deliver VM_FAULT_SIGBUS in handle_pte_marker() when faulting on a
-  PTE_MARKER_PURGED entry.
-- Preserve PTE_MARKER_PURGED across fork() in copy_pte_marker() and
-  ignore it during mprotect() in change_softleaf_pte().
-- Drop PTE_MARKER_PURGED unconditionally in zap_nonpresent_ptes() on
-  munmap() or MADV_DONTNEED.
-- Add TTU_PURGE to enum ttu_flags so try_to_unmap_one() installs a
-  PTE_MARKER_PURGED entry when unmapping a purged volatile page; like
-  swap-out, it backs off when an anon-exclusive page may be pinned.
-- Make khugepaged and MADV_COLLAPSE skip PTE markers (other than
-  uffd-wp) at scan time, so that collapse does not try to swap in purged
-  markers.
+Volatile ranges allow userspace caches holding regenerable data (such as
+decoded image bitmaps or other private caches) to mark private anonymous
+memory as safe for the kernel to discard under memory pressure,
+bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+which unmarks the range and returns 1 if any pages in the range were
+purged while volatile (or 0 if all pages remained intact).
 
-Cc: John Stultz <jstultz@google.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Alexandre Marciano Gimenez <raging@google.com>
-Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
----
- include/linux/leafops.h   | 14 ++++++++++++++
- include/linux/mm_inline.h |  5 +++--
- include/linux/rmap.h      |  1 +
- include/linux/swapops.h   | 18 +++++++++++++++++-
- mm/khugepaged.c           | 17 +++++++++++++++++
- mm/memory.c               |  5 +++++
- mm/mprotect.c             |  6 ++++--
- mm/rmap.c                 | 14 ++++++++++++++
- 8 files changed, 75 insertions(+), 5 deletions(-)
+Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+calling MADV_NONVOLATILE before reuse gives userspace deterministic
+notification of whether cached data was lost without having to touch
+every page.
 
-diff --git a/include/linux/leafops.h b/include/linux/leafops.h
-index 4c1476ae3234..1408c1086c71 100644
---- a/include/linux/leafops.h
-+++ b/include/linux/leafops.h
-@@ -464,6 +464,20 @@ static inline bool softleaf_is_guard_marker(softleaf_t entry)
- 	return softleaf_to_marker(entry) & PTE_MARKER_GUARD;
- }
- 
-+/**
-+ * softleaf_is_purged_marker() - Is this leaf entry a purged marker?
-+ * @entry: Leaf entry.
-+ *
-+ * Returns: true if the leaf entry is a purged marker, otherwise false.
-+ */
-+static inline bool softleaf_is_purged_marker(softleaf_t entry)
-+{
-+	if (!softleaf_is_marker(entry))
-+		return false;
-+
-+	return softleaf_to_marker(entry) & PTE_MARKER_PURGED;
-+}
-+
- /**
-  * softleaf_is_uffd_wp_marker() - Is this leaf entry a userfautlfd write protect
-  * marker?
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 621c8653d8f7..f9ec2defc7b2 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -556,8 +556,9 @@ static inline pte_marker copy_pte_marker(
- 		softleaf_t entry, struct vm_area_struct *dst_vma)
- {
- 	const pte_marker srcm = softleaf_to_marker(entry);
--	/* Always copy error entries. */
--	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD);
-+	/* Always copy error and purged entries. */
-+	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD |
-+				  PTE_MARKER_PURGED);
- 
- 	/* Only copy PTE markers if UFFD register matches. */
- 	if ((srcm & PTE_MARKER_UFFD_WP) && userfaultfd_wp(dst_vma))
-diff --git a/include/linux/rmap.h b/include/linux/rmap.h
-index 0b332770abee..88b69a2dce96 100644
---- a/include/linux/rmap.h
-+++ b/include/linux/rmap.h
-@@ -102,6 +102,7 @@ enum ttu_flags {
- 					 * do a final flush if necessary */
- 	TTU_RMAP_LOCKED		= 0x80,	/* do not grab rmap lock:
- 					 * caller holds it */
-+	TTU_PURGE		= 0x100, /* convert pte to purged marker entry */
- };
- 
- #ifdef CONFIG_MMU
-diff --git a/include/linux/swapops.h b/include/linux/swapops.h
-index e7d0d529f3e0..1aa2baaed49e 100644
---- a/include/linux/swapops.h
-+++ b/include/linux/swapops.h
-@@ -298,7 +298,13 @@ typedef unsigned long pte_marker;
-  * PROT_NONE, rather than if they were a memory hole or equivalent.
-  */
- #define  PTE_MARKER_GUARD			BIT(2)
--#define  PTE_MARKER_MASK			(BIT(3) - 1)
-+/*
-+ * Indicates that a volatile anonymous page mapped by this PTE was purged
-+ * under memory pressure. MADV_NONVOLATILE clears it and reports the purge;
-+ * see handle_pte_marker() for faults before MADV_NONVOLATILE.
-+ */
-+#define  PTE_MARKER_PURGED			BIT(3)
-+#define  PTE_MARKER_MASK			(BIT(4) - 1)
- 
- static inline swp_entry_t make_pte_marker_entry(pte_marker marker)
- {
-@@ -320,6 +326,16 @@ static inline swp_entry_t make_guard_swp_entry(void)
- 	return make_pte_marker_entry(PTE_MARKER_GUARD);
- }
- 
-+static inline swp_entry_t make_purged_swp_entry(void)
-+{
-+	return make_pte_marker_entry(PTE_MARKER_PURGED);
-+}
-+
-+static inline pte_t make_purged_entry(void)
-+{
-+	return make_pte_marker(PTE_MARKER_PURGED);
-+}
-+
- struct page_vma_mapped_walk;
- 
- #ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 11ff98d55c76..24cb60230746 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1200,6 +1200,14 @@ static enum scan_result __collapse_huge_page_swapin(struct mm_struct *mm,
- 		    pte_present(vmf.orig_pte))
- 			continue;
- 
-+		/* Installed since the scan, see collapse_scan_pmd(). */
-+		if (pte_is_marker(vmf.orig_pte)) {
-+			pte_unmap(pte);
-+			mmap_read_unlock(mm);
-+			result = SCAN_PTE_NON_PRESENT;
-+			goto out;
-+		}
-+
- 		/*
- 		 * TODO: Support swapin without leading to further mTHP
- 		 * collapses. Currently bringing in new pages via swapin may
-@@ -1667,6 +1675,15 @@ static enum scan_result collapse_scan_pmd(struct mm_struct *mm,
- 			continue;
- 		}
- 		if (!pte_present(pteval)) {
-+			/*
-+			 * Markers such as purged or guard markers do not map a
-+			 * page that could be swapped in; faulting on them only
-+			 * raises a signal. uffd-wp markers are handled below.
-+			 */
-+			if (pte_is_marker(pteval) && !pte_is_uffd_wp_marker(pteval)) {
-+				result = SCAN_PTE_NON_PRESENT;
-+				goto out_unmap;
-+			}
- 			if (++unmapped > max_ptes_swap) {
- 				result = SCAN_EXCEED_SWAP_PTE;
- 				count_collapse_event(HPAGE_PMD_ORDER, THP_SCAN_EXCEED_SWAP_PTE,
-diff --git a/mm/memory.c b/mm/memory.c
-index 8b0c2c735d3d..eecb84bf76a6 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1919,6 +1919,8 @@ static inline int zap_nonpresent_ptes(struct mmu_gather *tlb,
- 		 */
- 		if (!zap_drop_markers(details))
- 			return 1;
-+	} else if (softleaf_is_purged_marker(entry)) {
-+		/* Unlike guard markers, purged markers are always dropped. */
- 	} else if (softleaf_is_hwpoison(entry) ||
- 		   softleaf_is_poison_marker(entry)) {
- 		if (!should_zap_cows(details))
-@@ -4736,6 +4738,9 @@ static vm_fault_t handle_pte_marker(struct vm_fault *vmf)
- 	if (marker & PTE_MARKER_GUARD)
- 		return VM_FAULT_SIGSEGV;
- 
-+	if (marker & PTE_MARKER_PURGED)
-+		return VM_FAULT_SIGBUS;
-+
- 	if (softleaf_is_uffd_wp_marker(entry))
- 		return pte_marker_handle_uffd_wp(vmf);
- 
-diff --git a/mm/mprotect.c b/mm/mprotect.c
-index 2888ee638d87..7e725c9ce215 100644
---- a/mm/mprotect.c
-+++ b/mm/mprotect.c
-@@ -247,10 +247,12 @@ static long change_softleaf_pte(struct vm_area_struct *vma,
- 		/*
- 		 * Ignore error swap entries unconditionally,
- 		 * because any access should sigbus/sigsegv
--		 * anyway.
-+		 * anyway.  Purged markers carry no protection
-+		 * information.
- 		 */
- 		if (softleaf_is_poison_marker(entry) ||
--		    softleaf_is_guard_marker(entry))
-+		    softleaf_is_guard_marker(entry) ||
-+		    softleaf_is_purged_marker(entry))
- 			return 0;
- 		/*
- 		 * If this is uffd-wp pte marker and we'd like
-diff --git a/mm/rmap.c b/mm/rmap.c
-index d1819fd69938..a3273a9a7d22 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -2359,6 +2359,20 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
- 			pteval = swp_entry_to_pte(make_hwpoison_entry(page));
- 			dec_mm_counter(mm, mm_counter(folio));
- 			set_pte_at(mm, address, pvmw.pte, pteval);
-+		} else if (flags & TTU_PURGE) {
-+			/*
-+			 * Like swap-out, back off if the page may be pinned.
-+			 * See folio_try_share_anon_rmap(): clear PTE first.
-+			 */
-+			if (PageAnonExclusive(page) &&
-+			    folio_try_share_anon_rmap_pte(folio, page)) {
-+				set_ptes(mm, address, pvmw.pte, pteval, nr_pages);
-+				goto walk_abort;
-+			}
-+			pteval = make_purged_entry();
-+			dec_mm_counter(mm, mm_counter(folio));
-+			set_pte_at(mm, address, pvmw.pte, pteval);
-+
- 		} else if (likely(pte_present(pteval)) && pte_unused(pteval) &&
- 			   !userfaultfd_armed(vma)) {
- 			/*
+If userspace instead accesses a purged page while the range is still
+volatile, the fault raises SIGBUS; after MADV_NONVOLATILE, the next
+access to it maps a zero page. Zero-filling on fault was considered,
+but this series chooses SIGBUS to catch missing MADV_NONVOLATILE calls
+and partially purged reads instead of silently seeing zeros, and to
+keep the optimistic read model from earlier series possible so readers
+can skip per-access MADV_NONVOLATILE/MADV_VOLATILE calls.
+
+Volatile pages share the regular anon LRU, so currently they are not
+purged when swap is disabled or full. Two alternatives were considered,
+but neither was satisfactory:
+- Keeping volatile pages on a separate LRU: changes eviction order and
+  creates balancing issues against page cache and swap.
+- Keeping a linked list of volatile pages only, in addition to the anon
+  LRU: allows scanning for volatile pages cheaply when swap is full, but
+  making pages volatile then requires scanning, which is expensive.
+
+As a future extension, finer-grained purge reporting could avoid
+regenerating an entire large buffer when only part of it was purged.
+Within madvise(2), up to 31 bits of a positive int return value could
+encode a coarse mask over N equal sub-ranges; configurable granularity
+or an arbitrary-length bitmap would instead call for a dedicated syscall
+taking an output bitmap pointer (similar to mincore(2)).
+
+Key changes from the earlier v14 series [1]:
+- Use PTE markers (PTE_MARKER_PURGED) instead of consuming a swap type.
+- Defer purging in shrink_folio_list() until after checking references
+  (immediately before folio_alloc_swap()), allowing frequently accessed
+  volatile pages to age normally via LRU/MGLRU.
+- Port VMA handling to Maple Tree and modern folio APIs.
+- Add a PGPURGE vmstat/memcg counter and a tracepoint.
+
+This series was evaluated with Chromium patched to back discardable
+memory with MADV_VOLATILE/MADV_NONVOLATILE, running the
+multiwindow-memory-stress benchmark from chromium/web-tests (30 tabs
+across 5 windows alongside 4 background Chromium instances in an 8 GiB
+VM with 8 GiB swap). Backing decoded image caches with volatile ranges
+reduced the software image decode count per run by 18.0% and total
+software image decode time per run by 24.9%
+(Renderer4.ImageDecodeTaskDurationUs.Software). Under slab_nomerge,
+VMA-related slab overhead (vm_area_struct, anon_vma_chain, anon_vma,
+maple_node) was +228 KiB mean (+1.55%, ~0.003% of ~7.2 GiB total
+Chromium PSS) and +76 KiB peak (+0.42%).
+
+[1] https://lore.kernel.org/lkml/1398806483-19122-1-git-send-email-john.stultz@linaro.org/
+    ("[PATCH 0/4] Volatile Ranges (v14 - madvise reborn edition!)")
+
+Hirotaka Yamagata (4):
+  mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA
+    handling
+  mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
+  mm/volatile: purge volatile anonymous folios during reclaim
+  mm/volatile: add PGPURGE vmstat counter and purge tracepoint
+
+ MAINTAINERS                            |   2 +
+ fs/proc/task_mmu.c                     |   1 +
+ include/linux/leafops.h                |  14 ++
+ include/linux/mm.h                     |  12 +
+ include/linux/mm_inline.h              |   5 +-
+ include/linux/mvolatile.h              |  48 ++++
+ include/linux/rmap.h                   |   1 +
+ include/linux/swapops.h                |  18 +-
+ include/linux/vm_event_item.h          |   1 +
+ include/trace/events/mmflags.h         |   7 +
+ include/trace/events/vmscan.h          |  24 ++
+ include/uapi/asm-generic/mman-common.h |   3 +
+ mm/Makefile                            |   2 +-
+ mm/khugepaged.c                        |  17 ++
+ mm/madvise.c                           |  29 +++
+ mm/memcontrol.c                        |   1 +
+ mm/memory.c                            |   5 +
+ mm/mprotect.c                          |   6 +-
+ mm/mseal.c                             |  20 ++
+ mm/mvolatile.c                         | 311 +++++++++++++++++++++++++
+ mm/rmap.c                              |  14 ++
+ mm/vmscan.c                            |  14 ++
+ mm/vmstat.c                            |   1 +
+ 23 files changed, 550 insertions(+), 6 deletions(-)
+ create mode 100644 include/linux/mvolatile.h
+ create mode 100644 mm/mvolatile.c
+
+
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
 -- 
-2.56.1.839.g22a8290db9-goog
+2.56.0.611.g1030f0b940-goog
 
 
