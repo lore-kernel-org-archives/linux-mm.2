@@ -1,111 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3015A606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D3AB606A33F
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 18:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrVKoqjT
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=XjQ3j4yO
 Received: by kanga.kvack.org (Postfix)
-	id B1BBB6B05B2; Mon, 30 Nov 2026 13:48:45 -0500 (EST)
+	id A362D6B05B4; Mon, 30 Nov 2026 13:50:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ACC116B05B3; Mon, 30 Nov 2026 13:48:45 -0500 (EST)
+	id 9BF916B05B5; Mon, 30 Nov 2026 13:50:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 993EF6B05B4; Mon, 30 Nov 2026 13:48:45 -0500 (EST)
+	id 886A06B05B6; Mon, 30 Nov 2026 13:50:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 767FF6B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:48:45 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 19B28160BCD
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:48:45 +0000 (UTC)
-X-FDA: 85492671810.09.C1AC506
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 37BFE20004
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:48:43 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YrVKoqjT;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of rafael@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rafael@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 629306B05B4
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 13:50:48 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 06BC7140B9B
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:50:48 +0000 (UTC)
+X-FDA: 85492676976.26.E208899
+Received: from relay.hostedemail.com (unirelay09 [10.200.18.72])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 2A687180009
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:50:45 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796064523;
-	b=3pE/Yfu68e4cTZg6DNgwCmpEL0zB39d6mX/pT/o4Dc4KgSyCe1jf5BCdlCZnyC4FIB1oEz
-	/A9be2n7Yr7DILDesYWbq48HV3uVy/EHD1aEngyK+PHaGOU6hTDEz8VQ2s9xlgBzUa+JJh
-	p1bx9YIs+pVboTm3LcZyq7N3lrz1SQw=
+	t=1796064646;
+	b=VoOmtRZkNS3x3FsGPh4nJ3githB47sZFrc9wojgfBWFo8tH4XvVxI1gqROT0f+yKb5/j0A
+	gY3kLqXSL6KsoQ4gl7+3DxVui0PJZ+KlUmo84plkLtLrwqRQ/sxGeiK7mFYP9X0Khx1OfX
+	f60WTYhhCSwJlpre28GuqO3HxYZJNb0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796064523;
+	s=arc-20220608; t=1796064646;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fxUWrMGLqSnnRy8vDkaiHnyx8dzbe7jUzxMnSowwLCU=;
-	b=CKp6BlPPi1g+naU7zpx/d8faktr2EDhhNhCO75PfjvJAEoaMroDpgtq6m94A81K1dudZDC
-	wfXH6tluszM1cW2rHad7vAfy8gK68EcAAuITG9CZZg7nzSnGa+UR8pHmO71v8ZUAiLsLug
-	RdLgAARLIzyt2r03JSr2k0jGneqfzeA=
+	bh=/kgRXYg3AOFMWRJBY35dJoi7Y4pcYJTYLPwDI3j306E=;
+	b=Pse+vUqURfu4NYFYOVZS1HkSOLC3uWygAr5RE4CxpA6GTvK79yPKnXIeto4Ya4t0bOcB5i
+	nBekdAyKosI6RQFE/YrIhe4P61WPi/wtkgTI8ffwUGswYRqD5aYiqJgAxmNDo0IKx1YBd7
+	ICtwkxLOF0a8zSzX4vyWbz0coTg21GI=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YrVKoqjT;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of rafael@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rafael@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6E48A448CD
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:48:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BEF1F00927
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796064521;
-	bh=fxUWrMGLqSnnRy8vDkaiHnyx8dzbe7jUzxMnSowwLCU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YrVKoqjThAeNZrDD2GFql+KYQjcZXCUIpaMRMAPJ11ou883UFQYj7Ej+N//RtONNz
-	 TDIqpN1tgYMrJc0WOE2DLC1u44PZhxrlXSLfJ3Dg8qpHGrDij7sIu+xRDhiy9EWBTe
-	 msl+5alWo2mLL43R5pOh5qxIkFa/eZ0ocJl5jl1dZ76Ghznpme7vP459RqAVu+CL0Z
-	 ofz99WV73khLnalksN21CaShIrRZvrow0Y+7v92mAkCa3sF5I2SLAwthnPcJYzT8M2
-	 wCxtPMrlFMa+rr7pqh40TVmSG9tEdaCCpOZ17zTP/1kac9RyUJT804BX1iFNt+j8Sx
-	 97l0x/9+cSIJA==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c14470729eso9695320e87.2
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:48:41 -0800 (PST)
-X-Gm-Message-State: APuU4Z+Gj6iHbdkyTaL0hJWToAiEIjvadn66BFHOttCcSdOhbocAZnGr
-	ACN23DRMsnZYxMVpzaAWFZMPfADMOfi2ASljM5bPeuM44lVAIaURC5/7vxEAH5Gb8uvKGwwmB6I
-	wdkbqQM5VEme/gVDpjLZSgVPBvnMtH+k=
-X-Received: by 2002:a05:6512:b8a:b0:5c3:538c:ba09 with SMTP id
- 2adb3069b0e04-5c3538cbf4dmr1657862e87.5.1796064520105; Mon, 30 Nov 2026
- 10:48:40 -0800 (PST)
+	imf06.hostedemail.com;
+	none
+Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id D20DA80B77;
+	Mon, 30 Nov 2026 18:50:40 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id D77A935;
+	Mon, 30 Nov 2026 18:50:28 +0000 (UTC)
+Date: Mon, 30 Nov 2026 13:50:27 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Andy
+ Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Josh Poimboeuf
+ <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Arnd Bergmann
+ <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>, "Paul E.
+ McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>, Ard
+ Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Neeraj Upadhyay
+ <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
+ Triplett <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
+ Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Mel Gorman <mgorman@suse.de>, Andrew
+ Morton <akpm@linux-foundation.org>, Masahiro Yamada <masahiroy@kernel.org>,
+ Han Shen <shenhan@google.com>, Rik van Riel <riel@surriel.com>, Jann Horn
+ <jannh@google.com>, Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov
+ <oleg@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Clark Williams
+ <williams@redhat.com>, Tomas Glozar <tglozar@redhat.com>, Yair Podemsky
+ <ypodemsk@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner
+ <dwagner@suse.de>, Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde
+ <sshegde@linux.ibm.com>, Dan Beimborn <Dan.Beimborn@qube-rt.com>, Pak Hung
+ Vincent Chiu <pak-hung.chiu@qube-rt.com>
+Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
+Message-ID: <20261130135027.364e6272@gandalf.local.home>
+In-Reply-To: <75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+	<bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
+	<20261130124446.72136a89@gandalf.local.home>
+	<75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
-In-Reply-To: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 30 Nov 2026 19:48:25 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
-X-Gm-Features: Aa3M54r6GHN_dNFaTha4-t_9zpYQ_RWuxaCvQjsKzGyCMLpCtEFyQsFaBtIG-xE
-Message-ID: <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
-Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: linux-mm@kvack.org, Andrea Arcangeli <aarcange@redhat.com>, 
-	Dan Williams <dan.j.williams@intel.com>, Dave Hansen <dave.hansen@intel.com>, 
-	David Hildenbrand <david@redhat.com>, Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>, 
-	Luiz Capitulino <lcapitulino@redhat.com>, Matthew Wilcox <willy@infradead.org>, 
-	Michal Hocko <mhocko@kernel.org>, Nitesh Narayan Lal <nitesh@redhat.com>, 
-	Oscar Salvador <osalvador@suse.de>, Pankaj Gupta <pagupta@redhat.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>, 
-	Wei Wang <wei.w.wang@intel.com>, Yang Zhang <yang.zhang.wz@gmail.com>, 
-	wei qi <weiqi4@huawei.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, Mel Gorman <mgorman@techsingularity.net>, 
-	Andrew Morton <akpm@linux-foundation.org>, 
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 37BFE20004
-X-Stat-Signature: 638soa96tpeaqt9rsdtkn5ahzm7okqcd
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+89cbd1kgRS+Jg2+yp4VqrVlSDAalVIRw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=/kgRXYg3AOFMWRJBY35dJoi7Y4pcYJTYLPwDI3j306E=; b=XjQ3j4yOa0zNxnymsfb+pN5aA6u6tk8QuejYWkpP10jsRxPuyojbg1FeUtOsfU16zYxGouuj6Iaic/RQFLyMmRscriK2I1c/gYAyfZzlTl1rw7GG93g7VisIoBm0CzXkkkPsEnlAPBym6GwqCj3JCbOK3s3hQ88pNfI25PObihU=
+X-HE-Meta: U2FsdGVkX1+kpuQENq+wEEso7Xy8JOy+BZLHFkT7WLYRlZub0vAX62CHX5iYNpoDZZY/ltUvdWsdz6nSIGLwPbiyNV/rlRZ35epKEIxzI7GDLp458sDfeVfrQDkvA/HO4dLnwPYaRIJxj8x2zVmBvDWvAggBUZB+Xf0N9ynz77JqLARguX6u6b3ixCxWAhBCdOCHrBBUgQ7wY8h57Kg9a5+PwdydRSzIOrH6oxZlRx2wJi/O33zKRtf1U8PH4PySHxEHKIOLhPHyMPHbXDQdBAYuLkJ9cGXDkxu1IjiEdbkzbCdcDf/sPe8arypA++1PAasEQbl/4Ai5iERjLkcWijkTgc9c9Yj9WvSNI1NJBMJwmf1sB0UEvqJU9bmsXbJ4ZNVij7ZS+PoZQVqT9MEs5w==
+X-Rspamd-Queue-Id: 2A687180009
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796064523-579690
-X-HE-Meta: U2FsdGVkX1/mHQ4qwONd7OI4PjicfDkNZ/gAOiKs1wC2LLI97iBPKGo/d4KZY/h0JhWlSGvVI7vF+rEnNUJyWc77+s+jqJTaRuydHhFbztnW8IDotR4M0Vy1oFXdkByce39Ud7lsxUednDlowy+Ov2qrgG3O1RgCW3WQDdt1UcxCO1RocqTUDcR0BAuFtHp+8c9++Zca90ivDRF2PvRN5s7UldDdHFoJ7nCUe4xXcVD8ck/IZ/7xfWP9FlW95lA0vaH7E5TUtpbRmXja7rxSe70VEjw7ph3TvhdHyUGucRyj6ORS1EmU54CP5hE9esKzQjL9TsIpucZD42srhW2OHbLmdQmRafeAhS7Eq9u2tRnHWShyIj32LjPBCj7vk9taznSRvM5Bi8zbTIuMR8IPRfv+gSG6Fx4tx0juAxjSGHnFoixTkwK/uH/13KJ9sGllIKkOk3XLU9w3Xoa0n65BJg5QUwINsIQVyO0JxNkMgojr7l6ujHo87sKnNAhiuh4xZoCRHPeFNNQbzM9lJasOzER6dJuRTgvigvFvcWlyafBlieFpA0ILw57z0ES3VJQ3sxcCAIYtm4XcGC1A/0Lhvsrd5jdkeyDEgSpjA/LhpxiSRSIZr4ahpABSGMGLbi/CCbQpW9VntD21vlmP1EuVNa9hV0HlsldNrGcfxkKbs9zwh/Xxm8L5iy5qFnJKMWB8quoo4Jc6jaJiAhedAw9kZA6xjabdv+2YMGfZf3bgkQU9iYBltiOXLhGE6uMSs2nlD3mLVHnYkyJYVISvCRVMG1X3C3bp4Uaz1v7+zDz20uIMinE9DOPkCgoZU2rv2Mj7zfGysbds6j+iIOmBte4PaiJjf4ko3F1v/9ah0YWFsgekJCHSzchr8q9q7nRjPnDbWz8bJ3Ol/I20IBOUTM5sXBY6azOFOZwy2BFASj+u/E7H+f7RH7BYYtcj3eSBGQd1QchXLQXx6kfXrVGyMhb
- ZUQw6zpM
- gqkhEz7Pj3T8Qjk2CJT9bxBzIDfNBW8aQ7FAbvmXJA6yOVSRd/sxNqbpfP0TbdxBhHsXG/wVfjvNP0E7gzfXjtv3tGZfvW0hr8MfLwQDGb89qNvrCnKpcyElbenQW36NoWA832x/v+EC9bzMcCJCEFMTlstBofpTKgiJJB7msRGn+5T3EEWkKCwI26c4JE1ouKm0j+pUn7Glrjwx7mYlBeXFgS0HQS9AdwpiCLMcUaocWnTJvDtMzvgxSpO8m9z790e5pFFizAH06lY5/cium1/g56ir6rxKBbrdI9KAaZelzBDnTKIndKpJB+R2kd6eskaXFRUefO+TOV9XANpQjyugYTGWyFWHryEQSVvqnJv+1JR6tpAWT8uS6byNc8tfT2BrhQLwKaVrV1gAZ9twO+1q54IBtyJOHfZxE95T7itcTCrfz1ts7lH8X2AaLW1tNg8p8Cn8Vfo8sqMsg/nRhPV0EgLNzGu017x2DWMWddmKzs/+dInAWM2uI6K7OWRexZ9nfR6CYTxcGydhCJS/OFoYpzlCTKos6Y3vExvb9t1UYFT+OO4GoVzsvfb0xCAASYmqs78YjfVZfnZz9wlbCKPhVrfEkTiaL9TBakqUNqTPuFFrvbcJXy3eNrnKxi4AWxkDb80W0dgl77eKzt3MqpuTKBPQLv/6fyXY31JEUeFp+d7/o57jSjvKKbETP+3fKX7eGzys2hYUC9IMcsXPHmfhho/SxmtLkgGQgzzeh1nAl+xSuiICw2LNnyNL9VkK6Nzo09pj80/SJbh0isnVi2H482vFm5xiMpV5fz+HhyDrU63WaUKm0UwS6a9Z49Fnklm16zyMbfkfFVI7wRlC7VIt6ax+eV+QgkyLV0/7p2bVAs/B2nP8P0hF/dJbK6iB8y7NX
+X-Stat-Signature: arm53q5ycqzjq8657e6qzfqff7q4spc8
+X-HE-Tag-Orig: 1796064628-568861
+X-HE-Tag: 1796064645-906955
+X-HE-Meta: U2FsdGVkX18NzGy3TCUcESfbI3gQTDshn7blWq9r7EYKD1C/ylSMQ4htw1IcomIzeuDMUmRWWlMRLQYpupnZJ33u9qVCh2kv8tJh+Vh+O6db1HKz0M/LnQye5GPGRtL35++HBnaM84S6SJmqMX3wwi9Wu7qYZO6s3L7YCATYu/YBUhxyOIj7NfLF/hR9hFfx0fkTfNA///NU+cMtc89nG7UVlQPA4TBgOnkYhrDvpQ8ScKYJc8bFvSMf9DZKk4Fpnlz8dNxpqLSjLlr2AqaOw6QU0tUdYb4xrxec7spJfjrnbPm37rPqQiq4zcDtyMmXhrSijV/l2KsymDrollKbcDaW3CqkjWeovKL3oCpR5Q+GCZdRpUeHQKUSQKQ7za/CmhUunbNYP6FHlQIvoOhPfm8tf63WMz6y4ITS4CV8BJmCo5gu1/twCumYgdq9izlllBr7kVoFZx3N4HLjHOdT+PlPPI4zQBtoyLFnbcxwQqnjyXcO+e7xUuLY/7aIMJyqBZtW6G25pFntMes24vOagiOjw+E7GZTJOiMnhaUmFUqwXD0NYI6fk7t6Z82VzcmWgvuw31mdJYlkhvfkLR/4nTdIyPrL8pvOy9bifkUSQNyru9HIZbTR+Jkex3ViW8Be2zrVdbpbyhmwRUNEqBAwMfKHkRlChRg96MUFUy+CjygczOzpcfGom2YGHsNN+LITdoKMP+KaB0gTf8An0VyGA5G8GMgUBAn2wjo+ty+6TOh4EtQ/tOMA3vHMQJQKta61JAfgSP+h+HxkeQR66kh6tqGOXdYoZ+7aebwVSE2MApN3zWUr1HV/o4aEeaPmIAWJulEdUNZQXW7aSX3Ub3aM5Fq+/fF7FuwDLyujaVWA94aPKcKOC+BL2nWziBhMHh7syqT7eevSMGsZh8o2Qw3x1oqoKsvfsR/VlHpdFr7QxbAjy8D+AD2YzdToT+Is+lEOm5/8OSe8sDBRTLzvmVs
+ f+91Rgf5
+ oaoPq87+0wEHlUWSIZZ3txW6+h2YDYEjWZJIuSp/CURml32/oR386crNPuAdzxZZO1GY0txxt+MXlRhJmQo7JFA2/6+MSpyCE5bHB1Stlky1XNs0gUF6qaQ3hEo6f07tw7C1x91lqmE54YMkFsY6rSAK1LliQXPwaygc0YaH33gqpzLfZ6F4aF1iSNT95wYcLxGuIByjCjrjsiA9L6VDYr2DRNgsdF6Tid6u1fkdskYEXXCy7n3TVT30rxnda50vuwBoN96l/2YwawcpVDlybpXnoIefAhktdgdX2
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,63 +111,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 6:03=E2=80=AFPM Michael S. Tsirkin <mst@redhat.com>=
- wrote:
->
-> Free buddy pages are excluded from the hibernation image, but the struct
-> page entries containing their PG_reported flags are saved.  If
-> PG_reported is set, then after resume, page reporting will never report
-> these pages. But this is wrong: the restore kernel may have written to
-> these free pages while loading the image.
+On Mon, 30 Nov 2026 09:55:32 -0800
+Dave Hansen <dave.hansen@intel.com> wrote:
 
-Why would that matter?
+> On 11/30/26 09:44, Steven Rostedt wrote:
+> > On Mon, 30 Nov 2026 09:31:55 -0800  Dave Hansen <dave.hansen@intel.com> wrote:  
+> >> On 11/27/26 12:12, Valentin Schneider wrote:  
+> >>> So yeah, thoughts welcome here!    
+> >> My first thought is that it's not worth it. Want to skip text patching
+> >> IPIs? Get a Meltdown-free CPU.  
+> > Hmm, how does that help?  
+> 
+> I honestly don't mean to be dismissive about it. There are natural
+> limits to how far we're willing to push the kernel to achieve a given
+> goal. Think of the 4G/4G kernel patches [1] for example.
+> 
+> There were two ways to get 64GB of RAM on x86 in those days: Run the
+> 4G/4G patches or get an x86_64 CPU. The upstream kernel path was "get an
+> x86_64 CPU".
+> 
+> So, how do we avoid text_poke() IPIs? There are two paths I see:
+> 
+> A. Get a Meltdown-free CPU.
+>    Pro: Simpler kernel maintenance forever
+>    Con: Lots of otherwise-fine CPUs can't avoid the IPIs
 
-The image kernel will still regard those pages as free, won't it?
+I guess my question is why does a Meltdown-free CPU not need the IPIs?
 
-> Clear the flag on save.
->
-> Fixes: 36e66c554b5c ("mm: introduce Reported pages")
-> Cc: Andrea Arcangeli <aarcange@redhat.com>
-> Cc: Dan Williams <dan.j.williams@intel.com>
-> Cc: Dave Hansen <dave.hansen@intel.com>
-> Cc: David Hildenbrand <david@redhat.com>
-> Cc: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-> Cc: Luiz Capitulino <lcapitulino@redhat.com>
-> Cc: Matthew Wilcox <willy@infradead.org>
-> Cc: Michael S. Tsirkin <mst@redhat.com>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Nitesh Narayan Lal <nitesh@redhat.com>
-> Cc: Oscar Salvador <osalvador@suse.de>
-> Cc: Pankaj Gupta <pagupta@redhat.com>
-> Cc: Paolo Bonzini <pbonzini@redhat.com>
-> Cc: Rik van Riel <riel@surriel.com>
-> Cc: Vlastimil Babka <vbabka@suse.cz>
-> Cc: Wei Wang <wei.w.wang@intel.com>
-> Cc: Yang Zhang <yang.zhang.wz@gmail.com>
-> Cc: wei qi <weiqi4@huawei.com>
-> Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-> ---
->  kernel/power/snapshot.c | 5 +++++
->  1 file changed, 5 insertions(+)
->
-> diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-> index d5dba0e50b2eb..82775e91f79c5 100644
-> --- a/kernel/power/snapshot.c
-> +++ b/kernel/power/snapshot.c
-> @@ -1274,6 +1274,11 @@ static void mark_free_pages(struct zone *zone)
->                 list_for_each_entry(page, free_list, buddy_list) {
->                         unsigned long i;
->
-> +                       /*
-> +                        * Free page contents are not preserved across hi=
-bernation.
-> +                        */
-> +                       __ClearPageReported(page);
-> +
->                         pfn =3D page_to_pfn(page);
->                         for (i =3D 0; i < (1UL << order); i++) {
->                                 if (!--page_count) {
-> --
-> MST
->
+Text poke changes the running kernel text. To do so, it must synchronize
+*all* CPUs. It's needed because of required memory barrier that all CPUs
+must perform.
+
+In order to convert a nop into a jump, the patching CPU will create a new
+page table over the text page that needs to be udpated. It then inserts a
+breakpoint at the beginning instruction. In order to make sure all CPUs see
+that breakpoint, it issues an IPI to all CPUS to force memory barriers. It
+then updates the rest of the instruction and issues another set of IPIs to
+force all CPUs to see the new update. It then replaces the breakpoint with
+the jump op code and now all CPUs see a jump and not a nop.
+
+Of course a CPU running in user space under NO_HZ doesn't need the IPI as
+it's not executing kernel code. Which is the point of this patch series.
+
+
+> B. Merge something like this series
+>    Pro: Old CPUs are free of text_poke() IPIs
+>    Con: A harder to maintain kernel forever
+> 
+> So, how does it help to just throw out all the old CPUs? It makes
+> maintaining this chunk of the kernel easier forever.
+> 
+> 1. https://lwn.net/Articles/39283/
+
+I haven't looked at the entire patch set yet, and I'm guessing there's ugly
+logic to handle old Meltdown CPUs. I'm fine if we only make this feature
+available for kernels without the meltdown mitigation. My point was that
+even with a Meltdown-free CPU we still need IPIs.
+
+
+-- Steve
 
