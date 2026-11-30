@@ -1,94 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B3FE606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 14:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B17EB606A32A
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 15:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmLCKwtE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByjcyjUE
 Received: by kanga.kvack.org (Postfix)
-	id 56CD26B05B0; Mon, 30 Nov 2026 09:58:27 -0500 (EST)
+	id CEA2F6B05B2; Mon, 30 Nov 2026 10:00:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 51DB16B05B1; Mon, 30 Nov 2026 09:58:27 -0500 (EST)
+	id CC22B6B05B4; Mon, 30 Nov 2026 10:00:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4333F6B05B2; Mon, 30 Nov 2026 09:58:27 -0500 (EST)
+	id BFF9B6B05B5; Mon, 30 Nov 2026 10:00:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 23EF36B05B0
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 09:58:27 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9D1B780AA9
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:58:26 +0000 (UTC)
-X-FDA: 85492091412.16.D3B7C9D
+	by kanga.kvack.org (Postfix) with ESMTP id 8D46A6B05B2
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 10:00:00 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0F20E80A9E
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 15:00:00 +0000 (UTC)
+X-FDA: 85492095360.17.9B83123
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 0446CA0016
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:58:24 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VmLCKwtE;
+	by imf28.hostedemail.com (Postfix) with ESMTP id 4D8C0C0010
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:59:58 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ByjcyjUE;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796050705;
-	b=ce0mloIw6WkZ4YyW22VaPK3mMve7iLh51+7iGxcePIgmfrepEHGb5Ks3x+68rwGsqJHuvj
-	j4ceCefAtJZuI4HT5UeWA8ePl/lNjKvfIz4rA/sypHcLH7dBB5q6s57WDmvu73oPT6qSgp
-	vQJ1Wg/3Pl3b6AhbUmyZnYG9t7aK25E=
+	t=1796050798;
+	b=iSjnXbMi3kG3Kq92YcJ2VHYWLhqsUtDWsJ11LY+Znnz+OqYLgjv1knJBOz3JEP7vxIV9VQ
+	dymV1ubb15Xvfx2TmD0oE+1pcoi/rKbooEfjFcmqJMWrTnMRZvEubBPxoUqN0oPgfTuw1+
+	j/2Iymdo6zLDt1/K5R45LbUYXmVt0ho=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796050705;
+	s=arc-20220608; t=1796050798;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=q7wo853ldcRjtuE10cOilFu+8lA4kjNHA/mmh+uFsmI=;
-	b=CpRaJzaXzudBjL2B34IuZPjbKFWkgy/6t2ju+FW+l6GsixlIDPmKEbLJfN1bgB2yob+8Yp
-	Eldd9Qq6bS9ScxXf6xsqOGqR5MR1b5c3AbH0kEvtjaUMyoCHWMjThwBIAqsjzasMwpwXNh
-	Bq1pZP8QRlutOg1HX4JUCcvWhlx8XoI=
+	bh=P3Bg3J8nM18q7dLL0JZaEPtkMyIzpekqxYnfeU+jJXM=;
+	b=l9ISIxQWFHNqRR3vt1GKnoR0SCqGAG0kl9X2swtSS0ML1L/yykFC5eqvxpPSdqJpmC1GSh
+	cqAFPFWXA88JYMQs432XRoSbyC5pgayvPjXAhQV7u1mq9f16t45eTzJcDy0QATc33zZ+vY
+	5kRoEEw7pR0+e7AV5lEH+2s4AbPnRIc=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VmLCKwtE;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ByjcyjUE;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of tglx@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tglx@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6FDBD4342A;
-	Mon, 30 Nov 2026 14:58:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BF31F00897;
-	Mon, 30 Nov 2026 14:58:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 785EE4124D;
+	Mon, 30 Nov 2026 14:59:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402031F00897;
+	Mon, 30 Nov 2026 14:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050702;
-	bh=q7wo853ldcRjtuE10cOilFu+8lA4kjNHA/mmh+uFsmI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VmLCKwtE3JMQevmwo20lknkKZRvbqh7rlQpLpnJKWvb24dZ5dLvRpCgA6ud42yAVz
-	 maHRzrJBgmaxXrLWg59doeSNrUOmMPOOQJxlsgYQRaVJs/fYWAuCJGjZGK2Euh30PP
-	 QM7T86vtcmQPuU5LvP+UUk1zJX3XGo2OD/ijjX9kcOFeir+ufYE41htjSBh5j+DvVC
-	 qFL1LMshn3ZEJTnV8HiW3Jj6nPgyFeL/C2xtTlTCPT5TmagsXsaAoB3xU5NYzQO/sm
-	 hrkwr5QduWpGyaBP+i1rLq780RIqmZ9nCHBXC4sgLZTRTnSb/ikzBfkocYEOP69MtF
-	 Sl6/yK3Wqdsww==
-Date: Mon, 30 Nov 2026 14:58:20 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] mm/slab: handle __GFP_NOFAIL better with prefilled
- sheaves
-Message-ID: <aw2HygPvtVAnjRZ3@thinkstation>
-References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
- <20261127-slab-ai-fixes-v1-2-cf13b6be6692@kernel.org>
+	s=k20260515; t=1796050797;
+	bh=P3Bg3J8nM18q7dLL0JZaEPtkMyIzpekqxYnfeU+jJXM=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ByjcyjUEG7YQUs4kXEuxMuUtwxFwn4IZa9cmtjQsle2+ECOpkKpAR22B7FX7/9vZa
+	 0z7SNqGkaFwN8VjMMdTZqUwcfcTYE7WzWUwOY+5tNk87A2+9m+Zj75CXlgEt3Pzmc1
+	 UXvIygJfca2uFZVEMu4wcprijXU6US+3dHwlSxf7cqdYeBM4CeAeGw90AJldQoTW5H
+	 e3YvByra4zOhUDpK850HofjmGaKEgw9DZE42q8GSEg8bnixAFAknezoxUNApnBJMMq
+	 03+jMzWzQMMt6lpRVPiF/eQLljjwbHUEfIMaZYxCUQabLbvXZQcaJ7bnOuKTRbzFRc
+	 dg//zTH3QMpaQ==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu,
+ xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
+ Maier <dmnk@google.com>
+Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
+ affinity
+In-Reply-To: <awyrCYBrJS-CuBE8@gmail.com>
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
+ <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
+ <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13> <awyrCYBrJS-CuBE8@gmail.com>
+Date: Mon, 30 Nov 2026 15:59:53 +0100
+Message-ID: <87ecc2qs9i.ffs@fw13>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-slab-ai-fixes-v1-2-cf13b6be6692@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 0446CA0016
+Content-Type: text/plain
+X-Rspamd-Queue-Id: 4D8C0C0010
+X-Stat-Signature: qszyfkieqpfx4c5d7pe8zrpz1jtwjwnx
 X-Rspam-User:
-X-Stat-Signature: x579b7x3mn5famajaki56juuhzayyzqg
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796050704-925428
-X-HE-Meta: U2FsdGVkX1+Vp2iDgiUwiL51SlcvEZsmqb5V0iYlsnVOyMxzp5UKBRM25R5HWaA7I+ztQOzDt52rnIIAZdvO/Tu13Ukxgm8w0DYe+f2QX2tOkWIoTFwRiI9zd7JUXwKy6cR5Rn3oaF2R/Uz7/sixOpBXtD1FaqnemjEmLU3EV6wVtFNELM/BK4cHFBA/eJzzcA6UTPNaIajH0OIRsmRYD8yq9NqT6Cc9EnOPSjI4KG3fQF4Jg/g3ia783d2ErqOKGWxzLHDTwXcrfe2Ua2QkQ7milNrZsj826gVmubgaoUR2tR8+mL1wdSTM2+4skagy0tNdF6Vht3muTJ+3ZoITAtefRiH4UXnDG37TEWZr7c9+WgmURLBaqXJn1yMvVyaa3hgH/HRLMLY3Ds0gxSV+ZbTJ1wiLnkowxbRNWhQKPnPQmZDV0In4qDK2XV87RFhq+fHZs2LE7A0ZZKuQDJ5FIrt5O+nA4Ky2X8kgRkU2+aihxbjxeN96eZ7TShNAIw1EyL30UqCPxoarSslsuiHMfVTKhFcDYfQ6FqhuK+8nfMWMsQ+wQ/Lxm5EbbSXRKsN77ANQWarKW8rJzDEgWD2Ea8rw9VOu9tXxjSRk1dmusiYp4pSp33r3mz0IHCr+BGJpkXVv0ALtg5oE4IVQEW6D6neBEbG25ESqLi9YHTl4Rmf0qi6KDMoiBytxyWUVi1sSu4VFZJ7LE/EQjDdDujiz4NpOCTxRZ1taotF8lD+/Kp/yT3KddtL4k2CRBMT47CsMZ9msWy+UGT+J+xDa36p3fu0etIqBlMO2ty78DivdEJvXQdASmqT1kQN1VGQQRebOKWIk5/UEnjIXToUb6QSWdPv3dFMSdOE9fe9wBj9mlD5Ca6UC5FEApFrITeJpEkDNALJBS8yS9oXRCGnQFg+kKvS2ULQdSYggmUvXKNpeOeCpJkff72ncnHttZSuazAUFxPsB0Nhet9ygA/b8rQh
- 5e6CISW3
- A7lhGTCzuRqk3FuaPRYv1VUcrcx8TnONfWyNPXzOF0/IFAxhatUW3XNaOStYI0DInTrJwOOxwDdWhHF59Et5kxFz1PLgo5FswV5nuwkHnlh/yF2iNBqxZjqhHYQSCKCXrxPH2um9E0hBboLwgk+BQxDoPMs/thRD13VEOejxG9USAfT4ohaoRjwGc2ezi1JOs1un70QwUHrrIuVMmPMVKsUPttbVIt1fUmoTGoClyCcL872zmBUELOopnUB5KCG6+Haa7F1iqS2uqJWCq719pibJQfdjjIoyjXbUqgo7Fw3zxOfo/zjGj3ZcgWARGj8eir7iOGRJelxRWbO/APxR8/DdB1qsRYVaO0dQQn4ZroMNFludTGZC3bQHq+IKPvK1DHKSg/fiq3j/I+N4abTSRB5LSnrk+9fTM/6FweKGfcll0SfczDM+0jVQftUt9gBJ2kt3K1DLK776HMyRvJ1B8bNoT0keLJYJgsMoKHLGEyJp7UxrYdx2Xva4nunp0kOGsHO8Sln8gg3Q9Mza4q2kSZ0MLDb9JsMw2/Zol8u1xNlVGB+4=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796050798-924500
+X-HE-Meta: U2FsdGVkX1/avjUInhBxOcVA9edggsah7Mx5WuLEVdeULHOdTkAsHt9vbA4qAHva+lXMXLxtLoQo0k9RGUNCHvwUhhFx8LuOTq0ENByTL1wFzJ3hP+WFsMlwc3LkvoXtaFm4DlzRHAugGGOckYXxKHG/Mic2+j2NdKrvCx9coQB8gnp6SmP/0eCPMBvTBoKSrqAjV3RZyWW1DM+YqwchmSlDZz+DwqZpekd87dCSecWdBO+X3rM2UCNAQxKEzJGmFwYDj62XL5faUmIhS5YVqkBmYp/5OMgiLuG66kkbiL82owouOQos6J/+QsvpVgTlmTl9ZzS1KjHVy9ECweI6u3Wu3Y/sNubLT9j329xYMmJGJIs3M/rNVoD6lxodu73pgkLyb0PVkcd2jOcVutAsRokxT/wiNhulaC6FoOdhPREVgMh6ZO9HfOLRk/FZJ0hkeowCJtbYzdRD5qWsxy9lMiY7NEC4v4pJL9axJ9gIM72BulP1ubOK70BofiKKg/m0X9swPNLWdtmKSgXMbhH1WOzbT42/okhvOgfK40SIe7hluncgO4DvTAVNDgJyqoDq6KPNZlLD6P1Zp75bycaaLzNhwlUt+sa25HIzGaiUowkxwENQND4fSHurnwVUlkvLqYilx6Wb+n2PS7yUka1eqSqSygSkEjudZtiNNxfVOx+WW92lQtVS/D+vpbW68GDLQgfeCCTjWeb/sP8aXPSJojs1kriYYK9RQclTtij7k86N/FWH2wHN01vWwiP8QChEcl3o73l+TW9sUPlGZu+L/fQxXJHJsqgAmb32ezqsd9M+KcH0WbEVqprbLaZRwq9f4S3M+avgrMqvoUi60p20ll6QrYt8o+/42OYBfjQgXOILC61PX5qBv9oVTqP9bWoofZWUT/Tm7/Biw+bstBZcZSbET6hXweyRe/OFyKbhpdFeyCbrfu4r7nPAcZl/NjFkJAnp4YVuOq+oU5y7YV/
+ 0EE9QBRa
+ Z2W/nJG9k+AxR1Vz5MHEKg0LS/wnc3aJZqBdVRTntGxAFSHJQg9EeBsEkBffkLXuFFSZrJgSqzXjtgTFIaVWo2bNXTW406GBYwfAFSlVzY3GoQrDS8z+C4C7oIah97PtuSnIKSGN3h5qEdp31pLnr0GUOMk3tW3EkNm6HN7mi09kujKZHXfzdcXLferMz3uafhnsJtF+J4jVwSvtvuSndpSLX3gVSyhW/c+/2ERR6txoDR3MkD5voodBsvq8hIzcJcDNcUQCl9j3Kg8H8omnyvxt6RVISvkreXkhwKmyqq10/Cl3A0LNg47NPVcNrE4/8TE54fH7v1QEy4ceiiEQAi9qXR3fqJqpPIvf+S+Sb5v/EkRRADuHbL7QY++kk35DLw2hzLfB1wUCGTOt7JC/PrcRBGpouzjkCM/62Vb3RGwUwv0TcWqYN6hPN0n1SpCnWC51ILNdLWaijLZiNjtv7fKk8BuhC2earYWNGhmSfU9+SDuVYZT0+ruUdHg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,91 +104,128 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 09:12:31PM +0100, Vlastimil Babka (SUSE) wrote:
-> If a prefilled sheaf is requested with __GFP_NOFAIL in a
-> gfp_pfmemalloc_allowed() context, the following can happen in the
-> initial __GFP_NOMEMALOC attempt.
-> 
->     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
->       new_slab()
->         __alloc_pages_may_oom()
->           if (gfp_mask & __GFP_NOFAIL)
->             ALLOC_NO_WATERMARKS   the slab is pfmemalloc
->       alloc_from_new_slab()       its objects go into the sheaf
-> 
-> So the sheaf should be marked pfmemalloc, but isn't. Fix this by
-> removing __GFP_NOFAIL from the __GFP_NOMEMALLOC attempt.
+On Sun, Nov 29 2026 at 23:54, Karl Mehltretter wrote:
+> On Sun, Nov 29, 2026 at 10:48:39PM +0100, Thomas Gleixner wrote:
+> vfork() and CLONE_VM without CLONE_THREAD breaks that assumption:
+> de_thread() only terminates threads in the same thread group, not other
+> tasks sharing the MM.
+>
+> When execve() fails in a CLONE_VM child before the MM switch,
+> sched_mm_cid_cleanup_execve() modifies the shared MM locklessly while
+> the parent's threads are still active. Allocation-failure injection on
+> x86 KVM hits:
+>
+>   WARNING: kernel/sched/core.c:11198 at sched_mm_cid_after_execve+0x309/0x3a0
 
-Hmm the underlying problem here is that slab can't tell if it might be
-allocated from memory reserves or not just by looking at the GFP
-flags?
+Groan. This MM sharing is a real pain...
 
-We should probably set sheaf->pfmemalloc to true in refill_objects()
-when it ended up allocating a pfmemalloc slab and refilled objects from
-it.
+> Could both hooks move into exec_mmap() instead?
+>
+> Leave the old MM after mm_exit_exec_release() and join the new one after
+> mmap_read_unlock(). The only failures in between are killable lock
+> waits, which require a pending SIGKILL, so the old MM never needs to be
+> rejoined. This removes new_mm and sched_mm_cid_cleanup_execve(), and
+> avoids holding the locks across irq_work_sync() and cancel_work_sync().
 
-> For consistency, also adjust kmem_cache_return_sheaf() in case somebody
-> would hypothetically call it with __GFP_NOFAIL. Just drop it
-> unconditionally and also add __GFP_NORETRY there to make returns
-> cheaper - in a low memory situation, keeping the sheaf from being
-> flushed isn't a priority.
-> 
-> Reported-by: Chris Mason <mason@kernel.org>
-> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
-> Cc: <stable@vger.kernel.orG>
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
->  mm/slub.c | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 5fd148f11efd..20570e4f1795 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -5204,8 +5204,10 @@ static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
->  		return 0;
->  
->  	gfp_nomemalloc = gfp | __GFP_NOMEMALLOC;
-> -	if (gfp_pfmemalloc_allowed(gfp))
-> +	if (gfp_pfmemalloc_allowed(gfp)) {
+I thought about that and then discarded the idea because of your ptrace
+overriding signal thing. My tired brain obviously did not see the
+connection to SIGKILL. Thanks for pointing it out!
 
-As pointed out by Sashiko gfp_pfmemalloc_allowed could still
-return false with __GFP_NOFAIL. __GFP_NOFAIL is not included in
-__gfp_pfmemalloc_flags() but it _may_ end up setting
-ALLOC_NO_WATERMARKS.
+That makes the whole thing even simpler. Updated patch below.
 
-> +		gfp_nomemalloc &= ~__GFP_NOFAIL;
->  		gfp_nomemalloc |= __GFP_NOWARN;
-> +	}
->  
->  	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
->  
-> @@ -5345,12 +5347,18 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
->  
->  	stat(s, SHEAF_RETURN_SLOW);
->  
-> +	/*
-> +	 * If we end up refilling the sheaf, don't try too hard.
-> +	 */
-> +	gfp &= ~__GFP_NOFAIL;
-> +	gfp |= __GFP_NOMEMALLOC | __GFP_NORETRY | __GFP_NOWARN;
-> +
->  	/*
->  	 * If the barn has too many full sheaves or we fail to refill the sheaf,
->  	 * simply flush and free it.
->  	 */
->  	if (!barn || data_race(barn->nr_full) >= MAX_FULL_SHEAVES ||
-> -	    refill_sheaf(s, sheaf, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
-> +	    refill_sheaf(s, sheaf, gfp)) {
->  		sheaf_flush_unused(s, sheaf);
->  		free_empty_sheaf(s, sheaf);
->  		return;
-> 
-> -- 
-> 2.56.1
-> 
+Thanks,
 
--- 
-Cheers,
-Harry / Hyeonggon
+        tglx
+---
+ fs/exec.c           |   13 ++++++++++---
+ kernel/sched/core.c |   14 ++++++++------
+ 2 files changed, 18 insertions(+), 9 deletions(-)
+
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -858,6 +858,15 @@ static int exec_mmap(struct linux_binprm
+ 	/* Clean up futexes and release the mm */
+ 	mm_exit_exec_release(tsk, old_mm);
+ 
++	/*
++	 * The below lock acquisitions can only fail due to a SIGKILL. In
++	 * that case the task will die and even PTRACE won't be able to
++	 * resurrect it. So this is the safest place to leave MM CID
++	 * management as there is no way that this will go back to user
++	 * space.
++	 */
++	sched_mm_cid_before_execve(current);
++
+ 	ret = down_write_killable(&tsk->signal->exec_update_lock);
+ 	if (ret)
+ 		return ret;
+@@ -908,6 +917,7 @@ static int exec_mmap(struct linux_binprm
+ 	} else {
+ 		mmdrop_lazy_tlb(active_mm);
+ 	}
++	sched_mm_cid_after_execve(current);
+ 	futex_exec_done(tsk);
+ 	return 0;
+ }
+@@ -1853,7 +1863,6 @@ static int bprm_execve(struct linux_binp
+ 	 */
+ 	check_unsafe_exec(bprm);
+ 	current->in_execve = 1;
+-	sched_mm_cid_before_execve(current);
+ 
+ 	sched_exec();
+ 
+@@ -1866,7 +1875,6 @@ static int bprm_execve(struct linux_binp
+ 	if (retval < 0)
+ 		goto out;
+ 
+-	sched_mm_cid_after_execve(current);
+ 	rseq_execve(current);
+ 	/* execve succeeded */
+ 	current->in_execve = 0;
+@@ -1885,7 +1893,6 @@ static int bprm_execve(struct linux_binp
+ 	if (bprm->point_of_no_return && !fatal_signal_pending(current))
+ 		force_fatal_sig(SIGSEGV);
+ 
+-	sched_mm_cid_after_execve(current);
+ 	rseq_force_update();
+ 	current->in_execve = 0;
+ 
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -11063,7 +11063,7 @@ static void sched_mm_cid_fork(struct tas
+ 		if (!mm->mm_cid.users) {
+ 			sched_mm_cid_add_user(t, mm);
+ 			t->mm_cid.cid = mm_get_cid(mm);
+-			/* Required for execve() */
++			/* Required for execve() as the task is running */
+ 			pcp->cid = t->mm_cid.cid;
+ 			return;
+ 		}
+@@ -11161,10 +11161,12 @@ void sched_mm_cid_exit(struct task_struc
+ 		}
+ 		/* Last user */
+ 		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
+-			/* Required across execve() */
+-			if (t == current)
+-				mm_cid_transit_to_task(t, this_cpu_ptr(mm->mm_cid.pcpu));
+-			/* Ignore mode change. There is nothing to do. */
++			/*
++			 * Ignore mode change. There is nothing to do as the MM
++			 * is going away in the common case. A potential execve()
++			 * failure which requires to re-join the MM's MM CID
++			 * handles a stale transit in sched_mm_cid_after_execve().
++			 */
+ 			sched_mm_cid_remove_user(t);
+ 		}
+ 	}
+@@ -11181,7 +11183,7 @@ void sched_mm_cid_exit(struct task_struc
+ 	cancel_work_sync(&mm->mm_cid.work);
+ }
+ 
+-/* Deactivate MM CID allocation across execve() */
++/* Deactivate MM CID allocation across execve() switching the MM */
+ void sched_mm_cid_before_execve(struct task_struct *t)
+ {
+ 	sched_mm_cid_exit(t);
 
