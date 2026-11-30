@@ -1,147 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05AE2606A320
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 19:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21410606A320
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 19:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ja3e+EWN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pWZGrRrC
 Received: by kanga.kvack.org (Postfix)
-	id F1F2A6B05B6; Mon, 30 Nov 2026 14:11:37 -0500 (EST)
+	id 251986B05B7; Mon, 30 Nov 2026 14:13:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EF6346B05B9; Mon, 30 Nov 2026 14:11:37 -0500 (EST)
+	id 202616B05B8; Mon, 30 Nov 2026 14:13:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DE58C6B05BA; Mon, 30 Nov 2026 14:11:37 -0500 (EST)
+	id 0F19B6B05BA; Mon, 30 Nov 2026 14:13:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3C1AF6B05B6
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:11:35 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D60FAA88DC
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:11:33 +0000 (UTC)
-X-FDA: 85492729266.29.7D99620
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	by imf14.hostedemail.com (Postfix) with ESMTP id E12AC10000C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:11:31 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ja3e+EWN;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf14.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=nphamcs@gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796065892;
-	b=DM04eAqXhuWzmI0f3yJuBH76+PWH/8C6IDi4blU777draLZbY5yAANSOd53BvbyW6xN5Jf
-	gjdZE1zd5OcLBhjfVOTqQpUh/qDz9r6CIrB2g5kxZKL1lfmSTcKuZusjLy7Rn0zpgayARu
-	p7Q0vhzaItsPBOKp5tdLc5Oecw5ZsyI=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796065892;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 966136B05B7
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 14:13:40 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0F831120C21
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:13:40 +0000 (UTC)
+X-FDA: 85492734600.26.0A474EA
+Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
+	by imf09.hostedemail.com (Postfix) with ESMTP id C36C514000D
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 19:13:37 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=pWZGrRrC;
+	spf=pass (imf09.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.230 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796066018;
+	b=4KcSi90+JEFXgtMUfdnfgKNege0eOZOhVrEb5zh1OAcP1zJI4ldNE7a4kFwdxjy5snCzrR
+	tb8Q2TOS+WytLmuhEGY6G4B9228yCSUPLJy1b0TCU5rjxDNZdhllC/7YduHaaCPTISGQDT
+	uc+EDaruBjbHVis2D3NzUW2Q5OerHWg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796066018;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RVwf4+aWSaz6MoVk4X7FW0Zwmq8EHAs7hRYGCg4wKI4=;
-	b=NIOQNqS4FCCyXeT5vTcxJFsgdWdpxC/pNoZOK4qlWfQBCURYArmhzxVB9OUvOJszGm5uqJ
-	6MkAXADa/TMCSlLQFDrcSit9Yv32W+dQiX94/tex6v1NhFs57lDgELy6UZc9x4iL/9G8QQ
-	rGDtwiftzWqM9W2Gfu8tWPyFAh6y3E4=
-ARC-Authentication-Results: i=2;
-	imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ja3e+EWN;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf14.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=nphamcs@gmail.com
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7403766f8f.3
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:11:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796065890; cv=none;
-        d=google.com; s=arc-20260327;
-        b=a6ZEiJgFSg2NCuXIMjEgtVp2uG8hipSj1Bd6M+Kq1ENPEkCb6AghE0xDAjsX0ToIZV
-         MET1BUFHB39TcJo2UtzJtNPkAq0878ifK7cFiyPh0Yy7VmIt9bbYJR48GJsRTHK4u9wh
-         uPxJft5uLJWzmYfbOy69SYRMKZblQ3w9u9Loka4ZwBRZniyGKO53gEEZdbWT5ujRjuPd
-         OefHO/cAz88yuh0JvnONl52gqfOgSnL8STgwqqXG+1j5/A6Tlch3oZo06LAiYf5JzWQP
-         kS8ne6w3DEv4wgnSak053ncjuN1N9PaLxyEAU3WdSSzx9dFiu2AisMBSivb7vwyz95jU
-         HMoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RVwf4+aWSaz6MoVk4X7FW0Zwmq8EHAs7hRYGCg4wKI4=;
-        fh=iOYSN7TtT/Mejo0aBzgEZgBr9xjCCygUZqrOnL+CWjE=;
-        b=pJx2W0qYJcsLi9mEWAkZSeJqJHIOnqlouhL55yjYMRHX28IPuMxKowCSNQgisK0eje
-         G9DNQhct7LrstxiOGA6j0oFlYIYM8h+F5Rf9/6lzuHqpcGqkhJf5K2/QnsOuwmc4bniR
-         9FfPqJmmLnDREN0W3WSM+D9+QRerELebK9IcY8ZPs1x8SoFILOStKR2Rg9vs0DXLzLiw
-         W0fMWn78pya45ilPvU5QZarsDrX5fZDT8lLd8hJlW0do6jzEqdNpjQeCPNrlRIJeEtdf
-         KiXrUZ5gc+0xYHG0998YhJDRaTacN/ijp5qX8uUelTe1YILiA0aI2PjTYI5Y6yJe9nZp
-         p8Qg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796065890; x=1796670690; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RVwf4+aWSaz6MoVk4X7FW0Zwmq8EHAs7hRYGCg4wKI4=;
-        b=ja3e+EWNMMDDVcNWd3/3MYHQ+/0BTHQcmnwd195+sICW017TwwlE+ad6WAkUTJt/uZ
-         tZeh89xSnrKU13k0uwynJEXa2bk3Vsk/+bRZiPa7Z52CKiVJJk8+9ek8xQBHtadkBHjG
-         P9PKqbbfn7OQ977DHLs7rjJ+pytozmVHOAMnocYCcrrcDMFwjvL8qZ0ZCOZ2ueGTUcHF
-         YgfoQEto5CD3cIOjRNlAkEXwTVb2/mb51FiTvgDLskKoZMSL0sxhokcJyIZlaa4BfaVF
-         2IllcmRAAdBxTQ+QRYoHxI4KFyndiqCKyrhdVUT1hPA2/17rzF7ynuWSbMMl88+70rHq
-         uV5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796065890; x=1796670690;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RVwf4+aWSaz6MoVk4X7FW0Zwmq8EHAs7hRYGCg4wKI4=;
-        b=QwRyi5fMmF00jGM7V4dN9WkI+Cx0dP7UuCUfjF/mhS+jqrH9CbgTStdYzp///t/0JC
-         FlUAT+bIJ2RJx4xidn5MvT1Qe+il9kaGrBy1zbBrISLncns6iL0/0WktPLYlALEizi9D
-         LtbrkMpP5Zm9YZNJRjNVjb8Kc4i3x9k6SmkbmSj/ev4h3cblHgF1H6VDFL1AX77Zf/6m
-         ShHMgP7k+FHawUm1kFiBLtlCh+XvfCndfDTWp04JjcMJQmhmrWuoa3rQ66VxhyLDI5lS
-         /DcqQSx4/fUgmGRX9LIrJ9aW4QMADJsV7WSjQ4rl0Wc1UlcgBCcR67CkHVL/ZCcM32Ud
-         phvQ==
-X-Forwarded-Encrypted: i=1; AL+hErG68d8NXHsE5IaaYGf0b5xUULvk24j7+YSwLCA2yVm8vcHq4uVx31AolXCZFlYLrhfersH8UJkZNA==@kvack.org
-X-Gm-Message-State: APuU4Z9qqkTAoaSEYXgcOmfL/uwChh6i077aPsrKLfTLbG+Sp/MZZlxP
-	0+b96Y3Ma+q4uD4YXbm+xGIGA18gXTki2piXejabvU6VvtS7Upou7YQcjm/0CSTHHOtz+QbRe+u
-	iW2Pl7ic6pGIrFgZvVc0BpyQpl5oOzQc=
-X-Gm-Gg: AZFdTZe+w2LPLnePIRdQBuM62UaLM/hNFupwp35qiKyjXw0/GPuZegskFObZ3xaVL2s
-	aw/PA1IYMyHk34gyPUP/TE2qzZ+EeO5GuY4kKFbL640yVbxj3ljQItWmz2Y8gDaXMRpgI99HrFV
-	gdyQhDG97kbTjHIbbFUw+btidGLIaIeCI8k6DE+KY54P4PYb2L3QZBNhZx3j68pzT2nTdBb8v9J
-	BWJX0+ev3O6F/B0DViCvJJhoWXME055LMfYxv8C5g0W34vx00x3dKCgthqiLSSxDDryDFFN1NSa
-	4gXCVlQw0FxE294ZZKNQEma8K9F0tw4xbPQ9SVrT1GEzRqTbTzPz5h85F5pDZz5lwaGq6R9yQAj
-	/PfO56k62Q6t/CmqJos/WKb07aOq8l3dJnPf5gdLNJIu+AmWO/ip5xGal+kJF+sw+WufKgUV59B
-	E0SAM8hoPUQUG3933SMK4OkwDrvV46yQdiGV+8+iC7KUTAbSUJO2TV
-X-Received: by 2002:a05:6000:2685:b0:4bc:9b4e:62c7 with SMTP id
- ffacd0b85a97d-4bc9b4e64ccmr27019685f8f.45.1796065890114; Mon, 30 Nov 2026
- 11:11:30 -0800 (PST)
+	bh=349LDUJ+MK3bB+4UZnV0/eCc3RXxK7qXU2vem1XHtSc=;
+	b=8fMZO2Ps/0LBsx4viCrW8DkIPyjdzuIWJEKaPJsveXQb9rWKFTnuMt9VEz9bX4e8BgZo0A
+	m77+w+A+6M4+GQVbxa2JgiUM/Vqf2NhRombMOYC8sM/0QQ39FEypW1xJ1p05ltNCVZ49KS
+	E1d1Wqe8yX1/ulkEmDmuz+Hw8XG5K+w=
+ARC-Authentication-Results: i=1;
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=pWZGrRrC;
+	spf=pass (imf09.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.230 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=qLRj+g9Dbw7pyRD35chMvg7WQJUk4uXEgG6Ou6y1wBY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796066013; v=1; x=1796670813;
+ b=pWZGrRrC0HocDl58Dd6Wd01ToMwdlWxMlGUPhQXDsbU2LmPU4elizstKpPBE1VbZjm3ZDqm+
+ KTp9FfB8FnDtsaGG//Q5qlatqm0aEnOtiSkufNZxOwMHoh51aIq1oQ6HYJhvwFn2ALqnW5Bs7UN
+ Ws8NVHALToZ70uCLa9p0NAMI=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 528e3bb1c82a66f6;
+	Mon, 30 Nov 2026 19:13:33 +0000
+X-Mizu-Trace-ID: 528e3bb1c82a66f6
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 11:13:28 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Meta kernel team <kernel-team@meta.com>, linux-mm@kvack.org
+Subject: Re: [PATCH 4/4] mm/vmscan: don't give swap to an anon folio that
+ nothing maps
+Message-ID: <aw3KE5dDAz1lkMcx@linux.dev>
+References: <20261130182755.666042-1-shakeel.butt@linux.dev>
+ <20261130182755.666042-5-shakeel.butt@linux.dev>
+ <sashiko-outbox-241883@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261127142357.1112193-1-alex@ghiti.fr>
-In-Reply-To: <20261127142357.1112193-1-alex@ghiti.fr>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Mon, 30 Nov 2026 12:11:18 -0700
-X-Gm-Features: Aa3M54owpMxkDuTPY9B9LEg4-aM65egNKlKYPX6ZZYTg5coGJLiPCEH_w697e2w
-Message-ID: <CAKEwX=NG4CVrqcab8qs7_rOeX-QG2HsOtByG9KfoD-ZCw42g4Q@mail.gmail.com>
-Subject: Re: [PATCH v2] mm: free the swap slot of a dirty swapin folio
-To: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Barry Song <baohua@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Kairui Song <kasong@tencent.com>, Chris Li <chrisl@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Baoquan He <baoquan.he@linux.dev>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Youngjun Park <youngjun.park@lge.com>, 
-	"Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: 65ftums4ttmcd95g3fcsrrc5iifgpbsq
-X-Rspamd-Queue-Id: E12AC10000C
-X-Rspamd-Server: rspam06
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-241883@kernel.org>
 X-Rspam-User:
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796065891-76098
-X-HE-Meta: U2FsdGVkX1+frXnJnRdV1dO3HktYsMCGhto76SgYSpiIF/bCmP9zlG6RrqdgP7jMnVvzi+kha6dsOfaaFkTfGOml3KoxK908DMkGVlF8vNbkXlOMy5bKVX7U55vqhjWQtqD0y7wNYQ1r8RlYVhBs2KlfjHSb1YTFWJzqkX+I6lmvBsbAYdJu6RJ8QTHuvwlOCusPbCDXcwD9rEoJ2B9NkasvjBkoGfNA3WAeCwYCFZX2mPa6kvKUUBQDstpegnOr+UlcgbG+H8Z7/DoOdiGGFB4xyWBBDBzzZXYoXvwHI+YXzYzWKGpZ2EwhavZNfwBcUxv9sTpuO7wro4iy9FKz3FNO9WJoXHrHm+NIvwBwflsStTuN/RMG2vVGxrMivWuaI/kZ1uIFCmLPehsQ1wq+RI6du5E9lqiSf3PRyEL5BGtHRDg/HOg1npDiiksEwkAiTg84eweJ0fbk72L9cyfaFnQM2lmzhzXgwJBA847AshQhgptZrvNYzrSFx4KkCHpaCtewhyoXBhIwmU/QDTgJDlCuInN+Xs11LbbxG+YEdC/tsGj1oosfkVltdG3zQR+KBbKnOqTK4PKdjwMbhNZm/NeaYVj3/JC5wdOvrCXaVP/aSJ1a7lT/5Xpo/JVRRwy70TQsRBmhxrnwweURLdSuLrfLAzEqjbZTb9GhfU0JFMHDkMyBjS+eIPl/966IFGkAbG/93Z2LsdNwQLAt+cE8DbcMGnXE5jOEQcZd2OxJwfEZuNf3f5QtNHqNJRF0p2nc11G8rIC1AjNVwlOtSURr6giN9zf1QiwwO6AHeD+4mUu+RCLXL6lgrqDjKY4nQQcK+iH82MFi0xt2Ri8HD0U9xgVzndE1Xq29QVHpwGIyX4RnQcTrx9nndWqmV27W8lUULS5a3qUzeG/LOsvEaAgcnCkqU0HGV1r7SmydwnvZ0I9MZHHZCML6Qa0pLHOYI1nUGjTImqPwUkaE9qfNVSN
- Vf/Fs7n4
- uhqOjVJzJXrcqnySQHXP6mKOdSCi9NOLNhFR4OfBH6VZDQVSwm9UJ6u0Ugnrx7TjT0TJ5O4al/d80et5Y5wRMmKsgn3ceAT6yLRwYjjqtxiL9KVrQ48u+pjDPxvj0aFG/jsE6gM5AI1zVwtDLdugtg6IDO68qEUIr4ePsuMCWWT2G9FcawQpeMH484ZHVmbi80m4jb/J66PVsQaTNTEWCY+zMpn6+HBjrCQxRtTU0LLtY/azjtKq0R/6je0VcbAHU9Nc983z8ZPsBxomlEiwRtd0LyZbyd1t5Q4cfyxSkpONltjV7w0h5kR0grQzIeKRAzM5d3SwJ0oZ2/UPTVXQeIbxOITCnI9XLzUf340Rz9v2zQK99hQPqXb0rV4zWbLgQQyp0EwSngIb2L6IfzXditDdGYZlR+pTG2VmUW7j8uIDtF1eaq7ozImAfu1YTGirY8qH9pjC5aHfScJ47d7BgY86DdUCqXItRAoIybp1MgBrwerodRBDE05B1zXFiG5/siNemvHHoJdNmtTHDSauVGPKoWBSG/6QPgJhBCCQhdsEuWUu3t+FCgS6UqFPMAtsSC2CeO8Ra/OzK7qV9WgKJXu6kOEyiZPMJn6vqKJ6fNzusCgWDHFug1asm6G/qtvSHXzScd2zu947GHWA=
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: C36C514000D
+X-Stat-Signature: f13o6mdwyeqgh45pqjpdsb4uy6sf1z48
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796066017-436935
+X-HE-Meta: U2FsdGVkX19TObKMCLn6HhNgJG1u9Ifo0KgDXkoZHXkIJLycjACjhEw4MmcDcyjRItXHNVKdaMTvzWMY7kb7N3jSW7Mcy7VQILtDyBhGsSlSd9SxPufoq6kqrKuluZ/IZFRJKhs9FIw4bb2SviRBvz5tFaujdqvgGZcjxcE2W9VLucWUvBKgn5zkjv1T/FJSnaQuH/H9IqZ9dieDGRLvp03FvORxeedKNaEBAtqqKWqd5+xkL1Pd/jdIjhZxWFzpx9/3BnC1Pca2RAoe0PRvsdyjIurC2zbQ5y9cKpxcdY2O81GOkNVIW2PoX31StRTs/6euMDKwziYUbmsh1CBWzuiYBIlRexAwykzOIDIyUcrwsfk7VaIsGbtGlTB/0lwzrPOo14FVnO7XJHI2RYMHpcKpEG4Zz2YJuhWwlDEqRmwdmcqRBUpyBBfwMN/ZladgX0U2aNgSeDmEV5Rntn/gJyC34H/YvH2cbN+ujQKiBk5v1SP9BgTabXKerSBDkbzQiz/3Xoa5BKWxLhizTgknYhc/ljTUBdcJRGC6buP1ZH+qxlecn7HF3qr/UOHr3bNgyRmSZnWt8+OFuq09lr5dedis4LlfYRqADyN3qurGrezoYKwtq3q0dRny8RFbLU8H49adPEw1gS5RaRC7CyKqbB/OwP8PAnojGxy7XO6HqWwQ2xcvE35EwgKCiPKMbAUn69pgnggFsSBdo0KR8HOT2m3MnBxtExQIcwQZKWowl4s7CL6EaGp/LKIV/u1vKxxvTprmR2M+PyoyIzY5rx+XzLMOn5v4sx12pFwNhXyf8cKowOgyDhQq2PWv+4a7ufaNHktev6j/1QZozDEVSxMUZwBa3J5fV5bKziVqq6mXl0Q2ejuitwDJulcS835N2qyNN3WTx06FHF2T5PP0eSpGlQQZKGQxpu7B3uyq0bcJdfRhrQdlip+jXp//OKG3MLzbv5o4/NTJm+s72z1Jxgs
+ 4qcXu9F7
+ aamNU/pYlamNI2IJFrbXKl8pc8Crc7zKdDrWyi6c/f/cqsPrEEt/tlq30lHdzIbeNT4WXQW8tmx1EaVRMpSdpFPKlwK/yme2zuGjaWHgnRNXaE9GiesF5Q/Gmlfuj+9DIeDT0RXWWstKK7isKdQHOt7DtW+mU5+bTiTnNdaId1B7t9YG/UL1eqP7Wbx/t9Ig77Wf3UIodYsB+/EbfE3FOnVaDa/p/TbV9AABuF1v2rK1ofrpV3cbeP8Rf1unAvGrzAI65LsDjAX2tDv+5Nh6Dv5b+HKVxAD5iyF620+dfA+xVaSnAlcpQiqrfIQBXIDyPjetYJAAtU3K8JgK9JFq25A1x8pItNWfj0LQt/0Jwss/kBgnI4xjldGJUZOOHA4CpxdWJASz1BggB8sBxbeyAVHrAW4uhoGGFUK76iSZw32SBLfnZazWWsSExJyATuXP/y2Jy7Yo3hvkBkYCLDgPoj0fjAnNK8GWQGfPQrInENXgHeuyPIGSKMmsJT5tfE116+wKC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,61 +99,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 7:24=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> wro=
-te:
->
-> do_swap_page() frees the swap cache of an exclusive folio on a write
-> fault only. But when the folio is already dirty, the copy in its swap
-> slot is stale: the slot only reserves swap space until the folio is
-> reclaimed again or its owner exits, and the folio has to be written out
-> again anyway.
->
-> The common case is zswap: zswap_load() drops its compressed copy and
-> dirties the folio, so every zswap read fault leaves such a folio behind.
-> Without zswap, it only happens when reclaim bailed out after adding the
-> folio to the swap cache but before writing it out, or when the swap
-> write failed.
->
-> Such folios add up, and they are expensive to free at exit: on a large
-> production workload, the exit time doubled when zswap was enabled. A
-> third of the increase comes from the folios left in the swap cache,
-> each costing about 3x a resident page to tear down; the rest comes from
-> freeing the zswap entries.
->
-> So free the swap cache of a dirty folio as well: folio_free_swap() only
-> releases the slot once no other page table references it. The only cost
-> is a new slot allocation on the folio's next reclaim, which write faults
-> already pay.
->
-> On the production workload, this patch removed that third: the exit time
-> decreased by about 15%. On a simple microbenchmark, 4 GiB of anonymous
-> memory in a memcg pushed to swap, read back, then SIGKILLed in a QEMU
-> guest (mean +- stddev of 9 runs):
->
->                      base            patched
->   exit time    989 +- 24 ms       502 +- 28 ms   (-49%)
->
-> The cost is paid by folios that keep cycling between zswap and memory:
-> each reclaim allocates a new slot and adds the folio to the swap cache
-> again. On a kernel build in a 600 MiB memcg (-j4, defconfig), this is
-> not measurable (mean +- stddev of 5 runs on bare metal):
->
->                        base            patched
->   time (s)        592.4 +- 1.1      592.4 +- 0.9    (+0.0%)
->   sys (s)         256.6 +- 1.5      257.5 +- 1.4    (+0.3%)
->
-> In the worst case, random reads over 4 GiB of anonymous memory in a
-> 3 GiB memcg, so that about half the reads are zswap read faults and the
-> task spends all its time in the kernel, throughput drops by 1.1-1.4%
-> (mean +- stddev of 5 runs on bare metal):
->
->                        base            patched
->   reads/s, 1 thread   37310 +- 182     36889 +- 77     (-1.1%)
->   reads/s, 8 threads 291937 +- 802    287954 +- 373    (-1.4%)
->
-> Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+On Mon, Nov 30, 2026 at 06:54:30PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mm/vmscan: unadjusted sc->nr_scanned in shrink_folio_list()
+>   after folio split
+> - [Medium] mm/vmscan: redundant shrink_folio_list() retry in MGLRU
+>   evict_folios()
+> --
+> 
+> commit adf73a464f11b1c23175eec0f7510cddfa8d6dc1
+> Author: Shakeel Butt <shakeel.butt@linux.dev>
+> 
+> mm/vmscan: don't give swap to an anon folio that nothing maps
+> 
+> This commit skips swap allocation in shrink_folio_list() for unmapped
+> anonymous folios that are not in the swap cache, and frees newly allocated
+> swap slots if the folio becomes an orphan during the unmap step.
+> 
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index 99cb209797b4b..ddc1584d06eda 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> 
+> [ ... ]
+> 
+> > @@ -1331,6 +1332,19 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+> >  				    split_folio_to_list(folio, folio_list))
+> >  					goto activate_locked;
+> >  			}
+> > +			/*
+> > +			 * If nothing maps the folio, its last mapping went
+> > +			 * away, usually because its process exited, and no page
+> > +			 * table or shmem entry refers to it. It is freed when
+> > +			 * the last reference goes away. Giving it swap would
+> > +			 * only leave it in the swap cache if something else
+> > +			 * still holds a reference. KSM can map a KSM folio
+> > +			 * again; a later pass swaps it out then. This comes
+> > +			 * after the split above, so it also skips an unmapped
+> > +			 * first page of a partially mapped folio.
+> > +			 */
+> > +			if (!folio_mapped(folio))
+> > +				goto keep_locked;
+> 
+> [Severity: Medium]
+> When split_folio_to_list() splits a partially mapped large folio and its
+> first page is unmapped, does jumping to keep_locked overcount
+> sc->nr_scanned by nr_pages - 1?
 
-LGTM FWIW.
+Yes, thanks. The new check runs after the partial-map split, but it
+jumps over the fixup that every other exit after a split goes through,
+so the tail pages get counted twice. Will fix in v2 (after additional reviews
+are in).
 
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+[...]
+
+> 
+> [Severity: Medium]
+> Under MGLRU, does jumping to keep_locked before folio_mark_dirty() cause
+> evict_folios() to run a second shrink_folio_list() pass on every unmapped
+> non-swapcache anonymous folio?
+
+Yeah this need to be handled better. Will do something about in v2.
 
