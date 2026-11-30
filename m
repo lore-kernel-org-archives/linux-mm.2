@@ -1,107 +1,170 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D95B606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69F96606A332
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 16:22:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX6NoRjC
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SUcQN6mM
 Received: by kanga.kvack.org (Postfix)
-	id 1FF156B05B7; Mon, 30 Nov 2026 11:19:25 -0500 (EST)
+	id 70F6F6B05B6; Mon, 30 Nov 2026 11:22:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1B02C6B05B8; Mon, 30 Nov 2026 11:19:25 -0500 (EST)
+	id 6E6E66B05B9; Mon, 30 Nov 2026 11:22:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0C6866B05B9; Mon, 30 Nov 2026 11:19:25 -0500 (EST)
+	id 5D6696B05BA; Mon, 30 Nov 2026 11:22:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 987956B05B7
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:19:24 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 54816C0B36
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:19:22 +0000 (UTC)
-X-FDA: 85492295364.12.0F5E4CE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 748EA140007
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:19:20 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FX6NoRjC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796055560;
-	b=Huvm6Y0LdqouGCpTqdffUz1HECuXCtezPk/Vrg2X6Dji30vWDrodJjby/4fR1+tyoMLkZQ
-	v7v5hY1/tkuPgxsTRQdgvB0lSk1UcEDr4ckDl8cU8p21K5XQD1U6WdOj4JN9O7xFEti0TW
-	JZTdYCYdhfJxE+VGSm7utzERgduv3+g=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796055560;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id DCD046B05B6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 11:22:24 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7E60A160B1A
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:22:24 +0000 (UTC)
+X-FDA: 85492303008.02.64F200C
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013063.outbound.protection.outlook.com [40.93.201.63])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 8DDB41C0010
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:22:21 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=SUcQN6mM;
+	spf=pass (imf18.hostedemail.com: domain of ziy@nvidia.com designates 40.93.201.63 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796055741;
+	b=ZK+dlOndsKEBVtho5iUhVJRmtizoGckZwthUiGF3Qr9GoZ85qAhx8Mawv+vgoHAvA7MrSL
+	2TWKmlk7AX19M1IMFsDuLz31OljaRPme39ztpUwI+kLLYyEeIB74L3uRvg7kMg0bq3Dv0k
+	rs111KKsJOdrilra6ZdF5YSWZGidMJk=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796055741;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
-	b=U89J8+87EX7kGB9bQ0FaT6py+YqT9qZGdFyK+6TblBO5mfrptu5Dyi+5tnhcqKnHqo2+6G
-	ag/DIrHYQWS+xCFjlVtZOqYl76pBsqqCHW8WHkDBtZ7UxAQBqqlgs9kRKhnhKAHUy9+Xg+
-	wK4BGGDAQe5q784+V4NV1Z4tGC+Dcec=
-ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FX6NoRjC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AE93E43DB7
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:19:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F073C1F0089C
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 16:19:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055559;
-	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FX6NoRjCu8knfkEPUFvnuRAYlwswNOWt9lefRzNTmXIFycJUgI4oScoRBysl6EB43
-	 ELMivDrtXQCbDXW0YZrIVkl+GfrqfMiQRrRU6ghRMOG13tOeyEEQeqjLblCNI/VmIv
-	 AcxvYNffAcsgJmePsW+qT8wxWW831bmiIVWq/4VmYasfaECPHpZeXpshHUnEV1z1e3
-	 rgRzkE4cG2kVemUq9+08GwSofFdGLCFe6kjxTmdKjY0MYpPnsAUcB58f3Y4EYLAk9c
-	 b36inOKRQQtup7dksZRiD9RVnGBXh03x7zmgmAmcVhqUQrRfSssFI88mZEgSjYKDnx
-	 E/TnLnO5iZ29w==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso861627666b.2
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 08:19:18 -0800 (PST)
-X-Gm-Message-State: APuU4Z/nZJ26Pi7Ec+cAJc/7wgpEam4MBzQO9kfWd923/nD5VxxFlpuv
-	Any0HxkHgzbxpRwwQpAKesClGFRRPWfJDE4SyuvX+sR18rfdLxEWFOouhBJYFVMO9aBVMc0LbyD
-	jdHiw3e8G+JCcQnpLSLQP8MH33rUCF9woww6wUxjogQ==
-X-Received: by 2002:a17:907:3ccb:b0:c3f:84aa:af0d with SMTP id
- a640c23a62f3a-c513a811d6amr2716967166b.18.1796055557860; Mon, 30 Nov 2026
- 08:19:17 -0800 (PST)
+	bh=JGKp1iVBFozIkfNboa/nXKiMAuMvuyB4T0jVbRhsQlg=;
+	b=jJWLYVmqyivlvg2yLwoXOCTKT9xC87SOEidc7yysg7HhRejl8xWfJMAnyEMSNonX8cp4Q6
+	6o9+fvZM9M+ffyII+097Ju1cG6Ckm6kVXIrAIdRRUIh9Thtavk+HROZp3wDcnOQvwK3q4F
+	iKvRl4v3g5KcDXZsEPyMaVqZe43QILc=
+ARC-Authentication-Results: i=2;
+	imf18.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=SUcQN6mM;
+	spf=pass (imf18.hostedemail.com: domain of ziy@nvidia.com designates 40.93.201.63 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PkwhsEX57nj+AJ5PIDtj2uAS5YEusy+BmA0oQgwlTIG9uuFBCbVRX+qmjgQP/pggCJNw+9LEjZt0PL/MgNTjCrMAWQ9rOFSOPvRgrFhZgvvB6N9yE9YSE2Y3MJaZxX87NV0l6IH1wy/Ymbqrh9Tlhgx2SsrSo6yk6tALNgtPvPJa445+GRZHyntPldp2BHcC54x5a0bNA1eYPH2QO5qtByFwWAWEAHHRsm7UHBmVvAx6SrsaSGD0+Qu276WBOe79OFFKm8pS7Cs7DWhvmvRulKrFm0RnotMs9/397itb/RGqMQxDgTd5T4kFILf30IqlhVd/4L6xZSn4c8zNucYfmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JGKp1iVBFozIkfNboa/nXKiMAuMvuyB4T0jVbRhsQlg=;
+ b=sFcWoqB04g44lV7ErYvGCmHzJ8g6lQjZ2LGMzo56sBJFoCH2Gyl9UP9cqO62y1rsdRyR+EUmRyt8im/ykD5N1mv6pJp4W8G8+bDVSpNPEn3z3q3o6KHAA57mEdADkBI9jMjFnoYoOIxQ9N7+S1FvUKSxRjiGM9HmI8JWxxs2n6rAJAZznLO9ZSL36dpa7zAo5EA1eL8zpPVUh1IMPxh61DWAgZa+17qtNkcXZe9qHFbze1/LUJ7XpX9gvFv2LhNEMu+lHuW+hd3vC5KhXBwCSXdnupYTqV3SX0q1XaxDHTso2ccz72iSgPhncVX+z4uZT+RxhJf9dw6Mil8wEArdXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JGKp1iVBFozIkfNboa/nXKiMAuMvuyB4T0jVbRhsQlg=;
+ b=SUcQN6mMFZpqeIomkBHWDY47wgwc2aLF4dyDHFe4ENeXAgOde5MOpooHm8HtUoyFkHUHUYnv4pPmPC1iLg5sXLzG0GsPMxrO/x7TA5ZkL3m24/n0Jic/daD+wgQ72/YAkPxaw/MijuD6GbrJiIP1v1cBkhxdw8sh2peNNXZTL/ZJkiD8RUQa7phwMb9yOmlyZv36EeQlDb4998udPto0dd9Mw+rqzRnpwoRyeUP5r7UoslN1c7oJaxA3EoREUQ8C32rIaYUNGhXp8GCo6OlhJhq9uAk3cijroQK5jR7UtdY8NMoKG0acQyecTnoTe1vNyDT+zcwMLg4tnbi0CkJXGA==
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by DS4PR12MB9706.namprd12.prod.outlook.com (2603:10b6:8:277::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 16:22:16 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 16:22:16 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Zhenwen Liang <zhenwenliang@google.com>,
+ David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ linux-mm@kvack.org, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>
+Subject: Re: [PATCH v3] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test
+ before the huge_zero_folio load
+Date: Mon, 30 Nov 2026 11:22:14 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <2C5ADC6A-7530-4A27-BFB4-F1F10C30707B@nvidia.com>
+In-Reply-To: <aw2eTbXIkgot0Q14@gremlin>
+References: <20261130125301.211855-1-zhenwenliang@google.com>
+ <aw2eTbXIkgot0Q14@gremlin>
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR22CA0020.namprd22.prod.outlook.com
+ (2603:10b6:208:238::25) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:19:06 -0800
-X-Gmail-Original-Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oFTd2cRGihV-t9MqGfphLEIdV6YNn267Oy7IdoCD-vd6ROJtHbbzh0FGg
-Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
-Subject: Re: [PATCH v5 17/19] mm/swap: advance the global queue cursor
- directly between priority rings
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
-	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: 4c4qa7kkbo71uiz48q76mkj67qzcpsmq
-X-Rspamd-Queue-Id: 748EA140007
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DS4PR12MB9706:EE_
+X-MS-Office365-Filtering-Correlation-Id: e410f898-c945-426c-b478-08df4efe194a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|366016|376014|23010399003|4143699003|22082099003|18002099003|11063799006|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	74nT//xqhAs+/EXYHMoT0DVcPITjI9w2dPbjyrc6ohq8xfnv+ZcGROKqAxG5Qd5Ohoi5UNFntz4eXLSjoiJfgGgU0A2OnhxUm/5TTAr2ZvTq7pN/AbqVEeRQonjf25xr+fDqCto0KYjptr2XIv8lSQX54PTI7gp9YpHiGBk8pOug0o7xRQhChZTkm0N0xSbKlEatUQrvFQ/edvK0C4OtKwl4QyCTF/iQnUzE4KVLssVz42OtomrjFFiNTSq+Z9QpotwsVAz7JxKeFxNhnEpKLcACFR/GJrtRRoWfXLDMhbvWcBZSOyduVMJCl7K4pXt4CD0/kIu/mj6MkxvISrWasUvL696vzWdLq8/XNymCU03Np/j+Uh27tzcps2liQGWZZ0x+ZkFmbDBSUGWaAyPOYV5OknUcRw9oYqteNhUnDEWYL0hiyZ1CCMsHSp1tg4a765CqIm4iJLUatNggrQXpGVWsAPfwmL5rqARiAQ6kLojjrNiEdkIQPhm125AusnRKTgjn25DCf+bGTmXWr4kd8MAjPLsqxE4YT+YDkI6DTka4KT1aWdMMGmsj0SNms8mivv3zO0k5k9Zy+IvJXxpnZEYCv73mts9ZpOuh7UZAGnEDuhqY34kYJVNNCiOpZ9+ASb80VA5FkwftnHrIx+t2clme6aUddGcj6rsjL//m0ow=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(366016)(376014)(23010399003)(4143699003)(22082099003)(18002099003)(11063799006)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Sa8U0r0iWHdkusnn4iRchVehIR6zeHFVGueTDHetQAnSOWh7dH3tDP1ls3lz?=
+ =?us-ascii?Q?WNDRr06W1IhrR+RDA5KW3qLqKpcjLYnL/yaYYv1TnNXs86Wp8g48HdgYwm1/?=
+ =?us-ascii?Q?41un5l3gbSxk7r4GetF1SG5AU7dl28bZmmBXWSo1qfm3F/f9O71jC2FEYG32?=
+ =?us-ascii?Q?01tSrtd3Wt7+JWzJPfBVGC6dZWXy7l9SJ4xafGys2UItkCbQxiXwtqOwtyQM?=
+ =?us-ascii?Q?UhV/QGVYZlAlQCT6agoBQG7hrdu29nfVX5N/G3bkKNFUbHi6+lvLNvhtSjT1?=
+ =?us-ascii?Q?trd2NmCbWcWl6YmGBg3gUmaw04ttARm93nJRdi5EVwcDYs6USHkUPk/19fCC?=
+ =?us-ascii?Q?b7/xXdEPQsWnqaz7BttW4ak1Y17bQrZDdKh/6gw9TF5IcLjsOKzmY4rHqFkR?=
+ =?us-ascii?Q?W34c04fvc6vnentZ73LvZjWBxu+WzrUyVtMe59YbWCk3JEVUCNzoLAtbLQ8v?=
+ =?us-ascii?Q?B0+cExdkA0QFgDc5em7L9507AMFt79jSI/U1k95O0euw37/+lx2uxKHEkap0?=
+ =?us-ascii?Q?dS6yqwkPdB/yr0VwurN1m8+lDLaKTwZ0wmv4o4bSQANSaG6SCT1Y1075+BbB?=
+ =?us-ascii?Q?2W3zEPtyKIOqTD2Me+xhZkBeHS1gtXAPLpPYYDYK3sG9YySeS14JJExlBrLt?=
+ =?us-ascii?Q?rFDH5ngpIkGMD8hD8TAVJfXCgDovsgwFpAKstrcE2SbL1DtOQGwG/UwrAjzK?=
+ =?us-ascii?Q?BgvY/TF4XZiHBcAVWWG1cy9Pmp+ZOREnIP02bnOM+Z88HsJR4v47Udrau8gi?=
+ =?us-ascii?Q?jzsRL9T5CKMSHOGzcBekWOPk92LY+dHPaooQ4alcI7Sre6vuJU4rZLlyK+2+?=
+ =?us-ascii?Q?HSBNrnpIoP20adstiIFm3HvwlNRYIiyFnhfMfVZlCQZFODS1zabOHjpqf1u2?=
+ =?us-ascii?Q?FQ0PzR7VcpdsBLRFUC5h8IOahXPKOtsnrvEcP5cTWzYQ925x73qQKKOcxI/0?=
+ =?us-ascii?Q?gb2kMqO22HGDyqvPWMNYqGGu1wLNhxb2Mt7It7wf3PDigd57vMiAZUq2fOO/?=
+ =?us-ascii?Q?+H+OABxZcCkKtkvYp+vY1El0i1iGvXt3j/5c0yfZnHrvN+Jg1tgdDaa/Stgc?=
+ =?us-ascii?Q?+qcZp8QxxdlFA7ivu7mHz7gcSBhblARC+ygGYLjNc5CBkhOWx/P/ihn96XlY?=
+ =?us-ascii?Q?t9ZZ277Jp3OUNKhhhZh8KqCUMNQE/H2I0BkLdBJuihBP0SGftcJltT7fDE03?=
+ =?us-ascii?Q?GJzrveXdqxdnbizRxi1utqv9Uar+8VKb9V1E23ipalUTntL+Qlr2beVIfWkI?=
+ =?us-ascii?Q?bq0VExhCAsW8qSkQ0wAVvpj6pEjpVcKMI8NzbXRuVPARSWMFkdM5Js3kYy15?=
+ =?us-ascii?Q?HukPgys8H7/g9MOBsfXMa+OpcYnp05L9pjmL7vaar5E1L6BEeV8n8egocDDf?=
+ =?us-ascii?Q?yBagoVWG3xcgU9/MXXA78yULx5rbU7UkboKMyoV5ZzIDP4XStYTRknu1B480?=
+ =?us-ascii?Q?gBg4lhEtgFuhuWmzE6K32UPM+vFtknBBCpyLUUEGzVlChczAYrdjE1YvmLDg?=
+ =?us-ascii?Q?yVIPDGnis4iHeSy2BjwSCTMYS6Fg+tCb5MOSq+UaKjQUayZhNNyvaHUBOLpR?=
+ =?us-ascii?Q?V+czS596kuygtt07gns9jjOrUXyoo58MtG1pnJUWdQ+1xGBRekoZPEhDKZpH?=
+ =?us-ascii?Q?AaIMBRIxoZ9ZzHu4FmuGIIJ9MBJ7UyRZoc9C21XfwtXfX2UYpqp6nrYI4cqL?=
+ =?us-ascii?Q?Ud2Zf2XGC+7MALbEHkjdKYHD/YHqG3xBEhjTbGdFJkPgUhK1?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e410f898-c945-426c-b478-08df4efe194a
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:22:16.3764
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZMAl7270/2c66AP7zVPha0GWd5NzWnJFzj3DGiJBy9WLjV7pmns//6PwvesZSFPU
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9706
 X-Rspam-User:
-X-Rspamd-Server: rspam03
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 8DDB41C0010
+X-Stat-Signature: xeno5wc6dup5wcgbwarn5cfk6mxkm9z3
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796055560-791616
-X-HE-Meta: U2FsdGVkX1/Tccf/fxgO1CLg8voVJYLuF14fSX8zwX5wyC4Wzlqqxd5czqOUi2uFpp1INolGl91dhmnGRPyMIUvlatA3xrnLP7ileYKXRhncTiej7ZRp3L1AavTgLTYilHhbh4+YAaf7KugMZ596XzTPoIUf+CWn88rZme5QSIuAHa856bIjcwwzGABdliFNAzbHqkX+nPElMDL+7TG8CXFIfbTOmJ9u2kWLMuOzUG5uVkkBFj8P1jUTWVh3rELASE1+q/dl6n6xcoYvMwFl5NgDWvnEgbHzwgQ85EfiZ3IUHvEaDKMwnDryPlmIb1/vFI4FJFx9oAhxNZ+2qcGVdQq1WuA3cgmqpmraB39b3hMqUAXn9ZseLPLffl2voyBhFqfSM41YXsWaThU5oY/9cRexU0DLYRE+tx8/wyRtqnw4mDq+W9c1c+XEUJs5wsONYCT+OmkFpobaikmYBhgsqJvlsgqxZzcYPXwsW/1dTYEpcFNqzaTaFt5aA3/o596/Up1Rxq7LwQVnNaM0+fuqtSpuHdettk2NW1l8ghvmX8uWsXckJdUGvEt3xTWf9LjZl9JAvD8O/0eGbyYJc27OKoLJ5qhgI08uz715MwFYhVSLOxiTxRYyTIl4ro5ZbfhgsWEMv8FIWRz3dbFsgL6PQGB9Tt8Yf4ADuTFwUJy+cqxm62f/GBImDaDu/ty25KOwPSh6uG9efrvCtSDy44hn2o9JG1IE8a/ffOrzO/jzc27MjxZXY+cYt/zIm+JMWrvgqLKqg08diK8Gy27rB9i6O39dvKQ25gQN4fI087Si69AYZi+p8XHxGd3YL+LrddJcteuYAHND/1bfRe23GkSr9PfwM/TfTfqWEe946Gj6xK2xFovWGPpAy0pIh5tsDWkQR0kFPb9in2WODs9TH9tpapp4qD1q/NZhNakb7ul29fgTS8kRH4KaRm/l9a3HDoS4CKCvx7LbPtRpPaR4QHQ
- GdXn9XZF
- 3hT2DzpAtPaCBQObIPqik2uiJ15uNzSTvxV9wAqnMhRrp0srAVBxCsR8EeobT+Uiz6O9NJZiwgn11dA+M85qXXQTBJWzTZvP5tJ3078Je0hoLSzvW7JNbgThvHxvouG15SLXFBfvFXIHPPnHT37xNiFQhyl4mSMAie5kay7OBZAAZdpLxXn+pBYMIQ7nmPnhzUPwR/lZqLOmYfnGjZUAibWoPnMGgqS4vPjF/ICZhnVQsgqFFj+otK706JWLak4gtaRrtzSFOaUBF20gRwybx7k+xg24nixEo8fWAwkhLFZniE7JPWUNMRt6BZ897Aj0XW++0eZgXcPZlbz162PIAzCHNwnRXRk/3qTtOpGVjPLuSLvYIRm6me79u8BJYHRaqwiabG4UAHQzBcIh1oyYIf7uf98hamNAxRwl29LkwHSVgXI7N2wbo8vqzd5ui5KnRO/s+ndUrW8j4zvY1ODn2IEl0c3wc0Xk/IYJjUgS032lWaH4SnnY+K4UqVCVKNwHdZ5kQHZzGwjsdXmzVcAxEghujGNP0bF08DA/jNZaN+5JEV9z8+lbf/XQI0SCRB34YZjiZWKs4Xle0t+o8oolylWXmHutIU0YI1+l0AgDcIDZ/+uk=
+X-HE-Tag: 1796055741-278226
+X-HE-Meta: U2FsdGVkX1/L0mkZpZQo7XLIEG6tij7OySTABSbh3Hc0kKrRMaaBTngqNZNgHACmOhEUzgfh1U71gRLkZBx3vgelv9jLoF4KkNDVFaIJiWG8M46THqQDIK50hmIlHjl5FYbbIdw32rsQbxEO3Ar73t6/uYj/q8THtujoLheW6hVybklEIGBZOM3bAqt2TTxzoN4vdxXE0BXUx55jesHuG8+QmeUguliDEAyjjTs9V7BA4eEdLbkNOwoAkUJshTFNj7jnZ+FZUhDO0aXgpPh4Lj3hjKKSDJ+xT09KF/6MWGvWvi6xdsK1nxZJjtHEhYD8qdZa0nrMHq1IQpE3G/cQgd+l4xnx1AX2T/bVclP/mJcnykw6SLrOw73bvl6FkKXbVRHd2LAHptziM5jmD8y/f+p23d083nxuHAFHFybzx+AaV4hxYt7AFd226iH8oefLGV0Fb7npm8kP7xABftQx1gkUBpzQed598Mi+DA0b0RXvA8drwptssMBCqEhOe/YCOJy/9TxXmjd7xZ6iLGeG4w+LpQ+9Tp8XXpoxeol/U8zxYTCUPVkb8uwAFNjeH9jYkBH74RQCUTlgs7YpyM7LvM69nYJPfoNUjHJmtOlCLErBve/ycDrIMZPrpcwvnNyV+G2V3OTdTQ0AQF7jKfRubj1p+H4+wkeETAS1rO7Tdz/mgE/IROHQFC5MUnNLSWomjEtH/pFYWJbX2sK8LPvbiDHZll01SFD5A1WKPnLXxANU4Ngd6zO9nEVo2tbHBh32viSPS+su16sgf7Xhb9Ad3j5Tkj8HCCHro7+hYvlrJ8d6RtTIstOmkPUfY8TTOwIQtEj8xAz5IdANgfMvfhkCI58ZsYEEScgwBl1brRauVXnBnYidchP7jMi5i6b8EqdcM0ukvVc314BWRT9WECJwCsRCoRb/Mn7jkZ9793vxoR6S5kqSZnCzPphciL5uJ7ywUYz73HuvcT++zfotRZ9
+ k6qEZAtm
+ M8M6w5CUW7/le1aWCDFROhKMpbdwRhx/OERDGAvti2RH7wDEc8tsld/D2ZM66ObZl98prFxD1Ks53QoyKnKBz1pdd4cKr4+jRmHcd6KoDxWu3EXjDTINBbDNi8TY+yjLbUnny6epy81R9N5VRWaXBGgR2LsnoE0MZRKiPAa+Andp0xCYiDT4a2alC2vGE8ONg5erY/HDQ68jhrAssaTL+1WQTyCnTZ5yohR0kY1Qz2De0Xo74wKdsKfIR0RBq45S9wJmHcuGkCvbhwmfT/Q9ZmnjRJs4y44Up9au1pjmYP2yFOAStlyf26q66ZDXsv5ywLnfAphLDXWu4/4b62UmNb0QQHW9MTGdQG8xHHLQh78fEI94Gqxr1ZF1GB9ejcoLrfWPYa5nDfJJPm004q6cN3SKkfQ6yMHymVMSGQmKm+xlTCdUluDdrwAFHyerq+7JnI4N6iMAPpIkk+sauZYsiurXnO+Fu5f7kZZgIvlMv9LB5YSfA6Mbg062ZH9m4tEXeo77Frr1M+K7MgMd8LRLolUzFolb1qkN4PgbXAkqTIVfeKw5KHCA71Ly5FComo6Y7HTIof18aQ3ncr+kPmXzLeEOeC65wF5HPdOMbfN7DjAAgCH7GuFOU2iYxR1Q/jUU4KlAMW008+6lo4MNsUFJSnqxTBv++0bpqvwCMJG986+JeqmDZ/agEFt1TAw67ZtOPBArOYdMeC62uU9Mdq2e0Ap5Z1XuvkG+KS/4sZNQjxfmIu8A/irScuw+jP3BCL0ZJd7Fwy+ar2kDhp33CcAWMfHeFcg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,162 +173,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 23, 2026 at 6:20=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> The allocation walk previously passed a total retry index to the selector=
-.
-> Each retry translated it back to a priority ring by scanning from the
-> beginning of swap_queue. Keep the ring index and the number of attempted
-> peers in the task-local cursor instead.
->
-> Snapshot the starting device only on the first visit to each ring and
-> advance each peer exactly once, including masked entries. Preserve the
-> large-folio same-ring boundary and the stale reader-offset correction.
-> The selector's complete walk is linear in the devices and priority groups=
-;
-> device cluster scanning and availability updates have their own costs.
->
-> Keep the topology read lock and CPU migration protection across the walk.
-> The global selector uses only existing priorities and adds no per-memcg
-> device-selection state or ABI. Existing swap charging and limits remain
-> in folio_alloc_swap(), whose failure path classifies allocation errors.
->
-> The walk no longer returns an ignored internal error to that caller.
+On 30 Nov 2026, at 11:06, Lorenzo Stoakes (ARM) wrote:
 
-Again I did not review much of the rest of the change considering the
-alternative idea might impact it.
+> On Mon, Nov 30, 2026 at 12:53:01PM +0000, Zhenwen Liang wrote:
+>> With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=3Dn, mm_get_huge_zero_folio() t=
+ests
+>> MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
+>> huge_zero_folio, ordered only by a control dependency. A reader can se=
+e
+>> the flag set by another thread of the same mm and still load NULL; the=
 
-I will comment on the idea in reply to the cover letter.
+>> fault then falls back to a normal page. Add mm_flags_test_acquire() an=
+d
+>> use it for this test; it pairs with the full barrier of
+>> mm_flags_test_and_set().
+>>
+>> Compile-tested only.
+>>
+>> The problem was found, and this patch prepared, with the help of a
+>> formal analysis tool we are developing that uses AI assistance; I have=
 
-Chris
+>> reviewed the analysis and the patch.
+>>
+>> Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic cou=
+nter")
+>> Cc: Lorenzo Stoakes <ljs@kernel.org>
+>> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 >
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
->  mm/swapfile.c | 51 ++++++++++++++++++++++++---------------------------
->  1 file changed, 24 insertions(+), 27 deletions(-)
+> Little annoyed to have wasted my time replying to v2 only to see there'=
+s a v3
+> already, and also already taken, but anyway.
 >
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 0c4452fa53ae..5a8663e9f954 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -194,10 +194,10 @@ struct swap_queue_reader {
->  };
+> FWIW:
 >
->  struct swap_queue_cursor {
-> -       bool valid;
->         bool no_fallback; /* Do not descend to a lower priority ring. */
->         unsigned int ring_idx;
->         unsigned int offset;
-> +       unsigned int nr_iter;
->  };
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 >
->  static __percpu struct swap_queue_reader *swap_queue_readers;
-> @@ -307,37 +307,39 @@ static void swap_queue_install_readers(struct swap_=
-queue_reader __percpu *reader
->         swap_queue_reset_readers();
->  }
+>> ---
+>> v3: Use an acquire bit test instead of smp_rmb() (Baolin Wang, David
+>>     Hildenbrand); document the pairing barrier (David Hildenbrand, Zi =
+Yan).
+>>     Dropped Zi Yan's Reviewed-by because the code changed.
+>> v2: https://lore.kernel.org/r/20261129125223.1182465-1-zhenwenliang@go=
+ogle.com/
+>>
+>>  include/linux/mm.h | 5 +++++
+>>  mm/huge_memory.c   | 6 +++++-
+>>  2 files changed, 10 insertions(+), 1 deletion(-)
+>>
+
+<snip>
+
+>>  static inline bool mm_flags_test_and_set(int flag, struct mm_struct *=
+mm)
+>>  {
+>>  	return test_and_set_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags)=
+);
+>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>> index d065b26a94df..139471a861ed 100644
+>> --- a/mm/huge_memory.c
+>> +++ b/mm/huge_memory.c
+>> @@ -395,7 +395,11 @@ static void __init huge_zero_shrinker_exit(void)
+>>
+>>  struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
+>>  {
+>> -	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
+>> +	/*
+>> +	 * Paired with the full barrier of mm_flags_test_and_set().
+>> +	 * The flag implies huge_zero_folio is visible.
 >
-> -static struct swap_info_struct *swap_queue_get_device(long nr_alloc, int=
- nr_iter,
-> -                                                     struct swap_queue_c=
-ursor *cursor)
-> +static struct swap_info_struct *
-> +swap_queue_get_device(long nr_alloc, struct swap_queue_cursor *cursor)
->  {
->         bool rotate =3D false;
->         struct swap_info_struct *si;
->         struct swap_queue_reader_head *head;
->         struct swap_prio_ring *ring;
-> -       unsigned int dev_idx, queue_idx;
-> +       unsigned int dev_idx, queue_idx, nr_iter;
+> This line seems redundant. But not the end of the world given it's take=
+n
+> already...
+
+I suggested it because when I looked at v2, it is not straightforward
+to me why pairing smp_rmb() with mm_flags_test_and_set() would work
+until I read get_huge_zero_folio(). Then I wonder why not atomically
+read huge_zero_refcount to achieve the same effect, but that is
+a costly global read. I just want to save another round of reasoning
+when I see the code next time. :)
+
 >
-> -       if (!swap_queue_len)
-> +       queue_idx =3D cursor->ring_idx;
-> +       if (queue_idx >=3D swap_queue_len)
->                 return ERR_PTR(-ENOENT);
+>> +	 */
+>> +	if (mm_flags_test_acquire(MMF_HUGE_ZERO_FOLIO, mm))
+>>  		return READ_ONCE(huge_zero_folio);
+>>
+>>  	if (!get_huge_zero_folio())
+>> --
+>> 2.56.1.839.g22a8290db9-goog
+>>
 >
-> -       queue_idx =3D 0;
-> -       while (nr_iter >=3D swap_queue[queue_idx]->size) {
-> -               nr_iter -=3D swap_queue[queue_idx]->size;
-> -               if (++queue_idx >=3D swap_queue_len)
-> -                       return ERR_PTR(cursor->no_fallback ? -E2BIG : -EN=
-OENT);
-> -       }
-> -       if (cursor->no_fallback && cursor->ring_idx !=3D queue_idx)
-> -               return ERR_PTR(-E2BIG);
-> -
->         ring =3D swap_queue[queue_idx];
-> +       if (cursor->nr_iter >=3D ring->size) {
-> +               if (cursor->no_fallback)
-> +                       return ERR_PTR(-E2BIG);
-> +               queue_idx =3D ++cursor->ring_idx;
-> +               if (queue_idx >=3D swap_queue_len)
-> +                       return ERR_PTR(-ENOENT);
-> +               cursor->nr_iter =3D 0;
-> +               ring =3D swap_queue[queue_idx];
-> +       }
-> +
-> +       /* Consume masked peers too, so every walk remains bounded. */
-> +       nr_iter =3D cursor->nr_iter++;
->         local_lock(&swap_queue_readers->lock);
->         head =3D this_cpu_ptr(&swap_queue_readers->heads[queue_idx]);
->         /*
->          * Snapshot the starting offset for this walk. Other allocations =
-on
->          * this CPU can move the shared head between retries.
->          */
-> -       if (!cursor->valid || cursor->ring_idx !=3D queue_idx) {
-> -               cursor->valid =3D true;
-> -               cursor->ring_idx =3D queue_idx;
-> +       if (!nr_iter) {
->                 if (head->rr_counter < nr_alloc)
->                         rotate =3D true;
->                 else if (head->offset >=3D ring->size)
-> @@ -1845,29 +1847,25 @@ static bool get_swap_device_info(struct swap_info=
-_struct *si)
->         return true;
->  }
->
-> -static int swap_alloc_entry(struct folio *folio)
-> +static void swap_alloc_entry(struct folio *folio)
->  {
->         struct swap_queue_cursor cursor =3D {};
->         long nr_pages =3D folio_nr_pages(folio);
->         struct swap_info_struct *si;
-> -       int nr_iter, ret;
->
->         percpu_down_read(&swapon_rwsem);
->         migrate_disable();
-> -       for (nr_iter =3D 0;; nr_iter++) {
-> -               si =3D swap_queue_get_device(nr_pages, nr_iter, &cursor);
-> +       for (;;) {
-> +               si =3D swap_queue_get_device(nr_pages, &cursor);
->                 if (IS_ERR(si)) {
-> -                       ret =3D PTR_ERR(si);
-> -                       if (ret =3D=3D -EBUSY)
-> +                       if (PTR_ERR(si) =3D=3D -EBUSY)
->                                 continue;
->                         break;
->                 }
->                 cluster_alloc_swap_entry(si, folio);
->
-> -               if (folio_test_swapcache(folio)) {
-> -                       ret =3D 0;
-> +               if (folio_test_swapcache(folio))
->                         break;
-> -               }
->
->                 /*
->                  * For large allocations, try every device at the same pr=
-iority,
-> @@ -1882,7 +1880,6 @@ static int swap_alloc_entry(struct folio *folio)
->
->         migrate_enable();
->         percpu_up_read(&swapon_rwsem);
-> -       return ret;
->  }
->
->  /*
+> --
+> Cheers, Lorenzo
+
+
+Best Regards,
+Yan, Zi
 
