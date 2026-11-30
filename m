@@ -1,125 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EFED606A31C
-	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 04:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19060606A31C
+	for <linux-mm@archiver.kernel.org>; Mon, 30 Nov 2026 05:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DKA6meYE
+	dkim=pass (1024-bit key, unprotected) header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=ZT4Xb7In
 Received: by kanga.kvack.org (Postfix)
-	id A35F36B05B4; Sun, 29 Nov 2026 23:54:32 -0500 (EST)
+	id F09B46B05B0; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A0D446B05B5; Sun, 29 Nov 2026 23:54:32 -0500 (EST)
+	id EB80A6B05B1; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 923946B05B6; Sun, 29 Nov 2026 23:54:32 -0500 (EST)
+	id DA78C6B05B2; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7F4086B05B4
-	for <linux-mm@kvack.org>; Sun, 29 Nov 2026 23:54:31 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 04E834054B
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 04:54:27 +0000 (UTC)
-X-FDA: 85490569416.15.8D268E5
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 1F5C280002
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 04:54:25 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=DKA6meYE;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf30.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.215.176 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6E7E26B05B0
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 00:39:22 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D9C54140815
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:39:21 +0000 (UTC)
+X-FDA: 85490682522.12.61FE88D
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 11B62A000C
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 05:39:18 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=ugreen.com header.s=pkvm2402 header.b=ZT4Xb7In;
+	dmarc=pass (policy=none) header.from=ugreen.com;
+	spf=pass (imf15.hostedemail.com: domain of warren.xiong@ugreen.com designates 18.194.254.142 as permitted sender) smtp.mailfrom=warren.xiong@ugreen.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796014466;
-	b=IEutX0e8nSUZg4bNgCIV55xfu/JHWNT/WXM8FAvP6DLjBnLT6+YO1RDGXdFTgFL8L7AYgI
-	UW/BzxB7TskQSdJNJq6iUIbqMrG8J10k/avOf+hr2LdrwDKMt1A2+VQG8X2YsQGt5MQ80e
-	jZF70jStmc2/epobxoEZ0aIGn4Uit+A=
+	t=1796017160;
+	b=gSDcapjqwT2DhxWAtClk2mdQVGyMi7iVGVQFHrfM7DVt9abw7/gr0Vhz6vYOt0UhmsjX8q
+	+rt7cLBrXsFWLNyat8ocvagj6F/8vN4nvjv2oaMDPrGTkR2bbfJhB6chaHVgkRaA6aaTSv
+	F+xMbLNtE+2nU+Xbqj+5qrdkzH1QBbs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796014466;
+	s=arc-20220608; t=1796017160;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ko+GtTSlbsUeciBfHXf5tbFKJk50XNmBNuNb19OkmZo=;
-	b=rsE75K5iXh320qijN8P614D/JG3Nfqsf4nXwz7pBDDGBj/6leuVxhIgOWotAvQY9I9RCGM
-	1PUxfyhl5EvNU8r2K/msOblpIpwsHvy5bsj7sujIkqEgdBxPoPkAgJW/CMW2iEZ1RHocYd
-	HOE5Gn7Q+aONq/rbjjor4+q2NqD7IXE=
+	 in-reply-to:references:dkim-signature;
+	bh=3KTyYB5xLzpPvCPijBZP4kr2AIBeS4rDqRykNV2fEEM=;
+	b=V/xLXwU8c4ric57H0CUd62rzX+R4furBcjExfmYgnZmVxnr3GVor/v9uYOP+5Re4tHu3t7
+	vfFuUcSdxHJOqvcvXsbyJlaGibcSLsxyxAwrcdpN5IgJC/3+LPb4t+PkJPsUhx6wqeZ0PR
+	F/67W3JhnAhxK+mu/yE7glsV1QbpT04=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=DKA6meYE;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf30.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.215.176 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdba1bbde0bso3826187a12.2
-        for <linux-mm@kvack.org>; Sun, 29 Nov 2026 20:54:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796014465; x=1796619265; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ko+GtTSlbsUeciBfHXf5tbFKJk50XNmBNuNb19OkmZo=;
-        b=DKA6meYEMj8oF0uUm4jV+sfudDxx/Q4e+vTWg1DSX7RmuZ8lOiqoLHdjmXBbAM/GQJ
-         0JcHS0cMKvwL9h4un7ifUhXN6PidNKanuMHTIRspALAHBwGL8khUqeFb5atoFuMzYAJH
-         v8h+3YlCF6WzSBBE2pEQVckbs0tjzkYnHFTz8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796014465; x=1796619265;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ko+GtTSlbsUeciBfHXf5tbFKJk50XNmBNuNb19OkmZo=;
-        b=zNhDnInYzrxVLKGC9zZrsKRcocqkDOCbBw2kUA3JPoaRzeKIp3kcL3ib85l5ouSMiS
-         GwyMpCL6sCklWCv3PbRgYrdb4Arg0CbMOhUoXq114DZuIXjVwR9e5cFO74dkOK7cmt9A
-         KnVe256HE2wJ2+Tt7EVLx8DJWuuefYn/HzhVEbccxrsaj8/Z5no/JM9+M4L6TzHF8wsJ
-         X5Ac83oEM9e5w5nl63u5mXr8ZN21oYDJ+Mt6qUdleSYfP2OJgC0fWc01TeTxqPPHQaLY
-         qkWrQF5JxMZhSuIgxkte2hJkUlyVDBJ2e8Z5Nz5R8ocJsyhj7sFXH1w7QEjtZSnwdOl0
-         lIJg==
-X-Forwarded-Encrypted: i=1; AL+hErFFl9HYrCwW7JM+jPMWhtqJxmfrpsndDo1aUcnOjmvwviF0b1KO/bjjYqv4YkBOl3rwJDW+OMvICg==@kvack.org
-X-Gm-Message-State: APuU4Z/+1UQ4VSp+ow+K7ODM5jKe5a1BbWlCyBLrgawUTTumK5JoGiKu
-	8WsBAS9XmsPNbNgJNmT73vczi/gfSvRa2Ye4RedO2YmiwS+zDH/U5MfNO/zjbkzS2bkod5QJxDl
-	L8pU=
-X-Gm-Gg: AZFdTZcb8Xl2Wdo5sb2OiL0mjUsmnZjVTIepWzgHZmuiwbL9nrlVXTca2yPEpEE1hmj
-	jDc1NnRMK1tKTTZ92+8kj1ImikjtnbGrcO4C01Kq+m7SmB50oFF+kWO2j+1mPCIX8w5sN0HQk/m
-	zO1SdDF1PSgMSy0cLwzw51ct/MSUaDtxxQq1DxB8cyMsKO0jJ+CniLVTYwaInNqVAZUp67WIV1Q
-	P1JIlUY/k2Tt4bgZl1gEQojoayTuvXghFk5eus5DPypCej80SPa+OQMlCXt2NoFePdzWjBLyCKC
-	2sVUV+df5ZTZLzKIVYlF+WMHWAHENeJKe0bDrKfYoOGabcItRewN6TNBtnJR8o4DhMTnFlwJDit
-	xeiTRycJIQvt7BxymxH07MHGT8Gv3rxSr93jJql4Ouf55RJ15NWDgh7pc4L+tDbzZ36zhLEpAvg
-	2/fovuYtCbwa+EXOLjaqMjOn3eAt7jrT8BuQa/7v46qA8U6lz0JRA9UxnORHFkNxIew+gC1khjC
-	+je/olA7d/pV3yLBM/0HSPS4aZPssPwlCNwOcbQjB8Q4WjZATfmqXedpTm9OetU4lOMwAq8oERU
-	UZ23kGquaTCZ+UEG3vwq3xV9SN5YdHLoq9fh8OKVu62dk5hjAoTCTB8W02CjtN3Fxy0pAjqIZk9
-	qiSWeexK7UefkejKk/jqocrV6ud8vrAl9JgV3Fq4=
-X-Received: by 2002:a17:90b:4c0b:b0:3b4:12a9:2e1 with SMTP id 98e67ed59e1d1-3b41c931d36mr33067197a91.33.1796014464706;
-        Sun, 29 Nov 2026 20:54:24 -0800 (PST)
-Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e1cb:bd66:877f:94c4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm53558632a91.7.2026.11.29.20.54.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:54:24 -0800 (PST)
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Suren Baghdasaryan <surenb@google.com>,
-	Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
+	imf15.hostedemail.com;
+	dkim=pass header.d=ugreen.com header.s=pkvm2402 header.b=ZT4Xb7In;
+	dmarc=pass (policy=none) header.from=ugreen.com;
+	spf=pass (imf15.hostedemail.com: domain of warren.xiong@ugreen.com designates 18.194.254.142 as permitted sender) smtp.mailfrom=warren.xiong@ugreen.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ugreen.com;
+	s=pkvm2402; t=1796017110;
+	bh=3KTyYB5xLzpPvCPijBZP4kr2AIBeS4rDqRykNV2fEEM=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=ZT4Xb7InK70aZ5lIO0i8Vkm1bm0AanMLNnSn7nWNmfqxnkIizsCctOdPu8ALbnc2I
+	 U9mHtiGS0M/OJ85ikToiyeDQR1YqgMY8l1dDnVd9PjWwODJjJ9P6bYF6QZZOntjHPq
+	 RSznABygVnjKHl0RxE/GSyLW0f+lgC8DKE9riVhM=
+X-QQ-mid: esmtpgz10t1796017109t2d18e27c
+X-QQ-Originating-IP: AbWcKxE/ZX/xNicK2dk3M3deMNGITP3dMBOEe1MuYbM=
+Received: from ubuntu404.. ( [113.98.201.214])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 13:38:22 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 5041811747078848254
+EX-QQ-RecipientCnt: 10
+From: Warren Xiong <warren.xiong@ugreen.com>
+To: akpm@linux-foundation.org,
+	david@kernel.org
+Cc: shuah@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
 	linux-mm@kvack.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	stable+noautosel@kernel.org
-Subject: [PATCH 1/2] zram: avoid rollback UAF in zcomp_cpu_up_prepare()
-Date: Mon, 30 Nov 2026 13:43:38 +0900
-Message-ID: <20261130045410.68479-2-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261130045410.68479-1-senozhatsky@chromium.org>
-References: <20261130045410.68479-1-senozhatsky@chromium.org>
+	linux-kselftest@vger.kernel.org,
+	Warren Xiong <warren.xiong@ugreen.com>
+Subject: [PATCH] selftests/mm: check errno for MAP_FIXED_NOREPLACE collisions
+Date: Mon, 30 Nov 2026 13:38:20 +0800
+Message-ID: <AD4070258BC5165A+20261130053820.66354-1-warren.xiong@ugreen.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:ugreen.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: MSyoPQEuxKCuJcaRrNAMKt+VDPi5ZTYLXHeYPnK6uULb0J47zyIog6yg
+	AtjdckUnFxfKdvzHkYQFTgaImaJ/s4OFYSRsJ20KoaauUHk8L0QVYgF3ZNP3l6GMV27/Hin
+	44n3YIqquoIlOITu/FFSnKbvK5VftoGeal1IBD7Y97b+Jpn1tFgO5DDukzjeN/PYeubQJ2Z
+	pakXlE8SnoFiG/O8jmzL1S2wTsp1BKXFjQIdk7nyPXv2B3od1srQiMu4QsEtu0Raf7QoqPR
+	Be22BDAlILf8CyQGXPEVOJoHtqY07U95gpgqSFaV3He8lvU0HWMy/lCLTFUzJJO9akYEzwp
+	beppUIFv+xFkRPGoxTWvanSNYj/BAGvr9VdCThp7wEdeu69Mr1kn03wZgVruNfIgHowyUJ9
+	4OHt6se0R0NktNy+JX336DldzLapKXIPibj3RXaRBa0516/2ISZgGvQBe4Dtm+nRvRM2Htf
+	y/fkWMGdScrXbXo37OicYZQv8nwCBxkg/QEH+n2x+ogIZdgl9QlmiiMX8xqR7piMiZ5sH8K
+	GiIu1Q/VRz8EtF3U4t3brrU5aLghMo7jeo5VRC1XRMygahhYIK51SJbu4WXAPxYW8XX5n5L
+	3fzaT+JemOLqu9fbH9peVKzlQlxs208WEzI6aImBS1uxCAVX8II7UxfjHhfmAXldVpTY2RZ
+	KywD4fE6HhZatCpe9O3sLSzncv9dLgCyHyLXRzhWm79INF1NnM2O6rG9wXyidB9iXAYF01D
+	ojedCULQtwwfZyo5LCxPLOXXTmwlGUHA9MN2TdOK/OPOjFkRn8dQk7dbVPPcg67aJR4Js8e
+	jDhrB8M3jw3EWYo0Nt8tMBdTrGXizruXCDxv7RKFklgELA5+yF1Vra8lyXTRvhzeGn9Cfw1
+	u6lai7di0AgR1qMYsEP5x6gUH1etfKyEf7jM5yIt6sQL3zthRtrTRAtbxOxkWXZatW+0DMM
+	1BXuJmTtmNE1Ktu0zDD7Jgk/nKlielOXRYPRFTesVG28Pca80hu99vqGkoMrLVpTwBXt5KP
+	y00qzc7CFp8I0a77h5eGDYeoqpBGY=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-RECHKSPAM: 0
+X-Stat-Signature: rnqahi8xmhgj1eurf95qadcay9nj9z9h
+X-Rspamd-Queue-Id: 11B62A000C
+X-Rspamd-Server: rspam06
 X-Rspam-User:
-X-Stat-Signature: uye54pfb6tf8qxn6c1hwsd1immkxgcux
-X-Rspamd-Queue-Id: 1F5C280002
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796014465-679564
-X-HE-Meta: U2FsdGVkX18rSH+nRiR7SijiaWg+uohwYrzKVJ+EY57iyAJe8yvHA77ZGD2ay5K7vJEMvEzk6GwIQxdELOKYqQ48NmQGFo2+QbwJFGNlPs2vFT/T2f19jpkHF1VIE7IS0jYfq79IJLjujCn9B4JcsWswRdBOEJMUpPEBD6MRKPInIIRYTz9IRUkz250bWwBdGU+7r5ehFP1dGHEXtmDD2sH8tUKDNLSLpbwStEeO6j4U3/6hbJ7nTmXXq7VMukHvUqJPjh5rgA2Zy1nEnxVjriif1OP6IPlsTHb9w/APQbjjH1CJeak2hcuqMjqpeRfLO36rTUX8MVDzUMqE2xaPbmoQT3ctoUh7q0oIdWiCrI/11RXrxQH0+Wc+QXlsVzLzZ3WV0vCWMMBB+PdXf7ca/O4ewLul0uM93wPs+8C7d40SkeGX7tE/qA1CsOmY4uOI8F29oAPus/1gQCP1Dj8RYNdq9ftxLfotW0bVRRI61MVEzaXyQ+SJ24ZgfhGRGS+9I6MJOwXhRVmZNWB00OSqo6TlQewpaNlHSFHiil1Dq5oBonmFgfRtgtc9YOFHWSsPstTFDDsWDBhQ/xg+5AkHEMJU9JKjHbJejLbUuvJgx53BtBLKhEH+Q7oIHaw2FKYGIWPN+zR9PXyikcvD4VuYr6h/f6VSs1F34AIEMRBZQnpzvneyUm/GZC2YQ7djkgX7jPU97CatmovnWJme5r6ja/2hBB8QM73X5tXmt9EVxpR/sIPk7XasyO1MYwW2e+UHVh6vynla2b0A37TlTsPzMjwyD4Nd/ldz63cCJEvI9jTIPPPeGCr1i4UflxrmNlyUHjOC3vzaMFcRuN86WKCRMZzZBSrIyS1cce0aAkRQzcpwCqhc2Rpfo9TMUCqJ/zR2K51DxhWWRFiLBiAxxFpU4Xs0g1sMGrKtZV6Swr4hRArhkyYci4OVmJ0ByV92WXbOrlVKRhcdAptmfrDeeUI
- fNdMGR5R
- iyroOZ8hzIlSFmEM767P8ydbPF/brIuI/dkRtax+6Msh8PhE9ZcMY8ePY9JKERalWCUeW1gznyjZua89/tgxHBaMft34bgJVVJl8c0UpyxLR+58oVqElVwzGkOPe6QuE5YS1Mp/Ab0g8hoMabBJaKW0TnKAHMkiQaVj9JTOiUt8RoSqa3nWShvML+3euQDz0ATghbmGnK7xbZzRh4GxKOpkF/q/es2yMTIcHowdiRcm5w64UuysDqvuYB4v8sW3sW7vIizlyO7HIQfxEvxQqctjqrjTbM0TJ3dQ9evaoqjZWyRFZH1iHVfibTh0EcSC6DfBQduQZ8ANZR3rSlxLc24NKMFCQ1BKZzWbhKYBGAaeW3zCIkWJNTQPif6owVPfmT98iA9XSUepLYHSIK2S2uxgOcpL6nA4jAKy2IGXeRRIXOLkjHqL681PQITbWCSZVZhNlXvdv2RxIaCPgXfFmnbz7NurW11ZnQ4l/da1xuILMInL9qn4E21Aatair5X9SssxZxuDuImUp+CWMjdxr2PyqNjELsnUfbfdKHAtu83iJpw5g5gUCsljCT3GAzLINr8keW1Ksql7junZMY8l76Kx9wjhsSroQBudfFg/dLnwJTr/JYUqQ659V93tP29/MlSXbwUyPnB3hUCid1WZV6piOy/sTMtp4yItZHPfjNwWQ10qX+6KjUlMof9g37rzzshBmjAeCLeSX+6fevqnkZKyeMYg==
+X-HE-Tag: 1796017158-641248
+X-HE-Meta: U2FsdGVkX1/hcs5qhBb8KaxCXk0jBvc6BwRg5EkGh2Hel6v9GgqyT3cyJAvxzjqECPFjDfeYSLc0fqOVev3gBARfRqftMddZ0QYwblBm1VmhwH0AtNmWU9z27cj00suiCfhZR9q6VzaxF/APrjrNH0AoSFqggQiUAClIZE+//ruXuboEip6Drii/2xYmI+dOdMZxzcSjfPlPMS2KtMXlwM8fMv9xzto4AaiTNQTRXX+90j4K3fcFPbgHE7DqnUt5E8Dpu2E3pKyEQeIxbl/6msbqZKX8Vd7qvmxtoX0tgghAnB+bAF0XMk9W7cRU4Nd3c8LP/Z/f7gulqY/cgPEp366esKpl2hdFa9tAiclrMxzpRv7alT2fYwc74J+WJHzCC+JQ6U8w9KQB7xA9Tjs2ZunupbI6cE0Kl80r5thvEjlttukve1cB+ghMBTvP59S7IoyXSFv5GcNymUCZb7msvS6egEyH25tIodnc9J4r2myyrdDRyXIcuz6smhJfmf+c+Paaghrrgu5CyTblFRy/4iu8mw0rUCUE0Ot5ORAsoav3bseOCBixEvB3Uosr6SDf8txrHqcP8PvhhMqRLM2i0T3ZqpvzM1O/xwxyZ9ZI44hZ49Tgam9nRWDP3kslBRlAVKz3Kab0lfAI3aeujiuncgE09MM3QJHNMPRr+fxAQIaigtVHzAZlSFFDuHhhLk+nslhvzyVwub+sbn6ZK3Kdh0QjIRnwucdbH5AtmziVUYI3Jc+D0+2qbaFv0ZBPOzgJQs2ViW2Fs7BvJ81g86S/x5AIZFFrWKVQYVzcTKy0MybtFvnVzqjqYxa3V5Vkd6yNuQ/h9dSnFJOLOdhaT09/667/3egHoyuhyUE8YUUYIDLezm1vk5z5rVx0bVn0bY7uNwd0Mq8WdyTunEAaS4my2seIkf5oo8iDLUfCHfrGy4H4C/BzPNvo3v3kJrpO8NRqCOwI9a/57dEi49+/gga
+ 4jbGHWzz
+ Es1PdPFev8DTOlkwAfLXSNUBSO+I4yNsUmME17RyB3D7FZ1wr2aVxej213d/cWzcO36dBbthdvyZZ5h8nWM8FJYDc+pBLl8jvGT8PlYgIcvUaiFESA0pzLgbrjLNaDNLAykkmS/LCF7oF87MELAagIDwRchv8yQ8eYtBmpro8M8zowUJqmBUl3Q60A/obNMXOw1f4Gb6UidpWuWIRzvLdh/4YnYf8OUoahn7RPBPW7XiRY5XXirilAybLGxbOVZHChaP38iTsHuHX6KbMbHRhodluZGNilsfVdPvsorW28Ls6ZXjiYX35NdqNz/b/Fapo1FvKopZmzkv852Dz4G3/ICk2EUpEadYxS0O0LJlR2QAj9FJN/5NnQDCe/Yc+FTRy2Z9EVyPNxboDl7hTXngS/LEx1YrVyz44frzKskHxpO+Uq6xFyO5tv3nwG02/Sok9KfbAbv8PnlTI0Pc1Rj6SwKMUCDRb9OXeuGxUmpUMsmxyD8GHYeqr9NyXlOcZdRZQPLBqq6rnDtPYUkphOb6xyT597Cd/a6PKANXSGQ3k1One4TGxJ6CLtB3WnhLnyPR/2XYunbrTXzL6dm7cDMp4ujnbwhk9uGPPiI8MuqTL38ACJd8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,198 +119,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A task on CPU1 can grab CPU1's per-CPU compression stream pointer via
-raw_cpu_ptr() and get preempted before taking cstrm->lock.  If CPU1 goes
-offline, the task is migrated to another CPU while still holding its
-pointer to CPU1's cstrm, and zcomp_cpu_dead() destroys that stream under
-its lock.  When CPU1 starts coming back online, the task can resume on
-that other CPU and acquire CPU1's cstrm->lock while
-zcomp_cpu_up_prepare() is still rebuilding CPU1's streams.
+The MAP_FIXED_NOREPLACE selftest checks whether overlapping mmap()
+calls fail without verifying the expected EEXIST error.
 
-Currently zcomp_cpu_up_prepare() sets cstrm->buffer before calling
-zcomp_dstrm_init().  If the resumed writer acquires cstrm->lock, sees
-cstrm->buffer != NULL and starts compressing, and zcomp_dstrm_init()
-then fails, the rollback calls zcomp_cstrm_free() without cstrm->lock,
-freeing ->ctx and ->buffer under the active writer.
+Check errno in all four overlapping mapping cases to prevent false
+passes when mmap() fails for unrelated reasons.
 
-Splitting zcomp into separate R/W streams widened this window: before
-that, the rollback could only follow a failed ->local_copy allocation in
-zcomp_strm_init().
+All nine tests pass on Linux 7.0.0-31-generic (x86_64). Injecting
+ENOMEM with strace into each of the four overlapping mmap() calls
+independently results in exit status 0 before the change and 1
+afterwards.
 
-Move the buffer vzalloc() calls out of zcomp_{c,d}strm_init() (renamed
-to zcomp_{c,d}strm_ctx_init(), paired with zcomp_{c,d}strm_ctx_free())
-into zcomp_cpu_up_prepare() and zcomp_init().  Because ->buffer and
-->local_copy remain NULL and untouched on the error paths, nothing reads
-->ctx and rollback never races with a resumed writer.
+ChatGPT assisted with the analysis, code changes and test design.
 
-Fixes: 2efa9e9eb4db ("zram: permit preemption with active compression stream")
-Cc: <stable+noautosel@kernel.org> # depends on the zram R/W stream split, not in stable trees
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
 ---
- drivers/block/zram/zcomp.c | 83 +++++++++++++++++++++++++-------------
- 1 file changed, 56 insertions(+), 27 deletions(-)
+ tools/testing/selftests/mm/map_fixed_noreplace.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/block/zram/zcomp.c b/drivers/block/zram/zcomp.c
-index ad8c7dc73922..365845af465f 100644
---- a/drivers/block/zram/zcomp.c
-+++ b/drivers/block/zram/zcomp.c
-@@ -45,16 +45,21 @@ static const struct zcomp_ops *backends[] = {
- 	NULL
- };
- 
--static void zcomp_cstrm_free(struct zcomp *comp, struct zcomp_cstrm *zstrm)
-+static void zcomp_cstrm_ctx_free(struct zcomp *comp, struct zcomp_cstrm *zstrm)
- {
- 	if (comp->ops->destroy_cctx)
- 		comp->ops->destroy_cctx(&zstrm->ctx);
-+	zstrm->ctx.context = NULL;
-+}
-+
-+static void zcomp_cstrm_free(struct zcomp *comp, struct zcomp_cstrm *zstrm)
-+{
-+	zcomp_cstrm_ctx_free(comp, zstrm);
- 	vfree(zstrm->buffer);
- 	zstrm->buffer = NULL;
--	zstrm->ctx.context = NULL;
- }
- 
--static int zcomp_cstrm_init(struct zcomp *comp, struct zcomp_cstrm *zstrm)
-+static int zcomp_cstrm_ctx_init(struct zcomp *comp, struct zcomp_cstrm *zstrm)
- {
- 	int ret;
- 
-@@ -67,28 +72,24 @@ static int zcomp_cstrm_init(struct zcomp *comp, struct zcomp_cstrm *zstrm)
- 		}
+diff --git a/tools/testing/selftests/mm/map_fixed_noreplace.c b/tools/testing/selftests/mm/map_fixed_noreplace.c
+index 11241edde..e9bb3ce94 100644
+--- a/tools/testing/selftests/mm/map_fixed_noreplace.c
++++ b/tools/testing/selftests/mm/map_fixed_noreplace.c
+@@ -95,6 +95,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:1: mmap() succeeded when it shouldn't have\n");
  	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:1: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("Second mmap() 5*PAGE_SIZE at base\n");
  
--	/*
--	 * allocate 2 pages. 1 for compressed data, plus 1 extra for the
--	 * case when compressed size is larger than the original one
--	 */
--	zstrm->buffer = vzalloc(2 * PAGE_SIZE);
--	if (!zstrm->buffer) {
--		zcomp_cstrm_free(comp, zstrm);
--		return -ENOMEM;
--	}
- 	return 0;
- }
- 
--static void zcomp_dstrm_free(struct zcomp *comp, struct zcomp_dstrm *zstrm)
-+static void zcomp_dstrm_ctx_free(struct zcomp *comp, struct zcomp_dstrm *zstrm)
- {
- 	if (comp->ops->destroy_dctx)
- 		comp->ops->destroy_dctx(&zstrm->ctx);
-+	zstrm->ctx.context = NULL;
-+}
-+
-+static void zcomp_dstrm_free(struct zcomp *comp, struct zcomp_dstrm *zstrm)
-+{
-+	zcomp_dstrm_ctx_free(comp, zstrm);
- 	vfree(zstrm->local_copy);
- 	zstrm->local_copy = NULL;
--	zstrm->ctx.context = NULL;
- }
- 
--static int zcomp_dstrm_init(struct zcomp *comp, struct zcomp_dstrm *zstrm)
-+static int zcomp_dstrm_ctx_init(struct zcomp *comp, struct zcomp_dstrm *zstrm)
- {
- 	int ret;
- 
-@@ -101,11 +102,6 @@ static int zcomp_dstrm_init(struct zcomp *comp, struct zcomp_dstrm *zstrm)
- 		}
+@@ -114,6 +116,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:2: mmap() succeeded when it shouldn't have\n");
  	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:2: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("mmap() 2*PAGE_SIZE at base+PAGE_SIZE\n");
  
--	zstrm->local_copy = vzalloc(PAGE_SIZE);
--	if (!zstrm->local_copy) {
--		zcomp_dstrm_free(comp, zstrm);
--		return -ENOMEM;
--	}
- 	return 0;
- }
- 
-@@ -333,27 +329,55 @@ int zcomp_cpu_up_prepare(unsigned int cpu, struct hlist_node *node)
- 	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
- 	struct zcomp_cstrm *cstrm = NULL;
- 	struct zcomp_dstrm *dstrm;
-+	void *buffer = NULL, *local_copy;
- 	int ret;
- 
- 	if (comp->cstream) {
- 		cstrm = per_cpu_ptr(comp->cstream, cpu);
--		ret = zcomp_cstrm_init(comp, cstrm);
-+		ret = zcomp_cstrm_ctx_init(comp, cstrm);
- 		if (ret) {
- 			pr_err("Can't allocate a compression stream\n");
- 			return ret;
- 		}
-+
-+		/*
-+		 * allocate 2 pages. 1 for compressed data, plus 1 extra for
-+		 * the case when compressed size is larger than the original
-+		 * one
-+		 */
-+		buffer = vzalloc(2 * PAGE_SIZE);
-+		if (!buffer) {
-+			zcomp_cstrm_ctx_free(comp, cstrm);
-+			return -ENOMEM;
-+		}
+@@ -132,6 +136,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:3: mmap() succeeded when it shouldn't have\n");
  	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:3: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("mmap() 2*PAGE_SIZE  at base+(3*PAGE_SIZE)\n");
  
- 	dstrm = per_cpu_ptr(comp->dstream, cpu);
--	ret = zcomp_dstrm_init(comp, dstrm);
-+	ret = zcomp_dstrm_ctx_init(comp, dstrm);
- 	if (ret) {
- 		pr_err("Can't allocate a decompression stream\n");
--		if (cstrm)
--			zcomp_cstrm_free(comp, cstrm);
--		return ret;
-+		goto err;
-+	}
-+
-+	local_copy = vzalloc(PAGE_SIZE);
-+	if (!local_copy) {
-+		zcomp_dstrm_ctx_free(comp, dstrm);
-+		ret = -ENOMEM;
-+		goto err;
+@@ -150,6 +156,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:4: mmap() succeeded when it shouldn't have\n");
  	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:4: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("mmap() 2*PAGE_SIZE bytes at base\n");
  
-+	if (cstrm)
-+		cstrm->buffer = buffer;
-+	dstrm->local_copy = local_copy;
-+
- 	return 0;
-+
-+err:
-+	if (cstrm) {
-+		vfree(buffer);
-+		zcomp_cstrm_ctx_free(comp, cstrm);
-+	}
-+	return ret;
- }
- 
- int zcomp_cpu_dead(unsigned int cpu, struct hlist_node *node)
-@@ -394,13 +418,18 @@ static int zcomp_init(struct zcomp *comp, struct zcomp_params *params,
- 			goto cleanup;
- 		}
- 		mutex_init(&comp->recomp_cstream->lock);
--		ret = zcomp_cstrm_init(comp, comp->recomp_cstream);
-+		ret = zcomp_cstrm_ctx_init(comp, comp->recomp_cstream);
- 		if (ret) {
--			/* zcomp_cstrm_init() cleans up after itself */
-+			/* zcomp_cstrm_ctx_init() cleans up after itself */
- 			kfree(comp->recomp_cstream);
- 			comp->recomp_cstream = NULL;
- 			goto cleanup;
- 		}
-+		comp->recomp_cstream->buffer = vzalloc(2 * PAGE_SIZE);
-+		if (!comp->recomp_cstream->buffer) {
-+			ret = -ENOMEM;
-+			goto cleanup;
-+		}
- 	} else {
- 		comp->cstream = alloc_percpu(struct zcomp_cstrm);
- 		if (!comp->cstream) {
 -- 
-2.56.1.839.g22a8290db9-goog
+2.43.0
 
 
