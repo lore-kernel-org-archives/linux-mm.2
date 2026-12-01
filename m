@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05D1F606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 08:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 877F8606A330
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 08:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xsBFKXtg
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=y7kq7uVC
 Received: by kanga.kvack.org (Postfix)
-	id 29D0B6B05B2; Tue,  1 Dec 2026 03:31:06 -0500 (EST)
+	id 117336B05B5; Tue,  1 Dec 2026 03:31:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1FFD26B05B3; Tue,  1 Dec 2026 03:31:06 -0500 (EST)
+	id 0CD376B05B6; Tue,  1 Dec 2026 03:31:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0A09A6B05B4; Tue,  1 Dec 2026 03:31:05 -0500 (EST)
+	id ED1D86B05B7; Tue,  1 Dec 2026 03:31:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id DA3286B05B2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:31:05 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 790B0120D9C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:31:05 +0000 (UTC)
-X-FDA: 85494744090.09.F3E36B1
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011067.outbound.protection.outlook.com [52.101.57.67])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 3982840009
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:31:02 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=xsBFKXtg;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C92E26B05B5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:31:17 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 65D72140D7E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:31:17 +0000 (UTC)
+X-FDA: 85494744594.19.913220C
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011027.outbound.protection.outlook.com [40.93.194.27])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 4231C80007
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:31:14 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=y7kq7uVC;
+	spf=pass (imf30.hostedemail.com: domain of shivankg@amd.com designates 40.93.194.27 as permitted sender) smtp.mailfrom=shivankg@amd.com;
 	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf11.hostedemail.com: domain of shivankg@amd.com designates 52.101.57.67 as permitted sender) smtp.mailfrom=shivankg@amd.com
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796113862;
-	b=FbFxgGRbStxfuaPLg+2pFRqOrHhcK1vIv/W8HH29r4+s81sS+iBjCIr2xXaZnYa2kuk1J5
-	Tc40cmWN5nAaDTRo407epFNwYOq2EvaiUlufQn9a/FgGGoX3tyG0ATNNXw7NsSFCa7DIi6
-	+FxtIbjpJYiq6IRfl51OKC025Y69HF8=
+	t=1796113874;
+	b=MsZeV4llr/ZnQwWTD2bZl+UPJl+gnWAMsLZM4c3yU7+7n1C0zGAPr0BJKaG1EfBp0dLcWf
+	lNcwTmfnO2fn+VVjcmbHG4hu7fLobbJ8/1gpkKPwtEI5Bg5zoCzwv6fqv8xtty5EJDFYPT
+	8KKWmrHQg9uQ36c5wHRSjaXAvnGpfS8=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796113862;
+	s=arc-20220608; t=1796113874;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Dbani7VxLWOcRF84fgFTRYjY2lUdv92lLZZRdbmIz5E=;
-	b=Z8+FYQQI/ps8Hqx9SsHv6Ys9soHgbQ5JT/Jrkr5bHqrg3ehZMOvKCjBhRi0xtpdiPQkyXe
-	uowGxNdABh1zuwdlkMbxkK1IuKIUj4aWKgZ4R6mfRJLJLCG5OHDsZesFBXsSBNNCPFdI2d
-	+xA+6hxSKps7GEKlRXn70U2cIPXV/Zk=
+	bh=XQYKqdoPrOA2scclbkFEDMptJfZ7HHy0ynDeqdj6dOk=;
+	b=vJQ32tagCx0av3TayYdbbQCiHNk4CS25SFrcTRoVj5rV1uL0xjGO3nGp4BT9yyTqNPtwLt
+	Qs1BM7t5Nh3DJyYOzkDIREIZvfBacVjjWVVgbHkzA9JuzMzQxu2ZaGNznLX6Gtg0l611qy
+	jQqoHV1RKo8+QBXWjdtySMX49NtS06g=
 ARC-Authentication-Results: i=2;
-	imf11.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=xsBFKXtg;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	imf30.hostedemail.com;
+	dkim=pass header.d=amd.com header.s=selector1 header.b=y7kq7uVC;
+	spf=pass (imf30.hostedemail.com: domain of shivankg@amd.com designates 40.93.194.27 as permitted sender) smtp.mailfrom=shivankg@amd.com;
 	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf11.hostedemail.com: domain of shivankg@amd.com designates 52.101.57.67 as permitted sender) smtp.mailfrom=shivankg@amd.com
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aHFD4Mgb5ivXy/Ypss0IId9IRfmnYQjLEuZCxgktblZ6QEhRKbIf4PwiY+IPr5cwBezEx9sT3BJHrdu6GazF8p2avyjYfomsV1nn7QRZF2tuZEnOEBPl71xcEJDhyi26xSgGQulb1aRzi4VEgCFDdOgn5IpxBD7GcJjPi+l4asK9P+nmnmpj6cX1ETQILolOf8gs4nyGOB/sBdQ0vkJjDp5eKa3WqW33ULG3oj7lwe1J+NVf/r+ZxpXh+XiIWVaDkz4tGVfmdMfSE225GJ1XkqsM/joDgIuFnjJEaff8Z1p67z4sSI1aBPhZY6HjE9u2fZ2/QRlvWydOtbw6atvg8w==
+ b=YuxJHw85iuw18eFHPXtN33Gv6XU+78uqapPi++utaLXizWEomNxdGVd8gjKgI4chts0+L7W8LTzXQWklnGEaMZqRF9gCaEAlb12UhsbObrPSwcUz0bsSXpU17T1cKUAHdXMd/goqTabvfIuupVnPaw4crHiGdsqpjiJqPF/xzoxg35Zut/cBSvGm5+IZ5PsHr18Jp3jw0C8mhxH4/BfeGJp9uM4xAHiV/rHdzUTnIoZzAm3/U+X+Nwf07ch6zN8tmz1Qf7KEZYeL+RSiqmQaZ6MMnYV434CKm8v53CIw5VBhAoqy07kt+cfiRwJJWHZS6d+eZ30IE8Xmpm1vPjhuDA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Dbani7VxLWOcRF84fgFTRYjY2lUdv92lLZZRdbmIz5E=;
- b=TFw67CLucSO2bW6svDiqooZcim6VhjNy+5TyYrYG4AY+sNq+SJqZ0AXHKrMg4nn7TDFYyXzthom/c9pHiWj3CNqD9aXta3vyyJ0R3JelkpU2iQk9fWW2Q1WvQZwAA40JIcKXCPa/AwVfrScvnBiD6umAw3GeKD63GNgeps/p7h+WW0OIj2eHCjPlM5CH9B4QUZxNYP1BDDz2WhESlCQqoow5dj5w4pLMMp2Jbpdvg3T0uBYMuPawmZrJ53c91AVEwtKiZt0oxdv8uTUsCGPky6i2csQ3i2g4Ux54PTVzETWTb7yTE3MvnWo0qUq76CQjHmyZqhA37zkyWDrleuTCog==
+ bh=XQYKqdoPrOA2scclbkFEDMptJfZ7HHy0ynDeqdj6dOk=;
+ b=mzVU3OZBXdvcPaNgzFDiRrhRhy3FN638sRmcLhXd5il42k1uEbugE1XPa9fFSmmEOodfDCIGFA/EwwlPpdg2Rz2pfw5pENE2rsWOIY//ZdXK4Ig6aTTZdxsioLd+IvOXTM+f1BcJOR2YKRdl7WtrojUIRijON45bsP/EENm6atmrjusDaz+0olEeOtaXhGcxGU+YIkPQxl8kP0LhTB1kn/k4HzG+NSMBfezoDpf7zwubSgXsprr6vc9uRj3qKtv+XRFeDhN3BJRH56VHaMgHnpq7/qMDja/4l4rs0DXkn+dUgGk+5Flq2sXAn72Hs5X42MQa0AUNHG3BaeG1UnkaMg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=oracle.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Dbani7VxLWOcRF84fgFTRYjY2lUdv92lLZZRdbmIz5E=;
- b=xsBFKXtgopZIhz4kNCHzzWipubUAsrx5zHvTOmGj1r9tUYr0T2QCJR0QBYgsO+JlxROIrOoq0qoaTdJR0AF8iw0bFtcOV8IxeTChK0CH8sQlZEVN/BeQ/rkg+Asbp42lmTJsLUD3aQ/UwGZ1kbVPd8qJI553CqKaC6Q6Ttyo33I=
-Received: from BL1PR13CA0015.namprd13.prod.outlook.com (2603:10b6:208:256::20)
- by SJ1PR12MB6338.namprd12.prod.outlook.com (2603:10b6:a03:455::19) with
+ bh=XQYKqdoPrOA2scclbkFEDMptJfZ7HHy0ynDeqdj6dOk=;
+ b=y7kq7uVC7C+WTwx+0Pb3XQvzOFZtg/xeE+iRne3CWw6on+p3p7cQYkGvzEB3LEaCiWTBITT6wVMR9uebrcHp3BWpXtowXup6lmXvHOsrRHwL2MhwNl5QERyRyF2m+246mJMUxBZyl9dGZVsFefg/xtcLxWPw6kYm4y6ssmuS0a4=
+Received: from MN2PR04CA0003.namprd04.prod.outlook.com (2603:10b6:208:d4::30)
+ by DM4PR12MB6328.namprd12.prod.outlook.com (2603:10b6:8:a0::16) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 08:30:55 +0000
-Received: from BL4PEPF000003F3.namprd04.prod.outlook.com
- (2603:10b6:208:256::4) by BL1PR13CA0015.outlook.office365.com
- (2603:10b6:208:256::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.8 via Frontend Transport; Tue, 1
- Dec 2026 08:30:55 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 08:31:06 +0000
+Received: from BL4PEPF000003F5.namprd04.prod.outlook.com
+ (2603:10b6:208:d4:cafe::94) by MN2PR04CA0003.outlook.office365.com
+ (2603:10b6:208:d4::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 08:31:06 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,22 +80,22 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- BL4PEPF000003F3.mail.protection.outlook.com (10.167.249.7) with Microsoft
+ BL4PEPF000003F5.mail.protection.outlook.com (10.167.249.9) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:30:55 +0000
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:31:06 +0000
 Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 02:30:46 -0600
+ 2026 02:30:55 -0600
 From: Shivank Garg <shivankg@amd.com>
-Date: Tue, 1 Dec 2026 08:29:48 +0000
-Subject: [PATCH v4 2/6] mm: introduce copy_mc_highpages() and batch copy in
- folio_mc_copy()
+Date: Tue, 1 Dec 2026 08:29:49 +0000
+Subject: [PATCH v4 3/6] mm/khugepaged: copy each folio with
+ copy_mc_highpages() in collapse_file()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201-batpagecopy-v4-2-dd82a573e573@amd.com>
+Message-ID: <20261201-batpagecopy-v4-3-dd82a573e573@amd.com>
 References: <20261201-batpagecopy-v4-0-dd82a573e573@amd.com>
 In-Reply-To: <20261201-batpagecopy-v4-0-dd82a573e573@amd.com>
 To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
@@ -119,53 +119,53 @@ To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
 CC: <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, <x86@kernel.org>,
 	Shivank Garg <shivankg@amd.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113822; l=4399;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113822; l=2271;
  i=shivankg@amd.com; s=20260518; h=from:subject:message-id;
- bh=wKjD60jLv3D2m1cz6dPFXigQFxu601c28cxpBhYgPNY=;
- b=M6Fe+F9lZ7g2vqM2KTAThLWPFm5IIRElWHsvPpuzCwFKucMmh2JfCQuiD/gTAxwf0VFgeu8Nj
- 6ITaMlYzjsGA5pn11Hp8DAFk8uyW1594tHLDy2Mc0W5Ji/CfiCDaqrb
+ bh=NCgjJ05VWzuIUapqof5vcQgkrHvuIHPIpHDU/SOuP6Y=;
+ b=44q03sZ3XUPmla8YIT40UKliWFTdqcVidqucOvCR7R4TE/T/sC/Ecv8BJWtmAQWHIKS7204Am
+ RfKGyJHc1HUCmV9rkzelCwWxXWqhGk93j4O2Xd73foia42WrW0pCcTj
 X-Developer-Key: i=shivankg@amd.com; a=ed25519;
  pk=2l2QGTeXuGkZTtfmx0nPQU8iFZfjYmX/ymMojitevx4=
 X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PEPF000003F3:EE_|SJ1PR12MB6338:EE_
-X-MS-Office365-Filtering-Correlation-Id: 031e2868-568e-429f-bb9b-08df4f856ad8
+X-MS-TrafficTypeDiagnostic: BL4PEPF000003F5:EE_|DM4PR12MB6328:EE_
+X-MS-Office365-Filtering-Correlation-Id: afc49022-9695-4cad-f346-08df4f857185
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|36860700016|82310400026|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|921020|10067099003|261026140227099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261028144727099003|261021135927099003|261026135527099003|261021123027099003|261022105027099003|261021121427099003|261021130227099003|261021133027099003|261026130827099003|261022075727099003|261022115727099003|261022113327099003;
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|7416014|11063799006|18002099003|921020|22082099003|56012099006|10067099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info:
-	eEiGlJMOsy/d2oG5uexjY/zn6gAYA4AHSAzQ91aLPSblWbOSzogBVvclzGwmDhWEZ4ZmVG978NsBwBrlQhJU3kAAEUCEXC1COMC+Xh8UPF71JhsO81ZgZZydK5kiMOj3MLRZDEKdC8/M9mF9OJkkBKEE77jM2m/AxDvJO1mjBYaYpEEJCMb/ON9J9UDH8OiN2xCPjH0lQO20CLyQd459gGsVlkTEq2x9NS+BhT+cZnTEsQFKTr+TaDhg2MfZO4cjAeyHxKLbfsFTQAVpvWANcV4C93MJ65jjPoGUpiN8rttYCUZJqlfVTaS4/KvaxzTcics/MyJZYaT3rRu1jMtJjQVJTa7a9Jkl5LvPwK+KDw4AC+GPBpo8acBRpIZ7hn+CoiWC0qVj1YGx2fHe/Q0SJt1JMxNRDC4ktQ9pIts3Qq01zTub6yJL5l9iLV2MuNBa94wZPlcVffUSN+rvlTAGf0TdmH9SbEqHX6ePeztB/8l4sMQoxfgHbQTurApe4NzOdl11m+WU+G0zTRYsEAvZwcfmNAfA4+ePAkCU7Jy9GdMvj+ZDmOrtnfLN8qb0CrKgTv+zh1TR1fNB7SpWierRM3fhxKAMCe2lF9vN5LlIs3/l0sBrSpg5K/fg1ede+exarztRPI58ZbenWR5UbrmNRbf561i8lp5aGGgtKVE58kNNjYUaIpVtVg9rxQ2+BMt5PYEXd0ZMQ4LepFLkztxroccjF5DCg9fPxW7dCUboBLntpF8TuTIHvlw6q3+Nc5YZ
+	5jlmboTUA09tt+tcdN2nbRjpg7021Jvug5CmNRjcxgvQjsQbWnzqyQpkFnbuvlbaWu8F2nIfdAoCRVmpagBhMjO45hd3e2Q+3rBfWS0ZqO5mZjt3H/Ss6U2a30QCNQzJmy106iRadkRatx0cHi3sv8ZWugBZNQEhIkvnlJ4Tlf1HK3iTY8zkBlarospE52WKsjv0dC00pdaSjBxHYVNo8AcgMheZN8TsSjOcWArAIneYh2+5esTK3/+YevmVp52lYbcg2hjLIQ0S6qimeGZEAwn4wh7Gbv3EvRCUaLe4ODcRyPEu4Hcbdkdo7+p37sG3n83vW0GGztakO8WK1giQq370qCh4SORywF6BGVBt1d6h5sPjeGKzWCG6KnsKKYCaIZLP25kwozzYq9BGTKvq8BpPYaQa6y9+m4BcNa/0QD6Y6w6wcVje1bvHvNX+TvUQuPoP/ZbUTNhgrqn9u/aoAkGsUnpSBeyo6VAA2iUxTRig+xExm/vq3u/PAb+TvFDjb/GwAzTbquEX+U3oxc9sAv9KsznP4sk25a9+Np9dixDpBqYLufaqdwHFXr6FASQZaIj1b3gjOwOKpvBcXpyPW97q3WnWZwbpPfdSlf3Dzt3VTQ0zeakQOJbFw4TrAjjIzPwRw7MNVkkv110965Pf+yBO68gnt3CwxO9DP2qr5DwSnHK6cIRW0HnTbdzMGGv1s0qAniFZPAVThR3EEO492VC2qywL7aL26VUBx/ubAJkUIWQocpRaBQppazm/Csss
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(921020)(10067099003)(261026140227099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021135927099003)(261026135527099003)(261021123027099003)(261022105027099003)(261021121427099003)(261021130227099003)(261021133027099003)(261026130827099003)(261022075727099003)(261022115727099003)(261022113327099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(7416014)(11063799006)(18002099003)(921020)(22082099003)(56012099006)(10067099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	MIiSHhlH+RKjfj9WpElDoq9C2Pfvvog1mGMM0Tie6TNdyW6yL9M8sR/L8ZyKfqKenEG3bNqLYe7DbWqTznXYupXviXCoUTSv5QK3kAL3zPdfIm5hhLz+JGJtTJThAUTz7HTIPHoLgE1YJl/4OBqxUJOKAxe/3k7MAFGJzmuCL5yRMWb74tWQP9N+YYinxJdaFIsVNKSsyBRdKKpHJ4wzCc3sdkYbkxCObiRubtCkJodpsNbDktKZyvv1pdK8/WpDqulILMZST/lDh9YbI1SQC02eScDHEI67NXMdb15+Uz483UjRFBVrIxOGVORIOguXEsoiu5jqR1bf5Fn4ugdejC/p7QzWZjvz1S3J2NXdeUWUgTCP/ZBuHA77ciPbboVgV+DmMgJwdGQGLWL0T1wW3uF5HuNIDsTczrQcH3UMvHkDXJD18VrRMoOx9pCDdQDE
+	j/BU8rCHC538zTR5xR+QcU2es0JvdhQgmJj6A+RtFHiQ6ibNVpf1HTkvYGBi0X4dUAdnjQu/jrsVAaFuSTxwzj0UwXXZE0/OqMblrmljrFbilhV1SaQBrdX8t6+tT0Zi2C7GsL8yzisvQ1cYO99DKH8QCcpUP/QY+csKiy2ciLAgnRapM1MoUM8SYWBvktEpQfrQ5yZlhOEvkcduD2VOqfoz2PfrFg9MbPc9Ijl3XntgcPUIb2YV+owmiB4igD3mJSKNm+dQCUykWJPoM5Wx4BUhrrm7cOLKgGwE93mXI4BmDDbxaZ45HmnqaTZG3mjEgcEnHn/mYhrP+TQf+20FTU3BAvm75T/5ER/lzgTYAAXlMgOVXAqMPUUnIDZddoZpHUHwbDZsBFXSlUOBGDU0acoH13vse3woh4Xpq4zKdc68Vaypx9g/hz4dB4mnkuO+
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:30:55.1294
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:31:06.3419
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 031e2868-568e-429f-bb9b-08df4f856ad8
+X-MS-Exchange-CrossTenant-Network-Message-Id: afc49022-9695-4cad-f346-08df4f857185
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BL4PEPF000003F3.namprd04.prod.outlook.com
+	BL4PEPF000003F5.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6338
-X-Stat-Signature: 7dqzgh1xnut7kf5bzi5k3r3yqafhptp8
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6328
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 4231C80007
+X-Stat-Signature: hxxni188hq3bzqmabgxk4e8f7w6qmbjc
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3982840009
-X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796113862-714335
-X-HE-Meta: U2FsdGVkX1/RfzaT5lLodkCikFZE60FI7VBpPmyIRHG1YDEXYtxe3sY7DTvVLsLYk7zDlRBsq9btG0saDRRMXGE4+lXA9UQ4Q5vDB0YuOGYJN54Jy8ZO70t7/FsuzlOEC2KBqLmY+70/5nnQBHxLVIx5TOXyHSN1H2BFsMfLZZMJU/ILqXlxU8RQf1XsHQwR6+Gzm0QqdFHZkwY7JCpyBiipgLQhtKq6gbkCj5dhERvjDGf2hjIp1giJ+fVN9eBkzqfZTl+HGw/T1Xu3szQMZWdZDHo4/v993l2QYwuRxuJIvE83RF2YGxtUmfb+FYsX5NION0SBUEPHfkVoju0m6/o3os95w5h1X6vjacQUHkd2hNp20BJYfDFi+OsvWsTF8AOINZ1JggJXpQnNklEPk5rYFFTFI5CwDbrOP5e+x3FmDnvZLv2CXBLG/gKVTC8J1cy0fotXXsttO3tWHqZ69/k3Ls/khRjiMLbm4KSJxYgRQFL5OkwaVQC4Xg8RIDeFs+Hr92McCIs2f65c5k1be5coT0xnI48ZvXHwIwWcqrLvDHJDMAjylrlDsYHejXMnGPxRhgxjhFyaJ3LLOMF3xcrzNW5HmvSSCACn0MUkMhjUJ+me++1v4SJD7/EAfsZkLnBGUGonvjCjBdRJT8F0Aix/yS540xURMrHDSb2M/bx3Bt7wnpyEiZqdxqwzO91JxpAd4bXApEXxBC94e0hO6dF2UuBaYpjJkdr0oWHaXTyco2CNK/WAoTAALapyd9QtQBr0DiAvM6spTVe0tfAUwhI2RUyx1/FtYIvOs4UROleytglzbhl81bzJTPL6c4aBkjX6WO1mkUv5vUe1vlNZeCKLhkLfm1zpSVlDhghU0zlbM5ekWbR/xieB+PphVzVpblrJ+4Yz6JpLO4G3oZdi9mu7zUhXeY9RHfCK9ybcdJYj+4hTGWWog1ArQUGJggn89UH9quPSP97afYqkRek
- 8UNC1iFV
- kbpwtTOu03Av5CaSEMqm4VFE1hjTsSUFiBaucBbNoZRLq3bH2FEb0Zoc4AgLD/GpKXrbLQS5z7LcoT3ToWC6y5jgCrJjL/dW3EGzQTY0QpFJRkKUEVpqg/jkRxL5uk/rIMiixBZkBDFIlRfCuMaixQAzF+agwDeXfQc5P4VcfZbscriPbPDitTpmU3HeNV+jmBczsR9fbi1Se4b1aXMS24CmxlsuQy/0xEHa6XOwDqFDihqmwM+IOWlDtWKM/ouXN/Fcqs2jutfR1FQcjxOlST/U2Aae/jImYa97i3QABXvNJ1sp8aDkxV1X3il2RROpbK0Nk/8UMNNUQGJyTidjvo0Gid0cjbwGeyGlbQcTSezozDIFPHuehIqqrdBpi8MGPY00CBD6vKUH67dgutwos6zXFh/ETFynxR+4oN8gMg7Mez6Vik2bsQFjj5izK1Q0R64LI6Q9ERNkeU9hrqbh8+iiuttk4PZJ9LL7DfNKIg0VCBUHFKyPWRTeP2/ApWAis/DmBxUGKzsNrIllFScBEpIH3sibLbCJmRVlVcoXcKmqTJ+Uu3xVjYWTHN1CBfbJnCrAMJM/BIzxwXANXR522Kc0fWBHC7WSFsssr+er1UoHJw7bSzQMi5pZ3zWY/5chTSoA4jK12fEVReK4z3OxoWLzMQpfHuttzJEXX2dJheSNAdF/vXTVRRbl8d5allJksTw4y9hka50/UgQIi14ZE4Fxq4bzqBKNeAwy5uw9OArgWoqfmjWN0gGVlJAazp1DVSKX1lJdW3/mEY6hr6WVhbwtZfEgOFsSvs+3e0UqefJn3QS1bCEOI4vepyuvxgZ3psk3PzPWBQLyJmO/LEN6ip5NyCA==
+X-HE-Tag: 1796113874-441015
+X-HE-Meta: U2FsdGVkX1+C014IaIr8t4m+WEhyN33ruCjKQdSvg0KE6AK4ebIfz7Ly5DhUNYM8Eqx3jdQvYQF4qAsRKw8fMnNHBZqvE8A7i+hwiiCVsUTMPik4puHdIS5ck+gwTEPNinuJfgtGkq+eQUUlSi/4kn8d66IbT283mIE5RFzHcjgdzvCus3jGwY9TIkb1CP4ZfD1RB1CX8r9aRn/2YjpCw/W1BAqNMtZqbciIkjU9UVERU9nXCv8xh1pB7TY2m0i7WqQUBwKwVwtDgBsA9mUk/9xWf97CoRKgcNc/DYkUVztLgxeCfnsLDjuzhXRJZzODGUbzCq99AUCJv+PTr0k1543DYGkrodr0gT75+9WkaPORg+1P5bWvfXDD7/gDVK5qebNPxRkNISkYZZWouK7YYFz8YWIMxUcB4gn/bbzpxotiqSz6F/wrhG23PTJ6OEEfj6UTKGi/OvqXCNw+manG0psVgbCHkHy7dBtOWgHi9ziwJR75h5QK3qkOVOkS3QzSwb4m4/AwnzG8OkujVwf0pmzJ7oD+GMY9EFgEUrk0pSWjYZr5k6OIkop9t3Xsphxql0xryqyqsditRg4eTGePO5tTTvyEpUUmSHO9PemLkgmlr4Miy8lvjCMmyfOS+bFmWUDw/61ix3nM0JmTC44F/twHgBUoR8T3gdCwHjV+dfPkU52g/PccWH6mSOT0NetOjRzdh/ANkvp0W7xE6X70wgzZwA07BMXjDTYt/hyyCglQh7RJhmyDRHA8nrLtbKPybSdFph0BUqtkw79l+D8KM9wq19mQ+MFKNUVA8CCY1JmKAUiMw70n9NlSaA4p3YKlBTat/RorkXBu4THnAMGkSzAZXxDK6R23FpNdlegJIRP/XWPdyhjgNE9erw9G0Nt87inMKt4hzwz1n5vT9r13WggnogPScnvO1zaOkyA5FCjpV47qVystjgFHJRtVfkZB2OwmgBJlauwHZ8A69Tx
+ mq9/4Nnb
+ mZt74Bxia6exU9uPYYF12aGDpOl5jj3AMOA419uf4oNauVw/qLY9JXCHsJylrYsdR+7Kho4/AE4mdcktlEviuQkrUKpBXhtjLZHIlGUA20Kp3RRnfEn0Bm+VC6SClBcxhid2ZAudRKyCz2rrGyTUM5clMhRnl01ElEAOLOfYzB8OuavFnonCPEsQyPqhap6AkYpemK52Ht6X+SAor7uV/WKZnxHLFPJ+SG6vCfsc6euo48wmq9lVXjvL3DF1RfGgPLsmZ7zMLNdLWym6ao25ce8HGT3dbUUWr7CW7TOcGjeMokUCzYPZ1iqvpN3Jf/gwh1NqvFPWVPEI0LYnOE8MCAOg6l9mKalEwrja9Di4B+5dTi9+7C7Xob+o2rTXbNacqAFMNgmVeEBQYPzdwyY4GJoSiKp6fJ0b8hAUTROwmys9Y9QNMIc+pDjToaO0tpX0z6qWSBpgNvt9AKZAuqJLmvdLLiplIB6L4swzPesS38xKKFFWKsAF/jb5RbPlvex8z/1jOfSxY0zv1iZKhdHEpOawaXZIBdtqmdv42LkAfPDQcyWB9gxyI9lIOpHwgqGKnvRVLIQYXXTdpkXUivGWwFleLXtXjV/JO45qBCjQBQ6nsIIPyZRCGLUWRN0I6hFET5XrN+/dE6hHOqMw5FeknfJXqCY+oJnba5ZpJoYRWD5ZzOoiyfuQ4IsyBYxasdJTFvPXhMIWfNJkihU8sszMmApaG6cvNnl53qT2iV3SKXWeDvQSKMWfzRCfGcBZrX886cd5dexgdBI6CcbLBLFa+MJOsc56qwvx7iGRVjK/8wvFlvHzq0QrjW7bdmcyHajoPt7jxksxOB9oDdSPUy/0cjvnD/yDL+6YDvgqRkDTfEKNno55Q3HApv/RBm3hWzx1+ZBHFrnkc0K0iPPwD/p2s7LUZbA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -174,130 +174,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-folio_mc_copy() copies a folio one page at a time with copy_mc_highpage(),
-so a 2MB folio makes 512 separate copy_mc_to_kernel() calls. Each page
-pays the startup cost of the string instruction ("REP; MOVSB" on x86
-CPUs with ERMS) plus a cond_resched().
+collapse_file() copies the old folios into the new folio one page at a
+time with copy_mc_highpage(). Replace it to copy each old folio with a
+single copy_mc_highpages() call instead.
 
-Introduce copy_mc_highpages(), the page range variant of
-copy_mc_highpage(). Where copy_mc_can_batch() allows it, copy the whole
-range with a single __copy_mc_pages() call, so the CPU can optimize for
-the larger extent. Otherwise, fall back to copy_mc_highpage() one page at
-a time, with cond_resched() before each page, as
-clear_contig_highpages() does.
+Where copy_mc_to_kernel() is available, the folio is copied with one
+copy_mc_to_kernel() call, as folio_mc_copy() does. Elsewhere, it is
+still copied one page at a time, now with cond_resched() before each
+page.
 
-Switch folio_mc_copy() to copy the whole folio with copy_mc_highpages().
-On a machine check, it still returns -EHWPOISON.
+On a machine check, copy_mc_highpages() queues the poisoned source page
+for memory_failure() and returns -EHWPOISON, as copy_mc_highpage() did,
+so collapse_file() still rolls back with SCAN_COPY_MC.
 
-On an AMD EPYC Zen 6 system (single socket, NPS2; nodes 0 and 1 are
-DRAM, node 2 is CXL), a single move_pages() call migrates 1GB of
-anonymous memory, as 512 2MB THPs or as four 1GB hugetlb pages.
-Throughput in GiB/s, mean ± stddev of 10 runs:
+On an AMD EPYC Zen 6 system, a single thread bound to one CPU runs
+MADV_COLLAPSE on a 1GB tmpfs file (huge=within_size) whose page cache is
+made of folios of one size.
 
-2MB THP:
-  direction         base            patched         speedup
-  DRAM0 -> DRAM1    19.57 ± 0.17    27.51 ± 0.78    1.41x
-  DRAM1 -> DRAM0    19.44 ± 0.12    27.33 ± 0.27    1.41x
-  DRAM0 -> CXL      18.66 ± 0.18    26.90 ± 0.51    1.44x
-  CXL   -> DRAM0    15.38 ± 0.59    16.60 ± 0.24    1.08x
+Time per 2MB collapse (in microseconds, mean ± stddev):
 
-1GB hugetlb:
-  direction         base            patched         speedup
-  DRAM0 -> DRAM1    20.34 ± 0.13    53.88 ± 1.48    2.65x
-  DRAM1 -> DRAM0    19.10 ± 2.65    53.78 ± 0.55    2.82x
-  DRAM0 -> CXL      19.53 ± 0.08    44.10 ± 0.19    2.26x
-  CXL   -> DRAM0    16.41 ± 0.07    20.89 ± 0.06    1.27x
-
-With node 0 limited to 16GB of free memory and demotion enabled, a
-single thread bound to node 0 writes 96GB of anonymous THP memory, so
-~80GB has to be demoted to CXL. Median of 10 runs:
-
-                               base        patched
-  kswapd CPU time              4.25 s      3.44 s     (-19%)
-  kswapd CPU per GB demoted    63.6 ms     44.1 ms    (-31%)
-  demoted by direct reclaim    14.1 GB     0.46 GB
-  allocstall                   7427        370
-
-With the patch, kswapd keeps up with the writer, so the writer rarely
-falls back to direct reclaim.
+  folio size  base           patched
+  4KB         234.0 ± 2.7    237.0 ± 2.3    (noise)
+  64KB         95.2 ± 1.8     89.0 ± 0.8    (-6%)
+  256KB        69.1 ± 1.6     62.7 ± 0.5    (-9%)
+  1MB          68.2 ± 1.5     60.6 ± 0.3    (-11%)
 
 Signed-off-by: Shivank Garg <shivankg@amd.com>
 ---
- include/linux/highmem.h | 35 +++++++++++++++++++++++++++++++++++
- mm/util.c               | 14 ++------------
- 2 files changed, 37 insertions(+), 12 deletions(-)
+ mm/khugepaged.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/highmem.h b/include/linux/highmem.h
-index 1bb0c1b707e3..6d5f3fa320d7 100644
---- a/include/linux/highmem.h
-+++ b/include/linux/highmem.h
-@@ -516,6 +516,41 @@ static inline int __copy_mc_pages(struct page *to, struct page *from,
- 	return -EHWPOISON;
- }
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 93d4a6f159e8..06663bb9dbe6 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -2530,7 +2530,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	index = start;
+ 	dst = folio_page(new_folio, 0);
+ 	list_for_each_entry(folio, &pagelist, lru) {
+-		int i, nr_pages = folio_nr_pages(folio);
++		int nr_pages = folio_nr_pages(folio);
  
-+/**
-+ * copy_mc_highpages() - copy a page range with machine check handling
-+ * @to: first destination page
-+ * @from: first source page
-+ * @nr_pages: number of pages
-+ *
-+ * Range variant of copy_mc_highpage(). On a machine check, the poisoned
-+ * source page is queued for memory_failure().
-+ *
-+ * Context: Process context. May sleep.
-+ * Return: 0 on success, -EHWPOISON if a machine check was handled.
-+ */
-+static inline int copy_mc_highpages(struct page *to, struct page *from,
-+		unsigned long nr_pages)
-+{
-+	unsigned long i;
-+
-+	might_sleep();
-+
-+	if (copy_mc_can_batch()) {
-+		if (__copy_mc_pages(to, from, nr_pages))
-+			return -EHWPOISON;
-+		for (i = 0; i < nr_pages; i++)
-+			kmsan_copy_page_meta(to + i, from + i);
-+		return 0;
-+	}
-+
-+	for (i = 0; i < nr_pages; i++) {
-+		cond_resched();
-+		if (copy_mc_highpage(to + i, from + i))
-+			return -EHWPOISON;
-+	}
-+	return 0;
-+}
-+
- static inline void memcpy_page(struct page *dst_page, size_t dst_off,
- 			       struct page *src_page, size_t src_off,
- 			       size_t len)
-diff --git a/mm/util.c b/mm/util.c
-index 338f259b0035..d13e10716e2d 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -776,18 +776,8 @@ EXPORT_SYMBOL(folio_copy);
+ 		while (index < folio->index) {
+ 			clear_highpage(dst);
+@@ -2538,14 +2538,12 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 			dst++;
+ 		}
  
- int folio_mc_copy(struct folio *dst, struct folio *src)
- {
--	long nr = folio_nr_pages(src);
--	long i = 0;
--
--	for (;;) {
--		if (copy_mc_highpage(folio_page(dst, i), folio_page(src, i)))
--			return -EHWPOISON;
--		if (++i == nr)
--			break;
--		cond_resched();
--	}
--
--	return 0;
-+	return copy_mc_highpages(folio_page(dst, 0), folio_page(src, 0),
-+				 folio_nr_pages(src));
- }
- EXPORT_SYMBOL(folio_mc_copy);
- 
+-		for (i = 0; i < nr_pages; i++) {
+-			if (copy_mc_highpage(dst, folio_page(folio, i)) > 0) {
+-				result = SCAN_COPY_MC;
+-				goto rollback;
+-			}
+-			index++;
+-			dst++;
++		if (copy_mc_highpages(dst, folio_page(folio, 0), nr_pages)) {
++			result = SCAN_COPY_MC;
++			goto rollback;
+ 		}
++		index += nr_pages;
++		dst += nr_pages;
+ 	}
+ 	while (index < end) {
+ 		clear_highpage(dst);
 
 -- 
 2.53.0
