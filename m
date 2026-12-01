@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E75F5606A32C
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 19:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B389E606A32A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 19:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlCb4TmM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDBxUiFs
 Received: by kanga.kvack.org (Postfix)
-	id D5CC36B0603; Tue,  1 Dec 2026 14:16:50 -0500 (EST)
+	id B39906B0696; Tue,  1 Dec 2026 14:16:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D33FF6B0693; Tue,  1 Dec 2026 14:16:50 -0500 (EST)
+	id AEAD76B06A1; Tue,  1 Dec 2026 14:16:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C22DB6B0696; Tue,  1 Dec 2026 14:16:50 -0500 (EST)
+	id 9D9006B06A2; Tue,  1 Dec 2026 14:16:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 889946B0603
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:16:50 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id CC16EC1030
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:16:49 +0000 (UTC)
-X-FDA: 85496371338.25.B3AEB41
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 1556910000A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:16:47 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dlCb4TmM;
-	spf=pass (imf05.hostedemail.com: domain of ndokutovich@gmail.com designates 74.125.224.53 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7297F6B0696
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:16:54 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 03D1D1A0B43
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:16:53 +0000 (UTC)
+X-FDA: 85496371548.22.CC41FC6
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 3128F20008
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:16:50 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=oDBxUiFs;
+	spf=pass (imf31.hostedemail.com: domain of ndokutovich@gmail.com designates 74.125.224.50 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796152608;
-	b=bNGFVhSmLTuYuRDz0n+lFPWIzHxpxKF4ZQTxVXlQ3zEBi6vDkAKCAV+1w+wIHNVS7xc2iZ
-	5bWeEXPjTwTyHIOrAd+vreUMpNdtV/754qhho86Cpph2MWVL/lyyZE6mzgh1PqMaZjBPsz
-	oWKUnoZdUtBlsqX+0jwny26OCuvIcr0=
+	t=1796152611;
+	b=eQMZjWGjfPStUJwlQBDWTztx2LnqF/NuMKFSLjPbQSOO1DrAqWMAiMJfPQCf6TbmlRd3tf
+	VRK4JdxOv6Afz5ytBEih9FjfnxTgsP3WmSAfTRIn937un3vGLkWUYnb71Z1IE4qfHMDGu2
+	6UCGe6n/EA+h1xjFcShAxEdK/+1JxNI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796152608;
+	s=arc-20220608; t=1796152611;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=6p82Eq45aBAraJ/oVOisM5DFNHCqZ7wab63z7lnKH8Y=;
-	b=3mb70mzZdGGVp5JX78g71iU5BWNDd8hIoNuUhgHZ9lpLuGCRA5Vs33k5dmVy+5bq97NqW9
-	mYR6Azf9Wc5uuDyxxbdOZvDtynoQTDhGZ8W08c0zecZoE6Q116x1Zkk+ohe4vKLTVRVVg8
-	68RsfJAxzhm0x2LILn3wFKXxbthTHuM=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=1X3nQLkXTzdWP5UuBDA/xSxVUcVCzxVfdphW3AIMgis=;
+	b=HXk08U+6tME4IuXh934l181GpFFkTe8+qaGTlz2wpOL3lNC6SbJtTgu6upXRTsjZ4uwIrx
+	GVwhfuTSPv5JN7Q+PsQwwzdov4M50twpQt2/4odvCe1LXGk3hANnthP/zeDBFzmc9I16R/
+	tmB82cf0JoxTTsSZdDbSMM4jU84ulAI=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dlCb4TmM;
-	spf=pass (imf05.hostedemail.com: domain of ndokutovich@gmail.com designates 74.125.224.53 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
+	imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=oDBxUiFs;
+	spf=pass (imf31.hostedemail.com: domain of ndokutovich@gmail.com designates 74.125.224.50 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db763cec7so12502277d50.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 11:16:47 -0800 (PST)
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db8985419so2251745d50.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 11:16:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796152607; x=1796757407; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6p82Eq45aBAraJ/oVOisM5DFNHCqZ7wab63z7lnKH8Y=;
-        b=dlCb4TmMGoFjqMEXL4LwHE7myf4yMkQxm8+CIJ9osy+1t0VbOnvxeEQx8zzntYTw2F
-         +9nYNm3QgdAmPp6UES6mEwhD01iBYHrHNKfAOIjDVWT6XA76yIrlQbDbM85sl44lQ4wp
-         tvtviFbC2GQOTwmH4CIV3JrtCSHy3kYentH8G1CKsk0rn+d0aPZMajzwXV5PVaGGag0H
-         +8EVYhj70YvGspN7Q5V6h+JTR1L/BBXf4gbDfDSSFkY1H84+eK8/YAJ5oSNnaG7gT4q0
-         z3DjVssVxHcjMmZoj8sjJQfRLGgOSejfj7VPCvqwredFmo4MQKj8m/u6li0BrVi0x/Hi
-         msFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796152607; x=1796757407;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796152610; x=1796757410; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6p82Eq45aBAraJ/oVOisM5DFNHCqZ7wab63z7lnKH8Y=;
-        b=NbPV+fkFg7UdvWNTXAR2a4Z0Pex2+z0ZDCcSiaVBRHVaODTzljCs5mSbJo+DfNusrG
-         0ZwJmAhTvwW1Be/bv+6jkaN8Qb/wjWS9Fr+bFYbdt4WSGR+U/gABuG9vLpkaKBjoEo/4
-         1mH+8FVui1UjHcyT6zGQVyRn0JFCP3pKnpQVnmLhlJjdrMOFQpgYT4SKWUubhFGM5IBZ
-         3GCr6BlBPT5QZ95tVRFzZwX5ma7lfsUgLyRnnRsqz2uPHJZoT3u0ONeMCs7OOlZ++h1N
-         FdZRHN0Qh88R7l8GB3d/TNommwB9X+mgc1dFpmSvDZeaneu6XI9/ZybQ8JNbL/fQtQyd
-         lX9g==
-X-Forwarded-Encrypted: i=1; AL+hErH39Gln/OcEE33rLcVUn1VPpThM8wkAT680T6QS2CiTzrytQ1T93UgOt8r7uv39wFn9MLh9aPnk1Q==@kvack.org
-X-Gm-Message-State: APuU4Z/Q1Ehzgu+izs4KyUT4gEXLa6odprr16yJEOoIN82q02v1KUrnv
-	qCghjZLRuWOOIAuhSA0O3DfhjTcmig/aOh9cpWfuicEBaZ7tbwwRKiR/
-X-Gm-Gg: AZFdTZcBhLg4u1LvFF5CNrjB3X9cuCgd9GtJsyKivq9Ad2AWQxibW3RB2XqMa9cgQol
-	ZK7QAPF89dx3rG5PIecYIbcb424XW6RPmZUx7i6QqxW7RC5EKSxCH7djVr5S9HoBoM3HFkawBU4
-	VQjGWC4vZ/DMmCTXJmNXSc0Gb/+mHkLpThvPDptyNBSg4+OnBmRtsFkAIrgVoKyCi0vmWY1wX5W
-	ifGIqJWeSmfQEc9J4X3I6hnn7uYZiPQe2adIDF29vAGkQzOCQAsR0g/DZ+955azEril8LRqPLcp
-	LJbr7S1zDkbIPidd9i7WxDVbnc3OjOSqeJf6PWcdYmy8hddL2aY0f7+VW364sBqJ12li7F9yHSI
-	afzJaD9HfUUEKbrWYTAqNh06rRtNOqKnZVMu08Sw9sXpDhASTUD9U8YAlFEiod6tKko3cKp8j8F
-	10S8lSxw9AB8g4s+Feimrz6L9YIbYJ3nmq6zOi/VckfJXUDN8dnj0Ev145ShuchxkiMgsl+51Tu
-	Ej3mFsytAJq6yERoR6L1wTZ6lXfL1wuu41e1QGaFMoLDgjhI1J2qpYNwLpVpxFbXx9ePu59D008
-	ERqllV10rIoBuzlHpDNlVOzAQ1lXwXVWMno/7gfYIhtal2PDuZB0XkLY9mKedGSk9Fd7iU+SJv3
-	9E7H2KzhGVwVYn3bkB8G2yWo9tw==
-X-Received: by 2002:a05:690e:4501:20b0:67d:a224:6beb with SMTP id 956f58d0204a3-67df4454dbbmr9381804d50.61.1796152606915;
-        Tue, 01 Dec 2026 11:16:46 -0800 (PST)
+        bh=1X3nQLkXTzdWP5UuBDA/xSxVUcVCzxVfdphW3AIMgis=;
+        b=oDBxUiFsgiFccIMgnk6A7rCjdyLSK21qZVCPEixAsqb3tV08Ov1S7fN1NTjQathYLc
+         mcEfVl+jOTYQI179HPgYd5H7dPnthK+HHnowPZ/7Yo6A0Bd/CYkUb5OFQhMEJaq9BnT8
+         EoVSl1n0c03B0FVblJ5HmFnBFbvDpJmfkmkj9x0C+cFWyJogYBkWSdA58CrANZvXnqhZ
+         HzXHZB/ajlO1FLGU6ZoAfCj6vnr3NS+w7BKwXfgXo6ERYNPvpNjYKaL+ua9ElcfXIWyg
+         RNpupmXrZ6CoKjlT02Uks6EsSVFxZyPTbsWWELz+OXAQem214qU/VgSWOqHTPvqYMqkI
+         ueLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796152610; x=1796757410;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1X3nQLkXTzdWP5UuBDA/xSxVUcVCzxVfdphW3AIMgis=;
+        b=Ntst9QeSI+glH8hTVwd6CY5o3W4++pw70FzD04vNzT/TZUMwqIfttCjpMDUAl1fapk
+         LcpFutANAM2J18hlROoWmedSrMzI1yLt6xj7w4sgsWMRusLX2NU0+z5sCb995wG7b3IE
+         b1N2vmhA2OTTewqydFnJxe1PhkUrAUVwWEGe8KmIvnVnsMQlzKHCdBCKcDLkA719ww92
+         QPXgLLk6vk7JQUmMdy8K6RBjkk5kDO5O0dokteOWQzOW3Y576u3q1Z1jmbrRIsIBUOE0
+         ieH00ndPBEAogdPS7oXWA9Hms9+Imqjh7E1O0v6t96Odg+0kSkeg45Q/5k7I5Xs1+BVP
+         IC5A==
+X-Forwarded-Encrypted: i=1; AL+hErFFPvRkOscYTeK0Ckto5tUHvYifFNx+NOqJTPDL2mnK2UaNMJ+88e46ELclncPCZNf/wHX0Yq+MrA==@kvack.org
+X-Gm-Message-State: APuU4Z/SNa/g+5HpbU6jCJ+tIOWfzt9ucPoDUQHt7PGfPluFvbp05Ht4
+	iHjrYZYN9F04t5GygRu5/okgKYR91EF2uFUmvzbs4beF0qdBJ3XxWEP2
+X-Gm-Gg: AZFdTZf2Yk46oy/Z5XGCAwTMT3vTRx00IqwpANVhQsr+qY56r7HmIMqXqO/og9HQlID
+	JgqDiujO5WP1mrTcEl7c6n5tvA3g78fnZ2afh7tB4xF+oQX+mn/WSEGZXxViJu1tl4e5LMtnRDP
+	nShQ7TDp/XTf8zqLo0z4cKeX7liNHtlHzEX/Cg6+sLjuIJJuMz1eltORCw8EoYvPGtXQ4Kc0U36
+	ZUIqTbMG2Qs0JvVPIliFAMyIDcSqHnFPO/TumjJk7Xucc7Zuf+O08+OWh2l2YUSgf/30MyGT2mS
+	MUQYZAhD8VWuNG5N9vjobTb6DJtCzSbK2sDCxYY9uz+CFO6AaigKg8IsdYCDu5+zN4ujLNnYQLi
+	7zyTeOfLf0zCFHc7TeEQfCNHBZGwlUKPuHSdO7vbYOyIAHcmN8S4lCu/BHT8ngR/5Ozybm6+nSs
+	0bVwi0zHgX9bYkK4POlKE+MP7f/SmlgjX533OvMjvSMbCofTiG/CoMs0PmzT0Tp7PI/VHyViEOv
+	khHRyg0z+jFukqqTyZO9UMOm0OJ6x6FbeLrb+mcOfulNvqvCFDVtTwAgihcYo0bcV37QNWzwShq
+	NtWNQmqKXfo545ZfDdAEHtEZwd6YSJwhX68r4436aeJPnm8zcQDhY2Gd8PcKSR5wSsSJvj4FygF
+	kqFr93AEFcoNUm/YcaF+Hl3j/ng==
+X-Received: by 2002:a05:690e:479f:10b0:67d:c0d2:d1b1 with SMTP id 956f58d0204a3-67df4410894mr13133175d50.23.1796152609932;
+        Tue, 01 Dec 2026 11:16:49 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a5a201ec4sm185919185a.26.2026.12.01.11.16.45
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a15b99sm330086676d6.38.2026.12.01.11.16.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:16:46 -0800 (PST)
+        Tue, 01 Dec 2026 11:16:49 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: David Hildenbrand <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>
@@ -102,26 +103,28 @@ Cc: Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v5 0/3] selftests/mm: skip tests when FOLL_FORCE writes are not available
-Date: Tue,  1 Dec 2026 22:16:40 +0300
-Message-ID: <20261201191644.44219-1-ndokutovich@gmail.com>
+Subject: [PATCH v5 1/3] selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
+Date: Tue,  1 Dec 2026 22:16:41 +0300
+Message-ID: <20261201191644.44219-2-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201191644.44219-1-ndokutovich@gmail.com>
+References: <20261201191644.44219-1-ndokutovich@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 1556910000A
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 3128F20008
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: 7ofj3ymfr49y1s3ybdn6ewpq5qc716aa
-X-HE-Tag: 1796152607-315026
-X-HE-Meta: U2FsdGVkX18fvGyzbRZ83+FeGu4QRLgml9Pg4edJvASNlva43SYM/1cZcZWLMSg842MED1JLk2aZ7dnNXHwFrC15bC57LwtnFSQkQxMOSOJSZ7Q8aHiuEYqKaL8kkdOP/Hpvhi55ZKpcfCfEH4+PGaRCEIgIsIKsYpljNDqPgCVA4kBwqsn09IB3IrknFAD3KIfKMlwfTforAee/zqHhgRmeqVSa8PaRSPL0CGF+evs2coDFdhIIGZ9VbXL637gwTKq+1rYP6BKsNUfjr0fdnGaly+rnkB4s8JzX3MF09DhB4juWNkqFB0nYXD/i/sk7+IzMr+Y937nlY226E5iNIuXt6jwr7pwDRqJgmp7cMnxls1d++Gs23BWhG3V1U7nzGAdBv8zENwzXwFxxHhzlZh/tKgv6wHFY1FPF693hZVkRqcX6p21VqArqpgneUq3gcY5zYKuWcR2LJDKPtYb6/v0v19MDs+IXbEtec0bOyj6ZDndxVKQJkdqUGpSRoc+dMs+sNmvqLiiD7yUw1pFyxnLvum34jAy5o74J7NgZk0cdHdFfJAnB7kqaVSFZJaQWwaqppOaoBDH80tTR6+s9eRyMPbslXjnssTzqkC9gn32y7qZEHUwUvIar3RdrluY6pP3vXFsdhUZ5HyOsaQOqvjy1IX4aKyFuwIFk8Na5DotQVxcszGaW7k6a/VazJrhbYh2p2r/Mb5L5gRaULKUSLXHkr5dcMhqg75QMoUNBl9kxBnzvGsA3dWZD6f3MHzMWum98uzvRUsGkTACJf/2Kgt2raWd9OWCyie25PC2SBGCNClriM/XSzlbaDxmIdWGhQlZTsCsz0o+Ax7WtV1hEAxrUwWtR0d6wz/wGDNtusWVF+f0dpoXO/MmmAKZFkB+fvfHQ2+4/B3fUGkc2dW4bQ7x09Wro0VGz7Pl3kW2YUo+O7jL1WT+CcvOZeUUTh7DpBiPU/3b5l5Pi5qogfwv
- YMMRoKYK
- LeDd8xGNCjHmKLIhfwGSmQESvr16ohuJB7K3ESMOYCUyEXkJnjC4lmow6/APhQNC+cBCEH+9Q3U13Mu3g96AwK96Srmwi4bPPR6rbhJm8XacUUvjBQq5bmChZrymIEkZvtouz8Wwasz29v0mKZFdi4P1YsUSduhZ55VGc+KxPREIkZZ87JuHfMPWwfsP704d/u+c18WKBlNoAbjqCW8EvcItCgEuS1a2SAFPoc26LTLq/gI7ckemiI49llASUH9ZFAnNRQrhFhbmaJavTB8h+xYEmwVtDpiiXKaGeBX22h6iIC9VQXZpQSjwucxLAiQGfhzGuT30dpSXWR2TeA6Kno25731gH1iyJlqBrRye/tHY27fxpbqCR2fKwsR+jwAzvedfsvwJpQ1nDwcQ2QX0k4fxgrqm97MrpQdeyNKc0UWxj9bsuj74xNXmCHEMcjNRW3J9ttBElVhE+CBYJ1K3VRBZJwQ2NMc8BS4EbuCFgKa3VsuIAn6HxMPm8bwD4cHuDrVYZtk8CLG4GEAJMdQyZsEPCFY/z4MdGO51Br4bVdrWKTCqQAN88ALY/e4zxqMTgOCl1h0igypPCssxOUKdsis01PnWYTiz1NzozIoNPK1pTC18wj2opuWsA2/dpheW/hmAMxoFRVjRcDDiGfc/OsrtyqwGZncqjnmr4z5DslZjXtBdQmFywJGLGbJMXNpKRXUi6
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: onexpog6gqut9bpkgtztn317cc7n34a6
+X-HE-Tag: 1796152610-874221
+X-HE-Meta: U2FsdGVkX1+ksDLQotVWRTh2D6IK0sobSiUFtXEvUpTBXHB5foQp8+TKn/BEpaN5/SQHTHs8DImvmsr8uOj22Az9AumJFixGLWIiPbb3NU06xrSCgp69cOdzLzm8n2XDfQcmyhV8gYh6rMgikvTSr+L5Sx5+sw66RcZffC9sGyDkeTAWGkzBaJRLtoktESdwwKsSsR0LeKkqLWetipyzDBNj8dsS6MAOedo/2GMxAN70wrCrBILWTYZz+a5LEfk4C2WkWU1dtm3qZcSWmdc80YLJwjxctOxWK8EpiQLesApHcZgcPlOlXQE3q3iQsiTvw1KNVTrAWaSNT8NQOUmNjWIX6TXD/wwyacbN1QLcPyFbk0/sby1O512HEtxupamklF4NuGgX0EpbWXkVd9IpCPPlAuDSa+cdofGuTTW8nHz74BokZcsHZ/zrgDFo4Zqb40aUvKZC7VTDWANvFyqYD62lARIrYGRoOh3F/0Qxa5s4F0YrrZo4Rh9mTjdfUCVcVMJKOA7M7tdF91/wSyVWC08PIW1V2/ENBXXUVhxDNbGc6AXAI53h/TU4CELk0lKLCkWwoJt3ec3oJfV6+G6EIJkNxpC1OOkW5idFKRxF6chPFpnVl9Cfi0QLvRIdNBPpYPAiBo2G7pZ4QI9kzoCITTBZHk8hwdTmA+Sr+zi7Y+YWeFblhkD2XjHqY7fdgDj7NlIajmf+QSacAk4LaR8bVZ20ejn3BAI+0gWmnp2KQnh29sr0gICpcwqLLFL1zhALe+318SjOLeO3RprOuk9fuaGoBOXUBq3+/O4em0MTcKhPJdSjnPJIzfmlAS94m5fCISQW/LL0SicfYPWRlM3qNugtOWgBlooIV0go3mcqohHkOoJuHERN38njLDl0kFxQnLej/q5sgUvzWJIcPccOJNeFT3jrgrpLc5xy3QMoLjLtxv/0JVtVLZKipEV5Clo2oTD1scGn0wQPDywsHLX
+ 9wreDW6c
+ jU6P2f1LBxtmwAXwwT1xwAk0rsTPVe/DAa9f/jGhV4TnDVuqiq0aKCnX5cxDh/3mFaCEDm//JQ5EphmFQGgUC63BQC7HY1tS/RTrE/e1AIonYVxkZfj45lDl5mHvrsKwIPT2y398CZlMamjf3h3oT3gf/WA84JSl33WNNgW7tGwN6FFNXcVVZOXXzwvbtyjYdCOwWTSVsP/gcH4LRVFeUW54s6s8i0SFsUoXr2/uxDp4Y4OKV0MoRVGMWPTWYix6pPRwwJPG3GNTPvztxY90r4SZ9bE+j3ZpBHJ5oQOpLiCgNX8pGuGk1XX1C61Sa5Cj4+YbvOWwZIVGWJc/ew++m/1tY/FktBYbJP0h2y2J35oKchIb6+rOI1wsDxZA7OTMawTKZGw+3/uRNcKgCdFTEoD165OE9ZdVzWPGQkqEBDcKj3CcMPZ7Mk9RbQIhvmpQ72D1BKB6/aDE20UGbfZAlk5ddYYWTfA04O/spLT1K/1U0JytnxBnluOneX4mNDrspAy5aW62nrEfmm2H9cAfvDFsS4dtPpyCj2AYqrVZldc9ns3AAwCQvgwQlJPBmPaO3+y4ak/ostrHC4RTCFz1EjFTE9kEhouO09idbnIFxmiv7U+VBNHwqjp4jeNdxnhYaoZ8f8JSXujb3Utp4xoBSd4oOJKVsBAZSA8d3tXgs5zqaDrLQ0lXwBZMsI7Egt3eC8oVjwuctNCS4Y4GjnKyOHiqAap2PpottWYyN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,45 +133,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A write through /proc/self/mem into a mapping that is not writable needs
-FOLL_FORCE, which CONFIG_PROC_MEM_FORCE_PTRACE only grants to a caller that
-traces the target.  mkdirty and the ksm PROT_NONE test then fail instead of
-skipping on a distribution kernel:
+mkdirty and the ksm PROT_NONE test write through /proc/self/mem into a
+mapping that is not writable.  With CONFIG_PROC_MEM_FORCE_PTRACE such a
+write is only allowed for a caller that traces the target, so both tests
+fail instead of skipping on a distribution kernel.
 
-    not ok 1 write() failed
-    not ok 5 ptrace write failed
+Add a helper that performs that write on a scratch mapping and caches the
+result.
 
-Add a probe that performs the same write on a scratch mapping, and skip the
-affected tests when it does not succeed.  mm/config already asks for
-CONFIG_PROC_MEM_ALWAYS_FORCE=y for harness runs; this covers binaries run
-on kernels built without it.
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ tools/testing/selftests/mm/vm_util.c | 29 ++++++++++++++++++++++++++++
+ tools/testing/selftests/mm/vm_util.h |  8 ++++++++
+ 2 files changed, 37 insertions(+)
 
-Tested on x86_64 with a kernel whose .config has
-CONFIG_PROC_MEM_FORCE_PTRACE=y, CONFIG_CHECKPOINT_RESTORE=n,
-CONFIG_USERFAULTFD=n, CONFIG_KSM=y:
-
-  default boot                        mkdirty pass:3 skip:3
-                                      ksm     pass:8 skip:2
-  proc_mem.force_override=always      mkdirty pass:5 skip:1
-                                      ksm     pass:9 skip:1
-
-Changes in v5 (relative to v3; v4 was retracted):
- - Drop the inconclusive branch; the probe returns a plain bool.
- - Shorten the comment and the commit messages.
- - Skip with "FOLL_FORCE write not available".
-
-
-Nikolai Dokutovich (3):
-  selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
-  selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
-  selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-
- .../selftests/mm/ksm_functional_tests.c       |  5 ++++
- tools/testing/selftests/mm/mkdirty.c          | 10 +++++++
- tools/testing/selftests/mm/vm_util.c          | 29 +++++++++++++++++++
- tools/testing/selftests/mm/vm_util.h          |  8 +++++
- 4 files changed, 52 insertions(+)
-
+diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+index 515031b8283d..c933e6c575a4 100644
+--- a/tools/testing/selftests/mm/vm_util.c
++++ b/tools/testing/selftests/mm/vm_util.c
+@@ -1119,3 +1119,32 @@ void shm_limits_prepare(unsigned long length)
+ 		shmall = val;
+ 	}
+ }
++
++bool proc_mem_force_write_allowed(void)
++{
++	static int allowed = -1;
++	const size_t pagesize = getpagesize();
++	char data = 1;
++	char *mem;
++	int fd;
++
++	if (allowed >= 0)
++		return allowed;
++
++	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (mem == MAP_FAILED)
++		return false;
++
++	fd = open("/proc/self/mem", O_RDWR);
++	if (fd < 0) {
++		munmap(mem, pagesize);
++		return false;
++	}
++
++	allowed = lseek(fd, (off_t)(uintptr_t)mem, SEEK_SET) != (off_t)-1 &&
++		  write(fd, &data, 1) == 1;
++
++	close(fd);
++	munmap(mem, pagesize);
++	return allowed;
++}
+diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+index b5d59729d432..52acf1a6b725 100644
+--- a/tools/testing/selftests/mm/vm_util.h
++++ b/tools/testing/selftests/mm/vm_util.h
+@@ -68,6 +68,14 @@ static inline void force_read_pages(char *addr, unsigned int nr_pages,
+ 
+ bool detect_huge_zeropage(void);
+ 
++/*
++ * Whether a write through /proc/self/mem into a mapping that is not writable
++ * is permitted.  Probed once and cached; the permission depends on the kernel
++ * configuration and on whether the caller traces the target, not on the
++ * mapping.
++ */
++bool proc_mem_force_write_allowed(void);
++
+ /*
+  * Plan 9 FS has bugs (at least on QEMU) where certain operations fail with
+  * ENOENT on unlinked files. See
 -- 
 2.43.0
 
