@@ -1,165 +1,202 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E89D606A333
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 11:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BF24606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 11:39:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcAdhbQP
 Received: by kanga.kvack.org (Postfix)
-	id C105F6B00EF; Tue,  1 Dec 2026 06:22:04 -0500 (EST)
+	id 46FE76B00EF; Tue,  1 Dec 2026 06:39:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BE7E76B05B1; Tue,  1 Dec 2026 06:22:04 -0500 (EST)
+	id 4207F6B05B1; Tue,  1 Dec 2026 06:39:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AFFB26B05B2; Tue,  1 Dec 2026 06:22:04 -0500 (EST)
+	id 2E7446B05B2; Tue,  1 Dec 2026 06:39:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 891396B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:22:04 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2590540E2B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:22:04 +0000 (UTC)
-X-FDA: 85495174968.08.B59AA8B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 634341C000C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:22:02 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nzKrlJds;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796124122;
-	b=3B+bKlE33m11M5FT8K7DKIXhczBcoffSpC+Aghe6F9wCXN+ps3xH6IsfA48EIn9oz45PAv
-	YQWRzSu+WpTvslViKsEDAzgNxaoDqwRn332OjL1DM04VfC5DlAwpXiwJDtx+2SkZc6wLQg
-	Y5FiJsg9TRFqHgQN/aZZ6njb8Ma8TjA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796124122;
+	by kanga.kvack.org (Postfix) with ESMTP id EE52D6B00EF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:39:40 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7D3CE1A0D11
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:39:40 +0000 (UTC)
+X-FDA: 85495219320.02.05D2A1D
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	by imf04.hostedemail.com (Postfix) with ESMTP id A591E40005
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:39:35 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=YcAdhbQP;
+	spf=pass (imf04.hostedemail.com: domain of nitin.r.gote@intel.com designates 198.175.65.10 as permitted sender) smtp.mailfrom=nitin.r.gote@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796125177;
+	b=dR1N2IkejG49R1m9UigIPBEjtHhbcThGWAT8lj/QndeKdPWOf2jG6nmKUB5Sq4pDs/Gc5U
+	PygvZq91v2/9AAN7UWHYKw6RtycpyI3fPpBzRxDQRvtBcKcJcaPdb2eNrJUqdp/MYj9KV1
+	Ps9davKO2MYuiPbLbxWx3Z4E4I9Mdbk=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796125177;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
-	b=4lDQpGzDziazK3y6l5fvYnu72S4ylng6axWdsycm+TW+6nkwYmJnuxl43QlC/MUlqTIfGR
-	j7xOTw/nYt6q/uTv+nEUkjh5y2yZsFjcBXrezGcSPdEz2svdT9fAWeqk23h6dsJG9nzclV
-	mXA4gdL4i+jz/uvoPF1ecBCVCVlwZRA=
-ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nzKrlJds;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CE55961D8C;
-	Tue,  1 Dec 2026 11:22:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AF01F0089F;
-	Tue,  1 Dec 2026 11:21:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124121;
-	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nzKrlJds18G/x/TKqnTP88fK5DzQNA5bqNvtp5423/6RJAIPUyJBOAGF4kfYasEmF
-	 EKu4h/rJZDnHOqIqvinThkrS+ZnIotjeAcTN2qogOu7DK1kl583fEs+oPURX05Y1rb
-	 n8sXXOqqgBHAO0I14yxe1nBR7clFojvRqLggoN1ksHxmIZqBJwQFjkmViS4+0vyOUQ
-	 Dck2mw88cdmsv31KMD3RRAX32C+1boHfN51+Tj6+4uHoYh0RWdFSIuUs4hHqpINPhK
-	 8PoZ1UC/IZkZfMGqGHyfKQwQa0AZd49wYZd9PYHoCKlfpQrDJ8NeafNDFJz5WvdNJf
-	 b6otzy2M5AWig==
-Message-ID: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
-Date: Tue, 1 Dec 2026 12:21:46 +0100
+	bh=cP8I4576GrtTCTnEHlF0hwVbsDQkRhRPGJ4t9bwFLFo=;
+	b=CaD4Khe2qAp3t7L4zanmRf8a9Mfp3cWOogB0KfWVC/vZOJrV7SBIRS9WNJt24SEIjA96f9
+	yfyx1jWKMFZwGrkdD1vMYvO6FuHW8D67KSY6/2mFioKH9t8Wh3bhyh9FWEvNr3xIu5BuX4
+	v4dzD1yXmtvp0qJO21HhBTNQTMQaogg=
+ARC-Authentication-Results: i=2;
+	imf04.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=YcAdhbQP;
+	spf=pass (imf04.hostedemail.com: domain of nitin.r.gote@intel.com designates 198.175.65.10 as permitted sender) smtp.mailfrom=nitin.r.gote@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796125176; x=1827661176;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=cP8I4576GrtTCTnEHlF0hwVbsDQkRhRPGJ4t9bwFLFo=;
+  b=YcAdhbQPR2Ln/NyGrssG4a/n0mAEz6Y/N8ykPkd6eZAy0+lfX7A1jvBC
+   zVI50VViTanNYqjdXyvbqvnf53vGpRn4d7nQHc8GGnN7YK30GEFAJmOUN
+   mnXIJePWTE7TrSigpoFhbFb8LBrok4IifviJakRcVtYO3dX+DA421X5vr
+   sybOEK07FTaxaN5QEz2q9IUni6Gq+BrA4+Rja0Co6iJMERR27TWORqe1b
+   fG/bZriv5ckKfRwaw2rihU1/stmG60JI4Ytf+Pfw/rvDSg3LBJHMPZuLR
+   nkVmc4y4ZHFuMbQN6u6UH/ek6NXXnV0s9SK56JrqxKwjQH4a0E633xM99
+   A==;
+X-CSE-ConnectionGUID: qEwZNblwRLG7SNjKH4kegA==
+X-CSE-MsgGUID: wobFkAhtQl6hfhJ2gvExVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4935289"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4935289"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:39:24 -0800
+X-CSE-ConnectionGUID: OGBcEAqlRCK7uNeLuTzaQA==
+X-CSE-MsgGUID: aLpYrxGqTjmAyIhVUvGngQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13705812"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa001.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:39:23 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 03:39:22 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 03:39:22 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.30) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 03:39:22 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=H0RR0/nZOUrT+CaUX8F8u0SD1gh1ZK+2m6GQvlDmXbdZUl2xXtfNVnVF2nOV4ungOokOe8L/wYsj2hsZFY7UKyNo7v8dGgdX5une207J8+YMXg3f2xxxomAkN3fNc65eSwAxUHmTDX/ca2JQ2ZzU1FFhGq6hNvw+wleniPQz+zdVPrxACnAxfLj66fqPygbOCbOgdUa8ONgKiWn2LVtVW3BrFHAoMLenBdPc+tVqU1BMzZ7IeI75ngoB0Bh15++KUKhrxrLFrun6+h6k82WSgrUeT0R1O0UTRfGUnEMxFXKg0yJ0hYKx7jgP/dJbWWATmy19BuREvYoeu+VCrJya9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cP8I4576GrtTCTnEHlF0hwVbsDQkRhRPGJ4t9bwFLFo=;
+ b=hQpFS4jZkmidJruD78XCFcUrEA2SC9hcOzFBojJmN8sXWD7afqqBgr+pW6oiDT6k8Dx0qajm5O2sa7DZXov4tOBmTvyDWoL5aCDis6ZjUqL99GADwLoi6nwSZjA6Q1QSi10R3gi8lVH7IuEiqTtmh4kkUoZ9dVuXPqblfgbL1Xq+UKaU324x8s2WzoJVNuAX9P028YTgo5WWDu4CF3XWi3ZvkOL94esevhI9tUV9tFJEC58asr3gnWfrSmFNiGBVeNb/34xVPIpXOqnN+w/dYau1EJLaxkVQV3l0HRfsFTBVc0+YuJjGvkIf/uyFcBZ9wSrKazyxfm92LiD1ImFSsg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from EA3PR11MB406321.namprd11.prod.outlook.com
+ (2603:10b6:303:309::12) by DM4PR11MB6288.namprd11.prod.outlook.com
+ (2603:10b6:8:a5::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 11:39:16 +0000
+Received: from EA3PR11MB406321.namprd11.prod.outlook.com
+ ([fe80::d9e7:fbcf:fce2:83c3]) by EA3PR11MB406321.namprd11.prod.outlook.com
+ ([fe80::d9e7:fbcf:fce2:83c3%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 11:39:16 +0000
+From: "Gote, Nitin R" <nitin.r.gote@intel.com>
+To: Stanislav Kinsburskii <skinsburskii@gmail.com>
+CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, "Brost, Matthew" <matthew.brost@intel.com>,
+	Thomas Hellstrom <thomas.hellstrom@linux.intel.com>, "linux-mm@kvack.org"
+	<linux-mm@kvack.org>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>
+Subject: RE: [PATCH] mm/hmm: fix premature -EBUSY in
+ hmm_range_fault_unlocked_timeout()
+Thread-Topic: [PATCH] mm/hmm: fix premature -EBUSY in
+ hmm_range_fault_unlocked_timeout()
+Thread-Index: AQHdgNILwn5nbDLBTkaOXTEQe0K04bdGyKcAgAFE9dA=
+Date: Tue, 1 Dec 2026 11:39:16 +0000
+Message-ID: <EA3PR11MB4063218A6B645D1611CFBE6C4FD04D2@EA3PR11MB406321.namprd11.prod.outlook.com>
+References: <20261130143148.2164561-2-nitin.r.gote@intel.com>
+ <aw2frJnb8cQe4h3p@skinsburskii>
+In-Reply-To: <aw2frJnb8cQe4h3p@skinsburskii>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: EA3PR11MB406321:EE_|DM4PR11MB6288:EE_
+x-ms-office365-filtering-correlation-id: cec260b9-6eae-4292-e275-08df4f9fbae8
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|5023799004|261028144727099003|11063799006|261102123227099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|38070700021;
+x-microsoft-antispam-message-info: dI0MMEfTE+VK8VCLoHU7Iv1k2NTig1z3G7loUCx1W1mQszAZ+c5aaFVGf50fEjjgJUg4rPrVh3LWRWeFIQUNMQEyuKXyd0woZ/IsZHjanxVqAGohtrAuJ1V0qnRRHyhBSk0+bYe4aRHq0bCNRgcZpijbNOx7ApakLFzhAhtWwAV2ieIPt4xkAMBqCeVt3Gg6CAr4Rj7tFBeOGGcuMJ5roN/JMv7Jjx2C3whCAEgbTjFA1OTBByFIwdrelxJM5VJfKH0XM29lZskZagb6QrlE7k3z+Qna8pOURVQZyUl+Bn0xZw1/C+b7r0fCOnu3qqLCxkEuAqvalkq4nv0gZfLZ1hA6gfABTcRxnfofb2kp5IQNmhKDVE9D+JY8Bm3CLTQZz3fWb9H7a+ndWphOkX/OqI+DUWHKtgq+EQLRd5aH4XrUR1P1rml+TpGEZt6ihwCswtJNDn44ivZgPtsMlXR8dD2wmp67f42FQs1G4bR/6WEsXTHGiUqkW/Yo0LYeiltGqrPZ5zLJDSXp8eU/Wh3JNzXlpdPzqADxFUoVK20BvN4AYeKBzk4J1rB5yHTjWOO7fhubfepCyT70zUHQQYPx0TvNHaX4zTWIYcP4rTbrQQbJHpBl4g76NWenSZreDH4D+QqIc1ihU7XEn0iWZoG0PBtr78Ug17e2I7kqlihm8n4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA3PR11MB406321.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(5023799004)(261028144727099003)(11063799006)(261102123227099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?JGJ8Nq4vmuIsBiXnbNJfAYnqOa95MMypF6NrXq8irsBAxLbeks6EIswFe+QD?=
+ =?us-ascii?Q?2OYTXBOIFfPiDKbVwhL7N5I2v1PQmFknDrU4ATJSGwRX9UX+e4g54O7pQEpv?=
+ =?us-ascii?Q?e/uewNE3U/EZ8YDKjBsKuO16/a+14avsK0eNT1fACM/vnvIRxru4f6ADEnP1?=
+ =?us-ascii?Q?VoEtFEkqxPH2Mn5gvSdyl5uJmHUcZKFEQAfcCNz7Z9TqrB3tw4SF/ygOp5Jf?=
+ =?us-ascii?Q?9Q9gqfvfLF746Vz63XOP3Df50067jLmoFMe+Tsjdy+CH+qsHNkd6LGgvkgHb?=
+ =?us-ascii?Q?vKxzIwKNWd4qHQ/JD2tFHTRq89cxqtHBnAyJMLvjqy3UNzdcGAuKPfmF1+iZ?=
+ =?us-ascii?Q?CvzYsVzTE7rH6DWnp5wSAC93/NC1GZyhJn9uUWcSMS6HZrlyWnPY526bBgcT?=
+ =?us-ascii?Q?2Dz3jSPEC2z9K1bInz3oSjG6CsXSL7eOJATDlJMJ6yLkZRgK0hq5K+3OWkCI?=
+ =?us-ascii?Q?eFKDrLNFK1Y8vINlTZrlPbnnOkgaB31LZuSS8mwkH1Tjr1TMxokl3qfKgLl5?=
+ =?us-ascii?Q?fkQ0pcLMZS9ALPu7A9NmeeOW0iVrp2kU4GB4oe0SBg14THJhge+VCAM/Sf/r?=
+ =?us-ascii?Q?jT/YcsnKvfrevkme1pBlUcFBnHUp+/sZUFqQXP/9siek48xL8tl9519DMiwf?=
+ =?us-ascii?Q?62LNyTLD47OE2B00mcWlAXXAVgVupu8HTVcliaeBuT7nEEECAEos5HBFlXRC?=
+ =?us-ascii?Q?O8+bFhelkHP+5yV6TcT87EFXbLGJrEnS95buYh9hJyAHetzuOJdhD1bToqhc?=
+ =?us-ascii?Q?yyzE0ub6BuqLgwhh74QA0ZNc+PhVBjR8Zmbs9uBaIOCegRJxH430FXgWJvyW?=
+ =?us-ascii?Q?27jiVbp4FAa5vVUQeROAC05laJrP6xbpz5QO1nx1xCSLUOkFzkEHttZtAvHY?=
+ =?us-ascii?Q?SxcWEllJUaCTRjrjalTDMbN73BZNq+n0K4wkQjtBF1UzkRWwgGJGpFvEozp5?=
+ =?us-ascii?Q?IeFSPE+j23mBgu2rqUauxHWc2qNzr5yzrbOdzoL8BR4fakCRCkhL1ibZS9aq?=
+ =?us-ascii?Q?/YMe3cdLhVbol+I6fDxcykJArkyL3izDuU5XkmYwvPGErh2GhKuUGWyqO68D?=
+ =?us-ascii?Q?Ju7Zf9Z6uPlAcuyamRoDgEbkotMlAl1magx89KYDRQA6QIBUHPoZ367p65i4?=
+ =?us-ascii?Q?sHLNHZfn8CVUWMtM0AMPh54W/6AvBubKkpdDiFSGraKmDu4Zuia2DdHKqPHj?=
+ =?us-ascii?Q?zs2Tu0Vqf56wn1bfeqkjdDD1Y/ewdiKG52zJOz2ndV9YPHnhxi2CaiNIlu2U?=
+ =?us-ascii?Q?B/lekrZ4WfYrYgmPmWy8TyaQyx6FqyL2eBjIBXP+bPxQdMLYVQKcClBIz4nE?=
+ =?us-ascii?Q?V+tK+nygMeGaRDPNyP/UUFT6iBG7MJdRFASI5gFN1nqRxkINVbhekB3LR4dc?=
+ =?us-ascii?Q?YelTbh3Ue1QMhOXeA+A31VWkBpvkTyKiDK8FZJdel3Xd+nW+7XG9oYOXvHK0?=
+ =?us-ascii?Q?oTZhl8Yp/UJRD0BO8LC4BUS7aPz+JYOl2kKfN7OvvqPq3UN89UuBnPGogMT1?=
+ =?us-ascii?Q?BM7bVPkahanIhMdXVLZ23hbMoj+7PFsr6Txk7htjFWbi3UZ/x/9+ym1wPkpI?=
+ =?us-ascii?Q?4YZbm+UpHbmbplTNv9PIvGBWGh3KotiiA+TgxJIrdTOccqnkpuJYY02W5zM5?=
+ =?us-ascii?Q?/WItVts+MCqnzbbRE8TpKBr7weETW491hvmHeLN/sywMoJnFJHTKCI/ADzJ5?=
+ =?us-ascii?Q?9ZeGhQ6oftPuU3PCPjxDMMymrakAu/xCLmPOHRpMltoWsMnxtAFnuuGtVjSO?=
+ =?us-ascii?Q?QBgNQ6h2Ew=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: mdsynk35uhgjcwz6qr7k1g63yxyzaaki
+X-Exchange-RoutingPolicyChecked: cVBk6+g5kGCbQAlLv9yQ8mYk0/rSgv6aDi8xi3ihsQIjZcfyO+b1vubLl2pSZJn32GJUjqySnaIuFktY0mO0gMVRuhA+Ohc7MPjbyjXg3zsJB7YVbTGwJ/MVFwYrh87RX6TZzyb4whYtp7PU6SvUw/PZZvlDOmuiuDCg+QOM2XDMXKvj8v5tGhw9b3YAwuFETlBtqJFSGKORIKUMC7dr/yiT0pW7Qi9bDkRCH/wK+7ujj596BE1V4i5pzTaiNAWqOD/V4tBNtOMPlqPO9JKjaQdg4NoGDNziluJTgXuU4c8fhCzaUQHgH94JZ1NoQUNObZaoaK+kX7h82Gh7k3jUpQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: EA3PR11MB406321.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cec260b9-6eae-4292-e275-08df4f9fbae8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 11:39:16.3397
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: e5VWcB9ElCVi0WZDLChcUNCqwxqFA6NT10/fQOfN+urymoivaPgUXyGvAVpDczKySPaKeiyNteswS0lOz7Zlxg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB6288
+X-OriginatorOrg: intel.com
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: A591E40005
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 634341C000C
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: d3t9g8u66kt3fp5jwcfts8rseikuitsz
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796124122-377517
-X-HE-Meta: U2FsdGVkX1+4PyqGdAgAJxE+rrXS+yH3ULguXo7ak5IxBuqJM81G+l6D9a4c5S1aPZ0GUnJfZi3LNbaOyfR7ndBFTywHq8KC1JokJ99n2B4jZ+etaSYXL7YYQgg+x0YnMVyDxIJ0ttE1dYS/dilETggunVSkcVoC2IcEDpzCCJFnDcD0B8ALeQogErL71gk/CbZa+A3kRdbFhgENBI7fLTrUgW2IdJkxi9IkDk1WTp+OUnm8OVKqynsYOTXNW7VaYerwmo7v/sQ02WCUniA4YGAdM3cupmo73X3Fz99JhDPrazvzEdMHOyiEr6SlE3DBVRRG6a/M3KouOupaYMVtbSLVC/Ssflwhl2q4NufUQahrl+14cRoXgKgbQN6utsHB/vV3XNRzLBQgelySCCoy3zQQpjNYwlDN5pX9isllj0MRJ8Lu/rKOkBFgj/m6WLNmrjUzQP0Hyaytsu/rJAEgZduKLPDu+0ccb3hNF3n/hcpJ7+srZ5SO/NuIlS4X/VY+UtWkChp6jZD6PZw7GZHUauXJg1PBer8v1LKzMYxxmMWVPNURJ7rOin87kUhwB8ynjQJ9blHaku2gsqwxLwkuxfKi70sEwjDdivZCd+yLwLoYyj8WNRZ/Wn7Mw7kNaMLOk7LIP/PjLcR50O0pMFhcd2fYkQ4sGt797J9mZ/ZQFl7jdeckDZklrfDJ1q2PWM+4kuh8n+GPbrYKY2qCRgCnNIhb/3yb5iyni1eRx/CC6dPHLTyOsFfwHmu9wZt36IDcwd3+ec23fvvEfTl7gFPbKPvrnpUrTBFU1VIWm0B0cwS3nPZCir7PnsJ92G31J6ZrF/inwzi3vR2S+E1qxON3ZDfPK9xZp9Cj0dskWJWhq52P28dYRsNo6Ff56weP4dIJXzc15YZLDG4TwLqBmRas28VKjBeTbCv2d0uxRRmvQinAD2YblbUA2x6WPItB+1XkfQqRJ+45rWEubfFSIuh
- CcVdo5n2
- 1bPt1vktTyigfkakVKpD+KQGa4IGEj02CC/6AZq8/NYE6N740NXM+MAW22AaJZchK2zs68EA5LiyeUL9UESwX953qgvsTJXT5tERCJRvxuvdrjah15/lYBqFmSOH+LnX0MWHRf9Cdkk13ecJMZiA37GD9V5Pynt1ZM3/SXqNsznN6LbkTzrSZqZULd9EVk4TOD/fvkFYNtSYo0vOuM6JjHFzrkbzhLe57YbqT/9iuVVTx7/TRlUimugtkKtwbs5fRmb5AAGK8//lQsAhrCl9NvlXsUe/qIqueoccRJqJ3FBdLKm5yi9nexuBPWPdY/sGrvXpYqRixc+cNq5+YAyNbrNgs0lv4dbyvXmN0yZznIJ2WL27c4DZuhC+rHHppBbXjqW3TuDFQ0Wr3UyvSwjRWSWaon9Tnz/uP29uSYUr+iOOz2VI2hCRPaW8nhMhJ9Eo4X3T1dPVVj58tyDp6mQtfflD1hHbx+phZG/PJspm46Z6ZAVbFNHebVDZ2KA0N+ouLah+Blg24dJvCbPJiD1Vxbb8UjXFRsZBxeB6n+t+QWNNuWZ8=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796125175-437194
+X-HE-Meta: U2FsdGVkX19DGX/TcCU3Uh/6pq8afbJv8VQ9bKpRGuoRAUrQBUW7xn/eMvseTg8m6wsy0tfsdda8ml8VFxjAJjeIbL4V60zZttQidcjbW1qsdLBACy6HQOJkYXgYfihKpMNGbBHPppzcHhPqahTs/wwJm/pIqUXKlKlIVrSkH3V85SvfXeruINA5YCApIrvS3YCtvy9z7beAPMtsNavVFd04mIIM+LHWaEqmIaM+2kOZyhesqfK842XdqMwLtt6p5DIscMlWBqII/6t02kqpTd/nbQ+FRARjjrvSyx0fIYBOg8hTDx9g9k41yxZ9Oku1Ws5e3LchE/j8/aFBbduKeJpzsjrRlyz00gT78a+V2jC9EdpM+E2xR6emcyaOrq6+4gGrP7pMe+7STHVVMjTyfQlXfceOJXw+p+0k58EUzisdfWHAEjef4a00Br5vRgQ4ybJvefSU1mnizgICl9rPT5bbYqFttDLynkl9P0ueWiTl7XexkG8NkmvvHyh3bA8e4rLc96prY85VAIlLYw55yanacsgJ3M33xSf3nj883ELGGpTys9CA6MC4gFm2Hlu8hV8ggbTWWu2RTZmUhfo5Kgjt/XmWcOhfE5Xyf+WM/o3TTwDL+NRy+S4PQMUMPLvHGdYC0QFo7fPd4zczIOh353UqksoUUYUIMqQgRdPJTpnN08VhHcKGK3s86edAAJOYNcl/2Ddexcm5AVMl5A5d5XYFTbgJ+qCp8gyWbIfFUc70h8T/yKl5ybcMvXceS09EJaCQbvpNq1t+oPPTiBha0BBDeCH4yDDlFXovDRBBIJOFKPbqcDCVenEcbbMs934oNj1LeDP+t7StmkeN5fHGcj9AveIJVjCe5CWFYlfWmwZN4dkPv/KUYps5gjUdAtk5dCGu2xPbKAbbAbrj0dutWVmxRXztvquevgGelYjvGr9avXAavB3CJjM4m3j8ZBO/2ZhIW/wUfBATPXbzYqC
+ VtzkO2HU
+ 2XC54t/EV2LYv9H1nGkcg5buuPYSA8g9mnq5OqOQ82eC4zAc97Vy/wW2CcGrongMe3pk9+XDu/FpJT23dUIw3avneQKYvj5/vJz/3GgbyNychAWRjqxA2K3WKl3fR6sFfBs57y+ZEizq4k90ikllOA/GmmQHihX5wgt43sm9QrPdydrvnryIKdKC0xXZZ/46Z2Ay11HqNJe5GGR8peI4jnEQiGndJYmR1mrBmitqmyqCzHHi29UybNiHe17lpm23Vpx1vvIC+36MdzB16VfnSYWKluuJ+DPs5BHidZy5e05qs71zIEP2nMHrIOGkwBPwK8SgTS7EbLk4NL0LhDlaIdiUVTnXqqVf9craORGfwTgG0ZfM1MO9TLfK+1z50adMHJMPXqsp03LKnQ28gpuPU9HUQOuhoOO5aO9N/bzhRXeieFFZ1KkyZYWMZh03DV1ndQEJXimvTWT3n7fUsc/qDQmOdLjjwgwtkSH4CdODmLji8z5MuncOIW9orBvgFILefem/Zfwm33MRXWrY6EW9ezrpfzwlCCVEMMxtJ5Joasz7+UzBOPx3L3QpaOrr9KciVkHrWqa2vYkGcEHQzEkIBeEW1xF0h8BN6HryntpfuSXlTFU9d9vqyWoTK6pxaOrrjTD+vCKNJqs/5vGEWDvShQtu8EThcIGLzYv8T1sV7+8y/iBfe9C+xth56itjrs6FbO/YBpH/eQKAIgTTiA+GVBKzK5XAhzI0ROxLRdvNxz68AMAwm2Y0ThDUjMIGEI7f0RV9dER4Hljvc2WRzbkA1rGTlwadUiRDEQ9gM4YAvVe78Algcmt97NVS60YLLkHEdbCvoctn/WM6DvMvQ0QeZdvlZZpr5yRj/+pPZI0D931JW7HzAVqMqjA639nUcYVOc9jBXXgDare6dvK8+tIR9/vmDdVJ0do+pxTZeNAhabw3uDJ/4ZrF9gyUCi8Eulw3q4e2tZr+AGAK4ckAxOO+MlBncTKha
+ J0bQYE+V
+ 6rLWViuaPeItmDk2BLPv328vz/liKQ2iYLwEVQyJBivNaEB7Ptlxtr9zG0InYk9PMFvE+mXb0X0cGyWSTZ1/cK7RbDEX08f+c1MpxtFJr+8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -168,40 +205,124 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 18:18, Yeoreum Yun wrote:
-> From: "David Hildenbrand (Arm)" <david@kernel.org>
-
-We should adjust the title to
 
 
-mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
+> -----Original Message-----
+> From: Stanislav Kinsburskii <skinsburskii@gmail.com>
+> Sent: Monday, November 30, 2026 9:39 PM
+> To: Gote, Nitin R <nitin.r.gote@intel.com>
+> Cc: intel-xe@lists.freedesktop.org; Jason Gunthorpe <jgg@ziepe.ca>; Leon
+> Romanovsky <leon@kernel.org>; Andrew Morton <akpm@linux-foundation.org>;
+> Brost, Matthew <matthew.brost@intel.com>; Thomas Hellstrom
+> <thomas.hellstrom@linux.intel.com>; linux-mm@kvack.org; dri-
+> devel@lists.freedesktop.org
+> Subject: Re: [PATCH] mm/hmm: fix premature -EBUSY in
+> hmm_range_fault_unlocked_timeout()
+>=20
+> On Mon, Nov 30, 2026 at 08:01:49PM +0530, Nitin Gote wrote:
+> > hmm_range_fault_unlocked_timeout() starts its retry deadline before
+> > mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
+> > before calling hmm_range_fault_locked(). Both calls can sleep for a
+> > long time if another thread is invalidating or holds mmap_lock for
+> > write. Today, if that sleep is longer than the timeout, we return
+> > -EBUSY without even trying the fault, although nothing invalidated our
+> > range.
+> >
+> > The open-coded loops that the helper replaced only checked the
+> > deadline after hmm_range_fault() had actually returned -EBUSY, so lock
+> > waits never consumed the retry budget.
+> >
+> > This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*=
+:
+> > one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
+> > notifier waits for a hung job to time out. Another thread repinning
+> > its own userptr waits behind it for more than
+> > HMM_RANGE_DEFAULT_TIMEOUT, and DRM_IOCTL_XE_EXEC fails with -
+> EBUSY:
+> >
+> >   xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) =3D=3D 0
+> >   xe/xe_ioctl-CRITICAL: error: -16 !=3D 0
+> >
+> > Keep the retry timeout, but check it only when
+> > hmm_range_fault_locked() returns -EBUSY with mmap_lock still held,
+> > i.e. on a real invalidation collision. This restores the behaviour
+> > callers had before the conversion, and keeps the deadline reset when a =
+fault
+> drops mmap_lock.
+> >
+>=20
+> Could you clarify in the commit message that time spent waiting for the n=
+otifier
+> or mmap_lock still counts toward the deadline, and that HMM now checks fo=
+r
+> expiry only after detecting an invalidation collision?
+>=20
+> I'd also scope the claim about restoring the old behavior to
+> drm_gpusvm_get_pages(), since the old drm_gpusvm_range_evict() loop could
+> time out before faulting.
+>=20
+> LGTM and thank you.
 
-> 
-> The default helpers fallback to pud_offset(), passing a pointer to the
-> stack value.
-> 
-> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> pointer to the stack value like the default handlers would.
-> 
-> With this patch, Drop the arm64 custom variant that did that. As it documents:
+Thanks for the review.
 
-s/Drop/drop/
+Agreed on both points. I'll update the commit message to clarify the timeou=
+t semantics and
+narrow the "restores previous behaviour" statement to drm_gpusvm_get_pages(=
+).
+I'll send a v2 with the updated wording and include your Reviewed-by.
 
-> 
-> 	Note: reusing the original pointer means that it may be
-> 	dereferenced the same (live) page-table entry multiple times.
-> 	This is safe because it is still only loaded once in the
-> 	context of each level and the CPU guarantees same-address
-> 	read-after-read ordering.
+Thanks,
+Nitin
 
-That's not the actual comment we had in there ;)
-
-
-All things I can fix up.
-
--- 
-Cheers,
-
-David
+>=20
+> Reviewed-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
+>=20
+> > Assisted-by: LLM
+> > Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
+> > Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout()
+> > for mmap lock-drop support")
+> > Cc: Stanislav Kinsburskii <skinsburskii@gmail.com>
+> > Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> > Cc: Leon Romanovsky <leon@kernel.org>
+> > Cc: Andrew Morton <akpm@linux-foundation.org>
+> > Cc: Matthew Brost <matthew.brost@intel.com>
+> > Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+> > Cc: linux-mm@kvack.org
+> > Cc: dri-devel@lists.freedesktop.org
+> > Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
+> > ---
+> >  mm/hmm.c | 12 ++++++------
+> >  1 file changed, 6 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/mm/hmm.c b/mm/hmm.c
+> > index 9871d3c3cd07..e520424394af 100644
+> > --- a/mm/hmm.c
+> > +++ b/mm/hmm.c
+> > @@ -815,15 +815,15 @@ int hmm_range_fault_unlocked_timeout(struct
+> hmm_range *range,
+> >  			return -EFAULT;
+> >  		}
+> >
+> > -		if (timeout && time_after(jiffies, deadline)) {
+> > -			mmap_read_unlock(mm);
+> > -			return -EBUSY;
+> > -		}
+> > -
+> >  		locked =3D true;
+> >  		ret =3D hmm_range_fault_locked(range, &locked);
+> > -		if (locked)
+> > +		if (locked) {
+> >  			mmap_read_unlock(mm);
+> > +			/* Only invalidation collisions count against the timeout
+> */
+> > +			if (ret =3D=3D -EBUSY && timeout &&
+> > +			    time_after(jiffies, deadline))
+> > +				return -EBUSY;
+> > +		}
+> >  	} while (ret =3D=3D -EBUSY);
+> >
+> >  	return ret;
+> > --
+> > 2.50.1
+> >
 
