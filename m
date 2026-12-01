@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 127F5606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D602606A325
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkh0WKgT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYQkjzm7
 Received: by kanga.kvack.org (Postfix)
-	id D967B6B05B6; Tue,  1 Dec 2026 04:39:39 -0500 (EST)
+	id 582A76B05B8; Tue,  1 Dec 2026 04:40:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D6E5B6B05B7; Tue,  1 Dec 2026 04:39:39 -0500 (EST)
+	id 559FC6B05B9; Tue,  1 Dec 2026 04:40:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C850D6B05B8; Tue,  1 Dec 2026 04:39:39 -0500 (EST)
+	id 449D46B05BA; Tue,  1 Dec 2026 04:40:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 919D66B05B6
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:39:39 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id BA0981A0C6C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:39:38 +0000 (UTC)
-X-FDA: 85494916836.01.A716921
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 054924000A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:39:36 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mkh0WKgT;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id CE2026B05B8
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:40:43 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5CB45A0DFA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:40:43 +0000 (UTC)
+X-FDA: 85494919566.27.401DECE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 8CEDDC0008
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:40:41 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oYQkjzm7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796117977;
-	b=xW0RreWbnJygX1rj+gaQnRl99I1UJNLQKlOdobwaPjQnOQtp8ZRL1I1+iEeumQb7O5QrYX
-	otmjQNUllZQ7Ja128NFE5hNFVxRhzMAQ/PmarOA0IvkbPCTmKQBHSkhPy7Imj0RDNxiWt+
-	+Yj99mj6Yi7tyBrp1UmGXA09V//Apiw=
+	t=1796118041;
+	b=Bdsyhfy32Z1ycbqLUFwkX1rdi960uqbDilMU4gzRaGVjnLxJC2X4BS8eWls78OAdZvFhyp
+	hfgdg0RLGEBymnGzO9PDPCKur1tf9ODmJ7MXjXcgsOUZFyYTTC1Fwh3mRoxyTpbgkixxKc
+	LVcnMcpxP0PaLu3B6uG7IWFuS8fYScs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796117977;
+	s=arc-20220608; t=1796118041;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jlNYt3hUdx7mwFH5lM7NHOnqV0IFrK0oJomqLg3Pj/g=;
-	b=1qGyYUrrRl8OTQgWmVvMh8DpZTQw2FSDzhPeQ+LI4DeN2YlLc0t9XH8LLiiIvAixUoE+Ji
-	vVX60su4DgfJH2eNmXx1pNjVV0WvHxULXTgSJkEYHLSfKiaksGR6bTQWqfoFTUv/zBS5KW
-	YefefrF69pUBL02NmJZcNBNAFGnE95Q=
+	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
+	b=t3ByWiG3xT/wpKhnaSJLghRZDyGxl0heoYTzpGiMr9C8UYWbibAoRG06v99BR+IKqeXfCH
+	IAyFJkB79cORA2TIjUhy6l0Lz334/eWlEIfbufLwM4C/ARPKOA4S9906ARFsVcY7MBwPhq
+	4IQyLCydC2tYUTYV5NNW/popyUERP5c=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mkh0WKgT;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oYQkjzm7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7F01C61425;
-	Tue,  1 Dec 2026 09:39:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 198011F00898;
-	Tue,  1 Dec 2026 09:39:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F02A143748;
+	Tue,  1 Dec 2026 09:40:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5BD71F000C1;
+	Tue,  1 Dec 2026 09:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117976;
-	bh=jlNYt3hUdx7mwFH5lM7NHOnqV0IFrK0oJomqLg3Pj/g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Mkh0WKgTyvr7PyB99mIbnuDf63mnHhtIP23hKUM9JE73ador6gyKlZOGfVr7+zcUQ
-	 9we2v3yr3DrtxklAEwV2uBLQvR6kOE4D+4LWyPSmvflvw85s1Xmy8qMHD0pI8I4wh6
-	 S17rH1wmDNRCNPJZSdUTSEI6hhQbQKZ/LLI4yWbkybfHzT8Rzwue0FyZjHSajrKPIM
-	 zjR1XtQKEEVR4M6WyCS5ObO/MDvaZ5ea3emSC+2kA9Lmvm+owajpCJo551D87Yx4/1
-	 oC1F8KzM0H9ZAeKRZbMxhbKfzZj1Y99HeCxoze2eihh82yPltVEKbme0zAldwsvWzo
-	 ps/Kq0YoSdK2A==
-Message-ID: <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
-Date: Tue, 1 Dec 2026 10:39:10 +0100
+	s=k20260515; t=1796118039;
+	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=oYQkjzm7DlMsefzHF/DDR8OkHiQWckyft0AgcvBhpjjw3cSgqBLx9U/UUgyzcX5H1
+	 rLhiCkpt6IfjqAtq7mThwV8lARwy/WZmvJkC2EoemWWu2C+mDHn99IFtIRw/61HDNW
+	 6KBSopqa3mclS5bqelfP29XM/mkyfauWI1pave3gGi0K4VRPxvghb8PdasQFeynE2O
+	 gF4uUudpecIiL1SJk0Qi/Vim8WrHfJbGZBgvCgQ3wFQh14erqgq9B2ED/9UKGO+i3R
+	 5HLFaBJ+q2H7QpC+aZPwv3eachX+zKSXmucl4jXZ7fAumEQxdjcPTPNON15jNRvEzr
+	 08prowlKvMmuA==
+Message-ID: <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
+Date: Tue, 1 Dec 2026 10:40:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
  kmalloc_nolock()
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Hugh Dickins <hughd@google.com>,
+To: Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
  Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
@@ -93,10 +92,10 @@ Cc: Hugh Dickins <hughd@google.com>,
  John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
  <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
  Ying Huang <ying.huang@linux.alibaba.com>,
  Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
  Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
  Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
@@ -116,7 +115,7 @@ Cc: Hugh Dickins <hughd@google.com>,
  Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
  <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -163,21 +162,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179606232333.412063.9827468608746549903.b4-reply@b4>
+In-Reply-To: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 054924000A
-X-Stat-Signature: snbpdyyzj9u79ymnqys3cemt6wic911g
+X-Rspamd-Queue-Id: 8CEDDC0008
+X-Stat-Signature: 1ckpj8d5kadenp8zf3jyq8ex9ubwe6b8
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam04
-X-HE-Tag: 1796117976-857265
-X-HE-Meta: U2FsdGVkX1+JpwsdRwgCADquZJBsclJw4ygBYv0vokR8G1j3ocUP21TWcGDmn2HlOd98PBbdOua52yehO8iJB4dXQxSxsYQMnbn6ki+suN/dC81YAY7kFHAOZCYB5h1mq+BgEvzxsVdPmvWSNi6fB13v9v9Yu4V8Odj/yBxedqsZpT0xwAl6nFR9s7XGcVhlxAqoZo6ePmaoMP77WqC8KEk2cK8FnFhN82hQlpcw5OD6zk94/FKqTd/qFasBDF46mkV4/mFbGkp/oyInjdE22l/xHMqjb6xfUQ5OHXM5ZMgo2lIHazymXYtMragxiN2hX3Mr6P9jW7c65ucyFrRoNThds8lyfcgKvIJiRlflh/ryZzn7SqWNj57EKBQTwlMjvMZLbcUAmv7JDZVSZhEbXBh7op+rWois92bA+xcMS5yz9Z225UVDlEcInKeveStlym2Bx2pRubTTd7bPctKZEELSukAhDHsLloYCIsPl1CGAxE6sIUR7g7Zn6OMQw5FiRSg5YZOfFNwMl1jL6//Xpe06wfmOYchUAaJPErgsxwZn3sxtoLayOUfhc2UosDcJAAu4w9ih+wsoAj4tR4pTrvYd2ir6FnfHfy7TQ7+2c36w9/Hs+5hYDIV6ZThYnExHThEvLbgBBUqjgIOsMJiGiPcP8QS1bog1NSLrTBNUbHlRS4/GeOHKSlkibDWbGG6FapF/14oKxuGhFSAXhBWka2HsfjWHgCWZvKPcpOVSi4Sq2L53r0hrxjJoGCKx63SWMNk4COAdJPp6yG9i24cnjgTNG9S4feW9r8FOS1rJ0NTuepjth4SpZua+BfkHy6PfiEan+t8UhHgiRjioiVzt7PQRbxwDexv8ITvlWFE5ScGapJ46bmEigT/DAXV2NRaoQ4h9pG3vBP9PWKRM5p2u1cLTO6gTsBMX3wck+sDDaKClwxKmjTUzWqW2mNq+QnjxuIujRmWPhDLVvQalG7w
- ZQxHi5z7
- HZqNjaQvT52a0Orl3L8cjPuOkEEC1gnuW+3aOlHTXSuSjvruFoAWQnVr7105A3ZN0h83TSqG943gO6l62npX7J71hx6CelcwgIWEeqsM1yGFsadOVxw/ZssOQ4ssvrnU3XTjnEx7xKHqBUN1nz24mi3vE3YFoAfPJX0mkkghptiU0RzO5W3/IcXYzybAzK2bihLpZruOXCZdngOF+nENIzLdwJrfC187dWh5GgIuq7dEa9kX/gISYXE7dDjk61SqhvZGdGivjVxqGQiY6fuV483lyZQFHsU56zfDxXUR55GEdiCYAIkNkE+zfpq3IMMlC+IWbNxnZv7rkKBXzzCZk6ZFKu4CR1z9pnRBO7U46KGJdocVqMfmvg4Y7r4U5cHg8j0pS7CzzF3vxS6VGN661jhFltwhuqEgjgpyHXj2At6a4qLbtz9Zjvt4bjyHsigY2L2Hnpzqb8UBWqesF9FppKv1ulu6FSFnJcAuwMxkmbQxUJsuwTZNBbneS+EwZksCNETwcx8anJ7g6BCQ2SHMYWGK8W3q8kjopLIXgMHuSo8JTEpUwXZ7dF+QYxt+ouHiVm+njiPCBGE2bxzF8hGrimUe8AT0zfYTYfBHD
+X-HE-Tag: 1796118041-578167
+X-HE-Meta: U2FsdGVkX1/Fc5Jv3uNNQ3BPOUvwf9wbtgubG3WpdY5F/U7CT6qrNZn5S7lyADfKZU1EL4AchTjgQogcu8evE4qFNZlpHgWLkMWIHs2UXnKCVxh7DLdYaiBlr8w6PEB3Y0Nhn0WQqPwUz6VjMgYT1MbbgrifA+6j2xYupKkRW2+KgNJhqgpgUdoHMurVq+CiMU1qKb9f+pqqmhGuwjNLpBDNQmNPb12xU7NAFowQMjgIk0UNFo5PLyEm5d4rtM/GHEy0Nnoz1dxmiw/yGUW5n1yrRtmnvuwq+BIEUW+AtdOtv68c7YXPkDac/WuoMIvCVITWbyTgiwichvQMQUkwPVs1wIaeAmKGySYtlKlmNmvEhVVYukqE5cyyB5TtiMJEbdn+e/OhMUsa1RI1lyjKVIXBBUHf/5NCB1CUCL+w5JahDncChtNDr0JMmbrHsWC/1OTSTpGgxMcCG4CEFZwfFXfNwN64munY3mig8+EHj+lX3pbl5CITZoxKGdLF+nMFGDh/9SJYnB7LQP1ROF53kIA+882mYUTVsmxCu7nIgKm/Q3yuiZRWwOQI/5oMZvyyVTEQGeIk+0AyVq+ln7RPZeDPkVraenc2hKkF66BijWIk5xp2YliNu/butoK/WOwIi0W3mM3L2BvphyabloqXe3lsACv8QbaHHXqGrgM+fGZoTKoZC5U+LHPu+cPmA6jwULIU+tZqT/Q4aRpn13E/3idirTADbHnWgZU27ybHyw9a+K5b33Dn5lx6LjodtsR12XHunMYyC7THg/oFN4XY3/Nw88q0E1fA4nr+2PXesLudT1kWqkyTKNSA8L2tyYpvWvCJ9QAe9uIUD8LaW+JpU13Af+F3r2plbk7SZEiwEKLM/kQPiFX5OR6KB406zi2SnGke3gIX31rgTW8mhtWjqa7WferAROUm1YV2fGOnrmVsUdcDT/1MsPyKjbcdNMBImY/BHPnqYHrOLyxuMgq
+ GurJDBuj
+ vhzDNLbXbLcoByLQ06O2Oda/RnB0UR4oPOp+EPdN1fJiAK8lSIE9tr6bKOAjwT43YSPxgcmZxxOFk/FfRSD8iBGbSm0zDgv4aLMbhpXf5jWAtxa7vuy5wneUbQ6xkjsggzU4JFZGFpEaqaj9XCv/kpZCW784hQ2WfhuLBtC8xMEpgQtJVu0ikf6VPIimEyqwUmdjfVv034pUrIyiE4ASihir1N3yF4h8b0OxfCa9iWd3VsDk72Zr+w8kZZfUzKyBX1AVPS8B/vjSE9w6xbaFiEIJhgUu8xqEmAmnq42gpdc3bnLHKh38bvdIugRciFj0aaTHd9HZufBjf2SLNVgWOz+ZC+pgsapsVt2HyEGH3xDA5OibQ1u/oUbWu4eIYxEhK9zN52lyw6UYSsdGVXHK2YPh1JLXBdtjb+jGHtolfyksSymlfiVK7t46fb75j3goN89XIm+vhkFOOKOR6dRtKNnbHiGj1atWaMCzblGBC6m1yjznVoZWEOl4obaUpi/QPIg7kfGcdSEFO8Zk1fFXjryvAKw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -186,8 +185,8 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 19:12, Gregory Price (Meta) wrote:
-> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+On 11/30/26 16:55, Joshua Hahn wrote:
+> On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
 >> kmalloc_nolock() must not wait for locks, including seqlocks.
 >> get_from_any_partial() therefore skips read_mems_allowed_begin() if
 >> spinning is not allowed.
@@ -211,20 +210,15 @@ On 11/30/26 19:12, Gregory Price (Meta) wrote:
 >> While not perfect, it shouldn't matter in practice, is in line with
 >> !in_task() handling, and slab interleaving is best-effort either way,
 >> unless slab_strict_numa is set.
->>
 > 
-> Should we just blanket ignore mempolicy when spinning is not allowed?
-> If another mempolicy gets added later we have moles to whack.
+> In general this one looks good to me but I just want to note that below,
+> we turn the strict slab_strict_numa into a best-effort case when
+> spinning is not allowed. Maybe something that is worth documenting?
 
-Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> 
-> I think then this just becomes a slub.c-only change where we ignore
-> mempolicy is spinning isn't allowed and always prefer local.
-> 
-> That also makes the behavior consistent - no-spin = no policy.
+Yes, probably, what would be the best place?
 
-I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-this?
+Meanwhile I figure out if we can drop mempolicy support for kmalloc_nolock()
+entirely.
 
 -- 
 Cheers,
