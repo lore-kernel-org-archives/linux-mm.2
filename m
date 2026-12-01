@@ -1,79 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC440606A325
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 582CB606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6nabmL7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEWmImdC
 Received: by kanga.kvack.org (Postfix)
-	id 121036B05C4; Tue,  1 Dec 2026 05:02:36 -0500 (EST)
+	id 6C7D06B05C5; Tue,  1 Dec 2026 05:02:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0F87E6B05C5; Tue,  1 Dec 2026 05:02:36 -0500 (EST)
+	id 69E1A6B05C6; Tue,  1 Dec 2026 05:02:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F29DB6B05C6; Tue,  1 Dec 2026 05:02:35 -0500 (EST)
+	id 58DFD6B05C7; Tue,  1 Dec 2026 05:02:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id C80C66B05C4
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:02:35 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 67B56120CD6
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:35 +0000 (UTC)
-X-FDA: 85494974670.22.A758FA8
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3CE516B05C5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:02:55 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C82F51A0CDC
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:54 +0000 (UTC)
+X-FDA: 85494975468.25.5FAFB19
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 9C1244000F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:33 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V6nabmL7;
+	by imf22.hostedemail.com (Postfix) with ESMTP id 00942C0012
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:52 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JEWmImdC;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119353;
-	b=8AXG3YgQYpHz4mHmEB9RClJvRH347Ht8DRaS4idQg7o5CxIWG5mnqcRJHYqwqqoMQ3XYTh
-	kWodGgDVoe7AVSb8dbl4RF2aqclfTbmmeq040UO8nf0vCWCYk5Z7Ua0oUwPxq1398C7SPc
-	knE08ksc7x6g7g0PJ96U6ZYPdl+b944=
+	t=1796119373;
+	b=tnoxph4KIuxUOPUcryV5LAUi+dVeB77jlXnPKSrE65ie6+1q4OdB5/brEHDFlVvsTCqOu7
+	z7AevyA6Se1WDi0YUoZXvx9IPykXkNXNjACuZtR9omJHVZugCLu62WCq4ExEA80ygbzu6u
+	+Z2xVfap3obCU+ltwo5hflN80ZXWmT4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119353;
+	s=arc-20220608; t=1796119373;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
-	b=kvsJXgMSLynqgaaSLj9QMzjnsoQRkghFcj6+Gq/XlGeIvCzumdGtpF5VB3CalA3MGll4Xm
-	fEaL69o60SxS10c4kGxKk6UjdNRHHiNkUtvtFCLBN21Iq8MrcCBcjvpX+7sRLtzgIeTmws
-	+nolWNeanHS2AthqDqi5WIARW3uJCPo=
+	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
+	b=UZsVoBJl3yBPQVA9PzyewidhHFJ3TcoznHAw07T/1JQCyAAexWr90QtQbjqFyRJZwdfmnH
+	yxNUWBClImIjLpE+mO5xC4Ooks1YtuxJZ7Rt7bG/8w9aXOvDSKC8skCVqj1wDwc+FMpLhn
+	iEgYJqFCsTjw4ygh2icgv1cDKmNqnpI=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V6nabmL7;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JEWmImdC;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3AA4062238;
-	Tue,  1 Dec 2026 10:02:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7731F00897;
-	Tue,  1 Dec 2026 10:02:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 93ADD623E4;
+	Tue,  1 Dec 2026 10:02:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E331F00925;
+	Tue,  1 Dec 2026 10:02:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119352;
-	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
+	s=k20260515; t=1796119372;
+	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V6nabmL7JgeFZCg1QGwwzxWnLCUTqzlDOo0G9I1XGvbg8+mSdfo10/Ec6xDniYuMJ
-	 QemSYVigh77e3IswPwvC4mvqYndek8OkRrSW5+iQOlmKdP4QUKcgR9SyOy0dQo2RNs
-	 72fblEe2rtrzXsmEGdT729nEDLc/Q1RyGn7jV2RGJQv2lRw4yEjSe7RSg+oQsjCE2C
-	 x5pcbX/iu6yTsqVS+HgTefPWbI39nlr96W4ncMBk0yiZKxZSY3f5qIz5lSB4WzDAbe
-	 XAFm0G0AWjFMSbvIANbkZLJgHQtzzFfXnugg0G5ezEDhesjo6nNwDcrQXQ1AGL0d1g
-	 N7W111TdO4hIQ==
-Message-ID: <92092ca6-887a-4274-8db4-3debecca8525@kernel.org>
-Date: Tue, 1 Dec 2026 11:02:18 +0100
+	b=JEWmImdCV55l0luirnvKMs1X1pduVViPmAHCN0ug0eSnjF/XJvUkVFcl3stjfh/fQ
+	 lsyeU4eT+jGk1sePDZmGPGqXqiViWOylC9UFSNNse9RJxyL45Phak2ozP70Xrifo5P
+	 NAG+8RLpQpdpLtfLVvLvPiq2dYwrYcO9w3KktfpS66UlY5DjzpPSga5rmZd9V2EcmK
+	 +A7Sr7Y8dQEqk1Xf5a4q+loVyn5UKeWdEo+KA0miViS7ETQW9QK5b+AGtRWvK+l5XZ
+	 +54R+HjznU4PJlvWO5yZLnmZn4h9OQ4JMN1rRPlKHn+S8uMQVlRISne6HlMTg/THZh
+	 pZy80XS6BHfVg==
+Message-ID: <0721e004-da07-4553-9a15-ba6cffed34eb@kernel.org>
+Date: Tue, 1 Dec 2026 11:02:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/11] nodemask: pass nodemask length to node search
- functions
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
+Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
+ beyond nr_node_ids
+To: "Gregory Price (Meta)" <gourry@gourry.net>, Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
  Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -83,8 +82,8 @@ To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ "Liam R. Howlett" <liam@infradead.org>,
  Axel Rasmussen <axelrasmussen@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
@@ -96,7 +95,8 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-3-ynorov@nvidia.com>
+ <20261127230128.111933-4-ynorov@nvidia.com>
+ <179606785774.412063.4544398580306436192.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -143,21 +143,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-3-ynorov@nvidia.com>
+In-Reply-To: <179606785774.412063.4544398580306436192.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 8f4wsm8wdt96bqh3qma9gen1rr9euhqg
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 9C1244000F
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 00942C0012
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: tshbf8mubi1kzwyk5ohwwet3sd4bfxpx
-X-HE-Tag: 1796119353-807544
-X-HE-Meta: U2FsdGVkX188aFPIQUU2Mhkm4ZZaDZ2/HDUcr8pjNIgrscIQL/6DWxyl6Pi79gbAt7xF7uxi62Wrr6LkZFJNObyh6eGez7YYckyaCzsl7A/HfS8obNzOabKMdqJz9JQ/fXE0xnWZderoUZ5BRCpXmUAJRFTUUe/GgRbfxhSV1CeoxOGEpRJJ+c0mfn4Xd6FXDikv3gPvg2/CfjDSXbGTxO/Si6zpo56pbr4TkevnbJJiBd7ysnqKUFnfSCDDOg20MxM9/yifq8yUH11qsqCXYu1XbyVepFRbJSfN0YY5paEMqQiiaMOE9gGqnjGKhzVGIMPspj2pIi/MWmpMA1KYGGTJq5mOGJcynXpagp+tFyswyYJB6FFkkOZouoleVzeultOvelpj0pb23mLA28lM7kXZE4bXU1XUVdnQ/Cn2Uf99JjBqm7pRB0VAU60uQgkkoOUFC5gziWT/pxYwF5F5cgnLjk93AfwRB7SBbarkJh/mD7gMKUQLG3YNc4FlLm/a0pQ9kCtno4lxmb6p6OM20f1GW6pxk88IAWuky1RRzwB0L3QgKSvE4zGA0xeh6KtlkBii/d8EVMU09vd+nRcedFdZeXcUDnsWyuou4REuxkNWs8mNbT8Pq3qzdmPvs5GH+NvW5rGfRt0IlpnRa+dPNGxUMg2jhlVa2E/XZnMYFltzM6jh7zDuFAeR4Z7GN7QsLJ3rAqlBYMOkrU6mhpprcg/F7pi9zLE2FoR8aCZlwd+1idLAc2WOk3voEt29FzLQYuw32xTxZMwmf4rwZv8h2gef91rrVMnTTcvCXkkCVNOvY2tVv3mNcZOOelt+MLQCRE4JVOO/ossNOScQ2Yz32hYpVNNStKzyVWaZ/5IYPqbA0P67mY8aUHzpOQswTQGqb0v+qx3iSi1fq3cBrz7bftboZTLWw3Ul+q6o/WP+axYWtczsJ59+RhCwWK9Rt/SDaWqQE6Zba/kL0zcCYJy
- Mir9hxAf
- bWH0Ij49Zi5vB9YeDbXMagvxud1r+ViOtDOTYhL33mC6aFH/9Hq2Dp9Zo9sX2/eAwkglS9vei1W9uoaISUEj5wXSXDZ+fujnPRleeNybOmJZDiZEa8prYwoSwNCFHrhgxrNWsVE5FKwIfnjYEpTnhXBClm0Qy+ktso9a43mcoKg6DeJVuFBqSU3MvwwjLpb8qCxdYl75muDNGlQ2sJ/C8bk9PogkyTaPh2c2g7CZd4GF8C2N9dRaa1TrvCQhnwAuEQvwPiNSMLwJVLKUUHjuxVZ9GO8q/REoJJA9gXhUyNPfYq/yjGz+JdtkJg50COwp5Qa8nvk2lAIAP4gisGCk+cGQnBUdWDWcX1o/j2LqxrcKUkuk+NwPm2nn+4DcW4uXxWBB9gA5ly9WLX97lyM9pCcarS66Gkt0wr9JL2wg2oC7X6zBYiRKXGEZZsMGi+hCsOqJbpS0ZsOkcrniKjn6/0/GNMsQD/JwDsDyn9KwwSEEUa+Q/stOsXwUrKABnzk1xPjSqUDfxUI46Ob2nG6NSKBuuc8/o8yUArLvw8GiFX/oX+a8kTzu6RXku614+POk2BpPzRZ3yRJkrhp2wntcPgkJc7urHCYnPe+yE
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796119372-940343
+X-HE-Meta: U2FsdGVkX19/S5vweM/0YULFsTsJ9hnvyEhlXsL2bx6GrXq83w9AfhS/XN8HxlZ67lYkHmL+Kzv/NloCFlPOwC70s/OlqphQGxZCAq7acGkaIbpa8fxpfZkigo0ma1OoXomhUA9sz5LW040GITNUpiD+XAAqt9S5lsxG5VvMK3JX5asz9kP6/NroAayI6QAuFjH8vuaFCkQwWXsdBLoy9LPzcOo2A3XrWSI9UITVHYZlejzu4rP2uXVVbQtypcMBbfpy32+B35kMpORHfgbzJVzPbFJXDeBJ65bHK05CYJQcj9lzSqg+av5HU5tmoJ5Wu8NXL1b+gjkiLomyRDw9w1wRQm9zfX5pC7diKcNFhOZw2EPBdCupmYZYesk5UtTvwsW7WgFkhF1Bo9fkauORA3ZUXCEZypZbbyqHEUMX+4+X0AC/inh6VBffNRScGb7gXwZ/0xxb0+xyMSsJr9JE24Mec5+nITKwVdSh2FpSCme3DOa1/S2O+4OAbtQXngiCmpCdDpxTVNIAvCM7ptIrzm9nW8N4La8+eVr4jR0SFfh5MiJdBjocxgYR0H1J/p119hbIRWPMr9JX/psngNRP2acTuxcPfxgLzj24yVadHOHOg1zeDHnBShFEvwvcDb4wCPlfAcEWMW/8fBN7eV/fsZKYYdibf0Z92JynsYMiFy7kO9nFD+k6ciTb0dTt9icvnAKA8EdmMaWhe6I8MojFcmuz1rVlGYso81GkcpNIQfvsUslG9azvWxFVYZp+516pMvcroL0b1MA0nGxZscMILfGbxLdHjJGIZhNURqwvvAsO7ZqVzHxOZnC8IrTFCrtno6/l8K6FoKtlQF26QRVSs1HijOaYLV+FR7qq0UIVvWQPG4Gkzcylw/hg5r2iccTitluw54JrUly9WMvryPa6G/x6+K6WZJ6cD9kRX8KJ3f5d+wsvFVY4uB2wlyJyVW4Q9bTmNjDo1sNFp0kHm1u
+ OgvDjKbL
+ Ct015x2DI3iN5vPm9tvYcvcGGm+pWG2rIsjdqXpYDoLVOBGCb+JjxOd+7jqEnpB65h510tIcYViEZZ6iyrSfFOdFqJ8v+2eXrlGVTwShu9i/RwO4BvAtx3kzRys3EyHKMWml2ycxLDisDZiml73UI2YxNi/iar5rWJlervbkBkDZfmWNRmt2zDhzRiy7MV5haw8IHYdY0bckyjKed8Piznjb8gHvz5ZCdYnZlTNItt+BA9SwSAwYuOx079UifsahZVDC17jEruHV7QUlJDP679u4t3Ddgv0ono3XGVfArLxzlDzv5szmZn1k5GUAPgSDWoeDYiASMD379Mua9gtT/0nepZVHMqWRPGB08TqTIDQeSRgEY4u0XKEJFtMdZF+4KeN9WtDxEXbEFr2oXPM3obO5Zmvxe982L5i80kBAw6Ur+ecenMG9yJQxFD/DkcxGMxiYWR42GTAKTAJdLiTuZY5yzb9+4tNYnA0aWym73ARn+Mlz78dkG0ZNMUlUr9XwEhypjaQ+QXe7VWp6ptYxckqA33wOrsuduMwUHcU6uFD1RbxjIifEvpyTsVBvelrzsbYcz5JgdjIkWwa3tEd9pybnOSwpjvN4lhw2Z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -166,19 +166,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/28/26 00:01, Yury Norov wrote:
-> Contrary to other underscored nodemask functions, search API doesn't
-> take the length of nodemask. This series switches the kernel to runtime
-> nr_node_ids, and where the MAX_NUMNODES is required, the caller would
-> need to pass it explicitly.
+On 11/30/26 20:44, Gregory Price (Meta) wrote:
+> On 2026-11-27 18:01 -0500, Yury Norov wrote:
+>> The runtime nodemask conversion limits source iteration and weight
+>> calculations in do_migrate_pages() to the runtime node range. Reject
+>> userspace source masks containing node IDs at or above nr_node_ids
+>> instead of silently ignoring those bits during migration selection.
+>>
 > 
-> Add the length argument to __first_node(), __next_node() and
-> __next_node_in().
+> So previously a migrate_pages() call with:
+>    nr_node_ids = 2
+>    possible_nodes = {0,1}
+>    source_nodes = {0,65}
+>    dest_nodes = {1}
 > 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
+> Would have successfully migrated memory from node0 to node1, and
+> this change now returns -EINVAL.
+> 
+>> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
+>> -EINVAL if any source bit lies outside the runtime range. Keep the
+>> existing destination permission checks and the do_migrate_pages() API.
+> 
+> Can we just strip those nodes from 'old' instead?  That would keep
+> userspace behavior the same.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+I'd prefer that as well.
 
 -- 
 Cheers,
