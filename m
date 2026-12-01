@@ -1,137 +1,165 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE661606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 02:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6B92606A683
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBqokx5a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi
 Received: by kanga.kvack.org (Postfix)
-	id 8CB7C6B05B1; Mon, 30 Nov 2026 21:57:27 -0500 (EST)
+	id 2594D6B00EF; Mon, 30 Nov 2026 22:10:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 87C916B05B2; Mon, 30 Nov 2026 21:57:27 -0500 (EST)
+	id 1E2BF6B05B1; Mon, 30 Nov 2026 22:10:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 76BBB6B05B3; Mon, 30 Nov 2026 21:57:27 -0500 (EST)
+	id 082DB6B05B2; Mon, 30 Nov 2026 22:10:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E85626B05B1
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 21:57:26 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1EB68120D48
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:57:26 +0000 (UTC)
-X-FDA: 85493903292.07.260A203
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 357D81A000B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:57:24 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LBqokx5a;
-	spf=pass (imf19.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.133 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id A1B936B00EF
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:10:26 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id CE8C612026F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:10:25 +0000 (UTC)
+X-FDA: 85493936010.22.CAC812E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 2388410000F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:10:23 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ff1FGyJi;
+	spf=pass (imf14.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796093844;
-	b=KFjncxEDgYVnCOF+JzjUV7d1jzsue/gPBaqjBjLUP1ldSF2unWtc96NxXp3BVwYX41H3Gr
-	8ZdR8PeuEmHtm/gr+GrL7s+7r0eC+43KRyz9OZ+sQ4fRAxkA9apV5rBYg/e2GIZ+/vSaRM
-	OC9XSwyoCleblk+pTRFFkfN7RF1INQs=
+	t=1796094624;
+	b=13r6IwVOSaCwgBW+RY7speEdSdT51UOLvdr21CSoCyrstyDruTpVJgeS5bccn6z1Jy30yw
+	A+CFXXH6Qyo1sF2i1o6hZuu8uqzFNaw2N3WqjYWil5b2xyqB3Gv/pgxMn/G0ZyNN3ox1X0
+	D7ounJFVwIQxSv6lM0RTJSS7XfCJl0Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796093844;
+	s=arc-20220608; t=1796094624;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1cAtktuhZa+6L6ypEHOJxuJQRUmiEkGqS7fZbOX6rtE=;
-	b=3XPK6ERAessN4aDwwcp9SAMehf+lYYH4GWqfYisf5cYi/BrJfemXN6zQnkurwF6BpAmlVw
-	485W7MNp6+X04KHAWjKt6gXV4CZJWnuAbPd+hBp26d8HFix5ZstQrz8SHkp70Af1pGpN0j
-	dHCUOb9zp8CMz91XA0oZp9NBQTkPnbs=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	b=wJ1bfMf5Qt08EJaVI7d5dTRXt6tPKU9MkOc0CEjQnb5ljUKJ9p4K2tn94luqqWBZaF1gxo
+	D8TF6zO3xZfTTM5CZ9MYJ57tAFEc7emR5Bk8l/+taTA0KNNxplJK70aoxJnvaiBIRfdWwM
+	7eJFyOGKJ6UTrXSOc3luOOzRfT7cS3A=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LBqokx5a;
-	spf=pass (imf19.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.133 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso37854455ad.0
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 18:57:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796093843; x=1796698643; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1cAtktuhZa+6L6ypEHOJxuJQRUmiEkGqS7fZbOX6rtE=;
-        b=LBqokx5a8YXVLfctbxc3Ek8vVqtACZXAnccCQ/JuC8XPhM7zg3TAk0bRXgMuXWyUsx
-         yUHzjVqo+K6dWUOsEVoNGWyHLy64qzpgxfYHveWwsq/sZU86iTy8LaMVyl/y01fy0ZU6
-         d+c3TxqAiCZJ3UA5h3sjc+Z0iHzNLDC5VnfX6CAjKMtUtPvXTCmHrH9FzLzYUoEnSVjj
-         HSajy4o+cULSIKfLWxgP99ay2kqW8Os39DwmFSrtEIrskKtkGSgkpeLimgcsF8Oy5QEu
-         FH8fmxXk+GxvEEIH4AK9q6paoNvsoB5acKU09a6jkXGwhGRJ8vvFSa2YoP4kH2a1YsFk
-         SR0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796093843; x=1796698643;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1cAtktuhZa+6L6ypEHOJxuJQRUmiEkGqS7fZbOX6rtE=;
-        b=lPU5e5NOOagP7GPeSeQMfxXse+zgwpoYIc98ZV6SpmP1hcHnFoYzLo/HyfIAUWSMi1
-         fdN1KavSrXDVaHsG9Fz+OX79rlnsxYkot9Xv160SshcXB5fHR8rNxQMaQZvq5QbZaMjN
-         kbYWnCaCZ1ZKqgxntiA0T9AIFHwsPOkdPiNnOmYIVZNFkDHIb1qq/i2IeW1EFODBana5
-         ggD/+nzVuUlzwU1jTeTEdwcT5fN7t2IaqIxGNfApMH3xJgY4HGJNGbCFd29MU5I4go/2
-         o11UijIJLgYICqmdnpFVjSZeJKprntJBwx/nE+ZdTcF5V9fLgEin5dMY8raw1udBti19
-         8Xxw==
-X-Forwarded-Encrypted: i=1; AL+hErEOMos6GGfOE0FOem8yr9xgwkeYlx5sxjmJNi/UVCW2+aQLNewdAfehuSZqGplSKXW3U5U6T1QohA==@kvack.org
-X-Gm-Message-State: APuU4Z87UkEjQ0S1oPTxpCWsrZpbuTu7zj5YgW6QZKDhljU9ASpvqOAz
-	aaexIq6Wr5x5x3S37c8sD3bJq/qD2VARfWnhIHQX0w7KtN0HDGR1Y6Ew
-X-Gm-Gg: AZFdTZcbUmhGp+TxxobnC6I4v87NzNyeHrthTKi4TVHCUupewrtq231F5P/Sj4Do78s
-	862KXm8sv6J6CvV1hGJF3DQCr+QVfkwZGz35c/7AqmXS2G8m7kpnZJmt1foO1tAgH4jnUj2X0Mo
-	NJFllyerAk/NEoDJVY0uqe5iC+pGKGMGJ3UYuTsZJkJXPpsmpe19R60AH4Fkyj+CBU6JMonxPYW
-	BtYk9gA4EfcFLE9z/K9j3W8od1N0KBdIhvQkymEq41CP77tLVSHeawZ208Y0cIKRGAzCI/CcKty
-	zrFOPpCPqjEvdxmh8Wv08jKvEe3CGTo4XoYn9luRo1UUEl1cwytAZixYwJZZmp6ISDF8pcmAqLa
-	K/paiKZBoNBEPgVAk46ZrwvGI4TRMtrKKgL4Q5MX4/roegaH3DeK/2lRvJ8ebTQ6qalb5LFSiaz
-	x69eYhiVgUqmR9GegIp/MZrKy5V6fEcbKuy4SbXdpL8cKPeTEvkDGaQTe0p5wLr2l2sAOeP776v
-	0YPWJWfZFlKuqFRqwvd44mGEVnlfnoLfjFGoz/qdipRi+ncJTegAmdG5S5JdpkZ/wHh16CrYoa5
-	lNi8h8RxE3eBixoG8bGXt1vKV8Gf34yOwFU=
-X-Received: by 2002:a05:6a20:ef1b:b0:3e1:482c:77ca with SMTP id adf61e73a8af0-4014a2765a6mr35016241637.5.1796093842785;
-        Mon, 30 Nov 2026 18:57:22 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfc613csm18819966a12.5.2026.11.30.18.57.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 18:57:22 -0800 (PST)
-Message-ID: <a7eb5b67-1e32-4b34-852b-11bdbbade550@gmail.com>
-Date: Tue, 1 Dec 2026 10:57:06 +0800
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ff1FGyJi;
+	spf=pass (imf14.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 30486446CB;
+	Tue,  1 Dec 2026 03:10:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 647801F00893;
+	Tue,  1 Dec 2026 03:10:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796094623;
+	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	h=From:To:Cc:Subject:Date;
+	b=ff1FGyJi/LMUDGURyZwSvJq86WABTYYqr6+IO8d9S9PL/WRuht2FY23hsns4Nptw8
+	 p97hqr4leOAUeVTs8KLyscpAZTWR1jNr47OmP7SbdOrNlVh7HYqTWD1jGiol+QFN03
+	 7okxPxxQqE67lRLBkvxpd4BSwk/FgOnRtPG3sPdqDB07l8SZIA6PtBoyn/HsnTUPIo
+	 ZjC3iGuLCbpGobktI31H55NF99nW9ffMw6UwLLk8opWxSn8+5SbaEvCzVB1rtro/KJ
+	 0vomZdJwvwRn6NKBMFNe/lAzqG+wsDnrrszGhiSTgRiCPxGb3DPeWaSB5Qf+Csj7vd
+	 us7m9iU91UJNg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v9 00/29] nsexec: Staged namespace execution
+Date: Tue,  1 Dec 2026 05:09:32 +0200
+Message-ID: <20261201031002.593830-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 2/8] crash_core: fold duplicated memblock arch hooks
- into the weak default
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
- pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, kexec@lists.infradead.org, linux-mm@kvack.org,
- iommu@lists.linux.dev, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev,
- rppt@kernel.org, m.szyprowski@samsung.com
-References: <20261127090723.741253-1-chenwandun1@gmail.com>
- <20261127090723.741253-3-chenwandun1@gmail.com>
- <6339810b-1666-441c-a8b8-17bfb885fc8f@huawei.com>
-Content-Language: en-US
-From: Wandun <chenwandun1@gmail.com>
-In-Reply-To: <6339810b-1666-441c-a8b8-17bfb885fc8f@huawei.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 357D81A000B
-X-Stat-Signature: 5wa4wur4c3kkjaercffs5kcadzy1qdst
+X-Rspamd-Queue-Id: 2388410000F
+X-Stat-Signature: nefkyicw1yhwu9jjjsha9q9isen1zaby
 X-Rspam-User:
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1796093844-648155
-X-HE-Meta: U2FsdGVkX182aHjSD/FZLKebsHByID8WCQlYxZMLZEWD3ieRpD+7yK5v0zjM+42oFq6y2o4b6AlrIRkPfVqIXAQ9cajUPyQ1B/CD3uvmq6P17FuBvITjafDTPpEtUL7IjevXxyJF0zo3YaC93S/rRHqmJwvtlbOSEcrOkIlI7MFuINdeDuNbTAUQ3aZznpfrYJVPvkHy3kSlG9pU0WOF2LhTkOdtRaXBjKljVJOna5LNdjtPd7LACGB5ib5T1yAaQ7GaXie0lK0yqqr+WQga3KSv8SCG1ZQvAyKtZaR7VFKYhpuiHH7RLNgqNdkLEDNq/qgG1GAytmP3tOqVOlUKa8ob3xu4lot8jCF2vYuqHTRHiSv6k9QCzlT4xtnufL4NbN2YStQ6amk+lI7ofU1tSpY8ZGoxIswr+8EJk4VAvhv3lQds8FQdbLYihuI0xSdkj9i79v16Jk6k1PMxG6wYiSioQUClqk6B6yUwTav8Vkj4m9QqcxUnJ8+K9HLBMHSv7oxoB48Go83ImNJWrauKPXNaltGbyd97K0UJCwjxASSpx84Nh9TgjNyrPDhNNp3qa9jbzFb287ts0Kbd/KOnQQq3WxpVbwchggTMEoH94r3+asJeMV6+XnK0giz8/UDCCuzgGoanw6lHHPv+t7Cz33YhxsSbZuJxK3jvQEohmfF38tj59Fs6HPb/h1VGZN/0fFKhkedQKYvuGt/EuCEFUO8/NT5pDZCDsOEgQYXNN/IiWWmOIlYeGNb4vvuQoQHxE/vwwqdLMb2h2Ga1cwruHTSh92k1zrGxeFywkL24iKr3M7yBU4fRDMXPRtthL3+AdVRxShPKd17US2JsmSpKGiYJxQ1FmGf37M6YFdTACQCcgZXhZl39B70pJ7KKWDklqtOeIVg4QcFP6JnpChrVaxL9MDwYc3SLr0TxeUd+a9JIX0afFFpUKAwPvLli5KGfZwxEq20hV2c8SHbWcOr
- 3zemSBDZ
- irqaO6WRv+MIKu+98pdiJ5m1Hdxk5d/74fuah6pp0q6oJq6T7bpyA3/ivFsgOclTRJgLOvl9FmjKc5uzo7ie0TR4Aqm09Iskl2Lh/D/QJrAhndSAsMtd5mQ8Y94MRf3x6PFDGXtTvjnR4DozyhTZe5BdPs61Blz8zql0Aqc2f+oR2ju2bY9DlVgmmeU2GmAf2o7Q2kbKZuKCQoO4Pnnjx7jvVMsKvr1L39egvRB2TD/tEgxTM4panlNW3K9ns4OvBhItn4m43VNqwq2pYsTI7yDJFf7kXXR/g6/aBMu96fXxZvIhCH3wb3IUq7cS5eyz5HGPONIbFJJuDHVkMLg3hqyM+XQh6d2bG/OM7BJ/nVUpMu+00FOfqy7VaE/kPl7V8mDFKESyeaYykHeZrBl5LJKbUgIKOshPf3YRDcyOfMgJPhzMCc4RgFhdy+e/u1Mbu9XI4c3TVuRwA8Hkse1xQya25Ag+xyOF3fEx3dpfoWy0sa4TVAsRbq1in/9l/kbOkWEHDj9n6TXpYmC0dCo9e94jm7aV2ixH2mWslYyM1Fr6lTfAFpSVKgrdITejxFkOPEfPiscwa0iD9rLbAmF1w0w7xjXNrCc8P2uF4x2/XlSQTBYSqeS74mAUdBJQK388tfKAzkR1W9igQQeTdmhtBINCWrXDCIPAYLPJi5SgSO+xijkUI4PqV2yjuTtZvD2LqWAvCL/2PGA2/CGaqpFWHJFoEgztJYKeUSUXqW1/cVpwBTTiwozGxn3tnjFnAUZsmtAVw9G42nMbf7yczzDLHE7MqpPsPlc6Hl5OKHKtPwH3wcUfOusUOHYV/Ww==
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796094623-944362
+X-HE-Meta: U2FsdGVkX18g/UoRQKepmTacXFGRgOZB6cG2SMaZcq9e0w3mZHa3ShhOkve4MAn991YOpwHCL6suSVt/ckTyfkH/V6S/CbPWyUv2HAQ4wd8nbWmxkxTVaYRwLJnWlKFvPeAiU+5FOWHg/+BuQr//9q4QksDDebqh5+P7a5UiWzMhfVxahPxDbC5gDoRew0G0vNNKxdkDLUeTWAhhS2ErfVAES1fGEfYBqiy38NAakArq0lvJvTplPcuWnSAx4F03kvoIJQRlUNWzVTx6vRztoitb7gWUitw00lAS9CeRtUxYgljkzuoChkhTGEOZlT2nUuNz+0R2QJC8yeYmxT8HAnp2+VkYxvyAsSPrI9SK0bVuAfMAIIOHFikshqQ2UsCJTZT8cGV9QOHLNugDkM/LEoxdCCaY3hAk/l+gSGOUVpPbuHWat/6lU+5A2CL+hl/yD88F+wyJz1gH7yK027hI/+bIMnucKJVm7DFy73VJCD/vruni3nC6tbF/PKYgeNdB1RCuXm2XOQ9/C8BQY3ytQdRvWOl9iNtkCov0jEs4uMoTm4eM+larKcLN33JeBP3DlIvMmS+lPIfrROKceojugxsnvJkHbve42mN/1xHWTH8oJuDIsVp3sjHavI+daODG097EP5E4oDHnQBTBUcnMjcqKEXjpp3I224cgKPPKBZmNBdL1FYtVhGo4L+cEZdU87YCkfq6jwjFdoaPTefMRJHoL1WdJkDA0LQUE1bsTqERyZYHiz1lJHt49Cji2p/d0YVGfcRLEMzAwQmu9et264Vh82UDY0F8bTjyoyn81S84kTOHgiLUYUnt/Hdk8sg2AkdyQ9nqorCnehqGY2SVi3ei80VfRoZ90BsLY+5escTrbdFtIDSOyCnGyjj4oWOXxJO3uQPp6HcOqbJjqOXz19p89DVAS12T+H9PPTaUkNZ0oqrp+k5WSAkKk2zTAbMg0MGxjZo16AKnk4HDkDcc
+ wSvH1T7B
+ xMmlQx2c/pDTlu0htBizLaIczexrdkLXsh31kdvKZM0a2Sv3e/1A5RUF1SDOyo4XAWQYAb4LgvEnl+L10CcIDlJ39T5vs5KC9ypojFdWWwb+nE6ir2VREtn3GdWL3r7lBYOcZuCbqXUVAanSfDswOljEtWkoWryDL50mK1Hdfgp1lmsy5/O7v1yjulv//y72b5aeU3eqC+wX7chc2+BlXqaEOsjUkoery0mEv+VS5d1prusrXCIgbU6CFxQshGykZV+nNyt3bPRL3U7QhCdZ4kyeBTCvptWcN87fmPYp/F7A2j9oP3h9FOeQn8VqZCrrw0zJff9ZB1mKdpa1i0mG2HO/kyx9eqOBUO6LOSeCZYByvOFP85y9ruH+3dvrbK49P0lqJ5Fcb9b7CP+qbdTKqkP9d//SEZwvTrf4bMTeCwRsH4CfGnbk7UfKc/pOd0pYsJq8JmncNl66sNlQ0gQVWNiNt/sMhpIOvbD7bLR9gns1qYZhSRFco429bwN0SGMfmQJr6GxybszcezNKNqPcOT5Wo7G4mzZpEUjri0ckEKg9QOrNf2zlL7Vu3jxgOeTKD8+SzcWyYieLhNpSCQJpbOC3xZwgTzVHwFlJ/qqc/O4HnS1weaeckDns0Htfw/6bdiqjiZpp41VnshNEV79Cxlg8YFQJw/M+Mt6FD2g44NBvvFLqIJxqgWs71ahS8FavCUiaf1dWMZTIkR9Oo0fc5mxINXNM9lYpnMEAooSqI0P2tVMf09MmF4+asvgCVXd57JSPc71pC4XlvvaZZ9eaQizoNIJey0ENh/1oZ6vH4xxddEEJ10v9It4myGPlaKHUKRy0/Y8v9ryP5wjkBvzWzoQDXHS8aXtPtK7T7Wq6DXeUlIAx8tJWpNurNdZ5pqbLJvQ6Ln8w8OR0mgzCJfZ4LY8k8pwiJk7j3VBomL1NAsMNcQiq19ZSPdn36e+grdUxWwjBDCVy/lg5jFEcMeA44MdoujblW
+ B0F1Lnzc
+ wLqG9mlzMAluY0fNMfZSMe4x377DkKP7HveCXxXsin8XMTxg0PpT20dxZ4KpyRBLrZoGHRuhJu5bk7mPDUH52Hk3odg7F6O1voCyQVP+0J25RVFaKL/0ul5892SUfO134IPFKYx2Gp6r+Pr8cL7N8Zgv1/ZN+QWKtycO2kmjN3ZQWsRsuLDl0eS2n7QYy9qhlQTc5SUuMBrL9o6jxSao+bOqAj/LEqXJ2TcnSol7ltDAVH5klY7fi84fmtH/oRXfhInTtL8IrVEWu6ZYPXrc5gazePG8v++fZDPclmvrDc5P13leZQviZIfi1Iha6IsDRD0MyXO3cncuoYBnGuccYrRzw2DAXbjFXViDXv8oUOlo68H0sTBjp4lVufFAJmpdD97+ahwKGe26iBtWCvuwzgVF0GBQXhEG6TiCqcVHpAyLAC5tBMcKpvdfBg/EROp3RKw4qOFjM7VoDBYCUNQWbbBcvY67Om69JLqDEsKFWZmm+tytmM3zHXhv3+EyQvBc3oK6mfxFUxsAWlk3cee4XR65QCy/f3YiVT6Civ1tz4xY0pOY+araCOgj/YycsfkNwfQkJZvE6RerIsjvUlT4Amp1TAWXOveliAF1DDfDC0c4w4FqpZx8q1688h15AcK7aplH96GNyXidXI2dhvjDkzLJ7dv/ktwOrFhTa8h5GUhprHJH8nlLeOlmYE39NifbCC56BcZsuzaQOr+0ZSg5g1NGbJNrLYn+Y3SH0leeoipDjtJlaU+0CIprM0GUnjN4ZLL8Sj85H+Ln3UXY4N3+GeCoitWgw2iqzB21JvYy1HoG/E0Q6NVqYnjc0YVM0tKorPecBDKkux0sSjIiDWOIGs1iCgS5AqmNeDqIsO62hBkzGhCFBCvEEFNj71NVOPtZMZ9XuH2Y1oxtltN6oNz/Bw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,218 +168,492 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+MOTIVATION
+==========
+
+Self-modifying uninitialized state in containers is probably one of the
+biggest security challenges we have at the moment.
+
+The primitives for namespaces, credentials, and mounts were designed to be
+invoked from inside the process being isolated, one step at a time.
+
+Container runtimes and sandboxes (runc, systemd-nspawn, bubblewrap, etc.)
+approach the problem with a chain of short-lived helper processes, which
+are managed by pausing them behind pipes or socket pairs.
+
+While this is happening, the parent process does the whole shebang of
+obscure management tasks:
+
+1. Writes /proc/<pid>/uid_map and /proc/<pid>/gid_map.
+2. Clones the host's entire mount table only to tear it back down with
+   pivot_root() and fork yet again before PID 1 can finally call execve().
+
+   runc has one of the worst-case scenarios in this regard given that the
+   Go runtime is always multi-threaded. This disallows calling
+   unshare(CLONE_NEWUSER | CLONE_NEWNS) or setns(CLONE_NEWUSER) directly
+   from Go. The workaround addressing this is based on a C trampoline.
+
+I.e., packing the cargo happens exactly at the time when the ship is
+lifting the anchor and detaching from the harbor, and with the current
+syscall API there's no common-sense way around this.
+
+For what it is worth, any practical cryptography such as authenticated
+measurement is also not doable, because the primitives can only measure a
+static and immutable target.
+
+OVERVIEW
+========
+
+If the root of the problem is that an isolated process has to assemble its
+own prison from the inside while already running, the natural alternative
+is to invert the sequence: construct the entire execution environment from
+the outside while it is still inert, and only spawn a process once setup
+is complete.
+
+Building on David Howells' earlier work on kernel container objects [1],
+this series introduces nsexec: an anonymous-inode control descriptor that
+splits namespace setup and process execution into distinct build and live
+phases.
+
+Opening an nsexec descriptor allocates a fresh user namespace together
+with a detached set of mount, PID, UTS, IPC, network, cgroup, and time
+namespaces. Crucially, the mount namespace starts completely empty
+(CLONE_EMPTY_MNTNS) rather than cloning the caller's mount table, and no
+task exists inside any of the new namespaces during the build phase
+(NSEXEC_INIT).
+
+Because the caller's own credentials, root directory, and thread group are
+never mutated during construction, even a multi-threaded runtime such as Go
+can drive the entire setup directly over file descriptors without helper
+processes or C trampolines. Rather than introducing a parallel namespace
+API, nsexec plugs into existing descriptor-based syscalls for ID mapping,
+filesystem configuration, mount placement, process creation, waiting, and
+signaling.
+
+[1] https://lwn.net/Articles/780364/
+
+SOLUTION
+========
+
+The standalone primitives at the front of the series (patches 01-09) make
+both user namespaces and mount namespaces configurable via nsfs file
+descriptors without a paused child task, while the remaining patches tie
+them together around the nsexec lifecycle.
+
+1. Allocating namespaces and programming ID maps
+
+A manager begins by calling nsexec_open(), which returns a close-on-exec
+control descriptor in NSEXEC_INIT. While in this build phase, the manager
+can optionally opt individual cgroup, IPC, UTS, network, or time
+namespaces into existing nsfs descriptors via ioctl(NSEXEC_SHARE_NSFD), or
+extract nsfs descriptors for member namespaces via ioctl(NSEXEC_GET_NSFD).
+
+Instead of formatting text into /proc/<pid>/uid_map and gid_map while a
+helper blocks on a pipe, userns_set_idmap() programs UID, GID, and project
+ID extents (along with USERNS_SETGROUPS_ALLOWED) atomically on the user
+namespace descriptor:
+
+    nsexec_fd = nsexec_open(NSEXEC_AUTOKILL);
+    userns_fd = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWUSER);
+    mntns_fd  = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWNS);
+
+    struct userns_idmap_extent ext = {
+            .first = 0,
+            .lower_first = 1000,
+            .count = 1,
+    };
+    struct userns_idmap map = {
+            .nr_uid_extents = 1,
+            .nr_gid_extents = 1,
+            .uid_extents = (__u64)(uintptr_t)&ext,
+            .gid_extents = (__u64)(uintptr_t)&ext,
+    };
+
+    userns_set_idmap(userns_fd, &map, sizeof(map), 0);
+
+Parent ID ranges are authorized against the caller of userns_set_idmap(),
+allowing an unprivileged runtime to pass userns_fd over SCM_RIGHTS to a
+privileged mapping helper without keeping an embryonic child alive.
+
+2. Assembling the mount tree without pivot_root()
+
+With ID mappings in place, superblocks can be instantiated directly inside
+the nsexec's user, network, PID (proc), and IPC (mqueue) namespaces by
+binding a mount-API context via FSCONFIG_SET_NSEXEC. Filesystems opt into
+unprivileged delegation with FS_NSEXEC_MOUNT (tmpfs, ramfs, devpts, proc,
+and mqueue) or FS_USERNS_DELEGATABLE.
+
+To populate the empty mount namespace without entering it, move_mount()
+learns two flags: MOVE_MOUNT_T_MNTNS resolves to_dfd as a mount namespace
+descriptor (attaching "/" onto its nullfs root once, and resolving
+relative paths beneath that root thereafter), and MOVE_MOUNT_CLONE
+recursively bind-clones a source tree without requiring OPEN_TREE_CLONE or
+host CAP_SYS_ADMIN:
+
+    fs_fd = fsopen("tmpfs", FSOPEN_CLOEXEC);
+    fsconfig(fs_fd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd);
+    fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
+    root_fd = fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
+
+    mkdirat(root_fd, "usr", 0755);
+    move_mount(root_fd, "", mntns_fd, "/",
+               MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS);
+    move_mount(AT_FDCWD, "/usr", mntns_fd, "usr",
+               MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE);
+
+Mounts crossing user namespace boundaries are locked with MNT_LOCKED, and
+LSMs mediate MOVE_MOUNT_CLONE as MS_BIND | MS_REC. The same
+MOVE_MOUNT_T_MNTNS path remains available after boot for live mount
+hotplug, which workloads can observe via fanotify(FAN_MNT_ATTACH) and
+statmount().
+
+3. Spawning PID 1 and supervising the lifecycle
+
+Once "/" has been installed, clone3() with CLONE_INTO_NSEXEC spawns the
+first child directly into the configured environment as PID 1,
+transitioning the descriptor from NSEXEC_INIT through NSEXEC_FORKING to
+NSEXEC_RUNNING:
+
+    struct clone_args args = {
+            .flags = CLONE_INTO_NSEXEC,
+            .nsexec = nsexec_fd,
+    };
+
+    pid = clone3(&args, sizeof(args));
+    if (pid == 0)
+            execve("/sbin/init", argv, envp);
+
+    waitid(P_NSEXEC, nsexec_fd, &info, WEXITED);
+
+Subsequent CLONE_INTO_NSEXEC calls join the running PID namespace directly
+for management or diagnostic sessions. To prevent half-transitioned task
+state, CLONE_VM, CLONE_FILES, CLONE_FS, and CLONE_SIGHAND are rejected;
+when the caller originates outside the target user namespace,
+exec_state->user_ns stays anchored in that outer namespace with
+dumpability reset to suid_dumpable until execve(), blocking member tasks
+from tracing the child or reading /proc/<pid>/{exe,mem,fd}.
+
+At runtime, pidfd_send_signal() broadcasts signals across member thread
+groups, poll() reports EPOLLHUP once PID 1 exits and the PID namespace is
+reaped, and waitid(P_NSEXEC) reads init's exit status without consuming
+it. Dedicated LSM hooks (wired into Landlock and BPF LSM) mediate
+allocation, namespace sharing, process entry, and signaling.
+
+Experimental userspace support with runtime fallback on older kernels is
+maintained for systemd [2], bubblewrap [3], and podman [4], integrated end
+to end in linux-tpmdd-test [5].
+
+[2] https://github.com/jarkkojs/systemd/commits/nsexec
+[3] https://github.com/jarkkojs/bubblewrap/commits/nsexec
+[4] https://github.com/jarkkojs/podman/commits/nsexec
+[5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+
+CHANGES
+=======
+
+v9:
+- The main theme is the refactorization of userland_open() into nsexec()
+  and rewriting the cover letter to be focused on execution rather than
+  data structures, as latter should be only consequence of the former.
+- Rewrite the kselftest as a seed-replayable model-based fuzzer.
+- Rename userland to nsexec across syscalls, ioctls, clone3(), waitid(),
+  fsconfig(), LSM hooks, documentation, selftests, and MAINTAINERS.
+- Rename USERLAND_KILL_ON_CLOSE to NSEXEC_AUTOKILL and drop
+  USERLAND_CLOEXEC in favor of unconditional O_CLOEXEC on nsexec_open().
+- Recheck CAP_SYS_ADMIN on fc->user_ns after ->set_nsexec(), gate
+  FSCONFIG_SET_NSEXEC on CONFIG_NSEXEC, preserve proc and mqueue
+  namespaces on FS_CONTEXT_FOR_RECONFIGURE, and validate proc gid= against
+  fc->user_ns via fsparam_gid().
+- NOTE: Despite the patch set size grows, the feature size does not,
+  which is about 2400 lines added and 260 removed. This patch set is
+  dominated by the Python test suite (for a good reason).
+
+v8:
+- Pass MOVE_MOUNT_* flags to security_move_mount(), mediate
+  MOVE_MOUNT_CLONE as MS_BIND | MS_REC in AppArmor, and enforce Landlock
+  namespace restrictions on userland entry and sharing (Sashiko).
+- Move USERLAND_ALL_FLAGS out of uAPI, rename USERLAND_CLOSE_ON_EXEC to
+  USERLAND_CLOEXEC, drop unused userland_copy(), userland_exit(), and
+  fsconfig_set_userland() code, and reset exec_state->dumpable whenever
+  exec_state->user_ns originates outside the target user namespace
+  (Sashiko, Askar Safin).
+- Fix sys_userns_set_idmap() kernel-doc range syntax and document
+  CLONE_INTO_USERLAND pre-execve() ptrace_may_access() isolation
+  (Sashiko, Askar Safin).
+- Route unshare() and setns() via ctypes for Python 3.9 compatibility,
+  isolate /tmp mount propagation when running as root, and derive the
+  E2BIG buffer size from SC_PAGE_SIZE in selftests/userland (Sashiko).
+
+v7:
+- Move userland_copy() outside tasklist_lock, loop in userland_waitid()
+  across bootstrap retries, defer fsmount() may_mount() on
+  userland_bound contexts, and clean up mount/idmap helpers (Sashiko).
+- Move userland.rst prose into modular kernel-doc comments, document
+  ->set_userland() in mount_api.rst, and harden selftests/userland for
+  x32/i386, CONFIG_TIME_NS=n, and SOCK_SEQPACKET fd passing (Sashiko).
+
+v6:
+- Rename rootns to userland, replace ROOTNS_WAIT and ROOTNS_KILL ioctls
+  with waitid(P_USERLAND) and pidfd_send_signal(), and add
+  USERLAND_SHARE_NSFD plus security_userland_share().
+- Gate FSCONFIG_SET_USERLAND on FS_USERLAND_MOUNT, pass
+  USERNS_SETGROUPS_ALLOWED via syscall flags, bound userns_set_idmap()
+  size to PAGE_SIZE, and tighten mount and pidns checks (Sashiko).
+
+v5:
+- Split standalone fd-based user and mount namespace setup ahead of core
+  control object patches, and add userns_set_idmap() (Andy Lutomirski)
+  plus MOVE_MOUNT_CLONE.
+
+v4:
+- Consolidate control syscalls into an anonymous-inode fd, add LSM hooks
+  and bpf_lsm wiring, disallow CLONE_VM, and rewrite kselftests in
+  Python (Sashiko).
+
+v3:
+- Replace MOVE_MOUNT_T_ROOTNS_ROOT with MOVE_MOUNT_T_MNTNS, add
+  GET_NSFD ioctl, and support unprivileged FSCONFIG_SET_ROOTNS mount
+  configuration (Andy Lutomirski, Sashiko).
+
+v2:
+- Rely on user_namespace ownership for setns() isolation and replace
+  rootns_enter() with clone3() entry (Andy Lutomirski).
+
+VERSIONS
+========
+
+v8: https://lore.kernel.org/linux-fsdevel/20261128235808.2369970-1-jarkko@kernel.org/
+v7: https://lore.kernel.org/linux-fsdevel/20261122193539.3334213-1-jarkko@kernel.org/
+v6: https://lore.kernel.org/linux-fsdevel/20261122011809.2667684-1-jarkko@kernel.org/
+v5: https://lore.kernel.org/linux-fsdevel/20261121000844.1863324-1-jarkko@kernel.org/
+v4: https://lore.kernel.org/linux-fsdevel/20261119224312.1037966-1-jarkko@kernel.org/
+v3: https://lore.kernel.org/linux-fsdevel/20261118193539.240065-1-jarkko@kernel.org/
+v2: https://lore.kernel.org/linux-fsdevel/20261117231352.3816603-1-jarkko@kernel.org/
+v1: https://lore.kernel.org/linux-fsdevel/20261117050841.3289652-1-jarkko@kernel.org/
+
+Cc: bpf@vger.kernel.org
+Cc: containers@lists.linux.dev
+Cc: linux-api@vger.kernel.org
+Cc: linux-arch@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Aleksa Sarai <aleksa@amutable.com>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ben Segall <bsegall@google.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Emil Tsalapatis <emil@etsalapatis.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Giuseppe Scrivano <giuseppe@scrivano.org>
+Cc: "Günther Noack" <gnoack@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jeff Layton <jlayton@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Johansen <john.johansen@canonical.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: KP Singh <kpsingh@kernel.org>
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Lennart Poettering <lennart@poettering.net>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>
+Cc: Matt Bobrowski <matt@bobrowski.net>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: "Mickaël Salaün" <mic@digikod.net>
+Cc: Mickaël Salaün <mic@digikod.net>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Neal Gompa <neal@gompa.dev>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Serge Hallyn <sergeh@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Song Liu <song@kernel.org>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yonghong Song <yonghong.song@linux.dev>
+Cc: Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+
+Jarkko Sakkinen (29):
+  userns: Factor out idmap validation and commit helpers
+  userns: Add userns_set_idmap() system call
+  arch: Wire up userns_set_idmap() system call
+  mount: Add mnt_ns_get_root()
+  mount: Enforce mount_too_revealing() for foreign mntns
+  mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+  security: Pass flags to security_move_mount()
+  mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+  apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+  userns: Factor out install_user_ns_cred()
+  nsproxy: Expose create_new_namespaces()
+  nsexec: Add core infrastructure
+  nsexec: Track init lifecycle via copy_process() and pid_namespace
+  nsexec: Add nsexec_open() system call
+  nsexec: Add NSEXEC_GET_NSFD ioctl
+  nsexec: Add NSEXEC_SHARE_NSFD ioctl
+  exit: Support P_NSEXEC in waitid()
+  signal: Support nsexec fds in pidfd_send_signal()
+  fork: Support CLONE_INTO_NSEXEC in clone3()
+  fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
+  proc: Implement ->set_nsexec() fs_context operation
+  ipc/mqueue: Implement ->set_nsexec() fs_context operation
+  security: Add nsexec LSM hooks
+  landlock: Enforce namespace use restrictions on nsexec
+  bpf: Register nsexec LSM hooks
+  arch: Wire up nsexec_open() system call
+  docs: Document nsexec uAPI
+  selftests/nsexec: Add nsexec test suite
+  MAINTAINERS: Add entry for NSEXEC
+
+ Documentation/filesystems/mount_api.rst       |   35 +-
+ Documentation/userspace-api/index.rst         |    1 +
+ .../userspace-api/ioctl/ioctl-number.rst      |    1 +
+ Documentation/userspace-api/nsexec.rst        |   77 +
+ MAINTAINERS                                   |   11 +
+ arch/alpha/kernel/syscalls/syscall.tbl        |    2 +
+ arch/arm/tools/syscall.tbl                    |    2 +
+ arch/arm64/tools/syscall_32.tbl               |    2 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |    2 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |    2 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |    2 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |    2 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |    2 +
+ arch/s390/kernel/syscalls/syscall.tbl         |    2 +
+ arch/sh/kernel/syscalls/syscall.tbl           |    2 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |    2 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |    2 +
+ fs/devpts/inode.c                             |    8 +-
+ fs/filesystems.c                              |   15 +
+ fs/fs_context.c                               |   21 +-
+ fs/fsopen.c                                   |  131 +-
+ fs/internal.h                                 |    7 +-
+ fs/namespace.c                                |  376 ++-
+ fs/pnode.c                                    |    7 +-
+ fs/pnode.h                                    |    3 +-
+ fs/proc/root.c                                |   61 +-
+ fs/ramfs/inode.c                              |    2 +-
+ include/linux/cred.h                          |    4 +-
+ include/linux/fs.h                            |    1 +
+ include/linux/fs_context.h                    |    6 +
+ include/linux/lsm_hook_defs.h                 |   10 +-
+ include/linux/lsm_hooks.h                     |    3 +
+ include/linux/mnt_namespace.h                 |    2 +
+ include/linux/nsexec.h                        |  136 +
+ include/linux/nsfs.h                          |    1 +
+ include/linux/nsproxy.h                       |    8 +-
+ include/linux/pid_namespace.h                 |    4 +
+ include/linux/sched/task.h                    |    6 +
+ include/linux/security.h                      |   43 +-
+ include/linux/syscalls.h                      |    5 +
+ include/linux/user_namespace.h                |    9 +-
+ include/uapi/asm-generic/unistd.h             |   10 +-
+ include/uapi/linux/mount.h                    |    5 +-
+ include/uapi/linux/nsexec.h                   |   55 +
+ include/uapi/linux/nsfs.h                     |   46 +
+ include/uapi/linux/sched.h                    |    5 +
+ include/uapi/linux/wait.h                     |    1 +
+ init/Kconfig                                  |   10 +
+ ipc/mqueue.c                                  |   28 +-
+ kernel/Makefile                               |    2 +
+ kernel/bpf/bpf_lsm.c                          |   11 +
+ kernel/cred.c                                 |   20 +-
+ kernel/exit.c                                 |    4 +
+ kernel/fork.c                                 |   85 +-
+ kernel/nsexec.c                               |  760 +++++
+ kernel/nsproxy.c                              |   15 +-
+ kernel/pid_namespace.c                        |    2 +
+ kernel/signal.c                               |    4 +
+ kernel/sys_ni.c                               |    4 +
+ kernel/user_namespace.c                       |  459 ++-
+ mm/shmem.c                                    |    5 +-
+ scripts/syscall.tbl                           |    2 +
+ security/apparmor/include/mount.h             |    2 +-
+ security/apparmor/include/path.h              |    1 +
+ security/apparmor/lsm.c                       |    4 +-
+ security/apparmor/mount.c                     |   50 +-
+ security/apparmor/path.c                      |    6 +-
+ security/apparmor/policy_unpack.c             |    6 +-
+ security/landlock/fs.c                        |    3 +-
+ security/landlock/ns.c                        |   63 +-
+ security/lsm_init.c                           |    6 +
+ security/security.c                           |   79 +-
+ security/selinux/hooks.c                      |    2 +-
+ tools/include/uapi/asm-generic/unistd.h       |   10 +-
+ .../perf/arch/arm/entry/syscalls/syscall.tbl  |    2 +
+ .../arch/mips/entry/syscalls/syscall_n64.tbl  |    2 +
+ .../arch/powerpc/entry/syscalls/syscall.tbl   |    2 +
+ .../perf/arch/s390/entry/syscalls/syscall.tbl |    2 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl |    2 +
+ .../arch/sparc/entry/syscalls/syscall.tbl     |    2 +
+ .../arch/x86/entry/syscalls/syscall_32.tbl    |    2 +
+ .../arch/x86/entry/syscalls/syscall_64.tbl    |    2 +
+ .../arch/xtensa/entry/syscalls/syscall.tbl    |    2 +
+ tools/scripts/syscall.tbl                     |    2 +
+ tools/testing/selftests/Makefile              |    1 +
+ tools/testing/selftests/nsexec/Makefile       |    7 +
+ tools/testing/selftests/nsexec/cells.py       | 1560 +++++++++
+ tools/testing/selftests/nsexec/config         |   13 +
+ tools/testing/selftests/nsexec/machine.py     |  333 ++
+ tools/testing/selftests/nsexec/oracle.py      |  386 +++
+ tools/testing/selftests/nsexec/selftest.py    | 2887 +++++++++++++++++
+ tools/testing/selftests/nsexec/settings       |    1 +
+ tools/testing/selftests/nsexec/test_smoke.sh  |   11 +
+ 97 files changed, 7745 insertions(+), 265 deletions(-)
+ create mode 100644 Documentation/userspace-api/nsexec.rst
+ create mode 100644 include/linux/nsexec.h
+ create mode 100644 include/uapi/linux/nsexec.h
+ create mode 100644 kernel/nsexec.c
+ create mode 100644 tools/testing/selftests/nsexec/Makefile
+ create mode 100644 tools/testing/selftests/nsexec/cells.py
+ create mode 100644 tools/testing/selftests/nsexec/config
+ create mode 100644 tools/testing/selftests/nsexec/machine.py
+ create mode 100644 tools/testing/selftests/nsexec/oracle.py
+ create mode 100755 tools/testing/selftests/nsexec/selftest.py
+ create mode 100644 tools/testing/selftests/nsexec/settings
+ create mode 100755 tools/testing/selftests/nsexec/test_smoke.sh
 
 
-On 11/28/26 10:19, Jinjie Ruan wrote:
-> 
-> 
-> 在 2026/11/27 17:07, Wandun Chen 写道:
->> From: Wandun Chen <chenwandun@lixiang.com>
->>
->> arm64, loongarch and riscv open-code the same memblock walk in
->> arch_get_system_nr_ranges() and arch_crash_populate_cmem(). Move it into
->> the __weak defaults in kernel/crash_core.c and delete the arch copies.
-> 
-> The code looks good, but shouldn't the commit message also mention x86
-> and loongarch? Loongarch does not implement crash CMA reservation, so
-> crashk_cma_cnt is 0. x86 has its own arch hook implementation, so the
-> __weak implementation will be overridden by the arch implementation.
-
-Will update commit message in next version.
-
-Thanks,
-Wandun
-
-
-> 
-> otherwise, LGTM
-> Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> 
-> Best regards,
-> Jinjie
-> 
->>
->> No functional change.
->>
->> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
->> Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
->> Acked-by: Baoquan He <baoquan.he@linux.dev>
->> ---
->>  arch/arm64/kernel/machine_kexec_file.c     | 29 ----------------------
->>  arch/loongarch/kernel/machine_kexec_file.c | 27 --------------------
->>  arch/riscv/kernel/machine_kexec_file.c     | 26 -------------------
->>  kernel/crash_core.c                        | 27 ++++++++++++++++++++
->>  4 files changed, 27 insertions(+), 82 deletions(-)
->>
->> diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
->> index 14f453dd0946..18695f01043c 100644
->> --- a/arch/arm64/kernel/machine_kexec_file.c
->> +++ b/arch/arm64/kernel/machine_kexec_file.c
->> @@ -14,7 +14,6 @@
->>  #include <linux/kernel.h>
->>  #include <linux/kexec.h>
->>  #include <linux/libfdt.h>
->> -#include <linux/memblock.h>
->>  #include <linux/of.h>
->>  #include <linux/of_fdt.h>
->>  #include <linux/slab.h>
->> @@ -39,34 +38,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
->>  	return kexec_image_post_load_cleanup_default(image);
->>  }
->>  
->> -#ifdef CONFIG_CRASH_DUMP
->> -unsigned int arch_get_system_nr_ranges(void)
->> -{
->> -	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* for exclusion of crashkernel region */
->> -	phys_addr_t start, end;
->> -	u64 i;
->> -
->> -	for_each_mem_range(i, &start, &end)
->> -		nr_ranges++;
->> -
->> -	return nr_ranges;
->> -}
->> -
->> -int arch_crash_populate_cmem(struct crash_mem *cmem)
->> -{
->> -	phys_addr_t start, end;
->> -	u64 i;
->> -
->> -	for_each_mem_range(i, &start, &end) {
->> -		cmem->ranges[cmem->nr_ranges].start = start;
->> -		cmem->ranges[cmem->nr_ranges].end = end - 1;
->> -		cmem->nr_ranges++;
->> -	}
->> -
->> -	return 0;
->> -}
->> -#endif
->> -
->>  /*
->>   * Tries to add the initrd and DTB to the image. If it is not possible to find
->>   * valid locations, this function will undo changes to the image and return non
->> diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/kernel/machine_kexec_file.c
->> index 0fe60907b97f..bef459287683 100644
->> --- a/arch/loongarch/kernel/machine_kexec_file.c
->> +++ b/arch/loongarch/kernel/machine_kexec_file.c
->> @@ -13,7 +13,6 @@
->>  #include <linux/ioport.h>
->>  #include <linux/kernel.h>
->>  #include <linux/kexec.h>
->> -#include <linux/memblock.h>
->>  #include <linux/slab.h>
->>  #include <linux/string.h>
->>  #include <linux/types.h>
->> @@ -56,32 +55,6 @@ static void cmdline_add_initrd(struct kimage *image, unsigned long *cmdline_tmpl
->>  }
->>  
->>  #ifdef CONFIG_CRASH_DUMP
->> -unsigned int arch_get_system_nr_ranges(void)
->> -{
->> -	int nr_ranges = 2; /* for exclusion of crashkernel region */
->> -	phys_addr_t start, end;
->> -	uint64_t i;
->> -
->> -	for_each_mem_range(i, &start, &end)
->> -		nr_ranges++;
->> -
->> -	return nr_ranges;
->> -}
->> -
->> -int arch_crash_populate_cmem(struct crash_mem *cmem)
->> -{
->> -	phys_addr_t start, end;
->> -	uint64_t i;
->> -
->> -	for_each_mem_range(i, &start, &end) {
->> -		cmem->ranges[cmem->nr_ranges].start = start;
->> -		cmem->ranges[cmem->nr_ranges].end = end - 1;
->> -		cmem->nr_ranges++;
->> -	}
->> -
->> -	return 0;
->> -}
->> -
->>  /*
->>   * Add the "mem=size@start" command line parameter to command line, indicating the
->>   * memory region the new kernel can use to boot into.
->> diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/machine_kexec_file.c
->> index dad7f02365d3..fdc6695e8588 100644
->> --- a/arch/riscv/kernel/machine_kexec_file.c
->> +++ b/arch/riscv/kernel/machine_kexec_file.c
->> @@ -37,32 +37,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
->>  }
->>  
->>  #ifdef CONFIG_CRASH_DUMP
->> -unsigned int arch_get_system_nr_ranges(void)
->> -{
->> -	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* For exclusion of crashkernel region */
->> -	phys_addr_t start, end;
->> -	u64 i;
->> -
->> -	for_each_mem_range(i, &start, &end)
->> -		nr_ranges++;
->> -
->> -	return nr_ranges;
->> -}
->> -
->> -int arch_crash_populate_cmem(struct crash_mem *cmem)
->> -{
->> -	phys_addr_t start, end;
->> -	u64 i;
->> -
->> -	for_each_mem_range(i, &start, &end) {
->> -		cmem->ranges[cmem->nr_ranges].start = start;
->> -		cmem->ranges[cmem->nr_ranges].end = end - 1;
->> -		cmem->nr_ranges++;
->> -	}
->> -
->> -	return 0;
->> -}
->> -
->>  static char *setup_kdump_cmdline(struct kimage *image, char *cmdline,
->>  				 unsigned long cmdline_len)
->>  {
->> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
->> index d0bd2d0cf899..faa0f22dbb41 100644
->> --- a/kernel/crash_core.c
->> +++ b/kernel/crash_core.c
->> @@ -281,8 +281,35 @@ static struct crash_mem *alloc_cmem(unsigned int nr_ranges)
->>  	return cmem;
->>  }
->>  
->> +#ifdef CONFIG_ARCH_KEEP_MEMBLOCK
->> +unsigned int __weak arch_get_system_nr_ranges(void)
->> +{
->> +	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* crashk_res + crashk_low_res, +CMA splits */
->> +	phys_addr_t start, end;
->> +	u64 i;
->> +
->> +	for_each_mem_range(i, &start, &end)
->> +		nr_ranges++;
->> +	return nr_ranges;
->> +}
->> +
->> +int __weak arch_crash_populate_cmem(struct crash_mem *cmem)
->> +{
->> +	phys_addr_t start, end;
->> +	u64 i;
->> +
->> +	for_each_mem_range(i, &start, &end) {
->> +		cmem->ranges[cmem->nr_ranges].start = start;
->> +		cmem->ranges[cmem->nr_ranges].end = end - 1;
->> +		cmem->nr_ranges++;
->> +	}
->> +	return 0;
->> +}
->> +#else
->>  unsigned int __weak arch_get_system_nr_ranges(void) { return 0; }
->>  int __weak arch_crash_populate_cmem(struct crash_mem *cmem) { return -1; }
->> +#endif
->> +
->>  int __weak arch_crash_exclude_ranges(struct crash_mem *cmem) { return 0; }
->>  
->>  int __weak arch_crash_exclude_mem_range(struct crash_mem **mem,
-> 
+base-commit: fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a
+--
+2.47.3
 
 
