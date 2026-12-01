@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36E2E606A32A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79824606A684
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FP91WoVu
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIHLymRa
 Received: by kanga.kvack.org (Postfix)
-	id 4B1BD6B05B4; Tue,  1 Dec 2026 02:48:27 -0500 (EST)
+	id 9BA9D6B05B5; Tue,  1 Dec 2026 02:48:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4882D6B05B5; Tue,  1 Dec 2026 02:48:27 -0500 (EST)
+	id 96AD56B05B6; Tue,  1 Dec 2026 02:48:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 39F756B05B6; Tue,  1 Dec 2026 02:48:27 -0500 (EST)
+	id 882CC6B05B7; Tue,  1 Dec 2026 02:48:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B7F156B05B4
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:48:26 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4C6AD160D8B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:48:26 +0000 (UTC)
-X-FDA: 85494636612.10.22D3BDA
-Received: from mta0.migadu.com (out-111.mta0.migadu.com [91.218.175.111])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 2F45C80007
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:48:23 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FP91WoVu;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 6C6926B05B5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:48:50 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6B4EFA0D9E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:48:49 +0000 (UTC)
+X-FDA: 85494637578.07.B775EB1
+Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 615FA2000B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:48:47 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=SIHLymRa;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf02.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.111 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
+	spf=pass (imf03.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.6 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796111304;
-	b=UNyJvYpoPaF9mLhSncEZljTO/xvBquxJGlik4KBiYn3ZIRr7PtM6E8SLclSHlyrKMbc+V9
-	enpQwXI4kukxNXAoIgO6ALFbnnGLribauMnZUVoszFkft/ECwPa0PzosrayWNxux6KbCNc
-	dO2BfzLpibc681qrRUzyzjCZFSkvlGA=
+	t=1796111327;
+	b=ey5r1r1q7mZ+3w3rT44BqfIR1axAlT+9FwqcCgGrqPCGk7NEHNwbNG/L6O84mxS9g7lCm5
+	3tMiS5fOZoqdhyZhGzX0gL/VtSknUpVgtwmHCZMTep6Ol+6UJzef76T5WWMKG9GXXZJl9E
+	LJwJfzackRdtlCILjkbSQHVjj1WUpf4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796111304;
+	s=arc-20220608; t=1796111327;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4Nvif/zy8nXwMzdlXpzWNmPVYu5po1CWs69prlB54yA=;
-	b=b3PYfiih0VJXx5mVBGIlVbxMCPaXQPQTs30QHDp9cu5aIJ01ZudMCGXinO05zIoFd3NjzF
-	DoAKDAcPrdnSmVoSo8Gn7ziv2weou2rJJ0Hqz6kx43hVw00acLn+JEgrji9PgxkpulUZMo
-	NEEMNkrfWcTeB/MXQ/zswKXw2rrYNLA=
+	bh=GJQUKZ0KsUAMn81FgR5SdcjPuYB5Uete1XWuNgb+EMg=;
+	b=KYIfzg8KX3ZnBgL6QU7232m8+OYjdnhcLxdCkjs5CHVivvzc9m4dsIW4eAhRKb0s23xwQU
+	N3pLkPSLhzO4P7udxThzjtJ14ShLZwY8I+rLMLngxDWj1HIHqVuLxO2GNK+e/U/uOTNFt3
+	+vZg/pzyY7HD0w/LYmYhei7IJkj/XVc=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FP91WoVu;
+	imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=SIHLymRa;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf02.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.111 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
+	spf=pass (imf03.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.6 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=mpVQuChkSuXh+ZwlF2xIGNECJvmjaO61XAtxHhPKcik=;
+DKIM-Signature: a=rsa-sha256; bh=IBoXhLZLou5CXbSLSRUStwGZbKAr5A3j5W6DqHnnLKo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796111299; v=1; x=1796716099;
- b=FP91WoVu8PYnHhxoYvStfMwL9Pg6BaxxVFOXSPv91wD4Q22JBvYwJsEvaR+RzdySOSUu7F8g
- c7MqaPLmFv05tm1vVduHMUBFINf6JPK1vB4NhaK94cyOpEx1QPaBpCT4+rmY7G1Wb2XYBnIrOyg
- ydZXdryEZ3cPPJf1Y8JP/GlI=
+ t=1796111326; v=1; x=1796716126;
+ b=SIHLymRaPyg/JfIlMb7/KHvIDZbJF9udfLP6clrreVhNv9uT9CZGWGar/wDAyIGSBMpqhKYL
+ UESmsJn9zL6rBpWzYlnB8n8KgncvFXY7LHRqGRTsc5VtYwwriABjld9+PgBEo5wJEMDDXLLj24q
+ +aOkHR5xipIjHBAymyQRmleQ=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id cdc97c29fbcdc953;
-	Tue, 01 Dec 2026 07:48:19 +0000
-X-Mizu-Trace-ID: cdc97c29fbcdc953
+Received: by mta12.migadu.com with ESMTPS id 5b8d99fe04647a5b;
+	Tue, 01 Dec 2026 07:48:46 +0000
+X-Mizu-Trace-ID: 5b8d99fe04647a5b
 X-Migadu-Flow: FLOW_OUT
 From: xu.xin@linux.dev
 To: xu.xin@linux.dev
@@ -67,27 +67,27 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: [PATCH v5 2/3] selftests/mm: fix false-positive and racy KSM fork test
-Date: Tue,  1 Dec 2026 15:48:05 +0800
-Message-Id: <20261201074805.540729-1-xu.xin@linux.dev>
+Subject: [PATCH v5 3/3] selftests/mm: verify ksm_zero_pages is not inherited on fork
+Date: Tue,  1 Dec 2026 15:48:31 +0800
+Message-Id: <20261201074831.541094-1-xu.xin@linux.dev>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201074524.539495-1-xu.xin@linux.dev>
 References: <20261201074524.539495-1-xu.xin@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pqjq1f1611jh86y416fe71t5yb35syq6
-X-Rspamd-Queue-Id: 2F45C80007
+X-Stat-Signature: whp574u161posoisbsjyjo6f375eq4yy
+X-Rspamd-Queue-Id: 615FA2000B
 X-Rspam-User:
 X-Rspamd-Server: rspam05
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796111303-542714
-X-HE-Meta: U2FsdGVkX1+JV61ECdTzJYFpTtkA3ZT+B1SQxt4MNnpuMsIycUKk55xgDVDmxUKygka5aTCgfLc1fmAjMNfWYOJsv2nN5erPXAoR6pO0pcxLWUP4sur6lgY+MQKbShrMED3g4vtZOAe75Hv80J8HYbQ6bfYipIbRARIefsmGFGI+rIUCsPSN/WtaVoE8QvUFIXVLoIB0SunThhwuQTcBEHkj96v4eEe+xPem2xO8px6FFKXoU+KuNPjNlCHyyPxmENxERbV5w0Y5vi3Lz5rw93HauVnJFjbLMI2Z1sF8C8r3pfydWh1B0njzKCVO9ck78DYKkf2RoL8XZonn7hLBs5K7ad9iyN9PwHoEX2s/3mDYI6RgJPuceWnUwMG19ulM7dozjrIaODML0twwXHpk1h4KNPsYHm9OHi0KtFIa/KYez/quIuZuOyDz+XNRedV+0g32hY9ja6cxaPRwuuevKmzuzUyS/qOVC+iHFBPpAxj2AP9i5AjFbHso7fX4rwrnKOyBbEawk6vpTcLqwaBBMFg8hw6nPJMvQRNDFRp3nPnZEkqCW8wP0SgcVwHFed+cFhbyq9VyhL18YaR0P+kXHPeSj7fD20Xcp21Ptb6xqPAPUijBvoMyuG5Q7CDWXY1gRnFDavuAAUd/zIBKhvHrLF/fawLO6RznmZlppdAZONBGlZYzfCAu8LGLqCv2OD5eAxJPwA+POe8fQV7HT0p5PJDNvT12wJzWUcqC1N3LK2+Tx2po1KgX1XDYiXTTNkRwt072zPenkIRXpN4DavGf3Vc8Of2iZ++GbzN/KP+a2OXrda5X0zp72F0X18q4zrcfbq2hu7FyOMrqXVf2/7JBtcZ2ONUWgApO3s7emsmB04kkOiqd83VAEdHEUryjsoNXy30bbe5rm0xBGZPIYf7+AnwwHUbFVdBemwKcDT23QwaI8HV6J+/a/4+opon2kl4F0aLW519j6p9+Auc0rZ1
- BSMLL7TV
- t//8++I55+5oEM2akPD4+VqO1j3tsNVUezwu+sLjidep13Gwzgvn6ROknBDOd9fhQJ20W8P80zOGD5LrCC9DgVoaRk9WBBjbUQMFsPfR+G68ASF7v/dJaAgNJa9hTgufLwDnUVNSigSnp98NaFV1I8ZxxTjDG53Kg29maB3O/Ghsa4oDg6aoXdSF1zamq+MSO62PWJn4ydHNint4QkQzyyAdL2kdjWLoj7uuuiTZ7h03sQhRvnlHG5ezIWZyq/LBwxTz5qAONSlNbevClEWdAzux+Fy+YyNbgF4pVvwCbJmRQ6LLs+z8nk4oxDDEPiRWRaN0fw1DVF3tVSK78cOjijUBFz89VuZfBo/7IrqmdOURTaX2sd/1LJqyRQl8hpsCXtRtn2arlzi9YLv28ywkyqjtDlg0EVN/pYEbeuXQrLHQU8FnTsbnvbEOeYWWpPZLhpoz/LAal/bVJ0+w=
+X-HE-Tag: 1796111327-800980
+X-HE-Meta: U2FsdGVkX19Dv5SkPLjNJQ8sdugeU0iagZuU9Jch0F5qgybcrLFchrfkBB4C2SSNI7fqlTFA7OoPyUwxIdU3sTMKEIHgjzRp7ZeMw3rl+RnKRdRF+ub+zzjbzgKwW7u7oAQFhlZ1bRyNGKF6gYL7C6c9Ahs2YJ+/Daggm8xbSw4YemVTV8uuji5KLyQ9EctzvKr5LuDrGISevGlu8+CIH7VWkKrMFAhS/dVp0/L5Vrf7xW8q//vjW5gqyC2ArH13KWxh2Jcinz+Ue0v0CbsbRgIVM66ISTx6SxQli1mncApfQaPxSq3t+Hx7G8mNMiM2/LbU6oD24GxLKAbZeE4+lPnoQDKv6GeWhnyCXMZN+dMmIfcKbPYQftoJJ8CQG0ypAi7+mQ9MYp3/0co4v6F97VgGj4FGPyIp4CyVknuPA0jRbK+GW2fRurjjqNfB8+BvhmwwcbHfqgvI995pzUFbLtCMQvdu+cUwX0SimWDoXCpewBXauSnXztRQdCqUA/pUlpqDau9kliC+PVFqGNrsNQuqOKwQM66CniEluZyRHbagkD0rBzUrR2wNxyNNIfVJ73udTYf0iR3cHU9xGZ6SlcnZfLyIUo1zva8+IiPM7UUIvecEmglr0AAx3I9C/fqFvvJBY4YqXoStQaPtEB4zM/1ePSyFqESau/HglSWbpebdwpFAHsFDWKecYG+XNIQzjwLzlBw/lb/MXqY+YWSkrscsHL2DWQ4logFUCb7A2azNef49SQ9fxOZA0mpKgnAiljM9S16u+SMu1b27t9Rc4a0FgWhYOzB6ObOo/V9KazYkJz5l0nbZn8F70vTy/xljsWzkL21tR5Q+y4FK5TqELYdQOhJOQYbVT37F2FNBBvhwKheIFl5N2CRdrm+2Fyan4b72WRtS4DXkhYaq/EUYhIZo9WB9sBXYc55GupjbUyG33+ahLd6dAswORTH358Qbx62PEYDQfxLTiWpsI8V
+ 1Oao5aXo
+ q+kFrG8WQD0nfSQJjcFyfj5/Q40t9mM6AAE+q5xdwt8Nx5UhAhRLzeQ0jAno8FPq+TxS6T+nHPTS+ljnU7Cq0va8WJ+Q99EPW+ecLBe9Hr6TuPBWVvsHIdrW+01YAc6yrZjdTQ9DzYun+upGjewCggKbpugnsD23SnNi6COzIdSLkH2MXxyfGluN8bE6rEgjo9z5UC8R6B3eUI+3jtSY8Lqi8uB95jJ3DFBgbucjDamCzLe9+nUWKyJoKLjhT1vsBV04aLmXEcQRFY90pWB8tN1IW8litF35yjPX14QFPnkiewN9h/uN+4Sik84e4knmBSwLlIyWzqsd8MLA+7K36gcn4/DBMaS5lMb8nsSJ4fx1E1Z90lvcAXVo4Ch52H33Ho40klf/bYsrw9WWeYMdTC392VD5zdri5gmwWokRwkpbmmUI2w29ScDEjkVI6IwxwIODwe5FcSsrCDDbVHbeAMzWtXls5DXvqhUCHMyZZNksMvbUoAhLy3sQjMGMO+eCf2XyeIpN1hjNprpHWo5CFKe6GEQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,96 +98,107 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Xu Xin (vivo)" <xu.xin@linux.dev>
 
-Currently, test_fork_ksm_merging_page_count() passes wrongly even if
-fork() fails to reset mm->ksm_merging_pages, because the child process
-calls init_global_file_handles() -> ksm_stop(), which unmerges all KSM
-pages across the system before reading its counters.
+Extend test_fork_ksm_merging_page_count() to enable use_zero_pages and
+merge zero pages alongside non-zero pages before fork(), verifying that
+neither ksm_merging_pages nor ksm_zero_pages is inherited by the child.
 
-Fix three issues in test_fork_ksm_merging_page_count():
-
-- Drop init_global_file_handles() in the child process so it does not
-  call ksm_stop() and mutate global KSM sysfs state (unmerging all KSM
-  pages across the system) before reading its counters.
-
-- Use '!!' in exit(!!ksm_get_self_merging_pages()) to avoid 8-bit exit
-  status truncation (e.g., 512 pages on 4 KiB systems truncating to 0).
-
-- Introduce ksm_pause() to pause ksmd (write "0" to /sys/kernel/mm/ksm/run)
-  before fork(), preventing ksmd from scanning the child and incrementing
-  its counter before it is read.
-
-Fixes: 08ff89b5659d ("selftests/mm: add fork inheritance test for ksm_merging_pages counter")
 Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-Changes in v5:
-- Add Fixes tag (suggested by Sashiko-bot)
-
- .../testing/selftests/mm/ksm_functional_tests.c  |  8 ++++++--
- tools/testing/selftests/mm/vm_util.c             | 16 ++++++++++++++++
- tools/testing/selftests/mm/vm_util.h             |  1 +
- 3 files changed, 23 insertions(+), 2 deletions(-)
+ .../selftests/mm/ksm_functional_tests.c       | 44 +++++++++++++++----
+ 1 file changed, 35 insertions(+), 9 deletions(-)
 
 diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index 135191f99962..b871d5656688 100644
+index b871d5656688..7aadce09e6c7 100644
 --- a/tools/testing/selftests/mm/ksm_functional_tests.c
 +++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -668,10 +668,14 @@ static void test_fork_ksm_merging_page_count(void)
+@@ -655,27 +655,51 @@ static void test_prot_none(void)
+ 	munmap(map, size);
+ }
+ 
+-static void test_fork_ksm_merging_page_count(void)
++static void test_fork_ksm_counters(void)
+ {
++	char *zero_map = MAP_FAILED, *map = MAP_FAILED;
+ 	const unsigned int size = 2 * MiB;
+-	char *map;
++	long merging_pages, zero_pages;
+ 	pid_t child_pid;
+ 	int status;
+ 
+ 	ksft_print_msg("[RUN] %s\n", __func__);
+ 
++	if (ksm_use_zero_pages() < 0) {
++		ksft_test_result_skip("Enabling use_zero_pages failed\n");
++		return;
++	}
++
+ 	map = mmap_and_merge_range(0xcf, size, PROT_READ | PROT_WRITE, KSM_MERGE_MADVISE);
  	if (map == MAP_FAILED)
  		return;
  
-+	if (ksm_pause() < 0) {
-+		ksft_test_result_fail("Stop ksmd from running failed\n");
++	zero_map = mmap_and_merge_range(0x00, size, PROT_READ | PROT_WRITE, KSM_MERGE_MADVISE);
++	if (zero_map == MAP_FAILED)
++		goto unmap;
++
++	merging_pages = ksm_get_self_merging_pages();
++	zero_pages = ksm_get_self_zero_pages();
++	if (merging_pages < 0 || zero_pages < 0) {
++		ksft_test_result_skip("Reading KSM counters failed\n");
 +		goto unmap;
 +	}
 +
++	if (!merging_pages || !zero_pages) {
++		ksft_test_result_fail("KSM failed to merge pages before fork\n");
++		goto unmap;
++	}
++
+ 	if (ksm_pause() < 0) {
+-		ksft_test_result_fail("Stop ksmd from running failed\n");
++		ksft_test_result_fail("Stopping ksmd from running failed\n");
+ 		goto unmap;
+ 	}
+ 
  	child_pid = fork();
  	if (!child_pid) {
--		init_global_file_handles();
--		exit(ksm_get_self_merging_pages());
-+		exit(!!ksm_get_self_merging_pages());
+-		exit(!!ksm_get_self_merging_pages());
++		merging_pages = ksm_get_self_merging_pages();
++		zero_pages = ksm_get_self_zero_pages();
++		exit(merging_pages != 0 || zero_pages != 0);
  	} else if (child_pid < 0) {
  		ksft_test_result_fail("fork() failed\n");
  		goto unmap;
-diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
-index 4bab0d3b599b..8caf917d9f7c 100644
---- a/tools/testing/selftests/mm/vm_util.c
-+++ b/tools/testing/selftests/mm/vm_util.c
-@@ -1137,6 +1137,22 @@ int ksm_stop(void)
- 	return ret == 1 ? 0 : -EIO;
+@@ -688,15 +712,17 @@ static void test_fork_ksm_merging_page_count(void)
+ 
+ 	status = WEXITSTATUS(status);
+ 	if (status) {
+-		ksft_test_result_fail("ksm_merging_page in child: %d\n", status);
++		ksft_test_result_fail("KSM counters are not zero in child\n");
+ 		goto unmap;
+ 	}
+ 
+-	ksft_test_result_pass("ksm_merging_pages is not inherited after fork\n");
+-
++	ksft_test_result_pass("ksm_merging_pages and ksm_zero_pages are reset after fork\n");
+ unmap:
++	if (zero_map != MAP_FAILED)
++		munmap(zero_map, size);
++	if (map != MAP_FAILED)
++		munmap(map, size);
+ 	ksm_stop();
+-	munmap(map, size);
  }
  
-+int ksm_pause(void)
-+{
-+	int ksm_fd;
-+	ssize_t ret;
-+
-+	ksm_fd = open("/sys/kernel/mm/ksm/run", O_RDWR);
-+	if (ksm_fd < 0)
-+		return -errno;
-+
-+	ret = write(ksm_fd, "0", 1);
-+	close(ksm_fd);
-+	if (ret < 0)
-+		return -errno;
-+	return ret == 1 ? 0 : -EIO;
-+}
-+
- int get_hardware_corrupted_size(unsigned long *val)
- {
- 	unsigned long size;
-diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
-index 8d706f2009fe..21ba6b18c508 100644
---- a/tools/testing/selftests/mm/vm_util.h
-+++ b/tools/testing/selftests/mm/vm_util.h
-@@ -198,6 +198,7 @@ int ksm_set_smart_scan(bool enable);
- int ksm_use_zero_pages(void);
- int ksm_start(void);
- int ksm_stop(void);
-+int ksm_pause(void);
- int get_hardware_corrupted_size(unsigned long *val);
- int unpoison_memory(unsigned long pfn);
+ static void test_merge_aged_pairs(void)
+@@ -842,7 +868,7 @@ int main(int argc, char **argv)
+ 	test_prctl_fork();
+ 	test_prctl_fork_exec();
+ 	test_prctl_unmerge();
+-	test_fork_ksm_merging_page_count();
++	test_fork_ksm_counters();
+ 	test_merge_aged_pairs();
  
+ 	err = ksft_get_fail_cnt();
 -- 
 2.34.1
 
