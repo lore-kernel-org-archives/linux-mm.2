@@ -1,181 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4142606A32E
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F185606A680
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SlhqFMKk
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Erxa++u+
 Received: by kanga.kvack.org (Postfix)
-	id ECAD06B05E6; Tue,  1 Dec 2026 10:06:26 -0500 (EST)
+	id F1BAA6B05D3; Tue,  1 Dec 2026 10:08:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E7B366B05E7; Tue,  1 Dec 2026 10:06:26 -0500 (EST)
+	id ECCC36B05E5; Tue,  1 Dec 2026 10:08:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D427A6B05E8; Tue,  1 Dec 2026 10:06:26 -0500 (EST)
+	id DE19B6B05E8; Tue,  1 Dec 2026 10:08:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9C4D16B05E6
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:06:26 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 299131C48AA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:06:26 +0000 (UTC)
-X-FDA: 85495740372.10.E89B233
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012051.outbound.protection.outlook.com [40.107.200.51])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 2FB12180006
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:06:23 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=SlhqFMKk;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf16.hostedemail.com: domain of ziy@nvidia.com designates 40.107.200.51 as permitted sender) smtp.mailfrom=ziy@nvidia.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796137583;
-	b=Sp/eK39/QKgh8gllTJTRdE6A1nu+liEjJmF4sYQ9zxUs09SfJEWTDyTP/WED+yABiat10p
-	XetE25LPNlyATsdGW9uK4rhX5M18Mj0jHTEWD+elvMCk0QS5ViKoy+/sPQx60vKctVt4Z7
-	eOOlhNiBLG038EuXdAUS7nk/bq2Q1/U=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796137583;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9D63C6B05D3
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:08:12 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id BAA8840EF9
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:08:11 +0000 (UTC)
+X-FDA: 85495744782.26.506D73D
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by imf18.hostedemail.com (Postfix) with ESMTP id E66FF1C0009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:08:09 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Erxa++u+;
+	spf=pass (imf18.hostedemail.com: domain of 32OIOawoKCDkeocjpbcojibjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--jthoughton.bounces.google.com designates 209.85.214.198 as permitted sender) smtp.mailfrom=32OIOawoKCDkeocjpbcojibjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--jthoughton.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796137690;
+	b=G9DzqvYfcTzwjeI0036vUL2TKkbjCJbcq+LPBm6e8aNuIib6zK4ItmAOARhmQbUuiwNE16
+	RXdbcdmqEEMQztw9FOySQn9PSWEyj9tzPSBxvEJwIEpoJcu9ULNF47hqPbzWdrW//4yg0e
+	cqy9+9CwxlqdRW8JCU9i6XCBathH7Q0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796137690;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xUdCEoXO1GHs9R1HkH1+3VedJmswNcQfgfAGxzcnfzs=;
-	b=qV0tsI2a+JyBdzXDoeS/xGAdObpMv+Z5SWtFL3RDXmFkQMSFffklhFe81wsVR6Wx4E/I3z
-	4pwCc9YZWotHJtJv0W3jREssop9tVf3AWlEL72g1QC8HTghWHzxfvXGOhCnX70dtoM/gky
-	S3BJwZ0GUCYbSw0T6tmoFPeva/Wcmjk=
-ARC-Authentication-Results: i=2;
-	imf16.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=SlhqFMKk;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf16.hostedemail.com: domain of ziy@nvidia.com designates 40.107.200.51 as permitted sender) smtp.mailfrom=ziy@nvidia.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uupZmY0gffuaDy/BHs706S9HHjyB7NnNF2xX9N0gDtC1lzQfQK+8mhINFqwmXfp7rEG2NFk0a3ZxHfnzle3r5B6uDIrhrJkd+TC/Ncp0Jd1bCnu2D9tijjtdDAkABHQogXGrmqEWz/QvLr6Ug70l/qNdS28sAX66TM3ZoHN/vkp4YpDYCPTlODQHBNeCXtU+0hrUGNq8ROBpcZC5SAQRvbKqlDHC9Kckdu22Ksj1TYYwtjZ3bx588PzGv5W9WY88OE7mf0g32VltHxkZaxqgB3XB3+PV+0kVeTl44CCNfnxio2ytaYvepYGcFrNDjYAHsUkzEh978AD/90r3egFRoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xUdCEoXO1GHs9R1HkH1+3VedJmswNcQfgfAGxzcnfzs=;
- b=snTwr1r1OF2svtr2KHWWmV3GMFrk6u99BTWbtNzmRuQmF9n2xtP7DHGHeymMzS3N6/znvUb7LlfkxDcbwtao0O1MbWYWBbikeNXvJvbOPCvbOlkRg0AbdpoXeKfwS6dTtMB5sSPnXmB7OWhxNjZJEt4IghI4uM55FVJXzOYjmuUXG4AYSwqTbbhWkzgXTfJjI01F8vR9vDAvgoiY3PZ0NHYk97vI/So3tH9fIk0ODZUAwsf2mfjvkiCGnXw+fsSnzdS3R3nsZks7EK1q2UKrwq6K+lBBkOqbMdFLNEXGso5j+7q9VIT+CaQaX7qBH3BxCqnO+r1oWzzNnFmR02dBhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xUdCEoXO1GHs9R1HkH1+3VedJmswNcQfgfAGxzcnfzs=;
- b=SlhqFMKkdF+hmes3MfAW627wSl8OnzaqMUs46RSCDu3tmFzFvFxHQZ/SeVycUJjxCOloZxVAW7SDutAEsEGrrVJCx5E8TJW5hQeJRw8yfYFgYK8cs6UOJ25kWxjvrg0I5yKmwNGN12/bFxOsEuuauJ8Y6gjw+Cj3y6dNhm4AoRH1FcrMOaJfQ/xxOwG6EwlndVIvXGH5lqVlUkml76vUadcd8DrDtOSTwV+rPFOzeuxgHT8u/r18RjinLJUPfkCxStJaG/plGP9tgWeIDHDbXmpQkv2kYa8I+lMMEkvumXkqY0qa799XQJmxHq7r6eNhUFoOOKIcpa/uJZPlSPRRTg==
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by DS0PR12MB8018.namprd12.prod.outlook.com (2603:10b6:8:149::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 15:06:14 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 15:06:14 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: David Hildenbrand <david@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, linux-s390@vger.kernel.org,
- Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH for 7.4-rc2+ 4/7] s390/mm: always clear
- _SEGMENT_ENTRY_READ in pmdp_invalidate()
-Date: Tue, 01 Dec 2026 10:06:11 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <6FC6CDE1-3A57-4546-8C1C-6E68352D3499@nvidia.com>
-In-Reply-To: <ecaafbe5-f02f-4dba-8200-c66c26e5710c-agordeev@linux.ibm.com>
-References: <20261015-anon_vma_uaf_fix-v1-0-7b977303b42b@nvidia.com>
- <20261015-anon_vma_uaf_fix-v1-4-7b977303b42b@nvidia.com>
- <0dcaca2f-7669-4b20-9204-68ed13d77ffb-agordeev@linux.ibm.com>
- <6EB52D7C-F253-4698-9A4C-B649E87AC603@nvidia.com>
- <ecaafbe5-f02f-4dba-8200-c66c26e5710c-agordeev@linux.ibm.com>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BN9PR03CA0567.namprd03.prod.outlook.com
- (2603:10b6:408:138::32) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=g6HuuWJXG3L2qdyxrVyieOil30FIQQxHb26Cc0nVy54=;
+	b=gkjtMl9z7lgzhNSOffvjNYmgMn40GgksHbp5HFAzGYgINFl91RUmyRcM7oGD9znHzS7QPY
+	SjwhSKY3guKtYPmyeHQAUxPw9FPO94Hw7q+qlRpY7yjQbXmeCN5iibnUZF7f53Ef4G2+GJ
+	X3/YroEsHV/SxCqU5cJGZnOspB3u8go=
+ARC-Authentication-Results: i=1;
+	imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Erxa++u+;
+	spf=pass (imf18.hostedemail.com: domain of 32OIOawoKCDkeocjpbcojibjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--jthoughton.bounces.google.com designates 209.85.214.198 as permitted sender) smtp.mailfrom=32OIOawoKCDkeocjpbcojibjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--jthoughton.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f05c68629cso86163055ad.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 07:08:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796137688; x=1796742488; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g6HuuWJXG3L2qdyxrVyieOil30FIQQxHb26Cc0nVy54=;
+        b=Erxa++u+SsWupS88CcI8XRwekBGYcJIJPYNTo0S2TMqL0Z0ftLEMr6mRWJdnyL40cT
+         0hBZpWEuDkQZSIzAoId+iNnhEX0VqFfn+Pq2Zs6Ddh/EJm6PjjTHKGcjEmgcf0yba75r
+         Q4OHpbQRLrf2R/JDbohl5lDUZtT9c90YAAzfdjgVBot1qguYmY08YM4uZn1ml/W+14VO
+         bm9xxvpNjFZA2VRLtYlUN3dFnr4/1XqtPSVtS7tZaZB9GWvJr/Jf+VfttScWd9LM6Vd9
+         3OEU84ZhjqVapeFf+HRszYITS/VQDqFjEle1IwM8BTz4mI/cyz/AE1wraHJcRXyFmAty
+         aIkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796137688; x=1796742488;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g6HuuWJXG3L2qdyxrVyieOil30FIQQxHb26Cc0nVy54=;
+        b=mRmsUTXQDaRda33pdRk0TJlRb0yJpMS5xkD9p4jIOQ+VWcX4mATacRI7VE3c2CXHgq
+         POjAMr1duo4IC6AF3oAzqNxZuC28Hi3z2BS0bjM+m3Sm51CUdTbOFIydQWXZ6ZkGAtLJ
+         h4kwv74WIxFHNjgD7G2/vkBxg5Yvwvm/d0qQpzXf90AYzYNLBb5z96FHCfgD0UGUNRBy
+         wnBuVfr7a/YOuVo/1PON5GpMJY5hMhmIKwhESNE4dLz8MVjjWD+VoIFmp0YGwy6/gQa0
+         wNBJ+3meyuAZ/iyW9wiXdMhFkPEGci7m4OWABJZWSGWdNnR1uL02iKpfNyGLsx0KX3kG
+         Kuaw==
+X-Forwarded-Encrypted: i=1; AL+hErHRbM12aqRBvxS08uepM08Ayz4GUTsfMzAneRGhgPMoBTLFf1gAMXobYiinCXRYXjKWW0zTiOFkDw==@kvack.org
+X-Gm-Message-State: APuU4Z+8PPbseRorLhU9DFrKCtzZCfzjSTNItkq0THoJ6wOv7+6Itgwd
+	cZlYjo3sEJOc6VVQzegKL8AxCNaZkcrO+kYI3qyq5NGUBbTryO8K645I4XYk5ztPeIQYKzS+YPD
+	4XYlIns32a7Ql3TBfI2YQFA==
+X-Received: from plpj15.prod.google.com ([2002:a17:903:3d8f:b0:2ef:a836:c1be])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:eccf:b0:2f0:25ea:8fa8 with SMTP id d9443c01a7336-2f03f176abamr406797445ad.19.1796137688189;
+ Tue, 01 Dec 2026 07:08:08 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:07:42 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DS0PR12MB8018:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0b47da32-1c65-465f-3661-08df4fbca460
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	yhV2r/vY+4UVz4G2IOy56OubyBDbvEsgue7R8LQX/0EdDP8gw+HiD72Qm24mmhisfzEr2ivS87qssjNN4zVjpkI566SUMTkvmAK5sLZQc9Op9wnCYSWQfcwQ73gWrAiAzKWrMl+z0bLq0nRnc9R02P2vs0sSMzgD+76ipbUZq+j5Hy1sdcUXbcPLtdzsIINJUcLITiyVrACeihlFjlaxDzK2ArDhiy2neWCzG11ZpQG5bwAq6PtNG9nXaclptrurgTW9inoZPdsbO4zQB2gZJV/FX5LIw+Sp0qa8QlomJ+sN2+eOVuCb7omCVaonJbFcjR27fMgW7otWYcy+jJ7xRqgILwb6QLmmnLQJ7s4/ZeZknWklS9Ztf+25sguRuw+EBK9fh6DWYAi9h58RX0ObT9Okd/7Njp18QGCVU/J71JVD7bOTj+MJjXregunzxY4Opn35kgwB/TEhnJvIMZ1btuQodksNzZRO8ruWB+gypGv25xcDMiIkjOC6wJaXC/cjLpjh1eZeGjCWavI+FhwyCGb+YwqAmgoH3LNBA6yru59r+YUS/S2Qxs2xQadxz+U5LsCqDCJXS2yNe5KAAcztOLieBmUK0qBwcS6bmV1bxWRaOVshP/isULBNCcJXi/799jY7OkrQK0TDQPte3YBKrSXwE4FoKPkVvd/DaDZzIgA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?FMf++OBa2Df80OwslJdUHTwC4RuntLTcxY9+iVOFBWJ28fwHwwivGnZgDJIU?=
- =?us-ascii?Q?QDfihbfQViHIbjhyQL7u3QedlPhSvpyrMe7Tmtwva0kj7dWhnmNFgFOgtze3?=
- =?us-ascii?Q?m1LRv3X2XPNKTrhrs6EtoUq8/NjYcSxmxJ7B8fZHmb11mCIxk7zBWadmnVQX?=
- =?us-ascii?Q?IiRDVW6Jvmhb37Ys7YNPcUmtCMbctHs8jscfH48rPWPnsaXXrnTbRlUgjNsz?=
- =?us-ascii?Q?EI3togm3M8KKRUYMHXh6I8/VJQkA5TCgWqV4kZLoUlZsEnxnkY5EOgGS2o2j?=
- =?us-ascii?Q?aHaYT3GMR5eOlQkL4mpnYSc5j4hCSf8fabRPhXzgszYWxvH+GmLefyPOlf4l?=
- =?us-ascii?Q?7mRHSw2ICTLloGRLy2YQli1OIbk3iT7Kjso+rhAMPLQ05c/R0KsQES/k0XNL?=
- =?us-ascii?Q?6T51+vuvus45WzgfPSkgEd4S9epr/L1jnRh4Ia6jNCx/ti/fDbSOxpacyhuH?=
- =?us-ascii?Q?9J8qKmD6Bjw2FqrmgYLVoZotJdqwPtM6T1RBTpkBB2b4YlPAyMKOdTTPHdBC?=
- =?us-ascii?Q?Dr87gISlU4wB7nbFSNWZybz1bv5RdkQOmCuJfLGzPbMGVx0Ajsxj6wOAWHnt?=
- =?us-ascii?Q?5ShCK9r9eqiYtRw3PtVshj5Zi1Rn8gAMRDyCmvv5z+DU5K9RY5KkswBZE8H0?=
- =?us-ascii?Q?zdZatMddA1RGGnDmHPdz/5tVv7rVsWj9TV2A1Dq0QG3QUkK7C8qKf16KvlDt?=
- =?us-ascii?Q?W/Pcxo9+6Eh/bin0qREOzI4RqfcR5Q/c4uWuUnYEKs/rxlDrY13eGMwtO9cZ?=
- =?us-ascii?Q?9k03SkGkLzFZWkioEHfqaKxS9nYH3Ai1EAFwG+jY2TN2KDNOJDrkkBWMkYq+?=
- =?us-ascii?Q?NwEj+7Q0xjJjJvgYMTc23zpSe5gdxokl9i+2UiPRcy8FDaSF8wm4xWWmvIcH?=
- =?us-ascii?Q?DL//brJTcP4Dejzbym0IabJLqNzZs+7r5gsrRoNJqLJJXhuHjFr+w1eC6q+/?=
- =?us-ascii?Q?T4GXTV9xQmtzsBebGEPpuq/i/CdCsGHARMnyOOaMoeEsuXHN8fa3J5d0FiS4?=
- =?us-ascii?Q?2ZhBQFVD0qpFPWJU6kAdYmUb9CUD+crU7/dIUnK4waUhT9VhBJA3GVWEuVAv?=
- =?us-ascii?Q?2V6Po8ADWB9euXXLr57BnYZt1UBHmuVFP8gE7tGXpS3kRScD+oJ3FllUivMb?=
- =?us-ascii?Q?SYBHQtyJLCuU88mcdFcvqqIX/5wBryqeMjqH0DFK8o9uVuk8iYmMbpiouQW/?=
- =?us-ascii?Q?X0em9M0I6OKYy+bpL/Gw1jNbwk5uevEgrnXgOwf6bSsB9rEad1EYz4SqVVaL?=
- =?us-ascii?Q?Fp9G/Tm1dssjqpldTYhQvN3XowCEwdNyVby1MHcAWNO3WAAdDj6DUcjrqEiR?=
- =?us-ascii?Q?wQPUFIsJ2RaUs7TKIw2zXRX8Rw4FJtnp0Tsnjp2GcfFjbGcixleefU3176yg?=
- =?us-ascii?Q?CEno+D8Whm9TnHymxjtBs1b4SARLt3jlVUISNTJyBllZblQZqNWSc9MLpA+m?=
- =?us-ascii?Q?SxCTGDIrG/wIteqdO1yleudHk3zupUqW5hedfgJI12Tq1qkbRzBXIBMElObN?=
- =?us-ascii?Q?z9Zziw+1ilNZqL8bw1humqtkyceoKylMgW6hln7uJ/Nkg4QGWles6UMfjcYg?=
- =?us-ascii?Q?Yd17Llbq9pg6430GycNQ7d5w6NNjIC2jdACGLjrQ1fczGr/fABEqEHEBMWdg?=
- =?us-ascii?Q?MHODo0esRnh79LtR34ccdgwUrWBvH/7SY+Ou1skeJXXHfvuwf9sKxFAOp+12?=
- =?us-ascii?Q?zgEElQpcKwOXtT5D42SoRm7vECD4gEfXcPGsQxW8ctsw/aUR/59D6TA1eBrp?=
- =?us-ascii?Q?zyVMH71ekQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0b47da32-1c65-465f-3661-08df4fbca460
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:06:14.1688
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZSodNrm2RV64Gn4OzsagoTKzaQaVXmo8QVeoZN29APgcOzDycWz65/11AjCMlAL5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8018
-X-Stat-Signature: i6u8bpi6ya6maq3u8od4o69mhmrsweon
-X-Rspamd-Queue-Id: 2FB12180006
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201150801.2239894-1-jthoughton@google.com>
+Subject: [PATCH v4 00/18] Another attempt at HVO support on arm64
+From: James Houghton <jthoughton@google.com>
+To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@arm.com>, 
+	Linu Cherian <linu.cherian@arm.com>, Mark Rutland <mark.rutland@arm.com>, 
+	David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Nanyong Sun <sunnanyong@huawei.com>, Yu Zhao <yuzhao@google.com>, 
+	Frank van der Linden <fvdl@google.com>, David Rientjes <rientjes@google.com>, 
+	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: E66FF1C0009
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796137583-247343
-X-HE-Meta: U2FsdGVkX18pZKeyHG+XkoTHdHm6vLtLbTqtGkf1TABEI7G12vW1jwmQERwx73k7DC9mMRpR5pk9CrDQrVc1VzbwWbqWTiEpDwyaV+HWfSdBjn7LVXTnL09VhAwR0L42hkNCQ47whyyD6W2Tj6wbw+5T85nAXWjuRJXHDFBP5W7TGq0EUxc2t6G4Kvqrtod3N/RMLqaJU+5TcBx8hvxOjwDk3lg508CnamTFnCooAhtpdvnBF0bZXuN5VcDqHI4GikG/a9Gy1ySBKXgQ5JQODfw9G+UKuTUbqN7rzOPpYgG1HhIAA9mxm49JHgLiMhe3lQp6TNyRydiy3VoWiIadRfwz6N/GTvLp70UFFXhLplf3L/FF/xTP6YoWNYEPSsWPjLZk45LltD5HU8uOunMGzYkzg71ZHlRpTrEw3aDL0KPY3RTWbG8H1h6tTTjr8v3J2pCS3hNyfFceRya2GkAiINqkcysp/HiYHBC4DSk4qCZzxJ+fLiqtHrdPKkSQNxEMaNGSiBG0QpEV+HXmjbq6n6+aqHJSdBidH1e85kpf359oKLutnL4zse+D9XS+e49mWkfa02avtE/tZ0ulLcdW11ovMFBVJCx6SHA4eMFzd+zvjcXroa5KjRZ1xvxA4ubHCUTu7ySrMAFWcFxnEY6tk4Ac563fPT+fxmphGqp8k54A53Xz3RQ+hQhSboV49HuOJts9V7Eed99SbFSpQtE/YKHduSg/5gPYrDanPBitdzTT/sVpeQQxwzETB2XJPXxE0i8LM6TCRYOLIeDn23f7v6NUcUlzWIIT9l2nmqmg0Hg1KDRLe/UGZpWpmOMrYxcxhzzsfPOQfHUj75y39YXMILJSdX87mAF8mV79iwJC8cdYn3tSsb1Q1GacvCpGc8NiIpBOSEyAfZvJGDn8OSNYvcM1LIiMHMVTua0T5OPfloE4Sn2uAaawpr/bCzxqbgoMyEhea1rjrhjkEIxDn1i
- B5ggFy9q
- iHLgGjikFmxvPxPWGD35ZoMzBcLaBOfHhLKOd1fSVSRpvwo+n9L8pJAhfUomIhBmaHByl7mfUBvp2GoHxGaAhTqXXHvBlSn740Lnisbbxq693gezx66vYUfu4UkyT3+nOm4hkNO2ZC9k4x4JILM+zhCNe7usU6B2JhNC4ywAILJ+Wso5dCLlULq+2v0NU90PJ6omL12z3Je0HMLlV7/Ger4F4eMaftQhkLeFH6FzPs1bTH+KRlYHtzdWHY8U4XyEyZhaGvJmyRO++nmNo+sWYhSeAa/E+yTBcN2Te3n2321Cd3xwVdCo/LednebQ0aGdc77dJ8SMpDlqiX4ShKQ6blMiYWjNJwOIRYEtBKW7u5qC/RtCcQqh+LPPwclfexUPqrM8gELt2y1wrwrv7pT7ld8rvCW0V2AGFucLx5DF+4GrT6AGcExkWVt3q3PIsAiDIdKOyCe9O41IruiJPcxK1a4xpNQpjyOQ/x+zunopNLjkymk2TAUGnASCXaCh8rbI4DP9bX6f/8q+Z6i8YLah9IBMOrgC9x6VCclqkLPq2xXpfk50kMHJ1+hBGDMDN+rsSlrFuDlzHYSrQJoSdDbbSWtrfKUps8E7z1m56kwPbOFfeTtsDUU0jYoHdOoR6fOSWNFkxtYy60FKRSPG4Wr0ML6JZ164w9iHGltoW0dBrHVd3BRBy8p4eChb9jwzK6hFlEtVWJy1ACr7/IMnjnaTettNfVdjvf3IRe7xjOP/w2k2aWTe4h0bH1Iz8rx/b+jma2DBR
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: dk7uts4w4xcnhst7u7foa4u1rweiuxa8
+X-HE-Tag: 1796137689-489484
+X-HE-Meta: U2FsdGVkX1+h1wkEcG2Y8ks1SGUvtn+B3cvXaIYtl+GSPq9l50K+zBCQNpdLI4G7sd+x9E6GmvA00W9sf8+oKT3goy/hpBR94aj+ryJvydwRP4gzB1vEQTfOCSGOBgjAg2z1EyAXLA54BUxqb2QyGkTAidTuU9LXlS+1lQlZDjBT9gZnjg2ZvagVJ+Yv/Fi+m2elhrPfqjgF56xZ2LYRAzrINNoE+0WH61iDvqOlgjw+FCzwICJya+A1gkrH6uCCZNkRCdL7awlENZuttSFmhfHGpfqgzgG4/rkx142neMHZzGRuf4Zqu1OPkIseMZlmFSDQjayo51ODQ4anJ6w2znOaC7EgvniMTM6XmJ+BwUWKo2NkE2L8G/Gd7zhZQ+Add977zH2cd20/CQHbxo86etNA0C0Biaas97lpHTKOsXfDLFEyIRv+C7ovpAkNgpzQaUfZQC/Pt0TG68spujYImpx5BlgtqnEofPd9sMaWj6QAIsuHIpVzpz14KfZv1aUswjoxkjinxEP8JB8fJU4EoOIKueiy0QIKD23zJXEqOx3XyEHQBpC6CdDNf6izCUAqErEBscBK0+FuFehZhAjN3MgouQTkus0NoHWU3+y01P8QsbhDhVgl99d3gvghPKxBcZLl4cULb358jiAi5+Tk8naD7raHpXOFpHZ7LGdVmouH6mxRFK7U0I3UWNth3J2OYJTXfiET79o1vsvdlnxiSv3+sHEdEgI8O0uiUNRZjbrW3R+h7b05KG40Xa5P9ia3uZdL6QCe7NvtVLfQqeIuQfsJJXclCkrGRCtdW/LpMPuhJz1nOFm/mTr0kGcYuvYwzKKThi+z8gtzI0RcHl+ZlKRRMSOhubroG3ApN34S7lYBVKa3K43CkZmB6D6GBRvawlfaHMKLuSOlorcJdSG1HrzxPFZU2e4T2oBNRLrIApBzDX4P+uSE7IE6oxF+bms8gXtBpC4/DBqUSIJm1Z7
+ cAmwOtcr
+ d68YfIx7/QONDKSNd9d/G8v5dZuVBT2VDzKOAqHlWorhShuYUh48uB5sWaekyXkEr9zYeN+ZGqBDLR1QSNqp51YXU4zUYwVcK3vzhD6Kn93YOizHwhWTQVhW8yOozy51yryk9tdcSo6vDzCRwrQ/QRzqC/bF+5w7ZXbtVO7PiWM6BkhIhhurLiGgMyYnGPF66SmxIVh1TOn+V2xl1r2R+wLb1ce8sS0TFeaO24sodwzPufdj6cGutZ0OZ7WWur/TdbgilQ8UwxnOFkhtGy8Hcl2MXcjLpynwa7Apo0lUwHBIqWlRK6M7qMGCQmlBVUZr46oAXF/FUfYFyik8xH6sTe/sHGstFzYNaBSz3wIqElALU9CqzbCaKkUTqwQHz9uj4/1u6y4reYg3kIPvnTTY/HKmFYteo3YTjAvDCEonETK+u5bwdNA6TVMqcvYzNYAjJDgDnpVod+7yal+5lNW4K/BtJYcT6CXUiDGsrf7Rv5xiGXKt3nEY9JCPLqK7c//2yjXrjVaGcZACsuVnnWMBMaA7WoVs0HWJrX1YWvAsbpP0cyBEfLmM9N4tfydtSb3pyqXYtDccvZExD/Uaw9hrdRa7BT1lQU8NScKvhQ0g7rAZVXn/47XSmnEvOfOafZAKJyCCuRI0czF8bCqinZX+AJnFOTLwDa/OVYuE19LIJHeOmADG1/0eTwVojTRH/5JSzOdg5YL2MHxFjoyFTUyCrkPcpcZNCHT6J4K+pUv21Nxvy/FSNTFCcNzj+JXnfZ3cDaY/0x7Cm+7z5BXeyubmgpxuBqiEZiISe1VipWWuL0oErYQ27U1cOr80ME4eTrZrAvf0cO2QC3TzCYfY7mK7MPrUp6K0G7CroKjJwzw8ATnOS3zk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -184,147 +116,267 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 1 Dec 2026, at 4:20, Alexander Gordeev wrote:
+Hi everyone,
 
-> On Mon, Nov 30, 2026 at 11:06:11PM -0500, Zi Yan wrote:
->> On 16 Nov 2026, at 3:06, Alexander Gordeev wrote:
->>
->>> On Thu, Oct 15, 2026 at 02:13:04PM -0400, Zi Yan wrote:
->>>> pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but on s390 that bit
->>>> alone also marks an old (not young) PMD, which is still a valid mapp=
-ing
->>>> that GUP-fast follows. Without CONFIG_PAGE_TABLE_CHECK, an invalidat=
-ed
->>>> PMD is therefore not pmd_protnone(), so GUP-fast can grab a referenc=
-e on
->>>> the folio and, as the PMD value doesn't change until the caller
->>>> finishes, the recheck after taking the reference passes too.
->>>
->>> I do not quite get how where pmd_young() (or whatever) participates i=
-n
->>> the scenarios you described. If you meant something else, then the
->>> wording is rather confusing.
->>>
->>> In my reading it is the notion of pmd_protnone() decisive for GUP, no=
-t
->>> old/young.
->>
->> How about:
->>
->> pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but that bit alone does=
+This is v4 of the series to enable HVO on arm64.
 
->> not make the entry pmd_protnone(). Also clear the _SEGMENT_ENTRY_READ
->> bit to achieve it, so that GUP-fast can no longer grab a reference on =
-the
->> folio mapped by the invalidated pmd.
->>
->> Code can invalidate a PMD and then based on folio refcount decides
->> whether it may drop the mapping. That relies on GUP-fast backing off
->> from an invalidated PMD, as it does on x86, arm64, and powerpc.
->> For example, lazyfree THP discard is about to use pmdp_invalidate() to=
+This version of the series is based on mm-new (872ceec1e3ca).
 
->> prevent GUP-fast before dropping a lazyfree folio.
->>
->>
->>
->>>
->>>> Code that invalidates a PMD and then decides, from the folio refcoun=
-t,
->>>> whether it may drop the mapping relies on GUP-fast backing off from =
-an
->>>> invalidated PMD, like it does from a cleared one. x86, arm64 and pow=
-erpc
->>>> already make GUP-fast reject invalidated PMDs.
->>>
->>> Why the code change itself looks fine, I would love the commit messag=
-e
->>> to provide bit more details.
->>
->> See the second paragraph above.
->>
->>>
->>>> With CONFIG_PAGE_TABLE_CHECK, pmdp_invalidate() already clears
->>>> _SEGMENT_ENTRY_READ, which makes the entry pmd_protnone(), so GUP-fa=
-st
->>>> does not follow it. Do that unconditionally. As noted in commit
->>>> 7b4dde5e40ad6 ("s390/pgtable: Add s390 support for page table check"=
-),
->>>> an invalidated PMD that is pmd_protnone() is fine for the remaining
->>>> pmd_protnone() users, which run under the page table lock or are
->>>> lockless walkers that should not follow it anyway.
->>>>
->>>> Assisted-by: LLM
->>>> Signed-off-by: Zi Yan <ziy@nvidia.com>
->>>> To: Alexander Gordeev <agordeev@linux.ibm.com>
->>>> To: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
->>>> To: Heiko Carstens <hca@linux.ibm.com>
->>>> To: Vasily Gorbik <gor@linux.ibm.com>
->>>> Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
->>>> Cc: Sven Schnelle <svens@linux.ibm.com>
->>>> Cc: Jason Gunthorpe <jgg@nvidia.com>
->>>> Cc: John Hubbard <jhubbard@nvidia.com>
->>>> Cc: Peter Xu <peterx@redhat.com>
->>>> Cc: linux-s390@vger.kernel.org
->>>> Cc: linux-kernel@vger.kernel.org
->>>> ---
->>>>  arch/s390/include/asm/pgtable.h | 8 ++++++--
->>>>  1 file changed, 6 insertions(+), 2 deletions(-)
->>>>
->>>> diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm=
-/pgtable.h
->>>> index 2d5c2ab06de98..fe1ba746203ab 100644
->>>> --- a/arch/s390/include/asm/pgtable.h
->>>> +++ b/arch/s390/include/asm/pgtable.h
->>>> @@ -1781,10 +1781,14 @@ static inline pmd_t pmdp_invalidate(struct v=
-m_area_struct *vma,
->>>>  	pmd_t pmd =3D *pmdp;
->>>>
->>>>  	VM_WARN_ON_ONCE(!pmd_present(pmd));
->>>> +	/*
->>>> +	 * _SEGMENT_ENTRY_INVALID alone also marks an old (not young) entr=
-y,
->>>> +	 * which lockless walkers like GUP-fast may follow. Clear
->>>> +	 * _SEGMENT_ENTRY_READ too, so the invalidated entry is pmd_protno=
-ne()
->>>> +	 * and is not followed, and page table check does not count it.
->>>> +	 */
->>>
->>> Could you please remove this comment in favour of more descriptive
->>> commit message?
->>
->> How about putting the comment below right above clear_pmd_bit()?
->> If you still does not like it, I can remove it.
->
-> No worries, please ignore this request.
-> I am going to pick this patch for in a couple of days.
-> I will adjust the commit message.
+I've uploaded the series here as well:
+  http://github.com/48ca/linux hvo-v4
 
-Thanks. What is the plan for upstreaming this? 7.4-rcX or 7.5-rcX?
-I would like to keep track of it for V2, since Patch 6 and 7 depend
-on it. In addition, I will need to convert 3 more places in V2 to
-use pmdp_invalidate(), so V2 will take a while.
+As with last time, the last 5 patches are optional, and I've tagged
+them as RFC, as it's unclear if using the AF trick to do BBM-less block
+-> table transitions is architecturally sound without BBML3. The patches
+should be mergeable if it is in fact sound.
 
->
->> Clearing _SEGMENT_ENTRY_READ makes the invalidated entry pmd_protnone(=
-),
->> so GUP-fast rejects it.
->>>
->>>>  	pmd =3D set_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_INVALID));
->>>> -#ifdef CONFIG_PAGE_TABLE_CHECK
->>>>  	pmd =3D clear_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_READ));
->>>> -#endif
->>>>  	page_table_check_pmd_set(vma->vm_mm, addr, pmdp, pmd);
->>>>  	pmd =3D pmdp_xchg_direct(vma->vm_mm, addr, pmdp, pmd);
->>>>  	return pmd;
->>>
->>> Thanks!
->
-> Thank you!
->
->> Best Regards,
->> Yan, Zi
+The biggest changes since v3:
+
+- bbm_through_af is now an ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE instead
+  of a system feature. In v3, BBML3 support was only checked on the CPU
+  that finalized the system capabilities, so a system where only some
+  CPUs support BBML3 could have enabled HVO. Now every early CPU is
+  checked, and late CPUs that lack the feature are rejected. (Thanks
+  Catalin and Sashiko!)
+
+- Renamed try_update_vmemmap_pte() to vmemmap_update_pte(),
+  try_populate_vmemmap_pmd() to vmemmap_update_pmd(), and
+  arch_support_vmemmap_remap() to arch_supports_vmemmap_remap(). The
+  generic vmemmap_update_pte() and vmemmap_update_pmd() are now opt-out
+  (architectures override them by defining the macro) instead of opt-in,
+  so x86, riscv, and LoongArch no longer need to define
+  ARCH_WANTS_GENERIC_POPULATE_VMEMMAP_{PTE,PMD}. (Thanks Muchun!)
+
+- Dropped "hugetlb_vmemmap: Expose whether HVO is enabled to
+  architecture code". Instead, arm64 now parses hugetlb_free_vmemmap=
+  itself with its own early_param(), so that vmemmap_optimize_enabled can
+  stay private to HugeTLB. (Thanks Muchun!)
+
+And some smaller changes:
+
+- vmemmap_remap_range() now only flushes the part of the range that was
+  actually remapped, and doesn't flush at all if nothing was remapped.
+  (Thanks Sashiko!)
+
+- hugetlb_vmemmap_restore_folios() now also flushes the TLB when
+  restoring a folio fails partway through. (Thanks Sashiko!)
+
+- "hugetlb: Optimize bootmem folios that were not pre-HVOed" now
+  restores the early return in hugetlb_vmemmap_optimize_folios() when
+  there is nothing to optimize, and its comment is condensed. (Thanks
+  Muchun and Sashiko!)
+
+- The arm64 BUILD_BUG_ON() on VMEMMAP_START alignment is now guarded by
+  compound_info_has_mask(). (Thanks Muchun!)
+
+- Removed references to "pre-HVO" from the arm64 vmemmap_populate()
+  comment and dropped an arm64-specific comment from
+  vmemmap_split_pmd(). (Thanks Muchun!)
+
+- New arch_supports_vmemmap_remap() doc comment. (Thanks Muchun!)
+
+- The arm64 vmemmap_update_pmd() now invalidates a single page when
+  clearing the AF on a block entry, instead of PMD_SIZE, which could
+  escalate to flush_tlb_all() without FEAT_TLBIRANGE. (Thanks Sashiko!)
+
+- The changelog for "arm64: Support hugetlb vmemmap optimization" now
+  explains that BBML3 is needed because HVO shatters in-use vmemmap PMD
+  block mappings.
+
+- Selftest: re-online memory blocks at the end of every stress phase
+  instead of only on exit, and fail if mktemp -d fails. (Thanks
+  Sashiko!)
+
+I have not changed vmemmap_update_pte() to return void, as Muchun
+suggested; please see my reply from v2[2]. I'd appreciate any thoughts
+from the arm64 folks on this.
+
+v3: https://lore.kernel.org/linux-mm/20261122184453.2668189-1-jthoughton@google.com/
+v2: https://lore.kernel.org/linux-mm/20261003002123.505555-1-jthoughton@google.com/
+v1: https://lore.kernel.org/linux-mm/20260708031129.3503195-1-jthoughton@google.com/
+
+Claude Opus 5.5 was used while drafting this version of the series.
+Like the last versions, it was used to draft the selftests, and in this
+version, it helped address review feedback.
+
+Thanks!
+
+And now for the rest of the background of these patches, updated from
+v3's cover letter:
+
+-- Background and Structure --
+
+This patch series uses a trick with the Access Flag on CPUs that support
+hardware update of the AF to update vmemmap page table entries without
+introducing a time window where CPUs accessing the vmemmap might fault.
+
+By avoiding faults, the HugeTLB vmemmap optimization (HVO) can be
+implemented correctly on arm64 in a much more straightforward way than
+previously attempted, most recently here[1] (please see [1] for a
+breakdown of the other approaches attempted before).
+
+For large-memory systems that allocate most of their available memory to
+HugeTLB, HVO saves a huge amount of memory (1.5% of system memory).
+
+This series has a few parts:
+  1. Use LDCLR to clear the AF for PTEs (patch 1).
+  2. Some preliminary HVO changes to support HVO on Arm (patches 2-7).
+  3. arm64 changes to enable HVO (patches 8-11).
+  4. Fault injection and a stress test (patches 12-13).
+  5. Drop the BBML3 requirement for HVO (patches 14-18).
+
+Part 5 is optional, and whether or not the claims it makes about the Arm
+memory model are accurate is not 100% clear.
+
+-- The AF trick --
+
+The trick is that translations with the AF unset cannot be cached in the
+TLB (see Rule R_DWZCQ in the Arm ARM), so they can be atomically updated
+without needing a full break-before-make sequence.
+
+So the PTE update sequence becomes:
+  1. Atomically clear the AF on the existing PTE.
+  2. Invalidate the TLB.
+  3. cmpxchg the AF=0 PTE with the new PTE. If this fails, goto 1.
+
+If there is a CPU on the system that does not support hardware access
+flag updates, clearing the AF is problematic, as those CPUs might fault
+on the vmemmap usage. Therefore, HVO compatibility checks all CPUs for
+HW AF updates.
+
+-- Application to HVO --
+
+HVO relies on the following page table transitions:
+  - When enabling HVO for a page, PMD block entries in the vmemmap are
+    shattered into PMD table entries. The first vmemmap page of the
+    folio is copied to a newly allocated page and remapped to it, and
+    the remaining PTEs are remapped to a shared page of tail struct
+    pages (that is, there is an OA change for every PTE).
+  - When disabling HVO for a page, the PTEs that map the shared tail
+    page are remapped to newly reallocated pages of struct pages. The
+    PMD block -> table transition is not undone.
+
+In part 3 of this series, I use the Access Flag trick to do the PTE
+updates. We rely on BBML3 for the PMD block -> table transition.
+
+In part 5, I re-use the Access Flag trick to do the PMD block -> table
+transition without needing BBML3. For systems that support BBML3, the
+logic is unchanged.
+
+Because the in-place updates can fail (if the cmpxchg keeps losing the
+race with hardware AF updates), HVO now handles failures at any point:
+a failed optimization is rolled back, and if the rollback or a later
+restore fails, the folio is left partially optimized (and remains marked
+as such) rather than being freed with a broken vmemmap.
+
+-- Late-onlining of CPUs that do not support HW AF --
+
+HVO support is modeled as an early local CPU feature (called "BBM
+through AF"). It is checked on every early CPU. If not all early CPUs
+support the feature, attempts to HVO pages will fail, and the HVO sysctl
+will be hidden. If it is enabled, late CPUs that do not support it are
+rejected.
+
+To avoid penalizing systems that have asymmetric support for
+BBM-through-AF (i.e., HW AF, as BBML3 cannot be mismatched),
+BBM-through-AF will check that HVO is in fact enabled.
+
+Because BBM-through-AF needs to know if HVO will be enabled when CPU
+features are detected, HVO cannot be dynamically enabled, hence the
+patches that do this. (There are other ways to solve this, please see
+v1).
+
+-- Litmus test --
+
+The following Herd litmus test demonstrates the PTE update routine:
+
+  AArch64 TTDFaultlessUpdate
+  Variant=vmsa
+  TTHM=HA
+  {
+   uint64_t x=1;
+   uint64_t y=2;
+   [PTE(x)]=(oa:PA(x), af:1);
+   0:X0=PTE(x); 1:X0=PTE(x);
+   0:X1=x; 1:X1=x;
+   pteval_t 0:X2=(oa:PA(x), af:0);
+   pteval_t 0:X3=(oa:PA(y), af:1);
+  }
+   P0                | P1             ;
+   LDR X4,[X0]       | L0:            ;
+   MOV X5,X4         | LDR X2,[X1]    ;
+   CAS X4,X2,[X0]    |                ;
+   DSB ISHST         |                ;
+   LSR X9,X1,#12     |                ;
+   TLBI VAALE1IS,X9  |                ;
+   DSB ISH           |                ;
+   ISB               |                ;
+   CAS X2,X3,[X0]    |                ;
+  exists
+    0:X5=0:X4 /\ (* First CAS must succeed *)
+    (fault(P1:L0) \/ ~(1:X2=2 \/ 1:X2=1))
+
+  (* This test should not contain "Warning-BBM-expected". *)
+
+-- Testing --
+
+I've tested this series with the included selftest, which stresses
+the optimization, unoptimizing, and failure cases.
+
+[1] https://lore.kernel.org/linux-arm-kernel/20241107202033.2721681-1-yuzhao@google.com/
+[2] https://lore.kernel.org/linux-mm/CADrL8HWNaurYHGnpvC9qwr6bVU74YhhucCuhoVYcvqmSX+R6+Q@mail.gmail.com/
+
+James Houghton (18):
+  arm64/pgtable: Clear AF with LDCLR on supported systems
+  hugetlb_vmemmap: Always flush TLB if needed upon PTE remapping
+  hugetlb_vmemmap: Leave pages partially HVOed upon restore failure
+  hugetlb_vmemmap: Use vmemmap_update_pte to update in-use PTEs
+  hugetlb_vmemmap: Allow architectures to dynamically disallow HVO
+  hugetlb: Optimize bootmem folios that were not pre-HVOed
+  hugetlb_vmemmap: Allow architectures to make HVO enablement boot-time
+    only
+  arm64: Add bbm_through_af capability
+  arm64: Implement vmemmap_update_pte using the AF trick
+  arm64/mm: Align vmemmap to maximal folio size
+  arm64: Support hugetlb vmemmap optimization
+  hugetlb_vmemmap: Add fault injection for in-place vmemmap PTE updates
+  selftests/mm: Add HugeTLB vmemmap optimization stress test
+  hugetlb_vmemmap: Use vmemmap_update_pmd for replacing in-use PMDs
+  arm64: Implement vmemmap_update_pmd using AF trick
+  arm64: Drop BBML3 requirement for HVO
+  hugetlb_vmemmap: Add fault injection for in-place vmemmap PMD splits
+  selftests/mm: Add HVO pmd-split fault injection tests
+
+ .../admin-guide/kernel-parameters.txt         |   2 +
+ Documentation/admin-guide/sysctl/vm.rst       |   3 +
+ .../fault-injection/fault-injection.rst       |   8 +
+ arch/arm64/Kconfig                            |   2 +
+ arch/arm64/include/asm/cpufeature.h           |   5 +
+ arch/arm64/include/asm/pgalloc.h              |  61 +++
+ arch/arm64/include/asm/pgtable.h              |  74 +++-
+ arch/arm64/kernel/cpufeature.c                |  48 +++
+ arch/arm64/mm/init.c                          |  18 +-
+ arch/arm64/mm/mmu.c                           |   9 +
+ arch/arm64/tools/cpucaps                      |   1 +
+ fs/Kconfig                                    |   3 +-
+ include/linux/pgalloc.h                       |  23 +
+ include/linux/pgtable.h                       |  39 ++
+ lib/Kconfig.debug                             |   9 +
+ mm/Kconfig                                    |   7 +
+ mm/hugetlb.c                                  |   7 +
+ mm/hugetlb_vmemmap.c                          | 170 ++++++--
+ mm/hugetlb_vmemmap.h                          |   2 +
+ tools/testing/selftests/mm/Makefile           |   2 +
+ .../selftests/mm/hugetlb_vmemmap_stress.sh    | 392 ++++++++++++++++++
+ .../selftests/mm/ksft_hugetlb_vmemmap.sh      |   4 +
+ tools/testing/selftests/mm/run_vmtests.sh     |   4 +
+ 23 files changed, 853 insertions(+), 40 deletions(-)
+ create mode 100755 tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+ create mode 100755 tools/testing/selftests/mm/ksft_hugetlb_vmemmap.sh
 
 
-Best Regards,
-Yan, Zi
+base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
+-- 
+2.56.1.839.g22a8290db9-goog
+
 
