@@ -1,90 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1EDE6606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 06:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 903CD606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 06:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b/oOydx1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AFWHKYE4
 Received: by kanga.kvack.org (Postfix)
-	id 160F36B00EF; Tue,  1 Dec 2026 01:09:32 -0500 (EST)
+	id A46956B05B2; Tue,  1 Dec 2026 01:14:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1120E6B05B1; Tue,  1 Dec 2026 01:09:32 -0500 (EST)
+	id 9CFD26B05B3; Tue,  1 Dec 2026 01:14:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0272D6B05B2; Tue,  1 Dec 2026 01:09:31 -0500 (EST)
+	id 8981C6B05B4; Tue,  1 Dec 2026 01:14:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 7DDD66B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:09:31 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id EE393120D7B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:09:30 +0000 (UTC)
-X-FDA: 85494387300.20.BD6AF53
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
-	by imf28.hostedemail.com (Postfix) with ESMTP id ED506C000F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:09:27 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b="b/oOydx1";
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf28.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.130 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 582176B05B2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:14:36 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A5C1380D46
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:14:35 +0000 (UTC)
+X-FDA: 85494400110.12.1FCBBF8
+Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 83DBFC0009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:14:33 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AFWHKYE4;
+	spf=pass (imf22.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.188 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796105369;
-	b=wBUDpZzQvIcyRr8EpcVrJ/5pR+7McR92LLeJhoOxWnjtV9L2Z5a69r1eoHHHveqFttc0WL
-	Eok4sQ1VNGBBxOlLcPDczKOB9PbWGVDKpPuzXGKFd48n/S7sfWssivE65QgnCSPZqZuAw5
-	hcT2jVRss6XGrK31S1OR11uYuIv9PYM=
+	t=1796105674;
+	b=r3EVPBFpDOEZp5FricXz/DnpQ8ILO0JdiEmSQa4c3vdF+o9t/Sz7NAgocU9gRZV93L8Flo
+	o3lJHHTGCEZYscCJxsA5ps5kqVEOESwPDkGk2xBHPqJB5EOC1GH5z04x7FYDfL0r2RxKPJ
+	dOnkoLAh3VdyPei+i6oELdDUidaAgXs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796105369;
+	s=arc-20220608; t=1796105674;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Hed9Klg5bi/24/98PM+CUDr+oGCjn44DqJ70Q831Dr0=;
-	b=ybtOK//2IBmWqID6e930cP++VDus2i+y5tfhvxD06Hjta69lo1KhjStszHlR6n1hOaXqCs
-	UOua8b2qMw8Y19XbM4OjTWc8seUrLdttsgmZSgF6ySOIR7bLwYIzNrk5FITxnyktxUZf9V
-	0SfZ8NUTcwRlmxBjvcyonhAhZ49YeEU=
+	bh=F2ckE5ql7+cPiZa20G6JRtT2CIBIOC/h9ICIofxHZHI=;
+	b=yTYpIos7SC3WBt/73tiuazNabfcomqTiHCoMtdThNgD9P1QOMX0rWBtZVOxDE418YCfI1O
+	Kv7AmqCNf2fKKOupjOw/Qzj/3oteUJXh/AD9Xi/i7UDHfm+Rmq1o64MVG/OBpRovfqrbZk
+	Hl1i010zh13TjH3se+l9ZxIovL1IjWQ=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b="b/oOydx1";
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf28.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.130 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796105364; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Hed9Klg5bi/24/98PM+CUDr+oGCjn44DqJ70Q831Dr0=;
-	b=b/oOydx11pIaoyxl9Ru8N5MaDIjDn/ZFSxz2W8HX5icHj7QLRnrvL/xw3sWW+OeEIIEE9q2zhmeaiqjs7k38YbIh48jVBFwkaGuMaFjxUDsHs8UCPOkFfrzjMj0DzZEZccsCIPzOOkcs5TXl2u8RJ/ERd4+/6u6GLvcYr1QgJwQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XFugUho_1796105362;
-Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFugUho_1796105362 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 14:09:23 +0800
-Message-ID: <e93cc765-8194-4b5f-848e-738ff935b17e@linux.alibaba.com>
-Date: Tue, 1 Dec 2026 14:09:21 +0800
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AFWHKYE4;
+	spf=pass (imf22.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.188 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=uu784QRQ3wvbPWbqd3emPBh4/O5sHGH9N0gUW7VN1CM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796105670; v=1; x=1796710470;
+ b=AFWHKYE4BUh4AX0qvqjc144xxybjmfy02Cu+PskdMC5GEjL+a5zXZ0l0WUA31Yy6WXjN88RJ
+ Lft5aXYpEKSJSswxm3sqoytZ0wKKjzg9RCqozW42Pamxcc/0U9HQie9hJwWxZQjpSkOTR9qZ5n4
+ maiKdgUf5XEhbytcn+ZDWGHc=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 786dd0b487872962;
+	Tue, 01 Dec 2026 06:14:30 +0000
+X-Mizu-Trace-ID: 786dd0b487872962
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] shmem: do not inherit FS_CASEFOLD_FL onto
- non-directories
-To: Tao Cui <cui.tao@linux.dev>, hughd@google.com, david@kernel.org,
- akpm@linux-foundation.org
-Cc: linux-mm@kvack.org, andrealmeid@igalia.com, krisman@suse.de,
- linux-fsdevel@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
-References: <20261123051629.2547645-1-cui.tao@linux.dev>
- <20261123051629.2547645-2-cui.tao@linux.dev>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261123051629.2547645-2-cui.tao@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 4/6] mm/hugetlb_vmemmap: open-code free_vmemmap_page()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261201043508.24503-1-lance.yang@linux.dev>
+Date: Tue, 1 Dec 2026 14:14:19 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ songmuchun@bytedance.com,
+ osalvador@suse.de,
+ rppt@kernel.org,
+ david@kernel.org,
+ akpm@linux-foundation.org,
+ qi.zheng@linux.dev,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <FBFB20BF-3687-4883-AC6A-29F7DF1B504E@linux.dev>
+References: <20261124110530.3004071-5-songmuchun@bytedance.com>
+ <20261201043508.24503-1-lance.yang@linux.dev>
+To: Lance Yang <lance.yang@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-Rspam-User:
-X-Rspamd-Queue-Id: ED506C000F
-X-Stat-Signature: fgmedzxztzgeqt4maoss8yf5qgha868k
-X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 83DBFC0009
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796105367-476168
-X-HE-Meta: U2FsdGVkX1+R1ib/+iVt6enQDix3ugqIp8M0cCjZe/jTOzns/bU5x9WgLcJO3FVGAwOMuhUHgfGckp/eZpRCxGzf5SjABR1m29432MkwAmh4qzoXBheuYjoMxN5Uc4dPYSwSRXSG+Tchqep4N+qhcAgymfozCHVxhrOed3SV3ij0pDXniwEFHoSsG5N3aIE/41HjZibAZWorZtzgBbyJf/5hGBnvFG8+PwqYcdl60NccFHjBZiLKRWzgcKOKQKZOKgCumW4DF3dG2az+c0z0mtIj/yZnjRydNSsevV/ragQ+b6Bbe5b2NzQbiQXEH8kLYyCL7myXcutODFAeLGBUl18XmJjGCW06wOnEGaNoIse1g+0Iy4GtyNJtrN47GBIm+OgvxR5lyrVml0PXAsa3iFW8H9Vg9gMmZb5dsMy9RWHtifeGHZ60+r2fV1dlxm/VwicUma4Fpz5yDoLo3JUGYvF3nexBTSJCpsNebIkQihLvDJ8kil6QQCzNcYxNZ8iy9MnAEux4/ZPINz0Dy8JnX2f592g7mx+WUTw97AxecHHTlF2A3TciQl+Clna8XcGuUrboxfiUZF66ww7JStdLByYNu2KhfBsVgPbim7KDYJuSItKlm1Q8/D7jgjw3oqmi3GB9gsIhn+k2ru3o8Cxs7r82mBs9FoCWn+yIffBzP+fb7UTdDnGp5wVQ4JtqzV8izJyHu+mCOSFiXTNO6zo+l3uj1FyNeWs7fJgrEGTlh/GmFkrcdpCSZtEU8X481zwQCnHku5IHBbFVbE9bd0YwwmISZiLnpJUyXT67MIAVuyzOcgbGhUNNxqqBwENA3/BmunaGWDUD8IsZNLQxVoUdHUJMaWcQ674+scFcnOfD+mVdjeqwzixqA6q4AQUogresQiVRm95YWs4nZyWl+0l9mjx68RWZbCgqsfQFgOWS7fhWH47N2s84mcclG9//y6+BtDNJHbD8z3g4r1JMXJH
- GbP0I5/7
- /ilb9HAm3Ka+2DIYU+fYN/cPZBngtEjPhJN1ynVXnw0c3XN5vgB5GvzmPtBbesWugDJ74AVWUgiJipnfyAxAedD4R8MjkfvJmapWIaqBvbCEMCpSy+UshPNhZYkxpxDFMk14WQxuvyELrc03Kp5zeHtM+oN8pcDH5lTkbhypY0xXZeSosg5/ctjFHwvbY1CGMgLdBQun5xOAAI6cscg2E1dtantJ9E27chg3g/1mIFD12iVhYM1Fvr7wXqGj+liSDnehkl//XFJME+ZCYWYbnDuFdFYL7z9xVTTXifeMQ3Ic4agTiaBH1bk7WTuWoQt8L1ORR+G8JnApIXq1/FWKOy8NwdVdQ66FT8Jm/9jGER51baXcTsmks1MA/EiRLLsfXCW5XpZFoAHtTA/Om88QreXtBXwDDlqatxASbLHO7Iv/tNC5QBa07tZRdD/xrvy67xH1SXrovL8x5JQQA7s/Dokez3zlVFlzJlgsfnvkAG9bnyF/nGu1UN0mJxGL6pS9rcj5L63+VI0NBMgcCIINZb/MqknM00WkGViUXSS9C0hwhpFhNUaQSJltmJFq1vulmhQtX7ggnCR1jKdw=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 58qnio6eu3rw94mwt6eknh3mq7iponnh
+X-HE-Tag: 1796105673-774319
+X-HE-Meta: U2FsdGVkX1/ujP1yTuaA0o4ZxVkOoWYrtjXD2H1dDuSFI6YYR4cQPlDGa4hRmdGK95KhFDYIsreuCE1EUbb+aVTaj6d1neC7Ax64JgZYyPmxTZJhc3jgWDk+ssP7AL/HWLD36avWGTjYdTw2J5ynVovsKs5NMI3YgLKK0M+SRzFZLCtmu3RMNDUSLkt+VLyqKPM0iX2x7wWxbu2KuPL9p1oUrcdt/R2WBVmAo0J6hl8dCkflsU5fWOl7HLDXpL4FFXHEZ7/jcaKkbC6pHbhTS26O9tN+2HRiUX3xgvjsqN6NiCkZd0kuvXUL+Ux6hrTXb1Cxkur7lMOj3GE3ywMBUtviLrwg1lYq50nOpdh6PVIVFtUxfAoN2QNsYFdMs5u/l+Uf8i1eak9i4hLR4D268A6DgilZjbtTYxN4wBmE+JtrZTdWtQpWDlcss+PD8OaIweKrO83fIKUvciXn4UCbxoty511qavdvd1YTLK7Bjx4PeF3OY40mnLKMzPSbnC0pKxa285J6/N15g2jtYmdDeoA+5c1DC3S1QCPps0LWM0MPcilZ1JVpPvMTI8OA0x6Xw4e8xviI1UC2etqR8wZJlbs9/+qyEG/100pcAL7AL3GKGGIhGEXw4BGzJOYHn57ofUgU3C0j2oGbFAq3z++dqZ1BdDDNsST1Sslpq9tNaWcdnN2Wx2jZJJR2VWEMmb1hViNWqplCIGnxQucWegaih7A2xAGQqvLTskvnkUUibBzVxwocfe3ZlNxXp1iWluGa+NEPwWnjlzjWjByze66uFUVJsfak40FzSNAhF3ZsEnE0V/TnfjNiLiMoHiiazeKcnf2lC+JuSYmdGsYehO6lJENycqxLMnqIlZS6ZpJcthR7GmZgFnGVV9Sv4fXNhpJIpE+MbUamVaEHh5cgxUYFbXoD07OzjEb9wlRvMZO7zlGz8yCVoi8s4xVNqrmrhZhiDhdjMX52GQ+eOnh70Ue
+ ftqD0zSW
+ zYtzgneixOBBsfAG2kf3obuKzsgfdaqRRc25v6xKrhwbLh+pSq/fbl4M5bXa6w3fN2AJnyptedr9U0d2miV2b7/deUfdV/wayL4MgAEgD66Ayug1y39V6KpJZ3YI5hEkxn4CpCOlQCUPg4aR03GsufcheGx238UWT+xJ6RIku8Jrze66ucmqse4Qc/t/t7KAJlJq/8OJ3HPK+LSeECa2NVpFS79VcudMkxlgrZlTQrfc4xv6HUUketWYiJBWbvL+VDizdccPkHfRQSSD0R1siwIAq/j4IGqQVa4LQKSmyaG8EJMdgoYA7PihwzTiwrx1RfvECRFGikeij7tJ/YyIg0aA2mytWNzqmIJDT+Xll90PC4Oxduk+sNYaSTS8l8OcDIufQCrdCsnFO5cZieZC8sLGBRp/xOzH+T3rmR9LKX8q5qmTc3zm7smOApTrC98kJ655eKCWrM5T/dr2yDNJQJtbdkE92EDAphm2B2I2zD7+U8q3vG0NEXhd9ZNjf3No3ptpyrP7b3eEj2DRVcIu6mGpPRaUhGKj7WLUQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,47 +103,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 11/23/26 1:16 PM, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> __shmem_get_inode() copies the parent's SHMEM_FL_INHERITED flags,
-> which include FS_CASEFOLD_FL, onto every new inode and ignores the
-> -ENOTDIR that shmem_set_inode_flags() returns for non-directories.
-> A regular file created in a casefold directory therefore reports a
-> phantom F flag via FS_IOC_GETFLAGS, and chattr, which writes the
-> full reported set back, then fails with ENOTDIR on every flag
-> change while dropping NOATIME/NODUMP from the same request.
-> 
-> ext4 and f2fs mask inherited flags by file type; mask
-> FS_CASEFOLD_FL for non-directory inodes here too.
-> 
-> Fixes: 5cd9aecbc72c ("tmpfs: Add flag FS_CASEFOLD_FL support for tmpfs dirs")
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
+> On Dec 1, 2026, at 12:35, Lance Yang <lance.yang@linux.dev> wrote:
+>=20
+>=20
+> On Tue, Nov 24, 2026 at 07:05:28PM +0800, Muchun Song wrote:
+>> free_vmemmap_page() has a single caller. Open-code it in
+>> free_vmemmap_page_list() and remove the helper.
+>>=20
+>> No functional change.
+>>=20
+>> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>> ---
+>> mm/hugetlb_vmemmap.c | 29 +++++++++--------------------
+>> 1 file changed, 9 insertions(+), 20 deletions(-)
+>>=20
+>> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+>> index 4ed2db189f59..7ede6b6fb4eb 100644
+>> --- a/mm/hugetlb_vmemmap.c
+>> +++ b/mm/hugetlb_vmemmap.c
+>> @@ -172,30 +172,19 @@ static int vmemmap_remap_range(unsigned long =
+start, unsigned long end,
+>> 	return 0;
+>> }
+>>=20
+>> -/*
+>> - * Free a vmemmap page. A vmemmap page can be allocated from the =
+memblock
+>> - * allocator or buddy allocator. If the PG_reserved flag is set, it =
+means
+>> - * that it allocated from the memblock allocator, just free it via =
+the
+>> - * free_reserved_page(). Otherwise, use __free_page().
+>> - */
+>> -static inline void free_vmemmap_page(struct page *page)
+>> -{
+>> - 	if (PageReserved(page)) {
+>> - 		memmap_boot_pages_add(-1);
+>> - 		free_reserved_page(page);
+>> - 	} else {
+>> - 		memmap_pages_add(-1);
+>> - 		__free_page(page);
+>> - 	}
+>> -}
+>> -
+>> -/* Free a list of the vmemmap pages */
+>> static void free_vmemmap_page_list(struct list_head *list)
+>> {
+>> 	struct page *page, *next;
+>>=20
+>> - 	list_for_each_entry_safe(page, next, list, lru)
+>> - 		free_vmemmap_page(page);
+>> + 	list_for_each_entry_safe(page, next, list, lru) {
+>> + 		if (PageReserved(page)) {
+>> + 			memmap_boot_pages_add(-1);
+>> + 			free_reserved_page(page);
+>=20
+> Might be worth keeping a short comment explaining that the reserved
+> vmemmap pages here came from muemblock. That's why we free them with
+> free_reserved_page() ;)
 
-Changes look good to me with one nit.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba>
+I dropped the comment since it mostly restates what the code is already
+doing. Given that a reserved vmemmap page implicitly comes from a =
+memblock
+allocation, the intent seemed clear enough from the code itself=E2=80=94ha=
+ppy
+to keep a brief note if you think it's still helpful for clarity, =
+though.
 
->   mm/shmem.c | 7 +++++++
->   1 file changed, 7 insertions(+)
-> 
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index 1ecda28178e3..46e30b1f5ab8 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -3321,6 +3321,13 @@ static struct inode *__shmem_get_inode(const struct mnt_idmap *idmap,
->   	info->i_crtime = inode_get_mtime(inode);
->   	info->fsflags = (dir == NULL) ? 0 :
->   		SHMEM_I(dir)->fsflags & SHMEM_FL_INHERITED;
-> +	/*
-> +	 * FS_CASEFOLD_FL is directory-only; mask it for non-directories
-> +	 * like ext4_mask_flags()/f2fs_mask_flags() do, or the
-> +	 * shmem_set_inode_flags() call below fails with -ENOTDIR.
-> +	 */
+>=20
+>> + 		} else {
+>> + 			memmap_pages_add(-1);
+>> + 			__free_page(page);
+>> + 		}
+>> + 	}
+>> }
+>>=20
+>> static int alloc_vmemmap_page_list(struct list_head *head,
+>> --=20
+>=20
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
-The comment seems verbose and can be simplified as
+Thanks.
 
-/* Only directories inherit the casefold flag. */
 
-?
 
