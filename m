@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 868CF606A331
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C1E2606A571
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYtQZ7Hg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfGPjQIM
 Received: by kanga.kvack.org (Postfix)
-	id D32F06B05DF; Mon, 30 Nov 2026 22:12:15 -0500 (EST)
+	id 78D836B05E1; Mon, 30 Nov 2026 22:12:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CE3B46B05E1; Mon, 30 Nov 2026 22:12:15 -0500 (EST)
+	id 73DFA6B05E3; Mon, 30 Nov 2026 22:12:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BAAD76B05E2; Mon, 30 Nov 2026 22:12:15 -0500 (EST)
+	id 5E00D6B05E4; Mon, 30 Nov 2026 22:12:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A18D96B05DF
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:12:14 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2A6B51A09B2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:14 +0000 (UTC)
-X-FDA: 85493940588.19.7C1C302
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D73BD6B05E1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:12:18 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5E7FE1401D7
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:18 +0000 (UTC)
+X-FDA: 85493940756.04.CD82584
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 736A9180006
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:12 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PYtQZ7Hg;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	by imf11.hostedemail.com (Postfix) with ESMTP id B9F6040007
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:16 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VfGPjQIM;
+	spf=pass (imf11.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796094732;
-	b=dzHL3K5tARX7IXqUcNHFtjG+YGljdwpwsMiNyYdpmzj/NRA/3vl3x5c+2QurliLa8LHm6B
-	JLWMCa5eOJNeAiiCj4CebiIj10NDoPKj2YqEiiQmUYdzZanwZUx6waIFFNi4/XZQJPNxD6
-	MTRGgwx5m7jKLe3X7df6BcojIuS04Dc=
+	t=1796094736;
+	b=GClav+BZ8I7aI8N0xWOZ4Yj6Rfup22ECoKY5iNWoxPDlnhYR3y1my4OTfkDIbQMvRWPZdM
+	N6ozDB7O0Gv9m/IlT/W6f6dyC0zivu5lTJhl5cC3gOi7uRTGrtV2Z/EkTV5bzwmZAUatXQ
+	0ZxpJXBPAscCK165xUzPOh67XUQ7gC8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796094732;
+	s=arc-20220608; t=1796094736;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
-	b=1DJT2QuNIUefG81rMcAVnntVhocjDswNHcB1e1YhHXR7/7NMsrOzu2/kgIMynjT64/VYAa
-	nTrdl2KokICniYkCHUR++gWdbvsAixYWo8xDD+Gq5RIbBvjWvTsrHRnr9TynDXnZ0hL5yf
-	YqxQcTM2+Mui6NDYEEvaCiQwi0L71Fc=
+	bh=YQ/PReeHMeYqyXkCSPTmMJeEW6VmwZ3K9bLm0uzN+dM=;
+	b=5KLI5CXEh8rho648YYhgt3v9aaLyPbe/cyY3UzLM1ZX5sOKMs34kszZT92Ok3p/GYTRo7y
+	yTR8+F16UoySXbBmggRn/irt0F83WbjnsoTdCciV7mOUZZqIT2W4wMY+Ujm0g97iZLMvjd
+	QVNsL8IiMZtPOH9BZXWhR9IY3N+cUsk=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PYtQZ7Hg;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VfGPjQIM;
+	spf=pass (imf11.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id BA6CB43832;
-	Tue,  1 Dec 2026 03:12:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83D101F00A1E;
-	Tue,  1 Dec 2026 03:12:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 080D444EC1;
+	Tue,  1 Dec 2026 03:12:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 337701F0089C;
+	Tue,  1 Dec 2026 03:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094731;
-	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
+	s=k20260515; t=1796094735;
+	bh=YQ/PReeHMeYqyXkCSPTmMJeEW6VmwZ3K9bLm0uzN+dM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PYtQZ7Hg2f1yyr+XDKh1/BBk296E9vx6Cmui64zEgBiiPbe25CCvPon984DNyU8us
-	 ur8vfdtbjBmA5+TpRXQUSyx7tlTR1l3YGYG6uWYxjgSs1o/R5ohNSydraeWcsmnHnr
-	 GL3D+rFIdLqP+BSjuiSNbJLJxAAIPralDbVkNBl8UmoOTo2ZFD9zwkPIcT/NST3UH9
-	 BRKSjKVpkscj0yI5W02P2aOi1OvB4blg/ZPe/1kcl5UTgp6efZpCCZuMOr9vF8hNg7
-	 GaLOZHvfLu76lOGCh8pBzJRdeyjR2T4mfgBR2MOOcRnSrcddAiC9WE472iHaRgwQA1
-	 qwn6deq5WhDKQ==
+	b=VfGPjQIMHQiGVI6keCkRajfIKtmz8VGrOWPDq5wqQgRuEfZ02xAawMaWOoQDHM+De
+	 hFGiLXWdcniJBnc21V8mnlnH/Kt/Fxmq4ne/Nlxzc54feqgAxSC4MOnbvVsutFZz1Y
+	 XfEFnsxht63xVPsL7OqvBvMPiKR6TQEKn/YUgN8GfnApxM7M+CEcfdqBZFvP3ldMWy
+	 eFTjzW3XBy3h5uQcG0+m5FRs9CFf04qz7rmAk2Zty9cLovbnGKKCvXLs5mXfnIix5F
+	 SuqJSDHfJDfYT62qIMENG0w87ZxWJpBIrzNanCQAkWnahNZEJzNyiRPjKEVUBeaSzm
+	 YsCdRMjiKqsng==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 24/29] landlock: Enforce namespace use restrictions on nsexec
-Date: Tue,  1 Dec 2026 05:09:56 +0200
-Message-ID: <20261201031002.593830-25-jarkko@kernel.org>
+Subject: [RFC PATCH v9 25/29] bpf: Register nsexec LSM hooks
+Date: Tue,  1 Dec 2026 05:09:57 +0200
+Message-ID: <20261201031002.593830-26-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: s7cfehhqsifhk3trtjtqsci4sb1z9f1q
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: B9F6040007
 X-Rspam-User:
-X-Rspamd-Queue-Id: 736A9180006
-X-Rspamd-Server: rspam12
+X-Stat-Signature: aso9qxciuut8pfijffcnhn3wk95xu5ss
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796094732-413974
-X-HE-Meta: U2FsdGVkX18o6iiK5PNhP+pgEkgyc4TTugei78koqUWBlF8XYY/DDicRSr8ssRd1BeBs1p1tJhu7BdpCdhfCKVvdMjbQl1AZLn+/eSIPLb0ZDQey++78tRgMvDTGRVPYbcTQWYIdeuNnw5zk3fGE1M7Wd8r9L6Wob7KM/XBZCJg+cFmcxB2pgctOA38kjNZcvBAtCFD2wfAYzZjEop0LbQNXLajebZ59ZSlNJw2QYhQj1hisLW8U2U/W895q/9NMnybhYxbinzC4xblxvaDdlpPLXKkcPRxHmc91UMUk+/aTq9NxlVrYb9sHcH3rHgVhtVsBWwi5GZ27LKDJBt1Ki0eu7l5aeonFB1HxYwItSwtvk2rqUdMUX9kfX3VGlZa174DWevNSThPpIwsZt8LH5G3guewjcbr72aZ5mXh8eNw8CZg/Ov8FvZAvCjzb62/vo9pV5nvWlLxbUqD8wzAbgqRxGlDzU8Xj2RixTuMNAHBoniYAJ0eKdIsAg/J4l7Hwwjm+VXF9HN7OvpPZXMX3lw0pq7KwqUrQvdTVUPSUxPu1JJbWi+qHEkZZQo21WeCqYVKZz0eVZOaGSF0e3wZe+QFdkFj9VXINW3ZWFJ4MxFKEkBvNYL64PuFeNKqrVr6n5oxSlG+6MryLC4qduA1wADTb/qEGWpqP8CyVx4LV9N8/3pdQIiFsw4JF7DVfQTDcWCVKI4fWnVAslKWEByr7LHHfE78kdAUvzJtH5iY9z1IHNvnHN+5QLIQAI4JLvWANoVzdA830aZpU6YaFcbp1iroNwOmuqIaKU9y20mNkdFMZwGQ8Hw1bokg3xg6RdEi4bzfimxT5G4x7hlHjupUWEg1NJeRPGRRPOURkc65g8TJK8nxfUmkV3aYHnKCYjRVmymvbXAJ+3wy9/5kxwtwLWd8Fbwf4YeMJVr17crKoGQ2IuTCfagCK8A8OhGHp0tnopGykHl6gkG8t9TSVJRo
- 3lj/+CSV
- q4oJXH/pLZnmjTrlVqROQFeX/y2ENp+gGqptskBX1ouQ5DXnwTezNyViCvFP9Y2LEFe1xzmsGW40QjGla4fhWYm/IjgmaEGrNDIjWyTYjmkOxgwnT6Do6sN0VKJ6ukiMCt3YhTO2OSmRdOxHIY2/PqURn4FX4E9HWXEuxSTso3BiR8IpXTpIKkKwYhTRP7/J2/mD0n4OS6o4Of7VBtfFTiUMbgsuuBhKrfwausMdDBINICshcVvTwBaiXqdwpvizccXdYQ7JiVieIgcNUg4duUE8jvDjzlJp+NBnde+pzGOYfx/6b6T4GlGDF8Gn8cm3aEFX+CQ2H1ySl4XKGAVz546qfN1zW5Yro+kaH8LJnzVvF3y4haUeNpK6aPEWUA9dXN/Po+dwfH+6XOCGgRNnQ3BC1n/hnUnHqtUYPmCshu/an0yRvWkN8EAaLH0c8NcgpmCsoFcjzkyvgH+VbzmmUsGgN8AK+iJmV5Dxw2/2o6nVwzjEGcxDqJktJiQ==
+X-HE-Tag: 1796094736-477493
+X-HE-Meta: U2FsdGVkX1+yD8dGfofqiYzamDGmCcNWKl/aJQW4FYXfTU3MKbiSDolk6XdaL0fLXE1+yEVH0NtFvS6ZEtv6wUMhZXqj5yoZh/BUYLNsZfebte/9sxQOFsIXDNlt3QJEoc14Ul1etJJbI+Jj+Fikcz8jyT5HacU5+diAaFSviHY1XG30N2WHFDIluKNs4BK6DXQNW8nAJkPe8Be6wSReCggjhUgQmwV/60fG5Hzm6DvvZAyG2NSEg8+bsPO7aoqRvZXcXXbLKsL0PqOf0waDQicM+rZ3LpN4oZGKtOo/Nm3E4fH+8fPER2gTD7Bs+E3etvvr9+OFgmKFWjIaBi1u4sGz1Ai48UujLwzlq54tBKWXKq7PGf+dLSdjMdAhJj2bCV9h/FL4xOCMxBpPom+GFNMt0iu2gMDclhha2AelvIR+A3G9O2RYJYVpOFWadr1S3V7o7h4xSadsg1SVvKUk9h8icuEaj7gpkBR+WVozOfYyixWQG/kTvX3+Gvd/9PjjurFqXzyOIIXLq9qid44pnfuhkrdrrX1Hh2I8vlhoh5BrEX5H/nf+ikUHGTcrpunyt/7gTr8r3rI80CbficPaIybKcjqFPtHBPh70AWkMQtJlOeczmM/Okc0Q3VU808ZWnuztttmYUHLbKys1zApzJj6blYzQfp788bR5pAYcz3MhFluCLsCPGtqNIKmiwCzZDhQ4e4aWA36yxA41rnphVnWFinFxtY6yTsIC0JNkfVnAFjebPqLfZBpQjIhgvrdmpZGuVpdqUWXq/H5jzaAa7SrG817L2LJ99JbKv6nNrRVmsJwiJVGDN0LdQJ6mwYfgDeoLAanUk5Ay7jhtruBqmLtei4plvJzIxvZftaczbSadZjCVLRW2kiwFGiEehMpoNyUqJqw+2dgpiIRrW/bB/iOrJg5xAZxD0zAlf8uXCARed3j0kqG5BCgcjVarY5BrhNpbtHyyKtm/bUdyIGR
+ Rvm7zDP5
+ C2c8Qufair2YKFQLyyE5Cq/rHMzfNSUmcFmuT0Kcjn9js+EDiaaBl3diusdCoVL9zTCZd0ukfQ54LfY9acwcjsGZ7Rmk0xlASnSBptEgH9JmbgiGkuUOSW46yys7c2hxrms2JUSzGU7GVAWpZAsMXYe94vo41dV3VItNr1Ob1c00rWfPMegLc3FOIwt3C/8cxGgcQT49Ll/E4ncqBMD4T/E4lQVqFlhmWVebIslgJSNacsKkphI6xgyg1hkyeGV/qh0awgn5WVgXE46R2yBijjT5vnvlGyYsPX64uIse/CEFLzJdHKqWuZFcXPDDcMGZPgvZJiysXUC7lH9UNhj95J1RQPBzPCFRWwSl3CDnKhi7ANfmzQJZpPQotpPzKbdk3UyRekAaIiByZbuI46AgzilM8x68Cd4oMb30EIgeG3tuqeQ0QyjqyQ5V9Nfto1VPVrJlMSyjLUt/byCSPJGvkI9yxKZ9n82PUWZze1KOiDm+sZN92yFA/f2AtytTVfkABTw0c20lMjq1hOYvrcsd9ZRy/JQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,112 +167,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a Landlock-sandboxed task holds a pre-opened nsexec file
-descriptor, sharing namespaces via NSEXEC_SHARE_NSFD or spawning a
-child via clone3(CLONE_INTO_NSEXEC) switches into existing namespaces
-without passing through security_namespace_install().
+BPF LSM programs need sleepable and untrusted hook classifications for
+the nsexec LSM hooks in order to attach policies to nsexec
+allocation, namespace sharing, cloning, signaling, and release.
 
-Wire nsexec_share and nsexec_clone in Landlock's namespace hooks so
-LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a namespace into a
-nsexec and entering any nsexec namespace that differs from the
-caller's current namespaces.
+Register bpf_lsm_nsexec_alloc, bpf_lsm_nsexec_share,
+bpf_lsm_nsexec_clone, and bpf_lsm_nsexec_kill in
+sleepable_lsm_hooks, and bpf_lsm_nsexec_alloc and
+bpf_lsm_nsexec_free in untrusted_lsm_hooks under CONFIG_NSEXEC.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/landlock/ns.c | 63 +++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 59 insertions(+), 4 deletions(-)
+ kernel/bpf/bpf_lsm.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-index 3d443599b16f..b5f0aa48a1d0 100644
---- a/security/landlock/ns.c
-+++ b/security/landlock/ns.c
-@@ -13,6 +13,17 @@
- #include <linux/ns_common.h>
- #include <linux/nsproxy.h>
- #include <uapi/linux/landlock.h>
-+#ifdef CONFIG_NSEXEC
-+#include <linux/cgroup_namespace.h>
-+#include <linux/ipc_namespace.h>
-+#include <linux/mnt_namespace.h>
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index ae23511fd811..41a62fb08656 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -16,6 +16,7 @@
+ #include <linux/btf_ids.h>
+ #include <linux/ima.h>
+ #include <linux/bpf-cgroup.h>
 +#include <linux/nsexec.h>
-+#include <linux/pid_namespace.h>
-+#include <linux/time_namespace.h>
-+#include <linux/user_namespace.h>
-+#include <linux/uts_namespace.h>
-+#include <net/net_namespace.h>
-+#endif
  
- #include "cred.h"
- #include "domain.h"
-@@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
-  * @request_type: Namespace operation reported on denial.
-  *
-  * Shared check for namespace_init (creation via clone(2), unshare(2),
-- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-- * when the namespace type is not in the domain's allowed set.  At allocation
-- * time @ns->ns_id is already set even though the namespace is not reachable
-- * from user space yet.
-+ * open_tree(2), fsmount(2), or nsexec_open(2)), namespace_install (use via
-+ * setns(2)), and nsexec_share / nsexec_clone: denies when the namespace
-+ * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
-+ * already set even though the namespace is not reachable from user space yet.
-  *
-  * Return: 0 if allowed, -EPERM if denied.
-  */
-@@ -141,9 +152,53 @@ static int hook_namespace_install(const struct nsset *const nsset,
- 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
- }
- 
+ /* For every LSM hook that allows attachment of BPF programs, declare a nop
+  * function where a BPF program can be attached. Notably, we qualify each with
+@@ -404,6 +405,12 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
+ BTF_ID(func, bpf_lsm_userns_create)
+ BTF_ID(func, bpf_lsm_bdev_alloc_security)
+ BTF_ID(func, bpf_lsm_bdev_setintegrity)
 +#ifdef CONFIG_NSEXEC
-+static int check_nsexec_ns(struct ns_common *const ns)
-+{
-+	if (is_current_namespace(ns))
-+		return 0;
-+	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-+}
-+
-+static int hook_nsexec_share(struct nsexec *const nsexec,
-+			      struct ns_common *const ns)
-+{
-+	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-+}
-+
-+static int hook_nsexec_clone(struct nsexec *const nsexec)
-+{
-+	struct ns_common *const namespaces[] = {
-+		to_ns_common(nsexec->user_ns),
-+		from_mnt_ns(nsexec->ns->mnt_ns),
-+		to_ns_common(nsexec->ns->pid_ns_for_children),
-+		to_ns_common(nsexec->ns->cgroup_ns),
-+		to_ns_common(nsexec->ns->ipc_ns),
-+		to_ns_common(nsexec->ns->uts_ns),
-+		to_ns_common(nsexec->ns->net_ns),
-+#ifdef CONFIG_TIME_NS
-+		to_ns_common(nsexec->ns->time_ns),
-+#endif
-+	};
-+	size_t i;
-+
-+	for (i = 0; i < ARRAY_SIZE(namespaces); i++) {
-+		int err = check_nsexec_ns(namespaces[i]);
-+
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
++BTF_ID(func, bpf_lsm_nsexec_alloc)
++BTF_ID(func, bpf_lsm_nsexec_share)
++BTF_ID(func, bpf_lsm_nsexec_clone)
++BTF_ID(func, bpf_lsm_nsexec_kill)
 +#endif /* CONFIG_NSEXEC */
-+
- static struct security_hook_list landlock_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
- 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
-+#ifdef CONFIG_NSEXEC
-+	LSM_HOOK_INIT(nsexec_share, hook_nsexec_share),
-+	LSM_HOOK_INIT(nsexec_clone, hook_nsexec_clone),
-+#endif
- };
+ BTF_SET_END(sleepable_lsm_hooks)
  
- __init void landlock_add_ns_hooks(void)
+ BTF_SET_START(untrusted_lsm_hooks)
+@@ -422,6 +429,10 @@ BTF_ID(func, bpf_lsm_sk_free_security)
+ BTF_ID(func, bpf_lsm_task_free)
+ BTF_ID(func, bpf_lsm_bdev_alloc_security)
+ BTF_ID(func, bpf_lsm_bdev_free_security)
++#ifdef CONFIG_NSEXEC
++BTF_ID(func, bpf_lsm_nsexec_alloc)
++BTF_ID(func, bpf_lsm_nsexec_free)
++#endif /* CONFIG_NSEXEC */
+ BTF_SET_END(untrusted_lsm_hooks)
+ 
+ bool bpf_lsm_is_sleepable_hook(u32 btf_id)
 -- 
 2.47.3
 
