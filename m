@@ -1,126 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95A66606A329
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 987D8606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dORRYz6d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctz0jk0T
 Received: by kanga.kvack.org (Postfix)
-	id B86F76B05B2; Tue,  1 Dec 2026 05:38:52 -0500 (EST)
+	id 3775B6B05B8; Tue,  1 Dec 2026 05:41:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B11A86B05B7; Tue,  1 Dec 2026 05:38:52 -0500 (EST)
+	id 327966B05B9; Tue,  1 Dec 2026 05:41:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9D8AB6B05B8; Tue,  1 Dec 2026 05:38:52 -0500 (EST)
+	id 216296B05BA; Tue,  1 Dec 2026 05:41:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 28BB96B05B2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:38:52 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E4A89A0D82
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:38:50 +0000 (UTC)
-X-FDA: 85495066020.19.7E68AD8
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	by imf11.hostedemail.com (Postfix) with ESMTP id D1ABA40007
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:38:48 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=dORRYz6d;
-	spf=pass (imf11.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AC8636B05B8
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:41:19 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id AF378140DD5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:41:18 +0000 (UTC)
+X-FDA: 85495072236.25.FDDE70B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 24B4F40004
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:41:16 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ctz0jk0T;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796121529;
-	b=kFs7dzPWSBVJXZkLKqVcIu084sVCKyq5eKVLP0sG0MO5jxaFvaxq2rRtBfpSF1+K80rBZ7
-	wXcAElAxdjU9LB8CAzcT1D/MFPbyL/WV/1f87b+GUdBDpR3KWq3djp/jO9AP4MlHZsSOF9
-	ehPs0o5/fb5+DSlKsutuIw6L3YCY5qg=
+	t=1796121677;
+	b=tWeZFG8QnQW0ft1Ou7r4DKwgpIa/DFHchs+lY0e8GzLKGhrl2Jzu/3jdrHJjZJgGBDmvP4
+	pdwx6c1mOxhYLpeH6Onr9npvLh2+xTlLa0cqTxwy83jOiYGwsJdSeRr6cKdFkhjW5sMPh7
+	njQnfGxMkgcCil6m8KF22wy/TTUJex4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796121529;
+	s=arc-20220608; t=1796121677;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5E9yACFQVN2ttGakmThqBEqwTi30xpuc9ejMUAYEoJk=;
-	b=yIchKxMEfTX32ruP3858+h5gbPn7z4yU+cGolX507Ia3SSzxm46dWwf+gBivSdVHvXnWb5
-	hvweJeFlnqY3DeDlFcKdkOjpp45x8dM5PihZwsl/Y8CVghngudSBJx8wHHcJLqVUCMNxGi
-	Cdho7B2ZF6wGfYGVgLr2jgpdoQXW2y0=
+	bh=TMls2m4mDQnGj4UbhrZ8Mr2W79PlZFYdhqdPZmSw8gg=;
+	b=0BxJXZxDLgYcbZnPTjEiylSmtoGHzqRT4xbTW/iRyXzmigzWF2ukQ98ZudYpYFnqWBTLBE
+	MALIql8jfRhZMV8GVjOO+JVUJW0+rFGkgbsbB1Q4hRTQ1i4hvVtS9k0NP9EkmCO1FEIRa6
+	x0KQzPDsRcHghpPmgmrpf+ki2T4Kq+U=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=dORRYz6d;
-	spf=pass (imf11.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so147634135e9.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 02:38:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796121527; x=1796726327; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5E9yACFQVN2ttGakmThqBEqwTi30xpuc9ejMUAYEoJk=;
-        b=dORRYz6d0Y1SQXRz/GeI30Et9lkWmpaV5Ts6pdW4DOArWuDWRNo/GtnpW1okPMwoRp
-         BFtrAvf1zQatnVor0qWjH8uuVObbeu4B1cyfmmxEpwHJmNc2tsnjfQ3mpUF6QW0d9IF+
-         j6/OuaB0TfQv8wMbQ5cpkJCr+HI6j34UiSr66eEq38LdMgWpCIVoX8+yFyvmM+plIfY/
-         FthHZlmU417z02YY2r2s47HiqvSjKF0JNiLBpsyWS3aKPgoU3fIIwicdTsl5wlficwnw
-         XkCqWZpzdukvsyb8NbaU2xqlapkTJTVg3rV6bRo+Fnaej7wAq9uniWNUrQrA4tHaqU56
-         ByMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796121527; x=1796726327;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5E9yACFQVN2ttGakmThqBEqwTi30xpuc9ejMUAYEoJk=;
-        b=ZEzKVtc+znFm+XK2RddkdOQcxo7x7ueiirhluAReQIgQuasgXtqqZGv9VLEP6+5HVW
-         Kkzgzd7o551OqKipEEUvhDOj8/ZdD9hwOnPoYMAdrYwTiLQUps8/ebP620CPJvSpznXd
-         IMz888HZpN7igLmcHOdghX4XeFWnaRS6916o/lrn8tMBP5zCFrxq5+E4AGTM6jWcg87W
-         +jfPRS9Z5V/uGxO55os3PC3JHCcHBPxaAP3M99xIFNetuvrfLIYq176ahC//TdcUCg7+
-         VQ4vVuHrFa52jSfxN0PiHvNCUQ3M86+tYzgrJ1RxTvW4/Y80uzmhamMfmi5mmiMbXf+t
-         88+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHDrzGHRBhG6f5Prv8wtHqG63Tw0tJRd618MYI3wBKfHpeTKTcK4sxyK86Ei+h443UOQDOZZZYvLg==@kvack.org
-X-Gm-Message-State: APuU4Z/zGC1u8heBYUpSSS+WY/H9RpsTdy23ble81j6EgSm0Zj/nRB21
-	gDRQyADEx9wcg91WZP5QClWMZm+2BiL2ka6Huy/cWFe3dICP1gvPJw0yWuIEa8ktPlk=
-X-Gm-Gg: AZFdTZfwaIO6eyZEDTTiVsjeTNwaxUQuXtQy9ZqzDWo/EqUm2fQe53fdxijIQJfLbLw
-	SUSK5lMRWDIw3SNw0NegszpnwF5oZ/Rfh1RYUHZC2IAYzgDrKBvyZJUyAvRz2F2Qcr4Zxeow8O1
-	vBJS68LLFtmsNb34ua8C567zTbktpBMnwn7rFPzN8boMAgn5ci2uRtakIVVjnJUn4BohpMdIJsb
-	t6tFwQspwPrDuNbEhuIaO90FQiDh5N2StGLag4JYU8MTiQRFG9nYuNJE6Y6jaJxGxZxkITElc4N
-	z1i1H8gInuF7lGRmqIPIW+w7cXMRtsdDq8ATEX6Yf/VdUxkiqkYfL2l84V6Vd7wvpyVoqwIKj3S
-	u8ItzjpEJAO0BUxAi21BKPaI6sWPeEIVCBHJDjIVFF/q9Wi1p+3Mg2st6h6ixB2goUtEsY+LQEA
-	5460lVB0OnvE6chFxOgGMe8LvInGinmxGsNIzanwywBLVEj1Vp6RWRxr4zl1v5g5koBBUSQitSc
-	jEE+dI7ky8rWFiKnL0enaySi7l5XMr5nF4TRw7qan7rV4ARqtgeNIECP1SaCQABrbtfcfz0i4t3
-	o86zQQ2h06FcPnoZrn3CsOV2XNNXfJOHwsp/bn8=
-X-Received: by 2002:a05:600c:154c:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bb887c3428mr727320425e9.1.1796121527363;
-        Tue, 01 Dec 2026 02:38:47 -0800 (PST)
-Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a1e8bsm817193485e9.9.2026.12.01.02.38.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:38:47 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:38:46 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>, muchun.song@linux.dev, osalvador@suse.de,
-	akpm@linux-foundation.org, azpijr@gmail.com, lance.yang@linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
- HugeTLB folios
-Message-ID: <aw6jtnFk2fZi99-H@tiehlicka>
-References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
- <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
- <aw6PjVj1Z78xpqnF@tiehlicka>
- <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ctz0jk0T;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 83FB142A1A;
+	Tue,  1 Dec 2026 10:41:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C0971F00893;
+	Tue,  1 Dec 2026 10:41:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796121675;
+	bh=TMls2m4mDQnGj4UbhrZ8Mr2W79PlZFYdhqdPZmSw8gg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ctz0jk0TRoxPXX3wW2I60S1/PmXNKte7fTEzfxKEuZ3BTJtrV2++Dw29suwc4Hile
+	 iPnCHC8I7iz6PrqSshhh/calQWYHoEHpeZb7npMdxXVY6Hmb2DyocRlajoRnBcLy1W
+	 HoApnDcR07rmLLbOYeFZrOIcgCfDwd/MPDaEe3tDgADljrXd3mXSxTJRKoplasszks
+	 U7xARdOr0uD54busmwepNxUmQiW6RCKYOEMfufQK+UVdCFDKMr6X5N6m2fbRZuCG5b
+	 50j86ZKorxEQzue69laA+mJkkBcHd8WAsV4cIwZY/BMNSFpYPOl1NlS49+G76Tx0u2
+	 apE9JTB5eT5xA==
+Date: Tue, 1 Dec 2026 10:41:04 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Eric Curtin <eric.curtin@docker.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Anshuman Khandual <anshuman.khandual@arm.com>, 
+	Ard Biesheuvel <ardb@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, Greg Marsden <greg.marsden@oracle.com>, 
+	Ivan Ivanov <ivan.ivanov@suse.com>, Kalesh Singh <kaleshsingh@google.com>, 
+	Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Matthias Brugger <mbrugger@suse.com>, Miroslav Benes <mbenes@suse.cz>, Will Deacon <will@kernel.org>, 
+	Vlastimil Babka <vbabka@suse.cz>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Guo Ren <guoren@kernel.org>, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, linux-csky@vger.kernel.org
+Subject: Re: [RFC PATCH v2 00/43] Boot-time page size selection for arm64
+ (core)
+Message-ID: <aw6dC1gQL9qK9LDK@gremlin>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: D1ABA40007
+In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+X-Stat-Signature: e367dmq3u9mtyyk5f71q73bzoj88gcsq
+X-Rspamd-Server: rspam03
 X-Rspam-User:
-X-Stat-Signature: tuty99huiqt34zzqph76otwjph9wt8yf
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796121528-306078
-X-HE-Meta: U2FsdGVkX1+AtjwH9sILJ7HhubHk3teqBz39DM2EFDoeI+FYWW13nvZ54syvmLbYt8JIHiMa+89YQJ/VnP321q3dBlPcc0izy6diRkcW0NQrltd3t6dA32xPWWUcyDzpPcVyIdCmNnIM/d2jARmLew7o9jYUCVPZE2wm8jdbBQzwZznqqkIzQFNIbtxT3OQDI+OruFTNzC8eCFknwEnyn2KRpi93u5u0BrsjgeUJzyYu4OvuQsi7NGrxZaI0rmz49H7O5KzUfvOe/fPeDbwC94qrMqH4LW1nzHyY4vaNBvK2uD9jc7XINdBbkR9K6zVNF5Lsvu4UF1T6o582gicATZumCsw/jdCdIgjv4IqIrPsCksduV9sszLut4IzftKvYMHwEgL593UIF6/bHy5cNhVTVY6+CNwjYwEkS4sbtaCFcD+Onj4rtj79uAKAi+NzxT5IHfO3YkXErfnhlelxpp9B3Tb0p7qWorOybk1QCYdcZcsD+NN+TX6vZOtLjfAcA0cfnBcVUdfeSPM/Vsga1+75Kzq2kvHFVgRARMJoH7dH7w/BNgzHRnUa2CuhLcdeLAa4sYYu5rEQBHLYyHar8OS7VwHlpEMNtCGo9FgLM0OjSaIQHoI4KssvFDLa6Z0PqchmOU2PQYYew4Tnj6X1Hqa8h6BU1KJvM6y5JYK0VR6DGVpLzCnERKvW3su68LpimvzsHs525de+gKtkO4hXJaOWkYO4dycU1vFMRPh0W1PWzWijVts622TGpVyzOzSEG8iq1wgRDT1EXCYzLYgS9nxTKVuR2xjk446QkyO4JH2A3a6+ClbIqNAvRyQE4DoZ+4XAblVxxX1p0zqpQuGpWYsh7zuAf3mbeyUsGnbEHU1I2MncMyjpXcwnPpotjhztFUViG60fAo/B27xAvUrMu9da+x3FnDSt3dQ6WuXlSwo750N3p5pgDYqkf/l7JlZR3dLPsVxxN5HD/Zrz1Pk+
- o8BohEg+
- lT1i3+4WASCNoglcbTOsmOXhLa/xNAdZeQE+5Y1oOFUGX8EJgXr3JdLfOeYj0Zrbg8Xl4O9/Qg0IzMCD855kRuF6XAquCKyjTu6rJkOeJRZUDJXkVNSOjGFfl3JQmjdFfQOSD6tk8VC0rlF7Qq13vRVf2D8mTlXCa3rQtEfN4xCcCh+Aw10zE0WqSjW6dTp8fJFIoOOpdquRSSpom+HEq3M5Q3mXGlEwMdVfUULmy14dI0MUzb8fb7t0GK5osfk6DWLSiqPLMtE0LeuTpQex4wvCAC5HclG3bPFNmJKF/MNl+qxtbrM1XGU849ydTZmDIgN5KXljHmpI1SpemQymgRIhYUP6Cqf1F1vPs9rBBtVEAFYYnDnsaIYfm2cw9cOGUH4U9ZZDYyOJFBZEs8pSQYgoIYxJaiVcpfM84y+hLLo+n//TSgofWeDzw704SD+UsPQhhcgIJ9paSD1hySUViL5LGQ8daXsIk52F6gG+aNDfS1ACLqaZXnm7nlBWDN08m4/PwlBYWrJGGSrfz/KAuGYmQS8R/a+sp4QPV66hypMsoj9fKQkZyBWIBUkMW9ngsEH2pip1l7iIShAWELg4yFYi4e4De0faNkAr4
+X-Rspamd-Queue-Id: 24B4F40004
+X-HE-Tag: 1796121676-79498
+X-HE-Meta: U2FsdGVkX1+gKTn12WsbHOZhTnGvy+fvqXtUvNNSdBwJ/EPWi+G6EUw2CRExa3+w20BkrvyvTH8g5n7YdhHtXNQlOdZz9GCvEHnG145cjr2dYwk3+dOCH6id0kPweL+qNedxcA5r6GScUs+OZg2++6M/8Hd+p6I3xdwr5ZfR40K4b9hlf5BbT8GhBBbB7Fwqnurs+aRQuysS49SKxa9qcGvh1vUU8A7hxgEklH4NzpdctyJOM1ovGTH4C5UZFQccm4837XY0d4E17zZZTM6JInPUILEyfJaXkZ2/Mg3q5q2X87SKRI7lOgKItDYc31vrM/emiA3Gb9gBLcvpGjh0Ha6HCtMHJb3kBUMhCpKRPIsPHxV88M9zD2yXX0cfFrGunPUtecvLGSu6Yw9RbmEGLt5rlI6sklQ3o7jKU8hDaAy8/mkMkqSqO4KSAAXhLXw2TY0FyhlJQr7MioVRpZTLVrOClU05L0Jp8W4ppuBMQRpHUPtrhi/R+CHNKHf5xF3vXd/LJuTqskA7UX20cn6fQV4/evoG4CofMTH8m3DsM1pfy6cBPFMZN5xJTaJduz3FvJTLBM7rX/lrJlD9qnuVFIHMyHgMNx4UQKmh1BXbnIe8R504o4KftvLIrt6Kzso7Xf6P8ac4xjP417a3CJXUYDkYLmx/mngzR0xwPxk4tSHNLcUvDAnCqwyFY7IHuqxeFxYXtKSGZMDUjhIryVnuwoe6DX52KvrI7l+ZUxOASX3eDodfb7ZFhg2APWuZXTpKYEhu/DihEKvSLUtIP3G8us5lfXlA8qT/N2qDkgLHn/7XdfvSC5ITNc7y8EX8AdudSGwQLWWUiQc4cBZtMXIZXKycUlbDocww0b0K26FFzMDa9KcyxpE3ndhCnTyjjOjDKnCQkqIsS0HTq1fuIiy2mWsBc+KK+hYFatcsu2I78WHRvSTSDcdlpBkFyFTs1B4od4TT2xtHE7ocPwl2ich
+ L0Ke1Ynn
+ Olh62op3qVk716wl8RzePC+1XK6dVl00xS+8xMi5Ih3klQsXSztOxGbwwQtuuOobChMcjHr9QOWfigLc9MEEOycHEorNSKMyvf51VIekkhfZSV1tdwrCVh3eUHFHBiUL2eYmfuJd1ZH18UT2CYENsjnoIoPsQS8qJn8CdjLZ6pbJFqdtFq9TrBykkl0Abc63yOZKuertFvMY6v4Rk9GUFcewjEsESoUKJ+zYi+sc11xhUC9mNMjSIa8d3trtWsj2oeK4IT81dmOYM0zEQJUa8eRaUbLKlJ9aiStiJrgzADjjgiaN+hzhB+yqmLauwGJBYwpE2XymJcwz34lS8OO5rLZ0HEQyveNCg5w0Pw5lWnGwr6tY06iQ2aF1pWjbxzOWz8gqMMAd/SeHyA6p4/9mNZcKd5YCrOEI9UjJh2TgY0ovmTeXx1wUcALr/qGoQDlWc8YZuMiYk76ZKnGrTQcAtH/D8YIT5JYMdL34WoqTC5LunZPVa/LpczfWG1VFt627I74axdYqfjsBSqkzm1ccIsUUR6g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,35 +104,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue 01-12-26 10:26:03, David Hildenbrand wrote:
-> On 12/1/26 10:12, Michal Hocko wrote:
-> > On Thu 05-11-26 12:07:44, Qi Zheng wrote:
-> >> From: Qi Zheng <zhengqi.arch@bytedance.com>
-> >>
-> >> Long-term pinning treats explicitly CMA-allocated HugeTLB folios as
-> >> unpinnable, causing unnecessary migration or pinning failures.
-> >>
-> >> These folios already own their CMA bitmap ranges, and memory blocks
-> >> overlapping CMA areas cannot be offlined. Allow HugeTLB folios with
-> >> HPG_cma to be pinned directly, including in ZONE_MOVABLE.
-> > 
-> > Sorry to chime in this late but I just learned about this change
-> > recently. I have to say I am quite surprised that long term pins
-> > failed on their own cmas. Is there any actual usecase to require those
-> > to work out there?
-> > 
-> > I have no objections to the patch but I want to learn about why nobody
-> > cared until just now.
-> 
-> I previously had reports from people using hugetlb_cma for backing VMs and just
-> wanting to use vfio for device-passthrough.
+(Please always refresh emails, David for instance has not been at redhat
+for a while now, updated that one at least :)
 
-OK, so there is an explicit request behind that. So probably good to
-have that mentioned in the changelog so that we have that for future
-reference.
+On Tue, Dec 01, 2026 at 01:51:32AM +0000, Eric Curtin wrote:
+> From: Eric Curtin <eric.curtin@docker.com>
+>
+> This is a continuation of Ryan Roberts's boot-time page size selection
+> series [1]. I have rebased it onto v7.4-rc5, folded in the feedback from
+> the v1 thread and Ryan's v2 work-in-progress branches [2], and split it
+> up as Ryan proposed. This posting is the core: the PAGE_SIZE_MIN/MAX
+> infrastructure, the mm and kernel changes it needs and the arm64
+> implementation. The conversions of individual subsystems and drivers
+> (fs, net, sound, drm, block, ...) follow as separate series to the
+> relevant maintainers; they only depend on patch 1. Ryan, I hope you are
+> happy for me to carry this forward; shout if you would rather post it
+> yourself.
 
-Thanks!
--- 
-Michal Hocko
-SUSE Labs
+Thanks.
+
+Speaking generally, in mm we expect people to gradually build their way
+towards larger changes before we'd consider more invasive changes.
+
+I therefore wouldn't recommend taking a previously sent RFC and re-sending
+it yourself :) This is obviously even moreso the case given that LLM
+tooling now makes this kind of task fairly trivial.
+
+This work previously got stalled, as I gather (Ryan can correct me :),
+because drivers also need updating to reflect the change.
+
+So it moving forward would require a concerted community-wide effort, which
+given on-list volume in mm and more generally I can't imagine is likely to
+happen any time soon.
+
+Finally, mm is in 'firefighting mode' [0] so we're not taking major changes
+currently.
+
+--
+Cheers, Lorenzo
+
+[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
 
