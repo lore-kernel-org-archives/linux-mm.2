@@ -1,114 +1,175 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9361606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 889D3606A329
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlNVzbe6
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=o/iqNOFF
 Received: by kanga.kvack.org (Postfix)
-	id CBBC66B05BE; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
+	id AF8D26B00EF; Tue,  1 Dec 2026 08:22:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C6C916B05BF; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
+	id AA9B76B05B1; Tue,  1 Dec 2026 08:22:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B83496B05C0; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
+	id 970C86B05B2; Tue,  1 Dec 2026 08:22:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B6976B05BE
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 86CD0120E89
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:31 +0000 (UTC)
-X-FDA: 85495458342.28.3A7B584
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 87E0620009
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:29 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dlNVzbe6;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 63A5A6B00EF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:22:02 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7261540E83
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:22:00 +0000 (UTC)
+X-FDA: 85495477200.14.D06A872
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 856C74000A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:21:58 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=ziepe.ca header.s=google header.b="o/iqNOFF";
+	spf=pass (imf27.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.219.41 as permitted sender) smtp.mailfrom=jgg@ziepe.ca;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796130869;
-	b=lSi5UyUnrjcOYwkX0yP0xoKBcPmeFDjNM0NeCX1nayEaWZf8Tbn5kwcTUNmG3E/3vhzn0q
-	0km7Qo6C7NFPtnv80nwyy4JK2GIIrekY1GZeT5cBmghLTnZr5eWirhZbmWkF71GzIw3SCS
-	/9lxfkL0QU0T8pAqLPtnLp4CyZDM7ms=
+	t=1796131318;
+	b=dSIiKaXxwTBGsBrEVUTSyk1ZddSCrM8cXlvZpF8R6AGmJhJOBgSQasJd3zoedjtRdJHEZt
+	d/h2t+5oPGzvo1HQ+36NeKp7jusouf7P2333UE6I9UgVlX+q0w4fs6EE3dRjPakC04Wla7
+	PphoWnJKl4deH4W4FBadfo/AfJ2Pt5M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796130869;
+	s=arc-20220608; t=1796131318;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=38BfFgAyLUVP+xAiZQa9Qe90D6VwH0OFfNEJcsNDU/8=;
-	b=gRWUn95LABfHxw69JQW6p/mmUCghCWhjc/19DREQm95TvSvFOMuSO1KlPOIjnjLQFE7Q1X
-	sTVbr35VACOccrMyG2+vm4jkMebf/zD9E19yPSWVilxfKs7yDviQoGh7tfdIynoRSgOyH7
-	Na2eIkU3RCNJZZrAv6BOMh+3vscbddg=
+	bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
+	b=FU1Q4gsu9Y1w2WxBaVWVDUpvv4Zudgyxx699T1yC5QitWynXEVaT3hui66i/CTMEfCfPMg
+	OLFCw421cDBF5DNXPhh0oyWvRiuZNgpgVpzDPJdUhm1NViu20+lvHh6swM8O7GVLIDRGFN
+	NGmlO8VGZt9AE40bytFiZo6tUjAXqgk=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dlNVzbe6;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CC1BD45139
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82A6E1F00933
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130868;
-	bh=38BfFgAyLUVP+xAiZQa9Qe90D6VwH0OFfNEJcsNDU/8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dlNVzbe67H/ZmfyvVczBrGERCUl206mG2HJ5RzB1Y+fm53HOjM6aw1Qy/hVpspGmU
-	 a6kZLMquQpAJMDrajRiXyZFrFULYOSHeVZzTXIwdMdb1Dl0isSKbijde8XBEwiv1zP
-	 mwu0sn8QdupZKcBV1kKzfov+VFOKn7CGxHIDKp6AYOPCfX7oS9uYv8ZvXtagRPi/ko
-	 LvexX1wV+JOPis9hR5+1QRlRVXSWFzUPnpBixztK8zzk6CotLeQh7Qx2TpDHV36Fca
-	 z1lzbx3jfJkVjYdr1/JP3k638AcZAsgt01q+JYIa+o8LXromchmGsjGIC7OltsMU/B
-	 wo6+GzCrxE/4w==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51a14bd405so862404866b.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:14:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHo5ErhvlXS1TG49k8R2ROERRAB5hVKmEdQsYNJ6lmPOh/VIUN60Rvu564uQub3GvgXfCO/TLQlQw==@kvack.org
-X-Gm-Message-State: APuU4Z/DQje9Mn+Jqx8jLnn2v7IfEFaxE21DIDHBSY0xESJmw5Ejdd5W
-	GlxVm2EFxaSppsNNCJYpkxTl5piHoarJZSsk+PQzVOSto9HnDyv6H30yzSYK5xnbcEkT2CMhMpm
-	bOCmvHbwgA2gCwhLh3BRogYmgTGTBk9E=
-X-Received: by 2002:a17:907:c07:b0:c50:c04d:cbb3 with SMTP id
- a640c23a62f3a-c516adc890cmr2415728166b.0.1796130867342; Tue, 01 Dec 2026
- 05:14:27 -0800 (PST)
+	imf27.hostedemail.com;
+	dkim=pass header.d=ziepe.ca header.s=google header.b="o/iqNOFF";
+	spf=pass (imf27.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.219.41 as permitted sender) smtp.mailfrom=jgg@ziepe.ca;
+	dmarc=none
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-91f0274f88cso155287336d6.0
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:21:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796131317; x=1796736117; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
+        b=o/iqNOFFhmBMaQGYntYVNwgXIcHIHXkH16nyD+KVjy63dSy8ZyRLKEzG2HVGIbxUiD
+         CbrJZSBdc0Lhp7tNH33fLI44ExbsHZUKsuBi4if4Pvq1PeezlmqbItqqyEZb8eqDVelT
+         lCFA1cfhkwe5Vd8imHxF1ycQRFsuFHxu5DRMDp/05SZxWRn5wTKwXUvM0zrXIRkG7QSZ
+         lNEFqj4rKu0UUWrEHZrya4Xrx4Zu2pmBM4F5Rla+EfEkXjcOWaSZqWrhUc9l0XDB0Fxh
+         7MdG4LFaWUcmx0bX+p/l3k9OEGcS1d8KnktZOff7/RMInInkmVjAq+yK5PNSdUCLimMM
+         5wlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131317; x=1796736117;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
+        b=Y9khthVfHnCrDcmB7umyIfdh/AF8R+W392YGSWgDNv3yCPtZ+zAJvJ/rS6CQwR2rG3
+         15oBj0Qq1XyonxxdNQV48CsHl+mDjVG90m4TYL0/bq9/EoleGfOqlMwmfElSEMVC2CYt
+         Hi6mNA3viOVOwceyh3zcUGH76T9jZunxg/yniscaqDAMOy7WWZ5yXlesrdYPyEChYkTv
+         9S0nvcENGozGcHk3C0YQ4dRxMfOq2xeUxHaN7pgf7blTM19CmS2/i17DYhxxiGW6h2ZX
+         1BhwpRgcTW9HeAdsLQ05gxZslFKkm9LRcxr2ECYeGGMiZfesO4UrfNJDyBmuV0wZwtGY
+         EVpw==
+X-Forwarded-Encrypted: i=1; AL+hErGHtENMOmYfygm1D0gZT0gTPiifDBJzuHxg3l1NP6MSaTs4UjPAV3uhZyIyCuzeTeg0WlvER55J6w==@kvack.org
+X-Gm-Message-State: APuU4Z+bMtlEP9732GJKk44XBQRJWcP+T/j/4ogHPTLOLju7d5ejuP90
+	uDdGPEnkzXIxT830M19TP6QJhqXsMCxlJpVr3gx4CYRuyLmqWWcQW1/PRlFhuUq6RAs=
+X-Gm-Gg: AZFdTZetEOPYFbZ9wRFU4AJvASdEb/LsGXLkb6IjEDYDO0gFdDcrRrwcabL5rqjjwUD
+	y6BSY4kBH85+67U+rcdLH3zGREXBRRgflOGSVzPVumDyEQzFSuWvUdW++zMmeDaC4DCnUlFwzJz
+	5zKdURhI7T9qeUHnQPn2TTywj+hN/eA4uv2dcUVG/QVJvfwyeh4n1e4aaiConEdzfz4PIKjw61G
+	wNyTN1iTnQk4zLo+kw+C3fARWvOWEyJDqyqm7/JMYkcGAZncFz1AXRZFK6F1k/2oL9HS3g15jjC
+	mA9T5Yx4PlOU3AMWk5xoeIjKHB2BYfbUTQzuuQaDyfETx1EK9ApacjYfuyv3p30oQ382aMCs8DZ
+	CgaJbWyr8Osf81F7uuhvK4dQON/BVGFSyGunPqeJ/R0ht6+TaGTQYjbPavm7O19MdR06qaaW5PC
+	8kkaOeZ5JJeNtvKw7oB+JyFnvL5G1bfH+MNQxnAaN5HAyBE4tMPfpeWhVqVao6aikBcpqKjoJze
+	ZwTLi98g0vFZA2osEvRiO6bA76QZvV1QCHteg04wT7wtaoEE1afDBTpdHA/5yJnq5+4bqOftfpb
+	bKuA
+X-Received: by 2002:a05:6214:2682:b0:91c:67a7:1373 with SMTP id 6a1803df08f44-92134b89818mr707056536d6.54.1796131317481;
+        Tue, 01 Dec 2026 05:21:57 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d0e35sm323498396d6.20.2026.12.01.05.21.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:21:56 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYNnw-00000000mzp-0ke5;
+	Tue, 01 Dec 2026 09:21:56 -0400
+Date: Tue, 1 Dec 2026 09:21:56 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
+	Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+Message-ID: <20261201132156.GC1856591@ziepe.ca>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-5-aneesh.kumar@kernel.org>
+ <awQd81MwZqi55gf8@arm.com>
+ <yq5aa4mybbmv.fsf@kernel.org>
+ <20261124134621.GI9566@ziepe.ca>
+ <awhVoDXluqpncgcd@arm.com>
+ <yq5ao6b83o6y.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAKEwX=OUt4=wqDLiPvYuiTnkpuZYnszkuNQScNR93hHhVPRRGA@mail.gmail.com>
- <CAO9r8zMMGem-LTJQseT5xSSBjfr3UX2gzG_ftpw6+KF8m9v5yw@mail.gmail.com>
- <CAO9r8zOY1E7gCYnJZAfKvyHcbj8e2WVuXMqsaPGPsKR4-9itsg@mail.gmail.com>
- <18e53459a8013078.3137322e32332e3235332e313736.12c7b6.0000sendgmr@google.com>
- <avVVRYkIAQnLC_Yu@google.com> <18e8fb5c1c4d127f.3137322e32332e3235332e313736.289d37.0000sendgmr@google.com>
- <CAO9r8zOtL4t5pwQOE=SAWeg=k2TkhtNXgV6CJJGNTwuTebKpBQ@mail.gmail.com>
- <18e8fc17375582a2.3137322e32332e3235332e313736.2a6db6.0000sendgmr@google.com>
- <av0L2-OtxcWpQ09m@google.com> <18e9058097a70f62.3137322e32332e3235332e313736.3e9981.0000sendgmr@google.com>
- <aw5X4jq174p6GMti@google.com>
-In-Reply-To: <aw5X4jq174p6GMti@google.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 05:14:12 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pambJzj9DwVr1qLkccJSmJ3kV19_8nSOnak31H9I7ccWB11o1Z8brLGq8
-Message-ID: <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] mm: zsmalloc: make shrinker compaction budget-aware
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Chris Wiseman <chriswiseman@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 87E0620009
-X-Stat-Signature: sijajanyup17wcne7ab4syx5ryhor8uf
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5ao6b83o6y.fsf@kernel.org>
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 856C74000A
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796130869-80851
-X-HE-Meta: U2FsdGVkX19I6ji/C1tDCLIj/Ng2nUgiS2/TdiqKDfJTzTXOrvhbYqQwzPDdtBSIKUF6riAxJcqlwyrlmLiqnGFb/t7gSEV7Yt7W5kH6MwkedcBhL/qOVUbn0NCBvBrWWPD+NzWWq/M9lIpZ6CaQpR575OE/m/pSufAO4DpLEqjzKz94zyLwflklHl2rELN6lro/8CxWHh1kmRgBlWDIXG6yeScrC78BhmDr11Ut5hbQJYytuCV3H1VWJ+SGO+bW5GRo55s74srDkzvcG76UviILZrbO156TwTTmrVYfOE5kYpW8U3BnqCOtcf7PlqLdnWKxmT0z/ojY5C3+PsInySG16PCR06BUfe52xKlBXNrSTnrnCd3bi48nhUuLjRI3/acHDAy5vgNhq75aTnOtdqEwkyHlrwsgNVWmb/HOmYAuo3jZlKtQRAsLmNiQxeXpML9hVCrI5pgHcroe+bZFIcu+3GNsC9nZeOwIJ+huiFCxHmAfHGtp1/quUeyrvsIfiqIaIqsYwBWwST+vXP7PhZarxPRb1IQZm4cFZFCSLACDH8anQdWN+T20PVuKYQ+t63DQdUs3lneVxsVQN18y8UxD2I+s5cgPEvIqhVaPKfUZojsmXHcaobctHtS7BEpIvIwKAdaM0pOWK9wYc/4aXBowmH70+wNBHP3k1LORWEjfpd1YQPZYTVwoooFG7nmz9iWYjU8y7OowrS+DMdAdRPNbCe6nO3tWZ+LCn8t5pvDBIyB9hpHMelOBZPo1gNWQov4riJDmxcpmvm2P6Scn4wtFpChfWzPGnOjQvfhhQWbAlcmE7OGvzwHCfHoAau2dSlYGMg/9maTqHwPn4+6lrMTsfNxu6W5nd9+zzVmwmXdB+WJTbP53CJsdVYC+Wv8BCMQpouEuzYz8E2iNmyzhBq5HDVBzoB5T1uO3iGF9aXHZWHiT940Pzf9Y/IRb6iMO62SmYSAER1xYSZwqwnm
- /9zX0WMs
- LqDcGWw/4KhcKrDVqui8vua2SgXfqDGcxaWslUQF5xxWQf6dc1CJc7t125ujGMnjLBdfH8wNcQFpseRuKb90aB6Emzj8aOESRUOms8FYH6jPKMCCcf7XA/IgFkUyQmYZNTMKo1edhzid+QN2jhj6nzU7S5JH15oQFweNhJ0KV2LlcSIwdUwlqowmaKV31mUMz4bkVTeJ96qvjCpxiG8KCXNN5tIJbyjdkgo5MKYSa+FbNkuGc4yf8ZJitFTqEYJ4Luu8L7OxJeDL+X1uw55fpVubOIpsqv3Eb66tS7sJh+bZ42jBM4MfG/0FMk1JjcXYIcCi4n7suiAoB5Thv+ayCFiH31HlDcL3aKDccwqb1efJPHikLGxK/8Ca2Vsg5dnsCU2bahmnU726A/pUXvgQHEPZgDZiC+OCY5s0q9n+ZvkYIPbC3vwrmWnxxnYdrXYJn2YSzqCJHzvSEHHJyiqs0bJ/uzArJQqkb5XJOqWSZI2uixjxy6+PfVg4xu5QMi5C48LjBTPAlTSc3FZV5r2QPBcp0AvjpCWKLK0CJxjx6IK3SI6ZcCNsHnxRxgcIVQ8YMflgOeyy+XhloR9sFlYqHKj1zW4q70k53GONbGSFjgCR3p6w=
+X-Stat-Signature: yh4ryjogztnhbyg7hxognzwsdey9y57a
+X-HE-Tag: 1796131318-986206
+X-HE-Meta: U2FsdGVkX1+vlycSpox1Fk5OSDI6jro1uL0/C4PMQEcGIEDJ2D1mCPBsTVISalXJW4/UHPgiNZ9/1KN4Ha206NBAaSlUfONnjpy8E5fO8vE6MCLwTbQKjVXO2CMUaylA5lnbgWpHfW7NP77y0yGJhEhExUoXqN9QlGplDdz/ki7MwQ/dR3nmfHRDk+VGXCNJPibP2rIRFKiaG0bSoQPqOUKsc/7aqFh3mcQeCQkQ882JBgkTfmgYRNdKUmA9MU7MQsRlALtN0OoSWrVQ07exFc7BnWI7affMKEsnQV5OQbRpJ5FdabjTWMsXQWyr2uTXR/46DCTJzJtgwODTI5f+MTW9wiZpEYNpSrldu2DfBeWiuHHfpECzw/AOyVaNomrpmVZCFmaZthaGmaRZfUvf3oFSXOjbSEDMWjncASC6d6RihjXJqkHd4EoSt9ace2wlDtf1N2YL3U7+xwTeJ5VO988mogCTY+nw2OGxxwUzkMe8dadka7j325PKEysPkcYmeNkaj4vLAfpTx5Du+y87DsXr95MXTX6hxmgmi4dyj7RlLGqF0lwdIA7NyrDe5SAbSAf7DD4U7+7lJLxltbVlcUqym4MbrE+Z73oPM6GILRJ+QDiO/70Ax5L+IMzCmrMD0FGanXwvRiX92N6R9Cf+h9taqWuYYRKh8TctDfjkTwp3bSz2FxLiBY/kBscrW/YTD1QqAmfpK+HlDZVBUTT0A7NfyXzYY17ShjchutR9eHh+SzPoFZYtovOKb2tUDxGF3iIk3X6ec5kf83/+YJvo7u9kh8iMmTtYPtnOvyKwaU4pmFpmu248Zg+IN+R8UkS450iemBI8EkbUZCs0Xuiy/mCWrURXH3qg1PcrmuiOGRFAmjcc1SsU0F5bhHDfGkeZG+GQ4Ot2oDtPK+XCqRjf0c1A1P2gxGxXHWvKd2hIBVzwOrbVQUtffxXozS0PvwmkpsmOKROhcUzrY4Qn3wn
+ OQJgpK2O
+ zB2+THrNHBpUT/Ull/66rUFeNk8KIVdKUOKIOz+Sx4d2+E4ZxtUsAYQEkmlJwxLKqFHZkFhM6uq0lptiE+tj9b+iKOraPteW06jxUvCPGnOwgqhhwpAH5DIbnQ5DtWtCAAnkfp49hXLXQBzK+WDEI/d0Cy/CWc/HcVPrfGNakTv5AGrdmhUza5ZkdqLFmtxaH2LXEqiU9jB1TcO/XCto2LKquSsbh0r7wuLh0sZ6bUSOk7WwtZ3d2vPM9q0GKoVd8TjzaecvbtErZeBJ2jXVNnJ5v2Xn4mlxny41rQnNvli8wMkUWNyGx6dv4O7ZLlAB3SYiF16u6pomN8j9FtJdMTMR3z5w6xRgVZECLqhr5NyMMBKZJPMPyGQgS/hr2VImsmGtOXt7bPwgQUbTxVJwuIr/6yXkDjKCl5Q0CtxRKxR8GanaMa05FJQBeTFcF/Y/JTvJgrZVR+k9MsVahCUX+kWAfyApaaQQ/uvbkqK+QKWSDubq8lC7DsJ0gBJR8FHoOebvUS7QhUVX8LtRvQ/uA7GYmBYW+O99RXzoxxs0+Ur9L5CkJcFs3vLf9zn/gQAvuQaiHv35EhMZJXbB2W6ut/W4LAy6d8Pbd4oJU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,40 +178,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 9:17=E2=80=AFPM Sergey Senozhatsky
-<senozhatsky@chromium.org> wrote:
->
-> On (26/11/18 03:19), Chris Wiseman wrote:
-> > On Wed, Nov 18, 2026 at 11:25 AM Sergey Senozhatsky <senozhatsky@chromi=
-um.org> wrote:
-> > > On (26/11/18 00:27), Chris Wiseman wrote:
-> > > > Nhat / Johannes / Sergey - good with a 2-patch series that just rem=
-oves
-> > > > the zsmalloc shrinker and adds the unlocked zs_can_compact() pre-ch=
-eck
-> > > > for manual zram compaction?
-> > >
-> > > If there is no shrinker now then does unlocked zs_can_compact() matte=
-r
-> > > that much?  I assume zs_can_compact() is now called only from externa=
-l
-> > > code, so it's not expected to be executed nearly as often as before, =
-or
-> > > is there some other reason to make it unlocked?
+On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
+> Catalin Marinas <catalin.marinas@arm.com> writes:
+> 
+> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
+> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
+> >> 
+> >> > Taking Jason's feedback into account, we could have the allocator
+> >> > request compound pages and recover the actual allocation order with
+> >> > compound_order(). That would avoid passing an order to free:
+> >> > 
+> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
+> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
+> >> > void free_cc_shared(void *addr);
+> >> 
+> >> It probably shouldn't be order here, that is hard to use. Just size_t
+> >> len
+> >> 
+> >> And round up internally
 > >
-> > Ha, fair enough - started this whole thread trying to shave 70 us off
-> > the shrinker and somehow talked ourselves into deleting the whole thing=
-.
-> > Definitely not worth adding lockless reads just for the occasional
-> > manual zram compact.
+> > Minor point in favour of keeping the '_pages' naming and order is that
+> > it makes it more obvious what alignment is returned for code that needs
+> > it like the ITS. Otherwise we can just document it, I don't have a
+> > strong opinion either way (only that it's simpler than what was proposed
+> > earlier).
 > >
-> > Happy to drop the pre-check and just send a single patch removing the
-> > zsmalloc shrinker once Nhat and Johannes are good with it.
->
-> Nhat, Yosry, are you fine with zsmalloc shrinker removal?
-> If so, let's land it.
+> 
+> Thanks. I'll keep the byte-based interface for now and document the
+> returned alignment:
+> 
+> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
+> void *alloc_cc_shared(gfp_t gfp, size_t len);
+> void free_cc_shared(void *addr);
+> 
+> This leaves room for a kmalloc-style shared buffer cache in the future,
+> where allocations could come from already-shared backing memory. Callers
+> would request a byte count without needing to know the underlying
+> allocation order.
+> 
+> For now, the implementation will round up the size internally, allocate
+> compound pages, and share the entire allocation. Will add this to the
+> kernel doc?
+> 
+>  * Allocate a physically contiguous block of at least @len bytes, rounded
+>  * up to the sharing granule and then to a power-of-two number of pages.
+>  * The physical base address is aligned to the full allocation size.
+>  * The entire allocation is shared and zeroed.
 
-Chris's data shows that the shrinker doesn't help save memory because
-zswap tends to fill the freed slots anyway, and it actually hurts page
-fault latency. So yes, I am fine with removing it.
+It is "power-of-two sharing granule" right?
+
+And when doing the ITS conversions you'll need to min() to the
+required alignments that Mark explained.
+
+Jason
 
