@@ -1,128 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35740606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEF7C606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jKbylz3T
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Ygrxv5AM
 Received: by kanga.kvack.org (Postfix)
-	id 5C91D6B05E2; Tue,  1 Dec 2026 12:07:53 -0500 (EST)
+	id 2472D6B062D; Tue,  1 Dec 2026 12:08:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5A18F6B0607; Tue,  1 Dec 2026 12:07:53 -0500 (EST)
+	id 21E9C6B062E; Tue,  1 Dec 2026 12:08:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 490526B061D; Tue,  1 Dec 2026 12:07:53 -0500 (EST)
+	id 133DF6B0636; Tue,  1 Dec 2026 12:08:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 2BD336B05E2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:07:53 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 96884A0F85
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:07:52 +0000 (UTC)
-X-FDA: 85496046384.17.6172920
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf27.hostedemail.com (Postfix) with ESMTP id BE83F40011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:07:50 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=jKbylz3T;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf27.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D38806B062D
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:07:59 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 602F9160F42
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:07:59 +0000 (UTC)
+X-FDA: 85496046678.04.01460FE
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 23E37C0007
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:07:56 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=google header.b=Ygrxv5AM;
+	dmarc=none;
+	spf=pass (imf22.hostedemail.com: domain of torvalds@linuxfoundation.org designates 209.85.208.178 as permitted sender) smtp.mailfrom=torvalds@linuxfoundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796144871;
-	b=q5z+f1Jlh4NRNLSIuW8LSnF+lX0eY+r9hAACC5gnUdnUEX9+rsHgi1qGlo4gBzxKGpBzbK
-	sl9WsdBWGdes3i8TcUQTqxoZb3I56XBEPE12C6xhhwW6j24uxqSWtEZKPTAXf6jmMN1OlW
-	WRCkZWsjICtjoznQx/K/X7ylOWRv3no=
+	t=1796144877;
+	b=C6Wp5WMItZloxFpDpRhn1veD5N8GJoyvFwB6M8ASXVWatxiuNdt4ektWghB4hbEmc+eTkB
+	FX3sQdRZVCyrZIKWRsLpTlkK5gXy08YXvWRZ5HtLFmgF9CJU+Pu3uQlP9NxEl1GdznAww6
+	JDxPBviQYUa6+iOxFRyv9XK/L8TXQO4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796144871;
+	s=arc-20220608; t=1796144877;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GYIhG4qXbhiNNTUHCEPlQlNzjD2IIOu2VXVhd75pLJU=;
-	b=6z+5FRLmsl9NQnhczoOJbe8pogb12XbygUx/g+XJZ5QZQRBX8jENfZFsBHHyFieBCstDuq
-	GpufTxqEQDxSYbICY+btnaXQ3KUNvXZM/1x+l+uH44ug4KyXeE4SFLjBsFtv/VrwFnnbSH
-	DUi2fsDkFUjjSlNihT2eVch7ucSqqpU=
+	bh=iZ1r+ESWVIk8hq0gffYXvRGh78FFg2yPYc5ewxWCmEc=;
+	b=TFspsDtP/Jth5+FbecWn0TK7+5MutAo/4shNX9wTGUecRMFAY3jgnfbYF1/Dwz8ZzfGsRx
+	kfVVwvSHLg6g8DSwBZsWt2FLvKpLqLgidhrgHDcSPUtCQBsyAEBJPa8F75j+KbApseFK/1
+	9aXdhUgHM1mpJ0O157W7yxdoQhmECn0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=jKbylz3T;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf27.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E290A1A2D;
-	Tue,  1 Dec 2026 09:07:46 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 667A03F7D8;
-	Tue,  1 Dec 2026 09:07:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144869; bh=0g6eQ/StGyI2KDkDWO6IlvIfnP8UrVS8sx1teq53cmw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jKbylz3T0QKem3jHDRvts5aX4KS9PN/05UoBbn768pSXVMloAHG1II6elz9yLD8IS
-	 3d04Jm8/7gXb5a0hZ+8pUkAG2rCmvwm3wjPOCHJ0TahSJ/AmudYaTO9pkOQiLKZzM/
-	 Ze0Sl36LOcwuAYJxGM+OSl23X5+BBUAtFVxerXsA=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:06 +0000
-Subject: [PATCH v4 04/20] ARM: mm: remove custom pgdp_get()
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=google header.b=Ygrxv5AM;
+	dmarc=none;
+	spf=pass (imf22.hostedemail.com: domain of torvalds@linuxfoundation.org designates 209.85.208.178 as permitted sender) smtp.mailfrom=torvalds@linuxfoundation.org
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae6a0ffb55so118531501fa.2
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 09:07:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796144875; x=1796749675; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iZ1r+ESWVIk8hq0gffYXvRGh78FFg2yPYc5ewxWCmEc=;
+        b=Ygrxv5AM2PzQGy+sXY6kfdGkZi8oqqslixyAOMZ2Bv/49IyPaz3swd+eDql1B978Fp
+         Hi0cqLR1MAr0TdN877v8pkZJveVPPVjg3bxKWyzPqKJU0HxLHIv8xemBs8Kh/vuij23P
+         7m8qi18Y4p0Z6GIM0S0k2gVQLeMK+cAnjRels=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144875; x=1796749675;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iZ1r+ESWVIk8hq0gffYXvRGh78FFg2yPYc5ewxWCmEc=;
+        b=SPTOay7tBGVEB2mGfNg/9am2rgQypRYqf+mf0/y1s96NPW1/riOgYQEiCxykMU9Spj
+         Mtht5XEJda3XCTvJ9/fmuigLqjvxWc/3Y8JHLbgew+3UEBxExbTM/9X6cTS9ejPjZ9XY
+         GimyPt3HIYpbWH63o4Lei+LxI620snYuSkYHfc3FLAswBfQmuMPpGwb1fo+mWARne9Ni
+         y1Y7MngIOYpo/2WyVc/EHwRBQtEtuvoXIFmyD25xaK5Eqm3dg7bWBP04QysPgDq+mcQq
+         6VMw42HNlLMxNwBPnsaFqWYFxUBtZD9lyGUN/JrkiPpGNFHpdzpaIBSf6loob6p8nApJ
+         qYSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFRgx9AAIV3trqtWimWJuFRxgxO1mqR8Kk4Gy4GpE270oxUGouh705PtkTZ3gP+pSeZT3C/9/YtTw==@kvack.org
+X-Gm-Message-State: APuU4Z/HYAlzZ2bqptEifimdEpEwwi/fhAZUHVTdRjuse85kAz0uGYU/
+	AteUq//pYNmIPA8fOGH9jUPXbFXiJnfZFL/3rg2BGajpCZATFQ+bHpxlzY3ZGwWytlpUUrZFI29
+	k79o0mR4=
+X-Gm-Gg: AZFdTZee03Wln/ZTUFjjZQvZMrKe/vWlDTSjutsWCL/10duQapexbbqkbio0iurBUUb
+	vRraylabZvvOhp3uuSA2lmUzhJ0n8P/3yw0IC2iVlSCatlYl6u8iK0lludfWrabk7EWNYq00Egu
+	fbMHJcK92Sof5ryMtRznCHrFwDBfI9CONHimFkT5upzkQZylcWpaYvhu/rRJz7hmgtKsbqzOTK2
+	JaTQZpknMLouzEWfN7SOX/52Stujo+EWeoTqE781ZT+xOjhKVlVmUgm7IPJuUclKaLBnOfzh/AO
+	7qIf4gNfOdYg5MwFmierZ9vK+6qQ5SAwLGXSGF8DnTjZvs9DC/7b1rMqpo2oOpJg68atagymLqi
+	vSMaosPz3Xufe96Ted6M8oeGCuJbFJCoiFTLj38Hx2FNjYznV6Zqde8ggfNcRyyIW1bsClCeJ4s
+	0fKLwjRmjG2rveKKrPEm4WYy26N0a2wfunxqQM4PG5PGCPwmTYO9On0k7iVQBLIghvJDFSVyGDd
+	R95VIW/cKW7cyRUDIo+9lrpONenffY1mIP6tTttyDvvVLAstDRP/DcgMgmVwQnGXVpSvOHySqn5
+	0H4MvwE01vtB2ZX0Malb0OGy0Nv35GkcFxhy0ZYGuh3saOVwYywgVYwqBqtmZiQbiPkut6k9jWv
+	M9w==
+X-Received: by 2002:a05:6512:1045:b0:5c1:acf1:6c9b with SMTP id 2adb3069b0e04-5c1bc6803eamr11520147e87.5.1796144875127;
+        Tue, 01 Dec 2026 09:07:55 -0800 (PST)
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com. [209.85.218.53])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd064420sm9092611e87.71.2026.12.01.09.07.54
+        for <linux-mm@kvack.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 09:07:54 -0800 (PST)
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c51d016c75dso727561466b.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 09:07:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHhZuxn0YjPmeHICV3TamHg9Adm/dJjse3itXJlu6aiaunNtKLvVMb2GmMMD6j7jRo4L9N3SPV0SQ==@kvack.org
+X-Received: by 2002:a17:906:4fc7:b0:c40:9839:c892 with SMTP id
+ a640c23a62f3a-c513a88a001mr2951081766b.19.1796144487380; Tue, 01 Dec 2026
+ 09:01:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-4-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=934; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=sMJM1JPs1rT7voiWe3yxYnbDaRCrKkVFCHxzTGaUF3w=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv68WOxhv8XnKiv/WuGP0WZKEdWcgTSrTcyeP
- qG8LQR4VTyJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vAAKCRBt1cPRWsUx
- M5zJDACqNlLVlzti2LWX+MIqkPZlQDpl4TOHUg8ZcfeHiyVipLrvjdyADb2wc5dtumy6Xc6bwEn
- DIWh3oj6+N0ZyH88g7vOCEKD46aNkPyHRbOlNMufvkEJDP7jt47HCZrOoAuWDIRObgraCI3D42G
- lQAdAmGxIU+oytLGson1D1M/Jm07pp4dGDPKD07OyhB88OFbl/LUyTTYsS7O3z7cDE2V+kfIfgr
- cWskJSUnYFXwguF6lRXo6ao1tS9DS7tRwKla8OAnOL3voTRC+KtjR5LypdNCkRUj2Ocu6W9V0s8
- iND1d0jXyB1+t7W5iiMEB7ghE/veBqPgeRJ+/6wiZ1eimHrTXqXP8CaP+1iVPbOW26ydEBfAf+F
- 71lyZrPyWqitprdKoTp6HsLRtyaByU2Sy6gwdhy3WSemar9nJPWcmqCF1k3gALpYCxGLi4Co0QM
- xOqYXCMVEw/COzr5W4uiAYZwDHoMdygLN43wLjB7JaX71ByaeuWC1iRUAHMrWNwX67XLY=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Stat-Signature: xc6819mkhqf8b11us9pk9bpf6ksuzw7b
+References: <auaFhOa5EBz4gJwK@gondor.apana.org.au> <xdzcyoou73blpfdlgy47i2ktrcsffnclerzojpgrxphid54gjc@nicdcvzqx447>
+ <auqtTjXhD8is-y9f@gondor.apana.org.au> <CAHk-=wiE0KG+jkhmJWifXuAVivtB63WCWtdEpGAex7-T0SHd2g@mail.gmail.com>
+ <aurAxRpCwzeyXeVj@gondor.apana.org.au> <CAHk-=wgPvbYRcKpQ8WTH-EYZRgMG0KSH+cZxY5-Hyf+X7JjWsw@mail.gmail.com>
+ <aurJZ81qnbiHH_P1@gondor.apana.org.au> <ausS3LQNkdc6lBy3@milan>
+ <auxDm_YO4oACA_d2@gondor.apana.org.au> <auzOjphJ8DWpXwUy@milan> <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Tue, 1 Dec 2026 09:01:10 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wi4cVNLGXR_UTQ534JqXEep_wvPv14oztj+6RDG=U_WLQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o4YRFOIhFpTTTTHaTUqsgkpLv7cOUx-aLfi39RHLxJAz9mLJ9-N3eNqFc
+Message-ID: <CAHk-=wi4cVNLGXR_UTQ534JqXEep_wvPv14oztj+6RDG=U_WLQ@mail.gmail.com>
+Subject: Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Uladzislau Rezki <urezki@gmail.com>, netdev@vger.kernel.org, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+	"Liam R. Howlett (Google)" <liam@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, Michal Hocko <mhocko@suse.com>, 
+	Baoquan He <bhe@redhat.com>, Alexander Potapenko <glider@google.com>, 
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>, Marco Elver <elver@google.com>, 
+	Michal Hocko <mhocko@kernel.org>, 
+	Linux Crypto Mailing List <linux-crypto@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Thomas Graf <tgraf@suug.ch>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	maple-tree@lists.infradead.org, Lorenzo Stoakes <ljs@kernel.org>, 
+	Chris Mason <mason@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, stable@vger.kernel.org, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, Jordan Rife <jordan@jrife.io>, 
+	Martin KaFai Lau <martin.lau@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: q1977zoyapmwa6rzn6snb6rtoi6kzh73
 X-Rspam-User:
-X-Rspamd-Queue-Id: BE83F40011
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 23E37C0007
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796144870-804418
-X-HE-Meta: U2FsdGVkX1++1j5+Mg+KdnjL/L5hcBiETpw4z2RtqcHQuIKBoU5KsFChUykceEjHSEw5rq0dfGZG7rgb8mFcEfiMYrj3qnyoSqxgm7mFMJsqIfbkJZc/zZN426/7/BEP4CpatTOPNz9BMkFaQ1frAlpUEkBSGBhKlwD2FvT5QkU6H4DR1Y9pUKtxeIbnzLdFenN5VcmIUl+S66/qxM2I71i9aKHI3LfOMNuBHZCdc8sIrlv/bpAbNXkNKuldKOJyT8a+1YzQslXRNtnyz1FIWdc6hlPwqmA0VpUAi/KGcptFEMd7FhpDYl3itjx9KI95Y7sGJG2uQlVSYWtucYRpsko3mbSMJIeU0ww9GRd8xLYDLSpo00a75JoHum1PeTnfB6jmxILRgkWDgdAcFnTsP45S15ULVMJZLrbc+jAa/luZU0G1rpuBoaylflF7wwjaceOsyGIOH4G0FltSYOT4awa9IQuee0NqK1b7+tLydnFTS7a6k1TabJ+sxsfwShpvp2rimsiItphYpNFFCG6NA0fVLf4wg46Y7amjqz666NAO9Q99Nn4fbPlvT6xmJU7knlbLJM8OQX0mey5J6dtMOtI2L+Mk8Idi7eJ8VFeuq3r1adhxh3OcKglF2peQ+H9ELn4T44CVyF9sMAF/X/pzv/Dp67hJO9736B0IR8IjLm6kRVCLMXXPAPbHKoyTWH/NYdocr3jqYS4o780I4Q3Wt1js2ggcTCYeAFmBkl0EfwqedIbjeJfW015o45i51TcMBX5KimFhh1j4PUCjsm5Uot4uucElwvHz2kFmSxwhUyrb7/+T1t87I6eNaZOusR0409Z9cuL/ejsFlTHmuTxJn8FDhl1U30jbrC2Dxc2JxLY0mtV3W53SF/26Cz1d5XdX8geT233XIrzNCrkX9gS8AGTAw/VGFMr1VZoF7/TCILD2aj6q6wnHjiZ9Gjeo+lVpYJtbJTSZjgstuF/h3vo
- phXtidKw
- OdODJbNFd9w/z7HBZG51k3FNA7OYunv48F2WFhfeGa8SzzYQLsGzj+3y2D7IC69GXNiY/J0lHngPRSqZv+hXcRtdTGPWg125fcIYiLs8PwmlNbjKBCRg4lRlrLWzTAl6BDTam61ak6Qc2YD2Oc679eYY5NOm3N81jRQadCoOgQHKDWce7oHBbOEpJPXg13UWVP6c6el4tgMiZTauWA67mRIoOEmV6OanHmALWKdU1cQXNcmpB4y2eQwsIl+8TeTcmRLlS/1tk9TicoefYTPpqw5voOx2ovxW/SFNs6F5Tq7KmeM/BApTYj/NMtGzwsqDIefJ232OabJ4AQL6b86eSYoqCJoNKD1HsqfzVsqjd8owndYAFsBfxDShtj9xNyEvLcmEgUd9a3ijIjNc9gg8WO+uUlqJQJ/jW9KrBBoAi5g38D0fGHPLBZyMbzWrxAemm3SjTxrpuu9gW5Wg7GCnzEstAZm/dx7faYMpjLuA7P+e3oi5l/WtxrY/2SU27nnBPr1906TZdxffu2ZqL9Ci9GuUCUVwQEvltLFkYBboVUxribSI=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796144876-148630
+X-HE-Meta: U2FsdGVkX1/Q3/Sk1UQpwT0x2MnU7G9Lqk2nra5EW3/ZUIudDHCoSPtDcrIrv8V881SOQcx3aE+yxnKXfh1cTxAnxtbAR3c85GoyFcY8uhbHCYoZbDSHpAO77yLCCrQ8dsm/AQwu+uHbGEAVkQ01pRJ3U9lpv8yXKVcmLR7+CX7rYiEpCFuFgiM9QVm6Tx40iHaqUQwogmX+pF7nXVYLAiRSfl8OeMojel1sEabewUPzd5lGwqx6QtWPrJtyrX9mTAZz0L8Ma0QIo9rb0Bu5nOLCmNL+93DfZqafRb7U2QEkJI1G9Qg1yG+dQavuQiYOlJoFUPLBkosNfSP9+5VxywrK/LsqQdS0vFekQdWzJYGq7H6JYbi395+doJwPUdtwQmoc5vxxuogfLXyoTSWC980VIOUMKCpMkxqIcbo3aABlz5XrbbwY1Ub04gtVy2iQo6zqH/thAKzNMXHAu8rS2b/yZmcfK71KswR37sQpr0dgvSNUY2HKy6tEAlQAc8m1a5ZQD/paOAjghY0G33OG7w86G0YV6ZhQoeu7tgbSHQIHPrqQR5nLQUpGPhmQLaXh/jIYy7CQE+sgG0EM8vfHj/OZPU82tbulllGW/ZA0zMcDQD+nhLq+YPmR5n8nLEOylBCOhchloAxPZ4p33YL5xPEDVXJAgnOcXM0WDxBSePYqimIhI8qnvTkanT1uy2i3GhKkRegnYccevXHjfX96ck2MvE+ysf5hcpw0YcxtXEEO1IFhyZlPOlB4dCJ3Q5rNQ07PiYYP8CXp39yoqsf0ktxlA4/oH2+8LGARIjja25XEMh/CCnucGjqoLdTYKdDi/htyXcDuGBpy4tAZHPop+VhzQ+oc4fUR4CvyavBqcWxT6txb4rFIgU6SUwulXFgvgrJQf24RKctd+YGAjnqOWv0TTp5frXTJtcaleCqC3JiFaOouUd8HuZBy6EnSThM7SUvQO/w6bXCOJKsi1RB
+ SJ9KfEMI
+ FZDaPzYKzrvZaI17iILK0Z86rgpUNtbkUfYabtUhcTKYWa4hC5ZzfJhw3haPCcI9Vs3SBla5vqQe4TonfnkpMxBPARRk81tzkwjboB1xZ5ybk2H4tc8UzQZ2MD5atVPUo79ADlJY+SUBLLL7jCTwjnep0ncZRFTOkhVDdaIPzuUl6Dty50tzhBfnXNdFLTuVy49c9m8gkPJNh9VCGHRCnwVsVTsZtYmXnUAkFMc1W+C5Vps7PjOtaIi03SnwPgc8rEtH9LPlGCdkN6p7XS3cwJhuvHHrkQXr1Sleq+9G+FzcghVD+9IAhpN6XPMGT+1qlLNi3DwMOWhTql9lUk11RkMDqltgIry3KMAbYMZ7HbwK/gqPnBxJHP+gsdJEhmwVSIpOFOJ50yCv34K8Zx+8QnkL1VSLqcBNC8jaf8w+1DwYBe5U2WdmRnr4UiNfrYBbYxRMh7hoXCU9Rk8LdFuMrCUUK8F3tWFDFZDXHeTveodPBNhGM+f+DgsiLVJGzedTg2A2TpkPkpRHtS/mdsLr0T9p24O+1In7TSPK3c/LY6/Jk4Cb9uLn1zQHeCe2eyvpjh9VMR5zDTX+i20hu+5ftiScUd4r91JB6hzElpUhTHlf8P0syykSi+elP5dTBL2znljJDGnptlf1I376TCUIH82J7CoCA6GWsHn//gY4td/4TLQbkw+FTlESGoE78hGvljwt2rWu0efJ60FI7Wta0+c9BnjGVXm9QveKH/5FcdiX8woa17hdTvJoOREhCb7dkQY8p14ZbJApSRfQEkeP3NOtECD9oZJZwy+a0X/cdz1WqVERBet7fFIPVLfw9qyoyXgVvezmZKPLjrVA7PPSPJtF0cu+bv7bkMWPw2eBAYu9SFBU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,33 +144,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+On Tue, 1 Dec 2026 at 00:52, Herbert Xu <herbert@gondor.apana.org.au> wrote:
+>
+> Fix the UDP path to not call kvmalloc when BH spin locks are held.
 
-Now that pgd_t is no longer an array, rely on the common
-code pgdp_get(), which is a static inline function that returns pgd_t.
+Bah. I don't love your previous patch, but it's better than this one.
 
-Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- arch/arm/include/asm/pgtable.h | 2 --
- 1 file changed, 2 deletions(-)
+So I applied the one to just not support kvmalloc in irq context.
 
-diff --git a/arch/arm/include/asm/pgtable.h b/arch/arm/include/asm/pgtable.h
-index 8dd17d20faa33..ff3868acea945 100644
---- a/arch/arm/include/asm/pgtable.h
-+++ b/arch/arm/include/asm/pgtable.h
-@@ -134,8 +134,6 @@ extern pgprot_t phys_mem_access_prot(struct file *file, unsigned long pfn,
- 
- extern pgd_t swapper_pg_dir[PTRS_PER_PGD];
- 
--#define pgdp_get(pgpd)		READ_ONCE(*pgdp)
--
- #define pud_page(pud)		pmd_page(__pmd(pud_val(pud)))
- #define pud_write(pud)		pmd_write(__pmd(pud_val(pud)))
- 
-
--- 
-2.43.0
-
+              Linus
 
