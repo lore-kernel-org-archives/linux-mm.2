@@ -1,146 +1,173 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6812606A322
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCA17606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:41:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HducbSr/
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BYDdEHIc
 Received: by kanga.kvack.org (Postfix)
-	id E5DD36B060C; Tue,  1 Dec 2026 15:37:21 -0500 (EST)
+	id BCE146B0610; Tue,  1 Dec 2026 15:41:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E35546B0629; Tue,  1 Dec 2026 15:37:21 -0500 (EST)
+	id BA5726B066B; Tue,  1 Dec 2026 15:41:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D4B246B0640; Tue,  1 Dec 2026 15:37:21 -0500 (EST)
+	id ABB0F6B066C; Tue,  1 Dec 2026 15:41:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A4EB36B060C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:37:21 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 3EECD6B0610
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:41:12 -0500 (EST)
 Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2E6FD161047
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:37:21 +0000 (UTC)
-X-FDA: 85496574282.12.0A40BF5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 5A059140006
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:37:19 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="HducbSr/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796157439;
-	b=yx1NxQmJB6CDQ4rZ3OkPRlxF3XAdqj8eB3w7U+zBRAh62/ixKM1cB+KKlrJK4yb8snllgK
-	rwdOwZLPhmROtsUOkmGmTrIk6rsZhfc8XGrCNLVUDOP/dlGcNHu+dLJwCNWyEHNerozjjy
-	nFuXU5Un4sc44TO1Y83LnLLP2CqzyOE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796157439;
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 80D741C4B89
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:41:11 +0000 (UTC)
+X-FDA: 85496583942.12.481369F
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010023.outbound.protection.outlook.com [52.101.85.23])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 821961C000B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:41:08 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=BYDdEHIc;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf21.hostedemail.com: domain of jhubbard@nvidia.com designates 52.101.85.23 as permitted sender) smtp.mailfrom=jhubbard@nvidia.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796157668;
+	b=SNyQ7zK/dR8uIj7+gmmJT51z6W1znlem8E9smSUfX0PwGUJsRSRTEeB6/sOUObM1YydEAE
+	MCnsNJNclqN8caMhKa3pEFZT42hz7AksyDQ37Yql8nlmpi6Q0lSs9lJLuVNTaaKGh4Clqv
+	Ibo0XDa7hmBqj7z6n5wvaHwOjtnliiM=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796157668;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JiGh/KBJLRdW5QT8YJEIlOqK2DTxiAAia9zaaJAZy0Y=;
-	b=2Y2yQaUxOOEVif3/GI7utCFWP0XKmBo4YAc4j3RL0JfJM1R32ohPtHi1IG7BFFYYDkTarM
-	AM9huey31b+NIgVKPYBrCsi62CxFBBUMr6d1qQ9Chq/ikS/gaVw6FSAKeKiqCl6YqHzBON
-	iPX7OcjUrhPi0lA9ix7YlEb1sdoUSJU=
-ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="HducbSr/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A7DAE43AAA;
-	Tue,  1 Dec 2026 20:37:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623C41F00893;
-	Tue,  1 Dec 2026 20:37:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157438;
-	bh=JiGh/KBJLRdW5QT8YJEIlOqK2DTxiAAia9zaaJAZy0Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HducbSr/cPVOlGIeiDfusOdDITu61+7MJa+AVX1hkF9mnz33PlPRBdAZNdENRSF1u
-	 HIN+a7gEit/qRsUDcdMbFAjc31Om5ROUT4+x9atWaZiYMerkP9JDWXD1F1ZA2hdrw/
-	 Ao/ueydYGH2VIKQjYgc3ZdMcKx5m9eS267TnLef+wNMTkCtcojVe59oltGXIKCTEs3
-	 bp7sEl6AzjY6pYYoOROINKpRw0Ucq8CUbC6fSNqphn2C1yBtc3cCqQnW2y1/yVJPDa
-	 C4Fz/CGaw4W96M0WNEhwCBew7WmQQLmLsMvByOuBEWs+9aUVUynQPmbGW41bKM+ghA
-	 TWMrWVYmXSv2w==
-Message-ID: <3e4f54eb-02b9-4e2e-8c95-5108ea4164c9@kernel.org>
-Date: Tue, 1 Dec 2026 21:37:12 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	bh=NURpPRDBHEyUCZwvMMr/r6BIRdgUloynMAwvoVwF+jk=;
+	b=kMSo6xMW4p8lqBMBPLZ6inzLyWytPltnI7SgtbXC0R8SH434OQ8strl2GPNL9KWTzKbs3B
+	JBOvP4kkC6EYKDNVOWgK4tPh9osDFzpbIi8NkS198AKu9anE/dmmgzFDaPVpQqKsUAUOh1
+	Y43LBBXM43L25TfmS5mJPZsVPXmH7Sk=
+ARC-Authentication-Results: i=2;
+	imf21.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=BYDdEHIc;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf21.hostedemail.com: domain of jhubbard@nvidia.com designates 52.101.85.23 as permitted sender) smtp.mailfrom=jhubbard@nvidia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Kl6rGi0A0QzST4u/Chy8ICdvO9MREyBSB7CP8o3jBsRaM3m3/59puEhhTqfxWkkrVBQaTzYxqfEcQ0RKoOhjnMC+i7lGLcc8L41WfrWArRiHJJjjpp82nYvm/9F8aF4WcD4vZYKYFHGhrVAFdEVQ05+XtiVHSQ2fT5lepoNP6yujhXsMC+C4H4J7BvQcRgZ6VYEt5gGB3axxeJfTuPTtrmXbLzntbQweotAawd6HXwgDaMqBGnLd2dRtv7Xjle0rDsPJ66PlY+jtrVss7KyLOUITsiGGLNBGGwVpp7TjkomnUpPe39F7V20z8hvlOTqD8Gi15MuzhVIAxO1veOwIOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NURpPRDBHEyUCZwvMMr/r6BIRdgUloynMAwvoVwF+jk=;
+ b=mPggEO4X6tA5x8si21z7tRgEXRRfu+mb3YwoHwRnobj04lt4sNHteBSQUT/fhFOsPJOZ+aD2FsI92djfeODvMh7LG8z2A3lfs7Rb+eNwiJ7LuPdNX4Ls86uPT9H6HPMToNya7OWNwFtRYO9Y5zWnvbvN6Q/mCGHvSlukeAwrfJjS5QepohgBEC0viU4UZ4aTsaWllAQXVBR9xwhr9s1JGu7IOn0rmmx8Tl62JuZmg0RvX8v6aDh/vjkQWDATiKwhWln+/JorD/JHwpTeiexMm2AQNcJu4dUN7vW4O2eFWN3ooIgMjllU1u4fuom/5yHAxE34z48Q9G14m1RgMfrkRw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NURpPRDBHEyUCZwvMMr/r6BIRdgUloynMAwvoVwF+jk=;
+ b=BYDdEHIcypMW3FzcIj6L0naA3GTwugPiK0cEonzCVVTEwZHl9LG5kiV+l7CitS8t62M9MrZi7fv9KgVkiYGhbUj5YCKYY8stHZuOJc/wkSoG1Df7RTxUC7Spgosy6QfeCyZ/F0fvr3LX5uzXZsBV0r+ANV5/p//E//vffrghd95vMBNBvYDILE0Vjb0QBKSG00vrVfgrlT6Rgvtz0kd2lwVICAD4+SZymGwH6OYeWFioKEWx12zKEu3BRA4NVsd/HjFzFDjeReFdVpTZsLhdqfyDS8cniRh5TwIa8OrVrZ9wuI5UlK4SLzmjvh8+cdfljYDaXWQXKNqa2CR1Ngut9Q==
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by CY8PR12MB8337.namprd12.prod.outlook.com (2603:10b6:930:7d::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 20:41:03 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 20:41:03 +0000
+Message-ID: <423144f4-2673-4289-9bfb-be7cb684a2a7@nvidia.com>
+Date: Tue, 1 Dec 2026 12:41:02 -0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
- HugeTLB folios
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>,
- muchun.song@linux.dev, osalvador@suse.de, azpijr@gmail.com,
- lance.yang@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
-References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
- <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
- <aw6PjVj1Z78xpqnF@tiehlicka>
- <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
- <aw6jtnFk2fZi99-H@tiehlicka>
- <3eb941b6-6cca-435b-9ff9-ad5aa044588c@kernel.org>
- <20261201122831.7ea6961660bd88cef8994fc6@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v2] mm/filemap: bring a folio uptodate if all blocks below
+ EOF are uptodate
+To: Carol L Soto <csoto@nvidia.com>, willy@infradead.org, jack@suse.cz
+Cc: akpm@linux-foundation.org, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261130181703.836051-1-csoto@nvidia.com>
+ <20261201164332.1108544-1-csoto@nvidia.com>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261201122831.7ea6961660bd88cef8994fc6@linux-foundation.org>
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <20261201164332.1108544-1-csoto@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ofzxa1esk7obxsiq31jgfa7brdgiu3af
-X-Rspamd-Queue-Id: 5A059140006
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-ClientProxiedBy: SJ0PR13CA0147.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c6::32) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|CY8PR12MB8337:EE_
+X-MS-Office365-Filtering-Correlation-Id: c9cc0932-8133-4383-0a11-08df4feb6aa4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|22082099003|10067099003|56012099006|261028144727099003|261021121427099003|261026121527099003|261102123227099003|261021123027099003|261022105027099003|261026140227099003|261009223027099003|4143699003|11063799006|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	07eijAylryE/hl2vcvkYQJzoW9eeshkvxsA0HowxRK19KXKsuvFEJkkU2DuuFbR2JLcKH3J79TmClqp5p1WEuHd5jGiHQbHNSvlsAOOymU0kpro06OWwV8ZS251jZtstdMcPuRaXsSOV8jIre8wgjrd3vZZP2VcTBn6j3Hv8MSkWVFRzE8aVd6IVLiafXBZJfnJrYrcBUprqKKy8J8ANf0eXD2CIelQ5+BuUTYdj5ZyrOVvE7Y1uZKe8kSbKOzD1Pn63SiQfg5aElZSXfVKw7cNPNZciJLioFNROJcVdsVSVrtRy9V5CWrY6V98aZ5Qv2AbbA6pIlGCaJTSO0OURCgnOaHJKvmc7VklGn3YKrhgCqku6Uknp/hMWEy3yjwVTHmFUpzuJXsFdk4/SoI5ekU5cWlYE5eIBH9KSKT5SbBmNDWM23KTPtAIsS5xfYIpOFoiprKfPtmZd20paOKgcy+kIS4+WYRrEYHXFBpAXAhVKGtCGzfdC+6+QD+FRTmYkPNEP5wYYF6XVk3n+TyPshyhQpJCiAfu2rB3zlkTW3wCTG6DZ74y4QrkePKj60hvMzZqxjPfrjWjQRrXu8KEiBMPJn6nsVGWLI/Md8lx5fDlgwZp3haeHYbsH50YQLYjOU3Vw1akNvudGRT4qIT57My3LRLPS59ZjWmEiJP9eQ8U=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(22082099003)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261026121527099003)(261102123227099003)(261021123027099003)(261022105027099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c3k4RC9XU0l3VEdnb09Xd2FWVWRBWVhtUHdRdGhWUERpUzVaZGdUcTNraSt1?=
+ =?utf-8?B?N1hqSnkwaWlEOHFTT3c2ajJyWURtNm5sSUduMHNQNlQ3T0JxZlMwOE9HbzFh?=
+ =?utf-8?B?WTRQZ3g2cWRhdmhyc2NzZnpJNGV5ekQzaWI4T1gxeHpFcVBXNm9JclVTOFc5?=
+ =?utf-8?B?dkJyb093SnB5Rzl2ejlXdGNKU0krT3VoRzhMVzN1RkZxRVJpYVJZV2drVXdB?=
+ =?utf-8?B?YjhJanZBVmQvYU9ldG1wbWtXdWZCZGV4ZUxpSjVTNVlyNCt3NW5qeTV4NXVh?=
+ =?utf-8?B?SjE1Z3VDTVRHb1VOYkd1UGxZNjNEaW5zdUp6V2RRZERqMTByWEhCNk05cUhv?=
+ =?utf-8?B?YnROZi8vUHovcVNJM1FBYXB2MUF2VXhVbmNvQ3pSczhCQWhvNTNDUU1CY3RH?=
+ =?utf-8?B?RXk3ZmRkd2V6NEJob2VBTlU4RFBtdlkwcUx3S1hUQ1A2QVRRQXNEcXZCbUsx?=
+ =?utf-8?B?NklCS0ovR2lrVHRiOWw2NHNmR0JzOXd4Q0ZFZjRqSlVQWnFiQStxZEt3dVJq?=
+ =?utf-8?B?cmIxOXM1V1J1M01iZEVIZzRacHM5eGZnc2Vnbi9CZ0pZTWRVQ0F5QlAxY1hW?=
+ =?utf-8?B?QW85K3ZXaWFVL0tkRnJDREdUVkFjWGNFMko3Y1kycnoxTDJBYkNsNzBEazk4?=
+ =?utf-8?B?NUxQOFFNaXRrbml5OGpPamJ6d3VXTkJPYUJWRmRnYXFhZEEvWm00WngxTkpI?=
+ =?utf-8?B?cGNPUlg0MVEvY3hva2JHdisrSm9NdFRhQmJFQnUxaEFVemY1eXNERFNyaDhC?=
+ =?utf-8?B?L2JMMXAxZkJJL1NJNXU2b1FYY29uYVVmLzhYUmlRTFNZQ3pJdjVGdWJWRThu?=
+ =?utf-8?B?NFAyZTdjaHNrMWI0bG5IZ0Z0bTBmaVdQQUxGQ0hHMGRlTUJzdU1MRUNxOGxw?=
+ =?utf-8?B?aVB1UTJXcXg2bW9LL1gwaERTNENTcWxRTTQvbmZHaEQ0aWgzd0ZVTFdHQjRn?=
+ =?utf-8?B?OUsrUlJTWWlqcUZqNzVENU1IOXc4M0tHcUVoeUdDcDRqcFVsTjJLaUlUYVVY?=
+ =?utf-8?B?NDNIYmtoQm00bUpxVVpxYnpWanYrKzdXNzF1c3U4STBhdVlLUFBQK0orRnRK?=
+ =?utf-8?B?YytucDRPUFQ5Slo2ZlMxQjdvMDhzamQ0N2NvSFRRKzJMRzB4Y3p5cVJiclZT?=
+ =?utf-8?B?MlRCcGh0bjIydEVOczBQenlFM1ZJckd3S01mSW5tVUtOM3VJdm5QQmRZT3Ft?=
+ =?utf-8?B?MFRjblZRaEFaTDY1eWt4WEU3VHJlYWhQNi9nRkNaS3RuYys4aHNlT2NGK0Z4?=
+ =?utf-8?B?Nm1MbHhvYVIzN1dNanNqangwakFMdmZ4Zm9ZSDJYak5wUnA0TjUwbkNOMHB3?=
+ =?utf-8?B?YmFCeEo4T1VGdUVyTTIyMXFhcVpWZ09OcTNxd2RuVmRTb2c0QTh0azlEaDA0?=
+ =?utf-8?B?ZFR1bjBMNHFlL1Z6RmdyVlJYditjTzl1MGx6VnhtVENHWDN3MEVIeVppRG9E?=
+ =?utf-8?B?b3hDTG0zOVIvYUF1dGJsMUtwTHpwaW9PS0MzVVFBT3ZaTHVwS1dTYk5Ydlho?=
+ =?utf-8?B?ZERoSjZydURGdjc5UmF5bmd2d3ZHZG5VT0xRTlZVZ20yU3cyMVU5cGdNTXpH?=
+ =?utf-8?B?NGRVVFhxMFQ0eWJnREFrdWtmZmlRODJtdDk0U1FRRzFTclY4YStpOEIxU2p4?=
+ =?utf-8?B?c1Y3TkRNNzUvNFFsRnNlYnB6VXBZcDUyS2VmYTlRZzNONXJiMUh0QXArcW1D?=
+ =?utf-8?B?SGhaUHRiODMwanhSK2g1ay9oaVhDb2IvWXBtQkhjRWVFVkRUWUtUVTF4cUVZ?=
+ =?utf-8?B?cTY5TjNUcTcxS1ZmTVdENVovV05vTTV1cHlIWWYzRkwyOCtGK24wWFlKR2xn?=
+ =?utf-8?B?eWZ0YUYvdzIrNGIyWFMweHB5SG01dzMzVnRrR1U0V2tKMkFXVG9WTGd5VFNG?=
+ =?utf-8?B?UlVTMVpqdG0rTDM4bnZaZ1VCZ3kweWhlcTV0ZWIrejAyQ012M1p6c0piWnJU?=
+ =?utf-8?B?THF5RTdJYWhybUlxUWI3NE4xdnRYY3NHbFYyV0Fsa1FFM3c1MGFIbXVOT3c3?=
+ =?utf-8?B?YUJ3R1Q1bGR3SWJjRTFLcVpvTFNFTGhPNmRTWXR0d2hObHIvNTFtUncrMHor?=
+ =?utf-8?B?SWJhVzVXcUJ2cWlIYkZyeHIwNVVVMVkrWExWTkVaNmJWTTNNYW12bDZaMDMv?=
+ =?utf-8?B?ZkxFbDRkZ0R1azhHY1hoNzQxbHlyM1VSMXlNdkp3czB5aHU0dklVeHg0UnZw?=
+ =?utf-8?B?Q0ZYMjVBaGhmeFNDNlhHeUlrK0ZqSHh4WlBFVlZGejdXNUZLZlpQdERiRW9W?=
+ =?utf-8?B?d3BGR1cyR0ZqZ0pHdTNpK3NrM2phRzJaN3dJZTNkcnhsanVvSmhhdUpNRlhz?=
+ =?utf-8?B?aFRwVGxMZTdkdStHa21xK08vayt6dXMzQ3Z5ZXA4a1JaVU1UL2tCUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9cc0932-8133-4383-0a11-08df4feb6aa4
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:41:03.6451
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2fMA0fLZuUVtEoc2eXLCS1Z566yaTzE/hq/6G5cJFZ7jhoxil4r9RReUflgauHsl4SRlCFsgJIUZdKxnsutNZg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8337
+X-Stat-Signature: cqth6fntyh1s6bb3ynbp5pdsruqm19wt
+X-Rspamd-Queue-Id: 821961C000B
 X-Rspam-User:
-X-HE-Tag: 1796157439-946152
-X-HE-Meta: U2FsdGVkX19NpFoyug7b0TS76DjBI925UJRwliScJ6cGvSpflYH/XBFljRlS+7xrbJFuydWblFjb2am85w+PkrDiMDD6dKytRXP3toF3UiYfdEJK/8kSmb6KNHPAQqGWbEE5ub/1N/qQ0q2g64jd1j1RH8oPSrs57+GtIe8DRt7rdiCWDsWRAF+caO/XtztgY6cVAYH0E0H9DFDEqXXBoxk/kawdbzJwjFmmhXwrDUGTp6iyI0wwF0Oh9NMLUwd2Ze3LmbKlVB2y1sQmSmlwwQ+z8UvH25qx03Y1b7UrkavEPlmzYyPvwnNDxvOSGHVlaY9+eS2YneMqPEnDSdDHwHCzawnGAGbY/78Z2y6mDfsVsPsWH0Sh5LiThklvSEVAUx+hUQezkb5gBKfq2e0gmUXXwiWiXJnTvT4h4CvHKTfEsJBan/pPcCRYTKe0CgZUazcmdahsT3M/PWEt0XNibpynZt/WDIlBHnIRlpJNO6g3IUbQKPhpaGEs/cLrL3Xfkd02tGFKg3YJJV8VXtcx1WUWL1IdpwrMuPd0f59TYrrZoMsWDOL+02uQ8KDRuRaoXkh3ac3tRguiug9m1COynf6A1kMow4j0cvl95SngtU2b6ervT4r7TsNHc9vKV7PawFR9Y7jv5UJU0uThe/y/YJENr2u+TCte/7Z2WqPuvLarI+A5+rT0r7EdfMdap0Qm6PsvmG1tD/JM+OQn7A91duAoLh3/4VhlKW1jXsH0oS7tprSozNk6e4FU4tgGOeWwb9WO0kDsul5uj/jnpoVEooNpKMInshXCo9lJUU3ISeEtc/3t0LbTcyA0bBgM75FFts0O9O0M/W75E1hJUvJAzrIy5Mcis9sHjqd4aR2NLnBkWFoytitx10/HPLX7HnsyMl5bymswRg1Lt4F8B5oAYsrPnLWSGzcez1G0NKUltdR+Y2w1Op8jj4DsUVy1n6qcys1LyUTt/dVDAZaetOz
- St+3j4er
- kwNSm0EsDkNGG9Ajq1hgd18srRpkkj+GmaTjqqnuQm5fZECncLHr5yig8VIM+6I5v23QM92BIopxqOL3SqTHsXuW0vc1y3OFvNF0eO8u3JOFBzDVe5oUA3sVsFISPg0yxP+KinAIxCi1rD01GV+FgmffFhD6CFgCPfmBQ2lQL/biyWakF+wTxuExuqus2KZ9XiHsC9XrdG9acbrX3fDRG1Xxvt7n9zCnzV8PETOEBH0JhR4YJTBKo6tT2rB1qDTnWlLHPaU2aqmlMQQLBIEA8xgc3B6WpGUuAeloOSDelcPPU6F1pmvhdxP3i/eUlKMWxpAps8xyJvHvdwdmHJEBU2avW9Z9ZGYoX1sf+TwN2Mkn7wpobYzQG1VswqYK/kZdWhe6iKXI2En1i+oB1mwSqDDrGy/ESrZyEFQ5FZbVxnj+vspCZ4DOZMUs2NfP35jHppzh0vBBILsh59zUOl360J0KbfKD9yGxEChs7nFU5dwIE05n32AIJWCl2zBJl9OJRn++o
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796157668-744562
+X-HE-Meta: U2FsdGVkX18/NZiMszrhlo4XJkuahfMmmXcGrvKnC+Qs75NH0SitPTneZRmmklFLe+uWN2tAw+3X2Hi0mrxHljLfpBmyqu6PHEd45u7NRiZslyLs0wCmjVXl+yuTInbld1vk8i3MJC8NzkqApokZWJm1eDkTJV6XWIhy5eBT4guwc4xUSPgG06anAEVYzsMeQvqBbu2WBps3z0Exke5BLb/VMWtESBMf7iEm2P4Cp9/X+Qv8Ua6W76blQ8jt6OoWPpI+OwLVKRsvTB9XE1h8dnrG/7YGhUXCn8uehOguOLMhUn3+/cGq9QI/8bsHEmdNZhMjHG9WSKoglDY8Z/5UBOePfz+89SJOJi70vRwvr20cnHPuSmrjSU4mL5YMONxXYcrUMn5x1VfNefm+9Dpy8OmqVdnqvdjs6/yaDMoET3T9MvEEiKmOnnCBbQ3EqaiJ12bQ5YLK6Au+T+N2Pj+V3lEGt9OebcvFY5vCK1NUoCkoY4lsXTgmEEYkIRiCZX5XWzGXcIgUmF4DxE0YCFcVV+RcL1a4f37j27bYiQjDZCVUsSBTl5GK57IaIjxp8maDPwXQKT1iVqrA6s8cplD6rE14d1PGmsJjpPcHOmzmuy9vCsJogGeZKshjFzz89NGlBzYQvwTUpZ+Saanu4Z9rtC2GXtNXjCJh4Z1xLhWZW31zw/QYDpfyR5WihfgaLoyXUwWjWfOAnsu3YMCY75tkr6WluBk1Sm+uCx5Ew8gWe7A/CDq2hSlnvUu8/pMGENa38LLq4+3EGoKbXoVQ9NO9jvNUcQ/X3RZYFBLwd+v+3frxFI4d3uimOZwhEJ/dMvjn9q884Eae0lw4l+kWZH/zVduAll0zQKTP+qvZtwKCLgxuupEBJ5z2pY+pVY+cT8pW64VKgAlJwUi9CIg4UKntbVKGu8dOE35wKYy2ErCrmLuOBrzV4+9E9W68F+qrQkl2odTprFZO2HEUtlYrnse
+ XxavZAsr
+ BfrH2bt/4wh7CSIxZj6ZV/T+KeQVoy8ETbWAb5t/6nsgHqGYLPXdFLPpj+j7kNLM3fTx5eRefsd6quhuhSTIrsPZ0rIOHYkdCCqrLNWzanEXssxqUVTMkiI6NVsKPMMZ3EScN0QHIUsvV/q/XFLJBgfhu66OlmXL6TBNDdcLmxy9IN4wE/KsJP3Fx3ou8ZUnrPvzvJrA24RctanfZbNTDhlqBXyfsUglpjTbuLY1VM3aqL7QCn6UCOueaDpjEP32e+3I5toVMIvKW8Ce/2o1/EJ/BD8WP0BgK5CxiYBZWkTMqrYBzXqbu+WH8oTfxiTjySc0gK0ykwkVMamn9XBDzT4qDqKh5bbxq/8NoiybIc0eePc7JIy/nODzqdlq41q8VwX5L9zqJUxd5qblBtivjDvu7IK56y8ExWlcKSqE4arW9leTKt3zF1EotswurESL1XjFxq0NKm2rJfdT/Pjykln7T/BJftZwFp8nMOlr+rLW106hVM08fBQNs9gAj9u1BQnUC4+/OlPUp4OOSoJeLsA4Pd3TLpfWwwHI7Ea4lesDZ6nTkJ9VCBFFhPeOHIcljjhOmNzZaedLaea2qQyn8k4svNYk4m3G59hfdMc6dFKx4/G1PSyIKnjXCdKwaEg8MtORnZpjqGnS6DKw+phIzmEy0ZsMSyqFiC0T9l/fl74FukdGT3pJpwustvftkBOZ5xnNN9qnrbMtQ1Kwe4taMJponnUVTDoq3ce3zbVdEKe2GCK3iiRXPp/jwyXf1F5qfWC0KCJ3ixrldBruxnd5GoN6uqQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,38 +176,146 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 21:28, Andrew Morton wrote:
-> On Tue, 1 Dec 2026 11:50:01 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-> 
->> On 12/1/26 11:38, Michal Hocko wrote:
->>>
->>> OK, so there is an explicit request behind that. So probably good to
->>> have that mentioned in the changelog so that we have that for future
->>> reference.
->>
->> I remember a discussion at LPC about that, where people also raised the demand
->> for PMD allocations from hugetlb areas [2], which apparently in combination
->> makes that easier to hit for some workloads.
->>
->> Yes, we should highlight that in the commit message.
-> 
-> I did this to the changelog:
-> 
-> --- a/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
-> +++ b/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
-> @@ -12,6 +12,10 @@ through HPG_cma.  Allow them to be pinned even in ZONE_MOVABLE, since
->  memory blocks overlapping boot-time CMA areas cannot be offlined. 
->  Ordinary movable allocations that borrow CMA memory remain unpinnable.
->  
-> +One use case is VMs backed by hugetlb_cma whose users want VFIO device
-> +passthrough. VFIO needs long-term pins of guest memory; currently those
-> +pins can fail or unnecessarily migrate the HugeTLB folios out of CMA.
-> +
+On 12/1/26 8:43 AM, Carol L Soto wrote:
+> When a filesystem block is smaller than a folio, a write that ends
+> before the last block of a new folio leaves the folio partially
+> uptodate. The write marks its own blocks uptodate and leaves PG_uptodate
+> clear. With 64 KiB pages and 4 KiB blocks, a 1280-byte write to a new
+> file is such a write.
 
-Ack, thanks!
+Hi Carol,
 
+A tiny admin note: a new version of a Linux kernel patchset should be
+sent as its own, new email, not in reply to anything.
+
+Kernel reviewers expect each new patchset version to start a new set of
+review threads, and so they may overlook a new version if it is buried
+in a previous version's reply threads.
+
+thanks,
 -- 
-Cheers,
+John Hubbard
 
-David
+> 
+> A read of that folio takes the folio lock and checks the blocks in the
+> range that the caller asked for. If one of those blocks is not uptodate,
+> the read calls ->read_folio(), which brings the whole folio uptodate.
+> If, on the other hand, all of those blocks are uptodate, then the read
+> copies its data and leaves PG_uptodate clear. For the 1280-byte file, an
+> 8 KiB request is the first case and a 1280-byte request is the second.
+> 
+> A reader whose requests are all in the second case never brings the
+> folio uptodate, so every one of its reads takes the folio lock.
+> Concurrent readers of a small, newly written file therefore end up being
+> serialized on the folio lock.
+> 
+> Fix this by making a blocking read bring the folio uptodate in the
+> second case as well. If every block of the folio below EOF is uptodate,
+> the read calls ->read_folio(), as in the first case. The call does not
+> issue any I/O for the blocks below EOF, because they are already
+> uptodate. The filesystem zeroes each block beyond EOF, or reads a block
+> that holds fsverity metadata, and sets PG_uptodate. Every later read
+> then finds PG_uptodate set, so it does not take the folio lock.
+> 
+> The read path calls ->read_folio() and does not zero the folio itself,
+> because only the filesystem knows whether a block beyond EOF is zero.
+> The filesystem also keeps an uptodate state for each block, and iomap
+> requires that state to agree with PG_uptodate.
+> 
+> A read with IOCB_NOWAIT, IOCB_NOIO or IOCB_WAITQ set is not allowed to
+> start I/O and wait for it to complete. A ->read_folio() call may do
+> both, so the read path never makes that call for such a read. The fix
+> keeps that rule, so such a read still takes the folio lock, as before.
+> 
+> The fix provides a 4.32x speed-up for the test case, which runs 48 nginx
+> workers on one 1280-byte file. The test ran on v7.4-rc1, on arm64 with
+> 64 KiB pages and ext4 with 4 KiB blocks: three nginx instances of 16
+> workers each served the file over HTTPS to 16 wrk threads per instance.
+> Each figure is the median of three 90-second runs, in million requests
+> per second:
+> 
+>     How the file was created                Before    After
+>     1280-byte write                          1.255    5.417
+>     1280-byte write, fsync, FADV_DONTNEED    5.041    5.169
+>     64 KiB write, truncate to 1280 bytes     5.369    4.949
+> 
+> In the last two rows, the reads never find a partially uptodate folio,
+> so the fix does not apply.
+> 
+> Co-developed-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Carol L Soto <csoto@nvidia.com>
+> ---
+> Changes since v1:
+> - Simplify the EOF-folio completion comment as suggested in review.
+> - Separate the can_read declaration and assignment as suggested in review.
+> - No functional changes; retain the v7.4-rc1 measurements.
+> 
+> v1: https://lore.kernel.org/all/20261130181703.836051-1-csoto@nvidia.com/
+> 
+>  mm/filemap.c | 22 +++++++++++++++++++---
+>  1 file changed, 19 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/filemap.c b/mm/filemap.c
+> index b74bc1e..b0d93a6 100644
+> --- a/mm/filemap.c
+> +++ b/mm/filemap.c
+> @@ -2553,8 +2553,10 @@ static int filemap_read_folio(struct file *file, filler_t filler,
+>  
+>  static bool filemap_range_uptodate(struct address_space *mapping,
+>  		loff_t pos, size_t count, struct folio *folio,
+> -		bool need_uptodate)
+> +		bool need_uptodate, bool can_read)
+>  {
+> +	loff_t isize;
+> +
+>  	if (folio_test_uptodate(folio))
+>  		return true;
+>  	/* pipes can't handle partially uptodate pages */
+> @@ -2575,6 +2577,17 @@ static bool filemap_range_uptodate(struct address_space *mapping,
+>  	if (pos == 0 && count >= folio_size(folio))
+>  		return false;
+>  
+> +	/*
+> +	 * If all blocks below i_size are uptodate, complete the folio now
+> +	 * so later reads need not take the folio lock.
+> +	 */
+> +	isize = i_size_read(mapping->host);
+> +	if (can_read && isize > folio_pos(folio) &&
+> +	    isize < folio_next_pos(folio) &&
+> +	    mapping->a_ops->is_partially_uptodate(folio, 0,
+> +						  isize - folio_pos(folio)))
+> +		return false;
+> +
+>  	return mapping->a_ops->is_partially_uptodate(folio, pos, count);
+>  }
+>  
+> @@ -2582,8 +2595,11 @@ static int filemap_update_page(struct kiocb *iocb,
+>  		struct address_space *mapping, size_t count,
+>  		struct folio *folio, bool need_uptodate)
+>  {
+> +	bool can_read;
+>  	int error;
+>  
+> +	can_read = !(iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ));
+> +
+>  	if (iocb->ki_flags & IOCB_NOWAIT) {
+>  		if (!filemap_invalidate_trylock_shared(mapping))
+>  			return -EAGAIN;
+> @@ -2615,11 +2631,11 @@ static int filemap_update_page(struct kiocb *iocb,
+>  
+>  	error = 0;
+>  	if (filemap_range_uptodate(mapping, iocb->ki_pos, count, folio,
+> -				   need_uptodate))
+> +				   need_uptodate, can_read))
+>  		goto unlock;
+>  
+>  	error = -EAGAIN;
+> -	if (iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ))
+> +	if (!can_read)
+>  		goto unlock;
+>  
+>  	error = filemap_read_folio(iocb->ki_filp, mapping->a_ops->read_folio,
+
+
 
