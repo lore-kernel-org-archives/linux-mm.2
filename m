@@ -1,103 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7915D606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:47:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21ED8606A329
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=qc+AGk8q
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=UC03RB4r
 Received: by kanga.kvack.org (Postfix)
-	id 4F1D26B05B3; Tue,  1 Dec 2026 08:47:21 -0500 (EST)
+	id 40CA86B05B5; Tue,  1 Dec 2026 08:49:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4A2146B05B4; Tue,  1 Dec 2026 08:47:21 -0500 (EST)
+	id 395D86B05B6; Tue,  1 Dec 2026 08:49:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3692E6B05B5; Tue,  1 Dec 2026 08:47:21 -0500 (EST)
+	id 237416B05B7; Tue,  1 Dec 2026 08:49:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 045CF6B05B3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:47:20 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 92987160E9D
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:47:20 +0000 (UTC)
-X-FDA: 85495541040.03.7667CFA
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 95DF2180015
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:47:18 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=qc+AGk8q;
-	spf=pass (imf06.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.179 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E64656B05B5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:49:45 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id B7D6C140E8B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:49:44 +0000 (UTC)
+X-FDA: 85495547088.30.84C4183
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	by imf29.hostedemail.com (Postfix) with ESMTP id C98FB120006
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:49:42 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=UC03RB4r;
+	spf=pass (imf29.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
 	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796132838;
-	b=XJszV7kMksoJ+WhwP10VEaVn2FcXki+HZxGtM3jx8vyTLZw/GTIzA3YCqlLu2Cao5ufmQS
-	6Rdxt1ghBhmIKryP9o1f5LFQxOFbdZ5gCVb32zwhNopc5KiUkUxoGBGwkO3v/25tOUi9xs
-	2nRNwSonFlJmfqT4SX/Y4e9TfJ33zJs=
+	t=1796132983;
+	b=NeGjRjh70FR+8KhQkWDw6aNj8JtAAxzpn5NSIykJ1q5R6rwIlEdGA/SLIFD59Bm1kkjdsg
+	cHgNuEsJxiuRjZPBpqozFU+TvcwOUQYyITaMga4yORkNhLJLCpojo6m8CBnpYC1YLxdbcC
+	3dz/t1Y5uAVQfEvCz6jcAzuey4XIJUE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796132838;
+	s=arc-20220608; t=1796132983;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tGq4fh4pVnfEVeI5Z7NEtf2Px+5Gn3tSBo+nGiJO9HE=;
-	b=IjWMDqmOfnxGLDG2L/zVrTq5/T/9jQ7rlIUIQUm1x7gBlEHJ57jiZ707LxX3dwYCJzhImg
-	ikWvuyA1X17YOla73S9e/21nO1tKM+eInZ0aoIDboEpNx1pujR8izB6piQc1ra/130YwQo
-	m9Lf/KAad8vF81Th5DKvkNQ08gWGU3k=
+	bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
+	b=FeqZfgaXwUeA/fnFN41t8TQ/ndBYOui9H7nags4M3boEXEtiVkaUFRYXZ1ZQ5p0HvMtLF7
+	oi0+VnvQqQA451EVaX28yXZY+vyCAYiKeogC7GElxSMKiWun6ju8RS7MvJaVF48VD/MylB
+	lRAn833oJoh2fkoMMKdOSVNl/iY+OTM=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=qc+AGk8q;
-	spf=pass (imf06.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.179 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	imf29.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=UC03RB4r;
+	spf=pass (imf29.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
 	dmarc=none
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94962d80d34so664301585a.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:47:18 -0800 (PST)
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-53664b4860bso127705711cf.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:49:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796132837; x=1796737637; darn=kvack.org;
+        d=gourry.net; s=google; t=1796132982; x=1796737782; darn=kvack.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=tGq4fh4pVnfEVeI5Z7NEtf2Px+5Gn3tSBo+nGiJO9HE=;
-        b=qc+AGk8qHw07tJXdmdB3SuPt3XuvkTJMGIoFaZJfOvsCRxxlUC+T+HI0srxHu6RC7e
-         jBtaa9RFeasNnb8i4K/2sTofxLzY4kquTr+9GOC8B+bpFrAuLWqONvS3FONBHQJ3b3I3
-         Pd0Ljbc2xJrLp2VayvPDXzlerIjEdSthRDIz54jCCpDxO4ihbGQCfpshK+9deLJScWh1
-         bQN+u57xjRgHY4+9yXAeoM2lH44WZMJX0JIASIgM7npcNV8gKtiOHmf6qNAhGRqAnR8M
-         6C7ehbbSEVwKCWMjyw0jfgWAxQwNeCCLaKdFIT5Yp5RutAaqKNEj/PcJjLKqkSZ+KE+o
-         XUfQ==
+        bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
+        b=UC03RB4rOrX0ObHbE5HVGnU/BIoaxnug1S+vuYbfjCJK6gzxrDCtg6Dk2JJiWe58Bb
+         qn3JT8ybbydnecybz1Ee21ku2So+tvVk+saplr5Z8UZ8wucTZJVregBp0nrpVNbFdN+1
+         k9mz+Gr4Zu3TZ8qiBCYilUEifmmBZJJWN0RjguQpQGSLyz5PHWJaPbAkD4ZIU2okOpjK
+         w1l8SawB0U5+Yd8+alBnOagV1LQriDMA/l+z3zEkpRMDbI5WLC7gV5LzL23/YqDHv4YT
+         o1w+/F60sGRCXJ49K67cp7syI/x1QWXve/AmA8KGvqut/eoMMbpiw3E4h/6mZ4Zbe8Ws
+         3CWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132838; x=1796737638;
+        d=1e100.net; s=20260707; t=1796132982; x=1796737782;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tGq4fh4pVnfEVeI5Z7NEtf2Px+5Gn3tSBo+nGiJO9HE=;
-        b=SX4fCAwUBw15DZdyRpP/7jDtGPZjY2weIoq8Dh/eoG+l6dBncOWZTsWnY/vm8cNT3g
-         xt3cYAlwIBWXDkmbSvWMCslSMEJsKsVvZVHXT/RV1ekSl8B3dI7sPmmJEoSiAfjN94Ea
-         ECJDON5KWnxWAZ50NYt1AZtYkf/N7soXub5e7X8DQo/BaQWhCcE/JiUIvXdXc0JWvCFd
-         nrUSsmnXf+nTnhTvYHETuBUaeE4zvsq8to8Mrf90pwtlq731FY2/xiXqNcsJaNLxfeSe
-         1VGwzKr8pHUC6T/JrE0a/gcT76ynPHX5ALNpwR5eghUjQf9CJe2JHiz3NH0hn/uoiIiN
-         hA/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFr0eSMGJGiV+Xsd52//bbKUNwmiBbaD4IX0Ws6x1NJn31X3qZ8g0HK9s+G0lrIu5og6g8arl3bwg==@kvack.org
-X-Gm-Message-State: APuU4Z9VKlBf07f0YpHIwTTjF9Bz3r4mQNE8RXM4UWSvyixdMK6fLWlr
-	EyULqV1k4r+NHtvoT3IQ8Lze+SQEmntFHOUvqLNJtPPi1cFNcykhBp39nsSaAW0zXhU=
-X-Gm-Gg: AZFdTZejXYCJdP8ntrzMUdo5UDR56umDPeDjpQfuUKHhxfMk7wpzM+nvy0FSh45FnGX
-	E0yhzEH+Lh4Wj+5iBA4Jp1rIethTjCFo0dYcDLy2pIwSUMsuZ7OcLgOMIcVHOIG8aiYnmNqmBeP
-	Wqj8f03TRvDmAv3bvr+pZ4U19qWIro6m9q6PapdC+gKw+lr/Hiq/ADDhsqkopXACgN8AWmKxQv0
-	9z/oxnK9hGPd9LKpM1RbKYNlaWECSGs9kWl+uuV2n4kMmzcdkxg4RsFfMCVu0WdEm6umFWuTTOs
-	UuH1iQ7IRVlI2UkTqQj/U8SWFbvci8PZUeDKo9ewwxc2BsZE5ck3CVuYNPLWaTqKx0Tu2za3gMh
-	yqHZhqyu9lA9mMOi4KqyjYoBW86En3ibBMDZFsxOeZNDgO8jpx9cpW/ueLx/DBGNaWZ3u7RGM5b
-	zJRf0uKXIBIhdPbIHNQMu2RKqmxaa5BJ4UBh6KTGJQNtY1mWah+zuE7bK8E7IB3Zh3LJTXatdIQ
-	OaV8w5S/VbYMOj2mBiCRsidWPxsyqaQ3OBLJS0fr+/iHaPyBxBlzUKCBUnq0odGzqWy44ICv8Mp
-	omWbZcHr/trxpa7PZvW7Y2ta23zArJiW9242790bSov2yPWJP+X2zJsFcTlI52OBprVXkJGklKY
-	dMQ0+EEs=
-X-Received: by 2002:a05:620a:2310:20b0:94a:ffb:6efe with SMTP id af79cd13be357-94a0ffb70bcmr2642499985a.65.1796132837357;
-        Tue, 01 Dec 2026 05:47:17 -0800 (PST)
+        bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
+        b=ZXpy9YUMUXwm14PbCHR2eMlmktDrWJfOoPv1+yvj85o3gIg8emPfzIBzjrw8JKkXjj
+         jFII7Z4BYngHFZmH6vCwxeyo0xFoUOEylw5L3L0iMzdsJy7GzxkBroRKahDJlLT54gqB
+         mzvNqOw/HlGYOlsR6lcMjdejp7B2dL7b8AxRok5eIBlmskfmordkPX6JMcN96VsiiNNl
+         WVI93tESiCkgf7olnTXNrs41tbfbJFpI77mqLws5qlpC5Wm51Hoo/dQRt/SUB0ZI7cEU
+         cLBPoPr5HtcK6zB27oaUEQIzZLtQ0BAwND5N4rkJFBF6FxyRDHQ6La4GvTwgpz0tFbhC
+         0DZg==
+X-Forwarded-Encrypted: i=1; AL+hErHkWhX8nQTmd2V3/+d0nCgpjTajqzYDmytyFzoeea9+GkHdcq62vOlvufh73aTUHd2gxJ4BJ9wTdw==@kvack.org
+X-Gm-Message-State: APuU4Z9JbWu4gGhiJ6nazV6YNYL2IZgQUJ2ACIxybS2NChMjt3zUELxB
+	gBzGGyTyV9NiaIKx4ztHR4JjcNju2gd3YoOtM8meXMSm9Ik8qwzUqrr572jH1SOj28U=
+X-Gm-Gg: AZFdTZfSE01Xid37IAP+1YIoPUB44GQXXGn3WLQzGhe5Iinwh5H46zroOyKfkgItWhn
+	AvdeS3R3VnLVVsaX5YCMlFEpwon4JTKfmqbGQLMzrTYeui2hXdLeaOQKnrgTVCE5fEh3d4HMrzU
+	67bbrEghZunOcg/5KIA0g+9B/rzwSYEGvo9KBfWnoCTne/FWPE7q2HP94pwWFdZEFIcw6tKBYJQ
+	+YrIHwNCGHKkA1ztYkQPrhYUQf4MHgJVDkSO9BSKVXZ3Aa0MnXxhu7ZkiUTgJkik0muOB4JgtoG
+	5BBeT7tTnLa7LbI0ghiS5HZDPFL9tEHRPVuvppbvJv/wrZMZRhen3SZBBspkYVm/RUKosZcXkd/
+	Qb8YEL8Uao8JFQP1h7hOsjvKvAhcO0ZCsaZA4XHfuFqK7P/5+GFQUNB2DPewfU1lmpJYrPXUbtF
+	/PkfD7Ei+upMZykIIgOEAJ55jR6FoXH2ZS/141BBSIwEBbBghyhFqnfbrlarzP7e663EBqNjo6a
+	HbOXLR1/HCtdJmnlI+JL3CMH/MyZl6Oa/uefVfvBHbOIsNP6RZUBKyw+m35Pz1pqBfZ8Wj7wSsK
+	mJrGDPlykBn0XhNC7/i7K4jAAPqb8q9+L0B8yAcy+vjTsoc/v68AWZKGB79VxcMJZfGDCz6f7L4
+	0brb4C/E=
+X-Received: by 2002:a05:622a:4894:b0:532:9ef1:729e with SMTP id d75a77b69052e-55d7693d3e4mr699960511cf.10.1796132981903;
+        Tue, 01 Dec 2026 05:49:41 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34a8d3sm2842980885a.10.2026.12.01.05.47.15
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7882e2d1sm309556111cf.14.2026.12.01.05.49.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:47:16 -0800 (PST)
+        Tue, 01 Dec 2026 05:49:41 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
- requested range
+Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
+ punch
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -145,25 +145,25 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
-Date: Tue, 01 Dec 2026 08:47:14 -0500
-Message-Id: <179613283474.412063.4571680469394441258.b4-reply@b4>
+ <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+Date: Tue, 01 Dec 2026 08:49:39 -0500
+Message-Id: <179613297931.412063.11723247459504916236.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 95DF2180015
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: C98FB120006
+X-Stat-Signature: gh8pwnctjzz4f917szur1xhrqn4pjq9w
 X-Rspam-User:
-X-Stat-Signature: de47yqde7o1hcatrkgqybttk6ybmas7s
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796132838-520912
-X-HE-Meta: U2FsdGVkX1+B++JpSjNjtO2vp6pGy15qsUt/UaEV1KgaqBNPc7IHsBQS/eq6vDRu3bxNAUoT4cshKhVcFi/HjbF8eJPZQ/kIDgdFPoXo/Ntvtt8n5TpIj4wNcedziwOqPESf0L+af0zxls3TeCxcQBIDqXdNx/UjTMrTQ7srFWYbMN15loaWwkHkMt34LNSao0uqwua+mgtmzfFG5jL9GPV837wPAsiCg/SL4ZVL4WZcl+A66HlDmn9PxkwnlUKo1CXoeDhDj7YiYFXDlb6TO82nuSY+0XNAJmMvwbiVic+bvEXLOoF5QtrIUA4UrXXCme+hQDvA3TD9NP7d85BQgb4fmt1z3sjdeWA0qYWy5+K7Byj1cNrkhTJDRHGyrMmHbrOqyz1Asvp+M007Stg6mSf+Yp6ZvqMqETHkjiol/n2Et8PBtenchuKVScHB5Jr0uU99mi73FNpEx2dOA+SrV/hExRhXV8/aauUSrIDVQ7LNT2njyg12Q7STzMKhstvoUnF7n7hZhgn+peuK9P7DvVDIrL7doZgfli/Py4bJKkmq8mWLIckQXOezzfsC3S42ZPxJeEmIO5D+/HtTbUaIEaGmSuKRBQCfNa64F97L13xV9/ynr1gAk7uSAFBg8MuRJt0nuxEYH65GyP/fuxh0VEl8pQ0J3yzNvGWnbrzxUait0hh9uixhaGd93rOcL0aGGICxPkEO9qnVyWErBEHueqq0Unrf7IX/LnMi9h3sbY/B4J7z8Ba3d5pw3UjPkXHDxPESRdvMM1FTq6o/4kOnPhGQzhZEeqBpQGDlgHKcv0I/qrzYOLqyJ+PQzzltoZXqSINHdV4ul0TtK1kpPWvFzBL4KpsPs4VuTow03rLPyg8eTUqaQC0C/PxvGuLqrwmEZFZJud/RHKMTFcOyrvLJDRVTMpZcXWakLG67InQmF6C/zoyh6BFASRM50EAviIyXQI5mIUqCHl90T7HjIr9
- T1ON3/3I
- mix10U7TeW37kMfgN0C3+iR9p2zT3CGRnZlg7/hQ/k2eWAlemIs0wDbWAbPeMRplObRumdFvIOLGTh3TJRl1J6gFZ+jZx1zfi94C52jHS1R16xTBR08vjz9JQzJQrPSkoi8J9M6rWrT90muHEHxdYM01sSXtE5pdWXWGX6ARdm0AR1C2C4g72hI21GyeJaIMG7f9YeVGJGU11JDPhu6IY4rOFmz9MKsLBk0nEsv+h8WJ6Jx7bJ/XSOjqFb+/8zbzeE4aEV7cF+ts50PHAG5N10r/muZ1/BqcVOhqr3LCcPldv8qWCu+Cr4RrE6pTAh8Ejldd33wn2ypuRMqTk7uxJ5Wk0jrI1fqEgYD6+1qKbbx58Gaqm/M5Qx7U5kKgpkAm05gsl0Y14WMnwukaGeZLrgtZEwbw4cwabCCsSEpL+KVQRUvS1pvIi0/21ELbZ81twvTy+4UVf9bch6wFAJ7zMYwOyI6BrTis05YhYb8/AKg0Ntc3SsoOgAwGvbpJl9QDKr0qAQZ6bWEdXtHRzK0LqWWi/kBA4P2gMtK5vZXbUmmPN6G07tSeEoTpOYTNCylE5jQUmCZpS6x82RVledqqD2TQthw==
+X-HE-Tag: 1796132982-125470
+X-HE-Meta: U2FsdGVkX1+hI7pacQTTFQwwowffflP++AekbLUC61IrBtW5qkXPXwGnSF7Cyn0dP3X+fnSfZ9QUElpnvT5L1eq7ugwiYCxY+App8+MO9uG280nlWsBF/VkzlLDykGyjIi2fnH3+ThYwm6kctpKAgIqMvOy4S4BjXi3gbF3Fn7CvlcxnaXjaPjGwBwzzbwmoosIHahnmvDH7pnWWnJXJ+OGxpD412f6jISScf5+h0SyuAc5dAVey/URXCmVnsAAE+/sIr+vtq4GHGXuGq8/G4n9FhBcPset/yLxq6xqSjg4z5UKyWQPNHNbUdABvbh9qutM0ReM0QAYOFxfr7YBfYAGfDpWk/Afk9IKTLvE9Y5/MT74vvonYrJv+KraEjNRYH61uY0IYBKU5AAWIP3LH8rWCmZNZQ8yi13/YTNKDmCQKq4mW6liOQ4EpvtclaRnhlIm/tq9UiukIbhiszn38Bg9jfFJOkU40iDf2bNGEFQ5p1pTpbXTBDpu5yutVQ0GAxw/sUdv50JRgzNlx0qNIIFOyo6ZUpH0ZFKgPXMmuw4sfQs8iQhUxYmZsuJqQ4Qt59a9fNTvPeQpbQ+rlwtXEK3whIBUFXxfQmDM19PS74DtGTUNKIzrjZjq9YtxQTfX1NfjCpT2//sJdlS6bf4lWKcCLznJ2q3Wh1a3bMWNTa3ltaOgZWy0dKYkX87gUhy8yYt73ectspcuLEgdC+8UHDFc3VLCqTFHyfKXZPepvWYjnJm6C3uWN/MvKqxuEq3qyD07Z6RkPrBgKHLjQOkGgDBTK+bIXB6TJHiXl5sM4OXVITOFt0ejbwBqoIxQ0KT0KImt3B58w2PaFF6tAX2+zp4QuPV3Pdl6V0qQ2U4Q6LDzJT7lFxOq6eKdWSfSwAst8vlp9g5BO2lvE1OIjjlqqmTms0eGwN2LHmQr903WrzqsfAhbbPamh3QuMN4yDYoucbvWFC5S5C48jWKcLV49
+ 2zJyB5+N
+ m5tyDix4mB4hy6+v5hS2Uno0PLB+ITPlRz0+/AFieGTbJ0Nbn5EYOf7bX+Z4+cLy28WaeaAn3R5ED7HP1J7DR/OnqYNcfz4jfJftagcNfrmLFpVGF1BWRm3bLdCJZnHbyIxgMmy7PZ7dQrXdzzceqkM2YnYezSSP8/3Vl3jk5/ob/W993EuTGHBQFyayZNbVLqNs7TOs7HW+EdfTRTGR5N+9egfajJvFjy/kjZOAZ00dI2zXrQZKh/KddqfEqUU+UivB3zFP1SgmSe5L4RZl8RO5x1xlFfpASti/Gx+Y6veVVMkUFn3pCRHyQ0P2o5EsI1qf4SVJRBFGd6T4mP09w4llzFdjfN5K92IzNyC3ysl6DalaDu8SUlWAvoSf+T5RHgTKV+72tIKfuVt0X2zWWYEnovXDQs0s8dqSFAE6JojGWP7sRkPkkunEB51cC83WSuHkHHNaAeLugE8nQWQdW5LmFxKNfyspKogwgTyyPHk8sDe2Bw7+MadO/LQIA28A+dkc3jpL0EyXAMctNkt7MSHLXAH9XxJ+jEV0RGfdVlGleeTKis+DiqNKIpW1F6/+p4GH/ZlDoOSZKF3yMWwsFJG7KLQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -173,28 +173,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> shmem_partial_swap_usage() counts whole swap entries even when only part
-> of an entry falls within the requested range. Further, when a walk
-> starts inside a large entry, xas_pause() can resume beyond its end and
-> skip subsequent entries.
+> While punching a shmem/tmpfs hole, regular page faults in the range wait
+> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+> repeatedly walk the file's VMAs to unmap these pages, while holding
+> i_rwsem.
 > 
-> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
-> smaps_rollup, especially for private writable mappings where the
-> function can be called once per empty PTE, but we can also undercount
-> it.
+> Consequently, punching a hole can become very slow if userfaultfd keeps
+> filling the range, blocking other writers. Any user that can read the
+> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
 > 
-> Let's fix it by clamping each entry to the remaining range and advancing
-> "start" to avoid counting pages twice, and by using xas_set() to resume
-> at the first uncounted index after cond_resched_rcu().
+> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+> return -EAGAIN when faults in the range are blocked, so user space can
+> retry, instead of waiting in the uffd code.
 > 
-> This has low urgency, as it only affects the "Swap" statistics in
-> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+> Returning -EAGAIN simplifies the implementation. These ioctls already
+> return -EAGAIN, including before making any progress: for example,
+> UFFDIO_CONTINUE can encounter this when khugepaged removes a shmem page
+> table concurrently.
 > 
-> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+> QEMU, for example, prevents concurrent RAM discards and page placement
+> during incoming postcopy entirely. Applications that allow concurrent
+> hole punching and do not handle -EAGAIN could be affected, although
+> existing races would already require proper -EAGAIN handling.
+> 
+> The existing uffd code already handles partial progress and wakes
+> resolved faults properly.
+> 
+> Share the range check with shmem_falloc_wait() and preserve -EAGAIN from
+> the filesystem in the UFFDIO_CONTINUE path.
+> 
+> This has medium urgency, as unprivileged users can make a hole punch,
+> and writers of the file, stall for minutes.
+> 
+> Fixes: 4c27fe4c4c84 ("userfaultfd: shmem: add shmem_mcopy_atomic_pte for userfaultfd support")
+> Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
 ~Gregory
