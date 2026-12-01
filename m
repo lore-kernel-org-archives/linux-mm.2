@@ -1,91 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C457606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE469606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b6ZHBV0Q
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zhd+weiF
 Received: by kanga.kvack.org (Postfix)
-	id 0A0816B00EF; Tue,  1 Dec 2026 02:01:59 -0500 (EST)
+	id 119F76B05B1; Tue,  1 Dec 2026 02:04:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 077796B05B1; Tue,  1 Dec 2026 02:01:59 -0500 (EST)
+	id 0CB466B05B2; Tue,  1 Dec 2026 02:04:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ECF5D6B05B2; Tue,  1 Dec 2026 02:01:58 -0500 (EST)
+	id F22E46B05B3; Tue,  1 Dec 2026 02:04:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D44F86B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:01:58 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4ED2540D87
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:01:58 +0000 (UTC)
-X-FDA: 85494519516.27.1817A20
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 8F9C9180011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:01:53 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=b6ZHBV0Q;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CEDB56B05B1
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:04:32 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id ED9A7A801B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:04:31 +0000 (UTC)
+X-FDA: 85494525942.21.084F1E4
+Received: from mta0.migadu.com (out-210.mta0.migadu.com [91.218.175.210])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 3E3AF14000C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:04:27 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Zhd+weiF;
+	spf=pass (imf09.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.210 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796108514;
-	b=N7T56tFbTsHlYKRzvl7vbYxMs8UT/zamR+QWfydrJpumx8d1RWhXsoGSnbZP72mDXXjS1a
-	d1C26GsyxW1kdU7CISInnH4mVsIHek3JfS3UOFxC4/9BqSZnqDnuFTapB1YlZR/CAcEnl5
-	VE5f0DlbyFMZuG03oPvp5naEbZGqJ4s=
+	t=1796108670;
+	b=gpR6uJGYJQPFQNQG5bgIX1pjZPE1bdBYKt/h9OVoG4fEiGDY+mWvkOMbrJtVl3dyDEBXGE
+	jWzl9bkbRQvC6e3rwo5ESeiEWwE4Vt27Iyyfh7NsApjtwK84lY7Li3lFa9TU2n6r4WlVW4
+	jOTXL3QCa7zNgdVA4cI42MaH3uAwtuY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796108514;
+	s=arc-20220608; t=1796108670;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VNUiK76etZApFNNMmHlPG3IyXuNzfmbp4In3menlr+I=;
-	b=WrZ5bLhS0m04Gr10MHsR3fIypq0ckZCnTWLs9UTQimT1YkVeiuaB0Kl7hzop7WxFRNDjx1
-	LO+oKKuG6K0A//uJmGhWWN1p0iyYorkUNuWtiE1551pPeSGxI4y6PAsjsUtdoGi7KL052N
-	sSmS0VYB+03FAYX6vug7VRsc9x71IB8=
+	bh=8CwY2DpXKzAPFUkFoCyLlEVi7w2pVmbGuVPBvk6BLng=;
+	b=u0ZTLuPZLnH7PV2oDIkZ6/4gkchloEjdxomSwL6GlIcI0cbWgS13q1066szQahyLWX09GS
+	FtUZGaAnYPVMgPdp13goJgBG2Vt6KsvpLr6Po98Rt87BQpJcjiHFihKpXOf/U9yOrGyBaH
+	FNY5x94pwtKpLeg3qXPgfFeeixc/IK0=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=b6ZHBV0Q;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796108510; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=VNUiK76etZApFNNMmHlPG3IyXuNzfmbp4In3menlr+I=;
-	b=b6ZHBV0QD39Qu7rqKcuSfL8vay4cPlWJXSW58WW1TmD78QCTUOhQnRIbufwmm94yBQ4xhvwbPUGJPYjbIrRb8hknPrf+T7PfmxphEY8HswrUyqvigkSiVvci/Vpj8vSn1oidCW5IxEZYy+pVyJPDOSUKjyQM4mh+JuDmrkrotV0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R831e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XFwARge_1796108506;
-Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFwARge_1796108506 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 15:01:49 +0800
-Message-ID: <93d1945e-96df-459d-a1a7-b5a82dab9079@linux.alibaba.com>
-Date: Tue, 1 Dec 2026 15:01:46 +0800
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Zhd+weiF;
+	spf=pass (imf09.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.210 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=kj5Bo+uAZvFJZgLAtTuwHsT5pieEf5u27mu9hS4uBXY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796108665; v=1; x=1796713465;
+ b=Zhd+weiFijyoGuFjskMQ3qwyggU2bLTcL733WprMhNLfdmEwtlkPF1M861hs805f77n8xEUc
+ 5YZJghP3rK9QbxjPqv9hIuUiHPBc4LipCjgI2TgJJlUjpsikn6bHgVwjQMnXuNk2YkhIWq4p64X
+ mMbwH6NOyf69g2K3aa4gYcmo=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta10.migadu.com with ESMTPS id e537ee8a2394bf38;
+	Tue, 01 Dec 2026 07:04:25 +0000
+X-Mizu-Trace-ID: e537ee8a2394bf38
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: ndokutovich@gmail.com
+Cc: akpm@linux-foundation.org,
+	david@kernel.org,
+	liam@infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	mhocko@suse.com,
+	rppt@kernel.org,
+	shuah@kernel.org,
+	vbabka@kernel.org,
+	Xu Xin <xu.xin@linux.dev>
+Subject: Re: [PATCH v3 1/3] selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
+Date: Tue,  1 Dec 2026 15:04:05 +0800
+Message-Id: <20261201070405.516855-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130173950.41003-2-ndokutovich@gmail.com>
+References: <20261130173950.41003-2-ndokutovich@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] mm/mglru: count all generations as evictable
-To: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org
-Cc: hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev,
- shakeel.butt@linux.dev, kasong@tencent.com, axelrasmussen@google.com,
- yuanchu@google.com, weixugc@google.com, baoquan.he@linux.dev,
- mason@kernel.org, david@kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, ridong.chen@linux.dev, yuzhao@google.com
-References: <20261129143759.96221-1-baohua@kernel.org>
- <20261129143759.96221-2-baohua@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129143759.96221-2-baohua@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 5ygfzin4nao7ojaxwhi65i4s4xcuwjyr
-X-Rspamd-Queue-Id: 8F9C9180011
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-HE-Tag: 1796108513-867367
-X-HE-Meta: U2FsdGVkX18jP3EUlpxJg/977f0DCL8fiDXnQiCBrPgGzvvuB08x7cxA5V73sKBHNuXeRnjNHn73ZmVF6OI8QNnwSCIC3PLGeaM4+Q4e2DogzzHYyZXfaBnV52sDQeYQpv/z+BI3sLROMiP5Rxhs7GytYOgk6Ad016R7pYMHJFNNnWYspLV/0+761rkbutoCEg+/NyF5j/3ArtqA0FnxJE4blSh4Tbt6sRm3WrWWj3ySZgwEs4tnoAWJzcW/8ZSEM9kUH+G0++oN2nJuHnwUQxV4nzN1lBCiptLfpBanYtGNpSshrr7+hy1jWQqLFzGqZHo/keyqkCyQpmgBk7xFiyVxj1T2tT6FFeWHMUdVyqPJ5bR9lvv7MuxSUczGoCjL2LP7NbpBk2fenWE7vo/trv+S7qPbgdmaNDAatPMPr6wV19a1WYNKp0K49MHqtRnE/a27FwtwmWwtD9MFh6+R+5/TWqMjsqD7VpSduF2TnZBWUP4rRTueH33ILT1lsvjj6Ybx72QFO9YIuJ4RK0rEw70iDVWuKJkWBMm4GJZDXOSFgEpB9BEwJ+7oKOv/zt4byQMzVQHLy5MzmV7Me/FCRcEgFjrUBbGjVJCAHVteKrP4A2kIuOyUm3+3+1+OrmcAN3SP9POryQDx8/DJDpNpQgpcLBIiTtty/uB1tfFO6bTp3rPHfmRHxnZ7sEw7rgss7klSl2V0Mq2hke5BCqiX+iwREry0NytLIgv7xZjv72sVk4tUiE+uYx2AlhU+dBJH2uZFbfJtlkP84xNH2X3n3YyBXwtSRFmzHfE9PLb4g6cLQMHr0gPT1Q6IawSTq5Kba9IUSjB0PB1yZ7hyccegt/HUkrz0PLDEp2GxYQQniWr1DnKogG8NC/AAytsg9UWZNKXNDNNcCmWGk+WCwduqlwwqLYG2oPQRIbgyOWcEdeG/JH21MJeLKb2iNnuSl/uewHL6TH4NWh/n9qE8QK3
- 8RIavl+K
- glfFDdAo+LUG+7PGUsj/IRH/xc28m9c0Nd9eeODuaxO/JaHJCeZ+6G1VSqOTeDJ9pUjjhywxRLhdj8pI45hfkMHnGoTRJ3ACMBfwOBtk0dghCJE+BgCeJtgcrPWbAsCP11QemZxkNNR6OhWLk6jMd4Gj1zp/9/bN0lgtHwTq+YBTi5bBqrjXWl+rTHEusWYB1yw9HTHBWIAdiZSKScigshME8DUZj69ENXL9oZcC/V0rOjdQKkvLxm/lUwdCb/2Vwj9SA16jdg2UGY54Zl0TReWnimL0BVrq3cprRmOfs79PaogTOPTbXg138X371dWS6baz6IZYE/EuGcmK/8w81haEnwW/kPqpTk+diBFpSldehQmGI4uGJi+1yhHeRQG0PxYyNtb0/hRiByy1XQDt7TE0VGqQoE6stOghydWY/UQxLfTgwlduimsxTx5uLJ3CxN3XaK049KNp7szEFbpsXnlLxkDVuvXipBs7x
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 3E3AF14000C
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: as4gughiaxxrwjj5k5h1z8qqtj4gtr4q
+X-HE-Tag: 1796108667-939884
+X-HE-Meta: U2FsdGVkX1/RAzME/7EONAtLppE9ZzRyZbVIRgvd76WqUu0SyyBRdQGKMD3QYXuk2aMFImYK15hZveNgiOBwKp6p68ElIasYvkxo218OvGroyNcY5gvb7QOlynRn8PgNruRExd0fNHigCllBhRVu0T4oMUs25SOZPjTwwgVWR+qGybI0ReF3J3etFapnXerGY9idvOQ8H14EGqghhJ60HmmAdhj+ifeJybQ1sIVSx1PJ1xV/dFJMjTZNFStw3GbWTuHkDyBskmZT0NGTrI9h8bcMdwwOGhJsCD5axydlwVTDK+G1mQure3LoZ+XQmYEAxhQIArUBZ1nak+g4y1+tv+0JjP+SLyvDqZ5pg8T2THI2m/kzGKxlv+RgZWNwLukGP184MtEDrcrLeY6WEm9O94v9m1j1sM4tu2r9npotSQ+saydvZO4djxC8WYGU5ech+bc8zTHx2t+EpF92m3JMlaJmOf7dCBE1ZOWdKQmPLN7gYR18MYg+EZR/JUxCeOHHTJ8fIJiFy9DjyBCGVCA6MU4FQSFaEuWnhL0P98cKyzqC+XKd4xnb1nUZjNHQBMRy5Oye18VMeZ3KTLQF/XhE4GpG5ZcFd5xiF12CkYqoC7vNP+MVYyDF6tJVGSB9sYXlN4rbpGpGrbThzKwfktrAhHQrKIHFIfYq4rRIEZIzXR6lmRqfSIlSbWa4bieEUuJWBi/AEGOzEddhy/nVjL99AUGkW0NKXkmnBjLfiCFLPBCLj35gXTH6T+CyD0Fb30OTLAYjM/CpFAiMCuoobiDA1iqh21SpPygJWEY7X+efo8IjPEy0iRVVSUQKPyfTf7PyHbpF3sYRdRL//5g4waURM/p6crBUUfoimMlEgEjmsy2gyVWW0kZPO3Ce/5dLuwVFapgu9fv2UgxVf+J41waWjCoVpWMQLR8PA8AvGO2cHDS3EmAavnm4d3yEMhzb5prDiW8D9MS35Vq+pwkwWLi
+ vcRtMlaE
+ m1mFu2F9guRZH8ZkbM57xXQ/GWSYpfxfhn8qSE3OoqEpeJ0nkns4YW408OfZVQgkEAmVRb6bQ4mEYQaupwnhg1J4F4Ydyu+Kkb8b/04PO6AkdrXfcPZSpE7H5S62U88Uw4VYGCxVyp0yrz/r56uzm6L5GVNBNMWJG1Cl0G8XxcWhkNVP6xWxpdVCRsLAR0+F0oZefBdFh3kWIrC/Ko1juAeoHFRGmq0AbD+hXnnIKy9qWO53sDQQbu4e7owfEcLAYWnLhAO5Ds/CAsljfcIcPedpTTJwzBHBsJoWQLCTSn5G7J6CBinN8JtQsM1ZcJ5tCEv0eQpBJkxNSRnrKkg+KUMrnqz/sQFgF46rRzivIJYzRCOU/v29AHTMb6neDexz/TCKOHgNV8pqbNMFugqRIuT764sAlsI8UzONLEqweIDUpyZmD6otesZQCry1lW/ax80CVd5/l964iEmA0AGVcmIgTAgSvgsbNgw8br73AjesumrJxeYs+uav4kQ9y1kQDIovo
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,49 +100,126 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 11/29/26 10:37 PM, Barry Song (Xiaomi) wrote:
-> From: Chris Mason <mason@kernel.org>
+> A write through /proc/self/mem into a mapping that is not writable is
+> performed by the kernel as a forced write.  Since commit
+> 41e8149c8892 ("proc: add config & param to block forcing mem writes")
+> such a write is refused with -EIO unless the writing task is tracing the
+> target task, the kernel was built with
+> CONFIG_PROC_MEM_ALWAYS_FORCE, or it was booted with
+> proc_mem.force_override=always.  Commit 599bbba5a36f ("proc: make
+> PROC_MEM_FORCE_PTRACE the Kconfig default") made the refusal the default,
+> so it is the common case on distribution kernels.
 > 
-> With MGLRU enabled, clean page cache that was reparented from a removed
-> memory cgroup can stay unreclaimable for as long as the parent has no
-> other evictable folios on the same node.
+> Commit a3907a3169d0 ("selftests/mm: specify requirement for
+> PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config
+> for dedicated selftest builds.  That fragment is merged into the kernel
+> configuration only when it is requested, so it does not cover a test
+> binary run against a distribution kernel.
 > 
-> try_to_shrink_lruvec() derives its scan count from
-> lruvec_evictable_size(), and with a count of 0 it runs neither eviction
-> nor aging. lruvec_evictable_size() adds up nr_pages[] only for the
-> generations from min_seq to max_seq. That sum is complete only if the
-> count of a generation is 0 by the time min_seq advances past it.
+> Add a helper that reports whether such a write is permitted.  The
+> permission is a property of the kernel and the calling task, not of the
+> mapping, so the helper probes a read-only mapping, caches a decisive
+> answer and takes no protection argument.  A refused forced write
+> transfers zero bytes and mem_rw() reports it as -EIO; any other
+> zero-byte remote access reports the same, so -EIO can indicate a refusal
+> but does not prove one.  Only the two decisive results are cached; an
+> inconclusive probe returns true and is not cached, leaving a real fault
+> to fail the test.
 > 
-> But try_to_inc_min_seq() ignores the counts: it advances min_seq past a
-> generation as soon as the lists of that generation are empty. A folio
-> that folio_update_gen() promoted is counted in its new generation, but
-> stays on the list of the generation that it came from. Normally min_seq
-> stops at that list, before it reaches the new generation.
-> 
-> Reparenting moves each list and each count to the same index in the
-> parent, where that index can stand for a different age:
-> 
->      index (seq % MAX_NR_GENS)    0  1  2  3
->      seq in the child             0  1  2  3
->      seq in the parent            4  5  6  3
-> 
->      folio F:  on folios[0], counted in nr_pages[3]
->      child:    folios[0] holds min_seq at 0
->      parent:   folios[3] is empty, so min_seq goes from 3 to 4
->      sum:      nr_pages[0] + nr_pages[1] + nr_pages[2] = 0, without F
-> 
-> The fix used here is to add up nr_pages[] of all MAX_NR_GENS generations
-> in lruvec_evictable_size().
-> 
-> Fixes: 163bc3d68c9f ("mm/mglru: restructure the reclaim loop")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> [Barry: Rebased onto mm-new and added comments]
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 > ---
+>  tools/testing/selftests/mm/vm_util.c | 47 ++++++++++++++++++++++++++++
+>  tools/testing/selftests/mm/vm_util.h | 17 ++++++++++
+>  2 files changed, 64 insertions(+)
 
 LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+
+Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
+
+> 
+> diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+> index 515031b8283d..5ccf1e2e7ec9 100644
+> --- a/tools/testing/selftests/mm/vm_util.c
+> +++ b/tools/testing/selftests/mm/vm_util.c
+> @@ -1119,3 +1119,50 @@ void shm_limits_prepare(unsigned long length)
+>  		shmall = val;
+>  	}
+>  }
+> +
+> +bool proc_mem_force_write_allowed(void)
+> +{
+> +	static int allowed = -1;
+> +	const size_t pagesize = getpagesize();
+> +	ssize_t ret;
+> +	char data = 1;
+> +	char *mem;
+> +	int fd;
+> +
+> +	if (allowed >= 0)
+> +		return allowed;
+> +
+> +	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> +	if (mem == MAP_FAILED)
+> +		return true;
+> +
+> +	fd = open("/proc/self/mem", O_RDWR);
+> +	if (fd < 0) {
+> +		munmap(mem, pagesize);
+> +		return true;
+> +	}
+> +
+> +	if (lseek(fd, (off_t)(uintptr_t)mem, SEEK_SET) == (off_t)-1) {
+> +		close(fd);
+> +		munmap(mem, pagesize);
+> +		return true;
+> +	}
+> +
+> +	ret = write(fd, &data, 1);
+> +	if (ret < 0)
+> +		ret = -errno;
+> +	close(fd);
+> +	munmap(mem, pagesize);
+> +
+> +	/*
+> +	 * A refused forced write transfers zero bytes and mem_rw() reports
+> +	 * that as -EIO, but any other zero-byte remote access reports the
+> +	 * same.  Cache only the two decisive results and leave anything else
+> +	 * to the test.
+> +	 */
+> +	if (ret != 1 && ret != -EIO)
+> +		return true;
+> +
+> +	allowed = (ret == 1);
+> +	return allowed;
+> +}
+> diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+> index b5d59729d432..0a1af711e0f3 100644
+> --- a/tools/testing/selftests/mm/vm_util.h
+> +++ b/tools/testing/selftests/mm/vm_util.h
+> @@ -68,6 +68,23 @@ static inline void force_read_pages(char *addr, unsigned int nr_pages,
+>  
+>  bool detect_huge_zeropage(void);
+>  
+> +/*
+> + * Whether a write through /proc/self/mem into a mapping that is not
+> + * writable is permitted.  The kernel performs such a write as a forced
+> + * (FOLL_FORCE) write.  The answer depends on the kernel configuration,
+> + * the boot parameters and whether the writing task traces the target,
+> + * not on the mapping, so a decisive result is cached after one probe.
+> + * This holds for the self probe only: another target or a policy that
+> + * could change during the run would not be safe to cache.
+> + *
+> + * A successful write returns true; -EIO returns false, although -EIO can
+> + * also mean another zero-byte remote access and so indicates a refusal
+> + * without proving one.  Any other result is inconclusive: the probe
+> + * returns true and caches nothing, so the test runs and reports its own
+> + * failure instead of skipping.
+> + */
+> +bool proc_mem_force_write_allowed(void);
+> +
+>  /*
+>   * Plan 9 FS has bugs (at least on QEMU) where certain operations fail with
+>   * ENOENT on unlinked files. See
+> -- 
+> 2.43.0
 
