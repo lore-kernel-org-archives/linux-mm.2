@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2514E606A55F
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:12:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4F22606A32E
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+xb3Jg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNB6h9a5
 Received: by kanga.kvack.org (Postfix)
-	id 2364F6B05D9; Mon, 30 Nov 2026 22:12:03 -0500 (EST)
+	id 458A36B05DC; Mon, 30 Nov 2026 22:12:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1E5476B05DC; Mon, 30 Nov 2026 22:12:03 -0500 (EST)
+	id 4081A6B05DE; Mon, 30 Nov 2026 22:12:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 05CA86B05D9; Mon, 30 Nov 2026 22:12:02 -0500 (EST)
+	id 287DD6B05DC; Mon, 30 Nov 2026 22:12:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B810A6B05D9
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:12:02 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3DC2580D02
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:56 +0000 (UTC)
-X-FDA: 85493939832.05.27B9691
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EC0A06B05DC
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:12:04 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7DF261C3987
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:04 +0000 (UTC)
+X-FDA: 85493940168.12.878CADE
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 97506140003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:54 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VE+xb3Jg;
+	by imf04.hostedemail.com (Postfix) with ESMTP id F22A840006
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:02 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cNB6h9a5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796094714;
-	b=l3KiKM5LOtYamFt2x3mcZb6A1AVHlSXKEXVDt/CjdwA8jvEaD9acAwe8gtSwRWWygJEyAh
-	mMKUdPNN4ZdUCZbidMLaMK2LyOd5yHJfEBMaFpnqQH1TyaNKdjBdtAHdHiBBgXeHxRXVGn
-	mW2EZG8zM0P6i7MscFMZSIrdLU4f9cE=
+	t=1796094723;
+	b=4Z/5dqDK7n9yJf/34Hj3h2MOvkP+u7QvcXdZaH8IisGmuyU1jGVuhu5PYPpvchmAjsYpYd
+	doPVpgAqoPrHxhIiTYsjARdOpp57D36MDAlb6J1Pjzb7uPUdR6lPj8pTvIukROA6/M0tkc
+	uO4G5uUO7iZrcdOYSYu4EVyti0M7DDo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796094714;
+	s=arc-20220608; t=1796094723;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+SnXpGH866sJFYm7uqmfMM95zOSjb0Yp1zcu4P8HHXM=;
-	b=fs25YRwUi/Ew8NhBuinZvzLebUAwUBb5hrWu0iYHgUJP5MjRa/mfQasJ/poTMFNq+QB+y6
-	0poM+ntxLeGQa3YEP+a/MvGdHYqwYbzUU6LsiUOY4+UrYeLT9hNmGbrxvc2MmvnJXw31e/
-	AK7LIugDWPpLTXbkrzQJSM6R0jvMMew=
+	bh=6XRJ1vugxTogoOCEaPxpMco0K73jF/RSrYIybxZ4700=;
+	b=M3PWV0WzKzr0D9UMgmKJtnUA2GJKVup18kwA/fgx9b7SbNvE4c4NcesfqCkhi1ZCraGc2g
+	dEbrhju6Bcr9C4mO5ebyNfWcWqAgm8EqKmvSQOfv/wl/+5Bxt+h3xfjK2/BmjE758LZrQg
+	2/qkKPnmS8ZCnWcfLAD0wxS27Lef5gg=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VE+xb3Jg;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cNB6h9a5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id ECA21620B5;
-	Tue,  1 Dec 2026 03:11:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 92CBC1F00925;
-	Tue,  1 Dec 2026 03:11:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8D441618DC;
+	Tue,  1 Dec 2026 03:12:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6F58C1F00899;
+	Tue,  1 Dec 2026 03:12:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094713;
-	bh=+SnXpGH866sJFYm7uqmfMM95zOSjb0Yp1zcu4P8HHXM=;
+	s=k20260515; t=1796094722;
+	bh=6XRJ1vugxTogoOCEaPxpMco0K73jF/RSrYIybxZ4700=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VE+xb3Jg6Ls4XP832bINEFIKr2xod6IVyu1LtdwWbOejtVHa3yIlXqZ20TLB9D++e
-	 Bof4oXkkfqVzdZDdiNbhyZOZTxnKyd1EQy298r199l0X237A/sJwz9h3quLFTMemKm
-	 yms3gJWfdudSMgwRjbEpJhol8ldwc7DU1gRpg90IDs2+9hL51aEEV9bwPtqCwUDssW
-	 oh6LY2Dtf8178XJC1KIqR/ZXoU47KXlCh04LjDi6sLgOeRjg0+6lP6Li6nh+H0GwnG
-	 K0ApB/US7ziG31FdnUPxb7GRJzIHoWUDlq/FQwD8t72hAT8f7kAxM1LhYWs+yYjqFk
-	 3ArxBFl2oYziA==
+	b=cNB6h9a5c8Ehym7XOts5cXYJXR6C3KR0AgS1bBt6sMcLV1E1Z5oypKJDNO0apIOM5
+	 pvBVmWHwOEb1DuhKQtjTpL+kbWksYxW3wSbyVtfUClPXZn18xE2RVsubHAxiF2dr+7
+	 3HSGGepjU0tSwtUAD3wi4dGpLp4Ckz6vmSCJvqfKgm5gxn3WcXEkJHQ8PO68/UFsBJ
+	 19lsMe9ggvvvwvtdbLlZ6cbbw0LNaElI2m1MPwI5MqrjcZ6fLYgn0TK2S6OSqkZVNY
+	 9FM8vbCz/3s/LrI42TKgI0I6ZlNfrj41q7T+3sCK181FzSqejlSjtotrqLgFGVfxbj
+	 eklUzpEoc5yZg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 20/29] fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
-Date: Tue,  1 Dec 2026 05:09:52 +0200
-Message-ID: <20261201031002.593830-21-jarkko@kernel.org>
+Subject: [RFC PATCH v9 22/29] ipc/mqueue: Implement ->set_nsexec() fs_context operation
+Date: Tue,  1 Dec 2026 05:09:54 +0200
+Message-ID: <20261201031002.593830-23-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: wffsrjrogehif14zijr44pj18s51ouu3
+X-Rspamd-Queue-Id: F22A840006
 X-Rspam-User:
-X-Rspamd-Queue-Id: 97506140003
-X-Stat-Signature: oe5f6bqoh5xipc5g3qnb5md1cp4erdjx
+X-Rspamd-Server: rspam05
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796094714-377392
-X-HE-Meta: U2FsdGVkX19qVLAHO8+/QVuKaYEa+Oh3TafRJTdZbOchPmS18imTAMjGWhgHVTllyldV4+Yvc2Co8XJE0c+E0tqOI6sq255GUIo+R42bTPLGGS5kQ3zKAa7G0NMpneBp5rCNhUpAGHGBx44YQWHB/2eKwWClcod/89Dvxhq/o3Nlsavu0nt5dPKdpHaFCMFeHOV8KI9/UbIrCTQOpTujBvfTX7cFYSlFpwKY2yNBJTzncUiuM35dSYThNnf0dBz/1TB+dyg+RpO271Us4YOYTPnqnUNb1jmiRzOt8YBoZ4iRZWWha56IKIIy1BYvFueapCcEGX50fqzT+dqwxAlCFoRt9ZqZwKN8yqYyF0jQqU+kB2LCdIpjhc+cxxnGAU5IpmAvKrC5hIq7XLcMWaETHxCAGay38/Nk+NJFP/fSaOxLJTgV8bzeBwGByIKJpyVyNN4cqoJ5+nWzDTj9GSLnagm5QqpOdFPggygoQqyhbVTzfXpoxGeY2ka4/fizSiC90Y8uZWNMr9XJzr71k+8yzDfYP+Mo3dHRMRERBV3RNKYOKjP25azuBLxbgmwpnD9xAePsiqiL48wNeS0mz0xZakQUxgbA/XEpEdBP755z3D6DthLGj6iP/wgkL3eroWoV27XCvyfW2qFnT+awLKmFz6yDATUzKzAYlM0DUT9OrCQfaQAWWD+ghbue7+QzufPRZAyU0hogjKBk4WJZYDbfIeJJH3lPyqthDZlBP64BMRTpYdQ7mKGk6s7L/Ek7dKbI5ZBEQQqzd3/16Zzqo0Nl0nwBFSf6GUbiudej9D6v1IhvxW7P4MCSvhO5fjG/NJrslltSyNkwU1Y3oqY1sCHlAgsku1T7wP1drJoLXuLenqKcl1h+ptVktvnuVP1a/HrWulkGlugr9RT33fdgRqtF5Q3wmQzIXSJ3/HSRQ68mviiJNVKkH2HK2OqcpKOC3oBbYXgIIng38Va2Iw8XUrX
- qOp7tue/
- D0Eqgdq0khUaHeb2RSyeD4erE828gO13OKh17DlS9P7gCHEX28Wn3U/gS1JyN03VoL0PYHKnVDTFflq3FiuA8DBXzh8CYES1iA6w3Pyyc1OPaHjwI6V32h4isV0EmAr4sWZ78H1IEunwirQyy9nAq5pYQcu5yWKH3DojhjA1xsIr+Ua1KSjtUFHvFpCANe1hg6pNOpfTAZsTJj4LP4C6cJMljLjUJjeYtJdCbp4DwEK5MK22UKIuZFvxpW78d9toJcOT0j0ZSc+ZPauUkjEh7fCaogpSuw8ahVXhezWxkfPJfcuRP3vlyLja8570FtcpkiT508LyLqYamaY0oHIkg5s6m+HZrYe1eTQU7iwiW2V1URcOEsIuDAwipGqsSLxTkRhJWfwQkuBkwSOFprw+69yAMJpE+0ZVxPt0mNGksGC2EktRKE0n77U6bU+/0qxecJlJdDIfQvpv7eLBJhL/opHs9HxkFuQztQcNntaThP2TAUUs4fbV5qVfhJPeoPZhoecCU3dk6nU0cQsMgho3V9nd3IBSCQD0kRbNz7FqFddMrZdHIgAuuUkfeTpvzX0aMumI78ZcXDPrI77yt8i3C5n6nZahk/G/kaUhcd9z9R/oHVHd1sFaoscUTGhMbQGFmd0/CImM6M7rhyy8=
+X-HE-Tag: 1796094722-445598
+X-HE-Meta: U2FsdGVkX1/uO4E9sAn9BhsHI8AfA6+KaTyd9xX+QJeH4jEIs3t1ggste5/Y6iQHQ+m4sJTPc6Jt5WZ4Ku4bS4yokV4XU6uMmv/T0FXAS6gaQ1uxvyHJg8px0mU2G52GGsTIcvUGRDOfODt7vKgRZNOYkq6iSxPughN25OH2flHgHOefzKP01LUJUwRJTm3nz1wmx8Xip3rDIy6PpnuCygXuTyDJcl8BsglXeqsThBB+GIcfJNl84F1pf4JNR2qsVpGVN+4Quyz7m4J+nYFHhP3TWa5Qp0+FxuV17GBjy9kB74ZGgsYYZBLy6USfNMrmZPaJEi+o/ohypoE0D0szZjQamx4h5oWlWfgF2Uqyo8f/JHKyLr5UvrM5YlPNE4SNg5ob7nCOEiWjNeK3WGqyXUUN41+JyYjle3smbCek2ZAdFFK4HPABT0ToLkE9NXumDUtarnpjwO6oi/LLAP7DdFc0xQoGyiFmOBWyuixd+eO0E1Jm/pielJhwigl896zm3fJHkDkVJkm+HPV0aMFLh2HhAoM+D6Nbi+XVnWQzl3OYEw0jBxJ35t/vezembGWmEV0cSjI9vPv4pix2FSEAzPrS52JBxELSvPQuW3RdwgcPZGXpqc5UF/KOrovocfTtiameraqrHUF5vDnecmkDuZByHhg73z8SFBzVd4A+HvofSVyQwPLoBJ+hFWT2bg0bs6V0gABj4tu4/5jMNYqnRpNcTWyQ76yjJv9EOcGcQoVuvhpWjw23qSz6QEnvNFYEYXLWuspsoFCtQknhOAgNaX+HfrFuUISaBzaEEd+52RKEUKFuaYq59Cu8asQ3vkqVcbsvhNFP3ZDGyMCA465Enj+PoLrJyYwVIRT1jtU5KxnJgOg4KduUbR1uAsmBm3lGfwFFaEC/eLOr/HZQYsiC/eKtPeuNCHxUWm5tq19qEa1aA0zVm2s/HDPI/guXLShzIVDhOVQyamuL9CeiXxa
+ IEM/jYne
+ 39OW28X69MGeLFvZYwvWVpzaS6LpBPRpZJOd2N7+FwqiWYgBggXrwNSWO74OlBSlgGxvacIJCE5XsUaOZxQj52aQY2bynZ4SF5aHis67JGbY7eZqasDkuif0n8pFefEwpb93LyA8pQzDP6aqMkdAxT+/iA04jcd+nqeFteZtR2NN4NqCsNX7tQD0cGVRVeKM2rkw4VRwr7WsaCw4+Sf6FEEbEj80JIrlaKBdBKxsYr9ABcshFd0u+6db/+Dks0dquC8U9OOXdr2x9wey03HzKBUlMNWckkhqvAcSQYfFTw/pk78Eo1hvQTXGGC54sGqHEE43vpfx6H1uoQsWoCSM7DWnDJMAr+lHozk/d7g6qhzO+ES62j7RWYvh2gZfEnDOtThEVO+ig9GRgYGMdh+jHWeX/p05f/OnDcgW3ILGoi8KAXazDMcVARnj6SVJGNBZ+ABDFzm5P01c+tOVazZ+0BCoZ7btUlmSLDCvV/UvYnLcQKphxTkKetV4mYd9YLghemwwYpc7/PgLGA2MVvKMgvXW2NxOvRHjB9/5RQZ1l52oVjiy0wrPURE1QAMtH8CdBGJ7EqFf46c/TJLeqCfR0d5LFGg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,643 +167,89 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fsopen() and fsmount() gate on CAP_SYS_ADMIN in the caller's current
-mount namespace and initialize filesystem contexts from current's user
-and network namespaces, preventing an unprivileged external manager from
-creating superblocks and detached mounts for an unentered nsexec.
+mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
+fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
+delegated by FSCONFIG_SET_NSEXEC and leaving the context bound to the
+caller's IPC namespace.
 
-Add FSCONFIG_SET_NSEXEC and the ->set_nsexec() fs_context operation
-so callers holding CAP_SYS_ADMIN in the target nsexec's user namespace
-can bind a newly opened fs_context to that nsexec once before offering
-parameters. Gate nsexec context binding on explicit FS_NSEXEC_MOUNT
-opt-in (or FS_USERNS_DELEGATABLE), mark tmpfs, ramfs, and devpts with
-FS_NSEXEC_MOUNT, refresh fc->cred when FSCONFIG_SET_NSEXEC
-authorizes and initializes the context, and keep devpts pty_reserve
-restricted to host mounts.
+Wire up mqueue_set_nsexec() to switch ctx->ipc_ns to the target
+nsexec's IPC namespace, update fc->user_ns to match, and mark mqueue
+with FS_NSEXEC_MOUNT.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/filesystems/mount_api.rst |  35 ++++++-
- fs/devpts/inode.c                       |   8 +-
- fs/filesystems.c                        |  15 +++
- fs/fs_context.c                         |  21 +++-
- fs/fsopen.c                             | 131 ++++++++++++++++++++++--
- fs/internal.h                           |   6 ++
- fs/namespace.c                          |  18 +++-
- fs/ramfs/inode.c                        |   2 +-
- include/linux/fs.h                      |   1 +
- include/linux/fs_context.h              |   6 ++
- include/uapi/linux/mount.h              |   1 +
- mm/shmem.c                              |   5 +-
- 12 files changed, 230 insertions(+), 19 deletions(-)
+ ipc/mqueue.c | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/filesystems/mount_api.rst
-index e8b94357b4df..a4e9cfd13955 100644
---- a/Documentation/filesystems/mount_api.rst
-+++ b/Documentation/filesystems/mount_api.rst
-@@ -80,6 +80,7 @@ context.  This is represented by the fs_context structure::
- 		unsigned int		sb_flags_mask;
- 		unsigned int		s_iflags;
- 		enum fs_context_purpose	purpose:8;
-+		bool			nsexec_bound:1;
- 		...
- 	};
- 
-@@ -123,7 +124,8 @@ The fs_context fields are as follows:
-      There are a subset of the namespaces in use by the invoking process.  They
-      retain references on each namespace.  The subscribed namespaces may be
-      replaced by the filesystem to reflect other sources, such as the parent
--     mount superblock on an automount.
-+     mount superblock on an automount, or to the target nsexec's
-+     namespaces when bound via FSCONFIG_SET_NSEXEC.
- 
-    * ::
- 
-@@ -186,6 +188,15 @@ The fs_context fields are as follows:
- 	FS_CONTEXT_FOR_RECONFIGURE	Change an existing mount
- 	==========================	======================================
- 
-+   * ::
-+
-+       bool nsexec_bound:1
-+
-+     Set when the filesystem context has been bound to a target nsexec via
-+     FSCONFIG_SET_NSEXEC.  Filesystems may inspect this flag (for example in
-+     ->init_fs_context() or ->parse_param()) to distinguish nsexec-delegated
-+     mounts from host mounts.
-+
- The mount context is created by calling vfs_new_fs_context() or
- vfs_dup_fs_context() and is destroyed with put_fs_context().  Note that the
- structure is not refcounted.
-@@ -214,6 +225,8 @@ The filesystem context points to a table of operations::
- 		int (*parse_param)(struct fs_context *fc,
- 				   struct fs_parameter *param);
- 		int (*parse_monolithic)(struct fs_context *fc, void *data);
-+		int (*set_nsexec)(struct fs_context *fc,
-+				   struct nsexec *nsexec);
- 		int (*get_tree)(struct fs_context *fc);
- 		int (*reconfigure)(struct fs_context *fc);
- 	};
-@@ -272,6 +285,26 @@ manage the filesystem context.  They are as follows:
-      finds it's the standard key-val list then it may pass it off to
-      generic_parse_monolithic().
- 
-+   * ::
-+
-+	int (*set_nsexec)(struct fs_context *fc,
-+			   struct nsexec *nsexec);
-+
-+     Called by FSCONFIG_SET_NSEXEC after updating fc->user_ns, fc->net_ns,
-+     and fc->cred, setting fc->nsexec_bound, and re-running
-+     ->init_fs_context().  Filesystems opting into FS_NSEXEC_MOUNT (or
-+     FS_USERNS_DELEGATABLE) that capture additional namespaces from current in
-+     ->init_fs_context() (such as PID or IPC namespaces) can implement this
-+     operation to rebind their private context to the target nsexec's
-+     namespaces.  It may update fc->user_ns (for example to a shared
-+     namespace's owning user namespace), in which case the caller must hold
-+     CAP_SYS_ADMIN in fc->user_ns or the bind fails with -EPERM.  When
-+     ->set_nsexec is NULL, fc->user_ns must equal nsexec->user_ns after
-+     ->init_fs_context() or the bind fails with -EOPNOTSUPP.
-+
-+     On success it should return 0.  In the case of an error, it should return
-+     a negative error code and the context transitions to FS_CONTEXT_FAILED.
-+
-    * ::
- 
- 	int (*get_tree)(struct fs_context *fc);
-diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
-index bd1e8eb26edb..aa3c454ee2bf 100644
---- a/fs/devpts/inode.c
-+++ b/fs/devpts/inode.c
-@@ -231,10 +231,14 @@ static int devpts_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 
- 	switch (opt) {
- 	case Opt_uid:
-+		if (!kuid_has_mapping(fc->user_ns, result.uid))
-+			return invalf(fc, "Invalid uid");
- 		opts->uid = result.uid;
- 		opts->setuid = 1;
- 		break;
- 	case Opt_gid:
-+		if (!kgid_has_mapping(fc->user_ns, result.gid))
-+			return invalf(fc, "Invalid gid");
- 		opts->gid = result.gid;
- 		opts->setgid = 1;
- 		break;
-@@ -434,6 +438,8 @@ static int devpts_init_fs_context(struct fs_context *fc)
- 	fsi->mount_opts.max     = NR_UNIX98_PTY_MAX;
- 
- 	if (fc->purpose == FS_CONTEXT_FOR_MOUNT &&
-+	    !fc->nsexec_bound &&
-+	    fc->user_ns == &init_user_ns &&
- 	    current->nsproxy->mnt_ns == init_task.nsproxy->mnt_ns)
- 		fsi->mount_opts.reserve = true;
- 
-@@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
- 	.init_fs_context = devpts_init_fs_context,
- 	.parameters	= devpts_param_specs,
- 	.kill_sb	= devpts_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
- };
- 
- /*
-diff --git a/fs/filesystems.c b/fs/filesystems.c
-index 3083d904df9b..9429844bf6bf 100644
---- a/fs/filesystems.c
-+++ b/fs/filesystems.c
-@@ -18,6 +18,7 @@
- #include <linux/uaccess.h>
- #include <linux/fs_parser.h>
- #include <linux/rculist.h>
-+#include "internal.h"
- 
- /*
-  * Read-mostly filesystem drivers list.
-@@ -390,6 +391,20 @@ static struct file_system_type *__get_fs_type(const char *name, int len)
- 	return fs;
- }
- 
-+struct file_system_type *get_fs_type_noload(const char *name)
-+{
-+	struct file_system_type *fs;
-+	const char *dot = strchr(name, '.');
-+	int len = dot ? dot - name : strlen(name);
-+
-+	fs = __get_fs_type(name, len);
-+	if (dot && fs && !(fs->fs_flags & FS_HAS_SUBTYPE)) {
-+		put_filesystem(fs);
-+		fs = NULL;
-+	}
-+	return fs;
-+}
-+
- struct file_system_type *get_fs_type(const char *name)
- {
- 	struct file_system_type *fs;
-diff --git a/fs/fs_context.c b/fs/fs_context.c
-index a50584df97be..cd004750b99c 100644
---- a/fs/fs_context.c
-+++ b/fs/fs_context.c
-@@ -249,6 +249,7 @@ EXPORT_SYMBOL(generic_parse_monolithic);
-  * @sb_flags: Filesystem/superblock flags (SB_*)
-  * @sb_flags_mask: Applicable members of @sb_flags
-  * @purpose: The purpose that this configuration shall be used for.
-+ * @init: Whether to initialise the filesystem context immediately.
-  *
-  * Open a filesystem and create a mount context.  The mount context is
-  * initialised with the supplied flags and, if a submount/automount from
-@@ -259,7 +260,8 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 				      struct dentry *reference,
- 				      unsigned int sb_flags,
- 				      unsigned int sb_flags_mask,
--				      enum fs_context_purpose purpose)
-+				      enum fs_context_purpose purpose,
-+				      bool init)
- {
- 	struct fs_context *fc;
- 	int ret = -ENOMEM;
-@@ -292,6 +294,9 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 		break;
- 	}
- 
-+	if (!init)
-+		return fc;
-+
- 	ret = fc->fs_type->init_fs_context(fc);
- 	if (ret < 0)
- 		goto err_fc;
-@@ -307,10 +312,16 @@ struct fs_context *fs_context_for_mount(struct file_system_type *fs_type,
- 					unsigned int sb_flags)
- {
- 	return alloc_fs_context(fs_type, NULL, sb_flags, 0,
--					FS_CONTEXT_FOR_MOUNT);
-+				FS_CONTEXT_FOR_MOUNT, true);
- }
- EXPORT_SYMBOL(fs_context_for_mount);
- 
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type)
-+{
-+	return alloc_fs_context(fs_type, NULL, 0, 0,
-+				FS_CONTEXT_FOR_MOUNT, false);
-+}
-+
- struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 					unsigned int sb_flags,
- 					unsigned int sb_flags_mask)
-@@ -320,7 +331,8 @@ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 		return ERR_PTR(-EINVAL);
- 
- 	return alloc_fs_context(dentry->d_sb->s_type, dentry, sb_flags,
--				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE);
-+				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE,
-+				true);
- }
- 
- /**
-@@ -337,7 +349,8 @@ struct fs_context *fs_context_for_submount(struct file_system_type *type,
- 	struct fs_context *fc;
- 	int ret;
- 
--	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT);
-+	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT,
-+			      true);
- 	if (IS_ERR(fc))
- 		return fc;
- 
-diff --git a/fs/fsopen.c b/fs/fsopen.c
-index 70024870fefa..04c3f16079ae 100644
---- a/fs/fsopen.c
-+++ b/fs/fsopen.c
-@@ -13,9 +13,14 @@
- #include <linux/security.h>
- #include <linux/anon_inodes.h>
- #include <linux/namei.h>
-+#include <linux/capability.h>
-+#include <linux/nsexec.h>
-+#include <linux/nsproxy.h>
-+#include <linux/user_namespace.h>
- #include <linux/file.h>
- #include <uapi/linux/mount.h>
+diff --git a/ipc/mqueue.c b/ipc/mqueue.c
+index 322c3dd98c44..026462d9b40f 100644
+--- a/ipc/mqueue.c
++++ b/ipc/mqueue.c
+@@ -30,6 +30,7 @@
  #include <linux/audit.h>
-+#include <net/net_namespace.h>
- #include "internal.h"
- #include "mount.h"
- 
-@@ -41,6 +46,84 @@ static inline const char *fetch_message_locked(struct fc_log *log, size_t len,
- 	return p;
+ #include <linux/signal.h>
+ #include <linux/mutex.h>
++#include <linux/nsexec.h>
+ #include <linux/nsproxy.h>
+ #include <linux/pid.h>
+ #include <linux/ipc_namespace.h>
+@@ -400,6 +401,20 @@ static struct inode *mqueue_get_inode(struct super_block *sb,
+ 	return ERR_PTR(ret);
  }
  
-+/**
-+ * DOC: FSCONFIG_SET_NSEXEC
-+ *
-+ * ``fsconfig(fsfd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd)`` binds a newly
-+ * opened ``FS_NSEXEC_MOUNT`` or ``FS_USERNS_DELEGATABLE`` filesystem context
-+ * to ``nsexec_fd`` once before parameters are supplied. Requires
-+ * ``CAP_SYS_ADMIN`` in the nsexec's user namespace and binds the context to the
-+ * nsexec's user, network, PID (``proc``), and IPC (``mqueue``) namespaces.
-+ */
-+static int fsconfig_set_nsexec(struct fs_context *fc, struct fs_parameter *param)
++static int mqueue_set_nsexec(struct fs_context *fc, struct nsexec *nsexec)
 +{
-+	struct user_namespace *user_ns;
-+	struct net *net;
-+	struct nsexec *c;
-+	int ret;
++	struct mqueue_fs_context *ctx = fc->fs_private;
++	struct ipc_namespace *ipc_ns;
 +
-+	if (!nsexec_is_file(param->file))
-+		return -EINVAL;
-+
-+	c = param->file->private_data;
-+	user_ns = c->user_ns;
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+	if (!(fc->fs_type->fs_flags &
-+	      (FS_NSEXEC_MOUNT | FS_USERNS_DELEGATABLE)))
-+		return -EOPNOTSUPP;
-+
-+	if (fc->need_free && fc->ops && fc->ops->free)
-+		fc->ops->free(fc);
-+	fc->need_free = false;
-+	fc->fs_private = NULL;
-+	fc->s_fs_info = NULL;
-+	fc->ops = NULL;
-+	fc->sb_flags = 0;
-+	fc->global = false;
-+	security_free_mnt_opts(&fc->security);
-+
-+	scoped_guard(spinlock, &c->lock)
-+		net = get_net(c->ns->net_ns);
-+	put_cred(fc->cred);
-+	fc->cred = get_current_cred();
-+	put_net(fc->net_ns);
-+	fc->net_ns = net;
++	scoped_guard(spinlock, &nsexec->lock)
++		ipc_ns = get_ipc_ns(nsexec->ns->ipc_ns);
++	put_ipc_ns(ctx->ipc_ns);
++	ctx->ipc_ns = ipc_ns;
 +	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(user_ns);
-+
-+	fc->nsexec_bound = true;
-+	fc->nsexec_mnt_id = c->ns->mnt_ns->ns.ns_id;
-+
-+	ret = fc->fs_type->init_fs_context(fc);
-+	if (ret < 0) {
-+		fc->nsexec_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return ret;
-+	}
-+	fc->need_free = true;
-+
-+	if (fc->ops->set_nsexec) {
-+		ret = fc->ops->set_nsexec(fc, c);
-+		if (ret < 0) {
-+			fc->nsexec_bound = false;
-+			fc->phase = FS_CONTEXT_FAILED;
-+			return ret;
-+		}
-+		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN)) {
-+			fc->nsexec_bound = false;
-+			fc->phase = FS_CONTEXT_FAILED;
-+			return -EPERM;
-+		}
-+	} else if (fc->user_ns != user_ns) {
-+		fc->nsexec_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return -EOPNOTSUPP;
-+	}
-+	fc->phase = FS_CONTEXT_CREATE_PARAMS;
++	fc->user_ns = get_user_ns(ipc_ns->user_ns);
 +	return 0;
 +}
 +
- /*
-  * Allow the user to read back any error, warning or informational messages.
-  * Only one message is returned for each read(2) call.
-@@ -123,9 +206,11 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 	struct file_system_type *fs_type;
- 	struct fs_context *fc;
- 	const char *fs_name;
-+	bool priv;
- 	int ret;
+ static int mqueue_fill_super(struct super_block *sb, struct fs_context *fc)
+ {
+ 	struct inode *inode;
+@@ -453,9 +468,13 @@ static int mqueue_init_fs_context(struct fs_context *fc)
+ 	if (!ctx)
+ 		return -ENOMEM;
  
--	if (!may_mount())
-+	priv = may_mount();
-+	if (!priv && !IS_ENABLED(CONFIG_NSEXEC))
- 		return -EPERM;
- 
- 	if (flags & ~FSOPEN_CLOEXEC)
-@@ -137,17 +222,23 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 
- 	audit_log_fsopen(fs_name);
- 
--	fs_type = get_fs_type(fs_name);
-+	fs_type = priv ? get_fs_type(fs_name) : get_fs_type_noload(fs_name);
- 	kfree(fs_name);
- 	if (!fs_type)
--		return -ENODEV;
-+		return priv ? -ENODEV : -EPERM;
- 
--	fc = fs_context_for_mount(fs_type, 0);
-+	if (!priv && !(fs_type->fs_flags & FS_NSEXEC_MOUNT)) {
-+		put_filesystem(fs_type);
-+		return -EPERM;
+-	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
+-	put_user_ns(fc->user_ns);
+-	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
++		ctx->ipc_ns = get_ipc_ns(fc->root->d_sb->s_fs_info);
++	} else {
++		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
++		put_user_ns(fc->user_ns);
++		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
 +	}
-+
-+	fc = priv ? fs_context_for_mount(fs_type, 0) :
-+		    fs_context_for_unpriv_mount(fs_type);
- 	put_filesystem(fs_type);
- 	if (IS_ERR(fc))
- 		return PTR_ERR(fc);
+ 	fc->fs_private = ctx;
+ 	fc->ops = &mqueue_fs_context_ops;
+ 	return 0;
+@@ -1613,6 +1632,7 @@ static const struct super_operations mqueue_super_ops = {
  
--	fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+	fc->phase = priv ? FS_CONTEXT_CREATE_NS : FS_CONTEXT_AWAITING_NS;
- 
- 	ret = fscontext_alloc_log(fc);
- 	if (ret < 0)
-@@ -222,7 +313,8 @@ static int vfs_cmd_create(struct fs_context *fc, bool exclusive)
- 	struct super_block *sb;
- 	int ret;
- 
--	if (fc->phase != FS_CONTEXT_CREATE_PARAMS)
-+	if (fc->phase != FS_CONTEXT_CREATE_NS &&
-+	    fc->phase != FS_CONTEXT_CREATE_PARAMS)
- 		return -EBUSY;
- 
- 	if (!mount_capable(fc))
-@@ -291,6 +383,8 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 	ret = finish_clean_context(fc);
- 	if (ret)
- 		return ret;
-+	if (fc->phase == FS_CONTEXT_AWAITING_NS && cmd != FSCONFIG_SET_NSEXEC)
-+		return -EPERM;
- 	switch (cmd) {
- 	case FSCONFIG_CMD_CREATE:
- 		return vfs_cmd_create(fc, false);
-@@ -298,9 +392,17 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 		return vfs_cmd_create(fc, true);
- 	case FSCONFIG_CMD_RECONFIGURE:
- 		return vfs_cmd_reconfigure(fc);
-+	case FSCONFIG_SET_NSEXEC:
-+		if (fc->phase != FS_CONTEXT_AWAITING_NS &&
-+		    fc->phase != FS_CONTEXT_CREATE_NS)
-+			return -EBUSY;
-+		return fsconfig_set_nsexec(fc, param);
-+
- 	default:
--		if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
--		    fc->phase != FS_CONTEXT_RECONF_PARAMS)
-+		if (fc->phase == FS_CONTEXT_CREATE_NS)
-+			fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+		else if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
-+			 fc->phase != FS_CONTEXT_RECONF_PARAMS)
- 			return -EBUSY;
- 
- 		return vfs_parse_fs_param(fc, param);
-@@ -390,6 +492,12 @@ SYSCALL_DEFINE5(fsconfig,
- 		if (!_key || _value || aux < 0)
- 			return -EINVAL;
- 		break;
-+	case FSCONFIG_SET_NSEXEC:
-+		if (!IS_ENABLED(CONFIG_NSEXEC))
-+			return -EOPNOTSUPP;
-+		if (_key || _value || aux < 0)
-+			return -EINVAL;
-+		break;
- 	case FSCONFIG_CMD_CREATE:
- 	case FSCONFIG_CMD_CREATE_EXCL:
- 	case FSCONFIG_CMD_RECONFIGURE:
-@@ -457,6 +565,12 @@ SYSCALL_DEFINE5(fsconfig,
- 			goto out_key;
- 		param.dirfd = aux;
- 		break;
-+	case FSCONFIG_SET_NSEXEC:
-+		ret = -EBADF;
-+		param.file = fget(aux);
-+		if (!param.file)
-+			goto out_key;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -482,6 +596,7 @@ SYSCALL_DEFINE5(fsconfig,
- 			putname(param.name);
- 		break;
- 	case FSCONFIG_SET_FD:
-+	case FSCONFIG_SET_NSEXEC:
- 		if (param.file)
- 			fput(param.file);
- 		break;
-diff --git a/fs/internal.h b/fs/internal.h
-index ee3f796241ac..c7b57263ac83 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -40,12 +40,18 @@ int __block_write_begin_int(struct folio *folio, loff_t pos, unsigned len,
-  */
- extern void __init chrdev_init(void);
- 
-+/*
-+ * filesystems.c
-+ */
-+struct file_system_type *get_fs_type_noload(const char *name);
-+
- /*
-  * fs_context.c
-  */
- extern int parse_monolithic_mount_data(struct fs_context *, void *);
- extern void vfs_clean_context(struct fs_context *fc);
- extern int finish_clean_context(struct fs_context *fc);
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type);
- 
- /*
-  * namei.c
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 535a22f59e73..020585171e41 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4723,7 +4723,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
- 		return -EPERM;
- 
--	if (!(flags & FSMOUNT_NAMESPACE) && !may_mount())
-+	if (!(flags & FSMOUNT_NAMESPACE) && !IS_ENABLED(CONFIG_NSEXEC) &&
-+	    !may_mount())
- 		return -EPERM;
- 
- 	if (attr_flags & ~FSMOUNT_VALID_FLAGS)
-@@ -4758,6 +4759,16 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 	if (ret)
- 		return ret;
- 
-+	if (fc->nsexec_bound) {
-+		if (flags & FSMOUNT_NAMESPACE)
-+			return -EINVAL;
-+		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN))
-+			return -EPERM;
-+	} else if (!(flags & FSMOUNT_NAMESPACE) &&
-+		   IS_ENABLED(CONFIG_NSEXEC) && !may_mount()) {
-+		return -EPERM;
-+	}
-+
- 	/* There must be a valid superblock or we can't mount it */
- 	ret = -EINVAL;
- 	if (!fc->root)
-@@ -4799,9 +4810,12 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 		return FD_ADD((flags & FSMOUNT_CLOEXEC) ? O_CLOEXEC : 0,
- 			      open_new_namespace(&new_path, MOUNT_COPY_NEW));
- 
--	ns = alloc_mnt_ns(current->nsproxy->mnt_ns->user_ns, true);
-+	ns = alloc_mnt_ns(fc->nsexec_bound ? fc->user_ns :
-+			  current->nsproxy->mnt_ns->user_ns, true);
- 	if (IS_ERR(ns))
- 		return PTR_ERR(ns);
-+	if (fc->nsexec_bound)
-+		ns->seq_origin = fc->nsexec_mnt_id;
- 	mnt = real_mount(new_path.mnt);
- 	ns->root = mnt;
- 	ns->nr_mounts = 1;
-diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
-index ef91b933d4e6..f46df1d5b852 100644
---- a/fs/ramfs/inode.c
-+++ b/fs/ramfs/inode.c
-@@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
+ static const struct fs_context_operations mqueue_fs_context_ops = {
+ 	.free		= mqueue_fs_context_free,
++	.set_nsexec	= mqueue_set_nsexec,
+ 	.get_tree	= mqueue_get_tree,
  };
  
- static int __init init_ramfs_fs(void)
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100aba77..7069cc13a848 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2306,6 +2306,7 @@ struct file_system_type {
- #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
- #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
- #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
-+#define FS_NSEXEC_MOUNT	4096	/* Supports FSCONFIG_SET_NSEXEC */
- #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
- 	int (*init_fs_context)(struct fs_context *);
- 	const struct fs_parameter_spec *parameters;
-diff --git a/include/linux/fs_context.h b/include/linux/fs_context.h
-index d1727dffecc5..69be2527da41 100644
---- a/include/linux/fs_context.h
-+++ b/include/linux/fs_context.h
-@@ -23,6 +23,7 @@ struct net;
- struct pid_namespace;
- struct super_block;
- struct user_namespace;
-+struct nsexec;
- struct vfsmount;
- struct path;
- 
-@@ -36,6 +37,8 @@ enum fs_context_purpose {
-  * Userspace usage phase for fsopen/fspick.
-  */
- enum fs_context_phase {
-+	FS_CONTEXT_AWAITING_NS,		/* Unprivileged context awaiting target ns */
-+	FS_CONTEXT_CREATE_NS,		/* Set namespaces for sb creation */
- 	FS_CONTEXT_CREATE_PARAMS,	/* Loading params for sb creation */
- 	FS_CONTEXT_CREATING,		/* A superblock is being created */
- 	FS_CONTEXT_AWAITING_MOUNT,	/* Superblock created, awaiting fsmount() */
-@@ -101,6 +104,7 @@ struct fs_context {
- 	const char		*source;	/* The source name (eg. dev path) */
- 	void			*security;	/* LSM options */
- 	void			*s_fs_info;	/* Proposed s_fs_info */
-+	u64			nsexec_mnt_id;	/* Target nsexec mnt_ns ID */
- 	unsigned int		sb_flags;	/* Proposed superblock flags (SB_*) */
- 	unsigned int		sb_flags_mask;	/* Superblock flags that were changed */
- 	unsigned int		s_iflags;	/* OR'd with sb->s_iflags */
-@@ -110,6 +114,7 @@ struct fs_context {
- 	bool			global:1;	/* Goes into &init_user_ns */
- 	bool			oldapi:1;	/* Coming from mount(2) */
- 	bool			exclusive:1;    /* create new superblock, reject existing one */
-+	bool			nsexec_bound:1;	/* Bound via FSCONFIG_SET_NSEXEC */
+@@ -1620,7 +1640,7 @@ static struct file_system_type mqueue_fs_type = {
+ 	.name			= "mqueue",
+ 	.init_fs_context	= mqueue_init_fs_context,
+ 	.kill_sb		= kill_anon_super,
+-	.fs_flags		= FS_USERNS_MOUNT,
++	.fs_flags		= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
  };
  
- struct fs_context_operations {
-@@ -117,6 +122,7 @@ struct fs_context_operations {
- 	int (*dup)(struct fs_context *fc, struct fs_context *src_fc);
- 	int (*parse_param)(struct fs_context *fc, struct fs_parameter *param);
- 	int (*parse_monolithic)(struct fs_context *fc, void *data);
-+	int (*set_nsexec)(struct fs_context *fc, struct nsexec *nsexec);
- 	int (*get_tree)(struct fs_context *fc);
- 	int (*reconfigure)(struct fs_context *fc);
- };
-diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-index cb4f7175db02..9308b382477b 100644
---- a/include/uapi/linux/mount.h
-+++ b/include/uapi/linux/mount.h
-@@ -107,6 +107,7 @@ enum fsconfig_command {
- 	FSCONFIG_CMD_CREATE	= 6,	/* Create new or reuse existing superblock */
- 	FSCONFIG_CMD_RECONFIGURE = 7,	/* Invoke superblock reconfiguration */
- 	FSCONFIG_CMD_CREATE_EXCL = 8,	/* Create new superblock, fail if reusing existing superblock */
-+	FSCONFIG_SET_NSEXEC	= 9,	/* Set target nsexec, supplied by fd */
- };
- 
- /*
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843..06ac4434a8d8 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -5632,7 +5632,8 @@ static struct file_system_type shmem_fs_type = {
- 	.parameters	= shmem_fs_parameters,
- #endif
- 	.kill_sb	= kill_anon_super,
--	.fs_flags	= FS_USERNS_MOUNT | FS_ALLOW_IDMAP | FS_MGTIME,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT |
-+			  FS_ALLOW_IDMAP | FS_MGTIME,
- };
- 
- #if defined(CONFIG_SYSFS) && defined(CONFIG_TMPFS)
-@@ -6061,7 +6062,7 @@ static struct file_system_type shmem_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
- };
- 
- void __init shmem_init(void)
+ int mq_init_ns(struct ipc_namespace *ns)
 -- 
 2.47.3
 
