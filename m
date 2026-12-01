@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3094D606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A9F6606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F7naufrb
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dBFMkjg3
 Received: by kanga.kvack.org (Postfix)
-	id BC1146B05F2; Tue,  1 Dec 2026 10:08:23 -0500 (EST)
+	id 46DAF6B05F4; Tue,  1 Dec 2026 10:08:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B99066B05F4; Tue,  1 Dec 2026 10:08:23 -0500 (EST)
+	id 445626B05F8; Tue,  1 Dec 2026 10:08:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A86946B05F5; Tue,  1 Dec 2026 10:08:23 -0500 (EST)
+	id 312DB6B05F4; Tue,  1 Dec 2026 10:08:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 6A9EE6B05F2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:08:23 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id EA05EA0F31
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:08:22 +0000 (UTC)
-X-FDA: 85495745244.22.5F7693F
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 23C0C14001A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:08:20 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=F7naufrb;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5D0E06B05F4
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:08:24 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BA0AD80EB6
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:08:23 +0000 (UTC)
+X-FDA: 85495745286.29.02CF0E8
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by imf22.hostedemail.com (Postfix) with ESMTP id E97EEC0013
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:08:21 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=dBFMkjg3;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf26.hostedemail.com: domain of 34-IOawoKCEQpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=34-IOawoKCEQpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com
+	spf=pass (imf22.hostedemail.com: domain of 35OIOawoKCEUq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com designates 209.85.214.198 as permitted sender) smtp.mailfrom=35OIOawoKCEUq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796137701;
-	b=tiXqCsADTmicPg6+9n9viyBsae7npZ2rwBy9WXgNs1q/RU1CeN9ExuBoxyPNXjdxoWVqa3
-	K3WcrvubVtx0VLp1CafYhgBQM5CpCe2FcYHq75YZpuJAyutnjPAnCU2UC5t+Gl31EngQYI
-	zl/bSDV3wJje9JbwUP8Y1l8XqGvzTa8=
+	t=1796137702;
+	b=BXXvgSy9flQ+yGkysoyGduuNFWgzFoNR/k17Aqnq6jfed1Y4TmL+8cefUXYdvqzCPpUArl
+	OiFrf1s85qNKocrWOb8WERYJqtDv47Pw39p8wQwLkr2uzdG9eplZLnsvxwFaDKpx096tSd
+	LdpIUpsTVFM4lEBtocsJSzjKdjcaW+U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796137701;
+	s=arc-20220608; t=1796137702;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FtHYFvsapbXbfOOVZLqdRnYECVT15ALx8DYlKccyNlk=;
-	b=CcZuDsD8dYAFP3buXL8iPsc3Y8qLiaFx/JXAcfbNGpKugSaSsBm160Y5SgHkyNSa/S7hE9
-	ZIckoqUhfG/pUYsR10NDNyZcPwj9zN+ASkGgE15BwUE5nRhWFrpWr/Vls2I2bXXm+hdFTM
-	+5GdUNJUJteappB04FBmxYlo8KLEvL0=
+	bh=HCFEKxJ7gPxaQZc7Cc5oKB2wSDCDwgRiskS4RWnR3Vc=;
+	b=TxA0uYMTak+uPxKJIxSCd5iUmKEIdN7+J3tYA8aMBpwy/vflFtd0/DXiYnSM2BURtYArpb
+	lf6VVEcWVoFCHWl1flUJOWDhSx6tAeUkYNMGv1yYy/hOCnLjcW18jF4gKmK90ejjbDSPej
+	iHYrsFvm26qGfT0zRYFX15hybfLWvrA=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=F7naufrb;
+	imf22.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=dBFMkjg3;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf26.hostedemail.com: domain of 34-IOawoKCEQpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=34-IOawoKCEQpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8b647bbf8a9so10615091b3a.0
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 07:08:20 -0800 (PST)
+	spf=pass (imf22.hostedemail.com: domain of 35OIOawoKCEUq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com designates 209.85.214.198 as permitted sender) smtp.mailfrom=35OIOawoKCEUq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0f5721453so42719985ad.0
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 07:08:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796137700; x=1796742500; darn=kvack.org;
+        d=google.com; s=20260707; t=1796137701; x=1796742501; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FtHYFvsapbXbfOOVZLqdRnYECVT15ALx8DYlKccyNlk=;
-        b=F7naufrbtLACprhtyvhEo36jeDjWNgnwGArHkZoauzeVWflYqF9AjwHAAhcJIFcYpa
-         f29GFUhF1dLKmGRfqQpKQUZioyvHKe0NQE9vnexiIzG4FPUx10L4hO9oOXQ1oyUG/KHU
-         /6+cL5ecPdOaSiCPpfeUXcE9AyKCy2qSqUzg0VkvFNcE+5ZQMxI4x0DCaNJoeAuiJQsp
-         KKy07kD/UXOvZuUhrYC7SENndlglUKbAu8XANbyQC8xmsJayWcDrTAJmGiN4zV49x0/p
-         Azbsk3NSpuOnUOzxNVrhPEM00fs+9ymDRXjeqru2ANpG3OKH9a91pyIWYOFj4OqhDDat
-         hIEQ==
+        bh=HCFEKxJ7gPxaQZc7Cc5oKB2wSDCDwgRiskS4RWnR3Vc=;
+        b=dBFMkjg3v/aPTuOa/j0rcDeOrgXMv4IXcIltzCWgy/ZKS++lq2oe0hiysymqFJ0KQG
+         /YeCM+KlDIc8shaObOWl/abFi/NjmpAlK8bLaD97gi8sYN/CNrxRmV8/8GCWLGNsbqjz
+         njPCSM7z78Jj9/2R1IGR322WLrHd6rQTQCvBrXMVO9EY1KHV6KExQPOAmw6SDOII+A6D
+         hxgzryeDgFJEuciwA5ilWZUy1NvdoM8DwwlkSMSsAiA1ZOmGv9vajn51D5zD1HHV2vBr
+         b9QTwQYoZ8TaEE4zri0hRayQ6/Qel13kSJOq5Dux1PdNRt2fJ4A8FIQP8Xtx/qpIolTT
+         IrUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137700; x=1796742500;
+        d=1e100.net; s=20260707; t=1796137701; x=1796742501;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FtHYFvsapbXbfOOVZLqdRnYECVT15ALx8DYlKccyNlk=;
-        b=GuAXbeD1MChs8vK9QYx/zWpkTVzBhpPRGvIyIIAkY1x0bLze3ZObmL/6TXQyOTG1ia
-         v+FwvjoFY8IOzocg436lf7Zf36F6LPlH7MkSZQa6EZbjVJDIOCJP8JJyne+JFn7W0laR
-         YmS1EyIeBE/Gw3mzwNykndCvdIgQBwB+gHYEPPeYUA2rZhb20Lf40bpVGRco0uUr/Veq
-         0CA9ESmzM+5CFEfV0+Vitb2Xh5/vWBp+hkTgxZpuj0YV+yLycPHxDy1mFPmYBAIb8WWn
-         i61L3MnzRID/ZBPznzu4mW5IWehkKkPvXH26B2RQsb1svsMf57/pJyqlTHGYSLZCZkjJ
-         JSyQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9pHSjuMfGNOb6z5Q0eoenmAbiuCK3ZeH3DAk5ueWjz8GVb8Bmfj8f+g8wNeotKe4kOwZHx8mm4Q==@kvack.org
-X-Gm-Message-State: APuU4Z9vyFDiRmmsNLNG8K+kETvpYuVbl6N9SqzGcuNdaFIu2IaqCr9i
-	x+/o0jhgHLZu3jTrnygLz3wH5a0BJGvQM+6NLKjmbzDFFo65n1BodtZaFkIWllIznwjjonNhpy/
-	wkqq0Zlss5KKkoE9p8VGngw==
-X-Received: from pfbmy11-n2.prod.google.com ([2002:a05:6a00:6d4b:20b0:8be:87fe:7950])
+        bh=HCFEKxJ7gPxaQZc7Cc5oKB2wSDCDwgRiskS4RWnR3Vc=;
+        b=w8ZuL9tJrQdbAHRh0fgC2hK6lS59KE660Im1WGt+AgWil+NSBREG4I62CH6FG5WvNU
+         VilIKkDQPGltfwkmGaEeM9MWP5aBdu0y04AjDq63W+9oMZrcr86m9/O/gLLIoVkp9D3S
+         g/QUtD4qe13jFv34bBgAcHaeSGFkor9p7yGdi3YJhKkYvkifs5dB4IrRe651kx3OtVae
+         bCxMjhjpjROe9P9W5oxBx4PWMoFdp4GxQlTb7lJXprTYMPe5Dvydgh/PykdIwxGFOEd/
+         IBure9cNVABHDWhLP4oJhuYsSBUmZSxLB/hL+t0PDMtMa0xHwXhaGHvMirGBHMg3+Ng3
+         iS0A==
+X-Forwarded-Encrypted: i=1; AL+hErFWWWJAPOqTPIm+1W8CrRHJvcCB2sLtfeLsL5ipTFHGzJQugHlDt8//KT8rqiQH1NgFKCbrd4Ydfg==@kvack.org
+X-Gm-Message-State: APuU4Z84YMotA7w7dZV7Dv1h4y41QsEIo2MV6LbvG86ZiDfM7rC1NPbg
+	fqZIp4Ji8hXklguAK+JiZKyLYNxbS0R5vgOz20YmiXTUSBHCZWq2FzosDZMe3D9CaDhAFS1JlK6
+	RJNo0OmpAM+XDSHtHcNeWIw==
+X-Received: from plbkc12.prod.google.com ([2002:a17:903:33cc:b0:2ee:2d4e:e83b])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:1ac9:b0:899:74d0:8a58 with SMTP id d2e1a72fcca58-8c87d11f274mr37073702b3a.55.1796137699457;
- Tue, 01 Dec 2026 07:08:19 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:07:56 +0000
+ 2002:a17:902:ec8b:b0:2e9:66f6:7894 with SMTP id d9443c01a7336-2f03f15c27amr364425315ad.40.1796137700312;
+ Tue, 01 Dec 2026 07:08:20 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:07:57 +0000
 In-Reply-To: <20261201150801.2239894-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201150801.2239894-15-jthoughton@google.com>
-Subject: [RFC PATCH v4 14/18] hugetlb_vmemmap: Use vmemmap_update_pmd for
- replacing in-use PMDs
+Message-ID: <20261201150801.2239894-16-jthoughton@google.com>
+Subject: [RFC PATCH v4 15/18] arm64: Implement vmemmap_update_pmd using AF trick
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -100,19 +99,19 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: 1uptpdihtd1g4o3ncrcf1cmazrgtmkew
+X-Stat-Signature: ygo87nyjh1y6xc7rf95z1ady9cz7phhp
+X-Rspamd-Queue-Id: E97EEC0013
 X-Rspam-User:
-X-Rspamd-Queue-Id: 23C0C14001A
-X-Rspamd-Server: rspam12
+X-Rspamd-Server: rspam05
 X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796137700-262675
-X-HE-Meta: U2FsdGVkX19npXvwTiPxQ2ZYPMCqvT/KsPk4K8OGu2itiNVF5Z0p2hRHpqnzgJTrlFIH0qdS1h0sNivc/Hy17smqScCJI25wfebIsEHpZU2n3gTpLEkOKiaObqk2uWghLoYq5azMHkh30fmBEEJr9U5ExLd4v4qmDdQtAvWI2HQMpW5pjKpWkd9JZiCU9/4P5s7hGiMIVv/Gv1NhW38dKgKPPKe9IT96h8cuCRw/Rq6Ji9jkH/qV4m408D+AUKT8KHO2MdeBeggd+mIyz1FuG4F7XwajAC1m6KSQIVwXRYDZmQsn/19mBrfryQY9mppRgdHgsQqZrjHGMGlHlUkhtziXDMSk0grPkUca6GAhgM7iD/L4hE3oZ8zLLlUBPtXMMDCgiR14IaHNtXRJ6f504+fcbQBsR5Wm69nbx7BMOQwRw48AkvM3JFuOTSjPUzQ6ew6GgrLP68Au+CIG799pYQMWT5ia7BwG79emh9leJoxNlPEn7yyd6FrD1JNGyj6A+2JpnSsCcrVo12EKx+z8RoRjmLKYTkDS45gsPG4Mxrajn/uQL+mPduqQmYmdHZB52WWiC+qnj4v4fY/BI1aTOmZixV8cNkMt0plKI7kPojXd3hjBoCdIfK4VFuhuw4KMBVlumdhnZbpHRoJrD7rtmFfSLvKbQw4gSHdDJoI2rCP5ch8CnAJDdUdh43LmMH2hX5BR30AftyD/PH+LdCOdYzfW0waVFXGQIFiLnOdcS/jzmF4S6sI19pUeldiKreFxD4y7MbfpYR8zOXgX+006WRGLlR2HSbAKhkYkd6kqu9DQyPZRsykMZh8lF7DiF/0e2LwTdWrYuPJ7WhqXiG7fHHVjpN9vZIE7EcEqQ9j6HuNUFBqhvUyJXQTZzvXf9msj4nw45Vgi/+QWxc1ChNHjaua7/oox3S/Lvnpd5/Ms3wpWRlKVG2JafZUaE6vVyo2+W6mik4ZPCeRBTGpQ6KF
- Y/rb/mys
- zQRfFfX/v1La9wuKMQMHSrOcGsQMab42tlHHCgQ9Ma1owTw4Vm7ryW1yK7PIlQ9gNnGJnqnD5jhdx7Q4vS254inYyPQRD01TjtsKO3z2VRcRcd/Msn9IdnAqru9nYYIBMbhkxEwQAr3difWExdVAIKa/Bv/rVCWMmMMn4pGXaG3UTRqo/t3zMIirkqzNSwTY7I4wqyBW5oQ25SlrKK2o7r8SeBfsa0JmYKKlTWpbSVCslYE1IQt+YAJmANq8DwRibOOfJnFL7uIw2kHB71M/QJfg46SFHSnJfF4YjvNSdBNTfx9WVjEFIr1oKIpyAIEABmKPXrZgFoWKXdaKCXNMOMk9BDTkVwFy+RYHg/6AYKkoA72nvIYAzixWvBSPpNKEAJAKprd9JGt0olVhcxF/dJmnGGi8CgEsjmEvWDpY7tlltHAMQOWkhldASGt7Op4QcB8FmTCIMoGK3/P0UaFYt1S8Y+s42V1Ln4T71KdcZaNYCX8ZIYVYsAxtQEurEgB7q/ZlVExZl5pUBqO/Fe8Ud1roO3bcwSfyWhu2PrfYAG1WEHsLHpYRGMqcE991JjTAbmRtFx+iXIi/y99oWFypXhtSikekYIvzkAwRP9itxKuRXfybcDpcxDrBTkHUGhuS/17+bB5JjTWykKdsOQmQkvfJNApK8Wihtrcj+DH4g39pOXu/ZxMqo1Y7MPPR5KOAQBlalcLk8nNbZD0FDZhYHtRzkLtnoFU4QZxKWkGoBRwHjgHWgaqcwZmumgZV60oeuTKWbKAZpRi+jqfhbbyo1CDtoz2hlPlF0kFgllrAr7gUcBGNoz8NDlRxZ0QqxeMDWc0l91f0rivTYKbfPTwMnDz/R+fjvGplMDEBP
+X-HE-Tag: 1796137701-269538
+X-HE-Meta: U2FsdGVkX185pEjvOBmLRYsj74DNCGaTbhb615fmbXNA0Ho3jo13id9F/PyRTywek2Em4lWdXvw4LqUeq9+NZK74Sa1y0NbkeFp/PE5XL91DkDG7eRdXU2FB74OsEYOIGOJx1z16QS2/+HgXlPcsKkemP2WAVS/mmV+k2gPcJXDPhaPvDzqjgMp8H2a2MnraV/RxekmxXyFEbDlG+s5UphmIvOeVId2PmVod3Wkd8boK/aYttfJzS/nCll1Ua+LSVnTb7Vg5WMUkZYYDxmx0voV4SP5I/q1jECH4oaW7kd0lEbukp0Xs6Gr4RqMXjnCGnSab7gXfPS1+Wjy5TbIT0k/V9Z+E1dQrBF2L7RWfqZI/maBWR4Da9eqEB92OkmHt0+AvapF2VEOSD2TsYUXv2nQO375DABkwhOatTntzHsAHY4w97AEw+oHC48ZMXRdPcLg97CibnHCfUtA8VeTQDgU28HG4mFd3ieV5kZln0AQpFkqQNOk8NVUSjAX4b4vbXvPINGMjNu6YooYmtJUbXLYjzXMCkAVPqtzmN9ewDS3IKLBY6g+r26xWB5FuoNyBQ0V9Fn/WtXPQpvGITbrrRsjBVOCrvHO6k/7xW9ut/t2afr2if3SGVHwXTqzbQQwfe8fVqMrXrDSqqDFZ+s2GujIaBAskB9gFiLRnxG10mUV/3JSh5p7LrdWbIbHaPt8A0t2I5XdxwiTDwOUILNxQgWnW5vIP2XMf6J4P3/eWIoXeRmsLIFJBubcuqc92ZEpUUu2i7JAvDjqONNHsLdBYyQbjZs/2TnUqicczqRzhEooeGDvp0fhEyYIgZsb5zvwDmaAMHQlS97mbr84X0gekbSDVCZpCtkKgGdmtFVbvk+/DyEChwZ7Dx6GaRUFctE5f9PexBuMp4pzMFhf3qeyAM3q8GPChFGDRPhhRW46JLVApRSeMTen5P3cST2ycEJQ3dMYTY1uGgyIK5XGiKKV
+ 1JQ8/CCA
+ haIiuDnhwBoGeRc4JU1dQjweAzCOk0QHWsxi+W437wrDo+jCcOVw1jGNrkpUFYsg3MQaBFXFxVE1r7nd0ITBxcNKG1fKgSSXaTxl1uKz+RIfZM4D1HXDYAy5A6Geq4IaUSwHwS0BXso4vw8raZwQ526JjqVywkgFW6ZA7xkiZC4RQPGf+prnLyp6bvYzlFjXL7JUddwKqjTUvuh9X+cKnQfw9ztYt4b+feqmS7ZsdvZvMycXgapAavTbi7aGtMkQrYuPjEuwbkMDlKTUhzhUbnTGCfU5SV5BMNNqifVPGTEWv7K1KL7sTOhOa27Z23b0SlmX2DvA+N5LE85Fi1wCLmDQrBLFMz4CpwgCsAa9chIJDBVps4xrZQkksNViQPVe/IgrCPc4dTiwr61EA12FRQ5JrMqLCJzvreJqPVxyEpyYFRHnro7uRckQpEQuNtXeIOUwcwxoJY270SKeRgHzg5thddLUcc+1aKkQBvcXdRJJgU9zSbtXoubrC+hf6jvUX06nAmKAwyPNfW1dU+M+O5VnTDiG0seC07gA7wKk7HcX4663r9yaoRR9+Yt9VKaTjpGISgcO3PLG9h0HLlaLdS+CMjPiFEWvXEYdjrBe6Dq9cffY1fxDn0w/Ww0xF8GgyRIoiH9pj4n67W5woZYW+2PjikIyt0ol4c1kYK+VkUrbHQpA6UDYrrVhuFSO0x0DUv4h/6qm5LqksRuyiBcvWv8Dd8N7FFi7YRUEBvj9dF9AiB7vJxMpd2KyDO7JmBHE3FZpD6IQWsn9pB1ztUDNRqHoeYkrfPj9EU2/E+b3Y+RDgkNaRgql0WSCGOMNAf0zTSSG+DM/jauJOOY15hvvj35OSSX4tvBmAQ6i7
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,134 +123,88 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 This routine is to be used for updating in-use, leaf-level PMDs in the
 vmemmap without introducing a window where vmemmap accesses might fault.
 
-Because vmemmap_update_pmd() can fail, the split_page() call needs
-to be moved to after the PMD update. Because both split_page() and the
-PMD update are done under the page table lock, this rearrangement is
-safe.
+Implementing this on arm64 requires some care: use the same access flag
+trick that is used for vmemmap PTE updates. HAFT is not needed and the
+TLB flushing routine remains identical, as we are not overwriting a
+non-leaf PMD.
 
-Only leaf-level PMD to non-leaf PMD (mapping the same physical pages) is
-the only transition that needs to be supported.
-
-Collapsing a non-leaf PMD to a leaf-level PMD is not used by HVO, so
-vmemmap_update_pmd() need not support it.
-
-This patch allows arm64's implementation to replaced with one that does
-not require BBML3.
+For systems that support BBML3, there is no need to use the AF
+trick.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/include/asm/pgalloc.h |  9 +++++++++
- include/linux/pgalloc.h          | 23 +++++++++++++++++++++++
- mm/hugetlb_vmemmap.c             | 21 ++++++++++++++-------
- 3 files changed, 46 insertions(+), 7 deletions(-)
+ arch/arm64/include/asm/pgalloc.h | 58 ++++++++++++++++++++++++++++++--
+ 1 file changed, 55 insertions(+), 3 deletions(-)
 
 diff --git a/arch/arm64/include/asm/pgalloc.h b/arch/arm64/include/asm/pgalloc.h
-index 1b4509d3382c..421e07545cfd 100644
+index 421e07545cfd..54a68f7bdb53 100644
 --- a/arch/arm64/include/asm/pgalloc.h
 +++ b/arch/arm64/include/asm/pgalloc.h
-@@ -121,4 +121,13 @@ pmd_populate(struct mm_struct *mm, pmd_t *pmdp, pgtable_t ptep)
- 		       PMD_TYPE_TABLE | PMD_TABLE_AF | PMD_TABLE_PXN);
- }
- 
-+#define vmemmap_update_pmd vmemmap_update_pmd
-+static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
-+				     pte_t *pgtable)
-+{
-+	/* BBLM3 is required. Its presence has been checked. */
-+	pmd_populate_kernel(&init_mm, pmdp, pgtable);
-+	return 0;
-+}
-+
- #endif
-diff --git a/include/linux/pgalloc.h b/include/linux/pgalloc.h
-index 9174fa59bbc5..37f930bec1dc 100644
---- a/include/linux/pgalloc.h
-+++ b/include/linux/pgalloc.h
-@@ -26,4 +26,27 @@
- 			arch_sync_kernel_mappings(addr, addr);		\
- 	} while (0)
- 
-+#ifndef vmemmap_update_pmd
-+/*
-+ * vmemmap_update_pmd - Populate a PMD that is in use by the vmemmap.
-+ * @addr: Base address of the remapped PMD.
-+ * @pmdp: Page table pointer to be overwritten.
-+ * @pgtable: Pointer to the page table that the new PMD will point to.
-+ *
-+ * This function is only to be used to update PMDs that map the vmemmap to
-+ * point to a page of already-populated PTEs that map the same pages.
-+ *
-+ * Implementations of this function must ensure that, while the update is taking
-+ * place, CPUs will not fault on the remapped virtual address range.
-+ * Architectures on which pmd_populate_kernel() does not guarantee this must
-+ * override this function.
-+ */
-+static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
-+				     pte_t *pgtable)
-+{
-+	pmd_populate_kernel(&init_mm, pmdp, pgtable);
-+	return 0;
-+}
-+#endif
-+
- #endif /* _LINUX_PGALLOC_H */
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 0f424093581c..99b40d4540e2 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -82,6 +82,7 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 			     struct vmemmap_remap_walk *walk)
+@@ -125,9 +125,61 @@ pmd_populate(struct mm_struct *mm, pmd_t *pmdp, pgtable_t ptep)
+ static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
+ 				     pte_t *pgtable)
  {
- 	pmd_t __pmd;
-+	int ret;
- 	int i;
- 	unsigned long addr = start;
- 	pte_t *pgtable;
-@@ -101,8 +102,15 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 		set_pte_at(&init_mm, addr, pte, entry);
- 	}
- 
-+	ret = 0;
- 	spin_lock(&init_mm.page_table_lock);
- 	if (likely(pmd_leaf(*pmd))) {
-+		/* Make pte visible before pmd. See comment in pmd_install(). */
-+		smp_wmb();
-+		ret = vmemmap_update_pmd(start, pmd, pgtable);
-+		if (ret)
-+			goto free;
-+
- 		/*
- 		 * Higher order allocations from buddy allocator must be able to
- 		 * be treated as independent small pages (as they can be freed
-@@ -111,9 +119,6 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 		if (!PageReserved(head))
- 			split_page(head, get_order(PMD_SIZE));
- 
--		/* Make pte visible before pmd. See comment in pmd_install(). */
--		smp_wmb();
--		pmd_populate_kernel(&init_mm, pmd, pgtable);
- 		/*
- 		 * Modern MMUs allow overlapping TLB entries with different mapping
- 		 * granularities only if they map the same physical address. So
-@@ -121,12 +126,14 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 		 */
- 		if (walk->remap_pte || !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
- 			flush_tlb_kernel_range(start, start + PMD_SIZE);
--	} else {
--		pte_free_kernel(&init_mm, pgtable);
-+		goto out;
- 	}
--	spin_unlock(&init_mm.page_table_lock);
- 
+-	/* BBLM3 is required. Its presence has been checked. */
+-	pmd_populate_kernel(&init_mm, pmdp, pgtable);
 -	return 0;
-+free:
-+	pte_free_kernel(&init_mm, pgtable);
-+out:
-+	spin_unlock(&init_mm.page_table_lock);
-+	return ret;
++	const int max_attempts = 16;
++	int attempts = 0;
++	pmd_t old_pmd, new_pmd;
++
++	if (!system_supports_bbm_through_af())
++		return -EOPNOTSUPP;
++
++	if (system_supports_bbml3()) {
++		/*
++		 * BBML3 allows block->table transitions if the PTEs underneath
++		 * do not conflict with existing, potentially cached
++		 * translations.
++		 */
++		pmd_populate_kernel(&init_mm, pmdp, pgtable);
++		return 0;
++	}
++
++	new_pmd = __pmd(__phys_to_pmd_val(__pa(pgtable)) |
++			PMD_TYPE_TABLE | PMD_TABLE_AF | PMD_TABLE_UXN);
++
++	old_pmd = pmdp_get(pmdp);
++
++	do {
++		if (WARN_ON_ONCE(!pmd_valid(old_pmd)))
++			return -EINVAL;
++
++		if (WARN_ON_ONCE(!pmd_leaf(old_pmd)))
++			return -EINVAL;
++
++		/* We should never get a contiguous PMD here. */
++		if (WARN_ON_ONCE(pmd_cont(old_pmd)))
++			return -EINVAL;
++
++		if (pmd_young(old_pmd)) {
++			/* __ptep_clear_young() returns the overwritten PTE */
++			old_pmd = pte_pmd(pte_mkold(__ptep_clear_young((pte_t *)pmdp)));
++
++			/*
++			 * A non-contiguous block entry is cached as a single
++			 * TLB entry, and invalidating any address it maps
++			 * removes it (see unmap_hotplug_pmd_range()). Flushing
++			 * the whole PMD_SIZE range is unnecessary and may
++			 * escalate to flush_tlb_all().
++			 */
++			flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
++		}
++	/*
++	 * Translations without AF cannot be cached, so we can replace
++	 * them without BBM.
++	 */
++	} while (!try_cmpxchg_relaxed(&pmd_val(*pmdp), &pmd_val(old_pmd),
++				      pmd_val(new_pmd)) &&
++		 ++attempts < max_attempts);
++
++	return attempts == max_attempts ? -EAGAIN : 0;
  }
  
- static int vmemmap_pmd_entry(pmd_t *pmd, unsigned long addr,
+ #endif
 -- 
 2.56.1.839.g22a8290db9-goog
 
