@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DABDF606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2ABC606A32C
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:56:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOKBA4Os
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvDkykDo
 Received: by kanga.kvack.org (Postfix)
-	id 0CD676B00EF; Tue,  1 Dec 2026 09:55:13 -0500 (EST)
+	id 0AAF96B05D5; Tue,  1 Dec 2026 09:56:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 07E796B05B7; Tue,  1 Dec 2026 09:55:13 -0500 (EST)
+	id 082856B05D6; Tue,  1 Dec 2026 09:56:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EFE0B6B05BC; Tue,  1 Dec 2026 09:55:12 -0500 (EST)
+	id EDA9D6B05E0; Tue,  1 Dec 2026 09:56:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 96FCA6B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:55:12 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 30935160ED1
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:55:12 +0000 (UTC)
-X-FDA: 85495712064.21.5997F51
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 9211340014
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:55:10 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hOKBA4Os;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 88AF16B05D5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:56:58 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2739C1A0DEA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:56:58 +0000 (UTC)
+X-FDA: 85495716516.10.B1D4F08
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 742CB4000A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:56:56 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jvDkykDo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796136910;
-	b=IlQR7SsFv7RN56ZVcGsZVahuY99uJVFDAqmqm4wXjbowvREVf0Lm7+ey3+AcvNPf0q3hvY
-	wlbyKn/ccLB1Bx9fCE3xhcdC/1lq1IRai+ayZCnaKlO6xrL1zOReDhBtzPusdk/lzXo2FP
-	qZ4SndncCDJrLXYuZ87L2e9HG6dabxE=
+	t=1796137016;
+	b=CTzsR7gSL1U5Q8hhxpgJaFd3yRmzvL61OEaxhOUXAGJuDW10LnPA7JpXhf06hw3U6xeFNB
+	EUB8+H6oBL9bYKLuxVlw1CMswwUa+Wd9z2BCPQ+3b2Q0YI3RXhZFFseXNveVITGpUhRX7E
+	yw78/d0YAFKZtHkYiHVr9dh+VumMVos=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796136910;
+	s=arc-20220608; t=1796137016;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bVNhIadRKRpJhrXUTcB1VFVxifaQXygKbLrlzd3X/B0=;
-	b=4bdvQHv/xLfLTswVGtRgg6hnCSUfuclc9cczYplG6pqNEkY1N0wRdZd6it3JVyXPvua1m7
-	88jj0y0IOu3fufirp/KqOL4+xVXBLSofCHEGapvKp7V12UtwVtFJxe1KrzoZ0kJ/UxiBzX
-	sbyDAAZUyAzAGqNIUarxKKmPGpQjpv0=
+	bh=sfnVH6Sbig37aqKOecsHiH6gHyI4uti3OowWjbnqEXk=;
+	b=0di7xhI7oQ7DKm90pj0a9hbb7LAy9Q5s2WRoEW8vtrLLxEttAFPOphJXUGrGEvQlVRG3Zs
+	RqU8aHt81j4sL6j5KjSPysgWdEts6HBcMWTzJ7F6dGuRoxFm/f3MPZjdpkPKZwdsemNX1G
+	zqgf0hAjWRG/LRWaecVqxO2vhaN/hmQ=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hOKBA4Os;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jvDkykDo;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 125AF601C3;
-	Tue,  1 Dec 2026 14:55:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230641F000C1;
-	Tue,  1 Dec 2026 14:55:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9751A414F4;
+	Tue,  1 Dec 2026 14:56:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 185E91F008A0;
+	Tue,  1 Dec 2026 14:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136909;
-	bh=bVNhIadRKRpJhrXUTcB1VFVxifaQXygKbLrlzd3X/B0=;
+	s=k20260515; t=1796137015;
+	bh=sfnVH6Sbig37aqKOecsHiH6gHyI4uti3OowWjbnqEXk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hOKBA4Osc+dAksGEvP7tgpfT1qcGvncpptFbPVjMCMXqI30Xppf3Uw0C2A/FLyMvb
-	 O05+U3htylPZpqn/lx/PF0oMv9P81f+Lk6M1qAH3Q46v2LxFzOQgDXJJNmR6n6E4Tl
-	 TU9Wt2+K1DSIiInjmzQ1LVIu+vKHutIgE61WfprhTEmhHDvb20glozD3RvNJqnIs1I
-	 QWlEmDvlribwPj/0sSBbBco5nIwn6k+zEz/ntqHGbGsU+7qGqgH0Y4Y/nNMHHHlYsB
-	 2WyRV6TX87rrNLjaobLxgBbKW91tmbs/q54MIA2Crr+QcGit11n8xTGZjAHSYqP4pI
-	 cXBGGtcleTDlg==
-Date: Tue, 1 Dec 2026 16:55:03 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Amir Hosseini <me@amir.fyi>
-Cc: akpm@linux-foundation.org, edumazet@kernel.org, davem@davemloft.net,
-	brauner@kernel.org, muchun.song@linux.dev, linux-mm@kvack.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below
- low_limit
-Message-ID: <aw7fxwCeHX5jFYW1@kernel.org>
-References: <awgtymEawotNXV8f@kernel.org>
- <20261129231312.1442788-1-me@amir.fyi>
+	b=jvDkykDodCfCssytRSHvcxrEkXMPE3fL1Blke5HRSh1/C2yW7aThlOE5GzGwkOtBI
+	 q2lCYFE7ZS2SuOoIKnlFcBmtTal3H7cISN31UOOqr3QGwt1ayYAJo5ss1LOYToOLSM
+	 y1uPECfmMD1qALibcoTOJbbi6Zvtf2z1i7jV8H8fGvIwt3LklRe8Eymb3/4yxKrvyD
+	 +hwCoTgPt27kUc17UIdQmYfvovkHxQM8/KSkKG9sClte89kMXoq2LTOZBknfgxEpz3
+	 uqtolKglcrV/OY+d1aWy3pGnUFPLKEdlNr+wlW3TbHjWGIygPoB+0GJDgGSP+6bJyR
+	 5pn/kaTfDSkXQ==
+Date: Tue, 1 Dec 2026 14:56:49 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Jann Horn <jannh@google.com>, Noah Weinberger <NoahWeinberger2003@proton.me>, 
+	Pedro Falcato <pfalcato@suse.de>, Peter Xu <peterx@redhat.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm/vma: undo userfaultfd unmap preparation when
+ unmapping fails
+Message-ID: <aw7cP2X55GmrAO9U@gremlin>
+References: <20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129231312.1442788-1-me@amir.fyi>
-X-Stat-Signature: jwhj1f51714omi3m8jpfdakm7asd97e8
-X-Rspamd-Server: rspam03
+In-Reply-To: <20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org>
+X-Stat-Signature: fqcapq4c7h5c4yehnndd15wotte3e1z9
+X-Rspamd-Queue-Id: 742CB4000A
 X-Rspam-User:
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9211340014
-X-HE-Tag: 1796136910-863118
-X-HE-Meta: U2FsdGVkX1+eodpLRuyhgqmIyh9iD2v5AnibJ9MoeoGBSf2f3fzntx/afwM4eMFa45Qnz956MlvsAOCYsWRoqS5uYDPYKRL+s1lDNuyMmSiGNBvW4tcx6lq9+dzzNM+Wdr3O4anK0UrO/KRN8r9jqwpQ7nwZ5Kpd4fgY0OboMGulyJvMdho6q4fwdmURpsFuna7xDhbTzCW5w4AOdHdlTq6fXOgTng+AsCDimNvfD5COZnMLSAHl4GFQ4oHA3vIgMaLMbV62sGUKd+JeFYj/vhIsNcNmsATDXhmgB9j7JjHRbq3OFHX3BOsRcB7GGdKS0IeevYsJmEtJJrXFGWTDU6xb+nlN6rQ3XApjujoaK4rdQLmF8g9AUpFxK8e74NHAp7D2m/3tg6iCTEnZe8A0QMaRzHgV1+Xva3qdOZHKyy4qdW44OOx6/96ZnDTnpnEEv/2FkfV0MvxenBMW6l0HSuS6+AC+YHimpOQHk1k9WlEhUnbk/F+1zI371BDjiLY0w6QyHtWy9hAsRY8cQvalcesWqIZLucPAIceSqypguUEL0Wyc0MZVsJN0S0eseEWFFCXB4IAJJdADNWGTc03uZqsBXv2YQoqPjj9KLqZzFKJdlKHx6wNcLFEOsBgRy7Kxen0reaNwIDKsRCnj0vweOmbqjPaOUCVJOKVArp+XjuLRY02yyQcNmR0wLzJ3s5njK2Xa8f/wTpuOxfbTPpNiDd39TnrcA0X4Gpg3ythcBj25xlDuDSUay4p7YOuz8MPtaajDr/Mj7XlfNFUP9Tka5YosbrHxRKNkXX/qGeMWn5SBhl9u6oTeJibYQL0qFKZEK0QsbkBgDu9zN2WT68mbdyd3k6hHEez69OBXPkoaK2F6L/Sk27x9Wz3R6fIjx5i66SMndRG9tWIRygRgLDF8LOZxfKenNnTQUqS1kJS40/lDcSrgOyXKxztxvoEoumtC4Y+5EQXpOSpuCtw76Xc
- Lj1Pva8C
- sKj8Hd8iuYirvmToUJfPieo90OJf19cVfIXTQd1Rqk7ry9EFwphAeq/mqP7tY55Bx0hSWCUjMp3VStOd7NpfwfF5pVwEornFjQT1iBx7sNVRk3BIkPKnonwnTi/0rOIiM80oXPmoi9k4OXFxDZkJ9uSBZ9REIk1quSQ4xPDLrpbe5kJkg9nE4lJcLAkwpZRcdJ+LE9n4gPPsWHhu3MO060O8g6EcnO36Fl7s6Ji3uvAm8YZd9/1ofl9WjEF+IlHbIbamjYKQx7tf5mAo7F469O3D6oqNaIgQa8d1YWy+CfL1N2o2agsFyp9Z3vDFv9WF608aYl1PX6Aeb6sz+r4ieHTZKSWNzzJxYxpQEb0I8DZXiD6Nw7tNCp/DrCViAIKpUL8r/aB+6tMfLfPPfUmRDr4XtfrmwhEz6ikiSE5v5qjMa1Sfg65jz7fdBDWZq6QZLAuHCV2caLK9QRmrOwT0FlfD3abr4lqJq/wjezcloYg0WDk8Bve66SSExpee/qao/DzqUkweZk19CGOyHWj9EUurqXw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796137016-904459
+X-HE-Meta: U2FsdGVkX1+w3XRor9FdQRZFK7pHW+OUEbE09McUGLwnQfPqL3//5Nw7+qFmoEoXPU2jP1x5CLlgsWTTyo+JUwSgIkGRohEB+a72b0paVl73RxLiyg2EkGqPWPyPj97B8AePJXYtYkbmVKBk8YDF5KanPM19dAy5W74Kt1IAYzJaamM35twqKpQinbSLX8BmIRQodb7J5hk+AL1FWBqd/R/YmfM+mPiQFyacRgVxJ0mCShqP0HmYAqk0Pt3LdHxyWd3zhLyiDEVDLDqwyAah9E06JHROXmmmPYnqdLIPLDeBmX0/NuukOmsmHtr28/TguWMbmr6yD8z9AHzE5FspDY33I2cp4zeEDWEK+G+qCnBdKmuPOe001ZH7IP5tpdmCuoOfG9BKl//xdX2vYDgOZnIWmwznM2PYFeqUFtCmGEx6EBXyAciV06y824HENCq2lXAES1OKWDMljU37F2a+Ktcg8+EHB8u6QV+EUv+KbD0rTrnHTGCAUMAhCfKUSm4Y10hbCDaW8YlkDv6vN4o4D6hv/6ca9EfRQ3wmP128pkH/vpJT4hJRHT+Sjmel4/N1yD4YCeyFdrExl/npeUOzm7gBS3cvGxlIs15pJlN9b63rBRAekcc8GqDxA3l3waWinrFTOyNUm9RT4luAsj9cnDEE6PJi0Mq/jYrM2h5SZsKg1zS7xSZq+f9vVQaCnD8qvIKEMtSEVqVYoG+K/sMpWbjaNyybuM0TsmI/FfEcBh2OT+BaOdfiybBv0WObTqjULIlMxdw2xDaupTsuE/Ay/hCnhQf1kLcBMifjf8AIcI0EMaJ3xqLCq8ywZ9/VmDXzHzPGNQr5lAKmo0O3NURn7m2E8VrsWWk6zV1bB+HdvflNADAv1i7SG3d9x4uEdh8dlaBpNEe6G+QGTK+Pd6ulFKf4d6t0ddfl+bUXubkjSbOSpyyaY5/dyzUGu8hauEEEoiXR46D9Pt/R4MiZKyO
+ pg58LIlC
+ x4U+5YBPLhAmUSL7C+jQLeIoamiqV4CogGHO1bwa0CA+U/0PGw3l3J963npvfZNVBwHG+nu0UE9szAv28gDH/rcsr4HlGhWHPOCmnymKh7KkA3tPUtUVcvzALlBAYPExdNw07vsK8SR90hmHLPOuWkYvIndeRIuT8lXcEXQmuwhGokBlRrwEhvnhoPQ6VX9EzXQ6EuNRxWlAlRFgtdwxHYQM5QAswZi55cnMkJko3Zaav+w4cLZbZYmfzgzI7CT0PcZpH2aPizbqztlftF6vSHcEC9Z68i2YNu3Jpw78pZuIH+ATQ6K+A9wezHjXNmjzw6I3+Bqfwf1uAQTNo49sHMHChLCot2aF1kJJgxJP3XnXtwgDXcnwX/bxxfhCXRQf1JlenU035zS9I/uNcS6oYMNnV5AgeenYXgeDixHR80+gbTyHZx5CgwhDXNJlPT92dme2R9dKkVfocgpjd0dVF6/V9cjjFixoPlsiE+jvhhq30JXvHpvHFgCVnvqi3c4VynOWl
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,65 +98,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 11:13:12PM +0000, Amir Hosseini wrote:
-> On Thu, Nov 26, 2026 at 03:02:02PM +0200, Mike Rapoport wrote:
-> > This is hard to read :/
-> 
-> Sorry about that, I will rewrite it in v2.
-> 
-> > So, AFAIU the gist is here is that page allocator fails, let's fallback to
-> > vmalloc_huge().
-> 
-> The main problem is what happens after the failure. The loop keeps
-> halving the table below low_limit, but table_perturb passes no shift or
-> mask, so TCP still uses all 65536 entries. The first connect() then
-> writes random data past the end of the table. In my test it hit the TCP
-> established hash and the kernel crashed.
+On Sun, Nov 01, 2026 at 10:24:02AM +0200, Mike Rapoport (Microsoft) wrote:
+> vms_gather_munmap_vmas() collects VMAs to unmap and calls
+> userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
+> to the userfaultfd context, raises ctx->mmap_changing and queues an
+> UFFD_EVENT_UNMAP on the caller's list.
+>
+> If gathering fails half way, e.g. because one of the VMAs is sealed, or
+> the operation fails after the VMAs were gathered, the original mappings
+> stay intact but the queued events remain on the list.
+>
+> Depending on the caller they are either delivered although nothing was
+> unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
+> (brk()). In the latter case the userfaultfd context and the mm_struct it
+> pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
+> UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
+> -EAGAIN forever.
+>
+> With mseal() this is trivially triggered by an unprivileged process.
 
-I looked more closely at the table_perturb case, and it seems it is really
-set on using 65536 entries.
+Great... :)
 
-Since that table is allocated in an initcall why not simply replace it with
-kvmalloc_array()?
+>
+> Collect the events in do_vmi_align_munmap() on a local list and splice
+> it to the caller's list only when the unmap completes, because mremap()
+> may already have events for earlier unmaps on that list.
+>
+> Drop the pending events with a new userfaultfd_unmap_abort() helper when
+> do_vmi_align_munmap() or __mmap_setup() fail.
+>
+> Fixes: 65ac132027a88 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
+> Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-If there is enough free contiguous memory, the kmalloc() branch will
-allocate it. If not, vmalloc_huge() for 265k buffer anyway falls back to
-small pages.
+Ahem. I see this got merged already without any input from VMA people :)
 
-> > The large hashes are normally allocated at boot time when memory is not yet
-> > fragmented, so it's very unlikely that page allocator would fail.
-> 
-> It is rare, but it does happen. hugetlb_init() takes the boot time 2M
-> pages from the buddy allocator before inet_init() runs, so with a large
-> hugepages= there may be no order-6 block left. Muchun hit this failure
-> on a real server, which is why e67b72b90b7e moved table_perturb to
-> alloc_large_system_hash(). That works on NUMA because hashdist uses
-> vmalloc, but on a single node system the table is halved instead. On
-> mainline I could only trigger it with fail_page_alloc. I first saw it
-> with the out-of-tree ASI patches, where it happened in 3 of 4 boots
-> with 2 vCPUs.
-> 
-> > AFAIU, we can just drop the alloc_pages_exact() case and keep memblock for
-> > HASH_EARLY and vmalloc_huge() for the rest.
-> 
-> That would fix this case too, and 64-bit NUMA machines already work this
-> way. My only concerns are that on x86 tables smaller than 2M would be
-> mapped with 4K pages instead of the direct map's large pages, and that
-> 32-bit has little vmalloc space, as the comment above HASHDIST_DEFAULT
-> says.
-> 
-> Either way, I think the loop should not go below low_limit, so that a
-> failure panics instead of corrupting memory. I can send v2 with that and
-> whichever vmalloc_huge() change you and Eric prefer.
+The AI slop wave is making the workload nearly unmanageable, so it's easy
+to miss stuff, you are welcome to nag though.
 
-You are right that the loop should respect the low_limit, but the entire
-alloc_large_system_hash() is quite convoluted and I believe it requires
-more drastic refactoring.
- 
-> Thanks,
-> Amir
+This gets fixed next cycle when the VMA tree becomes independent, but let's
+try to avoid this for the remainder of the cycle please!
 
--- 
-Sincerely yours,
-Mike.
+I wonder if we could have avoided propagating this terrible linked list
+stuff here. But ah well, too late.
+
+Maybe not possible for a backport but would have been good to explore at
+least!
+
+--
+Cheers, Lorenzo
 
