@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85317606A329
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08DF7606A6AD
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsMv0P03
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iji1D349
 Received: by kanga.kvack.org (Postfix)
-	id 9756F6B0627; Tue,  1 Dec 2026 12:27:12 -0500 (EST)
+	id 0D9436B060B; Tue,  1 Dec 2026 12:36:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9272A6B0680; Tue,  1 Dec 2026 12:27:12 -0500 (EST)
+	id 0626B6B066E; Tue,  1 Dec 2026 12:36:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 83C0B6B0631; Tue,  1 Dec 2026 12:27:12 -0500 (EST)
+	id EE1296B067C; Tue,  1 Dec 2026 12:36:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 62EDC6B060D
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:27:12 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C2D0A1C4A83
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:27:11 +0000 (UTC)
-X-FDA: 85496095062.25.AC9A89F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 3439E4000F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:27:10 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IsMv0P03;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D14DF6B0649
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:36:13 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 59C8C14049E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:36:13 +0000 (UTC)
+X-FDA: 85496117826.27.5D5AF8E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 9BDE8180005
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:36:11 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Iji1D349;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796146030;
-	b=Yb3V3+V4p8foOQcuzF58OukxGg65uVTQZjvyv9KEPGLRGxmjxBb5uQFwPUIfWrA9VdcZa9
-	hLPg9vRP3lU1G5JERY85bSKM4WFk0JLIJlHYpsVgJ4c2ON8nXvAN8e/LusD8hcWyBOKy/p
-	ixM7XAlr0jNgDFSS2WZI7vhIEStbGgw=
+	t=1796146571;
+	b=NqntQWyx9+casFlxj1GqDorS/T73nOMQKhHZEKNGa5PHkPrUPIxuGm8K0AEg/eUFI9F4em
+	ABHlTlve+T4K2bjw28TjF4fhWsacVn0BlSiBYNHFbuGfKAdj14Fonu46eOKDQckJxPQfMh
+	y2Dz1PH0mArWjMj1XMU1ICa2epOU9ZY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796146030;
+	s=arc-20220608; t=1796146571;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=A8VRMQk6UCvKKapgiCJyZyY4Tf/JsVZ4TMo9p+1NSH4=;
-	b=PEgiCQAe2riK8Aad9Ly1nHSKQJmjz7UxUzl+Efz+1FcrdcWsEuwMuuV3XoiRLEqZF+3iDi
-	wJaWgOIoysCO1ZDBg/baAdWah7AjSZqE/TDv/TthVmyc2dJQ+xpuUqhlPQcmZ6CkxPAer9
-	R3IN1Bf+IGdfY2fzT+h2mlTQnAUHR84=
+	bh=0PQ8kI3NSJClgNstwJJrdzrvBwD85SK29/ryaQ6F3fE=;
+	b=JsyEwa94oIVgSxs5NTnoYWbxr2H+TKEquO6E2n/m6pkrNXfp5UR6fMJsnM4WKoZtBkmC11
+	7kBA3t/GuVTTRsy1QewynghOUKYFP8tQpW+RzXd+WNhjBifZXndLkDgODcSJRoGw7dA/yf
+	hJmr2JmW77J1N/tON3tkpaenLy25ul4=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IsMv0P03;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Iji1D349;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A7FF161EFF;
-	Tue,  1 Dec 2026 17:27:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32391F00897;
-	Tue,  1 Dec 2026 17:27:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8522144D22;
+	Tue,  1 Dec 2026 17:36:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D441F00899;
+	Tue,  1 Dec 2026 17:36:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146029;
-	bh=A8VRMQk6UCvKKapgiCJyZyY4Tf/JsVZ4TMo9p+1NSH4=;
+	s=k20260515; t=1796146570;
+	bh=0PQ8kI3NSJClgNstwJJrdzrvBwD85SK29/ryaQ6F3fE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IsMv0P03jTCofR5vYxpHV7tWWGeekCSSM5thmHH04xj7RcA9VRuNUcBfwep7eZWm2
-	 mPK3Ou0mlU54cvBi7A8S3oJsGXY5uTxF39FA/dEZCa0jG/f+JwrydqL573OiBxuGMW
-	 g/9zEY75g/nxoAXVj2tdv/N5ED71Gm6e94gFPEOfTx2syEByYOkcYkNWPMOY6ZK6YZ
-	 7rS+L5CW6pUKtZaKVNgUsrORkzJbZi6Br4+CmO8KiZCnZf0QWTZQanm1CSUBFtpDOV
-	 6lY885NjZQ7bNhvIgjpSgo4LKIQv7dGEloW3r63RdVlmlKj5LOTNRFTthoBeOK8IMu
-	 Ao9miV+hfjMiA==
-Message-ID: <sashiko-outbox-243843@kernel.org>
+	b=Iji1D349lsiVPiz+sXxLwQgXC0grT4qX1jzbxgslh4rrcUz+xbsNCHCsrlOlCFX1K
+	 pQHfu3Ls3vzTDSjYigokv+aDZ1peqIv+Y5lNW1VJna/kwuNjmhtxluTT3kneeu+I5y
+	 8ml90Uzo7k3lVhC6ntGnCxNUu8KdO2YUtybmdN+aojydn6myNyvGVDKIGfRHpHP5fl
+	 2TSnTHLL4RGpMbUv68bhWMx3JcnT9zUtBQg3NOClGKx5caoOu8xgL6161PYYa86jMd
+	 T2CnZioUWTi9V0jAC+NzufNQqEE4PQb7LACnLSlWmhDzfhEBD7sxJD24oBTRGGO2eg
+	 SYO+WJpvBA4ug==
+Message-ID: <sashiko-outbox-243864@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] mm/page_alloc: do not accept memory proactively
- before watermarks are set
+Subject: Re: [PATCH v2 07/11] selftests/cgroup: test the frozen state of a
+ cgroup with tasks and children
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pankaj Gupta" <pankaj.gupta@amd.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>
-Cc: "Suren Baghdasaryan" <surenb@google.com>, "Michal Hocko" <mhocko@suse.com>, "Brendan
- Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Tom Lendacky" <thomas.lendacky@amd.com>, "Farrah
- Chen" <farrah.chen@intel.com>, linux-mm@kvack.org, pankaj.gupta.linux@gmail.com
-In-Reply-To: <20261130172641.237214-3-pankaj.gupta@amd.com>
-References: <20261130172641.237214-1-pankaj.gupta@amd.com>
- <20261130172641.237214-3-pankaj.gupta@amd.com>
+To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun Heo" <tj@kernel.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Koutny" <mkoutny@suse.com>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Christian Brauner" <brauner@kernel.org>, "Oleg
+ Nesterov" <oleg@redhat.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Suren
+ Baghdasaryan" <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, "Usama
+ Arif" <usama.arif@linux.dev>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org
+In-Reply-To: <20261130173425.4117363-8-shakeel.butt@linux.dev>
+References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+ <20261130173425.4117363-8-shakeel.butt@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 17:27:08 +0000
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 3439E4000F
-X-Stat-Signature: n5okbrrgopguy55riz37wuiz31sqsgah
+Date: Tue, 01 Dec 2026 17:36:09 +0000
+X-Stat-Signature: oicw8gfrz8smajq7s8n5wq1ewciczutx
+X-Rspamd-Queue-Id: 9BDE8180005
 X-Rspam-User:
+X-Rspamd-Server: rspam05
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796146030-78663
-X-HE-Meta: U2FsdGVkX19a2oAUBVLYwQYfkS9hAuEcXvWGPNs4fO1T4cdybSw32isO3R1mTHZ8W+hfFkyiWgYtzl8mZnMHgnwX6v48nmZPMsqz509OI6uPSJv2l8ofVgZj632/xm3c2YBdPilgf4sC7EnqJGVqCxlyLD3WCUTQR6BU1G8hjsncXzZzRptnc5XxPwDro7ks1A0xDcIp3I0xVHg+d6myWKY0wP2Ub59DTjADdbgL7MYVPybN0lCuwO4r52MetjhvjO2WDwQ4DC31VWQ55oi1LcL50nfp77S4B6ymSTYFmLvbqxtaY5prUrhrD3pMVo9Mn+KLppdSb+qqs06BoSVAkIk06HtQ/b62xDN1h6VYMbvo619efAeRYIqJZ/jVRNf7viAtiSr5Ov3nrRHg6xXvM3Pv1iP3u2xPZbA4h0a9eFsUKb8nO9SLJ6py1Jiezfn5zLxM/95efM83j5p0wLIc5sJSvymaZOYBZT0K15PplE649e3eW5lVnEjbHStibvTyW6JAYc/1zwab4C/+QyuG37cbA44/k/fndm3XIMhHjkLNCn/i0tKF0/jCIaxHt51tbsEEvYwKEk1CTsNGID08uxFRmDAQV9aL7BbeOZbfQHBR10NCtHmlWNd0dIz9LqU7MVuK+ZPJBtjglPxaMmx05oXryCFak1LIy2K0OO0bHgFbsjQvCeEIcGwuA27jZZ+g/unfrDJBPdcazaOiHCXk1X4aI+4MRCU0teGXGUyAlKncPTYwRLd39+FOnpeEpRdtN5Nf+JM7tYY6Q9l//71K83Ijtx0gr4bV07W+vSq0ii4lv7WA2dxAxnWtokPV0EPT7SRLkeTm/Ht+L7cWjo5svJy+p1cwYWBUIagdZFZBJp+uIAk4b1a7hT0Azk/fghm/kWjkAuSdAHmQ0xhJzTu6q5ZFJVLXLWLnFs1hj053WSRYDn48avgSEE+g11rtZ3uW9D0QcUgMy41jGXTG4HV
- COPXCYOD
- nM1ably+qRUsXqZs2MGsC3JiQoCfm0xvQaQBV3KE0S0cBkQZC8pThUpfUN6jfnWtdgj+8qNQYiH3m4c7QpH5Ys1ubhi8V9yY48Gt/ESLiU/8yN8cpaZzitEBlwt76MXLfaWZ59ucI9vHAnoco0KNemQrDKPTi3MqPpKhtfebXUbhYeu3tROAOyVF80gssVcpFRxMH4FE6a2ZH75KgS25SusnxL8FNXfLhDkX49blaSqEEhjqLnZXYGJzX5Q8BTPCiwtZsuMT6tq6/a37PjdVBUo664bo4Pr1LTmsY67GRq5izjsyVDpEeNk8r5+ldIrDYQKBNVpKWVAs4+emkay/UtnxSk53yfEphlZq0RViUKREpxXIZwfn07/ivqcQJkbtiPWRgCpkkYDn0MCUG9SkZXUCwnLGFw8y6gCxlxD1/jUlMNZ0RUACmnYRE+F74rIHRS/vELNZtvpwklYsgdFepIaf2DOL26m4ijTB0m6cmUFyPf+R2xDkQCoOupabVdlY0LzfFWy1p/J72E0XSc6NlVaZUpkFrQ5t037AF19z2V9BBibydd+ZRRlvtTwK78RSnQlS6om6MPAdI3yFcrAKXKuiLx8mYaUBmhYhNhfcHlVtq5tQwoz6li2gWMIvGjOIoivuBx69iEJcdlzKP9xOACwB7PZNHB/PvUBWd68xeJmk5oEMOS0m8qwPN2txd1wMEoJ4JYNpvzHVChl3dRKh1Njk593UVVdlvBMQvwU84JgTdIT0cyOeqlfMrLS+uvK2ThFtc37NG+gsi2pX2yQP18pWz78DLV61YuzOPIU9YrifrwNjYLzcJdOzQ7QhspK5W8uDqRbiigq6hVP9NLBjONM7HrWn/dcXLsSnqwDEkoEEFVMf7zATCJDpPPxggx3pgqzkLdENzBNC0ynn+u01hj1XRW3GCvz3jDTCyo99tcuwpD6F7FFipc+cgHA==
+X-HE-Tag: 1796146571-806475
+X-HE-Meta: U2FsdGVkX19nszelI+L73eXmwuJ2pNfXKsinHyKmqxFJ6hH9rZeU0jrMNfs95SuJjZLbPdE3nhOipgcQ0eh4P6LSHyDh0FTBcVwYCN7acALM6GhvvAU809GjYzYZzu+Qvetrfvzf2gGRNl8OAWyamcvojTq/6Hf+3hc4vvb9O60SHyoKm/HUI0kyP3UJo0Z45nPvW1KUMduW3C/lPC5XYdJVmT7Xafj+aE+nUGxhCZstrFNtc/sO0CMozZ1PEbWhKpZOD47yN/1xHTeheUxEdytkSCfyEyMXSylAYX/l9wMjOvpIyNqVcxnTi82zMF5ad0g6WOfHKFNUcZCcBHo7be7flzDO7AV2x8gK1GqPgdtIMq+TxlQpWmvhmw5rXuQ0TaUJXrjAWAT9YBXl2Up8nfWF3RzKhHM3TaNkBf7eOSTPiD2gp/6l7tg19JUGEzUey7QUXdihnFHfD/MKzEn29rhLkZFb+EJkSV2iZUgy2vWWyZJo6xiB88x8QfRCw6HDDu+rv5vruv8h+Wb7t2Zu2NEuE5ZPdekNBJ4JUVO/FfWMKAfl+a+2QnowhFBZCHbCovssMq4Sa+GxE5v4L0QoWfRitGTlfM7iu0vi65dFFn4FPBewuPc3XULoZ8/mP/oYzucariEJsicxiex9uEc8YyXXLoTy7nPiJvp1kJHWb8/mC/eGWvjIwcGI53LBQe5ndHW9dA9klla+aadlqXYvD9qa0o/mcfb8c2zCMevvWBUWHR3g6/3Evmj3KaiFQ/zpBBUmsnxm7EAii4yrNyKX/uMiPQWYEbHYNtAJf8isgBkD4U/JoDmw3FSzRPs6agOh51PiNtMuL6TTto2DNxfjhKnK7U2EALV/tFIC/oZqnRzeFUXsxthnMMkh6s1nzwXKobqjMHsqBh3QiC4uo3QGUScuupQvcE3BOzZlURP720fyCboqYR4jaqP4aLwaxmPMQ6CNdkWKb5KSsTmeQYB
+ zKWKxSQU
+ Mlb6OndYG/no3mPzFKLzBiyC+mHEEbH/D73q2UCpn9BA/BWgpYOes66sNh4nIE032qTJrWCXVZkuDXVeXja+iL/obFv2pYQHGHb6hu5+AbvJJ4eBjyoInPxnff9NGMJb4C1x2Hl4GuLMPUdB/FMoRN1kUOGv1j/QnWounEcmtV/xE35guSkAgEnL5ZiYOfr9fpK8VlTS6LmIGAY78y7pGud+dNU3L6//7Vbeb8ZwntfCoXwA3Vgu7M4sjQbXSQBDmcinAIZhliy/mvD5c/noYf/Xx4VFiY5nYjipv+rca/B6w4X9zLbNC7w6sEtrpSBW38F9WI0dLvFQGVvvkjfJQKQt8b60EZgwKcvy+enp9l/3TZL5SfQ3uxcRu7BTTA6GgCn4J8FzU4WKGZ1YA7DTXDT8FMihOtoSiGSHUPoY5wXT0f9hNaakqcloPJt3/Z7k2JWtn1lvryivo/YvaSHdtytpBZGrsjfHJOmuZr11aWZwCDBdcT0EKyiJp5bEPfx8rPigH2KXCH8toZ3GgrRhnT3GbHZsYx1noYvPGIWjfICjcjGSoSHZC062sw7VmEUhRdQiMOsI6nAoXySLUgDPtV04MqeWjAVOfI6emQgthburFTyUb9uNk2rQda924d911ZHealnFR2K+cAyhcsJZKtnx2tyKTWhc8VXlF5HATx4BgJSrtQG8SYbz53FwMzG6nMlUgdSdJlm9NDi5FxC6qxq7ZTgZv+nYN35C24uh9qSMHwggM6b+cPjUqM49kle3T1V7fOMI4iCf0ybFV1o7h8XX2ivZibU5Qv4NKFxipUgN88LVMKiYMX0zJEYZuvbSIk+tX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,78 +101,73 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/page_alloc: broken unaccepted memory fallback in
-  alloc_pages_bulk_noprof()
+- [Low] selftests/cgroup: NULL dereference in test_cgfreezer_nonleaf()
+  via cg_name()
 --
 
-commit 5ff45011bdd58457e1cacc254e4e75587e5fd4af
-Author: Pankaj Gupta <pankaj.gupta@amd.com>
+commit 7a7c35569fc5e5295d8f0e537256fc64e4ab3eb7
+Author: Shakeel Butt <shakeel.butt@linux.dev>
 
-mm/page_alloc: do not accept memory proactively before watermarks are set
+selftests/cgroup: test the frozen state of a cgroup with tasks and children
 
-This commit makes accept_memory_to_wmark() return false while zone
-watermarks are 0 and introduces accept_memory_for_alloc() to accept one
-MAX_PAGE_ORDER page on watermark or allocation failure during early boot.
+This commit adds a cgroup freezer selftest verifying that a cgroup with both
+its own tasks and a child cgroup reports frozen only when all of its tasks
+and descendants are frozen.
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index adba323ba8942..0ca638c0da462 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
+> diff --git a/tools/testing/selftests/cgroup/test_freezer.c b/tools/testin=
+g/selftests/cgroup/test_freezer.c
+> index 266b1a0f889f5..e24e977424921 100644
+> --- a/tools/testing/selftests/cgroup/test_freezer.c
+> +++ b/tools/testing/selftests/cgroup/test_freezer.c
 [ ... ]
-> @@ -5295,7 +5297,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, in=
-t preferred_nid,
->  			break;
->  		}
+> @@ -804,6 +805,109 @@ static int test_cgfreezer_vfork(const char *root)
+>  	return ret;
+>  }
 > =20
-> -		if (accept_memory_to_wmark(zone, 0, alloc_flags))
-> +		if (accept_memory_for_alloc(zone, 0, alloc_flags))
->  			goto retry_this_zone;
-> =20
->  		/* Try again if zone has deferred pages */
+> +/*
+> + * A cgroup with tasks of its own and child cgroups is frozen only once =
+its
+> + * tasks and all its descendants are frozen.
+> + *
+> + * A task frozen in a cgroup v1 freezer hierarchy sleeps in the refriger=
+ator,
+> + * where the cgroup v2 freezer can't trap it, so its v2 cgroup can't fre=
+eze
+> + * until it is thawed.  A stopped task counts as frozen and isn't woken =
+by a
+> + * thaw.
+> + */
+> +static int test_cgfreezer_nonleaf(const char *root)
+> +{
+> +	char *parent =3D NULL, *child =3D NULL, *staging =3D NULL, *v1cg =3D NU=
+LL;
+> +	char v1root[] =3D "/tmp/cg_test_freezer_v1_XXXXXX";
+> +	int ret =3D KSFT_FAIL, frozen_pid, stopped_pid, i;
+> +	bool mounted =3D false;
+> +
+> +	if (!mkdtemp(v1root))
+> +		return KSFT_FAIL;
+> +
+> +	if (mount("none", v1root, "cgroup", 0, "freezer")) {
+> +		debug("Can't mount the cgroup v1 freezer\n");
+> +		ret =3D KSFT_SKIP;
+> +		goto cleanup;
+> +	}
+> +	mounted =3D true;
+> +
+> +	parent =3D cg_name(root, "cg_test_nonleaf");
+> +	child =3D cg_name(parent, "child");
+> +	staging =3D cg_name(root, "cg_test_nonleaf_staging");
+> +	v1cg =3D cg_name(v1root, "cg_test_nonleaf");
+> +	if (!parent || !child || !staging || !v1cg)
+> +		goto cleanup;
 
-[Severity: Medium]
-Does moving the early-boot acceptance fallback to
-accept_memory_for_alloc() work in alloc_pages_bulk_noprof() before zone
-watermarks are initialized?
-
-Unaccepted pages are already counted in NR_FREE_PAGES by
-__free_unaccepted() and are not subtracted by
-__zone_watermark_unusable_free():
-
-mm/page_alloc.c:zone_watermark_fast() {
-	free_pages =3D zone_page_state(z, NR_FREE_PAGES);
-	...
-	if (!order) {
-		long usable_free;
-		long reserved;
-
-		usable_free =3D free_pages;
-		reserved =3D __zone_watermark_unusable_free(z, 0, alloc_flags);
-
-		/* reserved may over estimate high-atomic reserves. */
-		usable_free -=3D min(usable_free, reserved);
-		if (usable_free > mark + z->lowmem_reserve[highest_zoneidx])
-			return true;
-	}
-	...
-}
-
-While promo_wmark_pages(zone) is 0, accept_memory_to_wmark() now does
-nothing.  If the zone's accepted free pages are exhausted while
-NR_UNACCEPTED still exceeds mark + lowmem_reserve, zone_watermark_fast()
-for order 0 passes and breaks out of the loop before reaching
-accept_memory_for_alloc().  Because the __rmqueue_pcplist() loop below has
-no accept_memory_for_alloc() fallback, alloc_pages_bulk_noprof() either
-returns a partial bulk allocation or falls back to single-page allocation
-at failed:.
-
-Conversely, if zone_watermark_fast() fails (because total NR_FREE_PAGES
-including NR_UNACCEPTED is below mark + lowmem_reserve),
-try_to_accept_memory_one() in accept_memory_for_alloc() does not increase
-NR_FREE_PAGES, so jumping to retry_this_zone loops and accepts every
-unaccepted page in the zone without making zone_watermark_fast() pass.
+[Severity: Low]
+Can cg_name(parent, "child") dereference a NULL pointer if the allocation
+for parent fails?  cg_name() unconditionally calls strlen() on its first
+argument, while parent is only checked for NULL after child is constructed.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130172641.2372=
-14-1-pankaj.gupta@amd.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130173425.4117=
+363-1-shakeel.butt@linux.dev?part=3D7
 
