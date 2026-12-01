@@ -1,121 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF35B606A682
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71FBC606A329
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=doa7CdBf
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Pow/cdXH
 Received: by kanga.kvack.org (Postfix)
-	id 6703C6B05C1; Tue,  1 Dec 2026 04:07:31 -0500 (EST)
+	id 89FEA6B05B1; Tue,  1 Dec 2026 04:12:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 620D56B05C2; Tue,  1 Dec 2026 04:07:31 -0500 (EST)
+	id 850A66B05B2; Tue,  1 Dec 2026 04:12:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C1C86B05C3; Tue,  1 Dec 2026 04:07:31 -0500 (EST)
+	id 73E556B05B3; Tue,  1 Dec 2026 04:12:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 216AC6B05C1
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:07:31 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9BB05160DCA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:07:30 +0000 (UTC)
-X-FDA: 85494835860.22.2C97F53
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	by imf12.hostedemail.com (Postfix) with ESMTP id BFC1A4000B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:07:28 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=doa7CdBf;
-	spf=pass (imf12.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.215.172 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 578586B05B1
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:12:51 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id D69FCA02D8
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:12:50 +0000 (UTC)
+X-FDA: 85494849300.08.433DB36
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	by imf22.hostedemail.com (Postfix) with ESMTP id C5696C0008
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:12:48 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b="Pow/cdXH";
+	spf=pass (imf22.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796116048;
-	b=CBYbQkHD/Vm3pgHRp341ixjIkzEylv6gmry2O1RsltMGH4iut36l3qxUv4S6+aSMXfBFnk
-	L5DYKYH1W8cnfZRX5cZcXTc5RRrt3ygkOKiczxhxFtxo+YwC2Icc7dGUnvf8vHeoTWis1B
-	7/3zFouvY0r7ogCbJ1QlKe7gcNZyEj0=
+	t=1796116369;
+	b=SrJxuUUBkBHqK6WStEkgfDLsf0G5qxo92Xh4MtgmSpKePNWkkSHIt/c886Tt5yN+FJhl5E
+	79bAW+bjhRZ5u0gh/yMNHw015rxcKwqxN/ktPgS3K4D5kSSRoYmQAMwOAM1BwHw6Bs9HL+
+	aMbs/ZHm4uulUYU91NP1kX0q5GsUf9M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796116048;
+	s=arc-20220608; t=1796116369;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=n40PetHNIXr4yFDXf3rsop5Fmf4xRUm4w6gEBim4yhk=;
-	b=zZPY/OqvVU5a5ufqg3Y8xSTf5FAKGSKdF8n00dUVmeDkHfiUNnZMS+EGYH7CpHiC0v6Z8W
-	A8ZY5ko0EOwx1FK4G946jTyPuez5HR0cJtFzz79I2lOq+WFj4nyCy/9m5T2X4OOBHVKK9x
-	kxtGLjqy6dcUm2zs/v3q216sfOLHBJc=
+	bh=DOz5vIsjAmLWzkD9LbmUPrfk7S5AQGUUhXVu3/VTMwk=;
+	b=u/xIIsmLYGNGdrwaeoKBF3lGiEvrs6e2xnhG/VNFo34hzGr2uxVYvGpU2ly8rsYkGXjUWX
+	30trsL64TbghJbQ9QU2+yfRuVv5pHzqgRmptjt7dkKq6gMDhUM3x5SJT+R3gu6RGVy8nfj
+	WR9PjOXui0rMi1ZZL3PSoxrjTD7No+E=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=doa7CdBf;
-	spf=pass (imf12.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.215.172 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so4918150a12.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 01:07:28 -0800 (PST)
+	imf22.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b="Pow/cdXH";
+	spf=pass (imf22.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so84838525e9.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 01:12:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796116047; x=1796720847; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n40PetHNIXr4yFDXf3rsop5Fmf4xRUm4w6gEBim4yhk=;
-        b=doa7CdBfXc5tLo0sADtLxA+EsvsZ6gQsEMG2RxIq1yUCo87YqBecOsNtIVXAMXPDw/
-         tLnOF5yLPX6M00qei9v7OJLW6JEJstBDj5FgwsUy3Ndw+1M087ABAAtr1D+rUdgIypwW
-         m6XXM4k4H7uXyCIEflB1RAQ1I+R/DMNs1U33M=
+        d=suse.com; s=google; t=1796116367; x=1796721167; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DOz5vIsjAmLWzkD9LbmUPrfk7S5AQGUUhXVu3/VTMwk=;
+        b=Pow/cdXHqEUSBnb5f5TXPgdPRqtIXRCiiGVf1uQKoVkUPjDUwQMvQp9ie0vXFFn9Gp
+         lJbALAYUocFF+7Ra0sg//wDuHxouqhQUAb7tisfOdNACwl0zLQZLyp27xRexQupRN102
+         G2Jos7KQ4w3aWh4p9kosfaOG3xzOyyAFzlzFwpimUgBGF7VQWw6MgWC4h596WKvm6OnA
+         7OZKd3zMDDf56glzsIBHO50+gXGqxZ3lFbXm4umQPxweHLlXElLvxNB8x6TaO6zvznxZ
+         WqR13pESeIHHDDGUOxLaR088Izo08K3be2RjcbI03GcWo7OFEn2EkciDHuwPnP4qy8CM
+         dI/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116047; x=1796720847;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n40PetHNIXr4yFDXf3rsop5Fmf4xRUm4w6gEBim4yhk=;
-        b=G9f0nBPtenqLEdFYmrPGUmg/iNNZGjklnnTA1PGKO0Tc90YiOJsy63ZZCKuOKLDp7c
-         yHPWEbyN2WPCoFx1RpqAqM8ll6rnrhjJ3LCjaZXlJJ3yrjOcQqlZBRXTvn5LZigrni47
-         U6xqtj6XHZrxOhLRrPCYv2ulMWaF1cerRRK54WzxNp0NOtPVatvz2bDf+9DFuPVGBomu
-         s3Qb7lVuRsBqhvmbxDKDWtLPgNvlYn5nbkAN3qh/vFbVYlXD3fmLHh8DUD/Q5IWJoOVI
-         mwOpjZ/Zv1pSxogkLRZMTII9agmTEwdzP1BT4+YiY8MGqi3jLgV9zCnf0npbvux045cO
-         g08A==
-X-Forwarded-Encrypted: i=1; AL+hErHYcCSER5/FNWuvZNmN2r50LRTQyIsw5kwwCcxzHosVRVQJJR76BQ4hVPZNS/gbTQ2tNtUNOPnPiw==@kvack.org
-X-Gm-Message-State: APuU4Z8mCPKT3ZtZ7XIQ2J2+P7/PNIkbEgLVR1DCnGtHvRpBGBO2qe4V
-	l0AkbWxHf9E7+2eKqVKPgzy2ZwzJM3qiwRi+4YC0+HFVZg9crwTpCD6HREx16EXCpQ==
-X-Gm-Gg: AZFdTZdoJqsqZMgYaYxmjNf1V6Slzl+ByCSuktpTWCw2ZjcMR1enszZ5ehovF7ZmonB
-	TJZOMkELdwd2BS5ScOsE/ATohK1apoEVmbEVhrg6Lgm+aYFH0EXn8ftLR6xbqjaLeT1uHpbhTjH
-	LieH28chvKYNDjg8gchMra+6TJ5mRMY3pHayrmewkNZaeiULtZetqElQyNtqUSUPBKTwPFb5ZC+
-	k9PEl1/zuDU7C0MgiHCUrrgyYYbKt3uK++BwJVPSYbZ5VD/z8FloUat9h3s3h7Jzv2xMMgzuxcm
-	k18xrbQQk1rqCSBcA0HUOnYGFviVQYVjlTQR04rrCzrgwQcNkfT7zVKteE495FOqSr1x1L9QNNZ
-	7G4PGy/BQS8LdkNAurdT5b26adtTSYvcW7K6yc8Oatoi5nZ2C3JqiSac4FBxXRLP5meT3IUa460
-	VzE3kTSbqDYZ9scyjRv2nop4V5RtfsW0t9HOK78j7t2JV377fpDp9umQEDgft04Xz7y/r5BeGNE
-	+fGy1feMXDwMloFDEGz9jmeW95uEzyJO80SKE9Be90fj+i641uCuazNjBIfXyWGmX/gTERMjcTz
-	aOCNIs+Lfsvds5XxCXGeJqn51zEyqCdVabPePkgOwmqE+FmUb7RndHGdIC3xyVItkzPaBX7fCpA
-	CTaaH16aNN9A1quIMlA==
-X-Received: by 2002:a17:90b:35c3:b0:3b0:9782:8721 with SMTP id 98e67ed59e1d1-3b41c946374mr32994281a91.36.1796116047370;
-        Tue, 01 Dec 2026 01:07:27 -0800 (PST)
-Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:b627:1570:b7a8:70e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm58688302a91.3.2026.12.01.01.07.25
+        d=1e100.net; s=20260707; t=1796116367; x=1796721167;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DOz5vIsjAmLWzkD9LbmUPrfk7S5AQGUUhXVu3/VTMwk=;
+        b=p5XEUc0p/fMkOWc1GSiVLpkA9svS6fejUgq6Ct4w2KlitOhKcckpD6YYambzE94XvU
+         ZyxGctchYS3iM2oAOr+6tiWKYsof6ZCH23YA2M3khj31nA98TGgJoEJe7LdQI4nEUVhh
+         HOzhZ/A4LEHbcYAlziWznCBlndHtrZNGyYI8nOt9k9hfaYC4vpzrncsvab8snbINZlaV
+         8j4ps30kItSVDOSTYx+2sVDU/Q2sFuXG+wZsIYzS8/6O5OCDybI6FbeNlYMwpwatinFu
+         lISB6B2womVwtoS5aeKrsKu1BKRN5uARAFFwpPvJnpWyultOVVsfGj8I5C+QUbB2JXcQ
+         Dhtw==
+X-Forwarded-Encrypted: i=1; AL+hErEmoxpihHAk3j2JbOTDVjR1W/xHjI6fBjpG/AzC1XrH6Pb31ZF2N3OHnhylQgzz+V2//v72LbCEOg==@kvack.org
+X-Gm-Message-State: APuU4Z9ZKXn0qcArAa7NLjt1wJyt8TPpgTsYWEEjMs928XWbJzZ9N8lh
+	kv+ycUauvxjrHGvFIAo5fLsVzGp2y4d2PEq+8E1CHvKYdaiWqgFTWIIjm+DBMm9B5cs=
+X-Gm-Gg: AZFdTZc3YysmGsExeVbATmB+f8he4uHbivMGZZlq//nRtMJluKTXCQ/m13UT/g2pvAb
+	eXe9Dc5QLLq+4xGm2NyfolAtt6EXXuGkSxQOoU5CG6gY0N+Nt3HG2RBJAyzPsYvIOAtHLYbOO0W
+	VoEvsX+SC4RDDbJ8415zIWMFX0TWQz3I4H6W230a+AnVTX1tAnuLHnGQBieKZvc8UYCMuPkck5J
+	F5sjRYdat6ne6er+Dk1rUEbyeV06kvqMDmwS/WKG4lMIv4k3GUzoUWWUXOWZMfhWs8lWs58BnSa
+	NtzKpGjaw50DyrlF87/6U6/8cpg95aOvkmQ+/5TUkDlfHt2YEfO8i7HKXF67Akt1El8MZaoRFhv
+	Fd6/Vez8ivQbWspEDeCOpYE7faFlYo6+ignLb7rIxjifcVt+ZPBP9Ad+y2+bRJ8tJ1ekN9FTlAq
+	n3PpRwZ+XZsKyWgN+hy0oZgAliMMNVUyakhU8QsEF/dfOsC70VVTqZgftHFJnrvIMr0a1R+B1je
+	xXlhZt7QAWzaZ4DjVgIBmUCCIu3JHx56uSnOPfFr8x1gdXi3ZsuDjn3kDujSmKjlqvuGfGEOPpi
+	iJIwsT6EI/73VSlMIWu0C2Qf5MTEpesgPtNk4EKrVWMF+sCpbQY2u9lSbQpE
+X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr620838955e9.5.1796116367106;
+        Tue, 01 Dec 2026 01:12:47 -0800 (PST)
+Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1110186025e9.3.2026.12.01.01.12.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:07:26 -0800 (PST)
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [PATCH 7/7] zram: rename mark_idle() to mark_slots_idle()
-Date: Tue,  1 Dec 2026 18:06:40 +0900
-Message-ID: <20261201090703.1040645-8-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261201090703.1040645-1-senozhatsky@chromium.org>
-References: <20261201090703.1040645-1-senozhatsky@chromium.org>
+        Tue, 01 Dec 2026 01:12:46 -0800 (PST)
+Date: Tue, 1 Dec 2026 10:12:45 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Qi Zheng <qi.zheng@linux.dev>
+Cc: muchun.song@linux.dev, osalvador@suse.de, david@kernel.org,
+	akpm@linux-foundation.org, azpijr@gmail.com, lance.yang@linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
+ HugeTLB folios
+Message-ID: <aw6PjVj1Z78xpqnF@tiehlicka>
+References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
+ <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: C5696C0008
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: BFC1A4000B
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ht13gwt58iyq9rsjft6zhw7c9rew1c1y
-X-HE-Tag: 1796116048-771842
-X-HE-Meta: U2FsdGVkX1+cDU3v7KgVWMdjGV9txOdWbs34WL/MB4bNDib99aO81P0v6mzP4eky5Uh54wGa9wWdpKr58FR/ufhYZVDI1XvCU4ywd3Us+eroX+K6I6mLjx4Dsp0RDoOgIvfzQ3CdBp0kC9mxmjzggxgzwY42svU5kdfEW5wZtOjYyd4U+mVnqw1OIvXKx+f4flMB017KvQ6TYyysgELaanNTlPcROHly/hiutOwLGqS5/xWy80AAN3OsH2JQ+GRrnirNDXsZjezVYQwtDbiELUsYpsyrXjqBI8EpHlgz5WKj1XgGndG0zK12Vk1M50aPwpoxO6wK1+8mvd+ELDN3ExpRePcg3D8fZa6PzRN6grMoxLttN0JtKrh1jLHHsc19RnwrbodPlzUUF/IHELrIRDTsq3qfdPzEu9acGwuyw04VgVTvicB/4vSYkD1U5WUSU68zLmyJV/9ryme91lZdkJS5U5kBCMI7rEj9ExdjP2ocrwsPD78k5UmlZngQCOTqfvQDYqwlelwqfMGzkbteOMJO4LC2IILYejXaz0iTzTZBCXZdGsp17yluvGcSufNzFmlFe5DUYr26NWB8+KeSJlVaA5ZYxm53+cO+KfwOH4iMvDxjurs+HhfZRjNjgTDaDrGl+ZjVbjDW5y4CWnW3UdTnOiHcB3HJ6bmAU4QuHIVoEqJz+y0BSBNqNabgUOPW6hArF6k8952Lt6Nqb3+hdEktv25yn9y7KpGJjOoHZeH+DJrVW9lvMHvHL5HKAUQn7j+AjcwlPFP+ISpG4tEvCjWBtRwbFASuRKXb6j0WrTfPvHGNi/XJ+NTK0UhrAc0qIbmcP9PhVGfmLesC7mpwsK0wstHy4weU0ZExAwYSIbeNy0bDZ6/aLEhpCz1qMjsAZmPuFalA+865MkCdUxUyDq7dCq1bYwnzy2+yqrhZoeVq1DWcyTKGYewAfpxEsxbhmJtNPTjDfe6AZoY0lFM
- E5KOaMng
- eCWbXnm7oOtDF19icwvKT9DHUgqHh2Z4TLxPG3FmVeipBGEEvEa28t/zBTWkX2w8XnUfZr3fmIS2BWV+Y+QJK0kDofchQPiHrWP2gBXR0LUzI16RjXluR8AGPhdfeDELqKygJn5Wwdh7fRoFje3eVfS3Uu1hvlIZ1iu6hv3M6OnYAuoZeL3D1wANlwFw+RzMUnpqYaff6YzK6rJDYqc2V0FYE8hshDD0GyDpFw6SDQ3FiI6jOwYnGR9lNO7Kqaq4c6JwTQ5n+uj10UvqYa/eLxH4zIxV+eyodCaRWtbMIwLjsnO2MkdLZfzTKjLJzOGly76b7UfK4wtMUuGFh9kWyi1hL3tSTwAq9aBuRlHME7hY5HD+W/S3Hlde7IHQXS8mvy/78B2FVZmpz5i+QxXOzHF7pUPwjlXxmYxVOCviUq1YzDVHZUsfcHTX6ovWrbfvgiQ2SOv7SpRTjQT9YDGvn1CE/jWzXTRsVlPWOjiaFG1JLu+qoT972qWsQUBSJiuX1TJvvCKyWd1A1f9h+ikSY029++quJZkWtpc8GT9uVl2zInMl6t9F1XiRiscMkY82CzH/O
+X-Stat-Signature: 3jk745eosmekfc181iu65ixnnxtxrord
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796116368-388700
+X-HE-Meta: U2FsdGVkX1/3IlGEmn8cWnaMlnnkuMoUpJOQWp0KZECHQjOydzWijbu1GrL8jYT90Lvd14i08sEN5J0V/Zj2smqpuvuurkqTQeMfOhdek9SEneNawuZRsDkWl29DvMOKbsC5tvx2PG8F4du2Y9ks+Rm+cOFhtOHpKBV4OK+z3zZ82K5T9l3DbKH1gS43MiJjyxRXBmi+hckDllnKg5yFpgFHCgmifB0dz73mQRzl+Mqi98xo0Gh8iFtNyhxx/IdFdZLQCWfBiChbFwAjugsOmrcAPcb9TODgGwUstZZqYFajb1e6VZYsKOjLesgy20wnwPc4TuWLQmwBVIhoeFtUwWEXCob/nke59RZiuJbEmwiUMFy9Ii/clVzoTJ/xsVCPueGV1sesN7ibDFYU6bjh2qDwK5N26T0uOSFRqar5j47nHvBP09PLyR9EoYl+dB4SK9pJmFVsTfrD3xb8u9kcJLFJryEOR8gHrdwkok9fm+XGQJeQDn3pBYKagzb0tmS5kk6K9GUhcHGnx6d125E9b9/93zyF9DzRCkMpIh1yi6FWj02BR1WdygE/5aXcZddqkjyw0gyS5Sm1RV0EUerzKkQzWWNtJ/C9yVvl9hWvDIMe4y1FOCeuNhjfBLnSHS4eCW2e35CFPLmNIOTSRWY6qdvqWGVi/z0m2aN4YULbsHo42fLlyeKzB30XiUvTNamwz4vssNxXzUV64zMStI/4OVFgy0nVzOm7UoyoIbDyaDD5Jf0axoRG6nVHBDpLHb0RzCjx6ficeC8C535prHo1oo4CSQyODpeodJ8XwW5TEH2Xu9F7Oz/ECSgPrMjO3LAFIXdhEiFRdBmmaVK3WweFOCg1h1cx24Ubnq8hLSWVecs/kISEbQCK0ewJb5T3tUDSavwzLwpKU8KN2f8TdXieyAG/tCfOqauASB5nmpMvmvsqF3EGssw7r1U3czLOIxLqbxaRa6z/G/n5ncBKzar
+ s0LkQoF+
+ +WGmxqk4+z1NibMRqpPRSsBPsK+CWgeE4a4sF74D8ry1OzlehYhr6BUTNXaXwEBW7mGB3Y1R4XvrcY7P0vjb4mu1N8QizeFYY6670liNsCf62A4aGdnILxiK3G7h/xS8NZ9ZcYoa/fkVkGMv6PqAeLWAmaVyK4CxnTlwhEoOXz/HjfGU7g5o9g/cpPUOf6odSe3xAiZl/RlBhOJcGfCmURm+TiBxQormCaYLfS8n5dZg8xVpCnXHLY69CCtMjGxJXI58Rrq4TcgvBhLTsdk3KapXIsqS8zwt5JmftMuAV44rfOJRqp+DBg7XdDJTJZagi17Tsz9thB8Ix86Z0wYlTgl75WGH6wvneNnhIjyneI7tSU68xNSWzjeJCmHGi3spS/dfiGXp2UIUVgSQ9aJPKBxGY0u1D36vf6B+NAQmWu+NYqSLlWymHPTRYoXOIVoedI7d59zeKHXXIrU4v73cFUE5uls2eXtAgLJuWg0oOQkOMDlLP0pRftFH2psGoKH+6vbZGsJ+BZ5+aYDKMlDy249oyNDkwdTlXn5sIohP0X8NXuOxBU3igAkVZaqfPl/Iplitzzxu0mqTdW3OzaP9rgOZZBq0OHrEJ1KeA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,61 +127,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rename mark_idle() to mark_slots_idle() so that its naming
-follows current zram conventions: mark_slot_accessed(),
-set_slot_flag(), etc.
+On Thu 05-11-26 12:07:44, Qi Zheng wrote:
+> From: Qi Zheng <zhengqi.arch@bytedance.com>
+> 
+> Long-term pinning treats explicitly CMA-allocated HugeTLB folios as
+> unpinnable, causing unnecessary migration or pinning failures.
+> 
+> These folios already own their CMA bitmap ranges, and memory blocks
+> overlapping CMA areas cannot be offlined. Allow HugeTLB folios with
+> HPG_cma to be pinned directly, including in ZONE_MOVABLE.
 
-While at it, fix up the comments (there is no init lock
-anymore, and the cutoff check has always been strict)
-and make trivial coding style tweaks.
+Sorry to chime in this late but I just learned about this change
+recently. I have to say I am quite surprised that long term pins
+failed on their own cmas. Is there any actual usecase to require those
+to work out there?
 
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
----
- drivers/block/zram/zram_drv.c | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 6a48f11b26c0..36873b655d66 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -429,10 +429,10 @@ static ssize_t mem_used_max_store(struct device *dev,
- }
- 
- /*
-- * Mark all pages which are older than or equal to cutoff as IDLE.
-- * Callers should hold the zram init lock in read mode
-+ * Mark all slots which are older than cutoff as IDLE.
-+ * Callers should hold the zram dev lock in read mode
-  */
--static void mark_idle(struct zram *zram, time64_t cutoff)
-+static void mark_slots_idle(struct zram *zram, time64_t cutoff)
- {
- 	int is_idle = 1;
- 	unsigned long nr_pages = zram->disksize >> PAGE_SHIFT;
-@@ -455,8 +455,7 @@ static void mark_idle(struct zram *zram, time64_t cutoff)
- 		}
- 
- #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
--		is_idle = !cutoff ||
--			cutoff > zram->table[index].attr.ac_time;
-+		is_idle = !cutoff || cutoff > zram->table[index].attr.ac_time;
- #endif
- 		if (is_idle)
- 			set_slot_flag(zram, index, ZRAM_IDLE);
-@@ -497,10 +496,9 @@ static ssize_t idle_store(struct device *dev, struct device_attribute *attr,
- 		return -EINVAL;
- 
- 	/*
--	 * A cutoff of 0 marks everything as idle, this is the
--	 * "all" behavior.
-+	 * A cutoff of 0 marks everything as idle, this is the "all" behavior.
- 	 */
--	mark_idle(zram, cutoff);
-+	mark_slots_idle(zram, cutoff);
- 	return len;
- }
- 
+I have no objections to the patch but I want to learn about why nobody
+cared until just now.
 -- 
-2.56.1.839.g22a8290db9-goog
-
+Michal Hocko
+SUSE Labs
 
