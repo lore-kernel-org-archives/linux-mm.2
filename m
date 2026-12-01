@@ -1,100 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84D2D606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39237606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:38:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgjI8Dj2
 Received: by kanga.kvack.org (Postfix)
-	id B782B6B05B2; Tue,  1 Dec 2026 11:36:38 -0500 (EST)
+	id 0F38E6B0617; Tue,  1 Dec 2026 11:38:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B28AC6B05DF; Tue,  1 Dec 2026 11:36:38 -0500 (EST)
+	id 0CBD86B0630; Tue,  1 Dec 2026 11:38:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A3E1D6B0621; Tue,  1 Dec 2026 11:36:38 -0500 (EST)
+	id F240B6B0631; Tue,  1 Dec 2026 11:38:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 37AFD6B05B2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:36:38 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id AE740120F5F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:36:37 +0000 (UTC)
-X-FDA: 85495967634.29.D02A033
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 8E84E180019
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:36:33 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf16.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CF23A6B0617
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:38:05 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id DD2B880F37
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:38:03 +0000 (UTC)
+X-FDA: 85495971246.27.BA42205
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 32D5E40013
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:38:02 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XgjI8Dj2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796142994;
-	b=XNDGtqpWw4IfKQPgW5Xd2uDdr/Zq4jVs3KavUnMIC93a9aFLQxS7acYChXMlmyaKju30lx
-	G96G4yQekXseF2rSBqN4uXwlUkD854tmWxX+Cv9G5qGv61q7xsJbnUVualo4QfBtXrVSuz
-	ECDJkLxGbHO91xckb6jzC6uCfh+3HqM=
+	t=1796143082;
+	b=I2+P+faSZkzX6WdlbbtpJMG5ziwMmHanc4I25IzLUAbDvGfFgXyb6Pju4rq3kk6jCNXI++
+	wIjYlXJy1i+tdgy3q6pXVW//prbYOP1BdpXRiwZgcK0T00GkhoSeEGYkGd+OwdWbibWpPU
+	Fbz5QMzfWjCt5Sb0m56sLZCGRi0U4TM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796142994;
+	s=arc-20220608; t=1796143082;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uBoJ59uhyAMjxbUeZK6xjZZPKBiMISIAiHRT3NZBJQw=;
-	b=E5MRZ1Fg2fmC99c2GTsAq9dEH5CcYPvfMp7lSLdYpfElsHHjtY5p+JU7ZTtamh66KB8Wom
-	TP40Hnb4em71nrH75isQ8etPaTap5hKQSu6OEr4ypXx6GECmP86UqUkfU+UpMUmWeC+oki
-	BtAZXWj2cbqj4/QNkDZnDiJQxPEwTSE=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=V3JZ8bdaaqxtUFWA4nZ4xdzaLgGlin/gELshMDA8jXc=;
+	b=hytl67GlEE4rrAlD70tU9Cr3UTbWvJliba6HhRppG74UCd3Y1gfuZI/+BalUCn8NSqgJex
+	WWP2ubjk3VfrSX9CauOh6DoGaQnwmtTwMgzZrhtY5nEQ6xmfwYTLrTv3sSsWb5d+NZHgg1
+	/IVJDzSF9TAB72jcSiLMcmzXwiabSco=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf16.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
-X-UUID: a3b1e0c6eda411f19a56ed5b684f684d-20261202
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:ce0e6439-acdf-4be9-96f7-597afa42433a,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:ce0e6439-acdf-4be9-96f7-597afa42433a,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:7ebd913cb6c8061dba0fe4158ff3034f,BulkI
-	D:261130223011N9TEAN4N,BulkQuantity:2,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
-	,RT:nil,Bulk:41,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,D
-	KP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a3b1e0c6eda411f19a56ed5b684f684d-20261202
-X-User: lienze@kylinos.cn
-Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 124471328; Wed, 02 Dec 2026 00:31:20 +0800
-Message-ID: <f59acfee-cbc2-4d1a-86ee-d87715a2f608@kylinos.cn>
-Date: Wed, 2 Dec 2026 00:31:16 +0800
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XgjI8Dj2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id ACEBD621E4;
+	Tue,  1 Dec 2026 16:38:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C6F1F00893;
+	Tue,  1 Dec 2026 16:37:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796143080;
+	bh=V3JZ8bdaaqxtUFWA4nZ4xdzaLgGlin/gELshMDA8jXc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=XgjI8Dj2xKAKOzeeJynacq1xSC+S8/ntb/h7SdJsk5NHAZ3ynMMbS2wzvc24VZ5o1
+	 +Zil1PNmOZB9c3VkLOMQVgBCJfC0iqHN2PNCmhsjqeiJhbdaTy68ytUy8p7SrNaoam
+	 vZRsgR54ZBxcR4KKXpsEC09dwpsLtE8nDoJmakYJzuKqXbzGKbKODS6qPPkegisg4W
+	 9dOsdB0sHjPuWiqngsc19l98KWN+bJgIduGjBIR1V+TZ7RkVndAEB3paaHh75DKYll
+	 YuUjZnAnYuU69+eDl9GFhn0bie8qKe6xVW+DAsz+vSIF1Q+drB7FcetUD6duPgbZiO
+	 bhqPb+fBJaoow==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory transitions
+In-Reply-To: <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-3-aneesh.kumar@kernel.org>
+ <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
+Date: Tue, 01 Dec 2026 22:07:38 +0530
+Message-ID: <yq5apkvl3qjx.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/7] mm/damon/vaddr: use damos->last_applied for migrate
- action
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261129191416.92575-1-sj@kernel.org>
- <20261129191416.92575-3-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <20261129191416.92575-3-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-Stat-Signature: brn9eyi8rkeqfzxwa3fj49s467yrrnxy
+X-Rspamd-Server: rspam03
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 8E84E180019
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: ziz3gbutjs4ekdtwed8hbzxwgdx8a574
-X-HE-Tag: 1796142993-274451
-X-HE-Meta: U2FsdGVkX18EuQ3gQE5AwpjJG9hr6rQ3nEiuhAXBoi0lfpqh1lXHzZ/1O/3NBqCsniTDq0EcKC1/ioyUwT2UYFWUW+eTmpvynkmpRwEy+aSr3IIrIFac4WlL3r5x1dIfho2Z5dpKJOVbtRV3OFnBKDyDI/PcfQqqHyeyNC3shWI/ePslW14k5ovkdEDTjKvxu4lsZLxuft8rYnhDX6OkzCHgAUG1ghPuzV/pAT1y2I2Q6Sn7I+etdyR0n1bUGG4mqCDB/rZs570ioVh/t5sMXLW8g4+PY0MpWitdQw/6yjRlo7XTsPVQuKlJZItIyctW+Rf44K7cSvPpP+UU6tKKuxwNf1OCwQY99zlxp9oOI1bFBsv+LjJZdvMCUEiKY594t0oXNC2So8OwRztWop0x3XgfX+DbsKQXGA0jUrH/eZ4UswVArdNQnIEAzTEY7IUdG4xdSeLw21/8aC/NXRrkB7M9kvMDFSJG2ZNqq9mUbV+YjKSQhw5QqXESp1cpuDY/4Nrl/xBP72Jn0vGRdrazM9CEGCXe0xVf88GpAnIw+wWTxRTLFFtUGfaOrEcWXQ8ZTKwDo0APuctaAfL+NKvAvo9kUvUaUsLUgN84c2XUcBIqBr8qc9zoEMiwd5/WwcCvCbvo+uJiNGA3U4fd5p2FKZnkeSXT1mfcPRXyqyTSjO4J64xH1+5RQ4cpX+3YLygMNPkDvht8yOf9gGU0Hd3DXKuED2ZTuEgj7zcwMwp5HpMmgM0TiscH8XOPKPBQtgTkdEBypq4Z42FJSYgColo3ck6PmV9qnYU7/QeZOOjQVl7iXJapJYqWeRFXiNsCS7/ChT7Bs485yLPTZlZ2v3EpshqMK1no88EPV0AC6PiL8O8Wj0SEQty2xs2QSx/LNLuyOvMWIsYVEMGEpgMokze36Onw29CZ51ioNftTpajJkwFhztr1KCMBNO73VIKXlf7QgmIfNbN+sJrFJglRUyk
- 6w0JBTgh
- W904kV7Vcs2bL9JNJIt9U8F2/Z/JX0ODPP4vnPvHC7QNQ9uiCTs2pH0fv9hVj14snf6U43mLP9r2oEM81L2VU4cLXsUu1Lya487Z9GBWA1pvEFYicXSRpjUOlolmG4Ji2cyjxF182RT3oukNi7nNauZeGJ97xazq/dLeWTECBrURtkp6+1tHAIgyOb7sUF4eZpQEHh6v8fVndAAQ=
+X-Rspamd-Queue-Id: 32D5E40013
+X-HE-Tag: 1796143082-466629
+X-HE-Meta: U2FsdGVkX18SpR98pq57oajqBqt3tQ21xkoiDHhIOInKSCT8b5vdwoJ0yCp1lbTLUBpK/LqkB0KKU0Bqnpqb/F/ah1LlNdqlyNyq3FkLEEFrv682V01rUcwMOjdBS6EntLJ6zONzSt566WpAlISxZJPV8WS6sRZpeAlCMbI8hhAz63rZz/zl+B24FjSO9lEDgd2yDTgMS4n9IijGp9Mr9icYpHvMI8WlYl5/yC19YChAjo+zSiyaVC0McM/edFGBXgV2RkoSzLAV48nk4J5ITbt92DwXzoaNiaxZX0vTn4l4mldOB/ehaJaj4tG1RWvrEU1uarTcrKtQnqU6ybe+OnIwxWJ2IM+YQRD/nYZMjXzoi/S6EVbcCqLdejlqL1ld/F3HWlLw/JqhZvgz11EcYA6TRquPclsNZV32GXQbBlHM/C35wF7J9tiAC6icXKTkKKuzzXE3A+i8zfidT3Cxe0+WIc9d7Opesvx18A+lGra28Z436aH5IrSOYUUsyaZP4HuTr+6Hy9YRzh18/TQytQ6tTS7iku4YoprVrw+tQAah9WRiJK0r8QMK+dKN4YK+kccN4OVkyfb3Eqr+E96dVApXDd3TiG/jTwkqcT0n9Nq7v3D4KUsU7lc+ov+Rt1LnKRP9mhcpzR8rLdfNXBasclVst0AfGi8mO0Zsigfwwv+NPzLS2bboh9sYoGn6zIFTjARZKWmkC5CS/zLHVCPqH+vLeRpBzXeeyKFBTCNucCelV2aMYza79GtrDJjh1JumB8cfw/IOxLUhkBXMhmuwo1O+FOLmocIJPl9wrWNZ7tqzlP1qii0MQc1ybbPPyx27X0uPgUtC8n7wcBmJnI8KUrWoJBikpjo1D8i8tDE7ByHDjHi18qikFqN08CynIjK6tKt/eWljewrLi+eYmDviBzjzpqAY85PJvwKtM6QgOWBbDcyQkszINQkNYltCnDqxRT5eOrQhsUhWuw7teXl
+ D6fpfQJS
+ BuuG+j228/ThGbY1eCwYVv8GLsXI05acCAatIVKdt5tvsdkVg4nm+zAfZkM22DVbb+6A+V5cjfoHiPKxklecIQaBjKLUjijxZZ32Zo4g5PMa8QR9enGwUb3OESVRftE5VerjSXcieSnh9/YTLFxKkRjGsG5QZIdQ8r3xxc7pYCe0PTLRbzZTvGCCfzf+kb90yZdASjgkGxHvrXGmzHMqrPCXzXRnTSrxd1dTZNgfkLoD1IKpxU5AQuO10rnhFr5VZOcaCKMFFBrDRJy2JLnYQMY+1yFhuLJyEt9Qg5PBHfE0DvLm+K7PZNjxvpAifWQFKCJJu6fT0Xbe1SFKCu+GTxFiOfh9ad6wrtslr9c38EObUQRaCFfxYQj1rW4qBRTHXFvqUSxa88JFhYgSgsO606SIMmhTY3PEX7MJzEu4PIMTjsUzdF2xNHxruvqGugTpCSUZIo4aMiqO6q4BVa0WETM+L71SMvxwQwE9Exy2FdHAF6K3CBUVZe17Xu/wkb86mdMkHjOf7x9miltVo0+2W5UuqZshBQoZwXyWH
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,19 +149,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/11/30 03:14, SJ Park wrote:
-> To avoid applying the same DAMOS action multiple times to folios that
-> are located across adjacent regions, damos->last_applied was introduced.
-> DAMOS_MIGRATE_{HOT,COLD} action support in vaddr is not utilizing it.
-> Use it to avoid unnecessarily applying the same action to the same folio
-> multiple times.
-> 
-> Signed-off-by: SJ Park <sj@kernel.org>
+Dave Hansen <dave.hansen@intel.com> writes:
 
-Nice work!  LGTM, thank you :)
+> On 11/16/26 01:11, Aneesh Kumar K.V (Arm) wrote:
+>>  	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+>> -		r = set_memory_decrypted((unsigned long) hvclock_mem,
+>> +		r = set_memory_decrypted((unsigned long)hvclock_mem,
+>>  					 1UL << order);
+>
+> NAK on this specific patch.
+>
+> Good idea, but this needs to be broken out to do fewer things at once.
+>
 
-Reviewed-by: Enze Li <lienze@kylinos.cn>
+Are you suggesting that this be split into per-architecture patches?
 
-Thanks,
-Enze
+> The vga changes, for instance, are not explained anywhere.
+
+modified    arch/x86/include/asm/vga.h
+@@ -14,7 +14,7 @@
+  *	On the PC, we can just recalculate addresses and then
+  *	access the videoram directly without any black magic.
+  *	To support memory encryption however, we need to access
+- *	the videoram as decrypted memory.
++ *	the videoram as decrypted memory without clearing its contents.
+  */
+ 
+ #define VGA_MAP_MEM(x, s)					\
+@@ -22,7 +22,7 @@
+ 	unsigned long start = (unsigned long)phys_to_virt(x);	\
+ 								\
+ 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
+-		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
++		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
+ 								\
+ 	start;							\
+ })
+
+
+The VGA change is an API substitution intended to preserve the existing
+behavior: set_memory_decrypted_nozero() avoids the newly added memset().
+I have not audited the VGA-specific memory encryption handling in detail.
+
+I had intended the updated comment to explain this, but I can also split
+the patch and add that explanation.
+
+-aneesh
 
