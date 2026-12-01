@@ -1,140 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F3DE606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85B51606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=khWs9ZmN;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dsWr9xnc;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=khWs9ZmN;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dsWr9xnc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX+4NSLK
 Received: by kanga.kvack.org (Postfix)
-	id 372C26B05B8; Tue,  1 Dec 2026 05:05:58 -0500 (EST)
+	id 9B98F6B05B3; Tue,  1 Dec 2026 05:08:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 34A056B05C8; Tue,  1 Dec 2026 05:05:58 -0500 (EST)
+	id 990B76B05B4; Tue,  1 Dec 2026 05:08:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 212816B05C9; Tue,  1 Dec 2026 05:05:58 -0500 (EST)
+	id 8A7D06B05BE; Tue,  1 Dec 2026 05:08:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D863E6B05B8
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:05:57 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6E78640DF7
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:05:57 +0000 (UTC)
-X-FDA: 85494983154.14.423C15E
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 37CEFC0009
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:05:55 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=khWs9ZmN;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=dsWr9xnc;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=khWs9ZmN;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=dsWr9xnc;
-	dmarc=none;
-	spf=pass (imf22.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6F0456B05B3
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:08:08 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id EC1FC1C48B2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:08:07 +0000 (UTC)
+X-FDA: 85494988614.24.3FFFD1E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 7205220004
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:08:05 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RX+4NSLK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119555;
-	b=NttMr7HkVGb8rfgFov/7jJEOeLxZEHAgOoxYtTqHh/pA/L/5XjKekuEx1iryRgsD32iQyp
-	qLBvaprMACRQu52Dr7/dKtAMTW+TSFsxC1/C3NdKTPWCOo175tNJD4iUsyDBceCYTguQ42
-	Uq5bBjuZAy+n+6/DuG6JrMiI61qVhzg=
+	t=1796119685;
+	b=pyLVf2+pTVyP6BipU4RlprOkkSTpz0kFzW/52lPQqcrU7ROwyxQCV+yjFABBLpyCndk134
+	Cd6luZI3TBvhnM8rP+E+97Xzmo86qMZqUlkDJGJKosD3baJIuokNmZM3uqxiYqL3VimjLG
+	5LROsyk6T5aEzWf/yXZ1y8OE5tarnjw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119555;
+	s=arc-20220608; t=1796119685;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lPHuIFAsXCdfA5aI+J2NF0n2oWB9UGnMqcWdvw7fMU0=;
-	b=YvXY2o5QpKI5v9Enh6fT1hl2dC3bKPGZRtGfKo6I1V9KBCipY76p6iITiKt5VrVwWsiqRp
-	m1skCP2GIqVSIv7ZVfoZOW1bu3e/PBIJYwBRhhKG6k5qTmu32Vg7qR1dSTdWpjx0TGSd0p
-	T3vjjds4MQkdTWzwU7imZkmwqvBvQLs=
+	bh=dXBYxupmoM4LAzynHVbaItMfTx3JjoSsZCKKpqu7Ad8=;
+	b=tFwbLRn4RDp8miHJtBVAA9L0zyAL/if/J4vk4BcPmoHLU4MovvH67eGiRTEG3rLkFz6PX2
+	DFaxs0A0MvpdTpRwIUQa9rOvR7s/s2dR+oXVB6cBVv6wgdkTnqABANA4zJAXhOTbt1AlBM
+	xdNadG9igjqICzDXPa+d70HtGG9LDWk=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=khWs9ZmN;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=dsWr9xnc;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=khWs9ZmN;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=dsWr9xnc;
-	dmarc=none;
-	spf=pass (imf22.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A44A6222EB;
-	Tue,  1 Dec 2026 10:05:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796119553; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lPHuIFAsXCdfA5aI+J2NF0n2oWB9UGnMqcWdvw7fMU0=;
-	b=khWs9ZmNUoyY7IKtpZSCYaM045uOm0TB/mBmlX1KtwuohXftbEvLTMRCnJ6UnQj6npiGv+
-	0PVNuSMeoG0eag/xrWGGlbJKKKN4iemrJsffg/Rr0sh+Gcw7EC20SSc24gfzLl1xHeYKTI
-	YK+2NzG91E4TDaqLPA3JQ+TEGX41pmY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796119553;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lPHuIFAsXCdfA5aI+J2NF0n2oWB9UGnMqcWdvw7fMU0=;
-	b=dsWr9xncA6Pqzc87kSwwTZr/7i1tRYdj3M+h7Rr8nAleLz4xzk1kNc7qdRWYhRui3rFhfZ
-	nLuzn768m4B3l5AA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796119553; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lPHuIFAsXCdfA5aI+J2NF0n2oWB9UGnMqcWdvw7fMU0=;
-	b=khWs9ZmNUoyY7IKtpZSCYaM045uOm0TB/mBmlX1KtwuohXftbEvLTMRCnJ6UnQj6npiGv+
-	0PVNuSMeoG0eag/xrWGGlbJKKKN4iemrJsffg/Rr0sh+Gcw7EC20SSc24gfzLl1xHeYKTI
-	YK+2NzG91E4TDaqLPA3JQ+TEGX41pmY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796119553;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lPHuIFAsXCdfA5aI+J2NF0n2oWB9UGnMqcWdvw7fMU0=;
-	b=dsWr9xncA6Pqzc87kSwwTZr/7i1tRYdj3M+h7Rr8nAleLz4xzk1kNc7qdRWYhRui3rFhfZ
-	nLuzn768m4B3l5AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 78406134E9;
-	Tue,  1 Dec 2026 10:05:53 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 4kNmFQGcDmvdNwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 10:05:53 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 029F5514A3; Tue, 01 Dec 2026 11:05:48 +0100 (CET)
-Date: Tue, 1 Dec 2026 11:05:48 +0100
-From: Jan Kara <jack@suse.cz>
-To: sashiko-reviews@lists.linux.dev
-Cc: Jan Kara <jack@suse.cz>, Christian Brauner <brauner@kernel.org>, 
-	Christoph Hellwig <hch@infradead.org>, linux-mm@kvack.org, Mikhail Rudenko <xyzzy@yandex-team.ru>, 
-	Andreas Gruenbacher <agruenba@redhat.com>
-Subject: Re: [PATCH v2 7/8] fs: Protect deferred inode reclaim from freezing
-Message-ID: <qeemmoivfvr64gip342lmwyckvoxetzdjocsvycmxhyjvqnkju@o526arddnyes>
-References: <20261124113450.3451-1-jack@suse.cz>
- <20261124115850.3512-15-jack@suse.cz>
- <sashiko-outbox-233316@kernel.org>
- <q4yof5quxzttmn3pjqq3tm3lhupwsmxdwfn2zjrlm57qjdmip3@mukbj3ii55h7>
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RX+4NSLK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E20006126D;
+	Tue,  1 Dec 2026 10:08:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4131F00A02;
+	Tue,  1 Dec 2026 10:07:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119684;
+	bh=dXBYxupmoM4LAzynHVbaItMfTx3JjoSsZCKKpqu7Ad8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RX+4NSLKhy98ANbCUxMLsbdpBmS1pbDtOPG5/t/uRiEh86Zn/yeLRDbncUFXfJY1A
+	 Nfje9x1XoETv/7SnUdJ+cAf77zzVNVoVjj+kJiGHnlSDzW+Cpp+7lsRM6lwJnBk+qL
+	 plLg3Ilyo3U8n9fJNgwtGG6eJ/3WgKUz9qDd9zT1ZASx/U7EqMrK4+pT90yrjKF2oU
+	 8k3DhNgFaNIRHu93Xcpe3M7TpfP/5Md/GLGrpDk8E1yN+4FKVXZyDzDFU9nRzJxF+c
+	 k2dwitON4b7X89DincsY2LlJE3yrCj+pvS+YvGcQexFoqDL0q2tcT3msjrUZQCWGqH
+	 CXa0OzdpzKl1Q==
+Date: Tue, 1 Dec 2026 12:07:53 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pankaj Gupta <pankaj.gupta@amd.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
+	linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>
+Subject: Re: [PATCH] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+Message-ID: <aw6cebqic5fw57Uv@kernel.org>
+References: <20261125120301.223907-1-pankaj.gupta@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <q4yof5quxzttmn3pjqq3tm3lhupwsmxdwfn2zjrlm57qjdmip3@mukbj3ii55h7>
-X-Spam-Level: 
-X-Spam-Score: -12.80
-X-Stat-Signature: a51x7w1h3ic8twug6df1ymkkcqoo8jza
-X-Rspamd-Queue-Id: 37CEFC0009
+In-Reply-To: <20261125120301.223907-1-pankaj.gupta@amd.com>
+X-Rspamd-Queue-Id: 7205220004
+X-Stat-Signature: sa73bfpqrzpr4qk4uzpubtt1m8r6anx8
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796119555-860275
-X-HE-Meta: U2FsdGVkX19wgeIBxXlrw9O/fstoZqPcrMH8Xe9V+AVNAH5e/xqHSrV+kY9YIuuQPAtrZ4zPAKt+JWmw6TGPnqCbynKkncADIuyN2EjjkCUF2JeJGHmvu94dnH+8Pv8JmETb5OXel9YMc5AiHswc3d/DgTE1qzB1NycA530QKC3x0EvfTeHzvLB+N41K9ZrEkVCz9XP2SCe1eAcDfAcgAVGcnqQSqrUrDyJf9JECzY9BI2/vj6k0uJq8GsGqn/B2XpuZ7Mqh7F094DNKgeXMwduqNXEIDvXrrAk1nVUbZrnYwXcTaRbwFE9hD8dC4/VI3g2pCJFSQtY2yevFJUPflUI1CpgcYBhEZEDA6nViLLoUGQaz1HXUGGnE4ZFzKxMnzYBmsR48yG3dJxWUbmu0Q05QpqBQuBZDCXdDwZtuIwSFjqCA7RYCEzZJZ14Vb4FSCtiLmXhF+50+FxBQlx+VQdnmbxOGI/ZAdslNXT9BZHRWuvoqDq3jEaTEFY48XBzyNAMAA0A/7KAZJWygWd5+pIK8U2/o8dFtB/K6dTHzQtHb8E9Hbw7l8EajG8Jvu6NIEJq4X5jvyiXi4k+clNOZoeq7/7RxX+rRNUYPEY5X3LVRKYWoWrpgYUT0itojfqgSKkjFo5DovyOJtZsY21RtnF6KAKIZcFobM+QLVuyTKNk14hQnYQJDYXx8H/0gx4QvvyzHzINT9y3bK8czVU0vC3IEACyE+gP3X5OoFtqlt8xb13T3mPAC1MojFeCzBdn0znFUHjzSeXzbDKFJxS7GZMN4Lrbi5AcDWjt0g1GPBCsOmqf1C5T1fsUGo9E5ourXCOcj9ML3TOsQtTFGzvSoq2BweecPLVOnRgUSX+/7d+CGZi2I/asgI6nLQ0RI44yuH1bBeeT7hcWBGh1X/I8XRSsz3xjD71yW6OAM1ssw5yfOl/YWpehsr3BIGTaDGTVfhVIy31wUAmB7w0Rk2KF
- Zpjqqv0z
- I3sDHrKGGsdJGozer7/dbeeF/DJ/Qa6HnFQHfDRvleSO32tlQ6Y+nvOqXk2GWZdUdxJk2UewsoT9mV/227DqC31JSAtFH+SiFdc4jRPAR3f8m21TuJ8dxj4beCQQuGGerwXFvJDXrFzcz0VKQlbOz4hson7uMThk9jQfy8T15HHRJDsF63PnrzcDYFtLKXjV4ysW8CV6i2SZyVKf6tE3dq4C80wbashW7Of6NXPdco0NgoA9DcgzJkSqT4/S+7GvIJ6wZ+dICKGsVtLr3NY1AEc+R3p7mgg6y5NNLeBJF2LiHEoKu16urOe5qgrMYXsxJACGRG9vU7TE8xyGxtBazE889GAIzS+Qst0hUeviuLlSZspH3YLVmyERKu61O1DftAN7QIVb78btHlKScIcGw3w+lfEV7T+jZgaGIGw0nBtvOSCy6GX+ZtKGTdmWSDderwpHoyVTP8OuOi1OBQ1apfaNXeT6KQdf5DP/L
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796119685-5655
+X-HE-Meta: U2FsdGVkX1+Tskqm967ljaWbM3dpCTKmFX85dukh+1dUsqqKcceIGSwpYZxOvLHtb4Z0rdQBJGv54n+YBs0GIBphDIsGPfNXt0A+t4zIdT/XX9KZ0WolT0jJlo08yBxLBqBfB2tQeAE9JiG+sPFmpAx7DB9U34Hx6T6OElSJ3MH53OqI5CXzT8WupDz0sEdXdTf2EUb1jx9XGeTpm9lfpb6hciPNzVFHnTgXWlvJHPbhJDxKabU3Z1ylHABUU4SQtSJcw7BatAZA043coNA+f600ysejxVoymYG1XFUDdC99+zSabAtj7vJFZVedVIlQNWUV4Y0cI3MjxIQSXi4mf+PfyMCSASTAvwIOSVAYncrrx/drOAG7XK1puvkaMp+7OLKD4U3UuHNqszRZN0W7biBkRe7T/gWpGqA3niNSQEdXwr5g8OitEAWdH0lIEhTzq1P6w4s7clUcBJiw5xd01qcuDV22tp/BaXqzqtBwrJSXvkw0DI+nok8MuMBLamdp4QxXhLh8SUrMwhm/Ya3vNicRqvvLaGEVpqzXycsRJs0s/JnxSocbTeahZTPXl9ktlIZKBQLiCIWyJDdUm9jyDE2GMvcLS0uFn6Y47ieYqYcSLaEglKs+8r0eUivNd5cs+JIrdl6BqCAv/npvYsCu0stD3qoi1L78++rzwqr0rSqKoPuiG8hYlIwZu1mBXuKhIjAS3vNHjchempZlwFx6wieBl/r0kNHDGLGKwRUC81G5Am44n7sAFRg08SxuNb9W9ZxMVQikFggqIm5JcCE6T9NodVdfQq4WAM0nc0OPL1F3Cx8lCWVd2X262qStpuXayh5CNkb92xBs6nEewQRRe/DrICD43s8O6VNqpnJLdfnXZg0GqaK/Ta4Yn9mV/3AixW9P4nZNt4zV5+uKxCeQneAtTYFIScrFf3XrjDjEkLlP6yzF6iyiHr6viAsRDqKCIffWzXl07fjl/R2Z15b
+ D/e9vC6j
+ X3cBJzBEBKGy3qYYLHV15kQLqrEv7t9ZSj9qq86Hd5DjonldUZjGAbWQIvDxW/66BkT9q6FnaRwOPkkKN6q56XswafKdkREedr2BoUOOXG7EfCMDsbCw+kuACtrB+oZjzPSabCDnV+yEct2r/dzJnC2XENYPsabY46qQLiq83DEOym2naSqSRCXc+7UAFlJD9HGPg0/gUdLzSWlbKMU6FLU/2iAufcDysSFImSqD2HQehs5CJzUeyCA5+2WIo23NBALy+pXcQz6zStbe+pbo6dtgDf5E4ReP1z6CkXAfM0YIXgXHNrsXsVoQSHWor7TMIbxXilvqp6FwttnyJaHak1JlStcDo8bAXxNCF3AKUmpe99uInr6nw0TfUyKKxG98gMQQh82+9So2NEnrZt1YnShQFndAjc/Q4Zy+sfrFfNtCtN0MOePoysbG5kHHlXXNtSuB2Hw6HzQKMQCIDHZuKK5RDyv65fJHK/1KUPfyP9Zx0+BHkj6pe71uw/ABPs67//eCaV8o/PgW96ldfiz0LyOORE7DhKbkqYaWFqyevcQvucRrVbzgxerZgt3lBm0cXK+P48xRkSnihFqGVd4jgqtL/7mAfTxSFFsooOCOHkTq1xynec/ldTM9ISQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,101 +107,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri 27-11-26 21:03:44, Jan Kara wrote:
-> On Wed 25-11-26 12:00:07, sashiko-bot@kernel.org wrote:
-> > > @@ -1108,18 +1126,24 @@ static void __get_inode_reclaim_batch(int *start, int end,
-> > >  	for (i = *start; i < end; i++) {
-> > >  		struct deferred_reclaim_queue *queue =
-> > >  						&deferred_reclaim.queues[i];
-> > > -		struct list_head *entry, tmp;
-> > > +		struct inode *inode, *next;
-> > >  
-> > >  		if (list_empty_careful(&queue->list))
-> > >  			continue;
-> > >  		spin_lock(&queue->lock);
-> > > -		list_for_each(entry, &queue->list) {
-> > > -			if (*count >= INODE_RECLAIM_BATCH_SIZE)
-> > > +		list_for_each_entry_safe(inode, next, &queue->list, i_lru) {
-> > > +			/*
-> > > +			 * Skip inodes on frozen fs as we'd likely block. We
-> > > +			 * always accept inodes from read-only fs as there
-> > > +			 * eviction cannot require writing.
-> > > +			 */
-> > > +			if (!sb_rdonly(inode->i_sb) &&
-> > > +			    inode->i_sb->s_writers.frozen != SB_UNFROZEN)
-> > > +				continue;
-> > 
-> > [Severity: High]
-> > Can skipping queued inodes here deadlock freeze_super() and stall inode
-> > lookups?
-> > 
-> > Inodes queued for deferred reclaim via prune_icache_sb() or iput_final()
-> > already have I_FREEING set, but remain hashed in inode_hashtable (and
-> > filesystem lookup tables such as XFS per-AG radix trees) until evict()
-> > runs in inode_reclaim_deferred().  Any lookup of such an inode blocks in
-> > __wait_on_freeing_inode() waiting for evict() to finish.
-> > 
-> > CPU0 (freeze_super)       CPU1 (in-flight writer)   CPU2 (reclaim worker)
-> > -------------------       -----------------------   ---------------------
-> > s_writers.frozen =
-> >   SB_FREEZE_WRITE
-> >                           sb_start_write() held
-> >                           iget_locked(ino)
-> >                             __wait_on_freeing_inode()
-> >                                                     __get_inode_reclaim_batch()
-> >                                                       s_writers.frozen !=
-> >                                                         SB_UNFROZEN
-> >                                                       -> skips inode
-> > sb_wait_write(
-> >   SB_FREEZE_WRITE)
-> >   <-- deadlocks
-> > 
-> > Also, while the filesystem is frozen, super_cache_scan() ->
-> > prune_icache_sb() continues isolating inodes with I_DEFER_RECLAIM or
-> > I_METADATA_WRITEBACK, setting I_FREEING and queuing them where they will
-> > not be evicted until thaw, causing any reader looking up those inodes to
-> > hang uninterruptibly in __wait_on_freeing_inode().
+On Wed, Nov 25, 2026 at 06:03:01AM -0600, Pankaj Gupta wrote:
+> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
+> memory bitmap before the command line is parsed. memmap= and mem= edit
+> the E820 table only afterwards, so the two no longer match.
 > 
-> Hum, right. This is actually not a new thing - previously prune_icache_sb()
-> accumulated inodes with I_FREEING set on its list and evict() could block
-> on frozen fs when evicting some particular inode and following lookups
-> would stall the same way. But now we're more paranoid with the freeze
-> protection so we'll block on frozen filesystem even if evict() actually
-> would not block (but we don't know). I'll put some more thought to this if
-> we can improve.
+> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
+> touch a memmap= hole, which is not mapped, and crashes the guest early
+> in boot. TDX accepts by physical address and does not fault.
+> 
+> Making the bitmap follow these options is not feasible in current design,
+> as a unit cannot be half accepted. These options are debugging tools,
+> so document that they are not supported in confidential guests that use
+> unaccepted memory.
+> 
+> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+> ---
+>  Documentation/admin-guide/kernel-parameters.txt | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae98..d0e9a2c7dddb 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -3930,6 +3930,12 @@ Kernel parameters
+>  			in above case 3, memory may need be hot added after boot
+>  			if system memory of hypervisor is not sufficient.
+>  
+> +			[X86] Not supported in confidential guests (SEV-SNP,
+> +			TDX) that use unaccepted memory. The unaccepted memory
 
-So I was thinking about this. The scenario suggested above by Sashiko
-doesn't look real (we don't iget() on write path, we have struct file with
-dentry reference held there) but in principle the problem is real. E.g. if
-you freeze the fs, then do "echo 3 >/proc/sys/vm/drop_caches" so all inodes
-with deferred reclaim get marked as I_FREEING, then the process supposed to
-unfreeze the fs can easily deadlock on reading some inode from the fs
-waiting for I_FREEING to clear.
+Pardon my ignorance, are there confidential guests that don't use
+unaccepted memory?
 
-As I mentioned this isn't a new problem in principle. We can block in
-->evict() on frozen fs today. It's just mostly limited to cases like last
-close of unlinked files or last iput() of unlinked file on lower fs from
-overlayfs ->evict(). Unless deleting unlinked inode, filesystems generally
-don't require filesystem writing (only reading) in their ->evict() method.
-The freeze protection handling in this patch would make it a more practical
-issue because now any deferred reclaim would block on frozen fs.
+> +			bitmap is built before the command line is parsed and
+> +			does not follow mem=, so memory that is no longer in
+> +			the memory map may still be accepted.
 
-Based on these facts I've decided the best way forward for this patchset is
-to just drop this patch. I've added it because I was concerned about some
-corner case (like overlayfs dropping last reference of unlinked inode)
-blocking deferred workers on frozen fs and stalling deferred reclaim. At
-this point it seems to me the cure would be worse than the disease.
-Because nobody complained about these corner cases blocking kswapd on
-frozen fs until now, blocking of a deferred reclaim worker is going to be
-even less severe and we can get away with it. The problem could be solved
-in principle, but the changes to inode lifetime rules would be complex and
-I don't think the complexity is justified at this point.
+Do we need the details about the unaccepted bitmap in the user facing docs?
 
-I'll send the next revision with other minor things spotted by Sashiko
-addressed later today.
+> +
+>  	mem=nn[KMG]@ss[KMG]
+>  			[ARM,MIPS,EARLY] - override the memory layout
+>  			reported by firmware.
+> @@ -3971,6 +3977,12 @@ Kernel parameters
+>  			Example:
+>  				memmap=100M@2G,100M#3G,1G!1024G
+>  
+> +			[X86] Not supported in confidential guests (SEV-SNP,
+> +			TDX) that use unaccepted memory. The unaccepted memory
+> +			bitmap is built before the command line is parsed and
+> +			does not follow memmap=. A memory hole can crash an
+> +			SEV-SNP guest early in boot.
+> +
+>  	memmap=nn[KMG]#ss[KMG]
+>  			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
+>  			Region of memory to be marked is from ss to ss+nn.
+> -- 
+> 2.34.1
+> 
+> 
 
-								Honza
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Sincerely yours,
+Mike.
 
