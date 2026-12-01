@@ -1,164 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79767606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC03A606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mq+6/6Of
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JykTgRVg
 Received: by kanga.kvack.org (Postfix)
-	id 8FBFF6B05B1; Tue,  1 Dec 2026 05:11:01 -0500 (EST)
+	id C344D6B05B2; Tue,  1 Dec 2026 05:12:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8D3586B05B6; Tue,  1 Dec 2026 05:11:01 -0500 (EST)
+	id BE5426B05B7; Tue,  1 Dec 2026 05:12:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7E9986B05B7; Tue,  1 Dec 2026 05:11:01 -0500 (EST)
+	id AD48B6B05BA; Tue,  1 Dec 2026 05:12:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 571906B05B1
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:11:01 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D4C9D80DCD
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:11:00 +0000 (UTC)
-X-FDA: 85494995880.02.588A5C2
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 1FF6DC0008
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:10:58 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Mq+6/6Of";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 7C42B6B05B2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:12:30 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 12B3C140DBF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:12:30 +0000 (UTC)
+X-FDA: 85494999660.29.8BCBF0D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id ED9DD8000D
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:12:27 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JykTgRVg;
+	spf=pass (imf30.hostedemail.com: domain of ardb@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ardb@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119859;
-	b=0jFvji/ho/MfNbegxL5Se0mV5DA79byTf1yCrwDkJ+MPw0C6Tdjv21T4abCQ/1+nnL//k0
-	3L/saQm7hQRAdcJQznbKOJlelqrFxf8eS9PV7hMoEFO9X8s5dPhp0jkV9X5sm8VscQDLfw
-	byB9ObWRgqZml+aZmE2+fsMAZmXYkmE=
+	t=1796119948;
+	b=H+sN8ISh5Imihe7Sw07EX7/iSIQ/dAP6UqI4cXVkfVt/N+mo43OQDMN6k9IklBNP2rNMVc
+	q55qKRQBnVPhc/lMAoQyNvVocGoB09QtC33qSKjCy5QLrmxfLGLcn5kmicqBw70qeTw8Fx
+	kGWmAmq2j2lf0IBtPqD0Z5u5J49mw5w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119859;
+	s=arc-20220608; t=1796119948;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=420CdKhmannIBanun9h9hg+9fHFKU+I6ykM6erswvoI=;
-	b=ty2b/OYHgKmEYYaCO4U7aWVGUhs7vORm/74S6jlZoaV/wCW5T3saF0KRK8IQeH+5PLHCbQ
-	/yQnjkocxp6Gjcn8i+FYhSdhoc9/7D8gR5LaJng6mIJLjsfhMGo5xcOzC97haxXKgwtugF
-	g5Qg6Hhw0P7Vxt8HA92Ir89E5xs/yfg=
+	bh=+3qVd8Ui+waHhlJtAxrTO0C0JdPIV2K/bXcSas3bbyg=;
+	b=ZZD/5VvgFvPEVBJaTTn99shx2yNjnGyF4dy77KrpMQrtPsM8lL5Cx4p4xCy6FOVu9ntwb8
+	wqyxQBUFky9vtWE12c/la7tD+tBJG5vtnaz4Gv8jJLM9aEenNbokOZr2x3FqxfoVUvpQGz
+	FelAl+GScAoBoySt3kILnbm/9fTPPik=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Mq+6/6Of";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JykTgRVg;
+	spf=pass (imf30.hostedemail.com: domain of ardb@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ardb@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D4F8462443;
-	Tue,  1 Dec 2026 10:10:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20A2F1F00899;
-	Tue,  1 Dec 2026 10:10:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 17CB141FB0;
+	Tue,  1 Dec 2026 10:12:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60EA61F00899;
+	Tue,  1 Dec 2026 10:12:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119857;
-	bh=420CdKhmannIBanun9h9hg+9fHFKU+I6ykM6erswvoI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Mq+6/6OfxBR+cdGIznZp0OhUbySuwnkzp8z3GcApfCwRocv+DTptN24SZBUKjFyGQ
-	 eBv2DEmgQ/Nsy0rhIArXsZUUM40MoeXwUgqckI4mswbyH/fLz9TjbO+humd1p5ygCQ
-	 sOABCfICaHtSGYQ2xLjf18yoFrCIK5k2i0zHGJKaV6O3dhRBzFCoY4nUW13c3EhQtM
-	 KMRS4QBzbBL5aVnMUDr+EWo6wtI1HH9cU/KxLW8nFL9uw8NJmjPPXGmLBf+fjZWVbe
-	 WF5zdy+yUE9tqyyCvFR2kp21cfwk8Fn350ekCM+yVhc8CD+cYAgYvv2Af8HZwaA5Dz
-	 X2jTIrfqhK+Rw==
-Message-ID: <9492e5f2-13d2-4392-8d28-8bcf4fd4a411@kernel.org>
-Date: Tue, 1 Dec 2026 11:10:42 +0100
+	s=k20260515; t=1796119946;
+	bh=+3qVd8Ui+waHhlJtAxrTO0C0JdPIV2K/bXcSas3bbyg=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=JykTgRVgDTG9Li7qJBVrhn+twaqbhqx2bMyKnzbmy5lBUbfPsCgYYTC/7fsiRlue3
+	 yz0Yamx+hbG03V7yWiAj9zsL2u0EzDK6J78zOk/I6guOIfhcxYaP4XUW1WKAByLb/e
+	 oDhfGSU7phYP3OiSWurO8FWW44jrihZaUe+OwFj8zmgFD4i0448wwOl9IV1knFwMQN
+	 EVutFDi5Xi+ApsxjYrvOib2sJj8vK6dcQXf2vVW/2VKUpa0kGOB7d0Cbq5WJhC/Cgo
+	 fCarzrMn48FyMQUL5OzYG+Jy58e4CSsNfQ8wLK7s+l0GPobFGLGD8haBCKFEMEd+ac
+	 7a5aHyU0X2gGg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 89CC11980047;
+	Tue,  1 Dec 2026 05:12:23 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 01 Dec 2026 05:12:23 -0500
+X-ME-Sender: <xms:g50Oa7mI2reEOUTdCuqu5cSDEiOl3bsoFbexg4ZNLhi9wvFZModauw>
+    <xme:g50Oa5pA_fJx6b5A5achm3No0GbXnJVibhE7EjoKRdaW1vh-8ogUS7DLyBgXGQBKZ
+    ugbWM9JougaqDcY0dPqd4sM5b3sBxFJdL0-FpSuz_k_sJ7Yay-pYPkf>
+X-ME-Proxy-Cause: dmFkZTFA8aLbbg/dueBudmzY3vFhyBs3VShc/xMsiCZxtZ9dwKr6NlQ5eKjTT4jrb1OGsK
+    cLCia2PPvyzaxO3gLUDm2LfFwtyzqd+2h+aqQfyJT3yaIcaKPFIhbpNDGlPm4RttmL4ZbU
+    2FJADq7yeBOLwptKzrmTAJksxKj1Tcjp3xRvcbBmCYw2rMcHf+3v4TdQEBOBEM85yyyYmb
+    LF7X+i+htufc4sOvyORfsH8ZslCZqzPZUeZuR1vqsk5coRHwaM4m2NRi1yuiRWiUEmZ6v8
+    gdSh+0+wOHFJl+rkRmWRbaM3l22pRmPnBUJ2/TceffLbGw8G85vmafao6z5IX02YoUvbpK
+    SkA+8T9NAzzOJ3jsHIdez7cegEk6sONe+3OV4/GWLLjwqZyqh5ZqRaYXYey/ix7EGrd1JC
+    1W51Fjw2NBurM0n9N5CeiIU8B/rt8ij9wZbtQN+k0YSMgpyqOrFNwaIj3tMZllOk3v1Ls6
+    i8N1VLSrJOlESLms8Sr4dqKOMoLmeDci60gQz+mEbERRI3hJlo0XE4Uz/c+1QIiBgSesPV
+    BGT+6P/GwoAo7mRv2MsXRJeD5ZbuiObdFUtJAeNBmQZqpQOvr7qA9833hZnF/8qnCA5aMn
+    QX82loMddBQNgdYxQrqM00nznFd2K1EAL9wyst5MHafALzbzx9uv1FIiHISA
+X-ME-Proxy: <xmx:h50Oa77v-EkwVW1o-Zsa__iRC70b2La7j867n4sFYQP51CohuNOhfA>
+    <xmx:h50Oaxfuez3EX8XIBWN-1fkdwYGuXfMNvp2El3XNXdU7JCuZkJTMBQ>
+    <xmx:h50Oa7U4g00b3HODfdj8BpVt6_GfQzKN9QmOaDEVQHscXUmLrGvSTg>
+    <xmx:h50Oa2UP-EoRKJwfnqc1WPETpIpdDtMQ4Yk9gRRA8GBPiMTh3L-e1g>
+    <xmx:h50Oa0Tn6yOOxX25NYRN9sc0SjzHMIFbZ3i0pAPYoSqURxPjGjKr_vaR>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6BD0DF80096; Tue,  1 Dec 2026 05:12:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/11] mm/mempolicy: preserve full-width userspace
- nodemasks
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
- <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-5-ynorov@nvidia.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261127230128.111933-5-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 11:11:49 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Mike Rapoport" <rppt@kernel.org>, "Pankaj Gupta" <pankaj.gupta@amd.com>
+Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+ "Arnd Bergmann" <arnd@arndb.de>, "Dapeng Mi" <dapeng1.mi@linux.intel.com>,
+ "Marco Elver" <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+ "Tom Lendacky" <thomas.lendacky@amd.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-efi@vger.kernel.org,
+ Pankaj.gupta.linux@gmail.com, "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
+ "Karl Mehltretter" <kmehltretter@gmail.com>
+Message-Id: <57eebbdb-6ef2-4bc1-94af-20d36eca005e@app.fastmail.com>
+In-Reply-To: <aw6cebqic5fw57Uv@kernel.org>
+References: <20261125120301.223907-1-pankaj.gupta@amd.com>
+ <aw6cebqic5fw57Uv@kernel.org>
+Subject: Re: [PATCH] Documentation: kernel-parameters: memmap= and mem= in confidential
+ guests
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: awmb9wzinccqyqmy7jzsaji1t61csj8z
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1FF6DC0008
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: ED9DD8000D
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796119858-433191
-X-HE-Meta: U2FsdGVkX1+C5f0P5vMvQEILQnqF0AT3x4EimayDAJG1z8WFx2cElicNbYPTMJEKSSNWRuO5imdq2WdSn6LQr2qc/XjHV2Hdq1WR8Jdrn38eGtM1rZE3POE2Iq9wjZJkyhetkK/X9i2wscpQcoL9p1xsaY+JkMXUnL+YuhnetWsUPRnjRBhEAlj1Hqn6EXWUC8n2JYLP4991Dx2jaAzZcTZxp1Ug48/1TZh/on7OaGNLWml1a4gmp3OoQqTRXHs4BQqYtKLWvZIdE4wj+K0M8H2aVL3IrxoEjIylIUfad+i0ztXlHxglgQYSHjXpd5BJEfsLU6ZGwGPggEx1BTOBd+Ax8wKQLvek/4WC83NxzqmLoy8kIIEViyk+4McPboiGx0SSOi9jKSv3e6rUdp+kDCvxPuJnefO1s5xMa5nFM2Sqyt8/imDeOvFaLouw9GGUyOzpSu7CUg438UWXO2Xy++PJrWn22nU/HMscrFMnvatzbhuYXRZ4EPs2Y4rGUk1vtEl7Yo2VBgJQxpjcI5pnl1jLi7Io4rhirRwiaHTKmLvIbng+GaZunaRgi6NvZcfYyBgGLpXl2pMbLDr8cNTESCeFCZgteGRHVlL+sN21mdcHf46pzaz2+rXsn1gK+FO6teakIwpAs90xMug7jG0nIIEF5gKUb2uUxCU6CX+ibIKgFz+zDTXqhAEZEWN32W75JSEyzHm05gqLXfvIjUdidE/R0/mdDZ4+lNoBjGBs0WwhwDX6JpB0dC+6DrURh/Ryxa+acRKkyV3YOgDagP0WtradWb89nX28FliT4dEaUf5GMKD52edFZ4DVnbY/MgBYlnhAeh8smQPSSbdiGMDSTVNiAYPWazSQPemwPIWR1YM6pStm4JPQDALLzPQRgduxgprv1oa1teyK6ScFoFUzHm1LTsd30ZnDBdVmPJ0Z+uBAFSOyn9VilE9vn4YlOLGOEdJSwTyIXJAmtG7969w
- oUmB6EuD
- O/iYkB7Xh4IAsJJsffCqELHQEVeAxQthZAK2yD/wvfH7JVlldRWasZ5Jj2ulnizL4Y19+KPkVVmnDPOKa5dcXwjPS8YOOuTDotuDkQjaKWguLy5TBW6/XG4LWUw7c/u6BPL4D7wBd9ac/ayIzTCOvDDea//8B/r0pbXjZN0PUJN+Odqwg4j2FpGOX9iVAFSMhTBsCF9sraI+2pib+gGGIFlrBt05iK2Q6D6HHA8MHAOP/CHQ5KLTpRhnUz2GlEP5WLav4x5ZnbvBUEEaMuKLCrI7NkpjeBgT6KsQuqIU9fj0/hCrwccvUwI94qXqZAvj5dOR1PaSco67OgXFUKro1AhGL0jUpKqniAFR+dP0hy0ms5R/eUqzUxVB/t5KfPiiTSXj4jtnMHODqNRnSLRQmkVzhha+bSGGK11HTtcq84yoZh5Y8SrZzoWfNhIe1HDgMoyxGMfRndmQB1D1gxVyoZHtZF3l4+kYc5LWR5yMe+iYdIDvvWAcrhJsskZytlMlt3l5abDg1y6LT5XRWi9pVvVVCUzz0qGGq3yr0phwpB0z121UsSb8q7si2wxrZNf4+MN79uUX/LWHR8Cg=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: w1ago7m19tnj1j35817ud9z1wkpanqpj
+X-HE-Tag: 1796119947-448422
+X-HE-Meta: U2FsdGVkX1+xZIrX+xGfCr3/QwNdIddsi7noIAcxfW14WSUf8i0piqCg05fTXYSZCJSfSLiMnpgD+ZhHYBA9SpdyPuw1eDv7GlPqh3LvU0kHPc5O0oZKedzufuH96VUVemKJh2oD2DOC/7AIelnpPCHmS5Y61v3dtXFQelSxatBRuR7qlz0Yc9SZ3CqhkLwq2GE0fH6GDIGfzMUvtzUm2+VgXVfxQanncFrtqYn12YRRaWicgqBl9gguqNhpW7DzfsrAIHJE3K8kUsPe4Hbl8RW4K7xFEc89aYYpWBvSbqSe6zQHE7/9gKxsAlyqVggSoBxqgOP6eax1IeDdBc4ywTD2bjaWZkSvIGIKu13E01O2bYqakrZNJuV2zaWivGUcWTaoeouAEecQsagURjvbFwHcyUCPm7mhkETMi8FxoJm2YQMbljqnoUt3XPIYlYX6TXxrF4fh7prjLysBWjsIWsgTJwCCVwKpINRgQZNKWkrVsH220Y0htpeLiynPJD1HAXN1loTRDXqU5BnCxedj5sXzRz/FW7Kset6FkG4a0vu3pmOf6LbZNuR3nquV/XjvSF3kRBmDse0nuBZ5HB/fkzVgAhMjJOViooU54eHv87QwVobJfF1elRDXytC0p1XUVkQdvVPZnx8tm132gy64/dbZf6km/Dan9rXMPqQ25rC5YBStSEZAWWbeYf8lazW/XrGC3m/2phLJhUIRZH2Of+T3DsaIVskNluH2hgJcjgnSu7/Lm1CmqoB8qInxLzAmyuOcGaEeAqXzMvcYGdXy9s27xTYIUZ1YFONZ5wAEIgFca+Zd7KRKq0ZZD1aqfrJPY8Q56qMfb2nX7oLq44scXiNyZ/G3JdOYuAmzIDJGn7Gb0K2u1+QPw5z/LjIx55w8wxKiMgbAJ+faRly66gcf3ac0vouTriBi15JJrRhqBjtojIoqQ0k16lLkCw8qWEG2A+fMOtBp5DQO8/+oLr4
+ 5iKtgsvh
+ YKuWo9SEKQnFu8uF/k6OJ1XDl3UA2il9fcBSt7yA0oQ4D05uwild0opQ8R1H40EVHEe270nF5AMFOPicdSZgW5UnHU2lgzqGN0HYUTLcJHw/sRbu2dr7y4fAd79p2YQh4jQQ9vPGeJGmqxrB5p/42tgA3BG+yJABXwH5v3jqkmGMe9V/gbfLcJNGHKeCoDl9Bi+v/ztYvQBl7qswrupin0iRqFA8pHG4hOsY4w97DWwmkrBf8FZbpssp6GViWa6byxB5xkZpW2HyBhtTWTrvGVHxfOWcdgWfXXOGfIGxrxkQQhIrdBDWHjIZSNC67fEEMYAmg5OD/Gf2kU9Ek3UkQY+x5HY8WOPsUqGqUwdK7XxDyZHXyYFseAH1sOukcCG0xPs5G2eP0Bz9CV8ytWpwgyzZYJwlVKdIZAKhbuFyfDLZ5JxZGhEhbgj0UNWx2uqn3+xIs42tH5+g4SSXZthabdFL5MTQJyZMFBFLHfseGQqwSxj3foPIWgkJQFf6Uoe10qxFvX9fahf8kfdlL3o7N5TnOiDu/j/dZv53FbryHWJAqnpVU+Q3T7IQ7/WE0Dzt8Xu/r
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,61 +134,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/28/26 00:01, Yury Norov wrote:
-> This series switches nodemask API to runtime nr_node_ids.
-> 
-> Userspace mempolicy masks can contain static node IDs or relative
-> indices above nr_node_ids. They must retain their full MAX_NUMNODES
-> width when the nodemask helpers switch to runtime bounds.
-> 
-> For example, with MAX_NUMNODES=1024, nr_node_ids=2 and allowed
-> memory nodes {0,1},
-> 
->        set_mempolicy(MPOL_BIND | MPOL_F_RELATIVE_NODES, ...)
-> 
-> can specify a mask containing only bit 3. This is a relative
-> index: folding it modulo the two allowed nodes maps it to node 1.
-> 
-> A runtime-bounded emptiness check would reject this valid mask,
-> and a runtime-bounded fold would discard its only set bit.
-> 
-> Use underscored nodemask API with an explicit MAX_NUMNODES bound where
-> needed.
-> 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
->  mm/mempolicy.c | 29 +++++++++++++++++++----------
->  1 file changed, 19 insertions(+), 10 deletions(-)
-> 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 67e258c62527..ed8b20b27753 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -396,7 +396,10 @@ static void mpol_relative_nodemask(nodemask_t *ret, const nodemask_t *orig,
->  				   const nodemask_t *rel)
->  {
->  	nodemask_t tmp;
-> -	nodes_fold(tmp, *orig, nodes_weight(*rel));
-> +
-> +	/* Relative indices can exceed the runtime node ID limit. */
-> +	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
-
-This is a bit shaky. It means that we can silently introduce new issues by using
-the "obvious" helper.
 
 
-Maybe we should just have a set of helpers for these cases
+On Tue, 1 Dec 2026, at 11:07, Mike Rapoport wrote:
+> On Wed, Nov 25, 2026 at 06:03:01AM -0600, Pankaj Gupta wrote:
+>> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
+>> memory bitmap before the command line is parsed. memmap= and mem= edit
+>> the E820 table only afterwards, so the two no longer match.
+>> 
+>> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
+>> touch a memmap= hole, which is not mapped, and crashes the guest early
+>> in boot. TDX accepts by physical address and does not fault.
+>> 
+>> Making the bitmap follow these options is not feasible in current design,
+>> as a unit cannot be half accepted. These options are debugging tools,
+>> so document that they are not supported in confidential guests that use
+>> unaccepted memory.
+>> 
+>> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+>> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+>> ---
+>>  Documentation/admin-guide/kernel-parameters.txt | 12 ++++++++++++
+>>  1 file changed, 12 insertions(+)
+>> 
+>> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+>> index dce9b8f3ae98..d0e9a2c7dddb 100644
+>> --- a/Documentation/admin-guide/kernel-parameters.txt
+>> +++ b/Documentation/admin-guide/kernel-parameters.txt
+>> @@ -3930,6 +3930,12 @@ Kernel parameters
+>>  			in above case 3, memory may need be hot added after boot
+>>  			if system memory of hypervisor is not sufficient.
+>>  
+>> +			[X86] Not supported in confidential guests (SEV-SNP,
+>> +			TDX) that use unaccepted memory. The unaccepted memory
+>
+> Pardon my ignorance, are there confidential guests that don't use
+> unaccepted memory?
+>
+>> +			bitmap is built before the command line is parsed and
+>> +			does not follow mem=, so memory that is no longer in
+>> +			the memory map may still be accepted.
+>
+> Do we need the details about the unaccepted bitmap in the user facing docs?
+>
 
-	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
-	__nodes_empty(nodes, MAX_NUMNODES
-	__nodes_clear(nodes, MAX_NUMNODES)
-	...
+I don't think so.
 
-that embed in their name what they should be used for (I assume, whenever we are
-interacting with user-space)?
+Could we just document that things like mem= and memmap= are best effort and
+may break the mutual consistency of the various memory descriptions provided
+by the platform firmware?
 
--- 
-Cheers,
 
-David
 
