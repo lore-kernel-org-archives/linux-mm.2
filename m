@@ -1,96 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE951606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 05:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 607BF606A325
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 05:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BZ+V/l9I
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SDc0QQ1h
 Received: by kanga.kvack.org (Postfix)
-	id 84F236B05C2; Tue,  1 Dec 2026 00:42:58 -0500 (EST)
+	id 415846B05B2; Tue,  1 Dec 2026 00:48:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7FF806B05C3; Tue,  1 Dec 2026 00:42:58 -0500 (EST)
+	id 39F626B05B5; Tue,  1 Dec 2026 00:48:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6EE626B05C4; Tue,  1 Dec 2026 00:42:58 -0500 (EST)
+	id 268056B05B9; Tue,  1 Dec 2026 00:48:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4EA576B05C2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 00:42:58 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id CE702A0D60
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:42:57 +0000 (UTC)
-X-FDA: 85494320394.04.ED4D924
-Received: from mta1.migadu.com (out-107.mta1.migadu.com [95.215.58.107])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 5C6F240007
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:42:54 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="BZ+V/l9I";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.107 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id B40F66B05B2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 00:48:32 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 377DDA0D7A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:48:32 +0000 (UTC)
+X-FDA: 85494334464.15.AB8028F
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 1DD4D8000D
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:48:27 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=SDc0QQ1h;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf30.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796103776;
-	b=IvYkk0wmqPTf7hu9ipG+EmTAHO88thDMcYe6GqxHP5wKYhQ801j60NL117BNVkgGAuMm64
-	bkLwHqpUGpWhkBgeA7b2qM0XzuhYYBOP6QX0WZ6m6G3diUvVl0Id7nz6b7XvA+urS1ttW5
-	+xjhSt0ypKZjPOR9jc17ghg8cwhIqzQ=
+	t=1796104109;
+	b=HTqlNcij4AwP/meLYFtrxB9R0baRIdmUja/rUy0DvgsDlO9HEmn1z/ONkRNNpcOSPpOqTG
+	fMxRNzrMFlJM7A3YiAklRnKDCGC/tNK0SNmhHxyl9YnPM87Solsmrri2AdiNnChifwjkNP
+	C8aWP8GWTPsshZJRgxFjLh2cxPw2PV8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796103776;
+	s=arc-20220608; t=1796104109;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sgXY+FsNROCjBCJxE4rEas0z+RFHVuAeYP1WE9e5NtM=;
-	b=kaoY0eR89ZB1vLOGdDG5/zJBbXm63q2x62S2H24Znh8Auqnb1OGvbdAA5vGg5xCEz1ws0v
-	9jCEkBeooyi8PIFol7AYVsWJFdT3ByMJLAWLsVp9x/5gpChrVFdbfb/kGd8xKnahvkmaON
-	xPQabMOQzmChaWb+TcpPkuxVWddH9s0=
+	bh=9nZSz8RB+mtfdfFICkr5IheLXWFbnd99Z87QLnKVfbs=;
+	b=vINCuls1TRFjyRq3eUxd5Pv/gjSaBQ1rhC3JJ5b2EtD2uxo69R8ZdpVZSBlny+aCR18MOV
+	fDOFqfOBXdLeCitBJhZaQfbNzMLK269dhg+V7OqrcWrLEFSDEJ4FUewP6l123w1VKzkUJ6
+	wBUgMIIemr7wEa9ERXQomdDQrMzelZg=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="BZ+V/l9I";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.107 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=sgXY+FsNROCjBCJxE4rEas0z+RFHVuAeYP1WE9e5NtM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796103772; v=1; x=1796708572;
- b=BZ+V/l9I7EACxHqWNr7dUKPxUBbx8twEdaIVJ0fS+aDdOuaCe4z2wiuVTsebulnfhD1vDg+L
- ehdJIjAdwg3/L+JxcA2hE9xmISoqdplLh8WHED60vf4THShTA2WKCsOgYvFMv+YRtc24NY6Pqs/
- H1fe1QUCgfHPR16UGoLIFNGI=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 76c239d372afc305;
-	Tue, 01 Dec 2026 05:42:52 +0000
-X-Mizu-Trace-ID: 76c239d372afc305
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: songmuchun@bytedance.com
-Cc: osalvador@suse.de,
-	rppt@kernel.org,
-	david@kernel.org,
-	akpm@linux-foundation.org,
-	muchun.song@linux.dev,
-	lance.yang@linux.dev,
-	qi.zheng@linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6/6] mm/vmemmap-optimization: centralize the vmemmap optimization support check
-Date: Tue,  1 Dec 2026 13:42:47 +0800
-Message-ID: <20261201054247.47568-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261124110530.3004071-7-songmuchun@bytedance.com>
-References: <20261124110530.3004071-7-songmuchun@bytedance.com>
+	imf30.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=SDc0QQ1h;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf30.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796104103; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=9nZSz8RB+mtfdfFICkr5IheLXWFbnd99Z87QLnKVfbs=;
+	b=SDc0QQ1haqvHXy/QmlExHFoY4IeUOwyNwb4vZYXH7gvlrmtfeTnl/THP1bln7fRvx/GJa6y2UxY/Xrex+hDLcBwJQWTRaeUGBxt+L8PseE3keZ4INpugrzcr/Eg1AqIVNHBQJmzKqI4BVVZhKMJfZE1X1cwsdyOpjVaOmFfRdiA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XFuEfgw_1796104101;
+Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFuEfgw_1796104101 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 13:48:22 +0800
+Message-ID: <1df5e01c-7d43-49ae-920b-b3860007ea58@linux.alibaba.com>
+Date: Tue, 1 Dec 2026 13:48:20 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 5C6F240007
-X-Stat-Signature: jrc47gxabc996i61b7oujfrzfg357j1q
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test
+ before the huge_zero_folio load
+To: Zhenwen Liang <zhenwenliang@google.com>,
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org,
+ Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>
+References: <20261130125301.211855-1-zhenwenliang@google.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261130125301.211855-1-zhenwenliang@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: phwfffstiydk4usj7fmqqkict9f59i8a
+X-Rspam-User:
+X-Rspamd-Queue-Id: 1DD4D8000D
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796103774-463126
-X-HE-Meta: U2FsdGVkX1+OhvkNYpEnpTMk4fURNdbxwMnaUQCbsK1NslBEGFubbfokaUJGMacOQbLatyPJP7QEvqsD/qj6yfGKOVBsxMn68EdlyVk82MJ5JX7Cg2DDw3WxsYns+ICHZp897cGHu0ayifNrj127ObtwqgquvlYWwi1h/HetsIOixTNfu7BuAhXpf/cAUrPEz417Up28rh8Rj5hu50sRuz7IK5dN3GPfkf7X+MWLy5djtCEE2MiwQLvCJ2KnCfLf1hVRi2CXbmP33Of2OslVzLXaV/wU/j9LiHRfUBlhCm5MbwtTL3YnYJc4jTRwVC7BV8O4lIXfEw/6MOckdSbm5CaDWNdI7kINQ9Vlw8+JcDgwyFtQ6cstoUyk8BKA2oMk9QvkfW3YswEjwF0K6ebMK+RSejHXidH+Y+bf30HxKvgz5cyLhmmbaBCflI0XBgxfGftG2EDj4wDfuIKMmEArImvk8H1EexmnNG1nZDHEJhUnIKIXW/uiQDk4okcnDnnFJJQlOs+w5KLbDy2E+VeveLiltCjA4+4jlaDlVXZa3aWrbs3kYic6CvmGLl3CKYb+nPWk0hbDzhTh7mZVeNvdWWdPoDqsRt0vVhSIbBnURTVTEPr5KsZpB9KY1mGvecQXU1p3+EQrbgHW0rMIwLAnKjj+0i5TTJRUx3N1wAPbLdook6XrtYti6avbOx35aY8CLqSqdxNqKatzASkZ0/BbvQvYYXu9YRZxG+JSKGa/f+2KIqLBJGQXXLOEqaPBbt56XXaSaXOIdfIAoGVFoaQGENjug3BTpvpPbsZm0rUQjGQl7z+4BMajouSF4vWpoqWB95tfFU9Kccxh4QMPGiqlNtwFWzecWv6KUG4McAe+ckOJ8tvQgtMrJZspecoenhO+XtMj3H/bQbc+xwgTUQ8Sz+BDnTv4DtAd0H7CJwryEXQ8dRU8hb1OiWwAjd15oCjfPRC109RIQqu826+aAUd
- vOkZz/ha
- b16Qp+dnLMifYgfysLyhkG5XHotkwts8ykZuIPzrbpm6IJmJdQtPhdn/t6idnw0SsCQg1KfCA8E5Z+ntcQYh1nGx/RopuV1S681P8sro2UULfBVPeUad6zZVJEIUvigTJZOnl6daSqxhwWSH3WYcAkCyJXRlA+iBg4NSgaSrUjtiie4DdgvmkDaONbQIjMlKmSMgQ1pjBJPkEUC2ieegS9hEj0JiZOiqAfeZKiRBIhntGGq6Gfc/3T1DupNyPnCjiIxmt4BOjz5K8t/4OUWbzfBiaRx84xbuWkB98j3Z5iIazPEBxouC+pCdmf1aRujwcyQ8Vvbhgp+/jIAu3mzo7GSEnrb71x/JAlosDiBGLIrA1x8I9AcjkkbPkIiDAutsOkCqiN/hyBy00Isadl6D2kvEEmw1DFy6ZKABMb5uBzY/RcYIDkRMEhFhQJczMHll/X1fvHTrPCbYcJIv2RikkKKx+fQ==
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796104107-484918
+X-HE-Meta: U2FsdGVkX1+CPEB08txBy5pTyDq2Y8umH1V84H9CQYwXhUh0PHDL6CcH6qsuofqX5bx7cieZ+3qOUTxtNJhHjSKnwKQvfELUsBvgNQzAhpZS5UN17QlzJS6L+15YghWtaEZaeaH6Od+0mgI2EvhojuV6cvSBcNhqVGMKbR0nsADpvjSdmlot3/52CWLDMl8HrQijq0wZoWuzHXPi+lIZmSG/yQlic1nd6iX+WomlQ0djMqWijx9EkOxT5PChOPn8p4ZiUd02M/B/GlyboyaUUIYFpMMCD2kIDl/ZUyxwQC5RMyXLXJGMqbPtfnv6bJFNIykD2onfii//HI3Q/8WcX3+7IxihVkuCpvx6m/c6FHL/t9BDqyYv6Uoj8kjib7DH1CyYWUG0QT9JuVwNfByp330uYswdeAUf7GSpvgT6LwYhrBxykC+TsxpGIDGD7/TcgCTcEmCaQCXRRmBHG3MxrwItwGacaUp3DUq/Fwljct74A09FKK/LjJr6rjTG/FNvZT28IOziTQEPsQMHbrnUXjE/xaQP9bqFZTVlDQSx+zyEd95wgoPEGQZfGpw6yCGXqoIkfNDfz1MMDfKJi7drhqjXlZlxu5oMrpEadWFZA6Mwjr/rDMzOYRXuBxp7dVDN8bzxIKwl9rpnm2SMmj+w+X/Cu/1LS4QlsVHt+7ytWqTuN7z2hIvLafmcT66Bjfttznt5tftm8yvHN70XO61EnBstHnL/x2i0RTYceVTGHRZ55Ded7XTks3rVb0g3TYrpq3pXsXq5Gp53z3O5FoCx7f7Qf8nC0pKmuUoIFaMSN5LV+aOpj1ADnV6IOfiJjlHe4CNkmAfh9ypJkXbnzFhQsxRHn0tuK6sepF9kVDWZy1Hpwby1MLJxFjrtNxFAFy9oafxqmHIo7vhdsqlqNrs2kSn0vnjdimPYdVba+jxcRL/jeYB5OHxgmo7xULvo6od/mKvu6b+KWsGJyxsED/Z
+ L6sHV2hL
+ b76cCljTpIg1W0VqBC3Z49v9A3DnrU7FCX5g37anDIlB5srOoLnIqt1dUl7iYxxJYR+zs1qtNhHM8+m9Hy04YTDSWP4g/Sef6jLASCCRvmfN2XikU6S6zE1cNer+A3On4LHNDzsWQA/A0bf8Axi3TJwyNf9lwCGTW3N51w3za83dU1STiL2hXYR77iQxf3KJ38cedFTZyHQViT4lO9/16i97NDUjzZkt7brTEwaw7uPZLBZR4/rBMZdSM8+0CkN7ejHhr+Z4R24yPpgkicElDdCFp3H/0eoxO6bAthrVOcUTPTsHY6aeUWs9NyYduqlYeCL2AMAT1YY/mpwmZUXdH0Z5lJ38voQZmmnv6yVpGI0JAGz7Bg3lAyAGOTvXF3u4FELQmRWqfUel4IKoxTIOKguCX8MIgaAag+SKb/OX3C5ru4VzlR/9eSvKRGoTDgnbkC9w0OvbkIaAFcMTWIXsUr6TFOgfNkiUPDjrsQWswRB7JBjFXEYvtG9C6euToFbOsLWsLSjsxCMeUVxsb/+KqM/jXH+9gTF1DDCJ9icMw0WE0NE8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,20 +99,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, Nov 24, 2026 at 07:05:30PM +0800, Muchun Song wrote:
->Whether vmemmap optimization is supported depends on both the configuration
->and struct page having a power-of-two size. Open-coding this condition
->in several places makes the support contract easy to duplicate.
->
->Express this contract once in vmemmap_optimization_supported(). Make the
->existing checks use it.
->
->No functional change intended.
->
->Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->---
 
-LGTM, feel free to add:
+On 11/30/26 8:53 PM, Zhenwen Liang wrote:
+> With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
+> MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
+> huge_zero_folio, ordered only by a control dependency. A reader can see
+> the flag set by another thread of the same mm and still load NULL; the
+> fault then falls back to a normal page. Add mm_flags_test_acquire() and
+> use it for this test; it pairs with the full barrier of
+> mm_flags_test_and_set().
+> 
+> Compile-tested only.
+> 
+> The problem was found, and this patch prepared, with the help of a
+> formal analysis tool we are developing that uses AI assistance; I have
+> reviewed the analysis and the patch.
+> 
+> Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
+> Cc: Lorenzo Stoakes <ljs@kernel.org>
+> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+> ---
 
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
