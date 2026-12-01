@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09988606A327
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 12:04:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6E4B606A68A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 12:06:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVQNovTp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx17+zVm
 Received: by kanga.kvack.org (Postfix)
-	id 0FC326B05B3; Tue,  1 Dec 2026 07:04:09 -0500 (EST)
+	id 680056B05C9; Tue,  1 Dec 2026 07:06:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0AD0D6B05C9; Tue,  1 Dec 2026 07:04:09 -0500 (EST)
+	id 630D26B05CA; Tue,  1 Dec 2026 07:06:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EB7A76B05CA; Tue,  1 Dec 2026 07:04:08 -0500 (EST)
+	id 4F98D6B05CB; Tue,  1 Dec 2026 07:06:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C2FBF6B05B3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:04:08 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 49E0CC0E95
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:04:08 +0000 (UTC)
-X-FDA: 85495280976.28.5BCAE74
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 282176B05C9
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:06:35 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id B542CA0EA2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:06:34 +0000 (UTC)
+X-FDA: 85495287108.20.DE76250
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 6B8B312000C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:04:06 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TVQNovTp;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf28.hostedemail.com (Postfix) with ESMTP id D0DAAC0005
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:06:32 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tx17+zVm;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796126646;
-	b=5awNwAx75afb4dX4eIN0oksDGdKiyRs+yc483n5u3phvLR0+1BtRrHM09F8v774dSHoeMI
-	OQpuKrivr/RmrdsE5Bm7+i0iWumFHjnQfTgiXd09/jAP6vW+G8rgp4p8tdUVj28CaO3HK5
-	N413njLWX94n+ha3q164NJLYh1gaJtM=
+	t=1796126793;
+	b=ULYrqOu7j++8axUSGTybFdi7ol+MKKwn5n6BqB/ORdO/FMDOpI+wspewewHsUvAipT1Myk
+	2a2vmJGv14RFCCFdJPqJ56+H2MHBpRBwjuew9BJLdJTFx4mzTp2gwrYbkIueCpdxlb2fu7
+	7ZvrF7EeI0nLP3My8NBUblbzvP79qNs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796126646;
+	s=arc-20220608; t=1796126793;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yzPR/fiocNkE92MuLr6NBcN/QTeh3EqhJLjLyiMlj5Q=;
-	b=1v/gsdQth6wb4cwAeu9SiQyCkGYHOsKbQiYtpR1aChT5cym8NfzxTY3a1u8zdf2vHUJHOS
-	8dMR7LSTSRk1Lg5JhRgy/bhzt+Mm33zUQyP7Fnfi5MtvfZxCjgRTkWPeDWvC+bI+PU7bNb
-	N9Fbj7LmNm2DV5wEdicUbu9up4L3P2Q=
+	bh=w7EZqfvOIybuJHoQzE+wUhag/yOuKlU8FaNhmE/dxuU=;
+	b=x5uQ5ta0REqczEwgRNeLCa7tQ9iWaKPyZ/HVrw3oAoe7YlyRgqi7ZKxrqZuG+BhA/UhW5z
+	hptpKL1taMm9jwJsPHsziBVhs6ZhWueH9zs0MBZ0M+JOrRV8voSa+BuOhC2mSH+fjupJDu
+	BuATa9mFvDOwqFkNHjPjDaPK81LlHZc=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TVQNovTp;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tx17+zVm;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A26F4436A5;
-	Tue,  1 Dec 2026 12:04:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985131F00898;
-	Tue,  1 Dec 2026 12:03:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id ECD6345368;
+	Tue,  1 Dec 2026 12:06:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255F71F00899;
+	Tue,  1 Dec 2026 12:06:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126645;
-	bh=yzPR/fiocNkE92MuLr6NBcN/QTeh3EqhJLjLyiMlj5Q=;
+	s=k20260515; t=1796126791;
+	bh=w7EZqfvOIybuJHoQzE+wUhag/yOuKlU8FaNhmE/dxuU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TVQNovTpdSfUA+U2/ntjqyOfW8yXS7hRbXCZnuHE21iwva2st5FuVt03bvtRHyyTA
-	 YXEnX2uGEWXRQEXsoBsSpftJB0mU88RpTSeRIXL+msx5AOpS3mTkqg+7QJ3kiEIUkP
-	 2Vg9MSFitDCVcrlikw3qfEFVC+xTrujvKeQu/LnFQ8gD/ZwbaUhru19hzA2tC8EttD
-	 HRN0TSw5OzAwbox/Z4ABJKVYq+eIHTFKMe77hQeaqdwo/ArqOI43WbQu6w/5HpkXI4
-	 GcNNJorGijAoPvduyDOOdFwRXLDCUYoUQbZuarYpeuu7/s3/vaJcQlWUws7OipT+8x
-	 fjMKRDI0sbFIw==
-Message-ID: <5466bb7e-d6d0-4a87-8b3e-e5532117a983@kernel.org>
-Date: Tue, 1 Dec 2026 13:03:49 +0100
+	b=Tx17+zVmT12VmZQzAz2qYGJerX2Q/IsjWzKxZ+dkfHt/LHh/Pq7a7CnZ+dfz6NS9f
+	 KEDjxuLEixLMpMmhRXiFiJTizt+1HePQxDu5bby5qnfk+4ngbck94Zgd1k1ABtnn/Z
+	 qAYG3EGoksqEplwB3K93WS7Cx70qdpoimTWCb+gZdIBVyUY7ULAL+gqRSnkVlsS5jA
+	 ArVzdC2H422h1fX53LQI8Umh78erbwYGzLReJUE0WDhERFLIRy44ZNo4Jm0tM7TIwJ
+	 KpnV3IhDmbinPrIZSA0V40oZcPGeKSoGtePS9/WJ7qqXYUOA+ZOklnKof9q8jbhiwk
+	 7UKHMmd51Y2kQ==
+Message-ID: <ba298ae0-6c91-492a-a230-6d1e127df419@kernel.org>
+Date: Tue, 1 Dec 2026 13:06:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for
- folded page tables
+Subject: Re: [PATCH v3 16/20] mm/pgtable: optimize pmdp_get() and friends for
+ folded pagetable levels
 To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
  Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -98,7 +98,7 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
  linux-openrisc@vger.kernel.org
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-7-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-16-456081a8ed0e@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -145,22 +145,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-7-456081a8ed0e@arm.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-16-456081a8ed0e@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: qdxswy95puuan83q9achuqh1zf7qsrjc
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6B8B312000C
-X-Rspamd-Server: rspam12
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D0DAAC0005
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796126646-59733
-X-HE-Meta: U2FsdGVkX1+LzzAxqTiW+nIJSrL32QsaJm7Kq2V8D4saj3CWihL3hA5Ct+kX/FJAU343r1KDQKU+Aqp++cFVRcqdM/EqS+EDeSG+hzE8QiL1jTba3eNA3lhCvllS4bvNaA0lx+fS8Lgppqn89OGTIUDh3Jpi7tPISmX5/Lk1ibJyzcMRn9BX2pW9AqTiN6CXnJ1nE/0DUaFnrjkBaf20IvkNllLCqUxxMgLR56APRuJGkE5w1AYYuvcqaYOslUA/6ctRA4GDZ7TT0/9ZkGu1g8pmfqf+mu3RExumlsjEVDQKoUXigrmfBacVE0IszQH91zBmkHGUqLspU97fL9rHK12rrP40atSAyo8xmXBtT4T2+K0SIYY23RD3rStqSdmb+SyZXjyfm7dc1gyswdP2thB+fj+gCvjkJzTi9pDBRc6ZxeOphWZMb8P6l0bgYz18OcGEJ3erWQGrtkMm7JIScTxBsGae+unL2/4mgaCLvQoPN92KINTqlWneNMpFcHwCkEZK9WUDYxY/jK8NEQQbfHUosNdzv4G7d7sZvLeYQ0ibkCvjPhTJR4rJLEAkrhikVr3eOYJUvqNZzmMGMS1WExpGFYC6H4h0wlxSlo9y01si83rAlMru9IPPSBxwUMfTiej0MRlITSiJFv89vkVMTynGUEtE2Y1NmMPqYWWrNRjm1FAkUgmXB/O2hvHR06S9OrGu1CWBCdfUBBct1T5L3Wka6s/5J4F+VNayFVZsNjuDFA0tmJQ0BCJVnfMUHEOIS9AOYzV2O1D9GAu1PFZkpVg3DemH+n5kcs0fyXtfhNjWEYf7u9yu+40CrJRTW0CTuzlVR1EmZCTHhnetaINXa3mNInHv8VlXRsFkXwmiq+YcfSLl28h+Y1sdzp9JVueCoNAmT1i7AQsrRusofvkvCtq+TQhDdRBBAWf6jACDfDBz+x+oLFD9l24vcglXiRekODNXaFQkfTVSSS3zK18
- HdtsT7M7
- ZggNO8JmUJYq1s/mbmlOxF3qdykYRSer2GvFiExrR1UCYrRjwN7dOoN8Zn/jIi4k5762dGtadmBM9HeOI9E7Ut3srF4MaU7Rqx0U2sehDl/9GeJ/xLiMLbGAmLd9BaK/+0vNt/bfKq+hIfnwgxCavfEa3uRca4eixcULCCRnheHmkS17Ip57e1tPF6q7ZLocYitBYnKrKp3ZSqid9ifagLWgwVU2/PGcdBiG93zGZbhOjOCFeAiPg0qSxngEmtovc+FkFC0XK1e9AzBPUlr/3089gXxmR18JLsivakHpTlpkIthf+YQN7Ad2Ve68QgZg4/hvDZDBSzKGNZKm5CXrVlvxlrosnC6qIPOInUxKqRAfKwDUWgsFEmY3BfBieax+KO0k59Aj+kH1qO0s7nVOWGWEc8QuYx6Yhj2silSmaml78M1SSEi9mAIdwCXyDsj9M/jRy8q4RYI4taF132L+5d6LoNHgUktNSrWqWn5PxfNt5z256qBQdxcMkLDPpQqRRZqNx8kT+V+eih/qSKne7rXQC7wB6vUOc+XhU4R7HhtOsGFFczbrmEFiFvw==
+X-Stat-Signature: ziygkz7ng1yo1wxfhb14zidu161gu5pz
+X-HE-Tag: 1796126792-397387
+X-HE-Meta: U2FsdGVkX196JJpy4XTSgRqkaQSwJhf5LrKNI2R95DnbWZ2nI9JuKeMYCVYjXZKEPJTXE2103FOTlslHlzdpC4OxWiKh2PZRE5DiEPV//yvZVD+bmUugZWBI5h+TNTAhrmD6EB9frAtG+36Vi5rtscahkE5OHZZmjIeAQwKLSU/8d9rs9jLWJZUtGgWMtjL/A4+qSLSSVCH4D8z1gtnay/XUnG/tdnIwl6Ud8GJ192RTJgFFNHEo5K2IIM9BznkGwHsxVElyxB/3PHdr19cxoqfLHsYXLJ8ZO/MRoc8P+bIZ8c1I/edVGseftpNQ5Zr8Stn/zkfp7XVG1pCM1d7J3WmMWMZxtmW3PXEsl81fnDWkbqccFOhibHPMmYu+KZbJS0B9gMY0ruazbcJeheFYYnyDuqzvPwXjgJWq7VgjWh5qGp29QKuaUNjR0tBQZs7564YU+0+Bj9EkHQ29ywBJHmYKtA47cfSHW6/W0HQ2dNiKDbjc+yDZBYJ5ij7bXY1zg+9jw78XjACqmqymBCIpUgNZ7R8EMOC+ScafbfoZYCOGiqU0GsCQCv2Elj2czYy+BdWJ3iGZGumzBC2qG4MJsK2wnl6EVyrcifxE544xKzNI7GoZSpfiUU7dEuRu3iqOYOnRRRpbZekzEBF12kLoJZ4eL5Ielg3B5CFqCo2WRl0jB44r8fbqL86yDv8ruS//9ohl3i+2yyKtWSus5WCNFU4/JfAJJeVGlvdkzkC0c8lmLTluRqZTIJPCqLKnxSIv9ZIp20liAHJr+fvWjjUZYmFDMbQKPkBTXBg0rxQRr/1AFPQKu+Ry7NhnhKMNhGY1GX/OmNYctMQstuCO8YsLI+LebDZFM2t9ZXYHxnM1fl4UvjZU3t+RZufYg7w2r9J6gGkwRU46LTHeBt8r5HsfwE2qHSsh5jnZ4YFdedea3yJwc4rPirH2eNIkt+tQ4kTgwS9qh5Mw1JKwrYBNsfP
+ yFMWto2j
+ T6APkc8cpbRyilE7+7Jfz707jC/+i7rUKurP79Ug0dq5lQ6P4juX1rnXpdlRdfzlwQ3fJn7ZZv03x0A36BTvyrxUVirmL5B7JgQSTD1adYvx90SZSk+UMFfLbBVomo4eUuW2dWEaGnI8hwb4BmhhD6OtjJ2SH+arpHTIlLeWZCTSfeeY1XNc8DcuEZumY4bWvJRBNEQEqpOX3mmLaVUY5JSG0fZchoCJcI1yIRopzPn6HrqwsO2f7KlyfaRgrsdMbHKvgTYLvv4yu3k4oOyJimIUKuwu5qny5ysUTMxqLNzP4iH2awTb2XdkMae7B09T5YWKTRdlIxvBVcvPx4BBKXwg++4Y0Zz4T1YvDIP9KQgc5Zn+XZ4LDK3rz1AXnoKIp7KCv0lIHH+L58VcIVTvsL/r8VMGx69rhEeWVWVQEckCoMUmwxGLlg2rmE0USf9ndfm3Xanh9HT3zAZmUtNarUlBCHWOquHblem5Q8hDDkjSisW1UvccV45gkf5nhMVdtp3wxqZLA/HH9fn81RNcgSXOldfrXArpfz2NCTMXUo5Wfhr7lcXJg519OPzsrOG88LVpe+JJgK99rJN3h7jPQVoQB0Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -172,33 +172,98 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 11/30/26 18:18, Yeoreum Yun wrote:
 > From: "David Hildenbrand (Arm)" <david@kernel.org>
 > 
-> Define (pgd|p4d|pud)_leaf(), hard-coding it to "false". Note
-> that it's missed to define pud_leaf() before, allowing architectures to
-> unknowingly overwrite it.
+> Using pmdp_get() and friends in common code on a kernel config with
+> folded page tables is suboptimal: they default to a READ_ONCE(), forcing
+> the compiler to actually read that value even though it will not actually
+> be used afterwards.
 > 
-> Still use static inline functions (type checking), and while at it, just
-> use "bool" as a return value.
+> This was recently reported by Christophe Leroy [1] and block conversion
+> of more common code to pmdp_get() and friends.
+> 
+> (using pgdp_get() as one example)
+> 
+> Most of the code ignores the result from pgdp_get() on configs with
+> folded page tables entirely, as it's hardcoded:
+> 
+>         pgd_present()==1 && pgd_leaf()==false
+> 
+> Common code will just treat it as a "this is a page table" and call
+> p4d_offset() or p4d_offset_lockless() for the next lower level, where
+> the obtained pgdp_get() result is ignored entirely.
+> 
+> So, return a dummy value and avoid any memory reads.
+> 
+> There is a catch, though:
+> 
+> 1) If code calls pgd_val() and somehow relies on the data, it would now
+>    see dummy values. The code really must be aware of folded page table
+>    levels. Fortunately, code usually ignores pgd_val() completely for
+>    page tables (with ptdump being one exception when calculating
+>    effective permissions). it's checked + fixed the x86 ptdump mechanism.
+> 
+> 2) If code passes the pgd_t to a function that would work on the result,
+>    it would now see dummy values. The only concern is really passing
+>    the pgd_t on the stack as a pointer to p4d_offset(). Most code that
+>    would do that, should actually use p4d_offset_lockless(), which
+>    handles this properly. it's checked + fixed problematic instances.
+> 
+> 3) Calling set_pgd() / pgd_page() / pgd_page_vaddr() with a pgd_t obtained through
+>    pgdp_get(). There was once such case in riscv code with set_pgd(), which
+>    is fixed.
+> 
+> As an example, this is the generated code for perf_get_page_size() with
+> PGTABLE_LEVELS=3 on arm64:
+> 
+> Before:
+> 00000000000052a0 <perf_get_page_size>:
+>     ...
+>     52dc: d53b4234      mrs     x20, DAIF
+>     52e0: d50343df      msr     DAIFSet, #0x3
+>     ...
+>     52fc: d35e9a69      ubfx    x9, x19, #30, #9        /* pud_offset_lockless() */
+>     5300: f9403508      ldr     x8, [x8, #0x68]
+>     5304: f869790a      ldr     x10, [x8, x9, lsl #3]   /* pudp_get() */
+>     5308: f90007ea      str     x10, [sp, #0x8]
+>     530c: f8697908      ldr     x8, [x8, x9, lsl #3]    /* pudp_get() */
+>     ...
+>     5360: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
+>     5364: 92746908      and     x8, x8, #0x7ffffff000
+>     5368: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
+>     ...
+>     5394: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
+> 
+> After:
+> 0000000000052a0 <perf_get_page_size>:
+>     ...
+>     52dc: d53b4234      mrs     x20, DAIF
+>     52e0: d50343df      msr     DAIFSet, #0x3
+>     ...                                                 /* no pud_offset_lockless() and pudp_get() */
+>     5318: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
+>     531c: 92746908      and     x8, x8, #0x7ffffff000
+>     5320: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
+>     ...
+>     5334: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
+> 
+> [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
 > 
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  include/asm-generic/pgtable-nop4d.h | 3 +++
->  include/asm-generic/pgtable-nopmd.h | 3 ++-
->  include/asm-generic/pgtable-nopud.h | 3 +++
->  3 files changed, 8 insertions(+), 1 deletion(-)
+>  include/asm-generic/pgtable-nop4d.h | 8 ++++++++
+>  include/asm-generic/pgtable-nopmd.h | 8 ++++++++
+>  include/asm-generic/pgtable-nopud.h | 8 ++++++++
+>  3 files changed, 24 insertions(+)
 > 
 > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> index 9a912545a7b92..019c3f074b771 100644
+> index 019c3f074b771..acd62ee233536 100644
 > --- a/include/asm-generic/pgtable-nop4d.h
 > +++ b/include/asm-generic/pgtable-nop4d.h
-> @@ -22,6 +22,9 @@ static inline int pgd_none(pgd_t pgd)		{ return 0; }
->  static inline int pgd_bad(pgd_t pgd)		{ return 0; }
->  static inline int pgd_present(pgd_t pgd)	{ return 1; }
->  static inline void pgd_clear(pgd_t *pgd)	{ }
-> +static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
-> +#define pgd_leaf pgd_leaf
-> +#define p4d_ERROR(p4d)				(pgd_ERROR((p4d).pgd))
+> @@ -34,6 +34,14 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
+>   */
+>  #define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
+>  
+> +static inline pgd_t pgdp_get(pgd_t *pgdp)
 
-I think p4d_ERROR etc is gone now, so we should drop all of them in this patch.
+I think we should pass const pointers now for all 3 variants.
 
 -- 
 Cheers,
