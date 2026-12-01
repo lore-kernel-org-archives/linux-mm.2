@@ -1,72 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FD91606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E46DA606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 11:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROjVffm3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOpuxc0L
 Received: by kanga.kvack.org (Postfix)
-	id 9B6236B05BA; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
+	id BE7796B05B5; Tue,  1 Dec 2026 06:03:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 98C836B05BB; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
+	id B987C6B05B6; Tue,  1 Dec 2026 06:03:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8A3366B05BC; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
+	id A5FCB6B05B8; Tue,  1 Dec 2026 06:03:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A9FF6B05BA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id F3202A8BB7
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:56:44 +0000 (UTC)
-X-FDA: 85495111128.12.3FBB852
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 1A821180006
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:56:42 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ROjVffm3;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 6DFCC6B05B5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:03:33 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C7F2A120E18
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:03:32 +0000 (UTC)
+X-FDA: 85495128264.03.CE43BA3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 0C5FA40010
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:03:30 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cOpuxc0L;
+	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796122603;
-	b=UZH6wNtfIjHUdjzBHrLLuzbYcWoKMmKPE7ZM74F4A2kfwnj57aDjUnAu/JSX9dHGDzVywJ
-	UWPbsUJzgMvlZh32Vuxvx5ouRgJmYLcmKfpRRQV/jV20PUXt2vF3zXW4UvwnuLwCjQh2DQ
-	z4wCvTFximiMz1BOmnybLzfLH/1X/Lo=
+	t=1796123011;
+	b=aRvltjSQnCIC0/dRycHnvctjhH08RVyGjpN97nSdcbOJSvcwViMM5eYwKdQVyTMlZRnffC
+	bQLqbyLtlKP7Kd9t7g1AlkPequ2/Bn3jC9Pnx3nFMleffdNKlnSZRUX3iSS13O/N4ESezY
+	MZJJOJUKKkL/1QDxVtwyFIVmm6tblV0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796122603;
+	s=arc-20220608; t=1796123011;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uqfqKpqGvs8/vYkD9Xwz1+N+jon4URkWR6HmU+u2oco=;
-	b=Pu3OuP8JDLoBI0/FknSEThuRSit3B3yfj0G8PlfVMM9yPVKVu7SgBew1FWObcmJfXt22Be
-	1ne8TLJYqF6zrcVqVJntodeTV0zim2KmugPqlO4NF+K0lWzJqTainAH4ELBX4puEp2LSSx
-	zgaDUogz75MaV80mHuF37dl4bZRE/9s=
+	bh=BoQGjkskiBnnfpzvqPfu8CQQxmDT+kOGakS2OHAKMeg=;
+	b=61dEOfFZ7vYrxU7NEK5NPVc/zpR2GXUeMbXYVsJin3z6f87t6RZsohhLZhq6tnBFqmb2hL
+	OfU1smPBboBRcI/7F5U5qVJrPKk9EiBljOCn7+A9Sg7NGoVO9eXeMSSbTW9wqrLeqna5d5
+	gjYHfj7sC/k5FuVTwWDYvf/CzRJQMjk=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ROjVffm3;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cOpuxc0L;
+	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 37EA241195;
-	Tue,  1 Dec 2026 10:56:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FD51F00899;
-	Tue,  1 Dec 2026 10:56:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 88B7B61D8B;
+	Tue,  1 Dec 2026 11:03:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643651F00897;
+	Tue,  1 Dec 2026 11:03:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122602;
-	bh=uqfqKpqGvs8/vYkD9Xwz1+N+jon4URkWR6HmU+u2oco=;
+	s=k20260515; t=1796123010;
+	bh=BoQGjkskiBnnfpzvqPfu8CQQxmDT+kOGakS2OHAKMeg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ROjVffm3hXD/EjcxcfWOL+hbNgsH1nrDgc/F/pIxdlHW905Y1ovvlRsop6yr5TDa4
-	 b3Svc5ltIQ+QsqrWavDftC0PDC99uetbwcu9OuosvJEyQ5C2Iau5TVF5WJ2wsO1487
-	 2qT5QLtoN/xFTwj/x8fWsHl7armvEC6Evlo0yqhIQNHTYaGbGod5W31kwm8RnjgATP
-	 Pl3IUvs3bf4lbrH1oJGufcreE5+yMgDm7xrwFsBQnp1nLh0d1AAx1otFkx8UTXGmDN
-	 COfZ/UFJqEha+dem+/RE/oiqoCmCink9G+8tthd/FGOT0rK1qhhC02zRoMyCHpA2fT
-	 ZaoowwarWtyhw==
-Message-ID: <ee44e782-5d63-4d62-b0cc-c6c6c365bfa7@kernel.org>
-Date: Tue, 1 Dec 2026 11:56:30 +0100
+	b=cOpuxc0LSsIP3MDgJ+yZk8rqDtBlAehv2J2U7HaeGd/tpR+6eOrnHue/r5QxNFV3k
+	 6FY0UDpTSDph+8wlgkt09V0xeG7H+M2F2Btuoyz5BaAvUAFe4o7Zi3n0F4wpqJcS33
+	 RDhRxbm4nrrZVyTXgQAcfD28CvFVXdqUIMn+tFcJKI0AIFLh6esYTN3xhoobgMaJJi
+	 yh58px1aiID82O1KDd3bMryQjZ8JreR7pJ/nTLAYqo9GsGa7FsKuhoH11UEql2l3j4
+	 9HT0bKdb2XNxg2dgfvL7GUBVhHwkEHd9TCl1MV+172LuYLwmVQfVpPc280OC31k3Nl
+	 8PL7lG2Ew38QA==
+Message-ID: <d9be1276-f380-4413-a27c-076072d2b2f7@kernel.org>
+Date: Tue, 1 Dec 2026 12:03:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] mm/rmap: factor out migration PTE construction
+Subject: Re: [PATCH v3 2/3] mm/rmap: split try_to_migrate_hugetlb_one() out of
+ try_to_migrate_one()
 To: Shivank Garg <shivankg@amd.com>, Andrew Morton
  <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
  Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>,
@@ -86,7 +87,7 @@ Cc: Karim Manaouil <kmanaouil.dev@gmail.com>,
  Usama Arif <usama.arif@linux.dev>, Miaohe Lin <linmiaohe@huawei.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org
 References: <20261126-migrate-rmap-batch-v3-0-4112998fb472@amd.com>
- <20261126-migrate-rmap-batch-v3-1-4112998fb472@amd.com>
+ <20261126-migrate-rmap-batch-v3-2-4112998fb472@amd.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -133,21 +134,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261126-migrate-rmap-batch-v3-1-4112998fb472@amd.com>
+In-Reply-To: <20261126-migrate-rmap-batch-v3-2-4112998fb472@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: tr15dgcnmejqhndebhaq4nf5jdgojoij
-X-Rspamd-Queue-Id: 1A821180006
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-HE-Tag: 1796122602-318858
-X-HE-Meta: U2FsdGVkX19QGuDK6c1FlMBzBMhJf/yFF+2SAu7okQu3mvDhWxp3vS4QFu3fJ4WULpQ4Knsh79z1Ji/rRVcRr8V8VLHffFS9paXGYb1x81DzswcS+SzFYlzG+ww1inHQDST1/MD7Uhs/nmkvuxYssZTg2P05n+k8JOzxyIqyBVvLbIlgS6DQqcwFlDajXWFqZ0oO6odXC7fsP/b21kSTSqSi98I9oPOoVKeueKyVP4XtDsp2eKpu2u7zK4XDk2+t+g8GuMsUUzFrXVPs9OJ28DFZal33aM2rd+emM3uk4eTWHsTw09BFHULbZ/79duWmbsST9Z2gIZVw+KyjUt2b5jPc1j8RNUUHBSML+Nlo6o6WIK7TmemH4fhRt3w+JW8hP0OQ/gd/au49OhSZC8F9bFcE7CPYNY5IrhOtXuE1ZSoerh8s8VFhPs3slns6xH72JU26cAZh/PGOh+WRIGFVdLV5A/1KhWLMZIURhJFahalrEO6sd4HIMo/NixNbqxxsOa/LzSVCNizrNba7Q4C0/AvvU3JSFXZSBaIz9aIULUrSXACOn+VfQKN057cw/Y394ft+z7rN3NpimYJB+hOrxVnn6Etbq619BsfouNaJxO7miiZhArFueUytZndTnM6K3OpCU4rn8mNCFMekYzaGUiosiJ4hi2rjaA6hTJ+0HOFSzu6MvljAQbm2qb5z23hkyghUQK+/WOt2TbTmUxxEqHkTKxB2RFIYQGSFzT7yiU+G5Skth2XvW9uPGuESHnKUm4bbyH7BaCwNI1FRTCR45ET5sgF8Ju2EabG+sl372WsBnTdFfdbbxocs/yC5LqNrFclIZWkH+T/05ArYKSm/nghmYeTxZun9AZL70tsOXghPri1zjTpBLu7+2xbdHVKVpXvyd/0vuqMQnsqmpLCI/MXSUrDC+0NIla4JffH4f0Ijq/M/89ZbuUR0z1gJyVm2sexNmGRQgk4Hqd68O++
- /snGmTnD
- 3lGPNaYHt5Blqu7oa5EUxjCHnArdBCbNwyWoChutDCyCqrq8lLv88W1Gf/wT5ocrAJxPTjsJ+5A3xQu0+TtjIXptwfiHFxFwzzdwu6Z0lDa54HcTLBeNxJm9VeO1F2n8H40P/RVRbI1cGcxrqiqEoay+8D0ET6QDjJgvOqbQkwRzJfwiwrBBTpFTkqBYodMdKLIo1X1GRMXFMEt4YO3tfGQK5a061rAGhNmTxiFp6UBpKmAziWSXOuhwIenYjh9buWwahGizGQzF2HKwSNFFeZYc71Y4osAZ/Y5mMcboI9NfFPY+qhg/RlM4lHHucZRZRZnSDNgDi18/7xFtd15fZIqa5Y8nP9fxLa+IHumwyXN/YaNp//S8dMN794oO8xKLa4hI1ZVXUKNSiJcThP08T/mnQ0tC/w/Ra8f0NiQ8im2dzOpA01ZsKAGayHwopDgwEXkZfYtRF0bLoTMsRboEoVN1Q1NpP979O2D5VLsY43EBHKhIBSdY0nQLNAPP+190R+I1Tz2+w5gAhofg+Kcp6HOLfD6ejdeHafTyHRUmTVy0A7f7JaCwnRQCQhUAwbLyGPZFbRAvXu6Zhz0nrbwLLcHhPk7/I3HzDlYhK
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 0C5FA40010
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Stat-Signature: aoki3m85y9gpxz1eigxeuwfgf8u19z31
+X-HE-Tag: 1796123010-477939
+X-HE-Meta: U2FsdGVkX19GB6A5ee0WOuN3wgtjqQ/63dQcBgNazL/IqeR8uYJ9tfN4mBjpGpib5Kyi1B2HH+AQetUgh0+Y235uBg0gD+B4eJbhcc9ZbrV1WrNOQZQ04rPUhoJEAOWCICd0sJ4eWD8fbupCtCRUlIGwWADbcGp0AlXvXKn5WYpHoq1DsrcOj+87nq4X3VVx+41bqpjGIEZ5ZVZQBX+k96KFi3QR8FPHqlmswLzce9DF4mZoP6xgDsd2XLwYLajNE54E+0r1rqdVXhRYST2JGqagyMMiSqLXU6m9meji5/Pvqd32VzaqlzsRJ/7Oer3gi6ZNgvYg2KYCaN8jMIA2XQArMT30C+O3El17V/bkP4UrU9QLPzNDpCiUTsHqpLYsWS73H8aSjyiiWgZjE+bdlKnJpnJKqFZlA+AGJv2rw8dGq0PcKQUPwZckJHmqC0MtHkXpiCsU4nkzC2aZ9GuVIkm/xgOHyzMRrLGZwV8JjXw6vOKbIMg+by5i/7QuIzU7krTHLriIgu8qn+MI/TJxwrnwkEaOLu2yXZiyzyEvC+A2a85sFOauX4XBYaIsuMWpUNAKxvdmi2x4fAs4LZttWS2xm+G18gHqNnnSIEdAHanQ5ANYpn42bG0/8B/b0VC6sPDB8mQEeai7XfkhReQqlEIBKPLnj82KlRiWeJdN0TyJO7gFhlIw2JTEkdGyLKXEfonXhDvJbzDjntO7hHcTm3QtywQf/oJajWOKwqm1lwe6xSpUQkxwHhzQefFwb1c4oSU8yXebbMzD5LnX9fLFKRGxJ77ZYx527pOWrEA/snR7XcrytA81/IdodGbQBNrUFFaMfNDlfTuZg2OXO1yAt+gpPkGXvi53OvROXUZmc5hFjjo60twYaTmuPLobGnwMlisMDl0H1NTKUPTHV3+bY3VsPCVvFoNN8VOpLHz2OodDrmqf4Ze6n/a/jZFKBUy54zjes6iUfAEsHSUVq+v
+ BxpMCqOz
+ 5Yo7X0tdGcXrJFgZdN7b8idjB7Nq9zpYZ2RcR9NbtLtTnE+vlirE4rt+lPirc/qfE/LNgu+3KM7rjnZvkDIAv6p4rPJoBGeKwq3AN3ExTvHvmOYZNnxZsyAcjw04XKtxqYQZoyCtV32+u4rSfyImszXAWVUHoQ7vs5xLHu7HgoiplsKn6gSCwWTtll2nayarHSwSPRKn3YxJsmQzN/gM0G6GSuqeAQ2qNoBMdJwGLrmb06ItTMz9hd04sTb4RkFUP+79buQs6tS1N39AVLfo5LLoxoPQtubYyrPlrXTtzXLgR8szdvn5vuQpO70UqttWKPRYnnzlKHjaRC3/2NfvfNL4NiEzJ4sl9K+eOja56WfK9FGuPuBQY7n3OiV8ObBOjFA21I7zUgMiXoyvlA93xwb6fS4TpQfyOIu8u1sK1ktwAVXZC6Z7SIYS5XN35pqeDEAAxAcnzg7LbE01OaMEJ5+o1wSZN7G95WkdiS6ZY7svSMnelRuyJjZvnT1tpgGkc6Reuqsel0exHOGZvjVeINX+3yVtzAd6Vx39jcN7fv+Q7CS97hox8uQeSH+dVtuqsIbhUhbjxGpyiSfbc4tr87hgRytrtl3bSKI+QjwuAG83xSkh0MxJTHeLskqfQMyGV8Btz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -157,18 +159,89 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/26/26 10:53, Shivank Garg wrote:
-> try_to_migrate_one() constructs the migration PTE that replaces a
-> present PTE or non-present swap PTE.
+> try_to_migrate_one() interleaves hugetlb special handling through the
+> regular PTE/PMD migration path with folio_test_hugetlb() checks
+> scattered across the walk. Simplify this by moving hugetlb handling
+> into its own rmap_one callback, try_to_migrate_hugetlb_one().
 > 
-> Factor it into make_migration_pte() which can be shared when the
-> hugetlb migration path is separated.
-> 
-> No functional change intended.
+> Few minor changes:
+> - Since hugetlb uses separate counters, update_hiwater_rss() is not
+> needed for hugetlb path. Also, use huge_pte_dirty instead of pte_dirty
+> - No PVMW_SYNC flag is needed for hugetlb
+> - hugetlb folio has single mapping per VMA, so no loop is needed.
+> - Convert VM_BUG_ON to VM_WARN_ON_ONCE and not use irrelevant WARN check.
 > 
 > Signed-off-by: Shivank Garg <shivankg@amd.com>
 > ---
+>  mm/rmap.c | 251 +++++++++++++++++++++++++++++++++++---------------------------
+>  1 file changed, 144 insertions(+), 107 deletions(-)
+> 
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 304581856d67..fe87df06fa06 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2553,6 +2553,138 @@ static pte_t make_migration_pte(struct page *page, pte_t pteval,
+>  	return swp_pte;
+>  }
+>  
+> +/*
+> + * Replace the hugetlb page table mapping for folio with migration entries.
+> + *
+> + * @arg: enum ttu_flags will be passed to this argument.
+> + */
+> +static bool try_to_migrate_hugetlb_one(struct folio *folio,
+> +		struct vm_area_struct *vma, unsigned long address, void *arg)
+> +{
+> +	const unsigned long hsz = huge_page_size(hstate_vma(vma));
+> +	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, address, 0);
+> +	enum ttu_flags flags = (enum ttu_flags)(long)arg;
+> +	bool anon_exclusive, writable, ret = true;
+> +	bool anon = folio_test_anon(folio);
+> +	struct mm_struct *mm = vma->vm_mm;
+> +	struct mmu_notifier_range range;
+> +	unsigned long pfn;
+> +	struct page *page;
+> +	pte_t pteval;
+> +
+> +	range.end = vma_address_end(&pvmw);
+> +	mmu_notifier_range_init(&range, MMU_NOTIFY_CLEAR, 0, vma->vm_mm,
+> +				address, range.end);
+> +	/* If sharing is possible, start and end will be adjusted accordingly. */
+> +	adjust_range_if_pmd_sharing_possible(vma, &range.start, &range.end);
+> +	mmu_notifier_invalidate_range_start(&range);
+> +
+> +	/* There is only a single mapping in a VMA. */
+> +	if (!page_vma_mapped_walk(&pvmw))
+> +		goto range_end;
+> +
+> +	address = pvmw.address;
+> +	pteval = huge_ptep_get(mm, address, pvmw.pte);
+> +	if (likely(pte_present(pteval)))
+> +		pfn = pte_pfn(pteval);
+> +	else
+> +		pfn = softleaf_to_pfn(softleaf_from_pte(pteval));
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Do we have such a case for hugetlb?
+
+
+> +
+> +	page = folio_page(folio, pfn - folio_pfn(folio));
+
+How can we ever not be at the head page.
+
+
+Likely, most of this sould be very similar to what we have in
+try_to_unmap_poisoned_hugetlb_one().
+
+
+Which raises the question if we can unify some stuff there instead? It's *a lot*
+of code duplication.
+
+Just need to teach try_to_unmap_poisoned_hugetlb_one() to insert migration
+entries when asked.
+
+Sounds reasonable?
+
 
 -- 
 Cheers,
