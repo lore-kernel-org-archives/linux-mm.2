@@ -1,163 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2DC1606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:58:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43FAC606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Smkw01bX
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=d2QEm2hV
 Received: by kanga.kvack.org (Postfix)
-	id 70B4A6B05B5; Tue,  1 Dec 2026 04:58:50 -0500 (EST)
+	id 8BA096B05B8; Tue,  1 Dec 2026 04:58:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6BC5E6B05B6; Tue,  1 Dec 2026 04:58:50 -0500 (EST)
+	id 8915B6B05BA; Tue,  1 Dec 2026 04:58:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5D28C6B05B7; Tue,  1 Dec 2026 04:58:50 -0500 (EST)
+	id 7AA006B05B8; Tue,  1 Dec 2026 04:58:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2EF286B05B5
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:58:50 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B4352160DDD
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:49 +0000 (UTC)
-X-FDA: 85494965178.03.EDF72BB
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id E300312000A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:47 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Smkw01bX;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id EE05F6B05B8
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:58:56 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8710E1C360A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:56 +0000 (UTC)
+X-FDA: 85494965472.14.47726BE
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 62E1E40006
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:54 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=d2QEm2hV;
+	spf=pass (imf04.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119128;
-	b=nV83qRYcrZwJHHL3BLoRRo/mBF1Nfr9uRJNVyftjmRdBeVAcIyIAmDyiqRiikpdXHv4BdP
-	pkF12VbhSC35CEpmoxRkp1pPgVN/8vQqh43gs7uobgu7gIQnUCim5AhpyPI+HrzbpUwu8n
-	iY7qJPKojE/7LBcUSKv6NpiSRqcH8ZU=
+	t=1796119134;
+	b=pi+smuctNh0OyfBZtzGYCtB83kgiVeW6EnnIC4vhvZwJhbzuN0cJ9gVIom7hon1YP6QOpP
+	uiy5xRIYGmBEiIcKSoP5Zkyd2nJtPpO1TF0qLAToiA3lYssoMrmUpTMQCxTpUEqfS14EC9
+	+fh5oMs+wGrxyMVWRSiZX1PC3AX/dho=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119128;
+	s=arc-20220608; t=1796119134;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
-	b=k30EdIQcXBPIXM4JXRfMtex8XH+D6MI7rpjV2To8DfvxKmXQ/1caeEqqyx+gJaK7wXO4c+
-	+7QHCujWabfEiENR16UaikupPEmNc7kSh6uOK5xJjqeNVOKv4D/ENXsYlhgCiFbPDhuSsl
-	z85Pa9efwKt0gTRg1XPECVg9xesP2MY=
+	bh=btNwBTrZEsLaxJ2flPsfVd0l0esPjenN/yVV0DCJg50=;
+	b=MG0quZXwvZNdgAQsYZUHt+3DSUKfEIIpf807FQBerMMbNcR4pN04HKBrXnO8Uh4Tc2xd2W
+	vG7OzOeLWgHQ3ITKc1NFPR3E5p/DOMM2TVT9lgTJF+6dLJq/wRyQJzAkDNhrpxj0eK1BMA
+	7rzwUCnHLtr9u4U6QNL/Ujio2tY+47A=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Smkw01bX;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 420A440841;
-	Tue,  1 Dec 2026 09:58:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A088D1F00898;
-	Tue,  1 Dec 2026 09:58:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119127;
-	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Smkw01bXhYePlhHbdJl1sWxTLdVxt9hfqhnRW7YI9pRgEvrODEXFk8ds3gZJZRAf0
-	 UMctkjKisTyt2N8qgxKjeqc3d1GcvZI2NAqKpdNXqlLnhi2xIwY4dKlN1yhoG8mE2z
-	 FlL78pW9xGegpBQtexKZHz0UfJokRU3uCP8kbIdft3IK73U4zTlV4jkuwArxJ05YmD
-	 D5aMUSlKEOyzz9w30ZRyLMd69M7sc/9G2qpUK85m3FQj8mCLIyg2Y4fBMBjZaA3Lg4
-	 +0dNfDcFaRc/+YVjPWEmAf37HgEvpZ3mkvG/UWSVS6vh3tLjNIZm2l4ck/fA67MvfU
-	 jXLiPZQLC5ltw==
-Message-ID: <cc018f1d-bc61-4b25-84a0-7b2d2386135f@kernel.org>
-Date: Tue, 1 Dec 2026 10:58:20 +0100
+	imf04.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=d2QEm2hV;
+	spf=pass (imf04.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0414c1062so68897515ad.2
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 01:58:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796119133; x=1796723933; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=btNwBTrZEsLaxJ2flPsfVd0l0esPjenN/yVV0DCJg50=;
+        b=d2QEm2hV/YYwk27jCGkSA8mZD2Rnnl73wiQ3plE0AVSQXYp8bbzLKHP6S8/yDDVdVG
+         e6Muic8Qb0cDfoXstwEx0lUpVSa99ZhhgoX1hkgIYqvI0kcs/z/04ynGZSHZSQpxByae
+         qRO0O4Fwp+HfB1THo9KisJYy6txdxrp38Ygjf9h0cZ3n1KTVa3Y4X9YYZibU89wU+4Ta
+         e2J9j4PEfaPYLrxm2ZwWkjNda+fpkSf8zS7rieKeqUjfYv6vJDPsg+/b3Ix545xVu7OC
+         qZCRYl18FU7qaeXlEonGZK/vuUB4AtKvQ2LMk6tg2zdv6RgR0EYgzdU4WkM2tiLHK+qb
+         H2xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796119133; x=1796723933;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=btNwBTrZEsLaxJ2flPsfVd0l0esPjenN/yVV0DCJg50=;
+        b=PzXDOU4t9cCj77lzqvoEXT6XXyS443jB09lj9CYILjENQvM02kXX230uDMgKxgUjOK
+         ccgsupxgPn0SPkQCOMOAMwCDjfh5TJprZsEfNDcv+2Y7twMCqiMqDFeidff2ugVuOKR4
+         1xA6hnYM8NVEMeAJMyNyi03KmqlxbkhPxwqq6S/0CVp8kUwKB20F2bjUzAvFDb9cM9xY
+         iYY/mGQuFe0gzIGCj7MFmN+jdfMTsNAlUpV7rW2QNsRX5iEOfRTp85XM8bVLRMm+hZmm
+         AZjyAtUMJC+YTIUmG+eV3hvwplSADx2e7tXY3CB6s0+R4Fwf1/xCWqAqjwxwg3mSgtgX
+         hcaA==
+X-Forwarded-Encrypted: i=1; AL+hErHXCEKi2fDUqZ37IPko5LFRBPGNr8evUoLjRzMH6cwYKGCAHxhjh0stAnIu1qO3LNyrbSLAk6lWUQ==@kvack.org
+X-Gm-Message-State: APuU4Z8h0ZWnBM42a5MtpwiBP8zKJvymp38MfvplNs/NzVdKLtdZEOor
+	vLnpPRsqZtUFXPJ9s8r6u2TvTFJ1vHEVAQe9AK46S+jbYwQih56pl6sREaE3yoAxmcc=
+X-Gm-Gg: AZFdTZc8cDYbJYW5gqn8b8bZz19t35LLpGoLSZSe+RJF/XY5hXmze99KonGTlzzuSHU
+	hGtKYsUdGjPBryACfX87VLTnb3O2k1H41I7RztiBhzRHF0EqV5+8lYZaz1k8vNEkHrpLGw4qqLZ
+	fROfBo0zoZAkB2qZnKcUzEvYpdPl1bBhv27A6f/DXgr7qKAxfRfXBhOWrFO41lg0OPzt9nDcBuO
+	fb5GE6cJRXuWgdZRLD72y4irLQe0NDtvm9UITjgyFaaukw80TwypxZyy1C0BtoZCWQx/F7iGMWu
+	IU2CWEu9nYwReRPtThJPLrrx7EVy2rw7bT9/e11dfvFm9mDacvnm2J2ZAaOe7dyeU2IjB5xZoqF
+	bJbHXIw1aYtkaMk4g+utzlsMFSFIyia+tPO/Jkgz8ul38a/mHXqbtoCCTFIci6r9kkAYHcncnJv
+	22DEjZA+tJ5cODor5IbAVZ0zF7WUdOKgFTKLkaTQquvElnELssZ0bLpDeAdM/TbGrAEOoGNLZ0V
+	1//Z0GK7cHyCtpXfkFzvdsM9GAM3NO2BzEcyRJOXYJj2ogffp4duHKpQXlCR0ag08ihO5CDP63x
+	E+7UJ6qhx//72vKpjwwC1R0NQQDtPDJ+Oot9NpPVLbOSvOMOTA==
+X-Received: by 2002:a17:902:f545:b0:2f0:585b:8d8e with SMTP id d9443c01a7336-2f0585b8e12mr348458235ad.60.1796119132973;
+        Tue, 01 Dec 2026 01:58:52 -0800 (PST)
+Received: from n232-176-004.byted.org ([36.110.163.97])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120016sm181481135ad.58.2026.12.01.01.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:58:52 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Oscar Salvador <osalvador@suse.de>,
+	Mike Rapoport <rppt@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH v2 1/6] mm/hugetlb_vmemmap: remove the vmemmap savings boot message
+Date: Tue,  1 Dec 2026 17:58:35 +0800
+Message-ID: <20261201095840.3034368-2-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261201095840.3034368-1-songmuchun@bytedance.com>
+References: <20261201095840.3034368-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/11] ACPI: NUMA: switch acpi_map_pxm_to_node to runtime
- nodemask length
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
- <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-8-ynorov@nvidia.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261127230128.111933-8-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: E300312000A
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 62E1E40006
+X-Stat-Signature: f4q817twyfihdbn73ej357ypms36467g
 X-Rspam-User:
-X-Stat-Signature: r1w6z91buuctsy796xkegkd5aho47c1w
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796119127-626758
-X-HE-Meta: U2FsdGVkX1+urybTEa65aQ3NlD6OH6vNXTZNNWOeQ622d9yAYI9MQ+tEZ7NoYZP02tSSeP/uwYHOidkmmkIjfToJGjJWQ++t0lvB1m2sC4vX7oCfwXiCULa5IbESeS87O9daB+sOMDzjWnuq+QhC5FXZSPi7CyR9nsi7YWd7hyPRe0wLVdBu+oSON1pFCuwq2RYSRBF1Aer0g+We/DCrYfJUMZYEFpn4IX2yifkfRpNYveYHQc09iEYrOqj07QKOT6A85ZWAQt9AWqgOXW5r0nhlbGGpuUnxemJ8rkDTDweuQr9443j+oU4lDrVLpKFeO1Q3ZvuiWCQWd+zS+Vk5fDTK5aa/cNrAXHotWwcorsQ9cUXTm1B0SbXMmqyMBUFCLJi62CtuHCsrNFDuX+MWYcMiA46GOLIUeH8Oqzz5CeTXaX7exXzfmguWA3ZWFCwhWMB4CjGhr9wIskxW/BO+/7E6b6lDWBdqhlAv8z8kf1vpQYU/eK3r7sR0gF8hyB1684pDQH0T335Mk2y85b+qmsFy8+Rgan8yqDu20ve7PcidD5IDk+8IgmmW9acFwsLU0YPzYS4JI/JlCneVRutNPVYliv6IG+1uoHyYpY4yVbdOtf2DRcXKd0zgRlocn9uJ7IG9wC3+FSjUM4ZaOEwuwKjAPrAT4S9A6+z1QivGJzlQIOrsNbBlI+p0f0ySYkFHvEAKmFs+kwqUkqb19l18XjtvDSUS+nQumqvvIaEVomjtWgmpaLumNdihWGvXkIuvPtyxRUg2gr/Yd7LTzYI1whp8qRHKWbums1/qNJCF+OymKRj+FN/ZtmSnSdNYQaVWwySOy1aboRl0Q4Q03uZ+/EaMyC00DYEb5Z3uJMNWLkN8BQJSqY4On2aSphpFySHkH28PK6YkRk3ivFd134nygSPXR8qC5jQtSlkjEL4qp/P+x5dvRz2/7kZ9TIIb5Ch3gFfUYd5HXeckxkC0dMZ
- JKOOgssS
- Q05WKDg47OCMBop1dyRweA8iHKwWRDAQcEhuy/lGo7jftnlFDCcyy7F4F8jcWNvI8ONgA+mI9Phm2hAxtpq1sRKcUCmx2yw9yxmfr+H6UyOj2GAPJQHZBLBx1qXwtzTooeLUAEUoPcl5H/Frfxmc2P5ZPG+tGooIxSWcKfIfovE4kRmsLr9S3UTqe+KRqXrkzBqLjZly7wWL/oTyr35zzSIEuM+MCu6sBhx4DQ0L7LcYUFM7PDNLItyiumbaYfQ0glrbKu5SrzqdUbmwKlKmDA3QBKEmXnA1OrTwPcpVLwgtO5Al8E0mODVWlq1NdZX+Lw4HHs5iyPjdBgepwmewk+cRqIV9+hguRcVUuI7JyOM0IYlItuVX+muphNXKhMiSOPs1VMUmWP7Vn/zrnr9N3vsfqTDBUIxO3g+AjytUE1CKdIJTTglAsG278t4NCnacP83djNgVqUcN/17QpdecXaMz3bGKRbj2RcQEY1mxVoIvdDKPftmCYf5qNLFebJV0WSc7duX3A6ZPGcEBMjKpjwyOCq40ksth8/7hEQVoLMEvBGULnJAI5PNgsxPkbW0Ug5IcMyexXppuMMEtubIoGgkYVgwEnLBFyLriV+Uf1+vGaOJLfprjyPjTC0/iy52JJuWystcs0SWaZsMqaVQDq5fjCSVzs6KwtMevrg5Z84U9eF46Gs2PcOmeyuxDygUFAcIaMa1uWE5oIikA=
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796119134-352906
+X-HE-Meta: U2FsdGVkX19l14lxTvjyvK8gXca6J3TZYWnyqVhkkj9JNaRu91ZC9cpwcowhnJ/jfld81ZkOFp8Cr924gUSUP+NGGUN7Sw5xoJ6X15Oxf+kjo1cyrPjM3WuZje9wL+4sPZfBZd+xFhUWOabSL01tCNGGf+d+YGdS3km/5EVTLIXFr5ckak+w6FfH1jE1UmiNNtfjYOpvKzxLs6wNhnebKe97J5jkM6Nq6wF1DFVBTWBKESn/692usDCwFlzlEJi/ogiCYMHHman1O/O5NUz6dnwD0i+P/Keqabb/067oykP2mNqpU89Zx6O5RGeidSt9ZIjJM1SobIYG43UUJA4RE0r1NgAYCe6XUtKjZ5KcYxKB3vAlTz8IBRwHWuA1k3a4PM/83eG+xlBTBQjdErmBqc/18oJwYgHwdl40PcDdgfS4fk+H5iLM2Gi3bhsDm8r4BVTmGwQyj8BoNb/3gVPTjG/G6H7z7ikfh5DO9mxA10UoV70SprfSNbbIqCA4KUY9mAuMXH+pnssnKvxswBkjywCk+cgygrieUCVRGtn8OBFKuL4cMSBkqEyJxKqn18jQ0tIe8wFAju/Gv79wM9Fr7Uo1JhjNQoVuRCXO6f7MygR5cOj6M5vuhg4V+/xg83pYqRmG2gSBmTfaiV6aY9iYeFWWI1hgHA7EDP09GbdMQ8oyCJ8GqOjo7kYcSle8ZUD/SiczFJXqX6BTJqXmx54tPLmGbdz7hR3DY+T/j2WwPPva87xXJZTinO0InPBPdtRQbet+S8t95RikrQigmHQgmXc3zOfxjZNwo9JNDI1pz7CFmMCBNKSh26Mo8kYqDrfQIgvE2oif8GCwCkx4cNkD9mcpi2HReML+nkeLs7nchRBzWn7a84ttH79x8eNBB59I3zHg/r+FPEOwHB31YT33yYHDJxFUSFjhx+PJ1GHYwk8MkboNNo2zqQvx18cEndT4z4WOLhrIHx7PS756YXP
+ wniEzI4Y
+ PePpWuZN2kJGxUDzVnb6NVWk1c/ugVB84j99h3VFzmhMMRTot+hf1PeuwfXhaGr1KtBH4QFsaEaU57YCAp2ELmB0MYZgiiqCJycNElINGA8PpwSWvILP6D1KlR8avabRTlOT3hKAtIK58pgepyrDoFi3CYuhRc6c7EinwaSg/0LIHNLzVLlb2bjeSE+pE3k6YqfB3/n26pDOBwyj7Puov7jHaD/hpTHnvU9as2xeBdgbrS4UDj3RwMbFw7bB0efArmjjhtsWmvrEHKGuqvThzxqsFsQzRzmhR+nlIVoc4O1t2NbApvRWl42QZj4Rm7TwtTNoe6N6N+/dMv6lj6f0g2JEpP1Pa7t2zc+BHqybTsG/6MJqb7cZsBINH+Zp+of7vKbuEFNXwlTojoeZiu2tfznbpa02Tsixv2k7lSptfiNF79euhp8PoKql8Ssb1A76AXZlk067DEhbHjf9FibjZDlI5aYQISe986QVPk6nE0CfYb+Jf5ve1IYFLvS8sLgi+xcd1IWaeY8zvWI+XJSJ5kp7rrbW3czrqeVWgRNt9pTuJNzwAZaCR9aSQfziKomexrRiHinkbmZyVNaE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -166,17 +128,117 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/28/26 00:01, Yury Norov wrote:
-> In preparation for switching nodemask API to runtime nr_node_ids,
-> update the boundary checking condition.
-> 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
+The boot message reports the potential vmemmap savings for each HugeTLB
+page size. It is a static estimate and does not indicate whether HVO is
+enabled or how much vmemmap memory is actually in use.
 
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Users can query vm.hugetlb_optimize_vmemmap for the HVO enable policy
+and inspect nr_memmap_pages and nr_memmap_boot_pages in /proc/vmstat
+for the actual vmemmap usage.
 
+Remove the boot message and hugetlb_vmemmap_optimizable_size(), which is
+only used to calculate the reported estimate.
+
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+---
+v2:
+- Make the !CONFIG_HUGETLB_PAGE huge_page_order() stub const-correct
+  (reported by Sashiko)
+- Collect Reviewed-by from Lance Yang
+---
+ include/linux/hugetlb.h |  4 ++--
+ mm/hugetlb.c            |  2 --
+ mm/hugetlb_vmemmap.h    | 27 ++++-----------------------
+ 3 files changed, 6 insertions(+), 27 deletions(-)
+
+diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+index aea18895e145..14af4396de7e 100644
+--- a/include/linux/hugetlb.h
++++ b/include/linux/hugetlb.h
+@@ -814,7 +814,7 @@ static inline unsigned long huge_page_mask(struct hstate *h)
+ 	return h->mask;
+ }
+ 
+-static inline unsigned int huge_page_order(struct hstate *h)
++static inline unsigned int huge_page_order(const struct hstate *h)
+ {
+ 	return h->order;
+ }
+@@ -1233,7 +1233,7 @@ static inline unsigned long huge_page_mask(struct hstate *h)
+ 	return PAGE_MASK;
+ }
+ 
+-static inline unsigned int huge_page_order(struct hstate *h)
++static inline unsigned int huge_page_order(const struct hstate *h)
+ {
+ 	return 0;
+ }
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 6a4af46ddded..688854ac732e 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -3759,8 +3759,6 @@ static void __init report_hugepages(void)
+ 		string_get_size(huge_page_size(h), 1, STRING_UNITS_2, buf, sizeof(buf));
+ 		pr_info("registered %s page size, pre-allocated %ld pages\n",
+ 			buf, h->nr_huge_pages);
+-		pr_info("%d KiB vmemmap can be freed for a %s page\n",
+-			hugetlb_vmemmap_optimizable_size(h) / SZ_1K, buf);
+ 	}
+ }
+ 
+diff --git a/mm/hugetlb_vmemmap.h b/mm/hugetlb_vmemmap.h
+index 8b28063d78cc..b7781baa2ce0 100644
+--- a/mm/hugetlb_vmemmap.h
++++ b/mm/hugetlb_vmemmap.h
+@@ -33,23 +33,6 @@ static inline void hugetlb_vmemmap_write_unlock(void)
+ 	up_write(&vmemmap_remap_rwsem);
+ }
+ 
+-static inline unsigned int hugetlb_vmemmap_size(const struct hstate *h)
+-{
+-	return pages_per_huge_page(h) * sizeof(struct page);
+-}
+-
+-/*
+- * Return how many vmemmap size associated with a HugeTLB page that can be
+- * optimized and can be freed to the buddy allocator.
+- */
+-static inline unsigned int hugetlb_vmemmap_optimizable_size(const struct hstate *h)
+-{
+-	int size = hugetlb_vmemmap_size(h) - VMEMMAP_OPTIMIZATION_SIZE;
+-
+-	if (!is_power_of_2(sizeof(struct page)))
+-		return 0;
+-	return size > 0 ? size : 0;
+-}
+ #else
+ static inline int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio)
+ {
+@@ -80,11 +63,6 @@ static inline void hugetlb_vmemmap_write_unlock(void)
+ {
+ }
+ 
+-static inline unsigned int hugetlb_vmemmap_optimizable_size(const struct hstate *h)
+-{
+-	return 0;
+-}
+-
+ static inline void hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned int order)
+ {
+ }
+@@ -95,6 +73,9 @@ DEFINE_LOCK_GUARD_0(vmemmap_remap,
+ 
+ static inline bool hugetlb_vmemmap_optimizable(const struct hstate *h)
+ {
+-	return hugetlb_vmemmap_optimizable_size(h) != 0;
++	if (!IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP))
++		return false;
++
++	return vmemmap_optimizable_order(huge_page_order(h));
+ }
+ #endif /* _LINUX_HUGETLB_VMEMMAP_H */
 -- 
-Cheers,
+2.54.0
 
-David
 
