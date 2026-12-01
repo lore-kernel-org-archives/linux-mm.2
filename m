@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B631606A325
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF31B606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPKqJGN2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNzSNoXU
 Received: by kanga.kvack.org (Postfix)
-	id 86A326B05E6; Mon, 30 Nov 2026 22:27:12 -0500 (EST)
+	id 96A0E6B05E7; Mon, 30 Nov 2026 22:27:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7FC176B05E7; Mon, 30 Nov 2026 22:27:12 -0500 (EST)
+	id 898E86B05ED; Mon, 30 Nov 2026 22:27:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 711F96B05EC; Mon, 30 Nov 2026 22:27:12 -0500 (EST)
+	id 7876E6B05EA; Mon, 30 Nov 2026 22:27:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 4BADD6B05E7
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:27:12 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id CAE25C0D7E
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id ED5B66B05E6
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:27:11 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6F8A5160D41
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:27:11 +0000 (UTC)
-X-FDA: 85493978262.07.7DBBB50
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 2B58420002
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:27:10 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oPKqJGN2;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+X-FDA: 85493978262.15.F556DD9
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id B5D874000B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:27:09 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LNzSNoXU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796095630;
-	b=oaeYVrLi+T4vzwl+iV59Jzgck1YoSpeZbXja8s5JTIrVLqGQ6kpHWNnjoqAM0hnXDIUEgC
-	Zw0Oasvk/QUkZaJ/dl7jwidJ6rzyRMOOKrD61rI9j7zIHmdOEMHcuFwoO3gwQjxwIAaS+E
-	CmsvxmkZQc77FHClMW0wmDdsy74CNn8=
+	t=1796095629;
+	b=yhpmYmOQvJnMs9QuvIp0gXo4+YL8IL7V/F2R+23r2SemK1OdqqSzEJ33ntvGFbA+qssF+h
+	U3oY9360wRtxbSOzX8W/t3EnrA+YEaw5HzqIPiouyYQbekL8I90uhkPUR61E15VWqHVuOG
+	79OxR25gBu9TkNWcUnTe3kIej9e9wHE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796095630;
+	s=arc-20220608; t=1796095629;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=i0U2z5pCn8NU7/vqAee1AzMfeaRWp36fPifUjtAaYM4=;
-	b=rrW9DgHDFng30GpH8OPgr36txMrmYR+PA4aHdCQBxqYxehrom1sfbtluZQLj5DTmzeGCup
-	IW890jSW14Uv1Ayo44Hn6veGwZzdv4Qb0PsC3s/NNKsJKpSjDywvXX87vtberRpAGXrxBx
-	8TV+tPuwAHB2BVWIj+jgka7BHHDZDuM=
+	bh=dFRqe6/y4lKPzzG6uSlMe5hxWYIY9yNbizwWEzHQ9Is=;
+	b=uMyd4kji8Xeaf4kJUyQb0Jm6pC0Y2lH5MAkw0/yEJsSB9SPLmE8y2+oKUH3qSpzn3Q5yZw
+	y5W3yAvXbEuoEKHKdddj/+0eKcIa6uK7pFY/83Yg/Svf8/FrDHI8HznP90UGG4MkxpIlgz
+	bLoVuT5sknCMfvpWsfElLcrWY8Oei1I=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oPKqJGN2;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LNzSNoXU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 697474441D;
+	by tor.source.kernel.org (Postfix) with ESMTP id 51C4361FF8;
 	Tue,  1 Dec 2026 03:27:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FCC1F00897;
-	Tue,  1 Dec 2026 03:27:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE9A1F00893;
+	Tue,  1 Dec 2026 03:27:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796095629;
-	bh=i0U2z5pCn8NU7/vqAee1AzMfeaRWp36fPifUjtAaYM4=;
+	bh=dFRqe6/y4lKPzzG6uSlMe5hxWYIY9yNbizwWEzHQ9Is=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oPKqJGN2OfK7Z99vbHwoq35QDCqv14IjouNtbcylL4YFDcMKa/Hsnsfp3E7ml4Bqy
-	 rEd9zHIbwXqjDPWFnh+WTMARsLKkjL5mCBC+D1o75j1aXvtQjykkt4sjML0F3NsvXn
-	 Wlp4i3BSBZEFgmL0ptRAk8YVa0+UGm35ChgL35hkJPQ4Di79G3XWlgkxXg95Hy25T9
-	 N77Jgbau6boOrfvaimo6kjiCl2Yby00qAl5YQjznHFIsMbU+mD06W+thnUM7bXT6CQ
-	 ZAa3NhAW3PxAls1OcPA9TewkWrhbG9qcpACCELkd7IBGney3nj0rHXJWNnuXJx0Rfk
-	 D6OLzVkyr8u8Q==
+	b=LNzSNoXUl7qdZ4AXP6GWTLkjiUDO6tAN8yEvM0YRHg8BpnzCYVAHQdhIpfg5Tld1t
+	 O5BlQea5BUm/9CfTwvFxtzc7Wq+Xuj02P5dS4JFnmXeXiaekIq8Z1IAdEZX2nMTLSh
+	 U3IRgo9j06QC6rRwwxdxN6PCXuPbqjnpFdteAnP6XVI59KSlfrjEB92k+7VGvZP1nG
+	 ZuM9eIO7QcU2O2TbTqR5vq+jSdeJWBHp4xw2pcw4pzCooBa1bwEvbyWPLWdy59KrZu
+	 ahfr2MLyzCLhJltlA1HLhHrIPNUy6RqHM/51recW0ONpM2YRtSEN08LJprM0AM+uNQ
+	 mFrSZ1OX5/nyw==
 From: SJ Park <sj@kernel.org>
 To: 
 Cc: SJ Park <sj@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: [RFC PATCH v2 2/2] mm/damon/ops-common: use probe hits weighted sum for hotness
-Date: Mon, 30 Nov 2026 19:26:53 -0800
-Message-ID: <20261201032655.123822-3-sj@kernel.org>
+Subject: [RFC PATCH v2 1/2] mm/damon/core: expose damon_has_probe_weights()
+Date: Mon, 30 Nov 2026 19:26:52 -0800
+Message-ID: <20261201032655.123822-2-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201032655.123822-1-sj@kernel.org>
 References: <20261201032655.123822-1-sj@kernel.org>
@@ -76,17 +76,17 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 2B58420002
+X-Rspamd-Queue-Id: B5D874000B
+X-Stat-Signature: qcx5fkxja7tqum8nywt5ehqq4pkneidq
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: mcsacdg4wb9bi1oaq9wmf6mi9ao43eyr
-X-HE-Tag: 1796095630-123771
-X-HE-Meta: U2FsdGVkX18lJRZbhlTBESmVheYh9Khq/CorqvXDCPJdmlG9r9JJFO2f1p/yKNdw2icHanVXvlVHLaha7jdiZiOBgFqLpOmwjLTxGQZtTnyfIEZUkbxwntpsyZeEUSfh2wCIMefZie1GL8VdgGsgQQtnvuvuya48g+HLOu8ie3eG3qMLYpPISoVVzLu7PjnuMcxJLNpd1b0k5fI9AyRfUxvBeis2AiBAZMU/5IGt1QpXigUtbB14+uB0t3Wkct4Wu2EMdA/oC9lOWSHlfVh79Z49kKEEX2f6uw7FNBOPoEnY2B6MYgogq9FQMBWv/aeoPPCnR6Os6rZdmyrjGm5C/a+iQTT3UROYNfu1RIoHQYkKC6ljGayN8o1Z4mQ+cexoj/orqi1hJmPxXntJb3WRxz67KVBn5Dmx5Y+zuSlV0GbehJKlGSOxeKqCWYFikcox3OybBC7LsLOzjmR9ZWYocVnZgb+SRrfSjCwS38Pab/VFcBm9V2ES7yxRGYJ+ODYKGkwPnfftf9k+O6uDMDbUbuBJN4cqjLVAg7JTUS9k6WqvR+Mn6pj230X5xMlq45uxZtA7cdtx5M6Q0fr5/Tk7oqPTK5JcZ9ct11tDbcrwipa2vvaIQqbFlWlNDjKxK/Xgt54xZpHKTC2awoIMh2PdwhGJEasNhiSmu4gDmjzRY/9xLUMjHUVNogwC0mBL9psrwjotPTj1aUBIloBGkOvbTsLp8IJBBD0oYX6R8HEdUs+k0zarNH7++LHp1yc5eixO9pfQoj+PjA1NTfGalh+JxXHgmh+D6zpeNVW4uvU4okayL6ebYsqlzjfWFwZfQxZMrKeJwR3f8G6nfQU49jUspSxk0LNoEQzmrjy9phUnjOjtqsffxeBsMJFDI15amfb8GNF70YybbM67hHpfL2/DNon91cIN3bgolJsG60/+OjQ3Y+NaMYCUKihA49mBumo55zj6IawuDKjp2ZXoTVa
- 0QkC3FU+
- ebP2TtqAfz81H8fl3U+7iV4vulNHns0VYCBTkA83AspE8gt1wtauScWLDdcxwzuqeotMWXVqmtLTBi0dEiecuNtc0Bh3yeRN00BvqHAHdso8ULqCcr67qu31Z9xB9pP0xTXp37Q6jITHFMNHu5s6tz3oOVWt9lv1wDovK5iDsvAZjOgFwlswicS8yFuIw1/hUZNfycf87kcuef0oGGlOJQBSoMJojq5wlcyJ8Z0DoNLB/Am1T7kiXuiq0lNo3kyrjMQkifLoNmqVmxeabdWnw9bA7mtwohUzj8E3u62HhnpfH8va4qXQzPf8B8UZLmnEqAwoE4AYPLuS8ahTPgwf3/mCoHoU0QQwuyB8kXT9FiFSxap2U3HN8ER85FLGFxo+LWNniLTAVMJRY0ZCT9EnXFsNKb1ACsHKc0uRP6d5RXszWgJ5+k3NDUrUKma8Iu9w0W964zWOEcACUfaE=
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796095629-607274
+X-HE-Meta: U2FsdGVkX18nG8Y6TxjRAUJf+iWBggUH/rCVE56brhCDvsnb6mGicrP+52mMyfjdlS88ev+1E2IoG+EfpQ2C+cXKpTw3vrQy7r7VpvFV8tV71Azfaq4ofelu5r7PCmXeMPAicVKw6KX8HjrxkzgVZ9sMJAFhIBtjDcE/8QcNyKYWAwlc5vuMkfDYT3cunlO7IJBpk2kmCCGLGj9RtLfpzYYzphlj/7VPFbOkveLNTOJbAOMAt1gS9m9kX2PUUaQw+4iUnEocl4AJDlzRcbko2iLO29gt2b1JmDz/jXCwbrzYnk+//vdhHjS6IFa12+gIsp2X9v+0A3FHSlbXC2D3Hu/nuq5wleH2oQjzQlUYb0/dsWZ8P53NlrSoNxYm3PsyXBL56cmuk70sjNTPcb0z2aRFL9qgClBYGUS0HzmmBSSMTnvQFQU5XGrOFFtBJFfEaLkWfvYdrJhE+wnCmI973/VKA7/QG9zM3xuGP/LC4MW8+S5qcvfqFLG5czOztu4jB8Gi6HwI7j0GphM99gvadlBH1WGrcrFi1fp6+QWfwnw+zWN30bIV82UxJgEYGx0r+CqHAsCAh0u8RxVAcvNDal2kFNz1LzpyzpJDOwxGhzlmtoht9fvA3JV1+NbcSK2fZOJRRUj3PYLz1ZT2CQUC0HaBRggS71m5WE2nrx4+de+IjRi+pbK4UhGEV+dDAAAiI4VJdcxKeKzmMnne5ln6GxRxLTQqGEPIgu4TySUR2Yok8sVVUz4nBiYxukybf/SECdi1MWhLnGrQRNvnaJBEMDnobT7HUUf0KfOybhZd17CHKN0zDCtKM+tTKlTYRyolE4gA29SBlDb/Meo7QJ5qgzwVvIV6/vmf7HKXR4hYVSCvVGCzTlxCLyHI6FvbEGk6Obyx8an9Xi+F1kOFa87SmautaCxHVySZBd0BeV8BumWx+1QtLAxfdGADmli8cNJWrEcSGrhffLzJf/+/Z/z
+ 2MNV4nf1
+ D4ShTk5CEEIHup7sZ6qCmskXH4ECPenXw4QDx5TSHGjfH1+zSBKM5lcAzFkO69jJxg9qYPgDUM4rfNRzEwwid8WNGzHba14IndGRU/hSYWACanitHdI2qPn61ndpydDerCBsCxHQaiNGA9yWeBllZ0zy1k7fOp0KBMNa9IKi4WwRL7hvuvBLvl+AIjQWA18I0ALf6rMmKs6mZQeBgNpGDdEpG7T9GwP4ppmy6Voh+DcFWHjZLYcV9vLRwqoCOPZxN2ey2hGoufrRjJSonYi1WxO9qtlZrrn8seWdojwcEDsal4e1qar+dUNyjWII2nYkO8e/bwRtxaBOIM+nz5P8v3MZoDxm3/oPw9Qyj9PFxi7d6RbxnnKlGubRQ4iR1Cp4ctq6orkaPJmse6JlOMSLIv6Em8kg2A2urNhtNNquV+NzEMdI+isqksF2RxE6h6VGIDcEuj/DrS7tCTLC1EBhcOeF7FdRrYzUaJi73Fn/gTf5vLb/2Hxi4BjRcvu6hPJmyH98e
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,80 +95,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DAMOS finds memory that is eligible to apply the action, using DAMOS
-core filters and target access pattern.  If the total amount of the
-eligible memory is larger than DAMOS quota, DAMOS selects memory to
-apply the action based on their hotness and the action type.  For
-migrate_hot action, warmer regions are selected.  For migrate_cold
-action, colder regions are selected.
+When a DAMON context is configured with data attribute probe weights, it
+runs in attributes only monitoring mode.  In the mode, the traditional
+page idleness based access monitoring is skipped.
 
-The hotness is calculated using the age and the access frequency.  The
-frequency is counted in damon_region->nr_accesses.  When DAMON is
-configured with data attribute probes and probe weights, it runs in
-attributes-only monitoring mode.  In the mode, the traditional access
-frequency monitoring is skipped and therefore the access frequency
-counter is not updated.
-
-The prioritization logic will show all regions as having zero access
-frequency.  For actions that prefer hot regions such as migrate_hot,
-regions of shorter age will be prioritized.  For actions that prefer
-cold regions such as migrate_cold and pageout, regions of longer age
-will be prioritized.  No real access frequency or the attributes
-monitoring results are considered.  It is only chaotic and useless.
-
-In the attribute-only mode, probe hits weighted sum plays the role that
-is similar to that of the traditional access frequency.  The adaptive
-region adjustment logic uses it in the attributes only mode.  Do the
-same for the DAMOS quota region prioritization purpose hotness
-calculation.  Replace the access frequency with the probe hits weighted
-sum for the hotness calculation in the mode.
+Users could manually do effectively the same thing in more flexible
+ways. They can use a set_pgidle probe prep and a pgidle_unset probe
+filter, with flexible setup of additional probes.  The API callers
+should use the probe_hits instead of the traditional access frequency
+counter (nr_acceses), though.  Some callers such as DAMOS quota region
+prioritization score logic would need to be aware of the mode.  There is
+no core API for knowing if it is in the mode, though.  Expose
+damon_has_probe_weights(), which is effectively working for the purpose,
+to DAMON core API callers.
 
 Signed-off-by: SJ Park <sj@kernel.org>
 ---
- mm/damon/ops-common.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ include/linux/damon.h | 1 +
+ mm/damon/core.c       | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-index 38720794c9fc..f7fd35867505 100644
---- a/mm/damon/ops-common.c
-+++ b/mm/damon/ops-common.c
-@@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct *mm,
- #define DAMON_MAX_SUBSCORE	(100)
- #define DAMON_MAX_AGE_IN_LOG	(32)
+diff --git a/include/linux/damon.h b/include/linux/damon.h
+index 45c82f536da5..99f57add0106 100644
+--- a/include/linux/damon.h
++++ b/include/linux/damon.h
+@@ -1195,6 +1195,7 @@ bool damon_initialized(void);
+ int damon_start(struct damon_ctx **ctxs, int nr_ctxs, bool exclusive);
+ void damon_stop(struct damon_ctx **ctxs, int nr_ctxs);
+ bool damon_is_running(struct damon_ctx *ctx);
++bool damon_has_probe_weights(struct damon_ctx *ctx);
+ int damon_kdamond_pid(struct damon_ctx *ctx);
  
-+static int damon_freq_subscore(struct damon_ctx *c,
-+		struct damon_region *r)
-+{
-+	unsigned int num, denom, samples_per_aggr;
-+	struct damon_probe *p;
-+
-+	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
-+	if (!damon_has_probe_weights(c)) {
-+		num = damon_probe_hits_wsum(r, false, true, c);
-+		denom = 0;
-+		damon_for_each_probe(p, c)
-+			denom += samples_per_aggr * p->weight;
-+	} else {
-+		num = damon_nr_accesses_mvsum(r, c);
-+		denom = samples_per_aggr;
-+	}
-+	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
-+}
-+
- int damon_hot_score(struct damon_ctx *c, struct damon_region *r,
- 			struct damos *s)
+ int damon_call(struct damon_ctx *ctx, struct damon_call_control *control);
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 2766ebec0150..47295ac44408 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -271,7 +271,7 @@ static struct damon_probe *damon_nth_probe(int n, struct damon_ctx *ctx)
+ 	return NULL;
+ }
+ 
+-static bool damon_has_probe_weights(struct damon_ctx *c)
++bool damon_has_probe_weights(struct damon_ctx *c)
  {
-@@ -175,9 +194,7 @@ int damon_hot_score(struct damon_ctx *c, struct damon_region *r,
- 	unsigned int age_weight = s->quota.weight_age;
- 	int hotness;
+ 	struct damon_probe *p;
  
--	freq_subscore = mult_frac(damon_nr_accesses_mvsum(r, c),
--			DAMON_MAX_SUBSCORE,
--			damon_nr_samples_per_aggr(&c->attrs));
-+	freq_subscore = damon_freq_subscore(c, r);
- 
- 	age_in_sec = div_u64((u64)r->age * c->attrs.aggr_interval,
- 			     USEC_PER_SEC);
 -- 
 2.47.3
 
