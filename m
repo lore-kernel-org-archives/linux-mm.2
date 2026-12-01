@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9E80606A684
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0705606A329
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBCSq6NX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2r6VZ6D
 Received: by kanga.kvack.org (Postfix)
-	id A8D886B05CB; Tue,  1 Dec 2026 15:19:56 -0500 (EST)
+	id 86B1E6B0652; Tue,  1 Dec 2026 15:19:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A64A66B0652; Tue,  1 Dec 2026 15:19:56 -0500 (EST)
+	id 847EC6B0653; Tue,  1 Dec 2026 15:19:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 97A7C6B0653; Tue,  1 Dec 2026 15:19:56 -0500 (EST)
+	id 757AE6B0654; Tue,  1 Dec 2026 15:19:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6921A6B05CB
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:19:56 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id F0819A903E
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:19:55 +0000 (UTC)
-X-FDA: 85496530350.01.4291668
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id B8853C0015
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:19:53 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RBCSq6NX;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 4BB926B0652
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:19:57 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CB32E41026
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:19:56 +0000 (UTC)
+X-FDA: 85496530392.13.1D713EC
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 9D00220015
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:19:54 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X2r6VZ6D;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796156393;
-	b=TrOUiSs4T1G3Q1i0+9hIHK/3xUDxrkq6jOKOqu5ShBoQaNOQACunOerwOc4hhPDVUkRKaI
-	7C1GvqYHXn1j/F+hj31uIBQpRzKlwor1oQt9dFcKqXJKNuj64tQp0SAmq1bgfaloU9vqeG
-	p799ym+aas3Rgj088iqoWIIb+KBDXpQ=
+	t=1796156394;
+	b=DGi2CVpTGO36EJlDiydQWjfKG2ufxkiXc6MBu9j1gtZbG91+dj7Qqu0YuyZreaw4y3Ff7t
+	RNcK+YgQVReFrwi4YVKow4Kf3BxVDtqKThfGfPNZt5XElPT0XqUczFb3bPkz36YZORhJDp
+	kau6Iz3rJ3glEO1PXlxbqJ7wvxDEMWM=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796156393;
+	s=arc-20220608; t=1796156394;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=d+/THulD3ffcc7482FU1Hrb59IfXkJ0+UwmyX2pjA5E=;
-	b=SnvkPtfEl1rhkCIqVkwxjoD9/QS9sMRs6nnltUavA2YtiGBXnTBbKNmZQ7fhNjs6mg3O5D
-	TIWfLeKJI5MfzdOIKhjl4Q7AgWdqz7SJUZAj4yuv8w46V9UOFl68ntRRZ3z9vxbZNUW8ro
-	7+MiuKhSMTQsVkwkkd/+muc/RJp8GXo=
+	bh=YCt9Mjl2wYLFCznV8NAOGsiDJpFJXsD7PhiEAfRz8zg=;
+	b=zyCFdVbfJ9Fij6Dj5riP1Yg3/1qBrFgXvp6BGVbmodCfyrH9nmkyQyFaKmL3ysxyEZ/09X
+	5HaswZervcxrH1iSgGZHUdvKcBTO2gaLcQq8y3LkiTMGs3tL8zq6Xr97N43UGoTQGFXNUA
+	Oxaq3sUlVVIPhe9W5UavbEAuelmik4s=
 ARC-Authentication-Results: i=2;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RBCSq6NX;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X2r6VZ6D;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 27094400EE;
-	Tue,  1 Dec 2026 20:19:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0DF3C620B0;
+	Tue,  1 Dec 2026 20:19:54 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156392;
-	b=p2bWc18pGqyS0j7q9gEa3D+cZx6kaBn5NK6Huu8z1kWeGLuY1hCNBsR6DJmLJ20RZEt6
-	 ofD+6X+wgFk1JbVjoxhsvPmoq46+CgFbO3bJXJaD/lgJEDoxCyFABeWP3S261Myn2XKvV
-	 JzNh+N+JMRnjcHhBnnDY+PARJ/FIy+eXEDruWlQsnp/fXhAUVi0lZcFgVk9WjmV5tfGuu
-	 0fMAkkzU5C0E8nUZDFGs0VSUlq/aFEMK1IrcLHIhSJRqhR4L4TPRJgZFsP2ga044gJeyd
-	 I33v0SEsWCMBcNUzb14wgO18+gWTGjUOUagyf0vxSwOhU/0ccXQ+L/veF2DoBwzP+gA==
+	t=1796156393;
+	b=DJIf8HyDMcZIVAWpKGDsvxbbfbiYS1ncBlIeAi+YUyqfYMFAv4Y9Hln2MNBP5eXg6wmZ
+	 UuEO9QxQsCywH0la/s3rgGp3s5ZkmXS1HJ7TDQqPgMeW/mwT+sNEHvpBWKV2Hk1MON5ja
+	 vAIsbP9PiTt+nG2r/FveFdk3z/+CYWMWi5OmuJBaIPxn83pvRRxQVcwlWugststSb8Sz6
+	 ggobLnUjGUZLLAXq2H3Rkkbshc90HuxQZB3SZbyKK5lXvgNKAKnHIjJcEzS7ncF8bFl6Y
+	 NLMwBVjjcdmPB1eIt4CcwhgndHChV/mZBQOJR9EnfZzkbyRiyPAV/XwuLa2TogfbPdA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156392;
+	c=relaxed/relaxed; t=1796156393;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d+/THulD3ffcc7482FU1Hrb59IfXkJ0+UwmyX2pjA5E=;
-	b=N5s8ZlOz2WdPxdMhlmLv9Ru/ehDKCVUsMGiv+GIi9ktLMhjs14ssk9zmXjsZvNpBcv1V
-	 C7pZsAeiVkmgWWIFCWoRq6evIIOyVjsb12aC9QeHOFN22YcyCg9ZvY8P+pj0guCucvIxi
-	 jD/ZJ5gbw4u48EKHx3vgx4oJlOgs6nLVJuGtML5ZJENikCQzZCGGJMi+B0E+U8Mkf9Xp9
-	 17h0/tfHL167C5FN6CsF/ZoArCq0NFFKfXQsL0Aw0p50cYQ34XFN15yHzoPAp+m6PGKWE
-	 eJIxqHDhfYRtclZhhdVPfSs5Mgo2YlfSKR19KpX3uAg7LRNmRlsrpbkzjcjcCaOjD0Q==
+	bh=YCt9Mjl2wYLFCznV8NAOGsiDJpFJXsD7PhiEAfRz8zg=;
+	b=lbITl2D7TNPoQOPqmutp6Z/IU+XGfaTCxxJCdftsk+aZzJMarrOfzrDu4hJCOxPg5VkB
+	 /sjDnfvK2t4ZNyn3PNNqL42OUAghFI+qIdyhWwLHMZuGG4KWqB45oGbAlSveruXBA80lM
+	 kzjxYCex6G8g6iURjdLR5BjYfN7IgCs80RTbg5qW62wuHlJjBjYlYUyQlqI/q/G4ELTNB
+	 oiNjJ199+QDEvyyU4D7x0G/g4UMRnt8VZp2/sp0goe1MuBmGvQ7o9GGF0GOO3W8Sya7rp
+	 c5XBmPsSdZibWBWDsAhPfhBDfNdmw08hs7jxpmQmGN7xUEGWtwsnAFz6U4zc/bJH4hw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BE5D51F00932;
-	Tue,  1 Dec 2026 20:19:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2EE91F00898;
+	Tue,  1 Dec 2026 20:19:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156392;
-	bh=d+/THulD3ffcc7482FU1Hrb59IfXkJ0+UwmyX2pjA5E=;
+	s=k20260515; t=1796156393;
+	bh=YCt9Mjl2wYLFCznV8NAOGsiDJpFJXsD7PhiEAfRz8zg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RBCSq6NXQ61Awbtf2Dzd2y9Et4b5wtZ9tKuDNya5dfkQ0Ju9cWFt5y40T3YvVH6zq
-	 Sfh786RF+bLPBerg97aUwHCPfI/56sHFoMlPNFOV4+jpXbSQ/jqI0G0YjKq8iOkVp2
-	 Il/5PEtA3YU9yvwXIvdQxfCbRLkLi9DDoKSk7YBmn5viX33FzQPXhjZY14wbf0VPO3
-	 dYzrgnk6RdOY88ILZcwh+7hjLJMGpdGi80uXi4SxR4Uqr2TsVJGCrY+lcPkZbRtDTZ
-	 08x1bLROc8xlqRuArvguLlqnydoqIIPvmWOcuSGpFwC4d9tpLLwCQOXlF2NsZrFLxd
-	 KK+k9ebxXrzPQ==
+	b=X2r6VZ6DB1S4EHKEDGFlhi3TNXiiKdg9oFELR1zdQkO0MROxUYQ3LGFusmmxkkyR+
+	 pHQvLEj27OJObrrF98PMaM4RybP/yE035z0qTlfpkXg7toCkwPfTRH+F85GOGJ/cAV
+	 PU5AeL7GcSoqJL1u1L1qaMbzJw9t5XC8m57fG9b4NVAVY4AF9HnReCoXTZMakNBJer
+	 osU9VVSrEuVU19+v0IZqH2l5ShBfzwkbs2lnH02WkkW6vdBNhluH7K1vLzWlMb0ZsL
+	 QGxgZ+zkN3ZJddq5U33PKhAiCAyIwYaxEG95AtwRi+AxmrYGQMZkO3rnN6xE4GJd06
+	 bssL9TokKFuRg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C5B444F0BB;
-	Tue,  1 Dec 2026 20:19:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6F7E14F0CA;
+	Tue,  1 Dec 2026 20:19:22 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 02 Dec 2026 04:18:50 +0800
-Subject: [PATCH v7 10/19] mm/mglru, gup: mark folios referenced via a fast
- helper
+Date: Wed, 02 Dec 2026 04:18:54 +0800
+Subject: [PATCH v7 14/19] mm/madvise: adapt for LRU refs based operations
+ for MGLRU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-mglru-fg-v7-10-5965a96d86d0@tencent.com>
+Message-Id: <20261202-mglru-fg-v7-14-5965a96d86d0@tencent.com>
 References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
 In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
 To: linux-mm@kvack.org
@@ -132,11 +132,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  damon@lists.linux.dev, linux-doc@vger.kernel.org, 
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=5939;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=4183;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=Wy+3pP+FafsAGVPcSELRFZ94CElt6T7HVh4OKQaqEWY=;
- b=AJY12ae6+3FBtnnor9asxk3/PAP/gZNUdr//a5OMx0uKznvYR+xI/CojCyWIesvDhOsgp5NoC
- /hUIw4bSIC4Co5mw3N+7XytsazklU0xGd2GtT+PqmnrS4ThzXoZytV8
+ bh=Rtt4TZ0m28dwX5GtIjEc/P3wlkAwBd7EBux4f2L1vpo=;
+ b=Mt+1NWYbolHdkZBa/vLuqKdv7R8ZKIRUqmC6bh7xgj5NXFQLJl0yX3tju8J3epXH95c3/0wgP
+ ZFmTqfsb++PAD431DwOJHhd6xAE2rLvqRqbuDOp4Z4EUY7nmR/5XQxp
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -144,18 +144,18 @@ X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
 X-Original-From: Kairui Song <kasong@tencent.com>
 Reply-To: kasong@tencent.com
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: m3qjfq771edsb7yk59fjn3esbc4a73od
+X-Stat-Signature: tg64wcxnkcbxb4qpyiheuyus3afym1zu
 X-Rspam-User:
-X-Rspamd-Queue-Id: B8853C0015
-X-Rspamd-Server: rspam12
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 9D00220015
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796156393-761262
-X-HE-Meta: U2FsdGVkX1/PNLxflstzK9Z18JH3vey7USbjBRhZCBXAl/VrhCZdHU2S+qesZ/lxJgrcWXBGKvW9B42p6W/GBX3BRRwToEg5gRizemdiQyWaCaql5Wwe9kBhZZOVAAesGhMLN03rqXD0ACpgBNxD2hs1BOXR3myvpJiE2crG/h9OhRnb6bJIkEthPikbmJQm5KLhFA2tGKnG+0vlcLoY51eXjYL3MsIv4EFYoeIPqblSOxxutphaS1EAlednKaW5DBNGjxtHqy4L+XghFbETiBgOFUze31tzW8mrCWZT2RSpMXMaT+2CM0O39FNXGdAlqi2nHAVda1mhSwDvpuOtvcR7qheL6uzdddWoUjQf6eJwBSt/uhYoRUPTnt1TFnpXB4oLRg7ogx9Y9GqMGc225g+/xCr+EnSLNeKjifhj5cVBFTLxX0bAIMVBs7XTq2genfTkqzhFhYE+pSMKpkMYSBToXmeOEeY7nJMrmh9XcUNgAp/G0FLE94+W1aCHbfeibRONH03KqR2uPJFz48Y5IYX+8/jrtZcRDuT6TVjECkA/VaX2kzb7c571dn4zzBwIZ8q18w5kbjvb6GnWEOeKi6QexDc22EPrtYwjJaCDAX+hXFaswroZqZSWJmocBVJe27AypDCl7ziCQchEtPGFLqfqvTbYHnzDF6w4wJ0m/VLMEmre6vGCjrqk1WatHB1LgtjCgR7z96iDcdX6KkQbvJE8j9/mlWfe0YhS1/YIFb883A5S6WlOO6AZOyqwsiKWQ7N5YV8YQoJSSs81+vQS0bbBm64K7cTvASA6RFIjr9i6sU98sLs8whOk/4LoD2gRrUuS+mkCrMA3lhZzn30uqvrArAFGXwaXJN+dxAIyyG65PBbFrUvNASpr5rDC4L/P9rpPE4Hid1GUZpe8XR4DndtR8BKsMU2elRGHC+tmb3InPnsNExc5pBnSdsSjAgEjXEetpMTwB2mCUTMwXps
- y1PTo2ie
- H32a5eP7Iz9RgPI2gfuycdOYawgYKaZ9+/jJ6v6x4TLODDnYqfm+qN5NIpt2oENrWqw64CX3EQ7SxVqz+8oZlHJbcNiYOWzN5zizyAwhv8JdyisEmRV/kOEuWN2S03mkKt3m+faxfe7RmK0nNb0taChWoWax5eF1K1m5Q57fAgUR0k7oQFzUpaxOA5rF0kQ6JgxaOTMrJB5yehLRQqJ7B4JyZD2FrZjVnySPPd54Bg94/+RBknC17iS3rib3CV7De/MSutYb2Ob9UOkI/8y3OEKcYLZS0ORrT8Jw8xlwpvFZ9aERrhqQ/+RJ8y4INLXIEvAzm24d3xCmLO+7JhFy68n6fkWgojc2u0DZn53UtNqdo3bZ0g/ea/hpGEDeedMnkOx6UFJQmnrZIhtUPgxrQHhwkH3io/GzlXL/ZCTsz015OrG0sKMrhmeC2MWg+R4jkmPqi5luDVtbjz69YN7kt/H8wRm7DvmDMkpAbS9JT3t6gzU/EuNplKn0jWN4Xo5uOajtwdK6P33mHrE5iasNtWTnA0lBzXAzCAqMztfUZjciXpRT0l6/P+Jd6Jv93yKd0svo+HZ1jqcBqkuhpfQtITwLebdv0D9GhvoHHRWEtMKj6uYiIyTuw4l5LtX/0kSQ53wmpA+OMSP9aUidLQ9a6j0JZ/eVZSakfsbC7onbgoqwA2EMTCdRR01/8aUtJ4Z8XJ3MYLvXAdZDCUcIHnUZ+BVNPOQTI6WAlw1SpKLp15N183cyjAMetvCvN/H7IW3Y47Jt0YYcAeworyilJEC99814A9WGKYr/qSF/ANPCFKopDSBR9KK45eGo7fanqve/lqCTI
+X-HE-Tag: 1796156394-502721
+X-HE-Meta: U2FsdGVkX1+ZCNkr8lWP5cSfu24rNb97YOkgAmL9tHCjc/oOPdnZIZ73AsEHmGryaNCSRppdRh2VWxy2zgbZgC/iaDCAmaK9xYJDRIjiaKNJE2C92r//0X/xgpz9T9Lgtz1acD6rCQBgmia8UB8R9DZq7rSHezpOQ1qK7urbYXYzxjoKdu/rtzF1pUIpyBZwd0fuSzdVYbHqI3hCZDhTGNkM0M5IKyl1aJFYw5xdDNucsyZrs0dzCJlM1VzOHLwMnRXWc/B+kiiBX1ZPds/fNUVti4FKySj1e97DmONa1MJ4M1/kSHS9uLG5lD/qEdld2G6fmhncZytyHtj/3KteRPTveFIo8BSSXVN823MVYH78FyyhKIe8qefgmRMGVGyq3CqtjF/dFb6UDDU3oG8dgweDctvaDyEqJUwsB0Bc8c8nyhSz9G0AlTI17DZetbqfXKjOp0bgKegtbahf5Nr8Ow6qQNCnN6SvaLNJI6m3SRFHDCGoGEUii9UfBiI1bpNVeu/0jzVgRno4rKAt4sEWuUAlDsO1ES33XVVeZnoM1nWtbHrVWkdaZq+5CH17rqyALEKcSUkohchVPcba1gwZ6Toia9s/1ODsPcwBqF61mjfifNkufA1N3XdWvpA7JGq43filrb6kRZrzdbM0AxRRIxv2UM45k9qrp/06t4FU4Moaahn8WE9zGqBNmW3paAmiWeal8OmO0a5VZQ8CypL1mhjmjTn3shK2EkcEW718Noi234//NBCOQnU/NeZQ8+gdcGvX/yfDq+q+lhImzb6NaeC9pWAVUnr211+Li8vcZS7TFkUMTBbdE2059eLfphTv31JRlZS9v1lltiqC6tnn39Cn6WUnHCYrMXCsZQJUvwV9aNdVXt8+haIIILNzWxFdtexiqxBs4IYwBm5y9i0eDysp2ISh3uy1ZZGHpykpPJSC+bkb1ctmM1VbchXaUUTGX/ocSJwc9cAj1l9lV6+
+ +8+TnwiF
+ uQLuSCOFTshZ6JU27Bcrtz593dMPNyGHE4Bb7PAImyOFaMadU7NrGjXWyoFilHzrP00Xt3fCld01yFzScuSYkEhVk8njis3bsx5VNwJSQpvdYkTXHwjxyngpG8IlbpE/t0/7WZjWetpp27kCnKKI4vIbi7KDZPSkyV7ZSJ9FvLQe8RrINb9AsWPQNQxuhk/1l2g6VQZVqrQP4Reewsme+US4ASpARBHMGhu6akZW7tjZAsOepNllCIuxFLNCUR8mJP/cwdH7CyJTOfJQ35Awzvf2iq1/Ts80HthLb3RB5WSlequRB8hGWOt0aquxybKUok0AtC3TmqEJra6nHfWFN/uei7oHPvBHEMSxPApQkovX/OI5A+PUlP/qoR7DuBjigIsVKg6XIPkgm3zLzCgEGa6HzMzdwQfl0DnGgcx+o2V/omj+6h2EetpqH7mwrwkmVw6rvwnkDWzy9uSu0ihgH11iaLmxIMKThCk9ip5ykm23s+kRFaiRrMY3Ltxph3WzAfMgslY1LFrS04fTX78ZVfJn/eQaCIWVYz6TlP9453UaiJPoz+gMah02Rv25SO8AvlClNszdz2NqUUMY/nIsfGWuXIHr472qNUL2w51FKRDt5UYSruHUaDmKd+VRolrPdDU70mcXGgoynBf84r0z9NcQYQTzaltt5spfdSbTD4PeyTiGroPT4KA6BnBbCa8qiNmMuntljdNmi8wVLzRX9KR45eS+ekrYR12FRLOTk8EcwUWjtkVpXIj+K0HlS6DpgPbRDOebWo1k41s3nVekmfYYXgZ2MVuwuN+oTGy+xCYKF3s476VG8oH2iPA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -166,162 +166,115 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kairui Song <kasong@tencent.com>
 
-Introduce folio_inc_lru_refs_fast(): raise refs from 0 to
-LRU_REFS_REFERENCED via cmpxchg, or just set PG_referenced for the
-classical LRU as before. No counter update or promotion is needed,
-nonzero MGLRU refs are left unchanged.
+For the active/inactive LRU, madvise clears PG_referenced so that one more
+access is not enough to reactivate a folio, and keeps PG_workingset on a
+folio demoted out of the active list so its refault is still accounted as
+a workingset refault (PSI).
 
-The classical path is taken for a folio that is off the gen lists while
-MGLRU is off, not on lru_gen_enabled() alone: while MGLRU is being
-turned off, a folio can still be on a gen list after the static key
-flips, and setting PG_referenced there would bump its refs count.
+MGLRU keeps that history in the folio's refs count instead, which now
+lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
+those bits directly corrupts the count. The two hints want different
+things:
 
-That check uses lru_get_gen_flags(), so move the helper out of the
-CONFIG_LRU_GEN block, it is now built with the option off, where
-LRU_GEN_WIDTH is 0 and LRU_GEN_MASK is zero. Keep the decoded value in
-an int so the subtraction of the offset-by-one encoding cannot fold to
-ULONG_MAX before it happens to avoid -Woverflow error with CONFIG_WERROR.
+- MADV_COLD resets the count in folio_deactivate(), which also requests
+  deactivation.
+- MADV_PAGEOUT clears non-workingset refs and caps the rest at
+  LRU_REFS_WORKINGSET after isolation, before handing the folio to
+  reclaim_pages(). The hint marks the folio as cold, so the
+  eviction shadow records the capped count and does not inflate the
+  eviction/refault counters of the hot tiers that drive aging, while
+  folios at or above the workingset threshold keep their PSI
+  classification.
 
-This helper only aims to be fast, it exists so the gup fast path can
-stay a fast path: folio_set_referenced() would corrupt the MGLRU refs
-count, of which PG_referenced is bit 0, and folio_inc_lru_refs() is too
-heavy, while this one only raises the count to LRU_REFS_REFERENCED and
-never moves the folio to another generation, so a cmpxchg is all it
-needs. The new helper doesn't account for refs above LRU_REFS_REFERENCED
-but that's fine for now as GUP never used that or anything similar for
-CLRU either.
+PG_young is cleared for both LRUs as before, so the referenced walk does
+not count stale history as a recent access.
 
-Convert the gup fast-path sites. No behavior change for classical LRU,
-no regression for MGLRU either. Just prepare for the following changes
-by providing a helper that follows the new convention.
-
-Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/mm_inline.h | 63 +++++++++++++++++++++++++++++++++++------------
- mm/gup.c                  |  6 ++---
- 2 files changed, 50 insertions(+), 19 deletions(-)
+ mm/madvise.c | 50 ++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index e88229aeb641..dde3fc6e7c0c 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -127,6 +127,22 @@ static __always_inline enum lru_list folio_lru_list(const struct folio *folio)
- #define MIN_SEQ_UNBOUNDED	0UL
- #define MAX_SEQ_UNBOUNDED	ULONG_MAX
- 
-+/**
-+ * lru_get_gen_flags - Return the LRU generation number from folio flags.
-+ * @flags: folio flags
-+ *
-+ * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-+ * -1 if the flags indicate the folio is off the list (e.g., isolated).
-+ */
-+static inline int lru_get_gen_flags(unsigned long flags)
-+{
-+	int gen = (int)((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF);
-+
-+	/* The gen is stored offset by one, so zero means off-list */
-+	VM_WARN_ON_ONCE(gen > MAX_NR_GENS);
-+	return gen - 1;
-+}
-+
- #ifdef CONFIG_LRU_GEN
- 
- static inline bool lru_gen_switching(void)
-@@ -190,22 +206,6 @@ static inline void lru_set_gen_flags(unsigned long *flags, int gen)
- 	*flags |= (gen + 1UL) << LRU_GEN_PGOFF;
+diff --git a/mm/madvise.c b/mm/madvise.c
+index 66600e82605c..c6c2e8189f4b 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -359,6 +359,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
+ 				     FPB_MERGE_YOUNG_DIRTY);
  }
  
--/**
-- * lru_get_gen_flags - Return the LRU generation number from folio flags.
-- * @flags: folio flags
-- *
-- * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-- * -1 if the flags indicate the folio is off the list (e.g., isolated).
-- */
--static inline int lru_get_gen_flags(unsigned long flags)
--{
--	int gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
--
--	/* Exclude the legal -1 from the unsigned MAX_NR_GENS comparison */
--	VM_WARN_ON_ONCE(gen != -1 && gen >= MAX_NR_GENS);
--	return gen;
--}
--
- static inline int folio_lru_gen(const struct folio *folio)
- {
- 	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-@@ -493,6 +493,37 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
- }
- #endif /* CONFIG_LRU_GEN */
- 
-+/**
-+ * folio_inc_lru_refs_fast - Bump folio refs count without promotion.
-+ * @folio: the folio
-+ *
-+ * Raise refs from 0 to LRU_REFS_REFERENCED and leave hotter folios
-+ * untouched. For a folio off the gen lists with MGLRU off, a plain
-+ * PG_referenced set. This replaces folio_set_referenced(), which corrupts
-+ * the MGLRU refs count, for paths that must stay cheap like GUP-fast: no
-+ * lruvec lookup, accounting or promotion. Use folio_mark_accessed()
-+ * everywhere else.
-+ */
-+static __always_inline void folio_inc_lru_refs_fast(struct folio *folio)
++static void madvise_cold_prep_folio(struct folio *folio)
 +{
-+	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-+	unsigned int refs;
-+	bool has_gen;
-+
-+	do {
-+		has_gen = lru_get_gen_flags(old_flags) >= 0;
-+		refs = lru_get_refs_flags(old_flags);
-+		if (has_gen || lru_gen_enabled()) {
-+			if (refs)
-+				break;
-+		} else if (refs & LRU_REFS_REFERENCED) {
-+			break;
-+		}
-+		new_flags = old_flags;
-+		lru_set_refs_flags(&new_flags, refs | LRU_REFS_REFERENCED);
-+	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
++	/*
++	 * For the active/inactive LRU, a folio demoted out of the active
++	 * list should have PG_workingset so its refault is still accounted
++	 * as a workingset refault, and the referenced bit always needs to
++	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
++	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
++	 */
++	if (!lru_gen_enabled()) {
++		folio_clear_lru_refs(folio);
++		if (folio_test_active(folio))
++			folio_set_workingset(folio);
++	} else {
++		folio_test_clear_young(folio);
++	}
 +}
 +
- static __always_inline
- void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
- {
-diff --git a/mm/gup.c b/mm/gup.c
-index 7605da0e06d8..da04bebfff43 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -2921,7 +2921,7 @@ static unsigned long gup_fast_pte_range(pmd_t pmd, pmd_t *pmdp,
- 			gup_put_folio(folio, 1, flags);
- 			goto pte_unmap;
++static void madvise_pageout_prep_folio(struct folio *folio)
++{
++	unsigned int refs = folio_lru_refs(folio);
++
++	/*
++	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
++	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
++	 * should not record its hotness in the high tier counters, but
++	 * the workingset classification is preserved for PSI.
++	 */
++	if (lru_gen_enabled())
++		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
++}
++
+ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 				unsigned long addr, unsigned long end,
+ 				struct mm_walk *walk)
+@@ -433,12 +465,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
  		}
--		folio_set_referenced(folio);
-+		folio_inc_lru_refs_fast(folio);
- 		pages[nr_pages] = page;
- 		nr_pages++;
- 	} while (ptep++, addr += PAGE_SIZE, addr != end);
-@@ -2990,7 +2990,7 @@ static unsigned long gup_fast_pmd_leaf(pmd_t orig, pmd_t *pmdp,
  
- 	for (i = 0; i < nr_pages; i++)
- 		*(pages++) = page++;
--	folio_set_referenced(folio);
-+	folio_inc_lru_refs_fast(folio);
- 	return nr_pages;
- }
+-		folio_clear_referenced(folio);
+-		folio_test_clear_young(folio);
+-		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++		madvise_cold_prep_folio(folio);
+ 		if (pageout) {
+ 			if (folio_isolate_lru(folio)) {
++				madvise_pageout_prep_folio(folio);
+ 				if (folio_test_unevictable(folio))
+ 					folio_putback_lru(folio);
+ 				else
+@@ -543,18 +573,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 			tlb_remove_tlb_entries(tlb, pte, nr, addr);
+ 		}
  
-@@ -3032,7 +3032,7 @@ static unsigned long gup_fast_pud_leaf(pud_t orig, pud_t *pudp,
- 
- 	for (i = 0; i < nr_pages; i++)
- 		*(pages++) = page++;
--	folio_set_referenced(folio);
-+	folio_inc_lru_refs_fast(folio);
- 	return nr_pages;
- }
- 
+-		/*
+-		 * We are deactivating a folio for accelerating reclaiming.
+-		 * VM couldn't reclaim the folio unless we clear PG_young.
+-		 * As a side effect, it makes confuse idle-page tracking
+-		 * because they will miss recent referenced history.
+-		 */
+-		folio_clear_referenced(folio);
+-		folio_test_clear_young(folio);
+-		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++		madvise_cold_prep_folio(folio);
+ 		if (pageout) {
+ 			if (folio_isolate_lru(folio)) {
++				madvise_pageout_prep_folio(folio);
+ 				if (folio_test_unevictable(folio))
+ 					folio_putback_lru(folio);
+ 				else
 
 -- 
 2.56.1
