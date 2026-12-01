@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 55EAD606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D008606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:59:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ecKtBfEi
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=TY4i/6uq
 Received: by kanga.kvack.org (Postfix)
-	id D4E186B05BB; Tue,  1 Dec 2026 04:59:04 -0500 (EST)
+	id D9B8B6B05BE; Tue,  1 Dec 2026 04:59:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D25656B05BC; Tue,  1 Dec 2026 04:59:04 -0500 (EST)
+	id D4CE26B05BF; Tue,  1 Dec 2026 04:59:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C13E96B05BD; Tue,  1 Dec 2026 04:59:04 -0500 (EST)
+	id C62226B05C0; Tue,  1 Dec 2026 04:59:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F0486B05BB
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:59:04 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D3E50802C3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:59:03 +0000 (UTC)
-X-FDA: 85494965766.16.E720092
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 161C6180007
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:59 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=ecKtBfEi;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 92E626B05BE
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:59:08 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 2D575C0E0E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:59:08 +0000 (UTC)
+X-FDA: 85494965976.01.111F3A8
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 44191C0007
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:59:06 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b="TY4i/6uq";
 	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf24.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+	spf=pass (imf10.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.180 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119142;
-	b=WO6v7CDwrZHCX///8DcKAOEyCBx8udUY88yDu1u85o75x65jcBbdbIzB+3/bXVpPhsikkY
-	2CZ4VpG0I+JdAw3clN2joO02IrNH0FdMkoqKD4UVsiAWll0woZluLVuKejVjwr8lAjMxQO
-	LT4R1BCR8wgQS2PSjs2twEn92D6GDps=
+	t=1796119146;
+	b=O42tOYAkdyqnNgHX2uX/jxk59YyqseHh1K2FpPPKMVBElcZDvUTuFAt7MYOAQySasS4s51
+	GxbcQGnOXiEo5unjH9C389dk/Zw/0s8qFF+Mh7QJAbK9ujmS2+wqIpq6Q8DHUZJNHZUHjI
+	7VI+tPMoRyNoEMnBP0e6kN+czlObKYg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119142;
+	s=arc-20220608; t=1796119146;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6KTLNiNRaxqaXCR3diWbl8Sxrb4B/4f+6t9wiB9EmyE=;
-	b=15C3bwUEJ3EJwfeQl11NqPYgC17+bhWFdD6NBmBYVV85c38o4XBTD3PwQj6Tr0pAUVyrlW
-	N7zNYJr2pZ1oUovTZ5jm+rE+0C9dvNFS2d9EPrwJxHKnRU3ZcSeYbbI6rrPSiEPCFeuIAZ
-	/CY4//EB1weNGssCnn57XW3Z3iklG1s=
+	bh=Oqz6irlJsEppQCZSnyE5UXI+K8X0eCEJlgDYr/Cwuyo=;
+	b=HBoGarmZzrbbaQWnfI2ZdjQ85Hy+A5UpqyoiRg/E95V+sgSgYi/ECk4HO/wwDwkker4oU5
+	/oKnCX0FNWrXQioajmdvsZieF1LQOYdHAIRDQaoo53/gzaAFJUwfCJBV2zBS3QvXBCQUvy
+	DobE3E79RV3b4yQKi/c00AAeTqhOKTo=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=ecKtBfEi;
+	imf10.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b="TY4i/6uq";
 	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf24.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0458cc9easo89683165ad.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 01:58:59 -0800 (PST)
+	spf=pass (imf10.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.180 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f066274caeso57736375ad.2
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 01:59:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796119139; x=1796723939; darn=kvack.org;
+        d=bytedance.com; s=google; t=1796119145; x=1796723945; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6KTLNiNRaxqaXCR3diWbl8Sxrb4B/4f+6t9wiB9EmyE=;
-        b=ecKtBfEiA0oghm17ZP685t4BIHMFsZMGf839Odin+JnskfslM0gtwDKmD6mI6EmvQa
-         cTbh3h9j8L/NdsDvXU8yN5PkOXqjapZPy6HRV7lQ4LxkMLgfAN0bUVJQ/ZS7/A2D1uCQ
-         WFINHCv1P7VIZX5rXLCFHMjMkjHqt7xakL3AA/5NRMFLQVUGyiVJXMYZukhJpl//CqC6
-         PXshIIRt3oVx6F0tjeN2xVY9DwBFrc+nWlVC43q01qc20rJec3J/hTHh+UZ7u/mUnGYm
-         szB04nP4Z+OCdrQaeBJlPDzWB4FvIGQuD/CNJvwT+iNQoVqGcIy7cPZikVuGRwq18bxV
-         JYGw==
+        bh=Oqz6irlJsEppQCZSnyE5UXI+K8X0eCEJlgDYr/Cwuyo=;
+        b=TY4i/6uqYwSHGulCZJNphQiA6EzUMPr1idWZ7rdwwDZqQyuEtpjWLstGpN2/e7yeC8
+         8vayK7MDxQWm0PYQi9jqdvkct/mjPYOWhPvecYU7qlO6Oy2xA7S081YmmrqrJ4EJZPEn
+         i2uFs87Nk+kUjlvASBAaLbAwN6Q6RLQsT/hxYXfw4n5ozjLbUnRQtNnxxEpHLhxf+myy
+         JkTs+jxyZB5iUU2eYSK+TnIYF0ktoylvMK7MBUGIkVSNuIvnIqF4jMJ0gGmbbWNlnYjD
+         uxZ1uvbTht7KV7c4UPfmr4QaNTXE2/YpB50b6Aei5wYML58+ohlvH3klYblJQrCsn6aw
+         ef/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119139; x=1796723939;
+        d=1e100.net; s=20260707; t=1796119145; x=1796723945;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6KTLNiNRaxqaXCR3diWbl8Sxrb4B/4f+6t9wiB9EmyE=;
-        b=y+pcsfZMR00sn5SuAWz0/YelBFcdRPRuN0lK7plBM1zWCZzVGUAcSmQzcaBOdBvEv7
-         D34VCC1nWeezFEZZyuXfJsEbI72lp4VCyXoaEJYea0Yi7dXtbsVqFoDq0oEstxKw8QAL
-         iReh3Em4fNiBtTeArwFXE6eFjhGWOcGugaLh2egTlRiR/fIU5rYrcPan+v2Bv9hKpZdJ
-         tq/s0iruXSn1pOmX882qXuvAepT/RdAOvLTzOPuNxC4poPfE4yjpn7PbYMBMkSrQY8XF
-         dOMvV2wW5HCj27u6xGdDr8HteaxCHZiE0u/dG2a3gn+hak7gn8GuZy0UVvpweRSPGmkI
-         fGNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHlztyIGFuIzhbES/4vvexFYCmHNDL0KhPZnojv+Gx3s1QdLJp7gUxTEc0LEPZ9S2gRsomgNodkmA==@kvack.org
-X-Gm-Message-State: APuU4Z/3X6miEjIm9dNIg9CV7zuUuxcdpMwJzSWwJfG7beSchspTjcav
-	erOpF76Qd8IvGfpgbwTVyUn8RV1cVgzjsKygg6wisoxslNJHsaJzLDjbXTaaxfBF1fg=
-X-Gm-Gg: AZFdTZcU0CpMAIrnOSA//f9sIBMu+lZaEwSmrPnxz7edRH1Wcp092x69NgapRDwir6U
-	NZITJf58q+kR5yIMJVBjzXcApHbiSnDUkpKqCZfUr+Lxdij5jkKM+dKw9hBfxkd2ezEDbdyzSKC
-	Tyb5BlxMW0tzchF1Sk7K+htAHLs0apPk+Nhpmdb3Asq2nmGXe+FsTa6E4kwfoyWpdcL3hevLBT+
-	iudA7Yh5whThpP8qf0JgqDOo49JpqF0i4WAZmlvb84Ei9bzPTLfpcdedpNxVNxHfsVAAYUhgH+W
-	fcpCBeZXgdKhX0amwXAvZPwLSlBQpCOOXwboX+qK4hZ5d7zE1Nh+PH7ITzDUQT2W9ChhEsMwkZu
-	iqWu4xDumjs/G+DS7YEhzg0TApnVNT7RREbWT2a8esePQh+wVKNK7OV+BcXiEOXgCz8uaRXinnb
-	YpC1o5A2fK4cLpwINJx/a70PI9PoIfKZ0lDwg2V1EXpooUErtrr02YR5QRdjwjpYAsWlVTGKKZW
-	dMckGSKkUIufi+iGIr+oVcH2sWt/0nNf0isVXcrR64TJokUQEm79dK3ucmv+7djChtkgefp+Ekw
-	9INe+ItbJaScYG+Vq6GC/nrC29YKuxzvSKZKshc1hOhWm9S8cg==
-X-Received: by 2002:a17:902:ef45:b0:2e8:7686:4d46 with SMTP id d9443c01a7336-2f03f1b8118mr383475515ad.34.1796119138665;
-        Tue, 01 Dec 2026 01:58:58 -0800 (PST)
+        bh=Oqz6irlJsEppQCZSnyE5UXI+K8X0eCEJlgDYr/Cwuyo=;
+        b=gG+433srblFcMPE9qDiiIHcuaq4SLColnlws6tW/2tOmfaWHLXrwYmW/nOJ6USI4c+
+         tZE2GUrLtm+oX3zgZNZqC8L8T93WhOhhOdotzGrvcw4LoCZf5l4zL/v0aOOP2Gz/xInD
+         y85ibQ/YWLtXLrXGUSCQmfQaEJkvdsb1egHYghXHMRaljyX4GeTxBj5jqUIt7sEFaeAj
+         xxRF5NE+K0DpS6IYMroH8KnmfpReYgPAwmipyeW/5S7S2KJ1RmlB4Ll4PkzxrKbRKerR
+         srOXE8AKsfhVcUCQZoHSI1F4HfZZbwy8Cc3ELVRYGX2dwXWzQ1GymWYZIHDlraaoyCwz
+         4wSw==
+X-Forwarded-Encrypted: i=1; AL+hErHrLkW9GgEP2/6qKXM8g0cFiQUS1Y6PQv9NiS4DYW6MkEcf3iddXybc62GCUVknJIvtliCwhY2v/w==@kvack.org
+X-Gm-Message-State: APuU4Z/GF6mF6tQDxo8+oyrsAYey89voiHVCEvCZGabwvSpX13zyjrwQ
+	cz85ih2BIuhiNHg/aeg/ifRoL2e7n5+8xiVptO+c53ldx29d/cKU4fgSz5QLAKpqE5U=
+X-Gm-Gg: AZFdTZfrYa4cQ5AITIwBtPkFthMLhvcSYt4E/LkqF0FHGWvWEeientrFap9dlb6SPbR
+	djVZaGnAN7/hQZgGkn9YUsylnDxHl4Ymr9OH1nDbqd6pmHZPuKIu84WbuDz3A8wdAY7qLfOlHEi
+	DvclczrDoPcjxJyew0o1jg05cAUwM+IPe/cPhn2w9c6tPTcMYAc/G/dx4GzvXAbMOZnqvPrR2nN
+	FRrjxn1kpk6OHyvFJoH+US2UGOfBVjKs9pOyRLDFz1Kir1/YEyRIbNj0aaBW1z+btSA+zt1eTSp
+	dY8lg3eR76goYLH7D6ufv/tvP+buOPNV5xImyzmIxB9M79hnARLxHBVPGh/OmTCeTxbA/EMmr2e
+	6F2aE1602gOEOnZ/FG0efzJHIxzDnIX8R5NCWNeF+8+6viPOS/dQGslBXZ3lWmeiKqf1QZw9AU9
+	h6gADdYvMTRbmISFjW0HHMP8hR73AfCPAAm04PjWWy12mgFv4ryu2Ms7Fa1RE4BT+6o5VHJgJ0r
+	QyJX0ApN/3bNGAiVuE/ZXbGCDm2fHcxlIYsZBWFpQhb96BUSGHCPl7S838JNT3e+nu3F13LnLXk
+	tVKfOPd5+jmQSUCvJvMKudWQ0c15M2p/mFO7biGxf5xUCTy/rw==
+X-Received: by 2002:a17:902:d506:b0:2f0:41c7:9a2a with SMTP id d9443c01a7336-2f041c7b181mr366856395ad.33.1796119144941;
+        Tue, 01 Dec 2026 01:59:04 -0800 (PST)
 Received: from n232-176-004.byted.org ([36.110.163.97])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120016sm181481135ad.58.2026.12.01.01.58.56
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120016sm181481135ad.58.2026.12.01.01.59.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:58:58 -0800 (PST)
+        Tue, 01 Dec 2026 01:59:04 -0800 (PST)
 From: Muchun Song <songmuchun@bytedance.com>
 To: Oscar Salvador <osalvador@suse.de>,
 	Mike Rapoport <rppt@kernel.org>,
@@ -99,27 +99,27 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	Qi Zheng <qi.zheng@linux.dev>,
 	linux-mm@kvack.org,
 	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v2 3/6] mm/hugetlb_vmemmap: drop the redundant hstate argument
-Date: Tue,  1 Dec 2026 17:58:37 +0800
-Message-ID: <20261201095840.3034368-4-songmuchun@bytedance.com>
+Subject: [PATCH v2 5/6] mm/hugetlb_vmemmap: drop obsolete restore refcount warning
+Date: Tue,  1 Dec 2026 17:58:39 +0800
+Message-ID: <20261201095840.3034368-6-songmuchun@bytedance.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261201095840.3034368-1-songmuchun@bytedance.com>
 References: <20261201095840.3034368-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pynz1fixk19eph91cotn3f8fenyetmsp
-X-Rspam-User:
-X-Rspamd-Queue-Id: 161C6180007
-X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 44191C0007
+X-Stat-Signature: e7toc1dzu91zmeq1th3aombogtoxzun5
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796119139-955532
-X-HE-Meta: U2FsdGVkX188ihJOAtXvprCbiCPcXo7/YNMvcFAYB4dayWmT9JY4LLVgn/rYm2tfMv5rjk9Ajeph6+hp+XqlYVeeYyV8cmHUNZb4d5rhuQp/3fNlZHtDEntDU/YsKYxIbSlH/s/YCFrqTDA7fUdtM1L0tGPrzKIuuRzNADJi0V0IaDJQbCXWVzapzAwTzIuE/5ihrubwDHOvmdiY3FabDajo3d7wMpKxTwDLX8c2/d21BtdAsySCLTBC+Dj2glEsJBmHnlHhyeCDfunxhX0QmDICC9P8iWIiBf4HEYbOVsPU0xwWgSwzjYsYErebO8qdRfOZRrcspFigTPv9VcQmSQwbvIeBcskLOj1IWCG3u7LCd1p8e65KdMd9G37NkdsY4SyNZWl3+I7gaJ3FO1Ujib/T35Cw2RbuWQkRJZ5wZSIKL+wPrI3PEAZEsoYgJk8Cit0vgiD6jAn1Rf2YKPYRmnsg2QU9MLVG6qHBHxkLzMHGnp/xP8petpFungwM06yQKglK/e0jWc60mv2W6wN9tQRAIwXJg03DVNwrXspMQO+oYad2uCryMZSw7dIA+5A0H0Qx34VwbfHTh5Oi83sphoE/Rkp9yV7k81LQIStqZa6H+ZdWtGwsx1JugxsLzCI8zSQbvfhEYOMJFRKZ04IBvMj2U+EZiy1Fo7dOc8dCh3WIYV3XBF/M9UNAfVqOMrD8ZEzycv4Qk7aJ7h5F40MZvzzb7m+v0JLtEhCp/36rX1C0MOFFfMCWDJ5hIXD3F2VlflJLXFD+nRa1L3kfhdv/D+3Gyen7NYo/kaVBIdKM8ELP7FFlTYebKbM5bk/AZNHsU3OIvFtLRG55qjJjJ/qEJPpe6h5z9shHr16AY+VyCXEnjqUdrH1ITkrzZdxErbZGIaoZnK5S9+FddDieAOz1q3R+gVeRGZKvKwiskM05FkZFv/mhYMSKaaIslw1aXBr72nPzlUf7ppruH2YbPzS
- aZtapXfx
- tBB8TDsfQ4HurL/RUMNi2emMHmqEschA+VHRd2TeCK1y9G1S40ZTRiJ6GfgbnpO+95H0OgYZltGUBLM8ijoem2ZoW20qAJ3UmPbo1QfLhzMXhL8CwIcxb1+bJBYzREZuH6z5lCJAOI6kf4BIF2GiXK1f2TBagVbpkX5zN+OJlD1+IFYyuaBXE6j+cvUECOVxp9Taachfpj4sgGcKLUWVONVPkmizNJY8nls7ShSHgqmwtJ6+FeuJBMM+CowMe3r3PDMxQKGG3U4TgHRP6zCys/dfD/em+6za1fgifZ58MjaFpQDjsQQ/4I41xn6f95CHepR7h+ZNM+7P5illjNSlqn6mcI5zNJuUldMPTQA8M6Kv9yNzzeVfBO4DlqJ6jel6QcGJjIBaFxrOvwDEkyxF3kBcbOXzHVASuhNnUkumInnou4dNnS1xs0j4atNUCj7Da+UGwMSho2miduebdP1ccjIqOZyCG6qr3lvSEB3OGHsjTmgwkve97XzJG1a1smlT+tHppyQjg+Gd5QCd7qy6bMzuooYI+zouBQbZzqPUOrk7UjmMOtKeEN32mzoh3Jmnl4hTEmxa8S6H+wQI=
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796119146-276969
+X-HE-Meta: U2FsdGVkX1+sGjnF+UbULFfPPoxggIqCctt9CajTpkHyE4e80pnCM/s8Ow0vEoM6dSji43OKDFRdtoM0fcrlu98j2YziWRHOYeFfJSt0XcUuRDmqpToDPoGjKQhFqqK94FeNVxQm4/BH1Hfvn7vgIyo6Lr+W9EucpQfODJXpcY7kOGBpDGZcFGNXRvY3GbTu8o5mb2GvAdrdw7IoFuG9iwuoqYg7QDK2jaWdr/q25Yqfj/rHwfuC0wCrEKNY+9wWvVH2OPWOKbjR5cNYk2VZZlr9TlXKSIilAnACNipEdOlkPLtnhDDQtBi7IZLIkJ4sEx84PNs6s8Zez28HKnLXb06xIx+fjgoZDmW8lGZcj56qaNnUpAY9AnbYyQtaB4c5fkKHYwbV0Y0Kz3BjaUwHO7UjXUWcGApUmTeXCQ5mLVqUiJ13lz7UghwvlG1bF1e34Kz84VV423BlJgaXgQ8IEljo96m42hrHqrxqKDEEz4JMoKSJM3xl3onZYewTV8eSbW0qZAGbXPN3mylaHqVzyPRHPidacXSRQ8/LwqPu/Ttg7NvDjioSlEsPFAtQUvHJJGjOGv3PbSkjGsK2ATnqVECiAoZ5+4FkMZKBbnaEqr4pjjsf97m7OZmTOlQhHqJgnIuRMxEBPqmiJjqeYIwHcdEjU5t42oxWeteygOL6kDBvht97LpEbrIzgQpg1ZFBsSguRrQKokh036eAgZGLLEj71muudZppI3L3/79JE3/4YcnyXBRL5XpGrsC+kvGaWE2dPQe2neYBykdzOeo1DcqvUP+oL5uM2IPcAnflvVVzAaymdyZRjFsURzZUOwjpUHHCk5aNiaqrI5t+93TKSo6rh0qeoGAJSuNV1k9eCNGj7D0SS1kXCKDC80rubrRqVaOUJLdS3MDHT9QuNf5rZc3w4kyws5l39v8MF7F1GHu63fKGtunVa+M5pp42ZCfe/flo1azzpNBMzkmbF0E9
+ c+Pllp+9
+ 6KucUZ1sVin+rYQRmDKKQXFg0noh7fvhWDRM9zAje92PUc4LBgCzEbAGlQEdB2FJIq9RxnNTe8i2xl+6cdRHXQAZBHMeIY3XcmlqxAacZkXuT6YCan5Y242IgLxZmHYGUChmt7j1n3RoqhXyl0U2mlw7krKB/6qQEOhrPd23QB4tzv+Zrqd93eIUg9iMRwsKyh3v05oulgyqysTaNpSeKeYohBcMz+EJhp20aosW5p0rJtwJOxs/1uPQ3mWEfRcYSaGY3zwzMZTX+rtVLJkdz2Q8HLaa4NQldZMcChtI9zVfzR/bVlC91a/izjRnrUmmhJFXUa+HEOVYQHo72oRSSNn7SmBJlGF+ywXouJ7JqjZcjqqhvuALuTspZsJnqJQ0tXA+f36SrX9qJEi1CtreikHHdAbxkRA+EdhhwUlMRw4TYDgXoeoQT36zBfrrFGsbR0q5jGd2Ty7wUKitGuOlyFuHtt8Oxzs2cuIzEWM/muNQhsGtdiBiCl93w8vs/rs49lDqBK/l7LDdviEpU4GulU39AcexAuQk9kvLRiFA8ahh96JQ6TjFF+xhIzaObrJfezZupJehSeJpqPx8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,244 +128,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The single-folio optimize path and the single- and multi-folio restore
-paths derive the vmemmap range, order, and NUMA node directly from each
-folio. Their hstate argument is therefore no longer used.
+Commit bd225530a4c7 ("mm/hugetlb_vmemmap: fix race with speculative
+PFN walkers") added this warning alongside RCU protection that
+serialized page_ref_add_unless() against HVO remapping. The zero head
+refcount was part of that protocol while the vmemmap was folded or
+unfolded.
 
-Remove it from those paths and their internal helpers. Update the
-callers accordingly.
+That RCU protection was later removed by commit 32c440d67e6c ("mm:
+drop fake head checks") and commit 01b1d0ffb6f7 ("hugetlb: remove
+VMEMMAP_SYNCHRONIZE_RCU"). Commit 0120a603afad
+("mm/hugetlb_vmemmap: map the shared tail page writable") now handles
+the original race by allowing a late cmpxchg to fail safely against
+the zero refcount on the shared tail page.
 
-Keep the hstate argument in the bulk optimize path so an ineligible
-hstate can be rejected before iterating and pteifying the folio list.
+The head folio refcount no longer participates in this protection.
+Drop the stale warning from the restore path.
 
-No functional change intended.
+The matching warning in the optimize path remains necessary because
+that path copies the head struct page. A zero refcount prevents
+concurrent users from acquiring a reference and writing to it during
+the copy. Document this requirement at the warning.
 
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
 ---
 v2:
+- Document why the optimize path still requires a zero refcount in code
+  and the commit message (suggested by Lance Yang)
 - Collect Reviewed-by from Lance Yang
 ---
- mm/hugetlb.c         | 12 ++++++------
- mm/hugetlb_vmemmap.c | 28 +++++++++++-----------------
- mm/hugetlb_vmemmap.h | 18 ++++++++----------
- 3 files changed, 25 insertions(+), 33 deletions(-)
+ mm/hugetlb_vmemmap.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 688854ac732e..41e8cad12bff 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1521,7 +1521,7 @@ static void __update_and_free_hugetlb_folio(struct hstate *h,
- 	 * is no longer identified as a hugetlb page.  hugetlb_vmemmap_restore_folio
- 	 * can only be passed hugetlb pages and will BUG otherwise.
- 	 */
--	if (clear_flag && hugetlb_vmemmap_restore_folio(h, folio)) {
-+	if (clear_flag && hugetlb_vmemmap_restore_folio(folio)) {
- 		spin_lock_irq(&hugetlb_lock);
- 		/*
- 		 * If we cannot allocate vmemmap pages, just refuse to free the
-@@ -1673,7 +1673,7 @@ static void bulk_vmemmap_restore_error(struct hstate *h,
- 			 * be freed without restoring vmemmap.
- 			 */
- 			if (folio_test_hugetlb(folio)) {
--				if (hugetlb_vmemmap_restore_folio(h, folio)) {
-+				if (hugetlb_vmemmap_restore_folio(folio)) {
- 					spin_lock_irq(&hugetlb_lock);
- 					add_hugetlb_folio(h, folio, true);
- 					spin_unlock_irq(&hugetlb_lock);
-@@ -1703,7 +1703,7 @@ static void update_and_free_pages_bulk(struct hstate *h,
- 	 * in an effort to make forward progress.
- 	 */
- retry:
--	ret = hugetlb_vmemmap_restore_folios(h, folio_list, &non_hvo_folios);
-+	ret = hugetlb_vmemmap_restore_folios(folio_list, &non_hvo_folios);
- 	if (ret < 0) {
- 		bulk_vmemmap_restore_error(h, folio_list, &non_hvo_folios);
- 		goto retry;
-@@ -1966,7 +1966,7 @@ static struct folio *alloc_fresh_hugetlb_folio(struct hstate *h,
- 
- 	folio = only_alloc_fresh_hugetlb_folio(h, gfp_mask, nid, nmask, NULL);
- 	if (folio)
--		hugetlb_vmemmap_optimize_folio(h, folio);
-+		hugetlb_vmemmap_optimize_folio(folio);
- 	return folio;
- }
- 
-@@ -2135,7 +2135,7 @@ int dissolve_free_hugetlb_folio(struct folio *folio)
- 		 * non-vmemmap optimized hugetlb folios.
- 		 */
- 		if (folio_test_hugetlb(folio)) {
--			rc = hugetlb_vmemmap_restore_folio(h, folio);
-+			rc = hugetlb_vmemmap_restore_folio(folio);
- 			if (rc) {
- 				spin_lock_irq(&hugetlb_lock);
- 				add_hugetlb_folio(h, folio, adjust_surplus);
-@@ -4020,7 +4020,7 @@ static long demote_free_hugetlb_folios(struct hstate *src, struct hstate *dst,
- 	LIST_HEAD(dst_list);
- 	LIST_HEAD(ret_list);
- 
--	rc = hugetlb_vmemmap_restore_folios(src, src_list, &ret_list);
-+	rc = hugetlb_vmemmap_restore_folios(src_list, &ret_list);
- 	list_splice_init(&ret_list, src_list);
- 
- 	/*
 diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 71aa340cce55..4ed2db189f59 100644
+index 7ede6b6fb4eb..336b1405cd6a 100644
 --- a/mm/hugetlb_vmemmap.c
 +++ b/mm/hugetlb_vmemmap.c
-@@ -414,8 +414,7 @@ static int __init hugetlb_vmemmap_optimize_param(char *buf)
- }
- early_param("hugetlb_free_vmemmap", hugetlb_vmemmap_optimize_param);
+@@ -348,6 +348,11 @@ static int vmemmap_optimize_folio(const struct folio *folio,
  
--static int __hugetlb_vmemmap_restore_folio(const struct hstate *h,
--					   struct folio *folio, unsigned long flags)
-+static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long flags)
- {
+ 	rwsem_assert_held(&vmemmap_remap_rwsem);
+ 
++	/*
++	 * The refcount must remain zero to prevent concurrent users from
++	 * acquiring a reference and writing to the head struct page while it
++	 * is copied during remapping.
++	 */
+ 	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
+ 
+ 	if (!vmemmap_optimizable_order(folio_order(folio)))
+@@ -408,7 +413,6 @@ static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long fl
  	int ret;
  
-@@ -436,20 +435,18 @@ static int __hugetlb_vmemmap_restore_folio(const struct hstate *h,
-  * hugetlb_vmemmap_restore_folio - restore previously optimized (by
-  *				hugetlb_vmemmap_optimize_folio()) vmemmap pages which
-  *				will be reallocated and remapped.
-- * @h:		struct hstate.
-  * @folio:     the folio whose vmemmap pages will be restored.
-  *
-  * Return: %0 if @folio's vmemmap pages have been reallocated and remapped,
-  * negative error code otherwise.
-  */
--int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio)
-+int hugetlb_vmemmap_restore_folio(struct folio *folio)
- {
--	return __hugetlb_vmemmap_restore_folio(h, folio, 0);
-+	return __hugetlb_vmemmap_restore_folio(folio, 0);
- }
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
+-	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
  
- /**
-  * hugetlb_vmemmap_restore_folios - restore vmemmap for every folio on the list.
-- * @h:			hstate.
-  * @folio_list:		list of folios.
-  * @non_hvo_folios:	Output list of folios for which vmemmap exists.
-  *
-@@ -460,9 +457,8 @@ int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio)
-  *		encountered. The folio that experienced the error and all
-  *		non-processed folios will remain on folio_list.
-  */
--long hugetlb_vmemmap_restore_folios(const struct hstate *h,
--					struct list_head *folio_list,
--					struct list_head *non_hvo_folios)
-+long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
-+				    struct list_head *non_hvo_folios)
- {
- 	struct folio *folio, *t_folio;
- 	long restored = 0;
-@@ -471,7 +467,7 @@ long hugetlb_vmemmap_restore_folios(const struct hstate *h,
- 
- 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
- 		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
--			ret = __hugetlb_vmemmap_restore_folio(h, folio, flags);
-+			ret = __hugetlb_vmemmap_restore_folio(folio, flags);
- 			if (ret)
- 				break;
- 			restored++;
-@@ -488,8 +484,7 @@ long hugetlb_vmemmap_restore_folios(const struct hstate *h,
- 	return ret;
- }
- 
--static int __hugetlb_vmemmap_optimize_folio(const struct hstate *h,
--					    struct folio *folio,
-+static int __hugetlb_vmemmap_optimize_folio(struct folio *folio,
- 					    struct list_head *vmemmap_pages,
- 					    unsigned long flags)
- {
-@@ -518,7 +513,6 @@ static int __hugetlb_vmemmap_optimize_folio(const struct hstate *h,
- 
- /**
-  * hugetlb_vmemmap_optimize_folio - optimize @folio's vmemmap pages.
-- * @h:		struct hstate.
-  * @folio:     the folio whose vmemmap pages will be optimized.
-  *
-  * This function only tries to optimize @folio's vmemmap pages and does not
-@@ -526,7 +520,7 @@ static int __hugetlb_vmemmap_optimize_folio(const struct hstate *h,
-  * can use folio_test_hugetlb_vmemmap_optimized(@folio) to detect if @folio's
-  * vmemmap pages have been optimized.
-  */
--void hugetlb_vmemmap_optimize_folio(const struct hstate *h, struct folio *folio)
-+void hugetlb_vmemmap_optimize_folio(struct folio *folio)
- {
- 	LIST_HEAD(vmemmap_pages);
- 
-@@ -534,7 +528,7 @@ void hugetlb_vmemmap_optimize_folio(const struct hstate *h, struct folio *folio)
- 		return;
- 
- 	guard(rwsem_read)(&vmemmap_remap_rwsem);
--	__hugetlb_vmemmap_optimize_folio(h, folio, &vmemmap_pages, 0);
-+	__hugetlb_vmemmap_optimize_folio(folio, &vmemmap_pages, 0);
- 	free_vmemmap_page_list(&vmemmap_pages);
- }
- 
-@@ -573,7 +567,7 @@ void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_l
- 	list_for_each_entry(folio, folio_list, lru) {
- 		int ret;
- 
--		ret = __hugetlb_vmemmap_optimize_folio(h, folio, &vmemmap_pages, flags);
-+		ret = __hugetlb_vmemmap_optimize_folio(folio, &vmemmap_pages, flags);
- 
- 		/*
- 		 * Pages to be freed may have been accumulated.  If we
-@@ -587,7 +581,7 @@ void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_l
- 			flush_tlb_all();
- 			free_vmemmap_page_list(&vmemmap_pages);
- 			INIT_LIST_HEAD(&vmemmap_pages);
--			__hugetlb_vmemmap_optimize_folio(h, folio, &vmemmap_pages, flags);
-+			__hugetlb_vmemmap_optimize_folio(folio, &vmemmap_pages, flags);
- 		}
- 	}
- 
-diff --git a/mm/hugetlb_vmemmap.h b/mm/hugetlb_vmemmap.h
-index b7781baa2ce0..c75faf3e5510 100644
---- a/mm/hugetlb_vmemmap.h
-+++ b/mm/hugetlb_vmemmap.h
-@@ -15,11 +15,10 @@
- #ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
- extern struct rw_semaphore vmemmap_remap_rwsem;
- 
--int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio);
--long hugetlb_vmemmap_restore_folios(const struct hstate *h,
--					struct list_head *folio_list,
--					struct list_head *non_hvo_folios);
--void hugetlb_vmemmap_optimize_folio(const struct hstate *h, struct folio *folio);
-+int hugetlb_vmemmap_restore_folio(struct folio *folio);
-+long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
-+				    struct list_head *non_hvo_folios);
-+void hugetlb_vmemmap_optimize_folio(struct folio *folio);
- void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_list);
- void hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned int order);
- 
-@@ -34,20 +33,19 @@ static inline void hugetlb_vmemmap_write_unlock(void)
- }
- 
- #else
--static inline int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio)
-+static inline int hugetlb_vmemmap_restore_folio(struct folio *folio)
- {
- 	return 0;
- }
- 
--static inline long hugetlb_vmemmap_restore_folios(const struct hstate *h,
--					struct list_head *folio_list,
--					struct list_head *non_hvo_folios)
-+static inline long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
-+						  struct list_head *non_hvo_folios)
- {
- 	list_splice_init(folio_list, non_hvo_folios);
- 	return 0;
- }
- 
--static inline void hugetlb_vmemmap_optimize_folio(const struct hstate *h, struct folio *folio)
-+static inline void hugetlb_vmemmap_optimize_folio(struct folio *folio)
- {
- }
- 
+ 	if (!folio_test_hugetlb_vmemmap_optimized(folio))
+ 		return 0;
 -- 
 2.54.0
 
