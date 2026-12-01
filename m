@@ -1,129 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA27C606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5095606A689
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hL7j7Xqo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bF7g1t11
 Received: by kanga.kvack.org (Postfix)
-	id B240F6B0612; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
+	id DA2BF6B0653; Tue,  1 Dec 2026 12:15:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B024B6B0615; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
+	id D54296B0654; Tue,  1 Dec 2026 12:15:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9EA576B066E; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
+	id C41746B0655; Tue,  1 Dec 2026 12:15:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 69A756B0612
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 99B5B120F72
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:09:39 +0000 (UTC)
-X-FDA: 85496050878.03.285BFE1
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf01.hostedemail.com (Postfix) with ESMTP id A7C5E40003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:09:37 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=hL7j7Xqo;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8EB7E6B0653
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:15:54 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id DDDF6140F61
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:15:53 +0000 (UTC)
+X-FDA: 85496066586.11.191474F
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	by imf13.hostedemail.com (Postfix) with ESMTP id DA92120008
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:15:51 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=bF7g1t11;
+	spf=pass (imf13.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=lylin1023@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796144977;
-	b=69oMXzXTfTrbv8cKGzE2K69gHCNWo5PfBOX2i5+Q+ikO1soRL4Mpf2CD2txVPU/mjXdosN
-	DdG5J9IFw8AhpZ3rTXWmxnS4MWQ6dqp6A+91ceLOeqqxBJTMIrSoe7K8uNhbQPH+W19jE5
-	rr4pr+X7rNh7uXC9n7k/whx9zV8iaKk=
+	t=1796145352;
+	b=W3Aq4XjQ2w525PeTbCvaB+Ud+l5f2aUhH79TD91tnTJ329b8oXNYjp/IeKVx+b4ciBl2oN
+	TtkWNiAKBF06DjGAcv/ikSNOrB4CLCYbgMImNK3adgMLgAtvxNwgjvN2Kn9KZLUE6VUG4f
+	V36k9k4zjftJlZp5GdgJ6h/D/ytaIhk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796144977;
+	s=arc-20220608; t=1796145352;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mHKosnmVfMefelwvlH55fIA7MIFhswWE7kSf+qYgPfY=;
-	b=z4smJUGRP6oFF3OELb7adUNnC+frNjfG+P8IrdUJF/Jcwp300q9p4qCIvHCDv1870BIaDM
-	2WyZY7Gv1O2YL8jSbF5w2EOWubWUMv9/e8vpvaOvSYaf/7SdzeG4lXXyfjTJvZEEGM1YLH
-	T2bHOPO3rcIASwOviukTHJ+R1SISqWc=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=T89bBx3RWMSmju2HwArOfr9E9B+AJ7P4dBheuEaDiH8=;
+	b=HcjKrKRAJRx2Qv+udfdHokGPFBDX7OxUeKf95gBOAMKirkl7Vmumbx18FelA2Fj2T6HTE7
+	L2JKawkr9OiEqKHN/xte+Pb8klaHz0dBY8QMm1VDlFWDieKyiGlLUvNsAvgckcOdu8gumW
+	SJ0hgo6DKvBCxe80I5bLs4BUQSlEQaQ=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=hL7j7Xqo;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E53081BF3;
-	Tue,  1 Dec 2026 09:09:33 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 687393F7D8;
-	Tue,  1 Dec 2026 09:09:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144976; bh=aLdBqKds4tgyBiJoiw/wl9JHRB5jSu2VEl2H3XDB/NI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=hL7j7XqojfEqqMsalZsnym5CKfFNk1zlTDTkigecjmJRtWb53E9jyLaO79fhp4ArS
-	 UENtA/wPiGpCMApRkWeoo85guZYa3Hy0GFrzVC/PDLSd+tFOfLOXA4fHngFkfvpB+4
-	 wVsXE6YgsY0mupK8lkwXrGnLscvqC3XnKWbUlwaA=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:22 +0000
-Subject: [PATCH v4 20/20] Documentation: mm: clarify behaviour of
- compile-time folded page tables
+	imf13.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=bF7g1t11;
+	spf=pass (imf13.hostedemail.com: domain of lylin1023@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=lylin1023@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f06ff94acfso58417275ad.0
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 09:15:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796145350; x=1796750150; darn=kvack.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=T89bBx3RWMSmju2HwArOfr9E9B+AJ7P4dBheuEaDiH8=;
+        b=bF7g1t11BFrdNmYr9KmC3yzOeWzxiSV3SiSGNCTzATyDmehK9jmdBFm0XFTNlBuRjL
+         5r7WQvDCy34uEHN6VLZfWIVdboebP/VY0XWEYTPFzgj5I5GqWqYEevY51tT9LHLf2f6z
+         7LrmCaOffYjRXuNYmSlJdgDoElUkNTr11V9GjUo6ZNRsXFxY+NFxL9HyOkEfij6oOsHb
+         khkRmkMseu9xxFYP7aF9m5OEtahBwmyLk0SEsqrNdipzr1Hd4j/llQF8oFhSWCXJIOos
+         M5IxTDoVDqDLYK9v9TOGsgowfjdSm7Ae2yb1aHixG0H9srMqy/zageyQyk1D4GsxVl8h
+         f/Yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796145350; x=1796750150;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=T89bBx3RWMSmju2HwArOfr9E9B+AJ7P4dBheuEaDiH8=;
+        b=jRpSXuTarE8jgtMM74W16Nv0Qbn1BOmbLApL46oPIjJowMK78HqDcicn0C+RO/AXQe
+         MtqqDaidV+e8enAVnzqjs6/F9F2xE9S6ktT76kMw3ATJHD0xzXPUzEFExv8FrLr6YyvK
+         Vi4NOGDcCdNnTa8zGt0T/NFxH92NOVZVHxfmdwa9DHx6Po0saodL1PR3VPg4uEzKQVS/
+         Ir4ZLvk6ZbFsX5H83KUiKMCsRcHBZb/9/WuJxZTSwjegiBeHQn/G9NF39YmwX1e4s79X
+         xs9MlulnWlPJICw6lWPyiA5A3/kQYXqRQW992a4vtcwLrx0n5IR4Ik8NMTDdREigXx37
+         InJw==
+X-Forwarded-Encrypted: i=1; AL+hErGUvF2sfRDZ7zluJRe67Jitb7hnocLS47Fy1TAsTqneHbOd0G61rZ6sTOOFS6dUrAItkNy4R5kRYA==@kvack.org
+X-Gm-Message-State: APuU4Z+IhB59uPqF2hHF5u8NTONHgXyhDAdk2rG+m6aknGihoVCakK2n
+	Ob59CWMDSzjVrT62cwDuqpfM/l+V2azBgiajv9DbS7qtPpVf/k/JGd0H
+X-Gm-Gg: AZFdTZfx+/IIk83yHDS/NiGHyyTAkW1a5jYJtBf4fTnxvginyhmhQboSyoltcLjexcg
+	aluxrnDpQHYWyNXWhA+88VU1eVh0yc42xd6auxkHxX8BedJXFsGV0icVNKHw8su9NpoEy2X99Rc
+	0DuZxGk+6o4WszftqdJyxAmW42sim2P85Tsl/USoXiqphjq5JIFd/E9+E7kCGosgvIhaSEXhiSN
+	6jUOogH2dhmH/qGP2vTZ6a0nguXmIS2gm2Nn2rwRHJhXhbX0FSJiXgjr4kjlaX9rTW+UD75uIzB
+	aXdnu3bdrZP/6zFU32InnqC5LH3Fl/xQkEQXQlaxaZ7nA5Lr4+WPWwBHixQSXblQKSuoJiTNv8R
+	4Tl41Qom3pV2+f9zSVJppu4OU7rWJz8UAEHpMAQ6zvnSXJ0C0AcIEdpMBjep9DyHVumyfDMaHvL
+	6TrALKwBJgLQc2BSydLDIFYTkAgq30WGYAqJjx1icfobDJsjMZRGMjEuAUylw/6Kw6ir1I6jMkG
+	awqT7klG2D9RWOxQaujlIJXe3XfKUTrUsYrKC6j7Btp/+DrqAkPpiOYzMKvVR5nDTUnI5yOl+/H
+	C2I9PMlVrvqRv+OeklIjTVIywoY04xEWdB/igOWlIqS2VZIWPPodlMQy2fol7nodQkJqWaV4GZq
+	7V3A=
+X-Received: by 2002:a17:902:da48:b0:2f0:382c:5597 with SMTP id d9443c01a7336-2f03f1a52aamr368010465ad.62.1796145350454;
+        Tue, 01 Dec 2026 09:15:50 -0800 (PST)
+Received: from [192.168.18.15] (218-35-178-218.cm.dynamic.apol.com.tw. [218.35.178.218])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm187738735ad.64.2026.12.01.09.15.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:15:50 -0800 (PST)
+From: Kurt Lin <lylin1023@gmail.com>
+Date: Wed, 02 Dec 2026 01:15:45 +0800
+Subject: [PATCH] f2fs: let memory-failure remove poisoned page-cache folios
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-20-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5395; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=UYxLtTvW6WFn0RnVq2xKiwnnvfSRx75/7GTZwYwFk2c=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7DUTr7znNg9FGH2l+ewZOHqSnvyN4jnU23V
- TWGYcFpezeJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wwAKCRBt1cPRWsUx
- MwNpC/9aTUgWWX/RW0RVevd0keTcF8XPE29rKAUDWflN1SuPz4gD75d0wpWlIHSjumW35mSbkfb
- tFqhJjR3XNJKiOpN/T35cNaJXrPD6mzQpr/UZVQ7t7wbe5LN9veXB2psu9ufC/Wc1PswORNC0or
- q3lVoG7DYNqd1//jt4o+yu1tfWF9Zcswmrm3u2gH/RbX3YjLTVjqKcIEV9H22JlHG3gfpT/w3Sf
- 6/8Xp7qf1lbUSn3t1PfPnWVExc3Q0k4+UCRww5+rZCsVBKa+xBFNVD0EujXJOE39sbiyJDdyURL
- igSLZQpQbxEgUm+CMNA6XuDiY/JS5rdcr8Cmb4Pj2dGZovX24U0UGsSAhqa+Vq1w2nte+AlSw6n
- /yjuCmZKSzvaunbJnwruiGypd3fK62Cp9B8F7tKOnjFq1f/m6aBP2w2l/IhGYYZ8sKgXvMEcoXU
- Rj4FoukhjPGCxYq3WcNB/vbBnY2NP8rG1tohrbWZdshVv/WWJI2x9HYpsQdbP5TSwLuCI=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Stat-Signature: n7uxyxn1hcuspqo3madzi5oqah8843eu
-X-Rspamd-Queue-Id: A7C5E40003
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Message-Id: <20261202-f2fs-error-remove-folio-v1-1-645aef601439@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCQAwF0KuEv26gGbHVuYp0oTXRgDaSgSKU3
+ l3wHeBtaJquDZU2pK7ePBZUko4wP6/LQ9nvqITSl0FKL2zFGmtmJKe+Y1W2eHnwYZyPMoznk9w
+ MHeGTav79z5dp339/IO0gaQAAAA==
+X-Change-ID: 20261201-f2fs-error-remove-folio-37c5167981bf
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, linux-mm@kvack.org, 
+ linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+ Kurt Lin <lylin1023@gmail.com>
+X-Mailer: b4 0.14.3
 X-Rspam-User:
-X-HE-Tag: 1796144977-178619
-X-HE-Meta: U2FsdGVkX195Fp4UZOuojVABiRUBDez26uXlNRih+FS9HwkM3Gp9mfnoJBoogMyo5D9tsFUE2jj4fqcnz5yjSmtxcQjn0V0IVAhH3jNI81YdSTlw6H23bHZVmHfLeVnylS4p+lgJWjIJqrkjteMgbrNcO8pfSXNkNz3S9DkOfuvy2tLLqRcdILmD6W2OQATkD3gVCEv+orBuMoFxFY0PoxYlej9EzylaZyeucSn40wGgrCH6g315UQksuXewBvXDcvDfQA/t1KxqDgpmYm/E8S/EZr5/b4d+JjYYTCIu5URGchsob8KVm+mgAEBode1qPO+C9LZ8dkJaj4vD0yL7FAuOj3pQfO7RNnWRi36V98x7UyUFdZMUg7WUn9sbqGpPy0/3EjYi+7LgPTOrNb751MvUK8Kbak7JRq81EEGg+3PomfwS7ZX2Q6F/YDYsFbqpzTXCqVCKNgrKPe+FsSxeDrUaSMr0leWn93ouN0N8jIhlMxKQ9KecUj1kZLy4+P95K9IaHqyE9IVgjnTBXhN1ulYeJo6JoXalsAe+9ccpp0Urs8hvoQnyQMMLyqu91BCFQiRMLl9PfT/eFuIhOvPchhZknMjRrNEapTNy3vXjwJf2uz9N75OC3Y6k82hnGcjxzWYLm4abrWveKa5dYES6XvfH3H2APlHmkqJu1E45n7yLAJwSb9YvSXcUdrXpPsVlqKIWSyocyztmBdS/ecDG9UBfRRBHaQQqQ6bsXPgZeOdXEKKgQamNd36jLHMdZ1jb7TZGWjy2aYukugDbXt8rg0GldJM2SdJcrpdL5rcYpCLR9NdSP76dGOq1byzJJx9PeBwBUjdemSd81XetQegeJzXlnNjmKaLHtQjQwDtwLH4IP/EAFJxkkW2JgJ+mB7d+tE93czz59TiqHGG0aOrAJfQuRM9sGIrco+D4M4FPXRGp8LjgcQJy2XKvAY/yWQ8rqCjgOtJ2jUCr4T8xy+S
- 56i5chCL
- 3QjB6aYWMQ/LstUON4Xkc09xGTpdRe12fFisKBymkzjYaEAKxeVYleioO5UOwQypNO8XjTmn/7Dce6nozUm1qdXdfcd68F3P76yo19TF1EeOvjKLe09as9Pv6hoWrjMoVnaZdlATy/HqHPK1LvJdm4nZmIRcRvB0H8/dVqedpUyyAhErMYsu+mRuXB8h7oaaBhdZl4JOh2imLJ3+JRGAX5FMfCFQfNo4khhTolxrz0gH+YcsuGIA31Esf5OAyECQ6O6Dx+lROwPoRrFbYx15+riwKVQShmHPg+7bjgQv18AVD0FbR7p9bdJJnrzTvuzDc0uwkZiojDm9t0Dt0dypSDi7cyqYBWwohsZ2fKDtej22giOpFT+D5saqtLN8B5Sq0IdGrYLPA4sFV+jMoCb2iHjc2ARZe4AKDEJliddGl6yngEoPSElWMF1TccVoPATrMYhTIMvY17Uu8BzwAVeigtg3qiYUZKP+DBnkwQIb6SK7Q2IX854R51JsZOXfh+416+0MPGD4UXsRgPOOvQnnnYdamzuewqsjeIjxt
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: DA92120008
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: ru4rynax6e8apg9rz498z1xgcz5j4h3w
+X-HE-Tag: 1796145351-109869
+X-HE-Meta: U2FsdGVkX1/etUjkK/7s4K9qHFAOVuZpR3TyeJ4qmUNPe52rhZnwvu+DD9POJ5IHNN7BAVWbFFbdAasuHiKsWhS/tC8zHjjXVLxBZb3a91LvUORsZVn+JFf6rQAXgGViW5/eVknQZ+r/pFH+kzg8yIy9VFX+TJO4m+AybR/WapIOpvNYNdeZPbT+xLiI0GgKGjup+pISrm9rO+I9gAVODDQ762orQpFfzNimhXgYyccpHmHwaCdHvolOwIlHGtEOAKvAa9iFUvYKm50Ig1IpDgsbi2LQdaEQVvnXQGQ+3xvNd21sU7Cevl0UTwOkwOSiEUoyrVMM8PjKqdrp6A8RiF0hwSy7GGMRcSkbPN76zlI80GEs2nF3dV6vh5YSMHGbVg8vbHqBB7yyQJPotp3KQvsfOJDeGUsJy/cuTIDHAQ/nKL8P3L/dq+pgTZrttwQvu+AO4pO64xP/il8y6u9u8rHKDq6I4q1ShUIMNuWD5TtmfSSy1JsyAeWQ9HyPcFFcSHn3fNFmVDOr+qqOVjcLFsKaHWw1XSUmRH8NLkwNqQaB1kq8dze+5pOvuBcJ8Zqza5ExdReQDe6ZCYdSbubBuWfYV1nLXAbf4fURyFfwJPaozE75oWoEvAsgzaAKMYky3tzLbRzm24cObuohkKiWwa4hNxQRYJHaxkMOi4G5Kbvxj7HqqOnQ/atsBI6hFrQLhNFVRNlL0+CEIiKCJQpI6Zcqo9c7twBxPPUDjNB2hoozul9faQ9MuibuzMYyqed1JFrZ6RCf9lD9ruzRbuX/TJLzyoOFyqL/zxHOrojvHTFnHNRiXxGbxnLpBTtJV4t04edo8a9UCdfSY/oRVeY736eQj9OANAtbWdLNxM7pdsT8eDI3vtN2Z/FCAm14NAzlfT6JvNGdKsLFs+p7MhXmFGvcfREBL6E5YuVf5Vp9+NxqYQzj53cWaPimjUI0X0B8ZUO9s9eqRUgJcjYmxQT
+ 74qoEUU+
+ hkSxH1DMQbiWW+K2+hscAUM+U4/3b1RbQXJvE6mPx/jWKSaf+owJ2eGWt2eIKU/uXIecLN75y8BN5rXkLdah4/eogvMcAvILQcDOpEF85h/FZ8JW6yO1WvKH+EVgbLxgJyw/EsZfXzD9sU+isRKI0AL4gqiO/TqW5UdadWL6otX5+AGZwOgoyg/obA+6UekjKuqPdTLGvnxMNzC7RsG0DCAduvZuXqgFSl/yiLdruWGQl9EUxSnfnjJx6lKtpkjK/7vfQK96EkViHOEvMdgijNTTaD3Y/4CG3RGcyXwgmaDGwmXbZ8Uj/oBE73Sps9fYnr4jnACRcCzidIThjPSmP/6m4oePHv/AbQ12TUQ47+0KeMrVVBxFiuj/cSc7vPe0OAoc63VQkT2QbBR2tIgwWw68/Dp8yZCbInR5Ojq3yiW7HkOEQs0DumcfWXtP6xQwVGLRXPXMoJc7WHapfIcgV2tBu9jVtt5AatCFBzRgtfxemtUtA6Xvm87oS2PQdlff+HLrq25+fhljVqzZ4XoFG3SGlkSaIKw/bvQKZVf7S8DyZEkeNQ5vHBjj+EpS19OazkzuZ0Mn+3NSUCq/WyoXSyyKkrwVPUPsN6Sdyh4IwC9/YlpcPXK+lisrWZdvqdFRxB7gI5DG9LVoXnUUGc13V5ffQoSYrai2QYPAm4EqN9jEpBSg7wHEZ623TIxokgCSUV008o6tK0s12/lvDgyGpPcAsPl/LvWkG9k8KUQV6PnT5LpNxtuXkujHb9sVSG9lD+WGWJLmOSc9rOd5M6a+vZUWNTBrOM+aFTKscBaP8BsWrbKk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,120 +130,78 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+f2fs_dblock_aops has no ->error_remove_folio(). memory_failure() then
+falls back to mapping_evict_folio(), which cannot remove a dirty folio.
+So when a dirty f2fs page-cache page is hard-poisoned, recovery fails:
 
-Compile-time folded page tables are not necessarily easy to understand,
-and even people that were once familiar with the concept might need to
-refresh their memory.
+  Memory failure: 0x6289: Failed to invalidate
+  Memory failure: 0x6289: recovery action for dirty LRU page: Failed
 
-Add proper documentation, including a nice diagram, for the current
-design. Mention details about dummy functions, including the recently
-changed pXdp_get() helpers.
+madvise(MADV_HWPOISON) returns -EBUSY and the poisoned folio stays in
+the page cache. read() keeps returning its contents without an error,
+and the next fsync() writes it back to disk before reporting -EIO. With
+a real memory error, the kernel keeps reading the poisoned memory.
 
-Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Set ->error_remove_folio() to generic_error_remove_folio(), as ext4,
+xfs, btrfs and others do. The folio is then truncated at the time of
+the error, and f2fs_invalidate_folio() drops its dirty accounting:
+
+  Memory failure: 0x742b: recovery action for dirty LRU page: Recovered
+
+madvise() returns 0 and nothing is written back. fsync() still reports
+-EIO, and an atomic write with a poisoned page still fails to commit
+with -EIO and is rolled back.
+
+Found and tested with the help of an AI coding assistant.
+
+Signed-off-by: Kurt Lin <lylin1023@gmail.com>
 ---
- Documentation/mm/page_tables.rst | 84 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 75 insertions(+), 9 deletions(-)
+Tested on f2fs dev b61a029304bb in a QEMU x86_64 guest (4K blocks) with
+MADV_HWPOISON on a dirty mmap'd page. The two kernels differ only by
+this patch:
 
-diff --git a/Documentation/mm/page_tables.rst b/Documentation/mm/page_tables.rst
-index 126c876282509..d4f3e2e343ca2 100644
---- a/Documentation/mm/page_tables.rst
-+++ b/Documentation/mm/page_tables.rst
-@@ -143,15 +143,81 @@ pointers on each level is architecture-defined.::
- Page Table Folding
- ==================
- 
--If the architecture does not use all the page table levels, they can be *folded*
--which means skipped, and all operations performed on page tables will be
--compile-time augmented to just skip a level when accessing the next lower
--level.
--
--Page table handling code that wishes to be architecture-neutral, such as the
--virtual memory manager, will need to be written so that it traverses all of the
--currently five levels. This style should also be preferred for
--architecture-specific code, so as to be robust to future changes.
-+Not all architectures support 5-level page tables; while for some of them
-+the exact number of supported page table levels is known at compile time,
-+others can determine the number of page table levels at runtime based on
-+hardware support and address space sizes.
-+
-+Generic page table walking code always assumes that 5 levels of page table
-+exist. To make page table walking code not have to worry about that,
-+`compile-time folding` and `runtime folding` of page tables are used.
-+Compile-time folding is mostly handled in common code, whereas runtime folding
-+is exclusively handled in architecture code.
-+
-+This description focuses on generic compile-time folded page tables; for
-+architecture-specific variants, some details can vary, however, without
-+affecting common page table walkers.
-+
-+When walking folded page tables, all upper page table levels up to the supported
-+level are skipped in page table walkers: this is achieved by (a) treating
-+entries in upper page table levels as present and pointing at a page table; and
-+(b) having page table walkers cast the entry pointer to the next-level entry
-+instead of dereferencing that table. From the perspective of a page table
-+walker, the entry points at itself.
-+
-+Assuming compile-time folded 4-level page tables, to achieve (a), pgd_present()
-+and pgd_leaf() are hard-coded to indicate a present page table entry that
-+points at a page table, and to achieve (b) p4d_offset() and
-+p4d_offset_lockless() simply cast the page table entry pointer to the next
-+lower level.
-+
-+In the current design, this is further modeled by having the P4D have a
-+single page table entry::
-+
-+        PGD
-+  --> +------+          NOP4D
-+      | ptr0 |-------> +------+           PUD
-+      | ptr1 |-        | ptr0 |-------> +-----+
-+      | ptr2 | \       +------+         | ptr |-------> ...
-+      | ptr3 |  \                       | ptr |
-+        ...      \                        ..
-+                  \        NOP4D
-+                   +----> +------+           PUD
-+                          | ptr1 |-------> +-----+
-+                          +------+         | ptr |-------> ...
-+                                           | ptr |
-+                                             ...
-+
-+Note that the arrows from PGD to NOP4D represent page-table-walker
-+transitions, not pointers stored in the pgd entries.
-+
-+Using p4d as an example, `nop4d`/`p4d folded` translates to the following:
-+
-+- p4d is considered folded into pgd; both are operating on the same page
-+  table.
-+
-+- Most pgd_* helpers are hard-coded dummy functions that ignore the passed
-+  pgd_t values entirely. Exceptions are pgd_val() and low-level helpers
-+  set_pgd() + pgd_page_vaddr(), which effectively translate to set_p4d()/
-+  p4d_pgtable() to keep existing arch code working.
-+
-+  Architectures must provide p4d_* helpers (unless further common
-+  compile-time folding applies).
-+
-+- PTRS_PER_P4D is hard-coded to 1. Architectures must define PTRS_PER_PGD.
-+
-+To avoid reading a value that will never be used but cannot be entirely
-+optimized out, compile-time folded page table code also makes pXdp_get()
-+return a constant dummy value.
-+
-+In common code, this only affects pXd_val() when used for printing page
-+table entries for debugging purposes. As we don't want architecture code
-+that uses set_pXd(), pgd_page_vaddr() or pXd_pgtable() to accidentally
-+operate on dummy values, the compiler will error out if it detects that the
-+helpers are used with dummy values. For a folded level, pXd_page() must not
-+be used and unconditionally triggers a compiler error. Architecture code must
-+instead call the helpers on the proper first page table level: e.g., set_p4d()
-+instead of set_pgd().
- 
- 
- MMU, TLB, and Page Faults
+                               before            after
+  recovery action (20 runs)    Failed 20/20      Recovered 20/20
+  madvise()                    -EBUSY            0
+  that page on disk after      poisoned page     not written
+    fsync() (O_DIRECT read)
+  fsync()                      -EIO              -EIO
+  atomic write commit          -EIO, rolled back -EIO, rolled back
 
+With the patch it is also Recovered in a compress_algorithm=lz4
+directory (chattr +c), and in a 4-page file the other three pages read
+back intact. fsck.f2fs shows nothing new. The mm memory-failure
+selftest passes with and without the patch, as it does not check the
+recovery result.
+
+Not tested: block size smaller than PAGE_SIZE, large folios, a real
+memory error.
+
+This is the f2fs counterpart of Andrew's FUSE patch:
+https://lore.kernel.org/all/82801b542ac4481a85ec2c869294ca28.1@linux-foundation.org/
+---
+ fs/f2fs/data.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index cdc9e6e8633c..6df85fb7d5af 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -6403,6 +6403,7 @@ const struct address_space_operations f2fs_dblock_aops = {
+ 	.migrate_folio	= filemap_migrate_folio,
+ 	.invalidate_folio = f2fs_invalidate_folio,
+ 	.release_folio	= f2fs_release_folio,
++	.error_remove_folio = generic_error_remove_folio,
+ 	.is_partially_uptodate = f2fs_is_partially_uptodate,
+ 	.bmap		= f2fs_bmap,
+ 	.swap_activate  = f2fs_swap_activate,
+
+---
+base-commit: b61a029304bb5531312ebc133b2a895d14dc3fee
+change-id: 20261201-f2fs-error-remove-folio-37c5167981bf
+
+Best regards,
 -- 
-2.43.0
+Kurt Lin <lylin1023@gmail.com>
 
 
