@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08F2D606A334
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 08:36:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 601E4606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 08:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa8jtMis
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJyxv+He
 Received: by kanga.kvack.org (Postfix)
-	id 037E56B00EF; Tue,  1 Dec 2026 03:36:15 -0500 (EST)
+	id 4A45E6B05BB; Tue,  1 Dec 2026 03:36:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F2B6D6B05BB; Tue,  1 Dec 2026 03:36:14 -0500 (EST)
+	id 47B696B05BC; Tue,  1 Dec 2026 03:36:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E40766B05BC; Tue,  1 Dec 2026 03:36:14 -0500 (EST)
+	id 3934A6B05BD; Tue,  1 Dec 2026 03:36:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BE5DB6B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:36:14 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3F8C6A872D
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:36:14 +0000 (UTC)
-X-FDA: 85494757068.07.5F8472E
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id BAF556B05BB
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:36:16 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D95B61C4842
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:36:15 +0000 (UTC)
+X-FDA: 85494757110.02.48D5F33
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 985521C0003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:36:12 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wa8jtMis;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 3B667A0009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:36:14 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PJyxv+He;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796114172;
-	b=pY57kRCEiV500l2tGnb2VtSNO8i95xgCS0UPMlQpoE1/ghZb8fT8LfxwUdpDQAc43tYDk/
-	qJ4IuqyRZmbT9EBmq4+R4AK0fLC+UsKVbIqctVdVqmigkLQ+ZyirYraHaPbcOKWnxdweci
-	GcibabLu6uABumY8qUX56voRnbRN7GY=
+	t=1796114174;
+	b=kws4HDmUCfSibhtUznxAB3zguKTxJHru8sdlitnaJCtCR8BxOuq73Tvs2fFz6ih1x3xTTi
+	j0YQDV66VpgPh+V8zP6UvQheD/yAiJj+CHllubDhmtCRocvo0WpsutUtN64vIbk92S2+Xx
+	kUV6t9KwXJonuIzqNm/HVN9DIT852gc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796114172;
+	s=arc-20220608; t=1796114174;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zwp9Wcy4/Zw+4E5p/c3IpdHI/1PtJ3tg02XvccDQrCM=;
-	b=idIf6FlGYltX4h6hNmE3fs3+g3Y0YwmfTa8WM7UQudGWTo7q/2EKYC/cSTSBGPQzG+8kpx
-	WdNK3sA3+orMvuc5Dw3kqnLRoVa+f0GeDBa3FBXGtjLsiPAMjdxUXw1ygA0VO2E6ArhRF3
-	uPWzWMd1IHxlPvskRxcxJKX15PsZ7z4=
+	bh=sd049DX0U5efurdNPSlawEL3oFtfIn/xgFPJ99h68K0=;
+	b=mK7Nl7OLYhctRUhcBX3u/PcQzdFMKrDV+MzBCHR4CR23/SHaDjV4ikQcH8KZ+YK3uOfE5J
+	XmNP8QwuoTjniUTnAEcxISSNZOUHakcApScJ68gIZJoWWAaoxhYkznTc/6N9pKGmY+dhXX
+	ao8rP5prkSEHv0RrXNFP07z0pRDmpXs=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wa8jtMis;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PJyxv+He;
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7FD0C62043;
+	by tor.source.kernel.org (Postfix) with ESMTP id C4AC7623A5;
+	Tue,  1 Dec 2026 08:36:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BFA1F00898;
 	Tue,  1 Dec 2026 08:36:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 158031F00899;
-	Tue,  1 Dec 2026 08:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114171;
-	bh=zwp9Wcy4/Zw+4E5p/c3IpdHI/1PtJ3tg02XvccDQrCM=;
+	s=k20260515; t=1796114172;
+	bh=sd049DX0U5efurdNPSlawEL3oFtfIn/xgFPJ99h68K0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wa8jtMisnFbwA58phnhwjTPIieiHN34sbN+veAzIe+iymTP5Hm2+PfHdiLZ25V7sE
-	 M6vpRE6+1P54VfwbAIJH48X3lrGlo/gdaAYyWlD8RuOf2tIq9oAl27j1XHWraWUzSp
-	 0eNH7r1666OU18QZYIoPKLvfXtRTN7XXaspi3ncFa4mP77rrcqMfQO9rTSlFpKWlPP
-	 LgOA9bZ5gHn7zsqhhyJ6jmeKxzZW+7wJnA28elnZy6HtYKy+BlpC4oWjbbivsNHFEE
-	 Ke4nbpTDEbLIl8jDZNraEOqozgaKpQdNj/rCq8WSK1JGbhfkddSEXdhb+sE3D2aZBh
-	 C+OtH+4KazPCA==
-Message-ID: <sashiko-outbox-242853@kernel.org>
+	b=PJyxv+HexuxQtoZg1BQodEQmtT619IpCxylrGjDMawYCUnZcRdW4d2ZNo/ey54GHT
+	 I/oYx9bM/ElOlpEhDguWZJ6rOC9OyrLcRUBJ/Y5RyrQTZ9MW1JI9RV4ioPxeXAlGWP
+	 SpTQrvlTxwIx6egvA8VLwGKOiYlxw0CBsJs5FIOxip0IDzc+vVgSTp1NSpMChvTHxK
+	 uotwBZeHJKFfyqi08u0PfpgLG8bXxEgVaCT1uxCF+ZUBxWEdGgVioRQ9xrZ+sem0nr
+	 ppXOGBU70TP64+MFaHHAtF8jDbFVd4U8C+Efs7kjw9h2ngDQQtvPRMlth5phDJcfWW
+	 HDhxVRftMja9Q==
+Message-ID: <sashiko-outbox-242854@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and
- MADV_VOLATILE/MADV_NONVOLATILE VMA handling
+Subject: Re: [RFC PATCH v1 2/4] mm: add PTE_MARKER_PURGED and TTU_PURGE for
+ purged volatile pages
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hirotaka Yamagata" <hiro@pisnp.net>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "Liam R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "David
@@ -74,25 +74,24 @@ Cc: "Liam R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, "John
  Stultz" <jstultz@google.com>, "Minchan Kim" <minchan@kernel.org>, "Alexandre
  Marciano Gimenez" <raging@google.com>, "Tatsuyuki Ishi" <ishitatsuyuki@google.com>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261130083407.2669584-2-hiro@pisnp.net>
+In-Reply-To: <20261130083407.2669584-3-hiro@pisnp.net>
 References: <20261130083407.2669584-1-hiro@pisnp.net>
- <20261130083407.2669584-2-hiro@pisnp.net>
+ <20261130083407.2669584-3-hiro@pisnp.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 08:36:09 +0000
-X-Stat-Signature: qwsqnjtiu48bu586qztzs4aguc56eg4r
+Date: Tue, 01 Dec 2026 08:36:11 +0000
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 3B667A0009
+X-Stat-Signature: r3phszc3m3a3xtpgm8xmihjziysafpde
 X-Rspam-User:
-X-Rspamd-Queue-Id: 985521C0003
-X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796114172-918191
-X-HE-Meta: U2FsdGVkX1/y6wUnt90O3kZ4kUezE0gH5UFd11MVW78iutKQzuCw9lz7Llm/+aUAQojOM05B4AkfLRZKIuQwReT9CjwNZ2MEJIIFrLH7nO2QwP5KWZtC5ndUOhY+ui4eT9rudoRy8JFHkwkGH24z4Y1Rb5q03xv8ioZRddltNJMtyZZrUL2uVDmewlTZzFIoDtKPGK9+3DnT/SJNyqG6uQ474TObExbku/PlsI5MJC4yT3PY4FGWZJEdbxxJw3OMw25wCyuFpOywwUTtLWLLi429DDEz0aP77InLBBzsPbOfrh0mSEMvQ6eBzX13Rz45O7UqpPqEddP0Gc6ONJme76YVLhacs2b0QMrnIiP6Xpg3qFeJCbd9Szq8vnBZfDG3EYiDMl9ET9V/o+JsfHjIRYS/+ocqXY622nIcheLlsQEF/ljq8/OmGaSypCz7LtwKpgZUMZHE2dRdR7BMcVMvJwd5OR1SnrqmpaCzbIjUhQCiSauBMPXvROuIKa2KXX/wluYfXPTzMU+kgCOykGrlgebXMR+nhpaF15heUZoCMD4XyqpJCEXqXNEqhzz5USBW+AK1J44Omts7kK0/38A//4zJTmiiOlqIZYx5QXuHCa/dsHy/Fd78otdFcBw+4ACbOF67y7IYkmyjd0+8EFF4ELSEHm0KLM/Suvjh5fF7LIcbavtgl17qC6GGz6f6gDtD9kwAVODPTQPUNw8bJGc6Xfqu0bs6PR4X987vS9nDFQO/SfdWUjxgPlnuyv77UHx76BWuV0AEUjDleZy9JA6kj7E6FuuxVn5qqoEpV58MoypViyHDP0CqiA+++aRUaOa/8zgyl93n+boV9S2g7TJfNxG9ax3p+cSe4Hhxt/CjLfBJ8ZPZRD98cftVyoQuUxe4IsK2F15Q0ShkDGCr+JR6AVGyQeesEe93wzVfkSFU2w5Vlm4xZ3m0vfx7C7mDGZIR7h4FHLGDFwI6tMsQa1I
- zjFlWF44
- 5r157VXi0+Xvtv+9XGKpDCrjjGvuaXHk+3bWljpw2v29KjSlPHo4qNScrAarSEm+miOlN3WztVWjDIQLVUX1Bk7EthUSgHRzKszaBYQB437JRySYu2MyMbc9oVDkW6YDQDPvNJD5gIiY4sRoLv6/dADzKnelrfXmfA5uavwihaIUTxNRJMBB1qvkESy8NlyuuMHHtf4kMI0PJI8kBzK5l0YUuByFTQLtYtTNO0EYGOu6f/02iU9pRH2o8c1cT9qk7W7jSD6GrjbYNSWX2zXQjzF9CArFsrnweLJQ/n4re9m9nm3jRShUsktQD0/hPEzKSZUyPrhRaxhZ1sBrwhYKRy8M/5bhvmLfM2tKW97ZNtqszZ/0YBOZ5K1GfEW28OYxaDJHfYPHv1amKKIIJ6MFKl4kVDzFklqSNqF19SDnXeZHdqinxFIiv/6S/2f573ETFjvbTW41TmosmMLaWMWfqZ5flQLjvuWfF6DydbbzPSsiVBU4T0QY8UW50pJZcOhV2zAOd3pq5q+iYXWnRWzP3zPdcI0spxX/olCPxrMWqIo1hnO35eF+mSO1YCNigi6SjG8kwz1mEvDb2tjVnZRc+/5dRQCYf0LVB7S9PIv8BVxXTSrafWRp2S2jqlzSdxBqMBcBlAmtZprd08XS1B1VJ9yF3/634albe3hE9foy0GxAQK4sMvVZ1kCn2EHX6CWBzmPidTkGce1y+c+v6qWfQfUAR8Zdb8OImz7Md45HzBiEH6T909VF3xrAtJRXAj7SzSRlASOx51A/fVFRPcE8a4ZyKadwUh1Rg1XJCrqdScT+1mRaDc7+97ox/lBgRCWSmISojmqcHQHN8AcnPp1GWRRpcXjDkqbRzEX1Caxlzufd/qAkZGslhWeXjoeB1StiVu3SJJf09uEuoS36rReTkXdRm3/qHPn/wvEeEN+E9CIfUPVOFpkRjoSaDg02Qk0x9c20cFuGfTVcljERts/GUXVOp2tzl
- 6M3ehIrP
+X-HE-Tag: 1796114174-219073
+X-HE-Meta: U2FsdGVkX195Nu/qgC73877Kdd8z+NH2h0JsjVSenphBxQFvF9qIr7xPnN9KwMlLsooGNCv3UWcL7XQynd5z9ZfqP4LFtamEFgBTFje8hE+egKTVIUjLbHuo7ArJJU7GtD/OoRvnrbaFwAkygD42UvXCe00HafX4/s8Hi3vl+3pnJnkNpY32lEpwXD8AFa5gJt2jHkpk7e1XgSYQ3mshfs79vTEZ8tbtqE4BAAuhfKiAv/7bWq+rpTBGHm1BXOe2FeZFwTje2blO++PfULHdnJBS1LiFYCOSD3Y8CC7sTnCLDOyI+dpasacFJUt/MkOBRZW73oH2GB5P2N+jMhxPqMTos+1Lu3OqgHCdBdvTBYQbzvfexSSBir53NliHESocIInG2YTSgACsrVwyWwoWV6+hvpmKEBGX6SZywt2YFe0SaFNVELWsuFkZ9JyxJBnMxEzIIyh+17ETt/pjj7jJp7e9e/1X+d3wiF/FrAR+khqdpgrXTVbImqlvtGFuv9gTBs6dJvy1FsYO0/+YPmbfa9b7kMEZLPR7hA9/8/Fcl1NagR50uTtHYXEPf/zdwnUa5dUMsHcmrxgedlNMm1F4TYJzO3GqOLfQvgqPkZwiN/6wDF34ef376hbnk3wka9/FLHsW3f26XgefLdywa1LkKi+7mr68/P8SqaBvl2gVIVvhycnG2IcDJO8v0jahaNNpRaBAA1GIJ2HSjiEFG6aD1Xf/sfoFcYRw125Yy8mHuSoQ6jfGZU05ciQCeE/juTxr1wY308m30Et8j2pZ4iHldKSUd7EMhI/zq3SSuaU0oIuUV92pHqvOiFkIQjx9SJsg+mJzMiV5WnhK9PFpODbyAKqLunQt1lr4wa/W6XgWX0fUFfuOJ0Bj/d9G5hNZvGcHbL+Ugt9akMgKSdtLcS2J3cm9AcUPf7EZx/KkLrO5AI7q4hlweYyBOcfYswlK3V7TIjs6URPLT+jVLLRCKH/
+ luxzrJEj
+ mu0coH7YEC+iI0DwP6SKD3FQhUpv5nHyJc0IZTz0hRYgRS9Ld3Qh4OTehOpXDtsue6wiPHJTZ5bA+zW23AsnC5NihbzNVlapi5ytSj68uGYgOiSZequH8gk0fRYMMaXyHsuXtWyb6aUT1P8lIq7AwRijyv87cefZanCQdLhV2ijlZ2Rnmf8D8JjcGcVm6VV1ciarOg8Gep0ttNJtmI/9+wje0EKh3dFLBAixw1DbQDcP2qUHISrMHsHAHowW9opGB7XSwAArMQ5pdnu3TuR36Ua7F/oF1z44hwX8IQD9SHFdO3R9he8Hforeu8xPQBqEidlOsProoRk6ZwwcyoA+RpLsBd4dZEExDyWApSq3ewhtyhKJqPPbpJnNoL7D1eXHAfBzfhpeTMRukGVBsqND+HN5uB2zAOgsAfouz8nTdAh/R1RHqDecpRw7wmOA3h28vNnGy46js2OA8Uq4iVboXaCmXQfRdl/Xd6WWhRxj5emNbOj4z4FCbz31Pxy40/VLSB4c2HNxxwBoDI8dh60TNfksupB6ZiCj7X7NuoUKG3OU4B0HoIPy1qFFF3SbPHczISVshMWleS+tHHsoX95TK6JblmCu6+q03yMhuJQRwTG9YWouB/sqsTpmyBD4jdWkGUTA2h40CFH+mMuzKteSzQluF0n5xVhxgvDKkKiTDsiLyveY7B4LLjcbyKrCceuUjlXpOKI0TcqrkkFVRtXcjdSmaTqDFNggPPtS2e15mJMYJGYsBOhjJ4Pup6ooCXnynoStaUn481n19/HLcVXGmJiY/XOliKcXYhmGDEUOA/C8hzZPoS7d/7jqSPNKZKXljbtf1I1Zk6IreDDJo55qgmOEW9rhO5gl3ik7wGSRxZ2hsPWRpYOxABHOBXuJ+LFp8GJpq3ud5sIhOmYA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,76 +101,86 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] mm: missing MADV_VOLATILE UAPI definitions on alpha, mips,
-  parisc, xtensa
-- [Low] mm: madvise_behavior_valid() accepts MADV_VOLATILE on
-  !CONFIG_64BIT
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/rmap: missing vma_is_volatile() check under PTL in
+  try_to_unmap_one()
 --
 
-commit ab93af5a4c34f06ecde808f11b3ce153dea7ddf6
+commit 72bf3612b141f201ae09c715262c4297b55bbf46
 Author: Hirotaka Yamagata <hiro@pisnp.net>
 
-mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA handling
+mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
 
-This commit introduces the VM_VOLATILE VMA flag on 64-bit architectures and
-adds VMA handling for the MADV_VOLATILE and MADV_NONVOLATILE madvise()
-behaviors.
+This commit introduces the PTE_MARKER_PURGED marker and TTU_PURGE flag to
+record when volatile anonymous pages are discarded under memory pressure.
 
-Link: https://lore.kernel.org/1398806483-19122-1-git-send-email-john.stultz=
-@linaro.org
-
-> diff --git a/include/uapi/asm-generic/mman-common.h b/include/uapi/asm-ge=
-neric/mman-common.h
-> index ef1c27fa3c570..cfaa94aea62af 100644
-> --- a/include/uapi/asm-generic/mman-common.h
-> +++ b/include/uapi/asm-generic/mman-common.h
-> @@ -79,6 +79,9 @@
-> =20
->  #define MADV_COLLAPSE	25		/* Synchronous hugepage collapse */
-> =20
-> +#define MADV_VOLATILE	26		/* Mark pages as volatile */
-> +#define MADV_NONVOLATILE 27		/* Mark pages non-volatile, report if purge=
-d */
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index d1819fd699380..a3273a9a7d22d 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2359,6 +2359,20 @@ static bool try_to_unmap_one(struct folio *folio, =
+struct vm_area_struct *vma,
+>  			pteval =3D swp_entry_to_pte(make_hwpoison_entry(page));
+>  			dec_mm_counter(mm, mm_counter(folio));
+>  			set_pte_at(mm, address, pvmw.pte, pteval);
+> +		} else if (flags & TTU_PURGE) {
+> +			/*
+> +			 * Like swap-out, back off if the page may be pinned.
+> +			 * See folio_try_share_anon_rmap(): clear PTE first.
+> +			 */
+> +			if (PageAnonExclusive(page) &&
+> +			    folio_try_share_anon_rmap_pte(folio, page)) {
+> +				set_ptes(mm, address, pvmw.pte, pteval, nr_pages);
+> +				goto walk_abort;
+> +			}
+> +			pteval =3D make_purged_entry();
+> +			dec_mm_counter(mm, mm_counter(folio));
+> +			set_pte_at(mm, address, pvmw.pte, pteval);
 > +
->  #define MADV_GUARD_INSTALL 102		/* fatal signal on access to range */
->  #define MADV_GUARD_REMOVE 103		/* unguard range */
+>  		} else if (likely(pte_present(pteval)) && pte_unused(pteval) &&
+>  			   !userfaultfd_armed(vma)) {
+>  			/*
 
 [Severity: High]
-Should MADV_VOLATILE and MADV_NONVOLATILE also be defined in the
-arch-specific UAPI asm/mman.h headers for alpha, mips, parisc and xtensa?
+Can try_to_unmap_one() install a PTE_MARKER_PURGED entry into a VMA after
+madvise(MADV_NONVOLATILE) has already cleared VMA_VOLATILE_BIT and scanned
+its PTEs?
 
-Those four architectures define their MADV_* constants directly rather than
-including asm-generic/mman-common.h, while mm/madvise.c and mm/mvolatile.c
-reference MADV_VOLATILE and MADV_NONVOLATILE unconditionally, causing the
-build to fail on alpha, mips, parisc and xtensa.
+In the follow-up commit "mm/volatile: purge volatile anonymous folios
+during reclaim", __purge_volatile_folio() checks vma_is_volatile(vma)
+under the anon_vma read lock, drops that lock, and then calls
+try_to_unmap(folio, TTU_PURGE | TTU_SYNC).  Meanwhile, madvise_volatile()
+with MADV_NONVOLATILE clears VMA_VOLATILE_BIT without taking folio_lock
+(or anon_vma->root->rwsem when no VMA split or merge is needed) and walks
+the page tables under PTL:
 
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 96f2387b2f46d..d9d9d5a7221fa 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-[ ... ]
-> @@ -1548,6 +1549,8 @@ madvise_behavior_valid(int behavior)
->  	case MADV_KEEPONFORK:
->  	case MADV_GUARD_INSTALL:
->  	case MADV_GUARD_REMOVE:
-> +	case MADV_VOLATILE:
-> +	case MADV_NONVOLATILE:
->  #ifdef CONFIG_MEMORY_FAILURE
->  	case MADV_SOFT_OFFLINE:
->  	case MADV_HWPOISON:
+CPU0 (reclaim)                    CPU1 (MADV_NONVOLATILE)
+__purge_volatile_folio()
+  folio_lock_anon_vma_read()
+  vma_is_volatile(vma) =3D=3D true
+  anon_vma_unlock_read()
+                                  madvise_volatile()
+                                    vma_clear_flags(..., VMA_VOLATILE_BIT)
+                                    mvolatile_check_purged()
+                                      lock(ptl)
+                                      /* sees present PTE, returns 0 */
+                                      unlock(ptl)
+  try_to_unmap(..., TTU_PURGE)
+    try_to_unmap_one()
+      lock(pvmw.ptl)
+      set_pte_at(..., make_purged_entry())
+                                  /* later access to non-volatile VMA */
+                                  handle_pte_marker()  <-- unexpected SIGBUS
 
-[Severity: Low]
-Should MADV_VOLATILE and MADV_NONVOLATILE in madvise_behavior_valid() be
-guarded by #ifdef CONFIG_64BIT?
-
-On 32-bit kernels where volatile ranges are unsupported, do_madvise() checks
-if (error || !len_in) return error; before reaching the !CONFIG_64BIT
-madvise_volatile() stub, so a zero-length madvise(addr, 0, MADV_VOLATILE)
-call returns 0 instead of -EINVAL.
+Because try_to_unmap_one() does not recheck vma_is_volatile(vma) after
+acquiring pvmw.ptl, MADV_NONVOLATILE reports that no pages were purged
+while the page is discarded right afterward, causing later accesses to the
+non-volatile mapping to raise SIGBUS.  Checking !vma_is_volatile(vma) under
+pvmw.ptl in the TTU_PURGE branch (restoring the PTE and aborting the walk)
+would close the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130083407.2669=
-584-1-hiro@pisnp.net?part=3D1
+584-1-hiro@pisnp.net?part=3D2
 
