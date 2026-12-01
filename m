@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DC34606A6A0
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA27C606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k2Ot72mT
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hL7j7Xqo
 Received: by kanga.kvack.org (Postfix)
-	id 88C6B6B0669; Tue,  1 Dec 2026 12:09:33 -0500 (EST)
+	id B240F6B0612; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 860E66B066A; Tue,  1 Dec 2026 12:09:33 -0500 (EST)
+	id B024B6B0615; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6DD386B066B; Tue,  1 Dec 2026 12:09:33 -0500 (EST)
+	id 9EA576B066E; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 467E96B0669
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:09:33 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id BB47B160F69
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:09:32 +0000 (UTC)
-X-FDA: 85496050584.25.9E5E65F
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 69A756B0612
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:09:40 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 99B5B120F72
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:09:39 +0000 (UTC)
+X-FDA: 85496050878.03.285BFE1
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf26.hostedemail.com (Postfix) with ESMTP id E73BB140014
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:09:30 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=k2Ot72mT;
-	spf=pass (imf26.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	by imf01.hostedemail.com (Postfix) with ESMTP id A7C5E40003
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:09:37 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=hL7j7Xqo;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796144971;
-	b=8enZ2X4HIKaYs/Xf6NKArvyGv80TSLckolPmqOooIMrCcuLHALUAhzmoOkPIbGDQOgM9kD
-	C9bQNj49flDbVD2lm1qVqFTvnRT6y+C0hQ6x/0RCPgn6ybKpN2MLhUUnoOU9mXpSqVeNbd
-	paUpFMawpq06abO6Q+DERmhWvTr+C2U=
+	t=1796144977;
+	b=69oMXzXTfTrbv8cKGzE2K69gHCNWo5PfBOX2i5+Q+ikO1soRL4Mpf2CD2txVPU/mjXdosN
+	DdG5J9IFw8AhpZ3rTXWmxnS4MWQ6dqp6A+91ceLOeqqxBJTMIrSoe7K8uNhbQPH+W19jE5
+	rr4pr+X7rNh7uXC9n7k/whx9zV8iaKk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796144971;
+	s=arc-20220608; t=1796144977;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=D3cdYqMOy5gSGW+C+sJhiaOyugjNBtyTl/Ge+hnxSNM=;
-	b=F0m9uYTy6hDM5x52HQIUIr13pTi1nMuvSkwZWof3ik73cffFq0zDifzyJkEA9RHwrwhMpU
-	gnZ6hPqwg9GPjtIk1jQc5+UjAuyBMsxFEXAa+NVHwFND7hkAvOdIEfpqpx/qqagC8bXVNY
-	lm0SSD98R6UMCnw1YBm2VXK0ItPjB4s=
+	bh=mHKosnmVfMefelwvlH55fIA7MIFhswWE7kSf+qYgPfY=;
+	b=z4smJUGRP6oFF3OELb7adUNnC+frNjfG+P8IrdUJF/Jcwp300q9p4qCIvHCDv1870BIaDM
+	2WyZY7Gv1O2YL8jSbF5w2EOWubWUMv9/e8vpvaOvSYaf/7SdzeG4lXXyfjTJvZEEGM1YLH
+	T2bHOPO3rcIASwOviukTHJ+R1SISqWc=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=k2Ot72mT;
-	spf=pass (imf26.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	imf01.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=hL7j7Xqo;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4E0BA1BD0;
-	Tue,  1 Dec 2026 09:09:27 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E53081BF3;
+	Tue,  1 Dec 2026 09:09:33 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A7ED33F7D8;
-	Tue,  1 Dec 2026 09:09:23 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 687393F7D8;
+	Tue,  1 Dec 2026 09:09:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144970; bh=R9bRCD5m/3D38nug2fd2gxDlO7ATHYUeIQKzY8uKVrE=;
+	t=1796144976; bh=aLdBqKds4tgyBiJoiw/wl9JHRB5jSu2VEl2H3XDB/NI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=k2Ot72mTm5zL7584sJFxIyIOPO9hFiNEteeg4ObG9vRknzWmbvt/yO9P6BE9AHH/i
-	 XNht/2nhpf4UJmDUI6nej4jp3xUV5roE2m9eEI7HIoSnbKNN8VloCgL4gpy2A0kjLp
-	 NKh4aWG5BMve+9/dqi9x7z7FNwVX+TPRD3Ob2KMA=
+	b=hL7j7XqojfEqqMsalZsnym5CKfFNk1zlTDTkigecjmJRtWb53E9jyLaO79fhp4ArS
+	 UENtA/wPiGpCMApRkWeoo85guZYa3Hy0GFrzVC/PDLSd+tFOfLOXA4fHngFkfvpB+4
+	 wVsXE6YgsY0mupK8lkwXrGnLscvqC3XnKWbUlwaA=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:21 +0000
-Subject: [PATCH v4 19/20] mm/pgtable: disallow calling folded
- set_pgd/set_p4d/set_pud with dummy
+Date: Tue, 01 Dec 2026 17:07:22 +0000
+Subject: [PATCH v4 20/20] Documentation: mm: clarify behaviour of
+ compile-time folded page tables
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-19-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-20-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -97,34 +97,33 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>
+ linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3491; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=gy+Ej7FtQpsh1KLyz6rA9EUVpynWMS+QLtgnLzOGdd4=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7DIXQmDyuI9CDEGpDd6fPTNjfgS2QQ8KRP9
- p841mpoqPWJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wwAKCRBt1cPRWsUx
- MyFgC/0f3MFT7yyakcYs684xfm8JvOY6YoTe0GjEIFACXSAOI7aZvwy29pg4qq4oRzOTyEtbQAK
- /VPTHYq3VboVIREcIL16t8zMO87dhocgXDLZZEyoG8ClyVwc2t3ip0bpMagKHceGbRXBp6Mk9E+
- ijKGVMqlMuUkD4N+JliWSuqRbgvpUzDveG0yjb95JKC3xg4huYBcsSGiZ+60p6TvwmmNfte0AWJ
- juTk8T0lKItUAnI2wrnXoRuwRDnr6ZwHA+HYbO3ZhwhGWBUq+fqQZxRk7alLi1opEZBMmcwaZNF
- u2q3xlfqQncKkxBZzAeYZB0d2oVXWXcTtd5t1qeDIpgpekLNuy8pLzoNuvEqVgPxjybMZY5z6l2
- 74lEbHr4trrprow9ILiX3F2L/J0zSJMEUTw1+tK70zOe4rJ/hAZB5rd9GZ61auCl9ies/XyBxL9
- 68I/LtESI/HoTkVTyE3XGgeDjbt7v9ImGAeuYZ7Xr7e+yYCJUlzIPj5Qzu2oPYzvJhVFM=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5395; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=UYxLtTvW6WFn0RnVq2xKiwnnvfSRx75/7GTZwYwFk2c=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7DUTr7znNg9FGH2l+ewZOHqSnvyN4jnU23V
+ TWGYcFpezeJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wwAKCRBt1cPRWsUx
+ MwNpC/9aTUgWWX/RW0RVevd0keTcF8XPE29rKAUDWflN1SuPz4gD75d0wpWlIHSjumW35mSbkfb
+ tFqhJjR3XNJKiOpN/T35cNaJXrPD6mzQpr/UZVQ7t7wbe5LN9veXB2psu9ufC/Wc1PswORNC0or
+ q3lVoG7DYNqd1//jt4o+yu1tfWF9Zcswmrm3u2gH/RbX3YjLTVjqKcIEV9H22JlHG3gfpT/w3Sf
+ 6/8Xp7qf1lbUSn3t1PfPnWVExc3Q0k4+UCRww5+rZCsVBKa+xBFNVD0EujXJOE39sbiyJDdyURL
+ igSLZQpQbxEgUm+CMNA6XuDiY/JS5rdcr8Cmb4Pj2dGZovX24U0UGsSAhqa+Vq1w2nte+AlSw6n
+ /yjuCmZKSzvaunbJnwruiGypd3fK62Cp9B8F7tKOnjFq1f/m6aBP2w2l/IhGYYZ8sKgXvMEcoXU
+ Rj4FoukhjPGCxYq3WcNB/vbBnY2NP8rG1tohrbWZdshVv/WWJI2x9HYpsQdbP5TSwLuCI=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: E73BB140014
-X-Stat-Signature: 7oog437ptf18de1xqdfdiwzh6d4xncgm
-X-Rspam-User:
+X-Stat-Signature: n7uxyxn1hcuspqo3madzi5oqah8843eu
+X-Rspamd-Queue-Id: A7C5E40003
+X-Rspamd-Server: rspam02
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796144970-695970
-X-HE-Meta: U2FsdGVkX1/vV6K74QFl/GlpDicnKDPek8CjEna5sLPB1lvuShUk74E+Ttgx4I0qXOdZz2QKGx/COAxOhj7R/7ALiAdOfpQHPzP9GH3gaKy4YvTrfnSUE6J6p5Df94M6wjfSNjCW38waRTUp+rLstzAxNxcHM6iTBnHVyas0KlIHuiVfeL/cYZJBEDvZkSxjkC6TAaGeDOKJOP7A28kdBuHdLJHzFMrbyxLLJPPoRhu0ASheTgkPbvd86axHcy0ybCWA8aL4Hz60NG5JWdgzHMq8HyylvBwWd9KqNHsnse8lJ0bq8mLZOfH0ZBYna8NQu79kLTJzzT3/uv4K6w1cF6x0vtU6bUovjnVw61pxWbjbhnDpAwcyC14xoTx/vKwtOBI/FgTIOQGNaRRQo1hDliCNA9dk9NgEhyBiucJgZant9ZPYLL/iQog86/h0FmnSZgUp31XxMQGkbEk8S0QkZO76xVXs7aSp2tAnuU5MvKKcwy4bQfbLqyFKw3cWuN7+jyCNqfBpJyYvY4CT03TrRHfH+2bKZX4Y4ekmEBCx4c3RmB4R4Osc1/OGfZOFCJgoBDHeXRjYVufJVTA6WdrqAgkd7+EDfplWL5Kb0qnJBAlus9QcC+pBXZuztZMHxKMHc06WQOBwkvpO66dKbofjtziuar0hK3ObUUglbpc65/sdejNr36dbiYheiVpIrPla+RUpPdu9ILunoCHTs2kqoBSC/dLnUv3yE66+HKrXkC0EzWIcoyzzQCAf1oVg/r6Ass+k5isiCPSKcntserOj9hKJKK6Uscmgzxb2LMlAVnmvr1eNKrjyP31d8m+yB2irgmH5VPKWyL8pkc2xBTlswnzN8QoORnYLAbvIo2Lk+91Wb7aPWHLawKQm7EhNBCLVm6LM9J23YSQgrCJH2zGU/p8WccdihZ3WV4F8TZD3qStlby2vLl4Eqk5NNY2gUSCSQc2eWSayeTH2cQ97zKG
- Z8P+mpo7
- 5lNEKyOExf5/bMBqqDKbUd9N+4FNEhD2u330fPk7rr2JokvTFNSyvdOBl0cwqdQaqPzxg5ImfnhQ9fw7+zDiyKvP7n1Dzdb5uUe2KzNy4j4ZqXU664JCH4bPQ0R3ibmrjYOnfnA3+B0zgmxxwrU1XKU+lVXg4cMeO5NtyC8NbmITKsTzoFnyNnf7QqjtnIkOXU0sBm5EOvw/hxvGt2rqOx7oZ/VgDUkwWP58XE7sJ9hT3q1pqin/VXE/yv3zo2lBmz3WUd278fwDRSQTA/9li6IPW0b2cZKMF7MTHCvyvBSmTNQXp0s8YqgcS4uRc4s7O5LPog2MTGcvLwT0YIYXcrR4DedpZFouRdL2iI9Tu2k/tS+8xtAnHzj9cRIe9bdnGysoBK47D8tszBQrS5dzfBjPyCJ/hlDbPHvmqJaXGf2O2jJ9uETVje9bxk9UXaOH4Oq40Ov5u5YKKw+6PkUH0ziP6OpfhGjwS0eB7GmDSkuSzq3Dlc+6TZvyGXMiKCHC1v+dLsZHxaohOoonFRieKGv+vbQ/aL0nPCb480TS6aVJz1iw=
+X-Rspam-User:
+X-HE-Tag: 1796144977-178619
+X-HE-Meta: U2FsdGVkX195Fp4UZOuojVABiRUBDez26uXlNRih+FS9HwkM3Gp9mfnoJBoogMyo5D9tsFUE2jj4fqcnz5yjSmtxcQjn0V0IVAhH3jNI81YdSTlw6H23bHZVmHfLeVnylS4p+lgJWjIJqrkjteMgbrNcO8pfSXNkNz3S9DkOfuvy2tLLqRcdILmD6W2OQATkD3gVCEv+orBuMoFxFY0PoxYlej9EzylaZyeucSn40wGgrCH6g315UQksuXewBvXDcvDfQA/t1KxqDgpmYm/E8S/EZr5/b4d+JjYYTCIu5URGchsob8KVm+mgAEBode1qPO+C9LZ8dkJaj4vD0yL7FAuOj3pQfO7RNnWRi36V98x7UyUFdZMUg7WUn9sbqGpPy0/3EjYi+7LgPTOrNb751MvUK8Kbak7JRq81EEGg+3PomfwS7ZX2Q6F/YDYsFbqpzTXCqVCKNgrKPe+FsSxeDrUaSMr0leWn93ouN0N8jIhlMxKQ9KecUj1kZLy4+P95K9IaHqyE9IVgjnTBXhN1ulYeJo6JoXalsAe+9ccpp0Urs8hvoQnyQMMLyqu91BCFQiRMLl9PfT/eFuIhOvPchhZknMjRrNEapTNy3vXjwJf2uz9N75OC3Y6k82hnGcjxzWYLm4abrWveKa5dYES6XvfH3H2APlHmkqJu1E45n7yLAJwSb9YvSXcUdrXpPsVlqKIWSyocyztmBdS/ecDG9UBfRRBHaQQqQ6bsXPgZeOdXEKKgQamNd36jLHMdZ1jb7TZGWjy2aYukugDbXt8rg0GldJM2SdJcrpdL5rcYpCLR9NdSP76dGOq1byzJJx9PeBwBUjdemSd81XetQegeJzXlnNjmKaLHtQjQwDtwLH4IP/EAFJxkkW2JgJ+mB7d+tE93czz59TiqHGG0aOrAJfQuRM9sGIrco+D4M4FPXRGp8LjgcQJy2XKvAY/yWQ8rqCjgOtJ2jUCr4T8xy+S
+ 56i5chCL
+ 3QjB6aYWMQ/LstUON4Xkc09xGTpdRe12fFisKBymkzjYaEAKxeVYleioO5UOwQypNO8XjTmn/7Dce6nozUm1qdXdfcd68F3P76yo19TF1EeOvjKLe09as9Pv6hoWrjMoVnaZdlATy/HqHPK1LvJdm4nZmIRcRvB0H8/dVqedpUyyAhErMYsu+mRuXB8h7oaaBhdZl4JOh2imLJ3+JRGAX5FMfCFQfNo4khhTolxrz0gH+YcsuGIA31Esf5OAyECQ6O6Dx+lROwPoRrFbYx15+riwKVQShmHPg+7bjgQv18AVD0FbR7p9bdJJnrzTvuzDc0uwkZiojDm9t0Dt0dypSDi7cyqYBWwohsZ2fKDtej22giOpFT+D5saqtLN8B5Sq0IdGrYLPA4sFV+jMoCb2iHjc2ARZe4AKDEJliddGl6yngEoPSElWMF1TccVoPATrMYhTIMvY17Uu8BzwAVeigtg3qiYUZKP+DBnkwQIb6SK7Q2IX854R51JsZOXfh+416+0MPGD4UXsRgPOOvQnnnYdamzuewqsjeIjxt
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,94 +134,116 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-pXdp_get() could return a dummy value for a page-table level folded at
-compile time. Passing this value to set_pXd() could cause unexpected
-behavior.
+Compile-time folded page tables are not necessarily easy to understand,
+and even people that were once familiar with the concept might need to
+refresh their memory.
 
-Prevent this at compile time: make the compiler complain if
-set_pgd()/set_p4d()/set_pud() are called with dummy values for folded
-page-table levels.
-
-Since there are places where set_pXd() is called even when
-the corresponding page-table level is folded at compile time,
-drop the incorrect comments for set_pXd().
+Add proper documentation, including a nice diagram, for the current
+design. Mention details about dummy functions, including the recently
+changed pXdp_get() helpers.
 
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/asm-generic/pgtable-nop4d.h | 11 ++++++-----
- include/asm-generic/pgtable-nopmd.h | 10 +++++-----
- include/asm-generic/pgtable-nopud.h | 11 ++++++-----
- 3 files changed, 17 insertions(+), 15 deletions(-)
+ Documentation/mm/page_tables.rst | 84 +++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 75 insertions(+), 9 deletions(-)
 
-diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-index 1c076c4dbca0b..c40b78de5657e 100644
---- a/include/asm-generic/pgtable-nop4d.h
-+++ b/include/asm-generic/pgtable-nop4d.h
-@@ -27,11 +27,12 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
+diff --git a/Documentation/mm/page_tables.rst b/Documentation/mm/page_tables.rst
+index 126c876282509..d4f3e2e343ca2 100644
+--- a/Documentation/mm/page_tables.rst
++++ b/Documentation/mm/page_tables.rst
+@@ -143,15 +143,81 @@ pointers on each level is architecture-defined.::
+ Page Table Folding
+ ==================
  
- #define pgd_populate(mm, pgd, p4d)		do { } while (0)
- #define pgd_populate_safe(mm, pgd, p4d)		do { } while (0)
--/*
-- * (p4ds are folded into pgds so this doesn't get actually called,
-- * but the define is needed for a generic inline function.)
-- */
--#define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
+-If the architecture does not use all the page table levels, they can be *folded*
+-which means skipped, and all operations performed on page tables will be
+-compile-time augmented to just skip a level when accessing the next lower
+-level.
+-
+-Page table handling code that wishes to be architecture-neutral, such as the
+-virtual memory manager, will need to be written so that it traverses all of the
+-currently five levels. This style should also be preferred for
+-architecture-specific code, so as to be robust to future changes.
++Not all architectures support 5-level page tables; while for some of them
++the exact number of supported page table levels is known at compile time,
++others can determine the number of page table levels at runtime based on
++hardware support and address space sizes.
 +
-+#define set_pgd(pgdptr, pgdval)						\
-+({									\
-+	pgd_check_dummy(pgdval);					\
-+	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval });			\
-+})
- 
- static inline pgd_t pgdp_get(const pgd_t *pgdp)
- {
-diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-index f3979cd878bd4..ecae9c8d94149 100644
---- a/include/asm-generic/pgtable-nopmd.h
-+++ b/include/asm-generic/pgtable-nopmd.h
-@@ -37,11 +37,11 @@ static inline void pud_clear(pud_t *pud)	{ }
- 
- #define pud_populate(mm, pmd, pte)		do { } while (0)
- 
--/*
-- * (pmds are folded into puds so this doesn't get actually called,
-- * but the define is needed for a generic inline function.)
-- */
--#define set_pud(pudptr, pudval)			set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval })
-+#define set_pud(pudptr, pudval)						\
-+({									\
-+	pud_check_dummy(pudval);					\
-+	set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval });			\
-+})
- 
- static inline pud_t pudp_get(const pud_t *pudp)
- {
-diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-index 1f89eddf56943..d955ce0769856 100644
---- a/include/asm-generic/pgtable-nopud.h
-+++ b/include/asm-generic/pgtable-nopud.h
-@@ -34,11 +34,12 @@ static inline bool p4d_leaf(p4d_t p4d)		{ return false; }
- 
- #define p4d_populate(mm, p4d, pud)		do { } while (0)
- #define p4d_populate_safe(mm, p4d, pud)		do { } while (0)
--/*
-- * (puds are folded into p4ds so this doesn't get actually called,
-- * but the define is needed for a generic inline function.)
-- */
--#define set_p4d(p4dptr, p4dval)	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval })
++Generic page table walking code always assumes that 5 levels of page table
++exist. To make page table walking code not have to worry about that,
++`compile-time folding` and `runtime folding` of page tables are used.
++Compile-time folding is mostly handled in common code, whereas runtime folding
++is exclusively handled in architecture code.
 +
-+#define set_p4d(p4dptr, p4dval)						\
-+({									\
-+	p4d_check_dummy(p4dval);					\
-+	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval });			\
-+})
++This description focuses on generic compile-time folded page tables; for
++architecture-specific variants, some details can vary, however, without
++affecting common page table walkers.
++
++When walking folded page tables, all upper page table levels up to the supported
++level are skipped in page table walkers: this is achieved by (a) treating
++entries in upper page table levels as present and pointing at a page table; and
++(b) having page table walkers cast the entry pointer to the next-level entry
++instead of dereferencing that table. From the perspective of a page table
++walker, the entry points at itself.
++
++Assuming compile-time folded 4-level page tables, to achieve (a), pgd_present()
++and pgd_leaf() are hard-coded to indicate a present page table entry that
++points at a page table, and to achieve (b) p4d_offset() and
++p4d_offset_lockless() simply cast the page table entry pointer to the next
++lower level.
++
++In the current design, this is further modeled by having the P4D have a
++single page table entry::
++
++        PGD
++  --> +------+          NOP4D
++      | ptr0 |-------> +------+           PUD
++      | ptr1 |-        | ptr0 |-------> +-----+
++      | ptr2 | \       +------+         | ptr |-------> ...
++      | ptr3 |  \                       | ptr |
++        ...      \                        ..
++                  \        NOP4D
++                   +----> +------+           PUD
++                          | ptr1 |-------> +-----+
++                          +------+         | ptr |-------> ...
++                                           | ptr |
++                                             ...
++
++Note that the arrows from PGD to NOP4D represent page-table-walker
++transitions, not pointers stored in the pgd entries.
++
++Using p4d as an example, `nop4d`/`p4d folded` translates to the following:
++
++- p4d is considered folded into pgd; both are operating on the same page
++  table.
++
++- Most pgd_* helpers are hard-coded dummy functions that ignore the passed
++  pgd_t values entirely. Exceptions are pgd_val() and low-level helpers
++  set_pgd() + pgd_page_vaddr(), which effectively translate to set_p4d()/
++  p4d_pgtable() to keep existing arch code working.
++
++  Architectures must provide p4d_* helpers (unless further common
++  compile-time folding applies).
++
++- PTRS_PER_P4D is hard-coded to 1. Architectures must define PTRS_PER_PGD.
++
++To avoid reading a value that will never be used but cannot be entirely
++optimized out, compile-time folded page table code also makes pXdp_get()
++return a constant dummy value.
++
++In common code, this only affects pXd_val() when used for printing page
++table entries for debugging purposes. As we don't want architecture code
++that uses set_pXd(), pgd_page_vaddr() or pXd_pgtable() to accidentally
++operate on dummy values, the compiler will error out if it detects that the
++helpers are used with dummy values. For a folded level, pXd_page() must not
++be used and unconditionally triggers a compiler error. Architecture code must
++instead call the helpers on the proper first page table level: e.g., set_p4d()
++instead of set_pgd().
  
- static inline p4d_t p4dp_get(const p4d_t *p4dp)
- {
+ 
+ MMU, TLB, and Page Faults
 
 -- 
 2.43.0
