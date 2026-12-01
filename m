@@ -1,141 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F36F1606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E7E2606A32A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEPAHbOt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7Z5ho1n
 Received: by kanga.kvack.org (Postfix)
-	id 009D96B05C8; Tue,  1 Dec 2026 12:48:12 -0500 (EST)
+	id F02526B062F; Tue,  1 Dec 2026 12:49:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F24986B0682; Tue,  1 Dec 2026 12:48:11 -0500 (EST)
+	id EB2406B0664; Tue,  1 Dec 2026 12:49:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E3C0C6B0683; Tue,  1 Dec 2026 12:48:11 -0500 (EST)
+	id DA1CC6B0665; Tue,  1 Dec 2026 12:49:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B80976B05C8
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:48:11 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0EF9540F71
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:48:11 +0000 (UTC)
-X-FDA: 85496147982.16.B2FAC79
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 77B256B062F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:49:29 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 14B5B1C49F6
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:49:29 +0000 (UTC)
+X-FDA: 85496151258.03.6A72E82
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 3E731120012
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:48:09 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZEPAHbOt;
+	by imf12.hostedemail.com (Postfix) with ESMTP id 62EC54000A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:49:27 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l7Z5ho1n;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796147289;
-	b=OVh2XTqYroIgZcLQL7DC0X9wY/84gWEPKnnndR012Cd7eZybm1DuHIn4xIUYg4m1PVSiEb
-	M00+fjyQkHgk3gXnTWyHAG7aWBpHSgZ3YvuAa/0aXksxJZhA8XPE6s8GzgzrY7zYCez9Sv
-	nFR6d/8dBb2zL1BX6TGYwfo8jANFOC8=
+	t=1796147367;
+	b=ZOkmtn/Ppmx1gX1kYcoDDyVqUyHMB70/NPJaTfjbLgSZOBmJWUxtkROrQsIjSabwkZtCLG
+	KxQoj4vCxhk+oeenYFpj70kE3yUn7Kvm5m1PtS+Iaw91aeKrKFOTY37CVwzn6C41IMpI6K
+	ZASDKS6H99jh1yRLSOJWAEGnGZDo5+A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796147289;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796147367;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6hCDHW5CFJY1n4xPwvtlJhvUgt6rjyV6f2gahTwewbc=;
-	b=1UwXmdBEZHjvqoIfYilSsn0t5QR07/meETcb8lYeYEllXLdZOqxnbFmqtkoYQJaRzuIt95
-	dvbukyKi4uUzHBkQN4qUCl8/ZB1ftbHTF2batjcIBHFABvxmEfxMiODEmynbe0NTSzJOih
-	s/r7M/cgWR0Zh0wf1HGkbaJussSAmpU=
+	bh=vn6NMYMU4y9bALkOiHRCQsrAWQgLxWkOMQFMyFB+taI=;
+	b=fYXoQOwPqgm8r/YhooimS1p56NXO0ZSSo2zRGnSHLI2ZYH6PhrmeXRc2vX3HNmopeTDNb2
+	pvvoY3od+JZ+t/GOmrmpuHK0bAHWEspdzt0/KNTXdpgMonDNyJrlZHzujy60RrWl3bzEd/
+	25EiMtcqdQp8O4jo+W+Nd1DQine5nh8=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZEPAHbOt;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l7Z5ho1n;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B210A6262D;
-	Tue,  1 Dec 2026 17:48:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3C81F00893;
-	Tue,  1 Dec 2026 17:48:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D16836061C;
+	Tue,  1 Dec 2026 17:49:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00BCB1F0089B;
+	Tue,  1 Dec 2026 17:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147288;
-	bh=6hCDHW5CFJY1n4xPwvtlJhvUgt6rjyV6f2gahTwewbc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZEPAHbOtG5jh0LBFQqURlGqMQGDHG0+TSHmEu1yNFzkjujXRTKyl7E7Y+9bAn6NUo
-	 CdXLs024VUCsQa8tIz/HZTKOPlpHjhwM5vtCRFE26eNfkmT++xswgmfBWTY7JV7A5s
-	 8zduieZi7MJjOZx9dHl0EILmG8kE5iCGVf/m+m0SV44Uoszu9CtB2nGA1eeHrpchTJ
-	 JuVCycjy/ldtjkkj67nfPyfqltPOp4i2e6nyB2filFEOxhk3D7pa/Mq5zYobFeiB6u
-	 A4EnGsYdAHtVPzuAqybaxuVREfF+lyIUTBEnKERJsN+wMG17Zw4mvWMFvoyjCR+RRq
-	 3VatG43L57MnQ==
-Message-ID: <5cda167e-4e2b-4267-b6df-a85242684de7@kernel.org>
-Date: Tue, 1 Dec 2026 18:48:01 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
-To: Jialin Wang <wjl.linux@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Khalid Aziz <khalid@kernel.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261201154606.548937-1-wjl.linux@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261201154606.548937-1-wjl.linux@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: at3k7ossriy88gjjyb8tcq8ehruchbt7
-X-Rspamd-Queue-Id: 3E731120012
-X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	s=k20260515; t=1796147366;
+	bh=vn6NMYMU4y9bALkOiHRCQsrAWQgLxWkOMQFMyFB+taI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l7Z5ho1nKPqrrUmKvOLx/gOEItgmi03tvgRNK3ZW7ipyeeqBlfEWS6hpPXrUIvaEC
+	 5kYkROYqro46lMaUdowuiF5bevyibVkgXDgYOSSxE353XAVbf+bOn2n/XitMYBePsy
+	 MpZCT+GrXtZsI6ImXYgORPsrd2No0cW8i8nYzlQEO/2H/xS0hseI6pL1aY+WWAbfDS
+	 AgvrwGz22hBTzZpvnyhuyJwh3t+R2WONfIruKtECW7N7Tiq2kfKP5wNgf5P/09gmAi
+	 zezQguf9Q9JRTsl2vIdDJPsaS+FZuQoVNEyxeVQNk8+wTCuxyQhD19+hJItf2Pqy/y
+	 oOodZM+4hVhng==
+Message-ID: <sashiko-outbox-243885@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 01/20] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yeoreum Yun" <yeoreum.yun@arm.com>, "Russell King" <linux@armlinux.org.uk>, "Huacai
+ Chen" <chenhuacai@kernel.org>, "WANG Xuerui" <kernel@xen0n.name>, "Thomas
+ Bogendoerfer" <tsbogend@alpha.franken.de>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
+ Deacon" <will@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>, "Andrew Morton" <akpm@linux-foundation.org>, "Kairui
+ Song" <kasong@tencent.com>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "David
+ Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Tianrui Zhao" <zhaotianrui@loongson.cn>, "Bibo
+ Mao" <maobibo@loongson.cn>, "Anup Patel" <anup@brainfault.org>, "Atish
+ Patra" <atish.patra@linux.dev>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>, "Dave Hansen" <dave.hansen@linux.intel.com>, "Andy
+ Lutomirski" <luto@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Jonas Bonn" <jonas@southpole.se>, "Stefan
+ Kristiansson" <stefan.kristiansson@saunalahti.fi>, "Stafford Horne" <shorne@gmail.com>
+Cc: linux-mm@kvack.org, kvm@vger.kernel.org, "Muhammad Usama Anjum" <usama.anjum@arm.com>
+In-Reply-To: <20261201-dummy_ptxp3-v4-1-9dec1da6a49a@arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-1-9dec1da6a49a@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 17:49:23 +0000
+X-Stat-Signature: qzmtrxpg41undjc4pckzz68ieeng7bct
+X-Rspamd-Queue-Id: 62EC54000A
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796147289-299804
-X-HE-Meta: U2FsdGVkX1+YU67Z4mCJmInDh9ExZcZnWlfCXqgH0vNAovTT1RPqiyy02913YheIR5Bno49BcRqSgtxmNuWiU+usg6qoy0fd1FQLasmzruvHW50AlpUQqz6bboD8tsPNV2Kecgi/i091VmPDTgOyy+7K5UBPOM+bSEDhDDbU7khMM5RKB8dpY2WyMWbLL+jPCv0wY+iwLuXqlHz7R67C98Y7rV2ASIH+XC0H1DDstislWlIfNLw++4pT3eINph/lTtDLx1GXKA5jbyhXAEcc5m6daBcMSR26v7oCIZ64WijQCT/1+gm78U8FanWk03+howJkIgv/MSiLufxamsuECLV1V4vkPe4oZYyLecIh1Fgh++FlPivA0rx1XbrvfbJJDn0JkM0oSnfdzGwwQ0fYBuRxwA5VQD5AOfQct5NJRTjWU5bEyFIP+HXdIe0Z79s7xtfDSGXzNhl1EucLEcivUJhTJ44G1aOJBD/rkyHvuMyO/bME7xrQsXaWL4M6nBk4dasJzloTzjV6Igls/ujWF5KxsHiCqS7lfw5Yfvscoqo4QKCTQMTw6T9thuizrbHHxJcBmaCm8F3Ul3uz63a9NdoOvJUIEQB3pA2v5y2AjrgxS7TeK9HXkFqT6sK1zg5Tkp1Gta6cOnXCg55TxXfSSpjLpxv80LKKUHbzbOBfI1vHxuzWK9IdpxMBEvcuovalUcsFUtfC1sZKMI+tB1CHGOjsGyfdTDloMeWftuzRcffQzflTjxiqT78P8SwEBBxqDrt9ImzRTGCObCFswEfyUU2Oc269/zTIeIxLv+wP39/lbzX8nKy9lCkKJrI1mQlWd+cL65X8kLMlAgHpXZujERK4s/UVoBTcyjtME3n48hlQ7R8oqkVsCCwFFAbkiQA5uAo+LcL20fM2UHQNn+keeFhZlaAY/jcsgodWcRz4d96hoCU7IgOQANMsb1RC7f4RI7lDNNDrDHFjS2uhJmN
- 3yM4AEiX
- 5T2IWhrSY/skT15vn7lHDI6AE7UNSlVZToGav91BC95t7Cx3HZ1jCTLhkih9CYFTijhGdgXoLjMRh1l3Im+IeZDR4/RygKCWF5Q80GUPKwLgGqAwd/PS8ko2hzHrm0CCa6DQ+No1+ftNoeIM2RTBpLNpb1e1YUWQUxnQ29qaQAOS05EUa0/6+nJG9+D1++SslnNbNZ59N3McwUDG0j2akVG2fUpLpkHKmALD1UGEnZZM2LdYjcF8EpJxbdQ3kFGEh38x0JBjv3iTHl7kZMwD0WEI/g2DHFQlgsDW9uIVyAnfOHH8GdB4F/+kWS1QG5ynu3gWGraNqJcLEg+1k8tEaYyhWzU7DWDDmstgHFOpCYe8IYSTiAZb/BgNpNo5GH0ydhZEJEVjLXkat4X6eQ0CBBg2c5jitvshNcElGDL4a08zhUM5r7zp+vSW5rEFvmXlO5bzjdWDyLujsomtRZJbZWFTbWtEdZskCZm+YE5CONctVOOWD+VnjlFXR38NakY3r8GB7mu/EJruTmmLMjLz9YbtqI5Xvodyx9LHVoJw6chg1OL4VQqRVOjDgQg==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796147367-112857
+X-HE-Meta: U2FsdGVkX19uPXr+6IDpvDf/ogwtNqPbkCdP2wKZ426dcFJYCIHjCFpH7oqbx0aawvgEKjxwd44qyPl+9SIatfgy3Ux0GScJl5OIWi/L2AixxivWT6Z6vPiGaFqlIigwf/iGovDg0p/plXqDpFr19QHvtfzbMAE4OuU/+qAMEUgtzyy4JNooP1C9TbzlBv84bW6OhAdLFbWuw2ofKo1VZCRhhtyU6aJImz2f4NqDWiTwICqsu30zVBOCAjcOjz4fhNi9uRmwdRvL13HywCd8eDReh1/njvzyM5OEGl1faTCn2O1/uexqwsEGxahOGOhQf/N8qaCT/3S74uXkpOKwMy9MqzZxqgEQqWOdAvauOuYYsTcPlFs5NRUUV9A3nYRq5WoWcEOVpW01+/XL5ekgweIxINziUL68uDSrGaWTBq3j/a4WJG5MlbvrkscMJshYIbeYhAvf340UkSY4WpWvCm8Wc08UZzp1O47Bwu3nDW8Z62+yf0xeHH5w9qC8WwAhhGmUXxDi8oOZ2YSbGXX6SeRqW2dqobe1d6BN0v8qQOoslAxs3yZLj71xz+y9vxfapomt4NUcTDagKvD2dKdYP+O4Lf4j7DQQa2hJbdbNfKzaKXZ90cDq64Cr8nHwj32Baoehi8KDc1xhSWPVJCHYSCoeFANrnCyHff/F5/zHCEDWuFpJzjM6mERaoGtIIvwzPiu8y0zHhFQvTZos1xAfvtkDZARxoGwWsPohYkaayISvEB1GuM6hxgUQvzCvOOLBJd6B17Iy17A3mBb17dN+3UEfruEAONiMY0RTG/AGsxrJh9pFmuo84fpCsrT7wqefKtGz1FZSppeehVQjk0CkFI9eog49JUyGOMx2Z2KjPpN5hBZvstd4dL9redVC9qx4GWjyJdKhB/fEUhZVPpYeKpK7nv1r1JVmP4QkutcaTHlvhuHywo+gRHx/CTB0QZCokS0LIyhOn1bqDYsHtiD
+ Y+PcHfd4
+ lZxqUhFfZr3gq5cSrM6HE1tHBmN1H+0e1wWI4ToGbeKdcJTJOje/YVOCDRYcVk1KavDJkCcxbmTFvDLK/LYLKi+GW6+YAo4NhwK7feoOVxUebPhwXvw0IV05qou6nUpSzt6W7IKowul1Myjio6zUqIWTi0izL9cKrnsd2BK5thSegOUHheDZuv0hf9um6Q44y5eW+niaNPZcCWjOOWGr1mXUzuOce5WtDmWvEvQM3NdDVwbKyPKHo4f5z7b1nBdCRZiMBv46lB4UQm8Xl8XZyVQXrCLL1Y6S8pM220hSsEUbV18VnS3IUCLrT2wNhlP/w8nv7XIt9oMoSDJI1ZE/XTFfpkQISY2MzKCDzSc0+qQ39DDGuhudIhFOoefb7lmBNerNKcYtKNh3u/798oQ7m2QVPKwK8F5eDMrzlex4T5jkgL+XV36zNPeEjVxRbtC+FcCp3iLe1xXdzdyXgv4AdzNucQplyXzlLhIHmNFbNpbFn/XEofCR6G0Cfyiu4QP5+kXWYw3L6VfQEPqzIrwAtKaXb0A7pqubD0Hy84+52a4otZRLlaEcBYSobm9hXIIsuTnQ9MqtjPJ+WAueWr4lLMpjl69otZ3hNmE2vp0daauQwlF7fmicn/hlC8gn3qazSRmrA8LwZpFYB7ityOeR5QFgXEmST4uhpDQ+8gGKOMHyrzeEFsnk+JxANeVCgBvoKwtiGiDIwPNUTD0+YK2Nc6BQ6mPk3CURgMOn/2ixnQKoaJzdXIWJYalwGSntD9SLkIwchexOht8UkY5xxwxXRaGB5H0NFyth2cmIUV5TV43AGJQFQzqtHq3DK1yHXkYijWVndcOjMWnDpgFD6Vuy2C5vZjTXHW+MqFT6tzycsaWsbs+nSpMu1ssVK1GRo3HlhuAnRg1C0PxcRjGX5TWnofU8pMdC5OGwU89ni
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,59 +111,72 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 12/1/26 16:46, Jialin Wang wrote:
-> Migration fails while a folio is pinned, so isolating it during compaction
-> wastes CPU. Currently, isolate_migratepages_block() only checks for extra
-> references when folio_mapping() is NULL (anonymous folios not in the
-> swapcache). Folios with a mapping are not checked, including:
-> 
-> - shmem folios allocated by cudaHostAlloc() via
->   mmap(MAP_SHARED | MAP_ANONYMOUS) and pinned by the NVIDIA driver
->   with FOLL_PIN | FOLL_LONGTERM;
-> - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
-> - other folios that can be long-term DMA-pinned, such as swapcache
->   folios, ramfs folios, and file-backed folios pinned read-only
->   (without FOLL_WRITE).
-> 
-> During direct compaction and kcompactd runs, compaction repeatedly
-> isolates these pinned folios, unmaps them via rmap, flushes TLBs, fails
-> migration, and restores the mappings. On GPU hosts with lots of pinned
-> memory and heavy high-order allocations, this makes direct compaction
-> very slow and keeps kcompactd at 100% CPU for long periods.
-> 
-> Skip these folios early in isolate_migratepages_block(). To avoid
-> hurting other workloads:
-> 
-> - Do not change cc->alloc_contig (such as CMA and virtio-mem).
-> - Only target FOLL_PIN, not every extra reference (such as FOLL_GET or
->   short-lived pagecache references). Checking for any extra refcount
->   could skip normal pagecache folios during read(), or folios with extra
->   references that can still migrate (such as AIO ring folios).
-> - Add a helper folio_likely_dma_pinned() instead of calling
->   folio_maybe_dma_pinned() directly. For folios without _pincount, it
->   uses folio_expected_ref_count() so a folio mapped many times (around
->   GUP_PIN_COUNTING_BIAS, i.e., 1024) is not always treated as pinned.
-> - Check folio_is_longterm_pinnable() so we do not skip folios in areas
->   where long-term pinning is not allowed (such as ZONE_MOVABLE and
->   MIGRATE_CMA). Any pin there must be short-term.
-> 
-> Also move the !folio_test_lru() check right after
-> folio_get_nontail_page(). It makes sure folio_mapping(),
-> folio_likely_dma_pinned() (which may call folio_expected_ref_count()),
-> and the anonymous refcount check only run on LRU folios. If a page is
-> freed and reused as a non-LRU or typed page, we will not inspect its
-> non-LRU fields or risk hitting folio_expected_ref_count()'s
-> WARN_ON_ONCE().
-> 
-> Benchmark results (8GB VM, 4 vCPUs, 5120MB of 4KB shmem pages pinned with
-> FOLL_PIN | FOLL_LONGTERM, 50 x 2MB GFP_TRANSHUGE allocations per trial,
-> with fragments memory, mean over 3 trials) [2]:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] mm/pgtable: malformed Fixes trailer and invalid SHA in commit
+  message
+- [Low] mm/pgtable: commit subject names pgd instead of pmd in
+  offset_lockless list
+--
 
-But what about short-term pins that are long gone until you actually try migrating?
+commit 3b1d2e59bba595ca6fbc88297f617523c490c14d
+Author: David Hildenbrand (Arm) <david@kernel.org>
 
--- 
-Cheers,
+> mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
 
-David
+[Severity: Low]
+As reported by David Hildenbrand (Arm) on v3 [1], the commit subject lists
+(pgd|p4d|pud)_offset_lockless(), whereas the patch and changelog define
+(p4d|pud|pmd)_offset_lockless().
+
+> The default helpers fall back to (p4d|pud|pmd)_offset(), passing a pointer
+> to the stack value.
+>
+> Let's provide variants that do exactly what (p4d|pud|pmd)_offset() do,
+> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> pointer to the stack value like the default handlers would.
+>
+> While at it, drop the arm64 custom variant that did that. As it documents:
+>
+>         Note: reusing the original pointer means that we may
+>         dereference the same (live) page-table entry multiple times.
+>         This is safe because it is still only loaded once in the
+>         context of each level and the CPU guarantees same-address
+>         read-after-read ordering.
+>
+> No need to document this, as we will avoid the double-read next.
+>
+> Consequently, the rechecks in fast GUP now read the live entry instead
+> of a stack copy when a page table level is folded at compile time, so
+> concurrent changes are detected again. This affects the pud leaf
+> recheck when the pud is folded (e.g., arm64 with 3 levels), and the pmd
+> leaf recheck plus the pmd recheck in gup_fast_pte_range() when the pmd
+> is folded (e.g., arm64 with 2 levels).
+>
+> Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c=
+9@kernel.org/
+> Cc: <stable@vger.kernel.org>
+> Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table=
+ folding")
+> Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+[Severity: Low]
+As reported by David Hildenbrand (Arm) on v3 [2], the Fixes: tag has a
+duplicated prefix and a truncated commit SHA (d3f7b1bb2049 instead of
+d3f7b1bb2040).  It should be:
+
+  Fixes: d3f7b1bb2040 ("mm/gup: fix gup_fast with dynamic page table foldin=
+g")
+
+[1] https://lore.kernel.org/r/1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.o=
+rg
+[2] https://lore.kernel.org/r/f6d66801-bed7-4dfd-8fc8-70ccc41c5f95@kernel.o=
+rg
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-dummy_ptxp=
+3-v4-0-9dec1da6a49a@arm.com?part=3D1
 
