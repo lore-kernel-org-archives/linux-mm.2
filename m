@@ -1,75 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2F4D606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79645606A697
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=PRGzTlBS
+	dkim=pass (2048-bit key) header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=rdkk6PnE
 Received: by kanga.kvack.org (Postfix)
-	id 380246B05B7; Tue,  1 Dec 2026 08:56:32 -0500 (EST)
+	id 9C1226B05B9; Tue,  1 Dec 2026 08:56:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 358176B05B8; Tue,  1 Dec 2026 08:56:32 -0500 (EST)
+	id 997B36B05BA; Tue,  1 Dec 2026 08:56:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1F8106B05B9; Tue,  1 Dec 2026 08:56:32 -0500 (EST)
+	id 839A16B05BB; Tue,  1 Dec 2026 08:56:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E224B6B05B7
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:56:31 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 79C93C0EBD
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:56:31 +0000 (UTC)
-X-FDA: 85495564182.09.76C8980
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
-	by imf03.hostedemail.com (Postfix) with ESMTP id D80FA20004
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:56:27 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=windriver.com header.s=PPS06212021 header.b=PRGzTlBS;
-	dmarc=pass (policy=reject) header.from=windriver.com;
-	spf=pass (imf03.hostedemail.com: domain of "prvs=6795d41918=ionut.nechita@windriver.com" designates 205.220.178.238 as permitted sender) smtp.mailfrom="prvs=6795d41918=ionut.nechita@windriver.com";
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 47E1A6B05B9
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:56:44 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D4DD9A8DED
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:56:43 +0000 (UTC)
+X-FDA: 85495564686.23.572DD3A
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 44EAD140002
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:56:40 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=windriver.com header.s=PPS06212021 header.b=rdkk6PnE;
+	spf=pass (imf23.hostedemail.com: domain of "prvs=6795d41918=ionut.nechita@windriver.com" designates 205.220.166.238 as permitted sender) smtp.mailfrom="prvs=6795d41918=ionut.nechita@windriver.com";
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=windriver.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796133388;
-	b=YkpBV6r10WTEJSzilFsW1Xebl3FKlVEUl52kFvqHVLzz0ehUwlZmzN3LAbrr1EAUWNh/a1
-	kFmIoXiEU9htXyT59z/xxoiLoP4ppz6QCwpy8WEA0eFSwWvFnUIXArviX0f/SdvT+l6w5H
-	eLqBLniuxJofQzRsQRg5BXs1oJ1X9Z4=
+	t=1796133400;
+	b=GTMsuDBr5joJla3Pc4zodN9mwxLfFlX7Okta/iI8r/61Seg4zQ4yBMJmhJDbMwZnnayjAy
+	dYpmqvJ77Y5mejZl2DoyCLWSrqWCjMJpTrZXRXNp+CeDOEquZELtoIVE+fnaInoRcsQ5W+
+	UmfSjOaD44ZWCGntHVwvM0CZU6hw50o=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796133388;
+	s=arc-20220608; t=1796133400;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=TtlwJUvpUQ0U1mIlFSt6SXZsT4atEq/IF7K0+GI5l9E=;
-	b=NPLXUHgSMlrDBvCeNCvxnkLdM62mPulrH9l3NXtYE5mZdgJ4Am9W7G4P8jmyuj56KdO/ls
-	XYTSHtPgdJEFUxkxqIM31tlOlSl1on2VNyGBidHSW6QnX5wl4i5Pa1XEDETXHRpqpzAN/F
-	RnsPlyB23g8RwseXcigSsHiV/DsXVTY=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=IeIRd3Aj4pyU1/KD8gN4cPfOiGkBfkFCh+hvJCI6v4M=;
+	b=B3UQuaQRoWhnB8RJNUKJ9hCgpEztbGfzhNaXTgKQdzrIhMOgN0u19OLvuv6NyUWgt8Iyuj
+	tqqevi1V3E+tKXf6AdqO3UdfiPDE16SkOVeBXuPGVkMMzQ9LlGoEE4FrNlk68dwsyw9lve
+	DAz3fWJ0MVuW2J58z99gDmpu9xwzcJw=
 ARC-Authentication-Results: i=2;
-	imf03.hostedemail.com;
-	dkim=pass header.d=windriver.com header.s=PPS06212021 header.b=PRGzTlBS;
-	dmarc=pass (policy=reject) header.from=windriver.com;
-	spf=pass (imf03.hostedemail.com: domain of "prvs=6795d41918=ionut.nechita@windriver.com" designates 205.220.178.238 as permitted sender) smtp.mailfrom="prvs=6795d41918=ionut.nechita@windriver.com";
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-Received: from pps.filterd (m0250811.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D2imC2578589;
-	Tue, 1 Dec 2026 13:56:03 GMT
+	imf23.hostedemail.com;
+	dkim=pass header.d=windriver.com header.s=PPS06212021 header.b=rdkk6PnE;
+	spf=pass (imf23.hostedemail.com: domain of "prvs=6795d41918=ionut.nechita@windriver.com" designates 205.220.166.238 as permitted sender) smtp.mailfrom="prvs=6795d41918=ionut.nechita@windriver.com";
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=windriver.com
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D2J2R2357487;
+	Tue, 1 Dec 2026 05:56:13 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=TtlwJUvpU
-	Q0U1mIlFSt6SXZsT4atEq/IF7K0+GI5l9E=; b=PRGzTlBSiPNfXtbNbEiMUTYOx
-	M6bzMDj0q/qUg4kkPbVjxlkqPwu84psve+1EfZn4WNRmARkwtcvWXEpHvhN3/Zwl
-	PblWiSnVDF2eSfsUS3yd4jBcFpoPywYjvr1IMVWnHOqYblETlHWZbxWqSfcRBFgK
-	lhRIYG7Kx0S3vhtujkLa3IFQe6yUSow0PiaqZvQpCgbh602CTEQW3lRrRGkIZXyP
-	qZWPLeHKZhroEqro6u4QCUgmmzr6+C07QBw5vmKO9YLWUrIGiSOMIhPTK++ZEZB8
-	Pv7YTn08YLyRpJ1wBLpleYbXT+UkT2C5SQen1VAZHrsKJRpW4Tw64XIbmLVjA==
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11022105.outbound.protection.outlook.com [52.101.53.105])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7m5uvsv9-1
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	PPS06212021; bh=IeIRd3Aj4pyU1/KD8gN4cPfOiGkBfkFCh+hvJCI6v4M=; b=
+	rdkk6PnEGERyoSmZuY9IBEqGrjdPxzVYIHAM2hA8jTIamXB2NiNjaxUv73hT2ZcZ
+	HfVkz038NjJTXU49lzn7Lq6QGtKJLWhmijoKlmdsf6iqQy24B37UxIUWVVciECgx
+	9XtgtDoil7gODMGMHEeZdczQMXrAvL6/VSeViwGv8cuMNvuQrk73K0mvhkmnhUX5
+	Hf0qxX5l3bsoocsFmlBnnp4+di1czpKHCvTJXF4LbkmiRhvG+qExTK7pUwR7OgXI
+	E46X5aA3PW32tMTw3NQ4iuBRCOvRY6OxhfXqnQS/tMIA1rivKrSRuRckwv7XuQ2W
+	vsJbEl3ZXJ1mTQGF5/sBKA==
+Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11021105.outbound.protection.outlook.com [52.101.57.105])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u454nbg-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 13:56:03 +0000 (GMT)
+	Tue, 01 Dec 2026 05:56:13 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BUA96VcZhC7joiFrYkoRiBfhsy0sa7palFGwJqwb8cws+63vzbJNs3DhSTHSssqJr/1Z96VFKOIn8IdODJQlYB45iAtar7DyHuvr2FZLaaQ0tcXet2KXS6jyVd6Nl4r+jVyiAxgqH5SVBxQXRgUTZYICu0x1nDPJx1HpOS59OOlNMZMuNFC/X9Eao1vvyAQKDxRZDV4zxNKzaRQoyD0pYlZjSqvxwVcF1ZLF2eBh2tgDyoG2pQhQJD/Gb3qN+m/h7Z1kw+ef4sfE5EBvH+cRPzaTQHFuzCp4eKs4m6lXkDFO9ED5cOCIyW4eHQSnK9ykdFacOxahA4Rm8gyR3ULcnw==
+ b=fZ/2TCMwdZdRrs2UiKIwk2cMe19uhr9dqqdtiOtDt65mZiws2aXKypKeLvSQ3x8eCi6ckF5ZsPxajQ9mMaVlXxW6azMUDrHnKonlOZca3SHIeo1YNX4MBRiV1YacJsUzlIkWWSMGIY6yZuRXn+oG1RyereFUYS4uDLmU8teUfI2/ot5su5UukFL2seTQefyQU+fii6zj9T7Dj1FUHfTqJb4WMgKp0q7pEefRqolN3bQ/cH+3DGmQGtN6f74P1Y1Eurhhd8C1MWfIbRPCY8FF+fuZ07lWPeeVsCzaMGqhILNwmsoL3am+ZgUCPyKDQmRrLkAfVAt6N6v45/D2MLFZhg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TtlwJUvpUQ0U1mIlFSt6SXZsT4atEq/IF7K0+GI5l9E=;
- b=ct7qfUuBrUZhP1nLw8o92FR5pW6gbgrgz12rfEo5nMsDbBj6kl7P6WkNy/dY3d2jtYglzFU2d0mS/O7WtHqc3j2AqQV4kJRuQ5Y3pgyvpnlHPl82RuqOm6V8LY8TunKlKvFyV0im7wMDwqKRUgnithtEEoayHpC+EEfBYZTCduVj6PR0eK8+RqBQ0ahOxw/l6sEV72fSbOtyRVot1/aVokU+RlpxrOyYTw8Nie31MKVzwdkp/GbCL73rUhgLM+U8uTMcisGAzv0ebF1YbV90FIF+FJRFUnlDaqauC6RdO6oWbk3kWnP5Uxcbeiqjp0vk1923FibRdmUDSyxirvY+OA==
+ bh=IeIRd3Aj4pyU1/KD8gN4cPfOiGkBfkFCh+hvJCI6v4M=;
+ b=NBTea7x5ToeU3kiZ0/YrhtM18E0z8RD54QUHMfFrHyEB6Kx3DUVeKNYmGRZrjQh9/lM+2pnD0gonIC8x3HnwKBEI2tEjeTz3eD6N1zv0XeNNwvPHODP74UeVdtjQwr3BhmX2zA3Jdr3X3uTtPg2HAwzu8ZDs5om+DNNQkvr0QDeWBDA8LYL8ykiAjvP38LCSm2xPwNQitibO/rVull9f5Uw3AZ1xw26fT0m9px60CW3pUPxA0rcm9Hx6mB/XKfb3nQFZ6AV+6JXNfj0MnR0zGapS1fdecdE8MX1sWoglt6rcpbwyJszpXSR+DHOAAs7+2/eEQ8zJvl66A4SdtmcufA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=windriver.com; dmarc=pass action=none
  header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
@@ -77,11 +79,11 @@ Received: from SJ2PR11MB7546.namprd11.prod.outlook.com (2603:10b6:a03:4cc::8)
  by DS4PR11MB081265.namprd11.prod.outlook.com (2603:10b6:8:507::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 13:56:00 +0000
+ 2026 13:56:10 +0000
 Received: from SJ2PR11MB7546.namprd11.prod.outlook.com
  ([fe80::ca9b:dcf:8881:bced]) by SJ2PR11MB7546.namprd11.prod.outlook.com
  ([fe80::ca9b:dcf:8881:bced%4]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 13:56:00 +0000
+ 13:56:10 +0000
 From: Ionut Nechita <ionut.nechita@windriver.com>
 To: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
 Cc: Ionut Nechita <ionut.nechita@windriver.com>,
@@ -100,10 +102,12 @@ Cc: Ionut Nechita <ionut.nechita@windriver.com>,
         Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev,
         linux-kernel@vger.kernel.org, ionut_n2001@yahoo.com,
         sunlightlinux@gmail.com
-Subject: [RFC PATCH v2 0/1] mm: pcp->high is never decayed on isolated CPUs
-Date: Tue,  1 Dec 2026 15:55:39 +0200
-Message-ID: <20261201135542.44452-1-ionut.nechita@windriver.com>
+Subject: [RFC PATCH v2 1/1] mm/vmstat: decay pcp->high of isolated CPUs from vmstat_shepherd
+Date: Tue,  1 Dec 2026 15:55:40 +0200
+Message-ID: <20261201135542.44452-2-ionut.nechita@windriver.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201135542.44452-1-ionut.nechita@windriver.com>
+References: <20261201135542.44452-1-ionut.nechita@windriver.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: VI1P190CA0040.EURP190.PROD.OUTLOOK.COM
@@ -113,101 +117,100 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ2PR11MB7546:EE_|DS4PR11MB081265:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a320207-082a-480a-449b-08df4fb2d46a
+X-MS-Office365-Filtering-Correlation-Id: 8d3d3b06-7a2a-431e-0b91-08df4fb2daa4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|7416014|376014|1800799024|10070799003|366016|23010399003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|5023799004|11063799006|18002099003;
+	BCL:0;ARA:13230040|52116014|7416014|376014|1800799024|10070799003|366016|23010399003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|5023799004|11063799006|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	8AGiKCbyu1ULrP0Q+LgxG0b2SE0yrO0TiKwIID/UR6y5Z/vQJqIMef87m4A4mCZBjIMN7ctZ6yrAB7+OzBH3pxUTHlySeNKPOFcNAe24Bu3HuwB/c5UImTiACko/CVz3bYnvYIQ6ytb7jdsztEX0H3w85tU8SmtcQG6lEXV4BmX6TUywifYy0A4dqVDD1ZI19gu1C1CHz8h4JrOYHozwcZElj/nVMGmhqXVNe3b/Gv2A0GJ6igtz/ZcSY+6T5opmlWX+hixGi5SItgrym8YNZbsieDvQQyYIZD9LoR7mSRuDRjyiE3lK7NmAEQsxJHzO+QuDt03EhR94nyaZhAY4FlTO58F6I3HNPZOCelep0hN15MHM5dM2qov5tkbru6HTzz7p02PckG8PhaY1OPxrLMqTKtiPlfVwbYLJRd2cXYvOmcZaK1KzuJiUnmokPCRTUoYtg8SkTCE7Nff7KU3j0JcwadFENeUbkXDpSotaRk4tsXN31SMuort4R3P6kyDtmWoI+1sCwH2cHTnw96G39jMvTbHo/ncmpzaLOUE4y8sG96VwhclFmZWbZUZk/Jh+lYSmOHkBZ08NMAg+xB3ggbnbnbXkFRElmD7NrHTpegsBcHhLUactG1SoX1tOKltC
+	Xe8Ml39xZttQaE/sZcMGVaim5dA/qEVoZjIK5eJk/24HbERC7A0sh0ep54C1AjBVvDfUe9fL3WZTSssv9dvjbcqJOdhfil/Hpk6nVA7BCXObZ5j4C192k1p2XrqCxCfcl5WBQc+6ZEJ25llraq6HMTUGMvzDcTUt2udOqm0hnDPfXB7JbF/vSzHcU5puQJr3uBB63jeZLHQRkmBs4qeDwzhgJUVdzig5v+3WO36ZSW6U7COD5Z4CiiwtI2tj7HqYW182ajPjObhXUK/XKjlDWYcNdF1mk1AIdNHzaAdbJlqBNE8/1aEXmWwkypUmQ9HbbHsRs9qIKwklSxgfU4r98BUbJMnlNzdwt6/ZX5jnnPzVYS9kaE71WM/cQzuXlLYvdCvnTUs+VN90eXFrv0XHLYKp2FGCxYsWykFtAK0ey24d1Lh+nC33vodlaPXTuGxROQoZIbt/E7kDKOQnO+s5FjpD9uXMLx3Qd7eHAHnd4zMw5pR6t6h0sCzsEERRxE8uJCCI6W/JDWEwh3ic5NwmDmcyz5HeGIW408OX0Nm53wJwzu4+Ue2ZC2SiQlUlnWQ8+Lw6ibOaOusuAICMS9eNfFenrAxmt+atHV8uADd/vO2x6dbFie76NjPkepRZyO2IHfyXO1cEmDF82N1uArmdvfBLL1NXM5CrjUVXp+t/JuQ=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB7546.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(5023799004)(11063799006)(18002099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB7546.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(5023799004)(11063799006)(18002099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?d9IxtU7o+S90X6lBG4onMYhiM4PkWRzIZNZLarNr4jnny0YfNgnx6Rxtti5i?=
- =?us-ascii?Q?CsFIvpcRE2RhpFYR3rDPnszx1euI/QvI/v0EIj/2Oq4bz6hf5J29vBb16B/M?=
- =?us-ascii?Q?xwmq1pzhUqG1dAKMmLFFWryFCjaQ6eWpsicm8zzPkQ/nUqf9Lpvyf1hgQFWI?=
- =?us-ascii?Q?X6Wq64kUkbYq4a0LOzNjZF1e0CjVEuIbVY3WoiqEoFr/g1N1VHW5QOMZmFes?=
- =?us-ascii?Q?8Kq382Cba/W0CVwf6D3H1dFlQmuGyxl9H2lyp7FsVed9JLeXeR6k3d1gEQH2?=
- =?us-ascii?Q?0rwfWurAfoTga1BiUHW5TBhSWcc0tHbb0YPp/YzG3oA2MVvlimqJBE6FPMbc?=
- =?us-ascii?Q?BY6W6wARSviL7A6NaaGSZvMsL7Rz+ZV51m0U5PmRPPIERa0RMK0ATzPkaNEV?=
- =?us-ascii?Q?1qCHi/lnV2zTjspblsvwn5+IeGwWh7/mqkG6fA8V6Xbh9Uy+IFnMkrnhWJok?=
- =?us-ascii?Q?hsLs2l1erm/6DSpweCRSAuAKuCXDx7pC/4FGgduVvsuXoQQrTVVeI/GLJjtV?=
- =?us-ascii?Q?XyzMPZBIwANSaZ6HEWRlxsodjZdKyfT1g33rbxg7Ts08lSK8/vqOcI800DyI?=
- =?us-ascii?Q?eJsDE3TXDHGPzOzNK/FRp92EdBsf8LoLpUEXIolC/nWy2HjLGD9dtoHAr715?=
- =?us-ascii?Q?0053yqDxg+5xNVj8SyvQF20Q09Jk9MpH5Vr+rkifbSm6ZTuO6Zher8Y4MoSZ?=
- =?us-ascii?Q?DtRy84JHTUalj+LEXRNrI/cYVCrgh3/LHuCHsvXGbfaai/qP9UmM59BuS8gH?=
- =?us-ascii?Q?/R7ACZgdxRTDsCiQ1AjI+/+nu6IwuZmRy4CzqjsmYvZtiS8o6a2lUPkcSs19?=
- =?us-ascii?Q?WPXjL5bWyajicUo8hIpLEaKwH8nyQm4wfoXHqIRIsuCoRCTPru2/X6rYNoFx?=
- =?us-ascii?Q?G3gUrl5TfZK7F/W5d4kTpd9g4j04ObIth0Uy/OVRMY6Wu4utCnmVlVUGbTTl?=
- =?us-ascii?Q?UxOn+Wf7YR9HJ+4uWlybhCca1QAe6zqL7As6i6ZRpqoAIHEZ6nO+ZSL59HZh?=
- =?us-ascii?Q?Y8QCoryhzXqIHkGnD5bZ0NIfYuJQC2C+1gYSFFb8GMqkP9jdS9CIL7X3w/5F?=
- =?us-ascii?Q?biG1FFn12bdK1WIdsY99P4TeZXVTS6t9KcG3+d72+veP2IHPaLTxRBU/ZDbX?=
- =?us-ascii?Q?YklEGTfNwTBc8Q2qZTUn+K2fMaezPNSdh06w/eGl+VUr5ZZPmUffquUbt6dQ?=
- =?us-ascii?Q?pgUiZWNPI06xPXy/IHc7jF6RANGOayU0X3GVhbqjGPw3v5AR6nVxFBXjcNoa?=
- =?us-ascii?Q?aBgnRM1RQtNU//bXN8OBfgrAaXoM1Y4XUsRWz0uyfDCg2AUVnuB4UTrLIbY+?=
- =?us-ascii?Q?lgLu2gdRLpEhiv6hWluOP2wc+wA9eadAaiXeWIL7Jtq8Rn6oymnC+qTD8Oj+?=
- =?us-ascii?Q?lKIPPEkQgiUn8CiNFnMIADtLH1PVOXs9jkHeNyjNjBfsBW7Nx64FnG8gJpQT?=
- =?us-ascii?Q?TsvfDTpRzo0N2MVuL4aLp05qe3mnysyOAauABNlXs69JFc0zspbGWHUXzg3A?=
- =?us-ascii?Q?a2nWJncncZIZR8MT7FF8oqR7RdRAnr1MKvLh1P9QXooHPxKifOMImMlTsIiP?=
- =?us-ascii?Q?fgQmkZ7/IiSsbhwZPVCpZ344Uq7Mz7zTsD39s3YTHDgNTIHPob4XyT+B8SxY?=
- =?us-ascii?Q?G5GqsC20cEWneTBdcPmsOt44xdkrh47QPOJwEBGIGO6TpTrO4Ti7R3TQqroE?=
- =?us-ascii?Q?2F62RpaTwYgyQmIA9Al4gm2CcOKC8IFD74ImzmAEBtNKbIy5SDTOwFbvxOZz?=
- =?us-ascii?Q?g1+NCAOBzeBZKC/XPgIXArG/2tLdvYmiNLX5gRR9s6393TMKZ5YsoOMS1hza?=
-X-MS-Exchange-AntiSpam-MessageData-1: x7mBN3zjoMAiBLWHVP0kMlqN6IlO9PS3Ucg=
+	=?us-ascii?Q?ez3gaHz8+Bt1SqpyHf4pwEQ+2ZjDbWuD3toJpjDCTt3xipHgCxmpU0d8AgF5?=
+ =?us-ascii?Q?xeRFi4S+rE+lWeMDAne9xOVrqrtQhDOI2jMNp/RotXmzETvIYIA3WJOcRuUv?=
+ =?us-ascii?Q?t9FTgpKEd+CcV/H3b/9rbDY6ys9YVwuvV2fZOv1n79jZ5yJFqI5gdENx5YJn?=
+ =?us-ascii?Q?8+WW4K9ckcTKSGvZbLnDBRkyp6NK1+Ua92oLkBtc/u1D5ippWaDItMjP0aGd?=
+ =?us-ascii?Q?ui9wtuyNX8heeo8OQQ4DESuvGUulSrq07rGBCRlwDzei+jrUth86sg3GGyFo?=
+ =?us-ascii?Q?FrTR+6X/gGB1ZY6r72DlTFeYoKpMaygrjhQZH6YL6nzvf5O9A3oRU6sSXVmr?=
+ =?us-ascii?Q?I8+E16mqv8WwdvS1fOBBnRbjy1VZ0fJRBGZsj+UOvATQ4etiozOv7yPIceVL?=
+ =?us-ascii?Q?hH+2EruwnKTmh5DkdWefsrY2M7finxfhiYqyiXJLHfo0b3Tl2Qh2OK2sLZbQ?=
+ =?us-ascii?Q?NKtFfGewluSqi/GX0x9HaaxBfDUoXhk4Dya9B0R6nIrcL+iqFiBM0a0fLA/b?=
+ =?us-ascii?Q?jPy66ARca7a65pcEDNaDcssNyZcMAriHDVHmn/7OAjhVJdJLe23e9WwFjH5z?=
+ =?us-ascii?Q?cH9InH1YA/4vbR20SxrGFOolefa2n/8uPsidHbcxhETZupZArxmrJZnu1/pD?=
+ =?us-ascii?Q?cjD46RZqLnzAIQhHmQdUULpjR4ZbYXMSnZDJXIn12iM4VmLuKqYkJNPBRDtK?=
+ =?us-ascii?Q?pW0iiHAbcLXmyY5S8bDE2rcYugSyO0SUjxETswNrav3pWW7ZoEb/IfqTBPmN?=
+ =?us-ascii?Q?WoJF+wkZsTKl5SPparsdPUHKnovHHuiUrAGmyJhTg7OLU1dTzID3aWYgCaRj?=
+ =?us-ascii?Q?QyQcCFhpcJGCuXwgWes1rpjp3VyhIe7ENpcO3wAuFUEABh5xvDfW0Xf+/Dp9?=
+ =?us-ascii?Q?miEabZbJ2ODQneuNdV6VawticZZIviotCuQTjCiOq+Kckqe4A+8tNHmc2zPw?=
+ =?us-ascii?Q?2MHWl2WFAFk5Ap3pYOGOR4x9J4Z2SLuQ1eoESY1vkBwQ0tydMq0ypIQXBnr1?=
+ =?us-ascii?Q?nF6uTYG2PQhnsBc/+VAUOGYg/UG9V5TP+Ma4Hh8kXOX3uYcfCqrNDWr6pJBT?=
+ =?us-ascii?Q?BUstpUNXuK3UptVQtZr2YNOIISYmOhovkylSrHi1NOJjpSzy+IzXoGDSbrkg?=
+ =?us-ascii?Q?lBnAqGwxbZ2HL+QhZsjDu5nvXeD/a6W6DsDsEjQe87I+vJSdGrVWY2Rwgvd4?=
+ =?us-ascii?Q?pcUo0D1pjSMD+TwXWUQewi6cuL8YRdaNwwGNM6kntKdoGKMfxsgSOVUwO2JD?=
+ =?us-ascii?Q?VBDkqlF7kYVLiDRPHcsYBljFD1z2EORpF+68nHvcXowd+etztw0ghd7RbUsy?=
+ =?us-ascii?Q?ctEpck4lrEW+qL1bUa+rOji8Q6ZHWyowkflTZBMOL4HUw1+m7I5wKtlhCMnL?=
+ =?us-ascii?Q?uauquWgQAgjqhsC8a/oBYKKv/pjS6h3obvIjTxOluc+0ZTblj2cvKzH8Z6E5?=
+ =?us-ascii?Q?8qY4bClNR52qNBYC8o/bR080CKuz0Vvai3xYxMnwTiWbXXS+NHovxRHMRs8b?=
+ =?us-ascii?Q?McjJAFRlu7x29s6lLuoeaIBlFj+OMbnOxSv+v9zs6VPEpy2BQtsXehF/6WIv?=
+ =?us-ascii?Q?hSBe8EL1UwpVe3F1N1owshc6PhzCH+5GdOvrNcnj0ukNay8T90ylrwfP2L6r?=
+ =?us-ascii?Q?0vp/VvwlYeeunOtJditOrfkyDkb5p/8P71MUq/hVR+SrJI+pfwcFK49PbfbY?=
+ =?us-ascii?Q?GXr3sN0ijNlFZgaFcFP1kf37UrKdCbG6wnpOYaVBuddvP2i3hfRmklk1Kw4i?=
+ =?us-ascii?Q?AoRdp7Ozgu56d2YXBPKmbv58/DdbWjCENbUIACiB9dgLW11BZYqhWvlzUWeO?=
+X-MS-Exchange-AntiSpam-MessageData-1: FkG2cQlNyWaFO+jWV3Xnu6RGFm4BUNE/K/Q=
 X-Exchange-RoutingPolicyChecked:
-	lGFM5p/1ChGwrTnZ6hmAabAZkMFrnZHbQnZH4BKqsjNhMs5W8IP+wp5LKnXKw6cHVjcZujmeAVH3bTDVaUk+Y2xagkwUSesswvLa8eqdhkdxEZcA4lBhb2sAxYG9+MpMd8iwCD1EYShPsq4YB0r04KdauSjmUlKrkuIqdsCVyqPgmz2qX9KDvm32/IeS7hgNEVgiKHKGREPB20WjuOfs4vtoH1eDi0Z7icFKhDaVFQ19UcXk+qaWcK2bhaZA4uOZTnkKcHUSOG+H3kyovCbBr+vLEFtIpQdxaLO4otSQ0wgX69qBNdtkrkD8MIuNAVVkcxJ6MFdKpTIOXRRZrlEezw==
+	BmUxUAFZYRu9po/3wJfFzKXSz5ot8ahYCxPapq+m4cpB94/Wu5Rt3DZeHTIKxYgovh8feaYOjTo9o6fAZla/jCSVxQgWAsKUlUfAIub8BqxcAnicqEV2WcXe/8TiHk1y6fsMDLJW1cPepUjpxHanWwP5SIYQG28tJt1lJkQBWF7eaIJm89h23REi3s/PBKua4aeTiZI4TxAO7Dp9F6XagsXpuAGWR2kKdVQHExbnfePm0zFSyNo6bHQUC4RAkLYsKF63XAf0w7skGirg6tTkd7TdqYYWjaWB1L4ZSixl6JVzYn60jWIFh8+p4JdV2NCueiAm+0BUWlVRkqi/zVVQ6w==
 X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a320207-082a-480a-449b-08df4fb2d46a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d3d3b06-7a2a-431e-0b91-08df4fb2daa4
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB7546.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:56:00.0147
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:56:10.3518
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bn2qFw5fV+56yzOpk4wOLvJ9nrOKWklPDUkCJjkSVCzqmTj7P9fDkHJRQ6yjc7TyRBtUh1h7ply+Bs18Lp6Im2OH9IxUT8jbC94NZby3Rqs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7/sukNbTVxeHu2MRyLKznv5YHhvXxC9ncP41fhJC9Uzfjhxt3KpaHu0W0W4m+At/i8ykvCE6NkdJxd+zjvTPPSevnTpEPNMKc9okua+e86g=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB081265
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX49GnpKAlU8w6
- TxsG/mn3s/CMZ/c6MA6aR2+08dxASB4wofcQxRcjYAVNxPeWPhhSYrjwGeuAS2C4rS2B+pmHHw4
- ZDOhbFbBq/1wnY5PdXEQ6BFSWBRcjElHTKRx/VYmiu7i3n997tjs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX6nRzJZRoiCsK
- TCDbCz8Fvhi9yjYeV4hg6aZ5QlIcuPLpZMMmoFIfFPAozC5iEHgMp0WmMkfYcrBLvN2YWP/Vnsm
- nh/w8EWbXsWqjQESQuScUKzOa6gaVWOh7TIrIdlR91VaUNG8wub7O3dKgUglTpJmBpIHKQ7ozYJ
- XZafw+f31/Y9RiH6sedPhZph+PlKm8IbM8L+TlVPSb541yppyUT61T64Tl7c+xtQCXxFzCeO/TC
- XZ+BepvPkHyBVtgF/5rWNBIhNFc//l0qFhbUCI+EOwWJ4787R24APPM0jn3HOOpVKpvgIYCEzL6
- QQBCQlUxQ+3Yl2o/Uv8XfMiAetXeJWqx3N4ucVYh5pVMc7iOJ0dmj+SKn34kH68jiSAWuwA4W0Y
- sRE+DnAuULVYOtgm8emv9nkfAnGUua8/3WZGx7PVVaxo9t9NvEkPNHcI/UPn8X14/reKqWJsbA0
- JyjWQe3Wof4QxmlC2og==
-X-Authority-Analysis: v=2.4 cv=b5YncdGx c=1 sm=1 tr=0 ts=6b0ed1f3 cx=c_pps
- a=+zE/vu+0lv1VjxPw05mSug==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-Proofpoint-GUID: EeLoGi-HBSWDZE_xSdadHWozbxEbLkVY
+X-Proofpoint-ORIG-GUID: EeLoGi-HBSWDZE_xSdadHWozbxEbLkVY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX+saidSNjzfcf
+ craw7kLOpT+JI9S0q2vFJKmUJcv7+AGXAUTywHKFkUdQIz8NdYBriLoOVnr84WjMVON4Khxq33u
+ yNB3H0T69/BW4v3kkc4y0H6tXlGSYHd1EDq+BGWYJmjX72hl2JLF
+X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b0ed1fd cx=c_pps
+ a=QniOnCxoPMGPekFym24INA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=bi6dqmuHe4P4UrxVR6um:22 a=klDOsUkWDRETUCZYPvoE:22 a=VwQbUJbxAAAA:8
- a=t7CeM3EgAAAA:8 a=OGOpaBVSvkQjZLDUTTMA:9 a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-ORIG-GUID: bqOXWfSpPjK6V-q7WKoBQKB96jqmLoY6
-X-Proofpoint-GUID: bqOXWfSpPjK6V-q7WKoBQKB96jqmLoY6
+ a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=t7CeM3EgAAAA:8
+ a=VpqvZfpt2FykHnkRYCEA:9 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX6i3qsWy5b0ZM
+ VvTr2iYusp3igALaAUg6lMeaG7qgJS/wz7SIsNZyxSdNahnucF2YDVGqZAXI9/dCQmNH8gN7+5Y
+ 1kO2FsqBA5DKPRnTQt+RV1FO0ch5RudEDgIv/tSuJ+hoydhXfRB7DVbASJbo8LrjdrzB6yPZJX3
+ 82mdMmg6vPqNDQzJbkROYOVRMOkBckEDKfIPFS/nH8q0Ef4d+tl2IoloMwiZDN8GLOabiXI8ict
+ iCiQOf3u42byz8ovQbTvQki9DGQwBrpTECT+NL5t1KXMtkLPkhQeMiMTryceszCZqV89Dmtw/C5
+ SoQgpS4EXWkwUNLw7vlpmMuoM37GsLC0Ka7zTES56tYMaaWwfj9xfotwQ82puIILkpaGVnRZOu8
+ Q9piLomrURr+MGrOGI7LVBILSQuDMCLgoev5aQY5jsSnuxNvci7BVyeJ+G66ISGh01kkw8nXiFO
+ qGeKBIQmREJeHf621TQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
- clxscore=1015 priorityscore=1501 spamscore=0 bulkscore=0 adultscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010055
-X-Stat-Signature: rdffu8hui8w394aqfxfx6atyqwqdrtq7
-X-Rspamd-Queue-Id: D80FA20004
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+ spamscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010055
 X-Rspam-User:
-X-HE-Tag: 1796133387-227942
-X-HE-Meta: U2FsdGVkX1/YdV/pKqF/Cqs2kBAahk7TSlwym69J4UiD+mPgAH8F2UdT0W/DsbBT9t6CZmZcR/JLUp23JE05G2NXxMQHcwvwNCnvnYU/x2Hxtta5Ov3pFquBhQ3VMJQXigYMJ+QP9exC7QuOdJXE8AncrVogQV6YGSyxmui373/G56qyH+DfsUR1gs5F/pBQShLpu/lsXPyqXZyqUcN7tj+lEBDXh52netJG1BdFsSjdFw+eST82187ILSNXsea4J/8pOZHveuisKZ3v8p05+v1BqAv1riV1vSBGurlyVeaZXTb+x8NDNpj/5iRrHFCeytk2OuJDX1Tg4AXvBV/QAQ0/ucBIL/SPtFXFamlbWky3AnT6ndvfMa3qIIa5z5ZW0dhrzEYBpsODMiGGz1rLfxTg9mfNq8RCS7bKPL9DcQbIiMzuPf2myvy2Vi1uPF2ccnq61/ZMxpncoShdDKVmc+6tJ3S/GL8rmDWFUJmduj6KBqNqvgsJitnsfxvCg3ge95i3lB6ZQ6m1eDhzRw/ZsGwKPihN5m9sQvraTtn4nrRZCv5ZsyRYj4wVnabQ8KjSOQLxf31f4Qeew2pVrue/+r2zIG75TIblN4gDofAHLPsVxiav/I/XEQ9Gm3pDmOvYoIM6zb5vvzDlVfZwpdHcJPkXiTTYD/LdLjVK/TpJHmspfjsQaGuejknYqbdX0nPdSn0VFxpAhgpO4oRLSYB40YEDGjiy23+PlbdNKlai+YB5vtmyaScywHttQHt4wzCxQ/olWK99cjq4pKETsr9iY9AvXJq3tMEJZxHwKDJlzmBna/U0s5YvjOmB0BdwqdumcM+hllHGgwjScwf7dCy4+FINsBLuqvx0nPWD03+Yl+njmow7l3wnY2d8qrAWviNfgINrn1MbKx1PSc5axMrVwodKeskcSxCi36aG/zxAHEaP57de1kS+/vqvTLIgbggAKztt0Aj0zu5yLmoVpap
- cl7ZHmkF
- OTIXozTNSwKfch96ToiAPkzeMrXbxJFuAr8RgNMwLU3DU0A63CT5BHPXAN4Qs9JHKw17X44XnMRQYKvJ6vBowNtQAspvAwTefa/jJfyqM2mY8o/TAzzFqWGeWPGhp2VO77tSqhnqqwMSescLke6GkYQj9oLgKEfd/Es5uDcKvA7xhXgXo5Nds3Ldy9BQ9SUeHKW3/XyTpBqG/jZ9Tsc9Hrx/k7Lv34pqD1w0JJj3OFGsxpWbNdTk84Mc0UQgEspKq2c2eDQoR0k1YimJq+YheKYVszNg3wO99fOqqyoKrixkKzqa9jBiCF4dr8jTxVV5//F4Y3N8q3IHfXve6VrzVo3qkH9TFjayQ+N9gqRO6Ekvv03Nt2AvmknYZ9Ci/+OcNJYYbGjKboibI44X+kCFv2tfWvdOo/5auBNW67WXkZPQNAPsDXX1QyQhZfMW0Ieh4sbRpA3dlLS+P98b9E0vYcuD3xy5YLBPXRaTb9Oc1Gllv5Dbcbc9ozHnT6tUL9jgW9Jge8Vmfv474WJ24FS9u/uiztZwhb0gcRuOom+OkWKX0P32WJqIkaDchhGPvzDiPrTb+jNEG0InLOscgyfahiCNr3AmQMD6oW9YNo/DXYa5BrPWbbHOuvDFWPruxwC++4GykIxduQPDfXXezaNUWRMQeIgJQbTW8KfURRWzUu1eq9/3MCsabOCGQdLww15GHHD8k1MpwqtPUDUE1x/PAG6lMqcTyhd3JBijmuW51Hi4Y0h96pkfZS2RgIMB3KS07sDLMplQyoxkTLGUC7aoACXn31denNnVVrdt4dtX0ozB6Q+g=
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 44EAD140002
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8ry1geh6dw54ndicnea19db7uxrdouny
+X-HE-Tag: 1796133400-781389
+X-HE-Meta: U2FsdGVkX1+fiCLLmV2nu1ISy6aGUYIfxmznB5CSuNYsiBQG+t19M+z8oKkd70LcfCLbLfn2URKoUpoP4RtAnmyI8C0pAedH+fNT0ANFCZmpqBoH7OjT3mf997IChQPTAwMpKulvT48KrdgOfvZN3zL/Bp2f8406TqXGwGgAdhVpYYRlgC13Ww3Ma7AcKrWkfvD9bQRvNCqp2prG7CtLwbHsNkNzqzVmOUPKT0Bm5KXqCxvdh/PngupkWOWNl65ZR00uVxypf9pyTXJDc79HEgBnj0aJ8KzFy9gIMQRurpXVU/rQ3yXiOZZMgW9HyKhBCYozwoVSt9yZKsduyKhMYwBWQ1UJaSi1pW0s66INCEMYC5q8cEA6+YcFNX3lCj+GxaTr8kp9YSuTZ2gue1OPkF975Vs2cF9OCw4qKkxoxwiPY3vhLlXCD3uAApaHJzmhC19DJ+rZvdJglxOH30AMr61XfxwYgGo0IKVSgM8fJAfI7kYXPd0AeQbn1Z1QCKnxL7s8KxZCds+GgJXChUk6eZ9xL8/mvTrGADB9nvME4bJGSB82u8cq6nxP9/FW6uBgLmCUarBAoUXi1XGbpLnogxNdDmRi8q2YQuNmzEvwgxXxYZ+U/KzxgxnFiizvl5YpKZa0eKp3aPG60ct06jKRXSt0WDiofjegjdM9dy3ZjyBANagkF4dXwcyGstFvz9DB4/SnczXVAGHbF3kYgw5gNrjXCA2gzG2xtftxcc2REF8+3op8h8tiwEGVltd79ARJtd15J29PitpLA3jzwNhl20JNbzfhKis1LykTMNYQ2TpHWpB5oCEzx5C5NU0SHItSwUYZRWZbwyYJ+F3HZ53lEbPv9GI/x9xKRk/JqoICPGpae1law3FaPrxIJ4k9Gm0+OFiG6dx0xTFWAFDetX/9g6SEx5QmlYAiNsVnOi8k7CBAzejhefKXS8gp8ZThlD1XT/WsL2IdUXJvvILGiDn
+ +kqk5A5Y
+ 2H4NLJy3Up/xDbIPvCapm3+LxGbryDmiLo8aNOsP5Cb4Ia5sIXHRhO/Jx2ZcZutlihAkPE0i8BJH6wPEohzAeh675iJxJeq9TTdAcl3Nkbie4OqlI2hCwCLdX4TQ7Fkvh5Nexc2qYxtRIOEiMVQ0Q0hdNkqXGblIgxRHFmM7YiOP5375ZcKb4WGOlLvnuFcB/oUIV6Ms8Zl7OJRfkQDjL9vNEy9hxplnfgbjZaNlKcyUk9F5eCV8oz6RMXGXQO8f5tU3ZDro1w4r+bSe0vU0DbXFHZz27GNKSuQYLyCzkP62Mhqmp2uFOIkOS4UR1ApOHsZ0Uff/yHiygYR3z5YcWC1a6l3DVT1NRd0TF6Wre+h8/xGkwHSYVOzWQJeD7ZlWosJGA2CP/TDm4OR/SmfiQ+DfsXuO+VtxKDCAFDK0SiQULm6iwCNOxWTDd8+jPymW1KIqRNX48Qw4A/9Kmm8WyIqvgkbevk77o9MDlzfjb/HvdLt/ZyJnIknT+vufajvQisiQ2ng7K3To36/9UAsXykgtKAvXeJ5cHgLiFVndaqoehOVMo6E4UKsa2AzVxy9shW1hpFnNF1R1Q7HJhq9o29JMCyanD5i5i1Vkdeiz3dXX3vz6Z5M6Knj/vmWF6Xy9rT8q06LrBgu6DGKh7LnuJDEwKEnKA/ws8/H/LTd5mwYc7dqvvrRJUA2onMbkrotmkI74BEcY9L++qeTbxgI1fa04Wz6bPTrKS1EwTft2v+YEXYkDdvM/MBkH47dJsQkQWKKKv+FWB/CwsT90/GRR177MwzXzXee4Vxuj8TJAwcwXYyK3v7Bj7icxnst/lsL/szlAO
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -216,124 +219,204 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Since commit be5e015d107d ("vmstat: skip periodic vmstat update for
+isolated CPUs"), vmstat_shepherd() never queues vmstat_update() on CPUs
+for which cpu_is_isolated() is true, and quiet_vmstat() only folds the
+counters with refresh_cpu_vm_stats(false). In current mainline these
+are the CPUs isolated from the scheduler domains (isolcpus=domain or an
+isolated cpuset partition); in older kernels such as 6.12 and 6.18,
+cpu_is_isolated() also covers nohz_full CPUs (HK_TYPE_TICK).
 
-On isolated CPUs, pcp->high can be raised by PCP auto-tuning but is
-never lowered again, and the pages cached on those pcp lists are never
-given back: vmstat_shepherd() skips isolated CPUs since commit
-be5e015d107d, and decay_pcp_high() is only called from their
-vmstat_update(). On a 64-CPU telco system (6.18-rt,
-isolcpus=domain,nohz) this left about 28 GiB on the pcp lists after 8
-days. The patch lets vmstat_shepherd() run decay_pcp_high() remotely for
-isolated CPUs, under pcp->lock, only when auto-tuning raised pcp->high
-there.
+Commit 51a755c56dc0 ("mm: tune PCP high automatically") later made
+pcp->high grow on demand, up to roughly 1/8 of the zone's managed
+memory spread over the node's CPUs, and relies on decay_pcp_high(),
+called from refresh_cpu_vm_stats(true), to shrink it again and to give
+back the pages cached above it. That path never runs on isolated CPUs.
 
-v1 was only build-tested; v2 adds a reproduction and measurements of the
-interference on the isolated CPUs, done in QEMU/KVM (not on hardware
-yet).
+As a result, once a workload on an isolated CPU has allocated and freed
+enough to push pcp->high up, both pcp->high and the pages on the pcp
+lists stay there for good, even after the workload is gone. Those pages
+are neither counted in MemFree/MemAvailable nor attributed in
+/proc/allocinfo, so the memory looks lost.
 
-Changes in v2:
-- Commit message: say which CPUs are affected. In current mainline
-  cpu_is_isolated() means isolated from the scheduler domains
-  (isolcpus=domain or an isolated cpuset partition); in older kernels
-  such as 6.12 and 6.18 it also covers nohz_full CPUs.
-- Commit message: add the reproduction on v7.4-rc4.
-- Initialize 'isolated' in vmstat_shepherd() (it is only assigned
-  inside scoped_guard()).
-- decay_pcp_high(): keep READ_ONCE() for pcp->high_min and pcp->batch,
-  which pageset_update() changes without pcp->lock (Sashiko).
-- decay_pcp_high(): evaluate the excess to drain again under pcp->lock
-  before each batch instead of draining the amount computed once: with
-  the lock dropped between batches the remote (isolated) CPU may
-  allocate from or drain its lists, and the stale amount could take
-  them below pcp->high, down to an empty list, taking zone->lock for
-  nothing on the remaining batches. The first batch is drained without
-  dropping the lock taken for the pcp->high update (Sashiko).
+On a single-node, 64-CPU Sapphire Rapids system (256 GB) running a
+6.18-rt kernel with the workload CPUs isolated (isolcpus=domain,nohz,
+nohz_full=1-31,33-63) and a containerized telco workload, about 28 GiB
+ended up on the pcp lists of the isolated CPUs (pcp->count close to
+pcp->high_max on most of them) after 8 days of uptime. Lowering
+vm.percpu_pagelist_high_fraction lowered pcp->high but left idle
+isolated CPUs holding 300-450 MiB each; only drain_all_pages() gave the
+memory back (MemFree went from 126.5 to 154.5 GiB).
 
-Test setup: v7.4-rc4-1030-g946d9ed1aa02 with and without this patch,
-the same .config (x86_64 defconfig + PREEMPT_RT, NO_HZ_FULL, lockdep),
-QEMU/KVM with 4 vCPUs and 2 GB, isolcpus=domain,managed_irq,1-3
-nohz_full=1-3 rcu_nocbs=1-3. After boot, a task pinned to CPU 2 maps,
-writes and unmaps 512 MiB of anonymous memory (MADV_NOHUGEPAGE) 20
-times, then the system stays idle for 30 seconds; /proc/zoneinfo is
-read every 5 seconds.
+The same is reproduced on v7.4-rc4 (PREEMPT_RT, 4 vCPUs under KVM,
+isolcpus=domain,managed_irq,1-3 nohz_full=1-3): after allocating and
+freeing 512 MiB 20 times on CPU 2, its pcp lists held 15180 pages
+(59 MiB) and still held all of them 30 seconds later.
 
-1) Pages left on CPU 2's pcp lists (summed over its zones):
+Do the decay remotely: for isolated CPUs, let vmstat_shepherd(), which
+runs on a housekeeping CPU, call decay_pcp_high() on their pagesets.
+decay_pcp_high() now takes pcp->lock while it adjusts pcp->high, as the
+pageset may belong to a remote CPU, and evaluates the excess to drain
+again under the lock before each batch: the remote CPU may allocate from
+or drain its lists while the lock is dropped between batches, and
+draining the amount computed before would take its lists below
+pcp->high.
+Remote pcp access under pcp->lock is already done by drain_pages_zone().
 
-                       after the churn   after 30 s idle
-   without the patch      15170 (59 MiB)    15170 (59 MiB)
-   with the patch         14990 (59 MiB)      475 (1.9 MiB)
+To keep the interference on isolated CPUs minimal, the remote pcp->lock
+is only taken when pcp->high is above high_min or pcp->count is above
+pcp->high, which is only the case after auto-tuning raised pcp->high.
+No IPI is sent. With this patch, CPU 2 above was back at about
+high_min (475 pages) within 30 seconds, decaying at the same 1/8 per
+second rate as a housekeeping CPU.
 
-   With the patch CPU 2 decays at the same rate as the housekeeping
-   CPU 0 (pcp->high minus 1/8 per second).
-
-   (Medians of 5 boots per kernel; every boot without the patch kept
-   all of it, every boot with the patch was back at high_min.)
-
-2) Interference during the 30 s idle window, when the remote decay
-   runs (5 boots per kernel, ipi_send_cpu / ipi_send_cpumask
-   tracepoints, /proc/interrupts and /proc/softirqs deltas): the
-   isolated CPUs received the same interrupts and IPIs with and without
-   the patch (CPU 2: 15 function-call IPIs, nothing else), and CPU 2
-   received no tick.
-
-3) Allocation latency on the isolated CPU while it is being decayed
-   remotely: each page fault of the churn above timed on CPU 2
-   (2.6M faults per boot, 5 boots per kernel alternating with the
-   other kernel on a quiet host, median of the 5; the timer read adds
-   ~0.1-0.5 us):
-
-                       p50       p99        p99.9      churn time
-   without the patch   2.11 us   9.98 us    31.2 us    9.94 s
-   with the patch      2.11 us   9.47 us    31.2 us    9.94 s
-
-   No difference within run-to-run noise.
-
-4) vm.percpu_pagelist_high_fraction=128/256/512 (auto-tuning off)
-   bounds what CPU 2 keeps (3.8/1.9/1.0 MiB in this guest) with or
-   without the patch, but the churn took 1.4-2.3 times longer than with
-   auto-tuning, so it is a workaround rather than a fix.
-
-The patch is based on the mm-new branch of akpm/mm.git (872ceec1e3ca,
-v7.4-rc4-1266) and applies cleanly there. It was built, booted and
-probed on mm-new as well, with the same result (CPU 2 back at high_min,
-no extra IPIs); the measurements above were taken on the mainline
-kernel of the test setup (v7.4-rc4-1030-g946d9ed1aa02), where it
-applies unchanged.
-
-Open questions, as in v1:
-
-  1. Is remote decay from vmstat_shepherd() acceptable for isolated
-     CPUs? It sends no IPI and takes the remote pcp->lock only after
-     auto-tuning raised pcp->high; an allocation on the isolated CPU
-     that races with it falls back to the zone lock through
-     pcp_spin_trylock(). The alternatives considered were decaying from
-     quiet_vmstat() (not possible on PREEMPT_RT, zone->lock sleeps) and
-     not auto-tuning on isolated CPUs.
-
-  2. decay_pcp_high() now takes pcp->lock for the pcp->high update on
-     the local vmstat_update() path too. Taking it only for remote
-     pagesets would leave a window when a CPU becomes isolated at run
-     time (cpuset) while its own vmstat_update() is still queued.
-
-  3. The NUMA remote pageset expiry in refresh_cpu_vm_stats() has the
-     same problem on isolated CPUs. It is not addressed here.
-
-v1: https://lore.kernel.org/r/20261126134410.17447-1-ionut.nechita@windriver.com
-
-Thanks,
-Ionut
-
-Ionut Nechita (1):
-  mm/vmstat: decay pcp->high of isolated CPUs from vmstat_shepherd
-
+Fixes: 51a755c56dc0 ("mm: tune PCP high automatically")
+Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
+---
  mm/page_alloc.c | 64 ++++++++++++++++++++++++++++++++++++++++++-------
  mm/page_alloc.h |  1 +
  mm/vmstat.c     | 14 +++++++----
  3 files changed, 66 insertions(+), 13 deletions(-)
 
-
-base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index aa1ed59..4ed3758 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -2583,11 +2583,18 @@ static int rmqueue_bulk(struct zone *zone, unsigned int order,
+  */
+ bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp)
+ {
+-	int high_min, to_drain, to_drain_batched, batch;
++	int high_min, to_drain, batch;
+ 	bool todo = false;
+ 
++	/* pageset_update() changes these without taking pcp->lock */
+ 	high_min = READ_ONCE(pcp->high_min);
+ 	batch = READ_ONCE(pcp->batch);
++
++	/*
++	 * pcp->lock is taken because the pageset may belong to a remote CPU,
++	 * see decay_pcp_high_cpu().
++	 */
++	pcp_spin_lock_nopin(pcp);
+ 	/*
+ 	 * Decrease pcp->high periodically to try to free possible
+ 	 * idle PCP pages.  And, avoid to free too many pages to
+@@ -2600,20 +2607,59 @@ bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp)
+ 			todo = true;
+ 	}
+ 
+-	to_drain = pcp->count - pcp->high;
+-	while (to_drain > 0) {
+-		to_drain_batched = min(to_drain, batch);
+-		pcp_spin_lock_nopin(pcp);
+-		free_pcppages_bulk(zone, to_drain_batched, pcp, 0);
+-		pcp_spin_unlock_nopin(pcp);
++	/*
++	 * Drain the excess in batches, dropping pcp->lock between them to
++	 * bound the time it is held.  The excess is evaluated again under the
++	 * lock before each batch: the CPU owning the pageset may have
++	 * allocated from or drained its lists in the meantime, and draining a
++	 * stale amount would take the lists below pcp->high.
++	 */
++	while ((to_drain = pcp->count - pcp->high) > 0) {
++		free_pcppages_bulk(zone, min(to_drain, batch), pcp, 0);
+ 		todo = true;
+-
+-		to_drain -= to_drain_batched;
++		if (pcp->count <= pcp->high)
++			break;
++		pcp_spin_unlock_nopin(pcp);
++		pcp_spin_lock_nopin(pcp);
+ 	}
++	pcp_spin_unlock_nopin(pcp);
+ 
+ 	return todo;
+ }
+ 
++/*
++ * Isolated CPUs are skipped by vmstat_shepherd() and therefore never run
++ * vmstat_update(), which is the only caller of decay_pcp_high() for the
++ * local pagesets.  Once PCP auto-tuning has raised pcp->high on such a CPU,
++ * neither pcp->high nor the pages cached above high_min are ever given back,
++ * and they are not accounted as free memory either.
++ *
++ * Decay the pagesets of @cpu remotely instead.  This is called from the
++ * housekeeping CPU running vmstat_shepherd() and only takes the remote
++ * pcp->lock when there is something to do, so an isolated CPU whose
++ * pagesets are at or below high_min sees no interference.
++ */
++void decay_pcp_high_cpu(unsigned int cpu)
++{
++	struct zone *zone;
++
++	for_each_populated_zone(zone) {
++		struct per_cpu_pages *pcp = per_cpu_ptr(zone->per_cpu_pageset, cpu);
++
++		/*
++		 * Lockless peek to avoid taking the remote pcp->lock when
++		 * there is nothing to decay; a stale value only delays the
++		 * decay until the next vmstat_shepherd() run.
++		 */
++		if (data_race(pcp->high <= pcp->high_min &&
++			      pcp->count <= pcp->high))
++			continue;
++
++		decay_pcp_high(zone, pcp);
++		cond_resched();
++	}
++}
++
+ #ifdef CONFIG_NUMA
+ /*
+  * Called from the vmstat counter updater to drain pagesets of this
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+index 917653a..d7f05c2 100644
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -326,6 +326,7 @@ static inline int gfp_migratetype(const gfp_t gfp_flags)
+ #undef GFP_MOVABLE_SHIFT
+ 
+ bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp);
++void decay_pcp_high_cpu(unsigned int cpu);
+ void drain_zone_pages(struct zone *zone, struct per_cpu_pages *pcp);
+ void drain_all_pages(struct zone *zone);
+ 
+diff --git a/mm/vmstat.c b/mm/vmstat.c
+index c6beac6..e3257d8 100644
+--- a/mm/vmstat.c
++++ b/mm/vmstat.c
+@@ -2148,6 +2148,7 @@ static void vmstat_shepherd(struct work_struct *w)
+ 	/* Check processors whose vmstat worker threads have been disabled */
+ 	for_each_online_cpu(cpu) {
+ 		struct delayed_work *dw = &per_cpu(vmstat_work, cpu);
++		bool isolated = false;
+ 
+ 		/*
+ 		 * In kernel users of vmstat counters either require the precise value and
+@@ -2161,13 +2162,18 @@ static void vmstat_shepherd(struct work_struct *w)
+ 		 * for all isolated CPUs to avoid interference with the isolated workload.
+ 		 */
+ 		scoped_guard(rcu) {
+-			if (cpu_is_isolated(cpu))
+-				continue;
+-
+-			if (!work_busy(&dw->work) && need_update(cpu))
++			isolated = cpu_is_isolated(cpu);
++			if (!isolated && !work_busy(&dw->work) && need_update(cpu))
+ 				queue_delayed_work_on(cpu, mm_percpu_wq, dw, 0);
+ 		}
+ 
++		/*
++		 * Isolated CPUs never run vmstat_update(), so the pcp->high
++		 * decay it performs has to be done remotely from here.
++		 */
++		if (isolated)
++			decay_pcp_high_cpu(cpu);
++
+ 		cond_resched();
+ 	}
+ 	cpus_read_unlock();
 -- 
 2.56.1
 
