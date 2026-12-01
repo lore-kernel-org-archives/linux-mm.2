@@ -1,99 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21100606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 18:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A7DA606A333
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 18:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrfsPql7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAIB2m1+
 Received: by kanga.kvack.org (Postfix)
-	id 41D796B061F; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
+	id 1AC826B060A; Tue,  1 Dec 2026 13:16:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3CC9E6B064D; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
+	id 15D0E6B061D; Tue,  1 Dec 2026 13:16:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2BCAC6B0650; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
+	id 098DC6B063E; Tue,  1 Dec 2026 13:16:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 0CDA66B061F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4E0D0120FDF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:13 +0000 (UTC)
-X-FDA: 85496218626.20.92AEF69
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4B5896B060A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:16:16 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A6D7C1C4A53
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:15 +0000 (UTC)
+X-FDA: 85496218710.09.8FD8AE2
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 99AC8A001A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:11 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GrfsPql7;
+	by imf14.hostedemail.com (Postfix) with ESMTP id DF6DF100010
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:13 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jAIB2m1+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796148971;
-	b=R7Rbol8tScsCG56fmEbDMT4SfwHFK+Lx9JuaZXMeIUiahbT0MaOG+RnRsT0Nv65erWMtk9
-	+SGM0XWerPRRiayO4L5RKE3zZRuUlEXAWW2lcwOqJ6PtSCl29H2jtxEfWaHMzuT0v1DUqr
-	JndhdIlOfiWVkhNhqabc/+KwdWhIh/o=
+	t=1796148974;
+	b=iOVNm4a/PtDwwMoROjFfL/TdydroEasHT3kiJXJxS+HcaUhwIsIQv9cb3kdzEGCsfLMsaq
+	0MsENj1Acs9X8cknaLkdVN3yb9Q3nI8d28Y1HNS1ki+k+J4bxOy4OyOnk0tlejrklbBNBQ
+	hE7AoKtnLCF4fg76dwW6r8a1sAPKNpM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796148971;
+	s=arc-20220608; t=1796148974;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=0CN0d/SnP0JN5Md8ohmAS0iciRe9aB6DJK8TEaO46AM=;
-	b=7CRRaby3HlKO8CwSErd0faNIK86XvF55we6Rh9haE59FSG1fDRvdQ97TdGTrLPm7Dp0D3X
-	BRBUSfsn+Im4BIT0VaZl99OyKJxvXH1VCd9Ly9Uc4uMsZecH5oxyT9iTXyyiIPL6SBv1sJ
-	USXG5KqY+TfbdoYBsWEMtcdLt4JuRxs=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=9bhmaW+0WS0TiV7z+k6eqwIi3DlWuyrS8fLiIiLhu3w=;
+	b=3rwriO08EErY282Ctx03aCm8r1Ipggo98iaYMLIYG3dfAcevqaZAnqtQfbRBgDoqixKgH3
+	CI22HRKKL0q+hN93Xwchg9ohNV0CxM4ZXPLmR98owCoO2Gz3RrO5teIMy2GeIWDbC6A0Ej
+	Gykf8BqXvK3COVasjICXAhvt7mjzgnA=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GrfsPql7;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jAIB2m1+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A688461D25;
+	by tor.source.kernel.org (Postfix) with ESMTP id 81D6361D25;
+	Tue,  1 Dec 2026 18:16:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07DF1F00923;
 	Tue,  1 Dec 2026 18:16:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3501F00897;
-	Tue,  1 Dec 2026 18:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148970;
-	bh=0CN0d/SnP0JN5Md8ohmAS0iciRe9aB6DJK8TEaO46AM=;
-	h=From:Subject:Date:To:Cc;
-	b=GrfsPql7m6KZnZp8LkZLEhuhZ8DAGTerMNktWfAW40z5Pa2EBK7gL3/m36AkQA6A+
-	 5ixQ5jXTLGIQ6Yx8i2x7yh8f3AOoD1uWVUxDPRxa4jdytn0fF209nyZajP6ylRvEQA
-	 986t0RBWIJeLmI/iv4/+oEHA/zpB43PjiM1DMIEGNnsyTkn1U0PArAh3CQkmaPX0Oe
-	 sBFTr1GoGivcxtmn3gCXXK/u42G79vP1Mx5v4yFFV7XP3ffKqlfH2sLo+d54AeUPRX
-	 Ms8LvGjBb8QdPcf/7IC4+EcvcAH93KldaAiRuSXve5QGILFYoaO/H7VO1op0o/s3hw
-	 cyR3fgSrFquXg==
+	s=k20260515; t=1796148973;
+	bh=9bhmaW+0WS0TiV7z+k6eqwIi3DlWuyrS8fLiIiLhu3w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=jAIB2m1+F3GdeNS25TcWJPGcKeIwVakm/50YCtapaJPMffA/7xQjEdbe6HJ4K7ziu
+	 gppwaO+eqmYslu75l/oCobkKjQyubyvhTM2hWlDeGmwoWLmVlalhNPLsaSAYeikRHy
+	 bShz23kyursSLV3cOvmU5/cR+A/HloKteFyKNN+VqoAcJr95/oBTyt/6JyRIJOIPqr
+	 r007AoHe0X+XeMYCYIfEt9ZHa5Mfn2czcA510F9KbFWKE8FnAjYndg9QGA9GZwWpVF
+	 E65LBcA9sjvSdEDWfXZSMEsI8UvNTwbS+ZhFEI251fCQ2UH6Jgo4qAfsMLRsVdj89x
+	 rpPyhIRHPrhJA==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Subject: [PATCH v2 0/4] slab AI fixes
-Date: Tue, 01 Dec 2026 19:16:01 +0100
-Message-Id: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
+Date: Tue, 01 Dec 2026 19:16:02 +0100
+Subject: [PATCH v2 1/4] mm/slab: drop __GFP_NOFAIL when refilling sheaves
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOEOD2sC/3WNwQ6CMBBEf4Xs2TVtNSV48j8Mh7YssErAdJFoS
- P/dgmePLzNvZgWhyCRwKVaItLDwNGYwhwJC78aOkJvMYJSxWpsSZXAeHWPLbxJ0yqtzU9oyVB6
- y84y0B1m51T+Wl79TmLeRrdGzzFP87IeL3nr/theNCkOrT956srYy1wfFkYbjFDuoU0pfMuYXJ
- 70AAAA=
-X-Change-ID: 20261127-slab-ai-fixes-a0b04d767c9b
+Message-Id: <20261201-slab-ai-fixes-v2-1-7419dfbd3bac@kernel.org>
+References: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
+In-Reply-To: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
 To: Harry Yoo <harry@kernel.org>
 Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
  David Rientjes <rientjes@google.com>, 
  Roman Gushchin <roman.gushchin@linux.dev>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, 
  linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- stable@vger.kernel.orG
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 99AC8A001A
+X-Stat-Signature: 4ekazmnfqoabnftc5ds554xtcwwbzm3r
+X-Rspamd-Queue-Id: DF6DF100010
+X-Rspamd-Server: rspam02
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: axr89hyzxno7eed75jzrbo4dzhkjtzb6
-X-HE-Tag: 1796148971-121084
-X-HE-Meta: U2FsdGVkX1/qBys9VtyVbFRYfDBpM9vW3Q8O/gi2cW8UJeSm/vNNS9yiObyNuiR8r3rOwE/I9ic24s/jQ1zksAvGf34HgUJBZR+/O2DYCGMk2WFy9TJsu58MM/qnKbLQP2NzxmVtZ1oPwBOdgV4yHA0F9COWBssEFRKAxa2gOUbE5pAxSIwBerrHdRxL3Z7OpLPlEaelqXXLDHdUsV5GNf0Ef3gnpqU8BhK/SZ3OM+Mg0Pm7771hPBECFxuCZvqU8R+4tsizr07O5zWd4fxgG/7LZI0edMKnHM+a1iP/1cr2SqH9Pt6rOYuuDVl8P6hvtdxjdLlkH7aQ+c+cKHXnbWYmKlpaHH9M3fTXQ7aL0ugL2DHDR28O6sIRqZL+Pq68KZp9/017CdsedOGNwuUA9+W48BTS8achf3JGtRpKGxv+donP79pF/dGT3cOCDzG9X/RUL8va1kdWNmq+Z2eltulgpwI465RWwXJHjdy91uvlEFGhYYApRAJGPg4TQk12HyUgFWx6SQ1dKBdWwmPIIdpv4VC01xxoQ1277X/6gS6uIo9UNZla9HUq0wmIISlHISgL5/jnh7wlTIE2QjkN4wb86IUTtYFhwqG2bF/XFC85PNTNWLYFDP+fjZV4trGBFk+QFQ2LkyxbWQa3Pj2DXSbFjxdSKBziQ7tuszodaKGsMFhdAZsmZK3m1Ro5LwtG7e7JZsPwNeS5cm0wJqCHwwUB9tKe86KhaKwZn9WP8zjwWEaOu/FqiklUZMUCFl99Ou+oG9wUYcQynlbPa9Q77aqQafzGa4ERgTy/SNyqCv0Fe1AKmZQ//Idkn3IB/CyxzN4XJKPdgLk8Lr2fKaRCIKIqnmaJa0WBo2C+JgRnK6VKa+Z8woJJmAhP4mNSSOwnNcBhkO+XdcJplkA58YR82mimqxHDuyd+FjUu+TGEt5gLU3CdzsOm5uXGNxpkh6vUa2o1N4kG62/sjVJ3k4M
- kmTrJutP
- kyzu3bLI2AAWJiX6Ty/g0+IkVTbDRuISUzBPvTFC1x680DK0T+/rFayUTHr0N+BVYNPx/gU1hnMM8Y2a8B5OgvZAK4nLRWmAtWHnu5JfqSutjX8zr5vnLOSsZN6hnzIJ3mbhhaE98giQKbkln7LZQmyQMI7D/edqdvqAiyF9KLm7UESZPxeGIsEcWYVonp22cquyaRtfRSzxq3IS6ZnCivau+eEvMEC3QuExVI2kaCgtdgMc83rsRGC0NXVRwZhsFUkjx/b4WkOcpyynmVjG4ow/VLygON5tbiu+RDjlltNUK5AuD4zVqEsJK/kcQOOx6JDncmW/pQiCK5JolG9NTlOQ6DzwsWf3bifnrvi6D85MriqTQ4AbQ4I5TYHEPrPaP0cxaXdNkWALYXgPMZXbhuns9plSGoELqDub0noi42H/z5E7mx42Hul+fK0CmnOSDqC3rYD/6JkMh0MM17NfaQbN5ePx5ivXezSMKBvbWP3L0B8EY0QPHFRWbHcKQokPzXVcaweYE4fbUg6OJOpIocATc8CCMfEDpfAWxeMArdrftIng=
+X-Rspam-User:
+X-HE-Tag: 1796148973-298840
+X-HE-Meta: U2FsdGVkX1+QBx9kCqeH3EkaHcB9u7d9C6DGO6yH6pAT/xcHqr+TPKsDkzYz+uVopoBWxQWlPsxsHOqrcL6yhPD96QDizHEyvj0iE6pdqjG3P+BIXncbXTjiG60i76JQgmywT0I4z5/fgBUD9VRLpV0AJy/SeV1HpbLnBEE1ThoFaNkHWr+a7XWHKRxrsp7wCgCC6WaWjVzUveNvQsIokJq5TuF/nCVSzYaqgbgI6v63WRqcUhRUgTJ3Qunr8k1XKHkbE1A9UcGPTIHT3qWgOxH83KCWIpU7WfhPZ3ObimzAVLFwm/m0tH0bmKz505WiuvKMqHdbW+soCzr4jydS2WeHE9RLJxnDcgJxd9iDHWm/cfQvZV4KjybVWvwzm80rYQjSfls+ksLUkrVj7oFPscFLbN2UuTHPlha5eXmi2VRWofiHk/0qwbsJ+ZxOt0edpSQUjcC/gbVUEGUwin5VMOFxpnopDlWb//2HialmpXvX7d+h1bI+C7QCV/qpDBGwj7C0B64pPpqDGJlFSeQz1nKHMiz9N84GReqc3WlW+3KohaMSV5dObPjLDcH6+iNIJDUqjTc1+ov7EX3jjWKhZokj/yU690CEd1spfK7do7RJ0kZvaEkCopj0C21mSYGJ232+IPXoBH+XAQ5ce4Bxvn7Vf6kYQk8P70wIgheVI1PuW4rPJxJZyTGhg8E/vj3QVRoCRE6QF64OVliYuntn6kiL1iiyYDz0DErv5WiiK3F5L6wRWPjUSAaUqileqNZR8695aaI8/XjpOgSN8C2+tAjZRcAXdJnQcTsE3p1dW3Bs2/UdQHybepTBB9c3vVjqTGgrECUQshl7NovQBuNUl/CpyagnoDojc2i1lZutDrG2zSQ3f6jh/eMawgvDqijIue2dH2NvJPUqCsql8svs5HxCyijN6wPlHFIA6U5XPn5/f91r33gyeBbmA2Lxss6/Q8/4RgKDDeq5WfnLxw6
+ OZdq2+59
+ 064IQD1/ETcFRf2rbEOKKYqPWGGsrutjtxiLZNnUvH3RDcDdjudRq0AXufddvl4LdUPZjMRzVdQM9CL2uZj2DIg65n6NPMjXlTO3qVMjkLUWF6BcMWjcLRYBqhEzXE59tHme/ztJHJJEL57lokpt91EiW0yc6bRmEMxQohs2v4aBHnY1CGhuim01QC41qPTOwyQm3Vj7wDtZoihoLWzrhExHvFFjwW4Asd3z15r7PJuWoDwRuPGP2INFxajIFqiCKDKJ+e6V60crMNa8QoVNK1IONWceoZX/gqqxNVy9i+furSU5Rz18/2EAkmEpWpy9McN6G7ORei++8EfmgN8vvdKBpIfswmKtx60F0BfIju8vKrmPfFkqEH6Yrbh5EMi92siOO/VVJtfx79yo9YtPolQVCU9Dm990/D6Nipb3RGD/7e3WJYcw409vIHbBney1hbFYFXnnrlCA2O+A41XSY8kc6IVWXoXRVcQ8cjOARfzAL5e4nmNdHjhMQ9hZtV0hBSFelyn3ibLHbl8Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,43 +99,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A bunch of fixes that are marked for stable but not really urgent, based
-on patches from Chris Mason, dispatched to slab maintainers by David.
+A __GFP_NOFAIL slab allocation in a low memory situation may end up
+refilling a whole sheaf from slabs (possibly newly allocated), passing
+the __GFP_NOFAIL to all underlying allocations. This can make the low
+memory condition worse and it's unnecessary, given there's a fallback.
 
-This batch is based on (and intended for) slab/for-7.5/misc
+Given how we use __GFP_NOMEMALLOC for the refill, there are also some
+undesirable corner cases, as reported by Chris Mason. If the allocation
+happens in a PF_MEMALLOC task (which it should not in the first place,
+but there's no guarantee), the following can occur:
 
-Two fixes for sheaf refill with __GFP_NOFAIL allocations and sheaf
-preallocation. Those I've rewritten completely compared to the original
-proposals. May improve slab behavior a bit under low memory conditions.
+    refill_sheaf(gfp | __GFP_NOMEMALLOC)
+      __alloc_pages_slowpath()
+	WARN_ON_ONCE(nofail && PF_MEMALLOC)
+        retry:
+        reserve_flags = 0           /* __GFP_NOMEMALLOC */
+        goto nopage                 /* PF_MEMALLOC */
+        goto retry                  /* __GFP_NOFAIL */
 
-Two fixes related to the rather obscure slub_debug=O boot option, which
-can in theory negatively suprise someone trying to use that mode.
+The allocation will loop without reclaim and no access to memory
+reserves.
 
-Nothing of this should be an exploitable vulnerability, really.
+Additionally the slab page may be marked pfmemalloc, which the sheaf
+refill does not expect and handle:
 
+    refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
+      new_slab()
+        __alloc_pages_may_oom()
+          if (gfp_mask & __GFP_NOFAIL)
+            ALLOC_NO_WATERMARKS   the slab is then pfmemalloc
+      alloc_from_new_slab()       its objects go into the sheaf
+
+Improve or prevent all of the above by dropping __GFP_NOFAIL for the
+sheaf refill. Also perform all adjustments before potentially calling
+alloc_empty_sheaf(). While that one already clears __GFP_NOFAIL, it
+should also get the __GFP_NOMEMALLOC | __GFP_NOWARN flags, since a
+fallback exists.
+
+One consequence is that the WARN_ON_ONCE(nofail && PF_MEMALLOC) in the
+page allocator will now only be reachable from the fallback and thus in
+case such a caller is introduced, might lurk undetected for a while. If
+people think it's an issue, we can duplicate the warning here as well.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
+Cc: stable@vger.kernel.org
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
-Changes in v2:
-- R-b tags from Harry - thanks!
-- Handle more __GFP_NOFAIL creating pfmemalloc slabs more precisely
-  (sashiko) in patch 2, partially via Harry's suggestion.
-- Address non-critical sashiko feedback to preserve SLAB_OBJ_EXT_IN_OBJ
-  in patches 3+4
-- Link to v1: https://patch.msgid.link/20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org
+ mm/slub.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-Chris Mason (2):
-      mm/slab: keep caches that drop debug flags unmergeable
-      mm/slab: clear stale layout values in calculate_sizes()
+diff --git a/mm/slub.c b/mm/slub.c
+index 145a32c334cb..5fd148f11efd 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -4807,13 +4807,20 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+ 	if (!allow_spin)
+ 		return NULL;
+ 
++	/*
++	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
++	 * succeed, nor to warn on failure. Leave that to the fallback.
++	 */
++	gfp &= ~__GFP_NOFAIL;
++	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
++
+ 	if (!empty) {
+ 		empty = alloc_empty_sheaf(s, gfp, alloc_flags);
+ 		if (!empty)
+ 			return NULL;
+ 	}
+ 
+-	if (refill_sheaf(s, empty, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
++	if (refill_sheaf(s, empty, gfp)) {
+ 		/*
+ 		 * we must be very low on memory so don't bother
+ 		 * with the barn
 
-Vlastimil Babka (SUSE) (2):
-      mm/slab: drop __GFP_NOFAIL when refilling sheaves
-      mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
-
- mm/slub.c | 75 +++++++++++++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 54 insertions(+), 21 deletions(-)
----
-base-commit: 152bb61a6134d1d2b736cead67f653ce57ba559b
-change-id: 20261127-slab-ai-fixes-a0b04d767c9b
+-- 
+2.56.1
 
 
