@@ -1,145 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE9F3606A325
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 06:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C457606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4t3TNEd
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b6ZHBV0Q
 Received: by kanga.kvack.org (Postfix)
-	id 194D16B05B5; Tue,  1 Dec 2026 01:32:26 -0500 (EST)
+	id 0A0816B00EF; Tue,  1 Dec 2026 02:01:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 16C536B05C2; Tue,  1 Dec 2026 01:32:26 -0500 (EST)
+	id 077796B05B1; Tue,  1 Dec 2026 02:01:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 082936B05C3; Tue,  1 Dec 2026 01:32:26 -0500 (EST)
+	id ECF5D6B05B2; Tue,  1 Dec 2026 02:01:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D92026B05B5
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:32:25 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 739521A0C58
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:32:25 +0000 (UTC)
-X-FDA: 85494445050.21.86A19B7
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 7F40CC0003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:32:23 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=w4t3TNEd;
-	spf=pass (imf22.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.172 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796106743;
-	b=PGpGIjJEEn7jaxp8UZPM0zc9OzLZWtAtHV4UxQUqg+3i6ln7oJPEa4aA4JDjIe48QQUST5
-	Sf7Wyuetp/vYRRC5Wfpazo02PdBaAnTh4AIelzLzMwr8+OHFODn1oK7IzthAoo4RYQPOxc
-	VuE85F5wHyw1XhXfw9IFiVQK3TidYZ0=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796106743;
+	by kanga.kvack.org (Postfix) with ESMTP id D44F86B00EF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:01:58 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4ED2540D87
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:01:58 +0000 (UTC)
+X-FDA: 85494519516.27.1817A20
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 8F9C9180011
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:01:53 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=b6ZHBV0Q;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796108514;
+	b=N7T56tFbTsHlYKRzvl7vbYxMs8UT/zamR+QWfydrJpumx8d1RWhXsoGSnbZP72mDXXjS1a
+	d1C26GsyxW1kdU7CISInnH4mVsIHek3JfS3UOFxC4/9BqSZnqDnuFTapB1YlZR/CAcEnl5
+	VE5f0DlbyFMZuG03oPvp5naEbZGqJ4s=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796108514;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UWkaMgVXJyzpKRlBbqsULd5IMPUgntNPDDsKSbjIGWY=;
-	b=ZaV0XGW7JGRnzGLpRb6uN/u/H4vhC9VhFYAqQNw8uJaU+tutvbNFjtGLdQmTPV/PlXj4IX
-	rXJd8WetSbtUTL0ykh+pi9F/f4s4/hOCxpQwtkIVDXYxg7GhB04xvpeJcKZGSTFajBmBcY
-	kkPv6vsuBQk6cSLHNbXV8JwWJI6NmLc=
-ARC-Authentication-Results: i=2;
-	imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=w4t3TNEd;
-	spf=pass (imf22.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.208.172 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3adf9b1f5aeso105074761fa.0
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:32:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796106742; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QK8FTXKmjQniPkBv08U6ie+/nv+1L1YpGsEOvmFMpZlbG6luIqzG/WX8GATz0pksn/
-         cDkveCAswZR91fYEjjrKGhRTpa3nbIRXE9paR3sBOB/Z7zJmhxnfq9aCpU7guun8TvM7
-         C4jb4zQ/BpQQcoVIb/rWME8IvNXNIQhBlJdRgjeqv8QModm3eFJhR8Wmzwy6XZs0fl80
-         lh5RbVbpp6sfIgw5KGDs1G2zFvCWcEDR1j7HYRq2BL6OIRZGEUTHae3qWbLPs4dzZC9K
-         74h440GrNFILCFKlUhGFJ8HcfVbaxFUo2w9BvT0w5NFkq2eWfTJyzWui6bIsEcWViXi/
-         8pNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UWkaMgVXJyzpKRlBbqsULd5IMPUgntNPDDsKSbjIGWY=;
-        fh=BJrEkssAxqCrQB+rbHgx4DBJCHfeVOWAl0s868CxB6A=;
-        b=iFQSVmrmts5OHLXrU7CrBuH/sQ2y/c4kKo6g7rGsEKQ3dBsyycuFJUtkAVTYMj0s0r
-         zJg5gREUKOkHWxXFcP4382TfrmrXPPPbTUZMqFkREui6WfViZ2uY15XF4ttNIhkr5cPJ
-         BEbZbWe4A+A13+D622v8qsXW2eMCvK+z4K/gJN5d2UXcOxEaKJ7B3VV5ygTcrrmdYQd0
-         d3kVSGiMchj4UqNwdMD4m9PefCXW9fJ8Isq5RTutao6rMPymyns79jPpOfS63N9nmjhQ
-         fweHxo2j26t2eYEd4rjleAhrUQrf9FTv8b6BZCZ0HWCLKrWVAVfq5E5TVnYaMV/hd/Cr
-         NgHQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796106742; x=1796711542; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UWkaMgVXJyzpKRlBbqsULd5IMPUgntNPDDsKSbjIGWY=;
-        b=w4t3TNEdHfErygYNYXadEWecsnpIzTW8U3p4APibTylV0nK2aDndzAKPxf9fwHUeeA
-         lUwspdQyz1ybIxDcQUHKw3iuQZBw++0H4hfs30qNs2XFVwV3xNpMl6ZH2sTDR/ZRq5ym
-         L9a8maFaNoGscKS2RZ9Jmmm1zuAHy2k7tl/rCwWy/Ey/Hm+3oxW+mBPFdJkjnwtnMi8A
-         ecC80jfHZk687yn/NDVKG8Rtr4KaD9QEgHTuu7yteBIc2sS4ixtPg6+KZrZp+QuBUIkI
-         lbKI0izEnnesjS2opSisv2Gl/ggS41v0xHvL6dFbgpCm1chwev7xA27LzXPpHvfY2j3q
-         Rolw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796106742; x=1796711542;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UWkaMgVXJyzpKRlBbqsULd5IMPUgntNPDDsKSbjIGWY=;
-        b=GvXGGO04eyT2yoNKmani/RBbRCfhTgFtpVx1dxLSj0tbONfci/fyOWN4UiPeq/Z9Se
-         7XESffD7Grlwa9rr/PVGwPPipB2ro2kH6ZWmVDd7ICWyWnPslGXCbezJQtRnfPF0Rq2m
-         9YLhLM6N2Mv6K0c7ilYuGxg+fpL2KhnK+Dxp6WlOiOMDiX2Wst7FaznV8n4035z9G1Hw
-         NuNplLKjLqyZLX2u/ZSegs1+gHd//TTEhD4aSuCbkaekd6nSh8Rguj6g2hUcZFXFylnN
-         D/1dy7yhiSiZkzHq4SNPW/fYVDwTZc71TRxPSyz8MvO6lw8Ng2ukoWD6t8L7nExrJL94
-         u/Rw==
-X-Forwarded-Encrypted: i=1; AL+hErE9cMgl9NBkvk1HfwGz4yc5BTARpN1dRlCP5Etadjhlb2hV5gYZX9xaueXhib56I2AKheePEuKXxQ==@kvack.org
-X-Gm-Message-State: APuU4Z8w/2+aTT3pdPlx1KgowsnqP3xuPlsZLJwtyutKD3irqF0Rrqpo
-	23fz6QDvV1CfPS+FtZK2P3/QwcsOMvWf7d9QIAtEI+/Gf9Sa2E2GT6AcoFGzoNAgU8kdEmPV+n3
-	P5yEcEuicSVV2mL0thom7v4MVaNgxdqo=
-X-Gm-Gg: AZFdTZdntAKVtUjm0uh9bI4K9PvfQbgZR/GI8tF7v09Mvl2k3xrNTpt9z9UCBk8sziy
-	MkMal5XH1XVfB1wjEtM+NSF28mPko0nUbKEZrugZL0N63JL5i6NXDhnSl0wf9ntJbE6W94S2X+A
-	o3v2p9yUUR1WQzFDY856rdU/HTgepTaSOmsYGXQxy49olAl4YclyBaIzKfUt3eLl/t2tfFzDRX6
-	u9vggSud4ZShA1r8yiKqw6S7UXJ0e6xlA8FpzNRyTx+Rf5cUxEKH8D8l9g07lyCyxD5SYPsOIKw
-	AQr+JigypS/bCygwZxQaH0TfhLYOddROJcx5DE16fdZAhtLEDYQf8SCUc6OntuTqV3d5VTgFJ6T
-	/AiOCMBHZWpgAJkttJlh0q7YdTXFR0mij+GKM
-X-Received: by 2002:a05:6512:8391:b0:5c3:17b7:62cb with SMTP id
- 2adb3069b0e04-5c317b76356mr4248833e87.34.1796106741330; Mon, 30 Nov 2026
- 22:32:21 -0800 (PST)
+	bh=VNUiK76etZApFNNMmHlPG3IyXuNzfmbp4In3menlr+I=;
+	b=WrZ5bLhS0m04Gr10MHsR3fIypq0ckZCnTWLs9UTQimT1YkVeiuaB0Kl7hzop7WxFRNDjx1
+	LO+oKKuG6K0A//uJmGhWWN1p0iyYorkUNuWtiE1551pPeSGxI4y6PAsjsUtdoGi7KL052N
+	sSmS0VYB+03FAYX6vug7VRsc9x71IB8=
+ARC-Authentication-Results: i=1;
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=b6ZHBV0Q;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796108510; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=VNUiK76etZApFNNMmHlPG3IyXuNzfmbp4In3menlr+I=;
+	b=b6ZHBV0QD39Qu7rqKcuSfL8vay4cPlWJXSW58WW1TmD78QCTUOhQnRIbufwmm94yBQ4xhvwbPUGJPYjbIrRb8hknPrf+T7PfmxphEY8HswrUyqvigkSiVvci/Vpj8vSn1oidCW5IxEZYy+pVyJPDOSUKjyQM4mh+JuDmrkrotV0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R831e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XFwARge_1796108506;
+Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFwARge_1796108506 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 15:01:49 +0800
+Message-ID: <93d1945e-96df-459d-a1a7-b5a82dab9079@linux.alibaba.com>
+Date: Tue, 1 Dec 2026 15:01:46 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
- <20261120041906.5785-6-kanchanapsridhar2026@gmail.com> <CAKEwX=P7To+AV9X3cXLCcuw5yoigdB8w5Ns9c9mDxJf+u5k8xA@mail.gmail.com>
-In-Reply-To: <CAKEwX=P7To+AV9X3cXLCcuw5yoigdB8w5Ns9c9mDxJf+u5k8xA@mail.gmail.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Mon, 30 Nov 2026 22:32:09 -0800
-X-Gm-Features: Aa3M54rQr-UD_7m2qutLdnRiJuII_LJH-vvUSnHTBlSN56T2L09wy1E9z6_5V7Q
-Message-ID: <CACpmpodEWvubD4PtqN+Jn0VDAeMqHM4s1zLWYUN6_Txzxs6uEQ@mail.gmail.com>
-Subject: Re: [PATCH v4 5/8] mm: zswap: Store the folio's node id in the zswap_entry.
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: hannes@cmpxchg.org, yosry@kernel.org, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 7F40CC0003
-X-Stat-Signature: 4nyuhtc1iiyn434rhq8gtnzfupy7pdb7
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] mm/mglru: count all generations as evictable
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org
+Cc: hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev,
+ shakeel.butt@linux.dev, kasong@tencent.com, axelrasmussen@google.com,
+ yuanchu@google.com, weixugc@google.com, baoquan.he@linux.dev,
+ mason@kernel.org, david@kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, ridong.chen@linux.dev, yuzhao@google.com
+References: <20261129143759.96221-1-baohua@kernel.org>
+ <20261129143759.96221-2-baohua@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129143759.96221-2-baohua@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 5ygfzin4nao7ojaxwhi65i4s4xcuwjyr
+X-Rspamd-Queue-Id: 8F9C9180011
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796106743-124990
-X-HE-Meta: U2FsdGVkX1/Dj20ls8rK0a8DrWj1Rv+1dg6dgGzgk7M4/92Eipfk1DXFX2+G+dMdNZbHKFwcudV0UvLjTY0BIwLDPVFC8lJkJr9ymHMmB7cT3quqpDl5DcSBnMAemnwTmoc5SsRD6bnoMuHumWtZQUpgFNEcA20IxDlHq/seJ0+3NuxvDyI0pQnN4EiofRBHZxlw6hESntCZ02Fywot+LSZ9/9nobdB/LuL7HTOZMY3tcal48Hr01XHxvDQlP2acpi2gURM8bldwW3CiSXY5uRtREq3y+a/qYWaTgQMhoYnaXKcYdofUpSfGlP508KXwasL3GbTtsU34r2k+sRX3Z2N3GK6Czdi1q+dYjgIe040LgvtrX33SWfu7DaAUBEeBhiI+DShZPx15ZXIaRF3t04ex0qMHA0hyTYnNB0dgJ4uuqecSQ5uMvzRjclEzmWKlJDcSb2qJoTmEalBpPPcxuGZpyEahlWReBXwh0iz+hyiPzGHReHA0hxNBvG7f5g1GeDmsSNuGQBIrio/3RxZVJ1RvodtDCv0YkVVXmmyxUy5M3c9q5XEEAdxZKUB4hw6xKxnQ2s6nqDglm43hCDS7LKqCYeWMu42juoLRRMNJaEo7oI1Qf7UUztlSxfaBxv+4Z06PrF0yCLCnVi3QR3sCtwczQpeh56n64ayWVhuTC0qVggzowWZ9i/+/YgRypOwxP3OFdYFalzDPGKhG9g71tpccUVZ2owvCHUWrKQsvNzEhYDeGt0gOernU+TInQPW1QdelQY2VNiQkidMf3TCyeryRnaPWwz4s35kgOCzYGkhfby24TpNUVagmirB6mKcjnTyt9XmQH0Ik/0lRIkSDIxDyo+3rdMEaWkEXh2pi9w95+uIILy4Vis88aMCTSfvWSQ3TSvP0otq3C0jvI4S6Swl9QpYLIcuatgmBjuLuH8nrtZTdyj2B6oz2rTrsckX0Nxd3ioNuhwn5D4F71+O
- vFPDP/l8
- HFpYcbLQZat23qkLpNpEpuqiC/fwn5Ib07bdP0v2Qg9tE7Pj8e5tdWhrCU4Bcy6ed6jGLckkKK3bL0u25WWNxARu6vUHERHEg/3WJLdM2AvGWblQ36QXklGT6AJe1SnViXm3hq54JcJRo3x36kADJp2jOb8qtVQz84R4PdmQhWFVFV94//BBZ9I1qHyB3E9TDebGWeJlJIFuF/Ob5i3Pdz4jdiQP3DwHjnxUlSxjfykBB66vVqconq0MeWgrsdS3u1EPbZfO2dBeNNMefLZNmpp2aSMc2A05jGcd3mJstA3DXxaIQznHEj0QLK9Vgz/IbDNaqCazPxFtcO1zwqtBQkc6m7wJxbLzfrzgOIC0WrbhuhnllVt4Y7x5kCCyDG5Lk9gBYM8oFgsb/KtAYtC49xG3xW9tLZjZRwSzS1VliZ8y9/bwyrgSxSrnPsraDd0W9nQUQ5uGybN1gPfWYPN2V4BbxwPRXWiYEeSz3piFwK4nMWTtlecKBrNhNMz9gfV3UEr9Lh7wr9wmxIIIunr1zDsw64S4tAspgsdv1eV73nisxEm4MuKKZvygc2AEUOxXILbZZbEaofxSUiU83FzElfx3TzZZO3sSdKMAiDmgfb9Xp2PBJALYX5sGogZmj72M/FZCN5r0hOynDTiRK5joxE6nEb97Ry9i+O68VUf+AFC/TfY5HX8ynMLo4NZctNYuqqMDwFGlwujjnikd0qEGTtbGrhQ==
+X-HE-Tag: 1796108513-867367
+X-HE-Meta: U2FsdGVkX18jP3EUlpxJg/977f0DCL8fiDXnQiCBrPgGzvvuB08x7cxA5V73sKBHNuXeRnjNHn73ZmVF6OI8QNnwSCIC3PLGeaM4+Q4e2DogzzHYyZXfaBnV52sDQeYQpv/z+BI3sLROMiP5Rxhs7GytYOgk6Ad016R7pYMHJFNNnWYspLV/0+761rkbutoCEg+/NyF5j/3ArtqA0FnxJE4blSh4Tbt6sRm3WrWWj3ySZgwEs4tnoAWJzcW/8ZSEM9kUH+G0++oN2nJuHnwUQxV4nzN1lBCiptLfpBanYtGNpSshrr7+hy1jWQqLFzGqZHo/keyqkCyQpmgBk7xFiyVxj1T2tT6FFeWHMUdVyqPJ5bR9lvv7MuxSUczGoCjL2LP7NbpBk2fenWE7vo/trv+S7qPbgdmaNDAatPMPr6wV19a1WYNKp0K49MHqtRnE/a27FwtwmWwtD9MFh6+R+5/TWqMjsqD7VpSduF2TnZBWUP4rRTueH33ILT1lsvjj6Ybx72QFO9YIuJ4RK0rEw70iDVWuKJkWBMm4GJZDXOSFgEpB9BEwJ+7oKOv/zt4byQMzVQHLy5MzmV7Me/FCRcEgFjrUBbGjVJCAHVteKrP4A2kIuOyUm3+3+1+OrmcAN3SP9POryQDx8/DJDpNpQgpcLBIiTtty/uB1tfFO6bTp3rPHfmRHxnZ7sEw7rgss7klSl2V0Mq2hke5BCqiX+iwREry0NytLIgv7xZjv72sVk4tUiE+uYx2AlhU+dBJH2uZFbfJtlkP84xNH2X3n3YyBXwtSRFmzHfE9PLb4g6cLQMHr0gPT1Q6IawSTq5Kba9IUSjB0PB1yZ7hyccegt/HUkrz0PLDEp2GxYQQniWr1DnKogG8NC/AAytsg9UWZNKXNDNNcCmWGk+WCwduqlwwqLYG2oPQRIbgyOWcEdeG/JH21MJeLKb2iNnuSl/uewHL6TH4NWh/n9qE8QK3
+ 8RIavl+K
+ glfFDdAo+LUG+7PGUsj/IRH/xc28m9c0Nd9eeODuaxO/JaHJCeZ+6G1VSqOTeDJ9pUjjhywxRLhdj8pI45hfkMHnGoTRJ3ACMBfwOBtk0dghCJE+BgCeJtgcrPWbAsCP11QemZxkNNR6OhWLk6jMd4Gj1zp/9/bN0lgtHwTq+YBTi5bBqrjXWl+rTHEusWYB1yw9HTHBWIAdiZSKScigshME8DUZj69ENXL9oZcC/V0rOjdQKkvLxm/lUwdCb/2Vwj9SA16jdg2UGY54Zl0TReWnimL0BVrq3cprRmOfs79PaogTOPTbXg138X371dWS6baz6IZYE/EuGcmK/8w81haEnwW/kPqpTk+diBFpSldehQmGI4uGJi+1yhHeRQG0PxYyNtb0/hRiByy1XQDt7TE0VGqQoE6stOghydWY/UQxLfTgwlduimsxTx5uLJ3CxN3XaK049KNp7szEFbpsXnlLxkDVuvXipBs7x
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,66 +94,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 2:46=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote=
-:
->
-> On Thu, Nov 19, 2026 at 8:19=E2=80=AFPM Kanchana P. Sridhar
-> <kanchanapsridhar2026@gmail.com> wrote:
-> >
-> > When storing a folio in zswap, save the folio's node id in the zswap
-> > entry instead of relying on the zswap_entry being allocated on the same
-> > node. This enables optimizations such as batch allocation of zswap
-> > entries for large folios using kmem_cache_alloc_bulk() that does not
-> > support specifying a node id.
-> >
-> > Accordingly, replace the SLUB allocation in zswap_entry_cache_alloc() t=
-o
-> > be node-agnostic.
-> >
-> > The size of the zswap_entry remains unchanged as 'referenced' is lumped
-> > in with the 'length' (as it doesn't need a full unsigned int anyway).
-> > A build time assertion checks for the zswap_entry's 'length' bitfield
-> > being large enough to represent PAGE_SIZE, which can be 256KB on some
-> > architectures.
-> >
-> > Suggested-by: Nhat Pham <nphamcs@gmail.com>
-> > Suggested-by: Yosry Ahmed <yosry.ahmed@linux.dev>
-> > Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
-> > Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
->
-> LGTM for the most part:
->
-> Acked-by: Nhat Pham <nphamcs@gmail.com>
 
-Hi Nhat,
 
-I forgot to carry forward this Ack in the v5 I just posted. My
-apologies! I would appreciate it if you can add the Ack for patch 5/9
-in v5.
+On 11/29/26 10:37 PM, Barry Song (Xiaomi) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> With MGLRU enabled, clean page cache that was reparented from a removed
+> memory cgroup can stay unreclaimable for as long as the parent has no
+> other evictable folios on the same node.
+> 
+> try_to_shrink_lruvec() derives its scan count from
+> lruvec_evictable_size(), and with a count of 0 it runs neither eviction
+> nor aging. lruvec_evictable_size() adds up nr_pages[] only for the
+> generations from min_seq to max_seq. That sum is complete only if the
+> count of a generation is 0 by the time min_seq advances past it.
+> 
+> But try_to_inc_min_seq() ignores the counts: it advances min_seq past a
+> generation as soon as the lists of that generation are empty. A folio
+> that folio_update_gen() promoted is counted in its new generation, but
+> stays on the list of the generation that it came from. Normally min_seq
+> stops at that list, before it reaches the new generation.
+> 
+> Reparenting moves each list and each count to the same index in the
+> parent, where that index can stand for a different age:
+> 
+>      index (seq % MAX_NR_GENS)    0  1  2  3
+>      seq in the child             0  1  2  3
+>      seq in the parent            4  5  6  3
+> 
+>      folio F:  on folios[0], counted in nr_pages[3]
+>      child:    folios[0] holds min_seq at 0
+>      parent:   folios[3] is empty, so min_seq goes from 3 to 4
+>      sum:      nr_pages[0] + nr_pages[1] + nr_pages[2] = 0, without F
+> 
+> The fix used here is to add up nr_pages[] of all MAX_NR_GENS generations
+> in lruvec_evictable_size().
+> 
+> Fixes: 163bc3d68c9f ("mm/mglru: restructure the reclaim loop")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> [Barry: Rebased onto mm-new and added comments]
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> ---
 
-Thanks,
-Kanchana
-
->
-> > ---
-> > + * nid - NUMA node id of the page for which this is the zswap entry.
->
-> Maybe "NUMA node id of the original page of this zswap entry"?
->
-> >   * handle - zsmalloc allocation handle that stores the compressed page=
- data
-> >   * objcg - the obj_cgroup that the compressed memory is charged to
-> >   * lru - handle to the pool's lru used to evict pages.
-> >   */
-> >  struct zswap_entry {
-> >         swp_entry_t swpentry;
-> > -       unsigned int length;
-> > -       bool referenced;
-> > -       u8 pool_idx;
-> > +       struct {
-> > +               unsigned int length:ZSWAP_MAX_COMPR_LENGTH_SHIFT;
->
-> I could have sworn we agreed to just inline this macro.
->
-> (btw how many bits do we still have here? )
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
