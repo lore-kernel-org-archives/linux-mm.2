@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC44F606A33A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:11:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14E2F606A69D
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhBV639z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZN7twWZ
 Received: by kanga.kvack.org (Postfix)
-	id 8C29A6B05BC; Mon, 30 Nov 2026 22:11:01 -0500 (EST)
+	id 73BE86B05BE; Mon, 30 Nov 2026 22:11:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 872566B05BD; Mon, 30 Nov 2026 22:11:01 -0500 (EST)
+	id 6ECC56B05BF; Mon, 30 Nov 2026 22:11:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 714256B05BE; Mon, 30 Nov 2026 22:11:01 -0500 (EST)
+	id 58DFD6B05C0; Mon, 30 Nov 2026 22:11:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 2F3426B05BC
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:11:01 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7266C120D36
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:00 +0000 (UTC)
-X-FDA: 85493937480.05.D6C2D35
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 19FBA6B05BE
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:11:06 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 95662A0D4F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:05 +0000 (UTC)
+X-FDA: 85493937690.14.656CC54
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id D7BC1140003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:10:58 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hhBV639z;
+	by imf02.hostedemail.com (Postfix) with ESMTP id E9A2F8000C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:03 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mZN7twWZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796094659;
-	b=GbxMZ1jXH/e3WjBLBXHtvDI3+JNSR2Y9nGz62BiOkCjkoeVLJYoOx11kaKs62upR9ps9Aw
-	tG3E9ptvqHXhI/sMd1bQ+TjRwhk+rXBpqI5CyvQO/l7R0W4pwbt/ikkrMUfsXdjI/CRIWb
-	2P2jU9HL6j/U/0zD+zklf2zcHq6DZJY=
+	t=1796094664;
+	b=kojRSRpe93aj+jiRogP3yeEBOXEQoRBXIKClEGwWaljMxZkQ8MahfmXJ9kht99k8drb5Ho
+	PJKR2SIseqOC/OW0eYSWQaLL6KR1N368OE/JokjY3H/EWop0T9wN+8NHbTJFJOFndal8AG
+	WxCpXbgVbu1/6tREXSMn+TKHTJxX174=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796094659;
+	s=arc-20220608; t=1796094664;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ON9vx1MJh0DM1YoyV8gKOEXGyV2iR5C6cQRc3aAEHeY=;
-	b=b92+DO8DG2P3lbEgGzllsldN8VnYEMOzvwRQ0GfFEn8KMm24SC7HcDDNA5hqJfRXL0Y85b
-	4eIC02IDBNlyQWm6HUFtCaQDR75KvcvjqdyobxklPrlxQgyyqhbEpxxy+v6U+MRFRAAJg9
-	qKqEy4Sj3fxbPuTOnB4WDeQaMRUaQBo=
+	bh=F2Ol1lF265V1g1JPwAM/ff7YhL03z/LDanU910+cv5U=;
+	b=rGKX+6+4ALxp0Q/5pgYM14uIrjd5itIVJUqOVS6Zf6hAjgXTxU3/TMaRxWh49cxbUUINlm
+	U+tbWTedIbyVXhbg6q0sxVeGtF773xNfOeIyZ/TqHmvNrtvqwGiVBTh/j9cXyjmCTKlOzd
+	uNL8TJLeyoHf2NORPNXyTtmBEjXLAtY=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hhBV639z;
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mZN7twWZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 654AB6214D;
-	Tue,  1 Dec 2026 03:10:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 621331F00936;
-	Tue,  1 Dec 2026 03:10:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 6610B620B5;
+	Tue,  1 Dec 2026 03:11:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5E6F11F0089C;
+	Tue,  1 Dec 2026 03:11:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094658;
-	bh=ON9vx1MJh0DM1YoyV8gKOEXGyV2iR5C6cQRc3aAEHeY=;
+	s=k20260515; t=1796094663;
+	bh=F2Ol1lF265V1g1JPwAM/ff7YhL03z/LDanU910+cv5U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hhBV639zSJbqmVtgtYujMQi5oE3mIXLkK3Rl+lhJ9pxAvAvZA5tP3KcR1KkQkIrzH
-	 B6KHCYpI3vI7MLg1xyj/QQw3H3JKW7R1ZWePDmEmDnPe1HVWDEfQ/s7N7ina492eQw
-	 Dkv2Q2Z5pPlM9tH1tW9hdO7vCYeU/nhhs8ErWVTN1rgYP+NuERKcaaPK3Zrj+2ej0o
-	 dt+tdvD7RxuKkGSdWDgc5nEgLyzpCkAkjHxKW+1+EJcZZw3w8pMFxPutfYrmLIVmhS
-	 9yYDg1vSMVEkTWsG5rC9Cin6zsDadpCD0pJAk2CHpEVoMSbUoEek1I94BG6tMNAPu/
-	 h6Yw4dG3vBt4g==
+	b=mZN7twWZPh5y8rd0zD1E3xkEbvgGFkFtUGPBHX4iJ7q8C0trQ2N1NB3jc8a/jWY4b
+	 qtsxjpjT5zfV8ai9etn1LCED4fc9tofTQDSJOYxk05TfUxZnrqpxMsWji9q6ApuGk6
+	 07AXqKYM2IdIQcQwgro4s75ixV6jO69CuBmWEc8HQfrErdukFTlFljMUcGlRvSmgVe
+	 7WaVgdraHLxCkp7kNepSYeGEp2kKWuBeoBqOEHIj9JD6uX2mtdhtjFdxj/tqVvpQ3L
+	 xzZ4xfN1BTTqCBYL08ckvrMGOiFyRSQAiDeWj82RQP5v1FWHLcxL7m5iKdAm7lD0X9
+	 f4K4L8dz8UiIg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 08/29] mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
-Date: Tue,  1 Dec 2026 05:09:40 +0200
-Message-ID: <20261201031002.593830-9-jarkko@kernel.org>
+Subject: [RFC PATCH v9 09/29] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+Date: Tue,  1 Dec 2026 05:09:41 +0200
+Message-ID: <20261201031002.593830-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: m9how6uwnonxaafdyceb48yeoxhw4ciq
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: D7BC1140003
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: E9A2F8000C
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: fcb8m88gnqa8ni8r3cq5e7hu8yinfh98
-X-HE-Tag: 1796094658-368678
-X-HE-Meta: U2FsdGVkX196qTC7zDBo7RPlLfWj1ghc6HmCIHY1xeKqxhIaj+fiZnyUZ4vVC7wUWspTnuwb4e8VmY++gwlquXsAw4UtYDhMak5Fu8HsCbOQP29/2P+ETU7/hs0hW81U/MzASp6pa+SOL4y+xuhVUuwTQUzKXKOvdJ1LyplzYZbGlvKcIJM60np3/3lnpR9LiUsDSka7NbbfwGzFxCICBCG7iJz4plg8oQG4s/QHfrNc/fCgpFQtoc5E2tJ9O+7nthwmM89w3ShkYlAAdeshhAA4zcAgt+n+A2OVsJ38sZdkGF9yHMfObeMcbLfm9Uxtvx/lcA/orIXn3xyoX0Y6JvA1RTdEaLqUXjG/nnLVIkaxESKagnq5aElaiS5LRJGtAOUIMNIvUNPNZmoAf/YTBpa7T2sD5wZX6foTfdUC0VHiRap00+kF8mxT0bZbiOVH0vtqO5e76Dwbp772jdWezENz/lTFSG1UpBEqLSmGITy310uAz3ikHWDPyLogJwvIWvoGSeLxHU6yFnICS4Izu/vom2ZXU1mCI17U4XskxEIPbsE8KDsrpgeBwwPTDovSb+jbhwUjt7LMfj+SPrctSJDlgPUreKdGxejKD5VYgVQ34pqx1tErjsqw0c056O/UToZxWfFmf8zTBE2pcirGhNbShG12QaIQrxJ6jZI14FaoS8w5WGth1VLFPp0VROvTLGDcHWRbZmyuK2XK66Bic8eFH3Pc5QK7kXavQUTSgtr7yeYUTnRXry0L+V2DtQJclDj4KZ9aSB1aMoWj3XCmEtiZcUXQYtikiQQgGtSxr/6qs53OfphkvcCPO1ngkUj4z7HG5U+tREy0Z+l00fxfXG4vSfXeIPQcDm6tGvA0Wq7dOXluQzG8+OYoTw2qtjgKKnQvdhhN/8kca326l5Lb1OIXuyyVJmPohGwuR3uPriMHD+RQxNj4hyzmG+P4SnRJCY85yg8V0WROGn+qZ1p
- mxft3IkT
- +ZRNpo4jbuQKxaCFQVOoH/UfJDj6kCaum9s327e+DPNRSJnUH1wbYIRv04LcXvscKsAiXtEt3BKzW2LBdSwLzS0ozVN5C4oYT5g+LQNvgLtY1XMuAYbIUu289waRTs4EkvEYJhV1V4oTEW2Yrnf0Y2Rh8kVTlIopZ/aKtRWm0bLhSZB/3TRCIkRITeGSxuIpblLLRrEK4eq/gGit+n4yFnSewfQ7FtoefS4xZvQlCF56YSRw5V3QnVQzW8VGJhNbwxJpft9eAPnXFddLq9/WUL6cgB0pjhr9vIBiOSavaaDOTi3Y1KvmjrLBjC8Or4x/k0iCO4t/ZJVd6AsKIB6cO/LK0sccCqy/wxaRRITgkfntfzwZT8Xxc3PsOA4zr/s7LqR5ZtSnhFxqcPYJR23DMjIcR+Z91LRsxh0I5l5BRAlzKbbYLg9mjsAOwoA6HSMVDNVolUZR0XZea9OpY3bdiFPA+s9hTpWITzlxryAHLY0KgnCvsGR5vqfjb0JO0UWwpAVB891jJWjVMyWLQ9QqmqjE7DnANhyvXOrui
+X-HE-Tag: 1796094663-475033
+X-HE-Meta: U2FsdGVkX19AiYCHO/B9Uu9xr/8y8+SuwUT7BOd2MAgFbo7iED2AZ9juYr2w5XiMKz2qmxMH0l20zj+eSexckCznZnywqHoTRCRWQ2qrz+dF82foRQRUfNIl9bS5cCFp3RyOKpaDt9+x28MNeolD+ntsabkDJCpGLbvlbnYdYq48hmt30QOkgLIdzsBPvW/Ys6QHRQcuqPdLXHeZdyQQ3p63xhqJ38lF8//8p+Y2lJuCbstB1R9IsrR6f0wu1PpQqGfFWWD/Zvaz5V31YksDCPUBGeaVNT98g+viYLfqY5ZWTWUzEGAcex7Si984Xmj4N/qi+A72QWe+RlIF3GPn0PGBEkt5JBuGl7C2Asr0DttIQMqxLUJ38Glt7w+9d2TxvhQgz27Jr8xE1U2fFz9GdVUpzHh15z/KBp+x6wZ2EViEs7lUUULt+yeEtby6X9eNJtPHDVNGQbUskWQXBhfjQoXEdNcgzqcILHQaFikoGeSPosZZz9fq9OZKqNElnb4Bu9s+wpB5XDMXtratJOUN/Wctq09LDNHTnDQ8cxd0UHUZmPL6mC5NRdnYCXtJ/NgMzTPP99JrgkJKv61mhqu+57lQQv4vH7fvLE3/8/sBCy2TObfla0VFhsHtEJlLL/S4TP4d8mNQKQvv6J/FC9QcTVfi4LzjCXqE7I+fcOSwq/L8p2OGBLr3f4iYwNfznCdHOVZ1nCiPzlBhZTKKMpaUL2Xi6uO+zGY7/gkht8exDVpEfOgxBoYvR0tO/IahE1cwJhV4tNfm/H+ekXLZAPlSHu/siYHU1b885z8iCGx5bG7ZEYQhJDDL3ZK1yPNK6zUO72uzRCBEZqCbIAMABzAIVt5J6cYZAPmbk2O9Wr/e9ONpB4Dv6/5TefsvD9q+cc12akFGqVIFar+12hvNDPVJ7Cm57lPKzTci63lt/vuXmgi+Dj0BUFz9UhbbzPa4d+FM7GdhdLs7HtBSoRgoBZe
+ hM7VNj19
+ IrYDFmjg1Hy8a3KTiKbst9yzsOfaMc+1qTooMmZaM7BBpDx23zE8QASElXCv7c+FV8WiVYQ75O9Wr5+p1uNjoJy5XCNTFvcNqVRA4OA0BLWDUSQRRmgYgRRxdexBH2nndrKvAYnBFU2y//23vir/mw+OoVnShNJW8Gu9LqdwGM5M7rn13xPK+vYK+700WYbnPEwM3t7fjcPN9l5XT4F2ivEbm36U6qqJeBaa/gh4RN9nc5Prl28UNd0edZwlK/yXu6ahHgeiJMT55enaPtGk3C7TzYgGi0BzoNbhfLawTIx0austEAkZCXGuyNXhM9jlsgaQ+kIWspMv36RtNtHVajemhuR7BpDhtG56x5iNZpDfYrOKCMTNLntFOcj+RIaFDBoX+MBuqBSXJfZ0uIcjzORgfxdrsK1kMZsKnegVI7ryxABihL0xNuq/iKnNDeePFCvPTgQIBPS2bcP9emyLHEd0q3ZUMnqk6icHMst4JD8P2WxEqdPMaNZ9Y7XCeZYQEKP1TiVmDTo+KQjPSLP4vXuKvNyjbnNDgfTxS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,214 +167,276 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unprivileged container managers cannot use open_tree(OPEN_TREE_CLONE) in
-the host mount namespace because it requires may_mount() against the
-caller's current mount namespace rather than the destination namespace.
+When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
+recursively loopback-cloned from the caller's mount namespace into a
+target mount namespace file descriptor rather than moved or attached
+from a detached anonymous mount.
 
-Add MOVE_MOUNT_CLONE for use with MOVE_MOUNT_T_MNTNS so move_mount() can
-recursively loopback-clone a path from the caller's mount namespace
-directly into the target mount namespace file descriptor. Authorize the
-operation against CAP_SYS_ADMIN in target_mnt_ns->user_ns, apply
-CL_SLAVE | CL_COPY_UNBINDABLE | CL_LOCK_SOURCE when crossing into a
-foreign user namespace, and lock cross-user-namespace cloned subtrees
-with MNT_LOCKED inside attach_recursive_mnt().
+Pass flags through aa_move_mount(), mediate MOVE_MOUNT_CLONE as
+MS_BIND | MS_REC while keeping from_path, reject detached or foreign
+MOVE_MOUNT_CLONE sources with -EINVAL, and resolve cross-namespace
+MOVE_MOUNT_T_MNTNS destination paths against the target mount namespace
+root instead of treating them as disconnected paths.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c             | 93 ++++++++++++++++++++++++++++++--------
- include/uapi/linux/mount.h |  3 +-
- 2 files changed, 75 insertions(+), 21 deletions(-)
+ security/apparmor/include/mount.h |  2 +-
+ security/apparmor/include/path.h  |  1 +
+ security/apparmor/lsm.c           |  2 +-
+ security/apparmor/mount.c         | 50 ++++++++++++++++++++-----------
+ security/apparmor/path.c          |  6 ++--
+ security/apparmor/policy_unpack.c |  6 ++--
+ 6 files changed, 42 insertions(+), 25 deletions(-)
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index fadc4c3b1fb2..535a22f59e73 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -2577,6 +2577,7 @@ enum mnt_tree_flags_t {
- 	MNT_TREE_PROPAGATION = BIT(1),
- 	MNT_TREE_MNTNS = BIT(2),
- 	MNT_TREE_MNTNS_INIT = BIT(3),
-+	MNT_TREE_CLONE = BIT(4),
+diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
+index 46834f828179..d771ee240d42 100644
+--- a/security/apparmor/include/mount.h
++++ b/security/apparmor/include/mount.h
+@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
+ 		      const char *old_name);
+ int aa_move_mount(const struct cred *subj_cred,
+ 		  struct aa_label *label, const struct path *from_path,
+-		  const struct path *to_path);
++		  const struct path *to_path, unsigned int flags);
+ 
+ int aa_new_mount(const struct cred *subj_cred,
+ 		 struct aa_label *label, const char *dev_name,
+diff --git a/security/apparmor/include/path.h b/security/apparmor/include/path.h
+index 250812a77e11..22f420d54950 100644
+--- a/security/apparmor/include/path.h
++++ b/security/apparmor/include/path.h
+@@ -23,6 +23,7 @@ enum path_flags {
+ 
+ 	PATH_DELEGATE_DELETED = 0x10000, /* delegate deleted files */
+ 	PATH_MEDIATE_DELETED = 0x20000,	 /* mediate deleted paths */
++	PATH_TARGET_MNTNS = 0x40000,	 /* resolve path in target mntns */
  };
  
- /**
-@@ -3810,31 +3811,28 @@ static int do_move_mount(const struct path *old_path,
+ int aa_path_name(const struct path *path, int flags, char *buffer,
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index aefa71bc1cd2..797944de8273 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
+ 	label = __begin_current_label_crit_section(&needput);
+ 	if (!unconfined(label))
+ 		error = aa_move_mount(current_cred(), label, from_path,
+-				      to_path);
++				      to_path, flags);
+ 	__end_current_label_crit_section(label, needput);
+ 
+ 	return error;
+diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
+index 4ed7b9136beb..2dfe26e99fc1 100644
+--- a/security/apparmor/mount.c
++++ b/security/apparmor/mount.c
+@@ -231,6 +231,7 @@ static int path_flags(const struct aa_profile *profile, const struct path *path)
+  * @data: fs mount data (MAYBE NULL)
+  * @binary: whether @data is binary
+  * @devinfo: error str if (IS_ERR(@devname))
++ * @pflags: extra path lookup flags for @mntpath
+  * @ad: apparmor audit data structure
+  *
+  * Returns: 0 on success else error
+@@ -239,7 +240,7 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ 			      const struct path *mntpath, char *buffer,
+ 			      const char *devname, const char *type,
+ 			      unsigned long flags, void *data, bool binary,
+-			      const char *devinfo,
++			      const char *devinfo, int pflags,
+ 			      struct apparmor_audit_data *ad)
  {
- 	struct mount *old = real_mount(old_path->mnt);
- 	struct user_namespace *src_user_ns = NULL;
-+	struct mount *cloned = NULL;
- 	struct mnt_namespace *dest_mnt_ns;
- 	int err;
- 	bool beneath = flags & MNT_TREE_BENEATH;
+ 	struct aa_perms perms = { };
+@@ -256,8 +257,8 @@ static int match_mnt_path_str(struct aa_profile *profile,
  
--	if (!path_mounted(old_path))
-+	if (!(flags & MNT_TREE_CLONE) && !path_mounted(old_path))
- 		return -EINVAL;
+ 	ad->mnt.type = type;
  
- 	if (d_is_dir(new_path->dentry) != d_is_dir(old_path->dentry))
- 		return -EINVAL;
- 
-+	if ((flags & MNT_TREE_CLONE) &&
-+	    mnt_ns_loop_target(old_path->dentry, target_mnt_ns))
-+		return -EINVAL;
-+
- 	LOCK_MOUNT_MAYBE_BENEATH(mp, new_path, beneath);
- 	if (IS_ERR(mp.parent))
- 		return PTR_ERR(mp.parent);
- 
- 	if (flags & MNT_TREE_MNTNS) {
--		u64 seq;
--
--		if (!anon_ns_root(old) || old->mnt_ns == mp.parent->mnt_ns ||
--		    mp.parent->mnt_ns != target_mnt_ns)
--			return -EINVAL;
--		seq = old->mnt_ns->seq_origin;
--		if (seq && seq != target_mnt_ns->ns.ns_id &&
--		    seq != current->nsproxy->mnt_ns->ns.ns_id)
-+		if (mp.parent->mnt_ns != target_mnt_ns)
- 			return -EINVAL;
--		src_user_ns = old->mnt_ns->user_ns;
- 		if (flags & MNT_TREE_MNTNS_INIT) {
- 			if (mp.parent != target_mnt_ns->root)
- 				return -EBUSY;
-@@ -3847,6 +3845,38 @@ static int do_move_mount(const struct path *old_path,
- 			if (m == target_mnt_ns->root)
- 				return beneath ? -EINVAL : -EBUSY;
- 		}
-+		if (flags & MNT_TREE_CLONE) {
-+			unsigned int copy_flags;
-+
-+			if (!check_mnt(old) || old->mnt_ns == target_mnt_ns ||
-+			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
-+				return -EINVAL;
-+			src_user_ns = old->mnt_ns->user_ns;
-+			if (!in_userns(target_mnt_ns->user_ns, src_user_ns))
-+				copy_flags = CL_SLAVE | CL_COPY_UNBINDABLE |
-+					     CL_LOCK_SOURCE;
-+			else
-+				copy_flags = CL_COPY_MNT_NS_FILE;
-+			cloned = __do_loopback(old_path, true, copy_flags);
-+			if (IS_ERR(cloned))
-+				return PTR_ERR(cloned);
-+			old = cloned;
-+			if (d_is_symlink(old->mnt.mnt_root)) {
-+				err = -EINVAL;
-+				goto out_cloned;
-+			}
-+		} else {
-+			u64 seq;
-+
-+			if (!anon_ns_root(old) ||
-+			    old->mnt_ns == mp.parent->mnt_ns)
-+				return -EINVAL;
-+			seq = old->mnt_ns->seq_origin;
-+			if (seq && seq != target_mnt_ns->ns.ns_id &&
-+			    seq != current->nsproxy->mnt_ns->ns.ns_id)
-+				return -EINVAL;
-+			src_user_ns = old->mnt_ns->user_ns;
-+		}
- 	} else if (check_mnt(old)) {
- 		/* if the source is in our namespace... */
- 		/* ... it should be detachable from parent */
-@@ -3886,23 +3916,36 @@ static int do_move_mount(const struct path *old_path,
- 			over = mp.parent->overmount;
- 		err = can_move_mount_beneath(old, over, &mp);
- 		if (err)
--			return err;
-+			goto out_cloned;
+-	error = aa_path_name(mntpath, path_flags(profile, mntpath), buffer,
+-			     &mntpnt, &ad->info, profile->disconnected);
++	error = aa_path_name(mntpath, path_flags(profile, mntpath) | pflags,
++			     buffer, &mntpnt, &ad->info, profile->disconnected);
+ 	if (error)
+ 		return aa_audit_perm_error(&profile->label, AA_MAY_MOUNT,
+ 					   error, ad, audit_cb);
+@@ -294,6 +295,7 @@ static int match_mnt_path_str(struct aa_profile *profile,
+  * @flags: mount flags to match
+  * @data: fs mount data (MAYBE NULL)
+  * @binary: whether @data is binary
++ * @pflags: extra path lookup flags for @path
+  * @ad: apparmor audit data structure
+  *
+  * Returns: 0 on success else error
+@@ -301,7 +303,8 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ static int match_mnt(struct aa_profile *profile, const struct path *path,
+ 		     char *buffer, const struct path *devpath, char *devbuffer,
+ 		     const char *type, unsigned long flags, void *data,
+-		     bool binary, struct apparmor_audit_data *ad)
++		     bool binary, int pflags,
++		     struct apparmor_audit_data *ad)
+ {
+ 	const char *devname = NULL, *info = NULL;
+ 	struct aa_ruleset *rules = profile->label.rules[0];
+@@ -322,7 +325,8 @@ static int match_mnt(struct aa_profile *profile, const struct path *path,
  	}
  
- 	/*
- 	 * Don't move a mount tree containing unbindable mounts to a destination
- 	 * mount which is shared.
- 	 */
--	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
--		return -EINVAL;
-+	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old)) {
-+		err = -EINVAL;
-+		goto out_cloned;
-+	}
- 	dest_mnt_ns = is_anon_ns(mp.parent->mnt_ns) ?
- 		      current->nsproxy->mnt_ns : mp.parent->mnt_ns;
--	if (!check_for_nsfs_mounts(old, dest_mnt_ns))
--		return -ELOOP;
--	if (mount_is_ancestor(old, mp.parent))
--		return -ELOOP;
-+	if (!check_for_nsfs_mounts(old, dest_mnt_ns)) {
-+		err = -ELOOP;
-+		goto out_cloned;
-+	}
-+	if (mount_is_ancestor(old, mp.parent)) {
-+		err = -ELOOP;
-+		goto out_cloned;
-+	}
- 
--	return attach_recursive_mnt(old, &mp, src_user_ns);
-+	err = attach_recursive_mnt(old, &mp, src_user_ns);
-+out_cloned:
-+	if (err && cloned) {
-+		lock_mount_hash();
-+		umount_tree(cloned, UMOUNT_SYNC);
-+		unlock_mount_hash();
-+	}
-+	return err;
+ 	return match_mnt_path_str(profile, path, buffer, devname,
+-				  type, flags, data, binary, info, ad);
++				  type, flags, data, binary, info,
++				  pflags, ad);
  }
  
- static int do_move_mount_old(const struct path *path, const char *old_name)
-@@ -4829,8 +4872,8 @@ static int lookup_move_mount_from(int from_dfd,
- /**
-  * DOC: MOVE_MOUNT_T_MNTNS
-  *
-- * ``MOVE_MOUNT_T_MNTNS`` installs detached anonymous mount trees into a target
-- * mount namespace ``nsfs`` file descriptor supplied as ``to_dfd``:
-+ * ``MOVE_MOUNT_T_MNTNS`` installs mount trees into a target mount namespace
-+ * ``nsfs`` file descriptor supplied as ``to_dfd``:
-  *
-  * 1. ``to_pathname`` of ``"/"`` attaches the initial root mount onto the
-  *    ``nullfs`` root of an empty mount namespace at most once.
-@@ -4838,6 +4881,11 @@ static int lookup_move_mount_from(int from_dfd,
-  * 2. Relative ``to_pathname`` values resolve beneath the live root of the
-  *    target mount namespace.
-  *
-+ * 3. Combining ``MOVE_MOUNT_CLONE`` with ``MOVE_MOUNT_T_MNTNS`` recursively
-+ *    loopback-clones ``from_pathname`` from the caller's mount namespace into
-+ *    ``to_dfd`` without requiring ``OPEN_TREE_CLONE`` or ``may_mount()`` in
-+ *    the caller's own mount namespace.
-+ *
-  * Capability is checked against ``CAP_SYS_ADMIN`` in the target mount
-  * namespace's owning user namespace, and source trees crossing user namespace
-  * boundaries are locked with ``MNT_LOCKED`` and locked mount flags.
-@@ -4939,12 +4987,17 @@ SYSCALL_DEFINE5(move_mount,
- 	if (flags & ~MOVE_MOUNT__MASK)
- 		return -EINVAL;
+ int aa_remount(const struct cred *subj_cred,
+@@ -346,7 +350,7 @@ int aa_remount(const struct cred *subj_cred,
+ 		return -ENOMEM;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
+-				  flags, data, binary, &ad));
++				  flags, data, binary, 0, &ad));
+ 	aa_put_buffer(buffer);
  
-+	if ((flags & MOVE_MOUNT_CLONE) && !(flags & MOVE_MOUNT_T_MNTNS))
-+		return -EINVAL;
+ 	return error;
+@@ -384,7 +388,8 @@ int aa_bind_mount(const struct cred *subj_cred,
+ 
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, &old_path,
+-				  old_buffer, NULL, flags, NULL, false, &ad));
++				  old_buffer, NULL, flags, NULL, false, 0,
++				  &ad));
+ out:
+ 	aa_put_buffer(buffer);
+ 	aa_put_buffer(old_buffer);
+@@ -415,7 +420,7 @@ int aa_mount_change_type(const struct cred *subj_cred,
+ 		return -ENOMEM;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
+-				  flags, NULL, false, &ad));
++				  flags, NULL, false, 0, &ad));
+ 	aa_put_buffer(buffer);
+ 
+ 	return error;
+@@ -423,31 +428,40 @@ int aa_mount_change_type(const struct cred *subj_cred,
+ 
+ int aa_move_mount(const struct cred *subj_cred,
+ 		  struct aa_label *label, const struct path *from_path,
+-		  const struct path *to_path)
++		  const struct path *to_path, unsigned int flags)
+ {
+ 	struct aa_profile *profile;
+ 	char *to_buffer = NULL, *from_buffer = NULL;
++	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
++				  (MS_BIND | MS_REC) : MS_MOVE;
++	int pflags = 0;
+ 	int error;
+ 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
+-	ad.mnt.flags = MS_MOVE;
++	ad.mnt.flags = mnt_flags;
+ 
+ 	AA_BUG(!label);
+ 	AA_BUG(!from_path);
+ 	AA_BUG(!to_path);
+ 
++	if (!our_mnt(from_path->mnt)) {
++		if (flags & MOVE_MOUNT_CLONE)
++			return -EINVAL;
++		/* moving a mount detached from the namespace */
++		from_path = NULL;
++	}
 +
- 	if ((flags & (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP)) ==
- 	    (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP))
- 		return -EINVAL;
+ 	to_buffer = aa_get_buffer(false);
+ 	from_buffer = aa_get_buffer(false);
+ 	error = -ENOMEM;
+ 	if (!to_buffer || !from_buffer)
+ 		goto out;
  
- 	if (flags & MOVE_MOUNT_SET_GROUP)	mflags |= MNT_TREE_PROPAGATION;
- 	if (flags & MOVE_MOUNT_BENEATH)		mflags |= MNT_TREE_BENEATH;
-+	if (flags & MOVE_MOUNT_CLONE)
-+		mflags |= MNT_TREE_CLONE;
+-	if (!our_mnt(from_path->mnt))
+-		/* moving a mount detached from the namespace */
+-		from_path = NULL;
++	if ((flags & MOVE_MOUNT_T_MNTNS) && !our_mnt(to_path->mnt))
++		pflags = PATH_TARGET_MNTNS;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, to_path, to_buffer, from_path,
+-				  from_buffer, NULL, MS_MOVE, NULL, false,
+-				  &ad));
++				  from_buffer, NULL, mnt_flags, NULL, false,
++				  pflags, &ad));
+ out:
+ 	aa_put_buffer(to_buffer);
+ 	aa_put_buffer(from_buffer);
+@@ -467,7 +481,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
+ 	if (error)
+ 		return error;
  
- 	if (unlikely(flags & MOVE_MOUNT_T_MNTNS)) {
- 		if (flags & (MOVE_MOUNT_T_EMPTY_PATH | MOVE_MOUNT_SET_GROUP))
-diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-index 7d413418426a..cb4f7175db02 100644
---- a/include/uapi/linux/mount.h
-+++ b/include/uapi/linux/mount.h
-@@ -78,7 +78,8 @@
- #define MOVE_MOUNT_T_MNTNS		0x00000080 /* Resolve to_dfd as mntns fd */
- #define MOVE_MOUNT_SET_GROUP		0x00000100 /* Set sharing group instead */
- #define MOVE_MOUNT_BENEATH		0x00000200 /* Mount beneath top mount */
--#define MOVE_MOUNT__MASK		0x000003f7
-+#define MOVE_MOUNT_CLONE		0x00000400 /* Recursively clone from path */
-+#define MOVE_MOUNT__MASK		0x000007f7
+-	error = aa_move_mount(subj_cred, label, &old_path, path);
++	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
+ 	path_put(&old_path);
  
- /*
-  * fsopen() flags.
+ 	return error;
+@@ -524,12 +538,12 @@ int aa_new_mount(const struct cred *subj_cred, struct aa_label *label,
+ 		error = fn_for_each(label, profile,
+ 				match_mnt(profile, path, buffer, dev_path,
+ 					  dev_buffer, type, flags, data,
+-					  binary, &ad));
++					  binary, 0, &ad));
+ 	} else {
+ 		error = fn_for_each(label, profile,
+ 				match_mnt_path_str(profile, path, buffer,
+ 						   dev_name, type, flags, data,
+-						   binary, NULL, &ad));
++						   binary, NULL, 0, &ad));
+ 	}
+ 
+ out:
+diff --git a/security/apparmor/path.c b/security/apparmor/path.c
+index 2494e8101538..3443f5a86871 100644
+--- a/security/apparmor/path.c
++++ b/security/apparmor/path.c
+@@ -116,14 +116,14 @@ static int d_namespace_path(const struct path *path, char *buf, char **name,
+ 	}
+ 
+ 	/* resolve paths relative to chroot?*/
+-	if (flags & PATH_CHROOT_REL) {
++	if ((flags & PATH_CHROOT_REL) && !(flags & PATH_TARGET_MNTNS)) {
+ 		struct path root;
+ 		get_fs_root(current->fs, &root);
+ 		res = __d_path(path, &root, buf, buflen);
+ 		path_put(&root);
+ 	} else {
+ 		res = d_absolute_path(path, buf, buflen);
+-		if (!our_mnt(path->mnt))
++		if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+ 			connected = 0;
+ 	}
+ 
+@@ -143,7 +143,7 @@ static int d_namespace_path(const struct path *path, char *buf, char **name,
+ 			*name = buf;
+ 			goto out;
+ 		}
+-	} else if (!our_mnt(path->mnt))
++	} else if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+ 		connected = 0;
+ 
+ 	*name = res;
+diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_unpack.c
+index 24fbce2e4322..0965e2f65509 100644
+--- a/security/apparmor/policy_unpack.c
++++ b/security/apparmor/policy_unpack.c
+@@ -1244,12 +1244,14 @@ static struct aa_profile *unpack_profile(struct aa_ext *e, char **ns_name)
+ 		goto fail;
+ 
+ 	/* path_flags is optional */
+-	if (aa_unpack_u32(e, &profile->path_flags, "path_flags"))
++	if (aa_unpack_u32(e, &profile->path_flags, "path_flags")) {
++		profile->path_flags &= ~PATH_TARGET_MNTNS;
+ 		profile->path_flags |= profile->label.flags &
+ 			PATH_MEDIATE_DELETED;
+-	else
++	} else {
+ 		/* set a default value if path_flags field is not present */
+ 		profile->path_flags = PATH_MEDIATE_DELETED;
++	}
+ 
+ 	info = "failed to unpack profile capabilities";
+ 	if (!aa_unpack_cap_low(e, &rules->caps.allow, NULL))
 -- 
 2.47.3
 
