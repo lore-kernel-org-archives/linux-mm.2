@@ -1,90 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 891C3606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 12:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04CBB606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 12:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ittfaGz2
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XxiC5jaO
 Received: by kanga.kvack.org (Postfix)
-	id 9DB6C6B05B1; Tue,  1 Dec 2026 07:24:12 -0500 (EST)
+	id 17B3B6B05B3; Tue,  1 Dec 2026 07:26:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 98C206B05B2; Tue,  1 Dec 2026 07:24:12 -0500 (EST)
+	id 1051C6B05B8; Tue,  1 Dec 2026 07:26:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 87AAD6B05B3; Tue,  1 Dec 2026 07:24:12 -0500 (EST)
+	id F0E8D6B05B9; Tue,  1 Dec 2026 07:26:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 2B4B96B05B1
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:24:12 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id ABB50120860
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:24:11 +0000 (UTC)
-X-FDA: 85495331502.26.E917D94
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id F32D216000D
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:24:09 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ittfaGz2;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id C4CC16B05B3
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:26:04 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 56A96C0E97
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:26:04 +0000 (UTC)
+X-FDA: 85495336248.04.F06B377
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	by imf31.hostedemail.com (Postfix) with ESMTP id AC8C020009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:26:01 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=XxiC5jaO;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf31.hostedemail.com: domain of nitin.r.gote@intel.com designates 198.175.65.14 as permitted sender) smtp.mailfrom=nitin.r.gote@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796127850;
-	b=njCDDP/U/MilZoaXL49F8M+zAHktjbyyGCvVE3Jtyxo29o1C6tx2+hLySjF1S4pFEVdkzB
-	CW9iUXkkJ3J1rI+owCf/wo+q9ijN3Gtzkin4w2vgO0hHAZRFchXspsssVmudh6KjE2kong
-	qb3EVcGUwBgffKAt3vuC9at+EWn+UQg=
+	t=1796127962;
+	b=SiIqbTF5pjtuLZktmMVI4XE9Zq18Hiv8ssrGqqMHwFT6BQtDwrlc9zCF3h4qEcww8S1Nzi
+	5bDQZ6QXnftPGXAPflWhxBmiMMj3/fk5ssGzgvrvdxUaZxgkt87S8Jb2KaC8v4fF0lFQ46
+	jgMps4WrXFxPAc1Ei2RNIINtPpkfNeQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796127850;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6UYp7KduNOqn4JTZ3F+hxV4qwCtSZwQ0gsBe7x8c4bk=;
-	b=IP3WqXswskGXjEZDLFKxHtvDEvWfLeprA5Z+ufz0I49UDIz8upt4nLX/+7DS0vUzNaxTe2
-	qMQLUukaXvQ4uYiNh7h6YhoLIHQ0a2ZCRS0HesDCg1n9dDuoYhqkQzjl+5moFL/2eKMC0b
-	+P9Od4wMmAhFdTsyHgei252mbL+052w=
+	s=arc-20220608; t=1796127962;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=jrLBx4DpMx4OCB/c62Td3LnmL7wZWDKpIJ7nyCwJOnI=;
+	b=tuF/y3rwC3HmzbVkwie3Z5tJZRsFIBvWj19pHD6VBHKc4DSE3esDePWMJ+8aQHsnMF+4Rt
+	6GiJ3f1IELrLqpB7OBf4Q31sn7qAby01hm7PwsdX4IJ/IRJ+G8h0oNFG7z1Iu70NLoUPpr
+	/71Hkyy22DQmPkkWLSoeaOfEcmFuOQQ=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ittfaGz2;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 340A442393;
-	Tue,  1 Dec 2026 12:24:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5313E1F00893;
-	Tue,  1 Dec 2026 12:24:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127848;
-	bh=6UYp7KduNOqn4JTZ3F+hxV4qwCtSZwQ0gsBe7x8c4bk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ittfaGz2kE2thNMcwokBtanMnHPQg/1pN7XqpZOZ+8SVmUf2BrUlOCEzK4wuvd7n8
-	 BieyMkTNK/eVxMiKrwCexIj6/JgBXxm9D6ZtmaxKSnHzCNcnSzlFmcLjaJd2K22ymJ
-	 iXj04UMh8HR5RMmm7WPeAzo2DnHtZLwF0UlBmAccVTjOmSUa8S1bO33zikLONL/1kE
-	 Hj6pTuBQ/zARx2WrFO5z6zJhiTxCoRpZulnIpGoCyRG4lJW8kp6jOcNexG25M94A2F
-	 E0iS4CAwMlGNfrSArYY4g0kSDDNUnUK7F5NeU8TDJvFzSU9arRGijs9TDqgGLhgCq0
-	 XWUY4Syvgq+Kg==
-Message-ID: <sashiko-outbox-243254@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3] riscv: Synchronize instructions written to
- ESP32-P4 PSRAM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VsOtdG9yIEh1Z28gU2lsdmE=?= <vitorhg20080@gmail.com>
-Cc: linux-mm@kvack.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, kees@kernel.org, david@kernel.org
-In-Reply-To: <20261130122328.280061-1-vitorhg20080@gmail.com>
-References: <20261127221346.197911-1-vitorhg20080@gmail.com>
- <20261130122328.280061-1-vitorhg20080@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 12:24:07 +0000
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: F32D216000D
-X-Stat-Signature: decj81qdirwo9z97fgh35b8zuyb4jsgk
-X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	imf31.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=XxiC5jaO;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf31.hostedemail.com: domain of nitin.r.gote@intel.com designates 198.175.65.14 as permitted sender) smtp.mailfrom=nitin.r.gote@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796127961; x=1827663961;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=jrLBx4DpMx4OCB/c62Td3LnmL7wZWDKpIJ7nyCwJOnI=;
+  b=XxiC5jaODmfQWlaqDCdawW2UIdP3OhIHy3CK74t+uBHgg5V4+UQizEJv
+   BfjfIf54+ufcAj/513PjS0qzTjsnJ+sLYcWdB+HaxbkzwgKHxzxhpcdNt
+   898TbOw6NMr84yZezFHCj6gsmI+qWYz5xeNtadvycImi44ovIyxu7d8BL
+   zqwlSUPo5JIVNeg8QLMNSGSUJ7bPcr6zqzKRcaqbPZaMlQ7N/Gv3EX6z/
+   yye2qhYjF/vp1nU21P9sScW5RaqH9GXCVHPoQMpbMhhQBoNFzfPH197fC
+   /FPq/3hfKtDnFUvXwaBQFitDp6spJNm6B2tVhVtNCbI7yupPsm3z8mDkZ
+   g==;
+X-CSE-ConnectionGUID: omDipcN7TSSWB9/53WkVDA==
+X-CSE-MsgGUID: 8qdMGUWrQ3ujsMJeGCf2Qw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4911212"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4911212"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:26:00 -0800
+X-CSE-ConnectionGUID: dDLkGrmRRVGDUBHH9ksmuQ==
+X-CSE-MsgGUID: /j9Q4t9CRZKRedhsD87adg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="14856213"
+Received: from nitin-super-server.iind.intel.com ([10.190.238.72])
+  by fmviesa012.fm.intel.com with ESMTP; 01 Dec 2026 04:25:57 -0800
+From: Nitin Gote <nitin.r.gote@intel.com>
+To: skinsburskii@gmail.com,
+	intel-xe@lists.freedesktop.org
+Cc: Nitin Gote <nitin.r.gote@intel.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Thomas Hellstrom <thomas.hellstrom@linux.intel.com>,
+	linux-mm@kvack.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH] mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
+Date: Tue,  1 Dec 2026 18:36:28 +0530
+Message-ID: <20261201130627.3544416-2-nitin.r.gote@intel.com>
+X-Mailer: git-send-email 2.50.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: kana1deeom46mibgahnbdj8mzgfqyk1k
+X-Rspamd-Queue-Id: AC8C020009
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796127849-34930
-X-HE-Meta: U2FsdGVkX1+qfmr4R/bKEMmWNzQvjNKU7+Ld7AXSPfzTmlkemt1/sfr8wsyoivoP6hhgdPgCFL/I6y0uIFNryB6Flg2zHNt8w8h4Jzao7WK3+GCRAuyNRo7nI/3CjJtb02e2OAOpBxk34JBrEWZT3RnRxi45IW5gQmGIgeTpFX227XU4k5xOGGLhU14WDHdkN6clgXTEu4MIX1P1Q/Y1aAEwmkDZUeX2iqpMLC/P3gdjokzjBhwGCTQN3UJBzyxIhIehtX5FI5bIY+/NGjxQVwrPmItJvZzc4zIa6XGChdTjZZiKNyPWwsfNOSi3Fcy2tu+XJKLASxyOUti5cJGPP4aRsKt82oRCfv4ACz+5ctLOUvbCoVPtdL1dFuweNYAra0byuNeKO1D6enBTzGe+u5KSibDOn8betqAbU/GkDoR5LyPjZvDGgtxSUMcuzhTr1/W+K61llIOL/PS23cRn2kDKRZvvOMaUC7S+nPYvL+489CemeZhMDU4bMkHzamofkjFkS9mdI8vnXM8jiIHgKOki5sz37EvEhKH9aLO2aG/37YXvnFMAdX13Fv711kOAYdmcnyQHN7Z8snTi27qXYTb9Q71vde5IKnHZZ933fHrVDEfi2rdS0846q9q5x4xRjV0vUCNVUajfqLHwona+CPzGxY75560sIf6d3oggDyRKlopWsqWY6Cm853EkTfYCm9WbMbTDYv+hgazxKN+hq60pnb725FTSySAjbLT1BbgCrkgWRMEy3456raiSAsj/eP/TKrUgTF2CLcyHHwZ38HqSrHFobaaJUsl++MnGM6HuoXU+bPF6luQjYxgCaafAV0rscH+IBDUugTu7zX2CciWvMp7ZvcurbTMaxghzwSL5KlahjPJbZAvNou7+MdQiacpedz/ap3Y3u8FHgqVYZj7Adp3OOvx3FwBa1r+uhKA8/TJUYfUHb+2YN+o6hSnWg8NqHS+PFEHDrjedLYE
- 0YiHn6rn
- 48dlC+axDx7saLN/4N4VzJfc8SD5p4fGOSAgwMs9t8MHzJ6dpS6NpKffsMD3X2RxN0iK+ISQuQISwQtNyDNlhwNmQCCIWIksOzXQq+uJIXxZ7BWfZhlP/Ka0BbnAggZPPGz7p7y7NY8xSNX6fcTkc0YnFVuOyFAGN9Yg9wUSqdOLMQ93/vXnrIslEgg11hqKY7Z2tToktRXWd2t+RbcE0vQTF0oSedIX6TPk8VW8HsKcZ3MVElFOyjCojCuOwIckOqSj8lcnzUc9I6qyBIaJblpY9nkDF00v8yoCJYIOq1qT0eEdpWR3QxXtoqqSpuA+B2VgncRzD/r7i0OHKMIs+DROTY48ZDaE0Ls8l1dLG2CfAkrVo2ytpaUt2p2i+GREX5o6iBSSMTLV9xwBoSB4tP2Ml1PVlQtfnP2nVvifvk3HQZXt9he5uYcmeevtpewLiEHuPFqvJiT+qW8thUYp3IiDfuEy0B1xS6RmioyYQZ/3issMxxoc7WtG1CTDLZR1kNX9SxhPatK7zLCzne03+rgjYI2/4G3GY3WxOGGj252crI0e6Nz3F2hmjQVAoPz++/UF6+fKFRpFUuKJxhSzlXdse3ZytG2bKWU/Uhd7KwtI4Qhzxquj6tebkOoHHv6Xf7qtYqlB6nFvHUmNz0BLacrTXka8JDUkGttY9HkBUp5WfNzNXygYgaSUwrBAN+pE0xWDHkmFUK/9wmJJpwJIp6D53IXaSKYfxEoc9FXzw+5vyrrPziHBf8QpBaiWX02q0LxreBP6QUOwwE8ifNk+JO8blUkIb+mHuUERIOg9/hKl/B+cGHPJPU7jPfebDwl2wR/7FaVIGH4eqFyjajeANBqFBIysGN/ZPmkasRJw+7q+49c5f9tQY/c90nNjQXOHFHEBqW05vFAUmOWcpwvsYCAPTwg==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796127961-6585
+X-HE-Meta: U2FsdGVkX191+j21/2sMnt0gHAoEOc1EKutTZz579T0wsHg5Tr//W2vwiUhhnRv/6bd5gBBdk/PHLLFfI5FEL4l/G7TWFDFRQd4vjGUIm3LyAYUGFYqydJUYIrMZhz29Fx9pNoxqiCic5nT3g4SDn2W2G5gZlbVcJ24KuYzYiTGnB7n9M95UWVgUe//DvraPRUPpfEzEaCLlIUYEawZgw+hl2KQ766UVCz1Jk0aIARkHyeDrV31N0U6wJWIUYPmanF+5nmiCeQjniwGnglGBtFAKkLwtvPE9BfztPMd7taFPiIeu4GAkkFcEpm3rZCbTiIPengtW29wKG0VB7MFzF12Fh2ifZ/WvpwHMDKkWh4kCPsc9R+Ce8m5UZVH+vS7P+lpTAXKl9M3wxr2eEK6g3yJMrRDDAfPxsD6L1shpa3+RIT7StC3agz3nlRg5iB1mohxfGE+prsxJo42fGUXEixtFQpzzT5OiG84BGLIkSdTPXH64He+5JXxebZQcQiOuA5JyTOKDajxZ36mx/tizZ9oYOExNQ+mIolxTS9wI7bHVFG2+U8cj8VT9J0upu+YAl922FSUK3JAZZ64LAZAx7UhCkDJh2J1/gAcwJIODv36BrWPfN67tPCAH6gKG5vuOjSz7Gq/sN5pA+2QBuAaVtolwc1rcGyGkQTOPmeaLuOaO9u+rraJmOxvnODO5N2WXBLd3YDvioFf9b/SoG/4LVh+Mz9RgdclzV90mS7R9jPF/xgZUah879TRGn4THqxuGh7tP+On1vtlS4oYLzY0khZfsbni+JdWuBqK2Qo2egRCLMmkzpDDax5liAH1NiAAUCAtY75+NixwXtpU6AhEMh0FOw5Gd36X3+DiOHuJKdXoYiHzLwgu+8zs0+ZcunFbZysI7C2XSr9DDPDpojpxIvyJzW6Ec/PzlPb4AegwD5BOAl3x9ytYQnHl56Zlw219R3KiZ9aKPXRbMUjwCaKR
+ 3QosZDl6
+ y8yRY8TRf1SbZVM5ETcBOXdVBU5e1GZUib/LWkq84tqIyZBB637o+lxN/g6OlyCPTpsYUIWeNoi/LpVY6fkISsk5hqarHjEWjZ4/JOjM4i2pFACx+AgCoco6P6T0w5lfmxJdQS2SOdRLs6srOC3c4KTD+mvRdWL2iZVYHeFqogYm9xPik2SlscIjAqqmmcwiZK49aG8fKH3u7E5HT3gu/VwN8gH050T+3rfmmIuZDrzozTzsCjl0ugGI/HY702muADoyov931Dc+egUQHxzrIRAfBYNYK1dvwiYkJTyDMLkzt1yyjtzaZq5/lxRs2AWwg4/g6YgKg9ge9sCtwOy1bQvT/hqTiybapWijlvK2acU2xVOdabhLkwhz+0ybkT6pXmplDaKPGyXjklplNMbIyC/8hxZq6SXFko+Y2Zqkm5khAM0qectKSrAmso6WiF7d/dYfrkdoJBPWTHHIajQOL0SCbIiTGIJMjWnwcfcCSXAKSi7+ebSNUtalF69nJ14sGH80PoUJVUpldpfi/wERAtiz18YIXMkj6DQBrJFj/BTinAsYl4v1gGTLF5dLNFWaaQARZ6ZlqCy6Fnq7yDV6U6uB2QfH086x8IinjFpF9IIYjcl7UMIeQMHt7ZOuG+qnSCX8eNkCM/aOFAiohOYrao8qVeEsXtmbDyr9cco2J3UoQxOfDSRamlmqYq3RnoPRj1mQv/T2eGCDtxAHWTJgUq03q4de08gC+EpzeNloWMgZpbBR3D3ZKhu+lHA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,108 +109,88 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] riscv: undefined CONFIG_RISCV_ESP32P4_CLIC leaves ESP32-P4
-  cache sync dead code
-- [Medium] riscv: missing ESP32-P4 PSRAM cache sync in
-  flush_icache_user_page()
---
+hmm_range_fault_unlocked_timeout() starts its retry deadline before
+mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
+before calling hmm_range_fault_locked(). Both calls can sleep for a
+long time if another thread is invalidating or holds mmap_lock for
+write. Today, if that sleep is longer than the timeout, we return
+-EBUSY without even trying the fault, although nothing invalidated
+our range.
 
-commit a93787bea05c89af4cecca5e149bea63b6550ca3
-Author: V=C3=ADtor Hugo Silva <vitorhg20080@gmail.com>
+This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
+one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
+notifier waits for a hung job to time out. Another thread repinning
+its own userptr waits behind it for more than
+HMM_RANGE_DEFAULT_TIMEOUT, and DRM_IOCTL_XE_EXEC fails with -EBUSY:
 
-riscv: Synchronize instructions written to ESP32-P4 PSRAM
+  xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
+  xe/xe_ioctl-CRITICAL: error: -16 != 0
 
-This commit adds ESP32-P4 L1D/L2 writeback and L1I invalidation routines
-for PSRAM instruction ranges, hooking them into kernel text patching,
-executable loading, NOMMU mmap/brk, signal trampolines, and
-riscv_flush_icache().
+Time spent waiting in mmu_interval_read_begin() and
+mmap_read_lock_killable() still counts toward the deadline, but only
+check for expiry after hmm_range_fault_locked() returns -EBUSY with
+mmap_lock still held, i.e. after an actual invalidation collision.
+A long wait therefore no longer fails on its own; the fault is always
+attempted at least once. The deadline is still reset when a fault
+drops mmap_lock.
 
-Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-ref=
-erence/system/mm_sync.html
+For drm_gpusvm_get_pages() this restores the behaviour of the
+open-coded loop the helper replaced, which only checked the deadline
+after hmm_range_fault() returned -EBUSY.
 
-> diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm=
-/cacheflush.h
-> index c2b0a2928f067..b87b06292606d 100644
-> --- a/arch/riscv/include/asm/cacheflush.h
-> +++ b/arch/riscv/include/asm/cacheflush.h
-> @@ -75,15 +75,26 @@ void flush_icache_mm(struct mm_struct *mm, bool local=
-);
-> =20
->  #endif /* CONFIG_SMP */
-> =20
-> +#define flush_icache_range flush_icache_range
-> +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> +extern bool riscv_esp32p4_cache_enabled;
-> +
-> +void flush_icache_range(unsigned long start, unsigned long end);
-> +int esp32p4_sync_user_text(unsigned long start, unsigned long end);
-> +
-> +#define flush_icache_user_range_checked esp32p4_sync_user_text
-> +#else
-> +#define riscv_esp32p4_cache_enabled false
+v2: (Stanislav)
+- Clarify that notifier/mmap_lock wait time still counts toward the
+  deadline and that expiry is only checked after an invalidation
+  collision
+- Scope the "restores previous behaviour" statement to
+  drm_gpusvm_get_pages(); the old drm_gpusvm_range_evict() loop could
+  time out before faulting (Stanislav)
 
-[Severity: High]
-Is a Kconfig definition for RISCV_ESP32P4_CLIC missing from this patch
-(or a prerequisite series)?
+Assisted-by: LLM
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
+Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
+Reviewed-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
+Cc: Stanislav Kinsburskii <skinsburskii@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+Cc: linux-mm@kvack.org
+Cc: dri-devel@lists.freedesktop.org
+Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
+---
+ mm/hmm.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-RISCV_ESP32P4_CLIC is not defined in any Kconfig file in the tree, so the
-#ifdef CONFIG_RISCV_ESP32P4_CLIC guards here and in setup.c, sys_riscv.c,
-and arch/riscv/mm/cacheflush.c always evaluate to false, compiling out
-all of the ESP32-P4 cache synchronization code.
+diff --git a/mm/hmm.c b/mm/hmm.c
+index 9871d3c3cd07..dbaedd5e4c1b 100644
+--- a/mm/hmm.c
++++ b/mm/hmm.c
+@@ -815,15 +815,15 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 			return -EFAULT;
+ 		}
+ 
+-		if (timeout && time_after(jiffies, deadline)) {
+-			mmap_read_unlock(mm);
+-			return -EBUSY;
+-		}
+-
+ 		locked = true;
+ 		ret = hmm_range_fault_locked(range, &locked);
+-		if (locked)
++		if (locked) {
+ 			mmap_read_unlock(mm);
++			/* Only act on an expired deadline after an invalidation collision */
++			if (ret == -EBUSY && timeout &&
++			    time_after(jiffies, deadline))
++				return -EBUSY;
++		}
+ 	} while (ret == -EBUSY);
+ 
+ 	return ret;
+-- 
+2.50.1
 
-[ ... ]
-
-> diff --git a/arch/riscv/mm/cacheflush.c b/arch/riscv/mm/cacheflush.c
-> index f8ead7cb7c7d6..b8cebf1882105 100644
-> --- a/arch/riscv/mm/cacheflush.c
-> +++ b/arch/riscv/mm/cacheflush.c
-> @@ -4,10 +4,147 @@
-
-[ ... ]
-
-> +void flush_icache_range(unsigned long start, unsigned long end)
-> +{
-> +	esp32p4_sync_text(start, end, true);
-> +	flush_icache_all();
-> +}
-> +EXPORT_SYMBOL(flush_icache_range);
-> +NOKPROBE_SYMBOL(flush_icache_range);
-> +
-> +int esp32p4_sync_user_text(unsigned long start, unsigned long end)
-> +{
-> +	int ret =3D esp32p4_sync_text(start, end, false);
-> +
-> +	if (!ret)
-> +		flush_icache_all();
-> +
-> +	return ret;
-> +}
-> +NOKPROBE_SYMBOL(esp32p4_sync_user_text);
-> +#endif
-
-[Severity: Medium]
-Should flush_icache_user_page() in arch/riscv/include/asm/cacheflush.h
-also synchronize the PSRAM range on ESP32-P4?
-
-arch/riscv/include/asm/cacheflush.h:
-#define flush_icache_user_page(vma, pg, addr, len)	\
-do {							\
-	if (vma->vm_flags & VM_EXEC)			\
-		flush_icache_mm(vma->vm_mm, 0);		\
-} while (0)
-
-When __access_remote_vm() in mm/nommu.c writes to an executable user VMA
-(for example via PTRACE_POKETEXT or /proc/pid/mem), copy_to_user_page()
-calls flush_icache_user_page(vma, page, vaddr, len).  Because
-flush_icache_user_page() only calls flush_icache_mm(), L1D/L2 writeback
-and L1I invalidation are skipped and instruction fetch can still observe
-stale bytes from PSRAM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130122328.2800=
-61-1-vitorhg20080@gmail.com?part=3D1
 
