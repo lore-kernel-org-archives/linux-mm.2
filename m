@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A0EB60A2601
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 634D7606A689
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=I0yGdOdS
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FNVqnFTm
 Received: by kanga.kvack.org (Postfix)
-	id A37646B0622; Tue,  1 Dec 2026 12:08:53 -0500 (EST)
+	id 381946B0638; Tue,  1 Dec 2026 12:09:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9E8556B0623; Tue,  1 Dec 2026 12:08:53 -0500 (EST)
+	id 358C46B063F; Tue,  1 Dec 2026 12:09:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8FDE06B0624; Tue,  1 Dec 2026 12:08:53 -0500 (EST)
+	id 26EE16B065D; Tue,  1 Dec 2026 12:09:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5DBB26B0622
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:08:53 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EBCE76B0638
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:08:59 -0500 (EST)
 Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D028680F65
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:08:52 +0000 (UTC)
-X-FDA: 85496048904.06.B143701
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7EDAB1C496A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:08:59 +0000 (UTC)
+X-FDA: 85496049198.06.B33A7FF
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf16.hostedemail.com (Postfix) with ESMTP id F337B18000C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:08:50 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=I0yGdOdS;
-	spf=pass (imf16.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	by imf01.hostedemail.com (Postfix) with ESMTP id 8DF9140011
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:08:57 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=FNVqnFTm;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796144931;
-	b=mhQc+BIigltTETjwBNXsZgHUbsG3ILQkSrLErXHiAnk4Mvoxsrwf7n0M3dHi6rsw0S7w17
-	trcIJbwzlvMxTrzF8SIJ5dt+3OJbDfkZqB8b2U0YIX+0rCG+tE3VFLWPREarigYQW6j6Pu
-	6wTsg0+fr190DjFu/xQ2qEvPTeFOmKk=
+	t=1796144937;
+	b=t3vMCENYAPuNPfDbYN7Ehw7moW3bfwyxwI700z1v9g/feXjNkvf0+A04b65xHXsnrSnsPF
+	RJVuFOIYTvE1K6ApR4iklItyRlXn+QeaByPTcBAmxDIcRrCcA3Ihod7fQWmqze2KRYui+v
+	9/92VTV3ETm7GjLVDm/vpEt4CfIYXSQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796144931;
+	s=arc-20220608; t=1796144937;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/agqu0GgUlytCY8Ns/j1PFhbPtJTUXxDKgeihgGRYVc=;
-	b=vhqJnxDI2HhuG1iuwdKtxn5t5h4ab5dtnVTiQKwMuBrmJoap1HsDQw0rU+DyfpSmNPvGpN
-	3YW0zekJuQfaRopP3WQglwxq541hZ88PybayGIj40qBQOBcg09curVT4DAzVrXnFamh8FL
-	0fy27kuXMWvCXNZH5hLnvzSIKjNy7cQ=
+	bh=cNQhPDzPapsEnKq6rFnOagU5cJC7hMWfAIdG8vpxijk=;
+	b=k392DvAvZie8AZ8EfVyaeLekgpyfXiYwDBOHcgweytb/CUa9qYWr2n94GX2pmCcIZRx823
+	zGMs5FBKVnAyR8EvLczfVqlZPBLQBNtJuYNy/TN67f/YL6JWd8jDusgiqkTeweDYSlHRro
+	+Nldf2snzmN5vg6yVHMKBWh3E++kFXY=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=I0yGdOdS;
-	spf=pass (imf16.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	imf01.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=FNVqnFTm;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf01.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3854B1BC0;
-	Tue,  1 Dec 2026 09:08:47 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EB18B1BF3;
+	Tue,  1 Dec 2026 09:08:53 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 926EB3F7D8;
-	Tue,  1 Dec 2026 09:08:43 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 52F403F7D8;
+	Tue,  1 Dec 2026 09:08:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144930; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
+	t=1796144936; bh=zW+LVKPdjPec+zHWxvx5zqVGc3fw6w3hIxNw8wx0onk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=I0yGdOdSRNtYt3zSBTl2x80BWKArq+oYYkjctUibkV60dJKfnHSbL3sFiSK7bu750
-	 XuqEDcCidpFiZShBrCmV7fPBaYUZiNmH8kzcB1yjjuyT4XcFSwVwSo7cxShnppwMct
-	 rNnPROPHFRg5unBQzFT06HVRnSwm3wQeVYGTjtBQ=
+	b=FNVqnFTmYaSFcV46u963RRZnPJ3oeDfGiLZ/HOwDshAHpgkXA2rbOkQ9qnRZUSV67
+	 IdHFNvlRnOxIYEMUDuF+Ciojx+70y9N3esit96ufRhxz9uBnonYfZZmkHXTKxHwBcB
+	 paVxWr/INton1rJJIjhC8nHTEf/iuZyJQISnp0Ec=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:15 +0000
-Subject: [PATCH v4 13/20] x86/mm: Use pgtable_level enum in
- effective_prot_pXd()
+Date: Tue, 01 Dec 2026 17:07:16 +0000
+Subject: [PATCH v4 14/20] x86/mm: Carve out the generic compile-time folded
+ pgtable case in effective_prot()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-13-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-14-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -100,31 +100,31 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>, 
  Yeoreum Yun <yeoreum.yun@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2640; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7A79ZYuoF7R0KrxXEnMxqK5rwgj0BBwSrgZ
- 5OpuFrpCNiJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wAAKCRBt1cPRWsUx
- M2TODADUeeLbdb8YsKX/gzQd7Y6kbLS7V3e8l7RmxlUgALCGJRnVPRZ0Ybmcdsy/drQX2qafnuS
- PeVNz4CzhxktS1jlfpAVBkPVIbSlV0ltRtI2px40mDb/LqxkNtpjTE6tH4wUUCiAjX6HamU1EHY
- 4WGOTZIJt4jxB+CO1wBFXqC7+68I+5VFcwylGYpeIN8qONzOOk6ZqB5k7DDz2Gu/yo+ccOwcs+l
- ibjAWjpS46I40A5/flaAWFTSn5TmBzVwA0ThXbsheYAb5t99Cwu5O5eFzSuWxaipghE4aIWG3V+
- /kjZ+FH59ENHjaOG4W8P+x6xZa16StYJNoXKhpNXUr+W2Gg13lI474Nr/0T3Gws78mS/3rxvl/o
- APejGMgWuCef2sGdjaXHVfMwYei1RJ2oxA44vXBmY+OeNPXWkjwI4Ubp/kcmc7q+akMrY+iY4Wp
- CVrN59sbd1gihktHGWmK4mCCwRh3cm2NzjM7EvRtUo0r45D4Ab6uhDdOozs2vjzJRxq/U=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4994; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=zW+LVKPdjPec+zHWxvx5zqVGc3fw6w3hIxNw8wx0onk=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7Anfxq4uYz3hQ06FSDV+umy86ECL86dH73v
+ UM1sB8YgLOJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wAAKCRBt1cPRWsUx
+ MwxFC/9rKFWPaCxArcknS69d2nZ+ABSLg+E0OOLevE3lhrdA7g82T96qZCa64yyHFDKyaWRRLGq
+ xm4Rptyljg5Ynu2CBLGDyxVNxmRw0LgiriCV7JmJgB5Ztxcv79iZNW1rI8zQDvnQE6bEmBBmLP8
+ f95iY1t9p0L1wUK5Xvi+S+F1ZDSpZg157ZA6KGRCBSr5G+BWX8w+apQvf1FrlaWJpM8QTS6AWmi
+ 19K30zQSHyLiAHdmJ1nHnkT97iimgQWZsd1v8d2FHWoPi/v+7/Ch5AAb6Fey77FwL+a7KxZ5p+n
+ HEg/UjON8DfXbiMSpJG3x4fbDMCjPwqXZA9nR60bXT4lElgcOVpECpOmAy9PkT0bGFYdw/v93HH
+ kMqj2pfHH5gv3mAxdeiWNM0Fr7P07WK55bhehWDeNxq8ZK9IDAPSYPjlPmly8gpr7nhQhH3Mwuq
+ bT4GRoKVuiUnZAY50j8OxW9HQ1UZHlNzJVIXkYzKEpF0J23CG3FHOKU9IChKB5LT+RWLE=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: F337B18000C
+X-Stat-Signature: prjzdfw79pruk4zb1ety3n6kwyccwjyw
+X-Rspamd-Queue-Id: 8DF9140011
+X-Rspamd-Server: rspam02
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 9zy1acb833iyxhh5jmpctjz9ebcy8gu3
-X-HE-Tag: 1796144930-358364
-X-HE-Meta: U2FsdGVkX1++GhzcW3fUK7W5Q7fR0Thruq9MH4bwJUdU3zNpSM//l2l33KVh4NNm8vSdbXHYHsgiRu2KxWgYT91vw56UzXhIiweEV+4/9iHwz5h8IK1epqihjqwW5K3fJkp5mt5broJVnc45MIIOJ8EWSq86iw1rz59ozNOqOgeYtN+Ws9ikSiSLOvLP/W3TDxGZrRlHL70vYlvse9DllkxDV5h3KtgL0nwNv+QLtkjiZYXuylHKP336NGeirGeYwGapUO9i4ikWm37kHMM5mBiYarhxH0hEUkkllMXxHB0xPdRvAPwUeHszi0WWgBgS5MrBqWUaf6LbDDTAuYciitBP+RajCnPMKbR8xmTnduzeyNczdOk/dcqTcPnDC+8RkVoFJhAp7h2z6dwKvnCnkgxf8XC0jo7ihLf1XLqcEpmm8iSwANsyP9/FsinaFlo8yaefWQoNoMs+SW20pe2T4ZWB4y1gYqCjGEvHQMY8hcZoViioqSrSCKmHygPJ0ydDQhTtIRrwP8xgtktE/0UQABMG9PQM914xqQetCrdJfkcNqbE0wxxzTIGf3FjW1nBej8qjXE13c3h/OiuuKwi7OBy/ziYyBmCSEUcjlX2AMDuglmIexB23x38ENT+bP+9oj73twYr6ehZKHyrh+qZ7vKmW3YAeZguJa8WxTO9FDXr9W5zAxZ6wTdVS7Ldq8Ig/O44jlsycyah33hsmrVbbJN4kIJLk6Mpi5Eo1IOt4QBuTCZY4B2hp82mqOgIWcmE2eJEARrphRW1sfsABwvOygEajdNPXdP6qboR5v6fN4MTLJILMURiFUBzrwYUEpOnTuhIsteGd5+Lz1GnaCyYdXyw1AccGHwp9Nwm6zBEvyW0zyBYiXP5hgKXVdD5ESWUEgd9BmOc637miU9bAZfeXfNZMkxjxUymA+ogvFF1Ev6XodQWLo1nd9DvgRrnEniElJlM+1bKvkn3pram8rvF
- RohTrLaV
- oGwSaExyazFFKTJ6nY31duMANj5dWl+8YFmz4Tj5Dj7VwvnigRScfIG5D1WeRWgsKjYE2FtadAFNjRP3Y+uWidRB+YItVuTc9cDIP4buY/T1dUorqMWH/jKUo15yBqpXIFRbcdDgq0dfYht8iNOm1hBAxaIfW5+rqfA9iopcDwRM3oMnUpukGyYK3XzGHM3PxUQm2njDbJI6YAG4FtngC4AIeGCS7QJy3eLS8VcttFs2PzDGfu1WSIw4UWH3nZwZ25s0c7cjGPCPynsrDlfke9us1yf4e8Kp0hD382B1N1J1AwW8siIWqjGCE6qP7A2RrPVQozXqF+RYnsd/vhozJeZb0PGDcANVRjtXm5ldnl+P6PIC6GHXhBOrFyBTA4GTmOTeNqbnuGwQOQrX+UhCPbPK+R+j3mXWUrEVKhTIE9tPNBIaubYo35x8niKF2YpmRH8jH6ma48oAGSsWZfexpXNZ6zR9P3naysXBzqwy+/vXQGL9BYub//eIPSQwJCG66A78fLkSgZhATo6RX0naCPrgXyy9vnGqLcqMLjNFdeQ9tEtNkBKB7VMV3pYjhW+E73y1jFBXuArxyG90=
+X-Rspam-User:
+X-HE-Tag: 1796144937-295015
+X-HE-Meta: U2FsdGVkX19jiwcEAEdZzTefLqDLX6fw9u7Tek1wgKbdGALAjekb3B9GysUHyuvgf6FfdSW4DjZFGpyXNwId6c7xshMeaZlQ+6F7ik18RV2CsDmUl6R3jgB2kg3bcpi9EZ9NCVbW6L+v3W9utVCgpMLIigfkU81Bo8BhYa1IoXH96I9iV3Ge7FXyXvjmS6AqIAn4CTh+v23zY4sF2SSbQhdSxj+HSbak9ty5O/ghR3BrUAedRvu/rNKH/K6pd1SvsvO2PI5snZL/kUP2HTr0/3sLFkx8C9CPT6vtWi169Ea8YIyf1JWCdlzcu7riTAzrPJnGne4k4hFyXkk6C7NQppEktCsytg7qnYLloRxTP6nCS8i5M7JEoMTV2kqFal0CUQE5eAwp2smJ70CuiGjRPWJ+9t3GUWPrUFbMmhnLLNr4JLm8XC9IbvlJUWH7hECHhieeQ8leYwRPYwZktJGr1O3MPuwL5eoghVVszsI7Sqo8SNRP1c/+ZIwOfU19FM7vhQJn0871jfD73YikGzO4IlRtHsSW8CXToZnlipKpwCSoIbW3fUhxgyx5Tv4TmJ2Rq8dbzYR4fn8i6mgmxpaog27f7wM8/Zwu893la7xRm8oaHk7Da10O2ZZ82c6bYwRBuc7v+ldCfvXAUtI2TcmQmYAuCsZ0hCIN/fsemi2bJAmvkUU1iQgsMN5YcV/BuzgaZL35dZp7Cat434Zp6CiOqsY1zY09aIUldWGbKaXZbtVoeXo57//rM68pr9n9YkfLdLUP5CCPWFMJ640TcZVCIgj8/1QlVTkq+wxnsKyK0w88XIL+LR35b0fT1namQtqERJLMxYgzprcSYjl2P5s9fjKQZc80ZZ3HixCtRzboFxyPuDkeiUKcT33nUa0yxOz1q22Bsc6gBonFcMPKzuB/PrZDyQF09eBb/5xejWoFcOxehrIrKuxMAkchvzyPkLY170EaxwAkLnCJGoAvVtH
+ S12Ez9ys
+ 5suj4ksZK/6Ag3IWm0yuCEh+fFlvKl5oG4qbvC1cOc4QAkdDPTrobWfWpuSWvqnB+mL3yP5FIsSjrWn8f143uHYbIFuZjx5Z1PsFSRtsBrDpEx8fRjQlL9Ugw8iarTheDCD13qQxt4QRR/cAc2BZm+2rCmsK19XfuiXP+4iY/dbt5RCeyUVhSZ0PjX4JyuUkLfGMYx8ym8+iBnovmqmDU1h2JkA4djwfwTw77hTYfM3aIP8k5ABZn6ZuW3E6IjmHaW+a4Wqn1BlLLLC8ttgh2dcY+vIkzWGLpYJk9t8Uaml+H/PF7YL2zrBVV5EHFCJ7TZ6/bpK/LBDNCB9fxDeqklR1DGIem5r1GCVS2YTYR7k8rLtXZwduCmQ/KPpwDWn+S7Ed04rcAPR/hTdHzYwDSrPCOZIzA4E/yV2v637LVtoZbjgNrCmRTblXn6riooMe8LyRRblIbSxBOomJTF7cicblut+z/B8kvVeHGOykD/5WgZ1669XUijqQKmahb7OKoGxsBj3/DfoV8IcwG5Rxe3AwxtDeKP6wLvhNAIRGxzEZhb9noIMndZiPZTQGt3v9Xm8MugBi/WtnoIRM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,13 +133,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instead of using hard-coded integers in effective_prot_pXd(), use the
-page-table level enum so that architecture code does not need to know
-the numeric value of each page-table level, while also providing type
-safety.
+The behaviour of pXdp_get() will change with generic compile-time folded
+page tables. To prepare for that, rework effective_prot() to ignore any
+folded page table entries, as it will unconditionally get called by
+ptdump core with pXd_val(pXdp_get()), and the value for folded entries
+really should be ignored.
 
-This also prepares for using generic MM helpers, mm_first_pgtable_level()
-which use symbolic names for page-table levels rather than integers.
+For this, introduce mm_first_pgtable_level() to identify the first real
+page-table level, move mm_pXd_folded() into !__ASSEMBLER__ and
+update effective_prot with higher_prot only when the current entry is not
+folded nor the first level.
 
 There should be no functional change.
 
@@ -149,62 +152,127 @@ Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
 Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 ---
- arch/x86/mm/dump_pagetables.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ arch/x86/mm/dump_pagetables.c |  6 +++--
+ include/linux/pgtable.h       | 61 ++++++++++++++++++++++++++++++++-----------
+ 2 files changed, 50 insertions(+), 17 deletions(-)
 
 diff --git a/arch/x86/mm/dump_pagetables.c b/arch/x86/mm/dump_pagetables.c
-index 2afa7a23340e9..a18a61e732c3d 100644
+index a18a61e732c3d..2acbe41eb58f2 100644
 --- a/arch/x86/mm/dump_pagetables.c
 +++ b/arch/x86/mm/dump_pagetables.c
-@@ -248,13 +248,13 @@ static void note_wx(struct pg_state *st, unsigned long addr)
- 		  (void *)st->start_address);
- }
+@@ -38,6 +38,7 @@ struct pg_state {
+ 	bool check_wx;
+ 	unsigned long wx_pages;
+ 	struct seq_file *seq;
++	struct mm_struct *mm;
+ };
  
--static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
-+static void effective_prot(struct ptdump_state *pt_st, enum pgtable_level level, u64 val)
- {
- 	struct pg_state *st = container_of(pt_st, struct pg_state, ptdump);
+ struct addr_marker {
+@@ -254,7 +255,7 @@ static void effective_prot(struct ptdump_state *pt_st, enum pgtable_level level,
  	pgprotval_t prot = val & PTE_FLAGS_MASK;
  	pgprotval_t effective;
  
--	if (level > 0) {
-+	if (level > PGTABLE_LEVEL_PGD) {
+-	if (level > PGTABLE_LEVEL_PGD) {
++	if (level > mm_first_pgtable_level(st->mm)) {
  		pgprotval_t higher_prot = st->prot_levels[level - 1];
  
  		effective = (higher_prot & prot & (_PAGE_USER | _PAGE_RW)) |
-@@ -268,27 +268,27 @@ static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
+@@ -452,7 +453,8 @@ bool ptdump_walk_pgd_level_core(struct seq_file *m,
+ 		.level = -1,
+ 		.to_dmesg	= dmesg,
+ 		.check_wx	= checkwx,
+-		.seq		= m
++		.seq		= m,
++		.mm		= mm,
+ 	};
  
- static void effective_prot_pte(struct ptdump_state *st, pte_t pte)
- {
--	effective_prot(st, 4, pte_val(pte));
-+	effective_prot(st, PGTABLE_LEVEL_PTE, pte_val(pte));
+ 	ptdump_walk_pgd(&st.ptdump, mm, pgd);
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index abe14728d280f..c64a7e8505b69 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -393,6 +393,22 @@ static inline void lazy_mmu_mode_pause(void) {}
+ static inline void lazy_mmu_mode_resume(void) {}
+ #endif
+ 
++/*
++ * On some architectures it depends on the mm if the p4d/pud or pmd
++ * layer of the page table hierarchy is folded or not.
++ */
++#ifndef mm_p4d_folded
++#define mm_p4d_folded(mm)	__is_defined(__PAGETABLE_P4D_FOLDED)
++#endif
++
++#ifndef mm_pud_folded
++#define mm_pud_folded(mm)	__is_defined(__PAGETABLE_PUD_FOLDED)
++#endif
++
++#ifndef mm_pmd_folded
++#define mm_pmd_folded(mm)	__is_defined(__PAGETABLE_PMD_FOLDED)
++#endif
++
+ #ifndef pte_batch_hint
+ /**
+  * pte_batch_hint - Number of pages that can be added to batch without scanning.
+@@ -2337,6 +2353,36 @@ static inline const char *pgtable_level_to_str(enum pgtable_level level)
+ 	}
  }
  
- static void effective_prot_pmd(struct ptdump_state *st, pmd_t pmd)
- {
--	effective_prot(st, 3, pmd_val(pmd));
-+	effective_prot(st, PGTABLE_LEVEL_PMD, pmd_val(pmd));
- }
++#ifdef CONFIG_MMU
++/**
++ * mm_first_pgtable_level - return the first non-folded page-table level
++ * @mm: The mm structure.
++ *
++ * With runtime- or compile-time folded page tables, page-table walkers
++ * effectively skip the folded top-level page tables, treating them as
++ * always-present entries pointing to the next lower-level page table.
++ *
++ * Return the first page-table level in @mm that is not folded.
++ *
++ * Return: the first non-folded page-table level.
++ */
++static inline enum pgtable_level mm_first_pgtable_level(struct mm_struct *mm)
++{
++	/*
++	 * "PMD folded" actually means "PMD is folded into PUD", and
++	 * pud_present() etc. are hard-coded to look like present page table
++	 * levels, whereby pmd_present() etc. contain real logic.
++	 */
++	if (mm_pmd_folded(mm))
++		return PGTABLE_LEVEL_PMD;
++	if (mm_pud_folded(mm))
++		return PGTABLE_LEVEL_PUD;
++	if (mm_p4d_folded(mm))
++		return PGTABLE_LEVEL_P4D;
++	return PGTABLE_LEVEL_PGD;
++}
++#endif /* CONFIG_MMU */
++
+ void ptval_bytes_to_hex_str(char *buf, size_t buf_size, const void *entry, size_t entry_size);
  
- static void effective_prot_pud(struct ptdump_state *st, pud_t pud)
- {
--	effective_prot(st, 2, pud_val(pud));
-+	effective_prot(st, PGTABLE_LEVEL_PUD, pud_val(pud));
- }
+ #define ptval_to_str(buf, val)								\
+@@ -2373,21 +2419,6 @@ void ptval_bytes_to_hex_str(char *buf, size_t buf_size, const void *entry, size_
+ #ifndef has_transparent_pud_hugepage
+ #define has_transparent_pud_hugepage() IS_BUILTIN(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD)
+ #endif
+-/*
+- * On some architectures it depends on the mm if the p4d/pud or pmd
+- * layer of the page table hierarchy is folded or not.
+- */
+-#ifndef mm_p4d_folded
+-#define mm_p4d_folded(mm)	__is_defined(__PAGETABLE_P4D_FOLDED)
+-#endif
+-
+-#ifndef mm_pud_folded
+-#define mm_pud_folded(mm)	__is_defined(__PAGETABLE_PUD_FOLDED)
+-#endif
+-
+-#ifndef mm_pmd_folded
+-#define mm_pmd_folded(mm)	__is_defined(__PAGETABLE_PMD_FOLDED)
+-#endif
  
- static void effective_prot_p4d(struct ptdump_state *st, p4d_t p4d)
- {
--	effective_prot(st, 1, p4d_val(p4d));
-+	effective_prot(st, PGTABLE_LEVEL_P4D, p4d_val(p4d));
- }
- 
- static void effective_prot_pgd(struct ptdump_state *st, pgd_t pgd)
- {
--	effective_prot(st, 0, pgd_val(pgd));
-+	effective_prot(st, PGTABLE_LEVEL_PGD, pgd_val(pgd));
- }
- 
- 
+ #ifndef p4d_offset_lockless
+ #define p4d_offset_lockless(pgdp, pgd, address) p4d_offset(&(pgd), address)
 
 -- 
 2.43.0
