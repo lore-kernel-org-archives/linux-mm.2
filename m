@@ -1,89 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ED50606A32C
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CF48606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=LrjROdq1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3cGDdhqr
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JhTazfwQ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kGgTKb3L;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=balG3TCR;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=tWr6akCT
 Received: by kanga.kvack.org (Postfix)
-	id B58B16B05C5; Tue,  1 Dec 2026 09:35:39 -0500 (EST)
+	id D4DEE6B05D1; Tue,  1 Dec 2026 09:35:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B026D6B05BF; Tue,  1 Dec 2026 09:35:39 -0500 (EST)
+	id CFC646B05BF; Tue,  1 Dec 2026 09:35:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9C8626B05CD; Tue,  1 Dec 2026 09:35:39 -0500 (EST)
+	id AB2AC6B05C4; Tue,  1 Dec 2026 09:35:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6B11C6B05C4
+	by kanga.kvack.org (Postfix) with ESMTP id 6EEA96B05C5
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:35:39 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E6972140D9C
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B5F3E80EA4
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:35:38 +0000 (UTC)
-X-FDA: 85495662756.25.5B65373
+X-FDA: 85495662756.19.4F8ED34
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 8A0CA180003
+	by imf28.hostedemail.com (Postfix) with ESMTP id 7AEE0C000D
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:35:36 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=LrjROdq1;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=3cGDdhqr;
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=JhTazfwQ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=kGgTKb3L;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=balG3TCR;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=tWr6akCT;
 	dmarc=none;
-	spf=pass (imf16.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
+	spf=pass (imf28.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796135736;
-	b=enSW/8NOeFnvSOQTEaoZJsqhc3L7ecs5xSXei3j3k7z9/SKrsZSgFjzrY9CuOqBVzkdqYP
-	NrTuPZW/XLuDihVZn9Id2KlYKudFAAAp8gcxTsUtiFzyu6VpH1pBe3XB6nP7faAXpBjXhh
-	8wrJ668Bkuuy428ugvPKopEBPVWY1S8=
+	b=k5rIfQLSAR/zENpk7lL2tNU18Cx2P/Uk57KalaWQAwRfwyIbIWqV0/e6kh7AiLlwXQZWRz
+	F4+RqabeuWojULicfzI3ANiqPc0WKT15PZ1hGkfBgz0dF/spjjfJDAr0De50sFi1wJ3gGc
+	NW7dCc+mDAPCz9NEGeYq1F/diNZfD9I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796135736;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W98QQqP7ASgnzwPsxKXTW4CZYNgtBKy4qUee8d8Hib4=;
-	b=76+NmaYgLAI0pAh/Rhi7oTO1zPrqwbQGVwIGWKeCT1GlkPUeC0VqP1rlL30YL0f2c2H7AI
-	puSPbrdtCOvOzZ2jLzUR3GYnsKjqxjI9iMVVqsZ1PKpfQhQGv+7xqwt4TGxWEbShy0gMaQ
-	izfXtNT9N+4lR6TypllsYB7eU6Bx258=
+	 in-reply-to:references:dkim-signature;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=r2xXBtUoNqvaKWA5wmckeYOhFvCZjxb4n1ZzJJVKkXTZ1XOutBet33bcRwSBtq8qoeUywq
+	gLKSb7gAS4hfEr3n48NhuzTCNfzgxeVu2v/U/A+/YngyEttLc0B2OxqBq8aS8lgyJnFH0Y
+	oIe3vNKJuQR3g+XkxsZPF5jqq3kMoBw=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=LrjROdq1;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=3cGDdhqr;
+	imf28.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=JhTazfwQ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=kGgTKb3L;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=balG3TCR;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=tWr6akCT;
 	dmarc=none;
-	spf=pass (imf16.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	spf=pass (imf28.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3FC27222AB;
-	Tue,  1 Dec 2026 14:35:34 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id A63FA222AA;
+	Tue,  1 Dec 2026 14:35:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
 	t=1796135734; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=W98QQqP7ASgnzwPsxKXTW4CZYNgtBKy4qUee8d8Hib4=;
-	b=LrjROdq1BI9D/+RX3SLQHQrQUArqkiL7u6R40i0lngAXVT97YNR6EeV84HxJi5mEuVhsOz
-	gVmooP9TO9X6faukPGS54vUrRUJ6n7CljpDs19acBXHf4ToR7A2Z/ABvsuxjV4zaj4jhRZ
-	S+8tK0bySF4Xq17M/U5NaiOJmD2tVeA=
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=JhTazfwQs0mK1T+k8BhEItHMVbSBs/gMmXLmYhLM2tVqSaBEMsoRv+FRBxNNITvfaN3N5b
+	dKztX4UgkaJ3kIl9XTvC1TNDBB/POM2+eNSLp7bJrtoJSmsKvUbwU7giChdS5ZIWkZzU8d
+	JQ7aTaa3WZTUSQ6dmZPnnYQr0cZlDfo=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
 	s=susede2_ed25519; t=1796135734;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=W98QQqP7ASgnzwPsxKXTW4CZYNgtBKy4qUee8d8Hib4=;
-	b=3cGDdhqrkknGXMj+okui4BWf/ABkZnMeYM9XpjWyMam2t9NzmRPX/AoNvmskSTBU/Acs4Y
-	/jcnImTQD2JJflBw==
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=kGgTKb3L96B4GQfqCWDG7ix/h5AYm9aPfBLGssi5eFYck8uvyqJlFY23otnkb/zAVyschl
+	mW5xzJ+APaHtnXCA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796135733; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=balG3TCR0NeIzW8foDWqYl4eQnbW8kCX7rhpQ+bYOkWesNcG0pYYd4RQ4xvIT7uZUV9hA4
+	EohVTIik8aZKAH0zslyS/ooFcyNbyohyjqjXVlkBRyCC4jeTJ8zI4FuE7sE28RSOPvftjS
+	Mpymxq/jFlElOvnVOvfW1Wq7SDL8srA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796135733;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=tWr6akCTpVvWUZza8z0DuvzSERstl4MiX53oQ5h+eaEM9EOHesi0O7VFKzC7fDhmCwHKFZ
+	USoEER5/pbO0OnAA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C1463136AF;
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 72EDC134E9;
 	Tue,  1 Dec 2026 14:35:33 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 4C6gKDXbDmv4VAAAD6G6ig
+	id nVMEFDXbDmvxVAAAD6G6ig
 	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:35:33 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 12CE751541; Tue, 01 Dec 2026 15:35:33 +0100 (CET)
+	id 0375C5153B; Tue, 01 Dec 2026 15:35:32 +0100 (CET)
 From: Jan Kara <jack@suse.cz>
 To: Christian Brauner <brauner@kernel.org>
 Cc: <linux-fsdevel@vger.kernel.org>,
@@ -92,35 +108,29 @@ Cc: <linux-fsdevel@vger.kernel.org>,
 	Mikhail Rudenko <xyzzy@yandex-team.ru>,
 	Andreas Gruenbacher <agruenba@redhat.com>,
 	Jan Kara <jack@suse.cz>
-Subject: [PATCH v5 3/8] fs: Avoid inode dirtying on last iput
-Date: Tue,  1 Dec 2026 15:35:05 +0100
-Message-ID: <20261201143522.483168-11-jack@suse.cz>
+Subject: [PATCH v5 0/8] fs: Deferred inode reclaim
+Date: Tue,  1 Dec 2026 15:35:02 +0100
+Message-ID: <20261201105733.18997-1-jack@suse.cz>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201105733.18997-1-jack@suse.cz>
-References: <20261201105733.18997-1-jack@suse.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5938; i=jack@suse.cz; h=from:subject; bh=b5ATDAUL2DnMt4mVA79E341Vv9j2YUj4n5ZffHTQins=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrDtss/+K6KpvxQIIVJ9qJc3qjyihZU1ib1Kx6t tEat+2JIOGJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCaw7bLAAKCRCcnaoHP2RA 2YW7B/43oFez1MrCviGjLgo+FVrpjLU3yz2EdbqojIMcNuSJLuCp1Bw7xFJDmmtFjr1M1Tc9pOO s7Jq/mqSQc7SvK5xWIAbS2ARsyrJnXTornbdFoWnAeUsnYHdnal8UsQzlbXuD5+ra31dPbU0Yqd hNpHSJk6FbWStxWHNcU8tacqJxwZa8rvgwkq0Vsv3LQH3+J7m09LNkxbMxNepZzJiHABkVYgKdx jMRcCVCJ22rT0cnIeQOLih+JHjdmhi2qge469hytOS18WUyYkikTVDODX31ujGOh8pvWgAaOWyV q4E19sOZvCgVU26URFictcvBpZ0yocoOuSI683LCFiTlaKVk
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5107; i=jack@suse.cz; h=from:subject:message-id; bh=ltb0X/POX2cFR6pjjUJklFMr3awvObJ8EDusmL7AOSQ=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrDtsWFsRRGT1ni8GNVghC8I32Q6bky8MoAvtoA Hbb/SDeLlqJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCaw7bFgAKCRCcnaoHP2RA 2W9kCACF/a1ShhC//tibnUDe4aHvA1YKOFTdUQ/PUveL8d/4oqcbAReg3/Drr1J4KGFOv78pa9T W2DtQennNv38iiaZfuQdV46jxK+iZzP0qxoAREcqKwSOPQxiVTuyCOSSChV4JI/zPNstYt4JK91 FH4SM0DGyGF9HBWraqKZ0Gmx7rCZ/Ph/75InNbBJgNkJwRsfa0+/613rshVmUALyOn9ppLas6Jl 2JAnnfTy2uflWjr4G3GxTKAp71RQrHgaMxudCK0OycFhL8URpJQpntBUrlKxP3ep7PPq7z77+e3 ipPBA49NoHcogeDctuEnD4ozT5SIriuii02iDbdGNw0zsuzT
 X-Developer-Key: i=jack@suse.cz; a=openpgp; fpr=93C6099A142276A28BBE35D815BC833443038D8C
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -4.00
+X-Spam-Score: -11.80
 X-Spam-Level: 
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
-X-Stat-Signature: ypio68fc4xtssmgxnaz9taqgofy944yj
-X-Rspamd-Queue-Id: 8A0CA180003
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: wu34mewxbrdc5yu9heh63nhfejhe4nc3
 X-Rspam-User:
-X-HE-Tag: 1796135736-290763
-X-HE-Meta: U2FsdGVkX19vxpvbnV3SCHqp6iBi4CN/1feQ4I2cLCQW3MMTC6jHKUFhO2oVxCG23E2hd5TbJN1RX1BzHwPhQ+vGvWAd1Y6UE/1mn4B3M76FRUAtNpU2HhVnyqqDZ6FFfbvHWn0EsdivZou/aV7KQYNFO9eg6WlIbyEGPE8CunlJg2vqSTBvOcPqvNWHjnk7Iw+NIgr6nA4fY2DmNL5SsD4JLhu0uQt23l2HtVogJFSEJfbTGECJ4F7AVax04Y5K4kUhOc2Qk4pFv8VcoZvWykTDBeidAK0mhkOcL01lr1mUsSDHG4UmJ9JqaOhlepcQs7qISmKVe7RIZB8cGdcYz7hYFjI3RmeM4PEPC+H5gZYMSC8WPrRVbHQRcwavrHfYBImvy5CwY7GQW3X1HMHyvO74vzLzfAiIueK6en7TRmxKM0jRcC/AZz5ko6PqwoObvXwCys/T+zpKfK5NuS56IH7McqjKvnfZGqXnTSh89urJ+A9DyY3zbivEF+fmiy3BnzjngZsTicjzt0ibT80San1wtYlefUgOQN395EbOX3SSLXMPb9Yy4EIOKwu05TxoyFwSaR0ng/TJ3oFqG0M/nhBqaz8bXARghjOZJGv7FZ6b+capmgA3V4szdlx4PE66qk/WyYF2Wc+aigcJWqozYgRlFQ/0KNmE/459mor+5TkT34Mbi2VpxCCFXgbFJNPyOJ+Q893CyQM1kcQmvyCYmo7w2YJmv7x7B8FPqIBOmVrLHhpetOQzUjhxnTC1stMSEWzsBrSLB24x0nilpeFqKz4muwYpF4mVLOuqV/9yhL7IwxgmCUa33jz31IZ44AgP5HYzH5tUPHrF7q9JAagU0RGTcXkK59Ie4bQCdtyf9U9N4qN+/YKwzzyYmY7METF5kDSIwLeii7lP3orBjzomyPeMgh40PHYpZOcZxvPWLMBJMndyzbgwkvTYbTZaJkEAtLVSJFgOP3dQJAePTcW
- VqPIIzkY
- 9lk7VyUKU77mm5/k0ZbntXOEAIl1WrSgemZW0j0ALEPZR4ASpcDoSbz1C0ORxxui77nad8dH9AXbNos1D3FqUTOSVrFF1n+qd3gaZ7maG8nruCpTj+J7rowmELjI5b2i+RvEx0qcevLNjsKZ4Paoi4DmFvFwW1fdzedXNf1ejl9P2eSIdXjGQfVwReEK3q8Y3PRhFuBVgJgZ7qOjX0/oNoUBUETulrSDplHGTo9BtTS7QrCngGtG5LcBlc4NJEKz/3pf2XbIJNd08lpYTVUrDfhxjauz1HTapLAcekg29jXsg65zBZjDWNUviNK/pPa2lF7xCMpiADfVMW4eiI8bfq+BNyId0DrBH4dYv
+X-Rspamd-Queue-Id: 7AEE0C000D
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796135736-458501
+X-HE-Meta: U2FsdGVkX19a2Wwq5R3hIyCTod021hNb2HgH4RFgdaVYJ8Fv5AVAJ4ZdL4MyhFoaGwXggtOv8dXnq2Q4Z/TjX4eLsHEE+s1yFfenWcmAygJUnazlpekQSoQd764T5VYlnKQs655/FnUO68ZdnsYKnE4ovUufL2rLMsQmIjnRUtP+DM6we1HhUA1cvNAK4/tHSz/NCSsPo/WETnDjxI6UufPpShF6xo44PD6MrpYltr6RLvDfS4KxDnGgzm93EaFUoKOuzbLG9LfNxh+GTrgvjTIaHKrCWkbESM3dblVjUCbvYltRAoi+aNc/rB3Yaq21dsB5JHUEp3g9XF/jR1eDavEDopmFQ3ejD9+0c7s8IyOFZNkavXY5zAUFknogDQS7To03PmRSfBFXBVDJJI86cm/abNV5mC5p+mKLLPDDldb4m6Ji2DtnDoTML1e2bGxRlHP2BA4a/EpVPCDVdZj7swwMweDmvMx0JYqITC+DU0kaX/fZmh3uQ3Qu25syoNoe0M2maaTbGqIzvjPPpkOhnGWG1e++M0FGj0HFBNt60ONh2EyZtdwjW/oLdYJ3g4s9xmJFuvwNjdjezHCXtJIxKRD8MzWD8xgKAPU2iOV/VtjW+izBwtIiUsLbZQDSxtm6jG8TslAm4P9qDnOAKtb8uzsmNaA+vSLhC+kEZ+0Lvvv8/GrcT12dF8Oo8J85p1iBHqBsfdVn7NsxuFEJopXD6sv9aqgi53gXhFwedM2mZFpWEmrhXpPLk5oEKpxE87LJX/jHOLkgOqZRC+mjuCYr7ZcNXXvVc/IE2bP4m0y0Niu0mqGq0n16j5DXNfbm1Eu4lahwldM/lPTkk2/MM4idLvZ9Qbdufq7YeNQXWx3Q8TGIfin8Mc6+zNrim0JCAh9xNUV5TPghH9hmTBnq++2vxnMcnU4Bf+CgtgKxj02Hp3fXfPyMiujB2lZsISHgG7GIkkCOodZLJn1X3MzYJhR
+ u92UfLMo
+ aJxivLfsSUKJKvKzOYw+5e7mxqOOTLsMyRv7WuuJbb5OLac0MQCMHYmRz+8DoN/B/SB0VKpyTibzLOJnTHvnOkphtyGQ6xJGz+jOnWz9v6kb1eKiAy/LDUymZJxqv//+fbZai9kDV0KJpGIUP/tL84lZKIFy5xf2EB76e/GEznUMi1Dq+mwn2erYHnHV9hmnN+5vEf6rwN35WFXnpVBx0QUuOv1m40RKLwJA/dotwwlzeoDeeVxIRrtnshqBopiTOcrSPv+tXaUJmLiDuxWuW8cf7XHoGMg2migS41OeBuOMECIc71t+JmwiYAwOoTzJlz8XGv2p+3deAProFiHqwpPtAJR9MLNzsAqePQM4a9rblWAGwYxwWfuFuNg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,185 +139,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When inode has dirtied timestamps, we currently call sync_lazytime() on
-last iput. This is done because inode with any dirty bit set is not
-inserted into LRU and dirty timestamps expire only after many (12 by
-default) hours so these inodes would be sitting outside of LRU aging for
-a really long time. However this can result in doing IO and consequently
-GFP_NOFAIL allocations from dentry reclaim making MM complain. Sample
-trace for ext4 is:
+Hello,
 
-prune_dcache_sb
-shrink_dentry_list
-__dentry_kill
-iput
-sync_lazytime
-__mark_inode_dirty
-ext4_dirty_inode
-__ext4_mark_inode_dirty
-ext4_reserve_inode_write
-ext4_get_inode_loc
-bdev_getblk
-__filemap_get_folio_mpol
+here is the fifth revision of my patches implementing deferred inode reclaim
+to deal with MM warnings due to GFP_NOFAIL allocations from reclaim paths. This
+happens because to reclaim some inodes, filesystems have to do IO including
+complex operations using journalling and forward progress of these depends on
+successful memory allocations (which is impossible to guarantee from reclaim
+context).
 
-Avoid this dirtying on last iput by reshuffling unused inodes to the
-beginning of b_dirty_time list and clobbering dirtied_time_when instead
-so that they get written during next periodic writeback.
+There is one notable change since v4 - I've dropped the patch implementing
+protection of deferred inode reclaim from filesystem freezing. The reasons for
+that are:
 
-Signed-off-by: Jan Kara <jack@suse.cz>
----
- fs/fs-writeback.c | 68 ++++++++++++++++++++++++++++++++++++++++++++---
- fs/inode.c        | 15 +++++------
- fs/internal.h     |  1 +
- 3 files changed, 72 insertions(+), 12 deletions(-)
+1) Inode reclaim can hang on frozen fs now the same way as with deferred inode
+reclaim. So far nobody complained about kswapd being blocked like that and
+blocking deferred inode reclaim worker is going to have even lower impact on
+the system. So this apparently isn't a practical problem today.
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index ec65ec6e48e7..44f68a8c146f 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -1541,6 +1541,24 @@ void sb_clear_inode_writeback(struct inode *inode)
- 	}
- }
- 
-+static void inode_add_dirtytime_head(struct inode *inode,
-+				      struct bdi_writeback *wb)
-+{
-+	unsigned long new_time;
-+
-+	new_time = jiffies - dirtytime_expire_interval * HZ;
-+	if (!list_empty(&wb->b_dirty_time)) {
-+		struct inode *first = wb_inode(wb->b_dirty_time.prev);
-+		unsigned long first_time = READ_ONCE(first->dirtied_time_when);
-+
-+		if (time_before(first_time, new_time))
-+			new_time = first_time;
-+	}
-+	inode->dirtied_when = new_time;
-+	inode->dirtied_time_when = new_time;
-+	list_move_tail(&inode->i_io_list, &wb->b_dirty_time);
-+}
-+
- static void move_to_dirtytime_locked(struct inode *inode,
- 				     struct bdi_writeback *wb)
- {
-@@ -1854,8 +1872,7 @@ static void requeue_inode(struct inode *inode, struct bdi_writeback *wb,
- 		 */
- 		redirty_tail_locked(inode, wb);
- 	} else if (inode_state_read(inode) & I_DIRTY_TIME) {
--		inode->dirtied_when = jiffies;
--		inode_io_list_move_locked(inode, wb, &wb->b_dirty_time);
-+		move_to_dirtytime_locked(inode, wb);
- 		inode_state_clear(inode, I_SYNC_QUEUED);
- 	} else {
- 		/* The inode is clean. Remove from writeback lists. */
-@@ -2096,8 +2113,7 @@ static int writeback_single_inode(struct inode *inode,
- 			inode_cgwb_move_to_attached(inode, wb);
- 		else if (!(istate & I_SYNC_QUEUED) && !(istate & I_DIRTY)) {
- 			WARN_ON_ONCE(!(istate & I_DIRTY_TIME));
--			inode->dirtied_when = jiffies;
--			inode_io_list_move_locked(inode, wb, &wb->b_dirty_time);
-+			move_to_dirtytime_locked(inode, wb);
- 		}
- 	}
- 
-@@ -2986,6 +3002,50 @@ void __mark_inode_dirty(struct inode *inode, int flags)
- }
- EXPORT_SYMBOL(__mark_inode_dirty);
- 
-+/*
-+ * If inode has dirty timestamps to write out, make sure flush worker writes
-+ * them out during its next periodic writeback writeout.
-+ */
-+void queue_dirtytime_writeback(struct inode *inode)
-+{
-+	struct bdi_writeback *wb;
-+	unsigned int i_state;
-+
-+	lockdep_assert_held(&inode->i_lock);
-+
-+	wb = locked_inode_to_wb_and_lock_list(inode);
-+	spin_lock(&inode->i_lock);
-+	i_state = inode_state_read(inode);
-+	/* Written back while we dropped i_lock? */
-+	if (!(i_state & I_DIRTY_TIME))
-+		goto out_wb_lock;
-+
-+	/*
-+	 * If the inode is dirty, next writeback will come soon so we don't
-+	 * need to do anything. If it is under writeback, we cannot touch dirty
-+	 * lists now so we handle moving the inode after writeback is complete.
-+	 */
-+	if (i_state & (I_SYNC_QUEUED | I_SYNC | I_DIRTY)) {
-+		/*
-+		 * Clobber dirtied_time_when so that timestamps get synced on
-+		 * next inode writeback.
-+		 */
-+		inode->dirtied_time_when = jiffies -
-+						dirtytime_expire_interval * HZ;
-+		goto out_wb_lock;
-+	}
-+
-+	/*
-+	 * Move inode to the beginning of dirty queue so that it gets written
-+	 * out during the next periodic writeback.
-+	 */
-+	inode_add_dirtytime_head(inode, wb);
-+	/* Wake up flush worker to ensure timely flush of the inode */
-+	wb_wakeup_delayed(wb);
-+out_wb_lock:
-+	spin_unlock(&wb->list_lock);
-+}
-+
- /*
-  * The @s_sync_lock is used to serialise concurrent sync operations
-  * to avoid lock contention problems with concurrent wait_sb_inodes() calls.
-diff --git a/fs/inode.c b/fs/inode.c
-index bf9403c32188..a9f757fba23b 100644
---- a/fs/inode.c
-+++ b/fs/inode.c
-@@ -2051,7 +2051,6 @@ void iput(struct inode *inode)
- 	if (unlikely(!inode))
- 		return;
- 
--retry:
- 	lockdep_assert_not_held(&inode->i_lock);
- 	VFS_BUG_ON_INODE(inode_state_read_once(inode) & (I_FREEING | I_CLEAR), inode);
- 	/*
-@@ -2064,14 +2063,14 @@ void iput(struct inode *inode)
- 	if (atomic_add_unless(&inode->i_count, -1, 1))
- 		return;
- 
--	if (inode->i_nlink && sync_lazytime(inode))
--		goto retry;
--
- 	spin_lock(&inode->i_lock);
--	if (unlikely((inode_state_read(inode) & I_DIRTY_TIME) && inode->i_nlink)) {
--		spin_unlock(&inode->i_lock);
--		goto retry;
--	}
-+	/*
-+	 * If inode has timestamp updates pending, queue flushing them now as
-+	 * otherwise the dirtiness could be preventing the inode from entering
-+	 * LRU for hours.
-+	 */
-+	if (inode->i_nlink && inode_state_read(inode) & I_DIRTY_TIME)
-+		queue_dirtytime_writeback(inode);
- 
- 	if (!atomic_dec_and_test(&inode->i_count)) {
- 		spin_unlock(&inode->i_lock);
-diff --git a/fs/internal.h b/fs/internal.h
-index 9580afef293e..855a80f4b879 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -222,6 +222,7 @@ bool in_group_or_capable(const struct mnt_idmap *idmap,
-  */
- long get_nr_dirty_inodes(void);
- bool sync_lazytime(struct inode *inode);
-+void queue_dirtytime_writeback(struct inode *inode);
- 
- /*
-  * dcache.c
--- 
-2.53.0
+2) Such blocking of inode eviction on frozen fs is rare (the only scenario I'm
+aware of is overlayfs dropping last reference of unlinked inode on lower
+fs from its ->evict method).
 
+3) Protecting inode deferred inode reclaim from freezing (and blocking on
+frozen fs) would introduce much more visible stalls in reclaim on frozen fs
+with possible (userspace) deadlocks when somebody wants to read inode under
+reclaim back into memory.
+
+The patches have survived full fstests run on ext4 when marking all loaded ext4
+inodes for deferred reclaim to stress the deferred reclaim paths. I have also
+tested (when marking all inodes for deferred reclaim) the patches by creating a
+memcg with 128m memory limit and then scanning from 10 processes 1m inodes in
+total which heavily exercises deferred inode reclaim paths. This also verified
+efficiency of throttling of marking of inodes for deferred reclaim. Basically
+we cannot guarantee any particular limit on the number of inodes queued for
+deferred reclaim as that is bound only by their number in memory and memory
+pressure. But as the number of queued inodes grows, the tasks creating them get
+slowed down so eventually some equilibrium is hit. In my VM this was at ~10k
+inodes (only slightly above the 8k limit when throttling kicks in) but this all
+very much depends on the reclaim pressure, speed of deferred reclaim etc. so I
+don't think this is some representative number.
+
+The first patch is a pure fix for a problem I've hit when running fstests, the
+second patch fixes queueing of inodes with only timestamps dirty into writeback
+lists. The third patch deals with lazy timestamp updates which I've decided to
+handle better directly inside the writeback infrastructure instead of deferring
+reclaim. The remaining patches implement the inode reclaim deferal. Ext4 use of
+deferred inode reclaim is there mostly as a demonstration. Other filesystems
+need to determine which inodes need deferred reclaim and mark them as such
+which generally requires good internal knowledge of the filesystem. I'm hoping
+that once the infrastructure is there, fs developers prompted by MM warnings
+will start using it :). I know for a fact that besides ext4 e.g. gfs2 wants to
+use this infrastructure.
+
+								Honza
+
+Changes since v4:
+* Fix whitespace damage
+* Avoid pointless schedule on 0 delays in throttle_inode_deferred_reclaim()
+* Added fix for redirty_tail_locked() and process_inode_switch_wbs() to move
+  inode to b_dirty_time list of only timestamps are dirty
+* Waking of workes now takes into account total number of queued inodes, not
+  just the immedialy queued batch so that more workers are woken up for a
+  storm of single-inode additions.
+* Removed freeze protection of reclaim workers
+
+Changes since v3:
+* Improve logic to expedite writeback of I_DIRTY_TIME inodes to handle also
+  the case when inode is dirty or under writeback
+* Defer reclaim of I_METADATA_WRITEBACK inodes
+* Handle kernel workers when throttling deferred inode reclaim
+* Fix memory leak in throttling code
+* Fix synchronization between superblock teardown and deferred inode reclaim
+* Fix synchronization between superblock freezing and deferred inode reclaim
+
+Changes since v2:
+* Some cleanups and simplifications from Andreas Grunbacher
+* Fixed couple of bugs pointed out by Sashiko
+* Added support for auto-deferring eviction from iput() when inode has 0 link
+  count and we are in reclaim path
+* Added protection of deferred reclaim from filesystem freezing
+* Throttling now doesn't happen directly in mark_inode_reclaim_deferred() but
+  on exit to userspace
+
+Changes since v1:
+* Multiple workers to reclaim deferred inodes, related to that I've
+  moved lists of deferred inodes from per-sb to global ones
+* Added missed lazytime sync fix
+
+Previous versions:
+Link: http://lore.kernel.org/r/20260429174850.18223-1-jack@suse.cz # v1
+Link: http://lore.kernel.org/r/20260911081309.14137-1-jack@suse.cz # v2
+Link: http://lore.kernel.org/r/20261009133253.20102-1-jack@suse.cz # v3
+Link: http://lore.kernel.org/r/20261124113450.3451-1-jack@suse.cz # v4
+Link: http://lore.kernel.org/r/20261201105048.19293-1-jack@suse.cz # v4
 
