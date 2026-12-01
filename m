@@ -1,72 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 658A8606A334
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C0FE606A33B
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/CUPp0O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es1lMjsx
 Received: by kanga.kvack.org (Postfix)
-	id 7F5AE6B00EF; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
+	id 70B566B05B2; Tue,  1 Dec 2026 04:58:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7CC426B05B1; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
+	id 6E2E06B05B5; Tue,  1 Dec 2026 04:58:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E2746B05B2; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
+	id 5F9006B05B6; Tue,  1 Dec 2026 04:58:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 3DAB36B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D13B140DE0
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:15 +0000 (UTC)
-X-FDA: 85494963750.29.80E8CC6
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2A02F6B05B2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:58:37 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8FF83C0E0B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:36 +0000 (UTC)
+X-FDA: 85494964632.20.534F38C
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 06D32A000A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:13 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/CUPp0O";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf12.hostedemail.com (Postfix) with ESMTP id C807640004
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:34 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Es1lMjsx;
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119094;
-	b=yB568i5G7C9X1EnHFSpBTsLprigi2ijH5FBz964nc5kKpzh7ZjlQEQLYWBxk4wlnDljIgf
-	oDkUbOrfXfhVr0QXREnSljMNr28zdJ3Sj9hiWmw3RqV8W2K55xTp3RKyabSlIp5FWlxcGh
-	NRjIkAfVOlD8fe2EFDdP3/2lLRXDm4k=
+	t=1796119115;
+	b=EocYd80t3oRgh819w05/+venzMKKwRjkzS437ASjw4+BYv+fWwAQNe/MGu/LL9l0ULIcpJ
+	SKH2VOSHupHCqwApKfctYs3EGltHjT+GCJeEcHG9PfH2b9JsXANLOkCyVkfZm+rYskzWuu
+	cObq1sjdSdUDJN7gB23hN+c/cQNMGRs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119094;
+	s=arc-20220608; t=1796119115;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
-	b=WCwEnO6svdAY1AaVUKPSSda+50LLdsHdHvuoCLfmmIEGCMXxpAHYU1y+sXynEPLoX1kUJT
-	PM86iNSQoMuSWqb26ecdqWGy+BYj0Y2XyuEcPnZWp5ZBe7FHRrSV2yDYgMcXoZJxzlfSu8
-	GDMVNhG25XYm3Sf+eqtRmLo7Nhvkecg=
+	bh=ql50RBrJYfUADfL403lvRqWXqaF4aTq4yhP4ovo9lVc=;
+	b=3IDoxMTdEv03DFg1mHReqg1bTCjI6d3VCAReni6Q37L+u7MJzLqo1V2XeNmzvIDFrD2Y0b
+	56LE97P6Nxr8LQ/ctEmxVcZ0wR01Fz3cUVQLDHHwnNgCYDTFGbwc8OLuH6Hi9ueUX7Nx5D
+	RY0AStG14Lr/vAqtGwjWjIkNdDBaVA8=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/CUPp0O";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Es1lMjsx;
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 27EA940E46;
-	Tue,  1 Dec 2026 09:58:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 961DC1F0089B;
-	Tue,  1 Dec 2026 09:57:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0B05C4027C;
+	Tue,  1 Dec 2026 09:58:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE441F008A0;
+	Tue,  1 Dec 2026 09:58:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119093;
-	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
+	s=k20260515; t=1796119113;
+	bh=ql50RBrJYfUADfL403lvRqWXqaF4aTq4yhP4ovo9lVc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c/CUPp0OQR4ybga19fykdk6Og0zp191Jm9ztVXHKUQHEE+ICOJGi/gScCC2+/q/3s
-	 l3/jvH6OqCM/cscgNXOND4t64gwRA0c6eoFEE3qxvJuffvfGUb35rc2ZWAEPDJzSh1
-	 BSxkBnsbRpD6x2qG3T0Fiy12QlBnqhcV65qXO4wQ8ddtwiCMe/SkplgbdfhtmIRDqT
-	 dKiLu3uqcIzt7k9GclBsisxEKTLVjHolHtwjkCtD4iFZs6mIx4CCdiUy5psJIWqOum
-	 lc9VeefGJajitd6z0URhAS7rmUx7I23wjTKImdyPGnCQrgElXi+mgCjov93BM6jxQm
-	 btt7WDR+t7CQw==
-Message-ID: <32f27504-ca63-40e9-904c-1e4bec292184@kernel.org>
-Date: Tue, 1 Dec 2026 10:57:53 +0100
+	b=Es1lMjsxjXYnBcZyDXgmoG8+gRQ3Eq8d8MUoX9ZonnkwMEh9JXVC6FE11s54/fY4/
+	 9sf/ILGaWPi8N2gHIEeEKw6tKIc9elZgI5SGqgaaR9nSBEJCNrUwabZcROpe+Wz4UF
+	 MIh6UPMFVtAI+VvPr5NhUyzMYKXykoI8uK4Bhkwa1Xp7+MgA2Nmc89ycUQ5rcGkRab
+	 HqgrRI1RFz7hIdnFspv1+xusT+qQ8GpLFBquOw0H7kGZ4mgCPOat6MaLPA3Rqu0ZLL
+	 HWT6SLGWfmonBwyFVYU54QMruvrIcKE7LjClXrKnqPqLAfaXbm16Fp3WaLQErc+NUc
+	 oVn1AFxQgGhoQ==
+Message-ID: <d6d77008-f87e-49d8-958d-5993005319a9@kernel.org>
+Date: Tue, 1 Dec 2026 10:58:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/11] mm: switch to runtime nodemask length
+Subject: Re: [PATCH 06/11] MIPS: IP27: switch nmi_dump to runtime nodemask
+ length
 To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
  Rasmus Villemoes <linux@rasmusvillemoes.dk>,
@@ -95,7 +96,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-6-ynorov@nvidia.com>
+ <20261127230128.111933-7-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -142,21 +143,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-6-ynorov@nvidia.com>
+In-Reply-To: <20261127230128.111933-7-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: mzuskoigqd1fdo3jb4z1ak8oh5g81kb7
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: C807640004
 X-Rspam-User:
-X-Rspamd-Queue-Id: 06D32A000A
-X-Rspamd-Server: rspam12
+X-Stat-Signature: d9gqwx9o7zh9xpte3scqhrd8x5bhzf7q
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796119093-534815
-X-HE-Meta: U2FsdGVkX19BOUoOXUVcU7KnX5MqRYf5/XXX9auHs3yMXlRixHpNejNXwbuuWQnN4SsIgwOF0uCVVO/KyDGCDZ1xHA1r+UPut7kUrUbdajIkzL61apzvsillBsCfQCLhcMxIoaUpNJ6Izqm7Q8Y/MVMjsa4v0RlUDv44Rnw8koKYbXi4eJFByhUlG3wAz9FNUAWrpFQJAfLTCOGKH7tVE6lQQoyPASvBYo8ZFzxrBEClNx+xguV+x3Gvrwybq1UGbMgCHCOTDHHAb/3icP+NjEpYXYl3yeikOQGmeTYyTL/bN6R98TMTw3Om1WeE6Yl/e5n2C6OvnZXWcLCCDC7qRKNqk+jutyxWLqSeeUr7KnmB800dFnWCsxadCj1u081lr6dQdBEIJ0IWI9GkOaGXpaGuLhYms9uRs26LziKQ3i4S+7YIE2ag/us6Ph6fOBlNIcOjJoXXMGczO9bEl/jeh2ObBsMNJiRACGImaLjfQhaiwt1sbe+ShF1qS05fgtLn27rzXFFE/jDR052UVJt1Km3o6yuKOw/IR9gOLnD1WzOIVuoPR/X2R1EZ2jtSvWH8I/PqQX7PHyhPdW6hHcO8r2ZfyOwKlQ33GSYRbO3om4YHnq+i2EyCr9JqRaYNxW/DwS4JMHbMjtgxRCd0dPyAFhdlItmcqF62y72KiDA7/A2pOnaC8/IbRy2WJr/Z1UBY2iUkA9QVbp862PUocvJYyVoI6u9YqqYpnpn3lSSmEZTypKnvDsvsEJ6gJvPqPgkrKzgjWTDyfMffhFZA0rWF0PAgYmyqCSNLiWAuXa4/3Cvwqcxf/kMUyAJyHaiviJe6jxLILTvHzxVD3e3UrT3PQ98vZ9eO9jxOPuFIZqgLlrOjlvlHCBXUzxbEO0QL9BpLwrjOA8K5shMXlSIKAoZ5RHiMYaarfAw1bDE93nYNCl7J3x1s5MGaOkcqx2uAQrObH9lg42oMX0em/pkKG5N
- +6lbDO2t
- aPQtoZM9MovmM1Vl4HTz8D7NUYOPJ0Vr3RBR8EGvzekYDoUAeQgAlCl+ugoivkYwc5Xm81kBzb6Df6aR1F4Y1966Hk5IISCMSgPUK8OEh9MrG1rmEumBcadJ73MVMU8GTBdlyU/TtTegmpT8s+OH1BO37jHJ0UhhZ7ay2bV+WA8jRY2AnAdoFHatvi5rtmcy7AzIg9hfB4+go7tEz0FQsKZ5a0BGgzpzJDepy32jqtGRq5odxKi5A5rm82Nri2wuLzEBene5B1J8F3FwFtgEzBf3LtCcRtCclfsf8R/xN4IAgFLoe8LLrYoYfa9Z/xXQ8H58J2O46c+qR3j67z19hQaXeM0j50wf+S36px8h9vDe12/a3MaXhiQCrDZvQe0Td2wTqJTy1nqTJKEe/yzNJpt/tRzMeWFcjVeg63VFqJRXwSt+Sw0ObVfcp0JpE0tmIQesCLOdBAamQrvRsrZ0wv8lr7LcNbBvaAddQRyvn6vFTNgfvJ8+0whl5dXrkhaXrU5hEBjh+yWXL0rmfoQ/Wg9NCFPJysk39x81weBu9teoxYVlvXR5FHDwGv3Jv12xdvstrAJjs5y7ZReTm+LlFW+7JbGQhyd5PCIYgIGg0iETwt3KuWO7tlctIhcOi+zcCzVHnLlxxf7H0pDd+lGv8Tl4wow==
+X-HE-Tag: 1796119114-7421
+X-HE-Meta: U2FsdGVkX19GOy12IvQbln/3J956HeYo9QP2MVfyJK5unSevGphNFBUG5YhGbr5BqaAirfEzhRWQFEQHUDp4q8UdSWB9aYBYVHegTQ2ipX8Yy45B5Rm0fuJZOGBmJj/gL9iGo1wdKcWSM+p80tZOJW+yWFIji0Vj4sMV1oTCMlL1idFpJJz2D1fbib5Mfv1uwXloXil9c8dM4MoMxEOkLFNmY4eDz1sn8kr7TWVJthE0U+b0Fzk9OqFKyQOtgrAnPUxBWswmxqYU3GW1FIAhjW+qLBtuFxjFyWDgYcKaJnRukqjvbNRoMe5v9JYcmMaG/coWR7TzHFpabqV6RT2sCcWskXhtCvMUKeuZvpkT+uX+R5lo4ewQoJKpongSiTaDQUTCIDQ4Hm2bOw3r8/Hk07EV9axD35V4lwvCPtYle/SDFMqYXS6jMRU+Zy54wZKQ443tGE/kWPR0kfpEpV+0jPfGl5Uv//WwyOackSFjec6uLgWER87I9/FimUl9qyddcwetQiljaeECmGpI877w9kZmZmBuu/cnkRlvBMp5o5LzVozDk+5L6y0U0S9WFEE1uOwms/xOYw4mU06ewlQltCSvZZPJL4HyOj7yBeOmiz3b9ng/AtdFmweSEM9nJo6f39lysn3k3GjWh/JfPVnSqLsIXgE2wlPnH3PqDlm76osDU0/7uNNVF0YFW/7LaQEW8H1wLFSlr+2tLJ8uP5KhVqjDcWJFPImfv5yKNWOom4W7IJP2Uc+ibLc7w3vxdJdlHnu8bXA7Dne6rBVT+gLK590n3n7LdxdXQ6xWs9BygPHGLnvGkmDwW0mLvhs46Mi4g1uN9/QSQNkubLw0NoSUEILbXb5MwRocLJ9bf4SgfxMdtFIkeZ15A0/br3PXvAikDdN7pyJp5mB/IsM1NSCl+66loGfylYINmRVT7Xshvuh/6Zb+JChgvZp+ZpXvi4T8WI8DaCFoVP7GJfew7DJ
+ zM5Xkzxb
+ NMISxY08Z6CoPgqVcFqonmkiPH0iUGyktPkI0u12mGJidl7TOPi+NRXdNPv2kmRW/DbQgdguwV+xe+M57NZT3K4uOV3X81AYn4vNuLlSlW6wJEQnc+oz75Vha4OsPUuH9o/LHeJ0oiGVr8LAsw4W0A+4GON/D4WiIMr1nxHnaW7NE/mbT6hcfZraLilnqI/062ZXPKNrSvYaDfWKOLmSpEylj1uCwvqvxtx4Bb5ireKk3tRCn9ZY9+VIegKFWOd0/36azWzoR7MA+5DjP3zUbjhX+V6OSMphQoTdRDWLLsiknRuac3oCHliAjJKorFgE03u9ijBG0yoBQfgeVZDr3ecRRY3CUCI0p/szyPzXmkqh6D/L7xSah7tIOIi62MxLxH5F1HLRyfTrSHd8xKaWsUiFVl1Tm3B419mgcCRzdMOHEW3FTGe+KrFxbQEO+oBkj20IKZkK8AvEuR4irCJtpHQNwS64E3t36ufyBLL14f81QpKHQPPBuI7ZdQfsAo7uh+K8TtcZcOByvdU4U3zBCTKlxP34h9yTmVL7eNtGSrozP1eKn5I+ySJ0QXFD33E5ZhSxQFi7H61F3ImISdVcDe1uK5ptQ41YSV4E9rQkYfgsH05X+x2H3Ufa1ilO3n4ubvTOO/IaWFZbxyDYzAm93ZwkSyvr9UDj7MrUk7yEU4RtTvwBGyrdKUnXcLndTM4SND3xaX0+t5Fmm3T0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,10 +168,9 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On 11/28/26 00:01, Yury Norov wrote:
 > In preparation for switching nodemask API to runtime nr_node_ids,
-> update the boundary checking conditions.
+> update the boundary checking condition.
 > 
 > Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
 
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
