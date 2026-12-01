@@ -1,91 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BF79606A680
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E82D606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icvrc6k0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cR+YYcq9
 Received: by kanga.kvack.org (Postfix)
-	id C6FC06B0600; Tue,  1 Dec 2026 10:33:18 -0500 (EST)
+	id 804176B05CC; Tue,  1 Dec 2026 10:34:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C1FDE6B0601; Tue,  1 Dec 2026 10:33:18 -0500 (EST)
+	id 78E206B05CE; Tue,  1 Dec 2026 10:34:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AE7156B0602; Tue,  1 Dec 2026 10:33:18 -0500 (EST)
+	id 655F96B05D5; Tue,  1 Dec 2026 10:34:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 84C186B0600
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:33:18 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1F59CA0F3F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:33:18 +0000 (UTC)
-X-FDA: 85495808076.25.EAF379F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 5D04EC0017
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:33:16 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=icvrc6k0;
+	by kanga.kvack.org (Postfix) with ESMTP id 33B816B05CC
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:34:31 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C49ACA0C4F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:34:30 +0000 (UTC)
+X-FDA: 85495811100.21.C6814BF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf11.hostedemail.com (Postfix) with ESMTP id E72C84000B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:34:28 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cR+YYcq9;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796139196;
-	b=szSkLe0hdqlREdctcoUKAnGwyRkPDbrnyjVN4Dc6mcuyj17tLPpIYsAt61DsH6ZFtLQT6B
-	AG6cQAOZxv0q7B5fy+N/YxryO9g3cYJ9FMkKDNlYnai5PXw6jnSrgUnQoFly3ndZEzS/e/
-	bdDK7XpYABLy/YQI+NJDfLyoqQYI10s=
+	t=1796139269;
+	b=Yy30bSWmGPuhNGT0p2BGKgiZtmU4vV/gupE7pHHNGDAPiMLIHlcxUYvUCQB2Rts5UfFwNi
+	DkFBFtY6VzFeO+1EFFuSr2bqlK9Bug4PE6ieEJuJtFzYcDNV1vj19Y3akjkb7z+nX9MCLl
+	Zu975d13nfSIdUXH9ZRxMTmR9jTVpsc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796139196;
+	s=arc-20220608; t=1796139269;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=brs+42kgbgWMC16h2Pgf6Ol98Koe1lF0lbIu8bf6Qvk=;
-	b=h3KuIlIyLL62PTZSG9JKFi5WMKED+PxDeIX4yI5DooUD4q4S5woHMqeyJeewvCYdYhIBOA
-	AbYqpi6gECFD11Z9wxg0+DtEfMaLSpLCuCBgrqM0wA3/tVdcTZdeqPxp50++LfcDuCpQy1
-	gDHEVRKz/CgaQM6ErV6Go3wmdQXCkV4=
+	bh=BPkxWiqYQscFRdxyjhieJY0b2AeXiJgieCNUPhFLhmE=;
+	b=aidWisVLx/fwWh8+9skjUy5BQ7RYEUr0U59eDlCaAGCW3sSCxyF9dEc61sQsu2fyEWtdmY
+	VMjXP2WOE5/kSJ9NIu+jdLU49cHoI/52z+VCGukRcjURbOZDH4vNzjkCOZoMkIUBHzPfzo
+	p6SVtpDbvwG17VtbY5Hc4PN7Aneeamw=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=icvrc6k0;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cR+YYcq9;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9D7B362395;
-	Tue,  1 Dec 2026 15:33:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32D351F0182B;
-	Tue,  1 Dec 2026 15:33:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F653441E8;
+	Tue,  1 Dec 2026 15:34:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 152201F00A2E;
+	Tue,  1 Dec 2026 15:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139195;
-	bh=brs+42kgbgWMC16h2Pgf6Ol98Koe1lF0lbIu8bf6Qvk=;
+	s=k20260515; t=1796139267;
+	bh=BPkxWiqYQscFRdxyjhieJY0b2AeXiJgieCNUPhFLhmE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=icvrc6k0GChzGPK8nQ+Or3lyn47+JPucvEumw0Jw43uMvKf/Fh0gGPhNtsbTuKeq+
-	 kT52N3jinF+2iuLTZip3aZ8kXXqY6X5eTibQe2jb+33c6orFm7gRAmFKaUP5/MdjsN
-	 /y9pSse1sGq/4ZsxXnW2HY4SK2beXujXOcgGfzOedbi8GO9AoyaOA4yXNRm+Mrmkny
-	 mY+7YDvVZiQB6btFAFjyZGBP/99w0roX8L824bfjj1Nr7vdrKxPAlA47+lofZE5GLz
-	 vQ4ZDGYo+rz/Nx9/9PxgO5tWZBNsz40UHo8U9Yl+D4wFm8qpgwltlvGuoW06ixMxwk
-	 P9PfXVo3q0H4g==
-Message-ID: <87e84f86-87b8-47e9-ba19-f1ce41d14113@kernel.org>
-Date: Tue, 1 Dec 2026 16:33:00 +0100
+	b=cR+YYcq9wYgTXj3va8E73eRUaMZxK+TjAdsvXbpFtVT1vXufv5eL2PndO+pQ0y93+
+	 T7BtIHKvipeoDTILiTX9rW1uDzbXBMmVjxvbR8VtaX2sESXCJwmMQ5mnOnv5LGXiBa
+	 V491Jq1ETsc/W/hSZPmt5oimCta6Nuw34aoMMaoDwiqIvH39ebC/fNJ3aXZHcAvWD8
+	 Jms+6WPn4psZidZp87A2IMhgRI29MIpGcQOVvxQIusq43S4xhKrSgVZJR06DyHiqFN
+	 JzI7b8tc7iwBNfJbAkftPc90/ABU2mlvVYKpmlhq8IOMtBb3X7MCPeXQXcLGY0OWcd
+	 LRwWKzGFo5V9Q==
+Message-ID: <b5ad4e22-a526-4013-a0f9-0e3c77725986@kernel.org>
+Date: Tue, 1 Dec 2026 16:34:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 4/4] RFC: mm/vmscan: unlock unmapped folios only after the
  deferred TLB flush
-To: Zi Yan <ziy@nvidia.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>,
+To: Zhang Peng <zippermonkey@icloud.com>
+Cc: Kairui Song <ryncsn@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>,
  =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
- Zhang Peng <zippermonkey@icloud.com>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Matthew Brost <matthew.brost@intel.com>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
  Gregory Price <gourry@gourry.net>, Ying Huang
  <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
- Sasha Levin <sasha.levin@oracle.com>, Rik van Riel <riel@redhat.com>,
- Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>,
- Hugh Dickins <hughd@google.com>, Axel Rasmussen <axelrasmussen@google.com>,
+ Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>,
+ Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+ Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>,
+ Mel Gorman <mgorman@suse.de>, Sasha Levin <sasha.levin@oracle.com>,
+ Rik van Riel <riel@redhat.com>, Ingo Molnar <mingo@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>,
+ Axel Rasmussen <axelrasmussen@google.com>,
  Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
  Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
  Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
@@ -94,7 +94,9 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261118-file_folio_flush-v1-0-e9e739ed14e0@kernel.org>
  <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
- <A4AA8719-376D-4AF9-BD12-0F0CCA49F68E@nvidia.com>
+ <CAMgjq7DWWCF_iB+GmTciuXr=m=uk7mMmidvY=8yg6MH98X4oPg@mail.gmail.com>
+ <a4e42a3c-de26-40f1-8899-ae3f551ee3de@kernel.org>
+ <awwcTWEJ1-XHj4mP@lima-kernel-dev>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -141,21 +143,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <A4AA8719-376D-4AF9-BD12-0F0CCA49F68E@nvidia.com>
+In-Reply-To: <awwcTWEJ1-XHj4mP@lima-kernel-dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 5D04EC0017
+X-Stat-Signature: 4px1i4hipbah4kyudozpp43n4gqdy4g6
+X-Rspamd-Queue-Id: E72C84000B
+X-Rspamd-Server: rspam02
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: skkidr83b3nzbtttmopprtfifpgbuhgu
-X-HE-Tag: 1796139196-498707
-X-HE-Meta: U2FsdGVkX1/uX4eOa8HmQbc/eC+OkY+U7TDA5+mLCD50IfiFAButYTn0fjnBZhw1pq4T2FIIG05kFk3yT25kR/1jKGim3KxjITrfqNF09FeDJxEWWMSABvf5NGNiVKCMggu/eAbp9z78/RnpIOzUp8Nz28jTnpfBrUs8Bz1q8GyASc1dsIVgi90JGdM+k9OTuXhKB9Na6j3To5IBL6phBVwIQ8dnOSnOEVikWarf7J7LUKtDbb0dHZDuoEM6gOMw3YS2eagTyNTd5e3umm1pl5f84T0VVZf7qDhySW5XhzyurOh8QZZneCECO2v0LsjaU2U9ds5xpIlOFuLkjGtb7cyqregzsGpwSMSTsubwPGrmpYHFvYiwXRLhJeh2gVrNtNPYWwe7p12a785rcD1JzkHidBTzRhX5Qp97ydIZeSPNtzRwtt3JV2pmStdY+IQSdYBH9J/ax+lcA8FblASPvlZXWgQ3UD4BoK8U4lhwEBCSh8SQoxoUlNDRf58KQ1GXp25wds0JpQdp5uwxOoy3xaJIL1uhb1iVedckjZiyDdNTJelSwlTP5WY0nktBpkCtmANyFyAqNWJG6Vy7B7SmACLOrbloPz0WBkO3fE8cBSaMMNOEWo8l+zcMUFg7YPXrUdY7H5BO+MhJ4pIA6+5cx0xbtbNbV8CMEm8VHGOJeUw/geiH9ZJzvszR2PPtojuvYwNLIP6Mcd/93ICbtaECauNKgwHPQ8Kg51gMJxYCk9iH5cVkA0m3nP3ClsDG/bXPEd4t63m0fhWPsAkD5Rav5ZaKjFe0LnRa0IYMPqvX2BGtY0z16Qb0PUoD7oLW9b2cO8L/gHWHrt5JSWg7p6qTmcKm7unbTK+9dUUEknsr5ErQ+g2iUnSF6tkWcyI2Se0YQ77D0ijIQkNA3f1qQ0VY2rYKsdJeS81kaQfgVg4anBcLtIbqDSOqpkF8i7Jp6S2tCl68a0f0FSS4It1po/N
- QvhzCiSg
- 8zGY70SP3AGLO0XAq96sde8ItjOcNgP0mQgxxg46zQQIQPvmiDZ8RR3g/4mwN+KDFvJ5XrN0pQUPindxoEnbNlCWufM+qm0R/cHxpm6ckeY+o9nlEMPz1cAo8NVvcqX0QOu4c4mEOF2HWEiM72RBbfT3PGL5eu5Xrspb/7mu6YOEJSCaosTJ6QEXv5REv9RawFqnBgIwO6L+M7H0d/eBZAQj3SCTl54XbhL1pbXvWcRRnfrwrkapcHRdHesDAkU6fcG1tyWNQ9AYOHZTt7UIPjcbu0M7qcU1JrFWKYINLnkr+5rwVyX+ZZNOvr1QHVyXoAmsC/75wjhuG1at67T/3Tgruz+1jFlzDc1QRUsXOx0/svNIZtJBzjwiyQ/menWXuBnc9nZNrPIlxXaXgMArVYkKUSIQM62N+hsJgstsCrH2c5ybAcWe/p0UghZX9gp+pOekZ+pN/gqWRYXNFgadqZhz7rSkxyYCWr8SKIrfN1JBcmUbh72T6cr8ldit5C7O4PBzI1h51cqnr5YQUvy+rmAnulT0NnrhM31glHVnIW7e5DITx/6ed45b1AA==
+X-Rspam-User:
+X-HE-Tag: 1796139268-480725
+X-HE-Meta: U2FsdGVkX19OVHbG2AOPHq7e1o4ZmKhofGwbFiEYu/P/g8tqFs5BqncSlFQQYC2rd9fA6CilZ6OzcAU0QXZgoymRM/LznLBfiJITnjHWn+DhhLu25xMGrltcCXsFGmeIdHDUV871jdhUeFQZXSxUBhWCF5E00wO2OfDl8+PqddJtk+Cl/GO7hAR/sxd2c2n7rtPxp7xgff0K52HDDoZOXHpoatPfaq7aUlw6h5/Y7srG+XGPdMbIIgp4HbtUaUEXaBZDQpGV91g1wK3KbQcsIXaof9m3Izzrb/h8OVd1FIR2RHgRT7/RNR5v/7aDnLeXuHEid3rr1shF0y0I0R6VJfRqLjfPj0c34DjosTHc9ymO988YrGUeMj0pbZZGJf2vXkFoD9jn8J8UDneK96//Ov2nICB6t22aS3HH9TCdmMRz7G73QF1AcAIWHVlXaJb1lbuNY7m2SdM9aZdy4o+Dv7XN1zjrKHgPPJBtv/6wteDWbaKJOhffat+eRTc/ok2KnodsJmGaGMpqRzwFqdEZ6LpHi9h3+dCCWde64U894myY4hZUBfRMEtwEF5dvt6scEwh6Wi8ou0N69SA2FP6GtzsOuXBMeziYsenLOm/+IwPHyr2nFi2Z8XFaTAcKT4/7npjll0MZ3IpqRdim2zFojKvLd6R8pecCQXGXtkhDohwsVv6ECi1WxBsIoP3Dso28yjaOyNKFFO37cGPIcPoqtA+G6juY8B3sqjdZGN1Yu3o4JWc/eDQuwRNfcaMgjQb/56I7jduJ7MExhSLtcMxoSvAUP0GyFpnF3E+IzqzWEyFS1bURb/5+pUQF498aYzfc93U+TUjFkZHee4G9ClWykEoHBc50gWDpS4UjksbQ9jfhoI5OsciKR5VAUViAUnp7nBUZuO1VY8sb9oAinTBkbcXa9J3VMqqqzLD/lZhe5rJTrlZCAsdgpbU2AYnZxssWdoRW/leRlCGJtr0xtd8
+ OkevWSNh
+ D6dBikKvbbASXJsaxK+aDaW0ZBummyZIu90DLmmziHZ94FVdbfnE7UZZZeX7UYXM9/mEs+zHag5kehvB81EQZEuZjLNk58w42YBD9lg59fMNKqnAvyDW8lhLHJlQ9yOEp2fjwa9YJ/gZLlHdzEArBlP92CneXz6HG5xSOcREk1QR27mUof1QMNB2Uk4617Zhfnda72satpRf014uwOfEgpIO8TgaZqVVVkmOBzAKfQFu8pniB1J+mZZ7n9XSSw8afdKy06KY7Nta7O90AfS5XpshO/Xw0uvCN1sXcI6V+fBKzgRFB4czGvfVfmP8f8EXM7pHA+kYZIfRYfh8ynK/ZZisbv/bnekrnwGr3Suzazp7ZyLy8qYGsMA7ZU2tTdHzlH4b1L7ck2mMih7dSGnXIxd4bpn0JwoTTDtAD4I9Xrm/ekXdGt+oluImqw8CDb6F3ssgJ/z+l3TuJ/SPegnfyha4Ok6dNqEXL1ys0hcKc9FIJyIZUhfNqOdHayr2QsF9dDavEViOa+WM8aWiYmCBGvoQx2Yadci+zF6Sgw+q+nXZgShqONy69/m8qrB55DRdd6Wd2QzTgmBRbOew=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,110 +166,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-... coming back to this.
-
-
->> This can be reproduced easily by swapping out an anon memory range with
->> MADV_PAGEOUT, reading it back in, and swapping it out again
->> (MADV_PAGEOUT) while one thread keeps reading the range and another
->> thread writes to pages as soon as reclaim removed the folios from the
->> swap-cache. The first thread will occasionally read the old content.
+On 11/29/26 13:44, Zhang Peng wrote:
+> On Sun, Nov 29, 2026 at 12:30:19PM +0100, David Hildenbrand (Arm) wrote:
+>> Yes, please do cleanups on top once we have it fixed. This all needs to be
+>> separately cleanly into stages.
 > 
-> Who would have thought about it? I also wonder why we never get a report
-> for this issue.
+> Thanks for working on this, David! I agree with getting the correctness issues
+> fixed first.
 > 
-
-I am asking myself the same question. It's rather obvious how this can happen
-once you know about the race.
-
->>
->> Fix it by reclaiming folios in batches of up to 64 folios:
->>
->>  (a) Lock each folio, check whether we want to reclaim it, and unmap it.
->>      Keep the folio locked if any deferred TLB flush is pending after
->>      unmapping it, otherwise unlock it right away.
->>
->>  (b) Flush the TLB once, and unlock all folios that are still locked.
->>
->>  (c) Lock the folios again, one at a time, to try reclaiming them.
->>      Activate folios that are still or again mapped, and skip folios
->>      that are under writeback or poisoned by now, or that somebody else
->>      holds locked.
->>
->> As others might map or unmap folios while they are unlocked, we might
->> now activate or reclaim some folios that we would previously have kept
->> or activated, which is fine.
->>
->> Keeping folios locked until the TLB flush makes sure that nobody can
->> remove them from the page-cache / swap-cache, copy them or start
->> writeback. Page faults will either wait on the folio lock, or find the
->> old folio and map it again, which is fine.
->>
->> Unlocking folios before trying to reclaim them makes sure that we never
->> hold more than one folio lock while performing I/O or waiting on the
->> filesystem.
->>
->> The idea of unlocking folios and locking them again using a trylock
->> before trying to reclaim them was inspired by [1] from Zhang Peng.
+> I'll rebase my previous cleanup patches on top of your series to separate the
+> reclaim stages more cleanly and reuse the folio checks where possible.
 > 
-> This solution makes sense to me.
+> I'll also look into avoiding unnecessary folio unlock/relock operations and
+> evaluate the performance impact of keeping folios locked across the batch.
 > 
+> Hopefully, this will also make it easier to unify batching in the reclaim path
+> later.
 
-Thanks!
-
-[...]
-
->> +static struct folio *staged_folios_next(struct staged_folios *staged,
->> +		struct list_head *folio_list)
->> +{
->> +	struct folio *folio;
->> +
->> +	if (staged_folios_empty(staged))
->> +		return NULL;
->> +	/* Collect more folios until we have enough or there are no more. */
->> +	if (staged->nr_folios < MAX_STAGED_FOLIOS && !list_empty(folio_list))
-> 
-> One thing to note here is that !list_empty(folio_list) can happen
-> in the middle of phase (c), when pageout() splits a large shmem folio,
-> and the code switches back to phase (a) and folios on ->flushed
-> will stay unlocked longer. This is discovered by AI and I verified it.
-
-Ack.
-
-> 
-> To make the code strictly follows the comment, you will want to
-> add ->draining and set it to true at phase (c) and back to false
-> at phase (a) and check it instead of !list_empty(folio_list).
-
-Sounds good. I'll use "reclaiming".
-
->>  retry:
->> -	while (!list_empty(folio_list)) {
->> +	/*
->> +	 * We take folios from folio_list to pre-process them (lock, check,
->> +	 * unmap). Then, they move to the staged(unflushed) list, from where
->> +	 * they move to the staged(flushed) list after a batched TLB flush
->> +	 * and after unlocking them. If no TLB flush is pending for a folio,
->> +	 * it moves to the staged(flushed) list directly.
->> +	 *
->> +	 * We then take folios from the staged(flushed) list to actually
->> +	 * reclaim them, or to activate them if they are still mapped.
->> +	 *
->> +	 * So we pre-process folios from folio_list until we collected a batch
->> +	 * of staged folios, or until there are no more folios to
->> +	 * pre-process. Then, we perform a single TLB flush and reclaim all
->> +	 * folios of that batch, before we pre-process more folios.
->> +	 *
->> +	 * Once all lists are empty, we are done.
-> 
-> I wonder if you want to label the above three phases/steps and
-> add comments in staged_folios_next() to clarify how phase transition
-> happens.
-
-Ack, will do. But this will need proper cleanups on top to cleanly split all of
-that.
-
-Thanks!
+Appreciated! I'll send out a new version soon. Thanks for cleaning up my mess
+afterwards :D
 
 -- 
 Cheers,
