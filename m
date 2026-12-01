@@ -1,130 +1,185 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E907606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 11:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64A50606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 11:58:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KV6X3AHF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvF+dFcS
 Received: by kanga.kvack.org (Postfix)
-	id 5AA646B05C6; Tue,  1 Dec 2026 06:58:24 -0500 (EST)
+	id 50EE06B05C9; Tue,  1 Dec 2026 06:58:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 50CCA6B05C7; Tue,  1 Dec 2026 06:58:24 -0500 (EST)
+	id 4BF056B05CA; Tue,  1 Dec 2026 06:58:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3AD616B05C8; Tue,  1 Dec 2026 06:58:24 -0500 (EST)
+	id 386CE6B05CB; Tue,  1 Dec 2026 06:58:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1741B6B05C6
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:58:24 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id A411640E4F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:23 +0000 (UTC)
-X-FDA: 85495266486.23.8BC9A7A
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	by imf22.hostedemail.com (Postfix) with ESMTP id B3241C0003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:21 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=KV6X3AHF;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf22.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.169 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id F38D56B05C9
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:58:42 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2E712A8D8D
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:42 +0000 (UTC)
+X-FDA: 85495267284.12.0EE1FBC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 5E1BCA000A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:40 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GvF+dFcS;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796126301;
-	b=o3g3ovCz5aVsUCKvWyxG86KF4w4kGNLCZkxeN2nNVOpSJ4xRaiF1I4m/6AE1Iphb8bPNkh
-	SsFbOQJ0MYEPls/Qwv941CrfiYRopV8vWakp5IOweIC1cdgNGW/HaXl1eQUvqhXt/yS5JO
-	Q3WjQbuSF8B0c1fGApefrSeV5f/8g94=
+	t=1796126320;
+	b=FLJDXfAihJbkmE08Wz75QnmHpbgg7yOyYRGu6wKkm5r5T3UbizrKstVlF1bzgFCWIdvS1F
+	l/O1fCH3jk+apj3/AnZjP+b4fWGrIbjC7NJVTmMnVS3XfEFhVFlrymPJ9egt4D64L34PoS
+	1RtFZalWU37pHU2UXqDPp8qC6negKuE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796126301;
+	s=arc-20220608; t=1796126320;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fxIaVZL+Fqup1SdIyevr6adPgJZjhLdLD3+s+q3bqrg=;
-	b=69slOq9SD4qhXCelnH1PQjNsa1H9+4NGv+h4IJEuB2fKj60TjBqwXSpr0UnEDqIvRU8snZ
-	u4bYneIz1TdlOsf+vW0alvGXY7NCmUQQEobj0167RnmIWWJnStL4KR2hNkDC1F+Y+X7WGY
-	52nZv79SjwAgVJ3T1QJn8cvyDXjXra8=
+	bh=tnDfDkqH9JKPW11WA4LFOMswfq3bmoRUbD1mkJCYipQ=;
+	b=QaQk68JrBTOVDzYgb3iBvDD9ZlLCdiOq5gVx4aJsTD/FQWJcY/GqNuHWKLYMDHKmKYeBVN
+	jDCxF+KgNtQwKz0cwyecIxYn/xBjjvyUqXbVXkqjL1uu4bSMzJKYWnG5fDcsHuATxTW2EG
+	u992J4lk8HKA9OkB6EAw7ao00XDKu0k=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=KV6X3AHF;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf22.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.169 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0426a65e0so65903725ad.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 03:58:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796126300; x=1796731100; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fxIaVZL+Fqup1SdIyevr6adPgJZjhLdLD3+s+q3bqrg=;
-        b=KV6X3AHFd3dIuaPDQEBKb2gbIvH0Ejd9nSyN/hSmJWT1nOcHe9aSmKPdgDbw2+pzZj
-         ZaW1i/IDoQUybupArvQKjn0ouD05lwETEtDXgDf1mSONjMWB5gQaT/L3ueCtQQBnDG0Y
-         19wxAQgAKO2eLJmVlN/JCFAag+NfafwMDA5h9x0qqHeAd1oShKW80xvlEtV6AVCdvoDa
-         JQA6Gf/9G/Hx1bX53wsgtjOCultJfv28Y4miCEBA4AYElY98p95MV/c0kSypE1GLmpB0
-         Jp9ORUkK9MaAwffJ9I47l+A1uUTBOM9+E7VrGGFkH2fK5rMFTNLZdIGe/U58owkZQ4Y4
-         Id5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126300; x=1796731100;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fxIaVZL+Fqup1SdIyevr6adPgJZjhLdLD3+s+q3bqrg=;
-        b=iQ6JiZ9II1kghKgQ4BzHPhehim5atrIc7qHgpljCjOvBPgc/cSDtFqZ0TA+aZJIu+Z
-         Z2PM0eTNSTtGIDSGgm3NJDr75EbpiVsaDX0+4jA2uhPPjGxjLKga8eleovxFdyz/o3cS
-         f83JF7cRy9Yt2CPNC2EFNiYcu4ieR+r9jM9f8jSpjlZ0FgP0+ameWUqWIe0W2/T7UtcN
-         aJPXYCIm+CvhWKK+HxwZmfBIBheE0rsazy8YFwokeZr6CNcXWuf9pSyqx3j3NyIIOEhi
-         up/lUE+VHpCiAso3UID/R0jpNj1NTGk7YYPnFHwutQlovFy+oT7aIAsmXyd73J0I2LnH
-         tC8A==
-X-Forwarded-Encrypted: i=1; AL+hErHVAkCIMSkbZyyhJW5CVwCU3eeMUor7MpU5HuZh05sGfm5OFup+cmx+mCWQKCrtALBiYbl/7L9/hA==@kvack.org
-X-Gm-Message-State: APuU4Z8pf8ncAkJ8OG1tLrxt43GsqA0ydweXTE1Y/kL3xHjm0oMmama3
-	fzNMVxE4HvijoYurhAiS806CaOnt1PqwG2dvJcJgWhKfjBUUu+7QhuJkA58pgCI+XSc=
-X-Gm-Gg: AZFdTZfaF2EWuU4UIvdP6ZcaPaOpJxwA+CRgAxO8d0mopFFLwaxEIY6Xccp7CzeJTDL
-	s4ocItH5bEsv7w/J0aNCMkKVJ/346RxxwQCG08ad86sNdx7zJ6jHI0h4BAw3B14x7SbLvRFT34P
-	b6qVIEs8D/roKVFozfJ0CziDND2P+T+XPyXdPrhYhGEqoyNz2eVuMaQTwWy7/WhRXcK1vQoT0VF
-	PePDfPf4nUGCuqlFOkGgzCiU+r/NHQnKgKW0WocciWE56KteL6fG2poytNpu7WMW2ezxeovRri6
-	DIbZfiz0V/jyPLeJ0ehpPOEflYJsGkfBnxdbj5jT48wy6G3R+AHxdE1JCd8wydsDBUfCxk/S0z/
-	hQJLRQnErXBBLB+zZfcv3B9veEGuCTVQoya+EVJo9CO5MZk/cSruC4qE1WWCL/wQi5iuzz44St/
-	SGmTk/h/IyRIM+UvhcraPtyjhJTH8uFp4J9F7f9QKE87NBbUaNZCVrHtbF1UTZaCeLbBuk2pUhW
-	mb8jBtIuAhcpV+DKFBvb7zILyVduMZHORvMRkv3Bpgz0NL1FGiAooms2bN6cpI2uy/daAmUwZfj
-	Pn99n8b3lDG4zpkX2tmdnDsyjar6MfWZnQbutlcBLREJNCZ6QZo=
-X-Received: by 2002:a17:902:e847:b0:2ed:294c:2b9c with SMTP id d9443c01a7336-2f03f242559mr319240475ad.51.1796126300202;
-        Tue, 01 Dec 2026 03:58:20 -0800 (PST)
-Received: from n232-176-004.byted.org ([36.110.163.103])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm145746915ad.69.2026.12.01.03.58.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:58:19 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH 7/7] powerpc/mm: reuse generic HVO vmemmap population
-Date: Tue,  1 Dec 2026 19:56:51 +0800
-Message-ID: <20261201115651.3400202-8-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201115651.3400202-1-songmuchun@bytedance.com>
-References: <20261201115651.3400202-1-songmuchun@bytedance.com>
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GvF+dFcS;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7EF3B4195D;
+	Tue,  1 Dec 2026 11:58:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91701F000C1;
+	Tue,  1 Dec 2026 11:58:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796126318;
+	bh=tnDfDkqH9JKPW11WA4LFOMswfq3bmoRUbD1mkJCYipQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GvF+dFcSfWLjWLypru97wM+xihS7sTNLyW1ZDX9rn6Y1NxDmGanH0dGsZ18OrayY2
+	 ZbVQe0v47Izp7Dnj4lC3/wvKrLqsPPZG9M3sDVdMigWBvjpib1M9SeAmFkmbMGsRug
+	 9CPvlMNYVbh7AfbZlnjX4PwQMyKKnJXlQGljHTyEHR2TABquHpiR0uGjs8Qqi4fbj3
+	 Xm24ohVK3aJCqxJFN40OHYhEKR7UqFmnhF4pmAqHVbOEGoGYDHtv/7ErcEIeUxdhhZ
+	 Ch3vSdxdu6Kik+rb1HQVjbDtMdXcZ/Ih9FRDNT4vD1bJQFoUmu2Z45vQB2tuIhOMGq
+	 gOxUvQBzUaJJg==
+Message-ID: <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
+Date: Tue, 1 Dec 2026 12:58:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: mghzrcixf9t17bjzmbp9x1kyhbu6tkwn
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
+ <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 5E1BCA000A
+X-Stat-Signature: muazetmgg9g88rxa617ab5aknw5s5zc6
 X-Rspam-User:
-X-Rspamd-Queue-Id: B3241C0003
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796126301-367227
-X-HE-Meta: U2FsdGVkX1+XEe5HXHaS9mFuuGlsIAOzRsPLfwnkwkZ87eNdIZoDZynTGwvu1y4JuLimh69K3VY2jI5a8cOS2SdIpA0hMMa5uFocZkMOFkj4XwNw7YuPomajRrrzmnxpJ4/6pFsd2DJQaRd8uXN6IDtX0ODfD4cZQ9LKrdTA2yzZKr7pCAD+Vh6kgBvi0B3swWH2A6fJ/8SRmbKqYG3VdgKySlAMc2VRfZGjrvCOONRDxLDfnIeKq5h3Lsdq/X+nMog7WdN5Gj49YViIN/j/YBoF0IdU0BWlXiOlKfx629bbrSJIaPNJ6+cvwzHwbyFa2Bwboc3jQw/jmtKvdJtCJP3Hqkrt0z2IbIU+IcZHks09b5ugMkBAjZlMZ6768Vuw4dNIS5npN2JwO6b+fPwENN4ABG7WUJh62SvqzTXKRI9Wxryw03M+pofU97L6YjdTA8H6yxoiqXQvLIgEWuCvOaewfD+Do8jH6lb5DsQCKUOridNLFjGOMASvpO/BBpFXWAruR/k8vsDGNMN/LDzY1Mad/O4xccabElJT9cRvpSy5Lk2RO6NRqgPlJKYEd/156cIeHZCOcizYLPoAYnVoMMYknks/fDyHtyXhs/7QXie1EhO5gISXqRxSSv2XE5Y80Hk4NTX9CGrrpO2RNCrrlaj8kjm5wmO470sBL7mDoXxJ6MNDNZf8lU5PxCQBj4aBWlrhnSvjL5R909tsVrUNX003TqIKfLLRIbm3ChbiJNV00T9mvDU1xHXwq9+WalXdSuf/s9aH20h4nF4eH6jTb6zDA0G1wh7qxeWtBJUMLQuMKIQ5MiOcDKC1EWiTtBa7BUk+d7KoFU/wRgdY+47v7oQxNGpOSgme3EBG/r6d1c134laSec6VeIkkOSbs+6OtrbBeJWahI7KARArp6pQzWIbrDvWRloy9GyUtBPxCeNHR6oycYjzdaNH0eDCTX25Bea+Y3Ur9DNrvsEq8H1v
- 8KkBYO5d
- 4StU1ljy/UI6LNqobaJoI0Rgd1I7oJVzpjk+/phdZ04Gniu0LnsM/nznaPS0IA6sduGLJnnmpAGfca0m9a69iTt154+S7sHL4lWYzYoI5oX44ZIXPiZfSlCz9vcHnh6rCCoZO0wUH2kFIicHfYiSFSBM6rXmLFsx7XqAXp4ElSq2f9bPSrdaOZXNu4WNyDkrt6cy9+GW0MkQCkxel/Se8vIzr1wwRagt06fBD43wbHrY+XzDkzCYtg0n1Yf7lwjGZ8bV+iXENM+KV5rg9f3S5uhnvRi8q4EkD6fEKCaqbpxH8Jww/6xBwKvcexpbfa3c79PcXALGSNIIh4ideEhhIu/jglYZUA1/FHXzrtqrZ6R11igWLah2ImetYe4p8kDFNhMLYLsRWLAr+ZUWLMuNlJVHNYnLTphH8rXO3Mne0iiPLlSD5Vssijod4NvVc56I2f/QeHghPWVcWGtJZVq74pSsXcSu2mq202RsnlBbW9oTgWPNadCWjtf8YivEmhwMB48yo/1LijXiBJdFUF5SeBj6B//sCfXxaj0rwgPR6V5RNdIPZdQ6Cejxl+uB56CmkjWsp30n0yOYDQ5QRzPKARBW2IWKZpIn+Ui7vgNNInF/iUfU=
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796126320-568018
+X-HE-Meta: U2FsdGVkX18mYX8u6lsmgvyIO6OI0IrHLnRiR0/M42XNg8mRQROpc/izmh2EwNbeyOCS1xJ8568C7ps6V8zs3KUdIrfQ/q0v4JTKWYB+CmBehNc6ldRDGVAXFq8rFJXfEUHF2HWOLgJC5cTRpz1Ufo9pBf1iEO0e1Z1aVz3z707yjXoRCXlTegfbz8tBlh4i1S3mTHP5OTbJNp9iAQirPMcPnR0zLAggSO98f861GbPIM0l9R+XVYededujuohFI8pgZrVYTwcmRWZ1+x0objFSKch/WH1qpuI1y44T1jiEd5IYfJh1jw5LUx3sUytaSenlgF3VvhnFErrBbnd3341zoSJpt1bhllTsAWVdoNUEBNwMMXmZPpzNCQux4zRy3MO4+xYf6XOP0CqqH02eSifEU6H2BkV29OL3cSPZxN963an7r6Ue4B9ZCbrv2SWFzn9SNcYPm/5DPh+ZlyY+MlM6mJu4/bjGorAxyvcU/ShcbZsKSoioKrk2vmUXxt2m1EMG0f11tfBHgciL6giTDEFOYfg1GjUDJx4RnEHu17BaIvKhdTHCoz+Hp6LxpUspI6HZ8sdrv4vz0EpegxdjFcY26oHb0bk+NJZBU4yW0nbTzE54LLAVnVd3FG0LILPibgN9GpTzZb7IpnbT32oGPE0sadqQBEMHOJMYudn2SimYqZSJNb3RU+KVyrXkQGOCWI+THRnJF7k5vgOE7/zyeN8G5IeOX5FeHe4FfWR7iMqb4M/TnsdzKCNO6f1Zba2tXCDgEhMUsjBMzCGRQpP1wkFU6p/kSBBu/Xa3okLCktkGb5M28CHATclRZ7WNxnofE2LxQ0keY90JBePHXL93LlWiYEk1zQaNkFsvkNGuRwpIyHdrxEQbFG//FMpxPrnyYVAR4hNHXRvzGHXdkoBf4EbSnBUunaqD3gcULpvNI0YQCY1eQEjcq78uAM4DzRyTEx/wM4M3ZX7RJocgh//f
+ eEtoueL0
+ pmuxyzdZ+wKgTluNGmly4Yy1osPSuT38bDaaICNpeymh2mV3bzwuiB9gRSwMl5YIPpTA7rvM1Zll0R46cr0aRPUzDP887HmeGlmcJoJyDPRI+DRZJhSF6xyYrVEtKefidYfSsU9ZW6rZI4io5b/y5wbX8x0Y6yT4Ef92U+aPgo6kIIIr8l+OwM3gLZTz8b5wc8bf/KoRADV7nSARa02vzr8U9eogQFPOwA44HQ3ds+FEgPRGjlWbt5iW+lmFFhruZQ2P+jeXrloXF0c/S9DMAgs7cK2T6VnVIiZqpaMIdWGajy/EETU/iD63+Svk2zpKDR7e8BA9wWudOgLC5KfUnJtdeddMXtEqvf0H0TeSQTALVhUxi2u21R4Vu3CtgPEDo61QuX8epbaxSMTp0vuI+08XLCMHH148MicQ/akFbdIf2jG3RUmy7+cLa9jGuzcm5/hvjJwoUSI/N5bS41NCm5tF45OnDwDTRBnwNl0xkwqUDy9f7+OBSTQ6kHdNfWEP/N2eI3xbeyPuTT9lA+aWELm+m0ap4EO/sNzOhi/SOrXAPk//HrbezvesnSNXNVMQjvpm/vqxCAQrHe7bbSFv0Wt7wcDg/0/h5gEaSaWS9d1aZqyU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,219 +188,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PowerPC radix has a PMD-sized vmemmap mapping that can cover more than
-one sparsemem section, so its HVO populate path handled preexisting
-ordinary PMD mappings while populating an HVO-capable range.
+On 12/1/26 12:44, Vlastimil Babka (SUSE) wrote:
+> On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
+> Gregory Price (Meta) wrote:
+>>>
+>>> Should we just blanket ignore mempolicy when spinning is not allowed?
+>>> If another mempolicy gets added later we have moles to whack.
+>>
+>> Yes, that's what we get for merging half-baked things like kmalloc_nolock().
+>>>
+>>> I think then this just becomes a slub.c-only change where we ignore
+>>> mempolicy is spinning isn't allowed and always prefer local.
+>>>
+>>> That also makes the behavior consistent - no-spin = no policy.
+>>
+>> I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
+>> this?
+> 
+> I think it's fine. kmalloc_nolock() are usually bpf allocations from
+> tracepoints/probes that do their own thing not related to the main code
+> and its policies. Preferring local makes more sense for them anyway? And
+> if they get remote allocations, the bpf programs will just be a bit slower?
 
-Now that the generic sparse-vmemmap helper supports that case, switch the
-PowerPC HVO path to vmemmap_populate_hugepages() and remove the duplicate
-local page-table walk.
+Cool, could one of you take care of handling this in slab code then? Would be
+appreciated :)
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
----
- arch/powerpc/mm/book3s64/radix_pgtable.c | 150 +++--------------------
- 1 file changed, 16 insertions(+), 134 deletions(-)
-
-diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c b/arch/powerpc/mm/book3s64/radix_pgtable.c
-index 6558fc74483f..4dc1e0940e7b 100644
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c
-+++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -980,8 +980,7 @@ int __meminit radix__vmemmap_create_mapping(unsigned long start,
- 
- static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long addr,
- 						     int node,
--						     struct vmem_altmap *altmap,
--						     struct page *reuse)
-+						     struct vmem_altmap *altmap)
- {
- 	pte_t *pte = pte_offset_kernel(pmdp, addr);
- 
-@@ -989,44 +988,22 @@ static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long
- 		pte_t entry;
- 		void *p;
- 
--		if (!reuse) {
--			/*
--			 * make sure we don't create altmap mappings
--			 * covering things outside the device.
--			 */
--			if (altmap && altmap_cross_boundary(altmap, addr, PAGE_SIZE))
--				altmap = NULL;
--
--			p = vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
--			if (!p && altmap)
--				p = vmemmap_alloc_block_buf(PAGE_SIZE, node, NULL);
--			if (!p)
--				return NULL;
--			pr_debug("PAGE_SIZE vmemmap mapping\n");
--		} else {
--			/*
--			 * When a PTE/PMD entry is freed from the init_mm
--			 * there's a free_pages() call to this page allocated
--			 * above. Thus this try_get_page() is paired with the
--			 * put_page_testzero() on the freeing path.
--			 * This can only called by certain ZONE_DEVICE path,
--			 * and through vmemmap_populate_compound_pages() when
--			 * slab is available.
--			 *
--			 * Use try_get_page() to prevent the shared page refcount
--			 * from overflowing.
--			 */
--			if (!try_get_page(reuse))
--				return NULL;
--			p = page_to_virt(reuse);
--			pr_debug("Tail page reuse vmemmap mapping\n");
--		}
-+		/*
-+		 * make sure we don't create altmap mappings
-+		 * covering things outside the device.
-+		 */
-+		if (altmap && altmap_cross_boundary(altmap, addr, PAGE_SIZE))
-+			altmap = NULL;
-+
-+		p = vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
-+		if (!p && altmap)
-+			p = vmemmap_alloc_block_buf(PAGE_SIZE, node, NULL);
-+		if (!p)
-+			return NULL;
-+		pr_debug("PAGE_SIZE vmemmap mapping\n");
- 
- 		VM_BUG_ON(!PAGE_ALIGNED(addr));
- 		entry = pfn_pte(__pa(p) >> PAGE_SHIFT, PAGE_KERNEL);
--		/* Map the shared tail page as read-only to catch illegal writes. */
--		if (reuse)
--			entry = pte_wrprotect(entry);
- 		set_pte_at(&init_mm, addr, pte, entry);
- 	}
- 	return pte;
-@@ -1081,10 +1058,6 @@ static inline pte_t *vmemmap_pte_alloc(pmd_t *pmdp, int node,
- 	return pte_offset_kernel(pmdp, address);
- }
- 
--static int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
--						     unsigned long start,
--						     unsigned long end, int node);
--
- int __meminit radix__vmemmap_populate(unsigned long start, unsigned long end, int node,
- 				      struct vmem_altmap *altmap)
- {
-@@ -1098,7 +1071,7 @@ int __meminit radix__vmemmap_populate(unsigned long start, unsigned long end, in
- 	unsigned long pfn = page_to_pfn((struct page *)start);
- 
- 	if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
--		return vmemmap_populate_compound_pages(pfn, start, end, node);
-+		return vmemmap_populate_hugepages(start, end, node, NULL);
- 	/*
- 	 * If altmap is present, Make sure we align the start vmemmap addr
- 	 * to PAGE_SIZE so that we calculate the correct start_pfn in
-@@ -1184,7 +1157,7 @@ int __meminit radix__vmemmap_populate(unsigned long start, unsigned long end, in
- 		if (!pte)
- 			return -ENOMEM;
- 
--		pte = radix__vmemmap_pte_populate(pmd, addr, node, altmap, NULL);
-+		pte = radix__vmemmap_pte_populate(pmd, addr, node, altmap);
- 		if (!pte)
- 			return -ENOMEM;
- 
-@@ -1194,97 +1167,6 @@ int __meminit radix__vmemmap_populate(unsigned long start, unsigned long end, in
- 	return 0;
- }
- 
--static int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
--						     unsigned long start,
--						     unsigned long end, int node)
--{
--	/*
--	 * we want to map things as base page size mapping so that
--	 * we can save space in vmemmap. We could have huge mapping
--	 * covering out both edges.
--	 */
--	unsigned long addr;
--	unsigned long next;
--	pgd_t *pgd;
--	p4d_t *p4d;
--	pud_t *pud;
--	pmd_t *pmd;
--	pte_t *pte;
--	struct page *tail_page;
--	unsigned int order = pfn_to_section_compound_order(start_pfn);
--
--	tail_page = vmemmap_shared_tail_page(order, device_zone(node));
--	if (!tail_page)
--		return -ENOMEM;
--
--	for (addr = start; addr < end; addr = next) {
--
--		pgd = pgd_offset_k(addr);
--		p4d = p4d_offset(pgd, addr);
--		pud = vmemmap_pud_alloc(p4d, node, addr);
--		if (!pud)
--			return -ENOMEM;
--		pmd = vmemmap_pmd_alloc(pud, node, addr);
--		if (!pmd)
--			return -ENOMEM;
--
--		if (pmd_leaf(READ_ONCE(*pmd))) {
--			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
--			struct mem_section *ms = __pfn_to_section(addr_pfn);
--
--			/*
--			 * Existing PMD mappings can cover the edges of a valid
--			 * HVO populate range. They are ordinary vmemmap mappings,
--			 * so the current section must not be treated as HVO-backed
--			 * when its struct pages are initialized later.
--			 */
--			section_set_compound_order(ms, 0);
--			next = pmd_addr_end(addr, end);
--			continue;
--		}
--		pte = vmemmap_pte_alloc(pmd, node, addr);
--		if (!pte)
--			return -ENOMEM;
--		if (!pte_none(*pte)) {
--			/*
--			 * This could be because we already have a compound
--			 * page whose retained vmemmap page was mapped and
--			 * this request fall in those pages.
--			 */
--			next = addr + PAGE_SIZE;
--			continue;
--		} else {
--			unsigned long nr_pages = 1UL << order;
--			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
--			unsigned long pfn_offset = addr_pfn - ALIGN_DOWN(addr_pfn, nr_pages);
--
--			/*
--			 * if the address is aligned to huge page size it is the
--			 * head mapping.
--			 */
--			if (pfn_offset == 0) {
--				/* Populate the head page vmemmap page */
--				pte = radix__vmemmap_pte_populate(pmd, addr, node, NULL, NULL);
--				if (!pte)
--					return -ENOMEM;
--				vmemmap_verify(pte, node, addr, addr + PAGE_SIZE);
--
--				next = addr + PAGE_SIZE;
--				continue;
--			}
--
--			pte = radix__vmemmap_pte_populate(pmd, addr, node, NULL, tail_page);
--			if (!pte)
--				return -ENOMEM;
--			vmemmap_verify(pte, node, addr, addr + PAGE_SIZE);
--
--			next = addr + PAGE_SIZE;
--			continue;
--		}
--	}
--	return 0;
--}
--
- 
- #ifdef CONFIG_MEMORY_HOTPLUG
- void __meminit radix__vmemmap_remove_mapping(unsigned long start, unsigned long page_size)
 -- 
-2.54.0
+Cheers,
 
+David
 
