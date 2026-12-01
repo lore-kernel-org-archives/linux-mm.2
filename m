@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8559C606A338
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 868CF606A331
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4Ur7f5h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYtQZ7Hg
 Received: by kanga.kvack.org (Postfix)
-	id 9B0926B05DE; Mon, 30 Nov 2026 22:12:11 -0500 (EST)
+	id D32F06B05DF; Mon, 30 Nov 2026 22:12:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 939746B05DF; Mon, 30 Nov 2026 22:12:11 -0500 (EST)
+	id CE3B46B05E1; Mon, 30 Nov 2026 22:12:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 801806B05E0; Mon, 30 Nov 2026 22:12:11 -0500 (EST)
+	id BAAD76B05E2; Mon, 30 Nov 2026 22:12:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 413776B05DE
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:12:11 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A4336C0D6F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:09 +0000 (UTC)
-X-FDA: 85493940378.02.8196A3F
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A18D96B05DF
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:12:14 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2A6B51A09B2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:14 +0000 (UTC)
+X-FDA: 85493940588.19.7C1C302
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id E2205A000A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:07 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c4Ur7f5h;
+	by imf06.hostedemail.com (Postfix) with ESMTP id 736A9180006
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:12:12 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PYtQZ7Hg;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796094728;
-	b=ROUemZGh6XKa0y7SsLaAOQEEWwgkK52cfJMuUvnPi5yrgEt0QVtj2kzNnH/NDFF20KVDec
-	Yo2SFSsPQJGIWzVAljYs3W6Lds4FWnFazYb3Y2fagz00IOwxbDH/WVbhwTOUPwnf8YVHff
-	O0YlqDyjxqlPO9fbfL8IDh/n67KUy+M=
+	t=1796094732;
+	b=dzHL3K5tARX7IXqUcNHFtjG+YGljdwpwsMiNyYdpmzj/NRA/3vl3x5c+2QurliLa8LHm6B
+	JLWMCa5eOJNeAiiCj4CebiIj10NDoPKj2YqEiiQmUYdzZanwZUx6waIFFNi4/XZQJPNxD6
+	MTRGgwx5m7jKLe3X7df6BcojIuS04Dc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796094728;
+	s=arc-20220608; t=1796094732;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dT2F4h2Aw9AC/6/9g//hpPvOSipXMPMuXeqbLHCi7mk=;
-	b=gKB+O9oKUS9pzyKXrb6RqVhvmaNd8ywzxF9WiO7KkPxc+BXgVdxrd6Bx2aZ4FefaZodrPO
-	QFohq5WOBBhdM5VwDH+vCdbq9yD6awAWV8eNM1yNsVv0ucTFlnsfP2EulyaDXAOGf3Rftu
-	bTKbA+RJoxp6CMC/yA5JVE8GOYHuF5o=
+	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
+	b=1DJT2QuNIUefG81rMcAVnntVhocjDswNHcB1e1YhHXR7/7NMsrOzu2/kgIMynjT64/VYAa
+	nTrdl2KokICniYkCHUR++gWdbvsAixYWo8xDD+Gq5RIbBvjWvTsrHRnr9TynDXnZ0hL5yf
+	YqxQcTM2+Mui6NDYEEvaCiQwi0L71Fc=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c4Ur7f5h;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PYtQZ7Hg;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	spf=pass (imf06.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 1DF8C4060A;
-	Tue,  1 Dec 2026 03:12:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E3831F00898;
-	Tue,  1 Dec 2026 03:12:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id BA6CB43832;
+	Tue,  1 Dec 2026 03:12:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83D101F00A1E;
+	Tue,  1 Dec 2026 03:12:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094726;
-	bh=dT2F4h2Aw9AC/6/9g//hpPvOSipXMPMuXeqbLHCi7mk=;
+	s=k20260515; t=1796094731;
+	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c4Ur7f5hClPlmFCtipV+vBrTx87L4nzL2vz68orKgWD8IS/ZLErHFWVnVDv28Z31u
-	 UcJrK2qluadaEFrb+O6lLcYqHsEGEWVskJ7QdxOF19mOXVfGdUXhXcCgaJpJsT4jDd
-	 3/qMsm662n1r14v2kALK4YV7F8hsHnja8NWPFQ73RtWM69GTHTWSqZHv+EMmq+kMHd
-	 Y+h82NSM535tWPE/iLTkh1OP2wma3lxpiIsvoT/Utl7V9ptPxuu+bUxKqLG4LuLHGs
-	 XKnmAz/e2iLwfqmJxuY/cUOLCTkcldNPctV2PldPVVJw8BW4UKKv0Qdll+6doLGVtN
-	 kiuDoIOCG6Tlg==
+	b=PYtQZ7Hg2f1yyr+XDKh1/BBk296E9vx6Cmui64zEgBiiPbe25CCvPon984DNyU8us
+	 ur8vfdtbjBmA5+TpRXQUSyx7tlTR1l3YGYG6uWYxjgSs1o/R5ohNSydraeWcsmnHnr
+	 GL3D+rFIdLqP+BSjuiSNbJLJxAAIPralDbVkNBl8UmoOTo2ZFD9zwkPIcT/NST3UH9
+	 BRKSjKVpkscj0yI5W02P2aOi1OvB4blg/ZPe/1kcl5UTgp6efZpCCZuMOr9vF8hNg7
+	 GaLOZHvfLu76lOGCh8pBzJRdeyjR2T4mfgBR2MOOcRnSrcddAiC9WE472iHaRgwQA1
+	 qwn6deq5WhDKQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 23/29] security: Add nsexec LSM hooks
-Date: Tue,  1 Dec 2026 05:09:55 +0200
-Message-ID: <20261201031002.593830-24-jarkko@kernel.org>
+Subject: [RFC PATCH v9 24/29] landlock: Enforce namespace use restrictions on nsexec
+Date: Tue,  1 Dec 2026 05:09:56 +0200
+Message-ID: <20261201031002.593830-25-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: y9yz15oty8s3jxhn4xs9c3erriu8dpuf
-X-Rspamd-Server: rspam03
+X-Stat-Signature: s7cfehhqsifhk3trtjtqsci4sb1z9f1q
 X-Rspam-User:
+X-Rspamd-Queue-Id: 736A9180006
+X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E2205A000A
-X-HE-Tag: 1796094727-729123
-X-HE-Meta: U2FsdGVkX19q7zAUOD7LPnnoIWq9KaZv55ktOYPZkKkPsQcnuOiMN94OTNGG9ciQuY/JlSEjFZeBF81OZnSGjJuRR3e0pb8rTm6PasUfniDI7rsqHHQqTc56evLlFtkHYLdBg2jsnpnro+NpVpm5+qUuZSEQU6pVOCreI0CqXCs/RvqB/8TKUi5+QPN7ii6d+J+MzsWEnY0ZkpkCJ8iHTZ4H6ctWajSdy9kDONSh8EkuqwVOkd6AHuNAGy650TAOrvBBO4WMtl6lbdFBdomT9qiFMfkK1hzPakFk2YBBBVq6AJRDuYaOg0tMCjSOITqKXjMzcc6/N63rBgbU+OtBhN1QQiNNV7ene2xKVaOO6fdQdRyY9U8Qz9FA1DAwy3qDuJ2lni+SAQJP35xWFq8u7ZryHBolGXjSTwdJGQSjxs/C3h45IvfS/B5g0fPEJCLqQa9x+O/csbhe5fBAGLNxygfGJW/0Ba89scWwAAcai4r2GWLYQZ6g7/LMbrASJcxNvTWAgWRt6ynGu4KDiJ8FCYlhPdFSCp3R7LSsydzaKzcpZle1x8qA7sGYq7P1rxOrl7k2fyh3WF9H4SXfnHNGtCl1vnj0Hgj0sFojx8cgQMZcNQVjhVdPJcc1Qcx3/lVfm2CXd+BM20JV0h5liYVBZgVOQrV2/328d0SIKmRcyz+Futa8tXMOGwfRVpr/X93spYWPzKtnBcjyom4QBU8K77MCCoOy8I30qM3RZIZg5NqSwHu7hap4vLfEk7xMuEEWhj8XvpRyv2CrFE6yOsJhSoGOULTG3ch3asuVwwe8pTPKjwiFo2fQR7wDtqW0s9HbCqdHZWkRxT93OWuCZOtop1QhaqkwSbmrlj4VJaQybM3U6+ggxO/v7MCrAzg95s9X+PqfQ+p+ylG4lcAi6UFyMmb0WjxiQDwyZdu9n4TYlkuQv2ocNRheKEg0i2GKNtw/JwnjopqDtJp7cwIm/Bd
- FSXOuXkZ
- MmOxnA+rhKyR8M9SHKY4MtJmUsA8aO3NiRMOaDHhNGQ9SgSHwjgWIXNNEOxFubRrJxlbDvl1wiZQv18oCPSl2dt5wBAm/JaliRxuo5I1KW8s2ao6puZcREquX0eDLwy3Junq5TGNfAeBs8rEf89NJc/p1oGUOZgGqwoDN138o/Xlw75F3XZP3pn42owAuRTfbSisuV1m+Rrm5S4vxp8An4wKDVbUeztZYWPW997UcQIeluQIz50pNd7qVizFYkEaZoIRw1B78W09vfjXEC6XOKo2OPDzdPjwZDFUstCZLPJbtilsafXJE9dLPMAhShJF/YliB7rk9vWyMZ5R1VDe9ZVsQKkjUXVjXaffPZLoqOPuFrpaT5gkBumkYAaEiEhJVVx/bC54Wime7MCYdeIDVPJe2Y0lipkFpPTtx2pH5J3IFOVxgWDhkvHd8CLwSe7sPFKH+uaCauQ0EzDXOJnPlfCnKNM4PnRwXacMZxBGQ3T1nvYUqYi/i446njw==
+X-HE-Tag: 1796094732-413974
+X-HE-Meta: U2FsdGVkX18o6iiK5PNhP+pgEkgyc4TTugei78koqUWBlF8XYY/DDicRSr8ssRd1BeBs1p1tJhu7BdpCdhfCKVvdMjbQl1AZLn+/eSIPLb0ZDQey++78tRgMvDTGRVPYbcTQWYIdeuNnw5zk3fGE1M7Wd8r9L6Wob7KM/XBZCJg+cFmcxB2pgctOA38kjNZcvBAtCFD2wfAYzZjEop0LbQNXLajebZ59ZSlNJw2QYhQj1hisLW8U2U/W895q/9NMnybhYxbinzC4xblxvaDdlpPLXKkcPRxHmc91UMUk+/aTq9NxlVrYb9sHcH3rHgVhtVsBWwi5GZ27LKDJBt1Ki0eu7l5aeonFB1HxYwItSwtvk2rqUdMUX9kfX3VGlZa174DWevNSThPpIwsZt8LH5G3guewjcbr72aZ5mXh8eNw8CZg/Ov8FvZAvCjzb62/vo9pV5nvWlLxbUqD8wzAbgqRxGlDzU8Xj2RixTuMNAHBoniYAJ0eKdIsAg/J4l7Hwwjm+VXF9HN7OvpPZXMX3lw0pq7KwqUrQvdTVUPSUxPu1JJbWi+qHEkZZQo21WeCqYVKZz0eVZOaGSF0e3wZe+QFdkFj9VXINW3ZWFJ4MxFKEkBvNYL64PuFeNKqrVr6n5oxSlG+6MryLC4qduA1wADTb/qEGWpqP8CyVx4LV9N8/3pdQIiFsw4JF7DVfQTDcWCVKI4fWnVAslKWEByr7LHHfE78kdAUvzJtH5iY9z1IHNvnHN+5QLIQAI4JLvWANoVzdA830aZpU6YaFcbp1iroNwOmuqIaKU9y20mNkdFMZwGQ8Hw1bokg3xg6RdEi4bzfimxT5G4x7hlHjupUWEg1NJeRPGRRPOURkc65g8TJK8nxfUmkV3aYHnKCYjRVmymvbXAJ+3wy9/5kxwtwLWd8Fbwf4YeMJVr17crKoGQ2IuTCfagCK8A8OhGHp0tnopGykHl6gkG8t9TSVJRo
+ 3lj/+CSV
+ q4oJXH/pLZnmjTrlVqROQFeX/y2ENp+gGqptskBX1ouQ5DXnwTezNyViCvFP9Y2LEFe1xzmsGW40QjGla4fhWYm/IjgmaEGrNDIjWyTYjmkOxgwnT6Do6sN0VKJ6ukiMCt3YhTO2OSmRdOxHIY2/PqURn4FX4E9HWXEuxSTso3BiR8IpXTpIKkKwYhTRP7/J2/mD0n4OS6o4Of7VBtfFTiUMbgsuuBhKrfwausMdDBINICshcVvTwBaiXqdwpvizccXdYQ7JiVieIgcNUg4duUE8jvDjzlJp+NBnde+pzGOYfx/6b6T4GlGDF8Gn8cm3aEFX+CQ2H1ySl4XKGAVz546qfN1zW5Yro+kaH8LJnzVvF3y4haUeNpK6aPEWUA9dXN/Po+dwfH+6XOCGgRNnQ3BC1n/hnUnHqtUYPmCshu/an0yRvWkN8EAaLH0c8NcgpmCsoFcjzkyvgH+VbzmmUsGgN8AK+iJmV5Dxw2/2o6nVwzjEGcxDqJktJiQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,363 +167,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Security modules need visibility into nsexec creation, teardown,
-namespace sharing, process entry, and nsexec-wide signal delivery so
-policies can attach per-nsexec security state and mediate operations
-on nsexec file descriptors.
+When a Landlock-sandboxed task holds a pre-opened nsexec file
+descriptor, sharing namespaces via NSEXEC_SHARE_NSFD or spawning a
+child via clone3(CLONE_INTO_NSEXEC) switches into existing namespaces
+without passing through security_namespace_install().
 
-Add lbs_nsexec and nsexec->security blob management alongside
-security_nsexec_alloc(), security_nsexec_free(),
-security_nsexec_share(), security_nsexec_clone(), and
-security_nsexec_kill().
+Wire nsexec_share and nsexec_clone in Landlock's namespace hooks so
+LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a namespace into a
+nsexec and entering any nsexec namespace that differs from the
+caller's current namespaces.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/lsm_hook_defs.h |  8 ++++
- include/linux/lsm_hooks.h     |  3 ++
- include/linux/nsexec.h        |  3 ++
- include/linux/security.h      | 37 ++++++++++++++++++
- kernel/nsexec.c               | 43 ++++++++++++++++-----
- security/lsm_init.c           |  6 +++
- security/security.c           | 72 +++++++++++++++++++++++++++++++++++
- 7 files changed, 163 insertions(+), 9 deletions(-)
+ security/landlock/ns.c | 63 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 59 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 005a350681c3..de263f05798f 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
- LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
- LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
- 	 enum lsm_integrity_type type, const void *value, size_t size)
+diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+index 3d443599b16f..b5f0aa48a1d0 100644
+--- a/security/landlock/ns.c
++++ b/security/landlock/ns.c
+@@ -13,6 +13,17 @@
+ #include <linux/ns_common.h>
+ #include <linux/nsproxy.h>
+ #include <uapi/linux/landlock.h>
++#ifdef CONFIG_NSEXEC
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
++#include <linux/mnt_namespace.h>
++#include <linux/nsexec.h>
++#include <linux/pid_namespace.h>
++#include <linux/time_namespace.h>
++#include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
++#endif
+ 
+ #include "cred.h"
+ #include "domain.h"
+@@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
+  * @request_type: Namespace operation reported on denial.
+  *
+  * Shared check for namespace_init (creation via clone(2), unshare(2),
+- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+- * when the namespace type is not in the domain's allowed set.  At allocation
+- * time @ns->ns_id is already set even though the namespace is not reachable
+- * from user space yet.
++ * open_tree(2), fsmount(2), or nsexec_open(2)), namespace_install (use via
++ * setns(2)), and nsexec_share / nsexec_clone: denies when the namespace
++ * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
++ * already set even though the namespace is not reachable from user space yet.
+  *
+  * Return: 0 if allowed, -EPERM if denied.
+  */
+@@ -141,9 +152,53 @@ static int hook_namespace_install(const struct nsset *const nsset,
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
+ }
+ 
++#ifdef CONFIG_NSEXEC
++static int check_nsexec_ns(struct ns_common *const ns)
++{
++	if (is_current_namespace(ns))
++		return 0;
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
++}
 +
-+#ifdef CONFIG_NSEXEC
-+LSM_HOOK(int, 0, nsexec_alloc, struct nsexec *nsexec, unsigned int flags)
-+LSM_HOOK(void, LSM_RET_VOID, nsexec_free, struct nsexec *nsexec)
-+LSM_HOOK(int, 0, nsexec_share, struct nsexec *nsexec, struct ns_common *ns)
-+LSM_HOOK(int, 0, nsexec_clone, struct nsexec *nsexec)
-+LSM_HOOK(int, 0, nsexec_kill, struct nsexec *nsexec, int sig)
++static int hook_nsexec_share(struct nsexec *const nsexec,
++			      struct ns_common *const ns)
++{
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
++}
++
++static int hook_nsexec_clone(struct nsexec *const nsexec)
++{
++	struct ns_common *const namespaces[] = {
++		to_ns_common(nsexec->user_ns),
++		from_mnt_ns(nsexec->ns->mnt_ns),
++		to_ns_common(nsexec->ns->pid_ns_for_children),
++		to_ns_common(nsexec->ns->cgroup_ns),
++		to_ns_common(nsexec->ns->ipc_ns),
++		to_ns_common(nsexec->ns->uts_ns),
++		to_ns_common(nsexec->ns->net_ns),
++#ifdef CONFIG_TIME_NS
++		to_ns_common(nsexec->ns->time_ns),
++#endif
++	};
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(namespaces); i++) {
++		int err = check_nsexec_ns(namespaces[i]);
++
++		if (err)
++			return err;
++	}
++	return 0;
++}
 +#endif /* CONFIG_NSEXEC */
-diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
-index 13621e9e233e..b32d540504fc 100644
---- a/include/linux/lsm_hooks.h
-+++ b/include/linux/lsm_hooks.h
-@@ -121,6 +121,9 @@ struct lsm_blob_sizes {
- 	unsigned int lbs_bpf_map;
- 	unsigned int lbs_bpf_prog;
- 	unsigned int lbs_bpf_token;
++
+ static struct security_hook_list landlock_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+ 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
 +#ifdef CONFIG_NSEXEC
-+	unsigned int lbs_nsexec;
++	LSM_HOOK_INIT(nsexec_share, hook_nsexec_share),
++	LSM_HOOK_INIT(nsexec_clone, hook_nsexec_clone),
 +#endif
  };
  
- /*
-diff --git a/include/linux/nsexec.h b/include/linux/nsexec.h
-index 5e1d40e51205..750199922a7d 100644
---- a/include/linux/nsexec.h
-+++ b/include/linux/nsexec.h
-@@ -64,6 +64,9 @@ enum nsexec_state {
- struct nsexec {
- 	refcount_t		usage;
- 	int			exit_code;
-+#ifdef CONFIG_SECURITY
-+	void			*security;
-+#endif
- 	struct user_namespace	*user_ns;
- 	struct nsproxy		*ns;
- 	struct pid		*init_pid;
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 9c8f8da83251..2c613978e584 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -84,6 +84,7 @@ struct audit_krule;
- struct ns_common;
- struct user_namespace;
- struct timezone;
-+struct nsexec;
- 
- enum lsm_event {
- 	LSM_POLICY_CHANGE,
-@@ -2471,4 +2472,40 @@ static inline void security_initramfs_populated(void)
- }
- #endif /* CONFIG_SECURITY */
- 
-+#ifdef CONFIG_NSEXEC
-+#ifdef CONFIG_SECURITY
-+int security_nsexec_alloc(struct nsexec *nsexec, unsigned int flags);
-+void security_nsexec_free(struct nsexec *nsexec);
-+int security_nsexec_share(struct nsexec *nsexec, struct ns_common *ns);
-+int security_nsexec_clone(struct nsexec *nsexec);
-+int security_nsexec_kill(struct nsexec *nsexec, int sig);
-+#else
-+static inline int security_nsexec_alloc(struct nsexec *nsexec,
-+					 unsigned int flags)
-+{
-+	return 0;
-+}
-+
-+static inline void security_nsexec_free(struct nsexec *nsexec)
-+{
-+}
-+
-+static inline int security_nsexec_share(struct nsexec *nsexec,
-+					 struct ns_common *ns)
-+{
-+	return 0;
-+}
-+
-+static inline int security_nsexec_clone(struct nsexec *nsexec)
-+{
-+	return 0;
-+}
-+
-+static inline int security_nsexec_kill(struct nsexec *nsexec, int sig)
-+{
-+	return 0;
-+}
-+#endif /* CONFIG_SECURITY */
-+#endif /* CONFIG_NSEXEC */
-+
- #endif /* ! __LINUX_SECURITY_H */
-diff --git a/kernel/nsexec.c b/kernel/nsexec.c
-index 761f994977c1..4ba295e86ccd 100644
---- a/kernel/nsexec.c
-+++ b/kernel/nsexec.c
-@@ -41,15 +41,13 @@
- #include <linux/uts_namespace.h>
- #include <net/net_namespace.h>
- #include <linux/idr.h>
-+#include <linux/security.h>
- #include <uapi/linux/nsexec.h>
- 
- #include "exit.h"
- 
--void nsexec_put(struct nsexec *c)
-+static void nsexec_free(struct nsexec *c)
- {
--	if (!c || !refcount_dec_and_test(&c->usage))
--		return;
--
- 	if (c->ns)
- 		put_nsproxy(c->ns);
- 	if (c->init_pid)
-@@ -61,6 +59,15 @@ void nsexec_put(struct nsexec *c)
- 	kfree(c);
- }
- 
-+void nsexec_put(struct nsexec *c)
-+{
-+	if (!c || !refcount_dec_and_test(&c->usage))
-+		return;
-+
-+	security_nsexec_free(c);
-+	nsexec_free(c);
-+}
-+
- static __poll_t nsexec_poll(struct file *file, poll_table *wait)
- {
- 	struct nsexec *nsexec = file->private_data;
-@@ -143,6 +150,7 @@ static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
- 	struct ns_common *old_time_children = NULL;
- 	struct ns_common *old_ns = NULL;
- 	struct ns_common *ns;
-+	int ret;
- 
- 	if (arg > INT_MAX)
- 		return -EBADF;
-@@ -173,6 +181,10 @@ static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
- 	if (!nsexec_may_use_ns(ns))
- 		return -EPERM;
- 
-+	ret = security_nsexec_share(c, ns);
-+	if (ret)
-+		return ret;
-+
- 	scoped_guard(spinlock, &c->lock) {
- 		if (c->state != NSEXEC_INIT)
- 			return -EBUSY;
-@@ -321,6 +333,7 @@ int nsexec_send_signal(struct file *file, int sig,
- 	bool any_perm = false;
- 	int other_err = 0;
- 	struct pid *pid;
-+	int ret;
- 	int nr;
- 
- 	if (info || flags || sig < 0 || !valid_signal(sig))
-@@ -330,6 +343,10 @@ int nsexec_send_signal(struct file *file, int sig,
- 	if (READ_ONCE(nsexec->state) != NSEXEC_RUNNING)
- 		return -ESRCH;
- 
-+	ret = security_nsexec_kill(nsexec, sig);
-+	if (ret)
-+		return ret;
-+
- 	scoped_guard(rcu) {
- 		read_lock(&tasklist_lock);
- 		idr_for_each_entry(&pid_ns->idr, pid, nr) {
-@@ -493,20 +510,20 @@ static struct nsexec *nsexec_create(unsigned int flags)
- 	user_ns = nsexec_create_user_ns();
- 	if (IS_ERR(user_ns)) {
- 		ret = PTR_ERR(user_ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 	c->user_ns = user_ns;
- 	ns_ref_active_get(user_ns);
- 
- 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
- 		ret = -EPERM;
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
- 	if (IS_ERR(ns)) {
- 		ret = PTR_ERR(ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	if (ns->time_ns != ns->time_ns_for_children) {
-@@ -517,10 +534,14 @@ static struct nsexec *nsexec_create(unsigned int flags)
- 	c->ns = ns;
- 	nsproxy_ns_active_get(ns);
- 
-+	ret = security_nsexec_alloc(c, flags);
-+	if (ret < 0)
-+		goto err_free;
-+
- 	return c;
- 
--err_put:
--	nsexec_put(c);
-+err_free:
-+	nsexec_free(c);
- 	return ERR_PTR(ret);
- }
- 
-@@ -681,6 +702,10 @@ int nsexec_prepare_fork(struct kernel_clone_args *args)
- 	if (ret)
- 		goto err_forking;
- 
-+	ret = security_nsexec_clone(nsexec);
-+	if (ret)
-+		goto err_forking;
-+
- 	args->nsexec_file = no_free_ptr(file);
- 	args->nsexec = nsexec;
- 	args->nsexec_bootstrapping = bootstrapping;
-diff --git a/security/lsm_init.c b/security/lsm_init.c
-index 8d5ecea99c46..374a09c124a7 100644
---- a/security/lsm_init.c
-+++ b/security/lsm_init.c
-@@ -316,6 +316,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
- 	lsm_blob_size_update(&blobs->lbs_bpf_map, &blob_sizes.lbs_bpf_map);
- 	lsm_blob_size_update(&blobs->lbs_bpf_prog, &blob_sizes.lbs_bpf_prog);
- 	lsm_blob_size_update(&blobs->lbs_bpf_token, &blob_sizes.lbs_bpf_token);
-+#ifdef CONFIG_NSEXEC
-+	lsm_blob_size_update(&blobs->lbs_nsexec, &blob_sizes.lbs_nsexec);
-+#endif
- }
- 
- /**
-@@ -460,6 +463,9 @@ int __init security_init(void)
- 		lsm_pr("blob(bpf_map) size %d\n", blob_sizes.lbs_bpf_map);
- 		lsm_pr("blob(bpf_prog) size %d\n", blob_sizes.lbs_bpf_prog);
- 		lsm_pr("blob(bpf_token) size %d\n", blob_sizes.lbs_bpf_token);
-+#ifdef CONFIG_NSEXEC
-+		lsm_pr("blob(nsexec) size %d\n", blob_sizes.lbs_nsexec);
-+#endif
- 	}
- 
- 	if (blob_sizes.lbs_file)
-diff --git a/security/security.c b/security/security.c
-index b4d60dcf4880..5d16e248ce37 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -30,6 +30,7 @@
- #include <linux/overflow.h>
- #include <linux/perf_event.h>
- #include <linux/fs.h>
-+#include <linux/nsexec.h>
- #include <net/flow.h>
- #include <net/sock.h>
- 
-@@ -5796,3 +5797,74 @@ void security_initramfs_populated(void)
- {
- 	call_void_hook(initramfs_populated);
- }
-+
-+#ifdef CONFIG_NSEXEC
-+/**
-+ * security_nsexec_alloc() - Allocate LSM blob and check nsexec creation
-+ * @nsexec: the new nsexec
-+ * @flags: creation flags passed to nsexec_open()
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int security_nsexec_alloc(struct nsexec *nsexec, unsigned int flags)
-+{
-+	int rc;
-+
-+	rc = lsm_blob_alloc(&nsexec->security, blob_sizes.lbs_nsexec,
-+			    GFP_KERNEL);
-+	if (unlikely(rc))
-+		return rc;
-+
-+	rc = call_int_hook(nsexec_alloc, nsexec, flags);
-+	if (unlikely(rc))
-+		security_nsexec_free(nsexec);
-+
-+	return rc;
-+}
-+
-+/**
-+ * security_nsexec_free() - Release LSM blob from @nsexec
-+ * @nsexec: the nsexec being freed
-+ */
-+void security_nsexec_free(struct nsexec *nsexec)
-+{
-+	call_void_hook(nsexec_free, nsexec);
-+	kfree(nsexec->security);
-+	nsexec->security = NULL;
-+}
-+
-+/**
-+ * security_nsexec_share() - Check permission to share @ns into @nsexec
-+ * @nsexec: the target nsexec
-+ * @ns: the namespace being shared
-+ *
-+ * Return: 0 if permission is granted, negative error code on failure.
-+ */
-+int security_nsexec_share(struct nsexec *nsexec, struct ns_common *ns)
-+{
-+	return call_int_hook(nsexec_share, nsexec, ns);
-+}
-+
-+/**
-+ * security_nsexec_clone() - Check permission to spawn into @nsexec
-+ * @nsexec: the target nsexec
-+ *
-+ * Return: 0 if permission is granted, negative error code on failure.
-+ */
-+int security_nsexec_clone(struct nsexec *nsexec)
-+{
-+	return call_int_hook(nsexec_clone, nsexec);
-+}
-+
-+/**
-+ * security_nsexec_kill() - Check permission to signal @nsexec
-+ * @nsexec: the target nsexec
-+ * @sig: signal number (or 0 for permission probe)
-+ *
-+ * Return: 0 if permission is granted, negative error code on failure.
-+ */
-+int security_nsexec_kill(struct nsexec *nsexec, int sig)
-+{
-+	return call_int_hook(nsexec_kill, nsexec, sig);
-+}
-+#endif /* CONFIG_NSEXEC */
+ __init void landlock_add_ns_hooks(void)
 -- 
 2.47.3
 
