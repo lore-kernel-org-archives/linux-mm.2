@@ -1,163 +1,161 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE192606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20EA7606A332
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPVYaDZL
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XK1thbuY
 Received: by kanga.kvack.org (Postfix)
-	id D84226B0602; Tue,  1 Dec 2026 10:35:04 -0500 (EST)
+	id 35C146B05EA; Tue,  1 Dec 2026 10:42:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D34F76B0603; Tue,  1 Dec 2026 10:35:04 -0500 (EST)
+	id 333046B05FF; Tue,  1 Dec 2026 10:42:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BFC846B0604; Tue,  1 Dec 2026 10:35:04 -0500 (EST)
+	id 2494B6B0601; Tue,  1 Dec 2026 10:42:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9840C6B0602
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:35:04 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2EB9780EC3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:35:04 +0000 (UTC)
-X-FDA: 85495812528.18.5D60A50
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 6173320008
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:35:02 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oPVYaDZL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id F1F4D6B05EA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:42:23 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7394D160F1E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:42:22 +0000 (UTC)
+X-FDA: 85495830924.27.2FEBE62
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 0DF7C4001B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:42:19 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=XK1thbuY;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf27.hostedemail.com: domain of agordeev@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=agordeev@linux.ibm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796139302;
-	b=pBNsvFLJHw3SlbKVhPIfKW6jVy234KTyphC7oHGYoiRXuJsW3KSovmVt26WgrWwQ5P/uvN
-	9YgTwGxGT2a/fDwNjjmJAtziGS2IrdbDCMoXxRQ37Xk+Fl1Z66HoJbhCqvbe5D33+kiHtQ
-	tLVNd3T1KZsCcP77lFROE1ynipsLsEA=
+	t=1796139740;
+	b=rb+zydbeswb/+bAne4d7reH2VToOAi7HGf7a70+vyrA2l5y9ZOB7oleg20dNqfXTy8rImE
+	sNkcoi2NBiDiCEFurZUNJo6TlCE7QDDOPRvBAznoVWSyEegd4FP6nPpdsntmmqRBVTMtPr
+	4QcIZiGIwNHMrL5LrtOwLkzWyfRGBFU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796139302;
+	s=arc-20220608; t=1796139740;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=US1aS9cwGKv4JodbxlKwObIxtmMsDRz5WHFdZLeY9QQ=;
-	b=1LANYpS4vAJSoix/Fj6v97aEsnsEwIAgunjXEg5fVVbFp4yEyWlCUxl7L5yjXFy9VL+7No
-	uSABNkmsOwW9ISA7uln6Hj/Q99mTgW6LAxZnhqP+VrpoOY1BVZmhKrTBJm12c9mGenuu9H
-	fOZD6o5M8tMHeIL9VNO9mAOSmaTtvZU=
+	bh=TZ8FcjrmBBVJidCmNpOWEjyB+WqQ6i1hIE92pJPzknc=;
+	b=NLguTQQ8uw7CgiOR9SR7vKdOAdeJkhoAaHscpvQuj2qckASyXo3wz9FCauCen9GMjxJGOP
+	Y173U6jQFwripiE/XelnVBTOqGl1q4hdwWj/xnT5Eop2A4zXv6diQjNPF36ImHV419xNcf
+	/U1h2p7zsx2Uf0PQH/6ThmtmGsTpJPc=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oPVYaDZL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D449962115;
-	Tue,  1 Dec 2026 15:35:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B71A1F00923;
-	Tue,  1 Dec 2026 15:34:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139301;
-	bh=US1aS9cwGKv4JodbxlKwObIxtmMsDRz5WHFdZLeY9QQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oPVYaDZL1QwDJKajERqgzD1DBgvVLtTlF9HUNaCvwn2EzhnsRfnGOURXAugqKnIdJ
-	 HGpVv36vOR1oI4qkM82YYJm0COR6WHkJF2Qe8zykQRNnSrU+McHHgwUJXCYDCkKAgs
-	 uUTq3Gpulh5SWc3K7fyt9J6sjAj1l0GZjJWITZZ5FO886dJMHO6goIoMhlkuxy4TfC
-	 BOMbEdsvzYjtJSe+U9Q4obBtfV5LyA+X4fkYRbMNpA5C0YNGEiF3WVX0vZnpymjhku
-	 fj/QbIBxLBsW4y1hV4ITbHAkY7AEK3aowQAs2Tl1QvgzaZGeYqZtQoqMunz1+kb1gU
-	 ENQ3oeCNppysQ==
-Message-ID: <c788e991-861c-478f-8558-1b7d6b6f1f2c@kernel.org>
-Date: Tue, 1 Dec 2026 16:34:46 +0100
+	imf27.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=XK1thbuY;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf27.hostedemail.com: domain of agordeev@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=agordeev@linux.ibm.com
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F5nZJ2132221;
+	Tue, 1 Dec 2026 15:41:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=TZ8FcjrmBBVJidCmNpOWEjyB+WqQ6i
+	1hIE92pJPzknc=; b=XK1thbuYggA8iATISmEx7OUPhN4ioIjCZ6CCHqrt9xb38/
+	4sggMy4lmuGWhwpOxx96MSydAbz8xLWi/l57gupV1Fy6gjIInO7clrKT3K1/U6Tw
+	cwymUdIKaX3SB4SCzuyatI1x1331u94IjwguyN3K6pRC073uvEuWEc0Pw9mgg/GE
+	mwplRuxkcd/uQOj50s9XibLJRlwKvN7HN0+jg556dTgF5f2CDWAFVzJH+Dxp8RFP
+	Lh+L3iP8yA3wOyVsVtfdww59NsZZWdt308NVzi1BLC2JRICTn/C6uLz00EBFJOqC
+	+MLXG+aURpuwn+8V/VsCfMkbkVktRsN24QX51r0Q==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5wc26-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 15:41:53 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1FDa8c600022;
+	Tue, 1 Dec 2026 15:41:52 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq02rm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 15:41:52 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1Ffm3v56492362
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 15:41:48 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5087B20049;
+	Tue,  1 Dec 2026 15:41:48 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9DEC620040;
+	Tue,  1 Dec 2026 15:41:45 +0000 (GMT)
+Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.111.55.67])
+	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  1 Dec 2026 15:41:45 +0000 (GMT)
+Date: Tue, 1 Dec 2026 16:41:43 +0100
+From: Alexander Gordeev <agordeev@linux.ibm.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: David Hildenbrand <david@kernel.org>,
+        Baolin Wang <baolin.wang@linux.alibaba.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+        Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+        Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+        Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+        Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+        Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+        Kyle Zeng <kylebot@openai.com>,
+        Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+        linux-kernel@vger.kernel.org,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+        linux-s390@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH for 7.4-rc2+ 4/7] s390/mm: always clear
+ _SEGMENT_ENTRY_READ in pmdp_invalidate()
+Message-ID: <2e9cff95-87ed-4896-9ef2-ce712aa3c79c-agordeev@linux.ibm.com>
+References: <20261015-anon_vma_uaf_fix-v1-0-7b977303b42b@nvidia.com>
+ <20261015-anon_vma_uaf_fix-v1-4-7b977303b42b@nvidia.com>
+ <0dcaca2f-7669-4b20-9204-68ed13d77ffb-agordeev@linux.ibm.com>
+ <6EB52D7C-F253-4698-9A4C-B649E87AC603@nvidia.com>
+ <ecaafbe5-f02f-4dba-8200-c66c26e5710c-agordeev@linux.ibm.com>
+ <6FC6CDE1-3A57-4546-8C1C-6E68352D3499@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] RFC: mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
-To: Kairui Song <ryncsn@gmail.com>
-Cc: Zhang Peng <zippermonkey@icloud.com>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- "Borislav Petkov (AMD)" <bp@alien8.de>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>,
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>,
- Mel Gorman <mgorman@suse.de>, Sasha Levin <sasha.levin@oracle.com>,
- Rik van Riel <riel@redhat.com>, Ingo Molnar <mingo@kernel.org>,
- Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrea Arcangeli <aarcange@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261118-file_folio_flush-v1-0-e9e739ed14e0@kernel.org>
- <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
- <CAMgjq7DWWCF_iB+GmTciuXr=m=uk7mMmidvY=8yg6MH98X4oPg@mail.gmail.com>
- <a4e42a3c-de26-40f1-8899-ae3f551ee3de@kernel.org>
- <CAMgjq7BKmLDCAspgLhk=hsXV-qO07NXZRYAXXQ2dGVefgy19yg@mail.gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <CAMgjq7BKmLDCAspgLhk=hsXV-qO07NXZRYAXXQ2dGVefgy19yg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 1zh87z887rqybejpox3sq4dyhmrif4ff
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6FC6CDE1-3A57-4546-8C1C-6E68352D3499@nvidia.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: r3srgY8WudDnJiRPbhSwncluznf_aexG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MiBTYWx0ZWRfX6Pq0I5O5pMNJ
+ L4OzKocUn/oFU7i/n2/P71j/558tAAcUSeCe8P/hlk7vF2d2gAvmcVg85zpVaT0dCR6cGnLlR/b
+ CDhbkdRWtuITTJo3usHJAXwxygiIys8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MiBTYWx0ZWRfXxPCoPMKRZmU0
+ VxfJt9Q738UPlO/Kz4c7WcB+DiPatl5ncj9sI8Jd1dvlivFo+2v8OYLk+8U9LXINga8SccayZhS
+ cRBneb5cOK4T490cWk9nktfGZezXaQJizaHNqthoyDBz4KHKA47f88aBhOMf4hT3LAWWSi2s6SJ
+ cV/iBrV5alBL5spkS4vKkIsnXLja0nj/E2AkxxleaPErp0WQ64fQTVijyVOGLenVdznB6MsrdCp
+ Uv4n68E0KTdmd2uiuaPzMWYia3V17tvYYHC6DDuelTrQwBPAs4t9gKkZjQ59y6CavpCDh+pj95d
+ qgzneOwXQ1C4RW2C3eDZg2X5ycSzHK8O0rsdDt5EFZAeJL9IGu7wt6Hbg/G8FiXAVlCWZpFpevF
+ vyzhBXPKmSFSuE3piyM9Sw+lxhs1KFxEC60BuFjcDsEuA/tJO5J4S3+L8Nc8cZETL76VErLLL1v
+ n9lzwIZallZ1JogvsOA==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0eeac1 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=WclinOlt2HLyO5f_3UUA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: DzVVj1L6uYqMNTX_AhGqIamF7Ul0HpBn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010062
+X-Stat-Signature: xb8ho5355tk4imns3aszrqdn9zcyimbw
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6173320008
+X-Rspamd-Queue-Id: 0DF7C4001B
 X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796139302-124734
-X-HE-Meta: U2FsdGVkX18pSQeqnRuAqrvub5yuFE3VHaZle057N9Bq/fGR8UKPX1xqygKJFcrI1+bAxVp2FBfZb8xdQ6AguCLe/LjQ809QrIsZh2DmvPsjjkI2l0ynRoGJSm4Os7hnVXEJVUI8dRtK6nzr932iBnL5yGdNzcN7TX6xurQ6txAYf2DD3oGxI/PQmy73pu9ZtObsEVHMB6ye2iC3vDA7diKQLRPKHmaIlunvLYW0PFkzoUkqUapcXmn3/13P3GpiEHdOzKUcc20ZqkjUDozFFqd8QukNJkkiXk/lCd+hK8I9RyGTPS4qUbv2WJh2pmiV5Hu+vhrxRutxGY5S5RYn0G4Yyn3VS5ccJDh2NkNeVrV+KsuhW1Br91O6fp2eWZjduyfAWm6KJI5diD9s5aB6yCGB1zatCwCPZiooJlmjH188WsvRLEaNKr/vf7jDKZOh8qJQ04zA4droqxbfP/NOoajQlekf067fpsdgKZV7Ej1axC4tULCZUiH0qSX2riwpxh1CdcpOOuyjxgQ3uv3VaZ5xjlTo/Sobq5x5Dpm2binBPzz/LQyNrimXxV2/BV8agxsV30+RExYnnbEmvHDtL1sS2KACNTcV3uV8T2t1QiYT++NjU4W1Tf+gB0PNSGH5CMrkQikns2xoldLPYd9tLZjHGDhvPDS5IatmpW7eLaa3Mk0sg8XE+j5hdTIkX6oI7/znQP/Ah2TC7hCkPTsx3jq3CUCYUJFdf1gj+QAf75secQEJDNzd4q2ZeDO4QmItsh9XFaoTNqLtNFq8NkyXRbg5l9pUbLfXrggANmtVO3ony+Fu4G8gJYvl739Md2uquPZJ7B6q2zeTbvial9rdHoBanFf9ifL+FbVIcOxYEYFyfwiQjvEAUOpIT3x8XTeXtwVfpVGqIRHrXzCPYsZtF+BEKemIE7j70/SzGLgjoWNN7vzs0341v/fpN52wrp0vcbr/a52dCMcQdLXSkrf
- i7XX8ot2
- 8/O5Oqtdoi+boB3NLBKyY/DjI4ukaSGbkjbr4hdaWioSHtKO81RpE29W31RYBWENOuTDEG2ZAp/tPuBsHPwnjEEexXI7smiCFdTLhS4RKpAgeWTOOQT4bYNX4fiGln9U7umvpFyO0pCbCixUXJtcmt5A4gdOFHnVEwQO2orezCopzNoj/gIUZw9MYMg7oIY16Lct4uyhIErKHF7132avqZMiP5DkhTeIxboc3jO5lohJvKm8gWyKLNjxp6ub4KSxoAXD42ZflEF6pWSIVRPQ0VZo9z6+zx/SSf9I6kPyvWWTlt0byH8XzXWNGKPB5cEcEKj2lwLdDIfjrw6JrcPOGsk82TyZKMkcR0pnQDZtAAeDdNtb8dVtuMDaUifS0jISYrgIdkcM+1omN6YmE3Sv/Vl2OhrfpSZ17fafbEbbnHr0IWzTgjBKF60UR2BT8THPI7qQRACpwXt8KMfA7nLLbP+JWg7qtbYwutVwsUqJjc4SuSHmrnI4EUDqgwRwi6kW5jG76LZsfIsXjErnLQj6Aknhcng6he2qtgfCv72Rf5S5jfxOX3Z3x6FdzUpGQefFyW3g3HFalsdlT/P8HqkzDl9EllfVTlaJUlkjb
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796139739-903562
+X-HE-Meta: U2FsdGVkX19cM8oEwZObAWVnigd+q2F+a8k57IP77XXhArsNPEGcxvop7FBSZtnOuVBLz5GPPmR1s5xbOeDDk0g1ZAPL4kd1eHhwVn+QCWgcIvyoZE7o+E2xd/5HfHYCZUw59XXnooCafi50Q7kM/h5ar37EvJOEqb2EngWb2YnDs/1hWN6fk2xYObpuAujYAyXdhPa78e2aYTDEpetuMnorPTjLgxJfgiNHHK9C6zWVEO0vA/wDrCLQnB88hQ2kvtVH6dr/4f0OOpfB9+lBpkQYn+g6DGZNUsBhLwL9qeXQYRDx8xd1yMIG68uOxuQXTc6poaQFqcFQRtRwRBkUEMiTEGJvSJsY5hoyLWW5zI/t7HPb+rX+/OgxF3gi9KrLabJIOS2oPzOGGRlQWLjHJMImxrOiSXIN8o4VbuvPd+LiUkwNMPK2A3QLnP54II+Pp5nvy2MLZms4Agfx6otMRZdKVe3AVqkvFxVIow/5A+esqKuTt0l23psE47+LjhU+JQ/mMSV0mTkSxhXkM3qMGEddF6EVOLoZMd9yDkqDenL5hRoaICkwDdZRa6JzTQnI3EWb8IpOzXDOz2Q4xtfY3enBgYx64kBLSw8dQaGTdAfk6ZY1vSuvhXElliCcaGqXFLTUReJk7cLrXqbUK2e66bl0CUVPgGIg3FuY2os8OEMciM8QRm/RzTLDSA5eXCfgC56fv8MJ38gdSMifIB1DSblPIvOzJyEqw0Gyqw83NUn+yxvkYItQChweOypclevXm5dSHgB1GhsXlRInjwn1VnNRJWdx4bZVQnZ0ofH15vg6oT+BYPT+RY9G6huOHxbU/XX0/LlzH+nWy6Wk4AkTo0Tznb5/AwAWsL6fQBvHCOc+DX7Fv8RJoDb2dzXzndJXEDtBDZf8iW8LyLJwTL57nHFzigcxQE9ULL9wv2erk1JSzo0vmjoa76EITrF7DDeuxC5+yujAPTf2XHap6IY
+ D1qclp3z
+ OnD9WhuMqI40MQDtrWNIIQl8WzTnP4REImq0r+mwwtQrpNon0C78pjO1nQFMxgeA5OPqkxosiAD9PzGsU6Lh32nU53BTAlmmWEQFxwMhAR/sidF5QH3KELyDcoPZ3S2K/BXofmTHrtFY0PoIrdi1zlUyvu73tzVy8YtAT15lW1+8IY1jVaHQrP07ncJc4gE23lH/v7MVZHa0IGhuCKDOtSghXio2bGktyut6nAa1LE1HagjuxWHOXFoECaDECtx5F7t2yCmrSWM85abjRB10RSG3z0A7IUPVqrL6/E9BlSaGNRhz3LJTDbT55yOP5QSntWhy8DLBGkOh0c7E3W147rmfQd3uRmuHpoNh95UJ/MuUgUwvdhrucWpGvYsHfZoM+hhPeVq3zFWiCwh+C3+hnRQkMUQXpqcc/xflLMh+OEMrcM3ujXnXtffaIzRQ8r/2HpQ5WLJ4Ef1HnZXJV3Z0C05ARNr+dFjIdviSTi4OiYApKayHe5wisN3OKZ14kVLSyG8EyKFqx8RE3b7+QTEPgUKejpRiYs3Vr4To37TfNFrwFRQXxKQ2W707QA4ER0nVBHUynsB7EV+h8q5I=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -166,135 +164,17 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/29/26 12:41, Kairui Song wrote:
-> On Sun, Nov 29, 2026 at 7:30 PM David Hildenbrand (Arm)
-> <david@kernel.org> wrote:
->> On 11/29/26 12:20, Kairui Song wrote:
->>> On Wed, Nov 18, 2026 at 5:22 PM David Hildenbrand (Arm)
->>> <david@kernel.org> wrote:
->>>
->>> Thanks for taking care of this!
->>
->> Thanks for the review, I'm planning on sending #3 and #4 out soon.
->>
->>>
->>>
->>> I'm not sure locking that many folios at once is safe under pressure.
->>> Our first TLB batch flush series internally kept every folio locked,
->>> but we found that unlock them improved performance further for
->>> some workloads so we switched to the posted version from Peng.
->>
->> Yeah, I don't see a way around not destorying performance:
->>
->> I have further below.
->>
->> "Note that khugepaged and batched (async) folio migration already keep up
->> to HPAGE_PMD_NR (e.g., 512 with 4 KiB pages) small folios locked after
->> unmapping them with a deferred TLB flush; migration even allocates new
->> folios, possibly entering direct reclaim, before flushing the TLB and
->> unlocking them. Both also call MMU notifiers while keeping other folios
->> locked, just like we do now."
->>
->>> But to fix the flush issue we do have to keep them locked though.
->>
->> Yes, unfortunately.
->>
->>>
->>> There is no deadlock, but seems fragile. e.g. shmem_get_folio_gfp()
->>> takes a plain folio_lock(), so a thread faulting a parked folio waits for
->>> the whole batch while holding mmap_lock, and the batch can be
->>> blocked by any non-trylock part of rmap/splitting. The per-folio hold
->>> time is much longer too. Maybe we can optimize other parts later
->>> instead if there is any actual regression.
->>
->> Yes!
->>
->>>
->>>
->>> I'm trying to make the swap table allocation sleepless, so we no longer
->>> need to worry about that :-D Lian and Chris are pushing on the swap
->>> queue series and it should come after that.
->>
->> That would be nice" :)
->>
->>>
->>>
->>> Hopefully the swap side can get rid of this too. The discard attempt is a
->>> historical thing to avoid OOM on super slow discarding devices, reclaim
->>> throttling (which is being unified for MGLRU) can handle that instead.
->>
->> Ack!
->>
->>>
->>>
->>> Using a list is usually bad for performance IMO, Peng used a folio_batch,
->>> which I'm also a bit concerned about stack usage-wise.. The overhead
->>> could be trivial though, I tested this series and it's working
->>
->> Yeah, if a batch is a better fit (and we can tolerate stack usage) we should
->> ideally optimize it on top of this here.
->>
->>>
->>> Ultimately I think we want just one or two unified batches for the whole
->>> reclaim loop: from the very begiing of the call stack,
->>> SWAP_CLUSTER_MAX is 32 which is the typical starting budget
->>> under pressure, close to the folio_batch limit 31 already, and
->>> we have a few of them already too.
->>
->> Ack.
->>
->>>
->>>
->>> folio_list can get repopulated from shmem (pageout() passes it to
->>> shmem_writeout()), so the loop can leave N already-flushed folios behind and
->>> get NULL from it. Should be fine, but it blurs the two stages.
->>
->> Yes, I didn't find a simple way to improve that without reshuffling the code
->> massively.
->>
->>>
->>> ...
->>>
->>> This looks... really weird; it will be much cleaner with Peng's cleanup I
->>> guess.
->>
->> Yes, please do cleanups on top once we have it fixed. This all needs to be
->> separately cleanly into stages.
->>
->>>
->>>
->>> The writeback part may better at least have a folio_set_reclaim() so they
->>> don't miss a rotation? Better if we can reuse the pre-stage checks by
->>> splitting that part out properly.
->>
->> Is that something you want me to change in this patch?
->>
->>>
->>> I tested this on x86 under pressure (40 GiB in one process with
->>> swap, 4 processes concurrently, and 4 memcg-limited cgroups reclaiming
->>> concurrently): TLB shootdown IPIs dropped by 90%, wall time by 30%.
->>> Clean page cache seems unchanged, and on arm64 nothing changes
->>> either. Really nice result!
->>
->> Thanks for the test! That's what I was expecting in the common case. It took a
->> while for me to figure out how to have the patch minimal and yet not harm
->> performance ... and while it even improve performance for the dirty case.
->>
->>>
->>> So it looks good to me, just a few nits and a lot of cleanup to be done.
->>
->> Thanks! Yes, I hope you guys can figure out cleanups on top of this.
->>
->> Is there anything specific you want me to tackle in this patch before I resend?
-> 
-> I just noticed the folio_list issue was also pointed out by Zi, with
-> that fixed I think it's good enough.
-> 
-> The folio_set_reclaim part is kind of trivial
-Yes, let me just include that.
+On Tue, Dec 01, 2026 at 10:06:11AM -0500, Zi Yan wrote:
+> Thanks. What is the plan for upstreaming this? 7.4-rcX or 7.5-rcX?
+> I would like to keep track of it for V2, since Patch 6 and 7 depend
+> on it. In addition, I will need to convert 3 more places in V2 to
+> use pmdp_invalidate(), so V2 will take a while.
 
--- 
-Cheers,
+This is 7.5-rc1 material. Do you expect v2 could make it into 7.5?
+If so, I would rather get it as a whole via the mm tree.
 
-David
+Thanks!
+
+> Best Regards,
+> Yan, Zi
 
