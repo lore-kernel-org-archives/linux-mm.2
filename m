@@ -1,103 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24719606A6A6
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED3A2606A6A1
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/JLVzzM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqU6Pa23
 Received: by kanga.kvack.org (Postfix)
-	id 7F48F6B064C; Tue,  1 Dec 2026 15:19:37 -0500 (EST)
+	id C13C06B064D; Tue,  1 Dec 2026 15:19:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7CC2E6B064D; Tue,  1 Dec 2026 15:19:37 -0500 (EST)
+	id BEABA6B064E; Tue,  1 Dec 2026 15:19:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6BAA16B064E; Tue,  1 Dec 2026 15:19:37 -0500 (EST)
+	id AD8AC6B068F; Tue,  1 Dec 2026 15:19:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2D3826B064C
+	by kanga.kvack.org (Postfix) with ESMTP id 8CC586B064D
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:19:37 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C3A0781046
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:19:36 +0000 (UTC)
-X-FDA: 85496529552.15.56104EA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id A89FE18000F
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 096D3A9060
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:19:37 +0000 (UTC)
+X-FDA: 85496529594.02.0035DC9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id C1BDD40005
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:19:34 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="V/JLVzzM";
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nqU6Pa23;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf04.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796156374;
-	b=6qzxYyUEGEV6ya1eWtCV9x/6eI2vByPm4TCLBOWLRJt9Zq1pVIzej1yKmn767Ha26n3+kq
-	L3R44cA5AJTUDps0ANjjEILLzcQnj0++YVoD3CMRJ0F5n9KwjMw74Y3MmhOAn2PyRTpG3Z
-	yQLohnJrnxAU6twUSBaty87EJkSr8wM=
+	t=1796156375;
+	b=UdBWHG+4Enlaa6kXc2GR1KAWcGH6tftWlVsGOwa8DKAYBBlLg1yVIdUjHEaEEP6+OCJZlL
+	29xaNNvpXrv8YfJdEput3e2uj8Ve2u1ZelPsW8hCRDafnEDiaclfpgywbhzj0gJdUASuC/
+	Qq/duoXp2/oVqFY9In24GG+a8IyvcQo=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796156374;
+	s=arc-20220608; t=1796156375;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=T7v8Yp4MHNbIUJp0souvsEjuSKCWSOh51yOICoGtbRc=;
-	b=eQh9xvPBavxURFTaCvDNE4nQZOxZesnmSzDa/BOf7gtG6lpLKw/0l8J6LeuVFF3GWQOK+V
-	fhB5TDR0TUMVbnM9bdqrF+wgZPJB6H5YeqFu4oALp8rNugPUWmlxkeSl9n9L2uNTxdCSy+
-	tfsOdOOilrP2P8nxdoAvWpW5zF0udNc=
+	bh=ADtxp1m2CU2f66SsBfVjXk0iWj8z6vqdHngg3ft2pHQ=;
+	b=o+QKL1ufAPwdkDZ3gsKN4+bY0QsQzgv3jbLHeU9R3IKV0I/yIMYISXWhQIF9HCM000SKc3
+	ob8fXvWOHsr6g1/wqCra1Nxivw1K9y0q0CVMuG89smCrHMuCGXYNrHGzKivUdXI9GNY5fe
+	Kt2SljzWU+U091ojt3r1jD9fPJMEEDo=
 ARC-Authentication-Results: i=2;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="V/JLVzzM";
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nqU6Pa23;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf04.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3E49361299;
+	by sea.source.kernel.org (Postfix) with ESMTP id 16BC3448C6;
 	Tue,  1 Dec 2026 20:19:34 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796156373;
-	b=VB+ZpJwR2AR7l1cymNxnokO3nI7IhJj8ZNqP94cYY0wu7MS/P1luEjB3c+WgCX/YZafG
-	 OdVUxTMJ7bD2BrrjMjggWpUCRz8+7G0So65aw9bv/Ip0fsrDAC6LBFrBNOnGQzr5WvHLp
-	 1cSpeN/vwfQvWeFv9UpA1IoM0xj6lbViMJ1UrVF6QP2HgZ/gIwiPUJj358p8oEx/gcji9
-	 OlXkmKCfV5sj1Pdm+74mcx1OMzEcMH5mEpLftVklDHFGC6XtZlJ+LA8b5kUU9iAc1pHJk
-	 BrFJ7Gq+ifkwxQ4d/GtVEMuhFkNIkEc7JnAwy+aivyF5wj1KEQog1wR63/jgpB4pnxg==
+	b=ZqGIxtGlcdzdN+BmSJycA8gIvhR28n5BkN2HR/PX1/b0MwVIjF4PyK/aJRywuTDJhCPY
+	 9u7babGv8gUIKJU1rNpKDWMPjzvtgMhpXMSLdeTkZEYYmWOGuuq9/n+KdMKzSZpKb15zF
+	 NvoGanYwJmYF8FlQMbc2p61zz3gn7BmTeZvoIAe1sbgd+eWnqLuK6+1DUfTs2AO4+sMjH
+	 Bt2Otoqo7e4HprEyiFBXBXZbLDeSmJYlEWMkZbiKrz5rmy28u4UREuUgLOWCwhi6aZBEa
+	 KmW6r65x+ranDtZ7TLCIzOhQc+BFTSrM6JoF07GJpb+x5gC+w9wpHdbYgUsGIBXnTpQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796156373;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=T7v8Yp4MHNbIUJp0souvsEjuSKCWSOh51yOICoGtbRc=;
-	b=r+QMeq7kQetiogZ//H2LyQzYtLqC668t7MwC2WmQN7hn4wRH/XFMhrKdBbr3th+uMco4
-	 pVN5WQB4qJY2McCk9ILcgBPgSkG0gzeUJyDVVIXgEFKlyoB0x1sdNtVAZvwabeNJo9G9W
-	 p/2MHpTwPsWtpzWms/NLWXsUu5vBhe2SCqMjxwgfxRvt77Uh9AHAagM9CQMqP6DFOS2p6
-	 UVcwwdZdSUZ411nAEMu0P6TPvdTkw4jj3gTayLYZwuK9mUzBrqPW7gtc6cYKLC6D/B8qA
-	 pFoZZM/h6OZ3VpXqkxE4CuGgZaNtuh/JCITaZa3OkZociikrjFXiZ6hMAAO1zQl22BQ==
+	bh=ADtxp1m2CU2f66SsBfVjXk0iWj8z6vqdHngg3ft2pHQ=;
+	b=AFEaQvdJARrVN01rRkm26dHfOxXOdf4qG95vqhsO/WBg+6EY2AYj+5NfJOPTNZbXumkv
+	 RNQRwk4fPSS15Fdy18bauiMifetNgGSj6somsEts5Q45frm+3Z7kG9V7Su8YlxU0bApiD
+	 qATzSD8jvcSBBHtLSsd5fBcO+97FjCnejoOYMGMJ6cjJqIKBnlWkd/61KR/PIeOS2cZ37
+	 7QS4eXn6dehiNHozGTUl06CNPpCkmrWTekVGmZc+9RlntAGZOQZeusYrWIFGSHnzdiSNr
+	 GKCVKUDply8iRTw6PEdGn7ADBsHFhtCwUUIGHqtces98qcVrt7Cjm3EFc2WJq+kMsWg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C5FE81F00899;
-	Tue,  1 Dec 2026 20:19:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C775D1F0089F;
+	Tue,  1 Dec 2026 20:19:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796156373;
-	bh=T7v8Yp4MHNbIUJp0souvsEjuSKCWSOh51yOICoGtbRc=;
+	bh=ADtxp1m2CU2f66SsBfVjXk0iWj8z6vqdHngg3ft2pHQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=V/JLVzzMKGgirab8ISbHptoyLf654x9acrD2MwFDVkOJDFq4CrycLdCAZAHor4ez8
-	 VMP8Mv3blj8CQRUcSmMu4OhOlsMdSKfcZGqGLKwfTv/wIwKXbWYdFYjk0L9IlpD+cL
-	 GNcTmCd+uA5vvvnRxBB8BSYcVtJP69fNoqkElVwL+tEqhzmy5uQ0RikV6rtlr4Qwnp
-	 yWbd6Mr0Npy8fqZASNDOggywKwuzgVcRaLooQhVbGujCNWQwI3EKGGpsgwxQLocOWW
-	 +G36IlfACejFvJ1b8LIM6fapVWMMel2RqhKjifr436HZa/wWTUpmbnfM4aFXOQK8du
-	 lLlkvkABdpLbQ==
+	b=nqU6Pa23INYRa4V8Bkb5Y8hUrMiAWyOvAp9oBO80Gbp1IYbAvhmw6Fg9KYfnE+HgK
+	 OWJqrZSqD6LQaVnbvxraj73x8+40wVpdFEX488QM17pN60WmGXWK9n2N8+TSA1d5Qy
+	 5AY63IWDtDxslmFfARycwB3RyeCHtZPSvYXyKv2JsfRaST1JAR/DFp/kcELfxI/kzw
+	 ocarnfnKkGnaHiUbd+1oTXO+n2RTPwmImurVYjZX3lAYc+2uZekAtwHKe6JNZ67Da2
+	 HQuuJMsg48J5fu2jAWAmPpRysEsQ9rGBcRxmO9r1myEbi4JT7eZD7C8/J4V952f2ac
+	 QkE9TnPLDepeQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D76CE4F0A3;
-	Tue,  1 Dec 2026 20:19:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0AB534F0A7;
+	Tue,  1 Dec 2026 20:19:21 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 02 Dec 2026 04:18:44 +0800
-Subject: [PATCH v7 04/19] mm/mglru: make generation page counters atomic
+Date: Wed, 02 Dec 2026 04:18:45 +0800
+Subject: [PATCH v7 05/19] mm/memcg: add folio-based lruvec live helper
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-mglru-fg-v7-4-5965a96d86d0@tencent.com>
+Message-Id: <20261202-mglru-fg-v7-5-5965a96d86d0@tencent.com>
 References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
 In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
 To: linux-mm@kvack.org
@@ -132,11 +132,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>, 
  Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=5951;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=5615;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=dE7KrY9glx0aw8rzEMVdEniUBkigh8q3k/+4SpahVFc=;
- b=t2Bfq3cp5eyEp7DeZhhMezUfwJYwHnjfyRo9iffzr82F/Z5rnraaUwau1mVf/L7pSTpKtdi27
- XBHGWnFsFdjADBa2+uDc2dGjCz53NsK2RrlCn4kTiatFQ3nSroxF4IG
+ bh=XMnQOn1VILy0wq9uxdr+Q4Fs+OZkftRVeq3yjk1fu70=;
+ b=O8YxPrszpkViRRh26GWzP8SjRj+MZStCY/b0v7ty3EALJk217+JuzXioHm4wRW8G7R7n/Y2DA
+ ECniJb5vaCtDy+GZMPNXJFGYrPqOfukkYWUvd1pWTjPuLjWc0bpjVmz
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -144,18 +144,18 @@ X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
 X-Original-From: Kairui Song <kasong@tencent.com>
 Reply-To: kasong@tencent.com
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: e9cad76pig5uccwgtepfuwpcqse6oy1q
-X-Rspamd-Queue-Id: A89FE18000F
-X-Rspamd-Server: rspam02
+X-Stat-Signature: zi6erpfm9uo7849oyzt8h9wnyugyh16s
+X-Rspamd-Server: rspam03
+X-Rspam-User:
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796156374-147916
-X-HE-Meta: U2FsdGVkX18NSClqDeiuR1zo+BPeA4JM1FPJdPsx8Fe3t1Ji/JuEDzsw58sf828cRxqdtGn2bRmm1ST301KivZzwGoK88nh3qvsTcBQGhYVxKrHOMHgDavP/s6Ubq9zUOgvcXoO4kNeyNcOKWsANYGGLis13ziiXewo0sdeYniKeuHJCA2WJYdPiZmEHF1+wwSz6NGNUjdNZKBQ/Os0523ou0jVIhEZ7InflyDX9VfTuj0eNLiCHp1GkyLaCu2frPbPruVwXfz5eHhBwGt+jkq4+J7aDlT1URAm4gzJgSft8bHxsYdV+Uh/ztei57jUyLmjz51GFgg/o1Ls30wLbdTYGvCwj+qRgqm5AtzrfELMUuCbj+aUhAjClErF6AmYA0AFFBsP0kqRS3inS5gdch1FQ2ExleVfh9DmEWgP7JndX3K1ALJlN8Vd2pqmb5j9GyjyBRGPvfWZ7DOZVIFWYK+0hP7jj0k2GJs5L1DDanq/l9BUGcxfdkwMUcumm30o6dFaWDILYdFZ6KXGZrJA/hbVN4bYEQMjY8T4M06c5VTmlAqA/+kGfRq0+4CGfGG/HlAL5SuZF3n7y8nr4GXtQcde5TABVfqtqcLxlrjbNho204Q1VZ2YaY2+OjpXrv3rCz8N+O2J1If8E71YCrhD9vNMVvl51PkC8ZK/ik3IyYWpPIE4kzVsE2jh8LTQUxJsNB+XkWuSvAeinc/zKzXfYnkNk0G+00Te/IPZ2oGSmBErIlzr6V7N15OMGPq91smW1EQxQ5snrVWHmHsGUppnI87FpfuF1hHqF//jTtQ5aWp2O9JUjuP6jQFOzZqfv/jVDidhLHIGHZCLS8LzWHSy2DEZ/KmSGxOofWyAmCqDfMLOrI8BjQ5DPsIfVMB4pIR+mT44bzz/HcGXVmXepMjfTuReAY5bTtIKEpcoy6fQULacdab3/XTuk6tz/sAAamKLl/rsbiZTICvVifGo3mqd
- baUC+U3W
- X2eqXuAs48YoyXA2iDayIM0d/KfY87YBZBHgcGYKoEARM6jL+oLo9h443/j2dVKXIrtgyu85ozG+NtjLdjytA+fy8h4d8siLgd7Iv5T4lIUREhAeMN+MIN28rlA9/Vq3fiF/g8bv+8QGxTw8yrDOYm10oLnc93kvfWXwLhalOp5K5aCJDw/UEONPsZD0PZaxT34HTKYPS++51ems7AqfteGWWKK6MiHOPoVOkFQer8HeMnjPyW6b4zxllkuSJLCYYlkn+7jgQhV9x1IF3Pb2G6WGZg4ihhnK2dijn669tGI4Rpvc13xoc+8vEH4ErYUERu/mMyKGKUKXOcx+uZjTomrV6IN/59eL7TJnuDI+LTOHJWeq8TlkYtBqBCw667Wii8+buiC84oc09vhkjyBRA0/3rUej7T+T0oCfqWgXv6NWfdCjwdAb10mPXMcoOvRYVKgmdrjfZxs2/qW3ehE/0pDm/FuBFdq0PZUBzv08NLWihP+GgsbX6Gx+EogpaeSgEQSi9ex4COsE1R2SiTxlDD3vTdCE9mIy/VnKUTXbpA0vnhBVfBitwmeh+e7ItGdnJiE8tG3uFBoWZFFL85DaJeFbE9FbkSbEGgx8Ie9a6hr1xibw3nZRl9kluePxtcZBKNa1cc9hVw9eSk5SM1vc2+y88sss5635U/55IbhE/E8xIznPoODV0Lb9Jo2kGMlKYd141y7TAUbbfJ1edPWrRMeP/k53DY+tFJj1AaYp4sqJJDrvxbijpUxNCodTZHge1lYq+mctFIC2UrNs+cOJQKniW04f+t/cXbzCxQb4Sbd0XOI591G+f2Pwyej+T27I9BdsLCCxSsp06Uc0k0iiXrA5lwVePdPVn3Y40kG6SHJXwbW14cilnXnC7Zt8m41AQQcxNHy56ZyYUGxE=
+X-Rspamd-Queue-Id: C1BDD40005
+X-HE-Tag: 1796156374-228850
+X-HE-Meta: U2FsdGVkX1+FBE1uJLE78emjU2J0OoR+KA1EMrAh6EbiXiLS5ayXNu3SB6Tz+xSr3MalyICjjWiU42n4ynyDt408Y5iMqFe6lwT0Vann4mpo/VgBIVlRWQcHo/BvKpBYZuxzkCOac4WDYYGyGzfZ/PIHFuGFX3yrhi9F0MVTqbzT+f0y+vdZklNQBa+piY8wTYEQE9kPw/+yL1Huli6h7upjoQp0MfTF8aq9PIusR/oAiFxV1n9nAIo56FdNKeGT9rCxFqmUN60E3FxwnoEjBrDShrBgcpkDHJSlBxZVanvywwwURB7PkTdiSMBik8n7gfgN7kPMDfJ1qB91GK+LkkqLMpdcrX6wgy/oQJnH1cwSCuFMaT22KKo2ll6ERXmuNx1GIivEUrZMqBC37vYB8EtDPaLKRNLLvqLRRxarEoC1Szb4mPcNrBKofIO/qE5y7K5rO6gMOjWQAqPY7BBbudLdiRKPTzdGr2HUcptlP0z2GPgHJ40c3SKm7LmulO4AXeRsNwrIkf082Bmp6XEH4lAsrolkhulYRVIan94wyGQHq4CrzUcB8bmvsW/4f8FVNyjDSlraYcbyzSG/ejaxri+VB+UqY66SMuWq8g45iVSTZsWvu8RXBjvHjdDGuF+Ij49O5CBxvPnBbdO4FXog6IM5ZvyO61HXLJOJBNKnrEM9BJqJmm02d+smzNKYq6yBkKT38QoQMO6BTliIyJdbQwlijIvnkMNuiz95b1P5GhKHyAiouFTqjHJPICj6GH8ZOHRRpvaIRaRyazI1FqSMOTboWZVpWa7xKA841ENzMoVuQF+/0U5dMC06YMXMNS4oInUQAJ+OZR4Xo4UTJ99wdepFOBt0zjYmMo7oaOFTR66kJr6QVE0rz3Umpoa5r1b0FudFlvZj9njl5DWnhqtearIivsxUG3dCjftl/qRXqFKBO2iADFd6xrpTMSXB2OIWsTY8YuOHKIZ93G9PlTV
+ HFaHDi+2
+ zqOCT7c9c1EQhwhIclGXGZ9uhAs3sm/vizYXGthj8H/47a1n+qt3/XrhndTp+/f0cyE3wZXR/BlPIZnwDz6SJowyTClY8xuhLtWHpYQM8N7rrrcH2V12kTUGvM1eU5MnqWkM67KdJ/oieIGEtvk+qc2VlBFy3DD2wWCSBCuk5aCPVDN/yE+Whg/8tpf9JJLOU4McC7gy/qyO8kLhk2E4NXODnOiK+5kuySNBscWdbPmFAtZZs9E+gK0f5IYuk1Sc1gFCntx4Dpscyj4q2okAXWXs2cr6nwIR9BMhh+7q++sint3f4cY2E1KVu2ruxXfbyOOauOQROWfSVJHLX7hmY2uUTyb4XFESAkLfRsVRARDVkpfx8IBj5lrrqxTaRK8WYKo7PHW+oer/3cM2/H7CqtheIaMH1VvIM5/Ivm0QbMaGBAHLX2jAh9WuMX51zYbkFfTEq9IlPHBEE6Rsifqs84a7+KEd2LBk//x7WphQ3vhKeqvP50L4849nHB6Z9UNQlIPTbh0Z8CAbxnGIzJQfRTEV5DGogcuQzWwkTgVxR143Bf/z3wW4PUjbNCIqrI7uxLqElXvS6PUhZ6NcETTmOMNMS4uHPkSXqh1FugU7+aBfEXGhGm4k/rnHMjQw9Ha7UVPMwvrvWf9wBhq0aWvHi+sH+SlcCHIuFi74SObJ5lwvbYsNv30JhoYLGQbmFG1XoiSggToYj1QsyqOoISI1Gr1ELWKOv7sYIo4cf6oxFKpezzmMXW28yz8xSYnTw/zfvxvtnb9yPPUnlkzouLgGerXcz4CTkZcX7+/iuRoPdpy/8VT8f649x7I7ZC/l+I4QPaVop7KvbkqMfFAHOHUQ48mJqgRetnzmyOyVxwHqLYVYlAvimDS7peoTIbQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -166,138 +166,169 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Kairui Song <kasong@tencent.com>
 
-No feature change, convert them to atomic so we can update them without
-holding the LRU lock. A temporary underflow is fine: readers clamp a
-negative value to zero, and the counters only need to be eventually
-consistent.
+Add a helper that resolves a live lruvec for a folio under RCU
+without taking the lruvec lock.  It takes a folio directly so the
+lruvec lookup happens inside the RCU read-side critical section,
+which a lruvec-based interface cannot guarantee.  The first user is
+the lockless folio_inc_lru_refs() path later in the series.
+
+Factor the ancestor walk out of lruvec_live_lock_irq() into
+__lruvec_get_live(), so that both entry points share it, and spell
+out why the walk is enough while only the RCU read lock is held:
+reparenting of a memcg that starts dying waits for a grace period,
+so it cannot race with the caller until the lock is released.
+
+Move memcg_is_dying() up in memcontrol.h, next to the other memcg state
+predicates, and use it for the walk rather than repeating the open coded
+css_is_dying() test a few definitions away from where it is explained.
+
+No functional change for existing callers.
 
 Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
-Reviewed-by: Barry Song <baohua@kernel.org>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/mm_inline.h |  6 ++----
- include/linux/mmzone.h    |  2 +-
- mm/vmscan.c               | 26 +++++++++++++-------------
- mm/vmscan.h               |  2 +-
- 4 files changed, 17 insertions(+), 19 deletions(-)
+ include/linux/memcontrol.h | 71 ++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 56 insertions(+), 15 deletions(-)
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index b68b971d5a25..48d617bb04e2 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -287,11 +287,9 @@ static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *foli
- 	VM_WARN_ON_ONCE(old_gen == -1 && new_gen == -1);
- 
- 	if (old_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
- 	if (new_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[new_gen][type][zone],
--			   lrugen->nr_pages[new_gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[new_gen][type][zone]);
- 
- 	/* addition */
- 	if (old_gen < 0) {
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 6a2ad0cff795..4e85bb520f76 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -554,7 +554,7 @@ struct lru_gen_folio {
- 	/* the multi-gen LRU lists, lazily sorted on eviction */
- 	struct list_head folios[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the multi-gen LRU sizes, eventually consistent */
--	long nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
-+	atomic_long_t nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the exponential moving average of refaulted */
- 	unsigned long avg_refaulted[ANON_AND_FILE][MAX_NR_TIERS];
- 	/* the exponential moving average of evicted+protected */
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 99cb209797b4..34014a58b044 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3413,8 +3413,7 @@ static void reset_batch_size(struct lru_gen_mm_walk *walk)
- 			continue;
- 
- 		walk->nr_pages[gen][type][zone] = 0;
--		WRITE_ONCE(lrugen->nr_pages[gen][type][zone],
--			   lrugen->nr_pages[gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(lruvec, gen))
- 			lru += LRU_ACTIVE;
-@@ -4034,11 +4033,8 @@ static bool inc_min_seq(struct lruvec *lruvec, int type, int swappiness)
- 				break;
- 		}
- 		flush_lru_batch(head, &batch_end, target_list);
--
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
--		WRITE_ONCE(lrugen->nr_pages[target_gen][type][zone],
--			   lrugen->nr_pages[target_gen][type][zone] + delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
-+		atomic_long_add(delta, &lrugen->nr_pages[target_gen][type][zone]);
- 		if (!remaining)
- 			return false;
- 	}
-@@ -4156,8 +4152,8 @@ static bool inc_max_seq(struct lruvec *lruvec, unsigned long seq, int swappiness
- 	for (type = 0; type < ANON_AND_FILE; type++) {
- 		for (zone = 0; zone < MAX_NR_ZONES; zone++) {
- 			enum lru_list lru = type * LRU_INACTIVE_FILE;
--			long delta = lrugen->nr_pages[prev][type][zone] -
--				     lrugen->nr_pages[next][type][zone];
-+			long delta = atomic_long_read(&lrugen->nr_pages[prev][type][zone]) -
-+				     atomic_long_read(&lrugen->nr_pages[next][type][zone]);
- 
- 			if (!delta)
- 				continue;
-@@ -4693,8 +4689,13 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 	child_lrugen = &child_lruvec->lrugen;
- 	parent_lrugen = &parent_lruvec->lrugen;
- 
-+	/*
-+	 * The child is offline and the lockless updaters, which hold
-+	 * rcu_read_lock() over the update, avoid racing with reparenting,
-+	 * so the read/set/add operations below are safe.
-+	 */
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
--		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-+		long nr_pages = atomic_long_read(&child_lrugen->nr_pages[gen][type][zone]);
- 		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
- 		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
- 
-@@ -4702,9 +4703,8 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
- 				      &parent_lrugen->folios[gen][type][zone]);
- 
--		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
--		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
--			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-+		atomic_long_set(&child_lrugen->nr_pages[gen][type][zone], 0);
-+		atomic_long_add(nr_pages, &parent_lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
- 			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
-diff --git a/mm/vmscan.h b/mm/vmscan.h
-index c2cea36289f3..6551f0a6691a 100644
---- a/mm/vmscan.h
-+++ b/mm/vmscan.h
-@@ -126,7 +126,7 @@ static inline unsigned long lruvec_gen_size(struct lru_gen_folio *lrugen,
- 	unsigned long size = 0;
- 
- 	for (int zone = 0; zone < max_zone; zone++)
--		size += max(READ_ONCE(lrugen->nr_pages[gen][type][zone]), 0L);
-+		size += max(atomic_long_read(&lrugen->nr_pages[gen][type][zone]), 0L);
- 
- 	return size;
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 536375a32691..0a4639cea0e6 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -573,6 +573,11 @@ static inline bool mem_cgroup_disabled(void)
+ 	return !cgroup_subsys_enabled(memory_cgrp_subsys);
  }
+ 
++static inline bool memcg_is_dying(struct mem_cgroup *memcg)
++{
++	return memcg ? css_is_dying(&memcg->css) : false;
++}
++
+ static inline void mem_cgroup_protection(const struct mem_cgroup *root,
+ 					 const struct mem_cgroup *memcg,
+ 					 unsigned long *min,
+@@ -1351,6 +1356,11 @@ static inline bool mem_cgroup_online(struct mem_cgroup *memcg)
+ 	return true;
+ }
+ 
++static inline bool memcg_is_dying(struct mem_cgroup *memcg)
++{
++	return false;
++}
++
+ static inline
+ unsigned long mem_cgroup_get_zone_lru_size(const struct lruvec *lruvec,
+ 		enum lru_list lru, int zone_idx)
+@@ -1512,28 +1522,41 @@ static inline void lruvec_lock_irq(struct lruvec *lruvec)
+ 	spin_lock_irq(&lruvec->lru_lock);
+ }
+ 
+-static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
++/*
++ * Reparenting moves a dying memcg's LRU state to its parent at any time,
++ * so anything added to that LRU afterwards would be lost.  This helper
++ * walks up to the nearest live ancestor while the caller must hold the
++ * RCU read lock: reparenting of a memcg that starts dying waits for a
++ * grace period, so it cannot race with the caller until the lock is
++ * released.
++ */
++static inline struct lruvec *__lruvec_get_live(struct lruvec *lruvec)
+ {
+ #ifdef CONFIG_MEMCG
+ 	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
+ 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+ 
+-	rcu_read_lock();
+-
+ 	/*
+ 	 * The memcg can be NULL when the memory controller is disabled.
+ 	 * Otherwise, the caller keeps the memcg owning @lruvec alive.
+ 	 */
+-	while (unlikely(memcg && css_is_dying(&memcg->css))) {
++	while (unlikely(memcg_is_dying(memcg))) {
+ 		memcg = parent_mem_cgroup(memcg);
+ 		lruvec = mem_cgroup_lruvec(memcg, pgdat);
+ 	}
++#endif
++	return lruvec;
++}
+ 
++static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
++{
++#ifdef CONFIG_MEMCG
++	rcu_read_lock();
++	lruvec = __lruvec_get_live(lruvec);
+ 	spin_lock_irq(&lruvec->lru_lock);
+ #else
+ 	lruvec_lock_irq(lruvec);
+ #endif
+-
+ 	return lruvec;
+ }
+ 
+@@ -1563,6 +1586,34 @@ static inline bool folio_matches_lruvec(const struct folio *folio,
+ 	       lruvec_memcg(lruvec) == folio_memcg(folio);
+ }
+ 
++/**
++ * folio_lruvec_live_get - get a live lruvec for a folio under RCU
++ * @folio: the folio
++ *
++ * Same as folio_lruvec(), except that a folio whose memcg is dying is
++ * accounted to the nearest live ancestor, which is where reparenting
++ * would put it anyway.
++ *
++ * Return: the live lruvec, with rcu_read_lock() held.  Pair it with
++ * folio_lruvec_live_put().
++ */
++static inline struct lruvec *folio_lruvec_live_get(const struct folio *folio)
++{
++#ifdef CONFIG_MEMCG
++	rcu_read_lock();
++	return __lruvec_get_live(folio_lruvec(folio));
++#else
++	return folio_lruvec(folio);
++#endif
++}
++
++static inline void folio_lruvec_live_put(const struct lruvec *lruvec)
++{
++#ifdef CONFIG_MEMCG
++	rcu_read_unlock();
++#endif
++}
++
+ /* Don't lock again iff page's lruvec locked */
+ static inline struct lruvec *folio_lruvec_relock_irq(const struct folio *folio,
+ 		struct lruvec *locked_lruvec)
+@@ -1828,11 +1879,6 @@ void mem_cgroup_node_filter_allowed(struct mem_cgroup *memcg, nodemask_t *mask);
+ 
+ void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg);
+ 
+-static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+-{
+-	return memcg ? css_is_dying(&memcg->css) : false;
+-}
+-
+ #else
+ static inline bool mem_cgroup_kmem_disabled(void)
+ {
+@@ -1903,11 +1949,6 @@ static inline void mem_cgroup_node_filter_allowed(struct mem_cgroup *memcg,
+ static inline void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg)
+ {
+ }
+-
+-static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+-{
+-	return false;
+-}
+ #endif /* CONFIG_MEMCG */
+ 
+ #if defined(CONFIG_MEMCG) && defined(CONFIG_LRU_GEN)
 
 -- 
 2.56.1
