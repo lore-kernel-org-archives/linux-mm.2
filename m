@@ -1,110 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A958E606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 21:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 286C3606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 21:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LxSi9y7h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUiKbjZB
 Received: by kanga.kvack.org (Postfix)
-	id B35846B066B; Tue,  1 Dec 2026 16:19:39 -0500 (EST)
+	id 47FF66B05E7; Tue,  1 Dec 2026 16:20:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B0D0C6B066C; Tue,  1 Dec 2026 16:19:39 -0500 (EST)
+	id 42FFD6B067C; Tue,  1 Dec 2026 16:20:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9FBF36B066F; Tue,  1 Dec 2026 16:19:39 -0500 (EST)
+	id 31E9C6B067E; Tue,  1 Dec 2026 16:20:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6B64F6B066B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:19:39 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id F08598010F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:19:38 +0000 (UTC)
-X-FDA: 85496680836.12.629DCC8
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 4635218000D
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:19:37 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LxSi9y7h;
-	spf=pass (imf24.hostedemail.com: domain of 35zkPawoKCPYhrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=35zkPawoKCPYhrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+	by kanga.kvack.org (Postfix) with ESMTP id 0D02D6B067C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:20:08 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8F9D18010F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:20:07 +0000 (UTC)
+X-FDA: 85496682054.03.F5A8DC9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id D6D6920009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:20:05 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JUiKbjZB;
+	spf=pass (imf31.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796159977;
-	b=kgsycaulKa4ljBXHUPAGPBxDA4WeMvt23wcVoktDF55A4KsFAYBpiDOK+pVcjavckAWXBR
-	mF0YTbUV50NhpB/mymbBDiRXZE19tKJ8nFnqUfo6GW2wbqZvz30hz8KrKWNwm8nDIpXy2B
-	pkFQhCFJ+fGG1xOVLDWQRVY1acrpNG0=
+	t=1796160006;
+	b=m5xFXyH18EgcXyRdyIaYg60A7lputGd2VNzLZ8xiGwo3CVVFGlLtDCYYJjLUUkUuXlRiS7
+	wbLiK9NuSXSdjDC+Q7xJFPHNdHkyenddyvi4O60Go/MmNrE+CZL7Wh8oDCZyUZErD0a59r
+	pLmcP/vWFC5YoIwGuHRpgsI4iDVL2RQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796159977;
+	s=arc-20220608; t=1796160006;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=R++RAFKwc5YxlxeKm8JDzsG/mxpHnqtj+2TGtYIl1Ek=;
-	b=YBiwWv05IBRrrR1QA7u1g5k4c+ZMDfBCzGvFiJAYtueww/cAgXWtfCKxnTfEl7p90uM5t0
-	a7xEINYsler4Uepj4joziBijkbChxl22fYR3EAfgRmVMYYxlqt98SaJ3RswTR998zLR/wx
-	aut/J19cHp8jhNhCvvth/0vkMa54HCU=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=bvFCxj8hEHBOhzSINksUWrjDXmRKqNn0gcUYV9Mg13Q=;
+	b=rS8cTSuEIaGv9vYEzTfvHmF8ZdxtjlbXinjgvF6fzDFBgf4hUmtn4dkocUSSaGM5Q/epw6
+	iF93iGWEWQoKatk1UAZJrdgS51WPZrkuM2bPkbRd4jrtobbXVAyGfSnYsZurPFE9uwJsaj
+	mIeRC/JhZFi7Gdite3OrahaFC212SHo=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LxSi9y7h;
-	spf=pass (imf24.hostedemail.com: domain of 35zkPawoKCPYhrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com designates 209.85.167.199 as permitted sender) smtp.mailfrom=35zkPawoKCPYhrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4ea2c058e67so13052416b6e.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 13:19:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796159976; x=1796764776; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R++RAFKwc5YxlxeKm8JDzsG/mxpHnqtj+2TGtYIl1Ek=;
-        b=LxSi9y7h0Oj8XukklJHu/o5Vbqc81AInPru0Fyt0fMTTvNt8x/1CG+7B2akymoaR/t
-         TIyIre8FoGrVhvI83LcPqf32YsFR11t3eiCNb/FPP8uDRzEgIpa6MuYfG7BC8On89iYW
-         giY+s3R6u1wXaIiDVDtkbk8oXnecqGn1kmZevOioTUKWCOTdiIJMUWGDFUbUe/JGcCoH
-         vAyfC29PbQRQcjV05nH8N+5bXAP95tYJLoTAYWTg/deiJ6zRUxbTllW1643Mw28OTVb+
-         e2vKpnCZWZffI8pTsL4xNgZj/VBGu3fkvO3gqjc5kngBRnF6AsiQeqY4e65Nhu/pfwzC
-         CAEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796159976; x=1796764776;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R++RAFKwc5YxlxeKm8JDzsG/mxpHnqtj+2TGtYIl1Ek=;
-        b=juREV/fBVDy3jOKKe6J4quc5GLsMbX2rolfCf60rLDM0K9AleIyB1htHf4o5X/ZB9p
-         3hZMrIW9C55JBsmK5nQUNwwvuSmmzbuNNJYmNPjBGKpaxFWkTpK1bKA+MGZ35ck1AX+K
-         yiHVQe4cOA9t9m1kg9kC705E81dp7Rq8mUa0TAGshCrpJSXpIvDmBhrUcXRwZYzdX/nF
-         Ee+Y/BVMMoe5yiKv/MzMomwDvUMzv0Pus2JT+8xq/xwLPilEvAy5PBPFYOu+HyoAWRfy
-         i3j5Mi0/x0c9lxT2QXQ5v8URBJx8oG8LOcbaYPpen0aVyRLN0PjcX1MpoHagg5cU/+es
-         cjug==
-X-Forwarded-Encrypted: i=1; AL+hErHzLXXwzNxCqx/qJfGtRU/5OEnEGVCJ1TSdhWpPQvwkY/MDHV7VO53uSI2riNRgxkChW1ChPgZFQQ==@kvack.org
-X-Gm-Message-State: APuU4Z9osro9qq3snG7BVW18Tl2YGkkJgZFMH/AMy3Xue4AhrEEoiHcM
-	d6ak0qDkdjzEbETgWDo6C9ouS+BDRLj9h2XMEdabPkTBDVEXvW6C9opJISJqreqc5fggG+i6y3C
-	jqAx2vx3WTph/Vw86OQH/Cg==
-X-Received: from ilei3-n1.prod.google.com ([2002:a05:6e02:61c3:10b0:520:6d86:da98])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:f08:b0:4e9:7d56:846f with SMTP id 5614622812f47-57a0b041513mr41403573b6e.41.1796159975954;
- Tue, 01 Dec 2026 13:19:35 -0800 (PST)
-Date: Tue,  1 Dec 2026 21:19:26 +0000
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JUiKbjZB;
+	spf=pass (imf31.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id B4BFF4234F;
+	Tue,  1 Dec 2026 21:20:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CF2961F000C1;
+	Tue,  1 Dec 2026 21:20:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796160004;
+	bh=bvFCxj8hEHBOhzSINksUWrjDXmRKqNn0gcUYV9Mg13Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JUiKbjZBBHY0kegg/FnC/TfvpOOcmNCEXeQDKqAZnOlv5xtKLQNdmTiCINB3QixDh
+	 QjEly0Oc3TVKGOD3V7tFWXjKUQw5nW9U5uizbZJQxls7g6FPCXHp5lDhfhGe5VbMVL
+	 e3gRhaWaavywqeqoCpfZhzXcGsOoRnfXsl55G5NqLzk7AZhpgJPFuLZkJgaTaUfZ1l
+	 +jpD6/SgfD1Cb2+smkjNO+/trHK1bsfpXCGn0mtBPvI3X/zzKmT7/Jj0IEm1g6I/uC
+	 nwMi4rY1NkKEa+ok9lK5GyMOSSIgkTeG35ZV9dgr7TwA/jpcv8lRXOsu8bko2cXSSR
+	 roUyTR6bdT4kw==
+Date: Tue, 1 Dec 2026 23:20:00 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Message-ID: <aw86AMDZZdPft3m3@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-30-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201211926.3463573-1-jthoughton@google.com>
-Subject: [PATCH] mm/maccess: Check nmi_uaccess_okay() in user nofault helpers
-From: James Houghton <jthoughton@google.com>
-To: David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: stable@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, linux-mm@kvack.org, bpf@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>, Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201031002.593830-30-jarkko@kernel.org>
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: D6D6920009
+X-Stat-Signature: xuxt88sfetjp3jfxguquwgawx9yqcy3o
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 4635218000D
-X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: dof95pw8aedgh1uzcp6g8ru54yx8wggm
-X-HE-Tag: 1796159977-901116
-X-HE-Meta: U2FsdGVkX18gWt+TTEULu43vkRpniFIZyz+qOTOhTm7P6m777XNFSf/izPPx3kqv94juGTke+xt3eM7BAWzXOtrIogITdMSV+/I9PIJnyRelm2nZJHB2lrwGuGdWZa39zf1AcImutC/D7qrYZMVWwJci5gvHZinr6yAyu5HAVpWuUN5eKr2zn7vQ2fJVqNk8GAwdxm7fkJtsdyGgnSXkTdjGOmLzmbb4Vs8AZmRePRZDk44xCvUxkBjq9oTaUBsk9O6HP//jglhcwjIGzsPu2DndMA7h1EAoq0z7+Ct5PdYG6fA7cIeck8OwW6NBi6GuQMd+B7qk5byPcH1lBgzB0N5fPOCbE4E7iW5/taKoyiAVbkwgnKcd1aTShELMdf9yf6fDLVKzBAjwMCzEKfLcRFE0jEPUW5Zj9hMQCsDIlycHfBQJ/sjh4Sw6sOUEYZTYFWxeQm/FTqPJxZdzYPb5cHFrrVDEAxI9wgVrxoRJeCOUIevPt9K42QUDHv7YCaf2ApCIc4q3OcepOdqSKb2yn8cohs2JpwYjiFDi/sQftoRE68/8q/dFKj6KSC517I8DbRIp7ZmmFPxUz/M/zKcJnZeO4SqsyRDDyz2RvcBC39CatXP8lqePoasPDbS347POLSLcdMHbXr3JnboPPDn5howFYx6gmgSgA4tBhtDWbub20Eo5WWnCL21mKky1SXCGDMUSbgbLn9NPAvzeyCYJNlFCbHevY/4iCmxdIUhbKCyElRsd3oFlXt3UxBC7m/sCWFi+na9POpi8wDytvSHmA09ngzwUOwXtCFwNlgaWKFtY8yhspW9Sltol6/asKp8NvKdaV5B/eT3vZINdCBKhggB3wnqOCfqPJgvjQ8Q5YmqfmPfPOBZJOFeZZ0htjgRNgNTU1eGtIq8SUOcZ6APrrwjijtl+dAA5jjhaRgDiAyt7dDLlgrvuLS4P6k2+ChXxVWPP2XDBd7mdnZy41Un
- YI2tNA3Z
- UBGBlgeKAudx3601Hz6VPq26CzerIDXpiLWEgA316e1J7mulot2Q4j8gMw3ATT9O63nGEmGjIQPjJgr9+Yv1sJGddza7gkypk73uzVuZDqrseGv5Jzf9fjnlr8l7S2th7zqURwK02BJ5o27C4pMGOcuEl3K2gfEvLH19W+QaaxkYNn8Ia5JjifkagssRl0ZGnPefNBfGPtox2rkYzKhkVC5+uOA7xuKkP0cdhzrb/iC0+L/wlzOSwVZLOugLFGRgSfoChcLiwJfvy5hzE+L7Gk2nvn4tsJ2l+PwUyE/LB2PuGQAFKJEG5An+2QZuoRZ0VZhhi1ciRcKpglzfU9gOxNZrRvrcHhQszzVlePaYjGBlTv6Dbp4YxwABSpUFZbUQFTRJu4Tchrs4TVp0zEppA17TK6aaip4HQIcmNnKCzvHjT7GQdOvCa+zCJtFBQY2hscYT6uPy5yJ/AQIgoKnakCmc/U0GLX7z5ctVo440Qp3dLCtHQGYtkeIJ/uCJ+cWgrJZZbiFSHugL0bFkgBppNlY5RJNeli0kGtTE7x4EQGttIv32GI3Z8PonusnfI5f1f/OFI4w9A9BZRfB9W28g5kNwRmqaCC8eRRjIXbsaYJMaH259K4Q5uZ5fTUjkO9V24Da7Pkl2zc57cBCsDsoAsh0ftn0v6gGRRY8HvnBkhPd14yMS+l5ryabF5WcziOxiBMz080NyKxLmmpeQE/KlRcSa/FD/l8i0nxosSf53bVz1epVAnClOGdHrUK+QLAMe41+qBRqrdNCWlRlQhQAE2Uepgdm1pfJDaUo1fQeMwrEdyfAS69gqcdcVzSSB59z4uF+SV2TYUMzhjwG19bl7HYpNnp0mzTIaH5ZApPYLPJhjPa2M204xTt6kThlI5fSuYA4iSrDUPQOiyl4Ig3xvPZW6UHtLBKUEtWr762DTXX/+TqgU=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796160005-729066
+X-HE-Meta: U2FsdGVkX19+zi/fx1fIK4ZNyyKR7Sj3q3b1fC78c1I7iDT3+2d3KqTwjTJ0brLrFSYY/TJRu/oZgK8AULzeiYAxLVyzhmClnFz09Vnvh7ttKKIQBxpMPJTp7XvU1keP1gE9bA/pkylhNcCFDd0FBwgzTU9VmVHZE4sXyN2o5/R1u8KdkFVNIFgRlPgokd3vDhs1cSXPkGfSN8Pf4QGCtnFhb6gMRfJ2fW5Z5Edtf+7uS4mLOFyOpB87A0um4hJexuFyyMqNocO4HLggK8oDdb7KL56vjoMz0wLSYBynSgw/tTWU3bJ8BaFRjtPM+pPrpLXxG7SCPFRF2kl4S8AePa6MI2ibRdyT7Q+XYJ1yLZCVoZz634YWH5whs70Ufk9/+U2RkAk5cRk0aTrReYc0pigId6P7dpdPQ48Be79Qi2D/P5kFnfllv0Qo1nS0SCvb3i9wZlAP6yXw9g1E1cccs1u/AqzokVUHC4S6CwXpkWgL9Pdh7ZwR566WbZG2AwTwfLjQF+vzbrWhI+PzheH6XRQtccxdKuSYFLKtuSkQL5A+R3YH67izqKCuSiskZEaI/RabCuMrrwxgyaw/cj/AEoeno67pnlNTMYsXA1W8hgQRk5gZYZM+MYZmT/ObO528pD4asxo3wZZ+dV6Wv/m4s9RrY82CQNbSk8x96frR60yH+c3Vfu3/U4rkcPyS4WGy6k84E2lTv8Bt76aiAXyCe1HOBgsR1E2zr2N3aJigl93TJ9TZo5np3PAN77iezOIEMVwQiHDqHfmDCHt86I1ppvdvX17W9/J+LoF/xBJtEqcSi+E0ySDQ/Fwi+BJSJqg7ohARUR5SjXxo+wD2qywG+ikvwQyxzW8eidmX/P4tHE6SzcnFrpCmVwCAUtFBuW1M0QWA9p3N4eRVp7jGqjfJZaGoca9Cp8UJaQ3RyGh5YpThvHExP8DEGwVsIZiTVGPhUjfOX6soSYEomrgfavl
+ wN17ohk7
+ Ly0iHiiNQdgp2qRl7Gbh23YvHFhPFYTtSFVOO4RWLjDOApr1qXaVUCW3LkJHEkEGaguv7VwFoi9++hg5APiddC1Mx39B9hhLRvWpWqcqHKEBru+ixSxC1LjQrIqxO4DiTsMriHJ2/6LNRjUzNFY/fa2+MlSW2q6PT7uP11++oUOyIXSo90UsDrak0XBw4Ernjm3mloQWH1wEVwiacNYZJIsYDhcE7TakVZJGyoeICvHj10gO+km3fp2M2DrSfO6IHZLI/J6hGshaxcw8fPfX/5X1aeByzig5fvF97Gitbjq7ahBpw3nJTQUvKia4U0/TMniD8pPQ4PLOvRuFebDU1Ymx7Oe9jAzV4+FiMPLvIIct4E16++qLa5pFDtdcdwdqSt41VqVWWic3uwCVhLrdb/rHxiDCX75k3Ilqi04tkRNt5fAqL/2DqiUKtE0eSWSo05gW42XVt3k/rHdWyD3axAFsdYS903Kox+zyTcY0KP8nWb8MUF346eA4n6tL5vTQVosgQDZCvtk4oShTM+Cc5dLwAC39nc4yKIz/dmQ1NmVmxu9eN1qAbVYK9HGW4++Ca5C0xgZxg3NPUuipJVxRdK6NSWw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,107 +154,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unlike copy_from_user_nofault(), which checks nmi_uaccess_okay() before
-accessing user memory, copy_to_user_nofault(), strncpy_from_user_nofault(),
-and strnlen_user_nofault() do not.
+On Tue, Dec 01, 2026 at 05:10:01AM +0200, Jarkko Sakkinen wrote:
+> Record maintainership and mailing list routing for nsexecs across
+> their uAPI headers, core implementation, documentation, and selftests.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> ---
+>  MAINTAINERS | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index c72a281a8167..9a856e611796 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -19976,6 +19976,17 @@ S:	Maintained
+>  F:	Documentation/core-api/symbol-namespaces.rst
+>  F:	scripts/nsdeps
+>  
+> +NSEXEC
+> +M:	David Howells <dhowells@redhat.com>
+> +M:	Jarkko Sakkinen <jarkko@kernel.org>
+> +L:	linux-fsdevel@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/userspace-api/nsexec.rst
+> +F:	include/linux/nsexec.h
+> +F:	include/uapi/linux/nsexec.h
+> +F:	kernel/nsexec.c
+> +F:	tools/testing/selftests/nsexec/
+> +
+>  NTB AMD DRIVER
+>  M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+>  M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+> -- 
+> 2.47.3
+> 
+> 
 
-On x86, nmi_uaccess_okay() verifies that cpu_tlbstate.loaded_mm matches
-current->mm. Even when current->mm is non-NULL, the active CR3 can point to
-a different address space in several windows:
+This is a technicality; not a goal - as Claude likes to phrase arguments
+at social media.
 
- - during context_switch() between switch_mm_irqs_off() and switch_to(),
- - during kthread_use_mm() between assigning tsk->mm and completing
-   switch_mm_irqs_off(), and
- - while a temporary mm (such as text_poke_mm or efi_mm) is loaded via
-   use_temporary_mm().
+I.e., I have no opinion on this at all and any possible outcome is an
+acceptable outcome on this patch. I'm ready to help but I'm also ready
+to give space (N/R/M is I guess the tristate here).
 
-When an NMI, kprobe, tracepoint, or BPF tracing program invokes
-strncpy_from_user_nofault() or strnlen_user_nofault() (for example via
-bpf_probe_read_user_str() or fetch_store_string_user()) during one of these
-windows, the access proceeds against the wrong page tables. While
-bpf_probe_write_user() already checks nmi_uaccess_okay() itself,
-copy_to_user_nofault() is exported and should provide the same guarantee as
-the rest of the user nofault helpers.
-
-Check nmi_uaccess_okay() in copy_to_user_nofault(),
-strncpy_from_user_nofault(), and strnlen_user_nofault(), failing with
--EFAULT (or 0 for strnlen_user_nofault()) if the loaded mm does not match
-current->mm.
-
-Fixes: 3d7081822f7f ("uaccess: Add non-pagefault user-space read functions")
-Fixes: 1d1585ca0f48 ("uaccess: Add non-pagefault user-space write function")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-5fcfa8c4-b00c-4ee4-95c6-4b24ec497bca
-Signed-off-by: James Houghton <jthoughton@google.com>
----
-Sashiko found this issue after looking at the uaccess hardening series
-I posted recently[1] (v2 coming soon!). Some discussion about why this is
-not a big security concern:
-- No cross-address-space write primitive: bpf_probe_write_user() already
-  checks nmi_uaccess_okay() and in_interrupt() before calling
-  copy_to_user_nofault() (since v5.2, commit c7b6f29b6257). All other
-  in-tree callers of copy_to_user_nofault() across v5.10, v5.15, v6.1,
-  v6.6, v6.12, v6.18, and mainline run with loaded_mm == current->mm (or
-  are powerpc-only where nmi_uaccess_okay() is a no-op). Thus there is no
-  in-tree path to write into text_poke_mm (W^X bypass) or another task's
-  mm.
-- Privileged readers only: all reachable callers of
-  strncpy_from_user_nofault() and strnlen_user_nofault() are privileged
-  tracing/BPF interfaces (CAP_SYS_ADMIN, or CAP_BPF + CAP_PERFMON), which
-  can already read arbitrary kernel memory outside of confidentiality
-  lockdown. Unprivileged perf callchain unwinding on x86 uses
-  copy_from_user_nmi(), which already checks nmi_uaccess_okay().
-- Under kernel lockdown (confidentiality mode), bpf_probe_read_kernel*()
-  is blocked by LOCKDOWN_BPF_READ_KERNEL while bpf_probe_read_user_str()
-  remains allowed, so reading text_poke_mm or efi_mm lower-half mappings
-  is a minor confidentiality-lockdown gap (and reading efi_mm 1:1
-  EFI_MEMORY_MAPPED_IO ranges during an EFI runtime call is a potential
-  stability hazard), but still requires privileged tracing capabilities.
-
-I used an LLM to help me audit the callers of the broken uaccess
-routines to see if this bug was truly sensitive.
-
-[1] https://lore.kernel.org/linux-mm/20261026215226.3713941-1-jthoughton@google.com/
-
- mm/maccess.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/mm/maccess.c b/mm/maccess.c
-index 486559d68858..7221cd7b98c5 100644
---- a/mm/maccess.c
-+++ b/mm/maccess.c
-@@ -150,6 +150,9 @@ long copy_to_user_nofault(void __user *dst, const void *src, size_t size)
- {
- 	long ret = -EFAULT;
- 
-+	if (!nmi_uaccess_okay())
-+		return ret;
-+
- 	if (access_ok(dst, size)) {
- 		pagefault_disable();
- 		ret = __copy_to_user_inatomic(dst, src, size);
-@@ -188,6 +191,9 @@ long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr,
- 	if (unlikely(count <= 0))
- 		return 0;
- 
-+	if (!nmi_uaccess_okay())
-+		return -EFAULT;
-+
- 	pagefault_disable();
- 	ret = strncpy_from_user(dst, unsafe_addr, count);
- 	pagefault_enable();
-@@ -222,6 +228,9 @@ long strnlen_user_nofault(const void __user *unsafe_addr, long count)
- {
- 	int ret;
- 
-+	if (!nmi_uaccess_okay())
-+		return 0;
-+
- 	pagefault_disable();
- 	ret = strnlen_user(unsafe_addr, count);
- 	pagefault_enable();
--- 
-2.56.1.911.g883d8bcb20-goog
-
+Br,i Jarkko
 
