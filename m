@@ -1,125 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97B61606A322
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:46:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D85C606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kv1DkqnK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ilZWURDv
 Received: by kanga.kvack.org (Postfix)
-	id B66E36B0635; Tue,  1 Dec 2026 11:46:37 -0500 (EST)
+	id 5508E6B05F8; Tue,  1 Dec 2026 11:48:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B3E3D6B0636; Tue,  1 Dec 2026 11:46:37 -0500 (EST)
+	id 4B29B6B05F9; Tue,  1 Dec 2026 11:48:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A54426B0637; Tue,  1 Dec 2026 11:46:37 -0500 (EST)
+	id 3A1736B0639; Tue,  1 Dec 2026 11:48:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 853A06B0635
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:46:37 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1920980F3D
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:46:37 +0000 (UTC)
-X-FDA: 85495992834.26.ADE0971
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 1DB0B20019
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:46:34 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=kv1DkqnK;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf03.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2048F6B05F8
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:48:15 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 45479C0F19
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:48:14 +0000 (UTC)
+X-FDA: 85495996908.11.7E02462
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 992A8140010
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:48:12 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ilZWURDv;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796143595;
-	b=YgOHOgBYkR2iDjvb1oa2afZfIeC2sY/rYgagUgykIhgxuJoaAVn3wFaOSTIPwGOCYn6m6t
-	PZ5rrjU2h9V6qHLYpN4Wl8KJfPI5fImpvkFanMUXhEct7KlIyu+NVdb9lPryTfIzOhxEGT
-	yJgLu5KjoMSoqXVTKaPHltIPO80nT/I=
+	t=1796143692;
+	b=K770VoxuyGTl/tSaV7f6/2Cp7bH70XvHiRuvRQloHoEj5sqmPXNFPIW0PpF0SQuHdhXlpT
+	Bvc3D0JMranuWlGHuy7PPD+nKrFHEDs7iLoxWA6v9EKgc3FlU6Sp173yPN2R33xmvv6xoZ
+	R2wtTVMSTEThkcQ/Yj1Q6fB4kJRkSR8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796143595;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796143692;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4pavwt86xqAYd72//FCZZP1KeoGd6FWNKtgMIpfXmpI=;
-	b=BiNIP8i6ziowOafeTB6+ZfBy/njZ4fK5PrRd7F72VYbHYU5Hh4Bzor5zqlGIeOa0pt2GHL
-	v4OTzwXRyH20wHMFxsAwp7kVrztuRe59mbXeXOIS7qlOtqfr3+dILLXdJ5QfDbBb3+YfBz
-	u9qYF96bnscmgE/HmsXPftMGF3YVIMA=
+	bh=kllBb/l+erg2iFLLR5WWW0TwhcOiF+VM4YMXsoBaiQM=;
+	b=z+2GEf6UL4AlZW9CGzsjFMQWYQmVCRXrAWzyOqstUf21uj/qybCKrIfknW8bc19v35Cn9A
+	njU1gZCGlp9sbjdAysw+f3Cdph+HyIESaPAloTSAQ9BK0xkwr4HpERH4K+2P5cMzNC71kY
+	iMpRO+ReCmAbo2JRbg5FCWA/GYJyzzU=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=kv1DkqnK;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf03.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 183F91575;
-	Tue,  1 Dec 2026 08:46:31 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 829A63F86F;
-	Tue,  1 Dec 2026 08:46:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796143593; bh=HBwOXgsyPVz/eYMt8zzMU1pslJ0XKapSYgWC/a9W8WY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=kv1DkqnKp/k+A+J7RRK3zAR4o1fuHXMfqM9psuE130G0sJ0sCA/iNAdeoxiP7mDyN
-	 TSQYzroHHctRt0r01QrTE6TEgSVpa1n5WDbCkjpHYinYNJJ3neOdiKRCDAfLQyoVtK
-	 pHtmVrdhBg5pvYbO0f0gSDMcg98lpwXKsTVn+vr8=
-Date: Tue, 1 Dec 2026 16:46:24 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org
-Subject: Re: [PATCH v3 18/20] mm/pgtable: disallow calling
- (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
-Message-ID: <aw754IB94ksFBfLE@e129823.arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-18-456081a8ed0e@arm.com>
- <5dc1169e-3d0f-4178-9934-7d6e4fbf6e2d@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5dc1169e-3d0f-4178-9934-7d6e4fbf6e2d@kernel.org>
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ilZWURDv;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1BCC9625F4;
+	Tue,  1 Dec 2026 16:48:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9A71F00897;
+	Tue,  1 Dec 2026 16:48:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796143691;
+	bh=kllBb/l+erg2iFLLR5WWW0TwhcOiF+VM4YMXsoBaiQM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ilZWURDvJ8Kjntr+T2lvRYXk3hObI3rlxwiFvd17Y3tme4HHlIHYh7oIGgLzazuFH
+	 D4WSPELWvVBiUD/6ANzeKJXkWNl+dhj2DzSkrfXL8EQ2dVNi4kMzps7NfxSvH4h4Vd
+	 dxLz6fcMoSPBVrgc3k9F1TesFcMrSBA0CnHKwAm0OkgPvJga9mFrTIzTVu30tjVv7t
+	 F1nYM7AsvWSF5OvOkeIptvvu5WqotAgs+gVAWI3xp4Szv/R+1cg1oMNUuDMjdoiR5w
+	 iQnTIf/XJoOxAks+xLLyzaNcHW8KXEYaV63eishluVAHhP1nP3/hN1beUGoDeScpMJ
+	 /zS7JkISLn5Uw==
+Message-ID: <sashiko-outbox-243736@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC] percpu_ref: deadlock when release calls exit on an atomic
+ ref
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Egor Shalashnov" <shalasheg@gmail.com>, linux-mm@kvack.org
+Cc: akpm@linux-foundation.org, dennis@kernel.org, tj@kernel.org, cl@gentwo.org
+In-Reply-To: <c94764bc-a8c9-4771-a649-ccebded0844e@gmail.com>
+References: <c94764bc-a8c9-4771-a649-ccebded0844e@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 16:48:11 +0000
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 1DB0B20019
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: chp6ejyoon4ejh8ucinc4cgo9mh4kym6
-X-HE-Tag: 1796143594-821804
-X-HE-Meta: U2FsdGVkX18JZn4ruEAs4BWbesZSyf/inaXDngiQHVvZ/4Nt1OmpVTXIEC0hBCcjyRVvt8G0QbfAmxSBzTb5do+1aDY3/pLZwgnaBwSZOSzdzD4/NaPstupeH0bSRfph4anJP2VmkkK6p7ml/AI4MVy536VX0xt2l8p6Sg1i3DKHY78+Gf5oA0zMoD7tDOeZcSaLP7EOo0gAZM6ER/u6I/gmMu529iA1V44p4MUGFwX/E4M2nDoVvYpkKJUFKLLx6HWzyik6rQy+NDhkIb3/B7jCFJ6XQMC8qbE29YFvaryFnpZ/WJN2kABp61BQnonlqO0dbTxck+x+2O9aRws4QDz0e82h4EE/Ra7qAN0xaSXlEXUz5H6BH2T72aZWUtJuU6PE2/z+sSy7M49UJcwnSy0tjVBuGI/tTjtlXtmK5SyZ5ZHF0IzR9YfY0e0/fVFHQFWOnKJmmMUaahSwPj95j922VVOd2hUgZzbBj4M8lUevDfi08Slv791SnBOuegZuFTfI4Rv/SoAwLURKxy8VgmiTESgPhk5nlZYzmt4Lh05tajh3gHEFI+kR2sDPYN9q2HJ64QkfRokDgm82bSU/NS6YNu8P97UsGlKUSm3aSz4GHSy6/x4i9Y4U98Yp4j9DbGCEceHKdcipc7evUSTXC/s1pjlqJ0PFUaUdtpS+DaPAQpn3OY+LqUCLnxMS4lUiQF5SQRDVohBh9CjGrN28D4Z4caHMKNZyK834MQiuXOn/3Mww4EEznbZAhMoSrx2IMLBPzUSIJ8W/TkonZFRJY2ce4UBeXTsA16ByLETCmOfbPbajUiyq+tTJ3gsSVXOSnEOvUX+QPUQhEgbm4meuFwGeFfJHPfO4epTAz+6I485e4YXy63nKt24R5QhK8LyZctkzjk8dToMEWmRc+BBbaupgnxgnhcKk3bMnRnZ8EmfpiB7q5EpZdsAcjYNhAdjHGilKoA99jDw4OTnnkkz
- i1OjRq7r
- /8GKKvQHNX2B/TET7bxfcMyK8hAiZiTNBk7l47TdKixWXrHwzSp0gJK4bjEvyAaTTBAAyXw52XpFtUKhQSKdEx/D8J2Q/YDsjVep+piisHyt1ZV1rcBsx2hoyC/T7DMSIs2/6d0pt7iKKwlGpUdslN4iPoyY2qUOp4KYkYaWSLBvQAiKF9maCHVru8ypgwOI8sXqtZNc+31NUNcPtpqfDOIXKcu25GTCvbHMsu9eKiL/HTycROXCaqfqB2LBa0Iusy6iTXcgQFMVXLWUiu3t0O/0WkgmJYZwwEvk0AezLv1MWUjyxfuC/IS8BzGm5Cuquey/leQYJoeQL0JLGChLTlI/CZ6SN6da2QDbpLjFxug2+4bi12F//lojfp7Si2W9GfeLGcdm/ffxh7vi2MM+2Yzs6DhZoFUbfd0QA6OLtykM3BnnrIrpI+7gwBiVSkpuVxZWu7FM7qMuxDD7NaWns8HAP74lChvP/OFFYG1Ifu0LDfyWBTdg7vaxfwicjRA25QAQP1VaeT+puWaXDDrRHNU9kZAtfXb4OVhlXNutyLYgEynjDN1CID6kMHfOJ/DqjSPun9pfYEjANnF8tOph/uEMz7A==
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 992A8140010
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: pdgooe1urrpe5q864feydze6886d13d4
+X-HE-Tag: 1796143692-335175
+X-HE-Meta: U2FsdGVkX18iRfQYHUCdH0T2fDUsyQzbc1+i09UhSJVQC4ytiyHNVOaQiKVKuYPaQNK4chlYr9K+WYWij4E1ju/y/4fOc9btuE/sSdQxXw0mFpU/+HeSUS4vE8ubtJaIckE5mVANYSsKXjpoKGt5T8ACpVAWWx9DjiRDighkt7Y57Sc1A7JG6nTa7eMizAFKM6KZ3UDvRgDn1XpHIbq5+/5/hZWwx9PMmj39NLEoUqm8IdQTrRFxzJ52nDGjg1C+0OArJ7I/wPltxCsfBb5c3ykKe4mYVTzDUIX7pXxTI1mLUrtOB1rrRSOPbNaRmfILQ3rqXpXa9rv6ioNYeyJ+7VsobV6wQ5JQz7G+ijtYimYLpew/hyE99au66E4/YrKYymwyqVFMYv3Glmfik6KwIAsgMz7HBZtQMTHei8/ufr5ifE4piKZLsOtY8Hghv/AWOMogZ7Rr7/cGgZD1QozIKDmGlqogQkVbxHTC5Wf30QWpGx+XZeiKfdvegyMuniqJzBsZGna0KOXHOuD82ElxVDYzjIa+B1/b2So/Mp45iJ6NS45fer2/4Ffq31NtxutgZS2tNKXah6Q2rhaWRyS6Oms7l7jzBbjZLqEA25odv1NvDjT1WIoAcJL8GHHrwXFnNLrWj1Uog6Ts32hfVUJJkU6eOIh3rhNxUW5UODiNqzIp/fsv2hYU2g/C3TLPbVDpAp/ELPJaxVtorUvWA1RpjTnxl6cu4I/lTIi0RoTvsfpn3Ygerg8RhP37fcZFAxK8VxigdhdhgxkIpGCsn/XMs6+Le8QTXtXadgvfQ6VZ1cRaQl6ym9g1SlytngjKWX3JwnqDM+SpbMOHi+hxEfWg2jfj+wqCRFc+4iUfyinEICAU4cR+yTc/hACxXO1i+mOCKyqeYwAnzSWtMRioYMVYhNgd459OSHKsVHIY6tN4Wb/kIzeyRQBNirFae/tdED98LcDD3G3+0qO3kvVl0ZU
+ 1pDLRU+p
+ XBKwpK1CcnjBHF8BTdmd6d4rqR86dRqeMJtITCAUUfQ6MPUen0aZ4tSXKHKJ5Zti/Ygox8ucM8yIg54su2/u9rL6WmUbkR9ONBK1LzE/CxFy7SlsrnTpsLuVrpUXzXvgNwf8hbwIe/gQM1++cOPWlB7yW0r3At2VS7GD0RJUe7S5ETa4b+0IXtrJ6OHYJHAN055w7lyk5nBNRtpebV7PnTBM4hYiVwa7/s2siiaSuzgHms1hT8Yc3P0MRK0u9t8FGeE4PTKUTvBgNg24zHShBQT98VRLX1aw2ldocGRTVqU0xCSDiJ5/ES9NDlFJJivYOMZopEC6KixERkpfi1CA1lK2mRLEv7kyzLDd6W6n9lFrJuuzNSmN3/f4Yg5r0wABosRr7vklKSygs6yEwrczYLN//s5TSm6BZv7Pho+As1RZDyQMy2UZKLtX0p5Pbq0ZOBS7Y5vplZ8UJ3oEzfT7JyDTViuu/pTtzE+NgElBV9h9uDdlM0wF1t2u4n/tTzWEktCHQ00nHp3KRNl4+7R3ISFgoHaoMGjKuuDHpMRiKls2p/uPZUqEFfG8i7XbzM65pTM6YFT/FAx/hbuRmIhhYA+1TgNvBV3kgmyE4VxNcMPKNRlGgNo2hA9FFfgstWVF8w68Hi6nyib9Zru/b/V4t0lNgXE1lFjU+KU0qr9wUSYDLUIc7IHf7uq2yaFoKg9y/GtucBJzy/zeBHQ00xj+BoGPCqJLoQBNtMbDejWTUbV7B9Q7+9KO8lX9LOBTU1a5OT2UpKTca8lEWMP74wS/7VaWYe4vB7R2dtluvW3g72ufMKEc+2GS45NMUfENABjjgd/NMtKR9xeItba+EofgaCeMtv9fRQTSBGSNq7aZULfUH4D4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,50 +91,93 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Tue, Dec 01, 2026 at 01:17:35PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 18:18, Yeoreum Yun wrote:
-> > From: "David Hildenbrand (Arm)" <david@kernel.org>
-> > 
-> > These helpers silently fallback to the folded helpers. With e.g., pdgp_get()
-> > returning dummy values, pgd_page_vaddr(pgdp_get(pgdp)) will now behave
-> > differently than pgd_page_vaddr(*pgdp).
-> > 
-> > Disallow calling (pgd|p4d|pud)_page() entirely, and catch when passing a
-> > dummy value to pgd_page_vaddr() and (p4d|pud)_pgtable.
-> > This will catch most abuse of dummy pXdp value at compile time --
-> > so far there were none, and it better stay that way.
-> > 
-> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> > Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> > ---
-> >  include/asm-generic/pgtable-nop4d.h | 8 ++++++--
-> >  include/asm-generic/pgtable-nopmd.h | 8 ++++++--
-> >  include/asm-generic/pgtable-nopud.h | 8 ++++++--
-> >  3 files changed, 18 insertions(+), 6 deletions(-)
-> > 
-> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> > index 2d86325235da5..d2dccf7542da5 100644
-> > --- a/include/asm-generic/pgtable-nop4d.h
-> > +++ b/include/asm-generic/pgtable-nop4d.h
-> > @@ -70,8 +70,12 @@ static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-> >  #define p4d_val(x)				(pgd_val((x).pgd))
-> >  #define __p4d(x)				((p4d_t) { __pgd(x) })
-> >  
-> > -#define pgd_page(pgd)				(p4d_page((p4d_t){ pgd }))
-> > -#define pgd_page_vaddr(pgd)			((unsigned long)(p4d_pgtable((p4d_t){ pgd })))
-> > +#define pgd_page(pgd)				({ BUILD_BUG(); (struct page *)NULL; })
-> > +#define pgd_page_vaddr(pgd)						\
-> > +({ 									\
-> 
-> I think we have spaces before tabs here.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] percpu_ref: missing Signed-off-by trailer in commit message
+- [Low] percpu_ref: missing Fixes trailer on bug-fix commit
+--
 
-Good catch. I'll drop it.
+commit a5a8e856aaed90127d6381609b067a69b8547fd2
+Author: Egor Shalashnov <shalasheg@gmail.com>
 
-Thanks!
+> percpu_ref: deadlock when release calls exit on an atomic ref
+>
+> Hi,
+>
+> After implementing hashed switch locks, I continued experimenting
+> with percpu_ref and came across a deadlock when killing a ref that
+> is already in atomic mode and whose release callback calls
+> percpu_ref_exit(). This also reproduces with the original global
+> switch lock.
+>
+> A minimal example is:
+>
+> static void release(struct percpu_ref *ref)
+> {
+>         percpu_ref_exit(ref);
+> }
+>
+> static int reproduce(void)
+> {
+>         struct percpu_ref ref;
+>         int ret;
+>
+>         ret =3D percpu_ref_init(&ref, release, PERCPU_REF_INIT_ATOMIC,
+>                               GFP_KERNEL);
+>         if (ret)
+>                 return ret;
+>
+>         percpu_ref_kill(&ref);
+>         return 0;
+> }
+>
+> percpu_ref_kill_and_confirm() holds percpu_ref_switch_lock while
+> dropping the initial reference. With no additional references,
+> percpu_ref_put() decrements the count from 1 to 0 and invokes
+> release() synchronously. percpu_ref_exit() then tries to acquire
+> the same lock:
+>
+> percpu_ref_kill()
+>   percpu_ref_kill_and_confirm()
+>     spin_lock_irqsave()
+>     percpu_ref_put()
+>       release()
+>         percpu_ref_exit()
+>           spin_lock_irqsave()  /* recursive acquisition */
+>
+> The same situation can arise after explicitly switching a ref
+> to atomic mode. I have not identified an in-tree caller that
+> triggers this exact sequence, but the documentation
+> for percpu_ref_exit() explicitly says:
+>
+>   "The usual places to invoke this function from are the
+>    @ref->release() callback or in init failure path [...]"
+>
+> When kill starts from percpu mode, the transition to atomic mode
+> takes an extra reference, which is dropped from the RCU callback.
+> This prevents the put in percpu_ref_kill_and_confirm() from
+> invoking release() while holding the switch lock. No such extra
+> reference is taken when the ref is already in atomic mode.
+>
+> My codex agent suggested the following fix:
 
--- 
-Sincerely,
-Yeoreum Yun
+[Severity: High]
+The commit message is missing a Signed-off-by: trailer, and it still
+contains email greeting and lead-in text ("Hi,", "My codex agent
+suggested the following fix:") instead of a formatted changelog.
+
+[Severity: Low]
+Since this fixes the recursive percpu_ref_switch_lock acquisition between
+percpu_ref_kill_and_confirm() and percpu_ref_exit(), should it include:
+
+  Fixes: 33e465ce7cb3 ("percpu_ref: allow operation mode switching operatio=
+ns to be called concurrently")
+  Fixes: 2b0d3d3e4fcf ("percpu_ref: reduce memory footprint of percpu_ref i=
+n fast path")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/c94764bc-a8c9-4771-=
+a649-ccebded0844e@gmail.com?part=3D1
 
