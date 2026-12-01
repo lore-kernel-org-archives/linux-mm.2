@@ -1,95 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1317606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 201DF606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6Loocwb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBUeQ/Ih
 Received: by kanga.kvack.org (Postfix)
-	id F2E516B063F; Tue,  1 Dec 2026 15:08:13 -0500 (EST)
+	id A2F4F6B0674; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F052C6B068B; Tue,  1 Dec 2026 15:08:13 -0500 (EST)
+	id A07516B0675; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DF49F6B068D; Tue,  1 Dec 2026 15:08:13 -0500 (EST)
+	id 91CE86B0676; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BAD456B063F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:08:13 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id EA45EA813F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:08:12 +0000 (UTC)
-X-FDA: 85496500824.05.D256589
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 18A27100016
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:08:10 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S6Loocwb;
+	by kanga.kvack.org (Postfix) with ESMTP id 652DD6B0674
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id DD8E78102A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:12:38 +0000 (UTC)
+X-FDA: 85496511996.25.D70D3FE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 353841C0004
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:12:37 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CBUeQ/Ih";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796155691;
-	b=l7EiX8oCJi/8YpTVViQPF//laTQ2nYXrfjzgJYYUccaSi2MnjmPKz7vAAl7fwGa2OjKlHp
-	skTYO7yX56KaJoIfiuQtDOZl9m5c9mec8QRJITI7JVpoI9Ic2j4NVmiDioptaf2MfNzQmW
-	m+xAMM5ZFQMZW2EF7qevSVQyIaMjZaw=
+	t=1796155957;
+	b=5JZ/VNQIHP+x7dch3knE641Wh1IMadY9rWd+yqXzGdxnM9Hz/VBSQQB0nPzbWkkwWT9NDX
+	3o0bTS7xC2EMzVjTCxkWOqeYkZQlIzhjXJAOGmkU/x5+tkcLtHv37GPZ4IPbiEEKmQVmJr
+	LP6wyC40WLdDVaQEawSCwr70CBwp4aw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796155691;
+	s=arc-20220608; t=1796155957;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yMoaEEVVktpJmWG71D1rWaFtLk6NKBDF9MZB0mHhvhc=;
-	b=eOcSd+8GXiUNUGv2IUd0AHckK5KhwIqA5F35zHPyKuEZB3kmlKQVX2JuP01yHo3givf99y
-	Sbwm8dBWSjlRRIdN7DdNbnnWyzENFbdhDqLJYi0tmrXZXD0VSLxLd6RL6BqX+gwToQZyEX
-	6uilKidshIHY+SHXL796suKzR+/5fXo=
+	bh=viDGvX49h+GArHdACwxrYEmq6wkl/v3hW8VlEsOt4so=;
+	b=VxXyHNju9KC7YE5doEZy/lp95ZzAtFJ/O5vDcJu5BVvUXktA5ljEc5yFxITUcuBVdA7eJT
+	Z7DgvFOHHzaMtKool0tc4jeF9dehVmesMwCukvx2JMCIWhVlluF8ZY9n6mynEOhLQwcgRv
+	oHXYdFSLk/a11rB0XCzq/zLR5nd4p9Y=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S6Loocwb;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CBUeQ/Ih";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 484DE438BC;
-	Tue,  1 Dec 2026 20:08:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A47C1F000C1;
-	Tue,  1 Dec 2026 20:08:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 96B13618D0;
+	Tue,  1 Dec 2026 20:12:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F22B1F00893;
+	Tue,  1 Dec 2026 20:12:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155690;
-	bh=yMoaEEVVktpJmWG71D1rWaFtLk6NKBDF9MZB0mHhvhc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=S6LoocwbbRUzHROZWvb9Z09xCOOUupyPW88g69GTmVv5tYk1KWVV6jMzmaDu6Sj+2
-	 F4RbfGbIaaC8osSAUkjigarp/oIywptldDdu8Bavxzs/5qB0bgdFDXZmAjciQfb2Il
-	 R/Vb9u4ov8YJd34BoQlSp8EF47kC3YiXGFOkxBwif505DyFUlcKXh9qDL+Q8cKJXs8
-	 vqy/kPi+mNkyaqXL6lrTws6olgOtY3vtqkCvoMzUKfp+g9ktipp2iKMsSsJ8PyXj5U
-	 W1wNNwE8yd9PzI/WAWkdDDO1BavU1vPO0P8/gn+CbWhR6Y1tAq1TVCiZ7kPLMdgQS8
-	 Q9FuCNzFOOXtQ==
-Message-ID: <51d348b4-fa35-404a-842e-4e1c34e63a2f@kernel.org>
-Date: Tue, 1 Dec 2026 21:07:59 +0100
+	s=k20260515; t=1796155956;
+	bh=viDGvX49h+GArHdACwxrYEmq6wkl/v3hW8VlEsOt4so=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=CBUeQ/IhRUTzf9bL6kBo0apXFm9IWxwhGM5SdRQfCd9dZmnvoyYsg5DzhhT7g/hIe
+	 pLvjfUEH+hhJWuULMozlOGfuShrfxhE7MdmpbH/SaDCTvvbkN6HciNFDLpYEAMg1cl
+	 j3wb22DYqfv9q6mFdl4EbEXcVbi+7jWIoQuT9qVK15x83Eirf1ZZP9mPXkJMma8gqn
+	 sV/TvILeycfoWysXqmePGU9WJa/TnQBzZt9xA99tRQiwz/r57p/isOQypPKrlbNea1
+	 AUkaUmNx7gVE3EGHwqqQrph6qUetFtHmLc+pxQ5e97nbFwKdPo6W3U7hNvpIWMfXB2
+	 FC9ywgcYPsTgg==
+Message-ID: <acd04edd-0f97-43ad-92c9-326f0272519a@kernel.org>
+Date: Tue, 1 Dec 2026 21:12:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
- the anon page offset
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
- Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
- Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
- <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
- <aw77YIEHrFcxsS7Z@gremlin>
+Subject: Re: [PATCH 05/17] MAINTAINERS: remove inactive migration reviewers
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
+ <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
+ Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-5-a20c7610600e@kernel.org>
+ <20261201193049.294531-4-joshua.hahnjy@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -136,22 +147,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <aw77YIEHrFcxsS7Z@gremlin>
+In-Reply-To: <20261201193049.294531-4-joshua.hahnjy@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: c5x4ipnfkkp7o819ofiawppihny9pd9d
-X-Rspamd-Server: rspam03
+X-Stat-Signature: ndx3y3dm8dzuh78fujmiu7tw6zrssuu8
+X-Rspamd-Queue-Id: 353841C0004
 X-Rspam-User:
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: 18A27100016
-X-HE-Tag: 1796155690-857871
-X-HE-Meta: U2FsdGVkX1+A6LqtFSts/C43LLJFIuTW3ESazh9jPKcp/4STsh+Uv+TSHLKfG9kSijeZTzjYIiwbnZUI161uAFaq9OcQ8jKckicXC/9Oq7RKioNPUCWF7btoATs3oCalLNL6Dpee5bFt48ZylbVaigEpDW4djHhRGDqPPhMkA3bPRv+CLbZ1WrwaoOPR3j2yG0xm8R/6adrqEMv0IiEXWyWPlLtfYZ9/HFAMmMmnxbdFEP/6y+4Yl1kEv2BebxpNrETI4GMIvHM84dez1Eu1lRBK7N1vUWG7Mvmd4ACzWCGSUPX8NlivQRsNJgpSv2IbhoGnM7PNTY6ywfzyzupVk+OdamiYgWBvnjnqUI5rUDezKT7o1JOscR/dcF8qkLRwMRSt4c7SDYw0I+K6Psj8PKUGdlLxPGoLeb8+Ctli+7gfmWm3YS4+BBE2NuvBLLjxhiLut8TlMjVuK0TxX4d7FLTtRgmOqgZiS09HFGPAFj7umND1AMk2Wsmu6R1KZrVCqqtDeAKXShf4UYnormLLLDb+6wSHSgbA+wGIe7jh1bppD0XRdLh6COX+zpK4f59k3rXwS5hMsa7sy9q2b0JzVRQdRg5Csn+utDLRljxtfS9yJkADiocH8DvZukvFWDMsmIvPusLSiD9bI66oYmsrRi07/1OIgN+grAMZy8Q+52WGHJnF5UEPWFp67kKrnre+0UAC06dlvZOpX35/Fx0lVV6bfBGPdeIoQhC47eTLtPwZNdVt6/mrf9MeerSZ3oah/aahSxNFqk6DzJN+eLt91Fh4RtfLDDatzTvEdMxxva1vowv7rEZhE2x8Tx+/J7qxOt5P8wf+76HgoQiaV0jBBBAMeFxv+ESuJl2rAHOOrREa5VEJU/7eIS6GWeeZifNbT1G1l31DWozr1Rn61Be4jnlMuJa32EhSKYAfX4bddRd0X75sUkiezzMSq550oohknf6v3ytcaGR5Ph2aD/i
- /Z/X5KoG
- MTO7XYZj/HvKGGr0eh3mDarm60ODWm545b39Uiz6QWP2OYM3/OvKBNJnBE2ukXQUgPECWixgcoCH9UsxVVI/R1c7Lm7y3PN5H3f4e0YRw3ta1P7GIwBpGg2NMt3mvcmJH0Dna/zYKh99Yx4tU9r6NJd+Sd69mW/EazLsJxAFhnMLFKjFXX7IXJdHphV3aZmOTYYO+4Wnb+Dtj71/65E5akYudteZIofHHZUwK4Kh3+HKufRWiWy5QGS2iR6Yc5ohoOjXVejMO71zYZxdjdb4Z+7RLE0eytFwAODDKg+RpGhUGepsqBnx4K7gbsYpuaI1Vh32PRtmoPpemxAurv2MMeDUrg0fOsJ49iH2eDbTzb/Phl2/KnkpwAkeQcoDy7ij4JE85HTcSRNOXEcBb2WhlEpt8m4j5IAIrPc0IyJyQM1r6qL30O8BeQnRqSEoX2/8zkyKLHMePaeLO6YYHw1mWNKpzSZgJMTSAiiO4uzoetnhS7ZZsFVvtwt0F7joiqU5+PejC627ctEpSvo/AjrOEQ0VNukeyRGLHEisifrD3TJkwqwbL28ThWGFMUnSp18pnBmTaC8EjMmnF21I=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796155957-225034
+X-HE-Meta: U2FsdGVkX1/BFyXUc+Mgf0dQ3fKVsvEvNlFRi9R0/AsCh1VTVZXk0AcFV7LLXpLh2AiZ4i8aV4mTkfD7SzWU6WdKr1ab+F0mOjxtJCmWNAxsJqbe43MxltaXBF3bDfUSWwwZzqpqmwUitN9TdUr5SOI4g80L4c1WXCNRjRD3e1xDLLT7iRfrCKu/NrienBHrOASYVen1VbGCVlpqS+PkoTPpZOyGzEnE6zuyujTBYGsu49noRbNJzrcbVWVzy7C2HibCujDpjugiLcm9EnB0FzaUkPn7VGE6a5/ELEJyY0E5f9G9K8IBvdDUyx04Ra/jdESDdALMp3VWYNSMoVlUv5vZ2HM8kRSO6W5U/imiDmIeBmStqmr2B2EV+kR8TRFoE3xT7I0iyDMURgRCe2LmahBNxjYqhmMQkPTkvVvCl5MI2FDVnYsIK2dx28pboLMkgRl9Q9SwQhCGZ+dSyj5Kos0skZEC/54wmy506qqqL2P0+n/thBfu1M5Os8ubdUnmDcoK7TtEWzJ2y6NuHWzsEN9rfVwPza0H7HNOL/7LiMXYkhtt9dIHFhd6E4NA4HhOobIysjgcGDGyLNqIMNIQw0EseLMUCcHhum2IBNkYw0wz/sNcbrkMCAeK/tNVDAUcIjHwOWQzn+F5OmpTNPLeRPknhvQQQi1/336KFxl1r4QDSsfB7oph4PMFieRZutO4wQf5zd3Qe+Fs44QchHCezAVEWpLK2RSeIpTOd+FPa+UnAXQj1/DkCVDKvUxJ6rD4H+SiSM2q66lJYmniUmrl3/Xqt+63Z+2kj7tpVUwvfsFdmXaVcQcsJF/zJrnw9QItgOn7L3Ww+9yoyRXW2D5fhktCO41HyAjFwyenU+7GqdxEJ1HRtMpt0kn9Y3fVJdIG6EFHbbKKHmXHac4F0XYdc3C4i3G//5jN5ViT1l0HEaEEMvF2zJgtl5aVdvNwFu148LxtD9M4muKzw8zy9VO
+ rE+A4QxE
+ Ut18uSQPOERKY34Jt3OhAgSVV7fXf3/+Z8Pg++PlmZ95mUK1MRLo79Ah1CTPZTZLv6TnKEPu2r2q0cxnVMc4EZ+9osXeJ9XtPJs4+vKfeZ1Jd/b4BApr7XyqxH9An0wfqJ1OdZpO2ZHj40Vv9Nb2akqWPkarBHZQ2UnbHHzHUX3LGNQBDlP1O/mD+nk/JYD+J4Pd+5qumUYGQKkFSMURz///moUoDhZXpte7cu0sF8NYuxtGozi1eJFjZno/RP/Sak4rnabtV/SKI08P5r2su+kJnzhPaDBhNR7KwUk/0TXAvhglE4NAXFfqBnr1YEAoYasdzkg84+pWdYkhSbblhgSzRgITkpzZD9k6YGhcFIF1vidV6U8uWONe89WlLcAUC0XqZO/MybpZHn6Uef6C926YKUWRsxXtFJF8LYCgSLU4ORbymeL78RJqvr9r+7WQhIaLtW9IPAaYwnvyk8twfI5plXRQvuG0cKUbt13IzwHcAPepVAI/lAx0NT2sPgWQNEvaYZx7OGb5hjLN4l9hMMiAJEcKA2xYMl5Yi6k8fMv+OdDq0plyZS+PlS7B+ZltYHKlfN75M5fLii7s=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -160,171 +170,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 19:25, Lorenzo Stoakes (ARM) wrote:
-> On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
->> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
->> first PFN of the range in CoW mappings, such that __vm_normal_page() can
->> reliably identify CoW'ed anon folios without arch support for pte_special.
+On 12/1/26 20:33, Joshua Hahn wrote:
+> On Tue, Dec 01, 2026 at 06:58:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+>> Over the past 12 months 282 series touched the migration entry, drawing
+>> 1,328 replies (182 series, 772 replies over the past 6 months).
 >>
->> However, vm_pgoff is also exposed to user space as the file offset,
->> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
->> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
->> reports PFNs to CAP_SYS_ADMIN.
+>> Byungchul Park - no replies.
+>> Joshua Hahn - 5 replies.
+>> Matthew Brost - 23 replies, 3 over the past 6 months.
 >>
->> Consequently, such mappings can leak physical addresses to user space. In
->> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
->> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
->> mapping of /sys/fs/selinux/status can leak PFNs that way.
->>
->> We don't want to expose the PFNs of mapped pages to user space.
->>
->> Now that we have the anon page offset per VMA, let's fix it by storing
->> the PFN in there instead. That value is never exported to user space.
->>
->> We already handle the anon page offset properly during VMA splits etc.
->> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
->> which includes any PFNMAP mappings.
+>> Remove all three as reviewers.
 > 
-> Hmm, I think unmergeable is not the right criteria here, and is in any case a
-> really confusing predicate to use, this has nothing to do with VMA merging.
-
-It's documents that way in the comment:
-
-"update its anonymous pgoff to match the new location to increase its chance of
-merging."
-
-Only merging really requires it.
-
+> Hi Lorenzo,
 > 
-> vma_is_mm_managed() I think would be better to use? It means mixed maps won't
-> get their anon offset updated but it's meaningless for those anyway.
+> Yeah, I think I was definitely not reviewing as many migration patches.
+> I've definitely been more active in the numa placement section
+> (migration and numa placement used to be one entry) so this makes sense.
 
-I can do that.
+I think I just recently split these:
 
-> 
->>
->> This has medium urgency. Do not CC stable, as backports would be tricky
->> either way and not worth it.
->>
->> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> Oh David :)) what hast thou done to my baby?
+commit 711d886fe76e28854814759f51ee175e279ef8c7
+Author: David Hildenbrand (Arm) <david@kernel.org>
+Date:   Fri Sep 18 18:34:24 2026 +0200
 
-Hey, I took good care of your ugly (anonymous) baby, I swear!
+    MAINTAINERS: split up MEMORY MANAGEMENT - MEMORY POLICY AND MIGRATION
 
 [...]
 
->>   *
->> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
->> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
->> + * first PFN in the range.
-> 
-> unmergeable -> non-mm-managed. But it feels like a bit overwrought to talk about
-> it there.
-> 
-> I mean faulted VMAs of other kinds do not change them and that's not listed as
-> an 'edge case' really.
-> 
-> So I'd prefer to just drop that bit.
+    Let's split it up into MIGRATION and NUMA PLACEMENT.  The latter is a
+    better fitting description for mempolicy.c.
 
-Whatever you prefer, it nicely matched the comment update in vma_start_pgoff().
+    Make a best guess about which pieces existing reviewers are interested in.
+    Move the split sections to keep alphabetical order.
 
-But I'd keep the second part:
+Maybe my "best guess" was bad ;)
 
-Edge cases: CoW MAP_PRIVATE-pfnmap regions have it set to the first PFN in
-the range.
-
-?
-> 
->> + *
->>   * Returns: The anonymous page offset of the start of @vma.
->>   */
->>  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
->> diff --git a/mm/memory.c b/mm/memory.c
->> index 90fc7c3951247..82e1ec8e44e74 100644
->> --- a/mm/memory.c
->> +++ b/mm/memory.c
->> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
->>   *
->>   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
->>   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
->> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
->> - * mapping will always honor the rule
->> + * set, and the anonymous page offset will point to the first PFN mapped: thus
->> + * every special mapping will always honor the rule
->>   *
->> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
->> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
->> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
->>   *
->>   * And for normal mappings this is false.
->>   *
->> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
->>  				if (!pfn_valid(pfn))
->>  					return NULL;
->>  			} else {
->> -				const pgoff_t index = linear_page_index(vma, addr);
->> -
->>  				/* Only CoW'ed anon folios are "normal". */
->> -				if (pfn == index)
->> -					return NULL;
->>  				if (!vma_is_cow_mapping(vma))
->>  					return NULL;
->> +				if (pfn == linear_anon_page_index(vma, addr))
->> +					return NULL;
-> 
-> My word :))
-> 
-> Not sure if it'd be better as a helper at this point actually? Like:
-> 
-> static bool vma_is_cowed_pfnmap(const struct vm_area_struct *vma,
-> 		unsigned long pfn, unsigned long addr)
-> {
-> 	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
-> 
-> 	if (!vma_is_cow_mapping(vma))
-> 		return false;
-> 	/* See vma_set_cowed_pfnmap(). */
-> 	return pfn == linear_anon_page_index(vma, addr);
-> }
-
-Not sure.
-
-There is like a single user and we definetly don't want any more? I mean,
-__vm_normal_page() is all about exactly that.
-
-
-We could wrap the linear_anon_page_index() into vma_cow_pfnmap_pfn() [see below].
-
-[...]
-
->>
->> -	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
->> -			      pfn, &vma->vm_pgoff);
->> -	if (err)
->> -		return err;
->> -
->> +	if (is_cow) {
->> +		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
->> +					     vma->vm_end);
->> +		if (err)
->> +			return err;
->> +		vma_set_anon_pgoff(vma, pfn);
-> 
-> I think it would be nice to abstract this rather than to open-code the
-> implementation like:
-> 
-> static void vma_set_cowed_pfnmap(struct vm_area_struct *vma, unsigned long pfn)
-
-cowed_pfnmap ... nothing is cowed yet. it's a cow pfnmap mapping.
-
-And we are setting the first pfn. Hm ...
-
-vma_set_cow_pfnmap_pfn ? (vma_set_remap_pfn is too generic IMHO)
-
-Thanks for the review!
+But it highlights one thing: we have to be careful with reviewers just added
+recently haha
 
 -- 
 Cheers,
