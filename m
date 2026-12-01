@@ -1,97 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63A4A606A32C
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF26A606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IdMsDqjJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y947fDll
 Received: by kanga.kvack.org (Postfix)
-	id 84B9D6B05B3; Tue,  1 Dec 2026 02:06:28 -0500 (EST)
+	id B0A2F6B05B4; Tue,  1 Dec 2026 02:06:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7AE176B05B4; Tue,  1 Dec 2026 02:06:28 -0500 (EST)
+	id A44AD6B05B5; Tue,  1 Dec 2026 02:06:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 650406B05B5; Tue,  1 Dec 2026 02:06:28 -0500 (EST)
+	id 933C96B05B6; Tue,  1 Dec 2026 02:06:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 44C836B05B3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:06:28 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id C8A1AA7B15
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 70F8D6B05B4
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:06:30 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 008E3C0DAF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:06:29 +0000 (UTC)
+X-FDA: 85494530898.30.9414C4B
+Received: from mta0.migadu.com (out-249.mta0.migadu.com [91.218.175.249])
+	by imf04.hostedemail.com (Postfix) with ESMTP id DBCD440002
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:06:27 +0000 (UTC)
-X-FDA: 85494530814.03.FF7639F
-Received: from mta1.migadu.com (out-150.mta1.migadu.com [95.215.58.150])
-	by imf16.hostedemail.com (Postfix) with ESMTP id CEE7118000E
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:06:25 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=IdMsDqjJ;
-	spf=pass (imf16.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.150 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Y947fDll;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf04.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.249 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796108786;
-	b=gccLEOfITOZPX6zCuMUGNoNfv289KTzqOjgec4bm2LTUGeudnKG91+7CveB3dP55lzRZx5
-	0s9xjNLeEFzeMj8StSpYjRrs+qqlO9woEpkVpl9C0LKX4ssI15j6WzURgEFQSOxqWAjNjk
-	CMDE+uqQkJYQFQkG/NSon+hDCoEDdeM=
+	t=1796108788;
+	b=LLj1t29daijVRiYnDuHs7JdegzbhsJ5KLIBWKIqIMugG+wEkdGNzGj93Uqn1k4ZYP5l+Wd
+	F4pN62fAovv2siLGli6PAA+0Tuw5U5Z5Y248WPQ2+9T+c6rjWZSW4wboBDXQzt+vZPECJy
+	35qWR8eQbCDWsQAD7aSuWmhN9QTExNc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796108786;
+	s=arc-20220608; t=1796108788;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OHYAEpJ2OuCCILbBVI0jVkSD+gC5Pox9MAndUosxiwM=;
-	b=OgWwb1fHE+U1G3pzA0OVi3dJWkWlQiOB/8CFej+hj88G71l7e4JPoVFcc63SRkkPDyLJ3b
-	9e8CYBNuS8WSxF4A45xRf0kn5g3QrNsIq44xYh10plZpk7p1YKJAev9+mQEYkJhbWfPDB1
-	tJn4QwlbqtDH5SALTpkXqj8cXBjPsyY=
+	bh=P0zmpex06t+fffQh/XqwT5j1ST694ZAxk3IDbqJbHL0=;
+	b=4yF2p+c+hujiRu0fbu7FAVsemT4czNMxxe3GkDAqRqsm0YMUZLw4Vu2gZJQO9LgqkDNNmR
+	jMwwDjV1m1XYIdKQvMviEOXzGVZQmxbCkNzw62BBy5sXibo2AevVjZsEyDw0JE1v8YGyg/
+	VFKUvij1KmoNJ++iVhdLUVP5emslZ+g=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=IdMsDqjJ;
-	spf=pass (imf16.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.150 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Y947fDll;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf04.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.249 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=ZyOU735lYU3ovIYXRq+2W7LI4ewU6Yu53JkzfuuViu0=;
+DKIM-Signature: a=rsa-sha256; bh=f5MpiEf63ScJNm0EAyZnP9syvuH6ikO9KFcnWs25xVM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796108784; v=1; x=1796713584;
- b=IdMsDqjJ2WztjreeY7bXXd8NO1yMxGQlbnZzmemdtLidHKPpqkZ9EQVZx/9lKBWyaTPFxfOj
- HF2GcoAyDwzFXjwp6UUQQ2ocvGPd1MTYv2TiQzKTkA4iMNEwR7+ZTq2e7OjUcrxPHvsfcW9QECE
- HVfyfroZWC0+Ce3kV/fStzl0=
+ t=1796108786; v=1; x=1796713586;
+ b=Y947fDllAbuLKvRi3Uk+GGlGmZRAXiCHcWpO+C8addvNN+Z8EwxgycRsbOL6p+6iwGZN3e59
+ HNNS7dqEMldqK5z1vXEdNaCqHh7nPr3Whhul53CMNoYXP3frYlgLlZIVrlS6qpHcS8PyEb+1sUh
+ uXZmF9N/G+qXUZVk78QJuXNA=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 2e727f4e6a06cc5d;
-	Tue, 01 Dec 2026 07:06:23 +0000
-X-Mizu-Trace-ID: 2e727f4e6a06cc5d
+Received: by smtp.migadu.com with ESMTPS id 3512a8da6125ac2a;
+	Tue, 01 Dec 2026 07:06:25 +0000
+X-Mizu-Trace-ID: 3512a8da6125ac2a
 X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: ndokutovich@gmail.com
-Cc: akpm@linux-foundation.org,
-	david@kernel.org,
-	liam@infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	mhocko@suse.com,
-	rppt@kernel.org,
-	shuah@kernel.org,
-	vbabka@kernel.org,
-	Xu Xin <xu.xin@linux.dev>
-Subject: Re: [PATCH v3 2/3] selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
-Date: Tue,  1 Dec 2026 15:06:12 +0800
-Message-Id: <20261201070612.517724-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130173950.41003-3-ndokutovich@gmail.com>
-References: <20261130173950.41003-3-ndokutovich@gmail.com>
+Message-ID: <abb4c10f-1b7d-4d83-a521-8ba4c927409d@linux.dev>
+Date: Tue, 1 Dec 2026 15:06:19 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/6] mm/hugetlb_vmemmap: open-code free_vmemmap_page()
+To: Muchun Song <muchun.song@linux.dev>
+Cc: songmuchun@bytedance.com, osalvador@suse.de, rppt@kernel.org,
+ david@kernel.org, akpm@linux-foundation.org, qi.zheng@linux.dev,
+ linux-mm@kvack.org
+References: <20261124110530.3004071-5-songmuchun@bytedance.com>
+ <20261201043508.24503-1-lance.yang@linux.dev>
+ <FBFB20BF-3687-4883-AC6A-29F7DF1B504E@linux.dev>
+Content-Language: en-US
+From: Lance Yang <lance.yang@linux.dev>
+In-Reply-To: <FBFB20BF-3687-4883-AC6A-29F7DF1B504E@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: CEE7118000E
-X-Stat-Signature: 6m96wfpoewk5518cij86dgx5ybkym98o
+X-Stat-Signature: 6gzaog1h4bf7qhysqk7a6jdp85yu3uqj
 X-Rspam-User:
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: DBCD440002
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796108785-389668
-X-HE-Meta: U2FsdGVkX19NssVRYp6cdEfJfUFfNkP5378YL09xRrW/4XPLchTZI1HcBcSK0FbXe0tGc2P8ViIE5qnKbGwUW/CUaf2RW6eGtCHH7g58WFNaPsrgh3XyzZs2Td05XIxTati7G3dSAhUDxw/Id2osr3GM+Valt+yf46041yETOax5w4yzqmO86hu/Iy5LBQQNSsPDX+bR6IWDZ9mOiwU9oN2Ylz6DQSHh98/Hx8JePIrJg0kauT8bIfq2foTJ01yDEenD6vx63YcfySOiqgfCys1pJct7K2sSYYapCZiLkWQ2cLAdg15eVRwSvffbgyM12Tdnjv1nkw0smiFmrLnurh+J6ZC+me5/B8k6d8oI1kXcxfnqC2ufou5f8Vtcq322bULooZuyVUnn71rK8YZXwgEaNJU/6KlePhEOZGBVJ7seI006XyruyP6LrF4CYEAoaEp02t4y4ion0doDGS7HQ3I05KYhA5fHphJxMF+mTctPhKuXyfNqxmUmn3A/6Jg52BOD/HUfnvvmaMMd12YI9TKs/eugmDRL5sdDpqvnSgx8AzTVWgF04s3zGIb2ulpvYB9hJ5jnNc1qTKiyYfsPETT1efns7fqcIOKICo2ysfO/DnbToYDEeISzCcCrVtcUkeIJnSgBmGiitWx+NziZw1+fW1mf3l7qU+R6oqS2EK1XbvF8QgFlgQVt5xufAouBXC1ISmBz5Yf/VMvRR5TiL9+Qp1fC7wuH4D6FyHXmIz6oJ6A3k2+Ife9D2dxRhXYya5Q4PhzaYTzJEAZ6ijvlp6Q3lE8wuReWAzcSdfrOg4GDuevAKf2bJu+3bawcf7ViwRXHJe6r+QFzUm65ULdS1XtJMQaBbjqJbVfGOcyejTbT0grt1yZlxTNPDMNUmaQVjxYDy0Uqzdx5LAgzBf9ZI+KD9JiZoSNnv4TwXZIAkP0WWpKm9KueG052cD+bNqkob/ocM/HpCqahV00Dwe/
- 6dvvLnx0
- wkABuQkLSy3LwwKOhlcn0r1AWzOstA2M31ew1IdYm9Y9EXA71Xj6VUH6IyqE5p4vEdD7bqsY/AL1El2FwdtxaI7l5uzr5BKjRU/AoIR8ycD+DqPWQvRQUM+22VoSV0Vw7IwGlHrUTk3KvmSxp55ZZjsfHEABU6Ch2BVELRxq03Rv3hKwN8zk9Imh/+q6qhJ07atiss0I81llAMNsUNKQSJtD4+wTJ67vh1PSfqNw3uYTUC2YSf6yr6Z/IleLUv8cTqp3XI8fqDwohLr+SRU+tyeNue0rHKJ86XQtJBxuZy5pPP+P3RHf1QA1udtPCaCeLjBuTRAiXPJNWc0fuiDDDosTNFArz7XxA0AjCPwCB2uNxbPzWPomz6kLhTQT8/TOl5I5fAPdKWTd0cDdfLgQFbltYHTC1htM+aJqcVQhkiv72PW6l276STwTCy7hwgPtKD3sCyjF7Ely4DBhsCj5Q5a6GYVfBKjGRFwfDHfr+CMefUk/21epTnPKLEpSnCjMsHCSE
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796108787-151481
+X-HE-Meta: U2FsdGVkX1/C2hc8LuZQqZaBP+6QkfZ51bVzMHwnHhLNz4/m194igbsECpwaNumYUCYQcVNHUBijKPM0R5594/4oWhL33UeG74E5aOq0Kcg9TyD1zaH2zu2CpENyY7G9cSRHX5HFZY+BBL6l0sKdv4KwT9WuCDkjC+0kBS6jmgcY0Re5s/XodmSoLDJdf8FlI7NT60RCASj8S75s7ux8Q0v4HdYJpeDpv2taGxP485cVdr+t8JDEq8I2eiqx1e3ZN+JFY2hwduRsmvI+71SZ6YW2tl5k9IErXQZq8pkVPmqheES4ly4E2OJRJ4P27dyZL7jULIGmnaJ1btVq+0lCl6RaJ7iVa7yq43xbO4hS4VTn8Yn9fR/vZZsNIMClWl6zAgbdAjeDsqr6WUrxGKrnNPBLmVO/UQl500y+Qx1SSWpnEgReOsvODQqAOXeYdiVhxZmOjkcloEkD0A2a0AWKE1UPZi9sVP8JTordaoXjALNl85Ujp4nU+C2h2aVKRMWuw6dFONkG4n5vb5PnUfBCkUreBdBmh8vQNLuHEnvJA+kqEJOBBCK6RJVBp4ZWP+geotIgsdjwu/Lhiy4kTBH9LBEfuDqOnGclkQW42+OvxpuM4wa2vJtdMmO46++e4oSqBr6VpCNjMfQzkxsB8KTHrjLoylcc+3lGAlEGVLc5T3aot0BjRK2G9kr85KVg37Xb66R7S9BXAFIZUSoC+rlfvt3oDKCkQcvL+GW/lk2ESlILamO31iHAaxyzr7PmuguPGVkxSB2eIMnLaYN9my+SNtdDrWGefPrJG9ZMDPcZWxvQxXKw6Zw2L1lWMwz5wg4x0MqgSukWBKCSPm3t4AQVFNfQGtfn6ciInVCSKhjBhHGo7YAQ2egIPepeQzk3xbHbAQdeCNGP9WE5g0BHbDUFODRPC6WTtF89Uysui0sIdX5xu3WD8/rqeeiIpzFDY/ZzIbO0AoQkPNL5jL83Muj
+ AWTWkbWJ
+ G+F0OvUk2c0k2AvLxKooHIf1z4Et7Cp3447n0u7EYuBdW/2hkcxvIZK3+SDU/eWgmD0Uhi6prNWV7pl3+QUGTshQESenn4xrmtoATgOqGWsfDF25yWkZ8C9WXZmJqldYWTqkuISNyXEVnYbL46NgG74zqCNix9YFDaBUJVfOIvQy9xvwAx2XkCPh4KMXGBBXwGU29nM2HwA+SQg2DeYEn5S65aszUOoQt4YlMDr94R9ooMSonXQd3uTlmyK4fvcvVgDGeOzu+avGWUObIsse/ze5HCzDVdVlMmrJnjKXi1JRtJ//DrimXLd/Gu1W3tzlv3TXCalSbkMDw1GTKNfMwU6iWRFWZQXMZlZl0dRXZYu16zFmh63yFrG+F7xCWTn0puEyXAfKpWt6wIsBkSgS3Ti9wszgHiIjSLEFoL8EfmUcw5EvS+9EiqRn4NXeRrXQ7W4bDPYEGoX+mLIY7iaW6bfbgt+//bueOMz1Arv1kV6U/7+IEMu1ZlP0mNeqVDD63BZKLYbOiXlfPKs6nWefMppFVvteYodTTTFLbLJyS7HGwHjXboboh5s27aB015p8MeHB6a5q6PIQXVYc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,64 +98,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> mkdirty writes through /proc/self/mem into read-only PTEs and expects the
-> kernel to force the write.  Under the default CONFIG_PROC_MEM_FORCE_PTRACE
-> policy that is only allowed when the writing task is tracing the target
-> task, which is not the case here, so the setup write fails and the test
-> reports a failure instead of skipping:
-> 
->     not ok 1 write() failed
-> 
-> Check the permission at the entry of the two ptrace write tests and skip
-> them when it is denied.  A kernel built with
-> CONFIG_PROC_MEM_ALWAYS_FORCE or booted with proc_mem.force_override=always
-> still runs them for real, so a genuine failure is still reported.
-> 
-> Commit a3907a3169d0 ("selftests/mm: specify requirement for
-> PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-> mm/config, which applies once that fragment is merged into the kernel
-> configuration; this skip additionally keeps an installed binary from
-> failing on a kernel that was not built that way.
-> 
-> The remaining subtests do not depend on the forced write and keep running.
-> 
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  tools/testing/selftests/mm/mkdirty.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
 
-Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
 
+On 2026/12/1 14:14, Muchun Song wrote:
 > 
-> diff --git a/tools/testing/selftests/mm/mkdirty.c b/tools/testing/selftests/mm/mkdirty.c
-> index 68dd447a5454..333d450d4ff3 100644
-> --- a/tools/testing/selftests/mm/mkdirty.c
-> +++ b/tools/testing/selftests/mm/mkdirty.c
-> @@ -91,6 +91,11 @@ static void test_ptrace_write(void)
->  
->  	ksft_print_msg("[INFO] PTRACE write access\n");
->  
-> +	if (!proc_mem_force_write_allowed()) {
-> +		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
-> +		return;
-> +	}
-> +
->  	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE|MAP_ANON, -1, 0);
->  	if (mem == MAP_FAILED) {
->  		ksft_test_result_fail("mmap() failed\n");
-> @@ -128,6 +133,11 @@ static void test_ptrace_write_thp(void)
->  
->  	ksft_print_msg("[INFO] PTRACE write access to THP\n");
->  
-> +	if (!proc_mem_force_write_allowed()) {
-> +		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
-> +		return;
-> +	}
-> +
->  	mem = mmap_thp_range(PROT_READ, &mmap_mem, &mmap_size);
->  	if (mem == MAP_FAILED)
->  		return;
-> -- 
-> 2.43.0
 > 
+>> On Dec 1, 2026, at 12:35, Lance Yang <lance.yang@linux.dev> wrote:
+>>
+>>
+>> On Tue, Nov 24, 2026 at 07:05:28PM +0800, Muchun Song wrote:
+>>> free_vmemmap_page() has a single caller. Open-code it in
+>>> free_vmemmap_page_list() and remove the helper.
+>>>
+>>> No functional change.
+>>>
+>>> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>>> ---
+>>> mm/hugetlb_vmemmap.c | 29 +++++++++--------------------
+>>> 1 file changed, 9 insertions(+), 20 deletions(-)
+>>>
+>>> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+>>> index 4ed2db189f59..7ede6b6fb4eb 100644
+>>> --- a/mm/hugetlb_vmemmap.c
+>>> +++ b/mm/hugetlb_vmemmap.c
+>>> @@ -172,30 +172,19 @@ static int vmemmap_remap_range(unsigned long start, unsigned long end,
+>>> 	return 0;
+>>> }
+>>>
+>>> -/*
+>>> - * Free a vmemmap page. A vmemmap page can be allocated from the memblock
+>>> - * allocator or buddy allocator. If the PG_reserved flag is set, it means
+>>> - * that it allocated from the memblock allocator, just free it via the
+>>> - * free_reserved_page(). Otherwise, use __free_page().
+>>> - */
+>>> -static inline void free_vmemmap_page(struct page *page)
+>>> -{
+>>> - 	if (PageReserved(page)) {
+>>> - 		memmap_boot_pages_add(-1);
+>>> - 		free_reserved_page(page);
+>>> - 	} else {
+>>> - 		memmap_pages_add(-1);
+>>> - 		__free_page(page);
+>>> - 	}
+>>> -}
+>>> -
+>>> -/* Free a list of the vmemmap pages */
+>>> static void free_vmemmap_page_list(struct list_head *list)
+>>> {
+>>> 	struct page *page, *next;
+>>>
+>>> - 	list_for_each_entry_safe(page, next, list, lru)
+>>> - 		free_vmemmap_page(page);
+>>> + 	list_for_each_entry_safe(page, next, list, lru) {
+>>> + 		if (PageReserved(page)) {
+>>> + 			memmap_boot_pages_add(-1);
+>>> + 			free_reserved_page(page);
+>>
+>> Might be worth keeping a short comment explaining that the reserved
+>> vmemmap pages here came from muemblock. That's why we free them with
+>> free_reserved_page() ;)
+> 
+> I dropped the comment since it mostly restates what the code is already
+> doing. Given that a reserved vmemmap page implicitly comes from a memblock
+
+Ah, I see.
+
+> allocation, the intent seemed clear enough from the code itself—happy
+> to keep a brief note if you think it's still helpful for clarity, though.
+
+Thanks, either way works for me. No strong feelings about it :D
 
