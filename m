@@ -1,130 +1,142 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3F4A606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08E76606A6A4
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZFjs6Pt+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEcHcIPI
 Received: by kanga.kvack.org (Postfix)
-	id 8A1A96B05D5; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
+	id 216006B05D1; Tue,  1 Dec 2026 11:27:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7DE0A6B0621; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
+	id 1ECD06B0612; Tue,  1 Dec 2026 11:27:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6CC566B0622; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
+	id 0DB826B0617; Tue,  1 Dec 2026 11:27:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 37B5E6B05D5
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B71F21C49F7
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:26:12 +0000 (UTC)
-X-FDA: 85495941384.14.EDACFF4
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	by imf07.hostedemail.com (Postfix) with ESMTP id DD13B40011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:26:10 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZFjs6Pt+;
-	spf=pass (imf07.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.222.177 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D342A6B05D1
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:27:44 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 77D2C40F4F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:27:44 +0000 (UTC)
+X-FDA: 85495945248.09.DCD45CE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id A28B640005
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:27:42 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NEcHcIPI;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796142371;
-	b=oTEs+wxBmK/B+LD2RoxFF9KW/7Cpm25rPh/0onYuDrXCari1cXESb4YplXsSZonxj4G1q3
-	QTQMMvVeVQVZhabILf6VagZPn3PDA7p5Yv8n4OTSxgXXmkPVVrk+sNNqBMwiANSLyB73uI
-	MutjE9e+3SJMobN1kKa8WNKJsmaLlJk=
+	t=1796142462;
+	b=mDMI5whPGSGtSpbrcc3XIvlrFfwadcf0Hm62bmy2pzQVlaumuSMtEq17HpKxFBCJkWUOyb
+	j3wc6N/Gk5AZsrPPffINOIEUx/2KgdmiCQrh3A6PnhO53UsRHbUAcGLUqgcTUStM77HyDE
+	Xz/q4BjCN6uj1OskKYkcYg+bZRUpZwA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796142371;
+	s=arc-20220608; t=1796142462;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cmToFX8oaRK6ND1aRVMrV17eDBB/EFOvcc0WVIzYibU=;
-	b=64iKrj23KE/ndj529t9WpnOGCLfh7BwZ7FXhXMvBQMTKiBxXOoY5tSjO2Exge8nPAzCoE5
-	4z/exBP/v5o2YGAP9JCFimH5E87+Oq1TIaUJl3mElTIe87O2lh3L40Cl1dkXDQLxn1jq1i
-	eYinjPRbxXJE/VIjXpqPQdl9I7TSZzQ=
+	bh=LN6m2s8L0MtOr4VoLaw3yNST1jQEDCMenRqBM5Bmh98=;
+	b=jbU/XrccsQiOq0F4xk8s0lS0DYiX1oZB0SgEirU005N5HDDV5f/Rguq/PeZ+xh7HJW71NR
+	SRBFO9hncDOKd6b06CrocgtDI4YWs219fNN8r/WlP+4xiLe7zEHfri8zeioNJseLOvobqo
+	VO5PhhXXUkm4bnnSBMijY9j2n3YSIzk=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZFjs6Pt+;
-	spf=pass (imf07.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.222.177 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9496317b730so1343545885a.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 08:26:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796142370; x=1796747170; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cmToFX8oaRK6ND1aRVMrV17eDBB/EFOvcc0WVIzYibU=;
-        b=ZFjs6Pt+tfo7ZeSFr2A5e8QBCnds50F6xJVpj/n7eMREFgfL4YVHNEy6yXEfwqrlq4
-         8oKL4Ts19mb9y3CQK5XUTOSGQLEJUqbdcfSPJRDtKU/Dr/4EsY6Ie7Bfw7IG1Wjpi37L
-         s6RweDThPuU4rHavNV4hGb21Fbay83XizUOKvZiMSqp/rcRU+Cklc5pAHsDi56Xw8DKc
-         5LiDESqWRs3LyGbvN6OHXlcqrLwh/kRhwwEGpSA6LRwETwqCeMGGrTWnM2hD6GWWHwxC
-         Wjd3xjnO28E47SXW4kZIzbPDC3SGH2nxZbfOU7ty1w8jKy6N3RswXeNR5k0B/jU7/XEF
-         vTaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142370; x=1796747170;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cmToFX8oaRK6ND1aRVMrV17eDBB/EFOvcc0WVIzYibU=;
-        b=lOroYt0DRZOrQ6ac8t7w+pGNhK3P/sxW2MCAP/nV1EYcI8ge1VsXfhRSUL9isoAYxF
-         +gjb9IzanSDgeGKKsPuJIvGSNNghXL6EQSMed/2Id2BsZBP8PtAPZYMShLgNbZAHaOZl
-         lYsNRpsp44psXcpb/I4+qqApHLH4zFlAnHRdvbXSIx72y/6XktHSqbVQeiPXOMVlM/qA
-         bqCPYxDkn3FYfegfpWWUOFeR02xmHL3H1rvugcg08TsrE/gS5HSH+7objUYT21jxIO+h
-         XzEg2ffuB+6jcgo6WX6QG6oQoA4uc9i0ylmrFhDQbFVhQG6kvEXshaqrcME2oZu7LtsL
-         EmIg==
-X-Forwarded-Encrypted: i=1; AL+hErFRBMJod8foThcfw9Wk8Y2egUvw2DqM4PTwVL8eiyD2cjqQ5beFtmcOeCFvOD6orpsc6HfSHbsFWw==@kvack.org
-X-Gm-Message-State: APuU4Z/1+AB7DliMd9aF+epB3UVjQE4LnleVDoM1/XaygrQKvJksmfpe
-	KcxUqpz6P3Pe4hXtaKNXxLjkp9tjRpFqTQIsy9DlJh5RgDIWP0+IuO7x
-X-Gm-Gg: AZFdTZdfG0Xl3oWLTLT8mhzR3UWkKm+lI5VU6ghJLAf0lz2ux045KFzxS5vKr7euK1r
-	7m4aq6Bze4mN0llS7PqyIfMXEyjeq/obE3+4x7MKux7aCDDmY6cFet5z3+0VBXrm1RmDttwLsfy
-	O/MRbAY9LSXtuFsC+GQtKS5utoubI1l8yODhuuhLGxyQo2v8QTbYMgKSK7ZGy0FxeULSNNvXRNc
-	ihR2WFK2BB4QexZTzvi07ken4SCmdfC9r7sNw/hg5SL5TOxtzt3WJqrhekUk1Hw3FgotDKBLrCL
-	5bLadRJyBJer+t62o+Ccq90Vyv/loi0DVRFpdP02317fPhSYXscGP1Yyzm+lpQCGDA3P8xf4/+O
-	5XaV6qw1qaMpe0nJ+bOeX8ztuMf3jm3UebhCzeF0PllyzzfjftHsEmlYqpJ5JU2i/LsWJb8GV0a
-	L0zpyz5fbbp27mhA4/uswVNp1L5YOILDgZghSrv8aM4R3HP0Fr2JqlHLVxf9TPpmPsMrUzpOYbz
-	RigcNolL2Ub47WOiWr8OIbuFoDxiFohIcScttp/qGyCH0620Zw12P3NfFgJ8UG3WkdZM3opj7X2
-	QJvv+7y81mThlQjAU0ZWAtpVxk/94e363A/QDB4lNfXopqpXOJPK9foA1cmfwkUgCcGcFm/H65D
-	Z1BpjyQ==
-X-Received: by 2002:a05:620a:2b45:b0:949:a7d0:9fbd with SMTP id af79cd13be357-949ba9e2668mr6891012385a.41.1796142369965;
-        Tue, 01 Dec 2026 08:26:09 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3a646fsm2886665785a.22.2026.12.01.08.26.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:26:09 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Xu Xin <xu.xin@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v4 2/3] selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
-Date: Tue,  1 Dec 2026 19:25:59 +0300
-Message-ID: <20261201162600.42818-3-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201162600.42818-1-ndokutovich@gmail.com>
-References: <20261201162600.42818-1-ndokutovich@gmail.com>
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NEcHcIPI;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C8EDA40728;
+	Tue,  1 Dec 2026 16:27:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA631F00899;
+	Tue,  1 Dec 2026 16:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796142461;
+	bh=LN6m2s8L0MtOr4VoLaw3yNST1jQEDCMenRqBM5Bmh98=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NEcHcIPIQJlcG/ZxvaPPlIB96C7wJPFn17yMA+hLZRYJiv0Nd/3dqKqFCWYDlD3si
+	 O/MBTDU23QS/2F8W3ozf8SoeJig4J8kKYd7V3abnYYFHYKswMKodcZTo2Klo4XEZID
+	 YYfHCz3/KII/leKUSP1tj6WMv/y8Aif5E7Nx/xmlOssN67E1DIzJ/LBFI74VZYD4M2
+	 PFGNLooBVpIUjEvqN5Yk1lwvgvS4WtgQlrHdCYAS29vLtN6Dz7raNUREt9Eeqp4zdu
+	 gSGQ8jpJjO73xAbvvt/blpwIO21ja76lT7f9kMe40TC6r1pNTyhf8l1zoS3NT+Rs4I
+	 9vd/maydPWbcg==
+Message-ID: <8484220d-2c65-4143-a798-e5d293ad1e7a@kernel.org>
+Date: Tue, 1 Dec 2026 17:27:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/3] selftests/mm: skip tests when FOLL_FORCE writes
+ are denied
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Xu Xin <xu.xin@linux.dev>,
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201162600.42818-1-ndokutovich@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261201162600.42818-1-ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: DD13B40011
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: xf7m6yqej5qpie7onmx67fhb87fd5htr
-X-HE-Tag: 1796142370-447293
-X-HE-Meta: U2FsdGVkX18LDHt7/5/HiD8EEkayFKRRzLrrTAhZjJD+iFDqy0LuaQ/YTiqlGYnrvBgXOT8hdDzAt8jKDTE1mbiV4IGUfkDwtZTWAmmadfilFuORK0AhN92pNdZp9IABt3ZOCfRnRhs2J4rooDKDmZIFKE+RwBew5knHrgbCXz7KmKOLZ7zZ71TMz80nEOdju3flWXNud+CGNcJxwDyehBRp6OCQ9jP7sHh0wkOXKvkVVnC4nhaYz5p3v5jBpfTn/FJTV1zZMaALDtVYfoUtD05imYUY9vTJqr7iGXj5TuH5X6FaPyV1jxPiYwwmDE8/wQp3g8wd6AnF6yjMUqv39tu/7cWmGWvK5O6EhakLqHyg+MYcxOhq8LzO9yQKtD7dlqyq53qs0I4Qiri9zdPfW2pZ4XuJm5SdJUj3sroAAWsl34s7sYedqrQNjDPH8INTAFW5j+UaLbhL/zR2UbtsnZjx09bobHKx02OqWZ5I84r9Tv06E6y+xYRLM8WymWB60kV0+XHIABGVdqnhZiImmZZPMCssHJAJ/O93tOgW9p5ou4Wst0Zcr06bndVr5SSoEzEaiLQOSvjUviaSdmpcyizRSgsASznur8V2DdJfpriF43Sd/Uw40M7/1qCeA/RWrXlkFeHY5klyHZYXV9rSgRzyait03jErf8aC4bptGssH6uocotCYelOt1ioRLqy6hNlHLCfa6j1Q2prB/la2HzEh2k5BJ9uEBg1+I0ih9wBAWBGmmZBCjQYU0qiyj886Y8XYY9eieGo49jb762s13wU7PiFBNp62GLYTqDwgOXoLeULwg/JSN8lwBn3x0WN7loCVp4KWFxuFj5lOrfVgcGn/OIlIxeC3q2rlGCRsz9e+hSFaUSnW+BvZKtl05g4NwQ7AQYQYZR0zvEksO7Mupa7fn+kTgu9VeuG57Y5u+j15Nql9fjSVYOviQTcqCKbRhBLb0CXy5w1NtwIClT5
- mrEfpuQ7
- dMDLr0Cvv84ta8ju0QGM/rO0TW3hYVL9PFOswyjvljIq7zBeYXRaWQO0uIGDxMi7FrcsNerjawjIJrq8Y57cOs8yoSks5X3tRJXSJq5pJHS/p8FeOsHfAJYlfNf9i8Iw3vq769XJoqo8LwBce5dGljcjIsXOjxrjefgEcDeudf55rmi6VvWEuEPy4RSEF+cFDHxv1QaO/nTsJEpd68V1VX5zGdl1KEfzJbOq1RyG4C98iegIyhestXoyNt0vUKbtO7bH3DBMVbzSYCg7cVarGci1msAjDH5mIPVI48kqyRlFlXmQMBuh8fNmSd/r/AzYtGzfAyv0sufiOgUgtTUHW3WB7TzRzMfhklMlnTnsPeAONkzkLbmveMguwkD0aXVGms7AlJ/EKRugV8WoP+JkujKUs6HDNkdzjE/OK400+grM5kmNN/tJLrZz4YrVtDC1xge8P4PtepHxd1jt+nkglxjQux3z+yV6JEwcC2Kuak3cr9dmMkodWwPS/1wVotteTHrwA4aPOvb36EJX+HKoeRiqYzXWDlHmN6auNssyPnFR7aG1CR+AigIJWv1bdQFHck5112l0i5lT3H+EzYurtqgOauUBG3z50O9NaE4P6xNWpp5psHVxMljDJJXEySKXtPgopesG+8YbmIJMgSEagF8hXKQSQ7TLLlmpJ8s9U1gzwbNXVuovB/DiUCTkMtrhgeSpd0IZHxLvssFik1dC095lvkkqWPT/eNy3x
+X-Rspamd-Queue-Id: A28B640005
+X-Stat-Signature: gi8ceigffnetrj99jsysu1rmpit6irzc
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796142462-863292
+X-HE-Meta: U2FsdGVkX18gd/PxpZEMV+HcldI68rRNP3WUtwjcTzU0uKvOJTXnTtJvRl1jfO4XY/EO7OQBm9qJW6RxofYPeSUxcJ9BD5xv5cl78+vrOgnHvkWrSpT/tFhdnT7QEr/8eNi+LpE+ZdNRWpWhAFP4z8prRNlPo3cfcqUvqwj3imsYfq3JI2E+m815cNzBVGlew4R/2Wi6FWe8CvTCymQdmEt/xUbIvHnmjZqRSb8BH0Hyb97dau8GlAhZ3ZFNWxFj8VWopG2+VSR1GBhZS7wDa1Rum48ws8nLg/lFwz+bHniNsRl03yBYXDaYHKeUJyeUeynZ29EGBiZKxqN6kU247uQq2LvatrkeL7fv7FXh/6HA+DgzgyEHLO2vt8pEkQ5h4BFW40lC4Jy/CygmizasOZY1O3ua3VpsPtTu8wtDKPegHOs5limtMekdj7MYMOCUiCmMhbxNrqRMSbvt3prKeH+CnXxJ7QwgHM8i2Zqw0MF3IrznJl/nGu/i0hfdtFYjGif8vG4En/h4baVYmFNz4cEPqY6zrKaGM2+mI76ANXB8bIOCRh8QI1w6dq0P46egGx4XUwLytreTHWHFtUciZLc4CEI2opj8N7BAcjG09f+Lg76h2RUr56ZTA/HeqX0+yKkV/udWWbnNXQv5W5tqdET2jPHXT6tbm2QmYMcwmYJmd/v25noY/01vSXQD73k8vZ1IsG4c2Z/kmqgQmg03lHz7H7JJSq3I22lBT79iWONYdVHfF81bxGPkTzGT8gwePdG+tQc6597WCublXLOwbO1C9WXc012KbvnSlUhHb1yHXrtOBEbTQTQbd3kI22/DL+mTWEH1oEhwtprN8yzHiiaRi4XESe0rlTUeXlWmsx8Zw88pG/ZrWNcn6UTcaOeIUwtrWsHj3Ww+xSF5HgTs+C0OLOq5vDLV0FTfpwNVoD7cjYyTg+I18BpbTcHV4Ir5s3fK4ApVHGVbXGVxFiI
+ WaTOIMwX
+ JY1hqhh9DjiEDJ8x6ScT/JIsbqM9k/i6Rn/cb825zJ725wwdaCgZAZlA+kXi9kh7DXw0eXydDDOfdhoEsDK/Qawa2aMcGBcCmLHBi1qnguFMXsKdg5+Za34NtwkSGjYOEN+hPJJefMkdSGUoTdJg5NiO/98OVNpU6RX+e7USb7GPvHc/0Zvl69HaUhgscQIzeRyUKfFic8j2+ZD95kNosUdQO8OI/A94yEBr8LgN3y+BrkpBReq9a6uySvMSwnqRvoEkNhuEHJJbyx/LTvdqkBKzd+nkrpKNj7oyGp4334ZHICySgNmV4sffcsJVsDBzEJTZySyBj2wdk6XWKYpm/6mbsPQQhDSvDswRZhmb96orys+LRx6sp90xHH0MKNtMvZJCqjUtW7rH0k8loHBkNsilpCIl7Qm+niSIccjd0qp1ab8+f4LDBKFd4bHq8Pd9KYVzxReW7midtqPHvpT43sVtOa48dLowm63s0llr0PMGtfo9gcAsj6RQdMSqJtPInWvuFnXK5sqSsY3zePG20kDQPBg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,61 +145,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mkdirty writes through /proc/self/mem into read-only PTEs and expects the
-kernel to force the write.  Under the default CONFIG_PROC_MEM_FORCE_PTRACE
-policy that is only allowed when the writing task is tracing the target
-task, which is not the case here, so the setup write fails and the test
-reports a failure instead of skipping:
+On 12/1/26 17:25, Nikolai Dokutovich wrote:
+> A write through /proc/self/mem into a mapping that is not writable is
+> performed by the kernel as a forced write.  Since commit
+> 41e8149c8892 ("proc: add config & param to block forcing mem writes")
+> such a write is refused unless the writing task is tracing the target
+> task, the kernel was built with CONFIG_PROC_MEM_ALWAYS_FORCE, or it was
+> booted with proc_mem.force_override=always.  Commit
+> 599bbba5a36f ("proc: make PROC_MEM_FORCE_PTRACE the Kconfig default") made
+> the refusal the default.
+> 
+> Commit a3907a3169d0 ("selftests/mm: specify requirement for
+> PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config.
+> That fragment is merged into the kernel configuration only when it is
+> requested, so a test binary run against a distribution kernel is not
+> covered, and mkdirty and the ksm PROT_NONE test then report failures
+> instead of skipping:
+> 
+>     not ok 1 write() failed
+>     not ok 5 ptrace write failed
+> 
+> The first patch adds a probe to vm_util that reports whether such a write
+> is permitted.  The permission belongs to the kernel and the calling task,
+> not to the mapping, so the probe takes no protection argument: it maps one
+> read-only page and writes a byte through /proc/self/mem.  A refused forced
+> write copies zero bytes and mem_rw() reports that as -EIO, but any other
+> zero-byte remote access reports the same, so -EIO can indicate a refusal
+> without proving one.  Only the two decisive results are cached; anything
+> else is inconclusive, returns allowed and is not cached, so the test below
+> still runs and can fail.
+> 
+> This is deliberately not a check of errno on the tests' own write: that
+> was raised in the April discussion of the mm/config fix, and checking the
+> result of the operation under test cannot tell a policy refusal from a
+> failure of the operation itself.  The probe isolates the question, and
+> the test then either runs unchanged or is skipped at its entry.
+> 
+> Tested with this series on x86_64 against a kernel built from this base
+> whose .config has
+> CONFIG_PROC_MEM_FORCE_PTRACE=y, CONFIG_CHECKPOINT_RESTORE=n,
+> CONFIG_USERFAULTFD=n, CONFIG_KSM=y:
+> 
+>   default boot
+>     mkdirty              pass:3 skip:3 (2 probe skips, 1 no uffd)
+>     ksm_functional_tests pass:8 skip:2 (test_prot_none, 1 no uffd)
+> 
+>   boot with proc_mem.force_override=always
+>     mkdirty              pass:5 skip:1 (no uffd)
+>     ksm_functional_tests pass:9 skip:1 (no uffd)
+> 
+> When the probe causes a skip, the test reports "FOLL_FORCE write got EIO
+> (CONFIG_PROC_MEM_ALWAYS_FORCE)", and no other test changes its result.  The
+> name is a hint rather than a diagnosis: a kernel booted with
+> proc_mem.force_override=never denies the write even when
+> CONFIG_PROC_MEM_ALWAYS_FORCE is set.
+> 
+> Changes in v4:
+>  - Extend the skip message to point at CONFIG_PROC_MEM_ALWAYS_FORCE, as Xu
+>    Xin suggested.
+> 
 
-    not ok 1 write() failed
+You sent out a v4 way to fast and created a mess.
 
-Check the permission at the entry of the two ptrace write tests and skip
-them when it is denied.  A kernel built with
-CONFIG_PROC_MEM_ALWAYS_FORCE or booted with proc_mem.force_override=always
-still runs them for real, so a genuine failure is still reported.
-
-Commit a3907a3169d0 ("selftests/mm: specify requirement for
-PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-mm/config, which applies once that fragment is merged into the kernel
-configuration; this skip additionally keeps an installed binary from
-failing on a kernel that was not built that way.
-
-The remaining subtests do not depend on the forced write and keep running.
-
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- tools/testing/selftests/mm/mkdirty.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/tools/testing/selftests/mm/mkdirty.c b/tools/testing/selftests/mm/mkdirty.c
-index 68dd447a5454..1b79657d89da 100644
---- a/tools/testing/selftests/mm/mkdirty.c
-+++ b/tools/testing/selftests/mm/mkdirty.c
-@@ -91,6 +91,11 @@ static void test_ptrace_write(void)
- 
- 	ksft_print_msg("[INFO] PTRACE write access\n");
- 
-+	if (!proc_mem_force_write_allowed()) {
-+		ksft_test_result_skip("FOLL_FORCE write got EIO (CONFIG_PROC_MEM_ALWAYS_FORCE)\n");
-+		return;
-+	}
-+
- 	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE|MAP_ANON, -1, 0);
- 	if (mem == MAP_FAILED) {
- 		ksft_test_result_fail("mmap() failed\n");
-@@ -128,6 +133,11 @@ static void test_ptrace_write_thp(void)
- 
- 	ksft_print_msg("[INFO] PTRACE write access to THP\n");
- 
-+	if (!proc_mem_force_write_allowed()) {
-+		ksft_test_result_skip("FOLL_FORCE write got EIO (CONFIG_PROC_MEM_ALWAYS_FORCE)\n");
-+		return;
-+	}
-+
- 	mem = mmap_thp_range(PROT_READ, &mmap_mem, &mmap_size);
- 	if (mem == MAP_FAILED)
- 		return;
 -- 
-2.43.0
+Cheers,
 
+David
 
