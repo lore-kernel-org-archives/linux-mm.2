@@ -1,94 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 685A1606A33A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:31:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 151BE606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ttz8Hqdp
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u15hZI87
 Received: by kanga.kvack.org (Postfix)
-	id 6AE416B00EF; Tue,  1 Dec 2026 02:31:52 -0500 (EST)
+	id D85DF6B00EF; Tue,  1 Dec 2026 02:45:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 65F996B05B1; Tue,  1 Dec 2026 02:31:52 -0500 (EST)
+	id D35F06B05B1; Tue,  1 Dec 2026 02:45:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 575366B05B2; Tue,  1 Dec 2026 02:31:52 -0500 (EST)
+	id C4ABF6B05B2; Tue,  1 Dec 2026 02:45:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 34B966B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:31:52 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B3C93160D1C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:31:51 +0000 (UTC)
-X-FDA: 85494594822.22.72D6A8B
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 8791DC0008
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:31:48 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=ttz8Hqdp;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf22.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A48476B00EF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:45:57 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1D2AF80D51
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:45:57 +0000 (UTC)
+X-FDA: 85494630354.21.87664F6
+Received: from mta0.migadu.com (out-67.mta0.migadu.com [91.218.175.67])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 2F9AF1C0008
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:45:51 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=u15hZI87;
+	spf=pass (imf20.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.67 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796110310;
-	b=ooYqcIhZVRRmXC32m+YaLCHQ7MShokH3tH1ovLKO7XNLiwMTnWSDyJC+sIYScG3Rhu5V96
-	XfhVjizxsnfzWf0h8cpccgLgMEA/3d/HnX0fa3GP+gwdVUxkuvNdqef8fVPI5dXQv2I3Dn
-	wa6fMZgzsE4cwsVf3IwobPGXuVQBS4A=
+	t=1796111155;
+	b=rduVxdHM919LaaWJPOMF4liJEkK2R154prJPfrotjyWcyuRVskoj80xEl6rAw+5pENbPQp
+	Ir8bbL1sU/NURe/kiG7jLD3Tlm8tBSArJvpAhncJqSC5kBGVDxJIf6Y5asNacXIhmM6Fqx
+	cjbX9NXoHSqy/tXQXFeurDuScX4P18w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796110310;
+	s=arc-20220608; t=1796111155;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ycu0aNX/TRiNgNWpBEMWh1FxhAUM7SO9MfCbfbcGLzk=;
-	b=fCDb/9PBkchvj9YwEMw8Pv+b73L2sh60oggtSY8ezyHDdCsCJU1O9YT6e71HDUF2tI0skO
-	RCho/hIWZufOiPAeVDzLejkLZ9LNERIMZgBHw3Lb+6c0eFy8rW1mRC4ilwJ0bveknYO5gG
-	IYAPMdf59aIZXhzYJsA094PNia1qvD0=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=RVrAS/ozSOP2HOhEfA06lQ8nUX8b7TSIrEdpX1oEF54=;
+	b=Y3oWcMq+WIAiQitYeKg/rUpa0kuo4HCHGcdwbcB0+GYr3dcyubVjFYOEAsg3iC2DlcPdJb
+	eVqdzZnYsKhuwlVkRAE9Y5Min0BqG09/DC6EOwlgpZJ0mXiEqheNv3tr26pLR44WYat8zl
+	XSKdAee3ibbWnY4hRFh/Hngc0pC205U=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=ttz8Hqdp;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf22.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796110303; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Ycu0aNX/TRiNgNWpBEMWh1FxhAUM7SO9MfCbfbcGLzk=;
-	b=ttz8HqdpNaITowYzJAxB7CY0Iq7c04nZruBuee/lJ+lErixCWvDKnagjVbcSE/4snCvGOUcNCywuXT7kUQn1S66UbaZF0o3TuVqkZZagSyEltn/MLvNikLqZxXHjW08fWx/XCMwERqWQKG4JQvjrd78EpnkWcPt69rbrpMZLGxE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XFwRHs3_1796110301;
-Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFwRHs3_1796110301 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 15:31:42 +0800
-Message-ID: <908d52b3-07d0-4977-91c3-cf63ec073489@linux.alibaba.com>
-Date: Tue, 1 Dec 2026 15:31:40 +0800
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=u15hZI87;
+	spf=pass (imf20.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.67 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=0lk2kxRaqeiAfPCA+WzZnghpzyGklN5pWwcmpuVG0S0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796111150; v=1; x=1796715950;
+ b=u15hZI87ZA9MZdtSy+jy94NI95qluLWsSYDm6NJsCe02a2sv40YfvYNB0bFHc4FS8b7Qqei2
+ 3QJk11zP0hYIOvms+B6e2ZFE23G/HQcuAeekLtpX1KKLg+94wwFRtZmMiLCporUd16Z5LRrdb4n
+ ML+YLSBYtys3lQXAdKl2dKAU=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id 234b0b5d3e0fa614;
+	Tue, 01 Dec 2026 07:45:43 +0000
+X-Mizu-Trace-ID: 234b0b5d3e0fa614
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: david@kernel.org
+Cc: akpm@linux-foundation.org,
+	chengming.zhou@linux.dev,
+	donettom@linux.ibm.com,
+	kmehltretter@gmail.com,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org,
+	xu.xin@linux.dev
+Subject: [PATCH v5 0/3] mm/ksm: fix ksm_zero_pages accounting on fork
+Date: Tue,  1 Dec 2026 15:45:24 +0800
+Message-Id: <20261201074524.539495-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: vmscan: fix inverted free page check in
- allow_direct_reclaim()
-To: Zelin Deng <zelin.deng@linux.alibaba.com>, linux-mm@kvack.org,
- Andrew Morton <akpm@linux-foundation.org>,
- "hannes@cmpxchg.org >> Johannes Weiner" <hannes@cmpxchg.org>,
- Kairui Song <kasong@tencent.com>
-Cc: stable@vger.kernel.org, Qi Zheng <qi.zheng@linux.dev>,
- Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>
-References: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: inac4h5pj55bxoapwf6oj7mzintnaqa1
-X-Rspamd-Server: rspam03
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 2F9AF1C0008
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8791DC0008
-X-HE-Tag: 1796110308-441284
-X-HE-Meta: U2FsdGVkX18CSxy5O140yS+/dSOt68OLtiJ9mb0mMJdkjTH1HUwdMNk1wVfsLJ5ODF5neX5RGqsbROhFbcZi9XbmwFkEeQLRMIOeSn6h+oqANIeldDRxMWLWDbpjuiQ+v5/DRyFk19gM7A/rO3uTDGsF1Ej1KEfwcWw5b1Dw9eSXd7fA4q0dMbrqEyy7hn792B3H1wdHx1cHaR/OQVbsOLD1UrxqaBpA0xAZuZFJiL/k04alVUUO9R4/COOt4CncEv/ApC/W4Npx7PvpjpR2rnSGBpp5JexQO41Jkw5Kx534YZZqtaQJbPAGS+A6kq6//BiQ77aRM9QQg2fbRaREZnsb+7WTZcUpFDi2kvCw+ss1uJqEXwxZ54KLlRQkkNMBXVpEAGrH41+BkToygRSHF1otz12mAXgN3Fu5Pqy+a2y2PiYIIqG+rVP/Kvi0jPHau68SO8Vv5pDA8MacXBRc/xgfk2ykGlTgMqbw6wWNANg7y/wKcf7tRfNiREBzlKUgcaSZjsV1sI+c9+dt3I3wIlibVWZS/6SJyoVzZOFao4ezaF2IQVHHfgvs6NuaExXdxaeUpkhw2ugVv728gEjeCybygy7E0SUR46idv/u0wsnDKpU9HgGuGaCmK8TachVAWasjWzYTNcaIp9BIPFpIhY3pkYZS5NfV3ZDcNqTa7R6a1+6dRn86B75zxNw7ustTNOuv6ptH/L7Dkaqlcbb63xIqLmTXlilxeLyT8ntXfEhzFI7ha8Xqj5+oHZ6J2+eebv+Z7OoEgpxP/rWhC1QHDFIhOhK82OeQFIoRpidoN3HIHlFK5AdK5/ZtVBx3io4W6y2KFdZ/TUi85G34bihZaHiGr6qr7f82lbG9VugjXP0CRj7MQmr1OWgcpAijXIGNQj3344WOZX5fLMobteCJb7cCI2QglVzmmyEBw1nkbwOoT9tu/BrYgyoPk0oUjZhyB+r8rh/4mG7wGdzpttd
- ABadYLP3
- VM2DhK/JG9guMcOsKRwWzOQqLa9Pad7UxR6N7iAgJl9L3G4AV/FowbQcZQJvjJbpeoa0/YX1veq1SMWQbez71VW2nKxOtbYf/+brtMKPGSvHvhTx2DWxApvF02lYWUA81IQv/Y5s7a+WZmTa11F3Es6yZncWp+rO/ANmvWO82rkFh0o6QNzFusblTuhXPDafo+jhya8PaL5l+kqz514B+fvm8Z5LG7KhHHJecBZAVfkcSZxeAx+GrE+15tNoDs064iutGYXHY1UeNgtduISGjD8siZtdDiGbSaxXtIXtHnREgwIuv+YzR9dCaHJN2QzD7+Ky9OXtj+eXCYfsOrK6yP1oKjeBcKIWAtNoWKLeH7+2kjZFjLca2oC6VhwLbtNeXU1JY72A0wtfKR/Bvl7FbFM7qKJHl/vX9c3cfp3p+4IfvsReuOhkRkw0Wzw878nkPIuhjIOdkTQ7FVil8eqcmo6EFLQtpZn2L0Hsrk22PlTJngsStYHIa+5qaiBA/x32ufCkDoLyHvpElBo4=
+X-Stat-Signature: etb3f3ku6sahfm6ttz4i7cqbghbqr779
+X-HE-Tag: 1796111151-126799
+X-HE-Meta: U2FsdGVkX19k7/iO2w3P4qnvsLkS7Z/t+EtxhMlvArRh+HeYkC1i3AdYrXF10QSNhg62a5UBzUG7QHVt2fUllvboDeK8wfxT9iJmDuIrluFMD7JFscRgBne2LvoPSLfOh7nnOYnUSX28NB2SS/E8mzeixrT3uYzFY/+uYc+zdbWo78JALJXl+dsHJfQ16CDN4CMkQ6i6t085P+6MbN2zqJ41Aca0DjQZZ1CnyfttTre0a8qYZ+fCQJ4Vbss8mOsZ9Hxy2ru/swDmx7dRXhStIPLsCvuhd8/TuNMl5dMdmivhiuFVCh93jjMER4KHCkzyqCte9MjdzuZGqXaKCJ4wJE43f2UCPozcExlTnYvKmxd2/yhZKkaPyKI4aIT3nhFBeMor2ZBvfu73mZoxEYZUT0qqNeMBR8KBslqXHXtowgZ2KzKcuyI/wDZsvOyHyI9IRoYFxnDIOmnZUMsJcdOgCu7qTbSSsNUUUQqPxrHJDyhF5NowgYrN2loPQg8Lt5ASbNC9T3GHA8tfhFDbMCd7iVnxs7wmSKd41zIx35pjE+k9XFzw+z5VMLBIEyxXZVuR1YYawn6ldmBcCFQi0luDV0B7mKwI46Y8oNFG3fZ+Lm4UhRCZNeE8T7nra/ZZnu7puSpGEJ/FZ13GFz8m8+7+sbzJ58jMkUcOF3ETxBNJ5AOG5BQ4R31jtRgTjy9BjP1L1JJ/RCIV2rMqyexy4Y9j0k2ncBzh3X00Dw/2IsX72G0FRQJujk4maR76lGHzmE5mtnESN5vi67P2mMzItG6EQ/fdjRtRy40G8Mp71synZL/gagRQfEhpOn9/YNPvygwHHi5h5KcZeMNH1jIq7t7FjdTBsGQy/DyTGr83L9Rx+qCq/pJZ5O7YEPSYhpaCxDwGu38dJwh6/wPfw454v/pZRfRpWdREmptDh+jaQTRxFIdHoj61yQeAw3qbrcfsSbjk8YGmjbfUcxwz2B330iF
+ Wmo2nJLK
+ pXJza5tsvhFH770RhT/xvqdlTt1l9BXXJJSvGz1RJwX1ZAMKsWZ9YwG9f5ahm0KPogQcNrwY9i0REd6q7eLkHLlxmoyvWVS8F9QdFxlQe9s0c6aaQ8Y4AmloCVXva5wjRYqsbUgYLOrTf48Ln99OHnQZ5P6TRteNK0T/OLPEMBfub54gVXVCKxVJ3bI4l1/hQO8LUYFpg5xWf5s9yyOhaSppL8rcm/CN/PR0k2KPuEl9G/pkEC/39bQmncOSGm7Hf/elVsMSNsE9QMl2KRdhOCAA4i46RV1iRKCvuoXT3sbfNhayXsj7rX+v63oh1fM8scVtrdkQ/XkKW7LZ2Utofl9K/6uDiHsrwIJdxpilMb+aleSwj40N/728BNbgmxhPrKw9YzZPXBdic88eQA4zxdCL5wD0K2ezBs4EYHRQlMHLgt0N1JgfSSTPdQBjfJTeylLHzcYonS6D5kejSrx0s1ujCPHsgxO6w2E25MX4CZATE/VJyCilaGcgW2TvxtmrCESYe
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,32 +95,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CC more relevant people
+From: "Xu Xin (vivo)" <xu.xin@linux.dev>
 
-On 11/30/26 2:46 PM, Zelin Deng wrote:
-> Commit 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in
-> should_reclaim_retry()") removed the free-page fallback from
-> zone_reclaimable_pages() and added an explicit check in
-> allow_direct_reclaim().
-> 
-> Before that change, allow_direct_reclaim() skipped a zone only when it had
-> neither reclaimable nor free pages. The new check was inverted: it skips a
-> zone when it has no reclaimable pages but does have free pages. It also
-> keeps a zone that has neither, adding its watermark without adding any free
-> pages.
-> 
-> As a result, allow_direct_reclaim() can keep returning false and leave
-> direct reclaimers throttled even though free pages are available.
-> 
-> Negate the free-page test to restore the previous behavior while keeping
-> free pages out of zone_reclaimable_pages().
-> 
-> Fixes: 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in should_reclaim_retry()")
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zelin Deng <zelin.deng@linux.alibaba.com>
-> ---
+Currently, fork() wrongly inherits the parent's ksm_zero_pages counter
+and keeps the KSM dirty-bit marker on zero-page PTEs, inflating both the
+child's per-mm counter and the global ksm_zero_pages counter.
 
-The fix looks good to me.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Patch 1 fixes this by resetting the child's mm->ksm_zero_pages to 0 in
+ksm_fork() and clearing the KSM zero-page marker when copying present
+PTEs, and documents the behavior.
+
+Patch 2 fixes false-positive and racy bugs in the existing KSM fork
+selftest by dropping init_global_file_handles() in the child, avoiding
+8-bit exit status truncation, and pausing ksmd before fork().
+
+Patch 3 extends the selftest to verify that neither ksm_merging_pages
+nor ksm_zero_pages is inherited across fork().
+
+---
+Changes in v5:
+- patch #1: Rename ksm_fork_pte() to ksm_fork_zero_pte() (David)
+- patch #2: Add Fixes tag.
+
+v4: https://lore.kernel.org/linux-mm/20261124130143.128411-1-xu.xin@linux.dev
+
+
+Xu Xin (vivo) (3):
+  mm/ksm: do not inherit ksm_zero_pages counter or PTE markers on fork
+  selftests/mm: fix false-positive and racy KSM fork test
+  selftests/mm: verify ksm_zero_pages is not inherited on fork
+
+ Documentation/admin-guide/mm/ksm.rst          |  7 ++-
+ include/linux/ksm.h                           | 24 ++++++++--
+ mm/memory.c                                   |  5 +-
+ .../selftests/mm/ksm_functional_tests.c       | 48 +++++++++++++++----
+ tools/testing/selftests/mm/vm_util.c          | 16 +++++++
+ tools/testing/selftests/mm/vm_util.h          |  1 +
+ 6 files changed, 87 insertions(+), 14 deletions(-)
+
+-- 
+2.34.1
+
 
