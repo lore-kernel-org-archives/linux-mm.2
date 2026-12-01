@@ -1,106 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C685606A32F
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 12:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32ABF606A325
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 12:52:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLtqtQsN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0
 Received: by kanga.kvack.org (Postfix)
-	id 8B2D56B05B5; Tue,  1 Dec 2026 07:49:19 -0500 (EST)
+	id 0F1CC6B00EF; Tue,  1 Dec 2026 07:52:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 863596B05B6; Tue,  1 Dec 2026 07:49:19 -0500 (EST)
+	id 0A3E86B05B1; Tue,  1 Dec 2026 07:52:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 779A46B05B7; Tue,  1 Dec 2026 07:49:19 -0500 (EST)
+	id EADF56B05B2; Tue,  1 Dec 2026 07:52:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 5C33E6B05B5
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:49:19 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E033BC0EA0
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:49:18 +0000 (UTC)
-X-FDA: 85495394796.18.97BCEFE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 42F554000F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:49:17 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LLtqtQsN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BF8EB6B00EF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:52:52 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5B1C11A0D58
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:52:52 +0000 (UTC)
+X-FDA: 85495403784.16.16E5547
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 8E43714000F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:52:50 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oktKGwn0;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796129357;
-	b=fQrSP5HYui3UNjcK3gjrhazKB79SBjpK15s1eNJm5npDCfkLbiiV/daSfqSB/rSM9dn/+N
-	nGYIltY5sltURy06JgWRLZb6qEsRkxXkjNWAd2kFyirqAkQ3cGn6SuPzCR78hy5zZl4IWH
-	5hYB4zEZqqZfmedE8BZMgTeeyfWTAh8=
+	t=1796129570;
+	b=BzVZq9kZzx68PbuCihnPfShcBNfwHPUPUL8ThQOvM01gz8WihcRrfhy9oFSmHNCOeQSVxc
+	M6GSeOXViDtB2Cp/jkNcu0D5NRdOetW2e1sHvXYP7VC+mlfjoWgQE1oQ3RtlOkQfxQ768a
+	y43gx1nTna4jbNQwwS8LBpDoAOxPMKk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796129357;
+	s=arc-20220608; t=1796129570;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=K7vPsZzAvcpDAC44g7/mfnvt5Sq1IYLeeJTSP5hdNj8=;
-	b=wKolagdZwfLumpsax7Z7MyK+sOMtlgWOeoCfM8ThU0Lw6xFiw74OLjWqI0FIdetltZGHGs
-	lbqW8OuZOQqotluoKzwVROwamGar9zuob4t0HzduTtnsXSC7zS+6UeoX9PZWYmAj3W3hbe
-	xnIOcUrnnyfmiEiWjNjWr0YfyorZWIg=
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	b=BvqNRfIb5jgy1Bt+nrY03Jh8n5EkW1FcUjj15tCgJnigZqsoEkDslPXalY4XP31VvL8paR
+	gKgMFTqtoH8GBgOXVn55Rn7wzvW/kTRH3RnFwi2oWUOki+WHI+L1gQMhix0zGhTfNeZF04
+	gFAtE5FGv3taBfkmxDBQ+TimQ8VV494=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LLtqtQsN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oktKGwn0;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 09FAC6146A;
-	Tue,  1 Dec 2026 12:49:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7881F0089A;
-	Tue,  1 Dec 2026 12:49:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BC22441591;
+	Tue,  1 Dec 2026 12:52:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209641F0092C;
+	Tue,  1 Dec 2026 12:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129355;
-	bh=K7vPsZzAvcpDAC44g7/mfnvt5Sq1IYLeeJTSP5hdNj8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=LLtqtQsN/tegL9VYHDaTk/19PCL3uiyyqCxaV0F/RDvsmD1bsbtgc+5H+vw7ItLSL
-	 pMhc4tRbju/xkOIGNO6luEoletRxJpEaCRf+OTkRCZiwmvOkJjBpJpWJBroLfsIWH+
-	 bfW23NY8l+FUhmqL2BPQAGnpggBySxa3K2dm01v4qjvhK6dBq5HPFoKbGYRfHFoJYs
-	 P9a5axgI1BN+Hi6DksE8kqrCeRu+/CwUK8EgXM5rINxrOg5r5evDD52EDq5Tak0D/R
-	 b7AoUHDzhypunJ8V9DNpI1FIUNesTfyd15b6JrYe+SxPQCuSw2T2SY0G3vUX/+9UjS
-	 PkvjG3E6NT6oA==
-From: David Hildenbrand <david@kernel.org>
-To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Zach O'Keefe <zokeefe@google.com>, Hugh Dickins <hughd@google.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>, 
- Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>, 
- linux-fsdevel@vger.kernel.org
-In-Reply-To: <20261201115332.88194-1-azpijr@gmail.com>
-References: <20261201115332.88194-1-azpijr@gmail.com>
-Subject: Re: (subset) [PATCH v3 0/3] mm: don't allocate page tables with
- the folio locked
-Message-Id: <179612934784.21600.7678025931820477340.b4-ty@b4>
-Date: Tue, 01 Dec 2026 13:49:07 +0100
+	s=k20260515; t=1796129569;
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oktKGwn0vdh9E9lCSYAoaP7X76atmPx2RgkCy+WW4FhhWCRqDDdAtUb1D3wXBUnum
+	 DqlT5Pqgg03UUvO7RH/S05yxnv/x+J7ywseyfy+7DlcTahQJ5Y+sRFz/4mbk1m4/fX
+	 ca6jdEK3eyb/nBbqRDKnHRFgauV1UL8mEeTVwr+SrpN7BhmjDpH4psIMtkkTseIBUk
+	 8BxMEdI2yBZ0Vn3sbQfKtBNbrhulPlv3bGY92aWJfdf+Mg4lZ817MUNErjzPLvPfJf
+	 hv1FE3kRb2gmCZL5MYY7UMkt6k+w0zzs5sE2JjLnUa3pPzVnmeEeoVXi8P5jQXRRSI
+	 VBxzymvlZ2lpA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>,
+	Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org,
+	stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
+Date: Tue,  1 Dec 2026 13:52:22 +0100
+Message-ID: <179612937612.21767.14588433831450071031.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Stat-Signature: oreuouzka3ftj99rd5o7roo1qoa3a1p5
-X-Rspamd-Server: rspam03
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 8E43714000F
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 42F554000F
-X-HE-Tag: 1796129357-197975
-X-HE-Meta: U2FsdGVkX18ulGfXUh0naE/0LbQ9ufifWezeWQTsa9ItAqa0Hn0G9B91GcPiJiqN6NkJO3nGCf7kn7QeoWibXdYHCEAwvFsnJgWLv3jhsKKy+aaTlO5K31USQZMNpVNXJKTRTibYMd2iyXT3ZRydj7StJIeEzPeq+LImF67Gm7cHfOqmoqwefP8ITP8XZuCLqL/cF948AZTv/PVAm5U1nbk3l+GkoY9Fbv+oBWC80FUdj5Gjy4koPx6LeNVrjchXby/e3rt8DEFLmUuLA69j+um2Moo1kPG2+WLG60K/J+gmLgS0FOwZRJzABprosA3xgS0mo7Uowm3m7iK16rbRiotfvaSZi57Z6VG7GSND+bBHlyX/F2qZDnGBMIZ/Vnx8E8JCX+l2EnEigNWC0sjODyN9lIQPK76tB17vhaSqj72/41tlkyUUeHRFMAJGmyVFzr5YQ+lkFAi6q+dMYwdlRSXPYqgOCQnnNsylabw0NHW816GqfSe+R5KQnPAZI3zES3H/Yi671pvwQGjLoY9/YxBJWqcSCtRzRmEw+QOXXrzBfPygD8gpAJIPEbelt8wtwFxTQKjwAvYsXCa8+SV6UL7ZJNmCZvck3SViEo1dGEJaXGxUrpBw6H8gegl6Y9QZ4L5uFer1eN838/fEbRn4RNOalABrykWj4GbKxHWP66WwMbeSLpxsVvhkWOqzn2J4Ap5xTU0REB7F9tdwK25S2gEgIfVksjd/iEMGhLfmLNxfZ2LiyBJ08SyIrvJKo92tJWpRCo8It99Si2w0cUYKFXqSs8Pd/SDi+gyT+wyqNdwVQGUmhAz2xQqglJRqigAU6yozkgcTvMtMiGFTqtslQHyiit++EvBYYk9g+OD0At0wS6mzY9/c5OGfQoXY7ez1Vr2gXpKQko1gV8hIpKjo9xDpqA8b2jDvNo1pSO+bjU0pL1jEKqi3pt402yZWHo+mIg+85jhO6RNl63tlZwA
- F5eunQtM
- S4x5Dnutf2FLuZKmGuEuAsiL7o13W5qfom30E1PgJulrx6HrLZt3l6RwHeDAHx7RSrP7Z/JrLVkrA3Ouzu9aR9/ipNjYDAOu6ppYxQGfl1CUxJio2ttMoRVsSgYF70hE4A5sOvjJFOdLJ+Jwt6WxPLuNQ3IGKBcZGw2jrwKJ4o+r9jZA6uiImGvVwt98ZiQ8froIxF7UqKYT+fSwWdiZUJnzowXG9xjIpA8gH+97T3ATwEdFkBu96rHUZwfYEL3xKDeacgIEsaLuZkFGN3yg5UN3ZN4NSgCtSlpw0aPUyhCuHCizE/UcVo0VmXfrgs3VyIKigAYHBpPcjSY+1Kmd/X2LWbW77D/CWHyifinv6efi+Fazur2QyDOWqCMNnQZa4NgOIlM/pw0FbWhSf6ODnikDW5l0vrMTQXHPXzlJM1A0Br1WpTB8QEHDK5POGrfW65WIoPXPnuiwYNoAFPyViywy+GQ==
+X-Stat-Signature: yewhmscrdth694q3y33d9mjzc3f65rjn
+X-HE-Tag: 1796129570-517764
+X-HE-Meta: U2FsdGVkX18/FW04UyaU5UX3XrRx26d6IMo6Ad/KQQISHhBTD7mIjcCuVe6z+OdPzPufATx+OINAOLurTKCZOp+XcqJGCyl5pdd9kvGX0JQCcVUP6mY1jsqJeCb9b9k/eEtGHCrGHkUskULsWmHUkMJZTbdXZeo0RU11UNuPckwyjNl6yTVKoOMmOJMJ8huXKiPx4HKnQKQtTpiSOnFIqlc6F1AiN9UxdpuIVIPtkR3SIESk+Mp4bjLWcb9b82s7Vnk5OBXjGIipopaKcJzwzRXUyKir0YY/KexUyJJP+AQ24/9l3DmvjeyfA2MyDjczUldPRHWbG9Cs8rmVbniypMRpjho95mMbjYn7lC8Zu6lemGZHhbQBBc72o4iB2ZfQ0nlgf2H9WS9xrHPFdyK4NLlm+uCEjFM2wmwEt4CpzHHKCYIRaUtWwCIaoBlCG/YLCYfDkgWwatN/T7nvC1P7LYUzBfSL+hQIrDmaw+atTdFUrBp3hyiM2hc6WTtvAooERwfQ/kpMAOGTdu59UeHUeyyW4S3fFCl+vT2uReVMwKepSrCe8tc5CzwEdms1gkqKPlxIT3X674SAmEJ+QVbBFuC1MUMbJ/2IX9/JBXMIeFnBCpg/1Id0CRJ7Fwas64B4c1lHnDsSvzp5MZ5p80aofm8f6Yi6hiycEBO/WE/x624shoSQUcNp5P+FVlFpQfwcBAPDh5H4HQp71FEumAVsHwgDsapWEBhyos6a25j5ICqfL6dijSs4nsRfI3ITXhcExxnGT5c/tSjltM6gNsFZrutyUvq5dn3BlvcIAsZafIk7RhWaSR739DIuE6ZsttRZ9usnfwzdusyZVilMfbJ2+0LIFmpxHH7kJEXL3aTPCDZQ+W6qAVgOQ/YYHCfHHNEf9fWY2MQESq9faID6wQnRo5U8G/AsmlaNtgkEEVnwGnESEKc2RfashoIZ6YwjiIVhvMDsdl3M0JWLHl7opXK
+ 1rLO4Ipk
+ dtUyeC66PxKpmB+EOVPqbWvZvTyIbNyr790KAu0k9E6bll6Nzb0f7E9q05mq1PCyfQcAb85KyBfIOiCooQOMrm5vdkwF4zlp4hfDZG9HRrduoy2B5ZReXNfQRfjI+hNuWy7fk7RqyDvaPcvGyOXJHepNtPl7pCmVb8zP40gVrTO8fMW00V+SqzRgtqbJj9y6+1NICjzaOl27Wh90iOlCLcapXDHW0m4E24pY3/sMjDlzsjRWtOUzsG59SKt/JhKhwBDhDc47vwJKAiwtEnqU2BNEhTlcQ5tytJz3dUO2BUN6xrpmsABQhKyuwitXRnRrDBbU3iSeRvF8HhBJAQXPuiQkX/eVz+OpgL7+sulqnCy2iOu8fLuow3HwHAHIXopsIvPRigSv8UVDWdqp99eUpgRlg8XySOo/SK0HGSDKiahxxW4+xFcrOPNEX+yCgEc6Ph/xfYiVCK+umU4kreZDd0SWbUHMuQEpvesprgOBkg1mV8SWEspuXB2ZruHEtPGiUV0iugdgiMHQpexE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,22 +148,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 12:53:18 +0100, Jose A. Perez de Azpillaga wrote:
-> David asked for the remaining places that allocate with __GFP_FS while
-> holding a folio lock [1]. The fault path and khugepaged still allocate
-> page tables that way.
+On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
 > 
-> Patch 1 allocates the deposit table in do_set_pmd() in a NOFS scope.
-> Patch 2 does the same for the tables set_huge_pmd() allocates.
-> Patch 3 makes finish_fault() retry the fault instead of allocating when
-> the page table went away after __do_fault() checked the PMD.
+> This issue was recently reported by Christophe Leroy [1] for ppc32
+> preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> and the same behavior can also be observed on arm64 when built with
+> 2- or 3-level page tables
 > 
 > [...]
 
-Applied, thanks!
+I fixed up all things I reported (commit messages, cover letter in merge
+commit, smaller fixups) and pushed it to a topic branch to give it
+some exposure in -next.
+
+Levi, it would be good to send an official v4. You can see all the fixed
+up commits on the branch below.
 
 tree: mm/core.git
-branch: core-7.5.misc
+branch: core-7.5.folded
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -139,14 +184,49 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[1/3] mm/memory: allocate the deposit page table with NOFS in do_set_pmd()
-      https://git.kernel.org/mm/core/c/d1e37409
-[3/3] mm/memory: don't allocate in finish_fault() with the folio locked
-      https://git.kernel.org/mm/core/c/72b22043
+[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+        https://git.kernel.org/mm/core/c/6564cc97
+[02/20] ARM: mm: make nommu pgd_t a scalar
+        https://git.kernel.org/mm/core/c/28d66222
+[03/20] ARM: mm: make 2-level pgd_t a scalar
+        https://git.kernel.org/mm/core/c/4a240a55
+[04/20] ARM: mm: remove custom pgdp_get()
+        https://git.kernel.org/mm/core/c/e84a1737
+[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/6f717fc7
+[06/20] MIPS: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/e20c807c
+[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
+        https://git.kernel.org/mm/core/c/296a08f0
+[08/20] loongarch: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/bfa25acc
+[09/20] riscv: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/f9d6060a
+[10/20] riscv: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
+        https://git.kernel.org/mm/core/c/616c8b83
+[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascend order from PGD
+        https://git.kernel.org/mm/core/c/6097176c
+[12/20] x86/mm: Introduce helper for checking direct map 1G page support
+        https://git.kernel.org/mm/core/c/bc54d4d3
+[13/20] x86: mm: use pgtable_level enum in effective_prot_pXd()
+        https://git.kernel.org/mm/core/c/c7fbc5e3
+[14/20] x86: mm: carve out the generic compile-time folded pgtable case in effective_prot()
+        https://git.kernel.org/mm/core/c/a330dee4
+[15/20] openrisc/pgtable: drop __pmd_offset()
+        https://git.kernel.org/mm/core/c/0a90b8ae
+[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
+        https://git.kernel.org/mm/core/c/cb108376
+[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
+        https://git.kernel.org/mm/core/c/3410e8df
+[18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
+        https://git.kernel.org/mm/core/c/c0611c1d
+[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
+        https://git.kernel.org/mm/core/c/2276a877
+[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
+        https://git.kernel.org/mm/core/c/20280c60
 
 -- 
 Cheers,
 
 David
-
 
