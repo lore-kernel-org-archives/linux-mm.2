@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2020606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8E48606A329
 	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 18:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVhFFshH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N97hwToZ
 Received: by kanga.kvack.org (Postfix)
-	id 9EA3A6B065B; Tue,  1 Dec 2026 13:16:23 -0500 (EST)
+	id 6DC246B066D; Tue,  1 Dec 2026 13:16:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9C0BA6B066D; Tue,  1 Dec 2026 13:16:23 -0500 (EST)
+	id 68C416B0692; Tue,  1 Dec 2026 13:16:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 861D66B0691; Tue,  1 Dec 2026 13:16:23 -0500 (EST)
+	id 57BBF6B0693; Tue,  1 Dec 2026 13:16:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 689EB6B065B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:16:23 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DEDCAC0FFA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:22 +0000 (UTC)
-X-FDA: 85496219004.19.2EFCB48
+	by kanga.kvack.org (Postfix) with ESMTP id E042D6B066D
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:16:25 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5DCD9C0FF0
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:25 +0000 (UTC)
+X-FDA: 85496219130.17.FB5704F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 3640EC001C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:21 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jVhFFshH;
+	by imf23.hostedemail.com (Postfix) with ESMTP id A2C75140009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:23 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N97hwToZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796148981;
-	b=LSuta9kZkNFSjBXqplyURdpMkyrQMvBpEe2xLVfjisZQe52zGWrurMGmQ5MCqaKT9CaDb8
-	nGs+WsEzVDfZodpCt8PDLRGu4ePiFFT4CDmPpYTTo4WZzrfOpmYs1iBAxgf9pTnycvZrSn
-	MKbDfcZ2j2dEOqs4COcHi06sUDenSfY=
+	t=1796148983;
+	b=UG3Y0+QQdhT5QdmxqNeqyc2xxljEgKh+tDjAO/ljeuyvA+fErZR9yE3SGZ55fgvwBpHTZw
+	P1WZvKtxhF5GTyzmpBdY2c6pJD4aEZnPTbsBfb07U5u+S7E+3rQ03zRr7aRCb7T5oFedP+
+	MAKiGLShWfufN2X8S1A8+aJU6xuBx7w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796148981;
+	s=arc-20220608; t=1796148983;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ztI8h7Ln7OIq2TpRttgWPm/MG37bdeT865BVk72rMxE=;
-	b=G9E70KXOMJwvXjjSeqhp4Z4jUR/Ae6TsO36cz8H0VNvMa3FpIMQ3pm92kjFbuKjrNfwvOi
-	eQrlodjfvAUl+6DG4TnxEGBQzyJ93zlqDLsj2CGkD0ZsnjRMneIkzMWpsLUzJp9H8oz92y
-	enxMF9GTkOJwH9y6PMNvYUdbpl03KfY=
+	bh=9rGrlqHxHNR3WA60M4g5DjIYv2Ll9xR+iZm3z7oMJsE=;
+	b=YnpcBYfhAmoYGy37MJXpL+zMzu2A5xJz/ono5cApgHO3ZWWT/QisYZeeyr/L9a+n8pG1r+
+	XWZXHwiOk4COJB/PTDARxZzaT6nhcNjdRUqInarDp7IPsECLLT6hnANb36pMPvKstbIFYG
+	VlVAMo/cumazo9xHZrdx8ETOPjjTmuU=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jVhFFshH;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N97hwToZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9D5DE4548D;
-	Tue,  1 Dec 2026 18:16:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8841F0089F;
-	Tue,  1 Dec 2026 18:16:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EA29444F1D;
+	Tue,  1 Dec 2026 18:16:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788B31F00927;
+	Tue,  1 Dec 2026 18:16:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148979;
-	bh=ztI8h7Ln7OIq2TpRttgWPm/MG37bdeT865BVk72rMxE=;
+	s=k20260515; t=1796148982;
+	bh=9rGrlqHxHNR3WA60M4g5DjIYv2Ll9xR+iZm3z7oMJsE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jVhFFshHiZw6IEr4rLme2e/ffKqRbeHDqAYig3oMzvZnsteuJgHdgbabLzZXawtex
-	 RMtp63tJ5JPJrWRvSMHCQ5rKZ/sY2+CeizBqMr7wQuZydbJGKaRT3awFnLZ4w5i4RU
-	 nFp4mL1qxTW0ltwCC8bKLx1mQwuwjTNcYxD2PVK4s7x4JY1EycCAuAS+APIiWsIKZ9
-	 mGtkRdsBBb54fyz4J/j0KLryvra1VzAg+Tv+fFpi9YD0d6YDQO4B63RvuSiq8+FhqN
-	 PnojxhgbMKtB4yll37fiYHa+BpzJqbzFzleuQ9PoVfTeXQtCkRDpIW914uQwviTnM7
-	 L0ZnC30id+0ig==
+	b=N97hwToZhlrNW0oYAEjlIImS3TH96cPALEEjbZrbsKzhq2fmCcJp8OrBSVY0V0xmD
+	 +FoX8gLsP26tZUfcCbzss0OH4/OK8RsYd8rIaYcZE6H79FUaTNNc3Bicm/L7N3/TWQ
+	 GvIFKZf5SDh7mJqRnxTM2yOg24TF3Zj/40gZRK/olQ5YMSVrLZQEet6xtbGTj2NdGt
+	 V/1/9FVVG18vU4qu9ib53XHgodN8ckF/BA7T+5mXfzsZYr8fzfnniYW+qgQYI4sEtQ
+	 Hq2xcwnfPECFEu0XO1syy4VI3o1O4lStSG+nlmn3Lv3zKjhwk2I6udw452Vh0fWWzs
+	 0mDiS3UIq6qLw==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Tue, 01 Dec 2026 19:16:04 +0100
-Subject: [PATCH v2 3/4] mm/slab: keep caches that drop debug flags
- unmergeable
+Date: Tue, 01 Dec 2026 19:16:05 +0100
+Subject: [PATCH v2 4/4] mm/slab: clear stale layout values in
+ calculate_sizes()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-slab-ai-fixes-v2-3-7419dfbd3bac@kernel.org>
+Message-Id: <20261201-slab-ai-fixes-v2-4-7419dfbd3bac@kernel.org>
 References: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
 In-Reply-To: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
 To: Harry Yoo <harry@kernel.org>
@@ -80,18 +80,18 @@ Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
  linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
+X-Stat-Signature: e5o4huprhdwx8s61bhetnrer5ksr9zw8
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 3640EC001C
+X-Rspamd-Queue-Id: A2C75140009
+X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: m5rng4ocs6p8beuer4zem4e8o34uz4wh
-X-HE-Tag: 1796148981-749215
-X-HE-Meta: U2FsdGVkX18qIJ3Tnt84D1hgo1MFLX19lj4K/ebKtTUTZlEng1gIM8L7scGfMgxswxG5ESh11wVYtY4/kPkBHhOhWwECjiwFqaSJD3PieuHQXCbs838DI2qjHk+KWfQL0u3SUV3bXAUB9e9IGBUYH2ZEa2SQREU08+61KDSYTGDHVUrhjsUUx5PmZM3sXpKHMQO39oEp8rN2FZaEsWJNaN0iHCk98R51M8tkd4rCoKpZUEYT1si5UC1jWunEf5u1hd5f9JCX8hxmvuuvin2wV2JqAGEpjVZcJYvEAX4AE0y771/zUwzCqeq+bAaNuYB88HrWLlP6iLtBNaIbvGXuBcg3VJpjOIeqC+hBZDEeuIQDK34K2OupQszHrT4CxAnFIVyUZ6o+0HA5+JFGc7ra9pH42eCKB8l7C24ahxUTsIaIsNxS/nNe7OyrdeCBjaEUBY/Ub7BnqAvV4wkiCnPPmSOVatBmrRsdBHMdlWcd3YNxWoMyXSq6yaPIxNMjE9xrwxidv52qNwpN5rxpD7f4q54BDPJ4nQCPGGzpWALzy98+z6LX5/oIBAC0P+WmEQAl7V7s4B9YoSVQkanDHRN8aDFGiI8FUI3pUVCaTBEF09u2ioh3ts5c3FHq2LUqChRZh7yob5gfPfJjywqNG0xhSwZvJI8ai/PZKqmVTOviPxbXxTGin76QK4N7qYwrsq/aAN/OYajamgd60yrxYXE76dcIn0gV+vQymyaxsHC11s+RLQOLrF5ljIOJ8hMHwxBe922S/UOEwiGkbRUT1wAEFZ3xcXWZPqkgr5kcd+fYZF2gvFKXWYkXuZwl6BzrsTfkFuWF9B1sB/fn++iunVnbLeXdPAZnzbgkUqDQYSIlBe2+rQYY/gz7NdGxVeOgrOvyXzJFNvKKMxh1ZSw8rYco8JFFEZvmzCNxCQQQXWQcgkzc478tj9nAn4AsGU9HHaSvBDDrCFiDA88PM9OtJAz
- GVYsRpxj
- kQ9yXcRT7j/CdkeF22bzNU7QWXd6xyb45cTB5KguBdr0GxK+17imgOm0/d1klb5U0EqtdrGMVAGY4HLBQ/8XyjiNYyt85tFXgCGRYLicfUcHPLRjN+ScTt/hcDCcK1pej764BK9m7X2UoHT7gwWFDXffFbW+qxgkjX141ufyDTTXB93z6f2NxnkIegwPf3DfzUHPhvsWsAO4mj7cNwiRZmcshrJIoo6EPYMOh942o523C2uuQaOFy3NueoxhMfT7QsRVWXSnSte//BY5dGZ4PAINvUZwky4/+XvuWzeIQPRE6z/PW0/PGTdkp8Kt3mOJMG/ll1DTaTRqO4pnHTIpZziaTKu80wB1puQ+mgdmqfT6YctGQhezXjaT6dz/6fyaCbZxJJ+3poS/9DVZy+u9yyQj6kfVspHeBgqT3PBzbtzf6GBtyLJgeKDgL54ImtGIqtfnRglQiPXmaA0iFUb4i9zVdU9PSRgqV1fxJWqBkaCUsgdEKKPk2Z0FYp9rGpWK73C4W
+X-HE-Tag: 1796148983-97803
+X-HE-Meta: U2FsdGVkX1/natUgW27bukB9Hkz4udU/Qgtf1+dDQI+lI8PaHnCAoXaRviIGN3IfLoicVwPSJfjWM439o89dj19bJnbTECt1xwK7mR/EgsnXKOofTHGaObtIBbihb1dsQtoqOV4jPBpP0stlX+YfBCesYvOmmppewG7wbFU+qGrVUAW9Oy3WHM5f5TwXE8gOwOeUcYGoHu5hX3JWxz8zyf46R3fomMxA3nBAzPCVkv7nGnTqGwG+d/8MiPnd3+08avZd8EodhoCOH43XFAbqAzBrXhgJzoLo0oVip+oXjf0Q87xT111KcjU1u+abbyHer2qn04GZhxNMAkZ9KdAPONvyvn/i4esC63Jf8Mky7O220M/euO04pW9MaaatDGDyqrbcThKZD1QexkXAEsLdQ8Muoh2JEYwr6U47frD+xkz17WmTOpMAHmhRbPABwig8xildM2/P45k+LvrAGUl3j1owYml7C99S0Dux4oIO3m2UpsvdZfWjWKWbsikbLvRc4htZXTQCs5iPR7qhirYPCNHfUQgY222E3o6M1vmspV7GXAvRNCH9MzajHM8ZH4gfepgMYHD27EXV3ew2BzwOi13QcTRyH+gHbFKWkwangDiVzGtBviHWAZmijwXg4RcA5QMoCNQp+8XNItZ54rT1bHvpRYLALBLm1/AVdqasSJh8+C06bpTR8C4KN+3JIbJ8zIEUkkqV6tu7SsQSr44Giw8WEarguMG9I/n/ROUZ1kvnI3lPiBgXEeLOJ2tW9J+Ds5aHM+LL6g0xxiTATyZRbCbGdh9duty1Id6id/YJQ8d4vXwCqu0ZZaNyVSkUqbXKeLcJJoSkInaktatGPi/16vRpi+5v8OlgGLuJiIahxa/TAI3G6iribFLOyqUYUlSSUxjM5szffxzwOGceuvU90d8VFyV4SsdxsSANr7jf63uCW56unUeSOU7M/1sOViMD0DLjX/f4tw0utugeHzi
+ F3K8dVkh
+ Oq9wWi1gTv/lLTWCPjJIkYrTw8YfLInlINATpjP25qZyztoCwwQNJPD4bZJxISDqNiuHGyHsKdv2Z0VSsRsUjkSErqnC8Pm5Ag3ZGOAIsYN2M03Z+mXxEj0wUpfWFCMnk/ZzIFYG5nYH0FheN2Q727smyqsHzWnuTApvd9HED9mjCG+83lVvPiUrfE6upyDoEN177FpFV4xkNS4sXHPA1/hzYSLj+GZxnQXn1Asj37e3Ux1fYm0UF6xCAvcAyYjMxaD2iawxJmlD0RB6d2+1kgZ7fWS5g8zsbST4sRaiQS4tvk9xU0X4v8JkMTlUuKHXsZWCN74qw2pjm1b39kdtspfvaAwTUR/j8zdUoV0KcFMsR7QPgp+ysBU5Mtux3h33mZv1TBKyEiLLLWHf+Z6sEs9YZjsN/9iLXDmcyFm+JlLtIPezdXn2WmPsu/n3aBY7B0fcSOCajhI/hfoXXW+JmKsv/g9+/9SrgcrEvXISng+JwE+w1Q0yAslf7sMt7iaLYc4rRdfzjoJL0sT1oWUbU/bO2EMz0Gc8zdHfWsA8/9FgL4Pg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,42 +102,34 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chris Mason <mason@kernel.org>
 
-When slab_debug boot parameter contains the O flag and a list of caches,
-two caches can get the same id in /sys/kernel/slab, so sysfs warns about
-a duplicate filename and one of them is missing there as a result.
+With O in slab_debug, SLUB can place the slabobj_ext of an object out
+of bounds: in another object, or past the end of the slab.
 
-create_unique_id() builds the id of a mergeable cache from its size and
-flags, so caches that are mergeable and result in the same unique id
-must get merged - otherwise a duplicate id would try to be created.
+If debug metadata raises the minimum order of a cache,
+do_kmem_cache_create() drops the metadata flags and runs
+calculate_sizes() again, which has to recompute the whole layout. But
+calculate_sizes() only ever sets SLAB_OBJ_EXT_IN_OBJ and s->red_left_pad
+when they apply and never resets, so the values of the first run stay,
+and alloc_slab_obj_exts_early() uses both. For kmalloc-cg-4k with
+slab_debug=FZPUO, 4K pages and no KASAN:
 
-But find_mergeable() doesn't merge a new cache that has (at that point)
-debug flags, and with O do_kmem_cache_create() later drops the flags
-that store metadata if they raise the minimum slab order, and the cache
-can become mergeable again, but too late. An example with the id:
+                              first run    second run
+                              =========    ==========
+    s->size                   12288        4096
+    alignment padding         yes          none
+    SLAB_OBJ_EXT_IN_OBJ       set          still set
+    s->red_left_pad           4096         still 4096
 
-    slab_debug=OU,sgpool-128
+    slabobj_ext of object i
+        = slab + s->red_left_pad + s->inuse + i * s->size
+        = object i + 2
 
-    biovec-max   mergeable                              :0004096
-    sgpool-128   has U, so not merged into biovec-max
-                 later U dropped, so mergeable          :0004096
+The fix used here is to reset both values before the second run. The
+s->offset is already reset that way.
 
-sysfs_slab_add() has a check for such caches since commit 11066386efa6
-("slub: fix sysfs duplicate filename creation when slub_debug=O") but it
-tests only the global slub_debug, and flags given for a list of caches
-don't end up there.
+[vbabka: consolidate the resets in the caller]
 
-The fix used here is to mark the cache unmergeable when its debug flags
-are dropped. With that, we can also effectively revert commit
-11066386efa6 since the global slub_debug is covered by this fix too.
-
-Ideally we would evaluate mergeability with the O flag precisely
-(dropping the U soon enough to merge) but that would be a more involved
-change and probably not worth the effort.
-
-[vbabka: revert 11066386efa6, tweak commit message, address sashiko
-feedback]
-
-Fixes: e17f1dfba37b ("mm, slub: extend slub_debug syntax for multiple blocks")
+Fixes: a77d6d338685 ("mm/slab: place slabobj_ext metadata in unused space within s->size")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
@@ -145,33 +137,33 @@ Co-developed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 ---
- mm/slub.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ mm/slub.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/mm/slub.c b/mm/slub.c
-index 0927ffbb1b5e..4e29720ee62d 100644
+index 4e29720ee62d..a3d5d3dbf8a5 100644
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -8873,6 +8873,8 @@ int do_kmem_cache_create(struct kmem_cache *s, const char *name,
+@@ -8871,10 +8871,19 @@ int do_kmem_cache_create(struct kmem_cache *s, const char *name,
+ 		 * order increased.
+ 		 */
  		if (get_order(s->size) > get_order(s->object_size)) {
++
  			s->flags &= ~DEBUG_METADATA_FLAGS;
++			/*
++			 * Reset fields that the previous run may have set and
++			 * now might be different.
++			 */
++			s->flags &= ~SLAB_OBJ_EXT_IN_OBJ;
  			s->offset = 0;
-+			/* Created as unmergeable, so it has to stay so */
-+			s->flags |= SLAB_NO_MERGE;
++			s->red_left_pad = 0;
++
+ 			/* Created as unmergeable, so it has to stay so */
+ 			s->flags |= SLAB_NO_MERGE;
++
  			if (!calculate_sizes(args, s))
  				goto out;
  		}
-@@ -9836,10 +9838,6 @@ static int sysfs_slab_add(struct kmem_cache *s)
- 	struct kset *kset = cache_kset(s);
- 	int unmergeable = slab_unmergeable(s);
- 
--	if (!unmergeable && disable_higher_order_debug &&
--			(slub_debug & DEBUG_METADATA_FLAGS))
--		unmergeable = 1;
--
- 	if (unmergeable) {
- 		/*
- 		 * Slabcache can never be merged so we can use the name proper.
 
 -- 
 2.56.1
