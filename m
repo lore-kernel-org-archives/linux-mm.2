@@ -1,49 +1,50 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8E3E606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CF7E606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:58:44 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 706C86B0610; Tue,  1 Dec 2026 12:57:40 -0500 (EST)
+	id 7C4CE6B05FA; Tue,  1 Dec 2026 12:58:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6D5FE6B066A; Tue,  1 Dec 2026 12:57:40 -0500 (EST)
+	id 79D106B063D; Tue,  1 Dec 2026 12:58:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 619F86B0610; Tue,  1 Dec 2026 12:57:40 -0500 (EST)
+	id 6B2466B063E; Tue,  1 Dec 2026 12:58:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 3C9AB6B0610
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:57:40 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id CD75FC0FD0
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:57:39 +0000 (UTC)
-X-FDA: 85496171838.04.0774DB0
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3F93B6B05FA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:58:43 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D52DCA8FAB
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:58:42 +0000 (UTC)
+X-FDA: 85496174484.25.B3ED264
 Received: from relay8-d.mail.gandi.net (relay8-d.mail.gandi.net [217.70.183.201])
-	by imf06.hostedemail.com (Postfix) with ESMTP id CBC01180005
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:57:37 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
+	by imf11.hostedemail.com (Postfix) with ESMTP id D2FCD4000B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:58:40 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
 	dkim=none;
-	dmarc=pass (policy=none) header.from=ghiti.fr;
-	spf=pass (imf06.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.201 as permitted sender) smtp.mailfrom=alex@ghiti.fr
+	spf=pass (imf11.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.201 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
+	dmarc=pass (policy=none) header.from=ghiti.fr
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796147858;
-	b=3DZDNcYSMKh2nQVe5RJV/x+vidqWEVRZwjqjUlG5b1PYBNL7MbKqjlq2X63eNgEM8h1Mkm
-	6C6rah91Kmk1MpUm4iBqdEKwnAtcp2HRcWlwW9d68kTSJ9pWhpvxOausk/qar3klg2hOJr
-	mgsC9SRNXV1UU3jvr4kmdU+T4Qfejz0=
+	t=1796147921;
+	b=a672b5k3GKkYwAHj+qhCUotC0x0Oer7GGSCw+m+cr2sOypRTCeMvy/EcSr1/dALifrVQuk
+	dIaivbz9HMRl61UZ61SkjkMk7UsHPnnBuD6z6uQX1ELIjn3/9MCtHqDIxBZVGYxulgYjz5
+	4q4zczXCUWGnyv7djY6OExk2l3vjkdk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796147858;
+	s=arc-20220608; t=1796147921;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=3mWe5DsffUfLCuuGwwEHvwkvkaDV2oqUEeV1I64BPIs=;
-	b=uDA4VZSQOxl123AmKg7w3LQMKWRtFROycbiWvVxyub1JvqnCLXLljoejVHcclsUoSj1qYP
-	N7TLck9F+FrtO0yQhwAwOxlOH0RfIJf3pVGSVPApjQcG8wX3aQVPg8jboRaNXtyYMLXghH
-	FdSSJaDjS9fOXvqtOpZYVSPBiCMuSB4=
+	 in-reply-to:in-reply-to:references:references;
+	bh=7WeRzRRYFDs2v24vGeHig5rsdDlcyf10Co3VwvnFaKg=;
+	b=BmGytPCzAJWAgiktko831A4IP2L3BZBgWElPyzNtO1SLH6q5IG2dAH2efkysWCbDV25k2B
+	dzeD/s99GeqVLuEyoWfuxx3BfhDFeDhLRNM5oSzbcaG8bXW429/epxsYKhyUMynxlQ+UM+
+	8Ca1mcdJQEMWBTE+KEFV+dybzqd4g3M=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
+	imf11.hostedemail.com;
 	dkim=none;
-	dmarc=pass (policy=none) header.from=ghiti.fr;
-	spf=pass (imf06.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.201 as permitted sender) smtp.mailfrom=alex@ghiti.fr
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 681E63F50E;
-	Tue,  1 Dec 2026 17:57:31 +0000 (UTC)
+	spf=pass (imf11.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.201 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
+	dmarc=pass (policy=none) header.from=ghiti.fr
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 8167B3ECF2;
+	Tue,  1 Dec 2026 17:58:36 +0000 (UTC)
 From: Alexandre Ghiti <alex@ghiti.fr>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	Yosry Ahmed <yosry@kernel.org>,
@@ -74,29 +75,31 @@ To: Johannes Weiner <hannes@cmpxchg.org>,
 Cc: linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Alexandre Ghiti <alex@ghiti.fr>
-Subject: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-Date: Tue,  1 Dec 2026 18:57:20 +0100
-Message-ID: <20261201175729.790028-1-alex@ghiti.fr>
+Subject: [PATCH v5 1/3] mm: swap: refault on swap-in, not in the swap cache allocator
+Date: Tue,  1 Dec 2026 18:57:21 +0100
+Message-ID: <20261201175729.790028-2-alex@ghiti.fr>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201175729.790028-1-alex@ghiti.fr>
+References: <20261201175729.790028-1-alex@ghiti.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-GND-Sasl: alex@ghiti.fr
 X-GND-Score: -100
-X-GND-Cause: dmFkZTFB97ABdXvfeEpLAU47k/L2GMzqjAWDG42dNYCDmFQhF4Z/Y/p0QyFfCV0Ed1G265UDQn6Qpu3G34ZJRsQU54k7ZklC7GIEiqpBbI/W7cuLTP1IH9d0cNZEP/ALCBXzvJU+JG//dBLUVsZ6RrXUr4XC30q1lRhWIDcSjxSVa2KT85THLdTkrAH3pvGW+CSUGDovPFQYFW+GR96sxCmFuryBvB76/X3Batfc6cDGmsXGG0oZpC7MjRsHSurCHzVT4q1KdXFQlc/4RBdaKINYqs0TYdvayDws8oei/ZVF1jUGn7Og7uroO+dRdKG1NZEQWfCLIPMFvCUJfImQFdK7cvmujNhfeJVSbB1mFrX/1qEmcr2k7eoVvu0R5A6gdpAXz7WkNV9nyxyELGrwDqEWHL+NPKhr4HgaU5BP+YctoGsp9ptWSYntGZy2dKD2sU36+Vg1XnySaCJ52ieXcwnQ/ITN6SpnyG1d4AdlLccP4nsmhfTyJ2ekV5rvMbnAEeNpVYlKYW5mP+lweQoVlh41LZ5UOKEKw22N2fgHBruBbp6LTD4qmuoxxMb7ComAEdDkL3TLehOAeFm6/Dr2+XvqIKCf6Q8mH6iii85RSRd5f2s5XlxpZrFREgQjMoluXoAmdSL0yunRZbtodhPIbmHmyXUz2WsOggKDT1/RmjmKXWwrKg
+X-GND-Cause: dmFkZTFq0QCTm0XbCP7Wm0RhE0WG5lRQl+XR2Yvs0G4m7bz7RXufRfpx5pNvculpEWfNi+mo/mZP3I+e096lH2hoHFugjGL7H1zK4cXDct6+r1cf4uMIdSXy57elL+T5XVLvdmyARGKaUjW3KY3XApfbNUgR3M4hZXSLxXWYC8iRMqX4/vlBbqART8pj0Cm5ymJ8ta0lsmObr5gWc800j9MNYMwNWxs8UFrGiQ9UzP6H/UoUC69lWM0rCJvo75OB7sWaVfnkDzmskWTPhxAMzZGNq6nyfaavfC487OR1pRF0XH0+/2CVqIyjeOzYxIA+S/5I59gL35/TSB15ZlNDfYomkaZoh4RFTqLmQTWRIPJeu+QNjIdlbywIxg/4TUlgazeBQOEWnuZkwE57wNcHODPjE0nwDdmT8v58iAs5Gv8NEJgDphm5qIfobYTijKIuuacDG3ujvKWPJAza8cSVi6RDkicRJqD5bqBCBIWP3KBXPesDNuom1cjG8InHdKJVhOn6Xi60+LPuHsq2+8smyO7Z7ZLe1U/MtpChQfGh9efUomgbqzBeOTCW3G67bqROkCifyDtFFaz33yKV/+VH0DXD3o45T9HA7OoPo6p1r6Ln/RLFbVqU1MMaxmGrc2zG0daNZWD4dSIuyHxoO/a/hbOT1BaBtJ1TmcpeFuJbPD0hXk2ikQ
 X-GND-State: clean
-X-Stat-Signature: dms1xxkahrehektou9xufagwtc319ymt
-X-Rspamd-Server: rspam03
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: D2FCD4000B
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: CBC01180005
-X-HE-Tag: 1796147857-247180
-X-HE-Meta: U2FsdGVkX1+JmSpdmPsf1YTagCMjOAm8utnyS2tkfsqzOHqjoYabijJf1ahFAU4i+qdw3to0+DKBXPftj6XDRQKtcxz06h+tq7oqURCjZltB4BuVT0VyZMfDaWAy/Q8yjX5mYHAAsuFMzGJ78vxP21MVYE6BXRb3Y+fntB6MB+r7UCEjufqPDVfizIP1L6GCLaSzx3dT1kMUHWWdex3bQ91RoDfqe3hs7tC+QP8U4jWgp1gpgsUGP48Xzmuqh+6c/Fg4u1MJ94FjoN519yJtX0OY+5rCK0yjiYFwR6w9agF56kjQwfuIrn7wOazwGNH6Z4doJKPxzBLAIGR+lB/yhf5z1hNP8ulqTA1k1X+UqK+kfkZzB2EmY3tV5utML5b4dgNtw/Nk36ouZWjsdr/1QeNBU69vd2mynhN7FiQZNzD/nwZEX5dAnfTuxsqznZbhkLvTW5CClRDPsYC2/ZLIa3y60e3RcUPAG/XHUoVS9QwzhiZnYV10vje2KaDPuEvkrPq2NepSVlqZVNZCSUuxZ0bqx3wE/udH3wcimrj5o2NRw0sKoPQKntTRio9FvahBSM9P37GjwT64vPvUlWs6E7w4FPC+GzPFFtEtDXwEJuPShQ2YmZ1mwId1D8plw6OOtATJjVK6GKbkZA0drutY9wPA3JaE5cHUtP29oiYC8RKKUxBgPADSDDtalRVUFBz6SLNz/folWFIoZj+gfNEaV6SLfTJ5S8JlLW9ubHm6/R+OPQmSVCAHWVM0qQMLPCWqNjKgso7+hzBMJL8GmLfPnw7K5Kodd6kPJHftEilJIFyb8EjaCSlCUzBwMdpzUW67ejjit7SYUgzSGDTJl9FPn11YF+Q9RMlFuEvTtsyb5fyqQQmlKcevSuErr/cykWz2wCkVC7N2Hxu/cEbKV9g2QkkeUEzkyGHqDlypDBgCRkq6LjpoTmUgFORP09+hPcCeSq0SvS+Cpp5DbB2SR4Y
- WAbyb6oa
- U0JNLsN762mB8gU38r6cmnWWk2sJPVF6BSGXcdtqwJ85MZxKJ2M/t4HumOBTg2rdChWDbzB5FDfCDBsOBq4Cn2kwz6Dx25ihuuW2HRneBlFyaHWpoudEW50NtPXJl2j0LSI8UTg0+/wLnaToo1ILTeRGLxy7W1pbUxl0/AMEGZoUAzS6CNDwDFd759Q==
+X-Stat-Signature: 6zswy7xcscb7u36gznsswroak5ctj8fe
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796147920-375220
+X-HE-Meta: U2FsdGVkX1/IQgU08B/XuzT7Z2fvGvRbUWteWqRVRb4j7xOV+ZBpulBqUFl2cY8OwRkEDdo7U/L6cDAAjdPeT+t0wBeJJwXRFxvC5YyPY+7+moDxvfG1k9Sy6hXXwJa18QiSM8ND7eGrgfr2Q/vibcOM59YzkXv7pkk7UK+0Ij0ijp4ucaO3xo+Fx/c898W1XYUJwID4V9TYdg5Zo087fNk3tlTIFcy3opqF3amhOehNsdquw7991p9c9gW/LjhiimS033HQMvwc8Fy+ISSZplc2NBYi0/IJobdg8stiolKgA45ZSFg8R8bkefUMn4xH/VGolmlFsh3LNcUxZSscPsSd+0EssFFcr4abWpMXPX77s6z7UrN48Upy45sDJKsK0JYpt4jkdcONeSEKsW0IKA25XLkzcxuQ+kgaaDrReuOa8Mr+c1emhaFJesSORf39vwVna0iQ2jT/3zBOWYl5EI9V8XdL29+siukJITpx8/NvzukOISsSr1J3Rj17m1bUEJsTsW6/Y/4ktY0Z6+p7oXdzUug/8ohOCQQnd/mQo6uaZvJnxCwW8eR6lhD04k0zvzy1IPxZo4ch4IeOH6qswoXuKnl+VZZB1MQOdMb8HBfC/tXelSgWTbpJjndlkI1YHdaLKjWe+MAQ4OGUoPIzIaMCZDiwAtrSFsoU71E+FeP5w2bJ7FSWT97lSu/9/P7f/YpLo+/HKgcLC7AIhxA0f5Pxnk1qtPuHo2gUZbUwcF+9p+lMvScj/bX1wKwdovJUVyLQldsNu2C2zH46WIZMOZEXXlrfzVHb4bp9NDFZ50IM9pU+KUixOeRSMZH4EeSLobDALicnR7DEWJryhnY27f/aR4i7+RPgnrjkqbM2rzyc2iaXDCMpXf8A882UavsJM60XmOOkxncu05KqAYQiRL4Bv8JDPmTVtL4DCaXu8H16Z1eQ21IYnDGhfE/ucQJansAf/u7NqohcRf1iuWw
+ pHf6GPPY
+ ZwR48lO5gfTML1x2RusosDTZ4CxxANwNTp5aNG4xpcQmML0otkdonXtp96TMahmHw12eqx20XrmGpq/lP0EmwFk9pzrcyKL98iv2UhilmK8ZzzZtbwSIEKfRbXnvOriR7M9jP4y08i21+DssHoCk+LX0NpK+bXRVCiSvP3t0gCpbey7+1YLRcvw7VJw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,157 +108,173 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When an anonymous folio is reclaimed, workingset_eviction() stores a
-"shadow" (the eviction cookie) in the swap slot so that a later swap-in
-can be recognised as a refault and, if the refault distance is short
-enough, the page can be re-activated. This is how anon workingset/refault
-detection has worked since commit aae466b0052e ("mm/swap: implement
-workingset detection for anonymous LRU").
+The swap cache allocator evaluates the refault of every folio it
+allocates. zswap writeback also allocates through it: the shrinker puts
+a buffer folio in the swap cache to write the compressed data out, and
+that allocation is then counted as an anon refault (and, if the eviction
+looks recent, as an activation) even though nothing faulted the page
+back in. On a workload that writes back continuously this inflates
+workingset_refault_anon and workingset_activate_anon substantially.
 
-zswap writeback breaks this in two independent ways:
+Move the refault evaluation out of the allocator and into the two
+swap-in callers. zswap writeback keeps allocating the buffer, but no
+longer reports a refault for it.
 
-  - Over-count at writeback: the shrinker allocates a buffer folio in the
-    swap cache, and the allocation path counts that folio as a refault.
+The callers cannot read the shadow themselves before allocating: the
+allocation can sleep, so another swap-in may install a folio, have it
+reclaimed and leave a newer shadow behind, and this caller would then
+win the insertion but refault against the stale snapshot. Hand the
+shadow back from __swap_cache_alloc_folio() instead, which already
+captures it under ci->lock in __swap_cache_add_check(), at the point the
+insertion that displaces it succeeds.
 
-  - Lost eviction cookie at reclaim: adding the buffer to the swap cache
-    overwrites the slot's shadow, so the original cookie is lost; when the
-    buffer folio is finally reclaimed a fresh, inaccurate cookie is minted
-    in its place.
+The refault is evaluated before folio_add_lru(), as it was before this
+patch, so workingset_refault() still sets PG_workingset/PG_active while
+the folio is off the LRU: folio_add_lru() consumes both when it picks
+the LRU list, and under MGLRU when it picks the generation.
 
-This series preserves the shadow within zswap itself, without any new
-swap-table or swap-slot state. At writeback, instead of erasing the freed
-zswap entry, the captured shadow is parked in the zswap tree in its place,
-so it outlives the writeback buffer folio.
+Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
+Co-developed-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+---
+ mm/swap.h       |  3 ++-
+ mm/swap_state.c | 28 +++++++++++++++++++++-------
+ mm/zswap.c      |  2 +-
+ 3 files changed, 24 insertions(+), 9 deletions(-)
 
-Finally, the refault evaluation is moved out of the swap-cache allocator
-into the swap-in callers, so allocating the writeback buffer is no longer
-miscounted as a refault.
-
-Results
--------
-
-Measured with a sysbench OLTP (MariaDB) workload in a memory cgroup sized
-so the dataset and InnoDB buffer pool both overcommit it, with the zswap
-shrinker on so entries are continuously written back to an NVMe swap
-device (classic LRU; MGLRU off). Anon workingset counters over each run,
-baseline vs this series, mean +/- stddev over 6 and 8 runs (runs where
-mysqld aborted, which happened on both kernels, are left out):
-
-  workingset_refault_anon   17.93M +/- 2.17M  ->  12.70M +/- 1.08M   -29%
-  workingset_activate_anon   3.52M +/- 0.45M  ->   1.03M +/- 0.09M   -71%
-  workingset_restore_anon     721k +/-  126k  ->    153k +/-   18k   -79%
-
-Normalised per transaction, the reduction is -34%/-73%/-80%, while the
-swap work per transaction is unchanged (zswpwb -1%, pswpin -1%), so the
-reduction is not from doing less work. The run-to-run variance of these
-counters drops as well.
-
-Throughput is unaffected: transactions/s is 806 +/- 122 -> 861 +/- 94,
-within the run-to-run variance.
-
-Changes in v5:
-- Patch 1 of v4 ("mm: swap: move LRU insertion out of the swap cache
-  allocator") landed with the zswap writeback dropbehind series and is
-  dropped.
-- Rebased on mm-new, which has zswap writeback dropbehind: the writeback
-  buffer is no longer put on the LRU, and it is freed when its writeback
-  completes.
-- Sashiko found that a refaulted writeback buffer was not activated with
-  MGLRU. A swap-in now takes the buffer over from its writeback completion
-  and adds it to the LRU itself, and the completion drains its LRU batch
-  after putting a buffer back, so that it can be activated. The drain is
-  rare: 2 out of 48.8M writebacks over 16 runs of MariaDB sysbench and
-  kernel builds on NVMe swap.
-- workingset_refault_lru_managed() is introduced in its own patch.
-- zswap_folio_is_writeback_buffer() and zswap_lookup_and_clear_shadows()
-  are renamed zswap_is_writeback_folio() and
-  zswap_get_and_clear_writeback_shadow(), and the swap-in handling of a
-  writeback buffer moves to zswap.c as zswap_swapin_writeback_folio().
-- zswap_is_writeback_folio() now walks a folio's offsets with a
-  single xarray walk rather than one lookup per page.
-- zswap_invalidate() now leaves a parked shadow alone rather than handing
-  it to zswap_entry_free(). A buffer whose write failed is redirtied and
-  stays in the swap cache. If it is all zeroes, which happens for a zero
-  page stored in zswap as part of a large folio, the next reclaim takes
-  the zero-filled path of swap_writeout(), which invalidates the slot.
-
-Changes in v4:
-- Usama pointed out that patch 1's changelog referred to "the next patch"
-  and to the "upcoming" dropbehind series, which does not work for a patch
-  posted in two series. Both references are gone.
-- Kunwu Chan pointed out that mm/swapfile.c still refers to the function
-  by its old name in a comment; patch 1 renames it there too.
-- Usama pointed out that reading the slot's shadow in the swap-in path
-  before allocating races: the allocation can sleep, so another swap-in
-  can install a folio, have it reclaimed and leave a newer shadow behind,
-  and this caller would then win the insertion but refault against the
-  stale snapshot. __swap_cache_alloc_folio() now hands the shadow back
-  from __swap_cache_add_check(), which captures it under ci->lock at the
-  point the displacing insertion succeeds. zswap writeback took the same
-  racy snapshot and now uses the same output.
-
-Changes in v3:
-- David pointed out that the boolean added to workingset_refault() in v2
-  makes the calling code hard to read. The boolean is now internal to
-  mm/workingset.c and the callers use workingset_refault() or
-  workingset_refault_lru_managed(), the same way remove_mapping() and
-  remove_mapping_reclaim() do. The three existing callers are left
-  untouched.
-- zswap_writeback_entry() now restores the shadow into the slot on the
-  error paths taken after the buffer was allocated: the allocation had
-  already overwritten it and nothing was parked yet, so it was lost.
-- Dropped the "if (!shadow) shadow = ZSWAP_WRITEBACK_NO_SHADOW" fallback,
-  which can never be taken: the swap table already marks a swapped out
-  slot with xa_mk_value(0), so swap_cache_get_shadow() never returns NULL
-  for one.
-- Rebased on mm-new.
-
-Changes in v2:
-- Sashiko pointed out that v1 evaluated the refault after folio_add_lru(),
-  which picks the MGLRU generation before PG_workingset is set. Patch 1
-  now moves the LRU insertion out of the swap cache allocator so the
-  refault is evaluated before it, as it was originally.
-- Sashiko also pointed out that a failed writeback redirties the buffer
-  and leaves it in the swap cache with its shadow still parked, so a
-  later zswap_store() on it would hand the parked value to
-  zswap_entry_free(). zswap_store() now bails out for such a folio:
-  writeback already decided that data belongs on disk, so it is written
-  there instead of being compressed again, which also keeps the parked
-  shadow intact until the folio leaves the swap cache.
-- The buffer folio a swap-in consumes is already on the LRU, so the
-  refault there cannot activate it by setting PG_active: that leaves the
-  flag disagreeing with the list the folio is on, which shows up as an
-  mm/memcontrol.c lru_size underflow when it is freed. Such a folio is now
-  activated with folio_activate() instead. One still sitting in a per-CPU
-  batch cannot be moved safely and just misses the activation; a counter
-  on that path measured 0.0007% of the activations over a 10 run test.
-  This is only needed because zswap writeback still puts its buffer on the
-  LRU: once it stops doing so, workingset_refault_lru_managed() has no
-  caller left and can go away.
-
-v1: https://lore.kernel.org/all/20260817144622.137133-1-alex@ghiti.fr/
-v2: https://lore.kernel.org/linux-mm/20260821093606.2231216-1-alex@ghiti.fr/
-v3: https://lore.kernel.org/linux-mm/20260825172604.3243589-1-alex@ghiti.fr/
-v4: https://lore.kernel.org/linux-mm/20260911092012.92399-1-alex@ghiti.fr/
-
-Alexandre Ghiti (3):
-  mm: swap: refault on swap-in, not in the swap cache allocator
-  mm: workingset: add workingset_refault_lru_managed()
-  mm: zswap: preserve the workingset shadow across writeback
-
- include/linux/zswap.h |  17 +++++
- mm/internal.h         |   1 +
- mm/memory.c           |   2 +
- mm/shmem.c            |   2 +
- mm/swap.h             |   3 +-
- mm/swap_state.c       |  51 +++++++++++--
- mm/vmscan.c           |   4 +-
- mm/workingset.c       |  64 +++++++++++++---
- mm/zswap.c            | 168 ++++++++++++++++++++++++++++++++++++++++--
- 9 files changed, 284 insertions(+), 28 deletions(-)
-
-
-base-commit: fc6d9d5585a0d285bb857d11ef5ac1b972507d08
+diff --git a/mm/swap.h b/mm/swap.h
+index d488a69c2809..375a1d46323a 100644
+--- a/mm/swap.h
++++ b/mm/swap.h
+@@ -315,7 +315,8 @@ void *swap_cache_get_shadow(swp_entry_t entry);
+ void swap_cache_del_folio(struct folio *folio);
+ struct folio *__swap_cache_alloc_folio(swp_entry_t target_entry, gfp_t gfp_mask,
+ 				       unsigned long orders, struct vm_fault *vmf,
+-				       struct mempolicy *mpol, pgoff_t ilx);
++				       struct mempolicy *mpol, pgoff_t ilx,
++				       void **shadowp);
+ /* Below helpers require the caller to lock and pass in the swap cluster. */
+ void __swap_cache_add_folio(struct swap_cluster_info *ci,
+ 			    struct folio *folio, swp_entry_t entry);
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index da65d75ceead..32d24df42700 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -432,7 +432,8 @@ void __swap_cache_replace_folio(struct swap_cluster_info *ci,
+ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+ 					swp_entry_t targ_entry, gfp_t gfp,
+ 					unsigned int order, struct vm_fault *vmf,
+-					struct mempolicy *mpol, pgoff_t ilx)
++					struct mempolicy *mpol, pgoff_t ilx,
++					void **shadowp)
+ {
+ 	int err;
+ 	swp_entry_t entry;
+@@ -506,12 +507,13 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+ 
+ 	/* memsw uncharges swap when folio is added to swap cache */
+ 	memcg1_swapin(folio);
+-	if (shadow)
+-		workingset_refault(folio, shadow);
+ 
+ 	node_stat_mod_folio(folio, NR_FILE_PAGES, nr_pages);
+ 	lruvec_stat_mod_folio(folio, NR_SWAPCACHE, nr_pages);
+ 
++	if (shadowp)
++		*shadowp = shadow;
++
+ 	return folio;
+ }
+ 
+@@ -523,6 +525,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+  * @vmf: fault information
+  * @mpol: NUMA memory allocation policy to be applied
+  * @ilx: NUMA interleave index, for use only when MPOL_INTERLEAVE
++ * @shadowp: Returns the shadow the allocation displaced, NULL to ignore
+  *
+  * Allocate a folio in the swap cache for one swap slot, typically before
+  * doing IO (e.g. swap in or zswap writeback). The swap slot indicated by
+@@ -538,7 +541,8 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+  */
+ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
+ 				       unsigned long orders, struct vm_fault *vmf,
+-				       struct mempolicy *mpol, pgoff_t ilx)
++				       struct mempolicy *mpol, pgoff_t ilx,
++				       void **shadowp)
+ {
+ 	int order, err;
+ 	struct folio *ret;
+@@ -553,7 +557,7 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
+ 
+ 	do {
+ 		ret = __swap_cache_alloc(ci, targ_entry, gfp, order,
+-					 vmf, mpol, ilx);
++					 vmf, mpol, ilx, shadowp);
+ 		if (!IS_ERR(ret))
+ 			break;
+ 		err = PTR_ERR(ret);
+@@ -711,17 +715,22 @@ static struct folio *swap_cache_read_folio(struct swap_io_ctx *ctx,
+ 		pgoff_t ilx, bool readahead)
+ {
+ 	struct folio *folio;
++	void *shadow = NULL;
+ 
+ 	do {
+ 		folio = swap_cache_get_folio(entry);
+ 		if (folio)
+ 			return folio;
+-		folio = __swap_cache_alloc_folio(entry, gfp, BIT(0), NULL, mpol, ilx);
++		folio = __swap_cache_alloc_folio(entry, gfp, BIT(0), NULL, mpol,
++						 ilx, &shadow);
+ 	} while (PTR_ERR(folio) == -EEXIST);
+ 
+ 	if (IS_ERR_OR_NULL(folio))
+ 		return NULL;
+ 
++	if (shadow)
++		workingset_refault(folio, shadow);
++
+ 	folio_add_lru(folio);
+ 	swap_read_folio(ctx, folio);
+ 	if (readahead) {
+@@ -753,17 +762,22 @@ struct folio *swapin_sync(swp_entry_t entry, gfp_t gfp, unsigned long orders,
+ {
+ 	struct swap_io_ctx ctx = {};
+ 	struct folio *folio;
++	void *shadow = NULL;
+ 
+ 	do {
+ 		folio = swap_cache_get_folio(entry);
+ 		if (folio)
+ 			return folio;
+-		folio = __swap_cache_alloc_folio(entry, gfp, orders, vmf, mpol, ilx);
++		folio = __swap_cache_alloc_folio(entry, gfp, orders, vmf, mpol,
++						 ilx, &shadow);
+ 	} while (PTR_ERR(folio) == -EEXIST);
+ 
+ 	if (IS_ERR(folio))
+ 		return folio;
+ 
++	if (shadow)
++		workingset_refault(folio, shadow);
++
+ 	folio_add_lru(folio);
+ 	swap_read_folio(&ctx, folio);
+ 	swap_read_submit(&ctx);
+diff --git a/mm/zswap.c b/mm/zswap.c
+index a2e0314db1cf..4f0a0afe534d 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1095,7 +1095,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 
+ 	mpol = get_task_policy(current);
+ 	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+-					 NO_INTERLEAVE_INDEX);
++					 NO_INTERLEAVE_INDEX, NULL);
+ 	put_swap_device(si);
+ 
+ 	/*
 -- 
 2.53.1-Meta
 
