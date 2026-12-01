@@ -1,128 +1,152 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F06F606A32A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5FB2606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQbMCtBb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K+LL28t
 Received: by kanga.kvack.org (Postfix)
-	id 4CB6A6B05BB; Tue,  1 Dec 2026 08:13:40 -0500 (EST)
+	id DF2AB6B05BD; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4A2256B05BC; Tue,  1 Dec 2026 08:13:40 -0500 (EST)
+	id DCA716B05BE; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3DF6D6B05BD; Tue,  1 Dec 2026 08:13:40 -0500 (EST)
+	id CE1456B05BF; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1DD866B05BB
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:13:40 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id AE74680E4F
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9C66A6B05BD
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 31B6D1C3A6F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:13:41 +0000 (UTC)
+X-FDA: 85495456242.05.D93CE41
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 4F3A0180011
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:13:39 +0000 (UTC)
-X-FDA: 85495456158.22.B94B2CA
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 05962C0015
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:13:37 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mQbMCtBb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=0K+LL28t;
+	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796130818;
-	b=CY7Iv0NlnJZaodMxAk9RwAqrveSs4P8iuzw8EY+IDhjEfHhy2m2Zzr8o13e2rqrrtsbbEA
-	KRWMJt93LbQi0kirAgb3q2jN9V6YjypejOAKjVZJ9TFqjM3Jbg+2B6BzMWucPYGPwtTWPb
-	7YjTGOV81c49F0vj6O52eg+PtFsy89U=
+	t=1796130819;
+	b=PMGMenAgy88KqLvUoDZZ9wmyxN59DRbn0+ImJ7jH455IPFPLT2mn5cjxUhNYi4MzUAJnhs
+	Q6jXRKupBmZHy9f05dFBubQc9oZK+gJTuLdqOIufFdXXg+HNUXUKhDp/sBdPO64v1cm3Zb
+	J/CqemaqarbxEhB+NSU9b4wJcfdW+HQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796130818;
+	s=arc-20220608; t=1796130819;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	b=ti2Y1sIa5SF0mUdmSX1PNoPAe/kA+EK+SuHCsTi2/WRkyfNPOyTmB/DmmxCSTNmxde2bLu
-	s4uqnQMkxZrFwQsIQ/QZ0Flp1nfXWhN0I1IUbQ3c78DT28yrs3pXOuEbwgIcjDh5GfwgQ8
-	eiHUqtHoCTZuUDCZ+SS9j+RRCU9Dx5E=
+	bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
+	b=y6RMYI2IneFxseB1au/5MSMTkqF/IhFIodkn93K+uK5nNVs4ZBDLkJu8aeqmr0Rmuio2V5
+	ajsS3lJGaibGymNw0JDw4wq5oo51XVAhRiLdJE3MHjNISoaxnYQcP6dHheCLDqhEhpSqXB
+	N2F2NFPxSllYm5+zJtcdgDluExuNYEY=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mQbMCtBb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E33F044191;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B11F0092A;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130816;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mQbMCtBb7D4RvqDBNCwD63Oua5t2QwjCoBpiRdN6qgkIyn4yDN7+vEIOfheksNZpa
-	 YKuJM+GT6bDJMMMX3JD2scB2fze4HNf6tQGkEF3OejNHfitdn58MAC6Idpel+gyb0I
-	 Jbp4oinGHI4OikNqRG2jfqYVIkNirBgJpYPwcUhrwlBWNnid4eOYQBWfZDY9H7Siuc
-	 tSSkpSpGp+e5QfPKM7eJZ4m/grp02MaD3PGsdpqQEipJu2lxl7WLWpNOs9iADz8vFV
-	 +Pk7Jt06JOy1xbIvW8YzIibNehWgQqp4cYwpZOOakfzU8A++w1AFOcEygjDBN6lHqL
-	 lXasgKuvi15uQ==
-Date: Tue, 1 Dec 2026 13:13:34 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	"Gregory Price (Meta)" <gourry@gourry.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <aw7BfOwVJ0ghUIHT@minisforum>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
- <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+	imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=0K+LL28t;
+	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1713db53aso143725ad.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:13:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796130818; x=1796735618; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
+        b=0K+LL28tMlrPaTcXv3QY3LZgsL/0fCAkqF4Q9x4ldC8NDkyGx8u350fPY9JK3pdPjb
+         1PtLqmW85uS23neODvxNIJc0BOSFV2rcubmbEf7M0JTeKbTZeLc1gGaLwkRR5U3wpmTp
+         TCAeoyinrFerosuNd4D2tJeDUzXHLqrArKW3GGAmyfRIhG2u7HAjxcXeg97f8vVuttkR
+         C7th6n7ahhKxzgBT8OYfoSytps980a4c8cxHoBFKqZjMVE6KuUjbRq20S2b7PDvI39sI
+         G6vo5jJ/3eM6LZZMnjPNcSlVm6x87wruIJiOEW0aB0llfl0CiBg+WITpPONJPMliiaMg
+         cQXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796130818; x=1796735618;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
+        b=H4ve6Cn1SHPmvt71uIpl5YogCkNdZrSYmivJz5mOWMeTkwN1qTaKotMYNUymAWcCUv
+         Gg7WrCv9rtDJ0y4ShxsWSYXNFlYEfqgBJYQpaTHeK9HhXhoRlT9iuvd+x8bFlaMSeVT2
+         BLmQU8fNxGn+Qtlk//AyFdRG6Xdmz/8cKgjPJBER35hdma4AYOM1JYY4qwTrMtlcmuui
+         muySstHlGatiu6oUgPYiv70A1Ck3CMC3M7czdCMTRwUtX4Sdf1V0w3mXspzTQd3IR6mn
+         DMiVvUio+yEo/1GEBbcyrjn24HEK27CkYrEzYClGUeq6l685qY58jux8oh8U8v/vLsgW
+         WI5g==
+X-Forwarded-Encrypted: i=1; AL+hErHrudw25q3w9ULjGcICo1ZkopQ0IlG05vJdbN0jALZ3t3Lhh4So2vw9ce5lflCs+oHbYrAwNp6u3w==@kvack.org
+X-Gm-Message-State: APuU4Z8HTMXPvCcmiww05ptfn+z9t33G+3KUy0G9FG6DcSL150MSXpju
+	gS8p71fRnOsPvgNeNvq7aZURlj2mxamj/dHMimCFRQCedTqwi/UAPd2L
+X-Gm-Gg: AZFdTZegfzmw2qWlwSq1uwhhriy1oSWy8+QARRWJhsxnUBqvplH/2UfHD1ZmTOzVPeB
+	mJOXBIl5G6TWNT4E9CYrb46InKlk7pu8Npdd4P9HqVPGB5vRn3F8Zk5ARYwaY7zWIQ277kn5cJq
+	AGCtrmj3HxiuRwbYUrQtYp8pSTyfh4vkP86fLXUmDofXbOauA3RYpV935ZFiGfhWO6hg3FLdK/L
+	wDMepSaBGM5Y06sajkMU/34NdnW6A0WGmdXeH23JuwudtJFdX6/fhFl/Hd9jmxn6JD7bYKIrs23
+	A0WZJqbQ6IWYp0cn5HdoPbHBJ7Mzd8TIMx813BTUmjcdR22EuhHUgln+YFrjPKb+kAUwIsQbwFs
+	p/Ds5IBcS5Jv4mMA/dEQxVLHbG+bCD+dTU96udHwHaiY0gx8zZ0vDnhdbcHEpZLoQwH9JdjaeA3
+	0/CAL7IaRbZ99ncYfVvxlJS82KCiLaW1h9Lm0CqRu+CT453AJo3nBtPndNu9LnPRetEXh6TM8tj
+	DfK7vC7we3Zn+W5wcSuJ4hlmLrwb/qGlxvsq4HlX642827iM6IWOtLsF6Gt48nrhVOUCDTXm75Q
+	ojJsDGczkPwyoop80sFsvoL9A+WuZRzCTSpfwzhQ4mCES+U=
+X-Received: by 2002:a17:902:d2cf:b0:2ef:da10:beaa with SMTP id d9443c01a7336-2f03ef6f937mr567104585ad.1.1796130817686;
+        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
+Received: from localhost.localdomain ([129.126.148.243])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm84313995ad.54.2026.12.01.05.13.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
+From: Chuanhua Han <hanchuanhua802@gmail.com>
+X-Google-Original-From: Chuanhua Han <hanchuanhua@xiaomi.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Cc: Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Jann Horn <jannh@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	Michal Hocko <mhocko@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Yu Zhao <yuzhao@google.com>,
+	Kalesh Singh <kaleshsingh@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	linux-kernel@vger.kernel.org,
+	Chuanhua Han <hanchuanhua802@gmail.com>,
+	Chuanhua Han <hanchuanhua@xiaomi.com>
+Subject: [RFC PATCH 5/5] mm/mglru: update the docs for the per-VMA lock walk
+Date: Tue,  1 Dec 2026 21:11:35 +0800
+Message-Id: <20261201131135.2914944-6-hanchuanhua@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 4F3A0180011
+X-Stat-Signature: qouwue1pcmm9pa1hrhzosrjb5fb9ondy
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 05962C0015
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: a517iejxzuwfifihxbd474j5mzx59k6m
-X-HE-Tag: 1796130817-333407
-X-HE-Meta: U2FsdGVkX1+Qo2jpXbRxZst0QIl5u7fESrclOqbBKT7AnFTvdoMO0LnbXFAItl/Le8YimHq4SY1Z1OJfVmZ8pg3MfWT9FaIpgWjIsLWHRs29HYZxj3C0JEfP707ZfbL2EKsQE6b25yQLVuLlKONeEOrTINVy60KNYkHUyspcTkPJF2QJpWXI3Fb90zq2IX5BMcsa9ySf2nCInE8Ox7pmeTh4ZZAJLJ7njn6oiXQpES5ceKFeAgoo5Wy7E0+V0mk4hv8XiPi0nzlDyex24S3MAGy8CUWuCR7PNVqU6724XJmOt1hkeT5q3s1rkdBcfkWr0HH09anyCuOK9K/7mDddC+r3Ijq5CFELnsB66nxC8M0iaJvG+V/M/0tm4gH2q6zEZNOw7eejZGOilmmY0ysuFZkhVDIDweBluJfHmBUV2pq/w+/PrKZ7UeW0utNYSb70igR5pix1BgOV/IxL1G+wlwbfeFCOUZAPIAEkfcGDij8ujd5bc6CmDNyLdyZs4iNO/VrTo85MidCoCnpQlJgfPCUjq/FKjedz/FQbcDMpvS1Nmv0qp5x2ioIiYAAz1AShf5DYzsMrKIh+M/N2rAUJF+y9n0kDs0OlLOfyyoKWnwdYML1jSeomOAcWIsWGTu/iFjxADgiSb4g1OAmzpsTt13IQK8fiKjIA1a7bc9b4hRWmNC9zTeaG4c8YaqQgjcN3pieVDtAomAQuZI6ALTBVKDyexqIPNtdB4IKB6gbKEYo0WfuM6AkPMDyotghdBNc4CQ0/8cHBHWpyM4He3P0/2RvV+331849ObR894YtRgBnw2dFcGmej+To17Yl6KSdDyXcftKFxyUeIle+UTswPg5osjpLIQEOxq7HNBoqG/lP4QLsX198MQ86n27GmHqT5mGxalvPLJMRUZQEnEy0FAjKP5CtzQASogvRbawLcWGquUIkrgGt1s6+7UUYoz4fvrXW4N5hiZIul68JrmO/
- bAQKBjOf
- 9Az6NnNPn+XFld0LYvvdm1VsI14LpqZb8ELCHeWDHaHsQdf9+d94m3U/JpKkM0yhNUkAocLbf7e7XeFUqiKauj8uBOcjL7dbBaSCCEWmKWmObOc2dYJ4OnGeXbZTGVsgeRo6xa38P1LuV88gOhptHsYDocHwM2BqEx1AI/5t9oilnEERzOQFTkLg/NXOmX+26BYSvfjR/So7gdjoOTq+l37XMv4+gIjYWOAOgcK9NihtMA0vgwGXpbhI6arSRV62pikh8h2dS/8dNyhopRWgCFo+C2CG4wa2i4OuY3nLJ/tksAZ8uT2rSfE7SkKNeICR9CkPxLVGP+ZKY27hfIUkHZ0EQbaFWu304iJp4LlPx9Xpad6vVM7YNcBThpi7RaYv0YypRoe2bHCM/TSnjfpfsumAx/3rs/dO9soIZ0pyRU1s3b4H1vZK1fHCbGjEGiFhOu/xKe8f7riZvaDPfRIx+wVzFnomA8zJgZq/YPUFxjHff9QF1rtvaH9UX4bMMOmgjOGvvVQKGzdXIPpLU1PaQL416S3t5tBSeClzOTsgN3BvsI96DQfE64b1NgWx9s/homRCHiZmxJOScen9iFMMY0gq9K62PMMLu8A5D
+X-HE-Tag: 1796130819-502991
+X-HE-Meta: U2FsdGVkX18trldAOq9scOLFP7onZbXkrCl9MlJD6LamUer7fgBa0qjJrX8GX1JDKeER6sFXJ0N4nzdFliT/8jRvO3OSVurVkwWgJUFgneUOd4LNGlJL9CEuo4vLj3f3AC0si40GdAGfwo0Yne6zI9yTak1HbsmNbkupNU4oB0r0reY9hovMSHgocKyXiNqA+LRX5qel9uunznHV8AO0XxSVlN6oNe9gSVQ/iFIx3CKV50CtaL6su8S5in97QnL6GkzASAAKneZFhN5+yWUa1hvrRznlWZFuYlsu9B3JAz/Fp+yYqnpL1Bi+LZ/tTQ4FXwb2Z1/rrfF0Uen1EWmseeVgMDe9XAv4jLA8caaHk+ipwt24g8zPE7Sh7W0iP+U3WFLqeigL6RgwC0GxUCEpcUGTbWvT2uyevFxPrr14iMH7cAaVwD5lZeT5y+KcZA8OYNe18iOOcgFuW9MpAUjBe9HzQje1WcyZAeOVDNVLSAXHMnuZl9gUMpQIbBi7lMPw9WptVMVDKXui/QzCFbzfbqhj2GV0qUDxpJyvY5r/ahaAcEMnQiPxqLM3W9cX+X3zmOLVDpR41d1G4mYuapbNtoCnnda2Qs6cWVLMQkY7tfw2M8YMfyEfQNf4F1flIl5vnWcZU89v+wsd13XWW16vT/5xEdHF9+rHR0mSy7Q3yZ8Gib75g/77d9ZiwdbP69Bb8IREhbzXXKYTp2SHbWOHYkbKFDKg59HklALs74cHQ61z5A4raC9XlZbux+lL2V8U8co0I6Mx+bC2PuDEycmcZYwjMMqXWAP2/OqCBewIl4hH2xN9lZrz6oS/tBUnpLLFYL54EUR2c24jVueXjbdHJ1QpVlBMCOvA+wNkncslZ7bZ/TRMi22M+OClmZIgdRnoAvYPWu5jrKNhFQfzgY/4sPxTzg86ffmDg1TlLhSe0j87YCrWAIHsVmzS9BKNz+lN3Nosy0UUC3PUO6LqAn0
+ ZySLcXij
+ hCLMsXWioEnvQqJEzTWyqkhdrCTHFNE5znPR15hMePMENuJYeWcJMDg6bN9pcHoCeyrblvl8PLcAab7BH1YFp7sdpU/RbYXdkB9np/HF+lXxDP+1S2DPe2WpgJXS5SRgzZ8tCHx+3/jiTdjYRvyMmO8cVJ3xOOnX3lLPJwq6cs5ACR9JkgoxKkRzf5A8TsGbYsL1BptKGEYv9MWFiYTaCf5CJ+M7HGVdCjvAEEl4UIkw5Vo7chzqHiNboU0xcOi7vzPErMSXtKOkbzU8xsW4vKDxUOJJ3nx11tD1v0N6RSz0Pc5CEXQ3QkXcyEsSDj6+TuUln3QOZ2yFEcu3s2rSJkS55NUhRCLikD+6WplkynDkmCOiAp/qPhiFrV9hSaPvovvDiXwkgVB13S4xGIFeoIBO3oEn2Uc4qdlLB0cBRrfqW+FLrdDCzvMkTXhsShPRvX9yE/bexUgBxCsMgSBlTEHIqzf8wvED/rQsASf+D8hI51qnGD1veO6XnaUp6um1SpdQmL/vNmJ3s2i3n4l1qoSIL/6U4liiSEKUi69RxM3eMHqdXwUWEpOCHimaF48l4+ADQQS35Al0S0ylL12/KEmE8OOEsxOgTOXFPFdbYmlhdoIDkPA5LRdIyAw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,61 +155,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 12:44:35PM +0100, Vlastimil Babka (SUSE) wrote:
-> On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
-> Gregory Price (Meta) wrote:
-> >> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> >>> kmalloc_nolock() must not wait for locks, including seqlocks.
-> >>> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> >>> spinning is not allowed.
-> >>>
-> >>> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> >>> mempolicy_slab_node() calls interleave_nodes() or
-> >>> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> >>> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> >>> functions with tsk->mems_allowed_seq"). The same applies to
-> >>> apply_strict_numa_policy() with slab_strict_numa.
-> >>>
-> >>> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> >>> the write section of that seqcount, for example in
-> >>> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> >>> the seqcount can then even sleep in atomic context.
-> >>>
-> >>> Let's fix it by passing whether spinning is allowed to
-> >>> mempolicy_slab_node(), simply using the local node for interleave
-> >>> policies if disallowed.
-> >>>
-> >>> While not perfect, it shouldn't matter in practice, is in line with
-> >>> !in_task() handling, and slab interleaving is best-effort either way,
-> >>> unless slab_strict_numa is set.
-> >>>
-> >>
-> >> Should we just blanket ignore mempolicy when spinning is not allowed?
-> >> If another mempolicy gets added later we have moles to whack.
-> > 
-> > Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> >>
-> >> I think then this just becomes a slub.c-only change where we ignore
-> >> mempolicy is spinning isn't allowed and always prefer local.
-> >>
-> >> That also makes the behavior consistent - no-spin = no policy.
-> > 
-> > I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-> > this?
-> 
-> I think it's fine. kmalloc_nolock() are usually bpf allocations from
-> tracepoints/probes that do their own thing not related to the main code
-> and its policies.
+The aging walk no longer takes mmap_lock, and walks each VMA under
+its per-VMA read lock instead.
 
-I don't have a good answer to "should BPF programs follow the task's
-mempolicy or have their own memplicy".
+Update the design doc, which says the walk calls walk_page_range()
+with each mm_struct, and describe the VMA lock handoff. Drop the
+warning in the admin guide that the page table walk can worsen
+mmap_lock contention, which no longer applies.
 
-But I think it's fine. We've never properly supported mempolicy in
-kmalloc_nolock() anyway to avoid deadlock. And at this stage it doesn't
-make much sense to try too hard to enforce mempolicy when we have a
-bigger problem of allocating memory reliably :)
+Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+---
+ Documentation/admin-guide/mm/multigen_lru.rst |  3 +--
+ Documentation/mm/multigen_lru.rst             | 22 +++++++++++++------
+ 2 files changed, 16 insertions(+), 9 deletions(-)
 
+diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
+index 9cb54b4ff5d9..5bab313284ed 100644
+--- a/Documentation/admin-guide/mm/multigen_lru.rst
++++ b/Documentation/admin-guide/mm/multigen_lru.rst
+@@ -37,8 +37,7 @@ Values Components
+ ====== ===============================================================
+ 0x0001 The main switch for the multi-gen LRU.
+ 0x0002 Clearing the accessed bit in leaf page table entries in large
+-       batches, when MMU sets it (e.g., on x86). This behavior can
+-       theoretically worsen lock contention (mmap_lock). If it is
++       batches, when MMU sets it (e.g., on x86). If this feature is
+        disabled, the multi-gen LRU will suffer a minor performance
+        degradation for workloads that contiguously map hot pages,
+        whose accessed bits can be otherwise cleared by fewer larger
+diff --git a/Documentation/mm/multigen_lru.rst b/Documentation/mm/multigen_lru.rst
+index b532ce961371..f7d01ca152fc 100644
+--- a/Documentation/mm/multigen_lru.rst
++++ b/Documentation/mm/multigen_lru.rst
+@@ -118,8 +118,8 @@ generation when it finds them accessed through page tables; the
+ demotion of cold pages happens consequently when it increments
+ ``max_seq``. The aging uses page table walks and rmap walks to find
+ young PTEs. For the former, it iterates ``lruvec_memcg()->mm_list``
+-and calls ``walk_page_range()`` with each ``mm_struct`` on this list
+-to scan PTEs, and after each iteration, it increments ``max_seq``. For
++and walks the page tables of each ``mm_struct`` on this list to scan
++PTEs, and after each iteration, it increments ``max_seq``. For
+ the latter, when the eviction walks the rmap and finds a young PTE,
+ the aging scans the adjacent PTEs. For both, on finding a young PTE,
+ the aging clears the accessed bit and updates the gen counter of the
+@@ -163,11 +163,19 @@ An ``mm_struct`` list is maintained for each memcg, and an
+ ``mm_struct`` follows its owner task to the new memcg when this task
+ is migrated.
+ 
+-A page table walker iterates ``lruvec_memcg()->mm_list`` and calls
+-``walk_page_range()`` with each ``mm_struct`` on this list to scan
+-PTEs. When multiple page table walkers iterate the same list, each of
+-them gets a unique ``mm_struct``, and therefore they can run in
+-parallel.
++A page table walker iterates ``lruvec_memcg()->mm_list`` and walks
++each ``mm_struct`` on this list one VMA at a time, calling
++``walk_page_range_vma()`` on each VMA it locks to scan PTEs. When
++multiple page table walkers iterate the same list, each of them gets a
++unique ``mm_struct``, and therefore they can run in parallel.
++
++A page table walker holds the per-VMA read lock of the VMA it walks,
++not ``mmap_lock``, so a writer to an ``mm_struct`` only waits for the
++walk of the VMA it modifies. It skips a VMA that it cannot lock
++instead of waiting for it, and a later walk ages its pages. Within a
++page table, it hands the VMA lock off to the next VMA in that table:
++it locks the next VMA before it releases the current one, so the
++page table stays valid.
+ 
+ Page table walkers ignore any misplaced pages, e.g., if an
+ ``mm_struct`` was migrated, pages left in the previous memcg will be
 -- 
-Cheers,
-Harry / Hyeonggon
+2.34.1
+
 
