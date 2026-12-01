@@ -1,152 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5FB2606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:13:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9361606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K+LL28t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlNVzbe6
 Received: by kanga.kvack.org (Postfix)
-	id DF2AB6B05BD; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
+	id CBBC66B05BE; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DCA716B05BE; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
+	id C6C916B05BF; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE1456B05BF; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
+	id B83496B05C0; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9C66A6B05BD
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:13:47 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 31B6D1C3A6F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:13:41 +0000 (UTC)
-X-FDA: 85495456242.05.D93CE41
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 4F3A0180011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:13:39 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0K+LL28t;
-	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 9B6976B05BE
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:14:33 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 86CD0120E89
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:31 +0000 (UTC)
+X-FDA: 85495458342.28.3A7B584
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 87E0620009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:29 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dlNVzbe6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796130819;
-	b=PMGMenAgy88KqLvUoDZZ9wmyxN59DRbn0+ImJ7jH455IPFPLT2mn5cjxUhNYi4MzUAJnhs
-	Q6jXRKupBmZHy9f05dFBubQc9oZK+gJTuLdqOIufFdXXg+HNUXUKhDp/sBdPO64v1cm3Zb
-	J/CqemaqarbxEhB+NSU9b4wJcfdW+HQ=
+	t=1796130869;
+	b=lSi5UyUnrjcOYwkX0yP0xoKBcPmeFDjNM0NeCX1nayEaWZf8Tbn5kwcTUNmG3E/3vhzn0q
+	0km7Qo6C7NFPtnv80nwyy4JK2GIIrekY1GZeT5cBmghLTnZr5eWirhZbmWkF71GzIw3SCS
+	/9lxfkL0QU0T8pAqLPtnLp4CyZDM7ms=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796130819;
+	s=arc-20220608; t=1796130869;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
-	b=y6RMYI2IneFxseB1au/5MSMTkqF/IhFIodkn93K+uK5nNVs4ZBDLkJu8aeqmr0Rmuio2V5
-	ajsS3lJGaibGymNw0JDw4wq5oo51XVAhRiLdJE3MHjNISoaxnYQcP6dHheCLDqhEhpSqXB
-	N2F2NFPxSllYm5+zJtcdgDluExuNYEY=
+	bh=38BfFgAyLUVP+xAiZQa9Qe90D6VwH0OFfNEJcsNDU/8=;
+	b=gRWUn95LABfHxw69JQW6p/mmUCghCWhjc/19DREQm95TvSvFOMuSO1KlPOIjnjLQFE7Q1X
+	sTVbr35VACOccrMyG2+vm4jkMebf/zD9E19yPSWVilxfKs7yDviQoGh7tfdIynoRSgOyH7
+	Na2eIkU3RCNJZZrAv6BOMh+3vscbddg=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0K+LL28t;
-	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1713db53aso143725ad.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:13:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796130818; x=1796735618; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
-        b=0K+LL28tMlrPaTcXv3QY3LZgsL/0fCAkqF4Q9x4ldC8NDkyGx8u350fPY9JK3pdPjb
-         1PtLqmW85uS23neODvxNIJc0BOSFV2rcubmbEf7M0JTeKbTZeLc1gGaLwkRR5U3wpmTp
-         TCAeoyinrFerosuNd4D2tJeDUzXHLqrArKW3GGAmyfRIhG2u7HAjxcXeg97f8vVuttkR
-         C7th6n7ahhKxzgBT8OYfoSytps980a4c8cxHoBFKqZjMVE6KuUjbRq20S2b7PDvI39sI
-         G6vo5jJ/3eM6LZZMnjPNcSlVm6x87wruIJiOEW0aB0llfl0CiBg+WITpPONJPMliiaMg
-         cQXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130818; x=1796735618;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
-        b=H4ve6Cn1SHPmvt71uIpl5YogCkNdZrSYmivJz5mOWMeTkwN1qTaKotMYNUymAWcCUv
-         Gg7WrCv9rtDJ0y4ShxsWSYXNFlYEfqgBJYQpaTHeK9HhXhoRlT9iuvd+x8bFlaMSeVT2
-         BLmQU8fNxGn+Qtlk//AyFdRG6Xdmz/8cKgjPJBER35hdma4AYOM1JYY4qwTrMtlcmuui
-         muySstHlGatiu6oUgPYiv70A1Ck3CMC3M7czdCMTRwUtX4Sdf1V0w3mXspzTQd3IR6mn
-         DMiVvUio+yEo/1GEBbcyrjn24HEK27CkYrEzYClGUeq6l685qY58jux8oh8U8v/vLsgW
-         WI5g==
-X-Forwarded-Encrypted: i=1; AL+hErHrudw25q3w9ULjGcICo1ZkopQ0IlG05vJdbN0jALZ3t3Lhh4So2vw9ce5lflCs+oHbYrAwNp6u3w==@kvack.org
-X-Gm-Message-State: APuU4Z8HTMXPvCcmiww05ptfn+z9t33G+3KUy0G9FG6DcSL150MSXpju
-	gS8p71fRnOsPvgNeNvq7aZURlj2mxamj/dHMimCFRQCedTqwi/UAPd2L
-X-Gm-Gg: AZFdTZegfzmw2qWlwSq1uwhhriy1oSWy8+QARRWJhsxnUBqvplH/2UfHD1ZmTOzVPeB
-	mJOXBIl5G6TWNT4E9CYrb46InKlk7pu8Npdd4P9HqVPGB5vRn3F8Zk5ARYwaY7zWIQ277kn5cJq
-	AGCtrmj3HxiuRwbYUrQtYp8pSTyfh4vkP86fLXUmDofXbOauA3RYpV935ZFiGfhWO6hg3FLdK/L
-	wDMepSaBGM5Y06sajkMU/34NdnW6A0WGmdXeH23JuwudtJFdX6/fhFl/Hd9jmxn6JD7bYKIrs23
-	A0WZJqbQ6IWYp0cn5HdoPbHBJ7Mzd8TIMx813BTUmjcdR22EuhHUgln+YFrjPKb+kAUwIsQbwFs
-	p/Ds5IBcS5Jv4mMA/dEQxVLHbG+bCD+dTU96udHwHaiY0gx8zZ0vDnhdbcHEpZLoQwH9JdjaeA3
-	0/CAL7IaRbZ99ncYfVvxlJS82KCiLaW1h9Lm0CqRu+CT453AJo3nBtPndNu9LnPRetEXh6TM8tj
-	DfK7vC7we3Zn+W5wcSuJ4hlmLrwb/qGlxvsq4HlX642827iM6IWOtLsF6Gt48nrhVOUCDTXm75Q
-	ojJsDGczkPwyoop80sFsvoL9A+WuZRzCTSpfwzhQ4mCES+U=
-X-Received: by 2002:a17:902:d2cf:b0:2ef:da10:beaa with SMTP id d9443c01a7336-2f03ef6f937mr567104585ad.1.1796130817686;
-        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
-Received: from localhost.localdomain ([129.126.148.243])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm84313995ad.54.2026.12.01.05.13.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
-From: Chuanhua Han <hanchuanhua802@gmail.com>
-X-Google-Original-From: Chuanhua Han <hanchuanhua@xiaomi.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	Michal Hocko <mhocko@kernel.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Yu Zhao <yuzhao@google.com>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	Chuanhua Han <hanchuanhua802@gmail.com>,
-	Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: [RFC PATCH 5/5] mm/mglru: update the docs for the per-VMA lock walk
-Date: Tue,  1 Dec 2026 21:11:35 +0800
-Message-Id: <20261201131135.2914944-6-hanchuanhua@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
-References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dlNVzbe6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CC1BD45139
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82A6E1F00933
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:14:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130868;
+	bh=38BfFgAyLUVP+xAiZQa9Qe90D6VwH0OFfNEJcsNDU/8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=dlNVzbe67H/ZmfyvVczBrGERCUl206mG2HJ5RzB1Y+fm53HOjM6aw1Qy/hVpspGmU
+	 a6kZLMquQpAJMDrajRiXyZFrFULYOSHeVZzTXIwdMdb1Dl0isSKbijde8XBEwiv1zP
+	 mwu0sn8QdupZKcBV1kKzfov+VFOKn7CGxHIDKp6AYOPCfX7oS9uYv8ZvXtagRPi/ko
+	 LvexX1wV+JOPis9hR5+1QRlRVXSWFzUPnpBixztK8zzk6CotLeQh7Qx2TpDHV36Fca
+	 z1lzbx3jfJkVjYdr1/JP3k638AcZAsgt01q+JYIa+o8LXromchmGsjGIC7OltsMU/B
+	 wo6+GzCrxE/4w==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51a14bd405so862404866b.2
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:14:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHo5ErhvlXS1TG49k8R2ROERRAB5hVKmEdQsYNJ6lmPOh/VIUN60Rvu564uQub3GvgXfCO/TLQlQw==@kvack.org
+X-Gm-Message-State: APuU4Z/DQje9Mn+Jqx8jLnn2v7IfEFaxE21DIDHBSY0xESJmw5Ejdd5W
+	GlxVm2EFxaSppsNNCJYpkxTl5piHoarJZSsk+PQzVOSto9HnDyv6H30yzSYK5xnbcEkT2CMhMpm
+	bOCmvHbwgA2gCwhLh3BRogYmgTGTBk9E=
+X-Received: by 2002:a17:907:c07:b0:c50:c04d:cbb3 with SMTP id
+ a640c23a62f3a-c516adc890cmr2415728166b.0.1796130867342; Tue, 01 Dec 2026
+ 05:14:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 4F3A0180011
-X-Stat-Signature: qouwue1pcmm9pa1hrhzosrjb5fb9ondy
-X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+References: <CAKEwX=OUt4=wqDLiPvYuiTnkpuZYnszkuNQScNR93hHhVPRRGA@mail.gmail.com>
+ <CAO9r8zMMGem-LTJQseT5xSSBjfr3UX2gzG_ftpw6+KF8m9v5yw@mail.gmail.com>
+ <CAO9r8zOY1E7gCYnJZAfKvyHcbj8e2WVuXMqsaPGPsKR4-9itsg@mail.gmail.com>
+ <18e53459a8013078.3137322e32332e3235332e313736.12c7b6.0000sendgmr@google.com>
+ <avVVRYkIAQnLC_Yu@google.com> <18e8fb5c1c4d127f.3137322e32332e3235332e313736.289d37.0000sendgmr@google.com>
+ <CAO9r8zOtL4t5pwQOE=SAWeg=k2TkhtNXgV6CJJGNTwuTebKpBQ@mail.gmail.com>
+ <18e8fc17375582a2.3137322e32332e3235332e313736.2a6db6.0000sendgmr@google.com>
+ <av0L2-OtxcWpQ09m@google.com> <18e9058097a70f62.3137322e32332e3235332e313736.3e9981.0000sendgmr@google.com>
+ <aw5X4jq174p6GMti@google.com>
+In-Reply-To: <aw5X4jq174p6GMti@google.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 05:14:12 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pambJzj9DwVr1qLkccJSmJ3kV19_8nSOnak31H9I7ccWB11o1Z8brLGq8
+Message-ID: <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm: zsmalloc: make shrinker compaction budget-aware
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Chris Wiseman <chriswiseman@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Brian Geffon <bgeffon@google.com>, 
+	Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 87E0620009
+X-Stat-Signature: sijajanyup17wcne7ab4syx5ryhor8uf
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796130819-502991
-X-HE-Meta: U2FsdGVkX18trldAOq9scOLFP7onZbXkrCl9MlJD6LamUer7fgBa0qjJrX8GX1JDKeER6sFXJ0N4nzdFliT/8jRvO3OSVurVkwWgJUFgneUOd4LNGlJL9CEuo4vLj3f3AC0si40GdAGfwo0Yne6zI9yTak1HbsmNbkupNU4oB0r0reY9hovMSHgocKyXiNqA+LRX5qel9uunznHV8AO0XxSVlN6oNe9gSVQ/iFIx3CKV50CtaL6su8S5in97QnL6GkzASAAKneZFhN5+yWUa1hvrRznlWZFuYlsu9B3JAz/Fp+yYqnpL1Bi+LZ/tTQ4FXwb2Z1/rrfF0Uen1EWmseeVgMDe9XAv4jLA8caaHk+ipwt24g8zPE7Sh7W0iP+U3WFLqeigL6RgwC0GxUCEpcUGTbWvT2uyevFxPrr14iMH7cAaVwD5lZeT5y+KcZA8OYNe18iOOcgFuW9MpAUjBe9HzQje1WcyZAeOVDNVLSAXHMnuZl9gUMpQIbBi7lMPw9WptVMVDKXui/QzCFbzfbqhj2GV0qUDxpJyvY5r/ahaAcEMnQiPxqLM3W9cX+X3zmOLVDpR41d1G4mYuapbNtoCnnda2Qs6cWVLMQkY7tfw2M8YMfyEfQNf4F1flIl5vnWcZU89v+wsd13XWW16vT/5xEdHF9+rHR0mSy7Q3yZ8Gib75g/77d9ZiwdbP69Bb8IREhbzXXKYTp2SHbWOHYkbKFDKg59HklALs74cHQ61z5A4raC9XlZbux+lL2V8U8co0I6Mx+bC2PuDEycmcZYwjMMqXWAP2/OqCBewIl4hH2xN9lZrz6oS/tBUnpLLFYL54EUR2c24jVueXjbdHJ1QpVlBMCOvA+wNkncslZ7bZ/TRMi22M+OClmZIgdRnoAvYPWu5jrKNhFQfzgY/4sPxTzg86ffmDg1TlLhSe0j87YCrWAIHsVmzS9BKNz+lN3Nosy0UUC3PUO6LqAn0
- ZySLcXij
- hCLMsXWioEnvQqJEzTWyqkhdrCTHFNE5znPR15hMePMENuJYeWcJMDg6bN9pcHoCeyrblvl8PLcAab7BH1YFp7sdpU/RbYXdkB9np/HF+lXxDP+1S2DPe2WpgJXS5SRgzZ8tCHx+3/jiTdjYRvyMmO8cVJ3xOOnX3lLPJwq6cs5ACR9JkgoxKkRzf5A8TsGbYsL1BptKGEYv9MWFiYTaCf5CJ+M7HGVdCjvAEEl4UIkw5Vo7chzqHiNboU0xcOi7vzPErMSXtKOkbzU8xsW4vKDxUOJJ3nx11tD1v0N6RSz0Pc5CEXQ3QkXcyEsSDj6+TuUln3QOZ2yFEcu3s2rSJkS55NUhRCLikD+6WplkynDkmCOiAp/qPhiFrV9hSaPvovvDiXwkgVB13S4xGIFeoIBO3oEn2Uc4qdlLB0cBRrfqW+FLrdDCzvMkTXhsShPRvX9yE/bexUgBxCsMgSBlTEHIqzf8wvED/rQsASf+D8hI51qnGD1veO6XnaUp6um1SpdQmL/vNmJ3s2i3n4l1qoSIL/6U4liiSEKUi69RxM3eMHqdXwUWEpOCHimaF48l4+ADQQS35Al0S0ylL12/KEmE8OOEsxOgTOXFPFdbYmlhdoIDkPA5LRdIyAw==
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796130869-80851
+X-HE-Meta: U2FsdGVkX19I6ji/C1tDCLIj/Ng2nUgiS2/TdiqKDfJTzTXOrvhbYqQwzPDdtBSIKUF6riAxJcqlwyrlmLiqnGFb/t7gSEV7Yt7W5kH6MwkedcBhL/qOVUbn0NCBvBrWWPD+NzWWq/M9lIpZ6CaQpR575OE/m/pSufAO4DpLEqjzKz94zyLwflklHl2rELN6lro/8CxWHh1kmRgBlWDIXG6yeScrC78BhmDr11Ut5hbQJYytuCV3H1VWJ+SGO+bW5GRo55s74srDkzvcG76UviILZrbO156TwTTmrVYfOE5kYpW8U3BnqCOtcf7PlqLdnWKxmT0z/ojY5C3+PsInySG16PCR06BUfe52xKlBXNrSTnrnCd3bi48nhUuLjRI3/acHDAy5vgNhq75aTnOtdqEwkyHlrwsgNVWmb/HOmYAuo3jZlKtQRAsLmNiQxeXpML9hVCrI5pgHcroe+bZFIcu+3GNsC9nZeOwIJ+huiFCxHmAfHGtp1/quUeyrvsIfiqIaIqsYwBWwST+vXP7PhZarxPRb1IQZm4cFZFCSLACDH8anQdWN+T20PVuKYQ+t63DQdUs3lneVxsVQN18y8UxD2I+s5cgPEvIqhVaPKfUZojsmXHcaobctHtS7BEpIvIwKAdaM0pOWK9wYc/4aXBowmH70+wNBHP3k1LORWEjfpd1YQPZYTVwoooFG7nmz9iWYjU8y7OowrS+DMdAdRPNbCe6nO3tWZ+LCn8t5pvDBIyB9hpHMelOBZPo1gNWQov4riJDmxcpmvm2P6Scn4wtFpChfWzPGnOjQvfhhQWbAlcmE7OGvzwHCfHoAau2dSlYGMg/9maTqHwPn4+6lrMTsfNxu6W5nd9+zzVmwmXdB+WJTbP53CJsdVYC+Wv8BCMQpouEuzYz8E2iNmyzhBq5HDVBzoB5T1uO3iGF9aXHZWHiT940Pzf9Y/IRb6iMO62SmYSAER1xYSZwqwnm
+ /9zX0WMs
+ LqDcGWw/4KhcKrDVqui8vua2SgXfqDGcxaWslUQF5xxWQf6dc1CJc7t125ujGMnjLBdfH8wNcQFpseRuKb90aB6Emzj8aOESRUOms8FYH6jPKMCCcf7XA/IgFkUyQmYZNTMKo1edhzid+QN2jhj6nzU7S5JH15oQFweNhJ0KV2LlcSIwdUwlqowmaKV31mUMz4bkVTeJ96qvjCpxiG8KCXNN5tIJbyjdkgo5MKYSa+FbNkuGc4yf8ZJitFTqEYJ4Luu8L7OxJeDL+X1uw55fpVubOIpsqv3Eb66tS7sJh+bZ42jBM4MfG/0FMk1JjcXYIcCi4n7suiAoB5Thv+ayCFiH31HlDcL3aKDccwqb1efJPHikLGxK/8Ca2Vsg5dnsCU2bahmnU726A/pUXvgQHEPZgDZiC+OCY5s0q9n+ZvkYIPbC3vwrmWnxxnYdrXYJn2YSzqCJHzvSEHHJyiqs0bJ/uzArJQqkb5XJOqWSZI2uixjxy6+PfVg4xu5QMi5C48LjBTPAlTSc3FZV5r2QPBcp0AvjpCWKLK0CJxjx6IK3SI6ZcCNsHnxRxgcIVQ8YMflgOeyy+XhloR9sFlYqHKj1zW4q70k53GONbGSFjgCR3p6w=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,75 +117,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The aging walk no longer takes mmap_lock, and walks each VMA under
-its per-VMA read lock instead.
+On Mon, Nov 30, 2026 at 9:17=E2=80=AFPM Sergey Senozhatsky
+<senozhatsky@chromium.org> wrote:
+>
+> On (26/11/18 03:19), Chris Wiseman wrote:
+> > On Wed, Nov 18, 2026 at 11:25 AM Sergey Senozhatsky <senozhatsky@chromi=
+um.org> wrote:
+> > > On (26/11/18 00:27), Chris Wiseman wrote:
+> > > > Nhat / Johannes / Sergey - good with a 2-patch series that just rem=
+oves
+> > > > the zsmalloc shrinker and adds the unlocked zs_can_compact() pre-ch=
+eck
+> > > > for manual zram compaction?
+> > >
+> > > If there is no shrinker now then does unlocked zs_can_compact() matte=
+r
+> > > that much?  I assume zs_can_compact() is now called only from externa=
+l
+> > > code, so it's not expected to be executed nearly as often as before, =
+or
+> > > is there some other reason to make it unlocked?
+> >
+> > Ha, fair enough - started this whole thread trying to shave 70 us off
+> > the shrinker and somehow talked ourselves into deleting the whole thing=
+.
+> > Definitely not worth adding lockless reads just for the occasional
+> > manual zram compact.
+> >
+> > Happy to drop the pre-check and just send a single patch removing the
+> > zsmalloc shrinker once Nhat and Johannes are good with it.
+>
+> Nhat, Yosry, are you fine with zsmalloc shrinker removal?
+> If so, let's land it.
 
-Update the design doc, which says the walk calls walk_page_range()
-with each mm_struct, and describe the VMA lock handoff. Drop the
-warning in the admin guide that the page table walk can worsen
-mmap_lock contention, which no longer applies.
-
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
----
- Documentation/admin-guide/mm/multigen_lru.rst |  3 +--
- Documentation/mm/multigen_lru.rst             | 22 +++++++++++++------
- 2 files changed, 16 insertions(+), 9 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index 9cb54b4ff5d9..5bab313284ed 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -37,8 +37,7 @@ Values Components
- ====== ===============================================================
- 0x0001 The main switch for the multi-gen LRU.
- 0x0002 Clearing the accessed bit in leaf page table entries in large
--       batches, when MMU sets it (e.g., on x86). This behavior can
--       theoretically worsen lock contention (mmap_lock). If it is
-+       batches, when MMU sets it (e.g., on x86). If this feature is
-        disabled, the multi-gen LRU will suffer a minor performance
-        degradation for workloads that contiguously map hot pages,
-        whose accessed bits can be otherwise cleared by fewer larger
-diff --git a/Documentation/mm/multigen_lru.rst b/Documentation/mm/multigen_lru.rst
-index b532ce961371..f7d01ca152fc 100644
---- a/Documentation/mm/multigen_lru.rst
-+++ b/Documentation/mm/multigen_lru.rst
-@@ -118,8 +118,8 @@ generation when it finds them accessed through page tables; the
- demotion of cold pages happens consequently when it increments
- ``max_seq``. The aging uses page table walks and rmap walks to find
- young PTEs. For the former, it iterates ``lruvec_memcg()->mm_list``
--and calls ``walk_page_range()`` with each ``mm_struct`` on this list
--to scan PTEs, and after each iteration, it increments ``max_seq``. For
-+and walks the page tables of each ``mm_struct`` on this list to scan
-+PTEs, and after each iteration, it increments ``max_seq``. For
- the latter, when the eviction walks the rmap and finds a young PTE,
- the aging scans the adjacent PTEs. For both, on finding a young PTE,
- the aging clears the accessed bit and updates the gen counter of the
-@@ -163,11 +163,19 @@ An ``mm_struct`` list is maintained for each memcg, and an
- ``mm_struct`` follows its owner task to the new memcg when this task
- is migrated.
- 
--A page table walker iterates ``lruvec_memcg()->mm_list`` and calls
--``walk_page_range()`` with each ``mm_struct`` on this list to scan
--PTEs. When multiple page table walkers iterate the same list, each of
--them gets a unique ``mm_struct``, and therefore they can run in
--parallel.
-+A page table walker iterates ``lruvec_memcg()->mm_list`` and walks
-+each ``mm_struct`` on this list one VMA at a time, calling
-+``walk_page_range_vma()`` on each VMA it locks to scan PTEs. When
-+multiple page table walkers iterate the same list, each of them gets a
-+unique ``mm_struct``, and therefore they can run in parallel.
-+
-+A page table walker holds the per-VMA read lock of the VMA it walks,
-+not ``mmap_lock``, so a writer to an ``mm_struct`` only waits for the
-+walk of the VMA it modifies. It skips a VMA that it cannot lock
-+instead of waiting for it, and a later walk ages its pages. Within a
-+page table, it hands the VMA lock off to the next VMA in that table:
-+it locks the next VMA before it releases the current one, so the
-+page table stays valid.
- 
- Page table walkers ignore any misplaced pages, e.g., if an
- ``mm_struct`` was migrated, pages left in the previous memcg will be
--- 
-2.34.1
-
+Chris's data shows that the shrinker doesn't help save memory because
+zswap tends to fill the freed slots anyway, and it actually hurts page
+fault latency. So yes, I am fine with removing it.
 
