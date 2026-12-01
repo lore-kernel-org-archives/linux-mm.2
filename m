@@ -1,77 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42332606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C2CB606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YwmOPny3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiifHmG9
 Received: by kanga.kvack.org (Postfix)
-	id 8947F6B05C3; Tue,  1 Dec 2026 09:19:30 -0500 (EST)
+	id 9F3616B05C4; Tue,  1 Dec 2026 09:19:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 86BC66B05C4; Tue,  1 Dec 2026 09:19:30 -0500 (EST)
+	id 9A45A6B05C5; Tue,  1 Dec 2026 09:19:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 781396B05C5; Tue,  1 Dec 2026 09:19:30 -0500 (EST)
+	id 8937F6B05C6; Tue,  1 Dec 2026 09:19:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D67A6B05C3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:19:30 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C8F511A0DBA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:29 +0000 (UTC)
-X-FDA: 85495622058.15.EA4AE7D
+	by kanga.kvack.org (Postfix) with ESMTP id 0EF9A6B05C4
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:19:34 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7833A409F9
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:33 +0000 (UTC)
+X-FDA: 85495622226.10.EFAF2F7
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 79B1C40019
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:27 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=YwmOPny3;
-	spf=pass (imf17.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com;
+	by imf08.hostedemail.com (Postfix) with ESMTP id 4BEC316001B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:31 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=GiifHmG9;
+	spf=pass (imf08.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com;
 	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796134768;
-	b=24wom6hYEs/I/2y5bCQ5Y7e8o/HgHJ3Rvj2Q06HUEyQrR02yct576f6RSlMrGV2Lf72zIP
-	0b9F0ookOVrkVuMedYUS+UF+lb0DX1aSaQMhUf4fqIhbpj73tHDH3tVXE5qs5uMYUlNZEB
-	cK58XI7Aw0qz0zIiU8NRijNnLTLrL+Y=
+	t=1796134771;
+	b=E3dGy6EJvcPwbS2z1ctcQLZtq8cEQoGpl962qDNYa67aYyNaOmp5IRmlSRFc09ZvwAhqg0
+	Ukc6+QfOfZBQpLE1Ykr4zZs2x+tnWiq+AGYOLeIBul48s3tHD3i9X72RYjqf07MTlSK8Cw
+	XlMAlFmdFwbTEhSsKgWTajrq54+ib5E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796134768;
+	s=arc-20220608; t=1796134771;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7TmTME/Yr6PtnNMnt+fWKtYWn7jGGBzuPU8w0bG9wBI=;
-	b=z0kdXr6XcxdvdiECB0VwvAFE/inAcUEiEag4xc2NGZRNSH5+u4xdatC2yEDk8Mq/4JWjYS
-	YV2W/tNQAs70k5SrNNJfU+hggxaokJktnShpY3Pi1AQ9MUlWLqkALVeVUb+Pg9dR6ae2SB
-	zDJh1M0OWmparuPH5xPhaG/oXQMVe08=
+	bh=or2Zi54xW9aYwItCvkbxLcOE6cdIiBgVCumTQWS3XgU=;
+	b=aPXpZsOQfo2My5QvS5eLkht42Q9gA0XXd8nSWTjCkZRsKyA8F3VJX/tayENCdTnCnNou/O
+	j5TwRUMOkPMfN0tyl2LE9N2laTrDMNov8u3VTdDsGc/kGm+/24StEFKpV6vYz+Ewa64mu/
+	A711727+RfLaifdt3ajYJKjVFwSqsGA=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=YwmOPny3;
-	spf=pass (imf17.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com;
+	imf08.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=GiifHmG9;
+	spf=pass (imf08.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com;
 	dmarc=pass (policy=none) header.from=intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796134768; x=1827670768;
+  t=1796134772; x=1827670772;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=7TmTME/Yr6PtnNMnt+fWKtYWn7jGGBzuPU8w0bG9wBI=;
-  b=YwmOPny3MlC7nuMhehevx8BfaPzjcHv9lwYMIyek8gdCqRUIM1vHtTnx
-   ajX7v4FUScmmDiSpLvtpAJwMJfUHYk0YqBuDSwQovIQnKJ59XJnLa0vFR
-   9LoILdReyhyyhVVD3XV50xWGCRjymes1WKJgRdXwVZCNzVUfJVlPFRKw5
-   UcQ01bSvfvGI9r1YJjJkzJxK5+cgYXJ7rp8G5InIM9QSWYkZNPXEZHw9X
-   VBMQ5mY8HffbM5QkVGkCggfV/kCbGUZotWM2AsF+qs8pD9LGJoCAI5Y2P
-   c9TvqXlOQxMzElaAM0kVd53qHTxkSh8mqzccQwoAe6yxMjEYxVW1IJE9l
+  bh=or2Zi54xW9aYwItCvkbxLcOE6cdIiBgVCumTQWS3XgU=;
+  b=GiifHmG9NV2lXSQXCZL/gMR9ZWRgTzVToVB0XC6X2yJBpPJ22GIFBp+O
+   fOtjXjTxULcwgRdzT4tJIgbROLvjkRMm1l4Hzcw1eFstY80v6cEUVpo37
+   SZ3p29AIU7C5aK1J9UQvd/kQTpILItUzXuMrqIplqz8w713jfuLa/ZGDH
+   p1kAJ8WvPWKRYKxb72vY3YbYviB2kdckVtuZWcpzkgJcEk1iQ1PZ2uR6s
+   vxG8zEUbDle5cjNnBErhlGO9bmOTVDVBdD+f8KB+gyTKcwwe0jN3MZAG5
+   3Fcl8ELeKwty1X0RxD86YUFrY5As28fifTUAxlugBKEvAEqqa2HKU6e4i
    A==;
-X-CSE-ConnectionGUID: 3JZWbzXlRMCiY4wjkyFC1g==
-X-CSE-MsgGUID: +EihzTkRQpqKrY5Hd5Mgsw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019301"
+X-CSE-ConnectionGUID: sAlvLrA+R8uHPR9wk7mCgQ==
+X-CSE-MsgGUID: kjcv6SSLS8GiTdJ/WzzmwA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019336"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5019301"
+   d="scan'208";a="5019336"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:19:24 -0800
-X-CSE-ConnectionGUID: 1Kw56iNqS3y2xML7A1ABDw==
-X-CSE-MsgGUID: A3vempVWSHugL60R+idvMA==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:19:27 -0800
+X-CSE-ConnectionGUID: 6nllzXUPTkWl7s72wjqtbg==
+X-CSE-MsgGUID: oZNxkylrRCyyOxr+LIZFsg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13380745"
+   d="scan'208";a="13380777"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa005.fm.intel.com with ESMTP; 01 Dec 2026 06:19:22 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 01 Dec 2026 06:19:24 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
 To: Shivank Garg <shivankg@amd.com>,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
@@ -126,27 +126,27 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Frank Li <Frank.Li@kernel.org>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Daniel Byrne <daniel1.byrne@intel.com>
-Subject: [RFC PATCH 07/10] mm/migrate: no filesystem reclaim under the batch's folio locks
-Date: Tue,  1 Dec 2026 06:12:56 -0800
-Message-ID: <20261201141259.2124188-8-daniel1.byrne@intel.com>
+Subject: [RFC PATCH 09/10] dmaengine: add DMA_PREP_CACHE_CONTROL
+Date: Tue,  1 Dec 2026 06:12:58 -0800
+Message-ID: <20261201141259.2124188-10-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201141259.2124188-1-daniel1.byrne@intel.com>
 References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 4BEC316001B
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 79B1C40019
+X-Stat-Signature: x6szh15rf7rcqdwaer97d9grg4dhikzw
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ronfnzfeu13di7yeuqz3im7zsq6bwzna
-X-HE-Tag: 1796134767-477188
-X-HE-Meta: U2FsdGVkX19kLemjHNZFAHR/l8FAxWZf/BWK4XcufS6uOCwhVcCiP/p6GQ8VsNNqTBpbDFUh5EeoLrKsTJV9y5xRQxOhl8GMpA8gZ/wl8iPcjd2W6is/UDL80nMeYs+24iBERKtDe8WBl4CJlCY16BMaqaUtP97CCSd/UEwoMOe+cYiERUSYfnitgX8A8xh5A9b4E71QrTI7Xy3qn/Yvsq7DLobl7l3GtYDJgRc/jvL8EklHRSYkpKZ28wgT3/toaNkGXLQuBdAMel70fAMx184ny/DLLwWOZvp/2NBWMbCCuyde1LQvv6fuH5pVsaFPFr4GWzs2kV1sMPQXA+5KMoL2hjX+UXltG5O2dMJq8GpubNJNPZDMLjeNhHYHg0Bquk51++P3WB/uR9d1cCnAxV43UkylQ98OUKkzzGWzqOkrZyAMCs+iatoUinw1NT9uXnFwYrKXHckiNELddIMo+BNddE81Zrz2T0qSICw+Ytzyy5m3lOsMkoMWnXRiL77p+JHtqiZETgQ3z8OytM6Xqqp2IQ5ozygvyqSzp1sUZKsNw2IYHx5upK1XZrY/Xg1jXQInzRsbSmRjqAyCjvc0+m5z+6klfRGEwqh+GT/wgr/UU12meQDqIjPhtBMNL113k9Elcrmr5uY3sgkNvyDDh2QnQpJ6DIfqsFD1CotlV7kCDwyPHHAvLnZVrlHQ33e2H7ZcTgg2oxeuDGM1YkfaxF+NKgFqcJJUjyEsm4tigaMOXYhmk43en+zrWuyPWkrXEK5QJmt9TVOCQMe1VxtphL6yTY5lOcfiyEKWemq4GEwR9sfbwpZpVbV7bizxxMr5JdLkY/HfyVxqaXavowA/OXqeDLaBSNSJJGmNpHxkaw735TyBqiksMFU23ha0QBf+XRUQeyt3OREiDg7NhQtkPLyeAtK9Avhb7KBMsQW3P/LYmFO3eUUdQ3NdTWH5m26CgU64GA9+IFYaINLFFn4
- LIRF5xeb
- VXxGFoO50Kp9MkCQ4TfnFFOJKbRqwHG4e/Cag6hkuX0hRzTf9ahyYqGpvF27ptvv0OgFXJtX3ix6w3uupJadec/2PrZj+IZpX5LCloXHNdftjtoxd3E4ovNqIlinRCcSLu8cxm96exhwswIQhluDX59tlmO7+LVwmfasdka2zMMnVF2psrYgEQAPg3DE0Ln2uOXw+Oy0bZEH6FKANIizUXedMVVxbap19OwG6HWZwC+7E18fQKvTIby2Zn7DenNVg07aYabELJ0+cTq5VLpUWmq7RvpA9w26+VKL+rj8BM6j8cxhaI+EMqGvfNftSzAXtU/BI8znFVQ5cP+0ATUzsrBw1Kkf05xdAbAs3sXUQwGTzjMCkuDPyyk9R3jFTvVXT2MgRzVgdS0LIa4hZ94Bn9JpY6SXIdyJGKyKRNNgJW4RysqLtNQ5kjoqoSuzR4cLjFrElAKa5EqRyal1HNcsyy13o+Mfx3yBRLUYIo35UzSTwDrEEfHyzEU9cvOoOrZRV0uVe
+X-HE-Tag: 1796134771-162100
+X-HE-Meta: U2FsdGVkX1/NV6zTAEoRzaltjXMEml8n+S4ZrXh1JFj9UozNwPwPFW1F6Vg+dU1/OLj3+KKNV2KsoxYOJrJQawZOXXboOuij1kKU2FXP6/762hCZkFiaDCd52jIPoxPPwThAlZ7qFgjO310JPC9hqaRXAkdm9h2dJYgKinNxtPh0lbUJakMNkQh1zt9Ay8RYjgaHZBvQkB6Xu8b9e4fIeRWUwHv/qv7eOCGhQhPMf6gQM480MSmVC4MrSr9ffhE8zfG7PCUiKQwINQ/lgkZBg75BvZQyEbfaQsMvuec+OA7NiA3YP6uKXTcE/CQUnaGNXthcIW27nChtWMmf/LphdCtHBRXypuSLoj1GwZxyx09xfxjy/w9II8lQrVnaLYy+u3KQfeBxu8YE0+/nCjgnGiNUwNXkn1OXtUR17jMCD7z1oMUy7+J9egCwB687yioEj9sLJ9JuIV19YNnhRMnyHWMKt/ddiQ9b2CJkJwc15VbXnjp/f2yruRusZeJSjXi9AEaFnKi6PiqgZ88cL/AzpjCR+hqZrIWcwqOrCT0irua4972zmcc4Ve2voIYjJV1NgTXLT45idDwJdXDTqwTrfqrAE1Y/8af7akYbLnAJOtadwLeE3UFpLOei7wnbhxezS/QgLgETn1Z+UysCJbaj0uk7Uc2u9pf0EIJlr04Ro4BcGcjbZcC14m5uECu3PL95IZADLc274U12HqpGIMzDJgf7pLxIeR12nzPrYrdGjHV+/cYuy2TAJL9DK7HOLwAcFgF9VdXeyP0NfZBWdm5DGRMbo31nihPYkE7vD5MWLtO4w7+zRaViZ12YrIWRel6VPI1udEHmpLI2w5M4+lT5y0BIFGASHTtWJqTZX/VKW29N7ZnE45rfChbpZA+ezpvm/a0MECqjBFQ+M0YC3zrIA88EfYtBV33FNNBx7U4DitOkoUBu6uSdEcIN9ck0oc+pMnexgcxRHv1HPIsQIM0
+ tAnVe0NJ
+ Aa42TqX65fYv0OkD+8nog6O6NB7+4iq+GSL/zXlmPaGBc5PDc6oZ17haTzNbe/nFQ7wd9b/+hr7Mf+pGriMgkdLCrfpW+3P/INw8OejcynCZCAMbnr0MH+w5pUV9x4z/tz9K5ZJ/YYNidvpB2Kh0eesvKtZc1iDjLotzmYgTpMLAU7Dq4fUyquVpROvA86do6aR1yQb+dPcHp3xBHnQRoTPrlEWH4fN6GbtN8eEJRzXT9zsKSwGns5F+1te1p5P4lj+l1RUXn6kJgl0ITbWggXzlkmdM69Uk+Vw9IiOrfme7Ag6+1pKMQHkcRgsEK63mf0q6OpRVudgMOtqVvc0UwvQCDwjj4zJI1Lr4QdcMgG7G4M1CQPAoa308HpFZGkqHNqbB4hdNW3PqRQxx3H/ugvbcqlRw7mq/VBt7x6YUuCCHL/Pc/rrM5JzWJFZeFGAwjpbaOt9tWHdZb1bLKRM7WOT9quoaQPMY8kIMhQUWR1sxzAhQKKlszSScpzQ570ncojoIGCJTZOnvcIVI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,55 +155,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-migrate_offload_batch_copy() calls the provider with the folios of the
-batch locked. A provider may allocate there. An allocation that enters
-filesystem reclaim can prune an inode whose truncate then waits for one
-of those folios, and the migration waits for the allocation.
+Let clients request the provider's cache-control hint per descriptor.
+On DSA, IDXD_OP_FLAG_CC steers the copied data toward the LLC on
+write. This helps a consumer that reads the data immediately and
+hurts one that does not. Since the right setting is workload
+dependent, we expose it as a prep flag instead of hard-coding it in
+the driver.
 
-Call the provider in a memalloc_nofs_save() scope.
-
-This is a fix to "mm/migrate: add copy offload registration
-infrastructure" and is meant to be folded into it.
+The flag is advisory, and no provider acts on it yet. The idxd side,
+which maps it to IDXD_OP_FLAG_CC on MEMMOVE descriptors, needs idxd
+changes that are not posted yet.
 
 Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 ---
-A fix to patch 3. For folding into v7.
+No provider acts on the flag in this series.
 
- mm/migrate_copy_offload.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ include/linux/dmaengine.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/migrate_copy_offload.c b/mm/migrate_copy_offload.c
-index 335db8e80556..3d0784a8f047 100644
---- a/mm/migrate_copy_offload.c
-+++ b/mm/migrate_copy_offload.c
-@@ -6,6 +6,7 @@
- #include <linux/migrate_copy_offload.h>
- #include <linux/mm.h>
- #include <linux/module.h>
-+#include <linux/sched/mm.h>
- #include <linux/slab.h>
- #include <linux/srcu.h>
- #include <linux/static_call.h>
-@@ -121,11 +122,19 @@ EXPORT_SYMBOL_GPL(migrate_offload_reason_mask_format);
- int migrate_offload_batch_copy(struct list_head *dst_batch,
- 		struct list_head *src_batch, unsigned int nr_batch)
- {
-+	unsigned int nofs;
- 	int idx, rc;
+diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
+index 5df4bfc000a6..0b9235bd493a 100644
+--- a/include/linux/dmaengine.h
++++ b/include/linux/dmaengine.h
+@@ -201,6 +201,9 @@ struct dma_vec {
+  *  transaction is marked with DMA_PREP_REPEAT will cause the new transaction
+  *  to never be processed and stay in the issued queue forever. The flag is
+  *  ignored if the previous transaction is not a repeated transaction.
++ * @DMA_PREP_CACHE_CONTROL: tell the driver to direct destination writes into
++ *  cache (cache-allocating) rather than bypassing it. The flag is advisory
++ *  and drivers that cannot honour it will ignore it.
+  */
+ enum dma_ctrl_flags {
+ 	DMA_PREP_INTERRUPT = (1 << 0),
+@@ -213,6 +216,7 @@ enum dma_ctrl_flags {
+ 	DMA_PREP_CMD = (1 << 7),
+ 	DMA_PREP_REPEAT = (1 << 8),
+ 	DMA_PREP_LOAD_EOT = (1 << 9),
++	DMA_PREP_CACHE_CONTROL = (1 << 10),
+ };
  
-+	/*
-+	 * The batch's folios are locked. An allocation of the provider's
-+	 * that reclaims could prune an inode whose truncate then waits for
-+	 * one of them: no filesystem reclaim from here.
-+	 */
-+	nofs = memalloc_nofs_save();
- 	idx = srcu_read_lock(&migrate_offload_srcu);
- 	rc = static_call(migrate_offload_batch_copy_fn)(dst_batch, src_batch, nr_batch);
- 	srcu_read_unlock(&migrate_offload_srcu, idx);
-+	memalloc_nofs_restore(nofs);
- 	return rc;
- }
- 
+ /**
 -- 
 2.43.0
 
