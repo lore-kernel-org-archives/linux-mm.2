@@ -1,92 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 148FF606A689
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:36:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TV6KGYix
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76C5F606A33E
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:41:35 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 39F5A6B00EF; Tue,  1 Dec 2026 08:36:10 -0500 (EST)
+	id 559016B05B1; Tue,  1 Dec 2026 08:41:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 34FB36B05B3; Tue,  1 Dec 2026 08:36:10 -0500 (EST)
+	id 50A006B05B2; Tue,  1 Dec 2026 08:41:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2666A6B05B4; Tue,  1 Dec 2026 08:36:10 -0500 (EST)
+	id 41FE06B05B4; Tue,  1 Dec 2026 08:41:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id F41786B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:36:09 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7C5B240E92
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:36:09 +0000 (UTC)
-X-FDA: 85495512858.30.A29AC51
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf05.hostedemail.com (Postfix) with ESMTP id CF730100009
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:36:07 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TV6KGYix;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id CF16F6B05B1
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:41:33 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 67324120E98
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:41:33 +0000 (UTC)
+X-FDA: 85495526466.20.F976553
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 61D7AA0012
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:41:28 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=hygon.cn;
+	spf=pass (imf15.hostedemail.com: domain of wujianyong@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=wujianyong@hygon.cn
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796132167;
-	b=darYyLZ9/68wzTZIG72tZrylQkdNwwnzIy5WoAhLzSAmND/udPGtLL0HH35k/l5gQB3oYs
-	Lt3uOS/cCRvAfUi9uxMCwdeInSDHt0XiJIKTJOCu5N7DVrtfj7VoA/oK/HZe3Efx65SsXL
-	DVHncg8cJnfAV1xm3D+5FKHP2zkXVnY=
+	t=1796132491;
+	b=WFChaofnmhm0HiF71emp+/adWQgGhlas46DRCaZYVXMELhktUZ8TnWdQlW9ECEUFw7SKEG
+	REoQk54nWdUhgj+qn1YJ2Sec0AiKBLh7gLdsfzGfxvbxSHKQBUC+8aCAOmoKuO+wiaY5tH
+	d2mEZacFBXPQxY4qJlQLWzMWT7FrHWw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796132167;
+	s=arc-20220608; t=1796132491;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rQfR7vpC9pV4yOhF9yGvTDzX6J78SuIeCTcDBof+DLY=;
-	b=NoGj/rVPWBwcJht7g5MGu/ErjJCVyr8F/JchPTqUBRKweNVYQl+efDkYvxZiJ7jAW3eR+T
-	F/YLpdScKBV4dGdbGNBpm1qOpRW8YS//4X457Z4VpxNBHjG/WhL7b73wkHgA4X6Z8sSU0L
-	F63jRlC17VbYoe+iNyfU600reKdRLME=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=h9I0SGLtgjC5CvMeVF+jV9xmlUzZXzEfFOp5keVUbQk=;
+	b=zAvGQYGpxa+SGl6d5GXE3AALCbap+t36Bf81b+voMj9mS9CNY7ETtxQx66cnxy6w9HRJLz
+	f8nOdhTabV3d2v9m+orVrlIkdgdqSMBfjWBgsMaavA59IKR3kM0UwU1MsgKrXx8vv7Za87
+	Vdn8c9n9DTk64LGSj/oIGZCaK6o7wqY=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TV6KGYix;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 447FF60F92;
-	Tue,  1 Dec 2026 13:36:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46F11F00927;
-	Tue,  1 Dec 2026 13:36:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796132166;
-	bh=rQfR7vpC9pV4yOhF9yGvTDzX6J78SuIeCTcDBof+DLY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TV6KGYixnSVbAfo4WjZdLtPayObnhLhzCKANb5VOIDu0j9666yNdV+/wX7c2SWbE4
-	 qt9XW1hnx25jilv47ex37a6+397cJjt3HbAqABbshemvaN1ePerCdbpl3LBQqurXwM
-	 LgQaEZNVA75CZHexoKG47jfNgeAax9iQiR6VshIn+upy8oC65YSfLRvc59lhDYLXhz
-	 q+yftZFGYu32YR7PGNk7c8tYwXRWk9jpTqblw/keNtAOOLLnt/oC24TYEc1KLLtNrV
-	 /LpHwlh+YKxOfGg5HCQms9o41VEtzHw39YdIZ82MphAcPjtnMUCuC7hcRWTjkbpXvN
-	 +Sw9w4Kdeh1kA==
-Date: Tue, 1 Dec 2026 13:36:02 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 RESEND] mm/secretmem: Keep locked memory accounting
- until inode eviction
-Message-ID: <aw7M4utOwkNBLBFX@gremlin>
-References: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
+	imf15.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=hygon.cn;
+	spf=pass (imf15.hostedemail.com: domain of wujianyong@hygon.cn designates 101.204.27.37 as permitted sender) smtp.mailfrom=wujianyong@hygon.cn
+Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jf29F1cKgzVhfS;
+	Tue,  1 Dec 2026 21:41:21 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jf29B6MqgzVhfS;
+	Tue,  1 Dec 2026 21:41:18 +0800 (CST)
+Received: from cncheex06.Hygon.cn (unknown [172.23.18.116])
+	by maildlp1.hygon.cn (Postfix) with ESMTPS id 55CD11663;
+	Tue,  1 Dec 2026 21:41:13 +0800 (CST)
+Received: from cncheex04.Hygon.cn (172.23.18.114) by cncheex06.Hygon.cn
+ (172.23.18.116) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Tue, 1 Dec
+ 2026 21:41:18 +0800
+Received: from cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d]) by
+ cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d%10]) with mapi id
+ 15.02.1544.036; Tue, 1 Dec 2026 21:41:18 +0800
+From: Jianyong Wu <wujianyong@hygon.cn>
+To: Chen Yu <chen.yu@linux.dev>
+CC: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>, Chen Yu <yu.c.chen@intel.com>, Tim Chen
+	<tim.c.chen@linux.intel.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, "Mel
+ Gorman" <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, "K
+ Prateek Nayak" <kprateek.nayak@amd.com>, Shrikanth Hegde
+	<sshegde@linux.ibm.com>, "Phil Auld" <pauld@redhat.com>, Andrew Morton
+	<akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>,
+	"maddy@linux.ibm.com" <maddy@linux.ibm.com>, Michael Ellerman
+	<mpe@ellerman.id.au>, "ljs@kernel.org" <ljs@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>, "jianyong.wu@outlook.com"
+	<jianyong.wu@outlook.com>, Yuan Zhong <zhongyuan@hygon.cn>, Huangsj
+	<huangsj@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, Zhiwei Ying
+	<yingzhiwei@hygon.cn>
+Subject: RE: [RFC PATCH v3 01/17] sched/topology: Add llc_to_node() to
+ translate LLC ID to NUMA node
+Thread-Topic: [RFC PATCH v3 01/17] sched/topology: Add llc_to_node() to
+ translate LLC ID to NUMA node
+Thread-Index: AQHdZ0z3MZcbWGq90k6DQlvNOuR0ybdE1zSAgAODEFA=
+Date: Tue, 1 Dec 2026 13:41:18 +0000
+Message-ID: <0a4881a717524940bdabcadb95c05924@hygon.cn>
+References: <20261029022036.4002331-1-wujianyong@hygon.cn>
+ <20261029022036.4002331-2-wujianyong@hygon.cn> <awxEEYOuwrX-3FQf@three-body>
+In-Reply-To: <awxEEYOuwrX-3FQf@three-body>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
-X-Stat-Signature: 5muk1bo5cug8kb54e39c6oft1g1rtysi
+X-Stat-Signature: 7dshuuchh1rip6mix5jbcmxcapeiz1by
 X-Rspam-User:
-X-Rspamd-Queue-Id: CF730100009
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796132167-300175
-X-HE-Meta: U2FsdGVkX19PXiNx7/VQBn+Os/9Vj1lORJeOP6X9pTMZTg3NzSwkzjLskf6CkcEj5fHcA/vNmq+s87bBBttl8MhCnavYlyn4BqJTraHYSxnDDQo9DXutDa6o8MXQerBrdXThQfY5P0XSe7d00WFDk8CbHQ8Z0ezxyaR5ZYQzeqmDpjad9H6wl0Swn6XqcnSWHddFwrJsaoSSCxVMWhcqq5IewPOfDg9uHF54CVGyr866ke9sZuh9svnQrChclChleGdKLP3ndDao8ZXM/2YxQwRaJe8F4J0ruoiNdaXAO/EAJnwPWTzlB0o98pXabwLl+3Mcipbs4JDokdxHJ21v0MuWEiYD6fXcytF329UoVA0cOSrODorhSNwCX8UvsGUhTFLmoxzrNKX9TscewicQhls1Fydem7Vxl0qDNDKhLlEFt1sCU0pQqp6rsXAV7ck60kggDdc0DI5RAF34F+HqYew7FvG+3Gu3QN0bzxfb9thh8rLJ5aSNpsPZO5G1ATME1PvJ2z86627uPc6OSZmsj5OSAvOaWdoKSY/US6zNrf4v261kimJkTpWDocxIg6rhqi+TBgKTWNdzoYVaCxYL9VpgVsfj2mJCOrsQ6UGgvL86YyYzN8S+2n2L1lbfrBio6kt8KKqQEqO627WLRWFKRfKCO8XBxJY5vbg4Ud6b+wOlNeX9fqXEkg7A6s17W1H+nwyfBYzcSdFsjysk6ZGVxcEK50/K7oTfky9b/GmASINrSwflebzCOXFDVDRhaZNApZlfsGLNcS+UeAQkW3yy0UXpxxWJWXKqhIP/lJCUDzidbSId766v5kQdGRL4EgRc1+gU+oymwe+K9tAQPp0zDDCQ2VgHfX7/dNOQOXpKqkSO0o/v0P+7QEgCwryTJ4SrNNNlMOQviSR8v34HnK0qx+xy9+QrAEAiN4tVpoXhj70iV1I+Hq4tlaDbEZJHNgrkzvhAjaW8vRzF5RfMi29
- GfgjFMhZ
- oBErMn+iCF74Fj8S9KZQKJ40lcsKuotBKUnGz3aWxI1oSRChLVheebZ255o2KurX4Craaj2IzNHC7UAuXV+4LJ43fudOnCNoO7/hQxDBO06YrGtnhIzN6i3RnprL70y7IoCW7RqQriVVf1xRdbxA+l5MnkbxUr0OZfgeh3/95/2SdSOKP7S9Ly2eBA7ztfz9e0tan3zx+8gN/m3M/+SYwY9hor+S3GOBBe2TE8zyVR2O7pmCdi3zhxGSGt2pGqprCazk8BNkvUjqryP46WB4ZZw9/l8zWNbJ/HjivSAe9p71yf+8L4PmOr30yBJMNrVEGmKtlxR33UY0JkruLfYSld+o86MFFx/nwDxIPOimUpusb3FFiLhgljmEWR5LQQSHSOKqqniFGMRWIjI28ZqsGSZ40sySmX/fUBHFu9UMGhcXF6/LFzunb1t1ACgDFsOn3DEmH6hFG6T3t15atS3eUfzAGa8FG2Ljkn+4eONHsyGMlJP5TT4fp7ftr6e/dt228zM8u69+JAJg7UTyqMrndn5/hKsp3ClskZaA63UVFGc7LK2xouSjfuF9WzVUbd4/4VkJgFlDNT5Bn+KM=
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 61D7AA0012
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796132488-632936
+X-HE-Meta: U2FsdGVkX18jVJtVl2dbxfBNR++gcQxb8ZrCbsQJEcgTR/FR+WeW5GKxhh8ZBuuF80R7BbQNWSNBgJQTGKlMbpmTLbyCSpLiScUGqm2pbTCDEDMYUBrjymuVl+yriWIePAZ6VwvgwpgnzREf5vFKFRVZQA+eveAAIBAFJUawrrgBb58AFGyLJ0Zn69bkHKDszFEYNhPB282Da4CFPYa0BOLaWQd7eNJRvFWtxAQs0O/RTujE50x8EvYiW8voQ5SasHniMzZ7KV/JI4eQ2wvELdvon7lCixnzgpVG1vQaB7cwj9NQW3Sm9Tue2kluRV2MPf/rWXBckoNBFGs4bQYfK4vKtPexQ3xvliAj/pAVmqMMo+i++Qo0x8ZAGUBsVV5wDo2sBNLcSaARlyZbLBpog7SghHCrrihv/M0Htmql5ps85EYFMQx0FBA5R+PAU5Y4I071rDh6hDJsStztfR2PnDwOZpD2zX2mjwTPUt/FjnclvhAmZxjpVETajDqZ+wl6mn5YdfMoQ08WInqwno7mJIuYs3PKwiNQm4z4dq5S2whnahb6Dw4g1EInFGGqTdYHm27MJe3nXJBQsjfSZ2MDxD2pAzn11Ygh5cpjkIbOZ3H1lP7swjHzhRBlms0hxsLOFuRFaPfEXeCysAmAa1csZy3WxSEWCZND+/dwVDuuu+KF0+eu61ykt6so4uRYagaVIdBWg1Vm046oA5D1IdEK+jFdwoAsC/Zfi3fqncK0gJwpbbvZW9R1sC9FrLo9TqaMdet3UOSRaLT57IPfuHlJcMY65vymI/u2LSOwN9ExNIcwJnAi2+B3sn7xY8T+OwV8w6JPoFXl/XLptLuhw7inKKRWo2WYCZtbJB/GXBQ79dpMlo31teVLIgnwmpruZ9Ky5zN0ZcHqHSJd9uQxQ5ErtfarQXoFRPG7hEtw1uDY+qPycHew0npwjD21jwuaKhqnODVvrcfQjTJ5j5uX0ie
+ ry90IcD9
+ jkcjCLj8iFuyIUvjZb/wzjqRo5bTZedJindF4OV+impIVDme1TJQbGdy/odHcH2WebHVMZcd/af3xDBxO5ma+tsm2etM53wkdn8Mjq76uEoOgMApr14UykAjIqnH13Qhbufp+m+/U5hkSAVu1GTYo0/nuAg4KTuiePUcBsNH0euzn1w5GDf8kvUlld6Gxhr+Nov70b+wXfS+8m5Pod0cG+HtCePIkoLK0qBSFmV6YatLqAxV2dJIvuW9/csG00J4+ZQUKjE8ii60ySnFoDIDg/kLFSHhcilsH42SngdlSbXfoBRAJZKtMTOfKCzQiqrq9M4ro1GVjEwP8taHnsRwr75jRQ9V4B9CxkLswK52RFPnvYNAyD3HL0v8mougg3OzuBsw/06zUFQgH5XHH9+ZBvYs2g6kF5TTNFAArTgwltt4/6ZYQYtXKJD/SM15rxirphSnvkSbkARjwSD1qK3SNioqSXrD2IWGCCoHojcNdin2ZqiQULue8DhQMFpEyW3RbsUfm8pYj7RZMDOK6R2grd/DiE2tRFm/0QBO0kQFhmNovzYKVzOLZYwHJuomTbU99U2aWCvGiGV0g869G0V5q8eQO73b1JCjPtzu3pcSFGg5GDXRvgJei07zV+5sMGdvpOojMAnyB3xowV9fu9uB96nJD3XY1ZOWoxy21Qa1k7bqz99GbrKh48sPDeFf9gMCeWd+1wf+iuLx8Kddikyg8+8pwF3qVF7KBlhpjvSUKRNltNCyoNITIgS+/vzT7ZplfJBbgTxIJ6frsjTaP2n3V87ajL5lo2rUcgweS8oNFZpxNjBCtytcMJnXjxuaKlvbTxC0Gl1StLu6/kHpizTFaj9HhJcQovl5M5fi5oLycHQg4PkIpiGmGFTJxujS4G6dmwhmWq3tThoNzPaqkbe2lCJaptgrBA3nHm4nO
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,142 +116,275 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 12:20:21PM +0900, Baek Kyu, Kim wrote:
-> A secretmem inode can outlive its original file. An O_PATH descriptor
-> opened through /proc/self/fd keeps the inode and its unevictable folios
-> alive after the mapping and original descriptor are closed. The file
-> release path nevertheless drops the locked-memory charge, allowing the
-> same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
->
-> Move private-state and locked-memory accounting cleanup to inode eviction,
-> after truncating the page cache. Keep secretmem_users active over the same
-> lifetime so the hibernation guard covers retained secret pages.
->
-> Initialize private state after creating the secure inode. The filesystem
-> root and an inode evicted before state attachment have no private state,
-> so skip private cleanup in those cases. Once state is attached, iput()
-> handles file-creation failures and releases the user reference on eviction.
->
-> Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
-> Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Hi Chenyu,
 
-Looks reasonable so:
+Thanks for the review.
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> ---
-> Resend: the previous v4 delivery wrapped the diff; no code changes.
->
-> Link to previous v4: https://lore-kernel.gnuweeb.org/lkml/CAGDrb2WMTPt2Aj30TtUPyWn_VtUaaTmpmphERgdWLY-9zY80NA@mail.gmail.com/
->
-> Changes in v4:
->   - Restore private-state allocation after secure inode creation.
->   - Explain why inode eviction can encounter a NULL private state.
->
-> Link to v3: https://lore-kernel.gnuweeb.org/linux-mm/179586776810.146060.16432032400935006500.c113-v3@gmail.com/
->
-> On arm64 QEMU/KVM, an 8 KiB RLIMIT_MEMLOCK allowed the original kernel
-> to fault a third 4 KiB secretmem page while O_PATH retained two pages.
-> This patch rejected that fault until the last O_PATH reference closed.
-> Injected security-init, state-allocation, and file-allocation failures
-> returned the expected errors and released attached state at inode eviction.
-> The hibernation guard remained active while O_PATH retained the inode.
-> W=1 used KCFLAGS=-Wno-error for unrelated GCC 16 warnings; secretmem.c
-> had none. KASAN, lockdep, a full hibernation cycle, and long-running
-> concurrency were not tested.
->
->  mm/secretmem.c | 30 +++++++++++++++++-------------
->  1 file changed, 17 insertions(+), 13 deletions(-)
->
-> diff --git a/mm/secretmem.c b/mm/secretmem.c
-> index b3f79ad56..706ef6e1b 100644
-> --- a/mm/secretmem.c
-> +++ b/mm/secretmem.c
-> @@ -189,14 +189,7 @@ static void secretmem_destroy_inode_priv(struct inode *inode)
->  	free_uid(state->user);
->  	kfree(state);
->  	inode->i_private = NULL;
-> -}
-> -
-> -static int secretmem_release(struct inode *inode, struct file *file)
-> -{
->  	atomic_dec(&secretmem_users);
-> -	secretmem_destroy_inode_priv(inode);
-> -
-> -	return 0;
->  }
->
->  static int secretmem_mmap_prepare(struct vm_area_desc *desc)
-> @@ -216,7 +209,6 @@ bool vma_is_secretmem(struct vm_area_struct *vma)
->  }
->
->  static const struct file_operations secretmem_fops = {
-> -	.release	= secretmem_release,
->  	.mmap_prepare	= secretmem_mmap_prepare,
->  };
->
-> @@ -274,6 +266,7 @@ static int secretmem_init_inode_priv(struct inode *inode)
->
->  	state->user = get_uid(current_user());
->  	inode->i_private = state;
-> +	atomic_inc(&secretmem_users);
->  	return 0;
->  }
->
-> @@ -296,7 +289,7 @@ static struct file *secretmem_file_create(unsigned long flags)
->  				 O_RDWR | O_LARGEFILE, &secretmem_fops);
->  	if (IS_ERR(file)) {
->  		err = PTR_ERR(file);
-> -		goto err_free_priv;
-> +		goto err_free_inode;
->  	}
->
->  	mapping_set_gfp_mask(inode->i_mapping, GFP_USER);
-> @@ -309,11 +302,7 @@ static struct file *secretmem_file_create(unsigned long flags)
->  	inode->i_mode |= S_IFREG;
->  	inode->i_size = 0;
->
-> -	atomic_inc(&secretmem_users);
-> -
->  	return file;
-> -err_free_priv:
-> -	secretmem_destroy_inode_priv(inode);
->  err_free_inode:
->  	iput(inode);
->  	return ERR_PTR(err);
-> @@ -335,6 +324,20 @@ SYSCALL_DEFINE1(memfd_secret, unsigned int, flags)
->  	return FD_ADD(flags & O_CLOEXEC, secretmem_file_create(flags));
->  }
->
-> +static void secretmem_evict_inode(struct inode *inode)
-> +{
-> +	truncate_inode_pages_final(&inode->i_data);
-> +	clear_inode(inode);
-> +	/* The root has no state; failed setup can call iput() before attachment. */
-> +	if (inode->i_private)
-> +		secretmem_destroy_inode_priv(inode);
-> +}
-> +
-> +static const struct super_operations secretmem_super_ops = {
-> +	.statfs		= simple_statfs,
-> +	.evict_inode	= secretmem_evict_inode,
-> +};
-> +
->  static int secretmem_init_fs_context(struct fs_context *fc)
->  {
->  	struct pseudo_fs_context *ctx;
-> @@ -342,6 +345,7 @@ static int secretmem_init_fs_context(struct fs_context *fc)
->  	ctx = init_pseudo(fc, SECRETMEM_MAGIC);
->  	if (!ctx)
->  		return -ENOMEM;
-> +	ctx->ops = &secretmem_super_ops;
->
->  	return 0;
->  }
-> --
-> 2.55.0
+> -----Original Message-----
+> From: Chen Yu <chen.yu@linux.dev>
+> Sent: Sunday, November 29, 2026 11:26 PM
+> To: Jianyong Wu <wujianyong@hygon.cn>
+> Cc: Ingo Molnar <mingo@redhat.com>; Peter Zijlstra
+> <peterz@infradead.org>; Juri Lelli <juri.lelli@redhat.com>; Vincent Guitt=
+ot
+> <vincent.guittot@linaro.org>; Chen Yu <yu.c.chen@intel.com>; Tim Chen
+> <tim.c.chen@linux.intel.com>; Dietmar Eggemann
+> <dietmar.eggemann@arm.com>; Steven Rostedt <rostedt@goodmis.org>;
+> Ben Segall <bsegall@google.com>; Mel Gorman <mgorman@suse.de>;
+> Valentin Schneider <vschneid@redhat.com>; K Prateek Nayak
+> <kprateek.nayak@amd.com>; Shrikanth Hegde <sshegde@linux.ibm.com>;
+> Phil Auld <pauld@redhat.com>; Andrew Morton
+> <akpm@linux-foundation.org>; David Hildenbrand <david@kernel.org>;
+> maddy@linux.ibm.com; Michael Ellerman <mpe@ellerman.id.au>;
+> ljs@kernel.org; linux-kernel@vger.kernel.org; linux-mm@kvack.org;
+> jianyong.wu@outlook.com; Yuan Zhong <zhongyuan@hygon.cn>; Huangsj
+> <huangsj@hygon.cn>; Fengyu Wang <wangfengyu@hygon.cn>; Zhiwei Ying
+> <yingzhiwei@hygon.cn>
+> Subject: Re: [RFC PATCH v3 01/17] sched/topology: Add llc_to_node() to
+> translate LLC ID to NUMA node
+>=20
+> On Thu, Oct 29, 2026 at 10:20:19AM +0800, Jianyong Wu wrote:
+> >
+> > Building LLC affinity sequences requires knowing which NUMA node each
+> > LLC belongs to. Add a per-LLC-ID NUMA-node map derived from possible
+> > CPUs that currently hold an LLC ID, and expose it to the scheduler
+> > through llc_to_node(). Unassigned IDs return NUMA_NO_NODE.
+> >
+> > Signed-off-by: Jianyong Wu <wujianyong@hygon.cn>
+> > ---
+> >  kernel/sched/sched.h    |  1 +
+> >  kernel/sched/topology.c | 93
+> +++++++++++++++++++++++++++++++++++++++--
+> >  2 files changed, 91 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+> > index 56acf502ba26..4ee223416012 100644
+> > --- a/kernel/sched/sched.h
+> > +++ b/kernel/sched/sched.h
+> > @@ -4107,6 +4107,7 @@ static inline bool sched_cache_enabled(void)
+> >  }
+> >
+> >  extern void sched_cache_active_set(void);
+> > +extern int llc_to_node(int llc);
+> >
+> >  #endif
+> >
+> > diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
+> > index 622e2e01974c..18171d2338fe 100644
+> > --- a/kernel/sched/topology.c
+> > +++ b/kernel/sched/topology.c
+> > @@ -685,6 +685,24 @@ DEFINE_PER_CPU(struct sched_domain __rcu *,
+> sd_asym_cpucapacity);
+> >  DEFINE_STATIC_KEY_FALSE(sched_asym_cpucapacity);
+> >  DEFINE_STATIC_KEY_FALSE(sched_cluster_active);
+> >
+> > +#ifdef CONFIG_SCHED_CACHE
+> > +/*
+> > + * LLC id to NUMA node map. The number of entries lives inside the
+> > + * RCU-protected allocation so that a reader bound-checks against the
+> > + * length of the very map it dereferenced. max_lid is updated by
+> > + * __sched_domains_alloc_llc_id() well before rebuild_llc_node_map()
+> > + * installs the matching map, so it must not be used as the bound.
+> > + */
+> > +struct llc_node_map {
+> > +	int nr_llc;
+> > +	int node[];
+> > +};
+> > +
+> > +static struct llc_node_map __rcu *llc_to_node_map;
+> > +static void rebuild_llc_node_map(int size);
+> > +
+> > +#endif
+> > +
+> >  static void update_top_cache_domain(int cpu)
+> >  {
+> >  	struct sched_domain_shared *sds =3D NULL;
+> > @@ -856,6 +874,64 @@ DEFINE_STATIC_KEY_FALSE(sched_cache_active);
+> >  /* user wants cache aware scheduling [0 or 1] */
+> >  int sysctl_sched_cache_user =3D 1;
+> >
+> > +int llc_to_node(int llc)
+> > +{
+> > +	struct llc_node_map *map;
+> > +	int node =3D -1;
+> > +
+> > +	rcu_read_lock();
+> > +	map =3D rcu_dereference(llc_to_node_map);
+> > +	if (map && llc >=3D 0 && llc < map->nr_llc)
+> > +		node =3D map->node[llc];
+> > +	rcu_read_unlock();
+> > +
+> > +	return node;
+> > +}
+> > +
+>=20
+> How about allocate llc_node =3D kmalloc_array(n, sizeof(*llc_node),
+> GFP_KERNEL); near
+> sched_domains_llc_id_allocmask() in sched_init_domains()? In this way,
+> we don't need
+> to reallocate the map array. We just update the llc_to_node_map[] values
+> (either NUMA_NO_NODE
+> or the new llc_id) of the CPUs when the llc_id changes for that LLC domai=
+n,
+> and we don't have
+> to update all the values in llc_to_node_map[]?
 >
 
---
-Cheers, Lorenzo
+Agreed. Preallocating the map is better. Since later patches extend
+this rebuild helper to maintain other information, I'll separate
+the LLC-to-node mapping from that logic.
+=20
+> > +static void rebuild_llc_node_map(int size)
+> > +{
+> > +	struct llc_node_map *new_map, *old_map;
+> > +	int cpu, llc, node;
+> > +
+> > +	lockdep_assert_held(&sched_domains_mutex);
+> > +	if (size <=3D 0)
+> > +		goto fail;
+> > +
+> > +	new_map =3D kzalloc(struct_size(new_map, node, size), GFP_KERNEL);
+> > +	if (!new_map)
+> > +		goto fail;
+> > +
+> > +	new_map->nr_llc =3D size;
+> > +	for (llc =3D 0; llc < size; llc++)
+> > +		new_map->node[llc] =3D NUMA_NO_NODE;
+> > +
+> > +	/*
+> > +	 * for_each_possible_cpu() revisits the same LLC non-consecutively
+> > +	 * under SMT (each node's LLCs are walked once per thread), so
+> > +	 * dedup by populated node entries, not by comparing against the
+> > +	 * immediately preceding CPU's llc.
+> > +	 */
+> > +	for_each_possible_cpu(cpu) {
+> > +		llc =3D per_cpu(sd_llc_id, cpu);
+> > +		if (llc < 0 || llc >=3D size || new_map->node[llc] >=3D 0)
+>=20
+> new_map->node[llc] !=3D NUMA_NO_NODE ?
+>=20
+
+Agreed, though this check will no longer be needed with the
+preallocation approach.
+
+> > +			continue;
+> > +		node =3D cpu_to_node(cpu);
+> > +		if (node >=3D 0 && node < nr_node_ids && node_possible(node))
+>=20
+> I thought node !=3D NUMA_NO_NODE should be enough, why check node <
+> nr_node_ids and
+> node_possible(node)?
+>
+
+Agreed. The additional checks are unnecessary here.
+I'll simplify this to node !=3D NUMA_NO_NODE.
+=20
+> > +			new_map->node[llc] =3D node;
+> > +	}
+> > +
+> > +publish:
+> > +	old_map =3D rcu_dereference_protected(llc_to_node_map,
+> > +					    lockdep_is_held(&sched_domains_mutex));
+> > +	rcu_assign_pointer(llc_to_node_map, new_map);
+> > +	kfree_rcu_mightsleep(old_map);
+> > +	return;
+> > +
+> > +fail:
+> > +	new_map =3D NULL;
+> > +	goto publish;
+>=20
+> If new_map allocation failed, can we still use the old llc_to_node_map?
+>=20
+
+With the preallocation approach, this runtime allocation failure
+path will go away.
+
+> > +}
+> > +
+> >  /*
+> >   * Get the effective LLC size in bytes that @cpu's bottom
+> sched_domain
+> >   * can use. A CPU within a cpuset partition can only use a proportion
+> > @@ -3040,7 +3116,8 @@ static int __sched_domains_alloc_llc_id(void)
+> >  	return lid;
+> >  }
+> >
+> > -static void __sched_domains_free_llc_id(int cpu)
+> > +/* Return true only when the last CPU releases the LLC ID. */
+> > +static bool __sched_domains_free_llc_id(int cpu)
+> >  {
+> >  	int i, lid, max;
+> >
+> > @@ -3048,14 +3125,14 @@ static void __sched_domains_free_llc_id(int
+> cpu)
+> >
+> >  	lid =3D per_cpu(sd_llc_id, cpu);
+> >  	if (lid =3D=3D -1 || lid >=3D nr_cpu_ids)
+> > -		return;
+> > +		return false;
+> >
+> >  	per_cpu(sd_llc_id, cpu) =3D -1;
+> >
+> >  	for_each_cpu(i, llc_mask(cpu)) {
+> >  		/* An online CPU owns the llc_id. */
+> >  		if (per_cpu(sd_llc_id, i) =3D=3D lid)
+> > -			return;
+> > +			return false;
+> >  	}
+> >
+> >  	__cpumask_clear_cpu(lid, sched_domains_llc_id_allocmask);
+> > @@ -3064,12 +3141,18 @@ static void __sched_domains_free_llc_id(int
+> cpu)
+> >  	/* shrink max lid to save memory */
+> >  	if (max < max_lid)
+> >  		max_lid =3D max;
+> > +	return true;
+> >  }
+> >
+> >  void sched_domains_free_llc_id(int cpu)
+> >  {
+> >  	sched_domains_mutex_lock();
+> > +#ifdef CONFIG_SCHED_CACHE
+> > +	if (__sched_domains_free_llc_id(cpu))
+> > +		rebuild_llc_node_map(max_lid + 1);
+> > +#else
+>=20
+> May I know why llc_to_node depends on CONFIG_SCHED_CACHE? Since
+> llc_id is already
+> independent of cache-aware scheduling, shouldn't llc_to_node be as well?
+>
+
+I put it under CONFIG_SCHED_CACHE because its current users are part of
+cache-aware scheduling. But I agree that the mapping belongs with the
+LLC ID infrastructure. I'll remove this dependency in the next version.
+
+Thanks
+Jianyong
+=20
+> thanks,
+> Chenyu
+>=20
+> >  	__sched_domains_free_llc_id(cpu);
+> > +#endif
+> >  	sched_domains_mutex_unlock();
+> >  }
+> >
+> > @@ -3139,6 +3222,10 @@ build_sched_domains(const struct cpumask
+> *cpu_map, struct sched_domain_attr *att
+> >  		}
+> >  	}
+> >
+> > +#ifdef CONFIG_SCHED_CACHE
+> > +	/* The map depends on assigned LLC IDs, not on sd_llc allocations. */
+> > +	rebuild_llc_node_map(max_lid + 1);
+> > +#endif
+> >  	if (WARN_ON(!topology_span_sane(cpu_map)))
+> >  		goto error;
+> >
+> > --
+> > 2.34.1
+> >
+> >
+
+
 
