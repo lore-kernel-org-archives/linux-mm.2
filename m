@@ -1,99 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01B3A606A339
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 06:29:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FiVjrL+f
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7ADE9606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 06:31:03 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id DC35B6B05C1; Tue,  1 Dec 2026 01:29:18 -0500 (EST)
+	id 9A7CD6B05B3; Tue,  1 Dec 2026 01:31:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D73276B05C2; Tue,  1 Dec 2026 01:29:18 -0500 (EST)
+	id 97F246B05B5; Tue,  1 Dec 2026 01:31:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C899F6B05C3; Tue,  1 Dec 2026 01:29:18 -0500 (EST)
+	id 8944B6B05C2; Tue,  1 Dec 2026 01:31:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id ABFD66B05C1
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:29:18 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 41102C0DAB
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:29:18 +0000 (UTC)
-X-FDA: 85494437196.01.349C9DE
-Received: from mta1.migadu.com (out-120.mta1.migadu.com [95.215.58.120])
-	by imf10.hostedemail.com (Postfix) with ESMTP id DDF45C0007
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:29:13 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FiVjrL+f;
-	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.120 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 682786B05B3
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:31:02 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C3F8F80D45
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:31:01 +0000 (UTC)
+X-FDA: 85494441522.18.788C544
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 56D7A80009
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:30:52 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf02.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796106555;
-	b=laRn/64xQ5YKmuP53bh0MvttWOxMIo/se6R1nnjGSl/hQHmrdROCsa25ElPal08wP5PUMj
-	sJkzVCEPRhi7i/sYxg2TWRj8sVHGaa0pYoX0w9lfEEhdmmWBjbhqFhC9VO5/hoqlJgEzhH
-	kuOUeSo6D32eQUqdv9c1ey0/KsYwJ3w=
+	t=1796106658;
+	b=Z2+YTjrdNREa9Z2hblOy/6AUeYx3CovHeUQQeMBzzPIlL3jHXwX6qQLYVyvXAfL0iDYjFe
+	PXhzX3WHb4krUWwZLUAJByIeo3CLeP5BSqtOtfwNCwGPSMkl8V0ZbLK/I40aAg7cXH7UBI
+	e/hKVpeaX4WPSXARagurrnADOuZsIvM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796106555;
+	s=arc-20220608; t=1796106658;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wwdDcXW3muxUvwtBHgJN6oT/HdhOqU2NzP8qPvJwksw=;
-	b=QID1jBoq17g55KVgDAB9p4UhGv45s5kcKkKZjYPH7OlEa79/kUup8tNbZqzyox2f8cExHg
-	rJi5npbQf4IzwLmH0/5dwdqCvmM+zpn53C2hyw4eAzp8yKzWjV014T/OgvxkPD8JRrx6iz
-	Ize9Y8NgIpN+hGD9vwTS++CE2QaQSDU=
+	 in-reply-to:in-reply-to:references:references;
+	bh=1NsCUpW20xyoXBfGAmWFOY58aFqmCD90lroK20z3D4M=;
+	b=g9BE1SjoSvIsrVNwdFQ8tJTAHugzgwJ0rLqRFNVcuFI8t9owZHrMOK38J8tF8XrbgtwQ8M
+	w0tvB+zt9CMACkAjNcDPjWiRfQaV+F0Z7EwshfKR4hxQAGBBTMmRddMcN/QzdgU2hnZiUN
+	WY85fYTCcCxSX87epridyvdooOTu9N4=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=FiVjrL+f;
-	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.120 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=TRydBzDW8p+1MKqhbGCg30KLBEbe0NA28kWQAeby2kI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796106546; v=1; x=1796711346;
- b=FiVjrL+f9q+uY2g4QFAyZ6F5CqbSXZHTVhw50WrmnJFByjxs5NPV7VI4RpxlLiW9c4oIEjeY
- /GAUT8sbBesaZFdlf9UNt7UGuhGJJ6qrX1rf1l2O7k5gWug5tu3GDyWIULS6TpkJJrFJ9pe2tyo
- n/mcNSkmuxsOs17TXEPTpvE4=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 4dd9fff2776821d3;
-	Tue, 01 Dec 2026 06:29:06 +0000
-X-Mizu-Trace-ID: 4dd9fff2776821d3
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	imf02.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf02.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+X-UUID: b9f504f2ed5011f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:fa2ca527-5907-44e7-8dac-6f06ede0805d,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:fa2ca527-5907-44e7-8dac-6f06ede0805d,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:f0883320ed94a3c9e18f1571f7a9c61a,BulkI
+	D:2611301735206A8U937O,BulkQuantity:3,SF:17|19|38|64|66|78|80|81|82|83|102
+	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:99|1,File:
+	nil,RT:nil,Bulk:41,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:
+	0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b9f504f2ed5011f19a56ed5b684f684d-20261201
+X-User: lienze@kylinos.cn
+Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 1388023552; Tue, 01 Dec 2026 14:30:39 +0800
+Message-ID: <65107f9c-04ef-4332-902b-0645f0727ab4@kylinos.cn>
+Date: Tue, 1 Dec 2026 14:30:37 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 5/6] mm/hugetlb_vmemmap: drop obsolete restore refcount
- warning
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261201045725.32602-1-lance.yang@linux.dev>
-Date: Tue, 1 Dec 2026 14:28:49 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- songmuchun@bytedance.com,
- osalvador@suse.de,
- rppt@kernel.org,
- david@kernel.org,
- akpm@linux-foundation.org,
- qi.zheng@linux.dev,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <3BCCFDF3-1DDC-498C-8A89-68FD035F69BE@linux.dev>
-References: <20261124110530.3004071-6-songmuchun@bytedance.com>
- <20261201045725.32602-1-lance.yang@linux.dev>
-To: Lance Yang <lance.yang@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/7] mm/damon/sysfs-schemes: drop redundant and racy zero
+ target_value check
+To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+References: <20261129191416.92575-1-sj@kernel.org>
+ <20261129191416.92575-5-sj@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261129191416.92575-5-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: xmm35uwk93x84684eeoy8f755s7rwqcs
+X-Rspamd-Queue-Id: 56D7A80009
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: DDF45C0007
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: tapqzt7jrjg19ynfydurmpczbojmkwro
-X-HE-Tag: 1796106553-887532
-X-HE-Meta: U2FsdGVkX1+ukKMuEIepBmPMY9WIuPzmd8X7TNXDwamKuigh3E+RpY/0OSnaGPyRgji+nnOq42CP3IdFIUuSr13MpkZPeXnzEhndh/IE7UQC4zzg1QPHhBOKEvRFOGc+NJAynxKHjOn56l6CMHsykBt4Qkubdc2+hMjSgZYOLfg2Km9fiVoIkwLQTtTeTSMU8YjTd4u055x/XpQPOlcewjPb171VINHTBEdVqe23JHbBniePEIObzahT6VSa65aKyyGHbM3cUXZwUTD9f2iNRbi7yhTlxGGanXSkG6eh7QjLMXFIqEyOqJ+krpE4e8hmddQdmQUHYrx6ucVEqu6F/13Mryo64ZFSlNYluVZ49Awzf5btPoW3HUsSQ6+GXQoojnk1aiUoM6ghnPd7AuGuvNii4Qzy4howceEGwmKv3M9ypE1fj2BCy8TKN0zv0zNIPdEdJ9rfNQo/Wvxgaaj+62KMf2wraCf+4NE1u64wynPODZa83xX37JP/do5hglomFj86TlcJxmLrBYK/yQkDHeXgo0ri7KZMI/hzXjvRligRTECl4kea4fcHySu9KURFUK7gy7twmAW2U1O9HkK3OprcDdcpxX751CbUbD+0MTjYqbKlTa8SY87aeO7jzyD80FcZuEVKnnFoN2/yzx0I8IDYzoLQoGliU1S/ID8zutHYN9QwNI7EU0JPG9OkNutOtHAMu61xXxdnh13a3hA5A1rJMbp3kD5DVTxooO2jdgzk/y2GeUOtdIoTegLipcjQYkTJ9ri4gb5DRQBu8v5OdUSvSxhou723eWNixzD+IfFORLkSMDWjy2+5P2436mGB3iHllW5DjInMn+f+Vu0Dze5gpla2PD2oRwe5d0YkrboGX+8rAe7B6DQlSRwZRqT6QOSwVcM2N9BuY0+kLjfVC9ZPUJLWSD3jA32JnAGAbjGvBnH4G2SO7eQoyJHKHYXXwr1G2SRQb7WYO/uPpdg
- V0SrH1lV
- xceuH0IEja1dgdPQVWI7VaFO8j9RxvMTUPvYOGT/g/6uepySaSg6mIx/f0b53qoV7+zwD8Olx4ENdoI2xqCLMczvoX8+DHaJv+CCCGzllIPOJkUm737D0lbN+NymAqzk1EaQmI96ShUcfl/C8kaXQ3GUwRBOJ0OU2nBHYspGncDoz/H3UduvJ/JRMZliapR8wlZHa0H8VPwC9Xnbhhu0U26MyNCh9g4Ajjr8NXiUoXUtINRL8j0VVKqABp2wfqnlKtpYBxZY8nbVttIa0/0qaO5Xz3wbbbI/Khom8M29MoyFqFt3l6ncXUEgC29F/OF7aNTyIuaavtlsW2Don+Folj1yuk2xRnx1FQn5OImh5jXWj8tkwuWuTsGlzVIxgv6xttVZ82bQZ2BJI15quaBdf7v8iEJHJmM9mQGcsHqzB+tHX+CCs7KvRbi+eEwT/RGThmcS+UBkO3p2K5jz/iSxGD3cCrmJrkP8af2Uvdj3Zikjx/4U=
+X-HE-Tag: 1796106652-180759
+X-HE-Meta: U2FsdGVkX1+J4Ye6B4FPrCc1yZ9HDZdyQ/mA0T+tMLTNRx6kJw5YnKOhhYgneoi2nzaToYnBhTepXFig5RXHlAoOanTExM7LFCfmnvMiX39eKEuBvX5Gvq0cIgwHFqXHtnh78qZJgLJfsf9m2j9C8ePS4r244dIWdYEjy6uU788K5K+1GAueA9vScBml6Wfr5MKrVID7WRGaBOxlGcexj6xvLFCF+gntHbi6+RYHCH/cuCQXy9jpOsmGHuhVF47koNK32HNI0I7nZTVfktJ9G+cFBYr704ltwuIaMMHdd+pYfD3+aGuzajcskY3BnwZWPVUntJrQshpAzLOWKBlT65I1xGB1qBdDccH2u30Q/J6K3qioXP7N3EZ+b0zhPxDIXfVyLBOXJanbACCyp4c/bHFVRlCkMSmRnGlyuRIPxd23h66yl6o7yq3M37n2tlngbcKBbeZNuRG4TQoeXI5Gd4UaHCogfGdLevPa7yBHE2dKodVqnhD9dpFLLJ7O5oQoV2fyyWuyXVbBURCYsG0bZmPpWwgfqEkA2LE5QB07DoqfLx8vEELeYLcz+V7jIQN+rKRp0Xk+P+G8PKE+h013Y8k8Zwxl9m2MzGsTN0F2/nXiE+kGlINs+rGqiMQbA608hcAnZ6DLCXvIr5Ol0zH2APWIQKZHwEqEdvp6s7puCJnLKznEtXcC/5Gd0rhH08sHMpcHbcDb60iuoSfTV9E4SDyXfvge5FG8yaI7QqzyFkwG2S72qW1Gkv+O63kR5X3puSE/awFRvvYO36P/Miyzv17ZIYqGNFOebS8/K5xgU1XDdpGGzVt6lgPQWiiW4GrCbJS0OlzIlVTVCEYBHBoaTlH/FtQnS8CI4jm4O1PDRW1ykl+XYWLgI9pZsDxR6PUtWZQa8JU05TrgkBvhsV2QKXEwKtMAkVCIYZ01rC2y0esmXPUlSo9dDKVes3k7LhZSJzzKe69vFk7xIDhiIfP
+ bs5NSrxb
+ T+qPqJCBqYQew6YvR+rW5Xg+dJSuBCpTumldTyGGqvFw04IRdQlhk3a4tfQoieZPZFbfitWl4qqh7M4EoROMrmm6GTkugFOW62fUdUmLoMC0xvrf9cVmH4M8GWUVL2So1Yz7DgkdfhVMTRk/jQfAAexDD7o7SgPC8TZ/TlL9Vtpyp1bWPddZOYMoujA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,66 +103,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 11/30/26 03:14, SJ Park wrote:
+> DAMON sysfs interface disallowed zero target_value because it could
+> result in divide-by-zero in damos_quota_store().  Because similar checks
+> were duplicated to other DAMON API callers, a patch series that starts
+> with commit 610c4438fb66 ("mm/damon/core: error
+> damos_commit_quota_goal() for zero target_value") added a same check in
+> the core layer central parameters, and dropped redundant checks in
+> DAMON_LRU_SORT and DAMON_SAMPLIE_MTIER.  It forgot to drop that in the
+> DAMON sysfs interface.
+> 
+> Now the zero target_value check in DAMON sysfs interface is only
+> redundant.  Further, it has a time-of-check to time-of-use (toctou) race
+> with target_value_store().  It can confuse readers to believe [1] the
+> division-by-zero can still happen.  Drop the redundant and racy check.
+> 
+> [1] https://lore.kernel.org/20261021005234.94107-1-sj@kernel.org
+> 
+> Signed-off-by: SJ Park <sj@kernel.org>
 
+Reviewed-by: Enze Li <lienze@kylinos.cn>
 
-> On Dec 1, 2026, at 12:57, Lance Yang <lance.yang@linux.dev> wrote:
->=20
->=20
-> On Tue, Nov 24, 2026 at 07:05:29PM +0800, Muchun Song wrote:
->> Commit bd225530a4c7 ("mm/hugetlb_vmemmap: fix race with speculative
->> PFN walkers") added this warning alongside RCU protection that
->> serialized page_ref_add_unless() against HVO remapping. The zero head
->> refcount was part of that protocol while the vmemmap was folded or
->> unfolded.
->>=20
->> That RCU protection was later removed by commit 32c440d67e6c ("mm:
->> drop fake head checks") and commit 01b1d0ffb6f7 ("hugetlb: remove
->> VMEMMAP_SYNCHRONIZE_RCU"). Commit 0120a603afad
->> ("mm/hugetlb_vmemmap: map the shared tail page writable") now handles
->> the original race by allowing a late cmpxchg to fail safely against
->> the zero refcount on the shared tail page.
->>=20
->> The head folio refcount no longer participates in this protection.
->> Drop the stale warning from the restore path.
->>=20
->> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->> ---
->> mm/hugetlb_vmemmap.c | 1 -
->> 1 file changed, 1 deletion(-)
->>=20
->> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
->> index 7ede6b6fb4eb..d52e9d16d102 100644
->> --- a/mm/hugetlb_vmemmap.c
->> +++ b/mm/hugetlb_vmemmap.c
->> @@ -408,7 +408,6 @@ static int __hugetlb_vmemmap_restore_folio(struct =
-folio *folio, unsigned long fl
->> 	int ret;
->>=20
->> 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
->> -	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
->=20
-> Might be worth noting why the matching warning in =
-vmemmap_optimize_folio()
-> stays.
->=20
-> vmemmap_restore_folio() skips the first vmemmap page (containing the
-> headstruct page), while vmemmap_optimize_folio() still copies and =
-remaps
-> it :D
-
-You're paying very close attention. We operate on the assumption that
-if a concurrent thread needs to perform any write operations on this
-struct page, it must first get its reference. By keeping the reference
-count at zero, concurrent threads will fail to do so, thereby blocking
-any further writes and ensuring that the copy operation here is safe.
-
-I think some people might not realize this, so it really deserves a =
-brief
-comment.
-
->=20
-> Reviewed-by: Lance Yang <lance.yang@linux.dev>
-
-Thanks.
-
+Thanks,
+Enze
 
