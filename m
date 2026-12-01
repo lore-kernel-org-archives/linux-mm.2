@@ -1,125 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5ED72606A690
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52037606A680
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Op7d6MUB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D8cWBCtO
 Received: by kanga.kvack.org (Postfix)
-	id 6B9EE6B063C; Tue,  1 Dec 2026 11:52:42 -0500 (EST)
+	id 338006B0634; Tue,  1 Dec 2026 11:53:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 669FD6B063D; Tue,  1 Dec 2026 11:52:42 -0500 (EST)
+	id 2E91A6B063E; Tue,  1 Dec 2026 11:53:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 55A176B063E; Tue,  1 Dec 2026 11:52:42 -0500 (EST)
+	id 1FE9D6B063F; Tue,  1 Dec 2026 11:53:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 31DAA6B063C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:52:42 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id A8DBC40F4E
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:52:41 +0000 (UTC)
-X-FDA: 85496008122.23.2DF066D
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 95C1B12000C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:52:39 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Op7d6MUB;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf29.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	by kanga.kvack.org (Postfix) with ESMTP id F32356B0634
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:53:15 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8C87B40F4B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:53:15 +0000 (UTC)
+X-FDA: 85496009550.06.359CE51
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	by imf28.hostedemail.com (Postfix) with ESMTP id CC431C0017
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:53:13 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=D8cWBCtO;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of ekffu200098@gmail.com designates 209.85.216.43 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796143960;
-	b=2IveokY47At47988wC53usPUNGqJNlLUIX3e3WJu1MWswK6plhtbuZFwRKWM/JYo5eLJzp
-	+LGf/T4DsO5GLVhx3g/qMWVw2MZlJGPViIPaSUae/kh0ERVEFD6sNfJA1AWI+hnVMkNsjM
-	G9IxScEalxWnpR/dsXOYpcFEhPvjypU=
+	t=1796143993;
+	b=lCZUDFC7YqFydIzXsdHBAMwFOrNcu6bHlo0xIOtyCussqCWxN9XDVhAmRAAqcYfrViBvO6
+	6SMiOrRgrmAEfo2QlVOcpBlooh18usHozQdxCYts806EKIikT0Y0XjN1UEn0JLBzpw0UZ4
+	SgWyH7q0J+IK0Zg1/mLAw97N20OQHJc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796143960;
+	s=arc-20220608; t=1796143993;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6zbzMn6tEP9uH5mqIa+UrPeiZ3PPtUBC4Jy76iOANow=;
-	b=5dhd6pQgUCMabZ6X7oINbvrS7/uCyZeR1CcKGBfNHDFTp0BTbmYPHsRU/9n9szbjDQYoGv
-	w63Grt6KaIWg2qJw3xslTuwtJY/YQxu790u9YlW5uGDRZ7XrJI0jrF/n0TUKWiFZkjzzm2
-	kckTDA8QLu86pqhlOXxp94evw2fXkyA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=4zVik1EXdUffhBk/8s90OMcpewb7DR902TiUDGMXNHc=;
+	b=gCodhltmGjdYwovAq9i2BoyJGdE2ZWPRmSDFQERORSIBrnVxwugCe5S803Y24mu5uXdnZz
+	DvMM555QGc4U6AdLjThQKf7EhwkQ4Qbn4D1tZ81hZECimjl/yvwW2DBvVLrKNXMI4jFIJ2
+	VT4xeGmRC4rC2JWA7B1dMZhZPbEaiqw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Op7d6MUB;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf29.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B2EAB497;
-	Tue,  1 Dec 2026 08:52:35 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1CCB83F86F;
-	Tue,  1 Dec 2026 08:52:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796143948; bh=ZQ8CMaf7E2WUVrxmKgyTZSri60VWUJpdhpYZwB6abeE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Op7d6MUBQoYn6YDSPy2EXeHtYf07WjCAdraoGuXsu3xI/i4SD7LRe/6+HTjGcb4x5
-	 vr9uH0gKIz+Ysxsptj33d/Uf/m0WUZYY0HwfuWyK/a3HUjO7IYx0zS6CjoSt5epit7
-	 tQ+5eo4+2Xsh2imczA5I2CHmDjLDOr4/sa07KjLU=
-Date: Tue, 1 Dec 2026 16:52:19 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org
-Subject: Re: [PATCH v3 07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for
- folded page tables
-Message-ID: <aw77Q1xg8YYTs33J@e129823.arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-7-456081a8ed0e@arm.com>
- <5466bb7e-d6d0-4a87-8b3e-e5532117a983@kernel.org>
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=D8cWBCtO;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of ekffu200098@gmail.com designates 209.85.216.43 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so7681739a91.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 08:53:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796143992; x=1796748792; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4zVik1EXdUffhBk/8s90OMcpewb7DR902TiUDGMXNHc=;
+        b=D8cWBCtO/qJWwoFE3JETq5Lj0XpUOpU231ZpwJ/35UrHTNA8KcS7WnN5YamSCNZKNS
+         yBHeqHKn7g8VznMwffW5C8e6ejTBaAoGIxCgMG0iO7+k3iJOSaVRtmaOjx6ODGVW7ly3
+         IBC8WMsyAKtkTFPQesbrECw7ltF73n44WQrRVmchnUcHXgeLfZU+ZjOiIcgudRBO9lXN
+         U29PbSbV0HsbeFfqTdX0PDYQ3BR9jC0S3rNgI63dIjesMBsS7vlRQZqYca25Um7f6PtT
+         FSmQl++k4iHB5lIapflOYqEOfQQgTcLiQ0uqcEY1HAjFOwudwUWC2mI8Bymb5Y0UACet
+         BFAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796143992; x=1796748792;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4zVik1EXdUffhBk/8s90OMcpewb7DR902TiUDGMXNHc=;
+        b=LwCgr94vwKn+o/xoBtNYLk3oewg+te8YR9zMthb1FCg5zwIeBLgBVeYeu5gM8duhbY
+         XyybFzIY+fSwQzCyDm1qaUAsNRQuTnsbker7MFigJlralqfazJLbpxYTCs52peF0zAt5
+         Nt5RJCIz7yDwxzKxiIcMi+qqQZroav6vxoewyb6EWD+4i3fNO26UF+bKc/EyKb0fjUH+
+         +0m+BhXX1h0gSY1GzvghK5PuTpnhtOx2RjNB9+Jz27cNCyv87m9A+BLQlmqXfYRd0L3j
+         yYvqNWoXPp+YfxgWPBmbQDc8tBQEWHyer6tSNgxYJ0XJJa/27r0fdjITGOfDH2PEB8Db
+         Yg8w==
+X-Forwarded-Encrypted: i=1; AL+hErF1EtO6iDoltS+jYFn10VV8MnXj8rZ5WNQBHSmWEQ0DSmINQFOpl+H2IvJOgrzH9GqAV3jzmouqNQ==@kvack.org
+X-Gm-Message-State: APuU4Z+1NNuLsxxT43WWx4T0lGDcAGY/tLSl5heEU+52u1dAwicGBlX5
+	0GGINZAfJtucPmCS0JRFjV7RwRERiCYf8qXZXvIoiuEBgoIpqa57xtg1
+X-Gm-Gg: AZFdTZfShgnR+u+C4s0ATTc2QAZN3y5Nh7oJrw/dxCD8vPBMc9Yzp4CxOu3mS2HdPnq
+	JNcHIRidR7OvGogaADbEplztiDQQxlSikk7fH4B6OAfW8EjzENyydByk7cxSnBQ93QUvR21gLLF
+	7kXIeGI9p7MWta2HZaZkqZqd6JGMmGkgIVpkd/47X8X73gyVkkKQh0SNuJFPMcqzDZsp8Z5n2ep
+	pjLnitIqI1G6JNK7L2ZoOJFwAY71uLS5v4FXgVsUVGqpKgDJTgOORESKUajHxZpdSu4NgGNnfXV
+	RjRHMlt3n5jrDfXfDs8BDUloUJn7ysiQx41M4UwlqgQgAeYw4CTzLPK9hoHtyEvMnSN16FNKZCd
+	/tfHLiwP47OQuDbEbmOH0+5VTYcg8OoC+CnWdrbxkflgnPHTvr/vBT/MmtgiD4LVyQyBvr/WQ3H
+	Iy1gnK424FMwgfGJsv7Mroa+BdSGVE1zgySQtat34wQL1wbQhl2CZ7UILm3sc0uoLLqLCaWIEnS
+	1PYl03qcHdrzh/RD3gPWai4T7qkvLQt//rdGNGXyQYZAjTYQJb141uHiE/5wqizPeAHY+RTG4Hc
+	/WqC3WPkTFpQ4mIW7YcdEKlDNC/rGjugZfCXJMCG0tX8zS7UT5CV
+X-Received: by 2002:a17:90a:e70c:b0:3ac:aa8d:19ee with SMTP id 98e67ed59e1d1-3b41cafd533mr37694142a91.38.1796143992427;
+        Tue, 01 Dec 2026 08:53:12 -0800 (PST)
+Received: from ubuntu ([110.9.142.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm59558436a91.13.2026.12.01.08.53.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:53:11 -0800 (PST)
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Harry Yoo <harry@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Cc: Christoph Lameter <cl@gentwo.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Hao Li <hao.li@linux.dev>,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	Michal Hocko <mhocko@suse.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>
+Subject: [PATCH 0/3] mm/slub: two small cleanups and a small fix
+Date: Wed,  2 Dec 2026 01:52:48 +0900
+Message-ID: <20261201165256.1286791-1-ekffu200098@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5466bb7e-d6d0-4a87-8b3e-e5532117a983@kernel.org>
-X-Stat-Signature: hduf6oaoo7t1e7yq44qn77g5bhqzwt39
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: CC431C0017
+X-Stat-Signature: ucbfmf4u5t1jieg46119m4g1czfaog73
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 95C1B12000C
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796143959-469881
-X-HE-Meta: U2FsdGVkX18GywASdiJ5FkK/szS19K6ZPvNLnu7xslfIBwiP0YkSIr3UwUeWppxW1GrYr+0S4m3SPLWcaXP1+Iks1XPBaq/m7EM//VyvdQxszuRZ/8Q1xX6b4p4abbtFmXqDbKZYUn8Om/A0fYZ+IuPI1D2fPeIjYuCoWo1wjpqGrCIwBDRdNFXQvRShIy5btLukDAg/9yX18e5e584BCSRv160kq7JRHEX7kixhh57mbMZR7tIG+qz2RhshnbOsmO2GuDJc19h/5ACKXtTsSZDU5hxEH28SYcVuRlALuZ0G60I4cYYNMM7kKen8l65Eme2B3rV99Dp3VaqUxhOtZd03xhMtArjndLzUHtKAwI+6UzBN4Ai5KDXpfeeq48Ztv88Aj4J7waxkptl/KBMZC1RrAK8fpSh64aerpIU3cWfm0ZtHy2iQY4MTdZ93S5pKgz6MgmFq2CwYvQc4e0sAnOgTqmN8LnHahk+PafdKdthXZWsSYCscIKpC6df6W1PQcFab3nQ3m8qMPsmHdhkRnBmeTLyQOROnVQEDQHjK7aLaecOcFJXHR6hKw6dWg5uAI2MCWNqx7fUsIPucSEWbhShs2eowU7YM8W94mif8rwXKLzjjCYl1Wu6FOdj3uZHzuhyJdvvqFzu/rtIRCyVxzOmHYvx7fIvYXYA9NlBd/FR9FJTjofmJkN0mkygDNchH7Gz0HxGBaEisbOyrq4B4mDeEce3jUg8uPNwHzpp1zz6chDxikFuMLQvfZu5TdlOyAiKsmxgwf95xJOPLsKX6LsnfDELCXf41FuvW0MJppZD7yczKef/YxxONC3je+rYgKEHyU+9B51hbSyiK5g7yP7sdg5dg8I0Xmq28imUwYeEDuYhN8g0E0eNikgyzlWGmBN+fq5YwNMjh4rlAFdRBggIwcfbV6XVvBKPO8Goifeg3D/pV/2o5Yc3iVENRBZhYaGyQ7g646cHWWMCZBYu
- 4EoaiFoz
- gEI9B7T7hIw3S3PO7TCHvhuqzilO+FTq7ZA+y5JynIVmwGCHNd3w5bhXdhuRNn2LYFYFvAYFut/89UZgO95E6ZNkmsU/Zlv+UDI84ToT1XN07boP0lRd8XK5fhJOHCAPZQO5p/jEpfNpQhdISTPf5EpF7zK2/+V2atrLNvtLyaFUBgHFG68Inb5VDIjYPh3W7Zdoyhcy7ZdP2iaAGgf+vNlhpsrGj1Woq5xyButwoMR26qdd0X7AWHnrxXb7UIWmE2uxAV5L7cMpcmzYIm1/Da0U1oKq313lnljvY5p4zF6ZH9xHAcx9iZWr/3xmIL+/VusL23eFxnHMInoQOFmzps1U9aBl0l/bnHgvlqfMQ4DN6EzNDthCbgPEZtrjQfEB2inNmfnGsKWW1imDRoMAso+hCw1xlXS533xh7cXC9EvQ9EUQ9WFuEFzm8wOtDmtvV0AR7+RG+jTwQiZltVUy8UC7p9t6Iv4rOT6mo/6C7+OW0pWjSy2AunE0F9WIvzLGNCliHwsWU8AvxjE1OPxn6iBNevQ==
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796143993-519136
+X-HE-Meta: U2FsdGVkX1/OvRQ0VjvmM9vlEvwCUO+xtVLxf8AAuXUKOhG6lxSL7TjVfSHm9uuIBn72PYsQWv5coy3NGuyO5AjD3t4h2u9MwtPDDtvsXexCvCLz8GSYVjpn0gQqaCiL2mu7yKpWJJoRKpMRi/c0qQk/m7IYsg/9LiIgiBEABnRtnr7xVx4FlY/aFCqUxjF4AMRwAL9UYufdCk6V/uFGOEn9F9c8WQb/2KfBVlLcbNxMhIUa1+M/AXkPxKSJptQkMhz4BIjNe0NP9fTgLB5eB5gCOH7vX6mNE57V90UOTlQdgvHsaNlGN5Ui7NCKRRZv86XcbZyrfbYB3kmnukst2stWGDF4waU126OoYw5/uGPQmc2J2Ils6rTcVbOZ/Le85EYnzZW08N/YcOpwhpJ4HJzSkv/yXK9WLDEYIV8diZeYH+3YfUoamh6xogrWo7Diqk7GNk4BJWER0+E7Qn5Jg8HBc+o685j/Y6uKLt8lwoP238fMdaTqB6Ra9ri/pXjUW10Cdvt9cVuqUzKWmAQDBf4Yst7nxgZNNM2Ss0LvpISThKXLwJE2lytGD577LgwT85mMyXjE7jnmgP7qmoKnHQtouY02g4+Fj20ydk7RwTzjcj5kKh9pFz9AAG2iQeMQO3ljUqWtMderViVXEDeZmnIVk3OR04K489yaDsn+s6vEky21jOCTnX6cx6xWcrMaHtvOPbi3e50ZneslwoBZttJ5aAlY29W8u/cynFko1bghFOgKf9vV8FMfx9EA974pAPWj7BitzMyy9LcJ4eqyDG/ArlBEHw1YyCGTzDRmECYtc+0T+Wrf1POLvWcV4UETCg50xsy79dk2vc12liX3Yhq0OOia8+nagXkiGwpkPraZRaglYvjOYFmSh8WhKiNjxpC84IK4UlOwVO8sb1tX7WlScseb1kM236GzcUQPiy5XVY5Xo4xt5Ti2NHz6hHn0LrpIY6bK0NDfzhDNZJP
+ xNh0mgVe
+ uBaftaQpZpgv5o1AJogLF3N4khRliCwTjVuX9Yn/DcLPx+QvHB0yHtFcC1hA8KtombNV054Nq7m1VS9qCK6QBowEJ58OWBG/qKCxMk6Y82o9UgV4SYg1hMOVhSDAQhQp5vvBNM4Ay8dbiNVb0vMZpBQWUTzyiLT28lE/sASWWOJMi1PD49T+bQ1FQ2CvBR9bD+dA9cZkknorE5dsQ4dGy4lhQRKA9LRevglDEy/8rQTz3N4cQG5wV6FYTuxMVw5JkOiBQETPJJs+0ffrg5R4XeVbr8pB18ZxiPvBx/3a/2V+tbXU2K3KphjmxxH+HybhLMsaqIGkzBAD9GtDjaOjdHuNWaC8vKUmLauAiHoiJVr3yGSA5IG6r0EBn60nIIpp7m4TbX1Llz2DwfMVQDKswltZVqUbRuBDJimnRPPn6iA+PRiXPhbiq7rb60FyWy4QcmoK8kYYn45DMpurM9EFNgYKEfkfSJ7Kkn5hFb2+RFYpB5h0xE9d6oezV66eWwRpSWfOf0aJtwSFNCCdVP67d3u9PaL0cEqoeglEnVcTrevrhE9nY1E0BO46Pv6eZcUyHbFtoSCQFCAESyDMCldSFGS9b4uSv9+GQOGEWcFAywxByOXMAp/a8AsX9RhBywiIcfQh5
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,41 +128,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 01:03:49PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 18:18, Yeoreum Yun wrote:
-> > From: "David Hildenbrand (Arm)" <david@kernel.org>
-> > 
-> > Define (pgd|p4d|pud)_leaf(), hard-coding it to "false". Note
-> > that it's missed to define pud_leaf() before, allowing architectures to
-> > unknowingly overwrite it.
-> > 
-> > Still use static inline functions (type checking), and while at it, just
-> > use "bool" as a return value.
-> > 
-> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> > ---
-> >  include/asm-generic/pgtable-nop4d.h | 3 +++
-> >  include/asm-generic/pgtable-nopmd.h | 3 ++-
-> >  include/asm-generic/pgtable-nopud.h | 3 +++
-> >  3 files changed, 8 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> > index 9a912545a7b92..019c3f074b771 100644
-> > --- a/include/asm-generic/pgtable-nop4d.h
-> > +++ b/include/asm-generic/pgtable-nop4d.h
-> > @@ -22,6 +22,9 @@ static inline int pgd_none(pgd_t pgd)		{ return 0; }
-> >  static inline int pgd_bad(pgd_t pgd)		{ return 0; }
-> >  static inline int pgd_present(pgd_t pgd)	{ return 1; }
-> >  static inline void pgd_clear(pgd_t *pgd)	{ }
-> > +static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
-> > +#define pgd_leaf pgd_leaf
-> > +#define p4d_ERROR(p4d)				(pgd_ERROR((p4d).pgd))
-> 
-> I think p4d_ERROR etc is gone now, so we should drop all of them in this patch.
+Hello,
 
-Thanks. I'll drop them.
+While reading the slab code, I found two small cleanups and a small fix.
 
+Patch 1 removes the always-true check in calculate_sizes().
+
+Patch 2 uses kmem_cache_alloc() in bootstrap() instead of
+kmem_cache_zalloc().
+
+Patch 3 copies only the requested size in kvrealloc() instead of
+ksize(p) bytes.
+
+These are *really* not urgent, so it is totally okay to respond after
+the firefighting is over.
+
+Sang-Heon Jeon (3):
+  mm/slub: remove always-true check in calculate_sizes()
+  mm/slub: use kmem_cache_alloc() in bootstrap()
+  mm/slub: copy only the requested size in kvrealloc()
+
+ mm/slub.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+
+base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
 -- 
-Sincerely,
-Yeoreum Yun
+2.53.0
+
 
