@@ -1,95 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED2E4606A325
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 18:15:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21100606A32F
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 18:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qrjMWfB3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrfsPql7
 Received: by kanga.kvack.org (Postfix)
-	id 8FD756B064A; Tue,  1 Dec 2026 13:15:51 -0500 (EST)
+	id 41D796B061F; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8871C6B068D; Tue,  1 Dec 2026 13:15:51 -0500 (EST)
+	id 3CC9E6B064D; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7C5E56B068E; Tue,  1 Dec 2026 13:15:51 -0500 (EST)
+	id 2BCAC6B0650; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 532036B064A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:15:51 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D354580F47
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:15:50 +0000 (UTC)
-X-FDA: 85496217660.24.41E1D61
-Received: from mta0.migadu.com (out-10.mta0.migadu.com [91.218.175.10])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 68455180003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:15:48 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=qrjMWfB3;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf24.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.10 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 0CDA66B061F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:16:14 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4E0D0120FDF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:13 +0000 (UTC)
+X-FDA: 85496218626.20.92AEF69
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 99AC8A001A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 18:16:11 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GrfsPql7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796148949;
-	b=6YAj0mcId7cjNffSXl7uXKPv8/W6Yog27zZIEwD+AbiZys4QVr7dxGiqcsCuytRXOwW4J9
-	iM+QM22EtqLpAmrTPq+ffMjzfLBpBcOPObPHy2X13FFmsTWMvuSyIwOG+fuQbC0llEscRC
-	2eBpwduqw7p2KXJpJxyWqoE7fVxTs9g=
+	t=1796148971;
+	b=R7Rbol8tScsCG56fmEbDMT4SfwHFK+Lx9JuaZXMeIUiahbT0MaOG+RnRsT0Nv65erWMtk9
+	+SGM0XWerPRRiayO4L5RKE3zZRuUlEXAWW2lcwOqJ6PtSCl29H2jtxEfWaHMzuT0v1DUqr
+	JndhdIlOfiWVkhNhqabc/+KwdWhIh/o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796148949;
+	s=arc-20220608; t=1796148971;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lHtYNCTUS2J4CHnj2NRXVTSVvEK1fPg9CzqeQegpKs0=;
-	b=C0HjvDDCCpMXCjdRufHfOVBMiiBBeFZ1GJBLuWGSgN5zGpMaz/shFHsInIIpJBKiDCsWVK
-	pudoxyzpiGhb3jVkKkvLxwnCmYBI7gSuPDqkKhMLcqGPi1gfPSjmcWTsfVyNsRsgIETHVf
-	iVWLjn3IGzB0Cc/Ye+I6jnkrP/RpCcg=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=0CN0d/SnP0JN5Md8ohmAS0iciRe9aB6DJK8TEaO46AM=;
+	b=7CRRaby3HlKO8CwSErd0faNIK86XvF55we6Rh9haE59FSG1fDRvdQ97TdGTrLPm7Dp0D3X
+	BRBUSfsn+Im4BIT0VaZl99OyKJxvXH1VCd9Ly9Uc4uMsZecH5oxyT9iTXyyiIPL6SBv1sJ
+	USXG5KqY+TfbdoYBsWEMtcdLt4JuRxs=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=qrjMWfB3;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf24.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.10 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=UE04Q5y8Aq2YNjJhilWowghrEfQtafFUWv4rEYZNORI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796148946; v=1; x=1796753746;
- b=qrjMWfB3gVhm1ZlPW9ktoHtjHW0ku0JLx9wkoQJSIfWmr4dtASGs1nC/XbPkN3s33ZjNKC4s
- hhhV5u+U8+kvx8OToHrPbjWNT7V0hDwwZ4GbOXP3fuI8cmIudsdjotPTGqwk5YuptP9a5WRTjEc
- OGkOo96U4GnnuM6vzJ3FDb0c=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 24ff2f2decf247a7;
-	Tue, 01 Dec 2026 18:15:46 +0000
-X-Mizu-Trace-ID: 24ff2f2decf247a7
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 1 Dec 2026 10:15:45 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, 
-	Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/11] cgroup: don't hold cgroup_mutex for cgroup.kill
- and cgroup.freeze
-Message-ID: <aw8OQ2CWiv42U0El@linux.dev>
-References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
- <20261201095532.6e638bcaea0119ef81c69c54@linux-foundation.org>
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GrfsPql7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A688461D25;
+	Tue,  1 Dec 2026 18:16:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3501F00897;
+	Tue,  1 Dec 2026 18:16:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796148970;
+	bh=0CN0d/SnP0JN5Md8ohmAS0iciRe9aB6DJK8TEaO46AM=;
+	h=From:Subject:Date:To:Cc;
+	b=GrfsPql7m6KZnZp8LkZLEhuhZ8DAGTerMNktWfAW40z5Pa2EBK7gL3/m36AkQA6A+
+	 5ixQ5jXTLGIQ6Yx8i2x7yh8f3AOoD1uWVUxDPRxa4jdytn0fF209nyZajP6ylRvEQA
+	 986t0RBWIJeLmI/iv4/+oEHA/zpB43PjiM1DMIEGNnsyTkn1U0PArAh3CQkmaPX0Oe
+	 sBFTr1GoGivcxtmn3gCXXK/u42G79vP1Mx5v4yFFV7XP3ffKqlfH2sLo+d54AeUPRX
+	 Ms8LvGjBb8QdPcf/7IC4+EcvcAH93KldaAiRuSXve5QGILFYoaO/H7VO1op0o/s3hw
+	 cyR3fgSrFquXg==
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Subject: [PATCH v2 0/4] slab AI fixes
+Date: Tue, 01 Dec 2026 19:16:01 +0100
+Message-Id: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201095532.6e638bcaea0119ef81c69c54@linux-foundation.org>
-X-Stat-Signature: iwcqzhkaomjzae3huq9r3ukt7mh584s1
-X-Rspamd-Queue-Id: 68455180003
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOEOD2sC/3WNwQ6CMBBEf4Xs2TVtNSV48j8Mh7YssErAdJFoS
+ P/dgmePLzNvZgWhyCRwKVaItLDwNGYwhwJC78aOkJvMYJSxWpsSZXAeHWPLbxJ0yqtzU9oyVB6
+ y84y0B1m51T+Wl79TmLeRrdGzzFP87IeL3nr/theNCkOrT956srYy1wfFkYbjFDuoU0pfMuYXJ
+ 70AAAA=
+X-Change-ID: 20261127-slab-ai-fixes-a0b04d767c9b
+To: Harry Yoo <harry@kernel.org>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+ David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ stable@vger.kernel.orG
+X-Mailer: b4 0.16.0
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796148948-446718
-X-HE-Meta: U2FsdGVkX1++tLlbE0n0sUJdtI8iwQuByk5UhWpP0d1D82JOIzKwsjb7r8IyGtaH3dokqrceRY7PTnhc9zgukALTjOpi05qne6NOJSfGilasrzc+R/Qwp5R6RFzCcoEpWO28xKqox8TEKIBKxf4ya1GtbjsZqr5furnLD0RKsOtITS4Mlp34je1yPa7/LNVpImrZ3iijo0UXqbIIAlTytIydIdRIQo/N38+YyHpMI3GNDw+NDKE3T4IPhxp9ib5fbk5Y3Rsdc44+1LE5IBALPJuQc0yGfC5JrnXT2t/CgCFB1mDcIM5MU7oA2FSNLweAA3uGyPOc7cQDS5zNawCIwh0G5Hc/aeZbHy7+thVzBhddPJNZU6rHpwmlhxfd/G6W/udpTENg+BQNUp1tkXjPFZxvJ0bNtZbheiG654La73i9lbxc5RljQim3i1j3y6d4H4M6rP9gbu/7/eqxj/1jlU5trbvawNQkHy/X0Z5OQIMOuQ6Puw8m0F39uNuRurWQYYM04nOtweGqyjhBN2jTsiArFF2l2178Cyi5/JItLIZVnH5axrDBcSsm5P5Gagj+cljcckeLUaJxBQMX9nsIY5tLe8W6Gu2hFNKrQ045goeJklFY+TgOjs+kXw54MVyWHasoZg1FJMKgSJi3Xu9Ktq0g5lp6FfjHZIlOn3YkFRV3pX46sO5SfW7/zZVNn3BrLGzzLJrcZ548dWI1CcJKmwieomVsZEkqICGQJT9mF7LWOrLt6zcw8eSVhHQzMln8hoO+ZryaWy/v5weTqP37SFZ4/puixjEIHRLKsbGwBVz3e8z6XrGJ0u6ro8D8ycAaxbgUGOivjx0I14dk6TP57fmRK2m4bw6WlS9QgtXn/d6VDn3SSYyfTgHpqyTJ3gUlSb5GoBVMVKSNuy8R7RYjq7oHTejJoobXrD0rp26FNGw40F66EH7TXJY4UYbCtjAVvDXTD16yB2wabsJdusX
- yOuOaqob
- +BOwHxoeTLmB9iyo2kbCE/qkorzfnNAoA0weSgycVQUb7fGoBbFVT5p+WORALlaoT+1qlI/XM+dYb301Ass9hU3/0tAEXTqpl243/GR4otAShDe+xdI0+75JeSHG9BUcjUqZZJyhrnpLeqKV347PnshVpOONrGcsdUPMn25pSgerNxv+ec/dM72DJIxm1l+d0eHCW5QCW6VFEiN+P+GlTG4inFwzSDJSicRg0H5NKWXtRgBmZ1ESOFfxwOEBpDtXEHb1aVm3MJ3T8YhwlrNF/bdb3joJbY8RWbaHzl+NwDtgUwzX8yKjsNJPn6LHp7+48RDfDjZzjQtNiRGI7tkX63JJL033ROPk2tGSW8ZfhxGZ8Cuj9kErYTWdReieEw0qwVMUjO+Ff85J7qyj8jVRLBHdIeHESHh0PywUbTTmCGETBqsoFb1nvsmsG+f7OEv97uArqdHas4D0EPT9MiIiVxP+1Y77FtpVi7olhvu2uW6qKwXBEzv/hDdWKfx7dr59+fp8e3KeKJVjNqnC9M7eF5Ogt+w==
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 99AC8A001A
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: axr89hyzxno7eed75jzrbo4dzhkjtzb6
+X-HE-Tag: 1796148971-121084
+X-HE-Meta: U2FsdGVkX1/qBys9VtyVbFRYfDBpM9vW3Q8O/gi2cW8UJeSm/vNNS9yiObyNuiR8r3rOwE/I9ic24s/jQ1zksAvGf34HgUJBZR+/O2DYCGMk2WFy9TJsu58MM/qnKbLQP2NzxmVtZ1oPwBOdgV4yHA0F9COWBssEFRKAxa2gOUbE5pAxSIwBerrHdRxL3Z7OpLPlEaelqXXLDHdUsV5GNf0Ef3gnpqU8BhK/SZ3OM+Mg0Pm7771hPBECFxuCZvqU8R+4tsizr07O5zWd4fxgG/7LZI0edMKnHM+a1iP/1cr2SqH9Pt6rOYuuDVl8P6hvtdxjdLlkH7aQ+c+cKHXnbWYmKlpaHH9M3fTXQ7aL0ugL2DHDR28O6sIRqZL+Pq68KZp9/017CdsedOGNwuUA9+W48BTS8achf3JGtRpKGxv+donP79pF/dGT3cOCDzG9X/RUL8va1kdWNmq+Z2eltulgpwI465RWwXJHjdy91uvlEFGhYYApRAJGPg4TQk12HyUgFWx6SQ1dKBdWwmPIIdpv4VC01xxoQ1277X/6gS6uIo9UNZla9HUq0wmIISlHISgL5/jnh7wlTIE2QjkN4wb86IUTtYFhwqG2bF/XFC85PNTNWLYFDP+fjZV4trGBFk+QFQ2LkyxbWQa3Pj2DXSbFjxdSKBziQ7tuszodaKGsMFhdAZsmZK3m1Ro5LwtG7e7JZsPwNeS5cm0wJqCHwwUB9tKe86KhaKwZn9WP8zjwWEaOu/FqiklUZMUCFl99Ou+oG9wUYcQynlbPa9Q77aqQafzGa4ERgTy/SNyqCv0Fe1AKmZQ//Idkn3IB/CyxzN4XJKPdgLk8Lr2fKaRCIKIqnmaJa0WBo2C+JgRnK6VKa+Z8woJJmAhP4mNSSOwnNcBhkO+XdcJplkA58YR82mimqxHDuyd+FjUu+TGEt5gLU3CdzsOm5uXGNxpkh6vUa2o1N4kG62/sjVJ3k4M
+ kmTrJutP
+ kyzu3bLI2AAWJiX6Ty/g0+IkVTbDRuISUzBPvTFC1x680DK0T+/rFayUTHr0N+BVYNPx/gU1hnMM8Y2a8B5OgvZAK4nLRWmAtWHnu5JfqSutjX8zr5vnLOSsZN6hnzIJ3mbhhaE98giQKbkln7LZQmyQMI7D/edqdvqAiyF9KLm7UESZPxeGIsEcWYVonp22cquyaRtfRSzxq3IS6ZnCivau+eEvMEC3QuExVI2kaCgtdgMc83rsRGC0NXVRwZhsFUkjx/b4WkOcpyynmVjG4ow/VLygON5tbiu+RDjlltNUK5AuD4zVqEsJK/kcQOOx6JDncmW/pQiCK5JolG9NTlOQ6DzwsWf3bifnrvi6D85MriqTQ4AbQ4I5TYHEPrPaP0cxaXdNkWALYXgPMZXbhuns9plSGoELqDub0noi42H/z5E7mx42Hul+fK0CmnOSDqC3rYD/6JkMh0MM17NfaQbN5ePx5ivXezSMKBvbWP3L0B8EY0QPHFRWbHcKQokPzXVcaweYE4fbUg6OJOpIocATc8CCMfEDpfAWxeMArdrftIng=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,51 +102,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 09:55:32AM -0800, Andrew Morton wrote:
-> On Mon, 30 Nov 2026 09:34:14 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
-> 
-> > cgroup.kill and cgroup.freeze take cgroup_mutex and hold it while they
-> > walk every task of the subtree. cgroup.kill is how userspace OOM
-> > killers, service managers and container runtimes stop a workload, often
-> > when the system is already under pressure. Waiting for cgroup_mutex
-> > makes the kill as slow as the slowest cgroup operation on the machine.
-> 
-> I gave this series a fairly thorough workout on my LLM-driven live
-> kernel test setup.
-> 
-> I told it "if you hit a bug, fix it and keep going".  It seems to have
-> found four issues, fixed them and then everything worked OK.  Its fixes
-> sped a few things up nicely.  I'll send those 4 patches in reply to the
-> patches which they patch.
-> 
+A bunch of fixes that are marked for stable but not really urgent, based
+on patches from Chris Mason, dispatched to slab maintainers by David.
 
-Thanks a lot for the testing and the fixes.
+This batch is based on (and intended for) slab/for-7.5/misc
 
-Three of the four fixes match changes I already have for v3, after the
-sashiko review of v1:
+Two fixes for sheaf refill with __GFP_NOFAIL allocations and sheaf
+preallocation. Those I've rewritten completely compared to the original
+proposals. May improve slab behavior a bit under low memory conditions.
 
-- the NULL check in the nonleaf freezer selftest (7/11);
-- EBUSY for a switch to threaded while a kill of the cgroup, or of a
-  cgroup below it, is running (10/11);
-- refusing cgroup.kill below a threaded cgroup (10/11). Mainline has
-  this bug too, so v3 also adds it as a separate fix for stable.
+Two fixes related to the rather obscure slub_debug=O boot option, which
+can in theory negatively suprise someone trying to use that mode.
 
-Skipping empty branches in the task pass of the freeze walk (11/11) is
-new to me, and the numbers look good. I'll fold it into the freeze patch
-with your Co-developed-by and Signed-off-by, if that's OK with you.
+Nothing of this should be an exploitable vulnerability, really.
 
-v3 will also fix two more issues that sashiko found in v2. The fork path
-decides whether its SIGKILL is forced from the parent instead of the
-cgroup.kill writer, and the task pass of the freeze walk can visit a
-cgroup that was created below a subtree it skipped.
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+---
+Changes in v2:
+- R-b tags from Harry - thanks!
+- Handle more __GFP_NOFAIL creating pfmemalloc slabs more precisely
+  (sashiko) in patch 2, partially via Harry's suggestion.
+- Address non-critical sashiko feedback to preserve SLAB_OBJ_EXT_IN_OBJ
+  in patches 3+4
+- Link to v1: https://patch.msgid.link/20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org
 
-The populated freeze rows are a bit slower. The freeze walk now takes
-css_set_lock for each task to check which cgroup it is in, and I'll look
-at whether that can be avoided.
+---
+Chris Mason (2):
+      mm/slab: keep caches that drop debug flags unmergeable
+      mm/slab: clear stale layout values in calculate_sizes()
 
-With v3, the four fix patches won't be needed on top.
+Vlastimil Babka (SUSE) (2):
+      mm/slab: drop __GFP_NOFAIL when refilling sheaves
+      mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
 
-Thanks,
-Shakeel
+ mm/slub.c | 75 +++++++++++++++++++++++++++++++++++++++++++++------------------
+ 1 file changed, 54 insertions(+), 21 deletions(-)
+---
+base-commit: 152bb61a6134d1d2b736cead67f653ce57ba559b
+change-id: 20261127-slab-ai-fixes-a0b04d767c9b
 
 
