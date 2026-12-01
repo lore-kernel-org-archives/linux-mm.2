@@ -1,114 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A9AE606A322
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D396A606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 15:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9jKBPCC
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fe3nggSF
 Received: by kanga.kvack.org (Postfix)
-	id 65FEA6B05DC; Tue,  1 Dec 2026 10:21:06 -0500 (EST)
+	id B460E6B05F3; Tue,  1 Dec 2026 10:23:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6377C6B05DE; Tue,  1 Dec 2026 10:21:06 -0500 (EST)
+	id B1DD16B05F8; Tue,  1 Dec 2026 10:23:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 54C826B05EA; Tue,  1 Dec 2026 10:21:06 -0500 (EST)
+	id A5B476B0600; Tue,  1 Dec 2026 10:23:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 351726B05DC
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:21:06 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id BE71F140EEA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:21:05 +0000 (UTC)
-X-FDA: 85495777290.26.0CCAB2D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 18905180014
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:21:03 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id 79D7F6B05F3
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:23:21 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1FB6CA8EB2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:23:21 +0000 (UTC)
+X-FDA: 85495783002.22.90C1FBC
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	by imf06.hostedemail.com (Postfix) with ESMTP id E1B8518000E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:23:16 +0000 (UTC)
 Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l9jKBPCC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	dkim=pass header.d=google.com header.s=20260707 header.b=Fe3nggSF;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf06.hostedemail.com: domain of 3Y-YOawUKCMo5948yw44w1u.s421y3AD-220Bqs0.47w@flex--ptosi.bounces.google.com designates 209.85.218.70 as permitted sender) smtp.mailfrom=3Y-YOawUKCMo5948yw44w1u.s421y3AD-220Bqs0.47w@flex--ptosi.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796138464;
-	b=MKMl1p7WxPg1i6u185ny585qcX0wayK3W6inOoKkXZkFq3XrGpsBHDS515g1wzNFIsLE+t
-	cMp2FKwXEYDpyDvt30y8g1nJnWhu65b9Sk3VfoJo9Q5R/qROeWOCumUXyIDKoxlx3eLRnk
-	FxonR8v1rA/1kThpSI9gGflSy94Y+JQ=
+	t=1796138597;
+	b=uRlC+2YJC2ABOPL6DBTkpmfZfhopQSqlsy8aJGzNenBNqwnJzVXHDoDLtobd391enqE7Xt
+	w6Q8HwHmre5LwD4ZCQTn6pnqejgH4OgVfK+XmVGr0LZ5hTLyptNTnG4LUXwIqhHe5hBnpf
+	jnk9ippCgx9wZCkcEa7uCn0Shysl8II=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796138464;
+	s=arc-20220608; t=1796138597;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=majpTt+IcV65Kn3ekh/MFsNmwr21KjrB/iiqft6T8LE=;
-	b=UFfI7xiD1OTfDXZMSkuQs/IrfhrZebdOyktax8nQ+ac9ZOfesGny7xqBXX3xK68uQgM8F+
-	T+Uuo+Pbxb60tevV9VtiXApfZchJhJtmhhbbH8MyHZK5wv7Gy61+Yt/Jg5xw81b6wgOxAL
-	Bmj6zz9z/HhGwKTOAjWaLQVvvayBgJg=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=2yxmTGel6peJtwcM9GNCvgxrlEnRY0QJMPwRdQHUnwM=;
+	b=UwNkltRO6PMOIZ6N1CQIVuVvF3UNlbzRpM04lDY3AG743sxWEu9UgXAQrCplqUakYBlUgv
+	uh2GvIVcIq+lxuFfqM/3wJEyGoy96fT/ryhyuZPVnKzFnjNsFSrXU5FB+8OdZ0dBUSTACm
+	OCmUHM7IxykmWUM6Pyv8shUsNTsNDJg=
 ARC-Authentication-Results: i=1;
 	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l9jKBPCC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1258743912;
-	Tue,  1 Dec 2026 15:21:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7441F00897;
-	Tue,  1 Dec 2026 15:20:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138462;
-	bh=majpTt+IcV65Kn3ekh/MFsNmwr21KjrB/iiqft6T8LE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l9jKBPCCM+xHYz1Sf+bU8GaUXc80a8Ua3fVXn5w/EI3yX+wzMvVcxmaPUqA2Q/jWb
-	 tl4Zm4eV4gVrlxZs5l1my9oZN5lIHSXuzHUGdzM7flHuc1fSF92hieIA088OXwCfqu
-	 6s36szVT2DsZEDbrro0fcPhIUGB+5wvjrvtXrrZPRh7xfNrSu8yX+MWoqxJcRR47wC
-	 4lZljNF25c5pYY+iRy73UenBR9zUYKU8oEDq+vzO0YGtdjtSIksSiYTmzMUhfRIrsI
-	 2ckEjr0leYdILWzY6qI7Xx8Z8OD/Btsvqx6Da6QziQm/49ihtHi/Uo3aQzpBYMxqDf
-	 WH2EQHSLIaW+Q==
-Date: Tue, 1 Dec 2026 15:20:47 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 0/8] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <aw7kfyJGeLQft7Hj@gremlin>
-References: <cover.1793718940.git.chris@chrisdown.name>
+	dkim=pass header.d=google.com header.s=20260707 header.b=Fe3nggSF;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf06.hostedemail.com: domain of 3Y-YOawUKCMo5948yw44w1u.s421y3AD-220Bqs0.47w@flex--ptosi.bounces.google.com designates 209.85.218.70 as permitted sender) smtp.mailfrom=3Y-YOawUKCMo5948yw44w1u.s421y3AD-220Bqs0.47w@flex--ptosi.bounces.google.com
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c5095dd1514so1082604566b.0
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 07:23:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796138595; x=1796743395; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2yxmTGel6peJtwcM9GNCvgxrlEnRY0QJMPwRdQHUnwM=;
+        b=Fe3nggSFomRo3T/F+1TFoBSdyaKwtadfQLxP5tNA2JyRLyZpLr/NQssDxC8dAEWT/C
+         nCYhKPC8U+xbVHssh9Tzz23hwR2Ud3FuPuQW3rjQf2xYqEEg0QoD+KAXTs1dAwDGU9Lr
+         gdb2IupfcQaOWESmm0PGVByrNo1/LWEdswgaio/2AWmR6DyfPkbPzqDBuK5c9V0fmcnV
+         GV6OVXCZt+JTKFG7KcFLFj5KnsodnvSr9KcZkAp2koz6JVcN6hqP8WtneJq/8DsivdBB
+         M3zVffPNF3kXZTjGx0CG89eXXoEhCGb6D0PAMaRA/SOPmrwC2GYp5sKlCZzjDAqp7vFU
+         OmZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138595; x=1796743395;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2yxmTGel6peJtwcM9GNCvgxrlEnRY0QJMPwRdQHUnwM=;
+        b=slsl0SNmo/4zX4Ox/2hjLFlHGeEqVT+kIexZCiDq3L7kKlR8hbdl4YTmqCWz/2K/F1
+         l36X2/pg9vl8H/RWasNPYoreHat8+JyJNqmzbgARmmcl0usfFXMPlK1PzQLUIlI489o7
+         y5pnMEvLJ62C3OD/qGmqO1b2kdSscv4PvA7ji6CfvmZvlL/X8cIb+s0alnDaMSbHeAso
+         bO87JuVITmoHfE5iX2Z0UwyGbkF9FUztePEKHHW21jdED+7Koet9xjB439c/6e7rygmC
+         rlwK7c1H05Buo2967V9KsDtEgnsHv4MeL+LX7dNBgcsHVmglBQHZZmcxWcC5q0rIAfhp
+         OdAw==
+X-Forwarded-Encrypted: i=1; AL+hErFk3ZcSfpIKWrAd5gGjgdh3gPR0zHXWbr5cmq3+BJ8jPubVd2+HYH44VdosOTypq8WCQgASLV1v4A==@kvack.org
+X-Gm-Message-State: APuU4Z/wjzPDeQzd4gELHFQl8Lhv7fQY/zRARDuRt/HxI+2m+6mDuIyV
+	h2qnLg7CFVxvU6CSwOiQIiXZn+PU05ahwKuQqcl2TPTaISt8aHOjFkxaFbSQzT2keTkMkQ2x512
+	hGw==
+X-Received: from ejgp6.prod.google.com ([2002:a17:906:1b46:b0:c3a:a8e2:413f])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:9c84:b0:c40:80eb:c541
+ with SMTP id a640c23a62f3a-c513a4347e4mr3119334166b.2.1796138595072; Tue, 01
+ Dec 2026 07:23:15 -0800 (PST)
+Date: Tue, 01 Dec 2026 16:22:45 +0100
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1793718940.git.chris@chrisdown.name>
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAETmDmsC/x2MUQqAIBAFrxL73UIKGXSV6MPqVQuaohCBdPekz
+ 4GZKZSRBJnGplDCLVnCVUG1Da2nvQ6wbJVJd9oopQfe5WEPH0NwnJCtjw4M2xu1WBiDnWoaE6r 3b6f5fT8VIArwZgAAAA==
+X-Change-Id: 20261127-fix-mempool-resample-ea561bae66ef
+X-Mailer: b4 0.14.3
+Message-ID: <20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com>
+Subject: [PATCH] kasan: fix resampling of mempool page unpoisoning
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Alexander Potapenko <glider@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Marco Elver <elver@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, kasan-dev@googlegroups.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: 8rkpyxjr8g4e5tqxbbxpyt8zt4ucjbmn
+X-Rspamd-Queue-Id: E1B8518000E
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 18905180014
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: cqxkqwy5hp3buz57khes7qsc47hwfuof
-X-HE-Tag: 1796138463-389007
-X-HE-Meta: U2FsdGVkX18P0V80rW3CWSffQw9xVLgFiDdwzt+7kocroy4eNIs+9YjJpKwfbD74FRhEofOaU7JjmZ0dGOKPY/2cqDaFGn4yIYtmsoQEiX/OlOG7asPV/zm9TP4/z2KL/cubU8CwfCpKbArfuI6Dh6esbMAEI1U+gk2gGcEsl8+IyC7Hkewf1RKLdlWM4QBxMCPcaCCFLMI/qdbPVim/KKPJT/QyjcBR/DILnz2NGr9lo7wyVit4V0OZND9n/WLziBYIB34faTuc9vnvKnYM5vR7CpkjUtN/4lHnp4wke0p2wcp/KNSTaqF71jkvM+c/2Ys3OVJANleU/4/5QeY6tQ9L1o7spx6VvgiDooXjxKCPuRLUvCm6nErNBcVLHB/TTQ36V7KAdWi8fnYTwJYQskUc49a/M5FjNjnp58/ncTVUpU/bXC8aYp1VjL6dmrpd2AJm8OxiqpKjPha/LYSWNPtaZGGxsWf0Y5ab+fPePGLrASN7lnEfsSE4NR4ktkc/89kQDoXOeJmppERRpPJV7NL/M9jlQ0IMhMcEU1HrDPclFdkMBz7pz6C1DfTXAZDlatz471NK2Iil7ZaV2w2EHxnQnC9hKiOV0iUTflXBNFQ10JCaLqEXp0icYwhHUT6h+ityzbUCwsUllcZ+LPXDw3fXk4owKL36d4UXM4KURLGA5pxgDaiLuuEaM+4AXC9gqdnz9Fmi4mTFNW2ha7IE/5vN7qkZgrCSM2dprdgvEeUQlV+HR3ZuW6A+a96hARRV47zWWK06POOUhM5avZEFW0KZBrR7sIau3FYMvqw0GvCT2leUqcNxTNeigUwwtaS2nRRkXatYCVLOpvfebSpS2edbH3/LCXm1LLwzjPUSAMXHeaujXyyDbAgFrrKIHxiLlGNrMiReYfcCdw8Br3rf2iiBqX3a31izaqhr9F//4ubMAFkPZvrOGEFatno7WVuvFO27LldE3u8CRryHgwx
- p6Ik7NTg
- wx8Br8TTzKAo/StP2MSHP0KL3xuVZK5sJ9pcUbWMU7Z4xCxghT056eqRCXpBDcoIvb4S7eyIjCgOV7z0sGPTXqe5thTEFqDjLEg5kusi4aeNanaebONnPeqVIU+TboxI+ZhCGZvTcBGc3VKDSHGsLR9rhynFxDw1HePnWw3ogGZjkvazNNb68V29K3fuwV8NDifTDiPmC16tS+4eAx3618v8vlZMTzxjRgyvHJZYf6fmPeFIsQRjagh1r0ZFrTXjAeia0+H65sNWf9uEsP9YE8atQDAe168OrbFTYJYzJOvn5PKTM1L9LvbhQOGvah0OXCoEcc4Fdf66lfnOuNDDsEr9O1XAVpZUCf6YbAgZfJi5j4z5NEQ52sb93cm7fPnSmm6WO8Xal2KeZJSRGNIoYpN8Uc1Reqx6Ijh9TZsS1tUnNZ8s+KrRFzHMu8bmG/qC7pIHX18l7fhG9Jtzs64pZMRHoTlPXqbomjNNROEGScrhN1cC/6D2r556tHFmlQd4+UARgmbhSBr/8C2ruvZzueiIojA==
+X-HE-Tag: 1796138596-106740
+X-HE-Meta: U2FsdGVkX1/QzwRD6UKJ69WE2TME9xz0QxQH/VKLlMUTuMzM4WJsjnEyoncDDP3SSfUlsalVui6O9Hwgox/jRMb2sR9hcqqKxLKIlAx7kvg0dNPuvuPjgr+DK45j4h/GG3rBqQJEKSbnDmFbIa1q+a3+Lj7lM46ftxoLI+T54LRyJTUnOa2OpXSyDrLYV2EVTeqgFFd7DHmIekjLWchIj3cruCx11CS4zVULx6UudU/RIdlHmKySnbNuvM3xW7GHcO3uemvm18BLI0aVXtX9yGfF2cr9y07DpmYcycmLiV6LVkvNbuQrM5qFhl3/WCM1fD0vWicEZfbbrdyOhgwfam5g+pn6tnWRc3TEcB468TgjZpk5zyRj74tYI2HN+zJUjLwYhTbOT29WmDuqIOBx8k4+8AHos2/a71BTAN4LKRljLqvAylsu9mUulpJywnHxV+7RI/maV9hTNrh9IzJXkMcsUpYx9Yz1V1gPfDH4iHZhgYMdlO4RTfCtVN8xffAT2Z7pYBtkOqlqsK0JsAYOKLAsCqej/pD0tS5y07AxJUVDq3t1eTTVPXoBCNOWWsR86AAIyEuLyfGf+QvRrT7tUW5t8hGNO9Og72fROcY0bqgUjHw2Q+tu6/dSwxTb3CHR4jfrPU9nKW3lugCqm1oHbncXGd7ZSf0SSJhWZFB06rjN66nOow7c3iBwlgMQ3MTnRJ7cmv1za36Z21LAoUizS/kjeHwn0gejq1K72b9TvwGWcn70ReE/iakhrfmnK08IFjrA/nGg922gqbJPZ83OL4C4OAmnLot+pkdm5NMsej3k1dbInB9OZEy/SIZibnPBs/IVsT/Mbmz/RWtNgxh5fyCrVJpwehwJV39GjO7DjH3blU06+Qkta0A4Pl282TlKRlJXwjlKL6chJe7N5aHqeuwFUKDheuu5/x4jsAEw+jMWqnRHVivm1MVAkkk3B2Qut+KcnHfu7SNn5TIQSCl
+ NNBSLPuO
+ Yx5b33l6NGQSFaWjip420zNvNTSjIFanyWZgPwUgRZlcNzsu5gbnNGEiRg0V3UjnfeMPANYaMEiSDco1XrFa2xC1kG4OqsgiGO39DIwDq+dR1asOfPNtQ3BHhhEykbNICCBieLhEhrb7iYB+6sPiqrTVJw94P+lwztyVublUgE9In3qu6BGfD6lHezyMePkVlC1WSwwzdE7/nCfdD+Wl28TtytLS5pRYYnqfJwJdsHxEiT0lMFCqqqcoBQZQ4oNsWoWxU6p7zJfeMIVXtOoDXu8ERTiAyWGGhVFIn4UTQm9CYNKeCpE60lOdSw8YJhsjovVEoHSNDDB3Z0T79Y3dXNtvKQqnKYA7wJ7tQfWqmOulrn6BgFFLz2hiCF77bH0la7cvWVk5IDyprdZ4xLhUD/Vw9r4kWr42it5vUAjLu3qEFFzeVwiJAMG/fr/Uy/1Ez6laumeAPBhwDHb826HYIXYztXKPwiROhzLZdZjmQP3P/b/gpMI3PP3h4KAWl+5s1D3ZWZjMkFrxMou8lgolIe9UyT9IkDgZhlgI4Rt2KCeasmLQxnnvUxkTeHjcn0sShLINb8QyjHf4gYdX0055ZN+6kELxtiI5iQ7yWRPOAhXjFfwYu6EU/YdCv7d1iKeIMoDuC9admIxsqcy2IxTuCuScGcxK1RhINjoUw6gxq+9zpurGSXI0bFsKHGNDScuHBadhFzZVSCgOYYRhyiBd7Ns5i67sv4WULPFjKTKcvef+3ZWHllcs8aHoLvooCKJ18NR3Eg2uTVVnW9LFP3uRAjo5WqhYpuSm6GN36vPSmZbk2HxxyXC2yO5fb9XPcFJvtEoKzc2rrym6Ys0tJm8wxROMx2dXP38o2hp1bKVRlbgCwhNIIXYBBpZkGq8csOyCFTq4Q
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,18 +119,113 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+With CONFIG_KASAN_HW_TAGS and kasan.page_alloc.sample > 1, alloc_pages()
+tags sampled allocations with a random tag while skipped allocations
+are marked with KASAN_TAG_KERNEL.
 
-Thanks for all this. Sorry for not replying sooner.
+When a page-backed mempool caches an allocation in add_element(),
+__kasan_mempool_poison_pages() already skips unsampled pages. However,
+a later remove_element() ends up rolling kasan_sample_page_alloc() a
+second time, from executing __kasan_unpoison_pages() through
+__kasan_mempool_unpoison_pages().
 
-I know you have largely done things in reply to my review, but just given my
-workload this cycle + us being in firefighting mode ([0]) I think this will have
-to wait until next cycle unfortunately.
+When remove_element() rolls a "no-sample" on an element previously
+sampled by alloc_pages(), it skips unpoisoning and the region stays
+tagged with KASAN_PAGE_FREE while page_address(page) is tagged with
+the random tag. Any subsequent access to the allocation (or returning it
+to the mempool) triggers tag mismatches and false-positives such as
 
-(My inbox is a disaster zone that I am trying to regain control of...)
+    "BUG: KASAN: double-free [...] Pointer tag: [fd], memory tag: [fe]"
 
-[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+during mempool_free(), under
 
---
-Cheers, Lorenzo
+    kasan.mode=3Dsync
+    kasan.page_alloc.sample=3D2
+    kasan.page_alloc.sample.order=3D2
+
+Note that in this illustration, mempool then drops the element (as it
+should for genuine double-frees) which leaks its pages, permanently
+shrinking the pool's reserve.
+
+Therefore, skip unsampled allocs in __kasan_mempool_unpoison_pages() and
+remove the double-sampling, as likely originally intended.
+
+Fixes: 44383cef54c0 ("kasan: allow sampling page_alloc allocations for HW_T=
+AGS")
+Fixes: 9f41c59ae316 ("kasan: introduce kasan_mempool_unpoison_pages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+ mm/kasan/common.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/mm/kasan/common.c b/mm/kasan/common.c
+index 4187606a88cf..0c198ad895b4 100644
+--- a/mm/kasan/common.c
++++ b/mm/kasan/common.c
+@@ -137,22 +137,28 @@ asmlinkage void kasan_unpoison_task_stack_below(const=
+ void *watermark)
+ }
+ #endif /* CONFIG_KASAN_STACK */
+=20
+-bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool in=
+it)
++static void unpoison_page_alloc(struct page *page, unsigned int order,
++				bool init)
+ {
+ 	u8 tag;
+ 	unsigned long i;
+=20
++	tag =3D kasan_random_tag();
++	kasan_unpoison(set_tag(page_address(page), tag),
++		       PAGE_SIZE << order, init);
++	for (i =3D 0; i < (1UL << order); i++)
++		page_kasan_tag_set(page + i, tag);
++}
++
++bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool in=
+it)
++{
+ 	if (unlikely(PageHighMem(page)))
+ 		return false;
+=20
+ 	if (!kasan_sample_page_alloc(order))
+ 		return false;
+=20
+-	tag =3D kasan_random_tag();
+-	kasan_unpoison(set_tag(page_address(page), tag),
+-		       PAGE_SIZE << order, init);
+-	for (i =3D 0; i < (1 << order); i++)
+-		page_kasan_tag_set(page + i, tag);
++	unpoison_page_alloc(page, order, init);
+=20
+ 	return true;
+ }
+@@ -527,7 +533,15 @@ bool __kasan_mempool_poison_pages(struct page *page, u=
+nsigned int order,
+ void __kasan_mempool_unpoison_pages(struct page *page, unsigned int order,
+ 				    unsigned long ip)
+ {
+-	__kasan_unpoison_pages(page, order, false);
++	if (unlikely(PageHighMem(page)))
++		return;
++
++	/* Bail out if allocation was excluded due to sampling. */
++	if (!IS_ENABLED(CONFIG_KASAN_GENERIC) &&
++	    page_kasan_tag(page) =3D=3D KASAN_TAG_KERNEL)
++		return;
++
++	unpoison_page_alloc(page, order, false);
+ }
+=20
+ bool __kasan_mempool_poison_object(void *ptr, unsigned long ip)
+
+---
+base-commit: 130b10745521b04ea857b9ac33580c9cb421143b
+change-id: 20261127-fix-mempool-resample-ea561bae66ef
+
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+
 
