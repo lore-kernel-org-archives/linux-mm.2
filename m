@@ -1,146 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B031606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 08:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51C58606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 08:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MlSQBhWK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuvS194F
 Received: by kanga.kvack.org (Postfix)
-	id DA2E36B05B5; Tue,  1 Dec 2026 03:53:11 -0500 (EST)
+	id 25B256B05BA; Tue,  1 Dec 2026 03:54:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D53B36B05B7; Tue,  1 Dec 2026 03:53:11 -0500 (EST)
+	id 20BB26B05BB; Tue,  1 Dec 2026 03:54:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C1B986B05B8; Tue,  1 Dec 2026 03:53:11 -0500 (EST)
+	id 0FB2F6B05BC; Tue,  1 Dec 2026 03:54:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 968CF6B05B5
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:53:11 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 19C47140D7A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:53:11 +0000 (UTC)
-X-FDA: 85494799782.10.5A815D0
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 21CF040005
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:53:08 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MlSQBhWK;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf04.hostedemail.com: domain of mbkchelofficialdev@gmail.com designates 209.85.222.169 as permitted sender) smtp.mailfrom=mbkchelofficialdev@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796115189;
-	b=u8LBdmK4UON09UQRTUyEIN3fJJNF7e/PULHOzmhnwBAzet+YFpAei2Pa4RIpVu3KvFcLeP
-	RDXb7FH5AIW9t9zpaO++Go8EUYMqvjB1GOukeflAZAjOK4siJxNJXOxkUu2LvxbSM/m9W/
-	TVAV4ES52YogBHoWXNRSf6BeHQlbsQo=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796115189;
+	by kanga.kvack.org (Postfix) with ESMTP id E4D716B05BA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:54:54 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 81E6F80D92
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:54:54 +0000 (UTC)
+X-FDA: 85494804108.12.24462D6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id D1DC5140003
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:54:52 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WuvS194F;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of netdev-bot+sinfo@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sinfo@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796115293;
+	b=vnqU6/rHDlGxLCvLpCLsEP3bCQT75FJURsTvg1Cn/Ykm9WiGomvCMsG6QrKf8esCnNb/Yo
+	PYi6Bue17rfH+Mi26xfizsoQl619IU0RPiY3yisHYXGb3wT0P/+VlSH20ommN/Al0BYUk6
+	bJqIVpW2aV1HkCHA1pOyVH5bU1oNnfk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796115293;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rVlShDd3E+RorXnSfSPcUlil0QoauYV9nBo2eipi6GA=;
-	b=Dy6w96KxEgx9UWuv2dgeSDA1q8yf8klzLjLZcfQ3/xnWfdp6mKfT6K2UFogidPGNtybKxL
-	5bdV52aov029BQsOkadH2gp95VatRvK9MK0VQ/D9G/ehec3+bcr6ucP+r1MP9qFk33sKRS
-	tYCgWIJIxnkdBX0TwCbQmjsC1BZ4KdE=
-ARC-Authentication-Results: i=2;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MlSQBhWK;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf04.hostedemail.com: domain of mbkchelofficialdev@gmail.com designates 209.85.222.169 as permitted sender) smtp.mailfrom=mbkchelofficialdev@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-9495d543b91so699064385a.0
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 00:53:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796115188; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ICh7/ddOPBLpdn06u8A7bAQbb/EZfJZDxwv0vtwImKo7gVnOUluMZw1p6apJsTJRc+
-         Z5qSTuRzLDwSNPf4ESFYF/NfR6NjkjkC6qTIePYRMKT18e6nFFJtZOk1fvUU/IPjPi3H
-         /PCpyrDJ01a16ImyMSrMmgecvC2M+lkyDq7ZdGhDJFmKUejcSYv1otcXg8ECx0FQJGke
-         G4+/TBsoPQkzwws9NZfv5+Chby3lUicrr0qRyFTUSd5/VIQN/nYM1xQApFnDkyyvnG4u
-         E3q9eE98yV+/uZ4ZStqlC91eSiLGaLErIynXPNcqIWfphmd60nF+lBo6Xl0tg7ov63Tk
-         RhCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rVlShDd3E+RorXnSfSPcUlil0QoauYV9nBo2eipi6GA=;
-        fh=r3US8SiNRld1Lr4+gpxo5trz8qX+vmAr+fP8oF1CyhM=;
-        b=jcvIXsE50k04uIkD12WoTI7LZcA2fiI/ACi0+6LXuybQjE/y6WsJTZOsNpMHiTwtrk
-         aBddk/juwokOgf6AtnX8yyWMDmaJWKUktM+zMModXWPl2kklAJ0PzIvLQx60niOMMM+t
-         +BMNa3SWN6QcBYdU0k370ToZjAKZ0WhZPow/+ZL+Hbf0FPEgx7bj9b5YuVm0moanq4t3
-         3EFHyT0vfJXqGSW5tGIowmhY/wsDqm9K9FjfUGbPXXwYWOy4wMimPdVZZw0+WyKPxK0F
-         gfjhc47u3m5mBULzUldi4NmbkyxUR2ZlBmt7zp1RKqJCfb+62qfhTuy7FpoR3e7GSo/s
-         Uf5g==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796115188; x=1796719988; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rVlShDd3E+RorXnSfSPcUlil0QoauYV9nBo2eipi6GA=;
-        b=MlSQBhWKsFY0Q+I6E64QYQ9Jtdo2rpesBSFYdXFdYl41pcsbWtk5JYZT84u/+LXW73
-         KeHWd9de0rbdtC6unI7pTJfr0gfK1nviUU+GaSsiBnoZ04+uhv+u/Bb3koTG8f+JHDgA
-         Xj66vMiwiTbIynJ90lWCBr8TKisc7BxyL3QDowa3yieHN4Wx/DDRhoN0miAVXgq4ll/k
-         A2UP8DlEBTEhJ5O279hChN5HeT0/fPjhf1/7ZplLfivGk38TUjUlV+ZoMkJzjUjN2o1L
-         dExIuE66XzYXAQn9wQHos246jpGq2/ut9rAx/AK1f+i3Be2bu3FBn791Oe9MNtUn4mXX
-         2Vyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796115188; x=1796719988;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rVlShDd3E+RorXnSfSPcUlil0QoauYV9nBo2eipi6GA=;
-        b=yNDqB67QzEwj4OeWbFoOKwVGM/yJ2CP9sNHXzv4OmFR1/TZ6skPb69F0gzwcZ5oUL+
-         D4mdQ5x8MndBJ41X6+ygzMrmqld/dXtcEGIYs0ika2y/KuxSwxmvG/UIDa/dAEppZRTa
-         +4e1purC+Hm9h7vliEpnv5UYtQ38qBKHMM3EknXZ04mqIz/On46fcImVlFwwiUfU19Vz
-         ibvXvnQ8eeeRuicVqwC/t9C8UW34JG3HiOyGMdVDz8J+QUsWOlkHz8ypO3FVOE/bxcbT
-         rAOPIezij+MR6D/fTl0STGFZavOkBN8NPx9UEmi64JzeodfK8vOhSgKO66yrjSYXOuhR
-         uZTg==
-X-Forwarded-Encrypted: i=1; AL+hErHKhWRRl/X8PkZEL6TzSLAB5rrIM/na1njlv7fHR0V5rmyD6O8OqxIQpC54Sj0qILkzA1gshqthAQ==@kvack.org
-X-Gm-Message-State: APuU4Z8BGKWgKhP8iDV7OIUoJKhiWu/Dawyvdckrd7wvEF1JBOatAew7
-	rm4xMyB0eHRVWp6BgjP6ehJFTsdDBcJybJDcIS2WdgQoluZTKCIkKZSblklSQf2iKv6/m5lkvAx
-	w4SC2kzDcXBUOYc58WQqhXuclzoO3Y1w=
-X-Gm-Gg: AZFdTZfmgrplIvRk7W640ZtOdQhL8PGO/PSGDfBeWL4WqBBKRo9aezRDWyUjHTusRk/
-	ulZ1PtdHlLa1vpdbORBpSW0+ujPN91Mf+c1fnlDU4sajMOSThxACmeonIbflbPZIsG+44xfK/29
-	+EFuKgr2zQuvpez+snXuNkOZQSg4ZZHjQvfD4MbjMbXf2DJSWrmPHUuhr9ltx3bk4bOAsG44lb3
-	gw86HdzzhIIJ99NgkuKIve31fLt5dXj3eeEzSFswAJFW9hFHp35wWoTc2qWY0gMpGyJ6I8CE66d
-	NmDISaMlV5d4+KpiCu7msxnuxvp88OeP5qhuNoIzLPZco9prVhtFeWKECC5u7jhKaOi+2c5uH8T
-	1XRPrHmbUuuPBLVnVREoFUubz77JLxem5yfhobILe63XZ9QJ82QPvU9+1tQ==
-X-Received: by 2002:a05:620a:4453:b0:949:7502:695 with SMTP id
- af79cd13be357-949bab651bdmr6652475485a.68.1796115188166; Tue, 01 Dec 2026
- 00:53:08 -0800 (PST)
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=ugQwu4gZnKdwClr4tGNm/lZaQpExzKXQWO0LVRcbHYnEC0KBBYq1mu/yLy3mTmc6BT+7q/
+	Zh8ZnAsPCQmanLDq/OT2rjEvZgchzMxKVmKdEs5PZRGKIJQDEhGCUfEXS+SXJsTieVYnke
+	qgKFySQ6PXhN0OOOU6nYEYbYAf/h8pU=
+ARC-Authentication-Results: i=1;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WuvS194F;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of netdev-bot+sinfo@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sinfo@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 857AD61B40;
+	Tue,  1 Dec 2026 08:54:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B6E1F00893;
+	Tue,  1 Dec 2026 08:54:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796115291;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WuvS194FmC4SVqqhjlNbfSKzi26S7/SjWzRl02lNbVPzQo3Az+DugrFhnh6DrlqPJ
+	 b5PqCf3+WS7nPd2AwYDDXh8SsDECMoK7NrNAuMMhZ4qnnNuS/ITM338l4zLHPhU8QC
+	 HXdkcpTJgdU+EQUrsKM7Xo8xDv5guPSbYMhsbNFlq/cxQ0LlzN1aNkzKIJJrwcY/xA
+	 TSqaGo2t+f1LuMQifkaIXZaTr8aiN2oEqbCIvEi62wJSfOFpltoFdjL6Mosgv1nRDp
+	 tFpcjCSGOKGdAOL0fuEGzu0W1QM4M86Nn55x7pcdlqDfUtiFs/YrH5ZJDvT6q+QTka
+	 MxcBA/hifpIjw==
+From: netdev-bot+sinfo@kernel.org
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Uladzislau Rezki <urezki@gmail.com>, netdev@vger.kernel.org,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ "Liam R. Howlett (Google)" <liam@infradead.org>,
+ Davidlohr Bueso <dave@stgolabs.net>, Michal Hocko <mhocko@suse.com>,
+ Baoquan He <bhe@redhat.com>, Alexander Potapenko <glider@google.com>,
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Marco Elver <elver@google.com>,
+ Michal Hocko <mhocko@kernel.org>,
+ Linux Crypto Mailing List <linux-crypto@vger.kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Thomas Graf <tgraf@suug.ch>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ maple-tree@lists.infradead.org, Lorenzo Stoakes <ljs@kernel.org>,
+ Chris Mason <mason@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Andrew Ballance <andrewjballance@gmail.com>, stable@vger.kernel.org,
+ "David Hildenbrand (Arm)" <david@kernel.org>, Jordan Rife <jordan@jrife.io>,
+ Martin KaFai Lau <martin.lau@kernel.org>
+Subject: 
+ Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
+Date: Tue, 01 Dec 2026 08:54:49 +0000
+Message-ID: <179611528924.3305.7865859927988530147@kernel.org>
+In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+References: <auaFhOa5EBz4gJwK@gondor.apana.org.au>
+ <xdzcyoou73blpfdlgy47i2ktrcsffnclerzojpgrxphid54gjc@nicdcvzqx447>
+ <auqtTjXhD8is-y9f@gondor.apana.org.au>
+ <CAHk-=wiE0KG+jkhmJWifXuAVivtB63WCWtdEpGAex7-T0SHd2g@mail.gmail.com>
+ <aurAxRpCwzeyXeVj@gondor.apana.org.au>
+ <CAHk-=wgPvbYRcKpQ8WTH-EYZRgMG0KSH+cZxY5-Hyf+X7JjWsw@mail.gmail.com>
+ <aurJZ81qnbiHH_P1@gondor.apana.org.au> <ausS3LQNkdc6lBy3@milan>
+ <auxDm_YO4oACA_d2@gondor.apana.org.au> <auzOjphJ8DWpXwUy@milan>
+ <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126145257.192636-1-mbkchelofficialdev@gmail.com>
- <20261130141543.3699023-1-aliceryhl@google.com> <20261201.110643.1613182710699989646.tomo@flapping.org>
-In-Reply-To: <20261201.110643.1613182710699989646.tomo@flapping.org>
-From: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-Date: Tue, 1 Dec 2026 10:52:56 +0200
-X-Gm-Features: Aa3M54rh0QdDsl5JSORz66FNLUpY35QyYvitQ3bNl-prWvB02VGvSuG4xXPWkDA
-Message-ID: <CA+YDrKCmfxafJT1X+BZ9WpyscL+GQkTV-VX2AyJ9BGuV63aYRw@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: mm: warn once on invalid VMA range
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: aliceryhl@google.com, ojeda@kernel.org, liam@infradead.org, 
-	fujita.tomonori@gmail.com, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
-	tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com, 
-	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, 
-	nico.antinori.7@gmail.com, linux-mm@kvack.org, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 21CF040005
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: D1DC5140003
+X-Stat-Signature: sbz9huzscq4u4fbhgeejd1bs78tk6z5m
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 53sdhux1wz84sxkk8gnwqgq44q4ay85r
-X-HE-Tag: 1796115188-384527
-X-HE-Meta: U2FsdGVkX1/9kBPOwXUxuZB9VO1+wBr2KBS82nKKa5SbV0xe/+3aiIFmfyJTHM7gsOue98l9V1TjbKNWo5iUzvNIAuI81O3Nq0++qBYRS+ygTgVNwdCtEeRfVLKJEgqSiG84XsF+ejclUzgsBLGo9+bZDVQL2czv8MGiMzNhpPVzk+JOC3PHe32UTmFeAnM10JEDLa99TMUkdGJoK+rWkQXc5Eei9W8xDkuEDhacD9h+/Qr09mSb76kksLBjiL61peAcjN4ZFM/YPcRZFY5cIt2VKho10YrY+MLUDyyvrkyWQD86TUHAmk+aRJJGXQbSAthv3YEqbrkA7uLKfuMd2tm1EIUR5B1fk0aGw78z/5x5mmwoNdjLU/TXCtNiPNjo5xV+sAa3k2Dm5G/TDAGK8xWn0YdgFLu17DYXgV1l2dGwLwWexsMXiMXHewMbCpareSwk90PObJvpFmGrFa3/3XoehNqmSGnbCtTpkpPUDHmwhEFS9inHGKI63sRnuI6oudr3v4tJMGdODa6xExur8gIy3mG5rt3IGUj5CbM0zyHtT+FNEwppLKDm6ek2NxbJnFXw4wutRu+dcxMRzMPOn8QmvZPdbwyDOv5MDhGW8UrNlGa/pVxOrnB4RlTClDWFLIN5RP6G/cw5/2mN9FYf3vebZN95a7x1nS85iLRhZhj3Y8zUGcgC8h5ifv2QGdZhcrh9jUhZ+nr9nE1kfjclaPAi58N+UvAdsSqiXmc6s5DG4yF2G9KuDOlW55LkKSy2cWA4IPH4XrYPkhR/3K3kNiZ59uLKDKQn2qv7KhKXrNNiWbWkfsIqzXjzs/yimyLr/hMQT+Cpm2wsQwuHTkFEwlJaqtm7NgR7Spqv3bCGoPypYB1tfD0kX43qZdIK/Ly3Rxs2ruMQ3jgTncqxWn1uXj6FFyyXI8oQJRmXXQlcZvehxGde0RREzfcUfnqFRPVecp23H1DJS6l26LgYiDL
- SiMTq4YG
- zDV+HjrtqZXqZc20WzRlu2Pa4RY2yuIbmYSWhpWn7I6tKXv7cG4WrzV9uw3ouOKVnsSIsYNCzUD37STrV9NC4X9CQc+KXz8yYhMLyoR0KmmejHFWaj3TxGPxhBXF4jbIpX17aafyH5JkV3nfg8hbOER7Gfqb+adZw6ikyjjKDvN+4Pznef3liLE7HDv8w77pBfObhofkUtVf0FKosshET37rqrXDuZXpLD4ZMRWZKmLjtsCXCxKMNuOPkcm2u4XH2cfa1nFICRv4E2GadySVezl4YB3N92mkS1HWSu5RpDWw8Gks4LgexY1/r3dbmDb4ccdIcTNwWiRyedA0fwt/nMaK8AFpAkW9or8DuehyujaF1k6VvqhuJWODvxelshVd67gV4BtRAnadGZzLFv78dWhW2XJc9DUY1n58lQ42cAXTBkMY+UOBDrLFCk/CNHSBqAwmKkbDb4SP0C5bi9K/3l98zuVTAV5ZOgbeUHW2AaWYwsc4Za6kSgTszJJlPw91c6zts7bQoQj8FKjC2tPlH98c0GoFjYHViyhwr2bm+hUCJS1fqhCgxB/6K2QJz0FOICm7V1V5bV6SC5Qpj4vhoHIG98530DHYEuc0c+uA2Z01dT4LPBC4dqBNbD1CYPSvSK2uhLTCS+5L3BPBVYZK3wMkwt7v5k/0ao3guAyMLWiWXNN4IoRQihPglXtqCGbL102VNDefG0l0gQxKQzmKVaYHOAfxXcc5NKZSlQBu15chKmpHTB4XXyAOTIIAqapiKlF+0U53nDAMibbJ4If+Rv9KI74XStgbc0/w2iDp8qQZOvlQlEbmKvBi7GJtD/SJaTvqBqg99aLLGX+F36/18yiXVaxCqZcCg1QzA
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796115292-12138
+X-HE-Meta: U2FsdGVkX18Fxu9LTJN0fwjHvhcXpB/MZcaBDXDvqmD9oKE0l677cegpQU1HfoWcbXYoz48Qiu4TRZfBI4MhlMzAuXX+vmjs6fxEVSMTbXbRerDPLkWGMZQVXslCAyQXj1JsT3AEPJD2mDZpfxhmYyxSgq/hLLK7v9p+shm8BxL74OEUa1y4ESDbAfP3Rjy4WIDTLg+ZmBqNBJgO/8wsKg6sSaXJuy/PtGJuNZ9TuIYDVEOzpMu8g7X19RXYpOX0kd29EsfawalsPOXqASVG71K/zpajsStR8/KOuAxKUeSGFyQrmlKQCDPq0l7OVbI0aqC6s6bFfQ4FK/hTmcDi2fJREyD4gqe+QY+nVqi20hKyQMlAN7N+XCL2/EqiqW59NLdE8xJLtZ4MyYWsuTR4hMsqKT0UfQ8j9HoMvQzb5Kof/2cr1vXy71rNKBPIX+eiXVhvXcCJ17nO9B07C5ZYf3opvSo/dMA62arjZa+d+j9Xx2qb3cBFJHAnlttlVJ4lm/qpGAMNrRF+Y8LrV7ib307LjAXVrn55qDIBLk/w/+GzeYEikaSV5R6zxTqyR/9oHdSmrlraF7md+djOYP/2IkEIEMdzZCeycgK9OJN/aUcjJJi2ket3vJNynJxFSXqcPcSMJUtBfA+gYz1ct5CNnwtOFv9NQn/xHbulL17qqUjAj95IWLGh0mVUxe1OiV6Vy2oAMJkrZBzPtdQbYg+aiiflDRjr6SZguqajlh0lZ7kwcvm1EkBnvVrrGfJ13Y03gY9x4nlBMVh6A++6mEY2w1NOnZoFh1jGE0jNuXXHm8jnVliTr/A+8i+rwEFI2jyQPzLoO1njVc2rE8xY2Dh9AqxmCSylaqhT7jq48UbSGWRqsjyb0khlqFI5LMyocN5YFqoVkCo1RWigLWLMHpMh3dZMCItV4E9TXbcYKIEGx0YW3RKzaTGeSqiO3HIiXHR/DEDdto58EtZZtFVcZdF
+ 2/b6S6f1
+ JjJ6IwgwtbZ4q9SLzy/I3NKHIayKTNyzW7z+0A57KbGt2otpZ3WmPCVI+30pcEQ6hcRNDIehyWwGcVMS7fjXB0hgXEEvK5oPAirc6h5jBltrEVmkG8Z3+dhUuvyhzES703q8dQj02GzMsnTgQUkkoq9XP2rEAuhHhiOV5C/B8jOwX8Iv/5YRHfjKQltB0/sVIvUT7uq5MrQNGcQWgqZ8qvVBCY6RM043PIF+0i+Lxwat4pHQyfIeeheEacFuQioKFASjd52EHG6RnK/jI9ru3rl56PJdHmawFkUlXfyBOUS6Vi49QLCF94smK/z/RR01aZ1ZXcd8mCLWQVHaBvpQMVzSvMmmrC/k6iNYoyj8KlukzEEWWnpXJbyopbol6H85MYjnkRUpJxT+8JerOUgEG7X2s7c4FWMu4KByTYWmV2GHW9K3SBdndjj1Dgz9k5trQNjOAJrCc58vl08IxQ0hPDXecQD8efdg4GPA7BiZIp7JZLUoraCmE+a0DLUoF57Hu3Uckd3N1xU7F5g8vEjtIfpUnWOgjmsPcxUD7NfHzUTLuQsUBMZ/3eMsXLzKX+uwgE513HhejPY5Kps7vU+LqUnhtPC/Ynop9vvddJ5/2c2tZ2a/3IBf2RXSd9IlLgZjy0+N4481FN8AtYiCwI+ec2wnJNAgz6QM+W1mWhUXWdvtYGWal111E8IvS77k+mp097cL7yC+dm0jEv9e26YOqeHu33NfzRSAgraBsRl2GqQ8Wb4ZEzZ64jP7I4RIx1tXT04kClLnlCeMBckC/3XoLFptVuA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,75 +118,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Fujita, Alice,
+Hi!
 
-Thanks for catching that Binder issue. Makes sense to fix it first so
-user space can't trigger WARN_ON_ONCE().
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-I'll also update the docs to use VmaRef instead of Vma as Alice noted.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-I already tested your warn_on_once!() series and sent a Tested-by.
-Once both your series and the Binder fix land in linux-next, I'll
-rebase and send v4.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Thanks,
-Ivan
-
-=D0=B2=D1=82, 1 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 04:06, FUJI=
-TA Tomonori <tomo@flapping.org>:
->
-> On Mon, 30 Nov 2026 14:15:43 +0000
-> Alice Ryhl <aliceryhl@google.com> wrote:
->
-> > On Thu, Nov 26, 2026 at 04:52:57PM +0200, Ivan Tverdokhleb wrote:
-> >> Use `debug_assert!()` and `pr_warn_once!()` in
-> >> `Vma::zap_vma_range()` to report invalid ranges.
-> >>
-> >> Signed-off-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-> >
-> > (Minor nit: the struct is `VmaRef`, not `Vma`.)
-> >
-> >> --- a/rust/kernel/mm/virt.rs
-> >> +++ b/rust/kernel/mm/virt.rs
-> >> @@ -115,8 +115,10 @@ pub fn end(&self) -> usize {
-> >>      #[inline]
-> >>      pub fn zap_vma_range(&self, address: usize, size: usize) {
-> >>          let (end, did_overflow) =3D address.overflowing_add(size);
-> >> +        debug_assert!(!did_overflow && address >=3D self.start() && s=
-elf.end() >=3D end);
-> >>          if did_overflow || address < self.start() || self.end() < end=
- {
-> >> -            // TODO: call WARN_ONCE once Rust version of it is added
-> >> +            #[cfg(CONFIG_DEBUG_VM)]
-> >> +            crate::pr_warn_once!("Attempt to zap invalid VMA range\n"=
-);
-> >>              return;
-> >>          }
-> >
-> > I agree with Gary's reply on v1 [1] that we actually want `warn_on_once=
-!()`
-> > here rather than `debug_assert!()` + `pr_warn_once!()`.
-> >
-> > The TODO in `zap_vma_range()` specifically exists because we want a rea=
-l
-> > `WARN_ON_ONCE` here. Fujita mentioned on v1 that he already has a
-> > `warn_on_once!()` patch that works across all architectures (including =
-UML,
-> > ARM, and LoongArch), so I'd prefer to wait for `warn_on_once!()` and us=
-e
-> > that directly instead of this change.
->
-> I posted warn_on_once!():
->
-> https://lore.kernel.org/rust-for-linux/20261130230914.739923-1-tomo@flapp=
-ing.org/
->
-> With the current Rust Binder, a bug in user space could trigger
-> WARN_ON_ONCE() here. If a process unmaps the tail of its Binder
-> mapping, the shrinker looks up the vma with inner.vma_addr and calls
-> zap_vma_range() with an address outside the vma. I reproduced this on
-> QEMU.
->
-> Shouldn't this be fixed first, so that only a kernel bug can trigger
-> the warning?
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
