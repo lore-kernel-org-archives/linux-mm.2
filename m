@@ -1,103 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF808606A681
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50E3F606A325
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=f4w/Cb1V
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Z123gCGp
 Received: by kanga.kvack.org (Postfix)
-	id 8A4886B00EF; Tue,  1 Dec 2026 08:51:41 -0500 (EST)
+	id 0BBA96B05B1; Tue,  1 Dec 2026 08:54:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 855706B05B6; Tue,  1 Dec 2026 08:51:41 -0500 (EST)
+	id 0947E6B05B2; Tue,  1 Dec 2026 08:54:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7434A6B05B7; Tue,  1 Dec 2026 08:51:41 -0500 (EST)
+	id EC5926B05B6; Tue,  1 Dec 2026 08:54:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 438BB6B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:51:41 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C9DE180E88
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:51:40 +0000 (UTC)
-X-FDA: 85495551960.27.1A68C28
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
-	by imf19.hostedemail.com (Postfix) with ESMTP id DFE951A0017
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:51:38 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b="f4w/Cb1V";
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C2E536B05B1
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:54:45 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B4B2E120E9D
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:54:44 +0000 (UTC)
+X-FDA: 85495559688.10.628EAFE
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	by imf26.hostedemail.com (Postfix) with ESMTP id BEAF414000E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:54:42 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=Z123gCGp;
 	dmarc=none;
-	spf=pass (imf19.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.42 as permitted sender) smtp.mailfrom=gourry@gourry.net
+	spf=pass (imf26.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.178 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796133099;
-	b=qdA1lVatAe98TO3N4p43jAqBOG9to6Tc0hPpJl86qxdMQB6jj8GDqsDC1Cpe6e0Kjno4Ln
-	a+RFdSceJyHrAu8XnMJOeN1Dc8pqZc0Ww+ohpda1O4pyBvdwqmAcFuseIu6sK50xXdmDX7
-	Q1DVMKCqQ/Ak2282qqwcYwRWmSduMXM=
+	t=1796133282;
+	b=iLv5jOvZ7VCczPK24loeSn279ZuR61T3+X1oTqcMdVajbm9Q8IU1aaP2a1D2+4mLBvz/bF
+	V2cWclE6iXudL3gNzOgWPo9aWheSm0bBGuQwTEy8QBMtyISpf5RvHVRFD9btDsCez2ywqM
+	ynJjr4nIrF7eSuyA9lTVnWwWw4R9TZ4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796133099;
+	s=arc-20220608; t=1796133282;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
-	b=e7eElNna6/UcRp3R7tgdlEnf2Y0mvFvz0tQrbOApJWbuUgPV4uSPWkwKUqp4ixMwbyPIxa
-	XHgCLCa07SFHg72qtU1e0PJq+MWSiiMbfAqYcyXmFKs+Hwr4OuU46rtcLlIYbjQgvlJAl5
-	JtSLbT6OWXyGPS7on3bZM0oMwlIJx6s=
+	bh=Q76tL/2AaXzotuKPUWO8woY2OJcOaBVsX+sIzjFORwo=;
+	b=mXpuXYfdYTc4t7X8anpFJ4NCJciUV4+EljGBALVLYd3Zhfi49mKAyPF66rQyO00L1GxePY
+	zwfNJYRbCD28zMQ+A55sxlsih87R+3RDnCE50475UrCVdKOiL6yLsuhZRsBUdJxjsyZfgM
+	nMkJ2JmM2zwbRw6ad5afiBKdsNbUrVQ=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b="f4w/Cb1V";
+	imf26.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=Z123gCGp;
 	dmarc=none;
-	spf=pass (imf19.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.42 as permitted sender) smtp.mailfrom=gourry@gourry.net
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921367ef6b3so85418676d6.0
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:51:38 -0800 (PST)
+	spf=pass (imf26.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.178 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f20c3aaa5so969041485a.2
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:54:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796133098; x=1796737898; darn=kvack.org;
+        d=gourry.net; s=google; t=1796133282; x=1796738082; darn=kvack.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
-        b=f4w/Cb1Vekmabjm2lTIhxssTr14XRh0Q46bFR5Nt1F5F4btN2JAv0odIJ2P0F15fev
-         QVRgTCmVlB65gxVKjoko31wYDwKLPpSKv1mxf3AVVub48OF0/9Xvs+1qPZ8Por+KkB8E
-         Wdh27fkIaB5no97IcIpczcQR1lm2mTDJMlv1I0h+eW9xdCMwULPXx3ShLOwsBX4o5dcG
-         1/UHDWRYZW1+nuZbfOmYK54ZE1VjIRMbWkNHjv0PkQn1b45dNchklV+KhrZDdYp834CO
-         Nh/UB4tkTdx0xQHV+7wzohIU+mec0vOkBpdQYZQoexeOgvurs/iKLzTIdV44+8WTGfjY
-         UJjA==
+        bh=Q76tL/2AaXzotuKPUWO8woY2OJcOaBVsX+sIzjFORwo=;
+        b=Z123gCGpfr5Fgd0KvMoDHNnMx8S9CdnsIV+0kEdpctFskaafofug/11VVpwxhugVvV
+         /qR7AbnPaNlY3TcJsAHayTy2X06cNH7no37GqvAaq+ZonqN0PFBKE71Yc5aD/5f3ivmc
+         PDkJAHtDwdK/Uz76rIPR1CpO659XsA9Kyv/aOOn3V4Rm4pG03kL6ByGCOG/EbIG7Osod
+         SBCCG2/CcsPhZiqDR8qdADO52VeA4TnaWcX3v5rulm/OZfSBglZPUM6nY29WkgtkzG2C
+         XerGH97ydz8VPUoCsS6i8/WC8tL2AgdfSTWafiL/2HorqnCns1GXTB7fkjlK+dAhegkW
+         x45g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133098; x=1796737898;
+        d=1e100.net; s=20260707; t=1796133282; x=1796738082;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
-        b=YC7e/GCPpufHq4zt9x5M/DlHLBK/pO9lhf1Bh1LNlsyO6xpu379j7AOMMvx9diiD60
-         7x0MywwooAABNBv9+l08ak1+COp5J+7/sz5Y841NMGrkEcFtKxmVKr0A80SPMI1NOxaA
-         Fy7WwEMrP8Hvi4WPovhiZsN3rvyOz+I4GxlF2fcahtJg7ZzmeINW1WWHvr/Hn/lJdVHd
-         r72Spuh/T5ox0XlD5kFh7bZRubluem8sHM6WxxqMBE3mtt10Uxd4KKWt+SwLQ6zur3By
-         AnnMB6S3VXSq+ingZgcE9HwrkZb08wjSppr1ohN7d+BLSBCSo3E0+ah0uvucLCclpgUT
-         Jz/w==
-X-Forwarded-Encrypted: i=1; AL+hErFxAtpe6x+zy12eHVYpBXFW4qA7GHUtBVzxhk5ZiB759jXSD085AYGQvj5vMhZacpvGFgilGtot5A==@kvack.org
-X-Gm-Message-State: APuU4Z8vz+ZFdZuSmUwCW0wg0sulP7qwBaPXaHTZqm+euJfRfHndGy+j
-	Gp0/RcEECjCxSn1SJXH6pHa8XvFSy1UR64zugXWi/LLFw5vfpBOyDBlwcAxuB5U/1Vg=
-X-Gm-Gg: AZFdTZfB3ZZ09loe90KVMBflQfHRPrBedfQMzAootHRmebpbZ6HhMKP5LoctSd+j3WZ
-	I5LaLsrsro0WU2K0W1Web5953ayMU23Bvpl9yHAV5+v05xVeWK96sL6U6TR3NepbZG0P9edD1hk
-	xDtUEhxeGQMbFIqctJNl41LDj6rXOQvN5Y8dmwdDxYgze0Gr/txjQqkD069nyKFpfB3JrC/LB15
-	mT2aMTUv7I51Yle+RBk0NM0ag5F66Y33M36YBr6j3ZX9TurHuDgqY8YWpREhEQGDC9aktvVOwhB
-	oVK15jpmPsC4nyyDdeKL+j7ko40of+K47ABkVQ/04K/VwPpdsBQGjCTgcyrR1fKbpQd/ugqLSQr
-	vzHa0V8wMREm42UuZykmRrR4xxH/5KHjsQ4X83fJsmfSNj+68Bv37cJCF3ZRqo2+SHYHBbo1ybE
-	B1U8jAaGZ4bhLKesTejTeOExexbSu2o4P5M4k6WvluZBcAf02SuDZH9yvnhPfsc3BCQ/Yxw2Lwk
-	8z80T+FdcoSyUegnBjyXNJccYbT6v6ZqieUWdSP4pXYuZ5pam0WDK5zrTzWnWafEbAmwNLuoX0g
-	5AIDC/eY8GmG+6+5dCu5+IHPnxCqh0ZmRRZuigNtDwtD2dYqP00Y15VEO2Ei4BujhpJTUHVmr/E
-	Ji4p2acI=
-X-Received: by 2002:a05:6214:33c5:b0:921:65e5:5da8 with SMTP id 6a1803df08f44-92165e568e4mr492490846d6.56.1796133098015;
-        Tue, 01 Dec 2026 05:51:38 -0800 (PST)
+        bh=Q76tL/2AaXzotuKPUWO8woY2OJcOaBVsX+sIzjFORwo=;
+        b=bSbHgCrAU6QWw4g8OEad4xifcTb4MXCy8eoX1XDoaexfhcSSKxDc8CxT7+0gFqBKoH
+         e+wg4gKH7s6od3xAUB/ljc/4dMPF5edcRkMliXsqAyI7ngsCKr2uwxr+5Hwy0aIs88k4
+         Vt/pjaoqdLVTt9A9jefmUmQDmn553OQwJWGhq6rNz+big/We1pp7wUc7oIQ0R46/xSG5
+         9yDmpB3ACNBu66QvTFEazYJl/EopoDXGLM1VCZsVcrC8XH+oBo/LBfS55WZXRxtUZy9c
+         OAu3RujKAHhdn4ZU/HDmzXHtgYSX9VtPm7WBOFwaw3/Iew397y9rCyDXpPbVKcRklPVT
+         7HFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHpGuhjQMeKSTJ+AgENrzF+mzdZdyRQCSHdSFS4SSQ6YXRtwIMwmG6jNRujql79xHbTJS1+C+HO1Q==@kvack.org
+X-Gm-Message-State: APuU4Z/3K6nqKEY1bf0pZi47CoYI55pP1Qzo8t3/9VY+cQeX3dJgEIci
+	CrCJbSjgjB+Ae7PdQ704Q+exWwjlHQdcJ4vBjqaCHj7/lqkDx2fg0ZNACf5mNipE+OQ=
+X-Gm-Gg: AZFdTZcgZPasPRqMHEEBls1J6BzRR1HLv1oIK+yb98IQBM0yusHr/YO9AEV4Ll0K1mm
+	uZ5HBZl7zUYTUdwmpvH+gfKb6rrka9wL092YmLTSXJ+R3jrOTiYbN/LZKh+v0wq7IwjBF4WN+sQ
+	qQTYbbJV4Q+vRwo77lvNtV2F6sHIr7rHv6Ct/a7jgqGpT0G91QQtkRRWPNtZvk4w41xOpHo4TiV
+	6RE11+UBbE1oATTcJwIX/CvGNUcYBH39leDW/JpiSv9OAnpp2s85ZrYShVKZOlj4SfSofz8QVnn
+	61cqs1r4VAv3cj11Qq6mqT141IOO+dPAQlJhtsXK+NJGmQCWIETs95pLIbWN5K4yuuI+6iG3uZa
+	H/VgtXg4lGqHrJUqogPG6Ay0jiVTtQPjOMuCGtG8Ny7WPRXhHBJmCklLhz2AO5Qf5+gpc23rdyf
+	6x5IgyvsvoNT7xMAMvSCv3vbTP1TojmnPDESY/azwx+mlZkgDcjHfRm5eL1Ct0tyjEqtqPyfKwV
+	kZyCGCbnUKx5OAly2wZAv+j8yYLVf4dnXWtybicrTGj4vmZQUZjuuTNjrXR7j6zYkqA7AKDn3l+
+	busAV1+AS/ucWLbnelobAOFrtrOP0EtOeGMNn1IpHlEKQPyM1TjKChXwltRp5d1DFD1tckdgBiG
+	7qdXsU/8=
+X-Received: by 2002:a05:620a:4591:b0:93e:5060:f929 with SMTP id af79cd13be357-949ba9b64d9mr6709455385a.19.1796133281824;
+        Tue, 01 Dec 2026 05:54:41 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f2186sm329255206d6.29.2026.12.01.05.51.36
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb4219c4sm2840947585a.41.2026.12.01.05.54.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:51:37 -0800 (PST)
+        Tue, 01 Dec 2026 05:54:41 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
- faults
+Subject: Re: [PATCH 20/32] mm/migrate_device: don't collect secretmem pages
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -145,25 +144,25 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
-Date: Tue, 01 Dec 2026 08:51:35 -0500
-Message-Id: <179613309561.412063.10046964756705914254.b4-reply@b4>
+ <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
+Date: Tue, 01 Dec 2026 08:54:39 -0500
+Message-Id: <179613327963.412063.14270849401121185844.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Stat-Signature: z7k87rzq4179y7ihph1w3t9i8eozc4yg
-X-Rspamd-Queue-Id: DFE951A0017
+X-Stat-Signature: ny8hoq3n7ujyuwot3bc5kateaq194akm
+X-Rspamd-Queue-Id: BEAF414000E
 X-Rspamd-Server: rspam02
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-HE-Tag: 1796133098-48129
-X-HE-Meta: U2FsdGVkX18zsOBM804t/1PVOYjo2xa6LZ7GClVaInt6JMA0ZVn94ozzOb6iBxoksVGZStLVDzVLsDYKoJTSl9jegwjnrNcOh7TQmjXdcN1w0xaJlkDonHx/YiVZzVw248HcdpyCCyFWNVoC7rrKA90XNkUbrXo/8oYU0+h4SA8AQjk7cP3uQcfBcPVX9P1KARRRVxTfISLXSYfcyCMV1lC5AUZIKTwHVN5Ke8eJ7bpdIijGunthMzjhBe1i/YWw3vGkH4Dp8UYk5Mi0UfyB2Pb9NOFtYIXPxQ6jOSssih5ZTF+RzdYtp7nrwqJIigWX43PMvyr56SA42X0c5rLuQwxh2YElIRLSZ8Vg/o+J90CKuKeDUUC9yM9PfcYRohB6kmgFKel7xDsEmzjlWJskH6L/PjefcLATBtcxVh1D9IsTPCxFp0EMgBgOVWHoIpWUonwiqmhjebaXAaCbJ+BAaVYLxNqSJ74ZFf4oqTEVcOhDtomCOZEAAQwKAdx/vW+IsVv0h1/MTcwq4i5KDEmvhCIn7HVAuf16g2VFUC0Gd9hUgzTpDDACxr5e0zp0zFxl55S17Jc+GzRGs2RfR+2et/xt3P0p5rQNC8cop3c8HtLjgbOxc6wiROj2QpYcLLsWEzBk385/DKK6IKZQbFysFAH3uhing2vUQtv9kXCRI5S//M+TKOu6+v+WA9v7iRv7Cc0bY2GUEZFxRYTpmU9acaSc4KKFc3K59akY4nhAH5Ri40zhRdsi3lB9Oo0BD+4FcSENc82lIGZwt8PRjLmDF0WiEltTOjOKDQI0NQAHm/Z5e7XzSlq8O9VXs3v+s+Aat8BhW1D4GxBvyDyAIcrc9Jaeckv8PDQlvybbS4YoWFN+srgpFiw6uCrtcUyDbal6zncF1mOgbDzye1JViY6F9PVfAlA1Nf8bG2yKc0NJniv4Jmb4BkzYtA5uG9CeiFBrzqsGN3KNJokAMEGx1Y0
- yeLQxsfs
- 0N8pl4JdPLQy3+Yn6SYw6PzlYIoGiMFrD9Zts88aTaB5dPRNNcwfbvG8Ciat/TBhjyUa1sZIR6wx2QG3v2fGGbihGDxY7BwqfscaMJ4zlBmmkG5Z4FI9kfQkE5wKPTxMy3r8STvpvhVF5RBv/oZGxtHFN7yGm0ulwLaaHk5OfJIKCGhxKEFl8EABBzXjEn5WUM2Zw51TYMg+kDOWYbcSxG0mlyfdKwRAl8xzF5/vb+ooKWpYG+FTzXSMQnz8rOwy6eyDAeUPNMyJQS/o5rkTqbUJ4HpVj9PUmmQVccsUrELBQCMmw4+Rb+rDVQLXYdfD17E5f7cRWD0iUUJH2et1KqV2nPub4dnAK0yvJMy1bO75quZ1W/VKGy1aTEHGRA/qHIGVDAyABetY98wyeMwrIsPV0bZBoli9/W/yvVFi7FhktQSAOq4xl0rCTFe6A1vq2qP2hhcBLkSkgJcnvrwwf1gea78xrhKIvk8Z4YobuC8NpHtQu0goYXJ5TbmHCuZCWB36422Ia8lFDOa/+yekO8Pd+QfMbXtL11m5lGs2hTDZ7mz+eEw36W3IylkpaDteVu4c1alj9ZomSl3z3VVhk5zBTJs8tNgLxo/D6p3rTt9mPDe83XRBXZ0Exr6X2XFZaaLbr
+X-HE-Tag: 1796133282-301330
+X-HE-Meta: U2FsdGVkX18dr4fnj7AwutPGdzpjj95MGmy1YhLtoYskomqYzzTUKd1qk2gHU71bmMUYFK1Jw2zMI6hIBgOYuK8qJx3EZWiVo9CYjrfd4j2cYSOeN37QXGBC3MhPuY0JvFgQlw8I5HHCm6QLDytP96Q2xPsrN8yslKp+RjGY9x+kxzoQj/be+dO+muE3Q99TLQK+U+ILsDtoNHW28afI5EQ4rTlrzqDc/cR9iJDhjdd7tGbiqf77QssYO9iZP7e4/uofhqryE5smxcpNRvkKH5uU+kgJQlNOIDZeSoDka1zTuRYMfyIPp1acEfyrT7mpNFMjlj3PKmics0o51U376QP+EHH3nzM6JAh4VqZRL6F6z6RCDZlQC5gjn/Y4V4RRIZakD5/YgFP9FpUhV0DGGJL/8nZIf+mSoCUQDkc2phBoxxpc51UwbJ7/5udz4cCa0TqIizd11v3ojmFMj5erAXIcNQuSAQH5NHhPInuARJivfvE0bcJjw+RntYldg8mSJNoK/be9VM+xDQr7FxDZilD4c1jGsmRsm/TAbswbYhRic41HS60uHnPtPYkAEELFNSFNA/gDtVJJhJhuaO11KjCDkYp9eMAVsDRBP/agoA3bCEnyMgXoNLqNnbJ9P8FOjYW3m8bIkYHnDEwH/7yeKzlD1RnBuwPJrpwZxAMwO5kdYpCg4J9t4DbM0izgLnEmITe2kP2XOXtQOXuTSAAKAbwWXG5iuqWmGDaZ4L5TAlvzkw+F6TrThHb9q5j2WzYRjd+z5SQWiDF9J18mMrQYzQpA5hINZ6/2tv0YQqk2rDsLTG0uq5a0jy+E8xPPCvQztHoBrJAATCwrnRK+dxsti33chkxHB+WXcrWc6JCyphIKc4KlrD5JXoAG3DqpNC0AB9sbbUXFOoiJ18qKQzcFM7dbK5TTmkQjOHEzDZqf1vvov3e+PTOzwsxnL6PGM4+otoq2UU1urooxqRBKQA6
+ pdYfTcpg
+ 4sE7ei44lRul0hCvOjbALDmemfuEaHJrne7MtZ9uE2SMRfDBEW3mDUAiMI8PrYIYk5dhIMRsW0nYCAWSIB4DAIrsoSQVBWf6bc7kGqLxxwXLn01ccw73+GEHlA7ABuXlwLD4KJ4TJXHS52kg1xg8VgHHybEw5NKCWXDMHf+5KM9dwY1s/sUri0z1lAuIMh4YyPyTGpn9jTEKNK3RsKg9Kz6cpdLqsN06j5dZ2kX7+YMDNF9xNTvr6aHnMQ9zm5BjJ4R64BanWoPtkuBQn2dZ+SJveptFJbcWqSkdXfRp9XFoaVKtwEJ3LVk3fmazsZE+3l6K53lL2mmOeybKTAkeKWh2ZuSp87PoGzmz/md349gHefprpRuu3csK575YmR0W5MTqnybYN0AuB4FSpTMtQK1nTuKcnu7ivisqePTahxu1Su7S7UAFf+tXSfvemBvTyvVcQlgrLpQvq66UgcozyQvCchLj/mIWYM2qrDFKP9RcDGU9jWRZRLyqOuTlZw1uIXWPa2XvyCA0dlS5nRVa6bToXKadAm/cn5BgwyjR/rGrcApBK591vqYw1KUgnJG6OOfCsj3I3j+dxHmAJa8Ap8h274rnfWSSBKIaet3UU26PeAa97SG2faL6QoUn6O9LzECx3PbBN2IkBm/A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -173,31 +172,34 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
-> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
-> that a later write still faults.
+> From: Chris Mason <mason@kernel.org>
 > 
-> A read-only long-term pin can trigger an unshare fault on a huge zero
-> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
-> replacement THP dirty, makes it writable if the VMA allows writes, and
-> drops any UFFD write protection.
+> secretmem folios are removed from the directmap. GUP refuses secretmem
+> VMAs for that reason, but migrate_vma_setup() hands out secretmem folios
+> to drivers.
 > 
-> Consequently, a later write no longer faults, which, for example,
-> bypasses UFFD write protection.
+> Consequently, drivers that are not aware of this might access these
+> folios through the directmap, resulting in a kernel page fault. For
+> example, test_hmm copies the folio content using copy_highpage(), and
+> nouveau and amdkfd use dma_map_page(), where swiotlb bounce buffering
+> reads the folio through the directmap.
 > 
-> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
-> caller splits the PMD. The PTE fault path already handles unsharing
-> while keeping the mapping read-only and preserving UFFD write protection
-> and soft-dirty state.
+> Note that migrate_vma_pages() refuses to migrate file folios to device
+> memory, but only after the driver already copied the folio content.
 > 
-> This has low urgency, as it requires a read-only long-term pin of a huge
-> zero PMD. No need to CC stable.
+> Let's fix it by not collecting secretmem folios in migrate_vma_setup(),
+> just like GUP refuses them.
 > 
-> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
-> Reported-by: Chris Mason <mason@kernel.org>
+> This has low urgency, as it requires a driver to migrate secretmem to
+> device memory.
+> 
+> Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust description and comment ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I continue to think UFFD is the un-gift that keeps on un-giving :[
+tested with test_hmm.c and produced an Oops - enoent after the fix
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
