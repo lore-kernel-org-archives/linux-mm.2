@@ -1,77 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AB29606A68D
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A701606A32C
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bUBFNErB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vawow87f
 Received: by kanga.kvack.org (Postfix)
-	id C8B616B05BB; Tue,  1 Dec 2026 09:19:24 -0500 (EST)
+	id 8BB7E6B05BE; Tue,  1 Dec 2026 09:19:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C14A16B05BD; Tue,  1 Dec 2026 09:19:24 -0500 (EST)
+	id 8928E6B05BF; Tue,  1 Dec 2026 09:19:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ADC486B05BE; Tue,  1 Dec 2026 09:19:24 -0500 (EST)
+	id 7811F6B05C1; Tue,  1 Dec 2026 09:19:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7968F6B05BD
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:19:24 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 037DDA810A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:23 +0000 (UTC)
-X-FDA: 85495621848.12.66540A8
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 0EDD96B05BE
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:19:28 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id A83BEC0F10
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:26 +0000 (UTC)
+X-FDA: 85495621932.26.EDCD489
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 59CC110000C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:21 +0000 (UTC)
+	by imf05.hostedemail.com (Postfix) with ESMTP id 534FA100011
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:19:24 +0000 (UTC)
 Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=bUBFNErB;
+	dkim=pass header.d=intel.com header.s=Intel header.b=Vawow87f;
 	spf=pass (imf05.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com;
 	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796134762;
-	b=4+tGsJ3slV1kmPcqsR5gC3NYKXgk2zKwy8f0yCI9JbZ26AGQ3WhLH4qfUTgs6ySg3bXiAs
-	6CHHZaolrx5fc/OqXsNQjp95zmc4NoWxC1X+3pLKFapllzxB/3gbW65u1V3Uth4DdItQhz
-	KCvRSHq12SBZ2Kb/JxqZ+Y2oC3OWzeQ=
+	t=1796134764;
+	b=1wnMqMCZdeoxISskY5xocSSFfx7UTvwmDO/iyjaWnXTMlcEGoRMoD7sLBBkrKr9M4uRc6k
+	wcqE7RZJoPKC2CtgJSdy1gKlhTImF+cKRXwkY2u7lJejJYKhd6oO85fty4O2GQu6xBiGlT
+	mdsN3gHbHyuGfFeUdQ6LOLuFhTSGUoQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796134762;
+	s=arc-20220608; t=1796134764;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fXtEA4BMwBlw+2kKzhGHehDnjw/qBTQgVF31PPY2/98=;
-	b=BzB2JHCqEHNjwpcZEXNVFD8v8HcNyTGuR87XhP2wYbkVKlsvhyT9zpEzF1ihpKYi4bbebu
-	QWL3eqetSAb78nrfH1HP62dSni+LH9J+1PTv40Y+lLcDhmQ8mTnaJ1yMDYOz8dCUYVVH0J
-	oofcm2QIFAOS1ivPc7spw7w8O/LBhyk=
+	bh=RKas4EnBSW/F8Genlsd8dnwocAI2oIRcEFgB1KJfF3E=;
+	b=nxGO1meTV9RTxHAjXz6d03vuZNeTPqTDUvwqDb4OxlC0+FEjKarHWEjGQKjo5ciOv8s0vq
+	AF26R1ZysDDmOM55dnger9ZxPUkURqGfcNG9fHlMV8rpAbOZa2DAnmExZrtQ0EbkAN5F4L
+	8Rb/AbiECeLhRWaAlhjoXxUAR5QjMrk=
 ARC-Authentication-Results: i=1;
 	imf05.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=bUBFNErB;
+	dkim=pass header.d=intel.com header.s=Intel header.b=Vawow87f;
 	spf=pass (imf05.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com;
 	dmarc=pass (policy=none) header.from=intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796134762; x=1827670762;
+  t=1796134765; x=1827670765;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=fXtEA4BMwBlw+2kKzhGHehDnjw/qBTQgVF31PPY2/98=;
-  b=bUBFNErBXbOCsXceq6qbofOBVAERy4zuDaFGRID2v4Tf0nSRTwUheokU
-   /TWIW/Lx37Xiu9QpiMDAv2lBoMzB55FBVBDn3UkeqB/tbI3BZese8YlvV
-   Xz7vBnpGIP0gutlzMMdPrJnrpbQTvbTBfiTIw/TT/MM7emeIaxf3LTZtn
-   ztvrNCE2SrKrI0xATECfxd0keypRU4W1z1Fz2OTfqukffieXz9hCr3wvk
-   1POSj+kec3E1oQrHJGYFg8DyUEIRZpRXnJ6H0mywkOB0D6cxUoaejrbP/
-   9EdFeZMjcg0zOg6QLKdyQHisJQFHKFA7R5hGrARlz2YmTC2KwKPuwQfDi
+  bh=RKas4EnBSW/F8Genlsd8dnwocAI2oIRcEFgB1KJfF3E=;
+  b=Vawow87fgYf4BeblPDdoFgPekFKLJNZUjDXtsG78xTxpoiIPupfchaoF
+   jVYsALIiRIUSP6YNtVC6ZxyjolDOdhHhmicoOuewt4j7I5knPpMTUOBba
+   n5qstE8jS0iC0NmZ9ObcgOi5zA/VVFfMt/fwIiFe6a4sYqRDwC2KAwS7j
+   zx+g7KXDF/lYVfgCyZARDrM/Ak7sjkNKF58ebBjK2m6nhkER/0wuw2BXN
+   SZizDkVKoCSkqdZpG3ytB6jd8V4uxcK5cpfq0PG53JS224JJ43Tyt6LtI
+   VJHoTzvpXd5B877Hdvze+tSttutupI/KoAXPokYSsoTagrGTh7PBX4yxc
    A==;
-X-CSE-ConnectionGUID: cy/R2qObRvGEg2KZ7ab/Wg==
-X-CSE-MsgGUID: cy+faw7iQWmU5Ds0P2Kk2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019229"
+X-CSE-ConnectionGUID: +07lVFPuQ22VsRvsSoO/Ig==
+X-CSE-MsgGUID: CljE696ZQ3WFhpzvWMHjsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019248"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5019229"
+   d="scan'208";a="5019248"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:19:19 -0800
-X-CSE-ConnectionGUID: JN8zvpzrRNuSYi+yzep7yw==
-X-CSE-MsgGUID: 0dhZqRF7RbinkiTO7+Lm8A==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:19:20 -0800
+X-CSE-ConnectionGUID: tMyaW+xTT/Opx3gmNa256g==
+X-CSE-MsgGUID: 40++lxoFS22QCf9GYEyJcQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13380704"
+   d="scan'208";a="13380715"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa005.fm.intel.com with ESMTP; 01 Dec 2026 06:19:17 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 01 Dec 2026 06:19:18 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
 To: Shivank Garg <shivankg@amd.com>,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
@@ -126,9 +126,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Frank Li <Frank.Li@kernel.org>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Daniel Byrne <daniel1.byrne@intel.com>
-Subject: [RFC PATCH 03/10] mm/migrate: add copy offload registration infrastructure
-Date: Tue,  1 Dec 2026 06:12:52 -0800
-Message-ID: <20261201141259.2124188-4-daniel1.byrne@intel.com>
+Subject: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy driver (dcbm)
+Date: Tue,  1 Dec 2026 06:12:53 -0800
+Message-ID: <20261201141259.2124188-5-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201141259.2124188-1-daniel1.byrne@intel.com>
 References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
@@ -137,17 +137,16 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 59CC110000C
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 534FA100011
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: qmjfhmgqsdijwf83dhqxscupbwcngw98
-X-HE-Tag: 1796134761-381807
-X-HE-Meta: U2FsdGVkX1+mVU1UmCv8YVDjYtoppHQavqyunumoOq/CBTClVMZMPdmoyDVC0oiK/9lz2Hghm+fHw2RuG41NEbIfnbSLrXenfwNTLGl+aZKJggHJIUjndWmv03JvXr8SvNGVtLQYUKQriWpW30CWgdupRN6tWZsNwZVKPEOeZg7h4gocnpdCMkkMOZRkNPLY5Y/n5NrjXdso4sF9KiZgFTiiV/wDKD9nxluEziiKWfar4TOUWy7MPGNOV3Qn3lN0xSUviHiK3eOzNrr+z/a5M24R0TEbioy0pI+p0gGgsbDbPOrDtDz1kdTnn9UN4pLa874AksGOdWdQYvOY+pBhgSYMVGwlVuvxKRVBNtIiKzddx6xKkUpAm53+LyeasRMosWt89ycmvhyp3T+JtE+rj7+XcTRVWKiI/GquuhprGYTyPTSeJPNbRbK2DppZWa3nxpO+8belw0BWOCpufpDm+keON8QxERQ2uaEfoQtEbj1L3ZIA8bTJTh+R6rY/V3gHC/TlfUIksVwF1tTnM42g8LpAs17PdOoCxqLE+9aov5g0h9cAnJ6uLu6Qda+15Ot+CZt7mMAIK2iCUS+egzeXRGgEDNQv8ncPbf2XiZqCweIpvan+5n4RbActOcOBMlTKX9OST0hatNganwrYg6zT07mDlxES9/mj0VbEnGI4bZyCD2pq5ucN3Xf5t9UkgqhB0Iae4BrR36vUucV21LaceKlp9psNAfTBjvwEGHN4+4FPWYY5BJzbf8g20x5KjJvUvCjQIzcdD4oNbJ6pTvYImUD7H931hdaLtZgdDDRGd3PmdhuOKJ6RQX5LGYZEvMwYYdWC5wLSvaZStxU5XEj5nEon6awqbdESph8mvwrkJdb5sgmcbvqW7Ykx7arAOdR4TGLBc2g4r2vaXnxNJhRaFjqsYgGMVDKsdRBSAe8MEBR2R64Fh/yaP94BVqsnqLOVT2VHpTYTF0PVll5j7pd
- z41mbx/d
- 4uwSHznF5AlTKBpeupQWxLe5sga/PPdcyKUr7LrmWorMtC/V0QEOeX/nbFK9WCtBya2JQa8JTzYwFTRd3ZY6PUOQl4l1fPfiA9uaZlRhGpihoie3sEXKZrBbeVULvV53HAVvE7DA8PGX3T2zy1zSyTrqvehmfk5UhtZGaKB0TIVXtCWk6FGSIGUpbYn0uDN+/oweIMnD0PNlqNqYRT4NP1vqZQYuirdUCYDQJGwEY9IFGE9/+8FkXgLVQj8xQe152lqeDWnGQpt4uOY6BAxBJpituAhLICwP0LcekhZ56D4FVRqdLV0zUURRpTciPVeqf0nStEU7glJhRlCYlYhyRlhAB4HPsthLPuqJRnjXVyfngb+tpnxeknL5VjxUjoa7NtyTtFOy8eZYLTG9xlpVIy+xnOdyvHXWi1oVwEXggz+bxlBkB5vgGVH2LGGdORFSj3X3Vmha0c8cbUC2I7Q/ACVvB0CfR91A4WJrBXMr9kGsD6bvyxporbpfgthqO96AyqAplBVc9cQguxbdnZE+yVLZokQqMw49WVJLMk4mUDaog246okR2khokfeqzfGc8gP+lrALVFKUe2jyshaLc8V6ALlDFg2TeB7W778+bUs3Qq2L82XCFtqHrekMx/Whq+8HL4
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: fpxwod7qxnb635nb7tuxaf96ec1g9184
+X-HE-Tag: 1796134764-476941
+X-HE-Meta: U2FsdGVkX19yyyXSrxSckq2MdohsFSFtjc9DDy4GrzQbJ1GQBJm18p0cysLilekXR1FIgC/cBJIVOuR451YSu85zdAaL+h9Xs3auAQapBT5Bhbdvh/Jax8jTXq2bnFU3HT1wBCNxzfrs+9uD/H7Ytg1FDQktMn1GkuqJGZKwT2MbH48XeCtaJfytVE1VnF7Z+tcF7BPR0jroC1TJwCNc6u+uzSFRgEsy8DcyDIVoCRJPA2ByNKooFHftSXNI1NIWaehPE/JL7arH/wxnu+pMgk+bjHYcxW1ZQ+B1e2OA90N4xszIhZY8LSAflBcOq8BSmzcn0psm65Su+t+jswb8pypk2rLydlHqXoSlxDO2sgE+wDD9ojvW7Q2deW2BXfK1HvS2W7Use5SzrofaCy3YEsnCt/Dqpx8kGTLl+S59HuWV/N9mKZ61CoUOHhDSiXtX5tJvF5OP5g4yf1mbtmskSEB13fJMlOeTiMdYFH8ThNsF86PcARyaUaJMIvRzMpxGMOdErk/mC8sxI8jOJtoCUTXpOlf94Ja3w5fyfvmTuvItkjbGO38RxNOq85kXm4ln06L7idtNsjw0ihe0ZZB+2ohLlSo+YUOXkJkmoA8LT2T2Zbh2VLtIvTrBqomixJbmahvV0+XCfzrdzCEE1+IzW20OvyLugCtCxzbrnL9VYyqm6YFxDt4aHRdBGFA12pp+X+EmpgjNGy0dOl3/y8F7aVQminKmkPC+/Bs2cVCf9HSuE+90fgWIOHpRx9TOSaaYcUenBeZPvwcrVv6OBxmONLKDRMCxyjw7GN/ZjYPSEoR6W/BCyjdCu/qy4Cx1Yf4CMYuDZwAWdzyZ26PIGGtDF0FCUsjzHD5eDPgfikp6PnmaqeFMEs/Kf55By8o5ylfwYHK8aZpSasF0/LlxNV6mkcwsCquEbgronp3Im9U+6e2MDgxynlNxRd4UXpd0A72TLlpwt5vdV4aiEdNADSK
+ QDKeI15t
+ AjPvvLOiDf2D/zk7qDwnPo409RdTKUNBA/MDKr/1Z2HgL5Iz085K7tZNSFNEX6jxquApy0E3jWDIE4DTohq9llYXgHiyS+SjkiKPh/dJomyfeOeWE4yAx5WAX9wB2ULtKMhLG+evppw72OcItSQIog+3/2kUs7mDNvdiIkdIbbKEFJPCsKYtzIM26xLsxpy8Z9VwpVXFKEVpLiySIHLGxxQC1Yep6V5sr6CRmO/f1lSCf4JzM36Syou9jRncJpkEeG7TgVKfkQcM0Eqw4Eudnyp4CxRz1PvUlA2D35HDV57KFE8iUAvq4NRPLchq62cqUWGNDr0llgyao8mYLnB4zqcWGHk096+krTIiPS2d0DYKLdzWVbykubBhUIc6BfIvHm3snia6y0T+ChB19NebfMt7r1YV/tUwdCmJemvl77RIhecPY+CS2h6rTLWJNImqyhApxLGZPz0i/vc0lR55wD5ivOa3aVMAfJbS9Kr+/Dk05YMNAKy2vSjr9AYNbEdbitYVpBb7WVZ81cOHktmldDmfWNVoXa8sjRGIg8BuVbdaYF9QopftNOmnUDbBdMo+3OMVaK3EXebxGI//pp9nf53FT0JaEMqNo/sdaHut/Mys64pCwfSKpssM9tMkomVcKvQOxt1BtY39X4h0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,464 +157,607 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Shivank Garg <shivankg@amd.com>
 
-Add a registration interface that lets a single offload provider
-(DMA, multi-threaded CPU copy, etc) take over the batch folio copy
-performed by migrate_pages_batch().
+Add a simple DMAEngine-based migrator that plugs into the page
+migration copy-offload infrastructure and batch-copies folios via
+DMA memcpy channels. It is intended for testing the offload plumbing
+and as a template for future migrators (SDXI, multi-threaded CPU copy,
+etc.).
 
-The provider fills in a struct migrator with an offload_copy()
-callback and calls migrate_offload_register(), passing the set of
-migration reasons it wants to handle. Registration updates the
-migrate_offload_batch_copy_fn() static_call and enables the
-migrate_offload_enabled static branch. migrate_offload_unregister()
-reverts both.
+On success, the dst folios are marked with FOLIO_CONTENT_COPIED so
+__migrate_folio skips the per-folio copy. On any DMA error,
+FOLIO_CONTENT_COPIED market is not set and the migration falls back
+to per-folio CPU copy.
 
-The active_reason_mask is the single source of truth for which migration
-reasons are eligible for batched copy and offload. This is checked with
-the migrate_should_offload(). The active reason mask can be changed at
-runtime via migrate_offload_set_reason_mask(). Also, add
-migrate_offload_reason_mask_parse() and
-migrate_offload_reason_mask_format() so a provider can expose its reason
-mask using migrate_reason_names[] (e.g. "compaction,demotion", "all",
-"none").
+dcbm registers with reason mask with reason mask
+MIGRATE_OFFLOAD_REASONS_ALLOWED, this set can be narrowed at runtime
+via the reason_mask parameter.
 
-Only one migrator can be active at a time. A second registration
-gets -EBUSY, and only the active migrator can unregister itself.
-The static_call dispatch is protected by SRCU so that the
-synchronize_srcu() in unregister waits for all in-flight copy before
-the module reference is dropped.
+Runtime controls are under /sys/module/dcbm/parameters/:
 
-Callbacks must set FOLIO_CONTENT_COPIED on each successfully copied
-dst folio so __migrate_folio() skips the per-folio copy; folios
-without the marker fall back to CPU copy in the move phase.
+  offloading      - enable/disable DMA offload (0/1)
+  nr_dma_chan     - max DMA channels to use (1..N)
+  reason_mask     - reasons to offload: names (e.g. "compaction,demotion"),
+		    "all"/"none" or raw numerical mask.
+  folios_migrated - folios DMA-copied (write to reset)
+  folios_failures - fallback count (write to reset)
 
-Co-developed-by: Mike Day <michael.day@amd.com>
-Signed-off-by: Mike Day <michael.day@amd.com>
+CONFIG_DCBM_DMA selects MIGRATION_COPY_OFFLOAD so enabling the
+driver pulls in the infrastructure automatically.
+
+Channel acquisition uses dma_request_chan_by_mask(DMA_MEMCPY), which
+works for providers that set DMA_PRIVATE (e.g. AMD PTDMA). Generic
+mem-to-mem engines that do not set DMA_PRIVATE (e.g. SDXI) should
+acquire channels via dma_find_channel(DMA_MEMCPY) or the async_tx
+APIs, which can be added in a follow-up.
+
+[Correctness Note:
+ Karim: Descriptor can complete out of order for some dmaengines.
+ so descriptor chaining may yield incorrect results. For correctness
+ we need to add callback to every descriptor
+ https://lore.kernel.org/all/20260619160725.lfcxrbj5go67qy6u@wrangler
+ Shivank: device_prep_dma_memcpy_sg() would solve this.
+]
+
+Reviewed-by: Karim Manaouil <kmanaouil.dev@gmail.com>
 Signed-off-by: Shivank Garg <shivankg@amd.com>
 [daniel: rebased to v7.4-rc2]
 Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 ---
-Patch 3/5 of RFC v6, rebased to v7.4-rc2. No other change. It is here so
+Patch 4/5 of RFC v6, rebased to v7.4-rc2. No other change. It is here so
 that the series applies.
 
- MAINTAINERS                          |   2 +
- include/linux/migrate_copy_offload.h |  69 ++++++++
- mm/Kconfig                           |   6 +
- mm/Makefile                          |   1 +
- mm/migrate.c                         |   9 +-
- mm/migrate_copy_offload.c            | 249 +++++++++++++++++++++++++++
- 6 files changed, 329 insertions(+), 7 deletions(-)
- create mode 100644 include/linux/migrate_copy_offload.h
- create mode 100644 mm/migrate_copy_offload.c
+ drivers/Kconfig                       |   2 +
+ drivers/Makefile                      |   2 +
+ drivers/migrate_offload/Kconfig       |   9 +
+ drivers/migrate_offload/Makefile      |   1 +
+ drivers/migrate_offload/dcbm/Makefile |   1 +
+ drivers/migrate_offload/dcbm/dcbm.c   | 481 ++++++++++++++++++++++++++
+ 6 files changed, 496 insertions(+)
+ create mode 100644 drivers/migrate_offload/Kconfig
+ create mode 100644 drivers/migrate_offload/Makefile
+ create mode 100644 drivers/migrate_offload/dcbm/Makefile
+ create mode 100644 drivers/migrate_offload/dcbm/dcbm.c
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 222b7fc2c3aa..c340345ff124 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17668,9 +17668,11 @@ L:	linux-mm@kvack.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
- F:	include/linux/migrate.h
-+F:	include/linux/migrate_copy_offload.h
- F:	include/linux/migrate_mode.h
- F:	include/trace/events/migrate.h
- F:	mm/migrate.c
-+F:	mm/migrate_copy_offload.c
- F:	mm/migrate_device.c
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index f2bed2ddeb66..3e83a1475cbc 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -253,4 +253,6 @@ source "drivers/cdx/Kconfig"
  
- MEMORY MANAGEMENT - MISC
-diff --git a/include/linux/migrate_copy_offload.h b/include/linux/migrate_copy_offload.h
+ source "drivers/resctrl/Kconfig"
+ 
++source "drivers/migrate_offload/Kconfig"
++
+ endmenu
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 0841ea851847..88cb8e3e88df 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -42,6 +42,8 @@ obj-y				+= clk/
+ # really early.
+ obj-$(CONFIG_DMADEVICES)	+= dma/
+ 
++obj-$(CONFIG_MIGRATION_COPY_OFFLOAD)	+= migrate_offload/
++
+ # SOC specific infrastructure drivers.
+ obj-y				+= soc/
+ obj-$(CONFIG_PM_GENERIC_DOMAINS)	+= pmdomain/
+diff --git a/drivers/migrate_offload/Kconfig b/drivers/migrate_offload/Kconfig
 new file mode 100644
-index 000000000000..97941ebd4979
+index 000000000000..c9f2e21a95cf
 --- /dev/null
-+++ b/include/linux/migrate_copy_offload.h
-@@ -0,0 +1,69 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_MIGRATE_COPY_OFFLOAD_H
-+#define _LINUX_MIGRATE_COPY_OFFLOAD_H
-+
-+#include <linux/bits.h>
-+#include <linux/errno.h>
-+#include <linux/migrate_mode.h>
-+
-+struct list_head;
-+struct module;
-+
-+#define MIGRATOR_NAME_LEN 32
-+
++++ b/drivers/migrate_offload/Kconfig
+@@ -0,0 +1,9 @@
++config DCBM_DMA
++	tristate "DMA Core Batch Migrator"
++	depends on MIGRATION && DMA_ENGINE && 64BIT
++	select MIGRATION_COPY_OFFLOAD
++	help
++	  DMA-based batch copy engine for page migration. Uses
++	  DMAEngine memcpy channels to offload folio data copies
++	  during migration. Primarily intended for testing the copy
++	  offload infrastructure.
+diff --git a/drivers/migrate_offload/Makefile b/drivers/migrate_offload/Makefile
+new file mode 100644
+index 000000000000..9e16018beb15
+--- /dev/null
++++ b/drivers/migrate_offload/Makefile
+@@ -0,0 +1 @@
++obj-$(CONFIG_DCBM_DMA)		+= dcbm/
+diff --git a/drivers/migrate_offload/dcbm/Makefile b/drivers/migrate_offload/dcbm/Makefile
+new file mode 100644
+index 000000000000..56ba47cce0f1
+--- /dev/null
++++ b/drivers/migrate_offload/dcbm/Makefile
+@@ -0,0 +1 @@
++obj-$(CONFIG_DCBM_DMA) += dcbm.o
+diff --git a/drivers/migrate_offload/dcbm/dcbm.c b/drivers/migrate_offload/dcbm/dcbm.c
+new file mode 100644
+index 000000000000..bacbcc689171
+--- /dev/null
++++ b/drivers/migrate_offload/dcbm/dcbm.c
+@@ -0,0 +1,481 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Reasons that may ever be offloaded. A driver's mask is clamped to this.
-+ * Allow all reasons by default.
-+ */
-+#define MIGRATE_OFFLOAD_REASONS_ALLOWED		(BIT(MR_TYPES) - 1)
-+
-+/**
-+ * struct migrator - batch-copy provider for page migration.
-+ * @name: name of the provider.
-+ * @offload_copy: copy @folio_cnt folios from @src_list to @dst_list.
++ * DMA Core Batch Migrator (DCBM)
 + *
-+ *	The migrator may inspect @folio_cnt to decide whether the batch
-+ *	is worth offloading, e.g. skip when the batch is too small to
-+ *	amortize setup cost.
-+ *	The callback must set FOLIO_CONTENT_COPIED in dst->migrate_info
-+ *	for each successfully copied destination folio.
-+ *	Folios without this marker are copied via per-folio CPU copy in
-+ *	the move phase.
++ * Uses DMAEngine memcpy channels to offload batch folio copies during
++ * page migration. Reference driver meant for testing the offload
++ * infrastructure.
 + *
-+ * @owner: module providing the migrator. NULL for built-in (=y) drivers.
++ * Copyright (C) 2024-26 Advanced Micro Devices, Inc.
 + */
-+struct migrator {
-+	char name[MIGRATOR_NAME_LEN];
-+	int (*offload_copy)(struct list_head *dst_list, struct list_head *src_list,
-+			unsigned int folio_cnt);
-+	struct module *owner;
-+};
 +
-+#ifdef CONFIG_MIGRATION_COPY_OFFLOAD
-+int migrate_offload_register(const struct migrator *m, unsigned long reason_mask);
-+int migrate_offload_unregister(const struct migrator *m);
-+int migrate_offload_set_reason_mask(const struct migrator *m, unsigned long mask);
-+int migrate_offload_reason_mask_parse(const char *buf, unsigned long *maskp);
-+int migrate_offload_reason_mask_format(char *buf, unsigned long mask);
-+bool migrate_should_offload(int reason);
-+int migrate_offload_batch_copy(struct list_head *dst_batch,
-+		struct list_head *src_batch, unsigned int nr_batch);
-+#else
-+static inline int migrate_offload_register(const struct migrator *m,
-+		unsigned long reason_mask) { return -EOPNOTSUPP; }
-+static inline int migrate_offload_unregister(const struct migrator *m) { return -EOPNOTSUPP; }
-+static inline int migrate_offload_set_reason_mask(const struct migrator *m,
-+		unsigned long mask) { return -EOPNOTSUPP; }
-+static inline int migrate_offload_reason_mask_parse(const char *buf,
-+		unsigned long *maskp) { return -EOPNOTSUPP; }
-+static inline int migrate_offload_reason_mask_format(char *buf,
-+		unsigned long mask) { return -EOPNOTSUPP; }
-+static inline bool migrate_should_offload(int reason) { return false; }
-+static inline int migrate_offload_batch_copy(struct list_head *dst_batch,
-+		struct list_head *src_batch, unsigned int nr_batch)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif
-+
-+#endif /* _LINUX_MIGRATE_COPY_OFFLOAD_H */
-diff --git a/mm/Kconfig b/mm/Kconfig
-index afff1b25b543..b991ddaef361 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -683,6 +683,12 @@ config MIGRATION
- config DEVICE_MIGRATION
- 	def_bool MIGRATION && ZONE_DEVICE
- 
-+# Page-migration batch-copy offload infrastructure.
-+# Selected by migrator drivers (e.g. CONFIG_DCBM_DMA).
-+config MIGRATION_COPY_OFFLOAD
-+	bool
-+	depends on MIGRATION && 64BIT
-+
- config ARCH_ENABLE_HUGEPAGE_MIGRATION
- 	bool
- 
-diff --git a/mm/Makefile b/mm/Makefile
-index 2a3ec53d62ee..e57dfc365638 100644
---- a/mm/Makefile
-+++ b/mm/Makefile
-@@ -97,6 +97,7 @@ obj-$(CONFIG_FAILSLAB) += failslab.o
- obj-$(CONFIG_FAIL_PAGE_ALLOC) += fail_page_alloc.o
- obj-$(CONFIG_MEMTEST)		+= memtest.o
- obj-$(CONFIG_MIGRATION) += migrate.o
-+obj-$(CONFIG_MIGRATION_COPY_OFFLOAD) += migrate_copy_offload.o
- obj-$(CONFIG_NUMA) += memory-tiers.o
- obj-$(CONFIG_DEVICE_MIGRATION) += migrate_device.o
- obj-$(CONFIG_TRANSPARENT_HUGEPAGE) += huge_memory.o khugepaged.o
-diff --git a/mm/migrate.c b/mm/migrate.c
-index db87d9a09db5..531d54b2185e 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -43,6 +43,7 @@
- #include <linux/sched/sysctl.h>
- #include <linux/memory-tiers.h>
- #include <linux/pagewalk.h>
-+#include <linux/migrate_copy_offload.h>
- 
- #include <asm/tlbflush.h>
- 
-@@ -52,12 +53,6 @@
- #include "page_alloc.h"
- #include "swap.h"
- 
--/* For now, never offload. Wired up in later patch. */
--static bool migrate_should_offload(int reason)
--{
--	return false;
--}
--
- static const struct movable_operations *offline_movable_ops;
- static const struct movable_operations *zsmalloc_movable_ops;
- 
-@@ -2063,7 +2058,7 @@ static int migrate_pages_batch(struct list_head *from,
- 
- 	/* Batch-copy eligible folios before the move phase */
- 	if (!list_empty(&unmap_batch))
--		migrate_folios_mc_copy(&dst_batch, &unmap_batch, nr_batch);
-+		migrate_offload_batch_copy(&dst_batch, &unmap_batch, nr_batch);
- 
- 	retry = 1;
- 	for (pass = 0; pass < nr_pass && retry; pass++) {
-diff --git a/mm/migrate_copy_offload.c b/mm/migrate_copy_offload.c
-new file mode 100644
-index 000000000000..335db8e80556
---- /dev/null
-+++ b/mm/migrate_copy_offload.c
-@@ -0,0 +1,249 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bitops.h>
-+#include <linux/jump_label.h>
-+#include <linux/kstrtox.h>
++#include <linux/module.h>
++#include <linux/dma-mapping.h>
++#include <linux/dmaengine.h>
 +#include <linux/migrate.h>
 +#include <linux/migrate_copy_offload.h>
-+#include <linux/mm.h>
-+#include <linux/module.h>
-+#include <linux/slab.h>
-+#include <linux/srcu.h>
-+#include <linux/static_call.h>
-+#include <linux/string.h>
-+#include <linux/sysfs.h>
 +
-+DEFINE_STATIC_KEY_FALSE(migrate_offload_enabled);
-+DEFINE_SRCU(migrate_offload_srcu);
-+DEFINE_STATIC_CALL(migrate_offload_batch_copy_fn, migrate_folios_mc_copy);
++#define MAX_DMA_CHANNELS	16
 +
-+static DEFINE_MUTEX(migrator_mutex);
-+static const struct migrator *active_migrator;
++static atomic_long_t folios_migrated;
++static atomic_long_t folios_failures;
 +
-+/*
-+ * The active migrator's reason mask. This is the single source of truth
-+ * for which reasons are offloaded.
-+ */
-+static unsigned long active_reason_mask;
++static bool offloading_enabled;
++static unsigned int nr_dma_channels = 1;
++static DEFINE_MUTEX(dcbm_mutex);
 +
-+bool migrate_should_offload(int reason)
++struct dma_work {
++	struct dma_chan *chan;
++	struct completion done;
++	atomic_t pending;
++	struct sg_table *src_sgt;
++	struct sg_table *dst_sgt;
++	bool mapped;
++};
++
++static void dma_completion_callback(void *data)
 +{
-+	if (!static_branch_unlikely(&migrate_offload_enabled))
-+		return false;
++	struct dma_work *work = data;
 +
-+	return READ_ONCE(active_reason_mask) & BIT(reason);
++	if (atomic_dec_and_test(&work->pending))
++		complete(&work->done);
 +}
 +
-+/**
-+ * migrate_offload_reason_mask_parse - parse migration reason mask.
-+ * @buf: input string, either a number (hex/decimal, e.g. "0x101") or a
-+ *	comma-separated list of reason names (see migrate_reason_names[]),
-+ *	e.g. "compaction,demotion". The tokens "all" and "none" select
-+ *	every or no reason.
-+ * @maskp: parsed mask, clamped to MIGRATE_OFFLOAD_REASONS_ALLOWED.
-+ *
-+ * Return: 0 on success, -EINVAL on an unknown name, -ENOMEM on OOM.
-+ */
-+int migrate_offload_reason_mask_parse(const char *buf, unsigned long *maskp)
++static int setup_sg_tables(struct dma_work *work, struct list_head **src_pos,
++			   struct list_head **dst_pos, int nr)
 +{
-+	unsigned long mask;
-+	char *copy, *p, *tok;
-+	int ret = 0;
++	struct scatterlist *sg_src, *sg_dst;
++	struct device *dev;
++	int i, ret;
 +
-+	/* A plain number is treated as a raw mask. */
-+	if (!kstrtoul(buf, 0, &mask))
-+		goto done;
-+
-+	copy = kstrdup(buf, GFP_KERNEL);
-+	if (!copy)
++	work->src_sgt = kmalloc_obj(*work->src_sgt, GFP_KERNEL);
++	if (!work->src_sgt)
 +		return -ENOMEM;
-+	mask = 0;
-+	p = strim(copy);
-+
-+	while ((tok = strsep(&p, ",")) != NULL) {
-+		int i;
-+
-+		tok = strim(tok);
-+		if (!*tok)
-+			continue;
-+		if (!strcmp(tok, "none")) {
-+			mask = 0;
-+			continue;
-+		}
-+		if (!strcmp(tok, "all")) {
-+			mask = MIGRATE_OFFLOAD_REASONS_ALLOWED;
-+			continue;
-+		}
-+		i = match_string(migrate_reason_names, MR_TYPES, tok);
-+		if (i < 0) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		mask |= BIT(i);
++	work->dst_sgt = kmalloc_obj(*work->dst_sgt, GFP_KERNEL);
++	if (!work->dst_sgt) {
++		ret = -ENOMEM;
++		goto err_free_src;
 +	}
-+	kfree(copy);
++
++	ret = sg_alloc_table(work->src_sgt, nr, GFP_KERNEL);
 +	if (ret)
-+		return ret;
-+done:
-+	*maskp = mask & MIGRATE_OFFLOAD_REASONS_ALLOWED;
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(migrate_offload_reason_mask_parse);
++		goto err_free_dst;
++	ret = sg_alloc_table(work->dst_sgt, nr, GFP_KERNEL);
++	if (ret)
++		goto err_free_src_table;
 +
-+/**
-+ * migrate_offload_reason_mask_format - render a reason mask as names.
-+ * @buf: output buffer from kernel_param_ops get.
-+ * @mask: reason mask to render.
-+ *
-+ * Emits a comma-separated list of reason names, or "none".
-+ *
-+ * Return: number of bytes written to @buf.
-+ */
-+int migrate_offload_reason_mask_format(char *buf, unsigned long mask)
-+{
-+	int len = 0, i;
++	sg_src = work->src_sgt->sgl;
++	sg_dst = work->dst_sgt->sgl;
++	for (i = 0; i < nr; i++) {
++		struct folio *src = list_entry(*src_pos, struct folio, lru);
++		struct folio *dst = list_entry(*dst_pos, struct folio, lru);
 +
-+	for_each_set_bit(i, &mask, MR_TYPES)
-+		len += sysfs_emit_at(buf, len, "%s%s",
-+				     len ? "," : "", migrate_reason_names[i]);
-+	if (!len)
-+		return sysfs_emit(buf, "none\n");
++		sg_set_folio(sg_src, src, folio_size(src), 0);
++		sg_set_folio(sg_dst, dst, folio_size(dst), 0);
 +
-+	len += sysfs_emit_at(buf, len, "\n");
-+	return len;
-+}
-+EXPORT_SYMBOL_GPL(migrate_offload_reason_mask_format);
++		*src_pos = (*src_pos)->next;
++		*dst_pos = (*dst_pos)->next;
 +
-+/*
-+ * Hand the batch to the registered migrator. The migrator may decline
-+ * (typically based on batch size), in which case the move phase falls
-+ * back to per-folio CPU copy.
-+ */
-+int migrate_offload_batch_copy(struct list_head *dst_batch,
-+		struct list_head *src_batch, unsigned int nr_batch)
-+{
-+	int idx, rc;
-+
-+	idx = srcu_read_lock(&migrate_offload_srcu);
-+	rc = static_call(migrate_offload_batch_copy_fn)(dst_batch, src_batch, nr_batch);
-+	srcu_read_unlock(&migrate_offload_srcu, idx);
-+	return rc;
-+}
-+
-+/**
-+ * migrate_offload_set_reason_mask - update the active migrator's reason mask.
-+ * @m: migrator (must be the currently active one).
-+ * @mask: new reason mask.
-+ *
-+ * Return: 0 on success, -EINVAL if @m is NULL or not the active migrator.
-+ */
-+int migrate_offload_set_reason_mask(const struct migrator *m, unsigned long mask)
-+{
-+	if (!m)
-+		return -EINVAL;
-+
-+	mask &= MIGRATE_OFFLOAD_REASONS_ALLOWED;
-+
-+	mutex_lock(&migrator_mutex);
-+	if (active_migrator != m) {
-+		mutex_unlock(&migrator_mutex);
-+		return -EINVAL;
-+	}
-+	WRITE_ONCE(active_reason_mask, mask);
-+	mutex_unlock(&migrator_mutex);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(migrate_offload_set_reason_mask);
-+
-+/**
-+ * migrate_offload_register - register a batch-copy provider for page migration.
-+ * @m: migrator to install.
-+ * @reason_mask: initial set of BIT(MR_*) reasons to offload, can be changed
-+ *	later via migrate_offload_set_reason_mask().
-+ *
-+ * Only one provider can be active at a time, returns -EBUSY if another migrator
-+ * is already registered.
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+int migrate_offload_register(const struct migrator *m, unsigned long reason_mask)
-+{
-+	unsigned long mask;
-+	int ret = 0;
-+
-+	if (!m || !m->offload_copy)
-+		return -EINVAL;
-+
-+	mask = reason_mask & MIGRATE_OFFLOAD_REASONS_ALLOWED;
-+
-+	mutex_lock(&migrator_mutex);
-+	if (active_migrator) {
-+		ret = -EBUSY;
-+		goto unlock;
++		if (i < nr - 1) {
++			sg_src = sg_next(sg_src);
++			sg_dst = sg_next(sg_dst);
++		}
 +	}
 +
-+	/* @owner is NULL for built-in (=y) drivers; nothing to ref. */
-+	if (m->owner && !try_module_get(m->owner)) {
++	dev = dmaengine_get_dma_device(work->chan);
++	if (!dev) {
 +		ret = -ENODEV;
-+		goto unlock;
++		goto err_free_dst_table;
 +	}
-+
-+	WRITE_ONCE(active_reason_mask, mask);
-+	static_call_update(migrate_offload_batch_copy_fn, m->offload_copy);
-+	active_migrator = m;
-+	static_branch_enable(&migrate_offload_enabled);
-+
-+unlock:
-+	mutex_unlock(&migrator_mutex);
-+
++	ret = dma_map_sgtable(dev, work->src_sgt, DMA_TO_DEVICE,
++			      DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_NO_KERNEL_MAPPING);
 +	if (ret)
-+		pr_err("migrate_offload: %s: failed to register (%d)\n", m->name, ret);
-+	else
-+		pr_info("migrate_offload: enabled by %s (reason_mask=0x%lx)\n",
-+			m->name, mask);
++		goto err_free_dst_table;
++	ret = dma_map_sgtable(dev, work->dst_sgt, DMA_FROM_DEVICE,
++			      DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_NO_KERNEL_MAPPING);
++	if (ret)
++		goto err_unmap_src;
++
++	/*
++	 * TODO: IOMMU may merge segments unevenly on the two sides, fall back
++	 * bail to CPU copy. In practice, I have not observed merging in tests.
++	 * Handling unequal nents is left for follow-up.
++	 */
++	if (work->src_sgt->nents != work->dst_sgt->nents) {
++		ret = -EINVAL;
++		goto err_unmap_dst;
++	}
++	work->mapped = true;
++	return 0;
++
++err_unmap_dst:
++	dma_unmap_sgtable(dev, work->dst_sgt, DMA_FROM_DEVICE,
++			  DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_NO_KERNEL_MAPPING);
++err_unmap_src:
++	dma_unmap_sgtable(dev, work->src_sgt, DMA_TO_DEVICE,
++			  DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_NO_KERNEL_MAPPING);
++err_free_dst_table:
++	sg_free_table(work->dst_sgt);
++err_free_src_table:
++	sg_free_table(work->src_sgt);
++err_free_dst:
++	kfree(work->dst_sgt);
++	work->dst_sgt = NULL;
++err_free_src:
++	kfree(work->src_sgt);
++	work->src_sgt = NULL;
 +	return ret;
 +}
-+EXPORT_SYMBOL_GPL(migrate_offload_register);
++
++static void cleanup_dma_work(struct dma_work *works, int actual_channels)
++{
++	struct device *dev;
++	int i;
++
++	if (!works)
++		return;
++
++	for (i = 0; i < actual_channels; i++) {
++		if (!works[i].chan)
++			continue;
++
++		dev = dmaengine_get_dma_device(works[i].chan);
++
++		if (works[i].mapped)
++			dmaengine_terminate_sync(works[i].chan);
++
++		if (dev && works[i].mapped) {
++			if (works[i].src_sgt) {
++				dma_unmap_sgtable(dev, works[i].src_sgt,
++						  DMA_TO_DEVICE,
++						  DMA_ATTR_SKIP_CPU_SYNC |
++						  DMA_ATTR_NO_KERNEL_MAPPING);
++				sg_free_table(works[i].src_sgt);
++				kfree(works[i].src_sgt);
++			}
++			if (works[i].dst_sgt) {
++				dma_unmap_sgtable(dev, works[i].dst_sgt,
++						  DMA_FROM_DEVICE,
++						  DMA_ATTR_SKIP_CPU_SYNC |
++						  DMA_ATTR_NO_KERNEL_MAPPING);
++				sg_free_table(works[i].dst_sgt);
++				kfree(works[i].dst_sgt);
++			}
++		}
++		dma_release_channel(works[i].chan);
++	}
++	kfree(works);
++}
++
++static int submit_dma_transfers(struct dma_work *work)
++{
++	struct scatterlist *sg_src, *sg_dst;
++	struct dma_async_tx_descriptor *tx;
++	unsigned long flags = DMA_CTRL_ACK;
++	dma_cookie_t cookie;
++	int i;
++
++	atomic_set(&work->pending, 1);
++
++	sg_src = work->src_sgt->sgl;
++	sg_dst = work->dst_sgt->sgl;
++	for_each_sgtable_dma_sg(work->src_sgt, sg_src, i) {
++		if (i == work->src_sgt->nents - 1)
++			flags |= DMA_PREP_INTERRUPT;
++
++		tx = dmaengine_prep_dma_memcpy(work->chan,
++					       sg_dma_address(sg_dst),
++					       sg_dma_address(sg_src),
++					       sg_dma_len(sg_src), flags);
++		if (!tx) {
++			atomic_set(&work->pending, 0);
++			return -EIO;
++		}
++
++		if (i == work->src_sgt->nents - 1) {
++			tx->callback = dma_completion_callback;
++			tx->callback_param = work;
++		}
++
++		cookie = dmaengine_submit(tx);
++		if (dma_submit_error(cookie)) {
++			atomic_set(&work->pending, 0);
++			return -EIO;
++		}
++		sg_dst = sg_next(sg_dst);
++	}
++	return 0;
++}
 +
 +/**
-+ * migrate_offload_unregister - unregister the active batch-copy provider.
-+ * @m: migrator to remove (must be the currently active one).
-+ *
-+ * Reverts static_call targets and waits for SRCU grace period so that
-+ * no in-flight migration is still calling the driver functions before
-+ * releasing the module.
++ * folios_copy_dma - copy a batch of folios via DMA memcpy
++ * @dst_list: destination folio list
++ * @src_list: source folio list
++ * @nr_folios: number of folios in each list
 + *
 + * Return: 0 on success, negative errno on failure.
 + */
-+int migrate_offload_unregister(const struct migrator *m)
++static int folios_copy_dma(struct list_head *dst_list,
++			   struct list_head *src_list, unsigned int nr_folios)
 +{
-+	struct module *owner;
++	struct folio *dst;
++	struct dma_work *works;
++	struct list_head *src_pos = src_list->next;
++	struct list_head *dst_pos = dst_list->next;
++	int i, folios_per_chan, ret;
++	dma_cap_mask_t mask;
++	int actual_channels = 0;
++	unsigned int max_channels;
 +
-+	if (!m)
-+		return -EINVAL;
++	max_channels = min3(READ_ONCE(nr_dma_channels), nr_folios,
++			    (unsigned int)MAX_DMA_CHANNELS);
 +
-+	mutex_lock(&migrator_mutex);
-+	if (active_migrator != m) {
-+		mutex_unlock(&migrator_mutex);
-+		return -EINVAL;
++	works = kcalloc(max_channels, sizeof(*works), GFP_KERNEL);
++	if (!works)
++		return -ENOMEM;
++
++	dma_cap_zero(mask);
++	dma_cap_set(DMA_MEMCPY, mask);
++
++	for (i = 0; i < max_channels; i++) {
++		works[actual_channels].chan = dma_request_chan_by_mask(&mask);
++		if (IS_ERR(works[actual_channels].chan))
++			break;
++		init_completion(&works[actual_channels].done);
++		actual_channels++;
++	}
++
++	if (actual_channels == 0) {
++		kfree(works);
++		return -ENODEV;
++	}
++
++	for (i = 0; i < actual_channels; i++) {
++		folios_per_chan = nr_folios * (i + 1) / actual_channels -
++				(nr_folios * i) / actual_channels;
++		if (folios_per_chan == 0)
++			continue;
++
++		ret = setup_sg_tables(&works[i], &src_pos, &dst_pos,
++				      folios_per_chan);
++		if (ret)
++			goto err_cleanup;
++	}
++
++	for (i = 0; i < actual_channels; i++) {
++		if (!works[i].mapped)
++			continue;
++		ret = submit_dma_transfers(&works[i]);
++		if (ret)
++			goto err_cleanup;
++	}
++
++	for (i = 0; i < actual_channels; i++) {
++		if (atomic_read(&works[i].pending) > 0)
++			dma_async_issue_pending(works[i].chan);
++	}
++
++	for (i = 0; i < actual_channels; i++) {
++		if (atomic_read(&works[i].pending) == 0)
++			continue;
++		if (!wait_for_completion_timeout(&works[i].done,
++						 msecs_to_jiffies(10000))) {
++			ret = -ETIMEDOUT;
++			goto err_cleanup;
++		}
 +	}
 +
 +	/*
-+	 * Disable the static branch first so new migrate_pages_batch() calls
-+	 * cannot enter the batch path.
++	 * All folios copied; mark each dst with FOLIO_CONTENT_COPIED so
++	 * __migrate_folio() skips the per-folio copy in the move phase.
 +	 */
-+	static_branch_disable(&migrate_offload_enabled);
-+	WRITE_ONCE(active_reason_mask, 0);
-+	static_call_update(migrate_offload_batch_copy_fn, migrate_folios_mc_copy);
-+	owner = active_migrator->owner;
-+	active_migrator = NULL;
-+	mutex_unlock(&migrator_mutex);
++	list_for_each_entry(dst, dst_list, lru)
++		dst->migrate_info |= FOLIO_CONTENT_COPIED;
 +
-+	/* Wait for all in-flight callers to finish before module_put(). */
-+	synchronize_srcu(&migrate_offload_srcu);
-+	if (owner)
-+		module_put(owner);
++	cleanup_dma_work(works, actual_channels);
 +
-+	pr_info("migrate_offload: disabled by %s\n", m->name);
++	atomic_long_add(nr_folios, &folios_migrated);
++	return 0;
++
++err_cleanup:
++	pr_warn_ratelimited("dcbm: DMA copy failed (%d), falling back to CPU\n",
++			    ret);
++	cleanup_dma_work(works, actual_channels);
++
++	atomic_long_add(nr_folios, &folios_failures);
++	return ret;
++}
++
++static const struct migrator dma_migrator = {
++	.name = "DCBM",
++	.offload_copy = folios_copy_dma,
++	.owner = THIS_MODULE,
++};
++
++static unsigned long dcbm_reason_mask = MIGRATE_OFFLOAD_REASONS_ALLOWED;
++
++/* offloading: enable/disable DMA migration offload */
++static int offloading_param_set(const char *val, const struct kernel_param *kp)
++{
++	bool enable;
++	int ret;
++
++	ret = kstrtobool(val, &enable);
++	if (ret)
++		return ret;
++
++	mutex_lock(&dcbm_mutex);
++	if (enable == offloading_enabled) {
++		mutex_unlock(&dcbm_mutex);
++		return 0;
++	}
++	if (enable) {
++		ret = migrate_offload_register(&dma_migrator,
++					       READ_ONCE(dcbm_reason_mask));
++		if (ret) {
++			mutex_unlock(&dcbm_mutex);
++			return ret;
++		}
++		WRITE_ONCE(offloading_enabled, true);
++	} else {
++		migrate_offload_unregister(&dma_migrator);
++		WRITE_ONCE(offloading_enabled, false);
++	}
++	mutex_unlock(&dcbm_mutex);
 +	return 0;
 +}
-+EXPORT_SYMBOL_GPL(migrate_offload_unregister);
++
++static int offloading_param_get(char *buffer, const struct kernel_param *kp)
++{
++	return sysfs_emit(buffer, "%d\n", READ_ONCE(offloading_enabled));
++}
++
++static const struct kernel_param_ops offloading_param_ops = {
++	.set = offloading_param_set,
++	.get = offloading_param_get,
++};
++module_param_cb(offloading, &offloading_param_ops, NULL, 0644);
++MODULE_PARM_DESC(offloading, "Enable DMA migration offload (0/1)");
++
++/* nr_dma_chan: max DMA channels to use per batch */
++static int nr_dma_chan_param_set(const char *val, const struct kernel_param *kp)
++{
++	unsigned int new_val;
++	int ret;
++
++	ret = kstrtouint(val, 0, &new_val);
++	if (ret)
++		return ret;
++	if (new_val < 1 || new_val > MAX_DMA_CHANNELS)
++		return -EINVAL;
++
++	mutex_lock(&dcbm_mutex);
++	WRITE_ONCE(nr_dma_channels, new_val);
++	mutex_unlock(&dcbm_mutex);
++	return 0;
++}
++
++static int nr_dma_chan_param_get(char *buffer, const struct kernel_param *kp)
++{
++	return sysfs_emit(buffer, "%u\n", READ_ONCE(nr_dma_channels));
++}
++
++static const struct kernel_param_ops nr_dma_chan_param_ops = {
++	.set = nr_dma_chan_param_set,
++	.get = nr_dma_chan_param_get,
++};
++module_param_cb(nr_dma_chan, &nr_dma_chan_param_ops, NULL, 0644);
++MODULE_PARM_DESC(nr_dma_chan, "Max DMA channels to use (1..16)");
++
++/* reason_mask: set of MR_* reasons this migrator handles */
++static int reason_mask_param_set(const char *val, const struct kernel_param *kp)
++{
++	unsigned long mask;
++	int ret;
++
++	ret = migrate_offload_reason_mask_parse(val, &mask);
++	if (ret)
++		return ret;
++
++	mutex_lock(&dcbm_mutex);
++	WRITE_ONCE(dcbm_reason_mask, mask);
++	if (offloading_enabled)
++		migrate_offload_set_reason_mask(&dma_migrator, mask);
++	mutex_unlock(&dcbm_mutex);
++	return 0;
++}
++
++static int reason_mask_param_get(char *buffer, const struct kernel_param *kp)
++{
++	return migrate_offload_reason_mask_format(buffer, READ_ONCE(dcbm_reason_mask));
++}
++
++static const struct kernel_param_ops reason_mask_param_ops = {
++	.set = reason_mask_param_set,
++	.get = reason_mask_param_get,
++};
++module_param_cb(reason_mask, &reason_mask_param_ops, NULL, 0644);
++MODULE_PARM_DESC(reason_mask,
++		 "Reasons to offload: comma-separated names (e.g. compaction,demotion), 'all', 'none', or a raw hex mask");
++
++/* folios_migrated / folios_failures: counters; any write resets to 0 */
++static int folios_migrated_param_set(const char *val, const struct kernel_param *kp)
++{
++	atomic_long_set(&folios_migrated, 0);
++	return 0;
++}
++
++static int folios_migrated_param_get(char *buffer, const struct kernel_param *kp)
++{
++	return sysfs_emit(buffer, "%ld\n", atomic_long_read(&folios_migrated));
++}
++
++static const struct kernel_param_ops folios_migrated_param_ops = {
++	.set = folios_migrated_param_set,
++	.get = folios_migrated_param_get,
++};
++module_param_cb(folios_migrated, &folios_migrated_param_ops, NULL, 0644);
++MODULE_PARM_DESC(folios_migrated, "Folios DMA-copied (write to reset)");
++
++static int folios_failures_param_set(const char *val, const struct kernel_param *kp)
++{
++	atomic_long_set(&folios_failures, 0);
++	return 0;
++}
++
++static int folios_failures_param_get(char *buffer, const struct kernel_param *kp)
++{
++	return sysfs_emit(buffer, "%ld\n", atomic_long_read(&folios_failures));
++}
++
++static const struct kernel_param_ops folios_failures_param_ops = {
++	.set = folios_failures_param_set,
++	.get = folios_failures_param_get,
++};
++module_param_cb(folios_failures, &folios_failures_param_ops, NULL, 0644);
++MODULE_PARM_DESC(folios_failures, "DMA-copy failure count (write to reset)");
++
++static int __init dcbm_init(void)
++{
++	pr_info("dcbm: DMA Core Batch Migrator initialized\n");
++	return 0;
++}
++
++static void __exit dcbm_exit(void)
++{
++	mutex_lock(&dcbm_mutex);
++	if (offloading_enabled) {
++		migrate_offload_unregister(&dma_migrator);
++		offloading_enabled = false;
++	}
++	mutex_unlock(&dcbm_mutex);
++
++	pr_info("dcbm: DMA Core Batch Migrator unloaded\n");
++}
++
++module_init(dcbm_init);
++module_exit(dcbm_exit);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Shivank Garg");
++MODULE_DESCRIPTION("DMA Core Batch Migrator");
 -- 
 2.43.0
 
