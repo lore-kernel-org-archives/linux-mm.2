@@ -1,97 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFB52606A339
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47FDB606A334
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 07:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K+7ILSqB
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=WU404/7y
 Received: by kanga.kvack.org (Postfix)
-	id D7E526B00EF; Tue,  1 Dec 2026 02:08:18 -0500 (EST)
+	id 54D646B05B7; Tue,  1 Dec 2026 02:14:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D07E26B05B6; Tue,  1 Dec 2026 02:08:18 -0500 (EST)
+	id 4FF026B05B8; Tue,  1 Dec 2026 02:14:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BCF6F6B05B7; Tue,  1 Dec 2026 02:08:18 -0500 (EST)
+	id 3CBE16B05B9; Tue,  1 Dec 2026 02:14:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9BF866B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:08:18 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 265CC120CD6
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:08:18 +0000 (UTC)
-X-FDA: 85494535476.20.2FAB9ED
-Received: from mta1.migadu.com (out-176.mta1.migadu.com [95.215.58.176])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 3FB81A0011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:08:16 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 180A96B05B7
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 02:14:09 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 06DBC1C4610
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:14:08 +0000 (UTC)
+X-FDA: 85494550176.10.2FF9F4C
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 72D4FA0005
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 07:14:04 +0000 (UTC)
 Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=K+7ILSqB;
-	spf=pass (imf15.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.176 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	dkim=pass header.d=huawei.com header.s=dkim header.b="WU404/7y";
+	spf=pass (imf15.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796108896;
-	b=mUaH1ZpdBISVn5fj/v8rA6Cd0CLfnPkF1W+EFJ1VDjzGexGuWw7I02K6I+luv5krCqswL2
-	s1/Bso0y3oeWhTBXV2B2PpgwnLNJmwT04H4z7EIwf3xFy9Ufv67uYmDRgaE7RrMGKgOqXi
-	jut0AoWhVeuCtUf3Yu04YANtrdBKH9g=
+	t=1796109246;
+	b=Hg7dOewQCVJDrAL/hZjcgEUzmR6RWgXj7XNrhNxu9PJAIfs9i8WccnW92uJ6sBkMn12seK
+	EJHu7L7XCliTsxmQsCXdqvsGXy9vA24+srWWqHFqOSRSBvOtTf+gkBNasxszJ1/3bJ8ebt
+	PoB8q7paC17vB7p9tttxv+WWdDcxcm8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796108896;
+	s=arc-20220608; t=1796109246;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=e/5J0vfv2CO0FhnEt7YsNBITmsvnc++RYav8F3gBubI=;
-	b=DhwEyPJE4t2N1XWBxqlVp62kju/lB90UqMgOS+sFJCDfA4NTgtOD6RqsbXBW6Bg+djeQVP
-	HhsoWfDCaEeVdkh2X5uk7hOui7zrpJxEHxzwUaqiDafXTp7ClGEJl/2epzjS17RmuL/AFo
-	CeXTrZXY9DCIkaYyDgAXCLA1DIErbpE=
+	bh=gJX8SBifUS8+FCjBzORiQsrS0DU/bEuloXYn8fkfMNg=;
+	b=HjJ1qRf6RQFldH4I+gNDTiGkPi6E50lSjKn/ZmOpYJiu/t0/+hao1zcc6yC7SY4EEF1RNd
+	5BvHh5F0YOnrKFv8xbyqTsGqIWAkCLAQtOBl+lYDwa+k4z8bLyyOMEpvrdcgX0HgRnil0C
+	mFYk0IpUACTIDSfPjWUhHMLvdrp44wo=
 ARC-Authentication-Results: i=1;
 	imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=K+7ILSqB;
-	spf=pass (imf15.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.176 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=U4yW6dzXXiTAnFtHvCmub/OaDcRsgPA79o8w8Icsahk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796108893; v=1; x=1796713693;
- b=K+7ILSqBr9DYV3tqLTEfEoC6h9wz54fv7J1yRKbAkfxvo9W6kMXYKQ3y3K092ij2G73n1QZQ
- NIIdjmjtd3ikNGfClxVborQNI5vuA2CXwC65UMBRGpNT2LIF1g4D25yX3zFnDlWd1Jln6lMmcYY
- 1lY7+xBCwNj58jk7OtIqDErI=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id cf95ef76ac9b300d;
-	Tue, 01 Dec 2026 07:08:12 +0000
-X-Mizu-Trace-ID: cf95ef76ac9b300d
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: ndokutovich@gmail.com
-Cc: akpm@linux-foundation.org,
-	david@kernel.org,
-	liam@infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	mhocko@suse.com,
-	rppt@kernel.org,
-	shuah@kernel.org,
-	vbabka@kernel.org,
-	Xu Xin <xu.xin@linux.dev>
-Subject: Re: [PATCH v3 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-Date: Tue,  1 Dec 2026 15:07:58 +0800
-Message-Id: <20261201070758.518354-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130173950.41003-4-ndokutovich@gmail.com>
-References: <20261130173950.41003-4-ndokutovich@gmail.com>
+	dkim=pass header.d=huawei.com header.s=dkim header.b="WU404/7y";
+	spf=pass (imf15.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=gJX8SBifUS8+FCjBzORiQsrS0DU/bEuloXYn8fkfMNg=;
+	b=WU404/7yajPmnWiflFmIWuksTnODt4gCRaickXqCqttbp5P7qWt6SWHvzZc/d8iBJXxXXWTkG
+	gtcF50IJzqFkbvE6BQl5hPcACzdFk/MIp5qS9bq4y76H9WSSJomwIZ+46h2jBWTGZsM9xmniAZK
+	IDCeAljPcNStIiueVDg6shc=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jdsXk05Gtzcb03;
+	Tue,  1 Dec 2026 15:12:38 +0800 (CST)
+Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 566EA202E6;
+	Tue,  1 Dec 2026 15:13:54 +0800 (CST)
+Received: from [10.173.98.163] (10.173.98.163) by
+ whupemk100004.china.huawei.com (7.152.185.74) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 15:13:52 +0800
+Subject: Re: [PATCH 1/9] selftests/mm/memory-failure: check that fsync()
+ reports hard-poisoned dirty page-cache
+To: Kurt Lin <lylin1023@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
+CC: Naoya Horiguchi <nao.horiguchi@gmail.com>, David Hildenbrand
+	<david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
+	<vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+	<mhocko@suse.com>, Shuah Khan <shuah@kernel.org>, Muhammad Usama Anjum
+	<usama.anjum@arm.com>, Amir Goldstein <amir73il@gmail.com>,
+	=?UTF-8?Q?Eugenio_P=c3=a9rez?= <eperezma@redhat.com>, German Maglione
+	<gmaglione@redhat.com>, Miklos Szeredi <miklos@szeredi.hu>, Ryusuke Konishi
+	<konishi.ryusuke@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>, Vivek
+ Goyal <vgoyal@redhat.com>, <linux-mm@kvack.org>
+References: <1c93b263b19d4465899bb81efd62bcb3.1@linux-foundation.org>
+ <20261128183611.2993152-1-lylin1023@gmail.com>
+From: Miaohe Lin <linmiaohe@huawei.com>
+Message-ID: <947da726-5d54-4515-b894-f2d8feeef1a8@huawei.com>
+Date: Tue, 1 Dec 2026 15:13:51 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.6.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261128183611.2993152-1-lylin1023@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk100004.china.huawei.com (7.152.185.74)
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 72D4FA0005
+X-Stat-Signature: 14zrt67tkr15fypgumjez68o4qidz8ne
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 3FB81A0011
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 8qjmoigm7p7mmx6dcnwr8d64tg89bkcc
-X-HE-Tag: 1796108896-357585
-X-HE-Meta: U2FsdGVkX19iZDPNM3uLBBfqdpwmg1V1JLPsJE9/pE/zmNz7F0+VGdYUmPnIkecWSJ8G0xC1gXRApep74Bj1NR610WS2byLBu1EDCEMRZa/WhwyuPjt8lzqXXSIdhB/rJCJfI8gCOi+9k7iN9S143VozDUrbnzaBMledHN85xV2jK/rki0lit/n6K/AkhWGlWHYCk1hc4Xy0U6cZL+a6CEQdEm2zvxWrcWe0H4Ai8+tGo+lNPFTyqfTvQ0Y2FJC6pe2mvZE4zATflii33YqdA45js6QkPP6aBqJhnBcsVTvowQrw97G1eYb89Ze3zjCtrAoE/dfne56yCqpfGeEP6ROZuJ91vqIrHwH1SN7vZyjH5d34L/DOcUHVtng43h8h46Gmj6SgOKeETrPEZkUO7UeQgowtMxdscfdrHfYe9GK6OSjVMLO0oJvhN9WL+cYV32U2uVknNckVYzaoc0WR0uYrshToYw1zJ0tgFF17QObjxKT8BVSW7M6nJJSoxCvHmKetqlPEiN++eknILxUycL8anwOyQK+DgNv9xLdi5+ZsXw810Q30bcPBiAnXHKP0dB77et+UJJBx/2Ko0AnePznoD/UHxysRlir0KThqd9EpjCsqZ4fpjTmtvTaaYfLW1We2fzp+KL8CmdYUDtCRLQ1sSfj50o+Gr8hETpX95MNXWT0bDWbn8i86/hV5LNMVvn0HVfEXhUhY44kCHRzN46PAwR94dxOFH4TEw0vKhTeSTnaxIPwMRWzBfuB0fP9peeI5QyF7keprn8sDPpGavWCavxz6Mkh6e9m0WmxdWQgVtkn20vohtwfsclWNX1bMnntZWUzcOxG7nWi56PyjC4kxPXYGHIdH+766Q/646WZYBFiD2JYAi1xDyoOG8+WUunmGRzhMjQjc3YKD+dK10r4bY/3rKm/LSCYG2BP9P968ESt3NTaq14FB7BuE5c6NB2mySAhr33J8k7rVPjO
- 7I9mumih
- Bj3Sg/JBFFzX1gNvCeh+VNTUuVLd8NXl8MOZBXg0B0F6X2orR8RtHn9N9SwCUnvLpSHL8vfHZV2wwb6JXmDINc52qznjkBNreeW9L4/Niy1mhDRszHAkIf7deIo+PozRJo3oEye2VeHxvp3e2i0Zx8SrK+nnFggfv78aXSEkw/on2rjqReiT8vmN8bVsRMhURoyu/xoxGqy18LJ/HKEi+ypqR/dVa/RIqr0YP42D9A/QDoE5ZDsIxA79uyhsHc/GYCIGkAotsp4HPxtmViQRWBU65iiZz5XKIFThwVXrgci5cdRw2OOYEanE6lSEWa0kfZN6Vp1xBilc9k70PSG/B4NmtGHxovju/xhU6suxDITxu1OW2JgEIjQOunOsZZUfmXKCOb3ooPwoOm2Ur9KStkp7vsmK7vHlgRR+HO3gKlLY9YJFlyekiLrKpXR/eRFNeCgcJhSv7brrVLx+RZ0H8WFmdUiPlNs0TL4q5I6Y5wWn8i/Fac5VrGs+H5CGSzQFp04w1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796109244-408235
+X-HE-Meta: U2FsdGVkX19V1m0ykCEspO92r4Emm+iTETpoEyHvMKQtjZs3R6ms9T2Yq7lye1+IYxZMSUOlb53tSwVs7E6cmyYl+wRrJp+dQLOq8EG4ZcaQi8O51P3HP/XBnCJXOde2nwCr53pXy7XfKv/qWVPpFTeh2EfDq02ag5f9xDFxtitbCizDutGM0hNawUmM/TzR78sZEk+eyH6HyaZNX7Z+0dGkClJSU3SdRv5skjYb2BZTFuYzy5qbpRQS+V6OqwPZVZxcYUEQpOvvVvYtS6pCgE4J/LtcdkArZIx9iC7NiwUnNQnRlk/ei0XkOHg0ZiI4BJN5wHVdCvOoD9RhJhvepdAJqufp/apYqJrO3Jgy5QrVWtl3gzEoeTiOBCKL32lsS8x2HoXf9sEWKrojZJfUKqIiT2Koz8/l7K0MqizMzuVkbKcPnlTrXLE2m9DTaEac4m1sbQspvQeytv+v72ejB6leXNuf2qrPPRkOKgjvGVvK662M3LO92zcZarFMDCA98XCbSvsYLOvc2lx0E3ld97esxbaMqCBK8RJo4R4KE0r+Mjt/kwNEsjD7iTc4qNVsyR2sQ1oPc3vrOhvkELdAZveMpqsbLrFkfNCMm8omdwbg2Npe0ZGesdlKlOa4E0KhuNaufiA3UzrzkSeRm+9qF0yp2DDKJHZRZ89pupjgYaj9JJHne9B24WD1bsitqXZUxpRLvBvSc9AhAjiL0VNwgEzSHSN6mw+NgTxWHJXskl5RNE4eovvsoAvBJb9Bf/zlHKq+M6ygmJnJJcr5kRiFpk77SUm9pI8wr6qPMzFtN594GSaFhn9e2Bsfjz+rgKgcPiy706Oq7oJE2TabG09cPbn7olyFSDyumWY4rW0yn7fq7ixIMv/xr+Z48i1Jqc9WA7tjKML1awpOXGXdCUYGwsMZFpzxui4hAj3eJOStGA1LPcjei/j/+MxGFfWuTZpdtT8Iq4xlI+m1M0vCR9U
+ mLrlLSvM
+ XcuJb7G36+EXg3pq8yTR98alPf61olCcGZEJ64JO3syahp8SvoWO7iz6zguhaRs6f/TIYk73xvw9+qG0DpG/cvptpNCERRHGFmZ0iKx1F2pW/tI+QB2W400R9NuaJ/bSSExCvQJ4vVTNSOVTNfJ+m1OEOAjNwgGH5/D4qzLxrhjxsoUmoEsjj/dzyLL7ouuYG8KtyciPgL4sYGJGNZOUiFx6OaLh3pVMXmZLgsUP1xUbezihkaGAuhbexkboFDQbjlejfnNu3rSzhjgLaPfYgAXWleYXUBqW0lpBF8cHbub7WmzbZUERZGuaBM7WS2cY7Y1PTe9wemClw2HdCjS4R6iFIXstIRQzp1XA3/jIsJ4uVOUII6b3TNimtPk3lgqfOiAnXjdYMZ5O5dKOjZTtptzgY2uTmwQ9478im8Z3Pd5gFoEi8lZBAHlOT+K1OSVmiujDD6aEnzcCnjR4ammZKdDQ0UphxLP03/16eWoOjHu6Icvuw7efjbO3Y6eDhb2EPBnvx/UE1frWxbop2P0P5dEA6jAzFj1axWsGDYP/ByE9gmcs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,46 +111,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> test_prot_none() stores a unique value in every page of a PROT_NONE mapping
-> through /proc/self/mem, which is a forced write.  With the default
-> CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
+On 2026/11/29 2:36, Kurt Lin wrote:
+> Sorry for the rathole, and thanks for following it all the way down.
 > 
->     not ok 5 ptrace write failed
+> On Fri, 27 Nov 2026 22:51:56 -0800, Andrew Morton wrote:
+>> The FUSE server used for this test was a minimal server, not virtiofs.
 > 
-> instead of skipping.  Check the permission at the start of the test and
-> skip when it is denied.
+> I ran the whole series, as in mm-unstable c5941b1abeff, in a virtme-ng
+> guest on an mm-new 87cdbd9bd631 kernel with hwpoison_inject loaded.
+> memory-failure now passes 10 of 10 from virtiofs, where the hard
+> dirty_pagecache case failed before, and still passes on ext4 (loop).
+> 50 runs in a row on each were clean, and run_vmtests.sh -t
+> memory-failure passes from the virtiofs directory.
 > 
-> Commit a3907a3169d0 ("selftests/mm: specify requirement for
-> PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-> mm/config, which applies once that fragment is merged into the kernel
-> configuration; this skip additionally keeps an installed binary from
-> failing on a kernel that was not built that way.
+> Tested with the help of an AI coding assistant.
 > 
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
->  1 file changed, 5 insertions(+)
+> For the whole series:
+> 
+> Tested-by: Kurt Lin <lylin1023@gmail.com>
+> .
 
-Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
+Thanks both! The whole series looks good to me.
 
-> 
-> diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-> index 31c06c72203f..ffb25b250d2f 100644
-> --- a/tools/testing/selftests/mm/ksm_functional_tests.c
-> +++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-> @@ -629,6 +629,11 @@ static void test_prot_none(void)
->  
->  	ksft_print_msg("[RUN] %s\n", __func__);
->  
-> +	if (!proc_mem_force_write_allowed()) {
-> +		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
-> +		return;
-> +	}
-> +
->  	map = mmap_and_merge_range(0x11, size, PROT_NONE, KSM_MERGE_MADVISE);
->  	if (map == MAP_FAILED)
->  		goto unmap;
-> -- 
-> 2.43.0
-> 
+Acked-by: Miaohe Lin <linmiaohe@huawei.com>
+
+Thanks.
+.
+
+
 
