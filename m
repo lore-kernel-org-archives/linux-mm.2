@@ -1,142 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7815F606A331
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8910B606A689
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqVQTvZ1
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOKxXIrh
 Received: by kanga.kvack.org (Postfix)
-	id 8EA636B05B4; Tue,  1 Dec 2026 11:23:47 -0500 (EST)
+	id AE8136B061A; Tue,  1 Dec 2026 11:24:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 873B56B05D0; Tue,  1 Dec 2026 11:23:47 -0500 (EST)
+	id A984E6B061B; Tue,  1 Dec 2026 11:24:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7632D6B0609; Tue,  1 Dec 2026 11:23:47 -0500 (EST)
+	id 988566B061C; Tue,  1 Dec 2026 11:24:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 118B36B05B4
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:23:47 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 96A73405C8
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:23:46 +0000 (UTC)
-X-FDA: 85495935252.01.A16E559
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id AC69780002
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:23:44 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FqVQTvZ1;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 70B9F6B061A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:24:36 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0DD58A0F55
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:24:36 +0000 (UTC)
+X-FDA: 85495937352.15.ED04121
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	by imf23.hostedemail.com (Postfix) with ESMTP id F1F5F140003
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:24:33 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rOKxXIrh;
+	spf=pass (imf23.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.53 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796142224;
-	b=kFBlkq0lCR+w4XA1HIxPo5Hns2PhegLEZMq0jXgIjH8Tgu+HJgZ3Kjtgyb4lSBWTdSZU7h
-	7H7un2CqkbZ75vsmUNgNscdVcPzKhN1Yl9zU6vuF9pKns/3AWEvB3kfwaNDb11BlEuUmcr
-	R/ao2d6EkSlS/O3cI33qJ5jmOr88GA0=
+	t=1796142274;
+	b=oY4WMiWNI4x/HplcxhQE/ZABhqMJ1KsV4DxssjaUqOqruF1lL3+r88Jy9JpjsJ3ExMT5s2
+	kgjzqyz9Nks/89RxTu15M9XGsv3gjssOSaGGW9GpPVy+oSl1tF8yyf9dg+ys4QLky4j6g4
+	EKBIFjZi102I4Aw+MFEHiaPXDpxsP5g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796142224;
+	s=arc-20220608; t=1796142274;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=j/AR4H/HkXreVN0CSTe42CFCVBL8hIrUVgF3/4n1kAk=;
-	b=HYh2PS+fsfSa12in8k0Fr/f5EtTS5axdfwo1I1bM0ZjejA/laFBgE7oU5CaedDZg68aFxw
-	pVSn+4UxjtQ638zEDYBicTJx98JjGDf6xadqtu/GFbS5dRpKRsOv1B5dSgIrFhiNxDB7r7
-	/V9aUtVlmnEQVFwx+CC95wvaAJyeiUI=
+	bh=TUdiQ9LJ/HG5uuFBIUZdhKOngZNCUj6u/9uvu2UphY0=;
+	b=sdj8O0vdLJ01RlU57Kc1CH3yys4xuzpK1qUY4Rj07EdJBZlXtldUljn+7BZgG1i9DYYCeE
+	FZw0ttP2guCwGPFdBOFYHlL8i9Flr/zQLW8rlnc+kuGbKGQ63RfFbXRZy8dmzwj6Lbxcsu
+	HAs5aKUMH+RivcPV8V5FbXCOQ+O7z6s=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FqVQTvZ1;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D31E7430E2;
-	Tue,  1 Dec 2026 16:23:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7171F00893;
-	Tue,  1 Dec 2026 16:23:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142223;
-	bh=j/AR4H/HkXreVN0CSTe42CFCVBL8hIrUVgF3/4n1kAk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FqVQTvZ1STLkaKWO9DUE6E1LR1n6wOsIxEwopxQn8y+JjhENjm0vOLilcv7pJwaLG
-	 KIpNrB719PqJi7weA3a7/sYNVcgm+ICERgGDIIaaBLQhhe930DRKpOnjh8emeXNgRG
-	 Mru5kP59pouHKiIcwSWuOetv7tUZjDBiRMQbDliyAAVcyuqwTbSEeuhZFQo5c2vK4D
-	 6zgYSaDzm/I+qrt16rEP/jtO0gc065uT06Wy4WdB1ewom6LDY3EJQQj51rikerVLb0
-	 lO/WHJoORsi3OehRy3LApy/CCvOtFcQYqmc+dhb1wTtr+apaVKDJd6NN/nCDjckxjH
-	 mH84df6IMP0Qw==
-Message-ID: <900ebf23-8f3f-4ed3-a125-df047010cd31@kernel.org>
-Date: Tue, 1 Dec 2026 17:23:37 +0100
+	imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rOKxXIrh;
+	spf=pass (imf23.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.53 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-6e560e00a86so7244250eaf.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 08:24:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796142273; x=1796747073; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TUdiQ9LJ/HG5uuFBIUZdhKOngZNCUj6u/9uvu2UphY0=;
+        b=rOKxXIrhmGwJM3pDLWfxq75kYCC2PpV5hM7SgPHK765ldMBjynQSr8QZVEGbEltxwu
+         5rpeBnLouK0989w8i4yD4UOMTSCJWks6SDOs4fvyY+3QdFTDkW2fHGgD//N80G450xim
+         Mvq6msvQlKtWZZq1cysp3r2LUSudvGx8rpjGzadA4I4Kkw7IX05AZ+oDmq+ijvr3Z0jp
+         xTQ5I2MXwoSN60TXghnDAOeHqyRqvQqMn50vOV53hxSwLG16AW/snUABMPqTAUIUeLfp
+         KGYdA2KlbMF9V1jFzImcF6APcB3Vmco4qUIrBm3sFdXDurqqHyYSuq5IlHT0uS7IZgsS
+         5isA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796142273; x=1796747073;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TUdiQ9LJ/HG5uuFBIUZdhKOngZNCUj6u/9uvu2UphY0=;
+        b=jJKxFo7B8cU48t35k0rQvGNVYRErbUxbAjLTxSgv5q/4D3Wo58gvYyDFkQm/C4zmsZ
+         NlZHlwnhrzO3RzvmZCg6lmoahYhvqqRebCUp+C4VDUBU3S78leNw2iJanF6zPr+jLr+0
+         O4WQC9l5jqDift+yQE5jfPFVh05Jz4U+tT48dCgD7Iazv/6pDBTBEFf40GY4rLqbj9XZ
+         z9Pi8mmbQuq9mbtOBb7JlvH3VajIfwCmD1UnNk1coAFX3H16rWSwf0qFXpwVpXt1Gbbi
+         oKe2i4f33fRaXzJYjfKDKdnWhuSO3nnTJnNKV9bH/Gts18Bof3tvt6LM1QH8MoKM800r
+         byzg==
+X-Forwarded-Encrypted: i=1; AL+hErH4lDrqMlWRB68unCqHPbHj1f5PVx/5AMfoJxgvdWG68bSlgG//wcAuMV5eyCzjLmRyFYVJQVTDzg==@kvack.org
+X-Gm-Message-State: APuU4Z+e5dTI7+RJyzEjKtZ60W3tM8feDEsQNauyoCvxoqsFC0tf5fMT
+	6b7eFv3313O52TxMTqpmb1ZZdP7vMVMsgx5PA/ztvS5EkyXKxokiL835
+X-Gm-Gg: AZFdTZdM60trb7yTmE/igu9Et4pBJIYz0Wyu/aTKBmASKMbTctg/v9wgo8OZVkkpBc7
+	+MmH3LfoJuIJNQcZ74TPVSe1B1FVl6Wa4gZSwqEUGY9B3Jw4G00oUap0KaFvajOLlUNkB4Pz/ew
+	JOZ8ctt/ROtFWYur2B1+CkBwtTYsCvIhHBUB5uvCcnLFmM++rzlLhvev6k+e7Y1FJ4W9FDOeRgv
+	CgucQWTDeHqYJdzSQi34twgF8PJ0YuW9NRHrngU2UntYHMVwmtMX2RP3mVezIBrjpKT2JaXDCRI
+	yDrwE5rA/FqSkPcP+6jKGxeEzS4LcvgMzDgELdnNaGSBeHklF0Dl4ybkP1+S4pleLSz1xNtjEwS
+	sQTqZJugEzqLN4ilZbbv/hXmDTTfiwE6XuSV1jnA90515b3NZWgxVfWKRTM4sATwBo7sjz9oD8i
+	bEEzBQXCOeqS0q5uPNhlX6NHMWltqsDpvnWk182HDfgN5Dy2TlyJFeuYTyD0hwGqWWmigl6AdTU
+	eGF8/mIHhLJIYH7zaDJTI+0SJdB0zsTD0E/Wns3SmeIMdL9VHwAU0GBAlB9zS6Kr/AUK2ne9gsa
+	f6jCQwhYkPy6g70MTqOb2K1DPVRjub7E3+rGasTR3CLLlRYVeOkveWae+w==
+X-Received: by 2002:a05:6820:1c8a:b0:71b:cf7c:6062 with SMTP id 006d021491bc7-71bcf7c630emr415328eaf.69.1796142272835;
+        Tue, 01 Dec 2026 08:24:32 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:3::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316822ad4sm25489241a34.3.2026.12.01.08.24.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:24:32 -0800 (PST)
+Date: Tue, 1 Dec 2026 08:24:31 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Harry Yoo <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org, kernel-team@meta.com
+Subject: Re: [PATCH 0/3] mm/page_alloc: drop the pcp lock before re-enabling
+ IRQs
+Message-ID: <20261201161138.294531-2-joshua.hahnjy@gmail.com>
+Mail-Followup-To: Harry Yoo <harry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org, 
+	kernel-team@meta.com
+References: <20261125212730.1128631-1-joshua.hahnjy@gmail.com>
+ <aw4XIYgoOCDA0ND8@minisforum>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] selftests/mm: skip the ksm PROT_NONE test without
- FOLL_FORCE
-To: xu.xin@linux.dev, ndokutovich@gmail.com
-Cc: akpm@linux-foundation.org, liam@infradead.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-mm@kvack.org, mhocko@suse.com, rppt@kernel.org, shuah@kernel.org,
- vbabka@kernel.org
-References: <20261130173950.41003-4-ndokutovich@gmail.com>
- <20261201071530.523346-1-xu.xin@linux.dev>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261201071530.523346-1-xu.xin@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 6ne1nog53dx3m4ahw5iey6b5xq7aira8
-X-Rspamd-Queue-Id: AC69780002
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw4XIYgoOCDA0ND8@minisforum>
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: F1F5F140003
 X-Rspam-User:
-X-HE-Tag: 1796142224-283056
-X-HE-Meta: U2FsdGVkX19sOg1iUDhLsMbRIPB2th6p+uf7m1uiK/BDNeKViIYOkRg/HbRfaVGc/Km6xxz1vExy8Htn4gTWZ/84DAeoXL3x1xE+vwpbBrIE39/K6B+95rVXugQgSxiBlH82WLQx/GL9KEiVtxYtFh6irgf0ugTGt8ea/hzpJ+9d/RWS/KGPVM27nOHzn3mS0TPAVIrEPKAT0bDasAY65vI973AueuqTnsWbB6DDvTiMvHrAsOBTHb+3Hb4S47JzGAq8QZkvgElkfrCxr6jlLjWioJIqs81jNigmcqRGxJKu03UwfQGwdc/MDBSilL2lDmOLstj8SSadBvp7Dt8bK5+pakmVBvi5cGqTwrpBbUKYoJKStTY6HH4t8y0l7SU98MK3mTED4/Kcqr+IfVkZqt1JuL07b80NAGtcThczH1u3lXjCwaic5yB/dHIM+eZyth0kjldQtyEhlFfHvmgD5gwP8SDESP+7nE14W/zyu/pqT4gGWKjRIqchm9Mw5UHE2/8zsXqGV0BgAi4EBq+XX0uf7K9M+07dzcLO5JOFmD3PGomwt8TDU4ycD/An8pC/UCKOYjFIGgn0cEQaM5IBVYeoL3pC7s26QvnQ0JJQlFzuoj1OCNMNW1kNazBn+cDqqKm9dWUke+mzp0uNaTk1d8tyFIvPZSIQBQNqn0+uFNZ6gHVxoEzHkmJI4Omu/i7zO9ADG6A6Em8OVJzg0jQ21awkf2JKrmM7PJAuNTfS1ZL98on+EUNs9CQS+uKG8tFIXL6lAQ1TOnL5cquWF1Y2bWVZEc/R0cLhEsYX2L8tqRC5/mtxNyyl9Kk0xU6WD6+bhPi5NxYqSp2Dysd4Fj0Ia0lJEIAbMZpUx1THZSgxXoOjnbN2QipYdketwJ6q6BYwx5vxc1Ihs4ypD7Is+5dj9jD+S0g47XIsrJce9K3W0PpWRIRfxpy/Zxpri6wxzSTSrlUZW3u1znuP1R+IDUY
- 7y1IFqp4
- LrXi/YGKNn9OWBQtHdwD/hj9RiPJmlmvDBE/ibAKd7d674SbkZS/s/0r1hO2o/NZx2qdKQKAUxdoMCNUfc6fmQqvOUevrdWV2jKvUQBRBLSMpiSXmnLxiWRyT2ru+jL9AKyAm3eRAPTlHv3Ujh63BDqZLKOOBt7GdQSYY1NyTNSaQFIUYfAi751mQWQTiGZzJ7gZDYyJWhTzebWt0KVLuL/hbnlfaoj3n1fjNvztwvJQIt2nQuKuENdKUIM9ICPpZcZxjIETkjjyInQdXDvlb6mXV+kcpmvw2hHhs4C9Udqr47IGPf59unyT6XYYyjq4HfeXfeDeNrKwMhm59qSY8q/Kse+tIKwGCUKloQkurI3R+zNY11wixdmm+8OtzkSOq8cbL6vBIqLqwVddMUXp4j9ba75qSHKj0Z1dgwYP0S4HfFwacoVGhgHzrtLPs5TR07Q/bkWa+0e5skLuF9zSusEjR6p3OV8oXt5i+gO6JxY6GYNujnp6tq0bQSHCVQ7FNVX4L4zQRqUhRmt16K+4SDb5wR3bUquEvlRIiIPNrQzdPfH2xDwZw1vxqPQ==
+X-Stat-Signature: i9f4afiptn11rf63pa4km5b7cgzkwuts
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796142273-452346
+X-HE-Meta: U2FsdGVkX1+CX7VOGVIHebBTOUpthhMLOA0yqrhZ58tQPTPt3YrjXIBBLJWR2A6qOkKytrGHkfFpbEsngtkm2g32SODRBbwFSp8Hw8dadYNIVvTi0SRHNqNjE8cX10c1YeUUuURvbAIr9FxzbxmRXpLrYhu0Jra11NcH/G/4XVLmW72XBIuMkE04N8KtIgekfqEjkpnDQmTZXtG3A2jlNcsjbMOM95HjepXCvUI+fE3CWrh8TmSbtN834DU1yOjln74Vi/ubxX0J7mZ5ofd3hQVoYKpCFoUmtc4fwFnasHcOB9AINggu79O6d2cmC20GuIpoq8li9qySzUArZfKZrjL3xErJyY0oxeM0MLIJY3TGkCqovGHuB8S6bvfz0dtOgB7ndOd1PwbKLpUPsT84OVyp4X/SC2/2zBOqZcKOSXWnn8EyHiWoCXdq+WtJxE6K5Y6Q5BaCixCRyBQn5AHexmK7NZtQKz+qny2Ln/62kpVJRmuhkpAKNJVQBRXSOK65sRdcz2+J9CPOlcrzJeGKZ/PVsewljWzCxpA0+L9CEDflVtCSpNXmuw8MLN/Qj4Jz20YjZ0nsgWm1sjQr4/dPiPxGLMwcQ4zZT2OY5D6debFG+H6g8ZHiEMRzizTPSyEYICRsz0T/+51dLOYDD5e3i0h8aTOHTZuOd7Cs9WtdH3Nxmh3SFiH+3tnv+XTq/FgFnqJ02hTJbG9P7aZO0G0T/c2UPqC6UIGxh9W7FkHGDhGM7QhUIvAqGd2maFr1AjPxOyDTBVaapv9Rrzq9F6id0BryNtyYQkP8AFZELlPR52Vdwwls1tzTF0Tf+giZ7MNyGQvFqtk1offXW0koFAfMWwGHgjoaWptKoh69Lk8taN24QiiLhNjaBcFFNe/DhxEAGs/mj07rShKUysxBF98Zar0U9tqI5a6QP4JAyFZzoNfGTS/qg0nrW/1JmNEdr9x4Z059lMQkMn83oyjLuft
+ +E+TufD3
+ r6JPki0e66rwJQh7S+J8/lL6vbqoGXQ+Bnf+Ox5enrIsj5v4adHCciF+YKP1V5ckjF90oPQTJhH+qeieM7t3qTEv1myhBc0mC0i/H1wBXdw7hi+xTfSxJSBg+Hkz+CkuyKoJHpNfZbWAHUpdimvdztaqQXaVTmYPlXSGHAouN69RZ1oJCRnZ2PopB2Wf7roIfDSalktOvHxkJyvLYkkyASJYi89Tz6jYAaCN5gagVxfJjUoKPoJQmpPtMDFmPKuRR6iJdF0NwoBJd90eltOtHY5gWw7sOEVDSE5zah4oLgy7iUkbb7fViq5sOhV2qevckqZ7KSz4C13h3NcvSlz4pIwW8uiDoyHHiJF1aZDRRLlviOmjn1uNm6VowndrXVYPKUCphDgJA5/zHNMGchU20a1DjVoK8Ctd7fApfS312wq5AccTFFdgdRFhFjJuOv6bF1Bc4YhbKvth8SaYnHpZt7S1TkIX4ADTrW9cfOgTEIaDPqrELeznbzpgPlrPqL6cKsTiVT3riJsZef0dKFaaQN/hai86ws060v7yfH5t+rI6LupaqOsi8jDENiwbGY+Vh9zfTP3L9OcL880Z611DZjEgKFTp1rx9q0mIXvwyaUAxo5TPv7x96M1UqezdKde+MwWp53RTK/Uc/7zs0DN1A51r4IkI7bBbNoLkaBJ0Y0WxNdG7TXz0jvCRp+Uj2S11oWhaWWJBNJERdRRvV3GpHMFslWNudU/MN7hE5Zn4+/rOlrrPBOFkNjxpr8ookCrWAZRUrHSVTWEYEJaNG6vq94qouqK/o3BYh0kgIjH2emaale0AoWSYphbkQAK0K91p653b7otUALylCMccKwNDqgBkzkKtdSgVZPolswlK5TIxCw5x51oSuKyz/hQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,47 +134,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 08:15, xu.xin@linux.dev wrote:
->> test_prot_none() stores a unique value in every page of a PROT_NONE mapping
->> through /proc/self/mem, which is a forced write.  With the default
->> CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
->>
->>     not ok 5 ptrace write failed
->>
->> instead of skipping.  Check the permission at the start of the test and
->> skip when it is denied.
->>
->> Commit a3907a3169d0 ("selftests/mm: specify requirement for
->> PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
->> mm/config, which applies once that fragment is merged into the kernel
->> configuration; this skip additionally keeps an installed binary from
->> failing on a kernel that was not built that way.
->>
->> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
->> ---
->>  tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
->>  1 file changed, 5 insertions(+)
->>
->> diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
->> index 31c06c72203f..ffb25b250d2f 100644
->> --- a/tools/testing/selftests/mm/ksm_functional_tests.c
->> +++ b/tools/testing/selftests/mm/ksm_functional_tests.c
->> @@ -629,6 +629,11 @@ static void test_prot_none(void)
->>  
->>  	ksft_print_msg("[RUN] %s\n", __func__);
->>  
->> +	if (!proc_mem_force_write_allowed()) {
->> +		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
->> +		return;
->> +	}
->> +
+On Tue, Dec 01, 2026 at 01:40:08AM +0000, Harry Yoo wrote:
+> Hi Joshua!
+
+Hi Harry, I hope you're doing well, thanks for taking a look at this!
+
+> On Wed, Nov 25, 2026 at 01:27:24PM -0800, Joshua Hahn wrote:
+> > When the zone lock needs to be acquired from within the pcp lock
+> > (due to refills or drains), IRQs are disabled to prevent deadlocks
+> > with the IRQ handler. Today it looks like this:
+> > 
+> > pcp lock
+> >   IRQ disabled
+> >     zone lock
+> >     zone unlock
+> >   IRQ enabled
+> > pcp unlock
+> > 
+> > So any interrupt that queues during the IRQ disabled section fires
+> > before the pcp unlock. This is not a rare operation; the zone lock
+> > remains one of the most contended locks on large systems. 
+> > 
+> > Together, those two observations mean that any IRQ handler that requires
+> > taking the pcp lock will fire before the interrupted task can let go of
+> > the pcp lock, and the handler will always fall back to the already
+> > contended zone lock.
 > 
-> How about "FOLL_FORCE write denied (check CONFIG_PROC_MEM_ALWAYS_FORCE)" to give a clearer hint?
+> Interestingly, this was anticipated when it was converted to a
+> spin_trylock without disabling IRQs.
+> 
+> [1] https://lore.kernel.org/all/20221118101714.19590-1-mgorman@techsingularity.net
+> 
+> "Demote the lock to pcp_spin_lock avoids an IRQ disable/enable in the common
+> case at the cost of some IRQ allocations taking a slower path. If the PCP
+> lists need to be refilled, the zone lock still needs to disable IRQs but
+> that will only happen on PCP refill and drain. If an IRQ is raised when
+> a PCP allocation is in progress, the trylock will fail and fallback to
+> using the buddy lists directly. Note that this may not be a universal win
+> if an interrupt-intensive workload also allocates heavily from interrupt
+> context and contends heavily on the zone->lock as a result."
+> 
+> Apparenlty back then it was considered to be a corner case...
 
-Yes, or something even shorter as I proposed in reply to #2. Thanks.
+Ah I see, thanks for the context. 
 
--- 
-Cheers,
+> > In Meta production workloads, we've seen softlockups on large machines
+> > where one CPU spent 23s in an RCU softirq freeing page tables, and
+> > taking zone->lock once per page because it had interrupted a task
+> > already holding the pcp lock.
+> 
+> But now it has become easer to hit by freeing page tables by RCU ([2]
+> has a good summary of this)
+> 
+> [2] https://lore.kernel.org/linux-mm/20260925-rcu-pagetable-freeing-v5-0-31e91065fea4@kernel.org
 
-David
+Yup, it seems like that is the case. I do think both of the series make
+sense and it wouldn't have been entirely obvious to find the interaction
+at the time. 
+
+> > Instead, keep the IRQ disabled until the pcp unlock, so that interrupt
+> > handlers can have a better chance at taking the pcp lock and relieving
+> > contention on the zone lock:
+> > 
+> > pcp lock
+> >   IRQ disabled
+> >     zone lock
+> >     zone unlock
+> > pcp unlock
+> >   IRQ enabled
+> 
+> The PCP lock is already complicated and now we're trying to add more
+> complexity only to avoid disabling and enabling IRQ around the PCP
+> lock in the common path.
+> 
+> We should probably revisit the tradeoff made in [1] instead of adding
+> more complexity, what do you think?
+
+Yeah, I think this is very reasonable :p It does seem like a lot to
+remember about when the IRQ is enabled / disabled and who needs to
+remember what... I also did not really like the fact that the locking
+and IRQ toggling wouldn't be FILO if we switched the order of the
+pcp unlock and IRQ enabling.
+
+Anyways, let me do some benchmarking to revisit the cost and the
+tradeoffs. It would essentially be a revert of Mel's commit but I think
+there's been a lot of changes on top of it over the years, it might
+be a bit more plumbing than a simple revert.
+
+I've also CCed Mel here, in case he has any thoughts on this : -)
+
+Thanks for going through and gathering all the context for this Harry.
+I hope you have a great day!
+Joshua
+
+> > This series was tested on a 128-vCPU KVM guest, where every vCPU faults
+> > in and MADV_DONTNEEDs in a loop. The "pcp fallbacks" (taking the zone
+> > lock instead of the pcp lock) and long softirqs were summed across 6
+> > runs of 30 seconds each.
+> > 
+> > +----------+---------------+-------------------+-----------------+
+> > |          | pcp fallbacks | callback avg (ms) | softirqs > 65ms |
+> > +----------+---------------+-------------------+-----------------+
+> > | mm-new   |        135590 |                14 |             832 |
+> > | +patch 1 |         10481 |               1.5 |             116 |
+> > | +patch 2 |          2327 |               0.6 |              55 |
+> > | +patch 3 |           190 |               0.6 |              10 |
+> > +----------+---------------+-------------------+-----------------+
+> > 
+> > Running the same tests with PROVE_LOCKING, DEBUG_VM, and DEBUG_PREEMPT
+> > also raised no concerns. 
+> > 
+> > Joshua Hahn (3):
+> >   mm/page_alloc: drop the pcp lock before enabling IRQs after a drain
+> >   mm/page_alloc: drop the pcp lock before enabling IRQs after a refill
+> >   mm/page_alloc: disable IRQs around the remaining pcp drains
+> > 
+> >  mm/page_alloc.c | 59 +++++++++++++++++++++++++++++++++++++++++--------
+> >  1 file changed, 50 insertions(+), 9 deletions(-)
+> > 
+> > 
+> > base-commit: 9f004372ebeb18fdeb699f9880a0e472df90135b
+> > -- 
+> > 2.53.1-Meta
+> 
+> -- 
+> Cheers,
+> Harry / Hyeonggon
+> 
 
