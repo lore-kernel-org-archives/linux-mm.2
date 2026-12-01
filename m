@@ -1,125 +1,163 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6F24606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39EEC606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Rr7Sn9gd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7pR65jU
 Received: by kanga.kvack.org (Postfix)
-	id 279DB6B05B9; Tue,  1 Dec 2026 04:59:00 -0500 (EST)
+	id 4C2CD6B05BA; Tue,  1 Dec 2026 04:59:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 24FF96B05BA; Tue,  1 Dec 2026 04:59:00 -0500 (EST)
+	id 44D0A6B05BB; Tue,  1 Dec 2026 04:59:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 13F4F6B05BB; Tue,  1 Dec 2026 04:59:00 -0500 (EST)
+	id 3619A6B05BC; Tue,  1 Dec 2026 04:59:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E6D1B6B05B9
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:58:59 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 80E3CA0E16
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:59 +0000 (UTC)
-X-FDA: 85494965598.12.674A3F3
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 478CD2000A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:57 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=Rr7Sn9gd;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf03.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 02A8F6B05BA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:59:03 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8793F40CA7
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:59:03 +0000 (UTC)
+X-FDA: 85494965766.30.DF6EE9E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id B548DA000A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:59:01 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B7pR65jU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119137;
-	b=McG8o/roj4ZKUS/7rmI8vq2JNtAbG5qmmOL/lcmj1JWGLcMsw94HZbTgZlpHFigL+FlmGR
-	Iu+upu9TorvD4586hp4rr3Z4A+AA/8g8vBBRJ48zJ1JRBkRrbFM9fgTcp267Ma45YIUyfy
-	6d27Z80gW+H5f7OFpzfFeVsyI6YDnZM=
+	t=1796119141;
+	b=iE6dE6MKiEPbFyS3MaN8HW5TvSdUpFQrLvKRJC3kDNOhCKGVj/11FVcqZQleNxAxBPy1wB
+	ssJmdGt0sG0X1CbqyOR8ag1PHiLqVKPxMuB2LBBbkkN2YS7ocOS2yF6+O81YpDOcknSgCu
+	IUG0X3u68c2/UBToUu2zk6OiE0KVEks=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119137;
+	s=arc-20220608; t=1796119141;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=af0F+woffAYgODZG0JJhL4ZREsFWQ9mcHs6q7p1bNqM=;
-	b=pCD6IXE9TvwXTWaWKNqaSsr7fw8HlzmwyS2V/+2gCL0Gkm9VcRD++Q+K6hD6VnGYGgi4UQ
-	d+Xl/0ZWfy5I1ky16wXqMy1Q3WN6NV3MBd7iCWdWQDjMiGKq5o88IS/4C4C3gChhK6ea5+
-	WH74FI2YCfzSU5YdlaOQrNwcXcCmxAs=
+	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
+	b=D5lhz2ZpXFBGmT8kYUxGbK7JOmN/KyCmJaZl1PWhZKCp7n8LMd7q0ax/iLSJbVgjby0flC
+	mhCQBXFuOzKcKpvfFiQqaWSZSWHd/MsfXBEfyFjVhbbRH17IFFUm3jReQ0lsQT31cIfK/C
+	kGumEzha+p/iHhLJ6EjEBS1HV9h8PuM=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=Rr7Sn9gd;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf03.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.175 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f03eeda984so62681645ad.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 01:58:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796119136; x=1796723936; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=af0F+woffAYgODZG0JJhL4ZREsFWQ9mcHs6q7p1bNqM=;
-        b=Rr7Sn9gdvBOnD7oohp/OvWhy7AVef8efmCfR7U8Jte31Bz9HC6sJv2SSxD+2Q3Ep0+
-         ykZVGhUskNzjJefaW2smSYSup6+kdnqbGQ/GEjO0sTW/zIbsXEvPqTjL7VMyvzGagYGl
-         jdwGwxwwwaCUtF2KdSBe84nn7MTKrI8fAoSauelkS/VNmtFCOy6OE9FVlyYdvSdUw+3f
-         MYAQfUhTJMl7eDH5wKZVny1AAyTIGpJfIX/EdIRa0wU45nRS1FnT/92n9oIHyyyEH1NR
-         84fBl0NYo+Mjd7DZhixieUgwqthIzhsSyQpswIv97mZe+ho5vCzZ/FbdCyzH/q/xgWLP
-         ZItg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119136; x=1796723936;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=af0F+woffAYgODZG0JJhL4ZREsFWQ9mcHs6q7p1bNqM=;
-        b=REtmnqx9FrV+4MyPKRef82kVQD/u4bqXw0X6KivcyqYw8UlamjnDwxyoyT7E2qgUAB
-         AgZkQgWixLZ3X2z+DgqO1MbNCxuKdNXztRIF8E/cG3jzoidRxsT4emRUoscI5AHXmUrf
-         wEWig/FqTpcKZ82LDijOEnzADy2LFrZ1+GfXPnK/vJHomHhpGC2RWj5Sj+p1S/Vn4iWW
-         VdgFtfWQxMxcay6Dg6Hg7kluLRc5TWRpg+M0gcWhiPZj9bexdtTgsKgHEIrV4Azs92z3
-         dEsSRj9tUvqqwGOMArLUKpSs+SZ6Ar1Zhrdp4+Xk4HR0C9f+Tni1NW+Jl3I13R6dpVtY
-         tiZg==
-X-Forwarded-Encrypted: i=1; AL+hErF0Hj5J2r5q609GSO42oxSHxDof691POWn5NBxLVTdz1LFzoKRU8Ep3rFA4mKq8GdzixB0U1kCJGg==@kvack.org
-X-Gm-Message-State: APuU4Z+j+NeYZSOdTjQm/ecJ7NJa+gkcc2nmRnjf4MDIesCCn2qJ8Pr7
-	eX7zPtHei311ZgQLYeRjLTiOOkOpf/kJMnsqAmH8N2zJvmt7OYYPc5vy13mIDxM11m8=
-X-Gm-Gg: AZFdTZeWXLuTe2OVOZzlEEVIQ2nS0FrsGjpSmLXyaPb30Ho+ec44o3mR0SxO0tz3/D7
-	gsCLh6TuV09i1ciR16jzFpjm9OV2C0XjabUSeHEfBNs4QHFvlS9xWMk6C4eE00tYXsxjJz7yfdB
-	3sqkCUhBF3LLj6k1enwvvsj2iE3oredKIYlNZC/CXX2wMGWo6UQPENoCMNJz+Q+f/r4z1bzALOE
-	CXKtgt2ZMPf1eJXOq+y/9Tkd83ougdXA5ZUisjz1gUfYLOjuFn8J9EEv3yiFTxOl4DxFojlLRx3
-	UvU7mSUXlHVCBrpp4utuqp8I6ugnqQcD3bBYtIfZSYteYdo4FXKDOLC5yGW1j75Vq4HAIhYANAC
-	XqEcZHMajfGoU8p5zJz+++JulqbjkeAjtniGxwqLd09u6QWgDxeDpgV/8zto1j0nVkV1uZ+r0Mf
-	x6fJd8RgLilWRz2F35b6kl4V2vmehHpBzsfMBE8QSJqoYL6EcdqKRMCSgLAlsTHe+hcC8s4KGbM
-	PSRzmFRRm2puVOURkHXee5mtJ7jnzZwi8OXAyVORWjSy8HjzKtmUItEuT8q3Z+UcN96/d/LuH4h
-	ZwvIeY8DfmYrgq+2AlNyikT5cJYkEJiJeV/z9HNMaz1BuSgwxw==
-X-Received: by 2002:a17:903:2c50:b0:2ef:e20f:3edf with SMTP id d9443c01a7336-2f03f17d2b4mr366753355ad.13.1796119135796;
-        Tue, 01 Dec 2026 01:58:55 -0800 (PST)
-Received: from n232-176-004.byted.org ([36.110.163.97])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120016sm181481135ad.58.2026.12.01.01.58.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:58:55 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Oscar Salvador <osalvador@suse.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linux-mm@kvack.org,
-	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v2 2/6] mm/hugetlb_vmemmap: fold vmemmap_should_optimize() into its callers
-Date: Tue,  1 Dec 2026 17:58:36 +0800
-Message-ID: <20261201095840.3034368-3-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201095840.3034368-1-songmuchun@bytedance.com>
-References: <20261201095840.3034368-1-songmuchun@bytedance.com>
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B7pR65jU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0512141198;
+	Tue,  1 Dec 2026 09:59:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3DD1F00919;
+	Tue,  1 Dec 2026 09:58:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119140;
+	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=B7pR65jU2cILI+GRvj7qrkNaDlmFBe3wvyYzY+Q8/sHaIGUyNmBP4z+oIBT8yXbbv
+	 5Q+F9TYDsW16Hp1ZOOTUu81a6R0vRg0kZCpPbwVXOAmoYGssJtVlPGJJ33soJPwcbp
+	 94rWz2KyWl2UoHh22WTqpL88jLbdFzsST17o9BdMJrL/oMwp4CBBFNeToPrfV/rNH8
+	 5/Qq8jHANFh7PXNpin96fJgo4C3NSzlErGtXvLgbYAbRwXC5EjswWmDNNVsl4rMmX6
+	 pY5FY5T+4VT0P0je+qs2/zolacoKhiGKc3Zvycsd0hu0wyOATcofHRAgZIlUAicjgE
+	 lNiWMb1neVutA==
+Message-ID: <c40cfeb4-5891-49fd-b6c6-6de43bbd3fa9@kernel.org>
+Date: Tue, 1 Dec 2026 10:58:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 08/11] mtip32xx: switch next_online_node() to runtime
+ nodemask length
+To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
+ <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yury Norov <yury.norov@gmail.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-9-ynorov@nvidia.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261127230128.111933-9-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: a9myqfy7t5tbybu6x4kgwpamguibn9ao
+X-Rspamd-Queue-Id: B548DA000A
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 478CD2000A
-X-Stat-Signature: 9i3joz4id5x319tm4xr45ct6jhd9t99e
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796119137-580755
-X-HE-Meta: U2FsdGVkX18+uYYX1vGhu6RotlnMjbUXHC+RHq0LzHvL2UZ5Nqjlz4UoicKMm0YsSFNvBX+8e0z6TcpXxJzYhZ3okL4Iu8Kle6tvZhvf9QxsCtvhvkAG7PYwXMybR10sBWNn076/bOrnKTJ4m1VUMx2nNxGdR7noFfJ8CPpsVvA/hPfAeuTuYcVRTmt1tfUYiGT5tBfteZC2i3Mi6gvrsiZvGgfwZde6B/ITGzaE+bpOHNClDsJOXZEyjY9nkiVzS8dlOUROayIHQo5BUzIuGJ+od8UEdfCjajRTYQXlLiL5uc2XjzTkRKZXhZ0gxMx4MmJ6I6uoz7qEBz5XYaARILbjEaVUDdheTXRMV11Fe36r2Udh4iV4IqIFSuQ2oU1i8eb7d8TkPI5vQvWMfZx32oN4tiuRtsvaNeUZlFJkXOQHduza4XRxoSXjlFwdz7eKypmqf9P8uVW2Hox2fhxTcUcZdC3WKspvxB8oXmNRatx0TAtOy/Ro+d1Wo7xhSl/X6YojLbb6rUHq7q3VN6gLhtyRutqBiJxsHlTDkgdeD9IoZhhcNSl431cP7h8jYrxF97ay4JWnLQ1QFI9mbjjoya3RP3mupBZOTYTGkBcD4hSe6N1CCfXcK3Uq9xYDubrNmIb8sw6HJRCeJ8+EfyYtYqVz2RswxvPBrw5rxAr69XQoHSnb6qzuIepZm0QvnPYu5i/Mcf5DJyLlbkZ2trfdrzE4PIeDcX3znwsbQ29kfsJsMuQWD+M4kr+mDyIiHYZeeKdbVHYr90ERCc/NZL3qxc1p/HIGTVbkfv2VQ9YDwaHrqQhtpXe+ewfUtv9Z4lmvH/gzXSjhiFfphdz/iHTPmfqPxVajGgmKkg1bMt9DpwKRvOQXW8d7xo8Y9aPMZiV+ypzJVH2TAgL1hOA8OZf2jG1+SOARHmiy3Ze2HrUT4Rdz7G4GRKlggiPEENIoP5sX94+/JWX7KttZyFgGd1E
- WunJfxg+
- mlIDEXfM55KWtcaYpMThLuAqVlgHLg3/ETP2C/o+N+4t4QFVv9gvh7Z06i57Bx06V8H3OeeAH5tjd+2BEzTyCZURKdLyulA+hrLdL+75RQsc6rQDHshovp3Dvj8kMXOTB8o3ygCokar1vMxZZpdlu4V1UNOX+XpWqJmzStkkgFPWe6p8mHyM3Yva9T7Iet37kB5OAi0vpc2myI2Xx5volnYn7f2jxZP4xXCXcDJi1Y3pVZZBLuMuUKs6y9ZX1wgopO8Uvs6SbJ9ltEe6iGQCJvNEsEHYZmUcPM5q/mhwZMgRLKsSb1cnBnJUtpZhBjOQsGSc12yHHRMgSkNLh/TfheuCIFYdlD3S1+8DK0v8HY9KzN6WGscPL1+mZE1H+TKBU7YXbKkv+tqGw/t2oHFgUkb/0yt+5sUHLrEpDO2IDpw/JNnITALWadlvGqzi0PewyaM3i9t21IftzHmZOrv/IeUAX1CwmjrS3EoAtBTqf/WZ0nYUdfZRhr3vKMiKMNUb2EF2YTzd4W4Vun3MUwxcJknq8CwR1kqQRJ10zTmx2tvWr7xQAyiLOJh1tKw4aKWY9p3Qn46FLOTOPr6A=
+X-HE-Tag: 1796119141-975535
+X-HE-Meta: U2FsdGVkX1/g0lbQn6qM56sODJIbArhwMXcHt5WTS1GtvkQvve4lN/sUI9i/CtTQNdD7HtcMndwxL6NtbTnL8e8OQ3nIb/NPRQ1/JjqHx4cH076YZJj2EEyGG/UvCvhxbd/Z6Jb31LiX9htshextMuBK4aeRCu/tj0e/CWDhwMJyeQ3ELDm+kUXbwjDq4X4CnnDDGadT+bJowmfI/D5PO+ICAefTv461pk5CRLDxIH13JFqXr2mUJdiCUnfwNKBcXsIvVVaszjoIKcjYO9/agFga4L0oOtWu1eQEIAgg+AkzWEST59THmxQFlyA2sh7FE06COfk7hRAzPhpRXynq/7XyDciamVQkhImmvJAGuBpj5bTrgm+aaxHPSvIM4or+j++DxRbQ3fP+o9p9hw3y97WbGYoyZ6KQ2yrzySLhnP3e5mAzcjCOw2jSj4hIQdrqJuELVqrwCP3spfAf7QUSkUtjY0cM5aBBE27wBHdjmUSLHQ/VZnw8oD0PynjIoe6E8SA72f5nXrB7/BUGF7ESNiBUwycKVEac9dvWi72Ny55XvU0Ey9pWkb45LWKhWeNH6eCgViw0iA4SNGeBcoNp1gy5iSAhijHaaHe5xmX19GoG+bFO2kJ0QLY9fdN+6etCsDNfGkhFaWe+flTx7eur3tX5FrFQY8DkxRA1wtcE59P/28vSUcNyLaSCUX/se0/ckSgoPxmMPvgA8xYpPJNKmYmoWzMtlNaEBIgl/OlALGdI+WyiCv3y2ZP3hZ+0GCy//RFFs/VoIr8MVdZ9vFuepEmEYUkvDqnCgqyxO2cyzqScTvYCHuTrxFxRCdLj6o5LvjKxtKzWDaRQnOauM+KPYkqdwyzwqdrgFBB1QVJcCs6sf9ti3hLvd3K9bhKzO0iyMULXPFu7SO8nw7xswlxsaJLR8BftrpcOh+Dwzp3AOG3EdqKkA6Er7nZ5iAqjDBUF190AoCfY3l6t0jorE1x
+ s6Cez6xj
+ 5br/vtVPCg05js07YIRkq7cdHOZ/9HNod3+DXahJ45JOpl3ywkrbAjnbC7xIzvpcQaBN45CIymZ3edPK19SCeI7Vrw3cUsxvs7yfGQPll7zna7Bw7Lkf4jbe6/ILdH/kDOYtipQebL+THrYCB4BWTSLQe5QsQDO5G/8942D2DsjIRmZyLpnaG8hJKTgLqxu1VmWxHZlB5eTlsdLuRGfwl2YU7aseRywk7qCb+QkXe7L8rDJRJSnmOrMo1hawVIEVuUNFKYoH46Mu6wdLSXgevyLmIIg3RuhGu/7IxTuFQW7T6JQFLhx7aJ8flKcOaB3xQqXlARhcOvdxrdpDmt/KyD23s1BQi62Gukc0OPHteGEtMLKMpSqwnHa0b+m3sI7RAzOoj+N+r6sSqecJmkFt02HLCVoqNV/EFDfiaGeW0f98kSU8SahEylw7HxMMaEUnB1EvDworMyswQVuXlQO4NXEnQ0H5q/XlK9IlJuM1S3ltZ37Fv7Mw7aJ9ySSctALOHpZ+R49tVIcMxooFrc/vJ/A/osZiq79jbuE0adwyjAFoA1JrU9dQue4HDk95gLp4E2K93gUlP44cWarJn7Z5xcS5YmRpn/wBnRuBV8A/0CzVtabxGux78DwffHPvYpqKx2pz0ceH27xarqIlmcMWh5BX8hmVDBVyqEB7arATlNyj1HyExyWkaKp+SlVrn1pwPevOdE5e1R3o+w8Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,110 +166,17 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vmemmap_should_optimize_folio() combines the global HVO policy,
-per-hstate eligibility, and the already-optimized state. The latter two
-do not need to gate the normal flow: generic folio and section helpers
-check order eligibility, while optimization entry points only receive
-freshly initialized folios. Thus, only the global enable policy must be
-checked at every entry point.
+On 11/28/26 00:01, Yury Norov wrote:
+> In preparation for switching nodemask API to runtime nr_node_ids,
+> update the boundary checking condition.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
 
-Fold the global enable check into each caller. Retain the per-hstate
-check in hugetlb_vmemmap_optimize_folios() only as an optimization, so
-an ineligible hstate is rejected before iterating the entire folio
-list. The batch path now reads the enable policy only once at entry
-instead of once per folio in both passes.
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
----
-v2:
-- Mention that the batch path reads the enable policy once at entry
-  (suggested by Lance Yang)
-- Collect Reviewed-by from Lance Yang
----
- mm/hugetlb_vmemmap.c | 38 ++++++++++----------------------------
- 1 file changed, 10 insertions(+), 28 deletions(-)
-
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 09b9fd83c198..71aa340cce55 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -488,21 +488,6 @@ long hugetlb_vmemmap_restore_folios(const struct hstate *h,
- 	return ret;
- }
- 
--/* Return true iff a HugeTLB whose vmemmap should and can be optimized. */
--static bool vmemmap_should_optimize_folio(const struct hstate *h, struct folio *folio)
--{
--	if (folio_test_hugetlb_vmemmap_optimized(folio))
--		return false;
--
--	if (!READ_ONCE(vmemmap_optimize_enabled))
--		return false;
--
--	if (!hugetlb_vmemmap_optimizable(h))
--		return false;
--
--	return true;
--}
--
- static int __hugetlb_vmemmap_optimize_folio(const struct hstate *h,
- 					    struct folio *folio,
- 					    struct list_head *vmemmap_pages,
-@@ -512,9 +497,6 @@ static int __hugetlb_vmemmap_optimize_folio(const struct hstate *h,
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
- 
--	if (!vmemmap_should_optimize_folio(h, folio))
--		return 0;
--
- 	/*
- 	 * Very Subtle
- 	 * If VMEMMAP_DEFER_TLB_FLUSH is set, TLB flushing is not performed
-@@ -548,32 +530,32 @@ void hugetlb_vmemmap_optimize_folio(const struct hstate *h, struct folio *folio)
- {
- 	LIST_HEAD(vmemmap_pages);
- 
-+	if (!READ_ONCE(vmemmap_optimize_enabled))
-+		return;
-+
- 	guard(rwsem_read)(&vmemmap_remap_rwsem);
- 	__hugetlb_vmemmap_optimize_folio(h, folio, &vmemmap_pages, 0);
- 	free_vmemmap_page_list(&vmemmap_pages);
- }
- 
--static int hugetlb_vmemmap_pteify_folio(const struct hstate *h, struct folio *folio,
--		unsigned long flags)
--{
--	if (!vmemmap_should_optimize_folio(h, folio))
--		return 0;
--
--	return vmemmap_pteify_folio(folio, flags);
--}
--
- void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_list)
- {
- 	struct folio *folio;
- 	LIST_HEAD(vmemmap_pages);
- 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
- 
-+	if (!READ_ONCE(vmemmap_optimize_enabled))
-+		return;
-+
-+	if (!hugetlb_vmemmap_optimizable(h))
-+		return;
-+
- 	if (list_empty(folio_list))
- 		return;
- 
- 	down_write(&vmemmap_remap_rwsem);
- 	list_for_each_entry(folio, folio_list, lru) {
--		int ret = hugetlb_vmemmap_pteify_folio(h, folio, flags);
-+		int ret = vmemmap_pteify_folio(folio, flags);
- 
- 		/*
- 		 * Splitting the PMD requires allocating a page, thus let's fail
 -- 
-2.54.0
+Cheers,
 
+David
 
