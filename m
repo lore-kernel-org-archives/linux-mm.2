@@ -1,183 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E9DF606A330
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87AD6606A325
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=V6cCtv79
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nek220Wa
 Received: by kanga.kvack.org (Postfix)
-	id 7FB106B05B3; Tue,  1 Dec 2026 05:34:13 -0500 (EST)
+	id 6C73A6B05B5; Tue,  1 Dec 2026 05:36:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7D1B86B05B4; Tue,  1 Dec 2026 05:34:13 -0500 (EST)
+	id 69E3C6B05B6; Tue,  1 Dec 2026 05:36:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E7F36B05B5; Tue,  1 Dec 2026 05:34:13 -0500 (EST)
+	id 58CDE6B05B7; Tue,  1 Dec 2026 05:36:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id F17F86B05B3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:34:12 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8232A80DCA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:34:12 +0000 (UTC)
-X-FDA: 85495054344.05.A658E28
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011056.outbound.protection.outlook.com [40.93.194.56])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 9CE28180005
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:34:09 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=V6cCtv79;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf24.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 40.93.194.56 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796121249;
-	b=RMbsRBgiYBPebaJtgLFqFEln+iAMF6rKf1F46eEJpMlr6f+DB1yg40jHwH6fkl8EsFC+n4
-	N+jW0P+G5yX3LxU2yQ/fi3pJYsTRmf0b8ialYOQRrM8wYbcTIxhyXBu4Zb64/qHTaAy5be
-	c6qvCDP6upYpcVTW3+RhrVSiFqHbB4Y=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796121249;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 231D86B05B5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:36:18 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5FB15C0E0B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:36:17 +0000 (UTC)
+X-FDA: 85495059594.16.B6725D2
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 9F93C120006
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:36:15 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Nek220Wa;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796121375;
+	b=SqThiYB/Ja4e5E+H9c6G4+dD388b9rv7R2ZDp1HJORQHCoxKggP19glFOQQPTsUAu69/WQ
+	l74rnLwmA6VoxzIKGO1bRU6dLCbSZ1BfYU/AxtyJLpHrNdgV5YbJtfRjVXcq9SQlHJ7JIh
+	Ew9ldpoGPJ6sTDwMbNVS+HVK2mpY51M=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796121375;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=j5chBgjD0lrpmf20ciX6/O0LOpCUzv293QulZopLKT8=;
-	b=cMdbIbg0cYkpFM1vdcoCAsjS9e53WgJDLBvL4HGeysiZNt0aHzCwhhZ+hMDuV+vdg/wTih
-	B56xrE/lf82PICM56622SGsUkEP9TUHVKglZiCx/1PDJ/G6Yi2+4a/0ZzlxXAqqD8QGjd+
-	CZQbMGE7ePgaQx/zwGaVRimshKqo5ZA=
-ARC-Authentication-Results: i=2;
-	imf24.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b=V6cCtv79;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf24.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 40.93.194.56 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YvWhDvt147ZSUD3BDX+AvVZ7Y5QTrNg2JxRvh9xpPKC6Xd/mWMOqtj/zESnYPQk5i/CXFnYFYHQAWqfcASmOpzFYmujZXByCQgjZdU9Z+fB42SNOelaVQBBR4fGqbLZwYfUO8mzAit0CcetXwa0q3zgRYoRfrgvfWXC5lJyHghbnegTqDjwZLWsSpf66B4hx8R1FKbOcC/WJXemiO3pCL9GBWmLzw1/fMtMSga9LEobnucZMeNhBYZJTpWuKSe5uP9AUCJDI9wOCnlrsBZ/+0mwxsulIxeVFA27xsVFa+2S3HUnMoHR9rDqf5EudIz7fEoZGknOS84koG5ju5nqLfg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j5chBgjD0lrpmf20ciX6/O0LOpCUzv293QulZopLKT8=;
- b=uwb0YoPz/s6CIcOTtWu1l19GZAQIjN6FCKPyI42CmXGjlPoa8O/PUYBBLIqS/SSfOm0Webw7fjQBevq0XwsNLafLrEECma/CF3/G10OC5g2Etz/LSmQJGfHYWlxEPQvjHOgfc3WeqDn5XHIwtD3Jvzr6Z8mvxTtsjsdzhwMcHp6KOOb9GO6/DiwfxNKzHuawsx9SFtTcAg7n7NczhFgFk38nRoiawheKHe2M3t8tABTZ/HywEw23ow63WwYDwFC/hf73Evi7APChERlOJ6R912QgLVoxTa66qMlP2Kn9sfBk+VeTHCD0gDKjoTd8GDhgxt6hfLaip1uAi1yvEBN1wg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=j5chBgjD0lrpmf20ciX6/O0LOpCUzv293QulZopLKT8=;
- b=V6cCtv79zJ0CdK4j8BfDJfAIkEPDry0bEM4v+oBTfIh9PLzmHSj8u3NqMj++32E1J3PY4nbDo7RNLFNEmlMkIbpkiXxi7afrCq5YbfI2TDxzeZs8CZYRczHkVOWwA2BgvQBXTDrEupobJ5cimxQi4UPQtOpdlNRd5IgSxgXTDHc=
-Received: from DS0PR12MB7771.namprd12.prod.outlook.com (2603:10b6:8:138::6) by
- SJ2PR12MB9088.namprd12.prod.outlook.com (2603:10b6:a03:565::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 10:34:02 +0000
-Received: from DS0PR12MB7771.namprd12.prod.outlook.com
- ([fe80::9a3e:791f:33b6:3d8c]) by DS0PR12MB7771.namprd12.prod.outlook.com
- ([fe80::9a3e:791f:33b6:3d8c%4]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 10:34:02 +0000
-Message-ID: <fc0be86d-78e8-4aef-8b20-dbbcbeef62ec@amd.com>
-Date: Tue, 1 Dec 2026 11:33:53 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-To: Ard Biesheuvel <ardb@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- Arnd Bergmann <arnd@arndb.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
- Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
- Tom Lendacky <thomas.lendacky@amd.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-efi@vger.kernel.org,
- Pankaj.gupta.linux@gmail.com, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Karl Mehltretter <kmehltretter@gmail.com>
-References: <20261125120301.223907-1-pankaj.gupta@amd.com>
- <aw6cebqic5fw57Uv@kernel.org>
- <57eebbdb-6ef2-4bc1-94af-20d36eca005e@app.fastmail.com>
-Content-Language: en-US
-From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
-In-Reply-To: <57eebbdb-6ef2-4bc1-94af-20d36eca005e@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0245.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f5::9) To DS0PR12MB7771.namprd12.prod.outlook.com
- (2603:10b6:8:138::6)
+	bh=hYpzudRFk1kAW8PCoPcDfxuz7FOaIGbtqj+hgLRcjjs=;
+	b=ru3ZEmjYO5Taj1aeO4Tg9iwIRueBq3VJh2ur06BX5YspSF1s5tVvYc2+ZHzEh5rGrlM3Iz
+	UnDwIrUNyGzcIF2UQJCwt/75GvHjjFcHg40r/Fgb890RpTgR0ZwCs7rjTdpvc8dH2lKJOr
+	HFjL1XTzHS02v6Z6rnC8puk2bkOyxaI=
+ARC-Authentication-Results: i=1;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Nek220Wa;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of a.hindborg@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=a.hindborg@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DBB6B4118B;
+	Tue,  1 Dec 2026 10:36:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8CC1F000C1;
+	Tue,  1 Dec 2026 10:36:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796121374;
+	bh=hYpzudRFk1kAW8PCoPcDfxuz7FOaIGbtqj+hgLRcjjs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Nek220Wa51hNPVp/aNlw0fH+8pZLjp76mVDvlW9F9BZBoKrxK/Zay0QN4xZbKAgI/
+	 0khs5Plp4mSEy4FVDkbG67h/90WpBiTX0Lm2VVLMzDar4XesEt6crJU0eVUksNJXZj
+	 w4pTAzwE4iEHsACV7w0fzpE+X18FQvUAvjwTXL3RYNCYbK0m5HFjIeTH+IbxO0eDiG
+	 YX0sWkFxrFdTB/fbiZJwYYIHgGdi39Y89B6WMulf4IMMUVjXLpkG/lPj8E6gOaXNFC
+	 1Q0K5eF2KTE4JGjAbCvxv48hKRNiG5kryEQyoIpK6KrPvHsmjQQU9jOnUrH5syeyfq
+	 LcD+pvWMNJBXw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>, David
+ Hildenbrand <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
+ Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
+ <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
+ <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
+ <arve@android.com>, Todd Kjos
+ <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
+ <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
+ <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
+In-Reply-To: <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
+ <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
+ <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
+ <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
+ <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
+ <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
+ <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
+ <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+Date: Tue, 01 Dec 2026 11:35:50 +0100
+Message-ID: <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB7771:EE_|SJ2PR12MB9088:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8db82daf-8b73-470c-1966-08df4f969dce
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|10067099003|56012099006|11063799006|261021121427099003|261102123227099003|261009223027099003|261026121527099003|18002099003|22082099003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	fu+s1Lkkd3Gsro/qe/tZoanMvPLHy90in2kQa66KDUG/jQeTL4ZiEjqqhF+zwzLourbfvN6kKjc7P9ZD/vO+rT0uqo5BeKJR+RhECQnKOt4roNzKidluGPS0K/YQDEDEddyi8elFYgPjUSygkHwEZ8WdyoFYlTIaYtkZUqwQVjvRTLzH2NF8aeiesw88uDTCY7kJVlBjTWHAiiUgEh75wEOnfrUd1m9H4w9p4pAKulIbZ2YuwzvbLkyuOV3JlEtJ0ZzE6F3L0ZP0W0sjP7a53fodpcwIRAnnjR/xw0K6+vPvuYgksTCdf079IpY0GiOtJrL5GnzznCdAPkqKqnTqSi/0IUqdVOjLTuPInR4ZhHucPrBeh90f1l/FJNiE2KAJHFrg72b3So7rubko3HsUTwugICxEc6kUCqChOvPEZ2OmYdodIgkShFSuLfspFgZw73opDjDMcRnuHC2jOyfiivArZFxpIxXgS9gLsguklH3s4UgMIuC3YHvyuxMz1dZ2MQ4As/OEXsIAxX0dJLWMd5c1vSlPWsLPKnqSbGzM0l7NaxHS0CrSoDNBWGR0R3HPOJEqSAj5P6aeUczvAgEWaqo1kJNtRd8tOKkRTqQnp5+sSo5ylN0VcBsN8I8IZqw8bjwcmLpYAkOh6qQlkzWwWq+VLTHkpskr8gQigS1E75o=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB7771.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(10067099003)(56012099006)(11063799006)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cUVEWkdpVC9nV1UwcFkzSlVEQkQ0cXZENWlMazM1NHJQQUZpQTdHdnJOa1VP?=
- =?utf-8?B?eFk5R2tiWjRvUUdBazVjczMxbnhSU2t6d0pmK2ltVjVud0c0b3lySFdqT3Er?=
- =?utf-8?B?YzR6S2Fmb3E3amN3ZzB3NHlJbWtpUDFOOTBhK3R4amhVNXJRVzc0M0pudGQ3?=
- =?utf-8?B?ZDZOSDhscWFzc0V0NExhMEFHOS9wVzR1RGZiVUhKQm9VcVdnT0hyQWNkV1ZU?=
- =?utf-8?B?VjBuQ0k3OVNPWUVOSjBzS3NIbEZHWkllZG91SmxXVjJSRlRhZ3FZOXhlellN?=
- =?utf-8?B?TDVrUUErYm4xM1p4R1Zhays1MHE2WmtzdHJlbVU2ZnZzSmh5SXZVMWl1ZmdP?=
- =?utf-8?B?TFJmNU9vcGNYME1JaU9rTUp3OGdhMElFVGJnYzM3Mm1PUlBneFUzYTIrV0Fx?=
- =?utf-8?B?cUpRem9GZDNEZy8yMkx1SG03UExqeDlDaHp6V05UZmtxd1E0VHo1Qis4YUQz?=
- =?utf-8?B?aXdxeXZ6M3U4dEVnS3cxTjZFY3dwbE5SdFRIRmR0K0FZeWs1dytIdG9vWGxt?=
- =?utf-8?B?MmRMeEJpeFM5UC9Da2dGTTM4aUJ3WXhVZE1SQWQ5TWZjdkxUT3lYTGtlS0x1?=
- =?utf-8?B?TFVCUkxnTjFLTkduYjYyNkY1aE1ZZXFKeE1NalFaNGJhNHFjbVNJQXdQNkho?=
- =?utf-8?B?VmtIVTBtWkQ1c0d2TkFNa2lxQncwYjhCa0E5Y3JiOG1OekZhQ1M4czUzTE8w?=
- =?utf-8?B?TnhDcWhlRkc2NnpiT2JVTWVBelNUdmVRampDYmhZV1YwVW5oVEE1K3dQZjZ4?=
- =?utf-8?B?dzkyb05sTzBON3J2VlA0bXZoYk5IWFFDR2NMakdYNC9NWndlSW5waVlFVXhr?=
- =?utf-8?B?K1E5ejRBTkVwcVRaVnJaN0M1SWxzR29jNXBqWDV6VGtidDdDWi9zRE14anBT?=
- =?utf-8?B?MzV0bmgvS2hBK0VtelE5akJlK3JMRVVmL2lHSFRjSUZiMFVNTWdMNlY5aThF?=
- =?utf-8?B?UXNiSjVZdzRXeUtmM1NuMmNtSDZkMjF3NkpBd2dIVGF5U2RIbnlmeGh4UFFy?=
- =?utf-8?B?OVVwbE5hdnZ1aHRkbmgzVTU2QlFoN0N6c2liQzNYeFdYNWJhOTY0M3lYa1ZF?=
- =?utf-8?B?V0xpSUxLZEJ4cmZQYzlpRW01TGNHL1IxSlZaVkNBUHRGdDVzNmlFNWRzWXBX?=
- =?utf-8?B?bjdvaGh0KytJcmFIMkRiTHlXQ3VvRzg3MVhrM3pyTFFUKzZ4c3RGdlhheG91?=
- =?utf-8?B?YWU1SGtMRmVNRVVYSFFmcHFBWSt1NjBLYnB5T2d3NExqOVE4Z0xaS2tMSjlq?=
- =?utf-8?B?QSsrWFNJRis1Vk53UmxQZEJGUlUrYTZPWEsvZnRjQ3FqZ2xiWVB2OHlhMG51?=
- =?utf-8?B?b2J0aCsvaUw5Ui9hcmNoa1M0emZ0Vm5qOHloUDNXMnNDSjAwSzVBM0MvcDdW?=
- =?utf-8?B?WWVOUnNpNTUzL1BVaCs4ZDkvTHZWQ0lGL0JKZ1JmT0ViTlNkNytId3pvVVQ0?=
- =?utf-8?B?bU4zbDBpZVZXd3lDMDFoVTdnN2p2MkFJWGtFTFNONmh6aWUxZld5N3d1R3Q0?=
- =?utf-8?B?aXZaNzNQcTFnYzhrRnV6cmRqUUUzN3U0d3RVZXRoek9BeGZHbnIxMkxIeUh4?=
- =?utf-8?B?U0xIVTFLMVc5dHZSeUxkOUFVeEw5ZFNQby8zZGFZRDd5Rk1QY1NYaUh1dmdW?=
- =?utf-8?B?dWJuSUI2bFFSL0UwanNmaE9GQm5MQnRsaUpqUnRhLzJZRk9KRGFsZXlzRVF0?=
- =?utf-8?B?QWd3SGg1ZnpGSGloV2l5VnVseVFNSTVtMHlPNVdTSWtvYnlWSzY2NDBRUnJD?=
- =?utf-8?B?d1VianphT2tCdXE1eHEvakluem5UazRPaklQeWcvYnQxaGVUVHl2S2thbzd6?=
- =?utf-8?B?eFFPZGJFYUY2b2djZXpuelNDVXRWTzIwYkpIUlVkKzd2alpsenRIWDgxZjFD?=
- =?utf-8?B?c2t1eGMvMURIdlAyOUxWVmtTdDZmSFduaG05YXhvM2lWVnRPOWEvdjFTMG5F?=
- =?utf-8?B?NS9wa0xCSUFMOEpwSXpoQ2tueDRLTUpMTThUdnM2MmgvQkcrR2NxR3hyZHRC?=
- =?utf-8?B?WWc5OUJtK2srbGhpa0E0a3Zxd0g2cUhtRFB0NUk1em1SZmZMVllIOWwreUp5?=
- =?utf-8?B?THZ2NHdOcHAxL0RoUlo1Y1F3WENlenA4bitOQS91UUdtSGNFbDNkRS9GbDFN?=
- =?utf-8?B?VzIzc1pYaTBZYS9OTkE2NVpSMENNV0dxSERlNG93ejVXRWdlMjkvbVFkYlV0?=
- =?utf-8?B?Y1pueTVvWWh4NWkzYkN2dWQ4K1dOM0h2WW1kSitEYUtvWmNzWUlwODJvNGNX?=
- =?utf-8?B?cTM3WFdhbHBjSkd1WXRxK0M2M1o4Y3JCTVh0dU83L2FRck1OOUxzYUcrMk5v?=
- =?utf-8?Q?Wfbfwjnt8EvuUbKvif?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8db82daf-8b73-470c-1966-08df4f969dce
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB7771.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 10:34:02.2887
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ErYraxlBqoWkSuKhv0MWUpZJsc6ZZra4XkIvf7EONgW3D/b0YhH4YdLbok3pza3g6BKf3WhbiEzWeb/p6YAyMQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9088
-X-Stat-Signature: i7sw5uresg9dhkrwzc4huo15i65zcc9x
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: imjff4o4d6oy3w1qggrxmpdg7mzwh3ux
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9CE28180005
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 9F93C120006
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796121249-648451
-X-HE-Meta: U2FsdGVkX19PDjt8w/2Qv0r6Aqb+DP0oRv+Xp0DgTbHS0+iEqSr9z5orA2dggNa1tRs3RYOITKT3RKieW0PYD+zBvkfU7ATCUxRSj42IALw+/gD90GJSZGkFVmuz8ig8iSMm+Qc1IrIfy6mzigpFov6Rbm4TiBs/OyE9d/jfDfFmfaGaTfUFMqADWmuxMFFFa/5jeTxhh+h5UHo/2LLZ4/8RQOrfZqDk3FambMFC6T/aqqPbw3MhKS5Ag9Q5/qLycZ3ae5vcXcK3OeQTOlmsdp+TfCATOISgVvBjPoLPnPCl0BC8gk8w+cC1kTVw1uOpWIWk9OCt6lczZ7ZgEXELAG3nfH0jzDzvvBerDcJ+i9OqWHx3IPNhuXP0wul4t2IXo4Sseupk56AIIWj59MbPpb1vzn+qAXk+WztGXWXn1L7K2zXdYPYfTxCXIagu0qgpeiqszZ82EaLierz+f53rg/061FbkGkFu3roPfvxBEsSyBZob/Xww3enzMpK/IiW9ZLsG/GTTOP3hLHRcSFy5i/skuD/e+9519Z81b9eV9Gq86U8Kgww6J3WmzXnOpuOfQzLQjRjSRJ3dbdAEOnYaE6YZ5C0VcRMPzkhHlNitIJhvtcldgDUQ9ZgWREwz1bX+dZg4sqfHW4Zhar4b0XbgDo6C6V7fEqTIv3WRh9ZXVUj6YfR84Hs5D0hwlcCNXJismVXxWQvEzcVu/NLMQQPcRE+RQw/m+a4RsHsxXt/4ULdpbEd+KVZ/j4oidpiKwLL70jEbo1SpipiH7Ggu9ELfrkAKBF+/0sT1/6QV2n5jFEJ56Fnen9HKkGhsS5zgaIrf9/nNL+2aER2mVWAZwKJ3PQiwgut8MysExCMJ9CgEJ2VqLtvBMUqLEMXMZO9Aw3IPcfVbxPY+fNSrFn7HS4njCmZ5+v/Uuqhtj32iMFv8ghuzDmYSUMp+mspFRAPc872mXOqDkIcJVqJS0LB/+Ry
- W0qfA3tk
- UgpkCygQ/DDQmq2g9nN6mCIRxKJfqJc5VxD1aIdhZK+nbYUlmu1Eo8vUp9wKBWxApDVy0mRKD12HKnmEHykHMmN42tkFGw1HUWzxTdFbnxhr5yAuJtmFXJAL0GFNxNiUC6ljf9etS/R+3DAQtFTDaoDWfpKg/nYrykh645Qp9z7Xajfg1D9V0uAR2xIm7e7rucBcJEuTiMAr61+ROZJz0yXiFkr6HOfjI2t0+PwJMozNu59MpoThsXpVhiRgQp+CdQCOqGJqjX6OAgD07fL7/9ipUIpeWKqnKrv2V0lEJyw0GePNztJMIHfFDd7ZzJTkShe47PGJArvkN4vcG1FhK2W/Vn9Iyrj/EVa00Rg6XJ6vh+yHuMZofpjZuWhd3dqrN/0tBCjL2du3JjSbFK0pj6McTmA+sksXgxYHQqVP1qwufUYWa4nvDlzN3YpUWZO7whwKsCInVIPL097OE2lD+7F5nUXqq+3ACY3B49RE3XFdeIvuKQ0onSvXglcw8lL44Ax8YdUPbaMM6G5ZLp/Z2n6gYWGs5AZjBATh88L/+x4WrQcMWPB53fcJc4bbhgqnsE6IC9Kr34N4ZaXuVYB5qhQqqIsRku/TLZT7tsC81c8UCBWkIcNKKp6bc1GvxcLP0gzk9orv8xWxNzxKtyAJKWKIqMX/B+VyusUdhm+77AimLP7PNYJllSsiBq8q6vLXjz+riDFNmqPdSYyHJyvpNLPwXjS6UH1yB0zGML8ZHCF9pebqx1FUQY0RNd/+2ApbAh4NvBg33wcCwXcqK3dr/qU5kgUj/Y2OsgX+j2fgvvRbKr7Q=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796121375-326676
+X-HE-Meta: U2FsdGVkX18vzyLFCNZM2TeGGf1jEndqWACw+sSmLAP4c74ftTngJwtvcgIPLVb7iGeEhyZvc+lB2hW6tiJI5w/1Jk2LUp/PFhbFhuV0G9so9+W1dnk5/83wTcKzL5HDzxPb0+FTmjY34AZO5FNzZpn63pZXCPuc0nCCcyp/tT6aaxIwLPGV7QIH4ekJa28mowCfLslPIdDXbC+GhzdQ6spOQZg3+lMXi8L3mA44eKrdod8T3EOzH8z0Rb+ylL5HZNuBAdiX1obGMiXfHmUIuh1fdRQW2NpaatVj6Fz9Z3Tic2qtcRDaF19lfI6NaiKMcekFxKJZbB1DonHCEf44dAPQ/gHmnrD38fx37F/f9NhhTSWh2vCsew2ViQPRpDhNIej6UJAYNujFFFaRvl6b1lIDFb0S2vLvy7F8VE0+YZaA2B17ZD5zJ546K6vjTOr/OzAOYxxJeDekWKhXV/OXQKyRJoUJ+2seRiJs0MGme697RNXI0WmyKQpYCn3NBEbWPJNqjgqIKJy3VdtrZqwz2jEpcepq+hZmTRgcTXpocz0Aop8ed14Kvdl4WwlR+BOOlpg6UonZTHpOVqTmW+jEiA95VvkEOaIM6pZv0lOjc/9TQyHkp43mFB1uDyvxr5FM4LWtG9rTvvGuwmkYhAZipmq2XE/nGVT3mIB0FRe97CNxWeiyChNiThVqJNvIn3QXmIav+L7umVefTkIYiO0Unz6EtDYYZhvK840MPKPvQOatKSJewKoQqAUooEk3AzZnX7dUim/E21tFHJcd2ymnu3T+iRwS77k7Az5yfB6slsN/rOS7Dab8NjH6COeJjQQ3WvdjsVfuvLZP5cpcsL2+bvxpym/qkfuwYE12pvHQKvuvYa15Jo/SSnAVuPz7WXyZoIzSpOFQY/c5zFSwP8x1gIHh93AHDhltsHHLQx9lt9eZmZUMPVut1x1vKUzBta4mvSwEgcP6Pl/X/U3U0SH
+ oDXHEcQM
+ 48kOn4Kf4eU6aN2RykgzVM3HKg041AqeXwNqoSelZs2vtCnggSiWi4+aB+/wRShMdhbwSRX4AYku/cxGrK/glnYW3/CR4RfrgBYihQSFh9BNp/HLoy2EJIEjYGirK0dNlXsSTu54zgmLMIOHjEIqmgOu5yzQUtX8BnU9DI9QcE2aZarnfTvuNYDgDDRp03ODzpKPzkF4qLKOBbx+Z9cu2C1hYXteo1EOqRMZA1v8gmdPuo/tmSZLlViwy9fIzWXCq9Wld+lIyCQ3FqcV6qkEmz07UIfYhfr8hZqufkFiASW+r846k/mrocYhTZcRzShZ0XikLmXXdR2ow0ZAAgqs/U1vfEVzLBf1iwTQBgfQ4hwaZlu3g+daowpEyxwFeZpWdTndnXVeWlNuaRoDZJCWsLBJBAIi0SDzFFksbs7X8mwz/WvFd5RFKyb/rtALLnzjNnHtRlEfDXplli2p5ju3M/Jpt+g/TNnOy1yhD+raIBHIKT3m+3l7bz4Hi2daP1Gxy9f0Yz+MLZIZHRSzYAYPRvEvqnJkMeO8Ommv9oEVN0m/CLdW1QXtxkUnM5pu2aJE5LtcgODHdNImfs9mVAmotFjCNeWY+3gtIsaBB+XvkHbJHL93NNbebguKDKw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -186,23 +122,426 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->>> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
->>> index dce9b8f3ae98..d0e9a2c7dddb 100644
->>> --- a/Documentation/admin-guide/kernel-parameters.txt
->>> +++ b/Documentation/admin-guide/kernel-parameters.txt
->>> @@ -3930,6 +3930,12 @@ Kernel parameters
->>>   			in above case 3, memory may need be hot added after boot
->>>   			if system memory of hypervisor is not sufficient.
->>>   
->>> +			[X86] Not supported in confidential guests (SEV-SNP,
->>> +			TDX) that use unaccepted memory. The unaccepted memory
->> Pardon my ignorance, are there confidential guests that don't use
->> unaccepted memory?
+Zi Yan <ziy@nvidia.com> writes:
 
-Will remove this part in v2.
+> On 26 Nov 2026, at 5:28, Andreas Hindborg wrote:
+>
+>> Zi Yan <ziy@nvidia.com> writes:
+>>
+>>> On 20 Nov 2026, at 7:03, Andreas Hindborg wrote:
+>>>
+>>>> Zi Yan <ziy@nvidia.com> writes:
+>>>>
+>>>>> On 18 Nov 2026, at 14:34, Andreas Hindborg wrote:
+>>>>>
+>>>>>> Zi Yan <ziy@nvidia.com> writes:
+>>>>>>
+>>>>>>> On 18 Nov 2026, at 11:18, Andreas Hindborg wrote:
+>>>>>>>
+>>>>>>>> Note: The page patches were part of the `Ownable` series [1] until=
+ v21.
+>>>>>>>> This series continues the version numbering of that series, and it=
+ depends
+>>>>>>>> on v22 of that series for `Ownable`, `Owned` and the split of `Ref=
+Counted`
+>>>>>>>> and `AlwaysRefCounted`.
+>>>>>>>>
+>>>>>>>> Not all pages can be treated the same way. A page allocated with
+>>>>>>>> `alloc_pages()` is managed by the page reference count, and kernel=
+ C code
+>>>>>>>> routinely takes its own references to such a page. A page owned by=
+ the
+>>>>>>>> slab allocator must not have references taken to it, but it can st=
+ill
+>>>>>>>> show up in places such as a bio vector. A frozen page has a refere=
+nce
+>>>>>>>> count of zero and is exclusively owned by the party that allocated=
+ it.
+>>>>>>>>
+>>>>>>>> A single `Page` type cannot describe all of these. This series mak=
+es
+>>>>>>>> `Page` generic over a sealed `PageKind` that describes what is kno=
+wn about
+>>>>>>>> the page:
+>>>>>>>>
+>>>>>>>>  - `Page<Base>` is the base kind. Nothing is known about the page
+>>>>>>>>    beyond the validity of the `struct page`.
+>>>>>>>>  - `Page<RefCounted>` is the default kind. The page is managed by =
+the
+>>>>>>>>    page reference count, and `Page<RefCounted>` implements
+>>>>>>>>    `AlwaysRefCounted`.
+>>>>>>>>  - `Page<Exclusive>` is a uniquely owned frozen page whose data ar=
+ea
+>>>>>>>>    follows standard Rust aliasing rules, so the data is available =
+as
+>>>>>>>>    `&[u8]` and `&mut [u8]`. It is handled through
+>>>>>>>>    `Owned<Page<Exclusive>>` and is the first in-tree user of `Owne=
+d`.
+>>>>>>>>  - `Page<Frozen>` is a frozen page whose allocation is uniquely ow=
+ned.
+>>>>>>>>    Unlike for `Page<Exclusive>`, nothing is known about who access=
+es the
+>>>>>>>>    data of the page, so the data is only available through the uns=
+afe
+>>>>>>>>    raw accessors.
+>>>>>>>
+>>>>>>> Why do we need to allocate Page<Frozen> when we can allocate Page<E=
+xclusive>?
+>>>>>>> To me, Page<Frozen> is an observed page state from a non-owner point
+>>>>>>> of view.
+>>>>>>
+>>>>>> I'm not sure we need it, which is why I added this note:
+>>>>>>
+>>>>>>  This currently has no users, but I add it here for completeness. Le=
+t's
+>>>>>>  discuss if we should keep it or not.
+>>>>>>
+>>>>>> The difference between the `Page<Frozen>` and `Page<Exclusive>` is t=
+hat
+>>>>>> `Page<Exclusive>` has stronger invariants. Namely that the (physical)
+>>>>>> memory region of the page does not incur data races, and that the pa=
+ge
+>>>>>> not in highmem. From a Rust point of view, this allows us to obtain a
+>>>>>> reference to the page contents without jumping through any hoops.
+>>>>>
+>>>>> But access to memory region of the page is associated with page table
+>>>>> mapping or IOMMU mapping (for device, and I assume devices are access=
+ing
+>>>>> data via virtual addresses instead of physical addresses to avoid fur=
+ther
+>>>>> complication). It seems that you are trying to use page refcount =3D=
+=3D 0
+>>>>> to infer that no page table mapping exists for the page. But how about
+>>>>> kernel direct map?
+>>>>
+>>>> `Page<Exclusive>` has the invariant that it must not be in highmem, and
+>>>> as such is always accessible in the kernel virtual address space. As f=
+ar
+>>>> as I understand, this means we do not need `kmap_local` before accessi=
+ng
+>>>> the contents.
+>>>>
+>>>>> Anyone with struct page can use kmap_local*()
+>>>>> to get kernel direct map and access the page content. kmap_local*()
+>>>>> does not reject frozen pages.
+>>>>
+>>>> `Page<Exclusive>` is a unique handle. Nobody can get a hold of the
+>>>> underlying `struct page` to perform mapping operations on the page.
+>>>>
+>>>
+>>> Right, but if kernel direct map exists, how can you claim
+>>> =E2=80=9Cthe (physical) memory region of the page does not incur data r=
+aces=E2=80=9D?
+>>> At least, =E2=80=9Cassuming no one is accessing the region via kernel d=
+irect
+>>> map=E2=80=9D could be added.
+>>
+>> I think I see the disconnect. Let me see if I can explain.
+>>
+>> In Rust, when you allocate memory that is not reference counted, you get
+>> a handle to it. In safe Rust, you are the only one with that handle. The
+>> type system makes sure that you can only write through this handle if
+>> you did not share it with anyone. All this is ensured statically, and
+>> the handle compiles down to a pointer at runtime. `Page<Exclusive>` is
+>> such a handle. Assuming absence of unsafe Rust and C code, the allocated
+>> memory is race free.
+>>
+>> In the kernel of course we have C code and any thread in the kernel can
+>> access any piece of memory mapped into the address space, including all
+>> physical memory via the direct map (assuming no highmem). But that is
+>> not how we generally write software. If we want to access the contents
+>> of a frozen `struct page`, we will get the pointer to it from somewhere,
+>> probably an allocator. Probably we will call `alloc_frozen_pages()`. And
+>> assuming the allocator is correct, it will not hand out the same page
+>> twice, at least not until it is freed first.
+>>
+>> So the page backing `Page<Exclusive>` comes from `alloc_frozen_pages`,
+>> and since this function will not hand out pages that are already in use,
+>> we can claim that the page contents is free of data races. If this is
+>> not the case, there is a bug in the kernel. Pages handed out by
+>> `alloc_frozen_pages` should not be in use.
+>>
+>> And because of the type system, users of `Page<Exclusive>` can only
+>> write the page contents if the compiler can assert that the handle is
+>> unique. This is called an exclusive reference, or a mutable reference,
+>> in Rust.
+>>
+>> They `Page<Exclusive>` type makes sure that the page cannot be used in a
+>> way that would cause the page contents to incur data races. It cannot be
+>> inserted into a vma, for instance.
+>>
+>> So the guarantee comes from ownership of the allocation, not from mm
+>> preventing direct map access.
+>
+> Thank you for the explanation. It matches my understanding. These Page
+> types would only concerns about Rust side, assuming C code respects
+> the exclusive ownership.
+
+Yes.
+
+> My point is that this assumption should be
+> written in the comment for clarification, so in the future when a bug
+> appears, one will check C code directly. Or this assumption is implicit
+> since Rust type system guarantees the correctness of Rust code?
+
+Yes, the assumption that C code does not break Rust type invariants is
+implicit. Calling C code is unsafe and requires explicit markers (the
+`unsafe` keyword). The kernel Rust style guide requires safety comments
+at such call sites, explaining why a call to C code does not break
+invariants.
+
+>
+>>
+>>>
+>>>>>
+>>>>>>
+>>>>>> I do not have a user for a frozen page without these invariants, but=
+ I
+>>>>>> would assume there are use cases?
+>>>>>
+>>>>> For the above reason, everything is Page<Frozen>?
+>>>>
+>>>> Pages that are part of user space process vmas are not frozen? We see
+>>>> these in system calls for IO.
+>>>
+>>> Sorry I was too vague. I mean Page<Exclusive> and Page<Frozen> should
+>>> be Page<Frozen> given that kernel direct map exists. Strictly speaking,
+>>> Page<Exclusive> should be pages allocated without kernel direct mapping.
+>>
+>> It is OK for the pages to be direct mapped. In fact I think they _have_
+>> to be, otherwise we would not be able to access their content.
+>
+> OK. Should this be documented clearly in the comment?
+
+For `Page<Exclusive>` we have in the invariants section:
+
+  - The page is not a highmem page, so its data is permanently mapped in th=
+e kernel address
+    space.
+
+We can make that more explicit, maybe:
+
+  - The page is always mapped in the kernel address space as part of the
+    direct map.
+
+>
+>>
+>>>
+>>>>
+>>>>>
+>>>>>>
+>>>>>>> In core-mm, a page is frozen, when its refcount =3D=3D 0. The code =
+looking
+>>>>>>> at the page knows the page is exclusively owned by others. If the c=
+ode
+>>>>>>> allocates a frozen page, it will not check its refcount, because
+>>>>>>> the code knows it has the exclusive ownership of the page. To refle=
+ct
+>>>>>>> this, the code calling alloc_frozen_pages() should just get
+>>>>>>> Page<Exclusive>
+>>>>>>
+>>>>>> Is it always the case that users of frozen pages will use them in su=
+ch a
+>>>>>> way that they can guarantee no races to the page contents (physical
+>>>>>> memory)? They cannot be mapped for DMA access or anything like that -
+>>>>>> that always requires a refcount?
+>>>>>
+>>>>> See kmap_local*() case above.
+>>>>
+>>>> Right. Both `Page<Frozen>` and `Page<Exclusive>` are guaranteed to be
+>>>> the only reference the underlying `struct page`, and so nobody can do
+>>>> mapping operations from under us. The difference of the two is that
+>>>> `Page<Exclusive>` provides guarantees about placement out of highmem a=
+nd
+>>>> no races on the page contents.
+>>>>
+>>>
+>>> Sorry for being pedantic, but IMHO =E2=80=9Cno races on the page conten=
+t=E2=80=9D is
+>>> too strong. LLM tells me, let me know if it is wrong, that DMA map
+>>> code does not check page refcount and currently gives a dma_addr_t
+>>> for slab and kmalloc pages, which are frozen. This means a Page<Exclusi=
+ve>
+>>> can be mapped via dma map C code. What is the plan to prevent that?
+>>
+>> `Page<Exclusive>` cannot be mapped for dma with safe Rust code. We use
+>> the Rust type system to ensure this. We use different types to express
+>> different capabilities.
+>>
+>> (Future) Rust DMA mapping APIs may not take `Page<Exclusive>` or
+>> `Page<Base>` as arguments.
+>
+> Does this imply that Rust code does not and will not hand this page to
+> C code?
+
+Yes and no. Rust code can hand out a pointer to the `struct page`, or to
+the page contents, if it can guarantee the invariants are upheld. In
+practice, doing so would require an `unsafe` block to call a C function,
+and this would require a safety comment stating why and how we guarantee
+that the invariants are upheld.
+
+> The claim should be restricted to Safe Rust.
+
+The claim should always hold. But the compiler will only assert it
+within safe Rust.
+
+> Especially for
+> =E2=80=9CA Page<Exclusive> ... Thus, the exclusive ownership of the page =
+is
+> upheld by the kernel, and not only by the Rust type system.=E2=80=9D,
+> core-mm does not uphold the exclusive ownership of the page, since
+> a frozen page just means no one else can take a reference on the page.
+
+I understand. I agree this statement is wrong. I will make sure to
+correct it.
+
+>
+>
+>>
+>>>
+>>>>>
+>>>>>>
+>>>>>>> and if the code encounters a Page<Base> and finds it has no refcoun=
+t,
+>>>>>>> it should convert it to Page<Frozen> or there should be a method
+>>>>>>> that accepts PFN and return Page<Frozen> if the page of the PFN has=
+ no
+>>>>>>> refcount, for PFN walkers.
+>>>>>>
+>>>>>> We can add conversion functions, that makes sense.
+>>>>>>
+>>>>>>>
+>>>>>>> =E2=80=9Cthe data=E2=80=9D mentioned in Page<Exclusive> and Page<Fr=
+ozen> is struct page
+>>>>>>> data or the data in the physical frame pointed by Page<...>? If it
+>>>>>>> is the former, is it better to use metadata?
+>>>>>>
+>>>>>> I'm referring to the actual physical memory region that the struct p=
+age
+>>>>>> describes.
+>>>>>>
+>>>>>>>
+>>>>>>> I am new to Rust, so feel free to correct me. Thanks. :)
+>>>>>>>
+>>>>>>
+>>>>>> I'm new to mm, I really appreciate your eyes on this.
+>>>>>
+>>>>> Do you mind describing the high level workflow around Page in Rust?
+>>>>> From my point of view, exclusive page content access is more related
+>>>>> to page table (including IOMMU page table) than struct page itself.
+>>>>> struct page ownership is more about the metadata stored in struct
+>>>>> page for physical memory maintenance.
+>>>>
+>>>> Just as in C code, there are many workflows around `Page`. Three main
+>>>> ones I have seen in Rust code are:
+>>>>
+>>>> - Pages that are part of io buffers during a syscall. The pages are
+>>>>   mapped in at least one user space process and the kernel may want to
+>>>>   read or write from/to them. These would be `Page<RefCounted>`.
+>>>
+>>> Is RefCounted too broad for this? A refcounted page might or might not
+>>> be mapped and a mapped page might not might not be mapped into userspac=
+e.
+>>> Is UserMapped more descriptive?
+>>
+>> I think for the invariants we put on `Page<RefCounted>` it does not
+>> matter whether the page is mapped or not. The fact that it _may_ be
+>> mapped is enough. If we need to figure out whether a page is mapped or
+>> not in order to give access to particular functionality, we can add
+>> another type for that. This pattern is some times referred to as
+>> typestates.
+>
+> Got it.
+>
+>>
+>>>
+>>> FYI, I am working on adding PG_folio to distinguish user rmappable
+>>> folios from general mapped pages. In terms of pages mapped into
+>>> userspace process, they can be either rmappable or vm_insert*()
+>>> into userspace.
+>>
+>> For now we do not have any infrastructure for handling folios in Rust.
+>> We only handle order 0 regular pages. But I imagine we will need it
+>> eventually.
+>>
+>>>
+>>>>
+>>>> - Pages that hit the block device driver API via the block layer. These
+>>>>   can be anything, so we model them as `Page<Base>`.
+>>>
+>>> Even they can be frozen without a refcount?
+>>
+>> Yes. Quick robot overview on v7.4-rc2 (I did not verify all of it):
+>>
+>>   Kernel buffers from kmalloc() live on frozen pages (refcount 0). The
+>>   block layer turns such a buffer into a bio_vec with plain
+>>   virt_to_page() and never takes a page reference, so the frozen page
+>>   ends up in bi_io_vec unchanged.
+>>
+>>   1. Where frozen pages come from
+>>
+>>   SLUB allocates the backing pages for all slabs as frozen pages:
+>>
+>>   - Normal slabs: mm/slub.c:3379-3384, allocate_slab() =E2=86=92
+>>     alloc_frozen_pages() / __alloc_frozen_pages().
+>>   - Large kmalloc (bigger than KMALLOC_MAX_CACHE_SIZE):
+>>     mm/slub.c:5474-5477 calls alloc_frozen_pages_noprof() and then
+>>     __SetPageLargeKmalloc(page).
+>>
+>>   So every kmalloc()'d buffer sits on a page whose _refcount is 0,
+>>   whether it comes from a slab or the large-kmalloc path. The pages are
+>>   freed again with free_frozen_pages().
+>
+> There is a caveat here, __SetPageLargeKmalloc(page). It sets a
+> page type to the frozen page. It helps one check page ownership.
+
+Ok.
+
+>
+>
+>>
+>>>
+>>>>
+>>>> - Pages used for backing storage like in the null block driver. These
+>>>>   are modeled as `Page<Exclusive>`.
+>>>
+>>> null_alloc_page() uses alloc_pages() and gets refcount =3D=3D 1 pages.
+>>> unless you mean struct nullb_page.
+>>
+>> Yes, the C null block driver uses reference counted pages. The Rust null
+>> block driver implementation will use frozen pages. Matthew suggested
+>> this approach.
+>
+> This worries me, because
+> 1. willy, David, and I have been talking about a new page type for
+> device allocated memory to separate it from rmappable folio (anon
+> or pagecache folios) and this using frozen pages is different;
+>
+> 2. it introduces a new long-live frozen page (exclude zone device memory)=
+, whereas existing frozen pages without a page type are either transient or
+> marked by PG_hwpoison. The transient ones are
+> a) PCP pages,
+> b) compaction=E2=80=99s cc->freepages[],
+> c) temporarily isolated free pages.
+>
+> I am not sure core-mm has code properly handles this new long-live
+> frozen page. At least, page_is_unmovable() used by memory offline
+> needs to handle this kind of frozen page, since it assumes
+> frozen and untyped pages are free or about to be freed and can lead
+> offline_pages() looping on them. See commit 213268869301f ("mm:
+> page_isolation: do not take slab pages for free") for more context.
+>
+> David and willy, what is your take on this? Either we assign a
+> page type to Page<Exclusive> or still uses refcounted pages.
+
+If this is the wrong approach, I can just as well use the refcounted
+page underneath. I picked the frozen one because of Willy's suggestion
+on an earlier version of this series.
+
+I appreciate all the input!
 
 Best regards,
+Andreas Hindborg
 
-Pankaj
 
 
