@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC813606A32E
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC440606A325
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtZyWuwi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6nabmL7
 Received: by kanga.kvack.org (Postfix)
-	id EDB896B05C3; Tue,  1 Dec 2026 05:02:06 -0500 (EST)
+	id 121036B05C4; Tue,  1 Dec 2026 05:02:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E91B66B05C4; Tue,  1 Dec 2026 05:02:06 -0500 (EST)
+	id 0F87E6B05C5; Tue,  1 Dec 2026 05:02:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D7BF86B05C5; Tue,  1 Dec 2026 05:02:06 -0500 (EST)
+	id F29DB6B05C6; Tue,  1 Dec 2026 05:02:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id AEFB86B05C3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:02:06 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 479721A0CEF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:06 +0000 (UTC)
-X-FDA: 85494973452.04.FD10981
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C80C66B05C4
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:02:35 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 67B56120CD6
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:35 +0000 (UTC)
+X-FDA: 85494974670.22.A758FA8
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 82C9F100011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:04 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HtZyWuwi;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf17.hostedemail.com (Postfix) with ESMTP id 9C1244000F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:02:33 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V6nabmL7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796119324;
-	b=ugGrEHE9hEYMSE2dBaNFnrBt3UiZN2WfLnyFTmzzdUqQUQK7uY/lqBmhcBCdrei6GBo0Zy
-	PX8hnNQ+O9Fj79bw5tiq1hSr1u+gwB/mBiXBz0OuMy+rnnVGoDKHhhcnkZawSU1s55mHET
-	AhHPl2vY9Dtx0PxJB0y7pRKib6GR+ww=
+	t=1796119353;
+	b=8AXG3YgQYpHz4mHmEB9RClJvRH347Ht8DRaS4idQg7o5CxIWG5mnqcRJHYqwqqoMQ3XYTh
+	kWodGgDVoe7AVSb8dbl4RF2aqclfTbmmeq040UO8nf0vCWCYk5Z7Ua0oUwPxq1398C7SPc
+	knE08ksc7x6g7g0PJ96U6ZYPdl+b944=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796119324;
+	s=arc-20220608; t=1796119353;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qYdec9qnCqMrcX/M1L9mk5WBpdmXFidvpubAwM2UwM8=;
-	b=t3gPteAJ7utboL9KGTlfhQjkpuRCFlWYKtg9g9FdOHF0n3tmHlrkPHToedDGrkPKWXs+I7
-	l33/LnMOCHqmEH+w5s/MWZqdXSAR5pHPEm5FQ6FMVz3/LBC8A29G8JINTZ3jgezWF3pFHU
-	ar5WIujX7ydsQZHOLJFeZTaYlVsd2es=
+	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
+	b=kvsJXgMSLynqgaaSLj9QMzjnsoQRkghFcj6+Gq/XlGeIvCzumdGtpF5VB3CalA3MGll4Xm
+	fEaL69o60SxS10c4kGxKk6UjdNRHHiNkUtvtFCLBN21Iq8MrcCBcjvpX+7sRLtzgIeTmws
+	+nolWNeanHS2AthqDqi5WIARW3uJCPo=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HtZyWuwi;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V6nabmL7;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0B4AA61863;
-	Tue,  1 Dec 2026 10:02:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D621F00897;
-	Tue,  1 Dec 2026 10:01:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3AA4062238;
+	Tue,  1 Dec 2026 10:02:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7731F00897;
+	Tue,  1 Dec 2026 10:02:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119323;
-	bh=qYdec9qnCqMrcX/M1L9mk5WBpdmXFidvpubAwM2UwM8=;
+	s=k20260515; t=1796119352;
+	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HtZyWuwiegGyxBxbQxvHnjt786HdTUqYehNS7n6srvB+RRil3Zrzbzum6RhaoS6ri
-	 /wqGmpRqZ0tF/7eduxaoeKuNbX8A1N2uamxhByaIaiWSimL5R9ufU1cansTwuj/DSD
-	 niGJ8kfEb+VQeG4ltONWK3accLWNzI7fsRMhO1RLDO6lhzNrX1c27BHZCPyz95UNx0
-	 Tp5+dBD0o/gm+/Rhsl66IkWX6iT20ewuFLog5AV9JYscUcZbM4ZJYxQELh4bB43SXg
-	 pl35PiZi7Am2EBvP2FZvXxg+GOfQMHXpS0RX4PucI2p2g/ACpq3ozUlGxJ3kneHcX6
-	 nhVDizFCURnfA==
-Message-ID: <1049d541-c5d2-4338-870e-2a2933771f56@kernel.org>
-Date: Tue, 1 Dec 2026 11:01:48 +0100
+	b=V6nabmL7JgeFZCg1QGwwzxWnLCUTqzlDOo0G9I1XGvbg8+mSdfo10/Ec6xDniYuMJ
+	 QemSYVigh77e3IswPwvC4mvqYndek8OkRrSW5+iQOlmKdP4QUKcgR9SyOy0dQo2RNs
+	 72fblEe2rtrzXsmEGdT729nEDLc/Q1RyGn7jV2RGJQv2lRw4yEjSe7RSg+oQsjCE2C
+	 x5pcbX/iu6yTsqVS+HgTefPWbI39nlr96W4ncMBk0yiZKxZSY3f5qIz5lSB4WzDAbe
+	 XAFm0G0AWjFMSbvIANbkZLJgHQtzzFfXnugg0G5ezEDhesjo6nNwDcrQXQ1AGL0d1g
+	 N7W111TdO4hIQ==
+Message-ID: <92092ca6-887a-4274-8db4-3debecca8525@kernel.org>
+Date: Tue, 1 Dec 2026 11:02:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/11] nodemask: add 'small' and 'large' compile-time
- sizes
+Subject: Re: [PATCH 02/11] nodemask: pass nodemask length to node search
+ functions
 To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
  Rasmus Villemoes <linux@rasmusvillemoes.dk>,
@@ -96,7 +96,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-2-ynorov@nvidia.com>
+ <20261127230128.111933-3-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -143,22 +143,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-2-ynorov@nvidia.com>
+In-Reply-To: <20261127230128.111933-3-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 82C9F100011
 X-Rspam-User:
-X-Stat-Signature: fhygpwqnpxck5nqox4xf9uerm3rom4sf
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 9C1244000F
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796119324-220180
-X-HE-Meta: U2FsdGVkX1+zJh/+3agCCAnNoMBvFjZPWLLOxvoMy2iLXoRGZA/KKdyVrzPX4B1j6KTTKfVFIDGSM7j8gGB5SLDstN/dDoZcZw7bjq7tNj+NufbR0qmhM4ZRpJp7CDEx99VjK2Hl17PpAjBEdSZK8V4aAf2Q6nwn9KuuVPt7gV2+MiN6/7ZutaNNVleMoEVPlYCIk7mC356E825Bvn1vg/y7KRRxA0J24b0SNiEMfgq9DTd1jSSRwtMG9PZPL64euBr9ziSEf3i9A3yzrawsrrH/qW2llgEHjJMlV2pR9STTiAYN2TIXsz4GvQs2QgHH01SJP9zE21zzg0oORbYylRlzPzyzimeY13cN1y3k36jkuQqjbv2DLes6ZHc2wCi3dm/hsmmep7gNWNehbaclsscRfbq2FawTZJFy55IkbQQlidMuKWd5zhLL4zox6abAA9tnrtpK5EFb6ZT3xZMwKbJwLAwxkNCbm/KZUL0p5B/Ui+CiSYr41kgjyNg01xska3cYQA0815VoM6vLh9MeQE0MolLkag+w0Oe7iNPPz38jtEcqcMOiazFK/SkdaompzEZ4n4mXpnuEzvSfR+Lx7KqRmbDPquvx5KKHw7RkIMghQyuYR+GJGmLgee73rWmQQybiIZxs2CArVkve3p3YfXe79DzFA3l6xqrXIyajR0es0GqNxP/cvdMrc0Qu0F1qGVxRkDHCjKzx2HbHYmcQCphiFk9Ymt2pShMfNnszZ0woo1vdWkFGJpxxkGxNetQa4bkgu8v5mqIJEe3k9kQ5QVuxNzAFsYfsAuvIwkW1dFW7kXt9yzcLUYnHrKSS3wolvT4RMxJhrpmLWnYwHOYEaMP9VcANjC5hZf0C7gsYvVYAqd5/B9jDyHL/3X6D7HyvbrulwiWsM5ewlxJ8Xi8Eh1jRaCvePgNSLS3DO0SLIlQH+WhRMpWst3ztPLvOMrCwkz7KqHmB8ZabVC1JYF+
- tuXSSeBF
- FYUXMFY68FCyPaLLuT0EyLWJg60aUsziO5rBu6cCxXdHcTOw7VYd6loSPcrh+aYYSrzzutbWN2ycawX1TVXEHanbC48wl4bEu7+IffEwbQeNsi+Xu75N/wnNPvtqxfIpH8nfwUEw7jODbToyShHWOiPZI1eTBg7dsvs7mPe9zPDcd0sghWQl7KhS1q8Z87wcEbOXFcGUzDKYxdgskKA1hZS9igfPcckenJ/I2360r9t97gK7wTZoXwx9wfJp0/ZIPCU84D0psHq7li4f+OsD26FJ6mkR0ypCench9KkhmG21N8V8vPX0qotL0IRSOOcOj4JiG9ftCj/pl/jY6WaupVucLL+n9/dfJiBZB0fVY9OVZWNMADGzpEXndsNnifyONLiy7o7lqVX1RMWjTKjDj8eGynhdB9q2AQRJ2UGdK76ZlcgQkPGuYaBaHSq2pluDnklPzsM70hjW82YNwxiZ6rqKC9v/TqkGXDbaduf0KvoTlISXgr3kbH5o0+F/KppJYn1N9HvthhrRaWuUomkIdcCghirICaeT9fKQPmviaypaQRHmb2ID/Ykok6u/DnXK0JNNr6q0Z0cdM9EWeKjDuMw1zU7g6L3023efb
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: tshbf8mubi1kzwyk5ohwwet3sd4bfxpx
+X-HE-Tag: 1796119353-807544
+X-HE-Meta: U2FsdGVkX188aFPIQUU2Mhkm4ZZaDZ2/HDUcr8pjNIgrscIQL/6DWxyl6Pi79gbAt7xF7uxi62Wrr6LkZFJNObyh6eGez7YYckyaCzsl7A/HfS8obNzOabKMdqJz9JQ/fXE0xnWZderoUZ5BRCpXmUAJRFTUUe/GgRbfxhSV1CeoxOGEpRJJ+c0mfn4Xd6FXDikv3gPvg2/CfjDSXbGTxO/Si6zpo56pbr4TkevnbJJiBd7ysnqKUFnfSCDDOg20MxM9/yifq8yUH11qsqCXYu1XbyVepFRbJSfN0YY5paEMqQiiaMOE9gGqnjGKhzVGIMPspj2pIi/MWmpMA1KYGGTJq5mOGJcynXpagp+tFyswyYJB6FFkkOZouoleVzeultOvelpj0pb23mLA28lM7kXZE4bXU1XUVdnQ/Cn2Uf99JjBqm7pRB0VAU60uQgkkoOUFC5gziWT/pxYwF5F5cgnLjk93AfwRB7SBbarkJh/mD7gMKUQLG3YNc4FlLm/a0pQ9kCtno4lxmb6p6OM20f1GW6pxk88IAWuky1RRzwB0L3QgKSvE4zGA0xeh6KtlkBii/d8EVMU09vd+nRcedFdZeXcUDnsWyuou4REuxkNWs8mNbT8Pq3qzdmPvs5GH+NvW5rGfRt0IlpnRa+dPNGxUMg2jhlVa2E/XZnMYFltzM6jh7zDuFAeR4Z7GN7QsLJ3rAqlBYMOkrU6mhpprcg/F7pi9zLE2FoR8aCZlwd+1idLAc2WOk3voEt29FzLQYuw32xTxZMwmf4rwZv8h2gef91rrVMnTTcvCXkkCVNOvY2tVv3mNcZOOelt+MLQCRE4JVOO/ossNOScQ2Yz32hYpVNNStKzyVWaZ/5IYPqbA0P67mY8aUHzpOQswTQGqb0v+qx3iSi1fq3cBrz7bftboZTLWw3Ul+q6o/WP+axYWtczsJ59+RhCwWK9Rt/SDaWqQE6Zba/kL0zcCYJy
+ Mir9hxAf
+ bWH0Ij49Zi5vB9YeDbXMagvxud1r+ViOtDOTYhL33mC6aFH/9Hq2Dp9Zo9sX2/eAwkglS9vei1W9uoaISUEj5wXSXDZ+fujnPRleeNybOmJZDiZEa8prYwoSwNCFHrhgxrNWsVE5FKwIfnjYEpTnhXBClm0Qy+ktso9a43mcoKg6DeJVuFBqSU3MvwwjLpb8qCxdYl75muDNGlQ2sJ/C8bk9PogkyTaPh2c2g7CZd4GF8C2N9dRaa1TrvCQhnwAuEQvwPiNSMLwJVLKUUHjuxVZ9GO8q/REoJJA9gXhUyNPfYq/yjGz+JdtkJg50COwp5Qa8nvk2lAIAP4gisGCk+cGQnBUdWDWcX1o/j2LqxrcKUkuk+NwPm2nn+4DcW4uXxWBB9gA5ly9WLX97lyM9pCcarS66Gkt0wr9JL2wg2oC7X6zBYiRKXGEZZsMGi+hCsOqJbpS0ZsOkcrniKjn6/0/GNMsQD/JwDsDyn9KwwSEEUa+Q/stOsXwUrKABnzk1xPjSqUDfxUI46Ob2nG6NSKBuuc8/o8yUArLvw8GiFX/oX+a8kTzu6RXku614+POk2BpPzRZ3yRJkrhp2wntcPgkJc7urHCYnPe+yE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -168,48 +167,18 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/28/26 00:01, Yury Norov wrote:
-> Introduce 'small' and 'large' compile-time sizes for nodemask operations,
-> similarly to how it works for cpumasks. Small_nodemask_bits is used by
-> single nodemask operations and searches, and large_nodemask_bits is used
-> by clearing and copying. The nr_node_ids is used where the exact runtime
-> length is needed.
+> Contrary to other underscored nodemask functions, search API doesn't
+> take the length of nodemask. This series switches the kernel to runtime
+> nr_node_ids, and where the MAX_NUMNODES is required, the caller would
+> need to pass it explicitly.
+> 
+> Add the length argument to __first_node(), __next_node() and
+> __next_node_in().
 > 
 > Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > ---
->  include/linux/nodemask.h | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
-> 
-> diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-> index 607373bd83ee..37fd5ac957c0 100644
-> --- a/include/linux/nodemask.h
-> +++ b/include/linux/nodemask.h
-> @@ -103,6 +103,22 @@ extern unsigned int nr_online_nodes;
->  #define nr_online_nodes		1U
->  #endif
->  
-> +/*
-> + * Compile-time bounds for optimized nodemask operations. See comments
-> + * for small_cpumask_bits and large_cpumask_bits in linux/cpumask.h for
-> + * detailed description.
-> + */
-> +#if MAX_NUMNODES <= BITS_PER_LONG
-> +#define small_nodemask_bits ((unsigned int)MAX_NUMNODES)
-> +#define large_nodemask_bits ((unsigned int)MAX_NUMNODES)
-> +#elif MAX_NUMNODES <= 4 * BITS_PER_LONG
-> +#define small_nodemask_bits nr_node_ids
-> +#define large_nodemask_bits ((unsigned int)MAX_NUMNODES)
-> +#else
-> +#define small_nodemask_bits nr_node_ids
-> +#define large_nodemask_bits nr_node_ids
-> +#endif
-
-Yeah, it's exactly the same thing.
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-
-I guess one could turn this into some fancy marcro where one only passes the
-name (nodemask vs. cpumask), the static max (MAX_NUMNODES vs. NR_CPUS) and the
-variable for the actual number (nr_node_ids vs. nr_cpu_ids) to have a shared logic.
 
 -- 
 Cheers,
