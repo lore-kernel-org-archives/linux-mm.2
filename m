@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54C8F606A690
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3F4A606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ/soeU3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZFjs6Pt+
 Received: by kanga.kvack.org (Postfix)
-	id 7B6DC6B0620; Tue,  1 Dec 2026 11:26:10 -0500 (EST)
+	id 8A1A96B05D5; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7408F6B0621; Tue,  1 Dec 2026 11:26:10 -0500 (EST)
+	id 7DE0A6B0621; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 630166B0622; Tue,  1 Dec 2026 11:26:10 -0500 (EST)
+	id 6CC566B0622; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 35BEB6B0620
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:26:10 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B5E0DC0A22
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:26:09 +0000 (UTC)
-X-FDA: 85495941258.11.D165492
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	by imf20.hostedemail.com (Postfix) with ESMTP id DC9C01C000B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:26:07 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="AJ/soeU3";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of ndokutovich@gmail.com designates 74.125.224.50 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 37B5E6B05D5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:26:18 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B71F21C49F7
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:26:12 +0000 (UTC)
+X-FDA: 85495941384.14.EDACFF4
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	by imf07.hostedemail.com (Postfix) with ESMTP id DD13B40011
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:26:10 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZFjs6Pt+;
+	spf=pass (imf07.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.222.177 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796142368;
-	b=KeRF+rS97823MN2e4YhoTrWAjxWFpdJ+yWj/3RETHOc7VmeYTY52BmRPSmOq0Q5Mo0NDCV
-	aV4AGk2EPVn9qbtCEtABtb6sS7DCJl4CYQxU++9hhKZFJBFuAKBXLseJtzTSKOLFKsBrd7
-	wcc2LBUiJ59y0+AyAnEJlBkL1nvN2r8=
+	t=1796142371;
+	b=oTEs+wxBmK/B+LD2RoxFF9KW/7Cpm25rPh/0onYuDrXCari1cXESb4YplXsSZonxj4G1q3
+	QTQMMvVeVQVZhabILf6VagZPn3PDA7p5Yv8n4OTSxgXXmkPVVrk+sNNqBMwiANSLyB73uI
+	MutjE9e+3SJMobN1kKa8WNKJsmaLlJk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796142368;
+	s=arc-20220608; t=1796142371;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WQ7gSuFsJ5BGEV9QS1KAUDxDZhXWbdjDhzVwsnwRLAw=;
-	b=VLKJhHHWJoJXAwQ7tiNx4o1IJ8Whh1N36qD5nF4lqUGwWLc1AQ0daW912rDxedlqo8qsK+
-	1JBSCkksXcce5lswP2mstTFp5ZzgUGwDHs+0JMBu/TVD823a6NRAH4HGpA8njjydCxN5yQ
-	nw5W6G30jkeSuqqvXVNFIGoJv3CXbA4=
+	bh=cmToFX8oaRK6ND1aRVMrV17eDBB/EFOvcc0WVIzYibU=;
+	b=64iKrj23KE/ndj529t9WpnOGCLfh7BwZ7FXhXMvBQMTKiBxXOoY5tSjO2Exge8nPAzCoE5
+	4z/exBP/v5o2YGAP9JCFimH5E87+Oq1TIaUJl3mElTIe87O2lh3L40Cl1dkXDQLxn1jq1i
+	eYinjPRbxXJE/VIjXpqPQdl9I7TSZzQ=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="AJ/soeU3";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of ndokutovich@gmail.com designates 74.125.224.50 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67dc7eb1442so12904500d50.0
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 08:26:07 -0800 (PST)
+	imf07.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZFjs6Pt+;
+	spf=pass (imf07.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.222.177 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9496317b730so1343545885a.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 08:26:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796142367; x=1796747167; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796142370; x=1796747170; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WQ7gSuFsJ5BGEV9QS1KAUDxDZhXWbdjDhzVwsnwRLAw=;
-        b=AJ/soeU3sRDaTD5CgjtBPfRsbW1vWaFodw8CN+KDPQKlPnv8B0C1mf2iivznpx9KrL
-         EvMqWKcWSHjYxEzCkiDNNYzUmI1CS3rHUvOIOk9rW8R4zBnc5RNAf1a4z3WBq5ZXRYZg
-         Ze/Wac12kRvF63fKm8m5v1dqErCHOMYnOC5mjt6zm3j1UGppmQc571kMHBa0H5ewNnh2
-         QfcIHbinZx9KcnBklljQ6MPAzAE9stt+J4hiiskLzF862jRA3LJRvVUlabsSbKBBvmo2
-         N261ChjVoXvn5usB14XJ5RQnh5zqgRQPPHOOGZXw6Pj9Njoq8DolLA5JZ52wdQNMrkf6
-         KeTQ==
+        bh=cmToFX8oaRK6ND1aRVMrV17eDBB/EFOvcc0WVIzYibU=;
+        b=ZFjs6Pt+tfo7ZeSFr2A5e8QBCnds50F6xJVpj/n7eMREFgfL4YVHNEy6yXEfwqrlq4
+         8oKL4Ts19mb9y3CQK5XUTOSGQLEJUqbdcfSPJRDtKU/Dr/4EsY6Ie7Bfw7IG1Wjpi37L
+         s6RweDThPuU4rHavNV4hGb21Fbay83XizUOKvZiMSqp/rcRU+Cklc5pAHsDi56Xw8DKc
+         5LiDESqWRs3LyGbvN6OHXlcqrLwh/kRhwwEGpSA6LRwETwqCeMGGrTWnM2hD6GWWHwxC
+         Wjd3xjnO28E47SXW4kZIzbPDC3SGH2nxZbfOU7ty1w8jKy6N3RswXeNR5k0B/jU7/XEF
+         vTaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142367; x=1796747167;
+        d=1e100.net; s=20260707; t=1796142370; x=1796747170;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WQ7gSuFsJ5BGEV9QS1KAUDxDZhXWbdjDhzVwsnwRLAw=;
-        b=VqLAseZocUVRphPD+p7ua0GJ7WolAblyKMOKp33yq5o9ArQwQYvVZLTbRTxo8VE9/G
-         Ubn2GeacOJ/kPWqUnr8DpdkKHZwMvql/iTu6feVMoWK/9g+ryXmNETIQQYSrjPtZrmGh
-         5j/RexcvQ51vecTnSnsXQ3B9k45QJL2vjJ0VthLYWUCce7sN97g7kdzRtU+ADmEoyQhN
-         knvd3WHb6L0oXecvIGSXgQdnl3O5f6vdViiB8IY+EbWRmlqbl8C+QK2jJvoAaRk2rqin
-         +d7rtkevRK7hUs3DrLn5dt3lkMvvhgW/LOtp43Y4FlrHZquw4orSmXx5MvWTl/ApNuS8
-         tdTg==
-X-Forwarded-Encrypted: i=1; AL+hErFeHfF/iI/8XgUeCWGHntVd6bwrdHYPvegBX5v+b5iZc9HGYIZBCYdzds+yUFCSrzeNPqYTRbvR+Q==@kvack.org
-X-Gm-Message-State: APuU4Z+8U6S0+lseWo1sb9ev80YLhRzx643NK/zcV9Hv09WuUeLKM1En
-	BLQaCG9FfBZKd7V/hSpbEHahp6h3hQ7/0XhbQBNE68Mh36SZmNV3yST78iaqM/O4UaGYLA==
-X-Gm-Gg: AZFdTZcnVPg3cd79HCMAD+sGjwP7BppBh8nsMIowqG161xtOqC30sXvpWnyWFfLD2/1
-	OpmSJ+7WaPWSGN/bgvGRmH7L1Ya3NsDakwgmOsEa7ZewTl8cWoIgQ/J5pNI7yQROuQuVMKxdaga
-	hi9OcB4UxsMUpFfup7ncGe0qWAOak42OxF4NozjmBxFUvF3ihmaZ55h+s1eJIOYeCAdcEE6BmB5
-	OKs1mwaOf9yb18EtqPwBdYsGooRqru136+wYYxoRF164uyz+hp3NDHV+/Vmxtx1CZJMc6i7F0eF
-	JcM0VxaAHXCq7teJXugRgOzPfXVCtBFERLuy8r/XzzHbNk4lzNJGwl5hgesr+q6W3fNEGrLHRA+
-	iavW4i5cpiaK7idBYo5VZWHKi97JWHyHUZD/F7k6PMwEvCNizsyyh0TpJkL9rT5bFevD2v4Hizc
-	zMeMtGV+OIZATQXylEBfvJQkjtMp3Ne/UcZ/hzlB0HKaodwfim+fnaxFYYW56cWYQx9DrnRcfTF
-	5+pQ8uaPWQ0Gip08PUnZ7HvkzhAjJJQVbii91PgWXVpr3Tv6HU91x4+uT0qnMrShdows68sVNLT
-	Ue9EJsto6biDmw00kneDo1Er33Z7xZOq28qX6UGW8Grja816K08QJ0PrdCtigJ5xTurXusE0rnb
-	eSYPb1A==
-X-Received: by 2002:a05:690e:4803:b0:67d:c29e:944e with SMTP id 956f58d0204a3-67df441f41bmr11187440d50.48.1796142366842;
-        Tue, 01 Dec 2026 08:26:06 -0800 (PST)
+        bh=cmToFX8oaRK6ND1aRVMrV17eDBB/EFOvcc0WVIzYibU=;
+        b=lOroYt0DRZOrQ6ac8t7w+pGNhK3P/sxW2MCAP/nV1EYcI8ge1VsXfhRSUL9isoAYxF
+         +gjb9IzanSDgeGKKsPuJIvGSNNghXL6EQSMed/2Id2BsZBP8PtAPZYMShLgNbZAHaOZl
+         lYsNRpsp44psXcpb/I4+qqApHLH4zFlAnHRdvbXSIx72y/6XktHSqbVQeiPXOMVlM/qA
+         bqCPYxDkn3FYfegfpWWUOFeR02xmHL3H1rvugcg08TsrE/gS5HSH+7objUYT21jxIO+h
+         XzEg2ffuB+6jcgo6WX6QG6oQoA4uc9i0ylmrFhDQbFVhQG6kvEXshaqrcME2oZu7LtsL
+         EmIg==
+X-Forwarded-Encrypted: i=1; AL+hErFRBMJod8foThcfw9Wk8Y2egUvw2DqM4PTwVL8eiyD2cjqQ5beFtmcOeCFvOD6orpsc6HfSHbsFWw==@kvack.org
+X-Gm-Message-State: APuU4Z/1+AB7DliMd9aF+epB3UVjQE4LnleVDoM1/XaygrQKvJksmfpe
+	KcxUqpz6P3Pe4hXtaKNXxLjkp9tjRpFqTQIsy9DlJh5RgDIWP0+IuO7x
+X-Gm-Gg: AZFdTZdfG0Xl3oWLTLT8mhzR3UWkKm+lI5VU6ghJLAf0lz2ux045KFzxS5vKr7euK1r
+	7m4aq6Bze4mN0llS7PqyIfMXEyjeq/obE3+4x7MKux7aCDDmY6cFet5z3+0VBXrm1RmDttwLsfy
+	O/MRbAY9LSXtuFsC+GQtKS5utoubI1l8yODhuuhLGxyQo2v8QTbYMgKSK7ZGy0FxeULSNNvXRNc
+	ihR2WFK2BB4QexZTzvi07ken4SCmdfC9r7sNw/hg5SL5TOxtzt3WJqrhekUk1Hw3FgotDKBLrCL
+	5bLadRJyBJer+t62o+Ccq90Vyv/loi0DVRFpdP02317fPhSYXscGP1Yyzm+lpQCGDA3P8xf4/+O
+	5XaV6qw1qaMpe0nJ+bOeX8ztuMf3jm3UebhCzeF0PllyzzfjftHsEmlYqpJ5JU2i/LsWJb8GV0a
+	L0zpyz5fbbp27mhA4/uswVNp1L5YOILDgZghSrv8aM4R3HP0Fr2JqlHLVxf9TPpmPsMrUzpOYbz
+	RigcNolL2Ub47WOiWr8OIbuFoDxiFohIcScttp/qGyCH0620Zw12P3NfFgJ8UG3WkdZM3opj7X2
+	QJvv+7y81mThlQjAU0ZWAtpVxk/94e363A/QDB4lNfXopqpXOJPK9foA1cmfwkUgCcGcFm/H65D
+	Z1BpjyQ==
+X-Received: by 2002:a05:620a:2b45:b0:949:a7d0:9fbd with SMTP id af79cd13be357-949ba9e2668mr6891012385a.41.1796142369965;
+        Tue, 01 Dec 2026 08:26:09 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921366d853esm320155196d6.27.2026.12.01.08.26.05
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3a646fsm2886665785a.22.2026.12.01.08.26.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:26:06 -0800 (PST)
+        Tue, 01 Dec 2026 08:26:09 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: David Hildenbrand <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>
@@ -103,28 +103,28 @@ Cc: Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v4 1/3] selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
-Date: Tue,  1 Dec 2026 19:25:58 +0300
-Message-ID: <20261201162600.42818-2-ndokutovich@gmail.com>
+Subject: [PATCH v4 2/3] selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
+Date: Tue,  1 Dec 2026 19:25:59 +0300
+Message-ID: <20261201162600.42818-3-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201162600.42818-1-ndokutovich@gmail.com>
 References: <20261201162600.42818-1-ndokutovich@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: zpjc3aa5uxfnuoc668gp4aiqc5rb9suq
-X-Rspamd-Queue-Id: DC9C01C000B
-X-Rspamd-Server: rspam02
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: DD13B40011
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796142367-427339
-X-HE-Meta: U2FsdGVkX1+A85bnASDcqRChsaOOwm3tc0Dd45BUV/5NW+Jnuq1VAHUYdtzr4gVQ3oIUFoI2ZRZM/Y73fnIWpD3YCMUvrCe4KrQ7SrWgEgOI/5RqciAWWHekI4k8BBuLcnXBVONdj9bTm8Q4E33O+mn78beZoEZMV1qaxA5hvL89DKUd6cp8Ay1/B4NO6oAWnDWBfpq9Om6KY3w2ZdnqJNlYp/d83ZPS+j/CcKbF8P7uFdjtRyLiGynlQOMw4osi0XSfuERTBUfvGIWMx18cZNWEiFRoKP8wYs5ZnvvRoxGNPas5l+Mi3D9HdmSy+kODzgI2X4uWLEtI54p3QmTf78OHVfZDQs5Tp9244B4X2fehiYKgx04hb6Js1537bAZdDIArDgUz6O4kWa9zkrk+2zc+V9JC9/P/TntX4mskn54kINF64Gds0a5LBYrQFruFnbiMrnP+HI6nqvF3O9vozt2/a7simHP0rPdgaYeQrB0PuqlO1Z1idNPpdQx7PPve0wO1nZpnTovtJN5/nZP2YFrTquTxpAzu2w1Pd6yGhzAlZ13353jIPGUzPWVGVqdAQbjvYVd8cd0hmKWObUOw70pBKxVxVTJPgVuRE1xulJ9J3BYHqcTfkYRECzM8UfQHNWNRcI8zBvzC73/tbXNwsLzpxfZXqOwRPAC9koU23PMYJE3Gnr//OzeCZjNmet4DImrlVf+AuwNuarudpNfnJgEDHf1BGaJFIq7bc64frwvVpgY1me5ghjllImgzDYXcmb1AtMMUX7im3kacpFM8+2J9QqtPuy0b/Dcujg3MkQVTL66LAeRNoAFj5ArsB3sVHoZgocuRK/GbHVfHpIaB/EPDCf2lq0kWw2xHuYsAAnk/LJiurBkSo/4Wv2+/FUjmJNgdxYG2xrLBGKAPX/2954HEA7hNK/8X1o2wQ7h4u1LIdh8IGIui1fEkhgomNYq5dayQANjkLG2EL/coS56
- qPgj08vA
- St/q4TEKDvQN9cEiboo8STk0XyAwNH2UbCbpWhyKAYxaTUHINY1rYcBvTeI3VW4IVpgIwSDpqBdoJGcW7lUfN8WvZcT5EwZxNaoFUSNGMTkoEH5fQajD5ASfxjLLqKwwUl7xWOaSWis+do5Fanuado+deRYj683AhnWWFfjl5Okbt9RebiXxvypNVy1LZ22ohmqfLDg6E6qVhtHaSb4VHuf1IaUiMvAlq4q0kFKG+TiMoVx23JTagQyEuEhW3w+9u+FRTaW89cl/GJd12TQ6vO4eNEMxV7IYyctArc+X93pxhhFMuz4nS6s1gDJEKjY2W1llNeNCJUasILaY44Iy0/wi/wJw2P8AB+QdBLAPdVg7hPHyBPl7YPcF3x4YrqFjyBfa5zjT5VWuL7lfdtllQk+DVa7iIzWl+uq0zkMZemTmWE+EMB5Ut2qWCurrsDUzOA932NEbS3VsHZjFlRlhOBR9F2nu0DGmNn96UeMVknonmwtg3uN8ymUod7V5tuWf9AG9bd1yVr3cnFiyJ5b1ulAOiDKmIlWJTKqMxJMLCcAmgNqMcSIE+48TabEViNGLP0ACFj4IN1lGJC/GYZvB6n93/UI2J3olQBIfQIafPs0h4rd0ObErfh9lffSO9i+VBa5wiaEUhM7RF+XPk0wcQRYQEeiG/u0anlOX93t6/VimEOnVBGNfmKiMFys3VKm3d4+YS1EJKjyJOwNQJfPpjqZLuPnQpW48Vhfvt
+X-Stat-Signature: xf7m6yqej5qpie7onmx67fhb87fd5htr
+X-HE-Tag: 1796142370-447293
+X-HE-Meta: U2FsdGVkX18LDHt7/5/HiD8EEkayFKRRzLrrTAhZjJD+iFDqy0LuaQ/YTiqlGYnrvBgXOT8hdDzAt8jKDTE1mbiV4IGUfkDwtZTWAmmadfilFuORK0AhN92pNdZp9IABt3ZOCfRnRhs2J4rooDKDmZIFKE+RwBew5knHrgbCXz7KmKOLZ7zZ71TMz80nEOdju3flWXNud+CGNcJxwDyehBRp6OCQ9jP7sHh0wkOXKvkVVnC4nhaYz5p3v5jBpfTn/FJTV1zZMaALDtVYfoUtD05imYUY9vTJqr7iGXj5TuH5X6FaPyV1jxPiYwwmDE8/wQp3g8wd6AnF6yjMUqv39tu/7cWmGWvK5O6EhakLqHyg+MYcxOhq8LzO9yQKtD7dlqyq53qs0I4Qiri9zdPfW2pZ4XuJm5SdJUj3sroAAWsl34s7sYedqrQNjDPH8INTAFW5j+UaLbhL/zR2UbtsnZjx09bobHKx02OqWZ5I84r9Tv06E6y+xYRLM8WymWB60kV0+XHIABGVdqnhZiImmZZPMCssHJAJ/O93tOgW9p5ou4Wst0Zcr06bndVr5SSoEzEaiLQOSvjUviaSdmpcyizRSgsASznur8V2DdJfpriF43Sd/Uw40M7/1qCeA/RWrXlkFeHY5klyHZYXV9rSgRzyait03jErf8aC4bptGssH6uocotCYelOt1ioRLqy6hNlHLCfa6j1Q2prB/la2HzEh2k5BJ9uEBg1+I0ih9wBAWBGmmZBCjQYU0qiyj886Y8XYY9eieGo49jb762s13wU7PiFBNp62GLYTqDwgOXoLeULwg/JSN8lwBn3x0WN7loCVp4KWFxuFj5lOrfVgcGn/OIlIxeC3q2rlGCRsz9e+hSFaUSnW+BvZKtl05g4NwQ7AQYQYZR0zvEksO7Mupa7fn+kTgu9VeuG57Y5u+j15Nql9fjSVYOviQTcqCKbRhBLb0CXy5w1NtwIClT5
+ mrEfpuQ7
+ dMDLr0Cvv84ta8ju0QGM/rO0TW3hYVL9PFOswyjvljIq7zBeYXRaWQO0uIGDxMi7FrcsNerjawjIJrq8Y57cOs8yoSks5X3tRJXSJq5pJHS/p8FeOsHfAJYlfNf9i8Iw3vq769XJoqo8LwBce5dGljcjIsXOjxrjefgEcDeudf55rmi6VvWEuEPy4RSEF+cFDHxv1QaO/nTsJEpd68V1VX5zGdl1KEfzJbOq1RyG4C98iegIyhestXoyNt0vUKbtO7bH3DBMVbzSYCg7cVarGci1msAjDH5mIPVI48kqyRlFlXmQMBuh8fNmSd/r/AzYtGzfAyv0sufiOgUgtTUHW3WB7TzRzMfhklMlnTnsPeAONkzkLbmveMguwkD0aXVGms7AlJ/EKRugV8WoP+JkujKUs6HDNkdzjE/OK400+grM5kmNN/tJLrZz4YrVtDC1xge8P4PtepHxd1jt+nkglxjQux3z+yV6JEwcC2Kuak3cr9dmMkodWwPS/1wVotteTHrwA4aPOvb36EJX+HKoeRiqYzXWDlHmN6auNssyPnFR7aG1CR+AigIJWv1bdQFHck5112l0i5lT3H+EzYurtqgOauUBG3z50O9NaE4P6xNWpp5psHVxMljDJJXEySKXtPgopesG+8YbmIJMgSEagF8hXKQSQ7TLLlmpJ8s9U1gzwbNXVuovB/DiUCTkMtrhgeSpd0IZHxLvssFik1dC095lvkkqWPT/eNy3x
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,121 +133,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A write through /proc/self/mem into a mapping that is not writable is
-performed by the kernel as a forced write.  Since commit
-41e8149c8892 ("proc: add config & param to block forcing mem writes")
-such a write is refused with -EIO unless the writing task is tracing the
-target task, the kernel was built with
-CONFIG_PROC_MEM_ALWAYS_FORCE, or it was booted with
-proc_mem.force_override=always.  Commit 599bbba5a36f ("proc: make
-PROC_MEM_FORCE_PTRACE the Kconfig default") made the refusal the default,
-so it is the common case on distribution kernels.
+mkdirty writes through /proc/self/mem into read-only PTEs and expects the
+kernel to force the write.  Under the default CONFIG_PROC_MEM_FORCE_PTRACE
+policy that is only allowed when the writing task is tracing the target
+task, which is not the case here, so the setup write fails and the test
+reports a failure instead of skipping:
+
+    not ok 1 write() failed
+
+Check the permission at the entry of the two ptrace write tests and skip
+them when it is denied.  A kernel built with
+CONFIG_PROC_MEM_ALWAYS_FORCE or booted with proc_mem.force_override=always
+still runs them for real, so a genuine failure is still reported.
 
 Commit a3907a3169d0 ("selftests/mm: specify requirement for
-PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config
-for dedicated selftest builds.  That fragment is merged into the kernel
-configuration only when it is requested, so it does not cover a test
-binary run against a distribution kernel.
+PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
+mm/config, which applies once that fragment is merged into the kernel
+configuration; this skip additionally keeps an installed binary from
+failing on a kernel that was not built that way.
 
-Add a helper that reports whether such a write is permitted.  The
-permission is a property of the kernel and the calling task, not of the
-mapping, so the helper probes a read-only mapping, caches a decisive
-answer and takes no protection argument.  A refused forced write
-transfers zero bytes and mem_rw() reports it as -EIO; any other
-zero-byte remote access reports the same, so -EIO can indicate a refusal
-but does not prove one.  Only the two decisive results are cached; an
-inconclusive probe returns true and is not cached, leaving a real fault
-to fail the test.
+The remaining subtests do not depend on the forced write and keep running.
 
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- tools/testing/selftests/mm/vm_util.c | 47 ++++++++++++++++++++++++++++
- tools/testing/selftests/mm/vm_util.h | 17 ++++++++++
- 2 files changed, 64 insertions(+)
+ tools/testing/selftests/mm/mkdirty.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
-index 515031b8283d..5ccf1e2e7ec9 100644
---- a/tools/testing/selftests/mm/vm_util.c
-+++ b/tools/testing/selftests/mm/vm_util.c
-@@ -1119,3 +1119,50 @@ void shm_limits_prepare(unsigned long length)
- 		shmall = val;
- 	}
- }
-+
-+bool proc_mem_force_write_allowed(void)
-+{
-+	static int allowed = -1;
-+	const size_t pagesize = getpagesize();
-+	ssize_t ret;
-+	char data = 1;
-+	char *mem;
-+	int fd;
-+
-+	if (allowed >= 0)
-+		return allowed;
-+
-+	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (mem == MAP_FAILED)
-+		return true;
-+
-+	fd = open("/proc/self/mem", O_RDWR);
-+	if (fd < 0) {
-+		munmap(mem, pagesize);
-+		return true;
+diff --git a/tools/testing/selftests/mm/mkdirty.c b/tools/testing/selftests/mm/mkdirty.c
+index 68dd447a5454..1b79657d89da 100644
+--- a/tools/testing/selftests/mm/mkdirty.c
++++ b/tools/testing/selftests/mm/mkdirty.c
+@@ -91,6 +91,11 @@ static void test_ptrace_write(void)
+ 
+ 	ksft_print_msg("[INFO] PTRACE write access\n");
+ 
++	if (!proc_mem_force_write_allowed()) {
++		ksft_test_result_skip("FOLL_FORCE write got EIO (CONFIG_PROC_MEM_ALWAYS_FORCE)\n");
++		return;
 +	}
 +
-+	if (lseek(fd, (off_t)(uintptr_t)mem, SEEK_SET) == (off_t)-1) {
-+		close(fd);
-+		munmap(mem, pagesize);
-+		return true;
+ 	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE|MAP_ANON, -1, 0);
+ 	if (mem == MAP_FAILED) {
+ 		ksft_test_result_fail("mmap() failed\n");
+@@ -128,6 +133,11 @@ static void test_ptrace_write_thp(void)
+ 
+ 	ksft_print_msg("[INFO] PTRACE write access to THP\n");
+ 
++	if (!proc_mem_force_write_allowed()) {
++		ksft_test_result_skip("FOLL_FORCE write got EIO (CONFIG_PROC_MEM_ALWAYS_FORCE)\n");
++		return;
 +	}
 +
-+	ret = write(fd, &data, 1);
-+	if (ret < 0)
-+		ret = -errno;
-+	close(fd);
-+	munmap(mem, pagesize);
-+
-+	/*
-+	 * A refused forced write transfers zero bytes and mem_rw() reports
-+	 * that as -EIO, but any other zero-byte remote access reports the
-+	 * same.  Cache only the two decisive results and leave anything else
-+	 * to the test.
-+	 */
-+	if (ret != 1 && ret != -EIO)
-+		return true;
-+
-+	allowed = (ret == 1);
-+	return allowed;
-+}
-diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
-index b5d59729d432..0a1af711e0f3 100644
---- a/tools/testing/selftests/mm/vm_util.h
-+++ b/tools/testing/selftests/mm/vm_util.h
-@@ -68,6 +68,23 @@ static inline void force_read_pages(char *addr, unsigned int nr_pages,
- 
- bool detect_huge_zeropage(void);
- 
-+/*
-+ * Whether a write through /proc/self/mem into a mapping that is not
-+ * writable is permitted.  The kernel performs such a write as a forced
-+ * (FOLL_FORCE) write.  The answer depends on the kernel configuration,
-+ * the boot parameters and whether the writing task traces the target,
-+ * not on the mapping, so a decisive result is cached after one probe.
-+ * This holds for the self probe only: another target or a policy that
-+ * could change during the run would not be safe to cache.
-+ *
-+ * A successful write returns true; -EIO returns false, although -EIO can
-+ * also mean another zero-byte remote access and so indicates a refusal
-+ * without proving one.  Any other result is inconclusive: the probe
-+ * returns true and caches nothing, so the test runs and reports its own
-+ * failure instead of skipping.
-+ */
-+bool proc_mem_force_write_allowed(void);
-+
- /*
-  * Plan 9 FS has bugs (at least on QEMU) where certain operations fail with
-  * ENOENT on unlinked files. See
+ 	mem = mmap_thp_range(PROT_READ, &mmap_mem, &mmap_size);
+ 	if (mem == MAP_FAILED)
+ 		return;
 -- 
 2.43.0
 
