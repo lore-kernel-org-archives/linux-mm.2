@@ -1,130 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FB10606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E3D9606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 14:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=f6aNjVTf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7SQe/tf
 Received: by kanga.kvack.org (Postfix)
-	id 14C766B05B3; Tue,  1 Dec 2026 09:07:21 -0500 (EST)
+	id 336136B05B4; Tue,  1 Dec 2026 09:16:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 124D46B05B5; Tue,  1 Dec 2026 09:07:21 -0500 (EST)
+	id 30DD56B05B5; Tue,  1 Dec 2026 09:16:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 060E76B05B6; Tue,  1 Dec 2026 09:07:21 -0500 (EST)
+	id 223E56B05B6; Tue,  1 Dec 2026 09:16:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D42566B05B3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:07:20 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id B6B6FA8E42
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:07:19 +0000 (UTC)
-X-FDA: 85495591398.18.25039EB
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 7D93EA001D
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:07:17 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=f6aNjVTf;
-	dmarc=none;
-	spf=pass (imf15.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.222.172 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796134037;
-	b=wwGl5uMquzmt4Ob+HJp8sxS0P/rQAn4LXW8VW2u82fa16uBqZqwVgj9pqGe00bH+pDAr0V
-	wSAMg8x/CAhComihxXcvWi7uPcdevOVNsg5ha7SKmCUvp5EmYwimTw9JaNs2ShmLBXNu7o
-	0tQ4grsvBodXCOx1ETk1tqW9+B3OxcI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796134037;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id E47E26B05B4
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:16:36 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 70BFEC0EFF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:16:36 +0000 (UTC)
+X-FDA: 85495614792.29.B6C4AEA
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 7746C1A0013
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 14:16:34 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="T7SQe/tf";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of lin2530632123@gmail.com designates 209.85.208.177 as permitted sender) smtp.mailfrom=lin2530632123@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796134594;
+	b=26rUseS4CnSVtvBidRlVRx6lMxY6EEgVpuwhaCzK7ABQksVggvJ9iZzCguuoHn2egvyWHL
+	17AM+7fyq13hE2L7xl8zrYBOECoSxvX3e/odRYW7c2KCYT6eysss+1/RvJMbZduNL/NVtA
+	JxPEomwFQ8naeR83pdePpun/usYWZfs=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796134594;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cqssT+PhfahDmQpev1XUIcvj7Kqm3190QbXwwR8856o=;
-	b=sL6CGpazMvRip6QG0233LyJdp09CdzLKfZS84Z5IyHWQx9JloFj8nLysebH/8omfOXZF4Y
-	Q+WhoQLsai2kSOV6iBPGTbZ489UL9exFvabFQjsKJffyk6ctd/nwFzQ/+y2tpLs1ftk4Ka
-	w9pbnybajDd5+e2rfg7Z5jmesnnl1JI=
-ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=f6aNjVTf;
-	dmarc=none;
-	spf=pass (imf15.hostedemail.com: domain of jgg@ziepe.ca designates 209.85.222.172 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-949664ee41cso1216895985a.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 06:07:17 -0800 (PST)
+	bh=N2FRMY7I7KZqKmkdh7BrEpFAc538Wowye7I3sY8HyUU=;
+	b=FYmK/JX/AN54kdHzOZBuRYsSSAeFw7G8zN1gDTYcRYNdhUwmlK1t2E/fhbl7N9U3n7OS7+
+	F6VRicgkaCiEDLgvqbPznyj6IuE7i/wRSBe5IE3/3xxBTL4ONPDpykeXerFP1QJFrIznbU
+	vWUKNLVYktS+QzRt+SL8b7gkt4a5LDI=
+ARC-Authentication-Results: i=2;
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="T7SQe/tf";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of lin2530632123@gmail.com designates 209.85.208.177 as permitted sender) smtp.mailfrom=lin2530632123@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ae0a5c1715so112107891fa.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 06:16:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796134593; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iinemRJzpNYIXRyWRsvOmYwe7+4EW/AvV5WHwSAB7K2CBltip3501ZBhsmxbdPNcKK
+         +SSk81pzkhkjQEuu9f8GHGiSxvHX4Bo4X1RaGITjydJTk1IsqLiZeTxyHqAhKrqgLSyO
+         +UBLbIFe2gQqQctxws3FArdWEw+2eDUYs0PJhWQzy+vOxVK8KY/EJwZomAMA/rAFBgh+
+         Xo9Cusw1AcV9DIH35G3njXkziMoR6gKAUils+SGGqkoJzltjMEpvcnVHb1jJHEQ5b2L3
+         RStilQgoFSDLSca3Y8CoAylXCfQx3X8JgGn385DSY0J9MuktXqaGW2pkDvtAOkO52lyM
+         XFDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=N2FRMY7I7KZqKmkdh7BrEpFAc538Wowye7I3sY8HyUU=;
+        fh=sWVC06gJfgyLRl5tsohFrOiL+5TRWHV1edS3wNcABM8=;
+        b=aFfQWq3ydqJUR5TjD2FEoODJYIz/QkKcKwCEQdGimvgkA7Q3nOwJ0LDNhbEgyowdPW
+         QgYPbZGWCIygqkE11OAZ+uGgETBTMqw21BJNIrKbTj40cOCo6L7EsKZiV42RwRxs2tH9
+         0coyPdCnU9piXDkvUqBBY813D6rx/X4DhJYXX/m9lPHaZEWlpempfyL41f0gCe2rAWej
+         OYS3aqHVwET7New82wz1W68HEIC6KtBk46d4WnB2wwYshwEpylCeLEFb5awyvCWLQnft
+         zXROcV6UBrdNoSASLz8EBMBdJiXE2YdenF5HzEeT90cRyJ92VP58Yc22VnScEUNUzGxS
+         XrxA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796134036; x=1796738836; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cqssT+PhfahDmQpev1XUIcvj7Kqm3190QbXwwR8856o=;
-        b=f6aNjVTfj66V+48szySLG8yaGqEz6GpbZCzcPwsUjTN75/mf9ojjvbfqvYnU9wwS3F
-         rTM/H+GfyD4Mdzr6FHZ7Ejm6l39ojH0QbNbjSriO2w4SBn/QFxGHddQruzUilNIN2sk3
-         P1hJWvdX7b1ISqXy0KrV2vQP8pbo3VAHZXEPZOxdijEq6U9QMghrMptypTGVXaOu9L2A
-         rmgiO62xiLEZQzuT0KVwoNiEl86A/e2jVmB7SmIuRZOTJ/XFX+JiKldmFtG56wBleuzw
-         GJh9op3ZIWGj3uXIl0cabvz6vpZvuRZ63cK5QyKfR9vPx+/dwQbxkQkDPOA0e5EmTFch
-         CEvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796134036; x=1796738836;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796134593; x=1796739393; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cqssT+PhfahDmQpev1XUIcvj7Kqm3190QbXwwR8856o=;
-        b=ELzAx8zzk264ieaWlpMuQQRYLdyDY9ke5CrEFvjwC1g4sD0glvxc79KW3YNox6Pt7G
-         Bm+LNGCtdbaJZMXzxOcFNlzYegIjBqGyVTgkL2xQoVk4ubbN/1LERO1WdrCo1ZSDOSwN
-         0xv/hxtWRIgDlT6GFp3TTSgC02WU1fsHP+YITc51qdG8Rmz4EnNCijgTmopD/TmidKaP
-         AOYFAg1rjBGJkFVzdeMM9XuwnCihP9i1Jnas9Zd+FNzIbxS+glSehkOTFFwYFpuMoDNX
-         Id3SPhDunj+LkSK7wqW4S1ORJG4keGTaRVRCE6mwWqykySEpDf+VQ14i9qv1SFMBlLGI
-         /IXw==
-X-Forwarded-Encrypted: i=1; AL+hErHPLosDlyYYVMyD1Bw2f5Zg7sR3grhLWoqPFBMBczfraXJaw/uIb/o4ov8YX06eom+CcHw1W32C3w==@kvack.org
-X-Gm-Message-State: APuU4Z+z/Xwwj+ezB9snnuAe/TH64d6JXLvonc6W4boEgxMOVgjpjOAM
-	rTIhNTEyJVVRWWe3ONyMph99TMdD/MtRZ34JP+i4VfIjQ5vIc0SJW6DSAw8E0aba9Qw=
-X-Gm-Gg: AZFdTZeiZ+mXa12vut9vPqPL+G/2Kpu7Ye+pb0n4HK+DkDYTX510vgX7cGaVMPDciTD
-	M+RasvOOkM2nr02JUcC37kRZ3oP1lEkezU2nSK2ZXOMF8J8tvPM5t5Uwp/72vVDoKuxuTumBGxd
-	2JN3PMkGq32X8IcncPD1svxMxu6U+hOOh4pVvT0ArEOPLb1BTih8jpmKtY8bEoY7rbM2Hxe4/T4
-	7nHH2QCTPTgYI075GWBJdMWLV0b7hlCiyLC+J4iKMe8bFlfYR5iQMsuQHL1qVR9gj/5MmyMEHUD
-	ZyDbT9YoFbAh47dc2FOLEfok8efOnrbNBcWi4P0thjQNNCNhiEeTdVK1SEcVaK7oCA92jO9rWqU
-	Jr62czy6c3cMeHZp95bHMj6v7AwyZTAyY+vx6zl0gQHxL03q11uMu59i+exa7uxtXt6Amt3lyGm
-	8x9SCj3cpdN2EGFI8GCoSN2Lgj6/mXTnFFZC5gWwWudEyg7x0zDsx+eD/HHkYP+urBU8kk2TZqc
-	nU2EXpp06FEjsbuQ0G+EzBV4446pHO5fynC08n5eDeZO++XuAJo8rwwHlDSZ0gvtaiF853S2/PH
-	bph4
-X-Received: by 2002:a05:620a:5411:10b0:94a:4246:d608 with SMTP id af79cd13be357-94a4246d62amr955257385a.15.1796134036476;
-        Tue, 01 Dec 2026 06:07:16 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0c18267esm1587245585a.4.2026.12.01.06.07.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:07:15 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYOVn-00000000slo-1CdU;
-	Tue, 01 Dec 2026 10:07:15 -0400
-Date: Tue, 1 Dec 2026 10:07:15 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Nitin Gote <nitin.r.gote@intel.com>
-Cc: intel-xe@lists.freedesktop.org,
-	Stanislav Kinsburskii <skinsburskii@gmail.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas Hellstrom <thomas.hellstrom@linux.intel.com>,
-	linux-mm@kvack.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] mm/hmm: fix premature -EBUSY in
- hmm_range_fault_unlocked_timeout()
-Message-ID: <20261201140715.GG1856591@ziepe.ca>
-References: <20261130143148.2164561-2-nitin.r.gote@intel.com>
+        bh=N2FRMY7I7KZqKmkdh7BrEpFAc538Wowye7I3sY8HyUU=;
+        b=T7SQe/tfZF+gg3p5vlxoUQ5v30F7aAUl8B1/jZHCh3eNw5PkGTwKiP03F2iqr3Rj8n
+         KPK2JLEaACiqhNw0tHXwfxIP+LpNC7Kssvb/apyf08xjq9vQWTgo7/v+XyCNAkJb4xYh
+         Y/Om9uXYyQnctCI/0QUNQ7DUSTIZgcLHOS55fZvXLAgwvYxKnL4LTu0lGx1eQwmF1trx
+         1x+bW2bmmIDicegNO9WgMWfygVLpqWeNWHWL8kwdcV2pcqadntKa/D6LChjdp74Kvcjp
+         ozxzZylzVCH1l5cS44LKTKcNCsukyoFqidNkOkUS0aef7rcfgT4RsjFzA8nA82kzEfo0
+         bSSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796134593; x=1796739393;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N2FRMY7I7KZqKmkdh7BrEpFAc538Wowye7I3sY8HyUU=;
+        b=Zjy3mDWOx5tNaggjD+7x3x6hWxz8ahFY9vRL43J5pmk0jQZPmx0OSPuXUCiSXhzs8x
+         uxfWucxMrlkrH4BEl4ItyfOevEPuDwDQ77Ht6JNtcdzcycs5K+LNrN3xKvcg9Amzo4u/
+         Szpgj+V2VWUPmqojr+uaNt4cpSQXIVKAM4n7RFDtNYwPfQ/SvvS9k5t9FjqVO2fjeSpB
+         4oviEIbAah2OPvDq+B2z5v8OmNjLi/FGtJJS9hKslgMUltk4mcQ33OQf5TcU73QJcrIx
+         tcY4nY85kA77ngYnMC8ZPGEXQoNna1+PHabEnWB1s/YtUqWhVlJhIc5DHy0nkaJl7dT+
+         L5KQ==
+X-Forwarded-Encrypted: i=1; AL+hErEz8wYTSjzfrSnaLd3+3TOmZQ6AusAmhmrsFwpmz0l5niD2HTZBi7oSiME5CEdlzLgXXbeA9jr+Ow==@kvack.org
+X-Gm-Message-State: APuU4Z/8tDpipx1DtkmcyaXMw/u7/pW3bqlimZmBFxBGxWY5ebhcjqqx
+	lOtW/8mhwOGP0aAR4q208X2HO4WR4ei89QvsEAL55OjGBK+qX2MaXOZGcA7EmlfhFuHOFoITbwz
+	VJIaEsoFXSKEvqSUIp1Ha9sSutOz2zaY=
+X-Gm-Gg: AZFdTZcIXgJ6zAE9uuYkWQuT24EEEcsZLA7sbpRUuR4EA3dLtmnbGDo/8U9kyg5EmQV
+	VpKh4NAobysCEabdx8wGWWM2zf/kgONN6bksDH8OmPUYts5TWrWZr5J4oHVyoQnvg181qbRbHqz
+	TfBaAPtGZzrZrqvdMdAodRQYos4HxXgg7rDrjSE611Z6lhFTOs4uTNrkvoPxROX3jASPM7jMlJs
+	zKNAgJOxj7hhnm5vVuQGCTSfhtV+RxcUHJp8INVTlpqWVtnjIMfjYJzEGlXIt7WP+XA38eOM2Cj
+	cj+HRxcVjF4bsRNY3mICi/NBDZjz+MZPlE2QdSrs8hKWnmWjqK35mtrcGZWH8/8BUMhPO6Ucffj
+	UnYMPS5lbLSKKgkQxzTPXiPfxIm5GlcanjY0bc/JbGHR4bp6MhnHqFSVwnuSd5oVNoYQ=
+X-Received: by 2002:a05:6512:2522:b0:5bf:c94d:4b49 with SMTP id
+ 2adb3069b0e04-5c1b7bcaf55mr9936655e87.12.1796134592562; Tue, 01 Dec 2026
+ 06:16:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 1 Dec 2026 09:16:31 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130143148.2164561-2-nitin.r.gote@intel.com>
-X-Stat-Signature: 3qg1trbx9noy1t6yzoe7756eusaiohxn
-X-Rspamd-Queue-Id: 7D93EA001D
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+From: lin2530632123@gmail.com
+In-Reply-To: <aw3ErpDOoG3FBr-C@pedro-suse.tail5790ac.ts.net>
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+ <aw3ErpDOoG3FBr-C@pedro-suse.tail5790ac.ts.net>
+Date: Tue, 1 Dec 2026 09:16:31 -0500
+X-Gm-Features: Aa3M54pPDecQf42GIdFJcJGWa59-PAg7z40euUzacBQtSzq090qMKEuggqM-ccs
+Message-ID: <CANGjgdn+yr9wJ6Qw6MDRUYohp-6Z_bvJa0ge_hOBYx3k0KYeYA@mail.gmail.com>
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: Dev Jain <dev.jain@arm.com>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-HE-Tag: 1796134037-397967
-X-HE-Meta: U2FsdGVkX1+zkwZMTi3ZhYJ3jwWt2VdM7C4c6LjyQKICSujRUjPHanH+QZBlERfT9yaBx8H3P1R7plUoI11d+Pr3B+gaCEh3yzgTKJstEIPP+drSS3PfJesYnwzqUA6KdoVRtS01DML0J81VhE0UpOgvOcXpolv0h3uV1MKPJuWAoLyX6i3NyIGF9gWM4VqI0LDkyxIxYkd5lSB1B+QwnL9nEw+ZIDPD1okdhEeigzkyCwgzeywXbbd8R6Wj8+PNIKYH6tdk7cT70XDP4e4q28MKzJzJR3l0AJcHX/VNDfIPlO8iIA2TL3kS/+s/R995rs6w5hiSVjfoSSJuYIeZYoltNc48LfA229CQNNRxsDNH774Vd0+SGPerGUDUTL/kN1Ka8YTzxVzTu7bDcQj0QD6A7IuEnFRMz/S6wdR0vxoQsMs8XSa/gHshX05ICR/rqVlOKtx8EmNCZSk2SiOG0jUAeIAMnTmcwx3MFoXvpIM7BENp/N6gBI33Vt2nRKm3a3P8qyg3CzEph+UbNjIwFWBW6wmJ88Dk6sWUeRVP50BBez5DlzddSheGuADyLOzQl0ymo6YDkmXSpdI772sXSNlslJ04i9/Z5nhqFra2g4T/xOOWXroSON6Ez2mFTMEnSr0c/Mlwv0+Ex5s80GeU13wdVdfSbm/Li95PcN5rlJrKUAANG/M8fBGZTaXplU+grbYWR55LfrgpurRr52Mhc4/h1ZywzKnJ6+9aBZ8OEQhqe83wngZDsu2FsxB+yaG11ANFIsP4yprdX02XXV0JJbmuZeW9W0oO/EVpAUj5CtG1kqOzcsUx3X0nBlnwVjNZ5Sp4Z1LRee0PIW+dkj3p4lV2JgxLD/HI7dgTNj4j8llrNgDPotVd8HTNaooWRvORVmvawcsSODHjfyZmcR610TbrccjEE9QZOw4YwJ4coWkk2BKpDy7yiUjTlA1qAc5EBSNk5r/tVxtCYG3Bf3c
- XMRNN3tE
- mntctr/IRn6tPjCkCVQFSJMhhPdnvtine2OZPDuxrieq0ML5F04kBYdDUdZERugUCSdbrZRyI2Zn/1xpRsNyNCRUebuMmgeQxXAoRhc9LrTtrK5G1DWSyMHEt6V8DcXQfErmrBnJsLAmi3C7m4kkUfSortgp8o0539eED7I/FAPpp3BCqvEzqQi2Op9FbuuPubNNHzWHCOGn+zvMU/LV+0+3XHZ/pm7Cofcw14d3pRZxf+7aSmx4rAK/vrEh3z+2iE5uCDsNHKMR5gPq2F5zY/aL7XIoINe9wzeyYhf2iQO0igBeAhDrB3BrO/J0gGNq3wabQBxUqOwy9epI4/OIImxdrFDJdxjfLAGhirepgI0xudTEchaPEoNnlOWlwPMEWaRtQl63owpCmbq1RMzaZT9iudxSwBas/SgChJTGksgkXEsp3RXZWcV2xB0uCvwfM/TtviCnasB+A9Nf2infVQiTq0fJSb12cJGPtMjzp/Q/8tgm4y4ty4i6RRPQ1XgEcEGflh/APJ2EETYjaLbqyZ59VviJmnw6DRqb9YU7BXenb4tTUKB0FFU5lzdBXH22BlOfNzB3wjL9vtqOSp9voESGxBdxCiDv9kub3ADShSuHM7AdXJBC5+LMc/rT/iyILFCy+f+jWd9GExQA3Lly+DLC+uQRXNrEdZc/jtwy0ELKC+mU00SmZ/HJZ0tdhnRLTKNvWvekdoEwzkzLqFlPM68iQ2iuw5/vGvkC//J7znlG6PtdeBf//x/KlTfzF8eFFyFxj0SsYcpDGjHOBNEEFXQGaWp35Hvu1XtqR148n4r3inmT3BzBmH6MaEUt1uTESjbC/RbVwmF3FbOrVmN/pzvPWjc4hZywuB1eZEyyijtmyue8=
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 7746C1A0013
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: dcxzeafj6wb17966gdeghqu9a5ic8qi1
+X-HE-Tag: 1796134594-778156
+X-HE-Meta: U2FsdGVkX1+ScKoLIv+skbyTnIEG8myXplA/YrbvJr4cGr66LUlQx0IDOwQ/fKZ99qHTYRC0uUB8BszWcDFcMaxugARZZvbxN3Nd5Kty9VZLbKY2HX9Ownp82cEMTd/OlgZGONKQNVEWGv8FxNOsRMqSI0fSFm6suEFAe9cRh5bpMKTbcceO5SjclWU5b11UtxZ6el3gPYIQkVvBeZ9/+7KCEj8o2ZkXi7e+eYLA6XOpilEKUSEcYnM7wzfDxKW7Q8e11pkqxmCQK0oyoe7RMiKyEkLrUkS2bFLtG4NE2uT9/UR4hWxmRMw1VnBZoR23+OiYZt1tnk51P/rI6kT/tlPJ9fCKYvcD2iABwaYO96BLTGhItSnHl/O5FEommeQ2XT4n5r0uaMOw0uBjXsMHdvxViOxbPFrFrPb/LHnl/VwUe630PV0WquKUIZ0Z5f6LPVkU1i//dRhYCKZ9cIjOp5QWfaSd3ge8g2hgGhwThZAuAT+DyDQOYmELFj1Zk0KJrPQv+iTupPNcWU77/rnSub9EtZztaY1HS4clFI4XhcnfMB4P0AWamMTaJg7CmnhX7G3f2KqTmXDkG3fclbNuJR9pBTgQAB9LeNBxa42g2nGFUW+Gr/c0LNSJOoJB7TImF7ADJ7c7cJSH8tJWyzjvKj0+siA2gHm1K88v6eXeQMiBrJEVkvtuu6K33ky6lBIAx7wXnzR6fJauFlJNNTYrMzsDZ5DbijpID3+bhd5Xw6uQwQhy9zQ5+33Yu84cXlm2odMtF/XIpBofe0gzkeo4T9zQfR62FoEV79EhnQVby3yvDWKUtJqdDSqUKPsq2B3pO87hmF1SHnlSaRXcbLEpFTS6KCHquW5fwgIyOYLC1V3ppYijus5FblhuEc4sO2klzcdRr1zL8VzMaTvHOJTjw+lzPjhrV7MppxuZSboRl7Q0+P2D60V0IWOzPgjK0RsEzVTD9NulZMjVR1ODq0u
+ fzS9FOPU
+ Vk94zPi5hx7sqBNOl8wCa3+ZCC92eR1wwIGnqYtFq49KcvgXtRMR95VAECb3UdAPkRxnFAxHx1ZbxingH2L6av4Ux9heVxNRjQOmtVnYzyi2VyrZE20LdhkC+t0xiv7rU7p9b2QRJD7Oby8hcGctrewnGHYZ6dG9xDPxhe1BUPzLCp87+o4s43ghkgpNt0PCxJyMaHsXuIDpXVvy/ct9cyrhw1L6ZG0nxJ6Fq4XOmwsj+ry9sKdvuCyMgHIfOoyi2db+Tif+3R/BrlNsI1TrIt4f98a9Uj3LYLMYWyfsFNINs0GYmA7TZkkecGoVY7qvYWrlyi3VQ7LpYRdbqeAP/Eo9WRbomE+0Q2H2UrGQCccJOgO3tM/q7sSroobN2mlaJdji8f/fbhr4GKrtC5BGSmxBCdLRqkxGRYt2oq2YgxmiUpVCkzS4hbW1ogQRsFad8vAFhQVl+ZX9Ic64Dbh8HegIRI+iLNkfs8m1mxfNEzPbX4sCtJbmA0KD2jMtWiMQB5y4zwRRpzrNb1woK3IzbYCar8oiIFwvYyYyb1PNFEJn+iERerEc6UI4Gn8oHXc2tXN+yjTo6TVlFXJywpzer8wNRjfShvxo5l5xI8gFzKu6u4esfrKYjRM66OTnRUYft4Lu+ySpI6PgiRKjSdBSEhzhaJ7iPOj/O/ARy+WHEx5+SdAM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,50 +144,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 08:01:49PM +0530, Nitin Gote wrote:
-> hmm_range_fault_unlocked_timeout() starts its retry deadline before
-> mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
-> before calling hmm_range_fault_locked(). Both calls can sleep for a
-> long time if another thread is invalidating or holds mmap_lock for
-> write. Today, if that sleep is longer than the timeout, we return
-> -EBUSY without even trying the fault, although nothing invalidated
-> our range.
-> 
-> The open-coded loops that the helper replaced only checked the
-> deadline after hmm_range_fault() had actually returned -EBUSY,
-> so lock waits never consumed the retry budget.
-> 
-> This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
-> one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
-> notifier waits for a hung job to time out. Another thread repinning
-> its own userptr waits behind it for more than
-> HMM_RANGE_DEFAULT_TIMEOUT, and DRM_IOCTL_XE_EXEC fails with -EBUSY:
-> 
->   xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
->   xe/xe_ioctl-CRITICAL: error: -16 != 0
-> 
-> Keep the retry timeout, but check it only when hmm_range_fault_locked()
-> returns -EBUSY with mmap_lock still held, i.e. on a real invalidation
-> collision. This restores the behaviour callers had before the
-> conversion, and keeps the deadline reset when a fault drops mmap_lock.
-> 
-> Assisted-by: LLM
-> Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
-> Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
-> Cc: Stanislav Kinsburskii <skinsburskii@gmail.com>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Leon Romanovsky <leon@kernel.org>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
-> Cc: linux-mm@kvack.org
-> Cc: dri-devel@lists.freedesktop.org
-> Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
-> ---
->  mm/hmm.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
+Hi Pedro,
 
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Both tests ran on the same x86-64 machine (i7-12700KF), with kernels
+built using GCC 15.2.0. For the follow-up, I used the same v7.3
+kernel for both settings. At zero offset, the kernel made the two
+calls as usual in one setting and skipped them in the other via a
+switch. In a separate check, both settings handled the same requests
+and number of pages.
 
-Jason
+For this follow-up, I used the same 128 KiB libMicro test. Skipping
+the calls was faster in all eight pairs of runs without probes.
+The time per request went from 2.465 to 2.373 us, a saving of about
+92 ns. Even with the code layout fixed, the saving was close to the
+original 80-85 ns.
+
+The first test compared two separately built kernels. I checked
+the machine code: the stock build inlined change_pte_range() into
+change_protection(), but still emitted two calls to pte_advance_pfn().
+With the guard, those calls were skipped at zero offset, and GCC
+also emitted change_pte_range() as a separate function. I repeated
+the test using one kernel because the original comparison also
+changed the code layout.
+
+Thanks,
+Chengfeng
+
+
+On Mon, 30 Nov 2026 18:48:21 +0000, Pedro Falcato <pfalcato@suse.de> wrote:
+> On Mon, Nov 30, 2026 at 05:21:47PM +0800, Chengfeng Lin wrote:
+> > Hi Dev, Pedro and all,
+> >
+> > On bare-metal x86 (i7-12700KF), I tested mprotect() with the libMicro
+> > benchmark used by MMTests. Before timing, it writes to a private
+> > /dev/zero mapping to populate its pages. It then changes permissions
+> > between PROT_NONE and PROT_READ | PROT_WRITE in 128 KiB requests.
+> > In a direct-parent / cac1db8c3aad / direct-parent comparison, requests
+> > took 8.1-8.3% longer on the commit than on either parent run. I saw this
+> > both with and without reading each page before removing access.
+> >
+> > To isolate one cost, I kept batching enabled on v7.3 and skipped just the
+> > two pte_advance_pfn() calls in prot_commit_flush_ptes() when idx is zero.
+> > At offset zero the subrange starts at the first PTE, so neither the old
+> > nor the new PTE needs its page frame number adjusted. Nonzero offsets,
+> > protection commits and TLB flush decisions are unchanged.
+> >
+> > Means of nine uninstrumented runs per arm:
+> >
+> >                                    stock before   guard only   stock return
+> >   libMicro with read-touch,
+> >     us per 128 KiB request            2.462113     2.377241     2.456938
+> >   Separate 16-PTE fixture,
+> >     ns per NONE + RW round trip      2669.41      2591.66      2676.70
+> >
+> > The first row averages libMicro's default usecs/call medians from all
+> > nine runs per arm. libMicro filters batches within each run. With -w,
+> > the pages are written before timing. With -t, reading each page before
+> > removing access is part of the timed work. The result is time per
+> > 128 KiB benchmark request, not syscall-only latency.
+> >
+> > Request time fell by 3.45% / 3.24% (about 80-85 ns) versus the before/return
+> > baselines. In separate observations, all 8,192 batch queries returned one
+> > page and all 16,384 PTE advances had offset zero.
+>
+> This doesn't match my expectations. What architecture is this? pte_advance_pfn()
+> is a fairly simple function with (AIUI) a fairly simple, predictable branch.
+>
+> What's the difference in codegen? Could it be some artifact of code alignment?
+>
+> --
+> Pedro
 
