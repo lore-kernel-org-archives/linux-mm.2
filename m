@@ -1,93 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66B5C606A32A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2A5C606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 13:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJo3faMD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdCK4ERN
 Received: by kanga.kvack.org (Postfix)
-	id 453296B00EF; Tue,  1 Dec 2026 08:12:41 -0500 (EST)
+	id EDC3D6B05B4; Tue,  1 Dec 2026 08:12:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 403AE6B05B2; Tue,  1 Dec 2026 08:12:41 -0500 (EST)
+	id EB2CC6B05B5; Tue,  1 Dec 2026 08:12:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 319D76B05B3; Tue,  1 Dec 2026 08:12:41 -0500 (EST)
+	id DA1D16B05B6; Tue,  1 Dec 2026 08:12:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8BF016B00EF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:12:40 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7ED0A40E7B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:12:38 +0000 (UTC)
-X-FDA: 85495453596.26.77FCC29
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	by imf21.hostedemail.com (Postfix) with ESMTP id AC2431C0012
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:12:36 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AJo3faMD;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id BBAA26B05B4
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 08:12:51 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 506DC80E2E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:12:51 +0000 (UTC)
+X-FDA: 85495454142.20.6D321A5
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 510661A0010
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 13:12:49 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AdCK4ERN;
+	spf=pass (imf19.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796130756;
-	b=ZOeg9yIQD1YjsfJ0V7HU2hIbHXgSnzrFEbsjKm6j7F3cvc1ZPGkK/+BIpm+Bd/Fk/YpMOS
-	RlE32/1JrQE4w01hMlASyQTmZ9Ph0k/P9dKgy0bGT+4zwDpyrt5qxxYdtZ1Oi7Da3eJi4L
-	04xAUAHfYVMg0JdRGoL+5YZ86AMPjOE=
+	t=1796130769;
+	b=DpZV1QJLnXL2FvBgMT7R2jrI9Z7Mr6vynZA6yOrkEWtdTRQFySOYLvxRss7PkM5NHr/wf9
+	UuDw54mzVgRGOvqLLrZjX33fBpypClb0k3WzN0C/byf5basu3gGiN2B4BWPNp6V5CfBX0P
+	uC1B421zm5K76FalM46Unlg5Zh4veaE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796130756;
+	s=arc-20220608; t=1796130769;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=J2yp0X1pujzo2Tf3ui83Lp1irJ6CQoaqvITejxDMpsg=;
-	b=NblBYDp/GyQ0ZK1O3oq0G9Gh2Tsd9M2qlViNKxEYZGQD3kcqZwRB9ac5006+h4FlaOl2He
-	4Ts+j50e8NpVO3hDuRXsXB4f3szrAbXf4fyhpz5L22L/fVJJ9R+83F95imtNGSIDYLoVso
-	aT1l7CsafeICa2syBhECr+dEDhWSOFo=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=lc+36bSD3STqREm468HkZT5k/sqv0j74mdRVDRSC/Bo=;
+	b=Ny5uqPnjrX0lV2ea1+KJTfkCevnes7iJQnKY1GvDV550l461PhzLWqgh2keobvIC+LT7go
+	i3cdu2jhZi2s6QlKKmKF90zLvtBRtVWzkQm8k/Kq5nCgB4Apgm0dKUYoa0nTqJNzxx+Cz7
+	k/ob0Cag2i51BSZZ0B7EAcDRIFgURhA=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AJo3faMD;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2ed3df47bc7so14011065ad.0
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:12:36 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AdCK4ERN;
+	spf=pass (imf19.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8bed7a8c7a1so855786b3a.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 05:12:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796130755; x=1796735555; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J2yp0X1pujzo2Tf3ui83Lp1irJ6CQoaqvITejxDMpsg=;
-        b=AJo3faMDSoYHOPCSKOlzc5BJ/R3xlgLXEEVcANXL45lOlZRksqeUTrs+ZmeZHLfLpd
-         MgWfdwN911oqgeuk0LLAYOzmWe8do40MDEWIdQXlGFX5p6BCcv65o1NT7A9tucVpmQr6
-         YVPVe5goKkWQ72ljcxrHhm1E2BchuJgNIP+lK5gLDTwEYCLG3qQZVbzVF6lmxgipWh24
-         tGxtVS7yynes3eXtKjwjdnuSVxR/TYiZlc6KZevc0T7mxVWOBg4J008p8rWurHwX25oY
-         cVgHCRNSoe88M4uJB7rASx+SOHcFz9Nj6UbPKkXlVuUZ4cVZGZANmfWWxR06OjRqWjav
-         c44w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130755; x=1796735555;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796130768; x=1796735568; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J2yp0X1pujzo2Tf3ui83Lp1irJ6CQoaqvITejxDMpsg=;
-        b=lbxnPwO8vcVHDr+CqLHoIIZt7IZdkmKilkbDGossKk7/bSZB3JgXJseTpWlWtZXfyu
-         PvABy3mESwKOGVR5iFXAAh+uAGw1XC06c2FaK6U26MXd25kXIU2OaXvcSWnbLkECbYPh
-         2NdK93C+cBGhtMwg/tIM/lw3QsPRmkHxFpJXk5rWh48x+Z7Sqfp/X0JOcllH19hZVY6g
-         7ZYkOTnp/H1uXpmNSnPIBu03acUrh2o+NjV8hZBefSlFXadvEGgLqAeB1HiYPgtMnpQm
-         q0HJB7MVnbDkkOnmlj3Z/3w2TK8e2M0JabNWtL5cH267Lp+Eur3pZZ64acCAOWrWA1pC
-         ZxHg==
-X-Forwarded-Encrypted: i=1; AL+hErHafATaM2M9+QsIOLhCEAdm119B9IQRXGN7b46AI536XIHowU/nuNYBPFdtHi8Mpu/ChjoTbzx7qw==@kvack.org
-X-Gm-Message-State: APuU4Z93aDlArD90UwIEZCy5S9pH+G2Ts9WqT7yJZnJgUFa25otCtUai
-	lHDfr87KDAjAyeWTjwJ5YuFCweCTTjw2U8L59R9dkDnxMPj7eeY4TyKH
-X-Gm-Gg: AZFdTZdCBv2mtK4HR55Yq05GD+hDbEFYtSqpY1bazezCzsLdT4wpnbiKQExN6v6dIv1
-	OT9bqV1WCYcOeQ36N9/T4XCQjOQOFXiSGfxzMSYTDSEMfcY1Ma2Sjn4f7QwXs1/yQnMtr7fjCg1
-	f5fEmHqw3sW2tpaByvgKuS+goqF5ZrqETyJjdMqHJKfMCBL8ccyxhRaA7DiH+nR4fVZtZT1boDy
-	wxCTymxtIbonzsnwEXJ0lRHAhAiz2W5506EuwWeXOkNF/an/aIe8LLavatU0sXWVJbReeQ5w+2j
-	jPSo5ADRx03vornqUcRB0SpZMAfbMmEjH8IEWw2qSdwTrchWNxJVz2E2JqZ7D/3BXHlYvzInV1U
-	wy1D1OfWEij6apA2bpoJmo5GIbvoEoViAf/Mqm579GvVJtQgb872z36y6S9Jq+j2DA3ifakDGlM
-	Bkg3Qbc4F0rUQ01RAoDiP/hE4FhRlsCJPzlieijcvKdoZ7ZcVpfv3mf3gOp8EXjVe8aUAjL6/Bq
-	xNbZzA8b25Dm5SgfIODfmkzTKIgnznQ289IbZuofKtAA+qBk3FO30zt+jKY2+AA8XuF9Mwefffh
-	am3OAQRfbQAS9MlVDMTBfh3deL5w8HpAVfY3OmmiMVXmZBw=
-X-Received: by 2002:a17:902:d2cf:b0:2ef:da10:beaa with SMTP id d9443c01a7336-2f03ef6f937mr567044945ad.1.1796130754871;
-        Tue, 01 Dec 2026 05:12:34 -0800 (PST)
+        bh=lc+36bSD3STqREm468HkZT5k/sqv0j74mdRVDRSC/Bo=;
+        b=AdCK4ERN6A1dUSqFGVVjDmcADY1tJuHdrRQP/JFNu7xBK2tiEYPSv5vaIpVXajW/6A
+         KAhuPGNhF9q98TdCA66YYCwNtXp0eZeF713ssSOvlHQQ5px9d54umPVKcLEqLnAoUDSx
+         uytcdbUlHVk73lwGI3rwQ96j5d4WsSmGzErEwqH+RpRhCqG4uFoIku+F9bmhXLBUeh7y
+         OeW31D6RCjXFYNErpKpxc9kZcRE8wM9o8s8Vl+12gENi6TwyEodMUGnUiVaLGte8Fitr
+         9u+NEEA77+63p1AQ+66ZTk7TZF53M3IJlG+U5fKAVz2tcC6CBVVs8/U/qOUDmNvGa1QQ
+         kU4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796130768; x=1796735568;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lc+36bSD3STqREm468HkZT5k/sqv0j74mdRVDRSC/Bo=;
+        b=Uznrhf7R99w3LAqf+EgzX5fmP0q90xgc7fnUPjjj9SC/ATPlwXRg27zklAoBGugtwU
+         K7DfwhCjIxlPn9paQCABqa1zwDZM9T09bro9yeWp3L+iinoh+NZPYSs8AAB0VS7bSpaU
+         W/x7CJQfLWGL0Kn1aX7FfyxPxBxuhK4dDTNaTyFZDAzbnupG+JPre0lTEDQ7jGkdipiC
+         rbWDExhfgemoidgSYulD+vdgzHA+eGHP4ImpKgFVi/4mjDcAy+MkEJNIg0ECTUwIO5YU
+         SkETfnp1cfUIJuztXNQswVbE0+WcRsrYjqzqb8+E0OKMhUFelkL4HlTHjqnECxR+b9wi
+         OcGw==
+X-Forwarded-Encrypted: i=1; AL+hErEJ6EnHO9cMzyu+1/KnW1s2CERMJVx/LYTcRP22kHO/NL4rfYpPjcfZ8Q2EcsTaokLG3m+ZcyAzLg==@kvack.org
+X-Gm-Message-State: APuU4Z/p88+RLXFt59ZWY07irC4i/46uUCKCwgYWvrRRxOvxC4EQqVPO
+	YvYJui8R671gF2Lc0FfvRc+9IhYV2G5WVSUe0qMEGyGduJcJ3oy9PKEq
+X-Gm-Gg: AZFdTZcuD7rP8E1TNS002LKL9qkBYdNkRTteu7ICjSM6FRDD0/uA0juvxhU/yw6/rsL
+	id6CjCe7dwoz6/btdh1BvZoyciT7b4I0lNhHQX0QFY3bdkUZZqUAYJU9xA3dUagGXHpjtDMOzGU
+	kn4IGKF7H/Lj2QJepKfEEeKixsBkPHpMnzb6DCCY+qTWBV3KSAIpqRWC9rsx1xCixhqhtEmAIue
+	GAc8+0h4LGgQhP/vlzwTfs85lDqrkjbwhhphiCRSuNp9VmuDFM0QT+suegEbrxA1/gHyuiUDWWW
+	S4/F9q9M5Aqb65iqWyK4Id7TiUVmqi7/XEUV1Za4G2iobugCMe4YuiPu4wUoj920GN782xIpI8P
+	5WriF4hUB/JFYPbXKoNp1AH3tQC2rf6nc1qD5Pp5M1+iMVfWrLy2XkgIJreDS9UQPQB+lwAxPfk
+	XKuN48PEnjJroJ8m5ZWARKhOHaOlwW4yeBqyoUpRwUrhyLh6xz9nUjcJkbN+3PaT1q+tKjDDY4q
+	RFchsIVXcQ4mHAdZQklVegI5+ueWAm44uoDsrL01Lt4ciULa7Up1F65JOns2cGu+m1/J+K2f0ss
+	AOmvyummvesQgpeOcvdF3ZdV7GNuoxNB/RuR1R2bm2T/bRirnv8P+Zcu+b/oSeKcILJc
+X-Received: by 2002:a17:903:32ca:b0:2e9:5c29:9955 with SMTP id d9443c01a7336-2f03f1e871amr610192015ad.4.1796130767727;
+        Tue, 01 Dec 2026 05:12:47 -0800 (PST)
 Received: from localhost.localdomain ([129.126.148.243])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm84313995ad.54.2026.12.01.05.12.22
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm84313995ad.54.2026.12.01.05.12.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:12:34 -0800 (PST)
+        Tue, 01 Dec 2026 05:12:47 -0800 (PST)
 From: Chuanhua Han <hanchuanhua802@gmail.com>
 X-Google-Original-From: Chuanhua Han <hanchuanhua@xiaomi.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
@@ -124,26 +125,28 @@ Cc: Kairui Song <kasong@tencent.com>,
 	linux-kernel@vger.kernel.org,
 	Chuanhua Han <hanchuanhua802@gmail.com>,
 	Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: [RFC PATCH 0/5] mm/mglru: walk page tables under per-VMA locks
-Date: Tue,  1 Dec 2026 21:11:30 +0800
-Message-Id: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+Subject: [RFC PATCH 1/5] mm/mmap_lock: add vma_start_read_rcu() helper
+Date: Tue,  1 Dec 2026 21:11:31 +0800
+Message-Id: <20261201131135.2914944-2-hanchuanhua@xiaomi.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: AC2431C0012
-X-Stat-Signature: z76613wkctcxwrkrza5f97zzn97f519j
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 510661A0010
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796130756-190817
-X-HE-Meta: U2FsdGVkX1++PgGAar7nvXhiRgAQb/B3tLECAahg0M49DE8JM5MkXfn65tRcM++oHGeynzj+nG/nn5U3wz1KWl5q5rSnca77XsXGKcPkiuY0FqHClfk2nLkHOogiIyY4Efz+yCdmKz0Rtz+FzoLqpKbJUltzYUv9UVx084V1QVCq1L9dWcq/7xLQiEDGznFo0cI0lOLWt6uth6LOoh41+W/ErudsK/rXXJjqAiqcaIv1lWaiYDvFremLwrmcfT0zqNOMHYGiN7VME7ghtPat1hgUmplK0sdJOWhCwyElPZAT7c29Ofwj75Em2S3iabj8nLjmbe08OByeMSkpFOOqdZN0tiXd6YMnuyN6JtfX5Uc/n+5fx+3OE7fEcec7s34ChdyaKON+JtF097SJru4d9+VcOmx7RlrbvGrfdL5GSYmg9eRnDcIfKBJWtBKkzbG1KrkhT+sToj5mjXS8T/IJL34BP83MzQvM152gZYjKZLKR0Wk4UUuZevd/AYgD58YvZq2AwdsMnuSX2ByapGQycI2cNOLWn0Y+BfMBD/O3e2LdCZAwJneE3X5VL3S9Hso5DgaRPFuNiRSliWUT3eblvO+f0+B8Edr45wJjngBQI4rB9q/3eC+nNYB/GJgKjtfq6aDIE6dhG4lOEpAyEOoDHtkjtqhK94jG8ekyKfr9VV3v7qSkkqOo3rxVnzVmSajTQ+pW0rEzAJmE5OhZrfYxgacmJHp0XRInY+vfrypZHttx3g99Z95tE4OXpjJBlM1z9Kj1iJEpFlPBk/uN1GZsPRnbfuL5TpF9EobMzzBPEBN36JoLG9+KcOi+n/CZzPlg9dQyxztt5a8+1FO6JolKxdSr0H2Q5EFDkAZjeTcofLuJlFiy5+ZZtcgt6hSnm5WK8MeaLdnKuHNEWz2tRjqAroblG553E/MziJfE58DyOqjNfkWiaJJenEc+7ulpbWi0dDBT34O82Gfe1/Fk5Vr
- dn1g0Jeu
- XaBTHvpVW6PMe8x9b24oL+uvcSclgTP960v06BuHqaXk7AG7TjcaJAex/qwKKcvUyz/ryEQ6DEHZAOjA3HOKAHCKiaitPYwpGRI9PpHXUysNXJnVaL09m2MoKMYq/cxsC8WmpmSe1wdUI9kjzOnc8mjoC3c5/f1/IlMqB3cwBpNEbOTyQdvbhCI4DzwjTyt9hH2uJ9xpQUCfk2D5BLGzU58acOT2rpsIwS2OvN33gV31idUU2eKfzoVDebfPbBkHTf21/wTjYnNSiHuuuBtfjbD+hsuu/QifG9RJve+ViFKQn76T8DwIMTAa4NYWO2W/VRZTK7lCNqvbnfua/h9ng6oydV47RMLXEk+fSL43VSPOkM2IDBkm5v+BiA5AvBRYz/r1nJG0rVs+GF36SNlXJQ2PRrVQS7GgZG/J/S2NidtNQbzCrEfWUrnzM3rEdM780dVZ0dKF69CAFRPN3nulXyCw/CXkTDHdS3t2EWg6xaUkpdlbQiARIztfGcOpYJ98cdkYl1qhW8VOPbWns5Bi1oDFy7kBZT9Vd/x7xn4w7lrxkRYVE6EoSUCiQ23PGe795Y3CzSg0mZKReoU3QY4YRN6mUSR/iT2i1tfZ30RF1neELStK8MoFZWCsraIdbQ+ZN1EUk
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: 6soopgeq4ueqyyw33re9866eg48bwjdx
+X-HE-Tag: 1796130769-111008
+X-HE-Meta: U2FsdGVkX1+ThOghAJOOz6lkRlvivZDmVWL74OtugoIgBMqQqh3SRmcH9sl5PpTYW18VSoeQLrWpJin0UjYOpZg55Ms0i+b0m8lHfbOs2V5LbmjpiU9lFE44GtEW8JZ8guFlPuDtvwH4OJFXc16bOBtr9GyYkb+VlJkE8QHEkmtwY+J4Manan9Jx5OtN4GVbJ7kY+Lnf8a+GVaOsUEjKu6xfbhzvojOtC5KEYs3UUEu25KZ6fCkeGaP7dJxdmegePHXCisbSImF3pxl5R+yLM7Z7LKCvoePEOdSQW8PbD8in31rgGA+zHxj8UiNlNF5nz7WL7c3q/3eRvtr2AsU3POPmAqPNhUZ2ECY5dpq+e9Jm4p++X4Ysx/bCNmrEm9FguMZQKJ68xLXoP0AcQwWhYWmSyTrVE1/eQ36Hrue70Np9dFx2oKB2LMitLt+EI2las5Tmxe6Spj/MaGsQ1jV6YHZxIdpYO7kFCTQokCSZslEZhsplbw57Qr6lfSIbuI3R/iIE+AKBEWBYGmh5UfDs7qfh7C3Ig7ZXwUkco2bMwYb74ctaQ+qwbNenvSq7sxDgFJdKhF7X5IScsQn/gZY+9CNioYeV1aauM1biNQZ8HALAew9A26GMRmLnsmB2fAxb88PXuXFFgJb4JN/9kILzqN77OwXTo/Zga53VprSHlHG6cZFRGZYahTIVta8kRfyMfzPxe2lvWZg8TXvHjW/jrdCx+QYIcg7V0yVNjKRcblzkACCXXzLoQju0D1UWXaZbBW+kyZbUS2jHLQv0kGg5B/ijeH2lxTPIg9NXo5CZEp9oYiTizSRUV295Ctp5eNKIxzN6gTBjUpbriPzsBrVjyXcKn8IChe43rmdegrB3fcQUjwoPYsbz45epgCvsEl2kH2xz/F+0jYkhbi7oR22Jxlt6LKDFCQXQNcMnV+3lzHuLrK21h5bLwhjODxurTlFacGKPcGv0rfQ1D7PayE4
+ 6elsebqF
+ 3uwYwCxieNSiKmqXEpDYuXLJ/wEOug3sXrBnwALrFBFvWlq9owqSTMffwOvVWp8MpWflUi+jPVmauAYSlwGvfLx8DSaEP6NU362jnh677OlBdcVZ9DhVpeaDbCXT32DokvJvxGg5drgiwxpKahFH5z18iOIuMu9WLULfJJrpPP54UQ+5OMUuDOIPChWLq5F3dQNK2Q0tOEZMshoRXken4pAICWJorPF6qhybwyDVtfpft3OGqMmv2cShrhq2tIeYNqyMYnFwWdLkp6IcUk03ftmxjwanb+u1ubKIDvAgGs/7IS7WNP4cew/85DPODw9v642Ldr4VjC8j/ZXxq0gMkSQhoW7+PCkmq8xwkHXhprfH82mNnhsqzpbGHOSdGXm3nTjzXEaC0RdSLJzsaGe+l5M28xKnHjC5wFj6jW37JWKDcQiX872keAwvjhqQUvQkqJJjHpZBl+0MSpXFEzDhKuy1nkV2kB7M4Q43X7XXyza2aAgx/EzrZ1wS28/6kQ2aj3Keebm1yziQYnQDMSiUmjRx4C1g1KDuukoWj56uXAe+ubLXhddOjuBU6KHvb4alfben0sDV0pL98voOJ9VHggpAg6ol0TQ7C4NRax57isit6AbSlNEp+F++MPCslajFKYLcIG0pDHyUoLW98rlrFgSaHuEr8vhw8wgKl
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,240 +155,194 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MGLRU aging walk holds mmap_lock for read while it walks the page
-tables of an mm. A writer to that mm, such as mmap() or mprotect(),
-waits for the walk, and page faults that fall back to mmap_lock queue
-behind the writer. When mmap_read_trylock() fails, the walk skips the
-whole mm. The admin guide already warns that the page table walk "can
-theoretically worsen lock contention (mmap_lock)".
+A later patch makes the MGLRU aging walk lock VMAs one at a time instead
+of holding mmap_lock for the whole mm. The walk only tries to read-lock
+each VMA it finds under RCU, and skips the VMA if its lock is held for
+write, rather than waiting for the writer. It does so in two places:
 
-This series walks the page tables under per-VMA read locks instead. A
-writer then waits only while the walk holds the lock of the VMA it
-modifies, and a VMA that cannot be locked is skipped on its own rather
-than with the rest of the mm.
+ - While iterating the VMA tree under RCU.
 
-On Android, these waits make the foreground app drop frames. kswapd
-often ages the mm of the foreground app, because the walk visits only
-the mms whose tasks have run since the last walk, and the app keeps
-running and mapping memory while it scrolls. On a Pixel 6 running a
-daily-use script, the main thread or render thread of the foreground
-app waited 9-30 ms for the walk in frames that missed their deadline.
-With this series, the walk takes no mmap_lock, and in a
-microbenchmark, mprotect() drops from 41.2 ms to 0.14 ms on average.
+ - While holding a PTE lock, inside the RCU read side critical section
+   of pte_offset_map(), to hand the VMA lock off to the next VMA in
+   the same PTE table without dropping the PTE lock. Waiting there
+   could deadlock: a writer such as mprotect() takes the PTE lock
+   after the VMA write lock.
 
-How the walk works
-==================
+vma_start_read() does not fit the second place, and is awkward in the
+first. When it fails, it leaves the RCU read side critical section,
+which the PTE table mapped by pte_offset_map() depends on, and the
+iteration has to look the next VMA up again. If the VMA has been
+recycled for another mm, it also mmdrop()s that mm, and __mmdrop() is
+heavy enough that vma_start_read() already defers it until after RCU;
+it should not run under a PTE lock either. lock_vma_under_rcu() and
+lock_next_vma() build on vma_start_read() and, on failure, retry or
+fall back to mmap_lock. The walk cannot open code the locking, which
+relies on helpers private to mm/mmap_lock.c.
 
-Before this series, walk_mm() holds mmap_lock from the start of a
-round until a PUD boundary where need_resched() is true or the batch
-is full, or until the end of the mm. Within a PTE, PMD or PUD table,
-get_next_vma() moves to the next VMA without walking down from the
-PGD again. A writer waits until the round ends.
+Move the body of vma_start_read() into __vma_start_read(), which stays
+in the RCU read side critical section and returns the other mm through
+@drop_mm instead of dropping it, and rebuild vma_start_read() on top
+of it with the same behavior.
 
-With this series, each round finds the next VMA under RCU, skips it if
-its flags rule it out, tries to read-lock it, and walks it with
-walk_page_range_vma(). No lock is held between rounds. Within a table,
-the walk hands the VMA lock off to the next VMA in the same table: it
-locks the next one, then unlocks the current one:
+Add vma_start_read_rcu() on top of __vma_start_read(). It returns NULL
+both when the VMA cannot be locked and when it is detached, since the
+walk skips it either way. The caller mmdrop()s the mm returned in
+@drop_mm after dropping its spinlocks and leaving RCU, and, as with
+any VMA found under RCU, checks that the locked VMA still covers the
+range it expects.
 
-  walk        |---- VMA A ----|---- VMA B ----|---- VMA C ----|
-  A locked    [===============]
-  B locked                 [===================]
-  C locked                                  [==================]
-  writer to C                                     ^ waits for C
-  writer to A                         ^ no wait
+No functional change.
 
-Design
-======
+Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+---
+ include/linux/mmap_lock.h |  3 ++
+ mm/mmap_lock.c            | 75 ++++++++++++++++++++++++++++-----------
+ 2 files changed, 58 insertions(+), 20 deletions(-)
 
- - Page table lifetime. As long as a locked VMA maps part of a PUD or
-   PMD table, free_pgtables() keeps that table, so the handoff locks
-   the next VMA before releasing the current one, and looks for it
-   only within the current table. Patch 3 shows the race with munmap()
-   this prevents. PTE tables can be freed without a VMA write lock, so
-   patch 3 maps them again and revalidates them after a handoff, and
-   patch 4 keeps the PTE lock across it instead.
-
- - mm lifetime. exit_mmap() frees the VMA tree without waiting for RCU,
-   so the walk pins mm_users with mmget_not_zero() and drops it with
-   mmput_async(). It stops before the next PTE table once it holds the
-   last reference. See question 4.
-
-Alternatives considered
-=======================
-
- 1. Turning off the page table walk, LRU_GEN_MM_WALK in
-    /sys/kernel/mm/lru_gen/enabled. Aging then finds young PTEs only
-    through the rmap, which commit bd74fdaea146 ("mm: multi-gen LRU:
-    support page table walks") found more costly.
-
- 2. Yielding mmap_lock when it is contended. A writer would still wait
-    until the walk reaches its next check, the walk would compete with
-    writers for mmap_lock again, and an mm whose trylock fails would
-    still be skipped whole.
-
- 3. Falling back to mmap_lock for a VMA that cannot be locked, as
-    /proc/PID/maps does. Aging does not need to scan every VMA in every
-    walk, and it would make reclaim wait for writers again, which this
-    series avoids.
-
-Series layout
-=============
-
- 1-2. Preparation, no functional change. Patch 1 adds
-      vma_start_read_rcu(), which, unlike vma_start_read(), stays in
-      the RCU read side critical section and does not mmdrop() when it
-      fails. Patch 2 splits out the VMA flag checks that can be done
-      before the VMA is locked.
-
- 3.   Walk each mm under per-VMA locks instead of mmap_lock.
-
- 4.   Keep the PTE lock across a handoff at the PTE level. This is an
-      optimization: patches 1-3 are complete without it.
-
- 5.   Update the MGLRU design doc and admin guide.
-
-Questions for reviewers
-=======================
-
- 1. Skipping VMAs that cannot be locked. A VMA that is modified often
-    may be skipped by several consecutive walks, while the base kernel
-    skips the whole mm only when mmap_read_trylock() fails. The walk
-    could retry the skipped VMAs once at its end. Is skipping acceptable
-    for aging?
-
- 2. Patch 4 searches the VMA tree and tries to lock the next VMA while
-    holding the PTE lock. Is its gain worth the extra locking
-    complexity, or should the series keep the handoff of patch 3?
-
- 3. vma_start_read_rcu() returns the mm of a recycled VMA through
-    @drop_mm, for the caller to mmdrop() outside RCU. Is an out
-    parameter acceptable?
-
- 4. Pinning mm_users. Commit d14514c66cb9 ("mm/vmscan: prevent MGLRU
-    reclaim from pinning address space") stopped the walk from pinning
-    mm_users, so that reclaim would not delay the freeing of an exiting
-    process's memory. This series pins it again for the whole walk of
-    each mm, across the cond_resched() between rounds, and stops before
-    the next PTE table once the process exits. Until that walk ends, the
-    OOM reaper and process_mrelease() still see the elevated mm_users
-    and skip the mm. Two alternatives avoid the pin:
-
-     a. Take mmap_read_trylock() around each lookup of the next VMA,
-        and drop it once the VMA is locked.
-
-     b. Keep one VMA locked from the end of one round to the start of
-        the next, so that only the first lookup in each mm needs
-        mmap_read_trylock() or a pin.
-
-Testing
-=======
-
-Unless noted otherwise, all tests ran on a Pixel 6 (Google Tensor,
-arm64, 39-bit VA, 8 CPUs, 8 GB of memory, 90 Hz display) with an
-Android mainline kernel based on v7.2, comparing it with and without
-this series backported.
-
- - Daily-use script: 30 apps launched cold and scrolled, the camera
-   every 5 apps, and 2 games, about 10 minutes per run. Lock waits
-   were traced with the mmap_lock tracepoints in 18 runs on the base
-   kernel.
-
-   The app must finish each frame within 16.6 ms of its start, longer
-   than the 11.1 ms refresh period at 90 Hz because frames are
-   pipelined. A frame finished later is shown late, and the user sees
-   a stutter. In 5 of the 18 runs, 6 frames, all during scrolling,
-   were late mainly because the main thread or render thread of the
-   foreground app waited for the walk, for at least half of the time by
-   which the frame was late:
-
-     thread  lock   wait   missed by   missed by      walk held
-                    (ms)   (ms)        without wait   (ms)
-     main    read   14.0   13.3        on time        14.8
-     main    read   20.7   12.0        on time        32.6
-     main    read   21.5   14.2        on time        34.3
-     render  write  29.9   35.3        5.4 ms         36.5
-     render  write   8.9   10.6        1.7 ms         26.9
-     main    write  17.1   34.0        16.9 ms        33.9
-
-   The render threads waited in mmap() while drawing. Each main thread
-   that waited for the read lock queued behind a writer in the same
-   process. These frames normally took 5-11 ms, so a wait first used
-   up the slack, which is why a wait can be longer than the miss.
-
-   Preemption makes the waits longer: on the loaded phone, kswapd spent
-   about as much time waiting for a CPU as running, and it keeps
-   holding mmap_lock while it waits. In one case it held mmap_lock for
-   39.1 ms, 22.9 ms of it runnable but not running.
-
-   With this series, the walk takes no mmap_lock, so none of these
-   waits remain, and a preempted walk holds the lock of one VMA only.
-
- - Lock contention microbenchmark, with the CPU governor at
-   performance. The benchmark maps two adjacent 512 MB anonymous VMAs
-   that fill one PUD-aligned 1 GB range, and a separate 10 MB VMA, C.
-   In each of 100 iterations, it reads every page of the three VMAs,
-   then one thread ages the memcg, and 1 ms later another thread calls
-   mprotect() on C:
-
-                              base       patched
-     mprotect() avg (ms)      41.2       0.14
-     mprotect() max (ms)      50.8       0.18
-
-   On the base kernel, the walk drops mmap_lock only at a PUD
-   boundary, after it has walked both 512 MB VMAs. The aging time is
-   about the same on both kernels.
-
- - Aging cost, with the CPU governor at performance. Each case maps a
-   fixed VMA layout in its own memcg, reads all of its pages, and times
-   one write of "+ memcg 0 max_seq" to /sys/kernel/debug/lru_gen.
-   Each kernel was booted 3 times, alternating, with 4 sets of 30
-   agings per case on each boot.
-
-   Some sets ran slower, on both kernels and also with the memory
-   controller frequency pinned.
-
-     mean of 12 sets                    base  patched
-     Typical layouts:
-     5000 VMAs, mixed, app-like      16.9 ms  18.2 ms
-     one 512 MB VMA                  18.7 ms  20.4 ms
-     Worst case, one PTE walked per VMA boundary:
-     512 x 4 KB VMAs, one PTE table   137 us   151 us
-     512 x 4 KB VMAs, one per PMD     249 us   297 us
-
-   For the typical layouts, the change is within the run-to-run
-   variation, which the slow sets make large: the 90% confidence
-   intervals of the difference include zero. The single 512 MB VMA has
-   no VMA boundary, so the page table walk itself is not measurably
-   slower.
-
-   The worst cases consist of single-page VMAs, so the walk does
-   little but hand off, and they bound the cost of the per-VMA lock:
-   about 25 ns per VMA boundary at the PTE level and 90 ns at the PMD
-   level. The PTE level costs less because its handoff continues the
-   VMA iterator, instead of searching the tree from the root for each
-   boundary as the base kernel does. On x86_64 (i7-14700, v7.4-rc3),
-   the PTE level shows no measurable cost, the PMD level about 70 ns,
-   and the PUD level, which is folded on the Pixel 6, about 80 ns. With
-   5000 app-like VMAs, this would add at most 0.5 ms to a 16.9 ms walk.
-
-Chuanhua Han (5):
-  mm/mmap_lock: add vma_start_read_rcu() helper
-  mm/mglru: split the VMA flag checks out of should_skip_vma()
-  mm/mglru: walk page tables under per-VMA locks
-  mm/mglru: hand off VMA locks without dropping the PTE lock
-  mm/mglru: update the docs for the per-VMA lock walk
-
- Documentation/admin-guide/mm/multigen_lru.rst |   3 +-
- Documentation/mm/multigen_lru.rst             |  22 +-
- include/linux/mmap_lock.h                     |   3 +
- include/linux/mmzone.h                        |   3 +
- mm/mmap_lock.c                                |  75 +++-
- mm/vmscan.c                                   | 373 +++++++++++++++---
- 6 files changed, 405 insertions(+), 74 deletions(-)
-
-
-base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
+diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
+index bada7a03ddf4..04bab16e3de2 100644
+--- a/include/linux/mmap_lock.h
++++ b/include/linux/mmap_lock.h
+@@ -536,6 +536,9 @@ static inline void vma_mark_detached(struct vm_area_struct *vma)
+ 
+ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+ 					  unsigned long address);
++struct vm_area_struct *vma_start_read_rcu(struct mm_struct *mm,
++					  struct vm_area_struct *vma,
++					  struct mm_struct **drop_mm);
+ 
+ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
+ 		struct mm_struct *mm, struct vma_iterator *vmi,
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index 073c5125b424..028a41d6804a 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -220,11 +220,13 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
+  * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+  * detached.
+  *
+- * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+- *            IT IS RELEASED. The caller must handle this correctly.
++ * RCU lock must be held, and is kept held. The function does not sleep. If the
++ * vma got attached to another mm, that mm is grabbed and returned in @drop_mm,
++ * and the caller must mmdrop() it, outside the RCU read side critical section.
+  */
+-static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+-					     struct vm_area_struct *vma)
++static struct vm_area_struct *__vma_start_read(struct mm_struct *mm,
++					       struct vm_area_struct *vma,
++					       struct mm_struct **drop_mm)
+ {
+ 	unsigned int vma_seq;
+ 	unsigned int mm_seq;
+@@ -232,6 +234,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	int oldcnt;
+ 
+ 	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu lock held");
++	*drop_mm = NULL;
+ 	/*
+ 	 * Check before locking. A race might cause false locked result.
+ 	 * We can use READ_ONCE() for the mm_lock_seq here, and don't need
+@@ -241,10 +244,8 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	 */
+ 	vma_seq = READ_ONCE(vma->vm_lock_seq);
+ 	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+-	if (vma_seqcount_is_write_locked(vma_seq, mm_seq)) {
+-		vma = NULL;
+-		goto err;
+-	}
++	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
++		return NULL;
+ 
+ 	/*
+ 	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+@@ -257,8 +258,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+ 							      VM_REFCNT_LIMIT))) {
+ 		/* return EAGAIN if vma got detached from under us */
+-		vma = oldcnt ? NULL : ERR_PTR(-EAGAIN);
+-		goto err;
++		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+ 	}
+ 
+ 	__vma_lockdep_acquire_read(vma);
+@@ -288,14 +288,9 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+ 	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+ 		vma_refcount_put(vma);
+-		vma = NULL;
+-		goto err;
++		return NULL;
+ 	}
+ 
+-	return vma;
+-err:
+-	rcu_read_unlock();
+-
+ 	return vma;
+ err_unstable:
+ 	/*
+@@ -305,16 +300,56 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	 * releasing vma->vm_refcnt.
+ 	 */
+ 	other_mm = vma->vm_mm; /* use a copy as vma can be freed after we drop vm_refcnt */
+-
+-	/* __mmdrop() is a heavy operation, do it after dropping RCU lock. */
+-	rcu_read_unlock();
+ 	mmgrab(other_mm);
+ 	vma_refcount_put(vma);
+-	mmdrop(other_mm);
++	/* __mmdrop() is a heavy operation, leave it to the caller. */
++	*drop_mm = other_mm;
+ 
+ 	return NULL;
+ }
+ 
++/*
++ * As __vma_start_read(), but upon error the RCU lock IS RELEASED. The caller
++ * must handle this correctly.
++ */
++static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
++					     struct vm_area_struct *vma)
++{
++	struct mm_struct *drop_mm;
++
++	vma = __vma_start_read(mm, vma, &drop_mm);
++	if (IS_ERR_OR_NULL(vma)) {
++		rcu_read_unlock();
++		if (drop_mm)
++			mmdrop(drop_mm);
++	}
++
++	return vma;
++}
++
++/**
++ * vma_start_read_rcu() - Read-lock a VMA found under RCU, staying under RCU.
++ * @mm: the mm_struct the VMA is expected to belong to
++ * @vma: the VMA, found under the RCU lock held by the caller
++ * @drop_mm: set to an mm the caller must mmdrop() after dropping its spinlocks
++ *           and leaving the RCU read side critical section, or NULL
++ *
++ * Unlike vma_start_read(), this does not leave the RCU read side critical
++ * section on failure, nor mmdrop() a recycled VMA's mm, so it may be called
++ * with a spinlock, e.g., a page table lock, held. Failures are not retried.
++ *
++ * Return: @vma read-locked, or NULL if it could not be locked or got detached.
++ * The caller must check that the VMA still covers the range it expects.
++ */
++struct vm_area_struct *vma_start_read_rcu(struct mm_struct *mm,
++					  struct vm_area_struct *vma,
++					  struct mm_struct **drop_mm)
++{
++	vma = __vma_start_read(mm, vma, drop_mm);
++
++	return IS_ERR(vma) ? NULL : vma;
++}
++
+ /*
+  * Lookup and lock a VMA under RCU protection. Returned VMA is guaranteed to be
+  * stable and not isolated. If the VMA is not found or is being modified the
 -- 
 2.34.1
 
