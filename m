@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 983DD606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC318606A684
 	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPSvJkOf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwTIL6sC
 Received: by kanga.kvack.org (Postfix)
-	id F281C6B0610; Tue,  1 Dec 2026 11:04:39 -0500 (EST)
+	id EB35B6B060F; Tue,  1 Dec 2026 11:04:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ED8796B0611; Tue,  1 Dec 2026 11:04:39 -0500 (EST)
+	id E8A6B6B0610; Tue,  1 Dec 2026 11:04:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D79406B0612; Tue,  1 Dec 2026 11:04:39 -0500 (EST)
+	id DC7836B0611; Tue,  1 Dec 2026 11:04:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AF6926B0610
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:04:39 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 270AD80F25
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:04:39 +0000 (UTC)
-X-FDA: 85495887078.06.E9450CD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 629CF120019
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:04:37 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RPSvJkOf;
+	by kanga.kvack.org (Postfix) with ESMTP id 65D266B060F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:04:38 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 6BA48A8ECD
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:04:36 +0000 (UTC)
+X-FDA: 85495886952.18.6003922
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id A4BF640016
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:04:34 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LwTIL6sC;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796141077;
-	b=35aO+5LxazCnM7ELGY6ef8AJPZI4PNoc3C49lQmE256OrTeXNHt7Fte0htukdkuxX41tls
-	+uySK8dWIYDVXq2ObmRmngDTT1Y0UqU4vqkF39jYzotuSICcBW8lxEkjdREsZ1qFktMuBY
-	WlqTKLJPDxADUm3MWOYbJHajKenJipU=
+	t=1796141074;
+	b=6UxcF7PC3CLiQDdpbM4wkr2hcuqHai9cuC0FBRZykTqEy4d/05CuO/849rkXnI6C3zVwsw
+	01gCzPAI0capldib4qYx3FyqDUKazWJ+irTdh5+58VfQRHPfBaKYEOOqNCHUHU8pojBL+r
+	Ypq1PHvQd60ZlM3a5/dGVGJ78Qo5dFs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796141077;
+	s=arc-20220608; t=1796141074;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=S4RMP67kPkZOvsAMQrNvIIrWMOHqnKrh8JbsdVYAFHE=;
-	b=kkBIo6X7hGGSAvqWRpZd37I8Wed6hHKg6X20rswGKKl9r6bKHzSY8f5v4kmWiNHzLVR17D
-	I1TWBiYiBj+hvMzdz/mGEMxUAPOCCCjNDvyvrTssZrxSoHOfB6wKWMddO5NpAFId3hPr86
-	3uoZETt6Myp4yKvKpFqckGoXoyNwOiM=
+	bh=gjjQfBvN84J4crQUBW4lsjpxgyO8CxmZj67N+Qo+0e8=;
+	b=d7jsUhEGbR9y86XJUdqG5EKLqA4/l0kknzCBw31BiWicFoEMq2sUKyhCzvOTNyd0AvPa/t
+	4R7FxeataODPnGsXNU7mKnNRABwb3xRx4kvEOoFWYqcmbxlWh7olvEHsktN+/LFV32OHhn
+	hXjw6mbcmQsjD3E6WS5Vhaz/h90Wvh8=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RPSvJkOf;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LwTIL6sC;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D885A60A5E;
-	Tue,  1 Dec 2026 16:04:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0611F00931;
+	by sea.source.kernel.org (Postfix) with ESMTP id 76405440CE;
 	Tue,  1 Dec 2026 16:04:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB61C1F00923;
+	Tue,  1 Dec 2026 16:04:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141076;
-	bh=S4RMP67kPkZOvsAMQrNvIIrWMOHqnKrh8JbsdVYAFHE=;
+	s=k20260515; t=1796141073;
+	bh=gjjQfBvN84J4crQUBW4lsjpxgyO8CxmZj67N+Qo+0e8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=RPSvJkOfumobNOWAGwlMc3Mdlbj/ERQLdtOAk6ZDFJLvPpkHaRmKcJlpgk5gq0Zzr
-	 uwzu3aiaUf0Pc/yiReIU2IVOxKFj4YiLGwpARsVPxY8ujE70DvHZ55/5DAMf3n9rtO
-	 BM/c4WsEWAHy+cEVID8IXYhh5929ly03nZP9HNaKsswEijiAk1Q7k+P0S9MvsrvGmQ
-	 Xfil3KkjWWPwkk9lNxsw3EHN0lztDPPb5n6X4kQVeCbea1rzvPqJJbvZegjWVvYkCK
-	 YiBIy2K/FFCAwZv/HcldfwTgjLQzLipBgZwJJOUI4o15RwSHiPOavRsQU367pgL8jQ
-	 TNcUTybWI/d9A==
+	b=LwTIL6sC2rymDgOhz9eIOCeq6SdT0UvHq667Uvauph3wV/pM7ZAAMOnudflE4v7p9
+	 ltvYyMHkk65w917+l5Ngo6CzO10zWp2MKsyQceMKmxlILcaIi5bRgvBY4RAsZI1Txx
+	 ADLYDxyriS9dm2y9hPTWrcIhjubht80sxzl9CNcpHSRdUzj6zLRFmnlVlNBw/h4KOG
+	 lI0MQavW1ocT+o3WIdN6vEJyLwO6IXiYFeLcE+SmwkTM9Od3za3kLGyrNDYzNvXxkZ
+	 dOvIA2fooxup0JwlhMscYu4uyNvGRGhv/H/nTgxqdqr+T0oQqRtRYVneVoWgsVWxI6
+	 uDYBPw1gc9pKw==
 From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Tue, 01 Dec 2026 16:04:19 +0000
-Subject: [PATCH 2/2] MAINTAINERS: add myself as reviewer for memcg
+Date: Tue, 01 Dec 2026 16:04:18 +0000
+Subject: [PATCH 1/2] MAINTAINERS: add myself as reviewer for the page
+ allocator
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-2-afaab853ab3a@kernel.org>
+Message-Id: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
 References: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
 In-Reply-To: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -81,18 +82,19 @@ Cc: Suren Baghdasaryan <surenb@google.com>,
  cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
  "Harry Yoo (Meta)" <harry@kernel.org>
 X-Mailer: b4 0.16.0
+X-Stat-Signature: ckqwhssbe6dynuqkjcu37raq7oo91qgg
+X-Rspamd-Queue-Id: A4BF640016
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 629CF120019
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: sips6tn9f47o5qgcbc8izbbzh1sfobxp
-X-HE-Tag: 1796141077-605665
-X-HE-Meta: U2FsdGVkX1/ShVPsB+SYa1mpARf0YOdf3X6XtoiQnDUJKUF6edFLxpR+lu+2wUx99bQO6cjIklDrMqGtjnx13qQwty1lkC7sMVQ/FZtXY8HVc1On7TXZ1H0qnXbnxYNSavyfx43hiq8PqZgLkb8Ugt59n56ffM8LGHgdWjr4N1zs3yPFCfxgJSW0l44+CLRYiyoGz/q77+hBk3LdSbwrmKSUg8W1MhFd3r20/s++nHA3zKmNhSqielz7tDGiV0tPwk4mP5vWORbiKuAymIJPeZEZ5cRReRTDCb0wxPuqq4MBD8W3OI1s2mPKvGVJk6acpW+QX8Qgs9tE8vJU39lElK2GwNY8xsjbYTm1jW7QOPUIMu3ltyCbzSXfa89C/FLRYwDu49wbnh6aM3uzjUma47gJDX1fcBqX9QN3RYCPaqB4JSWuJGK7f1lGWubO4IadAN/s6SkIZFTsE7bTmh4e/f+ymgayM1kL3wj6jGmcF/ZxW6y/NVY3KVJ0Fg+BZjhc20evFkdkORQmJoOUZilt0Nkm7w8L7/It7o0z+spkJPVAEaE9s70GnN6zFkDEW/ZEwbKmIk1JQxwJXNFu8ymv5hqrKnVf1NbMPCR5bmwjNJ7BE2w7QXsa30A+lrzekCxBAZmGgos59Gu3p94IXgIk9Ke0Wtak0KKgtQKQwb6SqweYAxEj5cYGhFAi/6j0AQmIxClP+rRox/4FZVMSDgsUBjw/JnmJ4xGfHqyGymOup0vjqa3giMg5Jj73bLNcCPqihdvtye0cL9FN9jibvkmj+JRrJSQRDk3IRaneH/DblUl955a48E4EQ4cmprdEKaxL49B+rxM/Ym+OhxmNef1JmzfeepcFdliiDSA6bHZGefh96erHhMEboeJtPcNaYj4eM/f2nD2L5vyspQ4EttqvMBCwKSoaQZKcq1kArFSN2jPwxgRySo7mxeglem+7fq35aQvfGNgJzrVaspWhqnM
- rM4eroiX
- ms9qV6g2AHzYqt0nvWNx6NJvH41kEFmBFKHD6WzxdSA4HKTfX4mAZYg5KkeBr7x2NT1LqJvHe374ZeVeiY66jVGZQtO1xXOxwtVOBWIA4gaK15JMu5YFM47SgrfCRYoKYvrtaPJPwQuz7+K22eyzH1xkgNs3+0Kwisd16UmjMQIpw6m6KnEFF0OF4lyWxmHgj5XSem1sb6VQt84DhzVXk/UXBmacA5XcDLHcv65WcFmXa7/bo1Ku3neVStdl3mlhy4OVA6J1qGdJhMv9kRnVdCdfn5O95I3rFHZ//HtmlArKlnPDNwQs0QCXW9YoD3bifNHA4FAtda8gYSUbdc7p6c3rI9fUTUCn0PcAFJvFYTd53GMeGoOzE7uDyeKGXqI+/+PvFGbqVoEYCQmYMjXok7+FERf89AHDi1FcHNHmeJqxZOgaH/qSRKDXbso8Tmv1TcKsRRGwLVrYSnKKby45bFVu2oYmx3B3PtM1Hm60peX7fFcYbcpUyacKoOEfmBUUIYQMUFRN2WEB4Qd50saUfbgZ1Tg==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796141074-842964
+X-HE-Meta: U2FsdGVkX1+ccH31J2k+rR8h04yRIJQOwiKPobTOyY8Q+m+Xxb+ec/EDl03oSws94qrDn9ARbO4GrMY/WY9wfxBUmOhkmrIgm1ZxmQmkj3Cnf08mG5gWLz710+AR3r3NHYyTzlCNPgq3S9KVZFizvXZj9Nnz8XUBZUie8Fn3DUj9XLOGD3D0PRpn5Bh/07ahUPpLnD1P0onRXE15CmFpwWTMSQMvS2HMorrEHuwGQmzhOAR6ZZEcreXLrB36ZmqjX/3L+oC4uuBIwrJgSlPTNmASEAevMgD6b/T/e9DEgouOYhsfyaXg/qhYSTutR8lt3Xg9pQUsu4Q3y8cc/hngrRqtKx9EzIVEMESqzULK6R3IAm6+Lbowll/5tVmmxX0ANBVGAv7/xOUmu+3lVxj2ZwdeiU9jn4dLxapZdJQ32UDvbdJypgSnwHyP3I/Zq3TgkRGearnNZR/JXL1i/C+KQ/QEQMchluYD/cqG78QZZphahOOemgGfB7N00351Z9PqvrOmPWbzlNlVv28oem92qxrVwOVbbpxxd5i/MX0Oib0wnKMCA8h9nSIh8pSsPpplW5z20+RRDautjLCV+zAATi7Sqm5/6iRlEQLaUtO7EQazOhgw7CAeCxZQps0htXc2qNCcu9kpqbzXa0OsJp13GFxvAkNnskIwzD3fxZr/f6BbMJ78etWJewo2VbZE9ZZYROVTYTtsytcHvazdS2OX1Ir05J15LzKPWQvaBvULQXUOXRI84rrnaIRFXCeTT9JSuHe1zL1uJYT4ZhYfljOlDruF7loqQaaDmdRWkE+aUtd8oOcSZBLsht4EIe0iWync99796sOSOXhTrJuWPGUFNW23TuJeFPH0JjJIpmKXBYhhyOUqgzUvtY950o2z4Qj7zcykUq9Nl4qb9x4d3Yi5+2Pa1mjyr/NqWhnhT1vf3TmWEuyp7XZwwYeQR9YpQBnSUI7rY/wyGHvYq5uVule
+ FlAU0C2Y
+ 4msbL8RnsigrRIfsAdXm3MKN8Jw/OAgBdll9NjaH4gE9MHqZUKT3rH4jKXWrQ+m5AFK7ZuyOsmcnmTAQO1aXW9y2+/ULxWZ7b9nve1lgy4nOAAqeVaOagEDkXBazKhzhNWHL8FQhhYq+t+a+DIqdJvqUbTLi2WoUOaDDzUnSfvFUIQL9g8fwG22W0sYLpQNUbWe3BBp9ntfAp0eKm29NyDd3ucVRjBqdGBpXRy+aY0yvPFmY5Ul+fgc/G4UTzXhAvd5FmFERbPyonOOsQiPAz5xdbQcyq1h2CYcXWP71pIO8cH5WtKFrrFrexLjzZVrr/nGmbT7CpgRyhyonf5twvvN+ILQQVfgRa2t/ngSn92AfuFRvj1hTgUTRm7UdRz+ZrerSxCDs+9heO/bWfnv8/8Id4MOMGJ+43p1dk+O7H0+eAorqtImjt9rgj8e/PvTwdcn4ktYCeo9tS5jxFxYj0bRiICXH7KDT6a5Lhz4goufYnVbzRAf6GJmEXULq05z7krH78qLuBmNRpgBVaEb2JMVxmdKwL516ecZWHnkeJ9QG7rw6eBrkHhglS5dqaz58o1JPCqNRWs4hLOwnvJonXtShy94brSxbXqKRgt90iqAK7V69mrZ3g0HUzkURKBXRs+MUe
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,17 +109,17 @@ Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
  1 file changed, 1 insertion(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 4eb8aebad2ce..1607165b4c23 100644
+index 895c33a99acb..4eb8aebad2ce 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -6866,6 +6866,7 @@ M:	Michal Hocko <mhocko@kernel.org>
- M:	Roman Gushchin <roman.gushchin@linux.dev>
- M:	Shakeel Butt <shakeel.butt@linux.dev>
- R:	Muchun Song <muchun.song@linux.dev>
+@@ -17767,6 +17767,7 @@ R:	Suren Baghdasaryan <surenb@google.com>
+ R:	Michal Hocko <mhocko@suse.com>
+ R:	Brendan Jackman <brendan.jackman@linux.dev>
+ R:	Zi Yan <ziy@nvidia.com>
 +R:	Harry Yoo <harry@kernel.org>
- L:	cgroups@vger.kernel.org
  L:	linux-mm@kvack.org
  S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/page_alloc.git page_alloc/for-next
 
 -- 
 2.54.0
