@@ -1,147 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27AB9606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 01:17:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2497606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 01:24:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RDhfKnTy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdsYiW0L
 Received: by kanga.kvack.org (Postfix)
-	id 4DC936B05B2; Mon, 30 Nov 2026 20:17:20 -0500 (EST)
+	id 9CD726B05B4; Mon, 30 Nov 2026 20:24:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4B4316B05B3; Mon, 30 Nov 2026 20:17:20 -0500 (EST)
+	id 957E96B05B5; Mon, 30 Nov 2026 20:24:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C9926B05B4; Mon, 30 Nov 2026 20:17:20 -0500 (EST)
+	id 845946B05B6; Mon, 30 Nov 2026 20:24:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 158D26B05B2
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:17:20 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 99B4D160CD4
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:17:19 +0000 (UTC)
-X-FDA: 85493650998.29.30913AD
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 9D36E40012
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:17:17 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=RDhfKnTy;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf27.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.72 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796087837;
-	b=dz8b3i1SFy/hcnSDa0Uhe3C2YtnlAcpMCQkeLOu0KHfbPLnzIlFgdV5XZ5ZkQ9adTk1YdB
-	cavplpe87LJzmGpm389Ssyr/wZg+jLARuYh6pWZdquwVrNQ7NMzr9KUcCRU6ohQut/mBPi
-	JdZQnCbVFbKyo+PyVlJvvtgjrEZoChY=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796087837;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 5F5C16B05B4
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 20:24:07 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 566ECC0CA5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:24:05 +0000 (UTC)
+X-FDA: 85493668050.30.2E44ECB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id B2774C0007
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 01:24:03 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SdsYiW0L;
+	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796088243;
+	b=EhgsEIBaH85w+bnxsBvicDF+wZojrlja//iRKzsAFLnCTvCoRMsgHu5mBeaFL83+B5Hgfr
+	4/LKRsu8qkQozNCUFSaVGtGkHdMay4VKYtaTvEFmD5Ebi9Kl8rBfc1rj8w/LtxdY322kv9
+	1BpTRkKhndZcMk60vzTpZtBG421kuiM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796088243;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-	b=AN2EIB+Jh5Dvf2VXAkHR97AcjW//WODaPguC/bVIX5qtLURareOiji0gwfsLQawdTvibXm
-	CFzXMtH85J0eNrmwCiSaCadFWAFiBFX8xoaWKxp8cQRrG6oH3rpGS6kqccw+RfF4Q+bD18
-	GVgXAAAMS9a4fqNzO3EucJXFtT4YD1Y=
-ARC-Authentication-Results: i=2;
-	imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=RDhfKnTy;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf27.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.72 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so7630368fac.0
-        for <linux-mm@kvack.org>; Mon, 30 Nov 2026 17:17:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796087836; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Yg+PKLciumtTnw1pb3gXNN/nDY9a9YZdesFmUQUKCCQyhXJK9xFI70EyZK+mzA9HuD
-         edWjq92PveFGWEMNS8ll3ltmZBtJ6VtY1V5AAyFVH3x8CPIcDKLa5oHdGGHs132bhApZ
-         thA7jM4CGH0XayLr9znT1XH20qrOOLJbDlmq/RG643K3d6YbZGJUE7z/i9DIyarFFq/0
-         0U27zhQKf7j+yPhE498Ca30Y/m/5RDMQyePp5/ObvLBEFLq9I3yryKQK5jZs0eqjVZ1y
-         6YO2LsAZ848GQIMfdb5c9IFOKJ/Lfx9Jhuc+fiWFlpaX8T8Bt6fjh7yBe+Nopio0gONQ
-         CH+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-        fh=l5pzdII4Zm7C3TVr+PNrfqyK+KMYP5/8oMTwo5uUKf8=;
-        b=BYU1KtNVLdDWxStJHErplcbzQTHvJ+APtcwI67N/vSLst/0qOjI9zTOPJt7Qnk95iU
-         1OCtEFvJ4TW01iufbR9F7L/chWOGeSNLM77+PDq8Pqrhz6+hANeeAX5PrIh7CwrRqx/S
-         NBIbvbcnnGoaVhbxdnqm8pMfFUy0qeydrTZQtuGnw1MIGcy5xsaom/19Zm58fyjbubVH
-         DLRDhv2E3BvpvbixJzIJrt/fYori7qGcfVd5cdhMpBLH8sd3KeqAok5CJFVA7I3IXtxx
-         ywobKxVZdS+Vp5dLWjd/JSS8kBqSk+8e0XN48UFpKmHXj6Azp1Rx02sHZDbpLvvZm3Wo
-         zbpQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796087836; x=1796692636; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-        b=RDhfKnTyGEmvg9PeVscWvJG6flIbURW81ZcTOiw9j/0sUmOSeiOA+V8Kze+93+K2Vw
-         WEceHUwtbUSeEoDwpGMVK+VJPWTr7WIcYBvejjo86yJAPR8BTClz3MJ/p1BOsKJnNj8N
-         nAVs31CWAAUNmnmyCFp1LI32dF67QlebDLw63TL7Bs8tM7jQyulmedNSHumY9OfY2Hii
-         +cbXd9hFXiVhZaQJ4Vjgir78PuGhbXika1SfT9Lc26uHmaf6NBOFNjoU1WnK82a4WrGS
-         nOwsOYw2O2F2JQh4aMX1IludTgf8WJ7walw4+yIdO/+n+5KU9aFXEGd3dqKmBeZou6Dr
-         6X/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796087836; x=1796692636;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-        b=eGyjSq74PQF4prhmfR4ovlsVwP/qXplLC7DJBOMMTaeFOjxy6xICb7pdSVPASBlx72
-         lOnlj1AjHkwd8j+ogF9F85Zp5624JlfjaLg9qgy625JNboF+USZ2qhGeUPRFlJHGjCxi
-         FSDEet5/VWTdVzXNbKsgxss0cpzETn66CslJSfYLaGfb2exZi94jEhuwOklad/ODiESx
-         W/F2CiDMdpXn2QWWKYN9ZBakG3fIRcKbbS09k/GjYVex+Do2e6mh7LGWleo4+UaFHb3V
-         oV3yhBIwiU6/U2LZPSfBHpW4TyuRTzaolpb4eUKuWu9zTDiw6CNv94rzK2rrJMUX+dqf
-         y5qw==
-X-Forwarded-Encrypted: i=1; AL+hErH9jO3RSgUYAStdo3TnUjYti7Jh/gn9y0i0akrHiC0ngLgTNfkBaf4wh/FROD4KhgTxRnCr49Gf6A==@kvack.org
-X-Gm-Message-State: APuU4Z8Du5R3JFR9c7ak2ahxLsdJGyTcF7FOoDcZAMFvOD0y+1Z/GG1F
-	YLZDd05pfp75+OAUbIhFQKPVm5HKytYxcD1csA4beo9HDi8azdJ2s/um/j2fQ8AqDcZFgG3IRYe
-	Q33HZoOtu+PHi3zG1/PNn3EF/vBh+Q0M=
-X-Gm-Gg: AZFdTZfTfI3hESQzpTnnIADqO6c+p/peDmB5H49J6mnUs11RJ8zJtnBSekHh/zbpqlq
-	UBBtoM5tevXMmxiDbZyhY6k3RWJaMHYBqQ1E9wx2zrX+5gxdbPkHi1rHaWWqVSo8Frb0omFmKBw
-	kUDl9F3kyOe7hGCHr857Q1Q2StzvCLhr5rcUrJPqTr3qf0bAi3WMfMCV9ovVrPWVVqryHTqW3Xd
-	KmODqBJAtjY2klYlhEygvNCc2Hv1Dwd79fgKrzyiUW7weRZoLUczVIt5nl6etZupBafSqHWlqfI
-	GV60T3PYrA4f8K0WtlyvuJ+sFvZbqqBDDDI9+sYbHv+QhiQyoFDyYIPQvUXSiGem5ey8vQTPr0X
-	5bbwGDN1uP37zUhaRPm3jv0Ov8zQLhdfQPL1UdBmAD/p8LiiQjBBfzMHHO17zpfa9HadcubOHUM
-	sFr+toe/r5HwBCf75bSRBzxa61VvgVJoPmyitDEFzS3hOx3/nE
-X-Received: by 2002:a05:6808:1a1f:b0:4d6:93c3:3e8e with SMTP id
- 5614622812f47-57a0d2e7173mr32435081b6e.65.1796087836414; Mon, 30 Nov 2026
- 17:17:16 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 30 Nov 2026 20:17:13 -0500
-In-Reply-To: <aw4XeQOYZ-7iz2uG@os-N5J97HY9XQ.tail2dda0.ts.net>
-References: <20261126-hugetlb-resv-drgn-v1-1-345a6ee7c08c@gmail.com>
- <FDAF27F6-A5D1-4911-BB86-6645272E2BD3@linux.dev> <179578806997.38.3754686117717776990.b4-reply@b4>
- <43b57ca6-cffe-4fc8-9622-c3e3645d2976@kernel.org> <CANOyQmF=a=iPi65witUpcEtSMtVQ4g-0g5NeS2aa755c4gKC3A@mail.gmail.com>
- <aw4XeQOYZ-7iz2uG@os-N5J97HY9XQ.tail2dda0.ts.net>
+	bh=1KMhXL2/woYZ+712uXKqJwFvjJ8XEAnlvjWRoENbHAg=;
+	b=xaE/TkRZtTtIJjZfKfbdxfFLi8NdHIYidELXayQm8gLwDA+bebq5XgPaX2TkfDY++XNGyc
+	K4bfc60+Z5TnmPt7tvXdRV4jGJFThUY+3ypaUs9JRFUiGR70f4FDZbclMeNKiGB++eSBht
+	0MNg2M1sYwZoXciWWKhzXjnMaJ4qYQ0=
+ARC-Authentication-Results: i=1;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SdsYiW0L;
+	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 836B443C20;
+	Tue,  1 Dec 2026 01:24:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE011F000C1;
+	Tue,  1 Dec 2026 01:24:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796088242;
+	bh=1KMhXL2/woYZ+712uXKqJwFvjJ8XEAnlvjWRoENbHAg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SdsYiW0LD6DWwWTKJByZSKaChTv6qNqEXmJUaYyxEGgh0t3hgEunj2gRBDiB4C82o
+	 pf4h7ZGm8qbptJTKpV1vC6j+O90d9QUGplu8yO97VDf4aj05w/XlZejdaT+W9a9O6A
+	 zr/9czc0sTdffWVIR7t5VbxC0MZk5xmPJD/5wDQIf623LhH5//jCPYzFN5L9PTmSoP
+	 R3ARMs2hnJCRWZ2r+Wat9jzXQC7+526PygwPu2/7HgsJybBULwF8XSdQEJLObPyWjs
+	 HQpFOB/n4jK60lTHnmMluwnskKkP1JRXH1aHF2cCcZOX+9IAGqufvUkFuYZl82NxAY
+	 cHmNWi4nMtP3Q==
+From: SJ Park <sj@kernel.org>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC] mm/damon/core: preserve region age differences during merging
+Date: Mon, 30 Nov 2026 17:23:44 -0800
+Message-ID: <20261201012345.120305-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CANOyQmFV+1XDcQhkXuSynXbmqUcnrBNvtRxheVLA_g=nXwUU+g@mail.gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 30 Nov 2026 20:17:13 -0500
-X-Gm-Features: Aa3M54qGpN_sBHfIL4BSKOUj-Wc9DN-dVZpbUIGHOh-UTriIxULEEfVIkIiNHh8
-Message-ID: <CANOyQmEAe945TGN5rNJ_tFdgF-23bx2384_mkuk_vPKp6HNxBA@mail.gmail.com>
-Subject: Re: [PATCH] tools/mm: add a drgn script to show HugeTLB reservations
-To: osandov@osandov.com
-Cc: vbabka@kernel.org, muchun.song@linux.dev, ackerleytng@google.com, 
-	akpm@linux-foundation.org, david@kernel.org, enderaoelyther@gmail.com, 
-	joshua.hahnjy@gmail.com, kmehltretter@gmail.com, liam@infradead.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, mhocko@suse.com, 
-	osalvador@suse.de, rppt@kernel.org, usama.arif@linux.dev, 
-	zhoujinmeng@bytedance.com, ye.liu@linux.dev, linux-debuggers@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: jwhkqeumdifjkqije449owwx4uskdyfy
-X-Rspamd-Queue-Id: 9D36E40012
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: B2774C0007
+X-Stat-Signature: 8dcpdgyerjgxn4a96wpasj3zt7fdersf
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796087837-297357
-X-HE-Meta: U2FsdGVkX19QX5nJXMiwqCtOCzgXCaKLDPzuOfMSzwSyAbkMPvnJLthBrafT+axhQHZ3tPrrdeE6yR8QNf+uMNUI6v1fICke7JMPEji7jYu35EzXd/dkZ+xLZ1GJ3Y3kj3wy2jMjjMn0ldtwoF5n8WNv6bHaaAr0Z+BpcRPd7oNdZzJe2v1p/t5Ows/dfEsx0+fVnRTJ3RISZR6IecsO5CjE/32ZdaADONulPUR97rBvyuxCmHu3q+34TUj2cAWnuindfFqotB4bGbIgEdwnf1D4zoLNYJtvVf6yQDNKPqmjKU+mWCD+lQGZKo6aNWFhUcXKIMVzaYUzkNFIcp7avEHIFdBDKVoWOMOtaL9p3HaBRwjCGrSjxyyrst3OGKy4axVWcxIDEEmBl9L1YwzBoyo0tIpoIhELSueeULYdDt7E4LOTC3GSRB0wnEQ06l49bbhxcDzaxA4Kt4hjfxdnfuwyiVC/VmDktXb7UKixfKTctJUza96PnztPTV3gcf+6QAvD6+2JSMQfwOn2GQlynljBgpTRB9XnhCH+NWUztJ4sX6dqW6eWDtO2NPwHWfamcOuaqoRSOFusEcCPvkQFewLiS4hgdgXYvihEEDL6gH1EIegHGTAuTd0IRSXx4bFoYL08qnhxZyEz0bscT0mGSUcJBP3bzDY7IamIuYo4b5anLjxytyPEga/VAP90wsiKVZ0EKmd+y9obdlzwkKXGO9oQUdkasO2NOGQGRWI2UAasfYEMzRgrW4DH4iy8HvARD3LRtsgnh6v07eXYppSdSf1+rnl7uNG0vMeF7vXBA2LIRmJT2SqJFCR+4n3FLZsd8KekMD2gV3jc+k3ISmT48T45tKNS4Sh4us1JyMGAUfQh7NeYj9t9eZXGcGtQqB2tu79mfLgGhDo0Q6qkUTxrE0zNO3NmRUvr8ZS2jBDrDzgCkFL2fXqfaHumFT3qzRSSjd8t6YgAxOSUOhIVzQb
- mJqx3xw9
- awKCYnbmjU97xXCeMHlg6I37CeCmsK1tPZ+hF0u1DYD/hW9V6AabcnPWQwYTawtU3AMphfh5Ltm+NM9y89tqilSef+IVGMsszIFZL4bVRUhPTMyyCpA6Xg9iObfnXULio0rkQQLUkJ4JaHmRc66R7sJV7WVQA9Efw0gV9N1h28xug/ghcCyprHs3bThwCehNbn3kmiBiu7Blmrc7/2qtCascJEwtdQ5+k9F6vRtRG5zDI5I8POFQLh5hhSzVT9zKyrRsIFNbfwMjlza1Ogi+3jOxMrlKIav9yBjT3K64qzo6Vnfu8NbBOT1l7w4/3rvwh413pKgSLuU20ca+f5L74ua/bPgbomWIfLu2KMHT88F6YkaUJimqkjoIACYzfOTemQLKJqCXJqay+iWy29nCXseLrm+h0uE8dQaECkXhZAYs3AGZQWA4sHYiHmsqjOI89EwHZaVM8cm+0j1nZIuXmW2gvhQlaADtIO8p6dReK0LNJAWustJfhGLb9hbiiBAWL2PMeBiIReJVyzShKy91XEJBjH/TQad+/jUrBYU/tcOMn0AlbpMyhhftBM62mp9VpWuZ9U2nLs3WmjvXjrmqqO7R/TLxLTVKpVLAeJT8qmyoXQL/IkoT0B8IcAu7frx9it10wRiAiFezYPqQDg50o+RuhQtOvC4YuV3Q7pOEn+cxvQtwn5i/pAm2id59JjXEoVCf8fG5eDS+uZtG5eKh6nAXAjf8j0MXqVV6IVFTbPS+wox3tFBISHHAP6veOFrCNSA52dG/e3IdAvfaL24a3FfjHwoYfcE9ydZq61C2ScoHrrBfq6vmc6Pn4KfS8/kpQXF87MWpL3nrj1p8=
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796088243-250678
+X-HE-Meta: U2FsdGVkX18pDldzDwRDiTxNxOEP5O3BxYl9soO18+pqV1oU5F4gSpH0Rpu0+9/KxAEV4jbFWhE8pp3VLCa2tbPhi3TFl5bpsmMCV97bZqGD4vpGRqpxHRbTkfc8jKlaBT2/8Myv4sdV8+K8tLHzOrQISi6/N0YyNrP+L+q2En+KQxVO1/a4epflQlloZ1jyrwQHbgpQb7mu+Y1+uamZ5dOeYsYEJclEeBo1Idv79/ntnOgwLxBgaW5jUsfbyhbZ42XfYKUZHQMDpz4BHYL88iSuNKLOf3XwMwAIvJiTjv3l6hZuG+vbVkRA6tzlH+17klkvCUORXnGl2RQrbNmhWwmvWUiI7Jw4mEC5F/1hq03DgPKM6ahZEtNGTJXKXF/PKRA6js+XrlsbMmpFDJ2H/ESRM+aI+jf1Nfs+hcXC1QvJclJsJvIcoW/OUw71DQf+mLSXVk/NdZJjda7WVvHxl/lXxiT8aEnbLXhKcuYwT10mT0VAOb/iZD1/anfyGAdXKIveQIvv1PZhpqtmtdQrkCF2aFPZDuwCKKXbvfTCjARuy8+dXBeeqW8pjazrWbZqPHnoUWrFs8yN9XmymDEwV/Z09aRGNgXz32Z84LNt4yeGK0LzVIwmOvEuFTzCM0OERTDk+zmsSeZgcaLAGdtUI1zHsDX8B7H6OkTIBpeWyZTjM8NoiWBkQInGcyor44OdeuPtg3HaLb00zDB2VyxmBr5hGLrpCFeo5xsGJZ1JzZkM5fpvBoYaeQrMPt8HJSogUbW54vZ2c2Gsz6jF/Vu4DEh3mrbmBvC9ch704KJlpMnI5NYwqQqFuarNgo/7U03s87SJrbr0lhGoYSYHXX4UHU8LhRhN1ULOem+iSlPgpDTuJlTVDvKUtDMTQUhybVDJgcB6ZWpm28OcomxJZSoeT23O5l3ZLg0Y2bjL/Wo8ZYqqe4vgJiflccLv+Ea0HHOcfRXcncHTgVZuIL3G5Oo
+ PknX/erI
+ jZfGgwDpjGnJJ+WcSk4JFi+OOP0v5NfdkvWn4nxVj68z+RPk03KaM5qaVcG8z/LukfMZGsKhlu6YAKD+0sssxd37PCKF8o5ykdH3EBPsV9zN/H10Ey9VSTfQOTb/8VMa/kJqnj5vkcjz+of+XNc3Sn5cbzJdGVdn2YIBxaiWyD7spt1gaqtVNuLIj5cw+QacLUImcgHIVO6Y2Vw1dsRHTUaKP7PLnb1/gtYXnLwkpecSeBlkPjia+lnayJa0q3N9AlsnQOmtks9Q6ud5FXfUgMV3q3norXEP+Z2I8j7l1vitPOoTCQEgK38m6Rup2PLPwUJmfzWVVhxjVvFyKmCgWWTl41GYR8VSeBLyjwPV21JZdKrLDHYhYi3xSCxhMANoD1EKjxuLcxGZZ5Gma3jct2nvOP/RURv+E3rrNupgDoGE9mL0VX3ZxGwrFi0T28x9bUALCPbWEkwDrFakpbgdrewxPYUfhvekBCwuH
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,88 +96,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Omar,
+On Tue, 1 Dec 2026 04:41:01 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
 
-> To be fair, just about everything in drgn is closely tied to subsystem
-> internals, so I don't think that has much weight on where a script
-> should go, and that wasn't my point in
-> https://lore.kernel.org/r/aACaf4_molKromnT@telecaster.
+> Hi SJ,
+> Thanks for your reply
+> 
+> On Tue, Dec 1, 2026 at 2:53 AM SJ Park <sj@kernel.org> wrote:
+> >
+> > On Mon, 30 Nov 2026 23:25:42 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
+[...]
+> > > So I then tried lower limits.
+> >
+> > What is the lower limits?  Lower minimum age?
+> It's the maximum number of regions.  The minimum age stayed at 120 seconds.
+> > I'm not sure from where "300" regions came out.
+> 
+> I tried a few limits in this particular setup, and 300 seemed to strike
+> a good balance here.
 
-I agree with you on this.
+Thank you for clarifying.
 
-> 1. How reusable is it?
-> a. Very generic -> drgn helper
-> b. Specific but generally useful -> drgn tool or contrib directory
-> c. Very specific to a handful of developers of a specific subsystem
-> -> kernel tree
+[...]
+> > To me, unfortunately, this looks like adding too much complecity for unclear
+> > benefit.
+> 
+> Thanks for your advice SJ :)
+> Your opinions are helpful. Looks like blocking merges based on age isn't a
+> good approach after all, and tuning doesn't seem to help much either...
+> Maybe I'll try something else then.
 
-Yep, that's also why I submitted this to tools/mm/ in the first place.
-The tool seems fairly specialized, at least in its current form.
+Thank you for kindly accepting my concern, and keeping working on DAMON
+improvements!
 
-> 2. Who will test and maintain it for kernel changes?
-> a. Kernel developer -> kernel tree
-> b. Author will support all kernel versions and write unit tests ->
-> drgn can take it and maintain it from there
-> c. Nobody -> either drgn contrib directory or kernel tree, doesn't
-> really matter. The former is usually easier
-
-Personally, I'd be happy to maintain the script for mainline and major
-kernel releases. I'm also willing to write unit tests, though that
-might take a back seat when things get busy on my end.
-
-Thanks for your perspective, Omar! These guidelines look quite
-reasonable to me, and I'd be interested in hearing what others
-think :)
 
 Thanks,
-Aveline Noir
+SJ
 
-On Mon, 30 Nov 2026 16:40:25 -0800, Omar Sandoval <osandov@osandov.com> wrote:
-> On Fri, Nov 27, 2026 at 08:14:19PM -0800, Aveline Noir wrote:
-> > Hi Vlastimil,
-> >
-> > > and automatically detecting which scheme applies (not from version, but from
-> > > what fields exist or not in the relevant structs, etc). Like e.g. the crash
-> > > tool does.
-> >
-> > LGTM! I'll work on that :)
-> >
-> > > IMHO it's better if the support is part of drgn itself and can be adjusted
-> > > with kernel changes while still supporting older kernels at the same time,
-> > > [...]
-> > > the user, who doesn't need to fish for the right kernel version's scripts.
-> > > Which may anyway become out of sync because nobody notices, and are only
-> > > fixed in a later version.
-> >
-> > Regarding placement, this ties into the discussion you, Omar, and Ye had
-> > back in July:
-> >
-> > https://lore.kernel.org/all/20260715-b4-objext_split-v1-0-9a49c4ccf4c3@kernel.org/T/
-> >
-> > For tools closely tied to subsystem internals and accounting logic, I
-> > think there is still value in keeping them in-tree alongside the kernel
-> > implementation, as it can make tracking relevant changes and maintaining
-> > the tools easier.
->
-> To be fair, just about everything in drgn is closely tied to subsystem
-> internals, so I don't think that has much weight on where a script
-> should go, and that wasn't my point in
-> https://lore.kernel.org/r/aACaf4_molKromnT@telecaster.
->
-> To phrase my preferred guidelines from that message differently:
->
-> 1. How reusable is it?
-> a. Very generic -> drgn helper
-> b. Specific but generally useful -> drgn tool or contrib directory
-> c. Very specific to a handful of developers of a specific subsystem
-> -> kernel tree
-> 2. Who will test and maintain it for kernel changes?
-> a. Kernel developer -> kernel tree
-> b. Author will support all kernel versions and write unit tests ->
-> drgn can take it and maintain it from there
-> c. Nobody -> either drgn contrib directory or kernel tree, doesn't
-> really matter. The former is usually easier
->
-> Thanks,
-> Omar
+[...]
 
