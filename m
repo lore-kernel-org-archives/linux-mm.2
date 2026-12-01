@@ -1,94 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96873606A336
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:36:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76421606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:37:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X17yszah
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBpP2/0N
 Received: by kanga.kvack.org (Postfix)
-	id 9BF276B05B2; Tue,  1 Dec 2026 04:36:27 -0500 (EST)
+	id 99A056B05B4; Tue,  1 Dec 2026 04:37:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 996076B05B3; Tue,  1 Dec 2026 04:36:27 -0500 (EST)
+	id 9722F6B05B5; Tue,  1 Dec 2026 04:37:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 884DB6B05B4; Tue,  1 Dec 2026 04:36:27 -0500 (EST)
+	id 887626B05B6; Tue,  1 Dec 2026 04:37:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5D3C86B05B2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:36:27 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2DD1B1A0C91
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:36:26 +0000 (UTC)
-X-FDA: 85494908772.04.C71ECA0
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5F6036B05B4
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:37:24 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D27E9140DB7
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:37:23 +0000 (UTC)
+X-FDA: 85494911166.05.97608F5
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 71B4016000E
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:36:24 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X17yszah;
-	spf=pass (imf08.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf07.hostedemail.com (Postfix) with ESMTP id 1BBF14000C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:37:21 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BBpP2/0N";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796117784;
-	b=lC3WmB2OoYVpnYkL8VC8Q+I0sRJCC7j0Q8Bv6QzpU5bXX2DWCPO6raPRPqKiLGKJQ0JYiN
-	MvpEov/PYX4VJHPJ3IxQ2Q2bEFBQP4MOjYRcjIHI51tcdEri5jtx7WNYSrDTQqABll9qGt
-	HdAVtRNcPgPQrES1KkkjnGp3hEEMB3M=
+	t=1796117842;
+	b=Vd9tiRyZOvSpYjhJLK64xvb8BsCpoUd1+OTQbtPy4u71j25MF98SME60ayvMPk/RZh+JCn
+	rZXNkDXOgOLbVSFvpdjBQuY+dePdP84pFt+aPwyzIGHrefLRrNLvOHm19X5naChcvu//4K
+	uDTCP7XLruLZt8146c7REeIs2oec8P8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796117784;
+	s=arc-20220608; t=1796117842;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nZoPgix9BoEUW2sVUOKf9Kun3DudI1Wp3XErclgp3NY=;
-	b=0/og2Txr+oFyJJ1damDm/1RwCaah/0sWb5jhMAe1pyd2A78/lZ+aNxGkC1AMS/N/2E43YI
-	y975aPvo+4FTGdFBnedXOJvDUjqzu+l0VuxX73qpAosdeMTeHiTRCIkfGhU4oxMO5m57Jv
-	1+9E0EsEM1f4jknlgG1YZ39GL7kCnC0=
+	bh=I2SYVqF6R5cBbd8JKjJZGG3Nrb3BDYDXQF2kv8gVnF8=;
+	b=F2ID2ScypFNp5anOU1VCG06YAAFPfgK1BGNkGn1rIAMu/u2E9OI0cOjj1P98URL06TSYk+
+	T3eY8/n8Oorq74/elyCDTiEOukoxhGqG4j1Zl//JmA852cKyJ6jaCsvvwS6YldSnMZeNxT
+	zKC5oe2HFRTeRB3PNKd5VooJGruPPfU=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X17yszah;
-	spf=pass (imf08.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BBpP2/0N";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E747962138;
-	Tue,  1 Dec 2026 09:36:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7281F00893;
-	Tue,  1 Dec 2026 09:36:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A88C862138;
+	Tue,  1 Dec 2026 09:37:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB511F00893;
+	Tue,  1 Dec 2026 09:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117783;
-	bh=nZoPgix9BoEUW2sVUOKf9Kun3DudI1Wp3XErclgp3NY=;
+	s=k20260515; t=1796117841;
+	bh=I2SYVqF6R5cBbd8JKjJZGG3Nrb3BDYDXQF2kv8gVnF8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=X17yszah+jbbgB3iFyvF7mWDeK3d80SXLafNu7VYBjldGKKG7D/z6d2svSudxm7DF
-	 oOSmE4KWmmGaxyB5anXCER5nud0+o58LogOk7m60gY6RDu0TnFklnnWIC/h2TnFnMM
-	 yxujkmjKl/O2vbUMN/wR7bERWwnMF2+mU8BCwxOCeaEzMCPDriZUrdx2Vas/52TWfW
-	 adtEMRvounLmRKUCQTfmhTTLJxugduiG4G9B0lG/cRQL5WfHZeohJ+EbO+fWLCAgWG
-	 bQl5vlAauB3dZl0OV6Z9d2IVYvOe9E/13l7rzmrx7kJG/BAKhLqpTqPoDzN4Gsi3Qt
-	 Pp5jJcU54XMxQ==
-Message-ID: <a076b822-fb42-446f-b327-9ce020da9151@kernel.org>
-Date: Tue, 1 Dec 2026 10:36:10 +0100
+	b=BBpP2/0NMeuxce6KtHKhTZvtCHGOwYYsMpcss3/q2qVZ+YQj4aM5ySFOey1FmWxLY
+	 ZcD+50nPhhEteZFVh2JgMxROj7q4IMcduh1Prnnq4u5AFQAg4cijeZp2Bg/03gGyVg
+	 GqExwcJNrFcehQTjQk78gX6IIijNgJ/XMqXDdqNvjQOjIFBdtYdQ6LLF0bOm9ZTDSr
+	 JZNK4ZQxT8rYRBWLZtAH36U3OmblT6EtkgMSbAt/yfLf+dffHr5lIHfIU868SL6h23
+	 Caa4+7/qxim3Y6uXItd9EG/3IFvhY7Jm9v6OEJiAGnCAdfKcREL7JNc/UC3/NTIsM+
+	 4KOwtTy2pDqDg==
+Message-ID: <7b6ada93-5fc6-41d7-a6d5-afde4b0b550f@kernel.org>
+Date: Tue, 1 Dec 2026 10:37:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] uprobes: skip mappings not managed by core mm
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Oleg Nesterov <oleg@redhat.com>,
- Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
- <20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org>
- <undine-1796085720443049537-a738eade6c72ea69@undined.local>
+Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+ "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: linux-mm@kvack.org, Andrea Arcangeli <aarcange@redhat.com>,
+ Dan Williams <dan.j.williams@intel.com>, Dave Hansen
+ <dave.hansen@intel.com>, Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+ Luiz Capitulino <lcapitulino@redhat.com>,
+ Matthew Wilcox <willy@infradead.org>, Michal Hocko <mhocko@kernel.org>,
+ Nitesh Narayan Lal <nitesh@redhat.com>, Oscar Salvador <osalvador@suse.de>,
+ Pankaj Gupta <pagupta@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+ Wei Wang <wei.w.wang@intel.com>, Yang Zhang <yang.zhang.wz@gmail.com>,
+ wei qi <weiqi4@huawei.com>, Len Brown <lenb@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Mel Gorman <mgorman@techsingularity.net>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Duyck <alexander.h.duyck@linux.intel.com>, linux-pm@vger.kernel.org
+References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
+ <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
+ <20261130155348-mutt-send-email-mst@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -135,21 +131,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <undine-1796085720443049537-a738eade6c72ea69@undined.local>
+In-Reply-To: <20261130155348-mutt-send-email-mst@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 71B4016000E
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Stat-Signature: s8ed7tna3y9xkama56jkttgrf19hkm3s
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 1BBF14000C
+X-Stat-Signature: ucq6mfezzzgj1nmurtzqjs6y8mr9cp6b
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796117784-200372
-X-HE-Meta: U2FsdGVkX197fBBFm4Bx3fnZ0XY9ivsirgiFR+Izy+PrtB4kObgJhYVkSuImDjh8QqBw9yN74s41OwivjenfKaeAhoSWdz65adqZ0xbPX1YxZ2JbpFyOu1oBN185kp0sLfbmmcak45q1C7vf+bKjhn0+FiMxpNBKByFhGW3Ju+gHr0XSzmNaAq+7cAKywUXCfRp9ABVGxPl2d1F5YBTwtO3E6ich+GvFJHpkYa1XtXqlJ+hCeMdyr6IA5Qw0HNCtyXmI0h1cbL+0EyGl34xWu/ZlT/xj5pA8eTWks/6m0eALeUZItV6aD4eiTio5iQ+/ZSGS4wwLp5F6iLN1AIukJYItR3d11cbG0PpS6PZ9XnRDuSF+rb19Wr7SxReu5z+6aVyZxMZNu2MSf3xBpCjhEbgDiP8JIvoakSFP2hCro1SXcCkyeRtjJr3dBmDf6bk4HaHOd8lXuwuhEQys401L2JzVKs3ZX4EZecMSa4reYY58CTX0FXsR0knVgYIoRudGGjDYLh205gjzVBqiSqJEHLGtkOmEpYW7j14tUZxqirBRvMHHhjBkLrHT8FihxmekUuhegrVrlcioPBwbv2xMa18qxfvvyvlfTIwr+GLXZYw/KcE7sk9ZMpfLKAy1Caelm5j7UqzbsjQHOSciaYPhSD8GGEBCFgpvg2y5xraZaVdXuNOj+aElZ22zlOcW6aEQ806qik/XvvSm9mNqGZJzJj98h6OyORdUhOvuFZasStjFq+Y19nnFJ58yw4q8DF86j2/qwVr0z6T4wsYWuHSw2j5RSjPOyYLQ5fKoFSe882t3XoyvjqJaxwVKzpbaDWckQIR4ciH6b8oDyBV0EpTaW4VWMk8OFsRxogrYL+lpQoun9vO9NISzRr8M5dFKFgNMs7JhaNqourhp/wO7gzNi5WlMkONKjeQf1rzOUD71TlMXyF40n4hrY8E3AEKuK1ee0iIaJjmTtb+KQyO4Bro
- nGuM2O3b
- TRKmPQvXpGVb6IrlF2XWJwary0oy3J5npfB553O92eWyJJRvJVwsa+0mE60klsI2zOS7r7JgzqxQVwVk+ROMJar4D0RBl47IQHV1gViTRCWRpBcYhmxJDjgh/2IWbvoOq9p6siHr5phldTI+1GNoB1SH/dFHxZW9Db6MvXPJ/XlRjHbSxO/YkOUifNLEfKRaVmCh2W+51O6fTeEs8h7X3C1EqNphx0/w2nDvSWjP5tX+mk5Cklyxy6lB/hGMT3ZtJtcYbovX05TM1fighcuB8sIdRa23MwpTIaQF144vd0dEAL5+iB3ciW0ysi+jcQH79RGoIhwVO2AMXkbIpAXVkfdqVUhZrlTe/WQgnsYdA1ncu3P3qJk4RTh927oSCouZOXSBQbqptkqq1TGkz+9XgKCDTki3bMrtrAFiAxggL5MccUuUnjjloKa2F57mUAv9pFPaDc+IP79W8aW+2k9If4oqypbsWziogJrt5AXM8lR1dYZZNJxjUDqrPqlGlk3V7CHHFIgL92LUyYronyTcM3N8G6xG76JvpdtORQZMlkWywwdjxN1AykphuZklKLf8oj3XGr8BNGCVyEUZkYedQzf2vSZ0MYJkC/vdw
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796117841-800161
+X-HE-Meta: U2FsdGVkX19cZysLigsLZw0Xn/0FOEXMCjve22Dvyd0HBJurz3ol00yiMy2Jj1k3TmKjUHeWti0bV1/6oOfDSHBMZ15IaCElsmoOZTyqRQ61ZIHk4o5bAzJUmQVAmKDMtfkXCWnZu7UR8tIAqD17tqFctBZyNeKBYKkTuf9r5KcTneyon3JYlPAiDz8iuXa31ahV8pdbVcBu8ETVoPC86IbNqz6eSEEzxgZjdRd2ywCVkewcyt0BKPGasBKwfSo8gnMMX8A0ZIRLALkKbDf8PoekflWpz9r6gkSCwCKh+3J1TL4dGww3FQoEOGwef4F2EFNMfEVVQZkS5TfsvzP5sBFkSZSoCQihhSgCmMKjvMCe9iIAyeLqlUY+IMLVBboK8uniXfS17C8KysMTfx9+1mwhVrYS3QvS4UdkFly9tZP0IHW2yOCjqAZ0Jw0I8B21NkMp98WiS5fuBk1/swr1aJ1Un/pP7DB2AC8lFmcUvQ7ZmnI61YmlzY/DQFLhe6Rhn75LJtdYpmjY00dOW1iXXvutMYHcwrUxtj/AvniAwyZoSvNREq6MSX4Y3/pNczL/s5JprxurIRFZAJ1Hkn40uJhqBpkXGJegUraMmSVik8Bkqb2hhkj0C7dUdKXqJ8yR+K724FtmulT8WitssR0nl+WpdwVQcasqCFSbIL49rgG37YCGGDpTxbAsBjmw2gsmSPRZu7qf2wTcxm2bx0d5FqmLX99N//wIHReqXGC5ltwW6gaq+VCTY9ZOREktCdXsL3uLXb10hEwuo6t8D5xnkHv1RtMBWZ3lBKEq3R821UGoqW/3QCoBapVaLes9qJ3mA+Puwfd/1MTKwRHne0Bscjj45INfWKZp3+oHN5JXPmmSz1ziqCZDtyRz/2aRiAxE2AjOIecJij0Mt5oWRJx5mghaMQ3XyKWkOHMMCPzgLZzpcCoy3k5yWNrSGyjsB39GZSGz9aIHn022ZcnFtvd
+ qurQCwGe
+ 6GAEWKIphkBiYj/X7J2x3z0ZMxi83wGtH2BB4C7/YzjdT8p1iIFLiQqg+496NN33ghdB1uwMRNZpD8/hkR5QsoVZDjlPY8RECjfR99cBEH4Sn6d2FubFhplYxYzJXllQTyIO5M9lcgZnjR8GGj7G7J+ErrY6vgDneNzl1M3AZHNtK84RLW+7mPEMIsw3SRzYNf1i4PZPW/nRvmmcY5DhteAbLijUMs8+wfjQwwO3U3XfMB7Yb47epo/99XAJxSCQMA6btTWCW6uBcOD0i09NbZ6sbHv2dPpVaDXpcsRIKhN5kq0S2FtUK/RdZwBSOfIJdiG1T7Ykvk7OUBDQELtgd2qtja7AA6Ta5VZwtiaYxBTw482UicZyWVBSRj/fm6VOnGdLt6+QA3UNTSpqiGLrDmHmkKF1hhW9jV0rKYTHuO7Kh5tArNjo6bGhQ8NRBTM4LJ0ITpxlSsZ/IIs99PL10hkjp1kW4IJRt20Z2lx20FLM5fd7xJgZGPptYE1U72ZjkboJQAhkm3IqUV0sruxY5MLR3xoFcjHFWc27d4yktJPCfQ4mTujyKwg8yO44aeFUtIT1KbzoAMevjY0MpalCNXQJTekZ/If6qB/X17au9jRn+vwn5yMjJeSonW07apEl4dEkzY6ZsuLXtm+CKSCkWHgX6kw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,60 +154,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 01:42, Masami Hiramatsu (Google) wrote:
-> On Sat, 28 Nov 2026 23:15:10 +0100, David Hildenbrand (Arm) <david@kernel.org> wrote:
->> Uprobe writes breakpoints and updates the reference counters of SDT
->> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
->> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
->> "struct page".
+On 11/30/26 21:54, Michael S. Tsirkin wrote:
+> On Mon, Nov 30, 2026 at 07:48:25PM +0100, Rafael J. Wysocki (Intel) wrote:
+>> On Mon, Nov 30, 2026 at 6:03 PM Michael S. Tsirkin <mst@redhat.com> wrote:
+>>>
+>>> Free buddy pages are excluded from the hibernation image, but the struct
+>>> page entries containing their PG_reported flags are saved.  If
+>>> PG_reported is set, then after resume, page reporting will never report
+>>> these pages. But this is wrong: the restore kernel may have written to
+>>> these free pages while loading the image.
 >>
->> However, valid_vma() and valid_ref_ctr_vma() never excluded such
->> mappings. For example, cramfs XIP file mappings use either
->> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
->> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
->> enabled before such a mapping appeared fails with -EFAULT as well,
->> leaking the uprobe.
+>> Why would that matter?
 >>
->> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
->> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
->> the VMA flags, assuming that a trap instruction in a VMA implies that we
->> installed a breakpoint there. But we never install breakpoints into
->> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
->> trap instruction at the offset of a uprobe, executing it in such a VMA
->> will find the uprobe, and instead of delivering SIGTRAP, we let the task
->> loop on that trap instruction forever.
->>
->> Let's fix it by only considering VMAs managed by core mm, using
->> vma_is_mm_managed().
->>
->> Move the existing VMA flag checks in valid_vma() into a new helper
->> valid_vma_flags(), and call vma_is_mm_managed() from there.
->>
->> Then, check valid_vma() also in find_active_uprobe_rcu(), and
->> valid_vma_flags() in find_active_uprobe_speculative(), essentially
->> reverting 83e3dc9a5d4d.
->>
->> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
->> valid_vma_flags() would be wrong as we don't need exec permissions.
->>
->> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
->> covers VM_IO mappings as well for anything we would probe. For example,
->> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
->>
->> This has low urgency and is likely not stable-worthy.
->>
->> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
->> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
->> Cc: Andrii Nakryiko <andrii@kernel.org>
->> Cc: Oleg Nesterov <oleg@redhat.com>
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> The image kernel will still regard those pages as free, won't it?
 > 
-> Looks good to me.
-> 
-> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Well there's presumably a point to reporting right?  Specifically, I'm
+> using it to free up host memory.  Currently, the host will not free this
+> memory, and it could.
 
-Thanks, I'll queue this once I have some more review on #2.
+Hibernation in VMs is uncommon. Was this found by AI/code inspection or did
+someone run into an actual problem with this?
 
 -- 
 Cheers,
