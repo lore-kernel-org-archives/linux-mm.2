@@ -1,119 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37A28606A322
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00B07606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:02:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MLXoEwyM
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R/xGwC8E
 Received: by kanga.kvack.org (Postfix)
-	id 6BC5D6B0605; Tue,  1 Dec 2026 11:00:19 -0500 (EST)
+	id 2A05B6B05DE; Tue,  1 Dec 2026 11:02:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 645246B0608; Tue,  1 Dec 2026 11:00:19 -0500 (EST)
+	id 250E96B05DF; Tue,  1 Dec 2026 11:02:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 55BC46B0607; Tue,  1 Dec 2026 11:00:19 -0500 (EST)
+	id 1401D6B05EC; Tue,  1 Dec 2026 11:02:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C832B6B0606
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:00:18 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D209F40F13
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:00:17 +0000 (UTC)
-X-FDA: 85495876074.26.C4095C0
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 8F4661C0029
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:00:14 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=MLXoEwyM;
-	spf=pass (imf20.hostedemail.com: domain of 3De8OawUKCIYz3y2sqyyqvo.mywvsx47-wwu5kmu.y1q@flex--ptosi.bounces.google.com designates 209.85.208.71 as permitted sender) smtp.mailfrom=3De8OawUKCIYz3y2sqyyqvo.mywvsx47-wwu5kmu.y1q@flex--ptosi.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E9B576B05DE
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:02:24 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 43CAC80F20
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:02:24 +0000 (UTC)
+X-FDA: 85495881408.05.4C6B190
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 0394812001F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:02:21 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b="R/xGwC8E";
+	spf=pass (imf29.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796140814;
-	b=VX3T3wX4POWPQPwCN8rw/0I0v3/WFCWB1nrnf8uK8KLy+E39hLXzEDCC8v9pTllkbw2mDc
-	c0basxosUgXWw96YhLnA4csKyIBWj9YEqJS4xG/0OZXD6aVJrz8GWufzaCxFPVwMtBYrbc
-	coAs40Dx0+0lq8ft2LyjH+sd0v3d0Vo=
+	t=1796140942;
+	b=PuL2gEzKBnecV/VEKTzaIRbL9E+l9p8FjvvMy9Zf1WgZuLCFma+LPqVFO2xQIIs3eaq0kw
+	S+6se1zoHmpxAxFYG4Pjgt4lXCmJO18gZigh2ZOVen5DpAWpW6tQrFxYVqDi+LnqqqpaHF
+	UrDSa+Lf+jBorSs7ADC0TVstnDfeOWQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796140814;
+	s=arc-20220608; t=1796140942;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1N+Y6iZq5JDoG4LGQZ1CZKXbfUTffL0lPvi++uz9WmQ=;
-	b=HAMZytuEI/vIZq+rvZlRWwkWLy42RNjQIKSPNT4h+ac9DK93x5oD3bqz1lA4v7Gk15/1oK
-	mGECFMkof95fk9C+4PxWcZB/KpMPRe9SGMzjd5x24QgODE4BfWAcYjJKudpn+8BJCb0ANk
-	feRZVrD+llG35FLLOQLOtfaRCaI7Tls=
+	bh=7ude6lmNse0MaIZbQav85CIwQlfTQUxH3V5HMVHJmv4=;
+	b=iIRtPlzcFeqxxwf4r/Iq1Y+dfziYtHLcqEl40CQcP9LCFNLP6ltvpu5xPCQ8V92EUjODer
+	qRRHOVYse37Kw5faIoZKPD2nQItdzi3kwt6KkHwrQTBboR2wcAZ1rIFkUDymz3BfdY1ext
+	6TgiZXMha8e6KtWMHCeYtt1GKijX0JY=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=MLXoEwyM;
-	spf=pass (imf20.hostedemail.com: domain of 3De8OawUKCIYz3y2sqyyqvo.mywvsx47-wwu5kmu.y1q@flex--ptosi.bounces.google.com designates 209.85.208.71 as permitted sender) smtp.mailfrom=3De8OawUKCIYz3y2sqyyqvo.mywvsx47-wwu5kmu.y1q@flex--ptosi.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6b85c9f9af9so4416386a12.0
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 08:00:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796140813; x=1796745613; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1N+Y6iZq5JDoG4LGQZ1CZKXbfUTffL0lPvi++uz9WmQ=;
-        b=MLXoEwyMpuy0h57tDy3ZC2aFNlzPipnh7U9PoitXgS6Tbg87VKDA/Jpu++XNuelnuI
-         EKpfmvzuAPIVWa3GzAXwwVjBCVv+KAuRVcmxYjhmV916fA3AM0/yNj69vePwUKt6Jo4W
-         oBVU+LJqS+9UABYyXkEtIj5IeJzLZrojSSGx7ktu98E1qbboHTQS1KbE4syhDkAHk1BZ
-         a5eEK9MA5/bma3JetJhNhM4A9fUctGXIQtFe00NM9VghhvRARCW2zSnYy2ihEGVBIBEU
-         E0oKmJ507jHK5f2NXOwQJAwl/KJRjPiElt/7Io5O8EmZvTXgFpDKEUaNLWgsA2BaWVgC
-         lwLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796140813; x=1796745613;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1N+Y6iZq5JDoG4LGQZ1CZKXbfUTffL0lPvi++uz9WmQ=;
-        b=D2oyDbtOzna5XMTozsKU96S0HS5QVT8OHT+vq1amrpj58vlv2dWuOWzWcQlLrkYPUS
-         nqfZEHYCoIeGca+uvj6uOnQb+RMiGy3H2gtf+urMEFqbGR9jV/M9wj9W+lFwXa6fxg70
-         HYKY9cT5L8b/FOtgAdCriN0j7vA6TqYO/e1hhuxmLNBcLSk+T7XzvcfEpfVL7yJ4QqlO
-         hiJttDEl7IhWZ4JKKRnbJ3eIvwguRv8IQJYLY4Kij0aXIIoJn03PWDn20tk5rA8DcpXz
-         8xDbcvlwup9y1JcVnw9R4pdTKz1T4gtyrrOvfEfqK/LbiFgzUtE5tdD/Gmsan6vmUThJ
-         rGBw==
-X-Forwarded-Encrypted: i=1; AL+hErFpcV8AL+ArLq8oGbBS7l0MQ9+JaCQwayUvOwSdY5ylBZ4/uteHjE5n7SfGeU4bsJP21htAu6Ul8Q==@kvack.org
-X-Gm-Message-State: APuU4Z+4ShsAsHfJ6KxsfFVvaPOcj4/eaIh7iaO0W7pIIXiu4xHR6vHx
-	ycpH/2O3J68pxkzbk08DWVI1/lLcoNzCzIkVUkvd36ta6yuaXdScbf+Acr3ZhCYe5c/LjgDXKc/
-	TUA==
-X-Received: from ejzg6.prod.google.com ([2002:a17:906:c186:b0:c46:d0cd:9aae])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:9555:b0:c50:52b5:e17
- with SMTP id a640c23a62f3a-c513a5e1d53mr2586099466b.13.1796140813006; Tue, 01
- Dec 2026 08:00:13 -0800 (PST)
-Date: Tue, 01 Dec 2026 16:59:37 +0100
-In-Reply-To: <20261201-kasan-poison-pages-v1-0-6b262a1e4c2f@google.com>
+	imf29.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b="R/xGwC8E";
+	spf=pass (imf29.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB7741516;
+	Tue,  1 Dec 2026 08:02:17 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EE02C3F7D8;
+	Tue,  1 Dec 2026 08:02:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796140940; bh=bbp7sskDUjNg3C9jHp5jh/aQ+dDhf8tOZPdPZRi/8Ak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=R/xGwC8E8eJM2y7Y8w4+r9nTY7pxGrqRzMNFsEp88VyGat3mCs1DAPMslacXVhm+Z
+	 DqM24cQmP92ObT//LJzdruzWLmDfKuzKoEmNlH7MCjhClBxIOKkQ7svxLAfoKzSZpG
+	 UFlrYqKBd7wbeQ7QEwnr8gS3jcWkd4DJkDv5VPn4=
+Date: Tue, 1 Dec 2026 16:02:10 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+Message-ID: <aw7vglplVBXCCZ6b@e129823.arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <179612937612.21767.14588433831450071031.b4-ty@b4>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261201-kasan-poison-pages-v1-0-6b262a1e4c2f@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261201-kasan-poison-pages-v1-3-6b262a1e4c2f@google.com>
-Subject: [PATCH 3/4] kasan: factor out __kasan_unpoison_vmalloc redzone
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Jeff Xu <jeffxu@chromium.org>, kasan-dev@googlegroups.com, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 8F4661C0029
-X-Stat-Signature: ryzpu7667emp81nuqwkcqc98ciuo8frd
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179612937612.21767.14588433831450071031.b4-ty@b4>
 X-Rspam-User:
-X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 0394812001F
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796140814-139317
-X-HE-Meta: U2FsdGVkX1/MpbfG1hdr7Zos+RmDcnWM3nntDp9tcmpIZJ2XuR4rV2aWCT70wg6lVmHGzNtKh5KDcAafq8g/Rw3726VEzjon6RxYaDrBaeecLZY109+f8hhnya0lS2pXEipKm/1Ies0BR0WNs2hOx0GVGEzNRTfZHaREhiUu6KzghBq22IeIIo5RHhI45mlogSZF6KIxnCRCiB3y8KzgZosNkWrR4uKy8xKF6y1MoSoCxR7PKXUY6dAyimN2lg80jutUJVow2oziWQGp2vLYVETNWzMNR6clrCShd81MgMhMLoXIrMogAWoiNdTSdEV+60zWt8Udc3UW5YCa7DyQhrmJPXTkOF//VCiggm4zO2ZYIrfcZUKP0M5QvaIpKUzuZrBO6VJBfJJmXucn3C07mMuY+zHD+g4Tu7tLAbxMAJ3dEmmI+p2WUQh7SdQOB+7OgpW5SSfho8DN01o4J7f/kXpRwa6WxxDQ6w2eATQQ1G3pDmjqjBsMGQpYvj1i1vSQzRKEEdM/wTa9rf+hlGyntBvrT/LrJGlDkSIXCt6tr4EJIGGK0jMjdKpKfSUdhN6ooh3FQD2A9+sR8scd0p9GSgSacRi5vMKO3Wyfxj8NWweMlpdroDWc+4iQVxUlqRaMgYujzDCeicQRf1b0Sxa8J7c8egxSs7bAwTRV+KOGpUB6daw9DnzGmrTlRWNgqlThLjO4BHBLsM5Mn84TAe+uFwBiTI2So/RT+rWndbsMOC+6ARxZTv4uX+Zhe/NWvbMfmkeuV+OIdCpt+8MXkejNr/0TK4/nFBhicGrj3NHY91YIAmEWr5kozj39QeLujpalA2osglYYoazfmhRgWAMUuSPPvXjJlFq0vgSzZjRMFb0GYJtsV4VNNR+1ZqH445ENLFJ8N+yPPLj7o2V6geqlkpI1KtdGeBYpl1ykX+jjnpZ0waWCVM+qzbBqRYBBg/NVtsyiOQlVXApFYipiGvl
- d3eliZNm
- 9mF32WrrmIa+K9wHEJvVttVeCOZGF7FL04wlZ9w4uKVWYq8R5N+95qkxxQctQ7Ww+js4a6DsM3hVvgP9ibwiQlInwGTxkwS0OGDEML/JKI67m6cad13rkCzsU8l4LL58bZR8DKXQOlww4KKE7g/T4HTp6siZScYv3quowusD1YVt16D/BksxRKUMGpL+CUZebEZAGRWKPkWT250fsYBbu0VDFFtwHqfrjnYHfGagYh1R9U7BiZ7FFW0QY65K9eRswvAJi5e/7tr+gjZnfufYEGcgSpiiRs9s3f1dybWGGAfbMSuIiBPLkLg0JK9AS83kM3oNNEUN8WAtGKCch8ucHkEZMYlSoL3mYBYIjr3uZtWBoY6cNhsU1MWpMpGsAi8AR9wWJoCGDm+k8YK+E+L2dbSHjJhkpda8H7BGgP/+kat16Zd5WJW2tNKpnHVEVbyTmAlxoRrPSxPVToZLeteNxWg+Nfk1BF6L8nwqBB/ix9BIzO3e+zAwOARBkdTZ6NRCPDxzAHmk0eAdqXbH1XScr3tWIZo6teR5VeOngjliHHf+LxM0po6514TrZDB5jj1In4UQCN0eC/sDb9FNAmnyXO+rhA/pBchAYZEoS1PNAw4+8wyYyBuHBoU3kEkjqhf+GP87Xf6fuPADSqyrJ0nitWLqw4RgW8rn6JwyMa2sAOG8GRW7/qIRP4seA5jOir093xGVmkU0qiOpcr1jjsZbxqwxm/+DRnboejsxHTbtg6ypKUJz388m1/hsXofHwY4kCcXeubOQG671Rv6NGlTtQaKviuknHFBiq0jEeEzveOBkuMyIyTL/REgYs8IYR59/1yWWGY2lKOv0xYzV9KbcXak9i+/hufSdRNGu8BZMbDhreUtE/uRAsP01AwZ9S3wzjdrJU9qxeUquHWyH4XnJT/tEIdrokb20+uXq4Zxe9/QLmLMyxE5yC+itFyQ3/jHEa1yyg
+X-Stat-Signature: 7o5knnmethhw1ot4sds6p79c31p6zza1
+X-HE-Tag: 1796140941-202910
+X-HE-Meta: U2FsdGVkX1+MphmBtyxCLYRKM68vEOSC9Htc8fd2X8JSqJ6CH02UId4vq5EC1xZ9kh5Ob3db0thqWi5YBNtFTNIbRFHsI0RMP+rpsM+w52G84aeErbvLirbxq+N2zWi4yWSq8uYw00qaKTbzBC1NMNvg74HV6n3KjmZ6C922Lg0BEG0LcP7fjL6RodCrhxoOwx5fo4HLWmlFJmhfI0WpANlW6mdsAPoWkjddMzpKc1YJx7S6029hTh45sdLp58WhZykWiNpQ3etoPGDmCU9Tqxdl4pqq2b1BuTvoCIr6BESkEgLG5/LVjl2HH2U6pnY/214n6XhBG7WquXclpjKZxJdL/oDbnXoNuuvULnt6/JGbtV1oGuO6dFmzXvICYtgGetxKagJ1vJYQJRLWxzgynFNbuO9fGYURbzOqTJ3tu9oxD0wLctW9f839m6lSUV4b8Lj9nzU3gPujR48kjbYL9rvq42VuSb3OAu22yOjtMmytMkmADhU82WsWpZNyWq59xugxyZENbf0FvhKMjhYCoYPQiS548Y7/vpX6Tzvp2NHTC/XGRuaN+qCj0VPSUiyrlM72HsyOZOQsEK6tn5B52QRugSZKb5/xWQP+mR32pHDY4VkiHm0S9rbFiq4hMIpKLlu+grmSKnOLg+KCG5x1lW3/s+IJvJ6qp6U5oNNXGyHFxOSpGQ0sEyRNEeJa7S/Q1lfqFjER5iXavQzJNeZEk/re4rm9810IaotzGuA/ySUfJCuYXWWdJTHG6KB/xrHKEFbrFZExhvkejWfud/fI1nME5A0cZJ2wCOAxm9IKrMl20aXoipPi5y6xx1l3QpZEn89AF7LU/kA0jYdkLIbovs87ye0YPJEjI5pD70Kx6ch0CzuOKQWtBwcn35Ms+ouB7Y0pPZ0+ZeYxw0YrIdXia1KMsBylz9rUVsG3SYLLvKg3P1ckunn9Nv2wLQQSaWWV94H8uUH0sAIysKtFpOa
+ HEYyl6hp
+ z+RLMkN7iTB0X6dS7AzzlEeHu9UbMW+cHV/EEaMnpEt4BmPYuiigiCRVKRMgSpT0zO6KDk7bFGO/j6ZCI56kRHC+hr5CK+8UxdC3BoNlK/eDAI2L0e1E3YYGM0XiDLEh/ZcSxsRdeqytHnTeXBL+NHadpos153A/p5PKxMkgZyHKHsp8ABwhb4zLizSQYZlMrct6KMzQ18Lt4detnOPvY/nemOMwpuVUtnznGt5cPmv2Ter+NMvfimlcc5K7XH3kTc+h9ukzjPqz0EutoVlcoqVVMXJ5MMHIdAz+aYOyLMpp4UWehroatQeIsj5sc9oBrKQeXk2rTbM2ngBaNWPlVLvTc38EGhQAFbx5LuwljVo1hiOIO3uWG51CdjNJ8Ps0F3/a2B3NmUuPhyw37xwj/uD8Foan0bYqTKPMtk8oLVECWrVP1q9KD6YfpvWKiAVKRkTS2gs+Dc5KjHrm7UUf8ddHpa6Mg++HJgCGzKSIaC3TK+JbiXiPZIhMM/b+eh0nDAHCM
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,102 +129,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a dedicated function for tagging up to the next page boundary.
+On Tue, Dec 01, 2026 at 01:52:22PM +0100, David Hildenbrand (Arm) wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> > Using ptep_get() and its counterparts in common code is suboptimal on
+> > kernel configurations with generic compile-time folded page tables.
+> > By default, ptep_get() and its friends expands to READ_ONCE(),
+> > forcing the compiler to emit a load even when the value is not used afterwards.
+> > 
+> > This issue was recently reported by Christophe Leroy [1] for ppc32
+> > preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> > and the same behavior can also be observed on arm64 when built with
+> > 2- or 3-level page tables
+> > 
+> > [...]
+> 
+> I fixed up all things I reported (commit messages, cover letter in merge
+> commit, smaller fixups) and pushed it to a topic branch to give it
+> some exposure in -next.
+> 
+> Levi, it would be good to send an official v4. You can see all the fixed
+> up commits on the branch below.
 
-Dedupe flag accesses with a more concise local 'init' variable.
+I see. I'll respin with your comment and post soon.
 
-This prepares for a change to __kasan_unpoison_vmalloc, to improve
-both reviewability of that patch and readability of the final code.
+Thanks!
 
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- mm/kasan/hw_tags.c | 27 +++++++++++++++++----------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+[...]
 
-diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-index a848eb2f9910..8efe6b1f88a7 100644
---- a/mm/kasan/hw_tags.c
-+++ b/mm/kasan/hw_tags.c
-@@ -9,6 +9,7 @@
- #define pr_fmt(fmt) "kasan: " fmt
-=20
- #include <kunit/visibility.h>
-+#include <linux/align.h>
- #include <linux/init.h>
- #include <linux/kasan.h>
- #include <linux/kernel.h>
-@@ -316,14 +317,24 @@ static void init_vmalloc_pages(const void *start, uns=
-igned long size)
- 	}
- }
-=20
-+static void poison_redzone(const void *start, bool init)
-+{
-+	size_t size;
-+
-+	start =3D PTR_ALIGN(start, KASAN_GRANULE_SIZE);
-+	size =3D (size_t)(PTR_ALIGN(start, PAGE_SIZE) - start);
-+
-+	kasan_poison(start, size, KASAN_TAG_INVALID, init);
-+}
-+
- void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
- 				kasan_vmalloc_flags_t flags)
- {
-+	bool init =3D flags & KASAN_VMALLOC_INIT;
- 	u8 tag;
--	unsigned long redzone_start, redzone_size;
-=20
- 	if (!kasan_vmalloc_enabled()) {
--		if (flags & KASAN_VMALLOC_INIT)
-+		if (init)
- 			init_vmalloc_pages(start, size);
- 		return (void *)start;
- 	}
-@@ -348,7 +359,7 @@ void *__kasan_unpoison_vmalloc(const void *start, unsig=
-ned long size,
- 	 * For non-VM_ALLOC allocations, page_alloc memory is tagged as usual.
- 	 */
- 	if (!(flags & KASAN_VMALLOC_VM_ALLOC)) {
--		WARN_ON(flags & KASAN_VMALLOC_INIT);
-+		WARN_ON(init);
- 		return (void *)start;
- 	}
-=20
-@@ -357,7 +368,7 @@ void *__kasan_unpoison_vmalloc(const void *start, unsig=
-ned long size,
- 	 * The kernel doesn't tolerate having the PC register tagged.
- 	 */
- 	if (!(flags & KASAN_VMALLOC_PROT_NORMAL)) {
--		WARN_ON(flags & KASAN_VMALLOC_INIT);
-+		WARN_ON(init);
- 		return (void *)start;
- 	}
-=20
-@@ -365,18 +376,14 @@ void *__kasan_unpoison_vmalloc(const void *start, uns=
-igned long size,
- 	start =3D set_tag(start, tag);
-=20
- 	/* Unpoison and initialize memory up to size. */
--	kasan_unpoison(start, size, flags & KASAN_VMALLOC_INIT);
-+	kasan_unpoison(start, size, init);
-=20
- 	/*
- 	 * Explicitly poison and initialize the in-page vmalloc() redzone.
- 	 * Unlike software KASAN modes, hardware tag-based KASAN doesn't
- 	 * unpoison memory when populating shadow for vmalloc() space.
- 	 */
--	redzone_start =3D round_up((unsigned long)start + size,
--				 KASAN_GRANULE_SIZE);
--	redzone_size =3D round_up(redzone_start, PAGE_SIZE) - redzone_start;
--	kasan_poison((void *)redzone_start, redzone_size, KASAN_TAG_INVALID,
--		     flags & KASAN_VMALLOC_INIT);
-+	poison_redzone(start + size, init);
-=20
- 	/*
- 	 * Set per-page tag flags to allow accessing physical memory for the
-
---=20
-2.56.1.839.g22a8290db9-goog
-
+-- 
+Sincerely,
+Yeoreum Yun
 
