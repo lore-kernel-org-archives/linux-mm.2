@@ -1,123 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8FF9606A32D
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 658A8606A334
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 09:58:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exp76Uqx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/CUPp0O
 Received: by kanga.kvack.org (Postfix)
-	id E7CC36B05B3; Tue,  1 Dec 2026 04:55:06 -0500 (EST)
+	id 7F5AE6B00EF; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E54896B05B4; Tue,  1 Dec 2026 04:55:06 -0500 (EST)
+	id 7CC426B05B1; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D1C6A6B05B5; Tue,  1 Dec 2026 04:55:06 -0500 (EST)
+	id 6E2746B05B2; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A9A5B6B05B3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:55:06 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 51AC0A0E0A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:55:06 +0000 (UTC)
-X-FDA: 85494955812.15.F97AD6F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 823B780011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:55:04 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Exp76Uqx;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3DAB36B00EF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 04:58:16 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D13B140DE0
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:15 +0000 (UTC)
+X-FDA: 85494963750.29.80E8CC6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 06D32A000A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 09:58:13 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/CUPp0O";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796118904;
-	b=CvlEWXb4yDsXSPrBIiHyrg8Eurw93VZeXKEYimI+vRF/OwsBSNOKJjCfXSYQPQBV9VvMDf
-	YMEjMMdqg3VGLkuImJCRXa3ZRSL5gd5fN4UQ2yYe/fEXa5zsWaVRN89T7w5Ao3vDJh0wCK
-	c7BeLF409TC1JaHagSGUAlin4YY6Arc=
+	t=1796119094;
+	b=yB568i5G7C9X1EnHFSpBTsLprigi2ijH5FBz964nc5kKpzh7ZjlQEQLYWBxk4wlnDljIgf
+	oDkUbOrfXfhVr0QXREnSljMNr28zdJ3Sj9hiWmw3RqV8W2K55xTp3RKyabSlIp5FWlxcGh
+	NRjIkAfVOlD8fe2EFDdP3/2lLRXDm4k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796118904;
+	s=arc-20220608; t=1796119094;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=b4R7TgnN5CKx9x8KepkfP4K+tfNfw0n9igJ5ghLsqVM=;
-	b=MoVfKS6fWWYI2gDFYEpUVjJk6ODucRdKVTLumMHQ1UfZnk8mxd1RosMMnWAVb6RZGqQm3X
-	HQVFzlKqGUYh51r5iYFE+3EH2mx7bALRg8mBO3RnEEwbLK84ClspKOFJ0dmpPJUoSlX4w6
-	Ff4Ajz/pQ5dmNDcQNH4ZGOc+4JeJp54=
+	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
+	b=WCwEnO6svdAY1AaVUKPSSda+50LLdsHdHvuoCLfmmIEGCMXxpAHYU1y+sXynEPLoX1kUJT
+	PM86iNSQoMuSWqb26ecdqWGy+BYj0Y2XyuEcPnZWp5ZBe7FHRrSV2yDYgMcXoZJxzlfSu8
+	GDMVNhG25XYm3Sf+eqtRmLo7Nhvkecg=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Exp76Uqx;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/CUPp0O";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C3AD561CFD;
-	Tue,  1 Dec 2026 09:55:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA64C1F000C1;
-	Tue,  1 Dec 2026 09:54:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 27EA940E46;
+	Tue,  1 Dec 2026 09:58:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 961DC1F0089B;
+	Tue,  1 Dec 2026 09:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118903;
-	bh=b4R7TgnN5CKx9x8KepkfP4K+tfNfw0n9igJ5ghLsqVM=;
+	s=k20260515; t=1796119093;
+	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Exp76UqxWDO2V1ZHLIbCQCQpp632f5ImNTTBMblgSYGMntaR3wdCNhByUUDXuEGFK
-	 5WmXH+mcNnqDyqhgL7B4uT+0d1w6wuldAewX3mbe2WxSxOi6FdoEMhjHrEXyjCAfK6
-	 bXH79bcm6H7NvxB3TylP/zvJpAy1/w8hKDNxUzljMWlvbgzuO7Pd4BpG9m87KvoUnx
-	 lHPk8uI0O5XN2Vl2AmYCSIki0MTziJQwX8snXKAe6qsfWH6T6+BzQrb1fjajEgMzBq
-	 DlCwqPKE42z3RMRn0cPu1XgVXJQo5OkgYppgSWdNb0e2MbmU4V7yG4rgsqO1Q70hzW
-	 ifelfVHZ4QvHg==
-Message-ID: <fcaeaf27-b0b8-437b-a7e9-dcb31c37be63@kernel.org>
-Date: Tue, 1 Dec 2026 10:54:36 +0100
+	b=c/CUPp0OQR4ybga19fykdk6Og0zp191Jm9ztVXHKUQHEE+ICOJGi/gScCC2+/q/3s
+	 l3/jvH6OqCM/cscgNXOND4t64gwRA0c6eoFEE3qxvJuffvfGUb35rc2ZWAEPDJzSh1
+	 BSxkBnsbRpD6x2qG3T0Fiy12QlBnqhcV65qXO4wQ8ddtwiCMe/SkplgbdfhtmIRDqT
+	 dKiLu3uqcIzt7k9GclBsisxEKTLVjHolHtwjkCtD4iFZs6mIx4CCdiUy5psJIWqOum
+	 lc9VeefGJajitd6z0URhAS7rmUx7I23wjTKImdyPGnCQrgElXi+mgCjov93BM6jxQm
+	 btt7WDR+t7CQw==
+Message-ID: <32f27504-ca63-40e9-904c-1e4bec292184@kernel.org>
+Date: Tue, 1 Dec 2026 10:57:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 15/32] mm/huge_memory: don't map huge PFN entries if the
- arch restricts PFNs
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
- <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
+Subject: Re: [PATCH 05/11] mm: switch to runtime nodemask length
+To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
+ <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yury Norov <yury.norov@gmail.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-6-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -164,22 +142,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
+In-Reply-To: <20261127230128.111933-6-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: mzuskoigqd1fdo3jb4z1ak8oh5g81kb7
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 823B780011
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 06D32A000A
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: key9qn8as4yqacb9sh8qji4ftj57gd84
-X-HE-Tag: 1796118904-868831
-X-HE-Meta: U2FsdGVkX1+axfH/vqoiX6/4CF1P6ucetZVXp7JzBl3vJw9wKEfQRHvPRI/VLbUZbTdhPmXcFqBRe2mmbR1ZoewF3GDkm7YVSAANn2lDFLK/tiZeGFRrzR18HTzrfdHn2TZbdVwvXDeNs/rPJM80ig/NmjYRiOFN03ckvr97mmDfEujy2v+sARHifc0zjKghBaHhN/nr4u9keImEUn7YcH1bUL0xhNZN0xcjDJlb5FfQ7Ds9HxWHGfSknTlOkgnUsj0x/mxIGBlFH/rW+SZaoFkL/CCC4sCP34Omn2ABhtU397hSvRv4+XFnGbjYFMAbI0f0FjC1eZwtJP6jGHAB992bvIFR5Ii9an7P4c0LCZkOaFu1N3v0xCo6wDTE8JzhZi39MA/FfUsEjhNLYn0eC6JCbUt6qyXfhN35UH3Zd80j2jRJ17TDxwTU9HMBvVoStaggfP7w/2yEtEPuCxa3nB6maZJJn7iG71/JQvxK6X8857Huvgq6R/MAv8rq6ai3/9sH8lugaPCpJAYK7KY+BgGAXysLeUWzeGiw+XZ+V7pDWhXDyGGbn5TKfK78lrulisYqMXB/Np2kX6+/AkkJLxRddbj4eJn1P18qJznVUeN2Eqi9wFDKBH8V7GGQDJHHEaOEhYaJzhuhyCTA8terVrWqOtSVcie2t8uE+FtaOx10Z+8B/ZXpagOy+rc7fs0eRjlrz3HIQTKOmkrb3Q9sUM+Y9f6NZmxOk1pyeX3Apy1Bp9Uv9bw93vJFdOe/yU8slrHpa151q7urdKa02yUYygg10Ol5My822VuCCc4s0kbEE3a4BYrR7XvHL5XLm6O0IBaOySJZSFq9EYQ4yRbBN5k+0tPHdZ2NMrBpwMwYfbdfCSq6kwJ57aVItdzmRdO+BpKV8DCt+0iDumO3+IpgDw2bGbFp9SnZOy1lky7X7gBqeDn3fS9+ih5A8SP7aEx2emcLUA4BmKp5jA4X6iK
- VjH2WdNY
- deGJfgJaSiBWoiGFxIDwzyIXP7mBPKf5gSc5YFJrVaOMUw45RgniGt2lexphbE16KRfPqZCa43wDekmb94o2P18GJbGnBh9OCJq/3S7i31XYualUuLuCg6oxDqlihP2RpqOgpjynxCapBHIWMzydmzXJ6D/D8CplqPop4ULvCrR5ki0N73KjikcXrZlM1ogVOwFyOnAPuN4UVNAm4knfJrQpUuSpg+Mou9TvAyTWYh6Ty3nh1008gUt2IjWf+7X5KJKfs+Gz9ig82X/oVoODrjzHRPi/3m1x0BUkIKH5ptKjrIbzsdUc0hrPqscObDdiXHGVg0unUVD5SIcuRM6zDUlzYSgMtA4E7cXnTkv6bUbsXr21sn80Q8h2U5k5E/luo5xpeCEao6Ib7lSIJyNKYjFocXcPi3l7ZFxXDSFE70suor4ZOt7GBxNKtWNv4ItBwr9XLajCrKv98OQSNBJ9angkgta6aTNz3f9VsomDkmnCUhHdqCViGgrEMZG0Rsl7bld/N/3S+YRcdpFzqXAL1TbmierTbnB0x+XUugJ2w4RKnommKC4MWDRSIkJih9xYBIoBtFZ/rM3WFa8fbPmlLodtPvLWJCE4hLm5ZNwsoEL5v/qXOB86+VBYO7g==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796119093-534815
+X-HE-Meta: U2FsdGVkX19BOUoOXUVcU7KnX5MqRYf5/XXX9auHs3yMXlRixHpNejNXwbuuWQnN4SsIgwOF0uCVVO/KyDGCDZ1xHA1r+UPut7kUrUbdajIkzL61apzvsillBsCfQCLhcMxIoaUpNJ6Izqm7Q8Y/MVMjsa4v0RlUDv44Rnw8koKYbXi4eJFByhUlG3wAz9FNUAWrpFQJAfLTCOGKH7tVE6lQQoyPASvBYo8ZFzxrBEClNx+xguV+x3Gvrwybq1UGbMgCHCOTDHHAb/3icP+NjEpYXYl3yeikOQGmeTYyTL/bN6R98TMTw3Om1WeE6Yl/e5n2C6OvnZXWcLCCDC7qRKNqk+jutyxWLqSeeUr7KnmB800dFnWCsxadCj1u081lr6dQdBEIJ0IWI9GkOaGXpaGuLhYms9uRs26LziKQ3i4S+7YIE2ag/us6Ph6fOBlNIcOjJoXXMGczO9bEl/jeh2ObBsMNJiRACGImaLjfQhaiwt1sbe+ShF1qS05fgtLn27rzXFFE/jDR052UVJt1Km3o6yuKOw/IR9gOLnD1WzOIVuoPR/X2R1EZ2jtSvWH8I/PqQX7PHyhPdW6hHcO8r2ZfyOwKlQ33GSYRbO3om4YHnq+i2EyCr9JqRaYNxW/DwS4JMHbMjtgxRCd0dPyAFhdlItmcqF62y72KiDA7/A2pOnaC8/IbRy2WJr/Z1UBY2iUkA9QVbp862PUocvJYyVoI6u9YqqYpnpn3lSSmEZTypKnvDsvsEJ6gJvPqPgkrKzgjWTDyfMffhFZA0rWF0PAgYmyqCSNLiWAuXa4/3Cvwqcxf/kMUyAJyHaiviJe6jxLILTvHzxVD3e3UrT3PQ98vZ9eO9jxOPuFIZqgLlrOjlvlHCBXUzxbEO0QL9BpLwrjOA8K5shMXlSIKAoZ5RHiMYaarfAw1bDE93nYNCl7J3x1s5MGaOkcqx2uAQrObH9lg42oMX0em/pkKG5N
+ +6lbDO2t
+ aPQtoZM9MovmM1Vl4HTz8D7NUYOPJ0Vr3RBR8EGvzekYDoUAeQgAlCl+ugoivkYwc5Xm81kBzb6Df6aR1F4Y1966Hk5IISCMSgPUK8OEh9MrG1rmEumBcadJ73MVMU8GTBdlyU/TtTegmpT8s+OH1BO37jHJ0UhhZ7ay2bV+WA8jRY2AnAdoFHatvi5rtmcy7AzIg9hfB4+go7tEz0FQsKZ5a0BGgzpzJDepy32jqtGRq5odxKi5A5rm82Nri2wuLzEBene5B1J8F3FwFtgEzBf3LtCcRtCclfsf8R/xN4IAgFLoe8LLrYoYfa9Z/xXQ8H58J2O46c+qR3j67z19hQaXeM0j50wf+S36px8h9vDe12/a3MaXhiQCrDZvQe0Td2wTqJTy1nqTJKEe/yzNJpt/tRzMeWFcjVeg63VFqJRXwSt+Sw0ObVfcp0JpE0tmIQesCLOdBAamQrvRsrZ0wv8lr7LcNbBvaAddQRyvn6vFTNgfvJ8+0whl5dXrkhaXrU5hEBjh+yWXL0rmfoQ/Wg9NCFPJysk39x81weBu9teoxYVlvXR5FHDwGv3Jv12xdvstrAJjs5y7ZReTm+LlFW+7JbGQhyd5PCIYgIGg0iETwt3KuWO7tlctIhcOi+zcCzVHnLlxxf7H0pDd+lGv8Tl4wow==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -188,70 +165,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/29/26 21:41, Jose A. Perez de Azpillaga wrote:
-> On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
->> change_huge_pmd() and change_huge_pud() temporarily invalidate huge
->> entries, for example during mprotect(). The invalidated entry is not
->> present, but still contains the PFN.
->>
->> On x86 with L1TF, we invert the PFN of a not-present entry, which for a
->> PFN at or above l1tf_pfn_limit() points into the lower half of the
->> physical address space, where RAM might be. That's why
->> pfn_modify_allowed() forbids such entries for unprivileged users. But
->> we never check it when mapping huge PFN entries.
->>
->> This was not a problem as long as only DAX used huge PFN mappings,
->> where all PFNs have a memory map. But vfio-pci now maps BARs, which can
->> be at or above the limit, with huge entries.
->>
->> Consequently, an unprivileged user with access to such a BAR can make us
->> temporarily create not-present entries that point at RAM, which is what
->> the L1TF mitigation is supposed to prevent.
->>
->> Let's fix it by not mapping huge PFN entries at all in
->> vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
->> restricts PFN modifications, and fall back to PTEs instead. We clear
->> PTEs instead of invalidating them when modifying them, and mprotect()
->> already checks for PROT_NONE PTEs.
->>
->> This only affects old CPUs that suffer from L1TF; not worth optimizing
->> for.
->>
->> This has low urgency, as it requires a CPU affected by L1TF and access
->> to a vfio-pci device.
->>
->> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
->> Cc: stable@vger.kernel.org
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
->>  mm/huge_memory.c | 14 ++++++++++++++
->>  1 file changed, 14 insertions(+)
->>
->> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
->> index 0b4834f843c73..38b16333d3987 100644
->> --- a/mm/huge_memory.c
->> +++ b/mm/huge_memory.c
->> @@ -1732,6 +1732,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
->>  	if (unlikely(is_huge_zero_pfn(pfn)))
->>  		return VM_FAULT_SIGBUS;
->>  
->> +	/*
->> +	 * Disallow huge mappings if we cannot reliably temporarily invalidate
->> +	 * them later.
->> +	 */
->> +	if (arch_has_pfn_modify_check())
->> +		return VM_FAULT_FALLBACK;
+On 11/28/26 00:01, Yury Norov wrote:
+> In preparation for switching nodemask API to runtime nr_node_ids,
+> update the boundary checking conditions.
 > 
-> if I'm not wrong, that only checks the CPU, not the PFN, so
-> drm_gem_shmem RAM pages lose the PMD mappings too. is that okay?
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
 
-I'd say, people running on these old buggy CPUs should have other problems than
-benefiting from huge PMD/PUD entries for somne odd things.
-
-Not interested in adding more hacks to core-mm to make that work. :)
-
-Long story short: I thing this is just fone.
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
