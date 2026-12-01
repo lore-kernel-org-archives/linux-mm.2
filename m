@@ -1,154 +1,191 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BAD9606A322
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:44:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF8AE606A33C
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:46:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RmTh+wg4
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tPI7aB+t
 Received: by kanga.kvack.org (Postfix)
-	id 285AF6B0648; Tue,  1 Dec 2026 15:44:02 -0500 (EST)
+	id 940786B068B; Tue,  1 Dec 2026 15:46:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 25D2A6B0649; Tue,  1 Dec 2026 15:44:02 -0500 (EST)
+	id 917B46B068F; Tue,  1 Dec 2026 15:46:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 172FF6B064A; Tue,  1 Dec 2026 15:44:02 -0500 (EST)
+	id 8066C6B06A1; Tue,  1 Dec 2026 15:46:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E7E186B0648
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:44:01 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id DB5A181080
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:44:00 +0000 (UTC)
-X-FDA: 85496591040.13.75DADA1
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	by imf03.hostedemail.com (Postfix) with ESMTP id E8EFF2000F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:43:58 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=RmTh+wg4;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of shy828301@gmail.com designates 209.85.218.52 as permitted sender) smtp.mailfrom=shy828301@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
+	by kanga.kvack.org (Postfix) with ESMTP id 56AC86B068B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:46:12 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id DA84F8103C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:46:11 +0000 (UTC)
+X-FDA: 85496596542.30.F1570C4
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012008.outbound.protection.outlook.com [40.93.195.8])
+	by imf07.hostedemail.com (Postfix) with ESMTP id E26844000C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:46:08 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=tPI7aB+t;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf07.hostedemail.com: domain of ynorov@nvidia.com designates 40.93.195.8 as permitted sender) smtp.mailfrom=ynorov@nvidia.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796157839;
-	b=TsEHjGQeTpcptL2mo078KjTAcecnXMlu2a0gzeAr0ltxIeHQP/JCBFZKdXO6es047WFew8
-	5etgFZUiLifSTDI42rG7QDRXfChUis8vuxG9+E/vzwZk0+m9DmUsMJESeCLjSxk3jO9G1A
-	ptnpEcyjbdqJmdbUOulJZpVgqpocg5w=
+	t=1796157969;
+	b=k+dVziFXDfnaDgachu88JbOMZzf0Tg9HCk84Tjg+h88W8sxJKfyAJK9w1xi0EjmbFkFKNw
+	5ZUdddbqcg7bpN3H8s5rt3FT31W3/neaFoiYxEMHkadAvTFaiJzyOTbF+tXAmdfRwtCui7
+	3pR547F/CTH8hdw7PhOxtv1X39O1Wwk=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796157839;
+	s=arc-20220608; t=1796157969;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-	b=XCiKiL4nfxcezUHxDEvAS9T5iNP4UMk1VnJoJeK6/oi5FMVjiFTkWXo2EWLlUOkuDRDBEW
-	S14kqdBAnq+dBGT9AyD1dnY7DoIUk0fhle5m9rc3EcTK5dJgp9bwhze4hzcrzscIE29Z2j
-	3VseS8LrlHElhaa4twzQhISpZTBo7qo=
+	bh=Z7KP6kUNT3/A/XCDBHKnBwDfcVNIFgCwkPJTCW5UP/U=;
+	b=VZDpO4ONuHBubm6zb3rDfHz6HrRFxhxMh730004XQ52MVoxfo5M5lPfEJZnEmOu/y7dPvk
+	EhGgmyQGGMlsrnIreMX9DMvFdX+AyYj5k1ukkejma7m2yzICl+k5bGcapVXRIbE3yL93Y4
+	hqL4W7XwHuAjbDZEj7fzC2qBR8YelRw=
 ARC-Authentication-Results: i=2;
-	imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=RmTh+wg4;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of shy828301@gmail.com designates 209.85.218.52 as permitted sender) smtp.mailfrom=shy828301@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so1962035266b.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 12:43:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796157837; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JsHFtMB/afn40BeAo4ELT/WoRXCC2tsS3HXIeRvmkIaT8DJ+9mtmyelS/Oi1k7kjjX
-         KlWzuHCjW3vLQFjY74mTsyWbXAkwCsV0XGwsljLGhHGk3o6FX4LSBWF1HHuQUtBMehL8
-         /ZFD8U4zRW+p9rhuPU6xGsuXJUqT8W3kemLGcxnAsEygmNgyTKlzr1nqQxLbCDtY/IeC
-         7hln+0XPXAjD/bd92aYOma3tTgi8mLRe/SrEvhegQ0w/xwzYMrNBKlFOvGTxcqbKxJ+R
-         uiucXY4STp7vMLXqffjgUJPa8jjWuw9kWbF8h51E+UkeJbpSB/QLzK8SlINgD6cVntEi
-         ZFFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        fh=CQuOyear4m083pkgM9raYoQlzinwa4FLLlDQCyT0lgc=;
-        b=TOU7No3n5w4SiOLwEMKJLZ52qseDm931SnjM8pFA4ILpPAtAoMKHhBys++YMD3S+05
-         wag9qb/s7xyaq8f+GMJMXEWT2Xr9PBGPyHNHnw00eKh1zHejePQjeYbQvRGiHSfhDji6
-         +Iij7krxNckUh40JsUHquJp6Zng67jq8f6njN2zMZjvCIWY9bHQVCatGK4oIKR023S6i
-         j03sYO8sVrnxxz/3D6nJoBmj7jKjBeWk7T1IJX1AbuCHHmGYLpiJN3Qk0unJfOnlqYzc
-         2RT7aRw+4CWGK6RRi37DfP6ITavd63qS/PZrL+buL2sdLfcdP5u1nDGemBLl6DLBKp5P
-         jnrQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796157837; x=1796762637; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        b=RmTh+wg4PQiv6iSANjxcJa9bW5fKRWk1XVGLL2Zntt5dsGF7pLj01OvOnXVYy1XKRy
-         voy1/SeGXZllhGy7nflcbtQKT1sx1wCH3NkVG5MUlBW90wESYBfl54nGV1JiHEEe6adZ
-         5PTVrvOjvyf57GnI1NBN0Fn8AQhqtbEV/YTsvmVDNGmd8uTOgv+s4UQGdUvdfWRj/nWy
-         GEdZkcmVdYyl8F9Y9SqqAaZP9Uc2RPEzQOvJebkKNynlCi41OHK81q/Va45BxUb3vpiN
-         lVsynm2HoLmh98xAsChZpe6PFXwvmbbEXn0lKyps2srr4MVGyoiGeyKhdGoxs0znMUwy
-         km7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157837; x=1796762637;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        b=tPHKYpmwSPFAJS4CkeH8bJ6QDot1smJV+0wOsb907+9uSRvbp2TdagzobQB5fbDMca
-         EGxSwO/fVbrZWzLk9XmjIhs0FYA2ZmjDpIs0aa4+plHLyTg2Nmyt17ATEtX7ZDWfyR6c
-         YEkXYhEzMdG0HfFc0DFLHTF3BCvV0qkYoK2/VvwnMDprAsCUA+wEM3jrPgKsrdvOiOgY
-         84B0m9Gk0P5bfmmL6hAp17FCcIwPQKmJ9Y3RhVqZP5nVK//vE05B0GJ7qJO1e5hnMFJs
-         db4zQSZSsZts4Wk3b6/3B42IAtBAOML4WeHJUQwsH2Na1KiXAXeY5OMMyAA8wgSCYCY1
-         RaQw==
-X-Gm-Message-State: APuU4Z+CIw6dQW2RzEUILhI8a8GnMjClVbzK6s+pszrXgzByi4s1lM4y
-	L/kaLhg5hMCQ2sROycoZ1ZtDyboeaCtHJamt0B/tNBINRyuoLwwpOlRyVnqEi9vreAU07xJgVQQ
-	crbuTn3NLP1XHMjrD27iAM6RGdf+VMhk=
-X-Gm-Gg: AZFdTZdncbKzKiQvRObGEte/x/7bGkcBGNCU+PGNTbSXWXr3zOJC0e/FFIuim545QpA
-	0GNBst5DJPCG+rNgD6mWPAqHbp++2nY7/Zpen3k3Z8rZRR7mR2mgmhyxG1HoDq7tNRdaNBfz+/N
-	TRAVwRCl75I0sus9uUd52l2bZok+SRorK/UsAg6XY1E+vowcSfaOpxzczIGJlD0xbYJmtHOb7uP
-	kMWugaCm4yhFHT3/uGw9lQdpC0V+xtkdu2A3VMrHAUCueQESjauGU00PjPO+C5P1JC30mdUsNq/
-	twTgpgPznm5H96EXUKbnVP4mYRGa1tw+j55dmaqpwDmj7Uam5fzVdsCPEtuXaHF827yvek1hxA6
-	pV3klYb0HFin7JZFIFB8fxvLJl8g5zNK2
-X-Received: by 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id
- a640c23a62f3a-c513a8920damr2439665866b.31.1796157837046; Tue, 01 Dec 2026
- 12:43:57 -0800 (PST)
+	imf07.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=tPI7aB+t;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf07.hostedemail.com: domain of ynorov@nvidia.com designates 40.93.195.8 as permitted sender) smtp.mailfrom=ynorov@nvidia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LKQogkFuENGTbvboXrg6d/MUfT61GNA1tJY64L8hMGdhrifxLwL2k0Gh4fnhtRqwZVApt5aaql6sI4bOFM1lzq7VhPam9q1rOh3Oqd4KNAz2GRZw3KJmaoBuYEew/OTdvA267Qg4zGyixZ4n1b9YJDIc4H0CVFBiVErPv3tz9LQ2DxKPJGUNLXfaHrHidpgUGWUQE6nIWmPneFKybs8R1NR4GJv6e3lZ1C3iiZOwl3zg4an3oI7z9lfdjyWUI5ui+t0BgLMcxp+wYXlS4Dab+pLg867K2rQCZu4z2CJUHM/i7/v4MCdjYdIGvvSzkT3aDI6xc+egBrwIMFdF98YZpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Z7KP6kUNT3/A/XCDBHKnBwDfcVNIFgCwkPJTCW5UP/U=;
+ b=e523pGFirXv1apXzjXnPQeulYx6kFfLVVsn3DawC2JrJ2QUPt/FgyCxp/hbD8I+/Rz9EM6ZolxMd+e8m27lIaLWkIF8MpbYZeM+D2vxVIb0nz1dQSd6/FYqRgckRvfvVCs35QVqZNUHXDZF2cBZfzgY9LbsEtoK8zqt3DbzETx7dFPK5+KUGTEKNNpfqcQJqnxs/k/b71C7GfIu3Iqx8SMF20dcBaKdv3g5HPQh+/iwvvDsTvee4u2asPwvMqXNIGUpwLzi72/BKeVMfBi7HGdcI76hJWL2mNplr+p8cHQdQG6yzUaDe2+lXmoFnJR2jbInDVHNy5KX7JX7PlD33qQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Z7KP6kUNT3/A/XCDBHKnBwDfcVNIFgCwkPJTCW5UP/U=;
+ b=tPI7aB+tNhokLewfBoko2WP7GM/h+AlvvP9lPAYq87xbrw+FVVOFLFKqqv0LAciP6sXiFQKnkbhznPQmB4oXXFz7AsHLNWWS6Ro5VVavua6r80xWn7NrMno1n1czw/NNEKiPym32+TjSVeJLDD9DhKqpbhak7Gdtg71RzXO6pfgU+uMC9Y/Jpa4kjI5yw+zLBW3BMXvBKv+a5w5nWxvxwl1tLhX29KzIXHwbFJSbFeZdHjN91RpeWAwB+Dw1Yf19IXh0Wq4US2kVKKVuqeGYxCc0JfgRhN7gjrRp2hru4c9/8FxUQvPXLXLgQEi1PlCcc3mqlIcz3XCefGznfTDwDw==
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by SJ5PPF1394451C7.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::98b) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 20:46:01 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 20:46:00 +0000
+Date: Tue, 1 Dec 2026 15:45:58 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>,
+	linux-kernel@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Kairui Song <kasong@tencent.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
+ beyond nr_node_ids
+Message-ID: <aw8yBsJSmYQwKLMp@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-4-ynorov@nvidia.com>
+ <179606785774.412063.4544398580306436192.b4-reply@b4>
+ <0721e004-da07-4553-9a15-ba6cffed34eb@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0721e004-da07-4553-9a15-ba6cffed34eb@kernel.org>
+X-ClientProxiedBy: BYAPR07CA0086.namprd07.prod.outlook.com
+ (2603:10b6:a03:60::17) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
-From: Yang Shi <shy828301@gmail.com>
-Date: Tue, 1 Dec 2026 12:43:44 -0800
-X-Gm-Features: Aa3M54rvAtJCwguDo5WqltJPp70zbYB_NIvDhvBpVryQVkmYvCD0F2FPwgTnEgQ
-Message-ID: <CAHbLzkqTxentkVauiGVb=dJza9rQU9vVdzAJz12=9MZMyQrFog@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 52/54] arm64: count the mappings of the linear map
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
-	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ5PPF1394451C7:EE_
+X-MS-Office365-Filtering-Correlation-Id: 76e6c154-7725-4652-7268-08df4fec1bba
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|7416014|23010399003|4143699003|22082099003|18002099003|56012099006|10067099003|11063799006|261026140227099003|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	XdX7cxriJ/vXqVERJSb+6VecNHgWYR+YLDBHUtZYGLKc9vZWBTyhs7FIGGQJZTq4+Xd4R4p/pXTxIeYlaC3+xrWT0hcMbbXT2bHCVPNR1Wp8YsXkdwFiTlD16FARODo1Jns/17zh7jlIJfPCmns5XIoFYwo5ikle1u/7HGg/pTzbwWmB84TV6JcVaSRciNvjI4TCxt78bQWcypJ2qsgTKOOFuDhEd18NsPpTP7xQniEvLWcAvYAr2UA7Pp28rr8x47WGxiVh0upONZzMsU9csudi/q2Kbagj5S/V+RGa4tjIXPuQh+ABa3QKE2mvNgfPMRKemMLj3Rs2FFoX58/j32p/mmaUo1I/Lr/5oqMV70oQByEA+cYQlxkcwU3B8khPOr2JYgZ+ekwEQ5jrSV/ke9dTdxW8mPpNSMBFVzfEB7ctFrdhowH3v1Riob3B1rwXVt6Pzf6hAKwFtlKG8GD36kFWks3O3NTby3jvgaOoosIUbmaUWXbs8ku6y1TSaY6Xov7qriooShkgbzO36fHynycSt1TuooNtyVUx1zNV/hdszH9uK72rcJ8Ic7nP9laZnzs7jH2FwJ8jAan3h94E33SiEDkdGwd0e7E2nCMw46TjsLnRLPQ7yM1m9somGzuIDEEZ7biKXLSgl43+e8vkT8CULCuej8Uv2YB/7GlzPVk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(7416014)(23010399003)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(11063799006)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?n4b9CLl9aKwaW3Kf0bKsgGLO6OzsSVf4EfYEK9SszOHUbk2CbsV7uCxAoFKm?=
+ =?us-ascii?Q?cD01JpJ/17eBo9Jk2DqYcc+xou2RoDtDM2di+QAAYmwvLo7Y0OA90WooNQRh?=
+ =?us-ascii?Q?FQo7ya9ycTjjAHGXSNkvY/1p9R9XkVHnF4FK0oec6Mch5IiUkx76axVemUw5?=
+ =?us-ascii?Q?VKVDAltZeaA/6plFBUcEGS28JVPiBgvqHhIzg4v/anHwfU7SkLcjSk7ZRpXE?=
+ =?us-ascii?Q?H/3yjRZqDudAskY/kzG6AwUblThhtHGYmOzdGd9KYG35g2fmUaaRnQnfur0h?=
+ =?us-ascii?Q?qdmB2hpAaJ0mzXqEET24zN9oAOCDpHUpUywiet5i8t/poA5sdjMgkqZY26Dc?=
+ =?us-ascii?Q?K3MRMIG/CRG86hOMUKMbcnygsNBjolPjXcUF09LEAjiB1h4ZZBKHc5zCWsrH?=
+ =?us-ascii?Q?L5R4I/isnP/efMYvyt+UGnUXClthPVFeHiP0in9sBNGam3r2BbmaopVj2Qhs?=
+ =?us-ascii?Q?oiPKIZIWvn322GUu0IKZfqiL1k/OUf9nE9Ba8bwsRftMNiJYsGKLVbUNvQAI?=
+ =?us-ascii?Q?BofvCZb6oy1WewnBpktfG8hibbUln/6o1O+09XISs4h9KQEIdOJraC8XRhx6?=
+ =?us-ascii?Q?SVyL1J1BItJqHS28yePowmtNpt4AHki0vJg8hXfQ1K2I/qW4I4C081AYP9go?=
+ =?us-ascii?Q?vdajqn2ojtBVrK3pFY3R7azHi6m0/Ef4t3efpoHR4svh+9qlkIlcbmcrg/t4?=
+ =?us-ascii?Q?8U0g0faY4Ns2PaUj8QngNVjMvl10RhOg9TuO0ZbwP7/jjBFU3sAV8JJo9APe?=
+ =?us-ascii?Q?1Z+gBc8TVNUPItjDMVffqVkBMwu8A6tBrqi7CaNqnGYqCvBVh+qOu7vfWwIh?=
+ =?us-ascii?Q?npT3Vl2Ax5LD7FDGP/vOYdexfqqIuL9TkRejYzKw9r4CDQSnZBFZCH1hcOnn?=
+ =?us-ascii?Q?BUtkJHShnrZ2fyAq13JWqcVF4I/CpknKVubU/TnXNCs/PVQuGp+Z7hGDAX4m?=
+ =?us-ascii?Q?x2zNbHD231HaJpIaSPGqxJT6HSAM/F0pW6HLpmBLZQD+5eWKhnzlevTC5kcN?=
+ =?us-ascii?Q?sN6/FbVmjVnz9+4vhDq6ztJeNxM2GZOux0yBfYXcMh5UtFCBFHUOVEK7F+4Z?=
+ =?us-ascii?Q?zY/vHSLveEq/SsgUv56KBbUvdFultVOIvGqHDVMsYRqsnKffPq2XJcXSOUvv?=
+ =?us-ascii?Q?0c6dvx1R6iUDUuZcdcbZI1TQfCqfVTvDoXkeupfI0c+eDupdE+QRgcYXo+oo?=
+ =?us-ascii?Q?TRZZP1/unTMBuCDrPKA+wLGXJ//2AC5POMrOga0Yn2FkHIcgz76RWeRbDS7F?=
+ =?us-ascii?Q?q8/gtSzHo+p1Q/3Z5RV8oiNTjwTooDAaQAsl9PG4z/DlM1g/6yTVrjAd+92M?=
+ =?us-ascii?Q?L/qCmhmrFh4cxXO8LR6y0tvaK95Fiq8qWLKF50U881w6L4wr87q4K/AlKCAR?=
+ =?us-ascii?Q?KWsa1R/UKBCoiSZ9ipwSJV7bCKqElziQHvIRE7+8RcE+D+9ViazwlATYZd8O?=
+ =?us-ascii?Q?iTfVWzC2ThCBlh5qf9kP6tS93580EAlEnGnVcqPhqKno4nZKdg0bNsAEguuN?=
+ =?us-ascii?Q?jedRQmaetwDd28g3umdV9YwFafEou7zx1Y1hMW8D27zU3b/l6+U3ULfQ7r11?=
+ =?us-ascii?Q?yxJ8sMPch45nHZ+P1C+xkwuWO08Taxzo1pMrYdtOo/e8Pdi3+jwmOAmEvbHP?=
+ =?us-ascii?Q?4qCz5kktQeynkSSg6Sdd3WxaQ8OB3DwQdbKuGOb+CL9x9+MdbCdEfqmM0T4z?=
+ =?us-ascii?Q?uGTNkfX/gnW7N0B0Qv+K6174IEzwGTzr/ryVwbmqxjpYTEzRKSGu+mGFU8HP?=
+ =?us-ascii?Q?aHkvXN+c37F5xF4uawtUzBRsy3WkZm7Z+J+BBP9UxxzMEaw2uNCJ?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 76e6c154-7725-4652-7268-08df4fec1bba
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:46:00.8449
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xPjs8mOBpBLQKSsV5EbkBQMxCpW4ARAWcy4hATB2yrC/6gy0vBDxUVSlowbBYBUpJdRoPsHStX2fYGTFNjd/Uw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF1394451C7
+X-Stat-Signature: 4gzsg18m5rdajqa5gahogoc8a8mdsutp
+X-Rspamd-Server: rspam03
 X-Rspam-User:
-X-Rspamd-Queue-Id: E8EFF2000F
-X-Stat-Signature: ie7goyrnxbd9pnm9u5g819m7th5knih8
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796157838-14998
-X-HE-Meta: U2FsdGVkX1/JhjCbpOfWZGItsfD7g+PKuAYGm0dHQyAqLEh2KU9wJ3ddmb020kAhJz69d01oNotB9yuJpOh2eui16XC0F5VGPoNo4+IeDSRHeie6vsXyvCtJooA5Y2O1jSnMF6bWItjBoXRYHwRFP7hx0SlGVbSz3gk8bXk8PhAsUsEpg6YTgC1i1/3V2TirFHgXAmnd6xbnsrnvhlVtycmatu8hG/Y9vwz+rHZh79ta2+2BUX3vpq6mW1r4JKKUwpaNMAsJvO6EyhReKDLsKz7n9ERkfZ9/T8JzpRtaxZdD8ocqnIXlbnbzLpWhzj81yjqNojMyef0hHFMWlaSMmU0RsrBp0V9KysUfzdXaYS+P9p9nN5PvHzb22LZFvJqSOkQUYsIYime5HGgvIUqNfVFSP1gOcEi3sVw+KgjrzCyqsjr4wPvdQTbHVhonFfVVZ4GUqWX0iEWN9ExDt0GqjLlkLJygUdrwqdzEuEubjA5ZBUmiURmJn9SWGEh4Y607R9wbc8ALLjvXZcBGFTbVLCBLORj+qOMAgexYS6JQXT8b1yjthcOlf6ZRnnjimWUkpGJcrGMDaAXKbukqRAIzuqG6bD0w0Df5kA9VhHrtsU0LQJEUa7EOuuu8oFzK0N9VWbW72zxKuBBwkQ/TUlmvKbxDj9mt3vA0hoTZ/3+J1h5nvDxyH6YIMtx8g7qKYrW952RRTDrCm7Y9EcRXNaDqWIovHLGPKQ7AxOowmDN3jf4lBq6q8WBLaqg/Gt+jfRTV3HftXkIXSvAYPDCrxME3drYvJQsjpywVKnK0/S6+JHIrRS+scQAsNMm+KPiUhzNUtqZ5yUbdkmrP59jZwSnWvQtkhFDunaxQNuNSBfHuTIjnjI/Xg5GUBaFfVspM/wiSD+EvAKGUqeS6fUuBUzZfayCGAXWsTz5DECcf8w+LB6/3JAL1K8MJDRyKZj9HEcNM8m3pfXMejrvh5Pg2gkl
- 7FFFSM+b
- dnjaI36Jc2MCkzwR26LH8kjzcnLQQYy0Ej5xaqOASVS03vnAA2DmGX9cPofjGW8ry008bo8+FNeqgFtU51mhiESGN1ipbMvLR8EXDBFiIG81lxiKLnBnJ0OpukvaXgyPiNMg81tO+Vjd3C+DND+mZr8/PPIw8tszqsm7HxA/uwql6N8Q4Dx3MRFdUOzjkIaN1habJeq7QQpJTddypIiyQtVPBrPgF1q59hjzNmsqh87fIucum+cqEb7UUWol/PcOXuQiNfWz00/Ouz5lN7spXgXI3018jdVgJWgOK7zspAcbllcD0FZqWR0cssbg0d3hBcTkQQEgIyLuhpGolOLbc6AX9DQZ4b2FhGdYPbrooOOcKtI6zOovuSu907dyXDBk7ktWRj81O1Xda7+nzOXH7t7I+L3x8AdLQKLKpOwSsjtF9ibM0g9tIqQ7JRhgyRXta7ugFnFKx7yCAHmQ6UywBvbv2wDN3m72uvkn6kn0AgbewPr0Mp24vVYcOFd0aFXz3y9Cp+5ybuLjYIAKRS8/UJb42JiNc/sPWPSk3oVDCkwRTc468yDir1nsMZ9ZyC2UJTFy07QcO66HQSEmBIRyQpILVoegoQDnSmyr9CKWS8ZZ7llwb38Rq6K+DotvM7ViC58+pqNILX5sBJI87KfhjsvMl8g/Q5qRYiISHzp1W8Isud2NdVwHraktwALAfn4o/vIq2NrSsapr8JmY=
+X-Rspamd-Queue-Id: E26844000C
+X-HE-Tag: 1796157968-136037
+X-HE-Meta: U2FsdGVkX1/fsl4a89KdrlN/UgXiSbTNtYd8lGRdPoRtkHh5pw60Wm23SfpXFbwNbIASu8xeNjJpuG7oCIVYPpVwyLF2x8DXSvwtpuPjdQ7aTlrv3TTZovxXfAkRWqG6lkmzQToMulITaGjJpNWKtqZMW+bCfcSa+gyvZxIFSFFItW2jbvKfKyWe1Yf+QNgYxoi7lSwtKdjjNgEFSMab9LFTXLSwnMdbi5hpsMVMv+eLweytUoxZWKmD+OU5QwcI9E1g7ezoQrwWrlgiIcjhSbahK2x1X3MXhre7immTe5fKjpqK0TxSWgoMrG1y9CxScO6E+lrO8LAeSVc6ThmYZIqrkONaVIxQa0Hi5/KcgLhn4n8POI6ssMazWq11dHnH4Ha1uZwoIQK6DDXiFH3ncGOBh9Mqs7yogc56TKSr4SgIZBGu/UOyL4NqZJIkLmPpePiBi++dG70KXaVXrZEIqKbCt6Bub5LZGO48WncvMzqn6V3zEQQq7OQxu0rOOqHxTbFVxVdji767LFWGAmuNzmqKt49znJPHikXdaMm1v8Z9kmF0kisdlt6AxkkbeW6N317F4jjOtIJJMdo8NFTUdZlMYldf+u2JhvEepfishgpRg1bPsbRwDdW/0IM1xrPcij+lVqBBDWTemMCfvW+hXajlFCFdHBsaJjl0+JNg8aRC2N2cc/gXjx+Of4LLXvOBhdAx2kG8+CkOkAH4iIJPs8ovoXIFSQ6MEMGmkiwo3RuLN45gRE2LWDxNojcSjjOqaXSE60hQe/ZiCtOy1TYAk9vJzBODIktOydXbOHJGvh+8KtOyFKyBQyXVw2Ov3lzkfYreb58UBWsWvr0NbQV9acyfYi/x2XznnyDVIyuoiSY0OjgydIOhbcZgZXNV2V4XJ33vwP3/BuBTn1W+fYYcrkdtiGqAJfb/mdxkxJyunJSgKAERFr01AUw1M5L6nn5BGDwZtpI2fYQcCyqnxZ9
+ 7bq1bR5x
+ z6UM2KVCiWezCOfEHKb7dvmf48ZUhIYQGWGiEekfGHuYp1U5j5r0NNa4fP6I7arruzVCfaHrVPZTq8epC2j1gkqw4AMMMXrqFaaoL6agW6OodC6Y/oHPw8IXBRF2qKYvl2UhVJ/3ycSr4mNBhutrmshOLNxZUH0v+eRLSA0/QRJ9j1jDiHIjrxt6vgeWuTohtJTOPvFfc9qQdnkSqXoiAPnjottuBdeVYKCf3OM5OumEK+wd32+AtgDCfIhqmA9FGwlY5NmWQFpt51VJjWpqyDwV8kOzgnkZ7eJbzlcL2BJjS0CiXIBCd4RdNhjMECdQzro9wyfOZNuBUbN6cGRvTK5YYdpEsBRbgqV0Vd8CGzKylF7hZUmFpa8QCQID/hS02Rp2E16RQQgxOqHBrNSAj9s665ropfgUuJM1lJIQFBLdRLM3hxKJ5gMqnO360mAZ/yHO4h3oJsJpsl/x+Wgx7lzMpzwI/1xcv/neExJLSpBBpx8DO/Cd4rSt+f12F1T/giAiubxhJqSVIRwna3Q5K4LPTR0Pvz+DxrZIYZo8a/8eyJZouVoEs7q7O7dvhxk1g0MAtdy2CE/jVM3u4lCDTbTkjNpckySv7Tt4vjuaKmjlWz6j1gE5Dr1TfT+sWIFtIQr8vFPkztkzhOBDqL8cvGmo8RAh/+JTIobfDekfMG0ORsSOAJe8hIRvCVGAusgtYaSmQHXK++clr9/63ofB5RkVzIrvFOtAUznltOIkz1IdZlz1d234U5jTPnBVe7zINh/dCIgtS3vPQMDQzRvZu4yw5pRTGXx9tByq2Sp7W70cNtYLghejoPzDtNgU+p7sXvDBOKyqkkzXlto7p6nMPKY3oFQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -157,217 +194,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 3:23=E2=80=AFAM Mike Rapoport (Microsoft)
-<rppt@kernel.org> wrote:
->
-> The core keeps a counter of the direct map entries at every page table
-> level. A split moves an entry to the level below and counts a
-> direct_map_level2_splits or direct_map_level3_splits event in /proc/vmsta=
-t.
-> The counters start from what the architecture mapped.
->
-> arm64 never counts its linear map, so the core finds no large pages to ta=
-ke
-> a split from, and the split events stay at zero.
->
-> Count the linear map when it is created at boot and on memory hotplug, an=
-d
-> when memory is removed. map_mem() maps the kernel alias and the KFENCE po=
-ol
-> before it maps all of memory over them, so only the entries that were emp=
-ty
-> count. The split of the linear map at boot, when not all CPUs support
-> BBML3, bypasses the core, so count its splits as well.
->
-> Report the counters in /proc/meminfo.
+On Tue, Dec 01, 2026 at 11:02:36AM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 20:44, Gregory Price (Meta) wrote:
+> > On 2026-11-27 18:01 -0500, Yury Norov wrote:
+> >> The runtime nodemask conversion limits source iteration and weight
+> >> calculations in do_migrate_pages() to the runtime node range. Reject
+> >> userspace source masks containing node IDs at or above nr_node_ids
+> >> instead of silently ignoring those bits during migration selection.
+> >>
+> > 
+> > So previously a migrate_pages() call with:
+> >    nr_node_ids = 2
+> >    possible_nodes = {0,1}
+> >    source_nodes = {0,65}
+> >    dest_nodes = {1}
+> > 
+> > Would have successfully migrated memory from node0 to node1, and
+> > this change now returns -EINVAL.
+> > 
+> >> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
+> >> -EINVAL if any source bit lies outside the runtime range. Keep the
+> >> existing destination permission checks and the do_migrate_pages() API.
+> > 
+> > Can we just strip those nodes from 'old' instead?  That would keep
+> > userspace behavior the same.
+> 
+> I'd prefer that as well.
 
-Hi Mike,
+The nodes here are the actual nodes, not relative indexes like in the
+following patch, so when user passes a non-existent node, that sounds
+like an error to me.
 
-I had been working on this a couple of months ago. Please refer to
-this patch: https://lore.kernel.org/linux-arm-kernel/20260609214205.1260279=
--1-yang@os.amperecomputing.com/
+The real question is: is there any userspace app relying on the
+current behavior? If yes - we don't break userspace. If no, I'd
+consider tightening the interface.
 
-There are three tricky things for ARM64 if I remember correctly (my
-memory is a little vague):
-1. ARM64 supports CONT_PTE/CONT_PMD, we do prefer show the counters
-for them too.
-2. Memory hotunplug. The current memory hotunplug code doesn't handle
-CONT_PTE/CONT_PMD because it is unnecessary if we don't need to count
-the direct mapping entries.
-3. Locking. IIRC, x86 protects the counters update with pgd_lock.
-IIUC, ARM64 should need such a lock too.
-
-Anyway I don't think I'm going to have time to work on this. So please
-feel free to take the patch.
-
-Thanks,
-Yang
-
->
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
->  arch/arm64/mm/mmu.c      | 28 ++++++++++++++++++++++++++++
->  arch/arm64/mm/pageattr.c | 13 +++++++++++++
->  2 files changed, 41 insertions(+)
->
-> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-> index 40c5ac95f574..c415b81fb6f3 100644
-> --- a/arch/arm64/mm/mmu.c
-> +++ b/arch/arm64/mm/mmu.c
-> @@ -160,9 +160,19 @@ static void init_clear_pgtable(void *table)
->         dsb(ishst);
->  }
->
-> +static void linear_map_count(unsigned long addr, enum pgtable_level leve=
-l,
-> +                            long nr)
-> +{
-> +       if (__is_lm_address(addr))
-> +               direct_map_count_update(level, nr);
-> +}
-> +
->  static void init_pte(pte_t *ptep, unsigned long addr, unsigned long end,
->                      phys_addr_t phys, pgprot_t prot)
->  {
-> +       unsigned long start =3D addr;
-> +       long nr =3D 0;
-> +
->         do {
->                 pte_t old_pte =3D __ptep_get(ptep);
->
-> @@ -179,8 +189,12 @@ static void init_pte(pte_t *ptep, unsigned long addr=
-, unsigned long end,
->                 BUG_ON(!pgattr_change_is_safe(pte_val(old_pte),
->                                               pte_val(__ptep_get(ptep))))=
-;
->
-> +               if (pte_none(old_pte))
-> +                       nr++;
->                 phys +=3D PAGE_SIZE;
->         } while (ptep++, addr +=3D PAGE_SIZE, addr !=3D end);
-> +
-> +       linear_map_count(start, PGTABLE_LEVEL_PTE, nr);
->  }
->
->  static bool pte_range_has_valid_noncont(pte_t *ptep)
-> @@ -274,6 +288,9 @@ static int init_pmd(pmd_t *pmdp, unsigned long addr, =
-unsigned long end,
->                          */
->                         BUG_ON(!pgattr_change_is_safe(pmd_val(old_pmd),
->                                                       READ_ONCE(pmd_val(*=
-pmdp))));
-> +
-> +                       if (pmd_none(old_pmd))
-> +                               linear_map_count(addr, PGTABLE_LEVEL_PMD,=
- 1);
->                 } else {
->                         int ret;
->
-> @@ -410,6 +427,9 @@ static int alloc_init_pud(p4d_t *p4dp, unsigned long =
-addr, unsigned long end,
->                          */
->                         BUG_ON(!pgattr_change_is_safe(pud_val(old_pud),
->                                                       READ_ONCE(pud_val(*=
-pudp))));
-> +
-> +                       if (pud_none(old_pud))
-> +                               linear_map_count(addr, PGTABLE_LEVEL_PUD,=
- 1);
->                 } else {
->                         ret =3D alloc_init_cont_pmd(pudp, addr, next, phy=
-s, prot,
->                                                   pgtable_alloc, flags);
-> @@ -750,6 +770,7 @@ static int split_to_ptes_pud_entry(pud_t *pudp, unsig=
-ned long addr,
->                 return -ENOMEM;
->
->         split_pud(pudp, pud, pmdp, false);
-> +       direct_map_count_split(PGTABLE_LEVEL_PUD);
->
->         return 0;
->  }
-> @@ -771,6 +792,7 @@ static int split_to_ptes_pmd_entry(pmd_t *pmdp, unsig=
-ned long addr,
->         if (pmd_cont(pmd))
->                 split_contpmd(pmdp);
->         split_pmd(pmdp, pmd, ptep, false);
-> +       direct_map_count_split(PGTABLE_LEVEL_PMD);
->
->         /*
->          * We have split the pmd directly to ptes so there is no need to
-> @@ -1424,6 +1446,8 @@ static void unmap_hotplug_pte_range(pmd_t *pmdp, un=
-signed long addr,
->                         flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
->                         free_hotplug_page_range(pte_page(pte),
->                                                 PAGE_SIZE, altmap);
-> +               } else {
-> +                       direct_map_count_update(PGTABLE_LEVEL_PTE, -1);
->                 }
->                 /* unmap_hotplug_range() flushes TLB for !free_mapped */
->         } while (addr +=3D PAGE_SIZE, addr < end);
-> @@ -1458,6 +1482,8 @@ static void unmap_hotplug_pmd_range(pud_t *pudp, un=
-signed long addr,
->                                 flush_tlb_kernel_range(addr, addr + PAGE_=
-SIZE);
->                                 free_hotplug_page_range(pmd_page(pmd),
->                                                         PMD_SIZE, altmap)=
-;
-> +                       } else {
-> +                               direct_map_count_update(PGTABLE_LEVEL_PMD=
-, -1);
->                         }
->                         /* unmap_hotplug_range() flushes TLB for !free_ma=
-pped */
->                         continue;
-> @@ -1489,6 +1515,8 @@ static void unmap_hotplug_pud_range(p4d_t *p4dp, un=
-signed long addr,
->                                 flush_tlb_kernel_range(addr, addr + PAGE_=
-SIZE);
->                                 free_hotplug_page_range(pud_page(pud),
->                                                         PUD_SIZE, altmap)=
-;
-> +                       } else {
-> +                               direct_map_count_update(PGTABLE_LEVEL_PUD=
-, -1);
->                         }
->                         /* unmap_hotplug_range() flushes TLB for !free_ma=
-pped */
->                         continue;
-> diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
-> index a2f5266b77b2..5e6782ef4b6c 100644
-> --- a/arch/arm64/mm/pageattr.c
-> +++ b/arch/arm64/mm/pageattr.c
-> @@ -9,6 +9,7 @@
->  #include <linux/sched.h>
->  #include <linux/vmalloc.h>
->  #include <linux/pageattr.h>
-> +#include <linux/proc_fs.h>
->
->  #include <asm/cacheflush.h>
->  #include <asm/pgtable-prot.h>
-> @@ -16,6 +17,18 @@
->  #include <asm/tlbflush.h>
->  #include <asm/kfence.h>
->
-> +#ifdef CONFIG_PROC_FS
-> +void arch_report_meminfo(struct seq_file *m)
-> +{
-> +       unsigned long levels =3D BIT(PGTABLE_LEVEL_PTE) | BIT(PGTABLE_LEV=
-EL_PMD);
-> +
-> +       if (pud_sect_supported())
-> +               levels |=3D BIT(PGTABLE_LEVEL_PUD);
-> +
-> +       cpa_report_meminfo(m, levels);
-> +}
-> +#endif
-> +
->  void arch_cpa_decode_leaf(struct cpa_leaf *leaf)
->  {
->         enum pgtable_level level =3D leaf->level;
->
-> --
-> 2.53.0
->
->
+But anyways, interface changes are not the purpose of this series. So
+if there are no objections, I'll simply drop the patch.
 
