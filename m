@@ -1,75 +1,76 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BDBC606A320
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A581606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSidkZAZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBR+oly+
 Received: by kanga.kvack.org (Postfix)
-	id 51A4F6B0654; Tue,  1 Dec 2026 12:51:12 -0500 (EST)
+	id C20F96B05D7; Tue,  1 Dec 2026 12:51:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4CAD26B0655; Tue,  1 Dec 2026 12:51:12 -0500 (EST)
+	id BF8AE6B0640; Tue,  1 Dec 2026 12:51:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BA976B0658; Tue,  1 Dec 2026 12:51:12 -0500 (EST)
+	id B0EDE6B067F; Tue,  1 Dec 2026 12:51:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D48A16B0654
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:51:11 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8AAF56B05D7
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:51:52 -0500 (EST)
 Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 753F3160F7F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:51:11 +0000 (UTC)
-X-FDA: 85496155542.03.2BB3E8A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 8FCEB40002
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:51:09 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZSidkZAZ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 15B70120F81
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:51:52 +0000 (UTC)
+X-FDA: 85496157264.03.3312DA6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 37C89C0010
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:51:50 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JBR+oly+;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796147469;
-	b=Xm7pc2T/dh+T90O7LOYgqa+JpcEk+ZHQyYzEqjINtYQsElyBVnYriPKGAxLTCnFtLw0w7m
-	kv2JD5+JPjMGfVkqIBSgd+3nZZGKUZoZ06gK1IQk6+l/1Qd5lr4mHAu7slxrF6TgMJFQfx
-	9OqDFbthis4m679EuivB1UY7BZqhVaA=
+	t=1796147510;
+	b=uxfZ73QwkfqSm94b1Xzoedw76eekdATDFLflmCYEXxcFp0KKIlFXZeQIK4AtqjisTIa4fs
+	5FFdwaM77adIpLwPXKKw/G280D2FYJlehknXhsYBkD8jmh1lyr0Wi5iiyFuX0Hk1Ti7tte
+	jDD0WSCtdklk3hGmDpabwn90ccDyBMg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796147469;
+	s=arc-20220608; t=1796147510;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
-	b=hF36m7itImV5C+P0p7Gay1Pb6XuG7FmVjmwV2LVifQYfFXLMcRhxXvV09gv3MX3tZUFo/a
-	agMtPRRpAtJ9/flPsd48isdha+uEdkm9qU/ZrcNjqRJj3bHnmNo1f1WnoQXUeOdoa5j+SZ
-	oQV6x2RpoRVKzMAIOnSLoXiCv9z93Lo=
+	bh=Dw1mRUqJgU8jNFnBYVP5+9uHzditVuASncyt4KCbCYE=;
+	b=h0CiFUvJwgS+hQbOx5a7J2/1cD2SWMUuE/oILxz1dc+tm/G21zhPo7RnCmykfmLaFUQPWu
+	u817DqK9xKRXsMuny40QqUVYxmYA2rbdwS/QZhiZP8ef3XpHoGkXifZH8E0nVVebEqp1dj
+	BL/YeFs7RlJ8dHlNLatvocX3RRTLpvg=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZSidkZAZ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JBR+oly+;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BA3BB419E8;
-	Tue,  1 Dec 2026 17:51:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412641F000C1;
-	Tue,  1 Dec 2026 17:50:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AEF656061C;
+	Tue,  1 Dec 2026 17:51:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F41D1F000C1;
+	Tue,  1 Dec 2026 17:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147468;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
+	s=k20260515; t=1796147509;
+	bh=Dw1mRUqJgU8jNFnBYVP5+9uHzditVuASncyt4KCbCYE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZSidkZAZrw7ugj0flvxo9xTivQTTJI4V8v5HgQ37ZDw54kJXZYcuJlfSKNOLCoBam
-	 XOEzz4FAzI5CwhW5H8bk5vGX3DrDPFkM4COxgLkTabuLvLS73IlcyOB7bGVi271ACw
-	 +4l+RQ7+xMvq4aDbPMsN7JCKuL6vwdiKTrgRk3krJj2dllcMxPMeG1g9bnNZfRolQx
-	 NsowC295UJN66IThyhpJQgsZbhzffUpQG330G5aBMkfD6qJnp6/4g6h1JxrrYjrYjJ
-	 wzMa1dJmh2+uieXoFBGpczbMbuR8Bw8OW0htj8A/G31Rb4DrQaBspqrXwqcuGsN3qQ
-	 Wil15qgn+ulAg==
-Message-ID: <2e59f6bf-d24c-481f-bf06-3065c4cb51d8@kernel.org>
-Date: Tue, 1 Dec 2026 18:50:49 +0100
+	b=JBR+oly+cDCirvCJnP5/rZThXortL6peZSfO2USuZbwrADUWkkbGaXrWIPHdQe+3J
+	 bgkC2fIu4sdLOQI0+VRM7MRgF4pFd6shRKkjGsgMX1m0p8xSII8sEyKJrshZp3lDlK
+	 i1BslhRjQZYpaiyC1OiaxpRMBRGBo0U5jD1MNqdaMhHeX+8R/wrR93DWdgzSXsx6dV
+	 ZRiSMZfZq+2bc5+GGRO/ckagREnZXNlNGHF8hdFZt04ilP5Kotpe2BzQ065GIcRe/+
+	 sYwktxmAR5mmeF/ERRG5QX66UnuKQPGLdnoUAyfP05A6BfJOYYSmnIxle9ihNmhKrm
+	 JlC9nx80Vfttw==
+Message-ID: <fb2de06f-67d5-44c3-8a6c-c9af571765c3@kernel.org>
+Date: Tue, 1 Dec 2026 18:51:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+Subject: Re: [PATCH v4 01/20] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
+ Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
  Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
@@ -92,14 +93,11 @@ To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
  Jonas Bonn <jonas@southpole.se>,
  Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
  Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
- Muhammad Usama Anjum <usama.anjum@arm.com>,
- Sohil Mehta <sohil.mehta@intel.com>
+Cc: linux-mm@kvack.org, kvm@vger.kernel.org,
+ Muhammad Usama Anjum <usama.anjum@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-1-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243885@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -146,21 +144,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+In-Reply-To: <sashiko-outbox-243885@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: gu57z5cyqx8xmypyo14ox9r73guos5ck
-X-Rspamd-Queue-Id: 8FCEB40002
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 37C89C0010
+X-Rspam-User:
+X-Stat-Signature: pgjic65ahwffrygj7qag89zw5fn11bjx
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796147469-161676
-X-HE-Meta: U2FsdGVkX1+BcUYGm5RNBg0UT6J//N+/cJYzpPAdS9G9mT8Y4gGgVMizUrgAn7fUzMR4V79e1PU9CIaVVKnFj9D1QzzLTpnTb9fJpYRHNFsN3e6Lr1Hg40fEeqTa7FlisqFACYnpVw+wWWQ5HhmJTaYT/amYB4ka9jS/YBwJsPL95DSCxDEvSRP1gvdn4QeN078cHI9ThQbISjyeYrcFNnDg9chOUYNxCmvsZUM8x7JaqJbO/d4oi0ZtDmXSV6gE9bqJ2WVNfGytBOIsMTtsydbMlwOZb8TVUt8ovMAbvQSLsCpmZhDQgxXc1AOACA0xAHaLC4UO1/o4xDDrLN3QU7vSPnd+HaMNdGAOAOLbMvzW7HmQw7aMnDKQ5nRobbbPL2c2TGtKBX1UPJC+d/XD9XPBFM9UrhtCkA8D6XGMjDESycWkTon8WmGTpvC8fujkc7OPMnHbatopVHhn80lnFRcbYSClEnyZ4hxQuCxWNEwaM+6kXJRurXyXQ94OYEG2o2/oKw15+aUFfKHCFQ6kM+R5q+RruDZ2nT+p5U82AueSIytaCjWVLGaTqHUpI/JHPbxjAUP73ff37HXiT4UnUD12yJGRYOlsl5hh6r+e0xiaE4+1fBcai9vttCYHNMv7Ha5h5PwMnn9wjatKW9hpmcF6IG8AlEsEJ1tmkwyU9co8FTZJbXI8Wff8JDbr08taIpwRCe7TgoWtdHVf14sS+JCE7mFGbTUDKscrK8X5hJG1jPqi89CoIQIsvoK3ZALyx5IPR1ybq9qymY0FM6w6W6LWkZWkwWEXr5ZEccTsR37E7LTYACAZWmCJKuZix4v1y0gzd8JYnsKF8rypiSAS4GWD5degIfxycl7J5GF+nJODmhC1x6ZZjxopTl7o7Xji1FYoCiQQD0CdV0PFy6UesUA8i/c9ODQuQc+0EtcB+IjaDs+Ek2Mj5MYtYPNaIlVlYDr85aZtiiUrp259zc7
- oGi2KCzD
- GK4HJ9TKDpmbIyyCSvPq+1GSx1pEECp7GycDiAUNEpnV0NsABi7EKkuW7ivtJaS2Yyzdr08Tf+GvUgnggs2LuZ0GnwYdhP7xbaxeJBvROnMBxa7i6nUK5vKWcq9VSpf10RvBEvkh640QS7UZiwjgxDT+WVAcrXUR1l4xWuj+ch+znaEjjxQNZzFTMjzVJREG+k3TRAIhd7UKevjozpUed91XkYMKq/zqz1D4hpDmmdjirx0yhMCahM7pOIVf8HIJPJ+voPx5m+3gbJlCJYgYxpl3LhMW2uHWh6quhjKCNgNeRmpmePIe2XA0/ruqQV/8E6lwvghyD04PD3MRc/eHjTLhWVdQtxHArFIAA5/NY1Ky5THYvPYk4anM4jmLLer/NAWuhe4HnQfNjdV7Oe/H9Yq20pr4CWGRIwOQj4JO4jxxkwSRXYeLNwGN/3ywjan4kiOp4p9YVUzulLeYhx0uf6mSKpCBKjgzOxe1dZgfMmxRgHXKdyiDl1jfMF8onehIDh1YRig/h0bTWEYigpeCKmfbuyg==
+X-HE-Tag: 1796147510-843800
+X-HE-Meta: U2FsdGVkX1/uiLcGjPsQoZAOoDON5ehfEMrZaKszwIHGH6iAC9/uyt2IYEtSVEG3yWlkk8JO+COpT53c7ohpDhZEAPuHFpTZ3hUlFWqQhyJgNpn0pp9MP8LMHLonwlXIYAJJXk5fJc2kqiVMP2yuKE82zWXpCADMsBoithgBvhkauhh9czrbzq3Xod+DRcpvMYaURgKdqMEHPVbfszx2tiqYlMBhuBYyp2eRKztLRRCHjnIorZG12hhrPNeLPd36OQSnb01hSzRPcLyrm6MGj4K+6kXkaSn8L8wJBJUpa7fkAoWMig4f1dlJwmmytV7z/kxSnHN08MvPCR1HoH7qGSUAeg8xMZTKgi/NZl3yuFhQySPO5oUtv6qKBEDsdzICdBJx7h6BrxXmo5CN8aQlfMyLYuKV2TT5mdOmkLnpXu48WSEVbESZWizmPBRnUrM+cktWuHY9Nj6CZhOlnp/Qp4ikt4OsHMwojzg/G7SUgBLTfs59wLNnAd1Ycyf8DKZogg8UgIduuxOWqP6ZdNMPAJX+tPhNIXJ/PlRYQaE9/vo8OzlVFyFQN6VDl9Xpp0u5rSwbruTFWZbmUBNLbm+UNVphF/DgD0TUPHll2y/itpg7rD9PvftVLP2M1Qrsn0ag4+SZEtP30pIQKwVCFqWma6FGDuuf/qsvnDg5uc3i8EPdmA6IwoDB0euPwaTdArhF48Xv/f/ypKTv4hcWo/A5TGZZPoDhpo4tmJmpnEJ4lGIXvw9A/3JiXYv+bGlijSYmxafawFgbWajfzZEkjewCcBb/Dv+w3ZHSm6WIN5O6aRbTZ7UVwI1d6EezmZQZIPfVJyLRqbARSpq5LxNwUESbpd8w45YzfoVKlGytbUn5+azDt2WlDFXhFPYsAPQpaDq33zWymkoeBox/Kov18oB+UBjepWyCEtLstBOinf6gYMds5Se8uDzCs7cewIlqYw43gr6SO2Ga2JwSZ4BzEFq
+ aQLUTJEn
+ hQaY9GdSxzdoDvGhTqYlSWpihaP0zwIdr0/cz+IKiW5OfX3Yc1tCrSh0WWwPN3njFwwEoGRuLUpuG3u+CrFVDSsu/qJm9lH5jSHjxL+Rjj95m5k2hT1ctHVyGh+e29X5vSZ8+q0R5+t/Hvhz4T4wE/P3q+kjYkKXhnr5g6KAYDJlwF0xr1HT/IkFAWCCjSTyqRjaQMIYvEOsPsSgE0t2eutbE/qGYyfy22+Njco+qQqM6JkEjcr1FVVHdHH3XWqhoUfzYBssmM97I7eYCkCapRCCIBrs9R86s6QIrjAL/+DhMGK4sKnPYe3NuZiIhSdS7XxaPoQYQHtlvaxkYonO0Q3eAtFX3M20rFREoU7jRKBN7FQvJdC7fH6UXSfXXUAiSY6Qk1/ut47P+QSj/n29ims9hl9GOgInY5sB9durXZF0FQP/nOfZjZTb2oxTvNpztoKjKjfZ/6/6De+dcGqBSJX37+6shLAW01Z4/TeWKnygcK7dcMnaZJVObdgXakWhcAOm/LEgrM0GhbIRjT7DsOHCvbI3tKGozkuAMksq2kakZKTM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -169,19 +167,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 18:07, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
+On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] mm/pgtable: malformed Fixes trailer and invalid SHA in commit
+>   message
 
-I just sent out Sashiko stuff. You sent out v4 just before the embargo ended,
-should have checked there.
+Yes, that needs a fixup.
+
+> - [Low] mm/pgtable: commit subject names pgd instead of pmd in
+>   offset_lockless list
+
+That as well, I fixed that up on the patches I picked earlier.
 
 -- 
 Cheers,
