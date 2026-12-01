@@ -1,64 +1,64 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7392C606A322
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66B4C606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 17:55:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MiVa5uSn
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=I84nmXpC
 Received: by kanga.kvack.org (Postfix)
-	id 6F9FF6B05DC; Tue,  1 Dec 2026 12:55:37 -0500 (EST)
+	id 60F906B05FD; Tue,  1 Dec 2026 12:55:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6D2386B0650; Tue,  1 Dec 2026 12:55:37 -0500 (EST)
+	id 5E7F26B060A; Tue,  1 Dec 2026 12:55:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 60FE96B0652; Tue,  1 Dec 2026 12:55:37 -0500 (EST)
+	id 524916B068A; Tue,  1 Dec 2026 12:55:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
-	by kanga.kvack.org (Postfix) with ESMTP id 309A26B05DC
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:55:37 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 88DFB140F3C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:55:36 +0000 (UTC)
-X-FDA: 85496166672.05.0F5EA84
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id B478BC0009
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:55:34 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=MiVa5uSn;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 29B186B05FD
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 12:55:51 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 984ECA8FAA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:55:50 +0000 (UTC)
+X-FDA: 85496167260.19.1FFC726
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id D4DA310000D
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 17:55:48 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=I84nmXpC;
 	dmarc=none;
-	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	spf=pass (imf05.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796147734;
-	b=tq1Gzh9AY+M4bo0+Uccq6bcN5IBoVYVrfXr/0YLjs0kAWQqcXpmCF/OHjFl8Q6x1EVuYdz
-	c4MFsGXct3ISF+jJGy6bCbJRbx4nliTHsW4yWMmSB4MP4UcsJU0t1lkZur/nCPuNPnnoSU
-	l3JdB4BWCHYZj3DSm/NdrxLsZiJrsyc=
+	t=1796147749;
+	b=aTi5zXI1W0IdI3K7M+ZdLkxJsWK41+yeuW11enJAUoa+ifYTlkYI7aXlKNN6a05grAOwaU
+	Clm1pGZ5Jbae30XvrobdqdFSITFpxsIIslxcs/SSUzihxZ+Pwv++SRHvr1UfcArmlaUp71
+	YU9+1L3a34ceqpUL4Rcf3vWfBx7/LfE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796147734;
+	s=arc-20220608; t=1796147749;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1g+nCrW1/rNcrZZ1HnXEEwUtrGPgloQygYo01ZUIPeg=;
-	b=u3Lx6xvaYKEQ5/poVQMaSNjlSsg3XtqFdQ4EeHqHJaieFuUhDrpHhAlWygw8/odL05DRom
-	npLmPY3FcRTYjNSLrryrRCablCIGUtQCT4zIoG9A6iGwXSNibcnUqGd524rZodXt3LfZ6W
-	xMV51XfQPS/i/KZiN1VOOzwDB2/KyuY=
+	bh=2GjZvd2gJypJESYdqQ1Kn3GAvdQiHpAA9xcqApvdX/Q=;
+	b=njWA57Gt/2MGtqunQSvh9MYsCrwbo0T3VHabOuCZ+AV9610ll5YHi81EcCtgd7DaNGiCNc
+	Xx/Pe+SWl3IlyuEa12vWB+eCh587EOydWs5xxe+hRkmI8wiRhEA1OG4oenjqLoyOkUTB8Y
+	9dNxJcJfR68y/P39Exf9JTgfRGFj6xM=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=MiVa5uSn;
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=I84nmXpC;
 	dmarc=none;
-	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	spf=pass (imf05.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 306B26061C;
-	Tue,  1 Dec 2026 17:55:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6EA1F00893;
-	Tue,  1 Dec 2026 17:55:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 16A8A43ABE;
+	Tue,  1 Dec 2026 17:55:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7179E1F000C1;
+	Tue,  1 Dec 2026 17:55:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796147733;
-	bh=1g+nCrW1/rNcrZZ1HnXEEwUtrGPgloQygYo01ZUIPeg=;
+	d=linux-foundation.org; s=korg; t=1796147748;
+	bh=2GjZvd2gJypJESYdqQ1Kn3GAvdQiHpAA9xcqApvdX/Q=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MiVa5uSnVKMYBH1ya97sCV6eoj88kXK2+ANicVdjQwd6YVxxnQlk++GgnTv30uMvP
-	 eSHGVZh9V5XGbyK9RH2Ao0874qkdqJ4a+gKOURZayTJK38Nv+I6Jd3y/ehgIDzoaEp
-	 B99PKc6xU0Yp644Ye2x8rGR4N4m8MoYwVql5dejI=
-Date: Tue, 1 Dec 2026 09:55:32 -0800
+	b=I84nmXpCd9qfjicOAcyUKBVZBfOWQjAXe8OYghdTrlhktKpz0rB3LuvEeeYeskar9
+	 UMr4TQvNomIZy4Mjknl0ijgn0lTdqbFFu4as8l6E7fDpWKKkIPDf+EhV47Nh/HsmN5
+	 GuRes5CpLytAepx/G6tUI4RLEd+J97CvYTCGE+fM=
+Date: Tue, 1 Dec 2026 09:55:47 -0800
 From: Andrew Morton <akpm@linux-foundation.org>
 To: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal
@@ -69,28 +69,29 @@ Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal
  "T . J . Mercier" <tjmercier@google.com>, Usama Arif
  <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>,
  cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/11] cgroup: don't hold cgroup_mutex for
- cgroup.kill and cgroup.freeze
-Message-Id: <20261201095532.6e638bcaea0119ef81c69c54@linux-foundation.org>
-In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+Subject: Re: [PATCH v2 07/11] selftests/cgroup: test the frozen state of a
+ cgroup with tasks and children
+Message-Id: <20261201095547.b8a2bdff190875397cf62a0a@linux-foundation.org>
+In-Reply-To: <20261130173425.4117363-8-shakeel.butt@linux.dev>
 References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+	<20261130173425.4117363-8-shakeel.butt@linux.dev>
 X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 5gjshrdxy6yn4ekobgi4pc74gc4xm8bp
-X-Rspamd-Queue-Id: B478BC0009
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: D4DA310000D
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796147734-252510
-X-HE-Meta: U2FsdGVkX18ccoGYa0gwwa6oqjOqSsG8+f7ly02FLjJ95Jv4jtVo1Cu56N3xnjAWmEhE2MutW4Envy2uO9DMR9tV0FDNMePwwjW0snUtOvEkad/UiUI6BS0XGXuVz57zbWyUgF4/U6px5p+maCFtZuFQ6V1hK73UtFar6vT57o1PF/oxfGlwC1E35Ag6LhxIY03qF3GCdcueDKXT5iKo4/yOC1/JsgB/JTEZCB+pN/3VKOkzWRBwSuZ5Y56ubMCsSEetrmzlm2pKXZeSD2iWc7F/7scaFA9M4yDADh+RzmcFeUJjVutAhLoB7j9TJdyOpzdNJTvgAimrVbNryAqq488keQykBaHqcAF6R2uBqex5fn/aDCZgixHUW5DwjRPPvf51Hp0S+oH3HSb8wiLs8/Gdga8cLvbtGYix9Ra6rPpIHZOpy11rthf6sXKM9itTAdoPhWmoieSrGvJOyNt+5rykWz8lUNxuJ4sjVctiJInE70Ad2pm9sBVqTTGKhi0KBq12/QxmJbWSZFcs9NOqtH3kBk+H5S08UkwA8xKqGx3Qb4XpJZS0L37UBnjzpqWt/6XOlQjMXptJao3Ku4LHWg37XktVeK+g5RpgpaVcl55mELO2yuGKrdd4OfP06qdKjCkgKHgS59ZaictwS48oU1allTbH87+IBMTAlAkwzT1b07O+/EXedexYwXelZCRCMKR1UE4Co1w0LeXI/X0Org/sKlPgPCu/3wmV2HFvVSO86Mbz+2Ywrv4Yva9GTEYbxe85o4Q1xpLeL9hegOoalrbeouqfb208OpMDB9zhEzIlgpK6VKDGpR5UlTeR3P/JQ7L08ss+w3ptAw8xdNEVB6l3aBwLScKAx5rUzaI0KB8tXfspdnI4jlFDy2iPT33E6MulE4RgxcZw+XcYoBt3ntCTe4mfZJOLWhrqnPXu2w6SS9/B8b/SuRPh40306wqAWeYAwOfYMwgT/QqEgvS
- yW3J6aXT
- hgABLLXPndpwIBxvD2AoqX7zeUxoLC+6CwAoiCI5+snE/4/3jfE2XneSt3Xi/1l6Y0NvdKmobXMTv9vt978YzfI8yh0jClE0T4p+T5hL7DpB95k90yyN8Gx12z9e/tY+XJlvepnkiwJFUZ/DGGg93i7TlHqbMYbAngT07xtAkvHrsC8tTfZZu4i8RkUaYwnCLRZ4FxNXPT/Vvi7FxI7eD7/nIr8RpOM3a2lI/k8b15KcGuo/KlmkY3n9slEX7FMTqJkEXE7c8WbCRbPU2wAhY3AK6PiAiCTFLQzST1vzuF/UmoKTryQwaN4ZLEPKSGO8Hca6wDsN2PWE9I2ejOkQ9VPMOWkmAA0wdy2jirngb97zRdkyKq0cMYXXOiaaBksZHktdX1BN5rdUNpXcBCJs0jnVf9o6Ikw/HB1i/Ufsp6peSICPOLm2ftAQRwdWvz3IQ5mihiOwj1UHZ4QivFYv8FQcTExoX+o1AAp4u
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: a1je71ndhk4dm97mumsxybkthiizh8h7
+X-HE-Tag: 1796147748-914005
+X-HE-Meta: U2FsdGVkX191XIYumEtJbgO03NOiRq+qYPU+KuIIVmWhfuC7U0TawWm8drA06NpqV4GHkoYgZ9/fjIzjr0+F28EUgCkBV2Ot2KSfBOubXxSRdC8Felmiteu8rXYgQm8Bm6H3Yb6sMQizpeyEmc5AcUL+H++GmlFoR5++b3UCPt1bIpnT5i48M7SKJTefTUkwNT3tmnuH1ZTrh6nzILZnRsfe5zm9R5oFhcdb62Ml3WItMzemnj5SRk6xdI83XnVZbWmskFgvG3zaBnniSbqb+aD02g0Mff8TNky8LJ07+c2GMw/w/rp1vuC+E60kr77JfF2jEqz2iLVHzcmr1+vD89+BgP51xGaMWx1BWuGulIKm5V1WiQSYHW3GWMHfRBYzr398Ndoi3n/5HXXGegplgSl1PlHJrtaBqLMpX4OZHNeQIcWjqrPq8Zzs0J/ZlChc3tcQEXH4jiRVKBFAnl6GzEbzWPMWSLRijeVPjzUk9MXyWNM0zNUG41KecQWIVenCN23WuO0ebM7lqx7fEAa1rqLZ5DCtcD3mg8rcIygOEgiggmZpAnbL96CpoVBevV+iOARLgUx1HM+igPPehjX2M5LJ3qCngM3ijhI2A/btQb0IZG3x+Mblx5QfGUyn2I6AugXhjZTua8SMjZqvXl74YalJC+y84j8Cz/DPMHcE861FfBmxcQprXHxvkvGMHNs1g+6fcpYLMdH0D7/D2Jg65TNrTh7TxKrtDjy6aM5LTyRiebteK8RNPUruAxfBryezsQvg1BTx8bfyhPJk9YHNITtuvS1/ynI2kDNiD6BgsUFvmqUGo3hJhiqniqPfUf1o8ZxxFvDJYvPQQGJQtpGz7nd3wBVhjDQnBh4sHurAduPUIvJGcqqt5HOG7cpzmkub58NEE19ca8V6FzXG5ykPSnVieWPRaR/9iKHdbgMQvk5pSEPORcMKAYMOjkz7q2jfsjvgZXEJvOSStJ79vfz
+ N81+rAgo
+ 0EdmJCi259wwX3CUMiN1Yy3ZMjgiTpYl9ZCC40MP+hw0x3P6aEfpQeXrhsEvmxrlNmSk1xnZOSSHu59NBk/mbw6tOM81EiCMxrhhy+ulOy49i0GH9FQDq9glZu1vUqCD5SV19KHVvzUcDpFmcBaYV6X5OhbbzV4Q37MHS6jEApMhIkHT6HevcJGBW1sNSTb7UmuespenKaZ9vKVo5dqO696/pM02d5O6zyCRutyQ2Wf8ORFJHTUMmrjBDk2ZHEKAitgIvPppxUROtUwLdUU1cs7CnnPbsABYBz8I3w714+QHM0D0QXSiZs6lcyBvpsrzUyEW08brQviaKxAbaWMfDl8jfCVkO1+Zxil8IXzV54sWFzB8aMBf+OdHadhL+czbYsmQyRCo+T+sdL8PGae4USqiz+mSyTkojaF72HycddRhZTDYlQkgZJMO93dfhdXWn2EzA5oRoVnC7y/0YA6E0Rn7e9VgEiVHh3fJwfnMLp60TA6O0SLkhUvOZyKcsnWXTETJ1iYbFr6hBfF5DbyC2HiWU7Y1ZhQ2oqvM09H+LefEc6oFVySvdq7vFobRfRlA6GODR9PvO5LoRzwmpf0mRKf8iVGqJqHIYv9D9C7eII50mQIFbYmnE4WprrZUZr979IRkfA/qBThEfyI/IQbTdULyYpqwhHik2FOGy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,183 +100,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 09:34:14 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
+On Mon, 30 Nov 2026 09:34:21 -0800 Shakeel Butt <shakeel.butt@linux.dev> wr=
+ote:
 
-> cgroup.kill and cgroup.freeze take cgroup_mutex and hold it while they
-> walk every task of the subtree. cgroup.kill is how userspace OOM
-> killers, service managers and container runtimes stop a workload, often
-> when the system is already under pressure. Waiting for cgroup_mutex
-> makes the kill as slow as the slowest cgroup operation on the machine.
+> Add a test for a cgroup that has tasks of its own and a child cgroup. It
+> must report frozen only when its own tasks and the child are all frozen,
+> and it must not stay frozen after a thaw.
+>=20
+> To get a task that the cgroup2 freezer can't stop, freeze it in a cgroup
+> v1 freezer hierarchy. It then sleeps in the refrigerator, where the
+> cgroup2 freezer can't trap it. A stopped task counts as frozen, and a
+> thaw doesn't wake it. The test is skipped if the v1 freezer can't be
+> mounted.
+>=20
+> Without "cgroup/freezer: check own tasks and descendants for the frozen
+> state", the parent reports frozen=3D1 while its child is not frozen.
 
-I gave this series a fairly thorough workout on my LLM-driven live
-kernel test setup.
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/cgroup: check the nonleaf parent path allocation
+Date: Tue, 01 Dec 2026 01:38:45 -0800
 
-I told it "if you hit a bug, fix it and keep going".  It seems to have
-found four issues, fixed them and then everything worked OK.  Its fixes
-sped a few things up nicely.  I'll send those 4 patches in reply to the
-patches which they patch.
+The new nonleaf freezer test builds its child path from parent before
+checking whether cg_name() allocated parent.  If that allocation fails,
+cg_name() calls strlen(NULL) and the entire test process segfaults before
+it can unmount the v1 freezer hierarchy or report a failed test.
 
-tl;dr: objective achieved, some things got nicely faster, no stability
-issues.
+This fixes Shakeel Butt's "selftests/cgroup: test the frozen state of a
+cgroup with tasks and children" patch.
 
+Check parent immediately after allocating it.  The cleanup path already
+accepts a NULL cgroup path, so the test reports failure and unmounts the
+v1 hierarchy.
 
+A source edit that forced the first cg_name() result to NULL made the v2
+selftest segfault after TAP case 10.  The fixed, injected selftest
+reports case 11 as failed and runs the remaining cases.
 
-Wall of words follows.  Organized as Functionality, Performance and
-Stress.
+Link: https://lore.kernel.org/r/20261130173425.4117363-8-shakeel.butt@linux=
+.dev
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Koutn=FD <mkoutny@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
 
-Sorry, I tried but it's still pretty dense.  I don't know how to
-simplify this really - it did a lot of testing!
+ tools/testing/selftests/cgroup/test_freezer.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-I've retained the case files so lmk if anything needs
-clarification/explanation.
+--- a/tools/testing/selftests/cgroup/test_freezer.c~selftests-cgroup-test-t=
+he-frozen-state-of-a-cgroup-with-tasks-and-children-fix
++++ a/tools/testing/selftests/cgroup/test_freezer.c
+@@ -832,10 +832,12 @@ static int test_cgfreezer_nonleaf(const
+ 	mounted =3D true;
+=20
+ 	parent =3D cg_name(root, "cg_test_nonleaf");
++	if (!parent)
++		goto cleanup;
+ 	child =3D cg_name(parent, "child");
+ 	staging =3D cg_name(root, "cg_test_nonleaf_staging");
+ 	v1cg =3D cg_name(v1root, "cg_test_nonleaf");
+-	if (!parent || !child || !staging || !v1cg)
++	if (!child || !staging || !v1cg)
+ 		goto cleanup;
+=20
+ 	if (cg_create(parent) || cg_create(child) || cg_create(staging) ||
+_
 
-
-
-
-Kernel A ends immediately before the 11-patch series;
-Kernel B includes all 11;
-Kernel F is B plus the four proposed fixes.
-
-
-Functionality:
-
-Shakeel's main performance objective was achieved: cgroup.kill and
-cgroup.freeze no longer make unrelated cgroup operations wait for their
-task walks.  In the forced overlap tests, a roughly 350 ms wait on A
-fell to about 0.08 ms on B.  With 64 workers, populated kill throughput
-rose from 11,724 to 13,641 operations/s; single-worker kill over 256
-empty children fell from 55 to 27 s.  Populated freeze was near
-baseline, though the repeated dense 64-worker test was slower.  The
-series needs the proposed correctness fixes before it is ready: testing
-reproduced two cgroup.kill errors in uncorrected v2 that the fixes
-addressed
-
-Performance:
-
-Shakeel's cgroup.kill/cgroup.freeze v2: performance
-December 1, 2026
-
-Setup: Linux 7.4-rc4, KVM guest, 64 vCPUs, two NUMA nodes, 16 GiB.
-Fresh A, B and F kernel builds and guest boots from the same mm queue.
-
-
-Test                                      B/A       F/A
-kill-1-populated                         1.0x      1.0x
-kill-64-populated                        1.16x     1.12x
-freeze-1-populated                       1.0x      1.0x
-freeze-64-populated                      0.96x     0.98x
-kill-1-256-empty-children                2.07x     2.07x
-freeze-1-256-empty-children              1.36x     2.23x
-freeze-1-4096-empty-children             1.34x     2.08x
-freeze-64-64-empty-children-each         1.0x      1.0x
-kill-1-256-tasks                         1.18x     1.16x
-kill-64-8-tasks                          1.95x     2.45x
-freeze-64-8-tasks                        0.88x     0.94x
-freeze-1-256-tasks                       0.90x     0.84x *
-fork-64-64-levels                        1.0x      1.0x
-kill-1-64-empty-levels                   1.11x     1.04x
-kill-64-64-empty-levels                  1.0x      0.98x
-
-Two forced-overlap tests used separate, temporary kernel builds.
-Their source edits add a 350 ms pause at a chosen point. The pause
-is absent from the ordinary A, B and F rate kernels above.
-
-In the first test, one task starts an unrelated cgroup mkdir. It
-pauses for 350 ms while holding cgroup_mutex. During that pause,
-another task writes cgroup.kill or cgroup.freeze to a populated
-cgroup; the table times that write. A waits for mkdir to release
-the mutex. B completes the write while mkdir is still paused.
-
-In the reverse test, a cgroup.kill or cgroup.freeze write pauses
-for 350 ms partway through its walk. Another task then creates an
-unrelated cgroup; the table times mkdir. A holds cgroup_mutex
-across the walk, so mkdir waits. B does not hold the mutex across
-the walk, so mkdir finishes while the write is still paused.
-Each entry below is the median of three timed operations.
-
-Test                                    A time     B time
-kill-during-mutex-holder              346.851 ms   0.080 ms
-freeze-during-mutex-holder            346.575 ms   0.082 ms
-mkdir-during-slow-kill                354.153 ms   0.079 ms
-mkdir-during-slow-freeze              351.450 ms   0.063 ms
-
-Speedup is B or F rate divided by A rate; for timed tests it is A
-time divided by B or F time. Above 1.0x is faster. The forced
-overlap times show whether an unrelated operation waits for the
-chosen pause; they are not throughput results. F was not measured
-for those rows.
-
-kill-N-populated, freeze-N-populated: N processes, each with its
-own cgroup and one sleep task. Kill starts and moves a task, writes
-cgroup.kill and waits for exit. Freeze writes 1, waits for frozen,
-writes 0 and waits for thaw. These rows time the entire cycle.
-
-kill-1-256-empty-children: time a cgroup.kill write to the parent
-of 256 empty child cgroups. freeze-1-256-empty-children: time each
-freeze/thaw write to the same layout, excluding the later checks.
-
-freeze-1-4096-empty-children: time freeze/thaw writes to a parent
-with 4096 empty direct children, four trials. The 64-worker row
-has 64 separate parents, each with 64 children (4096 total).
-
-kill-N-M-tasks, freeze-N-M-tasks: N processes, each with M sleep
-tasks in its own cgroup. Time each kill or freeze/thaw write only;
-check task death or frozen state outside the timed interval.
-
-fork-64-64-levels: 64 workers in one cgroup at the end of a
-64-level hierarchy; each repeatedly forks and waits for a child.
-kill-N-64-empty-levels: N threads, each with its own 64-level empty
-branch and an open cgroup.kill fd; time repeated write plus lseek.
-
-Populated kill rose from 11,724 to 13,641 cycles/s with 64 workers
-(13,180 with F). One-worker freezing of 4096 empty children took
-735/550/353 us on A/B/F.
-
-The freeze-64-8-tasks row is from five trials per kernel: A/B/F
-1933/2190/2064 us. A later A order control was about 2045 us;
-the size of the B cost depends on run order. * The eight-trial
-freeze-1-256-tasks results varied widely: A 580-747 us, B 710-868
-us, F 576-1241 us. CPU0-pinned trials were bimodal on all three
-kernels, so this row does not establish a fixed-kernel regression.
-
-Adversarial check: with 64 source-delayed kills active, unrelated
-migration median write latency rose from 38.6 to 40.4 us on B and
-from 37.2 to 38.9 us on F with one worker. With 64 workers it rose
-from 6.81 to 7.16 ms on B and 5.22 to 7.22 ms on F; wall rates
-varied and did not consistently fall.
-
-These are short runs on one boot per kernel. Rows rounded to 1.0x
-are close in this run, not proof of equal performance. Raw results
-and test scripts: case shakeel-cgroup-kill-freeze-v2-20261201-04.
-
-
-Stress testing:
-
-On the 64-vCPU KASAN/lockdep kernel, 64 concurrent cgroup.kill writers
-killed 128 tasks, and 64 freezer writers completed 960 freeze/thaw
-cycles.  A mixed workload of freeze, kill, migration and cgroup
-creation completed 1,056 operations on both v2 and the four-fix kernel.
-The final four-fix run completed without a hung thread or kernel
-warning.
-
-Temporary source edits widened races between a descendant kill and
-threaded conversion, freeze and migration, and cgroup creation and
-freeze notification.  The uncorrected v2 kernel accepted a threaded
-conversion while a descendant kill was active; the fix returned EBUSY. 
-It also allowed cgroup.kill on a domain-invalid cgroup to kill a
-process with a thread outside the target subtree; the fix refused the
-write.  All three widened races were repeated 24 times with the four
-fixes applied, passing 72 assertions without a kernel warning.
-
-Fault injection exercised the changed dead-cgroup and active-reference
-error paths, ENOMEM during threaded conversion, and four allocation
-sites in the new freezer selftest.  The corrected kernel returned the
-expected errors, preserved or restored cgroup state, and recovered on
-subsequent operations.  Kernel failslab produced 44 allocation failures
-without a freeze or cleanup violation.
-
-Strict KCSAN runs completed their workloads but reported races in
-shared kernfs, VFS, scheduler and bitmap code.  None of those reports
-contained a changed cgroup function in either stack.  These runs are
-reported with that limitation; they were not KCSAN-clean.
 
