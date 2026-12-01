@@ -1,76 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 201DF606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E87C460A2636
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 20:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBUeQ/Ih
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOM/zTZJ
 Received: by kanga.kvack.org (Postfix)
-	id A2F4F6B0674; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
+	id 01F9C6B05B2; Tue,  1 Dec 2026 15:14:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A07516B0675; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
+	id F39A76B05C7; Tue,  1 Dec 2026 15:14:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 91CE86B0676; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
+	id E4FA16B05CC; Tue,  1 Dec 2026 15:14:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 652DD6B0674
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:12:39 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id DD8E78102A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:12:38 +0000 (UTC)
-X-FDA: 85496511996.25.D70D3FE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 353841C0004
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:12:37 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CBUeQ/Ih";
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id BC88F6B05B2
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 15:14:08 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3659E121042
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:14:08 +0000 (UTC)
+X-FDA: 85496515776.10.2024267
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 43C3D40016
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:14:05 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="UOM/zTZJ";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796155957;
-	b=5JZ/VNQIHP+x7dch3knE641Wh1IMadY9rWd+yqXzGdxnM9Hz/VBSQQB0nPzbWkkwWT9NDX
-	3o0bTS7xC2EMzVjTCxkWOqeYkZQlIzhjXJAOGmkU/x5+tkcLtHv37GPZ4IPbiEEKmQVmJr
-	LP6wyC40WLdDVaQEawSCwr70CBwp4aw=
+	t=1796156045;
+	b=Qaeul9XEwzMHUIpURvb7+/eKZKZ+l63tAXoXpkx+yRo1Z7nuZNPCgDt90yIfssKbKgPvLM
+	ZzlBqwz5bTBvx9PuRRvlHWAR/M4bCtN6chk0XrBeTHtweozvxbWqdQMjhc6YLa6QSUtrDH
+	t6YV1lmr3F9/d091UYykpeL/faLfapI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796155957;
+	s=arc-20220608; t=1796156045;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=viDGvX49h+GArHdACwxrYEmq6wkl/v3hW8VlEsOt4so=;
-	b=VxXyHNju9KC7YE5doEZy/lp95ZzAtFJ/O5vDcJu5BVvUXktA5ljEc5yFxITUcuBVdA7eJT
-	Z7DgvFOHHzaMtKool0tc4jeF9dehVmesMwCukvx2JMCIWhVlluF8ZY9n6mynEOhLQwcgRv
-	oHXYdFSLk/a11rB0XCzq/zLR5nd4p9Y=
+	bh=pzKi1FrpEXEqZ1tueQ55X38DqsfyNrd/C5dgoS14dLI=;
+	b=VffWf0EK/DAfpJztfcgkdDdssXqd7rG21mY8agkTDm4zJ5FMiRxZ/g6ZNto/kL1Zq/syef
+	0vOFrBTQUvzA4SVHNKoF7VcUAyqS5AO+3e+FRuEiReSQ9R1uRR9AbyYJfJeF2dhUmo3CMu
+	MaY7Y0zr2iepypJdLQ4/UJzPAbYLW+0=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="CBUeQ/Ih";
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="UOM/zTZJ";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 96B13618D0;
-	Tue,  1 Dec 2026 20:12:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F22B1F00893;
-	Tue,  1 Dec 2026 20:12:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6556540365;
+	Tue,  1 Dec 2026 20:14:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A2801F00932;
+	Tue,  1 Dec 2026 20:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155956;
-	bh=viDGvX49h+GArHdACwxrYEmq6wkl/v3hW8VlEsOt4so=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=CBUeQ/IhRUTzf9bL6kBo0apXFm9IWxwhGM5SdRQfCd9dZmnvoyYsg5DzhhT7g/hIe
-	 pLvjfUEH+hhJWuULMozlOGfuShrfxhE7MdmpbH/SaDCTvvbkN6HciNFDLpYEAMg1cl
-	 j3wb22DYqfv9q6mFdl4EbEXcVbi+7jWIoQuT9qVK15x83Eirf1ZZP9mPXkJMma8gqn
-	 sV/TvILeycfoWysXqmePGU9WJa/TnQBzZt9xA99tRQiwz/r57p/isOQypPKrlbNea1
-	 AUkaUmNx7gVE3EGHwqqQrph6qUetFtHmLc+pxQ5e97nbFwKdPo6W3U7hNvpIWMfXB2
-	 FC9ywgcYPsTgg==
-Message-ID: <acd04edd-0f97-43ad-92c9-326f0272519a@kernel.org>
-Date: Tue, 1 Dec 2026 21:12:16 +0100
+	s=k20260515; t=1796156044;
+	bh=pzKi1FrpEXEqZ1tueQ55X38DqsfyNrd/C5dgoS14dLI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UOM/zTZJl1UYbYp5ksaCjgfRCnBtgdQG8MV3aQB+q/aDOc/FEFy8aT84upB3MPF2Q
+	 ArweVwy5PXubwKUx0MDqZNPWUbjuMCtn/3PelMD/YDipqeZAhanLdyjhkyMHVimsUT
+	 bhm5e7OxvDIP/Y7h869Svr220e59YL3gA1FaF5l62DD2/w78oV2O9Lj1t8z77crueH
+	 ReAxHYAbF0k2WBTychOf+zSiW3mNrfZTbU1dAv8egIMhjzT3hr7EaCqHt+7E/hUry0
+	 g6IleSo1Ec3dWI13+lvdAHsditJIaxTkMDVHgMteN19KkvQDw+ReozYwn9/Gj6ycbZ
+	 IwFpudn0WrJMg==
+Message-ID: <03db4d1c-db7e-427d-bc0b-fc87bcc12250@kernel.org>
+Date: Tue, 1 Dec 2026 21:13:44 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/17] MAINTAINERS: remove inactive migration reviewers
+Subject: Re: [PATCH 00/17] MAINTAINERS: remove inactive mm maintainers and
+ reviewers
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
- <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi
+ <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>,
  Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
  John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
  Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
@@ -79,7 +81,8 @@ To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
  Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
  Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
  Gregory Price <gourry@gourry.net>, Ying Huang
  <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
  Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
@@ -99,8 +102,7 @@ To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
  Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org
 References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <20261201-cleanup-inactive-mm-maintainers-v1-5-a20c7610600e@kernel.org>
- <20261201193049.294531-4-joshua.hahnjy@gmail.com>
+ <DN9NB8TKFX3K.32Q7JFRX69BHA@soleen.com> <aw8kM-3clJAUhGsU@gremlin>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -147,21 +149,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261201193049.294531-4-joshua.hahnjy@gmail.com>
+In-Reply-To: <aw8kM-3clJAUhGsU@gremlin>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ndx3y3dm8dzuh78fujmiu7tw6zrssuu8
-X-Rspamd-Queue-Id: 353841C0004
 X-Rspam-User:
-X-Rspamd-Server: rspam05
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 43C3D40016
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796155957-225034
-X-HE-Meta: U2FsdGVkX1/BFyXUc+Mgf0dQ3fKVsvEvNlFRi9R0/AsCh1VTVZXk0AcFV7LLXpLh2AiZ4i8aV4mTkfD7SzWU6WdKr1ab+F0mOjxtJCmWNAxsJqbe43MxltaXBF3bDfUSWwwZzqpqmwUitN9TdUr5SOI4g80L4c1WXCNRjRD3e1xDLLT7iRfrCKu/NrienBHrOASYVen1VbGCVlpqS+PkoTPpZOyGzEnE6zuyujTBYGsu49noRbNJzrcbVWVzy7C2HibCujDpjugiLcm9EnB0FzaUkPn7VGE6a5/ELEJyY0E5f9G9K8IBvdDUyx04Ra/jdESDdALMp3VWYNSMoVlUv5vZ2HM8kRSO6W5U/imiDmIeBmStqmr2B2EV+kR8TRFoE3xT7I0iyDMURgRCe2LmahBNxjYqhmMQkPTkvVvCl5MI2FDVnYsIK2dx28pboLMkgRl9Q9SwQhCGZ+dSyj5Kos0skZEC/54wmy506qqqL2P0+n/thBfu1M5Os8ubdUnmDcoK7TtEWzJ2y6NuHWzsEN9rfVwPza0H7HNOL/7LiMXYkhtt9dIHFhd6E4NA4HhOobIysjgcGDGyLNqIMNIQw0EseLMUCcHhum2IBNkYw0wz/sNcbrkMCAeK/tNVDAUcIjHwOWQzn+F5OmpTNPLeRPknhvQQQi1/336KFxl1r4QDSsfB7oph4PMFieRZutO4wQf5zd3Qe+Fs44QchHCezAVEWpLK2RSeIpTOd+FPa+UnAXQj1/DkCVDKvUxJ6rD4H+SiSM2q66lJYmniUmrl3/Xqt+63Z+2kj7tpVUwvfsFdmXaVcQcsJF/zJrnw9QItgOn7L3Ww+9yoyRXW2D5fhktCO41HyAjFwyenU+7GqdxEJ1HRtMpt0kn9Y3fVJdIG6EFHbbKKHmXHac4F0XYdc3C4i3G//5jN5ViT1l0HEaEEMvF2zJgtl5aVdvNwFu148LxtD9M4muKzw8zy9VO
- rE+A4QxE
- Ut18uSQPOERKY34Jt3OhAgSVV7fXf3/+Z8Pg++PlmZ95mUK1MRLo79Ah1CTPZTZLv6TnKEPu2r2q0cxnVMc4EZ+9osXeJ9XtPJs4+vKfeZ1Jd/b4BApr7XyqxH9An0wfqJ1OdZpO2ZHj40Vv9Nb2akqWPkarBHZQ2UnbHHzHUX3LGNQBDlP1O/mD+nk/JYD+J4Pd+5qumUYGQKkFSMURz///moUoDhZXpte7cu0sF8NYuxtGozi1eJFjZno/RP/Sak4rnabtV/SKI08P5r2su+kJnzhPaDBhNR7KwUk/0TXAvhglE4NAXFfqBnr1YEAoYasdzkg84+pWdYkhSbblhgSzRgITkpzZD9k6YGhcFIF1vidV6U8uWONe89WlLcAUC0XqZO/MybpZHn6Uef6C926YKUWRsxXtFJF8LYCgSLU4ORbymeL78RJqvr9r+7WQhIaLtW9IPAaYwnvyk8twfI5plXRQvuG0cKUbt13IzwHcAPepVAI/lAx0NT2sPgWQNEvaYZx7OGb5hjLN4l9hMMiAJEcKA2xYMl5Yi6k8fMv+OdDq0plyZS+PlS7B+ZltYHKlfN75M5fLii7s=
+X-Stat-Signature: 9f45f4ztep5i4hpqynm4d81xjt8x8536
+X-HE-Tag: 1796156045-270866
+X-HE-Meta: U2FsdGVkX1/5T7vZVSOXUwSiPVh+Y/LGPKjxEB2Hd5ZpEKcx57Jxk3+7qr+OfGRrKAIngm8JFdsxFDZMAca2FYONrEIJkaIAe6v8ZISBD3jB6LNMgq6nbc6IEVjdYZRi8hyKMQOfipHEnJcJwM+Wbqp6rerlEeflHPsbkrCCWuy6JVUyayNdnXk8h0Fzz8X/pNNAXMOffjn/UnZ/yy28cH1K9TwDagyupHDGRUWG0R9D575kf3a47tzqa1Lc6L9Dn3t6UcLc1JZgOkFgDSWVSdBGVm+SZ6vvbevSBg1tQJkk5xt8KlA8KtmEdAFeDhLEnMpDVHMC0L3Sew2mBbfLxXYt+q9/P1tTGAKDULQbksZ8Txex+xeTU63PUY2UANmr8Uf8vPkmPtLkjtCbN8uS76toIHbO5cSSu2xH1ycL786J6vkpz3xiUs+/2GlUDCOtxlUg2C27F/A89+wMB2b+O2Hi4zUKdhFfHK6R5kjnMyr83sVwR2mVxb63B/NWdjLbfB7nUWPSo/CjpQQ+8UF8h+OGTFC5hbE0uROTRni/OitMl1831WyX5nCRwEDrUf9rzvq1q+8faX2M5FXjsTLisDr4HHgIWDvLaagcnQcPyxTi4qszQbj0tqKZTqWFS1QIEnWmdIcqDHUeQYAr2LgsjnfxiRVyAo2X+MWSvqtZiVglTyk79K+6boL4DoTxpcqtCCiBKmS3bqMSVOa4cpk98Ybvy8v2pSMwQqD/o0SElfQ8XPXNLHUwfs2sjCfYWKiBk9ZqwrxQblAyc8Kr0QDq8dpTU9rHuWWVGjD4HZFXYRfo713IO8iNdZLG6ujVnP27b3Diaq+dZM0Ishi/8Gb49RzF+H4g6abVsKgvFzQD0SIBsKiCWEnd12WkHkzvCGk57eBbZf1+En9jgb4XLEfY1JuqP7vWCO5Gwy6WdOBvxmAky2IDCdGGjoQb6+P5zSLmZ7kolri8mnsUJU+ApwC
+ 78RWgtRX
+ 2ReLQi63omWB73l4EaXZ98i9saKMwoXEozS9jgEjc3WrQq8slWldj7CV1GkD1ROa0BXd1ilZiMCbf63QgOJCb6ISSZp/jntj0qzt/WZoogfQSDRR+Ud8aoddEGhF99WQtIDYodyJXntWLvULngin/9TKtnmUm7fqwwar18t6OGhTVK8ZKdh8DlJ6k6yy4wvAppfsJ1JHiIj9JKfGFULfhPfmRsCyDA+7uHHHvWDatV6VD3RPT3/dYZV0JADXWRevVkKkNGKiBXyQ8KxY221YDcdLVFKxO/fwuKuzUtbwSTiTSJSFLedRJdQyCEr35CM7zjCqeBZP45vtkm8I7xqB6l4d47mCWJYAa60uAjUSllmH7AfoG3FGizyM9EjraGuKoEvWHwTzJFfj4jtLJePYeUQN1opx1qTBZ+pJy/2sMA4YSi58sbyNRu04n4chJdR93o1jKtn63E0wTfGHp1+wQB9aLqEus/Y88TPPBi38eUqnG6Ii+hXAFFMVAxDtu4PbtuHXKZNS8QsJ1fkzbT53DqjtcdytiOURQsqZ8JONBcrc/1kEO7ZAW8NRN8A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -170,43 +172,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 20:33, Joshua Hahn wrote:
-> On Tue, Dec 01, 2026 at 06:58:57PM +0000, Lorenzo Stoakes (ARM) wrote:
->> Over the past 12 months 282 series touched the migration entry, drawing
->> 1,328 replies (182 series, 772 replies over the past 6 months).
+On 12/1/26 20:51, Lorenzo Stoakes (ARM) wrote:
+> On Tue, Dec 01, 2026 at 02:33:20PM -0500, Pasha Tatashin wrote:
+>> So, we will have a data-driven removal process for the MAINTAINERS file.
+>> Are we also going to have a data-driven process for adding people to it?
 >>
->> Byungchul Park - no replies.
->> Joshua Hahn - 5 replies.
->> Matthew Brost - 23 replies, 3 over the past 6 months.
->>
->> Remove all three as reviewers.
+>> i.e., if someone contributes more than X% of reviews over the last 6
+>> months, will they automatically be included as a reviewer?
 > 
-> Hi Lorenzo,
-> 
-> Yeah, I think I was definitely not reviewing as many migration patches.
-> I've definitely been more active in the numa placement section
-> (migration and numa placement used to be one entry) so this makes sense.
+> :)
 
-I think I just recently split these:
-
-commit 711d886fe76e28854814759f51ee175e279ef8c7
-Author: David Hildenbrand (Arm) <david@kernel.org>
-Date:   Fri Sep 18 18:34:24 2026 +0200
-
-    MAINTAINERS: split up MEMORY MANAGEMENT - MEMORY POLICY AND MIGRATION
-
-[...]
-
-    Let's split it up into MIGRATION and NUMA PLACEMENT.  The latter is a
-    better fitting description for mempolicy.c.
-
-    Make a best guess about which pieces existing reviewers are interested in.
-    Move the split sections to keep alphabetical order.
-
-Maybe my "best guess" was bad ;)
-
-But it highlights one thing: we have to be careful with reviewers just added
-recently haha
+Let me ask my 7yo daughter whether she wants to some emails to get into the
+MAINTAINERS file ;)
 
 -- 
 Cheers,
