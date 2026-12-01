@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 984EF606A327
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:11:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DF5D606A339
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 03:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGFx+9gG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNiiWZEM
 Received: by kanga.kvack.org (Postfix)
-	id 763176B05BF; Mon, 30 Nov 2026 22:11:11 -0500 (EST)
+	id 4CBC06B05C1; Mon, 30 Nov 2026 22:11:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 713B86B05C0; Mon, 30 Nov 2026 22:11:11 -0500 (EST)
+	id 47B756B05C2; Mon, 30 Nov 2026 22:11:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5DBDF6B05C1; Mon, 30 Nov 2026 22:11:11 -0500 (EST)
+	id 2CEBA6B05C3; Mon, 30 Nov 2026 22:11:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D58516B05BF
-	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:11:10 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 635C4160D3C
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:10 +0000 (UTC)
-X-FDA: 85493937900.07.DCBF084
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id B34DA40003
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:08 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NGFx+9gG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id DEA196B05C1
+	for <linux-mm@kvack.org>; Mon, 30 Nov 2026 22:11:16 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A3356160D3C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:15 +0000 (UTC)
+X-FDA: 85493938110.17.152B913
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 08B4B180004
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 03:11:13 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KNiiWZEM;
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796094668;
-	b=yY0hlZ125GPX+f7EQljUHzS8+Sn1BvloI3eaaFjbb2jt5P6yVIr3LdUIauC9EHg6nlYke7
-	oqpiU80pDS+njYbE0tEB2ESvpS+ivdDVJV9H5qLbUrK7Er8tTvLVlMbm16qBC0oPC6UWvh
-	PUYJOnSyjqIMUaHmweCYGq/R/PKRuPo=
+	t=1796094674;
+	b=bqjzrNXU09epKIjD9kzjd8Iox01SzeG79LMBMU924LFzHifZUBtlXnv3CT85xPp28bNIHv
+	FOAu5Y6/f1/kLinvK7qmn0WBrLQABwN15n/eXvoy8m6c8cEWsgKUBQ68+NuEyU5gytdfep
+	wMlYGFmTZNAg333M9TnL9E1T54vyzCM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796094668;
+	s=arc-20220608; t=1796094674;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PSpzlRWMQthMrjHyEFWS5Zj3yGcc76i9zn+YgalUkxA=;
-	b=MYbrtnNffTlTBBEacCdHx3TkuAe7R7DeUDUHk2kTjiYzST5ldccJ3FFqR8J3WfimxPgMUc
-	wS9CNoNrLoEBg0FRVEQyVgjuDNsCFFqumkRvV5Aqi9t+s3rmYTuPdTDuWU4qe2UfgE/XTj
-	GCAkC7XxQKs5MQEL46PX70lu2QwU4Qo=
+	bh=HpMpOTJbeA8Fm3zBRtj4LWDBXmpYlDVM/4qwTWTUTh8=;
+	b=WeODOZuzTm9IeQ/3HXsRYXeS7YbOcwSq7E+l4zMO2IMtgshhXMFoc6kaGEQuEdmt0jWZXj
+	fZG2xexPsICo3H+m4YM0xNHYakjHU+vEDcP+3fspf1W5SgwaJ4NP5APWW0H0kEY40+RxKP
+	8A1RYxb9Kap2FnJZx6DaQm8LKr3lQHw=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NGFx+9gG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of jarkko@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KNiiWZEM;
+	spf=pass (imf24.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 05EF043E47;
-	Tue,  1 Dec 2026 03:11:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 326651F0093A;
-	Tue,  1 Dec 2026 03:11:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8D7D562044;
+	Tue,  1 Dec 2026 03:11:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 22E461F00897;
+	Tue,  1 Dec 2026 03:11:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094667;
-	bh=PSpzlRWMQthMrjHyEFWS5Zj3yGcc76i9zn+YgalUkxA=;
+	s=k20260515; t=1796094672;
+	bh=HpMpOTJbeA8Fm3zBRtj4LWDBXmpYlDVM/4qwTWTUTh8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NGFx+9gG81QSOSo7liTV3kXD4HyOnjPwowNP5EImiuomWCUbm0I8Cz6k9TUXYOKxF
-	 dauyA7i4l9r6vO1ZI5aXg4yHO2rfT6uChpB38D2aunEDIDKodrBf7Bv/7CQi4ctBoT
-	 RXMq6w8WuF1P6AIKp+V59/bICYIqFB2ybxOkKUvRw5N8ElFcAt9K5A+cT/+T1Ql51b
-	 Nity3krlWWlYQTwXsI0bOkpkbXhkEkaLTdU8sms1LtOU8RUlwYSgQ9unZcyFqSQOpj
-	 60T5M8tqMV0DOY/zY1wxYhyTHC+kw3CQ5O0DBg3u9cmlGRDs9rLr+MRlZ6u7uw6ZZv
-	 dyIDY1dsHawCQ==
+	b=KNiiWZEMCGJrY4Fh1aqXmn075tolCo8yQp+0pajCj4tP469PhEPNdAVo/p/ZKSoSA
+	 c0PlVk7aHzarn9PQds0aZ7GTpLquxwXCz+CwA+7syoPySVt/nl0ivumFrFYNigIgVB
+	 3sSTE8skaNLZjGJ03BB+SvchSANY4vhuYuiAiaMHENunzx8X2VMqtXbNlGn5aJ/xob
+	 XtSJZr06GXYZCcWbkDf+Jbzr+bOsDIZrA0RXfLFSf/M3ydtPLXcJ+8o2i/OKMp11A4
+	 ZFhCvalo8MRYt5AMaeZrkVQO3gAynxCkX3dU6jfJl2fgIt3lKja8Lj4LGR99GMBWNB
+	 0dA9nNlcY/+qQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -138,27 +138,27 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 10/29] userns: Factor out install_user_ns_cred()
-Date: Tue,  1 Dec 2026 05:09:42 +0200
-Message-ID: <20261201031002.593830-11-jarkko@kernel.org>
+Subject: [RFC PATCH v9 11/29] nsproxy: Expose create_new_namespaces()
+Date: Tue,  1 Dec 2026 05:09:43 +0200
+Message-ID: <20261201031002.593830-12-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: kmgrrks3wofenzxf4uk1f8fi8mejpjks
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: B34DA40003
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 08B4B180004
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796094668-400332
-X-HE-Meta: U2FsdGVkX1/Y0pxXvMdON0uI5eucwdXMpr/kNmEovz/yN9CFzw2gxYNeerJUTMfzJ1wYZ5adB60RxW0Mgy9GVbVUijYFlisyFvWTxnjAMAflcmpeyoRK4Tyq0ntbSu7BlV9xGvY16K0PubbPrQb7yywj6FPPIk0qm9ZuJ5kplKe5t0PVNp+yd1t8U88VXjzSdACWC/Me6wRCJ6XhJR7FKD5z8II9fk3yAGLT5Tt1YOczddfdQRw1aRkJl0YJnlcBfoPXPfwj/RyroVOjicIc5pn1u4pIYnTKnDdcqO/zKt/vEi7LYeHee6hj6rbsLOu+tBH3hSj+aoSt9s2U9SVm0ivRB+lmYJ4nnHH7G8JcjTHW1UjkqIaS9Nhj8K53xau/IaPz2DOM66ABD3/GFnobpI9g3+sPrMxeLo4a+1J0UflHN2QbFPYQyAM+BRrvq4uGT+osYZ86mwQisQQD3zgZAOLJu6m1vDnjBdZnmAPLtoI5PVfn41O9OQF+ZzImYIroWsUkrM9e3v/GNpDPSLVt5b8cXQY2pErDb4zeMKfEpgZ3DODX2i3eUp7L1G/V0aFW8enlraH0gVPGaFLZc3qZDbQCLygpoYqotcKM7/HjZ0bYNPO/Z5LcRisGTTtKSp/kqubr2ZquAH2EXoM5pY9Nhrvig4pGZ+aUnTzh2uJpt0aQr0PPjGeFvvLHYg9VoThi6Hi0ecBFDiK3+IHBuOFBX41w70brwdh547VhauI4iaBa6PNsTZLfa8SrW7piBTmLioj+ZkB4g3FAgxEs4VeF2g6akqQLfyehssZj4rmYbo8o3GtYy5ddZEec7W0R5dNHE13a8MVDkdqO1qrtE4QID8pebRA3VzAnNu3JkaBr/v4UzYPK37pVA6op4fEnpg/La7gnl2D1STnNL0FvmSr/pC64ahd5zwm+xvs1ZRI9aazrwsGLUYaZsZnP4lWBdmeddL4ahTDeyPnM3MT5jT+
- ERayxETf
- ijBf4HhGfu0EaiZYW7MIYH2rjh6qvRfCBpu5B09p89N6vgOGCpwAV+UQYyDob1YYcC35CL0f7bFtciOc8wvpy0wTj3XguhWRAbDRJD1NwFZ6dHSecG2WjuX1LnaZGzKFvNZClDMIe5HjQzGwVEDLsDjYLD007/dMd5UxTGZYf6baeGUG14c+XOsQmIy4lcH1MHp5KXJ9qKe1jsp4KgxG1J2RSspA7WjRlG78qXHmHlRR7NCjipho300NM4IdoeSEvJ/+Kbuy5lCNY1ACNVM+BW/8Gd6xT+zjV05P5A1A6wNQJMd/873X1rYH4HJcm3UrrE+yOkUhz4KCxZT2vezaPO0F2b8XR7DI62R72JowoV0NCXlf9CUP9QixVHQ3ReiARIWagduikRBdhqaSmCfTdY61coou3XeMzNDZtWWvRXtWOzlcNi7EGD11/JwftmlBRoOUDzyRpXwiMoxKRn+VztLlJFbpJ35gNtTjtofJLJ3Vw/n718bWJxajWG2wBS+H4LrqZAtOczDkgIEuqheEhbALB2kMRrG5Mf1fiSbe7uanjcU8BDlaI1wVkzA==
+X-Stat-Signature: 9t61xghyypk1ohojsndr5xdcpuq5msxu
+X-HE-Tag: 1796094673-750972
+X-HE-Meta: U2FsdGVkX18tlJZi95Noou4m+el3Rm/JRJFwxnjNjoycESJsmQa/w4gQd4i++FvseHvBaJ/gxsSkC8LLBcwKjWup9p1pC0dLCU3dKbwDUT7pJTYM0/t3XALyTSBI4vqkYirmeRgX8ahBwwC5H6+HJxvhTDyAXLNr+SvOvBFKNZ4V8LIEMzGRnmIB2+CqDoG51ic2LmgooItDFuFYbmL5fEkAQcCFMmVKFfgx0fQSFozGOqGz6g8qiRZJK9xDDt08mdAf68gydoyDu3lhOn2txbieUDRniQuDSa2EHh62qFgxQLh9qbNj23rJCUiV5hFFaavnoiVDwrmoFeo3ELKFQpbTCr+E1WYT26rDuBSfZ2vKPBENuuxQNGhYQbLfVhsM/4UwPKfVyCeMWjpF4B9+MJeQ0qIp/P1oDD6LhkSFUwSuUwKktswMwrrlkzIa9lDwMbErjWO/2XAp6WSY3t5ZmaBKXJ87+JE3G3hch57YJNDoIgcdspnSl5HVDZPhoaHcnGUXK2y3/PGwBKhyAgyctR+var8C8ilVKiI83TU+obfeNCRxxfBB6u2EqMj8nM3i33DnM91C18O3gd0pK/zeqwOE+/2Rspv+BfMGIOqJBbM6l0TOLFJCbX3OAVEYbWprG3SB1MdqkIPL955SefY/8M0L5uCR2fpMG+gdeXGwUBNNYCDHaljAKv6yNY0rKssBRL3sboRZj3JNijLxjOq3I5w/BO7nu2QlRWWEG+s4gM+VFe7/6CfeQFrGFH6DWaxYodrqEp2c4JNa8qjQg67EWvOME5AyMtPSV4NqBW+9q9TmzfJHMMb247epyU2KVG2ApRLuz/XjMxh0MbgGd0s/dd/eoscIuR/y4uDm+uuhByJ33jyFojozgdMHwSYvpWtXP2ZEo1MaGplu59PqcF3O2Vs58daLzLNr+CbAdZP2tmmr4lS2A3fEwbDWF82CAJoYh6loT8gYe9wOJY8lFdX
+ cH8ZeZ6p
+ N94VBsPHbaamk94qb9vO/5VCLyn0zxlPdjzpf4U85tqdKPi+Ef4Uja9sdikpr/Ard08qlWi+LdNVfyTw3sM15HI9E3PC1gbG0HnuKq3/eVPP7tNeMbZaQhRWmFs18fVQhmd2iWScxqiBZwN9y4L+sFmrEfHXaJYtxaaGVHFE0EyQxDBRA9sCDax3rXd7ASxEECMcvERPvkn1iP+WrbkbdINrYthXdRyMBmXexZZe8kK5fvKJDR+z4MMCA4xcaNkpNyWdw258R6TTSgvnJZxVM4luWsILLFKP7Mc4+wjUirvwOZw9fgj73lCffSRBb9Csy4oIrVa+aNYIwMSTfxcvIISjK1ziQ04xhU/NH2hALr40nhIc2mTlGfQ/odPuGbq+iZlVOR8Wt0xnzh/jk7x1IBUSUOXw+rL/wIbHRNB8DEUOHWcDkmhA8BtK/dARbzcpIpU/e7aGKtTbvkyQDv0NVnnCCWA2qfsdIFFnislWQ5TD0IRYL/8ARAmmvUyCE9nyi7O7GpEKRUgQdFrgtTzM0bCGg56+GNZsYOnWZQj9+rW0rkA0s4T/kGmJBHQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,77 +167,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-userns_install() updates a credential's owning user namespace and
-rebinds its ucounts inline, which cannot be reused by fork paths that
-switch a newly allocated child credential into a target user namespace.
+create_new_namespaces() is currently static to kernel/nsproxy.c,
+preventing callers outside kernel/nsproxy.c from constructing a child
+nsproxy without mutating a task.
 
-Factor this logic out into install_user_ns_cred() with a !CONFIG_USER_NS
-stub so callers outside kernel/user_namespace.c can install a target
-user namespace on a prepared struct cred.
+Expose create_new_namespaces() in <linux/nsproxy.h> so nsexec_open()
+can allocate a detached namespace set from current.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/user_namespace.h |  7 +++++++
- kernel/user_namespace.c        | 12 ++++++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ include/linux/nsproxy.h | 4 ++++
+ kernel/nsproxy.c        | 6 +++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-index b4a50edfe003..ecee91aa2257 100644
---- a/include/linux/user_namespace.h
-+++ b/include/linux/user_namespace.h
-@@ -182,6 +182,7 @@ static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
- }
+diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
+index dc2447f5f092..d611c40cb4ce 100644
+--- a/include/linux/nsproxy.h
++++ b/include/linux/nsproxy.h
+@@ -12,6 +12,7 @@ struct ipc_namespace;
+ struct pid_namespace;
+ struct cgroup_namespace;
+ struct fs_struct;
++struct user_namespace;
  
- extern int create_user_ns(struct cred *new);
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns);
- extern int unshare_userns(unsigned long unshare_flags, struct cred **new_cred);
- extern void __put_user_ns(struct user_namespace *ns);
+ /*
+  * A structure to contain pointers to all per-process
+@@ -92,6 +93,9 @@ static inline struct cred *nsset_cred(struct nsset *set)
+  *
+  */
  
-@@ -224,6 +225,12 @@ static inline int create_user_ns(struct cred *new)
- 	return -EINVAL;
- }
- 
-+static inline int install_user_ns_cred(struct cred *cred,
-+				       struct user_namespace *user_ns)
-+{
-+	return -EINVAL;
-+}
-+
- static inline int unshare_userns(unsigned long unshare_flags,
- 				 struct cred **new_cred)
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs);
+ int copy_namespaces(u64 flags, struct task_struct *tsk);
+ void switch_cred_namespaces(const struct cred *old, const struct cred *new);
+ void exit_nsproxy_namespaces(struct task_struct *tsk);
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..3c4161515c3c 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -85,9 +85,9 @@ void deactivate_nsproxy(struct nsproxy *ns)
+  * Return the newly created nsproxy.  Do not attach this to the task,
+  * leave it to the caller to do proper locking and attach it to task.
+  */
+-static struct nsproxy *create_new_namespaces(u64 flags,
+-	struct task_struct *tsk, struct user_namespace *user_ns,
+-	struct fs_struct *new_fs)
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs)
  {
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index e5054e273e93..fe60a71f0ba3 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -1613,6 +1613,13 @@ static void userns_put(struct ns_common *ns)
- 	put_user_ns(to_user_ns(ns));
- }
- 
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns)
-+{
-+	put_user_ns(cred->user_ns);
-+	set_cred_user_ns(cred, get_user_ns(user_ns));
-+	return set_cred_ucounts(cred);
-+}
-+
- static int userns_install(struct nsset *nsset, struct ns_common *ns)
- {
- 	struct user_namespace *user_ns = to_user_ns(ns);
-@@ -1638,10 +1645,7 @@ static int userns_install(struct nsset *nsset, struct ns_common *ns)
- 	if (!cred)
- 		return -EINVAL;
- 
--	put_user_ns(cred->user_ns);
--	set_cred_user_ns(cred, get_user_ns(user_ns));
--
--	if (set_cred_ucounts(cred) < 0)
-+	if (install_user_ns_cred(cred, user_ns) < 0)
- 		return -EINVAL;
- 
- 	return 0;
+ 	struct nsproxy *new_nsp;
+ 	int err;
 -- 
 2.47.3
 
