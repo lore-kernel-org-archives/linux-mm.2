@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34F96606A325
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 11:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C66A3606A31A
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 11:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=JkmhTX5F
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=guakmNkZ
 Received: by kanga.kvack.org (Postfix)
-	id 4E7D46B05BF; Tue,  1 Dec 2026 06:58:10 -0500 (EST)
+	id C129A6B05C0; Tue,  1 Dec 2026 06:58:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 497C56B05C0; Tue,  1 Dec 2026 06:58:10 -0500 (EST)
+	id B4DD16B05C1; Tue,  1 Dec 2026 06:58:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 387106B05C1; Tue,  1 Dec 2026 06:58:10 -0500 (EST)
+	id 9EEEC6B05C2; Tue,  1 Dec 2026 06:58:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 193146B05BF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:58:10 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id A63DEA8D8B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:09 +0000 (UTC)
-X-FDA: 85495265898.22.EC750D6
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 49B1C180011
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:07 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=JkmhTX5F;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 26DE26B05C0
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 06:58:11 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A610E160E3C
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:05 +0000 (UTC)
+X-FDA: 85495265730.16.36856EF
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 09DB0A0011
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:58:02 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=guakmNkZ;
 	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf16.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.177 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+	spf=pass (imf15.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796126287;
-	b=AxnCoZyR3IhPoEld9bug3PkM4wS1lSfj5wcgqggPv0AUh6ElvIR1LfVkw17HAnhJZQ5Wkf
-	jsXIuGNE+bSY0/Rrnan3Lnw7QPtgRANsd4/Bfn/h3ve4MRgmpbf5zGlX65+4+ELWwAmu/x
-	PEIAexsYtyc40C9mYByjq8djqrJ9JGw=
+	t=1796126283;
+	b=dq90U8zwgNlL4X65i502b+yaMIOBIbgXcFAKCFTJgnj+zz4nDcba4Qlk45qIcT13psvJPf
+	hXHfK7e2v4DHlyfIco7z3Xw5xYJarS+J36kgKfSqeuAzPcbVlbbVd5CtnNvI9adrigZBNc
+	MLqLi6bfVkVriCFE/4K8AGMLSGAfGwc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796126287;
+	s=arc-20220608; t=1796126283;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=I3CMpn3687PodNqJlcQjoQF9j31NpjU/Xc19RWnv6l0=;
-	b=zzUSQRgX+3cC4BA+go8e8cIaee9sDjGqu6G6BtPMSgwdjwAZomcRFuuvfr8/GmTBKsOz51
-	j6Oy7+BRG8LbuHi/3ufyipxyStK87VS7wfdJLtHL9RMdGuuwjmEZedQeFfBKhVGzlToz1b
-	dcr9Uw8kSCI5xJVQc29ym0ystui55zk=
+	bh=DJ1dVGAQU4uBRla9cOTXWCKGURUGc6yjdCv7Z+hKr1Q=;
+	b=QHkNVpnrvO/DkbcIEz/pgKt4qFiWZ4naRlXkGeRhWmBm7DsGA6pxz2O1PX/av4PO90UipS
+	SifkQVkOVTIETWXbcj0dtnF/6lRS7pMjIoH46tMQbIVnFfMQKkckrDvaxtGWosJsQtvDa4
+	G9A5JDAmpwtzmxfre6IZzfyKsXkQAhw=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=JkmhTX5F;
+	imf15.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=guakmNkZ;
 	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf16.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.177 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03eeda984so63241755ad.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 03:58:07 -0800 (PST)
+	spf=pass (imf15.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0464dd6b6so70976335ad.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 03:58:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796126286; x=1796731086; darn=kvack.org;
+        d=bytedance.com; s=google; t=1796126282; x=1796731082; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I3CMpn3687PodNqJlcQjoQF9j31NpjU/Xc19RWnv6l0=;
-        b=JkmhTX5Ffeje2luVNwch7buK+RuQGxx8kOanNvX7lzfn0123EwFn0jBht/thleM0JV
-         kYnL+YItOf/1mtCJKx+CKAD5pgcc3YblC2sEt6WD9hm8kvDUbTRRNEVCyeVrjVgm+mOb
-         TEOOzWvFxpWs5QFWDxaBK9uOU7bMVz0eJZVZNvr5Rr2dK0bfYRy85+I0UkJ5Igqp6HpB
-         xCAVaMYTI0PWPv6mZml5EzVnwLDvHvPAFOVLDxPXFcJ8AOnCqdOMvMARry0EQEl5xVb3
-         4KNNqEBf7cATVFgug75YaXQiI08aA64CA1rq8bueKQCN7yj9M98Zd9jEXaEwP1y/E6eI
-         y3/Q==
+        bh=DJ1dVGAQU4uBRla9cOTXWCKGURUGc6yjdCv7Z+hKr1Q=;
+        b=guakmNkZvMzZexiQBTeBkD9j81xoJkBcdT8EFe7qSzOIE/d/WhBzbtr1JsUvgwWU99
+         KjHbzbvVnfki8r73FB4aEMwBnRisZvItgHCSYv21hwcS2RaRLGXCJgs+EtXc+r2kkil7
+         4YNUlcRRX8g+arG5UKY9grC5gnaq9hUMlRbvCvNk3A/fJKyfqyJQm5yN9ox7TDZy7/FU
+         cDUEGkiDObPE3kTU+XYfRiFcSlnzA+fUw3g19HYldl7CRiNxqJuYmwCS2/zUPpW5I7wd
+         1RLBrKszwnDc45m7RrVEVpRxce1YeBG5HjiU23VD6VzSsz0zp9nBfalFfClfjOzLxv8E
+         DXIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126286; x=1796731086;
+        d=1e100.net; s=20260707; t=1796126282; x=1796731082;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I3CMpn3687PodNqJlcQjoQF9j31NpjU/Xc19RWnv6l0=;
-        b=fPHdmDEkdphX05WinewiTz/Xk42jqhT4aqr4nJwOZ0AjI+90NikWGuW8nQOnYc1d3C
-         ROcQmD9JoGxzi5YUAV5USNP9GsU3Y1eK8wjBeH2jbQWAzZm15zmqtmCURCs5/4LRLaD+
-         uhn4j6zIU1SamxhWLoMNMSusLh1AA+5u9RUd5DDXwo9y7HSa+D4oYVvUBOa13XFymNjw
-         tFxy6oMnmVww2MINGrFVvsCz10WHHGZHCp9Dnyw6bLSy0M1NfUFw3vchJOConTWrnqXw
-         +z1GOfZ9I8DpHo87CRfGAdZ810kFrdnbMFDhPLiHi1NSMNz5fZWAWhbwD/DBefIMkMxx
-         pcjw==
-X-Forwarded-Encrypted: i=1; AL+hErGCnyyfFfiCmUfsAFXPoBAl91GxbQ7VbYk09ItYX0L7fpmuRHOkOOg1zqEPjCJss8mz5j7TnYp5jw==@kvack.org
-X-Gm-Message-State: APuU4Z8JYAxEAlkugFlPAlGLYU4OmrAgOeribnVuHOMBCw9vFVwuqnrt
-	Twzhbz701PmSNZemfRq1kuyL6rRX9zeZyFO34lmO3/GACW3yYaQ03nMmYMifj4ItKvI=
-X-Gm-Gg: AZFdTZfQD1zrdzXtxXQErKZQcAVT1e5SbqF5LeIKvrh0DK05gK3DSchUFmBY48HqXXF
-	diymrcP8TRrSw28xmnJUkd87VjBIqNdsROJAGCep0cmwqgTd5wk8n7EqYM2Z5x3YYDtq8t4cqGn
-	QiYjxhEYC3N0k+0FSMt6VQh45Eq6x7FLibu1tMbNsryPDbtpyJnS9fcQ1XvaECzkF1K9hbRXpC/
-	RVTfOaFT5JDBX3E+X2YnFLcw7888gpF4Q6k8pEyodMPcyn7OpeYi5mxgI/0vo90IBase3ge5JRn
-	Av4cjldPN9iem89ox/f1TzIU/mWCIeTWO/1jP2rONUhtmH3fNGMSC7BuF/HdNTOqIwoMAK1DzOS
-	qjJECJy06BYPYrXkLwJzBkacQDfGTGa7S9TyGIMOltxqmQaWfs+KqOa7TM93M7Q25B3dg9jc5xW
-	KCjf0QJfRqNNDn31ZzfmoumOctrMK1AJNtV+AQaLZqa57IZheSPajZvCuQrg1QciBI0S9FRUQT1
-	DSFguaJ7abnS7x8xdlrY3dzta+Kq14nEq6b0E2SAj4ZbYeOzT0z1YPgPwbpMe9bwMdUoxHSoxYL
-	16q/8OFKgT2sBia+jWZ6m8NWO8zFAuxPROaXWK1sBB5LN2dvnBg=
-X-Received: by 2002:a17:902:e5c1:b0:2f0:44b2:645c with SMTP id d9443c01a7336-2f044b26739mr382267065ad.2.1796126285996;
-        Tue, 01 Dec 2026 03:58:05 -0800 (PST)
+        bh=DJ1dVGAQU4uBRla9cOTXWCKGURUGc6yjdCv7Z+hKr1Q=;
+        b=nm/MPCxPSZcU/QU2tbBW9YLC15ucWulOildnmYSD8maQz9p/mVx5dg6quWnLc8ziLa
+         e0YcQY+RqD/u0PCSQLzazPdusuO8Y5lyRlnxczhcfDRvXFn1rSlMGfVmqlwNIC+1FOyV
+         LUfW+z5dQQKKZw9q1Ldp5pezFudwm/QDQDsxDIT3XVhmKCZauUCrB4SppVIeWjP4ZlI2
+         TYKCMFNE5/AjC7/Ay+/pz379SeWq+G8oJ/vhjxfyjQiI+ULnNs8p/uPEdEjCQ2u3rA9P
+         It0KHCs5bNhgq1tyuM2cTyMzDaGbJ3na90Dy6a6FOBkGGh62Z3Oi4ONVcbTzMtDmXo8y
+         rRnQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0OpI0+46abCDHUA+42YVM0mx3OmxOxRkO5BvGAc2MLwKUYr8U2Cy2OWfDtiqBi5xSDGvS5hQKlQ==@kvack.org
+X-Gm-Message-State: APuU4Z/GWh1J1C1et0HwZQS5u6kzfuvp7IHejgreJO/VXEqrr6SMMZJ6
+	4vEd9vUKBgS0iwd7dMAamj4zUSXtGRUnrgtyOq/qr8xgkSpfuhuSzQgLlgCfzS7Gofg=
+X-Gm-Gg: AZFdTZchIAk2mh3M/ZyaS1JTz+QW+tdKYidjlpOsN7ZSrMLbMceY3r/C38UAQdI1ipG
+	1x6ujPNm+UaZw9tNYCMXHKcX6yG+AaQcpn9+IC36kYds6YPCyzIT1X4aFq7Gbqv84DQrES3vTwS
+	+Gkzq2LMJYlFAk/p/GN4p/smJRRDY6N2c8CIVCOsh3FsLbuT0YcEQiamHWS1aT0g3kQVG0L51C/
+	9aOjF+1mzqti96ori5EAEqtlv6KOW8zvctbgDaYgjPGaISrhAFFTKybDUDurfo4FLhnhIgj8X85
+	s7DX7bC+7Br4wF0F/FOx+5YiPLiN5paxFTsFHwlQ5Xbe1ddoGqSwWSyYioDATGV88zn5K3G4q2B
+	MjItuCU4hwLKFc3vef2C2uY7FitFuMcPH0Nxb/fQerf2nnTqNYfrJCsCeX9NXYe1QT9iHwtHZdr
+	8M6C4sXgpW/l/Kq3mkjNGVLg2BP6o/G+fX/qmqSQ9P0f5YeOaKxmBRfXOFXh0XXfMqFoUb5w56D
+	KGqk61qNi/s9geizprJ4LoBQFzr553YqfFVi4EDHzL79lLr5sRM93PysgYaM3F8BEk6BevjZSmH
+	fhDWk+Bo2IlDmkuWyWdDrbrv6OTN1lJb/GJ0y8mWOizxvnEKfcs=
+X-Received: by 2002:a17:902:e80b:b0:2eb:1dd7:3aa4 with SMTP id d9443c01a7336-2f03f181759mr404851605ad.34.1796126281658;
+        Tue, 01 Dec 2026 03:58:01 -0800 (PST)
 Received: from n232-176-004.byted.org ([36.110.163.103])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm145746915ad.69.2026.12.01.03.58.01
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm145746915ad.69.2026.12.01.03.57.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:58:05 -0800 (PST)
+        Tue, 01 Dec 2026 03:58:01 -0800 (PST)
 From: Muchun Song <songmuchun@bytedance.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Mike Rapoport <rppt@kernel.org>,
@@ -104,27 +104,28 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	linux-mm@kvack.org,
 	linuxppc-dev@lists.ozlabs.org,
 	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH 4/7] mm/sparse-vmemmap: support PMD mappings spanning sections
-Date: Tue,  1 Dec 2026 19:56:48 +0800
-Message-ID: <20261201115651.3400202-5-songmuchun@bytedance.com>
+Subject: [PATCH 3/7] mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
+Date: Tue,  1 Dec 2026 19:56:47 +0800
+Message-ID: <20261201115651.3400202-4-songmuchun@bytedance.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261201115651.3400202-1-songmuchun@bytedance.com>
 References: <20261201115651.3400202-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 49B1C180011
+X-Rspamd-Queue-Id: 09DB0A0011
+X-Stat-Signature: uugsrosheigfzxaum779zme41hgnfnbc
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: s351zaryoheoieqo3o5xshybwb3x5bua
-X-HE-Tag: 1796126287-838954
-X-HE-Meta: U2FsdGVkX1/yBoRQsxz9AyyWs9ejZw8bUN5atmJT3wSkAB7W6bfuoc6QrU+t8mlMh548X1sjJcL8piJLtQRfs4bdGQmQueJhuFeCSfEcd0qHSPnNGJ7gz07Eq36+fZmYT8G/tQcScwFUEG0sPA43u2Z7jBXhPp0T8Bn5t0tRSM09RUOGYzBUPyiJRjaROvxXzC42PmlTyMWzz4Vi1d/4kgL/Y8NLpymVSRv2KEO0idfXfOgQT8ZNu9lbnZLEkM9Xwruwl6gdaF2syW4KV9hzwMIdX7bbg/Hp8IVYzhmk1aUgOPFXvgVKeum4qkIRrbf/80+q64jIgYZaO/YLx+PEBRc7PI2QnXz266bPn00FgbEmzjKtK4hoiAmO7NYHnrfm2x+AVaSYvMhehR2L2sto1Jt7j0tP3Svhib88vEDyzPKVliBHO7d6I6fqshhvooUpkflXJX+9y9nT3SFvrmUMhgdfmiGgRa6x35noouPJJAHkVXezcS7TqDvkQYazAbFs9t6Mz8RXALbOvnexX4jNNLtSiSaBL/3l0IGSVd18TXnULVw51YbeYblCvmGAx9BdncQX4wNBn/lM4SHXpTv4kn9cywYl3nHnlVBm9AhY8RHcQLMAvbWmj0P3H8mGLrYbZrOBeh7CyC+R6hwZgzyzsdZA5THdBB0pSZvtYj3goFSmB1cGPMGigaS93F28uu8Qpy8HokQyBJQ1/gIpoJAvBClFBnwr2pH8YcduxjsgETfL97Z8ifBbp8AjX8emgaEZlb8DN2uSvdUY9lED3Lx4MlM7KA5J3Z1kyc9H0qw891Hp1GG7E5k9b1laSvxaGJWBXMDO6pS0Gg9g3nqwtm3LA/aej7t4S1lV0Hr2B1i4cF+dZTNA7vIG9ctHloPuVvEKu4tVDOgdnofiZSpPw1jGP6eIXi/tqrPbmXGkqtf9HB9WbPwOOLjoO54RukFzsB1Kds835ZrIlGqS1xmzlpE
- 7As1pXv4
- 83wDcgz4s1f0bhm0QMLhVO6MRxZwZ1MgLy2m5m1iDgtcopVi2en2HfmM904yUIlhiVHf44joBAECo8fyUrk6IdQ5WWyP/uXRNsKmQL44oCbbEQK1y0pitegHr14npu2J6t+mjmmmhu5NbNBHGQEyFs3YlFVFG0VfEPn5DLhXR6BmkGUhhyjpd5Ju7txZ2PORQaWQtkSmLMX4T5S3ahd9AiNB/hhU0kTRKsqGF85qTCLDgLM/mdSvS8K25CR3Wf0iagjceJODVDccjVFTfARZ0JGkFOQyEppepdDyOulncNp4L9xCg/IJJ2bHJlgXPx8l78lNreHQYD9IaKq2/DQX9/B1Y5ANLn1c8xgmbnqZRQqfe0Oh8BurpbIKA0sXVK1B2dIEESNvMRUj+nL3HsW5+vj3hoi6lqAQML+WPyIQnWtIrTceM+bIWrFTcgxbNJl3A5nLxz/xhMES+NjXGtqCmD3bIUyWBrZJxJQgj14FuOzDIZIV08sDv+WpXuKHEyDj1XhuqrDwZuCxwbefGgWYCTECJrzEjUUPEoUOgPUNCM6nl2ugASNTau2CrDRP2tPaD7mZneo0IrzLMzOh0bLio6lzveWkr2Gj10mU2apUaV3Sa6mE=
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796126282-328218
+X-HE-Meta: U2FsdGVkX1+RB5GrBmUvM8RCUEuGy96nFjYN7BgL7QQc3ONwYysjDfqjZlvK2MmoALjmdvVVu8vVaO0DUd0+mqzPHdfSOw4EWEwohHVazlwIFgGauM1B9VJGd7dNdTPjg4XjHLTxLe5V6Up2vuEjJ2DYAAmR52J3TcFFQJE+Dl6uXIFMNJtiLTgT+x/jUPrgGm0vHTfBy5Lf5xkXmDmVcuNzCE3Q3UP11+n5LLVNoTbhdd1S+OapOuB3CGBnEoGp+dzbLyWrql/sLCsLEpWWq+hO0JBgjps7Dal2WgLh03sROHEp7ElytVo/Vvoj0l1g3V5TdLD7lO265IowS4NUMHCIRPVR9RA3S27iyIkqGgXCB588NAtSmyNQ2bK6w+PpYRPM77DZ6SHmaavlzQ2w9YCNPzR5NWm/RyqzvRW1eLJG6d+1wx9dRT8BpTn0fkQVCZNWHm5d6L3gDlP6JAGsPfEOCQrDs/Um+KAndLtKQOoBRmLIdVirZIWWcbofQwq57NPzJkqrFOVvNJJqKv2goqcFH9bv0lwGzs5eWCB97+x445pVJpLfinkdjoAJxWuGhpnKTkj6xPeiOJeEQhCLqsd8uoqeK4M/cUF5fdyUKn5YYe+wJPoUpXGKsm/SGZ++SUFKWCCrtQuOhoFbfVsbS2sHiVcZRxmFwCSUMqGi6543C1TpGZlYFi4cLkvs2nMn1XXaAX9C9VHgDXnvgyb3zi/VeQDVxD8xCM5rGtxhJT/6WczNUQPgTOE9lj3bx4GSn9ctf3GBXiTSMQNaBwQAm/N0EIOmUGDoCSiiGHpXrkOAO3ZS+5kSgGtFSDi3WdrGs13uTy1x2LEUujjt/pONLV9pWhp0H0JIVx5LoPEiqHZ6eUt0dQzlbSeKmy6HHk3/S4gQY+o7t8elnL+5noxqS0uAPxBNQExa9xPm4whmQ0YnrAYNmd8LTPOD9DKgup85NJA30kP1tPD/gI3Jf5u
+ U+7AL/GL
+ mHBVEm7uvyg2EUn+EhoEXWWXwMrl+QelDl8EgSzaJiaqP/KghEQ/eJaObmUNdFTdFESxXSwgmVgDt9DxEYoV0rpmIcrR510pkLvzVZiKUKLrT9eW7ggCYRoCOLKyjibUdI4eKIeiOwqZG7X5Mq53EJIzNYUtKyvkLyE5V/JLXXeFReQ+aqZ6ryIlwVC1Ho+/eebvg+SHmxIw3aOx1rJEMhO9deDsrImoGfN99yn4MXm6cP5QsMPPFxb04dxOGFK83ZH5e3VlLrYzxF5bxI8WCTzZfpDifKEmhSz+jThCrHDW3ZyQZ1le03Swzm2ytYfRPtepRxgyYvZzM2v8kax96WT69AOccaipNppLtUbgeebQuRNvL04vJoww4lOCtkDp6vOdv7GjzjBcVuoKYgi7+P8UACI2KDOt6R6f+lQMquwBB4xuzoBJg4Mt8xX9cQpPVgdLYyTek6UI/2hWHLJIZR/YdvLNm5hP4MCl7cYRCA3bVI5dE1iY0lipf7+mlWP7eBOEN6RHjnK2sBwCksj33p/NJxfKY0Q9Q6ENcbdyesZkysK9YKDSWAnsst50lMuQfTM3l9cp4xohuPlZhjgRCdRLAhrYhjM75h0lk23eBGCt28Qx+85prX6m1fBE8JbCSvm7x5qK0hBekL6ZHn3FdZ8p4mCQk+E2uwe8D
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,63 +134,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some architectures can use a PMD-sized vmemmap mapping that covers the
-vmemmap space for more than one sparsemem section.  When such a mapping
-is created for one section, a later HVO-capable section covered by the
-same PMD can find the PMD mapping already populated.
+Generic vmemmap population rejects existing PTEs in optimized tail
+ranges, even when they already map the expected shared tail page.
+On PowerPC with 64 KiB pages, multiple sparsemem sections can share
+one vmemmap PTE, so successive section population may encounter an
+existing shared tail mapping.
 
-That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
-for this section.  So mark the section as not HVO-enabled.
+Allow an existing optimized PTE to be reused only when it maps the
+expected shared tail page, without acquiring another reference.
+This is needed before PowerPC radix can switch to the generic HVO
+vmemmap population path.
 
-An existing PMD mapping can be reused only if it came from ordinary
-vmemmap population for a neighboring section in the same PMD-sized
-vmemmap range.  If the naturally aligned HVO-capable compound page spans
-that whole range, the mapping must have been left behind by an earlier
-removal path, so warn and fail instead.
+Factor this handling into a separate helper to ease a later move of
+the generic vmemmap optimization code into a dedicated source file.
 
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 ---
- mm/sparse-vmemmap.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ mm/sparse-vmemmap.c | 48 +++++++++++++++++++++++++--------------------
+ 1 file changed, 27 insertions(+), 21 deletions(-)
 
 diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index 6ec0cac8eab6..6aeb55c38525 100644
+index 4ac4c09b1bf8..6ec0cac8eab6 100644
 --- a/mm/sparse-vmemmap.c
 +++ b/mm/sparse-vmemmap.c
-@@ -460,7 +460,7 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
+@@ -235,15 +235,14 @@ void __meminit section_vmemmap_optimization_disable(unsigned long start,
+ }
+ #endif
  
- 	for (addr = start; addr < end; addr = next) {
- 		unsigned long pfn = page_to_pfn((struct page *)addr);
--		const struct mem_section *ms = __pfn_to_section(pfn);
-+		struct mem_section *ms = __pfn_to_section(pfn);
+-static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
+-		struct vmem_altmap *altmap)
++static int __meminit vmemmap_optimizable_pte_populate(pte_t *pte,
++		unsigned long addr, int node)
+ {
++	const unsigned long pfn = page_to_pfn((struct page *)addr);
++	const unsigned int order = pfn_to_section_compound_order(pfn);
++	pte_t entry = ptep_get(pte);
+ 	struct zone *zone;
+ 	struct page *page;
+-	const unsigned int order = pfn_to_section_compound_order(pfn);
+-
+-	if (!vmemmap_optimizable_pfn(pfn, order))
+-		return vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
  
- 		pgd = pgd_offset_k(addr);
- 		p4d = vmemmap_pgd_populate(pgd, addr, node);
-@@ -493,8 +493,23 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
- 				return -ENOMEM;
- 			}
- 		} else if (vmemmap_check_pmd(pmd, node, addr, next)) {
--			if (WARN_ON_ONCE(section_vmemmap_optimizable(ms)))
-+			unsigned long nr_pages = 1UL << section_compound_order(ms);
+ 	/*
+ 	 * Before slab is available, vmemmap optimization is used for early
+@@ -257,7 +256,10 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
+ 	zone = slab_is_available() ? device_zone(node) : pfn_to_zone(pfn, node);
+ 	page = vmemmap_shared_tail_page(order, zone);
+ 	if (!page)
+-		return NULL;
++		return -ENOMEM;
 +
-+			/*
-+			 * A naturally aligned HVO compound page covering a full
-+			 * PMD-sized vmemmap range cannot share that range with
-+			 * a neighboring section. An existing PMD mapping is
-+			 * therefore unexpected.
-+			 */
-+			if (WARN_ON_ONCE(nr_pages >= PMD_SIZE / sizeof(struct page)))
- 				return -EOPNOTSUPP;
++	if (!pte_none(entry))
++		return pte_page(entry) == page ? 0 : -EOPNOTSUPP;
+ 
+ 	/*
+ 	 * During early vmemmap population, the shared tail vmemmap backing
+@@ -277,31 +279,35 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
+ 	 * vmemmap if another reference cannot be acquired.
+ 	 */
+ 	if (slab_is_available() && !try_get_page(page))
+-		return NULL;
++		return -EOVERFLOW;
 +
-+			/*
-+			 * A PMD mapping from a neighboring section may also cover
-+			 * this section. Reuse its ordinary vmemmap backing and
-+			 * disable HVO.
-+			 */
-+			section_set_compound_order(ms, 0);
- 			continue;
- 		}
- 		if (vmemmap_populate_basepages(addr, next, node, altmap))
++	/* Map the shared tail page as read-only to catch illegal writes. */
++	entry = pfn_pte(page_to_pfn(page), PAGE_KERNEL_RO);
++	set_pte_at(&init_mm, addr, pte, entry);
+ 
+-	return page_address(page);
++	return 0;
+ }
+ 
+ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
+ 		int node, struct vmem_altmap *altmap)
+ {
+-	unsigned long pfn = page_to_pfn((struct page *)addr);
++	const unsigned long pfn = page_to_pfn((struct page *)addr);
+ 	const unsigned int order = pfn_to_section_compound_order(pfn);
++	pte_t entry;
++	void *vaddr;
+ 
+-	if (pte_none(ptep_get(pte))) {
+-		pte_t entry;
+-		void *p = vmemmap_alloc_pte(pfn, node, altmap);
++	if (vmemmap_optimizable_pfn(pfn, order))
++		return vmemmap_optimizable_pte_populate(pte, addr, node);
+ 
+-		if (!p)
+-			return -ENOMEM;
++	if (!pte_none(ptep_get(pte)))
++		return 0;
+ 
+-		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
+-		/* Map the shared tail page as read-only to catch illegal writes. */
+-		if (vmemmap_optimizable_pfn(pfn, order))
+-			entry = pte_wrprotect(entry);
+-		set_pte_at(&init_mm, addr, pte, entry);
+-	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
++	vaddr = vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
++	if (!vaddr)
+ 		return -ENOMEM;
++	entry = pfn_pte(PHYS_PFN(__pa(vaddr)), PAGE_KERNEL);
++	set_pte_at(&init_mm, addr, pte, entry);
++
+ 	return 0;
+ }
+ 
 -- 
 2.54.0
 
