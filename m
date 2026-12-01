@@ -1,132 +1,153 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8205D606A32A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FD91606A320
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ma3/O+9R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROjVffm3
 Received: by kanga.kvack.org (Postfix)
-	id 4AAED6B05B4; Tue,  1 Dec 2026 05:56:20 -0500 (EST)
+	id 9B6236B05BA; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 45CC86B05B7; Tue,  1 Dec 2026 05:56:20 -0500 (EST)
+	id 98C836B05BB; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 34B4D6B05BA; Tue,  1 Dec 2026 05:56:20 -0500 (EST)
+	id 8A3366B05BC; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B86D6B05B4
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:56:20 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 963C5A8AE8
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:56:19 +0000 (UTC)
-X-FDA: 85495110078.19.77B769A
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 2E7F71C000A
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:56:17 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b="Ma3/O+9R";
-	spf=pass (imf18.hostedemail.com: domain of sgarzare@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=sgarzare@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
+	by kanga.kvack.org (Postfix) with ESMTP id 5A9FF6B05BA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 05:56:45 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id F3202A8BB7
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:56:44 +0000 (UTC)
+X-FDA: 85495111128.12.3FBB852
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 1A821180006
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 10:56:42 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ROjVffm3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796122577;
-	b=TzqSjIeu9SZqBR6WxuUMjtcwhS4XDDV9HnJEjNQx3ZZz/X9qFtIf9yjPTkK0eGYkoThwt7
-	d9Fk/GPkT6LHws/iJghbcFO8JS37QWBuWi4sfjWMCE0zxYPOmfAH2khLSAGfq8m4pGb3hX
-	05XqmJEu8vyOvTTdnglig+FHjkmWOZw=
+	t=1796122603;
+	b=UZH6wNtfIjHUdjzBHrLLuzbYcWoKMmKPE7ZM74F4A2kfwnj57aDjUnAu/JSX9dHGDzVywJ
+	UWPbsUJzgMvlZh32Vuxvx5ouRgJmYLcmKfpRRQV/jV20PUXt2vF3zXW4UvwnuLwCjQh2DQ
+	z4wCvTFximiMz1BOmnybLzfLH/1X/Lo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796122577;
+	s=arc-20220608; t=1796122603;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=H126plEZ+WVpkORqJdgLwK1E0LMbBg2gJqshDmKlmVI=;
-	b=x4KPtxiNDopB51aGqcchv315BRjRwone9b3IbUajIj7IP32YchpNRiIpU7EHBJQovpnEgN
-	ZMJyOOQZEoNhq5U+cUIwYG87m3piJkz2htirWyqKPXJ43J6ITIipxj61GpvkfBx7EAZ5OV
-	na7KlZ4BbQB7I8bfiMUhbXONaeGpu4Y=
+	bh=uqfqKpqGvs8/vYkD9Xwz1+N+jon4URkWR6HmU+u2oco=;
+	b=Pu3OuP8JDLoBI0/FknSEThuRSit3B3yfj0G8PlfVMM9yPVKVu7SgBew1FWObcmJfXt22Be
+	1ne8TLJYqF6zrcVqVJntodeTV0zim2KmugPqlO4NF+K0lWzJqTainAH4ELBX4puEp2LSSx
+	zgaDUogz75MaV80mHuF37dl4bZRE/9s=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b="Ma3/O+9R";
-	spf=pass (imf18.hostedemail.com: domain of sgarzare@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=sgarzare@redhat.com;
-	dmarc=pass (policy=quarantine) header.from=redhat.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796122576;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H126plEZ+WVpkORqJdgLwK1E0LMbBg2gJqshDmKlmVI=;
-	b=Ma3/O+9Rmfz4WFLJIdQjmy0lJ+j8XY6GnTzIULrF1PRGZO9ylMK6ZW9tcpBZU3zw8rD5GC
-	c4YQeyVXxn8Bk9LD80cc8WKAwLMtuWcC6m8pqzWcR5MkH6upZi0RcRNDiQMj+UT936YPEC
-	D6AdkBXLsbd5BO5QQtpjruS+YFUPdUg=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-523-fcty71-HPs2Yz_SLqYNmeA-1; Tue, 1 Dec 2026 10:56:14 +0000
-X-MC-Unique: fcty71-HPs2Yz_SLqYNmeA-1
-X-Mimecast-MFC-AGG-ID: fcty71-HPs2Yz_SLqYNmeA_1796122574
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso10620225e9.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 02:56:14 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122573; x=1796727373;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H126plEZ+WVpkORqJdgLwK1E0LMbBg2gJqshDmKlmVI=;
-        b=qRXolgvhFw9e06j4JkAmXuG8eHo/heI/IcfTyTc1/7tC+B7k2yo44SLNXNIbQY4nII
-         CU7JdHN/V9MXGSICBHEvFuClcPGWiXoAIIin+Jp6dwXUwWSFMARYtFjhuFxb/xzyTli+
-         bWX3rRIyCu/F8OApj1GVbP5jrTOZ8QYHvJDMBFQiHw2n/3EZ+pwX9Oub8a6lTSR6zs0d
-         EeGyFNO9u5Ldwpk1U7s1BjUlCumh9ZzNpuCw8ptuCHIsyZ5qMGundaVc83BJPu9GZfpj
-         2C7hMyokATnS3YYf0L0AavtOdAH4X9uK3UJ6I2K7FzMUFDh6ROtV45lMwAi+cgBUjOUc
-         dpYA==
-X-Forwarded-Encrypted: i=1; AL+hErHLJGN3Ykv48XnsXQzanweURbiZLE3jV/oaI59EIQN4ewmQ6+6dB3kGJ6U08Lkltqpdrs6lrmT63Q==@kvack.org
-X-Gm-Message-State: APuU4Z/AIAtO8kJr9tAPl+mwUI+6R2HtFTpGjLj6SU5r8kGcHJCMGjuO
-	6oNoMBKpoj9ahqBdqztVEoMFswxccywvoTn3QgMbZa0NIJXfgaFT0IKKN+SaC7Ce6y/BFTvsds6
-	R6ViRFeuAI2NurhCVWu58Ac/b6QBAIrg2wWPGzw+jmVpS//EhJu/b
-X-Gm-Gg: AZFdTZfK0J87k8KBVfhPS4zNetHnosW048cMmw+xKO40DWw0yMWV/4B4Qrf2u1Wbold
-	ZJ7Vx2A6GjKIutck0rOO7bZpsf9i0NV83WYrmTIXhC0Ae0zOejUroTCRlK8JzIAn/c/FQZSSSg1
-	GFqFJKA4x+5sSIeWW06Bl588aSaGDrVGoc0YCTGCxgYZjNhrzz0qtgB/BXaQzTuhY/RjlY8fW4O
-	TQhuwbl5yd6mCvkw/y7ocx42bQ7/xfNPqGLuwGaoH+0tuobkQ/VvahijneF3kQukxm4pY4lwhVy
-	U9sT8PZA9rewLw03db9DoVDEGWMD2aJFmUG+CaLG59fGkDBc7aIxqy/YC7dYkraZ24lVMX3TXh5
-	NBQUTtIwBi6icbhzbd2YVxvwf9ytgiLMzVQs+vTi+p8CXcuul/niu3SyBUF2MmJSQnuqypGSiYE
-	7+y072f9HbzXq0Xw==
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr725149675e9.31.1796122573425;
-        Tue, 01 Dec 2026 02:56:13 -0800 (PST)
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr725149235e9.31.1796122572901;
-        Tue, 01 Dec 2026 02:56:12 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm525495585e9.3.2026.12.01.02.56.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:56:11 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:56:05 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, Bobby Eshleman <bobbyeshleman@meta.com>, 
-	Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-mm@kvack.org, akpm@linux-foundation.org, cuitao@kylinos.cn
-Subject: Re: [PATCH v2] vhost: account the per-device kernel allocations to
- memcg
-Message-ID: <aw6nar3Mkcnce6rj@sgarzare-redhat>
-References: <20261120054517.526275-1-cui.tao@linux.dev>
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ROjVffm3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 37EA241195;
+	Tue,  1 Dec 2026 10:56:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FD51F00899;
+	Tue,  1 Dec 2026 10:56:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122602;
+	bh=uqfqKpqGvs8/vYkD9Xwz1+N+jon4URkWR6HmU+u2oco=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ROjVffm3hXD/EjcxcfWOL+hbNgsH1nrDgc/F/pIxdlHW905Y1ovvlRsop6yr5TDa4
+	 b3Svc5ltIQ+QsqrWavDftC0PDC99uetbwcu9OuosvJEyQ5C2Iau5TVF5WJ2wsO1487
+	 2qT5QLtoN/xFTwj/x8fWsHl7armvEC6Evlo0yqhIQNHTYaGbGod5W31kwm8RnjgATP
+	 Pl3IUvs3bf4lbrH1oJGufcreE5+yMgDm7xrwFsBQnp1nLh0d1AAx1otFkx8UTXGmDN
+	 COfZ/UFJqEha+dem+/RE/oiqoCmCink9G+8tthd/FGOT0rK1qhhC02zRoMyCHpA2fT
+	 ZaoowwarWtyhw==
+Message-ID: <ee44e782-5d63-4d62-b0cc-c6c6c365bfa7@kernel.org>
+Date: Tue, 1 Dec 2026 11:56:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261120054517.526275-1-cui.tao@linux.dev>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: GU6AJc1x9pP-A6DOFAwP_SyBiVwQUMV0EAJJZLqP1w0_1796122574
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 2E7F71C000A
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/3] mm/rmap: factor out migration PTE construction
+To: Shivank Garg <shivankg@amd.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Joanne Koong <joannelkoong@gmail.com>
+Cc: Karim Manaouil <kmanaouil.dev@gmail.com>,
+ Frank van der Linden <fvdl@google.com>, Kinsey Ho <kinseyho@google.com>,
+ Wei Xu <weixugc@google.com>, Bharata B Rao <bharata@amd.com>,
+ David Rientjes <rientjes@google.com>, Dev Jain <dev.jain@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Miaohe Lin <linmiaohe@huawei.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261126-migrate-rmap-batch-v3-0-4112998fb472@amd.com>
+ <20261126-migrate-rmap-batch-v3-1-4112998fb472@amd.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261126-migrate-rmap-batch-v3-1-4112998fb472@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: tr15dgcnmejqhndebhaq4nf5jdgojoij
+X-Rspamd-Queue-Id: 1A821180006
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: hra8ok4uyjd7gidgwyi6qtahgfhtx3xs
-X-HE-Tag: 1796122576-757023
-X-HE-Meta: U2FsdGVkX18v3Re2Gm4UaE88OTBErMWkTDlG5C2tENoMrREjsIk8uD2Fz2NiOcSlvB8uJ5YiVJlPmm4iLEBC7ehgUqZElmgmS3bq9YGYvJzZLBF6nKMZFwU273tGL7mE+hw2Z93s3SurgrCNo6kLDzOyARJS3ApD8q+PS5QlUfzYYj1xNsVrjMJSdREIFer7zZCgT2ZNn+PKTWVleQ0U+LBY3aer41Rg4+xN8SGdlynCx79zTRaLFOGng6W7xcXDtfIPBdQfLENvweCujfXw48sGWo9doB6e77Xr/UluVZWfxgL5Jhax7P41g9V/E8f6g8NUMKEY4Jt+2ABGbCOol8eaiwhL37fgdqoi3jSsB/O6nJElJbitgWxKS2/mkzCkYOEIT0YP64j1SNzuJ4NgNI77SQJcdNlOlOvEHcIcLXy08r/ZlHJNSJCz7qY9z0s4AZm2olkQ69bnY2pEj2puIzYqw1oFv2AHZ4ZvnFGLQNYwm7cYcwhdxal1r69q/c+sWNPcwmhrHUSEb/c7tZxWY1ggVAmzJcNzQAuxnVADMA5ig2rmd7+0hx+cROe+JQnUuwCo5pkrxqPuzKsq9T6h4dypNF1QeuymcwSJ1cbR/m7uksTfz6y1x8W6XI/Rc72qHZEg/n0OJVyNbaTo4ZPxlRvpaiuPYV7KwM2qdQjOzWbdSCVhzspNnJAeMPZnnE1jkIhocoaVIZIb0gGI50jt+qtngHkXOnheo2ibP2Qrc/pz/tVAlrU43JOFyz2g+cQPaXq6dw2pVvbyQXPLHyIAQb8Cvh6DRpMuWCbHhbJLnsJDEdXkFXHYbJiA4XHnMf/KIrbGUihDa5WJQhP2XtDU+dI6C9b/NyCs5chMsaxccvg4py/3/lK8t5G1swiutfoCxcfUr5tcjvcS8aMwmK0o6t/7JQCNBoYZaAzF3HD3lYE9BR7CHv0KCmOXsrliSO5Pn5LVkLKSTk1Tb5VKm5X
- u6xOB4yR
- U+UrJZ4M0ltjkM4Caf6P6RHcGxmJ84PTMKd/cO8e6+swkY4J1SwyIsXcwuO24WtvvDeEC55ALNh/Bb1VEVwEhpxRpm3KsVnlGWEMMcKzJ/L+CWkDz5boNvQSt5Vngx4tsCe1azwtHf4+8tIWvfkUstPI5Qe6ZULqJuF/wKdTgxX6DI/XvfXGKsLfRpHoMDrjjuzRNjWfKLolJrCdU1TxYMgijXiXdxAaAHqg+blnssv8TQU3FRStmlz8A967BveBuURpGgzZpl5sCyEtMYR3s+8BRdPdiokN1SVBnWkRf4ATKTbNZiPoJYodJ86PRqhGFrH+32XflQq9HXv6MzFVjFV/+EWsDczooIl9q2oVZG6f7DhqlSgowwN3EalJiUgRKihJZXaQGUfFPl81SFDDxJ4uCibCO3/g/KzLY2YGh4CNiY/YfzEGlubUnNdQKNKpk13/2m+r16lRKkafTNQAJ4RtiZ1jTr7Lrt65luRigshcGhp21GOrtSKeCsCzSMUoGFb37H/G/bVg5rH1aPTBPMcBNVvwYmlEG0cb+nTXUeDR6rKw8RRL+6vh2/twJbMInAdbHGBuPTcMYX9BUjdvC6CeuNFuOCM2mizAI
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796122602-318858
+X-HE-Meta: U2FsdGVkX19QGuDK6c1FlMBzBMhJf/yFF+2SAu7okQu3mvDhWxp3vS4QFu3fJ4WULpQ4Knsh79z1Ji/rRVcRr8V8VLHffFS9paXGYb1x81DzswcS+SzFYlzG+ww1inHQDST1/MD7Uhs/nmkvuxYssZTg2P05n+k8JOzxyIqyBVvLbIlgS6DQqcwFlDajXWFqZ0oO6odXC7fsP/b21kSTSqSi98I9oPOoVKeueKyVP4XtDsp2eKpu2u7zK4XDk2+t+g8GuMsUUzFrXVPs9OJ28DFZal33aM2rd+emM3uk4eTWHsTw09BFHULbZ/79duWmbsST9Z2gIZVw+KyjUt2b5jPc1j8RNUUHBSML+Nlo6o6WIK7TmemH4fhRt3w+JW8hP0OQ/gd/au49OhSZC8F9bFcE7CPYNY5IrhOtXuE1ZSoerh8s8VFhPs3slns6xH72JU26cAZh/PGOh+WRIGFVdLV5A/1KhWLMZIURhJFahalrEO6sd4HIMo/NixNbqxxsOa/LzSVCNizrNba7Q4C0/AvvU3JSFXZSBaIz9aIULUrSXACOn+VfQKN057cw/Y394ft+z7rN3NpimYJB+hOrxVnn6Etbq619BsfouNaJxO7miiZhArFueUytZndTnM6K3OpCU4rn8mNCFMekYzaGUiosiJ4hi2rjaA6hTJ+0HOFSzu6MvljAQbm2qb5z23hkyghUQK+/WOt2TbTmUxxEqHkTKxB2RFIYQGSFzT7yiU+G5Skth2XvW9uPGuESHnKUm4bbyH7BaCwNI1FRTCR45ET5sgF8Ju2EabG+sl372WsBnTdFfdbbxocs/yC5LqNrFclIZWkH+T/05ArYKSm/nghmYeTxZun9AZL70tsOXghPri1zjTpBLu7+2xbdHVKVpXvyd/0vuqMQnsqmpLCI/MXSUrDC+0NIla4JffH4f0Ijq/M/89ZbuUR0z1gJyVm2sexNmGRQgk4Hqd68O++
+ /snGmTnD
+ 3lGPNaYHt5Blqu7oa5EUxjCHnArdBCbNwyWoChutDCyCqrq8lLv88W1Gf/wT5ocrAJxPTjsJ+5A3xQu0+TtjIXptwfiHFxFwzzdwu6Z0lDa54HcTLBeNxJm9VeO1F2n8H40P/RVRbI1cGcxrqiqEoay+8D0ET6QDjJgvOqbQkwRzJfwiwrBBTpFTkqBYodMdKLIo1X1GRMXFMEt4YO3tfGQK5a061rAGhNmTxiFp6UBpKmAziWSXOuhwIenYjh9buWwahGizGQzF2HKwSNFFeZYc71Y4osAZ/Y5mMcboI9NfFPY+qhg/RlM4lHHucZRZRZnSDNgDi18/7xFtd15fZIqa5Y8nP9fxLa+IHumwyXN/YaNp//S8dMN794oO8xKLa4hI1ZVXUKNSiJcThP08T/mnQ0tC/w/Ra8f0NiQ8im2dzOpA01ZsKAGayHwopDgwEXkZfYtRF0bLoTMsRboEoVN1Q1NpP979O2D5VLsY43EBHKhIBSdY0nQLNAPP+190R+I1Tz2+w5gAhofg+Kcp6HOLfD6ejdeHafTyHRUmTVy0A7f7JaCwnRQCQhUAwbLyGPZFbRAvXu6Zhz0nrbwLLcHhPk7/I3HzDlYhK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,157 +156,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 01:45:17PM +0800, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
+On 11/26/26 10:53, Shivank Garg wrote:
+> try_to_migrate_one() constructs the migration PTE that replaces a
+> present PTE or non-present swap PTE.
 > 
-> Everything except the worker struct is allocated with plain GFP_KERNEL:
-> the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table at
-> VHOST_SET_MEM_TABLE whose size follows the user supplied region count,
-> the pending message nodes, and the vhost_net/vhost_vsock device structs
-> with their fallback to vmalloc.  The worker has been accounted since the
-> vhost_task conversion.
+> Factor it into make_migration_pte() which can be shared when the
+> hugetlb migration path is separated.
 > 
-> A container that can open /dev/vhost-net or /dev/vhost-vsock, which
-
-Why not including also vhost-scsi and vhost-vdpa in this patch/series?
-
-Thanks,
-Stefano
-
-> device plugins hand out with passthrough, holds roughly 150KB of
-> resident kernel memory per device after SET_OWNER.  Charge the rest the
-> same way the worker already is.
+> No functional change intended.
 > 
-> Acked-by: Michael S. Tsirkin <mst@redhat.com>
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+> Signed-off-by: Shivank Garg <shivankg@amd.com>
 > ---
-> Changes in v2:
-> - rebased on next-20261118, where the vq->nheads allocation now uses
->   kmalloc_objs(); the flag addition follows the new form.  No
->   functional change.  Carries Michael's Acked-by from v1.
-> Link to v1: https://lore.kernel.org/r/20261106131829.3228926-4-cui.tao@linux.dev
-> 
->  drivers/vhost/net.c   | 14 ++++++++------
->  drivers/vhost/vhost.c | 17 +++++++++++------
->  drivers/vhost/vsock.c |  5 +++--
->  3 files changed, 22 insertions(+), 14 deletions(-)
-> 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 435d8ed3851f..390858056d20 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -249,7 +249,7 @@ vhost_net_ubuf_alloc(struct vhost_virtqueue *vq, bool zcopy)
->  	/* No zero copy backend? Nothing to count. */
->  	if (!zcopy)
->  		return NULL;
-> -	ubufs = kmalloc_obj(*ubufs);
-> +	ubufs = kmalloc_obj(*ubufs, GFP_KERNEL_ACCOUNT);
->  	if (!ubufs)
->  		return ERR_PTR(-ENOMEM);
->  	atomic_set(&ubufs->refcount, 1);
-> @@ -302,7 +302,8 @@ static int vhost_net_set_ubuf_info(struct vhost_net *n)
->  		if (!zcopy)
->  			continue;
->  		n->vqs[i].ubuf_info =
-> -			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV);
-> +			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV,
-> +				     GFP_KERNEL_ACCOUNT);
->  		if  (!n->vqs[i].ubuf_info)
->  			goto err;
->  	}
-> @@ -1340,17 +1341,18 @@ static int vhost_net_open(struct inode *inode, struct file *f)
->  	struct xdp_buff *xdp;
->  	int i;
->  
-> -	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-> +	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-> +			 __GFP_ACCOUNT);
->  	if (!n)
->  		return -ENOMEM;
-> -	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX);
-> +	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX, GFP_KERNEL_ACCOUNT);
->  	if (!vqs) {
->  		kvfree(n);
->  		return -ENOMEM;
->  	}
->  
->  	queue = kmalloc_array(VHOST_NET_BATCH, sizeof(void *),
-> -			      GFP_KERNEL);
-> +			      GFP_KERNEL_ACCOUNT);
->  	if (!queue) {
->  		kfree(vqs);
->  		kvfree(n);
-> @@ -1358,7 +1360,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
->  	}
->  	n->vqs[VHOST_NET_VQ_RX].rxq.queue = queue;
->  
-> -	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH);
-> +	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH, GFP_KERNEL_ACCOUNT);
->  	if (!xdp) {
->  		kfree(vqs);
->  		kvfree(n);
-> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-> index dc973287567c..e8f9dce52aa7 100644
-> --- a/drivers/vhost/vhost.c
-> +++ b/drivers/vhost/vhost.c
-> @@ -526,10 +526,14 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
->  
->  	for (i = 0; i < dev->nvqs; ++i) {
->  		vq = dev->vqs[i];
-> -		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV);
-> -		vq->log = kmalloc_objs(*vq->log, dev->iov_limit);
-> -		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit);
-> -		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit);
-> +		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV,
-> +					    GFP_KERNEL_ACCOUNT);
-> +		vq->log = kmalloc_objs(*vq->log, dev->iov_limit,
-> +				       GFP_KERNEL_ACCOUNT);
-> +		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit,
-> +					 GFP_KERNEL_ACCOUNT);
-> +		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit,
-> +					  GFP_KERNEL_ACCOUNT);
->  		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
->  			goto err_nomem;
->  	}
-> @@ -2052,7 +2056,8 @@ static long vhost_set_memory(struct vhost_dev *d, struct vhost_memory __user *m)
->  		return -E2BIG;
->  	if (max_iotlb_entries <= 0)
->  		return -EINVAL;
-> -	newmem = kvzalloc_flex(*newmem, regions, mem.nregions);
-> +	newmem = kvzalloc_flex(*newmem, regions, mem.nregions,
-> +			       GFP_KERNEL_ACCOUNT);
->  	if (!newmem)
->  		return -ENOMEM;
->  
-> @@ -3407,7 +3412,7 @@ EXPORT_SYMBOL_GPL(vhost_disable_notify);
->  struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
->  {
->  	/* Make sure all padding within the structure is initialized. */
-> -	struct vhost_msg_node *node = kzalloc_obj(*node);
-> +	struct vhost_msg_node *node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
->  	if (!node)
->  		return NULL;
->  
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 88a310390eb0..2fa205967f8a 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -719,11 +719,12 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)
->  	/* This struct is large and allocation could fail, fall back to vmalloc
->  	 * if there is no other way.
->  	 */
-> -	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-> +	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-> +			     __GFP_ACCOUNT);
->  	if (!vsock)
->  		return -ENOMEM;
->  
-> -	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs));
-> +	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs), GFP_KERNEL_ACCOUNT);
->  	if (!vqs) {
->  		ret = -ENOMEM;
->  		goto out;
-> -- 
-> 2.53.0
-> 
+
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+
+-- 
+Cheers,
+
+David
 
