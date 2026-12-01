@@ -1,126 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00B07606A31A
-	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C38A2606A32D
+	for <linux-mm@archiver.kernel.org>; Tue,  1 Dec 2026 16:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R/xGwC8E
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EztUZ/7F
 Received: by kanga.kvack.org (Postfix)
-	id 2A05B6B05DE; Tue,  1 Dec 2026 11:02:25 -0500 (EST)
+	id D05356B060E; Tue,  1 Dec 2026 11:04:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 250E96B05DF; Tue,  1 Dec 2026 11:02:25 -0500 (EST)
+	id CDDB96B060F; Tue,  1 Dec 2026 11:04:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1401D6B05EC; Tue,  1 Dec 2026 11:02:25 -0500 (EST)
+	id BF2D26B0610; Tue,  1 Dec 2026 11:04:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E9B576B05DE
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:02:24 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 43CAC80F20
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:02:24 +0000 (UTC)
-X-FDA: 85495881408.05.4C6B190
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 0394812001F
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:02:21 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="R/xGwC8E";
-	spf=pass (imf29.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 491D06B060E
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 11:04:33 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id B9CCF160EFA
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:04:32 +0000 (UTC)
+X-FDA: 85495886784.30.DAE9D39
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 0C12810001A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 16:04:30 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="EztUZ/7F";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796140942;
-	b=PuL2gEzKBnecV/VEKTzaIRbL9E+l9p8FjvvMy9Zf1WgZuLCFma+LPqVFO2xQIIs3eaq0kw
-	S+6se1zoHmpxAxFYG4Pjgt4lXCmJO18gZigh2ZOVen5DpAWpW6tQrFxYVqDi+LnqqqpaHF
-	UrDSa+Lf+jBorSs7ADC0TVstnDfeOWQ=
+	t=1796141071;
+	b=yvdmME1PZQj6DXk9lynp67gDyiuRRflCwToKC6Fyad5LStjvE51QWqJ7CSLz2vIjlWwC+Q
+	9JLcPG2xNF9bg1gycTCGiDnqde1Bb2fPUOCzNE14ozwsMJzLkAoi9TY537BjVeGsIK8NQ6
+	SkDjNKeyBUnq7YUv9q1CR8Iah7dMB9c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796140942;
+	s=arc-20220608; t=1796141071;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7ude6lmNse0MaIZbQav85CIwQlfTQUxH3V5HMVHJmv4=;
-	b=iIRtPlzcFeqxxwf4r/Iq1Y+dfziYtHLcqEl40CQcP9LCFNLP6ltvpu5xPCQ8V92EUjODer
-	qRRHOVYse37Kw5faIoZKPD2nQItdzi3kwt6KkHwrQTBboR2wcAZ1rIFkUDymz3BfdY1ext
-	6TgiZXMha8e6KtWMHCeYtt1GKijX0JY=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=HZw2Wd8JllBzCASnidjw+5DPscujHT9SzLcFW80l7Bw=;
+	b=5hRPadA157EWDdaH62A0NB2xshRxoZsJB2K3aTsdPTFM/FUmUESDsLmd5KZOY35QTxW4MG
+	7xTDxID0rHaAHW/xMQVMuZ4aGOaLuZ1y7UWaqMuxwx6v4TEo9/9XgtxYA16/jBv7u+5Ai6
+	4NHVc5tkKbNqpo1iTWTemDzfW2/uJ2U=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="R/xGwC8E";
-	spf=pass (imf29.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB7741516;
-	Tue,  1 Dec 2026 08:02:17 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EE02C3F7D8;
-	Tue,  1 Dec 2026 08:02:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796140940; bh=bbp7sskDUjNg3C9jHp5jh/aQ+dDhf8tOZPdPZRi/8Ak=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=R/xGwC8E8eJM2y7Y8w4+r9nTY7pxGrqRzMNFsEp88VyGat3mCs1DAPMslacXVhm+Z
-	 DqM24cQmP92ObT//LJzdruzWLmDfKuzKoEmNlH7MCjhClBxIOKkQ7svxLAfoKzSZpG
-	 UFlrYqKBd7wbeQ7QEwnr8gS3jcWkd4DJkDv5VPn4=
-Date: Tue, 1 Dec 2026 16:02:10 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-Message-ID: <aw7vglplVBXCCZ6b@e129823.arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <179612937612.21767.14588433831450071031.b4-ty@b4>
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="EztUZ/7F";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 80EB960AA6;
+	Tue,  1 Dec 2026 16:04:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AAE91F00893;
+	Tue,  1 Dec 2026 16:04:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796141070;
+	bh=HZw2Wd8JllBzCASnidjw+5DPscujHT9SzLcFW80l7Bw=;
+	h=From:Subject:Date:To:Cc;
+	b=EztUZ/7F+G8UdWdBw9/5vF3wfnKVF0gHNxshwmoor+XDd7HM6F5gnMl3SieUWsKfv
+	 jIX+RuyF7kpVuCtD2TMyB+jHPZ1rNtdMAgpq52c41SFrM+gZPiHWNUZ5MHQwOHhDo+
+	 bxshxcQwBxtvojHeOtlcJYA5hd4FgiFuJP0+FgcqkxTmRgPvKuZeC/+9iDHcFH0Jq5
+	 jwBsebTZx1l0JlCOL/TaXTKmI0nekxXIkn59tEEXjpKOxRWrVIIHLhh4zYPmqKm/n4
+	 AZcWYkkJJ0arm905p0DkjEe40CHJEbgF9RSFVS++EV8z8uI0ZUiYkMOpPYa87iOAjw
+	 R/q/RnXAkyNFw==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Subject: [PATCH 0/2] page_alloc,memcg: add myself as reviewer
+Date: Tue, 01 Dec 2026 16:04:17 +0000
+Message-Id: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179612937612.21767.14588433831450071031.b4-ty@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAHwDmsC/yWN2wrDIBBEfyXscxdUJIX+SunDqmtiMRrU3gj59
+ 5r28QxzZjaoXAJXuAwbFH6GGnLqIE8D2JnSxBhcZ1BCjVIJieQcLp/K0SNVJDwkfnFBnwu2mXG
+ lLlGM2VLrEaXe58VOaI3Whmk8Oy2g76+FfXj/vq+3P9eHubNtxyHs+xccV8q0nQAAAA==
+X-Change-ID: 20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-cb44bea67d40
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Muchun Song <muchun.song@linux.dev>, linux-mm@kvack.org, 
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+ "Harry Yoo (Meta)" <harry@kernel.org>
+X-Mailer: b4 0.16.0
+X-Stat-Signature: 9jtk8d1q8xyu4yhs7ejs9ucdusdac59g
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 0394812001F
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 7o5knnmethhw1ot4sds6p79c31p6zza1
-X-HE-Tag: 1796140941-202910
-X-HE-Meta: U2FsdGVkX1+MphmBtyxCLYRKM68vEOSC9Htc8fd2X8JSqJ6CH02UId4vq5EC1xZ9kh5Ob3db0thqWi5YBNtFTNIbRFHsI0RMP+rpsM+w52G84aeErbvLirbxq+N2zWi4yWSq8uYw00qaKTbzBC1NMNvg74HV6n3KjmZ6C922Lg0BEG0LcP7fjL6RodCrhxoOwx5fo4HLWmlFJmhfI0WpANlW6mdsAPoWkjddMzpKc1YJx7S6029hTh45sdLp58WhZykWiNpQ3etoPGDmCU9Tqxdl4pqq2b1BuTvoCIr6BESkEgLG5/LVjl2HH2U6pnY/214n6XhBG7WquXclpjKZxJdL/oDbnXoNuuvULnt6/JGbtV1oGuO6dFmzXvICYtgGetxKagJ1vJYQJRLWxzgynFNbuO9fGYURbzOqTJ3tu9oxD0wLctW9f839m6lSUV4b8Lj9nzU3gPujR48kjbYL9rvq42VuSb3OAu22yOjtMmytMkmADhU82WsWpZNyWq59xugxyZENbf0FvhKMjhYCoYPQiS548Y7/vpX6Tzvp2NHTC/XGRuaN+qCj0VPSUiyrlM72HsyOZOQsEK6tn5B52QRugSZKb5/xWQP+mR32pHDY4VkiHm0S9rbFiq4hMIpKLlu+grmSKnOLg+KCG5x1lW3/s+IJvJ6qp6U5oNNXGyHFxOSpGQ0sEyRNEeJa7S/Q1lfqFjER5iXavQzJNeZEk/re4rm9810IaotzGuA/ySUfJCuYXWWdJTHG6KB/xrHKEFbrFZExhvkejWfud/fI1nME5A0cZJ2wCOAxm9IKrMl20aXoipPi5y6xx1l3QpZEn89AF7LU/kA0jYdkLIbovs87ye0YPJEjI5pD70Kx6ch0CzuOKQWtBwcn35Ms+ouB7Y0pPZ0+ZeYxw0YrIdXia1KMsBylz9rUVsG3SYLLvKg3P1ckunn9Nv2wLQQSaWWV94H8uUH0sAIysKtFpOa
- HEYyl6hp
- z+RLMkN7iTB0X6dS7AzzlEeHu9UbMW+cHV/EEaMnpEt4BmPYuiigiCRVKRMgSpT0zO6KDk7bFGO/j6ZCI56kRHC+hr5CK+8UxdC3BoNlK/eDAI2L0e1E3YYGM0XiDLEh/ZcSxsRdeqytHnTeXBL+NHadpos153A/p5PKxMkgZyHKHsp8ABwhb4zLizSQYZlMrct6KMzQ18Lt4detnOPvY/nemOMwpuVUtnznGt5cPmv2Ter+NMvfimlcc5K7XH3kTc+h9ukzjPqz0EutoVlcoqVVMXJ5MMHIdAz+aYOyLMpp4UWehroatQeIsj5sc9oBrKQeXk2rTbM2ngBaNWPlVLvTc38EGhQAFbx5LuwljVo1hiOIO3uWG51CdjNJ8Ps0F3/a2B3NmUuPhyw37xwj/uD8Foan0bYqTKPMtk8oLVECWrVP1q9KD6YfpvWKiAVKRkTS2gs+Dc5KjHrm7UUf8ddHpa6Mg++HJgCGzKSIaC3TK+JbiXiPZIhMM/b+eh0nDAHCM
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 0C12810001A
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796141070-122855
+X-HE-Meta: U2FsdGVkX1/2jHo8w7+9e3hGvbEUaaTG12qbv8XUctmYM97Ses1CHLk5jXgNFs2LeuLhxw9Gy073C9Q+ltYYzKtJp1O82BhvElUpyCe3mDz/oyAQaLmumjSZ6ev7J/RNwOSyRoahXQwbloav+aYOm76dSfhtmKKcyWUEUZgW1vwDKaflyJX2fsyRRaZu5xj+Bf4j6LlhpiXxqE+6lLbuRbdbUZecv0kDDRAuXaDzm1N21HOIilqMXbpMiuj63pGKb/bjjXzlHZdBXOeA0aK4wQ8c6ko5BKT6+SzYkBQjDRT2V/CiatiKv6PonJI/KS97pm85CefYZVvTc7g9OMIJshhjoQzNHl0OGO2UhTFRJVHfTtXF+ov43PqUyCAgc2XsxsFJHPIT8bBcbg4639lWMV0nFs8mBEUjFssqrSyiyvqV0AXPKmBNNv3Cj6V07yGJThTH4opqxc2CO3UOxjZ/LimP8rh0TdEOX8xlX6YRxHAUQHX9BLwUAY3EPcoIpN3yhGm1lp+YotLjqKMJ+UOrAp3IvqFwsI7m3s1DzfiWS2tyS6gsXv5qAwXTgFPmHt219kXq8hGABmaSEg92w88BTb0EmFzxd60CslxaNJaUehwLBjuqP4BLs9zs9ZnBhE62Iuzifp+cki78nzOC6UarAgm4gCOcksOSw87Rp3wsthUGM+Hts7M4qDDqHpCFGn7LauVfMhdF9DDkcwti/17o+/Bp3OkKqCp869bEYSEy/IdVCSurO0le/j5iBq6FBwhXYIY2f9v8U3++UffRnqQN3jqA21S9YaozKa0IBW24fDwe73zyJiYYJi3sk6BPtCB4tujYwih9fRRi15bW549/5tXyc5wjRSrzdqBvDfpCjuHlSJhctpA/87AugWLssHvLSQMCVnSXzd2qPQMzGV+mtA8DpeGr/HNZWiAG6JbhXfjYZA+W6gvbN6XATVEqaXAmPQg+qAFHxtA2BINduvy
+ qEYQ7Ds5
+ ysz8JznBCZJhFQld/KpxHNOxn6rB+dnyAsmS3E5fLuqYc7ebZ6s/0ZhihDFrxVKnJR8akX/oJDln5PkkwUI3HpDg0c0CyssWY+aoNvF7bhH/Bxie0UpUShmZsmPuExapEef57eDgd0KZcsHZh2bATBvVp7xsCiWmsDNFgPFv7EaLiTqn4rCtFVxgw1xQK8lUBzZRZGCiSdEpjPNd8pvfsz1vkxiYd4U7RBJNuZ84JmHaEsfEr0u6gcYhHJFIxMcvzqWd8NFLcarl5VT/xXaOqulv19ICXy7C5JO8fnZ7hqsMcj/v/Z928b3mF2uSy+SJ3IG835bctiX2fvYMNrLCp5swcpnbUUB52G1uNA2C7Fekcf/HG4FHSuEUmgu4FD0ZQ1hRB9fT0Z73NOKZEOh+5s1PV9PcNA6UFoIXbeQ2/YbIekUqVjP3+L0MpVVZxj4uA6Y9MPZndInm3NgQmS6he7MQDIFN7gwxN7VdM1w2bKgThQ8yR3IJYDkYanw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,34 +102,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 01:52:22PM +0100, David Hildenbrand (Arm) wrote:
-> On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
-> > Using ptep_get() and its counterparts in common code is suboptimal on
-> > kernel configurations with generic compile-time folded page tables.
-> > By default, ptep_get() and its friends expands to READ_ONCE(),
-> > forcing the compiler to emit a load even when the value is not used afterwards.
-> > 
-> > This issue was recently reported by Christophe Leroy [1] for ppc32
-> > preventing futher code conversion to ptep_get()/pmdp_get()/... helper
-> > and the same behavior can also be observed on arm64 when built with
-> > 2- or 3-level page tables
-> > 
-> > [...]
-> 
-> I fixed up all things I reported (commit messages, cover letter in merge
-> commit, smaller fixups) and pushed it to a topic branch to give it
-> some exposure in -next.
-> 
-> Levi, it would be good to send an official v4. You can see all the fixed
-> up commits on the branch below.
+Looks like I have decent amount of interest (both personally, and at
+work) and some grasp of the page allocator and the cgroup memory
+controller.
 
-I see. I'll respin with your comment and post soon.
+Let me add myself as a reviewer to help reduce the burden of reviewing
+them. I'm pretty sure I can't review everything as my capacity could
+easily be saturated but guess I should to keep trying ;-)
+
+b4 prep --check complains that I didn't write proper commit descriptions
+but frankly I don't have much to add in the changelog, sorry about that.
 
 Thanks!
 
-[...]
+---
+Harry Yoo (Meta) (2):
+      MAINTAINERS: add myself as reviewer for the page allocator
+      MAINTAINERS: add myself as reviewer for memcg
 
--- 
-Sincerely,
-Yeoreum Yun
+ MAINTAINERS | 2 ++
+ 1 file changed, 2 insertions(+)
+---
+base-commit: d2e5fd43304200927d92c50ffa8bbe8420753f88
+change-id: 20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-cb44bea67d40
+
+Best regards,
+--  
+Cheers,
+Harry / Hyeonggon
+
 
