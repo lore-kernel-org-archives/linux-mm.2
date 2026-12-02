@@ -1,123 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B583606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61053606A330
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1zSX+UA
 Received: by kanga.kvack.org (Postfix)
-	id AC2C96B05D3; Wed,  2 Dec 2026 16:06:14 -0500 (EST)
+	id 580556B05B5; Wed,  2 Dec 2026 16:15:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A72CF6B05D4; Wed,  2 Dec 2026 16:06:14 -0500 (EST)
+	id 5312A6B05BE; Wed,  2 Dec 2026 16:15:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 961926B05D5; Wed,  2 Dec 2026 16:06:14 -0500 (EST)
+	id 447316B05BF; Wed,  2 Dec 2026 16:15:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 619AA6B05D3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:06:14 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E452C12024D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:06:13 +0000 (UTC)
-X-FDA: 85500275826.01.9865E2E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 48B6114000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:06:12 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PS+4WfHU;
-	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 236BE6B05B5
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:15:20 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B20DAA8029
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:19 +0000 (UTC)
+X-FDA: 85500298758.07.F649A08
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id B1666140010
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:17 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D1zSX+UA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796245572;
-	b=l1vfsY9Py74ccU6Fm/iwR/GmO62KNwHiHxnZxostolnjT8YNoSTZaZcnhRHS+MTmYrOk1c
-	9awEN7fAqeASLiw8UsJ9kuaoZ6Uxk0c80mO6lDimNPbA8rP4BMI6QcV8G2onBRtLN7g3/I
-	ASBZGh1IPZU5IEDsOSZ4TY75nC9OqeE=
+	t=1796246117;
+	b=ngbGWuWm92rv2tfFQv041G4Z8J+QylS1+ERMYeI8o1vqB49fDfDQ8I5IhajK1hulzN7uOW
+	0XZnK3G049d5yrujq4nBGRzWoLpTAQgRj853THhaFDmDIV0n4/nhah4rSEbNHoWgoH83ZL
+	cr3BA5swUypp5j+5E4aEW6FUhcvGWfw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796245572;
+	s=arc-20220608; t=1796246117;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	b=hmfFbPKQX4ueK7Scsy8295c7KnadALaMD+4JbdmqU6/aKv8h2b2pFu6EJssPrxorPPe71K
-	35miTh0Q9Y3Mpz5SxilnSKqqDYhySeCoK7dIeR0pcldtWfIk/yY099ijWzRr6U2hc+iSij
-	4GNaooAdxUItlOkXs3LHQxzlx0nN4qs=
+	bh=+Ok65UTlnZnXyH3jzWyODMyw+g0GaDAjkaUIYAu7zB0=;
+	b=22SE+vSmH5EerLXuoKR8ANuwmH5nictyGU0yESKGTuJS6B7uSMkKiRsiFdlWrL4B/ZsUBE
+	sVLQmDasJ95BMAE4/yBKMnFwDTvBksHoKAAK2USWNnr4k8FAAmTVEyqggIRh527xkRW4eT
+	OqEs6ah1XD31pCfeWGkK59zkZu04Wy4=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PS+4WfHU;
-	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D1zSX+UA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AD01261B1C;
-	Wed,  2 Dec 2026 21:06:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EDD1F0089C;
-	Wed,  2 Dec 2026 21:05:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D19D345546
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58851F00899
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245571;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PS+4WfHUp8ljOXns8PqbGCG5n1Fn9HD7kETdXjFgh1D0uf8O+rV4HPaP//EQwil2f
-	 bNvwVXKTtY5ZKNsNROHupHrZxIO2wKK13gWDYM1d8fE6+nBd+o3tvNB2HH/pNTyd/t
-	 Hpc9zoUeKIHN2Z4J3XS7/7M+YVcyNc1MbHd2+v+0EGKOt2JDY8Rm7glri44aJAyauQ
-	 1K3K1zR1eVxow1bUjzGN90RYnPtU+B2lT5zETITx3BGABidi3da3LedHUT25LJMfq0
-	 vuyvLvykftM1gUyl/qtGI4tXpaRi//I4y25x9zMxF9TwI8sXueo0KD1qt66zaVL6Aw
-	 89Fhua5zosOhQ==
-Date: Wed, 2 Dec 2026 21:05:53 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axCIH8JzS6jRtFtg@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
- <axAEv-44Uw5tOsBE@gremlin>
- <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
- <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+	s=k20260515; t=1796246116;
+	bh=+Ok65UTlnZnXyH3jzWyODMyw+g0GaDAjkaUIYAu7zB0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=D1zSX+UA8UbHhnL7h/OzdCQkw/v583XqZkXuVpDAd+EaChlvQ00bl7mTK3NqXEnE/
+	 jv8kh8fPSX/pn9gat5P6ZWbDSR+ugeRORPXxI/Byi3EUhV0ZhaQqRnnKurCCzlqS8D
+	 jLbpd2fxAf3ZpH5cUYEq7zLoALqbx2OQ+1LYB+oM5flGRjXoaa3XF3DhniOWMRH3i+
+	 wwYVeXQLkEFwv89wtL4c8vmqZuGQic4xySdbL7pUUxw/3p4u94He+ojEdTEyn4jWAs
+	 cQkTaZmegkO59QSM+MViYYR+tyqTt5M+3Q5aRLYBCzFZ4hrmtL72tTrjFHum9L0b9m
+	 nOfoItH/WPjPQ==
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-930c0f9c1b1so1435968785a.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 13:15:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHN3DvR792Zo44Z7mVJvOcjMMSdA5a4OwInEaFfxhvQxc/zMzZ5X6MVVqjjz6RCzvWbkyqP2UMOUA==@kvack.org
+X-Gm-Message-State: APuU4Z/6i9hcQkIPhsqP0IXbCtaVlLMSB5vHSO86wu4ixEoLW4L7fIOy
+	9F0OTACSNFlGzT1WVv3G7J+c5A6UeerAEEqc37yCIJcgdy/IH8aulcJrKw3+iogEKIUkbjvrOuu
+	kACoshJvO3lDFXUiiAAPbtrE6syB9dRQ=
+X-Received: by 2002:a05:620a:28d5:b0:949:6d4d:2396 with SMTP id
+ af79cd13be357-949ba9c6ac4mr7314034985a.27.1796246116105; Wed, 02 Dec 2026
+ 13:15:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
-X-Rspamd-Server: rspam08
+References: <20261202135055.5703-1-hanchuanhua@xiaomi.com>
+In-Reply-To: <20261202135055.5703-1-hanchuanhua@xiaomi.com>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 3 Dec 2026 05:15:03 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yXHYijD04b59V-HBMbCbGy+rAXP6sLsnmZfYv6i2mJ5Q@mail.gmail.com>
+X-Gm-Features: Aa3M54r0FfkfAVa-JEwB3o7v6j1by21EvT_xn7odgiUC7AXH1fSlbdJqiLlylb0
+Message-ID: <CAGsJ_4yXHYijD04b59V-HBMbCbGy+rAXP6sLsnmZfYv6i2mJ5Q@mail.gmail.com>
+Subject: Re: [PATCH] mm/mglru: remove the unused scan_control argument of isolate_folio()
+To: Chuanhua Han <hanchuanhua802@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Kairui Song <kasong@tencent.com>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org, 
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Wei Xu <weixugc@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Chuanhua Han <hanchuanhua@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 3cwzk4wnhnpg8784ghjwn78fdpdz84cc
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: B1666140010
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: tr4ogtbige9zip1bxksw8b31c4x4dpmp
-X-Rspamd-Queue-Id: 48B6114000E
-X-HE-Tag: 1796245572-891833
-X-HE-Meta: U2FsdGVkX19G9uzIn3CmYM1m03sCyltOUrStOmHgPfdaTzZFljI8RQ2lLFW6A5xlVxj+H6ptQxzkvBRqAhKzQeKn97nMJEE8jwTPgxC2RTzg0eeaycZWVEzEtrn5Ex4WmJHA9sNHRI6YCpb1+y34nA5tRd4GLXlCiSuILuKE8kVc1gtWG9Po0QhyOSTYpCQ5yqR0ON+F+92RadJFYdRloskAu+OCqkgIFJE527KiAl0RVS3DJobihVuLOC21iYtUGB1vfZ84j7EerT1xfi8wZFxH2YZNz3NAoZ/ne0pWCSKteC70NFVKvLldijOYBDOri9i4KxNCLRatPf5Xo+/4pfUUHreGh3cylxRsufzQH+gM8K1FIWrEZX7OSkU/SXEHs53auwNi8qCuAejqPGJEIjau19puhUL5uS8J8b3hkhBx/wV9XtAae39QVugzAu0p6zFCmsbQ4PGGfQ6saONtShBlIpTQxeR0CSj1wgZ4PF7RAdVCaOQzC5X5Bdichb/2olkjdO4uPtGNOfcqPIraBMI92GeN/ALWPf+Tcq6zS2llEoEnBdgKiIp887Y1rYEvh79Y4FvrWfyj9/BjM0qkpCeB6OamROC7UAPXw940QutaTSv5G0sbSLV7YElzgtVhxR+kKrQBv11eoqGymOsbCCxEhHsKhIDTvGpy8F5nCZLyFabBGxI9jLcvOWrXqaU657+6JfdXnkr72+CFpUW2sTw3BlwK5gDb5usNCulAdKacevK/u+HcJKAXYJUFUGT+SapmQPkU5D8FfLl1ogu6Rkte/uPbJQP1ktCZdcgUmKcyblSNd0ariqY+iHy/D1TIOBi7csOKn/DsDnbUgTGcIKG425PCDxGt5F4Hv8THqfAuJAU5CWJoDv54E+d2tDb2q7b9Jz693JFha0E3IEDI8ibVvf8gS4Kgypraj1JczngxJo5048cBE1omOjf3ifDjqq4r5v77+xFaVXury8A
- pwKOiNyf
- /0ebvnvZ+foFKL1h3SDfnXnP02luODqc9auYqjnKxIt9sm3hv8N3kfVMkiSet9jYPPpVlEve1betMqAgPDpmEFBqbHjugTjxK7HXuBrEwNJAGmBrrxjsIfcKls/35mNGREBmZgvyfiFeKL/YP9Nh8Oicx0CgdrrgAvptvoG/NY4DASUNhwf8Ob75vOuPvOjB9SnMEcO/UqtQLnWjnsi8G/JPEa8ieUmoH66Mf1muAqELH3BD9mSLw94mZWwO2C0JZ8I8q85eZYtp+S7wMvWTP7ZXWFkWCemkPGHj3uPUJN9ZUS/k5aQWpyb4myU73Xok3mIwJazUmBQlUiVQkL8upzHqDLu23MB6n3393Fj2AWgejNzBylkwvYt8US6TQqJiwxjnOSbl+6xgzNUHQhVg1mYQHt6/HnpP0CcUxOlqzzcbkgvQB6SDuo5MbZapigcZ5bye0GDRuOf2VyI2NbQD/ApglTVxtG7gOx66XAGP236xfwMNU+uPsHzQvCl5YeLnY67BmzacwseB9WOVWuTc+MapQkeRYeOfOO5lVBul8PP7EhHq0PJZdN+95DdiFfaJbZyd+P2VqEBuiGisSAj23NmY7rNmR1sqeBRW2KDFzbpvUmBThjjd9pXxELE2RmypPJzCwroEup4E+/gGczzYMFjVjbBIQJaZMPdPQsUEkU5ilZvKD1PWqMWmpPnkXnrk9O2lXrASHaXBAKhw+xfx7gAUs2ixhA3qJNOnFe+xWPxAS3gfOvzfpt57/kRLYcv8UlUE6wJmzVexMYhZxGms5u9nfNXdIl+FOJ+ihUvWKQ87Mlg0=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796246117-997574
+X-HE-Meta: U2FsdGVkX19fz5G5/JKQGeCkqLb+SxK6ywJxp5jaoffeYR9W2PNDAu6+MZgHXEkUX9RJH6r2jzb+qOLagBVmSOat9GrGDbA1sCQCUJg/TtfNIvzmO8VRNLVsbAXw8YtLKvuiIC26QeuvKRjX/spQgqgev6SaW0mZk3gmkBCe9zQevzVZx0SCZ6MtQifQWcSLeb/UJ9mAQLR7DuPlQ91v3BQyCFR/p7jXiaXkxymZ/x931nZtNJN5BzBIWqzEzgnfp3GUPViVGK9pah4D/h4p3XWDFaZS4owkRPS/JilofuWscCP6Ayz+xVXIpooJsk7GagnHcp7DTgoyslaSMYJ1HkGD8EwAIqEevFokKH8UdqCwXMKoHTdDYC5dLdbQff5yPC0Klp1fCct2g3tXP5zAwZvE9KZ3S0WrBrOZWmhRyXw1HTZRUvH6mXowJOkmm+YcEqKweLeQR1UayXqEsQbdKDYZZC+XHtLnypg4iTHWiQzEYZVuthbbt2dA6JR/pRFdszd6q/0UNmTtv85Kvdud1Me5Ei61ZRTQ5q5JbMs1Ag36rpXPWpEJFhTtl8D9acXzuUXu4x4D/tr4q11jdK5mb31oW0qBAXH141DloJu3C6795E1ONmxPkL4slcDY7HM83k2Uno58mZ/aaVaj/wLRl0k87ZnZLIvCqW2TahvignowfXtDygPZIAURYwxN9cK5btaXjQXP97LJpoyzTByq0hhknbevrkLhKUwMSLGUWB05Ho55/mlYxwil46qQJPLgsvBBHgcpN3VMtzsmOdcHwefyHUO+vUIVYyIwFSd89HEsN3D5d+6h2i+3/EmcXbgAVHZFCJu8oe1K/UOTyPvP/z6JqDwv8rU9+ULUm3Ku2aVEViKuKoFPdFCy824ckWfDA5sGeVKtzGSUa0p6dDMKimOtRqSiUN//rpjCSd5jAAux0JveBRJxw8dlyNNlLLn+NhuCsm6uinhOGuBhn61
+ qhHCTxHZ
+ 7BqtEPHRo3X0IJ4O25Xpyl9GO4iFQ+PkWk1u7DoMYMnqp9lKEIg0mE+hNbJdWkCvyJzQUQIAm521OrxThh1UQoy0lIVtXAaXcCKR0hhBe4wcpEeRjn+sOKyPQc/l9q857RlYklWSRrybWV40TVHgQPVzadP2b8oApi1C8cZsyeDqXGrm0TdymKNMern9g+OEdQxDZlBGPx+7xVzZslAyjyCKpDkT7yqi5G6AhfNbEjjyKYFivcFbV/s/EfwXy3P+f/e5Yu23UOV4jVyZ0C5jwy2BAeMGtAK4IaIMWRggtI+Dsd47copIvFhHAd83U1yGm3hWdwtP/fT5o13f+nTAOpPuqp40WuEjceMOia3mxxSGwBnyrlFg4KO1Ye47cvi/eQCvGvIasAa2fkAGjeFxm/SZ7E1pAI3ncyKvsrtWTXsgunNI0HU4GtKHYy4oKC8E+9zpy8LundXBn/A+AVokML2w3+xkkMUjp3Qn72XaH4lKbWls/NZzg8Wf5aY7T6qrJz6GsRR1vTY9a3GoOGzrQKwVPVXRQU3e9y3PdBL4IFUONn9zi1eSJYvvp10byLXENy/3cgd+rGAAZhGGP4II4Qc0QqLhr27e1kCUtjqm0u+spI2ZaPKuDxo9SSBL9Y6qND63z0YnhZzXuPpGIzsPeoqw1Jg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,65 +109,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 04:04:18PM -0500, Paul Moore wrote:
-> On Wed, Dec 2, 2026 at 11:47 AM Andrew Morton <akpm@linux-foundation.org> wrote:
-> > On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-> > > On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> > > > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> > > > >
-> > > > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > > > > policy and status files.
-> > > > >
-> > > > > The policy file only sets VMA flags and operations. The status file remaps
-> > > > > a single page, so use the PFN remap mmap action to do so.
-> > > > >
-> > > > > Acked-by: Paul Moore <paul@paul-moore.com>
-> > > > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > > > > ---
-> > > > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> > > > >  1 file changed, 11 insertions(+), 13 deletions(-)
-> > > >
-> > > > Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> > > > just merged it into the selinux/dev branch.  If you are merging this
-> > > > via another route let me know so I can drop it.
-> > >
-> > > Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-> > > you can keep this in your tree?
-> > >
-> > > Andrew?
-> >
-> > Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
-> > and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
-> > merged into selinux/dev".
-> >
-> > - assumes that the patches weren't dependent on other things in that
-> >   series
-> >
-> > - assumes that Paul doesn't lose the patch ;) Not a very trusting
-> >   soul, sorry.
-> >
-> > Traditionally when this happens I hang on to the mm.git copy until broonie
-> > says "duplicate!", just to make sure it's safe.  I'll come up with a
-> > less disruptive way of doing this check-it-didnt-get-lost thing.
+On Wed, Dec 2, 2026 at 9:51=E2=80=AFPM Chuanhua Han <hanchuanhua802@gmail.c=
+om> wrote:
 >
-> I'm sure Andrew sent an email when he merged the patches into his
-> tree, but I didn't see any comments in the patchwork series saying
-> they had been picked up so I merged them last night while trying to
-> make a dent in the review backlog.  My apologies for the confusion.
+> Since commit acd22fbb9f47 ("mm/mglru: remove redundant swap constrained
+> check upon isolation") removed the sc->gfp_mask check, isolate_folio()
+> no longer uses its scan_control argument. Remove it.
 >
-> Regardless, both are now in the selinux/dev branch and will be sent up
-> to Linus during the next merge window.  Please note the small tweak to
-> the selinuxfs/mmap patch's subject line.
+> No functional change.
 >
-> 7826de2fcd50 selinux: convert selinuxfs mmap hooks to mmap_prepare
-> cae5ac463902 selinux: convert VMA flag tests to use vma_flags_t
+> Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+> ---
 
-LGTM and thanks very much for taking these :)
+The patch looks correct, but your From address doesn't match your
+Signed-off-by. Please send a v2 to fix this.
 
->
-> --
-> paul-moore.com
+Feel free to add the following tag in v2:
 
---
-Cheers, Lorenzo
+Reviewed-by: Barry Song <baohua@kernel.org>
 
