@@ -1,109 +1,140 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C61D9606A333
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA4DC606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRO5SuVC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvA4Eq48
 Received: by kanga.kvack.org (Postfix)
-	id A454D6B0605; Wed,  2 Dec 2026 04:10:19 -0500 (EST)
+	id EB6AD6B0604; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9F5F16B0606; Wed,  2 Dec 2026 04:10:19 -0500 (EST)
+	id E8DD66B061E; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8BD7B6B0609; Wed,  2 Dec 2026 04:10:19 -0500 (EST)
+	id D7D6C6B0620; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1F43E6B0605
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:10:19 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3C51F40228
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:10:18 +0000 (UTC)
-X-FDA: 85498471716.13.F9C8EE0
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6F97F6B0604
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 029DAA6F4D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:13 +0000 (UTC)
+X-FDA: 85498476588.25.F6ED0E0
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 91E9420006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:10:16 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZRO5SuVC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by imf15.hostedemail.com (Postfix) with ESMTP id 4F314A000B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:12 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvA4Eq48;
+	spf=pass (imf15.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796202616;
-	b=QyL0GI1FGck3ceFTNV+dcJi99ePlH2PPjMQwKJ3WbXEcGZfLuLc6rYv44L6BLqpihkb5wD
-	srHhkZX1mFH625r3vUqUkG07BgoV88BpP+HCYqg3qunRAso6dmT1b/YOpHFN+amHzPDgL+
-	Z05x3v/Zz77/WnNiVDKAeQ5scVcSdLI=
+	t=1796202732;
+	b=FlByAh4pomIy6xoka83Fy6G78zTKG8Eh2nz8M8OP8+rOM5YgmjgBr2GLy5GX0aeiDZ3w09
+	IYeX/0KmxIpheZDnbTd8bQ7rTIHOEcgvFKYB2Es6+wQ7gVs2c5SltcTY8PmoOwFMxxgxZQ
+	tWv+EkGCTeaKHq3ZFGQz5PVKcuoLaAk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796202616;
+	s=arc-20220608; t=1796202732;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Bw10SYMKPt1gB8ppufeHIVOieKYi5CfZ+OdNqK2ig+I=;
-	b=KAm8I/+kCwaYkSB5MlSJCwdmnPkbqXIGGEKKULmLkQ/2JsE/128AS1SNOOWP6B6czBeOe8
-	ZO2m2OdwR197s8Day6KjgmRbu3mOUSkgDJxEMrADC9kveECcQRQgmEkL5FfuVvxNFFLI3T
-	EDwpS8q4NIUOm1xq4L7Fz4eyvMh/uQQ=
+	bh=4Q7XqV/lEcioUghgV6mdxs2NJcO2FQ667lhpTSPKKNg=;
+	b=ALKVhUzQFOpdl3Ra/5Mahm/z3OP7BPubbZ7qHsgQo/Znq2pJXjow0Jml7CF/9RBn9aeQy6
+	O2wmx3NB8bClSQwPU9FB79w6tI7Nuwu7BmK6oHStjVWN1jwucXaO44rGxx3ST4rNAeev0A
+	qRop5hC5hzEzG5t4TaDNJY5OBJfJKow=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZRO5SuVC;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvA4Eq48;
+	spf=pass (imf15.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 14EAC62608;
-	Wed,  2 Dec 2026 09:10:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68DA71F000C1;
-	Wed,  2 Dec 2026 09:10:10 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C466362608;
+	Wed,  2 Dec 2026 09:12:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766D91F00893;
+	Wed,  2 Dec 2026 09:12:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796202615;
-	bh=Bw10SYMKPt1gB8ppufeHIVOieKYi5CfZ+OdNqK2ig+I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZRO5SuVCVWm+TeItxyu3o2rPeeMNRh3b1Ujy8MJpFnqO6lNbxinkPTKanntiZwhnr
-	 GTzwIdGBHVTaFG0VSSIYMe1vdxon+6rnpCJqTpzdZa87uMV3GvSXOK5e05IvDrQwIP
-	 C7xvBAnCy4k+DcZPZXlXfJ27dBlQczjM1P+CBgJ72uK1ZmcC3I6KaAQOgFVwpRj4QS
-	 +UChoE30LmZfxg8nwXQWT2PTzd4CCU4M+iIpIEsk+e7QS1o4K27Wf6LfITTYIdwcHb
-	 kc0WWX7P0V2JjI8bvk3Y7Rc5SfkXVSJfId0IeSeV6G/IOlPQbAbMuRlzmnpeodLhf9
-	 3VAJ2cCvIeIXA==
-Date: Wed, 2 Dec 2026 09:10:08 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: chuanhua han <hanchuanhua802@gmail.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Kairui Song <kasong@tencent.com>, 
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, Michal Hocko <mhocko@kernel.org>, 
-	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, linux-kernel@vger.kernel.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: Re: [RFC PATCH 1/5] mm/mmap_lock: add vma_start_read_rcu() helper
-Message-ID: <aw_fpcuaRgHvMhpW@gremlin>
-References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
- <20261201131135.2914944-2-hanchuanhua@xiaomi.com>
- <aw7IZ8i6pz9yHEYH@gremlin>
- <CAD0eUrbpyNFB7nRRb5g-SothGPj41CScx+FL+_W29N++OSbOcw@mail.gmail.com>
- <CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=YRF8Qk5tWLck3uadgKFWA@mail.gmail.com>
+	s=k20260515; t=1796202731;
+	bh=4Q7XqV/lEcioUghgV6mdxs2NJcO2FQ667lhpTSPKKNg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=dvA4Eq48Vad+zPoBrC2UU8r4fXid12RzwHldfTJ6C2l51lLOAURxiHv+q7ZjPG5co
+	 NeLdkkhMupdenZFMD928t0OrMY6OPZLrgHpolnaYW71MDDwK2bPvUFAe+XGfLTmTNo
+	 ZQI34CpRnKrc5dJaZKyxIzUjI44yvWRqAXLDNS49AO1Di9pELj1KrMiA6QZa/aO1UU
+	 /iNJb2z06kwTeuASoZiLhtBz6AstT3IVicPqpH8cyKJTJXNI+FBPu4naF2NvQmm5dO
+	 qktNak5fXtR8eWJUvH7/m4d/aAqtRrYiXT2XiGL6T76L4Xk/fxcsENRlUPM+/jyDCJ
+	 RBlNgzsb289mQ==
+Message-ID: <e668e44e-fedc-4d89-b964-f0cff4a94db1@kernel.org>
+Date: Wed, 2 Dec 2026 10:12:06 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=YRF8Qk5tWLck3uadgKFWA@mail.gmail.com>
-X-Stat-Signature: r6mmr5g9z58fidk4hn1t8ud7k4qdpj4z
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/compaction: do not skip the free scanner's periodic
+ lock drop
+Content-Language: en-US
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>
+Cc: Mel Gorman <mgorman@techsingularity.net>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Dev Jain <dev.jain@arm.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com,
+ Harry Yoo <harry@kernel.org>
+References: <20261116125746.2897395-1-kas@kernel.org>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <20261116125746.2897395-1-kas@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 4F314A000B
 X-Rspam-User:
-X-Rspamd-Queue-Id: 91E9420006
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: dmfc8u4ias1wrwcu4jbtahcjto8grj6m
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796202616-952416
-X-HE-Meta: U2FsdGVkX19xXJdOcivXm+wzj7lfKUSP2KfuBf7jDIpvfImVfVXDdzUwpOa2xNDUuWRGg1UUhukEtdvRN9YkEHRpaBHnd4/F1Y9gAgvBRiMq0Bll3kLwNggCnMAVC5z3C0NJoreeCXOOOWEn8vJKK9v6D5zVpoNO3p8w0vrsdXU2F59mkby+EDVvIPBq/rity+K1zT9q9DvvyLYU/ZomD3di2lHx/+0JqaZInBIqP81DFQUfOmcNQTJyRqN9LuvlBHvSUBUwOmd+LQHm4aGvIzgp2QnLY+yS7LHoJGVud9ir+Xz6XUlaByTmixLusLGZ2fgaLhF1CNoWXpP4lpMQ7RGoMcNzlvcJAwjmHZH4oli9aUCsvtFvRzO8GHVhXQpiRpe0X9OYNzRAlirffNvq0WlK3S9R39MDGnm/W4iach2Ab3bt0JiHs+119i/sP7Igr4SGvkoPLK+xo4UM+zwNs/Y5xYwsu5g11EH1fTHnD4xhnAYcbFPGxk9FIfsJO7LM8LmI73j2M//EDD3xxXTUgn98/yZjMvdNbb5mAb3Pt+UI8Y0u/ofMx01qTAxIUcTV5auWeb8ZzjehwVX6Xea6aaCu72+R4vYw6CNIhKW3JfNFgWUVyeSkLzZI+GP3HCumCYBGGz9ANaizvAv0SolWpaLKD8tIlt8sjHALeN09I5QZqMartLoIpf5OOYyu6vVzqIFWbGl2kEn8TWTGQ2ssqZ+HXSOrjlAkYX0HGlFm/OZpjM6LR/OIg8nuG4H7UFQnqhe/xwPmD22fTkMFq3ChU5+YWSENCpU7vpq1scLxAhCwoy75aJ7AevMwFt8aWnIlDWAXhfeR95gU27Yr+hYddCV+ZqHyIjiYxwVIM++U2k9oIzm7u9IM30ayK2V3LcZt2KpGtShZbqVdgfjEnMbP8rbxF7+GS+gsUo24O5tofgxxQXYsTiQNklTQhxIuAwFbyjP1clTYT02Jt7wGdyn
- /utTE8VB
- Z0YijUdW5Wr/zJDctozdOEJlu3ib1cjGqanvI85GSihRWfTmm4y0QCfFQKJbWjNkJFzBKiEsdC6dF9L/uE6uMwdmP2jnG9ZyJSGcz5HTRWaLMlpmcGif6vNtr6sDze8aHzS3UuJO8THalalzOvPtZP529qfWYVQKuXAcXci56lPmtg5GM4KkaAjP7JW055PJOIGfMAAkmWudaDvv+0tFHIZouT0iSDF8NVFbSCOKxs8vGxihAYx7Y+8MBn3g+W1pc7rmBIIKxhuYDEKVUmNMF/z+PcA3ZWxX5zWQgwPppeujNl+NgzKBm8acpVrryl2CvRmiLqEQIpfbz3nD+sQnSipiB+1ucCrrgsyVBGkdxD8pXAHCu6o9VnMYbJYDHpJYhkHgVAN9DFem8DoBxPCsOWV6+j73GJbh/uFzAD2sIu0HjforyR1H1jAys59miKFiyFwJGTWz0rkILYRyzrnFMU944K4jP/5sfmD2H9AA+F4v26O8JnSGTe+kLns2aC1M04A+/Bf6kvvIqQ3Qpk76XCjQhB3PIiHkZ/s6w9ef0u1yLVvquCjIgchBz44LgU6iCROZn7Q4i6q5M4M2CDUuddo2lhXJCLArucAua
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796202732-38142
+X-HE-Meta: U2FsdGVkX1/2U4iz8Wg2Q2PosRUJAJfoV6oUqgSju255wF9AYko/LyFv8xN+ZyXFcn+OvC0e9V3628LVB5KPNvZYZ/vkA0Na6NAChrO1LRUwW5uCrCnGJ1WZDzAQc9hMCvLVLqbORmDrLcCpNg+kaniKD8SkMNzdLWZo9XTelvqh1fO39sluPzBSky2aL+pizhq+RLoOmdbi1k4Cv1mLVm25DvSvIBKPh5xSVtGiPTmJYQHEeA7LMdEZp/rrv1bKVc94JHNWQ31dCTN+Y4HKKsU8/twUnzp9lQBW6Ub4/GJXwWwsJ+cAfT9nR7TW3wavGjNuVCKrb55O6jgg4bP6cz0hihROItqX44tYr48TNP0xmAC+amyKtHO0iLG6df0m+uK/TKe5ufceWYvdKXFBm1IsXezNvRizKJ8kUhq5LMs3PTJAh2VIa1dkev77w+L0mczojVjmoHaZFXsuuedytuVuPRcbAhvb1vwn87OajASrJsOwrmMgGcTi+cX2srJN9YWEQMOtWMpxc0/vWaYNp7HTUk6o82oWWbJJb8wEJSjDQr6hQOHK0YE6STmYZXukTrGIgkjb08RETnL7JecFoWE16zqI0Nh39IKFTcfCApVefD9/J54K1j6SISp6UDSa1vBqOhLPyq5XWlhhEXRhjnSfgrAQyZ+3e1xw0GvhQGktu5k1lAZAnegrlPJRqc9ewIXIXZCB5nQwq3FEL9jrW7HhDrzzBDtUHTU3phFJJ/KDCuoNRjqf+EiIY7hjJc9NzKDkkbEG5Bltj0Iwz3JlO/d1rX6jy+n+jS9VeC0PQQ2vwqCgfZEZJIq90jMQziIf8aDjOAoIEki8aU6gNPTYWTvxFdZ7+WIen3wd7TThoBgyZ4ENSUwskrEw41IgRgaWTMz1C/CkL8uHMyynA3aryXvoj039D7PwC6YT7Sl0ZjN6OipddmIYL9SjnSjL5d4avhrAoVS+7KBQ9F0jj8J
+ P1cle3ZN
+ B+C382BR5zFaixL2XGa+lbuEGUAK3JJmJBPPC0xtXgbHNBja39wOmXOKTLsERvZz9YBQfbCQ9xWCAqjFgwoMUJush6gVkoMwXlghp4GQ/gHjvkGiJWuxiWy+GTtSOPBT0U96cBfJIKofFGr74eiVe76GVLnYGYOW3MYRKQr8U80k+ZE2yQZ6gc+2DsuFzcGhsWD3X6Zz4/NTp3aTlt84YFO0y1BHWgoj688+zaQpUQbsR7onoVDbCNimezC7IgFjKHNKo2J8U7zpU7QzHNPxKP/3zJik7Q9gQUMEHBswMU7icXTb79J8lvUhQoTPaToj7yJYzw3j7r23aOr/lPh4p/BovoViG1o3Bj+AIIs5b9dhNDBjsi5/NHk1PP/5liX0KSUy0MkyKRCV/LaUbOOxWsCmqXmde/3jatyL7Ut5nsuiU58enulH+2ecwZpBuM/pQV4Q5viTQLA+1b0slX0b9MwQmq9FEWklCZgXeF2bAU0SenBYdVD8DfN3Fh4reNmObwjYz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,45 +143,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 06:49:55PM -0800, Suren Baghdasaryan wrote:
-> On Tue, Dec 1, 2026 at 5:24 PM chuanhua han <hanchuanhua802@gmail.com> wrote:
-> > I did use an AI assistant for this series and should have said so, sorry. I'll start with smaller MGLRU patches.
+On 11/16/26 13:57, Kiryl Shutsemau (Meta) wrote:
+> isolate_freepages_block() drops zone->lock, checks for a fatal signal
+> and calls cond_resched() at every pfn that is a multiple of
+> COMPACT_CLUSTER_MAX.
+> 
+> With a stride above one, the scan steps over a compound page, or over a
+> high-order free page it has just isolated, to a pfn that is not a
+> multiple of the stride.  From there it never reaches a multiple of
+> COMPACT_CLUSTER_MAX, so the rest of the pageblock is scanned without the
+> check, possibly with zone->lock held and interrupts off.
 
-Thank you, I appreciate your candour!
+I'm adding this paragraph here:
 
-> >
-> > The mmap_lock waits behind the MGLRU walk do cause frame drops on our
-> > phones, so I'd still like to fix that at some point. If the MGLRU
-> > maintainers have a preferred direction, I'm happy to hear it.
->
-> I looked ahead at what you are doing later in the patchset and yeah,
-> that's definitely not something I'm comfortable with. Lockless VMA
-> walks are quite complex, just look at the lock_next_vma()
-> implementation. Speaking of which, from a quick look at your
-> walk_trylock_next_vma(), I think it might have been much easier to add
-> an option for lock_next_vma() to not fall back to mmap_lock, which I
-> think would have been enough to fit your usecase. I didn't spend much
-> time exploring that direction but it might be a much simpler change.
+On the other hand, the lock drops can become more frequent than intended
+and thus making scanning progress slower with a stride above one or in
+the presence of high-order pages.
 
-Yeah I agree making a version of lock_next_vma() that doesn't fallback makes
-sense, but I think best way is to model it on the BPF user, i.e. replace the
-open-coded work there with a variant that permits it.
+> Count probes instead, and check every COMPACT_CLUSTER_MAX of them.
+> 
+> Fixes: 4fca9730c51d ("mm, compaction: sample pageblocks for free pages")
+> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-Then obviously others who have a use for it can do so.
+Applied to page_alloc/for-7.5/misc, thanks!
 
-Maybe try_lock_next_vma(), since lock_next_vma() is trying to guarantee a lock
-either way?
+> ---
+>  mm/compaction.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
+> 
+> diff --git a/mm/compaction.c b/mm/compaction.c
+> index f1b2060eb201..4465c1551406 100644
+> --- a/mm/compaction.c
+> +++ b/mm/compaction.c
+> @@ -579,7 +579,7 @@ static unsigned long isolate_freepages_block(struct compact_control *cc,
+>  				unsigned int stride,
+>  				bool strict)
+>  {
+> -	int nr_scanned = 0, total_isolated = 0;
+> +	int nr_scanned = 0, nr_probes = 0, total_isolated = 0;
+>  	struct page *page;
+>  	unsigned long flags = 0;
+>  	bool locked = false;
+> @@ -599,13 +599,15 @@ static unsigned long isolate_freepages_block(struct compact_control *cc,
+>  		/*
+>  		 * Periodically drop the lock (if held) regardless of its
+>  		 * contention, to give chance to IRQs. Abort if fatal signal
+> -		 * pending.
+> +		 * pending. Count probes rather than pfns, as the scan does not
+> +		 * always land on a multiple of COMPACT_CLUSTER_MAX.
+>  		 */
+> -		if (!(blockpfn % COMPACT_CLUSTER_MAX)
+> -		    && compact_unlock_should_abort(&cc->zone->lock, flags,
+> -								&locked, cc))
+> +		if (!(nr_probes % COMPACT_CLUSTER_MAX) &&
+> +		    compact_unlock_should_abort(&cc->zone->lock, flags,
+> +						&locked, cc))
+>  			break;
+>  
+> +		nr_probes++;
+>  		nr_scanned++;
+>  
+>  		/*
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 
->
-> Also a side-note about drop_mm part in this patch. In [1] Lorenzo
-> recently changed vma_start_read() to use mmdrop_async(), so that
-> "mmdrop() is a heavy operation" thing does not apply anymore.
-
-Yup :)
-
->
-> [1] https://lore.kernel.org/all/20261124-vma-read-lock-mmdrop-async-v1-1-257f99f551de@kernel.org/
-
---
-Cheers, Lorenzo
 
