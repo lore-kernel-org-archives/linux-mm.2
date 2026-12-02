@@ -1,129 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13FEB606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 19:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49598606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 19:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOI3nL43
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6L9NeVi
 Received: by kanga.kvack.org (Postfix)
-	id BC22E6B05B6; Wed,  2 Dec 2026 14:48:56 -0500 (EST)
+	id 50DEC6B0634; Wed,  2 Dec 2026 14:49:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B72DA6B0624; Wed,  2 Dec 2026 14:48:56 -0500 (EST)
+	id 4E5916B0636; Wed,  2 Dec 2026 14:49:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A62556B0625; Wed,  2 Dec 2026 14:48:56 -0500 (EST)
+	id 3ADFC6B0639; Wed,  2 Dec 2026 14:49:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 787CE6B05B6
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:48:56 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 13558A0174
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:48:56 +0000 (UTC)
-X-FDA: 85500081072.04.2D38A79
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 4D6764000D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:48:54 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zOI3nL43;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf07.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.214.181 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 125296B0634
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:49:55 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8890740476
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:49:54 +0000 (UTC)
+X-FDA: 85500083508.21.062316B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf19.hostedemail.com (Postfix) with ESMTP id EEC231A000C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:49:52 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G6L9NeVi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796240934;
-	b=H+XekzRKteq3WUwNUnaUH8xYmeQn38N19Mg4tOWuJdIUlImYwRrE1sZhUWuDlOkfwFv6ay
-	VcEl70VBkDL2zo/NzXcNdLJJ/6xmpriGmXrjRRNM2mHie72CsntzNOG1fleH+vbxOka+6U
-	aWssEYrcqFYPBD/EkPXxjTsASMTRBaY=
+	t=1796240993;
+	b=DnOOYTO3ljk/XMFRf7UGDXHkS3lFBUkQPvMuYKxwJxqIMcBlgiOKqhxihfUmE4B0ienFJ6
+	ZKXxDxe8OQch8uKJ5Rx+Q0z1vnUxcqcPcBcdInxTjZkhb/qELM8S1YsnbJYs9fc09g2+wQ
+	QgzcOopZkOTsPGi6O93PYw3XvTliR0A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796240934;
+	s=arc-20220608; t=1796240993;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
-	b=qYzep4jBkKqBO+CvlL2ELFrDOENVnNGPWKN92maskgMFe8XD9R07t/FYM01tcUjEs1WVvF
-	8bzp9VL6l8Z/Jrk2p/WvpIFE64iVb7OtPiWSeZRssfWOjMtHIYeGw2xzc3p/equGVwyAaP
-	3nF0zg1Y3eAFKDceD6hHFM5ZNBxVEd8=
+	bh=dc9AYZuDwsjfpr9kzqOW6Qi+eVzEabiM8Ygb3/D2K+M=;
+	b=wXwCypYEbayLL1d6NLI5FvtM4FHpX/V09YoV181FI2OV8v3wuZBKyCAM7Fpg6wM97ZoYED
+	SETeviHquowHUHg10FODFoUYX1nClpLRQh9wAMTxTeaY4HyPy93FKdHz9ECLDxfHJFvXQL
+	wOklmjFzJfOqkQ+wB8zndAoQhDPaP0Y=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=zOI3nL43;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf07.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.214.181 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04ad2c46dso80479495ad.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 11:48:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796240933; x=1796845733; darn=kvack.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
-        b=zOI3nL43J8BBRqYupai34uiNDAyi5+NPVi6DRdWzyvL8a2LW6GmL6a+PyCRCHO872J
-         ft0DjQYhAwIKc+GgsizaD0r3we192Ial7UfFPHBHsjFrOPKHA2zh6pdbewILGXlxnXnp
-         vCi/LEXcR992vlpoEJ8l5wMY09iKOEv3TMi+X5zQWFIMxIvEkWt606LsEJk2CNkMEhAi
-         /pxNSpV2L6/L8hyp72JjRQfHNN5WVJdblDTEW90CR2KEPywf5KlC1aP3u3CYIHcMC2Jm
-         aFHjz7jCsTazPFsIJInzePrMtiE84/fRf8wB0DgYjNqKX/Db2ZnGuXzXmkxK4LpC9s54
-         gsFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796240933; x=1796845733;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
-        b=DAE+0zUWq2FS+8zkWqrTV6pLzknVDqaTwgI/MBdHVjzpHqx7se+G905K0AYLNU9niY
-         ov8oybhE684Hf47DPZDymfjyJduCoE9kDW+TUWfwZVN5+21EGjZeNU0ghyb22ybqYRDg
-         xfEgE5xiwAQzc2C/xAOQ/4Ave79QhvKzYrDTPaEpTZjk46Hp5gGkLsZu/6uA3CgW2hOv
-         Ms1HuFRjbfgfvHrRsuEs3Bp3blFIGd0ShHBGk2lHmXH58e5fuEvoTk2P+RiZlcalj2xS
-         zIKc2mdj8JXGI4Nxa828pAWudt6ZZvj0c42JDWKeiVhIexj/6Eho8VSLUjsA/JDW9kzd
-         +DyA==
-X-Forwarded-Encrypted: i=1; AL+hErFKS8MFzLUV/qTBHAH44gkn5SbIPsYDjx+HuBCNQXE4OM4ewSOK1zqSdJG5xs1mqJ4ZlNXcWqYrLQ==@kvack.org
-X-Gm-Message-State: APuU4Z/FY5MDizzNKiHPbdUo7ZCJiGVTRmRu+/GAY+bMP38G0Gztlks0
-	fUj66mt9mFxf3MPcq7htsLZjuntPeOem1m2nQ4PTARpbnK+yDUB3uwcV
-X-Gm-Gg: AZFdTZfnXBLY+al1SzbkJWPzxfdvI6KgUJkem/18hlX+deJ+u4IaTmzS40kE6aMxB3Y
-	WlsXVIvHUNVLC0MIOB3hFgZZ9A5fO6qrjtAfkm3uYblCp5DepqYEgjd97qns8dYMPZ5NUTKw+jN
-	tnZaC3oapRlnOtPSZHm2yIadCOXFJFUUETjQ0CyDtYajyHFGzDIj8gnyvKQM9mguE3DV8v02j3u
-	aJN9dXw295A6AGPMEn/esO/C67DwNKstrKWrlyqNjlzmBqZ8NdGxHRbre4mO55TZxd6uzNvP6lr
-	12pdTLKe4/M2R2ZnT9GFpSGjRIJnUdjiM5vN8JRrnCuapdIjgk6ObY1N9dW7sC0PlybLo1lOJb5
-	CHAOhLY80u3lLlwzhlYYad5+TR93RRy3Z0an1EZASGBZz13Dggm0y4A3RpTBJcCBKPVIEA7tn+g
-	x4ZMPkpecIIQ9nYmC5q8m8zbuelt8c44LJcwmI52Un6LO3Eeg4DS2RLti6xHuteutaxrQvwj8Bu
-	6iZBiQ9Xdrf6ck49Y2g7WNquwSDSv8FEa2erHmpbKKhM7LJHzVC5yNKF7Gh+J1QcImQ0rkWWdnx
-	rEwxaURd+Si+7vu6ff7SNOmPacINzzGzY9w6rbqVQS0nKzxa+zOIIvX2D+qUd7nHuub7G727lzi
-	1lGE8bSWyhz1fwjdnPVfTxiwHGvupizCSLQ==
-X-Received: by 2002:a17:902:dacc:b0:2f0:25ea:8fc6 with SMTP id d9443c01a7336-2f03f1a47dbmr417558905ad.28.1796240932811;
-        Wed, 02 Dec 2026 11:48:52 -0800 (PST)
-Received: from localhost ([153.61.198.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42b1sm206137875ad.17.2026.12.02.11.48.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 11:48:52 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 19:48:51 +0000
-Message-Id: <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
-To: "Andrew Morton" <akpm@linux-foundation.org>, "Vineet Gupta"
- <vineet.gupta@linux.dev>
-Cc: <dennis@kernel.org>, <tj@kernel.org>, <cl@gentwo.org>,
- <chris@chrisdown.name>, <linux-mm@kvack.org>,
- <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, <andrii@kernel.org>,
- <daniel@iogearbox.net>, <acme@kernel.org>, <yonghong.song@linux.dev>,
- <eddyz87@gmail.com>, <martin.lau@linux.dev>, <nathan@kernel.org>,
- <ndesaulniers@google.com>, <morbo@google.com>, <justinstitt@google.com>,
- <llvm@lists.linux.dev>
-Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
- declarations
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
-References: <20261117220824.609017-1-vineet.gupta@linux.dev> <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
-Content-Transfer-Encoding: 8bit
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G6L9NeVi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A220260CB7;
+	Wed,  2 Dec 2026 19:49:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8FD11F00893;
+	Wed,  2 Dec 2026 19:49:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796240991;
+	bh=dc9AYZuDwsjfpr9kzqOW6Qi+eVzEabiM8Ygb3/D2K+M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G6L9NeVi8Pmy9jSjt8RpfVnMWD3eNhFhSHfT7ZYeMXHw+E6iGBlo+sYYjQpfUIBrv
+	 vUkghEimGM+O2DmHOn+0boivdtNK4MhmYfa7p6ydO3KfhmNe8N6rCuVcFe1KDEJ4/c
+	 RZX4rwGIMqDP52d4k+Cd1aorsykx03pFzxVwNh0G0vRdZ01xXKb8CuSTTFGOyJTzdP
+	 LIJ3OfdA/ypsRdKzqiTQmKSfpSwzdCRARORgFsTR8DXC7u38asoTmCMkk/jViebfoy
+	 Bk8zmP0EUSiTQvFPlDg1RT2T6HpR7l+ZqledQXvrptjdGdRnu5a611OBU16JjH8heE
+	 /FWNxg+tdKjvw==
+Date: Wed, 2 Dec 2026 19:49:38 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>, 
+	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, Zhang Peng <zippermonkey@icloud.com>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
+	Mel Gorman <mgorman@suse.de>, Sasha Levin <sasha.levin@oracle.com>, 
+	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
+ lazyfree folios
+Message-ID: <axBw6dh91lciMtgG@gremlin>
+References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+ <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
+X-Stat-Signature: 4idhr1hztf8tzsqjdts8qx58naqn7xr6
+X-Rspamd-Queue-Id: EEC231A000C
 X-Rspam-User:
-X-Stat-Signature: zha7knbkg9u9nwfm855qywaib6eifm6f
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 4D6764000D
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796240934-132874
-X-HE-Meta: U2FsdGVkX1+COnc3oNB88agUgcWgEvF26gky3JfeugQ9OSEIFQpw+Lvzs8huwJFtcgn1Hzdg3ZP5fEeZ3TD2z8x6i1iXxXQT1MGiFgmCirASFj4mP//R3bOwBm50A1m5cC7WTuYJLhtw1/HDfgRNLmoVJLm2AvDUAPfTgqJSAJWWOagcjhXhDVcw7E6pTNiithA3C/IwyqA4e8p284MFZjdGBs4IbYby5wdZ9S0AmWWTV6MadNqyH5YRCNhc+nZmYbY0uDPEVozkPxgRJXpkqDeqbsYhRtRhMSf+Qnu2r49VRNGq1HX5myXx+cFqpd07U9s0OmhGgZYpBgTATyCxq8q1K7dWqMoDky36mAU0KLv5Swy3+CF6Bt7oPt/onhOpMqCUfCSG93dxiwiLoG5UT8D/0bfpnW67ehTjSJ9M7XU59TbciGvB5SKRSltIB9FmTyXGRhb+cg1xZuJ2TRAmHRUH4ButbOBDwQ61B+8J6BUFhmAAXKCdMYVtbJwSzn0hk9ZuVCAgoka/xU/gFDbnfOdSyuyyj977HmAvElGmYXoLuTBnzy0zvxbZKGs9uwgu6o4GObvG8DY8cso5DElMnlU8PkV6jzGoe2QbhDKjMu2NcUn0cwjoWq72hwPKUsjW3v6hFAIj71P3ed2JJmlYs+FKr6C/8izwUXSgXqDQshSFZVqBqJgIbq0D2pECMXr94yS5lzTeMYzDEDB3CrQZhGsq61HYA8luQzNlWmwHnL9tUiU7DE+Cu7bPJ1pe4oEfy/N2aN31QQ0Zj5XaffOaskyFTIM/3OF1BNZlBzoEbt/kVpYS3F6+fK7UvRC6zgF80Nj7js5OBEIXQb8fRhNffTiFtCy4BTihZCiFJ0UXMevpCrTBA23x9xueNtIqjUyQBB4jD1hKkH43hK+5ROx1g4j7uymju4ufs2riCg/tImFYZ1Ou5gC2p3MgM2JmY6gU6skqmsn2hzJovlGv2kY
- 94KuPxNC
- Rrpurj4Zkg7IQXaUmDg7o3JeGY9QInoKFt20xNmIgqFBKCNcS63/ePJjD+PmaPGd9Fdu1cQSvSIra3RDsZHAbSxgXbuazv70WkUIMV5Bl+Im04cGz36z5pGIR0+8N9bdZJjc5yul3///qo7Q47KCYlzl7nbUod7gtLwdpXfNsID5BlO2sbSTaWx21ioACfxvKAV0JmlCekw5kmqT0EowcLe6GJrcs6yf19flsNhHrtiMjUd8+69c98V0YzRPbO2EplowvYkyK9Y1pzsggGUfvKYM5pm72ermy3dgo9/ufcOu6R7Ar0b9bzioBO8NDkwt2OWXwKzRsOD0y107v/KbZhfCJ/e/Przi0IdgYGny1zLB7p23z0EGyACXX9QQx+w8WDRku2SMpQAGOMtcUnPwQK+yHQ/S3BS+5GxwDX1u6OWh6fBVchXXTkArujmHJOfgvWOCGdffFGUeVCeehxACWJgLWofk8UziVDa1s+9C1wLGZS3TEK6bAwbiXrelkxL/X86w/eXBOcG7HOoo957WcplbkF40Qgj0DK2neyi52fbyZHHQSUyEJWq9gyadxHhIsXUAHKUE2dRAPu9zDlstUnJDTijK1wwAHpUn8tGNMdhZIVqyubgbWcoJBUE5tZ4MNGNtG7WkfTlQHQFlDVgjwopni8OZLXMJ10Mi0lVwc1w0cDFRB4K9NgZOt8ida6y8r5MA1yyeMWvf7oc1qU2y52Q+e5ynijz5fQCFiLXAnqjaPsxFG5OSTH47vQ5Fk3BoQr1/6so0H5icZZgg0DWqoMTSnwE5KvEnrvnXks4yeRiM/skbchLQ1EA/QtYyVVLH8pPIsJQdy6P03nOyvWnPT7GbYRg==
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796240992-639686
+X-HE-Meta: U2FsdGVkX19PbPfwDDJLhWAbWNNS8DszFyCrdTCt/fydQzQldkCxjVsiKhAhIRQ4rHGRQtUvF9y0krY2VPkAJs7DwxrttAhc4hov1OfVou2TDTZNbANm5MTt+8uMMPJwUsiNJJAV13G4Sqczlpsj7skqhm2LmgM3cyJ+V60Xb1NiLqKY/RrUuqAKhQg4/HNpCM86XqBg/qGIoDyvyIWZuH0TTNgXd02xkpSYe2WGVpAA2GDAoiHGFCjPfo237WLZKqBsNNk3hWDnLu+udHanIP/UM5vPeJtFLNXs9szaqm2M624RZ710Jl6zR8fMxyUqJ6XD7H8Hey+J/eN5LEN++c6NvcoDa+3GMKJ0Pza3r9w/ycIVwOAsVtrTy/5aiECbtd6boOVypFSyqx6BwsVBJIq3yY1h5CF5l34/bU1CvXfVIs6qPMMkgg+6g7/xHYxV6t6D797I+Bw1sPlzPrYEmL+6CFcRpkxhl36R7bOlAumKoWHEykSVFW/znT4p0wor6Vj40WT+RStEZLKTwfMRbv7wh991p4s+KXUb1Jah6G7WRkL81xXgmqB/xeiEuVI3hMDdJ2aF3zOn4aXXSiPik61l68ZjyBGJ57BX5jKGo5cNzTPwoeqcorcEowVGvFS5m5sXbQROe3mJqWHxwCRHe7jCrkJjgQmLWb7wx4O+LV3I79U+3t5c+EGzfR9Iu2kQw0zef4M678P/V+a1PY9D8JIWi9JyNgoKSeFufR/6TiRGRWPLgWSuvmkapHqNk+B4oofMyTGCkmLuIL1wcaGoP1xlBGuMtjsMakICuNZqYa2NtLH/DB/p6HKQ43tigpjdJm1ckPErGGG23cqFOrrx3dkPw/vkiANTIhXmW6kksMpwnFHpPWOHm1vQnG7AAs5O/uKdbPmRUnjP4NqcjzuSb8Ep2h1olDYCtiRzGUpV095lHoL9odqjQ2zg15ttupL7u+/rgL5AbQjSwBlk2wr
+ 5QK0wpFD
+ gcVB7Rl0ul18flenTMV7uoxLxLhWUncA2Nw2kJY0BoRH96zNWDh3qfZsz7OgVTvSAb/TdcdpDZkyA8HQ0VNhp6IKGF8zevDAFWZIpkAZBwtKMu6MemFacFnnU0zYmTM/s8/7f0hQvQVHMO70+KJKO8ECyowchzuYwk52oWH9dgo8faiSjLAxhkYknf9hmDpEKrjFmRdbFHAD304Vu3gmNwgsfvVbayiHXwn0Kle1tdVmzpjbgIEbKcMTqqrDdbD4wNaiQ+mDBvNSYgTM9yyEqUeYdzAx5u56UuIxMx/LfL9n2WaaLwIJbH521IMFe5bvs83SUvK2j01yZI3bzqvZaz28W8cxnL49Ncpx94biv0XnFCN0McQaRm0/GVuwpC5FRkIiGvoxgQwizI5G9pRp91qo/3WhHoZLlEFN272u7l4csJ46BE40fACeY7D6akzbeGD0cS0iYU4qNrJBTsfChbFeTxHj0jES2QZus0KeXlcjxNQCAJV/0hAtv/K7EUKtWddsUK1WxM35ydIBUAb63xohLkfVpdNEdOA/oqAxTd3vGTX5S8MJ42VjnhyEpY3V6UBSylETHSeIPLVUeBivrjWEa9tn/jKqUreMj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,31 +111,130 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 11:03 AM Andrew Morton <akpm@linux-foundation.org> wrote:
-> On Tue, 17 Nov 2026 14:08:24 -0800 Vineet Gupta <vineet.gupta@linux.dev> wrote:
+On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
+> When reclaim discards a lazyfree folio, it clears the PTE but delays the
+> TLB flush. Until flushed, mapping a new folio into the now-none PTE
+> can leave some CPUs still reading from the old folio while others
+> already write to the new folio.
 >
->> and GCC warns:
->>
->> 	processor.h:232:36: warning: ignoring attributes applied to
->> 	'struct cpuinfo_x86' after definition [-Wattributes]
->>
->> which -Werror turns into a build failure.
+> This is hard to trigger in practice and would mostly look like a weird
+> use-after-free bug in an allocator that uses MADV_FREE, but it can be
+> reproduced reliably with three threads pinned to different CPUs:
+>
+> (1) Thread A populates the pages, MADV_FREE's them and then
+>     MADV_PAGEOUT's them.
+> (2) Thread B reads all pages to keep TLB entries cached and verifies the
+>     content of pages published by thread C.
+> (3) Thread C waits until mincore() indicates that a page is no longer
+>     present, writes a new value to it, and publishes it to thread B.
+>
+> Thread B can then read the old value after the new folio was mapped and
+> the content updated.
+>
+> One way to handle it would be adding conditional flushes to
+> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
+> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
+> which would mean that these places flush quite frequently on concurrent
+> reclaim.
+>
+> To perform targeted flushes, we'd have to keep some PTE markers behind,
+> which is also rather nasty and not an easy fix.
+>
+> So let's not defer the TLB flush for lazyfree folios, which includes
+> folios in VM_DROPPABLE mappings.
+>
+> To avoid flushing if the folio was redirtied or has additional
+> references, perform all non-deferred TLB flushes only once we know that
+> we won't restore the PTEs, right before removing the rmap.
+>
+> The downside is that we no longer batch TLB flushes when discarding
+> lazyfree folios, which harms performance, but is the right thing to do
+> for now.
+>
+> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
+> Cc: stable@vger.kernel.org
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-It's a prep for GCC support.
+Lazyfree seems like yet another silly edge case thing we shouldn't have done (or
+maybe should have done better :)
 
-> Sorry, I've been hiding from this patch because I don't understand the
-> BTF stuff at all :( Would it be more appropriate for a BPF person to
-> handle this?
+But anyway, LGTM so:
 
-The BPF side is fine.
-It's really GCC behavior. clang does fine as-is.
-It's arguable whether it's a gcc bug or correct behavior.
-I feel the latter.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-> otoh, Chris had a good look at the previous version so that and a few
-> weeks of -next exposure is enough.
+But see below, claude came up with a thing about contpte when restoring PTEs.
 
-I think it better fits in Nick's build tree, since it's about GCC
-and less about bpf/btf.
-But if folks are fine I can take it into bpf-next.
+> ---
+>  mm/rmap.c | 14 ++++++++++++--
+>  1 file changed, 12 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 038435994b99a..7459722d22d9f 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  	struct mmu_notifier_range range;
+>  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
+>  	unsigned long nr_pages = 1, end_addr;
+> +	bool flush;
+>  	unsigned long pfn;
+>  	int ptes = 0;
+>
+> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>
+>  	while (page_vma_mapped_walk(&pvmw)) {
+>  		nr_pages = 1;
+> +		flush = false;
+>
+>  		/*
+>  		 * If the folio is in an mlock()d vma, we must not swap it out.
+> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  			 * architecture must guarantee that a clear->dirty
+>  			 * transition on a cached TLB entry is written through
+>  			 * and traps if the PTE is unmapped.
+> +			 *
+> +			 * If we don't defer the flush, we flush only once we
+> +			 * know that we won't restore the PTEs below. We never
+> +			 * defer the flush for lazyfree folios: if we discard
+> +			 * them, the PTE will be none, and a page fault could
+> +			 * map a new folio while stale TLB entries still exist.
+>  			 */
+> -			if (should_defer_flush(mm, flags))
+> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
+>  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
+>  			else
+> -				flush_tlb_range(vma, address, end_addr);
+> +				flush = true;
+
+Hmm it's like 'should defer' or 'should defer a little bit' :)
+
+But I can't see how the 'slight' delay does any harm and as the commit msg says
+you avoid unnecessary flushes.
+
+Claude mentioned something though it says this exit case the 'not restore PTEs'
+one can make contpte_set_ptes() restore a previously non-cont block as cont,
+leaving non-cont TLB entries overlapping new cont ones.
+
+So it's a question of whether the hw tolerates that or not.
+
+>  			if (pte_dirty(pteval))
+>  				folio_mark_dirty(folio);
+>  		} else {
+> @@ -2392,6 +2400,8 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  			add_mm_counter(mm, mm_counter_file(folio), -nr_pages);
+>  		}
+>  finish_unmap:
+> +		if (flush)
+> +			flush_tlb_range(vma, address, end_addr);
+>  		folio_remove_rmap_ptes(folio, page, nr_pages, vma);
+>  		if (vma_test_any_mask(vma, VMA_LOCKED_MASK))
+>  			mlock_drain_local();
+>
+> --
+> 2.56.1
+>
+
+--
+Cheers, Lorenzo
 
