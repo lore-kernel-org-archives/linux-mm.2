@@ -1,121 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B903606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:09:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 261E0606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:16:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jSdgQd9l
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GSvBWVXA
 Received: by kanga.kvack.org (Postfix)
-	id 707106B05B9; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
+	id 2800B6B05B1; Tue,  1 Dec 2026 21:16:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6DE606B05C4; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
+	id 231136B05F6; Tue,  1 Dec 2026 21:16:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5A6F56B05C8; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
+	id 146DC6B05F7; Tue,  1 Dec 2026 21:16:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1F72C6B05B9
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 964E01C0FD4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:09:36 +0000 (UTC)
-X-FDA: 85497411552.09.971AC53
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	by imf14.hostedemail.com (Postfix) with ESMTP id BADFC100013
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:09:34 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=jSdgQd9l;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf14.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.210.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id DC4346B05B1
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:16:17 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 653D88018D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:16:17 +0000 (UTC)
+X-FDA: 85497428394.16.C7316F3
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	by imf04.hostedemail.com (Postfix) with ESMTP id AD10C40010
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:16:13 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=GSvBWVXA;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf04.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796177374;
-	b=g7R8Mf1behaFyhVabjnrdNeg9Ux2lih1ELv0rwDAAXIDRRzMCGkkjDznFHhHROf/MGTA0v
-	L2u3UJdvWIEzsljRZfGaGfODgn/zrAk86HWOrz1LVnR6l0aKh9uWVxFjaKoJ8HV+/HpSUg
-	yjLm+EwG4ynVFDF4wEms4VfoTG5lsAM=
+	t=1796177775;
+	b=t58CM1/4vlEsRlH/HJF57Bxs9J6QHrpHE7iUqa7BAF7uVBgwtYijc0X1tf0dvs23m5pbAr
+	ZsfiKqxAPT7/LakuwMbgz8YT/ck8UTQSl110uoVb22u4BKTfIOmYWzz0Y+UaueNQ4cTwi/
+	Vl/iMsEnszk1ZM4U2tkWb2AgCQf2o08=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796177374;
+	s=arc-20220608; t=1796177775;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
-	b=queWR1rGk4CLAqdkAnvJ3JVDUwUbQijYsxQmqWZTd2MHTRvRmqQvsLi7Yw+ruW4DPgaLV+
-	YfVpeAMOS0NNyk5BWoNNSpOu2QDVz6rsBQh/pn3D6HgWYvmsxIX3OJ59UyyFNuxe1XDeio
-	VnTLRlFlvAVqrLZxp4CQn0uIUQFa5Cg=
+	bh=qdKGx+z6joJIgZxb/rG8yJpHt3MT3r51za2hmiHxjdU=;
+	b=YhiGxOAyENQqBQjjmlvvfxYJp0xYQveb2a5pno44QCMql/f64V3U79LgaguMO45zQw/C0w
+	K6BcipC6JDHW1d70GvjptilVGqave4ziCEJssk4gJOIZEsEUrgynpfkaOc86r8/loPhST0
+	GPxZ9mETkLNMRONTh55hpA9JWZx2ZbA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=jSdgQd9l;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf14.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.210.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2346987b3a.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:09:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796177373; x=1796782173; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
-        b=jSdgQd9lwqhKGlQGfxTAny6zcJUHwhg1y+4fAGz7/x7VC2f0jOOZXZVlELyROgKeLv
-         ImwkQ7rhR8JVB3wyC481MsjOfXP4Og83pFO84jKeStGL9Ue7MnVf9BgPvetq0IRGT4+3
-         F0gdBXRK61BoNukF69B6U00tHDGxy9LRXD1Xk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796177373; x=1796782173;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
-        b=A7nsguu4J5Vrhi/NPXcxN9XGQpiyH36FwPjbOQlpQFUKxf43/nh4+u2gNKz+VFuSDJ
-         YkbBsgKfJew3EE9cNiMEwEimlShcFAsLD8NnuWTALXyoGpB8j24G3vqXFQbazQOeWnwm
-         9WXuLpVjIMgwJPTKXfWwrf+xPI5IGDp2JOFLC0uhYhYsHlgJQXJ626D5MstdUSFeyTDe
-         4Dxpa18yTglg8TEjRn97s7IrEWI9nN/y4OyK6jC+N5+4AAVnaWJspaoTr0Eowd4hYOHy
-         wPV4GujnRyJ6/ffq7I5O5/SqUEUQz3Y3GqzkM/XZOyOSxUc3S6iE07tJ4+nokowCzIhk
-         cYCw==
-X-Forwarded-Encrypted: i=1; AL+hErG0JfzO3Osal4+nQjXwWsl2yJJIVy4vVMt+/lJDvEZnomlFoG6sjOCgmfuRrz1LD8TZn8uwJOgs1A==@kvack.org
-X-Gm-Message-State: APuU4Z8GmfO/SLHg5piP947oGF23vyhCyx6KIZjZOWqOlKeiKa81aYQd
-	iBB+At/MJXTUGzJpXqQLW8PGPIo1Q+XzflWKbQKTuLyVudZmiM1xj/fjTeICD/Z33Q==
-X-Gm-Gg: AZFdTZePkj4MPIr4s6SgxdQLdQfPOPLTzmeaOHXkYu34UHzvX3VxmdJTFu6yz0QTIrj
-	47eOVQiAIWOaKacggVOPmp+fbE3mWz/2fYUf0AE5iGsM9uwHpbwdm2E0NeOh1XAkci2GoHJeUVY
-	hsDBfvXDjWyUzpAO+bidqSIVB1UIOAnt7yAaZvNutHJupvNFiguiy4uk/O9raydrS2IQ/tgxo78
-	p3cduRD6xRXtpROWTlsCZEDoHrGYTqsuSfhdRg3f5449p86WL9E87Nqxvi2UV9bAGtLNz2+8sis
-	FdcxvB1N0Yxjw7ZT+ESb+nI2i+Qz5gDnaWPiYT8cyd+4kh1n85BEUEk+sJWcpr3zZwuKFGtuLPD
-	CujFE4hcBGpKvRVrRrWDq6VIbHwAjUs6TJMvsVHMzCxNNXOouDictltPvNd5LZLbBteTrF4a/gp
-	EZcSN1c8uWbMmBlZWEdQxol8SMhB2DGUp0mBDb/bj3AidZflgWF4dU29UOV/bEcoqN010xn/77e
-	/5gESN3qtSR0EOzwSDgujhC3Z3zBMVd2OJMk2HxyDqqMcCzKwCRMIJcRDCCvB5yoZCdWRBVXoeh
-	YDphIqbxishXGc2L3+p/E7eEOfZCvvXzENp8rniV2aPghe3WEaMubtT/8lAZfUhsXz4=
-X-Received: by 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr38743970b3a.55.1796177373501;
-        Tue, 01 Dec 2026 18:09:33 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:8ebb:4c5:27ad:b8d0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm21603764b3a.36.2026.12.01.18.09.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:09:33 -0800 (PST)
-Date: Wed, 2 Dec 2026 11:09:24 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Chris Wiseman <chriswiseman@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
-	Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
-Message-ID: <aw99Yd_HQpv42lbT@google.com>
-References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+	imf04.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=GSvBWVXA;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf04.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796177770; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=qdKGx+z6joJIgZxb/rG8yJpHt3MT3r51za2hmiHxjdU=;
+	b=GSvBWVXA75t+d5BlKdVzDLaiGCFQd5ZAPoBFeIz6qdv5OIhJAcoruVUQ1qzhU4HoSnZW3DYj70MBS1y7MV6b4nWSNZdJGHlggx3bz4yCCO5Q8YCn/Hx+QmEgUZc1J0MHrw5Kf+31yZ3fOEWmZHUKRPkyyXI41pGRLYoq/KdzYRA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XG5dJ60_1796177768;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XG5dJ60_1796177768 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 10:16:09 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
+ <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
+ Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
+ Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
+ Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
+ <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
+ <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
+ <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
+ <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
+ while the node has room
+In-Reply-To: <20261201155714.294531-1-joshua.hahnjy@gmail.com> (Joshua Hahn's
+	message of "Tue, 1 Dec 2026 07:58:52 -0800")
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+	<20261130215258.2202513-3-joshua.hahnjy@gmail.com>
+	<87qzg1yv12.fsf@DESKTOP-5N7EMDA>
+	<20261201155714.294531-1-joshua.hahnjy@gmail.com>
+Date: Wed, 02 Dec 2026 10:16:07 +0800
+Message-ID: <87fqwgzau0.fsf@DESKTOP-5N7EMDA>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
-X-Stat-Signature: imitd5s8a47n55jumaxudff9fj5zksi7
+Content-Type: text/plain; charset=ascii
+X-Stat-Signature: 1sx1u1uqg85gwacog5hxxaubxxwynawy
+X-Rspamd-Queue-Id: AD10C40010
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: BADFC100013
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796177374-522734
-X-HE-Meta: U2FsdGVkX1/LQZkxMg5JP5dV1anQewINIg9M7NocCQdWu+OfxXJbP3clFGE56eKlj85NYwt5iF6P+YHOrbdntvIolFuFjrHS0xSrGenX9ud/z5k7R2aCFN0BrdRg0IMoqXVRbh9lLCVq90+9BkchlF7WFYKZU3kN8n3TbgjkuhHoPruDD/6QC+gOZ2hGjt8IY7YlXbcrMuUUw+qhXkpyumfWD1P+kFSjne3NFnf2Zi/DmEFKFWtCAtqyvTOTdzLywHL7A1DSMtLHuT756Pu3PUvB0y1FvEmGaMEGSooYfFSjphWOvYO2/roM0p6Y8+bLR0TWDy8Hzlc5DZbRqAtT63Djm416ixSvztOPJQCDsSsi+YhPpAbRCOF4FxOBsrgZqWMP46y531HpACOJYqI3QHu6Y0R8QFUOZVHoGRzpq2pgumJjwUK5pDZ5r/48GuimvuUSCWm/tjHKHBf2SQ4Ri5y2MbOtBRaA1lUF8XdLtfHkZ3izycpJi8Xiy498eDdrBgrSG86U2KJSErJbVCCKJcjaCxjiTCPH5xsVePGdnopZjqOCEnPyrC+e9kMK2M/vPSGLh68b/lxlgongfAGVhrLjzjDpGT0LUvNnLr1DlEmIKDFRQgwEtPWPipBwg464j3yxE8ZNRNNeWyqVMvRvT7uTE5JCdnujGytpHrQEF8bdXcF/OxB+4R+3Xjl+rTItDqkr0aQ/O0nLwqsMbiHFYfKbuu3p2ECLip5m94q1u+MQeK5JokU1JXDwG7RNdtjQtO7jzz5eBJLmxJAWgm4yv3vobRqHGVc3xb3BmN6f1NfeNu0ZwXeI7oygd1lW3ycqurXy07SXtAiqZDMTJtQyOvubYxSSqqclo7yHJLI2+K9nVOHAagvACkSvJMBpKVuBSzLLwq+EWoheBObboI61qOKHvZaT6eJeVTGO/yCcVwUKk7TJAGyCC+za+Jum5exiPFY9Bs6uKkAtm9n9YQQ
- j3o++cWl
- 3HKsp3sXEFS7mB+ldOJBVhWCCoyAtybGcOhrPiL1C+xvAr+joTezENolbDkL4aZI+G1WHRvt1s1ZRMo2/MmX3RqF7Xwm0++CuOAkIrgbZUyLPH0IIzfUL3lueFT5HDsXc+cozi2IaUrGhN4OPKEmIvhwMYD4gKyW5nIkH54K2xeluMQM+qBJY58zxBNeqonxLly0R6EXX6Grft/BRbF9vcGtZcWbkaTowZZm57lpNf2Q2m6rroEOXH36RFy/HrJfStIxK/BwiPngH+JqDj3NumFjaY0GR3YA4LlsyiQJXFMwcL1ze+9g5qFLZKZZqEExBLiVqDnHkQXYz1pQqp97u5je1c9LaWv4whQGu3UBSIIct4rmJ9nS2oOdWqGm/yS2ip3+dkimdo9Rn0cgSQoBxyHwRDwQjm6hE2A826uQNm3n2Bl2r4WZWXf1n8CJx0ecWr3KrweHQoy5y6MYsnwpFD1Hj8gnzJLYsodi16X5ctGocTPzW7qLsMxhXhEXHMlf2twKQiWRZa8krA3kbhiBJ+FwdhFY3jNSItDwPTQJBVv4QK2CwERWaLDZHu5Hfg3ZvoPjk5v5ejBY/zb8gi37wZrCyvQml0n6vF3rZA5RWmkVvgVrn6RiO/N3SHd2rd7QGIaKwwp4qLxd80bgFx8ZPd/VZskvNCGwPpFvGMFbnEAQB73ri9YTzdWeLW3adglIaAM811KzaENoWSKhbnmsYeykGRQ==
+X-HE-Tag: 1796177773-698966
+X-HE-Meta: U2FsdGVkX19phAtjqf+re7BK8YM1jrlbnJ+fEgbqFb8XccwMb2AtC8ys+WXJXbzvwl6khABLsuurLpFw5KWlqxD5SsuhoKNmaWksJWbkPxbzdXhGq1N+AlG6vJVTt8UYxJFqlWDw31l5z8h3WfIyq0Rjdv9MJdpTQEU1aATx8qjJv8W5slh9+9hICF8+iIVIpfeazJ26JvHZuEcaPAP4NWMhc4dWWX2A+0KsMKZxRBFxcvG6Vzt7lu5AeJSwg36S4WLmaE1LL8YabrWEKhwQNwwfUSZthqJkdUolggp7/VRMAWlqiMsjDWJ1mnTSTy4JIikdpIWwAE6PW21Yc/O3sA3azIOlnUFaP9NfavoGHK9BcLxJvoEq+zymsBINfUa5W85WuJWHnvgN5kExW/1ZQmYY/wqJ5HD8iaS5ZFtv035kcDrwcY/5eNPbW0daZsW/Y2io2z96oqXO8YfF5xtTTM6rOvS69R/7Y+GCHAvF0BqLT/ocbuicSClhXePN5ySs3vbr5IZlzI6VngVZ34x1Z+hCeXMVemXHpfpuXdl/ojUtU/YrM1erct82TZaZuUQku8zSLB7ebW0PYFSecOsPRgYWXhbereWSfGQtjI+LR6oMQO7C4fmK3UpPdXucRHMoJf2HdQ15z62opOAOdBMW5MCAkKyNvTzXF2msASBe1yl5hFatWNeC7QOmV/jWI8FZLO15Sko44LzHKdz/7uyyIV34J2TZ5IzRVilii6ZP8SyhTG1fAeYJfLaxjBtDcBELClHAoqjqJwOXW2Bv60pe0kd24cbqQ4rHBcAriBLfUzsHPCUtoZT/gQHUw9jMzy7dthSVHPw7HnytJfbLUjBnrejejPmrvbTIcGU+taFxzNKVvye0zxbFizuGhsWZTjpV8eXSoDA6/x+w5Dx0OWchWjGPatsON6Vn6d9vuLfg1+X5W2UqgNaowblDR5r25gZmyhNBTtpL50toWBVq80t
+ pukEVxdl
+ jono3HWeFHBadK4f/ULCqt7zACWZv20UvMCw3EpnA8xwYK9CaHJAh483FhYr8EbHDKxUWWs5PQUtHJerwr4c8DJkPgTiMPsjz8YSHEi7VdZ3CuTjOYobQPekKKfWqkC+pnEx5Vs/0UE0bES4cI5hEscuv2GhVGbbtYMmFUyqH3oeNRLDiFbgmNUvj7VChXJd8tNL6aHw2rqh3Hg5/kWc9UeHndpB9JMYVkNSzByvWGPyKEXmUatbIpphiF9pWIUyIug68nqoAgZbYocoFSmRRSmB+0qOZj/zZct8t0ZlO/k8nAcEJXlq1Uzr6VDeWaIGKCkLfm7OcD6lJRfzL+23mvUDvDAQ7JTdc8+m7AMTwp8wYkZn8ICaIHq2LQ9im8a6YQy7Ldb9LnUm9Pa41V5izNqhiVRUTJjvOk7TrbjBXkXq9SDs9C89EjyHmqEJ5kJeOnsGwZeSWaBo/pshhjpnCr1b0sLA2+s+8aLDktdXeIfrhIZSjZg/XoFVqIW6rY4QG9I0lgePdtSVu7Lb+0/BpQ1XRWdBToqaZ1TyQx007wJxog0s=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,62 +101,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On (26/12/01 15:02), Chris Wiseman wrote:
-> zsmalloc registers a shrinker to run automatic pool compaction under
-> memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
-> ignores sc->nr_to_scan and compacts every size class, taking
-> write_lock(&pool->lock) and per-class locks (dropping them only when a
-> destination zspage fills or pool->lock is contended).  During active
-> memory pressure, swap-out allocates concurrently from the same size
-> classes, so physical pages freed by mid-swap compaction are immediately
-> reallocated.  Incoming swap-out refills free slots on its own, while
-> shrinker compaction contends with page faults and swap-out.
-> 
-> In the RFC discussion, Xueyuan Chen reported compaction stalls up to
-> 269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64
-> QEMU shows that removing the shrinker eliminates mid-swap compaction
-> churn without increasing active pool memory usage for either zram or
-> zswap, and cuts zswap page-fault latency under active swap-out:
-> 
-> ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
-> 
->                                        Before      After
->   Pages compacted mid-swap              2,218          0
->   zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
->   zram mem_used_total (post-compact) 111.2 MB   110.9 MB
-> 
-> ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
-> 
->                                        Before      After
->   Active swap-out pool size           95.9 MB    95.1 MB
->   Active swap-out p50 fault          3,262 us   2,414 us (-26%)
->   After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
-> 
-> For zram, userspace can still trigger compaction explicitly via
-> /sys/block/zram<id>/compact (zs_compact()), and mm_stat's
-> pages_compacted now reflects manual compaction only.  For zswap, the
-> shrinker only reduced pool size after new swap-outs stopped; as
-> discussed on the RFC thread, reclaim-time compaction hurts active fault
-> latency without reducing active pool size, and any proactive compaction
-> interface for zswap can be evaluated separately.
-> 
-> Remove the zsmalloc shrinker callbacks, registration, and header
-> include.  Because zs_register_shrinker() was the only remaining reader
-> of pool->name (zs_pool_stat_create() passes the name parameter directly
-> to debugfs), also remove pool->name and its kstrdup()/kfree()
-> allocation.
-> 
-> On arm64 defconfig (4K pages, Clang), this shrinks struct zs_pool from
-> 2128 bytes (34 cachelines) to 2112 bytes (33 cachelines) via pahole and
-> reduces mm/zsmalloc.o object size (scripts/bloat-o-meter):
-> 
->   arm64 defconfig (Clang):   30684 -> 30127 bytes (-557 bytes, -1.82%)
->   x86_64 minimal (GCC):      12584 -> 12169 bytes (-415 bytes, -3.30%)
-> 
-> Link: https://lore.kernel.org/cover.1786003779.git.xueyuan.chen@vivo.com
-> Suggested-by: Sergey Senozhatsky <senozhatsky@chromium.org>
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Signed-off-by: Chris Wiseman <chriswiseman@google.com>
+Joshua Hahn <joshua.hahnjy@gmail.com> writes:
 
-Acked-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+> On Tue, Dec 01, 2026 at 09:45:13PM +0800, Huang, Ying wrote:
+>> Hi, Joshua,
+>> 
+>> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+>> 
+>> > When a memcg hits a memory limit, reclaim demotes folios from toptier
+>> > nodes and only swaps out the ones it fails to demote. Demoted folios
+>> > stay charged, so it does not bring the memcg closer to the limit.
+>> > It still counts towards reclaim progress though:
+>> > - try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
+>> >   pages are not swapped out.
+>> > - try_charge_memcg(): Demoted pages count towards progress, so retries
+>> >   are not used up.
+>> >
+>> > When toptier nodes have room, this is the undercommit case that commit
+>> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
+>> > describes at the end. A memcg at its limit keeps demoting its own memory
+>> > to the lower tier with no bound, as long as demotion target nodes have
+>> > capacity to take the demotions. This leads to memcg-limit bound
+>> > workloads on otherwise empty machines to run mostly out of the lower
+>> > tier. If NUMA balancing tiering mode is on, the demotions constantly
+>> > churn against promotion that then brings those pages back to DRAM.
+>> >
+>> > This has been observed in Meta production workloads, where we see
+>> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
+>> > continuously being hammered while DRAM still has 60% of its memory free.
+>> >
+>> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
+>> > node that pgdat_free_space_enough() considers to have enough room, as
+>> > long as memcg can swap. This is the same check that promotion makes
+>> > to determine when the toptier is full.
+>
+> [... snip ...]
+>
+>> > +	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
+>> > +	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
+>> > +	    pgdat_free_space_enough(pgdat))
+>
+> Hi Ying, I hope you have been doing well, thanks a lot for taking a
+> look at the patch!
+>
+>> pgdat_free_space_enough() is much larger than WMARK_PROMO.  Is it better
+>> to use a watermark that is closer to it?
+>
+> Yeah, that's a good point. Thinking about it again, I guess space_enough
+> is only the ratelimiting threshold, so it wouldn't make much heuristic
+> sense here anyways. Maybe pgdat_balanced() is a better fit here? Then
+> this check here will be in agreement with kswapd.
+
+I'm not sure whether it's good to use pgdat_balanced() directly.  Could
+we use a simplified version with just some extra free space to deal with
+stats drift?
+
+> Hopefully the rest of the commit makes sense to you.
+
+Yes.  I think that it's a real problem we need to deal with.
+
+> Thanks again,
+> I hope you have a great day!
+
+You too!
+
+> Joshua
+>
+>> > +		return false;
+>> > +
+>> >  	/* Filter out nodes that are not in cgroup's mems_allowed. */
+>> >  	mem_cgroup_node_filter_allowed(memcg, &allowed_mask);
+>> >  	return !nodes_empty(allowed_mask);
+>> 
+
+---
+Best Regards,
+Huang, Ying
 
