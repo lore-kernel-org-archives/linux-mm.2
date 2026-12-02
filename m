@@ -1,131 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A15C606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzH7mElV
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 422EB606A329
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:49 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 691A26B065A; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
+	id 5A2C66B05B4; Wed,  2 Dec 2026 04:55:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 663D76B065B; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
+	id 554136B05B8; Wed,  2 Dec 2026 04:55:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5792E6B065C; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
+	id 4416E6B05B8; Wed,  2 Dec 2026 04:55:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 11A8E6B065A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id A3270A7873
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:06 +0000 (UTC)
-X-FDA: 85498584612.03.2109A69
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id E884B14000D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:04 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NzH7mElV;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id C068F6B065C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:55:11 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E36448022A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:05 +0000 (UTC)
+X-FDA: 85498584570.13.84BA1C6
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 0C16240011
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:03 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
+	spf=pass (imf27.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205305;
-	b=K7I34vKVeggfM7E6+9K1HorM4TMIZlhVM+SotbHSRigFWvJDIPsUVuGSs5/o1w8zsQ5sQH
-	kMlDbCsDp2RVNxL+9uc6l5F5J93AdimyaBsS8UP16qrD89yejncs0/hu1XS4OgKZ+h99+Y
-	oWHb1SpFpFZmbwlPhR48sWIUybFKFb4=
+	t=1796205304;
+	b=0IkVkAc40Ap5n6avf+3GRnwaXVaARdnm4CS4FAFVpGdMseioTvAnwhb45ykoT0TkMXeirD
+	RohLObiLJKthvNGiQ5JvaD7BqJ05KFz0bBpYPIQu80/r4YX3+lsjuWMtZIgg/uGGBbpLof
+	RE8QfQu7LWyqYPoYOgVCxSAmOET51wc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205305;
+	s=arc-20220608; t=1796205304;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=kUHT/9J85PF+x2Yhs0SCGy5KsmFEqRQONydWAehg5mc=;
-	b=dcP7oqq0ExnsPVxuYWSiExI94yVjGEjlULDNKBi6N9GwahP1hc+PXuorf9K6C5dBRWI1W+
-	viI+HRpOnKoEvlKxLPk0vCf+tuM+3QhWtUZq9UbGPje3F6WK5ON7O8VxT3yzDmBq4H1Vo+
-	+46nzHxhd63my0DRGLKl82zpKmvsmA4=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aO/xVQmVRfTGeyNcbeAXuWcDLP0cUqga2KQq8EpcAKQ=;
+	b=EruhzPk7cyo8n3jvMCCWkB1kyKIS+foJRMtwRgDMT4vnAlqF/jGAZLR79t3NvdFlul032m
+	239PlCQBO3pyfnwngal1M7G+UySknluDCxH5UdqRPxSNxzvyDHDkfKmlYdDYqs1KyfKkD1
+	lmYTX0tXwupdyp9qVLh1GMaOu/4WBLY=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NzH7mElV;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 24F5543E69;
-	Wed,  2 Dec 2026 09:55:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58BBF1F00896;
-	Wed,  2 Dec 2026 09:54:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205303;
-	bh=kUHT/9J85PF+x2Yhs0SCGy5KsmFEqRQONydWAehg5mc=;
-	h=From:To:Cc:Subject:Date;
-	b=NzH7mElVLW9Sbhg/tp2EB/+Rb+rfBIEVcMN2mt3x+IuwvkML3DDIb5Hsl9zLxWzaI
-	 ZjB4bi5XZRqztQuQXiisPIwoO2mNZw3EKNeL5jWRYlMlQtXMazksZXa1xn4GeqtY2K
-	 PMfXonztB3wLWeFwtYjeZ1mkioy6wQatflEndOOgh+uQA7YlVuQ1SAwp9gdGKJ3Z0k
-	 E6rZDMMtyav/SrWpbwgRoUn8NnHkKd1ZE30A09Coz3dGH/c64zHfzmnws01Rq/nDy7
-	 WTdZwolqO0x0db4a0CZpE/YNrbeSXcmcZDUymASrZ4Mum7aj8j9p4wVRsnI5D6kEq4
-	 UqJdmZpEurbHg==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	imf27.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
+	spf=pass (imf27.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso99612395e9.0
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:55:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205303; x=1796810103;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aO/xVQmVRfTGeyNcbeAXuWcDLP0cUqga2KQq8EpcAKQ=;
+        b=u7+gOpHBuGGRkEyYT4dp1ivAtHAZsizVcCI6hF+bjEmbk1RRJGQ/s9qPAwYMlU+PjC
+         eC4UZu+v6r5DnR3hhWhMpHHbOtfjqkDMPirIkhP0A/ZEgovZvq7nkxqQoqxWZtFqgJh1
+         aI6iTI54HrOO2oFWgo3yyI3WFq+yMMf0TpJ6KUqZDgShlHN6KyfYQO3Lq2wkTja5NuSi
+         JQZCal7XccBuoULehpsp/F8v6xlR6arM1BnXlu+6fx9WO5MLs6U3FMIa+ltBQEyTvSkW
+         p8T3sY9Nlhg8m6c6x6ekr5F76IBxfD9dEAGlD9wMd1cQWUaNpUNXe8hxNALq8FnPE72F
+         I+GQ==
+X-Forwarded-Encrypted: i=1; AL+hErHipBl4ZDZ+L+rTDyfDD01U9Mj1o6Ys+gAD9FaLsTHL54n6ExI1kSoqkNvO8rO+2dUNkx2LFVcHLQ==@kvack.org
+X-Gm-Message-State: APuU4Z/2fswm/jyvm9JO37Bvd+mio81kRNZ8WQvUNgqmi0nJRZ9ux9db
+	cUo3r7/2XY12H2vOmijKZIQ9uCxPbpDMS/EMPwLB4/72ImiWquQGSrUu
+X-Gm-Gg: AZFdTZdjf+1IlAAcAIhze9LiSQ7269Aa5ne1W0T0IXnvpLlQ5tNr20LE1U9rRM0G8HR
+	CNA5sKhpMGR7LHcgbOOuzKZXdKzVrHijIzO1snYhHS3WNd18KRLIYspz1LIECbFiEhx77Tff0UQ
+	TL8kzI47TIMfgIJjD0tMEVYoMoEYLVdxnZxWcTyDSNueyA8s8ADyhGKAYcwUAkHIOSbGxl6gVlp
+	jmUZJpC/t2/HZDfM/E2ADpQKmzSJkz4Kr+lrxOxWcFkizo0GB8Z0sC/poiGdL4ZkpOsagqzZL+8
+	gPusQn6FO6Yig22PukkV0x08IxcMhzXAKTs6iuGDIklXM6eznSiiCqnZp/WmsKopGR632pd2ToR
+	7atwQfcVkRX6GkTFnA42THpEX7jPJlHjmTfXN70xSSMjKjiaZ0tKx+hMSm2+Eo1lZ2fHKJ/k1NX
+	uIafRHZQ7AqnkHoQ2x+rydeJ9g4MSWsrDTSa4M2oWyZYqZ1OKQJag/mBZLeTkxdLJrfbflMPhjh
+	rL4ZjLtp4kXllu8yFt4pTwHFn61UeJ4CF+4ymeHAyXzhPqiivYrSn3Rv2OIYt4FEsx9bn2thhYL
+	NkRJOYhJCXyI6eZG/MfOOWJH9e016Gpuc3uSZ34=
+X-Received: by 2002:a05:600c:6383:b0:4bb:c483:ec9c with SMTP id 5b1f17b1804b1-4bbc483eda4mr186841805e9.1.1796205302642;
+        Wed, 02 Dec 2026 01:55:02 -0800 (PST)
+Received: from tiehlicka (nat2.prg.suse.com. [195.250.132.146])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.55.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:55:02 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: David Hildenbrand <david@kernel.org>
+Cc: David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	mhocko@suse.com,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for host-shared memory
-Date: Wed,  2 Dec 2026 15:24:23 +0530
-Message-ID: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
+	<linux-mm@kvack.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Chris Mason <mason@kernel.org>
+Subject: [PATCH 09/10] mm, oom: add rcu_barrier before hiding victim from the oom killer
+Date: Wed,  2 Dec 2026 10:54:02 +0100
+Message-ID: <20261202095450.296675-10-mhocko@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202095450.296675-1-mhocko@kernel.org>
+References: <20261202095450.296675-1-mhocko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 4xwg7oitu89mk4a1r5rpoa1ypeuq344e
+X-Stat-Signature: qnf1c84wqc8dcxattu7twpo8q6y8qqp7
+X-Rspamd-Server: rspam03
+X-Rspamd-Queue-Id: 0C16240011
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: E884B14000D
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1796205304-257545
-X-HE-Meta: U2FsdGVkX1/nEoZgVeKVYZRR8VfoOTzDcW+4s8plmyooJB6JpQdD4TbtCvUamcWfUNzjOdhTorl25Wz0QdiI/14X1NyZWAsZZWdx7+ZWMoEFcXZxOqQAsu7n/auyr/umKen+i/Xh1x9Y1hNY+drT+k2jjjN+p9ED3/IB0drZRmP1HFY19dBb//m1MzLlvRMKKa9dUuSeQwwhUnpxG9g/qHiietc+WpOT7J8gihHIH4oEPj2vgZ6yY3LTVteY0R2/pmp17PuDWoh6Twnbp02ZOi2tEbMJMCY8pmXTtEUAn2aK+1AUzCAmsboTtwRYvUKrSuLK0sbMojwm1+tUTjCwVstBt2xJpXWuDxUmRICWgHAxZPTvQAM28A2Lgtor75Zr8HFIf0WCtDRMX6c73ivacTI8zGoAyeO8/aM3xEehDhd46m5cI2ro5jWynQfnaLlu0IbdjbIw5/NkiCwhntS65BJTjIOaMzOruT1rx8E51y9X9I2QCruKVS1ZN3x+8GgmgWnezCV1aYOaoOSDmxFxOyZS6kJ8Y+V2QTI4v6rGpCnInVtTqC2OtCAMbF9DEhUhdoWNGAyVYIcnxDBIfAi5x3hUU7Ee4Q84wH5hqs9QK9tfDuSbrHmUZVqRUkuMCgZ7cz/ycFnXYReevEI/GYNDiECw8DVREzZJTnwEdps8Eec6S73P6MfzFvKxQcE9xa5cnmvwZFEIkBXyYBiU8BG/To3KW1w3c9mnUSSQU0GTrCXVL9gH+wKad0zW4dDZprSVmcQL4G4+9CcDHvZh4g8ExCV7A1vg1LvirOke2xtdC7/JaZQjMT1F01z2wWrgfeJrxIr3gXk94WMw9y1heuMFpkV/fKSPF9pGsdihK8P/I6RMpDALt5T22zLble05EZNJ6NgKzPNGUzNhth+dxz3q+onFTqUbOuj7ww2LPC4zkTPT0Dtnu36Rtf4LrIZxpVrxuAeRdmk0qekHD787+Os
- fyobs2kZ
- 0fOtll0CaQeosi7+kb/lce1ZMD9g3lYtL2oabhEYrPzLXIH0Rpf0KHhyloaDKnmB8TcuhFeaVavbke0NLG/oWZE7eV0IAFyBKBTwLp13nn8NEQ6sRWbhQi8u+42hjs2tUZZGgpxAu8m4xeX9LBGLT/K/iE0IFQajTqg4ldNOVCo4RHkmyY5EATlNO9UC6dZ1GLZJ+STn1Rig7hcZV8k/8qjvICn+jQiawq7bPPXjR7I+iPNWoP/i/N1x0SYqflByJXiAqvEbMaOJbmZqEuJEjV9UlCS/AvU7mPs45cjLN7t1pgSEaF8RYmokJV79c+TbMweKKjSj9CC9VMP4RgirwrGJkKmwMXBubLsGHgU8WyeWCLYzyW31CO5lCQdwvYUyeUyBFo+c7ydF6VJGvAvvQayYu5NPWaWnaPgBRkM/il8n/xmQme8S6D4toGYPH08pbNBt41j7Y7Ak6LENWVtVslSR6D9mIiUbLIayQ7NwyzexVo6uDtRGWtKGPSmQA8POJMOa66z/wN6XgaqkS+N4IJZR6iut16NFmjZ2tZiJePwgaqBJldchkUOBpi7yBIpP1It7fDGqAo/IJj24ipL9AZVKIZoJ5OMUAh9fM1JbyUZyiyMjezYuxATST/xYOiY0KeZuekLbGgNHRLxpgJZ82PNM8SiOcPjiB214OIalD/Qq8bU+9DYSg/YBDoXBxVutUZyd4LMOxG+3uq7wqg1DN3Gl2sIiyaxIXNSUtu1F0mfslua7D16BVy9Gs/DngcIeYzeEkitXa86Moot1HmrwRpGOZK8AKmwt7+BA9ecgzXXyjirGXOEypVPFUccYdFJtNHUJ2FZvuEomtS+ljk+Vs1oYVxhFZFEM90aWsYTxGgsmsXythoupG6PS93zkSx4CI2pBb4ai6I+tuhHSqhJ72PfzabTeJXa6S+Rlp7R8uJrLeWnsZknkGqPmFeUYqu4ZX1213cDI+5bUP4tpMk5r/DX9h2rJY
- oXNKA8LP
- EP2Spnhuamq258RSNbB52Cz4Hw6wSrMtVLXAUd4vb5cUd5fQklVSzqkehJLxGVK9FKNJtyBA35j85sKDyd7V4tpjB8PZGusJ0goNS9LzhViv+1yjJ/eL+VAYs+avH9a/iD1xaa4K2h/eYao3WmPPRg+boHW2BByye2trP/a+tZg6T11WcXukh2ePUsmTT37QF5KgU6P7S2Z8lp6jjCp3vThxr+fu24Eg74/OUH1VwDGF2N1V2gJBBw==
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Pre-Result: action=add header;
+	module=dmarc;
+	Action set by DMARC
+X-Rspam: Yes
+X-HE-Tag: 1796205303-819564
+X-HE-Meta: U2FsdGVkX1+Gomsjf/HXNvh+oA40R1Fuu2kVicY6mPtE3GF3lUD2hih1sXIwxJfHvs8IC8piGxYtz5yu2OvB/tO2kFT1xT2323AUt8xmui1yla6DvrAnezq4bbqIaBMKdr19CyL2OXMvBiGu62IP24HJfw4Gx19KtfCU5A1HvD8vntpaoLrkAxfCy1CxR3zU1btBU/fkv0j4S0TdHYW2lur5MQekdxc7VDHUD+1g4XtKd6u2fwglE0UeWrLlpizgd7czdmUUF6RF45VwwbuMPXqwjLRrfLLF4a+VFpOPQEmbUjTcagUAZ2HdEBjvvFiDP0g99NX9B7m3N3xpWGLyqrlBs8yfcX3INCPdBDF97sTQyBmBkhyr+cIExxuxyepTpRx25mmqIz4/NtP0guHthYjPt6hVnyChvxTXJ3VqeCTl2dm48bBAnmAAay9tdtO0RUCvEYb+EZvwK8OK33cTHtqt+Iv7olswvqQFM14Btkd617U2lAZ5rxLmcfaG7EMLX5KOawKNwxstrhYts583jbPdKmb5MjQCusPE1nNTcTcVS7rL+B0bvwmA/Z3rv80IXgRO7AZ4k7IQRTHdzu3XlZ36nCoKSW4g21kV7yb2Z+sKJVrjwmfn/ryKhKCE9EFZdQKtFoXGOP27Ac9g/6sHiG9A1zNfHmpY6ZF1DnmGF+XnbFVmqJjHRKqg9xZFuMHLs032e39GWs9tTQkP0PP8NNBnpTAlHgqkIo+SseaIuPcHXK4R07/pVoHkQrk9xUebybT4z82RGEEOOOtSbFZVupJ/NxpbpczQiYePk/foMyLG9vBZYOeMNzo+QJigLQ2X7ICg5Qed7c5ZFcWIsnuffKEQI4/hrjJIWd6zuJG4cbj6MkzQRbaikh4x2iq1xMvPzDiRmsUzdC6due83EbEI/qphcAqmrvJ2/oDymHNUrL4+bXTT2C4MFB5XCf8CwNFXb1waW/Kf1KukSB1auI4
+ vwetA1J3
+ KutgopQBzYkSshAQAJhwgZIi0MO/25RnbDWvUj3OuOLt+6rkmSbITaVdl0sWhNkel+LjF7Jv5h1x++LsPSKVLQZKzVlxh84fh3kmnEzZegSA88QlFw4+KzGVvXQ9BQspm8tKkrRr2rcYWcmwZHv9jbrWsB3KtkRhAZAG9+T6FX+WJ3WGSWZaFoj8wh1jWLH9BjmVaEPKoOvDuLTYvUOzLETKgMWnT5if8ckqDukXp0nZhJzVUUBZWpowqWFVVAFGhPwOFUTTQRVdEpL3Y2Gj8mEaosbjW0fkeZploQWoM8Rmuo/y81y/I5ZV2BwGiIr3mbrgnfT6A+IMo4F8wAvILy4eprKxuWK2fBglzZ/BMwv2AoZNfi1RhiNqarE/0wJ+g7nJ70GHbe8yxX6SaicFmoHqlpqbQJ4LwvJC7AkNipqiTvzqTs4wD/eJ3JO/ASXpOBEWIxK9byfHdnkUc2Ed6m96s68L9OcWPkNktjKykg4z+PRHv9sjG6Vy3najncq6CqPuz2iqmbJUkUH2mtQAu2c6hnGTHeBrZE8hxVVw3eM++L8Wzl3m13xuwuvLksWXNlWSkOF0gZLQXa3q26AMXLRYusmcdxacRp0zseYyJChj4Oks=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,272 +118,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Michal Hocko <mhocko@suse.com>
 
-This series tightens the alignment requirements for buffers that are shared
-between confidential-computing guests and the host, and adds a common
-allocator for host-shared memory.
+OOM victim could have released quite a lot of memory through rcu_call
+path (e.g. page tables). Call rcu_barrier before setting MMF_OOM_SKIP
+on the victim to wait for those to execute before the oom killer is
+allowed to pick another victim.
 
-When a guest runs with private memory, buffers shared with the hypervisor
-are not only accessed by the guest. They are also accessed by the host
-kernel, and the host may manage the corresponding shared/private state at a
-granularity larger than the guest page size.
+Also move MMF_OOM_SKIP in exit_mmap path after page tables are freed
+to capture as much memory as possible to be freed. This is safe from
+the forward progress POV because oom_reaper will run concurrently in
+case the exit path gets stuck. We are going to see less memory freed
+by the oom reaper because it cannot tear down page tables directly
+but that should be acceptable.
 
-Architectures such as Arm can detect incorrect accesses to Realm physical
-address space PFNs through GPC faults. However, relying on that as the only
-line of defence is fragile and can still lead to kernel crashes. The risk
-is especially visible for shared buffers that are later mmapped into
-userspace, such as guest_memfd or dma-buf backed allocations. Once
-userspace can access the mapping, the kernel cannot guarantee that
-applications will only touch the intended 4K region rather than the whole
-host page mapped into their address space. Those userspace addresses may
-also be passed back into the kernel and accessed through the linear map,
-resulting in a GPC fault.
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+ mm/mmap.c     | 21 +++++++++------------
+ mm/oom_kill.c |  7 +++++++
+ 2 files changed, 16 insertions(+), 12 deletions(-)
 
-To avoid this, host-shared buffers must satisfy two constraints:
-
-  - the address must be aligned to the CoCo shared-granule size
-  - the size must be a multiple of that granule size
-
-The series adds a common CoCo shared-memory layer for enforcing these
-constraints. It provides shared-granule geometry and range-validation
-helpers, byte-oriented private/shared transition helpers, and
-alloc_cc_shared() and its node-aware variant. The allocator accepts a byte
-count, rounds internally to the sharing granule and a power-of-two number
-of pages, and returns a linear-map address. The entire allocation is shared
-and zeroed, with its physical base aligned to the allocation size.
-cc_shared_alloc_size() reports the actual size from compound-page metadata.
-
-free_cc_shared() restores the complete allocation to private
-state before returning it to the buddy allocator. If private state cannot
-be restored safely, the allocation is deliberately leaked rather than
-returning potentially shared memory for unrelated use.
-
-The series also makes zeroing part of private-to-shared transitions, with
-each architecture clearing memory at the appropriate point. Callers must
-therefore initialize shared buffers after the transition; existing contents
-are not preserved.
-
-The shared-granule size defaults to PAGE_SIZE and can be overridden by an
-architecture. The arm64 CCA changes to discover the host's IPA state change
-alignment are not included in this series.
-
-GIC ITS command queues and tables and the dma-buf system_cc_shared heap
-use the common allocator. DMA direct, atomic DMA pools and SWIOTLB retain
-their allocation paths and use checked byte rounding or transition helpers.
-Restricted DMA pools are checked for shared-granule alignment.
-
-Hyper-V users of set_memory_encrypted() and set_memory_decrypted() are not
-changed to use cc_make_shared() by this series. Those paths are not
-currently used by the arm64 CCA code path, and therefore are not part of
-the arm64 CCA IPA state change alignment problem addressed here.
-
-Notes:
-* Codex assisted with implementation, review and series organization.
-
-Changes from v10:
-https://patch.msgid.link/20261116091137.94252-1-aneesh.kumar@kernel.org
-* Replace page/size descriptors with byte-based alloc_cc_shared_node() and
-  alloc_cc_shared(), returning a linear-map address. Recover the full size
-  from compound metadata in cc_shared_alloc_size() and free_cc_shared().
-* Share and zero the entire allocation. Document physical alignment and
-  low-memory/nonmovable requirements, including without memory encryption.
-* Replace layout structures with cc_shared_round_size() for callers that
-  manage their own backing memory.
-* Require a sleepable allocation context regardless of memory encryption.
-* Split architecture zeroing changes and caller cleanups into separate
-  patches. Separate SWIOTLB alignment from transition-helper conversion.
-* Add a dedicated MAINTAINERS entry for CoCo memory sharing and
-  encryption, including the common interfaces and allocator.
-
-Changes from v9:
-https://lore.kernel.org/all/20261104164555.3555725-1-aneesh.kumar@kernel.org
-* Leak allocations after failed sharing in the common allocator and SWIOTLB.
-* Move x86 zeroing from the AMD, TDX and Hyper-V vTOM callbacks to
-  set_memory_decrypted(), after a successful transition
-* Add set_memory_decrypted_nozero() for VGA mappings, which must change
-  memory attributes without clearing device memory.
-* Zero memory even when encryption is inactive in the generic, arm64 and
-  pSeries implementations of set_memory_decrypted().
-* Move pSeries zeroing after sharing. Document why pKVM and s390 must clear
-  private contents before sharing
-* Drop the GIC ITS VPE L1 preallocation patch from this series.
-  This issue predates the series and will be addressed separately.
-* Add mm/cc_shared.c and include/linux/cc_shared.h to the TSM MAINTAINERS
-  entry.
-
-Changes from v8:
-https://lore.kernel.org/all/20260924100529.1398790-1-aneesh.kumar@kernel.org
-* Rebase onto the 7.4-rc1
-* Move TDX and AMD (including SEV-SNP) zeroing to their finish callbacks
-  so private-to-shared transitions clear the final shared mapping.
-* Clear __GFP_MOVABLE for shared allocations, which cannot be migrated.
-* Resolve NUMA_NO_NODE in the common ITS allocation helper to preserve
-  placement for all ITS callers.
-* Stop SWIOTLB allocation retries when the reduced pool would fall below
-  the shared granule size, avoiding an allocation retry loop.
-
-Changes from v7:
-https://lore.kernel.org/all/20260921144847.501151-1-aneesh.kumar@kernel.org
-* Add the following new patches:
-  * "irqchip/gic-v3-its: Preallocate VPE L1 tables"
-  * "mm: Assert CoCo shared allocations may sleep"
-  * "mm: Zero memory during shared memory transitions"
-* Drop the arm64 RHI and shared granule size patches so that the series can
-  be rebased on top of upstream to enable Shashiko review.
-
-Changes from v6:
-https://lore.kernel.org/all/20260904103452.1197239-1-aneesh.kumar@kernel.org
-* Add a common allocator and geometry/transition helpers for CoCo host-shared
-  memory.
-* Convert GIC ITS, dma-direct, atomic DMA pools, and the dma-buf
-  system_cc_shared heap to the common allocator.
-* Limit dma-buf scatterlist entries to the requested buffer size so rounded
-  backing is not exposed to importers.
-
-Changes from v5:
-https://lore.kernel.org/all/20260706060432.1375570-1-aneesh.kumar@kernel.org
-* Rebased to latest kernel
-* Drop patch arm64: realm: Move Realm memory encryption ops to RSI code
-
-Changes from v4:
-https://lore.kernel.org/all/20260427063108.909019-1-aneesh.kumar@kernel.org
-* Rename the helpers to use CoCo terminology
-  (mem_cc_shared_granule_size() / mem_cc_align_to_shared_granule() instead of
-  mem_decrypt_granule_size() / mem_decrypt_align()).
-* Use __DMA_ATTR_ALLOC_CC_SHARED to pass CoCo shared allocation requirements
-  down to CMA-based allocation helpers.
-* Add validation for restricted DMA pools to reject pools that are not aligned
-  to the shared granule size.
-* Add dma-buf system heap handling for cc-shared buffers.
-* Split the previous combined DMA/SWIOTLB/ITS change into smaller subsystem
-  patches covering ITS, DMA direct, SWIOTLB, restricted DMA pools, dma-buf
-  system heap, and arm64 Realm support.
-* Rework arm64 Realm support by moving Realm memory encryption ops into RSI
-  code and exposing the CCA shared granule size through arm64_mem_crypt_ops.
-
-Changes from v3:
-https://lore.kernel.org/all/20260309102625.2315725-1-aneesh.kumar@kernel.org
-* Fix build error reported by kernel test robot <lkp@intel.com>
-
-Changes from v2:
-https://lore.kernel.org/all/20251221160920.297689-1-aneesh.kumar@kernel.org
-* Rebase to latest kernel
-* Consider swiotlb always decrypted and don't align when allocating from swiotlb.
-
-Changes from v1:
-* Rename the helper to mem_encrypt_align
-* Improve the commit message
-* Handle DMA allocations from contiguous memory
-* Handle DMA allocations from the pool
-* swiotlb is still considered unencrypted. Support for an encrypted swiotlb pool
-  is left as TODO and is independent of this series.
-
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: "Christian König" <christian.koenig@amd.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Joerg Roedel (AMD) <joro@8bytes.org>
-Cc: Marc Zyngier <maz@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
-Cc: Steven Price <steven.price@arm.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: "T.J. Mercier" <tjmercier@google.com>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Dexuan Cui <decui@microsoft.com>
-Cc: Andy Lutomirski <luto@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: x86@kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: iommu@lists.linux.dev
-Cc: linaro-mm-sig@lists.linaro.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-media@vger.kernel.org
-Cc: linux-mm@kvack.org
-Cc: kvmarm@lists.linux.dev
-Cc: patches@lists.linux.dev
-
-Aneesh Kumar K.V (Arm) (23):
-  MAINTAINERS: Add CoCo memory sharing and encryption entry
-  mm: Add an allocator for CoCo shared memory
-  x86/mm: Use the non-zeroing decryption helper for VGA mappings
-  s390/mm: Clear memory before making it shared
-  powerpc/pseries: Clear memory after making it shared
-  arm64: Zero memory during private-to-shared transitions
-  x86/mm: Clear memory after successful decryption transitions
-  mm: Document zeroing by set_memory_decrypted() and update the fallback
-  drivers: hv: Remove redundant clearing after decryption
-  x86/kvmclock: Avoid clearing decrypted clock memory twice
-  dma-direct: Avoid redundant clearing of shared allocations
-  mm: Avoid zeroing CoCo shared allocations twice
-  irqchip/gic-v3-its: Resolve the default NUMA node explicitly
-  irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory
-    allocator
-  dma-contiguous: Derive shared alignment from DMA attributes
-  dma-pool: Align shared atomic pools to the CoCo sharing granule
-  dma-direct: Align CoCo shared DMA allocations to the shared granule
-    size
-  swiotlb: Align shared IO TLB pools to the shared granule size
-  swiotlb: Use the common CoCo memory transition helpers
-  swiotlb: Reject misaligned restricted DMA pools for CoCo guests
-  dma-buf: system_heap: Limit scatterlist entries to the buffer size
-  dma-buf: system_heap: Allocate shared buffers using CoCo shared memory
-    allocator
-  swiotlb: Make rounded shared pool capacity allocatable
-
- MAINTAINERS                                   |  13 +
- arch/arm/mm/dma-mapping.c                     |   5 +-
- arch/arm64/mm/mem_encrypt.c                   |   8 +-
- arch/powerpc/platforms/pseries/svm.c          |  13 +-
- arch/s390/mm/init.c                           |   7 +
- arch/x86/hyperv/hv_init.c                     |   1 -
- arch/x86/include/asm/set_memory.h             |   1 +
- arch/x86/include/asm/vga.h                    |   4 +-
- arch/x86/kernel/kvmclock.c                    |  18 +-
- arch/x86/mm/pat/set_memory.c                  |  19 +-
- drivers/dma-buf/heaps/system_heap.c           | 125 ++++-----
- drivers/firmware/arm_rmm/rsi.c                |   9 +
- drivers/hv/connection.c                       |   7 -
- drivers/hv/hv.c                               |  10 +-
- drivers/hv/hv_common.c                        |   2 -
- drivers/iommu/dma-iommu.c                     |   2 +-
- drivers/irqchip/irq-gic-v3-its.c              | 144 +++++-----
- drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c |  11 +
- include/linux/cc_shared.h                     |  25 ++
- include/linux/dma-map-ops.h                   |   9 +-
- include/linux/set_memory.h                    |   8 +-
- kernel/dma/contiguous.c                       |  47 +++-
- kernel/dma/direct.c                           |  78 ++++--
- kernel/dma/ops_helpers.c                      |   2 +-
- kernel/dma/pool.c                             |  29 ++-
- kernel/dma/swiotlb.c                          |  98 ++++---
- kernel/kexec_file.c                           |   3 +-
- mm/Makefile                                   |   1 +
- mm/cc_shared.c                                | 245 ++++++++++++++++++
- 29 files changed, 680 insertions(+), 264 deletions(-)
- create mode 100644 include/linux/cc_shared.h
- create mode 100644 mm/cc_shared.c
-
-
-base-commit: 65e4fd942f72a9dba0e4e257290c4fa1aa756854
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 4cb18b217048..87b081f85370 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1313,20 +1313,8 @@ void exit_mmap(struct mm_struct *mm)
+ 	/* update_hiwater_rss(mm) here? but nobody should be looking */
+ 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+ 	unmap_vmas(&tlb, &unmap);
+-
+-	/*
+-	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+-	 * killer will only skip this mm if it's already freed all it can.
+-	 */
+-	if (mm_is_oom_victim(mm))
+-		tlb_flush_mmu(&tlb);
+ 	mmap_read_unlock(mm);
+ 
+-	/*
+-	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+-	 * because the memory has been already unmapped.
+-	 */
+-	mm_flags_set(MMF_OOM_SKIP, mm);
+ 	mmap_write_lock(mm);
+ 	unmap.mm_wr_locked = true;
+ 	mt_clear_in_rcu(&mm->mm_mt);
+@@ -1334,6 +1322,15 @@ void exit_mmap(struct mm_struct *mm)
+ 	free_pgtables(&tlb, &unmap);
+ 	tlb_finish_mmu(&tlb);
+ 
++	/*
++	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
++	 * killer will only skip this mm if it's already freed all it can.
++	 */
++	if (mm_is_oom_victim(mm)) {
++		rcu_barrier();
++		mm_flags_set(MMF_OOM_SKIP, mm);
++	}
++
+ 	/*
+ 	 * Walk the list again, actually closing and freeing it, with preemption
+ 	 * enabled, without holding any MM locks besides the unreachable
+diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+index 6ff1e93ec6e3..e0c2e3e647aa 100644
+--- a/mm/oom_kill.c
++++ b/mm/oom_kill.c
+@@ -628,6 +628,13 @@ static void oom_reap_task(struct task_struct *tsk)
+ done:
+ 	tsk->oom_reaper_list = NULL;
+ 
++	/*
++	 * Make sure that pre-exising call_rcu users will get a chance to
++	 * free up memory. This might have been exiting task itself as well
++	 * so call this before we hide the current victim from the oom killer.
++	 */
++	rcu_barrier();
++
+ 	/*
+ 	 * Hide this mm from OOM killer because it has been either reaped or
+ 	 * somebody can't call mmap_write_unlock(mm).
 -- 
-2.43.0
+2.56.1
 
 
