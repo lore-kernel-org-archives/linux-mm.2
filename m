@@ -1,149 +1,152 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95F99606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83998606A331
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTRSyCWa
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Hs8VRmwW;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=r16GG6qs;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Hs8VRmwW;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=r16GG6qs
 Received: by kanga.kvack.org (Postfix)
-	id 93B376B065D; Wed,  2 Dec 2026 05:23:17 -0500 (EST)
+	id 96C506B0625; Wed,  2 Dec 2026 05:27:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 913E76B067C; Wed,  2 Dec 2026 05:23:17 -0500 (EST)
+	id 8D0216B062A; Wed,  2 Dec 2026 05:27:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8017F6B06A2; Wed,  2 Dec 2026 05:23:17 -0500 (EST)
+	id 748576B0666; Wed,  2 Dec 2026 05:27:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 63EA66B065D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:23:17 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E815B80239
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:23:16 +0000 (UTC)
-X-FDA: 85498655592.22.FAFFDBA
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 0371B100013
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:23:14 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=WTRSyCWa;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf14.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796206995;
-	b=20FIAJ2rlox6Q6Yl0t2A/GXbeS+mH3uUPddVakc6F4nNxJvN1j0WjVYqgcBJw3Uz88mISj
-	mNN36ArI5VHFg7samj8/sUVPvF/toX0RrsNttVzs3gx5Jb+QXZp/gbTd7tP8qe3oy2dH9e
-	dhANTM5zIrWLU62YEtaQSdaon3JY+lY=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796206995;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 402756B0625
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:27:08 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 9A6DDC0234
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:27:07 +0000 (UTC)
+X-FDA: 85498665294.16.393BE46
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 7B7254000A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:27:05 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Hs8VRmwW;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=r16GG6qs;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Hs8VRmwW;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=r16GG6qs;
+	dmarc=pass (policy=none) header.from=suse.de;
+	spf=pass (imf27.hostedemail.com: domain of clopez@suse.de designates 195.135.223.130 as permitted sender) smtp.mailfrom=clopez@suse.de
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796207225;
+	b=YgS0uUWOr9w1QatTkoaopSLFmui7SMBHRbjpgra4P1nSkNcY4mnyCDfs4QFxh0mE5c09Su
+	rCnk4+3vPvTeYoRdOa3JglI5G2aXUed1dkaRiIVCvxA/h87frn20UgJgknVzzfIShrnp8F
+	0a8kba/2tcIxX7t64aY8VJehRa6UuGA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796207225;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
-	b=p7zdJZuGGZ4vMEfpu1C3+qP5jMOuHNHmHDrj45f9vxTGO5DNN3Ul07hFucHUoPLYND8NA4
-	gdBhjJqEgxsiLDnHXr4/ug228s+NaTc7Z2aI6Flqv5GFMQfH6d6BePy9To87+Lx+p9G+dJ
-	fzY4GD8QTEi/91HNZMyV19lem+1u0jc=
-ARC-Authentication-Results: i=2;
-	imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=WTRSyCWa;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf14.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so7012174f8f.0
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 02:23:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796206993; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cr+nJaAqS7d4QZUZPL9Kr1QU1g47wiglYK5CE3mUvl9wUhiJf/l7uvLlMPbS3aouRl
-         Wls5Xsm39GuLhZlkjZ/tI9u1ZKL75+Tx25d9b65KB2tGBfC/qFKRtyROqxDxL0+dq5Sp
-         pgKz23wkRMIeBE8Vf7aa/EhSR7fUg8cORc82vhEGfTqFKGHllzjVE4bHzVg9yg0W/CAY
-         n9q0vPcnqm8OEseIpYYgnxLj4WsmZcvoBu/c1Y0eARqBwNZ4Vxb4W7nCYsVnMUVTerbp
-         YBYWHEFfYS3focbYQlqIMbARHK+igCRB6QlqgqhKuUeQB+nMHogX+Fw7AyT24j8DUfZc
-         FvZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
-        fh=XX+eq/kyvbVAFccm1soXd1dpLj6x/rRCJO5pSSb0ej4=;
-        b=fFKtppiTfKxznBUVfOX3GUW8cilm/xTecTMUgny9LifpHaatZyjMHV50/TfqVX8Vrs
-         SJTxRX9XLtWZprwj6IZkiaI53eFee6XObEkG7cqt4IuPhT2bEw2k90S+JAJ2TNpaCrs+
-         3k+9qFa0o1UMetQfP+om/v9vFLSo6QqmpWeGeeaUJfLwgDxJoZZSqR+h8EwqmA+o4T23
-         Q0WAFlTO/j2oj/JoUiPkrdLLxPrR/4AvbkItjAKapnwAtZjNedJr26fVRmoG2ROL/qfP
-         K4Rm8Jgx7388ZYGf8botYvPJWgHavwtB+5I74L0BtsTY6T9kz2fCM60JJSUN9UIjRNsf
-         tN8Q==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206993; x=1796811793; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
-        b=WTRSyCWaT1uYRyiEitWrOZ52T3RGtDfwJXBXjud7tylkwFOOV4t5igkHIoXPQ/C/M2
-         rINnbIUPDJJc3s4xiWPvggkEBp6VJ5efXLxnEIYcNK8uESQdULbSNnEUv8+z246pKFmK
-         WW3UjeBqcKudBurg+xP1nlkwwbz3RKNJmqseD48JCb7vGLW9tsLhGuV6Sodoff4hRHwR
-         mIuKwx/phlnkQQVUa/OLNJJk1yXC62RL441weNCFgZgTVL4wyHTccX7+eAq29rh/0//p
-         37cUdO/MmPxzKbmkBSjmXMJTU3ICEeB4cnWJN88MJABbc0IP6laG7f+ruLNGRO1kXZNx
-         kEGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206993; x=1796811793;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
-        b=g33Qdh/OlkGVe6vduHNyRxZTwziQbZFu8bThCTPX22urkVohWkODAvkQ6lVymzz7xT
-         FFOhylVx45J93uHaXGGwalar7CbFl9angxJb/sfjvS6dofWdHuONgBYPHrxVLvubMlof
-         8Bi27m1WxIXAzuubVq2nzMe4G9Fy4uxOvoPT0QWNZ7u1vqo9sthVeb+cM9gWKGiNgA9W
-         6t6Wl6v/R39MmQZ+CLoHg9LYy1quSggm3x638OWy18DtUxzUIT8uwhbKRtrfaEV+zLEK
-         RhzcOdEMT7eGKQH6a5GQgTK2LrwV0sYjY/u9pPWSMppUl7KTSs1lbBOcbuats3y4/6px
-         4U6A==
-X-Forwarded-Encrypted: i=1; AL+hErFlJwz+1z3fPmECZUmooDibCr4MLJOAmM+fjFCv+aHXZcS6+oj+Ui+Df0JGwNETIK2i6MObnUuBVA==@kvack.org
-X-Gm-Message-State: APuU4Z+9i9ppdFJHFE5TbRDIEwIRkdKdTp8DosihwXgSv08uw6DtO8Ow
-	XgCnXZzsy1dAYyIKdgPKa0ONXj6h/wh9UbfMPiryA6vrYzMhWe/Oq7c4jQF30gZE0R4xKJRHsMz
-	usEiQWI4jwfCEOMd/Wees5hXlio/2z60=
-X-Gm-Gg: AZFdTZe4EGvZDvswSXmZ253MBt52fzAaZf3FNvV0Pu7wKjK1C86HHHR/zK1BCN20TOo
-	Q9/buBRAPvtgswtAsHHorfGKlitfoO9VKTtYQ7VhooOYSybMzl8Tz+R6SneP/lDOuXm15yTjfpy
-	3U5lq77WrwEdqGMrVn5CPNyY11NF7mAvvVrf4CYfGnEGrFesjMRGvNYl13LrKMteYRi0boZkkry
-	CYgdC4IpzMdFRPTD8SyBlJFJHe2xHmzWvRrINBFxK9FbXFEY1R6T7ndnhba1rS8w8fHC/oFAUDS
-	z3eE7Rqq57d927/99BjNXBvkljtnptxuR/1eCIo4e+BVpFRLQ61k52DtntWhY5huHpMHY0m7mhI
-	MyUpXRC+KAn+hquFVVxsAqzXRl3nqxV4wHFm8KDCrkUkH5Zt0iAhSF3EfWM0=
-X-Received: by 2002:a05:6000:41cb:b0:4ba:a47a:f21d with SMTP id
- ffacd0b85a97d-4baa47af4fbmr44278669f8f.1.1796206993464; Wed, 02 Dec 2026
- 02:23:13 -0800 (PST)
+	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
+	b=ML1kef4pwJxuhV0XFYtdu8sNok3k4FH9YjkqoJg55DHaQ2OsOLqTYDi/HMxMFvv19YLHQE
+	7Q/2cUwlLKib6X1weNbFma1VLmpGCzV4ZHfPU0H0wQWQ8zICw4YaJHnuoxi1d9EtTY0giU
+	wmTY2ShJnYdak0nCAry5oXm0UqnOXLA=
+ARC-Authentication-Results: i=1;
+	imf27.hostedemail.com;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Hs8VRmwW;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=r16GG6qs;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Hs8VRmwW;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=r16GG6qs;
+	dmarc=pass (policy=none) header.from=suse.de;
+	spf=pass (imf27.hostedemail.com: domain of clopez@suse.de designates 195.135.223.130 as permitted sender) smtp.mailfrom=clopez@suse.de
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id E26AF221D7;
+	Wed,  2 Dec 2026 10:27:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796207223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
+	b=Hs8VRmwWhYBr7XBFAyaHcLhSIpuWkoP/2dD1y+YC6qJIfmJefbwCNZEYnMfpet5TJxHWdF
+	FmJHETGVe/vSrsviKXR4RKqhGAbLAHJqxsfX4Jrv3QkAY3nXYTqKVUY0BIexsVWm2Q418C
+	zuf9zOf73Lm0AEHTs3S0AGtPo4hxjNg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796207223;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
+	b=r16GG6qsBgxc6+12B1liN7uUxwi5y3YtpGV+/5PbMN7YqItGVakvUekPqbTueEI+/v9oem
+	PXFJUONRNc+C8qBQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796207223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
+	b=Hs8VRmwWhYBr7XBFAyaHcLhSIpuWkoP/2dD1y+YC6qJIfmJefbwCNZEYnMfpet5TJxHWdF
+	FmJHETGVe/vSrsviKXR4RKqhGAbLAHJqxsfX4Jrv3QkAY3nXYTqKVUY0BIexsVWm2Q418C
+	zuf9zOf73Lm0AEHTs3S0AGtPo4hxjNg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796207223;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
+	b=r16GG6qsBgxc6+12B1liN7uUxwi5y3YtpGV+/5PbMN7YqItGVakvUekPqbTueEI+/v9oem
+	PXFJUONRNc+C8qBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AC64F13505;
+	Wed,  2 Dec 2026 10:27:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id hsX1HXbyD2vjZwAAD6G6ig
+	(envelope-from <clopez@suse.de>); Wed, 02 Dec 2026 10:27:02 +0000
+Message-ID: <43d74d02-3363-4c50-b567-6cdbaef15314@suse.de>
+Date: Wed, 2 Dec 2026 11:26:54 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
- <20261107134953.748622-10-jiangwenxiaomi@gmail.com> <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
- <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
- <cc385674-f679-44ff-9ade-de6f4d8094b5@kernel.org> <CAGsJ_4wuVMASQ=Ns2tsCj4O_Nq487+-MqV7b6AgEyxmxsUM9RA@mail.gmail.com>
-In-Reply-To: <CAGsJ_4wuVMASQ=Ns2tsCj4O_Nq487+-MqV7b6AgEyxmxsUM9RA@mail.gmail.com>
-From: Wen Jiang <jiangwenxiaomi@gmail.com>
-Date: Wed, 2 Dec 2026 18:23:00 +0800
-X-Gm-Features: Aa3M54oW9ETZHWU6G3O0A4CA_DDAT14kK5WNIroS5nztAcEj5RKT11Pahwhv7HQ
-Message-ID: <CAHKocdEXb+UfSi7r+HAy+PJa+8ApmFjkK4f8f9Dh9fhYssiE4Q@mail.gmail.com>
-Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
- vmap() if possible
-To: Barry Song <baohua@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, akpm@linux-foundation.org, catalin.marinas@arm.com, 
-	will@kernel.org, urezki@gmail.com, linux-mm@kvack.org, dev.jain@arm.com, 
-	ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org, 
-	leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org, 
-	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, ajd@linux.ibm.com, 
-	jiangwen6@xiaomi.com, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: he7xgpygpr3m4mt169msgb1wq7uzad19
-X-Rspamd-Queue-Id: 0371B100013
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 5/9] mm/mprotect: add MM_CP_PERM_UPGRADE
+To: "David Hildenbrand (Arm)" <david@kernel.org>, kvm@vger.kernel.org,
+ linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org,
+ linux-riscv@lists.infradead.org, seanjc@google.com, pbonzini@redhat.com,
+ akpm@linux-foundation.org, peterx@redhat.com, ljs@kernel.org,
+ imbrenda@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
+ Pedro Falcato <pfalcato@suse.de>
+References: <20261112142039.907090-2-clopez@suse.de>
+ <20261112142039.907090-7-clopez@suse.de>
+ <3314e44d-dbfe-45da-a1b0-8337784a5e86@kernel.org>
+ <5412ba3a-ff32-48e8-b5a1-d46b97cf5f8f@suse.de>
+ <4b60cf7b-bf8f-42dc-979e-71fe6d00c5d1@kernel.org>
+From: =?UTF-8?Q?Carlos_L=C3=B3pez?= <clopez@suse.de>
+Content-Language: en-US
+In-Reply-To: <4b60cf7b-bf8f-42dc-979e-71fe6d00c5d1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Score: -13.29
+X-Spam-Level: 
+X-Stat-Signature: be1nexakwoysjufyaexdiqjj9pkgmdju
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796206994-761500
-X-HE-Meta: U2FsdGVkX19WX5ild3H/K37wmJti9NFt6G5XXbt8YokbpfyULdIVuF+c41yP91s5cR70hGSkoC9d47sqPD+G879IIeHvQIfdjWTj5mqDnwDixwXC9Targ0Fyvtf2BISi/lCi3lPZAmXhqc/qEwQdlChTMwW/2aZbpHW4lda1TQo1ZWlvI3RsKbSiSaeEISP7cGUp9CuwvdKO55bWXR6o9X6QPs7yT+UUQQ9fvCLIR+iPhujo52Zm9G2cEgbMeYzgxtc+s1lPrtmOR2tANNFA8khlE8lxJ5PrnJosV7JMwb8P+Af8u2RHJz939kvoZhlRBROscQjFQjmSP6QgNtlVZdM7by+BgfXHX+5OarHHk3btyEUr2CmHBA6z9PKST1PasfZFIjT0OFbTxYqaAzZFt9af5PSYQrfovrC4pH84zuecQNfVlfztdExGmQp0A05gTif9u1iZI+IwSS9TWYRixPH+iaTnaP4RojCw4N2lOwfKRqtwhhXqo17hGD/Gx0v9iHc1flYU1zEJMnoHv7OawmVJXVJt5kc9V4DWezxrdbOWwB/+lJsY0pHZDttdh2Fz3Xat2dOcVyrhSbNj/3FUiCm/0907+X0AAmpdOEvz39lFebPzjbsYJQutTD07iBFrPfX0hz+TsEKFKpaky+Q2841ZOOqei9i4npoUhgmdERSIepyjIHy4/9d26L5bXC82BPdgn6kAMJW3DOSZaUdaC+l8YwXE85fTDoChrUq1akGoqlvAq8N3eBfmUVd0P5dEVK+9JrCKlsXqCHGv9kobqYxsB886h/xKiPfHjTvtu5DD6p8yHummlelO6ZCQnR2dOyHaMR5yJWwg5zTJEqQAIH6kwcwzVuVegaGVC7LIudk9emgOYFKJ7Ye1jlB+Aga0ccALMBy86NKMEXnOE29DIVxKVbtpVZ/nozeR1ot6dQ9VRTexvExKVy2BuZy7VGRULIeqDvzY8GfQn2yj+Ve
- CaGXspOS
- shyGQDulCfbGYqUnZxxPaxoRughW8WI8Rl1usSwRHm3xAxi9i1HmQENEfz2WaA7enh8S95FTGGRHcYxCnWla4V4RQIQFS0qyD7JYfwEHpRG8qmlT1H4NCxWEluhgBouRPKL0HfRZqhp+09+OxDDwEf0q2GXSS4nWaUjL4zLkqJvYLNhcbJUtJSpTYgJKU+12vyUoB83G5phAqaocE9L++jYt4Pc1VNVGPnQnQMVe+xIw428+ZYZpQbago196c4nDZQdSyRpGFKwYmW26bYmH7wYYjIqyYd8YlHXD0p7C70u0LBJgVbeG/K7gSs0djxKoMHro7I/Q3UB5kxnIx9ptn1yc2ShIpI4CmBmfdHeVNiH0/VJ40R8KO7/xayCjaZ65K0bmS/jaR7PlXzFdX3md6+TD6e/60PJqLZSeiRsqrC8DTP2e7LkdOUyPStQID13cJkIF5aByP6mcpHzMV5KrzAafCRw62YGGU826uWDbcwX7mfva2vwZHc0ybJ9PsJgKq+HQXtdyc1rkS2rqsxgrnvWxcgyADsgQnxSxwO+a9rssji09ONRW+fo5FjXim/zNMRH9cxnchof2/pG6ag5WG+4yKSJ1U+SxGsj3k/hBd/+TiTdljObq1pR6xCLuM7sujWJWlSiy/FZUHQA1is7fiU11mpGhQSFN9BmsYdkvprktzUc5J6VHkyH8x1a5KHSBAbd6S9sEZ+HrNQXvOrzmom1KGkw==
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 7B7254000A
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796207225-83660
+X-HE-Meta: U2FsdGVkX18xTXOwC0+BmHhMhLSdD+F/XfJwkfWgghs9l7qfHNzyZEf+7yDSObNK+P9PMeyKNky4ihzhpw46hLbI74whOHn5tH/I3DEnSeVGv13/9dTmyteIqCFLlGyOo3g7vVbfmxOWfoLdkvgJstZjcFdDKvxbnXG61u0RRqAYb+LZU1cw+X4Iwk4J8rpGe+f3pyE69gHfSLZlPN4bOs7rzRcj7WZHFg4+jrFCS2U0gHUjoSto2QnRnFyUysrX8fHa6O10n/6NdbtggHrkdWIFycSEVjfxiG4Pbh2GnBVf+8MQc/o0/RvmqP09hIR9vasmPHfu8XLsyLec0O3wM7SCPc8kQQuHExG23b1B39xZht98xo5kBiKiCDb9+VkfP4t1r7fa+UkHmYFsrqvecRy0F6PWTyQ2DE8aMQiL36VSkZhL8lOvB6IRu53SmOeLO9YBFKDXPMAeXyBXl7k6q+hb7LtY6fE6p5R3LobMoFKoXD6PqxkDBYmj4+OfexQ9B7ISzWAsmZjed7+dRq6J+ZtVSsXecUsdxmLYhKy3RsfjBoNzwQLvlynQn2dPF9Eysp6Q35r6m6TXsq9kj35fdUJo/omn7d4gkJBn+QATrTuy5OAabNMji1eK9tUuWS34Slwy9+ve6SvirLVnYeJ6mm+ljouAeG1M5ejv66kSpEPlaIGXym5XgglnojEZIBUTC2C5w9GGG88k2DWppFGj4VcVaC4gfpDWgwNX1lBC/vvhVsEN4WUrSiePbUM7K+PHdaxwq2zeJ9UZ1FrDrQJj68yV+xGi1kEfgjxtGPh+jtinY+kaGAgWdCWqnZlSAwTrISes+rAC+V2qdW0AeEHmSZo8Sr84eDRE1gayKAxAXB32+RsBnK0JUsKs0pTstXMAMRAD5XIRToKAEWKUfCivmveCmLtgAvKYlGEpqyN9/XTnfQLgDy3U7HyN3HnZeFZRUmhTHXJzIYC3WOolI+d
+ Fl3v5glN
+ gHVJsZJjeNIboDj/Mo6EIrQ095+1gI5Rfxff8ZXEZ22ZKB/tpJzKKfhy2F7ISCLx4JPDNiIB9TqI2tWlQWbwHk9yLGxPUfM44SOZ0g0CUToi8u2Oev/d99/YplPVhWioEt3Foyk1iXM/40yGfDMGAbwb+wIsYgzVezJO7PL8gO8nfQDpxgLsT7IndgeEnMfTY9QeReaJhjPcPjdRM4LWwpUt9DPh8FvSqV2oOaQL1/LNbrHEbo4pjOD2aS9K+XzEdJf0kPW0uc8PKqEF5kgg+YP/5n2BvdeIa+vM9hcDp7hV25WUfiUZSlUJQczovoLeVtcHOKJ4+UNZdlA0EVnTeZKfZkG19xk2nbjKWhqNUZJSbCzNoW3GR5Q3EluWetNng8XuxJEeoJ87QnCMEbR48L9zY3yJomAdBq4VRjO3hV9icXzmChuFUhhl6IYwN1jNjhGRGvm9/nyUOttQ039LA0Fv6di85u5iu01ydlcK/G8M6e5vrEc8X3omfIc9wmBCLFZk7YcBh2witOtGvYeb8I5vOHFk5Be8BaD0RtbDrqQelRiWfHkQq80xj/q2SJJgeWZG2QjI3BcmKqj9ILSY2oyQELQLcJk2ZU7WPhH3LT90iatnM64sl2JY/wqqsCBzV1gsJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,34 +155,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 at 17:45, Barry Song <baohua@kernel.org> wrote:
->
-> On Wed, Dec 2, 2026 at 5:36=E2=80=AFPM David Hildenbrand (Arm) <david@ker=
-nel.org> wrote:
-> [...]
->
-> > >
-> > > Hi David,
-> > >
-> > > Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on th=
-e
-> > > area until the mapping is complete, so show_busy_info() skips it the
-> > > same way vread_iter() does, and clear_vm_uninitialized_flag() orders
-> > > the stores to area->pages and area->nr_pages before the flag is
-> > > cleared. So this race is covered as well.
-> >
-> > Is this patch already upstream or could we still add Fixes and decide o=
-n stable?
->
-> It's still in mm-new/mm-unstable, so I think it's perfectly fine to
-> add a Fixes tag?
+On 11/26/26 3:12 PM, David Hildenbrand (Arm) wrote:
+> On 11/15/26 23:03, Carlos López wrote:
+>> On 11/13/26 7:51 PM, David Hildenbrand (Arm) wrote:
+>>>> diff --git a/mm/mprotect.c b/mm/mprotect.c
+>>>> index 84bcfe0281d3..8c0fcd10f5a3 100644
+>>>> --- a/mm/mprotect.c
+>>>> +++ b/mm/mprotect.c
+>>>> @@ -767,6 +767,17 @@ static const struct mm_walk_ops prot_none_walk_ops = {
+>>>>  	.walk_lock		= PGWALK_WRLOCK,
+>>>>  };
+>>>>  
+>>>> +static bool vma_flags_is_perm_upgrade(vma_flags_t old_vma_flags,
+>>>> +				      vma_flags_t new_vma_flags)
+>>>
+>>> Two tab indent.
+>>
+>> Will fix
+>>
+>>>> +{
+>>>> +	vm_flags_t old = vma_flags_to_legacy(old_vma_flags);
+>>>> +	vm_flags_t new = vma_flags_to_legacy(new_vma_flags);
+>>>> +	/* VM_ACCOUNT does not affect page tables */
+>>>> +	vm_flags_t mask = VM_READ | VM_WRITE | VM_EXEC | VM_ACCOUNT;
+>>>
+>>> Why is VM_ACCOUNT a permission upgrade? At best it's "no change".
+>>>
+>>> What am I missing?
+>>
+>> It isn't, this just means to cover the case where mprotect(PROT_READ |
+>> PROT_WRITE) on a private read-only VMA sets VM_ACCOUNT as well. Without
+>> this, the change is not detected as an upgrade.
+> 
+> Why is setting VM_ACCOUNT and upgrade for permissions?!
 
-Yes, the tag would be
+The mask contains the bits that may be added on a protection change that
+is an upgrade. PROT_READ -> PROT_READ | PROT_WRITE | VM_ACCOUNT is an
+upgrade, so VM_ACCOUNT needs to be in the mask to be detected as such.
 
-Fixes: b944afc9d64d ("mm: add a VM_MAP_PUT_PAGES flag for vmap")
+> I'm sorry but this is all way to shaky and confusing.
+> 
+> Take a step back and think how to do all of this cleanly without making this
+> code here unmaintainable :)
+> 
 
-David, do you think it should also have Cc: stable?
-
-Thanks,
-Wen
 
