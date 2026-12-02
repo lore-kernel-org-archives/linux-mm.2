@@ -1,193 +1,87 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8864D606A333
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 04:15:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=si14LPUc
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 679EE606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 04:19:13 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id D27F66B05C9; Tue,  1 Dec 2026 23:15:38 -0500 (EST)
+	id 8C36C6B0617; Tue,  1 Dec 2026 23:19:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CD8E86B0611; Tue,  1 Dec 2026 23:15:38 -0500 (EST)
+	id 84D4C6B061A; Tue,  1 Dec 2026 23:19:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B9FB76B060B; Tue,  1 Dec 2026 23:15:38 -0500 (EST)
+	id 714D76B061C; Tue,  1 Dec 2026 23:19:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5B9BF6B0611
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 23:15:38 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E19111C1D0B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:15:37 +0000 (UTC)
-X-FDA: 85497729114.14.7F28675
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012069.outbound.protection.outlook.com [40.107.209.69])
-	by imf09.hostedemail.com (Postfix) with ESMTP id E4CE6140006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:15:33 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=si14LPUc;
-	spf=pass (imf09.hostedemail.com: domain of apopple@nvidia.com designates 40.107.209.69 as permitted sender) smtp.mailfrom=apopple@nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796184934;
-	b=woVNr4Vn6vzwpplHbRxJ+5vXO0Z8Te5e4y/uIWmEYgXhEC5mSb6jGihll8uuD2wFe0ji6E
-	C8Z/MeScJbsHkTCP39ekZVAmK/DSDga6gkr6kwuEioul+8FAmLPF3s8rc5FeamK6TbAMNW
-	bX1ayTpKmMAivSxq8on/3HgyMapJaH4=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796184934;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id F3DA16B0617
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 23:19:11 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7F74DC01B6
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:19:11 +0000 (UTC)
+X-FDA: 85497738102.18.2E7CA99
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 9BA7840005
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:19:09 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=none;
+	spf=pass (imf07.hostedemail.com: domain of listout@listout.xyz designates 80.241.56.152 as permitted sender) smtp.mailfrom=listout@listout.xyz;
+	dmarc=none
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796185150;
+	b=QsUmHhY5ePwVNQ6uP49Y2ckHoKIQDnQqmAUhnAvEC+lW+g3amcVaz9WyXbUgnMhC02/RQw
+	0dXilLyXM8WXw/XThuMpoDiDqQJhdDdqUzholzl87FUxiwEFPjzLKh+j+mcZILoRcSdiqb
+	Ci5TfN1n2IYZfdlknTjbn1xrQ0Svma8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796185150;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TKQ1y0SU0E7xPJiJLtFvGjpYfnWx+3e5J4syHJ1soEc=;
-	b=1Z+F0anZzQqkDHfcZyelRQebIwQ3Qe66uDjKk4/7QjMFaeMyZ8ElBDFuiQ4CnYGWd7y2Za
-	9a73Wbdf52Gl1ZNimA0iPpPLVCTejBHIpN/EUoccMPN3wsh+FLqTs2ng3qR93Zqbx79c+l
-	mFnkY4wRp3eNZlMJUjFrx3nIu9/kTjo=
-ARC-Authentication-Results: i=2;
-	imf09.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=si14LPUc;
-	spf=pass (imf09.hostedemail.com: domain of apopple@nvidia.com designates 40.107.209.69 as permitted sender) smtp.mailfrom=apopple@nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W2ca+QHrLxAOdr5N83DG+dLhaRb8Zp2ZsitjWgOinxBzQ6BCismB7XblU55l5nwoT22/vM4WxEERlKXHZrlta4kO6BW3hJK9w0gErOTBBXocctwgi0MZ0z+ZY94vHOvXK+3wtJU+lop4vzrqNiQEM7AZ98Ziy9YD89LK4T9D7h8meJ/Ayev7l/T6p5vqgsfdoTv1bZv7VAnvkJAqEt6RyM6p3ErIXcYpj8MLh1cAUE9zL5suMkq4M+Z7Jq93NuAMISyenFJoAb1KTfm7YilQI6CeNrQemNMgVVO0A4LZYBSn1iz8zj3ZCb4gT2ej8TW3mcrKWWrgw4VY96JyiWtkqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TKQ1y0SU0E7xPJiJLtFvGjpYfnWx+3e5J4syHJ1soEc=;
- b=Acr87yR1ANfUiwXiWhJSQU3YUxL3FqtFc/KfK8lvxiPwd4Mh1bXhuTmIarvDKkiqlDyDQLyea2LeIWIBedW6q9KU/NyEG2/pCcGSkQ0fJ4wpAqUyfJqnsybMQL60i0JvU7+nI5K13IM6OD3l5JRrJivLTZ+KzYNRJQv2ZSZNSub3CF6H9FO/Vz8m/z7wgAbymzcwkkg5lXd17WbFfxttx/kAo73DvI3bO0v3jE4Vjn0ys6BKPXlgilXPpVzPWYOfe4RoO2h6jERxU4zrjIV7e7yvA1XI11Ntk7zVAWB57pzNeEfxuCJpg2EavKy7afowzmaKAm1N5waCMxkgrZdk4Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TKQ1y0SU0E7xPJiJLtFvGjpYfnWx+3e5J4syHJ1soEc=;
- b=si14LPUcmWK5dvdW2tkMoGe7waDQ4Qo9/GtNiVO2QxsgCKC7alp4vBQOICDSl4KZEIBhyuedjGeacLmvltCfEskFm8nPaDeAtdbZna7sMmp9bY8Jyuy3InL7pImBmT/oRFgFYWNfwIClij3jZAKfDzV383yW3SGuCAxvMH4xYASlE+SZFNLLpYlPHV130IVodP1+NCseCr7Yol7eBrxGlwn+MAjgSmaVULlSVwJXn6erc2nvaLp9RR7f80HNVDeIIdnG2H3yrDKEKtnSsHMC1M6GZJbkAH6k6ZOzoG139md6nRjeHiTwKMDRLxWJ/YJfSOhkdB2aamyjyj4V8zMMig==
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by DM4PR12MB6039.namprd12.prod.outlook.com
- (2603:10b6:8:aa::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 04:15:18 +0000
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 04:15:18 +0000
-Date: Wed, 2 Dec 2026 15:15:14 +1100
-From: Alistair Popple <apopple@nvidia.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
- memory dirty
-Message-ID: <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
-X-ClientProxiedBy: SY6PR01CA0040.ausprd01.prod.outlook.com
- (2603:10c6:10:e9::9) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references; bh=QyuUmqeTXgeJ96NWLq3WLtFF17Wf2lks/SUxfr7wFxg=;
+	b=iMJFJlDwYTeS6BBazZWb4jpIu0eQUvl1W33Y00nN2Y4k4UoScenwp5uOcT2e8el09wtid0
+	iQk8AOuKwhDlmoh8Ekc2HxoFApXWTA0R3nxPqpZtwo9cjk9JeIZ62K68PS2F04rjwilGPA
+	xkEFtndFayDeQ0PLv49cqbYZBHztlO8=
+ARC-Authentication-Results: i=1;
+	imf07.hostedemail.com;
+	dkim=none;
+	spf=pass (imf07.hostedemail.com: domain of listout@listout.xyz designates 80.241.56.152 as permitted sender) smtp.mailfrom=listout@listout.xyz;
+	dmarc=none
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfPf22MmczKqGZ;
+	Wed, 02 Dec 2026 05:19:06 +0100 (CET)
+From: Brahmajit Das <listout@listout.xyz>
+To: dsterba@suse.com,
+	linux-btrfs@vger.kernel.org
+Cc: quwenruo.btrfs@gmx.com,
+	clm@fb.com,
+	mason@kernel.org,
+	david@kernel.org,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	peterx@redhat.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	Brahmajit Das <bdas@suse.de>,
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
+Subject: [PATCH v2] btrfs: re-attach folio private when a released folio gets dirtied
+Date: Wed,  2 Dec 2026 09:48:53 +0530
+Message-ID: <20261202041853.4184717-1-listout@listout.xyz>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DM4PR12MB6039:EE_
-X-MS-Office365-Filtering-Correlation-Id: e22666d0-2c1a-4b4d-3e1f-08df502adfca
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|10067099003|18002099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261026121527099003|261021121427099003|261102123227099003|261022105027099003|4143699003|11063799006|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	kJJGdDFOjzlsv/4+s2CcRimGo4jUMtu+HX6qg8iJSKm5sOy+n2RjWcPB+KuVIhAGBYEHZRlKstDX2FMuzaL2u89nVCWZbDY/lt3SwHX3b4DE+VB2sdJ1yrBBiOS3hn88aI8HvRJCPnY5K1K52oCxZdCEiGbWjmZZtEnP1o5H6Sv9n8UvuICf+46mYr+/9HGH7MA3cqtmyRDwZKyk7mmb7wZEGHbcfWs3AqIbIdMrTyMeJOrK31setdAW+Vews7huah3JuLcoKVhv7qREuChO7zOVdjT+hXSfgN/YU2UYuTfav6spBGGT9YrhhyNSeaioXUCapMpZOYXzEMfn4/oPTFd1MVB7VsnuMWUDhU/iXbKNkHDlOTQ0lxl+2ZfcafQKQXCUV1YSWZk9z2fAY9IzL+VvOIGDvHncJFOCbYm7mnpFYFt0Gcst9pamdFYp7ZOZ5YO6i3Rxk9D1vkionSZQQx78aUhgUjUiPGvIVKyXunlEHIXgt600WJMiF2An5Yh1X54ICNHMDnPkF9kj0X7lmk28cpADZMrISAeviJ4HURNdL6cCce6VNVpJFp5uBQz7YpGQm0o5zHXx3W3VgqLjRGLaTQmckyBFLhGAwvIZN9ud++dKQDlpH+/yR4pGIQgMrI/KlIf2PYJq2pZmOpPS5T2v4XbuIISx/1S+GzL0gVY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(10067099003)(18002099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261026121527099003)(261021121427099003)(261102123227099003)(261022105027099003)(4143699003)(11063799006)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?bdmLPshrYKC8b9TABpEWP+sNSHyoIVxXvdlnEEMcd79MrFN8ZC+a5GIW5S/k?=
- =?us-ascii?Q?8Qp7+X/b7lM3eJpBjN536yTabVNRCEexW0ghNSyiubYdN5eq3RzH9e97tbU9?=
- =?us-ascii?Q?QhNra6GyWuYBcE5g+qnb4NmqHndgglL9sLn1JXZc6ZzQQ+BwrbwyGZQqkK9x?=
- =?us-ascii?Q?rh4DO5M2SuFLOOSIJqLNFbMmAvV3R26pA2mKrNTFX0g3T1EedA+vfpmKs7TL?=
- =?us-ascii?Q?QisJ6ByfBDMBPLfAECEUrVgGtNl7PcRtXN8Aai05cAZHpcFPqXLbcNv1s5BE?=
- =?us-ascii?Q?hF/x+d71R2WshLMb/+iwj+f+lqGSOd9JBFNnNw8NDWQ1js/0g9wiBgzHc8Wz?=
- =?us-ascii?Q?eMudRd0cymcLvCMBz8WQviPAOkGLyNDihcAYrpqeEdvFTNiNNz8bBLS+zAVx?=
- =?us-ascii?Q?BP8JD+YsQT/GgFlZGynpbuVd9wXOHbgrr0hR47iuG4+X8heQA5wk4hpV9gfi?=
- =?us-ascii?Q?j8QzA5NlaG3QaOYa1orqFIPZVOgIOYRsIIrmPRMOMcx+srbDvwuWdaY0XX53?=
- =?us-ascii?Q?k4LI8ZH4Lpo5i6QKm6nt84wLPMaqVMV3ISkL+JB+I6b29hY1b7Ds1Ehx/6hd?=
- =?us-ascii?Q?iQ05mGpwDCYNiEvaVcQTZjtt0oHEdfskPwIcWXXKbEiKG411jKoehl2RDns9?=
- =?us-ascii?Q?VZXAKRNMpqu+inu6d7iDQlsgOpu6lzcL1jawVZte6KaIQSDmzJlqCDg32brx?=
- =?us-ascii?Q?dsmxKxye3VtKQb43Fel7c4C2Ccc42M7v+WGbE8IREVqjFAe0BdFjCQ6HCYfv?=
- =?us-ascii?Q?ehDekF+Hdqro9E84XlbjCa+JtQfee/CrAmdWpdPW+uVYCd1zmR/vFxSkHjC+?=
- =?us-ascii?Q?YhWLBHw9KXBE8Jz3s3KTok1d/NbizmkmShBPeipV4DJYZ2tfWtCtrmsxGdHI?=
- =?us-ascii?Q?UYVr54VYXo1/868TemKtN11YWodCGjxfgfTqEq0g/kSzMpDwYcvO2qcO+wGj?=
- =?us-ascii?Q?c9tp27qqerU+v3eGDTF+rt690sIE8C20bs1Ac8hzgCO7D4vb87kjbldik4fu?=
- =?us-ascii?Q?cGqGSWj8HvYnorN6pyl2hobyH25Tp+kvT5E3QEfpJ8GQHcVUvOj++TWZ2SSo?=
- =?us-ascii?Q?2024FxhyaB6RxdMKQQEhBgGgWvpEt1Ri49aXv0Pq3HRM76FlSu6EQ3Mdb0Ou?=
- =?us-ascii?Q?V69ODrWjcqH1xA6a6I6tnqxQ+L1xctpA/HAgEwGtwjVIy/kHR8uKGVoZ459M?=
- =?us-ascii?Q?BmKGXcGEexKGGwbnaMithiIg98zfyGsK8tzbIeZeII1W23cIyxr+sKHDVnTQ?=
- =?us-ascii?Q?juQgmiVBP8ZzRF/U0jNog8gPkIsFhXIVT3LIvJ52wZEOdaWgvYT4Qyxrx7Fh?=
- =?us-ascii?Q?zcv3zS841YPHXNU3PUU5RdLMpNldw9xZDnS74mkm9qCHvzAat96Q7xW2VAi/?=
- =?us-ascii?Q?Sh/v7XA1QFHM+NlZe2Kp9KsQVye3bzQ5D9Cs71W54Q0jsM5M3XhVFqg+dD94?=
- =?us-ascii?Q?SLBF4P07ltdGZk5b93L1Q2q4aop1nwcVPQvUrZtQiMZtZwTZIRvjA26LaATR?=
- =?us-ascii?Q?4yY9MkunUT/sRdelYf+JNq+Lgw7/RHS818MGjHG7OpQMHGYrUDgh9bFkrXj5?=
- =?us-ascii?Q?MQk5rPtJkc8PUtwz/6SZGCdJSmI/6N+PmPiJ7aSGsSdEXl5UeBuJEwgBOXMi?=
- =?us-ascii?Q?NBHjP/OnUiwOsf59GMg4nKf4QApeytpdob3AtEiST63nn0Iq1YlkX0euD4IA?=
- =?us-ascii?Q?Oh8vmF6WveSJe8QpdNSI2OwKpeo6Qx17OoP4XKk3pjilHh3aQIKvoH9sSPQZ?=
- =?us-ascii?Q?Zf9scznvZg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e22666d0-2c1a-4b4d-3e1f-08df502adfca
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 04:15:18.4307
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: u9w9+6nIWyvUZJeJ0BZm94ikXgQ7YJ3XZckztGYkNtWTHdgmnOUFuB97GS507tf/VE06PvFYi0VymtWPvk/+XA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6039
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 9BA7840005
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: E4CE6140006
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: e866ohdi31n75qrmxmdhm51yjox8ka1y
-X-HE-Tag: 1796184933-848036
-X-HE-Meta: U2FsdGVkX18JCGPZwrnpKa/qx4BbdcIIVJKb8y515AO6DA0zO/wW99JAYvn9xtn4D8FfgROatflff9Um7++w2uuOB4QdyosOcKY3RoxeRVDdgKUczycQp/BPEgqBh+mB+sno7NyngRpWIsKgo/Io1UnzzwGlL1O4K5pcBtOpynKyetPYYA5sOavEKKK707Or9BBeXheIQV4+LaOGmRc+Lmk/81Fa0mIG70p0WNm5MsoqDubAbFMGDzRYs7i+aiF+c36jvU+v/zdP3KE2XsNwNopmEw6tRwQSm4jjd2Y+Z1GLd5yaeeldCVw/PgjXDDv2Yk6JGBQ/WmH9KzhahVRxWfMRPBJcXwM873CpSrqmQODQLHghkj0ZwMdqz1tO6aSUZnfgG0cnv1y24Y5Kd6Y7wIk8N8TwXfqyLyHtMXwYbXGgc2ZjyJLxHwv9xDVvLd1mSBin/W8KdIUShDdW7EXkGlTk6oIq0BVV5DjxAgXxW/0U79PMEJ+I40X5B+nrU0+2kmjpTOpmqHgPSXj3zDlc7ZNTi4xzRkCeTywB9hNJaWi3GIx1aUZ4TB3tibqoIVQMkqQHg/c97aLN/7ar5CWPOac2yomoB3RkT7cyS5N2ZVhUUijSgu0nJjYVZLz11t3whO8eWVGZcpsv1EYCPOst6tLiWwukPT5oNFG+1LwWxFTHFFe7rVuMb1tGL8yZ2wBBWecKBAQZtC5lGzAMd0OjulcqJgMJDvS+2TZS5+E86QMUm3du9omEiPV+OwOWf+Zr6x5E2V22euC0vjiVvYy4eJP4z/63QcNqSx7gHGKCTyX/dfhSvtzcMUwvzUWzMcpF32qfAf/DYZiH9/o+z3KcEOvIbnLKw+mQpx4piwwUmoy6vKeG+5qOizAed17gbtgiLnXb7R/9MLckyNCWB8bM+yL3km2nQY1dYfDhfsTHFOMQ3oDWYs08Bmvd5POy0NOdmp0gTuR5svK/GP5x/kQ
- UnPTtGY/
- BquhC7hjmgzXkzuztU12XSWD/w/Ul3esJf4+AiU7YEpZ8zRnJbsAUwI5CHi24UMfzsyyGwWiQJuwE7r8iSB81V5iuWP/UIOTN4LIZGMZDbgeTRqehmFflJgoV9omVvGeU2nX3r+V0VCIyS4bS3SYg6XGEqzqyF2ypbdAaWQ/yakoIHgrmXZvK6LOsqgvtggIS6TGMk56s+GRDTZnTjTOPSP47+YR9hLevUptVHSBW7EPQeDT1dTUGbOgm/Zg3+xVaFAA+azaKWt354Be1nl16qUucgNmvfJVB8UvdndkQiMcHrgDfuqVdqwfEJpPp1wtDUoYyR05uft7atdiCgUN+AXTQL7V303zXFIp4mVcIU3s8lxW8u92UPws56kl+DXqRUKgxKeTLzQsyWn2yRfCW7i5uXuNDaeNlDG0Oegdf4RfAc+PKDEYjkgwlJnx/1sEcjQX64sxla71cdLmn55/pnStaffZZ5Q+FxoEJxsxbg3g3EwKjvwvH0oXwIbgHCriwcJsLZ/G4NDhDbmYmOn2JP/ubvjHeVzcNqnbkv4r+YGQlEpqnpeVR4xN+f4UvcdRIkgfbOQR5DM/MiVI/S4YwNXQ68c11YT+H6K8+K/khPrSqeKKEjCygbFc2nN3PLHt+mDehUr66xjBR1GqdxeftCdtJ6jSHmmoloIkHB4i0Jbgr1mTIBaG04p+2e87XNtA7Uh5AnceMhYpSjvbxc91fcbbl0UXDApZyt5lpeANR1Y6W5zc/cPPSWm5pbrpB6qgMQnjdgFoe1DtpU4mtAhQAqzfjtGZ2c2qefwZcBQ7BDFvWcqDoCByBNbQCq4YoWM+v2KLXK97fAKu+Ydog+PhapY4vYkVvm7E1asWy
+X-Stat-Signature: 4cwkknrtgpsbiwpmtqyusb8try8eje8i
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,
+	FROM_SUSPICIOUS_NTLD,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796185149-300029
+X-HE-Meta: U2FsdGVkX1+B5eAn19ehKV7zfrJtbFuVnRzVx3RlyIeBPbQJn5c4rikHKi3dnHRbV0j4AocCQkzk1lTynWAbVGvxWUl2hlashed1ttCpT4nXSUCTKdd1nrf9+wEqhSpZqoD+iCb6hJbvGwuyG6cMrbWD8FQMUv3qjwhIdtxRNvZx/iyTuqohvaf5niHiRzsG2PThOCecWejiD5KmzJjwqeUV8IxbPpkq4xEWTYBqLuobfHQWjeaCJzeCtxhnY/ylJXwM3m2sAYqngm4hMczcHufi2UKT7L/SlLoHhYmc3KJ4H4KoZxJOJRNumNsHCWZ6KGzMkKg4yoIqv9Yei0ZeRPk0SdmSzDGz046KpyZpbHh8MsIvhcV5p2UyEZFwphVT5VQWWyFsPu4BUkmx7igYMoaooNgiK+CLJInOxIIsIW7HF0qybt7UeHVy2xwm1X/wqaAMneHgDxKvmEsrb3iJwLZCUU7bqPXX9XfB1RMSEuMAFxdREkxNUSk0mdFy8iMHsH+KkR6uERk5oijgpzm7nZHQQIeVS/anhu6VBR5jTfsN/7cVCNpYJj+1MfOvbwocLm8CQidKu9zb+wWVTysOQ5eOoz+dsE7B3OJQYwDAGhQZ+4p9mfaj7HrXptaYE3S0uYyUpSXtdCVw5DNpVGIGKRXI1cPCald09RLbiFop64eCqGo6RaA7pD8lzGuxXrRRR1ONPFL9VB/bC+QbPhUcYNS7y2VhLw+5wSDBpwIbPLTDi8pZOKKb+rrHxRaEhceDtgbQzZQV5IiEIipJ0kox2z9EDEHNUImFkTJxhqjch9t4VtFtasXRwUipUs9kXC05FCsiBNQfR5VEZoK1NjGb37tSdXS4DNfMI1wygot3z+D1TsNqTvobN4qSUSMkFc6A7tX120qqKhot7eZ/LjItc3Ttr54itagYy5vj47ClMBoXwyBWEWkyjQ74lURHzbWS8alrYMEtEj3RrErSyO5
+ 3wU2GkOM
+ AiDEbA+m+ZFzLng/BvyGSqpUoEQjD+icfYZ7Zhuba54VUkZFPl+e3UjopQd/3M9cXNit++eNoOTco7m6rxFCvMa5o5ESpfIri3YTa7f7kIJ3T7La2JwvC0K5uBfMP1HMlf8FIfnK754s636vsfHRO2s6ux1QOU+KvnUbtf4ZsTER3a1ie4dFDsebU1joYY5Kln35XS6eThoTkiOwTFaxbJt8Ra0iDwecgOjmkGCPR82zqu/s1G+49clJ2Stk+Bn5RCtpDikbleKv8sJjkkx5Wa0uFsqfckzhOD4nmaAuDUDgSkMToIaYExf0iWjGOd4S9wH1th7e4FRZRxZ9umG0pvmWxOjwLz/MJ8oTqjgzvDXWsq3uRGkxIvsZ/fSx4dAG+K9Kc8LG336xxVbcUopnYFAVqtl+Iwqn5olKcAye9zh0Ppkz+ZxsE6Pkia9nH8M9+XnyB9kY7QIA6IHWA3tkP5XyZ5srbyXg7lpVOJTfS7f5WekWGzyyylHawsgS3vtDACK41cGQsm4FlN0UUI1crVmAmxbxxa0J16RvTzGlYoZjqSgyHsC2/OAVmtMekirUID6DTiPrQD/JN/0/mU/H7q1Xx0jUPioNSU/Warwscg9PbAgIQYd6w65nmyZXtPzSSIe7hJ0xMq+sUyFDxgRdAJ3FoBEyNe8aER5n0N2IeEMrFpGcqOB+z8cejNA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -196,90 +90,249 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-29 at 21:06 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
-> Device-private page table entries are weird: they are non-present page
-> table entries, and the device can write to the memory without the CPU
-> noticing or the CPU page tables reflecting it.
+From: Brahmajit Das <bdas@suse.de>
 
-However the device itself could know.
+syzbot reported an assertion failure in wait_subpage_spinlock():
 
-> So there is no dirty bit on the PTE we could sync to the folio. And
-> usually, nobody cares about the dirty bit for these folios, as these
-> folios are not on the LRU. Device-coherent memory has the same problem:
-> it is mapped through present PTEs, but the device writes through its own
-> page tables and does not set the PTE dirty bit.
-> 
-> There is one problem, though: when we migrate such a clean folio back
-> to system RAM, the new folio will be clean, and will be mapped through
-> clean PTEs.
+  assertion failed: folio_test_private(folio) && folio_get_private(folio),
+  in fs/btrfs/inode.c:7616
+  kernel BUG at fs/btrfs/inode.c:7616!
+  Call Trace:
+   btrfs_invalidate_folio+0x26e/0xc50
+   extent_writepage fs/btrfs/extent_io.c:2058 [inline]
+   extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
+   btrfs_writepages+0x129f/0x28c0
+   do_writepages+0x338/0x560
+   filemap_fdatawrite_range+0x1ef/0x2f0
+   btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
+   btrfs_page_mkwrite+0x856/0x1a40
+   ...
+   __gup_longterm_locked+0x1032/0x15c0
+   ...
+   blkdev_direct_IO+0x121d/0x17b0
+   aio_read+0x33a/0x4d0
 
-Unless the driver marks it dirty before finalizing migration. So this could
-be part of the driver contract - it has to copy a dirty flag into the folio if
-the page might be dirty. Of course no driver I looked at actually does that, so
-until such a driver comes along I think this fix is fine.
+The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
+file, while the same file is being truncated.
 
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
+A dirty folio of a btrfs data inode is expected to have folio::private,
+but a folio can lose it while it stays in the page cache and is pinned
+by an in-flight O_DIRECT read, e.g.:
 
-> Consequently, reclaim can discard the data if the folio is lazyfree:
-> 
->  (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
->      and clean.
->  (2) We migrate the folio to device memory. The new (device) folio is
->      lazyfree and clean.
->  (3) The device writes to the folio.
->  (4) We migrate the folio back to system RAM. The new folio is still
->      lazyfree, and clean just like the PTE that now maps it.
->  (5) Reclaim discards the folio, and the data the device wrote is lost.
-> 
-> Similarly, after fork(), a child that shares such a clean folio can call
-> MADV_FREE, which does not check a clean folio for other mappings.
-> 
-> So let's fix it by simply marking folios dirty when migrating them out
-> of device memory.
-> 
-> This has low urgency, as it requires MADV_FREE on memory that is
-> migrated to device memory and written by the device.
-> 
-> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-> Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
-> Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
-> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/migrate_device.c | 14 +++++++++++---
->  1 file changed, 11 insertions(+), 3 deletions(-)
-> 
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index 4d1b2067b60aa..c6473f2e5388b 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -1293,10 +1293,18 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  			mapping = folio_mapping(folio);
->  
->  			r = folio_migrate_mapping(mapping, newfolio, folio, extra_cnt);
-> -			if (r)
-> +			if (r) {
->  				src_pfns[i+j] &= ~MIGRATE_PFN_MIGRATE;
-> -			else
-> -				folio_migrate_flags(newfolio, folio);
-> +				continue;
-> +			}
-> +			folio_migrate_flags(newfolio, folio);
-> +			/*
-> +			 * A device can write to device memory without setting
-> +			 * any dirty bit, so just consider folios that leave
-> +			 * device memory dirty.
-> +			 */
-> +			if (folio_is_zone_device(folio))
-> +				folio_mark_dirty(newfolio);
->  		}
->  next:
->  		i += nr;
-> 
-> -- 
-> 2.56.1
-> 
-> 
+  truncate_inode_partial_folio()
+    folio_invalidate(folio, offset, length)
+      btrfs_invalidate_folio()
+        btrfs_release_folio()          /* folio is clean */
+          __btrfs_release_folio()
+            clear_folio_extent_mapped()
+    folio_split_or_unmap()
+      folio_split()                    /* fails, the folio is pinned */
+
+or from any failed large folio split, as __folio_freeze_split_file()
+calls filemap_release_folio() before folio_ref_freeze().
+
+When the read completes, the folio is re-dirtied without notifying the
+fs:
+
+  bio_release_pages()
+    folio_mark_dirty()
+      btrfs_data_dirty_folio()
+        filemap_dirty_folio()
+
+If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
+touch any btrfs state, and the next writeback calls folio_invalidate()
+on a folio without private, triggering the above ASSERT() in the
+bs < folio size case.  If the folio straddles EOF,
+btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
+instead.
+
+Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
+if it is missing.  ->dirty_folio() may not block, so use GFP_NOWAIT.
+The new folio state has empty bitmaps while the folio, which was only
+released and not invalidated, may still be uptodate, so sync the
+uptodate bitmap with the folio flag.
+
+If the allocation fails, skip marking the blocks for fixup rather than
+dereferencing a NULL private, and attach the private in the beyond-EOF
+branch of extent_writepage(), which can sleep, before calling
+folio_invalidate().
+
+Note: syzbot has no reproducer for this issue.  The fix was only build
+tested, the race has not been reproduced locally.
+
+This patch was written with the help of an AI coding assistant (Claude),
+from the syzbot report, console log and review feedback.
+
+Reported-by: syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d6f123d4060990f0f3ff
+Fixes: 0680cbbf39ca ("btrfs: trigger cow fixup via dirty_folio()")
+Signed-off-by: Brahmajit Das <bdas@suse.de>
+
+---
+
+Notes:
+    v2:
+    - Re-attach the folio private in btrfs_data_dirty_folio() instead of
+      skipping folio_invalidate() for folios without private (Qu)
+    - Attach private only inside the beyond-EOF branch of extent_writepage(),
+      leaving the unexpected dirty folio check alone (Qu)
+    - Sync the uptodate bitmap of the new folio state with the folio flag
+    - Explain where the folio private is dropped in the changelog
+    - Cc GUP maintainers for the GUP part of the reasoning (Qu)
+    - v1: https://lore.kernel.org/linux-btrfs/20261130182637.468143-1-listout@listout.xyz/
+    
+    Open: if the GFP_NOWAIT allocation fails for a folio inside EOF, the
+    blocks are not marked for fixup and writeback hits the existing "marked
+    dirty without notifying the fs" error path.
+---
+
+ fs/btrfs/extent_io.c | 24 +++++++++++++++++++++---
+ fs/btrfs/extent_io.h |  1 +
+ fs/btrfs/inode.c     | 22 +++++++++++++++++++++-
+ fs/btrfs/subpage.c   |  5 +++--
+ fs/btrfs/subpage.h   |  3 ++-
+ 5 files changed, 48 insertions(+), 7 deletions(-)
+
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index b2739838c646..9d54dbd01591 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -923,11 +923,12 @@ static int attach_extent_buffer_folio(struct extent_buffer *eb,
+ 		folio_attach_private(folio, prealloc);
+ 	else
+ 		/* Do new allocation to attach subpage */
+-		ret = btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_METADATA);
++		ret = btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_METADATA,
++					       GFP_NOFS);
+ 	return ret;
+ }
+ 
+-int set_folio_extent_mapped(struct folio *folio)
++int set_folio_extent_mapped_gfp(struct folio *folio, gfp_t gfp)
+ {
+ 	struct btrfs_fs_info *fs_info;
+ 
+@@ -939,12 +940,18 @@ int set_folio_extent_mapped(struct folio *folio)
+ 	fs_info = folio_to_fs_info(folio);
+ 
+ 	if (btrfs_is_subpage(fs_info, folio))
+-		return btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_DATA);
++		return btrfs_attach_folio_state(fs_info, folio,
++						BTRFS_SUBPAGE_DATA, gfp);
+ 
+ 	folio_attach_private(folio, (void *)EXTENT_FOLIO_PRIVATE);
+ 	return 0;
+ }
+ 
++int set_folio_extent_mapped(struct folio *folio)
++{
++	return set_folio_extent_mapped_gfp(folio, GFP_NOFS);
++}
++
+ void clear_folio_extent_mapped(struct folio *folio)
+ {
+ 	struct btrfs_fs_info *fs_info;
+@@ -2046,6 +2053,17 @@ static int extent_writepage(struct folio *folio, struct btrfs_bio_ctrl *bio_ctrl
+ 	pg_offset = offset_in_folio(folio, i_size);
+ 	if (folio->index > end_index ||
+ 	   (folio->index == end_index && !pg_offset)) {
++		/*
++		 * btrfs_invalidate_folio() requires folio::private for the
++		 * bs < folio size case.  A folio can still get here without
++		 * it, if btrfs_data_dirty_folio() failed its GFP_NOWAIT
++		 * allocation.  We can sleep here, so attach it now.
++		 */
++		ret = set_folio_extent_mapped(folio);
++		if (unlikely(ret < 0)) {
++			folio_unlock(folio);
++			return ret;
++		}
+ 		folio_invalidate(folio, 0, folio_size(folio));
+ 		folio_unlock(folio);
+ 		return 0;
+diff --git a/fs/btrfs/extent_io.h b/fs/btrfs/extent_io.h
+index c55b37cb24b7..1da7606efaad 100644
+--- a/fs/btrfs/extent_io.h
++++ b/fs/btrfs/extent_io.h
+@@ -285,6 +285,7 @@ int btrfs_writepages(struct address_space *mapping, struct writeback_control *wb
+ int btree_writepages(struct address_space *mapping, struct writeback_control *wbc);
+ void btrfs_btree_wait_writeback_range(struct btrfs_fs_info *fs_info, u64 start, u64 end);
+ void btrfs_readahead(struct readahead_control *rac);
++int set_folio_extent_mapped_gfp(struct folio *folio, gfp_t gfp);
+ int set_folio_extent_mapped(struct folio *folio);
+ void clear_folio_extent_mapped(struct folio *folio);
+ 
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 95c9530554d0..f30f334a099e 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -10739,7 +10739,27 @@ static bool btrfs_data_dirty_folio(struct address_space *mapping,
+ 				    round_up(i_size_read(&inode->vfs_inode),
+ 					     fs_info->sectorsize));
+ 
+-	if (range_end > page_start)
++	/*
++	 * The folio may have lost its private while it stayed in the page
++	 * cache, e.g. btrfs_release_folio() from a partial invalidation or
++	 * from a failed large folio split, while it was pinned by GUP.  When
++	 * the pin is released, the folio is dirtied through here, so
++	 * re-attach the private, as every dirty folio is expected to have it.
++	 *
++	 * We may not block here, thus GFP_NOWAIT.  If that fails, writeback
++	 * attaches it later for folios beyond EOF.
++	 *
++	 * The new folio state has empty bitmaps.  The folio has not been
++	 * invalidated, only released, thus can still be uptodate, so sync
++	 * the uptodate bitmap with the folio flag.
++	 */
++	if (unlikely(!folio_test_private(folio)) &&
++	    set_folio_extent_mapped_gfp(folio, GFP_NOWAIT | __GFP_NOWARN) == 0 &&
++	    folio_test_uptodate(folio))
++		btrfs_folio_set_uptodate(fs_info, folio, page_start,
++					 folio_size(folio));
++
++	if (range_end > page_start && folio_test_private(folio))
+ 		btrfs_folio_set_fixup_dirty(fs_info, folio, page_start,
+ 					    range_end - page_start);
+ 	return filemap_dirty_folio(mapping, folio);
+diff --git a/fs/btrfs/subpage.c b/fs/btrfs/subpage.c
+index ebf18efe1ea3..c779bf4771b9 100644
+--- a/fs/btrfs/subpage.c
++++ b/fs/btrfs/subpage.c
+@@ -36,7 +36,8 @@
+  */
+ 
+ int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
+-			     struct folio *folio, enum btrfs_folio_type type)
++			     struct folio *folio, enum btrfs_folio_type type,
++			     gfp_t gfp)
+ {
+ 	struct btrfs_folio_state *bfs;
+ 
+@@ -59,7 +60,7 @@ int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
+ 	if (type == BTRFS_SUBPAGE_DATA && !btrfs_is_subpage(fs_info, folio))
+ 		return 0;
+ 
+-	bfs = btrfs_alloc_folio_state(fs_info, folio_size(folio), type, GFP_NOFS);
++	bfs = btrfs_alloc_folio_state(fs_info, folio_size(folio), type, gfp);
+ 	if (IS_ERR(bfs))
+ 		return PTR_ERR(bfs);
+ 
+diff --git a/fs/btrfs/subpage.h b/fs/btrfs/subpage.h
+index 9b106a73d682..83e758af4e4e 100644
+--- a/fs/btrfs/subpage.h
++++ b/fs/btrfs/subpage.h
+@@ -104,7 +104,8 @@ static inline bool btrfs_is_subpage(const struct btrfs_fs_info *fs_info,
+ }
+ 
+ int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
+-			     struct folio *folio, enum btrfs_folio_type type);
++			     struct folio *folio, enum btrfs_folio_type type,
++			     gfp_t gfp);
+ void btrfs_detach_folio_state(const struct btrfs_fs_info *fs_info, struct folio *folio,
+ 			      enum btrfs_folio_type type);
+ 
+-- 
+2.56.1
+
 
