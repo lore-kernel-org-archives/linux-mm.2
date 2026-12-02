@@ -1,92 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D93D606A336
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28AAC606A337
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LC6ejgcV
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SzhBPZWO
 Received: by kanga.kvack.org (Postfix)
-	id 797D36B05B4; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
+	id 1CAF86B0620; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 76EF96B05BA; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
+	id 1A2B06B0621; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 65D996B0601; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
+	id 0B8B76B0622; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 30F076B05B4
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id AB1131C1F11
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:37 +0000 (UTC)
-X-FDA: 85497487194.21.4B91F4A
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by imf05.hostedemail.com (Postfix) with ESMTP id E4D2C100004
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:35 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LC6ejgcV;
+	by kanga.kvack.org (Postfix) with ESMTP id CB3DE6B0620
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:44 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 556271C218B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:44 +0000 (UTC)
+X-FDA: 85497487488.28.BFD6F2F
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 8BD9F40006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:42 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=SzhBPZWO;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf05.hostedemail.com: domain of 35oQPawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com designates 209.85.215.200 as permitted sender) smtp.mailfrom=35oQPawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com
+	spf=pass (imf07.hostedemail.com: domain of 37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796179176;
-	b=PO+gMPS9gL50CpuhC7Ez2JIfcebFslHVX3WOTWO/RJA3shw1D53L2DTuhUnhR1Fz1mXwhb
-	CeHPzDMmjY1C3kCn/r6a6bL/F3ikregKw32oFNVojySzfXYoVVcE7VUzC210sMZhZf0evs
-	uYcDt1aXCdOPFceCjdZ4Ipsk22s4S3E=
+	t=1796179182;
+	b=k/+wh3AHgYOMQL+0Mpfxq1bqrL4Q9quVFXcS6rj1NLKmBVmdXiJvQIFtKQ4HooA5fVWZz7
+	yOj33rFl/O68DeRhYJ3jkyytenWmxzh3KnM4zZcQfHfXw0/dzgy6o59yVB+WjnKDnJcDcz
+	mCWbjX/tg53KNyBYSzLfwSLdKjVa++E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796179176;
+	s=arc-20220608; t=1796179182;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3uXIVrX8BEny3n8isWbyFCZpXQoSk0AEcS3T7yrtU/0=;
-	b=GZuxBk/mTCgsxpJmPk+6gRinCjXOCobyqWFATIrCc16craWiVLzep3ShoSZfOLZ/U/0UYd
-	C6xcf8hrfnOrl9I1iXrN9esusL00sphaxd+M75lm8eXjTnXZfkKPh1p2vdPOhQGAeJVfjC
-	t+pDrmhpjDszEiXC8xQixw5YoHOQTJI=
+	bh=a+7inMn7vYrz09vu/nTsgINnd+XMgL31rmcpqUu51d8=;
+	b=ofTGmlcAVn57dpvjgTR5DB5TEZy5lVzsS2doeGX8uRewhZz7lSspMoF2u6IZ02HxKYvifK
+	N95fu01jD52+ef4l6dXNq7NFBAvEUgmoSQiz91QlUSvZFkfsnWTdruicOfN99EsMN40XwM
+	0CBlBvq6m2144VmX35AFJje5FQ9wHA8=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LC6ejgcV;
+	imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=SzhBPZWO;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf05.hostedemail.com: domain of 35oQPawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com designates 209.85.215.200 as permitted sender) smtp.mailfrom=35oQPawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdebc913d7cso4125429a12.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:35 -0800 (PST)
+	spf=pass (imf07.hostedemail.com: domain of 37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17b9759d2so1442965ad.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179175; x=1796783975; darn=kvack.org;
+        d=google.com; s=20260707; t=1796179181; x=1796783981; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3uXIVrX8BEny3n8isWbyFCZpXQoSk0AEcS3T7yrtU/0=;
-        b=LC6ejgcVvKo/s1NB7uNNrfwcwiK/Mi433RjZ/tWTwfX1W4hFIymIbl9O4irHGkVw83
-         OHSQMkSMGpWzYzvSt9/spVqVayB9o8OWbGGySN9mcwo9w+ePFB5DVCHB9R1d13aftR2i
-         xkOh04dQEVUMntnO0uWKswO9FEOenSMeZXq0p3chY7o9XSKak4NEuYJULCYQwQY23KtU
-         8RWV2/yumWQefcEKs4G9lp5U5NKA6IRl0tbUnBBa1sFvFpU0cIWsHOdlodWQGe5qG2iu
-         7RXtS5BsvjnZSL2bQ6CEX+sMCYqLZ/fwFnpxNyP06disp1W1+59es6Czp8zHcmEcDZ5u
-         CUJA==
+        bh=a+7inMn7vYrz09vu/nTsgINnd+XMgL31rmcpqUu51d8=;
+        b=SzhBPZWO6Y/V8r8QrAz0MyJPglz3xRe824FogvO0jtcapSroMFbrHqg8Lll56zmDqB
+         wCI4Z/VkeMkOS8GA1TxhbvG0R46jxTH8CvukPhhoCJ6SOzldrkJEEHKU/9ZShMTMeqLY
+         zWXWfcuG+7BzoMOrf+nQV07cQHBFtJtP19tDq/ydru3Tw7RzjJKmLJ50O6KDmqdHlHFU
+         1OdgYRfwG6OxRw0eWkaM13Rppr9ASKQETjBVH4lHuB3QONa78hCVNJkE/W6xk5M6IWwP
+         1slpCLEHNo8VRAkV0UduzKyRkTl0IdtuwkyPo+aZETrt0Ku55/BhLVAUhUtFo191MXoA
+         IqnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179175; x=1796783975;
+        d=1e100.net; s=20260707; t=1796179181; x=1796783981;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3uXIVrX8BEny3n8isWbyFCZpXQoSk0AEcS3T7yrtU/0=;
-        b=QxYMIuicBZD6Z8UH7wHNKpiUVgXZpuEvEFucaotxzT6NTrDditFIJ0c4O83mengkBf
-         yWZi/DfLLDS9d1JWs0axWzusegVFo58FloWspmI+wtQ05pBZzXnR69ENJn/KkO654xsm
-         y4iOx+4usb0LMy0jkjJwMkbCm2wtu0ffS0uihpBly72ejLwO8VpzH1g3BABZezvmPmLF
-         T26Uyxawx6y8rn6TFwjDTQQtCz+lxhWkhYmvbI0fOUPulykNCrFrlmNrAVG6PHFTRlI6
-         cZXzQcpjuB/ihaTicu5qnnRuy2rjWCqjEKLgToBGeF2NF9iePeXUU7TiovU8fMkTyFV7
-         tPAA==
-X-Forwarded-Encrypted: i=1; AL+hErGUW9QQK5Trg5e/sd4QqqpfyJtcSY4YwjMoQESKQLaPtRC84q5cm5DQVCAEIDhZyU+AaLqBFdwyXg==@kvack.org
-X-Gm-Message-State: APuU4Z8ArAn7MGwGGmwWCcTFogwMUQR0ZGFBLHhIXtYvvsuP/RMmkzXx
-	81mOrfw5FojqMorNqmsk5kSbqR+VGBmJIgy/BTsWOc2NtZgV7accQCFkNm4RcowYmVrkkEePfuP
-	za3IwkGuG4XKDog12z3Ee0A==
-X-Received: from pfgs41.prod.google.com ([2002:a05:6a00:17a9:b0:888:e7c7:5580])
+        bh=a+7inMn7vYrz09vu/nTsgINnd+XMgL31rmcpqUu51d8=;
+        b=0GRaDMZbk/0NAAEUpR2Z/Ajl5dEbanMtAY1Je2yOOpfH7Hz2i/Xe7X1eeulrbP3j1g
+         SCylClegixPGt2g/fm2hYQTIyhZRFR6gNbi3XXVM4oQRIeMBFHTprXnPobZL6yCrI1Ud
+         zQaRCJ8Rp5Cnx0wfAtqD7+Cc6f1OUpvlZLSU4nKJUOoPNacFRPhXDOQTZsviIW4mSGdH
+         MJfgqDSwhwb4BIiJnBULQpkFkgoPVoFAtZgUmFuF9mcsSsS5GTjgXGohoXWNDj+YfUvt
+         3G8B6nGfWC5FC5VL3zAqxUq1JcZe8TDhOg9eiSN8ficM/CJ1tXTAor4O+X+CACUR2zu+
+         M4cw==
+X-Forwarded-Encrypted: i=1; AL+hErF56X+3gBsqNus06LNM1vgnPuy+Piuf0vz7Bi79uD2itVDWL29mSY4YxzSBAfp53M8EOviWyr95ig==@kvack.org
+X-Gm-Message-State: APuU4Z8Xfi+K6fTUKwyaF6wfB7LzW4fYk+OabNvTB4vWZsUi4vXBHqyD
+	dSgTywb2zcbnLQW9ZIzfY4ANn2yIE2PnIsEUksYS8CEiItuEPl3X48bpdPDt9ti0QcvT6+XQL+V
+	fzbyFiHC/AxaU54kDTsDnCA==
+X-Received: from plbkb11.prod.google.com ([2002:a17:903:338b:b0:2ef:d980:1df7])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:32a0:b0:3e2:90da:9594 with SMTP id adf61e73a8af0-4014a37929emr39892245637.9.1796179174354;
- Tue, 01 Dec 2026 18:39:34 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:13 +0000
+ 2002:a17:902:f708:b0:2e9:5772:9ab2 with SMTP id d9443c01a7336-2f03f24bf61mr385032495ad.41.1796179181112;
+ Tue, 01 Dec 2026 18:39:41 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:18 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-7-jthoughton@google.com>
-Subject: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing helpers
+Message-ID: <20261202023920.595207-12-jthoughton@google.com>
+Subject: [PATCH v2 11/12] uaccess: Refuse and warn on masked user accesses
+ without an mm
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -113,19 +114,19 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: giyzskibwjxg4x1zci4qyzkugtnn6bkt
-X-Rspamd-Server: rspam03
+X-Stat-Signature: akc6x8cnujbyci7gj5a7mwpg413kwbth
 X-Rspam-User:
+X-Rspamd-Queue-Id: 8BD9F40006
+X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E4D2C100004
-X-HE-Tag: 1796179175-83074
-X-HE-Meta: U2FsdGVkX18HsK96r0CTu7v1aCWz9iox/CKU6IEjxlxEuDaUzaQjWDDSaSv2NY5CcFKng1rS3VBzYHjUbcQVrd0tkBiBffP7J781tUtw6ac3jfLigIxXQp2s134POk/2ReyObI/r7MplL206IzKntp6aSMERABoCb3cCGbV8ekG+1k5S5ds7jpSuk4hoLUcpG3oN+v6Zu+6d8LoSIHHxhLBWs27uiPKIpWDeL8z+fmfQCj1zc4/u4OXt+TojLbwbaenwL57VuQfGhaKaw3Sh7LeOFJx6lKQLuI2QDapm9GEc+sdyrbaiAyZyPoIU3b2/TVaGuLnKDgzvfDA+chpclKSfEqc3xIsFSezgBJhkg+5adzU9qFKSe0bdX8Tw+Fz/Mr9DEYA4W3Jk1CXCKOSQ29NL/A6X5ttjpZ6/L6LeerCl27SWtvkvCraD7ZvTby04MpSMDepBnbecn4IlRpeh/bjWLAt3BX9qx5K8Gw7moGZoVjQVYuFTwKttCx5Q3EqyJZRYRHE1vq6QrSJ2eCjKOz4LFU/ZqMQ9EloXvomjAbU8pSiDe/l15vEGlh3ZXcDP0gvMD4FFsgi/29N6DXXrn1+GaRhx9++fM1QV5kUT0oyN7KPBGiIJ/LbceCoGwfMGjwUpBCo5uwV+9AqHbGsWZ16xVb9gboanancO8eTvHX1uNUF789JFjSUiEL7mIllrXqRowdff3jwH2RjYU38o77XeDY1BrLaJUbyA6RpwxSrx58nheqjDknXGiXhrt8z64ZX2ebiCPo49/u+cGRqFLObXEDMMY9QP5Y5n/LOzecy0gQKB4nI+LL9FTZQQXjglvVl0QFFYvK/vlM0qtxU7jJrFNzsIVDTAODvvAb9PbRX6xhC2p+pvDqVM18IcRFVAEj4HyVluZ2NsFzYy+VngREwF6XzEOqWUimqoR4glIegG/2OXm/+TnpwED8ZW02buWlmKfMF67lx42Rqez4C
- U0ceMeD/
- pVgbokf8YCOIDIKccqLX1p0DOwxjfGRExA0YAJaSrHP92bLvCdM3b6zmvTVBm03tGPCkmhMDfdQ7gaU9wOqYzwMtoGKn5/IfCU6XQunCD8QZmAbPZB9FObE5GgglsfoVoVSjXW18le2+XNZUcCg3hEt4Lcoa/EQG1mmp3fQJjo8jmDA3UUFWAS0c8F6Ipk0blTy79OPxQtbPdrTNyhQVbAvxanu6A42JPcqJAS9YT7ASRyb9d4eCtqLXr3B2Swup616VsqTOEbed5sqH/NYLDWx63Njti54EBLyjR0pm1y1cziZKdbGMAjFkjYNBqwn7zmz3FZlWz68i2Klz+1PQvCA/xTei5gl6qmuPjeeiz5bpF94tszFhHVH9apHwRn0mWnPg+HZStCYhP+x8Wvw2LjZSnJByJW3ZEAiGuOhGGNfBfCvbhCUCagVp86CshnLmqk2tfwMxRYEU/PdC2bGdFGO64s2futpJQehUWAeYddwczSnIoS4veC3OJ+l3c+6l32yKavpC1JVyMEVmo1xXQ9d4v7lGaaTdnM1QFv6m0y+AdfP/26bAHI9t5N+SIubLI7Q0BYuWHfW4EJ1nPCETqxdyi63pZ6KfmKSL2ZDbpuWmUCznxEHmWX2YiRH1BCe501SdUASc9xTDzGNJK6TlaFfROEJQv+HXwbFjBnplgJCgANAaxgHrW28Xga27rL0h1UPC6NwZVllCAdPdBsD+Q6X2jXt8J+DxkLoV6YFachFfCsWHbuFwa295//8DgHT1OwR809cwU/FQLRcBGzo+1/p3qk6kTCHD1FN8KieZbvOtV1WU=
+X-HE-Tag: 1796179182-189123
+X-HE-Meta: U2FsdGVkX1+aA6A1bLEqfH8ttzL/SAUt+sDn4tZq4d5MnUuDTWjErb+o3oYh2dt1OK3p0q53hhX0IPgJM1oOsBJKCpwEnIBVnp2gxdBHs4MXia6Z21UQnaRLxCCdAsXo99MSfxzERxs0PP6pXPVjB7rHnCcJyQbH54u9tIPOlLZcJPX4WXhkPZd1oiCB5qTkPwaDP97F0TXnitK3+vbslv7pDWu1F55xUPc90QG2FNsHwGjvwpLAQ37fmeTdHD9Azy+lwZo0xJm4I/MZL0byRIABw8MPb2W1afI7CE43yoNy0OwzPWxSZ2dKYrm87jVJ6JdfSTj5DrpGh5zuasSN6iUKGO4CX52Pa3m16fUdKmcBe95PO98xUjO7C3M6LiltlpCjEft8ngiefDpSLNioxYqUrvthKyX60UAyt0F/6v6M1/Zg3tqvZ4BfOxUtRsrpQdV5p9roZHBzZG0At/zgxMRmFfL9M+JyEz18x7eL3DD+5iTvvLcaO9/H9jPqY7s3BGELNjvu5lBIwnJ8pm2Wt7Hi3I+mPOtQMFfgDF8fCUgQanl+91skFEFuBdVZfMi2sJHqr0deADO49l6otT1+6UAb+xNL/iByHlFx1pE7AkHUffkDyRLsjWMaD59Pii7uV5gi0PX3IKgab4L8FqVrcGVLRhWyejEJ5qrsQOKX2S85lzPG9FRMzFCit5l1VPVzbzC2dx/6U0kmMehnggV3cMF62TlKNe9YopBgHasUf+FRAZzhQm8p5mcTtMUFlRgU/7qbaIi8m/RLdYjbwbfU58wzNgaLBWzhA8fRFaX6b06OaQM3RF0VsYebetQ7d5e/5KfDmPuarTtBS0BHJACeOWBpieKLSosUDZKTYl+ItBupjutJxI3cAU/GZDP4qeeUwcy8s6uYzotBAaTNPsJjZ41hJvesC2Lcef6m9qM6pYCnGAjcXkFnjCPYk65qtBLKOcZ6XKq9ZOlEvBXNDLc
+ QtGEiWXH
+ +7rbfFq4uPgcW2yjRKcrp1IVCnG+k/3ZjRlJRlciRTmIp4UbLD3PX8AU9zo04LMVHdqIN/fR1sffNgdieSiuK0On4vS26FKpmi8XGudxZl5FSmDwEapKGkGDfXCotAi6HAKy33CPjAd2uCAA/Lx9dnapYLIWj4/WZQraUUeggQDtm4ANxDQpTQAofDQDbr+Yo7Bah4BWav/pBtdw8r7coi8/jXppqg1Tn5g9Lw9vPS2O1oVISa/hBp2h3l6qBFH9lo8rt1N38i0NX8DAnAHEyTbITH5bgUoVjhUuqGOlHMg9L9bdpB8fFIlIdYBdNEJQWIvIzWAnIzxNsZSUp3Lk18+glqc/i00xBqYWIHi1mb3fJpxH4fp1iQFlhSmDqoAU8m3yXY6hSu4EEJs4RtaJv4jwExwYLyQbpfTyQc+BQIsB52vH1EVFLrGPkVzyQz96MhNiw3gthyAcnQaM6hZAkF5EWZ0P6+8iXeKJIpoOsZx/MiDpis+5zgvlwT3kDVUiXsukeGx0E3Rtke4Q+g/ZB+Ns4LoBm0YEVKf65si4zSLEs45mgf7s/fGaHmppV/gP43lfrBn3AqDa9327RLuGqVGIzwHf31jFNwd5uWxGqqDJucfTXqGYmsShpscgYJUuxFkc0bKp1F/pxNFbiqRhbeixOBrcacDNWEOegHPIchrc4QP2oFP6PH9g7YFfFHQD0XzFJx1l4saysFGgQXSJn9hRUy5ez2l7jn/j7KZdha5lSOTahnKlvUychlthD+g6Syi96VyjmHVeD5gnN1QEuWrmyg3sWn2qTmner81AeE/7qXkU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,158 +135,188 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-BPF tracing programs run in whatever context the function, tracepoint
-or event they are attached to happens to run in, including kernel
-threads and tasks that have already gone through exit_mm(). There is no
-user memory to access there, so the helpers that access the current
-task's user memory without faulting should simply fail:
-bpf_probe_read_user{,_str}(), bpf_probe_write_user(),
-bpf_probe_read_user{,_str}_dynptr(), and the user string arguments
-("%s" or "%pus") of the bpf_bprintf_prepare() users, e.g.
-bpf_trace_printk() and bpf_snprintf().
+With masked user access (x86-64 and powerpc), mask_user_address() and
+masked_user_*_access_begin() take the place of access_ok(), so the
+NULL current->mm check that the previous patch added to access_ok()
+doesn't cover these paths.
 
-They currently call the user nofault helpers regardless. Without an mm,
-those don't reliably fail: the user half of the address space belongs
-to whatever mm happens to be lazily loaded, if any, so the program may
-read another task's memory. (On x86, copy_from_user_nofault() already
-refuses this, as nmi_uaccess_okay() returns false when current->mm is
-not the loaded mm, but strncpy_from_user_nofault() doesn't.)
+Check for a NULL current->mm explicitly in their callers, and fail
+without attempting the access if there is none:
 
-Check for a NULL current->mm in these helpers, and fail as if the access
-had faulted. bpf_probe_write_user() already refuses to run in kernel
-threads and exiting tasks; also refuse it without an mm, which covers
-PID 1 and usermode helpers before they exec, as these don't have
-PF_KTHREAD set.
+ - _inline_copy_from_user(), i.e. copy_from_user().
+ - The generic copy_from_user_inatomic_nontemporal().
+ - copy_from_user_iter(), used by the user-backed iov_iters.
+ - strncpy_from_user() and strnlen_user().
+ - __scoped_user_access_begin(), i.e. scoped_user_*_access() and
+   get_user_inline()/put_user_inline().
+ - x86's copy_from_user_inatomic_nontemporal() and
+   copy_user_flushcache().
+ - powerpc's futex operations and copy_from_user_flushcache().
 
-A NULL mm here isn't a kernel bug, as the program doesn't choose the
-context it runs in, so this also keeps these helpers from triggering the
-warning that a later patch in this series adds to the uaccess helpers.
+These are all the callers of the masking helpers. In the generic
+paths, the check is only needed when masking is used, as the other
+branch calls access_ok().
 
-These helpers have read user memory without checking for an mm since
-they were added: bpf_probe_read_user{,_str}() in
-commit 6ae08ae3dea2 ("bpf: Add probe_read_{user, kernel} and
-probe_read_{user, kernel}_str helpers"), the user string arguments of
-bpf_trace_printk() (since moved to bpf_bprintf_prepare()) in
-commit b2a5212fb634 ("bpf: Restrict bpf_trace_printk()'s %s usage and
-add %pks, %pus specifier"), and the user dynptr kfuncs in
-commit a498ee7576de ("bpf: Implement dynptr copy kfuncs").
-bpf_probe_write_user() only became reachable without an mm with
-commit 753550eb0ce1 ("fork: Explicitly set PF_KTHREAD"), which stopped
-init and usermode helpers from inheriting PF_KTHREAD.
-
-Fixes: 6ae08ae3dea2 ("bpf: Add probe_read_{user, kernel} and probe_read_{user, kernel}_str helpers")
-Fixes: b2a5212fb634 ("bpf: Restrict bpf_trace_printk()'s %s usage and add %pks, %pus specifier")
-Fixes: 753550eb0ce1 ("fork: Explicitly set PF_KTHREAD")
-Fixes: a498ee7576de ("bpf: Implement dynptr copy kfuncs")
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- kernel/bpf/helpers.c     | 17 +++++++++++++++--
- kernel/trace/bpf_trace.c | 24 +++++++++++++++++++++---
- 2 files changed, 36 insertions(+), 5 deletions(-)
+ arch/powerpc/include/asm/futex.h  |  4 ++++
+ arch/powerpc/lib/pmem.c           |  2 ++
+ arch/x86/include/asm/uaccess_64.h |  2 ++
+ arch/x86/lib/usercopy_64.c        |  2 ++
+ include/linux/uaccess.h           | 16 ++++++++++++----
+ lib/iov_iter.c                    |  3 +++
+ lib/strncpy_from_user.c           |  3 +++
+ lib/strnlen_user.c                |  3 +++
+ 8 files changed, 31 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 35f59fe203d8..64973cb04736 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -784,6 +784,19 @@ const struct bpf_func_proto bpf_this_cpu_ptr_proto = {
- 	.arg1_type	= ARG_PTR_TO_PERCPU_BTF_ID,
- };
+diff --git a/arch/powerpc/include/asm/futex.h b/arch/powerpc/include/asm/futex.h
+index 8cf3b2e97e17..412e74006328 100644
+--- a/arch/powerpc/include/asm/futex.h
++++ b/arch/powerpc/include/asm/futex.h
+@@ -33,6 +33,8 @@ static inline int arch_futex_atomic_op_inuser(int op, int oparg, int *oval,
+ {
+ 	int oldval = 0, ret;
  
-+static int bpf_trace_copy_user_string(char *buf, void __user *user_ptr,
-+				      size_t bufsz)
-+{
-+	/*
-+	 * BPF programs may run in any context, including kernel threads and
-+	 * exiting tasks, which have no user memory to read. That's not a
-+	 * kernel bug, so fail before the user copy helpers warn about it.
-+	 */
-+	if (unlikely(!current->mm))
++	if (uaccess_without_mm())
 +		return -EFAULT;
-+	return strncpy_from_user_nofault(buf, user_ptr, bufsz);
-+}
-+
- static int bpf_trace_copy_string(char *buf, void *unsafe_ptr, char fmt_ptype,
- 		size_t bufsz)
- {
-@@ -795,13 +808,13 @@ static int bpf_trace_copy_string(char *buf, void *unsafe_ptr, char fmt_ptype,
- 	case 's':
- #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
- 		if ((unsigned long)unsafe_ptr < TASK_SIZE)
--			return strncpy_from_user_nofault(buf, user_ptr, bufsz);
-+			return bpf_trace_copy_user_string(buf, user_ptr, bufsz);
- 		fallthrough;
- #endif
- 	case 'k':
- 		return strncpy_from_kernel_nofault(buf, unsafe_ptr, bufsz);
- 	case 'u':
--		return strncpy_from_user_nofault(buf, user_ptr, bufsz);
-+		return bpf_trace_copy_user_string(buf, user_ptr, bufsz);
- 	}
+ 	uaddr = masked_user_access_begin(uaddr);
  
- 	return -EINVAL;
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 0279169a37af..f073d3c7e016 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -204,7 +204,15 @@ bpf_probe_read_user_common(void *dst, u32 size, const void __user *unsafe_ptr)
- {
- 	int ret;
+ 	switch (op) {
+@@ -68,6 +70,8 @@ futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
+ 	int ret = 0;
+ 	u32 prev;
  
--	ret = copy_from_user_nofault(dst, unsafe_ptr, size);
-+	/*
-+	 * Tracing programs may run in any context, including kernel threads
-+	 * and exiting tasks, which have no user memory to read. That's not a
-+	 * kernel bug, so fail before the user copy helpers warn about it.
-+	 */
-+	if (unlikely(!current->mm))
-+		ret = -EFAULT;
-+	else
-+		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
- 	if (unlikely(ret < 0))
- 		memset(dst, 0, size);
- 	return ret;
-@@ -241,7 +249,11 @@ bpf_probe_read_user_str_common(void *dst, u32 size,
- 	 * and keys a hash map with it, then semantically identical strings can
- 	 * occupy multiple entries in the map.
- 	 */
--	ret = strncpy_from_user_nofault(dst, unsafe_ptr, size);
-+	/* No user memory without an mm, see bpf_probe_read_user_common(). */
-+	if (unlikely(!current->mm))
-+		ret = -EFAULT;
-+	else
-+		ret = strncpy_from_user_nofault(dst, unsafe_ptr, size);
- 	if (unlikely(ret < 0))
- 		memset(dst, 0, size);
- 	return ret;
-@@ -368,7 +380,7 @@ BPF_CALL_3(bpf_probe_write_user, void __user *, unsafe_ptr, const void *, src,
- 	 * required to prevent the use of temporary mm.
- 	 */
- 
--	if (unlikely(in_interrupt() ||
-+	if (unlikely(in_interrupt() || !current->mm ||
- 		     current->flags & (PF_KTHREAD | PF_EXITING)))
- 		return -EPERM;
- 	if (unlikely(!nmi_uaccess_okay()))
-@@ -3585,6 +3597,9 @@ static __always_inline int __bpf_dynptr_copy(const struct bpf_dynptr *dptr, u64
- static __always_inline int copy_user_data_nofault(void *dst, const void *unsafe_src,
- 						  u32 size, struct task_struct *tsk)
- {
-+	/* No user memory without an mm, see bpf_probe_read_user_common(). */
-+	if (unlikely(!current->mm))
++	if (uaccess_without_mm())
 +		return -EFAULT;
- 	return copy_from_user_nofault(dst, (const void __user *)unsafe_src, size);
+ 	uaddr = masked_user_access_begin(uaddr);
+ 
+         __asm__ __volatile__ (
+diff --git a/arch/powerpc/lib/pmem.c b/arch/powerpc/lib/pmem.c
+index 0f0f2d851ac6..9a20f12629c0 100644
+--- a/arch/powerpc/lib/pmem.c
++++ b/arch/powerpc/lib/pmem.c
+@@ -71,6 +71,8 @@ size_t copy_from_user_flushcache(void *dest, const void __user *src,
+ {
+ 	unsigned long not_copied, start = (unsigned long) dest;
+ 
++	if (uaccess_without_mm())
++		return size;
+ 	src = mask_user_address(src);
+ 	not_copied = __copy_from_user(dest, src, size);
+ 	clean_pmem_range(start, start + size);
+diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
+index 5ef55e67f112..9be404c080a5 100644
+--- a/arch/x86/include/asm/uaccess_64.h
++++ b/arch/x86/include/asm/uaccess_64.h
+@@ -158,6 +158,8 @@ copy_from_user_inatomic_nontemporal(void *dst, const void __user *src,
+ {
+ 	long ret;
+ 	kasan_check_write(dst, size);
++	if (uaccess_without_mm())
++		return size;
+ 	src = mask_user_address(src);
+ 	stac();
+ 	ret = copy_to_nontemporal(dst, (__force const void *)src, size);
+diff --git a/arch/x86/lib/usercopy_64.c b/arch/x86/lib/usercopy_64.c
+index c47d8cd0e243..df845d00d774 100644
+--- a/arch/x86/lib/usercopy_64.c
++++ b/arch/x86/lib/usercopy_64.c
+@@ -48,6 +48,8 @@ size_t copy_user_flushcache(void *dst, const void __user *src, size_t size)
+ 	unsigned long flushed, dest = (unsigned long) dst;
+ 	unsigned long rc;
+ 
++	if (uaccess_without_mm())
++		return size;
+ 	src = masked_user_access_begin(src);
+ 	rc = copy_to_nontemporal(dst, (__force const void *)src, size);
+ 	user_access_end();
+diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+index 6801afaabbc7..ff7132cdda65 100644
+--- a/include/linux/uaccess.h
++++ b/include/linux/uaccess.h
+@@ -170,9 +170,12 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
+ 	might_fault();
+ 	if (should_fail_usercopy())
+ 		goto fail;
+-	if (can_do_masked_user_access())
++	if (can_do_masked_user_access()) {
++		/* Masking doesn't go through access_ok(), so check here. */
++		if (uaccess_without_mm())
++			goto fail;
+ 		from = mask_user_address(from);
+-	else {
++	} else {
+ 		if (!access_ok(from, n))
+ 			goto fail;
+ 		/*
+@@ -331,11 +334,14 @@ static inline __must_check unsigned long
+ copy_from_user_inatomic_nontemporal(void *to, const void __user *from,
+ 				  unsigned long n)
+ {
+-	if (can_do_masked_user_access())
++	if (can_do_masked_user_access()) {
++		if (uaccess_without_mm())
++			return n;
+ 		from = mask_user_address(from);
+-	else
++	} else {
+ 		if (!access_ok(from, n))
+ 			return n;
++	}
+ 	return __copy_from_user_inatomic(to, from, n);
  }
  
-@@ -3617,6 +3632,9 @@ static __always_inline int copy_kernel_data_nofault(void *dst, const void *unsaf
- static __always_inline int copy_user_str_nofault(void *dst, const void *unsafe_src,
- 						 u32 size, struct task_struct *tsk)
- {
-+	/* No user memory without an mm, see bpf_probe_read_user_common(). */
-+	if (unlikely(!current->mm))
-+		return -EFAULT;
- 	return strncpy_from_user_nofault(dst, (const void __user *)unsafe_src, size);
- }
+@@ -751,6 +757,8 @@ static __always_inline void __scoped_user_rw_access_end(const void *p)
+ 	typeof(uptr) __retptr;						\
+ 									\
+ 	if (can_do_masked_user_access()) {				\
++		if (uaccess_without_mm())				\
++			goto elbl;					\
+ 		__retptr = masked_user_##mode##_access_begin(uptr);	\
+ 	} else {							\
+ 		__retptr = uptr;					\
+diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+index af005ef5cb82..0bce317e2961 100644
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -50,6 +50,9 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
+ 	if (should_fail_usercopy())
+ 		return len;
+ 	if (can_do_masked_user_access()) {
++		/* Masking doesn't go through access_ok(), so check here. */
++		if (uaccess_without_mm())
++			return res;
+ 		iter_from = mask_user_address(iter_from);
+ 	} else {
+ 		if (!access_ok(iter_from, len))
+diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
+index 5bb752ff7c61..ee8cbd21b3f5 100644
+--- a/lib/strncpy_from_user.c
++++ b/lib/strncpy_from_user.c
+@@ -126,6 +126,9 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
+ 	if (can_do_masked_user_access()) {
+ 		long retval;
  
++		/* Masking doesn't go through access_ok(), so check here. */
++		if (uaccess_without_mm())
++			return -EFAULT;
+ 		src = masked_user_read_access_begin(src);
+ 		retval = do_strncpy_from_user(dst, src, count, count);
+ 		user_read_access_end();
+diff --git a/lib/strnlen_user.c b/lib/strnlen_user.c
+index 4a6574b67f82..7eebac5a4134 100644
+--- a/lib/strnlen_user.c
++++ b/lib/strnlen_user.c
+@@ -99,6 +99,9 @@ long strnlen_user(const char __user *str, long count)
+ 	if (can_do_masked_user_access()) {
+ 		long retval;
+ 
++		/* Masking doesn't go through access_ok(), so check here. */
++		if (uaccess_without_mm())
++			return 0;
+ 		str = masked_user_read_access_begin(str);
+ 		retval = do_strnlen_user(str, count, count);
+ 		user_read_access_end();
 -- 
 2.56.1.911.g883d8bcb20-goog
 
