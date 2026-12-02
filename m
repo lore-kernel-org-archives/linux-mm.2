@@ -1,99 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99187606A686
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:04:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4325F606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AREfQEVW
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JkNgE0/+
 Received: by kanga.kvack.org (Postfix)
-	id BBD706B05B3; Wed,  2 Dec 2026 15:04:18 -0500 (EST)
+	id 68E746B0616; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B95096B05E8; Wed,  2 Dec 2026 15:04:18 -0500 (EST)
+	id 6660A6B0619; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AAB886B0629; Wed,  2 Dec 2026 15:04:18 -0500 (EST)
+	id 5A2176B063F; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4E55F6B05B3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:04:18 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E8305A7EE6
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:04:17 +0000 (UTC)
-X-FDA: 85500119754.02.2CDB6BB
-Received: from mta0.migadu.com (out-92.mta0.migadu.com [91.218.175.92])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 8357A100006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:04:15 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=AREfQEVW;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of vineet.gupta@linux.dev designates 91.218.175.92 as permitted sender) smtp.mailfrom=vineet.gupta@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 315476B0616
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id BF7F31404B7
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:04:39 +0000 (UTC)
+X-FDA: 85500120678.20.C18581D
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 0C1641A0009
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:04:37 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="JkNgE0/+";
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf19.hostedemail.com: domain of 31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796241856;
-	b=GcNCuLccVu5oJjBeRNPUePTSvGJ/gIpefuAsIR21KlU5lGSjdqU3ti8SDsE0SZaRrHMWCs
-	lyMS0zyKjEDAE6HPGO0STdVc4TFUERgKBjUhplWs+WW2j5DhyeWfDGKj63Eo4lqpTf3R6B
-	itIwkDzJ3XSzNdwkSrk7PO10ampLU+A=
+	t=1796241878;
+	b=iLCWaAdwAy1K2orSoNfvHYlOYGepxbZSgYrPnF+W3DIB8gTYwtLQxv8ozIAcD3e02SWFo6
+	EQeJQo2+Ux7MXzKf8DDgC/Whv9dB2l+n/10iCPGPJlpTWPwzbf9Y0vHlNM51DCWpFiymul
+	vKLJSzs+B2n6d9dOTYoYNbQcGikaaz4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796241856;
+	s=arc-20220608; t=1796241878;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=x4dQZv4LjkDY43v0bHF7iZT7xdf+UeF9gQyp4hk2zH4=;
-	b=t7SeJRHJq7dsGDT0Fkylalr/F2fjI9tSzquQXwpMwNTv5T8VKO3YzYfP1LYxHGA+gRyj2y
-	YnnimbKuP9IitDMZfwMWzpRJONOrZkFXc3cpZyJOV2YjDsAceHM2435pyY8jqLnOGZ4EeX
-	CALTo+4VsgDmYahGWF9meNFK5As9X6g=
+	bh=AoGOJSQzkyikCQcPX2WlAIu3WzAqZ6ORKBLwlH63qyQ=;
+	b=vcK+m6NLhGpQfS+iTzxBuHLmYuYBazf/OHZXFKiY4G+FCaSDd4dEw06de8uus8ETmEk6Id
+	9HAwh9XxGX8H8qPyEmKaDCl1jFQWmy+x0llcmH/GYq6BOKKV8Le9KMY6G9qj+Ie1PnKOmk
+	Eh9rPX/0Pb0OLlcEd3TL+tgJD61Xv4k=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=AREfQEVW;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of vineet.gupta@linux.dev designates 91.218.175.92 as permitted sender) smtp.mailfrom=vineet.gupta@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=nM5+A1nXjSLbz5ntLmIzkTF8X+TAQ4v+s33UcKxNLbg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796241853; v=1; x=1796846653;
- b=AREfQEVWJN0fzrEDOrFAXyOFZyv9+Git1Cx2T7ojjkDYcWk97uGG9l3Neyb+uGtLnSYBCtcx
- wSyxidP8YHKgWgncOULd9vMgzOfqq4KK7Rk9cXeNqYgrwBTdIBfLqLrHbXfdZWJE2sWOeSqKqsl
- cNjplMZzcqZ51U5uN0Sb6jsc=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 4e23c070cac7c424;
-	Wed, 02 Dec 2026 20:04:13 +0000
-X-Mizu-Trace-ID: 4e23c070cac7c424
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <71419c88-4411-4962-946e-d01968e44cfe@linux.dev>
-Date: Wed, 2 Dec 2026 13:04:04 -0700
+	imf19.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="JkNgE0/+";
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf19.hostedemail.com: domain of 31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b55f4f3bb8so9085099c88.0
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 12:04:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796241877; x=1796846677; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AoGOJSQzkyikCQcPX2WlAIu3WzAqZ6ORKBLwlH63qyQ=;
+        b=JkNgE0/+p1YQmCbpO3Tm2vKaQ6mO2CZ9yTBxe/NLnIdQ3+nJI73wKZqeyD7O/a1W6T
+         LIHIM3NSq/TaadOHGw+3ARcbWyV7VGfUDyC7tfL3gQsyePQGs21yfpODN7d82LnzKCFt
+         somirsKOLuDg/nZAeZ4FGwLPixsRjLoEiYlWEFXLUOaLX04jzEKtuFac3oNk1rBmj1AY
+         1u5qG8U12cAecnHhNitPYg6KG0gLQMKJ/w1OCQeP+27NJ3nuxKWI/UM0XM8g1ehVFucY
+         Sgm9xbtDR72wl8ep5U6o9UNbth7aQ0vRQGxdElF0lFMys9HvejIRwCVdE7MP3NMqXjBM
+         O3TQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796241877; x=1796846677;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AoGOJSQzkyikCQcPX2WlAIu3WzAqZ6ORKBLwlH63qyQ=;
+        b=Be2HFMMLzVF5P4Oboct8Afex4aNtoXcKMnJgaswuYB8VmfSLA9fOEjNv1mH7HRFnne
+         VAuuFtx3EEEdwFO8rIgt236on9rClL2LfuAXMGYS4z4167fnPaxlqYn1LqZMtyEUq0Tf
+         wR0c3EkWnZpQRoA/xDq6ltb21KTtyFCK1yCscaYE4fy7B2ULaBuhuuHGvsRckNpEUum5
+         /+J+HoI2bOy+Brs98aTlf7/fNYHUDl7UzQlxv2p/wMHcNvXUqAIg4VYIKD4/B4XvzTl5
+         J/BNBQH+sYTzIkFeXROkkd4EqlP6uzcVOszDQADRfkPe4dry9mMHPFDhIhyHZfbtGaac
+         kfwA==
+X-Forwarded-Encrypted: i=1; AL+hErH9miG01vmDLHTkpJOsArTqnkL7glxpD1YTtWgtDmceaX9LxQbnfYTwvGDL9+ZdZWgH4LvvKCc39Q==@kvack.org
+X-Gm-Message-State: APuU4Z9/NdVqkHmzJiEIOxPWJbEI0Y3yKhyDXOn0GHoqVrQxGWhahJw1
+	jCAdRhI/EhvyDurwp9aOfOE60ANAdVsQX+lGcU8ToFA5F/6AUPRVraMKhJy0fRfe9NqhiBC0MSI
+	gvYS0wkKJjPEuLOq1Bw==
+X-Received: from dyib9.prod.google.com ([2002:a05:7300:79c9:b0:386:b9bf:ecab])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7301:6181:10b0:386:b2ac:1f17 with SMTP id 5a478bee46e88-386b2ac2832mr32150277eec.7.1796241876291;
+ Wed, 02 Dec 2026 12:04:36 -0800 (PST)
+Date: Wed,  2 Dec 2026 12:04:35 -0800
+In-Reply-To: <axBeZylFHcLfAt1u@scheduler.schedules>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
- declarations
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, chris@chrisdown.name,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
- andrii@kernel.org, daniel@iogearbox.net, acme@kernel.org,
- yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
- nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
- justinstitt@google.com, llvm@lists.linux.dev
-References: <20261117220824.609017-1-vineet.gupta@linux.dev>
- <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
- <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
-Content-Language: en-US
-From: Vineet Gupta <vineet.gupta@linux.dev>
-In-Reply-To: <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: aa6387yb8dzrqnbh3koepqp3c73yyf4y
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 8357A100006
+Mime-Version: 1.0
+References: <20261201062738.1047159-1-penghuang@google.com>
+ <aw8ixo21YMqkLQe9@scheduler.schedules> <20261201211018.41673-1-penghuang@google.com>
+ <axA_8qPG-WBr9t0l@scheduler.schedules> <20261202174912.648822-1-penghuang@google.com>
+ <axBeZylFHcLfAt1u@scheduler.schedules>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261202200435.1156855-1-penghuang@google.com>
+Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+From: Peng Huang <penghuang@google.com>
+To: Kayra Cizmeci <kayracizmeci@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Waiman Long <longman@redhat.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, linux-rt-devel@lists.linux.dev, 
+	Peng Huang <penghuang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796241855-667461
-X-HE-Meta: U2FsdGVkX19dEWG5WAYDoCwdIBUvJNhKX3LXi61Gxx9IufxakCh7Edueb2PPzSKb93uMKI/EtpbjrTr/TNCKq7rTqDAuRk0NCLhn6gSvYg5anQwHQ6NJ5uVQVOFsk5gZaAi6sQ9ql8ahSlR07cjc1bFidcVYmB1nvyCP5ZcNJZ/c3jPBnnV9D8AA9vxzJ+g3+O0zQn6hvHFeDJs7XIOhNSD2v+jV5eTnvr2jigH+Qg2zrtR0EfrhpwdrJo6oJlvyuPnYSmuTZpOuOcNzLm7a/2KumGZQo8UW0Zy84Y8U/3YWXz49vfoBJLjKWVyxsswNgtu1Tr9B+rWHnEOU56nnh8sF7VfvLwA+5LT/8GX8vyOQhQKddYmvunYoRtF9JZW7qT6es/qQ7sng7NaSSZUl/2rfBX+ihOu7AhbfvmrC4B4yid0ypYyAc/PkCOuHa79PRasOb5L19Q55ehUUFJC8OxCAwaIUZlWS5/wXS/pJrp9ceE3bUYxi+QSeVoEIeDBLo4yLSUJ0KUhiMBMeu7/fsvFs1rRJ55/WHlzZSAevBcmLM8ZeBp5bKu5l8hnqyQOJikf8NUfQE4tZ2mHRKpPzf+OOvlxusQC2UdN5sQmweL12tnk62M1Alqer2o7UVuxdMv3tvkt7lcNillQ0yeEBebc4mAC5mQAElE7X2nUwPt/IhMX+6U4iK+zlOWC54Ur9Vg60XA3oMLWdMEhiuWxo/XZyqJnAlr2qQwdsArGUUZx4rxxofFChzJXBc5WdbCIH/Ji35iZPucqRCQLhrpU0NCvKqcvjomfbdkQJH7FdwGsdNKyTsj5En/5vUPCO1pPYH5eNr1K+yd+klXuJB/geeVjK5kXMSZgQvx756HVn0YBjzDqC7wMjD/DTX+4j/8kNmJGyiFwCssSRw2DYL+k6EdyYxskpRIxwc//T4T3DZiGM2TsuZzwFIrdmm0NT7vqAHssq07/JQ7jyqhDktTe
- 1zbiNAdP
- itYEI0MkHN6gqKICdiHSvrAs0Z5h73L0rXbi/USQPIM/H9Lm8K31KBGuccNcgNzVjPlG0OrmT1PXwm6ugAokFq5apCo0O5Tftr3OgvqGRj7zfQ2zo98GGpMlbSdAGJHzwfZrj9RkI6Ua3GJURNgeaMTCucC7sKsf79Ud2IRlcON8hNpWjEY7f2Lf2Iz+ga/FG2baBm+rxNA3jjYEN61ceOXfM8kFFxkPuk4rpEXzG/jEC9kd+EH3KNXxtCilHLgaaILuyvVJmJKchqsH4IuQ6Xs2Fx1kcyuOwJGg0jrSPQPngqQJ9133ijfjK+yM1aQHCc6T2p0xFGnSBue2MQr7wu67WAqxMrlMQDJbyAtycmtL+dLWolCX1ta+yEKwY90Q8WG/2PDJlzLltdF5HNg/gq3/sofZgOmeK+EOGEIY7RLuU+TwobCswZEf8eHreRFH8vbK04cwjFa2NKD9eOXUUR6KPzhXmX7QtLbl/CWXUnsebV10sJ84aLyeoKjxUNQl+Wro8aOlgWIT8ulk0tIt5q1gP1NRhI4esYz7CugZMs01vfMLsrq/FjDFuAvUgzuBfneYONWjkc5zYdxliIfHl8s+KH2vEzETP94a8FsgYBr0pg7PXiBVhxMPtzRCf/GWpf/CjJG7Fcx7RLS4ueGBm4M8oUw3nkcUdfIW+ySQlzTqIhzwVc4xBphGcYZdtXRbPEdUedg/MyW7PKcHdGlaOI28sAQ==
+X-Stat-Signature: 3hxx6hn48ubt9a5tkmtaqmezh6tmrkfu
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 0C1641A0009
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796241877-999625
+X-HE-Meta: U2FsdGVkX1//aW38DIncnqnDvvTGfhh87stUJfNdTl42sOuzQmB91hNWpL97LbeVyoq2mtIYWQtE3t7g2eyc8q4mg4fBhuV3n2KIAOR8Uu07mfQYbp7lheoKfZNRMIngEf2E7vxHk9TSQ+LwzbmF0uoqUzu3vmJ7l3pQ01EA4lLujUwYk/q4NDAdRpFtrozY5qi2sk2tekObLt4J7l4zuWUn8Ym9oDHWNj7EuWYVQOVL/kpnCUBKGaIj+OIgIjMmh+4OFowpiQu6j0959RFtZwnvwpPY8r4Fimv4tkUORLQb7IdB5vNe4Oe6nfX/y+TUwY5kr0DUShNGLg4yFpKwqXdYlqrBFdY+LgPJtkvCm2SwtpdonLybuD9Js75JTr23Zdj910ptYXAaddgFFd+5Co14HAmT8Y3VFmqu5G1dS2aqYN6M7wsVSvfgVaPJh+jlft615MfUeRUkp4892+j5FnzEHZeQ2SXYmBe7BBz9z7hjlQgz4PhULipy+uW62YZ7OVbRmOH/V6ZzUZhTWuzJJbd14PMFUD4m+HSGbLs0Q5Vi6RwPDERY4czXv4UDMkCQeljCo57NAEa6eLJ5uSZ4GDkXqh0OyUEb3o+DzeFNnDukjrGhfOzlrnQZE/gWxBqFA9Ow125TvvQAVkTrqsxrVwHIpWkv0SIf1WnRTD1a6BB1qNEtKFkhiYK0uc6SLow0Zwu+BLKwgomf9ntcbf9wMHQcNjyiqcVYoqUzgmidLZCGezBgqnwKKmaPX7LHN554sXh3yoRHjqJaQx+F3hXuuAgWMprKj7WT+elksHKr4jjUvB7hUrda7TyZX6V6/p4ZCvVbDarAS3fVrbi0ejGE+C+1yZis1jdPCTliH/EV9qm+rAN2PmxxRAHWhD/n0AkW6qxvXZ4u8e8XFcV4z90iavJx/xUFTllPlyfre4Y/1qXbD0lMiumZlcVVPtYwUSfciFsmvWR/BI7qK+OESOt
+ retyy6Dy
+ Sx3mQDAmonKYN3DkYK6qzqQWuSbrCSp9t78pAzBzXGGwEcvKnB7moHd/FKfMNVFurhSmZixT4Ta0fDk/3eplESuXwQt1S2IwOFEqG6+V2gnFXDSjAtRlPfi8feIwg8JrtwygA8ZSwgm9XBcd8p/aE0248zOGs60YeIS8noxmuEdRO0oS1FTqXT7uCdXjrQYxcE607KAqrwKm0FLpaI1E86N7JH0OXsTASqmlQK3jpOvhQSVzwr3YhiXNpLI3dvuldtXg4rFZ4ML6AYQuit8hp7oB1u2Q+0kuVTt2tz5AVFRyIhORUy5yEa2OAsb67zEl5rVO0i0ozAbln2ojDjOQ7BaWYZu2oXEzxwI/+2rlkJk5DCzIsqgJ6xi1wN28GAno++eNXXCqVGsfoCokbtNzCA1hK48ORAu1d1kmbqawqlv19BGglBSFFqIdmPd9vL4sdLFeyqtDlOpvgWHwHvlIiBR+ZsYzSQmeBtZhUCr2HZ7KUl0/FsORxPdUIOWzlFkZXWeUhwAUEqDsUvUygQ08R0MF7QJptrxi5gYBCAbRWPXJHDGQ5mpGeO5+jMz3LpPG30IDKVfH2jiNTTJ7V96qyTt2olJWA4TvslTl3TjZUBDUhwev+BfFkMbagdsHmdrKWhiKTvudwaexuGvCSdMbtomqnfNUORDGj3Gxmvcf7XtTG3qJYVRpvpW6VUsXorOSvUmpRig6jhOACup+Q3VLk3txLGRdMRwVLHdinwv/CmXJ6Bbo8BXhuVtNVxCx0LEFqGS+wTgp+lujuHvmOeA0/evqpQ0fRuQvAeo6pauV/KvjF6xU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,58 +124,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Wed, Dec 02, 2026 at 10:18:20PM +0300, Kayra Cizmeci wrote:
+> TB runs on TA's donation (weight) but TA doesn't pay anything
+> to make the donation. Normally on Proxy Exec, TA would pay the bill.
+> While here, TB does. TB is running early because TA wanted to run early,
+> and TA was waiting for it. If TA didn't waited TB there is no reason for
+> TB to run early. IMO, it doesn't makes sense that TA is the only one
+> demanding this, and TB is the one paying the bill.
 
-Some comments below, mostly for Alexei; Andrew you can ignore ;-)
+Fair point, that's the main accounting difference from PE.
 
-On 12/2/26 11:48 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 02, 2026 at 11:03 AM Andrew Morton <akpm@linux-foundation.org> wrote:
->> On Tue, 17 Nov 2026 14:08:24 -0800 Vineet Gupta <vineet.gupta@linux.dev> wrote:
->>
->>> and GCC warns:
->>>
->>> 	processor.h:232:36: warning: ignoring attributes applied to
->>> 	'struct cpuinfo_x86' after definition [-Wattributes]
->>>
->>> which -Werror turns into a build failure.
-> It's a prep for GCC support.
->
->> Sorry, I've been hiding from this patch because I don't understand the
->> BTF stuff at all :( Would it be more appropriate for a BPF person to
->> handle this?
-> The BPF side is fine.
-> It's really GCC behavior. clang does fine as-is.
+One way to look at it: in the kernel, rwsems protect shared metadata
+(mmap_lock, i_rwsem, etc.) rather than RPCs, so the work inside the
+critical section is almost always TB's own work (like a background
+MADV_COLD or /proc read), not work done for TA.  For short holds
+(within a slice), TB runs its own critical section early and pays back
+the lag when rescale_entity() restores its weight, much like rt_mutex
+PI bills the holder.  For longer holds, TB actually gets the higher
+share during the hold and only pays back up to its residual lag on
+unlock (bounded within its cgroup share under FAIR_GROUP_SCHED).
 
-Because clang ignores the construct GCC warns about.
+So TB isn't really penalized unfairly; the real trade-off is the flip
+side, that TA doesn't pay anything for bumping TB ahead of other
+runnable tasks.  If you have any ideas on how to account this back to TA
+(or bound it better) without hurting down_read()/up_read(), I'd love to
+hear them!
 
-> It's arguable whether it's a gcc bug or correct behavior.
-> I feel the latter.
-
-A GCC bug was opened PR/128480 [1] to silent the warning but was 
-rejected won't fix, for the right reasons.
-
-The issue is btf_type_tag being applied to a variant of an aggregate.
-
-     struct mce { int status; };
-     extern __attribute__((btf_type_tag("percpu")))
-            __typeof__(struct mce) injectm;
-
-     $ gcc -c t.c
-     t.c:3:15: warning: ignoring attributes applied to 'struct mce' 
-after definition [-Wattributes]
-
-That warning is legit: In dwarf, every variant of an aggregate shares 
-one DIE, so a btf_type_tag on such a variant has nowhere to live and is 
-dropped. clang just does it silently, gcc complains.
-
-Thx,
--Vineet
-
-[1] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128480
-
->> otoh, Chris had a good look at the previous version so that and a few
->> weeks of -next exposure is enough.
-> I think it better fits in Nick's build tree, since it's about GCC
-> and less about bpf/btf.
-> But if folks are fine I can take it into bpf-next.
+Thanks,
+Peng
 
