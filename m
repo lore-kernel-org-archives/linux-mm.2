@@ -1,92 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FB23606A691
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 514CD606A68A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+nhfksU
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ENomM9Pc
 Received: by kanga.kvack.org (Postfix)
-	id AF8A46B05EC; Tue,  1 Dec 2026 19:20:14 -0500 (EST)
+	id AAAA56B05ED; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A5AF86B05ED; Tue,  1 Dec 2026 19:20:14 -0500 (EST)
+	id A34D46B05EE; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9239A6B05EE; Tue,  1 Dec 2026 19:20:14 -0500 (EST)
+	id 923566B05EF; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 657F76B05EC
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:20:14 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8259D4013F
+	by kanga.kvack.org (Postfix) with ESMTP id 53EA06B05ED
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CB1194012D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:15 +0000 (UTC)
+X-FDA: 85497135990.18.5580F90
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 051881C000F
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:13 +0000 (UTC)
-X-FDA: 85497135906.12.5067953
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by imf24.hostedemail.com (Postfix) with ESMTP id B7198180005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:11 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Z+nhfksU;
-	spf=pass (imf24.hostedemail.com: domain of 3OWQPawsKCJ4QSQCCLBP8L9EMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--suseendranb.bounces.google.com designates 74.125.82.69 as permitted sender) smtp.mailfrom=3OWQPawsKCJ4QSQCCLBP8L9EMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--suseendranb.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=ENomM9Pc;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf20.hostedemail.com: domain of 3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796170811;
-	b=IIQwLr3YC+IP5/vKaEuxQDb0rPVZTMVgO3GfT1fUrz/XbIVVWPXAM7xps0jDkhED9Lsfcj
-	WmjZ/hQZyYYejrnzjug0a8Q1zdo7sBiwGeyGfvDvQySYr4SHHnKKQSkbNlKxTMJF5LBnUb
-	KdEZ/ELFVGgwCudz+hZgMj2flcuTKaE=
+	t=1796170814;
+	b=sTGg3rRuftNHRvLRl22MKwVB2gvne6Mzof0SrM34v2aZhlQtc/svaiLHYz4TBFRPK+xc78
+	r6VG/ycua7rojpk2OT/x9Oe/6qW6mMV7fEVvDt2DE/5cMJOLKKD5utLZZ06y5TGVRenTAG
+	4aXy9Gb6pEjoGQ0kXqbH3kE1Dqsgizo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796170811;
+	s=arc-20220608; t=1796170814;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=N0BXgN8xVp2qVmNwYAvPwj3X/i11rpPoxRsw41GyaOw=;
-	b=HYxy8WErOL1ry6lJu0OkqvqLcR0mIyl0acm6Oj9rO1x4oEmJ4S2ZlVVQDQd5/ySvZPvEOc
-	isDSis2/eMZmYsNHwVA7e72GuxfvogxLpseEi/jjirhseRPqKRYZd6PDFnzR6rExj9spRn
-	CYLuxnEHBBC6fyR2OVhqHak4j5uyfGY=
+	bh=s2fOAdrtVYvagjfkHMsyc9kLqHnKU5hBzdExalqpdFg=;
+	b=A8v4Eil57w37yYL8a9ZMRfK53OqJEBrE7l+W5ZrdjASqMCz+gm9K36S/jMDXiRtY8QL8oe
+	GPvKq/sAPmmo7FvTmn5JnnVhUTCjP/X1wJ0130IT2U9V8nyzX/bti1zb2tW5XxTuhYwsCC
+	wfaWBZAcHMeKeHVqSxffbxbQbaWpFHk=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Z+nhfksU;
-	spf=pass (imf24.hostedemail.com: domain of 3OWQPawsKCJ4QSQCCLBP8L9EMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--suseendranb.bounces.google.com designates 74.125.82.69 as permitted sender) smtp.mailfrom=3OWQPawsKCJ4QSQCCLBP8L9EMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--suseendranb.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-139b62317d0so17643870c88.0
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 16:20:11 -0800 (PST)
+	imf20.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=ENomM9Pc;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf20.hostedemail.com: domain of 3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a073778890so9361704b3a.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 16:20:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170810; x=1796775610; darn=kvack.org;
+        d=google.com; s=20260707; t=1796170813; x=1796775613; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N0BXgN8xVp2qVmNwYAvPwj3X/i11rpPoxRsw41GyaOw=;
-        b=Z+nhfksUixm3Yzsg9pzK/tg9TYA/XOHYcIWIBVk2jWBjfO3u2brjHEeQCwAYyGAgGb
-         jXuNKdLazhZnTkbbm5+J6jWLNgAbWIqLl44xjCLnVU3ShL2Wjxpl+pc6tk5NPE53Zdm/
-         7tOqA50RukqUeagQwp3lgbYkEzW4G4UQNKC2AQQhQDFSdlhfeSMqjKyYnGiskXo3KBj1
-         iRuz6xtvmH5mqCJazoVg1UBWw85Oas+MSTeni2S8DuJ9i1a3nGyhcvM3me4gMSduU32Y
-         GZomCKL5vLULTNd7u7Xh2eODcSOiHEuBcaJsUGOScPR+bgIfqM0Y/SJBr5bKwXJWkHD2
-         gWZA==
+        bh=s2fOAdrtVYvagjfkHMsyc9kLqHnKU5hBzdExalqpdFg=;
+        b=ENomM9PcHjL6hWZ5PPPylT6VUcEveWPycM7d9OOuKJoRekLpxVOkJPTUU44Vy93+at
+         k4PkVj3W3UdHbtTSEnHC6l1kHsAAdf6H8l3OPBOt+/bGoshvOvowC9U6FHMZUfMRkyBM
+         +GwD6P8yGIirK807fkWVdls8gzL/0eJIZC1QTwIBWbxCgaVosAOFHAtEU7jN5Z2EPuIV
+         XB3yprc+E3a8roFXyQvz0HXD106R2TrdhEpgfjT5kka17JY/zRTZQywEOjmv1mWN4NmT
+         PpxIfluu4gEDdZXBGZ/UukD5IlQa6I+QUzF6HpkOcdXxT7HCJPl8s75G6mJur385uESw
+         U3AQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170810; x=1796775610;
+        d=1e100.net; s=20260707; t=1796170813; x=1796775613;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N0BXgN8xVp2qVmNwYAvPwj3X/i11rpPoxRsw41GyaOw=;
-        b=oSU2dBp6d4xcKIAMGNV4XT6tYVQMnyNtrDQKlEHRHu6aCKHUERytyNX0Px+X+lSurt
-         rz0xyC/Jc3iG4hoa8xVgKtLqt4z36DqrM7Eh1gCYmgtrDk0gt2Hk+ba6pYPomOgqui6a
-         sQEarbM02Y4/yUGPRR7b6niKLmmMk8BQ8qXqNIKppw3hHDtzj2t5bFQ7Et3TDbrx6pDj
-         lWuHsVohuSF3+jHpEVF1/u8/7Q5PbRLfZPJpQJRXxVAz+BLs8EGyzgCGBU4Kb/TX5r0L
-         ljU4oT74AIn+ykfaAQoGWp0q8PB4JJV6KdRLPd6WKBgNtQz2fNmTICTNUh9rWKQYrJGo
-         AV9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFImAboGkgu16eqlII0umvdNcfRxEH/vN0apWn5RYW+dLFsTm5wh+cHx5fqcXkT7mk6EsFWTBQ0MQ==@kvack.org
-X-Gm-Message-State: APuU4Z854/XLVVaOjbeIS70vuKqz7aQvgL9iEO81/1PZ+K2q1E9e6hdz
-	kiVytzNAYp6hyUoyv6TBWRcNCMztSVXDXec6Uzj/UmiVVVK9oCdmnC3FSPav4gFnXXISYQky4Am
-	htThjMewA1Uks6VUHpn1UEWQvvg==
-X-Received: from dlbtu5.prod.google.com ([2002:a05:7022:3c05:b0:1a7:44f:3bc7])
+        bh=s2fOAdrtVYvagjfkHMsyc9kLqHnKU5hBzdExalqpdFg=;
+        b=ZiddKCjkUPqcRcavfz3BZLEgxrv0BNfe+ZygB69+SzVdvCvhF+sofhbUv6i2kuw1gN
+         J4LJoFBjJ5mJbkEWRuf8fUOADLi8szKMqGWd4zT8B475ZgTd0EJm5HJ9CXZxOAnqx42G
+         s1J1umyq/BtIQtsYpkulwXqPtqmCWBVA/RWaDrXxHvURfaMRovDrJ+xahJ70CO/m/ray
+         nXuaU9F0j3wacz7aiMF7h4VsSdeYU67bH1S2Ap+/vrYAsZ8NcitEODq1aT6yBvavjS3w
+         /nVpeTLWYUzO+8Y9+M8pgjIWZi8Z/EVEAx17ULw7CkMQR9/oiRvKgMNe6VzyNm/YDJZ9
+         Lx7Q==
+X-Forwarded-Encrypted: i=1; AL+hErGawTw/3RS3NHoIlAPS1J7cZDuhXb5U7ds855O7pwwyl32MlJcRFKdGqR6mnBaL7jFl71zEPgYPDA==@kvack.org
+X-Gm-Message-State: APuU4Z/Zr0y1t4kDDuqL/R9wzSzoA3hVnyFECuo34VbGlmmEr32RlKwN
+	IMX4OO2toQGCbXa1S3QZ3Y8TcgvRunQOStMbWbjsyUmoz9bEYsbNZoAyX99iiqbzHIt+WTSbPlD
+	7UTTInBgdtxKh6Ss/xLF5DbNfwg==
+X-Received: from pfbmy11-n2.prod.google.com ([2002:a05:6a00:6d4b:20b0:8be:87fe:7950])
  (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:ea46:20b0:1b5:23c0:4f15 with SMTP id a92af1059eb24-1b556918196mr36130179c88.39.1796170809975;
- Tue, 01 Dec 2026 16:20:09 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:38 +0000
+ 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr38481456b3a.55.1796170812514;
+ Tue, 01 Dec 2026 16:20:12 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:39 +0000
 In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-4-suseendranb@google.com>
-Subject: [RFC PATCH 03/11] x86/mm: add early direct-map unmap helpers for boot carveouts
+Message-ID: <20261202001946.1226273-5-suseendranb@google.com>
+Subject: [RFC PATCH 04/11] arm64/mm: support unmapping boot carveouts from the
+ linear map
 From: Suseendran Bhaskaran <suseendranb@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
 	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
@@ -109,18 +110,18 @@ Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.c
 	Suseendran Bhaskaran <suseendranb@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: B7198180005
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 051881C000F
 X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: zjs3t5hzp9fbkak64barh1bfm79h9jqw
-X-HE-Tag: 1796170811-285264
-X-HE-Meta: U2FsdGVkX19LkQ2v+HANYgIuQV08DiZ4CboEkc1M2HrQlAMSEgiQgWpVtjqGf7ZzppTBb3AyP1mohhHsoCYC724tPFrctbvoBnzaINt1vQ7mxToK4y9kjh3tgtbuWLAbH3qtI1gEwMVNdIf31CHxN+xI4r/X7WGf95MMJMAyJZNuYH9PsNPqoywyXoFhbdXZ8tX05D7/uSoMdhStt1XKMLTgwVwCUnWeBO/nIc+iirN9n7VwssyF2VPeBBjqLRUXk31e2gRazFdWFTeRgTkGaHjv/9ZBNf3qnMCZA0qM/u+d+s5wquiUTqw9LDLd4z3QmA0B8K5eIjY9ES7r+UA9EQ+7/LbHM4Y3ljmx15Dv+7Q++q8AEs5E6ionc/9wUWuL3s82T1gen0gr/xw6cTohYUA1a9VuVQL2OoTT03Qh2/uj7s6Z3xLgZ45HyVD5Q/PRbXEEmY0yx1pugXr/Z8Di9mAZhWG5CqCUIYV7A0twUTwa/xJ7w9Nn6fFgNlp99Zzh7CF3OygUqxr8JT1ENKzaumO/xxdEk+x4Ncqgkm2yyVoei849C3XuQqik8HVXADvonIgwXuXF0M4lEzh2CKbtxCtoqd8kYguC9v2hIU8kBtVWHNIlkBdvqEuMV00lEck89y7Ya1WW3mdZIVT2ktfr2tqkQYZGiDQmD4qaYRx5pMIwzNNGLF5tRMx51g70kIAKiDHQFuVzxa4ZVYi10nz92617syZIBrk21ryGyX7qB4nuXmiQsRlum+dxvZMDNz1p0/CHK1UK/G8wA7A2R1jhWUVk3NNl1wkvuEk9ltqlMtYb8onlAZbJXlSbbSeCnV5SofNiN4egMqcFncSkry7uLApiqOTtuEL9qMgFLt3GRz2aulSEsFZgxsbdTR46yxpN88cW+OKhazy92iPJKwMMcnpfRhc1ONTrWZ/BIaqVQ/CJvLvnaBwOl8kILsqUUKY33wh7zy+iPjqtx2if0ut
- usH4sXS1
- yCy6Gj22XUYswH6UW/XckOOw/ydyvBaF3QwvnLqLPC2gTbTKq8LpqvXsNbK4K8oGA7ic+R136cSNCsPD49DG/sscQlrHlUZwpXvbbfIPzemQhVWOMUzz2dQntyQg4vhKDRyQEH5fiRYJwwGdaKWxddm9By/ht5hYKJzpAbx6/crQwYtNfVbumSMVMpv0uHdR6oIrwbu0b20nmN0fHvrMLL4ucUWresFUZbhECnf4A0Gp1+GUqOeey/uRgM2mijSHEcemGAMwbLXJdpU1KN0l4BwDrGxkkMEO/uOI/uh3QJG5mkICuciKJYED3yvMrqJuhaTBZEYPG8wnJby7JP6799IDpnvQ6A7LsZH/0SEqZxUEHmLkKR9vNvfzx2AFMGdfmIqzlgCEhQ0Wbv9VS0Kb7tck0DMGSo4nmJYWd1cQJ8XC2+SHWUUF8WpfxvEaEZBGxfWSVl55yZhaA6F9AsTeXbhIgt0yUrhrSwetT1qLk9PDy4OWljdLkcDfWDvjwVIXBYr/OWY4D+ObRkLzrQrABy1Ihou8aHewh+kOIQkcZiG7YFvmRfBptF8tGfPw1xC3sFkrQWBEuob4Jb4Sc2/Sv8iqm3ifnT83ZnyestWwMdXqf3LUTzS7xjvqsMe2fBWD/Bc5pvB3d1ddDGrdJ283PwK0ZAQ3ODgExiLQXDUc4qSSFsr9B0s+6OPP5JrS1lCuRI328TfDpYQhg5oZ+Z7R0fBxbBx0+KnQYbcwEjBfL7AI6LvvURnkVEhzclnyoCeYWwy45iX7WiTLcLah+rY5D3QzH9CQwbNJHN/KjbwAMSXbeato=
+X-Stat-Signature: aya36o56pog5xg3jamgqm8uk1igteprm
+X-HE-Tag: 1796170813-408310
+X-HE-Meta: U2FsdGVkX19nOlgcPA5t4aYjw6l56fvHA2JGdwKKS8n0mIhAx9/Dug5w3K30P+fn4Jjz36O+wr1CbYdeztGrFd0ktpV/dDjTnUP1aKh7PpoZs6/4CdEkKukWUSkEkunElBd5YxpiSnzWIwA16P68UixUZ8UG3LAxHAr154iOSdBVq690pdOapyLN1D6F8oVrLSLQl3go5W9aL1NkdWeTyBE76Pmgl4xJKXRsG+ng0hTxzLELykcduC4OsiVZfvNREFoYbLKJmgf4gFUQffnfpvcQztWaMl7es34xE0nackswAf8rBcvDM+wp0aOprW53FROeZ7Y2TZFpv55hBOBoZZD70drnFXm31Np6JoS4/8xnTRcOhfEJKfuDEMBnz0nTFSfaQ/S7fk7NGNhXC+22eE9qqsLwM9xuMNYOvXbK6osUvnhi6N4mVm6v/DvO0JhHIjm4j10XaMNNLK0Wod1qYxJjG02KTQKcZ23YHfvAlmzZpKZDkzZ9fijlejW4THHHv44A3o9K9MhYQddyIwXOZjKzj6Q9YpsntiXu9IKPNP6u8kyRFlITPG8dTYiuYLGlxbTpBOh0gxFChEwuiIi5VoLKZNXuFYvOVEqz3/GpYLX6fzNsRonL3vfyM6Ac+0s24zwjzXUnG0eZpZ8XYPubHJYEgFjZ8EJ+0qtlKSZIe3x64uNGqjY0I00rJlg5/3qnuEBPQEgt4jGf+3tYKHld3jXoWMwCT1gqqxiaQx08IlE5+TU2ABFpkE5b9z5qPnbfWzIKDzxJkfw7PDDTsLddpvVvODzu+F4A31sFeG3Q+x2tjtbTvjiaXpCt0fRxY+pACY+/8DNH7zP1mP3T9/P/Q/C2uyCmGdC4Hkm13laEZSSuyyoD/eXEjDX1yPlzbABMTwySlJjxrpO8kzsVfgL2GBt11rHSFn+b6SR4gldeESm9+mVWEjBr8V3xXLt0bY4zRIyMeipmw/RT6hgFuYi
+ 5EvaGEIl
+ 6lMSAsB/LiV3gZxtA0MTQD/T6iDlfRrU8N+cwP2zwJia5CjOkvJxqZ/YdZ4WsiQ5cBxpvn+o7JvoXnbKS0Nh9v/DPO97uepvvFlZGLFA95eEDdnbpH9uF2ORW3Ukzph/eK2+qIcQnyYjdbHRHJYxKN+1QEif8Yinq+06ocyweq3Jun5G5CtbY3DWIFGgGaoJsezaFbAtDhPeWOMwB7cNkRWyOGOCMDg9/vnUN5ldutnwQDOYakQ2CWxZw8rcWTt8nUjOcxlIC3GSrZ7ixoy2hP9EoucBe0dOLqvJS+6jGip/NS68gx+OQ3P1WW7ZR1FNgFGIx5cG9khjsUqLXp/Tc7LLX8a8haKkg4ZmOjRVjizP9V0qEuUIcSKwUI3z6tItoMLRq2LOgUMC84f+bXAr/1shdm2+f9il4NKVbabHISDCst6UGvqceRTZqi05LXud05WNmeXp+tRB2rUKKIyIMoNfE6LfYLpkVl6jNVfUgYuHLLotGW1t8cXu3p6FwnYkoWH6FOvbTPn4+RPu0vZ5sa1CiA+t8dqwzPy/DWsGX6WbtoDEp7m5KmfpEwcR3n5W+Vix68yb2MLf9F4la+uv1kMZ14/5cyJeM0OnPRLl9KsMMzq5pH6IIf7iIEYbttnh8cK3GzeABeM6ooXkmKUDpHb3aR+WRtG9LPdIm7mcZRKA9TfB09cEDVnOLJfwefIjZyYbCXgHazZVPcsHcZVOvJNKeOrvhckzw1ancvRstsEJE5xvrsErfV9T4ZDnrtGJJFLS6e/as+9K8rY/dhDJd2zb+gjvDFMM3PMNqqWHaOZOm8+qlZ9ZrQFAiMDyQ+AnXF/CBtJr8GFHr7+/aNTyqR6GY0g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,148 +130,122 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-init_mem_mapping() maps all memblock.memory ranges (populated from
-E820_TYPE_RAM) into the direct map and records them in pfn_mapped[]
-before NUMA discovery. Leaving memory carved out after SRAT setup in
-pfn_mapped[] and the direct map causes three problems:
+paging_init() maps all initial mappable memblock RAM into swapper_pg_dir
+before NUMA setup. If memory carved out after NUMA discovery stays mapped
+in the linear map, __create_pgd_mapping() hits BUG_ON() when a driver
+later calls arch_add_memory() across an existing block or contiguous leaf
+(on FEAT_BBML3 CPUs or under rodata != full) or with incompatible
+attributes (such as pgprot_noncached(), or pgprot_decrypted() in CCA
+Realm guests).
 
- - With CONFIG_KASAN=y, kasan_init() allocates writable shadow RAM (1/8
-   of the carved size) from remaining System RAM and conflicts with
-   kasan_add_zero_shadow() on ZONE_DEVICE or memmap_on_memory hotplug.
- - arch_add_memory() ignores non-PAGE_KERNEL attributes (such as
-   pgprot_decrypted() or pgprot_noncached()) when direct-map entries are
-   already present.
- - Unbound ranges stay mapped in the host direct map until a driver binds
-   them.
+Implement the boot carveout unmap hooks for arm64:
 
-Add arch_boot_carveout_early() to trim carved PFNs from pfn_mapped[]
-before kasan_init(), arch_boot_carveout_unmap() to split straddling
-1 GiB PUD leaves and unmap PMD-aligned carveouts before SMP bringup, and
-an empty arch_boot_carveout_enable() stub for architecture parity.
-Runtime arch_add_memory() and arch_remove_memory() remain unchanged.
+ - Use PTE mappings in map_mem() when boot carveout unmapping is active
+   on a !FEAT_BBML3 boot CPU, leaving runtime arch_add_memory() block
+   mappings intact.
+ - Split straddling boundary leaves via split_kernel_leaf_mapping_locked()
+   when !force_pte_mapping() && cpu_supports_bbml3() (otherwise guarding
+   against unsplit leaves) and unmap carved ranges via
+   __remove_pgd_mapping() before SMP bringup.
+ - Free PG_reserved early page tables via free_reserved_page() in
+   free_hotplug_pgtable_page().
 
 Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 ---
- arch/x86/mm/init_64.c          | 85 ++++++++++++++++++++++++++++++++++
- include/linux/memory_hotplug.h |  4 ++
- 2 files changed, 89 insertions(+)
+ arch/arm64/mm/mmu.c | 54 +++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 52 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/mm/init_64.c b/arch/x86/mm/init_64.c
-index 2a635b7f78ea..d027438c6bc8 100644
---- a/arch/x86/mm/init_64.c
-+++ b/arch/x86/mm/init_64.c
-@@ -31,6 +31,8 @@
- #include <linux/memory_hotplug.h>
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index a61464cf7367..e99c8b21f603 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -19,6 +19,7 @@
+ #include <linux/memblock.h>
  #include <linux/memremap.h>
- #include <linux/nmi.h>
+ #include <linux/memory.h>
 +#include <linux/overflow.h>
-+#include <linux/range.h>
- #include <linux/gfp.h>
- #include <linux/kcore.h>
- 
-@@ -1281,6 +1283,89 @@ void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
- 	__remove_pages(start_pfn, nr_pages, altmap);
- 	kernel_physical_mapping_remove(start, start + size);
+ #include <linux/fs.h>
+ #include <linux/io.h>
+ #include <linux/mm.h>
+@@ -776,6 +777,8 @@ static int split_kernel_leaf_mapping_locked(unsigned long addr)
+ 	return ret;
  }
+ 
++static bool linear_map_boot_unmap __initdata;
 +
-+static int __init split_direct_map_pud_boundary(unsigned long vaddr)
-+{
-+	unsigned long base_pfn;
-+	unsigned int i, level;
-+	pmd_t *pmd_table;
-+	pgprot_t prot;
-+	pud_t *pud;
-+
-+	if (IS_ALIGNED(vaddr, PUD_SIZE))
-+		return 0;
-+
-+	pud = (pud_t *)lookup_address(vaddr, &level);
-+	if (!pud || level != PG_LEVEL_1G || !pud_present(*pud))
-+		return 0;
-+
-+	base_pfn = pud_pfn(*pud);
-+	prot = pud_pgprot(*pud);
-+	pmd_table = pmd_alloc_one(&init_mm, vaddr & PUD_MASK);
-+	if (!pmd_table)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < PTRS_PER_PMD; i++)
-+		set_pmd(&pmd_table[i],
-+			pfn_pmd(base_pfn + i * PTRS_PER_PTE, prot));
-+
-+	spin_lock(&init_mm.page_table_lock);
-+	paravirt_alloc_pmd(&init_mm, __pa(pmd_table) >> PAGE_SHIFT);
-+	set_pud(pud, __pud(__pa(pmd_table) | _KERNPG_TABLE));
-+	spin_unlock(&init_mm.page_table_lock);
-+
-+	update_page_count(PG_LEVEL_1G, -1);
-+	update_page_count(PG_LEVEL_2M, PTRS_PER_PMD);
-+	flush_tlb_all();
-+
-+	return 0;
-+}
-+
+ static inline bool force_pte_mapping(void)
+ {
+ 	const bool bbml3 = system_capabilities_finalized() ?
+@@ -1205,7 +1208,8 @@ static void __init map_mem(void)
+ 
+ 	linear_map_requires_bbml3 = !force_pte_mapping() && can_set_direct_map();
+ 
+-	if (force_pte_mapping())
++	if (force_pte_mapping() ||
++	    (linear_map_boot_unmap && !cpu_supports_bbml3()))
+ 		flags |= NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
+ 
+ 	/*
+@@ -1495,7 +1499,10 @@ static void free_hotplug_page_range(struct page *page, size_t size,
+ 
+ static void free_hotplug_pgtable_page(struct page *page)
+ {
+-	pagetable_free(page_ptdesc(page));
++	if (PageReserved(page))
++		free_reserved_page(page);
++	else
++		pagetable_free(page_ptdesc(page));
+ }
+ 
+ static bool pgtable_range_aligned(unsigned long start, unsigned long end,
+@@ -2147,6 +2154,49 @@ static bool addr_splits_kernel_leaf(unsigned long addr)
+ 	return !IS_ALIGNED(addr, PAGE_SIZE);
+ }
+ 
 +void __init arch_boot_carveout_enable(void)
 +{
++	linear_map_boot_unmap = true;
 +}
 +
 +void __init arch_boot_carveout_early(phys_addr_t start, phys_addr_t size)
 +{
-+	unsigned long start_pfn = PFN_DOWN(start);
-+	unsigned long end_pfn = PFN_UP(start + size);
-+	unsigned long low = 1UL << (32 - PAGE_SHIFT);
-+	int i;
-+
-+	if (start_pfn >= end_pfn)
-+		return;
-+
-+	subtract_range(pfn_mapped, E820_MAX_ENTRIES, start_pfn, end_pfn);
-+	nr_pfn_mapped = clean_sort_range(pfn_mapped, E820_MAX_ENTRIES);
-+	max_pfn_mapped = nr_pfn_mapped ? pfn_mapped[nr_pfn_mapped - 1].end : 0;
-+
-+	if (start_pfn < low) {
-+		max_low_pfn_mapped = 0;
-+		for (i = 0; i < nr_pfn_mapped && pfn_mapped[i].start < low; i++)
-+			max_low_pfn_mapped = min_t(u64, pfn_mapped[i].end, low);
-+	}
 +}
 +
 +int __init arch_boot_carveout_unmap(phys_addr_t start, phys_addr_t size)
 +{
++	unsigned long vstart, vend;
 +	phys_addr_t end;
-+	int err;
++	int err = 0;
 +
 +	if (!size || check_add_overflow(start, size, &end) ||
-+	    !IS_ALIGNED(start | size, PMD_SIZE))
++	    !PAGE_ALIGNED(start | size))
 +		return -EINVAL;
-+	if (WARN_ON_ONCE(!after_bootmem || num_online_cpus() > 1))
++	if (WARN_ON_ONCE(!page_alloc_available || num_online_cpus() > 1))
 +		return -EBUSY;
 +
-+	err = split_direct_map_pud_boundary((unsigned long)__va(start));
-+	if (!err)
-+		err = split_direct_map_pud_boundary((unsigned long)__va(end));
-+	if (err)
-+		return err;
++	vstart = __phys_to_virt(start);
++	vend = __phys_to_virt(end);
 +
-+	kernel_physical_mapping_remove(start, end);
++	if (!force_pte_mapping() && cpu_supports_bbml3()) {
++		mutex_lock(&pgtable_split_lock);
++		lazy_mmu_mode_enable();
++		err = split_kernel_leaf_mapping_locked(vstart);
++		if (!err)
++			err = split_kernel_leaf_mapping_locked(vend);
++		lazy_mmu_mode_disable();
++		mutex_unlock(&pgtable_split_lock);
++		if (err)
++			return err;
++	} else if (WARN_ON_ONCE(addr_splits_kernel_leaf(vstart) ||
++				addr_splits_kernel_leaf(vend))) {
++		return -EBUSY;
++	}
++
++	__remove_pgd_mapping(swapper_pg_dir, vstart, size);
 +	return 0;
 +}
- #endif /* CONFIG_MEMORY_HOTPLUG */
- 
- static struct kcore_list kcore_vsyscall;
-diff --git a/include/linux/memory_hotplug.h b/include/linux/memory_hotplug.h
-index ec71debc0673..10527722057a 100644
---- a/include/linux/memory_hotplug.h
-+++ b/include/linux/memory_hotplug.h
-@@ -140,6 +140,10 @@ extern void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap);
- extern void __remove_pages(unsigned long start_pfn, unsigned long nr_pages,
- 			   struct vmem_altmap *altmap);
- 
-+void arch_boot_carveout_enable(void);
-+void arch_boot_carveout_early(phys_addr_t start, phys_addr_t size);
-+int arch_boot_carveout_unmap(phys_addr_t start, phys_addr_t size);
 +
- /* reasonably generic interface to expand the physical pages */
- extern int __add_pages(int nid, unsigned long start_pfn, unsigned long nr_pages,
- 		       struct mhp_params *params);
+ static bool can_unmap_without_split(unsigned long pfn, unsigned long nr_pages)
+ {
+ 	unsigned long phys_start, phys_end, start, end;
 
