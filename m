@@ -1,80 +1,80 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 406E1606A323
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0652606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:30 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 21EF66B0657; Wed,  2 Dec 2026 04:55:04 -0500 (EST)
+	id 097FE6B0658; Wed,  2 Dec 2026 04:55:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1F92F6B0658; Wed,  2 Dec 2026 04:55:04 -0500 (EST)
+	id 049206B0659; Wed,  2 Dec 2026 04:55:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0BEAA6B0659; Wed,  2 Dec 2026 04:55:04 -0500 (EST)
+	id EC7C66B065A; Wed,  2 Dec 2026 04:55:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E499F6B0657
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:55:03 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 6BB5DC025B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:03 +0000 (UTC)
-X-FDA: 85498584486.28.5FEC66D
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 85EC04000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:01 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
+	by kanga.kvack.org (Postfix) with ESMTP id B7B816B0658
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:55:04 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 44B52C025B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:04 +0000 (UTC)
+X-FDA: 85498584528.10.B0246E8
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 62A8A40002
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:02 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
 	dkim=none;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
-	spf=pass (imf07.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
+	spf=pass (imf11.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205301;
-	b=gzmeqn1ymu6KMOVSn+czJDJ17ugEz0+FJCcp20guVbzeerg7LVKHigqX+BV7u6HCmp2Y02
-	nwOL7fpld9i9PtOIHHwSGZw7v6ZxXD+aea4r5S0P5Au63MYBhDmIu8pChWUNl4VWEV+4F/
-	Zq6N50sBD0xRz43Ih2ukiHGhhyCNUnE=
+	t=1796205302;
+	b=eTl/h4PDsrtlyOh50kQMRfjTfl2TeDHPl3Td70WD7bR6d+q0A/lV1O5c5QWI3+iWhJbYpG
+	a9EWEguUbxB8buyTeuTCkc7ZC/eprOlYiKHKvRGJDjodEFApTSwMAa1YYuMSggTkY5myU9
+	NhvTha+rW5l9jZ037zyHpU/YwCid8m8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205301;
+	s=arc-20220608; t=1796205302;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=jte/IcaDn/+8rgZYUB0jDy0efkmmQInBhUKAHLkK2+o=;
-	b=LoD+s/7apiBXHqU9QPvtkCic4j4aujDGOGlbTg20LOpQlaRAZ4V3HfykbQzJ0IoI4w+b2n
-	4NPbM0lchQiJcBc5d5nkCDtGPVz6jnMPuAzBD+DFZcZUYN1rTzwfzIMErYtGCUcJbBYEkE
-	IxgeuIzJaBO0JNTWGZir3MePG1Mq8fA=
+	bh=LhpGT+V8dcamTZJYtgXliKND0+4+4cGaJ3/2FKa1vHI=;
+	b=BW3PrSFiK+lWZEIvBxdyhM4tLHU3hTOtFIpYoWz91HCs3xko50gMuaC1Rb+0FLS+vrYvZX
+	WnWYnLJMt+pCYsyt4hdq+MfVK9TVJbTo9ypcyeWPbZtNjniUMqf68rjC5UEmJ0HqLZG6sI
+	DmosVMX0FcDg987ORQEb8ZVS4KekZGo=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
+	imf11.hostedemail.com;
 	dkim=none;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
-	spf=pass (imf07.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so117427425e9.1
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:55:01 -0800 (PST)
+	spf=pass (imf11.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso5976658f8f.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:55:02 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205300; x=1796810100;
+        d=1e100.net; s=20260707; t=1796205301; x=1796810101;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jte/IcaDn/+8rgZYUB0jDy0efkmmQInBhUKAHLkK2+o=;
-        b=CXEiFxy7r8iFXCf0tcr0jwJoxrUiUFnUlJG3njx0OfY34Ee81hQ+nZ8aesONBV+ITC
-         /FC2+D3FtB2XKCDED/rmGp2szDw5RdAz/57GeoZR51Rog5pB673JiRyBIvme8JwMOFZS
-         8zoAb+NBmLCCMlstVoLg/0c0Qpr0bf9xcd4tasb7gDQKdEhujN/Uh/ekVtViPSek4H1C
-         SawpSw7MncqMSiZ7Dr/NaybOMNrKFX01boRoLIL9Fzups/eSStCR2ZNancPotO8ZTt5a
-         AiCPcrwKqXqXAQ92FwvUHj7LXjO3lnNvKWAsEVk7P19KE+BxcB7Bf1ysRoyHyB9sztQj
-         TB0g==
-X-Forwarded-Encrypted: i=1; AL+hErF3iEKMXX4HI7NLkkWwvjhAaLSDTC7F7tdFMoq0R3T9zuzreYCY6Kh0gDvHj4VHiM0ZeJiRFKuqKA==@kvack.org
-X-Gm-Message-State: APuU4Z9oTGsf6D+C0u7H80RhSO3Q+FPCT+w9yWDwgAjWWf4n8UsOZ47W
-	IBokXlk7PPzF/aCR3foAgjYDxayqF8E6hje9PJr1mXOvpTV9H+OiZhenVPupcQ==
-X-Gm-Gg: AZFdTZeKwEfYK1wGC+7fgjeIm4W0XqBhdQQuznL41us5NzdsobiJDmSXq21rJKJXFSU
-	6TGd+YcmUV4ktomMS8QLfjBkJ4f9Bl2OobO6oVGPcqawCx7GrtLYHeSqTXxw/Vmp5ca5goVpGk2
-	i+v4Ekj1XCLQBtAvuMsT1CL7nqh+X8gs9UVDxMXhcfbnrrKux71ZO4F9e3mvbBOr5fNI4Osid6m
-	3K+v5RCdVQEF++4b9PAqEhtE6qpmkD93cton4iAL3L/5qrLC1tfO849oMOQfmTzOAQWdYRPM4BJ
-	aMj6eVkeZ0sf846/MvEIAF287Rt6YtZ32j1ZuypmGzh7OaOs8QOjyM9LT0pNWVpG7grdzhE9jGq
-	2PU6vchvJ2zaRh2kyt6i0/Mu4YgtrYJqMdLCS1A8ZFadxrMNp7ISStNup3Thz3wbEm15iaNwSz+
-	KTnO0LloCynz9/94AhYEVFdXShFDXx/8rPMZSfDMTn8xY0J88uy69TS2EBL3ZRdPEGwXAGtv3Ut
-	i7qcC+hxLzV9Ih1ihhoEdxY5SrIFhd47MeMyRXUoNdw8fk82yV2C59MON9FQeefJNkram8wra6Y
-	SZflRK7rWMUd8hRigjmv6bgikYsd+haTKISBS0Y=
-X-Received: by 2002:a05:600c:4e0d:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bb8882445cmr733098305e9.26.1796205300120;
+        bh=LhpGT+V8dcamTZJYtgXliKND0+4+4cGaJ3/2FKa1vHI=;
+        b=HjDICeZvFr4nTEInj0x5xO4UcL3jw4I+Tm3COdIzHrRy/25h9ZaCf0bEXlyStSJ68M
+         m3JtxYhyADoo7yac665SM4qI2d3KQ70iRk1lloM/g+m+iYvI7ucaBm4s0I1nIGIRj0+f
+         6NqwiN8b8BaWM2xAaE5AmvkkEYwDxd2iH2V3mNxXJqeJ4AL04KaKxdzTFpBVCGoH50Og
+         cBuz1340g77vfXLxwYmULboS5vSpgDLvFkpPMUAt1PWtN8knWaoyz6i8TO4FQTppPsAY
+         SwITevhDjiojSKX0Zh69NQxEU7YnxGJB5SNJesWl8o0GTjpDdulqdFnjkv1Ns39wieZf
+         6knA==
+X-Forwarded-Encrypted: i=1; AL+hErEuhjxLbVEOKS0x+dhYfKVPwKtF9fapHxFAAluHtMjnfu2BQcNZhRvTieeKiicxxrXvEWs+X6VY3A==@kvack.org
+X-Gm-Message-State: APuU4Z/2ZCfZgrvr3GLcmFvLGJdh/ny13QN6vbbHGxnqQE9Rq5dfFBYp
+	2hSpHjQ1dgsfwgJJIyQFhGKBX254/vezRyjR5FhqcdyuIufKnKyTmuh3
+X-Gm-Gg: AZFdTZcn0eTai1ESMnh8cy/qgyaH4QcMah53kdOrpQv2HwOJQaRUPJlXJZS933ljakJ
+	6Ni5mjezoIQB20HBantgGjQMgeLPsvKnHCZ6MmQCOsqMqqLUpLb9AYbexdrMpUXStRnqpOEg1XU
+	8IWNq9XXO1uxbVjO9EtBxbqF349jskZ8zDmepg8JugaHjp4REsNFjF3MSavSlQsRIGvftOinsPO
+	ulZ7Lf4QZm+oOdI1DviYp1EevJgB0JE2EJ54M1THos4K4o9BMFKin8qcKYYSZk35uIVWmqj1OvS
+	iiUa8Jx+5PpovpzScesaQsfbhe6eaLn7lgYcjRa9osSL8Pio8TBku3yBgGagDxVUm7uMwuEH+iv
+	59VULOlkJNEyEeMTuVrsVdW9mbM5bb+2NbyeerKTzn/PpDo4vfD6+i52fCdN4wDyBqdI5Ht2Mil
+	ccC/RVzznaeN5mlpUDVcruHBXxfFVE2eT++JulYKrm3DivsoPM89kzR1SuNvbEc6QRJquXRXftu
+	H0DZ5z2qNcycOz2VdlIGm3tW3lLIAybtxl0pnPkZ3x7mKjJR911TxkGfC+q+G5xCoT5myUkfYBR
+	COsLo2TZ9F3Zmf6pnACkPhaYdV3VochvvxQPToc=
+X-Received: by 2002:a05:600c:8b6b:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbba61a187mr281505945e9.7.1796205300967;
         Wed, 02 Dec 2026 01:55:00 -0800 (PST)
 Received: from tiehlicka (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.54.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.55.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:54:59 -0800 (PST)
+        Wed, 02 Dec 2026 01:55:00 -0800 (PST)
 From: Michal Hocko <mhocko@kernel.org>
 To: David Hildenbrand <david@kernel.org>
 Cc: David Rientjes <rientjes@google.com>,
@@ -85,31 +85,31 @@ Cc: David Rientjes <rientjes@google.com>,
 	<linux-mm@kvack.org>,
 	LKML <linux-kernel@vger.kernel.org>,
 	Chris Mason <mason@kernel.org>
-Subject: [PATCH 06/10] mm, oom: check oom victims prior to numa placement
-Date: Wed,  2 Dec 2026 10:53:59 +0100
-Message-ID: <20261202095450.296675-7-mhocko@kernel.org>
+Subject: [PATCH 07/10] memcg, oom: wait for rcu_call callbacks before retrying reclaim
+Date: Wed,  2 Dec 2026 10:54:00 +0100
+Message-ID: <20261202095450.296675-8-mhocko@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202095450.296675-1-mhocko@kernel.org>
 References: <20261202095450.296675-1-mhocko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 85EC04000E
-X-Stat-Signature: hupswbnoa53hy5cotrar17eybgzdk7xa
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 62A8A40002
 X-Rspamd-Pre-Result: action=add header;
 	module=dmarc;
 	Action set by DMARC
+X-Stat-Signature: udhtbzmd1sw3sza4xqqxjo7me1pg87df
+X-Rspam-User:
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam04
 X-Rspam: Yes
-X-HE-Tag: 1796205301-857317
-X-HE-Meta: U2FsdGVkX1+qLRfw1ui2vSNT2AEAYGfFILJt3yO8TPCL7teql/fHnMsYwhAEXOwKZTX0aGbcxgdQtwYipt12zcMOmsPL3z7IZzCbY2BD7jbgLwpDJiMuWjRCLFCTUekhCNQOIvQU8jtAzIs/6MxX/plw3J6yhOuxTbqN5e09Dm5puEF7BSIAsnKynejWtLAkPn/P86uyM/X1vXpibCkmwWU9FEYEi7iTEpTV7J9KXQADPyUiY1ENEYxKaOCvuUxqqwNauvCS4z0bz9V7KvzBDot4Twv8IMW2QEBjbXK8io4W7xz8pf2M4F7WCSgnsKsE0anUqFfp/EJBFdlOQQW4usSe4qekpk1kzA/4v9Tv2i+pnV8sLSGtS6k6lKcKp7FB3/fiHbZrXjI4kbC7P4Lbs+if/VdSP5Zk7yD2Fgnk4sb3BFmoV3GgTaOhjAjBPpv5/hQPaNxdFOsssiXQTleOp1umork6R/Sbs8SIk7EzAumMlMGL/r7pQZHiG8HE5xSu4zLzPxOPB+yvyYPEMmm2CFa+WUZWQuAIO71yqhohnViDp/v085qOCoLNA5RAiM0vfw/lGttCC/DwY2QDlnH8uU+rIXmgciMkq+7JaCt4RbPScChgLQwd+MfkfCHdU/L1yIv5g3x+g1Qdkov+gMCXfWNZOKSa8U53SX7K79JpQ1YQ9WRcagQq2pApJ1LT7rEsA3oxpuyzH3MtXcjX4tOLA/tXoI2ZbzMmWWzrUWU79C5VB7FrkaMO8JZLBkWfKgTitHTYnvs/fRBT83Z4RIvi6dW+X3aPCGTs7zFOyPpmIPJ3D0PKzWgv6I+oejCWDGWF48/rQIEKhmQceA7KH/ZhcfFqMlVaoKe9vpi1WtnpRdvuFttCYzO4hlNMncNxgcfvQjDGz0mjE6E2rW39AtHjCFW72q1z3SEQgIf3NKJIKHWkuth63SF0yMRlHA09jmITWBZGozifm/pQbRG0Bcg
- Uy0DPJDG
- sAqtmH9nS7sCyzDHGPtnmqOiGOPXFDyQAxvzJX5pS00hLAl10t3iCPJNPM677pNAkgsdvt1geJ+hHXiPdn2pOncH7cMVq0JtN8PwwDiZw5qaC90CErbx3M6mH3jm1HK7yv8bNsHmhQn9nmGfTZy0P1Tm4Lbkx+3X6blpaFjAZ7muic4YnwId3KcCRTY4EMUck9/J59R6XuzyBzZDOM8ySRdiJ+iLdU/uo//Sdtet/xfA7COx/oU0yX6qnzDkSorJcEJNG+cht01sF9gussrbL+SWcKJPR55VDSdo5EAtqROSfM6oqOU7AfPzKgDBD40l94ZaI7+qH0JNsJKGzCrKWorqfDSdTLqwyqpvFH1nhoy5KThra3e3pAS1w4DQhOS+oFg0fIfn84VfmeEWxI6mIW7I5qQp6v8e/i4iij/s1EP3Eu4y+/lw7obU2kS7zIXhWzehvENcV2SUkWAjaBwUH2VhZMze5ARa5FDNc59f36f6iVoks3WUEE+gmR4kgGZ0eruSswSWyEqhPnFf3vBnE++LPuzMDqdhlWUvO3DBY8CVVF7rZ7l4yFWvGsQ==
+X-HE-Tag: 1796205302-997231
+X-HE-Meta: U2FsdGVkX1/mamu5vaCwIxtsTYtuYAA6300EAyig1tXj7y0+LV602fUh9Sw7N9itE4ky8hignfe63zNO5IVVGbUSoR1hPiMzUovBpGF9tMk52IVRLyhsNyO/74Y5QMIbykaiMJfwVU3p3SuMYwqF+OG1wcKFpGL1SK47eBUjYJC4AFu8iL+fA7HmBFFZl2IJeWDHtVhwWBpIsZpgBdl5cDN+6gOJZb4hgbjiWjwvEHbWrl/WS5dzRzA79pxFq6rPSIrFYQjJaLUiPtvcWh6HeKiEGl34UQ+7OcrrXFacnh8ZqYcppL6q4dEJT47bMBW1D2jArNDOw8fLveSiDr9w4HAo9D6c5TtqSvWXcMjNnbXzTOIq3FK6EJ9MtWujAVk9CDGxA6UHKXPJvGCtOKpaOIVzhWLEvxk/CQi4dgJVdc/ho/hzsM0p1vqKWnYs3YeUJUWX9RrvJbZZiV67viYlQaZTWXvMkLPAB46k8/kkPZ+wmb63gXyADvfljbarCsAmDIf/h9g9Vn0o7+p2qyWIj1bjt8rqjbQEnKNk/EarVntiuACNn57UHXqS8LJL/aPaDG17gWI6yWBd8Lo4g+AThz5kY73rt/s9BWkQe+Md9Hw7y69Cn8oDCp82SqhbS1KEv9I8v15dqe5sXVqrDl5ggHhnkrg7ShFnJZDhVjyKuxF1bL8bbhG408RWQm+bOMlVjfk0sA6Mksq0va/c0LvGN+3QPfhvk3m7GF+yHc/wFNwJ0m6gNME8episg1jfruh9+iZqHIyDIizZpnaApxFSBScLXtBA+dBzQh1rp/n4tenL5LA15vnLpFZrfUiGHtYSVFBNWzcs9giE/pCWsh7A0jVxheLc+aBpqE1C/ABsAiTC5CNCpLsfV/hxGXAo2bhN9jTFcnTpcSxa1idnzJsqAmm9hErxsKzvOfmaujQU3D6MUgloUSwKEVxsnAhnq+mcMNMgb/14lyzWqjoIpsK
+ b5WqsP8T
+ qACQc+gi1BKSLZRsbq3sotf0Wuk+KtA8iOT4P+PgyIRB+xEfwR6HD7poQlK7gJQ6xX0Hv9lqXUGyidLWZ6Zql9mk2k9I9m831g5z1nMi5vF9bFFG2x32Yc8IIghma+leNK6KSZWa+wtdtr6yJKgBWlBUOa2CMbHBwn/UoX9KJBB8pCHCdaPr1g+ZlR1I1I2lIGcjjKpPesHniD5x/lPRZYpYT2tWY1fZiRed68mmhsXzRjbgGvuTOAiKyJ/nYejS6nbVjYkPR5sNlfaisn6R/+Bk0qjtwi1EkaTp8M60Eaw8wfAtVVYDp+5QcHtjESm+Rco6dc3to+osbqUMhtFXO02KIKnQyg5aynPLGjz/qAoeSsTfGq2XpLiCjGENHgXqjjGaS0b0sIcbxWjdH+sdJBnFK/pBpHf+0h7fkNhXTwvLFTlTwHgB9NGDpwrcEurMUZ9/q+eHlY4p062b++ysU+1EhwPXLqF6Nm6YmpQr6bNaL12VIVWYnDlVBNSF5Tmwh6AqBgeCf+vBBpk28I5dRs8req3hRn0OoiSX7heAuAn5Y1l7jIUhbzllGjdpibdmXC+anA7Jq2nkuCHK+zLeh2ufTm1btf0IKomLpQx1FptO+K+k=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,55 +120,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Michal Hocko <mhocko@suse.com>
 
-oom_evaluate_task checks oom_cpuset_eligible before potential inflight
-oom victims. This allows to have several oom victims on disjunct numa
-domains but it also allows to unnecessarily kill more tasks than
-necessary. But if we have tasks that consume memory in multiple numa
-nodes (e.g. via vma memory policy) then we can bail too early:
+In a memory cgroup with a small limit, the OOM killer can kill a task
+while most of the limit is taken up by memory that is already queued to
+be freed after an RCU grace period.
 
-TaskA (nodemask=1, vma->mpol=0), TaskB (nodemask=1)
+Memory that was passed to call_rcu() stays charged until its callback
+frees it. The task_struct and the credentials of an exited child are
+freed that way. With MMU_GATHER_RCU_TABLE_FREE, so are its page tables.
+Reclaim cannot free such memory, and call_rcu() does not throttle its
+caller. So tasks that fork short-lived children can fill the limit with
+memory that only waits to be freed. When a charge then fails at the
+limit, try_charge_memcg() reclaims and drains the per-CPU stocks. It
+then calls mem_cgroup_oom() without waiting for a grace period.
 
-OOM1(nodemask=0): TaskA killed
-OOM2(nodemask=1): TaskA invisble due to oom_cpuset_eligible but
-it will be freeing memopry from node=1 too.
-
-Check for existing oom victims before numa placement and bail out
-if there is any oom victim even if it could be in a different oom
-domain. This is a slow path and postponed OOM killing is almost always a
-better choice than killing that is too eager.
+Call rcu_barrier before retrying the charge after unsuccessful reclaim
+(slow path) to reduce this potential issue.
 
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Michal Hocko <mhocko@suse.com>
 ---
- mm/oom_kill.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ mm/memcontrol.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index 6dc9424e6a05..6ff1e93ec6e3 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -318,10 +318,6 @@ static int oom_evaluate_task(struct task_struct *task, void *arg)
- 	if (oom_unkillable_task(task))
- 		goto next;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 84f4a8fd4d16..a8dd933273c8 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2800,8 +2800,11 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+ 	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
+ 		goto retry;
  
--	/* p may not have freeable memory in nodemask */
--	if (!is_memcg_oom(oc) && !oom_cpuset_eligible(task, oc))
--		goto next;
--
- 	/*
- 	 * This task already has access to memory reserves and is being killed.
- 	 * Don't allow any other task to have access to the reserves unless
-@@ -334,6 +330,10 @@ static int oom_evaluate_task(struct task_struct *task, void *arg)
- 		goto abort;
- 	}
+-	if (nr_retries--)
++	if (nr_retries--) {
++		/* Wait for any potential call_rcu memory freers */
++		rcu_barrier();
+ 		goto retry;
++	}
  
-+	/* p may not have freeable memory in nodemask */
-+	if (!is_memcg_oom(oc) && !oom_cpuset_eligible(task, oc))
-+		goto next;
-+
- 	/*
- 	 * If task is allocating a lot of memory and has been marked to be
- 	 * killed first if it triggers an oom, then select it.
+ 	if (gfp_mask & __GFP_RETRY_MAYFAIL)
+ 		goto nomem;
 -- 
 2.56.1
 
