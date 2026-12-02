@@ -1,90 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CBC71606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0A93606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2m7zrgv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hp6jQ3An
 Received: by kanga.kvack.org (Postfix)
-	id DE8156B0640; Wed,  2 Dec 2026 09:36:42 -0500 (EST)
+	id A8BD46B0641; Wed,  2 Dec 2026 09:36:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D987A6B0641; Wed,  2 Dec 2026 09:36:42 -0500 (EST)
+	id A3CAB6B0645; Wed,  2 Dec 2026 09:36:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CADBF6B0645; Wed,  2 Dec 2026 09:36:42 -0500 (EST)
+	id 92BC96B0646; Wed,  2 Dec 2026 09:36:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 98F496B0640
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:42 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 30436120376
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 6139C6B0641
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:43 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id BE078C0387
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:36:42 +0000 (UTC)
-X-FDA: 85499294244.10.90A9F76
+X-FDA: 85499294244.12.DE62BF7
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 840EEC000F
+	by imf24.hostedemail.com (Postfix) with ESMTP id 2F379180013
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:36:40 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V2m7zrgv;
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hp6jQ3An;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796222200;
-	b=wki+FAESgv1pSfnhkHmK6R9ZkixBGdR30Q3YZ85rjAKykJfV2WEav7upjO/mjy94WZ9LwI
-	A0slO4wMO2awqAUHt2ykpReKrbiMZUpJujRaY6lun9UIL67r0+yFkpR/xDrH5ugwuaJ0XO
-	o8YjkqI/2TZoA6aJDVVMNJOUqKl5vqA=
+	t=1796222201;
+	b=0Pw6hz2K+UtwG8oznsY1Unk4EXnpZrxdjW70jv5TsxnpyVUmPdNdqlr9Y8ot0IrQ0V9ohB
+	9agmng4sr0TDB0nnqRw94UvxUBNeVOMfo2+Weh0NWPCbFlSXn7X5LyDO1wqX76rRkWWvkG
+	hdvYxAd2dC36CvzA1ilRy3CurPPvW+4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796222200;
+	s=arc-20220608; t=1796222201;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iOtCHAk7Cvjw0LDNP0GwT7TqRxLrjGmkpZtuSz6l9Sw=;
-	b=YEL7dh57+Lx535+Jw2AYlaWDAV0o4W36gCiqYrlogKmYzGR6tyh5cUkNK2Umlov/bYhrwT
-	mLnC+WytNMsXnmvAiic8NCIbncODH2sL3OtGPKsNvkoJoq+C7qEVfxrzC12GaM5zvQO3sE
-	d14vRiTgTXo5adFLFfv4gV2ihPna6vU=
+	bh=SkSrT2RaU01CAWdgRWkAYn5+fF+8LdFARgj2fnfNdIk=;
+	b=kc8rQMAzhIxCLLqMXR71qDqAC+HpbYubmwgT9pLmhV8xNh7dhT73X7DBKtJJhXJYYsrSoC
+	6yWXu048YqO+bDf2ppTjM3hp2NPtl+EPT9JiKOcFS5AmiFnA/dCDouRoUWNXqSMgnNvib8
+	cTU9jmS2TmukajQkELVnYV/VamrGL4I=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V2m7zrgv;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hp6jQ3An;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 226FA628A1;
+	by tor.source.kernel.org (Postfix) with ESMTP id B7501628A6;
 	Wed,  2 Dec 2026 14:36:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEB71F00893;
-	Wed,  2 Dec 2026 14:36:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E841F000C1;
+	Wed,  2 Dec 2026 14:36:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796222199;
-	bh=iOtCHAk7Cvjw0LDNP0GwT7TqRxLrjGmkpZtuSz6l9Sw=;
+	s=k20260515; t=1796222200;
+	bh=SkSrT2RaU01CAWdgRWkAYn5+fF+8LdFARgj2fnfNdIk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V2m7zrgv3pVvo+y8/0C4tfBn4WqBT+iwR6GK+z/bAmagUnynyV3auZuZv/giWg1hl
-	 DYyeBZ5CqC7KLOSwoDyYf1Of3Lv+emVGxZgICHfTB4dKWv3+soO7Fl4Ne52GX68O56
-	 UMABPB/F/c0r3vJwwV/HX3MUzRbik66VuXLIuscCo1Fxkt/1q1GZnR2dJ2fRsGPvCW
-	 8c6q5v572A1PChWGc/LH8QlD+fu1t/c1h2tD3A5YoDeznKboT6AJgwW1XJ3gBKiYJP
-	 kmfYyIa8iUL2732TPb3IE9EC5qbK3zPN7dtj/peIyqRXwF0xUglrkt022mkDgpYhap
-	 7aINBEDHw91oQ==
-Message-ID: <sashiko-outbox-245969@kernel.org>
+	b=hp6jQ3An9NteZQOEnXph74m5ylK2wI/fNZnmuXVaPjjrpI/jaY9ts70mY01NfZjHz
+	 1hDx1+8tpT/ujHwVuA2786OknDjs/EozxHV5xWvj+zEqxjjLM01ycMMg/XWdHQE90Z
+	 Sutx49mYK3yrVp8dTxIF0h5fzW1DdhoUC1nAQb4JWThyM2CkcgRyyg2Sw/2krds2N2
+	 oghWVK2o/vGmz97H/iwzqFdwNBkhIXTk1bl2VdkThEv0OBqfe9iw6qBxLtNA5+K9rW
+	 YRnaI7XZYzo/82ORT6RptnzatttlbX0gn/p6Q0+JvmsEyIT3NdUCO6yf3qdw929oAo
+	 TJbsinwEV4rEg==
+Message-ID: <sashiko-outbox-245970@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/8] fs: Avoid inode dirtying on last iput
+Subject: Re: [PATCH v5 4/8] fs: Basic infrastructure for offloading inode
+ reclaim
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jan Kara" <jack@suse.cz>, "Christian Brauner" <brauner@kernel.org>
 Cc: "Christoph Hellwig" <hch@infradead.org>, linux-mm@kvack.org, "Mikhail
  Rudenko" <xyzzy@yandex-team.ru>, "Andreas Gruenbacher" <agruenba@redhat.com>
-In-Reply-To: <20261201143522.483168-11-jack@suse.cz>
+In-Reply-To: <20261201143522.483168-12-jack@suse.cz>
 References: <20261201105733.18997-1-jack@suse.cz>
- <20261201143522.483168-11-jack@suse.cz>
+ <20261201143522.483168-12-jack@suse.cz>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Wed, 02 Dec 2026 14:36:39 +0000
-X-Stat-Signature: x4nf7891eo5b7ehnaiyyy5ewtaoudidc
-X-Rspamd-Queue-Id: 840EEC000F
-X-Rspamd-Server: rspam02
+X-Stat-Signature: 4k3hhuseczcdqd5if1zdx7szhr5qt9a4
+X-Rspam-User:
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 2F379180013
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796222200-309135
-X-HE-Meta: U2FsdGVkX1/09WlHP0OWfouDb+hWFGhLEivvVAFa+qwbjp9niHUxGSdFeXKllvjvNo2TupA74+R+LKVvIDCjudNGxGLTBxiZO80DJMIalJZp0GSxRsU8HfSpt4yYTlUTnAheyHvChbC8wWzGpjxUBZhKTHFdTmqXhPOorLcWCNnDaIlSiV887dia/t2+SEwZmMFHPY+CaNilKEmrz82q9jpoLwYiCK169f1w3Kz/EJp90SK5BNiANaYpN40glYVt70oO5pPqfffpgQ/vIYvVPpBJPP6pYp8J1OYh2bPK8Lewzy/gXJnlq/HX2Spnjhq6x6q1goPr1RjKL1Ds6Yb/n6uv4YWYCvnb4fmARRZisTERAzyh+eytkAzGpdE8GERCGmJWdWWHt0gwp/LiaPySjjEKKJiuYQK8DxaYpuhWe7M9wBxAxgiLfCkQ4N0PGSzEIixZg3fPRA7BWjsiXI2oAxjoM5XOzgS3UyaskJYJPYjL9wnqLe/4hP/Zqbjg+SiQZU+Y9mmBPDa7nL5ZWCW+xvmG52XEWntvupX84iIzUqgwamOwG/RTteTfuSnvuXWL77wWXBc1JSqUHttRJbBp1hSsSAkF0QWFv7CCIfcyERm+zelc6EqSYgy0u7HSgKVyghNVg/chy4DzQVIaB+pNFxCvgzk3UfzdKkOiQ4v0ueRGzp54Nnc7CxRaT3Twx7vyZ2zKBDEBiQPIuCLVNqT40IeAky7vJjrfIevftoADldihWD9WO5fgQlQ0zTlMFHlRS7CHHLK0UpLnD/q3Bqmkc0SGXfTj3LNESJYpUGolTKsMcNXCxM4ECalssjYZ3Qdi4voLVfvtC9yfNpmzv4CniAM3M5ixmJXU58SWSYBTq8ZQ2NiyHqTiQam1SNVJlD4rnjdTSYvbBIeHkQ4nkzX5bE4LQUPqgi6UWUFDiQQq+c+OxOEt9NT99zgSxSKxdo6IMF4Zv8bCDu5ump7dvRA
- nJejh43A
- 8TUIXJWZjUvyFQ+KU5ZF/TbxgQjV6SSyJ2QbQmcY4McIq1gzOTaLuibHUJIkzUdVErZRtO/7R2qZxgbMMSobSAUpj94Y/M839uipIzRHfE98nWYrhM/lP8joAyuDjKq5K8DPaTDMLRCxQH4YtOtzwm1BxH2/YzAuKuGVeKGYB26Va5KiUOKcWESX1FYm8krNcoDql/V6F84iuOLeITIIfL/xtYtBp+4a1IxWf9O1BC458qsO1AyHDKIpvzVDSNOycn391EJbXMr7OnZjoKWUzXMB8iep/VAG08eAEHTtSqyPLp5ga5KjLdBf3o43ihl8eGmeJpsQj32f6xPJ71Tg1zs9d4GGvdXDe7bYBdvkRE3QYqwToju4JxyEk6In91xPyCMZKdhF1OZgky8eg6DDXUwNF6ql5S9+poH5cE1ldjgNpTNgPXcB5KPwwUchEnvoAL7bU8iLPU0gWMx2s/UTEiOiIUVE8Tb12Kv7xN69x2pU/O+99vMNHFj4QmN5b9M8jv4nbL8TFc0vnfDrq1F5ysGlkLzAMoPEBJ4bqH4DH2Vkb7LJpjvX68k7nYDFnm1e1jKFQA5AvlERmL7p2184ABa5NlVwa+EThMf/Rhoa/1ImbtqhnRmlhKHECrlZ3D6GcHurUaX80JBp+svgfFrb4ELE9+YDNQa3cpHvAyC/UxfkaHDoYIbLS+9gKhsFu8hyuc9hBZYxd9uh2lKS9YwITy/VNTdqIweDcvCrsPFuktTXd+huWaaqeyLINYpbmswi8zGSiqjwQAMRqUm9OeRzGR/H6CcR75VRnZYzK
+X-HE-Tag: 1796222200-340741
+X-HE-Meta: U2FsdGVkX1/YpIGCMAz9UY/hpfS3tCcuhhZGy2UQF4YqN1rIuU+zFffFvnUerHP5kCW8jdsEim3SGuLWdR4lg2qNMqr8w2x5by62O8N5X3iGJhJa8msbXzhhX4qtWmXVyiDSNJvWmqSEgGGWRGu3JCBxPJSuhIZumCDSfb2PX6x+gNXEANuG6vXQU8nu2+sgVBKEklPnVHUg90qVun6AsJQTpR84rjzPt/qd2p7s/iLetXvS86byHLpe0PudMmb7JlM/SgOzOSpeUxMHL0jIMfCWh0RgZig/liBiFNOsyhDi9wM4TrG/mkjz/eM555/xwCAyFmSjKqFa1nrMVwoReQ6alIduv5tPKj/Rr6c2Y5GraHVksuAh+W+s27MYeQoqVFwm9Xz1OQqH9sk/p8kR77OBgZYBItwtGolq3WIGuDvdRcIv6FzlXUXcaiQjridOnQusbJGulqU/pt3KvZ0iVsc0JTBA5Icr9iICu+sp/V6Q1BVyDpuga/9ksdQYEAqwCWCVFSf8hRqHIyup0nnNXjCiQMKvKvzt9TFI7hTMvhud/v2r87jKO1KZDCxQMrX+WQxxhIQ4x0w0IStM5zbgAUPdzQ3dHxNIJzgmIoXuvJ7LQJss4vy7dvLqRX29PnIzX4gMIpWQjeccmJmXnV7QR5yAYZxceXIgflGh+COv8xojMWa2MUofwxt4ng+XnsXEH6ZxVevL3lotWav2yccRRQIMJG9A/qjzB5yuf+zQXS2xgYnfLflFE9AMBzHAYqKnSSMUOgNwmEagzKIY5Ni+ikGwl5PgXlkSRSrlEnAcZG5pPQuVkyTLsEhzMZjdJb5xrIAxND3buFA9q1mfhkbYHIm+5HnXQZzf2Qji5YNNOCVxTB4oqTb9RRx1ogklpqmPIws1Y+g0TwD/e5quhTaejhx/9FNnPwnjKNQ/y3iy47zhxmRRYGduNATyd1YSdTPeWEfew10d6tn6/I8eLHC
+ ekNsG2rQ
+ MrMQaMquDC/W1TLw7gLUbMuru38GUTt91cjeuK04yp1NKM3y4Z14r5XOtsGXskLrgXtuSbRN3UJKneLDOcUsfreDfzgFDf2+C+9SHdUQvR4cIu290p9sjIC2aynkv10oLE0ru6qFsCbHvZgIbzVwEsXd908taExmevZ02VGGChcC8XpmFLycFH9ivsPv//0OmNrfghCUDIRkn6hrgwu5FPItodD3q3tj/F/4PBDcOuBRX/eeu9vgv/l7IjioqeSNuCUK90P/QfBEHgMeMnhcovMGrG19xnsxZFwRxN/j/k2Z7Wx5hnp/58pefTXZy9ERPVJf4JZ7FzUUQmAUG0g0mJHE4a4y6Gd0yhWFD027ytTMfCQwqor2uc3Wi9MF7fRxyAvwhj88KHRM7bRWgOMN9Q6I5w8StWwGeGSu0V3400RPsaIq95XBnwndCVcSpQKo9Yk1IP8gvWau6JO8pG7mW5pinw6zWicfClAwfo/rVg37jCokV52u8e9RB66io3fV6UzHbbvQNFm82GwhI1i/hs29k3/2y5OKG6HX3Rm7x0+Flf7q1Uj/1NvzaAy+yz4YCO32hu5DxE6Q9eO6VBTOdkWsGZO8TIiguMYGPemY5b8blVgHkC3up5HcangRdG5qpX1stcJ6PYQUoTnPuV1sMe5U+SdAPNUzUf7QcPiwdpTyhPdQd+8GgehGnONqreIqVSmFsMfh0sU1qFpMOSDrYo4qvQAyT9Ka2osNCO4YjTiHuel0q+lvrZAG1IUFmvhK29kPYt3ier3dq78/XkSaNUf8mp+yNTzy6htPz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,257 +95,118 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] writeback: missed delayed wakeup for unused inodes on
-  b_dirty_time
-- [Medium] fs: queue_dirtytime_writeback() queues unhashed and evicted
-  inodes
-- [Medium] writeback: redirty_tail_locked() puts unused inodes at
-  b_dirty_time head
-- [Medium] writeback: clobbered dirtied_time_when persists across
-  __mark_inode_dirty()
-- [Medium] fs: lost lazytime timestamps in iput_final() when
-  drop_inode() returns 1
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] fs: max_active in deferred_reclaim_init() halves reclaim
+  worker concurrency
 --
 
-commit 84464a49204ee2cc47ba9c4cc55f3f3c862e495d
+commit 78588b33f83dd121e8205d253bf4506e512f1879
 Author: Jan Kara <jack@suse.cz>
 
-fs: Avoid inode dirtying on last iput
+fs: Basic infrastructure for offloading inode reclaim
 
-This commit replaces the synchronous sync_lazytime() call in iput() with
-queue_dirtytime_writeback(), moving unused inodes with dirty timestamps to
-the head of wb->b_dirty_time with an expired dirtied_time_when timestamp so
-that periodic writeback flushes them.
+This commit adds infrastructure to mark inodes with I_DEFER_RECLAIM and
+offload their eviction from prune_icache_sb() to a dedicated unbound
+workqueue with parallel workers.
 
-> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-> index ec65ec6e48e7d..44f68a8c146f2 100644
-> --- a/fs/fs-writeback.c
-> +++ b/fs/fs-writeback.c
-> @@ -1541,6 +1541,24 @@ void sb_clear_inode_writeback(struct inode *inode)
->  	}
->  }
-> =20
-> +static void inode_add_dirtytime_head(struct inode *inode,
-> +				      struct bdi_writeback *wb)
-> +{
-> +	unsigned long new_time;
-> +
-> +	new_time =3D jiffies - dirtytime_expire_interval * HZ;
-> +	if (!list_empty(&wb->b_dirty_time)) {
-> +		struct inode *first =3D wb_inode(wb->b_dirty_time.prev);
-> +		unsigned long first_time =3D READ_ONCE(first->dirtied_time_when);
-> +
-> +		if (time_before(first_time, new_time))
-> +			new_time =3D first_time;
-> +	}
-> +	inode->dirtied_when =3D new_time;
-> +	inode->dirtied_time_when =3D new_time;
-> +	list_move_tail(&inode->i_io_list, &wb->b_dirty_time);
-> +}
-> +
->  static void move_to_dirtytime_locked(struct inode *inode,
->  				     struct bdi_writeback *wb)
->  {
-
-[Severity: Medium]
-When writeback skips an unused I_DIRTY_TIME inode and calls redirty_tail()
-or redirty_tail_locked() (for example when super_trylock_shared() fails in
-__writeback_inodes_wb() or when writeback_sb_inodes() filters for a
-different superblock), does calling move_to_dirtytime_locked() ->
-inode_add_dirtytime_head() put the skipped inode back at the oldest end of
-wb->b_dirty_time (wb->b_dirty_time.prev) with an expired dirtied_when?
-
-On the next iteration of wb_writeback(), queue_io() -> move_expired_inodes()
-will immediately see the skipped inode as expired and move it back onto
-wb->b_io, busy-retrying it instead of deferring it to the tail with
-dirtied_when =3D jiffies.
-
-[Severity: Medium]
-Can clobbering inode->dirtied_time_when to jiffies -
-dirtytime_expire_interval * HZ here (and in queue_dirtytime_writeback())
-leave a permanently expired timestamp on the inode after I_DIRTY_TIME is
-cleared?
-
-Neither sync_lazytime() nor __mark_inode_dirty(inode, I_DIRTY_INODE) resets
-dirtied_time_when, and __mark_inode_dirty(inode, I_DIRTY_TIME) only updates
-dirtied_time_when when !was_dirty and !(i_state & I_SYNC_QUEUED):
-
-fs/fs-writeback.c:__mark_inode_dirty() {
-	...
-		if (inode_state_read(inode) & I_SYNC_QUEUED)
-			goto out_unlock;
-	...
-		if (!was_dirty) {
-			...
-			inode->dirtied_when =3D jiffies;
-			if (dirtytime)
-				inode->dirtied_time_when =3D jiffies;
-	...
-}
-
-If the cached inode is reused and has I_DIRTY_PAGES or I_SYNC_QUEUED set
-when its timestamps are dirtied again, dirtied_time_when retains the
-clobbered value from hours ago, causing __writeback_single_inode() to call
-sync_lazytime() immediately on the next data writeback pass.
+> diff --git a/fs/inode.c b/fs/inode.c
+> index 4b13125f0678c..1f2f31d0f055c 100644
+> --- a/fs/inode.c
+> +++ b/fs/inode.c
 
 [ ... ]
 
-> @@ -2986,6 +3002,50 @@ void __mark_inode_dirty(struct inode *inode, int f=
-lags)
+> @@ -1017,6 +1036,39 @@ static enum lru_status inode_lru_isolate(struct li=
+st_head *item,
+>  	return LRU_REMOVED;
 >  }
->  EXPORT_SYMBOL(__mark_inode_dirty);
 > =20
-> +/*
-> + * If inode has dirty timestamps to write out, make sure flush worker wr=
-ites
-> + * them out during its next periodic writeback writeout.
-> + */
-> +void queue_dirtytime_writeback(struct inode *inode)
+> +/* Number of inodes to process in one reclaim batch */
+> +#define INODE_RECLAIM_BATCH_SIZE 16
+> +
+> +static int get_deferred_sb_id(struct super_block *sb)
 > +{
-> +	struct bdi_writeback *wb;
-> +	unsigned int i_state;
+> +	return hash_ptr(sb, 32) % deferred_reclaim.workers;
+> +}
 > +
-> +	lockdep_assert_held(&inode->i_lock);
+> +static void queue_deferred_reclaim(struct super_block *sb, int count,
+> +				   struct list_head *list)
+> +{
+> +	int id =3D get_deferred_sb_id(sb);
+> +	struct deferred_reclaim_queue *queue =3D
+> +					&deferred_reclaim.queues[id];
+> +	int i, wake_count;
 > +
-> +	wb =3D locked_inode_to_wb_and_lock_list(inode);
-> +	spin_lock(&inode->i_lock);
-> +	i_state =3D inode_state_read(inode);
-> +	/* Written back while we dropped i_lock? */
-> +	if (!(i_state & I_DIRTY_TIME))
-> +		goto out_wb_lock;
+> +	spin_lock(&queue->lock);
+> +	list_splice_tail(list, &queue->list);
+> +	atomic_add(count, &sb->s_deferred_reclaim_count);
+> +	spin_unlock(&queue->lock);
 > +
-> +	/*
-> +	 * If the inode is dirty, next writeback will come soon so we don't
-> +	 * need to do anything. If it is under writeback, we cannot touch dirty
-> +	 * lists now so we handle moving the inode after writeback is complete.
-> +	 */
-> +	if (i_state & (I_SYNC_QUEUED | I_SYNC | I_DIRTY)) {
-> +		/*
-> +		 * Clobber dirtied_time_when so that timestamps get synced on
-> +		 * next inode writeback.
-> +		 */
-> +		inode->dirtied_time_when =3D jiffies -
-> +						dirtytime_expire_interval * HZ;
-> +		goto out_wb_lock;
+> +	/* Make sure enough workers are woken for queued inodes of this sb */
+> +	wake_count =3D DIV_ROUND_UP(atomic_read(&sb->s_deferred_reclaim_count),
+> +				  INODE_RECLAIM_BATCH_SIZE);
+> +	if (wake_count > deferred_reclaim.workers)
+> +		wake_count =3D deferred_reclaim.workers;
+> +	for (i =3D 0; i < wake_count; i++) {
+> +		queue_work(deferred_reclaim.wq,
+> +			   &deferred_reclaim.work[id]);
+> +		id =3D (id + 1) % deferred_reclaim.workers;
 > +	}
-> +
-> +	/*
-> +	 * Move inode to the beginning of dirty queue so that it gets written
-> +	 * out during the next periodic writeback.
-> +	 */
-> +	inode_add_dirtytime_head(inode, wb);
-> +	/* Wake up flush worker to ensure timely flush of the inode */
-> +	wb_wakeup_delayed(wb);
-> +out_wb_lock:
-> +	spin_unlock(&wb->list_lock);
 > +}
 
-[Severity: Medium]
-Can an unused inode placed at the head of wb->b_dirty_time miss periodic
-writeback scheduling and stay off the LRU for up to
-dirtytime_expire_interval?
+[ ... ]
 
-If queue_dirtytime_writeback() hits the I_SYNC_QUEUED | I_SYNC | I_DIRTY
-branch while __writeback_single_inode() has already passed its
-dirtied_time_when check, writeback finishes with I_DIRTY_TIME still set and
-calls move_to_dirtytime_locked().  For icount_read(inode) =3D=3D 0,
-move_to_dirtytime_locked() calls inode_add_dirtytime_head() and
-wb_io_lists_depopulated() (which clears WB_has_dirty_io when b_dirty, b_io
-and b_more_io are empty) without calling wb_wakeup_delayed(wb).
-
-Similarly, even when queue_dirtytime_writeback() calls
-wb_wakeup_delayed(wb), b_dirty_time does not set WB_has_dirty_io.  If
-wb_workfn() runs before wb->last_old_flush +
-msecs_to_jiffies(dirty_writeback_interval * 10), wb_check_old_data_flush()
-returns 0 and wb_workfn() only re-arms wb->dwork if wb_has_dirty_io(wb) is
-true, leaving wb->b_dirty_time unscheduled until wakeup_dirtytime_writeback=
-()
-runs hours later.
-
-[Severity: Medium]
-Can queue_dirtytime_writeback() place unhashed non-blockdev inodes onto
-wb->b_dirty_time or clobber timestamps on inodes that are still in use or
-about to be evicted?
-
-__mark_inode_dirty() sets I_DIRTY_TIME in i_state before skipping dirty-list
-insertion for (!S_ISBLK(inode->i_mode) && inode_unhashed(inode)).  Because
-queue_dirtytime_writeback() does not check inode_unhashed(inode), and drops
-inode->i_lock in locked_inode_to_wb_and_lock_list() without rechecking
-icount_read(inode) =3D=3D 1 or inode->i_nlink after re-acquiring i_lock, it=
- will
-link unhashed inodes onto wb->b_dirty_time and clobber timestamps even if
-another thread grabbed a reference while i_lock was dropped.  It also queues
-and wakes writeback for I_DONTCACHE or unhashed inodes that iput_final()
-immediately evicts.
-
-> diff --git a/fs/inode.c b/fs/inode.c
-> index f2003ae753745..4b13125f0678c 100644
-> --- a/fs/inode.c
-> +++ b/fs/inode.c
-> @@ -2052,7 +2052,6 @@ void iput(struct inode *inode)
->  	if (unlikely(!inode))
->  		return;
-> =20
-> -retry:
->  	lockdep_assert_not_held(&inode->i_lock);
->  	VFS_BUG_ON_INODE(inode_state_read_once(inode) & (I_FREEING | I_CLEAR), =
-inode);
->  	/*
-> @@ -2065,14 +2064,14 @@ void iput(struct inode *inode)
->  	if (atomic_add_unless(&inode->i_count, -1, 1))
->  		return;
-> =20
-> -	if (inode->i_nlink && sync_lazytime(inode))
-> -		goto retry;
-> -
->  	spin_lock(&inode->i_lock);
-> -	if (unlikely((inode_state_read(inode) & I_DIRTY_TIME) && inode->i_nlink=
-)) {
-> -		spin_unlock(&inode->i_lock);
-> -		goto retry;
-> -	}
-> +	/*
-> +	 * If inode has timestamp updates pending, queue flushing them now as
-> +	 * otherwise the dirtiness could be preventing the inode from entering
-> +	 * LRU for hours.
-> +	 */
-> +	if (inode->i_nlink && inode_state_read(inode) & I_DIRTY_TIME)
-> +		queue_dirtytime_writeback(inode);
-> =20
->  	if (!atomic_dec_and_test(&inode->i_count)) {
->  		spin_unlock(&inode->i_lock);
+> +/* Maximum number of inode reclaim workers */
+> +#define MAX_RECLAIM_WORKERS 16
+> +
+> +static void __init deferred_reclaim_init(void)
+> +{
+> +	int workers =3D MAX_RECLAIM_WORKERS;
+> +	int i;
+> +
+> +	/* Scale down the number of workers for small systems */
+> +	if (workers > num_possible_cpus())
+> +		workers =3D num_possible_cpus();
+> +
+> +	deferred_reclaim.workers =3D workers;
+> +	deferred_reclaim.work =3D kmalloc_objs(struct work_struct, workers);
+> +	deferred_reclaim.queues =3D
+> +			kmalloc_objs(struct deferred_reclaim_queue, workers);
+> +	if (!deferred_reclaim.work || !deferred_reclaim.queues)
+> +		panic("Failed to allocate deferred inode reclaim queues");
+> +
+> +	deferred_reclaim.wq =3D alloc_workqueue("deferred-inode-reclaim",
+> +			WQ_FREEZABLE | WQ_MEM_RECLAIM | WQ_UNBOUND,
+> +			workers);
 
 [Severity: Medium]
-Can this lose pending lazytime timestamp updates when ->drop_inode() returns
-1 on a linked inode?
+Can setting max_active to workers cap the workqueue at half of its
+intended concurrency during a sustained reclaim backlog?
 
-Previously, iput() called sync_lazytime() before iput_final(), invoking
-->dirty_inode(inode, I_DIRTY_SYNC | I_DIRTY_TIME).  Now I_DIRTY_TIME is only
-queued on wb->b_dirty_time, and when op->drop_inode(inode) returns 1 in
-iput_final(), the drop branch skips write_inode_now(inode, 1) and evicts the
-inode directly:
+When deferred_reclaim.work[id] starts executing in process_one_work(),
+WORK_STRUCT_PENDING_BIT is cleared while the work item retains its
+nr_active slot until inode_reclaim_deferred() returns.  Because
+queue_deferred_reclaim() always starts queuing from the same base id for a
+superblock, any subsequent call while work[id] is still running in
+inode_reclaim_deferred() re-queues that executing work_struct.
+__queue_work() then acquires a second nr_active slot for the same
+work[id] and wakes an idle kworker, which detects the execution collision
+in assign_work(), moves work[id] to collision->scheduled, and goes back to
+sleep while keeping the second nr_active slot pinned.
 
-fs/inode.c:iput_final() {
-	...
-	if (drop) {
-		inode_state_set(inode, I_FREEING);
-	} else {
-		inode_state_set(inode, I_WILL_FREE);
-		spin_unlock(&inode->i_lock);
-
-		write_inode_now(inode, 1);
-	...
-}
-
-For example, during unmount of a lazytime gfs2 filesystem, gfs2_kill_sb() ->
-gfs2_evict_inodes() sets SDF_EVICTING so gfs2_drop_inode() returns 1 for all
-linked inodes before kill_block_super() runs, and evict_linked_inode() skips
-writing the inode because gfs2_dirty_inode() was never called to copy the
-timestamps and set GLF_DIRTY.
+Once workers / 2 work items are running and have been re-queued once, all
+max_active slots are consumed (or even earlier per node on NUMA systems
+where max_active is distributed across nodes).  The remaining idle
+work[(id + i) % workers] items are placed on pwq->inactive_works and
+cannot start because running workers do not exit inode_reclaim_deferred()
+until all queues are completely empty.  Since the number of concurrent
+workers is already bounded by the deferred_reclaim.work array of size
+workers, passing 0 (or WQ_MAX_ACTIVE) as max_active to alloc_workqueue()
+would avoid the nr_active exhaustion, though re-queuing active work items
+will still cause extra kworker wakeups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201105733.1899=
-7-1-jack@suse.cz?part=3D3
+7-1-jack@suse.cz?part=3D4
 
