@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA50A606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28E89606A684
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=HMWCaLLh;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=nGYn+knj
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=EbuzkYNf;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+n1lFCIw
 Received: by kanga.kvack.org (Postfix)
-	id 0475E6B0619; Wed,  2 Dec 2026 02:17:37 -0500 (EST)
+	id AA8626B0623; Wed,  2 Dec 2026 02:17:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 01FB26B061B; Wed,  2 Dec 2026 02:17:36 -0500 (EST)
+	id A582C6B0624; Wed,  2 Dec 2026 02:17:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E77E06B061D; Wed,  2 Dec 2026 02:17:36 -0500 (EST)
+	id 8FA656B062A; Wed,  2 Dec 2026 02:17:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C476A6B0619
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:17:36 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 44C93401E1
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:36 +0000 (UTC)
-X-FDA: 85498187712.01.08AB9D7
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 640426B0623
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:17:41 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id EA5B4A01F3
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:40 +0000 (UTC)
+X-FDA: 85498187880.20.49C6074
 Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 1BAF84000A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:33 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=HMWCaLLh;
-	dkim=pass header.d=konsulko.se header.s=ed2 header.b=nGYn+knj;
-	spf=none (imf12.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
+	by imf18.hostedemail.com (Postfix) with ESMTP id 9CF971C0008
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:38 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=EbuzkYNf;
+	dkim=pass header.d=konsulko.se header.s=ed2 header.b=+n1lFCIw;
+	spf=none (imf18.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
 	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796195854;
-	b=uFeqRLRxHZwsID3Vwop12qKqhVVehRlNh+Dg6WlhOdu7f+75bxK78bfaOVSaYoN3zWdBxb
-	zT6Gdc3Q87MDNaNAWSrnqpWFzcolwHM0rZ9GdSepBpErJIhHWf8nRdO3oQeXw2UCfOZ0p9
-	9TTjHhjplUHwRzwDgDa8nqOIzx4bnBY=
+	t=1796195859;
+	b=LOAk/rA6UeIPkJxq7lUhnkKQFR9HW8coxyaFkkvr3Wrmd8yU1KZ3HUJNIuP9wbsB8IwTkH
+	S5vvM/32yQZcID4CAwiswRmsLr+ePHb9shLHiZFDkQ229e3CJE3uU94DrGrUfV6YGYEW4G
+	+Z3adcM+Wq8gMxgG8MhUtDYvRcYkV9U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796195854;
+	s=arc-20220608; t=1796195859;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=NqXMhnZ0NuY2LLhBduGmkc6X0/KhR/d6RyEzTwzki7k=;
-	b=l4/SJJToyK8mH9U5zNFn1tUyl07h72W/L6OOBG9j5+xW0xb0w/wWKyO28UenX4lfEjTDqt
-	CRGkTmj+IEHniVPbO9IDbJ8aR8ymkiTHIsk51hhOyxXLWG1gMWghARDPcYkJsFK4Rc/+xA
-	4U+QhcYA+US3yt84v6bnmTr9Y+SVIHE=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=ayZ5l8ghNjAD66XfJz/FiOm1+5gr/xiCh8SB/nUoZiQ=;
+	b=dIG1rxUXMxDOAMFfqHgSiL0yXBEMCXMynIbmaWn0OJ14EohnaLb11u7RywSsUlqFJN8MQI
+	hCYxdfH9oACfV02fGLp7mYW6BBhdb/NdKNxgQ5ogVlSuSxJ/m05bjPiplEXPoNiXcEuwKV
+	WjkxacMM5DowUZbBimsIqybOxEs4Ri8=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=HMWCaLLh;
-	dkim=pass header.d=konsulko.se header.s=ed2 header.b=nGYn+knj;
-	spf=none (imf12.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
+	imf18.hostedemail.com;
+	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=EbuzkYNf;
+	dkim=pass header.d=konsulko.se header.s=ed2 header.b=+n1lFCIw;
+	spf=none (imf18.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
 	dmarc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796195850; x=1796800650;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796195857; x=1796800657;
 	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=NqXMhnZ0NuY2LLhBduGmkc6X0/KhR/d6RyEzTwzki7k=;
-	b=HMWCaLLhfCUJO9fSO4N9pRubJIpsBFeTc4UCCK2FZP2kbjA1yM5N29tzKG9PHPi6TvgyLoVQKBekk
-	 Oue5WwXmLPRTHd80mAbidHNFFIpw/YCJePE7RclK5S1nxJtbAwZ2gnwSWS2uQ6UHgbkgIoSYGPNwup
-	 pIM8WqlmHQK1qCsPorEfKhaAqffAtp5rWs8tI/z3TIKycv311NuJJQUzwWb4bMr/aHaJkl0GoEm9Rd
-	 LkWbJvBSsfObFgXamcmf47tsNewYKpAyNcI/zdEcLIOoDll9ctw/Z0eSr0u5cbqnZw7An+uemNWXlm
-	 sFAkUap3MBodPORDf2Y0LwR/+A0jAKQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796195850; x=1796800650;
+	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
+	 subject:cc:to:from:from;
+	bh=ayZ5l8ghNjAD66XfJz/FiOm1+5gr/xiCh8SB/nUoZiQ=;
+	b=EbuzkYNfM9vbnnT7lzIzFXbgQ15h0CAXarZ0nrq3Q4hsfCvLMslICj0wo498PdYYvEYCnFD4uxJlx
+	 8dwuxBa9g+5lUR65QEwJ9+CI8EEJqehcH1AOO8qJZ3q6y1EmRevyZ8uL0GNOl41iq+Qv6qaRiVHtgu
+	 eMv0ZLWcmtm/mFlM78T9fc9G5cR9hjh0vKdA6dd5Xv2z+ir3kxCu+13bFvSszT9vJ/uFiDyW0nVTxv
+	 fx/zwMbZc/6ldbmmrZPIm5ndufNIiuc5Au2gLmqVEzNMQXH0UOmV+jegA1I4NYQ1XTN9zKiEPG4auu
+	 lqu+2YRnsBB3mNR1Tj5cWZT4ebSvE5w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796195857; x=1796800657;
 	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=NqXMhnZ0NuY2LLhBduGmkc6X0/KhR/d6RyEzTwzki7k=;
-	b=nGYn+knjutv5KUQoyZdpZH+GzHc1sjk3ogBP7c1STyNSMxISVPZf6qb4SKymclRxDMQ0ZnVQFrQZH
-	 F04CeutDw==
-X-HalOne-ID: 6c01c2e8-ee20-11f1-9975-23805aedcc77
+	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
+	 subject:cc:to:from:from;
+	bh=ayZ5l8ghNjAD66XfJz/FiOm1+5gr/xiCh8SB/nUoZiQ=;
+	b=+n1lFCIwM4CXoV0krcpuJChrRDUaqyqK4i4OxYwHrott6HoKPIdGhcOWMFAx39W+KroftVEj3QepI
+	 Fd/sMaXDA==
+X-HalOne-ID: 71ea76d5-ee20-11f1-998f-23805aedcc77
 Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-215.cust.tele2.se [90.129.126.215])
 	by mailrelay4.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id 6c01c2e8-ee20-11f1-9975-23805aedcc77;
-	Wed, 02 Dec 2026 07:17:29 +0000 (UTC)
+	id 71ea76d5-ee20-11f1-998f-23805aedcc77;
+	Wed, 02 Dec 2026 07:17:35 +0000 (UTC)
 From: Vitaly Wool <vitaly.wool@konsulko.se>
 To: Jens Axboe <axboe@kernel.dk>,
 	Andreas Hindborg <a.hindborg@kernel.org>
@@ -91,26 +91,30 @@ Cc: Boqun Feng <boqun@kernel.org>,
 	linux-block@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
 	linux-mm@kvack.org,
-	Vitaly Wool <vitaly.wool@konsulko.se>
-Subject: [PATCH v2 0/2] rust: block: add rbrd, a RAM backed block driver
-Date: Wed,  2 Dec 2026 08:17:21 +0100
-Message-ID: <20261202071723.120957-1-vitaly.wool@konsulko.se>
+	Igor Belousov <igor.b@beldev.am>,
+	Vitaly Wool <vitaly.wool@konsulko.se>,
+	"Claude Opus 5 . 5" <noreply@anthropic.com>
+Subject: [PATCH v2 1/2] rust: page: add guarded pages
+Date: Wed,  2 Dec 2026 08:17:22 +0100
+Message-ID: <20261202071723.120957-2-vitaly.wool@konsulko.se>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202071723.120957-1-vitaly.wool@konsulko.se>
+References: <20261202071723.120957-1-vitaly.wool@konsulko.se>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 9CF971C0008
+X-Stat-Signature: igfmabcmmofttdekeo4i68qmxqgc4xan
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 1BAF84000A
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: axsxgo7u3uaomtmh3mwdiqwfyyuy97hf
-X-HE-Tag: 1796195853-452669
-X-HE-Meta: U2FsdGVkX18YGodYyPNN2fszZrIYMMHzLH6grdgHzPwisKdcIEfDCAKLjXdtGNKjoy/0TaOuspAdD1O8kPJIAzlXjHUQinsT69tfsrn2SKD98gP5WX6dxO99GH9BybQw6HlSnrAk6IVuii33BVaKDUGeXgPu19EHNHPcv4XfChGpsw6XkJ4doCvljt3qPWbXPfpGBCUs4IHOX5OSInn8A8FbUoSkJejhyGT/P6yX5UM5ZGFUZ+nZqaRJ8c6Tdy9YYo42p5beTB+m/bvZyPzfglHGzC2KMqtU71Pid5XZ/Mr1jvWIMYWhr2zpyPC/ibPEQSAaqB/xrfdwkCqVvcLli19FkSrhitQee/PytSteGi5rfYSuB38iO3TctnzGKvGd/oDta29V+K5ugvUf0clkiqNmeeVatXp3vaFJZHTcIJaSfdbgDYaYmxTY0uQKIXZhkWMfGPIcKWEI7LLW/h68l5pQdghu28LxDTmWSeVitU6TJ72mwsoPddmU1hctEgVOCFlhfBYyjkXe0N9ykvsSIPXRIGLdEmwUjQk2wFm/dCLh5bjO17Tv6cv9O9OqCLDqxLNLl0DqDexdyxVsDjSVkQ2p0dGdroVgOw5T2aoDZlYRyGDydK2HBo/HcNQP/mysUanCbxSIybiub6AJ6ZjHNiYKd0tlIa6ZxogTcjglgVF6gJ2gn1WHGjcIpPOStveUvQ63+lF0FVu2YKHrINFsuKN2i4GIk155eg04gJ46MIOtnbefdLlnJGDWH5RGsokozOz7MbivX66K77JgAwaSBdk4rTgG4tSLbzkoMwnKKuMVRFj+pN6ppkk8oJyGW3U7EBZOsh+ZGQZVlPDT1I1gDrOOLQip5CpxlrmZte+7GtdhbLbm0pNtCtDxKj95Fjck95JbIi351ZtiRuZOuuXNJwzR1Vms2haFfX882s8qohYLo5vTO4eT6a9qjURuGAsVBp3q4UnBtwZ/UEl9BSQ
- hGHWBgog
- +aroSZNySFiMHwBIOSCF3Uryd06VJSBe8ITT29EG4hvbi45eBNO+NKs15ZHbAxdQhk1X9/4mYePfry9xjHQ3edlc/VtRoX5v7pOL+O3b7N8Y/bnq2VuAIF5jkI2HJohHSerjlfZsWgaw9PdRuwVWrcbUYOpvzYZybIoqLxDHAH75PhDczW6TQ6ogRQlx8wWhi0QrhcuRM+wBYDUH1/fcgp7yrztegbihd7wNNryXd4sk5MD2ZK64GR5jYXULkTgJovB34tPBDpm1SkqYmmHJ5ro1GF/IOu2FGjBj3HOBWjzx50YtpIbUIKbuybVe2qVIZGE5QK5F2E9KwXLijA4W7h/e3OcJMBqsW8p/hshSNxi/3yo7fB3bIPguiDAIXrgy7q7a4gWWwJNgD/0g=
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796195858-422901
+X-HE-Meta: U2FsdGVkX1+ydpJRkfS/WUF7aDjXySaPWzSnXpVlvJr8GZAfcc9SBVrpHcfub9XhnJDnf3A6vaCIvDjow+iA/5g1vy7Uh3nC/h+vRiSyriAm3sRcnQR+NxSFSoa4McP3aAnPniru2qI74fhW2M5R9MFNKg6M/JfXBwkVVeexfJxdjIFmTj6i33f13X8A53DC0rZVEUzOhQbttcOxkPEWAOz642vSmFhXWuLB/v9asToEmbuIHsiDT6xCfa9ndWRQVR7+K8dJyZ8J8mbbXYA5zMotHSPvwulZBf6nWctj+u236EGTWO0oaMgyPDiS23pC69guINg74xYogF+2BSv8T9Fj5byCPYEYCuB7DCCdwVVOzJlXyl2xh88CP/S3xIKrUPS+DHFBwlnvcXD8LYs32+HCuqR+36PlrWn6xHLJ04OcRhNUr9mH+a7ERxsEIIy/jAWO6LBdV+qCG+gWg56jPGMPPJoHDwZ46n/Tg+rk5N05xCbzGvg9PACHxQrBRy653bu5HIk5tNN2J/1fOxYGZNBoa7Vckue9JnoLrfXpZTrArvcok4ccxOWGqWZCnODGVj0ZSpDV+XuZeZ7dIFwI3Or84V6IXi4Oki1Prby8A4sRl1jEFGgaxtMO9hcl0b65oBUO20UtcVpCNWwOJKDFzmtRJJ2P367BnLa1kiF5ZbegJeJvsqi0A/4Kheyd+XpfolZQdw5WDWfZnCRjmfMTemBaCzjCFoM3dET7GmqUg5lmQuw8ca9sfAqzWI8gSbb22jb+koJpRljfhKVtiIDFJnyzyDoMB8MUlEAlNyzD5zGfDPONQ0urNUkTpSb5FuS6BhlLDGdA7Q5lfY1ue6csz0h+sVrLdRIeKUEnyJkK9BYmsF9073uYwR/3RTYrvlR8JUwnYruKlSS5rCGQuW/A5vPC5V8sPfv8WB8X/RG8tpxwqg98O2AnL9P10sRaQnKgB2H/M50Pnz3HvaupVXh
+ KwXP3syK
+ 9EkHIHRpw/RMdi/7LiQ+fuN03Y1FnivFVbWWA/G7XoRzbNCVQjWSxlvTaGuPZ6Zwt+eR7N5nXvMM4QkEL4aybsABA/5EZiipfDPelGPAUU4mxeiyU1TfznZvwwgdQ/W2SEVFnsIbvmpjGzkjZ/dQm6MnC0jlgKMu0gnxTVNzuaKH8EBa7izKqEt5k6XsukZtHXRxOMMmVDAVnBe4vqrdDFxzqSrwK6UDNkDq73EEbSeudMQxku170lpXBHiICT6JFc+xRVP5psiOS1uNHsuCvYCSdsrPasGLiFWMbZGWRML1P0dTDLig9VnvLGtf2KjLFpkBwTsFFnR4X/OiWAArIsoy/ZPB0O/pggeW26HgwidGV8eWI5OFQTl9bzPNMCgxo3WrNS6lGZFFWaQA4B45Kni/jursaJ5LQmRUmwQRa9aZ+o2t643RM30pZ9JRv/4HU+n+o6t7wyL/mqReuRTFwQOcceitdlbEDacHhxIKqvw6sXPA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,86 +123,360 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds rbrd, a RAM backed block driver written in Rust that
-works like brd, together with the Rust page abstraction it needs:
+From: Igor Belousov <igor.b@beldev.am>
 
-1) a `Guarded` page kind: a reference counted page whose data is only
-   accessed under a bit spinlock in `page->private`. A guard gives
-   access to the page data as a byte slice while the lock is held, and
-   `try_get_raw()` takes a speculative reference for lock-free lookups;
-2) the driver itself, configured through configfs like rnull. Its pages
-   are kept in a flat array of atomic page pointers, so finding, adding
-   or removing a page takes no lock.
+A reference counted `Page` can be shared through `ARef`s, but its data
+can then only be accessed with byte-wise atomic operations, and there is
+no way to look up a page lock-free the way brd_lookup_page() does.
 
-Unlike brd, rbrd never lets a read and a write copy the same page at
-the same time: each copy holds the page's bit spinlock. brd allows
-this race, so a read that overlaps a write can return a torn mix of
-old and new data. In Rust the race would also be undefined behaviour.
+Add a `Guarded` page kind for a reference counted page used as plain
+memory, such as a page holding the contents of a RAM disk:
 
-This guarantee costs very littlei now. Under parallel load rbrd matches
-brd: with 16 or more threads, writes run at 98-100% of brd's rate, and
-64k I/O runs at 99-103% (O_DIRECT, 1 GiB device, 24 vCPU KVM guest on
-a Xeon host pinned to one NUMA node, both drivers on the same kernel,
-median of 3 boots, kIOPS):
+- `Page::alloc_guarded()` allocates a zeroed `Page<Guarded>`;
+- `Page::lock_data()` takes a bit spinlock in the page's `private` field
+  and returns a guard that releases it. While held, the guard gives
+  access to the data of the page as a slice, so a page that is shared
+  through `ARef`s can be read and written with plain memory accesses,
+  such as the bio segment copies. This gives a page a lock of its own at
+  no memory cost;
+- `Page::try_get_raw()` takes a reference from a possibly stale pointer
+  with `get_page_unless_zero()`, for lock-free lookups like
+  brd_lookup_page(). This is sound because a `struct page` is never
+  freed, even once its memory is. The caller must confirm that the page
+  is still the one it looked up before it uses the reference.
 
-  test                   brd    rbrd   rbrd/brd
-  write 4k, 16 threads  5572    5468     98%
-  write 4k, 48 threads  5444    5333     98%
-  randwrite 4k, 24 thr  5797    5789    100%
-  randwrite 4k, 48 thr  5727    5735    100%
-  read 64k, 24 threads   264     270    102%
-  read 64k, 48 threads   262     266    102%
-  write 64k, 24 threads  258     259    101%
-  randwrite 64k, 24 thr  263     270    103%
+A `Page<Guarded>` only dereferences to `Page<Base>`, not to
+`Page<Shared>`: the safe operations that access the data of a page
+otherwise, such as `with_page_as_sysmem_local()`, or that hand the page
+to someone who could, such as `vm_insert_page()`, cannot be applied to
+it. So the lock cannot be bypassed, and `lock_data()` is safe.
 
-rbrd was stress tested with data verification on 4k and 512-byte
-block devices while a third device was created, used and removed in a
-loop, on a normal kernel and on a KASAN, lockdep and kmemleak build:
-no errors, no leaks and a clean dmesg. The Rust doctests, including
-the new `alloc_guarded()` example, pass.
+Add Rust helpers for `get_page_unless_zero()`, `bit_spin_lock()` and
+`bit_spin_unlock()`.
 
-Changes since v1:
-- Rebased onto rnull-v7.4-rc2, which provides bio segment iteration
-  and request accessors.
-- The per-page locking is replaced by a new `Guarded` page kind:
-  a reference counted page whose data is only accessed under a bit
-  spinlock in `page->private`. A `Page<Guarded>` only dereferences to
-  `Page<Base>`, so safe code cannot reach its data in other ways.
-  The lock guard exposes the page data as `&[u8]` / `&mut [u8]`.
-- rbrd copies with the `Segment` read/write API, reads unwritten
-  sectors from a zeroed page and allocates zeroed pages with
-  `Page::alloc_guarded()`.
-
-The series is based on rnull-v7.4-rc2 from Andreas' tree [1].
-
-Igor Belousov (1):
-  rust: page: add guarded pages
-
-Vitaly Wool (1):
-  rust: block: add rbrd, a RAM backed block driver
-
- MAINTAINERS                    |   1 +
- drivers/block/Kconfig          |   1 +
- drivers/block/Makefile         |   1 +
- drivers/block/rbrd/Kconfig     |  17 ++
- drivers/block/rbrd/Makefile    |   2 +
- drivers/block/rbrd/configfs.rs | 192 +++++++++++++
- drivers/block/rbrd/rbrd.rs     | 473 +++++++++++++++++++++++++++++++++
- rust/helpers/bit_spinlock.c    |  13 +
- rust/helpers/helpers.c         |   1 +
- rust/helpers/page.c            |   5 +
- rust/kernel/page.rs            | 235 ++++++++++++++++
- 11 files changed, 941 insertions(+)
- create mode 100644 drivers/block/rbrd/Kconfig
- create mode 100644 drivers/block/rbrd/Makefile
- create mode 100644 drivers/block/rbrd/configfs.rs
- create mode 100644 drivers/block/rbrd/rbrd.rs
+Signed-off-by: Igor Belousov <igor.b@beldev.am>
+Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ rust/helpers/bit_spinlock.c |  13 ++
+ rust/helpers/helpers.c      |   1 +
+ rust/helpers/page.c         |   5 +
+ rust/kernel/page.rs         | 235 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 254 insertions(+)
  create mode 100644 rust/helpers/bit_spinlock.c
 
-
-base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
---
+diff --git a/rust/helpers/bit_spinlock.c b/rust/helpers/bit_spinlock.c
+new file mode 100644
+index 000000000000..5c59632bd171
+--- /dev/null
++++ b/rust/helpers/bit_spinlock.c
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/bit_spinlock.h>
++
++__rust_helper void rust_helper_bit_spin_lock(int bitnum, unsigned long *addr)
++{
++	bit_spin_lock(bitnum, addr);
++}
++
++__rust_helper void rust_helper_bit_spin_unlock(int bitnum, unsigned long *addr)
++{
++	bit_spin_unlock(bitnum, addr);
++}
+diff --git a/rust/helpers/helpers.c b/rust/helpers/helpers.c
+index ab8d38b43117..0dc7a587f43c 100644
+--- a/rust/helpers/helpers.c
++++ b/rust/helpers/helpers.c
+@@ -44,6 +44,7 @@
+ #include "barrier.c"
+ #include "binder.c"
+ #include "bitmap.c"
++#include "bit_spinlock.c"
+ #include "bitops.c"
+ #include "blk.c"
+ #include "bug.c"
+diff --git a/rust/helpers/page.c b/rust/helpers/page.c
+index 313a3a3b30b7..071de61112af 100644
+--- a/rust/helpers/page.c
++++ b/rust/helpers/page.c
+@@ -47,3 +47,8 @@ __rust_helper int rust_helper_page_to_nid(const struct page *page)
+ 	return page_to_nid(page);
+ }
+ #endif
++
++__rust_helper bool rust_helper_get_page_unless_zero(struct page *page)
++{
++	return get_page_unless_zero(page);
++}
+diff --git a/rust/kernel/page.rs b/rust/kernel/page.rs
+index 969dd6752841..50a965917190 100644
+--- a/rust/kernel/page.rs
++++ b/rust/kernel/page.rs
+@@ -16,6 +16,10 @@
+         code::*,
+         Result, //
+     },
++    ffi::{
++        c_int,
++        c_ulong, //
++    },
+     io::{
+         Io,
+         IoCopyable,
+@@ -29,6 +33,7 @@
+         AlwaysRefCounted, //
+     },
+     types::{
++        NotThreadSafe,
+         Opaque,
+         Ownable,
+         Owned, //
+@@ -178,6 +183,7 @@ impl PageKind for RefCounted {}
+ /// - `Page<Base>` is a page for which nothing is known beyond its validity.
+ /// - `Page<Shared>` is a page whose data is initialized and not referenced by Rust references.
+ /// - `Page<RefCounted>`, or just `Page`, is a page that is managed by the page reference count.
++/// - `Page<Guarded>` is a reference counted page whose data is only accessed under a lock.
+ /// - `Page<Frozen>` is a uniquely owned page that references cannot be taken to.
+ /// - `Page<Exclusive>` is a uniquely owned page whose data follows standard Rust aliasing rules.
+ ///
+@@ -709,6 +715,235 @@ pub fn with_page_as_sysmem_local<T>(
+     }
+ }
+ 
++/// A [`PageKind`] for a reference counted page whose data is only accessed under a lock.
++///
++/// Like a [`Page<RefCounted>`], a [`Page<Guarded>`] is managed by the page reference count and
++/// shared through [`ARef`]s. Its data, however, can only be reached through [`Page::lock_data`],
++/// which takes a bit spinlock in the `private` field of the page. Since that lock serializes all
++/// accesses to the data, the data can be accessed through plain Rust references while the lock is
++/// held, see [`PageDataGuard::with_slice`] and [`PageDataGuard::with_mut_slice`].
++///
++/// A [`Page<Guarded>`] only dereferences to a [`Page<Base>`]. Thus, the operations that access the
++/// data of a page in other ways, or that hand the page to someone who could, such as mapping it to
++/// user space, are not available for it. This is what makes [`Page::lock_data`] safe: the lock
++/// cannot be bypassed.
++///
++/// A [`Page<Guarded>`] suits a page used as plain memory that is shared between threads, such as
++/// a page holding the contents of a RAM disk.
++///
++/// # Invariants
++///
++/// For a [`Page<Guarded>`]:
++///
++/// - The page was allocated by [`Page::alloc_guarded`]. Its allocation is managed by the page
++///   reference count, and the reference count is non-zero.
++/// - The data of the page is initialized.
++/// - The `private` field of the page is only accessed as the bit spinlock of
++///   [`Page::lock_data`], and the data of the page is only accessed while holding that lock.
++pub struct Guarded;
++
++impl private::Sealed for Guarded {}
++impl PageKind for Guarded {}
++
++impl Deref for Page<Guarded> {
++    type Target = Page<Base>;
++
++    #[inline]
++    fn deref(&self) -> &Self::Target {
++        // SAFETY: `Page` is transparent over `struct page` for all page kinds, so the pointer cast
++        // is valid. `Base` has no invariants in addition to the ones of `Page`, which hold for
++        // `self`.
++        unsafe { &*ptr::from_ref(self).cast() }
++    }
++}
++
++/// The bit of `page->private` that [`Page::lock_data`] uses as a bit spinlock.
++const GUARDED_LOCK_BIT: c_int = 0;
++
++impl Page<Guarded> {
++    /// Allocates a new guarded page.
++    ///
++    /// The page is always zeroed. That is, `__GFP_ZERO` is added to `flags`.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use kernel::page::Page;
++    ///
++    /// let page = Page::alloc_guarded(GFP_KERNEL)?;
++    ///
++    /// let data = [0xdeu8, 0xad, 0xbe, 0xef];
++    /// let mut buf = [0u8; 4];
++    /// {
++    ///     let mut guard = page.lock_data();
++    ///     guard.with_mut_slice(|s| s[..4].copy_from_slice(&data));
++    ///     guard.with_slice(|s| buf.copy_from_slice(&s[..4]));
++    /// }
++    /// assert_eq!(buf, data);
++    /// # Ok::<(), kernel::alloc::AllocError>(())
++    /// ```
++    #[inline]
++    pub fn alloc_guarded(flags: Flags) -> Result<ARef<Self>, AllocError> {
++        let flags = flags | __GFP_ZERO;
++
++        // SAFETY: Depending on the value of `gfp_flags`, this call may sleep. Other than that, it
++        // is always safe to call this method.
++        let page = unsafe { bindings::alloc_pages(flags.as_raw(), 0) };
++        let page = NonNull::new(page).ok_or(AllocError)?;
++        // INVARIANT: The page was just allocated with `alloc_pages()`, so it is managed by the
++        // page reference count, and we hold a reference. We allocated with `__GFP_ZERO`, so the
++        // data of the page is initialized. The page allocator clears `private` when it hands out
++        // a page, so the lock starts out released, and the page is newly allocated, so nothing
++        // else accesses its `private` field or its data.
++        // SAFETY: We just successfully allocated a page, so we own the reference count returned
++        // by `alloc_pages`, and we transfer that reference to the new `ARef`. Since `Page` is
++        // transparent, we can cast the pointer directly.
++        Ok(unsafe { ARef::from_raw(page.cast()) })
++    }
++
++    /// Attempts to take a reference to a page from a raw, possibly stale pointer.
++    ///
++    /// Returns a new reference on success, or `None` if the reference count of the page had
++    /// already dropped to zero, i.e. if its last owner released it.
++    ///
++    /// This allows a lock-free lookup, such as `brd_lookup_page()`, to turn a page pointer it
++    /// loaded into a reference without knowing whether the page is still alive. A caller that
++    /// gets a reference checks that the pointer is still published where it was loaded from, since
++    /// the page may have been freed and reallocated in the meantime.
++    ///
++    /// # Safety
++    ///
++    /// - `ptr` must have been obtained from a [`Page<Guarded>`], for instance with
++    ///   [`ARef::into_raw`]. Unlike most kernel objects, a `struct page` is never freed: only the
++    ///   memory it describes is, once its reference count drops to zero. So it is safe to operate
++    ///   on the reference count through a pointer that was once validly obtained, even if the page
++    ///   has been released since.
++    /// - The page may have been freed and reallocated to another user since, who may manage it by
++    ///   other means than the page reference count, and who may use its `private` field and its
++    ///   data in any way. Thus, the caller must not use the returned reference other than to drop
++    ///   it until it has confirmed that the page is still the [`Page<Guarded>`] it looked up.
++    #[inline]
++    pub unsafe fn try_get_raw(ptr: NonNull<Self>) -> Option<ARef<Self>> {
++        // SAFETY: By the safety requirements of this function, `ptr` points to a `struct page`.
++        if unsafe { bindings::get_page_unless_zero(ptr.as_ptr().cast()) } {
++            // INVARIANT: The reference count was non-zero, so the page is managed by it, and we
++            // just took a reference. The caller confirms that the page is still a
++            // `Page<Guarded>` before it uses it otherwise than by dropping it.
++            // SAFETY: We just took a reference to the page, which we transfer to the `ARef`.
++            Some(unsafe { ARef::from_raw(ptr) })
++        } else {
++            None
++        }
++    }
++
++    /// Returns a pointer to the `private` field of this page.
++    #[inline]
++    fn private_ptr(&self) -> *mut c_ulong {
++        // SAFETY: `self.as_ptr()` points to a valid `struct page` by the type invariant. Taking
++        // the address of a field neither reads nor writes it.
++        unsafe { &raw mut (*self.as_ptr()).__bindgen_anon_1.__bindgen_anon_1.private }
++    }
++
++    /// Locks the data of this page.
++    ///
++    /// Spins until the bit spinlock in the `private` field of the page is released, then takes
++    /// it. The lock is released when the returned guard is dropped. As with any spinlock,
++    /// preemption is disabled while it is held. Bit spinlocks are not tracked by lockdep.
++    ///
++    /// While the lock is held, the guard gives access to the data of the page as a slice, see
++    /// [`PageDataGuard::with_slice`] and [`PageDataGuard::with_mut_slice`].
++    #[inline]
++    pub fn lock_data(&self) -> PageDataGuard<'_> {
++        // SAFETY: `private_ptr()` returns a valid pointer, and by the type invariant, the field is
++        // only accessed by this lock.
++        unsafe { bindings::bit_spin_lock(GUARDED_LOCK_BIT, self.private_ptr()) };
++        // INVARIANT: The lock was just acquired.
++        PageDataGuard {
++            page: self,
++            _not_send: NotThreadSafe,
++        }
++    }
++}
++
++/// The lock on the data of a [`Page<Guarded>`].
++///
++/// Created by [`Page::lock_data`]. The lock is released when the guard is dropped. While it is
++/// held, the guard gives access to the data of the page as a slice.
++///
++/// # Invariants
++///
++/// The guard holds the lock of [`Page::lock_data`] on `page`.
++#[must_use = "the lock is released immediately when the guard is unused"]
++pub struct PageDataGuard<'a> {
++    page: &'a Page<Guarded>,
++    _not_send: NotThreadSafe,
++}
++
++impl PageDataGuard<'_> {
++    /// Runs `f` with the data of the locked page as a slice of [`PAGE_SIZE`] bytes.
++    #[inline]
++    pub fn with_slice<T>(&self, f: impl FnOnce(&[u8]) -> T) -> T {
++        self.page.with_page_mapped(|ptr| {
++            // SAFETY:
++            // - `with_page_mapped` maps the page at `ptr` for `PAGE_SIZE` bytes for the duration
++            //   of this closure, and the slice does not escape it.
++            // - By the invariant of `Guarded`, the data of the page is initialized.
++            // - By the invariant of `Guarded` and the type invariant, nobody else accesses the
++            //   data of the page while we hold the lock, and it is only written through
++            //   `with_mut_slice`, which takes `&mut self` and thus cannot run while this shared
++            //   borrow of `self` exists.
++            f(unsafe { core::slice::from_raw_parts(ptr, PAGE_SIZE) })
++        })
++    }
++
++    /// Runs `f` with the data of the locked page as a mutable slice of [`PAGE_SIZE`] bytes.
++    #[inline]
++    pub fn with_mut_slice<T>(&mut self, f: impl FnOnce(&mut [u8]) -> T) -> T {
++        self.page.with_page_mapped(|ptr| {
++            // SAFETY:
++            // - `with_page_mapped` maps the page at `ptr` for `PAGE_SIZE` bytes for the duration
++            //   of this closure, and the slice does not escape it.
++            // - By the invariant of `Guarded`, the data of the page is initialized, and safe code
++            //   can only write initialized bytes through the slice.
++            // - By the invariant of `Guarded` and the type invariant, nobody else accesses the
++            //   data of the page while we hold the lock, and `&mut self` makes this the only
++            //   access through the guard.
++            f(unsafe { core::slice::from_raw_parts_mut(ptr, PAGE_SIZE) })
++        })
++    }
++}
++
++impl Drop for PageDataGuard<'_> {
++    #[inline]
++    fn drop(&mut self) {
++        // SAFETY: By the type invariant, we hold the lock.
++        unsafe { bindings::bit_spin_unlock(GUARDED_LOCK_BIT, self.page.private_ptr()) };
++    }
++}
++
++// SAFETY: By the type invariant, a `Page<Guarded>` is managed by the page reference count.
++// Incrementing it via `get_page()` keeps the page alive at least until a matching `put_page()`,
++// which frees the page when the count reaches zero.
++unsafe impl aref::RefCounted for Page<Guarded> {
++    #[inline]
++    fn inc_ref(&self) {
++        // SAFETY: By the type invariant, `self.as_ptr()` points to a valid `struct page` with a
++        // non-zero reference count.
++        unsafe { bindings::get_page(self.as_ptr()) };
++    }
++
++    #[inline]
++    unsafe fn dec_ref(obj: NonNull<Self>) {
++        // SAFETY: By the function safety requirements, the caller relinquishes a reference count
++        // on the page. Since `Page` is transparent, we can cast the pointer directly.
++        unsafe { bindings::put_page(obj.cast().as_ptr()) };
++    }
++}
++
++// SAFETY: A `&Page<Guarded>` proves that the reference count is non-zero, so it is okay to obtain
++// an `ARef<Page<Guarded>>` from it.
++unsafe impl AlwaysRefCounted for Page<Guarded> {}
++
+ // SAFETY: By the type invariant, a `Page<RefCounted>` is managed by the page reference count.
+ // Incrementing it via `get_page()` keeps the page alive at least until a matching `put_page()`,
+ // which frees the page when the count reaches zero.
+-- 
 2.39.5
-[1] https://github.com/metaspace/linux
 
 
