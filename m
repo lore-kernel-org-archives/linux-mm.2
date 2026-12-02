@@ -1,91 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 601D4606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B903606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Wt5dr3yb
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jSdgQd9l
 Received: by kanga.kvack.org (Postfix)
-	id 67D136B05D3; Tue,  1 Dec 2026 21:00:34 -0500 (EST)
+	id 707106B05B9; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 62E586B0607; Tue,  1 Dec 2026 21:00:34 -0500 (EST)
+	id 6DE606B05C4; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 543CD6B0619; Tue,  1 Dec 2026 21:00:34 -0500 (EST)
+	id 5A6F56B05C8; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 30E846B05D3
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:00:34 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 20AC9A0183
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:00:33 +0000 (UTC)
-X-FDA: 85497388746.08.526D44C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 4F5182000B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:00:31 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Wt5dr3yb;
-	dmarc=none;
-	spf=pass (imf03.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 1F72C6B05B9
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:09:37 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 964E01C0FD4
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:09:36 +0000 (UTC)
+X-FDA: 85497411552.09.971AC53
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	by imf14.hostedemail.com (Postfix) with ESMTP id BADFC100013
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:09:34 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=jSdgQd9l;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf14.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.210.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796176831;
-	b=5nx2iWkHYYGLr7CxKHgp80PrzI9ez1z86bT5Q00dzRi3OYmbxW4BzmWXfP0l4XRLBTjVNh
-	vilJhtp+HQaRyMuHviTuaH10MkQPv0x5WbOnrqSwu9GQroGzclnYtRvaSfG7StSZd5v+NL
-	5XV19rdsMzt0Orod3xvFTooJU6E8cII=
+	t=1796177374;
+	b=g7R8Mf1behaFyhVabjnrdNeg9Ux2lih1ELv0rwDAAXIDRRzMCGkkjDznFHhHROf/MGTA0v
+	L2u3UJdvWIEzsljRZfGaGfODgn/zrAk86HWOrz1LVnR6l0aKh9uWVxFjaKoJ8HV+/HpSUg
+	yjLm+EwG4ynVFDF4wEms4VfoTG5lsAM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796176831;
+	s=arc-20220608; t=1796177374;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YHOnSNobzkRMyOw3t5vfZeHY5rRsjE4SD3F/N7aRqMc=;
-	b=WIUq0ZFGtYUxvbgur2Xiqz34T424irSlrV1IgcJbm9D7WEOHscKLv/9237Wh8zifcsTedS
-	cxSmh5oZVtGsty/1k6gVEGhoK7CvAjjmbNfdBOSlPlhkQmDLbUh6iX9LZXTze/bIsP/+mD
-	lJ3D5jhzD70TBZd2dttc4P/PKK/ybfg=
+	bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
+	b=queWR1rGk4CLAqdkAnvJ3JVDUwUbQijYsxQmqWZTd2MHTRvRmqQvsLi7Yw+ruW4DPgaLV+
+	YfVpeAMOS0NNyk5BWoNNSpOu2QDVz6rsBQh/pn3D6HgWYvmsxIX3OJ59UyyFNuxe1XDeio
+	VnTLRlFlvAVqrLZxp4CQn0uIUQFa5Cg=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Wt5dr3yb;
-	dmarc=none;
-	spf=pass (imf03.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B66E760546;
-	Wed,  2 Dec 2026 02:00:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D3DC1F000C1;
-	Wed,  2 Dec 2026 02:00:30 +0000 (UTC)
+	imf14.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=jSdgQd9l;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf14.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.210.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2346987b3a.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:09:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796176830;
-	bh=YHOnSNobzkRMyOw3t5vfZeHY5rRsjE4SD3F/N7aRqMc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wt5dr3ybWPDQF66tMUHu7okct+T3IIXwWGqp2pU9LMxCsEnQqT4zSIuWAId7xyOo3
-	 5o0X5BZ8poGCjT5280CSp1q4yorMNXwd3pxDOYIsTmQPg2TmUzOgsBxR8gqgqn/uPK
-	 4RzajK4FAHwLSs/u0c/zDg2xFUqO4RjnnyQBw/LY=
-Date: Tue, 1 Dec 2026 18:00:29 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, Mike
- Kravetz <mike.kravetz@oracle.com>, linux-mm@kvack.org
-Subject: Re: [PATCH] mm/hugetlb: serialize subpool release with folio
- reserve restoration
-Message-Id: <20261201180029.203aac3aba254186d1a3b9f6@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb-subpool-release-v1-1-7398c24d09b0@gmail.com>
-References: <20261125-hugetlb-subpool-release-v1-1-7398c24d09b0@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=chromium.org; s=google; t=1796177373; x=1796782173; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
+        b=jSdgQd9lwqhKGlQGfxTAny6zcJUHwhg1y+4fAGz7/x7VC2f0jOOZXZVlELyROgKeLv
+         ImwkQ7rhR8JVB3wyC481MsjOfXP4Og83pFO84jKeStGL9Ue7MnVf9BgPvetq0IRGT4+3
+         F0gdBXRK61BoNukF69B6U00tHDGxy9LRXD1Xk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796177373; x=1796782173;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
+        b=A7nsguu4J5Vrhi/NPXcxN9XGQpiyH36FwPjbOQlpQFUKxf43/nh4+u2gNKz+VFuSDJ
+         YkbBsgKfJew3EE9cNiMEwEimlShcFAsLD8NnuWTALXyoGpB8j24G3vqXFQbazQOeWnwm
+         9WXuLpVjIMgwJPTKXfWwrf+xPI5IGDp2JOFLC0uhYhYsHlgJQXJ626D5MstdUSFeyTDe
+         4Dxpa18yTglg8TEjRn97s7IrEWI9nN/y4OyK6jC+N5+4AAVnaWJspaoTr0Eowd4hYOHy
+         wPV4GujnRyJ6/ffq7I5O5/SqUEUQz3Y3GqzkM/XZOyOSxUc3S6iE07tJ4+nokowCzIhk
+         cYCw==
+X-Forwarded-Encrypted: i=1; AL+hErG0JfzO3Osal4+nQjXwWsl2yJJIVy4vVMt+/lJDvEZnomlFoG6sjOCgmfuRrz1LD8TZn8uwJOgs1A==@kvack.org
+X-Gm-Message-State: APuU4Z8GmfO/SLHg5piP947oGF23vyhCyx6KIZjZOWqOlKeiKa81aYQd
+	iBB+At/MJXTUGzJpXqQLW8PGPIo1Q+XzflWKbQKTuLyVudZmiM1xj/fjTeICD/Z33Q==
+X-Gm-Gg: AZFdTZePkj4MPIr4s6SgxdQLdQfPOPLTzmeaOHXkYu34UHzvX3VxmdJTFu6yz0QTIrj
+	47eOVQiAIWOaKacggVOPmp+fbE3mWz/2fYUf0AE5iGsM9uwHpbwdm2E0NeOh1XAkci2GoHJeUVY
+	hsDBfvXDjWyUzpAO+bidqSIVB1UIOAnt7yAaZvNutHJupvNFiguiy4uk/O9raydrS2IQ/tgxo78
+	p3cduRD6xRXtpROWTlsCZEDoHrGYTqsuSfhdRg3f5449p86WL9E87Nqxvi2UV9bAGtLNz2+8sis
+	FdcxvB1N0Yxjw7ZT+ESb+nI2i+Qz5gDnaWPiYT8cyd+4kh1n85BEUEk+sJWcpr3zZwuKFGtuLPD
+	CujFE4hcBGpKvRVrRrWDq6VIbHwAjUs6TJMvsVHMzCxNNXOouDictltPvNd5LZLbBteTrF4a/gp
+	EZcSN1c8uWbMmBlZWEdQxol8SMhB2DGUp0mBDb/bj3AidZflgWF4dU29UOV/bEcoqN010xn/77e
+	/5gESN3qtSR0EOzwSDgujhC3Z3zBMVd2OJMk2HxyDqqMcCzKwCRMIJcRDCCvB5yoZCdWRBVXoeh
+	YDphIqbxishXGc2L3+p/E7eEOfZCvvXzENp8rniV2aPghe3WEaMubtT/8lAZfUhsXz4=
+X-Received: by 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr38743970b3a.55.1796177373501;
+        Tue, 01 Dec 2026 18:09:33 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:8ebb:4c5:27ad:b8d0])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm21603764b3a.36.2026.12.01.18.09.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 18:09:33 -0800 (PST)
+Date: Wed, 2 Dec 2026 11:09:24 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Chris Wiseman <chriswiseman@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
+	Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+Message-ID: <aw99Yd_HQpv42lbT@google.com>
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: dgzde8z35da44dxzja1zibs6csxthr1a
-X-Rspamd-Queue-Id: 4F5182000B
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+X-Stat-Signature: imitd5s8a47n55jumaxudff9fj5zksi7
 X-Rspam-User:
-X-HE-Tag: 1796176831-376053
-X-HE-Meta: U2FsdGVkX1+sW4DjYFyAe3yGfXedYQiltnjpv9asBJVnEziZoljtZXVvv2KljxeWDo8cMOvMDk/sFyAvEztNTVteT8gMpYKcZl4GsJKYpm37gUYEXkY+eEbFyiDy3OJ1duAYq3rgN/mCOwi/QyHXl2ujLt355CEe8tvTrDJfZRAG26cnwL8987t4a2zdRe61qPWuvN0iMwdtErxLz/hdTLFZAJYxP9Tn1EoNZNBnYKiijOQr0gIYJ3eKQtLrYE76lHzKDICqwsCrfcEi3h14gVZOiP4rDOTJexTPmIleCZDDwBJAeOq0U5WOzR34eX5A2d6VZSYzGDxTuueTQZkEveegxp6oV7y6NB9b2uJ8aB3F660skPd5vLzWVQckssnaklRlNv+BFB8Lat2LdLdRKBg38ox7AK45iexqx5TyqQWTQFAvaxuwhwLvGZsFdc33WN+Q2BB/xxBwa1jj3gEBgrQ+jhZfPZrpzVG28FxR+Hy28df50Lt9TDgjPu+Ri2NhPhJnrmb+RE4dcg6HXK5v78pWJzaswzg7VN1aRUu5kf8QaZ9I1MMoQeFPTwmkPuoZSJjT2mVF6cU8RWbImxyBM2gGyoCPMLU6HrQGof1hibJ2KBGCpJpOReJUTZojxBes5SwGB5Q35SrAIwLIHCMrS4pmjzmNMG/ovuk31C7x64tIHN+DJEAkN9RDXl6AcZ/KKzlTSBEJA8gP6YdxOYnIiaX3PzGBVuuqQEo3wJyBoBnWaObbZtOSDZaEgKRqcJIPbgQzGW1/nsC+uIyG8ujI0KNOuut7cBhivs08d328PUcAg/Jydv6zgU//xrAXYgLxx76hxm1oF105Z/fUh9Pf2ZMRmTV1nH/TWa84NlhmkDxhPQ4gmZuC08Xgy79koBkTYA5GhHf+lTej2iMEkxNi5oJkIX12xRDUok9WzC9svGotLCXB0AxsxeD5RR11kkXhShEEbpkMsYnthGIb/R/
- 6zXFSBR5
- TYgxa4CIkNoj43SPAoZmRhAaZov9p8UuLtVChbZ7d5YLLP/nf6PJykDeedJ7PEkAZlijq857orc4Mup/ab91VkHQ7xqH9fMhQBxpFnFr+i0Kp7ZSEOX8jlJAzWcrnrecV4q8/2r+VmX0uU2kAMfBGtXiDz35TH+7oqeCZvPNYNfM3g0omxY4YW7Mim9sWIsfeUAKI2PpHOe7wBwVwjI3jyjpX2FCP9XDNvUdv3YKtResM+yDPv49V3EVUaFFeHWhHOpmKcC5dcNIz8KTo7mx/OR+kygf1qly62oNt6LTwQ98HQNejYtpB2fWOkb0BFOHXLOEjF+d4XhNP5xj7zFmJ6qwslgVVdydpHfkzK9MsS/rydl6GH8E63iUMpfDphxLmPSKIItHFMZM+UP2hmeU9Bo69akitGWFhjGfSdfgC81DA62EbCdMWqQTpWUwMxRgSwHEjJ0742b/GbPw=
+X-Rspamd-Queue-Id: BADFC100013
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796177374-522734
+X-HE-Meta: U2FsdGVkX1/LQZkxMg5JP5dV1anQewINIg9M7NocCQdWu+OfxXJbP3clFGE56eKlj85NYwt5iF6P+YHOrbdntvIolFuFjrHS0xSrGenX9ud/z5k7R2aCFN0BrdRg0IMoqXVRbh9lLCVq90+9BkchlF7WFYKZU3kN8n3TbgjkuhHoPruDD/6QC+gOZ2hGjt8IY7YlXbcrMuUUw+qhXkpyumfWD1P+kFSjne3NFnf2Zi/DmEFKFWtCAtqyvTOTdzLywHL7A1DSMtLHuT756Pu3PUvB0y1FvEmGaMEGSooYfFSjphWOvYO2/roM0p6Y8+bLR0TWDy8Hzlc5DZbRqAtT63Djm416ixSvztOPJQCDsSsi+YhPpAbRCOF4FxOBsrgZqWMP46y531HpACOJYqI3QHu6Y0R8QFUOZVHoGRzpq2pgumJjwUK5pDZ5r/48GuimvuUSCWm/tjHKHBf2SQ4Ri5y2MbOtBRaA1lUF8XdLtfHkZ3izycpJi8Xiy498eDdrBgrSG86U2KJSErJbVCCKJcjaCxjiTCPH5xsVePGdnopZjqOCEnPyrC+e9kMK2M/vPSGLh68b/lxlgongfAGVhrLjzjDpGT0LUvNnLr1DlEmIKDFRQgwEtPWPipBwg464j3yxE8ZNRNNeWyqVMvRvT7uTE5JCdnujGytpHrQEF8bdXcF/OxB+4R+3Xjl+rTItDqkr0aQ/O0nLwqsMbiHFYfKbuu3p2ECLip5m94q1u+MQeK5JokU1JXDwG7RNdtjQtO7jzz5eBJLmxJAWgm4yv3vobRqHGVc3xb3BmN6f1NfeNu0ZwXeI7oygd1lW3ycqurXy07SXtAiqZDMTJtQyOvubYxSSqqclo7yHJLI2+K9nVOHAagvACkSvJMBpKVuBSzLLwq+EWoheBObboI61qOKHvZaT6eJeVTGO/yCcVwUKk7TJAGyCC+za+Jum5exiPFY9Bs6uKkAtm9n9YQQ
+ j3o++cWl
+ 3HKsp3sXEFS7mB+ldOJBVhWCCoyAtybGcOhrPiL1C+xvAr+joTezENolbDkL4aZI+G1WHRvt1s1ZRMo2/MmX3RqF7Xwm0++CuOAkIrgbZUyLPH0IIzfUL3lueFT5HDsXc+cozi2IaUrGhN4OPKEmIvhwMYD4gKyW5nIkH54K2xeluMQM+qBJY58zxBNeqonxLly0R6EXX6Grft/BRbF9vcGtZcWbkaTowZZm57lpNf2Q2m6rroEOXH36RFy/HrJfStIxK/BwiPngH+JqDj3NumFjaY0GR3YA4LlsyiQJXFMwcL1ze+9g5qFLZKZZqEExBLiVqDnHkQXYz1pQqp97u5je1c9LaWv4whQGu3UBSIIct4rmJ9nS2oOdWqGm/yS2ip3+dkimdo9Rn0cgSQoBxyHwRDwQjm6hE2A826uQNm3n2Bl2r4WZWXf1n8CJx0ecWr3KrweHQoy5y6MYsnwpFD1Hj8gnzJLYsodi16X5ctGocTPzW7qLsMxhXhEXHMlf2twKQiWRZa8krA3kbhiBJ+FwdhFY3jNSItDwPTQJBVv4QK2CwERWaLDZHu5Hfg3ZvoPjk5v5ejBY/zb8gi37wZrCyvQml0n6vF3rZA5RWmkVvgVrn6RiO/N3SHd2rd7QGIaKwwp4qLxd80bgFx8ZPd/VZskvNCGwPpFvGMFbnEAQB73ri9YTzdWeLW3adglIaAM811KzaENoWSKhbnmsYeykGRQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,67 +124,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 19:28:49 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
-
-> Freeing the last folio of an unmounted min_size subpool can invoke
-> hugetlb_acct_memory() from atomic folio_put() context, where its IRQ
-> and bulk-freeing paths may enable interrupts, reschedule, or allocate
-> vmemmap pages.
-
-Well that's not ideal.  Is this actually reproducible?  The Fixes:
-target was 11 years ago!
-
-Seems this happens when a few very rare things are done at the same
-time, one of which is hugetlbfs unmount, which nobody is going to do
-while there's a huge amount of traffic in flight?
-
-> In addition, the subpool minimum is released before the folio's
-> reservation is restored, transiently underflowing resv_huge_pages. A
-> concurrent allocation can consume the refilled subpool reservation, or
-> unmount can release it, before the global counter is restored. Under the
-> available_huge_pages() clamp, this underflow also prevents collecting
-> unused surplus folios.
+On (26/12/01 15:02), Chris Wiseman wrote:
+> zsmalloc registers a shrinker to run automatic pool compaction under
+> memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
+> ignores sc->nr_to_scan and compacts every size class, taking
+> write_lock(&pool->lock) and per-class locks (dropping them only when a
+> destination zspage fills or pool->lock is contended).  During active
+> memory pressure, swap-out allocates concurrently from the same size
+> classes, so physical pages freed by mid-swap compaction are immediately
+> reallocated.  Incoming swap-out refills free slots on its own, while
+> shrinker compaction contends with page faults and swap-out.
 > 
-> For positive minima, take hugetlb_lock before dropping spool->lock and
-> restore the folio reservation, release the minimum, and collect surplus
-> folios in a single transaction. Keep subpool accounting outside
-> hugetlb_lock, leave size-only and zero-minimum puts unnested, free
-> collected folios outside the locks via the atomic-safe path (which
-> defers HVO work), and skip zero-sized minimum releases that need no
-> global accounting.
+> In the RFC discussion, Xueyuan Chen reported compaction stalls up to
+> 269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64
+> QEMU shows that removing the shrinker eliminates mid-swap compaction
+> churn without increasing active pool memory usage for either zram or
+> zswap, and cuts zswap page-fault latency under active swap-out:
 > 
-> The ordering came from 1c5ecae3a93f; the commit below made it reachable
-> by enabling min_size and releasing its reservation on subpool teardown.
+> ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
+> 
+>                                        Before      After
+>   Pages compacted mid-swap              2,218          0
+>   zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
+>   zram mem_used_total (post-compact) 111.2 MB   110.9 MB
+> 
+> ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
+> 
+>                                        Before      After
+>   Active swap-out pool size           95.9 MB    95.1 MB
+>   Active swap-out p50 fault          3,262 us   2,414 us (-26%)
+>   After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
+> 
+> For zram, userspace can still trigger compaction explicitly via
+> /sys/block/zram<id>/compact (zs_compact()), and mm_stat's
+> pages_compacted now reflects manual compaction only.  For zswap, the
+> shrinker only reduced pool size after new swap-outs stopped; as
+> discussed on the RFC thread, reclaim-time compaction hurts active fault
+> latency without reducing active pool size, and any proactive compaction
+> interface for zswap can be evaluated separately.
+> 
+> Remove the zsmalloc shrinker callbacks, registration, and header
+> include.  Because zs_register_shrinker() was the only remaining reader
+> of pool->name (zs_pool_stat_create() passes the name parameter directly
+> to debugfs), also remove pool->name and its kstrdup()/kfree()
+> allocation.
+> 
+> On arm64 defconfig (4K pages, Clang), this shrinks struct zs_pool from
+> 2128 bytes (34 cachelines) to 2112 bytes (33 cachelines) via pahole and
+> reduces mm/zsmalloc.o object size (scripts/bloat-o-meter):
+> 
+>   arm64 defconfig (Clang):   30684 -> 30127 bytes (-557 bytes, -1.82%)
+>   x86_64 minimal (GCC):      12584 -> 12169 bytes (-415 bytes, -3.30%)
+> 
+> Link: https://lore.kernel.org/cover.1786003779.git.xueyuan.chen@vivo.com
+> Suggested-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+> Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> Signed-off-by: Chris Wiseman <chriswiseman@google.com>
 
-Thing is, the worst-case spinlocked-irqs-off region on the final folio
-put is now nr-surplus-hugepages * nr-nodes-inspected plus
-nr-surplus-pages of freeing.
-
-<ai>
-For example, with a 1 TiB minimum and 2 MiB hugepages, N could be
-524,288 if that many surplus pages are available.  On a 64-node
-machine, the upper bound is about 34 million node checks.
-</ai>
-
-AI guesstimate: order of a second, possibly several seconds.
-
-That isn't fatal - it's well within the watchdog timeouts.  But it
-isn't good!  On big iron a lot of resources may be piled up on
-hugetlb_lock.
-
-I'm not seeing a good solution.  There's always our usual cop-out: give
-up and punt it to a workqueue.  The problem I have with this practice
-is that it permits unlimited resource windup - we punt more and more
-stuff over to the worker (because we couldn't figure out the locking)
-while permitting resource usage to go up and up and up.  If <things>
-cause the worker to fail to keep up then boom: out of resources.
-
-IOW, if we have resources to release then we should do it right now,
-right here synchronously in this thread, ASAP.  But not by doing N*M
-operations under local_irq_disable()!  And that number is just going to
-increase as machines get larger.
-
-Ho hum, Your patch replaces awful buggy behavior with undesirable
-corner-case behavior so that's an improvement.
-
+Acked-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 
