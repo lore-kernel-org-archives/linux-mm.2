@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 411EF606A327
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4AF27606A339
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vq8Y4lak
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W1AvLOFW
 Received: by kanga.kvack.org (Postfix)
-	id 67C9F6B0610; Wed,  2 Dec 2026 09:25:34 -0500 (EST)
+	id 67DBA6B0643; Wed,  2 Dec 2026 09:25:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5DF596B063D; Wed,  2 Dec 2026 09:25:34 -0500 (EST)
+	id 606296B0644; Wed,  2 Dec 2026 09:25:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4CDE56B063E; Wed,  2 Dec 2026 09:25:34 -0500 (EST)
+	id 4CEF96B0646; Wed,  2 Dec 2026 09:25:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1CFC06B0610
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:25:33 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5FB301C35E6
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:25:33 +0000 (UTC)
-X-FDA: 85499266146.21.A5E823B
-Received: from mta0.migadu.com (out-28.mta0.migadu.com [91.218.175.28])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 79A53A0012
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:25:31 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=vq8Y4lak;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D57BD6B0643
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:25:44 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6FE5580319
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:25:44 +0000 (UTC)
+X-FDA: 85499266608.29.C2CD90B
+Received: from mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 6BD0310000D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:25:42 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=W1AvLOFW;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf25.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.28 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+	spf=pass (imf05.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.44 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796221531;
-	b=MiYriDDqnltun8rUhQElOXfpDRUAXX5dIUNOT4Qt/oL9Scz7V2nzetaxZrWPrm5JVwe4bA
-	6AJpMFQ1/EDZ2qST5LToaXvLfaIQlJgcfHObj3HUYHSBAUgVlMfywAtBQb8fOLHvakxvmA
-	QfhzvX6diTPx9Pyb1LZ6H5bmWbwvdP0=
+	t=1796221542;
+	b=u2c+6Mq0M/mJA0foQfG9pf1hne4rVggvaU6jw3z3AlqGdgEWw2Cr2WZkVyje44umtX/GqU
+	cef5RigfDfwhpVEDFubXMNTfN2Kp0XvC2WcFKnhxbWENevHswmz29+9f7KsYJeIfFrAVIs
+	TeYQcxzU39Kfu+/pKUFEkDmxQS23ibI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796221531;
+	s=arc-20220608; t=1796221542;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UFbBw0OYXmL+UnWUZefR/a+ViBxnVAymuYvwu7jKQT4=;
-	b=OCyb8+0Vm5p6LBt7+jep0smxT1GEYYGyphfCjyJLkqj9iboJ2llYZl2O8JGiI4lCfvvB+v
-	n8AG/R2PJhDUGHguSaqPm+qt5Eirk9csuuVytEorqidb7EAy8HMVozTqHIp1Jbfs8LNuxA
-	cyw/xU+OnyM5pzOVPipXQ4gsAMin444=
+	bh=HRfatLCKeaord6vvLJ2MJ+p9LfkukCu/PKlRSbwxpT0=;
+	b=6v0VycyoHHMs4uaMXHk3Wmknt7wURHG59uTfnhhNY1oMLE0enIbl5hgZgJa9/fGn1GfdJE
+	vyzE1u4SVgd0+S7KW4bAAsrFCDwV7Iqsc5UG4wAIZV1AXY6i6+TdAKgrq2YZAPYlkK6zY6
+	x8njpSFrxzjBY9DvIlVF6NM3oVLZxQ0=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=vq8Y4lak;
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=W1AvLOFW;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf25.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.28 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+	spf=pass (imf05.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.44 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=40iLxNTHHqWq/4jWoVnVt3MCsf2agEpk7UFklAEHqrE=;
+DKIM-Signature: a=rsa-sha256; bh=wex8nF26VAdpiiaL6kzLe5HxY1XdrBT42bg3ljN0tOQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796221530; v=1; x=1796826330;
- b=vq8Y4lakZnXWUIFU6HYBs09qlYDUafatGIsKuwiXUGR349rftebhbeKndjR3corCP8MI6vUc
- f9je4YA6f6BggPGrSF+553YUMVJSycfu7/UItnmTS5SOqmcVQuA2eiBFYZA9gPGVL10C57HBteN
- O7QQvxJImg6DeZDY3qW2Ypgg=
+ t=1796221541; v=1; x=1796826341;
+ b=W1AvLOFWBAH7A+TQmnIqWzg3bPKnbV+P2uwyloULyrqmaF3SUeTqh9MtWZO5y8H8fh/mSWpm
+ 6e+xLHdEcS9iL9PPZlsap2oTQKiEApJT7Sy3+M53zirIvyh/dKzsN/vrjeVmQG7+RDSEhmpAi+c
+ nvhbm2h97QL/JdjXslS4cOeE=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id 147ad8aed80b9d9f;
-	Wed, 02 Dec 2026 14:25:26 +0000
-X-Mizu-Trace-ID: 147ad8aed80b9d9f
+Received: by mta10.migadu.com with ESMTPS id 4ec764b2c7dfde32;
+	Wed, 02 Dec 2026 14:25:33 +0000
+X-Mizu-Trace-ID: 4ec764b2c7dfde32
 X-Migadu-Flow: FLOW_OUT
 From: Usama Arif <usama.arif@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>,
@@ -94,27 +94,27 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 	kernel-team@meta.com
 Cc: Usama Arif <usama.arif@linux.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio migration
-Date: Wed,  2 Dec 2026 06:24:36 -0800
-Message-ID: <20261202142513.2951661-2-usama.arif@linux.dev>
+Subject: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the folio lock
+Date: Wed,  2 Dec 2026 06:24:37 -0800
+Message-ID: <20261202142513.2951661-3-usama.arif@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261202142513.2951661-1-usama.arif@linux.dev>
 References: <20261202142513.2951661-1-usama.arif@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pdd3tk3eahk8wt5dxhjzxsfjri7ssabq
+X-Stat-Signature: a3cuh1szokp9ao8u1jqbgx6az76kk5qf
 X-Rspam-User:
-X-Rspamd-Queue-Id: 79A53A0012
+X-Rspamd-Queue-Id: 6BD0310000D
 X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796221531-691290
-X-HE-Meta: U2FsdGVkX18VjoV+Gdaq0jgbqmmlK5GQgmxF/IDPh6hJarHJ30DhZuA7+KNw3J2EpfeoQuAVXK+KuZnJKUWuydSTgjKA96VQkAXsV5wDUw7MBoC+hbY0gkQGuG++tUEKA9nk88jdyZd0jVx+8k21HwOz+zao/4ULGDvF10D4pwmT2X6fAgw+sBKwzJ5AWNWYMyBrhgz+5e/nbtUp+8CvnoLckpuleatoO3nsyY5LT+qzEEdnMBgZ7qCIWj9a4jkkNKfPfC6QGj8ZIdkCUraxsAFJPMWg0lWW3uEoSC7lJ4IPk+/w5XiH3+Nxaf0EHEnvltqVpRqNMZgsq+HfdWfOuTkMu1CseRqpYG2mMQnW+zAe7zXhUAzK04P3Gj0ikqFbZuMk0XmEFZMhTpvWBYWoBx07/2e2Ck1+KEbVKW+Mgj4AtKcramEDsNWMZ7LNeJr7bjzT6hvFwc0MCwB5OlRDwhPloDCL++cB1twQUYJMs1JGwQMOIUSKZ+cBFQd1+iWc6CTPLGPKBeTAXUh6NRLjuHfccK78TKb2I2vtJfC7M6YXKK3tHqqIyarj80nUICN2YEAnlWzNb1s5zT9bUoCH6q70j9i08fVPA8XqFb/TOabdqPAfk+vK69Widegub9RrLkNrXT2puPw/T5LDoIyn9fX5cEQAuy928S7xRy/0Hm7OyDaXWt+6ai7c5Av2IlpNGAPlVcqJnZmjQB0v/ylNOA+qQ8Pv6XutAu8jkRGDpOxJfyQxXQOfyUptptx4yczOVGonh2Ec1IyTwWmwZiUW0PP+9ptHf3mdReGWn3JisCt548tVRD0jK+06uaaOy+DMqOrjhp3Etd4ohfpxK0Jvm2QrCylEkUc8ccQJHBtO7FZZtmidlP8MOsRQgOW22M0Q9Aj0b79Fbful3ZJ2Hd/pib9i+VunW52H9TPSxF6ROzLY+Kp0pq0aG/Zt8DdX9NZEZ5TwsTzDJEUiWwBsEb0
- fwEElYua
- Diypf3d6JYGpeiYKZY5ujYaoOO0JSg6z9U7fqhB29MThbCOjQ0ZMmL7NbBUK+cAgCfJ6v2EYbRRHiMRbVgzzVj9T5BvrYzFaN4DKkfVQTnQihacY6Lv2uR4kpdHM2B8O5+KhcJ41018lnl+cOSEhC/ePW5kfm7kbRqzW4v95SpxsRQJSWbe1SXwuly6irN/NCt1/p73z3bwzvHAg18S9JxtAFao0TzSTs4dO7Phd46pimg4CgbRL1EHpKGkYx62SPVdgGumA+gMdU3H3nRVTXH2cFQsyxvRQndKJpZXZPNTx8OantWjyPixpJs//mgcXYM35Tw0cXpY9fCMnipJTOP8MXNKdxpB2q03S98HXWXBRgevjPmn85Guz72/OhONNBlltIXa/Q61PgwMikTnIdCIEF/Kl/zTY5joH0DiGfh4NXvouRlEbxwtA/NKg722nHG5zxGBg8tiI1OKJhfjeGt8L21XGvquRTMUCLzzhEQrw22ukpyKy0Lx26uJntjpRz39Yxye0Sqpb6Z+yHFQNFAgXcgggMX87xLzDAXprqKZe05kainy39JI6Dj+/O/WOQUQogF2F8UpoD03E=
+X-HE-Tag: 1796221542-66571
+X-HE-Meta: U2FsdGVkX18CeC53/M7mVPmnxge65Tg4St8duXlb3IApQ2fZI+jaU4DX1xrNbwOi1oLhg3QYEJlgZVRES7Rn1HTK+ksVGKKEZgRPrD27XyupJsucbhOWdHPjOzZZxP7EKVp5o9VefBR03B/d8oukE5kZm2EIokWnqx7cF/NHrEZj15EYuhkeqHkOWCV2gK1YksowyIwDBmAe+idt5WOCgvrhW32VQ3GPb1rtZu9J48Zbza+6jx5dHHkbzJUIqzVFLaMUg/2gAwu7a2Rt2Amjd8X2GvEP3qbPAD3S5LcYsJ4kBUStHiE1D7Aq4W63zG7qa26k1iBZ7gxas0TibBs1TmM7lbjp0cFJJYuSKV1vd+OQrc9w3K0JGIkBZ534UT+BeFWx9vCXjg+EeDQmIrX2HlEmX6xKzEZbnSfAB/Kv5BRS5QRoHBgQlvy1hv+uwdU4W4kM9+h3X4VJQrRC60KvuKvvm9Hghr2qEF7K0Btreby6YWw7Hbp0nTaT4PqB4/IGe+U0KCEShO7fkXfKJML7ATfzWcseiXQw/kpnBjNnz2NtFqnydCZxe1riJWShMNyxHPomYKNwCozrLSR3gOG0cZZzSxVaIWY7vUVfAIbDbVomZJ6jGwLFREp9PRp97Qqhj/Y72JXn9/ttkdNc6IAhYZtaYFGNI0TxN4BrdIPx6/7iZgo7DIv3v+bySt7HMYaR6drkPe0rgD2Z3WA/PZBGxNpXoIG5JTbUXRPpx787Sh5OGIjBwbTKcOAUX/owa8vfgfvSDcxYBU/i78EXPjCyQdqspj2Mqsb9isZHTGMWGgjtO/Ir4lsunTxBGSlJ3m5rFuwvV6YSdd3SH+FQPVwLLZPGbi2JsZTfx14N+rqqF3ZqHTzKYbEelzU1FmaNf/JjhYTSzfjxcQiYHufoPNdeMgzEp68LholuQWFlbE8PImZJg9mV5q6LskUW1V/7UM+y2YTuXY5WlWY9Zc49oMH
+ ewfAC56y
+ /YZ00UP72r97ylx0a7lt5HCcUyjXb+BPy9FRkxYnAqdaCmkfWb+zvkIG0qnvSpcQaGlyECTqAYqpe8+38AVZ39v31hu/tqrp4Mv6TvxgpzIoVJVG+n2gBh9stR5BFy1MQta2zDVtXXGTW2KwgkBgu7nVm1wk95h4PYDr+yb/9N67y/ExRFgq4Xw4T3wC9mfhNix95bgnv9mJo8CWls96qyqtWt9J19W3cGwHKX2ql1KrAofvNBBcKI8yS6iMoEl44WBGzV4s50K7KxF1JfOB2G0vKB+Qgskic3n+L0ET9m66r1c2RmwV5alHpPe8DmE2E4cDhB2rGbIQiXBIGqlGh3ipX8KsmU+qEj0FGpkzivKappJ6l5B94uLe5Omts1/Va8R7cwSmD0QJWsl0JG2xNoRFdLWxWLf+73C1WycWv2E2zgvvsfC+JZmNXSFwtZZybijljadr9S3H1F7Mufr+evivM+spUjmvSDJ7WXEvfC/xlpiIeQZDj0pukUaAOCbr6ehLXmmCCVPAUKTYZgD3dr0xxznPBVhT2aCtO6gOv++RyjoL8MiEpXSWQM6gu6n9wHM2nB4vhuyKBpUo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,36 +123,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Migration moves PG_dirty to the new folio but not PG_dropbehind, so a
-migrated dirty dropbehind folio is cleaned without decrementing
-WB_DONTCACHE_DIRTY. The counter leaks, and every later RWF_DONTCACHE
-kick asks the flusher for that many more pages. Copy the flag along with
-PG_dirty, before the new folio becomes visible.
+Lookups without FGP_LOCK clear PG_dropbehind and then test PG_dirty to
+adjust WB_DONTCACHE_DIRTY without holding the folio lock, so they race
+with dirtying and cleaning and the counter drifts. Do it under the folio
+lock and inside the wb transaction, and leave the flag set if the lock
+is contended.
 
-With RWF_DONTCACHE writes and compaction running for five minutes, 1313
-to 1709 pages leaked, all of them migrated.
+With a 50us delay widening the race, the counter was left at 25 to 522
+pages after sync in three five-minute runs; with this it was 0.
 
 Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
 Cc: stable@vger.kernel.org
 Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
- mm/migrate.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/filemap.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 96b66a272379f9..81a8e46778610f 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_space *mapping,
- 		folio_clear_dirty(folio);
- 		folio_set_dirty(newfolio);
- 	}
-+	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind */
-+	if (folio_test_dropbehind(folio))
-+		folio_set_dropbehind(newfolio);
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 64eefcdb24b393..a49cca600f8c3e 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
  
- 	if (folio_test_swapcache(folio))
- 		__swap_cache_replace_folio(ci, folio, newfolio);
+ 	if (!folio)
+ 		return ERR_PTR(-ENOENT);
+-	/* not an uncached lookup, clear uncached if set */
+-	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio)) {
+-		if (folio_test_dirty(folio) &&
+-		    mapping_can_writeback(mapping)) {
++	/*
++	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
++	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
++	 * sync.
++	 */
++	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
++		bool locked = fgp_flags & FGP_LOCK;
++
++		if (!locked && !folio_trylock(folio))
++			return folio;
++		if (mapping_can_writeback(mapping)) {
+ 			struct inode *inode = mapping->host;
+ 			struct bdi_writeback *wb;
+ 			struct wb_lock_cookie cookie = {};
+-			long nr = folio_nr_pages(folio);
+ 
+ 			wb = unlocked_inode_to_wb_begin(inode, &cookie);
+-			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
++			if (folio_test_clear_dropbehind(folio) &&
++			    folio_test_dirty(folio))
++				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
++					    -folio_nr_pages(folio));
+ 			unlocked_inode_to_wb_end(inode, &cookie);
++		} else {
++			folio_clear_dropbehind(folio);
+ 		}
++		if (!locked)
++			folio_unlock(folio);
+ 	}
+ 	return folio;
+ }
 -- 
 2.53.1-Meta
 
