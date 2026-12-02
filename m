@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32F8E606A32C
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:28:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1983606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ezETYzur
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=sXFgYCWa
 Received: by kanga.kvack.org (Postfix)
-	id 6C3D46B0604; Tue,  1 Dec 2026 19:28:10 -0500 (EST)
+	id 230A36B060B; Tue,  1 Dec 2026 19:28:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 64DD76B060B; Tue,  1 Dec 2026 19:28:10 -0500 (EST)
+	id 1BC7C6B060E; Tue,  1 Dec 2026 19:28:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 563686B060D; Tue,  1 Dec 2026 19:28:10 -0500 (EST)
+	id 034626B0611; Tue,  1 Dec 2026 19:28:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7E24D6B0604
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:28:09 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CC406140154
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:08 +0000 (UTC)
-X-FDA: 85497155856.16.3299527
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8FB9F6B060B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:28:10 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 052001A013B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:10 +0000 (UTC)
+X-FDA: 85497155940.23.63793EB
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 4612118000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:07 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=ezETYzur;
-	spf=pass (imf06.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com;
-	dmarc=pass (policy=none) header.from=efficios.com
+	by imf26.hostedemail.com (Postfix) with ESMTP id 75F3E140003
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:08 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=sXFgYCWa;
+	dmarc=pass (policy=none) header.from=efficios.com;
+	spf=pass (imf26.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796171287;
-	b=y8jKCvE6y4rdH2yiNX4w4Up7pdGruzO4p0pKfYMQyIILSD5/oRyIVDOdbouT7+SBouOkzG
-	d5lGxLa6oO+dCVIKQqkdLWmpJOOIM+Nx9P4Op5goy96QmWsEAr5OZuNRIUEifJDg370oc9
-	MhgCUBn/S8hdVOnH8VAWOtpd6XIuwcI=
+	t=1796171288;
+	b=v5/qIs1u1xsoraIYH86EnG2NdN/dughbVtQjIpzSgOA4PeKsy0gRW5R6/pnwgRbsXTAJSb
+	mognL94jjljUGp0HQQdIkXhfXpSe92psndqNOXzmOsapP7ErR61uQ8rOxgwqs0aEsVLl8X
+	7HjxBzxlJuMKZqojMo0NMsMKBUo/KWw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796171287;
+	s=arc-20220608; t=1796171288;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wFjH61R8Kzxc4d1DqGRV557nwlTkxlWvedvbywMqca4=;
-	b=FejwCOXqvH4ArXrBkE8nliQmFYaZwuvfBpZ/GGo0UgtOlG26aqpuokvBjGmO69VSZy3HVX
-	do28FbfgvxC/rjT1UUswSFqd6c9vcnm4QCBXsfxSP4o52F4x669f2n1iYf9mk2uvNoaKrz
-	5nBSI6QcH5FnaA/3+4lfXeZPYfMoZi4=
+	bh=sSkFJZ2/tZUylqfuNfwfhE4TQIHz01EwfuOfnUqB2jo=;
+	b=CprWTrcKIiA0b2x2TjPnM8QKH/2wVuzjtV8vEgl4kUlal9hmE2Bk2kDt0iMct6OF4t+nmv
+	Sp92S+D/HMJjzyrJzvwLj6DNaDdgSDAPqtNASu2Vr6I2w9dXKtztNB/PN1S0NbA57m0Dyi
+	5I7MiAkmXM4L+mv7h36sGgg8pcJ+3M0=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=ezETYzur;
-	spf=pass (imf06.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com;
-	dmarc=pass (policy=none) header.from=efficios.com
+	imf26.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=sXFgYCWa;
+	dmarc=pass (policy=none) header.from=efficios.com;
+	spf=pass (imf26.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796171286;
-	bh=wFjH61R8Kzxc4d1DqGRV557nwlTkxlWvedvbywMqca4=;
+	s=smtpout1; t=1796171287;
+	bh=sSkFJZ2/tZUylqfuNfwfhE4TQIHz01EwfuOfnUqB2jo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ezETYzurZlwaNYV9UVJQMremEPoRwn7vzPyidLO7fPwmExqQpCcdqPdTHFKyI2vFc
-	 EC0hNVLH8kXxhPNYHtLBsY/bpMQtHjgyWWKxGuQTYEywCkgSKJaxGQkFjZ48KkymHx
-	 N4Akb+i/ipwrshrOnmKMD0e/CUYqK7CXwnllGsEAlVCOcqvIOXSgIjSChz6Ff47YnX
-	 7usYohIVs6xjnusOgnsoUKAAzbAPukkBuqqyy/+txljEUA9C9AF4IbWvZTGlayerYx
-	 N3hnpks6h1oj+ssf9SmmDJ4ydrlEG+ClV+kPWTNb+8VKzVWFtvHdncnmmW95AE5f8k
-	 VP5lMVM7i/eBg==
+	b=sXFgYCWabJzHcwBhoy2FJMM61tDIoz9DibVC91Yu9YNmRUgWRVsfefBRRyrgYFhP3
+	 8bHvxnp9uKNKMI58IwJjQRxWrjPXRxTitLamg+PUoEwD1+C4EKKqvmi6pnSGa/u1Hi
+	 JCTFVgBxHCMQATjxu9fX6MNj/3D77LxSyByyRHbaQFVPTKTQg+jrEjBIXFO+ZLXbza
+	 ai2Fk6D87cjV9Xph18HCpy5o1dbqRD3gpRT/IX2oLV40k79eowA5PUydhPz0yP5evd
+	 j9sFK6Qsy3k2986am4p/Kf1AZHIe4pf9oLbQsa22jG+tx1WgnUIsZOWWKjsLIYZg5G
+	 TLqqN45G7PjQA==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWV2rcZzYRB;
-	Tue, 01 Dec 2026 19:28:06 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWW18L0zYym;
+	Tue, 01 Dec 2026 19:28:07 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: tglx@kernel.org,
 	peterz@infradead.org
@@ -86,30 +86,28 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-mm@kvack.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	kmehltretter@gmail.com,
-	co+cab19e2ebe4d535a@bugs.sh,
-	stable@vger.kernel.org
-Subject: [PATCH v2 03/13] sched/mmcid: Serialize joins and exits with affinity changes by pi_lock
-Date: Tue,  1 Dec 2026 19:27:51 -0500
-Message-ID: <863f228c8f0ed0dec6e8aaf0e67c0daa014ed1c9.1796169827.git.mathieu.desnoyers@efficios.com>
+	kmehltretter@gmail.com
+Subject: [PATCH v2 05/13] selftests/rseq: Test the concurrency ID after a failed execve
+Date: Tue,  1 Dec 2026 19:27:53 -0500
+Message-ID: <3b7636559d5a0bd76d360bc635a7d9c6af8c084a.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: dpn3xiiwyminpcxa9m67u6ckcy7fxgkf
+X-Rspamd-Queue-Id: 75F3E140003
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 4612118000E
+X-Rspamd-Server: rspam05
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ijc38g6j4qumd7a9qoegpc759s8koidc
-X-HE-Tag: 1796171287-12574
-X-HE-Meta: U2FsdGVkX19N+tahvtVNsoYlDPKecw6yqzkjLnCuyGm9M2nlrfU26SA4wMpDduzfIcTcdKr4mkA2qgQlE1F6q3X9RrKf4jumckIc9EYMYS7viYRG9VnnWl9MFGJC5WlPWMN1C8t94V0ymbwRoaWRInaa7pIH/AjVrteTW7xdgXvqEYYJuKrz+zOEqwOgRYq10x17p44mX5a0t/HlIwBPZqLUweRIIvhT7nBhXgj09eqIGdlvtO9kTLLoOgHlV7iX2JmgXh01fQsuQCi2FzxYfqqIYcppIcZHO/A0QCUWduX6xjoaaFEADyTNyesdDeNT3Bu2ycUmELbX+YiGYc5qnOhszqrm5hZKZl1jy/VdOU3p5kfTnJO+H3sucGsZw+pW56GTjbVYkSUO9CxYYfpBOOI3ox/oSHSYhV0Va1PzaLoM9vFBbjOdziC4EB1EWGR/nAh9Pc8mhEKbtYfJ0jOxT65ECgOreSvdY3tXk076ss7/xfNYAZb4ekl7G/4brZUe4cV3sdlOZ8pyR6KanASXl9IRUR1FE3fsmDpn5K11qpBkcyTiDB122Wuf1JRuXnlgOfd+yUxPNDEuRinSz1KU57D9KPZlOOV8ynWl3GLiaaMRAg5iXBEeYmg/bSL1XArazlTOMDJYz3db091REUzl6tK/atvdYthfzjmbIiUm+YMTHQ66Pz7Mt1Y9lKYIto5rt0y0q4uUgWtvcwd7FXLZfy12QRsCyUqajBFBLU79cWzN5bW4YYxtW9MrJRvIGWQZ7g8/IY2TLXnDISn9xtC1HfKuVF16ym1ie9qnXNJMHrQ2Wfled6U9ZDSMcA+ssFBfFfOKhU1TRxcRO1uu4pP9Ippt4Zm2c+eE9Wy9HImLhYqM3MKLH1E5++RfGYLquiB1kcMMR0jOO4zLtGKrXpMgcCXAjwsJsxIjrcS3ovgAQeRu3Wa3wBbPHX07WVuaiWTDE1jKmfaOoOINdDMxrwh
- ybUbKku8
- llLHla8i61VxJy6arh3VekfX/dLn2NyZJpM94RFsxcQ2Iw70fvkT9upMtB74FpT6AY08mNh6//mtr8H+mN8ohK8GKH656yQ/Lme5yroi9pEpisnHBwB9e13bOWXkeEkaqpfpWqiQRSkAIqdqoqfJ0fgJF79D02bv2efzuT4uUuYDaJVHDnuimXXeBs0wE22UrYtY6XvXivN4xilmxVvdZPk2W62putyOkUmPjxHpPdKIkc5+jcwk4fNmXTzP2bnxseHrp7iNIbKOvu+oqeWFtiy+CFYDu/9mWDUvLHF3uEwGPsPMEzw/x7lBwieGek431efZrKPbQJBxfAaP1WiLN1IKSnkrzLIdcQFeMqfc+deiziW4UUBjxO54nDgh+rNQc0JgZYl1woJRGkeGAialTevgwJen+xaGibMIcl8Kjji2lDqTXjg8uT2zX6cPPAK7Yu+LiCWjanezWmY1PEjEI1A/eYB/5k/AVyK/3Ghte7PWOpB7Rx1EmAQsAT7/Pw1NM0OogWD8JAjkZQu/Q4NSKaYy4GXv0FisAT6eClQ/ckiPEPdPd2TrExiWEM/ZSSij7p0tfYmMbwm2agla8HvSIIkaINOYMHShh4UtagSKcBle11twML0YYs49qq60x5B5aXaVd9kBBFsy6R7TSqlEcWuV3NiBIhHPfk5YaXi2PZMqN3LjS6Mz/oGalGxU3+v0zH0DLxAVllzXIA1zg/xAYSboPkph3OrNxLx6W
+X-HE-Tag: 1796171288-667989
+X-HE-Meta: U2FsdGVkX1/FTY36pQpsid0cln/o8OtwczyKPWz19JhPgGAjKG7EKLliYzfB8Vv9GEsDEHJiFneceIPXSbXGRMpMI5EHyIHX8Bk32hwYjGurtyX6QnEo9uoc1CXHzH4gmppmlETQJcTFkx0VZsE07sTmZg7Lxqj8U/6pjFFgT1drFIxQVj8SgtixCD4CoZrxiGJut0SOzgTHABk8aM49Lwe+guspy/irJ2vG6U41ZVb5/EUtDQLsiqF2sQcLv5vPPVdI31s96F6Pe5BZD15/e3F3YGH7Z55mrhSbVkLjXSsDGcmX0u+s+1xvaEsDyd+YixHhIYIqetMSnMl0AmP1i6SNbLTLIE7+JlQHgiVlPBdVsfmjR8fxeE7gYBcUtmatv627XbynbimWkS1kGO92ODWMApRvNiqzViqhw9vzEOyse9A+a/CeuGD9iGgxsqsPxwM1fB0Va+f72+vA24IqMV/5uuuGcaeX59GuInMEbPbSU4rOXj9tG5u4rOsoY8mmPmGAMKl14XYE8sFwXfFwewJYUk030dyuZh8xyCnFGyU/FQL8eGFwXmd00xqBO+nfrJktJ0zk89GV5Gc82yWxExnF98tTaW0sg5r5ixhESCdgCA0gp7APDOUOEXYXglws11ePpv7fnjaURYtSohYn1j6Hy3NCKasV/ZqVNUdTi+x/dLp3xz7NB3VHSEtn9xa1sYlPS2zNkj0eocuueYmfGwnGGGcH8ucsTSeBl5iJ4XF4O0uzN9ltQbEDXckBwwvcbouOcSceaYa3WajEOMUinOJ/6tGec4uLQ7JNaMOFypKQHradz8gIwUxbispTfSlITdOsxMg3kdrB1DS+6DyqVARngRlF7RZhz/RvBxfkapJtynnVxTZHWk0wngmLbV5LWtfcLK0nnBO54V7qf8KGRFxsv9ePQvun68lMVMRRPA4tRjkNfZVDzYzezDTafp0dIP2ujj0JW5TUl6Pa0c1
+ 74MRETwz
+ Yj1vwTf8+ZzbFzLnDAkmSh/5SoDwW54O/y4xsqSDoK5mH+RsbiEk5dvHAfe3CVNiQ7Q7I7LLvlxRHjkYeFA5Sba0kQ+X0QBxmOOfwkgApaHDJwAqizY4QdAhbjAbadqnVL8AsX/GLd1rlkUqneOruxZmD6A7tp/pPwO2KaB0NvdWZUlmKk5VBXuUOjyE1KTPiRVOHpJeUw3aA8ZgDa8Kpq0d15dkw02KTbU5oMRtVEMnKBzujNwws7xgOTOS0qkDRGK/JjPCxUxIJaaKuYsrLMoz/dLxi+xwa2IA866daBwXggbqsBHJR/MlmhwyzZEix4tHX54ym3605gOrA/+Z7qjDFhi5bqFn3+i+RLdyUn/w3ZaY8keYRxegKm3397w9Vs4XKBglxVXhXu5pXXrRhZ/CO3/btfUbTMyT3UGOh9IHJZbFUKJ5eETHd19qY5fa0G+kSVNq7Joyk1KpNKJr1aHYdp7rJyQzU/3pX345vvh+zTWJCTjd9dqQ1LThRtqXooAhI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,242 +116,395 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An mm keeps the union of the allowed CPUs of its tasks, to bound its
-CIDs. set_cpus_allowed_common() adds the new CPUs of a task to p->mm
-with mm_update_cpus_allowed(). Commit 7e019dcc470f ("sched: Improve
-cache locality of RSEQ concurrency IDs for intermittent workloads") put
-this update under p->pi_lock and the runqueue lock. These locks do not
-keep p->mm alive.
+A failed execve() returns to user space in the same mm. The mm_cid that
+the task reads there must be a valid ID. No test checks this.
 
-In this example, task T runs execve() on CPU 0. Its old mm has no other
-user. Task A calls sched_setaffinity() on T from CPU 1. The kernel has
-CONFIG_FUTEX=n.
+In per CPU mode, the CPUs own the CIDs of the mm, not the tasks. A task
+that joins the CID management of the mm then gets no CID. It takes the
+CID of its CPU when it is scheduled in. On tip sched/urgent, a failed
+execve() makes the task leave the CID management of its mm and join it
+again. The task then returns to user space before it is scheduled in
+again, and reads an mm_cid of 0x80000000.
 
-  CPU 0 (T)                                CPU 1 (A)
-                                           sched_setaffinity(T)
-                                             task_rq_lock(T)
-                                             set_cpus_allowed_common()
-                                               mm = T->mm (the old mm)
-  exec_mmap()
-    sched_mm_cid_before_execve()
-      T leaves the old mm
-    T->mm = the new mm
-    sched_mm_cid_after_execve()
-      T joins the new mm
-    futex_exec_done(): empty
-  setup_new_exec()
-    mmput(the old mm): the old mm is freed
-                                               mm_update_cpus_allowed(mm)
-                                                 reads mm->mm_cid.users:
-                                                 use after free
+Add mm_cid_execve_test. Its main thread calls execve() on a file that no
+binfmt handler recognises, while four other threads run. The call fails
+with ENOEXEC before de_thread() kills the other threads. The main thread
+reads its mm_cid after each call. The value must stay below the number
+of possible CPUs, the only bound. The kernel also aims at a value below
+the number of allowed CPUs. That is a target: the test prints a note
+when it misses it, and does not fail.
 
-Weiming Shi reported this with KASAN. Any process which may change the
-affinity of T can trigger it. Without KASAN, the update would write to
-freed memory.
+Per CPU mode needs more threads than the mm has CIDs. The allowed CPUs
+of an mm only grow. So the test narrows its affinity to two CPUs before
+it forks the process under test. Five threads are then enough on any
+machine.
 
-Since commit c5f0bc9fd1ce ("futex/pi: Plug private futex exec() race"),
-this needs CONFIG_FUTEX=n. Otherwise futex_exec_done() takes
-T->pi_lock, and CPU 0 waits there for CPU 1.
+On tip sched/urgent, the test fails on guests with 2 to 64 CPUs:
 
-Two more windows of this kind exist. Neither was reproduced on a
-kernel:
-- A kthread can switch to another mm with kthread_unuse_mm() and
-  kthread_use_mm(). It then drops its lazy reference on the old mm in
-  mmdrop_lazy_tlb(). No rq lock is held there. So the old mm can be
-  freed under the same update, on any architecture. A review of the code
-  found this.
-- The Spin model reaches the same window in exit_mm(), with
-  CONFIG_MMU_LAZY_TLB_SHOOTDOWN (powerpc). Elsewhere, the lazy TLB
-  reference of the task keeps the mm alive until a context switch.
+  mm_cid 2147483648 (0x80000000) after a failed execve, round 0 of 100
+  not ok 1 mm_cid after a failed execve
 
-A Spin model of the CID management reaches a second race after
-"sched/mmcid: Add the allowed CPUs of each joining task to the mm". It
-was not reproduced on a kernel. Here task T on CPU 0 is the first
-task to join mm M. It joins in execve() or as a fork() child. Task A
-widens the CPUs of T from CPU 1.
+It passes after "sched/mmcid: Move the execve() hooks into exec_mmap()".
 
-  CPU 0 (T)                                CPU 1 (A)
-  sched_mm_cid_fork(T)
-    takes M->mm_cid.lock
-    sched_mm_cid_add_user()
-      __mm_update_cpus_allowed(M, &T->cpus_mask)
-        M gets the old CPUs of T
-                                           sched_setaffinity(T)
-                                             task_rq_lock(T)
-                                             set_cpus_allowed_common()
-                                               T->cpus_mask = the new CPUs
-                                               mm_update_cpus_allowed(M)
-                                                 M->mm_cid.users == 0: return
-      M->mm_cid.users = 1
-    releases M->mm_cid.lock
-
-M misses the new CPUs. Its IDs are then no longer compact, as described
-in that patch.
-
-Fix both by taking p->pi_lock around mm_cid.lock in sched_mm_cid_fork()
-and sched_mm_cid_exit(). p->mm_cid.active then changes only under
-pi_lock. mm_update_cpus_allowed() takes the task instead of the mm. It
-does nothing when the task is not active. A task leaves the CID
-management of its mm before it switches or drops the mm. It joins the
-new mm after the switch. A kthread never joins. So while pi_lock is
-held, the mm of an active task cannot change. This also closes the two
-windows above: neither a kthread nor an exited task is active. A join
-reads the allowed CPUs under pi_lock, so it sees every earlier affinity
-change. A later change finds the task active and updates the mm.
-
-An affinity change to a task which is not active yet no longer reaches
-the mm. Examples are sched_setaffinity() on a new task, and clone3()
-with CLONE_INTO_CGROUP into another cpuset. The join widens the mm
-instead, and recomputes pcpu_thrs in per CPU mode.
-
-The same model reaches the use after free without this change, and not
-with it. No test of this series reproduces the use after free.
-
-Fixes: 7e019dcc470f ("sched: Improve cache locality of RSEQ concurrency IDs for intermittent workloads")
-Reported-by: Weiming Shi <bestswngs@gmail.com>
-Reported-by: <co+cab19e2ebe4d535a@bugs.sh>
-Closes: https://lore.kernel.org/all/20261110183809.3308868-1-bestswngs@gmail.com/
-Suggested-by: Thomas Gleixner <tglx@kernel.org>
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/core.c | 50 +++++++++++++++++++++++++++++++++------------
- 1 file changed, 37 insertions(+), 13 deletions(-)
+ tools/testing/selftests/rseq/.gitignore       |   1 +
+ tools/testing/selftests/rseq/Makefile         |   3 +-
+ .../selftests/rseq/mm_cid_execve_test.c       | 319 ++++++++++++++++++
+ 3 files changed, 322 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/rseq/mm_cid_execve_test.c
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 80239800c566..575813b1ae97 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -2839,7 +2839,7 @@ int push_cpu_stop(void *arg)
- 	return 0;
- }
+diff --git a/tools/testing/selftests/rseq/.gitignore b/tools/testing/selftests/rseq/.gitignore
+index 9b6eb6c3922f..1d94aaf15f4e 100644
+--- a/tools/testing/selftests/rseq/.gitignore
++++ b/tools/testing/selftests/rseq/.gitignore
+@@ -9,6 +9,7 @@ param_test_compare_twice
+ param_test_mm_cid
+ param_test_mm_cid_benchmark
+ param_test_mm_cid_compare_twice
++mm_cid_execve_test
+ syscall_errors_test
+ slice_test
+ legacy_check
+diff --git a/tools/testing/selftests/rseq/Makefile b/tools/testing/selftests/rseq/Makefile
+index aba6317f6cb8..ee40f80c079c 100644
+--- a/tools/testing/selftests/rseq/Makefile
++++ b/tools/testing/selftests/rseq/Makefile
+@@ -19,7 +19,8 @@ LDLIBS += -lpthread -ldl
+ OVERRIDE_TARGETS = 1
  
--static inline void mm_update_cpus_allowed(struct mm_struct *mm, const cpumask_t *affmask);
-+static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk);
+ TEST_GEN_PROGS = basic_test basic_percpu_ops_test basic_percpu_ops_mm_cid_test \
+-		 param_test_benchmark param_test_mm_cid_benchmark
++		 param_test_benchmark param_test_mm_cid_benchmark \
++		 mm_cid_execve_test
  
- /*
-  * sched_class::set_cpus_allowed must do the below, but is not required to
-@@ -2854,7 +2854,7 @@ void set_cpus_allowed_common(struct task_struct *p, struct affinity_context *ctx
- 
- 	cpumask_copy(&p->cpus_mask, ctx->new_mask);
- 	p->nr_cpus_allowed = cpumask_weight(ctx->new_mask);
--	mm_update_cpus_allowed(p->mm, ctx->new_mask);
-+	mm_update_cpus_allowed(p, ctx->new_mask);
- 
- 	/*
- 	 * Swap in a new user_cpus_ptr if SCA_USER flag set
-@@ -10712,6 +10712,11 @@ void call_trace_sched_update_nr_running(struct rq *rq, int count)
-  *			mm_update_cpus_allowed(). Nests in mm_cid::mutex
-  *			and runqueue lock.
-  *
-+ * task::pi_lock:	Serializes the updates of task::mm_cid::active
-+ *			with mm_update_cpus_allowed(). task::mm_cid::active
-+ *			is written with task::pi_lock and mm::mm_cid::lock
-+ *			held. task::pi_lock is taken first.
+ TEST_GEN_PROGS_EXTENDED = librseq.so \
+ 	param_test \
+diff --git a/tools/testing/selftests/rseq/mm_cid_execve_test.c b/tools/testing/selftests/rseq/mm_cid_execve_test.c
+new file mode 100644
+index 000000000000..1a27494297bc
+--- /dev/null
++++ b/tools/testing/selftests/rseq/mm_cid_execve_test.c
+@@ -0,0 +1,319 @@
++// SPDX-License-Identifier: LGPL-2.1
++/*
++ * Check the concurrency ID that a thread reads after a failed execve(2).
 + *
-  * The mm_cidmask bitmap is not protected by any of the mm::mm_cid locks
-  * and can only be modified with atomic operations.
-  *
-@@ -10891,8 +10896,9 @@ static bool mm_update_max_cids(struct mm_struct *mm)
- 
- /*
-  * Add @affmsk to the allowed CPUs of @mm. Return true if the set grew.
-- * Called from mm_update_cpus_allowed() on an affinity change, and from
-- * sched_mm_cid_add_user() when a task joins the MM CID management.
-+ * Called from mm_update_cpus_allowed() on an affinity change of an active
-+ * task, and from sched_mm_cid_add_user() when a task joins the MM CID
-+ * management.
-  */
- static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
- {
-@@ -10914,18 +10920,28 @@ static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct c
- 	return true;
- }
- 
--static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
-+static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk)
- {
--	struct mm_mm_cid *mc;
-+	lockdep_assert_held(&p->pi_lock);
- 
--	if (!mm || !READ_ONCE(mm->mm_cid.users))
++ * A failed execve(2) returns to user space in the same mm. The other
++ * threads still use CIDs of that mm. The mm_cid that the task reads must
++ * be a valid ID: below the number of possible CPUs. The kernel also aims
++ * at an ID below the number of allowed CPUs. That is a target: the test
++ * prints a note when it is missed.
++ *
++ * Before "sched/mmcid: Move the execve() hooks into exec_mmap()", the task
++ * left the CID management of the mm in execve(2) and joined it again on
++ * failure. In per CPU mode, it then returned to user space with no CID, and
++ * read 0x80000000.
++ *
++ * Per CPU mode needs more threads than the mm has CIDs. The number of CIDs
++ * follows the union of the allowed CPUs of the threads, which only grows.
++ * The affinity is therefore narrowed before the fork(2) that creates the
++ * process under test. A few threads are then enough on any machine.
++ */
++
++#define _GNU_SOURCE
++#include <errno.h>
++#include <limits.h>
++#include <pthread.h>
++#include <sched.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++#include "rseq.h"
++#include "kselftest.h"
++
++#define NARROW_CPUS	2
++#define THREADS		4
++#define ROUNDS		100
++
++/* Exit status of the process under test. */
++#define CHILD_PASS	0
++#define CHILD_FAIL	1
++#define CHILD_SKIP	2
++#define CHILD_ERROR	3
++
++static int stop;
++static int nr_possible;
++
++/*
++ * Stay alive as a user of the CIDs of the mm until stop is set. A thread
++ * needs no rseq area for that.
++ */
++static void *waiter(void *arg)
++{
++	while (!RSEQ_READ_ONCE(stop))
++		(void)sched_yield();
++	return NULL;
++}
++
++/* Join @t. Return 0, or the error number after reporting it. */
++static int join_thread(pthread_t t)
++{
++	int err = pthread_join(t, NULL);
++
++	if (err)
++		fprintf(stderr, "pthread_join: %s\n", strerror(err));
++	return err;
++}
++
++/* Remove @path. Return 0, or -1 after reporting the error. */
++static int remove_file(const char *path)
++{
++	if (unlink(path)) {
++		fprintf(stderr, "unlink %s: %s\n", path, strerror(errno));
++		return -1;
++	}
++	return 0;
++}
++
++/*
++ * Return the directory of the test's executable, stored in @buf. Return "."
++ * if it cannot be read.
++ */
++static const char *test_dir(char *buf, size_t len)
++{
++	ssize_t n = readlink("/proc/self/exe", buf, len - 1);
++	char *slash;
++
++	if (n <= 0)
++		return ".";
++	buf[n] = '\0';
++	slash = strrchr(buf, '/');
++	if (!slash)
++		return ".";
++	*slash = '\0';
++	return slash == buf ? "/" : buf;
++}
++
++/*
++ * Create a file that no binfmt handler recognises, and leave its path in
++ * @path. execve(2) on it fails with ENOEXEC in bprm_execve(), before
++ * begin_new_exec() kills the other threads. A path that does not exist
++ * would fail before bprm_execve(). Before "sched/mmcid: Move the execve()
++ * hooks into exec_mmap()", bprm_execve() called the CID hooks.
++ *
++ * The directory must allow execution, so try the directory of the test
++ * first, then /tmp. Run execve(2) once to check for ENOEXEC. Return 0 on
++ * success, or -1.
++ */
++static int make_unknown_format_file(char *path, size_t len)
++{
++	char self[PATH_MAX];
++	const char *const dirs[] = { test_dir(self, sizeof(self)), "/tmp" };
++	static const char junk[] = "not a binary of any known format\n";
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(dirs); i++) {
++		char *const av[] = { path, NULL };
++		bool written;
++		int fd;
++
++		snprintf(path, len, "%s/mm_cid_execve_test.XXXXXX", dirs[i]);
++		fd = mkstemp(path);
++		if (fd < 0)
++			continue;
++		written = write(fd, junk, sizeof(junk) - 1) == (ssize_t)sizeof(junk) - 1 &&
++			  !fchmod(fd, 0755);
++		/* An open file would make execve(2) fail with ETXTBSY. */
++		if (close(fd) || !written) {
++			remove_file(path);
++			continue;
++		}
++		if (execve(path, av, NULL) == -1 && errno == ENOEXEC)
++			return 0;
++		remove_file(path);
++	}
++	return -1;
++}
++
++/*
++ * The process under test. Start THREADS threads on a narrow set of CPUs.
++ * Then fail execve(2) in a loop and read the mm_cid after each call.
++ * Return a CHILD_* status.
++ */
++static int run_child(void)
++{
++	pthread_t thread[THREADS];
++	char path[PATH_MAX];
++	unsigned int nr_allowed, worst = 0;
++	cpu_set_t mask;
++	int i, err = 0, started = 0, ret = CHILD_PASS;
++
++	/* The kernel aims at IDs below the allowed CPUs: a target. */
++	if (sched_getaffinity(0, sizeof(mask), &mask)) {
++		fprintf(stderr, "sched_getaffinity: %s\n", strerror(errno));
++		return CHILD_ERROR;
++	}
++	nr_allowed = CPU_COUNT(&mask);
++
++	if (make_unknown_format_file(path, sizeof(path))) {
++		fprintf(stderr, "no directory to run an unknown format file from: %s\n",
++			strerror(errno));
++		return CHILD_SKIP;
++	}
++
++	for (i = 0; i < THREADS; i++) {
++		err = pthread_create(&thread[i], NULL, waiter, NULL);
++		if (err)
++			break;
++		started++;
++	}
++	if (started < THREADS) {
++		fprintf(stderr, "pthread_create: %s\n", strerror(err));
++		ret = CHILD_ERROR;
++		goto out;
++	}
++
++	for (i = 0; i < ROUNDS; i++) {
++		char *const av[] = { path, NULL };
++		unsigned int cid;
++
++		if (!execve(path, av, NULL)) {
++			fprintf(stderr, "execve(%s) succeeded, expected ENOEXEC\n", path);
++			ret = CHILD_ERROR;
++			goto out;
++		}
++		if (errno != ENOEXEC) {
++			fprintf(stderr, "execve(%s): %s, expected ENOEXEC\n",
++				path, strerror(errno));
++			ret = CHILD_ERROR;
++			goto out;
++		}
++		cid = rseq_current_mm_cid();
++		if (cid > worst)
++			worst = cid;
++		/* The number of possible CPUs is the only bound. */
++		if (cid >= (unsigned int)nr_possible) {
++			fprintf(stderr, "mm_cid %u (0x%x) after a failed execve, round %d of %d\n",
++				cid, cid, i, ROUNDS);
++			ret = CHILD_FAIL;
++			goto out;
++		}
++	}
++	fprintf(stderr, "%d threads, %d failed execve, largest mm_cid %u, %d possible CPUs%s\n",
++		started + 1, ROUNDS, worst, nr_possible,
++		worst >= nr_allowed ? ", reaches the number of allowed CPUs" : "");
++out:
++	RSEQ_WRITE_ONCE(stop, 1);
++	for (i = 0; i < started; i++) {
++		if (join_thread(thread[i]) && ret == CHILD_PASS)
++			ret = CHILD_ERROR;
++	}
++	if (remove_file(path) && ret == CHILD_PASS)
++		ret = CHILD_ERROR;
++	return ret;
++}
++
++static int read_nr_possible(void)
++{
++	int first, last, total = 0;
++	char sep;
++	FILE *f;
++
++	f = fopen("/sys/devices/system/cpu/possible", "r");
++	if (!f)
++		return -1;
++	/* A list of ranges: "0-63" or "0,2-5". */
++	while (fscanf(f, "%d", &first) == 1) {
++		last = first;
++		sep = '\n';
++		if (fscanf(f, "%c", &sep) == 1 && sep == '-') {
++			if (fscanf(f, "%d", &last) != 1)
++				break;
++			if (fscanf(f, "%c", &sep) != 1)
++				sep = '\n';
++		}
++		total += last - first + 1;
++		if (sep != ',')
++			break;
++	}
++	fclose(f);
++	return total;
++}
++
++/* Keep the first @nr CPUs of @src in @dst. */
++static int narrow_cpus(cpu_set_t *dst, const cpu_set_t *src, int nr)
++{
++	int cpu, taken = 0;
++
++	CPU_ZERO(dst);
++	for (cpu = 0; cpu < CPU_SETSIZE && taken < nr; cpu++) {
++		if (!CPU_ISSET(cpu, src))
++			continue;
++		CPU_SET(cpu, dst);
++		taken++;
++	}
++	return taken;
++}
++
++int main(void)
++{
++	cpu_set_t allowed, narrow;
++	int status = 0;
++	pid_t child;
++
++	ksft_print_header();
++	ksft_set_plan(1);
++
++	if (!rseq_available())
++		ksft_exit_skip("rseq is unavailable\n");
++	/* glibc before 2.35 registers no rseq area. */
++	if (rseq_register_current_thread())
++		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
++	if (!rseq_mm_cid_available())
++		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
++	if (sched_getaffinity(0, sizeof(allowed), &allowed))
++		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
++	nr_possible = read_nr_possible();
++	if (nr_possible <= 0)
++		ksft_exit_skip("cannot read the possible CPUs\n");
++	if (!narrow_cpus(&narrow, &allowed, NARROW_CPUS))
++		ksft_exit_skip("no CPU to run on\n");
++
 +	/*
-+	 * p::mm_cid::active is updated with pi_lock and mm_cid::lock held. So
-+	 * pi_lock is sufficient to check the active bit. If the active bit is
-+	 * not set then the task is either not involved or exiting.
-+	 *
-+	 * An active task leaves the MM CID management before it drops or
-+	 * replaces p->mm. So while pi_lock is held, p->mm of an active task
-+	 * stays valid.
++	 * Narrow before the fork(2). The mm of the child starts with these
++	 * allowed CPUs, and a later narrowing does not shrink them.
 +	 */
-+	if (!p->mm_cid.active)
- 		return;
- 
--	mc = &mm->mm_cid;
-+	struct mm_mm_cid *mc = &p->mm->mm_cid;
++	if (sched_setaffinity(0, sizeof(narrow), &narrow))
++		ksft_exit_skip("sched_setaffinity: %s\n", strerror(errno));
++	child = fork();
++	if (!child)
++		_exit(run_child());
++	if (child < 0)
++		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
++	if (sched_setaffinity(0, sizeof(allowed), &allowed))
++		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
++	if (waitpid(child, &status, 0) != child)
++		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
++	if (!WIFEXITED(status))
++		ksft_exit_fail_msg("the process under test was killed by signal %d\n",
++				   WTERMSIG(status));
 +
- 	guard(raw_spinlock)(&mc->lock);
- 
- 	/* Apply the update and check whether deferred work if required */
--	if (!__mm_update_cpus_allowed(mm, affmsk))
-+	if (!__mm_update_cpus_allowed(p->mm, affmsk))
- 		return;
- 
- 	__mm_update_max_cids(mc);
-@@ -11081,9 +11097,12 @@ static void sched_mm_cid_fork(struct task_struct *t)
- 	WARN_ON_ONCE(t->mm_cid.cid != MM_CID_UNSET);
- 
- 	guard(mutex)(&mm->mm_cid.mutex);
--	scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
-+	/* Protect against concurrent affinity changes */
-+	scoped_guard(raw_spinlock_irq, &t->pi_lock) {
- 		struct mm_cid_pcpu *pcp = this_cpu_ptr(mm->mm_cid.pcpu);
- 
-+		guard(raw_spinlock)(&mm->mm_cid.lock);
-+
- 		/* First user ? */
- 		if (!mm->mm_cid.users) {
- 			sched_mm_cid_add_user(t, mm);
-@@ -11117,6 +11136,7 @@ static void sched_mm_cid_fork(struct task_struct *t)
- 
- static bool sched_mm_cid_remove_user(struct task_struct *t)
- {
-+	lockdep_assert_held(&t->pi_lock);
- 	lockdep_assert_held(&t->mm->mm_cid.lock);
- 
- 	t->mm_cid.active = 0;
-@@ -11170,7 +11190,9 @@ void sched_mm_cid_exit(struct task_struct *t)
- 	scoped_guard(mutex, &mm->mm_cid.mutex) {
- 		/* mm_cid::mutex is sufficient to protect mm_cid::users */
- 		if (likely(mm->mm_cid.users > 1)) {
--			scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
-+			/* Protect against concurrent affinity changes */
-+			scoped_guard(raw_spinlock_irq, &t->pi_lock) {
-+				guard(raw_spinlock)(&mm->mm_cid.lock);
- 				if (!__sched_mm_cid_exit(t))
- 					return;
- 				/*
-@@ -11184,8 +11206,10 @@ void sched_mm_cid_exit(struct task_struct *t)
- 			mm_cid_fixup_cpus_to_tasks(mm);
- 			return;
- 		}
-+
- 		/* Last user */
--		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
-+		scoped_guard(raw_spinlock_irq, &t->pi_lock) {
-+			guard(raw_spinlock)(&mm->mm_cid.lock);
- 			/*
- 			 * Ignore mode change. There is nothing to do as the MM
- 			 * is going away in the common case.
-@@ -11271,7 +11295,7 @@ void mm_init_cid(struct mm_struct *mm)
- 	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
- }
- #else /* CONFIG_SCHED_MM_CID */
--static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk) { }
-+static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk) { }
- static inline void sched_mm_cid_fork(struct task_struct *t) { }
- #endif /* !CONFIG_SCHED_MM_CID */
- 
++	switch (WEXITSTATUS(status)) {
++	case CHILD_PASS:
++		ksft_test_result_pass("mm_cid after a failed execve\n");
++		break;
++	case CHILD_SKIP:
++		ksft_test_result_skip("mm_cid after a failed execve\n");
++		break;
++	case CHILD_FAIL:
++		ksft_test_result_fail("mm_cid after a failed execve\n");
++		break;
++	default:
++		ksft_exit_fail_msg("the process under test failed to run\n");
++	}
++	ksft_finished();
++}
 -- 
 2.47.3
 
