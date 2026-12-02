@@ -1,88 +1,83 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0225606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85753606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:29:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diZ2iO58
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhGKEwgV
 Received: by kanga.kvack.org (Postfix)
-	id F2A7E6B05CB; Wed,  2 Dec 2026 15:28:55 -0500 (EST)
+	id B5A676B05E9; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F00F36B05DB; Wed,  2 Dec 2026 15:28:55 -0500 (EST)
+	id B31FC6B0633; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E171E6B0621; Wed,  2 Dec 2026 15:28:55 -0500 (EST)
+	id A47EE6B0638; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 6BCC86B05CB
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:28:55 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 063AEA03DE
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:28:55 +0000 (UTC)
-X-FDA: 85500181830.22.F109029
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4A9E06B05E9
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D5F06A7F7A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:29:18 +0000 (UTC)
+X-FDA: 85500182796.20.3F65C9C
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 1DB6A180005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:28:52 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=diZ2iO58;
+	by imf02.hostedemail.com (Postfix) with ESMTP id F261480011
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:29:16 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GhGKEwgV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796243333;
-	b=v/hS+UhTXJveam8Rm56zC1Ay+AH0SibfqSj8cPkcWm5w+ovlRUYGJymEbN0fzEJCS7xZ0P
-	Md7fTFvAdSKdRYV7xqGgvFUMmsmlCHqn17PNRi03k767Jt5kx3UeE0Y4F3UnxxkoLl0Tx7
-	EHg2b3NJCthjyC16Jy/X4k8/+Y6SRJ8=
+	t=1796243357;
+	b=ULgVyJnkoAdrrknQQ7B/vpZ2n0NlXk+avlFoFqMbIlJGvzXala/1cdffKN1Ea28HZT3fsY
+	KQP96PkMVB6LFUvOMawjt0kBxnZJRYOxPNQT5cVUqOn5H4JALRadH+UaF4XV1e9H0no1k5
+	jlNlQHfiA8kQIeXIDpXPlUnAUqiIstk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796243333;
+	s=arc-20220608; t=1796243357;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sF6hqkewfeG+hMB/3KbefqAdXKTKhZvXFsGVySndK4o=;
-	b=qYwC9I7Qj3yvOH/C0GqV46TESYzp42R7rQxvK3qSZGgLd9DcyD1UIIRiabtHZEfaj5bwNt
-	9Ek1UvPlRe//Mx/nZq18bPgHlRtjZikmEVlRHxjVatEC1sHnHSaumm4I0+7eGVyTClb+gC
-	KSX83T66+T5XT9h2SPbwweSQ8iy+Qi8=
+	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
+	b=qRR6W4PAtDPQOZToACRgbswb8LTS+P9sYOyK8jdpzKCro2ruMlvWqlYGth7v2kJZELm+AQ
+	sfDGret3PQ3N6xvciY4LhyIAn9zSsnGWeUWF/fw/AI0RaUkIQAVRumGsY4kh1NAVChVak+
+	Wl+N3ZDYA46hL2C20DGvlj4nKBqpB4I=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=diZ2iO58;
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GhGKEwgV;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8EBB841A23;
-	Wed,  2 Dec 2026 20:28:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C8D1F000C1;
-	Wed,  2 Dec 2026 20:28:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4698D40D9B;
+	Wed,  2 Dec 2026 20:29:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39EF1F000C1;
+	Wed,  2 Dec 2026 20:29:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796243331;
-	bh=sF6hqkewfeG+hMB/3KbefqAdXKTKhZvXFsGVySndK4o=;
+	s=k20260515; t=1796243355;
+	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=diZ2iO58FQzOAGXXBFB1EYcBBo8bqlUmk3ulfiQpLunq3jVkgu5iIYVADnMrL+kSW
-	 3YKZq1bQASEoHZwIACy0+fCuvuC7yz5kWIJE1068Oibs/dnJG/l/HCa1R3hDlIKgAo
-	 L/JdYikRiR1k9Eup8Hswcq3ZLNDhT/NoZLM+tj8UZsjDdatbJ/MjRSDTsRqJYDxD/C
-	 B8g0sJbTXNWWGCrvsmSFAleNdHqjZTg4W5mSLDpZhmY7GYpbvkE0up0P20o03lsivY
-	 6djRFiPh1VpGHctsgRyRZpJefW67/q3WMasZ4NYfyXrLQhdTaCnd4uf44NT9A0cHsx
-	 kmYc0VQ9z0rAQ==
-Message-ID: <bd29fbbb-b769-423b-be0f-76afbd3105ec@kernel.org>
-Date: Wed, 2 Dec 2026 21:28:42 +0100
+	b=GhGKEwgV+8iSlRw7UKhxgarvFxH+dRjQDxCqxz4mKrqOk7yPI3dpLxQRmhPfWeRY7
+	 615grqi+D4hZ2Pqk4SXAC7Jru8HPkMU9rkUSCxdD6btK8pY4ytjo5izUU7cqWrBW5D
+	 hUj3io88VYH6TAz2+3Bhdd5EvsmF1bbB6FBreANdOOFslrofG0zSrLCBWhso0pGV/G
+	 QOcgDvo54pD/W/UnjWINbfgJB30b5RBB9C7OYbKovZjrXEq3yG3ThUiJInohAjBgec
+	 7Hz18eQq0VBkDPGpX1JaulXKKaPz7fQt4F/HuP7kmWAXYeB3qUCC/TRZ4H+hAXRnSS
+	 xWegXIfm70v/Q==
+Message-ID: <3294d763-12eb-4648-9664-24049712e5fa@kernel.org>
+Date: Wed, 2 Dec 2026 21:29:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
- MADV_DONTNEED
-To: Zi Yan <ziy@nvidia.com>, Alexandre Ghiti <alex@ghiti.fr>,
+Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
+ and insert_pud()
+To: Elkin Cruz <elkin@google.com>, Zi Yan <ziy@nvidia.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
  "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
  Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
  Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
  Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261202102818.1317130-1-alex@ghiti.fr>
- <DNAE77V55ZSW.2R5MQMJS4U8ZL@nvidia.com>
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ irogers@google.com
+References: <20261202200056.3555477-1-elkin@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,21 +124,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <DNAE77V55ZSW.2R5MQMJS4U8ZL@nvidia.com>
+In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 1DB6A180005
-X-Rspam-User:
-X-Stat-Signature: 4f64yjefanghpznjnxak9zcx1dcbjsoy
+X-Stat-Signature: hrpxr743xiwdwqmyapsykwwwxj578uod
+X-Rspamd-Queue-Id: F261480011
+X-Rspamd-Server: rspam10
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796243332-277986
-X-HE-Meta: U2FsdGVkX1/UBv1+U9+R8WLEc6M1lKAEFBdeh7yJnXM02gntZuDuZGEyYXt5PsOfUdo90UQNhqOoR+IX1tE1BA/dAewx2aGZK/tLctbzU71cWaL26xGpV9DLzHcne3qh2qcYxhShgNFsYie03aDmlBJUTQ0gDvB8+Vc9Nisn640Fu5vnBTmaRnw98dVF8M6Lsl2SnIDAED1Xis/jgetIW91/0CHCJBTz/0fI/+GtHjRpyVFvkDEzeczXwfDh4iCqWtcugMF0zk0Hly02B2X3hG5TdojhG/1McRbMCfxsedKzQnDU2KeS4JHtAIqYZ4pv/QpM2WWJzoZ9sLGFpzi44gD+rmcFXwtTz+vGxt2WLEHtXvyrCdklOicyRIQ2DC5+86fvaFuczdo4efuUL9AHIEhQB7+gynj+NKK550053c+XwCVtL3zpQffHHgoCpdXyrcSqhOaRSGGE8T+wRAms8ZJiX5d1bYJpLp398rg1ZVot2RKGSMio/7DFUwuN62YIQwmSt2Kus08rhFmRhO0m9kOEl8GuFVCGVsnnA7gBw+23M9Y7Y2w0HcFp7MImhsA9izoGaR34lIE3q07V6gwt1uRXFRZ4AOfSPMIZvjQHm62FCzdVtsYuOzR7llASZyGrXu2wh0ttBK8W/YXlL1jD0OOFN/4lnuCqQPLxf7Y+D0/mwgDGW8qrP0tU2B0iVHbMFTireOgiCqmpi1BtSJOp/BF6MduvIXdKPfwNV6LlMJ5T1s9A/9zzgsVCM0mj0N4RRCZrCLLUtUVXCJv7vvQVHSFWaXNjeE02BJSOhyKX0BSfy5t7F6dmhIb6Xl72tGfoA0JjWIWoIisnpNXYHAtWkMmR8wiNixG5nEZShddgpoU573GJxKge/YMaNAdrlL8pZbjifT8OQmeVkJ6walzsgbUPADvPaed27gX0i84BIHYn1kV2eHyoK4QT3ZNhYQW5/Nz0SIZfdoMbfctwOzf
- psMtoncx
- W3/sKzl84UQBzfYw5O67TvYSyqk5fUiw3Et8bCYF8JBUVhf8MPOGXxoJ2m65MIFXhdJZJrjfpTNPaYMk3gibleY5UslKcrwTWHUUKyhRSzoYVE0nTORsLmggVUu7XV3R0o74q3jjNoQq+pBRjlb8ko4DtQ1cjXAUUd3AHMbYZfR1QtKGAuZAaIelaozrYM+Q35znnlGxRY9HUkAeao1NBuFbBCSvtX4Cf1o4H4EP1cEe40d/W9ifbuTyf973j/JPDPEyeTCJxSVj2FZ5EcFYfDpu5u6oUyh2a/ZFVgswE7xyWq6vcbGY8gPiIa9x2r8gONnIP1EePD8G4h+UN+++AoQ+kJ/cWmvh6NOCf+B0XHQ1iAqo6PIuFRJSqw/r+KIb1LDqalD4brCYhrmd2BEDY1YwCuXwaDohwyLjicvRWIThNVn5Pt4wkvAky1vPlqQ3Yykk700OYeD+2wobCpEeUriTEqXj1uKFGcg/EfUYV7eUaIAXqlbukeUF7Mw/Kd19IrMgL5gNAt3b09OIcNRW+yQlNwNmHf/M+yToMndkDa5WLAW89b0KlO5FzKw==
+X-Rspam-User:
+X-HE-Tag: 1796243356-161131
+X-HE-Meta: U2FsdGVkX18Ax3tu4LdZN3s4rGrY/AxrwfeZgzZH1BNFxkdnY3ajQXtV+RYDSSN4fdtGXtck7wdHR2Xhmu+k5Zhd6lsz3slDrn6EzOzd88poGmSai2bU31pMcEf3zur+Bdwt40Lj7HNcn9owBTUwypodhr8BJBUzni97c9fz/HlP8OekBMRScNoFG1A6X3UDODrh6leiKax7xE3sW5zKOUe11SXSzZeLFce9jrDYxBbbn9Mozv6cwfRpGS7gC8UhcmVIUN/1ShuVfrCN/erCHD6CAthL4+ekVN4PBlsLJ0g4776qvHVsD64V3ulzii07k5UptWikY/+Q0DT4Wz+wOfwRWwuWKnucuJPPQqjhQNY+Ahy70TSVbBJx6XJH+3Phb8Apcqc4rOvUixbRg8mcg19zYSfsnGDNUhHcmyE//h9frxM6UtMcwK+iGQfBdbansiCZd9bQNS2uCtgY+t+7Q8goa86wDX12QL39mU3E4ezU+liwEaCbj/yrUTx+yFWMVugi2wAFhghPkdHH3DGDS+AIHcwV0UkTHha3VgM7/bWIP3dOxDjmUJ32VUhzRBqi/r/ohRlmYhnjIcw796PFZcbq8e425MYE7Q5wbY40eQoI+oqtiRnDytnoNtFVSru3tjPu3O5k2fD6BvZOeqVnGnMgaglaQRtQdSs9nZaJ3WJi3OKWHT9U/WScA3Dtlk9btIw7fzJdXH+VKtX4dY361IbzOn1H2I73qT+jmK1OkRSQL2c1NRoBsevEv0KboSf/G4haLqUX9A2j0p1unWieQjFuPGnDIF3vqJZ13DZVuPZOHq8WIWS6rR1Tp2KqD86BHuXglq7xabozmkIW/UE3U0ADgnkQtuY7dZ9q/OzdAQFIRt1wluFBe1X3hLcUa+A18D3zg2fYGEHiBOobPhXLjON+OWrrQOUhCxPatMvNJ9kPOW1opi0+kHQnj5N3cgw/gFrwxJDi2chJ4QkYTUF
+ oWrm6gag
+ qCRkoLVQfZQYnZjXuoYqd0SIlk1WVefPlIvlHlK5VPP6UY/59eu52z6lQH7y5aJ15CEm+xmm+0EYrCo+JmBTfEY2cBerSoeyLfXZaBSKBDdxP5OmCzqk0xmuSBbM2m8DL0uMOZAZraOStL4LcHyT00KV7MBpFLYevo7PayEEIGWr7Vi26KqCjEapJdMVOJBULBpQE51W68IkaPgVUs4MdenP3umCDGbdhYUneK2iOgX3APYPTSzgbeLXf/i+55YQhH/ZRFmPLPYKRQpO8WfnfEHoaKcGrFepJ+Q0ys/KWkTzGptJkF6kfeyRKVXO0L3RYsR8a7RxbaM8BSzVQGABsebVFxQHkq2B7b1wxo22lE2uBVtLaOTfkczpwUGnOzb17ioCg14FSucLyPyYwtsP82GMAL40lISDYLvwgBacC/5gUPRAClpRsh80+nJcLwgfxwO7VmcymLwYuF87UoAP/fd++nB9folfKN3gf/2IU/q5Qs10S0ktefLj2hjSRqkbk5y/HgydmS+9BBfkq8KT9ZI9iT1g5OA18IzTdccgd9pb6lPZKsG8L2yLEm+aweGV7532PDKBvbDfU5Zs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,97 +147,20 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 17:37, Zi Yan wrote:
-> On Wed Dec 2, 2026 at 5:28 AM EST, Alexandre Ghiti wrote:
->> MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
->> the PMD and zaps the PTEs of the range. The THP itself is not freed: it
->> stays allocated and charged as a whole, now partially mapped, until the
->> deferred split shrinker splits it under memory pressure. Until then the
->> process has lost the PMD mapping, and the TLB reach that comes with it, for
->> no memory benefit.
+On 12/2/26 21:00, Elkin Cruz wrote:
+> insert_pmd() and insert_pud() currently check only that addr lies within
+> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
+> mapping fits below vma->vm_end.
 > 
-> Why would you expect the PMD mapping still exists after DONTNEED marks
-> part of a PMD THP? I do not think it is reasonable. Could someone abuse
-> it by always allocating PMD THPs and DONTNEED part of it just to get PMD
-> mappings?
+> All current in-tree callers already validate VMA end alignment/bounds,
+> so no existing user triggers this. Harden both helpers defensively by
+> requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
+> addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
 > 
->>
->> Besides, a THP is checked for being underused only once: it is queued on
->> the deferred split list when it is created, and the shrinker drops it from
->> the list for good once it has found it not underused. A long-lived THP
->> whose pages are freed later is never looked at again, so its unused memory
->> can't be reclaimed.
->>
->> When the underused THP shrinker can reclaim the range later, zero it in
->> place instead: it reads as zeroes, as MADV_DONTNEED requires, and the PMD
->> mapping stays. The THP is queued again on the deferred split list, so the
->> shrinker looks at it again.
->>
->> For an exclusive anonymous THP, MADV_DONTNEED on part of it thus no longer
->> leaves it partially mapped: the range reads as zeroes at once, and the
->> memory is given back when reclaim needs it, once the THP holds more than
->> max_ptes_none zeroed pages. Below that, the THP is not split even under
->> memory pressure, where the partially mapped THP used to be split: it keeps
->> up to max_ptes_none zeroed pages, the waste khugepaged already allows when
->> collapsing.
->>
->> The range is zapped as before when the zeroed pages could not be freed,
->> e.g. with max_ptes_none at 511 (the default), or when anyone else may see
->> the THP, e.g. after fork or through a GUP pin.
->>
->> Results on a large production workload (THP=always, max_ptes_none=0,
->> allocator purging with MADV_DONTNEED), same allocator configuration before
->> and after this patch:
-> 
-> Since MADV_DONTNEED is slower, why is the perf not affected by it? The
-> purge is done in the background?
-> 
-> 
->>
->>   THPs and memory                       change
->>   ------------------------------------  ------
->>   THPs partially mapped                   -97%
->>   memory mapped by THPs (AnonHugePages)   +29%
->>   underused THP splits                   +145%
->>   PMD splits                              +10%
->>   workload anonymous memory              +0.2%
->>
->>   Performance                           change
->>   ------------------------------------  ------
->>   p50 latency                            -1.7%
->>   p99 latency                            -2.3%
->>   throughput                      within noise
->>   dTLB misses per instruction            -0.4%
->>   IPC                                    +0.2%
->>
->> Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
->> ---
->> Open questions:
->>
->> - MADV_DONTNEED now zeroes the range synchronously, up to a whole PMD
->>   minus one page (2M on x86, 512M with 64K base pages on arm64). Should
->>   zeroing be capped, falling back to the split above some size?
->>
->> - A pin taken while the range is being zeroed goes unnoticed, as neither
->>   GUP-fast nor GUP takes the folio lock: a device write through it (e.g. an
->>   O_DIRECT read into the range from another thread) can land after
->>   MADV_DONTNEED returns. Only a process doing I/O into memory it is
->>   discarding can see it; pins that exist when the THP is checked fall back
->>   to the zap. Closing the window would take a PMD invalidation and a TLB
->>   flush per call, which this patch avoids, or GUP backing off on a folio
->>   being zeroed. Is the race acceptable?
->>
->> - RSS (and so oom_badness()), /proc/pid/pagemap and mincore() keep showing
->>   the range as resident until the THP is split, where the zap made it
->>   disappear at once. memcg usage is unchanged: the THP stayed charged until
->>   its split before too.
-> 
-> It affects userspace apps checking RSS stats. What is the impact?
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
 
-I think this change can completely break userfaultfd and other code that relies
-on MADV_DONTNEED == zap.
-
-So I don't think we want this change.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
