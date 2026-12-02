@@ -1,96 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6529F606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E59B606A325
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRD0bEpo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbLCfqbK
 Received: by kanga.kvack.org (Postfix)
-	id 73E166B0609; Tue,  1 Dec 2026 21:34:55 -0500 (EST)
+	id 718986B05B5; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6EEE26B060C; Tue,  1 Dec 2026 21:34:55 -0500 (EST)
+	id 6ECA86B05F1; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5B67E6B060F; Tue,  1 Dec 2026 21:34:55 -0500 (EST)
+	id 541BA6B05F7; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 215FE6B0609
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:34:55 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 159A5160159
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:34:54 +0000 (UTC)
-X-FDA: 85497475308.22.0F83288
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 176826B05B5
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id ADFA71A018A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:34:57 +0000 (UTC)
+X-FDA: 85497475434.01.A630EF8
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 7BBE64000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:34:52 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aRD0bEpo;
+	by imf31.hostedemail.com (Postfix) with ESMTP id 284EE20006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:34:56 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JbLCfqbK;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796178892;
-	b=fTpOPmK0x0mXjN07mK2UrJ5CjkeI7oa9ttOz4zmsGQucON9rMNGoVK1V202bcMCDQGaF/6
-	OkJ9FhVykDWBW2Ops3Ub03rD5mK/7hE121PyMIdljumUBcBWwGJzNvIOYK9KglRd8DCagL
-	VjeN40xGTiEMVc5PHuATaGcVELz14XA=
+	t=1796178896;
+	b=BfyXUV59ew0osbhLJemvNaeTP8On7M7/xERUNAJiqXB+I+mvcSRE+atkqhxSpOylYkMNlV
+	WM6WBhaVSEvIVhHezB9hUGmUIqh3iOzGm0Grimyj3kyLa4H7vatIgPANsD4CUzAU45fOB1
+	8k6TrlDEj1Fa34ZBi+WuH+7xCzWnNmc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796178892;
+	s=arc-20220608; t=1796178896;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jMtR4nJDJF9hNoSdkqMVEJyMvpDE3h6zp4rsRKLPXs0=;
-	b=qMsAd23Yum85Z6UyhfEI67mZYy0vLEbpqwHLEeWXmm6otOYuuwn02vJzllz2NPBAxmfBQv
-	3/EVYnUuIuFVT/q1sWp5xeO8KT+7xN1X58U4ms9/bAvydl17jV0ZEeXaj7Ef2QpgAJUCTz
-	zfrisK61Z6Fj3VcdvfWUE00ymVeMa40=
+	bh=16VpngLhEsz69ovQowqdSn4pRunRiERgwCWLqNgtzhM=;
+	b=USoCRT7vm4GOaX8H8W4ecAXUAkaRjwFHEnwE4I4fa4t+vw8uDqKuqp+weK1v/IxwG261IF
+	EKdS6HEtHKk20hKLWeAi2+p+bh7eDoCMC0D3Q6tVugYvn4VDdadrZGfeECDoQAWWhLyT3l
+	9q44efvXr/rg5zLY2NGoRCkHFjKRm9Y=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aRD0bEpo;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JbLCfqbK;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1B37C61AE5;
-	Wed,  2 Dec 2026 02:34:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2E791F00919;
-	Wed,  2 Dec 2026 02:34:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C023C61FC6;
+	Wed,  2 Dec 2026 02:34:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1A51F0089F;
+	Wed,  2 Dec 2026 02:34:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796178891;
-	bh=jMtR4nJDJF9hNoSdkqMVEJyMvpDE3h6zp4rsRKLPXs0=;
+	s=k20260515; t=1796178895;
+	bh=16VpngLhEsz69ovQowqdSn4pRunRiERgwCWLqNgtzhM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aRD0bEpo8GwuTYmxn1ow1mJbLpcq2Uyx8Au02XTkNdd273kZbP/q86u9rPWyhD2JT
-	 3dtcMMIIqt+zeMGOJ75bFRJFMHhyaVCOLeh54ga4CzBZBZPuWokzKqnZWK0wguFgVh
-	 Q816o74T3YlSbtM2IWlP/dDMdPa68w8f3gqLaMjSXO6y0vOtllkcr+p5Z0GLPi/Dka
-	 uAAlaCpN0MNKqPKaIYSkQFYfkl+/1QTLmpbUQyyWdccwYnqk5Ou4M5LKBzd9I+AqI2
-	 3DyRoHuwAdHKqK9blnZDHPbhpCWJeNrIzgHwJ3PTXkRsRunc/M4Xg8u+WxkqC4bndT
-	 CsrnliEcUTkYQ==
-Message-ID: <sashiko-outbox-244690@kernel.org>
+	b=JbLCfqbK6sZ1QAJG3NO5HAYq6cgwXZIhG9ptoKD4kXLZKWUWB/nX2DhNe2PcTZh5e
+	 QT/qhvk2LTUei0KksSM3clAhHZGU+iUIaNR7/ngoBGEI7FV4ELhC2j6AmpMKDJKOEo
+	 NUXLbTxmfINQLPQG+p7rpgCMVIiW6UvJpamza7uUccGd/9aaTNsGHt802WRcV+k7Z2
+	 mb+AgkAeXcRsSE5WhumYYg2bHNNaAHbArcSfqgcfiN+sQ/4Tmk3yXOmjUFmAsMiggK
+	 f1gNnh30N2CTUGntlZQikQfaUntMNZmKV2su2IVSeKCURMmM99g5cC1IBgb7SOvBhU
+	 YrJSJn2BMxTVg==
+Message-ID: <sashiko-outbox-244703@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 30/43] arm64: Support runtime folding of the pmd
- level
+Subject: Re: [RFC PATCH v2 43/43] arm64: Enable boot-time page size
+ selection
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Eric Curtin" <ericcurtin17@gmail.com>
-Cc: "Ryan Roberts" <ryan.roberts@arm.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Aneesh
- Kumar K.V" <aneesh.kumar@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Nick
- Piggin" <npiggin@gmail.com>, "Peter Zijlstra" <peterz@infradead.org>, "Marc
- Zyngier" <maz@kernel.org>, "Oliver Upton" <oupton@kernel.org>, "Fuad Tabba" <fuad.tabba@linux.dev>, "Joey
+Cc: "Ryan Roberts" <ryan.roberts@arm.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Marc Zyngier" <maz@kernel.org>, "Oliver
+ Upton" <oupton@kernel.org>, "Fuad Tabba" <fuad.tabba@linux.dev>, "Joey
  Gouly" <joey.gouly@arm.com>, "Steffen Eiden" <seiden@linux.ibm.com>, "Suzuki
- K Poulose" <suzuki.poulose@arm.com>, "Zenghui Yu" <yuzenghui@huawei.com>, linux-mm@kvack.org, kvmarm@lists.linux.dev
-In-Reply-To: <20261201015240.1017259-31-ericcurtin17@gmail.com>
+ K Poulose" <suzuki.poulose@arm.com>, "Zenghui Yu" <yuzenghui@huawei.com>, "Muchun
+ Song" <muchun.song@linux.dev>, "Mike Rapoport" <rppt@kernel.org>, "David
+ Hildenbrand" <david@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ilias
+ Apalodimas" <ilias.apalodimas@linaro.org>, kvmarm@lists.linux.dev, linux-mm@kvack.org, linux-efi@vger.kernel.org
+In-Reply-To: <20261201015240.1017259-44-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
- <20261201015240.1017259-31-ericcurtin17@gmail.com>
+ <20261201015240.1017259-44-ericcurtin17@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 02:34:50 +0000
-X-Stat-Signature: m99pxned87o8uwqngh5q195b93r35h9d
-X-Rspamd-Queue-Id: 7BBE64000E
-X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Wed, 02 Dec 2026 02:34:54 +0000
+X-Rspamd-Queue-Id: 284EE20006
+X-Stat-Signature: wqy84qcb1ujrkw8h1wpnawkj8ts7wfx4
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796178892-944252
-X-HE-Meta: U2FsdGVkX1/5DVet+wGaquN+vMXnDVu7QuiMsN1OdJ9UCbXiZ78BkUKI/69i20ZJqFf75lyvAWiFDdR6iFSNVdGPR+iFm9eN/fBkkDoGOrxVCxUgmNfXOAEPRjaG3rkMxG8DMteARYXpQucUdp4TXL5n6osbv/qXwQO+OiSQcvNflev0gWTtAQARY5h0D00PdU2DgBZlVTYnYI5aWCk7g+/rmdssER/OkcQjk4mbmrH90k37iu9MAxXIGiAxStqrknhCzidDlO/3VqmRahA0y68dXe/F0xsDkAu8hzPws8U1ALavwvBFaTWFW+s+U2PeUdD/R8KlVlNF5PQu0XDazSuLN0Zf9YtOVpXfj7RFuNsnF6S6uv7UdpzVOgdFoQVpDkRCXDevFmF+d2eTbq63XLsvYvh46IqgVUvRCXcQpobCgBC43DavOuZNGVRGd1Jp40f4IOnzYDmwIy6qTxizBSNiYDOfokITYeHaIl2YzSIWrZV+6jygf/wQL5OSVM38qMbMQaTSUfF8GX5AM3F4oRUB414yBHK7GDOuDXhV6Pn5811NAHovn3U034tXsgQ4QMkATgEKuXSkrcS0ZmYZUqtAdD0nm4d7SwOWqLPcOIeA2wA5flhpOfQBnyAuo3tlXin7liTYkCHHBnOyy8PlzNhom0eG4+hxMWK6aBRmyoge8wZ8CocfbSq0WskNJnBXN97psjDJf7XYV2K5T4c7PBSuLnDZ9HWXv6VyuRN9kGqmYikkE3kpUioPGbiBylLrGd2aZAd1ngZ9OQX1CYlBQYxEbDtWu+geI0j3+TnboT7stulS3ZBtxWNTfumxBNoD849NL47PaAmBvBES40UE4iOF31UHlKLaRYduiIfE10LgEqkuNDg01v058q4Q1d3IrB1W0+nxRYlEpES9bwlIT4GUfKl4+0b4Sx7YbOEqe1ROPRpdxICs7md7OEZQW4eyfBdEHJF4rSANAayI0nF
- QTqvRVMy
- elTKO8bh9bPnzRYgXbVa7xFlaY2ZgprgftE2AdrwEn1p3z50yTlLJUpY9Uf7sVqWI61cNgiqAzUasXerhbdmTNCgZ31quc8hHy/4dgls54mc9W/T1CftFF6K2s6JmH17urPFOJYG5nsMEzfHxUl5KiAEbmsfSEe8XBnLSZolzHRy3CV+w7Eu/YrbP6fVlhDu3fwidDObfd6/cuhYju1n2crp3uo6amFaVUrAr9yT54HCk0XlhMJDYb7qlao5ZC+WpBft30nR780jze5K4Nt/ds+kfMjO+YvW7QAOEKuUaO1LIT9zZYsvvRzXgJz1GH1WVt7xlPlRSqVgfUHsBKKxqXy9CNNdLtDz/SKd6mM+6OFzzOzmjHr8TLa7cHMI2+gsXKEZ+QhCIpP+2sKpBXhiiJ4zoLVe7W6Mo9OwE7C1fSq01H4sO4V2g4DowzqXFs+7EGNhACnA3qdwS+LH+BjDs2+upr5S7aGrbnhRa5N4ovoOf7XlEjoRjSYKLEuGtw3IZ+GDHQvER5MRDY1maxPBozsrRmUbgvKZDghQfGORRvRRFdwmZ4vaifaVzj8YuqjRxapjqThWbThjtQzcqdkY0nxDbU1CYPDgPhG/edomyK3lnoKTney4Z0khKkVVygM65f8PEh6m4iVs4SBNQ4Ne9+okQz+Lcam+SeTOEM1Bm1Bk/42uqhiBQeYVOutRtr045BAGVIaRyhM7i1O22TeOtFYcFUkVPWtRybYAbpWjSP/W44zvqJh9zWDzRFFwMVms7os+Ds9Dgqs+tZR7CYZKNLW8mfzUKdQrr0L7VI2eA+noVLiGJUlc4YfOT5/HYPQ2rMOmt0DwuXOHOAFCDI8pQhGY+cFUDaG4CnLJiKiMdx+Y3NcsnUnX57HB32Q==
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796178896-221196
+X-HE-Meta: U2FsdGVkX1/VG8n2atmXqaqP2lcZiaa11RtAHQmwarVH8EzDTZu6+m1/aZOah5kDqChmZzaoEiCB3V+2ZATZXvZI3bXXXgMFmKhezlcZkerNECG4rrHlJRAfEsgqHYaO96NQ62B5uQufpDSd92ViUJjtGMbuo1rUX+hpm2ciNiOvKJdexI5VNIdF2Nwc3RlKmV2yqL79bqUjOitblr1x2amQ+iUv9tR0gcd69HalseEa3XZNwSh3cuC7o1ap502BCvhVUsevXV7xRRo5MPIOtfGBapAM92j4y1rOh6q9qcup6AEr4FZASiGWhnpf3pn/XmDdO0eistshndLPSvyCN4gbdbGty3a7tdhabZ5r84U0I9oy/3S56hvvWHFO+d35R6zNttwCwItAf1JDdAUHQK4UOhjI/d4ML4j0xm8+X2uqEGrCNUyZVJN13jQr2IVQXQUK2Ilze2FonBlJ9i+JbamewVtkABPuRJhBsgq4ANsrvopFE7kDyI0kbj26CeEwU2ptk39JWJViz21lyt/7y6oZCG08aQ1qeHJg7xiU9GEsAGeEoTURfv0oHQMysGPu0y3yyAPN/UHhmqC9twCr7Jqi/tN0NzwC68qpXtEOlaX97ATXt8FFzW9J9JLxexxkUgLDQWgDmQ8x7ncE/tGkERH7QokAtvIuhLiKvRZhOprEEwz0gFcLwmFAl1Zh0dgxvktzwxfwpPI1kdIrdfTAX3NNIifFxu2kpaw5UZak2KG6HnktdQ5C6FdgOm6N84rMFPMl25A8yOpBM3FiMU4H98mGXV1CkwQBA+KbjwJKT0pUsDSXBcTLBf7QPtEkgge7hOobwuliTuTut8xZ6eaj53d+hapR9sYJft9xjUJ+BBtNvu3w/pHK9kJXuLJip6YAoPMtDD4vKF/iIj5CwUSthvbk3aTCNdEwFSr1DnC1DVv4ZwH0VJD6d0gukoBiKRyF75s1umGPAXBJohx0/to
+ PXv+wBCu
+ Xsg9MfOxy2lT0e0Mxqzw/eb6bBYeepVzI+b0lwXjQxHEFEuC6B8GcOwTEYmkhXv3tNmgoFXOoVTEsgf342xZnq04tXVQaDoOyW4/SYzuKKg2LnGtnPDuoSsGtrorr8hyhhwOXP9X7Mt6fDT7YztixQfthlgeja960uRN2p0oH/kUfDgw2gu6Mft0YWWLlcSI7tT+vDyQ/S7vOBguP9Zhuotw+4XYYW/g8Z063m4cSP69AXExx0OHQc2o+srfg02jVjz0s/EJxz7sFAyww6i26Bk26zhk8ARTdda58BvlRtDI1BIrGkKRQPic+ZtnvcVcdoD8KtJNR5MMsCWjHNW8pVeYrSManovFjoVMrBA+x7tzfcR0hJqmQBsakJq8tvFEKLFh4aYMXz8C4JJuawILBiBgYfqOFH1bfPMHCCj7mTHQqZ+/c91a9FcC4Jpaf1qMT8Vnbmf434RLeLFUKWO/3693uP+Iro6C1bHX+FlNaJ3OAt0FW8Z5p0M400Zs6D4j5isYLgTG+HE/uJrStnSr20+DHuTlt4WFZb+r6vlx6oeQrYCTZHr2RPF7piuLHGYDnGlW/i+x1ZeRTIfCreRSKcJLHRMZKP6oSUSlZVPaP1hB3IwD7eEg9hLhLGRfXo0V/q0sHgjkK6pvT0UaSGaPnblCMwCHY8l7CdTZRiEgRTsOmnTKCXyq/zRzU/t69+No+VJv8sYi1cT6L/zwnm+Dj/mi87hmmxfBgdU0MFpiYSheEnXWushPwruV5Nt/jCD7Dd/KNxRz3VUMJLI7HehILF03do9wg2q1gyqBNCiScOzSw/ut2dDW9HwESaH1bxF8+SbTZt3HLoz3YTLkjCqc4a9exXoR8AQidliBhzoyRK8yYYgji8ADrkrh8hg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,121 +103,113 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] arm64: mm: pud_bad() always returns false on 64K-page 3-level
-  page tables
-- [Low] arm64: mm: pmd_free() and __pmd_free_tlb() call virt_to_ptdesc()
-  when folded
+- [High] arm64: Kconfig ARM64_BOOT_TIME_PAGE_SIZE defaults VA space
+  choice to 42-bit
+- [High] arm64: non-constant PAGE_SHIFT and PAGE_SIZE break build in
+  core MM/net headers
+- [Medium] arm64: Kconfig ARCH_MMAP_RND_BITS checks ARM64_64K_PAGES not
+  PAGE_SIZE_64KB
+- [Low] arm64: mm: missing linux/export.h include in
+  arch/arm64/mm/pgtable-geometry.c
 --
 
-commit 9faa9f281977facf401ec8fc439354baf39f91d3
+commit fdde9968b708f81560ecc9e1237491977b2dbeed
 Author: Ryan Roberts <ryan.roberts@arm.com>
 
-arm64: Support runtime folding of the pmd level
+arm64: Enable boot-time page size selection
 
-This commit adds pgtable_l3_enabled() and updates the page table manipulati=
-on
-helpers, KVM stage-2 VMA size resolution, hugetlb, fixmap, KPTI, and ptdump
-to support runtime folding of the PMD level.
-
-> diff --git a/arch/arm64/include/asm/pgalloc.h b/arch/arm64/include/asm/pg=
-alloc.h
-> index 1b4509d3382c6..c79c7f43234b9 100644
-> --- a/arch/arm64/include/asm/pgalloc.h
-> +++ b/arch/arm64/include/asm/pgalloc.h
-[ ... ]
-> @@ -33,6 +35,17 @@ static inline void pud_populate(struct mm_struct *mm, =
-pud_t *pudp, pmd_t *pmdp)
->  	pudval |=3D (mm =3D=3D &init_mm) ? PUD_TABLE_UXN : PUD_TABLE_PXN;
->  	__pud_populate(pudp, __pa(pmdp), pudval);
->  }
-> +
-> +static inline void pmd_free(struct mm_struct *mm, pmd_t *pmd)
-> +{
-> +	struct ptdesc *ptdesc =3D virt_to_ptdesc(pmd);
-> +
-> +	if (!pgtable_l3_enabled())
-> +		return;
-> +
-> +	BUG_ON((unsigned long)pmd & (PAGE_SIZE-1));
-> +	pagetable_dtor_free(ptdesc);
-> +}
-
-[Severity: Low]
-Should virt_to_ptdesc() be evaluated after checking pgtable_l3_enabled() he=
-re
-and in __pmd_free_tlb()?
-
-When the PMD level is folded at runtime and CONFIG_DEBUG_VIRTUAL is enabled,
-calling virt_to_ptdesc() before the early return runs __virt_to_phys(), whi=
-ch
-triggers a warning if pmd is a folded pointer into swapper_pg_dir in the
-kernel image (such as via kasan_remove_zero_shadow() -> kasan_free_pmd()).
-
-> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pg=
-table.h
-> index a474c9fb485ad..c625fe7f84526 100644
-> --- a/arch/arm64/include/asm/pgtable.h
-> +++ b/arch/arm64/include/asm/pgtable.h
-> @@ -760,12 +760,14 @@ static inline int pmd_trans_huge(pmd_t pmd)
->  }
->  #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
-> =20
-> -#if defined(CONFIG_ARM64_64K_PAGES) || CONFIG_PGTABLE_LEVELS < 3
-> -static inline bool pud_table(pud_t pud) { return true; }
-> -#else
-> -#define pud_table(pud)		((pud_val(pud) & PUD_TYPE_MASK) =3D=3D \
-> -				 PUD_TYPE_TABLE)
-> -#endif
-> +static inline bool pgtable_l3_enabled(void);
-> +
-> +static inline bool pud_table(pud_t pud)
-> +{
-> +	if (PAGE_SIZE =3D=3D SZ_64K || !pgtable_l3_enabled())
-> +		return true;
-> +	return (pud_val(pud) & PUD_TYPE_MASK) =3D=3D PUD_TYPE_TABLE;
-> +}
-[ ... ]
-> @@ -824,22 +824,29 @@ static inline unsigned long pmd_page_vaddr(pmd_t pm=
-d)
-> =20
->  #if CONFIG_PGTABLE_LEVELS > 2
-> =20
-> -#define pud_none(pud)		(!pud_val(pud))
-> -#define pud_bad(pud)		((pud_val(pud) & PUD_TYPE_MASK) !=3D \
-> -				 PUD_TYPE_TABLE)
-> -#define pud_present(pud)	pte_present(pud_pte(pud))
-> -#ifndef __PAGETABLE_PMD_FOLDED
-> +static __always_inline bool pgtable_l3_enabled(void)
-> +{
-> +	return true;
-> +}
-> +
-> +static inline bool mm_pmd_folded(const struct mm_struct *mm)
-> +{
-> +	return !pgtable_l3_enabled();
-> +}
-> +#define mm_pmd_folded  mm_pmd_folded
-> +
-> +#define pud_none(pud)		(pgtable_l3_enabled() && !pud_val(pud))
-> +#define pud_bad(pud)		(pgtable_l3_enabled() && !pud_table(pud))
+This commit introduces CONFIG_ARM64_BOOT_TIME_PAGE_SIZE to allow choosing t=
+he
+4K, 16K or 64K translation granule at boot via the arm64.pagesize=3D command
+line option, resolving page and page-table geometry macros through runtime
+ptg_* variables initialized in early_map_kernel().
 
 [Severity: Medium]
-Does redefining pud_bad() in terms of !pud_table() cause pud_bad() to always
-return false on 64K-page 3-level page tables?
+In arch/arm64/Kconfig, around line 319 in config ARCH_MMAP_RND_BITS, should
+the 24-bit default check PAGE_SIZE_64KB instead of ARM64_64K_PAGES, matching
+ARCH_MMAP_RND_BITS_MAX and ARCH_MMAP_RND_COMPAT_BITS_MIN?
 
-Because pud_table() unconditionally returns true when PAGE_SIZE =3D=3D SZ_6=
-4K,
-this reverts commit bfb1d2b9021c ("arm64/mm: Check PUD_TYPE_TABLE in
-pud_bad()"), preventing bad-PUD detection when 3 levels are active with 64K
-pages and triggering WARN_ON(!pud_bad(pud_mkhuge(pud))) in pud_basic_tests()
-under CONFIG_DEBUG_VM_PGTABLE.  Checking (pud_val(pud) & PUD_TYPE_MASK) !=3D
-PUD_TYPE_TABLE directly when pgtable_l3_enabled() is true, matching p4d_bad=
-()
-and pgd_bad(), would preserve the check on 64K pages.
+When ARM64_BOOT_TIME_PAGE_SIZE=3Dy, both ARM64_64K_PAGES and ARM64_16K_PAGES
+are n, so ARCH_MMAP_RND_BITS falls through to 28 instead of the 64K-page
+default of 24.  When booted with 64K pages (PAGE_SHIFT =3D 16), arch_mmap_r=
+nd()
+in mm/util.c shifts a 28-bit random value by 16 bits, randomizing user mmap
+bases across 16 TiB (2^44 bytes, one bit below ARCH_MMAP_RND_BITS_MAX =3D 2=
+9)
+instead of 1 TiB.
+
+[Severity: High]
+In arch/arm64/Kconfig, around lines 1608 and 1661-1674, does enabling
+ARM64_BOOT_TIME_PAGE_SIZE cause the "Virtual address space size" choice blo=
+ck
+to default to ARM64_VA_BITS_42 instead of ARM64_VA_BITS_48?
+
+ARM64_BOOT_TIME_PAGE_SIZE selects HAVE_PAGE_SIZE_64KB (enabling
+PAGE_SIZE_64KB=3Dy) and disables the choice's default symbol ARM64_VA_BITS_=
+52.
+Because ARM64_VA_BITS_42 depends on PAGE_SIZE_64KB and precedes
+ARM64_VA_BITS_48 in the choice block, Kconfig falls back to the first visib=
+le
+entry and selects 42-bit VA by default, even though only 48-bit VA is
+supported:
+
+- With 42-bit VA and 64K pages, ARCH_MMAP_RND_BITS_MAX defaults to 27, so
+  arch_mmap_rnd() can shift 27 + 16 =3D 43 bits, exceeding the 42-bit user =
+VA
+  space.
+- With 42-bit VA and 4K pages (ptg_pgtable_levels =3D 4, PGDIR_SHIFT =3D 39=
+), if
+  KASLR places the kernel image in the top 512 GiB of the 2 TiB kernel VA
+  range so it shares a PGD entry with the fixmap, early_fixmap_init_pud() in
+  arch/arm64/mm/fixmap.c hits BUG_ON(PAGE_SIZE !=3D SZ_16K).
+- With 42-bit VA and 64K pages (ptg_pgtable_levels =3D 2, where ptg_init() =
+sets
+  PUD_SHIFT =3D PMD_SHIFT =3D PGDIR_SHIFT =3D 29 while __PAGETABLE_PMD_FOLD=
+ED is
+  not defined because CONFIG_PGTABLE_LEVELS is 4), __flush_hugetlb_tlb_rang=
+e()
+  in arch/arm64/include/asm/hugetlb.h matches stride =3D=3D PUD_SIZE and pa=
+sses
+  TTL level 1 instead of level 2 for PMD hugepages, and huge_pte_offset() in
+  arch/arm64/mm/hugetlbpage.c computes pgd_offset(mm, addr) before masking
+  addr &=3D CONT_PMD_MASK while pmd_offset() folds to the PGD entry without
+  using the masked address.
+
+Making ARM64_VA_BITS_42 depend on ARM64_64K_PAGES (or !ARM64_BOOT_TIME_PAGE=
+_SIZE)
+would keep 48-bit VA as the only selectable option.
+
+[Severity: High]
+In arch/arm64/include/asm/pgtable-geometry.h, around line 26, does replacing
+ptg_page_shift with an extern int variable break compilation in core code
+when CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=3Dy?
+
+With PAGE_SHIFT defined as ptg_page_shift and PAGE_SIZE as
+(_AC(1, UL) << PAGE_SHIFT), building with CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=
+=3Dy
+fails in two ways:
+
+- Preprocessor directives that test PAGE_SHIFT or PAGE_SIZE, such as
+  include/linux/mmzone.h:2002 (#if (MAX_PAGE_ORDER + PAGE_SHIFT) > SECTION_=
+SIZE_BITS),
+  include/linux/netlink.h:272 (#if PAGE_SIZE < 8192UL),
+  include/net/page_pool/types.h:56 (#if PAGE_SIZE >=3D SZ_64K), and
+  mm/memcontrol.c:2118 (#if PAGE_SHIFT > 16), evaluate ptg_page_shift in #if
+  and fail under arch/arm64/Makefile's -Werror=3Dundef.
+- File-scope and struct array declarations sized by PAGE_SIZE, such as
+  union swap_header in include/linux/swap.h:121, str_dup in
+  mm/huge_memory.c:1172, and kasan_early_shadow_page in
+  include/linux/kasan.h:53, fail to compile because PAGE_SIZE is no longer a
+  compile-time constant.
+
+[Severity: Low]
+In arch/arm64/mm/pgtable-geometry.c, lines 6-32 use EXPORT_SYMBOL() without
+including <linux/export.h>, which triggers a warning from scripts/misc-check
+at W=3D2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201015240.1017=
-259-1-ericcurtin17@gmail.com?part=3D30
+259-1-ericcurtin17@gmail.com?part=3D43
 
