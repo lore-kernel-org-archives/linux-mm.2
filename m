@@ -1,132 +1,177 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28AAC606A337
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B00C606A6A7
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SzhBPZWO
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hMCQg71W
 Received: by kanga.kvack.org (Postfix)
-	id 1CAF86B0620; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
+	id B1A156B0621; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1A2B06B0621; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
+	id AF2106B0622; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0B8B76B0622; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
+	id 9B85B6B0623; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id CB3DE6B0620
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:44 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 556271C218B
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D03B6B0621
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:45 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id EF82E1A0181
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:44 +0000 (UTC)
-X-FDA: 85497487488.28.BFD6F2F
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 8BD9F40006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:42 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=SzhBPZWO;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf07.hostedemail.com: domain of 37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+X-FDA: 85497487488.12.C7579A5
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012011.outbound.protection.outlook.com [40.107.200.11])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 1611440006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:41 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=hMCQg71W;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf27.hostedemail.com: domain of ziy@nvidia.com designates 40.107.200.11 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
 	t=1796179182;
-	b=k/+wh3AHgYOMQL+0Mpfxq1bqrL4Q9quVFXcS6rj1NLKmBVmdXiJvQIFtKQ4HooA5fVWZz7
-	yOj33rFl/O68DeRhYJ3jkyytenWmxzh3KnM4zZcQfHfXw0/dzgy6o59yVB+WjnKDnJcDcz
-	mCWbjX/tg53KNyBYSzLfwSLdKjVa++E=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	b=Kn5OZ9OQeSVm8nDOr+gI2BAzo1jaC+n9XPO0JSAqtybVZEdlIoqqtUWBUB2F65rsuOnMOZ
+	i2eFGg2X4+TyuSXeLxJbiPL0Ph4RMRwICSJXqJhl4nUANX7RfPdmcLiwjKxZXX93f0qrev
+	CD+VkVQMeKscfvcufVG61CXXXfM+s0g=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796179182;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=a+7inMn7vYrz09vu/nTsgINnd+XMgL31rmcpqUu51d8=;
-	b=ofTGmlcAVn57dpvjgTR5DB5TEZy5lVzsS2doeGX8uRewhZz7lSspMoF2u6IZ02HxKYvifK
-	N95fu01jD52+ef4l6dXNq7NFBAvEUgmoSQiz91QlUSvZFkfsnWTdruicOfN99EsMN40XwM
-	0CBlBvq6m2144VmX35AFJje5FQ9wHA8=
-ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=SzhBPZWO;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf07.hostedemail.com: domain of 37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=37YQPawoKCJQ7H5CI45HCB4CC492.0CA96BIL-AA8Jy08.CF4@flex--jthoughton.bounces.google.com
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17b9759d2so1442965ad.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179181; x=1796783981; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a+7inMn7vYrz09vu/nTsgINnd+XMgL31rmcpqUu51d8=;
-        b=SzhBPZWO6Y/V8r8QrAz0MyJPglz3xRe824FogvO0jtcapSroMFbrHqg8Lll56zmDqB
-         wCI4Z/VkeMkOS8GA1TxhbvG0R46jxTH8CvukPhhoCJ6SOzldrkJEEHKU/9ZShMTMeqLY
-         zWXWfcuG+7BzoMOrf+nQV07cQHBFtJtP19tDq/ydru3Tw7RzjJKmLJ50O6KDmqdHlHFU
-         1OdgYRfwG6OxRw0eWkaM13Rppr9ASKQETjBVH4lHuB3QONa78hCVNJkE/W6xk5M6IWwP
-         1slpCLEHNo8VRAkV0UduzKyRkTl0IdtuwkyPo+aZETrt0Ku55/BhLVAUhUtFo191MXoA
-         IqnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179181; x=1796783981;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a+7inMn7vYrz09vu/nTsgINnd+XMgL31rmcpqUu51d8=;
-        b=0GRaDMZbk/0NAAEUpR2Z/Ajl5dEbanMtAY1Je2yOOpfH7Hz2i/Xe7X1eeulrbP3j1g
-         SCylClegixPGt2g/fm2hYQTIyhZRFR6gNbi3XXVM4oQRIeMBFHTprXnPobZL6yCrI1Ud
-         zQaRCJ8Rp5Cnx0wfAtqD7+Cc6f1OUpvlZLSU4nKJUOoPNacFRPhXDOQTZsviIW4mSGdH
-         MJfgqDSwhwb4BIiJnBULQpkFkgoPVoFAtZgUmFuF9mcsSsS5GTjgXGohoXWNDj+YfUvt
-         3G8B6nGfWC5FC5VL3zAqxUq1JcZe8TDhOg9eiSN8ficM/CJ1tXTAor4O+X+CACUR2zu+
-         M4cw==
-X-Forwarded-Encrypted: i=1; AL+hErF56X+3gBsqNus06LNM1vgnPuy+Piuf0vz7Bi79uD2itVDWL29mSY4YxzSBAfp53M8EOviWyr95ig==@kvack.org
-X-Gm-Message-State: APuU4Z8Xfi+K6fTUKwyaF6wfB7LzW4fYk+OabNvTB4vWZsUi4vXBHqyD
-	dSgTywb2zcbnLQW9ZIzfY4ANn2yIE2PnIsEUksYS8CEiItuEPl3X48bpdPDt9ti0QcvT6+XQL+V
-	fzbyFiHC/AxaU54kDTsDnCA==
-X-Received: from plbkb11.prod.google.com ([2002:a17:903:338b:b0:2ef:d980:1df7])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:f708:b0:2e9:5772:9ab2 with SMTP id d9443c01a7336-2f03f24bf61mr385032495ad.41.1796179181112;
- Tue, 01 Dec 2026 18:39:41 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:18 +0000
-In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
+	bh=u1yojtSiaKdx9ElojJm5rPjl6Vzcbzo/ZCUQzmZIskw=;
+	b=uF5Bcpqc7yrp00hfClCemcuEnGDl2KCejz1fEapJ2MVwws8UnycFRR7kOX883y/EoLc5wq
+	jPOhLpQEcAr9KTfeTzahqhCls6Wpr5GdWbuasaxgM52fu1eq3tupXkpt+bp4qrqnB5UjWx
+	JquTHS22gwRGzQDNS4TKVJzzrk3wsG8=
+ARC-Authentication-Results: i=2;
+	imf27.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=hMCQg71W;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf27.hostedemail.com: domain of ziy@nvidia.com designates 40.107.200.11 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uK4S/w0Q2uuJCvjoetpmsHingkmuN28wJn7Y8mnwQ1uqV2SdvGggIZyUZBr9dXVnnia1OMOvyztRIPQs02RAA2HGeXmKAJmbi88eVlJ8DwYNQXns+LOmcKy5eTrf759cCzP9RkGr4hUfXWfd4SrXVeSvTJGOKp35jUnmH5FKBV8bbBdtTNgefwrLApmwYAA67/cOu8QFmvcR8tSR6dYR0TBNEgTiZWL/f0QalkdU7GbNWhuyUv7Sr0bvCe8DSIo2iC2C7dr6bx6zqJg2jybUEa9jCKMQcqeDgAdeWnMfWlzwgshNmsc4goGYW7t1focqAWc3GCWDBWqsyqj9vQTrdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=u1yojtSiaKdx9ElojJm5rPjl6Vzcbzo/ZCUQzmZIskw=;
+ b=M2jvosqrALNOJs4VEuu1z4Se6C1Sgh78JnfWB6a0x21vogomTOrHlsy8ZdlmeqYzcrxJtJOqcB9DDccmWAXrRbvSrVCPa+F2zKNeM0IuJ9fPEzrUwRELijGg9Ndz9rFPzU3bDCT0G726amLPhbij663l9MO0fNs8XuJbiAtw9+34P1tOLeikJmyPFn+jijs2Usir1Hmg3+/4D91pZTZL7k0JTqkHpgTg/tufX7NhigLbPTGMEIsyrTuyCaJdKvsBzMcc8gOwVmtxipYFHMXdHSAZi/JDP6/LxFIrVwDlF+HBsGM7xSLGbIeeY1qapqeXLUYUrCWVTnaTLGsVVFvf6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=u1yojtSiaKdx9ElojJm5rPjl6Vzcbzo/ZCUQzmZIskw=;
+ b=hMCQg71WU1OuWbsnNYEPK3whkpfEMEFWhOMts34rlileQLxdsCJlCzggM9o8P1u67OWCEETqUvCSQnC2RPzWTg3hfoqMri61UfGHyMjnxGim2xr6kYTuYHSV90ST0kpRJC6FjVBIjZnsC4DUhML2nVE3Lndy92ApBQpjI4A2WH17410LqBxi0IUZrK6q6UziRe5XBu0fbGR5l/H43WFKoc7NPQp0aHJEW8AIMe7d2PodASitK2gBzxEV+6wfkmk5Ox+XvMIdkOjSGnJ/VV+S6e5H1K/6hWfkZ2I8EGE4OuKSPIH0OisWma6nP7YfR6El1a+WIb18zhtX+1UU5d0EmQ==
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by PH0PR12MB8032.namprd12.prod.outlook.com (2603:10b6:510:26f::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 02:39:33 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 02:39:32 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 21:39:31 -0500
+Message-Id: <DN9WDK12C4V9.3TU4D6FGJW8RX@nvidia.com>
+Cc: "Suren Baghdasaryan" <surenb@google.com>, "Brendan Jackman"
+ <brendan.jackman@linux.dev>, "Muchun Song" <muchun.song@linux.dev>,
+ <linux-mm@kvack.org>, <cgroups@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <kernel-team@meta.com>
+To: "Harry Yoo (Meta)" <harry@kernel.org>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Vlastimil Babka" <vbabka@kernel.org>,
+ "Johannes Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>,
+ "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt"
+ <shakeel.butt@linux.dev>
+From: "Zi Yan" <ziy@nvidia.com>
+Subject: Re: [PATCH 1/2] MAINTAINERS: add myself as reviewer for the page
+ allocator
+X-Mailer: aerc 0.22.0
+References: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org> <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
+In-Reply-To: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
+X-ClientProxiedBy: BL1PR13CA0395.namprd13.prod.outlook.com
+ (2603:10b6:208:2c2::10) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-12-jthoughton@google.com>
-Subject: [PATCH v2 11/12] uaccess: Refuse and warn on masked user accesses
- without an mm
-From: James Houghton <jthoughton@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: akc6x8cnujbyci7gj5a7mwpg413kwbth
-X-Rspam-User:
-X-Rspamd-Queue-Id: 8BD9F40006
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|PH0PR12MB8032:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0923392d-82cb-4e53-ffcf-08df501d7ece
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|261028144727099003|56012099006|261026140227099003|261021121427099003|261102123227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	Kf6K4bo6ZhsO+XvuZe2UhqNjBD9/vfybewYQECKvlsgvKyImAzfryBe9P2C6J7U6O/W7snuinssV96G/mtCvi8rtNUPR8su4ZdtmahPgGW/MGibflS/O83MLQjHNgwdxqBcpoCK2Lk/zkqBW1GORk6Q2QsmX7o29WveQ9dlK2U4G3dh1lSolN0eF1Svn9Eq5xtQCgdxiyFhjA0vI6YgM2cEtIaB5DU1/zmzhVvOdTrCoFEkN5KaFUeTo3U1mUz7suX61OGgpI0b150a8E8KrQ4gO/VAqQb+4u3NjWrPdNUqyY8Ayz1tcSe0O4wOpQ1wPQNjN7ATk1/iZCP3MGd5EXyCFFAOt6n59H3Ccx4sjgZekFOsa+YUM9Z4BaAPUDCcNRDyGu23+bGDMnziBoCLCPRvK/lwG66PGzP2Rd03QESmvJpOxVdeGn60gQnUjjzoXxJ64/PNNk9lGpfHPhw21f7Cy6/1rjGGkiGkHPS45xk8K8fixT7JRrzfkM+xG04puZUES3DEoFz1PIqdZ7CpMpP67MHOgEd0Ux+kCTg3ZlIm9XHTEHKXkL2Hy8BCWgv+QG8gec4UJ+nZSJQawfuH5gJHHwrXhf6Wd73wRSJXMi+ugyrG3I7XTJ7qBvHAW3Axv4/btyRpgXBVCnGbVR9iuVgiPRhO2m+H3nStRb3Dl+RY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261021121427099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b200T3J0ai9zUEo0UnVkNU9La1oyMElQUmRYZmowMnNjL1JzS0JWdnNUdDBi?=
+ =?utf-8?B?Rm1vV3R4SUpUMlpoa2NjSEp5aTlJb2xOUjhGOS83OGVrRStGVGgwYnNINHZ6?=
+ =?utf-8?B?Z0hqa21tUllNOVhGQWJNZnQvczBOUmNBenBHa3FTUVo5QXZCZnpSQlhhOHNh?=
+ =?utf-8?B?bWJ2QXhsNkxqTmgxNGtLWDFZRTBDRE40QzBjM0pjRjJla1NxQlB3VU5UMnRL?=
+ =?utf-8?B?b3VKNEo3OS93c2dBNFoycW5YVGpGWHQ4V2V2N09QdkFzbkZEck8vUWRHTktQ?=
+ =?utf-8?B?RFRDd0RkQmthYyttYnpTa0ErUXdieUUwa0o2VDc0anJWTXlWN3BWZUtmNnRt?=
+ =?utf-8?B?d2VjdjFOWXB4NGc3bnBDRWU0eVRER2xYVHJzQXNXUUx1bWFmYlEzQy9PbGtj?=
+ =?utf-8?B?ZGFuYWIvcllYUlN6NTBBRURVc1NXM0lDcnVxb2J3TnhLYWI0dHQrbjl3SFJ0?=
+ =?utf-8?B?eUNkS3dXcEFXc1ZZSXE2OW9DOGw0dDlJL3lUekZpUWkzSW1tY09WUTNPUUw5?=
+ =?utf-8?B?NmdLc2FxY3lKZEZLQVpYSVVuSTRuV0Jsdk02ZGl0TlE1Yy90WkF5ZGtjbzND?=
+ =?utf-8?B?M0UveWFwTzM1QlJyMXdXNFNMT1YydjJhOUVLSklKb0NzL0cwUU1MaTVGZEVW?=
+ =?utf-8?B?UmdVcDV6d0lZR2lNQlNsVlVqVGRnelNzTVVKa1dxUGRHYzZ0c2dXTFJYQ2RB?=
+ =?utf-8?B?WjVjczdMb2o4NkhwcW8yU2RwaHZYSjVwU056WlVhc1k2ZktEaG5USXA4NUll?=
+ =?utf-8?B?MVltS21leTF5NUR3YjlGNnZBSVVXMXQ0OUpDVUt1VkY3KzVOdGZqZkg1L3hI?=
+ =?utf-8?B?YXNmNHBNMXo3cm4vSGxPblMyejJ1S0E4Sm5EdkhaSkg2dDVjZC9Nbm9nWTJW?=
+ =?utf-8?B?WUVpMlhxbTVkb2lTSGxLVkpRWEllWENzaGh0Nm5YV1lsL1dyZ1h3S0RlWnBW?=
+ =?utf-8?B?dHIrREgxclBGM013UTVMTVFrZU5PZmpFVHgyM2lxZldON2RnOFlOWGVtSjJ1?=
+ =?utf-8?B?dUk0R1ZFT1c0THdBUGNuTDIrYXE5TjFDcEROQXZ0RGZra3N6N1ZYNGcva2NU?=
+ =?utf-8?B?bTBwTS9ubmhvSW4wb2tkRE5JZFpvVkpPRkFrZjJoYjhqcUVWR09hME5pQk10?=
+ =?utf-8?B?ay9SazlGMTE4Z3pObGY2MkhQMGRzQzNvWCtSOENXY2x1c01nNzNyUmVDMnFZ?=
+ =?utf-8?B?WVNLWXJCUVZnQUNuQm93U1Z3Ty9pSHl0NnlDS0drSThPVXlHVktWSldwaFZ1?=
+ =?utf-8?B?WlRLKzZPOFpHZWZMVEdJMzJJVkZPbmhkZkJ2aDNqeGUvc1BtK0NuWkJzYnNl?=
+ =?utf-8?B?Ukg4SUp1czVEQ1FxdHVSRXRuNTZsN1h2RlFGUS9SZ0dEc2I4ZlRabllDT0l0?=
+ =?utf-8?B?U09BV3JUa0JKME1sK2x4bzdqTTJrbG4rT2lHS0EyMENXN1R3NEJOdmpqVXlo?=
+ =?utf-8?B?T0NBeHhRMUNqZU02clBDdUxTVWRVYU0wZU1ubGRBQ3l1dWxLdnpPVE9vS2Y5?=
+ =?utf-8?B?czBQTThGSkhSQW1SYWgxNTNwZGhlbG1heEFQb2NxMUI0alBQMDJSd1VxQlND?=
+ =?utf-8?B?UW80Vlgzczh5eDBVRHpVblhCTzhaZnppQk5jZWVWYSsxRmtRaks0alhDODFE?=
+ =?utf-8?B?Wi8xOTRsNGtQeXpmdjRkRXlwUHh6ZWcrRTNpWmkzckxlTkdFVDBBVENlZHhN?=
+ =?utf-8?B?YlRZOWI5c1JISGRTdGF1bjV6dUlqeStQUGZpemYrazVuKy9yRFZVNjQxMk9F?=
+ =?utf-8?B?NjZQUHJYdkxUNWI4LzBSWWVpMkFFaHlJOHkweW5CWm5NNFZHRlJ1cVk4a0VN?=
+ =?utf-8?B?MEZhaHBWRFZXZENFd3RLUlV1aGNCT1NzVjJ6QjY2dTVoTllnelFoYWhOMkJt?=
+ =?utf-8?B?QlM1N2RBZUZ6aTRaOUxyanhlTVdBbC9YR1ZTeURBdWtHSnpkS2l5K1gvNVJ4?=
+ =?utf-8?B?V1pWbGx5MUlVZXpZZnRISFFmdW1Pa2YrNzVDNFhNaXVRUHVBd3VIUE4zbHBB?=
+ =?utf-8?B?V1Z0Z0VIWUlRYXdQVlQ2T3o4TVFaSUNrNCtyY25zNnBLWVlaRUNZcml4dTFo?=
+ =?utf-8?B?dzU4R004SGMxWG5vald6TEFneTRSYjdLRzlJeFhvMVBUcGpwUUVHR3Myajhq?=
+ =?utf-8?B?YkxCM3piM1pvM2NOamtLK3lpQUxqY0xsazk1bjlIT2g0djlIZXE1VmVKbWJp?=
+ =?utf-8?B?eWFHa3Q3YjlubE5jWjBYNnAzNXRrOXF4eCsrN0liUmhNdnJNZkJVVDBaTlZF?=
+ =?utf-8?B?aXhXcXhCQjlvM3ZzMmh5dmlRSkNZVnZwL2hMZFJDeVlOQ3JLd2ZsbzBaRkFG?=
+ =?utf-8?Q?sUKq0EipVUHW4jTxPL?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0923392d-82cb-4e53-ffcf-08df501d7ece
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 02:39:32.2950
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4p5kbXiGG0HjHv96JofRVAjvZ6bK6LusUssbq546rElAlYYF+ldQV3U9OmC5rbXC
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8032
+X-Stat-Signature: ba6fxgf7kznd9zgeoyh1q8ubqt68qofn
+X-Rspamd-Queue-Id: 1611440006
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796179182-189123
-X-HE-Meta: U2FsdGVkX1+aA6A1bLEqfH8ttzL/SAUt+sDn4tZq4d5MnUuDTWjErb+o3oYh2dt1OK3p0q53hhX0IPgJM1oOsBJKCpwEnIBVnp2gxdBHs4MXia6Z21UQnaRLxCCdAsXo99MSfxzERxs0PP6pXPVjB7rHnCcJyQbH54u9tIPOlLZcJPX4WXhkPZd1oiCB5qTkPwaDP97F0TXnitK3+vbslv7pDWu1F55xUPc90QG2FNsHwGjvwpLAQ37fmeTdHD9Azy+lwZo0xJm4I/MZL0byRIABw8MPb2W1afI7CE43yoNy0OwzPWxSZ2dKYrm87jVJ6JdfSTj5DrpGh5zuasSN6iUKGO4CX52Pa3m16fUdKmcBe95PO98xUjO7C3M6LiltlpCjEft8ngiefDpSLNioxYqUrvthKyX60UAyt0F/6v6M1/Zg3tqvZ4BfOxUtRsrpQdV5p9roZHBzZG0At/zgxMRmFfL9M+JyEz18x7eL3DD+5iTvvLcaO9/H9jPqY7s3BGELNjvu5lBIwnJ8pm2Wt7Hi3I+mPOtQMFfgDF8fCUgQanl+91skFEFuBdVZfMi2sJHqr0deADO49l6otT1+6UAb+xNL/iByHlFx1pE7AkHUffkDyRLsjWMaD59Pii7uV5gi0PX3IKgab4L8FqVrcGVLRhWyejEJ5qrsQOKX2S85lzPG9FRMzFCit5l1VPVzbzC2dx/6U0kmMehnggV3cMF62TlKNe9YopBgHasUf+FRAZzhQm8p5mcTtMUFlRgU/7qbaIi8m/RLdYjbwbfU58wzNgaLBWzhA8fRFaX6b06OaQM3RF0VsYebetQ7d5e/5KfDmPuarTtBS0BHJACeOWBpieKLSosUDZKTYl+ItBupjutJxI3cAU/GZDP4qeeUwcy8s6uYzotBAaTNPsJjZ41hJvesC2Lcef6m9qM6pYCnGAjcXkFnjCPYk65qtBLKOcZ6XKq9ZOlEvBXNDLc
- QtGEiWXH
- +7rbfFq4uPgcW2yjRKcrp1IVCnG+k/3ZjRlJRlciRTmIp4UbLD3PX8AU9zo04LMVHdqIN/fR1sffNgdieSiuK0On4vS26FKpmi8XGudxZl5FSmDwEapKGkGDfXCotAi6HAKy33CPjAd2uCAA/Lx9dnapYLIWj4/WZQraUUeggQDtm4ANxDQpTQAofDQDbr+Yo7Bah4BWav/pBtdw8r7coi8/jXppqg1Tn5g9Lw9vPS2O1oVISa/hBp2h3l6qBFH9lo8rt1N38i0NX8DAnAHEyTbITH5bgUoVjhUuqGOlHMg9L9bdpB8fFIlIdYBdNEJQWIvIzWAnIzxNsZSUp3Lk18+glqc/i00xBqYWIHi1mb3fJpxH4fp1iQFlhSmDqoAU8m3yXY6hSu4EEJs4RtaJv4jwExwYLyQbpfTyQc+BQIsB52vH1EVFLrGPkVzyQz96MhNiw3gthyAcnQaM6hZAkF5EWZ0P6+8iXeKJIpoOsZx/MiDpis+5zgvlwT3kDVUiXsukeGx0E3Rtke4Q+g/ZB+Ns4LoBm0YEVKf65si4zSLEs45mgf7s/fGaHmppV/gP43lfrBn3AqDa9327RLuGqVGIzwHf31jFNwd5uWxGqqDJucfTXqGYmsShpscgYJUuxFkc0bKp1F/pxNFbiqRhbeixOBrcacDNWEOegHPIchrc4QP2oFP6PH9g7YFfFHQD0XzFJx1l4saysFGgQXSJn9hRUy5ez2l7jn/j7KZdha5lSOTahnKlvUychlthD+g6Syi96VyjmHVeD5gnN1QEuWrmyg3sWn2qTmner81AeE/7qXkU=
+X-Rspam-User:
+X-HE-Tag: 1796179181-912635
+X-HE-Meta: U2FsdGVkX19FazUGQR6T5jrKr4fjqIq+dC1jr4tURzsTJyDDTNHpMViWBS/3Thmv/Ok/VldxczrPiQw9X67TPOZrmqYIvCwkoRd3WGJenFQ0I2t2B1Q4yqVPmrCcBeauuI1P9MUbr/RtI68wJaO5se52gNZTxXVnd2Z03b4N7Cvpr7+TYVz0aVeSAJUTqC5EA3x7hazvEv4C47uWRE2TS91X6kHuJjLDf/Dj7nMfjT6jCMQteKp5raJTu46m12fu3cY7K4EDmwF7agn6AGbBT/hh3fAfWasgvwNFJUZbEtf5DvzDwrqesaFRy9HYjPuyotyDVtP7gVrBUmKLtkZvAFD7T3lTxHAH0M8E5vKER51A3Ged0hV9cnypH09HADHn+IRZD1qqgPfdwN6MO1nhWZc3e5c2uZPHwcxhWN3/RiH7g38WZigddRDgUucKOVNX/s+V06UxQ4h9/8ZvnRB1luKHP3FeqsQs8eeGuv/+kPd7+jHhMlekBytZqk7GgCjju+a//J+URold1lHoFuGQLYr1GzYiAqgOjpf2ugu5JT1bdj+k9k5mMLbonwwW94IIba/80zQGlTDQCIRLIXScOQqDqf396D6WJxlc9Yrs5PRcN5VzZMXqqJt4oyu47RQ6mzZ4f1teiL4NvbjvzM8xnCAB8OpD7HsXkbvxlReAsbxbaOyk+rqJZTSi8+SIhJOFdcjqVaqIYt2iqqkypdAUiw8ugRUpqy7okiUlGJAmlOnscsG8e/zi7uC7dDZbVqx1GbNpYHOfLhhPWOEJDmV7ryhUX2tpmqZ0EHzi0/r6WSW6NvdPzkcQ7Jsubp+IXMJ1KVa32yM7ykzc0voSNFC4WBogf522pHyeuuqPCDudLLgsfv8JJVbUriA1odlDyIchz9E0QgHYsnmlWp6TsoO3AzbB9SVrRaQv0WJKPM/w6dY2TnxxZE/oQlBw09hHCM2L0+CBlMpkFe1+VP83tQm
+ FFkVXuhO
+ oBSqiJIN9DR5kYvk4wYpnxSeWnnKQk4F+I7Ro9UpVsixOQCAyNg737Zq4tZsISUx50fD1jVz7U6DVGd+irY6FEGtKclnaRJ8G4eTrBocgJnsYq0w1hwYM5psaO6Io/SGJn5LZ5kIs1g67TbQa9xzv8HhXtd34vLGEawgRscqVhPB1OGwBThkF8zU/Cr0A8Nco2X0ROmC509YogCQ8yyKmyf7uqWPMYs51HOKxhj0BOkCN0DafTbhOt0fwOiuSXuRDrw3GKIqKZBaeKxlGymFeq/ZjufgIOBPvQgofqvhQQn6n0+9eed1yP2wsDM3OyPJqakeydNUcd5/NZanWK1LxHDJBQdyNbVZB9JyWHT6xFAijWRAzdbsR4QFgTRDo+RD0mISc0XcqYdwqS5gp0/6xNqYLZOceZWdMT6ezSRRe0jMvFjYqFShKMsj/afkxlS77cslosmqW4nGhJ891RQDjHfdmFwCM4amNEmGGrOp5Q5jcRMu5NFEkAfskzSS1bJjW0R6wLDOU8zCNWX4UEDRJGvVaDT5PDGJz36+CmkvOh+ppmVOrcdtJBUwptwHQXVemYYjbU/Shgf1J1344AcHJlmA6W84K7ccqwedvW1zrIAIglcMroeTO9WKbHs/Pq49vVMrC6hO/dkSNIYDr7t16c91Kio72hdE18JJfkGVz4lDVdnAO2CCbtFVmZN33jp0Qhc65P8UqTlmtGiq6N06Y8m4UW4bPcWXG0KFjyQEmYwsMR5CHArJcvbo1nzwqnb2U0vW/bzHAZzFBMCFftpts0qlBFb8Mbt0VO6Rz+4cz0/XUrzysGCEsmKRoDA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,189 +180,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With masked user access (x86-64 and powerpc), mask_user_address() and
-masked_user_*_access_begin() take the place of access_ok(), so the
-NULL current->mm check that the previous patch added to access_ok()
-doesn't cover these paths.
+On Tue Dec 1, 2026 at 11:04 AM EST, Harry Yoo (Meta) wrote:
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  MAINTAINERS | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 895c33a99acb..4eb8aebad2ce 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17767,6 +17767,7 @@ R:	Suren Baghdasaryan <surenb@google.com>
+>  R:	Michal Hocko <mhocko@suse.com>
+>  R:	Brendan Jackman <brendan.jackman@linux.dev>
+>  R:	Zi Yan <ziy@nvidia.com>
+> +R:	Harry Yoo <harry@kernel.org>
+>  L:	linux-mm@kvack.org
+>  S:	Maintained
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/page_alloc.git p=
+age_alloc/for-next
 
-Check for a NULL current->mm explicitly in their callers, and fail
-without attempting the access if there is none:
+Welcome!
 
- - _inline_copy_from_user(), i.e. copy_from_user().
- - The generic copy_from_user_inatomic_nontemporal().
- - copy_from_user_iter(), used by the user-backed iov_iters.
- - strncpy_from_user() and strnlen_user().
- - __scoped_user_access_begin(), i.e. scoped_user_*_access() and
-   get_user_inline()/put_user_inline().
- - x86's copy_from_user_inatomic_nontemporal() and
-   copy_user_flushcache().
- - powerpc's futex operations and copy_from_user_flushcache().
+Acked-by: Zi Yan <ziy@nvidia.com>
 
-These are all the callers of the masking helpers. In the generic
-paths, the check is only needed when masking is used, as the other
-branch calls access_ok().
 
-Signed-off-by: James Houghton <jthoughton@google.com>
----
- arch/powerpc/include/asm/futex.h  |  4 ++++
- arch/powerpc/lib/pmem.c           |  2 ++
- arch/x86/include/asm/uaccess_64.h |  2 ++
- arch/x86/lib/usercopy_64.c        |  2 ++
- include/linux/uaccess.h           | 16 ++++++++++++----
- lib/iov_iter.c                    |  3 +++
- lib/strncpy_from_user.c           |  3 +++
- lib/strnlen_user.c                |  3 +++
- 8 files changed, 31 insertions(+), 4 deletions(-)
-
-diff --git a/arch/powerpc/include/asm/futex.h b/arch/powerpc/include/asm/futex.h
-index 8cf3b2e97e17..412e74006328 100644
---- a/arch/powerpc/include/asm/futex.h
-+++ b/arch/powerpc/include/asm/futex.h
-@@ -33,6 +33,8 @@ static inline int arch_futex_atomic_op_inuser(int op, int oparg, int *oval,
- {
- 	int oldval = 0, ret;
- 
-+	if (uaccess_without_mm())
-+		return -EFAULT;
- 	uaddr = masked_user_access_begin(uaddr);
- 
- 	switch (op) {
-@@ -68,6 +70,8 @@ futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
- 	int ret = 0;
- 	u32 prev;
- 
-+	if (uaccess_without_mm())
-+		return -EFAULT;
- 	uaddr = masked_user_access_begin(uaddr);
- 
-         __asm__ __volatile__ (
-diff --git a/arch/powerpc/lib/pmem.c b/arch/powerpc/lib/pmem.c
-index 0f0f2d851ac6..9a20f12629c0 100644
---- a/arch/powerpc/lib/pmem.c
-+++ b/arch/powerpc/lib/pmem.c
-@@ -71,6 +71,8 @@ size_t copy_from_user_flushcache(void *dest, const void __user *src,
- {
- 	unsigned long not_copied, start = (unsigned long) dest;
- 
-+	if (uaccess_without_mm())
-+		return size;
- 	src = mask_user_address(src);
- 	not_copied = __copy_from_user(dest, src, size);
- 	clean_pmem_range(start, start + size);
-diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
-index 5ef55e67f112..9be404c080a5 100644
---- a/arch/x86/include/asm/uaccess_64.h
-+++ b/arch/x86/include/asm/uaccess_64.h
-@@ -158,6 +158,8 @@ copy_from_user_inatomic_nontemporal(void *dst, const void __user *src,
- {
- 	long ret;
- 	kasan_check_write(dst, size);
-+	if (uaccess_without_mm())
-+		return size;
- 	src = mask_user_address(src);
- 	stac();
- 	ret = copy_to_nontemporal(dst, (__force const void *)src, size);
-diff --git a/arch/x86/lib/usercopy_64.c b/arch/x86/lib/usercopy_64.c
-index c47d8cd0e243..df845d00d774 100644
---- a/arch/x86/lib/usercopy_64.c
-+++ b/arch/x86/lib/usercopy_64.c
-@@ -48,6 +48,8 @@ size_t copy_user_flushcache(void *dst, const void __user *src, size_t size)
- 	unsigned long flushed, dest = (unsigned long) dst;
- 	unsigned long rc;
- 
-+	if (uaccess_without_mm())
-+		return size;
- 	src = masked_user_access_begin(src);
- 	rc = copy_to_nontemporal(dst, (__force const void *)src, size);
- 	user_access_end();
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 6801afaabbc7..ff7132cdda65 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -170,9 +170,12 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
- 	might_fault();
- 	if (should_fail_usercopy())
- 		goto fail;
--	if (can_do_masked_user_access())
-+	if (can_do_masked_user_access()) {
-+		/* Masking doesn't go through access_ok(), so check here. */
-+		if (uaccess_without_mm())
-+			goto fail;
- 		from = mask_user_address(from);
--	else {
-+	} else {
- 		if (!access_ok(from, n))
- 			goto fail;
- 		/*
-@@ -331,11 +334,14 @@ static inline __must_check unsigned long
- copy_from_user_inatomic_nontemporal(void *to, const void __user *from,
- 				  unsigned long n)
- {
--	if (can_do_masked_user_access())
-+	if (can_do_masked_user_access()) {
-+		if (uaccess_without_mm())
-+			return n;
- 		from = mask_user_address(from);
--	else
-+	} else {
- 		if (!access_ok(from, n))
- 			return n;
-+	}
- 	return __copy_from_user_inatomic(to, from, n);
- }
- 
-@@ -751,6 +757,8 @@ static __always_inline void __scoped_user_rw_access_end(const void *p)
- 	typeof(uptr) __retptr;						\
- 									\
- 	if (can_do_masked_user_access()) {				\
-+		if (uaccess_without_mm())				\
-+			goto elbl;					\
- 		__retptr = masked_user_##mode##_access_begin(uptr);	\
- 	} else {							\
- 		__retptr = uptr;					\
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index af005ef5cb82..0bce317e2961 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -50,6 +50,9 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
- 	if (should_fail_usercopy())
- 		return len;
- 	if (can_do_masked_user_access()) {
-+		/* Masking doesn't go through access_ok(), so check here. */
-+		if (uaccess_without_mm())
-+			return res;
- 		iter_from = mask_user_address(iter_from);
- 	} else {
- 		if (!access_ok(iter_from, len))
-diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
-index 5bb752ff7c61..ee8cbd21b3f5 100644
---- a/lib/strncpy_from_user.c
-+++ b/lib/strncpy_from_user.c
-@@ -126,6 +126,9 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
- 	if (can_do_masked_user_access()) {
- 		long retval;
- 
-+		/* Masking doesn't go through access_ok(), so check here. */
-+		if (uaccess_without_mm())
-+			return -EFAULT;
- 		src = masked_user_read_access_begin(src);
- 		retval = do_strncpy_from_user(dst, src, count, count);
- 		user_read_access_end();
-diff --git a/lib/strnlen_user.c b/lib/strnlen_user.c
-index 4a6574b67f82..7eebac5a4134 100644
---- a/lib/strnlen_user.c
-+++ b/lib/strnlen_user.c
-@@ -99,6 +99,9 @@ long strnlen_user(const char __user *str, long count)
- 	if (can_do_masked_user_access()) {
- 		long retval;
- 
-+		/* Masking doesn't go through access_ok(), so check here. */
-+		if (uaccess_without_mm())
-+			return 0;
- 		str = masked_user_read_access_begin(str);
- 		retval = do_strnlen_user(str, count, count);
- 		user_read_access_end();
--- 
-2.56.1.911.g883d8bcb20-goog
+--=20
+Best Regards,
+Yan, Zi
 
 
