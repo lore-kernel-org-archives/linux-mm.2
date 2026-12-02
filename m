@@ -1,95 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87ACC606A330
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 22:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45F06606A680
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 22:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2Q+WfAS
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CNRVIO86
 Received: by kanga.kvack.org (Postfix)
-	id 159226B05B4; Wed,  2 Dec 2026 17:20:32 -0500 (EST)
+	id 248DB6B05B6; Wed,  2 Dec 2026 17:22:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 130526B05B5; Wed,  2 Dec 2026 17:20:32 -0500 (EST)
+	id 1D35C6B05B7; Wed,  2 Dec 2026 17:22:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 046886B05B6; Wed,  2 Dec 2026 17:20:32 -0500 (EST)
+	id 09A186B05B8; Wed,  2 Dec 2026 17:22:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C99106B05B4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:20:31 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1C5121604C0
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:20:31 +0000 (UTC)
-X-FDA: 85500463062.03.5F98D0D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 739024000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:20:29 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c2Q+WfAS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id AC0AF6B05B6
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:22:51 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 280A01204F9
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:22:51 +0000 (UTC)
+X-FDA: 85500468942.19.96FCDD6
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 646454000B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:22:49 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=CNRVIO86;
+	spf=pass (imf12.hostedemail.com: domain of 3N5oQawkKCA4ozwqs5Cvzu22uzs.q20zw18B-00y9oqy.25u@flex--aliceryhl.bounces.google.com designates 209.85.221.69 as permitted sender) smtp.mailfrom=3N5oQawkKCA4ozwqs5Cvzu22uzs.q20zw18B-00y9oqy.25u@flex--aliceryhl.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796250029;
-	b=7ldM/2rOZ9C1ducyP1QmaCgkXBH0LxJh6rvsoqphGY4Z7gWJ6QqWfQS6M1Jxw/hDqX5i2u
-	4GUFGwbxsTinXQTMRs/jpb0zAPvtpCVhBhWCZjSMY2i5XasuQnRF8/1n4U7tHNnaIW5gN9
-	50d+RA1s5Hx3/mu4bk5TsnvyTgts4Ug=
+	t=1796250169;
+	b=bndaDw5V/oCH4l4fzXta0qVUDg5rVQ2a05xguQQ1qyKB+adzOFK4Pn2oCjXuyjfg3NWV83
+	5PHKGv62SDxTIphT+P58rNb/v6EdsYiUUzuMDHMQ0YrHrFD76Xns4cwNlZTmKriP9emuZ6
+	LIrSS2DZbJFHZr88ju8ra+k6Kjidujw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796250029;
+	s=arc-20220608; t=1796250169;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iXcjTtDQTiRQLfr5aSPT2IO6I7rQzOinFtcUFzkm9bU=;
-	b=d29MyUsBm2DiWSFzwdnGsdC2HvRTG+0BrSza6BzwEZxpopAhSP0dKJkL6QtgRmTGsRTSK0
-	qq8RkpMbC3sFRUoovrjz4hefXMqnczb/M9hMdEz+EXGQqMhHjwoqJ/Y1pp8tv9wyYj0UcB
-	mlO+qprkpiPXDJUsUzuHz81uHOwfTQE=
+	bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+	b=LMziDRQNAJGXhzki4Viwa6Ik2fjkLWj5Afy5V/0l64dWLPerDMGIIPC6rRjLQapZ6pbhg2
+	cxU/VCH9CtzjdknJMxf/D7ZunGrMjhTeqcjAQCk/QI+/6mVMbPl82z+3U6BXNhIDErOTzr
+	QSOeSW7Ti4XXJtV3X+o+umQTLuoBz4c=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c2Q+WfAS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8FC564391D;
-	Wed,  2 Dec 2026 22:20:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C9C1F00896;
-	Wed,  2 Dec 2026 22:20:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796250028;
-	bh=iXcjTtDQTiRQLfr5aSPT2IO6I7rQzOinFtcUFzkm9bU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=c2Q+WfASokWpkS826cDVdUezti3wtGFUd3yv7yP4BaSib6KEm+JUYn8R0qaro4AdB
-	 pUZscnwmwcb555eXbeWqX1M5PhqDWa/R3XmBnvV6NCr2pEoIjL1bLYwlA8jiB16/C2
-	 YetjIKhaIDm7a0mvkPzOfTY+1SLBfNBnbnZhAYSKvfiqGjOA6ZxsGe1qL9DnnnthuR
-	 AT0QxkW90b78AjJUviXxKonGKaShtZoaGQIutN72n8Uu3COURJvj2cov8CngQsLbqU
-	 YaLJYj3Us15IVoeLD5DEQ4bOVg3pPoLPOit16iEq7cpfxd5WmJzzM8S0JMhjkC4XOa
-	 nKYQMfyddLshg==
-From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Kees Cook <kees@kernel.org>, Paul Burton <paulburton@kernel.org>, 
- Shuah Khan <shuah@kernel.org>, Konstantin Khorenko <khorenko@virtuozzo.com>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261106-b4-prep-vstor-149847-binfmt_elf-enomem-load-elf-phdrs-v2-0-1c8b7b1dae5c@virtuozzo.com>
-References: <20261106-b4-prep-vstor-149847-binfmt_elf-enomem-load-elf-phdrs-v2-0-1c8b7b1dae5c@virtuozzo.com>
-Subject: Re: [PATCH v2 0/2] binfmt_elf: return the real error when program
- headers cannot be loaded
-Message-Id: <20261202-getreide-trollen-ledig-e3eed802b03f@brauner>
-Date: Wed, 02 Dec 2026 23:20:23 +0100
+	imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=CNRVIO86;
+	spf=pass (imf12.hostedemail.com: domain of 3N5oQawkKCA4ozwqs5Cvzu22uzs.q20zw18B-00y9oqy.25u@flex--aliceryhl.bounces.google.com designates 209.85.221.69 as permitted sender) smtp.mailfrom=3N5oQawkKCA4ozwqs5Cvzu22uzs.q20zw18B-00y9oqy.25u@flex--aliceryhl.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4a68703d177so6724146f8f.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 14:22:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796250168; x=1796854968; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+        b=CNRVIO861WN39KNTAF7qJ0u0OfhtxhmWUA6zZqP762Zqj9oN/UvU04IMCilwJa9FQ7
+         05r35dK7ZFCBRRJRdwFe2xi7uJc1s6c9qYfu4zZ79PBbj2ihruhqcYN1iEGfxvoG4bCQ
+         KcSq7ERnoBZgwKPH3scY5nJnXU/HqmGQNGMmsl0Yf/uAhwSohcRXwhQ5GuY5LN4AtXpj
+         5uKE8TJ6RZfGwYf4qeYzg7SGT8rkoWNQu3ZHTquPVwoV8eHFF/MLV7rdHdKBKR5FqGWc
+         aqQ0rT7wfu3qvNqA9pz5h9tgEIheB4z1aMVLXoS8L9/tyIHAwPLaEVLRjQW32jJ5WPao
+         V5rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796250168; x=1796854968;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+        b=lSfaawMe5Aij6XxTnrUVJVwXQKT7OO2bJlG1lPs1Y+euYHMRiS8vlDjEEOnpPGl0LB
+         UJN+y8RUrA8gLXoTJGu11fvYaBBjOl/DRkasl20ql+0acQl5JH8ozwrmignVlNSf/duy
+         C0VBUMHrlD8QCq1oUZsMU3ExRR295PtREPv4UdgJJInXMWrWqXPXtk5g4z8AM3vPjvvV
+         xfDCUJddmZTSm0RQZuhQ4NFRFxS3GAX/Y+MImZrG/aZi10EEIXp73e5NpMNa44oL9FD2
+         TxXC0hO/vUnnpDfPJKhZI+12sC99PP4jwb6nS2OkPBra5OTwQj91rLauCbrW9QZsRfmF
+         nXJg==
+X-Forwarded-Encrypted: i=1; AL+hErGWPFf6jXDryLzVe9kabTIdzY0BkhB8p1udNkGmQHCKInLXC98vrz03XHAYDj/3e7tlW2MqVewsew==@kvack.org
+X-Gm-Message-State: APuU4Z8FMIX8ZhJnOWsYET2uoGef8rAG/Wdo3ATi/0Hyqe1AgdWAzenu
+	1oP7kjVpBfcpCgmWTwH35cqvORmgTuzxcP4gOqJx54SIlmUanfue54tUndT/CEDkBjydkrpt/Tb
+	aAJjwUnX5XzL4k+rI9A==
+X-Received: from wrmt15.prod.google.com ([2002:adf:e44f:0:b0:4a3:da3d:b9a6])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:1841:b0:48e:6f76:de9d with SMTP id ffacd0b85a97d-4abb4c7ac1dmr95714269f8f.46.1796250167516;
+ Wed, 02 Dec 2026 14:22:47 -0800 (PST)
+Date: Wed,  2 Dec 2026 22:22:46 +0000
+In-Reply-To: <20261127224928.1511382-3-xinmengs@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
-X-Stat-Signature: hi9n6jwskckpao7yy48xxjrxba39xokg
-X-Rspamd-Queue-Id: 739024000E
+Mime-Version: 1.0
+References: <20261127224928.1511382-1-xinmengs@nvidia.com> <20261127224928.1511382-3-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202222246.1094722-1-aliceryhl@google.com>
+Subject: Re: [PATCH v4 2/5] rust: mm: add VmaRef::size() and VmaRef::pgoff()
+From: Alice Ryhl <aliceryhl@google.com>
+To: Simon Song <xinmengs@nvidia.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, dakr@kernel.org, acourbot@nvidia.com, 
+	kvm@vger.kernel.org, rust-for-linux@vger.kernel.org, nova-gpu@lists.linux.dev, 
+	linux-pci@vger.kernel.org, alex@shazbot.org, jgg@nvidia.com, 
+	yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, 
+	airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, 
+	boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, 
+	lossin@kernel.org, a.hindborg@kernel.org, tmgross@umich.edu, 
+	jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, 
+	kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, 
+	kwankhede@nvidia.com, targupta@nvidia.com, linux-kernel@vger.kernel.org, 
+	zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, 
+	daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, 
+	jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, 
+	dri-devel@lists.freedesktop.org, peter@colberg.org, 
+	"Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam08
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796250029-859866
-X-HE-Meta: U2FsdGVkX18tbaYDi6akpxy2Y7afSsHuCmsWx19+anB5KZFx9ox+zMQUhEr+qFEvu653aS+Uawki4oVbDWqNFOIvinF0oEuDJRAi+y7QZ5xyZ7yQv+wvURq0KUZVbJQfctI0Vmf5WQCqWvF3jc0ObTrLX/OJeUsAMTeZkiqLeAOV6bvdVlHakDvmjqOJy4zgfylC0nQ2MeSD8kPdE0DVpqa19NhA9KnrslJ9GXrXbDzKMfDMItKoTe7IHR3AVQzjzSAPMgAtbCDLIoHm3BXVLdHYhQ12cjNFSuGbjE2tL4tieOS9TlBqxd73dD1cUGd+1EG55NDW/eaD/pDb6SajqUwvoIjj98PGQ+aTyRX3kbc0gQEdp8gF7C2Uz0hNEGVn75ju6HEmNsSn2UWZ/zQslUE1COw0ulQoFnuDK49huI7/QuAtepOaZC74vKQj/yP+Ozu5FTtvX5g5+QSAfyxWf/9c4DybiPvkpr2LPoPRmIRL3l+VFZaiXi2OQQwAgd07lihkbzcnFrCBF3Ar8j8LSfAaPhkRF0878WPZYjc/anrljY8Us6QqQsquJLxe2669xwofB8xP9wOmt6MT7Tu8UWIQSeaFEUDVDUjDPhSfcnc+XvYVYfOI0dmpK6ermll3De3JywnrtOt+eOL2AMFb9icNByF5f+DNOfAGeeKixD4VifZ+yB6/pJdaSOBfNsxsSQ3pLguBPVM/+jo7dMItipaq8eibgfrw/jreHCaaDvWdWtpbD5fK+vcLpEHheETRLxZOv5E8KI4Cbmp5BgdnBgBflWlL4miOhsFDz1vupnHOX3keEaIBpfkH/K2I6RxdLv569/nXOajc2QI8yBQX1vXGQl7sK2ROSZVL5p5Vfc1waOCaV41j63OQthsqGq5Njkw4j4yUyY3TmwcYj02CelFWvbu/rbVzLf/SKBvG8MPXaFPIN2i+jYlWe7sfCze6URm6xPiwFvqUXfUimTl
- 5kl03gGA
- 22P3WTD3lnWSVEYaaNMTBolUZBcLn6fTs9ugl0pBuamkyMsA6qm82ATvbwh3kdqGkVsIeMc0nnfHamRhNL92Wwqsck+VkE2KszXxdIDpr31l7szgGxaGBEI9TFfQWj3OONZd6O9kNyMEQ+xi12I5B9jq37m+Sdaf3IRn8wehK6VJQwoZwpoHntLelUPsbv7rRS/pNaWHyaFNiC9NTneCBQaR3IennWEzgNu8OKBqlAD8X9X2wBuAXKm57ce9oxfHWVa6MYvH4jiL9KGHS0QG9hfmGE8BU5eqVBL22ZNpdta4LP09WP0ubFau1/1Yc1zDWBbj/JTCzq+G/Z3t3BVYJbr9anCVdPz94V8odY7hmEuhLSBBqlDcWydutIJmlGUWDz3zyuiN26qCVaXIzz7my/rbQFfYflA2/K6hGZ4w8be3dGPiyimlzQaUpUq2WfZsbBP/Q9ZAluF/CJySF79SPvzTB8Nfc83KHY3ZgoW1F9852SX4Sxx5NlPujUUPnmIG2qvL4qOkVWkKFPwNCscAze7yyXUxy16AlQ8tqhb8KV9qKySgQ51S8cjb0Z0XrEaUp0Ww1gJy/ShVx0Jma8xLWTN9icg==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Stat-Signature: 1oq5mf7fm3i4e6f3en1aezoefp7o1ucx
+X-Rspamd-Queue-Id: 646454000B
+X-HE-Tag: 1796250169-367202
+X-HE-Meta: U2FsdGVkX19WWiUxe2ffcSnRYop7ebgsQjgl+w0UpttU+tRzqIgGLByzGSUds4jlSaWuqdBhKCpU6zNfMT7yajqpD6iXhfxE57wSfEnvZrVz7u3Nhfyz4eQ7WeaUiHKyGePhJpkaTEmcq1gr/NJFemrDLdaVrbqETJ195oXcq8i4fkarn9cZLnqFxmVyHNq2/KNZYExvyz5qZwX+D77arugbAYCAW6otZN1gLZL/WJg5ix0R9DL5DQH6yKA6LfrhN31cPlodoZN5+iMjahZ2zqUR390edZj9jR5gsaZRffvJJoMxjIcN8oP+IE30AyPHjMkdT7LJbk3t4Y6nvknUW4WTQSZAdffmXxRubZNx/yNIeroD5AO2NWJxxkY/KbC3iiqVUUMGEbym/UVxZEba/zbvvLbgS2HzjTodcwRBsQVm1iHQ2gnXRYcUxG4Wbd5zKRPq0hSfUF33lZ6+A2LabFA1q59Ivk+IRsS0vnP00tiUH05ciL5bqm3dlpNPebFJMSp0pqpqJdSYJ9TVf9Fbdn4DMwHRSkxj7/CejvppxJfilYF07lJqAt7LrXRn2+agMBGcWZnUf7DDs2XSYnt5jG66DVU44QFO/brAb81eBFOqkMMSHQuabKQJAloRvkeHAz0Z8WP8AobNUUzCkR8VBgyMv5xoGyFlXPImBFdjL11J3P8k2KBlppWy1LGQnrkaeoDp0w13tKLApID3yrFk+LpMVb1eTtBvsVcYopC/DsAeBkcQaWFhgiiBWUSyOrTecIG8UFh+ogPI7l1YtjjrGkupZTluYKdzCmgBCpjZsn+YA9DDfKJ8xeQMo47QYIK0Q1U+XpipvOeC61+wD+cDBuzblXg/l8HbIOl2tEeL/BEzyFPDyeVQhY0ZMbKdBwYDuulTWyCMTqs8ZKSInSLJH9gRjJm9C1dIib0I70ZaSlggU7FUeA7FRx9o1YOSc8Ib/kxtJixEDWw8VS2GIyw
+ LTRZOJD/
+ fBIoqsDISat9g48djmDO6qo6BGGvfs0IkD0JnQwfOnDCcx9AOLbZ1e8yEvgt4KPoRB2dqSkaGm5SSLA4w67oYVHCH4Ai0emCGuWeFS7efbl8EVUrOdlm71OvJGO2mUjncWifxeLjyhzUuUQUY3PwYRfLF/GuBCsB5JdPGAz4RNyBHp0LpDoA+b9Jr3p0UvEkVg/1NiE+agQI+HAeGtMutG6vV3qkRrIBOBFv6RBxapVtPo+BOGaBuu7C9G3mfewn8suLjMR2jDHy7ZDdxsG3Ri97n7MEosQNevmb1sKcpxg7/rIse4iyyNg3JY00QNJ9u+mlP9/AyuNU9COBkzyc/QvEyX4V87RC5JrjGJZcuJETHbNeFYdWCIs5OuzXQ3rMJug/xqbM5+7+5ZYJJjeKsQNcAJwfys4Q1wXoXqCdjuiCDypyO3bevfS9hiJ+zwjHdONAuNPQsGqv+cC4ywSBFMD4RSERVpnQyLa05H33ccP3FOjSr4VUMGyESCa7p1Tp+La/15fKmD2EZslUrVVxEW5RtkeY1f7w5pAImbWeLQKH7Q0smNkE5jrUMrZYm7h/XxmhgYZFqhVl+bfJSVz/XFQOA2o9F+AzGM6yhYVhU9T1o4hACx7+9TVUADqusSzhCChd+o21S/5LQM4wucbHASH6PIGyPTqxmdfJvybpSvPjFolzwTkMZqtzKCajgDJ6Qw6QSuAfrEXCuQPcGFvUFaJFmB28rJto6ICbZ8ifVNG4DMCJBRmeAxIQ1ykoO1t9gGpZwoUwO9YqR3311s6ah3e2RL1GyJTOGqwMSvrNtfiFMh+PE0KMhzGeeX0gKYGfUTbLOjEnw2Q6qm60WgPyuPuAxFrJ11xMkOwuwRiotlzykQZg3vKSgGYmcvsCY4baKO/ZYDl+Jvxuat9pEtZ5mrcDwMb1slBN9cfib46hCuoil674YYhcaYKpIcw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,36 +126,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 06 Nov 2026 21:57:36 +0100, Konstantin Khorenko wrote:
-> load_elf_phdrs() returns NULL on any failure, and load_elf_binary()
-> turns that into -ENOEXEC for the executable and -ELIBBAD for its
-> interpreter. A failed allocation or read of the program header table
-> then looks like a bad file, and glibc's execvp() runs the ELF with
-> /bin/sh.
-> 
-> v2 changes the errno of those two failures and nothing else. Patch 2
-> adds a selftest for both what stays and what changes.
-> 
-> [...]
+On Fri, Nov 27, 2026 at 02:49:14PM -0800, Simon Song wrote:
+> The forthcoming VFIO PCI abstraction needs VMA page offsets and byte
+> lengths for mapping bounds checks. Keeping these queries on VmaRef
+> confines unsafe field access to the MM abstraction and avoids repeated
+> length calculations in callers.
+>
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
 
-Applied to the kernel-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the kernel-7.5.misc branch should appear in linux-next soon.
+Looks good to me!
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Acked-by: Alice Ryhl <aliceryhl@google.com>
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: kernel-7.5.misc
-
-[1/2] binfmt_elf: return the real error when program headers cannot be loaded
-      https://git.kernel.org/vfs/vfs/c/296e9bafaab7
-[2/2] selftests/exec: check the errors of an unloadable program header table
-      https://git.kernel.org/vfs/vfs/c/00e3f3e675a4
-
+Alice
 
