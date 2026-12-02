@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 467BB606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9190606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kekW6qwM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=api4TKwW
 Received: by kanga.kvack.org (Postfix)
-	id 66B466B05B4; Wed,  2 Dec 2026 16:15:32 -0500 (EST)
+	id 0EDD26B05BF; Wed,  2 Dec 2026 16:15:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 61C256B05BE; Wed,  2 Dec 2026 16:15:32 -0500 (EST)
+	id 0C5D66B05C6; Wed,  2 Dec 2026 16:15:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 558EE6B05BF; Wed,  2 Dec 2026 16:15:32 -0500 (EST)
+	id F1DFE6B05D5; Wed,  2 Dec 2026 16:15:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B06656B05B4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:15:31 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 417B5804B7
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:31 +0000 (UTC)
-X-FDA: 85500299262.12.A60EE84
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 8725EC000D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:29 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kekW6qwM;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id CBFF46B05BF
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:15:43 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6719E404AB
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:43 +0000 (UTC)
+X-FDA: 85500299766.29.DE9A0E1
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id C3ADA100004
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:15:41 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=api4TKwW;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796246129;
-	b=wz/GCmnJlChhclIolc3b+KdAPu8kFzBMlsUfpGF27xhteFC5xwffTw9x9DNu/7dbGhpsmB
-	/6EGGszNIx9/sEAzbks87649XoqD7BhtCkbM2ftQ9Pe0Me0fuHCId1gG5E3wx5fF2iYWTU
-	xjqsQLDFYSzpnf8+LUkOYyhomsYlYbo=
+	t=1796246141;
+	b=gHCxf0jwwq/Zt2XHQQ0VtcFef/rmXVaMuWqmkzIxdRofu8HOS3jlW4XOqMIXHX1XL5lxgq
+	fom7mb/Mx2K0pCXW1mVqK96/v7x8e0H+EfqKo7kWjpWtYKIiVP9Avr3iFIE5FH+Qq17AwB
+	vGZxvlFEKjrzVCSVuYEuSZrH8KkCWC8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796246129;
+	s=arc-20220608; t=1796246141;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=guHUrxAbtGIH4nRmqakoUcT3St9SFRk6Cfa4YXT7juM=;
-	b=Xa/G58YXDJaw0fqgMkRabowcML8KD1TEtVfwjH2+X0R/43Ui1FpD8VCaVgJjN0ZaZO4J2o
-	exqggWNtXH3/3rS8zLhcRoDmgk8IguQHgC43WnOXYRe+2dUMpIa8Gn2pWVABxg41iFjlR0
-	mMyNKLa/6BWhpA0pPkbsNNlijbrIHd8=
+	bh=BRrQGUyHHM0uKri22c/kDCbOR+SeHtmK7Y+HDXPfK30=;
+	b=K4IbHZBkGRcV6IzW+HE99Y6ly2I5D4qkSfpqVtTj50erERv++tScVy21MCe5sfTencJ+at
+	lGXOZPVw2hADohpUTWh/VVY6Ic+oC3mSu4mD0Z+3jKQhp1O3fvvcwlRctCr6x/X9tkw7P0
+	24xmopt08ID1DuMHMrxCdSK5F4yXs88=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kekW6qwM;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=api4TKwW;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DB86945714;
-	Wed,  2 Dec 2026 21:15:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C401F000C1;
-	Wed,  2 Dec 2026 21:15:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4E79761925;
+	Wed,  2 Dec 2026 21:15:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40AF61F00893;
+	Wed,  2 Dec 2026 21:15:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796246128;
-	bh=guHUrxAbtGIH4nRmqakoUcT3St9SFRk6Cfa4YXT7juM=;
+	s=k20260515; t=1796246141;
+	bh=BRrQGUyHHM0uKri22c/kDCbOR+SeHtmK7Y+HDXPfK30=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kekW6qwMcT3lsyveTCUskaYX0PQ9edmk9D2J9LoW9KAgVgPQKVz0NEgaP+YI9q8Od
-	 cWG6+j3MgWb/l3EU0j2/J87tyGnDd6o3zvulJ0Xd8FRFMqVEKFdA6FB+PukabgZn00
-	 XrIpWDlKxguiTjH87CuUZV09nguaU/CSZgL6FYaaATRDZ6QOL0efSBib4D0ZlPito5
-	 LS62/aOkTAchXALiBqMoBjdTGK1gr7hUSFU6i+PbDWrteNDgJhc9wNT7LezS26Tcpt
-	 5afyZvYOpWOA1WMXCIqZnYPxNAk1IDNmfthMRdpyjuQ8+qptqMk1K2kdzWJTIqhRza
-	 dnUB/owrlG6bQ==
-Message-ID: <sashiko-outbox-246633@kernel.org>
+	b=api4TKwW6lIY+C8sEjXHyyZsK5sIDbksHLvuygmFnmP8V8NeWyxIkhii21ZWlVVhw
+	 Lpu2SVUn9fvgBLP289xLHiWoujmwyl9+Xwc6F+V0cktNZMkPKhr79iSJukN6u/HulW
+	 iR7UGTg4eRKf3obwaXWYvAx+2KaUI/iYVSh2jJA7ZG3Ly+e2nAeHivAUTVUVw4DD0R
+	 k/D4CZCUW9Ohp8XYpnwNTgLjiD2MwyL01Rnz+rGAT0udEAiDAmbVuSNTDALizk5xwF
+	 461g+4A2rTg5mHvAEzQ0lnjFuGCK0J8umc6PlTABWr0FX450S+voKg/d/VBBTP+Acm
+	 LH5QfOBXqBKQg==
+Message-ID: <sashiko-outbox-246634@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 14/17] selftests/bpf: Add negative and
- verifier tests for BPF OOM kfuncs
+Subject: Re: [PATCH bpf-next v4 06/17] sched/psi: add a tracepoint to
+ psi_avgs_work()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -77,26 +77,31 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
  Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
  Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
- Shao" <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, "Shuah
- Khan" <shuah@kernel.org>, mkoutny@suse.com
-In-Reply-To: <20261202210415.517651-15-bgardon@google.com>
+ Shao" <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, "Peter
+ Zijlstra" <peterz@infradead.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo
+ Molnar" <mingo@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
+ Guittot" <vincent.guittot@linaro.org>, "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, linux-trace-kernel@vger.kernel.org, mkoutny@suse.com
+In-Reply-To: <20261202210415.517651-7-bgardon@google.com>
 References: <20261202210415.517651-1-bgardon@google.com>
- <20261202210415.517651-15-bgardon@google.com>
+ <20261202210415.517651-7-bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 21:15:27 +0000
-X-Rspamd-Server: rspam08
-X-Rspam-User:
+Date: Wed, 02 Dec 2026 21:15:38 +0000
+X-Stat-Signature: 49jd93knsnyag7cd6smg4ap4jrhtw6ty
+X-Rspamd-Queue-Id: C3ADA100004
+X-Rspamd-Server: rspam10
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 8widjzhehge7a4a5ya35h3g1jz3ticnb
-X-Rspamd-Queue-Id: 8725EC000D
-X-HE-Tag: 1796246129-402273
-X-HE-Meta: U2FsdGVkX19wE8T4+z5HY7yhpYmLSFfBvTzI5tQ7Y7M6kHID/AKZMw6zWRxN73TToviwwoelCJ4EvEr00pSWdSVuPJ25rY6HuEz6tjLdDYrMQK/LofB+cXNEG6pC9KIqBbxeS++6SMULX0K47prgspKhz9rrRgH1Fdk6GktEDBOXGi0uaxQIqcnMHF9t9E1VFSm9UMC6/HnbSOxtshBY/LccQKKhVma3RhBWamepSb7b9w3XJSPcGhRKrWOi5TGfRLOVl34J61wWsLQBQ88N84awxdJ6ZXk1LFUmyIIZ+j6SPsbZLSSzuJb18VjOxQmBUMLjQhBCK6LWcngKkZJIFY2dWArxFkKZe7488653956MazY1Xj/2j2+Zo5fDadjV5qSbN4+JTTfiBCgyQaOiyQwZzXMcBe/iCXLoJimDN+hg22qIKns9TjmjTmb6Ypf1E2QPxJgTgOU3anedTAr9X5XtWk5yW9rocV8E6Hk+x1LJ7QpZasrKKIHMTjVzfZUAFgE44HWm3Nwy+cn16xIP6iH+RXFk3LC9m/RpXC+461ValzsEFm7AxVXJNC3eg6JgTAV6D3jyVvrR6sjTtmr8U+zjfiKrrnqawRCgSU+DG6b0HYKEB6SLrlKpuz4wpvb/voWDYyVFIraBQwEsmW8x4DVVLWV3GYGiF75sRN8RnEMbzMUYIMJnMLwN/k0MHx03SW9is7kcc2C/5vSjaJPsQwLWZLQVUIkVJ8R7Oj/6ie7V+Q3pPeqk3K8OqT8sFQ46X7GPBIX58a1479G7WrFJh7WIItW2k/h8bpGhq6S89OAzj1asL/rr26aqR18zXb0RkVmRpATSrZpD0v9eKU2BtcCzEmabyjPimYv71GJm1iKLNOp710Vq+GIMBeH9oRVZvfE9N2wazutX89JhN87/W6v0Rv71ogMLFfmR5grz5xj5Yw4sMGGefd5ZmQK2whPheWemmx/0gcP3PTVM758
- wCfF0UUa
- EUWgtbV+cHTo+kkaI/ffK0vwhNF+H+FqaVxAQaB35n1EkBydo/YkKIbxcSbusq19G/9gLB/hHMJfby93+mpTPNG9cqJqmQcgx6SnyraiJt9OwOqbKL77jW1CTqc3lbVnodagAOoZj3najTiyIy/JKk7B+Tecf0+TDW+mFxLYDVn3M4xw5YoXJDVoNnBSSWhRW/ZNFe60CLMJglCnEU5WfO7f9vmBVGhJtnmypac65nUq3HYXI8o8OXksJ8qs2CCexTfYn2IOZLBsEURNfls35xcXbNtkUIxqK4ErB+MvDJ7ujI6svUJtYxIKIOwlErHLCXuzsczX6GQ6i93f3WGtztBEXPZvCnj9dE0Efyn/nRRI9j32poCfYFz2Z+Zp7inE2aCQqVCodQGpGv5tAWjHBDCr0F0/1jeHlBPtsDz9L9VyHOSQ6rHOgKEROqpguSe91A+YzpJQhjfUHbrssmTddqAvBRnHkCC8E0CeQHhHmB1TrV1PiGaFMYSwf7Wd6c6d4oqN/zBGdGop9CFQnEaz/IqY5sPCfL0F6E3akm4yN+wmuqFWnxOemyA3aF1fciI57IH0DrEhsu5QFEiM1ccKL6htYvAuw1gmCBZCCUr06kCwI5N8fmlrS8L/Q4zhbjJrZEAWU/2ej8KSphWlZcJX/gd4CBay+7YNd3p2j3hJ+yhE37yasdSF5OBMLy+aaAXhekB8NJHFEBG/3Rhcy1Wmcpazz1Ru6IWw20XYLZWSAr7fRPWcS5o3oSyYeFRjm0TERQAO6o5qiCkWwrABl450HzLLzgP+kAGmaZBB4H0xqwXP71eKXNW628jP3EJjB3YOyhqDx7u0O0p90WlGAWLPScjUJ4WzNAAS/YPY8iCZy33B8RBASnucFVIFzbEfNSiEF4rS4kDerYqrSL4g=
+X-Rspam-User:
+X-HE-Tag: 1796246141-626401
+X-HE-Meta: U2FsdGVkX19ePqOVdY6KdyQCnfPeK6LnqVrk/RD+X1zGyH2NhoX8xKUAxM7WpT9ZJCE8j5xsGkTSyyUM/gRiiciRKk+nHopfEO5nq/zLJPs3ZdWim1XAmjC+9TAXButJpdMDcnO4CzRDjNi4WgPdscsIfbVTDUCn0OqbVKQEN3JMzJK60higy6iIKLnsURHgfhhjW0IGggvoyfKRbGnjPP7KFukPe7u5jSYaFEm2Bn1mc2WSUq5MR7//UGvkM96drFu+XAEwjukiqmTqPF+/teRW1gPkkbQrjUDYiswIiZvCa4bu2nUx5artqbOzsQTxZTs3U7RDs/TcRnFcqsIPEQJwsV35V3LZRyccGHcJCnJFxLfvCGqovkv9qMDYiCJ0kORrLDYcYPWuNs0sHv004oqhqdSJQt5DOJ+YyXSY4ZF4YXkMzWma66SwiiKzi0eo1JnuXkYkdGG8g73U+HpARZR1oFnUj493qVPp5F/XDdAhOzCgfw0Pzr7wBANV+03z7eeAx4cgz8JKewnZc1KBqty6IHK/wCJQjhDfNz/qU8S9/4oQB5dkT58CbsG2wcHrGbkWZ2TxryOKjn/7pNAnLSqD79JIP2PwvWgStbtwBJn7kLtjgefhUTHNau9E0qHuEYMHSPyWl3faDNHtZHFKhhxkbffzBRETNUr6dfc7vFrczVVi3OQog/MdNM6Lc8bMqAHx+WTyT9bngq+GsdA+OLL0xVR2jgiXKHl+xhGgYG+WmqV49xoAS0SGLKRp+bzbOzaTY17GdqUGrfv7nQ6vfMuLdd8mF2FE8tRuIrTvhPFhUg221maipw+U+SavwHlHPmM3+GptU+kygMqZmXMJtizIODstsTmbN2LZfBmjw9D/11Ot4sLmpfpT7hBSM+UVozVzcR4xEYc3nXpA4CSfIGdhEqJ3pRbngr2XfK2J7AuK4IZB3gS7yx7PZYMJZE1tfS8akHcpJScNcLuM9Qz
+ tA/e0axM
+ gq1+V5F0TQaQy4uNto2uvhywtPllN46xbwHNQbxZT9LigGeuPnvcVBYa0uLnEK1sxX9JY9sDz9yOUK9ydaviVRkJ1TXNYeokjE/5QkBIywaCMCDkTFiHueCeCb2iA3YxC59OVrF3ls9TYYE87e+rxCreVAgLizU2H5SxQBUCEcyFVlHO1hHD5iQyOkzF4pSH6G2LLaDozzX0gemX53c77WVM9NRsJ9rJIDNk+WXweLH7Yh66ZeXhFdYWyQ6oQomnsDKY9dRzI/UclRghCnsiackKY6f2l5CeSf+rnI1qwhvW7fUBcBOyZC2Z5gHr5WMdiTu1DhQSkXiXQU+RizghqJebvO4N8zocqI27nGt4LOdUAgVr3CFGsZ4PBXyiCmX4gudKVPigy0itdYx3JMSy3e47ogkepwo5RDDHCwlmTRzgdd3JUFfXhmV0YAWHeSB8Z9aCwoE0sDr87QviWxD+8l5lfWmf0ibCz039OGFKD5mj4vvDKqo8zAIIFeUaRMtjHB4O+C3nbSqcaV4UlwkFKo2xuKWwCvVBtjuCppkTPRzoSE3M9DwhpXvqn7E+Hoq/iD/Rr+wk/wdQzkVgnPO5OFquNxwcwHTnsJyVYeqaZKSAeFKz1zkpwfwXN6TNS9YKdQA8bY531o6B0vGJfOKj3P6dGrY5ONuYlI57bmzz31E/OUriVX3BzPnEBw0d41h1wd1xE28X5/gerWFuhBrjeT9Ecy5DCjheuJnZqhFPBj/e8yne53MqJZg0YnYd8dtvSw9LzJkbnD+jJ2GTR5yrYSsyob9xFaqMkb5BKPPNF78tjOryFAUcNCviBFJArtC0PFeaA2N026PV5QuWBY5BWqAzWU+xfSGIjEmMYfN4RYuMbqVV9spCoOmQYMXSoZjoNuGdWXqudRbuwmyWacj57B8i8I54nREOF8dcTEAWcFCIaO4lQX+tLVfa2jw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,62 +113,57 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/bpf: duplicate harness in serial_test_oom_kfunc_neg()
+- [Low] sched/psi: unused str__psi__trace_system_name under W=3D1 in psi.h
 --
 
-commit 4efe5c8fa9501edb24e804de6187524dc373a747
-Author: Ben Gardon <bgardon@google.com>
+commit ccf7af309445d6294253ead38a2646c48459fef4
+Author: Roman Gushchin <roman.gushchin@linux.dev>
 
-selftests/bpf: Add negative and verifier tests for BPF OOM kfuncs
+sched/psi: add a tracepoint to psi_avgs_work()
 
-This commit adds BPF selftests covering verifier context restrictions and
-runtime checks for BPF OOM kfuncs.
+This commit adds a bare tracepoint to psi_avgs_work() so BPF programs can
+monitor pressure stall information updates.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_kfunc_neg.c =
-b/tools/testing/selftests/bpf/prog_tests/test_oom_kfunc_neg.c
+> diff --git a/include/trace/events/psi.h b/include/trace/events/psi.h
 > new file mode 100644
-> index 0000000000000..8cfe9e3e85bbc
+> index 0000000000000..838dc95c34012
 > --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/test_oom_kfunc_neg.c
-> @@ -0,0 +1,79 @@
-[ ... ]
-> +void serial_test_oom_kfunc_neg(void)
-> +{
-> +	struct test_oom_proactive_kill *skel =3D NULL;
-> +	struct proactive_kill_args args =3D {};
-> +	struct memory_holder worker;
-> +	int prog_fd, status =3D 0;
-> +	LIBBPF_OPTS(bpf_test_run_opts, topts,
-> +		.ctx_in =3D &args,
-> +		.ctx_size_in =3D sizeof(args),
-> +	);
+> +++ b/include/trace/events/psi.h
+> @@ -0,0 +1,19 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#undef TRACE_SYSTEM
+> +#define TRACE_SYSTEM psi
 > +
-> +	memory_holder_init(&worker);
+> +#if !defined(_TRACE_PSI_H) || defined(TRACE_HEADER_MULTI_READ)
+> +#define _TRACE_PSI_H
 > +
-> +	/* Verifier rejection checks for kfunc context restrictions */
-> +	RUN_TESTS(test_oom_fail_syscall);
-> +	RUN_TESTS(test_oom_fail_ops_oom);
-> +	RUN_TESTS(test_oom_fail_ops_proactive);
+> +#include <linux/tracepoint.h>
 > +
-> +	skel =3D test_oom_proactive_kill__open_and_load();
-> +	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-> +		return;
+> +struct psi_group;
+> +
+> +DECLARE_TRACE(psi_avgs_work,
+> +	TP_PROTO(struct psi_group *group),
+> +	TP_ARGS(group));
+> +
+> +#endif /* _TRACE_PSI_H */
+> +
+> +/* This part must be outside protection */
+> +#include <trace/define_trace.h>
 
 [Severity: Low]
-Could these test cases be folded into serial_test_oom_proactive_kill() in
-tools/testing/selftests/bpf/prog_tests/test_oom_proactive_kill.c and
-wrapped in test__start_subtest()?
+Does building with W=3D1 emit a -Wunused-const-variable warning (and fail u=
+nder
+CONFIG_WERROR=3Dy) for str__psi__trace_system_name[] when kernel/sched/psi.c
+defines CREATE_TRACE_POINTS?
 
-serial_test_oom_proactive_kill() already loads test_oom_proactive_kill and
-sets up the memory_holder and bpf_prog_test_run_opts() harness to test
-proactive_kill_prog.  Also, because RUN_TESTS() registers subtests while
-the runtime checks below run at the top level outside
-test__start_subtest(), running test_progs -t oom_kfunc_neg/<subtest> still
-executes the runtime checks and invokes the global OOM killer under
-oom_lock, and those runtime checks cannot be selected or skipped
-individually.
+When CONFIG_TRACEPOINTS=3Dy, include/trace/define_trace.h pulls in
+include/trace/trace_events.h and include/trace/stages/init.h, which defines
+static const char str__psi__trace_system_name[] via TRACE_MAKE_SYSTEM_STR()
+without __maybe_unused.  That string is only referenced by
+DECLARE_EVENT_CLASS(), TRACE_DEFINE_ENUM() and TRACE_DEFINE_SIZEOF(), so a
+header with only DECLARE_TRACE() leaves it unused.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202210415.5176=
-51-1-bgardon@google.com?part=3D14
+51-1-bgardon@google.com?part=3D6
 
