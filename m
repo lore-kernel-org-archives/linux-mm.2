@@ -1,106 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C6F1606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 06:20:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE60B606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 06:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oUNH6APE
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CQA0FiCz
 Received: by kanga.kvack.org (Postfix)
-	id 4CE736B05EE; Wed,  2 Dec 2026 01:20:41 -0500 (EST)
+	id 803C86B05BE; Wed,  2 Dec 2026 01:20:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 47F2E6B061F; Wed,  2 Dec 2026 01:20:41 -0500 (EST)
+	id 7B3D36B05D0; Wed,  2 Dec 2026 01:20:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 36F7D6B0623; Wed,  2 Dec 2026 01:20:41 -0500 (EST)
+	id 6C9CB6B05E6; Wed,  2 Dec 2026 01:20:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id C5D586B05EE
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:20:40 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 41E881201E1
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:20:40 +0000 (UTC)
-X-FDA: 85498044240.26.F6B1724
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 0BABB100006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:20:37 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=oUNH6APE;
-	spf=none (imf05.hostedemail.com: domain of BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org has no SPF policy when checking 198.137.202.133) smtp.mailfrom=BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 456476B05BE
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:20:53 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id BF2251601C0
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:20:51 +0000 (UTC)
+X-FDA: 85498044702.13.0D5F785
+Received: from mta0.migadu.com (out-100.mta0.migadu.com [91.218.175.100])
+	by imf19.hostedemail.com (Postfix) with ESMTP id C27711A000C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:20:49 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=CQA0FiCz;
+	spf=pass (imf19.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.100 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796192438;
-	b=B4axmevDWVb4YAetXsPyDSvn1537kYsZcODBAGF4b/6CrDzs9Hnr+9kW6mYAxCYYu6n20l
-	6vveZUsp4tU5cGRR4/u6bC+VWfopQhBMxrf9CV2f27IVjkqdDO6kVC+E3HqOExyCD78M6v
-	fop/ID79/2Sx3aEFGsd7RJhYkbN4u9s=
+	t=1796192450;
+	b=m33x82hr2a9WU82BC3nfEV3xmuOYhxonLXE69Wy5jqgE+pZM0igg4QEub3JHfSC3sfkrVb
+	yDbZI2oOkJm7VlS5U7KXtguFDqcy0vhtZuciDPvdH0GT4bGkUVcL6BKvJ6mouNr7jf28BS
+	RSy/3bn7qRg6DPdJxEhX4O9EuEoWw5I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796192438;
+	s=arc-20220608; t=1796192450;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=a8khpzKZO0QlxVt07svxPv9Ie5DsEUFFxvhoGPEtuWU=;
-	b=jWcrQt9aXnXcDqWAYiQMkhzZ0GIrItJ2u3QHmW1Eria8a744M/k3/qGA7FGALPrZFeYCKE
-	//BCMXkWTF6eapASWFb2AN+5x3G67iBlkB/R9owjHTD2lzFy/oZEXKy8UEk+zdXMymLPwa
-	55dQZ00edcDktECHo7BhtZiLoSg2U/s=
+	bh=trFPgAmmM/uIpucfJ1kOpOVO50o5QavEuxUcTPRqg9A=;
+	b=ED/OPfc0udrHRin08zIhLNPDz8q2sK0hJQr7X8LIoj22Jcuomn9CQtbvWKvdBjxrUPvQNz
+	gy2xBQ7WKPZ+/e8cmaf4dKNsSWHWEWL0CPh/vmvChfhp/4YwDZpmN84E/2YlbXE7hJJtx9
+	DuGRFwt7g6JZkZXuDhkRQeU/hUzFN3s=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=oUNH6APE;
-	spf=none (imf05.hostedemail.com: domain of BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org has no SPF policy when checking 198.137.202.133) smtp.mailfrom=BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=a8khpzKZO0QlxVt07svxPv9Ie5DsEUFFxvhoGPEtuWU=; b=oUNH6APE/+z3nPJ1HcFpfFPmhU
-	Dc6WxUKpdHY5cb59Rs/Ln6NOfvsrb5kxxPf6gENT+8qeDbrwbgtoQPD8QUfDsK+bDleqpjTHR15qK
-	wPfLvot4lxQFs7yLs7YpsTs0SPOHDWnX2AXrn5VicVn1rSpjii+qjfLOk2DdkBaGUkS2tgG3dHEOv
-	ep/W0MwLOs2kTm2uvLs9CHLH+A8nT9D6GGo8MRQLpECfDzMcqpEfYifGOZwTrDy7IxOw/+FqKWkim
-	+0asUEms6Nsha0kP0RPyFGAVSOI/2nNdZZZWKTr8cg2Htu7RT/z98uCW9y/pOFZVkCwyJpPqmkV/u
-	XgDY41+Q==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdhd-0000000ANZz-3Fy3;
-	Wed, 02 Dec 2026 06:20:30 +0000
-Date: Tue, 1 Dec 2026 22:20:29 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Peng Huang <penghuang@google.com>
-Cc: Christoph Hellwig <hch@infradead.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Waiman Long <longman@redhat.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	John Stultz <jstultz@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
-	linux-btrfs@vger.kernel.org
-Subject: Re: [RFC PATCH v2 2/6] btrfs: untrack i_rwsem before io_uring
- encoded read completion
-Message-ID: <aw-4reI2xkbqsV1x@infradead.org>
-References: <20261201062738.1047159-1-penghuang@google.com>
- <20261201062738.1047159-3-penghuang@google.com>
- <aw6IE7NugiMw2-ws@infradead.org>
- <20261201174124.3578350-1-penghuang@google.com>
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=CQA0FiCz;
+	spf=pass (imf19.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.100 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=9ryqAS0SVXV/0WNm+QkSva4IRAbngcrsXjDxiGkK384=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796192448; v=1; x=1796797248;
+ b=CQA0FiCzzlXskLzpEynNOgzWXBqcvO+bZ1KLKOOvHPokIY7kErKoWaPO2sv9B5wMKqotxZMz
+ Z1SdHKXlWGfauEx6XSrm0Xlt8SJVBH2kl8dgbMclObh4gSAH4kON9BSiT3y1Z/wC0EH1fXZWhkq
+ fv7KvEifuHXshyicPHCa0pOM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id 9ed8f2c8fab2ed20;
+	Wed, 02 Dec 2026 06:20:48 +0000
+X-Mizu-Trace-ID: 9ed8f2c8fab2ed20
+X-Migadu-Flow: FLOW_OUT
+From: Baoquan He <baoquan.he@linux.dev>
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org,
+	kasong@tencent.com,
+	baohua@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	Baoquan He <hebaoquan@kylinos.cn>
+Subject: [PATCH 4/4] mm/mglru: stop counting isolation races as PGSCAN_SKIP in scan_folios()
+Date: Wed,  2 Dec 2026 14:20:40 +0800
+Message-ID: <20261202062040.284330-1-baoquan.he@linux.dev>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261202061720.284064-1-baoquan.he@linux.dev>
+References: <20261202061720.284064-1-baoquan.he@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201174124.3578350-1-penghuang@google.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: C27711A000C
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 0BABB100006
-X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: wwyqfthtndkgpzqonziyog6ktfcyc1x9
-X-HE-Tag: 1796192437-882357
-X-HE-Meta: U2FsdGVkX1+7oSqMAWj2zzOwLKkCMwcaq+otnPhb2wslWyJihzvywU+OvfXcI8pFasziRFKFxjKuOamCP2qlN7ldw6k0sU6ot0BJE/nxO/bHL4vq38xWsTReT8SjFoSCwHt9egxczF4iiK42pDFLR3FqrcZtnL31cyORzXfFSMrMh4cum07BxZw6f0Af4oWxM1jgVgL4u3OWhJTi1Ks5uP136jjRdkcYGU4Na7ydsolYkMQgbiHvhvW+oIgtX3NLp+cIlfiMqccg0bfAuzigKqVc4eiaBKDMKyAAAbYQugULcBF0zkSgSsJ4deyxBizSML/xfLDarR4/bRnTgEBFldfhUemisv6K6P3wkJCyKnS+DYgemBWd5BdiA6QaPcYwLW0D/fTwwssS84Pku9+iFhge6654N1PVrTsckDFDsQCK39W1ip8x93VsvLthE4zU7GGyS+t0V0vB2iis22ZzvgUTaJYiVrnOdsJNNDH4RO7TTBUYWHsFBTH5z6cPUe9M8E3GCevQzKaxzP58KtSkqjUVJyAHHSSv2OtbEwNG8m2ynrYI7WOvEgX28Des4Nz3SH1k3BU4KrsatW4r0ME4fZVM91lgGruNFlrjJGFtMxP46xDXTSPDi3Ukd0nh4XwH4dJrtArVbaA3FtyxFLRnO4PhB/VcN6kXhxK5Cpy85W0m3eHcrLo7zfJgUAoFePrgvRUwGsGFpz0vexzNxD9RRGET5cT2bK1P7jy+glyQYgz/xoa/tRd7XRJFzBILgO9MR2K5Cz4Kq6g/9zE7qRsHrH/wNbXvE/BjKhR49CSaYhu3KFfHaPzohEvIQKn6GCen6tkuurA4NXNDDrYN4lTotBFcvdaM+sSwTbgvPq2txDIzFu4BFPhRkAi+RY/FfWH4uZZmwX/8+Wb743wDUSwzAQ4L/YQRqYXLt3uY649Ex8Shrf/+6+NgQmaXzwE4Ffa7ZDFmZkUUc8Uc3A+TZ4B
- 0laiC2Yy
- NOgAIy2Kg75VbA0+9DWnB8/MDAt/Z1CdBcVY/tcYYcZzlsysT2soNPGl+80w9JIYLCp/2U6idhY4Zt7hYaQLM+cEmLjX5YArAwBMjTMbEaOUHNUukuehav0hWVHE4fsTxOHF9QQVl9baJC6d+hQCuQwsmRHPExwzucOWYiIIC9yGPiIYWLWgtHiQ1huOry6FkASiT9afdBVZX+Z8/JGM2a205mDF/7tyylfb5jb+91LjVswEv4n90sZ5N2r7N4qubN88WmsRT/6Ti1zeQKEuUldvKLoVKfvsOBKhoZ3xJqqze1pVg1yD+14DqBcCdZvlT6I4WLEPBCZLXZW76TUw/5qf4cXP49sat7wA7bc+wMmf4I9RhJy5Bq/EiaBmSeEtxc9NupJaaaa1ECGpwuks30SqSP/FDvgWJdWJINUMf3eCy2LN7+JNd5q1S9Qey6y+Y0C7fzSfWZqCNEYYKaFJ40AzPGdU1P4abtBhZfqsBsKiUI7AD5p44ct7pgTSl5DCpqqLWUgFUO4CjmJpvJ5/73adVDtmRYXkCEHHV1UoCISLj5dvRoPhp4ME2SwuXZzHs5vynKLFZv1bYdvkUTRNVWPd+AXhrO9nWbz7gLWHt/T+io4jY46S4ESMerwHXGWfERHabmUEsA0is5a6adTa+s671jdWO8psZbXPKnWlrM3c3enVhg99YVQQ3ac1luKEh22KS6QMb0/TuKrVH1+e83n8u6gl5O67zfKD8+AClJU5oPFQJb0yst8fDZLVgAU06T9UYyCCzTZffDeMZqQRh0vnTV2kinMsRgt5a7JTGvoxPzoRxteG0AnQFlk7C6WWVPwFIdyfOXg51phk=
+X-Stat-Signature: wn9arumao8rg5sh6fb3x3u36urysaer3
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796192449-978166
+X-HE-Meta: U2FsdGVkX1/VCuMF/uACoXKKQjkt3jhylBFEtTe6xuKky+vPpP1+hZ88AL4dxEQEvHXMu0e9pm1pCo5mRKDgaRazdFBTz+Msq1UfnVdTItmMTs5QqgEpjneRk7fM7+Jlc7yJKtP3E5WTJoO97/k0hP6FhSDfOY1QNY5CLI64vsQnJkKo8l3hgyVaE3y2xCkCsEQ5B0qsPJwR2cjB+ccFpHRUtCSLG+VK6dRYKurSnM7sUyRIJGUKnEeIqwBM4N+760wLuDTdOLdaKEepNVGPMxyd11dPIOmFcPuoqip2XmntDpIvAKQXEELqqZI4irRpqe9JFbGQGUz5KRIBFJ16PDWCCg0QEpo8h5TkWsOnlb1eb5llop3ikK3Eb6yPNPY2c6G8ChbxSQlDubDt8q5wOBbFRUwPHmeD+IbRrwlDr6RDnDsqpl12tepioxRNUJwEhQlwJlE3doPAUj/hZEVNi7tj7faw1AK60Uf5QgqlkvGZQ0T+Ugma60omdv5J6H/Gu50ukSzhCARjqVzHYT9eRJix1vM1mC1HKDXU4+xhFRJvc4TGdqDgOjuHLA3fiaGVMXj7iPPeV1O3Oq5/HtvYoWAUcDTwKIliGw6CTQaz5WNu8svijYQKJRVuTPQBzD1tsM0BMvyar6OtaIaO+dTGl5QGKpZ3SYV5NgH0q25A5OJZzCa4JdwiSDof5y/MpX0Ied2Dlg7MwMmHrxUjoSj/MuMfS0f3DvDvKddmW1e+kcCsfIHjEFaZegCvXkkeA0kYZrTalwcF6r107VgTO3tyv5T4DPjVnzwDRZS8EliA0iuVGCJoXZQ6QmEz11WyJfS2PsZkGE0wlYw4c8w8V1RnfvM7IVNSECJHahwWFbCju8IwBIuzU4oNGHE/nZUgfpoj5z4/ikYgrcZBVeMDkGU1V25yuYWcA3Cpu2wE1y8Mz4sVGhyBOZtRFQfMq/gBy8u/F4V2k3iQZiV9wnYaKFn
+ xfoy6bE1
+ pNuqg2TRD3MO2vvumSAv0exy7e180cDpXSqwdGpu1B5yE2YEkdAeib8IzLzLwHjmvuTkmnfW09J2orfvNqkdroELdNKAZZZbrpj5C7cm+T/bp5MDGkeG5KcY9FusJH/RNpoXqM3cNuJqTaHZZ4x6NGMt2UqhUH7A4btROPplzVmdJs9ZWAMFcfkKCUj3m/HDOwl9qeRM1HVhyDk6T2Hq5VWkrxgubNioqvQ8MOQ7WZjyj+EoTcYHBqpU5FYdxVkpWzJxuJ66qgWxWlYnVQNang9slADkVQKaflfOrvG3BXD7gCsnCG6o8NZhyz+4XKrRgcFvB0EXVo08od9gf+WcxA2U7KGEzv6wW4mZLjM2e5TrJaxIUp+7nfkOjqhi+VEtYw8XamG8Wzl3KH84On7G+nGwSMAtVro+LjAECxYx4kTzAyK2uGCTtq44eqErFgHC+QoK9t7lvNH0pyCQtFMyoh72UScW6vcruKGipWiYCUmagNP0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,20 +101,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 09:41:24AM -0800, Peng Huang wrote:
-> Good point.  btrfs_uring_read_extent() and btrfs_uring_read_finished()
-> already call btrfs_lockdep_inode_release() / acquire() for this handoff,
-> so replacing both that and rwsem_boost_untrack() with a proper pair on
-> rw_semaphore makes much more sense.
-> 
-> One small thing: we'd want to disown before submitting the async read
-> (and re-own on error) since completion can unlock i_rwsem right away.
+From: Baoquan He <hebaoquan@kylinos.cn>
 
-Yes.
+scan_folios() counted pages it failed to isolate because of a race
+(folio_try_get() or folio_test_clear_lru() failed) and reported them as
+PGSCAN_SKIP and nr_skipped.
 
-> Do you or the locking folks have a preferred name, like
-> rwsem_disown_read() / rwsem_own_read()?
+PGSCAN_SKIP is for pages skipped because they sit in zones above the
+reclaim target.  MGLRU only iterates zones at or below that target, so it
+never has ineligible-zone pages at all; the only thing that fed
+PGSCAN_SKIP here was isolation races, which misrepresents the counter.
 
-I can live with the above.
+Rename skipped_zone to isolate_failed and drop the PGSCAN_SKIP
+accounting.  nr_skipped is passed as 0: the field is kept so the event
+still lines up with mm_vmscan_lru_isolate, and the races themselves are
+transient, the folios go back to the generation list and are retried.
+
+Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
+---
+ mm/vmscan.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 9211ffcdcea9..9894221cbb6d 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4867,7 +4867,6 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 	int sorted = 0;
+ 	int scanned = 0;
+ 	int isolated = 0;
+-	int skipped = 0;
+ 	int gen, max_gen;
+ 	unsigned long seq;
+ 	unsigned long remaining = nr_to_scan;
+@@ -4901,7 +4900,7 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 	/* Scan eligible zones in descending order. */
+ 	for (zone_idx = sc->reclaim_idx; zone_idx >= 0; zone_idx--) {
+ 		LIST_HEAD(moved);
+-		int skipped_zone = 0;
++		int isolate_failed = 0;
+ 		struct zone *zone = &pgdat->node_zones[zone_idx];
+ 		struct list_head *head = &lrugen->folios[gen][type][zone_idx];
+ 
+@@ -4925,18 +4924,15 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 				isolated += delta;
+ 			} else {
+ 				list_move(&folio->lru, &moved);
+-				skipped_zone += delta;
++				isolate_failed += delta;
+ 			}
+ 
+-			if (!--remaining || max(isolated, skipped_zone) >= MIN_LRU_BATCH)
++			if (!--remaining || max(isolated, isolate_failed) >= MIN_LRU_BATCH)
+ 				break;
+ 		}
+ 
+-		if (skipped_zone) {
++		if (isolate_failed)
+ 			list_splice(&moved, head);
+-			__count_zid_vm_events(PGSCAN_SKIP, zone_idx, skipped_zone);
+-			skipped += skipped_zone;
+-		}
+ 
+ 		if (!remaining || isolated >= MIN_LRU_BATCH)
+ 			break;
+@@ -4947,10 +4943,10 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 	mod_lruvec_state(lruvec, PGREFILL, sorted);
+ 	mod_lruvec_state(lruvec, PGSCAN_ANON + type, isolated);
+ 	trace_mm_vmscan_lru_isolate(sc, nr_to_scan,
+-				    scanned, skipped, isolated,
++				    scanned, 0, isolated,
+ 				    type ? LRU_INACTIVE_FILE : LRU_INACTIVE_ANON);
+ 	trace_mm_mglru_scan_folios(lruvec, sc, nr_to_scan, scanned, sorted,
+-				   skipped, isolated, type, tier);
++				   0, isolated, type, tier);
+ 
+ 	*isolatedp = isolated;
+ 	return scanned;
+-- 
+2.52.0
 
 
