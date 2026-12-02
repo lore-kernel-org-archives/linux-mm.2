@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A2D8606A323
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2342606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xe1zFS2J
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVNjh2WT
 Received: by kanga.kvack.org (Postfix)
-	id B36896B061C; Wed,  2 Dec 2026 04:12:58 -0500 (EST)
+	id E1CB76B0636; Wed,  2 Dec 2026 04:13:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B0DE16B0634; Wed,  2 Dec 2026 04:12:58 -0500 (EST)
+	id DF41A6B0637; Wed,  2 Dec 2026 04:13:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9FCD76B0635; Wed,  2 Dec 2026 04:12:58 -0500 (EST)
+	id D09A16B0638; Wed,  2 Dec 2026 04:13:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 1AEE06B0634
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:12:58 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B15EDA023E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:57 +0000 (UTC)
-X-FDA: 85498478394.11.E734B9C
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	by imf01.hostedemail.com (Postfix) with ESMTP id EAB8540008
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:55 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Xe1zFS2J;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id A49766B0636
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:13:07 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 315D6120234
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:13:04 +0000 (UTC)
+X-FDA: 85498478688.08.1F01E4B
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 517AC1C000B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:13:02 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=RVNjh2WT;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
+	spf=pass (imf20.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.215.170 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796202776;
-	b=TMUZCeRp5EH07iuo+DKEgTLtGjAMxcLksXsDT1xtS0v5nEoqAwPpA/ty9Xl3zVxmrvJ6s6
-	0uwo3+wPdeC1cjaPLfBlGaF5F1+wgQnHsZDxT4I+Yr5W8mAW2kL3gDLoI+XQOKaN2AGI7l
-	blYGC6B8pb6ZIStRjuv/QZSIZp2wXwE=
+	t=1796202782;
+	b=QTLA8YXnx+H0BgF7pVQ446LilhCMFO8rMxY5nL6PzRDlJD6QeS0XNY73CfAZbfPMs/DxGH
+	GgTVYueCx1z+whFIitbg/egrrrqyEyXPaPhCwBNU/NKQP2m1Vf+oHvaNI3TIJlTHQYvIE+
+	bwS3xmkzAFfYMTySbfilEdCEA2Wbge4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796202776;
+	s=arc-20220608; t=1796202782;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=Sv/1u0rLXnuGCp/mNtZ9uCXcYa3xj6fYgaFI1LF9jlY=;
-	b=t2WfnJ03b9JfH8SiQJE5m8DkWda7ksvqab96CVG7lkSXClke/E46OCEZPlSYFuaF53uxJm
-	BRWt6UuEwrmVacYCrNTCDOb8t/CO/gtxBBWtbsTTqupSZeZ8MPKRlvDjMqeNuBSbqlzjQO
-	Hc/n1bRbhaZpfk0RqCXhr4PIUtkFZWA=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=C16s4ej7Fh7kpzAsYWTPdagUyQ2ddZCLomyS2sGhoIY=;
+	b=LZJg6OiYPwqWX7HzJ6+7ALmRkX4Yp9H/EgjuJiOgIzSCq3B1n2rpHz2xdZnJKcBUEAhmR0
+	D3zkAliCWTqL5bFIlT38jVBpP/EPT4wGBAIWRivZ4LFfTOV14ULF3Y5yWHGxbfbyhgYsU0
+	Tz/WzQ96mxLEm4wbAk+f8WpWtWU5HQ4=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Xe1zFS2J;
+	imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=RVNjh2WT;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0464dd6b6so78292455ad.1
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:12:55 -0800 (PST)
+	spf=pass (imf20.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.215.170 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd69954c755so9249683a12.3
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:13:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796202775; x=1796807575; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sv/1u0rLXnuGCp/mNtZ9uCXcYa3xj6fYgaFI1LF9jlY=;
-        b=Xe1zFS2J4tQ50VhcLmF3IUn59Xpx+FSCjHXLBISJcl+HakCZhD/IJXDB0s1VlaCQx7
-         xg/4xpSRLD+m2fU2VaKkTjRc/3dr8bs0VvXMFQHsHiNznvSRcczFUqQM/8XdSdmoxYTg
-         yaY/9yv0t6HWbioKKHl+Jl35nt2GGTR0l4Phhxgx1jNAdnn2tLwjfs7HCq4EKyVzTgKp
-         3tTKADrdmHJHDbWp9ze2bwbgVTHXcdhQsJfEuiGxeejkNQfGAr6mGJD8YXK1nGVi4S1I
-         3blq/jFXh0FBsLSTkm5fIbVB2On9JaPIHqHJh8O/C2ajQ4i4mJ125X2HoYE0Hr7w1Xr9
-         BFgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202775; x=1796807575;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796202781; x=1796807581; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Sv/1u0rLXnuGCp/mNtZ9uCXcYa3xj6fYgaFI1LF9jlY=;
-        b=LDprqbTddmgbGDJIe17JWb0fb+4Nv72OVJf0/yGdO9Y1AL2x6WuxCOmUqCqtxh/0hK
-         6bej7tBTqhboKSPcve2mG6FhqUn3oPCQnFX/ApxU5C1+fmqPH5VpXx+1M5uYYWE600pc
-         NvZl80X6e2fISJNbk1dpKuWk+as34y/o4XCUv7HLllGzYYKxswWfb6o7SJwdVcFS2wj4
-         EG1/DxhEiHPhpaIcPXcM6qEI1cs+jaLb9bkNMXvr/9ZTsHJIPW6KIsw//uyS+ADks8Cl
-         Yy2Bg1betQNe/Ln5M1A1QlE65SXzX/YVapRvBLk5msKaMj2sFknmgD/44FsoM6Fx5bBj
-         +DHw==
-X-Forwarded-Encrypted: i=1; AL+hErHkTYLav0DEjiuEO+o2H9MER31DLqbxovxjfbnjP1fph3l1t6Uz12kJaLFoS/iMSe3paFhM9R5/jg==@kvack.org
-X-Gm-Message-State: APuU4Z8hOZCZMhKBN837oTVCzUMmkWr7u3mwgXYSkiKzdA1zCRw8+0RR
-	E8yk4dNAF2qMIbyD6c4+dHB5No7t2snmX1agAaaJ0tQP71YwIDVzlwc3
-X-Gm-Gg: AZFdTZfgQ4TFhkCnSQtBKV7DAZL+S44jok0TB9L4G8KQE1HicF06O89oyugHP8tOPg8
-	g5IwQrsgSFly4eOln5ocImBDfKody64pUlgqMmydoLH/cSuFigPKZjVLanwvfkvqpEMq2flMelg
-	INqfXk6lAguIGJtAC9Uo0+7Bd7u4em0zSCKZcSRZa5UzzQOVXeNdoKuJ74mkRX7KCu6ORTpPcLJ
-	AKWNQ9uXeaFirOwsRJeu26XFF+zQ5W0oRyHiNBqr2WuZdshjjGQV8UQCAXNZjGSxAzAX117+SNi
-	++XRMiLkMwUsOTf6zJ+/BetPYxR0ku0OhwV/IBEA/At7bf6dEXgxydktONgYaYddFCNms5iVY7G
-	8kn3I8cIBiUO21beE2aI7Eh67v4rausV8vzIBWOREizqk7lTPTG/IfGozjm8rqntMGAcSMbaaSp
-	pC1vEHhwARvw7iJ/SSLB49Gnt94TO2odCJ/ctXptt9+cMq1LS4/mDeG3dr/pVia2FNydRaRWkFM
-	TeehMfPnM/dVJ+poVEpFqJ4C0E46F/2CaSt1NtQd1OHZ3Kp4oWijhR+sQjjfDl0bnMNWbs2Vj9W
-	H8IV1rFGC8JmhaM1BYnKH/o45oVqm/iGxoEikyB4n3b1LMI0KbKeenXl/jhw0uifrZwYgaP4OC2
-	7sENl
-X-Received: by 2002:a17:90b:1641:b0:3b4:fcba:8c57 with SMTP id 98e67ed59e1d1-3b4fcba964fmr23185935a91.20.1796202774703;
-        Wed, 02 Dec 2026 01:12:54 -0800 (PST)
+        bh=C16s4ej7Fh7kpzAsYWTPdagUyQ2ddZCLomyS2sGhoIY=;
+        b=RVNjh2WTN+UgstLrNkjqlwodswy6/u0DONkJI30DbsMKjuB4X+bxrE2aMQAB37hvBE
+         U3U5yf2OYLEq9uTcVesHD2igZdtjIOPRLE1iODlLU87oxqtTApwQFMkBNiJipIGSZX22
+         Ceswg8xsVtwr+jXAH4HwYfkVj0e/70tgymR9ZW8TkKWTPibPQDeS2pd3eoic7p9oIW0p
+         WZeSufXFH1dNBupl6W1tulQI+CEPhzaiHBMqWK0Yka1y3lAZHTQ4maITQPlnn6tWmVJi
+         ZjmiEKtL0oMNseAU2Zh8tGtKL8MThozj6+G5Lm/rA5alYgf0Ahm7QzMswaqz01NMrjKk
+         /0YA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202781; x=1796807581;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C16s4ej7Fh7kpzAsYWTPdagUyQ2ddZCLomyS2sGhoIY=;
+        b=uQORka7ojdPEDNVY93ategbVOQJHPPG0UUyKQK73qHOs2n+AgbuIlHg7pHaO3eqmTm
+         UjLKeWtbo2Hd+igVwW7k4BnDyiFE9ujN1Ygv/r6vif7snerLAvAnj28glbjiAH1OtFPt
+         CWbLCLEClPnvXo/ZwnGP6X/R8ghdJSMhr6AyT3CoNceCyc/rwp5mBmeV94GD+dgw7Lb4
+         8k5HMZYoXToLstAc1HvSUTav1KB17euUKP4KdjgwSYQ+Cos6CdcRLsxb4MSHAWALeqFb
+         o+sZ28IbsPDwx+dYcNbwyJB9uQ5hhJ0xzgog0D0pj75chwKvdY5rTcm82yQ/DG/sUVPB
+         fjcw==
+X-Forwarded-Encrypted: i=1; AL+hErH6e4kypmMI+MYkwnnj+GqSWSBDLL4qcanynAXbWBFUjVisr+F2wvE3VGBT0N8qxpsHcWus73KjeQ==@kvack.org
+X-Gm-Message-State: APuU4Z+kRKL01JyDeBOFo+TcKDcHJ1FS9D7i2MWp+JWQcVaYAX9jTyxA
+	ntrSEjDdgsB0CqSFIBHo3AXZLotYlElwLC6DUWzW5893DfRWR7gNMa2J
+X-Gm-Gg: AZFdTZeAVF1vXoOi2RK5ubdPdNe+j0y710Rm72qN87bTYr0y1yWXeesXDmTBI2qLLTY
+	ovuFZY+FLHYgh9bLlLGXtL9eApjZPUtVJwxQNEYVquXCdDeDy1JiA6DTA3H9faG0Bd1sZNPyOIB
+	EWHTslp0wN9GTcaQNzF2Akn/M2KMI78KOlbXLN9RQZYhQfJOcnJNwZkyMM1eMW+uPgpFvWNzmn6
+	BWTkYnjm5ZXSFOkHdloB6d3eNCPxMLxwS2ZhkHI0Awt1CGS5wRYnwc1PgBy4kqYnj0cWRekLKc/
+	j0kUaOQgh2JU45sr+KXYAashDDSVE4qBq1w8MHqDRoSAzcDhChXAoUltkE6o3SG4rloA6Ltozmr
+	nkIDGw4nsmLgoY6UwdVYqwAQgDG83S4DjGGhE1IONVj86gSugvMIrLCrNDfktF/hmp2MKSmO6zU
+	NTlkBeNIo0DQUPbYfVRZfm+jrKarVhJM57pL56Mxcpqka3m9wg+mn7xQunqHJjrr1HqX7FtHMA8
+	l6feiy//NRmnt719FaDgrC+jirq11/PwXxT4jRFGzPPD+0tH3489p/LYDtikXG3+0v3o2dj2W/Z
+	RURFYLNmX9qoECSGSH9KO1aj4OrfgzTnSIuqQFas7FfhK7HrttOliG0MAw==
+X-Received: by 2002:a17:90a:d444:b0:3b4:15e3:3a53 with SMTP id 98e67ed59e1d1-3b41cb53acbmr40857818a91.66.1796202781144;
+        Wed, 02 Dec 2026 01:13:01 -0800 (PST)
 Received: from mi-OptiPlex-7060.mioffice.cn ([43.224.245.234])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm65347467a91.16.2026.12.02.01.12.48
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm65347467a91.16.2026.12.02.01.12.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:12:54 -0800 (PST)
+        Wed, 02 Dec 2026 01:13:00 -0800 (PST)
 From: Wen Jiang <jiangwenxiaomi@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Uladzislau Rezki <urezki@gmail.com>,
@@ -110,26 +110,28 @@ Cc: Barry Song <baohua@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wen Jiang <jiangwen6@xiaomi.com>
-Subject: [RFC PATCH 0/4] mm/vmalloc: Reduce memory usage and speed up huge vmalloc
-Date: Wed,  2 Dec 2026 17:12:08 +0800
-Message-Id: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
+Subject: [RFC PATCH 1/4] mm/vmalloc: extract vmalloc_area_map_range()
+Date: Wed,  2 Dec 2026 17:12:09 +0800
+Message-Id: <20261202091212.363755-2-jiangwenxiaomi@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
+References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 4nn5oc8eyxi179xbjucm5oucn8jm4z9e
-X-Rspamd-Queue-Id: EAB8540008
+X-Stat-Signature: ydd663m4i9k1yx9mbejgibfhz3hwmtpj
+X-Rspamd-Queue-Id: 517AC1C000B
 X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-HE-Tag: 1796202775-294334
-X-HE-Meta: U2FsdGVkX1+0XX7e9UaRRsJRxKaVPVNd907lvMclUUWkOaeFXzhX6uwXRU71wjpj4BUirdQhsjVwopefINatji4x0/LhelK7GNAezuvE5RhyMvQG/aWwqbw+vryY1a7z0zCJYMMIZ7lS75dHJ8JF3yuvcZSOdcmnf1jtKNa4/zpZu6BLoe8TQRAAOBWEqeY0ZP2T36JeDIa8c1wkNJ4gcmhebRz5x+oXJfCSxfH9go0bST40qHcaXYT34nSaBWLqpkHZJ1t8kwbF+MUDzli5tzHFIj9cTrFYZhYssufoqkCsZnPArgijMmK2HvbntAjR3YpUfUQjB/OTz0n/nVbNyZInKSWv2dOVCsFRt1OnzWtGPZomHgBeOLfDgJmdUJeHL7zUPh/7gQ/N+vW0F+vm2knby1PhmSy/nwjIk3yjUiD2TqahPn9eqtI08F2QTiP9fJdkKIE+5tJH2zrAsPQcq2Gjna3JF0ItkQxo02CHP4hZpb7d7wrupgj8JrlUsbTLHQD+6jq1xig5hub5rYJy1X6MgKF0j/v0U/DPeIZzcSv1vQdIIzraPh9LOET8Znmi6/eH1hoJmfCuyvMbp1j9N2lcAbXBmfF7H+cb4kKuEZaCR1dCJRW1FSi5QrbsuquTzZVvNEk5+PN9wjOK3TrKTC3cNc3IEGIbTtR0E40iuIBeWL/PZliGgbLk96Kc8VphY8D87eXqHz/tuWAveHjrIsb9Yke6+gDnkoZzhlS6cN41Em4xhNaONHVR1YNpDCjNI5IKaWd9GxP4N7Wq8EGgabwt7PY5RvR43S94X/A8Lx04VUwxLwAjv/42A4OQPI47pMUOWplTzotoFflS9OLtH/bbQPeqYtxuaYgja1GzZ8+uslSz6Q1E77aRFCZVG0e74f7lTPT161LVVaSHzF7W0WoS8xC90TXwxT1nDASvsUzLTlOCh7ATvpEbh5R8lbWZUgDiQCQH4KWvYQnLxF2
- i+4wJCaz
- 8M2A3rhpucz3GXBo8YANTYHVSwqwwPe/skZuK4XEkvGrEPWn1uqZ+iCc29R5CW3jG9h9neobkrY0rdONtmz+omiE8y37KxEAV61nP9bf255SxsxYBIHA9fF2viq7wlH1dDdv2P+qVMlAaDU+BEfaEjDChBSkPuRHSaDBIWm9rcdcwmwGEem1pdQB+hSPVa/Tq+zSwCZexdvcmWdaGKl1mSq0M6bZm46rkygqjiChdg+OBBXJT/Spqmxx2z8q9vdbwMeJosg3tmvQlYkA2tItnBUdaOiTwGnXRcnk6Pci4uU2dmYqFm84FUBl/DOM3CGzuFH4gcHTOD4mPCxXFygi9+v+Qf1nejWGHiqCNJg5O9TtlwZY556ZY2BMJ2KudMO9hpAsVORkUFUAV1Yo8jIceW/2K6zdLq5gGc8bWHbZikVHSJXKC+Q0ipIlnA7ZDWSgeJtvr6Y/fuDJ5V1lhEGLXbeO0A1Fb1X1f0Mffi8wqsmstQznwqVOcz80yQtHfwosekytdVAIf+OsX35cJixhwW9Aq6/YmGR9WI42Qq74VLu/q90iu4lr3ijFqmM4aNdviE2KvUYVPOaD6mYRbWsXreEaj6tvrcWfa1pT5LtB/1qhqB9Fa9Ow13uTUCrnlQfKX050IlHfk+GUsj4q24i4+t+svuVKDhPRzdk+dsrWFab9stKSWhc7SZ8TExQV/Xg8m4+e8XDUemcpEyIxeu/KCIXvWDpmdObPBjieoTUUcU2/COGgOhhF4XU5k6FfWFPS74jSN
+X-HE-Tag: 1796202782-291296
+X-HE-Meta: U2FsdGVkX1/RrMafH4lnAnBUQwW42ey9uxa36se5C7oswYucNJq+UcxbliFVkwLU6IIbvWAOgG0dFDPSYsVHyX9oI33gnIm2MUS1QMzgJLW6YDTujlZmIvacZQYhuabXRhCJv75WkHjvWUop6WcO+/LlIwTwf8oLPsDrV9S0oezhWsifj+BzFlewnmr6uHBO6D8Q6ytxD4lIxFITntZ2Wj55WGx+JA6UMWPGEqAd3FcM65Hdx+AFeCcqB4ycOQGNaAtX4HXKpeKy0WCX/PHaZYcJHaDuysbcy+fQAfaPZln2Qlr7lRCL0Rzs5WAv4fsNLLRSna2g7VIQ/vJRvubx1Isqh7tRWel33WCgff6THx7+knhn1qMcqkc2kSScQR2XYAsEqNMDzY1H97gugH48oCe7TwzK+812SRQfD2n+dSitEdbbtALRbcC+Ov/LiQ5ZIBL1MXBfT1DfHPJHadB57BKWvmUkC0/mYhpqX30EtmtuwudiAIDTcI4VuR2IIWGr5Dm/cYnQHt05G16AtX2gFwJci/Y4vJoaLZCOWrc5eQKLrscLcAYDxfVgbNEo479Hl1pFSZJaOEFSzCestndT8qqEUY0rFMoxAmni7/pb56IN2Ni2whFelrgAEEU6DCSM7P3zH847+GE3A547oA5bMSZuDU0HzuqUuiCrMc6+Q3rEqgiwcntMlSMl9N0AQDcgWnfOne3Iookb5gZckNJU3nJob2vwE8zRJ46EgjGAaRwOrRmzv6Bg60Yp9g+v0zjejLdbP30IQdUye2+Dc0KRCB5JZyt56G2Q74LY5RDfsx7YPZc/7TZj+P0vzrwUoI3ZBlypj4j1hTzSWVTzgyGl86V8RTtaXEMxS9ihkGphM63374PtBtHuschZzOQGLktUzk4StfnWJ1h7+SvMxMWUp85p4FSzqQYXqAMGHkz7nfjFmhlXjNu6+OldgR8soYJ34ZgU32hx3szDdkQdT1x
+ nZiIZooy
+ AIb7gro8KFX3nQHK+WUYnI1nmAHlEX2CSoGQ6dOO5C+8flDwbdpekisXq6PfVtTb4JfVQ213L1h5FFLzQKmnPKiX4biP1dYHw7er+w67D90j3yQPdxAAZvfS5MAL47mDNVgVfjFVy/PHmcaHc8SmIpBqJge6DlAJ1bkr1nZMBPfVnmGK3teZPKFz/mhGvHNDMVUu3c71HvPSDl1nzMHWZ7vQRcLgpjA568++/OlnNIrEl5xF0CRIr6BR/SFzlazTrIOaEjDW/3lMIgb177mTeyhZcE/XEmITtOfttTFsbacL0cY6wbFSWyUtgV0PjS5Le3pvtawv2KKnn0wT+RkFh8qolfvjx40TXEQ7qUIb+rcjBtjyRhfsypiGJs6YFn/MNIU43j8gFkF+sG5QUJSS5X05jZNYiepGWuD5fG9NZTFjcuq2zP/9J/OeH/iChZQzpMXz5US8HswntHBUQunGT79pXIaWcMnFWkwRwYEnwrKepI5P9f95StjV14Tfw/YOCcQsUUWc+m4uuFIOz2F7pWs7MPUSKdJWbRdKJvnX0WIUoQcOmlLF4t+3Jt+9UbKrYJ0yFUsi1I3viyQHdYul7GjvFzaODEo/eCy9nipRlUZRimqWJlX7F16HOoy1h+jzbfFdiKiu9xIIpO28WFaXn7nc7tb2FfweQjF3OoH4LTtbNXeMZzo71tUdyuatJpyMWVhoM8ZiQaSTJ22z18Cje15dANUPGkCdVqMSB9r6vin9PRaE7xDNt7GbnDDSuA8t1QgeghwKg+CHRiER6DTe1ABeJ2A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,161 +142,125 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Wen Jiang <jiangwen6@xiaomi.com>
 
-Huge vmalloc (VM_ALLOW_HUGE_VMAP, used by kvmalloc() and vmalloc_huge())
-has two problems:
+Move the mapping of a vmalloc area's pages, including the gfp scope,
+the __GFP_NOFAIL retry loop and the failure warning, out of
+__vmalloc_area_node() into vmalloc_area_map_range(). It maps the pages
+[start, end) of the area, where start and end are indices into the page
+array, with the given shift.
 
-1. The size is rounded up to the mapping size. On arm64 a 2.1MB
-   kvmalloc() backs 4MB, and an 8.1MB one backs 10MB. Besides the wasted
-   memory, every extra page has to be zeroed on allocation (with
-   init_on_alloc or __GFP_ZERO) and freed again by vfree(), so
-   allocation and vfree() are also slower.
+The warning for a failed mapping reports the size of the mapped range
+instead of area->nr_pages. Both are the same at the only call site,
+which maps the whole area.
 
-2. If a huge page allocation fails halfway, e.g. the first 2MB block
-   succeeds but the second does not, everything obtained so far is
-   freed and the whole area is allocated again with base pages. The
-   time spent on the first block is wasted, and smaller block sizes
-   such as arm64 CONT_PTE are never tried.
+__vmalloc_area_node() still maps the whole area in one go. A follow-up
+change will map an area in several runs with different shifts.
 
-This series allocates and maps an area level by level, e.g.
-PMD -> CONT_PTE -> PAGE on arm64, keeping what was already obtained,
-and stops rounding the size up, so an area can mix block sizes:
+No functional change.
 
-  2.1MB area on arm64 (not to scale):
+Suggested-by: Barry Song <baohua@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
+---
+ mm/vmalloc.c | 64 +++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 38 insertions(+), 26 deletions(-)
 
-  baseline, 2MB blocks available: 4MB used, 2 TLB entries
-  +--------------------------+--------------------------+
-  |         2MB PMD          |  2MB PMD, 1.9MB unused   |
-  +--------------------------+--------------------------+
-
-  baseline, 2MB blocks not available: 537 TLB entries
-  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-  | | | | | | | | | | | | | | | | | | | | | | | | | | |
-  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-                    537 x 4KB PTE
-
-  this series: 2.1MB used, 11 TLB entries
-  +--------------------------+------+-+-+-+-+-+-+-+-+-+
-  |         2MB PMD          | 64KB | | | | | | | | | |
-  +--------------------------+------+-+-+-+-+-+-+-+-+-+
-                              CONT_PTE  9 x 4KB PTE
-
-Patch 1 extracts the mapping into vmalloc_area_map_range(), so that
-an area can be mapped in several runs.
-
-Patch 2 adds an internal VM_HAS_HUGE_VMAP flag. A mixed area has a
-page_order of 0, so vrealloc() and is_vm_area_hugepages() use the flag
-to tell whether the area has any block mappings.
-
-Patch 3 falls back level by level. Each level takes as many whole
-blocks as fit the remainder, and since the level only goes down, every
-run stays aligned for its shift. It builds on the vmalloc batched
-mapping series [1].
-
-Patch 4 stops rounding the size up, except for VM_REQUIRE_HUGE_VMAP.
-
-Results
-=======
-
-On RK3588 (Cortex-A76), pinned to one core with the performance
-governor. vmalloc_huge() and vfree() are timed separately; each number
-is the median of 2000 calls.
-
-* Memory: a 2.1MB area uses 2.1MB instead of 4MB.
-* vmalloc_huge() + vfree() is up to 1.9x faster, in proportion to the
-  pages no longer allocated.
-* With simulated fragmentation, where the second 2MB block cannot be
-  obtained, vmalloc_huge() + vfree() is 1.4x-1.7x faster and the area
-  keeps its PMD and CONT_PTE mappings.
-
-1. Rounding up the size
-
-Memory backing the area, with the mapping in 4K pages:
-
-  size    baseline            this series
-  2.1MB   4MB   (PMD 1024)    2.1MB  (PMD 512 + CONT 16 + PTE 9)
-  3MB     4MB   (PMD 1024)    3MB    (PMD 512 + CONT 256)
-  8.1MB   10MB  (PMD 2560)    8.1MB  (PMD 2048 + CONT 16 + PTE 9)
-
-Time per call in us with init_on_alloc=1, lower is better. total is
-vmalloc_huge() plus vfree(), from the same run:
-
-                  baseline              this series
-  size      alloc  vfree  total    alloc  vfree  total   speedup
-  2.1MB       143     43    186       76     23     99     1.88x
-  3MB         145     43    188      110     34    144     1.31x
-  8.1MB       376    107    483      304     88    392     1.23x
-  4MB         146     43    189      146     43    189     1.00x
-  8MB         295     86    381      297     86    383     0.99x
-
-4MB and 8MB are mapped the same way on both kernels and take the same
-time, so splitting an area into several runs adds no measurable cost.
-
-Time of vmalloc_huge() alone in us. zeroing is init_on_alloc=1 minus
-init_on_alloc=0:
-
-              init_on_alloc=1    init_on_alloc=0        zeroing
-  size      baseline  series   baseline  series   baseline  series
-  2.1MB        143      76        3.8      3.2       139       73
-  3MB          145     110        3.8      3.8       141      106
-  8.1MB        376     304        9.0      8.2       367      296
-  4MB          146     146        3.8      3.8       142      142
-  8MB          295     297        7.3      7.3       288      290
-
-Without zeroing, vmalloc_huge() takes 3-9us on both kernels. Zeroing
-costs about 0.14us per 4K page on both, so the alloc gain comes from
-zeroing fewer pages. vfree() does not zero; it costs about 0.042us per
-4K page on both kernels, so its gain also comes from freeing fewer
-pages.
-
-2. Only the first 2MB block succeeds
-
-A test hook lets each vmalloc_huge() call get only one 2MB block: the
-first order-9 allocation succeeds, and every later order-9 or larger
-allocation fails without calling the page allocator. The baseline
-gets the first 2MB block, frees it and allocates the whole area again
-with base pages. This series keeps the block and continues with
-CONT_PTE.
-
-Mapping of the area, in 4K pages:
-
-  size   baseline     this series
-  4MB    PTE 1024     PMD 512 + CONT 512
-  8MB    PTE 2048     PMD 512 + CONT 1536
-
-Time per call in us with init_on_alloc=1, lower is better:
-
-                  baseline              this series
-  size      alloc  vfree  total    alloc  vfree  total   speedup
-  4MB         279     52    331      150     48    198     1.67x
-  8MB         468    102    570      309     97    406     1.40x
-
-Without the hook, the same sizes take 189us and 381us in total (table
-above). The baseline fallback costs another 142us and 189us: the first
-block is allocated, zeroed and thrown away, and the whole area is
-allocated again from base pages. This series stays close to the
-no-failure time.
-
-Testing on other machines and with real workloads would be very
-welcome.
-
-lib/test_vmalloc.ko passes, and a vrealloc() shrink test shows that
-only areas without block mappings free their tail pages.
-
-This series is based on mm-new.
-
-[1] https://lore.kernel.org/all/20261107134953.748622-1-jiangwenxiaomi@gmail.com/
-
-Wen Jiang (4):
-  mm/vmalloc: extract vmalloc_area_map_range()
-  mm/vmalloc: add VM_HAS_HUGE_VMAP
-  mm/vmalloc: try smaller block sizes before base pages
-  mm/vmalloc: page align huge vmalloc sizes
-
- include/linux/vmalloc.h            |   7 +-
- kernel/liveupdate/kexec_handover.c |   3 +-
- mm/vmalloc.c                       | 124 ++++++++++++++++++-----------
- 3 files changed, 85 insertions(+), 49 deletions(-)
-
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index aeb1cd4a53850..eb28dbd29c2e1 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -4005,6 +4005,42 @@ vm_area_alloc_pages(gfp_t gfp, int nid,
+ 	return nr_allocated;
+ }
+ 
++static int vmalloc_area_map_range(struct vm_struct *area,
++		unsigned long start, unsigned long end, unsigned int shift,
++		pgprot_t prot, gfp_t gfp)
++{
++	const gfp_t nested_gfp = (gfp & GFP_RECLAIM_MASK) | __GFP_ZERO;
++	unsigned long addr = (unsigned long)area->addr;
++	bool nofail = gfp & __GFP_NOFAIL;
++	unsigned int flags;
++	int ret;
++
++	/* __GFP_NOFAIL and "noblock" flags are mutually exclusive. */
++	if (!gfpflags_allow_blocking(gfp))
++		nofail = false;
++
++	/*
++	 * page tables allocations ignore external gfp mask, enforce it
++	 * by the scope API
++	 */
++	flags = memalloc_apply_gfp_scope(gfp);
++	do {
++		ret = __vmap_pages_range(addr + (start << PAGE_SHIFT),
++				addr + (end << PAGE_SHIFT), prot,
++				area->pages + start, shift, nested_gfp);
++		if (nofail && (ret < 0))
++			schedule_timeout_uninterruptible(1);
++	} while (nofail && (ret < 0));
++	memalloc_restore_scope(flags);
++
++	if (ret < 0)
++		warn_alloc(gfp, NULL,
++			"vmalloc error: size %lu, failed to map pages",
++			(end - start) << PAGE_SHIFT);
++
++	return ret;
++}
++
+ static LLIST_HEAD(pending_vm_area_cleanup);
+ static void cleanup_vm_area_work(struct work_struct *work)
+ {
+@@ -4078,21 +4114,13 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+ 				 int node)
+ {
+ 	const gfp_t nested_gfp = (gfp_mask & GFP_RECLAIM_MASK) | __GFP_ZERO;
+-	bool nofail = gfp_mask & __GFP_NOFAIL;
+-	unsigned long addr = (unsigned long)area->addr;
+ 	unsigned long size = get_vm_area_size(area);
+ 	unsigned long array_size;
+ 	unsigned long nr_small_pages = size >> PAGE_SHIFT;
+ 	unsigned int page_order = page_shift - PAGE_SHIFT;
+-	unsigned int flags;
+-	int ret;
+ 
+ 	array_size = nr_small_pages * sizeof(struct page *);
+ 
+-	/* __GFP_NOFAIL and "noblock" flags are mutually exclusive. */
+-	if (!gfpflags_allow_blocking(gfp_mask))
+-		nofail = false;
+-
+ 	if (!(gfp_mask & (GFP_DMA | GFP_DMA32)))
+ 		gfp_mask |= __GFP_HIGHMEM;
+ 
+@@ -4145,25 +4173,9 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+ 		goto fail;
+ 	}
+ 
+-	/*
+-	 * page tables allocations ignore external gfp mask, enforce it
+-	 * by the scope API
+-	 */
+-	flags = memalloc_apply_gfp_scope(gfp_mask);
+-	do {
+-		ret = __vmap_pages_range(addr, addr + size, prot, area->pages,
+-				page_shift, nested_gfp);
+-		if (nofail && (ret < 0))
+-			schedule_timeout_uninterruptible(1);
+-	} while (nofail && (ret < 0));
+-	memalloc_restore_scope(flags);
+-
+-	if (ret < 0) {
+-		warn_alloc(gfp_mask, NULL,
+-			"vmalloc error: size %lu, failed to map pages",
+-			area->nr_pages * PAGE_SIZE);
++	if (vmalloc_area_map_range(area, 0, nr_small_pages, page_shift, prot,
++				   gfp_mask))
+ 		goto fail;
+-	}
+ 
+ 	set_vm_area_page_order(area, page_order);
+ 	return area->addr;
 -- 
 2.34.1
 
