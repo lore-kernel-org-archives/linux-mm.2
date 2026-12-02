@@ -1,91 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 321E7606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:20:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C5B4606A33F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaXEHqXJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcwOiD/u
 Received: by kanga.kvack.org (Postfix)
-	id EF5B26B05B2; Wed,  2 Dec 2026 02:20:30 -0500 (EST)
+	id 5DA076B05F3; Wed,  2 Dec 2026 02:26:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E7D9B6B062D; Wed,  2 Dec 2026 02:20:30 -0500 (EST)
+	id 564E96B05FA; Wed,  2 Dec 2026 02:26:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D94816B062E; Wed,  2 Dec 2026 02:20:30 -0500 (EST)
+	id 452E26B061B; Wed,  2 Dec 2026 02:26:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 77F386B05B2
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:20:30 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 203D4A7773
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:20:30 +0000 (UTC)
-X-FDA: 85498195020.29.63F034E
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 235AD6B05F3
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:26:52 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9CA351201EE
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:26:51 +0000 (UTC)
+X-FDA: 85498211022.28.DF8FC5A
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 7845520002
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:20:28 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HaXEHqXJ;
-	spf=pass (imf13.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id E629540006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:26:49 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="OcwOiD/u";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796196028;
-	b=0KEcxEFJrVapY/YfD75iuHqk6F3ikfIDt+pC2LfeBS/Qmh3QSlO2uD3GE0K6QdHOTlCyDg
-	Rf3hL6HFFdABCNsdKB00f9k57obPrTETWspijQlhjmiQIpBiXl1KGyluiSzjSkbAW0s8wZ
-	407JD5hHclk6PYQLTl9tgB8nu8VrZ9U=
+	t=1796196410;
+	b=00JBFdaHVLwPUPm93+b+DlIXFIKNUdyj0IDr3ZcrD5Y8tnBDcZ47NQBuVoy4Sc4qV7mWxR
+	EIkMGjVsJCtO2kSWok2j8pH3q/NqWs7ZW2MTHD1lF+e3BhKtoQ2yOjiefJojSC3qqyZ/wx
+	3Jm4q1WLDo6u0IjJXwArStOZaZfRYM0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796196028;
+	s=arc-20220608; t=1796196410;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qKgnjfpYbL9QdXwfuT21mcr5ZH+v65JW2wFw8mUvg54=;
-	b=7fEn2g1V915bDasmOnfI2wiMFLUXQwtUwgL7rso7YZkal73nTS0e8Hz+u9xkpdGZH04bTP
-	EU7zumc/JQS22MmsxFW1f1pVCFBaopjNIXKA1wbpV1BtjPbtbOWi3szMce4peX9PWlCruY
-	SQ8w/OhxS5GsfB8+FgjdCZzqtCMrNpw=
+	bh=giQ2/CIzZrWkAXSnq7RtoKJUh24ugGTMdfD/pmXnEBQ=;
+	b=GAeiy1ycbYM7yI7MsxvgqlKysxRzIs/CAsgmg7oFsNCVz4GGoDVX4vx4ntSz5Dg4A4LmFH
+	9YPBeFpoyc96olUGS0RMZs3wiGa/GpliC8lbSeasmMBMqVumhPpggtZAkli9qynSEofiRi
+	x+x5pHmpyg//sjV9mYQ2uzwPkKoUEmY=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HaXEHqXJ;
-	spf=pass (imf13.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="OcwOiD/u";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 78D7D43BD6;
-	Wed,  2 Dec 2026 07:20:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15D9B1F000C1;
-	Wed,  2 Dec 2026 07:20:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 237B940EAE;
+	Wed,  2 Dec 2026 07:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FF201F000C1;
+	Wed,  2 Dec 2026 07:26:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196027;
-	bh=qKgnjfpYbL9QdXwfuT21mcr5ZH+v65JW2wFw8mUvg54=;
+	s=k20260515; t=1796196409;
+	bh=giQ2/CIzZrWkAXSnq7RtoKJUh24ugGTMdfD/pmXnEBQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HaXEHqXJwDDWn1pRopg1Ya0Wg/7PqkLqUjz4xhsRVpR2KbLWBE1A+gp0QWqQ4Nzn1
-	 wpbv3PCvw/pAxtrqxg5HNx2WfY5Ws3Ry45Xtieu+xfm4mkbnPpJzA4fZnTSSOMDr3Q
-	 x6N5ZTxbv4XoLXHhrwWH/Wr0fkq9ENqPQoLbX6zmq8B2jkHLlYT7yLzr4IlciKpEek
-	 hYa4eaenX2UGiLZyxM0vG6TbWvt5dwYTsMFffKmMXfsjnVlQNG3yXrOMqbVmi0RfQq
-	 H0RZAkfLgnnfRvEHuLsH2X+2YNMFR5IrpQfeQma9xuarXGiUm2lcAGHUojunoyYGOk
-	 HjdZQpRooJ2cw==
-Date: Wed, 2 Dec 2026 09:20:22 +0200
+	b=OcwOiD/ub5MzaTRSolKWSptoQ91kQ4MDFcIKo4RCFyYnj63QJS7NhvLaoTN94opEq
+	 rW/PWP12iR8Ops7OHok5woUfq4ZaWQ1/c6wI/IEaLvrJ3Xkr1T359oAGem1yxu519o
+	 eSAtTUk/DY3ObAIijV6g1dRRHFPGB5SES3veEMvSViiTPth16QBrN6Xa9VYHKTcKWL
+	 UhRIYXzFCaAd58PDKkSRZDSuWp/9V1LTAzFaxIqheZjb+r9q64P+UeiYsy0xldgGSB
+	 TBMuzB9TI1mf0PBR0Dtg+yG8Emb6iQB8zFc/WCbSdQ74Rv/aUE3iFAvyufq+/WuWgz
+	 FFB7qNPUYRhsQ==
+Date: Wed, 2 Dec 2026 09:26:34 +0200
 From: Mike Rapoport <rppt@kernel.org>
-To: Norman Herms <dockseed@proton.me>
-Cc: "linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: mm/memtest: the reserved-region array is reallocated inside the
- range under test
-Message-ID: <aw_GtjrB-RI3iZY_@kernel.org>
-References: <vMVJLf0yL6RHmJWxcxQ7lNvjqBtYE1RxWk6wBUnmhLH5gDbJc1d_b0q5AA6Nz6VJcnNkIw8gStVV925IyeYEvNYiiIChUiaYhMRao8V8zps=@proton.me>
+To: Yang Shi <shy828301@gmail.com>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 52/54] arm64: count the mappings of the linear map
+Message-ID: <aw_IKkVwJwFIc5gv@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
+ <CAHbLzkqTxentkVauiGVb=dJza9rQU9vVdzAJz12=9MZMyQrFog@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <vMVJLf0yL6RHmJWxcxQ7lNvjqBtYE1RxWk6wBUnmhLH5gDbJc1d_b0q5AA6Nz6VJcnNkIw8gStVV925IyeYEvNYiiIChUiaYhMRao8V8zps=@proton.me>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHbLzkqTxentkVauiGVb=dJza9rQU9vVdzAJz12=9MZMyQrFog@mail.gmail.com>
+X-Stat-Signature: mr94muh8as4zs6rrr6htreqtrzk6fxsh
+X-Rspamd-Server: rspam03
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 7845520002
 X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: uxqdk1g6tggdbb4tufr3zx44uopamxkj
-X-HE-Tag: 1796196028-929784
-X-HE-Meta: U2FsdGVkX1/IbZe+T1QdauLpChkJhoW2d8o11oSVkkEtKXtfHk+SqdHVf/dg1fSQw86Wbm7QVV9tmCzsrI2Z9W9joi2rOzbwjdHGx0gXvo+qUNeJdDlYV4y8hY1VVh17TMVbJqG/NBpLoLn/BbrVVHjOxNH7J5rJqlVAM+ut496goExRPYlioCn9M+is5PJIGtJPmc2XXtuAN+l/jleyQlFsR29nJv4rExgJyCXpyAnSbxh6VeT0StKaRNELhgOz5TUdMUjowZtl2AsQZYbB+ykwvxS+tx/azsFS5ew/vdzAG/0cyb1QWk7K67Whwr0yZI6MzMZC58FCRCldXn6IzEckGdrEbemWGySrUfbyj+3Nx+Inz26wV2cmPZkb3x2dtdhxyKiDKujL9uVU5qZf92CNoJHg6SUykEnyoe4ZzNA8yOdSOJoqDMENORAPrQbXnnPwf/sBVb79w4QsVvOMiqP7cduxTTLBBwZn0CPYmYgDsPgI6PbT5B+cF7PtN11fDX0fbwYBhIaAkX9v19s68WahioGTYoXJlvJMmqAw6f9vmgm2n2voIcxzgSc0/hoR4facM8tISiVcXd/UU2DUxaNNg+q4egjewB2vV+qFy65yQXyUDEEfWF3luIZJ9YuQIMPDCrnmZ0mYW8VWMspULsklZpaQ69V29ik79TDWR5SU28X/Qy6IUNCbsfWziZCTV2Toi6BeNY+4frh11oxcuK0XEwrozcr1IWDQMt5ezL1/v0VBaWfFFlvExWcsSdVY3FbBrVtfEjIDA2DM+JkNQcOoVr9P5jA2+z87KILqhtc8opoTgWtIV+vyKefN1W7J5YU1e7OzX2w+buSjdRqAkt29lJ4gnhEMIaxNEwz+nD2ZBm0KBwl+K0/mTxLheaUmnLHonk77z0DPbXaDtPKR5x0LEvbKwDCkwhfsH71GpFiXHLU7RkZq9UMNUJQIrUBM0ZX+Hin4QYWOZUw2lnp
- tRxKbRL7
- ORkeWPCJTRbGbxb2Foq3ziBCr62PFTVvnGcecii7LX5FNnWWHVCN6hCk68jk043MuLfZ9mft//NEe9Ei+wv2vNgqkkyYi4k9f+Uc0yRBak/E0mYGMXaEthPMqi1UPPRSbrx1nQ3IpVJHjlFxjqjVBvem9boQ03oa6MPEtuu7Rmd5Jm+myNh+ymQW+TFzZUZndfi2+kd0dcyOZGm7dTFy4Woz51wHujD+w4ZGegXRSthkQWvdq7yY1o3E8ZDyU0ubdFcW6p+5e6a7+NpKqXw813w2nS3z8hxVH74SmA2FNtHUE21zHdE9Z3ZY56rNehEi2hzKGHu8kE+EjJkv+m9uTA5SPB6BuEFLRbkoO8Mi+elDGiNR/7jXY/QjXV/eG3Igk/XrmiQM54MOpjA0NR9NIyYtfETZ0x7cTjiVRDbX3TFXr0xm/YbZBzQ1SsktVQcZP+N8jTNG82mVSRVJyE8caql4IHnHxT6VhGEgUic9dNbTP+69IvNT7V1CRaCLINBN5/KbJWPjzYgMQ47I=
+X-Rspamd-Queue-Id: E629540006
+X-HE-Tag: 1796196409-159385
+X-HE-Meta: U2FsdGVkX18BPawbHfmH8ka2BdttWoKK0SHC8H75kDah86Oi0tpLxJBHvIW+yunHoVDbYykA/QW4gUEBtNsqrPSSyENqWMc8MiaJCLKj6B0A3z9eec8yMoX82GoehQ3zrP4NhNnY5t43U9q9Wo9YPgpvfUN+SMe/nsZJ46lB0At4pthHJiwwLSf0afFHNmAwWQXZpcVC/LVdOL1WVjgT5W+n+ApiWdY70COyHtDPcgK14JwOBQUKV3Aem7BbgFGk3B3+CSw/uly9VV3y9Qq6fA8B5Bw9MgTn7/z1gXADRyI5lPIKlCUndyz4V5yE4o0Y83nz1ZpQ0Df6wHxEmfSbDKSjkhidPhcX0xYHzHZllUXyH8lB42Da7gLQrmoADjnHA9hvVd/YqCRLXiHMHP9rNLy6X20uEO5YnsZbRWVlhdinGowaxLV5/Ir0ENOblk+PG2hYHHb5PsY1roScIeCh/s5NAOY7YKtanLomqILgxTEebpiQKQzFTESCdLfMxqlf6gu9boWB9WuD+J0KwZTbmfeV6qrUtMZuMlzd4ttKNzlbwPcC/GHHVfsgmXEjEKT2Er7iOEMgtUTfcvvukHFKxwyP+IGrbZZobnlYPk3IaJr85o535V+Q1bg+C42Q4bdHmdjEMsvL3f1Y2QJoqTIKFzq/UbEGEFdytfU8vRocI26LyX+FAXFG91D1w7qbN3aj4vwmHUTWNm7bizQ/o2Vv3JZ9VekJDDumrMiMeuibqZCL5eFZ9wImU5Cr642JBedKEJf0NJG5UAyJHMMX6y+5nh8NEYQXhkzS8BqdjFXsHLyMgSwpqD1gAMq0r22IGmVBrFdrSFZPhqqlyc65tdn4FNvph/0l8e5IUTCRMYP7qU3g+v95m23HX7iGGjA41t17zwXXiYRQAN1cs2MMflue74sV6R0UIBiiHeY9gL5Z60ER1MBLz7RGZak8dFDMFD3jF4/8EeHuEKn7e5ZrtHT
+ cw0rU1Yq
+ F9NYV8a2o/EOhNK8aKHx5325UQjU5Li6VjNAw9PBLQ9wRy3te7nBO86yHls861xKramlfr9zxvjF+FAyoMqss6OjkiAwXELqUmTlw8DPcsJ5F9mK/QENVAtN9ymgpBqcNHMjuyjZBWCJXit741AqRTYOuE3jmMU3kj6ZzrroW+1bb3oFG2PrnFgh3C7sZQVl/Cu9zrI8wRjHtVm5OjgZK7/wBUlGH2SmieZnCt4hfrQqnF40HmUoTGf4jYQPkAP2lakw8d7HSn3B5UTqJkAk4DW0M7ijZj+YFWAIViagGlgtfQJbH+w5bJVrfjyzHYiDFk7/m6rQ+CCV1QeZS4mlkdg4fvorai/GQIOU3VVWecW+Hzbjzm41lbhOyi287+d9LUQBFMOOTzQNht/sztdy5GHsi1sNktassE6qOPp0u08gITRW1TQoJ6PRKl6PYhnsKl7e1d2a2xIMjQYBgkwmngHkpJU9lUS/VJr1nRmWOh42oT+n9dzb6ePJ9EVjWXEwxgu8Q00Fz2P4GgxtB852SPdIDizSNetqnf2/yAfH9T/jXO5GbGDcgTrkesnbmrcrUoU9+OmIPhEW4NInCBU/eOBB9sw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,42 +123,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 23, 2026 at 05:15:28PM +0000, Norman Herms wrote:
+Hi Yang,
+
+On Tue, Dec 01, 2026 at 12:43:44PM -0800, Yang Shi wrote:
+> On Thu, Nov 26, 2026 at 3:23 AM Mike Rapoport (Microsoft)
+> <rppt@kernel.org> wrote:
+> >
+> > The core keeps a counter of the direct map entries at every page table
+> > level. A split moves an entry to the level below and counts a
+> > direct_map_level2_splits or direct_map_level3_splits event in /proc/vmstat.
+> > The counters start from what the architecture mapped.
+> >
+> > arm64 never counts its linear map, so the core finds no large pages to take
+> > a split from, and the split events stay at zero.
+> >
+> > Count the linear map when it is created at boot and on memory hotplug, and
+> > when memory is removed. map_mem() maps the kernel alias and the KFENCE pool
+> > before it maps all of memory over them, so only the entries that were empty
+> > count. The split of the linear map at boot, when not all CPUs support
+> > BBML3, bypasses the core, so count its splits as well.
+> >
+> > Report the counters in /proc/meminfo.
+> 
 > Hi Mike,
 > 
-> On a board whose DRAM fails one word in every 256 bytes, memtest()
-> reserves every failing word on its own, 512 reservations over 1.6 MiB.
-> Past the 128 static entries, memblock_double_array() allocates the new
-> reserved array from free memory inside the range memtest() is still
-> reading back, and the array's own entries then fail the compare:
-> another 42 KiB at the top of RAM (0x1bf3c2000-0x1bf3cc800 here, inside
-> the tested range 0x60100000-0x1bf3cd040) is reserved as bad, in runs
-> of 16 bytes every 24 bytes, the size of struct memblock_region.
+> I had been working on this a couple of months ago. Please refer to
+> this patch: https://lore.kernel.org/linux-arm-kernel/20260609214205.1260279-1-yang@os.amperecomputing.com/
 > 
-> With memtest=4 the next pattern is written over the live array, and
-> the board resets during that pattern; we have not separated that from
-> a 16 s boot watchdog.
-> 
-> Coalescing nearby bad words, or reserving only after a range's verify
-> pass, would avoid it.
+> There are three tricky things for ARM64 if I remember correctly (my
+> memory is a little vague):
+> 1. ARM64 supports CONT_PTE/CONT_PMD, we do prefer show the counters
+> for them too.
 
-Unfortunately neither of those solve the general case :(
+Yeah, makes sense.
 
-Coalescing only reduces the chance that a reservation will fall onto a bad
-region.
+> 2. Memory hotunplug. The current memory hotunplug code doesn't handle
+> CONT_PTE/CONT_PMD because it is unnecessary if we don't need to count
+> the direct mapping entries.
 
-Reserving after a pass means that we need to keep the intermediate state
-somewhere. If it's static array we may run out of space, if we allocate it
-we're back to potentially hitting a bad range.
+I'll take a look at memory hotplug for the next version. 
 
-> Seen on 6.18.54 (arm64, Allwinner A733, 6 GiB); mm/memtest.c is unchanged
-> in linux-next.
-> 
-> Measured on my board by AI agents, analysis with an AI assistant;
-> a report, not a Tested-by.
-> 
-> Norman
-> 
+> 3. Locking. IIRC, x86 protects the counters update with pgd_lock.
+> IIUC, ARM64 should need such a lock too.
+
+It doesn't after patch 13 in this series :)
+The counters are atomic, like in s390 today.
+ 
+> Anyway I don't think I'm going to have time to work on this. So please
+> feel free to take the patch.
+
+Thanks!
+ 
+> Thanks,
+> Yang
 
 -- 
 Sincerely yours,
