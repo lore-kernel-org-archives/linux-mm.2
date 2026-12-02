@@ -1,83 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85753606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:29:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5E25606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhGKEwgV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8ZmC1f7
 Received: by kanga.kvack.org (Postfix)
-	id B5A676B05E9; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
+	id BD1EE6B060C; Wed,  2 Dec 2026 15:30:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B31FC6B0633; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
+	id BA9A86B0620; Wed,  2 Dec 2026 15:30:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A47EE6B0638; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
+	id ABEED6B0622; Wed,  2 Dec 2026 15:30:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4A9E06B05E9
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:29:19 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D5F06A7F7A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:29:18 +0000 (UTC)
-X-FDA: 85500182796.20.3F65C9C
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 82B166B060C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:30:25 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1446AC04A3
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:30:25 +0000 (UTC)
+X-FDA: 85500185610.22.99AEA2E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id F261480011
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:29:16 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GhGKEwgV;
+	by imf13.hostedemail.com (Postfix) with ESMTP id 1CC0A20004
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:30:22 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a8ZmC1f7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796243357;
-	b=ULgVyJnkoAdrrknQQ7B/vpZ2n0NlXk+avlFoFqMbIlJGvzXala/1cdffKN1Ea28HZT3fsY
-	KQP96PkMVB6LFUvOMawjt0kBxnZJRYOxPNQT5cVUqOn5H4JALRadH+UaF4XV1e9H0no1k5
-	jlNlQHfiA8kQIeXIDpXPlUnAUqiIstk=
+	t=1796243423;
+	b=riMLOXBkvQf79BMyec7QK6oBVVjxw1J5S/hddAUO6VUPFf1JDjxNn5n/raffIEyFroI1BQ
+	p0k6ew3XjJm4SXLr95Pd95NuZHCapkI/iNwRj3zwW9OeFfs9O+Yv17LCTEv4t4+kp3IKxx
+	/7Lfmt86d1VjAIUV+aMZOOtKw5F/iqM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796243357;
+	s=arc-20220608; t=1796243423;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
-	b=qRR6W4PAtDPQOZToACRgbswb8LTS+P9sYOyK8jdpzKCro2ruMlvWqlYGth7v2kJZELm+AQ
-	sfDGret3PQ3N6xvciY4LhyIAn9zSsnGWeUWF/fw/AI0RaUkIQAVRumGsY4kh1NAVChVak+
-	Wl+N3ZDYA46hL2C20DGvlj4nKBqpB4I=
+	bh=PfO7x0Gw7v+yYRn3Q2sCMuZMJmk+xteIatCyEXjK7iw=;
+	b=e4z+py/axR3hsu0LSZuXX0/XqIO49T0EgZODPsjT1bcIB6jR5Mlfdr4ERWRYqMbR/zgxw5
+	BjqPbKvFxTmZ+uRChL0CYYxBtng46bckvlHgClISzeQSGcgDBAxcuR0j5yhoSl+xMTQNyO
+	KUWPt/8+3eSxb38XtuCpEn81XxwPfZE=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GhGKEwgV;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a8ZmC1f7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4698D40D9B;
-	Wed,  2 Dec 2026 20:29:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39EF1F000C1;
-	Wed,  2 Dec 2026 20:29:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 346B64328E;
+	Wed,  2 Dec 2026 20:30:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4141F000C1;
+	Wed,  2 Dec 2026 20:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796243355;
-	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
+	s=k20260515; t=1796243422;
+	bh=PfO7x0Gw7v+yYRn3Q2sCMuZMJmk+xteIatCyEXjK7iw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GhGKEwgV+8iSlRw7UKhxgarvFxH+dRjQDxCqxz4mKrqOk7yPI3dpLxQRmhPfWeRY7
-	 615grqi+D4hZ2Pqk4SXAC7Jru8HPkMU9rkUSCxdD6btK8pY4ytjo5izUU7cqWrBW5D
-	 hUj3io88VYH6TAz2+3Bhdd5EvsmF1bbB6FBreANdOOFslrofG0zSrLCBWhso0pGV/G
-	 QOcgDvo54pD/W/UnjWINbfgJB30b5RBB9C7OYbKovZjrXEq3yG3ThUiJInohAjBgec
-	 7Hz18eQq0VBkDPGpX1JaulXKKaPz7fQt4F/HuP7kmWAXYeB3qUCC/TRZ4H+hAXRnSS
-	 xWegXIfm70v/Q==
-Message-ID: <3294d763-12eb-4648-9664-24049712e5fa@kernel.org>
-Date: Wed, 2 Dec 2026 21:29:08 +0100
+	b=a8ZmC1f7rhJCfEsISkNMjfjuYi/RTobzfUJmYZd35P3oZcQMTJmLHW2qG2vVjukrT
+	 VjJfL5YWU3HcIbCbrT/aHtpJtBn0jqWOHYwBa1/r/YEjguTNkjXE1TQWmRvdn1kKTP
+	 Wug4aj3dwsqCvdgEgGGaPvDcMJ5TgbQl7psdv0KoRiJ1IRYjXW2ddDb0DxBJnXvShH
+	 1a01vbgv5niqcpe3sOCbnNu5KTDWS407SqxsrnVaWWgWrFyrRVEvleT0KL5qz1pMKp
+	 X2dIO6/BRpL9zwcOlF1Dio379jCBc/V+eBkCwJ2po5198S9XXYiktH63rBOl8TNG4o
+	 +/vOjgwFlWMFA==
+Message-ID: <d2bc78bb-fd95-4a0e-bd5b-9837e05fded2@kernel.org>
+Date: Wed, 2 Dec 2026 21:30:03 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
- and insert_pud()
-To: Elkin Cruz <elkin@google.com>, Zi Yan <ziy@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- irogers@google.com
-References: <20261202200056.3555477-1-elkin@google.com>
+Subject: Re: [PATCH 01/21] mm/hugetlb: charge the copy made at fork to the
+ parent
+To: Harry Yoo <harry@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
+ <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>,
+ James Houghton <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Wanpeng Li
+ <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
+ <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
+ linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
+ <axB19FLEQFJUYZK2@thinkstation>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -124,21 +155,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
+In-Reply-To: <axB19FLEQFJUYZK2@thinkstation>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: hrpxr743xiwdwqmyapsykwwwxj578uod
-X-Rspamd-Queue-Id: F261480011
-X-Rspamd-Server: rspam10
+X-Rspam-User:
+X-Stat-Signature: h9nkt71fpycwehiyfh5hydscqax7wy69
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 1CC0A20004
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796243356-161131
-X-HE-Meta: U2FsdGVkX18Ax3tu4LdZN3s4rGrY/AxrwfeZgzZH1BNFxkdnY3ajQXtV+RYDSSN4fdtGXtck7wdHR2Xhmu+k5Zhd6lsz3slDrn6EzOzd88poGmSai2bU31pMcEf3zur+Bdwt40Lj7HNcn9owBTUwypodhr8BJBUzni97c9fz/HlP8OekBMRScNoFG1A6X3UDODrh6leiKax7xE3sW5zKOUe11SXSzZeLFce9jrDYxBbbn9Mozv6cwfRpGS7gC8UhcmVIUN/1ShuVfrCN/erCHD6CAthL4+ekVN4PBlsLJ0g4776qvHVsD64V3ulzii07k5UptWikY/+Q0DT4Wz+wOfwRWwuWKnucuJPPQqjhQNY+Ahy70TSVbBJx6XJH+3Phb8Apcqc4rOvUixbRg8mcg19zYSfsnGDNUhHcmyE//h9frxM6UtMcwK+iGQfBdbansiCZd9bQNS2uCtgY+t+7Q8goa86wDX12QL39mU3E4ezU+liwEaCbj/yrUTx+yFWMVugi2wAFhghPkdHH3DGDS+AIHcwV0UkTHha3VgM7/bWIP3dOxDjmUJ32VUhzRBqi/r/ohRlmYhnjIcw796PFZcbq8e425MYE7Q5wbY40eQoI+oqtiRnDytnoNtFVSru3tjPu3O5k2fD6BvZOeqVnGnMgaglaQRtQdSs9nZaJ3WJi3OKWHT9U/WScA3Dtlk9btIw7fzJdXH+VKtX4dY361IbzOn1H2I73qT+jmK1OkRSQL2c1NRoBsevEv0KboSf/G4haLqUX9A2j0p1unWieQjFuPGnDIF3vqJZ13DZVuPZOHq8WIWS6rR1Tp2KqD86BHuXglq7xabozmkIW/UE3U0ADgnkQtuY7dZ9q/OzdAQFIRt1wluFBe1X3hLcUa+A18D3zg2fYGEHiBOobPhXLjON+OWrrQOUhCxPatMvNJ9kPOW1opi0+kHQnj5N3cgw/gFrwxJDi2chJ4QkYTUF
- oWrm6gag
- qCRkoLVQfZQYnZjXuoYqd0SIlk1WVefPlIvlHlK5VPP6UY/59eu52z6lQH7y5aJ15CEm+xmm+0EYrCo+JmBTfEY2cBerSoeyLfXZaBSKBDdxP5OmCzqk0xmuSBbM2m8DL0uMOZAZraOStL4LcHyT00KV7MBpFLYevo7PayEEIGWr7Vi26KqCjEapJdMVOJBULBpQE51W68IkaPgVUs4MdenP3umCDGbdhYUneK2iOgX3APYPTSzgbeLXf/i+55YQhH/ZRFmPLPYKRQpO8WfnfEHoaKcGrFepJ+Q0ys/KWkTzGptJkF6kfeyRKVXO0L3RYsR8a7RxbaM8BSzVQGABsebVFxQHkq2B7b1wxo22lE2uBVtLaOTfkczpwUGnOzb17ioCg14FSucLyPyYwtsP82GMAL40lISDYLvwgBacC/5gUPRAClpRsh80+nJcLwgfxwO7VmcymLwYuF87UoAP/fd++nB9folfKN3gf/2IU/q5Qs10S0ktefLj2hjSRqkbk5y/HgydmS+9BBfkq8KT9ZI9iT1g5OA18IzTdccgd9pb6lPZKsG8L2yLEm+aweGV7532PDKBvbDfU5Zs=
+X-HE-Tag: 1796243422-298628
+X-HE-Meta: U2FsdGVkX1/msnE/gXPK0atu/NW/o0e51RvKb3lVMjQF0JUgCHe4+EcMFVB0+FoRr3jm32rSMD3axb0wwzI5duT3JFCxPQGPdOJ1kCYYTTiRIIdtawQfxqXwQEAiTv0i4vv/j9lul6zdPM+qf2UrSQA4KWcQEdSuVyuVj052otgA7XRNhgR1KFGRaBmE2rI7ezyuXcnUSXUVtMURKV0WxQNO8JqTh2VqAkY9O6LgdTs5cjTRQWFQHTARn2Z5FN7IY1Vbft6G+Diy9sq1cQvg6/893nQpelzfJL4pm4YET9T0u3UE5wirWInE/ewK0bfCnPOtvu50FIwA5pqvM2yF9VXyqnoKHJtwjp7sE+KUVAW/g1s97prUB9TC8D7Rxtoj8HzjCNLgLYXzpxM6GA3fTWZgTqOsm7tBxt4U/QsM2LlD/jiyOcOMKIFnBFgMKGrnEj3jP9awsBuYdkouJ0KzR1gRqbd+KMzix6oJfDql0SKg8FQFQBbktH46b3/Nd6fZjWOGlRlTKxAIc53h6N2NUopPRfPdxXlpkfnr2c4fMTYwpcPiUYAQQxqjFwHhWxtLfvI9ACznKPtCMvSLy623ijQzsh7mJ0oGKsLBDYtqkYwIXIwQ0H82WTfVNcaNKzB/gRVh1h9b35H+JomdcBitbAegZtqgSoT2Tm80gx6QIPfycX0l+6PiyY3Vxzo2UEOumL2DNdSdwGbpqIcaZBsJyU9u4RiVgqUQpZ4F7C5YPcAzV6HimMdhTnOWWfhw0oGy/R6A7SBGpz6ABW3cv6G6bUglOEPBNIOLYdtR65drWzEJgxQ6HvFOnM5zljeIEZlMFoBgeAxtGhRIS1HnWDaM2cl91plZBdAa0kXV13/Yxl9Hlo6IpIcpUcT3np5zzVV+x4CckWDZd3+mycaEQ4QRM15lD1cjT3sF+p3N+n8nNDp5QXJXe3djZqR7Z0F7vN1Dx1fe6UzguROODeHKStm
+ uRxHKwBF
+ AlClwPGHRcNnlUQifbDivjgFwgooMVC7Gx2nabE898sP96rJa3vEz53DJMXdlkd3FdaNWJbLp0Enev7lioMeEq696o2WGTbof8twR2NVXwvH0+WjUEuBW/vFdK+sdi5G/nAIxZ7NHXADLT+wPARvarvT5MZ0nrlLPhenOeyp1rTemATm9ZJiZLaC1Blo15VRKooBCMExLD5b7uB5bRJS4MKs8mOuqqICa2KUDjZA3WH4m5DzTjFntk/Qr5V1fIpEUi7r5ezC0ttoTp1KltpTbcwnKhepBJTyp7bizhhbVBxxCbGCnYfZUhAUTaUQME47r49Cz9fwGoA+4rq3xfsQD+XeYxu6t6iPtRuWNBAXkSEqv+jwTKGuLa5V5J01p6m9RatR8sL84hSUHjqjnhXCiSPUAsdeldSRF3aMcffo0GyFthbQw1PdG+Xbleo+aw4bKiNEAtVGWJ2Q9ayNiJ1LeX+7zitqF57V97/s2cdwsfm2W1fRjbA7ov31vWf6Gt5eN5NzT6p8GHAa7uMchJT0dEkUky67Ggwmyr+gQlWf4fthmEqI/40go/q7Y9brcA5SYQiLo0J96Mv71VfxakV6o3ayuithy8b3aXt1z2HN8ehLIbtxGL+ChsUpolZXpzwNUuMGDAJcYJjkUROQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,20 +178,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 21:00, Elkin Cruz wrote:
-> insert_pmd() and insert_pud() currently check only that addr lies within
-> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-> mapping fits below vma->vm_end.
+On 12/2/26 21:07, Harry Yoo wrote:
+> On Wed, Nov 25, 2026 at 11:32:59PM +0100, David Hildenbrand (Arm) wrote:
+>> When copying page tables during fork(), the child is not yet assigned to
+>> the right memcg. When copying possibly pinned anon hugetlb folios, we
+>> must charge them to the parent's memcg, otherwise we can end up
+>> allocating more hugetlb folios than allowed.
+>>
+>> Let's fix it by charging the copy to the parent's mm, like we do when
+>> copying small folios in copy_present_page(), introducing a new helper
+>> function alloc_hugetlb_folio_for_fork().
+>>
+>> This is a hotfix for v7.4.
+>>
+>> Fixes: c2deb1356d82 ("mm/hugetlb: charge folios to the target mm's memcg")
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Acked-by: Michal Hocko <mhocko@suse.com>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
 > 
-> All current in-tree callers already validate VMA end alignment/bounds,
-> so no existing user triggers this. Harden both helpers defensively by
-> requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
-> addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
-> 
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
+> Might be bit late but FWIW...
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Not at all, thanks!
 
 -- 
 Cheers,
