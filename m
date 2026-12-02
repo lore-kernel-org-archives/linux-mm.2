@@ -1,156 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78A75606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5132B606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YQIZv9G5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BrTsAtBA
 Received: by kanga.kvack.org (Postfix)
-	id 480AE6B05C2; Wed,  2 Dec 2026 07:24:49 -0500 (EST)
+	id 741A96B0644; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 431CE6B062D; Wed,  2 Dec 2026 07:24:49 -0500 (EST)
+	id 719D46B0646; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 320C86B0642; Wed,  2 Dec 2026 07:24:49 -0500 (EST)
+	id 62F076B0647; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 01DB46B05C2
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:24:48 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 770C3401EE
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:24:48 +0000 (UTC)
-X-FDA: 85498961856.18.5916723
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012017.outbound.protection.outlook.com [40.93.195.17])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 5124A40008
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:24:45 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=YQIZv9G5;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf17.hostedemail.com: domain of abhshinde@nvidia.com designates 40.93.195.17 as permitted sender) smtp.mailfrom=abhshinde@nvidia.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796214285;
-	b=YE3dfIo6ZaljRius49JF+5KeC5px8H5QJzdLQV2yevAjLvSf3Bz47ImBN20gVuMeEkMhzU
-	ay7ARrFlVYFBK+g3AAzyoO/B4Ungq5+LlwlS1yb6k+w1C1IMVsENPxDDaEV5wQsDql6X+D
-	ZGRK+vuIbNzj3jVLbETCZshiScBi4zY=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796214285;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 3A7296B0644
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C70C81202DF
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:25:27 +0000 (UTC)
+X-FDA: 85498963494.16.DDACDDE
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 04809100009
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:25:25 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BrTsAtBA;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of vitorhg20080@gmail.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=vitorhg20080@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796214326;
+	b=DFV9v8dFcKjPgU6Zq+LQLYwgKdkEuAlLWHrwToOXpiZ4WTEp33S2GwTsepc531wB84VJ6P
+	7YLhilsHGnPR1GRBzpm38BbrQtNZF6/kNmrM6OTd1eEEk9WK75tIYNN+xViqqK1XQOZgth
+	u9l2rn/zOkfPQfa026xlDgDhofbfaxA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796214326;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TBHdSFcOlYzHnZBN9FpHi9oMu5jwiBreyJpaMTKapIA=;
-	b=AeHdXD7OGyO8IR9mCrcISnAQonLSU0vls/mF0RVgUN4RQhM6VRGcgK8/gFph0aWzaI0K4I
-	AUWSIKI2Ts1Cpb73JWpgdXynha0+pyhnUCCxsPAJRA4F7QfGu7Yd6XzJeZTZoY8uOESbve
-	OXWxt5/cdn54qGhi6Jk9xdQcrQAg1LI=
-ARC-Authentication-Results: i=2;
-	imf17.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=YQIZv9G5;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf17.hostedemail.com: domain of abhshinde@nvidia.com designates 40.93.195.17 as permitted sender) smtp.mailfrom=abhshinde@nvidia.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xDjWaMk7auJdYeZPIXh50XMz+NJnkuFnc99PQ0PloIMl4aPQcTJzYkepInnv8+rxhdL+iAHSwKKYj0rWg1mMTd03KZMAuoKziktg62Yom1L3bWHJh7BHuyh7LV/e981Sil4I8DoYdbqEQDKBCBvjGTR6+qPAUdOlh5CYUh6OLPqFSUIevixs9BAi4yee2TR64yPlyffO8Mt/yVbDTLuoJVl6cNghLhpRLmZJlYU7jBNtxEYDbGNaayPOHucSGPr02+Ae+BZbj415LHbIQUK2DRYc2/GbeeujyihGeodmTJGl5SdOWFXJi6JtuXQvjyvr1bEUsY6CocGeH3qNmkWIJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TBHdSFcOlYzHnZBN9FpHi9oMu5jwiBreyJpaMTKapIA=;
- b=suGwfKFnpktKHoEp326YQgKv6l/LLwBzVayrRsmt6ClXndAciKsF53uZoDnsdCWIJsc6KNeo8aZ1A1K8YT69d/rCyMJPUVaw81tbAoPHfwMiUvX8Jk6xHzDVdW/C6IifsbykahwBGFvkCWaJtBUMYAdsNBP1pwsUQk+SLEiyc6MuYC3/tf8pQV/JYDmk/7GfPKMriOdF6n6OLA5X9Vrp67KEvVNszgLvRNmNAh4mlIRO9WpllVQeklO842JviNOSQrW5zpwj/tC8slgBT57i9Z2CgM/yHtw5+qrg+TqtIEAK9fxu7pMawgWODb9gjNYr52Ahvwqd5HxL8s3K7IKzeA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=huawei.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TBHdSFcOlYzHnZBN9FpHi9oMu5jwiBreyJpaMTKapIA=;
- b=YQIZv9G51Jzo9NBmUZyFNh7HPuahJjE0Z+Nkihi4jsuOHwthMzUbuuSIHD2+1US1VjioHI29nfhXHbPsoKGpuX9GHF5JMr++OKm0ATm1jIBvcT+kpJ1bY9D2OUkkHV8xP5ECzGXVBIAusAXk54OTaJiwat2ypKqHRg8BkNy92e2GgXUHUepDxJaryJDGfnXz1igsMJOKySfP/8alC1yTLld5UaxIGxbJJqk3K/4pbOQ4I2G3Mgf+QqpNrlSFsOts2HQPHPcUrNftenH98T94irqeFBNvh6ZAJgLwimJeKB0HaPjJ3O2CRdnaGZrwPw8d5IOebvgQx/jiik6k2xyPIQ==
-Received: from MW4P223CA0005.NAMP223.PROD.OUTLOOK.COM (2603:10b6:303:80::10)
- by SJ5PPF0529573EF.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::987) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Wed, 2 Dec
- 2026 12:24:39 +0000
-Received: from SJ5PEPF000001EC.namprd05.prod.outlook.com
- (2603:10b6:303:80:cafe::4c) by MW4P223CA0005.outlook.office365.com
- (2603:10b6:303:80::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 12:24:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ5PEPF000001EC.mail.protection.outlook.com (10.167.242.200) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 12:24:37 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 04:24:19 -0800
-Received: from abhshinde.nvidia.com (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 04:24:18 -0800
-From: Abhishek Shinde <abhshinde@nvidia.com>
-To: <tujinjiang@huawei.com>
-CC: <akpm@linux-foundation.org>, <catalin.marinas@arm.com>,
-	<dave.jiang@intel.com>, <david@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mm@kvack.org>,
-	<ljs@kernel.org>, <mark.rutland@arm.com>, <peterx@redhat.com>,
-	<ryan.roberts@arm.com>, <sunnanyong@huawei.com>,
-	<wangkefeng.wang@huawei.com>, <will@kernel.org>, Abhishek Shinde
-	<abhshinde@nvidia.com>
-Subject: Re: [PATCH v2 0/4] arm64: Add PUD THP support for DAX and pfnmap
-Date: Wed, 2 Dec 2026 04:23:47 -0800
-Message-ID: <20261202122347.1402285-1-abhshinde@nvidia.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261117020237.4037980-1-tujinjiang@huawei.com>
-References: <20261117020237.4037980-1-tujinjiang@huawei.com>
+	bh=/iTAT8RSvvOKkT+x9SBPIKoG7zDw10l36R3nlJ0dTKE=;
+	b=bN3yk2Q/Dge0RZl7DoHpztN9NglDSCP5sYQ42Gl/kUWc/Fd/IiaPEWWpATA6LISV2tYQ9C
+	3dF48O3/2siUSfnSEh0dcbX7NC8vsEnYLDjseMJslr5R95e/Gr9nkvAYZqbgX8YH/ZYqvy
+	4vqWUpbG8CnQ6S20UaJDJ/c8vqqINzc=
+ARC-Authentication-Results: i=1;
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BrTsAtBA;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of vitorhg20080@gmail.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=vitorhg20080@gmail.com
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa5103so7782692f8f.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 04:25:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796214324; x=1796819124; darn=kvack.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/iTAT8RSvvOKkT+x9SBPIKoG7zDw10l36R3nlJ0dTKE=;
+        b=BrTsAtBAwq+BGKXLk6epN2unuyfWMvctbx6VHnTIP87ki/t4pHVoYQ9M7HfMVS1IcI
+         fzIV7jTzJDGsN/sjZhniB2CDRCiDZGIgpD1TuE/fp6kCp/R3x8pOgS8O/PfcFTRbIhYd
+         2ZZWWnydH4kW/LLv4gnN6q1UzEXxaqQhClPK+RYJw+WUOOl2Ls/+2plCW46tRxWmuyUd
+         kr4BHDXMxMqy/Y/xHVIuyTM1nOeJnza+1b/XJebuDbIFAy2c93AiVnoMl5GygaqLG+kA
+         H4c+KT3LGn94pQQjDI9ZJZReZKgeuFoxJgRnGNSQZM7kv3FmIWdXAgHaJFDPZ2Ep41jf
+         QElg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796214324; x=1796819124;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/iTAT8RSvvOKkT+x9SBPIKoG7zDw10l36R3nlJ0dTKE=;
+        b=oKHoPgm71hSgQBwGtFwRGOveSYAdBGNmOyt9u+wSsluPDletCeDLFkmUE0rWCOJR4G
+         g4RzSxLTsDXkjn4hG6z11Xp0+33VsyuvCgAobATsvoiFxfbqJxOp9TH6Jz4ILble2AGI
+         REUuGAdsDY+Uodrwmkl61mWX7nJ4ySNMzYHI0tCTd6pUVWNEz1wr86mqir4sjUDGLHh6
+         XHR47hsKFGkWwQXaiQ2+yhgTiOZqIz+mXVRYgHvX5reulsGTNATNc1b/DXE0cuRDNgJo
+         OYl4n9YBCN0xzlnwl+lmk+fKTfYs2h7jg2+Ai+CElnJ2t1kgxlDx8zMs3iW94mKkZfjW
+         AwOQ==
+X-Gm-Message-State: APuU4Z8BinwIS9OcBIcncM/9lGJ9Yq6UO45MpUqWH/BeF1G/lgFr8Gxf
+	/6H5KxWpZc6HiQZ+zd+4zDuXOfGYUr5MbY6Mnc8FCR6y8X7Y34cb72Mt
+X-Gm-Gg: AZFdTZfJPq4bjYFBJ/FSjB5kpj+sKt6fXkewDsmUbh4m45coMoQ4rzkXcLskmfmy4XP
+	40hZiz0Zp3UjGxVJxvITOTFOGYwEBEXor7wqan716TdVaTOmoqvcrhITFe00Ntnnrumnj1ZnWfU
+	oIq5AZTvwG8aIC/d6qf4Grogc/vzxpZfoGmcCYZBh/zSO0o5eBBy/uN3/LcYiZH4aqK/2PGo990
+	ouzloAPxvhzlQYRRnJ0T+Yf8voI1pVTHYru08FQKP5VHyhy8p0uxDRByok/Jyij8Bhakf60H/up
+	N6YUVcPCweNVZsslRSpbcB7QL/+HyskrH3o4wQUANWLTI6fsIRnAn4yzFZtdtCeaJXA5MVC9iav
+	wPJjw210xXPG+fQ9vyt1Kd0hf4JTVI+QH5faShnbi0G8RV4bDcoAoAX/CNeT3YKDJi+hL5PA91c
+	/g704jV0Val9vuhrhTU9gsv0/nMc8M4HFk9zeDlukGgrZUmxgv1qE48Fir2jJJyKqF3JOhzeT9C
+	XRYE/+cgEICFEbYUI9Mv3Ha+uM6XO9gzm0xdyvHqh6IrFpvxxTo0nNy9r2SFDv5rutefmtQai5C
+	7KQ4H8a3QtK19ef91uAlI+PJdCgGCI6bs6eGdITgSz4RihYUyiZj+K9gbGZR45PwJu7KhgQKLVA
+	=
+X-Received: by 2002:a5d:5888:0:b0:4a7:8406:1e91 with SMTP id ffacd0b85a97d-4abb532eaf0mr69412455f8f.30.1796214324286;
+        Wed, 02 Dec 2026 04:25:24 -0800 (PST)
+Received: from dom0 (bl20-90-91.dsl.telepac.pt. [2.81.90.91])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm85021030f8f.59.2026.12.02.04.25.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:25:23 -0800 (PST)
+Date: Wed, 2 Dec 2026 12:25:21 +0000
+From: =?utf-8?B?VsOtdG9y?= Hugo Silva <vitorhg20080@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-mm@kvack.org, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	jack@suse.cz, kees@kernel.org, david@kernel.org
+Subject: Re: [PATCH RFC v3] riscv: Synchronize instructions written to
+ ESP32-P4 PSRAM
+Message-ID: <axAN0LIsa0CN4xuu@dom0>
+References: <20261127221346.197911-1-vitorhg20080@gmail.com>
+ <20261130122328.280061-1-vitorhg20080@gmail.com>
+ <sashiko-outbox-243254@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EC:EE_|SJ5PPF0529573EF:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6426499f-bb6e-4a52-f45c-08df506f3b68
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|7416014|1800799024|36860700016|23010399003|11063799006|18002099003|22082099003|261026121527099003|10067099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	O0ohV/8R3DxyoNoT+GZ69Q80GaF3wIk40PW6U3egXFHWC8irQwSTt4iJ/PiRSi/umFcS9rjdWIRe5u4nFL6q/UKrSPDjRn8mm1SAbrdMz44mmoypok2BzGlZWSr8hkCLOaLpWPwBWr1O7QeRDLgtN3q76jfYZnltNl1IT6FP+Wh6JFjqyx64MCO8k1yek7xJ/BYVR0k8bnvEGrYo7blVPVLshAExy3S7kCxxCRGYTCZ/PFy8gX5sMDFyRafjVCjTQD8KzdxmNWz+2CTV+vluljWrHf9PIdxwamKBUO8Yfhen57K7rEMMZs07LqKxClpygBajaXEQeOc5UgFjggf/V+oud2Hr8ojkc2ji3cIIxlysS5u2AXp5hO3QiP6aPGZaCBBeDfNwhplXQCbzQsvBgmOvYJA8qC84zGhMV+2aWDEtONqF08UfA1iSyUC1/fZ5SUFMFftz6UseArwOgtIu6eCa16XZYCmQPazco8lGjeKPagSblMvcVtu6OvhfS7BqJu1NhavEMQGgiTOKyP2pWiRY0kHpFNb9aYrDqFwuUQLGxcSbRdPishu286zpmOu6lOXRhsEubMo2iVpx/IipQRXCKjZVUWDhvKNuAV4E9mJlyDZo0y7xlPFPfawmLV9k1zzDtNH1MFoZmgtVC5eVQu1UHvlJMkCWUWd4SX8jgRdSfqm48wXiKeod/dSb2TV5mQX0R7n4si6DgSF4lBUdCA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(82310400026)(7416014)(1800799024)(36860700016)(23010399003)(11063799006)(18002099003)(22082099003)(261026121527099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	zpq7FQWopzuZiAms9MFmHO4duEnylHhmtI+Pt019GGKgjtaQozCI/NwRXMV9yFd81sqzP/aqsLy+AbKDBo0nEQkHh2vKt/6q2DnYG8/cM7DsxfE7G8tU9GOXmF+BG+7NLej9cpvSj8ZlGdwWWz0cb8XIezyfTHCYJQPyp9lWD9uZgF25sGFc+QlY3C3YSS7arW1ExQyiaJvFCQ70fVWoGxvG14YKIt8g4mVh4b0uwyeSAoxIk9/UgPbANConEQNVCA5m4h+s8sPk6+9cOz9075Mk4SpJYgOqrfOmFpID/KljGVe8sShhTzUQ5bq1lz/lGuaYRnhj3cWFdyLLowiRK++CAXA8n/EQT+f7AsqAwyz436t3rnzxyd81QRInQm3i18qHXCL+qwR5h5pBmB8mLBJDrVgF5JRvc6lTtmxVa5lX2EU54B6FTBUe6kP9klAZ
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:24:37.7932
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6426499f-bb6e-4a52-f45c-08df506f3b68
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001EC.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF0529573EF
-X-Stat-Signature: d55oyxmz3hhc73kncpebmyj6t1pf1hzu
+In-Reply-To: <sashiko-outbox-243254@kernel.org>
+X-Stat-Signature: 5skwzq9aekggft8wybf5s6uhu1qnz3ms
+X-Rspamd-Queue-Id: 04809100009
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5124A40008
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796214285-297596
-X-HE-Meta: U2FsdGVkX1/vV6qUG3W5UDN7blSU0b3ZZcOBZ3PdpY0j7jCIkNzg64Z7UybeoN8kALN9vebEVdKoECutrGfZj2YQJVq0v9jIZrjcCW7wHx6iz15a9Unr//sB99AXKJn2ifkJ8J38yXuPT5n2j0IgqhlTIrjwC8JQriTnBP/ovg/7qETdCZgDtyGBweHhskGIZg7B6XEJSXPSv9z0K/HnRxW0Jcf2t5Cw/sMOvDUq7ZOje9XV7Z4cjCP22KZkT29VaHRzkCsrNEgWyaJQH/pRwVlvijF1uBs9LdJWmzu+mNh8xKRn4bhRz56q0elh5U+ZlXgNlLnWnFwHjfJo9cOXea0rpolPuVTpZ7sRNECq6r4iH17rp/ZRNwIabgh2FfB8ppXmkOgf+20+clyijzoEr/6OPlwtiDZG3OGOwi/fzccyox0o/HBaoGAnM97criez//jrSAKsh7gp8ORFsYfju0y7TyI4HTFzU5i4REKR1O7PBqHEENmZadtknCGjotsHdlasFYpEfmd+u/MLtSarxsLOTBzt+pGMaak1zBy5EPkhqRgPCpIQdKIh4bcsoxz9O8eOED90tIE3BZWgzxPqcwAWLRR9s5eYD9TgRiwPL3wFPZ3nrta4wBn8gEW907M5cJgED+PZfJpHUhP5IrDvBbvujvQ/NMP9E3gWhL5IH5cjmIjgzZlRs3Mh3nN68K8Gi+/UQYWxP7IK7f67hTNTFfkB3cOYlPFtC3leHP3FbsmrzuqihH0YQHpxNbNnLHoXcer4w/dS5/OUdLzGI5VKPajQ20DVzP0HpHlBAKmdDOkDztZbxg84R5s9dIVw/pb3y0YMDY4KxwMSxNIJccX+lp56VZFfOzMp/rTb2QdKmNgNw6mJ8mx+VnRD9JveoibCLh+Ftl1EkNAJh/3cVFOKAE3t8B3Uttqn2jvuoUeg9mfFcJJk9ZiJxc+4TZZy2oBzyvrejALI74LMxi6JYVX
- BeB9iRjz
- gHDejEAy+8oNfWzjWkwSSn/atBIBSzgdbjD/ZCyV6CYjG/P/mekm1suSyGZohAtQalxNZWe5I+XCDYqJ8CedeKnQUrqdg8aUKkC1ooghjYTGM8lwJWxnAI3zOR3ehpyITzPFZclK++8Auj4UFosFZXWn47BFShiw/BZPy34TJp0L5leL1ZLmkpoIdojVD5bTcUGMdZf8xUo2LQjzh2mPofomK8zXg2P3YHAsWl76dBH3K/st8NzwpiW3x2zHIZTNzYXAklLYv0KnPM2ygwm1++dLj8jk5k7l65SagD0omonAd1b2IpV/hl4CsKyrLt6e9XefiY8MSOrnL7GZpz2opmcL6vpmij+7imTfgcl+OPJSgew8ivzec4GlcSTmCk9HOLwBfe9siyDbsHntvp6IaXv75lsusy4U77eoddgwA9n2KsRmByYjLzoCukdOXeO6YwIJTl8epxtVCM934gzbHUSTALErEIwu+y0t5+F+tZZNO+6uoAW68L8aZPOKSZvxfAYoUt8hpE60g3LykPtVzaiv3DC4fawZGC2/A0Jr1wd561oFkGIt6LqGPThIPhEQviGuKE+BNB14t2GU8pU+38xhiGquA+W234cyJN+fBmXGLGfsYequtwzH1NmWQ8TcGuuXP5/u6xYtcdAzhmhHXep6J4F5jWgNty6+cOApUE20PsXy20TOH+Ozvv0iVZ2ZVeM8T2uNlnjx9UwhJtGcOOi4xmuRqVbOO3dMoToeyiQllUXHmM/MP2MACXgaVWpm/olx8bwRacRrMQ2of0w6wFtqvyg==
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796214325-159795
+X-HE-Meta: U2FsdGVkX1829yiCy2KU6+V4NOTFm81LFEn7vYSD+gw0KIUmVEe4ueeLmlIHuATuy1105MRumOZRIffhARx7WGeWWhQ81jwzjPN8pyV+uEZ/e4guALsDe3Vt2Vj97AvfXgE1qWkrx/lbJWKIT6HlooBVMNrcl2FCM3hIZrBkk3ci1B/Mg3SrYrUauSbvTwiOAXLS/QUkSw8lQfJQipdGBNEVHcnDZ7uOlbSNm9dE4A19hrWrAL1iPxgT1zjTGlLDjQQgFoPgpOd6RducgwQ1lObdQPBhJDZRYAt1/89iQjD6fhMbhWEFvtDXJxEFEQNO/0kUUSTpxqOWaewS957yReMIQFn2Mjw8JqQHrtp6kMEjzBZ3e0KETYREQQsxLsbRc1DMRtefMc9UjohdGiHEcTaSBidsyWMQ2UTSzI80J119Z6n3pvSD9gkrO8ZVUWSyJbq42aeDzr634K2O9LDOSjDyiiQ2yzSPOnWBgSbmb2Tzno3bEI9l5qKE3y0mZ0MVUwhi9ZwDytlokG9icxPNKGp9dc36MJ8m8brWCgOunfVJoLua7EtjwMYx8aE4F/LPQ0fzzbnOD9PiGlfSkH1MdU+FmJii7UZSgN0mVDQNspf5JbMKziIoEQ9pStq9I0wS3vBHuFYtNEk5Z+Hic4H8pwee0eajCNTFRApeU3+/pjS2NBj+gKnC/e4tf/2CXZX10dHfy6oe38sQuFZqJ8qAEraZjdWFic6I/76F3JAMIyYDxTomZ0mOrQult46XhRfBS/H9TLOAYHCiu+A6xKicvCFtEX7Cay68z5T2nbUHCzlKhAEr1S9x2D8KkAgP64jgC+gC5ZpioXNlZWaGa3JayL9UzlhnzeZ1lgn1YLETFd8DO9NzfXz9tZn1LG4bk/7o8il4rnExuW0O+MlzknRqLmRsKb6Q3wzAF2g6hBhRm0kBLsJbBjhXbeGOQx1lCA/MSx9RDUaspxE5kZfk210
+ T1AN6ew9
+ d0dp+wHh5rB8yuUXnwQC68TKcCb+/v0NWILNgGobWW/TKtQOPsEbUUXx+EkagOGWgyP25uIdL7gw4p7xihB8uItshuvIesiGMYAhWq/GO6entCighSr3B8OshdL830HyySwJHP+wywxpUFoziiGTaAsSORoUXBHHEHUs4B2F5yXlv2CddKCWAfyW2Hnkpy7U4c7TZIxCZY9Ts2OEdK4dDwhHL9Tlp50SuecWVsFy2zTYHZ+gG1edzhinRt8VDCaOfr4SVOg4tEJljbffjVRm5+G0M5yoloNvpCrVNMw0zJq50jrXE51lEvonhOWCXXC9PrENPKObtYCWzqmI4w7aNWcplW2SNCHQUD9MUfwqlWvakV5EIcPcSr3hRyAV6b3AKhtMdBsP1GN4HMo00p8icRxLYDg3ks4KRZ8+iA4NsA+luGId/J9XeZTVEEZT8KMKKveDGD7gHiutenNf2V5gPLV+XETp0xlCzlYPQXo7M/dIS6zfPSc8rampEY6jsInT/zJM3efZ0SYOaJe5FQT/hU7MQ8cAuQAPno3kdpN2Im8nq5ugqD1Z2LXK/7IpgJApeU4nAB2+pSw3/EgWHOVSnqELYomtSuflAc4zudWue0h+L+QKbk62hQNIVdW4PLsN52uV9NsWT2j8dT3kVpuRShwtidFliYxUhqpZgDHyM8uSfJCu7upNdGzoPkdvx8Pug5/MucmPweRh7WSMztB2S8PSMPoyPbkuXJmqNJMJZpEWPtz4KTazZxUlxTHT6Un5PD7B10UQX0WZ/7+lXfBRrgXgRQLGmLX1XyxyHYpIbZBmpcDmsx1hIgAl65BnJNWbgVS/u+EqEy0bXCaDDZzn3LOJKqFdfo+WquCc1
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -159,8 +130,105 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tested by applying the series on v7.4-rc2 with 4K pages, doing VFIO
-passthrough of NVIDIA GPUs with nvgrace-gpu-vfio-pci on GB200.
-
-Tested-by: Abhishek Shinde <abhshinde@nvidia.com>
+On Tue, Dec 01, 2026 at 12:24:07PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] riscv: undefined CONFIG_RISCV_ESP32P4_CLIC leaves ESP32-P4
+>   cache sync dead code
+This is defined on patch 01.
+> - [Medium] riscv: missing ESP32-P4 PSRAM cache sync in
+>   flush_icache_user_page()
+will fix.
+> --
+> 
+> commit a93787bea05c89af4cecca5e149bea63b6550ca3
+> Author: Vítor Hugo Silva <vitorhg20080@gmail.com>
+> 
+> riscv: Synchronize instructions written to ESP32-P4 PSRAM
+> 
+> This commit adds ESP32-P4 L1D/L2 writeback and L1I invalidation routines
+> for PSRAM instruction ranges, hooking them into kernel text patching,
+> executable loading, NOMMU mmap/brk, signal trampolines, and
+> riscv_flush_icache().
+> 
+> Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/system/mm_sync.html
+> 
+> > diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm/cacheflush.h
+> > index c2b0a2928f067..b87b06292606d 100644
+> > --- a/arch/riscv/include/asm/cacheflush.h
+> > +++ b/arch/riscv/include/asm/cacheflush.h
+> > @@ -75,15 +75,26 @@ void flush_icache_mm(struct mm_struct *mm, bool local);
+> >  
+> >  #endif /* CONFIG_SMP */
+> >  
+> > +#define flush_icache_range flush_icache_range
+> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
+> > +extern bool riscv_esp32p4_cache_enabled;
+> > +
+> > +void flush_icache_range(unsigned long start, unsigned long end);
+> > +int esp32p4_sync_user_text(unsigned long start, unsigned long end);
+> > +
+> > +#define flush_icache_user_range_checked esp32p4_sync_user_text
+> > +#else
+> > +#define riscv_esp32p4_cache_enabled false
+> 
+> [Severity: High]
+> Is a Kconfig definition for RISCV_ESP32P4_CLIC missing from this patch
+> (or a prerequisite series)?
+> 
+> RISCV_ESP32P4_CLIC is not defined in any Kconfig file in the tree, so the
+> #ifdef CONFIG_RISCV_ESP32P4_CLIC guards here and in setup.c, sys_riscv.c,
+> and arch/riscv/mm/cacheflush.c always evaluate to false, compiling out
+> all of the ESP32-P4 cache synchronization code.
+> 
+> [ ... ]
+> 
+> > diff --git a/arch/riscv/mm/cacheflush.c b/arch/riscv/mm/cacheflush.c
+> > index f8ead7cb7c7d6..b8cebf1882105 100644
+> > --- a/arch/riscv/mm/cacheflush.c
+> > +++ b/arch/riscv/mm/cacheflush.c
+> > @@ -4,10 +4,147 @@
+> 
+> [ ... ]
+> 
+> > +void flush_icache_range(unsigned long start, unsigned long end)
+> > +{
+> > +	esp32p4_sync_text(start, end, true);
+> > +	flush_icache_all();
+> > +}
+> > +EXPORT_SYMBOL(flush_icache_range);
+> > +NOKPROBE_SYMBOL(flush_icache_range);
+> > +
+> > +int esp32p4_sync_user_text(unsigned long start, unsigned long end)
+> > +{
+> > +	int ret = esp32p4_sync_text(start, end, false);
+> > +
+> > +	if (!ret)
+> > +		flush_icache_all();
+> > +
+> > +	return ret;
+> > +}
+> > +NOKPROBE_SYMBOL(esp32p4_sync_user_text);
+> > +#endif
+> 
+> [Severity: Medium]
+> Should flush_icache_user_page() in arch/riscv/include/asm/cacheflush.h
+> also synchronize the PSRAM range on ESP32-P4?
+> 
+> arch/riscv/include/asm/cacheflush.h:
+> #define flush_icache_user_page(vma, pg, addr, len)	\
+> do {							\
+> 	if (vma->vm_flags & VM_EXEC)			\
+> 		flush_icache_mm(vma->vm_mm, 0);		\
+> } while (0)
+> 
+> When __access_remote_vm() in mm/nommu.c writes to an executable user VMA
+> (for example via PTRACE_POKETEXT or /proc/pid/mem), copy_to_user_page()
+> calls flush_icache_user_page(vma, page, vaddr, len).  Because
+> flush_icache_user_page() only calls flush_icache_mm(), L1D/L2 writeback
+> and L1I invalidation are skipped and instruction fetch can still observe
+> stale bytes from PSRAM.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261130122328.280061-1-vitorhg20080@gmail.com?part=1
 
