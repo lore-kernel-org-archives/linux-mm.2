@@ -1,126 +1,169 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 507C8606A32C
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 216DB606A32C
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RGjdP6eS
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=VIxGBZTq
 Received: by kanga.kvack.org (Postfix)
-	id D8F026B05B3; Wed,  2 Dec 2026 16:28:40 -0500 (EST)
+	id 41B496B05B9; Wed,  2 Dec 2026 16:29:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D18FC6B05B4; Wed,  2 Dec 2026 16:28:40 -0500 (EST)
+	id 3CCBB6B05BA; Wed,  2 Dec 2026 16:29:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BE0CE6B05B9; Wed,  2 Dec 2026 16:28:40 -0500 (EST)
+	id 26DB16B05BB; Wed,  2 Dec 2026 16:29:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 952E86B05B3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:28:40 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2213DA0507
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:28:40 +0000 (UTC)
-X-FDA: 85500332400.23.7339AE7
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 276C41C000A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:28:38 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=RGjdP6eS;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf20.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=mhocko@suse.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id EE9916B05B9
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:29:20 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 804191204D3
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:29:20 +0000 (UTC)
+X-FDA: 85500334080.17.0373A30
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 7C797C0012
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:29:18 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=VIxGBZTq;
+	dmarc=none;
+	spf=pass (imf22.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.47 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796246918;
-	b=Z1M9kg2SO+LsxMt0I/cUtxrK7iL1EKr808IAaDgGysXFSBOz9hXGhRuzaUqjR98w8SsZjh
-	Esu3yTtqCf/mjwdEK8N4rUJ2DHiwqjxXhhf6prMN5WkbkB0T9iXs4ld4/k/O9pviMz1Q0i
-	kN9D21Ce/B9KcKERB/cS47ivoIsDKSk=
+	t=1796246958;
+	b=atCzV24SpGFdAeifjn0ZWpKwa2929ZKSZYyUVXhIAsz0schxTeqQo5Qe3DmnsK0B+PVWRq
+	WkiGYAOzFITS4db01/UzzwaljC/EkS8lLoePqrhYw3G8X082ExVYwC1qOFPLODC/ynLx3d
+	6g49XMPSWh1HktTlChnJhd38h67YCrs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796246918;
+	s=arc-20220608; t=1796246958;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0kGzKR5c5Y/5hdkPgSTssq5XehHAnfR41JGYw5+5GQA=;
-	b=lxYr5H/jZ3g1yMKGYDHRv9ukpyzl2zZFKgAq0GBbGq0XjA9Yh6ILFvmk30Otu/AoYwnVJw
-	LY6OpKfLZjFF3WOx58SdUlXQozAgIcu4oOrQVoXR31yEQbuunAWklGyiUs8avvMr7VhZPd
-	bkSvW5I5PWxwqMz4HG2igFVjnPmYu6c=
+	bh=R7l92Q2RZTEDdNTwi9jvRUcTTuCpooX/Nn0bZBc1K5I=;
+	b=LvvQyVgEWaU6KaCkiCh3VxRLMmqkr0Fdd1vQ8gqKhvyMD2pQYYnE0JETHLdIJeIK2yrEIj
+	DWivoMSElwnzpUbtQQ77MO5t+L4MqiNblbOta2BwaiBI/CxqrK5haaa3c4EvPoEnpITMqL
+	0oA752gMo4QX1AJC+3GfRQMV81/mjKs=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=RGjdP6eS;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf20.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=mhocko@suse.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb606491faso69851465e9.3
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 13:28:37 -0800 (PST)
+	imf22.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=VIxGBZTq;
+	dmarc=none;
+	spf=pass (imf22.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.47 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9213922de73so130523206d6.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 13:29:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796246917; x=1796851717; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0kGzKR5c5Y/5hdkPgSTssq5XehHAnfR41JGYw5+5GQA=;
-        b=RGjdP6eSaN1TDCX51V6RMhG76bWeNmR6B/VhayqPfwEKWN6W43LmA8oJsUPKV9fyK9
-         /tZMOeqCidxT1PzDRtrEhkud9rdERwaYF66Obtd+CqWSH8wBzEGq1r3Z2jJs6scMBKcY
-         R07xMshgsRwxGjrJh6YnYTxgIWt7cAHgLLbnWU/tad6bJJEpoiDX31Gwn6JzSWZ3PiyJ
-         8Y4kyNgJLcS7VWWKMyFbff+gSkvpFx4BscAo7K7DWPC0j2L4X430ExBm0u2MaPZVuR3n
-         WACtQo7qM5srRl5BCL3B78Ai1YKwoWlwgsPSPQNQOEGmx42qzQ1SfXzkPSgFSoLoCb/V
-         314w==
+        d=gourry.net; s=google; t=1796246957; x=1796851757; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=R7l92Q2RZTEDdNTwi9jvRUcTTuCpooX/Nn0bZBc1K5I=;
+        b=VIxGBZTqPyjfeyn1DeLb4wTb/2MSyOg2JgtiEwC02fvmCGb3k2iyEOBA+9CwUNEQDY
+         NrbUVV6FunAGvQ1eu8ubzF3hR6moAn863+zPSK240x+vV9BuXTvOvHdAyQb37j4mkaKc
+         mDAIGejQrJazRv55Tt1wnjqYmTmrONySye4LWcgWYXK2NDYAHw2PiJG+Xz38Qg+uQQeK
+         dy9cI7g+MbEZAPMyr7/9VCIBVD7YhyVDf2U7JK6cZ0fEpZRIhnhfgvlJRKfz3CN5wpJu
+         6QfIJ/lbrROgkpXVKB9+v8m+NUIZTY2ZpnCjjQ507uVdDxFlR+64YJ+tsYkiI+CbXqid
+         LRbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246917; x=1796851717;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796246957; x=1796851757;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0kGzKR5c5Y/5hdkPgSTssq5XehHAnfR41JGYw5+5GQA=;
-        b=zwRgPbU9cu6rDVIhs7ItPwyKl+sLKJ5IgQuGBHiM1Y/JtMwi3oyLKKVVIFqsv8dNjJ
-         2NwY7EPeVO38QzuBsglqT7bzan6C6iJVNylZDTK5h/ZLN7bFldGE6PIVjc9Yned/CQOv
-         +Aw+mgeAKVMIsi319btOv5CDfDnqu8wcgTj7JbvaX4whcsBpTKRtVgm5mMaB3Z+4buAh
-         Xt1mP8/Lf8JR31uWvvdYoW6bpUx7VT/Un9uh1VTyrH2nQFDnNYTjZPTicJmOJ0wDCFkB
-         WJAGJVvJGXMSzzhpa8XEeN06X1ygNb7GGgfQYZiKtIaruEvcEQy7B4sD67w/9s0MUYND
-         SjNw==
-X-Forwarded-Encrypted: i=1; AL+hErHLr/Mj320ShOTgwPVuh1uQBCUIqs2K8ZWp8TPt23toVxU+b0LNZAXSme8JaG+9edmW/izoWW6gQg==@kvack.org
-X-Gm-Message-State: APuU4Z9glO4d/WaIp3/yFgjDOt5fHmoXy4lauiaJnH+DnAdK0MHZiR4W
-	z5beHJmYvNFRQTitjp58kLNqCeVdtQaOnE/6atC5kewW9171+jzlpYYybUW+2IXF45Y=
-X-Gm-Gg: AZFdTZftWFfWllzgSFH8Sg/BVsH0lZFsKBwuqfJajc7V56vcwCRT7vd8/aM7YzYN14r
-	Iit1jOKsuVXS6dGbIej6tuGLsWCxYOy9s3dvysZwCVi6SeiWmz2jIaYz+IvSkFGxHFuUX6SciF2
-	kJkh6sP9M5vXNnTjuVPKTagUYHNt52im+GiHv8B99DQV6Wl/xu9acGlxyeY22LS+Ru4cWlCU8HD
-	vfxzwdD5hvRwkXy9YmUZwHLKbEHDgF3Uxo7qUKGyBCq8dlnbwDsbR7pMhinkgmwZ8k91U5ozGEy
-	+rZwKjd1qYojd4FVrsKyVEO7JnhAnO+0NDPgYbnQ44rW42p2FdLexJKPTqFEhoy88uAB+8rvVSu
-	Ml22QXrQib+IB0r2TIwVXeG2+WcYcZaH2SKlDUA0RDd4VR4XtZuj35bWNpjU5kE7MSkc8A+8PtA
-	O+qXXtONAQ0SVczIIzHsx+grLhzEEwLw37VXTsmvVpIQsJd28v5PG175+agiFutXn/DgGC2d4WU
-	AZWtdUsqSDeCsu3e7gNln0tCOaX8Z6X/ZHr3noOPgbu3id3FaOPxJvY9mhLtl/wJjvfWW8oAtUa
-	AUtUvBoKhLjUPd+128ZLYKnzEXeSG40adnqoCKo=
-X-Received: by 2002:a05:600c:1d86:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bb8892099amr871415905e9.30.1796246916603;
-        Wed, 02 Dec 2026 13:28:36 -0800 (PST)
-Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm17598715e9.9.2026.12.02.13.28.35
+        bh=R7l92Q2RZTEDdNTwi9jvRUcTTuCpooX/Nn0bZBc1K5I=;
+        b=wX7BmsZRJ2JFOsiTkwlSUEy57Tc5pvPkCDMJKwqHUIilz+vz8FThBNN3fxm2oLSXan
+         qCXAdscq8fsPhahX9Icu3ELkYBJCsnIALJR7+ihjTHjY4aADEofG1sE8/2VaJfTOYpZV
+         mRz8IDw57tV+3HlL0TvgTYipMPvevR0ArR80I9kgan7vq0qP/uos7DljwKNxh+vlpmXY
+         aXCmLkXL0sA2UMBfAk9RGSgQ20VCh3N3oC/nvpe/7Ko7cPsDhC/ltRA5cWfY0HQDIuAd
+         o5cRFalQZ2xI4zZD2GCnbcpZYwkIR7+5oezjDZvqWBpMU+rXzSe2vu55WrfpTO37uDkn
+         t3nQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDbUzRHVWMdTfiqa9VS3hss3Ce6mEHbBhjWGE/GyeGh9xzZy58LLPRz7x+ATQWwzMGhXQ1dg1rWQ==@kvack.org
+X-Gm-Message-State: APuU4Z/QnzEaLmgBgMfUY4IBXYCnHNOY8zbabhA5/UT7HO5smy48hHR9
+	WSxorN3fKA4aDRBz6kCbY0tEgcwP9XPO1gQsXPXhfxI9sEh1XTwCZZz6XMQUCvO0OyE=
+X-Gm-Gg: AZFdTZdMZpGyeMuWdEygxxpeuj2e1gxgRdXz1vPNPWjswKibER0iVO4z255BiyryCbq
+	DAT0O0kuBJm5USNcRnfsohis6icO8YJpc9fiHA80aN+cIpdff2Q3TBwRmynmWnLb2tR9Wc99aku
+	R5quB5X0C8c4YvuwM5C9kYyywNHFopTZg16ohd+utpS1MEzsNLVwNB3c7YeNhOyLfV5O9gtMWaU
+	/L77YbGlgPR9Z80eR7bOJgMJAEV+aLp6tpIN5b5qLwaU+5oWBeqp5FgaU0KH+72SjKUx4irxe7s
+	75ppIYDNt9A5oIV+ajuD7GrcqAWZhJ9af7uSMi+tbU9/TUWwNeJ7ZfJpRPcqMpKWwC7auvhAaTQ
+	1J3tk1DXH7m3X05/VuomDL+Tg5CT4qBBBXe7dP+4AdV6cSsILiGonq/JTWJJj9NLrAOMClhatA4
+	7bMTRaw+FEr9MXhjyrmGuOPnHBiqys2FpYZ9PJp/AWlUJpWKiOsqg+9RTeNEYBp91dEHb17FT4b
+	mMOBU1ol0bO8u575QqXXJz/jIH+3BfCtyj9SEMXnOB964vdBaF6vu8pWtVegXJLg7NXR4O2U+eU
+	nS2xBCnPt3xYM4ZQ3iWhEQNu2lqae+u6rLbMgVem9dNsJkTps9Sei8e1XuhxwpYyMNxUkXbzWHd
+	qLY4AUeU=
+X-Received: by 2002:a05:6214:41a0:b0:921:b98f:7b7e with SMTP id 6a1803df08f44-921b98f7ba6mr150223306d6.36.1796246957530;
+        Wed, 02 Dec 2026 13:29:17 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f2186sm365958666d6.29.2026.12.02.13.29.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:28:36 -0800 (PST)
-Date: Wed, 2 Dec 2026 22:28:34 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	LKML <linux-kernel@vger.kernel.org>, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 01/10] memcg-v1, oom: do not sleep in worker contexts
-Message-ID: <axCNgqe_sdvlbQFk@tiehlicka>
-References: <20261202095450.296675-1-mhocko@kernel.org>
- <20261202095450.296675-2-mhocko@kernel.org>
- <20261202191536.565275-1-joshua.hahnjy@gmail.com>
+        Wed, 02 Dec 2026 13:29:17 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202191536.565275-1-joshua.hahnjy@gmail.com>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 276C41C000A
-X-Rspam-User:
-X-Stat-Signature: 3tepxj4mm9xtoi4jxnybznkixbzdb8tk
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 05/32] mm/shmem: don't pin inodes with eviction held
+ off in the huge shrinker
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 16:29:15 -0500
+Message-Id: <179624695522.2841792.15334442200160929358.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 7C797C0012
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796246917-817029
-X-HE-Meta: U2FsdGVkX19r+qf6wCN1C073RNV5DKyeh2mpq9gmcy030l2Z6E/LCdkAgsFCIFa8312gO1QEWPP4jqV1k/JQAcOyyeSLeOuSuixrirUaTZiqnao3gl0fxk3zgT7ZpAZZhdhC5GkEwAtrjDM+4CDJhu0loERufeFipaN6hFyNPJzlehtejPLL6lY5aAO8SzLej9aFfg6KnHBiJhxA8KsaRIVDMJepUyAndMA62MzeJeniesN1v9Fu0X0LqXW5fLYa1ZamqrlIwNyZkPYXtQ1xJNG/m2uAfbemj+po1818NuVJwU2pX4Ru9klqw2CPQWtkrEm/ugBxG5riRpaDZHkskyM4e1nem+rzIbrAMRzXSFa+jw8jXMTONQS00vu7ZsVLjqgur+pSZqLdotEVkGJYcGyddJBmBQPAOT+xPvW9HKtbmIFQcmiZa8r/EYGDzhf+hEizlm/OSrvn5Pq2kVwSLxqTpLBpZE8NUz8IhPTaMXoArIB/w3fJkWV6kr718EPKy9qQ6WiEI7Aom8SfgMYaz6AhEu2CYajRa4Ij4cf/waCjJf8tDpLUy+9fNiDy6LkH3VATuZ4ZwZmvGV+8ShbWBjYorPxQzvIDU4tjSaDe8IjKTE3SyhHDCrGHMT1DCLmnjC5EDi1yQYaHVBy4Y3NDyreSYRY+Qrj5Ajc57wZR5YJiuu+j/eYsS+uONZ0Zun1Anez1HdalHu/+w+QcrCHGvy2doy9nAiiUfVSiT3HQ9H1kePXck6JpHups/ERI5s/CeTb2eg2P5dFNL9eeCcIcm8X4du4aL9L6y5vkxIeabh1mZjhGsk0VHU4PLuvRfG9KGLgbwt0RkvjYZmsFmC+t6hHK5XhSDkx3bQUkwg7MASkeyZiSQOto0U7siKIAk6urmc+w2coTfFAx+hvsZncDhkqhRTHOQsNyzm5pzR6wYORYRtDlGAwjVivrrfMlf7y86azhBVW05wlKAqHlJEv
- 1tR03amp
- wDkRmhc8vfaIblalm84kZ8zr3wK1/5W5SowHsUWTdDx/MH0NZLmpMarTt8FacgTMY7P7jL3PFFGJLjET3QrWG6fu9nQCiIhY1i4r68mZlqfJXuo+th5BnhPmP/knfvWMVwUM2UXky7HYCIFSt2H6BcNWNtUSQx25Sbdew4dC2gUoFX+dNlCnjVLK6RakF9cENBbymggMe9wUCrwL98PCD1h5ZYEPjwMQ7bkJr5Se5MyY9mciU53l9AcLD6/PKS5GYeVWHBJ8OHyHe8KDXFgb+SZ6E9Wnr11643U0EsgtpL88GijazIDlXumYAwy15sRToOrwINrxd3vJXNq6d2j8LiXfw4cGxhI3CvKc5rqLO6ZWATzPoj/AzIKQ9PGX0N4mp1uroIkkiOQ/xEr5GGmMRonjJItPO1pzED8rJcVTDFsg4JuK628Q1DM9q4bnyMhPoo9HpxreKnwgVGmJ2Ns/P7dHUo98MSCvubUpLyyT9M5VTtMEkTgU992ZNwDgruSK9fckMGuZXhfraxPymngo/z/lEY6h5QuDkj9MlHeXJn5gyNYVKUeEqChJCfzMZ6t4u0hiIC3myte1FuxJr3ORNcFqf9L11hyClxlHEk/nd2rYxvENO+QVTyHd8ax4O67XBseEH2bdYyhjLbaEMP+UWREc0dLMiDz8ZVYVAjTeb54KYKetvORxDXFfecI6VpgdqrsCg7pEqTH5G10T38NJGw3sOuPyVdrjdOJmSTdt2wwrF11rcRXQk0rjU7n393Cq7zc1v
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: bpqjgrjahst3hxhw16pc4thzjdgr8bm3
+X-Rspam-User:
+X-HE-Tag: 1796246958-445880
+X-HE-Meta: U2FsdGVkX1+4jjGnUFbjfLho7v4wlu4j36VwRDiptXEbOcJTiHMN4jHpn0Qtri2cyTVULHCZMNHwarOj/u2vCLkZ9SStDhC8L+euCstEVES+qTunCZ0lTHbtgJAWP7c2HjkNhSu+bkUnim77zHI0UTuf2cQKUpXdJx6oxSudNJ7IO0vAkxv/E/lRtB5gSCvhr1EYkI0e1rGN6mH32gSkg8lZR1X2gFyMgmEMBIt1IkT5EXfDYS4NNrhVEkeEIj66Vi8jYp5na3Gb99y4TZWAlHYzQ4Jjbf9qRztGiaKRf3ehlFnG1TyukCUDv0T2n25d38XJb3uM9+oUtIpUwUUhHezReqAKxaJjMbPlV3MU5C6X1SKIah1p2fVuVZq1BEwbsIaqm5h5kbV12DgcMQ13QRDovgKsFcfMLDJtoWDK4p6woLJnzCTObJG65SY0QBCSnxLKYxg2x3UScBIRu2Em1AQE7OtJjUOBEj8uKx+9/VXCbV6wMUO8tpK30AytzEh4SNnnC3xfrrApqKXqICYxB+b/C2KjfdZFLLy1ByOaWkG5l160GWd48nBIrkHlBSvZ5clIudCYvhMCgGqaVvBtzMMSNFA3eqItFLS+yM4x1cqL1cxh2n3JANJBvaGodavFe9CdUgz5geaW5lxDwiWlaw1jDk/W5GDbpMA8j0zsMztrxvmFNudsIKtRq6Q1U+W06QtDKv0bx0a9//+dpnMhSAcNjlc+3G4KjuC3vqfwRdLVFXdU7lFTrRckNlpqPP25y4PbpHjh0CuuSPqadjxq4sQu+k8w4uRSs5GTrmTJREbY3s9KwOJuGM2vOnuBJjwRZaoiD80RkSnUlfzCzyO/6tdZwHUtBeE/EsR7NrByUrBFMGVpT/ySao/EDHLzVXB9T9+U7f+v3reyFdJpHqqXCBOAexyVvKWkYaaMmRPO0Q7O5b6dtJeMFX6zzVHrWE8XYd7slmKrjlqSo5t8zS3
+ oTJ1h39I
+ HAcWcXHvH8VKINYJddq+2ss1gswb2TpzyK0x1gAWxuI03yi7zvh0iYyhAO/HcA89gxWJqJo75/pLP5S+rdU/UZT+LW+BMzX7QF2dO55CQHo9IHfEHeEQ6Dh249tPqPO2OI5xV5WGJLRpGvByyKEYdkB9nd0GCo2+JYQ/PXZifwq2kXmPihtumN+hnqEJz4sTfWpI/HtJU81sUCKeEsEoc/2SAmuS75j6VMsi4iKcy10CcFYGU5Da3/3sMnx17jAojkbHGlDgv7gIbxuAlljV8z4hPKEzXe8GtTDl7npfzvgqsiz65i9x8fiEu+iAgf7YITXy82RQ0rbQBnxpU5C9mtAya4QtYyKkLy+Ff/UVyxxuOcZT0zG6uFSp3SFFg4XCH7EjHKo1JivKcXUryrrQByjUNC0faJ8rEqQ2i7slrF475kfVY5r11g2K9lma/vZEjU1Yam1oirZnXTC6EREK/5WOQCnl2sb4tgAQ7Hv86l9jvusOjrAaFK/baVxU0scdvNY0J55nP7dp4qlZ/eBl12xVBmqmHGWFyTbgu6DGlJwzJyBP0nBd7Va3pl6mJOOlMr4u7iVOWIBfXogwaEVnDp1Rk1w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,89 +172,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed 02-12-26 12:21:55, Joshua Hahn wrote:
-> On Wed, Dec 02, 2026 at 10:53:54AM +0100, Michal Hocko wrote:
-> > From: Michal Hocko <mhocko@suse.com>
-> > 
-> > SVA device faults at the limit of a v1 memcg with the OOM killer
-> > disabled can leak a css reference, or cause a use-after-free of the
-> > memcg.
-> > 
-> > handle_mm_fault() enables the memcg OOM handling for FAULT_FLAG_USER, so
-> > a failed charge can leave a css reference in current->memcg_in_oom. On
-> > VM_FAULT_OOM the caller has to drop it in pagefault_out_of_memory(). But
-> > iommu_sva_handle_mm() sets the flag for faults that it handles in a
-> > kworker, and never makes that call. The pointer stays on the kworker,
-> > and fork copies it to usermode helpers without a reference:
-> > 
-> >     kworker                            usermode helper
-> >     =======                            ===============
-> >     iommu_sva_handle_mm()
-> >       memcg1_oom_prepare()
-> >         css_get()
-> >         current->memcg_in_oom = memcg
-> >     call_usermodehelper_exec_work()
-> >       dup_task_struct()
-> >                                        handle_mm_fault()
-> >                                          css_put()
-> >     iommu_sva_handle_mm()
-> >       handle_mm_fault()
-> >         css_put()
-> > 
-> > Fix this by explicitly avoid oom_disabled path for workers. This would
-> > simply fail the charge and bail out without triggering the oom killer
-> > same as if this happened outside of #PF handler.
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> shmem_unuse() disallows eviction of an inode while swapping in its
+> pages, and shmem_evict_inode() waits until eviction is allowed again.
 > 
-> Hi Michal, I hope you are doing well. Thank you for the fix!
+> However, swapping in folios will end up allocating memory with __GFP_FS,
+> possibly triggering direct reclaim, where the superblock shrinkers can
+> drop the last reference to that very inode.
 > 
-> This was a fun fix to review because I wasn't entirely familiar with how
-> v1 handles OOMs when the killer is disabled, so I got to learn about
-> this mechanism.
-
-Thanks for the review. Yes, this feature is quite tricky because it has
-loose ends quite far away and a unusual worker context change while
-sleeping inside a worker makes this hard to spot.
-
-> The fix looks good to me, thanks!
-> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> For example, shmem_unused_huge_shrink() takes and drops an inode reference
+> to split large folios beyond i_size:
 > 
-> And I also reproduced the issue and saw that I would get a KASAN
-> slab-use-after-free before, but no such error with this patch applied.
-> I don't have easy access to real IOMMU or SVA devices, so I wrote a
-> module to exercise the path that you note in the commit. It just
-> mimics iommu_sva_handle_mm().
-> Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+>     swapoff                             another task
+>     =======                             ============
+>     shmem_unuse()
+>       shmem_disallow_eviction()
+>       shmem_swapin_folio()
+>         direct reclaim
+>           shmem_unused_huge_shrink()
+>             igrab()
+>                                         unlink(), close()
+>             iput()
+>               shmem_evict_inode()
+>                 waits for eviction to be allowed
+> 
+> Consequently, swapoff can deadlock against itself.
+> 
+> Let's fix it by not pinning inodes whose eviction is disallowed in
+> shmem_unused_huge_shrink(), effectively skipping them in this reclaim pass.
+> Within shmem, shmem_unused_huge_shrink() is the only place where reclaim
+> takes and drops a temporary reference to a shmem inode.
+> 
+> We could also avoid the deadlock by swapping in under NOFS scope in
+> shmem_unuse().  However, allocating a lot of folios under NOFS does not
+> sound like the right approach.
+> 
+> This has low urgency, as the race is hard to hit and swapoff is
+> privileged.
+> 
+> Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Yes, this is the most trivial way to trigger that. Thanks for trying.
+I was able to produce the condition where the inode was grabbed / 
+eviction stopping - but i could not produce the actual deadlock.
 
-> > Fixes: fc36479db74e ("iommu: Add a page fault handler")
-> > Cc: stable
-> > Reported-by: Chris Mason <mason@kernel.org>
-> > Signed-off-by: Michal Hocko <mhocko@suse.com>
-> > ---
-> >  mm/memcontrol-v1.c | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-> > index b7f286888507..f2391eea4e0d 100644
-> > --- a/mm/memcontrol-v1.c
-> > +++ b/mm/memcontrol-v1.c
-> > @@ -1100,7 +1100,8 @@ bool memcg1_oom_prepare(struct mem_cgroup *memcg, bool *locked)
-> >  	 * victim and then we have to bail out from the charge path.
-> >  	 */
-> >  	if (READ_ONCE(memcg->oom_kill_disable)) {
-> > -		if (current->in_user_fault) {
-> > +		if (current->in_user_fault &&
-> > +				!(current->flags & (PF_WQ_WORKER|PF_IO_WORKER))) {
-> >  			css_get(&memcg->css);
-> >  			current->memcg_in_oom = memcg;
-> >  		}
-> > -- 
-> > 2.56.1
-> > 
-> > 
+regardless, the change looks reasonable and avoiding the grab seems
+correct either way.
+
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
-Michal Hocko
-SUSE Labs
+~Gregory
+
 
