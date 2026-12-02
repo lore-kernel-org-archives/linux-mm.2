@@ -1,128 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7AA9A606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 01:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCF5D606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 01:16:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDemdvVT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UKvhcmHb
 Received: by kanga.kvack.org (Postfix)
-	id 7A6A96B05CF; Tue,  1 Dec 2026 20:00:40 -0500 (EST)
+	id DBAEB6B00EF; Tue,  1 Dec 2026 20:16:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 77F926B0601; Tue,  1 Dec 2026 20:00:40 -0500 (EST)
+	id D6C076B05B3; Tue,  1 Dec 2026 20:16:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 66E736B0609; Tue,  1 Dec 2026 20:00:40 -0500 (EST)
+	id C5B5A6B0600; Tue,  1 Dec 2026 20:16:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3E01B6B05CF
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:00:39 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 79BFEA7085
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:00:39 +0000 (UTC)
-X-FDA: 85497237798.01.45B2002
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 91328140019
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:00:37 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A61A96B00EF
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 20:16:05 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B132740161
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:16:04 +0000 (UTC)
+X-FDA: 85497276648.19.8B96118
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	by imf09.hostedemail.com (Postfix) with ESMTP id EA20414000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:16:01 +0000 (UTC)
 Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tDemdvVT;
-	spf=pass (imf09.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.215.169 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	dkim=pass header.d=intel.com header.s=Intel header.b=UKvhcmHb;
+	spf=pass (imf09.hostedemail.com: domain of yi1.lai@intel.com designates 198.175.65.9 as permitted sender) smtp.mailfrom=yi1.lai@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796173237;
-	b=gLGYJy6BKAC2mPe7xFVK8OUtY5dEAnQyMJPg1pf3Ck0Uyn7e0b9nOHlS28xSiuWzTVhNhh
-	Qzk7MamChLMZndCYzCON1tLei4nxjcN7IOPGodrrWNrLmLzlMgNluPpPfPHzIxY0Y7fJEM
-	/e4/DQoc4lddqDE6NyUSwA7D8ZefExY=
+	t=1796174162;
+	b=vMlpzSwDSZ1pcSwALRdCXKATeleI4qqFsm33Chf5LK+zSe4+2aQ8YirbXuqgl5fUqFLdpn
+	cJqIGjmUqZw0c4Sht8FxO8NN8faCH98xhLqIapTyYmyeylBBWqtF6NkofPsS9G4pHm0Hdr
+	GP+lHXUOcHs872oJiyTjs+KqSzESE0E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796173237;
+	s=arc-20220608; t=1796174162;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vKyUNmaglNBDmPnxYRLoaVhnFUjA39VVWNMZDXWxWuI=;
-	b=oEutIqCXR6WXqu3omMKKhi2nzR0jLLEYzfVQQUHvjYpqKoiYP0FqDzuH0okiG020mp5/sg
-	wN+ge6K81qGEmFqBVR64cXTZfPmUJno9vh0FRund/FGyV2zcd5ZEzEaByTC1ATeWnS9m/p
-	woPXs3PAv5Y9z1I19us0IY/DRwv+VC0=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=W/KqXYXo2V6QCenpkIm8sIj4DhyKGLxOVogmvhoZVoE=;
+	b=bf78Tf4lLfMxWLeKLk8XMaN/gfrkujPsP9Xd7y1jXl1/oJbpBvI/kR75Qkz2q/bl/HxLs0
+	hiqUcNgf/k1kqDHQEOHvrg0HnAyQdYSuU9N7yiP3JJK6qWyEL0DYv315EmVfqZTSML3obh
+	U9mWefAh7Q7zdfmJUQ6C2c4NIJUB+84=
 ARC-Authentication-Results: i=1;
 	imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tDemdvVT;
-	spf=pass (imf09.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.215.169 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso5663529a12.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 17:00:37 -0800 (PST)
+	dkim=pass header.d=intel.com header.s=Intel header.b=UKvhcmHb;
+	spf=pass (imf09.hostedemail.com: domain of yi1.lai@intel.com designates 198.175.65.9 as permitted sender) smtp.mailfrom=yi1.lai@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796173236; x=1796778036; darn=kvack.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vKyUNmaglNBDmPnxYRLoaVhnFUjA39VVWNMZDXWxWuI=;
-        b=tDemdvVT4/3QHS2KHFIL4BFyMnuwk5THl2b/KiOYw+o6vwBF5aWxKZrU/5JMTPxwLc
-         v/FZdpshy1ZAdF8cQf03as0dIGhsAzQJ+JTw1W7/qDvoXcHZgavIfB1XNLbJkcEhSExy
-         vl8AiQW6eMjWdCY8EVGUiW0aJaI2R4+8sj21z/L/RWQkmxL1NzlNAg/fSK4chFnWelrQ
-         M48vH9/42H66R0ea6E6AbJ3CNEgf5gqveNDtg3QDkLq5DmSovlD64qPCi63xzm8Cm4XS
-         8p7ik9hLkcvatFbMKaBt0MTnZOR8QK8CH8OIaPFFClCC6fps4FXepngVDC6jdDkCFtrz
-         sQcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796173236; x=1796778036;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vKyUNmaglNBDmPnxYRLoaVhnFUjA39VVWNMZDXWxWuI=;
-        b=gjASHfIVWArdjCNhtS8pinPRLYdko9Wi/EPJmWNMPMfj/kdXf2fn6jpQcb6nio+z0t
-         leP8vyp62iHAnf+iFxCTvCXb8EfLHLWvMk1jydf6xyFLbj9IPLjO9tB/SJ9rs4kkVhTj
-         Iv14FHPApGTLeYWdiXzdpPmKBWz7QnFDm9ceC09/5lDPnKkeCYednAqYmdB2PixjNVdW
-         z25mn0sOA3uiCdVTNoVMRgW3kNrEzYZ+O/8e8vnWRygDq6wI8CGaAS1G5tqB7u+JIYkW
-         EOTCOVuZZUTulVSOpVgkTAqY05cFRJMT/tsgnWO9WoYEmGcOYKjrwCGB0zNkd4VtgsUv
-         HvlQ==
-X-Forwarded-Encrypted: i=1; AL+hErH5CUR7xI1nFa41ZxejErmv69Xm/1sYZDyuPKl5F1X9ych9mpl3OjQyxUYw4sRP9ejbzWTHUZDjeA==@kvack.org
-X-Gm-Message-State: APuU4Z/7FzIYZlP6DRieqdT5YPnIFjW80AAcXfeWqzZZaGTfPH3hJsjh
-	7tRuBV7y6CMSfPkVKq3I/vNH2pRjlB6I4gK0XZgqyklO7ZdvuvPuYFdXtRWqKQ==
-X-Gm-Gg: AZFdTZcO0IW7Ug/Co0I461Nm/x68OlFFMOEWcygPFdZ5j3F6uGhfWuN66N9xtVrkipv
-	KXmDERNJbiP9aT0yH05mzq6XCPwHIQHqrEbBU/ZEnbqBoRfdyaRSFNVFXq6KwEeup3YZMS6D9IT
-	MeFcS27vybWJb8I2BAfR1cHy6TOXrrRz4Hv92NKAn/nVj8ATHTUsZ+SPk9nvL1lP7PDuGS8ApT3
-	bQWgKrxuiY8OW77+kOboxQMZCmQ04jv2oWqLlVLTUkCG73+Hntux/XR/emTTNQkIwX4jH/GKn6G
-	eLcwYG8jFZJesc6FT4XA1rzUd/j7eOuD5hyB7WEL9LlLRb6ZEUYky6GIfKv1fjFd/uqaPSXC/6a
-	TWk3dO1SXVrZiKcmfdnDM8s2S4lVigN344YpJw+lXNXQXIasxXN7Ueprqu3ZbI81vwxyYkoY2ID
-	L1TgSwyLoYZGw7J1xu+cjloLfEJem0mC/vJec/vLyP2907ocxghkipOOLl+JiYWzLVm9lvuGftR
-	N+QcwAGzlKk2WjiDLhp7uNmWBAPgTSavhOl80PiJ/RHmJIVbUB1wi3IjCjoB+4HDid+z7PfT0Rf
-	TX2tLrZ/M++ljhuZw10bzGYJZ6wmbVj/WqAGk0iPTix76JWZGNxLGKhqZODQfVSXZuQh1yRBlQE
-	L1j0SNGwNIA9cXFkHzTkhoX4/EdMkbYL5Mg==
-X-Received: by 2002:a17:90b:3f0f:b0:3a0:b312:1fbe with SMTP id 98e67ed59e1d1-3b41c9006d4mr54295752a91.23.1796173235997;
-        Tue, 01 Dec 2026 17:00:35 -0800 (PST)
-Received: from localhost ([153.61.198.240])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7d36bcsm27026545a91.3.2026.12.01.17.00.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 17:00:35 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 01:00:35 +0000
-Message-Id: <DN9U9SW75S1I.2VWPZ7BD0SWM4@gmail.com>
-Cc: <stable@vger.kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, "Ingo Molnar" <mingo@kernel.org>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, <linux-mm@kvack.org>, <bpf@vger.kernel.org>,
- "Sashiko" <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] mm/maccess: Check nmi_uaccess_okay() in user nofault
- helpers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "James Houghton" <jthoughton@google.com>, "David Hildenbrand"
- <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Andrew Morton"
- <akpm@linux-foundation.org>
-In-Reply-To: <20261201211926.3463573-1-jthoughton@google.com>
-References: <20261201211926.3463573-1-jthoughton@google.com>
-Content-Transfer-Encoding: 8bit
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796174162; x=1827710162;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=W/KqXYXo2V6QCenpkIm8sIj4DhyKGLxOVogmvhoZVoE=;
+  b=UKvhcmHbh6GZHTT7CkbIrNmAdZmo/PBNln1iYjvIiOFtynGwgt5KtbfD
+   6meD0/vww3+ulS9WfwbBcpONPmSnxZN96B9XrBT1OPzbzf50po3LkM+BC
+   3f0ej1j0sA6NfhULvfxsRBTh+FNMlT3xVBpaasCqWeXS2u24AWCNGhhK5
+   DAnAw0ip47lXfXWlCACVyE6EsRsb9o2t07Dtl1/ShT6b7u5A/EmREPEOp
+   bxSgF87YVoEr9mjbigx1QqHQM1q1k/MTAQ+LQgjb+ngRk5HGdkyQJlI3L
+   z1xglgQunSdmX0KGqwPXhEZqYfI2Ip9WqpdftZOHOvsr9GXoUTVjwYlI3
+   A==;
+X-CSE-ConnectionGUID: WSXWFZOuQ8O0GdelRLPsNQ==
+X-CSE-MsgGUID: N58Q0xsuTk62uCEn6obrrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4983269"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4983269"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 17:16:00 -0800
+X-CSE-ConnectionGUID: bEa3NnlQQI2YMlmnmF20RQ==
+X-CSE-MsgGUID: fI/eYFq+RJOPqJa6Ypi0Vg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13610916"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 17:15:58 -0800
+Date: Wed, 2 Dec 2026 09:15:55 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: David Hildenbrand <david@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org,
+	yi1.lai@intel.com
+Subject: [linus:master] [mm/gup]  2d9bcd3805:  will-it-scale.per_process_ops
+ 7.5% regression
+Message-ID: <202612020918.777eaba8-lkp@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: EA20414000E
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 91328140019
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: d6wkji5n5nug4uyq99oh3rht3j6jyu9y
-X-HE-Tag: 1796173237-381333
-X-HE-Meta: U2FsdGVkX18TT4WpUUyJ6w3+kroeWpzHbcnrSLYoRRN9Z/iQOSauw6vNkxcFLskS6GXnUHcVN9/0jfEAFp0IOmc1B835y/zH6OU+R7F/j5Kvdpww9tH9KLIjxmLC0HPvtYeJEsvra5CLa2eN8f8Bc96wGEYybp0ZAqmQAE9HF+0h9TVI1ya45HhxuYSPkWgZ3O+yTPxWOgzrlmD5YTc7JmZEhTY+FdaFkEVWS3v8G0GnUww+mDWy6BkqRguaCFM37YcOWWXMkNxun0H+0Hg68j+3/XQhl83M7tXRSo9zbGh52kAneLrXstr6rsCzQmnlOzmjlVG9rh4jEt3SW/06BZ839w+bDC+iMASOlKkXciLfPqC9SsCUrcjLUaEovxSjAPt88rnMTnQU0JKdTyTFZCTLDlhChB9ye3q4Qxm4CtwSd8eXxDk2sSHTk2VLvFQ4u/OUxFmRM0yP/s8EKcfMdTgQE3PkdbGmRNFI1Q9wTltJ12FvY7CFjn9G90I8yoTJuCJFZJRS+Tdol+mf5uYDEGqavpiN4DtpUJYdIMShSkDDVq1gmgr6IZQAAqGiqCJjSyY55fNQf+mWovCLH9YHUwFuhft2h5cf4f+VZWQddTvgj9OWUZb02+JCstcozf7r2XO1f99c2QvCM54ibltaD+mpnc04JnMRnIED8FZy7v/PlZydxKfEsAEOOBY1IhVBuRU+xMPYJRYPStyhjuTZBJ7Yk1q+DyB6KC0Q+VmEqX/Pbca6FNQT4TDXks3NWJm+nSEYbwJzBqn+OMiO46JgdH0qPTMMUMpr8UUvtSIU1eCbJeGM6FMEIkITn4RyBWvL9EXyeagAIiJmamX4eRnODfOm2MV2qrTfrCaljoJ4ugAqGleL1qomH2JakiK3pqBly0HHrNh3wVchIZJKsEVD38OP0mfA7j/AlR/W4KFRcWdthef8c3WPO+6l9ymC3xHfrRrcO/L5ccLmBUNW9en
- vkLi+CSl
- tDR/bYJtKKRVBSY35qD+HrhDTFnu6bpG2db+rYvu7Ce9MpYBNGLpdNAb9eOHW35WB4lVnAaipZXehTeYL13IMx2fM7n++mdap/cOTAC1ixR0qGxqpc2AOXUTaLOlohS2pl0c5m7tzyT8vZzzlKm3GjMFWQ/N+tqEL/z0RUwQ8a0yXnRo7CgvJyGmgXfjbyK0oL4+efWT6CfcoP1/11UsszovDEPY/IwpBQOKhfycVrf3KSvjVeXiVb4OZsPa0AZKlD8lZhUu9D9mVeGbIBakLfDN8PJoN8kVCV9eXMa9QVdqvtmuaSQaXf3r0lZBaMGrci4gS+p5H00g0uGdKOkOywrBE3rB6tjNOL4+xpqniQMdIhVimy0olY63LFhW29h7+JBNZc9m9ALwPkizynuLfO8wdCaMxbrzlFJcnBw4FVGVrNiq8Ylx7YU6t87wFeJdx6t1F+dSLsHR8UKMgqXWM+76B818lQXaqqaOaRij3yGRRFuZ48r19cAEqBje+3YpAf0R41jyTacxCT3iI1FIswL92ifbsVX1t6CfIwY0ONVRTLtFVOqdCi1PT1Cx4HaQQlH/FqsqNT0bAZ1pZrPAP1L9zoviETBuiPPal2xSvjTvraXuw4BskmbD2EA8lh6OMB6IiFfbrCNaHo5zFTzBCbmDAOB2797JdRbPScxo5tJkr5I0ZBtDKC+4NfD+A7wQUpMg1iHZuNristDj32yGXLMMXBXp1GwmZw8DSTZJejo57EEtakE9wbL1U7gphO5NggdGVzEnNLwHga36Udks/O6EC3HY0MXLUd5IBZirs8DpTejNtwBAZx4rkfFQcZSkbLu7zDFRo6mVjpk4=
+X-Stat-Signature: akmm8xfp5qgsep4xsu1jtjhmsempffuc
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796174161-520937
+X-HE-Meta: U2FsdGVkX1+0871d06ZMGLo4B7Y5jvUbeFapDao1CRN1mLHYmEatL7C9I4aY0wRffD9xjztIBrTLPOELGn1R/B1bjiVsbHjeidu/oHl1IdmNY72bu31XUee0YzwJrv80Q/9l+/8Fy+xJh1ZyIsPbyCTqDIe6xOgQ+CHQ/RsONdPSBb9RgqmNpECT3Oh44t7yHCH3Kh5F5gBVzCM3xlTx5cf3QHwqUA5I7ilyTL2jJeE1d+I0v7RRdlJDibzDS8BilVqZKe+uUpknJOjT2ovmzsiwFnQMWmXHD+4txWCFcBirLGMNXhnd6IG1sTAo9A0G6F6TwpNzHtLGh8NR4P6pKqPdWVo1C1IG0K0fs29iCxEDzrbP2bFGEoMSeumcmV/WkZ18zGkPfebI1G46MGsjNCOIDr4Zh7gWTXd2e1ybOVtKkcgKg6XlWaUacfdq7lHEoZklJGu0l1EXyzGvSoyUPAJpbzMw7Qg5X5hdKujMtA8G1EzojB4sQCP+e7A+ENWPcZEBjjsNFPhRhd7PJmVQkeiNgO6m5AVi4TiNY1xh/tL8lrroOUEEMzwdB8Saj/STAlLVGSK8znrAv5dK1QtpGp5r2SfltMr+oDjZzkxsMBE+VyQ/+rBIPGS8/hADDavP6RnNp7Na8Ba09v2QW3HslBk46N/RJ9s+N3/QHRRDgLxArWMYc1HG+b4JbHg4azQEg5ZeJ0m6aSy2x6rorvXmmIoZjwXnx6Mo7ZgKMeD39FH+9XIxUpkw8+xOOqqp7u1qwDQJU33ztl5nDqL+T4qaJUfFNOzqZKoEKLeo+vdXNExUe3AzuDwplKrkgHUYcM/EX04s+RtodDrDRxllm3mB24Z/6w1Fq+9fyKL3R7uoRgUjozSlQ4BOncJfcPWUUnpGlzW2BinqChyIa541tzoIaOnvrLwAeypUFEwkjNg0e3QZEHmDZHk27C1H0W8AORV1gaThTsJ8Ha3MmY4l7dM
+ blA0fpSd
+ Acd7jBz2XZJbwbB8uyaeikVdrkvINyGfKYbK925TZEwChzocndrlKWy5SFCGyxugaYNo/sI0kwlBxgI7mxhdjjAsC6IEgSqL9lZoTRPYZr+vGcsRVKgkRvf7SqfrtJopC1XVaVhHG1S7nAr8YkSOcbRxz01DvhyooFLxIh3GQ8UEyX2S0bO0Kf3zWpKAVtq65Y0v9YrpOa6vkgwemka9neuCl0p3p7OWOb/Br7CokEOwLMhFekmbmkR11waxQ5PLuJsOGHBuO+eefU4XrurLTZkdtIXMfGEY2FJt46V1h56+z48Ix/Sd0GGCld5KQ/0wUQgPjtPaH9NRfzAT6Fwh0B2/qVBQ3POnjgHn8ETExEgeBhYHCCFmy7WS/He8z7MxZiv5xS3StjqPE5Tf7GW7sroDgDthafpkE5prxjIEXfEEjF3YKp6OEKhIkRwRqiCwVMd67d4vNj6kfB0Z894nlJrxMt8Z83IjtFiE0wesABuGPgEwMlf4Ny//ttm9AF1zxOb0/HEu7I8zTP5H03eZ4y8A1h/T6U5Y5t9WON9a9/u3kE4yyNFoltJvHoB9iVKfWZttmDHL/T+LXvSa2d5jWNwYYefsJP4PzIsfsR0X/v8TAzFc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,10 +107,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 01:19 PM James Houghton <jthoughton@google.com> wrote:
-> Unlike copy_from_user_nofault(), which checks nmi_uaccess_okay() before
-> accessing user memory, copy_to_user_nofault(), strncpy_from_user_nofault(),
-> and strnlen_user_nofault() do not.
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+Hello,
+
+kernel test robot noticed a 7.5% regression of will-it-scale.per_process_ops on:
+
+
+commit: 2d9bcd380585abc436f055fbb618b34f98882004 ("mm/gup: limit pagecache folio refcount when grabbing references") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+
+testcase: will-it-scale
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 512G memory
+parameters:
+
+	nr_task: 100%
+	mode: process
+	test: futex1
+	cpufreq_governor: performance
+
+
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/202612020918.777eaba8-lkp@intel.com
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261202/202612020918.777eaba8-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/kconfig/mode/nr_task/rootfs/tbox_group/test/testcase:
+  gcc-14/performance/x86_64-rhel-9.4/process/100%/debian-13-x86_64-20250902.cgz/lkp-spr-2sp5/futex1/will-it-scale
+
+commit: 
+  b8ba6cc994 ("iommufd: fix cleanup when adding memfd folio pins fails")
+  2d9bcd3805 ("mm/gup: limit pagecache folio refcount when grabbing references")
+
+b8ba6cc994322267 2d9bcd380585abc436f055fbb61
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+ 9.199e+08            -7.5%  8.506e+08 ±  4%  will-it-scale.224.processes
+   4106830            -7.5%    3797536 ±  4%  will-it-scale.per_process_ops
+ 9.199e+08            -7.5%  8.506e+08 ±  4%  will-it-scale.workload
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
 
