@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35CAE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C76B606A329
 	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O+DP/LK3
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fb8pz4xc
 Received: by kanga.kvack.org (Postfix)
-	id DFFC06B05BA; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
+	id A56706B0623; Tue,  1 Dec 2026 21:39:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DB0366B0601; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
+	id 9DFEF6B0624; Tue,  1 Dec 2026 21:39:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C29E76B0620; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
+	id 8F5816B0625; Tue,  1 Dec 2026 21:39:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8CCB46B05BA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:43 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0DCE6160159
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 4D4FB6B0623
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:46 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B8B5E4016C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:45 +0000 (UTC)
+X-FDA: 85497487530.27.004DEB1
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by imf23.hostedemail.com (Postfix) with ESMTP id EF65B140007
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:43 +0000 (UTC)
-X-FDA: 85497487446.05.007F6A7
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 443FD4000D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:41 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="O+DP/LK3";
-	spf=pass (imf07.hostedemail.com: domain of 364QPawoKCJI5F3AG23FA92AA270.yA8749GJ-886Hwy6.AD2@flex--jthoughton.bounces.google.com designates 209.85.214.199 as permitted sender) smtp.mailfrom=364QPawoKCJI5F3AG23FA92AA270.yA8749GJ-886Hwy6.AD2@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=fb8pz4xc;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf23.hostedemail.com: domain of 37oQPawoKCJU8I6DJ56IDC5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--jthoughton.bounces.google.com designates 209.85.215.197 as permitted sender) smtp.mailfrom=37oQPawoKCJU8I6DJ56IDC5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--jthoughton.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796179181;
-	b=rlB0C7pv09jCjLDHtrCvb9gYul7rDGc7/mwEPYzy9l0RJdD7kFbpNypmqdWF4el4tuG3t+
-	9lJC29zJ3WiSiCLbrJjnwQTbJgqPg3cd+g5yKXzflVakbZ1GBs9DT+eBFMIJeQzyNUG5e1
-	2OCa4bwjaZi4arzK5q+iseS3nOc1cAI=
+	t=1796179184;
+	b=lOHKfbIP2tlBZk9a/IV+eUVeXqrgmwTED6w3uS3X7lANTuBvE+NuBLq95kyFwAL0J7pbHG
+	OhxTxnwYkEY3hWeY44do3stkQP4+iG+XPRj45hYt5h73Tq1UWzZEznKNSdNn0ImQ8a6eRz
+	GVPBjaKtKiv9NXpx0bE0bAxKgdpcs6o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796179181;
+	s=arc-20220608; t=1796179184;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xlOBT8x0wV+tgyk9xaufOuV39hP7kLI2luCCt3iyyds=;
-	b=VSMH51rNbl00d3Qi6wcL6BmqmM1GkhP9YDysEMT80eM58p+ZDX0eQf2fQn3HqprmVeeDVL
-	9Bm3lqVmxRclZ851cao0nifn27Mup4CZCq0mGSxAnzFfMWC9j8cnapsg1LTPt7ub2gqJam
-	+zaRRpCI/rscP/J0uGwuNxHv08+MpJs=
+	bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
+	b=nnnCR4JkSeP3vNpkhoWvWFiYRpse+sZhu//t+f/zCihtheHuKjVYNEpiob9syDWU6H7LMd
+	h/GsyDKSrzYdh8IU9kyYzxZp4s5yO9ecA8jYMg4t8O/nwTCvqN6sSlrSDfzosS4CxG+jPO
+	gnQ0TuVDf+aO7bT3+MqJrJo2vQorVqc=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="O+DP/LK3";
-	spf=pass (imf07.hostedemail.com: domain of 364QPawoKCJI5F3AG23FA92AA270.yA8749GJ-886Hwy6.AD2@flex--jthoughton.bounces.google.com designates 209.85.214.199 as permitted sender) smtp.mailfrom=364QPawoKCJI5F3AG23FA92AA270.yA8749GJ-886Hwy6.AD2@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso162501045ad.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:41 -0800 (PST)
+	imf23.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=fb8pz4xc;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf23.hostedemail.com: domain of 37oQPawoKCJU8I6DJ56IDC5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--jthoughton.bounces.google.com designates 209.85.215.197 as permitted sender) smtp.mailfrom=37oQPawoKCJU8I6DJ56IDC5DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--jthoughton.bounces.google.com
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cc7361c62b9so8104144a12.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179180; x=1796783980; darn=kvack.org;
+        d=google.com; s=20260707; t=1796179183; x=1796783983; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xlOBT8x0wV+tgyk9xaufOuV39hP7kLI2luCCt3iyyds=;
-        b=O+DP/LK39eDV0rVM/Dms/1QAgGWr2TaE5Xip5SAtMkH2KUw2Ezx98pzEQofH2syb85
-         w3Jczs0lCoy/5UTQXtKe23S0hVjjmMRZPFdIPzK5I9RfbKtHT9D1FcxwJAKzekb5t4Zb
-         i4lqZZ1RZaM5njRvBOV3fMRGO+Ktx/hpQ/TazmGKkGqfAD3rw7pRikoKjCj8J937ckI2
-         Xvxb1n+B66Nronb/H5nMnpiPA9T/qc3R13jtycz2Bi85dNginGjSPfL6xdy3NetpFTdb
-         ynqLmwV7kMRM7sMJcIT3G/8ktzeTbo+IlDh6KbJGG6J9Q856GuBwArG/qrBeVWEW9PSi
-         6cVw==
+        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
+        b=fb8pz4xc+3vdLwCX18eB1W/GZgeUc5XkoTyGB5JdPLH5UtaWdu2RaNOeEJInNW/lWk
+         H1mzwAfWVq430SdVdInChJRWVFhD95gkk0HP/IqtO+JYa2V0aSc41HdUSfTMzOkpao24
+         PQq5YmLdbedD8F9fQNb3NqwS5d3wLik0+rkYi8oRBzwPXdqNqx+xlstKjdL69Fl/gybO
+         5RvqVcf4sr004lHryuOQrJmC6XRjd/ocLbbR0Z9VJimiouqJ38UkKSeRbUDGt1J8TWPD
+         fJbxqKtnMwMY9lsCfg3RFbbzCsw2mQo/KoYWKSE7RLtkS8dgOwSk3VQBfS+qqTiLGT84
+         Wyag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179180; x=1796783980;
+        d=1e100.net; s=20260707; t=1796179183; x=1796783983;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xlOBT8x0wV+tgyk9xaufOuV39hP7kLI2luCCt3iyyds=;
-        b=NmEZKBbBpZETh1jP7wmstHAO5UQdh7JK6uI2HKfvvpbjaj/UoqdC3j418griqZT/xi
-         VTb6gIv0BMNsGuy7OQNLdAOCVAO9d9G+a+JfcgDmJlZpcGgpT9NgdLE0s+SUUp0EHapo
-         QwZ488wN9kc6Mdmpk6O44ZGPPMWpPIXM2Zt330HY7Hz26g0CpwrOQIzPOFWMhkYeGOB0
-         Ryfp17ZsgYGdnOzc84Oj4gvdgTcplF8PGG6MZ+lnR+TQEQ0yG40YZ1KzV94Tl9G/kHZ8
-         jUqAcZvu2Smud8m5q/WQLWZzy0l7U4YaOE+Xp3QHChIFbdGzaiC3j1nlbap6eDaQsPYr
-         2Jbg==
-X-Forwarded-Encrypted: i=1; AL+hErFL1YRvvSduhN84MSW6Kns/4Z1i0R9X7UQ4/Ygn1RoFSDeDsPaRr0OtM7uqwruNWXMkIMbZ6e89nw==@kvack.org
-X-Gm-Message-State: APuU4Z/TvD8myUcXYoVL15iUpGgL79wHJmw81WNap6m29XPOJIC6S9DF
-	hZ4gVaaI60tBmpT8nbiHB2zyKl0VIBMp8vthdfFqId8wHNPBV+bmBKlkPNWqidwdJQuB2lzfSS+
-	zJ7rRXvwohvve7pU9mJ5jIg==
-X-Received: from plie7.prod.google.com ([2002:a17:903:3787:b0:2f0:c7c6:ae63])
+        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
+        b=nxpazoIkcAJlqIbdBKl3URjGxB2aYel36Z5VB0qW2KEbS1PBm5X66fAXcUHFG5CmK7
+         ZXvQtGxx0e+UZ7xGA//3Txd58Rm+i4prwLXO1z13ORwXQYfKTb5aXmkn9eNUdgLVhsw5
+         0MoO0iWtWUwKQMo2FKsKQnIisK9ywzwUv7XiMb+gQ2AOhlu4aAHpFSOBbYNrL2eKq6Sn
+         WHQYSHgOjBSzVF9H/H5b27slrK82D5IP1+RMPazmQkkEYw4VTPK0dznWFdoGZW4uqevF
+         04SEjjiNMzjAjpsbotNwcJjDmjb/Y499suGvscWJSz/cjQfU5Au2NlqP/T37NIh+VbIR
+         RPng==
+X-Forwarded-Encrypted: i=1; AL+hErGofdwURqn3BPCLumD/3+pmAda4gRt+QIaOT5o04izSCVTVUBU0sECTxqgM67YnfD6baojXkzxLWA==@kvack.org
+X-Gm-Message-State: APuU4Z8Rqh5Jzk3v4fjavIjuGWdQ9hYQoAD7+4z23c6Zc2ZaLazGxFMZ
+	kOUk7h1hOB0OjsBGNRs7zmiNSA2PDU3E/OCgUKG9gKCy8PL3/lC/XJr6W9TDiNYqOnQnKsd+9rb
+	2kRFeJLBp2gq/7kLDSKeHrA==
+X-Received: from pjbgj2.prod.google.com ([2002:a17:90b:1082:b0:3b4:119b:5835])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:e5c5:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f03f27e77amr371944505ad.55.1796179179748;
- Tue, 01 Dec 2026 18:39:39 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:17 +0000
+ 2002:a17:90b:1dc2:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b532db0508mr18734575a91.53.1796179182548;
+ Tue, 01 Dec 2026 18:39:42 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:19 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-11-jthoughton@google.com>
-Subject: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
- current->mm is NULL
+Message-ID: <20261202023920.595207-13-jthoughton@google.com>
+Subject: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user accesses
+ without an mm
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -114,19 +114,19 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 443FD4000D
+X-Stat-Signature: zzm5ijn34865mqhjf1gr7how93z85j4f
 X-Rspam-User:
-X-Stat-Signature: n4r3iohtkinidw88cerjfaq1bhigjs9n
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: EF65B140007
 X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796179181-984288
-X-HE-Meta: U2FsdGVkX19751CguTgRwrYp6ZRqGktIM/MzWNOUEScy3TJ81gL9ggRMInrT0LCOEhyiesfyr2LwdmSwX7rnSTx5OjnptSbw0uVrj9b3l1CmcnxsX8/RFJXHtsNjj4oqbslUWvkEHfAqLfsUwA/Y3JDukgvkLDC9Joglf7Rsv3VeU6WvihOMlMh/uJJdS+JFIKjSGGAWrePEvWwn5SGg1Sofdrq24PfIZ8mv1Xz/bNwj1cbAxDHB9Rdd75TIFkvdEeQxzNDrT0voN8vQtzwb2JtjPbqBdRDUlLTzYtk1S48pkraM0KElOf/vj3itxTNbZaSQHD93+hQ9Oq2Ct96AOjyG+r0LstVyf6s/w/aLuVaAzfUsHD/l0VpOgQjFlTBbMbC/ybONpgwvoyRBM6bieOBIzS8TH91YEbomZu0oVF8E9NjYnt/fUyGlcz49Wb+/tLeX27M8NvG1910iuONfa81fJxyPDTU35XEfWAsPV2MgRwJsQGumFi+bBAL0wixpPOtEeuc/lO2iFjuHlmcP1uJqz5i+TzPATKN73jFtlCD+rPbZKNhLfCKXsciWusLiRQ9B+mNL/sCtvpEqDWFLZX/2+9fSiXxgejI5WpB2hR3DBGrrvCam7L9sjI+rEg/VIRPzv+yxPuxHXzSQkj/frNJNeLl1a0yoiwN2So6mkilFvW5AcJzORX7BdtmSaBuwpBAiUo3mVrTSy1LrLEiDJ8Af06C4uzR9BA1+baZYmZHBQi+CV8ueqspr4GKtcGyAtM2+b4VvwbskC5XXn2TWrkG8dZR7M25oFVdzl+n8mim7XpyRI3RmekPiBzI53y6po1zU4GMfS+h+oow5Le2wz4nRafzwOrlWjJdLlSGuODB0u2cs2Z3dpP/GjUajaBzez5JnHucWtR+8YcR7s5hNR/+CovYxbJohTT3rQhbEJjEKi50fP1+saDCYdotpcmkIQwO09Nq6WMfcuG7zEGM
- xldEad45
- wXhqSRbxbbOxJOSxRS9s6KdzEBUQ1Qvx6LXFdA6him9c2WMTJrTs42T289Y9HkONz54kraMBKy74FjgL46S2ax1h+HbPFI1U4SjAjSnTx4EYnzWP+byyCxS5c8WYSQua+P0fp11NTdwiq36aDD8RfhCxne4fNyRrW4IZpKcEBYFbTeq3XbcVEfl+Kk0VbmntwxciQ/xWuGZZTnX6dUhnZSE+vCIXoKmMLoaw+yCqR0EcXgypVD6fQFhRDlS6I9NbGnUwKpgIej/eYslnf0+GOLQgHCT3nEyldoufaDn+zdlIxx9LipBARVtJQceeWKvxVAbx5otosM6z010zL9e8EPnq9BHOOLCjK8++t1kPgNaal4ybOqITuCMQfvjqMaxfturAZMUmDPFXJw69ZdSkgB0Av19KPx6IgJLN9+/o5vYX/bxz2NZrm2GvPYs8KiQqeSyoucXG7bmECl+c/L4X+D96qr6ZzqNY9nVFjchS2rsE+zrcsi/dz71hbd7IQfr1g0rru+p710Nb9BVTd/0pWmJmDOBo6enPRj1AXaBM5V9CfpBxAwn5VcXm8FCw5P55WNgBQ/GwWY8CPdEbIDOvQFDEMU8ldGbLvc+b6wcJfz5asuTL7XGefC3wYjJfliqJcR+Lga1SC5A1NSpZIpHkP4e+lQIcX83RGxSXoLQDFe75nqwpRPhXX1f10m1vJdNOdcGpiRyMaj9CJJoGMvVcLOJ4tU9EGhRgity5qKiq+kiPgWfjsqRU1ev94zOyaSA4ZtwvxQwOjlQ6bF2LHNf/LpznirFae28juUftHgl6yvPgLfqg7Q+Cbtq8+j6kXZ8GGD4i/BZlEI57PrGr21I95gf3dZJ3Wnmm5T7CJ
+X-HE-Tag: 1796179183-886317
+X-HE-Meta: U2FsdGVkX1+Fk7RkZ5IftqB1TnecchLngAedPNniSbBH3IMyW+jnkUtUdhEBQjN/sjWtevQqFgZ1ZOBC4TZ+CeDxxNhP8UPHbi2x9xdXlsTRAmYUDE2fOCubdloxiT7LzDEiiyD4LPP0y6CHWuh9ixGj+ac4tT2W/BHchQXsbPyvPeuZp3EqqrnCMi5TwkJa9hjWcy3n+FCPtpBbQY3v/pOKsFJAmIzSxs0tUNe6adwS5WpPflR4iuTYymcko2bm2hNw1ErTnrjcNS+FL+VNq7xaYqJOUlgAqqdy68f24m2QTkTzkK8lXihpDxxbiI/3GzVl1iQ5TxR0Hs+OJdLWyOC78m+a7P0SYKD5kO/JLnMiuBAqNumETUKoe4jU9sUoSof3r8TjJyUWwjbb/YdTzu5cx34aCGJIZlNvSgxOPSiQT2pScIe9QHyaRMbbIscC7fgQZqTeYCCD1untCCfqHJRDfMBdKuwqeAPBLEKRUVvUZ32YLjaly7XrFF2Qj+4SDolC6jjQyOLVQVe+JYWTJ2Oa/6xZJO0XGNkmJBzzSZ6W/fqugrGmb7hbbbl8BgpFn6snAWxEB1k5NJzgfZw7XgjsyqG61yxPkhqeWvfHMt0rJ/xPZtOkog5Op6Xt8PLmunf9mDCgpR8zm5xMkOXN74q4FUBmIfME9bACR0vH7rIlMUHhqQLLjEbfQRam9TINQkGeEbN2/0J0HCzVwyBREFKWnRQOylQmwOJFjEf374ICIQGBVJ/a9/YCb0ypFnHaf5Fq1k8uqp+oipShEVWdMEchahAGpIY5jhtu4CfK0Ql5WTsSAHOOok61foUGaUvFXo2//nd2C4E9GIXkRsmHoNuzEpoAC5gX9ku92OFGxABjTZvr5MRbi0pdezIrAYxbD53jnsXYuAY5w+Cd7dMCOFddh++60tYLgm431oL6ttoc9TYKG35Vm4XEvh9sOX9HuLv9XYg7ipwUAERnQaW
+ N0oBymq4
+ MSt6R9ueVptsZ9gN0/l3nXK7k9MD7BVmfTN5kQmInz0F6EPju6ieml5APrKaxTYhBIo9RUGqInATJ1df3HKi4znlVl/ZAWc7cDQs97wf1i10ZKYJiywjcJi1I4/8S1INxi/rlvuutxWX6U/eMOKDZpZttDzVHxr36HGXscgMFnZgKhYZPi9o4YaDk3vYV3mpF/b9PEcqcwzllctBdBj7CJiz5jZtXd9v13JwSJD04Lt5YLG7T624/OIlRe/heXOBwo+blde4db62c0CVGPIBUDVtUQS1cA4Cw9EmjleMq4vHvMcBrRmPba+vXzFSP/ytIAWN9raok2AQEbLt27r5C7ckuh5IjU31UfI7eYabRGGuSd0QmZz11xsx32vzOQvI6Ty12+E/JSTYf8Hp6OHLdUzctrU/Z2pn+waeM9+1TIkRKe6hAMWiVGApNUwug1ksUYQyrf+tKby2jugLGt4hMfFl4klBD4osmkZLseV/kD4G82ZoC0V1z08OsvguEFdnexjPI4fRGyFbyN8D7uoX+xBADcEuUj4VkiLV/gx11EokR7CTtEJXXWMvQj/oh4H9OAtsuT7lQbTKAik1OOPWyYIoDPA0LEKX/RszzeeNlEfNCoJvmKAZBE35MxxBDEkpF1CR1cpH8M48WE7FJJuxzcA25sK/4rdma4w/enpB0SN8ebDcbunx7kxrA1Xu8eeWi2H/irRyuF/V+M0mOb/ZMfqmbGcKb6/e0tLfv3zJ6Fqd+s+RlB4LjsMUYohupDHnBT9ZxQad1Y0zmHlq+j+7uzkHY/yVDtceX6qdSGetQLMhaZQR5ER27s2DntOArOCmuEuxfsSPj77BGz8Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,207 +135,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Accessing user memory from a task that has no mm is always a bug. This
-can happen from a kernel thread that is not using kthread_use_mm(), or
-from a task that has already gone through exit_mm() (e.g. when the last
-reference to a file is dropped from task_work at exit). KVM has had
-bugs of exactly this kind, and other drivers may have them too.
+__copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
+access_ok(): they rely on the caller having called it earlier. That
+earlier check may have happened in a different context, e.g. KVM checks
+a guest's memory slots when they are set up, and then accesses them
+through __copy_{from,to}_user() from whichever task happens to run the
+vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
+these accesses.
 
-Such an access does not reliably fail. The user portion of the address
-space belongs to whatever mm happens to be lazily loaded, if any. If
-the access faults, the fault handler refuses to handle it and the copy
-fails, but if the page is already mapped, the access silently reads or
-writes another task's memory.
+Add uaccess_should_fail(), which combines the NULL current->mm check
+with the existing should_fail_usercopy() fault injection, and use it in
+place of should_fail_usercopy() in __copy_{from,to}_user() and
+__copy_to_user_inatomic(). __copy_from_user_inatomic() never called
+should_fail_usercopy(), so only add the NULL mm check there, rather than
+start injecting failures that some of its callers don't expect, e.g.
+__wp_page_copy_user() warns if the copy fails twice.
 
-Almost every user access calls access_ok() first, so make access_ok()
-refuse the access, and warn, when current->mm is NULL. Callers already
-handle access_ok() failing as an inaccessible user range, so no access
-to user memory takes place. Add uaccess_without_mm() for this, in a new
-<linux/uaccess_mm.h> that <asm-generic/access_ok.h> and the x86 and
-arm64 <asm/uaccess.h> headers include. That way, the generic
-access_ok(), the arm64 and riscv versions and the other inline functions
-in <asm/uaccess.h> can use it, even in files that include
-<asm/uaccess.h> without, or before, <linux/uaccess.h>.
+arm64's copy_from_user_flushcache() also relies on an earlier
+access_ok(), so add the check to it as well.
 
-This covers copy_{to,from}_user() where masked user access isn't used,
-user_access_begin() and everything built on it (unsafe_*() accesses,
-check_zeroed_user(), strncpy_from_user(), strnlen_user() and scoped
-user accesses without masking), and get_user(), put_user() and
-clear_user() on the architectures that use access_ok() for them.
-x86's clear_user() calls __access_ok() directly, as access_ok() isn't
-defined yet where it is, so add the check to it explicitly.
+Ideally, the remaining users of these unchecked accessors would be
+converted to the checked ones, which would make these checks
+unnecessary, but that can be done separately.
 
-__access_ok() stays a pure range check, as it is used by callers that
-may legitimately run without an mm and handle that themselves, e.g.
-copy_from_user_nofault() and x86's copy_from_user_nmi(), which both
-fail when nmi_uaccess_okay() is false.
-
-The callers of the user nofault helpers that may legitimately run
-without an mm check for it first (see the previous patches), so they
-don't trigger the warning, e.g. through copy_to_user_nofault().
-
-Not covered yet are the masked user access paths, which don't call
-access_ok(), and the unchecked accessors such as __copy_from_user(),
-which expect the caller to have called access_ok() earlier, possibly
-from a different context. The next patches add the check to those.
-Also not covered are x86's get_user() and put_user(), which do their
-own range check in assembly, and the few other architecture-specific
-paths that call __access_ok() directly, e.g. on alpha and sparc32.
-
-These checks are only meant for user addresses, so they don't affect
-kernel addresses: e.g. the generic kernel nofault accessors don't use
-access_ok(), so copy_from_kernel_nofault() keeps working from tasks
-without an mm.
+The callers of copy_from_user_nofault() that may run without an mm
+check for it first (see "uaccess: Document that the user nofault
+helpers need an mm"), and the generic user stack unwinding entry points
+(perf_callchain(), get_perf_callchain() and stack_trace_save_user())
+only unwind the user stack of a user task with an mm, so neither is
+affected by the check in __copy_from_user_inatomic().
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/include/asm/uaccess.h  |  4 ++++
- arch/riscv/include/asm/uaccess.h  |  3 ++-
- arch/x86/include/asm/uaccess_64.h |  4 ++++
- include/asm-generic/access_ok.h   | 10 +++++++++-
- include/linux/uaccess.h           |  1 +
- include/linux/uaccess_mm.h        | 33 +++++++++++++++++++++++++++++++
- 6 files changed, 53 insertions(+), 2 deletions(-)
- create mode 100644 include/linux/uaccess_mm.h
+ arch/arm64/include/asm/uaccess.h |  3 +++
+ include/linux/uaccess.h          | 17 ++++++++++++++---
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
 diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uaccess.h
-index 9f5bd9c69c24..6ce7d0fe3bf9 100644
+index 6ce7d0fe3bf9..be4d34dfe63f 100644
 --- a/arch/arm64/include/asm/uaccess.h
 +++ b/arch/arm64/include/asm/uaccess.h
-@@ -17,6 +17,7 @@
- #include <linux/bitops.h>
- #include <linux/kasan-checks.h>
- #include <linux/string.h>
-+#include <linux/uaccess_mm.h>
- 
- #include <asm/asm-extable.h>
- #include <asm/cpufeature.h>
-@@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr, unsigned long size);
-  */
- static inline int access_ok(const void __user *addr, unsigned long size)
+@@ -484,6 +484,9 @@ extern unsigned long __must_check __copy_user_flushcache(void *to, const void __
+ static inline size_t copy_from_user_flushcache(void *dst, const void __user *src, size_t size)
  {
+ 	kasan_check_write(dst, size);
++	/* Like __copy_from_user(), this relies on an earlier access_ok(). */
 +	if (uaccess_without_mm())
-+		return 0;
-+
- 	/*
- 	 * Asynchronous I/O running in a kernel thread does not have the
- 	 * TIF_TAGGED_ADDR flag of the process owning the mm, so always untag
-diff --git a/arch/riscv/include/asm/uaccess.h b/arch/riscv/include/asm/uaccess.h
-index 5d4ec15584cf..efe4638c7eed 100644
---- a/arch/riscv/include/asm/uaccess.h
-+++ b/arch/riscv/include/asm/uaccess.h
-@@ -39,7 +39,8 @@ static inline unsigned long __untagged_addr_remote(struct mm_struct *mm, unsigne
- 	(__force __typeof__(addr))__untagged_addr_remote(mm, __addr);		\
- })
- 
--#define access_ok(addr, size) likely(__access_ok(untagged_addr(addr), size))
-+#define access_ok(addr, size) \
-+	(!uaccess_without_mm() && likely(__access_ok(untagged_addr(addr), size)))
- #else
- #define untagged_addr(addr) (addr)
- #endif
-diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
-index 20de34cc9aa6..5ef55e67f112 100644
---- a/arch/x86/include/asm/uaccess_64.h
-+++ b/arch/x86/include/asm/uaccess_64.h
-@@ -8,6 +8,7 @@
- #include <linux/compiler.h>
- #include <linux/lockdep.h>
- #include <linux/kasan-checks.h>
-+#include <linux/uaccess_mm.h>
- #include <asm/alternative.h>
- #include <asm/cpufeatures.h>
- #include <asm/page.h>
-@@ -203,6 +204,9 @@ static __always_inline __must_check unsigned long __clear_user(void __user *addr
- 
- static __always_inline unsigned long clear_user(void __user *to, unsigned long n)
- {
-+	/* access_ok() isn't defined yet here, so check for an mm explicitly. */
-+	if (uaccess_without_mm())
-+		return n;
- 	if (__access_ok(to, n))
- 		return __clear_user(to, n);
- 	return n;
-diff --git a/include/asm-generic/access_ok.h b/include/asm-generic/access_ok.h
-index 2866ae61b1cd..d8fdd0691b88 100644
---- a/include/asm-generic/access_ok.h
-+++ b/include/asm-generic/access_ok.h
-@@ -2,6 +2,8 @@
- #ifndef __ASM_GENERIC_ACCESS_OK_H__
- #define __ASM_GENERIC_ACCESS_OK_H__
- 
-+#include <linux/uaccess_mm.h>
-+
- /*
-  * Checking whether a pointer is valid for user space access.
-  * These definitions work on most architectures, but overrides can
-@@ -41,8 +43,14 @@ static inline int __access_ok(const void __user *ptr, unsigned long size)
++		return size;
+ 	return __copy_user_flushcache(dst, __uaccess_mask_ptr(src), size);
  }
  #endif
- 
-+/*
-+ * access_ok() also refuses, and warns about, any user access from a task
-+ * without an mm, see uaccess_without_mm() in <linux/uaccess_mm.h>.
-+ * __access_ok() is only a range check.
-+ */
- #ifndef access_ok
--#define access_ok(addr, size) likely(__access_ok(addr, size))
-+#define access_ok(addr, size) \
-+	(!uaccess_without_mm() && likely(__access_ok(addr, size)))
- #endif
- 
- #endif
 diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 67cdb0a4f583..6801afaabbc7 100644
+index ff7132cdda65..dc60acd25617 100644
 --- a/include/linux/uaccess.h
 +++ b/include/linux/uaccess.h
-@@ -9,6 +9,7 @@
- #include <linux/nospec.h>
- #include <linux/sched.h>
+@@ -11,6 +11,15 @@
  #include <linux/ucopysize.h>
-+#include <linux/uaccess_mm.h>
+ #include <linux/uaccess_mm.h>
  
- #include <asm/uaccess.h>
- 
-diff --git a/include/linux/uaccess_mm.h b/include/linux/uaccess_mm.h
-new file mode 100644
-index 000000000000..dd22d9e3e587
---- /dev/null
-+++ b/include/linux/uaccess_mm.h
-@@ -0,0 +1,33 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef __LINUX_UACCESS_MM_H__
-+#define __LINUX_UACCESS_MM_H__
-+
-+#include <linux/bug.h>
-+#include <linux/sched.h>
-+
 +/*
-+ * Return true, and warn, if the current task has no mm, in which case user
-+ * memory must not be accessed.
-+ *
-+ * Accessing user memory without an mm (e.g. from a kernel thread that is not
-+ * using kthread_use_mm(), or from a task that has already gone through
-+ * exit_mm()) is always a bug: the user portion of the address space belongs to
-+ * whatever mm happens to be lazily loaded, if any, so the access could
-+ * silently hit another task's memory.
-+ *
-+ * Note that this only catches a missing mm. It cannot catch a valid mm that
-+ * isn't the one the caller expects, e.g. when a file's release or ioctl
-+ * handlers run in a different process than the one that created it. Code
-+ * that keeps user addresses belonging to a specific mm must check
-+ * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
-+ *
-+ * This is in its own header, rather than in <linux/uaccess.h>, so that
-+ * <asm/uaccess.h> can use it in inline functions (e.g. through access_ok())
-+ * even when it is included before <linux/uaccess.h>.
++ * Return true if a user copy must not be attempted, either because the
++ * current task has no mm, or because a failure is being injected.
 + */
-+static __always_inline bool uaccess_without_mm(void)
++static __always_inline bool uaccess_should_fail(void)
 +{
-+	return WARN_ON_ONCE(!current->mm);
++	return uaccess_without_mm() || should_fail_usercopy();
 +}
 +
-+#endif /* __LINUX_UACCESS_MM_H__ */
+ #include <asm/uaccess.h>
+ 
+ /*
+@@ -101,6 +110,8 @@ __copy_from_user_inatomic(void *to, const void __user *from, unsigned long n)
+ {
+ 	unsigned long res;
+ 
++	if (uaccess_without_mm())
++		return n;
+ 	instrument_copy_from_user_before(to, from, n);
+ 	check_object_size(to, n, false);
+ 	res = raw_copy_from_user(to, from, n);
+@@ -115,7 +126,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
+ 
+ 	might_fault();
+ 	instrument_copy_from_user_before(to, from, n);
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return n;
+ 	check_object_size(to, n, false);
+ 	res = raw_copy_from_user(to, from, n);
+@@ -139,7 +150,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
+ static __always_inline __must_check unsigned long
+ __copy_to_user_inatomic(void __user *to, const void *from, unsigned long n)
+ {
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return n;
+ 	instrument_copy_to_user(to, from, n);
+ 	check_object_size(from, n, true);
+@@ -150,7 +161,7 @@ static __always_inline __must_check unsigned long
+ __copy_to_user(void __user *to, const void *from, unsigned long n)
+ {
+ 	might_fault();
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return n;
+ 	instrument_copy_to_user(to, from, n);
+ 	check_object_size(from, n, true);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
