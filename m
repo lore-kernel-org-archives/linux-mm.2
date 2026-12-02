@@ -1,101 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7241B606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 18:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6A32606A330
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 18:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHvuUnCq
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wKniuWJr
 Received: by kanga.kvack.org (Postfix)
-	id 9BE956B062F; Wed,  2 Dec 2026 13:01:16 -0500 (EST)
+	id CAA9B6B0613; Wed,  2 Dec 2026 13:04:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 96E4A6B0631; Wed,  2 Dec 2026 13:01:16 -0500 (EST)
+	id C82706B0615; Wed,  2 Dec 2026 13:04:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 85BE86B0632; Wed,  2 Dec 2026 13:01:16 -0500 (EST)
+	id BBF6D6B061C; Wed,  2 Dec 2026 13:04:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 6353C6B062F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:01:16 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8E9B4120450
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:01:15 +0000 (UTC)
-X-FDA: 85499809710.22.32442D6
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id AA86BC0015
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:01:13 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oHvuUnCq;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 95BBC6B0613
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:04:29 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 185DF1C3BCB
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:04:29 +0000 (UTC)
+X-FDA: 85499817858.24.C749FCA
+Received: from mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
+	by imf08.hostedemail.com (Postfix) with ESMTP id D7EE316000F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:04:26 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=wKniuWJr;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf08.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.140 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796234473;
-	b=Slsd6/3eyb22CJFpYutd1vvHlMg2PHhRS8dpFufoYkvnfis7tw6vbnel3K3pC8QJAWBfx6
-	Xfx1opg0rbDE370NyM2e1nVRAcuoGbIC7nB6QHjRXqrDMvAEOs5bmipZNWXG7ZBSZNu+LM
-	FI7f+iaG5Lr1lkXpFg/4aDQt8GLgLWA=
+	t=1796234667;
+	b=SZOLq5R6RxF9/QqIAmYwIq8KgEEMHVXDiup6ut2KyA6vyg7e1Ezm+RlJM9VtnRp1/ZM/3t
+	i8QigVCpaE0je8B4oQ3UTk222fY/6C+NId6xMHfg5DTbvxefxiUipu1e2UeofUqTToIYwT
+	LLBd2YQCIpzRiXAAqdSLz0xK2syqMI0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796234473;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796234667;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eRivdVzFnhCgrlJnx71jsRFeI+SX7FrBsfT/5qepQ7k=;
-	b=AdiqUeBmNwKZoVh8TF+e4kdCb/HKPvOrQG7AgwfAf3M/5iYQcfNo2FSW4MQsHbulz5nFy2
-	9IpTWNoz1SL3kxi1ddJBJ93T0LNKBN6KHt3vdJhe8jFADujMX/muQ75+mK2rWOLwX3wpbQ
-	iMsKS+9kzih3rX93S86vC5DyQEsx+jM=
+	bh=XYueRIT3TIVnADbfsUlUCmPTa29ZEnCW9StP2LMtbz8=;
+	b=aJ5ayuzjBjVMr9MncBJJzp6tFJaXqr7M5rvf1DSKLIZIj8YVmRHI1TYjN2kVW7MFnLjZPn
+	IIpGlO88SDRWx9m0haIoWsLB9VvF2x7RVgKUDJgv+xOA5Oq2Xd4s+J9iFe9T32xWQYJoy2
+	WQbUm1k+SjJOZsrnOxGZNIavp6XYVCI=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oHvuUnCq;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 713B840584;
-	Wed,  2 Dec 2026 18:01:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6284B1F000C1;
-	Wed,  2 Dec 2026 18:01:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796234472;
-	bh=eRivdVzFnhCgrlJnx71jsRFeI+SX7FrBsfT/5qepQ7k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oHvuUnCqHEvVRYzwetAxFPsogP/cM0HzujZRRyY0Aw3cl1WZU+tPmDej4IIGhvFN/
-	 c+2eHFtjXY/fYl2V/tKeRsfXbsJOhC+tBjN+KznZSqs/DGe9expIZXtpRfdDlUfAAd
-	 H/AqQ3Llbfp4npr5EA1Oh/UPEUk470mPbZO3svwPC4jYEVN+29hVPopGyBkfqquZhZ
-	 t1aZJGS2C/4eZWUCooE18GpeWDnAFFCZAUizxKVvp2YkfUL+ENaLuy7l+l0qLxMztH
-	 7/LH9er0dN0ZXmbmlYaDSXeLo1CiRGnYFAlbjUcKfZSJt1j/vb83N/doXzffTT7UQi
-	 DFYYW+ACq/Tlw==
-Message-ID: <sashiko-outbox-246400@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/3] mm: zswap: preserve the workingset shadow across
- writeback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Ghiti" <alex@ghiti.fr>, "Johannes Weiner" <hannes@cmpxchg.org>, "Yosry
- Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Andrew
- Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Michal Hocko" <mhocko@suse.com>, "Hugh
- Dickins" <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Chris
- Li" <chrisl@kernel.org>, "Kairui Song" <kasong@tencent.com>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Baoquan
- He" <baoquan.he@linux.dev>, "Barry Song" <baohua@kernel.org>, "Youngjun
- Park" <youngjun.park@lge.com>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Joonsoo Kim" <iamjoonsoo.kim@lge.com>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261201175729.790028-4-alex@ghiti.fr>
-References: <20261201175729.790028-1-alex@ghiti.fr>
- <20261201175729.790028-4-alex@ghiti.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 18:01:11 +0000
-X-Stat-Signature: moo5mg77kbrok9fgsgwynaty1jnz5mgi
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: AA86BC0015
-X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	imf08.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=wKniuWJr;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf08.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.140 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=XYueRIT3TIVnADbfsUlUCmPTa29ZEnCW9StP2LMtbz8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796234665; v=1; x=1796839465;
+ b=wKniuWJrorelA2Vpk5SH+/vxvbJI0z5AFNiQpkC2sQnzCrZeNd1jW8NAolfJd/3Bb+w1YTqc
+ B/1wZG2goUw7l7082tGvzxbf80sMBfvXuk0X1OVVcf0w3uXyHrI/pOUwNfrd3fI5XCs3WxVlYyY
+ q3wCOkTNfFAV7B7yJy2KQQmY=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 2346007e821d0d4f;
+	Wed, 02 Dec 2026 18:04:25 +0000
+X-Mizu-Trace-ID: 2346007e821d0d4f
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 10:04:20 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
+ MADV_DONTNEED
+Message-ID: <axBclzdTGie9Szz2@linux.dev>
+References: <20261202102818.1317130-1-alex@ghiti.fr>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202102818.1317130-1-alex@ghiti.fr>
+X-Stat-Signature: zpn9bjsq53qui4nqa6m536etzhti48bg
+X-Rspamd-Queue-Id: D7EE316000F
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796234473-912651
-X-HE-Meta: U2FsdGVkX1+bbZwSvaK6zntaSZz3MJpiAh6/XK7pASxdFead2OwdVS0DdJX9kr+JMh/6N7C9fru+ZWjS0jpCdj6MZht0etKO7wB34UiIuSDpphrk+RBr1i5g0CWyzdtO2t74tdbRIIXDBURidX6auNbCY2KgEYlxFHAL3MFEU7QVhLwxQrj4of3URixaTlIWxNcVXEb/3eZqiOnvXSgf1jasrackv60GHpnKK5bk/UVzvJ4hbVM6lH4RVLjmwI19K3Q+5VrLqbQui22f9p0ReubUUUrNecsq9YdxXTnUu92Zv0WCNOpKMs0BLMNwD52DEPf3jdJ+5OhxSdRqtRsQwLpjZ1+tEtGfJU0EU9Qwo+khGFXLhm2UsPoPbLgEiA2RPATW6KLsXxFmaY4gdq/fnYE/lLLiSbYRfex3H+N5keFGRx0KxNgGxN8MMThcyD+UpbXIhiTFNWiP8Gb5xc+EPiDCiidnPBhCVatv0pPMVOb2lK4NIq8ywH82X/epqXhcR//vZ7qI62qU9majR/iw2dbsvO2KNaSAHwJK97LDex3aaX3tEGHNHZZpT0FhaEoBgEN2d1FLTT2BTb0UKD/Z0PVBDwTU/674KRsCvJjpbz0U0RISqjnXjJ4/3OvYJfIZwQqYqOHlVxd49ANkVs05Zqiv1rRSTPCFSekZnHQEajfF1FZQ1v+rxLkZXwOVO6yc6uRFqeZEEKaBc5QwaP71H4M6X4xjbPX+bxFhIyKFTa/iwvvb3BWtSsG7D38FsqOXrKQqm2Gp/k7gBqNC5pmtc1jGgfSUSl5vkMW2zJSP9OZNG0GFpDIff3aHia6Fh8FILmrsdPTqNasyF6OBF+knwxvnaZPljtNLDY2rPstnF5PUai3scXoP0MIViGM5oQEtbzW+8ZsDCFdljvw5YuYwTlrUsQCpyA1N8qJiNd3oDITT2bJeZZ1LxUpQiwgjSfmMMdGA733L9mDHiOM6pAw
- xk2/jsMT
- Us3T8lAFUdy6VERLtd7R8cLVCblmED9/b01vq1V5miuAyoGeTYB0jwbryQ8ARHMr8bB8qfh5qZW2IUK8aUudP22m20dsmDrm7xmgg1RHhujKlIJ7eSOhZfzZ14mn57EtHLArrI2Ukfb+fU2Ec7LnY0BMq3q8ASuhsYFTqKFTIBzUarkLTWlCv1DbbC/mLn5MpMuHC+xYg1xZcWHWz1nCmJYDpBGJKEuzYZQBov3M094mDxB8Et2+4++IqIdJbK9vInLC60iuw00M6Rn7/oO1sBMSvAEG8/3+/mUlCrbC8TyzWMoat4ES/EmWBCKObtY0Iq6j1Ynl8MYyf34sosnoTFoIp+vJ86fqdEsUY66RNjy1TZYIXm/ehtNGUXUsgW1Yg4MD+Ai6hMnUtkPq5hwquiBThxo5JP6jKjaQ18972thk4W9O7S9QkIriVoeWuUFSmom1UYs0JBrXCvIhLDJ2LU+XHqG0rkcddSj3hmeMCCRNmZrzwslZGK8NIjlH4jVj+FgDdJqH8U50qXXQ2aTLFibeKTLSduJNxGuRiEqe7/54sKQfV+c5RhAL70FK7k0cXLOmeAf/NyozWc/izz/d5ninPcv8Pvi1PyNLVIWoxl/tByj0HODWeF78Qhmym7YBg+v/C1KQYN97oJjvyyRQO5XgRv4vbYv64IB/tNsSpn/9cL/nnEvRtkKArTP8SKXSDKTnI7geImCX8d+1X0Iz6F9z6w6TOTpQSUhN2g/uIF+w7RYdHSGCmjEvXcUKeqMEVe/+OFTWkj0fBvjZO0jlH3koDukw8sX7VY7OQ
+X-Rspam-User:
+X-HE-Tag: 1796234666-473471
+X-HE-Meta: U2FsdGVkX18/kbktWj5XtSyann9y0TmYruY3yGojyzU9w+BXZsksyBV+QPc6GYM3eyAcHFzEUwZGXnMQnIOo8t1X/fdz2mw+PRoDjShqVd2QzJacJvsh8O7yzDZIgSHxUBpx4hVmGekyGBfe3LKe07AVHkTytkBX7WgNuzorvNSA4DwtKdS9wbGGZZDqYIBMICuuC3jXCmVpp5dBUC55PUAbTP8sJ22Fxs7CIoRbd9dGpv3hYxpEPYAmg7bu8EfG3uiwA1hstFJqpbwO4KxqbYxbkPfKnFtWfCQ3cw9tykm1+Ybu71lm/2QsQoFWJjYmZ2p7Lspmxrwk38iZCHBH9LCkbT0adPd80PEkYtnEhgmJlE6isuVa5v12N+ARmuwmeyIrhmyPG76hrRxQjo3G6XpMleqYmwS/IO+nFBeBXtWp37zwsXDVFV6CJiZJtfekTj7dsFQciEdOxrQGnl0pQTCyXildMiyKdr0HkuQllrsmr15iMymEPyHKEAx6Bs9wD1BKmxqlPqERSCNNyn8LoVAhxL664JscEFXkFuxns5toV2rnoARNFfMaWD/qnhtFuYYFWPumPSv+NAqsCxLQ+W11CPIxgdD8Hf69HG5Qgaic3JVOENkuybbcUpgCcHfbwT0yT73LIc1y8c113X5LHLYFRIFLYbslc1VsfZqBehzl6/C7nyLd6dSK25Z0HgfWT38ErfV+hWBQK/g+4IHfEVlJzRhP/xQ8Gk1W8gJ1FLuhBOm5I+mVSOOoCMiXWjNUjt45O8YcWkNEh7O9Ka2MF1N4MiXLy+YJ0MOVUQfTf9mI5EeZ+Ihou4eOLsEfrwMUYV0A7s0JICdzyxwuTWlCJTMn/V5SRFqz4jSv6wjT9KBL7md6St50yRvvMzTbL9nFM7GUJQ64CfwNJGekNXBK+0B7q8FSonkT62e1hBxaa5stxb5MqGvDJ3hJ/bcdlMZ0pkibaG653GnhEVuuV97
+ oirhNYlR
+ ZMiDpPVdS0XZV02LJGwxoTBeWjVhkg0sCIMpD6KGJlKMuo/rRZhqPqk4rEPC008GCbs5yqLfzGDdPI7hSkgVIiX0bVLxBNPv3z2g08ek5YuUQOqsebprsa8s+FDnqvKEoaPE1RGGT04Koa6fEPH+gbayJwt3VndgOda/T27/ZvrP0SsB/tJXi2LW+i4n8fU3SyiHEVTmw9WXVriDxV2Iuox9IIgR6s16i+munWJUUKpwp0V1rCknMVcpr3F3HLKh9MN6O5znL2ExfowDI4kxHp6FO12jKeNSZDYcCKG0l0pd4yZqVSR1dCIoS+5Hxh3D0nCs+JKaLR+SXfMK9tmqT4t/j+SQQ6gMPfJh/5EdsXJmVrwOkWr7uwI6HvcDLf0BEnlNor+rt2sJZ/0aVmxJ6LgW3shdgDBc6im+EHIxCDHvV1OGgS3NLPD42QmpvIOWzr+R/OKB0WhxOjdpUulcTkY1DIxOqJ4lwHxpq9LJ5AiBOllq0YsiMdFD3vxxqAXcgxQgpEYyQTMkc8Q614nDZgdrALDG148pVHUDGwvIB7+Wttw1/PhXjpSolWu+4W2XYeU+NHbCWDYgf3JY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,99 +99,19 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: missing zswap_swapin_writeback_folio() call in
-  unuse_pte_range()
-- [Medium] mm: zswap: unnecessary O(nr_pages) xa_load() loop under
-  ci->lock
---
+On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
+> MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
+> the PMD and zaps the PTEs of the range. The THP itself is not freed: it
+> stays allocated and charged as a whole, now partially mapped, until the
+> deferred split shrinker splits it under memory pressure. Until then the
+> process has lost the PMD mapping, and the TLB reach that comes with it, for
+> no memory benefit.
 
-commit 7f5e8c1d5ef64588519452bf15c64dc4a8d5a95f
-Author: Alexandre Ghiti <alex@ghiti.fr>
+Isn't the actual problem higher and unexpected memory usage? Application or the
+malloc implementations do madvise(MADV_DONTNEED) to release memory and expect at
+least decrease in RSS. Why not fix the cgroup memory usage as well by
+synchronously break the THP as well. See
+https://lore.kernel.org/all/20211120201230.920082-1-shakeelb@google.com/
 
-mm: zswap: preserve the workingset shadow across writeback
-
-This commit preserves a swap slot's workingset shadow across zswap
-writeback by parking it in the zswap tree in place of the freed entry and
-consuming or restoring it when the writeback buffer folio is swapped in or
-removed from the swap cache.
-
-> diff --git a/mm/memory.c b/mm/memory.c
-> index d477a4f986bc8..6fe6ab2ad315e 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -5104,6 +5104,8 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
->  		goto out_page;
->  	}
-> =20
-> +	zswap_swapin_writeback_folio(folio);
-> +
->  	/*
->  	 * KSM sometimes has to copy on read faults, for example, if
->  	 * folio->index of non-ksm folios would be nonlinear inside the
-
-[Severity: Medium]
-Should unuse_pte_range() also call zswap_swapin_writeback_folio(folio)
-before unuse_pte()?
-
-When swapoff finds a zswap writeback buffer via swap_cache_get_folio(),
-unuse_pte_range() locks the folio, waits for writeback, maps it with
-unuse_pte(), and calls folio_free_swap() without consuming the parked
-shadow.  If folio_free_swap() removes the folio from the swap cache,
-__swap_cache_do_del_folio() discards the shadow without evaluating
-workingset_refault().  If the folio stays in the swap cache (for example,
-the swap entry is shared across fork() and try_to_unuse() is interrupted
-by a signal before the other process exits), the parked shadow remains in
-the zswap tree on the now-resident folio, so later reclaim treats it as a
-writeback buffer in zswap_is_writeback_folio(), skipping zswap_store() and
-workingset_eviction().
-
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index 4f0a0afe534d3..4096abafaf2ac 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -1062,6 +1062,122 @@ struct zswap_shrink_ctl {
-[ ... ]
-> +void *zswap_get_and_clear_writeback_shadow(struct folio *folio)
-> +{
-> +	swp_entry_t swp =3D folio->swap;
-> +	unsigned long nr_pages =3D folio_nr_pages(folio);
-> +	pgoff_t offset =3D swp_offset(swp);
-> +	void *shadow =3D NULL;
-> +	unsigned long i;
-> +
-> +	if (zswap_never_enabled())
-> +		return NULL;
-> +
-> +	for (i =3D 0; i < nr_pages; i++) {
-> +		swp_entry_t e =3D swp_entry(swp_type(swp), offset + i);
-> +		struct xarray *tree =3D swap_zswap_tree(e);
-> +		void *parked =3D xa_load(tree, offset + i);
-> +
-> +		if (!xa_is_value(parked))
-> +			continue;
-> +		xa_erase(tree, offset + i);
-> +		if (parked !=3D ZSWAP_WRITEBACK_NO_SHADOW)
-> +			shadow =3D parked;
-> +	}
-> +
-> +	return shadow;
-> +}
-
-[Severity: Medium]
-Can this break (or walk with an XA_STATE) when !xa_is_value(parked), as
-zswap_is_writeback_folio() does?
-
-__swap_cache_do_del_folio() calls zswap_get_and_clear_writeback_shadow()
-on every swap-cache deletion while holding ci->lock (with IRQs disabled
-from __remove_mapping()).  For a normal large folio whose zswap slots hold
-zswap_entry pointers or NULL, using continue instead of break performs up
-to 512 separate xa_load() walks under ci->lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201175729.7900=
-28-1-alex@ghiti.fr?part=3D3
 
