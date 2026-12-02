@@ -1,80 +1,80 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AA99606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FA1A606A327
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:44 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 79D206B0659; Wed,  2 Dec 2026 04:55:05 -0500 (EST)
+	id 999E06B065B; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 774FA6B065A; Wed,  2 Dec 2026 04:55:05 -0500 (EST)
+	id 922A86B065C; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 663896B065B; Wed,  2 Dec 2026 04:55:05 -0500 (EST)
+	id 85F9A6B065D; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 486186B0659
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:55:05 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D99CD12023F
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 68A7F6B065C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:55:07 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id BE454C0257
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:06 +0000 (UTC)
+X-FDA: 85498584612.13.BFF6F08
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	by imf20.hostedemail.com (Postfix) with ESMTP id D8AF91C000A
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:04 +0000 (UTC)
-X-FDA: 85498584528.01.165179D
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 03364140006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:02 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
+Authentication-Results: imf20.hostedemail.com;
 	dkim=none;
 	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
-	spf=pass (imf23.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
+	spf=pass (imf20.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205303;
-	b=HIa96TyERzwO7W2Sy+dAHWPZUd+JmNVq9FfhhCA2LqqNVII0WxzPNfIUL+yeak9qx2d9mX
-	8PDubfoC/ZDd5crjCvhLxt5h1BA/8TF3UuOvsYJrLlRXo0L72sZnj/FptGY8EntYzU1DmJ
-	Dv16HgdJ1eQi4rErVsDIFHlvCTJS+WM=
+	t=1796205305;
+	b=7XtWdaWsPB9GQ4q+sCrHKHyTFM+Mp5RKPgREooDgWuhdZOckaywJsjL5nabQ/kcLmImKah
+	+TrlP8B/yYJgRW54tiX84J/SzmOIRQFULl/leFgdh8rpII53IbIaJmZdI0j4vR29nwa/0C
+	UEJXtoRzxnaRY0vGwwQD4cWezq6w1xM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205303;
+	s=arc-20220608; t=1796205305;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=eIlMLH9shQgSedmW9l/2mS80Zarlcjk8IjNVFBTB3n0=;
-	b=noFNXqG3FtQLbOnvHednJNpIuINgPtFdg1L4OF8PJn4epGd9MQAZsIvKu2+zRS+5rxllLF
-	Z1UAfNo9j52Cjt5KzV3WCXS19m63sJlFEI3MKf0arlDoaOx81yIQ8adlRZ3u8a/bc/Sc7F
-	NoyuKAdmwYsA0PklQZ6bhiMSL2hVcJo=
+	bh=X1fY/WMsAMdJB4sclcl34yK/gZH5heCPExJFmYowsuA=;
+	b=AVnSP6jf/eJ+DriIsHVTEs6RRPwxwLIOL88+/w3OcqMi4HtTxPEEC185W8BHj3+K64HAsc
+	x+FYY/xsXxGUOCwAVJTZMUPQ8xdQVbbZjv3/ovTxSX9P5NcFlKX9DcROLuWdxYsZHQyNJ6
+	bE6L7knfl+tGk9TMx6SlWLNUwwgp0xg=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
+	imf20.hostedemail.com;
 	dkim=none;
 	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
-	spf=pass (imf23.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so115039125e9.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:55:02 -0800 (PST)
+	spf=pass (imf20.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso11773975e9.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:55:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205302; x=1796810102;
+        d=1e100.net; s=20260707; t=1796205303; x=1796810103;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eIlMLH9shQgSedmW9l/2mS80Zarlcjk8IjNVFBTB3n0=;
-        b=OijO/7RMgvsNx83DNWlmRmkLH68W5kCv0DE4AbULNfazUHr7vBncmA35O09ISwUaCP
-         0P3SdE5P+DYlL6wtP+ir429vMuglkaJHmXK52KJFpgByQ2tarCC9+2iI/9jOjUeE57V0
-         mi+SnLbzDRn95KExnJ9vPvOPncWTnLZ0mme09t3uRGLS/oHo7v2ROkVeCXn/kP5I+mF3
-         lqdgCjdRTZ/GXI72t3TaKS39cQfiYO8bgzUmWqfxyq2Twu7lOC3H2HcE6JER8dDe97EG
-         jPp3KTo9zoPE84N4OqqqrWx3d1h7xSouD2YDMrWmckTYdstiu+l4osI4H0X6LiAvDkbW
-         2ppA==
-X-Forwarded-Encrypted: i=1; AL+hErEqTRxgPAWehNOljU66BUtkO3DxUEoEDrG0AAhIZr1JHsUysE1jtNmcpw5P4YRD2zcfZzDt8W7nCg==@kvack.org
-X-Gm-Message-State: APuU4Z/gpgL99bBK0qyo2cPKQHvByFRXlGpPlDM5GhIlORHjIoi5LKAR
-	VSlWXJRL2bytN/59qvUXJye7pUYK5IWmIcagWxjmco6cA+cLhpr5oUgn
-X-Gm-Gg: AZFdTZfeyqaAr4ACuOmlN4KaKylNGmDVsvZ231DMyEId379qnE6ISHe60J2MHHGWgdM
-	KOnwNL6wArF1fgCdn+G3t5sh7bdbTIpDxPiVLiN7KHHeNHC5lwxX4k7SjvKnHe9jZMhbJgW61PK
-	C4QU1tzp1fFLE87vGhA8y6knX0daqIHuoVT0vG0E/a4eoUqVvm4ux5tbyeRVV1NoYlmqocdOZaS
-	NNcRaTT9NXOzydp00d7AinO/UQ8KIHbiWKQTRmAPlR0YuDJDRbfLwcWzLfePqDLw3hgtPN58aXN
-	r5nGwocE9Zgpl44/MTA4xmtSWSWYFj9wSBV9KxDk7K7D0no9VB7Tw5FBXIzINwuoY1HhR/wNRaI
-	GSFiPh4tWIgvNONoEivwG06Mv5v8seuF6yzjlt5nBh13z+h29uwtOs8izl2+bjuRvccDB8AUPm/
-	H6l+lBWTkeh5GcVTA6dgCvLv3YK08ZGXbTBFNrTqUelT7LVcolVjNncNgp8MhgWtLL3W1eZuXZ9
-	bopmupS6RzZqDNByyYgxDaDUthg2pvw3e4vWOXM2Uz2eDzMNOKaFoQGcm4dwiAO7FAkzmQaAszn
-	N5c0Hi4sAEhS1xgCwjMOpqVnTiaWhJxCKQZduzLM
-X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bb88822642mr905264965e9.31.1796205301666;
-        Wed, 02 Dec 2026 01:55:01 -0800 (PST)
+        bh=X1fY/WMsAMdJB4sclcl34yK/gZH5heCPExJFmYowsuA=;
+        b=RpAW6N4I2pb7MsBANIuE84uZmOlm+zk0jJeHSmMbMl0cDgs/gHHtdUpbO2c3sHhnjf
+         E4c/U8s7/z5L7n/WnrO/NY7KXfB7YAl7p61X8sd4E9764wLr44RcXdIeX3keSJr4uTRb
+         ijS3J3iqmSTe08InkVCaNLTemxrpqwh+IkKVAT+f7HSn1ACeRgm+3t/u5vqyKSk1a7w9
+         1OhUlMrLxW8tNuPM5R4BwpN2GGIhqK8iYZ0DqnobcE9T7TVnSrz3Jev1pFO/BWidz1DV
+         TasUqU54n8lGsVmNrhf+UTZ4EpHk1dR1swd04daTPoHG0fQhs4RTfmnqGw3llCIbuew5
+         ZHBg==
+X-Forwarded-Encrypted: i=1; AL+hErERy+8Xhwqp3WS8v4Lkxf9EHpgDAV9PMD8MVrvk7iuhzsG7pri6fPjCVOBEktiylC6z1WDiCrpmZw==@kvack.org
+X-Gm-Message-State: APuU4Z9rXOpV0Z/rqP0jsoAnUyJ/BgkQnmBcO3bY4Fa6mwgJFcEcMleh
+	TaFg/ib7PQKdWi3SXzJVbPtCiftARAkYDRTz+fCS47XR8NUu7cjCZZVU
+X-Gm-Gg: AZFdTZcPPEgJslk8WD5tqiAjbFXwTBW4C/QRk8d994NxNdg3YiUNVLonLT1yfQrh1vk
+	W9wJ6F88ahtJerSCez0bH4R4oPOeZpNITCdlkHw1o5e6m6+MM73l4RX3miSDyJFVsNf9px9MKld
+	POvihotoAF43lsxhNMx3nhcn3E6EkJKycWPGprInoMQNyMxv7U//S3zKUGYiZXkU23xFjnmITrW
+	++xf+ciWe85WnPw3qu72oJHd2crzK+0VL+homSl6bTauHlrPlSzSD1ET4p/4fnp6fnMYwD/976n
+	Pt1oklChZ9Pnn7Zgv8EAe2k2PUYhIegoMVNghLw2BCWlsIq1NmzNqwUByHIjs4ZkFYB6I2ZB5SJ
+	yl5hsQa1+A1GVNJ6g/SiMb8+kTi76YnWjTYD7xAj+pVUYUybOh0YpyJKXfrG+GRtpH2W7uQow+o
+	x9BPnemEcMC2IFgaDZzIArIDBu5e+Smrh41cmCHZxmZpAoRQkL/34ZjJds9K53EJy8Bk5caJsGE
+	+Od9nWgjdy+wRFai0SMsWsUkdQg46lPF3zt794hKXY5vFVETeTRxVpi04kcfkE/ptgwlk/y2tmt
+	NV0LOp/bReMLRoZ8MItpHZx35JSWph8rWX72DSIXFW6KvaLPT7wi7auvZ/wH
+X-Received: by 2002:a05:600c:8b76:b0:4bb:b796:66f8 with SMTP id 5b1f17b1804b1-4bbb7966874mr291580505e9.21.1796205303470;
+        Wed, 02 Dec 2026 01:55:03 -0800 (PST)
 Received: from tiehlicka (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.55.01
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.55.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:55:01 -0800 (PST)
+        Wed, 02 Dec 2026 01:55:03 -0800 (PST)
 From: Michal Hocko <mhocko@kernel.org>
 To: David Hildenbrand <david@kernel.org>
 Cc: David Rientjes <rientjes@google.com>,
@@ -83,32 +83,33 @@ Cc: David Rientjes <rientjes@google.com>,
 	mhocko@suse.com,
 	Andrew Morton <akpm@linux-foundation.org>,
 	<linux-mm@kvack.org>,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: [PATCH 08/10] mm, oom: wait for rcu_call callbacks before retrying reclaim
-Date: Wed,  2 Dec 2026 10:54:01 +0100
-Message-ID: <20261202095450.296675-9-mhocko@kernel.org>
+	LKML <linux-kernel@vger.kernel.org>,
+	Chris Mason <mason@kernel.org>
+Subject: [PATCH 10/10] memcg: wake v1 OOM lock contenders on unlock
+Date: Wed,  2 Dec 2026 10:54:03 +0100
+Message-ID: <20261202095450.296675-11-mhocko@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202095450.296675-1-mhocko@kernel.org>
 References: <20261202095450.296675-1-mhocko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 5a116wjqs81be7qtj4u7iaq73fqkbujp
-X-Rspam-User:
+X-Stat-Signature: 64wi1ybsx8e8ad7ppxfwxjssfh49ghiu
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 03364140006
-X-Rspamd-Server: rspam07
+X-Rspam-User:
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: D8AF91C000A
 X-Rspamd-Pre-Result: action=add header;
 	module=dmarc;
 	Action set by DMARC
 X-Rspam: Yes
-X-HE-Tag: 1796205302-39386
-X-HE-Meta: U2FsdGVkX1+QBKZ5LAbdVILxUvK0A7qS71AtSyVwjV+IPsZDbtcPnPpqu15k66XGHsl0l0geDGLWrrxotfe+PTnUdxhpGeXvBAw8qJx7sRuS8XkiSX8ORSn+jIjdSaP+FrXZsPoJOqEkgCPsq6zW+xXUGkFaDaGheDatApTw6xt6m3bvTmvY3cKzvaOCq+0gQ49vJoKmzrz8h1MMrJvKV6wi0i6w9qt0wbsyrJJ5a8u90k4JkdDCQ18WRJuMX+XE+LHvDykYx8K7nWTjkWLlj+xeogVAVo1Ta9yVONGoTu+h9iG+JkREibXupES7IYcEZ6A29YTWk6Qx4euN7U69nbipyp8l/4/qJxi9NUj90rAxpMfC6RaE/UR2DUzlSvnYPWSaDPzTbYJys3xnGNztJ449j5kzL0MEpQgpW4A4eYLjVbnG0DzaSbafvhFVt/RM1T9BjY539M9fljQZXrPhtf/ySwl1Ffk83IpaOO/rYFuEoQ1yoCq9AU1PNNw+4nwBqcEhwmEYDDz4Hon7XMu6591a/b5xA2ppSVeIQbNKhTeQmkgUHE2VvQwtmCe5N92lowRUv+gp8m1gMN4dgpvieoJnFJOGmbNJ5u8oH8gnAAJQavxtmHGHSHU3uQaxzteMyVeahfRaWWUol3S4F8qGbUPDOlFD5gvekBb3fNraoAZ04alprRnT0ddsabYi0Uqcgr1z8cIlSEy5iknAxX12nKSXIyXJQZw8/Bc7O/Hkm2DnF0MXMSPuTqAWHmarYc84nfcD6TMwprnRPuFx4Q5zUtlt2ZZfEDafB1oY3rjz5uEDSZqQWAcFUcJthrd42rqkkG7TaTYObGAOaepGyrfQguBaZmxetddOrDvJDOO1K7oSpmmkJVEQCZs9dGnY6+JsQPShk1hwEigzkVV2QTnR2J8vcmavLDbVbRuWhfk051eh+mOXzUwW7u0c/d6unnX6UVCBp6fCLiRHvJVSUcN
- iVzpKFil
- kWBxLqYVe8Dnw7Q8WdBmMR0ywjTof7mgcuU49bv7OR5SmFuuU+Tn3OMvKz6sbbm7Au/nLdShN9/HMA7P4Kah09TkCalykdWA0clMxWlJnfU4635RH4a+ahwoHzO4i3jUPzO61WI6iwxSANCEu3jUoR4CmcLv/hjz0NvdwPPaxMrlmLudyknzHBmDaWmghItWaZk3igWzYF+55//katVUDNKP6RYVINpLW28TTBCMvw/rrIpoPPbbPaD3PzfvSI7eBst9G2dOWHHH4VoF7i3P2Zd6h32QrGAlXWWZDeGpX7RzA2cHo091vqV7jJI1erqV1+yKI27KTNonSNXnrYPkDz0p0KQoxCdK3bpoCJ8sddhyJtZ/FWwUZzzDNuLWTD97zq26GLTmsqyHvAzS6vPBugPtSR8U+btH48jQ6+xjI+JXPPexv2G25JKyfxEuPMIZlpuKYd0MndEiMod3bwqT4pvgTFG+t4rUAGfwd9J5G/NYjDeWPyHLhTSuhj/fcJb/vGk6uHBQING0VReb1q9rCUkKVNhSYy7RyGj0gIaY/P2jDYd+EF6FSpI315Gumw7zqgrmWPqsSikJFgA4=
+X-HE-Tag: 1796205304-113650
+X-HE-Meta: U2FsdGVkX18C/dQaaUfnOVl63A6+Baf30fRfI40jactt7iYUaM3HxKYThoOOsGhAZbDiXY5REvYAb7p6UNYCGJ+W8NRGJ1ZmohFCCcnx/gzk7li9TMQLstLAXHpiB9n8QmbFbOU7WKVyOIl427snscXD7f6R64Ln4PujKBkgMItvv5L1eR5T0ganmxjcjmLoKRFLB/2O32hHOfkehNZ661UuntMfld72C3WuU32o4hLoXNpETF5I6sZDuhmu9wKO8SHCH5JtGRIer4/02c5KZ5VNRyMBSYe77JF1ziQUg7kIu25jHpEZDe6i2LFqN/PoITLKvpcdcv332jzGz+K9KQ+BHwM66BeAhwQL5J9GPsr5EsEh7eVMIp/LkPd10X7x+NtzOKzdl2lHPZfz9+ABH8YfXbvyEfC2vyCzvwsED+eQ6ZfCKrDtnuxgpPddeOqif4irf/mW+XC73V41NydeK6a+ay79KFDXTnDxS4o4cMOf233SqmTYuNhAat4De+mKENpUg3CjMg05ImeAci/8JHjH7kT3FoCRW/gMENtrr8GMsx1Dfb4lBz5BsAgP5kajTQ8QpGXXYH/Mf+Nm8f0yI2Ol8hrYoZUnLQJzvLwOjIZhDPKQ4YjWu+E7XKPwzd5Vd9ChJ33l6poSpz5A4TyIRCKu/NJtjI47v5UhiLwJYzTRuKKz7nl+6gmNpDkn/qcd9DH+sfuH2NNdzeuOFIhmQ8E2/zbxycQV02qLZIYTAf/E5hqrE/FMEdc2PlTXcn69wlQieUSWLGTjHUhONC4mLt5rC+4cEaMa/YMgzc2wPxqyp3Tj6y3i2SgVWK2i0NU6hvWxwYi8qDhPm1eruD5SzsdDrrEDDtEriB5WvriVg98ccXEojY++kEdfrk/gsz1vNuP/ySkXrkhq8YA3j6mOOl2yIVH15+z3SHHBbP8serXypAOeH0SVLLz6uRSj75vwi1Swi8PoQ39ueJot6KS
+ 0wJdilSA
+ 5BM+dVbJ6RhmRxDwF4bHf9yn8sC0mNRIjkqwtEyeLLmhvIZBA3a65icbWQW48saoNuFbaXw7ZYuDWRZdWJd66hxwaZBgDWArnqScmu2yfZGPeeY7ehMvJoqnnc3S/Napg8TvLU6kCDaRKihcQY35DsJI6HoCYQ/mpPFVy5JDbvthkUzhtTIwZVzvGX+ZbmGGnQfc0zfTAiDd2vyn7cT2/mu+KNlMsCYZJaWhcOyN2h0cGC074zHgk/EMm6FGf/GNOdHEJykJvdbSuoY9j+dQouWDvvk+QRAGkw/ZMlo+PPvyHUMmuRMiwwz8b41XDYDW4butCdjFjrDYJmmDjn2q0mR5qUtpJy2wa/9pxai6ftS70skcXX66WEbpnntMWIh1CJNdfkyqZKOnfDHF22O5r3ZzIgv5c6gBrTMPZsbQNM2RThGTWy3WPwHYRiCG4Z0ovOeF20k1ciNO2DRJpts9XPR+IheMEnX3KCZi4d2cnq+9KCMsmEWVq+zNpZkNTO6M17YZ+0MNyWXehYDy+6NRfbvO+GYVU/atusZkl55NPtClPc8QEnRncawE24A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,32 +118,88 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Michal Hocko <mhocko@suse.com>
+From: Chris Mason <mason@kernel.org>
 
-Memory reclaim can miss quite a lot of pages freed through call_rcu
-because it itself doen't trigger RCU grace period. cond_resched() is not
-sufficient for that. Call rcu_barrier to wait for those callbacks to
-execute before retrying the reclaim loop again.
+With the OOM killer disabled in a cgroup v1 memcg, a lost wakeup can
+leave a task that contends for the memcg OOM lock asleep indefinitely in
+mem_cgroup_oom_synchronize(), with no OOM notification sent for it.
 
-Signed-off-by: Michal Hocko <mhocko@suse.com>
+Only the task that wins mem_cgroup_oom_trylock() notifies userspace. A
+task that loses the trylock sleeps without a notification of its own, so
+the holder has to wake it when the lock is dropped. Commit 18b1d18bc2bd
+("memcg, oom: remove explicit wakeup in mem_cgroup_oom_synchronize()")
+removed that wakeup, because userspace triggers one. But userspace
+answers the holder's notification, and its wakeup only reaches the tasks
+that are on memcg_oom_waitq at that time:
+
+    holder A                      contender B
+    ========                      ===========
+    mem_cgroup_oom_trylock()
+    mem_cgroup_oom_notify()
+    schedule()
+                                  try_charge_memcg() fails
+    woken by memcg1_oom_recover()
+                                  prepare_to_wait()
+                                  mem_cgroup_oom_trylock() fails
+                                  schedule()
+    mem_cgroup_oom_unlock()
+
+The lock covers a subtree, so the holder can also be at an ancestor of
+the contender's memcg: another waiter, or the OOM killer in the charge
+path, where memcg1_oom_finish() drops the lock without a wakeup as well.
+The contender can then sleep on while its memcg is still at the limit,
+again without a notification of its own.
+
+The fix used here is to wake the contenders from the unlock itself, so
+that every path that drops the memcg OOM lock wakes them.
+
+Userspace can get one more OOM notification after the holder has left,
+if the memcg is still at its limit. An OOM kill in the charge path that
+held the lock now also walks memcg_oom_waitq, which holds the waiters of
+all memcgs, and is empty on cgroup v2.
+
+Fixes: 18b1d18bc2bd ("memcg, oom: remove explicit wakeup in mem_cgroup_oom_synchronize()")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/page_alloc.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/memcontrol-v1.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 6624293e4d78..399a7682b2c9 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -4701,6 +4701,9 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
- 		schedule_timeout_uninterruptible(1);
- 	else
- 		cond_resched();
+diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+index f2391eea4e0d..bb850d1f0092 100644
+--- a/mm/memcontrol-v1.c
++++ b/mm/memcontrol-v1.c
+@@ -81,6 +81,7 @@ static struct lockdep_map memcg_oom_lock_dep_map = {
+ #endif
+ 
+ DEFINE_SPINLOCK(memcg_oom_lock);
++static DECLARE_WAIT_QUEUE_HEAD(memcg_oom_waitq);
+ 
+ static u64 mem_cgroup_move_charge_read(struct cgroup_subsys_state *css,
+ 				struct cftype *cft)
+@@ -958,6 +959,12 @@ static void mem_cgroup_oom_unlock(struct mem_cgroup *memcg)
+ 	for_each_mem_cgroup_tree(iter, memcg)
+ 		iter->oom_lock = false;
+ 	spin_unlock(&memcg_oom_lock);
 +
-+	/* Wait for any potential call_rcu memory freers */
-+	rcu_barrier();
- out:
- 	/* Before OOM, exhaust highatomic_reserve */
- 	if (!ret)
++	/*
++	 * A task that lost the trylock sleeps without a notification of its
++	 * own, so nothing but the unlock is sure to wake it.
++	 */
++	__wake_up(&memcg_oom_waitq, TASK_NORMAL, 0, memcg);
+ }
+ 
+ static void mem_cgroup_mark_under_oom(struct mem_cgroup *memcg)
+@@ -985,8 +992,6 @@ static void mem_cgroup_unmark_under_oom(struct mem_cgroup *memcg)
+ 	spin_unlock(&memcg_oom_lock);
+ }
+ 
+-static DECLARE_WAIT_QUEUE_HEAD(memcg_oom_waitq);
+-
+ struct oom_wait_info {
+ 	struct mem_cgroup *memcg;
+ 	wait_queue_entry_t	wait;
 -- 
 2.56.1
 
