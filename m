@@ -1,127 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5132B606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 386FC606A325
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BrTsAtBA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ccmK4hPQ
 Received: by kanga.kvack.org (Postfix)
-	id 741A96B0644; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
+	id 620576B0635; Wed,  2 Dec 2026 07:36:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 719D46B0646; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
+	id 5D0EE6B0637; Wed,  2 Dec 2026 07:36:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 62F076B0647; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
+	id 4EC446B0638; Wed,  2 Dec 2026 07:36:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3A7296B0644
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:25:28 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C70C81202DF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:25:27 +0000 (UTC)
-X-FDA: 85498963494.16.DDACDDE
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 04809100009
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:25:25 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BrTsAtBA;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf05.hostedemail.com: domain of vitorhg20080@gmail.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=vitorhg20080@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 2692F6B0635
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:36:03 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5F82E402E8
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:36:02 +0000 (UTC)
+X-FDA: 85498990164.30.27381DA
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 786A616000A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:36:00 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ccmK4hPQ;
+	spf=pass (imf08.hostedemail.com: domain of david.laight.linux@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=david.laight.linux@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796214326;
-	b=DFV9v8dFcKjPgU6Zq+LQLYwgKdkEuAlLWHrwToOXpiZ4WTEp33S2GwTsepc531wB84VJ6P
-	7YLhilsHGnPR1GRBzpm38BbrQtNZF6/kNmrM6OTd1eEEk9WK75tIYNN+xViqqK1XQOZgth
-	u9l2rn/zOkfPQfa026xlDgDhofbfaxA=
+	t=1796214960;
+	b=Dj0BL6wcBVxB1u93S3oqiVJMj9+0futyBKfuTXkP3sqDc/zysp8q3PDfUVcOBMG1jq5rYT
+	0CM8bl56pc9p2Kutya6Cfg0L+Kh+mO3O+h1vXQ0Jo16/jh9Py//wOQhru2ZEUaDfD9md62
+	M1+eWRv0jAdh2DeWi3RXfdRQLg99qXQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796214326;
+	s=arc-20220608; t=1796214960;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/iTAT8RSvvOKkT+x9SBPIKoG7zDw10l36R3nlJ0dTKE=;
-	b=bN3yk2Q/Dge0RZl7DoHpztN9NglDSCP5sYQ42Gl/kUWc/Fd/IiaPEWWpATA6LISV2tYQ9C
-	3dF48O3/2siUSfnSEh0dcbX7NC8vsEnYLDjseMJslr5R95e/Gr9nkvAYZqbgX8YH/ZYqvy
-	4vqWUpbG8CnQ6S20UaJDJ/c8vqqINzc=
+	bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
+	b=Dkha96NjZ4ytBZhDAy2k82iaba3Ib/DoNXIwy0vtffxPZCZ9YqH9us3S6C+dy8OAAmzf/X
+	NuHFm5X8MuEHMcwmFGIAYRFsjkZtEzsMwlUFo61N3RyEMn7Y7Q59n4bFE4yXYVU3CLWDqS
+	IXRocgd6AgsA3StMrSEyDgXHey3MU9k=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BrTsAtBA;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf05.hostedemail.com: domain of vitorhg20080@gmail.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=vitorhg20080@gmail.com
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa5103so7782692f8f.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 04:25:25 -0800 (PST)
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ccmK4hPQ;
+	spf=pass (imf08.hostedemail.com: domain of david.laight.linux@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=david.laight.linux@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so104394825e9.3
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 04:36:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796214324; x=1796819124; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/iTAT8RSvvOKkT+x9SBPIKoG7zDw10l36R3nlJ0dTKE=;
-        b=BrTsAtBAwq+BGKXLk6epN2unuyfWMvctbx6VHnTIP87ki/t4pHVoYQ9M7HfMVS1IcI
-         fzIV7jTzJDGsN/sjZhniB2CDRCiDZGIgpD1TuE/fp6kCp/R3x8pOgS8O/PfcFTRbIhYd
-         2ZZWWnydH4kW/LLv4gnN6q1UzEXxaqQhClPK+RYJw+WUOOl2Ls/+2plCW46tRxWmuyUd
-         kr4BHDXMxMqy/Y/xHVIuyTM1nOeJnza+1b/XJebuDbIFAy2c93AiVnoMl5GygaqLG+kA
-         H4c+KT3LGn94pQQjDI9ZJZReZKgeuFoxJgRnGNSQZM7kv3FmIWdXAgHaJFDPZ2Ep41jf
-         QElg==
+        d=gmail.com; s=20260707; t=1796214959; x=1796819759; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
+        b=ccmK4hPQtsgudUWj6dWethpT3vTysuZfidIg6Mwl5jtt6iq3+t7R6wyVzrTJkIrZS4
+         qBb8vNGFqGJ6Lw4kK8yQ9A2YjvG/ctN9cTOeLbWHlVsSgrHkjLGpiWbMdDyADr0rtew3
+         H9aHZJfBA3HmCnDRhJ1LEbxUm+zB1cWhZyEpErQieg2+r28mP6fwZhDqOLHUJSKAUidJ
+         RSXHXwPD6aphSL8bjPpDCYP09m1f7cgJEwM7O9gdQbWc99V13hB1yhK/NztbC7OXE1jS
+         2v4ntLY0TqouTfMmCF+cw7sEFYBx1u+o4mNvE2zz2l6kSoW83yWf5s/zJ8wTH+FKvLUs
+         m93Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214324; x=1796819124;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/iTAT8RSvvOKkT+x9SBPIKoG7zDw10l36R3nlJ0dTKE=;
-        b=oKHoPgm71hSgQBwGtFwRGOveSYAdBGNmOyt9u+wSsluPDletCeDLFkmUE0rWCOJR4G
-         g4RzSxLTsDXkjn4hG6z11Xp0+33VsyuvCgAobATsvoiFxfbqJxOp9TH6Jz4ILble2AGI
-         REUuGAdsDY+Uodrwmkl61mWX7nJ4ySNMzYHI0tCTd6pUVWNEz1wr86mqir4sjUDGLHh6
-         XHR47hsKFGkWwQXaiQ2+yhgTiOZqIz+mXVRYgHvX5reulsGTNATNc1b/DXE0cuRDNgJo
-         OYl4n9YBCN0xzlnwl+lmk+fKTfYs2h7jg2+Ai+CElnJ2t1kgxlDx8zMs3iW94mKkZfjW
-         AwOQ==
-X-Gm-Message-State: APuU4Z8BinwIS9OcBIcncM/9lGJ9Yq6UO45MpUqWH/BeF1G/lgFr8Gxf
-	/6H5KxWpZc6HiQZ+zd+4zDuXOfGYUr5MbY6Mnc8FCR6y8X7Y34cb72Mt
-X-Gm-Gg: AZFdTZfJPq4bjYFBJ/FSjB5kpj+sKt6fXkewDsmUbh4m45coMoQ4rzkXcLskmfmy4XP
-	40hZiz0Zp3UjGxVJxvITOTFOGYwEBEXor7wqan716TdVaTOmoqvcrhITFe00Ntnnrumnj1ZnWfU
-	oIq5AZTvwG8aIC/d6qf4Grogc/vzxpZfoGmcCYZBh/zSO0o5eBBy/uN3/LcYiZH4aqK/2PGo990
-	ouzloAPxvhzlQYRRnJ0T+Yf8voI1pVTHYru08FQKP5VHyhy8p0uxDRByok/Jyij8Bhakf60H/up
-	N6YUVcPCweNVZsslRSpbcB7QL/+HyskrH3o4wQUANWLTI6fsIRnAn4yzFZtdtCeaJXA5MVC9iav
-	wPJjw210xXPG+fQ9vyt1Kd0hf4JTVI+QH5faShnbi0G8RV4bDcoAoAX/CNeT3YKDJi+hL5PA91c
-	/g704jV0Val9vuhrhTU9gsv0/nMc8M4HFk9zeDlukGgrZUmxgv1qE48Fir2jJJyKqF3JOhzeT9C
-	XRYE/+cgEICFEbYUI9Mv3Ha+uM6XO9gzm0xdyvHqh6IrFpvxxTo0nNy9r2SFDv5rutefmtQai5C
-	7KQ4H8a3QtK19ef91uAlI+PJdCgGCI6bs6eGdITgSz4RihYUyiZj+K9gbGZR45PwJu7KhgQKLVA
-	=
-X-Received: by 2002:a5d:5888:0:b0:4a7:8406:1e91 with SMTP id ffacd0b85a97d-4abb532eaf0mr69412455f8f.30.1796214324286;
-        Wed, 02 Dec 2026 04:25:24 -0800 (PST)
-Received: from dom0 (bl20-90-91.dsl.telepac.pt. [2.81.90.91])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm85021030f8f.59.2026.12.02.04.25.23
+        d=1e100.net; s=20260707; t=1796214959; x=1796819759;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
+        b=z3kTFK/jHerGL32fyOVGwUOyWXzjQPGvN+bRPT8b/XHbnlv3u9DaVSakP+wQy4CSSf
+         LHK4Xr3YcU8AMogj/ZutDCJBNCAz1442Q3/Sy8rri1azEgivF7idiphtruFopsEIP9jM
+         vYG8oUiNA+RgfqqNHinVD/pN0dofgUwCxhhAc746W1VIXdfH/ZNZ2L/ToTFJwQ7I1btl
+         e6dvuEwOMAFxgqMVZdgKl/4PvT5BhcHIaXTT3RKvUl9ay8PlqnR6jAhsVFBCyQjkwis4
+         FGCIMW1U1BSCLWPnt6b4gnDbvLUGU28U29TbaLpuzP0hW4KMgAl0zfy+/kPbbqR6OCuL
+         /VIw==
+X-Forwarded-Encrypted: i=1; AL+hErE6iMiOJyVxS5PLGQ9QyEBEGh9U892NGP2fNII3/8/p7rn3lrfnYn+Kp6Fm5wBrWhI7zfeitmOBag==@kvack.org
+X-Gm-Message-State: APuU4Z+UNMjopNgO2WjEXIgXUuL8dXzn+V5xgM2y6mpZ2BbiQm9jUu9E
+	xqxaXvstOldgvl3ivlD4ISjYKROBuLcbjtRuaNurL4lfdV1/dSEdCZyS
+X-Gm-Gg: AZFdTZcfUkhbVOj2Wj96qR6W5Mr2+3+Vq8lIItgYP7Yibf6LH2vOoCSa6bzshXT73Tx
+	CPORHCr6JvPLVrZDQAAYBFrnVOIPzJeR3F+VtRHAHxjLOXNwsVqvBWAfe2e9QY+Q110N3udt+SE
+	LOf4Mpc5patmBpZvegiKCSsVADWpdqnx/YZuFcPJ+RVy4E8TgSYsBWOt/NH386KUQJvZ0FpfunB
+	yjhK87jcxIrSizDNApN0NIGJTEEUkbN7M5KKRmMWDimh8rxjJQpj0u4Rq3jC8iRAZ1O08fs1jyf
+	Wcw9x5W+mq2vBzZelMwFNdxQwZQbHEf4hE3sl+ezZuJVoe1UXHsbU6oIC5Ko61ls5x4zs2P7sXD
+	QvNCaJhZZ+YCOZiR8NKIes8Eq9nzSRmgs3500VPpE2oA3BWmivWaTlAmcVzAG2TFcrojwB7WIzE
+	Ido3yT0pW2bO4iWLEbbOupfMwySCUWNtx/om30moMCWPrvMYt0f7vJFHDpWjhN3y7r5q67dzSdA
+	o/8EpR76vL236ltAPKt/4L+ha4tDFz+s5BhlBufg8FnTNthRFFXoYnuXWL4EAVS7PA1wJvCot/X
+	ffZrzxYRogkNySPA84gjIsuoFg0+GtSXbE7/1tz45R4S+jdm3b5HLAjxTgi6UD0b
+X-Received: by 2002:a05:600d:6512:20b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bbbe79013bmr188265085e9.29.1796214958765;
+        Wed, 02 Dec 2026 04:35:58 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm1023496995e9.12.2026.12.02.04.35.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:25:23 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:25:21 +0000
-From: =?utf-8?B?VsOtdG9y?= Hugo Silva <vitorhg20080@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-mm@kvack.org, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	jack@suse.cz, kees@kernel.org, david@kernel.org
-Subject: Re: [PATCH RFC v3] riscv: Synchronize instructions written to
- ESP32-P4 PSRAM
-Message-ID: <axAN0LIsa0CN4xuu@dom0>
-References: <20261127221346.197911-1-vitorhg20080@gmail.com>
- <20261130122328.280061-1-vitorhg20080@gmail.com>
- <sashiko-outbox-243254@kernel.org>
+        Wed, 02 Dec 2026 04:35:58 -0800 (PST)
+Date: Wed, 2 Dec 2026 12:35:52 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
+ Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
+ Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
+ <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user
+ accesses without an mm
+Message-ID: <20261202123552.32c99eef@pumpkin>
+In-Reply-To: <20261202023920.595207-12-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-12-jthoughton@google.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-243254@kernel.org>
-X-Stat-Signature: 5skwzq9aekggft8wybf5s6uhu1qnz3ms
-X-Rspamd-Queue-Id: 04809100009
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 786A616000A
+X-Stat-Signature: ozktwky88iuuifdcpxct4z8xnz4mrrzq
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796214325-159795
-X-HE-Meta: U2FsdGVkX1829yiCy2KU6+V4NOTFm81LFEn7vYSD+gw0KIUmVEe4ueeLmlIHuATuy1105MRumOZRIffhARx7WGeWWhQ81jwzjPN8pyV+uEZ/e4guALsDe3Vt2Vj97AvfXgE1qWkrx/lbJWKIT6HlooBVMNrcl2FCM3hIZrBkk3ci1B/Mg3SrYrUauSbvTwiOAXLS/QUkSw8lQfJQipdGBNEVHcnDZ7uOlbSNm9dE4A19hrWrAL1iPxgT1zjTGlLDjQQgFoPgpOd6RducgwQ1lObdQPBhJDZRYAt1/89iQjD6fhMbhWEFvtDXJxEFEQNO/0kUUSTpxqOWaewS957yReMIQFn2Mjw8JqQHrtp6kMEjzBZ3e0KETYREQQsxLsbRc1DMRtefMc9UjohdGiHEcTaSBidsyWMQ2UTSzI80J119Z6n3pvSD9gkrO8ZVUWSyJbq42aeDzr634K2O9LDOSjDyiiQ2yzSPOnWBgSbmb2Tzno3bEI9l5qKE3y0mZ0MVUwhi9ZwDytlokG9icxPNKGp9dc36MJ8m8brWCgOunfVJoLua7EtjwMYx8aE4F/LPQ0fzzbnOD9PiGlfSkH1MdU+FmJii7UZSgN0mVDQNspf5JbMKziIoEQ9pStq9I0wS3vBHuFYtNEk5Z+Hic4H8pwee0eajCNTFRApeU3+/pjS2NBj+gKnC/e4tf/2CXZX10dHfy6oe38sQuFZqJ8qAEraZjdWFic6I/76F3JAMIyYDxTomZ0mOrQult46XhRfBS/H9TLOAYHCiu+A6xKicvCFtEX7Cay68z5T2nbUHCzlKhAEr1S9x2D8KkAgP64jgC+gC5ZpioXNlZWaGa3JayL9UzlhnzeZ1lgn1YLETFd8DO9NzfXz9tZn1LG4bk/7o8il4rnExuW0O+MlzknRqLmRsKb6Q3wzAF2g6hBhRm0kBLsJbBjhXbeGOQx1lCA/MSx9RDUaspxE5kZfk210
- T1AN6ew9
- d0dp+wHh5rB8yuUXnwQC68TKcCb+/v0NWILNgGobWW/TKtQOPsEbUUXx+EkagOGWgyP25uIdL7gw4p7xihB8uItshuvIesiGMYAhWq/GO6entCighSr3B8OshdL830HyySwJHP+wywxpUFoziiGTaAsSORoUXBHHEHUs4B2F5yXlv2CddKCWAfyW2Hnkpy7U4c7TZIxCZY9Ts2OEdK4dDwhHL9Tlp50SuecWVsFy2zTYHZ+gG1edzhinRt8VDCaOfr4SVOg4tEJljbffjVRm5+G0M5yoloNvpCrVNMw0zJq50jrXE51lEvonhOWCXXC9PrENPKObtYCWzqmI4w7aNWcplW2SNCHQUD9MUfwqlWvakV5EIcPcSr3hRyAV6b3AKhtMdBsP1GN4HMo00p8icRxLYDg3ks4KRZ8+iA4NsA+luGId/J9XeZTVEEZT8KMKKveDGD7gHiutenNf2V5gPLV+XETp0xlCzlYPQXo7M/dIS6zfPSc8rampEY6jsInT/zJM3efZ0SYOaJe5FQT/hU7MQ8cAuQAPno3kdpN2Im8nq5ugqD1Z2LXK/7IpgJApeU4nAB2+pSw3/EgWHOVSnqELYomtSuflAc4zudWue0h+L+QKbk62hQNIVdW4PLsN52uV9NsWT2j8dT3kVpuRShwtidFliYxUhqpZgDHyM8uSfJCu7upNdGzoPkdvx8Pug5/MucmPweRh7WSMztB2S8PSMPoyPbkuXJmqNJMJZpEWPtz4KTazZxUlxTHT6Un5PD7B10UQX0WZ/7+lXfBRrgXgRQLGmLX1XyxyHYpIbZBmpcDmsx1hIgAl65BnJNWbgVS/u+EqEy0bXCaDDZzn3LOJKqFdfo+WquCc1
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796214960-646069
+X-HE-Meta: U2FsdGVkX1+WVhIkZLZigL2bw7jqMWgIX/4v1iuXLcMUovpAEE8o/oX60qDj23E/dyroV3cLWqY8Y0oOnj0Vl0nHUYW7yf/QI6l7eMkNZOkbSFi8VfhyUXX++NKaJY20Vmx0Arv8enGvTeMSuCMHDWR3+JtqlsBQgrG5RKv4v6O+1GA1gBwMBc5nc9mg99/kn3zGWkrhuq41uQ+v0pz+KoMsk7WCVkSMGFGj3tHsgPZEERR3xiP5O6yCjJHs/2aaCOUaOk3fe3xoAwTHu+2ZzjTzxiK8GzvaJdRGVi/K82HOaM+4nRaoKlxtB2vGpIO4eL8OYiBRmzW3xZFqf3IVp0ywMy4CBxGnNBgMj8xB2QNFDJdhVS+gbZ2T/oO3pY0MUYBMUvz6PUNb7gBJ5HQmoeN/1+z9TwwlrEYV3r/shmGVh9/fcilHFZqgcv0uku4iEu5EzD0Z9CLQ2KimmRdZu/JXBJdxzhcKxzaVIe+quGbwTXWWTVjm977SKoSqKVHrzldQpdDaI3iCLN/I9CuuWm+tzIVBcRbEZMsexb/piZVTboH1zCcnJTpKX516ZMX2GS9iZ03PqddjkcvP1v3DlXxrkXcEf3Ktf2FHjwGYTf0k9m++iqxCZAuaiFt0gM1K/8NZgNPHC/JyH7sXD3fVeIQ3W51fqLTGWvDlkm4woLjCuFd3ACKzmmzDcWf1ekV7FzhSUL5MaZII+mex/S92sa4XP20icJ/19vefMuxXc9l1jgBDirhSJH4na7KB+A70cTK5jZ0O36TvbVMT5ONXHomlgwZFXeHGFJ3wMFr9FQEgZVlf1XbDAhiIx50HorJqLJwG2IBA3AY0we53bm9FU5+WUQpWfiGkBIgMb7kNuYw1Ou5QsOGvchvHNAXNwP9SXTrz1Pst4WzPjjbRR9/S7VOAkyUtUpuq+ixkT4ZrLGT7nvJpxDXqUj2IDKCMIZhJ2b4ukwhJZPMdsu9vX0Y
+ d7hSQw33
+ mQb7jnwklUXPCH7vObMFDYsxaN1TQ1gqU2agegniR+3VP5SMZUTNaEehp1XvlMb6TJBW+Lq/vyPjTUGpCjGqSi8wNTbyeKr8Cp11XB12mZHKeqwH0doXM1+WEx1VgAR9QMLINDxZLLGgUGyZDD1uV700/Wz9fnL0Y1QAboOqvT0Yn9Ub3CWYmBw6UeXy47YdpLwGlELYLB6vvUEJY13kmv7IQPS5oE7ibRWpQ46o2RschmR1Yf9BnDjV66yczdVEhUrzUX2oeEPYB2a9DyveCZq7fIOdL/8C6Bzgj2uswtoLHLokXHbHTYn28Ny0vbtjImuJQqeIrZN9tqlWVR9GnZTkqPjz7my9qIbBHGPp+bVDKPzWuxB5TeixJn2C92i7SRFknaQYXoAvvDGIw4pK725vZKThAgpwTOFv7zmuDbQKC2G7VOX6HTTT+pGeLRi5T/CGL1H82MaTcaZxsgILZ1oRpjm8rtLMBKMVcF7VcK456qTrjfi0XwJyUfLEIoGPqPxcS1LIYZ92OfHO9Gdnqa5G0MTvci17tfpIW8v9OALx1ZTRkeW6KRoVsXqRiaNJwRDoDaGdDeF9+jpRdATPZBUf7lidRN44TsM96cJrpCM8BJQQY44HvQ/DemDPCAGQrxI2qX+SR/i/cx6oCXj/QaWvaSJgdG5tiFjkz2i00v4ydjZA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,105 +152,205 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 12:24:07PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] riscv: undefined CONFIG_RISCV_ESP32P4_CLIC leaves ESP32-P4
->   cache sync dead code
-This is defined on patch 01.
-> - [Medium] riscv: missing ESP32-P4 PSRAM cache sync in
->   flush_icache_user_page()
-will fix.
-> --
+On Wed,  2 Dec 2026 02:39:18 +0000
+James Houghton <jthoughton@google.com> wrote:
+
+> With masked user access (x86-64 and powerpc), mask_user_address() and
+> masked_user_*_access_begin() take the place of access_ok(), so the
+> NULL current->mm check that the previous patch added to access_ok()
+> doesn't cover these paths.
+
+Ugg...
+This adds a conditional branch to hot code paths that are pretty much
+carefully arranged to not contain one.
+
+The WARN_ON_ONCE() also add inline bloat (more so on some architectures
+than others).
+(The same is true for the previous patch.)
+
+Adding tests to the unusual call paths is one thing, but not to the
+normal paths which always run in the context of a system call for a
+normal user process.
+
+David
+
 > 
-> commit a93787bea05c89af4cecca5e149bea63b6550ca3
-> Author: Vítor Hugo Silva <vitorhg20080@gmail.com>
+> Check for a NULL current->mm explicitly in their callers, and fail
+> without attempting the access if there is none:
 > 
-> riscv: Synchronize instructions written to ESP32-P4 PSRAM
+>  - _inline_copy_from_user(), i.e. copy_from_user().
+>  - The generic copy_from_user_inatomic_nontemporal().
+>  - copy_from_user_iter(), used by the user-backed iov_iters.
+>  - strncpy_from_user() and strnlen_user().
+>  - __scoped_user_access_begin(), i.e. scoped_user_*_access() and
+>    get_user_inline()/put_user_inline().
+>  - x86's copy_from_user_inatomic_nontemporal() and
+>    copy_user_flushcache().
+>  - powerpc's futex operations and copy_from_user_flushcache().
 > 
-> This commit adds ESP32-P4 L1D/L2 writeback and L1I invalidation routines
-> for PSRAM instruction ranges, hooking them into kernel text patching,
-> executable loading, NOMMU mmap/brk, signal trampolines, and
-> riscv_flush_icache().
+> These are all the callers of the masking helpers. In the generic
+> paths, the check is only needed when masking is used, as the other
+> branch calls access_ok().
 > 
-> Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/system/mm_sync.html
+> Signed-off-by: James Houghton <jthoughton@google.com>
+> ---
+>  arch/powerpc/include/asm/futex.h  |  4 ++++
+>  arch/powerpc/lib/pmem.c           |  2 ++
+>  arch/x86/include/asm/uaccess_64.h |  2 ++
+>  arch/x86/lib/usercopy_64.c        |  2 ++
+>  include/linux/uaccess.h           | 16 ++++++++++++----
+>  lib/iov_iter.c                    |  3 +++
+>  lib/strncpy_from_user.c           |  3 +++
+>  lib/strnlen_user.c                |  3 +++
+>  8 files changed, 31 insertions(+), 4 deletions(-)
 > 
-> > diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm/cacheflush.h
-> > index c2b0a2928f067..b87b06292606d 100644
-> > --- a/arch/riscv/include/asm/cacheflush.h
-> > +++ b/arch/riscv/include/asm/cacheflush.h
-> > @@ -75,15 +75,26 @@ void flush_icache_mm(struct mm_struct *mm, bool local);
-> >  
-> >  #endif /* CONFIG_SMP */
-> >  
-> > +#define flush_icache_range flush_icache_range
-> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> > +extern bool riscv_esp32p4_cache_enabled;
-> > +
-> > +void flush_icache_range(unsigned long start, unsigned long end);
-> > +int esp32p4_sync_user_text(unsigned long start, unsigned long end);
-> > +
-> > +#define flush_icache_user_range_checked esp32p4_sync_user_text
-> > +#else
-> > +#define riscv_esp32p4_cache_enabled false
-> 
-> [Severity: High]
-> Is a Kconfig definition for RISCV_ESP32P4_CLIC missing from this patch
-> (or a prerequisite series)?
-> 
-> RISCV_ESP32P4_CLIC is not defined in any Kconfig file in the tree, so the
-> #ifdef CONFIG_RISCV_ESP32P4_CLIC guards here and in setup.c, sys_riscv.c,
-> and arch/riscv/mm/cacheflush.c always evaluate to false, compiling out
-> all of the ESP32-P4 cache synchronization code.
-> 
-> [ ... ]
-> 
-> > diff --git a/arch/riscv/mm/cacheflush.c b/arch/riscv/mm/cacheflush.c
-> > index f8ead7cb7c7d6..b8cebf1882105 100644
-> > --- a/arch/riscv/mm/cacheflush.c
-> > +++ b/arch/riscv/mm/cacheflush.c
-> > @@ -4,10 +4,147 @@
-> 
-> [ ... ]
-> 
-> > +void flush_icache_range(unsigned long start, unsigned long end)
-> > +{
-> > +	esp32p4_sync_text(start, end, true);
-> > +	flush_icache_all();
-> > +}
-> > +EXPORT_SYMBOL(flush_icache_range);
-> > +NOKPROBE_SYMBOL(flush_icache_range);
-> > +
-> > +int esp32p4_sync_user_text(unsigned long start, unsigned long end)
-> > +{
-> > +	int ret = esp32p4_sync_text(start, end, false);
-> > +
-> > +	if (!ret)
-> > +		flush_icache_all();
-> > +
-> > +	return ret;
-> > +}
-> > +NOKPROBE_SYMBOL(esp32p4_sync_user_text);
-> > +#endif
-> 
-> [Severity: Medium]
-> Should flush_icache_user_page() in arch/riscv/include/asm/cacheflush.h
-> also synchronize the PSRAM range on ESP32-P4?
-> 
-> arch/riscv/include/asm/cacheflush.h:
-> #define flush_icache_user_page(vma, pg, addr, len)	\
-> do {							\
-> 	if (vma->vm_flags & VM_EXEC)			\
-> 		flush_icache_mm(vma->vm_mm, 0);		\
-> } while (0)
-> 
-> When __access_remote_vm() in mm/nommu.c writes to an executable user VMA
-> (for example via PTRACE_POKETEXT or /proc/pid/mem), copy_to_user_page()
-> calls flush_icache_user_page(vma, page, vaddr, len).  Because
-> flush_icache_user_page() only calls flush_icache_mm(), L1D/L2 writeback
-> and L1I invalidation are skipped and instruction fetch can still observe
-> stale bytes from PSRAM.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261130122328.280061-1-vitorhg20080@gmail.com?part=1
+> diff --git a/arch/powerpc/include/asm/futex.h b/arch/powerpc/include/asm/futex.h
+> index 8cf3b2e97e17..412e74006328 100644
+> --- a/arch/powerpc/include/asm/futex.h
+> +++ b/arch/powerpc/include/asm/futex.h
+> @@ -33,6 +33,8 @@ static inline int arch_futex_atomic_op_inuser(int op, int oparg, int *oval,
+>  {
+>  	int oldval = 0, ret;
+>  
+> +	if (uaccess_without_mm())
+> +		return -EFAULT;
+>  	uaddr = masked_user_access_begin(uaddr);
+>  
+>  	switch (op) {
+> @@ -68,6 +70,8 @@ futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
+>  	int ret = 0;
+>  	u32 prev;
+>  
+> +	if (uaccess_without_mm())
+> +		return -EFAULT;
+>  	uaddr = masked_user_access_begin(uaddr);
+>  
+>          __asm__ __volatile__ (
+> diff --git a/arch/powerpc/lib/pmem.c b/arch/powerpc/lib/pmem.c
+> index 0f0f2d851ac6..9a20f12629c0 100644
+> --- a/arch/powerpc/lib/pmem.c
+> +++ b/arch/powerpc/lib/pmem.c
+> @@ -71,6 +71,8 @@ size_t copy_from_user_flushcache(void *dest, const void __user *src,
+>  {
+>  	unsigned long not_copied, start = (unsigned long) dest;
+>  
+> +	if (uaccess_without_mm())
+> +		return size;
+>  	src = mask_user_address(src);
+>  	not_copied = __copy_from_user(dest, src, size);
+>  	clean_pmem_range(start, start + size);
+> diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
+> index 5ef55e67f112..9be404c080a5 100644
+> --- a/arch/x86/include/asm/uaccess_64.h
+> +++ b/arch/x86/include/asm/uaccess_64.h
+> @@ -158,6 +158,8 @@ copy_from_user_inatomic_nontemporal(void *dst, const void __user *src,
+>  {
+>  	long ret;
+>  	kasan_check_write(dst, size);
+> +	if (uaccess_without_mm())
+> +		return size;
+>  	src = mask_user_address(src);
+>  	stac();
+>  	ret = copy_to_nontemporal(dst, (__force const void *)src, size);
+> diff --git a/arch/x86/lib/usercopy_64.c b/arch/x86/lib/usercopy_64.c
+> index c47d8cd0e243..df845d00d774 100644
+> --- a/arch/x86/lib/usercopy_64.c
+> +++ b/arch/x86/lib/usercopy_64.c
+> @@ -48,6 +48,8 @@ size_t copy_user_flushcache(void *dst, const void __user *src, size_t size)
+>  	unsigned long flushed, dest = (unsigned long) dst;
+>  	unsigned long rc;
+>  
+> +	if (uaccess_without_mm())
+> +		return size;
+>  	src = masked_user_access_begin(src);
+>  	rc = copy_to_nontemporal(dst, (__force const void *)src, size);
+>  	user_access_end();
+> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+> index 6801afaabbc7..ff7132cdda65 100644
+> --- a/include/linux/uaccess.h
+> +++ b/include/linux/uaccess.h
+> @@ -170,9 +170,12 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
+>  	might_fault();
+>  	if (should_fail_usercopy())
+>  		goto fail;
+> -	if (can_do_masked_user_access())
+> +	if (can_do_masked_user_access()) {
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			goto fail;
+>  		from = mask_user_address(from);
+> -	else {
+> +	} else {
+>  		if (!access_ok(from, n))
+>  			goto fail;
+>  		/*
+> @@ -331,11 +334,14 @@ static inline __must_check unsigned long
+>  copy_from_user_inatomic_nontemporal(void *to, const void __user *from,
+>  				  unsigned long n)
+>  {
+> -	if (can_do_masked_user_access())
+> +	if (can_do_masked_user_access()) {
+> +		if (uaccess_without_mm())
+> +			return n;
+>  		from = mask_user_address(from);
+> -	else
+> +	} else {
+>  		if (!access_ok(from, n))
+>  			return n;
+> +	}
+>  	return __copy_from_user_inatomic(to, from, n);
+>  }
+>  
+> @@ -751,6 +757,8 @@ static __always_inline void __scoped_user_rw_access_end(const void *p)
+>  	typeof(uptr) __retptr;						\
+>  									\
+>  	if (can_do_masked_user_access()) {				\
+> +		if (uaccess_without_mm())				\
+> +			goto elbl;					\
+>  		__retptr = masked_user_##mode##_access_begin(uptr);	\
+>  	} else {							\
+>  		__retptr = uptr;					\
+> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> index af005ef5cb82..0bce317e2961 100644
+> --- a/lib/iov_iter.c
+> +++ b/lib/iov_iter.c
+> @@ -50,6 +50,9 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
+>  	if (should_fail_usercopy())
+>  		return len;
+>  	if (can_do_masked_user_access()) {
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			return res;
+>  		iter_from = mask_user_address(iter_from);
+>  	} else {
+>  		if (!access_ok(iter_from, len))
+> diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
+> index 5bb752ff7c61..ee8cbd21b3f5 100644
+> --- a/lib/strncpy_from_user.c
+> +++ b/lib/strncpy_from_user.c
+> @@ -126,6 +126,9 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
+>  	if (can_do_masked_user_access()) {
+>  		long retval;
+>  
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			return -EFAULT;
+>  		src = masked_user_read_access_begin(src);
+>  		retval = do_strncpy_from_user(dst, src, count, count);
+>  		user_read_access_end();
+> diff --git a/lib/strnlen_user.c b/lib/strnlen_user.c
+> index 4a6574b67f82..7eebac5a4134 100644
+> --- a/lib/strnlen_user.c
+> +++ b/lib/strnlen_user.c
+> @@ -99,6 +99,9 @@ long strnlen_user(const char __user *str, long count)
+>  	if (can_do_masked_user_access()) {
+>  		long retval;
+>  
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			return 0;
+>  		str = masked_user_read_access_begin(str);
+>  		retval = do_strnlen_user(str, count, count);
+>  		user_read_access_end();
+
 
