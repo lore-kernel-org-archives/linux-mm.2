@@ -1,132 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40D5E606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DAB1606A32F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDIAwJgT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffRGh5zY
 Received: by kanga.kvack.org (Postfix)
-	id 55DB06B068A; Wed,  2 Dec 2026 04:59:57 -0500 (EST)
+	id B03FA6B068D; Wed,  2 Dec 2026 05:00:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 535D46B068B; Wed,  2 Dec 2026 04:59:57 -0500 (EST)
+	id AB4156B068F; Wed,  2 Dec 2026 05:00:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 44BA46B068C; Wed,  2 Dec 2026 04:59:57 -0500 (EST)
+	id 9CB566B068E; Wed,  2 Dec 2026 05:00:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 286886B068A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:59:57 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B6692140247
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:59:56 +0000 (UTC)
-X-FDA: 85498596792.05.BCC30D5
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 805056B068C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:00:05 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 175F41C29EA
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:00:05 +0000 (UTC)
+X-FDA: 85498597170.08.882528D
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 0B38318000C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:59:54 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JDIAwJgT;
-	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	by imf12.hostedemail.com (Postfix) with ESMTP id 3D5E94000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:00:03 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ffRGh5zY;
+	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205595;
-	b=rm1LGitcahIoG4N2uGn7WmjA0sjqRx4/0bUgA21zyuaYttHzqEzlAvswTDns1BGuw3/qFh
-	+KdVszv1m/43DADm4iw9VYRTKliPC0SlznugXL3jRmQH4hiV5RXMtIi22+Q1Xxh67TQ3wh
-	/QjXQfcI6+InQjjuN9InSuf9yNN2pHw=
+	t=1796205603;
+	b=kvtWfkiF0g2QwhjHiWQUi545KNJc5Y3mO7cEsivagv+Jlaag4Ay8Qq9iKUgsnfgBtLeJQx
+	+oc93zrgJM68qEnan99PV8KlNBZPM4ttby2LsDmM1Hq0drxP9WE/UvBN1DyAGiLIQCXQhn
+	qlo+E20a+YQYmqNcOQs8ktNnHoFaqEA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205595;
+	s=arc-20220608; t=1796205603;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=k8HH9ZNjz6kStFgt8PML2HQeRAOX/M+rRAvyrDv9+Cg=;
-	b=bPlpbXToOKHy6NmBhF+fAETRI6sDRJoIqfcm3NOrzFQOfHMGjN+5hPIzkEih5lk3CUExsA
-	4m+aBJ0pi+M4AeW2RdVpLuW3ta5TkOoA8X6jeJjqWIY2bpDiPB4zN7Qvp3D+I6E948jZw9
-	BjZYd+j9Ux/9lk19ARkdPjkmYu8bxcU=
+	bh=crLtSwJuCMhMtClzRceI+8ST1lS31636P1lC9nRxe4g=;
+	b=6xMSaq8PEvbgIvtg2nYrj+3PqwYiFfth3Jz+moKYFI+qbnBp8NZqQnylydB2qB4asKhMbK
+	fmb3yF3y9nBwyCzs/FQcuHGKwEZM4FkH29ETgFclNiVqxZt556riickUm8NCAAs5ETt0IO
+	jjPKj01MgO7CIhw2W8MY93es21L95U8=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JDIAwJgT;
-	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ffRGh5zY;
+	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5FB0F45092;
-	Wed,  2 Dec 2026 09:59:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FA481F00926;
-	Wed,  2 Dec 2026 09:59:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8BD6845092;
+	Wed,  2 Dec 2026 10:00:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 113161F0092F;
+	Wed,  2 Dec 2026 09:59:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205594;
-	bh=k8HH9ZNjz6kStFgt8PML2HQeRAOX/M+rRAvyrDv9+Cg=;
+	s=k20260515; t=1796205602;
+	bh=crLtSwJuCMhMtClzRceI+8ST1lS31636P1lC9nRxe4g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JDIAwJgTlz89a/wB/Lz+qneKRvLpK5nzvqZCTyrzYBEx2KaUoHXj9ho/8r1G/gGqa
-	 CCboNRN7PXXbZT21nzehmBLXdsLu34AnoEjt6edKeBdvB/SeXkdkKGikZ3SVw8Gnbm
-	 kddfiCyMytBA+2tLK/i/XUujvopnqt18P+zPns4r/GGs9xk5mXJgSQXjLIDd8gZrA0
-	 izV00qbtgpVUNsyyOFsyG/UXnab9fB7UZFELEUwYz0fI1yR1eQMmUBk4GLPT2VU2UU
-	 nDV0zJ3OtDnYl1ZOeE3moSJj4HIhEHWn7kFd1H3DV4pZiDb4GNsuHhSIkAv7xa13qm
-	 UpZDpQYUWYzrg==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
+	b=ffRGh5zYbZdN/Li4NNgwW/tC1vJlwg2fI/yPQ/N/dRAGHJ6+Hl2WEfbl2AG9QR5sT
+	 nAJl3b/50QonrV/0k2wAJaRwVjNvyOTdq3k20aBA+MgMUGhwsOV5g3pdXqF3rRj6pG
+	 a0arKCLnuzsvnUBWE53lZlWASWcgneVuPxaO+MQ1ZIYVySNRofWR9+QGBkYQypKEy3
+	 XDR7x+CTm1HDyHvpkR7/GzwVWvmLZ8O6wg5bFhXuSwNIb8++Ta7WANsS6Vuue+ylQ/
+	 dk4SM54niZzsYZZYBXkhitfIpjoiK3Yv43fpsXzagjQbZ2L/8r1zcSAaIQSOALMv4w
+	 +iH7UVpdfQVhQ==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: baoquan.he@linux.dev
+Cc: akpm@linux-foundation.org,
+	baohua@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	hannes@cmpxchg.org,
+	hebaoquan@kylinos.cn,
+	kasong@tencent.com,
 	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v11 21/23] dma-buf: system_heap: Limit scatterlist entries to the buffer size
-Date: Wed,  2 Dec 2026 15:24:44 +0530
-Message-ID: <20261202095446.2029567-22-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev
+Subject: Re: [PATCH 2/4] mm/mglru: rename positive_ctrl_err() to should_reclaim()
+Date: Wed,  2 Dec 2026 17:59:57 +0800
+Message-Id: <20261202095957.52379-1-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261202061720.284064-3-baoquan.he@linux.dev>
+References: <20261202061720.284064-3-baoquan.he@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 3D5E94000E
+X-Stat-Signature: 4ithhhia65kroehet9co88gih78bg9qk
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0B38318000C
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: oicd5gjwd4eqsq6cwac61bjdthsxbkcw
-X-HE-Tag: 1796205594-554136
-X-HE-Meta: U2FsdGVkX1+A5i6CwdwhrZCnddQ+7gecBba991OnshTz8uFMd0tJLv3ZarHGJlaG8IClQFswM9VJrep8uDEXMJl7u4GZy0uhAMtLO3ttlEyiT2CslH5MrQvGxElJNyEr/XbNrSsGZxC3XL8KhTcNG1KTRMiqYhE1L8+lujwV2d9XSIMHm4QVv1Dl55Yx4xFJiRPsIw08tZgtHtuD+hJ8Fgqc9QLHENIKLcfZG80pt4SIEVCCrkkAF+dWBVdr615uLx1wa+tPocz4wfWyp6prC50A0EtTaQuYE0LaNAFNyA3Gj/r66lBtSRBUoHG3Js98hEYbNQaKuLvdbczRLT7GuCH9UJnlGCV4bmWZsv+0OEhnR3I72ptufo7LcN0qDjOcjrE5woQjOXoFQuBVFniBayVh884RkTNNFUXBdLgtjnvcduc5upbKubidzrRfCPJzvySuLGqLUEATWxARPB2xKVVTbnP5Xik4mImtzvvVw0NhSiuknyKafDZjPBd2pv/7J8e4deo6I9ewqRPXlreLSBNsYlwyG1XwZPT+A2Lp5KW3c1sWO917c95/ydfddrRwJ7opFRj/d2Z8FE05/2sU5QnPMPPZwVO+8JVNB3eKzglNMr840Jg9lk7bWDNFYUaxVVT8uGDDczmGqlXjOtqFykwIz6ZzbrRnr6BYSCuHRsZtOkDzIemBJzVkCXPk4kXKplolUHT6fhq7WccWFDWGLOF89ILmvOtKpexZRyDbAaTGEGzsRAjZEENz6FOrgdnEC3VKqHM2qbXoNhBfvZkXYjN864NuGaXRgsPZ1UXQupSfDXeR9FIe1bvaoY8TGjEpNp5hWNBDxmpjw3kPg0oh1OkT5WOHxfqVJwnEdsfBZBIexFivhGuxrrFJAdGiW1BI5XgLMIsdwgGDcRA56xdeAFPFPEjyv/RTFi7GbxYpZMmwFYwLdyN1c/t8aIbyrbt0pIxLtKxj2/NPQqp6Lot
- JHfkNQae
- 5XZivCwHBes6gOqXVHy0Z8XmxNIgrZ8R6zXkX0962LdOS8YkhA1PYxKUxr8FdU6FhYds5tBUBjHAlnjjvVxFNIWfAXV1BUHyyqwr4ASESMqzsP9W+Bk8NBwpUqqelY0reAVgBsWyio7nVKWi8AaIkCE+5XRryO3nFvn1m2C6ED0NPzyWgbRTeYKUiWuWI5cU78/oADdCMQjGi2Vq6EPVJcNGoGNj69fBW3hTJhVQ5ivsOFmbvix1zxdrBBk3qSfKrMDFJ5WzWPDYGuxmh44H7c0JMn1ZzGf0Pzl9HULnFauxgvAdvbvwDqGVrqKhabrPo5FhV88CwkDog09kgjeThn6Fb2I0gucu1YuddhiwLKG0Lt/1Iyd9saQV2r6tVhGLxsQbRIcz6F5PuxrM2IW3W4CbXYVhFdXX3CEV5qJSf0CzCGFtOdgOfe+AF2YZezJrLwH85a9ndYU3tFjpb6Ef1WBMlqLqpebQnaCOtBltC0kZSyewkzfvvjGesnxhLj29Y+cIJVSjNdGvb6osQQ5/2dF88QidauCpW13vxRmaZPUzFO48iKiiTNemStbOM1TulSys6d0+uLgcnOOhrqoLA8GmX30rkBYe7ohRz0G3khYuTOr4eHGB1tZUCNpj7ElR6OxrluR0c6CnW3bc=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796205603-103619
+X-HE-Meta: U2FsdGVkX18nWdSQsKOZQJXlaBNMENL1QJOCT0z1H70qSGdPRmWrCpkBWKQhZoF+5ARdM1bDegGOHulxe319dyUD7i8HkFJVi+MlLT4YGoZfEpWU9U94RGJN0OqYvsqDAD8GVKawI447aXVy0QaXm1u+ufELBdkPLeXN3MzTpE7pvnu9ugYM8BGM0PS3hCIJ/n2B42lxMCpxftI2URkeMi2QOrH8OjTD2IuFsM5IiyDs8xo+ckRR2EbW023VCKVnYbHcfa8TXjQl16tIyfHGWMckUdY/EDBahlpZCIaZFqkJgE+gKd4MGoFj2kovn/SONniWQWKLijNloGz2tNCjiqt1V58ED06E7pTSdSJxgHy3+6r7ePAZUP2kXcgm93jU1ZIJ+YsDD3TG6CcXmbfotiqE6jHxfXPUbjEFMRqDNGnN8hdYn0wv2Cz6JuCz5pYgkJvGU3tIpac3l8W9kdwkMF5Vm9Z95pqwKchiexb/z3X8O/czD4aaR93g/156CYl93xcgBhNkWRXYnqGfrp0dT6YPbP5mlAqkszBce2IOieKCIJp60ZTuyRTNmtfb+468HA0S8xkjZldg02RjN+YTabCwzMDDxVs4+Sku4WBG2IXtZE9SDUyAIclpYWci7q0GdY9bjRlG1jWuCYCOJMP7tvSt1xpZemWME1d9r486trfyULgLz2ijZhbAeLk+YDaY4U9KvsIp2FP7uIUOi46X+iZrhttoGDbJeXHVygfbszsZ6p0AQ/11JaasSNuENcjYkqaaYyWTCeyMLK/UeO3lf/iZ/RZq8v7i8phMtBVH3ThsRBFJuMO4I+PeaKLIXEiJNoheeMEopqIifKh3fKazuBO6/AjiKb7QBBH+tqZFn52lC2oOTPVR58b3ST2txoLdJVuR3PDqagXkHBjsJvDsEKH6hPvPhdingsJR8uE5AGKw1zpY92PnxqRMGzsRfMnrMTgL68QzwNo+3cookuI
+ hUwEiiwi
+ i7TsH5HaeBUq6oQc3fjpe0iqmdTcEeSr/WZIPeV3CTli+zFYmNNV+XlPq/pEP4s48Q8YM3RqytfDtV798cwLuc83n3md4sblc6jja7lo+WPbsNtnRxSmo2EMQYE4dA6eOpFW5YDy/DFBa5VtW2zwDg8GbXZTAyYjlDe97QOFftjjmXPg1UnX+zAzqnm27GDxlAqkizGu2fxuqh6d2sAQqrxmLX+NF7gCeqVscjt8dDbIlUaTEHIpbLa4i///pWis1zj9H+rkX1v+1F5qGVUJvr42gIs2BxPT10mNDjJTZjzCm/eV3JDkEau44NHYP5YB4nUMcnQO5ciYwFk5/sx1UfRguhyxWsMYrsLZEWf0RRI8fwWiJfIy1wO/9WgYuVmCpeYfuFU6XP7W3LOW8O0F4ksufkW3QsIgGXidUpR6IAfD+DeFbOqe0jEITg8IT+vnfqBzPmVyUQ9/1NDGp06MOCSvaUL8sZ1QBJqOSFF94EvERZncjR3jc9hVBgLgd2o66QKwMyE1SbA60tbg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,59 +103,115 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The system heap currently allocates each backing page no larger than the
-remaining dma-buf length. It can therefore use the complete
-compound-page size for every scatterlist entry while keeping the total
-length equal to the buffer size.
+On Wed, Dec 2, 2026 at 2:17 PM Baoquan He <baoquan.he@linux.dev> wrote:
+>
+> From: Baoquan He <hebaoquan@kylinos.cn>
+>
+> positive_ctrl_err() is named after control-theory jargon, which
+> obscures what the function actually asks: whether the candidate position
+> (pv) is worth reclaiming, i.e. it has a limited number of refaults or a
+> lower refaulted/total than the current position (sp).
+>
+> Rename it to should_reclaim() so the reclaim decision is self-evident at
+> its call site.
 
-Shared backing allocations may need to be rounded up to an architecture
-shared granule size. A backing allocation can then be larger than the
-remaining buffer length. Describing the complete allocation in the
-scatterlist would incorrectly expose the rounded tail to scatterlist
-consumers as part of the dma-buf.
+Yes, I agree we should definitely do something here. But simply
+renaming the function to should_reclaim() doesn't seem sufficient.
+Perhaps we could make things much clearer by doing something like
+this?
 
-Track the remaining buffer length while constructing the scatterlist and
-limit each entry to the smaller of the compound-page size and the
-remaining length. The complete backing allocation remains owned by the
-heap and is still released normally.
-
-This does not change behavior with the current allocation policy, but
-prepares the heap for shared-granule-sized backing allocations.
-
-Cc: Sumit Semwal <sumit.semwal@linaro.org>
-Cc: "T.J. Mercier" <tjmercier@google.com>
-Cc: "Christian König" <christian.koenig@amd.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- drivers/dma-buf/heaps/system_heap.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
-index c8959eadc71d..b5b8cdf65f23 100644
---- a/drivers/dma-buf/heaps/system_heap.c
-+++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -406,6 +406,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- 	struct system_heap_buffer *buffer;
- 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
- 	unsigned long size_remaining = len;
-+	unsigned long sg_remaining = len;
- 	unsigned int max_order = orders[0];
- 	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
- 	bool cc_shared = priv->cc_shared;
-@@ -454,7 +455,11 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- 
- 	sg = table->sgl;
- 	list_for_each_entry_safe(page, tmp_page, &pages, lru) {
--		sg_set_page(sg, page, page_size(page), 0);
-+		unsigned long sg_len;
-+
-+		sg_len = min_t(unsigned long, page_size(page), sg_remaining);
-+		sg_set_page(sg, page, sg_len, 0);
-+		sg_remaining -= sg_len;
- 		sg = sg_next(sg);
- 		list_del(&page->lru);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 443ee5d30531..65a0ae024524 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -3483,7 +3483,7 @@ static bool iterate_mm_list_nowalk(struct lruvec *lruvec, unsigned long seq)
+  * 1. The D term may discount the other two terms over time so that long-lived
+  *    generations can resist stale information.
+  */
+-struct ctrl_pos {
++struct refault_stats {
+ 	unsigned long refaulted;
+ 	unsigned long total;
+ 	int gain;
+@@ -3492,8 +3492,8 @@ struct ctrl_pos {
+ /*
+  * __noipa works around gcc-16 warning for uninitialized use of pos->refaulted
+  */
+-static void __noipa read_ctrl_pos(struct lruvec *lruvec, int type, int tier_min,
+-				  int tier_max, int gain, struct ctrl_pos *pos)
++static void __noipa read_refault_stats(struct lruvec *lruvec, int type, int tier_min,
++				  int tier_max, int gain, struct refault_stats *pos)
+ {
+ 	int i;
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+@@ -3511,7 +3511,7 @@ static void __noipa read_ctrl_pos(struct lruvec *lruvec, int type, int tier_min,
  	}
--- 
-2.43.0
-
+ }
+ 
+-static void reset_ctrl_pos(struct lruvec *lruvec, int type, bool carryover)
++static void reset_refault_stats(struct lruvec *lruvec, int type, bool carryover)
+ {
+ 	int hist, tier;
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+@@ -3547,8 +3547,10 @@ static void reset_ctrl_pos(struct lruvec *lruvec, int type, bool carryover)
+ 	}
+ }
+ 
+-static bool positive_ctrl_err(struct ctrl_pos *sp, struct ctrl_pos *pv)
++static bool can_reclaim_tier(struct refault_stats *base, struct refault_stats *cand)
+ {
++	struct refault_stats *sp = base, *pv = cand;
++
+ 	/*
+ 	 * Return true if the PV has a limited number of refaults or a lower
+ 	 * refaulted/total than the SP.
+@@ -4288,7 +4290,7 @@ static bool inc_min_seq(struct lruvec *lruvec, int type, int swappiness)
+ 			return false;
+ 	}
+ done:
+-	reset_ctrl_pos(lruvec, type, true);
++	reset_refault_stats(lruvec, type, true);
+ 	WRITE_ONCE(lrugen->min_seq[type], lrugen->min_seq[type] + 1);
+ 
+ 	return true;
+@@ -4354,7 +4356,7 @@ static void try_to_inc_min_seq(struct lruvec *lruvec, int swappiness)
+ 		if (min_seq[type] <= lrugen->min_seq[type])
+ 			continue;
+ 
+-		reset_ctrl_pos(lruvec, type, true);
++		reset_refault_stats(lruvec, type, true);
+ 		WRITE_ONCE(lrugen->min_seq[type], min_seq[type]);
+ 	}
+ }
+@@ -4389,7 +4391,7 @@ static bool inc_max_seq(struct lruvec *lruvec, unsigned long seq, int swappiness
+ 	}
+ 
+ 	for (type = 0; type < ANON_AND_FILE; type++)
+-		reset_ctrl_pos(lruvec, type, false);
++		reset_refault_stats(lruvec, type, false);
+ 
+ 	next = lru_gen_from_seq(lrugen->max_seq + 1);
+ 	WRITE_ONCE(lrugen->timestamps[next], jiffies);
+@@ -5193,7 +5195,7 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ static int get_tier_idx(struct lruvec *lruvec, int type)
+ {
+ 	int tier;
+-	struct ctrl_pos sp, pv;
++	struct refault_stats base, cand;
+ 
+ 	/*
+ 	 * To leave a margin for fluctuations, use a larger gain factor (1:2).
+@@ -5202,9 +5204,9 @@ static int get_tier_idx(struct lruvec *lruvec, int type)
+ 	 * protects the tiers above it.
+ 	 */
+ 	for (tier = LRU_TIER_MIN + 1; tier <= LRU_TIER_MAX; tier++) {
+-		read_ctrl_pos(lruvec, type, LRU_TIER_MIN, tier - 1, 1, &sp);
+-		read_ctrl_pos(lruvec, type, tier, tier, 2, &pv);
+-		if (!positive_ctrl_err(&sp, &pv))
++		read_refault_stats(lruvec, type, LRU_TIER_MIN, tier - 1, 1, &base);
++		read_refault_stats(lruvec, type, tier, tier, 2, &cand);
++		if (!can_reclaim_tier(&base, &cand))
+ 			break;
+ 	}
+ 
 
