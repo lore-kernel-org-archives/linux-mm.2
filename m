@@ -1,91 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BA84606A32A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E58C606A693
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCWLUsAj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwCBw23E
 Received: by kanga.kvack.org (Postfix)
-	id 36BE66B05CA; Wed,  2 Dec 2026 08:49:11 -0500 (EST)
+	id 7B1D86B05D0; Wed,  2 Dec 2026 08:49:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 31C646B05CB; Wed,  2 Dec 2026 08:49:11 -0500 (EST)
+	id 78A3F6B05D1; Wed,  2 Dec 2026 08:49:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2332E6B0629; Wed,  2 Dec 2026 08:49:11 -0500 (EST)
+	id 6CABB6B05EF; Wed,  2 Dec 2026 08:49:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0AB466B05CA
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:49:11 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9D2AD140322
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:49:10 +0000 (UTC)
-X-FDA: 85499174460.19.526EF41
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E49076B05D0
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:49:22 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 6E9FE1C3442
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:49:22 +0000 (UTC)
+X-FDA: 85499174964.14.D89633F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 0782314000B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:49:08 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aCWLUsAj;
+	by imf31.hostedemail.com (Postfix) with ESMTP id DA4D020004
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:49:20 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iwCBw23E;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796219349;
-	b=LQuhwqaQY1ljflF+Wz7+fHpQp+AILygQcnTL2sxH5mYx/lDoPlkT5RYa906HTrB5zgirF3
-	BGnPjlHW0xJFNeYsHBCN6YRVKtsWgUbHsEL1M/Pq1atCzJU8CG6p0wHLxof6rds77FaLjW
-	zB7Zt8qqIGNVLbI6jo0MkrvZro65IIo=
+	t=1796219361;
+	b=oWYv1JEaY+v6UAvmJ5npJKHCTGUjOPPBSgBAQzajZ7Kt+t5M2ccUJ0M5A/1aZiM4pwKMRP
+	FQUc5QwxspMPK+JUuhoLGzku6exGrQ6WwQxUPhT9uwfRTcCQvc6dNITVjpoS6F2THn2AiC
+	0S5QRWPuFnsKvulioIlmRDg/lO5mXww=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796219349;
+	s=arc-20220608; t=1796219361;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1GrNmIvpJRI8Qmb59H5IxQRkDCdjIEzDbs0H7eBBt3I=;
-	b=ahVE0wmb8qTVv45iTsbqAMmpYCt4CkbSR4cPX+JjYL7PFLixbIoSJ2tDkuO3kFrQcqK9oh
-	qXT81rut6Yvrn2VEza1mtOhxtI3SjyZol9Ld3QhTCw0jXnS23T1xdTOg6yQWYZcP2sXvBX
-	0W99294Mjf8nKq8mKwf3Cl//5+PIz3k=
+	bh=GmM6r2eJFMUk/+sw7gETHBDi3zrTC7kGAHxBLph+fe4=;
+	b=qSQiMI6qzs6XTL/n6nMCKnDZMRZGtt436GH8fVWgk/57TTO7lMUY1iw6fT3NvW2sD0pmpf
+	EGCb8Kl687fF6wBjSSG6esBR40F6YqIyChjMAL5kqxso+AI/LQgek0egfE3mKp6Fxq/GJ8
+	1ycH+KwUINUAHAITxI02F3A46wTyyxo=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aCWLUsAj;
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iwCBw23E;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	spf=pass (imf31.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 666074067E;
-	Wed,  2 Dec 2026 13:49:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906361F00896;
-	Wed,  2 Dec 2026 13:49:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2747E41626;
+	Wed,  2 Dec 2026 13:49:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C261F00893;
+	Wed,  2 Dec 2026 13:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219347;
-	bh=1GrNmIvpJRI8Qmb59H5IxQRkDCdjIEzDbs0H7eBBt3I=;
+	s=k20260515; t=1796219359;
+	bh=GmM6r2eJFMUk/+sw7gETHBDi3zrTC7kGAHxBLph+fe4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aCWLUsAjcgH+L4AMFV7d6Y7FLQLDpZo0FOX8pZKXjA7tMhApXwur9JBxBdzS4QeJM
-	 VOuwdW1ehAc9uJlcZ8kcvSMzR33C1BCGmta3cm4nEBvC3gpDllJH8fln0/ShpRd2Cb
-	 SwK65hxjrGKyd6RKtP1MIZX6Ln6578pJ3/CTOulve1Gc7TcEdV9P9WEuIWwqFhTaGz
-	 eDDugjomWuPSYzlF8E+vdhNwR6Q0eOhvFWQ/sq8eRmt2r1mSx1mARFaYvP0SziidsQ
-	 NznvySIDP9Ll6vdRyoV4lXwnpGKxM9kKOsl9gSHfqM/lMtCr4RZYRpjq7Z85Cx6Shp
-	 tfoD1frZ+tsLw==
+	b=iwCBw23EzzkuZtrFMirRWrMovsh/PZ8x6BZcVpSWbX4DBBTw5AUtCOfibQ6lU+FFp
+	 IBf4yKZJdID0AQnyEgo5indWabqlI1wbLQotghy577C188xK4i9yNLFbegp4Ro0C0x
+	 Bw8tp2M3tzZRA6jDjZDY+mvTVVj24BBcrvwFYGA5K/oA4uMbXjg8ttCc2y8Er1zz+j
+	 e735f2KasVTeUujxoXSTLK/cr2wQpYxkBUrFupKuRkqonAT0XnXJjv9xFfmg/oYHd4
+	 mNTZuk4vBTjVyAARSB7AIeUwFo38ry9PX/eow+Wg+lfcdeh8BkZbvS87GvoP9gATK8
+	 lDMyTcpGNXxCw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
+	regressions@lists.linux.dev,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Muchun Song <songmuchun@bytedance.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	jbaron@akamai.com,
 	linux-mm@kvack.org
-Subject: Re: [PATCH 6.18.y 0/5] Backport of "mm: limit pagecache folio refcount"
-Date: Wed,  2 Dec 2026 08:48:25 -0500
-Message-ID: <2026-12-01-1-daily-reply-0012@kernel.org>
+Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct pages since v6.18.51
+Date: Wed,  2 Dec 2026 08:48:32 -0500
+Message-ID: <2026-12-01-1-daily-reply-0019@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130130628.389952-1-pfalcato@suse.de>
-References: <20261130130628.389952-1-pfalcato@suse.de>
+In-Reply-To: <20261201180905.2170289-1-jbaron@akamai.com>
+References: <20261201180905.2170289-1-jbaron@akamai.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 6o4w57e9zfw6ah4gdsd376p6ftyffnpw
-X-Rspamd-Server: rspam03
 X-Rspam-User:
+X-Rspamd-Queue-Id: DA4D020004
+X-Stat-Signature: wn5z65wpec5gdny4m98uxem4az8x1a5d
 X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0782314000B
-X-HE-Tag: 1796219348-700339
-X-HE-Meta: U2FsdGVkX19I7ePTp9kHTdXGgJ5l0F3YJhTuqHecNsoIPM8ZSPpTJwz5/J4Vqz4WJtLLMq/EMJrjCFrV0UQmEtlGAHgjvrNMibwxT9sSnjZz7HfdJZop1nlI6h52Un6vHQaKth/3IfCIwPbixk/XSebbE1jaDj3thZxCljeXjjeVbZbNgWTvamqQA+fNS5ZGyOKbR+lohPcCFeMWapSq8umplLdT6deHaaxv4uEZZEe+fAeypZ3wyB8qqsWvwc4ELlj3RqJ1AAzMDpB7SKoINlEQQuHUWqrDUzZvRerTjlk0Lcl+6jsPeoyimbBpXk7plGI+IJKUJeNp1Jxf3mPMl22OL5bTtzAJzcKGbHHcJIdSn6jnVi6o7ZbXAcKqRbZU2gWa8vK48qr5qucaFJflIISlruG3O5Gm4t5+aDx+vxkEoPJRbMNcYfbLEvtSbMWYMIn0Qu6xFj8O8arA4pJFSQZQsvymBp1UFta/GqQyQ7eDl0QW4PdWLpBbHx1Drv0VPzhPAYFtSDZN6G+DxqG74epOpanGVW1UE8E4s8gT6P/0wjRbP/PjDkgIqN+XHLciBmXLZt1wwD+dG1Y/rKtMOzvuaqedHxUBlXn5TvufVNZkFCRtmWTcAM4Wv1EUeb/AUbCOE466wGXgcc0/FmHra+yknUIWHX38ytC9jOycJio/FWPzHodLgF1+kucFvvn5UhBJOCHSzbA1Nb1yS1pKfUpteWmLt4oUL2V+bUIP79P8kPt/Ne3CDko7PIR807M/yBHZkf2usz5fDE76pbiwb1UC4Zl42WAE2FNwkhgtgeaHNJgUb7A5ODrO4UwRp+C/ZZLj6FUmVOLJaYkZANHuiUa6fC8Dv5GybT9tCZK6RTgZO8Mgedq2YI5w3dlnLj1/Vi781G2LWLBLeWU9/yY89/jMztMTCc7NJ50yXP12PoZHiTBdLK4bo5x8hkYF1jCjABxPGZ4Dz2jBsHy9VEi
- 0nrWLr89
- 5JADNxsne8qoBOKZDQWctFIFBjRtw6ZcxPo2aBBXvx9pTT8pho2ExKMtW9YHVjwvZzsX7/hzXeknSf5woyvbBJ6mxQZIvdE9XotHZkWUmIdZF+bjp+vCGnSbUAUd3T1Parx1KgsYSp7UlPxtDEqzQcdi3d9ye3spD+Ykljcluk61ejbG7Z7zeQayx0azYyeCOG+LZeTyMuuyGG8WSaVIuTByoIXGbB9lcU/ceh1zm5XczMkn/uttahpPtdBF7NxyHwYF+0W0ujnBHUDSrwwc4LSSn96QzW29WEO6Hlc4nSCa3qjxa6Ba0MOnaYQmeXrC0qjAef4JyRo+aAVRx9xduNUjcL56X/qUBUmNgCEMyAOakrVmEUXI8FHd5205fZH20WXkZxsE/kGiEBzl6WTO7yPRyoMI1Ni93LCWSisLvaGnpa5miEazgrbZ1+Q==
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796219360-604952
+X-HE-Meta: U2FsdGVkX18y6/wa0g3P1NXGtfeuDrAs8w9X7+e4b5qVaWOtiEM6mT/GnDLIXL4tloARPzZp14grRaFTSRigD8CKCacoCuvWbODGRNguGKP52PkvM67uhEuz46PlFsyqYQSddb7By9OazuSFNxEsx5yovrDHzu5QjKfH7pXWlI8/GCvQxohFbKR5CqnJuT48ByO8NpnT9lvBaB2OI3U6axJzFG6b+9QXhXQXb8ZxqwreZiwBJ7xSTp8Ufpq+tTrk2xwe4F5/NiarAU5y2Xmh0Kzn87yn9WlG2PZcWudAY6/FQXB96cOAxXl4aGGJv5Hy79OynKyHiK+Ci+GCagh3hW/YYDHKvSHVRZW2hNBYbFDMwBeWD47iQXCFU22v0X17ZzZHgN+KqZP+g+ieWWNLhCPlI0nwau7YtPByc3ZukV14GDhlfKJsnNVaIu9qoNKw8JM5acRW961bJPXRsvcIR94mmbaQ0D0Tr4obRWV5+hRGul2R8bwixepdcVcrxd6/7HO9WcGVgX+Gh1FVvIeM3HrF6PDe56aHQN2Osre5QYz5xjTCdvEM7wiGV1HWS/9XGx7sv0EymuTOrC/0Wqy6Ma/roRCupFuAtpxrbRJtGCDwCbO+7SNkBJMQ2D3k8M/wQhTm6shfzpgrSWKfOyRkWht5QsLzlNaXSdITqJy8izBs2hR2ENdvJuaMTkRPdb7T/3jFsgVfelS4aSsv/BiRoC45zIrtqQcqJiUDt49FxKwIAoBkbGcg5o/Q6me/D/cfWtkvTxJupYca5SngjGTuK5Z6kr9BCHoLfX5VOEnx8Wf/2RX8/HWPUe7ElVmlxDH4kFDXPn6sNiJxVrMNCYPFPKYn4pLUrkG+oN5iSEWMhBW4tQZ0VFmKmP+ExV9KF1JzIZ9Zptw6375gLX8i4z//1/2Ww+Q9imNeZZTc6I0whuvbDECtOZjN+zrRd9ha0iFH+ycc+YpYSPKOwWZCIQy
+ 0M4wXLzu
+ GoVKpIbLds0nS47KeLHO+qr0mfEX2TaFrj9l5QYyp2nd9AQ5NIIDs6T/qyNRUb/nfy/QrJMcWklXD1wmdnoXM7dMLjkwo8oHXH9lEcSGsUrRL9E4fDx8/Uwqbe9GWpy4doWkPQNh4IqNU7IOliXfgrDegOB+OiLrxNv0nrt55hmluWlXkLSBlruJ0om9YsLAILcXqPSEaYWsXYY/uLiXLgMYifO8MHSvShcHnIe8sPMkv+DeZRNSl5pMv0bZZLbeDS7KKFvJHZsNiXzHaCaRUl3nxOmJZyg+Qy3IJEaKgyi9M5IIThgZXIggaV+G3dcBq2M1BAepn0l91g0PV8wkqPgum7RG0Ufn603GFkAo3Ub8IxL5OWigFL7hraZbRRAOxtDXl9fPsIZo8uaAkQ6UBE4C3S2wvJan68HOgIH0uP39ojjeTrLqg9iXMmrBjNX2AB8rm6DUvkAorFEEFZ7WNpnIAVmTUu8yomkBxSbqd1ZDtWv8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,10 +102,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> here's the backport of the "mm: limit pagecache folio refcount" (or part of
-> it) to v6.18.
+> Reverting these two commits on v6.18.66 fixes it:
+>
+>    git revert --no-commit d73f79d1a2c2 daeffb841bb9
 
-Queued the series for 6.18, thanks.
+The revert of the c7bde43f6daf ("mm/hugetlb_vmemmap: fix incorrect vmemmap
+restore in rollback") backport is already queued for 6.18 and 6.12. Could you
+test 6.18 with only that revert, keeping the c0b495b91a47 ("mm/hugetlb:
+refactor code around vmemmap_walk") backport?
+
+Once you confirm, Muchun's adapted fix
+<20261130035130.2441486-1-songmuchun@bytedance.com> will be queued for 6.18 and
+6.12.
 
 -- 
 Thanks,
