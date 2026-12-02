@@ -1,73 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34BD2606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 22:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB517606A32C
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 22:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqLEoFK7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDr9eZvR
 Received: by kanga.kvack.org (Postfix)
-	id 316BE6B05B7; Wed,  2 Dec 2026 17:27:40 -0500 (EST)
+	id E3CC86B00EF; Wed,  2 Dec 2026 17:28:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2EDD86B05B8; Wed,  2 Dec 2026 17:27:40 -0500 (EST)
+	id DEDD26B05B1; Wed,  2 Dec 2026 17:28:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B64B6B05B9; Wed,  2 Dec 2026 17:27:40 -0500 (EST)
+	id CDDAE6B05B3; Wed,  2 Dec 2026 17:28:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E71456B05B7
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:27:39 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 78A3EC052F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:27:39 +0000 (UTC)
-X-FDA: 85500481038.05.344AE9A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id AA3161A000B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:27:37 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZqLEoFK7;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 47E9B6B00EF
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:28:37 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id ADD0C804D6
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:28:36 +0000 (UTC)
+X-FDA: 85500483432.24.A128AF3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf07.hostedemail.com (Postfix) with ESMTP id E4E344000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:28:34 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZDr9eZvR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796250457;
-	b=mGQEnm7w9XumKvEWeFsdlLkSk/Zc4+HLKH8oGgqfdh0EluBu/tAr2PNH5YAymyPVU7zeKm
-	F6uTd2IJyI7serr82kit8wUEqxs+GBHiMNWnE8UgkFtPTiuGvkw5XTuiQSw/BMe9K6Mvf1
-	L837erWgrWYeko4nDK03bMeMRb1vXqE=
+	t=1796250515;
+	b=ZDPLkeaUP6CFrj++3RhkYGitA0wSQMIkxnV2uMvbnBjC1yOD3LT+AFxFCy6Gue63M2jah3
+	aUaxh//NgTvB1i0SBDdGn9NPy1MR7hfVhjfybp/+/3QPirtZHCT3hCd08Ddo36VWh4nrnK
+	/vGb7bdblGO8deuIln/V6XKknW4HC3c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796250457;
+	s=arc-20220608; t=1796250515;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mU9ThZkuzOUsPISAZi7fBm1thRHtHCagSQVI4nV75Wg=;
-	b=CEXkJLf0NFuua1s4YPMUhm4JhhkMjpuYpF4PyulSNY3JCibPaii4sgBXtsXWce6rgsju9n
-	GfTEL1/xpDXPBQJIVfrR/FVNyYvvhfFTaJ7S07isGBVRQ77Fpk0YwpFxudLvl3PCvaDAGd
-	vUrCX5VpAh6NMN67SRPK8aalsrTif68=
+	bh=Zdgy1FzvEPfceilQkJh1u5Ho2aATwsgXE+/GR9oikCQ=;
+	b=hCkTzi3JcgP6Z2gTs63x6BQfclXfuUKkuvvKPpuFLcovx7kRlRte9d8z7rAWjrBE2iCIMc
+	IoA9GtxXQOV+Tk/zWstLmgKxD2VQ43LVuKXeNOXXqWQ7NY6yHsC0oOIfs4lqZffmnPJSek
+	2tCQBuKzAY6uvfEaWs3JoZsBHfH5VOU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZqLEoFK7;
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZDr9eZvR;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C6A9041631;
-	Wed,  2 Dec 2026 22:27:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0D91F000C1;
-	Wed,  2 Dec 2026 22:27:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 66FE761CE0;
+	Wed,  2 Dec 2026 22:28:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE9241F00893;
+	Wed,  2 Dec 2026 22:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796250456;
-	bh=mU9ThZkuzOUsPISAZi7fBm1thRHtHCagSQVI4nV75Wg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZqLEoFK7UDRQxp/wfVZlrWUYXEamwqT1pgCZQH94jtsRhXOF2nchxFI/dbLAoVmUl
-	 lxWDuTetKk7RmcPxhvJebI7kUcmG54sQDkVNnn06GNNjUwo1Y0S5mFyWU7XQ0ehipT
-	 zkGuxuizsFkvgVmIIQQ5dZz7dbeGstcNxhZ+UmDBCUGystj1GUTbrZ2m7qaXIK2v7l
-	 qewAkm83W0MjzuT6HwefixkSuhB304Gbu/4J++FjLOlk//b3gUudbr1pDvGqhHUU36
-	 K7Nkun+pwYyiSDWxfP+Ffn/nRiYhc1UxbWM4mfz0KdBiX2n36PmvtXyD9kM5G8lI3Q
-	 ZRiUReL4slmZQ==
-Message-ID: <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
-Date: Wed, 2 Dec 2026 23:27:22 +0100
+	s=k20260515; t=1796250514;
+	bh=Zdgy1FzvEPfceilQkJh1u5Ho2aATwsgXE+/GR9oikCQ=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=ZDr9eZvR4ApLbdSymKrUWpozBesFqIGbSwLQofsshbc6na73LvROF0gDuNEW0nfvr
+	 8HrlP46Tqrksu8WZOwTy69zzDC1bBWQXd84uxhtoe7dt0dWmmulUmOhG80zyvXJ5Vf
+	 j66LXugIMpRXTG7ouXLSJ0JWLVfFMYby0AoyUaOp/SditDvmycuZKGepwS+d0dSPy0
+	 7q8XTOS1u2Mv7NXIx9s3RhKFwzqT8K3jdxHZTGQMujRuzm7mdwFfEqogVxCO2lqgWC
+	 lr+BgFMjhDsoQVWt/mPANTQz2ZnESCtX297y8U/6ljmYXqWzd5OGjctb9MHQUIRN5Z
+	 +vI3LXDjng6PQ==
+Message-ID: <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+Date: Wed, 2 Dec 2026 23:28:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
  1G page support
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>
 Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
  Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
@@ -104,7 +105,7 @@ References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
  <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
  <axCX__5GSm1nGo5t@e129823.arm.com>
  <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+ <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -150,21 +151,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+In-Reply-To: <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: jzusr68mtj6xxt9mfhjpmxeqbc9y8iox
-X-Rspamd-Queue-Id: AA3161A000B
 X-Rspam-User:
-X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: E4E344000E
+X-Rspamd-Server: rspam12
+X-Stat-Signature: s13q4sp3ctgjx8myzjssy1cjsrfnq7e5
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796250457-16746
-X-HE-Meta: U2FsdGVkX1+vuk/v8w2NJCtCdQD0TkghN8UVKRk8lw0jagVQDdZPeHdKtqBF8KjNDZTCpkumsZbH9S8NIuLDSl278ORB1fkpT9gBGkXG/+4yc7ZPSdKjDRzv2/xiNto0Mzqd7uOycCG17QQ46HWDfgVluluy4D1omtK26KIrLaekMXtTNFNOgF6gJo1W5D1CsWkq0FHgBa3ktdV/MGTWK1KFG5ChCATGiK0sxwtV76z9kIpFdvOON8Jnmr4O6djp1VKxgyH9DWv9Gk22pYYqqk9FvetEIWcEZNAQtFV4SxUlruT5qgMoFAOy4MQn17cQnY/lOuS+N32bY9jiyH/lX07mqCCaZidovJIiY8h7g7qz2TmOLkZlm9Zi1iHnB9buskSVd3dK5hj4ZHnVxVds5mvTa02EuhwdzgU41BMEKU0IvVIoCjapL84qKvJ+vtfXYKnHxu6LDvLEhJG+skhQtOj3BUPQzJ8Wc4tJdluF3ONA7MClEmdVrVGIotz2epHUzTtA/YLhDSfbUcStRaC7bA14Mg2skN1sLbXQaibCYIAaKIXJyhUoaVx/G54nCRUHOvN+lx5bFgWc8qEbuzo9CBMCsXHbz19tKEBF+taWY5UV7h3d68vWrceObOyPck0cip3wU9PLN0DEZ05uXrVG/nvj3X1vbdA6ECVCrDt/eZ8S0InSfzfUayKlLRWya6IftCKB7Cis1aQstA7xmQVZFHx/ZppaPF7cLT0iJyFYQE0fCv+Wb+kcqnW9oL9IB0KpzUm+tLOwqtFdqcw3KOya0EFVVOSSfB9sbMMFrg5WWzoEwpSrxyBQibpuN5yTweSoWj2aNzF9/r9JKLdzQKGesOrVOVxjlJQhE7/sxPKhIO7kHAieJvk3w33Ni/ZV0zEb2CqqOi9lOLH4S2Ek5v+dCT5+UTRJIPsV2fep2LBj8KV7/NGfRLh0gACo6zY0e2NYP9FvGlELg+LbwTEbCUy
- nlbOfHa3
- EamnrA5ULjsGl3dINDClIsv9uAHvdDhFa7zVzQObcMmG5nmVHuILuYdQDS7WCYdTs9xA0AvRxl66xKZJDPLY4V1P+xRaI+lirL/h1mXfHB4i7Q5GTtqtk8zWC5L+aaeAwq4cZhLtWDs/PDEo0oLSEXRsTyQ2U67lcOZ3r+Rl3fi5WtUkvz8SCbSWPYs2nCE7UyW6kVrICCdq9QzhZH2aVHLVuGXqtZWDvENKczP2ySatPQJxM4CufEfyIzhIFEVz2rVfd35QjRTVcYmuc5ov7baSt96aNGaD5v27RUbshLXmRptannko0yjdH4LO2Cq0kr+Ke9WCNx+1xUHdwmD2rxn0HF7DsfNIi0RwGYzvF0RDk3aV8un2IYOn+IgxWBxY5rZdbn35XCHPc03bscHskFlvxe5psQA/ehMOUo5+MX4DZOcQnDESRBlHNl8lMaQkAKN8MtEhxSjwyQlQDJzs1I6Qm/XE4Gi0xceKRyyTFBoVmsCI=
+X-HE-Tag: 1796250514-888968
+X-HE-Meta: U2FsdGVkX18u8iu3MJEUs+rTdcgE1NdXPX9wIDcIZec5/kgnKXcIQPtw+FnKWh9MdekgcVl/lhTMguH9T3CwgdHyjeCINBztNFqelB5NwNdqBbvhKX0x22wXZS9G4wKbjndIV6Tx+5KF6LBPZ4X8N818nmEN6KJK/7dbK26vd0H79o4xcM7iu9PXPH1MA/czXLkIzXwLluTI9dwjzdYJ7OagGm6DvqC6md75sEbg6KfYLtig6G+o3a3WVtKHS6I5TI0OGEf/Ja+8u+9ctK8ccCWq7nXmEvwxWjrG4d6hO20T8eQl7AiCGoYjy6JI+74YmB+TOt3qUxBekytq8iFMZRyOnvXxCVEMQMEush0gcgFlAJe+sL74mXCn8G4nKZAAVT5xWKVHnfh5eghTDyFQ+APRTqR58Kb8JWGnjBLukOfVXTpx1kkEmrYw0GtgaeQUDhd7YB27f/jhUFGivlkedxvVR4E4Ozj6ayQXRtAkxvM3GFrswd1s9dRt1kNScD3cFjZBgQfPvssFcIsXPhNa43tNDXFmbrwr7hvATNkR+r1ZuioVlww+RA7YlpMQHU0Qcm3Dp534k1cFAzWysYyXWFD+E9PU8LEk3eHeg8N6JFCzJdHSxObOxaNJf/0mfairOAWjta9rHYgBRWgMQIgstAZyxfyhGvgPoJj3bk1I6Kd6WxtkuNHqPL22V5D2DrzHIh5uyQnX9+D+A057+XNRlzM63tEFV4PU9gfKcNO4FoiBr+U4pbcZ+Cgvemt+t7ze2QegBAeqyu3La7hPo17dkCqmbB/gpl6MSiM5dV/TAwydM1x+bC8sUf+jJ0EXnKMDm8x/ILkN2l92aNMvym11q2iEoy3ERBUn5Q7ya/stSoGrZ5jZu7jLJIY+IPVTqFSuCIEhOkEBJZ96IkIgVVn24/ROYtAnrFEvZ0c5/Gbi9CQbbIqdQI3ggjWotj6XT2ajAEigl3Gw0TFNCfUTQME
+ 6ftyI/hp
+ tHmFp+6XZIwauP17yT+SkwVipHB/wTCjWBiRlnFT/fiXP4Nosqzk3jOIG48hrtFK2CI/1Hw1UaQ/ol5i/vNZl8U570oZ7K1qpmFQ5G04ms6BhuefHluVnhWR+T3x01/Qrhd7C2ULV/uMB7/7SfzFZGHpOQREa8KQ1SAciSiPoa98PlOY2ap4dlm/+LGEsbxflt0FkRzuHCXG63HwPDu+k3Vc2jTvDTMxpgFPYMTOCq7AqBeDdMsdcbs5/PrqyOe2uSD9R/4n51x3ij+Au9ZKFia/F9A9kBO/Sia7oCEfob3t6HvfqNwBFzjwJXwL67wrZv+V3zd9zQmTNzRm4xXVdn6NK9xoCxE/Qexutn0A+iaU64pIksN32ZQ3K7MtM51xmd8k15pt6UZjl4OnUukRCa7Au5dFE0HfSyZeaaqR4Fz3EFYXUF0xC2BhmSkUhXfdYI6KHPZ/RunPTYz5iH6scP3qHc1Li1ZnCbEcOalOeP1ITgMk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -173,20 +174,23 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 23:19, Dave Hansen wrote:
-> On 12/2/26 14:13, Yeoreum Yun wrote:
->> Well, The problem is as we use direct_gbpages_enabled(), the
->> nogbpages options can affect this situation where sashiko complains.
+On 12/2/26 23:27, David Hildenbrand (Arm) wrote:
+> On 12/2/26 23:19, Dave Hansen wrote:
+>> On 12/2/26 14:13, Yeoreum Yun wrote:
+>>> Well, The problem is as we use direct_gbpages_enabled(), the
+>>> nogbpages options can affect this situation where sashiko complains.
+>>
+>> Sashiko is a tool. It spews irrelevant noise. Just like checkpatch.pl.
+>>
+>> We humans need to be on the lookout for that noise, and filter it out.
+>>
+>> Given that, I'll ask my question again: Does anyone *need* a fix for
+>> this? Can't it just be ignored for the purposes of this set?
 > 
-> Sashiko is a tool. It spews irrelevant noise. Just like checkpatch.pl.
-> 
-> We humans need to be on the lookout for that noise, and filter it out.
-> 
-> Given that, I'll ask my question again: Does anyone *need* a fix for
-> this? Can't it just be ignored for the purposes of this set?
+> I thought the original patch we had in was to make the compiler happy. Levi, do
+> I remember correctly?
 
-I thought the original patch we had in was to make the compiler happy. Levi, do
-I remember correctly?
+Ah, or are we only talking about Sashiko's finding and not the entire patch #12?
 
 -- 
 Cheers,
