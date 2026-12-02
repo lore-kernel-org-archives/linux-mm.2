@@ -1,147 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74702606A329
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9D91606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:36:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPGBjV9R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8WBeESB
 Received: by kanga.kvack.org (Postfix)
-	id 8551E6B05CD; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
+	id 0BC986B063D; Wed,  2 Dec 2026 04:36:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8062A6B0643; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
+	id 06D1B6B063E; Wed,  2 Dec 2026 04:36:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6CD2A6B0644; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
+	id E76BE6B0641; Wed,  2 Dec 2026 04:36:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4BDB66B05CD
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C607E1A0222
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:32:49 +0000 (UTC)
-X-FDA: 85498528458.27.FFECA4D
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	by imf05.hostedemail.com (Postfix) with ESMTP id E1CE9100007
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:32:47 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=sPGBjV9R;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf05.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796203968;
-	b=y4hBF5dIUsxQ48nB6uQ2j2P28oxrMZRpTpulEs+ij6CqDhJytbkG88x6itgXXHWIWritoX
-	6Rmf546D5nD08suOOVVedI0rQrC2u+ihpofLGVYCZbw9qvxmjGTmGkBdrZoomNbwlhMsMd
-	v4O4x4C8SnS92haK9RYPAAOpmmSu7Wg=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796203968;
+	by kanga.kvack.org (Postfix) with ESMTP id C2D5E6B063D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:36:13 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D856D1A021D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:11 +0000 (UTC)
+X-FDA: 85498536942.15.0B1264E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 20D631A000B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:09 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g8WBeESB;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796204170;
+	b=pZ3ZxxWmqRg/oS3ZjKlgM2VGNvV4kOp5MBhDX6O2dpSJuBMXjpmJ0v1cfu/u5NhHQGtEsK
+	MAgy88chTTjiZ8FlkeADKYL7owyY1/SrNsGlq5O15I2n0CPz75oOh7g2t0HAHyW9sCDMoK
+	wBwGmNM1UmcNwzhLfqADsvc4Yg2kCZI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796204170;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
-	b=BQIj4GjWURHYYbWzuEUqE5/acWqis29Wm1yE3AnmVcKrV6bzKpFxa1WMqYDm3OWtSIeb5z
-	B5RWOxU6v8koIDnxGOd3LmQEzrbisvgHfV+9BtEsG52Yq3+nbqDQ7UzuKZF4hDgEX4H0Zi
-	WTn/7/wbJu1xDEgS179CZSyqtb2w0O0=
-ARC-Authentication-Results: i=2;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=sPGBjV9R;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf05.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso11540175e9.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:32:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796203966; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gNUZh+FP/Us7s4Ech89NTrnLY58XWEsJL+/VidogInF/dQBp7NdWeqPgi2RE5SY7Qn
-         wcx5gySW8w0v/LtYiveDuWJ41N2jzGCzQUBaiqI8z1tC9W8RmgdEy6x+7z2LWx+nViTY
-         5/gJyseFS/DrNrndKX/hrrbqHMMVXW0QyEh+mCOnguu8xTXscmie7nIu7uWBKFq2es9B
-         n1rWEKFXR8VnrfgCh8GsMPr4VmYNh9nwayd1Skh+sdmz0UY932qIObsW2Z/vTve5xy7q
-         HHNQ6NUngKnSoHJ6t6FqjJY3GaK0wmdfHCV15Cc/R1JhSVCMMLGcvQgQDyZddlbdHUo2
-         7Geg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
-        fh=0oTumZvbBxYVqzVMHmAF/NiZCjnaL4Airge3j+2yxPg=;
-        b=BDhrx9XIdUIlX3BWPxDt6anJJ6bw0TQBJXgcyLrCGtZBaulZD2sIlttqymlJNw9OP5
-         U7219whslN3xXeau9wNkhy6LMYH5/PJOhhFsuiOEJYsjniu34pIThzw3sjDU75in71zd
-         oFDHUJhyZP8ZR35a5/UBKWoN3tz4H9Q3b3d4n/m5NqB95OnpsGKkzInLtda9kzYN0p+v
-         LV4DG7eSyQS/862Q26Pmlw5fs0VrnOHirudRc1An+C8jzfJ55bsQoHfy+nhY45foAI4K
-         sdc/9I27Cz1WTg827Stbuwz5siv2ceB1GGdu0lD+9RrOF3LV8pW2BV4tljiHOcpYTej7
-         2wUg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796203966; x=1796808766; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
-        b=sPGBjV9RhHqaRY8kJ3a0CXhN6tLZ9psv0VWFWMlq2Sk9kWxu8rIRVriY3a1u58OGb5
-         VOCbcBGtjg1bwF3566/DHWuuJry9YsPqUFswuQoxvxP9YuAwH2hLNL33mHFflNQJeQAC
-         Tvo711HR3iTV2QIvXTFQm1lTaZYAD468rKloBD/yZ6nVq+WmoLbli87tMPC+UbHzY117
-         IlaeVVUvaMwZsntJPaMcGqWDfnL/sHzALM11tgLvp3GRlRtkqT1btfwFQxDWV/X5/ZRZ
-         MjzTZf6k+9lINbnPqI1MDTtg1AaUCEjr34Jg/CvLpBExFuPJwYhR5up4BXCra274S1kM
-         95yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203966; x=1796808766;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
-        b=k7PgW7s4+iwa4kzhSSFfqm2lmXVHAgYR74hyvXHDVE8ieeE/ZbtdfCnByBruJGE7Yw
-         fsaRN0WcYvcrrYNnOOJImmCg6/aMPndtSFtxYz/WIJU8Q0nAQyK1CYm8VlRvQWHC5LpC
-         p8RAoCCLX6UWO7Z/stBm/vYEEtITMGjyKDK0aflAfhFMtPPwfZcTB8ITiHlg4WZQGzIU
-         h1MCxFEGZLMaBytAH8kJulKznFhzKnYgyKAqm8jTPuSNL0Vvkh9m8Fju9ZllRUGjltx/
-         S7RN9AlGiGT6GcvpbQEFeOgajMUiWngHlwg/S2llZ2P4SSrDW3S9H0si12mDydXj3Y4Z
-         yH+w==
-X-Forwarded-Encrypted: i=1; AL+hErEIrLwF3wHQviUJmRoXLBBz1lqIias52qRtwtnQiQW3sz+P78XuH36PR9WnN+qkf9Mh0ywVzYBACQ==@kvack.org
-X-Gm-Message-State: APuU4Z8rxy59mrCbsx2DNbIMXAxt9g1aYrd799MUSDOVD/g+BDr6sLzY
-	luaCqqv+PCThnqw0UYADLu9ebSOrrCVD3sb2TIZ9kzRgFE19j8SCFT5M06aR6dmZ3ySaE4KBUAv
-	2dGdMMe6YTVDJMo0SNLP0B8IlrIuq9+8=
-X-Gm-Gg: AZFdTZcbb/jC0CgYRPL/VCpuAmnF4DADADbkdjY4zLHdwpmhv1HoR+3Ex0D4lCmI8tf
-	IT2cTnUhVGqcSGd845BEn0eBq5sMTJPMVPaQqgUfgHNt+aW5vl6PgmOIqs7Z0ToWh/6h7B9giUf
-	Rt+3s+z7p8HXXO4ClHBpjOIRxmG9XTxIyEt5uN6E7oYtHnBtjNdZ5MROgA8gJz0RfWr1J0nvlt7
-	5lftIqJM4VZ3D1jHMsjJlVo4bdYtsoWWk7u9u1KMRWKKMk+8pNAZwCSHrEuqmxtOVdbBHNE380B
-	nEqCyK/k6BeJLkxiVD6ESjp02LaYhniC7CqJ7TNz86syYfMTbl2jyQSA0141/QkYmgUfJNb/qe5
-	Y+EtoDiRQNOq5YT4ocRs1cvdJuc+qRAZiTS1hF+LGk4S0K9uxiDeOzKy8BWU=
-X-Received: by 2002:a05:600c:c4a2:b0:4a3:59c9:a744 with SMTP id
- 5b1f17b1804b1-4bb88807d87mr796008335e9.7.1796203966261; Wed, 02 Dec 2026
- 01:32:46 -0800 (PST)
+	bh=uUfd5p1uASl4SmY4ygrlgNkvAU5ChEmQF4Dc3NN9jsc=;
+	b=DKiVCR/5qxsFymkx5gZe+UyJqm+qHHo42BlXAXViJE18xrakXAERxyuDtVu1D/muebQi+X
+	X4EVXlQNjY9c8xxdf3ntabNpeppOOhnnS3VxjKTZxvW1FUq3CifkE7BRWZlcuo5dzD7owu
+	uDDmhT0Mg1DMpI3gLFKW7Hd03LQZ3zI=
+ARC-Authentication-Results: i=1;
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g8WBeESB;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C299E626D7;
+	Wed,  2 Dec 2026 09:36:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BD61F00897;
+	Wed,  2 Dec 2026 09:36:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204168;
+	bh=uUfd5p1uASl4SmY4ygrlgNkvAU5ChEmQF4Dc3NN9jsc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=g8WBeESBkv8+1cTUMjRTA4BYRAfWiomI+6Yxptd6DikOiE8/gor1nUfjt/daRkUBQ
+	 GpWpMAHk9SatOmsYeHrkorquzzUlQInf1VOJm70oF+1R7Q1/1QzkWvhWUlMBdGRhjj
+	 65jRcXJ11gfo4PYsH3xFflZZVeY9VTG90LYdPE8CC1cthYMEAC4UqO2uWDcndxFlYC
+	 lj0Z8c6dXbtdlDSRbGX39G++OqyUIBrmbhlo3zsDLyiYFTGlF/WvBzsELsdUIesO/5
+	 Fga57aO4jWL4LTDIseUEl89/oMBt3NOt5HTorbBK7Eqljm94NTLQYZyi9iV2/9kbaB
+	 mr9TuZONhqujw==
+Message-ID: <cc385674-f679-44ff-9ade-de6f4d8094b5@kernel.org>
+Date: Wed, 2 Dec 2026 10:36:00 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
- <20261107134953.748622-10-jiangwenxiaomi@gmail.com> <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
-In-Reply-To: <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
-From: Wen Jiang <jiangwenxiaomi@gmail.com>
-Date: Wed, 2 Dec 2026 17:32:35 +0800
-X-Gm-Features: Aa3M54oYpvH9I9hCyRFUrr_iFPvS2VatmYkfmy1-pUd1sL6OBstrytuKA0jpZ-8
-Message-ID: <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
  vmap() if possible
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: akpm@linux-foundation.org, catalin.marinas@arm.com, will@kernel.org, 
-	urezki@gmail.com, linux-mm@kvack.org, baohua@kernel.org, dev.jain@arm.com, 
-	ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org, 
-	leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org, 
-	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, ajd@linux.ibm.com, 
-	jiangwen6@xiaomi.com, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: qr5hmof45mp79bj8fxfak5rf1u7j66gg
-X-Rspamd-Queue-Id: E1CE9100007
+To: Wen Jiang <jiangwenxiaomi@gmail.com>
+Cc: akpm@linux-foundation.org, catalin.marinas@arm.com, will@kernel.org,
+ urezki@gmail.com, linux-mm@kvack.org, baohua@kernel.org, dev.jain@arm.com,
+ ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org,
+ leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org,
+ maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+ ajd@linux.ibm.com, jiangwen6@xiaomi.com,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
+References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
+ <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
+ <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
+ <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 20D631A000B
+X-Stat-Signature: a8b3csn7muc5b9aksqic5jgno6uqg74a
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796203967-599620
-X-HE-Meta: U2FsdGVkX1+r0ZVVYd4cqnXBfmM3O5sE9AhPjb677U5ACxNwevMg/MLonLVYX3dAWXqCQETonssnEcxZN94CAQdRWJnXdnpPuWiA85KwiDVfUIE2isewdbEs9GmlNcXyhzUCdTU7H/rhYq4MRlBZGA3GEVS8mYJwllK7p1/gF5ShKoeS4c0Ekf2H4H5g3Zq4HhLHIrqOE6ep5grpanYqQNVm0si/UtdNQRGOVNG+gWSjge85QjRt/SDLECvj6cx6WFn+HjUdwvGTkNYOraE5GZPL/wdd8kPn05udDfIxsonYzt0ugZ321B/zWUTGueFFQDDQVoNtfloyFV6vZEB9O9HT4bm8F04MvE9how1du5Zg48LTZUCZBrQsVrk4NAdI2kk2nV1JuFqZ5zRLtrLhutJ0TWvto6shWXH5MJKExItjnmfV4hW5OJC+ZO3nuqNewFUQ3O+i4cg/KfC/CmDikGhnTR2y9IlvUvGuEl6hnIoAiKQPFXVMCspwwi6yRbHTvXBD41qwzrrLc31j9OCM1pXOVrA6iYs+6sMaa5FUK15HuRd6gLtxLty47oY8t7NLWNwVBN7j9u3DxMtLuLkDFJNUJ9MX42ydWovUJSOasud0MeZYnBDcAHrl9HSKYj7I0DwKfqJDhMSH/cl1Tr5AAwRYx/xIR7dFrr0/ruUq8Nyxa15n6KQFPDR0Z386DN+VslVqaESPyjGapptb7iaUjTKOcirsecf9NTM431HDI0pNl7675z2sLK5EHmSAu8pbkECH0byP7V1mD67grHOMicEM3YyvWMP3uu0BwkYxNyQf8L+1q7xPZM5Vhyg6o2vByD5UiRLJvDCZAQ+l5KrI5NP8vJhmsE2qNWo74yNscNeZdQvU96zOXqoW3AM/C138amNaUtEGbfqtDAmnh5zxZBaouQlg3fpTCZgmY555patS5NOHv1HafkOlfuwXDWCfMkRo6JYgLNqB/8AFJhE
- OC9eTaOv
- sH9j4LKPMhjDQucJTUxqwt7faTmN4+cH2hz7AZlWrspumQ8JiQM3FHKMKVeJ7zlpat3JLr+0J0IMZM+MQXWj/PsL8AUqcz6YfA2EwucFLBbXfbf6Jjf3p983FTiEdEgYMUHyJQgvxcNrmtbAMn//sG+JXPJO2g+uvrOLrO1fw5kh/MVIYi/peYWU8fdytMS1sl1GjzAtMw6EECzSuzfMKd3Xc+qH45yoi2h1X0W0Ie5j7DHPXg+h07xRC0Td1pQOgT1arKh5liTJ0KEZw1kPBaCIuQzGJHruUi8DA8L0DyNoSBjorCV5MrzZN0UTVgCImkxhW5DRlLF1LJ6kWaZBEGUgyHknoPQ9nYRw8ZFYRpBqc2jMjkKHugh3sxXDrQO0TTBQydgaLTUaeYuYyARk7v/+CCGXJah5OmS5YjfaOyNMlc07iG0Z52wwnJDez6tNKEoW+Bkv7OtYoFpzNxfA4q3kKksq9WnzcwAZWqsSy5c4i0ruD5XL4E3iFaGb5zT1Dk4nTUkjNm/OPfBJVe9YIuUWh6926ZHoh6W6TbqHq80zLZaRgWgR0rgACmD23c86c+25dW6cIgSMvgNGKj2+SMR87cFZjbziKrvPXqSob0XLcESrGnUKBkeuqfmsdPCcpQgTIHgCu1l3bTrFNpgKN8+j6P61rqrBkD2Wl9wDlkSCRBaEycvfJAIVNPcIDH9er2RCU4fZJUfTolFPfKDTBVrwBRafu/VqXEqYOLzw1WGIUEyJHsLJrFPNCvTD1XWeB+bPBOP4kdX6KQcceUbg/56DX91XDCwrU4MAM3CpVmIMK5U1p0g9BXHDcwzhM0J2LEB8e
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796204169-134267
+X-HE-Meta: U2FsdGVkX18Jt24K6OaZ12Ti3Rgc6kggltDVHNRldTRPtDQ3FYikPjbgn42+GKGGUeA0KR2xfnMVS0jbnn4fQdy/tS0x4A4xm/V3EFEhsY6a+imODLrurhjmq595j52wwZTOkQ60c/oko/yNlQ04oPyd9uqiWjVmHdSCQ4Q2qaguyyPAd7svUiFBh5/0v9B4xyXkpPgLLad0+ClICulMIny+WTlCZ2OvFcaUMqszNtHbcsMdxgWKDOFRVY16ta4p+At7gGt+7NZsEWZcgH22rj5eyzINrdbcdXz/mNtZmDJ2FiZ+dAzHLnnFx9LwwQbCf7nFkhvftbQr+N/MqQPt8OSrrcHU1ITdAM02M3DKxcniagFhQRyyO4BLy6lPpuUlWI2z//lOGa/ZoDQh9O+3NoSM+lhjLIPwtBAJgKeAhY1bnrDO7bfrung4E8KGsoVHbS8PWPXT+r40+f53Y7phMiOIR8cVUmHVavCWesdOImUdvAwQJCE+ibGSZDhgzlgdbcOpiDlIGrxXoYVcvQgtg6Lj2AVrDfneGmAVQJc38J/4x1FEWVjSPFLleMHtE9fY9YUyerALKwba/Ar7nEfixewHXipzSrvSbcHYt9Ps1RsNpJTsQpznGv2KgBM1bMppJ9mdbwZKqyvjsLTq2O67EpCqPXMLQvTPltFivRec0oz+N+DjW2RDx7YrgvVOIpFvjnlZeMbUisKrLOLiLAjVhvdJ4qrtXa86yl0/VTYYcMtEBnxYETF3eC7RSUvUqQj5wsbfbqEYHPl3c3uNB3gLrvKBbNmlXiCt54RUndlLfPxRdU31a3oghaELcw4JZSReWDdw7M6BOnMmXw/1n4Wow2e4J4y1ufrUUeYO3EG8ZlFJxRfNkafBsrLVXuDiiMrEEr2hJMIPjSk6D4cjrhjaMV90RSMo7xntY93J6tu58jkT63/8VsC4lBgwugVsSykecfuFu9O9dhr5KYgv/ri
+ kC88am1p
+ qoFdmawwRKb5ms1LNsVjtmtDqYAqDS3JfiTcKjoSNYYnY3W2YLIWyIzCwPBFeZegBEL8ZMdxnzBp5JVziRvlApw3K2jd6tXs9ViGlL5cVB/NnHuvm4NDBt2ogEh3AquTuYU6svm86ICs9IkxfcYD9qPd3ZXvxE5Z8rpk23IL0Ks+k3Phm37xw1JS9srtZwx42VYFO8869BVmd3j/ntDOTHFp0w2wq0fk37THQbGqWEBxJbs7DH+LNwWNxp+qggRKIX0be5HHrPJY1ytnnzgNVfpdjbfoc1vg7mt4lnvsOoPLVMq1dUwzRBZXZg1giqtE3nGXXl5YGQjJFVKCntefbZ4CXTAYYpiB1VnE9Onizm667SLrCgN2WfTo0J++TXCvwow2C9vW9QmVnB2eYnAjbxZo+J1BGVesYm8+J45fHF5Oel4d8SyqLVQkKEM0M6jGiQ6AuJtqE51fBUbX1Ez7/q/sRpeTbRmMGXzJBNXiH+9WUwO9ucthtz2dRcP1AtmM05Zfi0o9S1rZbl3LPz+t6ob2YH2FjQs+qjQlG3xbikscLcG5p6s5tuDHq/kzu2szxPVWtpkSpmjTPmB4dVePOPBhIjNijR8/90YVwOes0W/ZW5nD9gLkwv/vjcQqYwqC6UurDyv+yr2trBvKDloWFjjNNat0IJ/pzB3Nza2/1cecpfO+8o8ZhdfSLd9ielZKT6Uxp2hQmi27ByZQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,105 +150,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 at 17:13, David Hildenbrand (Arm) <david@kernel.org> wro=
-te:
->
-> On 11/7/26 14:49, Wen Jiang wrote:
-> > From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-> >
-> > In many cases, the pages passed to vmap() may include high-order
-> > pages. For example, the systemheap often allocates pages in descending
-> > order: order 8, then 4, then 0. Currently, vmap() iterates over every
-> > page individually=E2=80=94even pages inside a high-order block are hand=
-led
-> > one by one.
-> >
-> > This patch detects physically contiguous pages (regardless of whether
-> > they are compound or non-compound) by scanning with
-> > num_pages_contiguous(), and maps them as a single contiguous block
-> > whenever possible. The mapping order is determined by taking the
-> > minimum of the contiguous page count and the pfn alignment, allowing
-> > graceful degradation when pfn alignment is less than the contiguous
-> > range.
-> >
-> > Pages with the same page_shift are coalesced and mapped via
-> > vmap_pages_range_noflush_walk() to avoid page table rewalk.
-> >
-> > As users typically allocate memory in descending orders (e.g.
-> > 8 =E2=86=92 4 =E2=86=92 0), once an order-0 page is encountered, we sto=
-p scanning
-> > for contiguous pages since subsequent pages are likely order-0 as well.
-> >
-> > With large mappings, vmap_try_huge_pmd() may free an empty PTE table
-> > left behind by an earlier vunmap() and install a PMD while vread_iter()
-> > walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
-> > area until the mapping is complete, as __vmalloc_node_range_noprof()
-> > already does, so that vread_iter() skips it.
-> >
-> > Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> > Co-developed-by: Dev Jain <dev.jain@arm.com>
-> > Signed-off-by: Dev Jain <dev.jain@arm.com>
-> > Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
-> > Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
-> > Tested-by: Leo Yan <leo.yan@arm.com>
-> > Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-> > ---
->
-> Apparently this thing here fixes an issue:
->
-> When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
-> called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
-> cause a NULL pointer dereference in show_numa_info():
-> CPU 0                               CPU 1 (/proc/vmallocinfo)
-> -----                               -------------------------
-> vmap(..., VM_MAP_PUT_PAGES, ...)
->   area =3D get_vm_area_caller(...)
->     alloc_vmap_area()
->       // publishes va->vm into
->       // vn->busy.head without
->       // VM_UNINITIALIZED
->   vmap_pages_range_batched(...)
->   area->pages =3D pages;
->   area->nr_pages =3D count;
->                                     show_busy_info()
->                                       spin_lock(&vn->busy.lock);
->                                       // v->flags lacks VM_UNINITIALIZED
->                                       smp_rmb();
->                                       show_numa_info(m, v, counters)
->                                         for (i =3D 0; i < v->nr_pages; ..=
-.)
->                                           v->pages[i] // NULL dereference
-> In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
-> without setting VM_UNINITIALIZED in area->flags and links it into
-> vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
-> subsequently assigns area->pages and area->nr_pages without holding
-> vn->busy.lock, without using VM_UNINITIALIZED and
-> clear_vm_uninitialized_flag(), and without a write memory barrier orderin=
-g
-> the two stores. When show_busy_info() concurrently traverses vn->busy.hea=
-d
-> under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invok=
-es
-> show_numa_info(). Because the stores to area->pages and area->nr_pages ar=
-e
-> unserialized and unordered, compiler or CPU reordering allows
-> show_numa_info() to observe a non-zero v->nr_pages while v->pages is stil=
-l
-> NULL, crashing the kernel when dereferencing v->pages[i].
->
-> --
-> Cheers,
->
-> David
+On 12/2/26 10:32, Wen Jiang wrote:
+> On Wed, 2 Dec 2026 at 17:13, David Hildenbrand (Arm) <david@kernel.org> wrote:
+>>
+>> On 11/7/26 14:49, Wen Jiang wrote:
+>>> From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+>>>
+>>> In many cases, the pages passed to vmap() may include high-order
+>>> pages. For example, the systemheap often allocates pages in descending
+>>> order: order 8, then 4, then 0. Currently, vmap() iterates over every
+>>> page individually—even pages inside a high-order block are handled
+>>> one by one.
+>>>
+>>> This patch detects physically contiguous pages (regardless of whether
+>>> they are compound or non-compound) by scanning with
+>>> num_pages_contiguous(), and maps them as a single contiguous block
+>>> whenever possible. The mapping order is determined by taking the
+>>> minimum of the contiguous page count and the pfn alignment, allowing
+>>> graceful degradation when pfn alignment is less than the contiguous
+>>> range.
+>>>
+>>> Pages with the same page_shift are coalesced and mapped via
+>>> vmap_pages_range_noflush_walk() to avoid page table rewalk.
+>>>
+>>> As users typically allocate memory in descending orders (e.g.
+>>> 8 → 4 → 0), once an order-0 page is encountered, we stop scanning
+>>> for contiguous pages since subsequent pages are likely order-0 as well.
+>>>
+>>> With large mappings, vmap_try_huge_pmd() may free an empty PTE table
+>>> left behind by an earlier vunmap() and install a PMD while vread_iter()
+>>> walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
+>>> area until the mapping is complete, as __vmalloc_node_range_noprof()
+>>> already does, so that vread_iter() skips it.
+>>>
+>>> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+>>> Co-developed-by: Dev Jain <dev.jain@arm.com>
+>>> Signed-off-by: Dev Jain <dev.jain@arm.com>
+>>> Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
+>>> Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+>>> Tested-by: Leo Yan <leo.yan@arm.com>
+>>> Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+>>> ---
+>>
+>> Apparently this thing here fixes an issue:
+>>
+>> When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
+>> called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
+>> cause a NULL pointer dereference in show_numa_info():
+>> CPU 0                               CPU 1 (/proc/vmallocinfo)
+>> -----                               -------------------------
+>> vmap(..., VM_MAP_PUT_PAGES, ...)
+>>   area = get_vm_area_caller(...)
+>>     alloc_vmap_area()
+>>       // publishes va->vm into
+>>       // vn->busy.head without
+>>       // VM_UNINITIALIZED
+>>   vmap_pages_range_batched(...)
+>>   area->pages = pages;
+>>   area->nr_pages = count;
+>>                                     show_busy_info()
+>>                                       spin_lock(&vn->busy.lock);
+>>                                       // v->flags lacks VM_UNINITIALIZED
+>>                                       smp_rmb();
+>>                                       show_numa_info(m, v, counters)
+>>                                         for (i = 0; i < v->nr_pages; ...)
+>>                                           v->pages[i] // NULL dereference
+>> In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
+>> without setting VM_UNINITIALIZED in area->flags and links it into
+>> vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
+>> subsequently assigns area->pages and area->nr_pages without holding
+>> vn->busy.lock, without using VM_UNINITIALIZED and
+>> clear_vm_uninitialized_flag(), and without a write memory barrier ordering
+>> the two stores. When show_busy_info() concurrently traverses vn->busy.head
+>> under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invokes
+>> show_numa_info(). Because the stores to area->pages and area->nr_pages are
+>> unserialized and unordered, compiler or CPU reordering allows
+>> show_numa_info() to observe a non-zero v->nr_pages while v->pages is still
+>> NULL, crashing the kernel when dereferencing v->pages[i].
+>>
+>> --
+>> Cheers,
+>>
+>> David
+> 
+> Hi David,
+> 
+> Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on the
+> area until the mapping is complete, so show_busy_info() skips it the
+> same way vread_iter() does, and clear_vm_uninitialized_flag() orders
+> the stores to area->pages and area->nr_pages before the flag is
+> cleared. So this race is covered as well.
 
-Hi David,
+Is this patch already upstream or could we still add Fixes and decide on stable?
 
-Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on the
-area until the mapping is complete, so show_busy_info() skips it the
-same way vread_iter() does, and clear_vm_uninitialized_flag() orders
-the stores to area->pages and area->nr_pages before the flag is
-cleared. So this race is covered as well.
+-- 
+Cheers,
 
-Thanks,
-Wen
+David
 
