@@ -1,109 +1,152 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 809E1606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 17:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62444606A32C
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 17:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4llxWk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQKwAILZ
 Received: by kanga.kvack.org (Postfix)
-	id 912E56B05BD; Wed,  2 Dec 2026 12:55:15 -0500 (EST)
+	id 19A046B05B2; Wed,  2 Dec 2026 12:55:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8EB166B0606; Wed,  2 Dec 2026 12:55:15 -0500 (EST)
+	id 1716E6B060B; Wed,  2 Dec 2026 12:55:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 828316B0607; Wed,  2 Dec 2026 12:55:15 -0500 (EST)
+	id 0879A6B05EF; Wed,  2 Dec 2026 12:55:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5E2B06B05BD
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:55:15 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D98BB40225
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:55:14 +0000 (UTC)
-X-FDA: 85499794548.22.D776797
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 3000D4000A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:55:12 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Vb4llxWk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C00BD6B061E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:55:27 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 29062120430
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:55:27 +0000 (UTC)
+X-FDA: 85499795094.13.A06F93E
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 421AFC0015
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:55:25 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VQKwAILZ;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf10.hostedemail.com: domain of david.laight.linux@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=david.laight.linux@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796234113;
-	b=Nv0fWycECilqtivyuKyK/xvtc71wzDFndUfv+lqzCpGWOYSHHE7Nj9HZSwkNFBcG7k7GVG
-	ieyzJg5BWnZppYVpIaQ8MS6LWI42Bb5rImqqcYkgbUHu8fZ4pwHaJn2SEpEQW13MHtfe1m
-	oI73UqMbzpo2QvnPZheAERq7fsM48Js=
+	t=1796234125;
+	b=qDPGcGPa2PilQajCnEuXHoH1O9lNkoKutGmAmYZXJZYeO2BAXDypNBVwqgreUeMQkiI/IS
+	AY1eBU2THSi6T8js/m0y6BoNgcuF4Tk+mBeB+6M40CzQSAB6UfgDvhjtsHp/zDfWWMtKUS
+	G8gG4fE9icOCgP5WMjvIGZcH98etOi4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796234113;
+	s=arc-20220608; t=1796234125;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4GcqlQ1xm6/uoJcUH9kVMVi2YK0Bt1yqxHLsYnD+mzk=;
-	b=R8IYt3XK4m0W8LHrv0SQAvgqhK07di/xSxZjefym9jjOO3lrTEXjIr0YG1JEkj1C28BnO7
-	DNXXu79QFN8sri2A78UuOKVP1g0NqdHy4W/BsDjBoiXiDC/Y6vfO3WFuD2cRYCngtIC168
-	Mbfvx3QtUkW16A3cIbYWqSeD/gVXQX4=
+	bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+	b=Hz1J9xznquiNxmdphEcGWWFTy1p+YA8kKyX9dGNB0bu51x5KTnRkU0x0PbkbPdYBuIKCqJ
+	xB7bJHjovVP3HuYMwUNQFLJbK1O6OXViRLcN9pGvOOJAkN/IxhUPp5YVVriIuiLi0qiDxY
+	Lftv2OrJrEQzrqtpmRJK5LYYWPHtClI=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Vb4llxWk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0F48744E73;
-	Wed,  2 Dec 2026 17:55:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDFAE1F00893;
-	Wed,  2 Dec 2026 17:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796234111;
-	bh=4GcqlQ1xm6/uoJcUH9kVMVi2YK0Bt1yqxHLsYnD+mzk=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=Vb4llxWksLxYDT890AIeohfgsiWKX5erZnYchNfEKvZW6md2QipLumc5HZf6kvoiY
-	 d5D2lBXJwjafDEGBTEnW5CX0Lip7RqWI5UnAYEm/RMhZoQM5hheqytIU624lE6PK9D
-	 NkUuFr4dVWv+nnWecCnTBup4r/3/A37mHDO82eoOyS0F5PDxrA3OyPRTlifALyda3f
-	 K2kjMhCI4K6ML9Bq1Gykv17YkMYTlGi64sOtrUMw0jcFU47KFEo1JhVl1AqOFm0rDA
-	 r05oXvRD7Qwr5/nnUVB95vhVsXD8lGmyxCiV/2GBxMPihfmQMQgIIShdun74kBqplN
-	 2mRWYswBV4xWg==
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VQKwAILZ;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf10.hostedemail.com: domain of david.laight.linux@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=david.laight.linux@gmail.com
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a357b1c649so7570088f8f.3
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 09:55:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234124; x=1796838924; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+        b=VQKwAILZ7vaCeawRPHRXn1rx5tmlG/BLMFr7emt50FkPpEsGp/EnrpZ8MDQJ1sUpcm
+         GTQQjCtbYZaVujP9APRmwPtvsDSBMK5idMgcSLV6/bbm8SFUtb0h7hZjGlCMhgbIqQZo
+         CbzF/HBakOckWpRgxFwWrBRTbWjpW5VQmqqw6YZ5beYIXY+dpBuOXixq4Voy9dUDMpPx
+         prZUZPlffL5a3qRcEJ4YdReS5HH5dkUZ6CKwzUlzoSn6/4EHBYPKwFh33mfP7j52K9ol
+         nJdAFs0fVixta+XA3E8TNPZrfm766OCq63k5Nsef/KaiG32OMI99B39eCrA1sjTe6SwV
+         ii6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234124; x=1796838924;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+        b=zZU0RcTPmAutwUW+yK1KjmihXKq7XyhGD9FFUAqPttkVEt23Gc9YlBHQ7fi8+gc20u
+         FhByB7k0reiZvySyM29o7+f6cay51x021YnP48uglQitD5DX96rQ9Lm+Hqf4maXsr7gH
+         OlkrPb1RC6NuolhTuFCcFB2mqplpi4lMdb+0bCVw9bikkvvd7HIHoKoAme2fPPqgNN65
+         eUDY7wtsd43zNCpQlZ0Ko+GR2u1Y90cgY9pOESIXWAW5SMrbfVyHGUSE9LM8GAzVQOKL
+         ZFYEl4WAUXHnMu89JQXfgHgttBvsiqHjkN2jrqqFRI8mlGhq7N51i2/ugGebVVS+4Afz
+         5SBw==
+X-Forwarded-Encrypted: i=1; AL+hErHOSUfBKnwZnzIwJoBgC2ReZPZPCcOppDh0onscvHHbn1324pOd0f3aIhQ1ET0cQQJ4cHSk147Klg==@kvack.org
+X-Gm-Message-State: APuU4Z94ucP/tmaP3Kc0Il2T7HbGxicZSMmgC799J/xj84QIjWxQOIJJ
+	rMgQGOo/7FN8EnvnhcxebKkG9sUu//76YposvEpkHlT0V7stc6PzMTno
+X-Gm-Gg: AZFdTZeqidnMGBmaB22idN7BmqtUoxJzOSucRipI/ieNWh5QCrWJfNPPbKPiEIlkvOQ
+	E4He3qpgCc2+uRsBUIaGOUSzFZb71QGcHLb9BV2MSDoaRfax8FBJl+aPtYpFXaEGadAEh+oOXGf
+	9gNvCY1N6W0lQQbIjy+111YrGE69TO3hceiIe/udfezIV7qSoDfzJ9lVqgiXI7a4HlCqncnEVDT
+	h1fsCmLII6uialy5YeL5OhUfXglvbpZrb8nEwKqW+mUesJ2RW3QT3qa/XNTuuDbTB/++5R81SDo
+	us1ulX7OVDYtSeDOaKfnTQUVaeB1jWDEgceFqsrxSdGCMl8fO5jU2KXbgwaO2pfiTLr1njg2Xcs
+	bSRBDw1O4EjSVgn+US4OFTBYoH4p6o8oDfOzzMwUHRqTfX7CM8IUzjCUFMoTWNEwbK4axozoZlm
+	D34eHT4cOfkzyPy0nQW85BLaPlSq5ry9y/BsgnfJZ7w6BwsAIeCdKlP2djpY3pX9BmwPyHnQpJL
+	CWZgBD1vQePYSfHI/Q1XCNbRjNSV11nlV+O+gnMS6hdbszfx2snuBiqyQwzad/noGfzcnoLFCdi
+	7W3ZFb5Uyal6bixZ6xdgDhxWa51HIhLEkKyubfLd/YRBJF9sqHx5D+EJ6J61JjUtVdjdZ+RNuLi
+	JCu+JlIcSTw==
+X-Received: by 2002:a5d:5887:0:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4ac085bb48dmr76337620f8f.45.1796234123552;
+        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm137461f8f.41.2026.12.02.09.55.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:55:21 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
+ Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
+ Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
+ <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user
+ accesses without an mm
+Message-ID: <20261202175521.7e07b477@pumpkin>
+In-Reply-To: <CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-12-jthoughton@google.com>
+	<20261202123552.32c99eef@pumpkin>
+	<CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 18:55:01 +0100
-Message-Id: <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
- <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
- <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 3000D4000A
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: xxwsuqz78phkmo5z8qmenxw7g8wqxdzx
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: hrhmzh77ptgacn78kujwuxom3nuqnyup
+X-Rspamd-Queue-Id: 421AFC0015
 X-Rspam-User:
-X-HE-Tag: 1796234112-431185
-X-HE-Meta: U2FsdGVkX1+aeCzUd5OJIqOxE5qH6MMusgyadNzRVQG3LbsfusztwHeJ9RnVk2ibUP5CSZ3CRCPwRwNi0nX6WiUlSDPKscG2+I3mKOhjuTsBViCNS8lWrrRBGTY5nJckWP9YTLbMlwn3nhFOE93NoHTemPqbslG2gC1x2Sp9n1A2QhqANhrkloPZG466Txp5PKkjWoXTa7eS/w8JtTyN5BluJzvCbH63hPJqA6+e4AUP36wiISmjDPhYJzyqPoMktH6rMWdZiw8QaJ0Po89Egogiu8R1uUSf7otuuxf3uSX9kcicRYvWcQnGEShu5tWbM5avbGh7KXY9yV8XYHdvpVmGblUNbjwfIQf5FbRGpv6hY6J64RhdyW3Ye/nnZ7SwKj0KEmB1Xq8qjh4r48xzWDrDe5bOTVJd5rrJY0XLS1CDwSkElOdvHfY9uUvyGCMqHgsT5j11ZICTgbUz3BieSDnKl8qk4CWqRXp1OGGoPcxLf4dDwGRjQHfCmh9VrxcIz844b9yJ9gzsJm4ZfkR2H597fCE0l1k8j8GtreRapwBppl5ETOI4vDapTPmvU05Aek3PEPQKZf/N3/4u1jLMJ+FJlNb3Kml5/D9UX9iMhJmEF2g/jfilY7h0J8DCWD91/QjAPyZPBC+WjcwKED/0c8Wn28ljnYdzMd7pASQwr1pND3NqUPWOxRirkJ9Xo9QOBMnXNqzVdaaEUC/u37GoE3sBltsnAOOTNviQpfuACq682QkQ3bH/wp4EmNJdB6NchJYTM84opXamuLYqFkhaER+MzZikjBKRbrxyCXfsc4pat8pjSHOkpmcnoMD7F+6Xch3p0zV8CXUuyFXEyDJef4Z1BIA8mQai0O+Xi1hu6K2w1KlI5ihUJX0fKlTNcagUY3TF8TrMDpkTFgzZylWFmOwD2a5mFnC9WJ3nJ1h/yZ44TaFvw7ssI0EBVVKZSTi9Jr9STol4AV4ja3vCLmO
- ntCTrWEg
- ibc/94vGUgy1zTE91e/pQQIdx+5imsM0EwMbzZHc0zTOR5HXFYVcl8TR+pmGbQypRZEjPiVqnvwPe9BVxkajCdsXcR7SNBMOZA7Nvbb6EUDa+4dxyFgzT2cpVp62NLR1GKdmZLPYTl0mEzbN8fKruXRUVetAU5ibUSv3fpRVZef8EYn3qEn7YwFS/yx3LWYMhOhgZ5Nf5V88Qx54Gpd8MnCHRVtkj/C40bStqeY+iQcaUtl/bOKiAkcshyD3rC7lEbIHgOWYVRbidToPwjjeaS4PW7hT3zarPeagK94JHGQVVHxvwVlNbX4l4d1WMq7fDQukDMtEckSHA4HIOMpKHu4kLQ0nPbHepAj3I3+Cx7bEn22yejCjzpSWd532Mn/1W5TJg0alhgrYfmbdOotLpVGSRKWf8YOPhRNifFC3D5k3Dtf0AVDjhu0rOrmlpYGCxhUgs2KbqVW1kK0a7DfjGsYqsBx++Z0WEvuNnCHJH3YeGldhHFQszsfBIMGBkbUEv8npzavNpP1vl4NpFzevMmS2xYwOKQLoqcShV6gvgz/Zt8+BH4O4iiQFZ0JEE5xwMEMrYYkMTFzmeycc=
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-3.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2 autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796234125-351945
+X-HE-Meta: U2FsdGVkX18ecvkmsENsVffYkyM4ogizEj3D+89HQ2jy3upjdUiST4tqq4ZNsqp2fHj4emrLglOLH1jdo+ZMN32YWvmUQjbs2+zhF++VHCxu6bWDdwQnZRbr3jDcdFsJbR3TiELEOTZGLRN2Wu68KN/9itRVGyGNOIE39+zlwJj6oly/YYl30hXHAb1EJ7VFM5cVpGU9VhjVtBZNcU1Wa8UANRgnqkDVClY9ZCZB0KwAs284sYtCyNGlBFrg/adqvVbAgau7kMxgSxkS7wu5AUEbtvtXyxxcVB+luqoyU6tjuMBbZsPfCQQQr/VVSOiUm/6HwVwyLAlJ1KlbOjVX5KLINQfA3lJlAIbXwzAjicOH3BbkGWuYB0i6oyyGCc5l61zFFWpNWYQIjUQvEoHozOvsRtVlVaCljcRO8S/YCTEq8gZWCgRN8jArjJvwO+iQGUUt6yd22VRRZBA/MErGJy6vQerSBdH1jWbFv6zP8kYhLISrLK8AdHn1scYCzFtfI6eNYrzEWg3YZfA9ZHD+bvmPqFkyq7BLmjxxA3VDfrdRWKJ6duiQNTWNtLdR7Dyqwf5/zKjzJnoAt+99o/MY8n7ILyP3rJfhXBeZvt8upu+4CFRjdXHYtux4wN/eL0s6bV+3708s+7rAFZfHnJLjPHJ3aDisNfgwwvSIJ7XtGVxub/nOOMjjRkMjtYKGtrkiu0CPgSRWXd0Hvkh8qsyTq46yRAGrB34w+O2pJcqiaTCxNThMxk8A8Zl4GYGGBKwKpY6zGfsKtnjgdopUq57A8+qM6JRutaCXNki89r9xz134YbLzNUvgzeWzbOyEGGkbxgNmNGyMQs+BKoaFOe5Td/YWrLg9sSMmEXd4CIY3makUK3+ygM7y16CnUIGAMY4VwY3KadtN5KT8aA4HWKmpiwzE+UtkuNmDqPQ8DhP0DXsmKEYuOtP89SaHymKyRbEQFlnYkYS47ekXciLgLXr
+ Glz5s33V
+ tM5/IwdcLBngDGjGr46NHeVseBUms8Qqt/I2RTYTr/e1rr7oILCgg1BFIJsY2kgNH4Z5mAA0CfDbXdMcU8bBM2N90I8L4fyHRaPX2QqCdCq5AJ2/6BGyDzEieFpAVQaTnScuw9oQECzSeMam4A5X3Zb5pCmKJDX7qv+gBFB/BqUd8LfQIDUg9ygYc+MJOrSrqGq98W+Wy0zzw+ikAwmWQx/eNSbSkmtGse0Pv4gxYYBTvWGf/oOKClI+jxcQSGJGaloR8ukE5Pt1b1c7Wix9bWGTxUprUTAjYdshq3XTnH5rugJNLYyvQDF4MUSrgQd0HCrUo55vPymwaJs7x+nCGU+k5ot3ZeXBx1oHvHMhT+L63xpK5BWYEH4TfhKiArAsGK30UGFMLAJx9vmrJtMEchRWrienDQl8U54VoPGDstb2bMCxHHpXIXvR7Kd6j76DpZYQQm4VQtSMGM74yaLdwIt3hrzisFIrcL9bXitTcyMrnlCXqWolBXRnvzm7vqI55pdjuhY6tCP6FzEhmSPiJeUBZE2QLiKe66IgMNl60Ka+6NGlDbz6tJ2r88F94p4zvcHgHFg0UW0QB4RJ474lhRGHG50fdQbTkAJH8PLJbj1HUAyyhRZR/ju6RdVVoZzp7lYxsshorILSgC1yDF6uzR7zF4sLs2kLOAXsTBEXPmdD4/4AoAJQ+Bgx3/tmbW23CPnrsiNywXo9DosxSpOIfseClqKm8f4KMWBRKLR+ncii4a6AQVeqvU21E3A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,215 +155,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->>  rust/bindings/bindings_helper.h |   2 +
->>  rust/kernel/lib.rs              |   2 +
->>  rust/kernel/vfio.rs             | 454 ++++++++++++++++++++++++++++++++
->
-> I'd prefer this to be placed in vfio/mod.rs so it's in the same directory=
- as vfio/pci.rs.
+On Wed, 2 Dec 2026 11:53:43 -0500
+James Houghton <jthoughton@google.com> wrote:
 
-This is independent of this series, but I think we should settle on a conve=
-ntion
-eventually. Originally the convention that is also used here was the predom=
-inant
-one (and it probably still is, I didn't check). We got more of the mod.rs o=
-nes
-recently though.
+> On Wed, Dec 2, 2026 at 7:36=E2=80=AFAM David Laight
+> <david.laight.linux@gmail.com> wrote:
+> >
+> > On Wed,  2 Dec 2026 02:39:18 +0000
+> > James Houghton <jthoughton@google.com> wrote:
+> > =20
+> > > With masked user access (x86-64 and powerpc), mask_user_address() and
+> > > masked_user_*_access_begin() take the place of access_ok(), so the
+> > > NULL current->mm check that the previous patch added to access_ok()
+> > > doesn't cover these paths. =20
+> >
+> > Ugg...
+> > This adds a conditional branch to hot code paths that are pretty much
+> > carefully arranged to not contain one.
+> >
+> > The WARN_ON_ONCE() also add inline bloat (more so on some architectures
+> > than others).
+> > (The same is true for the previous patch.)
+> >
+> > Adding tests to the unusual call paths is one thing, but not to the
+> > normal paths which always run in the context of a system call for a
+> > normal user process. =20
+>=20
+> Thanks David, yeah I think I'll put the checks back into the copying
+> routines and leave them out of access_ok() and the masking routines.
+> Christophe and Dave had similar concerns[1].
+>=20
+> The WARN_ON_ONCE() bloat is real but doesn't seem that high; I
+> measured it[2]. Let me know if those results concern you.
 
-Personally, I prefer the former, but I'd even more prefer consistency.
+Try one of the architectures where it ends up being a real call.
+IIRC x86 manages to use an undefined instruction and then do all
+the work out of line in the trap handler.
+The issue with a real call is that it reduces the number of registers
+the compiler has for the enclosing function.
 
->> +/// The data the driver of a [`Device`] shares with its callbacks.
->> +///
->> +/// Bus-specific operations traits extend this trait.
->> +pub trait Operations: Sized + Send + Sync + 'static {
->> +    /// Data owned by the registration and passed to VFIO callbacks.
->> +    ///
->> +    /// It can borrow resources of the driver's binding for `'reg`. Per=
--device state lives here.
->> +    type RegistrationData<'reg>: Send + Sync + 'reg;
->> +
->> +    /// Data shared by callbacks from the first successful open until t=
-he last close.
->> +    ///
->> +    /// It can borrow the registration data, of lifetime `'reg`, for `'=
-open`.
->> +    type OpenData<'open, 'reg: 'open>: Send + Sync + 'open;
->
-> The lifetime here is confusing. `'open` is actually the lifetime borrowed=
- from
-> `'reg`, and the `'reg` is lifetime borrowed (usually) from the device.
+David
 
-I think it's reasonable if this is read as 'reg is the lifetime Registratio=
-nData
-is constrained by and 'open is the lifetime OpenData is constrained by; sin=
-ce
-OpenData may borrow RegistrationData, we require 'reg: 'open.
-
-With that reading, I think the above shouldn't say "the registration data, =
-of
-lifetime `'reg`" though, as this is misleading.
-
-That said, I can see why you say it is confusing if you read it as "borrows=
-".
-
-In this case we'd probably want something like
-
-	type RegistrationData<'a>: Send + Sync + 'a;
-
-	type OpenData<'reg, 'a: 'reg>: Send + Sync + 'reg;
-
-'a is usually the lifetime of borrowed device resources, so it could also b=
-e
-called 'res.
-
-I'm fine with both; but in case of the latter I'd probably prefer 'res over=
- 'a.
-
->> +#[expect(dead_code)]
->> +impl<Raw, T: Operations> DeviceBase<Raw, T> {
->> +    /// Publishes the registration data passed to callbacks.
->> +    ///
->> +    /// Returns [`EBUSY`] if registration data has been published befor=
-e, so that a device can
->> +    /// be registered at most once.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// The caller must serialize calls for this device. `data` must po=
-int to pinned data that
->> +    /// remains valid until the device has been unregistered or, if reg=
-istration fails, is not
->> +    /// accessed through this device.
->> +    unsafe fn publish_registration_data<'reg>(
->> +        &self,
->> +        data: NonNull<T::RegistrationData<'reg>>,
->> +    ) -> Result {
->> +        // SAFETY: The caller serializes publication, and callbacks onl=
-y read the slot.
->> +        if unsafe { (*self.data.reg_data.get()).is_some() } {
->> +            return Err(EBUSY);
->> +        }
->
-> This looks quite strange.
->
-> I believe this is only here so you can never call `Registration::new()` t=
-wice.
-> But this raises the question on why you'd want the user to create the dev=
-ice
-> first before giving it to the registration.
->
-> I think this should be one of the either approach:
->
-> - Never allow user to create the device directly. Create it inside regist=
-ration
->   and expose it to the user via registration only.
->
-> - (drm approach) If there're some configuration needed on the device befo=
-re
->   registering, create a `UnregisteredDevice` (or `UnpublishedRegistration=
-`)
->   type. It is then converted to a `Registration`.
-
-I think this is fair and in my PoC I did it that way to make it a bit more
-accessible reading it coming from C; I think it should be the former for no=
-w.
-
->> +/// Opaque wrapper around a `char __user *` buffer from a VFIO read or =
-write callback.
->> +///
->> +/// Provides bounds-checked copying of kernel data into the user-space =
-buffer.
->> +///
->> +/// This type cannot be constructed by driver code =E2=80=94 it is only=
- created by the
->> +/// callback trampoline.
->> +pub struct UserBuf {
->> +    ptr: UserPtr,
->> +    count: usize,
->> +}
->
-> No ad-hoc infrastructure for what's supposed to be in uaccess please. Thi=
-s looks
-> like like it should just be `User<[u8]>` (the generic user pointer type t=
-hat
-> integrates with I/O projection); I have that in my plan and I can priorit=
-ize it.
-
-IIRC, I did bring this up previously too. I don't think adding the User typ=
-e
-should be a blocker for this series though.
-
-We should be able to pass a UserSlice in the callbacks and take it from the=
-re
-with UserSliceReader and UserSliceWriter, e.g. with core_read() taking a
-UserSliceWriter as argument.
-
-The only change we need in uaccess is something like this:
-
-diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-index f1aecda7a90c..5e95d017b52e 100644
---- a/rust/kernel/uaccess.rs
-+++ b/rust/kernel/uaccess.rs
-@@ -15,7 +15,13 @@
-     ptr::KnownSize,
-     transmute::{AsBytes, FromBytes},
- };
--use core::mem::{size_of, MaybeUninit};
-+use core::{
-+    cmp,
-+    mem::{
-+        size_of,
-+        MaybeUninit, //
-+    }, //
-+};
 =20
- /// A pointer into userspace.
- ///
-@@ -217,6 +223,16 @@ pub struct UserSliceReader {
- }
-=20
- impl UserSliceReader {
-+    /// Returns the current userspace pointer.
-+    pub(crate) fn as_ptr(&self) -> UserPtr {
-+        self.ptr
-+    }
-+
-+    /// Limits the remaining buffer to at most `length` bytes, keeping its=
- current address.
-+    pub fn truncate(&mut self, length: usize) {
-+        self.length =3D cmp::min(self.length, length);
-+    }
-+
-     /// Skip the provided number of bytes.
-     ///
-     /// Returns an error if skipping more than the length of the buffer.
-@@ -449,6 +465,25 @@ pub struct UserSliceWriter {
- }
-=20
- impl UserSliceWriter {
-+    /// Returns the current userspace pointer.
-+    pub(crate) fn as_ptr(&self) -> UserPtr {
-+        self.ptr
-+    }
-+
-+    /// Limits the remaining buffer to at most `length` bytes, keeping its=
- current address.
-+    pub fn truncate(&mut self, length: usize) {
-+        self.length =3D cmp::min(self.length, length);
-+    }
-+
-+    /// Skips the provided number of bytes without writing to them.
-+    ///
-+    /// Returns an error if skipping more than the length of the buffer.
-+    pub fn skip(&mut self, num_skip: usize) -> Result {
-+        self.length =3D self.length.checked_sub(num_skip).ok_or(EFAULT)?;
-+        self.ptr =3D self.as_ptr().wrapping_byte_add(num_skip);
-+        Ok(())
-+    }
-+
-     /// Returns the amount of space remaining in this buffer.
-     ///
-     /// Note that even writing less than this number of bytes may fail.
+>=20
+> Thanks for the feedback!
+>=20
+> [1] https://lore.kernel.org/kvm/b7a920dc-a150-468b-bee1-1c2c22dd75c5@inte=
+l.com/
+> [2] https://lore.kernel.org/kvm/CADrL8HWVE7Zj+kFEZbrf16nmmdOONWpobZ7L0KBi=
+D4-AcysFkw@mail.gmail.com/
+
 
