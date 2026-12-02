@@ -1,98 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3303606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:26:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+GyouOi
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69DC9606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:26:19 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id A949B6B062D; Wed,  2 Dec 2026 11:26:02 -0500 (EST)
+	id 7FDB36B05D6; Wed,  2 Dec 2026 11:26:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A456B6B0665; Wed,  2 Dec 2026 11:26:02 -0500 (EST)
+	id 7870E6B05DE; Wed,  2 Dec 2026 11:26:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 95B726B0668; Wed,  2 Dec 2026 11:26:02 -0500 (EST)
+	id 6C4F26B0614; Wed,  2 Dec 2026 11:26:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 773FE6B062D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:26:02 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 072DF403C3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:26:02 +0000 (UTC)
-X-FDA: 85499569764.13.46170F1
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 67EBD4000F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:26:00 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R+GyouOi;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4D3236B05D6
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:26:18 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1E2171C21A0
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:26:17 +0000 (UTC)
+X-FDA: 85499570394.03.24744D8
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 3D7FA1A0012
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:26:15 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=none;
+	spf=pass (imf19.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
+	dmarc=pass (policy=none) header.from=lst.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796228760;
-	b=y2ZkhqBrIcsnxlYXI4KDxVGF1nAAsE8H6F9e/6jofTsud9Ik8nrsdatowqttRiC+Ngzs2M
-	c1CrDEPljSCEeyXXJcNyupX2Z9603Y1zmV+A8k3pLPR82nW0/+3KRyifXmFOlp2Wh0ZwWo
-	wI9QFnRjHSuMkCTdYkyh0YXc1YwW0cc=
+	t=1796228775;
+	b=mQVlN/5+zHzUw3zAV4pxojDBXrtFaB6PsvYw6EMt20l/CPV0oW5YMm/FJDyf6SBeuplRRO
+	H50dKNiIfT0nsYCymqNDlYfdw+sdTTUpP+5SQPCZHlWVn9MQ0whicNDttfnjKkn56wWtly
+	vsPwZ8E4tUprehZJsyvlD/gOKA0RVBI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796228760;
+	s=arc-20220608; t=1796228775;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VjKVi0q0TlWEaK7ZVj+IuY0d7uOPJMWl1MzOLXQYKcE=;
-	b=Mg3MAI95kuAFNVmeZ+Bl4cl0RL7uanHbkg0oZ6/GnQ2ADCl6gFkCOos2j7msGJae4AOG8b
-	tKvt8bFgUSkq8TA1X57AJ8Zy2HDcJ7uNW0Yq4JURCM5Vu9NIn1+3mmADFNT0Hao7Zh3q0I
-	7WLyD/EdVVn2rkCO8AVAwCJWIdIgnns=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=T5WnMxjLN1H+X3j1LrPnexJIyDupQ5ZYeClv6FgyFE0=;
+	b=G4drqTfQdJCnm6AasVgmYz+yYtL+sSECxZYR5ctfu4WXjyXp9RKNvv6HFNwmCHrh4cLpd6
+	fybp0PfnPs1GK5TeOi6OCDOSCJxSCoIeuBOziCdmgAN/2ltyqVMwbcwZeY52jJ9X72+w3B
+	TjBaEiHYV6kHP4mjZVV1AgFnRwTbVu0=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R+GyouOi;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CD52B624BC;
-	Wed,  2 Dec 2026 16:25:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151CA1F0089C;
-	Wed,  2 Dec 2026 16:25:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228759;
-	bh=VjKVi0q0TlWEaK7ZVj+IuY0d7uOPJMWl1MzOLXQYKcE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R+GyouOiAxdHlrTeTKKxQ/h2p+eokSHjRs2sBftynXFOY6gitCgCJNvTiYRrn56zm
-	 K71nRLOe/f+Bxo83oxN92gEkGO+qF2pWt7KrppxAr8aQN0b5Kj8S5sI3TjTQ+7YolL
-	 ccJbX9W9ASHu1cAZO7+TEU1HH7zOum5L0Ju5QGiDDOoRXIShH1sOJkbw5aFf7HUhPa
-	 UluBDH0AWUdvZ7W3hAznkjqX+qqjj025Z12eUkWPfedPMtA846BNlCno9rRV4RrI2f
-	 LkP/fiEdK5y1PxbBYuHeLvSw5RGEPIG8ZlLUWRIcALvPG2E1FLtlTaEkkCMGLAW1hv
-	 TcBcKvMG94J5A==
-Date: Wed, 2 Dec 2026 16:25:57 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Sang-Heon Jeon <ekffu200098@gmail.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Christoph Lameter <cl@gentwo.org>, 
-	Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>
-Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
-Message-ID: <axBC-fTA2GHXbauj@thinkstation>
-References: <20261201165256.1286791-1-ekffu200098@gmail.com>
- <20261201165256.1286791-4-ekffu200098@gmail.com>
- <axAtX70XNAKQOaMK@thinkstation>
- <CABFDxMHC0f-9dnB53dfqyeeUOb+yCzq=Bkk5ggERF2UEzY69Pw@mail.gmail.com>
+	imf19.hostedemail.com;
+	dkim=none;
+	spf=pass (imf19.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
+	dmarc=pass (policy=none) header.from=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 1468B68BFE; Wed,  2 Dec 2026 17:26:10 +0100 (CET)
+Date: Wed, 2 Dec 2026 17:26:09 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
+	jack@suse.cz, david@kernel.org, axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org,
+	jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu,
+	ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com,
+	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org,
+	rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
+	byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com, ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on
+ POSIX_FADV_DONTNEED
+Message-ID: <20261202162609.GC4653@lst.de>
+References: <20261202142513.2951661-1-usama.arif@linux.dev> <20261202142513.2951661-5-usama.arif@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABFDxMHC0f-9dnB53dfqyeeUOb+yCzq=Bkk5ggERF2UEzY69Pw@mail.gmail.com>
-X-Rspamd-Queue-Id: 67EBD4000F
-X-Stat-Signature: uy8j5mytau9uj6y5a73bo1h3a8usgp9s
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+In-Reply-To: <20261202142513.2951661-5-usama.arif@linux.dev>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796228760-453603
-X-HE-Meta: U2FsdGVkX1/e6vqMhdcpfxOf3D4N58FspXcsfZYeF6ZQGxtFHpwlc7N6vUbD7deHS+V5RcTQvO3anIA/ODqU9b0Fr4Cko4iVViFnxAgprjS1XrDqvuiv3Tt7oRJd9Bba0ZTvFgLupQZBVKvfuilvglS5bAQxEI51cYgG0l2pI3vPAbLQ/9rxrnUrTJbpSmFsA9dCRQenHAK4tEApz3eDJpEVHHw2fIfdtRh9CZsibVD9DlpdM1l2s//WmHaWUHuXslkZtAsUsDsqfnHCnzu7/pmEUCidd+y2Z3Dfsi+dz1MATy14jkVESqi2cC2J3I/tt5CJ3s4dx4lBr/JbL7qIUay4gygaVIG1zNoJeCSAH/Ns2N8GLsl7Hc3YpodTQIhdACva+sXdDFdYj0ktO+WfKzhlfUD0A2zIuDQ123gXVyC57wGcZ6P6hrItGNV5Y0GJHRbV5duz17V8h2+JA9eRRwAXGnaRd9dDMv4Aa/WgIAUFBQOtV0z32kcF2d5L6LAlyRi6PM1SSl8WjTp2OpQKOK2H8EHuFtTxGIE3F/47c7K9XFthlubaDa12opQVDnxpn4Khrf8ZmWEN6xIn5Zcj2uOqz9QTcykaagRy6maZcDto+MyE1eJso8/my2SiGFgWrq5QoUT6lRL5gtJCKhs9353DiME+bGC54nmLdLvHT28mKrh5lMEh1IiDt1aIM6chauQNHPDItpsr8JIsK25xxAN+7q6MUyZaLZ4hlVJVvwWLIQGtltviqkuhcaakvBij5uHuH1oySudVmXCuqX/YpsLuoaCF+DO92SOM5d20bhnVPKn6XwWI4RJkldeelgdZ6n9cAtrttoNcXQXLadsiIfOTJVPVjBfELOJPg27vN2iIF9R4zl161VaHlvR0VPlYnjlw19s0Qj8N3IVy5J2tkNvx/GrTewx9M50XUp4rWzTbovf+sDgZKT/Bi5ZYAY/mFsyTUVsle3eduK+HEtR
- GTzNNHuH
- Nj7MlZaLGTt8+CpCKSxXCqeSLFT1/DNJjd8lsIiVxoo06wr5C/KpEXj6MriVe/aNc8BH3g3ufwaoHd3sh30oG1PGKVwKTRIhiN/Scgqkp3vqLss566oPfymYL1TxIqXZd7Vvrs4YIDFhM4TJe3eb7aXc09nqeS+A6QH4uaz+gS2D35fNwkOLUOG8qARJBlg960nbOQpA95ogGbMoA7WaBAqrUwsW0BUjecOe5B9NXBVWVn7g+CZGknRK+z+aib8VQKi9B6TlopuLlzvl6bpV/F5B2dFbv5HQ5iE/lRWqFrreBpkd43PpeyK4AtGdXi9J5Bxc1YnzSENAhTVn8UcRXkHnnX/AkGAnJzQH5aCsfCNsZC4NLDpFqOHdWGUHEDn3050ENi5LllEPejXCclR2cIhoOtAG2bnlKdjX02vTOI7UP2pLPkkL5lreknrpQ1YuQCDoM03wAr2Vieclj+X2ZExp55XMuSBxDs19N+HlsxD/IoBr6/OTc8OoAxuIqFuSSJlnPEnSyqLJ395c=
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 3D7FA1A0012
+X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-Stat-Signature: jitctajapca1xczbp1mbcsrhshtch4jf
+X-HE-Tag: 1796228775-363299
+X-HE-Meta: U2FsdGVkX199O1q0enUcMG79Z8FJV3LNFu8czCQBF5xGAJPok0bA6SKa/XJXvfcmgw9BF9NGoi3olzT+PwDvG9WyJE2D4ojPky9LMjN1Eig+xR2CvcimedoTDJR9pY4dwfTeEEk3TAqgQIsCF5fNGxS52/HaWpBW9qYUVj/5Qci5f6BDM1JxFoAwtojK7X51PsL1Ik0cyvDnTJllNKf+9KOkJV881goMLnnl+fhFgrmVY7olbPeDqWARwsL/d5tsd0y6ix7Kmhp2Lvh85Ad+Iu9ya3fY3uaX9Cbt0eeEYVqoMgJ22qzNgpeBJv2pNm7xQgaCnMNtkAIk1S+7pX5JMObFCUdi44jRwMVvg+NP5wPuy4CJHocEBUp7VT9nGKa6o/jxd7oX96Zc+4VECMQZQN46k121rZqTrRKhP4ENXe63ziIcXtCa1sumD4Cl8ozi4pIUCop2ya1pWqKo5Jj8wSSlaJgZVxTneQv58CkxJEsFrXJRd6qCRopiXZ+Uubm6bPXp7gkT3jE21Z8p1tvC4MOl0ZMqaW3QoIoI0B5o/7BswkqqkWGCXOMVewi8aDnAk65mLkQkk4GrR2m5BxvafQiznACzusn+/ICrw3RzDoRVsNP5trztFCFvpAyrTKj0q2cOoJ09RaDOV/SBQIHTL8BUlNODtg/oo4hk3+dEHYHk9rOdqEXOjH5ZmEWGVh5YjMsAoBerBFmROfyl80iIQX9KbEWl9xGwS3XAod0H4Xhp3miwbe6bYysKiHFnUKIydciQu7UrwNewI5cW4EjmpXGsdqB2l7AAbadtAjN++CqeWMXwjP4qS5ZdT1R16m2f1FKBs/dyr7FY70WtEPflNj7rbN1dfPjEYRDyQSZUENVrxYgn/vpFOYpBPTycnG2QmgaIxRYOSZ7wDKQbWVPAV/a/mOq7EAWr5Ej9pva1TB4UDv6HLKhcyFiRlz2M+0/BT26aunhkcnylBjxNImc
+ sBzCjRjx
+ aiQ+ueCP/c37Fo2ikT8wqhF9Zx9ixlV/lDeHdMgst2OZ5Xh1OIr5HGT4I/yRV0m14q55gBXjJ2aa0LUfRlGBPcX6bzsreOZvZIPxjLP61fuXu+fezGEYRrWVNHjKn6WfEhRvnczrOfRuZsXFt4QDzNBPsEHVPDZk+rktQ92TJWNW+dFGCqkxd9ifiKELpKyNnrcgOoMDxT3pGCP1U8Yv14zSsKxHZeJ3ean3GEW6osj9kWazrgiTXYB4HS4YytO3Fw50M4E2e5MKYTNk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,60 +91,12 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 01:04:56AM +0900, Sang-Heon Jeon wrote:
-> 2026년 12월 2일 (수) 오후 11:51, Harry Yoo <harry@kernel.org>님이 작성:
-> > > diff --git a/mm/slub.c b/mm/slub.c
-> > > index 8e6e900fc39b..9742c2825a06 100644
-> > > --- a/mm/slub.c
-> > > +++ b/mm/slub.c
-> > > @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
-> > >               if (!n)
-> > >                       return NULL;
-> > >
-> > > -             if (p) {
-> > > +             if (!ZERO_OR_NULL_PTR(p)) {
-> > > +                     struct slab *slab = virt_to_slab(p);
-> > > +                     size_t old_size;
-> > > +
-> > > +                     if (!slab)
-> > > +                             old_size = ksize(p);
-> > > +                     else
-> > > +                             old_size = get_orig_size(slab->slab_cache, (void *)p);
-> > > +
-> > >                       /* We already know that `p` is not a vmalloc address. */
-> > >                       kasan_disable_current();
-> > > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
-> > > +                     memcpy(n, kasan_reset_tag(p), min(size, old_size));
-> >
-> > Do we really need this when kvrealloc() frees a slab object and
-> > allocates a vmalloc object(), why?
-> 
-> The case that i identified is below, SLAB_STORE_USER enabled:
-> 
-> 1. process A allocates with kzalloc(80). write something to it and free.
-> 2. process B allocates with kzalloc(70). get the same object from A
-> allocated. still 70-80 bytes have data from process A
-> 3. process B calls kvrealloc() with __GFP_ZERO and allocates a vmalloc object.
-> 4. then copy ksize(p) = 96 bytes which might include non-zero and did
-> not originate from B.
+On Wed, Dec 02, 2026 at 06:24:39AM -0800, Usama Arif wrote:
+> POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
+> under writeback when invalidating. With large folios one writeback bio
+> can hold hundreds of megabytes, none of which leaves writeback until all
+> of it completes, so on XFS DONTNEED right after writing a new 256 MiB
 
-Oh, I see. I overlooked that.
+s/XFS/fadvise/ ?
 
-> So, if you feel the existing logic is not harmful to production, I'm
-> okay with that too. In that case, feel free to drop this patch.
-
-A bug is a bug, it should be fixed anyway...
-
-1. Could you please try to extract this to a helper and deduplicate
-   this? __do_krealloc() has the same logic and this patch
-   doesn't handle kfence objects.
-
-2. Please make sure that this issue could be reproduced before this
-   patch and this patch resolves the issue.
-
-Thanks!
-
--- 
-Cheers,
-Harry / Hyeonggon
 
