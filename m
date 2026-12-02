@@ -1,187 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDD04606A327
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74702606A329
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:32:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BJe6NLs6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPGBjV9R
 Received: by kanga.kvack.org (Postfix)
-	id 0A50D6B0647; Wed,  2 Dec 2026 04:26:07 -0500 (EST)
+	id 8551E6B05CD; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 07C5E6B064B; Wed,  2 Dec 2026 04:26:07 -0500 (EST)
+	id 8062A6B0643; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EADF66B064C; Wed,  2 Dec 2026 04:26:06 -0500 (EST)
+	id 6CD2A6B0644; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C57536B0647
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:26:06 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 57E3E1C2836
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:26:06 +0000 (UTC)
-X-FDA: 85498511532.29.765ECED
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	by imf19.hostedemail.com (Postfix) with ESMTP id CA3241A0009
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:26:03 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=BJe6NLs6;
-	dmarc=pass (policy=reject) header.from=meta.com;
-	spf=pass (imf19.hostedemail.com: domain of "prvs=0796e891d0=alexghiti@meta.com" designates 67.231.153.30 as permitted sender) smtp.mailfrom="prvs=0796e891d0=alexghiti@meta.com";
-	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=fail;
-	t=1796203564;
-	b=NDdP38WP2p1nNEj/UiLZ8WNwYf3L5KA60m0KqgiVjf2ozrTvmDGvFpek56ej0lIJwEsXe+
-	Dtz3i8E+guxjuRdK5YoP6pcFEXSXze5bCrxzxBsKunpR7jaKqTragoHgqy1HglqX+jo5Ek
-	T6gGwY1FGZwUhvmoyqMpbBk4sOAmDeU=
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 4BDB66B05CD
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:32:50 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C607E1A0222
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:32:49 +0000 (UTC)
+X-FDA: 85498528458.27.FFECA4D
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	by imf05.hostedemail.com (Postfix) with ESMTP id E1CE9100007
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:32:47 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sPGBjV9R;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796203968;
+	b=y4hBF5dIUsxQ48nB6uQ2j2P28oxrMZRpTpulEs+ij6CqDhJytbkG88x6itgXXHWIWritoX
+	6Rmf546D5nD08suOOVVedI0rQrC2u+ihpofLGVYCZbw9qvxmjGTmGkBdrZoomNbwlhMsMd
+	v4O4x4C8SnS92haK9RYPAAOpmmSu7Wg=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796203564;
+	s=arc-20220608; t=1796203968;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Xq/QTCTMBtGBdJAvKofXD9VMp7lRhT9DzmMnjEZ5ua8=;
-	b=qilqzZ7mrecvBEPmbFQznDSfG8Dh6pbPGjqqpdjutv2ybzT8TV3qVNbWmbclnPbE4Ok33m
-	ECShhfo5qU9pw76xLW1Ac+01VENzObbeRGVHkbjZ46kng4ASWy95wcfEphyVe1WY3Yp76S
-	NYyZhFdQEJfFp/yOKSqUdTvmCA6w4nk=
+	bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
+	b=BQIj4GjWURHYYbWzuEUqE5/acWqis29Wm1yE3AnmVcKrV6bzKpFxa1WMqYDm3OWtSIeb5z
+	B5RWOxU6v8koIDnxGOd3LmQEzrbisvgHfV+9BtEsG52Yq3+nbqDQ7UzuKZF4hDgEX4H0Zi
+	WTn/7/wbJu1xDEgS179CZSyqtb2w0O0=
 ARC-Authentication-Results: i=2;
-	imf19.hostedemail.com;
-	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=BJe6NLs6;
-	dmarc=pass (policy=reject) header.from=meta.com;
-	spf=pass (imf19.hostedemail.com: domain of "prvs=0796e891d0=alexghiti@meta.com" designates 67.231.153.30 as permitted sender) smtp.mailfrom="prvs=0796e891d0=alexghiti@meta.com";
-	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26q1ni1278441
-	for <linux-mm@kvack.org>; Wed, 2 Dec 2026 01:26:03 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=Xq/QTCTMBtGBdJAvKofXD9VMp7lRhT9DzmMnj
-	EZ5ua8=; b=BJe6NLs6IkPTxe1G4yxsqyCd+wmZqU4gZdgYpycpp4KFxmRdqmyhN
-	v2F5Dh4l15jxvqncMpLY2fmRPIu/vRdwwxHYy8gd2JduesdqQZur/z368hejDvbX
-	+FnPOaWRl1wuWRKvo/X5o2VOGFx4vCN/MMwEXmquirj7Yb2CcOARGB/Nlbg6ujB6
-	aBXL/qgpDzC7Fs2dnN5Rkv5jWz1b1Ika0ekav/i49fO7DUHJmJYZsPzMON9R3xYj
-	mf49i0skbjBk10K8JteLJ65fRUDFpzWJOzZ+AdNN4ivBFq1La1ejPjRG0nm2tCK0
-	eul5U6OL0Rj/G9qpvtUd+P0viniHstqUg==
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9x5byyr6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:26:02 -0800 (PST)
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6a615ab0c06so14341083a12.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:26:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796203561; cv=none;
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=sPGBjV9R;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf05.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso11540175e9.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 01:32:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796203966; cv=none;
         d=google.com; s=arc-20260327;
-        b=kYDUSSHDSaFMiJYQwYVoDrYVnGDKXb4shRTM9uQR5NAQIuqTBpWjo/hBuBa3U3SKcA
-         K2UBbNB7TTFbOUuqVJ6Zb+WjRHHTz055qh8kojT3Z629xJ6cHozHSfjqLX8dkxKubgay
-         bvkw7IrYX66KUFtCd4bzRRyKy3rEpUXyHtEAWVxY6okg37UBCXcxf0zG+oLbpiOJr2z4
-         OuNZCFJIJBz/c5ZbStD5UjZiGAh8optYltLdYAbFH9Y0lMmHraKXvdYu26xAmOe98vha
-         dthxyvN7MjMxdGHACyIuVdWt0ip2lH8KZ+JdzvXwPkZ+27RgToWzFrM4ac2Gp3ABH5F2
-         iKBg==
+        b=gNUZh+FP/Us7s4Ech89NTrnLY58XWEsJL+/VidogInF/dQBp7NdWeqPgi2RE5SY7Qn
+         wcx5gySW8w0v/LtYiveDuWJ41N2jzGCzQUBaiqI8z1tC9W8RmgdEy6x+7z2LWx+nViTY
+         5/gJyseFS/DrNrndKX/hrrbqHMMVXW0QyEh+mCOnguu8xTXscmie7nIu7uWBKFq2es9B
+         n1rWEKFXR8VnrfgCh8GsMPr4VmYNh9nwayd1Skh+sdmz0UY932qIObsW2Z/vTve5xy7q
+         HHNQ6NUngKnSoHJ6t6FqjJY3GaK0wmdfHCV15Cc/R1JhSVCMMLGcvQgQDyZddlbdHUo2
+         7Geg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=GmkwY8SbpYY0Zja0gc9z2Haw70klq6bzHbUPmsu7RmM=;
-        fh=TgarAHD7a7vCRjhHks3iKaWz5qYZE72h2UAyi+Lxy/A=;
-        b=JH4XTaMg4VeElAcT3UX3UtSB/6uLxuUIJzDHV/PwwwOBm39Qdw2Pv3tK1236dN/s+b
-         83zR0zt5QpPfW4STfwICtbtt5qHZ87k2g8Jp9xnBIpWF1K+mRUtU5tqMHmNf6I2tHsEB
-         8+sz5xzD1kEX7HZyIeb83M/A4JsQDOW/nH/hXS6usN3rkpGAHnFbvgj9pFXJoRqwoTdt
-         +vj/mpg3nAh2SYpYM1Bes6P75eXM4lL5IagIN/795b3FHFbb87wUUpJ6rDlSQtPM9zSK
-         7Lw1P46VxONp9rCH1eV5MwuFwRCvI7rghjFWqopaAhdAGTDAU4ymXnK9jpVV+E5VSkvM
-         +AmA==;
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
+        fh=0oTumZvbBxYVqzVMHmAF/NiZCjnaL4Airge3j+2yxPg=;
+        b=BDhrx9XIdUIlX3BWPxDt6anJJ6bw0TQBJXgcyLrCGtZBaulZD2sIlttqymlJNw9OP5
+         U7219whslN3xXeau9wNkhy6LMYH5/PJOhhFsuiOEJYsjniu34pIThzw3sjDU75in71zd
+         oFDHUJhyZP8ZR35a5/UBKWoN3tz4H9Q3b3d4n/m5NqB95OnpsGKkzInLtda9kzYN0p+v
+         LV4DG7eSyQS/862Q26Pmlw5fs0VrnOHirudRc1An+C8jzfJ55bsQoHfy+nhY45foAI4K
+         sdc/9I27Cz1WTg827Stbuwz5siv2ceB1GGdu0lD+9RrOF3LV8pW2BV4tljiHOcpYTej7
+         2wUg==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796203966; x=1796808766; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
+        b=sPGBjV9RhHqaRY8kJ3a0CXhN6tLZ9psv0VWFWMlq2Sk9kWxu8rIRVriY3a1u58OGb5
+         VOCbcBGtjg1bwF3566/DHWuuJry9YsPqUFswuQoxvxP9YuAwH2hLNL33mHFflNQJeQAC
+         Tvo711HR3iTV2QIvXTFQm1lTaZYAD468rKloBD/yZ6nVq+WmoLbli87tMPC+UbHzY117
+         IlaeVVUvaMwZsntJPaMcGqWDfnL/sHzALM11tgLvp3GRlRtkqT1btfwFQxDWV/X5/ZRZ
+         MjzTZf6k+9lINbnPqI1MDTtg1AaUCEjr34Jg/CvLpBExFuPJwYhR5up4BXCra274S1kM
+         95yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203561; x=1796808361;
+        d=1e100.net; s=20260707; t=1796203966; x=1796808766;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GmkwY8SbpYY0Zja0gc9z2Haw70klq6bzHbUPmsu7RmM=;
-        b=cM0YNvyRbEKgmrrwZq7zSsIImG35LVx2GEjy9KYzuUlakeYnhzxJzrsXkPIbBqt9FV
-         oLAWx5osjEN0zVs1x21+BV7LShMtNZZm91gVSl969q+6CBgHIFHg6cvm4TS+H10wGzOE
-         vlmS1PWtosbq2K3xcubMrkUSxcm8qTXFPwfLeI1NqSW29CrpUasFjZDs3peMvAvOCPJq
-         xJfe9JcbOEo0TfTFObTtNqm+UW5ZeZEnNE2eSSwUbtAJki7As6gXLsy7EThR5hBPLoOX
-         6oNtv9ZMmcbjwrDXHKZ9uTSR9KaTgCrEkIZW+/NQtMYrfnyhJu6TSO6eydd7lXM4GoKS
-         r/SA==
-X-Forwarded-Encrypted: i=1; AL+hErF4dPye6pAQw/Mmzlm4pICzcz40FZlwjdJUVgvd9ioLZ2B9fwUXJ1dvqL/cPsSG9r6okD4qKiWWjw==@kvack.org
-X-Gm-Message-State: APuU4Z/dZBoe/7iNOYj6WaojRqn/Wt0uNy5zfVrQr7FL1H4h3j80eqQw
-	QhIhtGJWCugpgVA7T0u6fNntbqWvFuWVP+dW1Q9QhUrnwy05Ol4N48M7cfPy0TfL3ewbbuVYN+d
-	krnkoN25Me6ZOKC1Og8wqxBW5CzqScLVAfDjKao76B7fhH1IY8h4HwfGf2V1LOQnuAjsKHWIgZJ
-	LzQZMMARWm2qgj1YUC/ED8lnDGCA==
-X-Gm-Gg: AZFdTZfxv+amXtN8zwlk2VklDxOSVvCx5oRbVYTKPbp35oqmiwJ5JmeV/EsTT+uqSDB
-	ID9SulZbnr30rr3sZFEVxVfKq0wU22UlhfVIiwHyjAvzNojAYIrnBC//pDUDiC/v9ejmRzuHMSa
-	tUkgLc5AKe/XQbCpJwdksxVQisBczNHqZur8DyKGQcWdADquqcmUoOS+SCE9x+ztea+4zDWQVTb
-	EMAB8l5AA2LhCEyJg==
-X-Received: by 2002:a05:6402:1ec9:b0:6ba:38c1:57e7 with SMTP id 4fb4d7f45d1cf-6ba38c16228mr27508350a12.24.1796203561432;
-        Wed, 02 Dec 2026 01:26:01 -0800 (PST)
-X-Received: by 2002:a05:6402:1ec9:b0:6ba:38c1:57e7 with SMTP id
- 4fb4d7f45d1cf-6ba38c16228mr27508314a12.24.1796203560939; Wed, 02 Dec 2026
- 01:26:00 -0800 (PST)
+        bh=Xr0CDEk+v3vDvvS3q5/uZu8Pi8gKrSdiPxxNXswZMgU=;
+        b=k7PgW7s4+iwa4kzhSSFfqm2lmXVHAgYR74hyvXHDVE8ieeE/ZbtdfCnByBruJGE7Yw
+         fsaRN0WcYvcrrYNnOOJImmCg6/aMPndtSFtxYz/WIJU8Q0nAQyK1CYm8VlRvQWHC5LpC
+         p8RAoCCLX6UWO7Z/stBm/vYEEtITMGjyKDK0aflAfhFMtPPwfZcTB8ITiHlg4WZQGzIU
+         h1MCxFEGZLMaBytAH8kJulKznFhzKnYgyKAqm8jTPuSNL0Vvkh9m8Fju9ZllRUGjltx/
+         S7RN9AlGiGT6GcvpbQEFeOgajMUiWngHlwg/S2llZ2P4SSrDW3S9H0si12mDydXj3Y4Z
+         yH+w==
+X-Forwarded-Encrypted: i=1; AL+hErEIrLwF3wHQviUJmRoXLBBz1lqIias52qRtwtnQiQW3sz+P78XuH36PR9WnN+qkf9Mh0ywVzYBACQ==@kvack.org
+X-Gm-Message-State: APuU4Z8rxy59mrCbsx2DNbIMXAxt9g1aYrd799MUSDOVD/g+BDr6sLzY
+	luaCqqv+PCThnqw0UYADLu9ebSOrrCVD3sb2TIZ9kzRgFE19j8SCFT5M06aR6dmZ3ySaE4KBUAv
+	2dGdMMe6YTVDJMo0SNLP0B8IlrIuq9+8=
+X-Gm-Gg: AZFdTZcbb/jC0CgYRPL/VCpuAmnF4DADADbkdjY4zLHdwpmhv1HoR+3Ex0D4lCmI8tf
+	IT2cTnUhVGqcSGd845BEn0eBq5sMTJPMVPaQqgUfgHNt+aW5vl6PgmOIqs7Z0ToWh/6h7B9giUf
+	Rt+3s+z7p8HXXO4ClHBpjOIRxmG9XTxIyEt5uN6E7oYtHnBtjNdZ5MROgA8gJz0RfWr1J0nvlt7
+	5lftIqJM4VZ3D1jHMsjJlVo4bdYtsoWWk7u9u1KMRWKKMk+8pNAZwCSHrEuqmxtOVdbBHNE380B
+	nEqCyK/k6BeJLkxiVD6ESjp02LaYhniC7CqJ7TNz86syYfMTbl2jyQSA0141/QkYmgUfJNb/qe5
+	Y+EtoDiRQNOq5YT4ocRs1cvdJuc+qRAZiTS1hF+LGk4S0K9uxiDeOzKy8BWU=
+X-Received: by 2002:a05:600c:c4a2:b0:4a3:59c9:a744 with SMTP id
+ 5b1f17b1804b1-4bb88807d87mr796008335e9.7.1796203966261; Wed, 02 Dec 2026
+ 01:32:46 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
- <CAKEwX=PmXNgxfaKSGD8NvpMx68pyvH5HU6cTKRKFXZh8nK6Yuw@mail.gmail.com>
- <CAO9r8zPqGhpkwXaWj4Odxf0Pd4aLpMEyctnGqYLerVbyjHU6LQ@mail.gmail.com>
- <CAKEwX=PPfqKKDFUPSoxEqnbjywCJzXdNzUS8HcC7PgYVsHtM7g@mail.gmail.com> <CAO9r8zND4+r5WhixfvSfdYQ51GX+2m0G6E=e8Xf1nivvr91woQ@mail.gmail.com>
-In-Reply-To: <CAO9r8zND4+r5WhixfvSfdYQ51GX+2m0G6E=e8Xf1nivvr91woQ@mail.gmail.com>
-From: Alexandre Ghiti <alexghiti@meta.com>
-Date: Wed, 2 Dec 2026 10:25:49 +0100
-X-Gm-Features: Aa3M54rweSi8Wube25rV1GydChAM3ZnlfOt131BDH_tw8AtmBCYE3LxZstuK3Kc
-Message-ID: <CAEmasaV911ikTVF2Tx1y8Rkd1Ewk5v9o4gri5mB+dpJgahy6gg@mail.gmail.com>
-Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Nhat Pham <nphamcs@gmail.com>, Alexandre Ghiti <alex@ghiti.fr>,
-        Johannes Weiner <hannes@cmpxchg.org>,
-        Chengming Zhou <chengming.zhou@linux.dev>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
-        Hugh Dickins <hughd@google.com>,
-        Baolin Wang <baolin.wang@linux.alibaba.com>,
-        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
-        Kemeng Shi <shikemeng@huaweicloud.com>,
-        Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
-        Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>,
-        Shakeel Butt <shakeel.butt@linux.dev>,
-        Axel Rasmussen <axelrasmussen@google.com>,
-        Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-        Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org,
-        linux-kernel@vger.kernel.org
+References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
+ <20261107134953.748622-10-jiangwenxiaomi@gmail.com> <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
+In-Reply-To: <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
+From: Wen Jiang <jiangwenxiaomi@gmail.com>
+Date: Wed, 2 Dec 2026 17:32:35 +0800
+X-Gm-Features: Aa3M54oYpvH9I9hCyRFUrr_iFPvS2VatmYkfmy1-pUd1sL6OBstrytuKA0jpZ-8
+Message-ID: <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
+Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
+ vmap() if possible
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: akpm@linux-foundation.org, catalin.marinas@arm.com, will@kernel.org, 
+	urezki@gmail.com, linux-mm@kvack.org, baohua@kernel.org, dev.jain@arm.com, 
+	ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org, 
+	leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org, 
+	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, ajd@linux.ibm.com, 
+	jiangwen6@xiaomi.com, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: fPAwHo65oF28SmiVo1mfscsXigArccN8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfX6heJtbp4H2u+
- +hUDaBMoFp4qffv+lBulFIVFLuo7B/BFsrReBc6fI2xAu10ARpA8YANCMltLAwyIv8szUEU2llx
- ypuptyfP9tA9CgfOoWLIRQ3N369JETM=
-X-Proofpoint-ORIG-GUID: fPAwHo65oF28SmiVo1mfscsXigArccN8
-X-Authority-Analysis: v=2.4 cv=U9sHnuru c=1 sm=1 tr=0 ts=6b0fe42a cx=c_pps
- a=9KvDgq78n9V61H3VJbnhTw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=kLUFpcPoxPfhWMfyzkAA:9 a=QEXdDO2ut3YA:10
- a=j5kO0B45gQVIxiUYEfTy:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfXzQTAbkssg140
- +g77LK/byosw5l+vh+lVu/4jNp9/RPVkZlR5XHRAPbXb2RZVOfxs9qoP4V41+rO0x43cb3YvbZH
- RHZKoTCSWNZVURTRduRB3ixZzX17Hn0guvIiWcAlqat/UlhLA7CVLw9TsqnjltAuXnL3j+AR6N6
- QsrwUJVcCDvCpCXlJS8mpAkoUnV8WVFiMo2VWalxjKMz6+sv4Z+larmIaOG5CobdzYAa1P+wqCI
- R3r+W9Ni5LHrrFnnO2HjGH7poHtAk8AvKIWmXHc5TPBd9eCcC/jVYrdIIiydRHzT6W/30GciiYX
- F85SyaOioPlICV97kqkcqdmXRNoEsXE7rHA8+Jtq21KfESSK43ZPBgIKYBJErPlxqpKM+jPOMLY
- DWn0dVFDrUyvSxnNhCS3LCVnaxAj4N/H/tlCknxwsSJP7VpTfo2zdoxvrRNR1a8lSCmXIpTeQsy
- OX3ceYx38fkDZUMfpKg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Stat-Signature: bg5zxn59b5833x8oo8khhohcdx5k3hm5
-X-Rspamd-Queue-Id: CA3241A0009
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Stat-Signature: qr5hmof45mp79bj8fxfak5rf1u7j66gg
+X-Rspamd-Queue-Id: E1CE9100007
 X-Rspam-User:
-X-HE-Tag: 1796203563-546252
-X-HE-Meta: U2FsdGVkX1/MZnwQbxaTRjmTdLZOKgi4kEy99f/lDtVv26seatKAm5ezQkD55cQTz8J74KPfSGYECOkXAij/lsoiDpAi7eksUulnJspz2sVibZ+akUJupVtCvx5WGIujFsNmxvfsPZYmWH8rd13qsLIBsrdZgnWs5o72vl2wENNGKaGuXxckTOGZMTN5zJlxJGX8hP0BPcKzgGltv1qEgvbJil8W74/8IPYtNOY3CrLIznim85ahO34A5FK0JahQU584zXjEyJUKodpdoyobxHlrYO9tNfYERqCyzRHlPD6eoqY4pNKwMJbHJeuZ1A4JH+zXDkTnBWtdR4o3bnSnyKgWA/SPvuyyFEZuIq4/pewTAF0LfW8P9EtM/7Kq/s43/83YtkS4nn8/1bGcZSL02ndYhFLbEFyRd/gLBGabEbTx32p/IATA3Otbu+4Jas2EJvcWlZRxFWmXdDxuzKeReenGOiE05LjlPizRHhAO76MsmUvvN1fEG4JsGmRxiNI5ToopCBprGC8T5/hTEMeU9h6tOBSq2XtCIsp/UZd5LZc37CDR3KVhebDJsT3rhjlNYEIjZcAuLy03g9S8T0ZNi4b+ld/k9UZBah2jqdGbAcDNuz7WKlbzUMsFhjPgnzqRgwicTIocOQY90l7A9b07W/PwcSysjUmnbVeLVmuYwsZ4WN5CSXzK3buxP566+g8VpPydaagdBGaMlxWFI0CwzZCFqLHhGxfop9yKugJjXoiIghTOtfoMlkXwJVvFkkRNfnIkSX6mynQFU/1ldP97K1A1G4iRoHirYXR3TccEEk0yFCLXEjFd2ihMAWncsEWAQOFAL84j5soFtOtz77Efl55WbUdIrCWBdzKXO1TvekXLymNsoqx66jnQr8rG/8DpakdSrW1xpbVS3MiXWcBKcbJD27iH2PRyiF/qoTN/CYe+jW630bO2jAr0IPGnKcJwHC6GyLtvl7w9Qa7J13y
- Db6Jhh5c
- x+Di2ljRLQyNP7IXN5NEmBERvq5EzNVP6wb92bAPF+ltO9jDx+Xk53ai6MeHy2TWzDpQ1xWVkZrWg5jnLqRRk+NzSDSxn8VlQTSCjggcz56/wPMk1tyLvbsSoXf4J7rHICIDvvFa0mv8y4Y+LV1RzrduZndP1xgT/SW75R2prg5zAjeLjJbiAGYHpD+IKDw4yQX71vuIfiDPhcFgHTYr9lGsepeqBG1BWHuLqkxSYpqntwkBUAB2eRodiiGGpnAKamefs0zxKluHNwGug7wBppK0UfJqE1Sj8BQNDdMHjxizrD97Emf3V+wXxtP34ttH8zctBHGWQ5H93oNucD99sknmi8rpTF1n+rS+Utq/mqjGB7HWlr4ue3MjLW8xyCJ0NCz5TjogKTrcfF652Gppn13qZzbfq+1XQ1SKzLTcFTbTP9xV3JRFR8wG75aIW1jZ9XCQXPRlz/Tk5jnix/nP5YyUmEIqMtcgpblYQZMOpuHE5409g+1YmoX67K/qhLoFYI6XSUpddhxaOJd5y19IJwf8I3G6YOPrm+CaUYJPmwM0+eZ7zw6/7hIdldPNB9jVVEMDbJSlO7r8Nvd804ojh/5IUDehxzQzT6ZOx/8kVTlfdFp2BIuyOvGeXfGjHPJ8lgDlBII40MPcZNARxa5Jhu4uTeXyUh8H20Kz+C2LM26/DESg/HN9CSkBrtA==
+X-Rspamd-Server: rspam05
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796203967-599620
+X-HE-Meta: U2FsdGVkX1+r0ZVVYd4cqnXBfmM3O5sE9AhPjb677U5ACxNwevMg/MLonLVYX3dAWXqCQETonssnEcxZN94CAQdRWJnXdnpPuWiA85KwiDVfUIE2isewdbEs9GmlNcXyhzUCdTU7H/rhYq4MRlBZGA3GEVS8mYJwllK7p1/gF5ShKoeS4c0Ekf2H4H5g3Zq4HhLHIrqOE6ep5grpanYqQNVm0si/UtdNQRGOVNG+gWSjge85QjRt/SDLECvj6cx6WFn+HjUdwvGTkNYOraE5GZPL/wdd8kPn05udDfIxsonYzt0ugZ321B/zWUTGueFFQDDQVoNtfloyFV6vZEB9O9HT4bm8F04MvE9how1du5Zg48LTZUCZBrQsVrk4NAdI2kk2nV1JuFqZ5zRLtrLhutJ0TWvto6shWXH5MJKExItjnmfV4hW5OJC+ZO3nuqNewFUQ3O+i4cg/KfC/CmDikGhnTR2y9IlvUvGuEl6hnIoAiKQPFXVMCspwwi6yRbHTvXBD41qwzrrLc31j9OCM1pXOVrA6iYs+6sMaa5FUK15HuRd6gLtxLty47oY8t7NLWNwVBN7j9u3DxMtLuLkDFJNUJ9MX42ydWovUJSOasud0MeZYnBDcAHrl9HSKYj7I0DwKfqJDhMSH/cl1Tr5AAwRYx/xIR7dFrr0/ruUq8Nyxa15n6KQFPDR0Z386DN+VslVqaESPyjGapptb7iaUjTKOcirsecf9NTM431HDI0pNl7675z2sLK5EHmSAu8pbkECH0byP7V1mD67grHOMicEM3YyvWMP3uu0BwkYxNyQf8L+1q7xPZM5Vhyg6o2vByD5UiRLJvDCZAQ+l5KrI5NP8vJhmsE2qNWo74yNscNeZdQvU96zOXqoW3AM/C138amNaUtEGbfqtDAmnh5zxZBaouQlg3fpTCZgmY555patS5NOHv1HafkOlfuwXDWCfMkRo6JYgLNqB/8AFJhE
+ OC9eTaOv
+ sH9j4LKPMhjDQucJTUxqwt7faTmN4+cH2hz7AZlWrspumQ8JiQM3FHKMKVeJ7zlpat3JLr+0J0IMZM+MQXWj/PsL8AUqcz6YfA2EwucFLBbXfbf6Jjf3p983FTiEdEgYMUHyJQgvxcNrmtbAMn//sG+JXPJO2g+uvrOLrO1fw5kh/MVIYi/peYWU8fdytMS1sl1GjzAtMw6EECzSuzfMKd3Xc+qH45yoi2h1X0W0Ie5j7DHPXg+h07xRC0Td1pQOgT1arKh5liTJ0KEZw1kPBaCIuQzGJHruUi8DA8L0DyNoSBjorCV5MrzZN0UTVgCImkxhW5DRlLF1LJ6kWaZBEGUgyHknoPQ9nYRw8ZFYRpBqc2jMjkKHugh3sxXDrQO0TTBQydgaLTUaeYuYyARk7v/+CCGXJah5OmS5YjfaOyNMlc07iG0Z52wwnJDez6tNKEoW+Bkv7OtYoFpzNxfA4q3kKksq9WnzcwAZWqsSy5c4i0ruD5XL4E3iFaGb5zT1Dk4nTUkjNm/OPfBJVe9YIuUWh6926ZHoh6W6TbqHq80zLZaRgWgR0rgACmD23c86c+25dW6cIgSMvgNGKj2+SMR87cFZjbziKrvPXqSob0XLcESrGnUKBkeuqfmsdPCcpQgTIHgCu1l3bTrFNpgKN8+j6P61rqrBkD2Wl9wDlkSCRBaEycvfJAIVNPcIDH9er2RCU4fZJUfTolFPfKDTBVrwBRafu/VqXEqYOLzw1WGIUEyJHsLJrFPNCvTD1XWeB+bPBOP4kdX6KQcceUbg/56DX91XDCwrU4MAM3CpVmIMK5U1p0g9BXHDcwzhM0J2LEB8e
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -190,148 +150,105 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yosry, Nhat,
-
-On Wed, Dec 2, 2026 at 5:59=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrote:
+On Wed, 2 Dec 2026 at 17:13, David Hildenbrand (Arm) <david@kernel.org> wro=
+te:
 >
+> On 11/7/26 14:49, Wen Jiang wrote:
+> > From: "Barry Song (Xiaomi)" <baohua@kernel.org>
 > >
-> On Tue, Dec 1, 2026 at 8:40=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrot=
-e:
+> > In many cases, the pages passed to vmap() may include high-order
+> > pages. For example, the systemheap often allocates pages in descending
+> > order: order 8, then 4, then 0. Currently, vmap() iterates over every
+> > page individually=E2=80=94even pages inside a high-order block are hand=
+led
+> > one by one.
 > >
-> > On Tue, Dec 1, 2026 at 9:33=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> w=
-rote:
-> > >
-> > > On Tue, Dec 1, 2026 at 7:33=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> =
-wrote:
-> > > >
-> > > > On Tue, Dec 1, 2026 at 11:17=E2=80=AFAM Yosry Ahmed <yosry@kernel.o=
-rg> wrote:
-> > > > >
-> > > > > On Tue, Dec 1, 2026 at 9:57=E2=80=AFAM Alexandre Ghiti <alex@ghit=
-i.fr> wrote:
-> > > > > >
-> > > > > > When an anonymous folio is reclaimed, workingset_eviction() sto=
-res a
-> > > > > > "shadow" (the eviction cookie) in the swap slot so that a later=
- swap-in
-> > > > > > can be recognised as a refault and, if the refault distance is =
-short
-> > > > > > enough, the page can be re-activated. This is how anon workings=
-et/refault
-> > > > > > detection has worked since commit aae466b0052e ("mm/swap: imple=
-ment
-> > > > > > workingset detection for anonymous LRU").
-> > > > > >
-> > > > > > zswap writeback breaks this in two independent ways:
-> > > > > >
-> > > > > >   - Over-count at writeback: the shrinker allocates a buffer fo=
-lio in the
-> > > > > >     swap cache, and the allocation path counts that folio as a =
-refault.
-> > > > > >
-> > > > > >   - Lost eviction cookie at reclaim: adding the buffer to the s=
-wap cache
-> > > > > >     overwrites the slot's shadow, so the original cookie is los=
-t; when the
-> > > > > >     buffer folio is finally reclaimed a fresh, inaccurate cooki=
-e is minted
-> > > > > >     in its place.
-> > > > > >
-> > > > > > This series preserves the shadow within zswap itself, without a=
-ny new
-> > > > > > swap-table or swap-slot state. At writeback, instead of erasing=
- the freed
-> > > > > > zswap entry, the captured shadow is parked in the zswap tree in=
- its place,
-> > > > > > so it outlives the writeback buffer folio.
-> > > > > >
-> > > > > > Finally, the refault evaluation is moved out of the swap-cache =
-allocator
-> > > > > > into the swap-in callers, so allocating the writeback buffer is=
- no longer
-> > > > > > miscounted as a refault.
-> > > > >
-> > > > > I admittedly did not look at the individual patches yet, but this
-> > > > > seems to be too invasive. I also wonder how this would interact w=
-ith
-> > > > > incoming vswap and swap tiering work. Seems like it would become a
-> > > > > generic problem whenever we need to move a page between swap tier=
-s, we
-> > > > > have to allocate a folio in the swap cache, but we want to keep t=
-he
-> > > > > shadow intact and avoid reactivation.
-> > > >
-
-Yes it is invasive, I never found a less invasive way to do that!
-
-> > > > Yep. We rely on swap cache as the synchronization point, so
-> > > > unfortunately it will be a problem for all form of backend transfer
-> > > > down the line.
-> > > >
-> > > > >
-> > > > > Seems like both problems can be fixed if we can teach the swap ca=
-che
-> > > > > about a folio being added for paths other than swapin? Patch 1 re=
-ads
-> > > > > like it does this, but seems like we still need patch 3 to keep t=
-he
-> > > > > shadow alive inside zswap on writeback. I think patch 1 only move=
-d the
-> > > > > refault out of the swap cache but kept allocating a new shadow?
-
-If you prefer, I can come up with a new variant of patch 1 that
-teaches swapcache about swapin and other paths so it does not wrongly
-count the refault during writeback.
-
-But patch 3 is still needed because otherwise a new shadow would be
-minted when the buffer is freed.
-
-> > > > >
-> > > > > I wonder if both problems can be tackled at once if we handle this
-> > > > > within the swap cache, and if the implementation would be simpler.
-> > > >
-> > > > Porting this solution to vswap kind of gives you the generic soluti=
-on
-> > > > that you're interested in.
-> > > >
-> > > > In vswap world, we add a per-swap-cluster array for the backend. So
-> > > > instead of moving the shadow to the zswap tree during writeback, we
-> > > > will move the shadow to that array instead (and everything else in
-> > > > this patch series stay the same). That is plenty generic - it will
-> > > > work for all form of backend transfer mechanisms that rely on swap
-> > > > cache as the synchronization point.
-> > > >
-> > > > (I'm not sure if we'll have enough tags in 32 bit systems though -
-> > > > might have to add a type field for that setup).
-> > > >
-> > > > So basically, this is another reason that you kind of need vswap for
-> > > > efficient and sound backend transfer :)
-> > >
-> > > I agree that vswap provides a better place for this, but I honestly
-> > > don't like shoving the shadow into the zswap entry in the meantime.
-> > > Would this be cleaner / more generic if it's done within the
-> > > swapcache? We can always move it to vswap later as needed.
+> > This patch detects physically contiguous pages (regardless of whether
+> > they are compound or non-compound) by scanning with
+> > num_pages_contiguous(), and maps them as a single contiguous block
+> > whenever possible. The mapping order is determined by taking the
+> > minimum of the contiguous page count and the pfn alignment, allowing
+> > graceful degradation when pfn alignment is less than the contiguous
+> > range.
 > >
-> > What do you mean by "within the swap cache"? The swap table slot that
-> > used to hold the shadow now carries the swap cache folio, so we can't
-> > really store it there. I guess we can tinker with the folio's fields?
-> > Not sure if that's cleaner though...
+> > Pages with the same page_shift are coalesced and mapped via
+> > vmap_pages_range_noflush_walk() to avoid page table rewalk.
+> >
+> > As users typically allocate memory in descending orders (e.g.
+> > 8 =E2=86=92 4 =E2=86=92 0), once an order-0 page is encountered, we sto=
+p scanning
+> > for contiguous pages since subsequent pages are likely order-0 as well.
+> >
+> > With large mappings, vmap_try_huge_pmd() may free an empty PTE table
+> > left behind by an earlier vunmap() and install a PMD while vread_iter()
+> > walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
+> > area until the mapping is complete, as __vmalloc_node_range_noprof()
+> > already does, so that vread_iter() skips it.
+> >
+> > Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> > Co-developed-by: Dev Jain <dev.jain@arm.com>
+> > Signed-off-by: Dev Jain <dev.jain@arm.com>
+> > Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
+> > Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+> > Tested-by: Leo Yan <leo.yan@arm.com>
+> > Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> > ---
 >
-> Hmm yeah.. I honestly wonder if we should table this (patch 3
-> specifically) until vswap lands. More motivation for landing vswap :P
+> Apparently this thing here fixes an issue:
 >
+> When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
+> called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
+> cause a NULL pointer dereference in show_numa_info():
+> CPU 0                               CPU 1 (/proc/vmallocinfo)
+> -----                               -------------------------
+> vmap(..., VM_MAP_PUT_PAGES, ...)
+>   area =3D get_vm_area_caller(...)
+>     alloc_vmap_area()
+>       // publishes va->vm into
+>       // vn->busy.head without
+>       // VM_UNINITIALIZED
+>   vmap_pages_range_batched(...)
+>   area->pages =3D pages;
+>   area->nr_pages =3D count;
+>                                     show_busy_info()
+>                                       spin_lock(&vn->busy.lock);
+>                                       // v->flags lacks VM_UNINITIALIZED
+>                                       smp_rmb();
+>                                       show_numa_info(m, v, counters)
+>                                         for (i =3D 0; i < v->nr_pages; ..=
+.)
+>                                           v->pages[i] // NULL dereference
+> In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
+> without setting VM_UNINITIALIZED in area->flags and links it into
+> vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
+> subsequently assigns area->pages and area->nr_pages without holding
+> vn->busy.lock, without using VM_UNINITIALIZED and
+> clear_vm_uninitialized_flag(), and without a write memory barrier orderin=
+g
+> the two stores. When show_busy_info() concurrently traverses vn->busy.hea=
+d
+> under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invok=
+es
+> show_numa_info(). Because the stores to area->pages and area->nr_pages ar=
+e
+> unserialized and unordered, compiler or CPU reordering allows
+> show_numa_info() to observe a non-zero v->nr_pages while v->pages is stil=
+l
+> NULL, crashing the kernel when dereferencing v->pages[i].
+>
+> --
+> Cheers,
+>
+> David
 
-Yes the virtual_table of vswap would be "prettier" (even though my llm
-and I did not find an easy way to use it during writeback @Nhat).
+Hi David,
 
-But as Nhat said (and unless someone has a better idea), this is the
-only thing that would change with vswap, so it won't make it easier to
-review.
+Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on the
+area until the mapping is complete, so show_busy_info() skips it the
+same way vread_iter() does, and clear_vm_uninitialized_flag() orders
+the stores to area->pages and area->nr_pages before the flag is
+cleared. So this race is covered as well.
 
-In addition, this fix then becomes totally un-backportable to stable
-releases (this bug has been present since 5.9).
-
-Thanks for the quick feedback though,
-
-Alex
+Thanks,
+Wen
 
