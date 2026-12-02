@@ -1,90 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A1F6606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 13:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E988606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 13:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DahPVmd5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2K/eASA
 Received: by kanga.kvack.org (Postfix)
-	id EF7046B062A; Wed,  2 Dec 2026 08:26:07 -0500 (EST)
+	id 4F0346B061B; Wed,  2 Dec 2026 08:31:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ECEFD6B062B; Wed,  2 Dec 2026 08:26:07 -0500 (EST)
+	id 4A13F6B061F; Wed,  2 Dec 2026 08:31:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E0AFF6B062C; Wed,  2 Dec 2026 08:26:07 -0500 (EST)
+	id 390096B0622; Wed,  2 Dec 2026 08:31:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C19BD6B062A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:26:07 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id DD6BD402FD
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:16:27 +0000 (UTC)
-X-FDA: 85499092014.24.AC83311
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 163252000D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:16:24 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id BEC596B061B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:31:17 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4C1A11A0302
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:31:17 +0000 (UTC)
+X-FDA: 85499129394.16.EEC9532
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 6DE1C20011
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:31:15 +0000 (UTC)
 Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=DahPVmd5;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf13.hostedemail.com: domain of shawnq1@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=shawnq1@163.com
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="B2K/eASA";
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796217386;
-	b=RPxAXouU05GJ5VtDRob4H3JI/WCVhehkjFUdVsElly6b36sDlt1liAp3p3HJjZ0TF06RX9
-	HunQ74gfw5VZMaR26vd48HNssV02i4+xVwClXG+4AScFUdEYLlNI6QQ77gUy5YYHUD+4ea
-	wSdC2ZljlNRwF9MYXJ+48WpRYikg4N0=
+	t=1796218275;
+	b=s7qL9iKYQFEaa1ZOskkHK+FTSqNbFYCZ/vAOLEmYjUtK07abZJDzT+uuH4or5e8YOHI8FG
+	4UJDp8UdQ7oaxxM7W+WuHgkn4GeysqKCweHlP31A+5wjobxW7Or7yEcImdY9Zy22Q21R0M
+	T3JXFWpvule+fvJx4AmkWaPl5aLYGOE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796217386;
+	s=arc-20220608; t=1796218275;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=CS3KV4WwDiiH1ehzrDJtjAQEmnoQ6sWaFsHnvUiMZQE=;
-	b=xyDei2IJKCtcxq/vuaOj1nomwBTR9M+uVWRo3MDwKixX9BKYLVnkcB+2aKF4hRclUttu8/
-	X2LrCvOIHYmSVA1PwXLGMxZa+/FF3OUBfmd2YfS5dmH6osoK+/ODIyhV0Kj+wJZVkNWnuw
-	u1m3xQuClEbDySYrPJbFGk9H8q+gFXM=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=HZ8mBQOX21eNPozasHFVRWoXveQENVtH44o1gXBmmDk=;
+	b=JervaYSPBCYtig+n8UUn67B5LmFZ4k+7Phk+j7Wi/DJuHPdSBjKVaqNiFSUd04JXjYsrzD
+	H0AFFIGzj2ta45LPd2BHRu67gOl5mx2yu7lojWwAGj+aQyJmT2+4xEYsw6fLlYGLt9zzjL
+	meTh47intuR3H6qnnFPHraTjm9xbYaA=
 ARC-Authentication-Results: i=1;
 	imf13.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=DahPVmd5;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf13.hostedemail.com: domain of shawnq1@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=shawnq1@163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=CS
-	3KV4WwDiiH1ehzrDJtjAQEmnoQ6sWaFsHnvUiMZQE=; b=DahPVmd5/pYRbOUNAK
-	YB5/KWWfE3UUEqak0TAoStfb/ab+FLpWrMZYT8AmPZhM65mXbadR+2ncIDQPfoVI
-	cp8zZUIYp3hvrV6cY/QLAB9BwlDSW6S1LyDeobZcAOJTDLmBMwfQlpEKd3aS25Fj
-	7i0dqc/CmD+zf/JOv54quN5y4=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDn12kQGhBrerl3Lw--.42153S2;
-	Wed, 02 Dec 2026 21:16:00 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: akpm@linux-foundation.org,
-	rppt@kernel.org,
-	peterx@redhat.com
-Cc: linux-mm@kvack.org
-Subject: [PATCH] mm/userfaultfd: validate context for range operations
-Date: Wed,  2 Dec 2026 13:16:00 +0000
-Message-Id: <20261202131600.3164107-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="B2K/eASA";
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 53989408AD;
+	Wed,  2 Dec 2026 13:31:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BBD01F00897;
+	Wed,  2 Dec 2026 13:31:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796218274;
+	bh=HZ8mBQOX21eNPozasHFVRWoXveQENVtH44o1gXBmmDk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=B2K/eASAg2O1qV4eoT3JK0K9IWGhtBwOmHRmWS2EPOL312u64DVDyrNhFU0+9PEoi
+	 4kUXpS+Y5p0ywtM+mTNfyqyC4b7c2eEamnkbiI6TmqVL/bxlyXbDY/OLTddi8xkbny
+	 EDb8OuZYs9IxdREpipDBK1skJUqSQZYCCLVZwj8rAqH5eW+hZDd/JZWiV0UOO7/S56
+	 eS78nu11OSgJo2cZZQRInIsQl02+PtIKHmVIeOiabmg9PvWLpvvkaX9jMIHdAYkJFW
+	 u8rDLI2bcdlBnYMrHPfdz5PxzCXrc0xuMULTqmUhCjnGe8Fxj8232fzsSWwKxvRbF0
+	 3E+RmguGmanRA==
+Message-ID: <98b3c92f-e77d-40f2-8453-73d7ac54ff01@kernel.org>
+Date: Wed, 2 Dec 2026 14:31:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [linus:master] [mm/gup] 2d9bcd3805: will-it-scale.per_process_ops
+ 7.5% regression
+To: kernel test robot <yi1.lai@intel.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org
+References: <202612020918.777eaba8-lkp@intel.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <202612020918.777eaba8-lkp@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDn12kQGhBrerl3Lw--.42153S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuryfCF45uF4kGFyUuw4rZrb_yoWrtF43pF
-	1vkw45Xw42qF13Xas3Za1jv34ruw18Krn8Gr1DX3WFvr43ta90gF4xtw4FkrZYvFZ7Jrya
-	va1jywn8Ww45uwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jzYL9UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hFpd2sQGhElhgAA3u
-X-Rspamd-Queue-Id: 163252000D
-X-Stat-Signature: riiokwpzw3ohd1e6x5rezskj8a3oddum
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 6DE1C20011
+X-Stat-Signature: ikczj9a1cbue6pwereoeo8gjurh3i5nq
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796217384-668020
-X-HE-Meta: U2FsdGVkX18/WhjhQNmJ/1tLsQwCsor+UckOdB8uuEuPnPW/VaB4m0HkQ24UUuH8W0MB8h2uJWCrV7WbBUYh9EwKnnPYmTJ4TtJuEWg+BP6SRJsuI7uP51gUS7u3r1C4DOdNk5SVIcO+t/tyPu0IDVja6KnR8hbTYQ6HxTt5h/WbUjJvGMdDbpIOaXotFxSOpQN19Hn8roxlghxhEsP98G8qIJ4H+YDgLiEXhK+jkHC1535sZ5uqVCiLhYjVQZz0HV0q6LDOwa7YEkGZjHD5rh8LC2hgb20nwFmquZVjlkGo9Yo3jfCnJKYyJY7Ff/2yryIVaYtyrUtrUhP8AK2RcxNKKLu7BvwLF9n9ovPqGYpUq57cHvnpHncd6DZWTYUyG2kI35aZKZRZRWSNn1rOLJWrS1xtYKk9euc9tsMGGXYBGhikYVh5c9MHz6qpiT4FVJmu4698Kf/wX3CR0gDIn5mJ7Hc0uE8Bs4whnGUJJ5aLUB3LvdPr283ILwoQMpdbZVJXhtE2HCOFvWuTgNHZliLU4DTTqIetyHffXUnuUQ0wJadgUn6k9k2/aDzp2W+ivQizi3Fne807OslpkbICzM0TiisMi4sM2TIRczcy8yaxZPR/vpPPqbK6BgHUsvlK0xSlK6pEk7HTkhFuBtUHid4RGb/9QjOgv24dyUMuOsKS6dVbYIXo5oCVCEiLXcmAlbM1AYD+m8emuYWlLhHOz2zZEhXrdNgZkaWnab3CKOSdL/rlCxVO4CI5n4KjJcYjQ8cZAvtaLScsv8Ki2iG0XrGYTM/u+RYx/ecp0ZZ8wxcUUhdCLgGahGNFGGcjGI5gsW+9SjWCSn+TrKauKB/QUEQWHekR0tDcRGnkDmXHpeHTOjt18nWeusPfurh8c+j8BLdA+hU0bbvwdlYjohPjs6mPLzan58q0lNJtP97b74DroWOnyQs1HmFrAI0PCyiPBsU6Qznv9spKFTiXI4y
- 8uSGTWTR
- BLiDeD/WP0OTPWF+7q4PKVCU9bqhmAFqyr/V5EcsMOlKFKseld+YeE1BmbiH47++K/eDAoCPENJ8eRF6X3G5ZcRfC7ZT0u7VSIWuO8pdJ5DUPnrgsOC0TxOYVvuk9FDnBkN90rBImgPCyTSfL1pSE29f8ekdz/DYt6Le011lpihk11AnQITKZGR0pjwGTJUwMG/T4SREBCG4SWm/UZeQk3SJ1TxJZLvChfE/rY3TG1r2PKUiiT6iQdcIblhxLz4fMBGK/3EsAjE3wst5X0OpOwodpN75AcqnVb1omL46spYV8C2QuqDxv0X0xY08b5nD840jghsiDCnP8opli8uie7AzGdKiP/SxdLxl96W98qM2QJ3t8e2WX7NhzI1QR/EJ9RqduVljZIWreSevw7Hqp9srrvi3HeimIoIvs2XFYZMnDhNNux20tmyGySEvwGnKIVoe4Em2vahDq8CTq9NTSRNeM0I5x9AdWqrIgEG3yLGc0yjM=
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796218275-447738
+X-HE-Meta: U2FsdGVkX18bjX95SaY+0EMwjsv/agk5+az/+cd57DHdnKpDQvAUspV/mNKDFJvNgQFxFxMfS9lQBzYfOa0cBunV1Zrdb6P/XZJa5ax3PUDlcWuKCCQXnimxWkdofnQBlbO3uc5j+4ep3gRRu/7M+ZIhpF+rx2v7INOwFvP/ZnduJ84QnfVdUYfguEpvj3ywNIXCXBShLskhSm9AVpPfVGJXcpW3xtJah+nupNzAYgrlbD6Bdy2rn6gdblAfc0xb+izgvf+P2QuuxKyBF2BtKbgV48pq9SHY7pVq9eVEYEvGz0vVOalwpn6J1rMrE93nHyQ1j6DgxPsiuKNUrovF1LlOV1CcKlCBW2Hm+Dc+epNNKoW9E7idZ4OQYHXHpdB7yqk8ARVyYBlmVFVwlhBRc1AhPS9x94sEgh1YeBgCSFcwaP6E6xIQ+bjzqCRrsee3NpnTlKo6f5Ru+qwiNrSj/KBfYZIQwlIit/Y1quJJeibUJlCD1Oy3cq5HixxO9qDNQWH4Xwj4H8kcrRh9s6iKQYtbVZ8czT8am8wGPyke/0BfAaldobVFnH7giemvzcj1n9t0bgSMcaq76BuvpFv4kZ+yyziAMv4Ce3pS13qVwNZVRDjBWJOixkjCBAHplhqkHkt+ODqQr/aTc0wOkxByKhOptHeKIlmhch9sK/DhGCs8Q+Pm/LIPyDGnBiZZu18zhy42+CdxT+cdGATKFc49NaQ309M+Z//0S6hGD3mTbLzIoye2VdPE00g1+gTky3o9Nb3MvIBKkSph/4pyirkCtXcvsgBXmpHvSjmvbrWB+7wUh4NV+d3HAeLDgbtTm+5dJmkxchP3cHc1fVsijfeA8tlV3ZxDKkAbNf9Prqhzsm8pE2hjwrIsTS/WKVkO7eQjNlx3/TrLD0jZFqsoPDumY4HqBAVOJCyMYt09G5/6kTgLxgo9ZKA45KXeHmzqnNou6vDP8Pz2nBc5y1mcTR1
+ BdoTZ/Nu
+ YsGW7tD4+DlI2XEzT73AkVYSLedgCF+1REfpOQHYPvMxdhEPqiLk1tA6zDhrnemDCwNuS0ayPxvZadJIxDHCn8QCRaVXzMh7iw6i6FVppQkfpI2QGKwqBuj7Z9ombkry+qJj9/Us/D92GRmexw44HaKhbAwFTU+GV/vZdHsw49GkqqpUiaDXLYp85lDWv1ufCryi3QpHJV6Yv2XWEyck42NWrEDJmL9hix5BM1CwXPD0+EggGxnSPPMibXu6e59LLtS/oMh1Ozqb1lUNUuMWwu8t6s6kHkaVPd5nueVMJrPKfj2Y5VEGsWPAnNShoZi2f5VCdJjdnADJwBoNKwxGbUKRXeMozLBrp3xvkUs8NGSJNVPf+4ogV2MpeX9v4lTrclJ+O63EqJri3O3RXz90sTOxD3lJ5Se6yqBtxK/jky+W7sAk8VDJywwlCZ907HhZn3QdTb+DowjZ8gmHVR53IBilyr1dRVIUaTIBbArrmrmLnfhaBmVensM6ipftv9LiSnPFgi0gtdZ0BEyyOpM7r64AEnkDBjmzuq/O0Q717Ib7LW7X81RuUoK7xo1AvF4b/Ju8mxUnZ4wdjMpvIFnXwreFIf6cUySXr/+rA7cMX4nkjpuIx9cp/BSgS9CDCzvf+cHXztElHPp9PfFknz+rSNnrwao7YxzuzawFC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,129 +142,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+On 12/2/26 02:15, kernel test robot wrote:
+> 
+> Hello,
+> 
+> kernel test robot noticed a 7.5% regression of will-it-scale.per_process_ops on:
+> 
+> 
+> commit: 2d9bcd380585abc436f055fbb618b34f98882004 ("mm/gup: limit pagecache folio refcount when grabbing references") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+> 
+> testcase: will-it-scale
+> config: x86_64-rhel-9.4
+> compiler: gcc-14
+> test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 512G memory
+> parameters:
+> 
+> 	nr_task: 100%
+> 	mode: process
+> 	test: futex1
+> 	cpufreq_governor: performance
+> 
+> 
+> 
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <yi1.lai@intel.com>
+> | Closes: https://lore.kernel.org/oe-lkp/202612020918.777eaba8-lkp@intel.com
+> 
+> 
+> Details are as below:
+> -------------------------------------------------------------------------------------------------->
+> 
+> 
+> The kernel config and materials to reproduce are available at:
+> https://download.01.org/0day-ci/archive/20261202/202612020918.777eaba8-lkp@intel.com
+> 
+> =========================================================================================
+> compiler/cpufreq_governor/kconfig/mode/nr_task/rootfs/tbox_group/test/testcase:
+>   gcc-14/performance/x86_64-rhel-9.4/process/100%/debian-13-x86_64-20250902.cgz/lkp-spr-2sp5/futex1/will-it-scale
+> 
+> commit: 
+>   b8ba6cc994 ("iommufd: fix cleanup when adding memfd folio pins fails")
+>   2d9bcd3805 ("mm/gup: limit pagecache folio refcount when grabbing references")
+> 
+> b8ba6cc994322267 2d9bcd380585abc436f055fbb61
+> ---------------- --------------------------- 
+>          %stddev     %change         %stddev
+>              \          |                \  
+>  9.199e+08            -7.5%  8.506e+08 ±  4%  will-it-scale.224.processes
+>    4106830            -7.5%    3797536 ±  4%  will-it-scale.per_process_ops
+>  9.199e+08            -7.5%  8.506e+08 ±  4%  will-it-scale.workload
 
-userfaultfd range operations locate destination VMAs through ctx->mm, but
-they do not consistently verify that the VMA is registered through the
-context issuing the operation. A fill or protection operation can therefore
-cross the VMA's context boundary and can route a fault wakeup through a
-different context.
+Stddev of 4% ... and 2d9bcd3805 only slightly changed refcount checks. So I
+don't quite believe it.
 
-Require an exact context match in the shared fill validation and in the
-write-protect and read-write-protect range walks. Keep the same validation
-on the hugetlb fill retry path.
+But it all doesn't matter as we'll rework these refcount checks soon, once we
+have a better thing in place to handle excessive folio mappings.
 
-HEAD commit:    693c2e04e3f1d4c59af236e1211b7b8cb165a790
-git tree:       c2ddff65ad678839e4004d5e4f7f5d28aadd0e80
-source version: Linux 7.4.0-rc5
-architecture:   x86-64
-compiler:       gcc 11.4.0, GNU ld 2.38
+... once we have all the other fixes under control.
 
-The issue reproduces on Linux 7.4.0-rc4 at commit
-7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046, with git tree
-194227446ae61b4971eea1b7bed06856fe3cc477. The affected code is present in
-the HEAD revision above. The patch was built and tested on that revision.
-
-A source reproducer and positive/control results are available for private
-review.
-
-Fixes: 86039bd3b4e6 ("userfaultfd: add new syscall to provide memory externalization")
-Fixes: ffd05793963a ("userfaultfd: wp: support write protection for userfault vma range")
-Fixes: 6eab8f2cc646 ("userfaultfd: add UFFDIO_REGISTER_MODE_RWP and UFFDIO_RWPROTECT plumbing")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
- mm/userfaultfd.c | 29 +++++++++++++++++------------
- 1 file changed, 17 insertions(+), 12 deletions(-)
-
-diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 65f7399e79b65..aeaa88d559e36 100644
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -88,18 +88,20 @@ static const struct vm_uffd_ops *vma_uffd_ops(struct vm_area_struct *vma)
- }
- 
- static __always_inline
--bool validate_dst_vma(struct vm_area_struct *dst_vma, unsigned long dst_end)
-+bool validate_dst_vma(struct userfaultfd_ctx *ctx,
-+		      struct vm_area_struct *dst_vma, unsigned long dst_end)
- {
- 	/* Make sure that the dst range is fully within dst_vma. */
- 	if (dst_end > dst_vma->vm_end)
- 		return false;
- 
- 	/*
--	 * Check the vma is registered in uffd, this is required to
--	 * enforce the VM_MAYWRITE check done at uffd registration
--	 * time.
-+	 * The vma must be registered with this userfaultfd. Besides
-+	 * enforcing the VM_MAYWRITE check done at registration time,
-+	 * this ensures that faults are delivered to the context that
-+	 * resolves them.
- 	 */
--	if (!dst_vma->vm_userfaultfd_ctx.ctx)
-+	if (dst_vma->vm_userfaultfd_ctx.ctx != ctx)
- 		return false;
- 
- 	return true;
-@@ -163,14 +165,15 @@ static struct vm_area_struct *uffd_lock_vma(struct mm_struct *mm,
- 	return vma;
- }
- 
--static struct vm_area_struct *uffd_mfill_lock(struct mm_struct *dst_mm,
-+static struct vm_area_struct *uffd_mfill_lock(struct userfaultfd_ctx *ctx,
- 					      unsigned long dst_start,
- 					      unsigned long len)
- {
- 	struct vm_area_struct *dst_vma;
- 
--	dst_vma = uffd_lock_vma(dst_mm, dst_start);
--	if (IS_ERR(dst_vma) || validate_dst_vma(dst_vma, dst_start + len))
-+	dst_vma = uffd_lock_vma(ctx->mm, dst_start);
-+	if (IS_ERR(dst_vma) ||
-+	    validate_dst_vma(ctx, dst_vma, dst_start + len))
- 		return dst_vma;
- 
- 	vma_end_read(dst_vma);
-@@ -204,7 +207,7 @@ static int mfill_get_vma(struct mfill_state *state)
- 	 * Make sure the vma is not shared, that the dst range is
- 	 * both valid and fully within a single existing vma.
- 	 */
--	dst_vma = uffd_mfill_lock(ctx->mm, state->dst_start, state->len);
-+	dst_vma = uffd_mfill_lock(ctx, state->dst_start, state->len);
- 	if (IS_ERR(dst_vma))
- 		return PTR_ERR(dst_vma);
- 
-@@ -800,7 +803,7 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
- 	 * retry, dst_vma will be set to NULL and we must lookup again.
- 	 */
- 	if (!dst_vma) {
--		dst_vma = uffd_mfill_lock(dst_mm, dst_start, len);
-+		dst_vma = uffd_mfill_lock(ctx, dst_start, len);
- 		if (IS_ERR(dst_vma)) {
- 			err = PTR_ERR(dst_vma);
- 			goto out;
-@@ -1115,7 +1118,8 @@ static int mwriteprotect_range(struct userfaultfd_ctx *ctx, unsigned long start,
- 	 */
- 	err = -ENOENT;
- 	for_each_vma_range(vmi, dst_vma, end) {
--		if (!userfaultfd_wp(dst_vma))
-+		if (!userfaultfd_wp(dst_vma) ||
-+		    dst_vma->vm_userfaultfd_ctx.ctx != ctx)
- 			goto out_unlock;
- 
- 		if (vma_is_hugetlb(dst_vma)) {
-@@ -1177,7 +1181,8 @@ int mrwprotect_range(struct userfaultfd_ctx *ctx, unsigned long start,
- 	 * process with only a prefix of the range re-protected.
- 	 */
- 	for_each_vma_range(vmi, dst_vma, end) {
--		if (!userfaultfd_rwp(dst_vma))
-+		if (!userfaultfd_rwp(dst_vma) ||
-+		    dst_vma->vm_userfaultfd_ctx.ctx != ctx)
- 			return -ENOENT;
- 
- 		if (vma_is_hugetlb(dst_vma)) {
 -- 
-2.34.1
+Cheers,
 
-
+David
 
