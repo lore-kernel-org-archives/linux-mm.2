@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45141606A333
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0CBF606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8KCBsmq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANzXM5aJ
 Received: by kanga.kvack.org (Postfix)
-	id 5AEF36B05CD; Wed,  2 Dec 2026 09:19:54 -0500 (EST)
+	id DEB776B062E; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 585DD6B05D1; Wed,  2 Dec 2026 09:19:54 -0500 (EST)
+	id D25D96B0630; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C15A6B061A; Wed,  2 Dec 2026 09:19:54 -0500 (EST)
+	id C3BC16B062E; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id CD9A16B05CD
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:19:53 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DEEFAC031B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:52 +0000 (UTC)
-X-FDA: 85499251824.15.66C9B69
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 093DA100010
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:50 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X8KCBsmq;
+	by kanga.kvack.org (Postfix) with ESMTP id AA9EB6B05D4
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id DDF53C033B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:59 +0000 (UTC)
+X-FDA: 85499252118.22.EECE93F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 135DAA000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ANzXM5aJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796221191;
-	b=GLhEocKsKeFoUDwof+i40KkP1z/V/Z+WISEy7l/UPc6je2wz1lM7MzwrSqTX+bpOMCLlIP
-	QegUgfmoB2yadl/NmfUKdAY4pdIu7cQs+2/M4xDo+0nYyFZDr+XBI68V8bftCBuRSzQeH7
-	1vkx9Ek/owYTdhiOpYZdyUrk4du4gNg=
+	t=1796221197;
+	b=2H31cLHNkh+V9aUbG4oWL20oyxWQsuaFnIl6ouGppSBQqsDwYlu3fc9PvjmF1P5JMBW8xZ
+	HMuWwFQu4Pb2ARSlnQY65ZLe+5IhYDhMQVo9zY8b6P4873tzN2QgZHWbAWyTf8dUGDcpGL
+	06aaFCfu/Ge8sX7GJsnumG28KR6/Fvk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796221191;
+	s=arc-20220608; t=1796221197;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=P7vHH5tPB6XBGrzx+OoAnbNCBNEzUcei4Jrfb+V3p6w=;
-	b=cNzx9Vix03Tgu1cdAwuhOLt6oklCNXLmTMiYD1bnRsuhkG9C6rT3UinpdBNfXP6VH5Fj4e
-	vPYBQBlsJXsQkDIGj2TgcBKqwty9KLAyYS726n628GdMaf78ej5mppvU67ECNDESrG4Sfg
-	u68EGCX5t+e1jl2VSwwOY7aFII24N34=
+	bh=2/y8sR9TAovaQdfNoy9yIC7thT6FFRFdt0aOZ4wcYtQ=;
+	b=LuFTek4YjUTP18aR3YisVKkPTYYiNQkaloT4tuZgVdgqv5rsFthkO9ZYVLomWtifNVEb+w
+	Fa5Ra5iaad1VkJstKNyxzI851YpKpuTkSUY4ES7uepcrrGPF4EPmBp3yrhm9ggvACZZjUo
+	WE3oZYQWRnkhzYMFXFxywwcy93qFMJE=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X8KCBsmq;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ANzXM5aJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C6FD643D6D;
-	Wed,  2 Dec 2026 14:19:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7021F00896;
-	Wed,  2 Dec 2026 14:19:47 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AA9536285C;
+	Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2C791F000C1;
+	Wed,  2 Dec 2026 14:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221189;
-	bh=P7vHH5tPB6XBGrzx+OoAnbNCBNEzUcei4Jrfb+V3p6w=;
+	s=k20260515; t=1796221196;
+	bh=2/y8sR9TAovaQdfNoy9yIC7thT6FFRFdt0aOZ4wcYtQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X8KCBsmqCbx53lGLeT9Xqsgiu94C1G/rdjlTY1QExQu6wQcm3ozk2vhtkBK0Y2DUp
-	 TWQ2lG13xNpMIHe2Tc4lxYAnMA9bvPdNIhnxQE119VOcFZqgPtYb8pW0owrFMW+WtH
-	 KEHPvRr4fY6TJnqS/fEHlDtH08diqkoZJ8ZjEel4/lV6lGFJNl88lZ5WkjMcKStpdx
-	 h0piWcVpzrZUa3XYrtyZ/rKgOkpp8KJb3GM1Au5wcxVVWDWiT9Sn3MP8si/rmdUACw
-	 lSLG88i9uJry7i4qQzvHHGq/VfQVZL5OxfynVxOmWp/8u57zPmtDk8cMO/JWU49+wO
-	 TvkwF2W8G8EGw==
-Message-ID: <sashiko-outbox-245938@kernel.org>
+	b=ANzXM5aJufAx833ZQuqdwVVzsdcUBeNSwzeCw/ztb8H0Z2xAOslSWuZruia6Borcw
+	 0WkGI54cGwnAp1VpZTeEU57l+gFOkRUZoi6eKzGNd8PGCBnfXxIbP8j+jX1tSPyCiR
+	 G9riTYKBOBomnI6XDseN0gzVhVDj+4Cgj6ZizQCtDABjTXdStzTzOuBHTIZMVj+jQG
+	 kJF9oDVxkW/XqplcUYNoFu85dLVA8Wvx6xsDvHBLwqqSZ46yHPx73NfomQuKJPrNN9
+	 f0l4Bat3+yhD78U1me2gxg3JTxhheHRbhxo/y7BGYiAprADnXSW4mTAdY+C73D/XPQ
+	 kZ5eAGzMZZDVw==
+Message-ID: <sashiko-outbox-245941@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 03/10] mm/migrate: add copy offload registration
- infrastructure
+Subject: Re: [RFC PATCH 06/10] mm/migrate: keep folios with private data off
+ the batch copy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Daniel Byrne" <daniel1.byrne@intel.com>, "Shivank Garg" <shivankg@amd.com>, "Ravi
  Jonnalagadda" <ravis.opensrc@gmail.com>
@@ -90,24 +90,24 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kern
  Day" <michael.day@amd.com>, dmaengine@vger.kernel.org, "Vinicius Costa
  Gomes" <vinicius.gomes@intel.com>, "Frank Li" <Frank.Li@kernel.org>, "Dave
  Jiang" <dave.jiang@intel.com>
-In-Reply-To: <20261201141259.2124188-4-daniel1.byrne@intel.com>
+In-Reply-To: <20261201141259.2124188-7-daniel1.byrne@intel.com>
 References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-4-daniel1.byrne@intel.com>
+ <20261201141259.2124188-7-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:19:47 +0000
+Date: Wed, 02 Dec 2026 14:19:52 +0000
+X-Stat-Signature: 9dqf5xycsy97r3nn9dw6a5y4mjr1x3gj
 X-Rspam-User:
-X-Rspamd-Queue-Id: 093DA100010
-X-Stat-Signature: 8rw6d3ue3r5p17cf454p6i833ymddig1
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 135DAA000E
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796221190-692187
-X-HE-Meta: U2FsdGVkX1/FB4sSIk/YoEgtHl+UAT80MSCwuj5wpCKBjvHUqwwv7eG4YgMNqmtRFNCpLDqyr/eW7yJbBTadku9cw/AxsvL/ibXMgY4iYjKrwc2vgCnm6FJM7oYC8hKzNuWYoGSNd1vd6nccxsi/NQL4VMkCQRBO5agej2jgUu7Ej4u080wjvAQROTWfhYrsJlA5iKCFMhpk4aUYdgZTJCkkYnJ/wQEITdNXY1ieIBs0okaJq19t3pyoW9VW4Nwvj8tjnaVw1X/jlGvWTgZx1LXbL69i/4Lhkvlz+QVwgLYvxxG5cRUI6sfbkaMiBxb9wgyxM4Dosnn33SZ8miOMMseue7NkM+R85b6HGXrhlXObec1ZPbn8nflYTyk97Z5WyyMsPQJvhEzomwgVA1NLhPtBcUZ6HDAv8WALekpyUl6oRWt/+1aV6vO4n1sf8niopjJm+BKG3Nv6s1pmRgrhmbqorWJzsAd0nPhy8DB6ZBObukJkohFvfGZMzZS1md6rR6KPYxQo4FDFdcABrz3cRNinrBSFN5KjErO0YgQsL5fjDpz9mMk+u/dPQYKNHbAVkAYELg2zY5qrKqaItuWONzFYt6eOL5K2X/seKrcISD17PKLH2aGgpVw8rV8Ak3+HGYPi1+8dZc/hupkBFvyjAIIcdg9u9TupGasOWCnvaCKG7Qb46LVar9yOTlj+8b5nYyBPbBsBwgWcCcIxar7eR2MedOT2K/wOJslw3I/MycB4u1NnwoJktXxn9x51B/4af5tV8ux2SNGe/jkEf08+FhXf1EKi822R5r007PIJ31IvV+ixBZ8BC8yMfp3k2bbE2NwywXesknJAtgVdSDMGk/Au3z9MogaEJIcZe9sDgeXtO0gggtL/tALlvM7BOIHwoKFfR6PPoQFdYJ8X3Ptghe4MQ6KdDLFnFctYXyLcLaFkmkCUzQEC5np6IrhMJ8tnHrOW0AKya/6Asr6qF9p
- LC+eMmE/
- hz8SbTGINS47qJiuJBfnc+x2RVwYY7mfsfeU2PMciNWsY5OSJqxgiaBRsCbIYjU2fD74wYegBFRrxW1C/I8Rh0xt71ulezqQUT+BVGWE68keX/7tt7odLDe6u3UNYWie5O76EX5bDb98yTXJS28GALytjd4bUtAHmXK2p3P3D1E5/6u8KAgslgv2fOcjL9ASee8P7CEGJW9s2lOnfYcujx213v54eBZLUuVBEZkw7ZPVvj0OnUsQqp+ba9GVPm828DcEA0TO1Lu+26kTtV2VHr5SA121zy7x6W2mDXGnvvV4WQz3Q730hNMWEiO/IWmjs5jvnO0m9fcpplOLdoN2nMeHrcsPMtI+gUf8/Z5P3RJgndM1r47pXIiFMwLa8Qa1rPRuCktdYVLBaxohtSqN/v9Gq2KHNkzXWtbU6ePl1p3X38xuut+Ri198k7u+Kv1nrSRBf1/qSS686fUpVHNcMzjtwDbxHqnTqsRq7RmaEYy6r7eCxfJi0jMq0bVaCsKLUf2rz/OlbwiaBOrCVk8PB9vaYkcDHOHo5tyYYGtaFWEag0LGYoKD7GWj1GjjU09xpokFLtyejX2AnM3iNxHC7/wkM8+k1aoB0/lN3a2/5KuxKoacqhsmp97AOFjrC2LXF4GNHSFt3bM0e8e6n8BxrSX+xQ1GMcmgVNKiYiDb22Fjr7RyfIb86SU5VhaQILkC0UOPeRbiDYOkSNf2Gw5w2cD+LJme0+TTmrdMDYxqN587w5zWfYPQLX9kAa7upJgYUUtZvnvRT/fH8PXMBXdRcvkWoABCfjn07VLHHRq26jfjjS3Erm5pqfD8fjRVprjxSECS7ctxhoydBnaLHU+yfyutTiEvS61iOvEz6ThGbbO2ceVzF6aqOqZK++wUZBXFMeKVKfwdm7yUdvse/D+KSQmW3DuMZEaDtrVrk
+X-HE-Tag: 1796221196-550139
+X-HE-Meta: U2FsdGVkX18pdp3U3KqH0rtCcjEQ9V1hc5deornaGd/deQrwu29A3+uXIjFRxzaqp/fVR769O4YV5ThrMtRACvDidepBkTw5xGNY7o0d51meYHsgqWXF/HLDIofCP9NhhyLu/a2J8eQZW4xN6RIRy08Iivg8JwEilXLtW9PdcaKpUw9cSQ1d9ANszte1Z73eO6dTOL494bb1I+tfRCwAWl5oeThf9l9MNPAXIX/9O7sxGoVhDvagT4GgCt32tCMQn8zhiQPIuWflYgeBRjKQDS/3tnGjbo149nkiT5y2XygmAI9V/MU6qhIfT5ZLmcwDl4oMDbBxiL/LGHtBSK49mgjwiikV8eY2gwykw33eWXqoRr5XzdP+f+FvRKGwD/Xnuix/ObZ9nOgG9faiNSF4ho40te57J4dFrZQxl8DJM6n2t4Wn5N7+pDUKFFohxagSZCZ+taq8WU4mdWtl5bdu/ECTlWosv3Ua3l0lzZ+ksSC4aiU4m96Vh3aY4vk0Zc2T3YEELgCVPJIcbWGwbpwsPey02dqyVnKdeF+uQJGlF/6De3m/FrmOGsrh34ZI6wRB/2cCQ5sIj4thVG7felY4i+WHricfR0+bqT+22SoKBDwEnqQoe0vGo1v0wW5eU78sJqWblw4i9GRfZlFHemNIh3689Itzl6OIZPFNND1SdwVoafTe8rOQFS/BfovsrZKVh9pxrBtRCHWJnJk43br7c85V2XDzM7/ZBQO4gvL/p2+NC8iSl851p+YNQVVdVycn+g+rNfvEb3oyHIYtImbwU3CxDmDQp6RnFihKinDSaDhpWgKoUPzpvh5ffSbzv++gRG+/+M3iOQQ3c3AEuKXrYp62YRulQiEwCZRAEtXOeyUWQ5zsIbjvkvDPizRIG3Jv7RRZVm3IFs03s1j/y3kPuvebIGRU1c0UTE5z6lPIY2iJWr6H3dXvqAQ6zhqmONb4KhAMNs+24kqoa1cP2Jp
+ 9IQzs/ts
+ vMVv+qdXzQZQp8C7hiM1kA1ENY0U4rFSLltifqUwwc/TEC9eq6DU3UGKCmjbynRdEhxJJcw7O4EuwhkEsw170ymElzj0hOyBZjlXBd9pHjxfCYMUXran+a7ew4GzM7tHrKa+nIf/l1ZY86zL708HOAgCLx8bf0ja7u3SVaIbIMIF5G84VFeirjMxcIG2YmkBBAe0HghfVongeRQccgh/HqeL70q/8DVFdRq+QQFMeCGfV9melQEQGaaYT/7L09BLOG6Xj1yoi3C/0uiPgA5KXtMhYaqSOeG5wbOW0tVDSQ93rNHBHX8ZooAxgsy6AJqDvuHYN2GEWWGbw7h2IsxN0v01D0KSYsJEXlfH7EYm8iUmvg6NWERZnvAhoMU3sIp78tQEFOotVc7bbn9Qjjiijj94bIHjieDH6Jb0cRCZsAV4GXlhsufDwB6pvxl8ICyYZzhlY8Rv91J/J02/q/uL/s9wKhaQxmixTGNP76q/5tIMiCMC5kKbc9xmuViJVduybW8yHadp3YuIPu93FxVXGi5IKRJPluZOq2tBp8Vkl1yxtlK/E564GA4VHpXML+s30rEzhXF9uAeDqSTHkUbYCvy6Eygdm80NdjdmHcUr9n/s5BsukZr7whtrVdWpIpuURp6ea/UgeeZm+B9IloJNSBCCcYnRuIcmzTZP/BhNUgfKiq8dYM6YYWzfgF/f+Xpifu2A1Ivoe9X4o02Te6Aj+GYMebWN0a1CSDn/99T6s7H+w7QIA1buD7gNhSsEMHt7j7MTmYSEXi8c+1h3OENr6k2aSLyoBXXlxiC81nRmg/2KpdBlLaEuCsPVzJjTKWO2BHXPB3DZb7gNutt8JNJEtvvS+ATDNMHnDnqsHgNKLDFJ592qDm9aoij5Xz43SmrLji5V8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,68 +117,68 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] mm/migrate: MR_NEVER sentinel included in offload reason mask
-  and parser
-- [Low] mm/migrate: missing static linkage on file-local offload key and
-  SRCU
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/migrate: link failure in folio_can_batch_copy() when
+  !CONFIG_BUFFER_HEAD
 --
 
-commit f2a2c20880534acbec520167f96c6e3241b1324c
-Author: Shivank Garg <shivankg@amd.com>
+commit e70a8d154bb9f1be5ae698f19221f707a0703f6b
+Author: Daniel Byrne <daniel1.byrne@intel.com>
 
-mm/migrate: add copy offload registration infrastructure
+mm/migrate: keep folios with private data off the batch copy
 
-This commit adds a registration interface and reason-mask helpers allowing a
-batch-copy offload provider to handle folio copying in migrate_pages_batch(=
-).
+This commit excludes folios with attached private data or non-standard
+migrate_folio callbacks from the batch-copy migration path.
 
-> diff --git a/include/linux/migrate_copy_offload.h b/include/linux/migrate=
-_copy_offload.h
-> new file mode 100644
-> index 0000000000000..97941ebd49791
-> --- /dev/null
-> +++ b/include/linux/migrate_copy_offload.h
-> @@ -0,0 +1,69 @@
-[ ... ]
-> +/*
-> + * Reasons that may ever be offloaded. A driver's mask is clamped to thi=
-s.
-> + * Allow all reasons by default.
-> + */
-> +#define MIGRATE_OFFLOAD_REASONS_ALLOWED		(BIT(MR_TYPES) - 1)
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 79970170a53a8..e584c37766189 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -1722,10 +1722,34 @@ static int migrate_hugetlbs(struct list_head *fro=
+m, new_folio_t get_new_folio,
+> =20
+>  static bool folio_can_batch_copy(struct folio *folio)
+>  {
+> +	struct address_space *mapping;
+> +
+>  	/* movable_ops pages have a separate migration path */
+>  	if (unlikely(page_has_movable_ops(&folio->page)))
+>  		return false;
+> =20
+> +	/*
+> +	 * Buffer heads are written through without a folio reference, and
+> +	 * __buffer_migrate_folio() keeps such writers out only in the move
+> +	 * phase, after a batched copy would already have run. Other users
+> +	 * of folio->private have migrate_folio() callbacks with checks of
+> +	 * their own that a copy made ahead of them would bypass as well.
+> +	 */
+> +	if (folio_has_attached_private(folio))
+> +		return false;
+> +
+> +	mapping =3D folio_mapping(folio);
+> +	if (mapping) {
+> +		const struct address_space_operations *a_ops =3D mapping->a_ops;
+> +
+> +		if (a_ops->migrate_folio &&
+> +		    a_ops->migrate_folio !=3D migrate_folio &&
+> +		    a_ops->migrate_folio !=3D filemap_migrate_folio &&
+> +		    a_ops->migrate_folio !=3D buffer_migrate_folio &&
+> +		    a_ops->migrate_folio !=3D buffer_migrate_folio_norefs)
+> +			return false;
+> +	}
 
-[Severity: Low]
-Should MIGRATE_OFFLOAD_REASONS_ALLOWED, migrate_offload_reason_mask_parse(),
-and migrate_offload_reason_mask_format() stop at MR_NEVER instead of
-MR_TYPES?
+[Severity: Medium]
+Does this fail to link when CONFIG_BUFFER_HEAD is disabled and
+CONFIG_MIGRATION_COPY_OFFLOAD is enabled?
 
-In enum migrate_reason, MR_NEVER ("never_migrated") is a page_owner sentinel
-for pages that have never been migrated rather than a valid migration reaso=
-n.
-Using MR_TYPES includes BIT(MR_NEVER) in default and "all" masks, causing
-migrate_offload_reason_mask_format() to emit "never_migrated" and
-migrate_offload_reason_mask_parse() to accept it as an offload reason.
-
-> diff --git a/mm/migrate_copy_offload.c b/mm/migrate_copy_offload.c
-> new file mode 100644
-> index 0000000000000..335db8e805560
-> --- /dev/null
-> +++ b/mm/migrate_copy_offload.c
-> @@ -0,0 +1,249 @@
-[ ... ]
-> +DEFINE_STATIC_KEY_FALSE(migrate_offload_enabled);
-> +DEFINE_SRCU(migrate_offload_srcu);
-
-[Severity: Low]
-Should migrate_offload_enabled and migrate_offload_srcu be static (using
-static DEFINE_STATIC_KEY_FALSE() and DEFINE_STATIC_SRCU())?  Neither symbol
-is declared in a header or used outside mm/migrate_copy_offload.c, so
-defining them with external linkage triggers sparse -Wdecl and compiler
--Wmissing-variable-declarations warnings.
+include/linux/buffer_head.h declares buffer_migrate_folio() and
+buffer_migrate_folio_norefs() under #ifdef CONFIG_MIGRATION, while
+mm/migrate.c defines them only under #ifdef CONFIG_BUFFER_HEAD.  Comparing
+against them unconditionally leaves unresolved symbol references in
+mm/migrate.o when CONFIG_BUFFER_HEAD=3Dn.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201141259.2124=
-188-1-daniel1.byrne@intel.com?part=3D3
+188-1-daniel1.byrne@intel.com?part=3D6
 
