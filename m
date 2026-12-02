@@ -1,169 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 803A0606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 05:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91891606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 06:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HNd+a4hJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AUO111pF
 Received: by kanga.kvack.org (Postfix)
-	id 867216B0611; Wed,  2 Dec 2026 00:55:11 -0500 (EST)
+	id 836BC6B0603; Wed,  2 Dec 2026 01:08:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 83EF76B0615; Wed,  2 Dec 2026 00:55:11 -0500 (EST)
+	id 7E7DD6B0605; Wed,  2 Dec 2026 01:08:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 754986B0619; Wed,  2 Dec 2026 00:55:11 -0500 (EST)
+	id 6FDE36B0606; Wed,  2 Dec 2026 01:08:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4532B6B0611
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:55:11 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id F0E051201DE
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:55:09 +0000 (UTC)
-X-FDA: 85497979938.10.D0E9B56
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 1540A4000A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:55:07 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=HNd+a4hJ;
-	spf=pass (imf27.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3EE5D6B0603
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:08:54 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 85DC0A01DC
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:08:52 +0000 (UTC)
+X-FDA: 85498014504.30.E761B93
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 2E369C0012
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:08:47 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=AUO111pF;
+	spf=pass (imf10.hostedemail.com: domain of shijing.wuqi@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=shijing.wuqi@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796190908;
-	b=EPTQGtiKDfwFzSKmZ1U9z419FpNl7HMn/W+q4R2NmY4z6ZP7FT6OPA9mZ552yJLPMo+eqW
-	AWyDmCmCJoGbDlqKmEGhGQDKlfi9tG8OxEloMn/5ijbtmZuFQ1ZEWnLnRf3jEX3pRnOx2w
-	shJum4rbCVPW2Fti3AurJGgefoEEfd4=
+	t=1796191730;
+	b=F0dlQhs5SCh4BDmp9vv0DhaVaN58LHngAFu9dFVdRnh18MbHzeOx60ATfFtuuI5MSvYi1B
+	UOrWqm5wjDEyePP/q90NPTR/TneGFv3q2sGv9VZLzR+lho/D4eXW561JD1vc8dszgDvtAb
+	0Y3NxB26LcgDXo9k3NRq2+XLOtXzsDo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796190908;
+	s=arc-20220608; t=1796191730;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=h4VLsHrjHvKiOH4gJn8QoYhhEdUPahF7NNhS7tTRSvk=;
-	b=MMJ/d2TfoFeWr6DGcgtmSrw2Oo5O91zLaDxkcHvmAwm38qYu1s4QSm+Om0G3A+ZOzxr2BN
-	mj4ME7c2dCrK5BGtvkprooLVMQEcKp3hpbri5Shv9UgfUUf6QYs3T2OeBT53RUUGUZ2fEO
-	VUIoj9jaMMqdCiTZxN0xekwkrf7uHQQ=
+	bh=ZZOkEZDKPvUnnQHedX7RsvvkzHIop/AMzSXL0ME7f/0=;
+	b=L+5Niuicf6Ytbb3hYc0RLZ3nWmhWYatoBp2TvxcP2qTvs0geO12CN6xWPJ5cfUky0Ll+YC
+	7lnigCD5vNEKd8GXFea+ihA/6hi2TPdaaZA2thnNvbeEjk/olxdDXmBlmajHIhWL1m9kNn
+	aSMmDKjm01z6XZTlgy25CSLi3P00NZA=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=HNd+a4hJ;
-	spf=pass (imf27.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.176 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94a08e4f95eso580495785a.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 21:55:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796190907; x=1796795707; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=h4VLsHrjHvKiOH4gJn8QoYhhEdUPahF7NNhS7tTRSvk=;
-        b=HNd+a4hJI0AZMab7S7fiIHVCShdfV2CU9qJyF+ucpmRNAjRF6LLyBc/ug3aHRsAPW/
-         PbRA9AyX3r/NEC1Efo1B3fSRjwm19V3rT3+CSfhC9U3fe7YUv/dyk0+1LfddZP2WYCS4
-         t/y8dS7a+3I4nUZ/KRzZnUupv4xPBTjMwQ6SVtkLPvoDfDMk7Ddqpsuw1fmI+xysUxqM
-         NfbhnxZ89YK1hGSHsIe6t6cHDQWub3bkGV8s/FWUy7pLiYjbIjN142+E+8soapjGqN9+
-         awmuOTLaxOeBc9c1Xc9VB0lrCuafXcCD2GyZd9HPhsKeUUVaDdQuhaP8qE8ePI55/P9x
-         VHPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796190907; x=1796795707;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h4VLsHrjHvKiOH4gJn8QoYhhEdUPahF7NNhS7tTRSvk=;
-        b=DJisUF+Vhy5caUmRx763ogFS15GLXZ3LRGwrRGWL1JPxIOj737PhkawmRoxgXjlPlL
-         kb21wugYW8ooZWQrq0l9rF3V8i1hi7ELQ1hNA1jKM9oXhoiiR2KJJrOkNfOOmu6b7eyd
-         zdy8zWP5j++M/otVvrhf2wI7JDaXogL2DwxYSU0FLVioudnQyvJAXBsKw6anHHSrfFIr
-         4Km6NnOH1cstbPXtfJMuFCYCw5Q+ORsjYg+NOWVmt95PXuv0hSe9kLjcHbW67n8d78M6
-         HKCV1nP8SEX+j9DExM2CIQX9k7GXBq9tus/uTsFcBZRL8HG4a/vlzOlWwp4NEOEnkf7f
-         BUIA==
-X-Forwarded-Encrypted: i=1; AL+hErEFkBsw7fOYyN5V6CZ57QFAkgipfAclB/ExeGuH1BI7Cr50a290ceB6RdpjQ5t5znyuHJVsjZSIdg==@kvack.org
-X-Gm-Message-State: APuU4Z+3sRvEfwC21CgY3x7J49XmmaWqDrVDPLUy4KYVyo9SIucnV85k
-	8y/pMbVWgSzR8fYGOaOBr97xvwJVxs44guWeSu9u1Ouv+SaEk4oY4dcI1pDyT2sDje8=
-X-Gm-Gg: AZFdTZeWls7+hd5oR2iW+TtUcuOEUWYFkn30p9P6ZpSgVjoZBSt2x63zy34U1ZUTjez
-	Sg+soOV6k0mPLST+5BNu35chNWfTEQUM/zyl3cA8tQnFh8lAQWB46LFkJE7ZRRrQR6iDJlsQ1tB
-	xQSlY9+th6p7rFMXU91U6XGuCnhr86lOgyrs9yC96jsUpRjV7/ZEuC1IAt4Unn6oMwgwM8G0IpG
-	ogkI2Q2QRild7Dr2HwehVsl5mZlha/oZhkGUcgVLREZoIe+IUaqnfnNWq26JcOJKxSixUIpUMbm
-	fJVnJnoW9eZczcWylZcSqnEzG5n2TQJV1oC5Ju8r31ZW1VXeaaSW6waEnnWS97xnNZf8Fc9wuMD
-	OsetvWRa7ir1SsVqEq5EOqYd0gNzu/Wy3TzuO5tz9J3kyjF/M7FdJg+TtObR4bIW/UlclL3elGg
-	YN1F6ESUPHgnC+Wm5eflezbk+vGYLNDtr9Sdv8YikoLECAsn04pNA9aL993WvHXa9RVd4SAvdV2
-	7eN9QSKymqqzOkq9/wDoKKfkSzDkDDjJwstnB17OJYCIz8qTMe73bzayjmSaH8yJ/6n9fveAZPs
-	42B72Ruv/4ZA0uaipWLnI9hduJZy+M7+BxVYG0a47nftb46ejXL5M4Sy55LW7vPYRmL15DScF/p
-	ZwK3ix40=
-X-Received: by 2002:a05:620a:1a0e:b0:93f:5754:4eb6 with SMTP id af79cd13be357-949bab0dc04mr7318426585a.49.1796190907214;
-        Tue, 01 Dec 2026 21:55:07 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34ad6dsm3012489485a.12.2026.12.01.21.55.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 21:55:06 -0800 (PST)
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=AUO111pF;
+	spf=pass (imf10.hostedemail.com: domain of shijing.wuqi@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=shijing.wuqi@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796191725; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=ZZOkEZDKPvUnnQHedX7RsvvkzHIop/AMzSXL0ME7f/0=;
+	b=AUO111pFZhYJe0AElAG+Bb2saJ5eu3547VUF4GCFE24mMMnQkLC4zCtfRKq1q/UeYdt0pXZn0+wnQd2m0YpxDjRpt3WqsTTLRvjggejtg91apdQhSukjD137qUwPXgtrmPEOe+rnf6SI7+PrpMrSs/RyFlFeB36kHlMxCJJ9aIs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=shijing.wuqi@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XG7Kxdt_1796191705;
+Received: from localhost.localdomain(mailfrom:shijing.wuqi@linux.alibaba.com fp:SMTPD_---0XG7Kxdt_1796191705 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 14:08:44 +0800
+From: Qi Wu <shijing.wuqi@linux.alibaba.com>
+To: Harry Yoo <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Mel Gorman <mgorman@techsingularity.net>,
+	linux-mm@kvack.org
+Subject: Re: [PATCH] mm: page_alloc: do not capture HIGHATOMIC pages
+Date: Wed,  2 Dec 2026 14:08:22 +0800
+Message-ID: <20261202060822.6767-1-shijing.wuqi@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <aw2YvsxiydxuBY4B@thinkstation>
+References: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com> <aw2YvsxiydxuBY4B@thinkstation>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed
- nodes
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 00:55:04 -0500
-Message-Id: <179619090494.1767256.4287449844580326358.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 1540A4000A
+X-Rspamd-Queue-Id: 2E369C0012
 X-Rspam-User:
-X-Stat-Signature: jk4fmzadnnbmpm6tgmx44qsefdhu9xtj
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: tzeib7mpwxyjooxk7w7fxkojc51cmuyw
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796190907-849687
-X-HE-Meta: U2FsdGVkX19A16+scOGWzwSMfAsdFTEm4RtVo+End1fTTNOjPRsdWlIqmQk4De63WQ+vi07ZDRqUnWLdBwYLhZOCPzGiTa2fJXfrlOSrHx14CcZn9OVBeBxQD9/tgbXkqZ4sD5//kzuXL8GYlGNdePpb4kxrZywIjQG1V4uOjdqrh/Xvm3h5sN+qsnCWsz4c82EuzbenW0aUQsQZN9i2m3iRHK6LRM3ayJUPepNKjJ0dBmXbE8JkJEXIHEzSfcC386dlnI0h+O5WBcNKrVQ+qweJrm/ooXOOmT00La4IDiS31s7XSLPu/Zz4aeWgnnUOpgrazjfB6wD6jRdhSW1WFuCUbgHOB2ylJRAnxwi6i+cSBSLP5C8SXzInhJguoszhaT317XGdi+gvgUNEmp/0TSqS5ooU8pF4aBjbWI3xy78EWj8HmbEz8j+YTaUzMaLgqOXmnQlTSaPUg1UbOeEO64zg7CTO2yhIkZz96tHuDAPXl4ifwgcr6XuG0x5IS9G7ZKQjC1o7DEByjinuRlpl5Tsxqb+7j9WdbubrCCsFQXliGJOZ4fNjCMXruOrjp2EALzlT7XLqG/7MfpJigG9nz9pEdGFuFQH3xcebDBxBsC5ZTa8QzwdiVZjN5JpSzFYLb1uxAkeH9Z4Qa/lqWQ2REqVMSHF0e1G8cjwJKclH9/xVzqB16MnRETtg1nb/LXa8DaGUkK8SNlfSe+PvgyScUy1IQB5VJsZnXMLKyVJWjxnLCqJMptABmldFjSaSEHNYRPrd6QW58XCx+C/89hjCM+WJaV1W9PAP12QjIQuvdqh9bqlCI8axIHpC35C9mVF/+X4XbCvP57ZzVaTYfumj79NMGEeGCV9iuLoDezrKnP+QjB7puw8AgGJWFauj8O74FZjonL/WrKIGjdiKavIpGcULlD1RBcAQ6odd4W+qPpd4Ofao7fwhGXwdM2uY/oyNFBWU9gurt2hGJNbjRdV
- W+OQAfQ8
- 70TLmvWSf6l3zdaUV+uYHDeI+nSnfIsKvzPoH7Ty3d4btS1dCfuYv+YzUj2gvOfZi8D4AopJqHnEvE0G0VhHM+OwtnSD4O3zBEkX9HC9aI2vjKU2yXPWmLHG4D75RGEhvJPHxyC9Rho+ggsXrUg5tqcbv6IYZFFzpENGmajow5La4Ojbsd8LK2AEtRKK7mCuIucQC7BZPycUlLzU4UHQJYtSxH+GXqMWELdz/5/4WxqAzAgwF4QKSiPUJVJCePSe4KIBq+hPb8Rkqx0Yjzx6i0LHVyxJXbqNW/EXIG39hGo8i0Rj4eLIitno8mBkoGKWc4fZ8EGkGt8hEwOThEbC8rs1M+BO7TR5dwttaEsL7QDwIKNKUnQiue6V8WAGQTwJydnEwHmLjCRvbMAHqT48RX7d4sNo5AHGFNaNHlu9+DwHY6qXizWfago3W2Gn9FMzfjSsDymBNVKYhH59wJjb15Vm5a3JA64OJJyy2BfrpiiEfzX7Ux8w8DCah6btxlRRCMj8uP5bl31aljAmwblap4mnzOK7K17KUf/0/Ri0zcqNYm/4RXqsPYSohPXV1tORso/Slc5RV7uswjKbwgWjvseM8Gv2IO1NU7ZV+6wb8AugtaWRydnndah2XwqA6TCAhXEXK
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796191727-63851
+X-HE-Meta: U2FsdGVkX18a6fh7rCv6+G2wEvzF1Jp1kKHXX71Mqnlv+yST0xIx3e0KR2FuHXNima+4C12onsgi4EyovmCubKcN1sEAgXWnLVvRVXtMKUBJmm8HxBzn54lKHz+txMYxDyxWAkJWApAaf+LKvkYJjLcfioURPVKSu+Kapu0a82ZPp7H6iPmdCgknUWDLuA+oiwWDI+RpW2c/EUFiohZOgwoS2bRX4A2WiVsiUkxoSL1mkr81QoqbbGk4YpVvKqJcMYiPw5qopMw4wqGgu1Iv4YkfxRGawKrGrntmA89jGm0BPHYlEYcAqIih4mGmfqN4IV4zR1sdp2W/qGGrPsaHP82Vd7gVWf9swIJeeeON2vvldMfcEmXUO/dMuUc2P84VGXUqaeYdNvSl/od+DFXg1ZuLFwjMa1lAcB9YKaLhtjzfGw5fZgypxbcsmbU+65BzrEJ4Qu9gXTP3DlIPJ2xduY4dCuHJ758KNrDFE0GOgatcXy1V4RbxTVHtETV6HNTh/oNOzu19W42o1HjhQCQLzvV2LBDj8jaN5EtbNEC/Q2IXtl3xyfhD1T3LQOB3Mu54S4cMeqAYcaZSy/UQpKn1Z+thpt2e5PYmQ7J1+Ev3l3+1uot3QgtZcQAMihgI6xle/k5SA5uuZqrHOFoGBf23T1woz5tt6cLcaBSQ7JXcXV6l9mdeZyYo5xXE0Wa2P7p+sokXWnaaqwU+klyKHB2bELKlJ/B/6VmPNfe4tWET4+zG7Fr7YvBIdKfBWmXSW17pgODNCAdQQc0bnUnbkm6uEQX2R35gRh7phYEoxqAZojnTFpRvHcEDt57Gztvb7D5K3mDKvSDOs9bsToJ4iOLA6pE+sxLy6DGfpm7gPP7VA0lnb3Pz3PdrY+qgI8hBe8vses2nYkLk4obWN7RIziu8oAqLDh4mYSbekQljj3iiqKgrquwQaCwLbzcQ0dNF1G09arO5Q2uHQH1JMrMNXi6
+ 8MpWj2Kk
+ Gcv80Ywntd2wR/XXLTA3BDPzjUXZ/AxNNlRrX9RKAfGRzK6Duz2xTUfaz/IBXuhccOwW+vRujNNx7I6hZzaN+7B+3Bmflci8wxRTY45z3Wou0OnJCV/3dcqHQjOdQsZuXBesdL0c/DFmBJrgMmgx8VB6sHx2WCvAsw5V0M0JZbxwOEXmVCK93guAMJ0mPAB577GzkhGhNtl7yRXfl0D4DkkMCGVda29/Ykpm6HsiVRAJew50N5lOifeiktkztCVPhGoNWhoaVhpnsaMHpzFkMUnhs5awOntucrE2Z87RlYlFjo9MOZ5NNZR4tO6qlZooZ3OrbPM1O8i6FVY2ULuHhBXYIamvHM3t+njXyIiZEprtW2/YPix11OJ5SQH1HrOJoMNTUVrt+RtSKOVDJnl2JQXLebAZijKd88bnnbr69ZWYi9OKcqr4h9GMR8LDdzXD2/DhjPSIK/Ta5XO0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -172,67 +95,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
-> by zero when racing with memory offlining. I managed to reproduce this
-> in a small VM with excessive set_mempolicy() calls while offlining
-> memory:
-> 
->   Oops: divide error: 0000 [#1] SMP
->   RIP: 0010:bitmap_fold+0x43/0x60
->   Call Trace:
->    ? mpol_relative_nodemask+0x26/0x40
->    ? mpol_set_nodemask+0x43/0x90
->    ? do_set_mempolicy+0x5e/0xe0
->    ? __x64_sys_set_mempolicy+0x6c/0x80
-> 
-> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
-> mpol_relative_nodemask() folds the user's nodemask modulo the weight of
-> the result.
-> 
-> If memory offlining just cleared the task's only allowed node in N_MEMORY,
-> but cpuset did not update mems_allowed yet, the intersection is empty and
-> nodes_fold() divides by zero.
-> 
-> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
-> well.
-> 
-> Let's fix it by failing with -EINVAL early if there is no allowed node
-> with memory, just like ->create() would later fail for an empty nodemask.
-> 
-> The same division by zero was originally reported by syzkaller for
-> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
-> identified this path in mpol_set_nodemask() [3], but only the rebind
-> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
-> to effective_mems, not mems_allowed").
-> 
-> This has low urgency, as it is extremely unlikely to hit in practice.
-> 
-> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
-> Cc: stable@vger.kernel.org
-> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-> Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
-> Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
-> Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: update description and comment; add reproduction details ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Hi Harry,
 
-fwiw also reproduced finally
+On Mon, Nov 30, 2026 at 03:56:39PM +0000, Harry Yoo wrote:
+> The idea of this patch makes sense to me, but would you please at least
+> try to reproduce the problem before claiming it _fixes_ the problem :)
+> ... especially when backporting a patch to -stable.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Fair point. I reproduced it on the official linux-7.3.y stable tree, which
+carries defrag_mode natively and the order-0 promotion (7e8756d7ad22)
+backported, but not this fix.
 
-while looking at the test, I wondered whether we could fix alot of these
-issues by figuring out how do all this work *BEFORE* dropping the node
-bit (N_MEMORY) and having people check something like node_has_memory()
-instead - but this seems like it'd be a pretty big lift.
+Test kernel
+-----------
+Official linux-7.3.y stable (7.3.7), unpatched, booted with mem=32G.
+compaction_capture() there still has no MIGRATE_HIGHATOMIC filter.
 
-I've been learning that node_state[] walks race bigly with hotplug in
-non-obvious ways, and I don't like it.
+Reproducer
+----------
+A deterministic module-assisted reproducer. The trigger is constructed,
+but every step goes through the normal allocator paths:
 
--- 
-~Gregory
+  - Page Alloc Hogger (Juan Yescas, RFC v2) holds UNMOVABLE order-0 pages
+    via debugfs until the UNMOVABLE freelists are empty. It allocates
+    with gfp=0 (no reclaim), so it only takes free pages and cannot OOM
+    the system.
+  - A small driver pinned to CPU0 keeps allocating and holding order-0
+    GFP_KERNEL (UNMOVABLE) pages. With UNMOVABLE empty and defrag_mode=1,
+    each allocation takes the slowpath: reclaim frees movable/reclaimable
+    pages that ALLOC_NOFRAGMENT cannot use, so it enters direct compaction
+    promoted to pageblock_order and arms capture_control with order=0.
+  - A helper module fires a hrtimer pinned to CPU0 in hardirq context.
+    Each callback does alloc_pages(GFP_ATOMIC|__GFP_HIGH, 4) -- order>3
+    bypasses PCP, so it reaches rmqueue_buddy() and creates a HIGHATOMIC
+    reserve -- then split_page() and frees the pages as order-0. When
+    this interrupts the driver inside compaction, the HIGHATOMIC order-0
+    free is captured by the driver's capture_control.
 
+Detection
+---------
+I enabled the mm_page_alloc_extfrag tracepoint with the filter
+"fallback_migratetype == 3" (MIGRATE_HIGHATOMIC). The regular fallback
+arrays never contain MIGRATE_HIGHATOMIC:
+
+  [MIGRATE_UNMOVABLE]   = { MIGRATE_RECLAIMABLE, MIGRATE_MOVABLE   },
+  [MIGRATE_MOVABLE]     = { MIGRATE_RECLAIMABLE, MIGRATE_UNMOVABLE },
+  [MIGRATE_RECLAIMABLE] = { MIGRATE_UNMOVABLE,   MIGRATE_MOVABLE   },
+
+so such an event can only be emitted by compaction_capture(), where the
+tracepoint fires immediately before "capc->page = page". Each event is
+therefore an actual capture of a HIGHATOMIC page, not a regular fallback.
+
+Result
+------
+Without the fix (unpatched stable 7.3.7) the reproducer captures HIGHATOMIC
+pages, all with the identical signature alloc_order=0, alloc_migratetype=0
+(UNMOVABLE), fallback_migratetype=3 (HIGHATOMIC), captured by the driver
+task on CPU0, e.g.:
+
+  ha_driver-6747 [000] mm_page_alloc_extfrag: pfn=0x209710 alloc_order=0
+    fallback_order=0 pageblock_order=9 alloc_migratetype=0
+    fallback_migratetype=3 fragmenting=1
+
+This is exactly the path widened by 7e8756d7ad22: an order-0 non-movable
+request capturing an order-0 HIGHATOMIC page.
+
+A/B on the same tree with the identical reproducer (300s each):
+
+                     HIGHATOMIC   other-type   compact_stall   OOM
+                     captures     captures     delta
+  without the fix    18           -            +282            1
+  with the fix       0            2293         +28             0
+
+The 2293 other-type captures with the fix (2252 RECLAIMABLE + 41 MOVABLE)
+show the capture path stays active, so the zero is the filter working, not
+the path going quiet. No regression: allocations still succeed, no OOM.
+
+Caveats
+-------
+The trigger is constructed with a module, so the hit rate says nothing
+about the natural frequency on a production system.
+
+Thanks,
+Qi Wu
 
