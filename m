@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1983606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03C9F606A329
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:28:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=sXFgYCWa
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=cGKYU12R
 Received: by kanga.kvack.org (Postfix)
-	id 230A36B060B; Tue,  1 Dec 2026 19:28:11 -0500 (EST)
+	id 5D93E6B060D; Tue,  1 Dec 2026 19:28:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1BC7C6B060E; Tue,  1 Dec 2026 19:28:11 -0500 (EST)
+	id 58A6A6B0611; Tue,  1 Dec 2026 19:28:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 034626B0611; Tue,  1 Dec 2026 19:28:10 -0500 (EST)
+	id 479606B0612; Tue,  1 Dec 2026 19:28:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8FB9F6B060B
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E61616B060D
 	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:28:10 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 052001A013B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:10 +0000 (UTC)
-X-FDA: 85497155940.23.63793EB
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id F23AD120156
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:09 +0000 (UTC)
+X-FDA: 85497155898.18.03F9B18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 75F3E140003
+	by imf28.hostedemail.com (Postfix) with ESMTP id 5E567C0005
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:08 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=sXFgYCWa;
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=cGKYU12R;
 	dmarc=pass (policy=none) header.from=efficios.com;
-	spf=pass (imf26.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
+	spf=pass (imf28.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796171288;
-	b=v5/qIs1u1xsoraIYH86EnG2NdN/dughbVtQjIpzSgOA4PeKsy0gRW5R6/pnwgRbsXTAJSb
-	mognL94jjljUGp0HQQdIkXhfXpSe92psndqNOXzmOsapP7ErR61uQ8rOxgwqs0aEsVLl8X
-	7HjxBzxlJuMKZqojMo0NMsMKBUo/KWw=
+	b=rozMI6HcZrq3fuCH5VMxfHuEH9FQBcNXeC/lCDCTvz6Be1CjJyynVbF5/NJlDge96vNbiE
+	QKyxnK76vj9YojQbO2PfMba9s9FSlfakGXuIwAj88YxuvOyNSgwmyXn4GE/P62vsmypYLp
+	0J/f/4As9ywBRRiAXeSMQSrJQkz5KSk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796171288;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sSkFJZ2/tZUylqfuNfwfhE4TQIHz01EwfuOfnUqB2jo=;
-	b=CprWTrcKIiA0b2x2TjPnM8QKH/2wVuzjtV8vEgl4kUlal9hmE2Bk2kDt0iMct6OF4t+nmv
-	Sp92S+D/HMJjzyrJzvwLj6DNaDdgSDAPqtNASu2Vr6I2w9dXKtztNB/PN1S0NbA57m0Dyi
-	5I7MiAkmXM4L+mv7h36sGgg8pcJ+3M0=
+	bh=TJtAhvjI307Ik0ovnbXU0pAOM3PystaZujYkgxk9l+Y=;
+	b=KpUg37PxrYPiYnvq1VAgZSLrrmuEazzPz5h6dMn90thIh9VHIQrEGL5YuJxfb1aal3LySc
+	2m/GvY1Kio68myrRW3ePzBbNtreN4Wps2mJ/VPa9DhGna3cqmIq1jlpVwkRT3fYA/xpj+Q
+	gbSI942DGFshyUj+/HjEsYgoNLrtOxw=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=sXFgYCWa;
+	imf28.hostedemail.com;
+	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=cGKYU12R;
 	dmarc=pass (policy=none) header.from=efficios.com;
-	spf=pass (imf26.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
+	spf=pass (imf28.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796171287;
-	bh=sSkFJZ2/tZUylqfuNfwfhE4TQIHz01EwfuOfnUqB2jo=;
+	bh=TJtAhvjI307Ik0ovnbXU0pAOM3PystaZujYkgxk9l+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=sXFgYCWabJzHcwBhoy2FJMM61tDIoz9DibVC91Yu9YNmRUgWRVsfefBRRyrgYFhP3
-	 8bHvxnp9uKNKMI58IwJjQRxWrjPXRxTitLamg+PUoEwD1+C4EKKqvmi6pnSGa/u1Hi
-	 JCTFVgBxHCMQATjxu9fX6MNj/3D77LxSyByyRHbaQFVPTKTQg+jrEjBIXFO+ZLXbza
-	 ai2Fk6D87cjV9Xph18HCpy5o1dbqRD3gpRT/IX2oLV40k79eowA5PUydhPz0yP5evd
-	 j9sFK6Qsy3k2986am4p/Kf1AZHIe4pf9oLbQsa22jG+tx1WgnUIsZOWWKjsLIYZg5G
-	 TLqqN45G7PjQA==
+	b=cGKYU12Rh1r6jLq1rtd0bDRkXRFIIcIjHmfTotKxVrbLW9rosG9C+dH+2YzV2iign
+	 3DjVdRoCGifbtHzk9CoRiq0sLKr38nz0YurFBZBVkQPa+Z88vx1ff5YvQjsxwXEs2d
+	 UYwHtdTl1k6vtwEC5S+MM4LzsAw+fuyvDGxmV4S/PeSdHIvaeH7ommC8cFsKbSXLw6
+	 xUiK6laSd6o/i2x5KQvbxHCMDMTjBzyQv+wbdwUGXshD7NsQbXVVi1QuX7o/CQk4E3
+	 /cc1Mk9d42Hnu8JOTWFqpJfPPwv9Xwb4IwABtXiKZp2yer//5feI3IiLCku2vs+9Rk
+	 3QGzCA/AmJNxA==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWW18L0zYym;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWW3r1bzYyn;
 	Tue, 01 Dec 2026 19:28:07 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: tglx@kernel.org,
@@ -87,27 +87,27 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	kmehltretter@gmail.com
-Subject: [PATCH v2 05/13] selftests/rseq: Test the concurrency ID after a failed execve
-Date: Tue,  1 Dec 2026 19:27:53 -0500
-Message-ID: <3b7636559d5a0bd76d360bc635a7d9c6af8c084a.1796169827.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v2 06/13] selftests/rseq: Test the concurrency IDs across ownership mode switches
+Date: Tue,  1 Dec 2026 19:27:54 -0500
+Message-ID: <78fe7589108626d422ef63f519997a3c6b06facb.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: dpn3xiiwyminpcxa9m67u6ckcy7fxgkf
-X-Rspamd-Queue-Id: 75F3E140003
 X-Rspam-User:
-X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 5E567C0005
+X-Stat-Signature: 8sqwthckukicbxe8dgd38nqnwky96k9z
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796171288-667989
-X-HE-Meta: U2FsdGVkX1/FTY36pQpsid0cln/o8OtwczyKPWz19JhPgGAjKG7EKLliYzfB8Vv9GEsDEHJiFneceIPXSbXGRMpMI5EHyIHX8Bk32hwYjGurtyX6QnEo9uoc1CXHzH4gmppmlETQJcTFkx0VZsE07sTmZg7Lxqj8U/6pjFFgT1drFIxQVj8SgtixCD4CoZrxiGJut0SOzgTHABk8aM49Lwe+guspy/irJ2vG6U41ZVb5/EUtDQLsiqF2sQcLv5vPPVdI31s96F6Pe5BZD15/e3F3YGH7Z55mrhSbVkLjXSsDGcmX0u+s+1xvaEsDyd+YixHhIYIqetMSnMl0AmP1i6SNbLTLIE7+JlQHgiVlPBdVsfmjR8fxeE7gYBcUtmatv627XbynbimWkS1kGO92ODWMApRvNiqzViqhw9vzEOyse9A+a/CeuGD9iGgxsqsPxwM1fB0Va+f72+vA24IqMV/5uuuGcaeX59GuInMEbPbSU4rOXj9tG5u4rOsoY8mmPmGAMKl14XYE8sFwXfFwewJYUk030dyuZh8xyCnFGyU/FQL8eGFwXmd00xqBO+nfrJktJ0zk89GV5Gc82yWxExnF98tTaW0sg5r5ixhESCdgCA0gp7APDOUOEXYXglws11ePpv7fnjaURYtSohYn1j6Hy3NCKasV/ZqVNUdTi+x/dLp3xz7NB3VHSEtn9xa1sYlPS2zNkj0eocuueYmfGwnGGGcH8ucsTSeBl5iJ4XF4O0uzN9ltQbEDXckBwwvcbouOcSceaYa3WajEOMUinOJ/6tGec4uLQ7JNaMOFypKQHradz8gIwUxbispTfSlITdOsxMg3kdrB1DS+6DyqVARngRlF7RZhz/RvBxfkapJtynnVxTZHWk0wngmLbV5LWtfcLK0nnBO54V7qf8KGRFxsv9ePQvun68lMVMRRPA4tRjkNfZVDzYzezDTafp0dIP2ujj0JW5TUl6Pa0c1
- 74MRETwz
- Yj1vwTf8+ZzbFzLnDAkmSh/5SoDwW54O/y4xsqSDoK5mH+RsbiEk5dvHAfe3CVNiQ7Q7I7LLvlxRHjkYeFA5Sba0kQ+X0QBxmOOfwkgApaHDJwAqizY4QdAhbjAbadqnVL8AsX/GLd1rlkUqneOruxZmD6A7tp/pPwO2KaB0NvdWZUlmKk5VBXuUOjyE1KTPiRVOHpJeUw3aA8ZgDa8Kpq0d15dkw02KTbU5oMRtVEMnKBzujNwws7xgOTOS0qkDRGK/JjPCxUxIJaaKuYsrLMoz/dLxi+xwa2IA866daBwXggbqsBHJR/MlmhwyzZEix4tHX54ym3605gOrA/+Z7qjDFhi5bqFn3+i+RLdyUn/w3ZaY8keYRxegKm3397w9Vs4XKBglxVXhXu5pXXrRhZ/CO3/btfUbTMyT3UGOh9IHJZbFUKJ5eETHd19qY5fa0G+kSVNq7Joyk1KpNKJr1aHYdp7rJyQzU/3pX345vvh+zTWJCTjd9dqQ1LThRtqXooAhI
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796171288-349063
+X-HE-Meta: U2FsdGVkX1+xIJveoWhXmCO2H5tQP54mTOSjSsACpr4DfNlbV6inE8IkLQILMxVxQAzBEmI0i3ESFIgHL0Kimx7+eXYe8gd58+wiCsA3Gm0zSCtMWuuF0wO8lZnkbOfyurbyxBldLOOCKSRj81Q7Rm+Ej3E4+nZ64jMABk9Sy+dvQlvuh4Yd9qCwA1kBvMXXF8cTZiGKOeQEvM7t8oP4ZHbjOWVLIIoncbNzGp1Y0rNxOUE+QUdaHMpNpJ9BNUqMHhrn+KzHNTWtdvryjK/dLEhSnG8+1/ZGGyGzdlE2mLXPId8JfVL9/n7JUBtNFIwaiSi9LvQhv8vnNNwmDTkDaz9DmxgwLek3ty0AP6nLmks2yGKlNUWUV9xRt1F8voPT/qhj0w71raXsJDKeCGLDwth5BHB5OLmNsa0hGoZsAfjlcy7WfZSq/aIBD+YIOqfGPcesW2HweM6Sz3ZgjrEwXK/yGppBRhePm7ZETH+a4OVOJ7yeXl4hAthvXIUwH0LSIiW5WUwaX1JEBhwiYCVl4+puIsRUVH1XCQRm8SUeDRmn8sj752JydisCJz2QAZPVtj/1VmUetcXaYHd5r4HsUAQrq7eLu9HSlSghxYk3fads7XAczGU/r7r14W72uNVcMdsOfWzyt0V2JplqzOQh4CqXRqIAAzo4j7Ss6bBlrOjbz8z03la476e3Vo2y5bLVoYP/AeE6Pfg8XXzI4E5PPjx8TJieLTHxbselW01wz8GIUwCSwDpP9OWbQWOFZSDP8VSJqQAVLSDP7uVRZL77sxlYWSdZHZnKNv9W4w5OSARLJ2Hn+HX7Wh5F1FtoPA3TA8myxMSa9AKe60aqdMLpbZI3L0VokL2vkUT9nlxyaD0twHAcGLvsFc+JJtflTLIzUyQMX0LM58HdKb/DVs6G0X6dWo2khFOpqL0ImfDPmWszhxw4bcMS3/aGBPrqJehpug9FQVut67N0WumHksa
+ /MpKBIhM
+ aHpyhhHjfz0EGZ9yRK7WM9lDCq5E0wTS7cD2u94s1rS7edzPBBenW5YGqt6HtqEE6hU433ZxaflQ/mpymOQekPT78n9RTJYdJ72yoa5CXA0enEuw87inBotqpEMeGZ7swqOykzD0gNF4VsURcuNYKE7TeDAl+A2gx1c2tZWWb9p9iQhFHdkbgpHlzjzqORN7Loe6sK/ua9O88MLoaVMvtE1lu8oxgrmXBvwGBMIX3BOes/9Fn7/pqN3RvQVyLxUXqJn5RUXCj6oEWHQm+++jXkWhyARaaul8jEMJCo6+WXBsG1vgNhHavSWsxXH1hQi74ZgWDScGXi3hRQTpeoEt4SPoEC107glqCj6SCvI8+PDX0i7wlzSELmIiRVqumEp1MiTNy6MWUbPoS+iCKU7EISo6xaKk8uzbUEZ98D8HI7gUYEOgb1CrX6zNHsf22i2xd2TxsEoeDqs2lgBooNT+BQ3LfG4PK2WZWmpZo5i7XhTmh2wHCysk+kFQs4600jOrshVhFuoP9SXdEE+s50Hmm0X4iw0yiyUrODVy4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,95 +116,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A failed execve() returns to user space in the same mm. The mm_cid that
-the task reads there must be a valid ID. No test checks this.
+Either the tasks or the CPUs own the concurrency IDs (CIDs) of an mm.
+This is its ownership mode. The kernel switches to per CPU mode when
+the mm has more users than CIDs. It switches back to per task mode when
+the user count drops below a lower threshold. An affinity change that
+widens the allowed CPUs of the mm raises that threshold.
 
-In per CPU mode, the CPUs own the CIDs of the mm, not the tasks. A task
-that joins the CID management of the mm then gets no CID. It takes the
-CID of its CPU when it is scheduled in. On tip sched/urgent, a failed
-execve() makes the task leave the CID management of its mm and join it
-again. The task then returns to user space before it is scheduled in
-again, and reads an mm_cid of 0x80000000.
+No test switches the mode back and forth while threads use their CIDs.
 
-Add mm_cid_execve_test. Its main thread calls execve() on a file that no
-binfmt handler recognises, while four other threads run. The call fails
-with ENOEXEC before de_thread() kills the other threads. The main thread
-reads its mm_cid after each call. The value must stay below the number
-of possible CPUs, the only bound. The kernel also aims at a value below
-the number of allowed CPUs. That is a target: the test prints a note
-when it misses it, and does not fail.
+Add mm_cid_transition_test. Its worker threads count in an array
+indexed by their mm_cid, with no lock. Two workers that run with the
+same mm_cid at the same time can lose counts. One worker also fails
+execve() in a loop, and another calls vfork() in a loop. The test has
+three cases:
+- Case 1 creates and ends 1 to 16 workers per round, on at most four
+  CPUs. 16 workers exceed the CIDs on any machine.
+- Case 2 does the same on all CPUs.
+- Case 3 starts three workers on two CPUs, with no execve() worker. The
+  main thread then widens its own affinity to all CPUs. This can switch
+  the mm back to per task mode while the workers count.
 
-Per CPU mode needs more threads than the mm has CIDs. The allowed CPUs
-of an mm only grow. So the test narrows its affinity to two CPUs before
-it forks the process under test. Five threads are then enough on any
-machine.
+A case fails when counts are lost, or when an mm_cid is not below the
+number of possible CPUs.
 
-On tip sched/urgent, the test fails on guests with 2 to 64 CPUs:
+On tip sched/urgent, a thread reads an mm_cid of 0x80000000. Case 1
+fails on guests with 2 to 64 CPUs:
 
-  mm_cid 2147483648 (0x80000000) after a failed execve, round 0 of 100
-  not ok 1 mm_cid after a failed execve
+  thread count changes: mm_cid 2147483648 (0x80000000), 8 possible CPUs
+  not ok 1 thread count changes on at most 4 CPUs
 
-It passes after "sched/mmcid: Move the execve() hooks into exec_mmap()".
+Case 2 fails on the same guests, except those with 18 CPUs or more
+(here 48 and 64).
+There, the mm has at least as many CIDs as users, and stays in per task
+mode.
+
+Both pass after "sched/mmcid: Move the execve() hooks into
+exec_mmap()". Case 3 passes on tip sched/urgent, and with each of
+patches 1 to 4 added in turn.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
  tools/testing/selftests/rseq/.gitignore       |   1 +
- tools/testing/selftests/rseq/Makefile         |   3 +-
- .../selftests/rseq/mm_cid_execve_test.c       | 319 ++++++++++++++++++
- 3 files changed, 322 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/rseq/mm_cid_execve_test.c
+ tools/testing/selftests/rseq/Makefile         |   2 +-
+ .../selftests/rseq/mm_cid_transition_test.c   | 388 ++++++++++++++++++
+ 3 files changed, 390 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/rseq/mm_cid_transition_test.c
 
 diff --git a/tools/testing/selftests/rseq/.gitignore b/tools/testing/selftests/rseq/.gitignore
-index 9b6eb6c3922f..1d94aaf15f4e 100644
+index 1d94aaf15f4e..e8afb37121d7 100644
 --- a/tools/testing/selftests/rseq/.gitignore
 +++ b/tools/testing/selftests/rseq/.gitignore
-@@ -9,6 +9,7 @@ param_test_compare_twice
- param_test_mm_cid
+@@ -10,6 +10,7 @@ param_test_mm_cid
  param_test_mm_cid_benchmark
  param_test_mm_cid_compare_twice
-+mm_cid_execve_test
+ mm_cid_execve_test
++mm_cid_transition_test
  syscall_errors_test
  slice_test
  legacy_check
 diff --git a/tools/testing/selftests/rseq/Makefile b/tools/testing/selftests/rseq/Makefile
-index aba6317f6cb8..ee40f80c079c 100644
+index ee40f80c079c..ac32d6af3b99 100644
 --- a/tools/testing/selftests/rseq/Makefile
 +++ b/tools/testing/selftests/rseq/Makefile
-@@ -19,7 +19,8 @@ LDLIBS += -lpthread -ldl
- OVERRIDE_TARGETS = 1
+@@ -20,7 +20,7 @@ OVERRIDE_TARGETS = 1
  
  TEST_GEN_PROGS = basic_test basic_percpu_ops_test basic_percpu_ops_mm_cid_test \
--		 param_test_benchmark param_test_mm_cid_benchmark
-+		 param_test_benchmark param_test_mm_cid_benchmark \
-+		 mm_cid_execve_test
+ 		 param_test_benchmark param_test_mm_cid_benchmark \
+-		 mm_cid_execve_test
++		 mm_cid_execve_test mm_cid_transition_test
  
  TEST_GEN_PROGS_EXTENDED = librseq.so \
  	param_test \
-diff --git a/tools/testing/selftests/rseq/mm_cid_execve_test.c b/tools/testing/selftests/rseq/mm_cid_execve_test.c
+diff --git a/tools/testing/selftests/rseq/mm_cid_transition_test.c b/tools/testing/selftests/rseq/mm_cid_transition_test.c
 new file mode 100644
-index 000000000000..1a27494297bc
+index 000000000000..eef1a0922ca4
 --- /dev/null
-+++ b/tools/testing/selftests/rseq/mm_cid_execve_test.c
-@@ -0,0 +1,319 @@
++++ b/tools/testing/selftests/rseq/mm_cid_transition_test.c
+@@ -0,0 +1,388 @@
 +// SPDX-License-Identifier: LGPL-2.1
 +/*
-+ * Check the concurrency ID that a thread reads after a failed execve(2).
++ * Check the concurrency IDs while the kernel switches their ownership
++ * mode.
 + *
-+ * A failed execve(2) returns to user space in the same mm. The other
-+ * threads still use CIDs of that mm. The mm_cid that the task reads must
-+ * be a valid ID: below the number of possible CPUs. The kernel also aims
-+ * at an ID below the number of allowed CPUs. That is a target: the test
-+ * prints a note when it is missed.
++ * The tasks own the IDs of an mm while there are few threads. The CPUs
++ * own them once there are more threads than IDs. The kernel switches mode
++ * when the thread count crosses a threshold. An affinity change that
++ * widens the allowed CPUs can also switch it back to per task mode.
 + *
-+ * Before "sched/mmcid: Move the execve() hooks into exec_mmap()", the task
-+ * left the CID management of the mm in execve(2) and joined it again on
-+ * failure. In per CPU mode, it then returned to user space with no CID, and
-+ * read 0x80000000.
++ * The main thread starts worker threads. It stops them after a while and
++ * waits for them to exit. Each worker does this:
++ * - It counts in an array indexed by its mm_cid, in an rseq critical
++ *   section with no lock. Two workers that run with the same mm_cid at
++ *   the same time can lose counts.
++ * - Except in case 3, worker 0 also fails execve(2) in a loop. Before
++ *   "sched/mmcid: Move the execve() hooks into exec_mmap()", each failure
++ *   left the CID management of the mm and joined it again.
++ * - Worker 1 also calls vfork(2) in a loop. The child is a user of the
++ *   CIDs of the mm until it exits.
 + *
-+ * Per CPU mode needs more threads than the mm has CIDs. The number of CIDs
-+ * follows the union of the allowed CPUs of the threads, which only grows.
-+ * The affinity is therefore narrowed before the fork(2) that creates the
-+ * process under test. A few threads are then enough on any machine.
++ * Cases 1 and 2 run rounds of 1 to 16 workers, on at most four CPUs and on
++ * all CPUs. Case 3 starts three workers on two CPUs. The main thread then
++ * widens its own affinity while the workers count.
++ *
++ * The test fails when counts are lost, or when an mm_cid is not below the
++ * number of possible CPUs. A kernel that loops in mm_get_cid() shows as a
++ * timeout.
 + */
 +
 +#define _GNU_SOURCE
@@ -213,6 +229,7 @@ index 000000000000..1a27494297bc
 +#include <pthread.h>
 +#include <sched.h>
 +#include <stdbool.h>
++#include <stdint.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
@@ -223,38 +240,63 @@ index 000000000000..1a27494297bc
 +#include "rseq.h"
 +#include "kselftest.h"
 +
-+#define NARROW_CPUS	2
-+#define THREADS		4
-+#define ROUNDS		100
++#define MAX_CIDS	CPU_SETSIZE
++#define MAX_WORKERS	16
++#define ROUNDS		200
++#define WIDEN_RUNS	100
++#define ROUND_US	500
++#define MAX_TRIES	1000000
 +
-+/* Exit status of the process under test. */
 +#define CHILD_PASS	0
 +#define CHILD_FAIL	1
-+#define CHILD_SKIP	2
-+#define CHILD_ERROR	3
++#define CHILD_ERROR	2
 +
++struct worker {
++	pthread_t	thread;
++	intptr_t	counted;
++	unsigned int	bad_cid;
++	bool		execs;
++	bool		vforks;
++};
++
++static intptr_t counts[MAX_CIDS];
++static struct worker workers[MAX_WORKERS];
 +static int stop;
 +static int nr_possible;
++static cpu_set_t all_cpus;
++static char exec_path[PATH_MAX];
 +
 +/*
-+ * Stay alive as a user of the CIDs of the mm until stop is set. A thread
-+ * needs no rseq area for that.
++ * Add one to the count of the current mm_cid. Record an mm_cid not below
++ * the possible CPUs in @w instead.
 + */
-+static void *waiter(void *arg)
++static void count_one(struct worker *w)
 +{
-+	while (!RSEQ_READ_ONCE(stop))
-+		(void)sched_yield();
-+	return NULL;
++	for (;;) {
++		unsigned int cid = rseq_current_mm_cid();
++
++		if (cid >= (unsigned int)nr_possible || cid >= MAX_CIDS) {
++			w->bad_cid = cid;
++			return;
++		}
++		if (!rseq_addv(RSEQ_MO_RELAXED, RSEQ_PERCPU_MM_CID, &counts[cid], 1, cid)) {
++			w->counted++;
++			return;
++		}
++	}
 +}
 +
-+/* Join @t. Return 0, or the error number after reporting it. */
-+static int join_thread(pthread_t t)
++static int join_failed;
++
++/* Join @t. Report an error and set join_failed if that fails. */
++static void join_thread(pthread_t t)
 +{
 +	int err = pthread_join(t, NULL);
 +
-+	if (err)
++	if (err) {
 +		fprintf(stderr, "pthread_join: %s\n", strerror(err));
-+	return err;
++		RSEQ_WRITE_ONCE(join_failed, 1);
++	}
 +}
 +
 +/* Remove @path. Return 0, or -1 after reporting the error. */
@@ -267,142 +309,169 @@ index 000000000000..1a27494297bc
 +	return 0;
 +}
 +
-+/*
-+ * Return the directory of the test's executable, stored in @buf. Return "."
-+ * if it cannot be read.
-+ */
-+static const char *test_dir(char *buf, size_t len)
++static void *worker_fn(void *arg)
 +{
-+	ssize_t n = readlink("/proc/self/exe", buf, len - 1);
-+	char *slash;
++	struct worker *w = arg;
++	char *const av[] = { exec_path, NULL };
++	int i;
 +
-+	if (n <= 0)
-+		return ".";
-+	buf[n] = '\0';
-+	slash = strrchr(buf, '/');
-+	if (!slash)
-+		return ".";
-+	*slash = '\0';
-+	return slash == buf ? "/" : buf;
-+}
-+
-+/*
-+ * Create a file that no binfmt handler recognises, and leave its path in
-+ * @path. execve(2) on it fails with ENOEXEC in bprm_execve(), before
-+ * begin_new_exec() kills the other threads. A path that does not exist
-+ * would fail before bprm_execve(). Before "sched/mmcid: Move the execve()
-+ * hooks into exec_mmap()", bprm_execve() called the CID hooks.
-+ *
-+ * The directory must allow execution, so try the directory of the test
-+ * first, then /tmp. Run execve(2) once to check for ENOEXEC. Return 0 on
-+ * success, or -1.
-+ */
-+static int make_unknown_format_file(char *path, size_t len)
-+{
-+	char self[PATH_MAX];
-+	const char *const dirs[] = { test_dir(self, sizeof(self)), "/tmp" };
-+	static const char junk[] = "not a binary of any known format\n";
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dirs); i++) {
-+		char *const av[] = { path, NULL };
-+		bool written;
-+		int fd;
-+
-+		snprintf(path, len, "%s/mm_cid_execve_test.XXXXXX", dirs[i]);
-+		fd = mkstemp(path);
-+		if (fd < 0)
-+			continue;
-+		written = write(fd, junk, sizeof(junk) - 1) == (ssize_t)sizeof(junk) - 1 &&
-+			  !fchmod(fd, 0755);
-+		/* An open file would make execve(2) fail with ETXTBSY. */
-+		if (close(fd) || !written) {
-+			remove_file(path);
-+			continue;
++	if (rseq_register_current_thread())
++		abort();
++	while (!RSEQ_READ_ONCE(stop) && w->bad_cid == UINT_MAX) {
++		for (i = 0; i < 100; i++)
++			count_one(w);
++		if (w->execs && execve(exec_path, av, NULL) == -1 && errno != ENOEXEC) {
++			fprintf(stderr, "execve: %s, expected ENOEXEC\n", strerror(errno));
++			abort();
 +		}
-+		if (execve(path, av, NULL) == -1 && errno == ENOEXEC)
-+			return 0;
-+		remove_file(path);
++		if (w->vforks) {
++			pid_t pid = vfork();
++
++			if (!pid)
++				_exit(0);
++			if (pid < 0 || waitpid(pid, NULL, 0) != pid) {
++				fprintf(stderr, "vfork: %s\n", strerror(errno));
++				abort();
++			}
++		}
 +	}
-+	return -1;
++	rseq_unregister_current_thread();
++	return NULL;
 +}
 +
 +/*
-+ * The process under test. Start THREADS threads on a narrow set of CPUs.
-+ * Then fail execve(2) in a loop and read the mm_cid after each call.
-+ * Return a CHILD_* status.
++ * Run @nr workers for a while. Unless @widen_us is negative, widen the
++ * affinity of this thread to all CPUs @widen_us after the start. Return 0,
++ * or -1 on an error.
 + */
-+static int run_child(void)
++static int run_round(int nr, int widen_us)
 +{
-+	pthread_t thread[THREADS];
-+	char path[PATH_MAX];
-+	unsigned int nr_allowed, worst = 0;
-+	cpu_set_t mask;
-+	int i, err = 0, started = 0, ret = CHILD_PASS;
++	int i, started = 0, widened = 1;
 +
-+	/* The kernel aims at IDs below the allowed CPUs: a target. */
-+	if (sched_getaffinity(0, sizeof(mask), &mask)) {
-+		fprintf(stderr, "sched_getaffinity: %s\n", strerror(errno));
-+		return CHILD_ERROR;
-+	}
-+	nr_allowed = CPU_COUNT(&mask);
++	RSEQ_WRITE_ONCE(stop, 0);
++	for (i = 0; i < nr; i++) {
++		int err, tries = 0;
 +
-+	if (make_unknown_format_file(path, sizeof(path))) {
-+		fprintf(stderr, "no directory to run an unknown format file from: %s\n",
-+			strerror(errno));
-+		return CHILD_SKIP;
-+	}
-+
-+	for (i = 0; i < THREADS; i++) {
-+		err = pthread_create(&thread[i], NULL, waiter, NULL);
++		workers[i].execs = i == 0 && exec_path[0];
++		workers[i].vforks = i == 1;
++		/* clone(CLONE_FS) fails with EAGAIN while a thread is in execve. */
++		do {
++			err = pthread_create(&workers[i].thread, NULL, worker_fn, &workers[i]);
++			if (err == EAGAIN)
++				sched_yield();
++		} while (err == EAGAIN && ++tries < MAX_TRIES);
 +		if (err)
 +			break;
 +		started++;
 +	}
-+	if (started < THREADS) {
-+		fprintf(stderr, "pthread_create: %s\n", strerror(err));
-+		ret = CHILD_ERROR;
-+		goto out;
-+	}
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		char *const av[] = { path, NULL };
-+		unsigned int cid;
-+
-+		if (!execve(path, av, NULL)) {
-+			fprintf(stderr, "execve(%s) succeeded, expected ENOEXEC\n", path);
-+			ret = CHILD_ERROR;
-+			goto out;
-+		}
-+		if (errno != ENOEXEC) {
-+			fprintf(stderr, "execve(%s): %s, expected ENOEXEC\n",
-+				path, strerror(errno));
-+			ret = CHILD_ERROR;
-+			goto out;
-+		}
-+		cid = rseq_current_mm_cid();
-+		if (cid > worst)
-+			worst = cid;
-+		/* The number of possible CPUs is the only bound. */
-+		if (cid >= (unsigned int)nr_possible) {
-+			fprintf(stderr, "mm_cid %u (0x%x) after a failed execve, round %d of %d\n",
-+				cid, cid, i, ROUNDS);
-+			ret = CHILD_FAIL;
-+			goto out;
++	if (widen_us >= 0) {
++		usleep(widen_us);
++		/* The union of allowed CPUs of the mm grows. */
++		if (sched_setaffinity(0, sizeof(all_cpus), &all_cpus)) {
++			fprintf(stderr, "sched_setaffinity: %s\n", strerror(errno));
++			widened = 0;
 +		}
 +	}
-+	fprintf(stderr, "%d threads, %d failed execve, largest mm_cid %u, %d possible CPUs%s\n",
-+		started + 1, ROUNDS, worst, nr_possible,
-+		worst >= nr_allowed ? ", reaches the number of allowed CPUs" : "");
-+out:
++	usleep(ROUND_US);
 +	RSEQ_WRITE_ONCE(stop, 1);
-+	for (i = 0; i < started; i++) {
-+		if (join_thread(thread[i]) && ret == CHILD_PASS)
-+			ret = CHILD_ERROR;
++	for (i = 0; i < started; i++)
++		join_thread(workers[i].thread);
++	return started == nr && widened && !RSEQ_READ_ONCE(join_failed) ? 0 : -1;
++}
++
++/*
++ * Compare the sum of the array with the counts of the workers, and report
++ * any mm_cid not below the possible CPUs. Return a CHILD_* status.
++ */
++static int check_counts(const char *what)
++{
++	intptr_t counted = 0, total = 0;
++	int i, ret = CHILD_PASS;
++
++	for (i = 0; i < MAX_WORKERS; i++) {
++		counted += workers[i].counted;
++		if (workers[i].bad_cid != UINT_MAX) {
++			fprintf(stderr, "%s: mm_cid %u (0x%x), %d possible CPUs\n",
++				what, workers[i].bad_cid, workers[i].bad_cid, nr_possible);
++			ret = CHILD_FAIL;
++		}
 +	}
-+	if (remove_file(path) && ret == CHILD_PASS)
++	for (i = 0; i < MAX_CIDS; i++)
++		total += counts[i];
++	if (total != counted) {
++		fprintf(stderr, "%s: %ld counts lost out of %ld: two threads ran with one mm_cid\n",
++			what, (long)(counted - total), (long)counted);
++		ret = CHILD_FAIL;
++	}
++	return ret;
++}
++
++static void init_workers(void)
++{
++	int i;
++
++	for (i = 0; i < MAX_WORKERS; i++)
++		workers[i].bad_cid = UINT_MAX;
++}
++
++/*
++ * Create a file in @dir that no binfmt handler recognises, and leave its
++ * path in exec_path. execve(2) on it fails with ENOEXEC in bprm_execve(),
++ * before the other threads are killed. Return 0, or -1.
++ */
++static int make_unknown_format_file(const char *dir)
++{
++	static const char junk[] = "not a binary of any known format\n";
++	char *const av[] = { exec_path, NULL };
++	bool written;
++	int fd;
++
++	snprintf(exec_path, sizeof(exec_path), "%s/mm_cid_transition_test.XXXXXX", dir);
++	fd = mkstemp(exec_path);
++	if (fd < 0)
++		goto fail;
++	written = write(fd, junk, sizeof(junk) - 1) == (ssize_t)sizeof(junk) - 1 &&
++		  !fchmod(fd, 0755);
++	if (close(fd) || !written)
++		goto unlink;
++	if (execve(exec_path, av, NULL) == -1 && errno == ENOEXEC)
++		return 0;
++unlink:
++	remove_file(exec_path);
++fail:
++	exec_path[0] = '\0';
++	return -1;
++}
++
++/* Rounds of 1 to MAX_WORKERS threads: the count crosses both thresholds. */
++static int run_child_rounds(int unused)
++{
++	int round, ret;
++
++	init_workers();
++	/* Without the file the rounds run with no execve. */
++	if (make_unknown_format_file("/tmp") && make_unknown_format_file("."))
++		fprintf(stderr, "no unknown format file: the rounds run without execve\n");
++	for (round = 0; round < ROUNDS; round++) {
++		if (run_round(1 + (round * 7) % MAX_WORKERS, -1)) {
++			ret = CHILD_ERROR;
++			goto out;
++		}
++	}
++	ret = check_counts("thread count changes");
++out:
++	if (exec_path[0] && remove_file(exec_path) && ret == CHILD_PASS)
 +		ret = CHILD_ERROR;
 +	return ret;
++}
++
++/* Run one round that widens the allowed CPUs @delay_us after its start. */
++static int run_child_widen(int delay_us)
++{
++	init_workers();
++	if (run_round(3, delay_us))
++		return CHILD_ERROR;
++	return check_counts("affinity change");
 +}
 +
 +static int read_nr_possible(void)
@@ -447,62 +516,69 @@ index 000000000000..1a27494297bc
 +	return taken;
 +}
 +
-+int main(void)
++/*
++ * Run @fn(@arg) in a new process and return its exit status. The affinity
++ * is @narrow when its mm is created. The union of allowed CPUs of an mm
++ * starts there and only grows.
++ */
++static int run_under_test(int (*fn)(int), int arg, const cpu_set_t *narrow)
 +{
-+	cpu_set_t allowed, narrow;
 +	int status = 0;
 +	pid_t child;
 +
-+	ksft_print_header();
-+	ksft_set_plan(1);
-+
-+	if (!rseq_available())
-+		ksft_exit_skip("rseq is unavailable\n");
-+	/* glibc before 2.35 registers no rseq area. */
-+	if (rseq_register_current_thread())
-+		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
-+	if (!rseq_mm_cid_available())
-+		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
-+	if (sched_getaffinity(0, sizeof(allowed), &allowed))
-+		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
-+	nr_possible = read_nr_possible();
-+	if (nr_possible <= 0)
-+		ksft_exit_skip("cannot read the possible CPUs\n");
-+	if (!narrow_cpus(&narrow, &allowed, NARROW_CPUS))
-+		ksft_exit_skip("no CPU to run on\n");
-+
-+	/*
-+	 * Narrow before the fork(2). The mm of the child starts with these
-+	 * allowed CPUs, and a later narrowing does not shrink them.
-+	 */
-+	if (sched_setaffinity(0, sizeof(narrow), &narrow))
++	if (sched_setaffinity(0, sizeof(*narrow), narrow))
 +		ksft_exit_skip("sched_setaffinity: %s\n", strerror(errno));
 +	child = fork();
 +	if (!child)
-+		_exit(run_child());
++		_exit(fn(arg));
 +	if (child < 0)
 +		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
-+	if (sched_setaffinity(0, sizeof(allowed), &allowed))
++	if (sched_setaffinity(0, sizeof(all_cpus), &all_cpus))
 +		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
 +	if (waitpid(child, &status, 0) != child)
 +		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
 +	if (!WIFEXITED(status))
 +		ksft_exit_fail_msg("the process under test was killed by signal %d\n",
 +				   WTERMSIG(status));
-+
-+	switch (WEXITSTATUS(status)) {
-+	case CHILD_PASS:
-+		ksft_test_result_pass("mm_cid after a failed execve\n");
-+		break;
-+	case CHILD_SKIP:
-+		ksft_test_result_skip("mm_cid after a failed execve\n");
-+		break;
-+	case CHILD_FAIL:
-+		ksft_test_result_fail("mm_cid after a failed execve\n");
-+		break;
-+	default:
++	if (WEXITSTATUS(status) > CHILD_FAIL)
 +		ksft_exit_fail_msg("the process under test failed to run\n");
++	return WEXITSTATUS(status);
++}
++
++int main(void)
++{
++	cpu_set_t narrow;
++	int status, i;
++
++	ksft_print_header();
++	ksft_set_plan(3);
++
++	if (!rseq_available())
++		ksft_exit_skip("rseq is unavailable\n");
++	if (rseq_register_current_thread())
++		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
++	if (!rseq_mm_cid_available())
++		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
++	if (sched_getaffinity(0, sizeof(all_cpus), &all_cpus))
++		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
++	nr_possible = read_nr_possible();
++	if (nr_possible <= 0)
++		ksft_exit_skip("cannot read the possible CPUs\n");
++
++	narrow_cpus(&narrow, &all_cpus, 4);
++	status = run_under_test(run_child_rounds, 0, &narrow);
++	ksft_test_result(status == CHILD_PASS, "thread count changes on at most 4 CPUs\n");
++
++	status = run_under_test(run_child_rounds, 0, &all_cpus);
++	ksft_test_result(status == CHILD_PASS, "thread count changes on all CPUs\n");
++
++	narrow_cpus(&narrow, &all_cpus, 2);
++	for (i = 0; i < WIDEN_RUNS; i++) {
++		status = run_under_test(run_child_widen, (i * 13) % ROUND_US, &narrow);
++		if (status != CHILD_PASS)
++			break;
 +	}
++	ksft_test_result(status == CHILD_PASS, "affinity change widens the allowed CPUs\n");
 +	ksft_finished();
 +}
 -- 
