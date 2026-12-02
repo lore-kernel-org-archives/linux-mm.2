@@ -1,124 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD4DF606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 23:16:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36BDD606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 23:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fZQ2FFZQ
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0dPo21w0
 Received: by kanga.kvack.org (Postfix)
-	id 5CB6E6B00EF; Wed,  2 Dec 2026 18:16:42 -0500 (EST)
+	id C731F6B00EF; Wed,  2 Dec 2026 18:27:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5552A6B05B1; Wed,  2 Dec 2026 18:16:42 -0500 (EST)
+	id C24226B05B1; Wed,  2 Dec 2026 18:27:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 41C6F6B05B2; Wed,  2 Dec 2026 18:16:42 -0500 (EST)
+	id B12F16B05B2; Wed,  2 Dec 2026 18:27:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id F3DA06B00EF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:16:41 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8B2D51C3D0A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:16:41 +0000 (UTC)
-X-FDA: 85500604602.26.7E6916C
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	by imf07.hostedemail.com (Postfix) with ESMTP id A1FB040005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:16:39 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=fZQ2FFZQ;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.49 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3F2066B00EF
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:27:50 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CA5A2404FC
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:27:49 +0000 (UTC)
+X-FDA: 85500632658.02.D489BEC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id D44B340009
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:27:47 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=0dPo21w0;
+	dmarc=none;
+	spf=pass (imf27.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796253399;
-	b=H671kBpdiG+Y8T1tNCTMovhnQyZrBGJY4RuZF+EuxDaTdEj32YxZIZIPpaY3XiPhixQoj1
-	MuI+MLxviO6ZVRFRd2LKrnJgeCdaFnGA8oL/NKM7TC4VhkcQRIX7H4v3i5Gq/UU0LVGcRV
-	YwIXOJJ3/OZu+PKv3baYq1zGagEGU24=
+	t=1796254068;
+	b=c9jNp+xlePWCPvjdYY+kYAwpMSmPUYKmeHya5PPF0gWJ+6NQ7naqAdNJ3u8TCg5ANn3rNR
+	aQ6Feo7LMX0S47xP8ouPtflPHqzG6MPKHMomZLXpifSZrcoIl2rB1xPC+x6dfotXt93MxY
+	Nte8FWwZ9j7b0Ml87pspyqUCBlqQxec=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796253399;
+	s=arc-20220608; t=1796254068;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rngIvyN+qlKW95l88oKJSlpFNffMJnDXB7/q8EV5yCk=;
-	b=8m/FboZuTXVigxYoRBohudGiX55oWOMjxW7aRP84B63/X2u+ZkkftFZlQWMhEO3Rbg4Nac
-	oqXG1nnvFgSpyglu4IKcjKR0FmZtEacY0B2Q6ZQUkQUpVJw1HINab4Z5csDztvZhmlpWe1
-	+iuOKhx+61n67GEFFKh6QynE4y5mvAU=
+	bh=nHAKtMeAmGQFvSlqM8NkptfX48uJoeqWk16DmUbUOFU=;
+	b=4/NegdmF5z1C5xLZlTqxF2FOAi9aKlrl/2ecIZPpOpobIPbAVLlaZnPclAst/1ebIagzF0
+	O0USiXaYz9c1LcWBSYoqxIYmtXVgqpPJbGtQgQ+5LC5RD706S9HbjxmJzB+JrmNlKML8NU
+	V3Aq2V7yyO78oXF88cVKOUFovb1N/Nk=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=fZQ2FFZQ;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf07.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.49 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67df3b1ca06so15321966d50.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 15:16:39 -0800 (PST)
+	imf27.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=0dPo21w0;
+	dmarc=none;
+	spf=pass (imf27.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6711B4010F;
+	Wed,  2 Dec 2026 23:27:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BC541F00893;
+	Wed,  2 Dec 2026 23:27:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796253399; x=1796858199; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rngIvyN+qlKW95l88oKJSlpFNffMJnDXB7/q8EV5yCk=;
-        b=fZQ2FFZQOHvpFEULDfi9/l5t7LP4Dl/rYx3Epr7jpdVzGLCrWRvMGOc+aMFNqlilJ2
-         bQw2jrawEKU92LTbpVMOBQBn5ad5c5uHKDU+erz0z/TU1XFD9cqEa9ao/N5Q/dytjE+D
-         +qbo8hyIUWIYynO6WFrs87p0rkq0fvCHybguE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796253399; x=1796858199;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rngIvyN+qlKW95l88oKJSlpFNffMJnDXB7/q8EV5yCk=;
-        b=NzW9yAJzM2zxqcf46o7xGGLZgku5BUqsa1DFDcYrV0jx92Xth0JMMlLoQMo+U36AAE
-         pfqexGAANjluZXEcnKqoihovS1bJZf60VBoKFOjymQWctKRui578vxc85N6rJ/qCSc9n
-         LLn9u0ao1xwpl6+G2bbZ3HqOQj7V27Mal0fA+crKQJ9Uqq/UVccVwuyt79iKh/eS5+FV
-         d5W3cKDqSM/FrXIlkz7kz3CdgLRuZM1ZiqlC0FLGroVZwP5olNBVDUguqKdPC9GgeKHD
-         A0vlwMNikB9uqKtLK/jjNwQpkGlsyR/Jx2t08YqlE34+tAOY5QH6u5idonhq8iK3yV0q
-         A3Hg==
-X-Forwarded-Encrypted: i=1; AL+hErEiWmaQS7QqY/T+RsHCZfzV4OrijsJF3XvwKbL8QCjvB86cd9vaTtKod6JcGbh8nEVa6Ee+CNWztw==@kvack.org
-X-Gm-Message-State: APuU4Z+s94Gd4wcL6zSfrOAbGdD7n4CwS1uzFL0wowsq/6FuXWqM4L65
-	EYdUMjcfLtX3LuW2ml1tm+f8Toe0J5grmRyvBIop4gBejuio3Q9FC/H2/HWH+4fLpEs=
-X-Gm-Gg: AZFdTZdrNm/LYhMqr4a0NkVEzu8CppOfPS8dOG+19zBTuTDvSw4q431VIsOoBIVIGr+
-	hrGRhXnCg67k+BP0n/ZCKDpRVQVJBAWf6/Q68TKmaVmI4Pr6G2qlk82r3QBirCajVmITKMkpVUG
-	cO9Q4YX9zghCsTZ95U/NQT9d7lTygYxb6EfrFuJYRs5XOH0q2UEIhTLVWTnPuzqoy8AokyDg/03
-	O++CpIsR3yJHTl/76nMmYtXG0u8CyHnwgwdhTeZ55u/MtSJbu5W5LrR1ZVMNJfs1zp47QI+LZey
-	p0LX9o7a6HCt8DpToI4cg1KZBJU0KO3FXFztpfR5jZzW+i2L3o2OPghhuShsZCZazgkjw04eLdp
-	zZDftUhdK/YX+nvah1Ot8I8aC38Ht0vNpoDz/N7DqcaPZOfyKdOdsovNXNweI8EF0Ljfjs1PEx6
-	g/0xiyK7qkzTuEhLdo75NIDcsN492AooZgaBtV4QlUusvJOwTK/4cXiyOmWzF2C22jqwI2Ph5nV
-	tPDZiAgr6cZWTzDiGvKJYavXpgVMxYEWkSlc0syrsj80q5gcHjYdTpodESvM2+EPemJOxCwV5fX
-	St3ZzjbUwbNLKJFgQyqmSZ/GJXEWEi/8LxAYu7SLwOh5qkXTuKbHYpZPTwx6Csrg9VL2b3/+kJr
-	Cn0VFKrkuyZjqxl3WpuPv9Ook0exqQJzGmjQovNE9n7jIyF3RhAqEd8Himm/YbNmFydtL+mzUA5
-	lK7hpmJQT5LeKgWGvUe5isSp9DNF/aur6ub05Xh/QxlNHiKEtxrqw3+l+RsLakdndlS+L+ps5c+
-	2RZCrkafXGwZGLPpSBiMts=
-X-Received: by 2002:a05:690e:43c3:b0:679:985a:3fc3 with SMTP id 956f58d0204a3-67df44829edmr12349063d50.85.1796253398742;
-        Wed, 02 Dec 2026 15:16:38 -0800 (PST)
-Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33b7502sm18961596d50.20.2026.12.02.15.16.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:16:37 -0800 (PST)
-Date: Wed, 02 Dec 2026 15:16:35 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>, Chris Mason <mason@kernel.org>,
-	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org
-Subject: Re: [PATCH 1/2] mm/userfaultfd: account memory allocated for unmap
-	events
-In-Reply-To: <20261129-fixes-uffd-fork-acct-v1-1-f39cc449d92c@kernel.org>
-References: <20261129-fixes-uffd-fork-acct-v1-0-f39cc449d92c@kernel.org>
-	<20261129-fixes-uffd-fork-acct-v1-1-f39cc449d92c@kernel.org>
-Message-ID: <axCm0wXyMbYOTHys@chrisdown.name>
+	d=linux-foundation.org; s=korg; t=1796254066;
+	bh=nHAKtMeAmGQFvSlqM8NkptfX48uJoeqWk16DmUbUOFU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=0dPo21w0Bjhtn2IMi7x61TP2G7CKZgkP9vhsQNdxW+7YS23Jktrfr9XViCskxIGUH
+	 2vs3iNWCq5VOPOQRymdlfNF21hRsX+64aQ/KDBpToragdeAba3nQG//ui5ZmplmE+p
+	 C8XT3UUeWuKb12twpcp5jLITvJM0ouBpPojpJkKU=
+Date: Wed, 2 Dec 2026 15:27:44 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, Johannes Weiner
+ <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, Qi Zheng
+ <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, Chris Li
+ <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, Nico Pache
+ <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, Michal Hocko
+ <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Shakeel
+ Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil
+ Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat
+ Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan
+ <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev
+ Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins
+ <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes
+ <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang
+ <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, Tal Zussman
+ <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh
+ <ehab.ababneh@intel.com>, Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian
+ Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, Kunwu
+ Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov
+ <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ damon@lists.linux.dev, linux-doc@vger.kernel.org, Ridong Chen
+ <ridong.chen@linux.dev>
+Subject: Re: [PATCH v7 00/19] mm/mglru: frequency guided promotion
+ (MGLRU-FG) and flag cleanup
+Message-Id: <20261202152744.180bf9f8e34d55a88868f3be@linux-foundation.org>
+In-Reply-To: <aw-9rUJdAUxHUOG1@KASONG-MC4>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+	<20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org>
+	<aw-9rUJdAUxHUOG1@KASONG-MC4>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Rspamd-Queue-Id: A1FB040005
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: D44B340009
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: ytpyafoihat99jthepuk4o936fguce9p
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam03
-X-Stat-Signature: sbfhq8yxb9uhmw5k1id4wbr196ojakh1
-X-HE-Tag: 1796253399-14731
-X-HE-Meta: U2FsdGVkX1+jIClhzLvBtLNxFTPvrHE1xkfCbIo0dlSeZCH0QgKjDKs2+vJmGwAdh8HuvDwSaB5eAmZu1Obqmf39MH133NH/dDuxFCUP0F3Q0nyKBUtjLXPRtok8TDozfasKZ3ityAf+/yYJP4cSK3XrWWzrfoOnbHKm+l5VOHh2dp5rFSc+KrC8/w6pau1TUU2SvGcfQcZz4ErizOoal4Yulb7F4A7FE50uPV5nuVEynsZPh7ich60T0z8UhLfY9GC1lZTSgSFGdCux/CvCQRV7KnuQxJe5ol7zDeZTRO5DzfBeCLt0WW2YyeOiDZ63ZvEg0e4HWH1fQRUOCqQAWIJ6/U3qJmsLuR2H5ygT8e6DHzqf/0dSZvsZjvWDOuUVg/77Vt1bwvSbC6ausAtP9iN9mvLqq8hJp+nYD73DEoNu7rahV82JsE8v4FPp1/gSNd6yrA65lUKS3eC8PvfJBULtC5R+q112hCYLZmyEf18fbmhHlLxuv08g1/MeiSQTVebAj7eAZTl0SIq90+E1k0+eF12uM7cwSAEXhBffxba/LJwbjz8cpdDP5livz8Jm/WOtBilcAswbAXCGaWnrciXviZr7ngSwNDYKsIElQHI+82iJC/WMH30tN+16jj5yReM/RInhGGg9O4PqQqxZwGJm2/U3XFs2xQhrPaRVS38pMfmjc1F9neCc+Og7xn3UI2JtLe6EvPlbX+Nq9cipnIBE7FLETJ/RoCeM/CaNMqRbP8CD36cTuNkR5/SL0GP85qSnHvL6CM/0wL5ICjfX3Hj6gBqp9afJrdN5RHHpRJJWbqcF+QGAb8paPtnU2qzYl9sDjC5+4jPRyGQCtgA5R9FSGT9OGR996YqQegCpGuNOIxbwgTbGweWnXPxC7v9dDYj+TAvBFD3N7cuY3ELI69Wa3LQJiXBP1+QU2Vq9jJKvge4hXw/ClFlU/ot+7qdA+O7HbjxgPYRKIp/ZYhw
- +HF4QG9G
- OTwrhFz3wpu9L1GaaNszqvfMo3Ricb2479J5OpyUerr1I8c387JAqDDALyAXXTKD5p3NTobCxM8i2Np1zeK6Al8QiO53Jf1aT7amw2dpx3yenMgQkT4IO/6p/Fucrkl9ouu57vly/+qjbcNOtLiojOru1x9JARgUuB9r02pX7KY7gnKu7bYEIsNKQiGhUSM6paLTeTsCNTCi+d5kBbP8YBrHHrrdUvEiOiiAOFoM6u6PKmQKXHDtPKRZAsWX1YjCMIQOtulKkJpKT/Se2qGNlXz5AwEBHQ4FtAi9+ZuZUCWXAyxpO5Vs6LDZdSfhhOeU166Fzsroz/lrffAdCN1/x2ahgnrzClxnhE7RBDFpBT3aJQSYV42m/PfmVP7on2vSS7b9gbNcKi4buxLfQ7ra/MFrUFx+CkVYXC2jPpOCyoneQ1dWufeZHG00jZBGJT3khVyPR7xmfRlQa0hRLz0t/B9rTUjqi3lnMWLW7Si19DVAoVD3zctfRTQ9GavsybOaxdgpeWgDaqleBTnCmjvlgAALAhW74fG4bBS2ROPDICC3RvCN79rlppgZB9EMgzGrB8AchuHBXmnR15uQKESHSDugFG50W5mGJeRuOneQi4irRNUHYffNGxE8xNT9M5rHt7lWvsjXI1tp1uWB2Gg5I5SxMuiv4lHqtllx0BxCdy26n/xL/eKHbKfygsXElkQyj1fD5gbjZqW+4qLg=
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796254067-197474
+X-HE-Meta: U2FsdGVkX1+YClHecN2kYqzkQSUB7V7I5COioowiCW6ylDBzYcb8czm06dpHlRn+e+qqZqb3f6yE9E3S1sxHEPhPMy/Utj6q534QK22eorud4d7CSyfHrZc4NIT6KNxxVQFH1xcXCwm4Zs51n1P962tebirHUSmQF59Iyu8cyX58KEmVaVBh/3KRQw8aYbvpRSlzPVScP4SPtE/Bwd7nMvbm1NZUhG47NCxO3Z48TAezc6Y+KjW8yRplmZf+WxoOhVZLvK+Jcjr8k0Nnmf7yQHO/cNlAeise695euBrrwKSQ+XSJDQWAi5WCc9F4VkycDl9oDNULVg4Fhpwl2TQivwPQkmjVx7d2oQcwG3WAftx/xBZbsjyQF9Ko9JHXlwpxP929+jwQwrYCZ+XbAHUj2y21k4e7PuvWnr6UqDvXONhyjFmd1yupyIgYINRtQ7R4Dx/JFtHkdK3XYcRU3Kz2s6f26Szz25AvOTNiFj4ayjGXIqsYRGOe88nDEjC24MM8eM+KDHP7RFa2qyldwGpfz1N4K7/hVmmuD7eDM95gsjmfAx0tEbNlbXlOSfZQcYA2/Z2xj+SBgvm9ypyVJaxWS/0RKCq5kWWnEjwawJjlmGSmSeNRTCdjYlR77vocMpgtdQ1yt/J+rdiLtokQgCwIaXUMDDbdehtnYUkLFXidE3mM1ZxGKbOEAORSnTjEcfezw4INqy422F6IuhFyRoUpvG/+IyrPtt2O9+l8dPjAlHM012rprQUvD8fPjSdw/20QIlJjC5P+OQ9J1ITzFTDIIQb7wKwFXt8hrNBdv4UnWt4JtEgWouh/kAVNyGdOJFFx8i6Lnw24aAJ+KKm+IHtdKPM6r4/CPL86HpqMpYRu4UUN6GyU2yo/kBIlR0oZgWlKxVZz7MrCB2hJ2Fwaqnip0vpeezBryOpzDb6em+3YbN4eUsUYIf6JyyGQV020P8/jWr8SXfBabO0KSThe8Ya
+ HfNFAeH7
+ bWn8pBrjXWfjhAHNL7h5Yy9QmH8neaaXgDdnUtFJMfJ31twoQCmM9vyo58iz2hg6d5bY4DeYxwGC/mDU0jBIOO+8Y1x1NCH0qUsZUg5fHE3RyFeq/SN8FNa6UPmcLFGhF/eexDpc7JLI8hT1iFlB2L7eb7Pb0rQQ+1HzYrDeHQEiBcEsY7eJHlLLT+xHmVlbTmBwhwBqdg3cywKHwkG0skUYR2nB6CW7VbjqlQ5s09ReV32jfAh/ItY24Bz15QH5V75z91t0By81BSsNqenV2huipkq9kipijwmYxL3NYidPhGW1sqbzuX5XGwsU9we6mmXZdj8oJfRX++VLyabf6zbMXZWMYHO4nnvdFpdMFfdkJqvJ2BLFZPDYNzqn1gNTFWD/gPX/HZaXhuvDzuPNrQLLKOiUueUnCY2k74aseunanKSMnGKc/rXdc8FwW3U7oq2lq1TWsidXkZ6UYi/L0Ky0hsLo4yBW9TzIA8by+DViQvbPJjpbYjVCu3vktCsWbfSVHwuwBPHQ2MYpW/KePNLgrDV464HOUEpMKcaFsh5ApdRkkkhL12GeecLqTwxYs5N+yGOco1p1NTzQP+swJaq4gSgid4H5dl1pslvqy0cLOB4z2pwtlDR6523bcqlll9d4S
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,14 +120,341 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mike,
+On Thu, 3 Dec 2026 01:25:14 +0800 Kairui Song <ryncsn@gmail.com> wrote:
 
-Thanks, I've confirmed that with munmap()s blocked on unread unmap events,
-the unmap contexts were not charged to the memcg before this patch and are
-charged with it.
+> On Tue, Dec 01, 2026 at 07:22:18PM +0800, Andrew Morton wrote:
+> > On Wed, 02 Dec 2026 04:18:40 +0800 Kairui Song <kasong@tencent.com> wrote:
+> > 
+> > > This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+> > > this year [1], based on current mm-new. Depending on the workload, it
+> > > improves the performance or reduces IO by roughly 10% to over 50%,
+> > > fixes multiple long-standing issues with MGLRU metrics, and drops one
+> > > page flag.
+> > > 
+> > 
+> > I gave this a 2-hour workout on 64 vCPU QEMU.  Everything checks out. 
+> > It might have found one thing:
+> > 
+> > : The test gives a 128 MiB cgroup a 4 MiB file that it reads repeatedly
+> > : and a 512 MiB file whose reads force reclaim.  The 4 MiB file is the
+> > : hotset: 1,024 pages we expect to survive the cold-file scans.
+> > : 
+> > : With three hot-file reads per scan, the kernel before the series (A)
+> > : kept all 1,024 pages after warmup.  The 19-patch kernel (B) sometimes
+> > : evicted every one: in 6 of 10 cycles in one run and 3 of 10 in another.
+> > : Reading the hot file then took about 2.4-3.2 ms on B versus about 1.3
+> > : ms on A.  B also scanned more pages.
+> > : 
+> > : The result depends on access rate: with one hot-file read per scan, B
+> > : kept the pages and A mostly lost them.  So the series helped one
+> > : workload but regressed this more frequently read one.  The trace points
+> > : to hot pages being selected for eviction, but the run did not establish
+> > : a safe correction or isolate which of the 19 patches causes it.
+> 
+> Ah I see, this is the typical hot cache pollution vs code cache
+> pollution issue. Here it's trying to fit 512MB + 4MB in a 128MB
+> cgroup, so clearly it won't fit and if the 512MB is the cold part,
+> it will turns the memcg LRU over about 4 times.
+> 
+> Still TLDR (as LRU related things are always complex to explain):
+> It's a trade off and I consider it a good one, and the problem will
+> be fully covered by refault distance with no regression.
+> 
+> I'm not sure how the agent actually conducted it, and maybe in the test
+> env LRU_REFS_WIDTH is shrunk?
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
+I asked.  I'm just playing middle-man here ;)
 
-Chris
+: The test used the v7 patch's one-bit LRU_REFS_WIDTH.  It was not
+; reduced further by the guest configuration.  The 512 MiB file was read
+: once per cycle, so I agree it became a repeatedly refaulted set rather
+: than a cold scan.
+
+> 
+> See this table which I collected from my VM (30 rounds):
+> 
+> setup    | 512M warm + 4M hot (3 reads)        | 64M hot (3 reads) -> 72M hot (loop)
+> baseline | keeps the 4M (27/30)                | keeps 64M, FAILS to cache 72M (fd)
+> FG       | LOSES 4M (14/30) try cache the 512M | keeps 64M, fully caches 72M
+> FG+RD    | keeps the 4M (30/30)                | keeps 64M, fully caches 72M
+> 
+> The 64+72 column is to demostrate the stall-LRU problem: 64M is scanned
+> 3 times, then it loops on the 72M set. Mainline over protects the old
+> 64M set, so the new 72M only gets 64M cached and thrashes every scan
+> (cost ~473ms per scan).  FG demotes the old set and caches 72M fully
+> (only 5-7ms per scan now). The stall LRU issue is harder to handler
+> as it could get stuck there forever.
+> 
+> Clearly for the 512M / 4M case we should not try cache the 512M part at
+> all since it won't fit anyway. To solve that properly we can use refault
+> distance, which is described in the cover letter (refault distance
+> can help the workingset shift go faster too in some case, in this
+> case is can help to prevent invalid shift). This RD code is also
+> what I posted previously:
+> 
+> https://lore.kernel.org/linux-mm/avd5bI-b9y1nKWw5@KASONG-MC4/
+> 
+> Also results on Maxim case here:
+> https://lore.kernel.org/linux-mm/CAMgjq7DDUHrHEXiGDnPn6+keL6VxWWMabAr-BRrNM_bwsKPZnQ@mail.gmail.com/
+> 
+> With the above refault distance adaption, FG + RD behaves better
+> in all rounds.
+
+The tested v7 series doesn't contain RD, and the May RFC may differ
+from what I tested.  Once that's ready I can redo some testing if
+that's useful.
+
+> > And it proposed a little GUP speedup:
+> > 
+> 
+> This one looks good to me, thanks!
+
+Cool, please do whatever you like with it.
+(are you sure that function should be inlined?  It's pretty large, has
+several callsites).
+
+
+
+I had it prepare and test a userspace repro for the possible issue
+which it reported.  Hopefully useful.
+
+
+: I reran the attached C program using the attached guest shell script in
+: fresh x86-64 QEMU guests (64 vCPUs, two NUMA nodes, 16 GiB). A ended
+: before the 19 MGLRU-FG v7 patches; B ended after all 19. Both used the
+: same effective .config, with later queue patches excluded. Each run
+: used ext4 files, a 4 MiB hot file read three times per cycle, a
+: 512 MiB file read once per cycle, and a 128 MiB memory cgroup.
+: 
+: The A/B/B/A runs each completed ten cycles. After the first cycle,
+: both A runs retained all 1,024 hot pages after every large-file scan.
+: B retained none after six scans in its first run and four in its
+: second. Mean hot-file read time over cycles 1-9 was 1.52/1.53 ms on
+: A and 2.48/2.13 ms on B. B scanned 1.75 million pages per run,
+: versus 1.28 million on A. There were no OOM events. The shell script
+: and C source hashes matched in every guest, and all guests shut down.
+: 
+: The whole v7 series again loses the hot file in this workload. The
+: 512 MiB file is reread each cycle, so its pages repeatedly refault.
+: This comparison does not identify an individual patch responsible or
+: test the proposed refault-distance changes.
+
+
+#!/usr/bin/env bash
+# Run as root in a disposable guest. Keep mglru-fg-hotset.c alongside this
+# script, or pass the C file as its sole argument. Reboot between A/B runs.
+set -e
+
+src=${1:-mglru-fg-hotset.c}
+cg=/sys/fs/cgroup/mglru-hotset
+
+cc -O2 -Wall -Wextra -o mglru-hotset "$src"
+dd if=/dev/zero of=/root/hot bs=1M count=4 conv=fdatasync status=none
+dd if=/dev/zero of=/root/cold bs=1M count=512 conv=fdatasync status=none
+sync
+echo 3 > /proc/sys/vm/drop_caches
+echo 0x0007 > /sys/kernel/mm/lru_gen/enabled
+cat /sys/kernel/mm/lru_gen/enabled
+mkdir "$cg"
+test -e "$cg/memory.max"
+echo 134217728 > "$cg/memory.max"
+sh -c 'echo $$ > "$1/cgroup.procs"; exec "$2" "$3" "$4"' \
+    sh "$cg" ./mglru-hotset /root/hot /root/cold
+cat "$cg/memory.events"
+grep -E '^(workingset_refault_file|pgscan|pgsteal|file) ' "$cg/memory.stat"
+rmdir "$cg"
+
+
+/*
+ * MGLRU-FG hot-file eviction reproducer
+ *
+ * Compare A (without the 19 MGLRU-FG v7 patches) with B (all 19 patches).
+ * Use the same effective kernel configuration and a fresh boot for each
+ * run. The reported case used a 64-vCPU, two-node, 16-GiB x86-64 guest;
+ * the 128-MiB memory cgroup, not guest RAM, provides the pressure.
+ *
+ * The companion run-mglru-fg-hotset.sh script performs all guest setup,
+ * runs this program, prints the cgroup counters and removes what it
+ * created. Put both files in one directory; inside each guest run:
+ *
+ *   chmod +x run-mglru-fg-hotset.sh
+ *   ./run-mglru-fg-hotset.sh | tee /root/hotset-run.log
+ *
+ * Run once per fresh boot in A/B/B/A order. The script does not build or
+ * select a kernel; boot the chosen A or B kernel before invoking it.
+ * These are the script's guest operations, shown here for inspection.
+ * Run the commands below as root inside each disposable guest. Use a
+ * disk-backed filesystem with at least 516 MiB free for the input files;
+ * /root on an ext4 guest root works. Do not put the files on tmpfs. The
+ * guest needs 4096-byte pages, cgroup v2 with its memory controller, and
+ * CONFIG_LRU_GEN=y. Prepare the files outside the constrained cgroup.
+ * CONFIG_LRU_GEN_ENABLED need not be set: enable MGLRU at runtime below.
+ * Check the guest before running: the commands below must print cgroup2fs,
+ * 4096, memory, and at least 516 MiB of available disk space, respectively.
+ *
+ *   stat -fc %T /sys/fs/cgroup
+ *   getconf PAGESIZE
+ *   grep -w memory /sys/fs/cgroup/cgroup.controllers
+ *   df -BM /root
+ *
+ * The memory controller must be enabled for children of the root cgroup:
+ * after mkdir below, check that "$cg/memory.max" exists. If it does not,
+ * enable +memory in the parent's cgroup.subtree_control in a guest with
+ * a suitable cgroup hierarchy, then recreate the child and check again.
+ * Stop if any prerequisite fails; an unbounded run is not comparable.
+ *
+ *   cc -O2 -Wall -Wextra -o mglru-fg-hotset mglru-fg-hotset.c
+ *   dd if=/dev/zero of=/root/hot bs=1M count=4 \
+ *      conv=fdatasync status=none
+ *   dd if=/dev/zero of=/root/cold bs=1M count=512 \
+ *      conv=fdatasync status=none
+ *   sync
+ *   echo 3 > /proc/sys/vm/drop_caches
+ *   echo 0x0007 > /sys/kernel/mm/lru_gen/enabled
+ *   cat /sys/kernel/mm/lru_gen/enabled
+ *   cg=/sys/fs/cgroup/mglru-hotset
+ *   mkdir "$cg"
+ *   test -e "$cg/memory.max"
+ *   echo 134217728 > "$cg/memory.max"
+ *   sh -c 'echo $$ > "$1/cgroup.procs"; exec "$2" "$3" "$4"' \
+ *      sh "$cg" ./mglru-fg-hotset /root/hot /root/cold
+ *   cat "$cg/memory.events"
+ *   grep -E '^(workingset_refault_file|pgscan|pgsteal|file) ' \
+ *      "$cg/memory.stat"
+ *   rmdir "$cg"
+ *
+ * The drop_caches command discards the guest's page cache, including
+ * unrelated cached files: run it only in the disposable guest. Verify
+ * that lru_gen/enabled reads back as 0x0007 and memory.events shows no
+ * oom or oom_kill. Create a fresh cgroup for each run. Repeat with fresh
+ * boots in A/B/B/A order to see whether results vary between runs.
+ * Check that each run prints exactly ten cycle lines and exits with 0;
+ * retain its source checksum, boot ID, output and cgroup counters. A
+ * missing controller, OOM kill, or failed read invalidates that run.
+ *
+ * Each cycle reads every page of the 4-MiB file three times with pread,
+ * reads every page of the 512-MiB file once, and uses mincore on a
+ * never-touched mapping of the hot file to count its cached pages. There
+ * are ten cycles. The 512-MiB file is reread on each cycle: later scans
+ * refault pages from this file, so it is not a one-time cold scan.
+ *
+ * hot_resident reports the hot pages present immediately after that
+ * cycle's large-file scan, out of 1024 possible pages. hot_ms measures
+ * the three hot-file reads BEFORE the large-file scan in that cycle.
+ * Eviction reported at the end of cycle N can therefore slow the hot
+ * reads in cycle N+1. The observed A runs retained 1024/1024 after
+ * warmup; B sometimes retained 0/1024. Compare paired run counts and
+ * timings, not one cycle alone. mincore observes page-cache residency;
+ * this program does not measure refault distance or establish why the
+ * pages were selected for eviction.
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
+
+enum { PAGE_BYTES = 4096, HOT_BYTES = 4 * 1024 * 1024,
+       COLD_BYTES = 512 * 1024 * 1024, CYCLES = 10 };
+
+static double seconds(void)
+{
+	struct timespec ts;
+
+	if (clock_gettime(CLOCK_MONOTONIC, &ts)) {
+		perror("clock_gettime");
+		exit(1);
+	}
+	return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+static void read_pages(int fd, size_t bytes, int passes)
+{
+	char buf[PAGE_BYTES];
+
+	for (int pass = 0; pass < passes; pass++) {
+		for (size_t offset = 0; offset < bytes; offset += sizeof(buf)) {
+			ssize_t n = pread(fd, buf, sizeof(buf), (off_t)offset);
+
+			if (n != sizeof(buf)) {
+				if (n < 0)
+					perror("pread");
+				else
+					fprintf(stderr, "short pread at offset %zu\n", offset);
+				exit(1);
+			}
+		}
+	}
+}
+
+static int open_file(const char *path, off_t min_size)
+{
+	struct stat st;
+	int fd = open(path, O_RDONLY);
+
+	if (fd < 0 || fstat(fd, &st)) {
+		perror(path);
+		exit(1);
+	}
+	if (!S_ISREG(st.st_mode) || st.st_size < min_size) {
+		fprintf(stderr, "%s must be a regular file of at least %lld bytes\n",
+			path, (long long)min_size);
+		exit(1);
+	}
+	return fd;
+}
+
+int main(int argc, char **argv)
+{
+	unsigned char present[HOT_BYTES / PAGE_BYTES];
+	double start, hot_ms, cold_ms;
+	void *mapping;
+	int hot, cold;
+
+	if (argc != 3) {
+		fprintf(stderr, "usage: %s HOT_FILE COLD_FILE\n", argv[0]);
+		return 2;
+	}
+	if (sysconf(_SC_PAGESIZE) != PAGE_BYTES) {
+		fprintf(stderr, "this test needs 4096-byte pages\n");
+		return 2;
+	}
+	hot = open_file(argv[1], HOT_BYTES);
+	cold = open_file(argv[2], COLD_BYTES);
+	mapping = mmap(NULL, HOT_BYTES, PROT_READ, MAP_SHARED, hot, 0);
+	if (mapping == MAP_FAILED) {
+		perror("mmap");
+		return 1;
+	}
+	for (int cycle = 0; cycle < CYCLES; cycle++) {
+		size_t resident = 0;
+
+		start = seconds();
+		read_pages(hot, HOT_BYTES, 3);
+		hot_ms = (seconds() - start) * 1000;
+		start = seconds();
+		read_pages(cold, COLD_BYTES, 1);
+		cold_ms = (seconds() - start) * 1000;
+		if (mincore(mapping, HOT_BYTES, present)) {
+			perror("mincore");
+			return 1;
+		}
+		for (size_t i = 0; i < sizeof(present); i++)
+			resident += !!(present[i] & 1);
+		printf("cycle=%d hot_ms=%.2f cold_ms=%.2f "
+		       "hot_resident=%zu/1024\n",
+		       cycle, hot_ms, cold_ms, resident);
+		fflush(stdout);
+	}
+	munmap(mapping, HOT_BYTES);
+	close(cold);
+	close(hot);
+	return 0;
+}
+
 
