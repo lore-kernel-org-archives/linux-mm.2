@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EEA8606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93B04606A329
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cviu/P+m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICKoRHif
 Received: by kanga.kvack.org (Postfix)
-	id 1AB8F6B05E3; Wed,  2 Dec 2026 04:55:49 -0500 (EST)
+	id B22556B05C8; Wed,  2 Dec 2026 04:56:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 134E86B05EE; Wed,  2 Dec 2026 04:55:49 -0500 (EST)
+	id AF6C26B0606; Wed,  2 Dec 2026 04:56:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 04B416B05F0; Wed,  2 Dec 2026 04:55:49 -0500 (EST)
+	id 999D96B062F; Wed,  2 Dec 2026 04:56:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id DAB636B05E3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:55:48 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 78CC3A0190
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:48 +0000 (UTC)
-X-FDA: 85498586376.20.F67BA9E
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 765E56B05C8
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:56:02 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 04C7540246
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:56:01 +0000 (UTC)
+X-FDA: 85498586964.28.C806F24
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id CBB1840005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:55:46 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="cviu/P+m";
-	spf=pass (imf17.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf02.hostedemail.com (Postfix) with ESMTP id 680838000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:56:00 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ICKoRHif;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205347;
-	b=MjSQ4TkDUS2xBfubHuhNRGYtSN3l0lD2o+b8BZsuaDLXPPV05qimIhEnCeCWk7tgjMxc/J
-	/SvTqIMX7NlX0FolsWhyChgVGk8dyfrzz7o+MhejcV/W18SJlVqzZtdApfqMYtaRer06cu
-	SP0YblKdgoCLbmCUMLnG10HyEbWYF+s=
+	t=1796205360;
+	b=HG5qRa3xx/k1XSSVW4bfYdCVMgYeENEFqJe/rEaPZybGR4IeG6c3BkkXD8EckLj7J+KC0Y
+	9036hibs4022h7fQFbqoNnqJ6Y+k8Tf0B3nbLSToiHe0R7umtlcJKiJJnHurPHmu7NM9Qb
+	roNQu/TI2FydcAO1iECRzFsYWZTthuE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205347;
+	s=arc-20220608; t=1796205360;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Mvi6mSYfv1ozf8gigh5MFYsjec/Vr6EyXi/KXInHCTg=;
-	b=HlndJtfJh1uP4kjjk0BqAVdWeC4iUEi3WlcOgrUG9lrT83Lq5OjIV3LMI2hADwz1Ki38Tb
-	7zgTKtkCe4GjAe3jyuh9NW76Roq+H4FS9NeuPexQkrFBxc4YTBCNjRCg9tevQEDyjengRB
-	SRlgkoJQOtv4WWcE/cRr4sBidzRKxiQ=
+	bh=sMR2FfXMexdPWzx8aynJF8oDFb6C2XFLgAtGE/lBIts=;
+	b=ZUukR1pNAT1noug5o+OJiyotFutmZ7jbG3rH67UQKBeGERDi1BGPuIe1P303P7h/UkVZr2
+	YHXPonUDijx6zUSU7IHIhYhRTtJ63e04bQV2/utorVP2XvZety5wN3dxJn9d+YlUnqJzKq
+	+7hZgd4ZBpeBOT8BnDXO1NorPCUg3PM=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="cviu/P+m";
-	spf=pass (imf17.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ICKoRHif;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 291F243DBD;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8B769414F8;
+	Wed,  2 Dec 2026 09:55:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341F21F0092B;
 	Wed,  2 Dec 2026 09:55:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565341F00923;
-	Wed,  2 Dec 2026 09:55:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205346;
-	bh=Mvi6mSYfv1ozf8gigh5MFYsjec/Vr6EyXi/KXInHCTg=;
+	s=k20260515; t=1796205358;
+	bh=sMR2FfXMexdPWzx8aynJF8oDFb6C2XFLgAtGE/lBIts=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cviu/P+mfOJzmOfquxp7flT1ke+w0p0vevp7/jX1E6cPG2tkaj7GGSTykxgi+JhWT
-	 /mjQo89AnC2BGY/sMA/cw1TvJfty7bO7wlSdGPhanZScPBfNFbfS3WpyoPAb3UnD+S
-	 wNMll2u2OdqiOMIOFDn+4/mwkQmASvwd12GVP9cIgAxtSF6O0Wx+/nzor0JEjRi3q0
-	 hg87PIuvnQ/WE7wed1885lNq0SrGfDNQkNlMkowOgaVUI/6LtuHbEn/L0m0PIhfWKi
-	 42QDF3Ra2ivVGffttRFyfnGI9YVl9IkLR2F6gNBybYXOYzCaOqIrxyp9/ZhESn99tf
-	 /09yuzoGpRC/A==
+	b=ICKoRHifLgwsuldSAkqpgoFHTRdcm+TJaSQgiTrs7ygmL5Yi59Ew10Z5qzi0t5nly
+	 xg7/KrvujBd2AhVlVB6JGiFfd7D1su0f2obZtdrmO/KtFfKZQxx52Yj7euj8qI/mGA
+	 AZJ6GPhVL+3GUSvp0Bw4OIdlnseGd7Ilh7YQlIxK2+CqiXp1TSIYiUaBAFEM7LmquC
+	 1TY5XKGYWZ1HO38v36Bnbcs0W+6vNol03QmJSJkTOoKbwSCN9pKaYjzJQKX78C8QWW
+	 e7OkgfQRzMzesWToRpA6YqjgwRAG8DdW36hLAs+qVx1HP1TEZRQ3TWVQtdb6jLWtXA
+	 HVec8AJwAnK3g==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 03/23] x86/mm: Use the non-zeroing decryption helper for VGA mappings
-Date: Wed,  2 Dec 2026 15:24:26 +0530
-Message-ID: <20261202095446.2029567-4-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 04/23] s390/mm: Clear memory before making it shared
+Date: Wed,  2 Dec 2026 15:24:27 +0530
+Message-ID: <20261202095446.2029567-5-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: CBB1840005
-X-Stat-Signature: ded58spqz96y7bjh4guazcw4jmeobm36
-X-Rspam-User:
+X-Stat-Signature: jeabjaan6bjff9ec8ot1roymebat9o3t
+X-Rspamd-Queue-Id: 680838000E
+X-Rspamd-Server: rspam02
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796205346-852597
-X-HE-Meta: U2FsdGVkX18OCkt3XRpVZSH2xDX/12GGIf2JRnQQSYq6QQX+V6XtB1T1f7kfD9rN57I0NpYGpHFRApG0D1NAy0gMzhrdPoSFYUnlSl3Ir0XMPFPh8tB+GNyCLiiAMmKeNomhttDon2JRO1Y8OKdDgHMQ6e4JFgs+60niQurzGgW+aeqKETaehMwVlY6PvAQtqn1jUId5koMyVJ7H84nWbXxejOCMGqWbgJkU6xZ21iSXTPXBaQDpBpNUUJ29yw682fLta/x9dwAAixwokfo92fvNWpdCJD1jn+JfLjRMqE8FsvHgLpM78XMDppPsJSZ6oiEJf0x6I44wIGbnchMtX3fXqJDaXcOaoKqyknF5WnqWOMjRqYrO8mFv60or01l9/I7S2GHaJgdt+wP+A4Hs6pe7wH276IBaohgzpQlTC7xVrcaSakfMkONTnIKL7QOA5dYARG/PcdLJr7Z4Qi0qg8xiR6pS5Cj8Kio89z9oPIA3RMFEPMiQK7OcqqqPriymN9kAjIPZTpVOXKapNad2NnmP6Gdyri8unoG9GZXd6G6idufctWDkoeqxbkA3u7eUMhsHJ5HkOtWHCrV8DEAdHfn8GESA077VbaY0brx4sBKlT9rqbj38gNg4XCzkR2v1UvDLb28yBfR4cDmGq8SwEUheEXmbK9/KORtM7bNSUHGEFnCyi2J6y08ZF1bTE57SIoXi7K0pf86VhV0dBx5dIn4Acr/qkEkQKBv6yGcszZFkLn34dLhMFAU0emnVzLnBSZb7ZnygSwoY38K+H0EGNMiSdJCm8m4POudrt86ZgV444z4N4ILUbP1k4s0c/l19bmAjjcUToc4osmxlPgbsuNvi32OsWFXuTWMEepgMRPgDLT7tnj4gWpTt5Vsb2y9M/x22XxaaYgiUBXxAjQUYVFaduFjCmxt7rW45ILqGZQako/MvyVBaL4iMzH+/QZN2WUrfKW0n4BT4vFLnHmK
- WSrbSJiI
- fNmEu2fKQYPGAG2P8Lp33fTfcTfUFSXdfS+ZUHYOonHyFBFf9PB3A6yap1xTL/OxsCEGjWURXCGMO7M7KD6bKYjcEyKxE40JsI5R9Xot1bx+2xrrSTyFFHj9clmFROoKpIlOfYYQz475A9YsOUVriHA68Ikc29l2P41pMSoFtkiTIt+ukx1hQt1RVXvNGl2XKNX8zDUxc0+hOmCa+/C2SU0Fi/2IrveOgGeA2jyWCCJIPRD6htxxRmWfwb1afe5wVqI5RbYomWnt3cyZqHoyayB82aAqi+lo+VaQ7IVxcuse/a6nc3a1wWJa5n6+33fTbq7njDeCZYA2Z3RnxvSgQ9rTwwYuqhkYGQEx7lKiulomGlc6hZhWXHWxb5OJxji+oqlADpOg7ooNoBS5F6HGoHrU66UZ2WqhSdwKvm8MGrRiEn8koItHnW2VDbp47HX2O/ltN5tM/dGKrRak99yUwkore3r2x5d/iKQy7RID14yUTGkifgZRnx+sHEvCP+eLHe8FyTPs7YGhfnDRkQGHF7aD+tADbKzSHOk4VITtjReBDlEYRP8pC1NtR5V+O1ZhVvOH8
+X-Rspam-User:
+X-HE-Tag: 1796205360-945787
+X-HE-Meta: U2FsdGVkX18V/6x2fkfTJAfW/34hi8tLyJY1gX4NItBSgMhCOTr45sDJmXoFkwn4h9OhyFY1yTUEe0Y37Pwttwj16vwlMqm8+k3F5cH+RRdLKKR1tn7RcV0L27FZDuF3hiIJV6tuTMQBsE5G2oAXQEMo1M6I3PCWbyotxUJaDiX5Sls+LXt18qRa49QlGmnCk3EGY5RMNgrOVrGA0sBHBw+D18+iIXPZSJ1Ka7HTXGn/UCfdcEh2hkCdGMjIjV7EuyylRh1fIGR4F/P5zEqCW0x/NUPcySR0Jhsnf1NjrHlodezSmL95BXknn9G2Dy4qPSRLcILgWV22CY2eGLjP0kKjO1zgjcTvVjDU3miZPqrT9+rAMN9iCSpHKBz2c9qOX6i/cd5Yp+VSWPZcMlhe87z2W9Fxn4p+5OwJhtoQtoS/BG4fZcq7rYyyqra9dTvhJqZgSHwvVr7wWZ7kWPAKlU7cVqVfpPqg9gCMth0oOW9Gux0I1CMbJJ/0g84hCWW0whAlWDo7TW1zm/nbsKG+wO5Y1+9/cyNJYOgXbKVlBAp/57CI76UrUDzZWFa8FsNxHk/hQRlLqESeZv9i0JN/9OVQwGiI43oF70mtsk3sMCVwCHHE4W1DYzELjizeNUBwzU4IT6l0gyz6zhxjNx9DjIKk9Dx/AQzXzDaWkO7170AAVXLQMe/tAfXEqIm0GSvkBQ61vKl8pPyJHmvzIpiscKyC7iOQny8uDH/mq2FZiP55SwFFq0quYU8oALKa9K0f3duGlDgzLoyBVBoFfmPAC1TD0YApOS3nOnOB8ym+nX3a7lYXEDqoOFtKnslJnEEDa+BT5FM9hrJV1f6Yh97K4qbbOWQ6Wi2QtnSFYcTX1mvN7Jr+vRKGikbCkW+xrkSs+otcoq2RCvE6qb+Clebc4fc17Te3Pe7d6Q2Nrs7plKERbAhx1VOmlnFylDj4DwtHIboQF3pSQeOte57kaZo
+ NQN5L2yc
+ hVa7Jgj/9GEzUXn3yR2zv0hXkG1YhxzH3WfokICT1UM8yggZjLBOce/65/v4o2V18Jflp7nct3UhSU1cOLzzG6Y94e047Axz4gQugm1a6RQGTy4zU8nxT10ZnAyBYJdZ9fEnaqoRQ9WUeVBgLZCECBtf0LAtDXyVRZasJfGeYfWnJESklgT+Ia/zr0j2kPxVn2fJwLBTHdFKCrJvxMipW6jtVy52QZRpE5uUdGPegsWfzdn07sQCfDJMb+lUup/nSXujFX20nqARqYVTTmmKewiGJr+UTsLIihq3Sy2pGf54QWefjmpEaWNjiauqkoF8hFd/lzzJiicPktAe8eIDWTSuw76P+tPLVJslDRVzL2QQgDq578SFjsiyaQcFoeeNB08Y1VFkHAT924/rfdwN5QIUEQYC7KWOTe6jNPUnLC0h/MBCHGOZyBKx9iJ2knWGOibgth1Y/8vZlYoAWGdnGIJ0ekjfZBbW+ePejmEdgM0OUA6g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,79 +133,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add set_memory_decrypted_nozero() with the existing x86 decryption
-behavior and use it for VGA_MAP_MEM(). Video memory needs a decrypted
-mapping without an explicit memset() of the mapped range.
+The comment in share() warns that sharing operates on whole pages and
+can expose unintended data to the hypervisor. Memory whose previous
+contents must remain private therefore needs to be cleared before
+uv_set_shared() makes it accessible to the host.
 
-This prepares the VGA caller for adding zeroing to
-set_memory_decrypted().
+The common CoCo allocator masks __GFP_ZERO because a private-to-shared
+transition may modify memory contents, and currently clears the
+allocation after sharing. On s390, that ordering could expose previous
+contents before the clear.
 
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Andy Lutomirski <luto@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: x86@kernel.org
+Clear the range in set_memory_decrypted() before calling
+uv_set_shared(). This also establishes the zeroing guarantee that
+subsequent patches will use to remove redundant caller-side clears.
+
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/include/asm/set_memory.h | 1 +
- arch/x86/include/asm/vga.h        | 4 ++--
- arch/x86/mm/pat/set_memory.c      | 7 +++++++
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ arch/s390/mm/init.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/x86/include/asm/set_memory.h b/arch/x86/include/asm/set_memory.h
-index 39271a5ea925..dfac1dde3714 100644
---- a/arch/x86/include/asm/set_memory.h
-+++ b/arch/x86/include/asm/set_memory.h
-@@ -52,6 +52,7 @@ int set_memory_4k(unsigned long addr, int numpages);
- bool set_memory_enc_stop_conversion(void);
- int set_memory_encrypted(unsigned long addr, int numpages);
- int set_memory_decrypted(unsigned long addr, int numpages);
-+int set_memory_decrypted_nozero(unsigned long addr, int numpages);
- 
- int set_memory_np_noalias(unsigned long addr, int numpages);
- int set_memory_nonglobal(unsigned long addr, int numpages);
-diff --git a/arch/x86/include/asm/vga.h b/arch/x86/include/asm/vga.h
-index 46f9b2deab4d..e1e91dfa399d 100644
---- a/arch/x86/include/asm/vga.h
-+++ b/arch/x86/include/asm/vga.h
-@@ -14,7 +14,7 @@
-  *	On the PC, we can just recalculate addresses and then
-  *	access the videoram directly without any black magic.
-  *	To support memory encryption however, we need to access
-- *	the videoram as decrypted memory.
-+ *	the videoram as decrypted memory without clearing its contents.
-  */
- 
- #define VGA_MAP_MEM(x, s)					\
-@@ -22,7 +22,7 @@
- 	unsigned long start = (unsigned long)phys_to_virt(x);	\
- 								\
- 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
--		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
-+		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
- 								\
- 	start;							\
- })
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index b1d5c5a0ffb4..16f3f57f973b 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -2549,6 +2549,13 @@ int set_memory_decrypted(unsigned long addr, int numpages)
- }
- EXPORT_SYMBOL_GPL(set_memory_decrypted);
- 
-+/* Device memory needs a decrypted mapping without writes to its contents. */
-+int set_memory_decrypted_nozero(unsigned long addr, int numpages)
-+{
-+	return __set_memory_enc_dec(addr, numpages, false);
-+}
-+EXPORT_SYMBOL_GPL(set_memory_decrypted_nozero);
-+
- int set_pages_uc(struct page *page, int numpages)
+diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
+index be7e009e7b59..fdacd9380286 100644
+--- a/arch/s390/mm/init.c
++++ b/arch/s390/mm/init.c
+@@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
+ int set_memory_decrypted(unsigned long vaddr, int numpages)
  {
- 	unsigned long addr = (unsigned long)page_address(page);
+ 	int i;
++
++	/*
++	 * uv_set_shared() exposes existing contents to the host; see the data
++	 * leakage warning in share() in asm/uv.h. Clear private data first.
++	 */
++	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
++
+ 	/* make specified pages shared (swiotlb, dma_alloca) */
+ 	for (i = 0; i < numpages; ++i) {
+ 		uv_set_shared(virt_to_phys((void *)vaddr));
 -- 
 2.43.0
 
