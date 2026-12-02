@@ -1,99 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A16A9606A327
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 045A0606A327
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFEZ9gWp
 Received: by kanga.kvack.org (Postfix)
-	id B03526B0638; Wed,  2 Dec 2026 10:48:02 -0500 (EST)
+	id 27AB16B05DB; Wed,  2 Dec 2026 10:49:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A8C336B066A; Wed,  2 Dec 2026 10:48:02 -0500 (EST)
+	id 2300C6B05DF; Wed,  2 Dec 2026 10:49:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9545A6B066D; Wed,  2 Dec 2026 10:48:02 -0500 (EST)
+	id 1195F6B062E; Wed,  2 Dec 2026 10:49:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6B5036B0638
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:48:02 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E8C3E80367
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:48:01 +0000 (UTC)
-X-FDA: 85499473962.29.67F693A
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf14.hostedemail.com (Postfix) with ESMTP id E1E1510000C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:47:59 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=t9EbRfTO;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf14.hostedemail.com: domain of robin.murphy@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=robin.murphy@arm.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id E5BD56B05DB
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:49:07 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4FFF1A03C8
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:49:07 +0000 (UTC)
+X-FDA: 85499476734.19.8E691DE
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 51C8C4000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:49:05 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VFEZ9gWp;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf12.hostedemail.com: domain of mohamedalibouhaouala@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=mohamedalibouhaouala@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796226480;
-	b=hO0uF3EqCd8RLvqxdFLDzUOheqC4REjFwfANAnHGho8XkAL150zOa5JwZml8SCQ/Nt1yFc
-	d5QKNrgVZrEtxAWZgbK7FRZsZwMH/KU0nfYri1l4DMAEb9vinbVApQmK099yWOGSA0kr4t
-	MgKvGaGnID3j6lj8jKlMqlskjF4ZnDk=
+	t=1796226545;
+	b=ioj5o1/WGkENndwJYqLcV2IIRubNBCfgdz0MqJdwg/cdE7LxxEXXSPEYXrHmp3YpkcT//Y
+	20SqQZjcUUJ0jeglRwjytI2XwIjRJdBPuZvEHw9YwZEmN+cQn9rZQgdS12ZI2q/QN7LA21
+	XtROZ01m41QsY8szSYcKOnXaukxNjnw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796226480;
+	s=arc-20220608; t=1796226545;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=m7+xJ+TLw0nfHogOVNz1l0bpHdbP7lacd2TPvehS5I0=;
-	b=daDRvBKQQEvb8sA5PJfza9PXkGLiIfOqDXe7F3ifHKYZGNMItuJC08dye5BWRgNNww6jsH
-	ar2ntdlCRGa+wqT1Fcsu89r/LapTN9PQER+07DcNpDCkHQSL3AmmevcI0Y1EHbxzaSEa7C
-	kLKxZEgCxonyBqRwvUEWNe7bVCpwBb8=
+	bh=LWsu4t1Z6rR8vk07XEWna5nqyMHBxZlP0kNSwzNj69I=;
+	b=OqkvyfrOKCminXGaRMcW3ZvOUnsKLryYmkyokxRmmDGLye04MCsr3/1pihCrGbOaAfsbh9
+	CPwGulpMA3om7fmoCbPUHlRD89/cu9eDN2ODvIDCy2usoQLbKKyv+0sYebz8MPjpDkTITp
+	5g4J4Di0OhmshnYMEoKEGu/8dCBe1fc=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=t9EbRfTO;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf14.hostedemail.com: domain of robin.murphy@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=robin.murphy@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB54B1570;
-	Wed,  2 Dec 2026 07:47:55 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 25BB83F7D8;
-	Wed,  2 Dec 2026 07:47:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796226478; bh=PPgOxyglWeEP1P53oMK30oyfIqWsNCm3I6IsH8EIdjI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=t9EbRfTOZEQo1IMAPkf474eKxJ0/mDzCTyKDRYTgrlus1d2QWppdyfFE/OsakHW2w
-	 uh6pmh30bzX4ph9gH53218D5213gRbyNG9yTEH5AbYD/12v6nXrUQ9cCIqu8PLpNnZ
-	 xa92kOaiRmNt4WaFmTV3VacP8t6Ydi/Ub9bQsDEI=
-Message-ID: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
-Date: Wed, 2 Dec 2026 15:47:52 +0000
+	imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=VFEZ9gWp;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf12.hostedemail.com: domain of mohamedalibouhaouala@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=mohamedalibouhaouala@gmail.com
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-492690dd5daso10265853f8f.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 07:49:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796226544; x=1796831344; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LWsu4t1Z6rR8vk07XEWna5nqyMHBxZlP0kNSwzNj69I=;
+        b=VFEZ9gWp8QS6qy33SIKVYSejdv25QoI2TWKMfvwSEqdeCsErf16ACKnUTnqAE41gYy
+         jxnHKLyvJ1TVbz1WwYYIPti99qejlxORgFSpwID1h6LsK2i1Kf5pDf1malj9msCJJbmH
+         otF+n42cc+q32ueThPFJUswdhnIATf+AwnmolZj5gPm+MG3HEko+oeVrtciLEzup7MgM
+         mhcmKvVkv0zvJRorKjTwrRZVK4+xJOVG7uZ7EKsyoozIQj7eEV0uOuAUQbD4CiTCo3XU
+         /m5Qc30SaIrzUoMhHGK7Bm2qNvCgQ2Rfr7tafzJpzxy0krprRaF1TTrf4sugPN1w+vAY
+         j/Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226544; x=1796831344;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LWsu4t1Z6rR8vk07XEWna5nqyMHBxZlP0kNSwzNj69I=;
+        b=TUBeGQlq8n9MZ+YoRq+c1Xf3zBUZqY3hYp0Xa2C3yN2wMuDrhAiNfb4dhyQ4p+5k1u
+         5CVDtchaUtPKLSmDWW3FOfMzKD7tHjMazASIcVZuO6ZTJzG2J8hseP02+Qqo1WHb2Ee+
+         w6U4GgkddHP+NHW3bbC7JszI2iIDOBX1SEjAXldwnsagyRHUrtjVM9zPym2KisH/vhJ0
+         +zIpnCv2jjm3FCjNao/tkDZrqtsPzJpsrhXrL5J3xPWiDLj4Gb+3xVeeE2/P3AVUSzd3
+         oGvTX0nz909D+reEkfCnphtSfgb1c8NFV4mhPmOA95Y3hs6rmfaRnwHajWOwIFoXZX9p
+         sTJw==
+X-Forwarded-Encrypted: i=1; AL+hErETIHZ3FSC7S5oFBMsKcsQxdjbcY8k7e0l5FAtkBUtbOgglgYFYK6Yc19fXpZ0dmKZaEGuggjdzug==@kvack.org
+X-Gm-Message-State: APuU4Z8kT/WAZ59FbD/FKmk2IwCQgFkv2oeK0OU2Z5FG6hH5aXSPPvaB
+	xOgSAqB4PhewDMyRcgAES9M0UMuOkWi83owbqGu/N7l8RK6uqwWE7jVf
+X-Gm-Gg: AZFdTZe14gUbtf80dZt0r1iwDoArtCTUfFOb3VybLNThpSZZePn1aHaQcQG9So3hAvK
+	rnZ+2Oun54VuVtQAXXmBhlsoaQaOZw8vXrYdwEnK+ncThLQ7LdxIt5vvQ0IamzVxB5tVVqXlpS8
+	eZmfFLg/pZhkbfTFQBc7QLQVWMO+F3Thtc99pU17/otZqQJjRtbseanj9iRX2ewOzR35VCt6UaE
+	FsZYZVwMEpN78Fyq0TCb6vFKbB5rJh5NH5OPqND7oplmNUTTF5x1xHq54Ke8VTsEoia485Dfk6s
+	M9hrlyxOmWSaXgP5ArgxHlpPp+BP69bcfIzFugDt3SF6TK3qlmD/8eI2wz/Y/MV9HiaVzLkP5u3
+	yu9SdTUNGwIoloqov3YO/mPniXjUu5aNNlMn03sd4W6AOZTuG55WzFWaMzAn6HXFgGCSQT1SVR5
+	q6DZ6tjx4Ub3IDyOS1hS/Iye/Z5QX7XaSumQZtFFJJV4EJzHdtqSfvh3reaS3geYQ0LwQb5MOZz
+	OrkKvBZeCByFu5wPNLY1nqH7Ap6B021q9Ahb3Xg6A0RdXwgklzPnH8l5U2NgKtpW5m6a+Xs/d51
+	yK1SibPUSCMXVMBhpyWf2LCBERuBKC0h+5EYDWx2rWKLj8575g4auoI9Axi0FJrYSIskxOgCFCI
+	YKA==
+X-Received: by 2002:a05:6000:4b19:b0:48e:3bc4:a367 with SMTP id ffacd0b85a97d-4abb3678d71mr74118403f8f.33.1796226542437;
+        Wed, 02 Dec 2026 07:49:02 -0800 (PST)
+Received: from localhost.localdomain ([102.105.99.22])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm65369373f8f.19.2026.12.02.07.49.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:49:02 -0800 (PST)
+From: mohamedalibouhaouala@gmail.com
+To: willy@infradead.org,
+	jack@suse.cz,
+	corbet@lwn.net
+Cc: skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org,
+	Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
+Subject: [PATCH v3 0/1] docs: filesystems: update filesystem type, superblock and inode documentation
+Date: Wed,  2 Dec 2026 16:48:39 +0100
+Message-ID: <20261202154840.26554-1-mohamedalibouhaouala@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261124223841.45091-1-mohamedalibouhaouala@gmail.com>
+References: <20261124223841.45091-1-mohamedalibouhaouala@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
-To: Vincent Donnefort <vdonnefort@google.com>, catalin.marinas@arm.com,
- will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org,
- m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: mark.rutland@arm.com, hch@lst.de, ryan.roberts@arm.com,
- sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org,
- thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com,
- linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
- iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261111110738.872947-1-vdonnefort@google.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261111110738.872947-1-vdonnefort@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: si7wg9g43k1cx4jisuso1ynt5u77ijdo
-X-Rspamd-Queue-Id: E1E1510000C
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: wgsospdyg479kijkbxmdwu4gouznerom
 X-Rspam-User:
-X-HE-Tag: 1796226479-251483
-X-HE-Meta: U2FsdGVkX19zNTjV2RRrjVQbnflZkROybxW2Te75uOwztrsp2YV19gdjUJaO/6oSYr3kcLCJugrQe1iV7vwVYIeeB0qI1sN9c1Xor+/Rottayd9cWIl6nFdz6z5DXzmv40Xy2ZnhDyprre0v/jPpJwGYZMI82zavAGnbzf1Cwhao7rJv0CskaTJ81oL8JVMjw3Ni2LMPQ3sSsw40TkwHa4V/yqpyyCdE7GacRNsneegRf/KBSvt/+gJLzeleznl2JtU5ga1TGYvctuF23GSD1Sw6QZ47mMRCT0em8s2/glPtw66fqGZoGDj58taijASXa285EiqTo5FSOD4P5SF4RXif0/4Pe6fwdk9xsogzs/CnSzvMLSFj9x1xmcAJqJWZGmwAMo5Wyk4GRsKyqupqq/ZfIA3Nzuc49A/Gd5GyGoXLKqP+zSDKNXBuc1snlJykVXhm2W6jkJCOoMWJ9k8QLvlzu6C65ifACDEAupQKk+Nf9nlophk/52/nnu/gohzO5HkY+ojOLxeW/SOblIgQu0in7S5DDqtEW2/7F+XFylHgSBhbB8v6723HHJNXiEU4HHByMrlHhHz1pL8WDGo47iTd0poJpi7ENK83mL4T7+wN3LcFvGwPvOGlprJLjrGFL/5KojYQXMYo3qfS3+w8GvjtgDAkKPjcAcYeLomXqIIGUNf4bXKZroMEA8la2s8ASqgpcytTzJjurc7H6Z/tiWoLTyfmXYHGdfS4w7YIyJsydiPIlSBEnikUgMdPoPii2MNBXTYu4hTZX42wDe1TtRryiX+/H0R7KqGXwbOCDDGOXfAE91mRZTXgNvxAGGf+ng/+NIItOJ6YdJOWFOpG1u3QVkzBdOnKlpd2fuxR4+QI4YAuLgFiXGVWr9T3GgCcP6dh83wIXsPsVGYyzjzbtNnzK6Av2NYun5EweQ0/g1jNSRzktiztBbh18Z9NKpeOEk0kznkDKZV/yDT+o9L
- iG768tHy
- ITopJvPdeO7GjLARBQ/WVupBv0ETksYRAKiDLO3DXvtjHWspzIz7dNkoXctE3Oa75p0dAm0UovHKtYmnZ6wWRmjs/tm8ZtXZZvhLLn2eCojAUOsYMjAIJYZj+IxATw08PNF5kSOQoqliTomkQXs0jhDlOc86HL1v/yIwLFSkS6fjfmgqCewyDeoVTWn7IARYGVQLPY86TnVdr383ZF1Y4YJAMaJinWUmw5YW77uhzKtKuV255dMTU3wUYRcOLK4yNnp1QC0Yi/XEiGLFhSxq1Q/KGu/OYYYkM7Z2Jszt6yERuhb3MfAhybHRRZTmJh6TnmNqsND6cOJmZhdv7FzrFfKHU1YCY4k9nbGKjz1uxKQ0OWcK5MFYIwcdlek4r+DU0QFkwfNTYVo+ftYXQUDFTLySJm1ucJIgSjy5kLV8QjLI9pomKt4xw+uJH/0/ZqdecQnfSmZ5197wu9cijuojVVukCGWeo//4M8pMqsavLIAIRtDvFqAMTXd2xgKouqRvssdyLcAfhIShg+eZBNxHlXHOrYDcdNb3hdr6pmTWL1eDRbp80QSmnEXIr5jMciMk8uzP7kDyoFmL9U3x1aat7vygVR668KDGx3PlpThSZi2KFdCcM6k28hTykDPrsgvfwY1n83B8i7gBXWqLdvFd04CmcI93tuDTn6cOJqw4dqOcmQSobDBTp5UtrgO3R+CGextYH8MEVMH+x59qG6ALQ0owxsOhFNg72AKJ9
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 51C8C4000E
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796226545-566183
+X-HE-Meta: U2FsdGVkX18N4jEThNlHlvZErl7ElYRF2R/iTjioTanQ9HJnbeECT0fxRXBGzPF3JFUgMNOEhV2eyqasQsPeFYyTOMlIqx6LGdlk2mA2nbJ/gAEeRGc+i29BGhmt0s0G4NJi3W2S5LX9CNVjPrK5qMPSAnPfajZnTYjcmtenCzWo0RVs5YHTa37Q6btgbTT8CM2h09CaINQMsw55SqDt1bty2S1Fx7ZwIfrc2JQFk9hrZvgAS2KHZfICZseOOAAWdiIkflkXWoLd4xu5goTDhnyl3+EYaJTQ5W3xVbZQhwlrXBQgim6Wi+ICy7o/1TnzAYpi7giGBjezvjxKJ1CULPkFO8AeqIBYLVcpscoq1s0oegHaUJ5mKelTIZEuQvZcSZgXWXAgPhc6YD6LhuDr0O0ps7Wqmyni8lm0aNsbciNRMX1A2DGtyuhgcuU+j/p0J8aoGMTkv1/Ssr4snwY9fBINiOv2Prc6ikJgDYGya95T7Np649IMg8Tw+4NvpaOTcyaG7e3gwy/YsXyourVx5eg/2Pp790DXgw8sUU99uYC/zp+ucqCLAenyC9A3GZbnlgcduDLbRgdDXpCYHruuFRo/X2C3yHKC3nkVzmD1lWjXAKtiCmUuExDh2HS+4GeOFHnpGT7J4uxu3FQjv1iBHureiLtz5jN98u0XFh/d4VX5MH3cCbY4kSz/jHTTJuPazdNosG1h6jAg8w44E5se5zjqxOsFpN+meRMCKD5TbPPAI1AKS6oJHzBtT5tTA81Rf+kKCWzI5XF6S1AVs1+8KCXNCYSmwhA3mcQ0iUqoDZYqU4FE85oCjN1P6OqrCv6Y+D6xzBygbutlT3bPeeu5c+VyCRs/vTC7Sh6IqTr7KJl+gULA4NvXqX71gat1uZK2JFn4qwbz+J1RX9MEH7wa4O8Ox1OaPn3JMbI5qsGqU3NbeIA3bkjagrbVfxy9Oyq+ckAevpxJwCg+SK1wAcU
+ v+lLyQH7
+ G1kr64Dsxtsk2v4lgL//uy7E0NycJHWogOlEj4lSAuLwDJzzvha14FKSeg7/5qYEa5KhH2psYFnbfz5Wgum23n+8sQQdMpToVWo4TGsm3qYjlH5B87U136wlc3h4/5Y/ARwzG/zPezZl5LjMY3sB6iGI6hWGWp4e/if67qNkiVeryKORmAUwzZgQK4tcKeD9dEoaZKB+6gN5eZEyk4XfWcKAhB62HzptixSNsahIeAckJiT2nPx1VGapvXlzmIlAAf3K967HfPxaJfHghoGrQKwFFc5mrZPUD8FLmFrUPYcHa77FIEjOgKbNCBqXObAoIJNZ6wI6CulhYEebL88rEvCdvmzpVRfzUcb4IeFR0qIYqE+OED7acTXhRClNwy4kIPIlKeKT9H/dNZb7+IapJpb8f1Lqs9msgluii75WMHK69HmN4iKtHE5UEKNa6vWvUIzX2XQQxNETHPcWSh0UCtcRoOb2qhhctro6Sc2DRFsYpI388yTAJbctKgjaQikvZlSONyKG6A+K3z4zHDpqhxGat1iJ5c7gIcWCz3uMRqsJnNHJVrSFIfHRVskEvks5trikMiOmvMa32WEEbVKgQy3a2GfuxcqYxwhDja3FbgcTEiQIeU5SahJevyDrQRTmd5Dtu
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,186 +130,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/11/2026 11:07 am, Vincent Donnefort wrote:
-> This series is a follow-up to the discussion that has started here [1].
-> 
-> When memory is lent to the Secure world via FF-A, CPU speculative
-> accesses from NS to the lent pages can still occur as long as it retains
-> a cacheable mapping to it.
-> 
-> Ideally, lent memory would be "no-map" but that would mean giving up
-> MiBs of useful memory, so let's try to do better with the help of a CMA
-> pool.
-> 
-> On arm64, modifying the direct map at runtime is generally restricted
-> because the linear map defaults to block mapping and splitting blocks at
-> runtime may trigger fatal page fault, unless the CPU implements BBML3
-> or the entire direct map was mapped at page granularity from boot.
-> Forcing last-level mappings system-wide incurs a severe penalty we want
-> to avoid. Instead, this series introduces targeted last-level mappings
-> for designated memory regions, along with a generic "lendable-dma-pool"
-> CMA driver to manage unmapping and remapping on lend/reclaim transitions:
+From: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
 
-This has a lot of conceptual overlap with the ongoing CoCo work here:
+Address review feedback and correct the initialization
+description for ``file_system_type.list``.
 
-https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
+Changes in v3:
+- Document ``file_system_type.list`` as an unhashed hlist node.
+  A zero-initialized node is unhashed; explicit initialization
+  can use ``INIT_HLIST_NODE()``.
 
-Delegating memory to a Secure TEE should be the exact same thing as 
-delegating memory to a CCA guest in terms of kernel housekeeping - a 
-page goes into a different PAS and we can (and must) no longer touch it, 
-that's that. Shared memory is actually in the same boat too, it's just 
-"delegated" from a guest back to the host, and while the guest does 
-still touch the memory in this case, it's still a change of PAS (from 
-Realm back to NS) with a potentially similar degree of linear map 
-manipulation.
 
-I appreciate that there are still differences, like some TEEs only being 
-prepared to share specific fixed ranges of memory, that justify some new 
-DT bindings and/or other specific discovery mechanisms, but beyond that 
-can we please try to converge on a single common abstraction of memory 
-state, rather than have multiple different implementations of the same 
-thing? Not to mention the potential for conflicts - what happens if a 
-CCA guest wants to interact directly with a TEE and tries to delegate a 
-Realm IPA through this standalone dma-pool mechanism?
+For context, ``list`` is an embedded ``struct hlist_node``:
 
-To me this still looks suspiciously like all the previous 
-vendor-specific "secure heap" proposals in a trenchcoat...
+```c
+struct hlist_node {
+    struct hlist_node *next;
+    struct hlist_node **pprev;
+};
+```
 
-Thanks,
-Robin.
+The initialization helper is:
 
-> 
-> 1. memblock:
->     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
-> 
-> 2. dma-mapping:
->     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
->       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
->       pages from the direct map and restore them.
-> 
-> 3. arm64 direct map support:
->     - Implement the "lendable-dma-pool" hooks.
-> 
-> 4. OP-TEE support:
->     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
->       dma_zap_direct_map() and dma_restore_direct_map().
-> 
-> Testing:
-> ========
-> 
-> Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
-> under both SMC and FF-A transports [2]
-> 
-> static void dump_direct_map(const char *label)
-> {
-> 	printf("\n=== %s ===\n", label);
-> 	fflush(stdout);
-> 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
-> 	fflush(stdout);
-> }
-> 
-> int main(int argc, char *argv[])
-> {
-> 	int heap_fd;
-> 	int dmabuf_fd;
-> 	struct dma_heap_allocation_data data = { 0 };
-> 	size_t size = 1024 * 1024; /* 1MB */
-> 
-> 	if (argc > 1)
-> 		size = strtoul(argv[1], NULL, 0);
-> 
-> 	dump_direct_map("BEFORE ALLOCATION");
-> 
-> 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
-> 	if (heap_fd < 0) {
-> 		perror("open /dev/dma_heap/protected,secure-video");
-> 		return 1;
-> 	}
-> 
-> 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
-> 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
-> 
-> 	data.len = size;
-> 	data.fd_flags = O_RDWR | O_CLOEXEC;
-> 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
-> 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
-> 		close(heap_fd);
-> 		return 1;
-> 	}
-> 
-> 	dmabuf_fd = data.fd;
-> 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
-> 
-> 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
-> 
-> 	printf("\nReleasing dmabuf_fd...\n");
-> 	close(dmabuf_fd);
-> 	close(heap_fd);
-> 
-> 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
-> 
-> 	return 0;
-> }
-> 
-> [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
-> [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
-> 
-> Changelog:
-> 
-> v3:
->    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
->      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
->    - move conflict check to flag-setting time in memblock_setclr_flag()
->      (Mike)
->    - Rebase onto v7.4-rc1.
-> 
-> v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
->    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
->    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
->    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
->    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
->    - dt-bindings: Document arm,ffa-lend-pool (Rob)
->    - Rework the Optee support with a separate ffa_lend_pool.c file.
->    - use walk_kernel_page_table_range_lockless() for
->      can_set_direct_map_range() to fix folded page table (Sashiko)
->    - Add missing TLB flush in ffa_prepare_lend()
->    - Disable hibernation
->    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
-> 
-> v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
-> 
-> Vincent Donnefort (8):
->    memblock: Introduce MEMBLOCK_PTEMAP
->    arm64: Add support for MEMBLOCK_PTEMAP
->    dma-contiguous: Expose rmem_cma_ops
->    dt-bindings: reserved-memory: Add lendable-dma-pool
->    dma-mapping: Introduce lendable-dma-pool
->    arm64: Introduce direct_map_is_ptemap()
->    arm64: Add support for lendable-dma-pool
->    optee: Add support for lendable-dma-pool
-> 
->   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
->   arch/arm64/Kconfig                            |   1 +
->   arch/arm64/include/asm/set_memory.h           |   6 +
->   arch/arm64/mm/dma-mapping.c                   |  71 +++++
->   arch/arm64/mm/mmu.c                           |  22 +-
->   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
->   drivers/tee/optee/protmem.c                   |  48 +++-
->   include/linux/dma-map-ops.h                   |   9 +
->   include/linux/dma-mapping.h                   |  16 ++
->   include/linux/memblock.h                      |   9 +
->   kernel/dma/Kconfig                            |   3 +
->   kernel/dma/Makefile                           |   1 +
->   kernel/dma/contiguous.c                       |   4 +-
->   kernel/dma/contiguous.h                       |  10 +
->   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
->   mm/memblock.c                                 |  39 ++-
->   16 files changed, 630 insertions(+), 31 deletions(-)
->   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
->   create mode 100644 kernel/dma/contiguous.h
->   create mode 100644 kernel/dma/lendable.c
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+```c
+static inline void INIT_HLIST_NODE(struct hlist_node *h)
+{
+    h->next = NULL;
+    h->pprev = NULL;
+}
+```
+
+Mohamed Ali Bouhaouala (1):
+  docs: filesystems: update filesystem type, superblock and inode
+    documentation
+
+ Documentation/filesystems/vfs.rst | 181 +++++++++++++++++++++---------
+ 1 file changed, 130 insertions(+), 51 deletions(-)
+
+-- 
+2.43.0
 
 
