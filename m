@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1662E606A69C
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 08:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31705606A332
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 08:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GJzPD/tw
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bX9lnSWG
 Received: by kanga.kvack.org (Postfix)
-	id 3DAFB6B05E5; Wed,  2 Dec 2026 03:52:48 -0500 (EST)
+	id CE4E56B0614; Wed,  2 Dec 2026 03:56:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 38BA16B05E6; Wed,  2 Dec 2026 03:52:48 -0500 (EST)
+	id CBBDC6B0626; Wed,  2 Dec 2026 03:56:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2A1446B05E8; Wed,  2 Dec 2026 03:52:48 -0500 (EST)
+	id BF8BB6B0624; Wed,  2 Dec 2026 03:56:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0A60F6B05E5
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:52:48 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 862471C27AC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:52:47 +0000 (UTC)
-X-FDA: 85498427574.25.8287CE8
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5E1DB6B0609
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:56:33 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 804B0401E4
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:56:32 +0000 (UTC)
+X-FDA: 85498437024.02.D082B2E
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 5556980007
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:52:44 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="GJzPD/tw";
-	spf=pass (imf02.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	by imf27.hostedemail.com (Postfix) with ESMTP id 71D664000A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:56:30 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=bX9lnSWG;
+	spf=pass (imf27.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
 	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796201564;
-	b=0kcjwB6an1OEWt9bmJPteAkAXbnL38dFLAZjSpJ37iyQeGKN+KTxtdA7y9WgtWF0rmi0wK
-	ajArALLcQ+DDDIHb0wVnteqOIBzZbXQKT5ZDqWP89s/B0y4xk/t1fy0fgCXwZnOIJMg/3u
-	6f7zPsTkWlQNp7lPbZe6FLl5C0cTZes=
+	t=1796201790;
+	b=6E5oifbx9nk0DAYbB+xHOuDDyDJDdaFvcGVXxPqKFsPsuMhb+AKEy9btUhPTWBuJytJFhI
+	GRsQO8ETOdNYFOfhJ6flY1VTnE4gHXE+F7lbqogzQkRdM6DzQwcx++Cv66KUyHDCLhsu+H
+	FxJEM2v2kjq+jZg3T/uxkhtxJeKF4Ks=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796201564;
+	s=arc-20220608; t=1796201790;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ALh8HMxgLD5f0AwZjZmrLrPchHCZ1wIb4ZnGLuUBeQE=;
-	b=oM7mOSYxMOoA9g6JbJFvAJH6+Wj/wimoUB7fpYYblZEIDtFCpEnT3h3XPRv9TGHo7jZcT7
-	8rfz3viDl0VoiGc458QAd9FfmqzUo4L4BgshrsNhYFfJ8Kq68XtiV+P3l6XmJFu3Fz0btv
-	FS7UysS/xunTDNH+zq0Cqb0xqYUSATk=
+	bh=ksQhux31GDYu431RmYHcFJ1ZlTKBcSnFX2aLxhWbzls=;
+	b=ed1CW4HUU4hzWSYq1qjrYk2f2P5VRZI0oXQzn0fN7Ri/RIMduSnMoWcU06e7yoPfy4iLUk
+	4g9zyGkHLZUmVFslrIvGB5k25tpAQNeXf93qrrbNGta4XhoVnoyueQWcJmaF+m8EaOptUh
+	/LClwgODTHi/cpYyuPLDeOxQj64Rx88=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="GJzPD/tw";
-	spf=pass (imf02.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	imf27.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=bX9lnSWG;
+	spf=pass (imf27.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
 	dmarc=pass (policy=none) header.from=arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5D1F91570;
-	Wed,  2 Dec 2026 00:52:40 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CC68B1570;
+	Wed,  2 Dec 2026 00:56:26 -0800 (PST)
 Received: from [10.164.19.62] (unknown [10.164.19.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BA1A73F86F;
-	Wed,  2 Dec 2026 00:52:36 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4A4CC3F86F;
+	Wed,  2 Dec 2026 00:56:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796201563; bh=TVsSOcvREiTutqN9uxd5dqLxRts44DBTLjQTDO6swgk=;
+	t=1796201789; bh=eKoCsDgFTUOziK0ouw/u08L75iPLtCuZZnttj5VHZXk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GJzPD/twgCLE6cEFDQitFyO/mgkaUuVXd+2qGvm0AtP2FCNLvmzFWiZpNMKBpgeXw
-	 NyNsKzfBb8yqt4bZNCSoJ0ZXdT1HiF3fgPa+bL9y6vzV4iiUKW690uvn05roulOQ7Q
-	 167UuLKU/SnstLERhMAsxj1j+3fJgHNgNGER8Dlo=
-Message-ID: <fa28de4a-f2e8-4473-a037-4fafcd9ba9cb@arm.com>
-Date: Wed, 2 Dec 2026 14:22:34 +0530
+	b=bX9lnSWGLt8Xe3X2+HeUUast1IJr86+V/zSENjJDVulusvJKe15NP8GQt2urmWFZe
+	 OKyIBIXJAKKkn+1GRl7aFPXIY3SMGuI850AVivSolOoFzu7hlbmH/BKLk04ul+o5uu
+	 5C1A5y1mvbHjohfe9pod33B6H8FFXpCxXp1TTSEA=
+Message-ID: <6a433872-f869-41b1-9e9b-73d5828e1802@arm.com>
+Date: Wed, 2 Dec 2026 14:26:20 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/8] mm: move anon-exclusive batch helper to rmap.h
+Subject: Re: [PATCH v5 4/8] mm/rmap: Add batched version of
+ folio_try_share_anon_rmap_pte
 To: "David Hildenbrand (Arm)" <david@kernel.org>, ljs@kernel.org,
  akpm@linux-foundation.org, hughd@google.com, chrisl@kernel.org,
  kasong@tencent.com
@@ -74,26 +75,26 @@ Cc: riel@surriel.com, liam@infradead.org, vbabka@kernel.org,
  linux-mm@kvack.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com,
  pfalcato@suse.de, ryan.roberts@arm.com, anshuman.khandual@arm.com
 References: <20261123053543.295467-1-dev.jain@arm.com>
- <20261123053543.295467-4-dev.jain@arm.com>
- <cbbd77ec-447a-4eec-a45c-c934c0011edb@kernel.org>
+ <20261123053543.295467-5-dev.jain@arm.com>
+ <bb5c7dd1-7348-411e-9bcb-cacdc1ac0097@kernel.org>
 Content-Language: en-US
 From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <cbbd77ec-447a-4eec-a45c-c934c0011edb@kernel.org>
+In-Reply-To: <bb5c7dd1-7348-411e-9bcb-cacdc1ac0097@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 5556980007
 X-Rspam-User:
-X-Stat-Signature: cor7yokx1sq7ihpdyudxat1wcmmo3shr
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 71D664000A
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796201564-915677
-X-HE-Meta: U2FsdGVkX1998ZiXDb+kMaks2rcEAtzClEmoYa37RJlNNokbLofb/BGNkHZQ3Z/ZxADsdlFa7QO9wylZOr8rQUx0Aqm+0a9d/pF11gBCYsTaTeiCNxyM7hIpV4G4Un6NWV1OOp28Nih6IQceg0topvmTEHShX9TatwtZiNlp/hrlgPAVhjS/HG/FZF+FO2rYSBXzFJpuBgGIkAo/UVXRm5b/R/SkTUAaP9ttZHNom/mWXKNR0Kpwgr7fU1S5aJ1UZyWzD3RCjlnVE1LBmEDKkK1Fa+d4pHgs5cBYe5wwehiX0IcdZiX2dGTa4PkKP96H+8HQihsjvI1zIiEkseM/6KtgBErzdVHIrXh5aAbEGIpJ87nfPYXLQ5UYxJzXWqLAW1/oDdAD9u78iCTwla3QQKx8pZREDS4T/UE3mtr7ZLWF0aja4yPW9Zd/MWP6xnDJ4fqp18o7BKlpdRZINkjhz9IyRGlhargD783KgCnYT7GhglmbZGGYrGgbTeKtdNp5WUhwBrQ0ggpD3QtKJcJc1/2zrZku6e7LatyjxDV8G5GNNa9hww/bi4KlArtKOsWXLeKiTvR0wjY3VCzr4VOVQflCyNc3T3voZOeDWtI1uLDPhE4wYSkx6Ak8nqYqlIzTHD7hDMh6dYrobM2uQrxyTmWFHa+n6u6kOm014ZQMcQEZedjCJs9rG8AZWiaJ0cep2pmccKRp8u7AVNVuOst+sQJYIyvqi3RXvcXf2/UKiX4UthaN8MLyW4paRylXkj+le0ruJya+PU3tRRxLocCzdkbkrzjqxfAzj9fglNs/u7Fw5N3cciIhfABz/fAx966oD8nA21LsYGdaKNgQTt3ojSRCEc8hXg1ZiixKUgbfEFCLHVsG5vf4qcv6OES6YU28s1GL885aLGUBve28/a1HSpUkmqaGC0ezdJws1wgVNlxww/h3qStgtk0K3t+lUR7/SAO5dIPXtGYI3J1pv2f
- D8xx/E1+
- qOUd13LwiHvbmwmE+TUKK+j25Vp5Cz8Rk7n1q1H2f8w5fLKtKQr30lmX/903a6ZZfXMFEbPEOCjYMyKV/jOB+x7i2/GkbhfKBpmKoZrWTJ+zfTxCIi1xVwOkCMtp9yZBTyhRN01avwbwreREFPKj8T7xK8UHiHXWxuBaclqUAJ2sI+cLw5ISUQfbhpseDBvHoV6kkyScQhdOspI0fEFXEV4KW4u9Hz8sRsOyzQHmgRBvkxYxOCbVB+Lyb8JXFAhEZJiH206HB+/s9zbv8YN2sQBEhsXbXozN9vYrYFkIjv3POrCSD6ylOigtz4Y8ygjijVVsPT2oP2f5N5QwObR011bt3hPX9zFD0B5Mu8iNCoCE2IPf4fho6PzV9BEc7roFw6ad/NSvU8wYKIb2dNaCPmqRqgjbFmfD26qDnmftFB3H5O98rENgoyqSsGcaEBaCAEOQFSQja9v8KulDmIL3KNOa7fH85c0QlpTFrB2ZHrXxxkrcYt55o/fJ6HbbQpp08Y+ddi96okEuxvxnv9kQnRZsTLSxKGwK+VH4XMQXy1Q1NC78=
+X-Stat-Signature: 99yrty5m99djmmen6yoj8m1s7ziora64
+X-HE-Tag: 1796201790-330684
+X-HE-Meta: U2FsdGVkX19Zp+eiWghi7gkTM9m4+gW30BmhcfkM+jdeYdQTZ0X6N+dJ03k2FjW63cu4gBG74CtnbD6L3JxTY3ZSRlhqwR/ihb17ONnXDZgD3BOfWb5XYS0sfyGKX8x7b6UHRk5z6a8mqIcQH3vSn1cLcSjkevUie3MslpPCSoor+NLlT7/TiKckS0/GIR2u8//scjvqYyGgDXz0lp462lsfpHOtmVe9oxuGIKnYSmCSBCxZ0F3EXbsko1vmZvTGYY4Veo8PfcfA2PJBIvCd1ZAuKdLlWe2iH9FuhzSMEECliq2rDtbajKV7CXwG1E2pSmUQ7XYODPpAqTtDu6n9LNRVzL72/8mPljmSnzj1l3+yl2dw6nKGiYB2Tu1eeUmFbHv9Awq5ObHgQ0/UwFXsVCfN+tfQwtDjNAV+aRphKXW6ANd4tKl0jlUU/BrTIUpnTTO4uRJAbIPdMFLNETQSE8p848WxAa+bpIwWFOv007qFl/pboHmlNa0qk4P0VPIv0YK1n41iRt1Zm5Mhr5aa0qwKxvT7PLSgSkHRDuAkSV9uMHhPBibi/Qa/EJBgmCoEkEnP/tU7LtMvCvP5hlRpDSKzJqE0ZuVNmqaoZydorjDDDuuEyino0FBcJkAQ9m+vycKv4L8kz+7azx+h9KAtOWp1F/XmMb2H7FAWbS2rPGc6M8Vhhe7WFDub+Fq0eo4QPF1kMeNBsX8YBWSoZX1bAIKfzaTLDv2IPQPAKGqdl2d7Bm8Wkfh29f/16DWY+s+u/ZELoC0gLUgBoXkWfopIA0L72RSv3Px71gMmJulcIh2eOeiLCeUOsCl4FymhK6oJ2frv2dMkxRdLP1LazDs9Y0H2/mjRePyVbBYqM8S0SleZLccnH+5gc4MRwRfQsrVHlIlF20pWqgO6a5l60dK19RmLQQRI+8Gt4y7XCva4TPEhWCKqjjyMCJmwaRlaY3liWi9Fpv7ulIk2wcu+riO
+ KEvY+BLY
+ ccJrr/upMM+6JI+shllbmCfnXUcbdYa4aK8VaegOL3yJd6OCOJqAdkozM4JZL4getxkK69qwwoZQV+1h/lDP5hwOidwud3fmqkhU/uda/1Dm0s8xXWr30HrwGPQQ5MWfYFNA7Nt7a0oZKhCMCDWAVXZzXa2detougWMXXNVUA5+VOKsYlmO9KwUaZed8tYh4ldX+piWeOHc0NYXxvXKmsyEKdzJcvRerounH0W6cWTGFmdJ6u9+q+2w5nNScyoAajqM/KcrspMzt/yxLF5sEkDiDNIgzdXzQnb1ANQwR8Q2r0H7DuCHssyw+3ezApflFjNpwGMA1oBeV7YA8nRJE9QF3L9BIHq4+bDdJDz5YmXPAusVNJVtoKZICGVhrgs7+fLco+M+6blCzPXJajwHP77yhIlIHBNvMmWj3SCdWPwOZmSkr/FU7U7fQkdDNX/uZuYVH2vWI0L1nmwtLWWbSjvf5w+Ac7z42/loPdiwjVoTU6geVoJqNZwk1toP+Z3a4KXwrCx+5BROnNesK62FUzZ1G9E3CbdQWJ5xg20aonFozV0Ctqz3Y6tZ5x4acOjkdeXqJG+HFJ0sm0KRx4BPeg6XRGcg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,116 +105,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 26/11/26 5:19 pm, David Hildenbrand (Arm) wrote:
+On 26/11/26 5:24 pm, David Hildenbrand (Arm) wrote:
 > On 11/23/26 06:35, Dev Jain wrote:
->> In preparation for optimizing large folio unmapping, we need to reuse
->> the page_anon_exclusive_batch helper in rmap.c and rmap.h and obey the
->> existing use in mprotect.c .
+>> To enable batched unmapping of anonymous folios, we need to handle the
+>> sharing of exclusive pages. Hence, a batched version of
+>> folio_try_share_anon_rmap_pte is required.
 >>
->> Therefore, move it from mprotect.c to rmap.h.
+>> Currently, the sole purpose of nr_pages in __folio_try_share_anon_rmap is
+>> to do some rmap sanity checks. Now, clear the PageAnonExclusive bit on a
+>> batch of nr_pages. Refactor the function such that the clearing of the bit
+>> can be done at one place without duplication.
 >>
->> While at it, change return type, start_idx and max_len to unsigned long
->> type for future proofing against THP support at >= PUD level. Also
->> make the helper return the anon-exclusivity state through an output parameter.
+>> Note that __folio_try_share_anon_rmap can receive nr_pages == HPAGE_PMD_NR
+>> from the PMD path, but currently we only clear the bit on the head page.
+>> Retain this behaviour by setting nr_pages = 1 in case the caller is
+>> folio_try_share_anon_rmap_pmd.
+>>
+>> While at it, convert nr_pages to unsigned long to future-proof from
+>> overflow in case P4D-huge mappings etc get supported down the road.
+>> I haven't made such a change in each function receiving nr_pages in
+>> try_to_unmap_one - perhaps this can be done incrementally.
+>>
+>> Add two WARN's: check that the batch is entirely exclusive (for PMD
+>> callers, need to check only head page), and that there are only
+>> PTE/PMD paths converging into __folio_try_share_anon_rmap.
 >>
 >> Reviewed-by: Barry Song <baohua@kernel.org>
 >> Signed-off-by: Dev Jain <dev.jain@arm.com>
 >> ---
->>  include/linux/rmap.h | 18 ++++++++++++++++++
->>  mm/mprotect.c        | 25 ++++---------------------
->>  2 files changed, 22 insertions(+), 21 deletions(-)
+>>  include/linux/rmap.h | 58 +++++++++++++++++++++++++++++++-------------
+>>  1 file changed, 41 insertions(+), 17 deletions(-)
 >>
 >> diff --git a/include/linux/rmap.h b/include/linux/rmap.h
->> index 9f5bfa317a5c..ec1e85855be1 100644
+>> index ec1e85855be1..d65de8184ecb 100644
 >> --- a/include/linux/rmap.h
 >> +++ b/include/linux/rmap.h
->> @@ -106,6 +106,24 @@ enum ttu_flags {
+>> @@ -746,17 +746,25 @@ static inline int folio_try_dup_anon_rmap_pmd(struct folio *folio,
+>>  }
 >>  
->>  #ifdef CONFIG_MMU
->>  
->> +/*
->> + * Get max length of consecutive PTEs pointing to PageAnonExclusive() pages or
->> + * !PageAnonExclusive() pages, starting from start_idx. Caller must enforce
->> + * that the PTEs point to consecutive pages of the same anon large folio.
->> + */
-> 
-> Can we just add kerneldoc right away?
-
-Okay.
-
-
-> 
->> +static __always_inline unsigned long page_anon_exclusive_batch(unsigned long start_idx,
->> +		unsigned long max_len, struct page *first_page, bool *exclusive)
-> 
-> s/max_len/nr_pages/
-
-Okay.
-
-
-> 
->> +{
->> +	unsigned long idx;
->> +
->> +	*exclusive = PageAnonExclusive(first_page + start_idx);
->> +	for (idx = start_idx + 1; idx < start_idx + max_len; ++idx) {
-> 
-> ++idx looks odd when not used in a statement.
-
-Huh? ++iterator is pretty normal to be used in a for loop. If you want
-it changed to the common idx++ then that's fine.
-
-
-> 
->> +		if (*exclusive != PageAnonExclusive(first_page + idx))
->> +			break;
->> +	}
->> +	return idx - start_idx;
->> +}
-> I'd write this as
-> 
-> const unsigned long end_idx = start_idx + nr_pages;
-> unsigned long idx = start_idx;
-> 
-> *exclusive = PageAnonExclusive(idx++);
-> while (idx < end_idx) {
-> 	if (*exclusive != PageAnonExclusive(first_page + idx++))
-> 		break;
-> }
-> return idx - start_idx;	
-> 
-
-I am not a fan of writing while loops when we could clearly write
-a for loop :)
-
-
-> ...
-> 
->>  /*
->>   * This function is a result of trying our very best to retain the
->>   * "avoid the write-fault handler" optimization. In can_change_pte_writable(),
->> @@ -173,16 +157,15 @@ static __always_inline void commit_anon_folio_batch(struct vm_area_struct *vma,
->>  		struct folio *folio, struct page *first_page, unsigned long addr, pte_t *ptep,
->>  		pte_t oldpte, pte_t ptent, int nr_ptes, struct mmu_gather *tlb)
+>>  static __always_inline int __folio_try_share_anon_rmap(struct folio *folio,
+>> -		struct page *page, int nr_pages, enum pgtable_level level)
+>> +		struct page *page, unsigned long nr_pages, enum pgtable_level level)
 >>  {
->> -	bool expected_anon_exclusive;
->> +	bool exclusive;
->>  	int batch_idx = 0;
->>  	int len;
+>> +	/* device private folios cannot get pinned via GUP. */
+>> +	const bool pinnable = !folio_is_device_private(folio);
+>> +	bool exclusive __maybe_unused;
+>> +
+>>  	VM_WARN_ON_FOLIO(!folio_test_anon(folio), folio);
+>>  	VM_WARN_ON_FOLIO(!PageAnonExclusive(page), folio);
+>> +
+>>  	__folio_rmap_sanity_checks(folio, page, nr_pages, level);
 >>  
->>  	while (nr_ptes) {
->> -		expected_anon_exclusive = PageAnonExclusive(first_page + batch_idx);
->>  		len = page_anon_exclusive_batch(batch_idx, nr_ptes,
->> -					first_page, expected_anon_exclusive);
->> +					first_page, &exclusive);
+>> -	/* device private folios cannot get pinned via GUP. */
+>> -	if (unlikely(folio_is_device_private(folio))) {
+>> -		ClearPageAnonExclusive(page);
+>> -		return 0;
+>> -	}
+>> +	VM_WARN_ON_ONCE(level != PGTABLE_LEVEL_PTE && level != PGTABLE_LEVEL_PMD);
+>> +
+>> +	/* We only clear anon-exclusive from head page of PMD folio. */
+>> +	if (level == PGTABLE_LEVEL_PMD)
+>> +		nr_pages = 1;
+>> +
+>> +	VM_WARN_ON_FOLIO(page_anon_exclusive_batch(0, nr_pages, page,
+>> +					       &exclusive) != nr_pages, folio);
 > 
-> Is that only oddly indented on my screen?
+> That's a bit nasty. Better embed that in a #ifdef CONFIG_DEBUG_VM block and make
+> it readable + throw in a comment.
 
-I'll fix that by aligning "first_page" below "batch_idx".
+I can add a comment for sure but how does duplicating #ifdef CONFIG_DEBUG_VM make
+it more readable? I can write it in a single line too.
 
 
 > 
-> In general, LGTM.
+> 
+> Apart from that, LGHTM.
+> 
 > 
 
 
