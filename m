@@ -1,62 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 971EC606A33A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01B56606A691
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lDnjxmvd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nxcw9n/C
 Received: by kanga.kvack.org (Postfix)
-	id BA5526B05E4; Wed,  2 Dec 2026 07:38:47 -0500 (EST)
+	id 1457D6B05D5; Wed,  2 Dec 2026 07:38:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B7CBF6B05F2; Wed,  2 Dec 2026 07:38:47 -0500 (EST)
+	id 0F58C6B05F4; Wed,  2 Dec 2026 07:38:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A441A6B05EF; Wed,  2 Dec 2026 07:38:47 -0500 (EST)
+	id 00BD56B062D; Wed,  2 Dec 2026 07:38:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 865316B062B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:38:47 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 22CA7802D0
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:38:47 +0000 (UTC)
-X-FDA: 85498997094.30.FC297F0
-Received: from mta1.migadu.com (out-2.mta1.migadu.com [95.215.58.2])
-	by imf12.hostedemail.com (Postfix) with ESMTP id D21A34000C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:38:44 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=lDnjxmvd;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8FA8D6B05D5
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:38:54 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 28D9B1202B1
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:38:54 +0000 (UTC)
+X-FDA: 85498997388.27.08A6596
+Received: from mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 1493E40007
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:38:51 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Nxcw9n/C";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.2 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
+	spf=pass (imf01.hostedemail.com: domain of cui.tao@linux.dev designates 91.218.175.77 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796215125;
-	b=fB9yG3Wv4//1CjlERhhd1/sjT+TzlFYOTlVTQbxP4uSyPd0YWHQGYBg35CRqyMH7STkPsh
-	Y/ZL4Naw6Xp++ksNLuePFWeUyTBYnOm4qbT9df8Y91NcijBvB8ckLss5gcH3GLEWq56DNd
-	I6MG5PO+F8eYEsbQBsm4rxaC7bdfxmU=
+	t=1796215132;
+	b=qa3kqaFTl8H/mMlMOtyA1ZGcgfgAIntLfsnHKZJM1hyv4Hba/7UvdxPZlm5pY47fZTkOc2
+	pXLR5wMVECLK5JZD49WzyEawRPGhNlvn3vA3GqRUVO2GyuwAIhCEtBoxwkhuX5YuusTlgV
+	fhoIe67uRY/Kp1RpnSBa7+m4WGGysWM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796215125;
+	s=arc-20220608; t=1796215132;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=VAS9ZG9YHcUPgNEDJywxblnbdwuvMm2dqFUYayH99hQ=;
-	b=biIOJ6e9QldoaRCJqxL2mMwOUozU0WDSH7EE+ziarsFfJjHpZP0O0cyz+5whodqL+Zrgnn
-	KxHRq5bIfedi0bUR/zpcl3jfBcmWMGnFGGFYmMgInk0uzsYB/6zoFv/bAVllLxs2pZSt31
-	sJqmHIGTy6gFRMrKBHue5wNsMbPqWjA=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=3+egCpzg7k8NzogBePlJVkispCuOIsrRxb74e6FNBdI=;
+	b=ylPUjZowH82NITtwCzcKBvbyBzX5oUiuGWsDqkEPe24wwkZHxqNIieToguacFxkfVENqv/
+	S6s5m9apWRnbFiwBTrVgq+I3PoymCKSlNlHtrHgMEidJmH3EeWCO761d0U8dArh5HMQVsH
+	BQeCInZWO80hFBDomQYHgEneVd0O9II=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=lDnjxmvd;
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Nxcw9n/C";
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.2 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
+	spf=pass (imf01.hostedemail.com: domain of cui.tao@linux.dev designates 91.218.175.77 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=UsOo+MSNupAV3P3f1HTSIvtnWY0qmrdFCarYZ3U3OJM=;
+DKIM-Signature: a=rsa-sha256; bh=/l/JWtM8MdybAAvfq7KaB2mnZyCGmRI7+4qyUDaeVrs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796215123; v=1; x=1796819923;
- b=lDnjxmvdVn5ShLZWu476NSyqD6lsQLFnAdQYp8wKz3Pkgi0FS9mLHv8N1NQShSrzj95DicYx
- svYaKDqGvJdZSv7iiB2EyoFNLtM4Lo2yFk94detwCalRdJFrrIbmlsLmfbha/r9SPwgUAmej2Eq
- aA3CngrCYRRn0JlAiHi0Dfp8=
+ t=1796215130; v=1; x=1796819930;
+ b=Nxcw9n/CgDTDdsQq+/hSq8cQSVo8iRWB92wVTi2jZ8kbyKA4Q2MUoysDIkxI8a89DVIdJtbG
+ DyuL3DPaBM8gubv7Ir2Xyv2efYoN9M0+Y2kPI8hV5Az35XHYPLDwBO16Fg5H8J5Bl3esHRy0nbJ
+ ZpES6HM+Cdo/huNwME8u6BvM=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id e8bfbc4efb33a328;
-	Wed, 02 Dec 2026 12:38:42 +0000
-X-Mizu-Trace-ID: e8bfbc4efb33a328
+Received: by smtp.migadu.com with ESMTPS id 6d59283daeede9c5;
+	Wed, 02 Dec 2026 12:38:50 +0000
+X-Mizu-Trace-ID: 6d59283daeede9c5
 X-Migadu-Flow: FLOW_OUT
 From: Tao Cui <cui.tao@linux.dev>
 To: brauner@kernel.org
@@ -70,26 +71,28 @@ Cc: hughd@google.com,
 	linux-fsdevel@vger.kernel.org,
 	cui.tao@linux.dev,
 	Tao Cui <cuitao@kylinos.cn>
-Subject: [PATCH v2 0/2] tmpfs: fix casefold flag inheritance and document mount constraints
-Date: Wed,  2 Dec 2026 20:38:32 +0800
-Message-ID: <20261202123834.2439906-1-cui.tao@linux.dev>
+Subject: [PATCH v2 1/2] shmem: do not inherit FS_CASEFOLD_FL onto non-directories
+Date: Wed,  2 Dec 2026 20:38:33 +0800
+Message-ID: <20261202123834.2439906-2-cui.tao@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202123834.2439906-1-cui.tao@linux.dev>
+References: <20261202123834.2439906-1-cui.tao@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: D21A34000C
-X-Stat-Signature: jt7dakcneemmk71o3csrzbumyhut83b6
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796215124-478491
-X-HE-Meta: U2FsdGVkX19kGeooEAct+gim0+AY8ra2XxJdwyWdzGESrJz+Lo2gp2Z5O+2gq54D4YpmCcNsLcF1cQUq+y848wXbwR8OaNRCs+tvQE3Fp3ukUnYdBlk6zLeOkPrT32dMUOCPTVlZPdmgZEGVEx2uSWhMPPiAK+3Q723w0vwTBZ9EKYqHexnamQLZb6IQYHQbjQismS3qa9YoMV44sG9t4tbRWC/7nV3BPBIj1r1E8b0QVyCiYLOm003sFT4TdPd3GNi6LWqViAGudUIYSgwk3kkvla/wuwx0w7DARPpXyyVbx7q9uLXvCU6PLVtDHpTe0bLi/29UBYa21qYM8wkOFH5nCEVXYUqreQUjHd0RLJsXmZsoUNj80ljYkmsCfrS39J35oQ/ttSrRgM5Lu0ovcsoZkKIce+4a0RfQDpDf23EoQuFXiu9KCGBk3/NkFhaJhmKRx4JH5+oidIahF1ZUcJtrnVRH+2zjWcUCFHfY3JyHFKHH37KkZK8mAjXo/j0HwXwlIuyA1qUJHVchKSQ+7ijor9WzX+kDsrkO/V3jKsUv2qnYgK9ywXFKlpiNltkIyE+eknCxwMCwnd6pSGUN4IEN0byZcmgtpQYkbh4W96dr22Or3feI3ge4Vzm5+4IOMeDI7U8J5lMMsHirgf9SyhBhzdXVgdiFmqJMJvjFX0fMu5/0+i4h3HcOomSEGx5xg4AlBaNpwD62CCcwve/WnH/luQ3Ew9F0vL3m0K6DrN7EEbfun1K8ppWOJMJCFmyOABPV7WL8tMTGCckIOJLv+tRQikO4Uo3ULVjLP12+aV4bbrkv4E33hZ89K/LLiVBdltZSpjGzTf3912CqKT8c29kVC8xjN5AyuKbU56xD/3qvYzh/TWhG7bQjy2fCZoCTjoTt6fhtAq206JQR7I4kVC0QbPSfRjNQIxe7PsiW03cDcRNQ6lV2zxPuzFcWwHWZDv+ymLp6GZQs9KB8dFU
- vK6PfoSk
- lzfWI4yxMESjm9VXIaQFupdaPvBI1mjT2IbqVjWT4tjRklsd/8ZaBjoF4n94wMxtwucHWT8AEhOtft9Gx//NBCY3RY2rUU5a5Mt1VRgOXsorpGo3WUkwKixKmaH9S8+LfCvrdczK90CQVNYbX7d9YBEcgG4Cg4ED20tLChJMDgIa99F53WFcKjuNePBh7FhhAJS0JCfi85ZM0lxwlqCW/xtBHFJnKUudVl6GzVtFaGk1wG6ehYTVPHPanq4fNJdTlen0aQykWebM1Lo+3VUTcS+93/DVYHwVJzw5QVARUPEYCFGoRfDU24Pk5j56E3SolyrRBtBi7pRPBlM2FMD/8FPyJFYpFtcwd5BPg6Y0eW2EPAikRKe1JLgUiAtQUL1r+xAwsqKK5B3/MCKCbuQC6jhqofdv/qFLyJfwtGGN09mXeEUpSuUREEvH8kJJVGEd3zWD5sLd8FvjM2xb23P04uX23zU0I0w0O3dy3dxOgwts7KhTddrdrImOGnQ==
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 1493E40007
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: n67b1jug4yhnwc88tiu1qc1p19kwcgjf
+X-HE-Tag: 1796215131-727157
+X-HE-Meta: U2FsdGVkX19pNbhoLjMAVV5uEbNmyUUFcw/3EZ5MTSVpQ9CNEJ50HLRR1iif8KgjdsamqwVyvnF7QJ0iLd2RKQcocemIpwB4bRMk+c0fHVH0b87X5ouIkv9bPJaSy43NmOgHAX3RjcA/k/4Wa/9gaEE0y2W77CY/AewUqLVYRwLRAmcXiYpj8zfVsQ++Jyqp4vucUP0aXOEwCbcXxp7Trj/Cz39cWphBVmaAUP6VxiCoyIv9R5iycjzOkbfXGYRAyJ4SkL/HDYHPauRot9PDRMtRK3qq44LEl+xwjiJInRTe77+3NmcSJeOC/0hEJ6uUZykcOvHe+d09ch7q54Dn93cpbkd+T8gI8osq/LQ31x+LwuAZYEhmSOf9kGH3g5Jz3buW2Hnw9vvCTwTHxw2hD1TTyz9F2MsyQFK4ap0B2OTZSSaFAozMEoW66xeYVtPgEdd0EwmfRGy9nlAIaWF9a5i0x0lrznngEnJjlTf9nLmaGbMKFS7N09iCdXmAlQmKvBJNl8uoQphXWrFIyTtZ1ve7zz7XBL/UnAzp16UNFPZYS6902ndHF/imX67b0u3XSIWnRXMTr9KUqYo2BJqdFtjZ03X3yISARda4OlxHslYswkrTH4Tr/IMW/NUFRAnOp1XPRN4jHaCwhfyr9I7vtzkdnNXlVEnhoDBQNedLWprZtn1/kp09ytZoOIgHAw7BiDW6eLfjQYVz49dmlYPccA5uznBiC9aO7tdo6tI4qoNGfsg8rtJL0ZJj6c1sWLf5Q7sOJzBC7GErXNRNaJPYrwJrdJFUGomCWvS9TCIjlLDIeAVjKabej3aDFDEi1kECekNCBP0F+3o/SEuv9+OOBtyFAz8cpeIwMpsltTUIbX/VKR5txV9rtQH3xKsVyzcGkVbQFbI11wHwGBD6rbwy+l3Jx2I0XRfrMVn0GbLP25AlCtgO0BxU9LXhT/QPh0BYm+mB+yvwBN8/RYp/KJM
+ hJVergxG
+ HzFW54tyAQ/wLlQh05c4nsWLrIOuubcqeCmFHHnRoHvKIF/TxHxha+C421/GKBvcs+U0I4Z9JeBadcHfz3K1GTiAfsHc95u2GG+kUuidSOkVQxMdXK5ntzsJCTv5df4zm/I6XiRtfqKQuV4r43zW96VZaJpmemaw7NON5o8/c93ARH7HKqeUqLT/fjj6V312B5bSu+UYsIhcOToCNV4ZDU/KodaMG7RSkqrxFSw8m5OwOFjbD8M16RKlKcDEO7Mu9JEhCWNK1vRshlL+6Ugo5fikCfuIAgtBGPbWz0fW9W7dOEYPNd4AnKPwZZJu20aE4br++PiMX5hmQqOgZlfDRS0jOhhXBsDuP9h+lA5ld/DmQjdh1V2LfaYdSJfTB9jzly3BiixlMqrYMEdOFvKYtUo5C6PGHc6bjjFI8WRRs8pNwi5aub+/SriP0pDJcGGilOhEcDDTfJ2oQViHcp49mgB0zLrF2y+6MPuC3ncIHUa+9cAVR2s29buaH+gPEwtxNDuCMpSp4grFNGM1dPkVxwrgPj+IeBk/LAJUKSxtznaK0c8whijrkj0P7h7Ztfl4t9SVEwiwKL0hrZfk/Lasah7aBGI8K1gsIgRWI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,43 +103,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Tao Cui <cuitao@kylinos.cn>
 
-Files created in a casefold tmpfs directory inherit the
-directory-only FS_CASEFOLD_FL flag, which shmem_set_inode_flags()
-then rejects with -ENOTDIR on non-directories: the inode records a
-phantom F flag, so the value FS_IOC_GETFLAGS reports can never be
-written back and attribute changes via chattr fail, dropping
-NOATIME/NODUMP from the same request.  The casefold mount option
-constraints that commit 5cd9aecbc72c ("tmpfs: Add flag
-FS_CASEFOLD_FL support for tmpfs dirs") landed with are also
-undocumented.
+__shmem_get_inode() copies the parent's SHMEM_FL_INHERITED flags,
+which include FS_CASEFOLD_FL, onto every new inode and ignores the
+-ENOTDIR that shmem_set_inode_flags() returns for non-directories.
+A regular file created in a casefold directory therefore reports a
+phantom F flag via FS_IOC_GETFLAGS, and chattr, which writes the
+full reported set back, then fails with ENOTDIR on every flag
+change while dropping NOATIME/NODUMP from the same request.
 
-  - P1: mask FS_CASEFOLD_FL for non-directory inodes the way
-    ext4_mask_flags()/f2fs_mask_flags() do.
-  - P2: document the CONFIG_UNICODE prerequisite, the
-    strict_encoding pairing and that both options are ignored on
-    remount.
+ext4 and f2fs mask inherited flags by file type; mask
+FS_CASEFOLD_FL for non-directory inodes here too.
 
-Testing: on a VM with CONFIG_UNICODE=y, before the patch a file
-created in a +F directory advertises the F flag via
-FS_IOC_GETFLAGS and chattr +i on it fails with ENOTDIR; after,
-the flag is not recorded and chattr works as usual.
+Fixes: 5cd9aecbc72c ("tmpfs: Add flag FS_CASEFOLD_FL support for tmpfs dirs")
+Reviewed-by: Gabriel Krisman Bertazi <krisman@suse.de>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: André Almeida <andrealmeid@igalia.com>
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+---
+ mm/shmem.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Changes in v2:
-- Shorten the casefold inheritance comment per review
-  (Baolin Wang, André Almeida).
-- Collect review tags from v1 (Gabriel Krisman Bertazi,
-  Baolin Wang, André Almeida).
-
-Link to v1: https://lore.kernel.org/r/20261123051629.2547645-1-cui.tao@linux.dev
-
-Tao Cui (2):
-  shmem: do not inherit FS_CASEFOLD_FL onto non-directories
-  Documentation: tmpfs: document casefold option constraints
-
- Documentation/filesystems/tmpfs.rst | 9 +++++++++
- mm/shmem.c                          | 3 +++
- 2 files changed, 12 insertions(+)
-
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a79e9b82d1f5..a674162fcd3b 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -3352,6 +3352,9 @@ static struct inode *__shmem_get_inode(const struct mnt_idmap *idmap,
+ 	info->i_crtime = inode_get_mtime(inode);
+ 	info->fsflags = (dir == NULL) ? 0 :
+ 		SHMEM_I(dir)->fsflags & SHMEM_FL_INHERITED;
++	/* Only directories inherit the casefold flag. */
++	if (!S_ISDIR(mode))
++		info->fsflags &= ~FS_CASEFOLD_FL;
+ 	if (info->fsflags)
+ 		shmem_set_inode_flags(inode, info->fsflags, NULL);
+ 	INIT_LIST_HEAD(&info->shrinklist);
 -- 
 2.43.0
 
