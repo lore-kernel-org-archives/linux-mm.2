@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DFA9606A329
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D23B606A331
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIhxZXi9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzvbP6m+
 Received: by kanga.kvack.org (Postfix)
-	id 0CB006B05D4; Wed,  2 Dec 2026 09:20:01 -0500 (EST)
+	id 70D5C6B062F; Wed,  2 Dec 2026 09:20:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 07C8E6B062F; Wed,  2 Dec 2026 09:20:01 -0500 (EST)
+	id 6E4F06B0630; Wed,  2 Dec 2026 09:20:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ED3676B0632; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
+	id 5FB4F6B0632; Wed,  2 Dec 2026 09:20:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C53916B05D4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 048A41A0357
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:54 +0000 (UTC)
-X-FDA: 85499251950.21.D2A98CC
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 53928180003
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:53 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QIhxZXi9;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 24ABA6B062F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:02 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B248880334
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:20:01 +0000 (UTC)
+X-FDA: 85499252202.17.A3A33C7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 0362A140007
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:59 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IzvbP6m+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796221193;
-	b=dylo6N+LoiDXA+RwLXnGyzOIR8QYTUCVCg3EoHJp0ad9jtIy+Vu8MkdxZ7/A0tlY+Rkv67
-	8YVtwet7Yp09D0CczX24V7pKfmKn98OVKkM9oxV8RWTkSd8hPMWauwbYjMN7zVbVF/Cvv2
-	Ji8TTvdgkeMASFxzHvoNDJvDP3kX1sE=
+	t=1796221200;
+	b=7d9T4vyhzoEIFyMs5TMh8e3tOcuqWiBIqmZR4Q5MY/xBDQVJUNJ4JKPnhrgOb7mcV89Kth
+	y26g5BXIPlZzSeMNQVQQ2z2xaeP4sH8WeMNBkxeKPaGj4xwfATGgTcBXk7/R31nsMJSTEX
+	E+0RkUvSjNzTA3yQlzS+LnSBwXYt0yM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796221193;
+	s=arc-20220608; t=1796221200;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=z4ycNy2eD8NiVYInQ0dz0BKhI6uptK9knE0UbFysGxI=;
-	b=gSSUzP5AhY95AYZj0/cuyW+8G3EJ8+0lMShbfnNP8D4thEMdHuwOfy0az3vv4ngcfDJ/bS
-	n1N1UJWpzGj66qcz5oNeAymTcDbI7HExwJLt/2v++OYltYycVBlGRf/fRRfPsPHaOmdAJe
-	4paziUNykAeWMyEsFIoMhvRQGehi/Zc=
+	bh=Lit+/XKQNZImHC+ONu0vaOGgmqurhU7Xz2ps6OYmDS8=;
+	b=SYMS60VhWC0D8vNoHxFhIO5EkEyI2cua/fm54PSES9Klk2YhagcQfcfp/ykhDPq840wI1i
+	4/PWNaEAaXGpTZJXUJ1WfTpgVCnJe9X4hTXsbQ/t2Td22F8T3ckBBIwoiRTLyL9NgBYy4Q
+	mnYEEfa1Io4ihdoiXtt+GSpbFo/M7GY=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QIhxZXi9;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IzvbP6m+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A1D1362856;
-	Wed,  2 Dec 2026 14:19:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C661F000C1;
-	Wed,  2 Dec 2026 14:19:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4D8DE424CC;
+	Wed,  2 Dec 2026 14:19:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CBB1F00899;
+	Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221192;
-	bh=z4ycNy2eD8NiVYInQ0dz0BKhI6uptK9knE0UbFysGxI=;
+	s=k20260515; t=1796221199;
+	bh=Lit+/XKQNZImHC+ONu0vaOGgmqurhU7Xz2ps6OYmDS8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QIhxZXi9ANhkGEGiEiOU2SxyNUV/2TUW8Zwz3iqTD6u/jMXc4vRONfR2RaHtFf5uw
-	 Esj4ksJ/fw71Ytzhv+CFtVgmMdpxthWbMEADSf/7sfEF4FIXvTMOcy1nG3l55jx/3n
-	 bcLfRAFF8PeTPCnVMLE6Fs2D0PMi7MNGbLHMt2Mq8JHYjgKdb6mEC5mFwlVB3a4f6x
-	 avpWLDrV6Drt5IdBOVMORU+Xf966of19sl2kO3+TGVXnnAgDPIJkc9CnOtB7difJUj
-	 LBXqRbfXNL3zRvNKnXCvAhjTWRxXyUOGv1tH68+wW3djB/080uU3eySM9cT/vye0f/
-	 Du7Ra4t7aOLZw==
-Message-ID: <sashiko-outbox-245939@kernel.org>
+	b=IzvbP6m+qTgr7xUycPsZYtKwBoPnjVm51Skx+v3WHGJzIT/yOCosyPYKMNFZJWKz5
+	 szA8gDKC4XKE5eiJgNE15ni/RBi7SXtHKd+JPZNwtu4cayhJrEiTZSPsTKUvwvVTD0
+	 99VEKQn5wO0LXTF1bYZPqC+yCqpdFryHI0SwMmzMyLTSo6+e4Wq9JrFLmRD7GmDVcu
+	 +XqFKcaiJJQYjLAvy1ewZ+9L+DniplsQWQp5w1IWwf3HPo03p/3tyJctXIQ1zpeM9J
+	 jy8T+3y4aWUDdo9Aw7Jcy5q3wVgTc3AbrRN8Jnnkpp0djhGX1LkW1I5mQ0s4CaaTu+
+	 4wUmHHrsNhHZQ==
+Message-ID: <sashiko-outbox-245945@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
- driver (dcbm)
+Subject: Re: [RFC PATCH 10/10] drivers/migrate_offload: make dcbm correct on
+ shared, out-of-order engines
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Daniel Byrne" <daniel1.byrne@intel.com>, "Shivank Garg" <shivankg@amd.com>, "Ravi
  Jonnalagadda" <ravis.opensrc@gmail.com>
@@ -90,24 +90,24 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kern
  Day" <michael.day@amd.com>, dmaengine@vger.kernel.org, "Vinicius Costa
  Gomes" <vinicius.gomes@intel.com>, "Frank Li" <Frank.Li@kernel.org>, "Dave
  Jiang" <dave.jiang@intel.com>
-In-Reply-To: <20261201141259.2124188-5-daniel1.byrne@intel.com>
+In-Reply-To: <20261201141259.2124188-11-daniel1.byrne@intel.com>
 References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-5-daniel1.byrne@intel.com>
+ <20261201141259.2124188-11-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:19:49 +0000
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 53928180003
+Date: Wed, 02 Dec 2026 14:19:56 +0000
 X-Rspam-User:
-X-Stat-Signature: q9gdms5bn5set3ka3jyxrch6kj5ft1xt
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 0362A140007
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796221193-190148
-X-HE-Meta: U2FsdGVkX19S5T6PkKJP7qsyyokd+LPHacdJ15SeJbFmjAUOL8zTG2k5UrSH7yh/st+yXjQ/Y3J0VLXWyQvSts1dEt+sseN+f9nSZxsjf107CeBnlrdZNOW78DJg4ikGoAqyNZf5JuOUeDGZEmgPECYsMQDGhN/bC8Kjg9mj2OVAXEpUPSzQoZMIbCE1m4VZOzLzJ37nTAMgrg3jWalEMGvoADfKisDjvdItOwDwr7oDciqX+DN86DHM59Qdf/j1MzJnec3EpgqWTYqJdussU/1ZnyC/9DpmCFqsBDi+PoR2JmGomqHBQfkjVLkIWcukoNK/dxuFJJubFWpVRn8yKm7vwrhtx6brKQvFKuYxqIZMeCjJlyOGlEJBPLPqWzzqrXU6eXM0rgzw4RgELSrOSWe3oHtWMISM/yIYaogPwUmjcYIEVSPDWBUk3Sh03ZuK+KXARvcWHSJn1Sz5N1iAeHFelwvyeyovI9qfKOZc1j7AUIKJpcxZ5BWY+Kolu7FDr+TgSgkISYwbfSmAL9t/NVHUDhCI6YUm/3jQ4ShHfwlXy3d3dQI+5X8KKNN2P6BCfwjjtjNqa/oeuxo9vjbXRLvafrxXWhu7kiMPxdXxFrgBFo5owXttgh3nOc97fmpDfQ7fhbvnmKqa4fSbDlLpnmkIXgIfbyXTezGC+id8bd5uEuLhVF9/zUjEiosUWD2EVi4PgB0OWV3K5rWkEzpX5sD9k8foe6Z3EIaoKrKQg1l7womutTkMkcQETNekVlCTU6g08TOnw0TSCZpetEs9oNejAk1u8yO8EAeoAV0qEXIShav+CqyfEu3o0iBt3LgxZrp5WAf5iMgWmXZrLXx7anPEbntyi266a9H7DWOkPEp7IifeusMN989rnMqXiTcD9/czINpfZR7EnG8F9MuX165ISqQRH/itFHPIx49RXKC8e/n5lQ3V1q7Y3hapTBpP6eja6IuwO3oJg4SaZ4M
- promb9Sv
- ksZDkpj8rf+hXBjBKZOSAJR2ak/dVc+GQ2+G1PyJ6CXD0qoCbsacApstOBomQK8Df4W/lRZi+PsszrSLkziJY1VdTOD3LzHlDVIv4sQKLbLSD8wjkpxEZvIl1eO1c8H1TyGa5wfC5n+G6wTx+vFamgTfrTkgeSd7EAmA4N4C/feKY4poNukUaE3IdNR1S5iCybdqKhZPIyb+BDSDKNl49uKQJdbMm5xFyJW6O8yHb2C5OnU8Asv6cRcAL5dozR5k7ZoYsUC4vDNdZS8K4aEr3ilZ7wmOyhp5fOPactfgkcl/IMt2R5Gr/IUrpK9LnXwX3kP85Ok5qlwHTfsX7FHMje66fADbU4pCpTsZP8HQxkHxnJSr3qwmoHpekFCsKiDOpsEzGLq9UaH9Xa65bAzaKWefHfw4uSD9HhlgKr3ggU9zet8uERvrivBSiBXt98e+A01kVdF+padWorw7dR7qFP78yQM6oJV1b/w4Kcw/5IIC4PL1a8BvH/y1Mw8HuIzoIndSJfSS4vxRgw3LfDfPS2uVRPACtfSyFfBWhsHQML6eCaObQ5zW48c1z33LRUT5MCqFM6g5179JXjyLfrDkGhzq7BNdLpVSSpweKk0O9LuCBor3B3uoQUrNz0QtWDNm/01QNLhIinozVi3rC/jS+FQj/fbR0YdQSHzo0VRyCrEOz9fDdCo2tU7gJZFsiB+NM2FLVJD+376sptk+/xcx3vT8uQWuza4vaALoOaBMiSiD9HScvEHub83+oUBOYh9gdOdZAnk6Q4rMTxRlhGYjQ7kU1urd2naJpD7omDa83pBdHGtBeipNLq1g74NH/TSkP33ljbWjL49JDrHvFZDisntp356jbQtv2Lfi/apODKTnPYNzolq4qoiiiFqYFrfipqgWrMK+hk7XMkHkbMtBxOCqt+mcYjyx8t1AT4mYT82humGt/8Ur/u8e45PzNzClpN16VZjEbFf9XS08=
+X-Stat-Signature: 86i9bw4ugiferi86ymam8rki9c48iaxx
+X-HE-Tag: 1796221199-104389
+X-HE-Meta: U2FsdGVkX1+rYGJZ0w8OC6T2SvCc3996MT2FwmVd+eJlJEEzlQunZK+72HuSttyF3sKO4heCTwvYqBfPRLiBOo290o0ZXG/3ZQqCJC/Z54auiPNcwp67WLmqgT4My79T5uRKNyfXOylJoYnogpIsaoCdjoscZ/efTuWfv01WjlUATRmTFty98ATiUgnMc8R+wiI9pZwWPnLDkU8vZw2P03+BAG6bz2ysvSgy4cK4n6Yy2ZXcxlkuE49fI4gt5A3Gap5+Pn/RQi30HLJJ5V57hl4O8b1XR0tCOBNwfur5GBCviBlFsfWkeTguy2U3eTRV/c6gG9ZbfPmBj4NQD18f9eUwGqTusI/Ur4bQsbdGw8xNwHqLHRqsYrYzaq+/DJ2UvBrtO43WHCy9rOi8P51u/PW8PbueMM1oXNoAusvCLnWeh1RsPawTXMBL8Xih+aBycgV2tj5uYLlaneydNQOUuZK2XeWcXpq4Kkaovb5IQj8zlXLh6nMpRYT/viHxz1RXwV62vMwXFqBFvzHN3Rc1uQyiU543vtGPJtjSMXxvhsanMXo+nlDUCvUKOy2b67qHMj+ZSjsGaPYmdcaEAcbrqi2nx3f71Wg6kG9uKnsSfEwjEuR8jpMJU0mSi/WzuTmJSsZsTUlBCiNhdbXWAKuOge3J7ItWhJdlyylrCj0Ilf005VXUBZAdmIU/iJByOVEQM7Uw0aSSwAWvJTzci5NKYERkcX888rhwnxs8LIjbD70T0TZVScu8FYBLHPLg1zDrEYvKeIgqzWHkBTxitfJ0r/qQare+xTv54Qc/WFKXGTNvrV70qOEZnaHd4A5GTNIKh78xMSkM7bLpk0jQ8OQ8IKIa4q7uLSjK0e3zo/lACFwDs/e5+YZgz1yXj7wXAw/KViGZLQu/jiX4fIaaZUrivEG1Ko0KulVnkIHzfpeWOjJPAFUIeDCGeSfWLNh80k72kvg8/wWdL/G4Er3KWax
+ hLLXclkt
+ vlLdIqpKSwYlGyAcPc8I98J18RPI7U5sJ3m5XaTabFKlNrJ060zVrB4auo9VpWKunQ3uPyvFnnDoPAVN67XIvIS7bByYTOrHNV+ZdsO7hr3F4yxiJ7KppN8wWwPVCzvlwXUtjLNsxZIcQKbN5lGdg6tDnau768b1lB6itnfYgjlX3ql6w+rnu9K03tu6NgKjDk9EgaucKV4MAvkmED9qQ27MIMn0w6pahVgX8065humZwNdgodyzY3aApvYpNFNJJvlFtTxXWwx+TdOkNMF9XzBENDbLWz7DIQXUlLbmilq0lJEE+N8xrC2mwXh5tE22xFEeEYdBEeDIMBeUPDOS8USNG2fjleglc6Lz83FWOc/308z0+wkJ3navEOmorRJTfXPEpuEAFebZwkEwmLlgJvge2kPL5OJBe1wJF75Vt5tsrFPQma9/kGIQT0IXoRXGoL56RIhXliHRHdOE82GQJoBIY2k0SU0GvuEOhLq7lUJ6PhxL1wsAgJcogzsR0hpvjRv3FQwjkUs/UXKpBKDQGMXDLjBYLSMVkBR2U+cye+bsfKIteQnPb/3QXiMLtrjwr9uZ70R90LZjtf07W444sr4fHHHAgCuUgiSpvpZCKjZgqLgJ9bpmZtWrt+T/e2u9tp/qLogYm79jYN7FICUJTTRnykaowInTLGvUfYeKBlf6g81ilZH+8Bb97/HDb/FvEv+MqyMmxMXLqXNmC7gofea0ZL0xczH4xKxPZ+wh27S4QcLWHmiJBOSX15klqZOt09gmwpO3kbKpI7TSIST2xSIaykfrSnCFDArY1bnAj0Gv+4xjfnh4MX967NbLRTTVItiw7bjym5sEhzo0aNxJQDmtO4eKKjasMpZPFyhgqBxmJhm+XVDu9XyxodLhvu07Q8gA/zCK80fI1z7bYQOU6r9k2rSwOIcdbq9peQYCkVdzfyWLyQ429edq8nrkSQHpXtNJnS7WAFmZO/TU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,129 +117,245 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drivers/migrate_offload: premature registration in
-  offloading_param_set()
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drivers/migrate_offload: UAF on work->waitq in
+  dma_completion_callback()
+- [Medium] drivers/migrate_offload: deadlock in dma_work_throttle() on
+  bad max_inflight
+- [Medium] drivers/migrate_offload: OOB write in submit_sg_transfers()
+  on bad sg_elems
+- [Medium] drivers/migrate_offload: UAF and channel leak on module param
+  parse failure
+- [Medium] drivers/migrate_offload: folios_copy_dma() stalls claimed
+  channels on throttle
 --
 
-commit 756c8331350631160d2eb5687889ba87ecc81d24
-Author: Shivank Garg <shivankg@amd.com>
+commit 3a2193077cc84a75579aba88a063d111f5f2b975
+Author: Daniel Byrne <daniel1.byrne@intel.com>
 
-drivers/migrate_offload: add DMA batch copy driver (dcbm)
+drivers/migrate_offload: make dcbm correct on shared, out-of-order engines
 
-This commit adds a DMAEngine-based batch folio copy driver (dcbm) that
-plugs into the page migration copy-offload infrastructure, controlled via
-module parameters.
+This commit reworks DCBM to track completion per descriptor, pool and
+group DMA channels by NUMA node, map folios individually with optional
+DMA_MEMCPY_SG batching, and throttle in-flight descriptors per channel.
+
+Link: https://lore.kernel.org/linux-mm/20260619160725.lfcxrbj5go67qy6u@wran=
+gler/
 
 > diff --git a/drivers/migrate_offload/dcbm/dcbm.c b/drivers/migrate_offloa=
 d/dcbm/dcbm.c
-> new file mode 100644
-> index 0000000000000..bacbcc6891711
-> --- /dev/null
+> index 3df9232586ff2..03785a8221610 100644
+> --- a/drivers/migrate_offload/dcbm/dcbm.c
 > +++ b/drivers/migrate_offload/dcbm/dcbm.c
+
 [ ... ]
-> +static const struct migrator dma_migrator =3D {
-> +	.name =3D "DCBM",
-> +	.offload_copy =3D folios_copy_dma,
-> +	.owner =3D THIS_MODULE,
-> +};
+
+> @@ -9,127 +9,290 @@
+> +static void dma_completion_callback(void *data,
+> +				    const struct dmaengine_result *result)
+>  {
+>  	struct dma_work *work =3D data;
+> =20
+> -	if (atomic_dec_and_test(&work->pending))
+> -		complete(&work->done);
+> +	if (!result || result->result !=3D DMA_TRANS_NOERROR)
+> +		atomic_set(&work->error, -EIO);
 > +
-> +static unsigned long dcbm_reason_mask =3D MIGRATE_OFFLOAD_REASONS_ALLOWE=
-D;
-> +
-> +/* offloading: enable/disable DMA migration offload */
-> +static int offloading_param_set(const char *val, const struct kernel_par=
-am *kp)
+> +	atomic_dec(&work->pending);
+> +	wake_up(&work->waitq);
+>  }
+> =20
+> -static int setup_sg_tables(struct dma_work *work, struct list_head **src=
+_pos,
+> -			   struct list_head **dst_pos, int nr)
+> +static void dma_work_init(struct dma_work *work)
+>  {
+> -	struct scatterlist *sg_src, *sg_dst;
+> -	struct device *dev;
+> -	int i, ret;
+> +	init_waitqueue_head(&work->waitq);
+> +	/* Submission reference, dropped by dma_work_done_submitting(). */
+> +	atomic_set(&work->pending, 1);
+> +	atomic_set(&work->error, 0);
+> +}
+> =20
+> -	work->src_sgt =3D kmalloc_obj(*work->src_sgt, GFP_KERNEL);
+> -	if (!work->src_sgt)
+> -		return -ENOMEM;
+> -	work->dst_sgt =3D kmalloc_obj(*work->dst_sgt, GFP_KERNEL);
+> -	if (!work->dst_sgt) {
+> -		ret =3D -ENOMEM;
+> -		goto err_free_src;
+> +static void dma_work_done_submitting(struct dma_work *work)
 > +{
-> +	bool enable;
-> +	int ret;
+> +	atomic_dec(&work->pending);
+> +	wake_up(&work->waitq);
+> +}
 > +
-> +	ret =3D kstrtobool(val, &enable);
-> +	if (ret)
-> +		return ret;
+> +/*
+> + * Throttle submission to max_inflight descriptors per channel, so a
+> + * slice never outruns the channel's descriptor pool.
+> + */
+> +static void dma_work_throttle(struct dma_work *work)
+> +{
+> +	unsigned int limit =3D READ_ONCE(max_inflight) + 1;
 > +
-> +	mutex_lock(&dcbm_mutex);
-> +	if (enable =3D=3D offloading_enabled) {
-> +		mutex_unlock(&dcbm_mutex);
-> +		return 0;
-> +	}
-> +	if (enable) {
-> +		ret =3D migrate_offload_register(&dma_migrator,
-> +					       READ_ONCE(dcbm_reason_mask));
+> +	wait_event(work->waitq, atomic_read(&work->pending) < limit);
+> +}
+
+[Severity: High]
+Can dma_completion_callback() access work->waitq after cleanup_dma_work()
+has freed works?
+
+Unlike complete(), which holds the waitqueue lock across marking the
+completion done and waking waiters, dma_completion_callback() decrements
+work->pending before acquiring work->waitq.lock in wake_up():
+
+CPU0                                  CPU1
+folios_copy_dma()
+  ...                                 dma_completion_callback()
+                                        atomic_dec(&work->pending)
+  dma_work_wait()
+    wait_event(work->waitq,
+               !atomic_read(&work->pending))
+  cleanup_dma_work()
+    kfree(works)
+                                        wake_up(&work->waitq)
+                                          spin_lock_irqsave(&work->waitq.lo=
+ck)
+                                            <-- use-after-free
+
+[Severity: Medium]
+Can dma_work_throttle() hang forever if max_inflight is set to 0 or
+UINT_MAX?
+
+max_inflight is exposed as an unvalidated uint module parameter.  Because
+dma_work_init() sets work->pending to 1 for the submitter reference until
+submit_dma_transfers() returns, setting max_inflight to 0 makes limit 1
+before any descriptor is submitted, and setting it to UINT_MAX wraps
+limit to 0.  In either case atomic_read(&work->pending) < limit is false
+with no descriptors in flight to wake work->waitq, deadlocking the
+migrating task with the folio locks and channel mutexes held.
+
+[ ... ]
+
+> @@ -138,71 +301,121 @@ static void cleanup_dma_work(struct dma_work *work=
+s, int actual_channels)
+> +static int submit_sg_transfers(struct dma_work *work, unsigned long flag=
+s)
+> +{
+> +	struct scatterlist *src_sg, *dst_sg;
+> +	unsigned int elems =3D READ_ONCE(sg_elems);
+> +	unsigned int done =3D 0;
+> +	int ret =3D 0;
+> +
+> +	src_sg =3D kmalloc_array(2 * elems, sizeof(*src_sg), GFP_KERNEL);
+> +	if (!src_sg)
+> +		return -ENOMEM;
+> +	dst_sg =3D src_sg + elems;
+> +
+> +	while (done < work->nr_copies) {
+> +		unsigned int n =3D min(elems, work->nr_copies - done);
+> +		struct dma_async_tx_descriptor *tx;
+> +		unsigned int i;
+> +
+> +		sg_init_table(src_sg, n);
+> +		sg_init_table(dst_sg, n);
+
+[Severity: Medium]
+Can an invalid sg_elems module parameter cause an out-of-bounds write in
+submit_sg_transfers()?
+
+sg_elems is also an unvalidated uint module parameter.  If sg_elems is 0,
+kmalloc_array(0, ...) returns ZERO_SIZE_PTR, n is 0, and
+sg_init_table(src_sg, 0) writes to src_sg[-1].  If sg_elems is at least
+0x80000000, 2 * elems overflows in 32-bit unsigned arithmetic before
+kmalloc_array() widens it to size_t, allocating a small buffer that
+sg_init_table() and the loop below overrun.
+
+[ ... ]
+
+> @@ -256,34 +470,27 @@ static int folios_copy_dma(struct list_head *dst_li=
+st,
+>  	for (i =3D 0; i < actual_channels; i++) {
+> -		if (!works[i].mapped)
+> +		if (!works[i].copies)
+>  			continue;
+>  		ret =3D submit_dma_transfers(&works[i]);
+> +		dma_work_done_submitting(&works[i]);
+> +		works[i].submitted =3D true;
+>  		if (ret)
+> -			goto err_cleanup;
+> +			goto err_wait;
+>  	}
+
+[Severity: Medium]
+Does calling submit_dma_transfers() sequentially across works[] stall the
+remaining claimed channels whenever a slice exceeds max_inflight
+descriptors?
+
+folios_copy_dma() locks all claimed channels up front, but
+submit_dma_transfers(&works[i]) blocks in dma_work_throttle() once
+max_inflight descriptors are queued on channel i.  On a 512-folio batch
+split across 4 channels without DMA_MEMCPY_SG, channel 0 must complete 96
+of its 128 descriptors in hardware before any descriptors are submitted
+to channels 1..3, while channels 1..3 sit idle with their locks held and
+cause concurrent batches to fail dcbm_claim_channels() with -EBUSY.
+
+[ ... ]
+
+> @@ -330,15 +594,23 @@ static int offloading_param_set(const char *val, co=
+nst struct kernel_param *kp)
+>  		return 0;
+>  	}
+>  	if (enable) {
+> +		ret =3D dcbm_get_channels();
 > +		if (ret) {
 > +			mutex_unlock(&dcbm_mutex);
 > +			return ret;
 > +		}
-> +		WRITE_ONCE(offloading_enabled, true);
-> +	} else {
-> +		migrate_offload_unregister(&dma_migrator);
-> +		WRITE_ONCE(offloading_enabled, false);
+>  		ret =3D migrate_offload_register(&dma_migrator,
+>  					       READ_ONCE(dcbm_reason_mask));
+>  		if (ret) {
+> +			dcbm_put_channels();
+>  			mutex_unlock(&dcbm_mutex);
+>  			return ret;
+>  		}
+>  		WRITE_ONCE(offloading_enabled, true);
+>  	} else {
+>  		migrate_offload_unregister(&dma_migrator);
+> +		/* No batch is in flight past unregister; channels are idle. */
+> +		dcbm_put_channels();
+>  		WRITE_ONCE(offloading_enabled, false);
+>  	}
+>  	mutex_unlock(&dcbm_mutex);
+> @@ -370,6 +642,10 @@ static int nr_dma_chan_param_set(const char *val, co=
+nst struct kernel_param *kp)
+>  		return -EINVAL;
+> =20
+>  	mutex_lock(&dcbm_mutex);
+> +	if (offloading_enabled) {
+> +		mutex_unlock(&dcbm_mutex);
+> +		return -EBUSY;
 > +	}
-> +	mutex_unlock(&dcbm_mutex);
-> +	return 0;
-> +}
-> +
-> +static int offloading_param_get(char *buffer, const struct kernel_param =
-*kp)
-> +{
-> +	return sysfs_emit(buffer, "%d\n", READ_ONCE(offloading_enabled));
-> +}
-> +
-> +static const struct kernel_param_ops offloading_param_ops =3D {
-> +	.set =3D offloading_param_set,
-> +	.get =3D offloading_param_get,
-> +};
-> +module_param_cb(offloading, &offloading_param_ops, NULL, 0644);
-> +MODULE_PARM_DESC(offloading, "Enable DMA migration offload (0/1)");
-[ ... ]
-> +/* reason_mask: set of MR_* reasons this migrator handles */
-> +static int reason_mask_param_set(const char *val, const struct kernel_pa=
-ram *kp)
-> +{
-> +	unsigned long mask;
-> +	int ret;
-> +
-> +	ret =3D migrate_offload_reason_mask_parse(val, &mask);
-> +	if (ret)
-> +		return ret;
-> +
-> +	mutex_lock(&dcbm_mutex);
-> +	WRITE_ONCE(dcbm_reason_mask, mask);
-> +	if (offloading_enabled)
-> +		migrate_offload_set_reason_mask(&dma_migrator, mask);
-> +	mutex_unlock(&dcbm_mutex);
-> +	return 0;
-> +}
+>  	WRITE_ONCE(nr_dma_channels, new_val);
+>  	mutex_unlock(&dcbm_mutex);
+>  	return 0;
 
-[Severity: High]
-Can registering dma_migrator directly from offloading_param_set() leave a
-dangling pointer to dma_migrator and folios_copy_dma() if module loading
-fails?
+[Severity: Medium]
+What happens if the module is loaded with "offloading=3D1 nr_dma_chan=3D4" =
+on
+the command line?
 
-During load_module(), parse_args() invokes offloading_param_set() while
-the module is still in MODULE_STATE_COMING, before remaining module
-parameters are validated and before mod_sysfs_setup() or dcbm_init() run.
-If "offloading=3D1" is followed by an invalid parameter (such as
-"nr_dma_chan=3D99"), load_module() aborts and frees the module memory
-without calling dcbm_exit(), causing a use-after-free on the next
-offloaded page migration.
-
-When CONFIG_DCBM_DMA=3Dy, module_param_cb() also runs at level -1 during
-start_kernel() -> parse_args() with interrupts disabled and before
-mm_core_init() initializes the slab allocator, so passing
-"dcbm.reason_mask=3Dcompaction,demotion" on the kernel command line calls
-migrate_offload_reason_mask_parse() -> kstrdup(..., GFP_KERNEL) before
-kmalloc caches exist, and "dcbm.offloading=3D1" calls static_call_update()
-before poking_init().
-
-In addition, because dma_migrator sets .owner =3D THIS_MODULE, calling
-migrate_offload_register() from within dcbm pins its own module reference
-count via try_module_get(THIS_MODULE), so rmmod fails with -EBUSY while
-offloading is enabled and the unregister path in dcbm_exit() is never
-reached.
+parse_args() runs module parameter setters in command-line order before
+dcbm_init().  offloading_param_set() acquires a channel and registers
+dma_migrator, and then nr_dma_chan_param_set() sees offloading_enabled and
+returns -EBUSY.  load_module() then aborts and frees the module without
+running dcbm_exit(), leaking the DMA channel and leaving dma_migrator
+registered in freed module memory.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201141259.2124=
-188-1-daniel1.byrne@intel.com?part=3D4
+188-1-daniel1.byrne@intel.com?part=3D10
 
