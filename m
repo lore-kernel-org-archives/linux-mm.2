@@ -1,174 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2399606A327
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:58:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FDF8606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CGOEaTRx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZBGKMun
 Received: by kanga.kvack.org (Postfix)
-	id DE7246B05BD; Wed,  2 Dec 2026 04:58:49 -0500 (EST)
+	id 81B3E6B05DE; Wed,  2 Dec 2026 04:58:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D23036B05DA; Wed,  2 Dec 2026 04:58:49 -0500 (EST)
+	id 7F28E6B0682; Wed,  2 Dec 2026 04:58:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C37EC6B065D; Wed,  2 Dec 2026 04:58:49 -0500 (EST)
+	id 6E14B6B0683; Wed,  2 Dec 2026 04:58:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A8EB66B05BD
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:58:49 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 416A51C1E46
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:58:49 +0000 (UTC)
-X-FDA: 85498593978.10.B0EADE8
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	by imf09.hostedemail.com (Postfix) with ESMTP id B8D90140005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:58:46 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=CGOEaTRx;
-	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf09.hostedemail.com: domain of borntraeger@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=borntraeger@linux.ibm.com
+	by kanga.kvack.org (Postfix) with ESMTP id 4F5CD6B05DE
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:58:59 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E11201C2496
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:58:58 +0000 (UTC)
+X-FDA: 85498594356.14.785C72F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 4C59A40004
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:58:57 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YZBGKMun;
+	spf=pass (imf04.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205526;
-	b=zlt9DHZC5u6KsQNHWgF5eOn/b3papKpbF8aIA0Q5+wZ6ZPYQ8/PXdiK/Y9Yr3dKi69a4LT
-	CLNS62tzetEFJS+gBB+O2z8qb69W7QsFUtR7ePWhXdWkd9nzUq/yurU9TheyVeGawooJjm
-	9YWPDf5ZXFqz8Iry4CY2HUujIa4Q1FU=
+	t=1796205537;
+	b=EKeBLaujq1v4Ze6U9ygavUYrLH5QXuQsaiPZwP2MmjJ1n/2MPxX4qiN5L9RKKHHiYQ9357
+	rrZwjX8qhQ78yVmVNMYy3+ukNK6DOWUJ/3uAoiMfsPAq4xkKpPyLT5uN5I1EajT4kVI3Gq
+	JBc7WEuUS20GCmDBDekwatIW7XzgjGk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205526;
+	s=arc-20220608; t=1796205537;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=m5vR1RqqR9zYvN3oorqMowH0+ndnAj6qc5O6F5RSsv8=;
-	b=kkKty65yO4IAwT5+hAFgfNx/e+GVnGWYq7UbWVyIpprdX99MDovfIA+saj2mbZJtUCNoWR
-	u+fThP0CWLj3DQn5/RASOwV8rMNA0UJazlVIgnZnWALIoIc1hQrSGx84kqDhmH2iyaAQVr
-	aktXceAK/Gr3kFC0GvLjYJQqT6EsVQM=
+	bh=DVvKnACCPIbXoftzLqwTdEpAa0pbz37DTaaBpcYI1JY=;
+	b=mXeG325nGEo/3nqRvN6V9rM3IopZSN1dtDmVdWt/kCCJrW0uQ0Vu77pO0bl5L2exEXL3kG
+	/o7OwMqr0RzFdDif/PyWkf7cYEGyhL4PRDv/0Wd8IfR+GdFw69ddRuJ3WQkMrTenw0zlbt
+	DCB5dR4/X2UOe93OL4wvg4Th8dWkd+Q=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=CGOEaTRx;
-	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf09.hostedemail.com: domain of borntraeger@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=borntraeger@linux.ibm.com
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B274Wtv4033940;
-	Wed, 2 Dec 2026 09:57:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=m5vR1R
-	qqR9zYvN3oorqMowH0+ndnAj6qc5O6F5RSsv8=; b=CGOEaTRxFuTTHv53Y6SaDx
-	vkInu3abyHWapdO94fYHv4A6MNGZIQZDOokrGTP/F3Zf+TeDiIoRlrQsnHrCaahq
-	TKxg/20UYnSAx0eEJhTuXlgdCo3B0KCqc0mY4Mqlpi6JstV5OmkG+IGT1japTTKS
-	8V1TZdCzMfWuVD6XmHifn2uNS9si29GmBxlO6wWP24chs19i1GuUR46PtxEczwyI
-	4K7hXQZCgbk54j4Oe9w7x92LBUo34MJSDZeCJByAK+L79J+00kM2QxhFleuuWA6H
-	32sfXuMAPMRkCNYtqBoVf7hDaLVrMPvFmt0exLkJe4J+ob6snZMTsUbdO5VlqqPg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp613q0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 09:57:53 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26nLcj1627002;
-	Wed, 2 Dec 2026 09:57:53 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq3fjs-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 09:57:51 +0000 (GMT)
-Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B29vlun48562554
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 09:57:47 GMT
-Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 53FF82004D;
-	Wed,  2 Dec 2026 09:57:47 +0000 (GMT)
-Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C6D5D2004B;
-	Wed,  2 Dec 2026 09:57:46 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 09:57:46 +0000 (GMT)
-Message-ID: <baf526ac-969c-48e3-a040-234b155d5e95@linux.ibm.com>
-Date: Wed, 2 Dec 2026 10:57:46 +0100
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YZBGKMun;
+	spf=pass (imf04.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CF64D621C8;
+	Wed,  2 Dec 2026 09:58:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480321F00896;
+	Wed,  2 Dec 2026 09:58:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796205536;
+	bh=DVvKnACCPIbXoftzLqwTdEpAa0pbz37DTaaBpcYI1JY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YZBGKMunYVR0xwWf8bFeMGg6BZlEIgymTuS8RbpYO8064fe0FQUv3iKR54mGkAMjk
+	 7r7koCj1klfSjk7EVI6Z19aQ6fw/Y7xJjiX9eiqcq+nc9CvRIiOyzPsTDK/AZJdbqT
+	 IGjEDb1LTR+R9l0c8/rfmBreMd6yYlFqb+Z9p6Hu1dmUchMpoTFlUzK1P5C/yXVAz7
+	 LfgWOx1quj2+u0VvQ4gaq9/n/WOAupb20kuoX+7u1MfTyNx1jIjRsVxKvj1B+h3dr5
+	 t6MfjwgaI60kwbxZTJxFTOkDdJ+MWETgu/MZUWwJ2/W4E1yA9bfUp0qg53DqD78+m+
+	 P9aZBc15yoFsA==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Subject: [PATCH v11 17/23] dma-direct: Align CoCo shared DMA allocations to the shared granule size
+Date: Wed,  2 Dec 2026 15:24:40 +0530
+Message-ID: <20261202095446.2029567-18-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 04/23] s390/mm: Clear memory before making it shared
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-        linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-        Marc Zyngier <maz@kernel.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Steven Price <steven.price@arm.com>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Will Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Heiko Carstens
- <hca@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        Kiryl Shutsemau <kas@kernel.org>,
-        Rick Edgecombe <rick.p.edgecombe@intel.com>,
-        Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-        Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-        Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-        dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-        linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-        linux-media@vger.kernel.org, linux-mm@kvack.org,
-        kvmarm@lists.linux.dev, patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-5-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261202095446.2029567-5-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: YBJSuSgaDCSmFTmhfZ4iCP9CxTmazNB2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOCBTYWx0ZWRfXxzylrlNhjkLs
- UMQ7HgzvO5bGzglNY1XoL2ilxQJOZMaZgjcWYQBsZiHUIT7g4w2U/fAYnkhXDVhfwBFg0C+MZHT
- DxOvPV+dMG9maW/Otygyx863PTjILKY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOCBTYWx0ZWRfX5BJv21s6NCaJ
- k0NxttLksNGUiTDVv+72XUE40diYDlH0a1UdVofHHXGIQjpfALHk4fd30OMTZOj7J0l5m5RlJbd
- VOtYkmegcH7WlWmOtP71jhU4hjPYUJxzi8Hra34kHqJGhVVxlZBqQeFK1BqVaMgtLVhiW1xHP0d
- LGhb9MtGxKqM4KU9JCu8HiinMUH7lsK0EBeGfOLz0sgXAAtaGgzvbHMnBRSHh+GS6vpTMTLW4IF
- m2gkPbMUKsGxbndDwcI3p490l9Z/cptKXM75K0TZAdvlP1TGFFOv1+c3ExJEZZzRVo0D/fq/tc0
- Rm4XQSemZog4oOOV+hA5hsrSwjNT6HNvYgyDmCjQzt4ATOwKUhh4F1FJ0SGFvE+DYTnFbwDJdod
- vftojmStRDht9FV/Jj5fq4YeQegsPqxypo5rm2GmxpzaEasUFH4SF/H9rAt1w/jqlthlQKd4Ll6
- SzaB1Uw7E5wmCqi4Y9w==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0feba2 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=VwQbUJbxAAAA:8 a=mvg2rPEB6maArrqreQsA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: jazOeLRxS6Z3e32GEVu6ZP5SA8GllAj_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020038
-X-Stat-Signature: 3q1o3una85jwfay5rakn4y7jfhsmpdwb
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: B8D90140005
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796205526-308813
-X-HE-Meta: U2FsdGVkX1/+cvskKKTa4dPdq/u84kmUeA+NsmQBcFUO81/rQhewyVnjicPqcyabrzfGBe0edLg5bkhzm5KnFLW929N/iLF+B0rELB/Uq7R5dvdbwxQfgtvtp0sDmNVb5KbRU7+qJzZkPtNeHtdJrWRbYEEp/P/XuikDjC0BSYOgkuwMWl2rmRc4jGcWHtF86FZnSMav1RbgV+Q4zK+pwJPQp7iHPvXduMPMq39lu+7J/QhCSc/5F2c4rgXAe/6oCmVdZKtrtgkysp6ygOJwcdnloPNois412BgXdTjhIXjI58gB0Gdw3xGWQotgZdBSTvXnp9y9dP6u3HUPZFolZz4U3GEDoGMwVOQ6qx1YNA9Jjnce++sms1qqHIX+q3wAw9mqfpBw7g8S+ZeN56Exu2LwrNo6zziCBqaErg23h1Kcdomu0+PNskaV0lF4HFtABSsXWR1B+csGYrphgTrFvJmvouLSGl0pPAvCdQzB4759Ik6IW420y7Vp2kSKCHdxVM9tWfNwjm+UyYidZPusM8vZy5mGO1NOb08Mjna4EPJxeSb6ggWSj9Ic7yG1rpXLXAuvVImHX8Czf+kBrrxjMxqOz44bfAPGCoEQHxTtkR0gLg5vOpUxxcp264kI4OnxS5b/2SGaIWprBKEvPcF2Yht81gMTxfR6geiYcWiVlmZgYsvuymGwbwj2HgTqdgjvps40iKD50DwOUkf9wBkvMGnbUo/mH9fd3nq44JtAMog2gtTp1nImAhDZRJBkvS8/kzGv/kELD3t1bIXs+o6Uly12QYd5CGSmsBC7MW1PsfWQvAdum1iFqbtiCZOKFiJ6j0Ch5eEGwbgJym/FlChHkR5gWGmMbgKtmOxg5aSXl2bF0pj6Dm0HgrZ+rIa/upt39Ihso0o6R4qmrfu2bs0rdLO+OQfH8wfBjoeh/F3AK28fcAa1pmr9L7zczNXvVeSutqo5OZqrufklaW6oUi+
- 9GDP0oI2
- qwmOk9A4ULa/SjkfSfy7lqst/jj9a6GVBxwbkn40UJIIoZc6nALDCgvhYPXwSc5alkOreJaUdBOuBe61oHPtZ0tKxuVPJbg0nopqxE3SLe7zNeX0XKheaGLzWS6p6JbgHxZdsvUEn2UpjKtR0dSLv9NNMqMIa4dqs+AaeNzniWf8J1YrlAxTtdevV8wKdy2e6Aki2JqzAFpeiw93vJXWCRWNlf6c6uv2yYdL1hv/BD6eTuqFbiVrDzyaL/88H839P2x847LjoEYM72aiMlexO3YE5Q8MhkSxN2D54xO4E6+ixVpyMvMs+8a0iZOtKYQ9PBV0NREtJLc1Wv0K/jjKzoU2U2iVZiWHmAP5OqMEaAP3vF52SrXVMAHGUP0lK9Iw7oXrBCQwQv/sENe7udmok93IrCtvxrLBQW3cuuQLMDj3rJ8IXxkgC2GUtE09oc236KhaciQLyMjv8ia4APLBHZOeKhT4C90WmGcKbo0XOVxIWv+oh/01p3Gfgu0ll1naiAfDAXhQ3mc11LotH3te+owWDODcksXmXZw1D+iZVlxtqYQRdChJjy8JaQLr4mnuGlzzjVqocnAcjBRnie+M/DYejAQ==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 4C59A40004
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: qr31cfbaz33e86j8wrqb8nfwuwwsgqs7
+X-HE-Tag: 1796205537-889089
+X-HE-Meta: U2FsdGVkX18inIGWaWAfwHlSs/Kv8MP0THeS0ego0ZMxH9CBiIv6FacLOOTDYIP2H4HG+FNhtsQHn171lPmUpnWzI7+7+8yrujHPvlZ5qeS1XhdieYnbVsYxz/N3K3tOkm83bjylc8/h6JNKDpOtf/b/PRM+e8DcBwKO3UWmXU4EI4XgWnFfMr5iaoLBF0WR9ShvdNvXTXB99V6+RmKj00AtlePMmJFfpshMmBUDZFQU+sKEf5cxEazxGyiPGGlmlikrv0yvCpuD4Y7TUD7lKeYZa7HAmXt65f/POJ046VcBQ07iifjwmZxOpuL5i5rg2Xtvo9Nq5/3wcNsKGVqZk+mof30Hbd03EAM9WEheUzgq33hMvSG3m6nIX6jaI1ITgIqAO3i6m6Z0BW4fvaANt0PtEdq8I/xJCaIHOgfDAOLHLqmkRsYrGnTOuYTo8w6rsQ0NoOgBdrHUwC8ibxbEaXT5CBBFUwHW6wg7UWcGhWdAMDU9N9Gw/223rjsQFNnHEGBBKtCrzSuEowT7vdWxesyUOZ4WbTHUz6bzj+BNS+FHj8OnMcGoX0FwRUYIkTIwzaeMt4x2T7A3d97Xk7ntuLgQmZeL7lFx+oqYwuDyX9K8aXc04zG/NR73MK4spL5XaYDQLHzdih+GnxbxTW9QCU0pTUCPdzw2yDzMxqcM1o5zn0iNjStHeOYuhI9P2vhAg5yomBxEEzIxMT9zQgRH+UHuSXtvEyibKmhD4VG1345jdnjMNNP8lSWeq0P16IzZPLDHQ+Yrawb9QoS9Pcp5iUADXKcXFAg/S3XCLNmr2wApLzGR9/9mLLMbHr2jph6K2zC2scPBhvDwQ2kcMmwAjYd1+pWV0WVmhQ7zB2lERYcE3LsgvRe5X8nkW4m3gqJAScaGBguTlzC2gpuACs3kDeSLCFCgzxEcY/m6sWkfq9dWjb885jNQONhYrtLtJvUKfXsrqiAV9o4Z0e05rql
+ 9ej99XQg
+ BCULficZ0lkcSFvPZCVlAB2acNHBO85ELOZQOaa/52JSkkTNgdXidf5IdWG7GkHRkLR/WQICe//1YeCwaUlHGF588IPfaHm7inWSWqUlM4d2U0kplfiWWBT5+UMk3BDhVR0ANv+8EAbJoloNNjCRm7y+Y5VS3rVxiZD+StG2Kb766bS75WX+hpfD2qEWcgPNSfLFCepMPT2p/Z3763sG5S9HcahXBxbp0ew6ouCuvC+9qv1G7d/Elr1tQGSsAsXzrCFNTd6XkCp2lKtN4pU/i0jmaycxw+qsWJG70qYJvW1h5qdcREpBBA5lrhOhuTbSaXV/GlhPeZeBDMMj4buUlv/bjb7RV22BQDD+myGGnc9KfEpuuop+ek+28SjS6FiMNJ1xu311aYqdCUgMDBJsdGX+65ypBkRJI3+sHvXOxCcbweUrT6noMkApWCF8AA44/digd641/wdqBCRnKy7GheGN1Pnt7PLgAuWVhAAm5ST6Jgp6/PmgUUHTKlId5jkvwx+Xj3Mse0o7pa8cGL4aVCN+lvGPW4nYQde0M
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -177,51 +133,200 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 02.12.26 um 10:54 schrieb Aneesh Kumar K.V (Arm):
-> The comment in share() warns that sharing operates on whole pages and
-> can expose unintended data to the hypervisor. Memory whose previous
-> contents must remain private therefore needs to be cleared before
-> uv_set_shared() makes it accessible to the host.
-> 
-> The common CoCo allocator masks __GFP_ZERO because a private-to-shared
-> transition may modify memory contents, and currently clears the
-> allocation after sharing. On s390, that ordering could expose previous
-> contents before the clear.
-> 
-> Clear the range in set_memory_decrypted() before calling
-> uv_set_shared(). This also establishes the zeroing guarantee that
-> subsequent patches will use to remove redundant caller-side clears.
-> 
-> Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> Cc: Heiko Carstens <hca@linux.ibm.com>
-> Cc: Vasily Gorbik <gor@linux.ibm.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+Use the common CoCo shared-memory helpers for allocations backed
+directly by CMA or the page allocator. Round the backing allocation to a
+whole shared granule and pass the resolved shared-allocation attribute
+through the DMA contiguous allocator so it can enforce the mandatory
+alignment.
 
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Repeat granule rounding before freeing direct allocations so the
+transition back to private memory and dma_free_contiguous() cover
+exactly the range acquired by the allocation path.
 
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+---
+ kernel/dma/direct.c | 55 +++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 43 insertions(+), 12 deletions(-)
 
-> ---
->   arch/s390/mm/init.c | 7 +++++++
->   1 file changed, 7 insertions(+)
-> 
-> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-> index be7e009e7b59..fdacd9380286 100644
-> --- a/arch/s390/mm/init.c
-> +++ b/arch/s390/mm/init.c
-> @@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
->   int set_memory_decrypted(unsigned long vaddr, int numpages)
->   {
->   	int i;
-> +
-> +	/*
-> +	 * uv_set_shared() exposes existing contents to the host; see the data
-> +	 * leakage warning in share() in asm/uv.h. Clear private data first.
-> +	 */
-> +	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
-> +
->   	/* make specified pages shared (swiotlb, dma_alloca) */
->   	for (i = 0; i < numpages; ++i) {
->   		uv_set_shared(virt_to_phys((void *)vaddr));
+diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+index 77ada1f92ca6..c877df9873f2 100644
+--- a/kernel/dma/direct.c
++++ b/kernel/dma/direct.c
+@@ -11,10 +11,10 @@
+ #include <linux/scatterlist.h>
+ #include <linux/pfn.h>
+ #include <linux/vmalloc.h>
+-#include <linux/set_memory.h>
+ #include <linux/slab.h>
+ #include <linux/pci-p2pdma.h>
+ #include <linux/cc_platform.h>
++#include <linux/cc_shared.h>
+ 
+ #include "direct.h"
+ 
+@@ -85,7 +85,7 @@ static int dma_set_decrypted(struct device *dev, void *vaddr, size_t size)
+ {
+ 	int ret;
+ 
+-	ret = set_memory_decrypted((unsigned long)vaddr, PFN_UP(size));
++	ret = cc_make_shared(vaddr, size);
+ 	if (ret)
+ 		pr_warn_ratelimited("leaking DMA memory that can't be decrypted\n");
+ 	return ret;
+@@ -95,7 +95,7 @@ static int dma_set_encrypted(struct device *dev, void *vaddr, size_t size)
+ {
+ 	int ret;
+ 
+-	ret = set_memory_encrypted((unsigned long)vaddr, PFN_UP(size));
++	ret = cc_make_private(vaddr, size);
+ 	if (ret)
+ 		pr_warn_ratelimited("leaking DMA memory that can't be re-encrypted\n");
+ 	return ret;
+@@ -115,7 +115,7 @@ static struct page *dma_direct_alloc_swiotlb(struct device *dev, size_t size,
+ }
+ 
+ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+-		gfp_t gfp, bool allow_highmem)
++		gfp_t gfp, bool allow_highmem, unsigned long attrs)
+ {
+ 	int node = dev_to_node(dev);
+ 	struct page *page;
+@@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+ 	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+ 
+ 	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+-	page = dma_alloc_contiguous(dev, size, gfp, 0);
++	page = dma_alloc_contiguous(dev, size, gfp, attrs);
+ 	if (page) {
+ 		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+ 		    (allow_highmem || !PageHighMem(page)))
+@@ -202,7 +202,7 @@ static void *dma_direct_alloc_no_mapping(struct device *dev, size_t size,
+ {
+ 	struct page *page;
+ 
+-	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, true);
++	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, true, 0);
+ 	if (!page)
+ 		return NULL;
+ 
+@@ -223,6 +223,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 	bool remap = false, set_uncached = false;
+ 	bool mark_mem_decrypt = false;
+ 	bool allow_highmem = true;
++	size_t shared_size;
+ 	struct page *page;
+ 	void *cpu_addr;
+ 
+@@ -302,8 +303,16 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		return NULL;
+ 	}
+ 
++	if (mark_mem_decrypt) {
++		if (cc_shared_round_size(size, &shared_size))
++			return NULL;
++
++		size = shared_size;
++	}
++
+ 	/* we always manually zero the memory once we are done */
+-	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, allow_highmem);
++	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
++					allow_highmem, attrs);
+ 	if (!page)
+ 		return NULL;
+ 
+@@ -322,7 +331,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 		void *lm_addr;
+ 
+ 		lm_addr = page_address(page);
+-		if (set_memory_decrypted((unsigned long)lm_addr, PFN_UP(size)))
++		if (dma_set_decrypted(dev, lm_addr, size))
+ 			goto out_leak_pages;
+ 	}
+ 
+@@ -381,6 +390,7 @@ void dma_direct_free(struct device *dev, size_t size,
+ 	phys_addr_t phys;
+ 	bool mark_mem_encrypted = false;
+ 	struct io_tlb_pool *swiotlb_pool;
++	size_t shared_size;
+ 	unsigned int page_order = get_order(size);
+ 
+ 	/*
+@@ -424,6 +434,13 @@ void dma_direct_free(struct device *dev, size_t size,
+ 		/* Swiotlb doesn't need a page attribute update on free */
+ 		mark_mem_encrypted = false;
+ 
++	if (mark_mem_encrypted) {
++		if (WARN_ON_ONCE(cc_shared_round_size(size, &shared_size)))
++			return;
++
++		size = shared_size;
++	}
++
+ 	if (is_vmalloc_addr(cpu_addr)) {
+ 		vunmap(cpu_addr);
+ 	} else {
+@@ -435,10 +452,8 @@ void dma_direct_free(struct device *dev, size_t size,
+ 		void *lm_addr;
+ 
+ 		lm_addr = phys_to_virt(phys);
+-		if (set_memory_encrypted((unsigned long)lm_addr, PFN_UP(size))) {
+-			pr_warn_ratelimited("leaking DMA memory that can't be re-encrypted\n");
++		if (dma_set_encrypted(dev, lm_addr, size))
+ 			return;
+-		}
+ 	}
+ 
+ 	if (swiotlb_pool)
+@@ -451,6 +466,7 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 		dma_addr_t *dma_handle, enum dma_data_direction dir, gfp_t gfp)
+ {
+ 	unsigned long attrs = 0;
++	size_t shared_size;
+ 	struct page *page;
+ 	void *cpu_addr;
+ 	bool mark_mem_decrypt;
+@@ -474,7 +490,14 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 		goto setup_page;
+ 	}
+ 
+-	page = __dma_direct_alloc_pages(dev, size, gfp, false);
++	if (mark_mem_decrypt) {
++		if (cc_shared_round_size(size, &shared_size))
++			return NULL;
++
++		size = shared_size;
++	}
++
++	page = __dma_direct_alloc_pages(dev, size, gfp, false, attrs);
+ 	if (!page)
+ 		return NULL;
+ 
+@@ -501,6 +524,7 @@ void dma_direct_free_pages(struct device *dev, size_t size,
+ 	phys_addr_t phys;
+ 	void *vaddr = page_address(page);
+ 	struct io_tlb_pool *swiotlb_pool;
++	size_t shared_size;
+ 	/*
+ 	 * if the device had requested for an unencrypted buffer,
+ 	 * convert it to encrypted on free
+@@ -517,6 +541,13 @@ void dma_direct_free_pages(struct device *dev, size_t size,
+ 	if (swiotlb_pool)
+ 		mark_mem_encrypted = false;
+ 
++	if (mark_mem_encrypted) {
++		if (WARN_ON_ONCE(cc_shared_round_size(size, &shared_size)))
++			return;
++
++		size = shared_size;
++	}
++
+ 	if (mark_mem_encrypted && dma_set_encrypted(dev, vaddr, size))
+ 		return;
+ 
+-- 
+2.43.0
 
 
