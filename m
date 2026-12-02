@@ -1,96 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DDB6606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 19:57:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23ED5606A32F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWvnu1BE
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WXCEm0TD
 Received: by kanga.kvack.org (Postfix)
-	id 323DD6B05CC; Wed,  2 Dec 2026 14:57:46 -0500 (EST)
+	id 4636A6B05F1; Wed,  2 Dec 2026 15:01:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2D3D56B05FF; Wed,  2 Dec 2026 14:57:46 -0500 (EST)
+	id 43B686B0611; Wed,  2 Dec 2026 15:01:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1E9156B0619; Wed,  2 Dec 2026 14:57:46 -0500 (EST)
+	id 378026B0638; Wed,  2 Dec 2026 15:01:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E8D6F6B05CC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:57:45 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id EA85616046E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:57:43 +0000 (UTC)
-X-FDA: 85500103206.30.57B699A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 3D1CC40009
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:57:42 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lWvnu1BE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 1776E6B05F1
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:01:06 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 9F5E11A047D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:01:05 +0000 (UTC)
+X-FDA: 85500111690.21.BC5988F
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by imf15.hostedemail.com (Postfix) with ESMTP id C163DA0005
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:01:03 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=WXCEm0TD;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf15.hostedemail.com: domain of 3_XgQawUKCJAy542708805y.w86527EH-664Fuw4.8B0@flex--elkin.bounces.google.com designates 74.125.82.72 as permitted sender) smtp.mailfrom=3_XgQawUKCJAy542708805y.w86527EH-664Fuw4.8B0@flex--elkin.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796241462;
-	b=Dh0LbYgvITop6stH4NfX46X/ipDI2C1JHCg4wzdtha4FfrItbvj12QuFGj4gdDOFA1q3EU
-	FFTyW4UDIuGVUyqfYhY2FhL7RcE5RtihTwmDguF1+NnRAeyeIyY4mhdFzDRxODnCw4C++w
-	DYlVfUPiki+px2l4qheFCmwmIdqU2Xg=
+	t=1796241663;
+	b=o8VQgli70J5zdn0KrgRYPq1Uh/IDjbQvztr80kr6GO7ygThyYxi2t5KWh93hIegE2f5+vk
+	+IhgOFWFAk453CIlBitjXGzrL7DBKUHND3qE00wIXq/lXcV1KYrKldJ+Tod9uPkoNU6Vhr
+	sOrle7dkCY0ruw+MsitSgrSzK9qMFsY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796241462;
+	s=arc-20220608; t=1796241663;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+LSkKTC8WrS9+ym6glwWp0UMi0IxYXL/19zSV3UkgHA=;
-	b=S4AIjFxFvz4PpOxNw2Owx/TMbSu2zkEWrneEjB/9T53Jp8189bJy6Lk9A7kdbay6KlJOG/
-	P4SbsGkJDksLdHuqadXiPFchVwwWDFySAAUlBEJzbvCeXvKT+vvbCCPCVOKiacggH8Div2
-	brHGHm65Yi7PcE/v0nVOZPyE0yFpQcI=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
+	b=ewRFMEB5reUS2ELyMB5gLb33sc7q/WokL2invAXF8k0ybuQXAKF9AyL2l7n1mEqAEIjBB4
+	vNp+XyFn+sXK7DT3hzKLVmU2QsAC0SFXW4kfHYhxbT03YtGrWV+9WNGVbTXwg7cGWP/hYy
+	CXP7f18JrbRHP9uVekwdnxI82cfS8dg=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lWvnu1BE;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5C82B405B1;
-	Wed,  2 Dec 2026 19:57:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC471F00897;
-	Wed,  2 Dec 2026 19:57:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241461;
-	bh=+LSkKTC8WrS9+ym6glwWp0UMi0IxYXL/19zSV3UkgHA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lWvnu1BEi/FoyM+PSYomLZfpSInzmgWm3FORb3AB0mwzcB8P/XXyl8RHSYKEwSXkT
-	 ctXQu88pZ2QKMu40vpE51syisJdO49k74tSe4DOMSA66c702PEE92O7TCnrwzLddS4
-	 pZfdy3szpynVy/AhXE1k18+jyiPgoq8DYMmLaKw/mlxcZ4KOdrApOsGPARQ3nXIW/B
-	 LD6Khw1G1GluoFhwtM9mL6TcQZpPtGjhTLt0JvhcZmeXOB8mFeE3fRZvnR5ouEN2Ze
-	 kFWZfljZo6pT1SsnhqnouWbaCCpNxTlqKkHifMQS6mL9dfPpAOqFBN6i5Nc3SE3RUm
-	 rqCUEMKpM2oPQ==
-Date: Wed, 2 Dec 2026 19:57:36 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: sashiko-reviews@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 09/10] mm, oom: add rcu_barrier before hiding victim from
- the oom killer
-Message-ID: <axB38vHgKASeJ3G4@gremlin>
-References: <20261202095450.296675-1-mhocko@kernel.org>
- <20261202095450.296675-10-mhocko@kernel.org>
- <sashiko-outbox-246219@kernel.org>
- <axB3NJ9PXVomY081@tiehlicka>
+	imf15.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=WXCEm0TD;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf15.hostedemail.com: domain of 3_XgQawUKCJAy542708805y.w86527EH-664Fuw4.8B0@flex--elkin.bounces.google.com designates 74.125.82.72 as permitted sender) smtp.mailfrom=3_XgQawUKCJAy542708805y.w86527EH-664Fuw4.8B0@flex--elkin.bounces.google.com
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b588e4bd7fso9531991c88.0
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 12:01:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796241662; x=1796846462; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
+        b=WXCEm0TDvSVPUtRd1klbspgFJahMsfvI/tmBzdCZ2VJPiX9IaDydrMRGi9DY1H88w3
+         gI4JbrLczE08dr3Md162pXQVCKPmVILuxqb/PCDsgKDXxUEP6GQrNaLVp9GF8cA7FFZy
+         R5dQudOPAkhgWvFCrYcBInzkG9GPgZzr3ElwVvYA9GZSsB+BbtlYT9bhNllFDNP3EZ7F
+         VlT+wTy99cCYI9Kjz3he+Y2eWZ0uedKH6Rg5ZW9HMl0DT/Gdmvde+xN42xcmU3Qd8qzs
+         cd/2V41rIK351tWVi0W5mD2v0lR/Wl/FUX202bVmmBuidol2h4+ALylEW6JDdBAPakHN
+         8dvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796241662; x=1796846462;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
+        b=hqglnzUpYGlQ8Ve16jQGqh8nHj3Dp1e+N36vZ6zPbRRGYgNQMpSEoNrug/L2ndUEiD
+         m/ymGqodYp7AIykcX9SEtt5tpMUw8LpzRif10apqSs2FAN/oH41voO1D5L4i93/TPoeL
+         SYvJRiBocAjQ3sivtqHFMBALZzpGO7fYY6j82iZeeaj7ADazb4qlEaMJt6VW6RpFAONw
+         tEQWj9+GhSNfrdQhCc0750T/RM0wTGtGV46+Z7JRg0ot9/J09zE1GlAsdF0HqA9FAfc6
+         Y14Lt3kHGpGVgl3TqQPqnEMKfr9+gvvwUcDi31FjZbxtCs9rjXzN8aGVmJHtIvYaBqQh
+         Dqbw==
+X-Forwarded-Encrypted: i=1; AL+hErGcFySdhN1CAMtSeveqz+AORtYMNV/wJzTxgRerNICB8yfysZ8O/ZYacoR67UUV1scY7Fevn1kEhA==@kvack.org
+X-Gm-Message-State: APuU4Z9tJoDMnL/ZvUqbBbm39ZsMs72Yz/JuTUtCACuCMaVeviQupOlX
+	CANXg3OdjkDj9brnW4EAFxAhyb4tRO/mjINgVNVpjMO1YZyzQIkXoJXvNs4kbKG6nTYS3pJSrRf
+	dZQ==
+X-Received: from dlbpt5.prod.google.com ([2002:a05:7022:e805:b0:1b5:9bda:4c97])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:f8c:b0:1b3:a89c:c456
+ with SMTP id a92af1059eb24-1b55689eab5mr51516173c88.6.1796241661968; Wed, 02
+ Dec 2026 12:01:01 -0800 (PST)
+Date: Wed,  2 Dec 2026 20:00:56 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axB3NJ9PXVomY081@tiehlicka>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 3D1CC40009
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202200056.3555477-1-elkin@google.com>
+Subject: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
+From: Elkin Cruz <elkin@google.com>
+To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Queue-Id: C163DA0005
 X-Rspam-User:
-X-Stat-Signature: 9jodwj7g4i9bgefd45wd5s499tsrcist
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796241462-376463
-X-HE-Meta: U2FsdGVkX1/2Wk91xWyLBrArCX/PEEBu7MSErO4XqOwjq1HDuAXSK9Mb2aMTpm6WNg9Bdv0IyWXPpEZSiCl7agb4RhvsBe/y5Js3U7ZDPbJUiyTFyp7CALeuprfU3UUfFQxKRFHsVe15VgRb4bgZoLPBZjGlRuxV30i0nN9q7mzB/DYpStFOLluJUWu6oT6TCF9Nk3+TBbdke2DZ3xc0cnpfFnAIooH6s+t/n+ZAvRjVjENwpTbjOLilpiNb72XvZnoLcNo7jHu1vUpCl7tQol+9ra7BjU2tffXXrCjn6bzewS/4WuRfOPMXfIoRC9ZNow7hj7d/Lwg3smI2umDeKydYzsqc0RjWTmAvekzub813Gd3K4T5jjKpNC+nWPHA7tf5y5TFu6vXQG+ILg2Pe40IJRRHxJ/uSONgwzy7ZIjeF4wQtQB3WIY1X0uYA0+a7v5tgtHDSKDX+b81MANx1EcbU6zd0VhloWYhSN7V6taHoqRHMNSkxCp0QQ5N4SFbtpfYLFDYDHU/Nw+bQZ0vRWLZ283yzlHH3m4mGAK1eKG/c1xWt+CePnxVBdS6x3TAdCTLPJ8b2sCEJFzuybzFuKTRVi2k4/1QfT+tqVzBT21kMJkc9vPq4grKZ2vnoesbsqd1XZu39kxCtSV67R8EYQnu3S64DjvZOgrB3Zjhq6z7W/ANc7TGFePhFNH4pBvCTjZfndfzfq5wNRIIghdSd7SBSzI2tZZBLFqpzb1HdLQb0AKGgkMZor3XqFMb0t8vhayW5NuDcJXkkonsdhUSZ4j9OSfhPg/HgfymMSunjdos2WBM0OMt8Urpc53/i+STUYQsRjqCbQVF2oSbo8PaUsNhxpdYBoSF3iLuuIQIhHV2BPO9PM5Pj1kumxpyeG+hKVHL5FfWvzIQ+zNjp8V7v/5Gav55Y4+qx7IDXt/B8/6HhrfC8bQaa/nh3kw0fE83/zI8pC7C8qwXxZL68SFP
- z+7TbHAh
- lRoEGlchaXJOa4KOJ4SgaHfZVtCRoCQzZUZZY1DBaWLb4uS2VV7mc7KJPdxEgR/X+XKASrMTqNQW8PLZL8K15S6C1qkbQ9I0/exRBO5GUt1Krrmc5WvjgY3xMfnUPe76+Vr8ozD3/TE+ZmdA3qlxN/u2tycNUI9hmnY7UMWN1UvWghiy/VlRcRCXNzrqVyHMka9HlHYY0RDrvC2G4iVwkHpndDToixC3nZxdoNdlmUE3tEASJDfuYne/1+6jMgynY9thK5pjQG8evKX3DpNz+nB3TAzH4m93v7Qj4UA6nZHzg90MgzibeV/bVsszvPBt/NERmucNuBB/kNubeKkhyzmTVXk0AHs+plgq/1vhPshHTleW/CR1J7ijMKDLBPxzJn6Idk8/lB/c0P36aK5jBZyqvjxkFU2c1hYrEK0SpoV5/X4tlDKRvF301pzVk39Ds+0QqzPsm3jLJLXYiDsc9axfnvMzoX6p7X6EiQ57K8R40hc20nzuY2zApCecx973t+LTDO4QtT7ydlnW8vqpLP8Nuky7lZaqO24gIk1wYspBXxBfttYUzYPQpntppBFuGx3uSYs7dMBuxKq5lsA7cQ0DWd+USWxdSKu3NBkIiTNE9xZM=
+X-Rspamd-Server: rspam03
+X-Stat-Signature: kode3r898osk9irspxskex1q48sgomnu
+X-HE-Tag: 1796241663-241786
+X-HE-Meta: U2FsdGVkX18FOiY4UikdE3mI3NauuEhX1G8/AHh0n1PNo0X45j7myW8t0UFfL8KjKI/t+vM5z4KSG7481h65fUPnSDGwY3zZSWikZf4ouqKv7EuEPvHKKciylsV7hgTOxtLavM91mQdzS4RV7ioBMTyVGXImFTFxVUtPz2WdCAjv+oGRDUjpdiJeRp29q7cr75RNJ3MD8dtgm9Ue/5YzJaX6nLgDZNLw6xxWmaI/flEvl8IBpO2VruO8tTZxU8xPsNGbNcLjqkQg8ZjIE3I9tp5uRaFHzmW5LzeZKJPPIcByWRrKN6WKP6eNMMx4j4H00JyfQaTlsl1d2O/Raac/LgwoDgRxLJ5F0mplZk+phLHW/UCzFm9W5o/70/LXX9373uSVWsr0ivkEiOqZnZkE3qFnevhbY1UGdrTKdWt12KU+yBNlGBzGEwg+Zw8GyfV25t/TNpe8zPr3F9R5yomrER05W49xDlTScUNlVOP4XUfZ5/mVtmbcIBJqITv+i6givqHJXfmM5eYL4XFvzCSpuDmRyHiwOF01uXk6lG1hdaDXiZLVb2NA/Qcdk2KowPNsoHfbsYXdKuZTTc6+hGHM8s7gsR3HoAq+0vmHp75gyLv4wHi+zX9Kd9OJfgkTBbnCIOFdUskvr306cYreCuKy+RyR6X4yZxZRgLAkfy/QL1GtCWh8KhhnYQJ8oFC6aiUFu0wsfyr7R1ZzvYHVDLEwdotWJICehQf+W/1RcB5ikegG/mYfhCeoQ1FYhV26JZBR3sZXS6et0OyBQH7GXvFrp1/JalAza8dfwXM2RSQseFG3tGqUbxs0pl+QvbVPBdt6WxmP/M/X+hXMpSptpQaXlEQdRMh5kYADrhz8S3tcW0qiip89Nu8MyPFKRabqAaNCcl7TNOn/5oB4kM4BhCAv36NDWTWgvzxGFRfps83Ox14cUxYqPAcHqp/8R344Bs3ptPoIuC/HiVyzlICCDvR
+ a+Bbn31v
+ MNegjlVvMLFmuu3VMegM8CtDt46gETdJxmxPNRWr4DyocvnJFOc/pfI9XOUaT4EBayCVZ8KZxjh8tbNVFZA+S2VDVnLIZCdcdb9LBEX7ig26MrHKeiAgr5SgjioR4LBc+HTO2siVvQEZrXeHCa2/k4PruARN70YydZK1PZu+vUAStvUP5xSEKbp3eTmcM2VEjx8aBHhjHoz6bS9mSHRNgDcd571L+2LnsneRpnBNSDOKdKF/umjXQkruNzVZAs0Jtgna4LfZZqS8ziS2h+hwH/F8sKbHaDf9UUxXdiNtvHG9I9ov+CRtoFgc3UzZVMiCI4y77YfaK7zJ8gxVg/eQ1plXIM6tNWX/iWnXcOVfFJlAiKb690pEB4mrbse5pk22h9+cJMHn8x+rIT3MTwkmPhPIttgZE0bH23JS1yZFC0d42HJZDY5qNOTpYz9PVMKbdfEW/rEz7rMLR809Jmq3md5ef1Bjbd9MiWzaFbqXZKeKNng9+MBtgQYoxDWRmLidjYU/4IHTPJuYKEKkorMK/fqbKRt15Z8EuDbi9ZW1A5oZXayooJW/0KamT4GTYcljZpzgxkmFTXZiK9Y6YVFUrkzCW/43u+GPRXloo5ITl+J5qRxP0890bgzeLYykG247FLQs82tMw8X45dvCiZJQYQlFja4eHX1R3/3DXNnTbMpkb4Oiikg6Z8ZNiT2PlZqaakkGTdmw30/XiNlGiKu7v8JaDAF12qy9h/WlteYLxMu40mZnP0Z6tUGFnbjj9qXB6dKCmpDweSJAJ/e4aY1NDATlytqudWKlDa+rFAr9KNiwwhQ7BOgy0xJOUGUllf0C9nlaa
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,119 +114,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 08:53:24PM +0100, Michal Hocko wrote:
-> Forgot to CC Lorenzo, sorry about that.
+insert_pmd() and insert_pud() currently check only that addr lies within
+[vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
+mapping fits below vma->vm_end.
 
-Apology should be mine, sorry did mean to take a look at this off-list
-previously, just snowed under!
+All current in-tree callers already validate VMA end alignment/bounds,
+so no existing user triggers this. Harden both helpers defensively by
+requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
+addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
 
-I guess you'll respin given the below? I can wait for that I guess?
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
 
->
-> On Wed 02-12-26 16:31:03, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] mm: exit_mmap() delays tlb flush and MMF_OOM_SKIP across
-> >   free_pgtables()
-> > --
-> >
-> > commit 1c8250a513b4c920254c3d354feba98a795ac23c
-> > Author: Michal Hocko <mhocko@suse.com>
-> >
-> > mm, oom: add rcu_barrier before hiding victim from the oom killer
-> >
-> > This commit adds rcu_barrier() before setting MMF_OOM_SKIP in
-> > oom_reap_task() and exit_mmap(), and moves the MMF_OOM_SKIP update in
-> > exit_mmap() after free_pgtables() and tlb_finish_mmu().
-> >
-> > > diff --git a/mm/mmap.c b/mm/mmap.c
-> > > index ec55ccbb88055..8974405faf490 100644
-> > > --- a/mm/mmap.c
-> > > +++ b/mm/mmap.c
-> > > @@ -1317,20 +1317,8 @@ void exit_mmap(struct mm_struct *mm)
-> > >  	/* update_hiwater_rss(mm) here? but nobody should be looking */
-> > >  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
-> > >  	unmap_vmas(&tlb, &unmap);
-> > > -
-> > > -	/*
-> > > -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > > -	 * killer will only skip this mm if it's already freed all it can.
-> > > -	 */
-> > > -	if (mm_is_oom_victim(mm))
-> > > -		tlb_flush_mmu(&tlb);
-> > >  	mmap_read_unlock(mm);
-> > >
-> > > -	/*
-> > > -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
-> > > -	 * because the memory has been already unmapped.
-> > > -	 */
-> > > -	mm_flags_set(MMF_OOM_SKIP, mm);
-> > >  	mmap_write_lock(mm);
-> > >  	unmap.mm_wr_locked = true;
-> > >  	mt_clear_in_rcu(&mm->mm_mt);
-> > > @@ -1338,6 +1326,15 @@ void exit_mmap(struct mm_struct *mm)
-> > >  	free_pgtables(&tlb, &unmap);
-> > >  	tlb_finish_mmu(&tlb);
-> > >
-> > > +	/*
-> > > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > > +	 * killer will only skip this mm if it's already freed all it can.
-> > > +	 */
-> > > +	if (mm_is_oom_victim(mm)) {
-> > > +		rcu_barrier();
-> > > +		mm_flags_set(MMF_OOM_SKIP, mm);
-> > > +	}
-> >
-> > [Severity: High]
-> > Does removing tlb_flush_mmu(&tlb) after unmap_vmas() and delaying
-> > MMF_OOM_SKIP across free_pgtables() leave gathered data folios unfreed
-> > while blocking the OOM reaper on mmap_write_lock(mm)?
-> >
-> > unmap_vmas() clears the PTEs and leaves up to MAX_GATHER_BATCH_COUNT
-> > batches of unmapped data pages queued in exit_mmap()'s on-stack
-> > struct mmu_gather tlb until tlb_finish_mmu().  Once the PTEs are cleared,
-> > a concurrent oom_reap_task_mm() cannot reclaim those pages from the page
-> > tables either.
-> >
-> > free_pgtables() then runs under mmap_write_lock(mm) and takes sleeping VMA
-> > and rmap locks (vma_start_write(), anon_vma->root->rwsem in
-> > unlink_anon_vmas(), and mapping->i_mmap_rwsem in
-> > unlink_file_vma_batch_final()), followed by rcu_barrier() still under
-> > mmap_write_lock(mm).
-> >
-> > While exit_mmap() is blocked in free_pgtables() or rcu_barrier() holding
-> > mmap_write_lock(mm), oom_reap_task_mm() fails mmap_read_trylock(mm).  After
-> > MAX_OOM_REAP_RETRIES, oom_reap_task() sees MMF_OOM_SKIP still clear, emits
-> > false "oom_reaper: unable to reap pid" warnings and lock dumps (regressing
-> > 97b1255cb27c ("mm,oom_reaper: check for MMF_OOM_SKIP before complaining")),
-> > and sets MMF_OOM_SKIP while the gathered data pages in tlb are still
-> > unfreed (regressing a35b6312255d ("mm/mmap: free gathered pages before
-> > MMF_OOM_SKIP")).
->
-> OK, my primary intention was to delay MMF_OOM_SKIP primarily. But
-> dropping tlb_flush_mmu seems just pointless (well, just to save one
-> branch in the exit hot path) and it can actually do more bad than good.
-> I will fold this in
->
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 87b081f85370..0b19c720473a 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
-> @@ -1313,6 +1313,10 @@ void exit_mmap(struct mm_struct *mm)
->  	/* update_hiwater_rss(mm) here? but nobody should be looking */
->  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
->  	unmap_vmas(&tlb, &unmap);
-> +
-> +	/* Free batched pages during unmap_vmas ASAP for oom victims */
-> +	if (mm_is_oom_victim(mm))
-> +		tlb_flush_mmu(&tlb);
->  	mmap_read_unlock(mm);
->
->  	mmap_write_lock(mm);
-> --
-> Michal Hocko
-> SUSE Labs
+Changes in v2:
+- Simplify checks to addr + HPAGE_{PMD,PUD}_SIZE > vma->vm_end
+  (per David Hildenbrand).
 
---
-Cheers, Lorenzo
+v1: https://lore.kernel.org/r/20261125221911.1425213-1-elkin@google.com
+
+This came up from a new Clang static analysis check for kernel bug
+classes. The fix is entirely a hardenning change :).
+
+Thanks,
+Elkin
+
+ mm/huge_memory.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index e167c9ea4609..bea537e9c7c3 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -1630,7 +1630,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
+ 	spinlock_t *ptl;
+ 	pmd_t entry;
+ 
+-	if (addr < vma->vm_start || addr >= vma->vm_end)
++	if (addr < vma->vm_start || addr + HPAGE_PMD_SIZE > vma->vm_end)
+ 		return VM_FAULT_SIGBUS;
+ 
+ 	if (arch_needs_pgtable_deposit()) {
+@@ -1771,7 +1771,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
+ 	spinlock_t *ptl;
+ 	pud_t entry;
+ 
+-	if (addr < vma->vm_start || addr >= vma->vm_end)
++	if (addr < vma->vm_start || addr + HPAGE_PUD_SIZE > vma->vm_end)
+ 		return VM_FAULT_SIGBUS;
+ 
+ 	ptl = pud_lock(mm, pud);
+-- 
+2.56.1.911.g883d8bcb20-goog
+
 
