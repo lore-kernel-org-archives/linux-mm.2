@@ -1,143 +1,202 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85F36606A323
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47B63606A33F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fC+1Aq5g
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=U6Vk5s9U
 Received: by kanga.kvack.org (Postfix)
-	id AD34C6B0648; Wed,  2 Dec 2026 04:38:02 -0500 (EST)
+	id 752526B05EF; Wed,  2 Dec 2026 04:38:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A826C6B064B; Wed,  2 Dec 2026 04:38:02 -0500 (EST)
+	id 702196B05F8; Wed,  2 Dec 2026 04:38:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 94A0D6B064C; Wed,  2 Dec 2026 04:38:02 -0500 (EST)
+	id 5A6046B0606; Wed,  2 Dec 2026 04:38:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 300926B0648
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:38:02 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id AFE0FC025A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:38:01 +0000 (UTC)
-X-FDA: 85498541562.24.B908973
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id E70E21C0004
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:37:59 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fC+1Aq5g;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796204280;
-	b=bsyrcSxZZ3ItNBHrDLbPj8J/RiS06ifJ/3AbX1v4h16H9rz5oywR9hpAARsWluFBmNdMLA
-	ZSUFzI18WHECAnYto7c0gcyO/QOtoYqcIJW3bU4kxAr5XdFKSH8a0jjy/XgjYAIYhEshvW
-	y9YEswA9AcFwoyzoLxeVukZZdPKK6Lo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796204280;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9AFD96B05EF
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:38:45 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 279AB140243
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:38:45 +0000 (UTC)
+X-FDA: 85498543410.13.76684CE
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013052.outbound.protection.outlook.com [40.93.196.52])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 444CF1C0006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:38:42 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=U6Vk5s9U;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf21.hostedemail.com: domain of balbirs@nvidia.com designates 40.93.196.52 as permitted sender) smtp.mailfrom=balbirs@nvidia.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796204322;
+	b=1Z/oGSp7PEQoRA6ZVzgcql2gHe2BS+kE0cVP7Pt7+q9GiIaGtQFws20M08L/Cj6D5V956u
+	azG6IcKaoNjtxOnhgCLkWlyzNmA7R8IcSvk6XDkIuPSWBZ8PCDEAPFfsvMmbuWi+WEfLzt
+	U7e9cKfuKuB5i5QabtS98sc6xSlX0aU=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796204322;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=58VaoayUxkgaQybKqbIxBiEC/bXpTw3N8vIyMxhgl2s=;
-	b=e/Za5W7nKC1cHBjS2+/xu8G+glxuRLk/nRuNiX3gsGjpSMO7PBVq0EwTlxk2aA2G7Y0cew
-	icCaQyLONY1bThR6Qt/ZgyueMjPfAMXvICALXxzDMIayQ4TCvVwJ6A2AU11LQSHuvo+ZTd
-	fbN5jpEmdxoIS/0HyfMWuNIOb0/r8VA=
-ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fC+1Aq5g;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1F4DF626E5;
-	Wed,  2 Dec 2026 09:37:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E2BE1F00893;
-	Wed,  2 Dec 2026 09:37:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204278;
-	bh=58VaoayUxkgaQybKqbIxBiEC/bXpTw3N8vIyMxhgl2s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fC+1Aq5gRDFIhMIBBKDXDZNPDdde2/oNvD/NgrTHioHEgTFpunnd0q9Tl0SYjLDFc
-	 tcCJb8ZvPGuNrMCFieCmpSAkiAE14y8/VIzEZZspayZvnJ36OG/4eLcuDzHYtrnL1p
-	 XHSSvU72LWF00VhU/SIwty7XFH8rXPTv/BpERKJZCQxwsDbvPpLK4e5/0kBepLCfwD
-	 vYTAQ6WA5rTQ4RaUzNH/BxLM6KZmcJifeHt47TtseUbBzjhjaCPgjEjMgKi/oI4pwl
-	 fqhDDdph0bpe5onbk0b8ISbTTpbsuoLcuPV64vmEs+iKkI+JVKBSXNqdWVyMSphk87
-	 Um2ZbQAkWkJnQ==
-Message-ID: <e385fb26-dc96-47b2-9032-a31074c40663@kernel.org>
-Date: Wed, 2 Dec 2026 10:37:54 +0100
+	bh=+imv1Zia/vfCwJ9JXpB9bttsBN0/3wTtFp0soWeEoDE=;
+	b=8b6Zi+UoQDKanF/rck0TfeuutwOtZn/jbYDXEHDO7VR59uXgb79MQU1a6TMeI5XSKIcwQC
+	dyR0TBDufOLvL33je48osXGCTOSgRD0djVKEmm0bse/wrk9u//IMlEKFDKLDCcfGRYCmtz
+	TquqGNQ5kTq1VfSis4Q6coU6kY9EwWo=
+ARC-Authentication-Results: i=2;
+	imf21.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=U6Vk5s9U;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf21.hostedemail.com: domain of balbirs@nvidia.com designates 40.93.196.52 as permitted sender) smtp.mailfrom=balbirs@nvidia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aJHladgq+/ZwBerJcYl5I3T/K7NUAkDudflB8+SV/xB6JvmtmrIzaK59/HB0nBQ6uZtTpnVSo/BeTNtvuOXQPXlCmTfVpsUtLhv92TPrmGdIBuoTsq03FyBEiTaCoXfNhFScIjhiqH/Ak97vKGsfzReb/6CNVnag2U2JCJdVCpNSbaSvjSJ54GjGrQc8LTK6jAF2X1dQdknGfjcQSOKGV9X9zXsedT2+vaQ75if+bTkIJemYv4A6O6sTqyoKrr5i3IDBD5KWftQ2PYt1G8+3efqAppWZZ8YYkbvFC9jTUFA8fm1YeenUvVTOY1yV1ZtaBO+e+Up9zWy6waKS87mz3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+imv1Zia/vfCwJ9JXpB9bttsBN0/3wTtFp0soWeEoDE=;
+ b=iHtGa3mM7wQp9an8dz3ZzZ71d0X+VtfaEfKbgTVAo9kQZu/po83VgigLIIA6pW20Ibo076qssILVlqvAelyATJha6gyXXrNb3sHnmSC75wAP5CEox7thqQx67l4dtAAIHAjngXsH71YCqA/V/ezv+pPU1vtuQ2fWxHXKYr4oQvgSwDwvc+NTEs0vRrxv7w+KTW0bR5mVBF3zncWgT8JgkoG1IZpWiToNlAmlHqz0nw+F+XsgpCkwAi94UfNUxeNSiLIS+3yobd7YVnhRO7DhLOhS56y081ikCxCaTCicEdMOBTG/fkNHc0WlgYNBiBhc5O0CkeJOlLmiYhNbBzABlw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+imv1Zia/vfCwJ9JXpB9bttsBN0/3wTtFp0soWeEoDE=;
+ b=U6Vk5s9Ul0ni5RgXFwZz7yblDz1v1bGoROQdjk79dEokZ4tyoWGMg5oppHNAwDNMRM4GRjYVETHbIZMeIOMcDnXlLYgWYdqQk8g9Ypps2WvnfaMosgj1PDz7cwAbA4O8EUS+uWvLH1nO4+dt4UXwORKxShCpUUXpt32rdDXtePwZDVxTw3yti6bHQuISWyvKxbXU7BCrNAtNVuTTb2DlSGYDIkf1lfnWIryNTEZmyxWyh4sZeHeWAeuSgztCLeANlFXWY8KwVCodfgfNekJEHII5pzvTxIie8FavwI8MhSSfeulW6/Ht1ZX9He+fDNDFRalLbWlz/YSanlfkJC/Iqg==
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
+ by SA1PR12MB8857.namprd12.prod.outlook.com (2603:10b6:806:38d::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 09:38:34 +0000
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 09:38:34 +0000
+Date: Wed, 2 Dec 2026 20:38:28 +1100
+From: Balbir Singh <balbirs@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
+ memory dirty
+Message-ID: <aw_j-XcBHZCCs5HJ@parvat>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
+X-ClientProxiedBy: ME3P282CA0124.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:1c4::6) To CH3PR12MB9730.namprd12.prod.outlook.com
+ (2603:10b6:610:253::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [patch v2 1/2] mm: page_alloc_kunit: add synthetic benchmark for
- the page allocator
-Content-Language: en-US
-To: David Rientjes <rientjes@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Sarthak Sharma <sarthak.sharma@arm.com>, Johannes Weiner
- <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
- Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261129212551.1812084-1-rientjes@google.com>
- <20261129212551.1812084-2-rientjes@google.com>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261129212551.1812084-2-rientjes@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: e8zm4pp3dx7455wiik7e45pymfkouaop
-X-Rspamd-Queue-Id: E70E21C0004
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|SA1PR12MB8857:EE_
+X-MS-Office365-Filtering-Correlation-Id: 11ef927f-83eb-4247-b062-08df5058086d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261026140227099003|261022105027099003|261028144727099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|18002099003|22082099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	l+Td9sReY7lz7Y+KuEL1jZTjZ/tUjr+/WXcb7JoJeheDQXpzTZkBx2XVYX8q5pCHbWCuFzYaXWytpcio39p4ERC5KepTNKL/tTchUn3eMa3SxLMuTvSfqVbR3EI7rvrrCTD+X15JQi/zs+f+KVwlWDYHq0uWopQrUFhgrPBIIi1evJitQPyFvFLaqRJw2TS6Nxv7C7+LbiFfJ9mxx3E0AhhvsBmqYW8EDFK6gLwaZA5bLFxE7rOENIWfZGxzcUSyFnt0WksyeKhYotcyGtuD0AzvAlChDvEKPwSRZZN9nQaHvAy4ZpNc+a7kHI/RQ0g5JDA59ybAjxsXuoAVFSfZHKPzRfl9Xjz25TDloeal+8Bj0GBEuA6ZpkIZEPely2nahM+vfkug5zeNq4LLVKYKQpz2uKiPo5XvaRQktUUK9eMkzSuyVo4Aeo0fzco5hbo9JWAeaAKJ/6H0cBAsXzUD8REHUxgpIuaOz0dedDO2/ZivxNIEE39qoSwVkJ5wd+k0baiX8x8KA0M2m7cOJ2GK7ku5qqrH3fTnm4SWK534whzr5W2m67q/jwt0g9k33iod4K9W1vMXl3sJbmp119hwB+PUI14Wk8Hg1CNFfD9qlhq/hG+MHWwdW5lkGBgN8qY2egGBCOauCwzq8hSPeK8XihI7ahp6JGXY5HDHlO6+t2A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MG1wYmloZHBwR3laTmNLRWVZZTZJUXV6VmpCb0NTMFkxZlBWMFU3MVZjV203?=
+ =?utf-8?B?R1lRbmg4bWZXRk5VVlFrcXpiMVVscGhZRWZ4N3k4R1BRcFk5ZUlaV1p6NHcz?=
+ =?utf-8?B?NURWaTlNNWxIcHlQbXNhSEgrR3BwSWZsRlZadmJzcXIzSng4UHBrR1Q5aG1J?=
+ =?utf-8?B?Ti9QMGVLUkNENmxZRkVaUnFtdXJSM0NJV1AzMUczYjg3TUhxbnRhSnJvSEdP?=
+ =?utf-8?B?eDVvanE5RHBoNldMVXhWa0pEbFhaL1VXUFdMSDZ4ME9abFdpeXc2a1A4azB6?=
+ =?utf-8?B?RksrL1J6b0c3VGRnazBjSFlOZUhwRzZvQmlCM2VKNWdEOWtrcjNmZ1l1WXFs?=
+ =?utf-8?B?azNJb0JGVC90Qk5hQzZKUzhWRklIbWlJZzV5YjI4Nk9MUTFpNEFBWnJlSWpB?=
+ =?utf-8?B?YnhZT3o3SEJTTVRmQXNkYlhIa1hrYWllYmlKa09TWjhiSUVRcGNTVmpFUFBa?=
+ =?utf-8?B?aUtVZXpLMHZ6REtJVzZYYzZPOXZMTy92U2ZyV3pjYWlJRHRaN0lROE9paHll?=
+ =?utf-8?B?dkdza0tYaVJoaWU1VVcrRUxRRDRhK3JJOUlZZW8zOExwd0o1Vi9GSmxxU3Bv?=
+ =?utf-8?B?WDROVzZwcktMTTVIYzBiWEVaclBIUGY1a0svZEhGeDREa1ZpTXJMb3ZxMkNy?=
+ =?utf-8?B?S1k4amZKM29ncTZRMTZHUHVKdkNUT0VGNDdIOVorNDNKT1BvdHJxMWVvTVlN?=
+ =?utf-8?B?dzMvVGVQSEpmWk5xYzVoaWJCTVZIbTVUVEQ2NURxYmc4YUxRb3lSYThZZm9Y?=
+ =?utf-8?B?ZGM3NVJJTjUrcEZzTEdCcmlWNVpMQXk1KzRud3lKVlh6VW0xd081UnhvSEVY?=
+ =?utf-8?B?eHdLOWlrWDVrdjZ5OGJtK2p3OElGdmlsUHAyeHpqMzVuU0wzZE5NRTZaM0RT?=
+ =?utf-8?B?S0hRWDNONmZsZ295a014NGVhOWJWRktmMjRsdHZvMGlhOTVFcmhYSWh4Yndx?=
+ =?utf-8?B?YkNsemlWYktWdFl5ZXVFUUdxVkhWVVhlZXBXSUxPc1BCOVdFTUE3VGhsa2hZ?=
+ =?utf-8?B?RU5UWWE2dnUrWEdrRmJ6Nlo4eGlHZUlPMTMvN0pKWUVqczdkc1U1SGNEV3FQ?=
+ =?utf-8?B?MGI3M3Q4QVZiUll2RUdpQndXbE51UHZuV2xNVlN6VnNCblpSdVorVlpuUFFO?=
+ =?utf-8?B?V0JsclFvaFVTR1dFbVYrME5UTm8rODZwVTJkQ0MyUUVTZmR4WTRQYzc3TExM?=
+ =?utf-8?B?OHBSRVB2Z0hLS2pqZlZLaTMyTTkrc2JSSVl0YU13Q0JVckZvSW42WnFDVjMy?=
+ =?utf-8?B?T3NjQzVUc2R5Ky9XSERYbGlkS2doNUpYMlBmMy8yTEx0S2g0bkNJVGwrSnN2?=
+ =?utf-8?B?eC9Eclk0amhtN0dDVWxFZFBBQm00VUNTREZSM05zRllLYm1QZWE0UWpPVUV4?=
+ =?utf-8?B?WE0vcnNkMWVuTXlKVlg4K3B5UWVBRzRQVkJxQmtUVzNNbVdVcjMzcjJNVnMv?=
+ =?utf-8?B?d0xZbktsak5BT2R3elA1TnZyeks1bXNrQlBqUUFuSW9ZMXNsWVhQR2R2ajVz?=
+ =?utf-8?B?MWlKdGVRVUVrSjg0YlNoR2NmNVJ4dnpzc3E0bC9lNGRtSGNoaGZJTVQxMU1M?=
+ =?utf-8?B?MVdlaW5jaG9YemtWYUZjbi91QS83Q2RIUEl3RWJNSFhJQ3pvU0VLeTFWa3Iw?=
+ =?utf-8?B?RzNJSVVaWGVaWVIrVTdxZlo1NE4yczEvWWluOGxTSGV4bjJRY0hDMjF6akxi?=
+ =?utf-8?B?VHEzUW5RWVJZa2N6a2VPMzBHOGhKMGo5d1NWZEhLQXB1NXBqTzJ3U3lIVGJ4?=
+ =?utf-8?B?UUFOUVlpeGVwNm9BT3M0S0xFSVcxcW9sQTRRdFBEZWZYbGp4M1B3Y0JueHJT?=
+ =?utf-8?B?MzljK2crYk9icTZ2a1Z0N01XTVBPTUpaTWJGam1kRjcyOTNvWk54TDJqSWUw?=
+ =?utf-8?B?SjdGTTcrQXljdjliNTVHaEplVXFaUThLSHNjZE9mTzV1RUpGWU1PSExvVnUr?=
+ =?utf-8?B?K0hjbjdPMzYza0ViVW9LM0F3dFUyY0MrQjdoQnNqYlhEbUNIVTl3RFFGYjZT?=
+ =?utf-8?B?U1ZYeWNWaW1Hb1JIak0zWncrY3NXTm96b1lsMjJRMUZZdFN4STE5SVVOR3hk?=
+ =?utf-8?B?R1Q4RGtzR1pMWDlVKy9RRjc5b2htbTR5eHpxZWlYMWs5ZEtwM3I5Ykh3ZG9v?=
+ =?utf-8?B?dEVDWjIvcENMckZuVFVmSWlzZXpEejU0bkZJendpOGtXVjRUeldPaEhMV09n?=
+ =?utf-8?B?Y2dYcjI2cWtJV3JTeUtmWUFLY0xUVEllRGtJUFNWOVpEV0NLTjVZNDFDTnJa?=
+ =?utf-8?B?RHgrL25uU2ZiZVBtd1RDV290OU91ZzdVLy9rSE1lQXd6eVRMamg4Vkd3MGl5?=
+ =?utf-8?B?b2IyU1JqdG15MmxjaHVIcnArdk1wcFkvZTBuRjJXQTNyUENDcW1hdz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 11ef927f-83eb-4247-b062-08df5058086d
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:38:34.1682
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8+LpfVqJlfR9180xDfAhbzD21kNU6ksmoq6F23jWIHWcnlMPk51Gz0crxlxqo6HlGvw37dcseuReLlimB4vyqQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8857
+X-Stat-Signature: yharwors63jhb674gc3dxqdh6djoifcu
+X-Rspamd-Server: rspam03
+X-Rspam-User:
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796204279-533613
-X-HE-Meta: U2FsdGVkX18g89zuveAsGdqnUK6LebthjfuMb3KN6640BIRtoMx4MIOxbfol/EiMujjvNF2Q5c8RR7JbYuOTp9ufYbG4EHQFrNTmMMFlMCShV2+jNqn8ORnumZX6YhooVUmlRiA7lvsTX2ID4GraHmVOUUs3S4Idn3HyNcfjs5ukxmk0OXHNmYuVcL6bATDnpt/KHgWUoikvsjzyYnIHEQ0ReAB72tmJFGIOGVH2NODaKdxB+Ux7fRHRsAkL0XD4dQW6bvFwXWHa5HyvtDYxJUUoeYfdmHLsvuEsCKAPsclgsN6NUPwX3V9W6Lk1HqSkTuu8FfHABgHpG5r5D+gdY5M+cARLanyw91jijUm39vp6VZNn2T97tCgEqiVbbNHVP6E1nm1zu7a6sDOQyaNgs97f0NrzTDl5ndwUz4Iwri8zqgkRphfbfXMk8uysgO4w5JiHHejXGUT0eesPd0Ta13Wxs7RKKZc8bY7Af1Grlv3eQz2jPB9WKAjuzMeb2zgHWUh+0lgbBnCOPZyXpi+Zx33iO6KZf3XRVD8/IJoZQw6QX9Fjd6IEG2/mtrObB+X5L4+QdEajxCuksOIgchhsfXhlCBTI472BjJv/6KcOyJVShQ9o6mGr8/wc1izpGy4uMCQqz5CP6W81QF+3Dy80rpa6drrA1IZ428GuKjoitMjiLG5ls8Vs5yZa5mJ/D1jzJFstH1fRbHcAtIIVDbOagl0z1jsTcfL5njDjnrN/xsBHMDU/pLeV0lRRv6FZW+BitMBVHPnJ5/5XlDYU5PMl4KX5OtVOrK2X9hKFeAyduF3wmDwz4k/Qp0bmn3xrIlnS6zLFAX2dDiVv0n/uE99hZ3lIPoqwUIJqchy8Y+IBRXHwJAinZ3HSw6Wh+kKhEq4749p7qVFSU8XNtKr0Iyy8jhwQQBEqY5I4Q//+11CC+TATGwdumXJ+VPzRUn1dQVMDDkbCrHgoREh3z1oL7dN
- x1tVtlzX
- sz2dMT3aD1jMbLDv3D6gf1WfYHvOnKX0VAhjbPEdFkuFVc7+nInkDjGULIU8w9m7gwzhmW0dnigkw+Ct8kxsSqxg0NdqoAHhxUS7h4tCw+bz+pfpbAkqglfqB+IkicHtmz0uH6sNzwaSlbQWOBENAPChLV8AmdqClOCv3o7nEvq+Uxbw1HCB2jLxWYMPqPYy1zYeUUsKg+fNAi2qOKwQ/0eFL7paHGwzKJXfz0yaMnDcaXzKCgmpY6qIcveemxmHGKFdgBLBEwE4YGre5dYaI9/nSOWYj6pYx5Ha1ZMszxcSK65k21vx36/ke0lj5xzLWX1OiDo8i0pWK2Tr4rHIDrZBvnP+0sJj0+ycd9XZA0/hczGznRB3LyyRMrAFUVhjwZCqc1pZ/mdBgHHP5c4XHjaCBb+kpU7gc4omdWyfgFOCm4m78TcESmzbYgAoVufElE9eIvIVyD4cv5+Ai/4+UVO6/U1ZPSEQrkaDH5qAdcTZ3x1HR9TJ+0cOt6IFU9PEHyWrhMVgAolYs7LVeFlEd59+i85/TLerSROMVI8KYL4riy4ojwqhywAKdOIqASTQtu1Tf1jAb7uMEdAMM8Nr46Q7UiqyXgyibGgLXJP5UmbK5ZfQ=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 444CF1C0006
+X-HE-Tag: 1796204322-678547
+X-HE-Meta: U2FsdGVkX18hL7wODk9dzavGLaehIsv9yzSqA5Vd3apDPHey1xzpWcEOufvSv3xeOa4pZEGjm+KKpiFNLaHWqB9b6qbmD+/em9HC+gSm134fixMY9lOw6RE516fVDIPBqZ6NcreR4rzzd5YSl1i9cCU6rXx80tEBxHdMKusMDoeBl3gfKzWSF3DY06rjivm7zEAVKOHfe4UVDdCFljdhDB5ZNI4wW5HlRkmTWJDGyxqoq9zP7RGo9g82WGXGyNuzdkyyLyuG+SfjKK/KOIojWdoY0BlZw4xeDejmVnqrqxULJ4Sid18rcGkvsoHRziDsnBd3u4IV+rRLiVBVLi/hQUWwaD/w3mCwm3EP7XbOQieVX9+CBrpgXuZdOGw+Z8YG8Dk8Tjsdfc8pN+E5xowPsOMULmPCJM6Iz1BH05lqXJHI7nxkoX11zPy/yWUo9TIyKLjQZt8dEG9Kk9UcqlAbs0dLUVPUORmqEbAfVu3RNj/8RAjhJGAg5YarpbgmYvZB75KHFGJ2lKcr/9jdmA1yj4UfIB60XtJE/tf843VJO88DzCKOpN2Gxv36tDesn7ORIAb9bkPmESQzB+bz0kF4YNaA4pHrPhYG8sMdsm9hdN+NE0NwbXyfAXx/CaiRrwm5QDBDgrknwSWxScfO8Bd7ztvYovZ+2FFwpNqzoVhrT/nB+LAMqWWtJOM50k7fU2jJDu8kAt5OviRuODB1jKzW6e9yyK/5rmnlIUJRWQLK9Xgk028y3yNMveGkDD4dQAw6a/fQS0b27bq1dPVEr5uYEcUyUMnliGy49nTnxMujvgmK2ULTC9PMNyFv5yi9cNX+qcNdJGGxvH3X4RSzGNUKAVJ1lKvSrdRikOPUxSy46+sAQImCSPXdI0Uv2GuWLhJ5hF1kOjR5neK5NSeVZZsGtG30pZ2qL03f0WzX9hoIVbHtzILR96X79h6F/wEPHW5l1h5eWQOkRpfOVQkKwlk
+ zDJySzGe
+ ZtC8AcTQiQpxh6VYadEWQHvY514R13lnlZbE6Lh9mxn9dhwjywYCGKXXQoeaQZX9Qf1UOGvBAoJtxi27uarixXozo9Ja9HEJAjh/G4SwuSFnN9bZbZsYNIZKgopDCTbY0qI+pBndu31C39CxlTDCZjNz8Wk5PvCYdVjQEmolUNoeTJupkDNEES7aEdcpOzIkUH/G+aTLLm/FvUEuMFSoOGcY36ObarHA4TcgLT9r/eZQVP907Ek/yH5EcZVRaXlCYuECWLbjq6n9qaFxUT7iSyvMc6n0KHMKGiP/kDjQfYg7PlOd9CSxk+yymVGrOKSN3ElcnfJBZI+RTLej7kRJWwAEyXmANjZN+h9yp0Obmyf+V2Fg/rnmLOZITyGKyDXEPUVU4X6HstkBIa/iFjqDO12JYPAaHtqRN3mANbuzVMDaMpS1YjcgT5uVUuyHvxtM0vjD0GE6K+dSyOHBAyyfc3R0CwHk4lqoTTgRE5+GuQ6nIM54zsGWWHRXRMIba7+WjHJozrm3AfY2VosCJorLCbaFFNHgPkkwlSoA5GiebO30Lt4FlNeZFaUiOeZZOF+JV3x6vhINWDANw4X7AYjuGxlUSe7zKffhGzbjiKYYAQvdUL9rf5Z81vYreIyHRALV5JeVNMo2OZQR+BtDgaM16dW2H38XN8YBM8NOD2KBfTkyAw0YsgHgbDeUxdNdLwu9bYgqWRUlj6D0KFCthBZpaudeBwv4eLVT2dTszIWeyFMYqbr2bc9kyA+Eir1czCqn82RD9Y7FakWbC0WJG8Nwcy3KQza7VyHtD+s2rst9JhnaGkMk8G1/8861FgqVKYq73VnZtzwqOmoA1pdcNqMnUWtVVciRSNwqtZ9Q0d9IhY4yk0srqLPhaeD/n9X4nW4fu7yarZc2ya5tBXXA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,238 +205,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/29/26 22:25, David Rientjes wrote:
-> From: Christoph Lameter <cl@gentwo.org>
+On Sun, Nov 29, 2026 at 11:06:52AM +0100, David Hildenbrand (Arm) wrote:
+> Device-private page table entries are weird: they are non-present page
+> table entries, and the device can write to the memory without the CPU
+> noticing or the CPU page tables reflecting it.
 > 
-> Add a synthetic benchmark that can be used to measure performance of the
-> page allocator.  This is used to analyze any improvements or regressions
-> in the allocation and free paths, which are among the hottest paths in MM.
+> So there is no dirty bit on the PTE we could sync to the folio. And
+> usually, nobody cares about the dirty bit for these folios, as these
+> folios are not on the LRU. Device-coherent memory has the same problem:
+> it is mapped through present PTEs, but the device writes through its own
+> page tables and does not set the PTE dirty bit.
 > 
-> This is the second of three tests that measure the execution times of
-> critical MM functions anticipated to be used by developers to measure the
-> impact of any core changes that would end up causing workload performance
-> issues.  Google has carried these tests internally and kept them updated
-> since Christoph posted them back in 2009 for this purpose.
-
-...
-
-> This can also be used to detect regressions over time, from kernel
-> version to kernel version, independent of development use cases.
+> There is one problem, though: when we migrate such a clean folio back
+> to system RAM, the new folio will be clean, and will be mapped through
+> clean PTEs.
 > 
-> The benchmark covers, for each page order:
+> Consequently, reclaim can discard the data if the folio is lazyfree:
 > 
->  - allocating a batch of pages and then freeing them, from a single thread
->  - allocating and immediately freeing a page, from a single thread
->  - both of the above concurrently on all online CPUs
->  - allocating pages on all CPUs but one and freeing them all from that
->    one CPU (remote free)
+>  (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
+>      and clean.
+>  (2) We migrate the folio to device memory. The new (device) folio is
+>      lazyfree and clean.
+>  (3) The device writes to the folio.
+>  (4) We migrate the folio back to system RAM. The new folio is still
+>      lazyfree, and clean just like the PTE that now maps it.
+>  (5) Reclaim discards the folio, and the data the device wrote is lost.
 > 
-> Allocations use __GFP_NORETRY | __GFP_NOWARN so that the benchmark does not
-> invoke the oom killer on small systems; if memory runs out, the results
-> are reported for the pages that could be allocated.
+> Similarly, after fork(), a child that shares such a clean folio can call
+> MADV_FREE, which does not check a clean folio for other mappings.
 > 
-> The test is run by KUnit or doing modprobe page_alloc_kunit directly.
+> So let's fix it by simply marking folios dirty when migrating them out
+> of device memory.
 > 
-> Sample output (abbreviated):
->  KTAP version 1
->  1..1
->      KTAP version 1
->      # Subtest: page_alloc
->      # module: page_alloc_kunit
->      1..5
->      # page_alloc_test_alloc_then_free: order 0: 1000 ops: alloc_pages -> 4074 cycles (1008 ns/op), __free_pages -> 1240 cycles (298 ns/op)
->      ...
->      ok 1 page_alloc_test_alloc_then_free
->      # page_alloc_test_alloc_free_pair: order 0: 1000 ops: alloc/free pair -> 3036 cycles (746 ns/op)
->      ...
->      ok 2 page_alloc_test_alloc_free_pair
->      # page_alloc_test_concurrent_alloc_then_free: order 0: 4 cpus, 4000 ops: alloc_pages -> 4880 cycles (1208 ns/op), __free_pages -> 4832 cycles (1171 ns/op)
->      ...
->      ok 3 page_alloc_test_concurrent_alloc_then_free
->      # page_alloc_test_concurrent_alloc_free_pair: order 0: 4 cpus, 4000 ops: alloc/free pair -> 3695 cycles (892 ns/op)
->      ...
->      ok 4 page_alloc_test_concurrent_alloc_free_pair
->      # page_alloc_test_remote_free: order 0: 4 cpus, 3000 ops: alloc_pages -> 5763 cycles (1442 ns/op), remote __free_pages -> 1707 cycles (414 ns/op)
->      ...
->      ok 5 page_alloc_test_remote_free
->  # page_alloc: pass:5 fail:0 skip:0 total:5
->  # Totals: pass:5 fail:0 skip:0 total:5
->  ok 1 page_alloc
+> This has low urgency, as it requires MADV_FREE on memory that is
+> migrated to device memory and written by the device.
 > 
-> Signed-off-by: Christoph Lameter <cl@gentwo.org>
-
-... you should probably have at least "Co-developed-by: yourself" here, so
-that coveres all the updates at google.
-
-> Signed-off-by: David Rientjes <rientjes@google.com>
+> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+> Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
+> Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
+> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  MAINTAINERS                 |   1 +
->  mm/Kconfig                  |  12 +
->  mm/Makefile                 |   1 +
->  mm/tests/page_alloc_kunit.c | 490 ++++++++++++++++++++++++++++++++++++
->  4 files changed, 504 insertions(+)
->  create mode 100644 mm/tests/page_alloc_kunit.c
+>  mm/migrate_device.c | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index f2670f0547b2..741354a460fe 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17916,6 +17916,7 @@ F:	mm/page_reporting.h
->  F:	mm/show_mem.c
->  F:	mm/shuffle.c
->  F:	mm/shuffle.h
-> +F:	mm/tests/page_alloc_kunit.c
->  F:	scripts/gdb/linux/page_owner.py
->  F:	tools/mm/page_owner_filter.c
->  F:	tools/mm/page_owner_sort.c
-> diff --git a/mm/Kconfig b/mm/Kconfig
-> index d6131fb7c1e6..1fa0c824fbe9 100644
-> --- a/mm/Kconfig
-> +++ b/mm/Kconfig
-> @@ -1492,6 +1492,18 @@ config VMSTAT_KUNIT_TEST
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index 4d1b2067b60aa..c6473f2e5388b 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -1293,10 +1293,18 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+>  			mapping = folio_mapping(folio);
 >  
->  	  If unsure, say N.
->  
-> +config PAGE_ALLOC_KUNIT_TEST
-> +	tristate "KUnit test for the page allocator" if !KUNIT_ALL_TESTS
-> +	depends on KUNIT
-> +	default KUNIT_ALL_TESTS
-> +	help
-> +	  Enable this option to test and benchmark the performance of the
-> +	  page allocator: allocating and freeing pages of each order from a
-> +	  single thread, concurrently on all CPUs, and freeing pages on a
-> +	  different CPU than the one that allocated them.
-> +
-> +	  If unsure, say N.
-> +
->  config ARCH_HAS_CHECK_WX
->  	bool
->  
-> diff --git a/mm/Makefile b/mm/Makefile
-> index f49994e61b03..9e0c4c6c6cbb 100644
-> --- a/mm/Makefile
-> +++ b/mm/Makefile
-> @@ -150,4 +150,5 @@ obj-$(CONFIG_EXECMEM) += execmem.o
->  obj-$(CONFIG_TMPFS_QUOTA) += shmem_quota.o
->  obj-$(CONFIG_LAZY_MMU_MODE_KUNIT_TEST) += tests/lazy_mmu_mode_kunit.o
->  obj-$(CONFIG_VMSTAT_KUNIT_TEST) += tests/vmstat_kunit.o
-> +obj-$(CONFIG_PAGE_ALLOC_KUNIT_TEST) += tests/page_alloc_kunit.o
->  obj-$(CONFIG_MEM_ALLOC_PROFILING) += alloc_tag.o
-> diff --git a/mm/tests/page_alloc_kunit.c b/mm/tests/page_alloc_kunit.c
-> new file mode 100644
-> index 000000000000..a1d4b0a1ef3d
-> --- /dev/null
-> +++ b/mm/tests/page_alloc_kunit.c
-> @@ -0,0 +1,490 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * KUnit synthetic performance benchmark for the page allocator.
-> + *
-> + * (C) 2009 Linux Foundation, Christoph Lameter <cl@gentwo.org>
-> + * (C) 2026 Google LLC, David Rientjes <rientjes@google.com>
-> + */
-> +#include <kunit/test.h>
-> +#include <linux/completion.h>
-> +#include <linux/cpu.h>
-> +#include <linux/cpumask.h>
-> +#include <linux/err.h>
-> +#include <linux/gfp.h>
-> +#include <linux/kthread.h>
-> +#include <linux/ktime.h>
-> +#include <linux/math64.h>
-> +#include <linux/minmax.h>
-> +#include <linux/mm.h>
-> +#include <linux/sched.h>
-> +#include <linux/slab.h>
-> +#include <linux/string.h>
-> +#include <linux/timex.h>
-> +#include <linux/topology.h>
-> +
-> +#define TEST_COUNT 1000
-> +
-> +/* Highest order used by the concurrent tests, which allocate on every CPU. */
-> +#define CONCURRENT_MAX_ORDER min(5, MAX_PAGE_ORDER)
-> +
-> +/*
-> + * This is a benchmark, not a stress test: fail the allocation rather than
-> + * retry hard or invoke the oom killer if the system is short on memory.
-> + */
-> +#define TEST_GFP (GFP_KERNEL | __GFP_COMP | __GFP_NOWARN | __GFP_NORETRY)
-> +
-> +#define BENCH_FMT_LEN 48
-> +
-> +struct bench_stat {
-> +	cycles_t start_cycles;
-> +	u64 start_ns;
-> +	u64 cycles;
-> +	u64 ns;
-> +	u64 ops;
-> +};
-> +
-> +static void bench_start(struct bench_stat *stat)
-> +{
-> +	stat->start_cycles = get_cycles();
-> +	stat->start_ns = ktime_get_ns();
-> +}
-> +
-> +static void bench_stop(struct bench_stat *stat, u64 ops)
-> +{
-> +	u64 stop_ns = ktime_get_ns();
-> +	cycles_t stop_cycles = get_cycles();
-> +
-> +	stat->cycles = (cycles_t)(stop_cycles - stat->start_cycles);
-> +	stat->ns = stop_ns - stat->start_ns;
-> +	stat->ops = ops;
-> +}
-> +
-> +static void bench_add(struct bench_stat *sum, const struct bench_stat *stat)
-> +{
-> +	sum->cycles += stat->cycles;
-> +	sum->ns += stat->ns;
-> +	sum->ops += stat->ops;
-> +}
-> +
-> +/* Format the average cost of an operation; not all arches have get_cycles() */
-> +static const char *bench_fmt(char *buf, const struct bench_stat *stat)
-> +{
-> +	u64 ops = max(stat->ops, 1);
-> +	u64 cycles = div64_u64(stat->cycles, ops);
-> +	u64 ns = div64_u64(stat->ns, ops);
-> +
-> +	if (cycles)
-> +		scnprintf(buf, BENCH_FMT_LEN, "%llu cycles (%llu ns/op)", cycles, ns);
-> +	else
-> +		scnprintf(buf, BENCH_FMT_LEN, "%llu ns/op", ns);
-> +	return buf;
-> +}
-> +
-> +/*
-> + * Test 1: Allocate TEST_COUNT pages of each order, then free them all.
-> + */
-> +static void page_alloc_test_alloc_then_free(struct kunit *test)
-> +{
-> +	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
-> +	struct bench_stat alloc, free;
-> +	struct page **pages;
-> +	unsigned int order;
-> +	unsigned int nr, i;
-> +
-> +	pages = kunit_kcalloc(test, TEST_COUNT, sizeof(*pages), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, pages);
-> +
-> +	for (order = 0; order <= MAX_PAGE_ORDER; order++) {
-> +		bench_start(&alloc);
-> +		for (nr = 0; nr < TEST_COUNT; nr++) {
-> +			struct page *page = alloc_pages(TEST_GFP, order);
-> +
-> +			if (!page)
-> +				break;
-> +
-> +			/* Touch page */
-> +			memset(page_address(page), 22, 4);
+>  			r = folio_migrate_mapping(mapping, newfolio, folio, extra_cnt);
+> -			if (r)
+> +			if (r) {
+>  				src_pfns[i+j] &= ~MIGRATE_PFN_MIGRATE;
+> -			else
+> -				folio_migrate_flags(newfolio, folio);
+> +				continue;
+> +			}
+> +			folio_migrate_flags(newfolio, folio);
+> +			/*
+> +			 * A device can write to device memory without setting
+> +			 * any dirty bit, so just consider folios that leave
+> +			 * device memory dirty.
+> +			 */
+> +			if (folio_is_zone_device(folio))
+> +				folio_mark_dirty(newfolio);
+>  		}
+>  next:
+>  		i += nr;
+> 
 
-I wonder if this is useful at all for the benchmark. Also some of the other
-tests do that, some not. Maybe drop it from all of them?
+Like Alistair said it should be a part of the driver contract. But I
+don't think we have any guarantees as the moment.
+For zone device coherent, if we were using only ATS for translation,
+we could assume that it would propagate the dirty bit, but that's
+not a guarantee in our definition of HMM.
 
-
+Reviewed-by: Balbir Singh <balbirs@nvidia.com>
 
