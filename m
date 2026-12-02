@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 583B2606A332
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58337606A33A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5tOmgX3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koSciiuT
 Received: by kanga.kvack.org (Postfix)
-	id 7CBBB6B05F2; Wed,  2 Dec 2026 04:20:34 -0500 (EST)
+	id 358886B0606; Wed,  2 Dec 2026 04:20:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 79CF76B0606; Wed,  2 Dec 2026 04:20:34 -0500 (EST)
+	id 32F936B0648; Wed,  2 Dec 2026 04:20:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6D91C6B0646; Wed,  2 Dec 2026 04:20:34 -0500 (EST)
+	id 21E976B0649; Wed,  2 Dec 2026 04:20:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id EED2B6B05F2
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:20:33 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7EB66A023B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:33 +0000 (UTC)
-X-FDA: 85498497546.20.83807A8
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DDBCF6B0606
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:20:35 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7506A40223
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:35 +0000 (UTC)
+X-FDA: 85498497630.06.4E12E88
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id E0D5810000C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:31 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E5tOmgX3;
+	by imf09.hostedemail.com (Postfix) with ESMTP id C4D45140005
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:33 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=koSciiuT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796203232;
-	b=6uvS5vBwKj4rD0EjEP3YY1iNdVejOZMwpBIAXPDuXU6gHLMTx6xH8lAYru9/Aeab+HgLTt
-	XfzCpEAutuaNUOscmwyAV7deZrunuGV6a9lGKoAehiu81fzdS/quwh2rI77T6Vm7K4FrTY
-	DWZ4mPmPcXysxQWQpkxtjtwif+n6RnY=
+	t=1796203234;
+	b=JTGKCd7T6ZmL2esz6Hp7APxJOP9OwHVDcxHXZUGW0jLXDWQeGnK69Hpd6b+VnIMzgt1vQI
+	N6IPbJ73lokDi321/G4R8nXWBUHcl6+HidTk9SzHQ7RPUDG0Sdk0NnxO6DRhqD80vgx5oD
+	NmHkehyBm2s7dVimFAjiPEEXoTbTol8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796203232;
+	s=arc-20220608; t=1796203234;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NDjP6e+ejj/J2AR8t29tZpGabrTkWQXHs6GYBorUp9U=;
-	b=YbZ2fTd58mG8K8hAlBeyrfBALzJ5UcwQc15Si9RRKHyBm7ibnu8E4HMikdz0Yql0LB0xPN
-	8xFhyPqfN6Gen4FnmC4hx3zz2e547RZVF9gUoDYXT7fFgoNfdGTfTDuAY/EucCTe8Pq63F
-	RvMnVvaFVPG//XXsjNdbCWZ5oyV40RY=
+	bh=fNwhSSB63zLrvAeYqL3piKEHaIq7VVmNYcM+BjI4F9c=;
+	b=ypy5bWSoz9zsvCtBTbfVKoDpWJYpkGEyBzVjOrCZUl5zuR2xr+OK4g9UwqEC+NexiJ2l7E
+	w0ze9VOErsTnDECtLHzfSiKnxtJ7KQaLJgNyhtMYYesugtg5+WHwoOZAEbTfpZxuCWNUA8
+	bNPu5nENB8ZaGyiefKQKk4xYwry0XdE=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E5tOmgX3;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=koSciiuT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 192184360F;
+	by sea.source.kernel.org (Postfix) with ESMTP id 147F6408E2;
+	Wed,  2 Dec 2026 09:20:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A741F00893;
 	Wed,  2 Dec 2026 09:20:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BDA1F00893;
-	Wed,  2 Dec 2026 09:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203230;
-	bh=NDjP6e+ejj/J2AR8t29tZpGabrTkWQXHs6GYBorUp9U=;
+	s=k20260515; t=1796203232;
+	bh=fNwhSSB63zLrvAeYqL3piKEHaIq7VVmNYcM+BjI4F9c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E5tOmgX3VEApGw2kpngtd4UVNgRk14LCC3tVHSg7pRQFY2+3fFPx8Bh4NUiHPmfs1
-	 gMb0SbDu9hyjnA6LKBAjaNKJcBx9TWab2eDNcaI0eXctVQigV97PRIkenNEshDLb5C
-	 iXU0jgtkGGTfXYLxL66GXEVZtatTpYouAVOj0gwIJgMZPqW9GidGd0GQLyZH+FF8Gp
-	 AQMyJXj8zKQirZE+dn6D3lflAEW7J/HhKsV1DMW2v0QYwFhO1KKazFOGBOfoSROui5
-	 b47SB9fuBGrLL5qyBa7Hxudw3hxT+dC2MpxHCKDl0wUhekVacoIx1AvAohvm2mV5up
-	 zj4aapA4lO9/g==
-Message-ID: <sashiko-outbox-245270@kernel.org>
+	b=koSciiuTKGvY3swzaX7e5TuCsmxWZS3iVSA5q92/EdV81HfryCTlUdAsa1Eh8maTQ
+	 C7Pd0vBfKlJa4Zx9RXpiI0f35tZJGIYpnUgFZrfhNI33fCFpLFEb0slliQy3c/nmnX
+	 Mj0LCVqn1ike+QkkC6LRrmxzwZOM0w2Q0fKA6Rv6BKAjaSGiUP7JxrddrtNCOq/ZWI
+	 MJU2x+2JdWmxkPrJkI7sL94TsTdA2CzdUbLybwsFmRGy1ZrC0NvTh/3fOX3+moDuaP
+	 97mA5QcRPRjfkRviY6F46Lk4g80FgSzdlFNL6k51L3jlic6GSJl3xdv2Ag+IIYgQ53
+	 UB/db5H0M4Qvg==
+Message-ID: <sashiko-outbox-245274@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 02/18] hugetlb_vmemmap: Always flush TLB if needed
- upon PTE remapping
+Subject: Re: [PATCH v4 06/18] hugetlb: Optimize bootmem folios that were not
+ pre-HVOed
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Houghton" <jthoughton@google.com>, "Will Deacon" <will@kernel.org>, "Catalin
  Marinas" <catalin.marinas@arm.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
@@ -73,24 +73,24 @@ Cc: "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Nikos Nikoleris" <nikos.nikoler
  Hildenbrand" <david@kernel.org>, "Ryan Roberts" <ryan.roberts@arm.com>, "Nanyong
  Sun" <sunnanyong@huawei.com>, "Yu Zhao" <yuzhao@google.com>, "Frank van der
  Linden" <fvdl@google.com>, "David Rientjes" <rientjes@google.com>, linux-mm@kvack.org
-In-Reply-To: <20261201150801.2239894-3-jthoughton@google.com>
+In-Reply-To: <20261201150801.2239894-7-jthoughton@google.com>
 References: <20261201150801.2239894-1-jthoughton@google.com>
- <20261201150801.2239894-3-jthoughton@google.com>
+ <20261201150801.2239894-7-jthoughton@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:20:29 +0000
-X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: E0D5810000C
+Date: Wed, 02 Dec 2026 09:20:31 +0000
+X-Rspamd-Queue-Id: C4D45140005
+X-Stat-Signature: axr8xd7t5y4t6wutesz5jrst7u34zsak
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: n1b8chqwpr96eebdygqmuizatrita1h1
-X-HE-Tag: 1796203231-567132
-X-HE-Meta: U2FsdGVkX1/5ci1CIoTD86G+p83FkRzB0dzX7dB4q5YPjybx0qq47QxeaWs/Xb4/Lv/JlY/9cktn2/pIozx56dKDZSLtEmVjbHHGzCoLoOWL+8lmWBnB7IVd/hn/iW4VoyuhAQLjbGnSzXnfxlijZQtXpECZxLT3N7rAkOG0vXVp6+mtUAQ4WEWzWIw5EM2NrqjWxnt8oJyjx6BEvHxAFVFfUbCQqZZ7wxsWXrkNDAKaxMMA+MIpibEm19pDlQ9WIBSV7r4/W08/Pp1xFm5kshCMMcjd0LTSFHWNRIiEpFsoxSwUbLP3TuCrrL39oMhmwVEzQguoksR/1clq4BIHX+nb59cbeB2A5YlkakIfmqb2NU9vInCgenaK9Z5TzmsxjL2Brhc3K3nhb5K/bKYDBFuwNC02FBME5SgXQkgpx0h+Z8FZUWQaTjYx7oBDzAYFczOs4tzK+I1cEuD1/2bBain8UrT2Ht3jWcHulE5M7nhvbFXpfuzFQzJDcmdHCbSKcpmSFwm41bdmUAv9d+i1DUkiC0z6HmDoSKPDOeEqLm46THYWahic+eOhSznOXS6Bac5PvuCD1EXUY2PQ7S22Uf7WTO5BzSWAcajA+OktXav+Fl+0vJubIy+w5t+eQArxNAbO+ML4BGkQE0pC1N5S90tEEHDER9d9aQmW8mwzaDN3uPKS1u31Li6Yka07QsUwFTzMluk9PIhjwF6nzSm6gjTG1z4lzdiwyGHGbdpMwHYO0SdjnnV8ZrLuBnFMJ3RrVThb13+HACQ+QiiMGu5BidvcKSTlVYuiFWJhMVIposHlx/WvfVGh0C7p9SUOiUKc4XCKWjrsgsQ5hIFtjdLvQW0qp6S9z2acD90shoVD0BscYuLCWDYpIPQVOm1dU/OipyaPyIf3WcVdoIzhzM+NWe/ZpKCPPDLdHo2eTVhGe5FVJMctDL1MAYlv5JmXKUEUmZmSeRUXGtIiIpwSNDU
- hCmc3l23
- WOFrCELPm2BL4BTD6hoX+RFJzTa9IcdoJILEaNP4trjritASdhVdc72NOoiN6K0N0AXPZ6XKoQTffMIRpGKqc6uo6tao8S3kU9uAB9PhWI0h49spwFF17FqrxY2i2ZtOLulpsSZGbnFj2h3BiskKkVKknDQ1kHoFrRb1C3P32SU9Eko4oROu2UNfMFXR57lXDdx1ZfxrHAWfvLqsu9PGEXeU318CVF93GTSAAFZaThYffcg9JPMaGN/Rsnocw/96BH69tI3RUSjy9IWubIpXQ9gCWk6pEyhFTwAjJJ0pnltlLT/E4ecUFS/P7iE6mK4GTUR6FnGhuMep0g8JHxGkNmUWbQuUa7hU5b/PiaXbnYvOUMJJ/qEOmbjoypNbBuWRT8WnUFsQ9Efp4Gj0LcjUt8Rn11f+zeofravOP+s7cvVKC5Qim4EmN7tcqMBsfM8sMTSr4BEedD7Z8Qcn3gnJ3seVioWHWdcx8TKQ4IVa3nH3EAk1A1mbpkLNfCYAnGc/4sPRTz0a+KEU2mSDpPXiQkiD2ZKcXnbACnh2ohtiGvdchMqVxg/wrqNLadIsEFVTSzgQn1/BdSYPrMH21slfWSWJATrtMJrq/3LMSAQ/tPAeB70B2dfEBMSFFU8qbWnQmhMUz1nOSVbs0g9aA3rtaX+2LqfqaifySXuia1JED29rsUx3Xp47j6aKqoqp4TorOhTr+ovmuxjmTxW9Kt0x0ApjnzD2qp4DTkZq0QKnizEiZO6juEAdVS2l2Q0ms4ypE7UP5ccRkw/uVjgiYRy+/AJ60B72Ce/+5vY6doVnouvs9pZa0phzuxTZTn2mAVylkRLJLFk4iSYWGoOZEMHZohcayR7SOQxiXAh+7pQ+GONhOJa0mGbUdMCc6gJZoMXuJOHnv
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796203233-812876
+X-HE-Meta: U2FsdGVkX18BNStnWKW4tQ2k8QgSw4+S4iZCcKpQbWqeLU8BSKxENj9dOYKmtVqvkzvY5Do9qjZGTxG8KTHDvx6I+YqFwld66tzg+59GEMrYvquBR/o0bP+MDN8oio4JzcuyTQhn0JUlQ2KEgrneCIk5r+036zhx9sI2dBPd3iHgzWypn7rqT0XKMNtamF1K3lIpgVGsXroyfB80a9YZ8Bzn/plJQlQURUrzC+N6Ixr0YS85+qhs/hMRVjfNmaPQ+AIaeIyELb7Wp5VIJJouoM6bk9VVeA+G/W+ihvkTS51G+K49H+dmMNCiWT3tbQYP2pZkHPFe8ZvY+mHcwl01u06ZXMrBrqmIC61Dk57qv4w+5Sv243/9NJhAxNUhmF0M5+89XrZOJckLkeEBm59XzrBQ2l3ifBlQuLAfFiB/JqOIbVRDKhe7irK9qkNYKu5cUtY/aLDKXgGgHUokZMWuqSZmQT58s90yGxn7ArVcDAOZdieZ7rALDQfUstI0VTphdYlHUsNsYxNkwRzyxfFA4z08Q8hG8HzBiJf+htGfyXNpNOHisig6v2C/tQD/bDY43m+nKZLYuIiM3veJpEwgOofHuMXFWAfgFXq8OP0LuFuQL12o5UuFXvtK3awzPMViKsrDkkKSDBxJbsgy27TpcH1r7LaIUW3fiONNKm5OoqLk1Aj1dJbpEzwmDx39xhDDSJuj7/byXn4KVb1ojQijpcvFdjRAeOz/awZzheOegDN10TKdGLPKdmp+lTeAqwkuYoHaTrbUXi91SzaiRDX/WHNaIZaQZwKoxBFPp9eDfo6lvtgPRMs/aLxFhUDoPJ7onKOdztJsBZjsdoDxZqFWxR3NKb7RR/CUzgl56q3xnltQPcQ7VzL5Pz6a80Plh5vMvmHuKhdEnieTz5nITh9V0fKlLZ4Dt8kuSKdM8ovgsOwRGkefPwTwevlKIceX7Gkv1WCZAGgk8Ew2535ubWJ
+ 5n4gAxR1
+ kGKGCq3omQmiqfh4oMh5myhNgLIWEToHj1ky09BiH+DmCPum+/Q/eI0DGnZtvEveJK6t43eDBtc68vyzILIUPlr9Uo/5u+W7g1WoVHu8nLgOW5Z6A9rsH8QXNyMPd9PUw3lbV/IlXoL03UpbJZUqLAgOzF5t0HVvaajFYXKjw29NMoCbVdro2bnOrjvY+kSGPZqiY8lBtHyoPHCOfQW5teVm71fTYuoFbKhWnOdWoNER4NXinC8UaA4WoTNgj3DZEL4XZGfzgPQJwtSKuFoCWC1oEDyAiHvQg35RktWUBmg+TJR73lk0unvZrAen83HhAPXmBs+miG6nQ9auWJYoDl5uZfLsTWAQ0TxtDEGRzSPEOI/wV4/nLCmuq27C8B271l4BGpYFdUcfTCM3Cqks8g+H8qTB7E8BTqMZQYAklKpq8TlvJjFTDeFDn9nS3cJJlld2wQsPSICnycGBPp2vST5zNENfrruSE1ObmDyp8QlOXEzRFx8swNyQaPPSEHODcGMqWSCiu1rkNMxzeUm9KVotYQApIOxipu/7mquPwvgdUZyRhbF2fntsMZ77JD73eRRt9BhW4h7K/SdfMaRBHONVw5kOaJXMYcRpgjaBq3UggGL9EWAwJhGuedGbq9SCDMXRAimmtfkYSI49mD6LyqeKGGbUTWB1SYxbQRtkcZAQk4UMhuKdLAvKQ5pS8ucvxTWaIaQQtFm+2ZkSaFFehLgSrvY4lk7BRyGjixzgxVS463IdpaS9LcZNn0fmsfq5mhaPDuLUM9up+ZOquOFctN6kPC+AqZY9knvGFlQIXrschUcpQCuqnWFAoXZ6N5ELjJuod
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,57 +102,78 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/hugetlb_vmemmap: partial HVO state retained in
-  vmemmap_remap_range()
+- [Medium] mm: hugetlb_vmemmap_optimize_folios() locks rwsem when no
+  folio is optimized
 --
 
-commit c2897cd265b1fd91de3160f5c85081502ce0ae01
+commit 871677a9222b058989a147e4c2acde5f983b9645
 Author: James Houghton <jthoughton@google.com>
 
-hugetlb_vmemmap: Always flush TLB if needed upon PTE remapping
+hugetlb: Optimize bootmem folios that were not pre-HVOed
 
-This commit updates vmemmap_remap_range() to flush the TLB for the
-walked subrange even when walk_kernel_page_table_range_lockless()
-returns an error after partially remapping the vmemmap.
+This commit calls hugetlb_vmemmap_optimize_folios() in
+prep_and_add_bootmem_folios() so bootmem folios that were not pre-HVOed by
+section-based vmemmap optimization get optimized, and adds an early return
+when no folio in the list needs optimization.
 
 > diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-> index 09b9fd83c1985..a4727558cc573 100644
+> index 8ec80f4501234..df145776aa6b8 100644
 > --- a/mm/hugetlb_vmemmap.c
 > +++ b/mm/hugetlb_vmemmap.c
-> @@ -163,13 +163,13 @@ static int vmemmap_remap_range(unsigned long start,=
- unsigned long end,
+> @@ -610,6 +610,7 @@ static int hugetlb_vmemmap_pteify_folio(const struct =
+hstate *h, struct folio *fo
+>  void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head =
+*folio_list)
+>  {
+>  	struct folio *folio;
+> +	unsigned long nr_to_optimize =3D 0;
+>  	LIST_HEAD(vmemmap_pages);
+>  	unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
 > =20
->  	ret =3D walk_kernel_page_table_range_lockless(start, end, &vmemmap_rema=
-p_ops,
->  						    NULL, walk);
-> -	if (ret)
-> -		return ret;
+> @@ -618,7 +619,14 @@ void hugetlb_vmemmap_optimize_folios(struct hstate *=
+h, struct list_head *folio_l
 > =20
-> -	if (walk->remap_pte && !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
-> -		flush_tlb_kernel_range(start, end);
-> +	if (walk->remap_pte && walk->nr_walked &&
-> +	    !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
-> +		flush_tlb_kernel_range(start,
-> +				       start + walk->nr_walked * PAGE_SIZE);
+>  	down_write(&vmemmap_remap_rwsem);
+>  	list_for_each_entry(folio, folio_list, lru) {
+> -		int ret =3D hugetlb_vmemmap_pteify_folio(h, folio, flags);
+> +		int ret;
+> +
+> +		if (!vmemmap_should_optimize_folio(h, folio))
+> +			continue;
+> +
+> +		nr_to_optimize++;
+> +
+> +		ret =3D hugetlb_vmemmap_pteify_folio(h, folio, flags);
 > =20
-> -	return 0;
-> +	return ret;
->  }
+>  		/*
+>  		 * Splitting the PMD requires allocating a page, thus let's fail
+> @@ -630,6 +638,11 @@ void hugetlb_vmemmap_optimize_folios(struct hstate *=
+h, struct list_head *folio_l
+>  			break;
+>  	}
+> =20
+> +	if (!nr_to_optimize) {
+> +		up_write(&vmemmap_remap_rwsem);
+> +		return;
+> +	}
 
 [Severity: Medium]
-As reported by Muchun Song on v2 [1], does this change and the follow-up
-patches in the series still retain partially optimized vmemmap states
-instead of preserving all-or-nothing HVO semantics?
+Does hugetlb_vmemmap_optimize_folios() still take vmemmap_remap_rwsem for
+write when no folio needs to be optimized?
 
-Subsequent patches in the series still cap vmemmap_update_pte() to 16
-cmpxchg attempts and leave folios in a partially optimized state
-(VMEMMAP_REMAP_INCOMPLETE) when PTE updates or rollback restorations
-fail, rather than making vmemmap_update_pte() retry until it succeeds so
-partial optimization handling is unnecessary.
+The commit message notes that this early return avoids taking
+vmemmap_remap_rwsem for write when all bootmem folios are already
+pre-HVOed or when HVO is disabled.  Because down_write() happens before
+the loop, the per-node padata threads in hugetlb_bootmem_struct_page_init()
+still serialize on vmemmap_remap_rwsem while walking folio_list.  Checking
+vmemmap_optimize_enabled and hugetlb_vmemmap_optimizable(h) upfront (or
+taking vmemmap_remap_rwsem lazily on the first optimizable folio) would
+avoid the lock acquisition.
 
-[1] https://lore.kernel.org/r/B8A44041-1516-4405-976D-534AA2412A49@linux.dev
+Also, hugetlb_vmemmap_pteify_folio() checks vmemmap_should_optimize_folio()
+again after the loop has already checked it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201150801.2239=
-894-1-jthoughton@google.com?part=3D2
+894-1-jthoughton@google.com?part=3D6
 
