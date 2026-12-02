@@ -1,161 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F9AA606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:36:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50EE2606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXGpYgb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fzb2WnUT
 Received: by kanga.kvack.org (Postfix)
-	id 2A60C6B05B1; Wed,  2 Dec 2026 16:36:15 -0500 (EST)
+	id 58D1A6B05BD; Wed,  2 Dec 2026 16:36:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 27DD86B05B2; Wed,  2 Dec 2026 16:36:15 -0500 (EST)
+	id 5648A6B05BE; Wed,  2 Dec 2026 16:36:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 16C4D6B05BD; Wed,  2 Dec 2026 16:36:15 -0500 (EST)
+	id 47A936B05BF; Wed,  2 Dec 2026 16:36:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E5A106B05B1
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:36:14 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 72BE61C3C95
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:36:14 +0000 (UTC)
-X-FDA: 85500351468.28.74FB550
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 99B95140007
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:36:12 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jcXGpYgb;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CC8A96B05BD
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:36:53 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 57898804C9
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:36:53 +0000 (UTC)
+X-FDA: 85500353106.26.80010E4
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 64DF5180006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:36:51 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fzb2WnUT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf06.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796247372;
-	b=Duns0ql4V7qSUEPYezINFEfs2dRR36O+imO/VODpNPcxGuCJkxFIuv5WFFHHbam3i8DLNB
-	UwDwQCOjyRenzqdaeoCe3+k4QHew+/S2Q1wEqPyZBy++ejnN8OAm8RZ74LYfvN14feBYej
-	CeFwOOnjRqGABuTl+/i20ZeRFsGlCfU=
+	t=1796247411;
+	b=gdBVS8wxoes4OKD1Wo2KxGRgmTTYftRrLPoTAr6lEWWVEHRNyDbNUch4Relr+qND/e7rG+
+	c+iU3lL6CVcWid0hFvPhGA+UIZsNEya6sLEHj7EWP+CRVFQt3x56vstVpGxYCQVuA15hhT
+	ZmIE7X5kPZNqLc8y/ygVkOwIwjEF4as=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796247372;
+	s=arc-20220608; t=1796247411;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
-	b=8lOwxdd82Z7JX+T8IwaG3+UThn4eWfVSIuTMTCh7Tln/+GT53Y4O7R+99SsssEaOPGP/aV
-	EfGUReXQpXzFggLdUUNGNGAymDHi5kqmFv+pwvwWfJjPQlrsNAFIG/Kltx1mWs0XnO5Duk
-	vzdWIYGNdYXECMgwmHUZdFVwHnA8NY4=
+	bh=+QkhLwkG3TN21ZGWwTaKXVbHecnZ/8Ed++wVVf01FNI=;
+	b=iMvqRGAst/ftsO/argGc/3pz9pxUU6D11xoENzZNw4/EYHPxWjMV8pL+KxXUVu0DrluRON
+	/f9I3ak7JexRfdqYUHkeFGbX0tI7jgZozlDRLetHWLQmc3gzWNRvcPQlpjBQKL/WBeRQRN
+	Sos7Or/557he3smOO4UBXv8ybPsfp3g=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jcXGpYgb;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fzb2WnUT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf06.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 10CB56012A;
-	Wed,  2 Dec 2026 21:36:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166901F00927;
-	Wed,  2 Dec 2026 21:36:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8F6A1457CB
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:36:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69E701F00927
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:36:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247371;
-	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jcXGpYgbCKm/ufeagx41DMWzbX87dlqDi6jAPoy1udQIlrti1u8q8/+bROOHm249g
-	 W49WXLdtrM5Kx29e8mV2X06eFwfVH/pDgEDNafBWD3qA+MbVURwfeLr89B4w66LpSa
-	 wK+ZdOOd3iJ1cyEAT7/CJjnFnaC73FIvfuhUT6F8d8PWoAgPsIetJo6uvnvJYVDjDb
-	 o5EMQpG6B/bb2GQ8K33ClwEkRdLkNvhjDOLfLcG1guIvG9AQniDPrZ/+7d3QXDdZWc
-	 Cu0Jin4pLNVOeQxchAaEhJKZzR1Ai/k8wuTQE4CNjNe7Ru7dn40X2MX8wJpJW9jnXz
-	 toavkxyzXO8wA==
-Message-ID: <e22f00be-8914-4b42-8377-07bba44a5fd5@kernel.org>
-Date: Wed, 2 Dec 2026 22:35:59 +0100
+	s=k20260515; t=1796247410;
+	bh=+QkhLwkG3TN21ZGWwTaKXVbHecnZ/8Ed++wVVf01FNI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Fzb2WnUTzbIxQPiEvZchFjGBmY0fbaLsVNFm2omAcMQJpHDhFUcXLt3doF5Xlt5UR
+	 AmfDUvzClezaHWOjUDTFzuFphst8dOEUBs/GL/pP6fOim8ONHVpeubslsMVinPnuXj
+	 SrpttesvUe90ZWw0niLCaW8JjPfL4N3nDbi0vik1kGLXG47NmEsFhREFXVsjW8/oW8
+	 +4MA9NQj2hCh1OFfdw8LGW0dfsWlTHSy6cAH58t0n44BdDnTKiRMzRFhLtNsvezUTk
+	 j6MZBGaUyncTFeb6ZadU0Vvu1SYA73qeI+N+c7T0LiuoakNfX1E2tGlAMMLBLqrmTh
+	 EhtdbmKb61r8A==
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9210f2622ccso144096336d6.3
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 13:36:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFy5yDLcNDlHK9NyqZgI1z3+sStpaF1ak6rpNQ8oLWgbRe6q7BXAv5eK/kyiOOhjGiAYFAApBgMow==@kvack.org
+X-Gm-Message-State: APuU4Z94MMo2qyQA8SqbTbKO3SiUa9e5tjjgJ4JeLjmfah2kOfd76k8r
+	ng+wBlS3S4L8rTOHSMi45LxtF8Fi8Yfj9mW0ni3HZ/E8CqP7/Ggq5Lia74Jgm3wnuzCGlCXnZU6
+	u1gcptiFmNa5vBfN1bP2WW6DXn/SXVAY=
+X-Received: by 2002:a05:6214:8616:b0:91f:2374:d001 with SMTP id
+ 6a1803df08f44-92134aef4e6mr799548816d6.25.1796247409773; Wed, 02 Dec 2026
+ 13:36:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
- Zhang Peng <zippermonkey@icloud.com>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
- Sasha Levin <sasha.levin@oracle.com>, Ingo Molnar <mingo@kernel.org>,
- Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
- <20261201-file_folio_flush-v2-2-994d587aec8e@kernel.org>
- <axB7IBBaEEbsMrgl@gremlin>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axB7IBBaEEbsMrgl@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: k5u55p4aswzy61s5ziqd7oxooyhmifjk
-X-Rspamd-Queue-Id: 99B95140007
-X-Rspamd-Server: rspam05
+References: <20261202121419.4026587-1-hanchuanhua@xiaomi.com>
+In-Reply-To: <20261202121419.4026587-1-hanchuanhua@xiaomi.com>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 3 Dec 2026 05:36:38 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yayU6ukCS1gp-_dA847KxgpUnw_6BVq2rrgWSgXy9XWg@mail.gmail.com>
+X-Gm-Features: Aa3M54pd17rwDyYm56_ef5yWyVCYeOg9si6BKkJ8PRdQPItvUS6t_PJOVarOGhc
+Message-ID: <CAGsJ_4yayU6ukCS1gp-_dA847KxgpUnw_6BVq2rrgWSgXy9XWg@mail.gmail.com>
+Subject: Re: [PATCH] mm/mglru: document swappiness for the aging command
+To: Chuanhua Han <hanchuanhua802@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Kairui Song <kasong@tencent.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Baoquan He <baoquan.he@linux.dev>, "Liam R. Howlett" <liam@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: swcj9m9o1edibcgms4jggjim4yd6dyip
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 64DF5180006
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796247372-783110
-X-HE-Meta: U2FsdGVkX1/2JyVcp7hYDg1wuq0YjbiXuctovx/swz3CEi0S5VjCueBW8Xig/t0j3a6mK62P9DG5NcB4zJpa1AfEwvLOAd+PZO3roQ24HNE1PwQp8Sq0Nu5dr2zIkrEntL+Bkzfx1BFchQ3kMsLxjuRGVluwP8UaZRVqVE6kko70w36SKokcw684vMACjgtSTmabnV6KWTflkA9oAHKUUbFd3OAQNYIH70A5GYlWuOUiCpqqxZiTQi2/z2Nol1YdAYM+KBi9gEdgo7lnjS2K/dubh1Fu0FkTeG/91hGqzU3MVJSygijydYoJFi6plaqe+42tAcsFuEWdxeKmBiwdIj4ekTgX++1Puti2lctRRhd1G9Rn0AVoFGn3INQJxJ9Z3fyxY0OE7s6phwEmrVUYciqL/h6PTDHMsZ31UcVbdrZkq5ymkH7gHuOxCJv9qbOxhZ/A2EOXvTCe8eQEtguM/eO6mBMA41PUnJDfASWWR6tBAodzrB7rqRzacmin0/66o/N+miY+VaDLplhKo3hrh0h2YFDfOosHSX4ev4Qgs22tvwJYbTXTSxGYSkQk4uyz720D61AyIgdWtN+/f+1A1UHQubrZmsRdT3IoMwRCFSOcz0Ejcrz5DEtdsz2YLGvgBrubl3RKsd9TcOMr0xQFmCY45QlvQMRONwUUJIqdf7Vd+A06M1vI9LhSeizbND2VYIN5RRKk77s8t5TS7KXJ6VZDbj3LnAC2Y8hzoP4o5FuhdjDNxDDIXV4xGQvmVxBkcLvDcAEvElEVXnx0bliRqi6uIEDAs4NmHmsKnBqjZiHIv+axV8SRB5r7wA0ClUyBLnI7x9VJCwSqiFQiSa6D9nRHK+Ei/hhZE07G5Tk7UMY0vyNpK5xLjhyuWmPPGOq4wlUkNGuIBWENfhTl5KkltaQKhakU6yVkrkE4tllp8BF8XkW5fBQYRBkbvo7vKFt49oGQ9LxyMLPwNXWyE6v
- FTFypUpG
- 9P4nS6UbNLXbATFPCT89lPSFdzZ08K5DDke9ipkGt4nuKbqmXCVjuL6PfZb4vrcQCOPls1ST+KgcOZYPMJqSXehgILeVtyAJYGoConDkCEXlrCiRB+B4DCCXJnHYgOutxIPUurvB5XfTRpLzz3Cvb643VDm+tQBRL2Wj0ThgAIrWpdxrU+FkF9v0+Wp7wT1MBRWA/mGEL5UyU18QyfehoxAi9bhsssdw+dbe/mudUCs/SVVzX9gKfVGpyLClHTJpquyDJNGxrtFjLwifuYEom3916Nf44md1aPSr6nKTM6QPY4qrk0C6hMWNymT5Pmek2aPQxLntk8gfdawMFWyqUTHZ8W9di9mCksk9RxAmw55M2t4Q3eKObV+n9fNtZF84v2SRWrtBKCa4VGmPhfiddtr2WbKZxAyqkApRthzuN17RK6QJ4ehqGMs3CmXTGTFb56eOt+9zo1qdiJUJ9DN9xuD8h+r4VDovOz/X4fneNgnUd8/NgZm94GB+OfuKN9noEwT5lDxNlM2wL26Hysk39c2u684I3+f3agQzUfHZgHKYp2XnWX3PBMhC0/ZIIkgOc0ZS5n3joNM9SQJx9JOzfqOWLZ+uB9DiTaYaQyIsoZxGiqyBWg3qXuuDRbvAvQMYbiLDM
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796247411-764548
+X-HE-Meta: U2FsdGVkX19IwBDMyYTPcQGejry63RUw20JwUIfR6bIjQdeBOQblJ6SrdG2jpJdWiVBunNgBTequ80t+M+8OltDmknCnstQjZj9wbeT42UW3QXPiHrN0a7BL3Ea7OSAeeFoi6mSRe7U/LKQWXsgiYqglR+pWgGFJC/OR5C4pbh+sR38pDtW3nPJCE6tF5mwCX6cslXHhf49MfoO2k9zPlTQKIPJ1WQv+dU3ifpfjcSo4stVOI8MQxAMZ8kh3Stj5HdryftsMfjNue01nxj48pjhRDlTFcQ4yCOpDEngL9H/0VE0c2Zz8gtnCUx0pVB8EZdYNxGJpnteZU3vXlKENgKSK4s7X0tajOFQyGb3yEIKBYOH4IzLg9iuElw8vI/v/4Dj7Ev6FgSOGlmxkXauTKDPSSa3HoVjLLr0HHhf1Ra3WUKGetLX/KD1oK3WhZp8ReEiz7ICpugFQCQBiFa8DJUoLzkbcnYu3oI6Q+/OvVAYNWciU6W+K291vy3KoGYG22F0m1ZYRdpKr3LZMMKkKW/xc6+cJOCp7NQNutXfq8+dXS6/Qr7QKW4tigqJpAFKHBET2lQGRZTvZUKR/5Q2xI7V0fvkbdCyE0S/04W2q/b6B+KGcIQ17sG8ySScszS0QAnDoMP9YnlFtcnmICTOCWy1oYkgBYQSVjl0FCWfS5IRQWfHjkJrUDBE/XbKWNINw93x0pmoKZ+9mIHwOGM2TTdK+j4QL1dqDYheqdNI7QhOiCdFmksBa+NtxGAvX/saPZz3179C/lUIpsPfiMHnNaGdXap0PwH1u+CB012F/Ur9PZecxtjm+YPoz0FU+ZWp65nyFzKG8W8AqkW9O3//+zRD8czbuW6BUUxcM92l/OD2XV5VMLeiSHluu29Lj94QldrGs5LT+NPywObDX9N+EDmUJkTZmrI3aTKoUpVIGybw7d84/3EqMb1xWpge+NpLxGplB+K95G2YMEWB+is0
+ cwESPPqi
+ U9eiepBxjXWDmKQBuvxFFv6Lqv8w/1rsPXDAba94d6q90F61Hvef0hmLjs0OFb3Jx/CtPDwKMhp0VkxN3FUn3Tb5c8jQk5uzvi33k557dBvUvoMB/C4tnsjqU4t3EmNVTG9d+yK0TZLz+rKGLDLN1svRSTSggFZthQYfcN69TRESGcAz/BswvAurP7tD+onlEWp3nktDHtK7SKmqj23IyHHRqpZ4zeMRgOUn/QSVaYA0191JckqRvme5hTwpya7S+r+1oIIAqurRW0JF2QrQrbxInZklJGTXwPymPQndGZjNVZxlF1ZRNFS4IC5cgXOvpkDWGrBL+n9LqwM282y6xMlclrc3FaWXkfklqO6KBDxFxJaHPsOo+xtdbcdRuobdW/At9NnFdkAg9iRDkyc4lnb8pmhm3kPWeN2n6HSGBhAUISVf+SGVo/5GwAi6zJvZATN/XF8dEwBgDHC5kiqETX5TL5Exb/fPlJPGyGGCdsuLO9MMUuq6j4ZpUJOz1tdKxpsKefAREqML8cOF5CHx6InpFmmndQebS4A9NmM0JUfvb3eu7o8AYaO62rA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,194 +112,107 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-[...]
+On Wed, Dec 2, 2026 at 8:14=E2=80=AFPM Chuanhua Han <hanchuanhua802@gmail.c=
+om> wrote:
+>
+> The fourth field of the aging command in /sys/kernel/debug/lru_gen is
+> documented as can_swap, but lru_gen_seq_write() parses it as a
+> swappiness value, the same as for the eviction command.
+> Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
+> anonymous memory only") added "max" to this field, but documented it
+> only for eviction.
+>
+> For aging, the value decides which pages the page table walk scans: 0
+> skips anon pages, "max" skips file pages, and any value in [1, 200]
+> scans both. Document the field as swappiness.
 
->>  (1) Cleanly separate the stages of shrink_folio_list() (see the TODO).
->>
->>  (2) Avoid unlocking and locking folios again that do not require a TLB
->>      flush. But only if it's worth it and doesn't make the code too
->>      ugly.
->>
->>  (3) Remove the remaining try_to_unmap_flush() calls before freeing
->>      folios; we only free folios that we flushed already or that we
->>      never unmapped.
->>
->>  (4) Remove the now-unused try_to_unmap_flush_dirty() infrastructure.
->>
->> Fixes: 72b252aed506 ("mm: send one IPI per CPU to TLB flush all entries after unmapping pages")
->> Link: https://lore.kernel.org/linux-mm/20261031-batch-tlb-flush-v6-0-190539839eec@tencent.com/ [1]
->> Cc: stable@vger.kernel.org
->> Acked-by: Zi Yan <ziy@nvidia.com>
->> Reviewed-by: Kairui Song <kasong@tencent.com>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> Hmm this seems like a really heavyweight and significant change to be
-> backporting, especially so far.
-> > It's like you're implementing a whole new mechanism here, but also backporting
-> it.
-> 
+The description is correct, but the subject is misleading. You're
+fixing the documentation, not documenting swappiness for the aging
+command.
 
-No way around fixing it without destroying performance, I'm afraid. I tried and
-it would mean giving up delayed tlb flushing completely for reclaim, which is
-just unacceptable.
+Also, please fix your Git configuration so that the From and
+Signed-off-by email addresses match.
 
-It's a slightly biggger fix, yes, but I tried to be as little intrusive as
-possible. That's why I'm not sending it as a hotfix but will give it a bit of
-soaking time in -next.
+>
+> Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+> ---
+> Tested under QEMU x86_64 without swap. A task in a new memcg touched
+> 64 MB of anon memory and 64 MB of a mapped ext2 file, leaving the anon
+> pages in generation 2 and the file pages in generation 1. After
+> "+ memcg_id 0 3 swappiness", lru_gen showed (seq age_in_ms
+> nr_anon_pages nr_file_pages):
+>
+>   swappiness 0, only file pages scanned:
+>             1       1013          0          82
+>             2       1013      16394           0
+>             3       1013          5       16448
+>   file pages moved from gen 1 to gen 3, anon pages stayed in gen 2.
+>
+>   swappiness 1, both scanned (200 gave the same):
+>             1       1017          0          82
+>             2       1017          1           0
+>             3       1017      16398       16448
+>   anon pages moved from gen 2 and file pages from gen 1, both to gen 3.
+>
+>   swappiness max, only anon pages scanned:
+>             1       1028          0       16530
+>             2       1028          6           0
+>             3       1028      16391           0
+>   anon pages moved from gen 2 to gen 3, file pages stayed in gen 1.
 
-> I wonder a bit how the net of these backported patches are going to interact
-> honestly. But maybe I worry too much:)
-> 
-> Maybe I'm just a bit frustrated at the rate of change going on ATM and how
-> completely unmanageable it is to keep up with it all.
-> 
+These words don't seem relevant at all. Please drop them in v2.
 
-Yeah. Fortunately we have memory reclaim experts around that know this code
-better than I do.
+>
+>  Documentation/admin-guide/mm/multigen_lru.rst | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentatio=
+n/admin-guide/mm/multigen_lru.rst
+> index 9cb54b4ff5d9..431013f098de 100644
+> --- a/Documentation/admin-guide/mm/multigen_lru.rst
+> +++ b/Documentation/admin-guide/mm/multigen_lru.rst
+> @@ -122,10 +122,12 @@ the former is the largest and that of the latter is=
+ the smallest.
+>  Users can write the following command to ``lru_gen`` to create a new
+>  generation ``max_gen_nr+1``:
+>
+> -    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
+> +    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+>
+> -``can_swap`` defaults to the swap setting and, if it is set to ``1``,
+> -it forces the scan of anon pages when swap is off, and vice versa.
+> +``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness`=
+`
+> +and the valid range is [0-200, max]. If it is set to ``0``, the page
+> +table walk skips anon pages; if it is set to ``max``, it skips file
+> +pages; otherwise, it scans both, even when swap is off.
 
-> I fear waking up to an mm with about 20 new mechanisms I wasn't aware of + now I
-> have to figure them out/support them/etc :)))
-> 
+I'm pretty sure we don't scan anon when swap is off, as
+can_reclaim_anon_pages() returns false. So please drop the phrase
+"even when swap is off."
 
-Yes, same feeling here having to write fixes for serious problems on a weekly basis.
+static void lruvec_evictable_size(struct lruvec *lruvec, struct
+scan_control *sc,
+                                  int swappiness, unsigned long nr[],
+                                  int max_zone)
+{
+        ...
+        nr[LRU_GEN_ANON] =3D 0;
+        nr[LRU_GEN_FILE] =3D 0;
 
-[...]
+        for_each_evictable_type(type, swappiness) {
+                if (type =3D=3D LRU_GEN_ANON &&
+!can_reclaim_anon_pages(memcg, nid, sc))
+                        continue;
+                ...
+        }
+}
 
->> +	/*
->> +	 * Don't wait for synchronous discard I/O while keeping other folios
->> +	 * locked: there is potential for deadlocks and long delays.
->> +	 */
->> +	staged_folios_flush(staged);
->> +	may_sync_discard = true;
->> +	return folio_alloc_swap(folio, may_sync_discard);
->> +}
->> +
-> 
-> I genuinely do not think I've ever seen a Cc: stable patch add this much before,
-> it's really crazy.
 
-Oh, you didn't see my PAE patches back then? This here is trivial lol.
+>  ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
+>  employs heuristics to reduce the overhead, which is likely to reduce
+>  the coverage as well.
 
-> 
-> Can we find some way of breaking this up or something? :)
-
-I wrote this fix to minimally impact existing code. We are just adding helpers
-here to make the changes to shrink_folio_list() below as minimal as possible.
-
-I don't see how splitting up the current patch would make any sense.
-
-Doing the full thing with cleanups first would be something different, but there
-is no way we could backport that.
-
-[...]
-
->> -	while (!list_empty(folio_list)) {
->> +	/*
->> +	 * We reclaim folios in batches, in three phases:
->> +	 *
->> +	 * (a) Collect: we take folios from folio_list to pre-process them
->> +	 *     (lock, check, unmap). Then, they move to the staged(unflushed)
->> +	 *     list. If no TLB flush is pending for a folio, it moves to the
->> +	 *     staged(flushed) list directly.
->> +	 *
->> +	 * (b) Flush: once we collected a batch of staged folios, or there are
->> +	 *     no more folios to pre-process, we perform a single TLB flush and
->> +	 *     move the staged(unflushed) folios to the staged(flushed) list
->> +	 *     after unlocking them.
->> +	 *
->> +	 * (c) Reclaim: we take folios from the staged(flushed) list to actually
->> +	 *     reclaim them, or to activate them if they are still mapped. Once
->> +	 *     we took all folios of the batch, we start collecting again (a).
->> +	 *
->> +	 * Once all lists are empty, we are done.
->> +	 *
->> +	 * TODO: the stages of this algorithm should be cleanly separated.
-> 
-> I mean this TODO is I guess you intended this patch to be reworked right? :)
-
-You mean the code? Yes, as also spelled out in the description above. Not this
-patch.
-
-[...]
-
->> -			/*
->> -			 * Flush deferred writable TLB entries before we could
->> -			 * drop the folio lock and others could start writeback.
->> -			 */
->> -			if (folio_test_dirty(folio))
->> -				try_to_unmap_flush_dirty();
->> +			unmapped = true;
-> 
-> This seems like you're throwing in an optimisation for fun here too, which isn't
-> really great.
-
-I think it's the same thing we effectively had before: if nobody set delayed
-flushes, no flush for the folio was required.
-
-So it's not something new. if we didn't unmap, there is no need to flush for
-this folio.
-
-> 
-> But claude raised the fact that PTE markers rely on this too (e.g. guard regions
-> can be applied to file-backed mappings, but also UFFDIO_POISON) and you'll get
-> writers writing through stale TLB entries this way, which seems like a really
-> bad (TM) thing.
-
-There might be other delayed TLB flushing issues, sure. I would be surprised if
-there wouldn't be some, because it's complicated.
-
-I spelled one out in the cover letter of v1.
-
-We have flush_tlb_batched_pending() to sync against exactly what you describe.
-
-I am pretty sure guard marker installation so far missed to call
-flush_tlb_batched_pending(). They really have to if they want to make sure no
-stale TLB entries can be used.
-
-zapping will call flush_tlb_batched_pending(), but if guard markers don't need
-that, there might be stale tlb entries (which wont cause corruption or anything
-like that).
-
-I had uffd in mind when working on this. But I was able to convince myself
-(well, AI helped) that it's just no something relevant to happen for uffd.
-
-uffd will just fail if something is already mapped. Which is why it's only used
-either after zapping (flush_tlb_batched_pending()) or on unpopulated ranges. so
-the race doesn't matter, in particular, about UFFDIO_POISON.
-
-Even for guard markers, there is only a tiny time window where you could still
-access the stale entries (while the folio is still in the page cache). It's hard
-to believe that that's really relevant in practice.
-
-The right fix would be to throw in a flush_tlb_batched_pending(), if we care.
-
-But that's completely independent of the changes here. That's just "syncing with
-reclaim" in a way people envisioned. Unfortunately.
-
-> 
-> It's gross to have to 'just know' to think about these things here but I think
-> this should be reconsidered?
-
-Yes, a lot of the delayed tlb flushing is "you have to do the right thing". But
-I don't see us changing that in a fix :)
-
-We'll definetly need better docs, and I packed quite some information into my
-recent tlb flushing commit descriptions + cover letters.
-
-[...[
-
->>
-> 
-> I think the rest of it needs to be chopped up to be really reviewable, or at
-> least it's late here so :)
-
-This is not really the material you're supposed to review after a long day :) .
-
-If Kairui, Zi and others that are familiar with this code give it their
-blessing, it should be good enough as a fix.
-
--- 
-Cheers,
-
-David
+Thanks,
+Barry
 
