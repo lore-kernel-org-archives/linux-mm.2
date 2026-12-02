@@ -1,88 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79B59606A333
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88765606A330
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiUmMKv8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+Qan0QO
 Received: by kanga.kvack.org (Postfix)
-	id 1ED0A6B05BF; Wed,  2 Dec 2026 16:59:03 -0500 (EST)
+	id 373536B05C1; Wed,  2 Dec 2026 16:59:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 14FA06B05C0; Wed,  2 Dec 2026 16:59:03 -0500 (EST)
+	id 2FD1D6B05C2; Wed,  2 Dec 2026 16:59:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 03DA36B05C1; Wed,  2 Dec 2026 16:59:02 -0500 (EST)
+	id 1C4CF6B05C3; Wed,  2 Dec 2026 16:59:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5C1446B05BF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:59:02 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C5EAB804A5
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:59:01 +0000 (UTC)
-X-FDA: 85500408882.18.F28CC19
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DB00E6B05C1
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:59:08 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 48034404C5
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:59:08 +0000 (UTC)
+X-FDA: 85500409176.24.F08E99C
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 30A3A16000F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:59:00 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kiUmMKv8;
+	by imf03.hostedemail.com (Postfix) with ESMTP id AE6602000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:59:06 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a+Qan0QO;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796248740;
-	b=LW0FiT9jqJ3LItL6DPViKv2GKjHomewLeKC4vWv1KbnkQEBvHE3ZMemqLhUOlt7rXp/7WL
-	pBxCBWPgMr5GJQokRohWg3xU1argyXOIVW+NjHik3uc34tK7bile5IcdGzdWo0NjHg5BDw
-	Q/tbLIXrGht0yrTmamXhHpegiNg8r80=
+	t=1796248746;
+	b=llR7iz/VHIRHw3mwJTxQqzuQtPiZ6mSe/3H4e5NY0p9SNd2Jzr/NhPBidZ33Y7x8YJ+tho
+	DWllixm7/cK7JwTLTf8kls9bjndDXp7FUOq5ZJ5c9bCTxDb0hCRgSejrL4BubJhT6QB0v4
+	usVarphJ2Ujclbac+YmW+wdRy5uRxY8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796248740;
+	s=arc-20220608; t=1796248746;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=h+0IhSfrxFADo4CpptUmbRst2l8dDfkzSvD/U28sZ6U=;
-	b=vR47cOanBiqboES25SuABmBA/zuPV5OABhKfhpL4jA2I4qdVE2A5i6uCIN3q5ze2hD+hiG
-	2tr/aKM0koQhAlon4c7ncx9woAfQizcUcD3BJ8GylHPYYG3CmSbPZv1SLH6WgBbx2ruvrc
-	RrgSXmIWx9F+vRZTIA/9jWbdfa8luMM=
+	bh=Iw8A/UEbgeYG2+nTzhfFTlE6kyEOVKSWAzRS6p4uQGc=;
+	b=DS5C2dgmQUCnWOFO1Yp8I3pQgISX7ta77joaCznVx9YufRZGDYscTp399kEseO98din9Y/
+	+V+P4xtGEviqMNIAOuE8oTcu13QKS3PyfdLB2fGAkJTdEVtwXe2SYbUd8KzObSy4vqLy3Q
+	Cd+PDO+zoZ3oCBOU24SxCx48u66L5aA=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kiUmMKv8;
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a+Qan0QO;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B905E60F75;
-	Wed,  2 Dec 2026 21:58:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490001F000C1;
-	Wed,  2 Dec 2026 21:58:56 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 434FE605C3;
+	Wed,  2 Dec 2026 21:59:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33F1A1F00939;
+	Wed,  2 Dec 2026 21:59:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248739;
-	bh=h+0IhSfrxFADo4CpptUmbRst2l8dDfkzSvD/U28sZ6U=;
+	s=k20260515; t=1796248745;
+	bh=Iw8A/UEbgeYG2+nTzhfFTlE6kyEOVKSWAzRS6p4uQGc=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=kiUmMKv8hYJSoTk0KWyvnfR88ykUrm/OoPkH6OsW5UmyWLURzvpdpTx1vyMV2vM3T
-	 3fkN1wkpOKAI249z/0OqThyV2y15qzdxOdxzDXKBkZ64Hkgcm5ZhE6o66tXTAMe0se
-	 7bZkJUt/rPD9vZ+427YCkl9+IP6Q44rH/4hKYN1t3EKSWmR8pK9ahzIsSsje2ZVkTo
-	 rA4WTtVS1hlk6H2kpIx7WRRVVqu1Q1MmYKaiVrHpDDzcdDOYKOSEzBX6IZPC2CZX17
-	 OQTCelJH/yiwQ0RPE1Vjkz1jiDY0WWPwR4k2sF4qGgfUAhPkvPU8G+DC8kGNqJY46T
-	 eFZd4/AD1m9qg==
-Content-Type: multipart/mixed; boundary="===============0501742986785720925=="
+	b=a+Qan0QOuA6WMEbUsdNND4vfvRpdisfbWpBUpax0Nk//8BZ+GSYpXiW1AtyYTaOC1
+	 VCuL0OMoTiemX1RBebZ9hMTSA0agNJjRVmka/vuZYvSFfBEvK96aRyVNgtYBa6O63c
+	 9OueC+EapKxKsdzZxS3EVcfpRNSo8FfZdNU0EcAZtNKeZu9SfQoCJA84gtRtrDWyN/
+	 ioaf3FSzQ2EnFuxD8m06ZgFnxrQg8JZR1psNDm8BFgVbmBOrVERDJGl0zt/g8/huxm
+	 XxDpAIm3KWASWbVGxtPRWSO3ucPEuWtS7qzlVPqNXOTMnGenzSTwz7zGl+2owjwWi2
+	 v7YTQomvK6JdA==
+Content-Type: multipart/mixed; boundary="===============3303527564547597226=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20affc97bc9fd53eb70536943780fc009072d6d3b5bafc0c33f0ae913cf2f070@mail.kernel.org>
-In-Reply-To: <20261202210415.517651-4-bgardon@google.com>
-References: <20261202210415.517651-4-bgardon@google.com>
-Subject: Re: [PATCH bpf-next v4 03/17] mm, bpf: introduce bpf_oom_kill_process() BPF kfunc
+Message-Id: <21f18a2c74a444895ff8daf1b42a4991873790df70b904b5f4934a99d7a7f373@mail.kernel.org>
+In-Reply-To: <20261202210415.517651-3-bgardon@google.com>
+References: <20261202210415.517651-3-bgardon@google.com>
+Subject: Re: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
 From: bot+bpf-ci@kernel.org
 To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org
-Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,muchun.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 21:58:56 +0000 (UTC)
+Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,john.fastabend@gmail.com,mhocko@suse.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  2 Dec 2026 21:59:02 +0000 (UTC)
+X-Rspamd-Queue-Id: AE6602000E
 X-Rspam-User:
-X-Stat-Signature: hncajm6j64rtwwxp4q5shpbrys6mbd4x
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 30A3A16000F
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796248740-327250
-X-HE-Meta: U2FsdGVkX1/+FmzvX+m4xWTV/vcr8/Kr8WHJk4BpLlIdM7Hj4LxTwdhtE8mKPOWQJ0CqHbDFwoFwyVTAvI9S8sMMHPf5HK0dR8kSk4Bp9BW6MY7YD3WKv+7XuaZquJKRmuTde8RVJnmJuBNmgEwRP8gjs6xVErcLfXwVT8TIIN0BL1vgFKflh/biwAzbFJa2pH3hfwqgPdHC68M3nqoi1xIw71ANCVW07eS3ZW4RMG+SJcTNatnODX6sNWC1KkjxBMZxA4imRYInl3+1zVZk0N2ixo36g8Jxb+rapk1Xn1OdqG9zLN3mmh5ZjoKT1wbaSFfkKBj2NhpxVvwn7+7QywCQPwULPMDZLEzcxtzjSUnW5WQVThrysdR9DbLsTFrUrZW+tbcumOa61Jd5t9y57qMBrEuBdJy0I3tqWTyBv2+j+96Ps5aPARbGiqya3a0FSqgwWaZ5e24CHnTILlQADC664MZdSj/7BggAZiwZGJnQzeLf6vLPQVvMklXHM1DAR12DQoDmEh/F+gysVT/jrxGRh9R8wPGPWuN/PSMKDGlHQMzBSi+yh2L7Ph8M/FhjGqmdepowm7LNzU3ABoZtUiw0yYUNJdw61cfYs2HeWyNlgFubGSgxY7e+JvMcxJ4YqP7eVrki6r4ln5U7pdOQoKDHf6nEX9iHgsYORK/00rEj73TiRoKbwwYpdclh94jTHvkqMhCQptfT79eSTjAtSs0yezsL8zeKuga276C38JAc761K6AXg0MEQgf+GSPMBicSPweoIu36LhgmpG1YkLMlfaZtkZXrmRF8MinLK4LPHVvGyuOWLe6O8Rdn+6WH/8z+kwWQ+hHVngmvHy/KQl6HG9FIhtoGgQUwvms92Ny/78otZDPQnEoWHYahneMQKWMO0/DEEQoDfhQW8Jryb9yhegOZZtD3r66Pweo4yVpxISt2S5oD0lpdHVu6bOoPMygxKhNJ/Ec6Dyydx0wq
- BkEpoxXT
- 4whUSHLoqYPLtO2ZZ6jSaFskrtzh106BmL2LYPeJTPiWXKeQ+A9wGcRAgdq55aZfAH/8po4goEuXz/FxQ3rZjBG/kqmSqiFf1dUMTgFvYo7g78bX2hkdmQccd6ArKls0A+807fFDCNeyNssofVFLlknIsI5U1RlRKvAiIipqkahMl3wL/jgrGHXAd9xpwopauqg/ENWm4WpSspXBL1IsEtW27Tym0mm2DznNvNw42t7jLKO4uWtunQ8xA1q5IGmJGJUF0kFMegKtrk9kqAjsyq4NYwQpVvq8ss1QFBbVCGGnbrlzbY1naQ6cAFvLKOCc3ch70zc0Ddum4xcFWcH6iyOPYx49dVhmZl7Mcapp3SUA1+0TZ//HC9OF412NnUzzZFmtKXpory7VvTtcQ2OfWvGl2aSfKEDvHqxuWteDnzVOrPPOFq7R6XJlhrvVj9K4amII0v8lKoY+YMvl8S3bt6oHXi7/82m9ezVt7GFppGzbrEn76JiGt/PayGfggPUefqMu+H1vVBIWTX2DXtf4C9gpZsFOp4oarKKw3NWxHM7FRgnnsBN5kEavomRSSH2ZQklcSeU8bd3YD0lIl2DNhlLu3qSq2oxQP0mQ9NtRTU3thkvWX3Abbv2dVZI0MCt69R3+B1uoI1rz2sTDjINtlylZTPCu+O+PwynRIvf6FJ9Hlqsy9rMll6jOySslHjxrgaOvKVJDfP/uCbW/D++uWKhew/vvl7pqYx4WSK98y1kYse/xeVJDEvd16p8YMTvbjmUhiPZMpQmCCgC4=
+X-Rspamd-Server: rspam03
+X-Stat-Signature: cgr5pgcugs7fjbbyiaea6fhpzj5he6by
+X-HE-Tag: 1796248746-131888
+X-HE-Meta: U2FsdGVkX18OfTmJIuoaruBTjyne9m3mL8aIEZKj69cwiV/CcftHVeR6FP0xZDsjGYGE5080iBLEBNxm2Yxe0QC1JPeD68wffB8CMKWv4vlgE5WbKKLlxcA9/apLxV1QkLHysEo9b3ua3NAN5FJZjqYYaNd/xTNUveb/g8tIqSysHlrpuBv9nEjJowwR+T+1PH5YNEttccux8useB+9Fbe/9GcCEnuRbXH+Al4empSDAVjSO8bAcor+4/YspJINUvvIaZDDM/JF9s+4sML9Oyfq0UpTyTrAq04scS0lmMWDhYUaNC5JhbUr/c47S0Qyg9wRPxPWq62v2T/w7Rh2OtJS1kweHDovLmhBTR+YKDbYa/E6+1uNglaTVoul3NXmo1EsZa+WjH8I7p4ezpiLsLtBSZjjXOdbOaEdIKx7OKokst2da0FwSXTXRsJtQo9Yu5zz/dOgQkpI5inWdDIAyODopTU4DcvC/sy3HOEaEq/0ltuP/m1QqJgYQn+xKIilvsL4AQAzoZvS9sYIadriydCu8DkCPmO+viTPilBMkxbsusgR6KMXIru1yk3lx4pxKWxYPNim984lAoturh1+0RYKlxlKliEi92wpIosHGh5cC+1vovQ6+3Rd9vG5P5Fo03jTRmvCnwlA3zlCMnEdiJPRutJ5OaLJnbCvD+AjJKV1x7ZZQah4KbDN0wrps2mTW6qi+Bpd/8uOMeLwjANn0VBGJjTvxwb97fIVPDGQuFM8+TeptwrVVUvBSLVBfzXYpHXaxSV/70ap1XfAr0d0MTrUBQJw+F5VH46h0kHQHpg6CJN8ECPpP2wm7qdsGG0XTt8CBVrRH+2/+3CpUgMtmoMf2VM0r27D69113nZyX6WfjwWWvvA9+1TCd46D6X1ZEef/R1pLmqE57Pe5vrqCV9B2dHyIZNgQntlFWuPNiHjZ8u3270ZK/V+ixL0nyX2Y7rCYIc60gn7sZmnM7JJk
+ NoBcQ1o9
+ 7PR9tm3AtgyUQwIOr7uRHKXPATpGKdD/fpPjyv2XGtnnZ2iXiLI9CMU1nvGNq1dEWOR4aFZgD8W3mCUslvxgFLGJpc7aKt0v3wBW8e4VstXw0fnBnvYhAvZ3ID00/ef3tGf5oO/WLPYKryuOZFDg5mOl2MWlZ9MPLCF7+9+egZv4CPWXBm8Y0wFybWHro6PrK7dAz9BDjJMN7aXCOBaQnmoQvMO7V3/p+ssYWI7yzJ76Cv/R+EtMW6+wUrMuF0nBD77Ll6WE7dzplEnHFHCguFfCF2RXfRYeZNGPSk+25hC7TNvr7E5dm5EdtS6utGl34H4Vy2Qp7nT5W7KdBLkyeRpNR3VtIbh2YgepEj/j3Ox7/2Kdi4LG55irH3VE65E1VkS9ltK65bpV/evdzjI+QHLyM7BWCXEWC2K2fqpFtsiLM3ZxjkGZINaQkLuxDSsEztelt1TKohboLHS4nyre4kZkHvEtZTH2eLjrZokB6X0ot+kjG8oaFL4qDK1Rcpi0L1oAtlMYQdDP0RL92hlhXoAVO0tXY7W+o6dSP//fRrn8YBJpPKbN/byXHQp89WfIdw8/b3Vjw7rT98ts2h5hesoDP336jMu13/lA4+0hOemkIcReqqusASV8IVbQSpdFDpwV5Uyb/HNUzBXYF+XlEFWj4Z+hXHZWIECGUe2OH+u/pMYko9y8LQWVq6GJHPEHI0KgR0f1rf4CY7C5Pbx1PJezjFw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,101 +91,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0501742986785720925==
+--===============3303527564547597226==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> mm, bpf: introduce bpf_oom_kill_process() BPF kfunc
+> mm, bpf: introduce BPF OOM struct ops
 
-TL;DR: bpf_oom_kill_process() may kill an OOM_SCORE_ADJ_MIN-protected vfork
-parent, because it doesn't reject in_vfork() tasks like oom_badness() does.
-The kill could also free no memory.
+TL;DR: BPF OOM handlers run under oom_lock but may still call sleepable
+mm-accessing copy_from_user kfuncs, which look able to deadlock (on mmap_lock
+or oom_lock); a kfunc filter or non-sleepable handlers may be needed.
 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
+> diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/mm/bpf_oom.c
 
 [ ... ]
 
-> +__bpf_kfunc int bpf_oom_kill_process(struct oom_control *oc,
-> +				     struct task_struct *task,
-> +				     const char *message__str)
+> +static int bpf_ops_handle_oom(struct bpf_oom_ops *bpf_oom_ops,
+> +			      struct cgroup *cgrp,
+> +			      struct oom_control *oc)
 > +{
-> +	struct task_struct *p;
+> +	int ret;
 > +
-> +	if (oom_unkillable_task(task))
-> +		return -EPERM;
-> +
-> +	if (oc->memcg && !mem_cgroup_task_in_hierarchy(task, oc->memcg))
-> +		return -EINVAL;
-> +
-> +	p = find_lock_task_mm(task);
-> +	if (!p)
-> +		return -ESRCH;
-> +
-> +	if (p->signal->oom_score_adj == OOM_SCORE_ADJ_MIN) {
-> +		task_unlock(p);
-> +		return -EINVAL;
+> +	oc->bpf_handler_name = &bpf_oom_ops->name[0];
+> +	pagefault_disable();
+> +	ret = bpf_oom_ops->handle_out_of_memory(oc, cgrp);
+> +	pagefault_enable();
+
+[ ... ]
+
+> +static const struct bpf_func_proto *
+> +bpf_oom_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+> +{
+> +	switch (func_id) {
+> +	case BPF_FUNC_copy_from_user:
+> +	case BPF_FUNC_copy_from_user_task:
+> +	case BPF_FUNC_get_task_stack:
+> +		return NULL;
+> +	default:
+> +		return bpf_base_func_proto(func_id, prog);
 > +	}
-> +
-> +	if (mm_flags_test(MMF_OOM_SKIP, p->mm)) {
-> +		task_unlock(p);
-> +		return -ESRCH;
-> +	}
-> +
-> +	/* paired with put_task_struct() in oom_kill_process() */
-> +	get_task_struct(p);
-> +	task_unlock(p);
-> +
-> +	oc->chosen = p;
-> +	oom_kill_process(oc, message__str);
-
-Can this kill a task that is protected with OOM_SCORE_ADJ_MIN?  The
-checks here mirror the exclusions in oom_badness(), but in_vfork() is
-not among them:
-
-    adj = (long)p->signal->oom_score_adj;
-    if (adj == OOM_SCORE_ADJ_MIN ||
-            mm_flags_test(MMF_OOM_SKIP, p->mm) ||
-            in_vfork(p)) {
-
-__set_oom_adj() skips vfork children, so a vfork child can hold a
-different oom_score_adj than the parent it shares an mm with.  For
-example:
-
-    P has oom_score_adj = OOM_SCORE_ADJ_MIN and calls vfork()
-    child C raises its own oom_score_adj to 0 before exec
-    the bpf_oom_ops handler picks C (it reports the full RSS of P's mm)
-    bpf_oom_kill_process(oc, C, ...) passes every check above
-
-oom_kill_process() then reaches __oom_kill_process(), which sends SIGKILL
-to every process sharing the victim's mm without checking oom_score_adj:
-
-    for_each_process(p) {
-        if (!process_shares_mm(p, mm))
-            continue;
-        ...
-        do_send_sig_info(SIGKILL, SEND_SIG_PRIV, p, PIDTYPE_TGID);
-    }
-
-So P is killed as well, which contradicts the commit message statement
-that tasks protected with OOM_SCORE_ADJ_MIN "are rejected in the kernel".
-Killing C also frees no memory, since P still pins the mm.
-
-If init is the vfork parent, __oom_kill_process() sets MMF_OOM_SKIP on
-init's mm and skips the reaper, so the kill makes no progress.
-
-Should the kfunc also reject in_vfork(p) while holding task_lock(p), as
-oom_badness() does?  bpf_oom_kill_process() is unchanged at the end of the
-series, so this is not fixed by a later patch.
-
-> +	oc->chosen = NULL;
-> +
-> +	return 0;
 > +}
 
-[ ... ]
+The helpers that can fault in or lock another task's mm are hidden here, and
+the handler runs under pagefault_disable() with oom_lock held.  Can the
+kfunc versions of the same operations still be reached?
+
+common_btf_ids is registered for BPF_PROG_TYPE_UNSPEC in kfunc_init(), so
+every struct_ops program can call bpf_copy_from_user_task_str(),
+bpf_copy_from_user_mm(), bpf_copy_from_user_mm_str(),
+bpf_copy_from_user_task_dynptr() and bpf_copy_from_user_task_str_dynptr().
+All are KF_SLEEPABLE | KF_PERFMON.
+
+Sleepable handlers are accepted because bpf_oom_ops_check_member() exists
+(check_struct_ops_btf_id() rejects prog->sleepable only when
+st_ops->check_member is NULL).  Later patches in the series need sleepable
+handlers in practice, since bpf_oom_kill_process() is KF_SLEEPABLE.  A
+trusted task argument can come from bpf_task_from_pid().
+
+These kfuncs go through __copy_remote_mm_str()/__access_remote_vm(), which
+call mmap_read_lock_killable(mm) and then get_user_page_vma_remote(), which
+faults pages in via handle_mm_fault().  pagefault_disable() does not stop
+this, since it only affects the arch exception path.
+
+Two deadlocks look possible.  First:
+
+Task A holds mmap_write_lock(A->mm), e.g. in mmap(), and allocates:
+  __alloc_pages_may_oom()
+    mutex_trylock(&oom_lock) fails, sleeps, did_some_progress = 1, retries
+
+The BPF handler holds oom_lock and calls bpf_copy_from_user_task_str() on A:
+  mmap_read_lock_killable(A->mm)   <- blocks
+
+Neither side can make progress.  The in-kernel OOM code avoids this by never
+blocking on mmap_lock (the oom reaper uses mmap_read_trylock()).
+
+Second, the handler reads a swapped-out page of a task in a memcg at its
+limit.  GUP faults the page in and charges it to that memcg:
+
+  try_charge_memcg()
+    mem_cgroup_oom()
+      mem_cgroup_out_of_memory()
+        mutex_lock_killable(&oom_lock)
+
+which blocks on the mutex the same task already holds.
+
+No later patch in the series changes mm/bpf_oom.c or filters these kfuncs.
+Should the handler use a kfunc filter that rejects mm-accessing or
+KF_SLEEPABLE kfuncs other than the OOM-specific ones, or should handlers be
+non-sleepable apart from an explicit allowlist?
 
 
 ---
@@ -193,5 +189,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46974333971
---===============0501742986785720925==--
+--===============3303527564547597226==--
 
