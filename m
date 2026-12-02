@@ -1,107 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E8A3606A336
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84C1B606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:05:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vs91V22h
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OPzTDAh9
 Received: by kanga.kvack.org (Postfix)
-	id F2BBF6B05BC; Wed,  2 Dec 2026 16:04:38 -0500 (EST)
+	id 2A8636B05BD; Wed,  2 Dec 2026 16:04:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EDC706B05BD; Wed,  2 Dec 2026 16:04:38 -0500 (EST)
+	id 20B796B05BE; Wed,  2 Dec 2026 16:04:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DA41B6B05BE; Wed,  2 Dec 2026 16:04:38 -0500 (EST)
+	id 0AEEE6B05BF; Wed,  2 Dec 2026 16:04:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4C43A6B05BC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:04:38 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B31F01C3C24
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:04:37 +0000 (UTC)
-X-FDA: 85500271794.07.C53DBF0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 04D3CC000C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:04:35 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Vs91V22h;
-	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 9C2E96B05BD
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:04:39 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9923B160431
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:04:38 +0000 (UTC)
+X-FDA: 85500271836.17.8B81CEF
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	by imf30.hostedemail.com (Postfix) with ESMTP id BC15C80007
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:04:36 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=OPzTDAh9;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf30.hostedemail.com: domain of 344cQawcKCJQz4yF1CB4CC492.0CA96BIL-AA8Jy08.CF4@flex--bgardon.bounces.google.com designates 209.85.167.200 as permitted sender) smtp.mailfrom=344cQawcKCJQz4yF1CB4CC492.0CA96BIL-AA8Jy08.CF4@flex--bgardon.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796245476;
-	b=vIa6uFH2fy+v+cXDUzCvucgh8WXYwahXfZvCBIsXlL11MldDQQjOA3t8L84kSCQ2TlRdc+
-	L1UUIw6NGq4VEEtOb4wbB1A8/GyXJ2SuCogJiEqtbbYGaL8MW5x8SjL8PSGV0CA0Y8e5pK
-	CFq7QiY43TUTWb21D0ftU8MlE4l0HrI=
+	b=Xnwy/qMSOhrA/Tjm27tVqlZ78+SH16jaPmvn4RARLVzoprJMZqfGGPPqaUY8KhpCO5kzHr
+	dDCpkzh0QitE9sWDunvGvHjTRil3KuaPQLiHDx0snNx9vceNlw/Y+eOwEIEtO+T/LZI2V2
+	rmydOILoPngwdkHbK41yv/otyF6HvAU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796245476;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2Awvk9QuZ7PsNcvCuda7iR7fjHekUm2P+vdokTVO3+o=;
-	b=sRIvZ1R8h8adnIfHv8GPsqm175XLo0RLiD1CbQ7k6vL001AvqPAILu6rjXw5ymfjWEIYav
-	z6hLue2ekvKRpEOAesVkzxMm2VSfBOkt2II9PgHgIrqq4uBlrWsrNGF4CYEwhdhUY/cCh+
-	eTCU/u24Y3rl7BDTPEsSKFsm1g7bIM0=
+	bh=ClrY9waFb2VvGq4AWhec5Gc0rp8E1Sue5c8Mo2vYSCo=;
+	b=tHw46g1JOeLubpFrv1PHRvUtBWGxlSpS+lFzDijFOT12WosKGBUa4XkgzHDlzbE287m3dQ
+	Si9Atoj1kgndUfIhxkFjaDLiLI1nuwJeZnYeOUsaqOO/FMXrxkNjXdzLRxf3yZPpFBwypG
+	LG+foT4dmEUzzFfz5do003jpiUORE9s=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Vs91V22h;
-	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3187745715;
-	Wed,  2 Dec 2026 21:04:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B341F0092B;
-	Wed,  2 Dec 2026 21:04:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245475;
-	bh=2Awvk9QuZ7PsNcvCuda7iR7fjHekUm2P+vdokTVO3+o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vs91V22hACaABxkCcP/PcFF0q41ep5AGYrHoDVgQ2x24Z7iL+9PKED3NRFqxlOXvT
-	 4Tw06ih18UPQ5p1Fnxpgjw+j6LefE0GHfCaQlXwnZBMr2cS5tx8KXP/S11+yGqeJxi
-	 V6wEwBRfn+Rcn4VbEZtT4jPSgfyzrFKaT68gL/GFYswWXGQz0bqqe7gPLxpHh374/N
-	 QABcIyUJsyfeYrVY3zUQR3wvZr+uKCIZljGNSC7cN5bkf+V7TDsMyNVS8g8m62bOBo
-	 hb813B33sjV7qGXTc7pxJ5RL9wPoKPt+rKDuaiDsWqkgJ8i9e7dnbtwl9+xxOi3+Rk
-	 7D4Ackn4VwX5Q==
-Date: Wed, 2 Dec 2026 21:04:24 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
-	selinux@vger.kernel.org
-Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
- the anon page offset
-Message-ID: <axCFJKIR6Ff-AvFw@gremlin>
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
- <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
- <aw77YIEHrFcxsS7Z@gremlin>
- <51d348b4-fa35-404a-842e-4e1c34e63a2f@kernel.org>
+	imf30.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=OPzTDAh9;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf30.hostedemail.com: domain of 344cQawcKCJQz4yF1CB4CC492.0CA96BIL-AA8Jy08.CF4@flex--bgardon.bounces.google.com designates 209.85.167.200 as permitted sender) smtp.mailfrom=344cQawcKCJQz4yF1CB4CC492.0CA96BIL-AA8Jy08.CF4@flex--bgardon.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4f8281066c4so16300909b6e.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 13:04:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796245476; x=1796850276; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ClrY9waFb2VvGq4AWhec5Gc0rp8E1Sue5c8Mo2vYSCo=;
+        b=OPzTDAh9+0KEsJ3evqySm0YuW9XoeqxMyJpNlnn8wIQLJpoyVjK3U7VNN4swcYaD+P
+         PPtXD615GQe6IgbKvOv8ixTXn6BP2QT7yPs/QnM/KTd3Ea1DNX+alPR6XkmQ8PhFSdgx
+         SjKe+MCEw/rM7HJjdPTS9+0HAgd3nRZrPBMyJwTu44uQJU/KJ5nYh4jteBJN4Qc2jNgy
+         hJTvBCfchbzBWnla9cwR4bvgiCi6GA21iRgHSuuRA4dQyx0H3pobKrSw5TIgildnlQ74
+         UBN2UaCqaIUVsebnK9uECTTZ4UExQdGlO0mgmRatLtUQtrlZRgGQhwtbFaqIgvO4BEy5
+         IObQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245476; x=1796850276;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ClrY9waFb2VvGq4AWhec5Gc0rp8E1Sue5c8Mo2vYSCo=;
+        b=Ck7RbtSr02oSJet6hfwvd0DUPXt9f6CUwLY2bZ0Y2+QBEzlP9QCl1v2AxNhevRxhFM
+         UBK6dUTmHnvu9vNS3f2yYiAPFoYO6nm0r5sGeZqkgj0wAMTldoSu2a033VTzg6U/ZLsf
+         jX/dyY4pIw6gVKEcODAiEFSxWXElsx5/F9eLoeFC6GhcZ7HW310cyQ5RY/EXhjZneevM
+         KBJU/QQbOhvtD7OjopYbGI/xAzeLLTiJp18gDTRpWt+X2ZIjmO5NRrow7MrXKU2TYm+B
+         uNp2aPwOBaLnlqNMa5eLUeu59GQF7EAjbOZxTiTsnewqVRUOKYFvyb/1wbe7t+DKKEIG
+         tK6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFifqFM+/LAA/5fLZMtPYppGkdshtGN7brXr7ohrlRjJ1Y2royYUJKCcyFejWjfNwIrpV/xk5aDjw==@kvack.org
+X-Gm-Message-State: APuU4Z8tzPZ3AxHfPgsaDCizm3GVSPCMIGkwLCqz4E/2U73p1W+8XZz5
+	danI2qND1JK4fXEBR4ExzzRJUrE6Qwvsw+fTzaFeKKxdVFjvT0PmN8HgSl6PWV89R3GdTxvbvwf
+	UhmZ4Um4H8w==
+X-Received: from ioyg3.prod.google.com ([2002:a05:6602:403:b0:9e9:e318:2af9])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1a1f:b0:4d6:93c3:3e8e
+ with SMTP id 5614622812f47-57a0d2e7173mr39099977b6e.65.1796245475472; Wed, 02
+ Dec 2026 13:04:35 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:04:00 -0800
+In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <51d348b4-fa35-404a-842e-4e1c34e63a2f@kernel.org>
-X-Rspamd-Server: rspam08
+Mime-Version: 1.0
+References: <20261202210415.517651-1-bgardon@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202210415.517651-11-bgardon@google.com>
+Subject: [PATCH bpf-next v4 10/17] selftests/bpf: Add PSI tracepoint OOM test
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
+	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ben Gardon <bgardon@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: 1x9yr7rg86rw7a1dmmw7fmahxxr9c49o
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BC15C80007
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 45twqtqj9yrqtfphh14srgsx5s86g185
-X-Rspamd-Queue-Id: 04D3CC000C
-X-HE-Tag: 1796245475-576259
-X-HE-Meta: U2FsdGVkX18mOmRed/omEZB/GLDQP8vN9UbDpn0/sd1QH17acbksPnualnLBzapN+mLwmbiT9zcKMlZAaW73rmZEiWMV+4zqmHa8x7f3EG4dOjIVl82whvVYE4pQi26eR5spcWQyoFRBi12/TJObQ6LD9MhCRiX6BdNNEmfEFGmzCF97BUtp8NN+ijj8rUwThraUNzca8R9EaNzEzjzFiqGQR4X8+A4p7Pkw4UWt/539ybZkF2cr5HhnKbX0+7Pig0GFQg2WXmvmXPm3I6R8rehIFJAgPREeYvcYR52RORa2q38G4ql4Bb3aDjDU7r2i0tQhmGjPpdmHFKMOGG8wuk0YIQvMo6IWaaV92YMxiFtXVplNcM2jLTpwj2QZcTzocZJ6UgQLkamaFxuAkL9H35yFkbz5obLNjpMSlBLHnIkqVmQkhC1Tx9rIvPHzxB3G5BXimPIlqBJpcDZaE0ebQ0RpHz2VMkJixeaiUTZmnXfqBCG4W7m3ErhJzWS37QBb8xL1gsHv0D1LacuKIcxI/jbbz57z6j7DPYFKC8HOvFQ9BM7kz8vvbYxGGCzUSLfCGi2XdV0TOmCV7WH98tdsBpj3VvSynOnmTZCIWI+5jKUieDSthLVRWEnnfWApDYndgUIErzUogGFqInJElO5cw0phSt3hfgTcz1MgVqxGomRJbwSg92wvruKUj7v0IbNBGCpe1UbkynjA0UClgFw7sjt584bgDl/6DWkGWq76/rwCauhKfXr8gB2CjYn1T7XgkbeLQWj1LW0J2y4pJ37oii6vFRcMneS+oSE1W8gbO2p0JH0+YUNIW7/9+7UZXGBs0G/lfV0EpwP47+8rEfcHWIV4yY8J1rQ3X5xcS6bYj4ryruGRqpPrZ3BHClM0EH1ht6exAcXC6SsWjFfU/r1OXyBLKh9G8vfb1ZRrm/4NOvYI9Jf9bRyOZIwP49utRL3jWGg7rP0QKFQk/WcOgMH
- DNyADPxR
- EXb40dBgkVuv+iNh8loHavyCgFM2kEn1FgjMlM7g2nkwyEnUJp5Xql9rMN804Lz127hhcoaQneoqvGJyWCNSKlORH9Xu3wu2Quz2kbTNdwc5L9uIRxDHOlCnvvYl72MyStv024eyPOdMeu1vdhWl0bESzkR8pgZrcw1aP/A8HBsgTjPdR6a5HLPOVUFI0oFIT4y3VTEV0baZalja86hbCheAK8H8JMZoITjivIHF9DuEtNzEY2rqI0wGbCXYlIOTTD+BgXSk5Y7diSBO6/7LyXJIjy8jdFG8oNVXaKmllmMFk4lbQ3hi/Pf9DvhTAS83vlCslCDTjzLVfjQgm2fnn8Dz8kbNRj2risz3NP1Lnjq89Ens1ovS60QnfUt2Nj+nUj6xU5aCUabLwHBU/mACckcMPXqr91wU9baxGLdtonkiJQd9oLU7eoVuFCVf56vOwY0qD/LnLkz8AfGxJqihptlTt3eLBWFlYeMI0A28DYC2LktzQO4nFH6+f+GMkYuEFHEer/5km5Ur2O0gkK77l+BuW3Ib90cCWSB0/jUI0hezA323wxYWggvCE1A2Y90yGjUN1zUbOY3NNqEM=
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796245476-717515
+X-HE-Meta: U2FsdGVkX1+DyAYMPyNassTJI9J67g85fCRXnh/Q9lnWoC85K2h18EBe5XPNh+v25jKV+D1pZgwLiFfSlDgbWJdEY3zTkOZvK/eN6PySdPfWugU0PJyWI1JpjoIu92REU3JB7CBNBwcjJhu6ny9irzK2rBnpn6Qf9ouDFPNI9bZkcZNrbUfX9UO6Ls44ghd7WBBUU2jC9quFhORsTE3dWaJtb4hnmo7+Jefl9XP5LltQBQ38/H0uCb5O9ZeTQGMkavJEE8Mec8wzuprYOVv4AyuNDkEgexspNA2kjD411GCAC4OabwwIaqAY8DwBUIRHUEtTr5FXWKZTPjo7oMYhIA1Z4cUmYm2LEZ5j8XoLkyRE/1+391QH5jnskyRhwfADiqLxbtFigu6LEEP+cx79ffZHuR8pDNkt8DdjUqVEqF9Xzjr/EwX4pPT2fVIoK0ET+08A8zuLA5hV3D5WqyFRxwq3K0gk/bUO3o5X4Ndo3qr5iV9yuscSDr8GJzkZnCpNdjz9/zxQq+QeRQKMfybua5Fm/+u5aSshgnyNUyFeChJcP10hnvXwVvO5s3Ed77CriWRK4PDrKbK/3AbYWIdXO/cNVG367S6GTytF+ctgLYISbSxLjHSNG8xfkMYvJlhW9G2mYO5mj5pOkskl699dKhLLPK7dchs2zvItzvQ+UX46ZGCnKlu9JggknmiT156UaIUeQUt+yr0oLNFF+gzt5caccoZByuhkvSWTET9MmDMyHcuwrP2HfwdaG7dosSNEGR4QzwgQ7Q/g2nG0ymjxGtlIkDrb3X6IsmwxjQy7L6Tfez7PAgcmsTVL0FcESOi/4yNc+4A48qbcKgqXStfAN8mw/DDeXc3YBTP/PaUaf3prynfrUXpzn0Ql6jDzf0aepO8fssQMrhr41XGOZNcTsMhUirtEc6lufEGO5USoDPw/jVwiU4zh7/35UYEq0yZ8okpGQdWRoptzzoU0MuD
+ nmYehP58
+ 7FoQR9MjdFdxbhgm9iSetYaxgyLoUxu03iTpbKgUF5GPJWfWgnRLXlexQl+hygqqTK8z16Yg0o4VAqRkcrKGvxOKnkYk6SxXmUl1XUX1m8TWXpz8PH5uvlcbzFqlM5yg63MAldTas/Ep2sDcJQGkJ4l/9kOamZVqRvsrKsKFOiCh6x4wQKUr/EzNNjHxMQw+PIOoBeXCshiUfVNsgaXg+PxoEdtiVvYnMMO6K6Edkm12NxnKqVszb0gT1qLm0XqNmYGClivsakPHjlEB7Tl4NDOWr0HzsLYASYQBiLA5WTKKblETmFdknRK1B9BpN4RxksitvC6aiOF8iSQkYq7JKYbsOoKl2Ls/ZhfQ2Q5ryDxcDNxMMwimDMfOUQas6yLb2nBxFIOSuN0MlXgey0YycFh51VwDP8hjnl1VfWYGch14HPxeldJufu8M2ybCYsnHa//bW4WRNE3ENJbFMLiqQBYRkUvFJEjYPv81Xtj7DL+FTYqQm0bDwa9EQqUPKDkKpEybFm/YmtSfhNQveq4CuC/wRuayV0Xt/Z+bJtH2WHhm4geJajYC2x9wlyhZzc4e6gZr11d0kjgc9LvK7Z5Jm2bHnvgZxX7Rr4jSlQ6Jv9rcwYl8r8eEOG0YWF02UoCr7nFgg5ZxRU/ZIc9+f5vYvGqRvY+9o3Evtg/tAcymdOLC1N8Nhru67zen1zSkSe49X7+/lst+Xev4dzK/80oAjSfw6XPqLwkcLCbNvbXiq4U8GjtVGdWp2YbILw1JBnVmPOKB/BRnAkfRccp/idv1qSMFnQF6eGq3g5Z8JsUoTWnuhYiVCn9VbgZvcfUBk3xSEK4E4DXIJSzPyw3HO+pAXaZWvEaVF3lLbAucWl82sdBRXdPVTC1AohHqwTA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,217 +124,248 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 09:07:59PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/1/26 19:25, Lorenzo Stoakes (ARM) wrote:
-> > On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
-> >> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
-> >> first PFN of the range in CoW mappings, such that __vm_normal_page() can
-> >> reliably identify CoW'ed anon folios without arch support for pte_special.
-> >>
-> >> However, vm_pgoff is also exposed to user space as the file offset,
-> >> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
-> >> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
-> >> reports PFNs to CAP_SYS_ADMIN.
-> >>
-> >> Consequently, such mappings can leak physical addresses to user space. In
-> >> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
-> >> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
-> >> mapping of /sys/fs/selinux/status can leak PFNs that way.
-> >>
-> >> We don't want to expose the PFNs of mapped pages to user space.
-> >>
-> >> Now that we have the anon page offset per VMA, let's fix it by storing
-> >> the PFN in there instead. That value is never exported to user space.
-> >>
-> >> We already handle the anon page offset properly during VMA splits etc.
-> >> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
-> >> which includes any PFNMAP mappings.
-> >
-> > Hmm, I think unmergeable is not the right criteria here, and is in any case a
-> > really confusing predicate to use, this has nothing to do with VMA merging.
->
-> It's documents that way in the comment:
->
-> "update its anonymous pgoff to match the new location to increase its chance of
-> merging."
->
-> Only merging really requires it.
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-I mean it's a bit of a stupid comment really, it doesn't 'increase' the chances
-of a merge it is the only way you might possibly get one.
+Add a BPF selftest attaching to the psi_avgs_work_tp tracepoint to
+monitor memory pressure in a cgroup throttled by memory.high.
 
-But really it's about keeping anon pgoff consistent.
+When full memory stall growth exceeds 50 ms within an update interval,
+the tracepoint schedules a sleepable bpf_task_work callback that invokes
+bpf_out_of_memory() for the pressured cgroup, verifying that the
+allocating task is terminated with SIGKILL and memory.events records
+oom_kill 1.
 
-And since we do propagate and update (and on dump, report) it, it's good to keep
-that consistency where we can.
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Co-developed-by: Ben Gardon <bgardon@google.com>
+Signed-off-by: Ben Gardon <bgardon@google.com>
+---
+v3 -> v4:
+- Updated subject/body from stale "PSI struct ops test" to reflect the
+  psi_avgs_work_tp tracepoint design.
+- Indexed the BTF-flattened group->total array explicitly as
+  total[PSI_AVGS * (NR_PSI_STATES - 1) + PSI_MEM_FULL], added missing
+  SPDX header, removed redundant extern __ksym declarations, and
+  dropped the first-interval skip.
+- Replaced cgroup freezing and racy fork/migration with a sync pipe,
+  removed dead struct_ops remnants and FD/child leaks, added runtime PSI
+  skip check, verified SIGKILL, and renamed to serial_test_psi().
 
-But yeah I see the logic.
+v3: https://lore.kernel.org/all/20260127024421.494929-18-roman.gushchin@linux.dev/
 
-I think it's better in general to minimise what gets special treatment htough.
+ .../selftests/bpf/prog_tests/test_psi.c       | 107 ++++++++++++++++++
+ tools/testing/selftests/bpf/progs/test_psi.c  |  88 ++++++++++++++
+ 2 files changed, 195 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_psi.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_psi.c
 
->
-> >
-> > vma_is_mm_managed() I think would be better to use? It means mixed maps won't
-> > get their anon offset updated but it's meaningless for those anyway.
->
-> I can do that.
->
-> >
-> >>
-> >> This has medium urgency. Do not CC stable, as backports would be tricky
-> >> either way and not worth it.
-> >>
-> >> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
-> >> Reported-by: Chris Mason <mason@kernel.org>
-> >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> >
-> > Oh David :)) what hast thou done to my baby?
->
-> Hey, I took good care of your ugly (anonymous) baby, I swear!
+diff --git a/tools/testing/selftests/bpf/prog_tests/test_psi.c b/tools/testing/selftests/bpf/prog_tests/test_psi.c
+new file mode 100644
+index 000000000000..9f3fdf2d6c5b
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/test_psi.c
+@@ -0,0 +1,107 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <sys/wait.h>
++#include <test_progs.h>
++#include <bpf/bpf.h>
++#include <bpf/btf.h>
++
++#include "cgroup_helpers.h"
++#include "memory_holder.h"
++
++#define MB (1024UL * 1024UL)
++#include "test_psi.skel.h"
++
++/*
++ * Serialized because this test attaches to the global psi_avgs_work_tp
++ * tracepoint and drives real memory pressure / OOM under memory.high, which
++ * can interfere with other OOM tests running concurrently under test_progs -j.
++ */
++void serial_test_psi(void)
++{
++	const char *parent_cg = "/psi_test";
++	const char *target_cg = "/psi_test/cg";
++	struct test_psi *skel = NULL;
++	struct memory_holder worker;
++	int parent_fd = -1, target_fd = -1;
++	int status = 0, err;
++	unsigned long long cg_id;
++	char buf[4096] = {};
++
++	memory_holder_init(&worker);
++
++	if (access("/proc/pressure/memory", R_OK) != 0) {
++		test__skip();
++		return;
++	}
++
++	err = setup_cgroup_environment();
++	if (!ASSERT_OK(err, "setup_cgroup_environment"))
++		return;
++
++	parent_fd = create_and_get_cgroup(parent_cg);
++	if (!ASSERT_GE(parent_fd, 0, "create parent cgroup"))
++		goto cleanup;
++
++	err = write_cgroup_file(parent_cg, "cgroup.subtree_control", "+memory");
++	if (!ASSERT_OK(err, "enable memory controller"))
++		goto cleanup;
++
++	target_fd = create_and_get_cgroup(target_cg);
++	if (!ASSERT_GE(target_fd, 0, "create target cgroup"))
++		goto cleanup;
++
++	cg_id = get_cgroup_id(target_cg);
++	if (!ASSERT_GT(cg_id, 0, "get_cgroup_id"))
++		goto cleanup;
++
++	snprintf(buf, sizeof(buf), "%lu", 40 * MB);
++	err = write_cgroup_file(target_cg, "memory.high", buf);
++	if (!ASSERT_OK(err, "set memory.high"))
++		goto cleanup;
++	write_cgroup_file(target_cg, "memory.swap.max", "0");
++
++	err = memory_holder_spawn(&worker, 500 * MB, MB, 0, true);
++	if (!ASSERT_OK(err, "spawn worker"))
++		goto cleanup;
++
++	snprintf(buf, sizeof(buf), "%d", worker.pid);
++	err = write_cgroup_file(target_cg, "cgroup.procs", buf);
++	if (!ASSERT_OK(err, "put child into cgroup"))
++		goto cleanup;
++
++	skel = test_psi__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		goto cleanup;
++
++	skel->bss->high_pressure_cgroup_id = cg_id;
++	skel->bss->my_pid = getpid();
++
++	err = test_psi__attach(skel);
++	if (!ASSERT_OK(err, "attach"))
++		goto cleanup;
++
++	/* Release worker now that it is inside target_cg and PSI BPF is attached */
++	if (!ASSERT_OK(memory_holder_start(&worker), "release worker"))
++		goto cleanup;
++
++	if (!ASSERT_EQ(waitpid(worker.pid, &status, 0), worker.pid,
++		       "waitpid worker"))
++		goto cleanup;
++	worker.pid = -1;
++
++	ASSERT_TRUE(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL,
++		    "worker terminated by SIGKILL");
++
++	if (ASSERT_OK(read_cgroup_file(target_cg, "memory.events",
++				       buf, sizeof(buf)),
++		      "read memory.events"))
++		ASSERT_OK_PTR(strstr(buf, "oom_kill 1"), "oom_kill count check");
++
++cleanup:
++	memory_holder_cleanup(&worker);
++	if (target_fd >= 0)
++		close(target_fd);
++	if (parent_fd >= 0)
++		close(parent_fd);
++	test_psi__destroy(skel);
++	cleanup_cgroup_environment();
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_psi.c b/tools/testing/selftests/bpf/progs/test_psi.c
+new file mode 100644
+index 000000000000..927c1b8323d0
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_psi.c
+@@ -0,0 +1,88 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include "bpf_experimental.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include <bpf/bpf_core_read.h>
++
++char _license[] SEC("license") = "GPL";
++
++/* cgroup which will experience the high memory pressure */
++u64 high_pressure_cgroup_id;
++u32 my_pid = 0;
++
++/* last total full memory pressure value */
++u64 last_mem_full_total = 0;
++
++struct elem {
++	struct bpf_task_work tw;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, struct elem);
++} tw_map SEC(".maps");
++
++static int psi_oom_work(struct bpf_map *map, void *key, void *value)
++{
++	struct cgroup *cgrp;
++	struct mem_cgroup *memcg;
++
++	cgrp = bpf_cgroup_from_id(high_pressure_cgroup_id);
++	if (!cgrp)
++		return 0;
++
++	memcg = bpf_get_mem_cgroup(&cgrp->self);
++	if (memcg) {
++		bpf_out_of_memory(memcg, 0, BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK);
++		bpf_put_mem_cgroup(memcg);
++	}
++
++	bpf_cgroup_release(cgrp);
++	return 0;
++}
++
++static void schedule_oom_work(void)
++{
++	struct task_struct *task;
++	struct elem *val;
++	int key = 0;
++
++	task = bpf_task_from_pid(my_pid);
++	if (task) {
++		val = bpf_map_lookup_elem(&tw_map, &key);
++		if (val)
++			bpf_task_work_schedule_signal(task, &val->tw,
++						      &tw_map, psi_oom_work);
++		bpf_task_release(task);
++	}
++}
++
++SEC("tp_btf/psi_avgs_work_tp")
++int BPF_PROG(psi_avgs, struct psi_group *group)
++{
++	u64 current_total;
++	u64 growth;
++
++	/* Monitor only a single target cgroup */
++	if (group->cgroup_id != high_pressure_cgroup_id)
++		return 0;
++
++	/*
++	 * Check for memory pressure. BTF flattens the 2D array
++	 * total[NR_PSI_AGGREGATORS][NR_PSI_STATES - 1] in vmlinux.h.
++	 */
++	current_total = BPF_CORE_READ(group,
++				      total[PSI_AVGS * (NR_PSI_STATES - 1) +
++					    PSI_MEM_FULL]);
++	growth = current_total - last_mem_full_total;
++	last_mem_full_total = current_total;
++
++	/* Declare an OOM if growth > 50ms within the update period */
++	if (growth > 50000000)
++		schedule_oom_work();
++
++	return 0;
++}
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-If I'm the father it can't be ;)
-
->
-> [...]
->
-> >>   *
-> >> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
-> >> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
-> >> + * first PFN in the range.
-> >
-> > unmergeable -> non-mm-managed. But it feels like a bit overwrought to talk about
-> > it there.
-> >
-> > I mean faulted VMAs of other kinds do not change them and that's not listed as
-> > an 'edge case' really.
-> >
-> > So I'd prefer to just drop that bit.
->
-> Whatever you prefer, it nicely matched the comment update in vma_start_pgoff().
->
-> But I'd keep the second part:
->
-> Edge cases: CoW MAP_PRIVATE-pfnmap regions have it set to the first PFN in
-> the range.
-
-Thanks and, yeah sorry maybe wasn't clear, do keep that 2nd part!
-
->
-> ?
-> >
-> >> + *
-> >>   * Returns: The anonymous page offset of the start of @vma.
-> >>   */
-> >>  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
-> >> diff --git a/mm/memory.c b/mm/memory.c
-> >> index 90fc7c3951247..82e1ec8e44e74 100644
-> >> --- a/mm/memory.c
-> >> +++ b/mm/memory.c
-> >> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
-> >>   *
-> >>   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
-> >>   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
-> >> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
-> >> - * mapping will always honor the rule
-> >> + * set, and the anonymous page offset will point to the first PFN mapped: thus
-> >> + * every special mapping will always honor the rule
-> >>   *
-> >> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
-> >> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
-> >> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
-> >>   *
-> >>   * And for normal mappings this is false.
-> >>   *
-> >> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
-> >>  				if (!pfn_valid(pfn))
-> >>  					return NULL;
-> >>  			} else {
-> >> -				const pgoff_t index = linear_page_index(vma, addr);
-> >> -
-> >>  				/* Only CoW'ed anon folios are "normal". */
-> >> -				if (pfn == index)
-> >> -					return NULL;
-> >>  				if (!vma_is_cow_mapping(vma))
-> >>  					return NULL;
-> >> +				if (pfn == linear_anon_page_index(vma, addr))
-> >> +					return NULL;
-> >
-> > My word :))
-> >
-> > Not sure if it'd be better as a helper at this point actually? Like:
-> >
-> > static bool vma_is_cowed_pfnmap(const struct vm_area_struct *vma,
-> > 		unsigned long pfn, unsigned long addr)
-> > {
-> > 	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
-> >
-> > 	if (!vma_is_cow_mapping(vma))
-> > 		return false;
-> > 	/* See vma_set_cowed_pfnmap(). */
-> > 	return pfn == linear_anon_page_index(vma, addr);
-> > }
->
-> Not sure.
->
-> There is like a single user and we definetly don't want any more? I mean,
-> __vm_normal_page() is all about exactly that.
-
-Yeah, maybe could be a __xxx() function? Or as you suggest
-
-The motivation here is to abstract 'how do we see if a PFN map is CoWed' from
-the (hideous) mechanism basically.
-
->
->
-> We could wrap the linear_anon_page_index() into vma_cow_pfnmap_pfn() [see below].
-
-Sounds good to me!
-
->
-> [...]
->
-> >>
-> >> -	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
-> >> -			      pfn, &vma->vm_pgoff);
-> >> -	if (err)
-> >> -		return err;
-> >> -
-> >> +	if (is_cow) {
-> >> +		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
-> >> +					     vma->vm_end);
-> >> +		if (err)
-> >> +			return err;
-> >> +		vma_set_anon_pgoff(vma, pfn);
-> >
-> > I think it would be nice to abstract this rather than to open-code the
-> > implementation like:
-> >
-> > static void vma_set_cowed_pfnmap(struct vm_area_struct *vma, unsigned long pfn)
->
-> cowed_pfnmap ... nothing is cowed yet. it's a cow pfnmap mapping.
-
-Lol I'd moan about you and names but actually I knew this was a bad name when I
-typed it and it was like 'screw it he'll get the gist and think of something
-better maybe' lol.
-
->
-> And we are setting the first pfn. Hm ...
->
-> vma_set_cow_pfnmap_pfn ? (vma_set_remap_pfn is too generic IMHO)
-
-And there we are, much better thanks :)
-
->
-> Thanks for the review!
-
-NP. Now I should rest probably, lol.
-
->
-> --
-> Cheers,
->
-> David
-
---
-Cheers, Lorenzo
 
