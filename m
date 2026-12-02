@@ -1,143 +1,165 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBE65606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 18:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5677C606A32C
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 18:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FygQzmGU
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I7xsMs5P
 Received: by kanga.kvack.org (Postfix)
-	id 065BF6B065A; Wed,  2 Dec 2026 13:14:12 -0500 (EST)
+	id 28A686B061C; Wed,  2 Dec 2026 13:14:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 016806B065C; Wed,  2 Dec 2026 13:14:11 -0500 (EST)
+	id 2623F6B065D; Wed,  2 Dec 2026 13:14:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E47656B065D; Wed,  2 Dec 2026 13:14:11 -0500 (EST)
+	id 177D36B065F; Wed,  2 Dec 2026 13:14:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 69D5C6B065A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:14:11 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E8B4212041E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:14:10 +0000 (UTC)
-X-FDA: 85499842260.23.4FF41A9
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 22E4B120006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:14:08 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=FygQzmGU;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf29.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.210.181 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796235249;
-	b=cbMoc8w0IdiTuUQTB9XSJdTYND28++W3TnPbefdPwphWIXxgvkhodPH51RIz5RhG5v/DUm
-	IvSNR6S06aaz/ZzfJIxD9BSipxUGTIqVEPM28Spoz2TryfMUaSWnw6P8MC3xITm9UbSFKf
-	X2qPR8FUTqxLoJVQqRn+/upxRvR0M6s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796235249;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id DD9086B061C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:14:48 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 750B88040B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:14:48 +0000 (UTC)
+X-FDA: 85499843856.06.DDFBDD7
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 7ACFC40010
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:14:46 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=I7xsMs5P;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf07.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.48 as permitted sender) smtp.mailfrom=jthoughton@google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796235286;
+	b=BreVm/rsEoldy+gd+24JjWYfMY18REkF9WQhHd0giAHjHDMy7KIaW3I5B0bNtYxImobCo5
+	O2Z4nR67jB9kChdSZcSf0+QKPWkQkPRJ0nvJaJABgfWbj8VW9ikFkwfsGJkXcMyqQ4o7MT
+	YGyMictY9h+DKv/5Esx+Ff1BLU4ft74=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796235286;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
-	b=UUoY3GT2Ob7UY1a3j4rqVp5sZjOTfwS3JYI71F9oXgXEWvdi1rsEnnGFw3bXHJn3k2vZbU
-	zVFkc7YcLZPxrHAXl9ZVVODt7aPGUOgh32D6Z7FTCNkIzMpJ55Ng81FpO3CMsV5njFOoIy
-	EzoQbYtLTcMa64wH4UT95R17IZGmjGo=
-ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=FygQzmGU;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf29.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.210.181 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so69007b3a.1
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 10:14:08 -0800 (PST)
+	bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
+	b=u+X8dArXVQUBWyxkyFVq/c8BeiYq7Rsy078CS+egcgj29piAXB00dWDJRDusw2rDpwTTWQ
+	fq7gkxkiegvkkSMxpD/X+4pEseuOeIYi2M2mgTjeJMU06QKY3bZ/1w9Yldv8L+6LA9P9GQ
+	aw+ihDoRnC3Oszj7XCe5y+8rdl/KLDk=
+ARC-Authentication-Results: i=2;
+	imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=I7xsMs5P;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf07.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.48 as permitted sender) smtp.mailfrom=jthoughton@google.com
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2283468766b.0
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 10:14:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796235285; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cRnR6X13E7L9t0HhMi0IUjn+YgDFu8h0pdRq4xIlFFZ+miOkV5eMEpbmkoBElP3Rro
+         Rz0fOfZBvWp8jutpvW++W61G1f0YUm6JjnarTCdedAp6h9gEIyzlZWzrMcxYvmTlv5ms
+         o8MGVa3GLXTLHbkGFZ897epxzDqCNP9613lcjPP5gUXb9/8ue0g/xqDMTQ3/dx+vO/29
+         PmxAiCUJZMnI6I0WTHUrvlYzUCsWtZwL7RIhBZc/SeOI74mB8F1Ll3olOWk9LPEe/kIJ
+         SkA93wq7mIWaj9KEWiiQeu/xdepujXasZworHdwZvzs0uYOloL7zmJB5NCchUu0YQyQz
+         7yWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
+        fh=bbpwrlOkJAIDiF5dexCrWMgtZIi7clv9eTpw8osKxRM=;
+        b=GifU6L8/WgAjWlQ1FZHMt4hAYzbX3d/p9WHfu+goq4VXMoi7d0881UvybVzASuSDNI
+         gEcbuT6lgNw0Zipfc2Jw39JLSu1t2xlJHKzyNvE5FQvRTU16QRMkNCLdz93bbiL+Pzxk
+         x262IdEXcw5a7RzGrdNdBNZRCee+J0f9JSdOiuYCDpnSkS1BqsWu3+94g71MizlYodLX
+         4mQEtQcB9VIuSZawvl/c0eVrZy5KS7PkzMH6Avc8NrAA0QpYoWVqrrJPTUGVn4caMR09
+         lIYR2zv6rZurW+z2xHFZ4wgNidG5aGP4Y1f+9WxfDrJQgSLKMVbdH+tax6WxgvxACMyr
+         Ryig==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796235248; x=1796840048; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1796235285; x=1796840085; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
-        b=FygQzmGU+Sp+Q9UDmjFN2WXc2UB8Izq3GiyegmwuNLXmYT7wKSNt4J32KUNxWPMkgp
-         6yLKqETH3DKcSHz732+o2lTQgUoInhlxW4o9NVtMEA98QFLuQ9q29U1PefVfudtgN3hd
-         jcNw+xCRx25u2TsKzL8I15DWrVPwoJh/YQUZx7lqkshviCV9p3CYcjmekTqWapwlwV3d
-         r3z9/a5FeQb869HylX0JUWDMy6zmDQCGwUeCEoNk5FxVO30extKO8qYEab20zg6Z9mWN
-         tJqYd8S2Oswemut/oaeEC45XF3GSlweYzR59k75uau76g03LBXtUMbthjUqanXXlGgNc
-         jt4Q==
+        bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
+        b=I7xsMs5PcAoNyddxwDwIgO0PuJDSzU9TX5dw6j6bxEf0BOVEOKiLJPoZYLExQ1m3ya
+         MCAQUvEaySvsIFZgDetSLD2nPQ2iu/cukkbuaKJUAdhEt7HsCDSsQrSrKO9uAzKpVIzs
+         mCvZS0vePW6accSbfyMqSSpoKeHJ8Qi2qcut3k9q3RkBHxl2fRam/RUoOeSILA3VFNM/
+         oOqwmKJb5K/8vubSw88i++B/tKObetLNwPYN4d7slq6NkC5ikkZlkTJm9BsoRgbKdTa/
+         5ELy4JzxZ3yUo9y4NUmsghejSvyyuFzYdxZnn0a5QClZapIAbyISX4DWC9OCrHMrK0Vc
+         1QHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235248; x=1796840048;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796235285; x=1796840085;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
-        b=Gga8+sD8qdw94rPsETnSuDPw/MKftCMtJUe95U6Xf6qfNX0vdaJfdx4895wATPVRpt
-         Kd989gf39l/WM7Y2lEQaHxA4J1r5ENiudLfWkEpcRaTHFw2Ci03FtqtMvt9h0wQBifNh
-         wkGaPwPnUBuro5m3gABwt66doWI+7L94I0zO3W1vYiGLreB7CjlxT25u/jAkTr77V+IW
-         b8D20MAzCQJ0rZ8Mx1Mekojh2TR387RYBGjrFGbL+723COfNVmJbg/PGhghxSGDE7sNi
-         le+x5h82M7inlvwxza6xWWouQOiy1whEGa0300qp50Ikx4su12wYi9xVjT41/tgxgrm7
-         FmSw==
-X-Forwarded-Encrypted: i=1; AL+hErFCfBlQzTE1ur6Esep9G1uR4J4PjKDFcLKatXb5QJGxXp1i3DIMPnRTePfLBh82ySnnCazkWL0OKg==@kvack.org
-X-Gm-Message-State: APuU4Z8kKQjhY0SB5dNFcDt+f9JxPxR0fV+3CWV/UQ6xIrxt1jvnOIPA
-	uZM8xzqf0Z0nf2wG/crf0HXF1Ggj+bsxPszC3q/PrmZWR/G8bzc9EvhV
-X-Gm-Gg: AZFdTZeNs2fZgbJm1aNXPl2BH+017k1bNfKi6/ay132OCBLObkfdMkaNfBHke+rmHow
-	hSNXU6BLEdDHrBqXUf9LBPr+yp6x1hTE3I5feFJgKLuO4GAeKdg5QNhksnPae520Lkhb6SuLqA7
-	998o7oAYx8jeVukftAh9ZF5pvoHKPcBCcFsejWMlOPsy3QycKJffIGjdUr4johCAhA1nFKl6mM1
-	LtYDxoO9g7MYfSS/ZCvA1/RWkoT7zT2E/E6OKu25v0Txi1YuHWTQz+fmnz+wmYdky0yXb222tG3
-	v7ucV1FlGsVv4QW1uSAfpHPcuKLL3CJR2Kr+Gmc71+0WxWSLjhOsaJm5WlDNRAWb247gMEKJGHM
-	o8SsZRWhn8z9TmFWx3r4VexjeMSA6YRY/yrJm1eyx4WIuQ00NFeBu3ad+V0Cqog5AhqwlHV5R+i
-	01vNxCoOSsKl8ypBccZ7WEQoY/Ro0rRI/fi4kjCearWNGfSy0QOi88igepjNkRoNVHU7rgB1x7i
-	nhsagiqGidyXTfTcmAAXdBrG4ZaXwuWDekcMNoPEo7r50reX0n5F03OPuUPTJjuJ6sH36bQqzMb
-	NwkMBFda7uK0TRSB+KPmwx/Mq5o1QKVigZZhOdHvRH5WIf3AtMXErpZccGQ5a1MFU2Tl
-X-Received: by 2002:a05:6a00:3d04:b0:8a0:adf:cc11 with SMTP id d2e1a72fcca58-8c7de586f85mr30589899b3a.41.1796235247748;
-        Wed, 02 Dec 2026 10:14:07 -0800 (PST)
-Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45756sm22490336b3a.27.2026.12.02.10.13.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:14:07 -0800 (PST)
-Date: Thu, 3 Dec 2026 02:13:51 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, damon@lists.linux.dev, 
-	Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-Subject: Re: [PATCH v7 17/19] mm/mglru: make PG_workingset helpers work based
- on folio LRU refs
-Message-ID: <axBUhDdR2T99ILo5@KASONG-MC4>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
- <20261202-mglru-fg-v7-17-5965a96d86d0@tencent.com>
- <sashiko-outbox-244214@kernel.org>
+        bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
+        b=IEzaW2wDfr60NZf7/txkBLG/Y0MAheo0eEp2T8+Wt7hTwCsrhQabxIBZkyDPVl3ev6
+         0L9b2j+QVtRbRZRd5SXGzsTwaHrR+4wuzuV8IcvWKXUbal6YSb9z5b1PWr15WV8MHo4A
+         BDxUR2DolsQwbYJW/r8JQCok9tdwb1LFM2Mf99BSESsSF7t4oNagktHJRCOQidS5bHP7
+         mO3Yy2H3De24Np5oWiSoc1DUhO62jcFBVOvjAdPpoNDNY3LBiNni7q/E/zqfU8WzPgnK
+         F6/72BIdLxGO6ljBF/PonFrK4DsdSQgrARfsjirz6UvZywPMN8AVOxuvAkjxFY6fkdg1
+         CjLw==
+X-Forwarded-Encrypted: i=1; AL+hErF6MLQfyFbpfVBDJfzI/wrpsDnjye/ntmvNCH/ip2JKImWaBByjVi7ysZ5sslkScG+BCGL4DgbTTA==@kvack.org
+X-Gm-Message-State: APuU4Z8F/czcIIAbfWxSGEHkaDIXjAD9XeVw6yA50IyF7Mf25qzJ+kId
+	Z2EDwgMRDGDna62HkfS8rymnEeuSxpDo07OSrNcCfjD4f1Gvu3TRKA9+D0kg4vL3io55krDY137
+	mlSZAuJN4U3WOkYSNlbBEOXcUHiAMKY7Z/hAA+sSB
+X-Gm-Gg: AZFdTZeiuaQCGPYZRhHwz9e2xtPYC0mAUvi5ckekbWXd9s7Clqskz3h9Gop0eGOhwi2
+	qUNK44baJ+A3VgkVGOMUor4RUeb/kfPyFXox8Teyf4ecqhwcS9yN6zlDYhuoC7oIC0k7l3SCZ9T
+	NsJz13JOEB1Kg9kD69h+qsd6dIa3SnN6X2mP8DKM3f13bJ7hWROKnQo/r+JLbkcpCSIJZBp15rH
+	YvCLMRXCe0nV5U+CRLubZxUnVMgQPHaRJe3MosBa2i6PFT+JTKydpSBUHCS7RDOKuQenJeWXVUi
+	Isd4T8csrm9BcggSovm1PqyxyB3nI+eVNC7wp6GyfWnNutYdIR0T16gzjCnyia8/Fj9gj22VFtZ
+	bfdNtYCECDejVKkmsuMwfCRO0Ss7Pobfm68tQF+tzYoAJ6gwJJmZz37/hY/HZ3OfI4rcrSbagHv
+	Q6Nfvd+6Wrpw3vb/ioO9ZWb+p34Q3pzoJmHoJ+weVL9RARDg76IOPs3N4JNica6IBSItMx73WL0
+	NsDefGE
+X-Received: by 2002:a17:907:b02d:b0:c34:1ed:54d9 with SMTP id
+ a640c23a62f3a-c513a52b544mr2508514266b.4.1796235284467; Wed, 02 Dec 2026
+ 10:14:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-244214@kernel.org>
-X-Stat-Signature: psrra81uc6z9ombeuc77m4n8qtm1jeuo
-X-Rspamd-Queue-Id: 22E4B120006
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-8-jthoughton@google.com> <20261202083259.6a20484c@gandalf.local.home>
+ <20261202172852.4b1c5227@pumpkin>
+In-Reply-To: <20261202172852.4b1c5227@pumpkin>
+From: James Houghton <jthoughton@google.com>
+Date: Wed, 2 Dec 2026 13:14:07 -0500
+X-Gm-Features: Aa3M54ot2Ih7nxEZ0NaI3Qfp4Bn7LLBJFj9ZXNpQYlJJAUUH6qtATeaKzDS7tuQ
+Message-ID: <CADrL8HW=uxtCcFzOH3PV0L9tExP9iHLTkv8Zg7BUwRFpW+_gNQ@mail.gmail.com>
+Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
+	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, io-uring@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: t7pca3byx1degfjrgjzy9xcuwdyfs9gs
+X-Rspamd-Queue-Id: 7ACFC40010
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796235248-403209
-X-HE-Meta: U2FsdGVkX19HEu757mHmswfdLQxRC1en5KY1GcmKHbXJ+t7wlPSUNGc7k5k9vJPd0kpQezZU4BKC8NYNG/Nhrk2/QUi5krjVOssmr2hac4d1tGd9PRxwluIKOAvEdDIy4IjFuHeh56pIMFBu0jlVweuWfMD+yyq7Td/rvldixwjZZj+AHUCepwcGklihF+gPR1VcWJ6mV4ldYnL0Wg+izV3D7YaoBtUpWnFfRID4lSSwJ3YrdhezYpbZDqyukvidrLVDUCenfOqLI/OSYEZPBoQGvyJD4EOdWPpJb/swyOkolPmddmeMCWXDkfvLn9qij0JT2CZlYPH8PHT46LPuFnlxMykBHSdwIhBo76CT9H/fgGdrwXvEAZ62OISiMuVHNlNcIlto1mSB/rAdjwoilByY07bxALxuP6TmMpoXBG2El9VslJ8y8non1+LjsuT+9AlhGA9bpzKQBWC7uFGVj6Xm3XRI7GSNq9fe7D9skT6S10Qu2Vp3kL0sPpmbwsd2liww1okKKWTgloV18yZgrknAz4MYDS5VoGS7XzSCKrcTTXGkXSsHdZZWVQ0OVaeqdP7lEznaxa+cfX/lI7AUs4IWdkBlQQyMb7tXSmSj0CHSX/S6zJyDskNv8z/15PCrxBjPsVTzmi4mnCVKcqv9FMo2+cthdyeR/YBv0hm3/RWnb02BZs7rIMYjUoHshKuwSnBkGXCE9cMBHoe8S+Kj91nCoFezOTy76VYxR/WK/AGoQCcYBGKB+cbj+rKzEu0+3sk4q+KBj2qXFdoDgQVMOlYpVlUpj+SV5QWHef3/wxcQ2IG6UsWsfD6QtNzesWDjiFwX6OfUAFaEHIp+t2jBXtMw1td9yltzn7c3LAPkgUrOcz4bblu5XrjWq/Qr0RRyTP01MY2fic6MTLrSZD1K9szDbBSMa6oJvwJPFzrwNLmjkdRKYxRkG8jYx71461JARYVy3qChIJ/gg9bjRGd
- 2aslS1l4
- idiZReXQUCFzWH4R4Z55sPOxwUhBqSz/ropq5bCutt/IxWoiG+yvzd/OnhPmgC/lYIn5cZRFy0x60OaIkmHnToQXl9/9w54bm4jmxleto80/9c/7zdFva9E+wXCP6qLsFHlOfpeijyXHbLwKoomNIjYsaC1LNbGKUPS0AoL05Frejq+WnAM/GSWnE25BvXxOkPblvkso6XEACXXu5AGmyYSmuEUK/prNjR9ZiKOtQKOZEniYjVn2O25LlrG9PLXO2lDaToXY49Pkcd6+h1IPjJT1LYzKiL0meX7O1gAU1sJpu1An8Bb/9x8u59N9gASYkMWKyI/XkmRCZUSlhWI09dDqSkGc5ml9+HoVksmYTByCRvUQO0N9fGGpvmtb1p4nkSDelbrlxVMcYgiLyba/faid29OF4wIzKHv0Ov9VY1SsnwYdzBvvC+uw98UPUYk1SZyCknjdc1IhICpBTDuzeLiHqaO4us5ISgjQu3LtMPj8PlJudrmaC7QxFIQgqrKG20gMUtROSoCvY6BO/8+Tk5MheGn/5dM0nWj/5k5bd63ORXBLYX2RQH4KN5xG+F1o7fwBU50Nv2LPi5bLdmjgfl+yRfN512NbH8m3KgJYm4+KzrxgAICVcJhlDkaubQxEZ8eetFNOAmo4IN9oPH+mLTnkJmEuqpwrxZkVW3jtwSXKSOAn+qLlvqUkiXAQFXzkP4aGr0dmVVmW51/Ozii1VEz09HSbD42Tw4IehA5BsnYv2b16DJXBsBFmYRt367QSqjGTAxQmCWhnrXwkduLtb5ofw4AMbw/Yf3rrvrKX4d/iWjNBJpOenRuCzh+UsBABCb+mM
+X-Rspamd-Server: rspam01
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796235286-702599
+X-HE-Meta: U2FsdGVkX1+N/6efPuWO+dYPi5tVD8AXpzmojzb0Ld1DaUGcPtnjtdEYGP6RZLsBXmvA6eBbgOsLQtBpbY+2ch42voWs1V7uDvrIs2ZPGRG9K8EP8UmugV27n9k8PMCXAsJCAD2uIgT9X2YlHt1OEf+jHePS/Sklh2j6Wur7tkNWmSTFcy3aQi82iqxtbDE+RacyfaljTeAiagY8WTmD/kkK/6nVkjai/3QilxHXyeb54kx5TsfNH8M8Zo4oFG5AlymMLoUE/zzm6bjNqLMG0wVDr1IiPUlLgS+mCjSw5/JStGkyme+OrrNcCUwZ4nX6OeCx9ojPmp96QGEUiV39OnVcG/1FCjcG0ys1+55UGrUR56y4e0HTgRfbljRzIPyIIpys5yfhIzpHJMbKfByrxJloYJpGY6HBtfHK5q6BAmYrnT46SwndrGya0wkYcH3tCTv96LUNqNhqBLwEIPSnnqjn3lddNST8lsZN8yOg4CXq8D6Wn+6E626muGEreD4nC6uaOyWmQKRkgrYr5sRSXco+4cO4j/QaNFP1vdMMJWBoDwmO8Jxy2RZaV/YfcZUD74TamSFDmSR7VYnJ2k1p8XDXwM/LsrG/GN7zpWvQrsO5JPHQXvslQAOhqOV+dFABlqByjwpPY2P10Wj3hVc794nXpR2/gGzhowNwyPQEgwhDqq+J6grmijh2xODLYHbD/9aCWAL+bvt3lpUNdzH8Ae3lLf+zkamXxdbQx43HhDWLLj/SXWbX+b9fP3T+ZZfpZdRQHZj7k+Uearyn61EVHMzPrVoXxcJmmEpY0cy/vUFzglQmEOlT+YbDkrebVrmi/c0ffw0vxbC9iBmXZpC9x26HiQ4IxL2BQTAzP/9qfgkstf/+USq4megZ236WEhAO/kP1x/Q8Vx6rZzmhseIVY1kFdoqFLcAwzqlSxvMtsXgw3f6h7R5Q4Pzkatum8LbdVWQltDlbKf4hL2CP30N
+ 7kJUmH43
+ knO3KXqqTtckZ0aeI6oUW9MIMr3udgfC9mlgYS78haVtFCz/HC08FqOvHEXXv2F2gsxjlGLogGIwNHw6ot0tKucF6eZ99q/wjmxZ62zCWcupeJrP+H7/x7ugPWvjQg8pE5uvjqnLPhSLynGPirZ7TETD6SmODGWfAlYjes6bG4H85SPpIwPRhZVsOf+W6hKozHHrM5a+cJuJE8vyrAGcl/ynBJUDxIaqjOjw9EqD+5I2w+ff5kUlUzreOLmxg3OgcitLlaWzVfbzVQKinN2bsUjtG0kRXTpjzap2z/sZbs0L4jDxcdytGSdM1XGehA9RtqfP24f3iHA9sFCM3PE2gk9obq4OSJMhLIud9UbN2I/Sit1rZyThuFVXkJln1sTUpwGnsmFscxQgHzkdqa6YvomlT8gJAl9Xo1mLtHETv7XCVBzFYw4E1MZO7BbC0uRb5IgjW1wLkmAaBl02Rmqs5+ILjZ4aZJmMG5JoN2QalgRqu8ik4LAE7wVUOnb8NnDRNLJKpwKHm8OYgsXd4aOOlwx7xYVEtk3JsamN4DAdhf6piy6WJhteb7Fe2hgKy09LidLiMdEaotoxSRXxH+GhnVQV36tDsyT0htHg7avrQssRbNeWlO7f9kVlL6OQ7Q9z6o/kg2yNuFYESSuY8YQbxqqq4q0MqQGIZ22FV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,137 +168,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 08:35:26PM +0800, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/mglru: race in madvise_cold_prep_folio() calling
->   folio_set_workingset()
-> --
-> 
-> commit e2fb2c7a825775390cc63d4b84ea016b798c9ab7
-> Author: Kairui Song <kasong@tencent.com>
-> 
-> mm/mglru: make PG_workingset helpers work based on folio LRU refs
-> 
-> This commit replaces the page-flag generated workingset helpers with inline
-> helpers in mm_inline.h so folio_test_workingset() checks the folio LRU refs
-> count and folio_set_workingset() warns if called on a folio on an MGLRU
-> generation list.
-> 
-> > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> > index 65bf16503b8bd..4dac237f5f57a 100644
-> > --- a/include/linux/mm_inline.h
-> > +++ b/include/linux/mm_inline.h
-> [ ... ]
-> > @@ -559,6 +574,21 @@ static inline void folio_clear_lru_refs(struct folio *folio)
-> >  		folio_clear_referenced(folio);
-> >  }
-> >  
-> > +/*
-> > + * For the classical LRU or isolated folios only: with MGLRU the PG_workingset
-> > + * bit is part of the folio refs count maintained by folio_inc_lru_refs(),
-> > + * a raw set would corrupt it.  The warning below catches folios still on a
-> > + * gen list, the classical paths in the switching window only see off-list ones.
-> > + */
-> > +static __always_inline void folio_set_workingset(struct folio *folio)
-> > +{
-> > +	unsigned long flags;
-> > +
-> > +	flags = set_mask_bits(folio_flags(folio, 0), BIT(PG_workingset),
-> > +			      BIT(PG_workingset));
-> > +	VM_WARN_ON_ONCE(lru_get_gen_flags(flags) != -1);
-> > +}
-> > +
-> >  static __always_inline
-> >  void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
-> >  {
-> 
-> [Severity: Medium]
-> Can folio_set_workingset() race with lru_gen_change_state(true) when called
-> from madvise_cold_prep_folio(), corrupting the MGLRU refs count and
-> triggering this warning?
-> 
-> Unlike shrink_active_list() and workingset_refault(), which operate on
-> isolated folios, madvise_cold_or_pageout_pte_range() calls
-> madvise_cold_prep_folio() on a mapped on-LRU folio while holding only the
-> page table lock:
-> 
-> mm/madvise.c:madvise_cold_prep_folio() {
-> 	if (!lru_gen_enabled()) {
-> 		folio_clear_lru_refs(folio);
-> 		if (folio_test_active(folio))
-> 			folio_set_workingset(folio);
-> 	} else {
-> ...
-> }
-> 
-> If MGLRU is enabled concurrently via /sys/kernel/mm/lru_gen/enabled,
-> fill_evictable() can move the folio onto a generation list between
-> folio_test_active() and folio_set_workingset():
-> 
-> CPU0                                  CPU1
-> madvise_cold_prep_folio(folio)
->   !lru_gen_enabled() -> true
->   folio_clear_lru_refs(folio)
->   folio_test_active(folio) -> true
->                                       lru_gen_change_state(true)
->                                         static_branch_enable(&lru_gen_caps[...])
->                                         fill_evictable(lruvec)
->                                           lru_gen_add_folio(lruvec, folio, ...)
->                                             /* clears PG_active, sets gen */
->   folio_set_workingset(folio)
->     set_mask_bits(..., BIT(PG_workingset))
->     VM_WARN_ON_ONCE(gen != -1)  <-- warns and mutates MGLRU refs on-list
-> 
-> Because set_mask_bits() unconditionally sets BIT(PG_workingset), it
-> modifies bit 1 of the MGLRU refs encoding while the folio is on a
-> generation list.  With the per-folio active/inactive accounting in commit
-> "mm/mglru: folio LRU refs based active/inactive number accounting", if the
-> folio reached refs == 1 before folio_set_workingset() ran, setting
-> BIT(PG_workingset) bumps refs to 3 (LRU_REFS_ACTIVATED) without updating
-> the active/inactive LRU size counters, causing permanent NR_ACTIVE and
-> NR_INACTIVE counter drift.
+On Wed, Dec 2, 2026 at 12:29=E2=80=AFPM David Laight
+<david.laight.linux@gmail.com> wrote:
+>
+> On Wed, 2 Dec 2026 08:32:59 -0500
+> Steven Rostedt <rostedt@goodmis.org> wrote:
+>
+> > On Wed,  2 Dec 2026 02:39:14 +0000
+> > James Houghton <jthoughton@google.com> wrote:
+> >
+> > >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
+> > > -           if ((unsigned long)str_val < TASK_SIZE)
+> > > -                   ret =3D strncpy_from_user_nofault(str_field, (con=
+st void __user *)str_val, STR_VAR_LEN_MAX);
+> > > -           else
+> > > +           if ((unsigned long)str_val < TASK_SIZE) {
+> > > +                   /*
+> > > +                    * Synthetic events may fire in any context, incl=
+uding
+> > > +                    * kernel threads, which have no user memory to r=
+ead.
+> > > +                    */
+> > > +                   if (unlikely(!current->mm))
+> > > +                           ret =3D -EFAULT;
+> > > +                   else
+> > > +                           ret =3D strncpy_from_user_nofault(str_fie=
+ld,
+> > > +                                           (const void __user *)str_=
+val,
+> > > +                                           STR_VAR_LEN_MAX);
+> > > +           } else
+> > >  #endif
+> >
+> > Instead of adding all these crazy checks, and then we need to play
+> > whack-a-mole when we add a new one that triggers the warning, can't you=
+ add
+> > a helper function for this?
+> >
+> >       strncpy_from_user_trace_nofault()?
+> >
+> > Where it can be used by places that do not care if there's an current->=
+mm or not.
+> >
+> > If you are reading user space for tracing purposes, it may be done from=
+ a
+> > kernel thread too, and that's not a bug. It should simply return -EFAUL=
+T.
+>
+> Is there anywhere where it is valid to call strncpy_from_user_nofault()
+> when current->mm is NULL?
 
-My bad, sorry about this. I got it right from v1 - v6, but while doing
-rebase in v7 I missed it. We just need to squash this here:
+Yes, tracing is one such case. BPF is another, see the previous patch[1].
 
-diff --git a/mm/madvise.c b/mm/madvise.c
-index c6c2e8189f4b..7603d56a94fc 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -371,7 +371,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
-        if (!lru_gen_enabled()) {
-                folio_clear_lru_refs(folio);
-                if (folio_test_active(folio))
--                       folio_set_workingset(folio);
-+                       folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-        } else {
-                folio_test_clear_young(folio);
-        }
+> So the check could be moved inside.
 
-> 
-> -- 
+It can be moved inside; I'll do that in v3 (same as v1). In this case,
+it will reject the uaccess, but it *won't* WARN_ON_ONCE() given the
+legitimate callers.
 
-In the next commit there will be a conflict, isn't hard to solve, the
-diff in next commit for this part will be (just rename folio_set_lru_refs
-to __folio_set_lru_refs):
+> Unlike access_ok() (and friends) this is a slow function and no one will
+> notice the extra check.
 
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 7603d56a94fc..a4a4df9f627c 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -371,7 +371,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
-        if (!lru_gen_enabled()) {
-                folio_clear_lru_refs(folio);
-                if (folio_test_active(folio))
--                       folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-+                       __folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-        } else {
-                folio_test_clear_young(folio);
-        }
+Indeed.
 
----
+> Thinks more...
+>
+> I'd also have thought that kernel threads won't have anything mapped for
+> user addresses, so the access will fault, the fault handler will see the
+> flag that 'nofault' sets (or itself check current->mm) and return -EFAULT
+> instead of trying to fault-in the missing page.
+> So the extra check only affects threads that have mapped user addresses b=
+ut
+> don't have current->mm.
 
-Hi Andrew, do you think you can help update this part? Or I can send a v8
-later to cover this.
+With lazy TLB, kernel threads *do* have valid user page tables. The
+user page tables that are present are those of the last process that
+ran on the core. We can't really get rid of lazy TLB (evaluated
+somewhat in the cover letter[2]), so we have to deal with the fact
+that these accesses are not guaranteed to fault.
+
+[1] https://lore.kernel.org/kvm/20261202023920.595207-7-jthoughton@google.c=
+om/
+[2] https://lore.kernel.org/linux-mm/20261202023920.595207-1-jthoughton@goo=
+gle.com/
+Please see the "For comparison, I also measured making the x86 lazy
+TLB mode eager" bit
+
+Thanks for all your feedback, David!
 
