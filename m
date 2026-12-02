@@ -1,102 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07D70606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:18:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9559606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4GhPhgX
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F79CvYkT
 Received: by kanga.kvack.org (Postfix)
-	id 2A22E6B05C5; Wed,  2 Dec 2026 16:18:22 -0500 (EST)
+	id C93EB6B05B2; Wed,  2 Dec 2026 16:21:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 279656B05C6; Wed,  2 Dec 2026 16:18:22 -0500 (EST)
+	id C6BBF6B05B3; Wed,  2 Dec 2026 16:21:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B7366B05CE; Wed,  2 Dec 2026 16:18:22 -0500 (EST)
+	id B5AD96B05B5; Wed,  2 Dec 2026 16:21:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 980686B05C5
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:18:21 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 310861404E5
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:18:21 +0000 (UTC)
-X-FDA: 85500306402.26.ADC3AC7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 85E9E120008
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:18:19 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m4GhPhgX;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 816886B05B2
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:21:28 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D0A351204AB
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:21:27 +0000 (UTC)
+X-FDA: 85500314214.23.CEAE85F
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	by imf12.hostedemail.com (Postfix) with ESMTP id F29B24000C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:21:25 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=F79CvYkT;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf12.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796246299;
-	b=3hxLwzJhFxyBi82rxFd66zI95oiXm8faYsnp+CQc1BYxN41NO3Vg1rcAvcvzddljkwz4I7
-	hYfW9CIodOAlP8N6CoC7pbYmcf0zLeLNx1zuItm36Kob2CLEsEc/xYM/Fih544Q6TVE4DT
-	nIW6TjI1X2xOVhUlVzaCKMfdP1O3QAQ=
+	t=1796246486;
+	b=PdSI7e4tSXr2Cgf786b2rBs06KfsJ153mvfWVhCBua+XLs85ABneeCV133g/sctD4GnQop
+	Ab0JsvFYw+KKO5EzlZqsRfwuhc0UmfN8XVtIogRxU7jeDlNV4L7J4JXLXW2D1bx+mtBpNQ
+	U9/r1WifzVlEMrLQBjDwtDuGQ9l+L2Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796246299;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796246486;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oRxrs62QXzjv8LRjNHDZjIhth33nSPJE58/W2FMZoJo=;
-	b=N2rq2u4el+7C/aHlDBDISVy6QuWm+uqkd99g0wW5uxfVTr0FsUQPA0ounMYbCmgW51KnCM
-	DIn0JicDnNkqgsqPK9rCuAT5JaTNRyQ0Td1PqS7ewqIdaxVvMJn/wvwkqVBnztjkQy1ULj
-	GO4xcxZfhMygrNzZ39CCcN/otlee+5c=
+	bh=RNHq+sNldPxG6ZAqGHKW0kyjVJir6LI9qOxcTO4p7ug=;
+	b=IioSSvmPmm7k9dcu27eKsrhxSzL/Xyv9bv++wuBXMm8uLU8saRAOlvzbHqgQoHNcgAFE2Q
+	gwTK6FpUGHDnxEdBC0bWenpf7yCUiXLGQg6CE2vl2Sdq4UcfdQ/yPnlKZffN2m3E17PT2a
+	FXhu+kDafiIpN5k5ZwlMtdz4KiPSNzI=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m4GhPhgX;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 097F760623;
-	Wed,  2 Dec 2026 21:18:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7888B1F00893;
-	Wed,  2 Dec 2026 21:18:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796246298;
-	bh=oRxrs62QXzjv8LRjNHDZjIhth33nSPJE58/W2FMZoJo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m4GhPhgX1+ug75gEhRVDRMDE5RvnQt6P4ZKrlU2emEgYHtxbAI3My0/GcfRD0Q4LG
-	 Pz8oT7v/zeToSSRqnYQkKEmUs6VYVww4MVds6ZT5orh0CmDlXPv9TXg5SIBRp26HbL
-	 /S1rwLJWDX5d5GE2raPapqW3XSFaPBD23omotSEEvMF/+flXkU8bLx8kcZbge1CH/i
-	 8btWpBTedxuwFotoEIZvQYyhE4W0xlnqztqYyS7RIN5tSj5Q/+fXDuOVy0YBP1USg+
-	 oegfsHRr8rX4zscnlXlkyjweALb+8ftnnkBSRo7fWpDH9sZzEVc9sT1DRS9Lp0D3lm
-	 0asG//hca+nRg==
-Message-ID: <sashiko-outbox-246636@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 04/17] mm, bpf: introduce
- bpf_out_of_memory() BPF kfunc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>
-Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
- Shao" <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, "Michal
- Hocko" <mhocko@suse.com>, mkoutny@suse.com
-In-Reply-To: <20261202210415.517651-5-bgardon@google.com>
-References: <20261202210415.517651-1-bgardon@google.com>
- <20261202210415.517651-5-bgardon@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 21:18:17 +0000
-X-Rspamd-Server: rspam08
+	imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=F79CvYkT;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf12.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.54 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-70b875f6f1fso11039459eaf.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 13:21:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796246485; x=1796851285; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RNHq+sNldPxG6ZAqGHKW0kyjVJir6LI9qOxcTO4p7ug=;
+        b=F79CvYkThVW+twCi9CuNPSU5MOs5W3f+UZdJs9Y6YWqRCrwe/71I3KaFWDqySwamxC
+         cFOfI0kfMuzmefvpognRl84ycj/b+5zvnHTU0Kwt6DFq8Lrjw5/Ao2sa3gT3LbdzTe2B
+         vE/XofiNCWV/2vKwOCx86rpZrPNEwsXooHQkeD+jigUEONbxGH0Z8JU8bQswMYBKHCiE
+         H44H4NLLW6WzeO/tKTKH4xasbI18ch/75OxXBPumRwMRf50wDSISaYK32G0fat+/79xA
+         f8Ehe80vzUwuW51NkWhQ0nTKmuzh3tSXPVmgbcCRr6o3NmrRlpuk+ZDJWGH5lkZsypck
+         M70w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796246485; x=1796851285;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RNHq+sNldPxG6ZAqGHKW0kyjVJir6LI9qOxcTO4p7ug=;
+        b=GObYnpoSTtcsVHbF3y1uMyQetWAWWtK7Rgpt0OglPjEXnuzj2/T6Ir9FgrlOOXCcIK
+         j6WBecMqk3gRhu2WyH3QJyNuJMdGuKmJDqzOTJPRWzDIoOg4I258k1yHaav4LI8vKVDP
+         5r/f6Ff8UeJqJ+k9Ijs/SPJnGKdYics568k91lkcMMGzzD6TLJAJR+UxoExvL66GqbWN
+         C2lALQZKeFYOisPMlK4hn0u6YMs6SUCOesZZCKeEvuw7Bcy0a8Hk+SGNFXQJGSRedrV0
+         1pCfCudjrEON5RpkrB5dHwYLAMSF4rjJnAIK5Lyu1SgczJnttDleflmFv+wy6hTR0YBY
+         Zz4g==
+X-Forwarded-Encrypted: i=1; AL+hErG7I3GRtMK3YFLTFmnpocMN7ckw8bbbPQZhRoPj/bch/ri4rQfU0Ywp0fsxa7uXa1arOJQBcAOqkg==@kvack.org
+X-Gm-Message-State: APuU4Z/1s42PtRGKgjWLXGAqo3inELD7w8/xEY2p1fTmTdoGoqGfBTH8
+	o/r35da860e/sRv38enXmdLtWRhmwbsleuWl3ZjFAMrMfCt2XLzl9pWK
+X-Gm-Gg: AZFdTZfT4nPMybcm4WNS0TinC4m2yssm9yBKx5Hr7AqmMdGBMr7LmaW4zlRfaS2xWKd
+	+frHH5HJ3ftkMNgI56gLUWhpR0CBgc/YD5pMS4rPl5DD3NtGd5Wephv3DOQOIsg3UnXfMZQtS5+
+	uqTsJxYMQ4W2TF2kh0ddWnzvFAnvDSEJcdKSeFrZicY384IJyOVRBv08SXQOtwckHlx62lFXESs
+	BmOFA46SXqtqM3A3FLb4/aPymhx9fv2avhNTlJ8BKLvI/IbjllRwp56T5ucZv9lwnNSx5nf0QFB
+	F4gjZ3y4HfvE9zFgnC+rN7lHKveoqEfA1Ejwosf8q7Av0v0jeEvI7anVF7CelM/9tpSGV5N1DwJ
+	D8vMjVFPMORwv1qosItmz/oOAf95K11sBRs7szZmG8x55/GoQRcERHxTiKxfZ8qq27c9digN1sK
+	aYitnP97QnWfgRWd9nS660LEEAb7ISfk9Qz9/ibM8sfLhLIE0tmcHVM5tT3fhuoSlYCdfn+oxJc
+	jxkq0IRG0bRiF12amnkXkdMzmYmGnOrTD5gPNH24MXT9a5oix2GxeY/DOdgUg5xfRvJltcLXX8z
+	J9OMtWBSMgoiYQrHzYaOHYYz90d8sK/+T+weilVO73QJFerle217StQeWo4=
+X-Received: by 2002:a05:6820:3394:20b0:71b:d0a8:7ab6 with SMTP id 006d021491bc7-71bd0a87df3mr2950878eaf.85.1796246484877;
+        Wed, 02 Dec 2026 13:21:24 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:55::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6d9asm31789602a34.17.2026.12.02.13.21.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:21:24 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:21:23 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org, kernel-team@meta.com
+Subject: Re: [PATCH 0/3] mm/page_alloc: drop the pcp lock before re-enabling
+ IRQs
+Message-ID: <20261202204615.565275-2-joshua.hahnjy@gmail.com>
+References: <20261125212730.1128631-1-joshua.hahnjy@gmail.com>
+ <aw4XIYgoOCDA0ND8@minisforum>
+ <20261201161138.294531-2-joshua.hahnjy@gmail.com>
+ <20261201213125.294531-5-joshua.hahnjy@gmail.com>
+ <aw9aooZ8D0per2QJ@thinkstation>
+ <aw-IL00YfpKzAKo_@thinkstation>
+ <20261202182114.2250433-1-joshua.hahnjy@gmail.com>
+ <e0ebb1a8-459e-420b-b831-e1ad9cc3a16a@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e0ebb1a8-459e-420b-b831-e1ad9cc3a16a@kernel.org>
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: awa1cawu95kxnjg8drqfdr41amtxxmy5
-X-Rspamd-Queue-Id: 85E9E120008
-X-HE-Tag: 1796246299-970505
-X-HE-Meta: U2FsdGVkX1/CmGInvv7ky+nt1waRAIAVxq63tU8w+jXTFbwql569hHWS+j187aQms68UIsK4OXagjay3vKBYxokqTQHi58MxYxz0gTl9/+lo+i1Ndmnr+GsIqIUGK0VSgO8qS0XXRQXdA6GlgjzirofIHt4ZOFET2G1NlN+CxfcFHBTBuep5Y1lPvWIt/AEFT8SqtUucKJ5OVl5EOUTU4e730VJtqdd5KhOkApAXfLXuLHSGprjBNmnNiXyhS2Rl7MjekQB8Mw16IHF1zTkI+6CBocCV3FPkjoLv8ryJuUP8R+5e8aMhEYPD9lA7hqB+6seyz6tLfKngq9W7ygNy7+z1ZEwKUqp7eBUDV0FZ9y3rd7evaw7SN6/K6Co21YPW4gzS4mB0MoscUHej6HoRGU2wF9gOPVRk+tYdP0qwUKFkH5IbN+CNopSFPtXiXKA/pGMVNUK3RJ3Rif4aDOum65II8AJtq/aEsPmi4MeQ+ISFyV+G+qA/aA06LYC4IFKG7t0DYgT05fVWTxKp46Ky5QCbNPvMvIYkf1ZscqSwqP1+HODZktYJ8blZf/k9sV9askkk6W0rnovTwV+PxfEHdeP8Y4FalOUoH+RH7tjzJRBNov/sm1rVagDjj0a2hiI/MZxfgH/jcd4W4xuV/YM774LIhSoCYOFKPYOxFZL7rmZUl5RvXwMCdvgxOtvKFkYhIHv9jyeVqqTosRCSyoZF9Wgju2UXzDzrZDKjxscZzgLI6uQNUOZw3SWmYQD580gEuN1HBB+L3Bg2VjUb3JZntOvSRDP1bRTibXqWUYtUNg6W3+AJbAZYQvjnRi0nxkpAkvd10g7V1mzIZXUi1mDNY1NK7JVv7S2u/jIRbAJVpFlJr//nJxiJl+0nb7TdfmRkViae7TOjcQ/Ssc2q5n9iNumP0owkMiVzBoNuZFguYnCFfn03fuZyu1jZHOiCndnbF5mhJj5pgkDKvhrYoiq
- idkrsRvu
- gV2EsyA/sYOAj8+ci6xxuY6VcxkY57IMzZhUF1s6iKLR097JTfdW7KP8qztURvClOkmUgbd3X6xRUl28x6lKZExBVX4oGAJu68NW+I9xWZscqRGvkpa9tEGlR73CyQA+dIpXdKUBvEwyBHZe0sBqeLF4ZmzoIYOXvkBDILPYyVF9H2dmhEAepVL4DYkmkPr+hRc4sDhqhXmVhg4nDUCYpMmlls7a8O705XceXVnisOyY1gld40sqK0y6BesP09D7hZrdpxuoV33f+hPvjabaDck4TQpAOVBgubKruzQrUmNqOb5gIkSU7H6nFOc3IX+xxWibhyhc58YRoWLpgt9HJG/VIndMS88ljIx1je0SrqpPykwaFZxSiFxqj0J2u8bSxEMNFi6LlyKp0cgxkBX648X3VTwCv/qaZsvTaHzTIU5fbzoKXEFKsZhasugFmqKN3EpD0Q6TQqmT7YDWNFna9PrqU+6wp4lc2ySFGwB9+UYZT1MTbGBiby1+gF0tDGK7n3vtgyA1IM7RHB/M7p4z+96zk9RmYixHmGr1pHqEMhOIl5UbNt96gMT/c/AUvOHJkgMHQvL/DokkUJJnTsRt6II1DjmvUqciNP1oR26Imjyf9jZ1Mea95qdJlnd1i9uRvRU2Jntq0zkL4nirI01XYuGVwlHByRp6z5cTO9Nug1KnG2qeZOF1rBayelk09FzdIA1AwV7mts3B4IdckilNgG4vPLNNc8Y4GVO+VjVKrYybJhYomo6OTmLUyJ1PWFd810Lku3npiuvO3ItrWMYH7rRfqP6LwcOQ5jDIfBcnL3NTy5a23Du7ey0opGpKPIKypuCNTjLAzHuhWhE+zw81SyZbegaQsxFAzbypiwkJFQaETOzfYSLQECi+FAPAByeIKn6vmMfHzciiLbCSN6Q+mWzFl2lAtfFpx1zRmCsX86q7pophjmkW0N7ZcGA==
+X-Rspamd-Queue-Id: F29B24000C
+X-Rspamd-Server: rspam12
+X-Stat-Signature: nfyz9itahfo87ra8ex9giia9fgamxoxk
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796246485-272110
+X-HE-Meta: U2FsdGVkX1/5u3lZoPGrYT5CbBrA6L8ailFm3iMVvl75DwSUbcjgxxYeBFZRNpwBOqASxNvwKOA102+H2RFDPw3hYN6Jtka1zKXAJLUUBm5bw49of8kFfNUy1HsIWksJK8RuHjW/BZcZuFm7g03E3qTz5aDsw11F/f0+Fz28pp2oDyLTzm/11uAeq85O7x8tqyq+6r000qH152kZnYiH2OhE9hmEJOXZvc6XaDNPtJyaaXOkRRY2mSoOT1YaN+DTXC6DRL2gWyqZvGB1FM3U1FUKFas6TCeVfGWepf9ejwSa2KU7kRZm4412Of4iVWuMh2mmEko19d/MF9jClWcYXjs7bJchta71Tai9NlIK+0DjdZnTYE0cUqIAKnRzR0bI4ckkWvggb6PG0xv7N8YqSnv4wsPAX2cEOzuMANYO6AFvCgWA5qO056M9iSU5Op0ekDSlA5femNnyknDbVBWu6l/ER0mY9Ryfwyt/Sl6xobsPYauCsF7LgaLxKyPxd8OaNeDZVNqLwq/Rp35ff+EILEaXgOhOrqTPI9fhe0Y8UvOC083ujDtTFJd1Sz42LKawmZ6fr683iCZ4QFqk4hXIn7WWcVzvunDd+MW5XuUEjj2U325fcqACHp/qCEJmXnUBEwR/neS11GcW6CnjygqBDWm9qJdmlPBVmicH28wgUevfz2ItxPWpMikw02etcybZKPlgyPaQkXoXQCAp9AQh7p4FJwI+fIGO3Gc1dHkiUpdCMdVq2pz0oxTxwXssDEHdnu5sapk/wSil3nJ0l6txfpnvZ4PlQ3+FjGOBSgqQ3ntf11VfTbWyXJWrL8w91RNx9DxPdqKJW6l27h9Y4kUgEiukM6jm3w40GxErdkOcyVmAgKkzoH/sojsA2MqndVTwEHjPcY0GncrD4NaX88ZtAG/AONE/CmEfG+Fx2xMFohOYdmkN/IbKqemaHNbSgdJGMGk++9g1HzYhz5/mTqz
+ Xedpawm7
+ wT76t//2N2kl6TqAjTPNQYlUvq9atzFLvFaOGbRxF2oRN3RowtnvIOKh/9/QzWEF1B/KyDu9w+paV+q0Pb6Jco4l/2VWA4Jqpf8zzfDROZkffrXDYqLmAcDMFRCPZaATMurkfSV+zKWjtPB9XPAAcRbk+1Bv8NNfryGYf0rAdaJj61lv3X7P9DT2ReTNQkvILnfQ0+oXOArxQfp+JtUVzza/U3KRRJzAF26vew7Aavt/Sx0U34yyvHU7QLKOOHcsiKBT/CS0AiadO9Tf0nJi6ixDvnkR1pOVfMF8dCKIXDomRhy0bwOPzPoOWKWh0L8UoG1pU5BVtXOaJFdrRaOKxxE5XnpsR1Pcn97juMoSuVdV0GupA+KEr5WLR/uZXhFwYM25tXTWunWzzmYRNVjBSMuYM1cB/DgNzqiMn03iaTrrGYP9zAH1w62h9Mv1C18J57O8ktol7xobIOAQ0kLvZwBBmLysqcVSRLSR5AxMjpkVEvtaRfnbQs4KkNHltFtXHtxSOV99J6pNtthqAm/2At9Svl9Lj9wfTATGFDQEBkvO+ZMkZrSkxfERijBY6g8LjL9Cho8KC5NccoBsTs+2JQJ4PwG7e0iqUMLcBCskHbo+MRdHMdNtrbfUPbVNwbiGb0pQN2mNw41j8GYa0+gdOFKLJINZypoiMXmaVCorRsYSH2ARxI/vS0KlGKa/JEYbQYjPJ/96ElTJJ+SHCngjiG65+ket4XaUqCKHhtmbtGAXvZaaHTPfJdZyXIEZkbuvndIb/yLFnQMajPxDmtsoqJoQ0UnC2fNjso6pr0JxKcNxjYl6p8K90gWHvO3pm8lPICvfRJDxhJoo57lU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,187 +133,65 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm: unguarded task_will_free_mem() in out_of_memory() for
-  BPF-declared OOMs
-- [Medium] mm: oom_cpuset_eligible() filters global BPF OOM victims by
-  current cpuset
-- [Low] mm, bpf: inconsistent dump_header() handling for BPF-declared
-  OOMs
---
+[... snip ...]
 
-commit 9e727626010671020de30395390afd2758b2e296
-Author: Roman Gushchin <roman.gushchin@linux.dev>
+> >> pcp_spin_trylock() on !RT should disable IRQs first and then call
+> >> spin_trylock().
+> >> 
+> >> on RT it should disable migration and then call spin_trylock().
+> >> 
+> >> This avoids allocating pages from a different CPU's PCP by mistake
+> >> due to task migration.
+> > 
+> > Hi Harry,
+> > 
+> > That makes a lot of sense, I tried the change the way you described, so
+> > on !RT pcp_spin_trylock() is just local_irq_save() and spin_trylock(),
+> > and on RT it's migrate_disable() and then spin_trylock().
+> > 
+> > I ran the benchmarks again with the changes, this one is David's
+> > benchmark (alloc_pages() + __free_pages() on one CPU). The value is
+> > mean time it took in ns +- the standard deviation, across 50 runs:
+> > 
+> > +---------+-------------+-------------+-------------+
+> > |         |   mm-new    |   revert    |   no-pin    |
+> > +---------+-------------+-------------+-------------+
+> > | order-0 | 80.0 +- 0.9 | 85.2 +- 0.3 | 85.5 +- 0.5 |
+> > | order-1 | 79.7 +- 0.4 | 88.1 +- 0.4 | 87.0 +- 0.0 |
+> > | order-3 | 85.9 +- 0.9 | 95.5 +- 1.1 | 94.6 +- 0.7 |
+> > +---------+-------------+-------------+-------------+
+> > 
+> > Unfortunately it seems like the majority of the cost comes from the IRQ,
+> > the pin is only about 1 ns compared to the revert only.
+> 
+> Wonder if we can have our cake and eat it too?
+> No irq disabling for the fast path, when we take or return a pcplist page
+> and don't need to refill or flush.
+> Relock with irq disabled for the refill/flush.
+> Always a risk something changes while we relock, but we already handle that
+> e.g. in the flushing with the periodic unlock you added a while ago.
+> 
+> Woud it be feasible?
 
-mm, bpf: introduce bpf_out_of_memory() BPF kfunc
+Hi Vlastimil, thanks for taking a look!!
 
-This commit introduces the bpf_out_of_memory() kfunc to allow BPF programs
-to proactively declare an OOM condition and invoke OOM handling.
+I do think it's feasible, and I think that's actually pretty close to
+what the original series was meant to do, it would keep the fast path,
+and only disable IRQs around the refill and the flush.
 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> index 85da2a39e18a1..9b5df00f98abd 100644
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-[ ... ]
-> @@ -1024,7 +1026,8 @@ static void oom_kill_process(struct oom_control *oc=
-, const char *message)
->  	task_unlock(victim);
-> =20
->  	if (__ratelimit(&oom_rs)) {
-> -		dump_header(oc);
-> +		if (!is_bpf_declared_oom(oc))
-> +			dump_header(oc);
->  		dump_oom_victim(oc, victim);
->  	}
-> =20
-[ ... ]
-> @@ -1138,7 +1141,8 @@ bool out_of_memory(struct oom_control *oc)
->  		oc->nodemask =3D NULL;
->  	check_panic_on_oom(oc);
-> =20
-> -	if (!is_memcg_oom(oc) && sysctl_oom_kill_allocating_task &&
-> +	if (!is_memcg_oom(oc) && !is_bpf_declared_oom(oc) &&
-> +	    sysctl_oom_kill_allocating_task &&
->  	    current->mm && !oom_unkillable_task(current) &&
->  	    oom_cpuset_eligible(current, oc) &&
->  	    current->signal->oom_score_adj !=3D OOM_SCORE_ADJ_MIN) {
+The problem that Harry noted (and I agree) is that it would disable IRQs
+with the pcp lock held and restored it after dropping it, which added
+complexity to the pcp code. If we were to just re-lock like you suggest,
+maybe that would look nice.
 
-[Severity: Medium]
-Should the task_will_free_mem(current) shortcut earlier in out_of_memory()
-also check !is_bpf_declared_oom(oc)?
+In terms of the numbers then I think the numbers from the original
+series should be a good estimate of what we would get. It would
+eliminate most pcp fallbacks without any measurable cost to the fast
+path. Maybe a little worse because something like remote draining could
+prevent the relocking.
 
-mm/oom_kill.c:out_of_memory() {
-    ...
-	if (task_will_free_mem(current)) {
-		mark_oom_victim(current);
-		queue_oom_reaper(current);
-		return true;
-	}
-    ...
-}
-
-If the task calling bpf_out_of_memory() has a pending fatal signal or is in
-a concurrent group exit (when BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK is unset, when
-oom_lock is acquired on the uncontended fastpath, or when SIGKILL arrives
-after taking oom_lock), out_of_memory() treats current as an allocating
-task, marks and reaps it as the OOM victim, and returns true without
-running OOM handling on the target domain.
-
-> @@ -1165,7 +1169,8 @@ bool out_of_memory(struct oom_control *oc)
->  		 * system level, we cannot survive this and will enter
->  		 * an endless loop in the allocator. Bail out now.
->  		 */
-> -		if (!is_sysrq_oom(oc) && !is_memcg_oom(oc))
-> +		if (!is_sysrq_oom(oc) && !is_memcg_oom(oc) &&
-> +		    !is_bpf_declared_oom(oc))
->  			panic("System is deadlocked on memory\n");
->  	}
->  	if (oc->chosen && oc->chosen !=3D (void *)-1UL)
-
-[Severity: Low]
-Should dump_header(oc) in the !oc->chosen path right above this check also
-be skipped (or ratelimited) when is_bpf_declared_oom(oc) is true?  Repeated
-bpf_out_of_memory() calls on a domain with no killable tasks will otherwise
-emit unratelimited stack traces, meminfo, and task dumps for current.
-Conversely, because oom_handler_name(oc) is only logged inside
-dump_header(), skipping dump_header() in oom_kill_process() for
-BPF-declared OOMs suppresses logging the active bpf_oom_ops handler name
-when a victim is killed.
-
-> @@ -1319,6 +1324,66 @@ __bpf_kfunc int bpf_oom_kill_process(struct oom_co=
-ntrol *oc,
->  	return 0;
->  }
-> =20
-> +/**
-> + * bpf_out_of_memory() - Declare an OOM condition and invoke OOM handling
-> + * @memcg__nullable: target memory cgroup, or NULL for system-wide OOM
-> + * @order: allocation page order (0..MAX_PAGE_ORDER), passed through to
-> + *         bpf_oom_ops handlers as a memory-reclaim size hint
-> + * @flags: bitmask of &enum bpf_oom_flags
-> + *
-> + * Synchronizes on oom_lock: waits (interruptible by fatal signals) when
-> + * BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK is set, or returns -EBUSY immediately =
-if
-> + * oom_lock is contended. Root @memcg__nullable is normalized to NULL
-> + * (system-wide OOM); dying memory cgroups are rejected with -EINVAL.
-> + *
-> + * Return: 1 if forward progress was made, 0 if no process was terminate=
-d, or a
-> + * negative errno on failure.
-> + */
-> +__bpf_kfunc int bpf_out_of_memory(struct mem_cgroup *memcg__nullable,
-> +				  int order, u64 flags)
-> +{
-> +	struct oom_control oc =3D {
-> +		.gfp_mask =3D GFP_KERNEL,
-> +		.order =3D order,
-> +		.bpf_declared =3D true,
-> +	};
-> +	int ret;
-> +
-> +	if (flags & ~BPF_OOM_FLAGS_ALL)
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * Keep order so callers can signal a higher-order memory need to
-> +	 * reactive bpf_oom_ops handlers (or exercise high-order OOM policies).
-> +	 */
-> +	if (oc.order < 0 || oc.order > MAX_PAGE_ORDER)
-> +		return -EINVAL;
-> +
-> +	if (memcg__nullable && mem_cgroup_is_root(memcg__nullable))
-> +		memcg__nullable =3D NULL;
-> +
-> +	if (memcg__nullable && memcg_is_dying(memcg__nullable))
-> +		return -EINVAL;
-> +
-> +	oc.memcg =3D memcg__nullable;
-> +
-> +	if (flags & BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK) {
-> +		ret =3D mutex_lock_killable(&oom_lock);
-> +		if (ret)
-> +			return ret;
-> +	} else if (!mutex_trylock(&oom_lock)) {
-> +		return -EBUSY;
-> +	}
-> +
-> +	if (oc.memcg)
-> +		memcg_memory_event(oc.memcg, MEMCG_OOM);
-> +
-> +	ret =3D out_of_memory(&oc);
-> +
-> +	mutex_unlock(&oom_lock);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-On a system-wide BPF-declared OOM (oc.memcg =3D=3D NULL and oc.nodemask =3D=
-=3D
-NULL), if execution falls back to select_bad_process(), does
-oom_evaluate_task() -> oom_cpuset_eligible() unintentionally filter
-candidate victims against current's cpuset?
-
-mm/oom_kill.c:oom_cpuset_eligible() {
-    ...
-		if (mask) {
-			ret =3D mempolicy_in_oom_domain(tsk, mask);
-		} else {
-			ret =3D cpuset_mems_allowed_intersects(current, tsk);
-		}
-    ...
-}
-
-Under CONFIG_NUMA, if the task calling bpf_out_of_memory() is confined to a
-cpuset covering a subset of NUMA nodes, tasks on disjoint NUMA nodes will
-be skipped as ineligible even though the declared OOM is unconstrained acro=
-ss
-the whole system.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202210415.5176=
-51-1-bgardon@google.com?part=3D4
+Let me send this as an RFC, I think it could work!
+Thanks for the idea, have a great day : -)
+Joshua
 
