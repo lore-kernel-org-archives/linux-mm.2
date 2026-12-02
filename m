@@ -1,113 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 847DF606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 04:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C78F606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 04:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pJuiZunr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9FGt6Pc
 Received: by kanga.kvack.org (Postfix)
-	id 869B76B05EA; Tue,  1 Dec 2026 23:47:31 -0500 (EST)
+	id B67D16B060F; Tue,  1 Dec 2026 23:57:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 81ABF6B05ED; Tue,  1 Dec 2026 23:47:31 -0500 (EST)
+	id B17E06B0627; Tue,  1 Dec 2026 23:57:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 70A0C6B062A; Tue,  1 Dec 2026 23:47:31 -0500 (EST)
+	id A2DE46B0629; Tue,  1 Dec 2026 23:57:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 44A9C6B05EA
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 23:47:31 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C675A1A01BA
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:47:30 +0000 (UTC)
-X-FDA: 85497809460.19.21694A2
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 14F1640006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:47:28 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pJuiZunr;
-	spf=pass (imf27.hostedemail.com: domain of 336IPawoKCMIrmvpiwkpmvowwotm.kwutqv25-uus3iks.wzo@flex--jenhaochen.bounces.google.com designates 209.85.215.199 as permitted sender) smtp.mailfrom=336IPawoKCMIrmvpiwkpmvowwotm.kwutqv25-uus3iks.wzo@flex--jenhaochen.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4738B6B060F
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 23:57:28 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 720111C1C42
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:57:27 +0000 (UTC)
+X-FDA: 85497834534.24.F1655C8
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id BCFD42000B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:57:25 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=K9FGt6Pc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796186849;
-	b=7DgGJPFeBgfipgK4bAMzewwYxh4VxihXauambVt2iy/4f9fZGewnWr6j52qSWWBzkLrq++
-	ibt/t+iY3kPxWW/XfMRDi/zxmJYnMxV1xeyMGIPFEwj37xPVt5Sd6czhz4sPxesl0J2qPM
-	S/ZOf6rMTUbn45hT/oh2t9Iyg4CHsG4=
+	t=1796187445;
+	b=q/Hp/rOGZnFc3czex3jrrUNXdoCHxIqRt08H4LuGLjKs3EOWTgesmbhhSVtFRoT7pZEXkE
+	728TnFHqsG3KMRy3zMYsCzqz6ZEQk58znG+yGTmXrTJm3mb4WJP6upZ3oxaNkb+rSUVy2+
+	1Z3tHb4i1cWhI6cQfbJ+jaDgfUNMF5k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796186849;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796187445;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
-	b=dh+tnMf+jg4Wvu1/oXnedpFI7l41g82qQnPsDuWNHhdFLu+hFRHqS8BpOKPSprclIhJyAS
-	NsTkTixPVAVPmrzlBkzMUqYaUv59fre51ywwZAWmzhV1cuBHIrTTWCepppGTsGvjFItPMy
-	HuIHSfOiph75Lh+mxJrgb89BdDhD9+M=
+	bh=sLsJHuUOlFdg7HNMBXBMojdksZ7h8w2N8xG0PzyI5cs=;
+	b=VVoB8gVYmMs/Outfbd/tuUP9EsDyvQcrAP3JAHOcE5Hg1OuVGqjDBb+abwPS56XIJssxIP
+	FrsiMgUHaQ/oMJ48Dlk8npROQRDMZQOHntdCSWzU9v7+0Hb2PKGSjb77/9V5mtNXu+VdSW
+	E12mT1S3pxKQF5XSQJCcIM+ic3ScPjM=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pJuiZunr;
-	spf=pass (imf27.hostedemail.com: domain of 336IPawoKCMIrmvpiwkpmvowwotm.kwutqv25-uus3iks.wzo@flex--jenhaochen.bounces.google.com designates 209.85.215.199 as permitted sender) smtp.mailfrom=336IPawoKCMIrmvpiwkpmvowwotm.kwutqv25-uus3iks.wzo@flex--jenhaochen.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cc4ac5feaa4so7597381a12.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 20:47:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796186848; x=1796791648; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
-        b=pJuiZunrYqB05OutlL+VkT/dM35KyA7WWc6qndWX+eA8IX0osjEA3FyLrg0PDUp7wg
-         bmsAF6ON5XOpTSEBI83nFd86kz4FuY/RgLwQI5NX15q3yecpPzYZ3+bFGT5h/Sr7Kn9l
-         4TVs6J3BgCPpaW+DkBPMhnaHG5s9dCncqGnOtxcwnr69F2B+WzuvSO6Hpgxakj6S3CzG
-         TEWsnF6Ub/w7dNWoQFmYTOf29DKcqIZMffLX3/m2U8WUffamVZjAV2he8AjgqHHTzPt7
-         +y8VUcSbid6/FrM750pg2009OtRdC18YK9eOTxkOnxOq8pfdwlUaP0eYOA3hdx8kaxKW
-         gNDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796186848; x=1796791648;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
-        b=vak8V5/oRB6nESUH6kVU9uaFUPsrjRd+DPT9L9MUfnXtWHzWp3j0wTAYUqqh/zfRu7
-         WEmiUSTeZ8HJRIqVOOfaoCbzYyC8OuR9u017W47kbB8g+dS8l9DBbxNJ1bucjp8S3HVD
-         Qu3nWm3fGhY87I7O9uQ33t+6/aLb5fTd3miTctsex7CdU+0tZD3vnrZAiOgD+nOM5DZ9
-         Yuo0uwIfkZ3eySrKw/runDFlsYszU5V5Rw7GPIfbQ4lkv659IaFhc5pWMZN9diLLT1CG
-         wsgpagC52uV7TcsI7iHFPqDEaklIKipS0e1q/yJhRayxIVXTxC2I/QlWbbJRWcND+GYh
-         HHJA==
-X-Forwarded-Encrypted: i=1; AL+hErGhKgTve/HBpVZXFFvLbfRuDpzRCxhSP/f3ZsAP66D6iWcBkgzmGK7rZue2yyVxY8L6KiWVMkkCQw==@kvack.org
-X-Gm-Message-State: APuU4Z+E03kwxz0HjyX74Ro5ci07qUqMssSbDUgug5IVPzjxmvpYIlan
-	25XFF6D04mS7Jxexob70Vxk55s7IYSMRsw7AYNW9gkS8TwhgxtCfqFK1dfkX81kzWVgOJdq0hlI
-	Zdsu8VSBAy6Tfq2Ub2ll2ng==
-X-Received: from pgdd5.prod.google.com ([2002:a63:1d05:0:b0:cdb:50d8:3e07])
- (user=jenhaochen job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:3983:b0:3f8:9fb1:211d with SMTP id adf61e73a8af0-4014e6576d2mr40729389637.91.1796186847740;
- Tue, 01 Dec 2026 20:47:27 -0800 (PST)
-Date: Wed,  2 Dec 2026 04:47:25 +0000
-In-Reply-To: <aw5YY-eCSn94l3QW@google.com>
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261030121700.260975-1-jenhaochen@google.com>
- <auwR7gnuLsF0lpmG@google.com> <20261105103947.7521-1-jenhaochen@google.com>
- <auxjJapQ4j8518aH@google.com> <20261106011233.3270937-1-jenhaochen@google.com>
- <aw5YY-eCSn94l3QW@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202044725.2609216-1-jenhaochen@google.com>
-Subject: Re: [PATCH] mm/zsmalloc: inline obj_malloc() and obj_free()
-From: Jenhao Chen <jenhaochen@google.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, minchan@google.com, 
-	liumartin@google.com, benwei@google.com
-Content-Type: text/plain; charset="UTF-8"
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 14F1640006
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=K9FGt6Pc;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AADE44245B;
+	Wed,  2 Dec 2026 04:57:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA071F000C1;
+	Wed,  2 Dec 2026 04:57:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796187444;
+	bh=sLsJHuUOlFdg7HNMBXBMojdksZ7h8w2N8xG0PzyI5cs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=K9FGt6Pc9xHfS9ZTOPbLGKHGiKJ3CpkWrn7dUTd9iPYpXGPOoyVbqvhPLBVGlYADl
+	 IFOhgWSNigRfY3BDYrLOWZsv1eZFcFfNf1LdjaPsy7HhG4aPsw6CDJYfaZdiraVd+j
+	 DCxfe1SjOmGXID6Xn6IFUycEhERc/hFsMiG2SRjYgLk9scRF4Ditrp3CEz58xLZnYl
+	 aBibN51RqD2QBweOBLvaqLpOsPg4P38WXS8LMh6Qcz/WDZzl0ZEsEFaclktEmoYV0F
+	 UQQNLmfKrKI97VxIIlT6GBKbIlgFEX+kFb97qCsmcHGgbue7gpLBuueMQRiz0jNhD8
+	 BrzIxOYlJvlvQ==
+Message-ID: <sashiko-outbox-244879@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v18 14/14] drm/nouveau/svm: add support for migrate on
+ fault
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mpenttil@redhat.com, linux-mm@kvack.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, "David
+ Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>, "Leon
+ Romanovsky" <leonro@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Zi Yan" <ziy@nvidia.com>, "Matthew Brost" <matthew.brost@intel.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Lyude Paul" <lyude@redhat.com>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <shuah@kernel.org>, "Madhavan Srinivasan" <maddy@linux.ibm.com>
+In-Reply-To: <20261201045531.3622535-15-mpenttil@redhat.com>
+References: <20261201045531.3622535-1-mpenttil@redhat.com>
+ <20261201045531.3622535-15-mpenttil@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 04:57:23 +0000
+X-Rspamd-Queue-Id: BCFD42000B
+X-Stat-Signature: bwip5yq5dbz5mgs77w3kbd7ox3hyx548
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 38s56ytzf48q7773thpjwhh6x1ob6wjz
-X-HE-Tag: 1796186848-159667
-X-HE-Meta: U2FsdGVkX1+8s1RaVa0zC9+rly6+QPkbOxtbdT/lB5cNldUreggqoCOzSza3VsTKqYeUr7o117L65Y6C5ZOl/djjxjrW5rlfOPL7m7Nl9h3FdY7ogSG/1f2g+FU6UiBj1xN88wxmN3ILqigpGS03OiOQxBSWtIB+4o8PgjiGL5At/uJJMVD9/xgpLVqOi9zIx8Q0jx+DLqwe8JLEK4vkLCJ1qJs1GJF36WRFzk25wmo6fQkqGN907uRozHX8Ik9vtEqyOEKLaZRjqRf2uBNauCE/uqaz7bNGh+e3QtpS3EHnQbiAmQYaNCESok1F2BSUUJxYfjiP6r7oZijeTzs1yOBovHc22gSvFDEcG0FfMv7dXdqaZDMpTtku71nq5RGSecxwHxghoNrIjpupNi3m7JTHa306GtektgYuBAMpXZ9vcgkEnmuDJXQfFxVuwWGcWTAtw5c9atPc4SjyLXRJIcp6Et/e2eOYl91AMcbqwsNvHVsbABnyZjEYsqzaLJ1F2a5oh7B2I0b6698oF3SERzuIpMFd/NIV4i/I+a6vVkD8z16Uw0CoLQz6oLRtn+LuJw/Zr5Vzn3UxgvxsqKQmKQmrfgTtyK972roTWRq73uEC4cGekPmft0kwPHs5b/g9ySQC3QLKIKqqODDWWQqemxtbWohnLtbMhoNj4xEB7v6MyIBjX+sd4anA0XXE9Mf7GZlELLReLF7K+Z5b5MIMaGqcdwBKGn3ly9Hrh95yz7J/oGbdxV2DgiyWPC1Z7jlImHiCA5R8zxDuYAa9QZxU8MknzKGr/ldzlPP5DJGwpcvJeMKeKMl0gM4uczQ2aKw0UI/O/tGUQNwVxcxDKzuSI7eITcJ6jifJgWhojYpoxH0E9sduLpY5N9XjA/dZwvXhRiMwYUkVni05bw6SRNf4Mc2LWgQAzK52oZrudszShJH1aB4iZJiUDreFLVW6KOQAwQIz1jQSwr1qTalqgQr
- WS8UAihE
- vQcTtM5ji8sBL+FVyIfMP0tEZ0BdiACoj+SDUCUm/Ni+qe+EkVk9dt1rETS9XpIp80QYTYWsD1dsYGLMcrskBA4U86YfsQL7bvpiQTQt0quLfOt3uB4/jokndEVr2OJhdwliP9H3BeOQYpsW/diTY1AcvyxxrC7j04q7UgZgmuVyXIaAoYaHX8rSWqZwtMJ8hC3L0cv0nFZKSdEKScGOgPXTP0xEiWzRAE89PRkeqQG161YGrjBZA+NW1296fCeUZVwkkjn81An4Nfd3hxZOIE4ilrJ/ptKq9LjVApSijlh51MByRGjMievDnaQSPvTHUfqmhLP+gOVN/LGN3wWk7/J/hVeMC9mw33c5XrqPzMPfg9BoXejL1ZyqOjDavaHB8ekubYRzHafJWvLRq3TfPlgWi3yAbViU1XX0cSEkq4vNNUJ33TiodRvUVnalWZsA2that8g56aV32UGqhCNDVzOMRoogMT4soEfYX+LFRXMRGa/zA3CRuXStam69QaStr5wFNNvU0uXjOAPgQaYusbFRKHbSzKB0rSJzdSXohPM1YfYpK7v4zKBscXWc+Ns8tna2Pvj4EPteoLmkkY/UL0sm86MQaRDGx5lZP3YhMZWotRBRLCNIiKPWQqX49KHih8TL3YUyapLw186PUWKxfruRLTwncf5KOEhFsaVYFhIJZzB1yoMVmP4h9IzU4XZP8af07XQp/XClFfmgBdWOjlTExeDjZldIO8u4ftbeYHohThMYWzkLc4KCEgeHThMXi2rvFmptW5p3SgPyH4+UqFmHbIuVBdgfzGFiqr5zS9CSWPgovUy2k2y9eXwGDjuHDWBxNuVVpXW3dHmaEhZ7aFmleo2aVuY9cilkI02V58iQ2yCo=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796187445-296257
+X-HE-Meta: U2FsdGVkX18EqL8Z+ya6iCBm9wp3cTBcAwa/FFq2ddyQ0Fg2XyZ+Dlc1ZmJ71KBp3EgMwukYYRFHHoIsKZvJ1K6hx7ivjGQRHIACnf8v4X/5UUZbkqx7hqPjpMqSd5heVjY+QPmbbi4UnDQLgTuITiiAsYow/FSL15ckKTQFi5fcH8UjGHyxCOoL0go9Gm0UEjHWkIBtm2EqOH0B6JmkgobCzGE5gL5t5/EhLIIQxJFBhVaqCXxAeOxSnzFHK/0sphudJ4iKDLJEqiw4A4uoj7et6YEv4++NBXmIXWeQvbmq4p/dVfFgMi2sd9bfF1pvr42zFmUjN7YMo3AvdHMa7lXQm+8habTOuSg3WmFyBwQrvwOnjuyUVMV/WRZanB2B/srxgbRdEGxDXEV05HwW+bs3MgzR5Fd0EHlNRgFx9szFakY/LQROSq9taD9/IeyJkItTsQIHTLOIpGdwUhs47RjfLBA8V69oaH8GCs9m6EMc2J48QjP+oJjRbCIQnlzFrrORecggOx+cfwAq4Ocvz6CuHdRupXVtsVzY8JlrFBnddpdxPCXpA8jiKrN/kty8uuv1arWqjQISmkfps/QZfAA4MiQEeTHTK16ARjOUvtH9AJIUYthmFxY1Ithzb52uMCs1Ty1LrfqWEckP7Fee3TYxnVpzceC8mzrimLWnzDRMpU83a7UxaGK++0/JBLq0tS+5seSClF7JDlt0y/Z73tWDzALhEwXAxqDBU29nlX2IckoMGkvhczn7imSfuHRME6myX2sIl8cp3hy65y88eT5mYJKDLr6V4sbzCV9iOduF0aWYtZgZDo20NyZCnMcAh2S31j9F6Pi2LkeTfdBauzPGbihA08tsLU0CeWIAgZjgpbwzSv+pT7QEmiEFvbAGhvRjFxTTEXCivvwB+lF/q4208jVB/IzVYbplWlPnG44yseC9MJKVt6tp6a2CrK9Lkn5SxZJsFXxt7toBJ+h
+ gBWtMMHO
+ 7/mRLyObFriA4fOR1dTgxPOp2B2TtPs+iLhOhOPr3k0TreJQ2Lli1VR1L7/BuY+W8ibt8FHU7Dg01bZZhuMHe0VsLnNEp2132fR+tQ13PFEU7jdWSyQV2n65cLMgtNfFjZ6GvmHmeCuYPw7DYX9d5igWiOFDdztywqh4SoSSHvefgdHggmlXUVWHfGO3yH3nX3lOMqYK+3QKRpp0xuMvmhC+77GdwZfLmWfUrFFo5M0ZmCkTCQ1NqBvOBnfn5jzqx1mheD2TLQLrVyNdggQMxPrUjsXF50lHAKtNGG6bRUkjAMI4p79n3CT5H2vhfiHWk1LPMgAUvfXKKi2/hVQlBOMbYJOhzf2O6XhyNF5kpgtd9L0dZHz66Z/4GRQ/EaxxFEzQGI4GpdTBQ+41whc1RnYw84uEM2g6pTjrQhbGz4/2fdLYYNBoCSKsmlwGSA0eXjxU5oWazmMuxm5XmTIKJUEUthqnAfXCNoANMNWosOJX33wxjszIwwpSdzxFmXyFk8J0kN7QDq4mJorWhIP8noMfQ2uzoLbfq66c8rp+GkS2shDE5t/RzCbmcwv1yXpxhe8WW7RGle4nkRdVcfWgS8sfhAHkk+GkPWQDF70gGZxqg5UO14lo/whlZLZ+BBKjXXxa9oQMgFNwSLhxjjD54xgpLtnIj/DJPMNpnprzXTcDM9XBHGMIon8CLxo7XclJHgw4UdJeHy0IDj4q5AgT5g/lMO7W8C1mrEaLmfNu5hu4E4EQkguxbjEEaz/OI4fLBFVfIVxJe/ikWEf7Xchj/b4/bLNwoB8PvKCnLQvNRrrrsk9iopHvVHY+4ewRiACFQ+Zc5
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,16 +100,192 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On (26/12/01 14:18), Sergey Senozhatsky wrote:
-> So I think we stabilized all the zsmalloc patches, should be in
-> linux-next by now.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/nouveau/dmem: unserialized shared channel access with TTM
+  moves
+- [High] drm/nouveau/dmem: unpinned DMA-mapped source in
+  nouveau_dmem_migrate_abort()
+- [Medium] drm/nouveau/dmem: self-invalidation on PTE-mapped large folio
+  split
+- [Low] drm/nouveau/svm: missing kernel-parameters.txt entry for
+  svm_migrate_on_fault
+--
 
-Thanks for the ping! I rebased onto next-20261201 and posted v2 as a
-2-patch series here:
+commit 07015472583ba355493e1f5be29cf446dab4bad1
+Author: Mika Penttil=C3=A4 <mpenttil@redhat.com>
 
-  https://lore.kernel.org/r/20261202043911.2556266-1-jenhaochen@google.com/
+drm/nouveau/svm: add support for migrate on fault
 
-Best,
-Jenhao
+This commit adds migrate-on-fault support for Nouveau SVM using
+HMM_PFN_REQ_MIGRATE and nouveau_dmem_migrate_fault(), gated by the
+svm_migrate_on_fault module parameter.
+
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nou=
+veau/nouveau_dmem.c
+> index 36c44d3a3c8fe..ecb8397951c1d 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+> @@ -79,7 +80,7 @@ struct nouveau_dmem_migrate {
+>  	struct nouveau_channel *chan;
+>  	/*
+>  	 * Serializes the dmem users of chan (CPU faults in migrate_to_ram(),
+> -	 * bulk migration, eviction): the copy and clear
+> +	 * migrate on fault, bulk migration, eviction): the copy and clear
+>  	 * commands they write to its push buffer and the fences they emit.
+>  	 * Held only around those writes, never across memory allocation
+>  	 * (fences are allocated before taking it).
+
+[Severity: High]
+Can nouveau_dmem_migrate_fault() race with TTM buffer moves on the shared
+copy channel?
+
+nouveau_dmem_migrate_init() sets drm->dmem->migrate.chan to drm->ttm.chan.
+While nouveau_dmem_migrate_fault() serializes its pushbuffer writes and
+nouveau_dmem_fence_new() emissions with drm->dmem->migrate.lock,
+nouveau_bo_move_m2mf() accesses drm->ttm.chan under cli->mutex without
+taking migrate.lock:
+
+kworker (nouveau_svm_fault)       TTM move (nouveau_bo_move_m2mf)
+nouveau_dmem_migrate_fault()      mutex_lock(&cli->mutex)
+  nouveau_dmem_copy()             drm->ttm.move(chan, ...)
+    mutex_lock(&migrate.lock)       nve0_bo_move_copy()
+    nvc0b5_migrate_copy()             PUSH_MTHD(push, NVA0B5, ...)
+      PUSH_MTHD(push, NVA0B5, ...)  nouveau_fence_new(&fence, chan)
+    mutex_unlock(&migrate.lock)       nouveau_fence_emit()
+  nouveau_dmem_fence_new()              ++fctx->sequence
+    mutex_lock(&migrate.lock)
+    nouveau_fence_emit()
+      ++fctx->sequence  <-- concurrent pushbuffer and sequence corruption
+
+Concurrent GPU fault migrations and TTM moves can corrupt push->cur,
+interleave stateful NVA0B5 copy engine methods on the same subchannel, and
+race on the unlocked ++fctx->sequence increment in nouveau_fence_emit().
+
+[ ... ]
+
+> @@ -984,6 +1001,262 @@ static void nouveau_dmem_migrate_chunk(struct nouv=
+eau_drm *drm,
+>  	migrate_vma_finalize(args);
+>  }
+> =20
+> +/*
+> + * Encode an hmm_range_fault() pfn for @start into the nouveau PFNMAP fo=
+rmat,
+> + * shared by nouveau_hmm_convert_pfn() and the in-place map in
+> + * nouveau_dmem_migrate_fault().
+> + */
+
+[ ... ]
+
+> +		/*Without a fence (fret set) the copy can't be confirmed. */
+> +		if (migrated && !fret)
+> +			fret =3D nouveau_dmem_fence_poll(&fence);
+> +
+> +		/* Commit the migration only once the copy is confirmed. */
+> +		if (fret)
+> +			nouveau_dmem_migrate_abort(drm, &migrate);
+> +		migrate_vma_pages(&migrate);
+
+[ ... ]
+
+> +		/* After an aborted copy the engine may still use the mappings */
+> +		while (!fret && nr_dma--) {
+> +			dma_unmap_page(drm->dev->dev, dma_info[nr_dma].dma_addr,
+> +				       dma_info[nr_dma].size, DMA_BIDIRECTIONAL);
+> +		}
+> +		migrate_vma_finalize(&migrate);
+
+[Severity: High]
+When fret is non-zero, does aborting the migration leave the DMA-mapped
+source system RAM folio unpinned while the copy engine may still be
+reading from it?
+
+Unlike nouveau_dmem_migrate_to_ram() (where args.dst[0] is the DMA-mapped
+system RAM page), nouveau_dmem_migrate_copy_one() DMA-maps the source
+system RAM page spage (migrate.src[i]) into dma_info->dma_addr.  On abort,
+nouveau_dmem_migrate_abort() unlocks and zeroes migrate.dst[i] without
+pinning migrate.src[i], the loop above skips dma_unmap_page(), and
+migrate_vma_finalize() drops the migration reference on migrate.src[i] and
+restores its PTE.  If the process then unmaps the page or exits (or
+reclaim evicts it), the system RAM page can be freed back to the page
+allocator while its DMA mapping is still active.
+
+In addition, leaking the unmapped VRAM destination folio in migrate.dst[i]
+leaves chunk->callocated and pgmap->ref elevated without any PTE pointing
+to it, so nouveau_dmem_evict_chunk() cannot migrate it out during
+nouveau_dmem_fini(), triggering WARN_ON(chunk->callocated) and hanging in
+memunmap_pages().
+
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_svm.c b/drivers/gpu/drm/nouv=
+eau/nouveau_svm.c
+> index c519c28164fa0..a673952070324 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_svm.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_svm.c
+> @@ -78,6 +79,17 @@ struct nouveau_svm {
+>  #define SVM_DBG(s,f,a...) NV_DEBUG((s)->drm, "svm: "f"\n", ##a)
+>  #define SVM_ERR(s,f,a...) NV_WARN((s)->drm, "svm: "f"\n", ##a)
+> =20
+> +/*
+> + * When set, migrate the faulting range to VRAM on GPU fault (default of=
+f).
+> + * Like the other nouveau parameters, it is documented by MODULE_PARM_DE=
+SC
+> + * only, and it matters only with the experimental SVM support.
+> + */
+> +static bool nouveau_svm_migrate_on_fault;
+> +module_param_named(svm_migrate_on_fault, nouveau_svm_migrate_on_fault, b=
+ool,
+> +		   0644);
+> +MODULE_PARM_DESC(svm_migrate_on_fault,
+> +		 "migrate system memory to VRAM on GPU fault (default off)");
+
+[Severity: Low]
+This adds the nouveau.svm_migrate_on_fault module parameter without an
+entry in Documentation/admin-guide/kernel-parameters.txt (or
+Documentation/gpu/nouveau.rst); noting this for maintainer awareness since
+it is gated by the experimental CONFIG_DRM_NOUVEAU_SVM option.
+
+[ ... ]
+
+> @@ -527,6 +547,17 @@ static bool nouveau_svm_range_invalidate(struct mmu_=
+interval_notifier *mni,
+>  	    range->owner =3D=3D sn->svmm->vmm->cli->drm->dev)
+>  		return true;
+> =20
+> +	/*
+> +	 * Ignore the invalidation of this fault's own migrate-on-fault walk,
+> +	 * which runs in the walking task; otherwise its MMU_NOTIFY_MIGRATE
+> +	 * bumps the seq and read_retry() spins to timeout. Other migrations
+> +	 * on the device (CPU faults, bind) must still invalidate.
+> +	 */
+> +	if (range->event =3D=3D MMU_NOTIFY_MIGRATE &&
+> +	    range->owner =3D=3D sn->svmm->vmm->cli->drm->dev &&
+> +	    READ_ONCE(sn->migrating) =3D=3D current)
+> +		return true;
+
+[Severity: Medium]
+Does a migrate-on-fault walk that splits a PTE-mapped large folio
+self-invalidate its own mmu_interval_notifier?
+
+When a GPU fault lands on a PTE-mapped large anonymous folio (such as an
+mTHP or an already PMD-split THP), hmm_range_fault() splits the folio via
+hmm_vma_handle_migrate_prepare() -> hmm_migrate_split_folio() ->
+split_folio(), which emits an MMU_NOTIFY_CLEAR invalidation.  Because
+nouveau_svm_range_invalidate() only ignores MMU_NOTIFY_MIGRATE for
+sn->migrating =3D=3D current, MMU_NOTIFY_CLEAR updates mni->invalidate_seq.
+Unlike the PMD split path (which returns -EBUSY so
+hmm_range_fault_locked() checks mmu_interval_check_retry() before
+collecting), hmm_vma_handle_migrate_prepare() returns HMM_MIGRATE_REWALK
+and hmm_vma_walk_pmd() re-walks internally and returns 0 with a stale
+range.notifier_seq.  nouveau_dmem_migrate_fault() then completes the VRAM
+copy, fault replay, fence wait, and migrate_vma_pages(), only for
+mmu_interval_read_retry() to fail with -EBUSY, forcing
+nouveau_svmm_invalidate() and an unnecessary retry loop iteration.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201045531.3622=
+535-1-mpenttil@redhat.com?part=3D14
 
