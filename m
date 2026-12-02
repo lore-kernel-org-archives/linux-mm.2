@@ -1,147 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB280606A333
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:42:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9278C606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XRglOh4G;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oH3541uR;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Grl2GnLg;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EwTcblS0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPW3QjIx
 Received: by kanga.kvack.org (Postfix)
-	id D7F186B0653; Wed,  2 Dec 2026 09:42:20 -0500 (EST)
+	id AA0786B05F5; Wed,  2 Dec 2026 09:45:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D563D6B0655; Wed,  2 Dec 2026 09:42:20 -0500 (EST)
+	id A77CA6B05F6; Wed,  2 Dec 2026 09:45:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C6DA76B0656; Wed,  2 Dec 2026 09:42:20 -0500 (EST)
+	id 9B50C6B05F8; Wed,  2 Dec 2026 09:45:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A57376B0653
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:42:20 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4A13BA014F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:42:20 +0000 (UTC)
-X-FDA: 85499308440.25.6DA0649
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 1725B1A000C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:42:17 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=XRglOh4G;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=oH3541uR;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=Grl2GnLg;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=EwTcblS0;
-	dmarc=none;
-	spf=pass (imf19.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 702236B05F5
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:45:42 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 06A94A7D73
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:45:42 +0000 (UTC)
+X-FDA: 85499316924.15.DA7D314
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 5FAC21C000A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:45:40 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OPW3QjIx;
+	spf=pass (imf20.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796222538;
-	b=5MXkPZGmg0V0O2x8tuZBOZu6BPxPV1kk+Hxht+gbUq4mFAZi2C8hhLidkN4o5gVZhFzvLv
-	P1otXM5hZrmC8XwqQ8tnNJ/86i5CovYu5m+hPGf22GR3mep1JMSyf5aj1fSJK3HdIQ92U/
-	4tiV11qFTW2Q1zMaxPD3mBCf8uoAliA=
+	t=1796222740;
+	b=qXig/6EL4BMI6v7lr7MStCSnV+auoAytEwCl+VVcn3c3DavbfjJldGpJnVo27C1jo4Bjr3
+	OabzSQKZu/SQh2W1ECTuPdYeWeZ7L2qIurvORiAsKTI+G3W4sW361O3C/rd/Kpn8jPMBn+
+	9uwg2KbafDsoMciwWFfV6cXhXYceW6M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796222538;
+	s=arc-20220608; t=1796222740;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=ZRkwpGxZYJOPlRrUnxsr7ws0mJ4tPc2rEbBLlw8kN2ndAgoTsdBvPt7Obcbgj0u70TwSOU
-	pK796emxnHe3Px681fQ+Jh+fn1qJE/Ck0dXxlMdRXwv2tPVgqo6zJ+tzCyavG0F8JZoVaj
-	DlexBfhDxuGk5jcublzkZ2rYqEFI/iI=
+	bh=f5oinfxm7IHXMkGzuPmHAcoQ3eKhTvIvUxXwHx9KPyE=;
+	b=SN1IqFSmGqOaBux6/oFEkKI+l4R0H15Za8IrHDIij9BdVhWzmZvqOxyfV+x9MZwj4zU1OH
+	euKNfL9PLJlJl7S8/y9bEHw/UbKNFerC2x5Rw7XwQBuN2GOq7hqV4D6eRQNMINFvmes8kI
+	BhGuBZHouUaZ06NcxjAxDoJRtOSyQsg=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=XRglOh4G;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=oH3541uR;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=Grl2GnLg;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=EwTcblS0;
-	dmarc=none;
-	spf=pass (imf19.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CB9B21FB55;
-	Wed,  2 Dec 2026 14:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796222536; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=XRglOh4G7DJke+rf9ShTLeqxbNGN9AC+obJDSlGwN9yotRjIqaNl8Sb2CLUy4eNOYaqbsI
-	pBTyEbFRcgBWdcijgtUAlTDttXREoSWeov0gajrG7sC3hZqRqrOYUY/nRC73YWHgV+Ca9e
-	dzPcqUQq/JCvCGPIt4KT72JAvKpepj8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796222536;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=oH3541uRlUQZ7+wQooF/mXg4snNoVvK+l+P1whU5/1hMdDcgFWMFTNCWhDmnim/ahxeloo
-	XbJouDK7DJrPg1CA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796222534; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=Grl2GnLgtaaYGUAgLq2F8XNXVgItcYFpW12WfKN4Y761t+osI4VWFOXqcCQp9DLpG1soWK
-	F3LAhpB0CBmaaE07WYhiCe+XqH8S0aeJF6ySIYKbZPMRuDPRmuebzKJqq/zoU2erq29Rk0
-	Mt6+IdQ26wVkhM/W3xFodGPifJ1mukQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796222534;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=EwTcblS0lxsrvQ7oqvDTSDMFE2jfNFSX9IA5Db6QkBo2wKXQ4UMD7x4yzAWsMnfjE2MJjU
-	uB+Vm+/2hE1NZRDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9A63213505;
-	Wed,  2 Dec 2026 14:42:14 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id C5FiHUYuEGuhbgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:42:14 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 34D018D3CD; Wed, 02 Dec 2026 15:42:14 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:42:14 +0100
-From: Jan Kara <jack@suse.cz>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org, 
-	jack@suse.cz, david@kernel.org, axboe@kernel.dk, 
-	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, 
-	tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, 
-	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
-	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, 
-	joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, 
-	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, 
-	shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the
- folio lock
-Message-ID: <wv4ov6hkk2kqb6ebn44dqnocy4bil2rkcz44xd6k2saoxxogxc@ygzb4qhokjf4>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-3-usama.arif@linux.dev>
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OPW3QjIx;
+	spf=pass (imf20.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C2EC462348;
+	Wed,  2 Dec 2026 14:45:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F081F008A0;
+	Wed,  2 Dec 2026 14:45:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796222739;
+	bh=f5oinfxm7IHXMkGzuPmHAcoQ3eKhTvIvUxXwHx9KPyE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OPW3QjIxu5eZF0rnDT/Z3y34Gc10SbE3amPZipUBOGOTywolzl+O/wYUp8suvAbUf
+	 6mCs7iXf8BhgljIThphX3u7wr5SfKlFvo3K4HrQuNlItNBG3BnX4x/dQGXbAfXpdDe
+	 uwL2mVV45tsnDGJOJHKioDocXl4i1mvZKxvb2MAY5XuRWk9vUGqbXKyryH57j48M3X
+	 a8Vs54r25M6iuJ+zyzwNdlyRFgNrtAe6dHyEaab7jd4+0tsVaH6qE945VVjs6U9c4Z
+	 Q7YbHubSRUNAyg/qezC26jRUUdWU5mwBEMqB45bu31lhhSgaJqCVfC2G8O4GSvod4r
+	 LFcv17MpKCPKw==
+Date: Wed, 2 Dec 2026 16:45:24 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Suseendran Bhaskaran <suseendranb@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Dan Williams <djbw@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Changyuan Lyu <changyuanl@google.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	David Rientjes <rientjes@google.com>,
+	Frank van der Linden <fvdl@google.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	nvdimm@lists.linux.dev, x86@kernel.org
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+Message-ID: <axAvBGwomUIAwRLo@kernel.org>
+References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202142513.2951661-3-usama.arif@linux.dev>
-X-Rspamd-Action: no action
-X-Spam-Score: -11.51
-X-Spam-Level: 
+In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 5FAC21C000A
+X-Stat-Signature: qmab7186faj8q93kaykmxpsgw8iiima1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1725B1A000C
-X-Stat-Signature: wpoectmfwzwctb1xnhumnfgp6mwfi5z5
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796222537-282884
-X-HE-Meta: U2FsdGVkX19HlZZ/14i7bYA56Ou+nF7IXg13inso2qL73IaDL7So6Qi9bQO0UHQT2o5AzPgx8swPmVhSIBVUaQ3X53vrdcfEO85x0f2HigwzuIdjB/AMU9j1UqxJYj3RKC7OaLKXPi+5P90cEFF9rNSQMtYAe+6ChnbDl4qT9uzzUJcZA84dJBqSVv0LaH9GKc2SiuNEVry4YGyMXKQw5mjVZiFGt6LGrSWOhlXW2HSvr7uUROgFPDfU4CDA8bqnLA8BUcxi/Pq9Gj6x5k0lY3PgUOEntWc5LIwjXUJhkP33ljV7C3Mr2POv+25aUVD5tbW3oV6ZjCeC/nTkhd2h84xV+kyZ21dGBZJSLgzEereC6k1JOKJcLJW5YW4NHlg8mf62/YRUx7s+gVmivIqN7nfE1fH/iJdV8CtfA436xj6FxW4lSnmyoiijtTX/t2bvV5/I2gLbNyDOyFfUyiRaDQ3Fu2FyeFpsWgfxoBBDr9bl0v+Fv1xjo6al0+YXwJsMk0csnJ9soQdvaNUTt84YfVz1J+phDN5ihzKU88zvUDx2DeYUxKzccA0UcNJRSRPNhlxct5/UVSigO9kfIkkNYBDIzIEPrekBvaPQSJorrajVSBW3YTEXkG31jbPMIkuPQcNRv7pXlqUGQCpZkQeaXWVC7earbSwA9ibfWVBgUaX7F63YK6BE6d29abU3fSup7Y/OGbhQahqQJQAMF8SyhX979BH4O2luHDupHYL9iPhuIM42A90PFwBdVZDnAAbhcgTAplHx2elGXxWpoIxptLvMhBAKo3VdIZL1xVu+Gl8AlWwtGmPUDQziPuQ2qO+Y8CrqNowQHKJmALVJscJdG1xPnf1eF8yvKLFmEWQuvLpdRetJW89uA7H4fq0HQcwYGo69NaxNw4qclZnu/r3mmvOMFIHgAaHk4mnv1r2WVfFkB91V3HFedukUKKowOc/s6+9UJD6cSUS8ZtoS8Fe
- YcS0bPwq
- zw8YvBRFeDPtp0KZmcEcODjm128PsgoS6Ao+wG7p1O0O+CKPNWNHVp0FlSuMsExVvhJ9XNqJGPC+fBqmWJARzwFOKJJpIxpK71iU/i12PkSPipxBfgxB72Ihend458zMeyUXdi2cy1zLkmpOxabe5fUYz8CXKRQk83m4dskWnROsbYk9nHtUHhqgqyYhAmyFQZDlmJIpZpWcaKv5RK8sSHQZGHQ518yDZVVscIpDlD+XVcg4RwCP89ZngdQctREs5WdsqIAiRU9b1Enbo9hKT0i9JTTDIrwtXB2HneiM/LXGpkDivsOhJLRTKfcY75zMSvueuIZ7hPK0BBprjd1dkV/hfZJl0FQYFOfaUp/d5IM3ZfPggEqB5kquAquYmPsBwiZnDoSgLAzTtCo0ARquRrENOAHmrlfKFbo1RuDLeF60lpR8MVz8mhEZnWfVOznUGu8ZBpng6zkakAJb2FZl1YGBPQRI0j8F9lxev0pRQeZ8exkn/6T2qWiAXkKDAdkTb/jq3GQDlbJS2gLwt2h8FrpOz0a1Tvb/X4AOxV3702NuIclPCdGnyN4+eEfJIuFFeE57j8Jt9gzFpWK4ZxSt717CEx8OH1K9G9g6Shlem1EyOJTeqdXb2BGDTwzuvka5bRp/jWVz8SpP5zGSbUsVYHr7AKJA/vvKMp6RL
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1796222740-443817
+X-HE-Meta: U2FsdGVkX1/1K9g94Mncx9sYf7BfHGgXUobT1hkReuLGvUnkMBC123cuL3VkiZge5Ee8xPo2ezemiV1pZlcFQ4EMnDyukhA3TXI+Y6QaiiCIebAdDcAYyZpALlNcM71kQX/QpYbyR1TkXSQqsQ8imR3yagV/fVpOZW4LlYZWj0ufruTpn1zNwLpp6JmTllDLYQD2atc9JmPq/VirCgYdqyEEad0X4Q1iCzrnOQ9YkfjonpS5tN+Wq/QFB3UJLRulHoQ8qvQ65JyOhq4E4aDDCQk91Ve2rfS1RhOxUmhUQeVCaFGGyziNJmBPchUdUYt2H0FwH8DGFv4NptxERzxhpQ/5eRAy4rqFIE51JqAzE+c6rhM6vQ+5geV7qnJspD+XfkbezpW+TJKYgk6D5Earlx6U3VnfKHIIOy1hDchGv9hoMBtvcwhkfP2S69TlG9soiJi/wrmeSB0Tl/r3caD2biDZoFttWbn7Tfm6n0VVpzC0caLp05DDJrriUe1/bURLsBY49J2iGjVeyDfsPbciBZDg41Xl/pVO5jTeBW8kg2yVCdccZaGlwkdCwUWMHpJETNSaAPbrljNmsU87+DMwqGM0vDr6R2TupDJvZfhxRcQf2PD0v6RBuE6Mc3pbCMpvh5nE8Zm3H7xo953NL+ukwqiD0UK77nwE1ybybxjSyjJEPGTXfDzrOtqyQhivH1BjW44EVs/L82jTWiRE0Ru4hksEyGPnMBp0oaSa2EXfBaEK9vwytyYdor0kkS58Jf/gw+Fr694Fu7e+MlKwIRO+Ynos6CatINuKjgTGshlPSWSOcEMNAZYyOj8fQpIcSC9geRKObXidC5yisCkKOw0ywVaQWX3LtBrYn0jl5k3DqnEbqJ+YHpeiWxnZ5qcRQHvSsnCiR4Q7DDnm2MVNq3XFyl6isgHSMHDy59kJHTi+bO/ZFy805Gm4rRC4eBQIYXSQpN417immu36gCFA6851
+ h+1I7qg9
+ q5Ogw+apouRTQYvxxKV/9E2RHZJ8Vcwz3r2slcgHefghOsdaG/xZA5sWvdMkQuuLQSmcdem+i9naDc8uUDdF6IdEbtdVVJ4aQnj2rgzqlkCGxjiKz1C2JCyRhiukVpaLQkAHLRjaZw19OakD3RtckeQSbuTzefYqlUaI6hzUX3gurziV6XXfoM2gcsjuPZsbWk3/oxrgTgRQ2myxa/x2GUfBpUof2Ixa/p4W6rckZLxwJBgeC1FMb6pvuzO+erYXWFYUc7mw8y37qJybDDreRpJnXAs31uY+/OmSEmDlEbiyhTqk1npfUl1sFNO6jJ1Cw1EVACgucHWtRDKFBMwlCe+bXslMDproRKCVrwA+JzAmcOhVssYPCCP3nGoa21m0hA1QYrBQwtNj1uu98UUu+myF19gCu2razOuCTqI+LruwxWW5y+ifYVclw3kwKlv0cqy9Sj7PpGWfSter9nvUrgT6iuFghEiuzel+b
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,80 +120,215 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed 02-12-26 06:24:37, Usama Arif wrote:
-> Lookups without FGP_LOCK clear PG_dropbehind and then test PG_dirty to
-> adjust WB_DONTCACHE_DIRTY without holding the folio lock, so they race
-> with dirtying and cleaning and the counter drifts. Do it under the folio
-> lock and inside the wb transaction, and leave the flag set if the lock
-> is contended.
+Hi Suseendran,
+
+On Wed, Dec 02, 2026 at 12:19:35AM +0000, Suseendran Bhaskaran wrote:
+> Many server workloads need a portable, NUMA-aware way to carve out large
+> aligned regions of DRAM at boot -- keeping only a modest pool of System
+> RAM per NUMA node for the host kernel while handing the rest off to
+> external memory consumers outside the buddy allocator and boot vmemmap.
+> Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
+> across KHO live updates, /dev/pmemX block devices backing fsdax
+> filesystems, and other driver-managed memory pools.
 > 
-> With a 50us delay widening the race, the counter was left at 25 to 522
-> pages after sync in three five-minute runs; with this it was 0.
+> Today there is no portable way to establish that split at boot across
+> x86_64 and arm64:
 > 
-> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-
-Looks good. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-Although I have a nagging feeling I've seen a fix for this somewhere
-already.
-
-								Honza
-
-> ---
->  mm/filemap.c | 25 +++++++++++++++++++------
->  1 file changed, 19 insertions(+), 6 deletions(-)
+>  - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
+>    absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
+>    dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
+>  - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
+>    For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
+>    node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
+>  - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
+>    ~16 MiB/GiB of boot struct page arrays upfront and preventing
+>    ZONE_DEVICE or driver-managed attachment.
+>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+>    after early allocations (and boot RAM cannot be offlined on arm64).
 > 
-> diff --git a/mm/filemap.c b/mm/filemap.c
-> index 64eefcdb24b393..a49cca600f8c3e 100644
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
->  
->  	if (!folio)
->  		return ERR_PTR(-ENOENT);
-> -	/* not an uncached lookup, clear uncached if set */
-> -	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio)) {
-> -		if (folio_test_dirty(folio) &&
-> -		    mapping_can_writeback(mapping)) {
-> +	/*
-> +	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
-> +	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
-> +	 * sync.
-> +	 */
-> +	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
-> +		bool locked = fgp_flags & FGP_LOCK;
-> +
-> +		if (!locked && !folio_trylock(folio))
-> +			return folio;
-> +		if (mapping_can_writeback(mapping)) {
->  			struct inode *inode = mapping->host;
->  			struct bdi_writeback *wb;
->  			struct wb_lock_cookie cookie = {};
-> -			long nr = folio_nr_pages(folio);
->  
->  			wb = unlocked_inode_to_wb_begin(inode, &cookie);
-> -			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
-> +			if (folio_test_clear_dropbehind(folio) &&
-> +			    folio_test_dirty(folio))
-> +				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
-> +					    -folio_nr_pages(folio));
->  			unlocked_inode_to_wb_end(inode, &cookie);
-> +		} else {
-> +			folio_clear_dropbehind(folio);
->  		}
-> +		if (!locked)
-> +			folio_unlock(folio);
->  	}
->  	return folio;
->  }
-> -- 
-> 2.53.1-Meta
+> Design
+> ------
+> This series adds CONFIG_EXTMEM and a single boot parameter:
+>   extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
 > 
+>   <nid>|all    target node, every node with RAM, or any node if omitted
+>   <size|max>   bytes to carve (multiple of <align>), or "max" for all
+>                available aligned RAM above 4 GiB and keep=<size>
+>   <align>      power-of-two alignment >= section size (default: 128M on
+>                4K/16K pages, 512M on 64K pages)
+>   keep=<size>  minimum System RAM to leave uncarved on the target node(s)
+
+I agree that we need a generic way to define memory carve-outs, but I doubt
+that a command line parameter is the way to go.
+ 
+> The idea of extmem= is a software-defined, NUMA-aware counterpart to EFI
+> Soft Reserved memory that feeds existing DAX and libnvdimm drivers rather
+> than introducing a workload-specific allocator:
+> 
+>  1. Early boot switches pre-NUMA allocations bottom-up (and prefers
+>     cold-boot x86_64 physical KASLR slots below 4 GiB), then carves
+>     aligned ranges per NUMA node right after SRAT/DT parsing -- before
+>     NODE_DATA, vmemmap, or KASAN shadow allocation -- leaving at least
+>     keep=<size> of System RAM on each node.
+>  2. Before SMP bringup, carved ranges are unmapped from the direct/linear
+>     map so runtime ZONE_DEVICE mapping and hotplug work unchanged.
+
+That sounds backwards to me. These ranges should not be mapped from the
+start.
+
+>  3. Each carved range is split out of System RAM in /proc/iomem and
+>     published as a neutral "extmem" platform device:
+>     - dax_hmem binds it by default as device_dax (honoring 1 GiB PUD or
+>       2 MiB PMD alignment without zeroing memory; dax_hmem.region_idle=1
+>       leaves the DAX region unallocated for daxctl reconfiguration).
+>     - Alternatively, unbinding hmem and binding ramdax via driver_override
+>       exposes /dev/pmemX block devices for fsdax filesystems.
+>  4. Across KHO kexec, extmem preserves its region table in a small KHO
+>     subtree and revives the exact same physical ranges before
+>     kho_memory_init_early() marks unpreserved RAM allocatable.
+> 
+> Series layout (11 patches)
+> --------------------------
+>  - Patches 1-2: Fix 4 GiB clamping and memblock flag handling in
+>    multi-range CMA search, then factor that range picker into memblock
+>    so CMA and extmem share one implementation (plus memblock tests).
+>  - Patches 3-4: Pre-SMP direct/linear-map unmap helpers on x86_64 and
+>    arm64.
+>  - Patch 5: Core extmem= parser, per-node carving, /proc/iomem split,
+>    and "extmem" platform device registration.
+>  - Patch 6: dax_hmem binding for "extmem" devices with per-region
+>    alignment.
+>  - Patches 7-9: Fix ramdax devres teardown and probe validation, then
+>    support binding "extmem" devices via driver_override.
+>  - Patch 10: Keep cold-boot x86_64 physical KASLR below 4 GiB when
+>    extmem= is set.
+>  - Patch 11: KHO kexec preservation and revival for carved regions.
+> 
+> Note on staging: patches 1, 7, and 8 are self-contained prerequisite
+> bugfixes included here so the RFC applies and runs cleanly as one series;
+> happy to send them separately for review if that is preferred.
+> 
+> Validation
+> ----------
+> Tested on akpm/mm-new (872ceec1e3ca) + this series with zero kernel
+> warnings on bare-metal x86_64 (2-socket, 240-CPU Xeon Platinum 8581C,
+> 768 GiB total, 2 NUMA nodes) and arm64 (64-CPU Ampere Altra, 256 GiB):
+> 
+>  - Carving and vmemmap savings (extmem=all:max:1G:keep=32G):
+>    * x86_64: carved 701 GiB (350 + 351 GiB), retaining 33.1 / 32.3 GiB
+>      System RAM per node; boot reserved memory dropped 12.20 -> 1.25 GiB.
+>    * arm64: carved 223 GiB; boot reserved memory dropped 4.84 -> 1.03 GiB.
+>  - Direct/linear-map unmap and alignment:
+>    * On x86_64, unbinding hmem (or booting with dax_hmem.region_idle=1)
+>      dropped DirectMap1G by exactly 701 GiB; a 32 GiB, 128 MiB-aligned
+>      carveout straddling 1 GiB boundaries dropped 31 GiB DirectMap1G +
+>      1 GiB DirectMap2M with zero 4 KiB fragmentation.
+>    * dax_hmem enforced 1 GiB PUD alignment on x86_64 and capped to 2 MiB
+>      PMD on arm64; hugetlb_cma=2G coexisted cleanly on both.
+>  - Driver handoff and KHO kexec:
+>    * Verified hmem <-> ramdax switching (ext4 -o dax=always on /dev/pmemX)
+>      and bare-metal KHO kexec byte-for-byte preservation on both
+>      architectures.
+> 
+> Example output on the 2-node x86_64 host with extmem=all:max:1G:keep=32G:
+> 
+>   dmesg:
+>     extmem: carved [0x00000008c0000000-0x000000603fffffff] (358400 MiB) on node 0
+>     extmem: carved [0x0000006880000000-0x000000c03fffffff] (359424 MiB) on node 1
+> 
+>   /proc/iomem (above 4 GiB):
+>     100000000-8bfffffff : System RAM
+>     8c0000000-603fffffff : External Memory
+>       8c0000000-603fffffff : dax0.0
+>     6040000000-6075ffffff : System RAM
+>     6080000000-687fffffff : System RAM
+>     6880000000-c03fffffff : External Memory
+>       6880000000-c03fffffff : dax1.0
+>     c040000000-c077ffffff : System RAM
+> 
+> Things I would like feedback on:
+> --------------------------------
+> 
+>  1. Driver binding: extmem registers neutral "extmem" platform devices
+>     matched by dax_hmem by default and claimable by ramdax via
+>     driver_override (like e820_pmem and pmem-region). Does this match
+>     DAX/nvdimm expectations?
+>  2. Direct map lifecycle: patches 3-4 unmap carved ranges pre-SMP so
+>     runtime arch_add_memory() / arch_remove_memory() stay untouched. Do
+>     x86 and arm64 maintainers prefer this over teaching runtime hotplug
+>     to split/overwrite boot mappings?
+>  3. Syntax and alignment: any concerns with the extmem= syntax or with
+>     requiring at least sparsemem section alignment (128 MiB on 4K/16K
+>     pages, 512 MiB on 64K pages)?
+>  4. x86_64 physical KASLR: patch 10 prefers cold-boot physical KASLR
+>     slots below 4 GiB (keeping virtual KASLR unchanged) to avoid
+>     splitting a node's carved region around a random high kernel
+>     placement. Would x86 maintainers prefer this, or accepting split
+>     extmem regions around high KASLR slots?
+> 
+> Based on akpm/mm-new (872ceec1e3ca).
+> 
+> Suseendran Bhaskaran (11):
+>   mm/cma: clamp multi-range search to 4G and honor memblock flags
+>   mm/memblock: factor out multi-range contiguous reservation helper from
+>     CMA
+>   x86/mm: add early direct-map unmap helpers for boot carveouts
+>   arm64/mm: support unmapping boot carveouts from the linear map
+>   mm/extmem: add architecture-neutral external memory subsystem
+>   dax/hmem: bind extmem platform devices with per-region alignment
+>   nvdimm/ramdax: manage bus and DIMM allocations with devres
+>   nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
+>   nvdimm/ramdax: support binding extmem platform devices
+>   x86/kaslr: avoid placing kernel in carvable high memory when extmem=
+>     is set
+>   mm/extmem: preserve carved regions across KHO kexec
+> 
+>  .../admin-guide/kernel-parameters.txt         |  23 +
+>  Documentation/core-api/kho/abi.rst            |   5 +
+>  MAINTAINERS                                   |   8 +
+>  arch/arm64/mm/init.c                          |   3 +
+>  arch/arm64/mm/mmu.c                           |  56 ++-
+>  arch/x86/boot/compressed/kaslr.c              |  30 +-
+>  arch/x86/mm/init_64.c                         |  87 ++++
+>  arch/x86/mm/numa.c                            |   3 +
+>  drivers/dax/Kconfig                           |   2 +-
+>  drivers/dax/hmem/hmem.c                       |  27 +-
+>  drivers/nvdimm/Kconfig                        |  15 +-
+>  drivers/nvdimm/ramdax.c                       | 135 +++---
+>  include/linux/extmem.h                        |  21 +
+>  include/linux/kexec_handover.h                |   6 +
+>  include/linux/kho/abi/extmem.h                |  55 +++
+>  include/linux/memory_hotplug.h                |   4 +
+>  include/linux/memregion.h                     |   1 +
+>  kernel/liveupdate/kexec_handover.c            |  31 ++
+>  mm/Kconfig                                    |  12 +
+>  mm/Makefile                                   |   4 +
+>  mm/arch_numa.c                                |   3 +
+>  mm/cma.c                                      | 102 ++---
+>  mm/extmem.c                                   | 424 ++++++++++++++++++
+>  mm/extmem.h                                   |  29 ++
+>  mm/extmem_kho.c                               | 188 ++++++++
+>  mm/memblock.c                                 | 120 +++++
+>  mm/mm_init.c                                  |   2 +
+>  mm/mm_init.h                                  |  17 +
+>  tools/testing/memblock/Makefile               |   2 +-
+>  tools/testing/memblock/main.c                 |   2 +
+>  tools/testing/memblock/mm_init.h              |  23 +-
+>  .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++
+>  .../testing/memblock/tests/alloc_multi_api.h  |   9 +
+>  33 files changed, 1373 insertions(+), 179 deletions(-)
+>  create mode 100644 include/linux/extmem.h
+>  create mode 100644 include/linux/kho/abi/extmem.h
+>  create mode 100644 mm/extmem.c
+>  create mode 100644 mm/extmem.h
+>  create mode 100644 mm/extmem_kho.c
+>  create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
+>  create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
+> 
+> 
+> base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Sincerely yours,
+Mike.
 
