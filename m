@@ -1,109 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06E0E606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 19:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4B6F606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 19:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIhEPkFG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol870kPa
 Received: by kanga.kvack.org (Postfix)
-	id 237746B05D7; Wed,  2 Dec 2026 14:20:40 -0500 (EST)
+	id D36DC6B0634; Wed,  2 Dec 2026 14:22:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1E5AB6B0639; Wed,  2 Dec 2026 14:20:40 -0500 (EST)
+	id CE7146B0636; Wed,  2 Dec 2026 14:22:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0D80D6B0610; Wed,  2 Dec 2026 14:20:40 -0500 (EST)
+	id BFE5A6B063B; Wed,  2 Dec 2026 14:22:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DAF816B0639
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:20:39 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7A3FA1C3C22
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:20:39 +0000 (UTC)
-X-FDA: 85500009798.30.6FC76F5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id C1934100016
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:20:37 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cIhEPkFG;
+	by kanga.kvack.org (Postfix) with ESMTP id 4F6B56B0634
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:22:27 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5760B160472
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:22:25 +0000 (UTC)
+X-FDA: 85500014250.03.61B0925
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id AFE254000C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:22:23 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ol870kPa;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796239238;
-	b=UVfTRHoNCZl/ZpzN75bGNuDo0CSBiu42upLxVHYZX9P1oPRFHmElIU0B757uaIrUfPEsFT
-	iQnToig4GZTEnS8NorhX5kdEye4dEY97HWFUzBxrjI4rb5fB25G3u3C2ZURQaUptZ4LYXI
-	mGmO8V/KIG/ZngsZ2sxranjwu/QK420=
+	t=1796239343;
+	b=JANZvL16NCfNkmHhZrx3YB3NHKZyWVVWRdyj4cY7/Y3fPAkMwiLx+RjiWKqydmjy6yTMED
+	FqOGCT9tQSbu8dtFyoCdjXr7eBrxc0yam2ZRQSuLaTAM/cYm6RNL+oaMUGFYqQ0g2qJ5G+
+	2i0vml8IsJaX33m5lnIF0MAqxC0kGz8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796239238;
+	s=arc-20220608; t=1796239343;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
-	b=zWHeJuoklvebexYKJEwq05ELJaRNnD6UUzYHFGnnQBD62WSv5kypekgMhu4xzNFzxtFJak
-	Jny4pGLPclkmBp9+ybvEgM5fvPGTOjEKlOuDW13OMgkQLrOcOLehuZTKBPlEOUK+2AR9sb
-	b9u3gWSx5wNDeXkog9mmFx1kKdzVrBg=
+	bh=TmfMBhfaad98D9SaPZcz0wnawIPUpdaDdz/dEEwTlDY=;
+	b=dElUIapStxVRc6DzVMgXK2oTTlQd8KDYe5PYBCULSqbeCjsPNzGtlU9cg+0sCAUFPzgqCT
+	cyT+BwyOMq7VXoOhrjLQbYqdf0/tJme46ixg3VjJmAyTItK+qOX0Rk69iJojnBqWV87oHo
+	MxvgHvYDWUUeUAeKFB2Drc2mT7uLMuI=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cIhEPkFG;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ol870kPa;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E5DB5456F9;
-	Wed,  2 Dec 2026 19:20:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81261F00893;
-	Wed,  2 Dec 2026 19:20:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EF378615A3;
+	Wed,  2 Dec 2026 19:22:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2401F00896;
+	Wed,  2 Dec 2026 19:22:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239236;
-	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=cIhEPkFGgLgGzhkGpKDRtvpbIAImoFQ0c96F2+j635tutbuFujFcDahH4xX5jD90t
-	 IFjFYXhmX+jS0XVJOwnLgQWYx28zBUjcsjxQV66l2RleY/YznDkdPlXeSkWSHpC4ct
-	 KhE97xdlkdqjhDR8IXhAaHaAnae3MMF9ovhWK12kYRxfS8zYR4UB9W5zRzyn5QUVEw
-	 +OP15nRi73hRraVkiHKiAA/UJbJdK2JMVoo//loN/aw9rK5RUr+F9qNaQ9yQvF/qoH
-	 knbk/825sxBvphDxwRVA9BtjLmsYzxPSETA4qyoFdmb9qQnKBl6WIbSw4vavblrqH/
-	 VNuRfNf4WGq0A==
+	s=k20260515; t=1796239342;
+	bh=TmfMBhfaad98D9SaPZcz0wnawIPUpdaDdz/dEEwTlDY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ol870kPaPA0V8Mky3aCEDsYj9l8mLnjJtgnzrwrsBdYOyCKA6pL5EB4N+t6A8VTnh
+	 HryJMPjRkwp9s9qh4c3MufnQFBWkOSTblNgrIOCEYuiseIs40RD7pof/oOehN94H0f
+	 OzKdTh1ykQ9+Dl3SuPHZg60YNfts810mqpUPEP2N2MGXSx3v2oHjJUvB/0XzhgcOJV
+	 JJTvlfkeTz82eXqmmbogkI9bIDmhmhjOArD1fD5m8cTI/fHKYwsBrqRyMzvCmS0lHE
+	 31eqpiqrnkQBVUe68h3ZiIAno2hQqaiEpm7nVdq7VzlqKM8+TV+IqrVYYOGcQR+GWs
+	 kZy5jRTv/N3BQ==
+Date: Wed, 2 Dec 2026 19:22:20 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, mhocko@suse.com, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-mm@kvack.org, LKML <linux-kernel@vger.kernel.org>, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 07/10] memcg, oom: wait for rcu_call callbacks before
+ retrying reclaim
+Message-ID: <axBt-bpsIh1CqjJL@thinkstation>
+References: <20261202095450.296675-1-mhocko@kernel.org>
+ <20261202095450.296675-8-mhocko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 20:20:26 +0100
-Message-Id: <DNAHNWO9L664.W4Y7XWZAVPOS@kernel.org>
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
- <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
- <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-X-Stat-Signature: snandxh95o6z9esqszpsrnxndbaoums1
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C1934100016
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202095450.296675-8-mhocko@kernel.org>
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: AFE254000C
 X-Rspam-User:
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: kuksxwzwi1ekm77s6acf96uieb5dfhtz
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796239237-495648
-X-HE-Meta: U2FsdGVkX1/fOxisAxvjgB45V1+RFnbMmAdDLj2GxjhGKE3lc4nzU0GtvTqwOAZsa1BygNSCVnwjjeNKgfhELreog41qA3Nwi5mYzazLa3UQzW/Ydtc4xqHuBpUnUlbmjOjFXzGok2TqIDf3vEqaQD08Vgw5ur35+Oc/5F4jB0xlrv+K8wpUI+pmAOMOmUFhqjHAJHzfVW9kQkXN5e9z1W8JhudWmxgOimI3tsJYTb2wM+bUby60tdjD45dqzckLSMFTrs/KnN8uNz6dw7FC1TLeloXTsXQArtha1myONNTd7CiMIBzX9z1iJJCIKrHJb+PmWci1YCAAm66SV1zWTcD5P42BuCgM/5/Xr3uw4tdn+TgB5SKFIz62ko0yS5UpJKtgwqNQS3kyzigZA0uyt6D2ygIuvV55LjB10NonDps5f76Ll1mTfYhPDBliSSsIxeM2Fd6AAgJYpj5qv0rQpSYTj/E0+8HpVSzZuc2VlcYCxOnkSFZVz0BUUKt6O1JGWdM0MdUi5nlOri0Es2zV2GgjOH4TFFpTq2hYjmG8OIFQh25Q3SpAhNSax2sbavKz90SxqR5iSYW4MZHaKKQfRCz5vMF1lHmE0qPP2x2W0mvjs7dMMi2m7rORybrKTX46PFhENgO/2fRGt2E/zh1WugD6yxpnJ5maf9/SbdBhysyH0HyNN9qkwOvjbxtZAJPdi5QFlajd1UZMHfi1/JX02cKG8Y4zD5y9L6LxhK6doP0eV/tHjHg5Za/dAM2giHoro15ywtUAlk5fZDlmNh5fJzyowcNWiocPNX58km2cKtZzM3Yujd2rzECMAZ2iK+JqBn4nodYsn1PX+yZR6gcJMjvkIWjbCqBsYF07DwIZnhE54exq0Vv0+FbyNdcxhOEcqG+cfRJKR+1XVCIGr1Dy2KZGUys3e7yIx4Duen5Mjv90faHaWAEr8R9qbF+LPSSFXHrCIc3IEJJKdvyqAY8
- 3naEDLSH
- LIXjoXN5FFfHSE+4uaUL+GnVfmqwG9cxOlQfhLT54p+7GjVNzvNhXilXuL9A3W3golQJXS74/jyFbznxh53QY4qAIymeDotKvlcyIjVtfbNuZ6T3aJxVyLGb1qvRK6l5IRBd5xiUHwnwtNq0luOa0EhcJrzQlkQV8AV6S6udexsg1rU28mLdtkwqqNg2/DgGPAGuqbflJoOwxICx36pfxv0HxJrOpfmeWA71VB2hnJ17/7kiX4by6bedTrPmoLZ+y/Qr/wp66GALCMla8NJyoRLbsWIMxyIfXoADe+SagcGv91U0YWXSzeT9vZq0D0ZWMBUGJpNHMhsCXxdhra6SxLHIFHeE6u+exNERNAcNAlfVrXwBiFTI0jIybSH6PhlaxaQSnwQclOhCLnIallsz72+OkMYx83RASWV7xkHMyXWoDkr7sBjyDExzCORrKuUslx4WdENoLJqkI4qy4KRWk7KGhRn6mHAX++2vr5zkOFXLBpgqp81OElI+pV4/Uze3MiFgwFWxCK4MmPNuEpejGmFCzfKmkhlPah35nH5B2ySmxTkTySUDz8ufyiXjz7dFJNJH+JNI/zhl04FQ=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796239343-908362
+X-HE-Meta: U2FsdGVkX18fFaFZC2MiTnW2NOkPhKlSNJSBOqhbe0i6DoHaT3EygSPuHJXO7e4CL4MYgl7j6fm4R0W8y7FQqTHbmj0v/SwVe7ElJaBB6XICfX6AUzXZi3zsalx0NcBIdjDjpCj9VCdlmmbl4kJd4T6DTsXpw/pZD0+hA4vINJ0oGNumVaSl+f2V2fE9CkgajbQs1bN1qaUZO+1obzXyCaHwbiHyOM6Xgt43MIOzCsm1gimPpXsS12C3SwS2Tx0c6FB7RuNs21aFVeejxTLtv/Ji4+1WTKZS0yFvfg+JtzLnSqopNGp32jZRufCOKgtVONfaFVqcYGbvoFb9ElbKb9O6fqi1tf/hWsX4/ILCCE3NTpUDCT5chSbIT8ZlMyn/M09lDMploXySx8XFZjOyMYZMxFUU7t1z1OQzofeYKMifgeL9KmSEIlInnIppirB3BlMfomlkSYbCh5UQ6dlvg/25FjzYN1u+aD583n1ir/pb3AHUHAIbbcFRL590ISiFeeI8ReqXCVwLs6zUC1SNbii+y3QIuF59Anp3XnbmTQdAfl7uJNC0vet0Ml0uJ3DWWOBW8EO6HC4O2KQ/ZC4lT0LZxXgdpQRXdXBNC42Wmi9n0Bdf7XQwRwjNi/yr8bnoyqmOk5ltyxMOy1vVvq5ZCuM51NtgWrANSds+NsC0XTs3qHzdoPEDCW6hEDa1Gy6HJKFB2XTLM/lg1r3SDscggaq1IiaMLdzNeZW4QIG8mejrbYd6pvQeKthpZWzF0RPyxtX4CL8thOBGxpt47GAirIHWYcqvXkTgJSfAzpBDKBYgXpEGIhR3Dy+UJOB0CZx+LmIFo0tfuWCUKkwOx9FTaJMTvNzPU9fvbSiq5b+gsVuHiNt0ZQ33syNQ3HeWM/dYMrx5VnEpHCEr36BPD8jz9LBH7Fhkv1aHgIYIE2bk83eIt6cP69sSZnGDn5G3QaGygr7GnVRU/mvx8yoiikh
+ 2cZL1ZKb
+ nCaAJqDCRnA70hSL55GZ8vDSFHQlv20ZE62KmhXLphYwupCA5d89wuTonM3qHomVzWtxQLIxtsn9koG+lxGWfj6U7ZUJl5av5s6hqYmJ0Rop1PUaMi/eZtHeujlKx7F51yms7Wy+lk+PE7K9TvNgl0UcGEdv2+qb7vhyfvU+LPVpquNWl55/cojv3NXeQDnz/nue0FWNlPfA14gzsGDbtLuvfyeNy0hvo5os6a675ZBZizeo2QWC3lyqyJwRvNQ+IfR4Ad+hUYMb7fRjqFMzGvf38fPZY2cdEWs3QTGEDncj+mH4fr4X8WD+8zbCZ3PjhEYVhcCLSXa2IWT7i59yPOiyE0OsMGjJBHSKt+dUO8dMfxjGQEf5cI6vjmqbaavXwhMAJMGMLDnjSk5VY0XiFGq9zPjW8NDCtXy6bGjZIOVqR0qf/ldo7CkN3Nkcx0K/gozdiNGTVj3WD3UHcacOuDbMpJXvTMUhK27RN/vgwiws3S6JDlWzbfyEWRj80lgrBhUk1cJBbwTi/CGmQMKefc1MINPTJ6lKXpK+O1mlffxpgAKwxMv2SH7GBRxfpyT3YcmA42kvvn7Va6omGUUofWM6osuMCFDWz45eV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,61 +98,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
->> +/// The context in which a VFIO device reference is valid.
->> +///
->> +/// Callback views can only be borrowed from the corresponding VFIO tra=
-mpoline.
->> +/// They cannot be refcounted or shared across threads.
->> +pub trait DeviceContext: private::Sealed {}
->> +
->> +/// A callback context in which VFIO keeps the device open.
->> +///
->> +/// Registration data and open data are available throughout such a cal=
-lback.
->> +pub trait IoContext: DeviceContext {}
->> +
->> +/// An ordinary device reference, without callback-specific operations.
->> +pub struct Normal;
->> +
->> +/// The device is undergoing its exclusive first-open callback.
->> +pub struct Open;
->> +
->> +/// The device is borrowed for a VFIO ioctl callback on the current thr=
-ead.
->> +pub struct Ioctl;
->> +
->> +/// The device is borrowed for a VFIO read callback on the current thre=
-ad.
->> +pub struct Read;
->> +
->> +/// The device is borrowed for a VFIO write callback on the current thr=
-ead.
->> +pub struct Write;
->> +
->> +/// The device is borrowed for a VFIO mmap callback on the current thre=
-ad.
->> +pub struct Mmap;
->> +
->> +/// The device is borrowed for a VFIO region-info callback on the curre=
-nt thread.
->> +pub struct GetRegionInfo;
+On Wed, Dec 02, 2026 at 10:54:00AM +0100, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> In a memory cgroup with a small limit, the OOM killer can kill a task
+> while most of the limit is taken up by memory that is already queued to
+> be freed after an RCU grace period.
+> 
+> Memory that was passed to call_rcu() stays charged until its callback
+> frees it. The task_struct and the credentials of an exited child are
+> freed that way. With MMU_GATHER_RCU_TABLE_FREE, so are its page tables.
+> Reclaim cannot free such memory, and call_rcu() does not throttle its
+> caller.
 >
-> That's a lot of type states. It looks like all of these are only used to =
-ensure
-> only corresponding vfio_pci_core callbacks can be delegated to. Are these=
- really
-> needed for soundness? I can understand that the `Open` one might be neede=
-d, but
-> the rest might be mergeable?
+> So tasks that fork short-lived children can fill the limit with
+> memory that only waits to be freed. When a charge then fails at the
+> limit, try_charge_memcg() reclaims and drains the per-CPU stocks. It
+> then calls mem_cgroup_oom() without waiting for a grace period.
+> 
+> Call rcu_barrier before retrying the charge after unsuccessful reclaim
+> (slow path) to reduce this potential issue.
+> 
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> ---
 
-I think Read / Write and Ioctl / GetRegionInfo are technically mergeable wi=
-thout
-introducing soundness holes.
+I was wondering why we have to call rcu_barrier() for every retry
+instead of just once before OOM. Retrying memory won't free page
+tables anyway.
 
-However, core_write() makes no sense as delegation from read() and vice ver=
-sa.
-It also makes no sense to call core_ioctl() from get_region_info(), so I'd =
-keep
-them separate.
+Apparently sashiko wondered it too.
+
+>  mm/memcontrol.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 84f4a8fd4d16..a8dd933273c8 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -2800,8 +2800,11 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+>  	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
+>  		goto retry;
+>  
+> -	if (nr_retries--)
+> +	if (nr_retries--) {
+> +		/* Wait for any potential call_rcu memory freers */
+> +		rcu_barrier();
+>  		goto retry;
+> +	}
+>  
+>  	if (gfp_mask & __GFP_RETRY_MAYFAIL)
+>  		goto nomem;
+> -- 
+> 2.56.1
+
+-- 
+Cheers,
+Harry / Hyeonggon
 
