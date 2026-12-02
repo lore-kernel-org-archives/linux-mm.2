@@ -1,129 +1,154 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BAF7606A32A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32C9C606A33F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:50:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGlfF9/t
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=in9vOl2C
 Received: by kanga.kvack.org (Postfix)
-	id 2A3E36B05F7; Tue,  1 Dec 2026 21:49:10 -0500 (EST)
+	id 3DED16B0633; Tue,  1 Dec 2026 21:50:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2547E6B062B; Tue,  1 Dec 2026 21:49:10 -0500 (EST)
+	id 3B6366B0634; Tue,  1 Dec 2026 21:50:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 191306B062E; Tue,  1 Dec 2026 21:49:10 -0500 (EST)
+	id 2A4B96B0635; Tue,  1 Dec 2026 21:50:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id A34C26B062B
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:49:09 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 98B0FC019C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:49:08 +0000 (UTC)
-X-FDA: 85497511176.10.B1011BB
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	by imf14.hostedemail.com (Postfix) with ESMTP id BFEAC100005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:49:06 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="wGlfF9/t";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf14.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796179746;
-	b=p+bxGwcDMzUVShOOpw04TP0IxzjXhEHnmERk8jpb+1fUPTroeQ3cmg2nXbpUY65YLFCqjE
-	TsqAIIGKl05GoxxuCdR1nSZZOgd4B+/NldDAcQE7KiP1Ho28TQf3TPa55JkFXKxFtuXnK9
-	cqnF3Xt40q72sUaxSyrsh39vQzDrPgs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796179746;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C815A6B0633
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:50:11 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 54B494018F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:50:11 +0000 (UTC)
+X-FDA: 85497513822.26.E539F29
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 64F1640002
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:50:09 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=in9vOl2C;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf11.hostedemail.com: domain of surenb@google.com designates 209.85.160.170 as permitted sender) smtp.mailfrom=surenb@google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796179809;
+	b=DwBXHNcA5cVF/qcVshFSAH5BjbK5bjSrpIf7Ps6NKfJBiipg4T2UGkczuh8bGvPAva4T4a
+	qUpfOj9RHTcI7Bp/739c/LmChCXcpobMAFUzzi5D75R7igWmKmx9DvJMURviAPhO0ZHudC
+	1fCKeXa7OvF5DN/LxXk41+evRXq9EjA=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796179809;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
-	b=mh8LXkSP3roS8/18B0x6KP/UcdCVoCn1DXkGIAthpIG3vPv+dkw1im+6pL4HPSo6sKJtQd
-	7TqUzXKrwZh6OZLJwmx81Rn5/V9BSsgl9PEwAV9ubOMrtwSW3e1oUATnJlY920BzGyEbur
-	g7HE/lE8g1YblpdHil6rrtRnonjbWw8=
-ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="wGlfF9/t";
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf14.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so96789155e9.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:49:06 -0800 (PST)
+	bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
+	b=7Uz+6QkjUo2zQuXVuQ2IFfu8xAUh+Vxj6YywEiyBVcq8laZLz0HXZuKJLOOu89LwvSGsf8
+	QVZR8XmpRyDCA21JB4UZLVSY/viCLkjsOZQcz7Zzg6dnGhdJtz3dtTEr4cPLhawgj2cmcV
+	MqFakmsYIcONJqpc6XKAJGcSFD5FEHE=
+ARC-Authentication-Results: i=2;
+	imf11.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=in9vOl2C;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf11.hostedemail.com: domain of surenb@google.com designates 209.85.160.170 as permitted sender) smtp.mailfrom=surenb@google.com
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55c7445cf85so56741cf.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:50:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796179808; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ivbup79tTsFlwyC83gRlVXboClNZMt6bCQCtKBihRnY/Oma1IGVlfopHB7mnjBxmJO
+         bSLbVqa+NcCAwN3lviXnJzudFUWVcuUto8yuShmSPUBsax9GJQHYqemBaXnmYSgfIQYn
+         lJPHxo6a7XFZ36d+4NPMSxmMHcLz95AOH+oj+Kjfu/3G7D+GeZAnlhKzRg3RS86+62dg
+         yUm6W6forPdrjnZHz6rg+Vj9GyE5KgHS2t3CO5DJd33vMcteHlXJ5infOUuC3KvTbpyw
+         7l2XaqOQqGcjGbEl1KmPBht1bshhd15m/iv453+uauiixGz9o6ezPSDdN6lFzJqwxeHD
+         vprA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
+        fh=M+IqBRAMWpdoRH1E8dgG6ahI3af1HFDoqv5Vzzv+7so=;
+        b=kbple8qLlKPQPJXA7qlC3yQua1kadnf2lcVFl307yFpcNT5v3vjY0wUdFIEI52u6XI
+         jyWQSnPUh9H/sPFLvvZbOdRTjgGtVM4htp4nkAMWgARg1HdVF7vmauWToYDNO6utokKx
+         hdcYLuiSiujWJmRjSUeilV1LmQcG47onpNkS9cisvhMWnQVf91WZktx3zmCj4QmTh2sW
+         3w3hTwbShSDXZqpIbPUfyUyh1Fx3wue6mP8Xv7cAmD0Ul8uuiLj9L1NaAV2ORm1tOKEn
+         HMXoO5k7vWdcDrAkrCSCc6VB1+TcmYNz7dOJ3OAVrmGF5A9MnEu+Y98DIsTskZWi9XlK
+         O8hA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796179745; x=1796784545; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1796179808; x=1796784608; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
-        b=wGlfF9/tyBGKQ5EgdX7r/JpCwEkvz564BIKLfsDtCROiRHaweE0+vjHZD2j3Y2FpfC
-         qUKKvhaYNcg6nwS3fSc3pSQptejXJw4hsRUZ3tQ2g46ax1mpsCIS+SrWg/dzOZUYm4lm
-         y87qO0cDi27UTa1GV3nsoR17I2qFoObWKYmA0Z9QUu7Bwknz5q6FXtUOjO62M3YZ9JyF
-         OCDBBc04p3Mzlg7IgOUUcAMZhwkAHK40uojpqIgtaHw7/kAIR4iLjHUsTdinb0vGe6l+
-         tUsnoaJKGzjszzlSIBegqiU4IOBFhEvWyBOs5UQ89gqi7V4Seg/EuOI+nd9W45A5h5Zp
-         Wv4w==
+        bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
+        b=in9vOl2CPr2l7n9MThbneXcUHb4ayBfaXXaduMLgLxIpljDfGPoTXWXYqee68zLz3+
+         DoBRTWjOkpQzEkAw+8NaUKyN7Fa0lZ6Ccu2GwFydXepLf6F6IxasAKwrPVq8hHYjmnRd
+         +2JmpqrvXoVFnZCYuksu6EnG2BQCbsE+LP92udla5ufNtazn+lGhSMtnh+LFI0heMy47
+         Wnu8dX5Md/ZKC5x3s/Fl5yKdQX/sWUbje5ijZij0xKqBhXt+c+oGoWTbpKliJ3A3/K73
+         2bZzoX7hKMh422J57WVvjCvBfAYBAPzaZkyyLsqWogoNGGQeHFdBneRKbbk7F6a3id1O
+         leKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179745; x=1796784545;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796179808; x=1796784608;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
-        b=fzn+HDJdKNt7HFA4hmRnVt16rasz5gGtLxlEUscv9M2nJYTf5FL5rtuvWQrJae8OBM
-         lz6fVTlVpqQFcX7YJZ/Xzm9Sdinjx6yfwSh7OmO1tp7x9z+gH8IeXeJDJhpGEjhWuupW
-         ootNpOWDYurGChyJyefIBFnPbrYZWTtg620hdq40ildjTpST4hNEeIG4DJ/vIbv1RraT
-         o62jj3+4kAICwLvR5suK92hBMNtS3j1zKFP0TPVJY6LCJwMv0QrJkmKThqS3jMpUgPaH
-         di0W1BlVwzpm1aoHOQg2S7I7eVqneIPmPh3vHXYsdV2w7+XFZnZutFNXoOlt9Kcc81nu
-         /B7A==
-X-Forwarded-Encrypted: i=1; AL+hErHt3gB2D8BdSsNa6NrzGp7xncITt7wbwdCO5vKepBqgWNL2NcWTkysomg3/cH8yrWrGJhfMmiqLRA==@kvack.org
-X-Gm-Message-State: APuU4Z/hq6WjiQm1bsoavFWqD69fMNG35dimWe9kpKSV7YkZ2+poJ7UT
-	kgHZ5qnBli9ywIQPd3qW9PImKU9lrWCh2HBeF4iI0b/QNjje3j00n2Gk
-X-Gm-Gg: AZFdTZelj376KQArXDgMR33kaHxoWnvLCY+xItLZxA2oXAMG4dzuduCIYmOYZvF3vpn
-	aD3dDpDxuemTdp5Jnh/iArZnXV/AMrXz9VaOgk1o/rFogIoII6VUBSOgO8jbIqckHW1bTZ3j1Mn
-	0qjXwk6RQXXUb1xwxYSLUxWVuY2slBKIopd4YyaXBH9YLXakZ32A08h3aKBXRZE10iDDhAqpur9
-	jSKAAU6DdLUeW927LpUGLeXJ0LUrZeYiVZvRHxq0m6kOURGJE0AU1C3em5RJA/xeRTKAamrYCQT
-	EneWt3QcU8nyay1sX6vZYrzDzLC16nhDEMreD5qHpLUGsSpw2NkxOfLLtRO55F2yQ6EuaIv3QqS
-	923LGwOCNlkLWrZh44sXZkwwyrdZkUUX1DeWYb4xVB7lj//3npk8BAEUV2FFGO4qCKppDX6x+vD
-	0nO1oMCgLDmh0yDBRJ/wsXJMrvn/itM0oBd0Ehm7llE0qFFKjLxOK1sfCJmgzNWMH+kjN8gXqNP
-	VfEzpCQ8x0Rpznh4eMA912mGa8b8UTDD7kNjoKUyL9gLrCcyKoYRJCQxs8Abeevzk0Ik/X5lEHP
-	ZndXBcXKFEKFaE5RrKNJBj55Ob2aCDNxDYYCpRSJMANKZ8Bf4rb0k2BRrkxTDGNUP+0ePkjHL3f
-	gCTXq9Mxb0ehXDhBeNThi3CAsjZwXAwyC/ItH2FxiwCuSuHZB+BK+VSZY2XZscY3iQZBLkV8rbo
-	m06y8DxFpeDTJCGNRrBDZcJJwKdau1sFj+QuuYKlMKdXt9zSZNjN6/FDA25zzhL+Fjh/c=
-X-Received: by 2002:a05:600c:468b:b0:4ab:cc03:7f60 with SMTP id 5b1f17b1804b1-4bb8881b511mr796344035e9.18.1796179745354;
-        Tue, 01 Dec 2026 18:49:05 -0800 (PST)
-Received: from MacBook-Pro-von-Karl.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm613193065e9.1.2026.12.01.18.49.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:49:04 -0800 (PST)
-Date: Wed, 2 Dec 2026 03:49:02 +0100
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: tglx@kernel.org, peterz@infradead.org, linux-kernel@vger.kernel.org, 
-	mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org, 
-	shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu, 
-	xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 00/13] sched/mmcid: fixes for execve, mode switches
- and affinity
-Message-ID: <aw-G53yuwO8BNjZH@gmail.com>
-References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
+        bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
+        b=muvvUFxLrE6b8OS8fDOHV5GWeRyrZ4VxqOIWOuBYRtG8n3jP2QxRlaYC6x3FqMpRgb
+         e0l0O4/v7KcKvA3GUwIt3WjvJ0WUbxsBNW1FYZg/47F+VRgWCPKz8/rlx8lR70kI9SgH
+         CcgIsrvv7m5gXGXmkB0r2v2I7+6vo0x5B0FhnPHxzPn3rrpMv23YmHiqNseaQ74jcYFY
+         CYFJzRHu0UiDIV1GA/uSBlwx0iFWjwcFsx2Q3xLusGnAPwEixEHfxEE/KepoZTe0Yo8k
+         ACMHVtxAgGzyh86dzXwrIIZHXwokYGcjOT1LmbM/ddYnOG/3C+3PQgfVyy5AHZDBALA4
+         ulRg==
+X-Forwarded-Encrypted: i=1; AL+hErHFAZpzL/5joONC9VxyVcUqcrdYMRpK4qELOUt6FDnyWATjXB66l46g7FpjtKp0PENEaG3qyTUZAg==@kvack.org
+X-Gm-Message-State: APuU4Z9xl79KLxe8eq3j1fN7V5kwd/6LJ2Dl5dHQ/+cBA8cRc1FlpzWT
+	ZO55LLon6yJRK1IeOf5FFfT646bUenqW0Hy7fJooufJsxuecjw3t94qrsSug+SqyJ6rFDYRh/Ki
+	vP6oH17jTzMPD0L0mS9PzI1rpPANaq5lvcFCKoInR
+X-Gm-Gg: AZFdTZfmux5yEKao54vSt63Tvubeu65QzOb0QWUORHJ4Amc1tIZ4ADogJToty/12rly
+	uVEjvjmrDH8CqGsGZSEZm47zQkvTZz2kt2XyLoIEbfJN87c+nisBw+kr3VEFhkjZKnusGjMWNZY
+	10f/zWAW5QDA4gDe1WudAeJr/hUXDd3GtnLGCE0HdEZ7uLWiWXuAvpBsJn+k1+i4YH9pm2hjBw1
+	r3zZmgQ/ew8fKkpbiIhXqp6tj8o3ah8CLuOnbpcPdyEPimTh6Ls6Ib70vgCnh54lcBDD7hSo8aX
+	WnLmUZJwy9b2z54OVMMDQ+wZaZaMeTxO9E22mkqCKy+VPxNiQkS2mbekTmAirPZUqI0xcJwSYSa
+	qSJBNhucaETMPna/UbYJWlkWVKeD1YfhkAy8sBMLOm6jasnPRnSlKr8COTA8SZX7gxiq84DM=
+X-Received: by 2002:a05:622a:8883:b0:52f:8389:29e0 with SMTP id
+ d75a77b69052e-55e164ddbc2mr7354341cf.0.1796179807901; Tue, 01 Dec 2026
+ 18:50:07 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
-X-Stat-Signature: 3mogsamyb3xpkbm5s3kk74dnaesmgrs4
+References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+ <20261201131135.2914944-2-hanchuanhua@xiaomi.com> <aw7IZ8i6pz9yHEYH@gremlin> <CAD0eUrbpyNFB7nRRb5g-SothGPj41CScx+FL+_W29N++OSbOcw@mail.gmail.com>
+In-Reply-To: <CAD0eUrbpyNFB7nRRb5g-SothGPj41CScx+FL+_W29N++OSbOcw@mail.gmail.com>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Tue, 1 Dec 2026 18:49:55 -0800
+X-Gm-Features: Aa3M54rtggn3xhODEoqvseWM0UEyGrCFP2ym2L3ZLF3dvc6XI6Zu-kobQnjUkQk
+Message-ID: <CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=YRF8Qk5tWLck3uadgKFWA@mail.gmail.com>
+Subject: Re: [RFC PATCH 1/5] mm/mmap_lock: add vma_start_read_rcu() helper
+To: chuanhua han <hanchuanhua802@gmail.com>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org, Michal Hocko <mhocko@kernel.org>, 
+	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, linux-kernel@vger.kernel.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 64F1640002
+X-Stat-Signature: i4qt6y347nx1hj33sgc6rwbgyqt1wx6c
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: BFEAC100005
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796179746-192428
-X-HE-Meta: U2FsdGVkX1+eGZl60AlSIrkOHk3l8lVp767jJDelsH+8quEU4oET07kgDFoBKm7CBpIpVAzrQBMn9s0Smeyy6vknI6epoTN/azLlh0XxBv9Svhrm/CGgGr1d6w9Zg/BOfYq84e3S+WalAdSt4eOorzYhu2LDHWzyCHdhNJE1Xs0QrZPHEgoxhLqTXLDht2pi7Pw8xEOSGXOlJfVUT6iqBoBoV4aZIzNn26LfQNAD5n7zgCxYZO22uCeR3vIZ3QFL5sTvft4R2hbxQehTaBfhYOBX4sKq3mBshI5m4HJvMun39FpHJxVGTJxeTseF828DvDHrzjLC1a9CvXEFaoYb28YjkhAD6VyqF8KT5yxTG2OaxrNCiBWIkeaoCAhpsPhKcG5gdeKN/ixQ+r6Vl6fQa8S1ctU1snKfFIgd2WzvCiJjmPdZpea02iz5wmOkFiEZ2xZUuSHOOAxmnRl0C5WP3GCMG5rGplA7OCextPjO9++AYeuCdYaSSNxL0HcEosdg/P0EhUBgR2o28xlLIfeZKXJ7u0etBR4om1K89eetXRi1IsfGAwT+FVMonNbqrP72+B5bPiH3h1kz0kJLA+0Hf5iBbsgceXuZZTOl1IBhiH0qzm3EzBx3pXfsX1Hhu1XHsT7REKh6MV7ZknNk/eGV0p3CeZPcqqCB30sAwosqRgFk6bebPC0pB1swTCcMAcW+xuFir2VQg5RUfodR5OpNiWfWn4NngssxORAxnEHQkny1TDJGeVTwtBAajhB4L+xk3ChqR7lnzBowUOz/ZwZ9DfAhhH7NA/QJ4F3mSptwxmEzXujP1CK7Rwza94FPMJNqqlrGn9tyqjbIgdTJDX09lDNSbZTDIifVOJhgo3IOjuF5WqSHdgRmrL/Gr+mEuv4pTk2W2WUFVen5n9Axd5W0moXxdq9qXif/9WlkF5YKPYWqRyY4Iw2sqEgTl2mloFEDRhLVc6zEEMAO6PKeTA5
- M+ZYBC2I
- vDmyiXtfycHDq0v5HH9PrT8Vi3AUAnLinYm3SsZdFzDC8EFxzIQNkwqQX+ae++YIesnXVql8yk2+MVu+/0qkcUHqeLZL/Y3Qxm8r+e94zS9/KyJZTP5eowjSrTdesHICXvzqMPlOlmJ/77DMxTZnaJJEV6QPK/XegXY8M2t9pO+zzy/7s3FXhBVAdSnNrbQp8TFRtPSFv5ks3N6K5PYv/jBQ8qzIHx6wHXqsMsci5jaWp4B5OlrpmCAl8dleQ2EXwOI8kpMhrEdzKAFIc/FP/OLDnnw3UPfiP581VwsnHjsA5IQYw89jB5H/vrvfTrLQZze+kJHmQMepOPR7jciFHPKwlzMCtrK+N3J9LEru2rYINETOcpIsrMe1/+KBi8BtiFMIhZmiTWCkShg8ilo43G2TwPXtikMjJ6LW4eQlaLYwefpOXjCaszqJ9EsB6xFFJYhyRqMpk0RL95/33YZEfGWsJwHFCNtBuOuThhaWp+QxFlWthioHR/+7hsmf6rbBsnx2nGoqkL09cVchqoBXhDng3z+3q4Ats3E6MLVplTqP09kNQo2s/X3FmkFh3Trta1X3dgEKE5X0Dorey/jNm/z6RfFxdwG5sfAw3AiG9LwXWfQbv+TzkYm0GDJyPRl9tL25P2UpRkDuPUz6mJ/yUBCtXzbH9z+cqmdZMvz/Ix3uqDrhxlLqXZUdOUw==
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796179809-5673
+X-HE-Meta: U2FsdGVkX19k7QiqnZzWrHJrwvCg5PC59cXhY8yvjkDI3k+OFObDKladmzh2o1hOszLhTSk/tUhguuRjwDXUX5OnwAUKI+XeysKJoGr988ArWgNLEcHmhiszklvKnJelWeQ9W98+sullATeT9sFqSWUoOa2gRol/mfQWbjsEd7S/bBV2eC400283oVPQC4XkvaFlTBgTz4zGyxf4Ka+eEx5PpEZ02DdCSNLg1iGZCEQUZDN07oEmBUPQwZncFSFf9wQGcYx9PS2Pzb+npogQDa0LDr47X0KTSqzHQwQBfylm+ClRq+oosLwC3PcGv2oZBs+uwvdu4GejAKx9pXuMcjymmSv8Zgyr1ZzAPtENyMmUQLGRpsyz/tBqEFFhzJ31PdQiRx50Us9RRg+HRSuHijQcAUKUlVsw880/A55Cgr+NryG7ZiuUeYeCWclyCSN+UvOoiku0fxmpvjs67UifCaTDf6bNqx380nsTfLkACdsbOmxMFlbl9SjmXpOBVdDfeKaAdUm5JPV3TD89WtT8QH4HgxFETcEko6hSslB0vEiq6+mE2P6TMa8DblMn/lGQd03ZDzavmwYcoWJl2AvVZOgOTlRYLtg3LeCBejY2WiQPxEb0S9RT6e0Mmjo04HykIvnT29wAC8M5w3Z0ZpyrfX4zYRJphV+mYWnpP9AJY7hrIJpPSoa9Jhcqz5haHBDUPuE/HXqeS3em7VAJPB/INOMcAkdHH2P3ox2G63YNormMY0ShO15E1ClVMj9F+a4BoXelGSJyVT/eIANiM+SbwGslmWD+ZciMPqtAgVpEghqwBCklepj0b1c2FPFlkILwfa4CPE73dizzyolDXdDHl4NoGKmj5VfkTdJP5w0pTnm3Itp+OH3ScZ4KpgFOhHlyU8HZTaApFXWg71MsYAw/Jw1eSXCrEEHBrb3lzj+czlmlntU8QBNrdehuaEfIRv+P72KrBajny+ErkheYLlY
+ OtOXAuAe
+ wQLUuiNJpLC2gmpfaT/jEOfBLkdRzlMUnFRg5UC3O8jAAKRY/IjKWlJWUQBmh231wuLH6j0tQJDLc8oPaKZtK8MLtRQrQRqheyrVT4eJoT0DCq6gZKNwsJDwQQ5G456RgW27YAOyuhhaATJikuJUVd6c9OpwUxd/6SU3izBEZkMb/AiTlKhcqV84hYJxgB7wmwIwfOQXrV/Il/sDS1RReQHAVtLonWsWmp0EsgmJMGkC9KZ7j6X9t1kqWOsO84T1FmPe9miVwF1kXiFFQEdsWYOzcjnKDJQDSRXu9cmGSGaKiaPKqtzQCe7yxAjgcMjajAf+HzgwM3NiNP7Dt59+OzsPeRnbdZQqvPJxJgji5QwjWVWZVg0Q53Ru8k//v0FTzZ3SVqdUAb/umD41DRWwEBR3WZRrYM7aUStkmKAO9y4TsBra5uZ4IMA3oOUMTtjbASuMXgK2kxR/9GwA0R3s7N4/Ntd8rYMWxdec0hQ+B1GaMiBeCd5aZSZaUUFsjrunvPTJoJMaxaTpxk0wkKDXVzTszgqOU9gQIb1xP7NeKMwZzaJ6odlMwxZ99FoJuja9bIYjdIHZDvjdFrj4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,51 +157,123 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 07:27:48PM +0100, Mathieu Desnoyers wrote:
-> Mathieu Desnoyers (13):
->   sched/mmcid: Move the execve() hooks into exec_mmap()
->   sched/mmcid: Add the allowed CPUs of each joining task to the mm
->   sched/mmcid: Serialize joins and exits with affinity changes by
->     pi_lock
->   sched/mmcid: Give no concurrency ID to user workers
->   selftests/rseq: Test the concurrency ID after a failed execve
->   selftests/rseq: Test the concurrency IDs across ownership mode
->     switches
->   selftests/rseq: Test the upper bound of the concurrency IDs
->   selftests/rseq: Test an affinity change by another process during
->     execve
->   selftests/rseq: Test the concurrency IDs after the affinity is widened
->   selftests/rseq: Test two race windows of the concurrency ID mode
->     switches
->   selftests/rseq: Test the last user after an affinity change during
->     execve
->   selftests/rseq: Test the concurrency IDs with an io_uring SQPOLL
->     thread
->   selftests/rseq: Test the concurrency IDs after clone3() into a wider
->     cpuset
-> 
+On Tue, Dec 1, 2026 at 5:24=E2=80=AFPM chuanhua han <hanchuanhua802@gmail.c=
+om> wrote:
+>
+>
+>
+> Lorenzo Stoakes (ARM) <ljs@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=881=
+=E6=97=A5=E5=91=A8=E4=BA=8C 21:24=E5=86=99=E9=81=93=EF=BC=9A
+>>
+>> NAK. You're not doing this. Any of it, sorry.
+>
+>
+> Understood, and thanks for taking the time to reply.
+>
+>>
+>> On Tue, Dec 01, 2026 at 09:11:31PM +0800, Chuanhua Han wrote:
+>> > A later patch makes the MGLRU aging walk lock VMAs one at a time inste=
+ad
+>> > of holding mmap_lock for the whole mm. The walk only tries to read-loc=
+k
+>> > each VMA it finds under RCU, and skips the VMA if its lock is held for
+>> > write, rather than waiting for the writer. It does so in two places:
+>>
+>> No.
+>>
+>> >
+>> >  - While iterating the VMA tree under RCU.
+>> >
+>> >  - While holding a PTE lock, inside the RCU read side critical section
+>> >    of pte_offset_map(), to hand the VMA lock off to the next VMA in
+>> >    the same PTE table without dropping the PTE lock. Waiting there
+>> >    could deadlock: a writer such as mprotect() takes the PTE lock
+>> >    after the VMA write lock.
+>> >
+>>
+>> No.
+>>
+>> > vma_start_read() does not fit the second place, and is awkward in the
+>> > first. When it fails, it leaves the RCU read side critical section,
+>> > which the PTE table mapped by pte_offset_map() depends on, and the
+>> > iteration has to look the next VMA up again. If the VMA has been
+>> > recycled for another mm, it also mmdrop()s that mm, and __mmdrop() is
+>> > heavy enough that vma_start_read() already defers it until after RCU;
+>> > it should not run under a PTE lock either. lock_vma_under_rcu() and
+>> > lock_next_vma() build on vma_start_read() and, on failure, retry or
+>> > fall back to mmap_lock. The walk cannot open code the locking, which
+>> > relies on helpers private to mm/mmap_lock.c.
+>>
+>> NO.
+>>
+>> >
+>> > Move the body of vma_start_read() into __vma_start_read(), which stays
+>> > in the RCU read side critical section and returns the other mm through
+>> > @drop_mm instead of dropping it, and rebuild vma_start_read() on top
+>> > of it with the same behavior.
+>>
+>> No.
+>>
+>> >
+>> > Add vma_start_read_rcu() on top of __vma_start_read(). It returns NULL
+>> > both when the VMA cannot be locked and when it is detached, since the
+>> > walk skips it either way. The caller mmdrop()s the mm returned in
+>> > @drop_mm after dropping its spinlocks and leaving RCU, and, as with
+>> > any VMA found under RCU, checks that the locked VMA still covers the
+>> > range it expects.
+>>
+>> No.
+>>
+>> >
+>> > No functional change.
+>>
+>> Not true, you're creating a brand new API and expecting VMA maintainers =
+to
+>> maintain it indefinitely.
+>
+>
+> Yes, it does add a new API.
+>
+>>
+>> Also to give you free review time.
+>>
+>> >
+>> > Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+>>
+>> No thanks.
+>>
+>> As VMA co-maintainer let me just make this simple - I am not interested =
+in
+>> changes like this from unknown people, at all. Sorry.
+>>
+>> LLMs have changed the landscape. Do smaller changes first. I have no
+>> confidence you understand any of it.
+>
+>
+> I did use an AI assistant for this series and should have said so, sorry.=
+ I'll start with smaller MGLRU patches.
+>
+> The mmap_lock waits behind the MGLRU walk do cause frame drops on our
+> phones, so I'd still like to fix that at some point. If the MGLRU
+> maintainers have a preferred direction, I'm happy to hear it.
 
-Two minor non-functional nits:
-- In 02/13, mm_alloc_cid_noprof(mm, p) still takes an unused @p
-  parameter.
-- In 03/13, sched_mm_cid_remove_user() adds lockdep_assert_held(&t->pi_lock),
-  whereas sched_mm_cid_add_user() does not.
+I looked ahead at what you are doing later in the patchset and yeah,
+that's definitely not something I'm comfortable with. Lockless VMA
+walks are quite complex, just look at the lock_next_vma()
+implementation. Speaking of which, from a quick look at your
+walk_trylock_next_vma(), I think it might have been much easier to add
+an option for lock_next_vma() to not fall back to mmap_lock, which I
+think would have been enough to fit your usecase. I didn't spend much
+time exploring that direction but it might be a much simpler change.
 
-Tested the full v2 series on edf8ee401674 in x86_64 KVM across KASAN and
-PREEMPT_RT kernels (both with PROVE_LOCKING=y), on 2 and 4 vCPUs, plus
-W=1 (fs/exec.o, kernel/sched/core.o) and CONFIG_RSEQ=n build checks:
+Also a side-note about drop_mm part in this patch. In [1] Lorenzo
+recently changed vma_start_read() to use mmdrop_async(), so that
+"mmdrop() is a heavy operation" thing does not apply anymore.
 
-- All five mm_cid_*_test selftests pass with zero failures (on 4 vCPUs,
-  mm_cid_bound_test cases 4 and 6 skip because they require >= 8 CPUs;
-  case 5 io_uring SQPOLL passes).
-- CLONE_VM / vfork() allocation-failure injection, lock-wait signal
-  tests, and ptrace SIGSEGV-suppression tests all pass with valid
-  mm_cid and no kernel or lockdep warnings.
+[1] https://lore.kernel.org/all/20261124-vma-read-lock-mmdrop-async-v1-1-25=
+7f99f551de@kernel.org/
 
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
-
-I was assisted by an LLM agent.
-
-Thanks,
-Karl
+>
+> Thanks,
+> Chuanhua
 
