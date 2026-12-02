@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58B12606A323
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0C4E606A32C
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2WtoCXt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhVg7ZOc
 Received: by kanga.kvack.org (Postfix)
-	id 51F736B05FC; Wed,  2 Dec 2026 07:43:24 -0500 (EST)
+	id DD4B26B0637; Wed,  2 Dec 2026 07:44:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4D04D6B05FD; Wed,  2 Dec 2026 07:43:24 -0500 (EST)
+	id DAC276B0638; Wed,  2 Dec 2026 07:44:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BE9D6B0631; Wed,  2 Dec 2026 07:43:24 -0500 (EST)
+	id CC2846B063A; Wed,  2 Dec 2026 07:44:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 17B116B05FC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:43:24 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9F05B6B0637
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:44:08 -0500 (EST)
 Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id A6C7F402C4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:43:23 +0000 (UTC)
-X-FDA: 85499008686.28.40069FF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id E9CC1180007
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:43:21 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k2WtoCXt;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 24369A7C0B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:44:08 +0000 (UTC)
+X-FDA: 85499010576.28.8C5985F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 5409E180006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:44:06 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XhVg7ZOc;
+	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796215402;
-	b=8lgqvzz+auv4SGkfUe1WoRfXv4bkm19BsemARrM4FkzBBDhvR81+dsA4GYULEJy00nmoZW
-	+JioFHC6RzOk3RVfRIB95LjBynjAKen7byJDYONWlXWl1nRYhAZBDTX1pOHf57sR6I2m5e
-	bNtLlrcT57tc6rKetUSiu9qGybu9bhE=
+	t=1796215446;
+	b=yJ29+b5MNOA7tS4bTFugw8Wez1sV0qPGc6IHzKn749dPxPEfMGA8yD7Ie+toUsF9PT/GZc
+	Dh3Kr+ACzo2H1pvA32/5XkrCXpcZRBw7CaOTUadWqe7ASuAE0g/m+FybacsKI2+7P0c4QK
+	OB+kHVAxH3T3WnCVzm2Ej2bagiLKTM0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796215402;
+	s=arc-20220608; t=1796215446;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zCK4opixPDLFpDk69RoplyC+FE9a0ztBhj2OWP5v/Uw=;
-	b=h+hhqSJ50H8A6FNxw4iM0mRJLcwf2zc3BvVp6MEbiZKhFeYpXPZjR0bSBMBn6ALP08yEoI
-	zAd3MetflozAPSfF3Idhs9iFK79I6sdKYrKH+JkWzCGNtWSRVuMUrCn54tqf3e8+y6L4EP
-	sJbpEfSRfExPujSqSdJ1Q/5OWvfoLEo=
+	bh=davNcFAXzz+Wmv6fDrbII/N49TIeETJmhtGHe+f/u68=;
+	b=YizNIf1q2eR+5PpnZb2YyfFvLx1YFCnADOGBw5v8u9H61ZQfDJ4mS8jranWkrA7vAa02N9
+	kSebCCrYPSfnD0SVNDYJpS5booTkFY4ygPFRaVaqYiN4i38beM6UC9/anRdWH0XIoMRkkD
+	cFVGXF5D80Nc1vB9/qqxCqAtr8aUpzQ=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k2WtoCXt;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XhVg7ZOc;
+	spf=pass (imf06.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2CFFF625AB;
-	Wed,  2 Dec 2026 12:43:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5761F000C1;
-	Wed,  2 Dec 2026 12:43:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3C3D5409E4;
+	Wed,  2 Dec 2026 12:44:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04F01F00893;
+	Wed,  2 Dec 2026 12:44:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796215400;
-	bh=zCK4opixPDLFpDk69RoplyC+FE9a0ztBhj2OWP5v/Uw=;
+	s=k20260515; t=1796215445;
+	bh=davNcFAXzz+Wmv6fDrbII/N49TIeETJmhtGHe+f/u68=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=k2WtoCXtHbCMtd742xHMVS0bk5vRw/DZQZqEQzuxGOEgQU9bn7BSf3MWyraXNYWPg
-	 BDA55qHrkRZ/U5aok2LnFZUDB/tmFgU++Qcivou4q41R3coygiR7yQubC4E7hGuOc2
-	 AT3wERcPNG3g0jRzQiMDGyTToa+wLfrq13e44l1u60IMcXhp5b0I1+LjcNiBTJOhBE
-	 hsuo1/s0iH3//FaQdheP9N0mX05lDKWoekEZ3r7LIwFtZI3zFp1K5XoZQuEt2pNw3j
-	 8oSN1T8Gb/HkQxz3zm1F8P0Z4zTwOceUhyH6uEFAhZ9TcMhSjnhN7JmgqRPPQxymo5
-	 Sm4SFiIJuPROg==
-Message-ID: <0e2371df-698f-4086-8f02-ffaaa339899e@kernel.org>
-Date: Wed, 2 Dec 2026 13:43:13 +0100
+	b=XhVg7ZOc4OZOf7Omx4HqFyt74LN0dcZ5yx2/P2WyHAUJCxTEqupaDvgrX1Sqa8MSw
+	 9aj71Ib4hIvQIRVL1C4HQmn9WTcKxToZcGs4Tr9tpwXsbrgjCyP+qlV1JnASIHvuNP
+	 7r1fOLhrSKHWI1kWImBBZw9JmBHyWoPHdOeZ9V/RTPDbjFdtRpWLcLP8Xtb7OhrVu3
+	 xg1wOgTypPkcuC6XDRmBVfDCXKZFQGgi8DZLv1gsW6ODDGdDKWegq+rxHZ/3hSe+wL
+	 awtDzDkDPxrvKTWHojgWvkbMCTEKB3ckXDQakzGXDk7MdhtnLgsE1R74GUS7BTpRfJ
+	 yrCuS8UL+wT+Q==
+Message-ID: <75585a43-4a83-45af-9d13-0056019cb7c5@kernel.org>
+Date: Wed, 2 Dec 2026 13:43:59 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER range_init
- stubs to inline
-To: "A. Sverdlin" <alexander.sverdlin@siemens.com>, linux-mm@kvack.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, stable@vger.kernel.org
-References: <20261202121602.3159289-1-alexander.sverdlin@siemens.com>
+Subject: Re: [PATCH] mm/cma: fix handling of free ranges that cross 4G for
+ multi-range areas
+To: Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Michal Hocko <mhocko@suse.com>,
+ Vlastimil Babka <vbabka@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261202113910.1412130-1-rppt@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +119,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261202121602.3159289-1-alexander.sverdlin@siemens.com>
+In-Reply-To: <20261202113910.1412130-1-rppt@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: E9CC1180007
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 5409E180006
+X-Stat-Signature: 35q4tuc49fftsht7c1d1z1yd7fxrczmi
 X-Rspam-User:
-X-Stat-Signature: yk7jrqohi7skgbdm4jhzm1zn49jm85dn
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796215401-742764
-X-HE-Meta: U2FsdGVkX18HrVROztf5x9VFhLdR9UFzRBpsvwhns0oCeXfSDtVwQPH+mrTnDLiFbZUdbzrFlGsNTNbN0ytW6vXpkFZX2uptg4W3t8hjuSyrXZN53EZ1agQ1aJpJvaFt3xYTSEalT1ddEHkhmIhhaHPEVdVgP1jd/TbmKezPEenZodGPI3X1AacNlV6qvzmf4gVSfWIpPSx0WRZ16KirrUREFVMKi8G90vQogDqeymKa1DfdfVjm5z95yAzPtefVcWSo6KJ/dpdfOYYUdjmKoOoaNKSmzEOI94jC1r1j9F3a0RrXoPjAbCUVzj6nA+MgVIxg8f0jdkZMsItNgWDoLPo8ZIFxF8oy+/xCyMJwjpTH1t4dsyQSQUAUngImuKQmB0HbOoqfG6exVYhJ6UzGPAazKl0SzYVrR8dStj8u05G0AjVAhJFwrDCu20mGh/NMbhdZePWlZjt3WLpglKLVlnGcX4ezlG8F+VYqtDCOJP74ILKQDZboPv9qOKbIQX8u12ycc1SUUvRTBXRJJAUC9iqb1Z06bx858Nb45QZmk+/i/IMyDPJ80kME+j/OwwewYAZdTp9FMx8pGdkjhr2TMeKmsyCEpE2fcXvRt2V4HDK1xT7XRO1ThtRKx9NUY1ippdgrJov4B4B768IYHzhYskJZguarAiMEZYMBvaIlXvqZNVkcPD0iX8yftp9PCk3ZfbMzAt0Kti6/TpuuixxBTf/QInGnXybVWhScq97nwQLuxs7RyaYQxiOnkDjO4ISrEyyrGIF8QM5peEXYqIV3p44XzHJK1E/h2x/dbSJ7ckb2HvlKE9XtHp2QYkobZHcC+ncAdD/P1zhT7d5qQztLOqiN5ZxFrAh21Z+/nzQVmI2LWw140ZltZ8JbIo1Wv5a3bO+kD/77J8BUfL429eAviQNvKSA3jImSz+zC5sh1/XehsW9Iq9IVOBQvQ/IhiHV2KX+zL89hlQzUT7f4Xy0
- DRXMODxK
- /1r0pT4Gyjgnv6yXpp7LABLStlxWeDdygujtkvvCj8ZaTAld2VoQtEYQQYMZl8C4WH9cdtk6KHj7WrMM1vXYfwHEA1u3F33832QdDc2edaXdJlQSMfW7GaN2X+b7ok2srxvXOeIQV/4QYcPRdFtWKWpa+N4mI+jWaifU/qg7Q9In/yCXib6gWJn4IKaoL4SuhgUxueUJ+HDdeipv0nqzbwUuaaG8B592C2w4qmlBxcO6lq1XmTrjqZn2l0+QYrHnXNi7B3yb90YZwos0teEbvGFI8jnVXFH1E1Qsdm1DYeKyBjQ5soWmP74kKJwOycUCPX6k8EM8Ja4+gqhvtkCUkLGRq6ATfpd297/3hCZj9IeApM/DrTZWVZiQZdm7Kb8dlbMiErLg0+F8PKXMgXkSsAd53l1EbW1iRIhhHAXZhs0qvPoTz30R9zDdPGwj7tBFPLHdfufPBH76+CCvi3TgpawmNZROJUMerZj0yU9u5l0JISse+Pu1bByiOCZqRJ4UlMEAo9V2q2QjftZxAb+VmAht9picojoYKbm2jn/VNodCfFMdj0KSRuDaSb+SZxSK7PCPgdjC0QEdtHHFQtKEUmI500ubbWqrAbm1dFgjP11qzrXg=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796215446-266627
+X-HE-Meta: U2FsdGVkX1+1zEEsX9bnObChSSYQPsuo+n3f8lJzNdxSmhm8nGx7e34B4gtnDTWPzKjUE5fw7KBU1K+Y5M/v75W40LnvBfUN6ZKLfUkPmAoxT53IOtIT3UvZ9f6hOV+lVNUa8q8KN+PhH+va9Yxx5cev/k4/6tdLC2S/nq3RcJdiwi8pUJcUu6RaVUI5k46JZsRetHrEKfBQ0bo/6T9yorWbsF2wTbZdTqdTK8ElnYNWFugT+0K2OdkrxN2+EAQByQ8NvzBAwG3o8/ZrO7f4me57qr/1QBYEigDrH75QcCidaCwR0uYzcH+BKGoZNlhXGzLL6j9+WF2zMxDyJnev/Gvg0DAXIUaavfZJ/Z6qJILpoYgsSmCcjuuWGDgl9Pse/bOwWehZLxhPf9SWtrkTVQ0e6IptN8UTZ8Cc15oFiqXz/fg2FTD2pQEueG52oJWesflTcrhQT9czz+mKjMMOqA2QCNgnA2Q4hPa4wQo+WhkF7upNsVu3+/EJTz+w+KrzOl8/0Iz0lO3IU9i4m7JGcVkDmtNVBLfRt+LHCBFArBWiBqaBCzVsZJjbg2PHOF6ZZpZ4EY2EacG3gjqIJ3y6YiIlD1wNUztU6wClb3RTqwnA2yBlzFYl31fGiZF7ZrlQVr2EpfZ9Be4qNg18jJJyzvsbs+S0kHc+MmfFEWvZcvAfgfrLo9ALKgeCUtS6E9oyvswlQMg4wt40PCPtAlmU3+CsC+qr4Zwd/+ISegopigBiiQymsm0N4QLJPiok9yLg76hqvl+PV2gmsUY8uG4bTqHgXWaSmZf9O5Cg3HsKqtTNVG7CR1bBETwDkCgpGkSUuJbYsFMQBFT6MRVA5oWSHYaPEftaSgDFOJak3drrNAqpK+MjkzH7qE0TVCgwIuYfJNV6SwPEFdtPQ97Q7RSWCV/B057iRvTsRPLI+zGOVcIe3i6xZ/wQmk3mlFY1SD5z9cn/JJux7DhX+WH7EkH
+ 2h4m9HAp
+ /P7jw5IhMRWqEjRAAnt2Mx9Ro1lQVWvCDr0Or3ywM/bYUmOwhXgGVe0jG6+v6I58tHOTw+oAQUzTEKjxlq5zBNmXiCvMrsqBdHi6idEqS8R19DbLtcp3E6L6of6+BWYqHMK7F/RWd7wNRpiFal1QHT7MiHGzep2IqJcc7UdcPlkYDLcDXhAju/YTCqq6PAzwguP3dTeDArPG+4wlRXuNzgNn7MUFuhJYTg1lQ8UfBrLFY/RNOzAYGSK92WK+tnwwfHE/CDGtnw6TdKacVfrQkfmXn5R87VZtZSB7C8hQeoutk42g3R7TLd8mQsNyTwPG8Jq4LRwjFz0gf75WQkr8uy1wwcovUGe/emBhjx4h4xv99f8Wf2YY0kKVuZ9Fcdf0pBwipC35/m33wBnBJzgSD0+FHVxFmjTrcVq3sF0qaZs+g9iKBDjVpicQOAGJp85YRZPapFOk01ICuakTUJNmMdJlOI/FMHYbNV1cE1//KOk/g12grv6Mmj/zN0wG3HHYCnQymzwe54gHVe1kZfaCqJRjmy3qc4BiiGyqh5xDu0PgDRF09qXclrLKYbck+9Tilfjum
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,26 +142,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 13:15, A. Sverdlin wrote:
-> From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+On 12/2/26 12:39, Mike Rapoport wrote:
+> From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 > 
-> Without CONFIG_MMU_NOTIFIER, mmu_notifier_range_init() and
-> mmu_notifier_range_init_owner() are macros which discard all arguments
-> except range, start and end. A local variable which is only passed to
-> them is therefore reported as unused, but only in !CONFIG_MMU_NOTIFIER
-> builds.
+> Multi-range CMA areas are placed only above 4G. cma_find_free_range()
+> enforces this by skipping free ranges that start below 4G, including the
+> ranges that cross 4G.
 > 
-> Callers must not care whether these are macros. Turn them into static
-> inline functions with the same prototypes as in the CONFIG_MMU_NOTIFIER=y
-> case, so that all arguments are consumed and type-checked. No change in
-> generated code.
+> On systems where RAM is contiguous across 4G, like QEMU arm64 virt
+> machines with more than 3G of RAM, the largest free range of a node may
+> cross 4G. When hugetlb_cma falls back to a multi-range area, it cannot
+> use any part of that range and the reservation fails if the remaining
+> ranges are too small.
 > 
-> Cc: stable@vger.kernel.org # 6.1.x
+> Use the part of such ranges above 4G instead of skipping them.
+> 
+> Comparing a phys_addr_t with SZ_4G causes warnings on 32-bit builds, so
+> make cma_find_free_range() a stub that returns 0.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/bug/linux-59c2cbb5-4dcf-49a5-90c2-72f5b734d510
+> Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Stable without Fixes? Is this a 6.1.x-only fix?
-
-We usually indicate that in the [PATCH] tag and describe it properly in the
-patch description.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
