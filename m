@@ -1,88 +1,179 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFB9B606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 21:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6790A606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 22:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDvsIEyV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D9m4mhtS
 Received: by kanga.kvack.org (Postfix)
-	id A03C16B05C3; Wed,  2 Dec 2026 16:59:14 -0500 (EST)
+	id 74A296B05B2; Wed,  2 Dec 2026 17:01:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B4166B05C4; Wed,  2 Dec 2026 16:59:14 -0500 (EST)
+	id 6FAB76B05B3; Wed,  2 Dec 2026 17:01:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8A2C06B05C5; Wed,  2 Dec 2026 16:59:14 -0500 (EST)
+	id 5C2216B05B4; Wed,  2 Dec 2026 17:01:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5989B6B05C3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:59:14 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D33FA804D6
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:59:13 +0000 (UTC)
-X-FDA: 85500409386.18.E1DEC5E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 4FD8D1C0008
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:59:12 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gDvsIEyV;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 9051D6B05B2
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:01:41 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2471FA803D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:01:41 +0000 (UTC)
+X-FDA: 85500415602.03.D32154D
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 4ACD2180005
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:01:38 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=D9m4mhtS;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf06.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.17 as permitted sender) smtp.mailfrom=dave.hansen@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796248752;
-	b=uJ5r9CGUzYe8jdjVS3PWOsLdna3sENDjJMPHnpzrdGCHpiV/7TLjGxFi++7ZND439aXX6p
-	rqJn+tOEgYMajh9QTOGlEc/ZKeJ5LqVlArH1o5vZjVEdn2UKul/G0uyDbwt5+c3aCkeOkd
-	Q+VbYMkKZSNNGgjAvEJMQ+XI6uTi34U=
+	t=1796248899;
+	b=Mmhiuf3JWch2tZYAEIExC5DUl39x7PFcp+PA/vg6ERU3d7kdp1hFfKUfThISo/t8FH1seV
+	XR+IaL3IzDOAKqoQzwOqrpeTEbFWnq1MX6X5/PPxpxD1V7g3LkEdPdLw4G9MeTYZsX7fkd
+	8RfB/zVPAh+DTiKr2g1LXoWBoRVqtVc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796248752;
+	s=arc-20220608; t=1796248899;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aVgg9g9GTO+TWkUoW4p7mW1upvVutS+5Ykjwos2Vys0=;
-	b=FZsd1msKmTN8TR5ZBti7IaCQydWf3RyUMVns8AHE+6yG+4DYiGEg1ql4SuZc/Dn7gnfkVt
-	zqnJQOcnEPRWKkcif1Ehrdvg+qeQQA7tj7qCK5tnfk3GBepZ47XmqQIYdY4nC6+AzmaPiO
-	0HWfN0N+FzL1KzqfM79Z+qioVzmAE9E=
+	bh=mlv0hHUb5y7s2cCtkP375Jh1VdPJpyjLS4KmTtw6GNc=;
+	b=l1FXHqFUmvhAAMGEL59adi7Ymqv2MycTMbxMBN5Y2BB1sh6d4Rir7SQqKCd7qD1h6lQmoW
+	ClvHtlqyvhBcLT2CwDok0DWwIQdIHqTzrQYjOjvpZSvYEHiUEFCaJBE5ZEnfaoqP0kKn5t
+	wFgcjfZK6iKbrZw5zTM5a0ga1uk0b90=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gDvsIEyV;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DAEBA6012A;
-	Wed,  2 Dec 2026 21:59:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7BE1F00893;
-	Wed,  2 Dec 2026 21:59:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248751;
-	bh=aVgg9g9GTO+TWkUoW4p7mW1upvVutS+5Ykjwos2Vys0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gDvsIEyVzIn3/WlE/7XCxHzI4tGTRyxRYqVYNOmW8Sh2uQP65OtWROde9v4uOPYhR
-	 4n1vmCgWc09AOnbvt3G22lP7NnBiljko76u37kQ6fZtFpaW5GlsmoEwOg+DB4S4bT1
-	 C34OvcEddxd89sm46tQN9YTW1yayDI8ZxHTCmAzqhekkk4j+/tmzyY+aHt8X8AKCKm
-	 RWZHn7lYHY/LkWI6s5u2Lijuq4kD3U+sqhsIXRA2KHfsXwqOO9RTpsSdlblpFO8LpS
-	 TFuUFNMydv0O53NXz0PN4TZypkjXMJI386vqf2tDAeyvIciRbLN6MAGiL8KNVVZ6DQ
-	 I9zFh1gkDRPTQ==
-Content-Type: multipart/mixed; boundary="===============6742239364527120735=="
+	imf06.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=D9m4mhtS;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf06.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.17 as permitted sender) smtp.mailfrom=dave.hansen@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796248898; x=1827784898;
+  h=message-id:date:mime-version:from:subject:to:cc:
+   references:in-reply-to:content-transfer-encoding;
+  bh=mlv0hHUb5y7s2cCtkP375Jh1VdPJpyjLS4KmTtw6GNc=;
+  b=D9m4mhtSHnG1crJnBBe3zgw1CL2ti4eVA1KFGD6VSfp9Q3X3n5QzqAEC
+   1sZgtvs+yu2TvMC2RE9fBsyRWY6hHg7yo9aBdqKxnDAQY+44nRB82SzJX
+   7CqBvfp+dMnXXc1v/D7362Ke1LodPqRHzeuO0mJHGI+V1nn3cUP9tzJUH
+   SW4J50/Zsjgo4KKy0L+oq4RTX0L172AxyGczjdQWo/j0OqqzGcr8pEIdT
+   1rv+Cdq8hf1cAFHs/B1iaDgCgFwfo94BBXeY7gfju1PLoO437d/dj0U5X
+   Of/FbOEKDrVgHK8DCVE0DY/P3Wb71DNTwupTEXVXUXh2fCmmivQiI38uI
+   A==;
+X-CSE-ConnectionGUID: sdrVY8+XR8SoaRlJAQ/gkw==
+X-CSE-MsgGUID: cIUXCWCiS9q0z23B6+EF9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5193415"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5193415"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:01:36 -0800
+X-CSE-ConnectionGUID: JRvqLgTPSlyNyhtHTx+3mQ==
+X-CSE-MsgGUID: K1YYIC4GRci9PSmbmGoyEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="15284709"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:01:34 -0800
+Message-ID: <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
+Date: Wed, 2 Dec 2026 14:01:33 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <eb3f5dd031c7dd7578071fb58d9384a1e9047ed555d8b4eeada77f7fd4188df3@mail.kernel.org>
-In-Reply-To: <20261202210415.517651-5-bgardon@google.com>
-References: <20261202210415.517651-5-bgardon@google.com>
-Subject: Re: [PATCH bpf-next v4 04/17] mm, bpf: introduce bpf_out_of_memory() BPF kfunc
-From: bot+bpf-ci@kernel.org
-To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org
-Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,mhocko@suse.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 21:59:07 +0000 (UTC)
-X-Stat-Signature: fttfwixk8q3itqnp88gokrwp54rzcutm
-X-Rspamd-Queue-Id: 4FD8D1C0008
+User-Agent: Mozilla Thunderbird
+From: Dave Hansen <dave.hansen@intel.com>
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
+ 1G page support
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+ sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org, kvm@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+ <axB5fhoV2W9lZmZy@e129823.arm.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <axB5fhoV2W9lZmZy@e129823.arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: s7hfium4tyoj5djp8gmjienabuw78pro
+X-Rspamd-Queue-Id: 4ACD2180005
 X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796248752-809489
-X-HE-Meta: U2FsdGVkX1/qbjW5PqSZI1c7os6O+SsEuVH7CEWtHxR/CtzfyleHnTCDB/kUNJZ+/yU086jRCpgKf5FZlQCi0ZmwdomaCcZgDWHkChWVSgaBsOEXw57YMAF8WqUp5ol06/arQUgDYEu70OytEiHq41mp0xch0s/skAh7JgpWuN1isW0iDablt6MZnVhcs+Bf2hg/C1iJaFyLaiKDrnY0qTnxSM218xwlphYyEmGndI6IsLafNR9GaQQy2wZfYvgoDZztdNuKlv3hI1ZQLpO9NLWKSgGHU0bSBH+ufbFWf4B/iAn8PM7YcAXiJb/o8REwVqJbs5vZ4k5HJVDDjZTKfLdJ38YmkIyplvTiFubsBJRt+OYo+PUcKb2Lx6AxkEv307a5y+WJjPCt5JXq6mzUEHQDg6dO1eyEA8YJv3PrH0x4Bx07CjgEopMBmu+ttrM3A0nfhrQlLkni179lsdQdb075o4i48XHv2+EYk3n2wjsmOvWrHYwBTi0zxkoyC7FCPWJt0U8Vj4Xmzwn0geKTApfwDgg0Ghhq0HRTNmslT6U0557RxuL2n7vUXwFi2+kpvwtoF8/+3X+zNnOid3wHitcNqiK18nk0prnx23E3tdr0hskkR5joVhjLGGgf7YzPEmeIy2LptUi4pUfWgfcLFihWqpqbQCsdaAKFRf4sVhbkZXykZJXUCr+PC20JnJvvtBcPhnezZYJqLP/Q6IEMRoFp9q1uO4OKk/9csk0NIZ9hM12Eb5QrhUvAX+kCTW0K7BB4P2aHjZJpp7SmO3+njI/TTjEw3K+j0esI1h+qD4ssVaVKMoUneAUJo0gcrxSVtzITnHsu/wNaxwc9WvbmzEBvfMJwzcYoqM33PUQfjfG0N8zouCl1yBchGz/5LYu6rsFbb4yYVBHJKNDe/XMF2QYbPrAx5I0No1ICAP2+brD2m3k7CdNYvVacrGDpzXzy0K0a9F8VL3peuXZEnY/
- ulN9fjm3
- vwEsFhI7ijoI9Q+Lj4tnLi+/e+sECdQzJL1M6ZKNI1X6hrw/92YzFyO0XCyqUkGatTkZVXZFRKh07HjCt6XaqffkW2Xzy+gj5udTVgoMXbAMEhRVDRl7ikk9q+jwBZAnq4EjSIh4y4Ebi9tqAb4Eb89TLpxpNiZSiXwXBPBzntamHUI7pNvtnQZ8bYGwzS9m0btOA6ssJr+UZhrE0FmrrNA7E5F1vrqLqGUszI9xL57X+pfciRPIZpUFVvmYxYctVz9RQJ0NxZVAzVs79NntTd3VsMB8ZMK2q615F4MP0FJ5YIQ0cQ+0+pcB6gtZOs7RcSK4pq9xkLvMNTDj8Mckc6kgW8tLhEzXSZ2x/a0KNfA9yT/ZfLEBJCeD7ZkJk3oxDhvDrZh2XhJvCmxOCxXYZORedOP14lKgw8JVthSGt7Y0qyzxg+AhoZOIItbOdSzdOAEVXmoQ2iYNMwy16qvQfEQAmVCYu9LUUMWuB8LTR/9ipfi+VTBLF6ZoVi5ByQlRWF9NB2kYn1ap20N0aV66RaQnpuNYUoBjXR+sL9aOfJMOF85g8zP+Hwh56hPHmXxZv+wRAQR8AOUBNn9jkQa0achDyVNBdxmuk51hdaj0upcHohLZ0wzrJKL8bua7gvliiVpTLGa7Lq+D0rjDB9KS+1pgaM5yTgUL5zmpLzxSjJK5tJfN06CWnIhqcrXXXr/Q4tD6qncz1554/BZX0oQ4EXDkYoD2y53n7zk65qaeB6G7i2aPGr4vVgHS18nlpjiV/UbN2w91JdjhgQ8U=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796248898-680765
+X-HE-Meta: U2FsdGVkX19o36ClfxjdJFgaJ9aqsd8xfT5/5TxbjeZKhVSZ0BmhztTWdmhpPDQR5xTQVIJB3cRXDO5zSJfg9+EFGl2onTwOCgk9H8iIK0VpcrxnOphvbTXeaQkbTrje67p8/P1LXqO/iOZCfgCfbD6luj2oxrScIMjmMdgUZ6j5JbzX2CBuKGQvdUelCaByXtyAeNcuSemFzM7Jh3qhkjeZAQ6C8Z5JFROgLn+wgqs7Lq48qGYE+oEf+VjBKEboaULtrCfdWf1IOrlt56LbXldmdL40PdVaj4PN4hSjqysJvyKKmdHN0TdycBl7mAXjB70mWTt9PenCIOhmUvSGjAXXG7dA4uUX4vjWAmhwzM8DUm1iwDzkPtnylk/3/86LBgxl0ZdWkH0Bn/kgd9DrU813YFTRjubW9IrOK4PwRgr8LwGAfuQJdzt7tVAGPyH/VuvAfKsajGAwX3++aQgwCzM8C+XyyftVcvxlfaY2fpFtBjOq01veDq5qR3/rv15Kdhzp8+P32Vivq6mydssxL7Rj6TGkIyksmfqj1mFLS/awHXevXdZSPmR0vu5dcgJ8eAFJKbkEmgHeNn4tEohMtw3hyu++iR8rIEIAoNerX4tWUu1lXGqQ7ONXDa7Yn6QGxSJNkOopoFnapFLdiVLNHEiN2vqZTaxSfL98z8j7Krzz6tHfZqSxtn9V7bSLIWsf9HeB8ATZX5tjPHg2rdf2/CM+2PJu8oW/RZiQU+Tspkt9Q9vo/jQLMYCfGmgbyGqdt7l4iX4Ne7fQNYAfFm5U9eOgUTHVkGyefcpuXHDzULE5lyHeD6jL98f92XhzZGSGEsfs+UGRo6e2YmpD7xYnx3FSl4HqDTQJJDHUny31f/ZWKffGCqipBPucRPu4Emthh2ol7aBldYsMiTQ8EE6vRlJBkHTy363O7w32Io52fyx4ItmR+UyUwaCCVrx67gTlS/kCc/zMAA952yJpRNN
+ 7kzVunm9
+ /688FSNnTo8fnAOaegsP3ZfBsFSJoZauSDKj1/sssGP1DV1+/8ZDLl3BckZZ4xGmdqsR0m1CPkKIWJfXqQ+LvpvVR4gkUA5388TpQNwb0tIWm4mXhF2bbSDUVxMg424jjR6ZhqbNNdQgMqZlYf7mLDJWKMsNCZaSYz9n6FCOti8vp80GGQF0dA99vEDQkwydcKCI73Yp7NCZyRTOg2Z4irxc6fGKK0BhNnBt+4ijurPS90sc6dExT2vDyY8hn3RGEz9DTRNVEXE0s8n75biLmWMZKQw+jVeT8KZKFUGx0if3m6euRriWtnwAzQOj0t5KVz8f/9v3OkEYTdLYd3r0gl1JDB0zckM2koUukxQIPgWwi/4GrqaARbXybo9RZV31Yqfyeb4LgUwXoHG41rMjyx88EU+xtLMLdSWEVP25IJ+QiFcM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,143 +182,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6742239364527120735==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> mm, bpf: introduce bpf_out_of_memory() BPF kfunc
-
-TL;DR:
-- bpf_out_of_memory() needs only CAP_BPF, so a SYSCALL program may SIGKILL the
-  largest host process; KF_PERFMON gate?
-- May ignore cgroup v1 oom_kill_disable
-- Questions about the retained WAIT_ON_OOM_LOCK flag
-
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-
-[ ... ]
-
-> +__bpf_kfunc int bpf_out_of_memory(struct mem_cgroup *memcg__nullable,
-> +				  int order, u64 flags)
-> +{
-
-[ ... ]
-
-> +	oc.memcg = memcg__nullable;
+On 12/2/26 12:03, Yeoreum Yun wrote:
+> +               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
+> +               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
+> +                               cpa->numpages - cur_pages);
 > +
-> +	if (flags & BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK) {
-> +		ret = mutex_lock_killable(&oom_lock);
-> +		if (ret)
-> +			return ret;
-> +	} else if (!mutex_trylock(&oom_lock)) {
-> +		return -EBUSY;
-> +	}
+> +               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
 
-Michal Hocko suggested in an earlier version that oom_lock be taken based
-on oc->memcg, so the behavior is transparent to BPF handlers, instead of
-adding the BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK flag:
+My LLM generated that too. It's a bit overly complicated for my taste
+and doesn't use pud_addr_end(). I'm also not sure about the double
+min_t()'s. Once the tail_end is calculated, can't the nr_pages just be
+derived from _that_?
 
-  "this OOM invocation is no different from the global one from the
-  locking perspective. Adding an external flag to control the behavior
-  might be slightly more flexible but it adds a new element. Unless there
-  is a very strong reason for that I would go with the existing locking
-  model."
+Does anyone *need* a fix for this? Can't it just be ignored for the
+purposes of this set?
 
-The flag is still present here.  Is there a reason to keep it rather than
-using the existing locking model?
-
-Matt Bobrowski also commented on this path:
-
-  "If contended and we end up waiting here, some forward progress could
-  have been made in the interim. Enough such that this pending OOM event
-  initiated by the call into bpf_out_of_memory() may no longer even be
-  warranted. What do you think about adding an escape hatch here, which
-  could simply be in the form of a user-defined function callback?"
-
-After mutex_lock_killable() returns, out_of_memory() is invoked
-unconditionally.  Was this suggestion considered?
-
-> +
-> +	if (oc.memcg)
-> +		memcg_memory_event(oc.memcg, MEMCG_OOM);
-> +
-> +	ret = out_of_memory(&oc);
-
-For a memcg-scoped declaration this calls out_of_memory() directly and
-skips memcg1_oom_prepare().  The in-kernel memcg OOM path goes through
-mem_cgroup_oom() -> memcg1_oom_prepare() -> mem_cgroup_out_of_memory(), and
-that is where cgroup v1 handles memory.oom_control:
-
-    if (READ_ONCE(memcg->oom_kill_disable)) {
-        ...
-        return false;   /* no in-kernel OOM kill */
-    }
-    mem_cgroup_mark_under_oom(memcg);
-    *locked = mem_cgroup_oom_trylock(memcg);
-    if (*locked)
-        mem_cgroup_oom_notify(memcg);
-
-Consider a v1 memcg with 1 written to memory.oom_control, with OOM handling
-left to userspace via the eventfd notification.  A SYSCALL program can get
-that memcg with bpf_task_get_cgroup1() and bpf_get_mem_cgroup(&cgrp->self)
-and call bpf_out_of_memory(memcg, 0, 0).  Would select_bad_process() ->
-mem_cgroup_scan_tasks() -> oom_kill_process() then SIGKILL a task in that
-memcg despite oom_kill_disable, without setting under_oom or calling
-mem_cgroup_oom_notify()?
-
-The only other caller that skips memcg1_oom_prepare() is memory_max_write(),
-which exists only on cgroup v2, and the series handles v1 elsewhere
-(bpf_oom_cgroup() has a v1 fallback, bpf_mem_cgroup_raise_max() handles v1).
-Should bpf_out_of_memory() honor oom_kill_disable, or reject v1 memcgs?  No
-later commit in the series appears to address this.
-
-[ ... ]
-
-> +BTF_KFUNCS_START(bpf_declare_oom_kfuncs)
-> +BTF_ID_FLAGS(func, bpf_out_of_memory, KF_SLEEPABLE)
-> +BTF_KFUNCS_END(bpf_declare_oom_kfuncs)
-
-Should bpf_out_of_memory() carry KF_PERFMON or a stronger gate?
-
-It is registered for BPF_PROG_TYPE_SYSCALL with only KF_SLEEPABLE and its
-body has no capability check.  Loading a SYSCALL program needs only CAP_BPF
-(or a BPF token delegating the type).  In bpf_prog_load(),
-BPF_PROG_TYPE_SYSCALL is in neither is_perfmon_prog_type() nor
-is_net_admin_prog_type(), and bpf_prog_test_run() adds no further check.
-With that alone a task can call bpf_out_of_memory(NULL, 0, 0):
-
-    bpf_prog_test_run_syscall() -> bpf_out_of_memory()
-      -> mutex_trylock(&oom_lock) -> out_of_memory(&oc)
-      -> select_bad_process()  /* for_each_process, highest badness */
-      -> oom_kill_process() -> __oom_kill_process()
-      -> do_send_sig_info(SIGKILL, SEND_SIG_PRIV, victim, PIDTYPE_TGID)
-
-That sends SIGKILL to the largest killable process on the host regardless
-of owner.  Repeated calls kill one process after another, the kill path
-ignores panic_on_oom, and no real memory pressure is needed.
-
-Commit 3e03955a6518 ("bpf: Require CAP_PERFMON for kfuncs that leak
-pointers or touch tasks") says that "Syscall, tc, XDP and cgroup programs
-load without CAP_PERFMON and can call kfuncs that give more than CAP_BPF
-stands for: ... bpf_send_signal_task() and the kfuncs of task work act on
-any task", and marked bpf_send_signal_task() with KF_PERFMON.
-bpf_out_of_memory() acts on arbitrary tasks in the same way.  The
-struct_ops path that kills through bpf_oom_kill_process() is stricter,
-since BPF_PROG_TYPE_STRUCT_OPS is a perfmon program type.  The commit
-message explains the SYSCALL-only registration as deadlock avoidance and
-says nothing about privilege.
-
-No later commit in the series adds a gate.  bpf_oom_proactive_kill(), added
-in 3beb2d6e2e66 in the same set, has the same exposure.
+Aside: It's insane that this is only used by efi. <grumble> <grumble>
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46974333971
---===============6742239364527120735==--
 
