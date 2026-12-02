@@ -1,121 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4325F606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 905F4606A32F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 20:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JkNgE0/+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTvuIF5d
 Received: by kanga.kvack.org (Postfix)
-	id 68E746B0616; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
+	id 81AA76B063B; Wed,  2 Dec 2026 15:07:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6660A6B0619; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
+	id 7F2BC6B0643; Wed,  2 Dec 2026 15:07:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5A2176B063F; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
+	id 72F7F6B0646; Wed,  2 Dec 2026 15:07:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 315476B0616
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:04:40 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id BF7F31404B7
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:04:39 +0000 (UTC)
-X-FDA: 85500120678.20.C18581D
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 0C1641A0009
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:04:37 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="JkNgE0/+";
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 59E446B063B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:07:11 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E5F59C04C8
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:07:10 +0000 (UTC)
+X-FDA: 85500127020.09.31CA348
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 58FF040013
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:07:09 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VTvuIF5d;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796241878;
-	b=iLCWaAdwAy1K2orSoNfvHYlOYGepxbZSgYrPnF+W3DIB8gTYwtLQxv8ozIAcD3e02SWFo6
-	EQeJQo2+Ux7MXzKf8DDgC/Whv9dB2l+n/10iCPGPJlpTWPwzbf9Y0vHlNM51DCWpFiymul
-	vKLJSzs+B2n6d9dOTYoYNbQcGikaaz4=
+	t=1796242029;
+	b=CVn1L8zzWu/S2MULPHBLMv48Jf1WBO/7Vu5dqtIuG21uTG/IT1j8aFFqNIyVXM/MXoaO2d
+	BFov2uyqknevI3TF5XsG2FChfDp5CsMfLMNgqVf3KTiowXiJxzRn6U0jYI3euLr44ndPBC
+	rGOU5lJ+FNEECRQMNZL0SY5nc9clz3I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796241878;
+	s=arc-20220608; t=1796242029;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AoGOJSQzkyikCQcPX2WlAIu3WzAqZ6ORKBLwlH63qyQ=;
-	b=vcK+m6NLhGpQfS+iTzxBuHLmYuYBazf/OHZXFKiY4G+FCaSDd4dEw06de8uus8ETmEk6Id
-	9HAwh9XxGX8H8qPyEmKaDCl1jFQWmy+x0llcmH/GYq6BOKKV8Le9KMY6G9qj+Ie1PnKOmk
-	Eh9rPX/0Pb0OLlcEd3TL+tgJD61Xv4k=
+	bh=FDe3mgVFcwQn17uy8mVfYgJ1JDv+cWBVZ7crIO0iNUE=;
+	b=GaWPqq+B3ZMa0YHTbr2z49ZFYi9dnYwsfwmlSxEl9+1ziy/Mgl7KaMt0c3xb9wVc2pCPy0
+	IAw80aJDB2ILhjW70i20EeLxhcfxOf27Aplt40qKery+GVf/8Zu0o9vXcY+xA+kjgo6Wjh
+	wjgVSBcxwPgmEqbiQtWts0ctMDCn1po=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="JkNgE0/+";
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=31HkQawkKCGkWLUNObHUNNVVNSL.JVTSPUbe-TTRcHJR.VYN@flex--penghuang.bounces.google.com
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b55f4f3bb8so9085099c88.0
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 12:04:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796241877; x=1796846677; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AoGOJSQzkyikCQcPX2WlAIu3WzAqZ6ORKBLwlH63qyQ=;
-        b=JkNgE0/+p1YQmCbpO3Tm2vKaQ6mO2CZ9yTBxe/NLnIdQ3+nJI73wKZqeyD7O/a1W6T
-         LIHIM3NSq/TaadOHGw+3ARcbWyV7VGfUDyC7tfL3gQsyePQGs21yfpODN7d82LnzKCFt
-         somirsKOLuDg/nZAeZ4FGwLPixsRjLoEiYlWEFXLUOaLX04jzEKtuFac3oNk1rBmj1AY
-         1u5qG8U12cAecnHhNitPYg6KG0gLQMKJ/w1OCQeP+27NJ3nuxKWI/UM0XM8g1ehVFucY
-         Sgm9xbtDR72wl8ep5U6o9UNbth7aQ0vRQGxdElF0lFMys9HvejIRwCVdE7MP3NMqXjBM
-         O3TQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796241877; x=1796846677;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AoGOJSQzkyikCQcPX2WlAIu3WzAqZ6ORKBLwlH63qyQ=;
-        b=Be2HFMMLzVF5P4Oboct8Afex4aNtoXcKMnJgaswuYB8VmfSLA9fOEjNv1mH7HRFnne
-         VAuuFtx3EEEdwFO8rIgt236on9rClL2LfuAXMGYS4z4167fnPaxlqYn1LqZMtyEUq0Tf
-         wR0c3EkWnZpQRoA/xDq6ltb21KTtyFCK1yCscaYE4fy7B2ULaBuhuuHGvsRckNpEUum5
-         /+J+HoI2bOy+Brs98aTlf7/fNYHUDl7UzQlxv2p/wMHcNvXUqAIg4VYIKD4/B4XvzTl5
-         J/BNBQH+sYTzIkFeXROkkd4EqlP6uzcVOszDQADRfkPe4dry9mMHPFDhIhyHZfbtGaac
-         kfwA==
-X-Forwarded-Encrypted: i=1; AL+hErH9miG01vmDLHTkpJOsArTqnkL7glxpD1YTtWgtDmceaX9LxQbnfYTwvGDL9+ZdZWgH4LvvKCc39Q==@kvack.org
-X-Gm-Message-State: APuU4Z9/NdVqkHmzJiEIOxPWJbEI0Y3yKhyDXOn0GHoqVrQxGWhahJw1
-	jCAdRhI/EhvyDurwp9aOfOE60ANAdVsQX+lGcU8ToFA5F/6AUPRVraMKhJy0fRfe9NqhiBC0MSI
-	gvYS0wkKJjPEuLOq1Bw==
-X-Received: from dyib9.prod.google.com ([2002:a05:7300:79c9:b0:386:b9bf:ecab])
- (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:6181:10b0:386:b2ac:1f17 with SMTP id 5a478bee46e88-386b2ac2832mr32150277eec.7.1796241876291;
- Wed, 02 Dec 2026 12:04:36 -0800 (PST)
-Date: Wed,  2 Dec 2026 12:04:35 -0800
-In-Reply-To: <axBeZylFHcLfAt1u@scheduler.schedules>
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VTvuIF5d;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2414961F27;
+	Wed,  2 Dec 2026 20:07:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2BA1F00897;
+	Wed,  2 Dec 2026 20:07:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242027;
+	bh=FDe3mgVFcwQn17uy8mVfYgJ1JDv+cWBVZ7crIO0iNUE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VTvuIF5dgK5zPabaMrL/8+X8Sr4y9vdg1pZCGkdht+o0SkOTabLcrCzWRf/yOxRSp
+	 1VmUNXZfr2a01fz2JODpBC6Hcer6peP5+EBs2nMlqjXYOjW5gcP7Cn2KhNeKnOT0kF
+	 npEZuw6H1rUe0zZZCjVXeNdXM2tsHWR8E2JMirxetdTOYu0RNJt/nvy8FqwezeM4Fb
+	 UCA+WgSf6fMXbgRrHrMttRS2qL0vTbtM0wUdUIkifub0znVIZQNGeEj8k3AADAu1P7
+	 pcTdUc+cnUI7+01TQ3WmUCjuHYS7vCm4jOEnl07HOKig7FeRKLtqxqc2w7EUV7a0Wn
+	 f8cDU/0x5BH6g==
+Date: Wed, 2 Dec 2026 20:07:05 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
+	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
+	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
+	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	James Houghton <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
+	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
+	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
+	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
+	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
+	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
+	linux-doc@vger.kernel.org, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 01/21] mm/hugetlb: charge the copy made at fork to the
+ parent
+Message-ID: <axB19FLEQFJUYZK2@thinkstation>
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261201062738.1047159-1-penghuang@google.com>
- <aw8ixo21YMqkLQe9@scheduler.schedules> <20261201211018.41673-1-penghuang@google.com>
- <axA_8qPG-WBr9t0l@scheduler.schedules> <20261202174912.648822-1-penghuang@google.com>
- <axBeZylFHcLfAt1u@scheduler.schedules>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261202200435.1156855-1-penghuang@google.com>
-Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
- high-priority waiters
-From: Peng Huang <penghuang@google.com>
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Waiman Long <longman@redhat.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, linux-rt-devel@lists.linux.dev, 
-	Peng Huang <penghuang@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
+X-Stat-Signature: 11yuzfwn51dj8kbnhrkpx9hbihj79ceo
+X-Rspamd-Queue-Id: 58FF040013
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Stat-Signature: 3hxx6hn48ubt9a5tkmtaqmezh6tmrkfu
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 0C1641A0009
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796241877-999625
-X-HE-Meta: U2FsdGVkX1//aW38DIncnqnDvvTGfhh87stUJfNdTl42sOuzQmB91hNWpL97LbeVyoq2mtIYWQtE3t7g2eyc8q4mg4fBhuV3n2KIAOR8Uu07mfQYbp7lheoKfZNRMIngEf2E7vxHk9TSQ+LwzbmF0uoqUzu3vmJ7l3pQ01EA4lLujUwYk/q4NDAdRpFtrozY5qi2sk2tekObLt4J7l4zuWUn8Ym9oDHWNj7EuWYVQOVL/kpnCUBKGaIj+OIgIjMmh+4OFowpiQu6j0959RFtZwnvwpPY8r4Fimv4tkUORLQb7IdB5vNe4Oe6nfX/y+TUwY5kr0DUShNGLg4yFpKwqXdYlqrBFdY+LgPJtkvCm2SwtpdonLybuD9Js75JTr23Zdj910ptYXAaddgFFd+5Co14HAmT8Y3VFmqu5G1dS2aqYN6M7wsVSvfgVaPJh+jlft615MfUeRUkp4892+j5FnzEHZeQ2SXYmBe7BBz9z7hjlQgz4PhULipy+uW62YZ7OVbRmOH/V6ZzUZhTWuzJJbd14PMFUD4m+HSGbLs0Q5Vi6RwPDERY4czXv4UDMkCQeljCo57NAEa6eLJ5uSZ4GDkXqh0OyUEb3o+DzeFNnDukjrGhfOzlrnQZE/gWxBqFA9Ow125TvvQAVkTrqsxrVwHIpWkv0SIf1WnRTD1a6BB1qNEtKFkhiYK0uc6SLow0Zwu+BLKwgomf9ntcbf9wMHQcNjyiqcVYoqUzgmidLZCGezBgqnwKKmaPX7LHN554sXh3yoRHjqJaQx+F3hXuuAgWMprKj7WT+elksHKr4jjUvB7hUrda7TyZX6V6/p4ZCvVbDarAS3fVrbi0ejGE+C+1yZis1jdPCTliH/EV9qm+rAN2PmxxRAHWhD/n0AkW6qxvXZ4u8e8XFcV4z90iavJx/xUFTllPlyfre4Y/1qXbD0lMiumZlcVVPtYwUSfciFsmvWR/BI7qK+OESOt
- retyy6Dy
- Sx3mQDAmonKYN3DkYK6qzqQWuSbrCSp9t78pAzBzXGGwEcvKnB7moHd/FKfMNVFurhSmZixT4Ta0fDk/3eplESuXwQt1S2IwOFEqG6+V2gnFXDSjAtRlPfi8feIwg8JrtwygA8ZSwgm9XBcd8p/aE0248zOGs60YeIS8noxmuEdRO0oS1FTqXT7uCdXjrQYxcE607KAqrwKm0FLpaI1E86N7JH0OXsTASqmlQK3jpOvhQSVzwr3YhiXNpLI3dvuldtXg4rFZ4ML6AYQuit8hp7oB1u2Q+0kuVTt2tz5AVFRyIhORUy5yEa2OAsb67zEl5rVO0i0ozAbln2ojDjOQ7BaWYZu2oXEzxwI/+2rlkJk5DCzIsqgJ6xi1wN28GAno++eNXXCqVGsfoCokbtNzCA1hK48ORAu1d1kmbqawqlv19BGglBSFFqIdmPd9vL4sdLFeyqtDlOpvgWHwHvlIiBR+ZsYzSQmeBtZhUCr2HZ7KUl0/FsORxPdUIOWzlFkZXWeUhwAUEqDsUvUygQ08R0MF7QJptrxi5gYBCAbRWPXJHDGQ5mpGeO5+jMz3LpPG30IDKVfH2jiNTTJ7V96qyTt2olJWA4TvslTl3TjZUBDUhwev+BfFkMbagdsHmdrKWhiKTvudwaexuGvCSdMbtomqnfNUORDGj3Gxmvcf7XtTG3qJYVRpvpW6VUsXorOSvUmpRig6jhOACup+Q3VLk3txLGRdMRwVLHdinwv/CmXJ6Bbo8BXhuVtNVxCx0LEFqGS+wTgp+lujuHvmOeA0/evqpQ0fRuQvAeo6pauV/KvjF6xU=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796242029-601821
+X-HE-Meta: U2FsdGVkX1/oCi99a8n2MpMlsZv7TTV7Ii7fDrwur3XWto0oBjRu8gM2PEO5e6PXBEhrVpritekXM51Wk8nKm2B/qtZZ5h4TXznlQCeKEx/EQAfm+VE4Svg5ykMo4qBxMI5Bc+bL8p65PTHK912+6PT1EMGKH9idVMHAd1N+9knYrMEtvyfmRWiun1+uqScrpf1pB97itMjNLzS6H9VZl9SvYCRW6pbKSw5U54HR9iNwbtlp/IqfsR/DmfBQYhDdmMr1WuGm21GeAyDJGdK1+qas+FL/8izkrgt83PuSxIeo1cbYJKDfsVy5BVs/20R3gBwntx72S+0GIsnWxcgS2ny2cbbBedLAWE+MpGp3+wkolLQWjB41+TWPu7hfBmJITs74CmR2x0Q9DENcaLv8SBCMcEBLkpu24Nwlu0N/bL2qWy+RyZ8N+z8XWsaEjKVZKBHaJOUmO6BEtDTD83e5odOIvqhhbAW2e/sDgUnuo1jG+kJUMP8gaSS0xfIJ9+IqL33447gGHQFm7j7Rl2ce+78GiyF0p/PWXLQF0JK8KXTSEpI/bAAeJRu8FWNtWDu3IoNByiwb7BkEimtIozIYxpm3gXYZc/UJLufYiJ5CCR3seh676bNe706FviWMd+2qJwqGfanUOhVP7na50ulFowcX3X4uluFc7A78pIUmLW/HgT7x7LOIMNi5GhjApld+exVpVFuClWiE4chP972RNl7ZkPraHfKea8ZydPT/h9H8iKxRuduY5M0PGOQueAECnNM9CwSyABqv0iVi2p5kyCB0oPwUNFWhyOxjCzTby9F/uvRSwLQXPLEw1bNTMNNQJXwKguZgSSv7wPm+zItSud1jkWMeLF9ksKeCu/rqO2h6Yqxyl/lFh9qGKg81YTrrIcWyl6LnDCpBKLUwwwRHE8FTgq6rjyQfyx78ISYKhoUYHKzmDFNh0UNwlRrBY0jtkfQuBkWqK62nRDrLtqM
+ 0nNBqYZT
+ rPKTdaFxmgBDuJd9/q7Z+f43SGZtZRRFFTMZaBC8WgGPIKwCkMQIRSjv/ZFjm780wsjKKKclV3DGciULvEeeKIbYSKjbdYKkPcGPgcusqeYZElXof1k2/RdR4P11jPAL+PHxCCmVA9inMOyy8VuGQo3ZEuu2u13K3+rfNFezEiZels+VGoFjNANoxC3CyszFYopvHe9ljdpdfGpDbqmIEvjfPjB77gTglZujdwmsmH1wA6EzeGoIfMpVEydDwH0L9ELxWLcEOFZnY/6KGWuKMUcHPSnLrcEQIATsnn45Go3wJQTN1qYsw9hwXjG0eT+62B7MCXQ9Kiv+ggP0Hk2mLftgp/zWT824tB0d9NIVpunCHkZifbu86Vdd0nm5oq4pRuYMkvuZCRaJqwvJM6k3+GojBilE0U3lNEXxId5r64+vfK945dctQfJ9Ej+MPNt5C/uIM+ftPlRlOLOQqkGx9Rb2Qi4kBfFnphxeFU/5LOZl7OLCme7g+1w90fPhKkvyfgSc3iqd0qBt68ZFfPiN/9jYTNW9NkVZSNcunTjXCs3hxU5fajbX372Q1VS2LyjUdMgc6iHn5NseXU1d8YtLZRmCQboFhgjsB5qlkn4DBOE0wH8I6cDqhAa2+6EqvuJCfam5p
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,32 +121,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 10:18:20PM +0300, Kayra Cizmeci wrote:
-> TB runs on TA's donation (weight) but TA doesn't pay anything
-> to make the donation. Normally on Proxy Exec, TA would pay the bill.
-> While here, TB does. TB is running early because TA wanted to run early,
-> and TA was waiting for it. If TA didn't waited TB there is no reason for
-> TB to run early. IMO, it doesn't makes sense that TA is the only one
-> demanding this, and TB is the one paying the bill.
+On Wed, Nov 25, 2026 at 11:32:59PM +0100, David Hildenbrand (Arm) wrote:
+> When copying page tables during fork(), the child is not yet assigned to
+> the right memcg. When copying possibly pinned anon hugetlb folios, we
+> must charge them to the parent's memcg, otherwise we can end up
+> allocating more hugetlb folios than allowed.
+> 
+> Let's fix it by charging the copy to the parent's mm, like we do when
+> copying small folios in copy_present_page(), introducing a new helper
+> function alloc_hugetlb_folio_for_fork().
+> 
+> This is a hotfix for v7.4.
+> 
+> Fixes: c2deb1356d82 ("mm/hugetlb: charge folios to the target mm's memcg")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Acked-by: Michal Hocko <mhocko@suse.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-Fair point, that's the main accounting difference from PE.
+Might be bit late but FWIW...
 
-One way to look at it: in the kernel, rwsems protect shared metadata
-(mmap_lock, i_rwsem, etc.) rather than RPCs, so the work inside the
-critical section is almost always TB's own work (like a background
-MADV_COLD or /proc read), not work done for TA.  For short holds
-(within a slice), TB runs its own critical section early and pays back
-the lag when rescale_entity() restores its weight, much like rt_mutex
-PI bills the holder.  For longer holds, TB actually gets the higher
-share during the hold and only pays back up to its residual lag on
-unlock (bounded within its cgroup share under FAIR_GROUP_SCHED).
+Looks good to me,
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
 
-So TB isn't really penalized unfairly; the real trade-off is the flip
-side, that TA doesn't pay anything for bumping TB ahead of other
-runnable tasks.  If you have any ideas on how to account this back to TA
-(or bound it better) without hurting down_read()/up_read(), I'd love to
-hear them!
-
-Thanks,
-Peng
+-- 
+Cheers,
+Harry / Hyeonggon
 
