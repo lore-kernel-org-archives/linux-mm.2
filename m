@@ -1,132 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62BA7606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:47:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFC3B606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 12:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cnQTeJsq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqlw/MX4
 Received: by kanga.kvack.org (Postfix)
-	id 84C386B05CB; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
+	id D4B1D6B0632; Wed,  2 Dec 2026 07:00:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7FBB76B05ED; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
+	id D22056B0633; Wed,  2 Dec 2026 07:00:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6EAF26B061A; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
+	id C380D6B0634; Wed,  2 Dec 2026 07:00:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 485046B05CB
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id CA92A80211
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:47:05 +0000 (UTC)
-X-FDA: 85498866810.17.891F531
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 970421C0008
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:47:02 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cnQTeJsq;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf20.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 9FCA26B0632
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:00:20 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 24A6DC02E2
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:00:20 +0000 (UTC)
+X-FDA: 85498900200.12.91FEFC7
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 2429240017
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:00:17 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="lqlw/MX4";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.132 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796212024;
-	b=uLTTi2KHlDRGVoHL6LhrQDZeE+b5fMMfM24CIuWUdSTnxrE/zNeVkYm1FcoPyu+pIkA+EO
-	HR2G8B1EapP7TxY+NwNWaKq6+s87elHNoB6a7B5UHEIdfoNfLGfSGb0Zm4ehdab2OOLDth
-	xw+kdq/PFsQoCM7J/s/O3GNX9Q0ZNGY=
+	t=1796212818;
+	b=XnS5fo8QtNjJRJOdyVVubMyYv2XJwbEFpIw26a7wMxx8FKH+h75Q1vJAiYR9tGyoN+AoF9
+	ltPqAT985pTOVvNbReWnMRmgMRSCn+w0ZHg00VHj13ZCXOVwfdjbsQl5U49/hqFv26Qydm
+	+iW7a4mqseSnp0MLOuU1s/cmkr8vKkE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796212024;
+	s=arc-20220608; t=1796212818;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3AVhcX7zdvFVmnxK//ApGlIX+BlFYnkW3n4U+CIxYvs=;
-	b=rl1wmPvFODx3Knu2x6QEi77taQc8riWFkIenHDSFjyp4OLEqEwphDOGWrOVcBA5QfKzKyf
-	ggG7wS7T8qckPXGgy3d99PGDwzt4yg7ELFt9KsovGSRV5nVVxs9YDao+LDXqcYlsH3OFla
-	q7towaMjMK9IiZ0xTMvdcdfXmdZ2srs=
+	bh=N7m7PdazUIRAtmFaQXT59UeT8xMXCDzn2yuIySzmzIM=;
+	b=0sQbKdtiFMLIBRS8hZeT6Q8c081n9x/QwywLfAYkHTutrg0OqRCHHlhjxGDmguG4pHeRsz
+	XHZd7AmeS1JpvIYAGgHcheKL0TH7AUg3FaYRgIeM6vK7FJ9X2UTvyNp+cX2Gd0xpCstu5X
+	ao9+d/es2MPGoUZda9e/rOC58yXVA9c=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cnQTeJsq;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf20.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796212019; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=3AVhcX7zdvFVmnxK//ApGlIX+BlFYnkW3n4U+CIxYvs=;
-	b=cnQTeJsqh4xwYjKX1fscSfLuSpHHKJzo6YqkMcPbxlmh1Tc6pw5U07ejMRdEr2kcA2/rRsPvEMlLSp6dnie7tSsL14RwqlJ0c/PGbbGeCWUUG/w69cLj2P9lTXy2tqqLxZHqigs8prD3wctTue5Myiv/QX/H6FhZ20hchTdE/7c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R731e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XGAFJuz_1796212013;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGAFJuz_1796212013 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 19:46:56 +0800
-Message-ID: <5a59f5c0-14e9-4d0d-b039-97c179ac44a8@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 19:46:53 +0800
+	imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="lqlw/MX4";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf17.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.132 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso74350855ad.0
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 04:00:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796212817; x=1796817617; darn=kvack.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=N7m7PdazUIRAtmFaQXT59UeT8xMXCDzn2yuIySzmzIM=;
+        b=lqlw/MX4dlV7K/WYwmVDVW7Wkhc78h4jYisP7Ac0pUOaalqC55t8DQYGzyh4m+7HHx
+         /d3PLNTCkJxzglXz12rmNjKeEa62SUGeozEcm/NjLWjci021NC4jAgsw7PJihHdWPGJp
+         bHukaouFA8dATvMz59xrsVzfSI5qZQSFFreijW2o/te/egFOiRNA6LiuQNVLy6OZ8SJX
+         9y1jcKyb3resT4WXgeMvxSZB5ZXzkUGmZjQYFUJUJOHzoAB7+fUCtKIYU8b34IFqZqL+
+         +Uec/SvafsJqS3SYXunt7Ju+qjql6D3L7Ji4OH5P2xyTZrbAV3h1GDtsPqZ+wIMHnn2M
+         Z9kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796212817; x=1796817617;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N7m7PdazUIRAtmFaQXT59UeT8xMXCDzn2yuIySzmzIM=;
+        b=gDTH8kzMkC5sPZ2Gs7ibd5DT2MVX4dWpRd6vz9UL0dS8iToMQZLm/1ZXMYlk1abrE4
+         bQnIGbCvo8FoeDK9H7nPNR5wwiJY6V63jBMrhEpR+WnjbH1jGbFB5ubTofoCU4l9NwqS
+         sS2PU4FUCCVMQPkgv9ZXXwjOd5D+Hd8aQW7RI31WBGVwg20ZncyPwJ6njv0u3srOstBg
+         VnHo+L4M/0DtktxIpAZM3Cm6KZIE4/1yFMZ9962i9PLJXzj3fHDXm+SirV7ZXQ/e2UxJ
+         2gPiyHq6nRlLz7lv/xe0cKC8IO+Jb90zEmrjFMGqmcLy2O1mn76HmxtguzFNWXJnO+fw
+         FcbA==
+X-Forwarded-Encrypted: i=1; AL+hErHYlhpW/t8QTqEclWcASLbom7DWxWOSQamFjtNdNKbV06f/0S1FxxP/nLN+Uw2GinC6yyPafyIvfQ==@kvack.org
+X-Gm-Message-State: APuU4Z9Rik7l+gz57huOTojHtopp40xBvbvLEmqSjZsCyLk1yJ+us36d
+	7IYoivrt3o4KR839kwofcLMRV1r52kzsSFcgr2H0PgkXSdTZA+f2rAxz
+X-Gm-Gg: AZFdTZeOFsIeJuCDnb3aNaaxkJcy5lUVTic50Rt/kdhxjIirdDTNa3ccQFSj0sPqcuu
+	jzNlzoPu9bWcuJtOlE8qmayQL+DvMifYV3GBsC45JYlQCQo5Cf0PJhwnV/RJWJ1o+AKlYJkOe1D
+	3t2+BjM9oAtdAP2cMvcuA/WQThYAT/12wsqA58/znloKr031aSh8I/6wySZHTjZc8u19gTO1XPl
+	zNWlDEeLP95boCL9O0lm0exEQolI6YGiWkzeX0Yfnr6D3U8b2RtAa9JpwKnBLY3P6D9Qy2a+MHz
+	b3bhuZyyLn0ZKEFfn+OuTTWbH+ruWZMBSXsI6hM6QfHaO/q+TZcStUdjG5TIH8yL4iA5/gesFlo
+	Hm71jbuNgR47AmjW6Bxkx5Ipiovb7ftW4UqWDQCvX3s2mvMiK4n1FhcPZq3CIeLz3C7/7rXK/sZ
+	WVIPWYvml7D/jX187n0QP1qS+DFpfTvT4lNSq8iEmyOrsfcleOS1Oy78xUUog1uQV8/Hfd1+9ZG
+	WHOA45F/uoyctTTrOrDl2pFoy6EYg5v0Kp97Of1VxXh1rHt1/4K95VSSag+lIvw0DzcN1n96FFs
+	jevK3fJVUA2HpxnmbNZEo/7bD6ZsD5tKO8BjncYXccp+1wcmdo9VfFZlfGDZwX7H3EPxvpzrgkZ
+	a73kYT4NL9E1yJpHv0geWoYJKxv1gl7ciwCn7aMQwGj/krawhWr7sGzYgSxrn1Bv8ElwOUwJ25S
+	uaufSbKVLe3zrGpQIF
+X-Received: by 2002:a17:903:1a68:b0:2f0:4200:7bae with SMTP id d9443c01a7336-2f042008709mr404711515ad.7.1796212816661;
+        Wed, 02 Dec 2026 04:00:16 -0800 (PST)
+Received: from [172.31.101.86] (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f070a12491sm177260325ad.8.2026.12.02.04.00.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:00:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/32] mm/shmem: don't skip parts of a split swap entry
- when punching holes
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: b99dfg3r9qn7cudpnwrngtczwu6dt9n7
+Subject: Re: [PATCH] mm/hugetlb: serialize subpool release with folio
+ reserve restoration
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Wed, 02 Dec 2026 22:58:28 +1100
+Message-Id: <179621270883.6.14446690906228625535.b4-reply@b4>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
+ Mike Kravetz <mike.kravetz@oracle.com>, Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@suse.de>, Mike Rapoport <rppt@kernel.org>
+In-Reply-To: <20261201180029.203aac3aba254186d1a3b9f6@linux-foundation.org>
+References: <20261125-hugetlb-subpool-release-v1-1-7398c24d09b0@gmail.com>
+ <20261201180029.203aac3aba254186d1a3b9f6@linux-foundation.org>
+X-Mailer: b4 0.16.0
+X-Stat-Signature: f3wkjtnutpzh49doa1qgcw4uocewjbr9
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 970421C0008
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796212022-397197
-X-HE-Meta: U2FsdGVkX18wi8pvO6A2KcmxN2sIrIZ2tHHSLriFoHaHubVyJ8R/HiSbfKINvnYputKbkt6JEC+esq6JX0V2ulXUF21LYHhkLdvbFJrpN+9LPbzhs4+/4cbFlp7v1oJwfAcX+23qhnD+mqNPLaawq7OMH1BqMvicTk1iWLHF0dNmLmVmCL1StFU2Ir+p+B2hiS/MMi4FxS2AvOF6MUPvc2p1NRAfXAiHYXJOVe+p97CYq1rwZzDrXg+t5+V2SPRRNMeA8nLyK04PIdVl9/gOoEf49J9vGyHic85a6A7RgqF8nQrLjIRxTdfnYAMquT5PYVZYM1vsVfl4JSc5st4++NJXdUBhSiCsPyy/d55Ol2SN32tcpKDarxuU/nt0rSmPOgKUPwUULIU1oKL3M27WhKto2oyCzQgELu6/9smNTYJ7bX+kbpuzVDCodEGflK+ClBg9Bso9rNtJ9ExZRkExDKzhb0dNh/iHRfIuef+curzh6CptG1DKqy7BS4Ll8ndU6UotWnQVmqyMbO22KhuAh7nu/Vx8+GmWGLAE4TYt4k4YXM6bhL8CQAkoQCIAq/+j5kzMzQCWCHVYRTE53cErLUOMyu1jrx/B5NhaS/BmCx7lJVMbyOykfbZZJm0NV7p9IQHDEVi/HOIHa2y8qQRY+mAGQg7i0NsxkpL+AMuRnZ+Un/eDC5k9UmIxGUVO/ZNsv1QFcwZ/r0qKXEqaJ/T76rOxbV8m4/8vGAtu1w+ERYa1baSrbx8iAKfNVZtv+DXWHLjrFu0wOzufWL+J+7sPabjrTYeDCh/waaJYwRr0+gibYgpLz9LCpxaXJWW1Ym0/YjldDOfEUJPln7tgGR7XszP6dh9ZOleGtpTLzr9kU7elQ3OapnKZsdTUJVax1h465AxCpg6n6DdZTJl7YKY19dud2Os9DTRFkReBpnkzc5uZ8RjESMhygY0AvH2lD0yo6VtzVBzqv42D6C1OQe1
- Eh5BI/Rw
- 5NNAXtGi/ANWEVrIGulzEyFuAF5cprS4cdxD7qDLJGosflI1Shf6VND8yaDDUYlERrPNcxxaY83jyv5l2EzcfNNLNrkwUv32FnvX9V5EJHNWOVDhvanBhsu0Io7KdY7VtYWY1jOYNTeTgiZ/GPB4cm0D6D3QXC0IPtYM6LCEiEdAoRQzK4p1U2WYDvTHCAcqIbamWtuYa707XW2GUZetYoQaEH9rDy+AiRGHQ97LQu1eXc7mtml60tQfpkiTH1hQ7DjbbJwgo/0zKxe7g6sXQnnpFdlBOvGwhcbd/eQhAFb+LBOu7UYyFY6kTC9P7QFm5jmQa0elZrl8mQdBhEBY+BxnVC7Pss0XtGfDIg6mS+hzqGtCwMj7nnYLNv7crSIBzKDEr1G3zjfs2HxXMOBAa/9w5IJhWmA7Fg+UTnIHm3rxPL3Kxo2g8IkTNhpxIKDcMOzgo/eCKz+VD3PCSxrp3Oei+BfNqKcHyhGlWdkCaWXQKxdm+o3AS2Up7SrxgB/Ia0TBp1fRe5hG+oc5jkYya91GrG7AuTNfv/yf4EY9sGKRTo/s=
+X-Rspamd-Queue-Id: 2429240017
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796212817-450817
+X-HE-Meta: U2FsdGVkX1/AcTFJQcen5xfVLlcSIaltrw009yObVJsfsswowQhpIN5u4O3TW7iPfLR6xeMDWvLhW1ks8VNV2gnCPTTqDKU5GwkYDy3UQfdcs77ESPoy9q9aFQ3KMIUlByX2WlTR7Tt1h7YMA1FhnsisW1yY6p6v1DzqfbhN+7UATbDTxe6BcqDOIdTh/RxI5KP++InzMGjEewPpYMnGItw9my1gQ6o3Wd17HXKd3heEe+6sKk8vy0312FvcF7gWMZQt6fW4aYqoCKBVkxdAD3Kub13cfLDMSDAM2ePM/3MLyDUSGV7tr/iIXIqnilPTAod7Akqcjcy1r1wJ6uAWrVsOoftau4/bndLiS0m/QojWYoQO8kkUuX+8ahhJww6LuPi6wWUsCDW/BeapAVzGu8KRUM0uzaQrlbKkuvepvLxhOfDmlAPbPHRLrsqowUFRvNxdJqFFu9wx1biHtkZ66MyC8t4NDx0c+qh9B3CE4l6TV7+USha3q+YzJ/giojvICM7VtDFVg61jHlG6AWZXRcFGZd1kWzpgnRGo5UmvQ0X073Zt73JEr4xhCr5J2YlqfXJAIQzXsTdnRI7df5MBs/ipT3s8dXzc8qlIqHdCt/ECii0ZGczkYcynIHeE9pLI/G2JmWm1xOmDUlnsfYv6qv0TdWvmjz/ZPC09YhM5Raxq0/MsfcK0LM5okyxHf6PygS018o+bXtj/UFcez59LaZS6MV0uhn+5rCSFwWzI1TIjjvN1LigK6e0QdianDs18gMWsokS2GllSPVLse5lp6eix4+9GdtG+ciuHis0gv5KxyGsutbtxMs6FZbJMCGPoOhiwHsEulCHeeW92Vsv+/AZsF1vjCZR7tU7lLYEc7YwhxNQ6A6TCjRGgtqRx9kUjuOnis3b/W1bF0DEFWgGMVJu3jHm5HPYlO3CAmCF8ZGM/WG7/oa0eNQTuH3idoV0/izb1gv0MtwGFNl0yaMB
+ UWPaX6A4
+ 93rd+LYMB48Fgp3ZnbIi9MVvwlvWA5Pfm0gJmK9rdjOXD8dVjGOZ90ay58d0hdscQOBER7oJuYsCy+gJ6bBm/QJ3yApP9qzduXiHQvvtcduNN6roQVpieOLOhyjfFDJYH/rn3waB2695mY7vcKVTcDkc+FeCW4yfRlAW0Dz/K+yWPMvEJvyKhTUKWQ1TqUL1zyR/FuZFEsUcWLjd/YOV4FTxyUl2bLGWS6fmGUFWFbFpVf9ZAha/TVd8mbJMGYD4NgziXiVsOMH6mZoYKprPKma0fk9r29z9O4SlI+6USBJrmhNAGVHjSNrhgi9QMEi6lQ/Hu81hDcX2PeS/Y5ptYvCK3kOva2WzSPWEIVw0zPNWg7oaaR+GY5c75+iUKOteKDIde/tY0ILU6XKbUPHeZlLCW+08V6qlRDhWaj+ZHbxm0YwSR8gPvEQxESag51tnfcMRTI18G4HiVSFfR9IvfI3G6RXEbUXkCWBUamU2nKA7Uhx5Ddux7adA/znB+6iH9BE54LZ8N3XBHkhkKJeuwNL1SGci2FDwN5Op/Ig2PSygNfW4/dy16Lc5uI85jTwk9+LIibTb75BrY6TDiS8h6Wm+Dd0b+kimSzGCY+TtbB071bRzNp9wX77jDe6gTRVfm5coO
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,51 +131,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Andrew,
 
+On Tue, 1 Dec 2026 18:00:29 -0800 Andrew Morton wrote:
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> The final loop in shmem_undo_range() looks up a batch of entries and
-> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
-> folio that is smaller than the swap entry splits the entry. The first
-> piece keeps the value of the original entry, so shmem_free_swap() only
-> frees that piece and reports success. The loop then continues with the
-> next entry of the batch, skipping the remaining pieces:
-> 
->      hole punch                        read()
->      ==========                        ======
->      find_get_entries()
->        index 192: swap, order 6
->        index 256: swap, order 6
->                                        shmem_swapin_folio(), index 200
->                                          shmem_split_large_entry()
->      shmem_free_swap(), index 192
->        order 0 by now: frees 1 page
->      shmem_free_swap(), index 256
->        /* 193 to 255 are left behind */
-> 
-> While truncate scans again until nothing is left, a hole punch only
-> makes a single pass and does not revisit these entries.
-> 
-> Consequently, punching a hole into a shmem/tmpfs file with large swap
-> entries can leave old data behind if it races with a read of that range:
-> fallocate() succeeds, but later reads return the old data instead of
-> zeroes, and the swap space stays in use.
-> 
-> Let's fix it by letting shmem_free_swap() return the number of pages the
-> swap entry covered, and looking up the remaining entries again starting
-> at the first index that was not freed.
-> 
-> As the first loop in shmem_undo_range() already frees all swap entries
-> within the range, these additional lookups are rare.
-> 
-> This has low urgency, as the race is hard to hit.
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+> On Wed, 25 Nov 2026 19:28:49 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
+>
+> > Freeing the last folio of an unmounted min_size subpool can invoke
+> > hugetlb_acct_memory() from atomic folio_put() context, where its IRQ
+> > and bulk-freeing paths may enable interrupts, reschedule, or allocate
+> > vmemmap pages.
+>
+> Well that's not ideal.  Is this actually reproducible?  The Fixes:
+> target was 11 years ago!
+>
+> Seems this happens when a few very rare things are done at the same
+> time, one of which is hugetlbfs unmount, which nobody is going to do
+> while there's a huge amount of traffic in flight?
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+I reproduced it in KVM with a folio pinned across unmount. With IRQs
+forced off for the final folio_put(), it returned with IRQs enabled.
+Indeed, the setup is pretty specific.
+
+> That isn't fatal - it's well within the watchdog timeouts.  But it
+> isn't good!  On big iron a lot of resources may be piled up on
+> hugetlb_lock.
+
+Yep, I agree.
+
+> I'm not seeing a good solution.  There's always our usual cop-out: give
+> up and punt it to a workqueue.  The problem I have with this practice
+> is that it permits unlimited resource windup - we punt more and more
+> stuff over to the worker (because we couldn't figure out the locking)
+> while permitting resource usage to go up and up and up.  If <things>
+> cause the worker to fail to keep up then boom: out of resources.
+>
+> IOW, if we have resources to release then we should do it right now,
+> right here synchronously in this thread, ASAP.  But not by doing N*M
+> operations under local_irq_disable()!  And that number is just going to
+> increase as machines get larger.
+
+Hmm, I don't have a good solution for now either... Probably I'll look into it
+some more and if I find a suitable idea, I'd be happy to share it.
+
+> Ho hum, Your patch replaces awful buggy behavior with undesirable
+> corner-case behavior so that's an improvement.
+
+At least we're making progress, aren't we? :) I believe we can finally
+make it.
+
+Thanks,
+Aveline Noir
 
