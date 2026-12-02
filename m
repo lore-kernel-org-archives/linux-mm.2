@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 514CD606A68A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D10F360A2633
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ENomM9Pc
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c5xT7tFb
 Received: by kanga.kvack.org (Postfix)
-	id AAAA56B05ED; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
+	id BE3766B05DB; Tue,  1 Dec 2026 19:20:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A34D46B05EE; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
+	id B6CA56B05EE; Tue,  1 Dec 2026 19:20:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 923566B05EF; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
+	id A0D096B05EF; Tue,  1 Dec 2026 19:20:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 53EA06B05ED
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:20:16 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 668796B05DB
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:20:19 -0500 (EST)
 Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id CB1194012D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:15 +0000 (UTC)
-X-FDA: 85497135990.18.5580F90
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 051881C000F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:13 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=ENomM9Pc;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf20.hostedemail.com: domain of 3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 80FD080146
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:18 +0000 (UTC)
+X-FDA: 85497136116.18.A586B7F
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by imf16.hostedemail.com (Postfix) with ESMTP id B5D35180010
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:16 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=c5xT7tFb;
+	spf=pass (imf16.hostedemail.com: domain of 3P2QPawsKCKQWYWIIRHVERFKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--suseendranb.bounces.google.com designates 209.85.215.197 as permitted sender) smtp.mailfrom=3P2QPawsKCKQWYWIIRHVERFKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--suseendranb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796170814;
-	b=sTGg3rRuftNHRvLRl22MKwVB2gvne6Mzof0SrM34v2aZhlQtc/svaiLHYz4TBFRPK+xc78
-	r6VG/ycua7rojpk2OT/x9Oe/6qW6mMV7fEVvDt2DE/5cMJOLKKD5utLZZ06y5TGVRenTAG
-	4aXy9Gb6pEjoGQ0kXqbH3kE1Dqsgizo=
+	t=1796170816;
+	b=B+qQpuONg3WiUwb8MRHbRZ74WoOvy9zVYO+hJ2PnKaOg+0joW2HzLuIJK7AJmngvPNTluC
+	hLTa/KRyaghbRtFhzk0or0OFOdqzp6IRsp8kPIoPNtD8IVIzEGL+dzOLohKK2J2ZMAQgBC
+	qF9b2WN9AYfSaXeN8SQi/0ghJmYTlK8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796170814;
+	s=arc-20220608; t=1796170816;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s2fOAdrtVYvagjfkHMsyc9kLqHnKU5hBzdExalqpdFg=;
-	b=A8v4Eil57w37yYL8a9ZMRfK53OqJEBrE7l+W5ZrdjASqMCz+gm9K36S/jMDXiRtY8QL8oe
-	GPvKq/sAPmmo7FvTmn5JnnVhUTCjP/X1wJ0130IT2U9V8nyzX/bti1zb2tW5XxTuhYwsCC
-	wfaWBZAcHMeKeHVqSxffbxbQbaWpFHk=
+	bh=za4k9WouZoBXY56dabbGXCHfp8GbiOOVrJ9DVYP55sg=;
+	b=7pXUA8eenAF5orOECX+++oVIB09CZclrRHe4mFEFs+llOMjS6WqjJl39gwVcWmnWdGF4wu
+	3byX9K7xqThXz8uB0P9BzQOZU9c01AHLea3KiuajER4wbXObtU2qd3BR+CzevSalINwDGR
+	2ipjUswYCvJCbCAfRD7KeuWwmqYFmH4=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=ENomM9Pc;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf20.hostedemail.com: domain of 3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=3PGQPawsKCKETVTFFOESBOCHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--suseendranb.bounces.google.com
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a073778890so9361704b3a.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 16:20:13 -0800 (PST)
+	imf16.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=c5xT7tFb;
+	spf=pass (imf16.hostedemail.com: domain of 3P2QPawsKCKQWYWIIRHVERFKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--suseendranb.bounces.google.com designates 209.85.215.197 as permitted sender) smtp.mailfrom=3P2QPawsKCKQWYWIIRHVERFKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--suseendranb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd3b9e70f88so7490025a12.0
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 16:20:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170813; x=1796775613; darn=kvack.org;
+        d=google.com; s=20260707; t=1796170815; x=1796775615; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=s2fOAdrtVYvagjfkHMsyc9kLqHnKU5hBzdExalqpdFg=;
-        b=ENomM9PcHjL6hWZ5PPPylT6VUcEveWPycM7d9OOuKJoRekLpxVOkJPTUU44Vy93+at
-         k4PkVj3W3UdHbtTSEnHC6l1kHsAAdf6H8l3OPBOt+/bGoshvOvowC9U6FHMZUfMRkyBM
-         +GwD6P8yGIirK807fkWVdls8gzL/0eJIZC1QTwIBWbxCgaVosAOFHAtEU7jN5Z2EPuIV
-         XB3yprc+E3a8roFXyQvz0HXD106R2TrdhEpgfjT5kka17JY/zRTZQywEOjmv1mWN4NmT
-         PpxIfluu4gEDdZXBGZ/UukD5IlQa6I+QUzF6HpkOcdXxT7HCJPl8s75G6mJur385uESw
-         U3AQ==
+        bh=za4k9WouZoBXY56dabbGXCHfp8GbiOOVrJ9DVYP55sg=;
+        b=c5xT7tFb7AEO/fncdqUGb9pPPkhR+I7qU28HRO5iE1rei1+EpLKxaiN9UXprXbSghG
+         y8VS8IDj2xYxT2pG6O/s67DelpFZaK5Lya+2829Z0Jklq703j8qiFHfDk5ZNo7zRtHu1
+         asx2xlwJbTLMijUFl+zxm6uJdHNYkTP9oZNCMMQsLkv87x9YLbH5OjObu+lY0vHnUYaO
+         X4+tT4fRfCPuozFD9GWUt1AN8BaEd44pRrOtx46X1SCmG+3B24fOOD0qhgCQ+8fsZT9H
+         W2c0qgMskR61X3mOxp5+9MrXr+KZiHt0exr/z5xxvailRUVaTb6U3CBKt/62SsDCBBxo
+         OKjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170813; x=1796775613;
+        d=1e100.net; s=20260707; t=1796170815; x=1796775615;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s2fOAdrtVYvagjfkHMsyc9kLqHnKU5hBzdExalqpdFg=;
-        b=ZiddKCjkUPqcRcavfz3BZLEgxrv0BNfe+ZygB69+SzVdvCvhF+sofhbUv6i2kuw1gN
-         J4LJoFBjJ5mJbkEWRuf8fUOADLi8szKMqGWd4zT8B475ZgTd0EJm5HJ9CXZxOAnqx42G
-         s1J1umyq/BtIQtsYpkulwXqPtqmCWBVA/RWaDrXxHvURfaMRovDrJ+xahJ70CO/m/ray
-         nXuaU9F0j3wacz7aiMF7h4VsSdeYU67bH1S2Ap+/vrYAsZ8NcitEODq1aT6yBvavjS3w
-         /nVpeTLWYUzO+8Y9+M8pgjIWZi8Z/EVEAx17ULw7CkMQR9/oiRvKgMNe6VzyNm/YDJZ9
-         Lx7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGawTw/3RS3NHoIlAPS1J7cZDuhXb5U7ds855O7pwwyl32MlJcRFKdGqR6mnBaL7jFl71zEPgYPDA==@kvack.org
-X-Gm-Message-State: APuU4Z/Zr0y1t4kDDuqL/R9wzSzoA3hVnyFECuo34VbGlmmEr32RlKwN
-	IMX4OO2toQGCbXa1S3QZ3Y8TcgvRunQOStMbWbjsyUmoz9bEYsbNZoAyX99iiqbzHIt+WTSbPlD
-	7UTTInBgdtxKh6Ss/xLF5DbNfwg==
-X-Received: from pfbmy11-n2.prod.google.com ([2002:a05:6a00:6d4b:20b0:8be:87fe:7950])
+        bh=za4k9WouZoBXY56dabbGXCHfp8GbiOOVrJ9DVYP55sg=;
+        b=RFjQiQL7jAwAIJhPJq1iNylARUR8tC0wmswZnbklM/gU0fkGdsPQwnXYu7BFrVcSR6
+         rDA6/t77877b66MICiaIjsn3qF3IvCKsWZcw1kC41hhjw3puw+znNodR2gk6p99CsgGD
+         ZtB9r7NVjRKPnGeEkOtPQ5JBZIpgsGfZVnEeMfjcvpq7+87BzVZOZf23fEs9mkkx4Meg
+         W4njqZ6YwRBeSrieCm1OnPr6MP0AjwyUFxSwtRTFzSFqmWYvNoD20kOrLZOAPWcwUoK7
+         EQD6ZUFH+mG6Nx02D8oLoLh+3Rdy29MWSIA5/ekjVfODyD2atdQWroOXyMid4bDPgrsK
+         cn7Q==
+X-Forwarded-Encrypted: i=1; AL+hErGlj80tzp/txBXTtYDworEH72PC2wWnUJtGnh2Vx5RU4/ec89Vix3VE2GvufoHExjou+NFknNTu4g==@kvack.org
+X-Gm-Message-State: APuU4Z87apTbOlTcEz+jV4ExgBn4MZktygDP0J6jO9olQvTHBFGziKD+
+	c0vBKRCpUyWSNIDsudHkRdmZ7KQHoKwIw4wyLXt1ZB3dO1CtisdY/6aGxEexeE8nA2npM7Kbc/D
+	Fn/ngzFHYyM+PJzVtrqr6mJ0xKQ==
+X-Received: from pglu2.prod.google.com ([2002:a63:1402:0:b0:cc7:5400:3218])
  (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr38481456b3a.55.1796170812514;
- Tue, 01 Dec 2026 16:20:12 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:39 +0000
+ 2002:a05:6a21:3b8e:b0:3de:4c08:174 with SMTP id adf61e73a8af0-4014d457f6emr43960032637.33.1796170815069;
+ Tue, 01 Dec 2026 16:20:15 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:40 +0000
 In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-5-suseendranb@google.com>
-Subject: [RFC PATCH 04/11] arm64/mm: support unmapping boot carveouts from the
- linear map
+Message-ID: <20261202001946.1226273-6-suseendranb@google.com>
+Subject: [RFC PATCH 05/11] mm/extmem: add architecture-neutral external memory subsystem
 From: Suseendran Bhaskaran <suseendranb@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
 	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
@@ -109,19 +108,19 @@ Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.c
 	nvdimm@lists.linux.dev, x86@kernel.org, 
 	Suseendran Bhaskaran <suseendranb@google.com>
 Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: B5D35180010
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 051881C000F
+X-Stat-Signature: wamrwduqw5oka3t58zaugh9kpzzumwsj
 X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: aya36o56pog5xg3jamgqm8uk1igteprm
-X-HE-Tag: 1796170813-408310
-X-HE-Meta: U2FsdGVkX19nOlgcPA5t4aYjw6l56fvHA2JGdwKKS8n0mIhAx9/Dug5w3K30P+fn4Jjz36O+wr1CbYdeztGrFd0ktpV/dDjTnUP1aKh7PpoZs6/4CdEkKukWUSkEkunElBd5YxpiSnzWIwA16P68UixUZ8UG3LAxHAr154iOSdBVq690pdOapyLN1D6F8oVrLSLQl3go5W9aL1NkdWeTyBE76Pmgl4xJKXRsG+ng0hTxzLELykcduC4OsiVZfvNREFoYbLKJmgf4gFUQffnfpvcQztWaMl7es34xE0nackswAf8rBcvDM+wp0aOprW53FROeZ7Y2TZFpv55hBOBoZZD70drnFXm31Np6JoS4/8xnTRcOhfEJKfuDEMBnz0nTFSfaQ/S7fk7NGNhXC+22eE9qqsLwM9xuMNYOvXbK6osUvnhi6N4mVm6v/DvO0JhHIjm4j10XaMNNLK0Wod1qYxJjG02KTQKcZ23YHfvAlmzZpKZDkzZ9fijlejW4THHHv44A3o9K9MhYQddyIwXOZjKzj6Q9YpsntiXu9IKPNP6u8kyRFlITPG8dTYiuYLGlxbTpBOh0gxFChEwuiIi5VoLKZNXuFYvOVEqz3/GpYLX6fzNsRonL3vfyM6Ac+0s24zwjzXUnG0eZpZ8XYPubHJYEgFjZ8EJ+0qtlKSZIe3x64uNGqjY0I00rJlg5/3qnuEBPQEgt4jGf+3tYKHld3jXoWMwCT1gqqxiaQx08IlE5+TU2ABFpkE5b9z5qPnbfWzIKDzxJkfw7PDDTsLddpvVvODzu+F4A31sFeG3Q+x2tjtbTvjiaXpCt0fRxY+pACY+/8DNH7zP1mP3T9/P/Q/C2uyCmGdC4Hkm13laEZSSuyyoD/eXEjDX1yPlzbABMTwySlJjxrpO8kzsVfgL2GBt11rHSFn+b6SR4gldeESm9+mVWEjBr8V3xXLt0bY4zRIyMeipmw/RT6hgFuYi
- 5EvaGEIl
- 6lMSAsB/LiV3gZxtA0MTQD/T6iDlfRrU8N+cwP2zwJia5CjOkvJxqZ/YdZ4WsiQ5cBxpvn+o7JvoXnbKS0Nh9v/DPO97uepvvFlZGLFA95eEDdnbpH9uF2ORW3Ukzph/eK2+qIcQnyYjdbHRHJYxKN+1QEif8Yinq+06ocyweq3Jun5G5CtbY3DWIFGgGaoJsezaFbAtDhPeWOMwB7cNkRWyOGOCMDg9/vnUN5ldutnwQDOYakQ2CWxZw8rcWTt8nUjOcxlIC3GSrZ7ixoy2hP9EoucBe0dOLqvJS+6jGip/NS68gx+OQ3P1WW7ZR1FNgFGIx5cG9khjsUqLXp/Tc7LLX8a8haKkg4ZmOjRVjizP9V0qEuUIcSKwUI3z6tItoMLRq2LOgUMC84f+bXAr/1shdm2+f9il4NKVbabHISDCst6UGvqceRTZqi05LXud05WNmeXp+tRB2rUKKIyIMoNfE6LfYLpkVl6jNVfUgYuHLLotGW1t8cXu3p6FwnYkoWH6FOvbTPn4+RPu0vZ5sa1CiA+t8dqwzPy/DWsGX6WbtoDEp7m5KmfpEwcR3n5W+Vix68yb2MLf9F4la+uv1kMZ14/5cyJeM0OnPRLl9KsMMzq5pH6IIf7iIEYbttnh8cK3GzeABeM6ooXkmKUDpHb3aR+WRtG9LPdIm7mcZRKA9TfB09cEDVnOLJfwefIjZyYbCXgHazZVPcsHcZVOvJNKeOrvhckzw1ancvRstsEJE5xvrsErfV9T4ZDnrtGJJFLS6e/as+9K8rY/dhDJd2zb+gjvDFMM3PMNqqWHaOZOm8+qlZ9ZrQFAiMDyQ+AnXF/CBtJr8GFHr7+/aNTyqR6GY0g==
+X-HE-Tag: 1796170816-812234
+X-HE-Meta: U2FsdGVkX19ArqS6f6aENo95SVqC1L7t41oAQHiv6SbqPzT/Hm927eeLsDw6dftH+fJjCO0MifYPqpHug2GxPL0oszR9n5c+UPgiUMT+s/v0tw31ZCR5crg50hSQ7X88EFY3z2gJnkIhZR8ONHtbSCW9noyaFtHMtCHM9naF7IwIhDAz92NN5DxEgyQSZsP86RkCLlsJlCKaQQ52nYDW7CGQJ8sa07iaI8ZK2/o+gC0rmRN569B0q01DLqnlhsU6tQ3z6i0+ciz+BvWspZqpWxLtEj4hzYNrS24GyhU9McIPZ9s2dhrVj+VRsK9ycllXqjXsGsyTcbpFdWiWBu2pTja6ccUvyowDhtKV8mURar3hCY9oLdSYvU5sSe9Cg+F3y2ZxQVQ9fIiLE0qYE9LpzHzzSwAxWqFirPfzGjwaz8B3pAplzvhhsWWlmPFsOYsWs5VPA4+2nPYKNnPABZbqZU2IdxWvsOlwPOmBlVBPfRH2zu6Oi1stfVnorea/UF/0uN0FPdUc1av/Cf2qvouTWsmCJ99SJZCmsEfixsDQWUaENsEDUdlbS4lS/7cxc9bMO60NRCIhaBc0OZkk5ppg8ORDhbcuqxDLZ/QNnCioz9rEBtQgC91R7ALkbhqnvMSNI+5Hqe6JZ3hmRmHqdPn40xrBLAB3Oe2Jwd24VU2J5VnNbPaeDikykbgvPMOjl40+EHN8gP+Gx0MowADynmF43tNFlsqt70OMnhaJTlnzjE2LdNNxCqw+Nb0SyfJx/OPtJPDY9bc60qCgin1IcsxUyB0QsOnSM+W9wxYsxOnuNZ6NNPLNoBUQfcI2O7GRmfxSpMGaZ5l99gSH84ugxa76Pk3lCcGbyoES1qHrz83UzejsMl9wR8vI6YqgyfhqMCJKGlOqvBpMLPlW95uDs6VsYHXgjKiyjAN+0O/r9UE6Jiz2S6r+KbCuXVivF+wG/Ju+T6QHdGdcuY/YNWAaEiM
+ KYqbzU5y
+ 03msKhYjnHK9n44Yjfr3lY+etV3QGO9rx+9MnZTeSVxzY86vkNQF2kADB/7svoMroNFACv3DqCByI5WAMDF3RHXZI7/TT3/t2rlXwGsQTdXZUQ3YqhxIbt6Y7/KPmWFW9s5AUkLR5qOEtTwbSL9tW8+RfveGH1DR9NwqMJitkOdhBoswvUjEYD6WaPlQNrfSa1dMVmT/6bWz9vWLVhbMG2I8SnE9TqcA6Nxs/5q+2y0uJkJbT5KUnMGlJRrcRsu4da5e6/EJzpBTtikiRomo00FB6X1xWITviexRtZa33Kxlu+9J3oXvyNbk4Rh25u3wrU/57uS2KiGCZT7YvsYMhPECw/zE9uSRUntNNab/eMyNLNCX3+Xzs8UNxZL2vjLcXCHV+dAIhQoiVk88jyGV++qtUxWCPa20VEl8POrMDPbZyLh0+nDGoK9HdHvks/31VBvuAm6ayb+RsMRx+7obx1xykjlRPH/y0xh0Fm5n8sru0d74UU1tu5Ws9dKRvKZBDdOKazVho/Xc7iznPP4is90S47E6QERKit4jWug5+fqWI1H5ih+x6ZUQFmpigPQYdg88QIC/uCdMN54aadxedIeSGUpFQirU14bVVZIhJgKJgI5fUSMBLWcnSsz2cyDuaWI15DuAHHB3kg330eOIYgnENz0EDLo2wErHHB020Xo10aZ3lsYBK9GQqbMkph/6CLqkiGVAtcPFTkqpJwqrWRtwjZX0hgjoAOSVFvqn5ajzSEfl2EhBcaFCvzsu+xIc1mRkD7wYwdZzV4zfuVXf4KK4imshRRy27Vf+CrE5lo1QjLbcg4HBiQSZVgbYIyvPameP7dNidedMohREJzcBeMsW+lpHEOlOmSXA0l3/jYDcwhoF4+450HmOvYFuCPwcXWGoimv0EXpiax3L0uUxP2QkosrF7TA5479yIX38H2XsYF3+R5AVUvVOs8+GDknIf6ecj3lexy/7YyvTYy8yGRcGT0w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,122 +129,690 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-paging_init() maps all initial mappable memblock RAM into swapper_pg_dir
-before NUMA setup. If memory carved out after NUMA discovery stays mapped
-in the linear map, __create_pgd_mapping() hits BUG_ON() when a driver
-later calls arch_add_memory() across an existing block or contiguous leaf
-(on FEAT_BBML3 CPUs or under rodata != full) or with incompatible
-attributes (such as pgprot_noncached(), or pgprot_decrypted() in CCA
-Realm guests).
+Some virtualization and storage hosts keep only a small slice of RAM per
+NUMA node for the kernel and expose the remaining DRAM as ZONE_DEVICE DAX
+or PMEM devices. Existing boot options do not fit this model across
+x86_64 and arm64:
 
-Implement the boot carveout unmap hooks for arm64:
+ - EFI_MEMORY_SP ("Soft Reserved") requires per-machine firmware changes
+   and defaults in dax_hmem to routing memory to dax_kmem for hot-adding
+   back into System RAM.
+ - memmap=nn!ss is x86-only and blind to firmware reserved holes and NUMA
+   node boundaries.
+ - cma=, hugetlb_cma=, and reserve_mem= leave memory in memblock.memory
+   and System RAM, paying ~16 MiB/GiB (on 4 KiB pages) in boot struct
+   page arrays upfront and blocking ZONE_DEVICE and driver-managed
+   hotplug consumers.
+ - Runtime offline_and_remove_memory() cannot remove boot RAM on arm64
+   and cannot guarantee 1 GiB contiguity after early allocations.
 
- - Use PTE mappings in map_mem() when boot carveout unmapping is active
-   on a !FEAT_BBML3 boot CPU, leaving runtime arch_add_memory() block
-   mappings intact.
- - Split straddling boundary leaves via split_kernel_leaf_mapping_locked()
-   when !force_pte_mapping() && cpu_supports_bbml3() (otherwise guarding
-   against unsplit leaves) and unmap carved ranges via
-   __remove_pgd_mapping() before SMP bringup.
- - Free PG_reserved early page tables via free_reserved_page() in
-   free_hotplug_pgtable_page().
+Add CONFIG_EXTMEM and the early boot parameter:
+
+  extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
+
+to carve section-aligned physical memory ranges above 4 GiB out of
+memblock after NUMA setup and before NODE_DATA, sparse_init(), or
+kasan_init() run:
+
+ - Switch pre-NUMA memblock allocations bottom-up so early page tables
+   stay out of the top of carvable nodes, then restore top-down order.
+ - Include MEMBLOCK_HOTPLUG so movable_node does not hide secondary
+   nodes, reuse memblock_reserve_contig_multi() across firmware holes,
+   and advise memory_block_advise_max_size() for hotplug consumers.
+ - Trim x86_64 pfn_mapped[] before kasan_init() and unmap carved ranges
+   from the direct/linear map before SMP bringup.
+ - Add per-region alignment to struct memregion_info, release carved
+   ranges from System RAM in /proc/iomem (needed on x86_64 where
+   e820__reserve_resources() populates iomem from e820_table rather than
+   memblock.memory), and register "extmem" platform devices with
+   IORESOURCE_MEM resources and region metadata.
 
 Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 ---
- arch/arm64/mm/mmu.c | 54 +++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 52 insertions(+), 2 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |  15 +
+ MAINTAINERS                                   |   7 +
+ arch/arm64/mm/init.c                          |   3 +
+ arch/x86/mm/init_64.c                         |   2 +
+ arch/x86/mm/numa.c                            |   3 +
+ include/linux/extmem.h                        |  13 +
+ include/linux/memregion.h                     |   1 +
+ mm/Kconfig                                    |  11 +
+ mm/Makefile                                   |   1 +
+ mm/arch_numa.c                                |   3 +
+ mm/extmem.c                                   | 419 ++++++++++++++++++
+ mm/mm_init.c                                  |   2 +
+ 12 files changed, 480 insertions(+)
+ create mode 100644 include/linux/extmem.h
+ create mode 100644 mm/extmem.c
 
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index a61464cf7367..e99c8b21f603 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -19,6 +19,7 @@
- #include <linux/memblock.h>
- #include <linux/memremap.h>
- #include <linux/memory.h>
-+#include <linux/overflow.h>
- #include <linux/fs.h>
- #include <linux/io.h>
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index dce9b8f3ae98..c20667240080 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1693,6 +1693,21 @@ Kernel parameters
+ 			might take longer, especially on systems with a lot of
+ 			memory. Available with CONFIG_PAGE_EXTENSION=y.
+ 
++	extmem=		[KNL,MM,X86-64,ARM64,EARLY]
++			Format: [<nid>|all:]<size|max>[:<align>][:keep=<keep_size>][,...]
++			Carve NUMA-aware, aligned physical memory regions above
++			4 GiB out of memblock after NUMA discovery and before
++			struct page allocation, unmap them from the kernel
++			direct/linear map, and expose them as "extmem" platform
++			devices (up to 8 contiguous ranges per node and 64
++			regions total).
++			<align> defaults to and must be at least the sparsemem
++			section size (128 MiB on 4K/16K pages, 512 MiB on 64K
++			pages), and <size> must be a multiple of <align>.
++			"max" carves all aligned memory above <keep_size> and
++			4 GiB (or all memory above 4 GiB on an explicit
++			secondary node <nid> > 0).
++
+ 	failslab=
+ 	fail_usercopy=
+ 	fail_page_alloc=
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 895c33a99acb..306707fdfd68 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17562,6 +17562,13 @@ S:	Maintained
+ F:	include/linux/execmem.h
+ F:	mm/execmem.c
+ 
++MEMORY MANAGEMENT - EXTMEM
++M:	Suseendran Bhaskaran <suseendranb@google.com>
++L:	linux-mm@kvack.org
++S:	Maintained
++F:	include/linux/extmem.h
++F:	mm/extmem.c
++
+ MEMORY MANAGEMENT - GUP (GET USER PAGES)
+ M:	David Hildenbrand <david@kernel.org>
+ R:	Jason Gunthorpe <jgg@nvidia.com>
+diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
+index 4e7682dfe366..802738e6c9d6 100644
+--- a/arch/arm64/mm/init.c
++++ b/arch/arm64/mm/init.c
+@@ -25,6 +25,7 @@
+ #include <linux/dma-direct.h>
+ #include <linux/dma-map-ops.h>
+ #include <linux/efi.h>
++#include <linux/extmem.h>
+ #include <linux/swiotlb.h>
+ #include <linux/vmalloc.h>
  #include <linux/mm.h>
-@@ -776,6 +777,8 @@ static int split_kernel_leaf_mapping_locked(unsigned long addr)
- 	return ret;
- }
+@@ -314,6 +315,8 @@ void __init bootmem_init(void)
+ 	min_low_pfn = min;
  
-+static bool linear_map_boot_unmap __initdata;
-+
- static inline bool force_pte_mapping(void)
+ 	arch_numa_init();
++	if (!IS_ENABLED(CONFIG_NUMA))
++		extmem_init();
+ 
+ 	kvm_hyp_reserve();
+ 	dma_limits_init();
+diff --git a/arch/x86/mm/init_64.c b/arch/x86/mm/init_64.c
+index d027438c6bc8..d9f54c1dea4f 100644
+--- a/arch/x86/mm/init_64.c
++++ b/arch/x86/mm/init_64.c
+@@ -27,6 +27,7 @@
+ #include <linux/pfn.h>
+ #include <linux/poison.h>
+ #include <linux/dma-mapping.h>
++#include <linux/extmem.h>
+ #include <linux/memory.h>
+ #include <linux/memory_hotplug.h>
+ #include <linux/memremap.h>
+@@ -824,6 +825,7 @@ kernel_physical_mapping_change(unsigned long paddr_start,
+ static __always_inline void x86_numa_init(void)
  {
- 	const bool bbml3 = system_capabilities_finalized() ?
-@@ -1205,7 +1208,8 @@ static void __init map_mem(void)
- 
- 	linear_map_requires_bbml3 = !force_pte_mapping() && can_set_direct_map();
- 
--	if (force_pte_mapping())
-+	if (force_pte_mapping() ||
-+	    (linear_map_boot_unmap && !cpu_supports_bbml3()))
- 		flags |= NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
- 
- 	/*
-@@ -1495,7 +1499,10 @@ static void free_hotplug_page_range(struct page *page, size_t size,
- 
- static void free_hotplug_pgtable_page(struct page *page)
- {
--	pagetable_free(page_ptdesc(page));
-+	if (PageReserved(page))
-+		free_reserved_page(page);
-+	else
-+		pagetable_free(page_ptdesc(page));
+ 	memblock_set_node(0, PHYS_ADDR_MAX, &memblock.memory, 0);
++	extmem_init();
  }
+ #endif
  
- static bool pgtable_range_aligned(unsigned long start, unsigned long end,
-@@ -2147,6 +2154,49 @@ static bool addr_splits_kernel_leaf(unsigned long addr)
- 	return !IS_ALIGNED(addr, PAGE_SIZE);
- }
+diff --git a/arch/x86/mm/numa.c b/arch/x86/mm/numa.c
+index ced66e68a68e..6d2943fd0b2e 100644
+--- a/arch/x86/mm/numa.c
++++ b/arch/x86/mm/numa.c
+@@ -14,6 +14,7 @@
+ #include <linux/topology.h>
+ #include <linux/sort.h>
+ #include <linux/numa_memblks.h>
++#include <linux/extmem.h>
  
-+void __init arch_boot_carveout_enable(void)
-+{
-+	linear_map_boot_unmap = true;
-+}
+ #include <asm/e820/api.h>
+ #include <asm/proto.h>
+@@ -130,6 +131,8 @@ static int __init numa_register_nodes(void)
+ 	if (!memblock_validate_numa_coverage(SZ_1M))
+ 		return -EINVAL;
+ 
++	extmem_init();
 +
-+void __init arch_boot_carveout_early(phys_addr_t start, phys_addr_t size)
-+{
-+}
+ 	/* Finally register nodes. */
+ 	for_each_node_mask(nid, node_possible_map) {
+ 		unsigned long start_pfn, end_pfn;
+diff --git a/include/linux/extmem.h b/include/linux/extmem.h
+new file mode 100644
+index 000000000000..88fde6f26e64
+--- /dev/null
++++ b/include/linux/extmem.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _LINUX_EXTMEM_H
++#define _LINUX_EXTMEM_H
 +
-+int __init arch_boot_carveout_unmap(phys_addr_t start, phys_addr_t size)
-+{
-+	unsigned long vstart, vend;
-+	phys_addr_t end;
-+	int err = 0;
++#ifdef CONFIG_EXTMEM
++void extmem_init(void);
++void extmem_unmap_regions(void);
++#else
++static inline void extmem_init(void) { }
++static inline void extmem_unmap_regions(void) { }
++#endif
 +
-+	if (!size || check_add_overflow(start, size, &end) ||
-+	    !PAGE_ALIGNED(start | size))
++#endif /* _LINUX_EXTMEM_H */
+diff --git a/include/linux/memregion.h b/include/linux/memregion.h
+index a55f62cc5266..b725948496ab 100644
+--- a/include/linux/memregion.h
++++ b/include/linux/memregion.h
+@@ -9,6 +9,7 @@
+ struct memregion_info {
+ 	int target_node;
+ 	struct range range;
++	unsigned int align;
+ };
+ 
+ #ifdef CONFIG_MEMREGION
+diff --git a/mm/Kconfig b/mm/Kconfig
+index 18925ccb4adc..95dfdd192909 100644
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -1537,4 +1537,15 @@ config PTDUMP
+ 
+ source "mm/damon/Kconfig"
+ 
++config EXTMEM
++	bool "Architecture-neutral external memory carving (extmem)"
++	depends on MEMORY_HOTREMOVE && (X86_64 || ARM64)
++	select MEMREGION
++	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
++	help
++	  Allow carving out NUMA-aware, section- or huge-page-aligned
++	  physical memory regions at boot via the "extmem=" kernel command
++	  line parameter and exposing them as "extmem" platform devices
++	  carrying memory-region metadata and IORESOURCE_MEM resources.
++
+ endmenu
+diff --git a/mm/Makefile b/mm/Makefile
+index f49994e61b03..0542953db072 100644
+--- a/mm/Makefile
++++ b/mm/Makefile
+@@ -151,3 +151,4 @@ obj-$(CONFIG_TMPFS_QUOTA) += shmem_quota.o
+ obj-$(CONFIG_LAZY_MMU_MODE_KUNIT_TEST) += tests/lazy_mmu_mode_kunit.o
+ obj-$(CONFIG_VMSTAT_KUNIT_TEST) += tests/vmstat_kunit.o
+ obj-$(CONFIG_MEM_ALLOC_PROFILING) += alloc_tag.o
++obj-$(CONFIG_EXTMEM) += extmem.o
+diff --git a/mm/arch_numa.c b/mm/arch_numa.c
+index 8125e9cf07b6..be434cf69d44 100644
+--- a/mm/arch_numa.c
++++ b/mm/arch_numa.c
+@@ -9,6 +9,7 @@
+ #define pr_fmt(fmt) "NUMA: " fmt
+ 
+ #include <linux/acpi.h>
++#include <linux/extmem.h>
+ #include <linux/memblock.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+@@ -224,6 +225,8 @@ static int __init numa_register_nodes(void)
+ 	if (!memblock_validate_numa_coverage(0))
+ 		return -EINVAL;
+ 
++	extmem_init();
++
+ 	/* Finally register nodes. */
+ 	for_each_node_mask(nid, numa_nodes_parsed) {
+ 		unsigned long start_pfn, end_pfn;
+diff --git a/mm/extmem.c b/mm/extmem.c
+new file mode 100644
+index 000000000000..e5be9fcb6bbd
+--- /dev/null
++++ b/mm/extmem.c
+@@ -0,0 +1,419 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Architecture-neutral external memory (extmem) boot carving.
++ */
++
++#define pr_fmt(fmt) "extmem: " fmt
++
++#include <linux/align.h>
++#include <linux/bitops.h>
++#include <linux/build_bug.h>
++#include <linux/ctype.h>
++#include <linux/err.h>
++#include <linux/extmem.h>
++#include <linux/init.h>
++#include <linux/ioport.h>
++#include <linux/kernel.h>
++#include <linux/limits.h>
++#include <linux/log2.h>
++#include <linux/memblock.h>
++#include <linux/memory.h>
++#include <linux/memory_hotplug.h>
++#include <linux/memregion.h>
++#include <linux/mm.h>
++#include <linux/mmzone.h>
++#include <linux/nodemask.h>
++#include <linux/numa.h>
++#include <linux/pgtable.h>
++#include <linux/platform_device.h>
++#include <linux/sizes.h>
++#include <linux/string.h>
++
++#include "mm_init.h"
++
++#define EXTMEM_MAX_RANGES	8
++#define EXTMEM_MAX_REGIONS	64
++#define EXTMEM_MIN_ALIGN	BIT_ULL(SECTION_SIZE_BITS)
++#define EXTMEM_ALL_NODES	MAX_NUMNODES
++
++struct extmem_rule {
++	int nid;
++	phys_addr_t size;
++	phys_addr_t align;
++	phys_addr_t keep;
++};
++
++struct extmem_region {
++	phys_addr_t base;
++	phys_addr_t size;
++	phys_addr_t align;
++	int nid;
++};
++
++static struct extmem_rule extmem_rules[EXTMEM_MAX_REGIONS] __initdata;
++static unsigned int extmem_nr_rules __initdata;
++
++static struct extmem_region extmem_regions[EXTMEM_MAX_REGIONS] __initdata;
++static unsigned int extmem_nr_regions __initdata;
++
++/*
++ * Parse [<nid>|all:]<size|max>[:<align>][:keep=<keep_size>]
++ */
++static int __init extmem_parse_one(char *s)
++{
++	struct extmem_rule rule = {
++		.nid = NUMA_NO_NODE,
++		.align = EXTMEM_MIN_ALIGN,
++	};
++	char *colon, *endp;
++
++	if (!*s)
 +		return -EINVAL;
-+	if (WARN_ON_ONCE(!page_alloc_available || num_online_cpus() > 1))
-+		return -EBUSY;
++	if (extmem_nr_rules >= ARRAY_SIZE(extmem_rules))
++		return -ENOSPC;
 +
-+	vstart = __phys_to_virt(start);
-+	vend = __phys_to_virt(end);
++	colon = isdigit(*s) ? strchr(s, ':') : NULL;
++	if (str_has_prefix(s, "all:")) {
++		rule.nid = EXTMEM_ALL_NODES;
++		s += 4;
++	} else if (colon) {
++		unsigned int nid;
++		int ret;
 +
-+	if (!force_pte_mapping() && cpu_supports_bbml3()) {
-+		mutex_lock(&pgtable_split_lock);
-+		lazy_mmu_mode_enable();
-+		err = split_kernel_leaf_mapping_locked(vstart);
-+		if (!err)
-+			err = split_kernel_leaf_mapping_locked(vend);
-+		lazy_mmu_mode_disable();
-+		mutex_unlock(&pgtable_split_lock);
-+		if (err)
-+			return err;
-+	} else if (WARN_ON_ONCE(addr_splits_kernel_leaf(vstart) ||
-+				addr_splits_kernel_leaf(vend))) {
-+		return -EBUSY;
++		*colon = '\0';
++		ret = kstrtouint(s, 10, &nid);
++		*colon = ':';
++		if (!ret) {
++			if (nid < MAX_NUMNODES) {
++				rule.nid = (int)nid;
++				s = colon + 1;
++			} else if (nid < EXTMEM_MIN_ALIGN) {
++				return -EINVAL;
++			}
++		}
 +	}
 +
-+	__remove_pgd_mapping(swapper_pg_dir, vstart, size);
++	if (str_has_prefix(s, "max") && (s[3] == ':' || s[3] == '\0')) {
++		rule.size = PHYS_ADDR_MAX;
++		s += 3;
++	} else {
++		rule.size = memparse(s, &endp);
++		if (endp == s || !rule.size || rule.size == PHYS_ADDR_MAX)
++			return -EINVAL;
++		s = endp;
++	}
++
++	if (*s == ':' && !str_has_prefix(s + 1, "keep=")) {
++		s++;
++		rule.align = memparse(s, &endp);
++		if (endp == s || !is_power_of_2(rule.align) ||
++		    rule.align < EXTMEM_MIN_ALIGN)
++			return -EINVAL;
++		s = endp;
++	}
++
++	if (str_has_prefix(s, ":keep=")) {
++		s += 6;
++		rule.keep = memparse(s, &endp);
++		if (endp == s || !rule.keep)
++			return -EINVAL;
++		s = endp;
++	}
++
++	if (*s != '\0')
++		return -EINVAL;
++	if (rule.size == PHYS_ADDR_MAX) {
++		if (!rule.keep &&
++		    (rule.nid <= 0 || rule.nid == EXTMEM_ALL_NODES))
++			return -EINVAL;
++	} else if (!IS_ALIGNED(rule.size, rule.align)) {
++		return -EINVAL;
++	}
++
++	extmem_rules[extmem_nr_rules++] = rule;
 +	return 0;
 +}
 +
- static bool can_unmap_without_split(unsigned long pfn, unsigned long nr_pages)
- {
- 	unsigned long phys_start, phys_end, start, end;
++static int __init early_extmem(char *p)
++{
++	unsigned int orig_nr_rules = extmem_nr_rules;
++	char *tok;
++	int err;
++
++	if (!p)
++		return -EINVAL;
++
++	while ((tok = strsep(&p, ",")) != NULL) {
++		err = extmem_parse_one(tok);
++		if (err) {
++			extmem_nr_rules = orig_nr_rules;
++			pr_err("invalid extmem option '%s' (%pe)\n",
++			       tok, ERR_PTR(err));
++			return err;
++		}
++	}
++
++	/*
++	 * Place pre-SRAT memblock allocations bottom-up (like movable_node)
++	 * so early page tables stay in low RAM rather than fragmenting the
++	 * top of a NUMA node before extmem_init() runs.
++	 */
++	if (extmem_nr_rules) {
++		memblock_set_bottom_up(true);
++		arch_boot_carveout_enable();
++	}
++
++	return 0;
++}
++early_param("extmem", early_extmem);
++
++static int __init extmem_find_keep_end(int nid, phys_addr_t keep,
++				       phys_addr_t *keep_end)
++{
++	phys_addr_t start, end, rem = keep;
++	u64 i;
++
++	__for_each_mem_range(i, &memblock.memory, NULL, nid, MEMBLOCK_HOTPLUG,
++			     &start, &end, NULL) {
++		if (rem <= end - start) {
++			*keep_end = start + rem;
++			return 0;
++		}
++		rem -= end - start;
++	}
++
++	return -ENOSPC;
++}
++
++static int __init extmem_commit_regions(unsigned int nr, const char *verb)
++{
++	struct extmem_region *regs = &extmem_regions[extmem_nr_regions];
++	struct memblock_region *r;
++	unsigned int i;
++	u64 hotplug = 0;
++
++	BUILD_BUG_ON(EXTMEM_MAX_REGIONS > BITS_PER_LONG_LONG);
++
++	for (i = 0; i < nr; i++) {
++		if (!numa_valid_node(regs[i].nid) ||
++		    !node_possible(regs[i].nid))
++			regs[i].nid = max(phys_to_target_node(regs[i].base), 0);
++
++		for_each_mem_region(r) {
++			if (memblock_addrs_overlap(regs[i].base, regs[i].size,
++						   r->base, r->size) &&
++			    memblock_is_hotpluggable(r)) {
++				hotplug |= BIT_ULL(i);
++				break;
++			}
++		}
++
++		if (memblock_remove(regs[i].base, regs[i].size)) {
++			while (i--)
++				memblock_add_node(regs[i].base, regs[i].size,
++						  regs[i].nid,
++						  (hotplug & BIT_ULL(i)) ?
++						  MEMBLOCK_HOTPLUG :
++						  MEMBLOCK_NONE);
++			return -ENOMEM;
++		}
++	}
++
++	for (i = 0; i < nr; i++) {
++		phys_addr_t end = regs[i].base + regs[i].size - 1;
++
++		arch_boot_carveout_early(regs[i].base, regs[i].size);
++		memory_block_advise_max_size(BIT_ULL(__ffs64(regs[i].base |
++							     regs[i].size)));
++		pr_info("%s [%pa-%pa] (%llu MiB) on node %d\n",
++			verb, &regs[i].base, &end,
++			(u64)(regs[i].size / SZ_1M), regs[i].nid);
++	}
++	extmem_nr_regions += nr;
++
++	return 0;
++}
++
++static void __init extmem_carve_node(int nid, const struct extmem_rule *rule)
++{
++	unsigned int flags = MEMBLOCK_CONTIG_TOP_DOWN |
++			     MEMBLOCK_CONTIG_INCLUDE_HOTPLUG;
++	struct memblock_contig_range cands[EXTMEM_MAX_RANGES];
++	phys_addr_t high_min = SZ_4G, keep_end;
++	int max_ranges, nr, k;
++	char scope[16];
++
++	if (extmem_nr_regions >= EXTMEM_MAX_REGIONS)
++		return;
++	if (rule->size == PHYS_ADDR_MAX)
++		flags |= MEMBLOCK_CONTIG_ALLOW_PARTIAL;
++	max_ranges = min_t(unsigned int, EXTMEM_MAX_RANGES,
++			   EXTMEM_MAX_REGIONS - extmem_nr_regions);
++
++	if (nid == NUMA_NO_NODE)
++		strscpy(scope, "system", sizeof(scope));
++	else
++		snprintf(scope, sizeof(scope), "node %d", nid);
++
++	if (rule->keep) {
++		if (extmem_find_keep_end(nid, rule->keep, &keep_end)) {
++			pr_info("%s has less than %llu MiB, skipping\n",
++				scope, (u64)(rule->keep / SZ_1M));
++			return;
++		}
++		high_min = max(high_min, keep_end);
++	}
++
++	nr = memblock_reserve_contig_multi(rule->size, rule->align, rule->align,
++					   high_min, nid, flags, cands,
++					   max_ranges);
++	if (nr < 0) {
++		pr_err("failed to carve on %s above %pa (%pe)\n",
++		       scope, &high_min, ERR_PTR(nr));
++		return;
++	}
++	if (!nr) {
++		pr_info("%s has no carvable memory above %pa\n",
++			scope, &high_min);
++		return;
++	}
++
++	for (k = 0; k < nr; k++) {
++		memblock_phys_free(cands[k].base, cands[k].size);
++		extmem_regions[extmem_nr_regions + k] = (struct extmem_region) {
++			.base = cands[k].base,
++			.size = cands[k].size,
++			.align = rule->align,
++			.nid = cands[k].nid,
++		};
++	}
++
++	if (extmem_commit_regions(nr, "carved"))
++		pr_err("failed to remove carved range on %s\n", scope);
++}
++
++void __init extmem_init(void)
++{
++	unsigned long orig_end_pfn, new_end_pfn;
++	unsigned int i, j;
++	int nid;
++
++	if (!extmem_nr_rules)
++		return;
++
++	orig_end_pfn = PFN_DOWN(memblock_end_of_DRAM());
++	memblock_set_bottom_up(false);
++
++	for (i = 0; i < extmem_nr_rules; i++) {
++		struct extmem_rule *rule = &extmem_rules[i];
++
++		if (rule->nid != EXTMEM_ALL_NODES) {
++			if (rule->nid == NUMA_NO_NODE ||
++			    node_possible(rule->nid))
++				extmem_carve_node(rule->nid, rule);
++			continue;
++		}
++
++		for_each_node_mask(nid, node_possible_map) {
++			unsigned long start_pfn, end_pfn;
++
++			get_pfn_range_for_nid(nid, &start_pfn, &end_pfn);
++			if (start_pfn >= end_pfn)
++				continue;
++
++			for (j = 0; j < extmem_nr_rules; j++)
++				if (extmem_rules[j].nid == nid)
++					break;
++			if (j == extmem_nr_rules)
++				extmem_carve_node(nid, rule);
++		}
++	}
++
++	if (!extmem_nr_regions)
++		return;
++	new_end_pfn = PFN_DOWN(memblock_end_of_DRAM());
++	if (new_end_pfn < orig_end_pfn) {
++		max_pfn = new_end_pfn;
++		max_low_pfn = new_end_pfn;
++	}
++}
++
++void __init extmem_unmap_regions(void)
++{
++	unsigned int i, dst = 0;
++
++	for (i = 0; i < extmem_nr_regions; i++) {
++		struct extmem_region *reg = &extmem_regions[i];
++		phys_addr_t end = reg->base + reg->size - 1;
++		int err;
++
++		err = arch_boot_carveout_unmap(reg->base, reg->size);
++		if (err) {
++			pr_err("failed to unmap [%pa-%pa]: %pe\n",
++			       &reg->base, &end, ERR_PTR(err));
++			continue;
++		}
++
++		extmem_regions[dst++] = *reg;
++	}
++	extmem_nr_regions = dst;
++}
++
++static unsigned int __init extmem_region_align(phys_addr_t align)
++{
++	if (!has_transparent_hugepage())
++		return PAGE_SIZE;
++	if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD) &&
++	    align >= PUD_SIZE && (u64)PUD_SIZE <= UINT_MAX)
++		return (unsigned int)PUD_SIZE;
++	return PMD_SIZE;
++}
++
++static int __init extmem_publish_regions(void)
++{
++	unsigned int i;
++
++	for (i = 0; i < extmem_nr_regions; i++) {
++		struct extmem_region *reg = &extmem_regions[i];
++		struct resource res = DEFINE_RES_MEM_NAMED(reg->base, reg->size,
++							   "External Memory");
++		struct memregion_info mri = {
++			.target_node = reg->nid,
++			.range = { .start = res.start, .end = res.end },
++			.align = extmem_region_align(reg->align),
++		};
++		struct platform_device *pdev;
++		int id, err;
++
++		release_mem_region_adjustable(reg->base, reg->size);
++
++		id = memregion_alloc(GFP_KERNEL);
++		if (id < 0) {
++			pr_err("failed to allocate memregion ID for %pr: %pe\n",
++			       &res, ERR_PTR(id));
++			continue;
++		}
++
++		pdev = platform_device_alloc("extmem", id);
++		if (!pdev) {
++			memregion_free(id);
++			continue;
++		}
++
++		set_dev_node(&pdev->dev, numa_map_to_online_node(reg->nid));
++		err = platform_device_add_resources(pdev, &res, 1);
++		if (!err)
++			err = platform_device_add_data(pdev, &mri, sizeof(mri));
++		if (!err)
++			err = platform_device_add(pdev);
++		if (err) {
++			pr_err("failed to register extmem.%d for %pr: %pe\n",
++			       id, &res, ERR_PTR(err));
++			platform_device_put(pdev);
++			memregion_free(id);
++		}
++	}
++
++	return 0;
++}
++core_initcall(extmem_publish_regions);
+diff --git a/mm/mm_init.c b/mm/mm_init.c
+index e66d3850e128..a0cc18d9d7c5 100644
+--- a/mm/mm_init.c
++++ b/mm/mm_init.c
+@@ -29,6 +29,7 @@
+ #include <linux/cma.h>
+ #include <linux/crash_dump.h>
+ #include <linux/execmem.h>
++#include <linux/extmem.h>
+ #include <linux/sizes.h>
+ #include <linux/vmstat.h>
+ #include <linux/kexec_handover.h>
+@@ -2675,4 +2676,5 @@ void __init mm_core_init(void)
+ 	kmsan_init_runtime();
+ 	mm_cache_init();
+ 	execmem_init();
++	extmem_unmap_regions();
+ }
 
