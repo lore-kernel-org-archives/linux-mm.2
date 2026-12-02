@@ -1,148 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C68B606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF301606A329
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fSJvU2CH
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JN5Qb6p8
 Received: by kanga.kvack.org (Postfix)
-	id AC2826B05C6; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
+	id 17C9B6B0605; Tue,  1 Dec 2026 21:39:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A736A6B05D2; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
+	id 154386B0618; Tue,  1 Dec 2026 21:39:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 93A986B0604; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
+	id 06A5F6B0619; Tue,  1 Dec 2026 21:39:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 27DA46B05C6
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id ACC99160185
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:35:22 +0000 (UTC)
-X-FDA: 85497476484.05.1E9C278
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	by imf08.hostedemail.com (Postfix) with ESMTP id EA8D516000F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:35:20 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fSJvU2CH;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.50 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C34AC6B0605
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:27 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5AE29A702D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:27 +0000 (UTC)
+X-FDA: 85497486774.27.45BEFE1
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by imf02.hostedemail.com (Postfix) with ESMTP id B217E80004
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:25 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=JN5Qb6p8;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf02.hostedemail.com: domain of 324QPawoKCIIpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=324QPawoKCIIpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796178921;
-	b=c4ZnaFwyL6LbCtac9qXxzquhG3janQz4vds05iP0PRWcNYVk+aUFN5mVgTpCV6b7n+0F75
-	Hnd14DxgldypBBiGW6v3/3ZLC8PWM3rggu6IJM5Iif2i8EnqS3cadYBo/U0DKJdYHupW+y
-	fmqeTvEg+8WXQXi2Dt9WjqkNomBS8F4=
+	t=1796179165;
+	b=OKFj3PIQFhmtLFLxSFX5h9d7eKEh2sdZ45Kl2Kz170cU5dOXYY6184yYVjRDjBWmshbEGN
+	xh7Klj0SWfXksKyEqIY22AOda1Pd3JFATdR7JsooTS2AHTa7Je2xIQ8stZkRVoNfm16YMB
+	w9zdmXWJztRYga4Q88NhOXumFCQNZCo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796178921;
+	s=arc-20220608; t=1796179165;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
-	b=tAOtIu6fCSXftPryH428PbHybzWMwO5Z/D7iFaZRYE48AMwQeCjZFrAeP9U06+RSDo/YbK
-	6aVKv0J5MEauGty3YBnnjgrfmgSD5tU5ygUEGSORwJH1iWbWd9QAoUFGXACoMLdqqig2lp
-	uz9QQN/cdRqcddzY/xCHywgQdg7f7pg=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+	b=FJ4bIFLYFocJ/qc+8KgyG0rDQsckilgnlzwl/YGo9lyrtaTJdQD298a9GgZqMLNWE76bph
+	Rc+UCCiau4lEtgw8LWDbpEOSXbNnDcsvLvRB8Bewl2RFA7oDGSoZgAMEarT9xN7DBTGEc5
+	eWAw+xtE9zVhLb5ABDYoKIXK2ZIXOk8=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fSJvU2CH;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.50 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so128407535e9.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:35:20 -0800 (PST)
+	imf02.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=JN5Qb6p8;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf02.hostedemail.com: domain of 324QPawoKCIIpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=324QPawoKCIIpznu0mnzutmuumrk.iusrot03-ssq1giq.uxm@flex--jthoughton.bounces.google.com
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f03a137f6aso106873685ad.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796178919; x=1796783719; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
-        b=fSJvU2CHr/tdZSEkpk4CV506AWLb05panAokCTKPetcMsjCwfS4Q2bRemWXFMseUz0
-         nGOS4l3Qr8BZBZ1OjOyOl7AM7DSkHCtOysug5ikxwlKwh6RgV4ZfUkOuMzW4quloJ/8o
-         Kb5jGkyXOhvvAdUjppBgjVUqtbiGrmMF1xyn2eMcyX4gLqXQQ1UddBhf5yi5O1fTHzRO
-         YeWsk/XhT+AMwuq4hJx6u/7yzjGR4ky8dLCOwToYY1AlLHj+TlDegJ9z3aOmNYKNdLTk
-         OoET7MScMvNHBKPOK5BtZm92qPz3EXnYT4YVgF4Dsll7sfxYW2rAbK6U09NFNEMAz0UN
-         Wc7g==
+        d=google.com; s=20260707; t=1796179164; x=1796783964; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+        b=JN5Qb6p8IS35ilsjJc5GPZmJfLcaqW4ETkeRSMBPiTp9LpCnT93YIWjT5jtje+ttTr
+         gihrUzvQDksyAlUocSC5WBCzA2pIdqgFqgkiHpLR1AfrSJFiPbaR/eLWHZo1gxtTAgMN
+         Avt9Vul+DydpWtihCKTBYyhmjvbP30KqTMxeMpXx8BcNQudDZP4u0/DOF3Cmu8ofozr5
+         RjCSiay6A6mAEiOyh3A6VXE2lw3t6h/y8/S0BPNc4g39d8YzQyLBhrGGpdbYc/wkv+Yf
+         dcd53j8HX5m2Pf0+QOBtSViaKV+pCjDAq0OWvW5V4rVStDoIsl1R6CH2Ps1jkGw2FKVb
+         6buA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796178919; x=1796783719;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
-        b=vDw/ukkLhVPfsV473BHvoYBT7dFigYnGYPM8NZpxD0OVUjTi4T8HLCLmySYoyGzU5H
-         DLPpFjNRcTmRYEILheC6fWaajPwWEj4fA8FCD9cVGZzUfFGhbxljE3vo9/x23yZrw9Rd
-         8Z2oBawopaV1XKqf0ygLlr7A4tDwDxZvMOvM86pACAoV2qURPpHhWQTtGDdrG+vguoYD
-         /nWRNPQxsRGpH8G3xRqmqJ4+QL6OeG4kMRnVpyA7ei3VMlLihGJq4FTrMKQ+BbG5SMLK
-         1nPRz2UNKmW6SiXqDjxRehMjeAq8HSz1T5EN2pdYbzdhnm6hGll9UMv7GqeYgw9ZoMAV
-         JLKw==
-X-Forwarded-Encrypted: i=1; AL+hErEYNjHWjOMoXFUkYrfR4JxXYMVL5h9r+xZffD5XUXdpMLajqKp0V42QR2LAHjj07gp/ctQ2c8y1zQ==@kvack.org
-X-Gm-Message-State: APuU4Z/aPkYh37n1UZSsVYYS+Sn061D9P5dH35IS3sRo9u3E9PXj0OUT
-	zuWqzW4Rg9mZ+060Z96EZjBvuQ3/vWwWnuZsJ7c1ziUhhxcYW9JhBGeJ
-X-Gm-Gg: AZFdTZdOywD32HYB426EIYs9Usuyb5i8R/Zc71MIAqr6Y46MvzIw60OFX1FnUoL3qwS
-	J8sZ0L8IoGXjP3UCDdmaigdkIQuopUs5eQiyRA6eWBXWU6SA+JoE+g+TJJ75TGg6j2bxU9US5LS
-	GtuoIfGV7rcEtSkAyGhR2VJL/i6wdSs8n1CB+vSQaao9c5TWrFme22Y4WiW2r1sGA3+ONx8dx0d
-	f7GL/6Yr8mUcqgVs20Vk3+VTmBSwRv+UB9p5jVkY0lx/z4T5EJh5vvZmAynt73zZZ5/jpIXAJi2
-	GL4gVNJLWv73JjdseuHuLPHQ1vceowtc3kgSId01WSg3fVLCRrwChoADIRRFYO9hRUUM15zBqwF
-	XyPM4l1VDAQepcxN7d8PWozjifPRoOi4FCu8vqB2taONfAodwSPA3gfUvt9mwAtgYB7AnzWxUa9
-	TfVTPIz0C5yJxwhEXzxQKJFbfGlvXzae7u5sATlvZReJTYzolhF4+aowr5RQ2nTlQ+8MaBrkMzy
-	QZOQImF0UzJ6ZKzknglud6j7ZTC/2Gb8jLRIgE0iuuC7y7p6vY7D3B1EMWzLAZ8Er+8ByicF7FM
-	i0dgVaT6D8+PILsTGxypWBUHE4W5HlWU6ygrMESATNcWkK4Adz5RwMcfE7SBIPd7W9ZKMNKGt/U
-	CyLPccek1T/QQCgvWexvTqjqJavgjU4poa5uBEZeSpJLLQ3kxGnKJMUOVp5J2r9j3MBwtZMDhMP
-	1IvW+FZzE43BTYL0FNb4At67oXYBXJAC0Y
-X-Received: by 2002:a05:600c:45d4:b0:4a2:84c:52f3 with SMTP id 5b1f17b1804b1-4bb8880988cmr796949525e9.6.1796178919367;
-        Tue, 01 Dec 2026 18:35:19 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1056804345e9.2.2026.12.01.18.35.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 18:35:18 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Amery Hung <ameryhung@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Swaraj Gaikwad <swarajgaikwad1925@gmail.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v3 0/2] bpf, mm: Avoid allocator deadlocks on PREEMPT_RT
-Date: Wed,  2 Dec 2026 03:35:04 +0100
-Message-Id: <20261202023506.35176-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+        d=1e100.net; s=20260707; t=1796179164; x=1796783964;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+        b=0y7nDxcMnjqTvkwfWVHWUSKW3XAOO5p5jKtugqePFAQGDzdw166+cszh79iaAymYyZ
+         1K3APz1PUQyvhi0WZkXGzmhz2Ps1tyFubhjjv7wFhVhI519SsZY0MQ2T6CHUYKPop4my
+         H/R3VFUa2U0lZGO7nAt3oYbS2/lIWEVk6PWUuP5nWE9hVF0Yh0S1MDjDD2BP6Bsa1jwM
+         /sVa0g0PBKQxafl3O8vd8DQiyn+1YARQQeKu/unptYVRK37/6lDkhz06+qGMDEk3Baoe
+         V6tWT5LTUN589dcUUovKF2poWLMBWgC65klOYciLxkBnjSp4cPaj+Z3k9P0zYMnlXbbl
+         5zqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqH95cnmqvXlPVuWcNI7TW08mGNqhYzFBDTGQIilsj3Z/LPpDO73ib/gjG2oORfDE4sVtqNj0UoA==@kvack.org
+X-Gm-Message-State: APuU4Z+81zv1XfPQGw/awErZTUIdOGDdmK0L1XVgCSmI8asr3ioFK/6w
+	ImJm7JjUqoTWPFk82QKwmu/zxCrhoJav0Da7f/5aWxAGbQMNpfIxJ9htTbGsGRYQ7qi9kTOcIYl
+	/XBTb+7cY27FoSsXKqJ+cTw==
+X-Received: from plfn18.prod.google.com ([2002:a17:902:e552:b0:2f0:424a:82c6])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:19cb:b0:2ed:2afa:9221 with SMTP id d9443c01a7336-2f03f1707f5mr410930735ad.27.1796179163990;
+ Tue, 01 Dec 2026 18:39:23 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:07 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pysmp8i8b565sp3yswrpwh4qfzsbqt48
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202023920.595207-1-jthoughton@google.com>
+Subject: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: i9qj53553zrga3zn4p6uffbt1tbpaejo
+X-Rspamd-Queue-Id: B217E80004
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: EA8D516000F
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796178920-375442
-X-HE-Meta: U2FsdGVkX19209/9zNAh1p7cDPDyrRHxOYyOg4QnuzUM1Iqhw/yrC9TmcitL1LIHrKN0BeSVt7RA8mSvyk/cIqtOsweIsq6mroa812N84egXxHQVzwsEm6qS8l/nzxq33uKYlcn5YKvK3H20v6bDwr38AHM5blQb7q931Ae2f4z96UMULnAC5NFTwzlO+Y+DjnitRi3Oi6jlD9kEgaKgYhE1tsTw9x26SjrnWkqsm4baVczSuJCrW5JFegteDKzRU1iyY5Wj0Q7DZJI01XTdQ78vkk55uyBWgvgPpHp2jMIcTVs7eWqlZzr+Yz5JbzPvVPzwrTi1Ls+ocFNqiaI2Jn8cPfY++CLSEMyBoDcRnO/IGWdDyTr4hjf98yFXW/JUr574zqa6ahr9DwhnZIP/DviV07mrxBvybnJ0oz0/CnuGd8wRHKm9OZQ0WxC98+bK5Qv3dTJJ4k3qenTm2dz/LeRPKNrLfdJ84UaF0sdxHQ7LgVpMIfNXAR3sFn1WflFUNuPkNsz5jfweMZF5WCRzVWsjaD9Cpi9R0elSjJ4iBS1sAfHbQ8p8f+KiSY3ZCczxc/h+AiwpmsWLG2pTvxA11GT3f16JCbvWB80z+5rc/4vhauM923e9BT5QblTdZgYUgzr819P8QUPAV/ujJrTO0HVxF6c6BxoBVyFNrjtoAEzR68pT+a3LirE7oDhjYG5Wv4CtJ7XqNPgPF0V5AI9yqJhqvWqpvVmNU4y6Z6nxnfLB+zWK3S/tdBfhO8lRsDXIN1vZ7MhxWDqyaawr8FYcOA6NNBlDj+p7yrGpNZvmKjgVavcfGNhcHlavSdub6eMM6v5hanYbM/WEWxqyd3/EckTPgU8CJ5mWXuJ/9F1DC7uhACasHixreuMo4mK/YAndQO3QjCGHIMPwhgAOeDa618tvmWhroKoi29ElAIsNWKxQyMc4T8ZTsV0OMT+0YAAIuxtaCAg4EdZjeBRyO05
- cPjwEGrZ
- H/44627BGFbbAEgzgyhJt4+pN728jrV0kFUF1yZshNJMTV+356q9F1fYRXZ0l+0Z18/3XVgJsqbYAUtAtJe/2c4IV8bgpFMCzdZ//scpuyY53Qaj07HGHqj5kd+JAkYQy/e2PCGMxWyFQmcoI0L+kDYNGw/oAqyzTde4y9xqNOG7oX/Ptvn6f3oHayIWCKmVzv15O4/7TKggYpVejyRmkYH8lhO0kb1n/5Bk/OAJAVEy1Ppu6k0/hElUx6a/mHxZ0EA1xhjdjT1tdQeCxz5RK0X3ZF2f3wtG5d1IXXJYfHvyxyCPewgfMMhB/6TTXJBBLVmtbx+Fk/IYW1X8OwQQDJ9CHvKtm4afhN8ydcwiFNvmc2abQ4yO4XxWjT37LLo4KgWBD8vlPseWdnQEW4RlgwH8ZwmvZftcZT1p6gtqAQ7Ve/elhJ0azoMxtn38Ev1JsBjzDM7m6YuJB2WUWcOzl3i1kxPZ8cFMgMvITnbJoXOnpqc32M7Lr+dMCG3Ze9PK2+JdAHpLt2SCaM/knYf9kIhc/Zq1njhywKE79F6OrWIJxXEsk6FLOwUlhxtK2erT6zQ9AQUrc+oSpQU4S0iNaRZZVy9YXeziDjVU+rTWDKcPcPpLNHdpQPC3+00d41qXuGXzPUTlCa5gsRogqszH+1963YwlU5ZbyeU7JaJIxI9TyWq4=
+X-HE-Tag: 1796179165-682269
+X-HE-Meta: U2FsdGVkX1+4PAsBZAsM5Xc8u1fcRGQDIDLlP1bFf78UH7QTpUnL+GToBKrcs7TVosq8upTWuoGh7Nwgglnc0t9WN/K+b6elGebDFQfiZQYHx2Cm4KaF3D1ThRtrign/RE+DlgaUgiVPfIK/LvHZugLqgRXhgcYgQfq2QZLhf1k8cNgsmiWqy7UYVxhAkkxry8tgpOaMF37dXzn5v3vIg6rEQqseDqruwb4PNzWpOAJxWEB9TLG7OEB0le0pBPM+aY3IRRelfqLNht8c4IOTKqU6Pg9K6LJIT7F8zIGlEHQjRDYdZ6bi3+4dSTyGijA/otW4pvn/zO3QxrTXJ2izzmZzNjDT7KUDfY4s7sOqZPgpLtdHNOmFa8x9PbiIjQJEUDw8lT5CMYfpQvmoKzmBcnzEZ20KW7m/agaSNCz7b99hYUk6+3MKKMPPo0OV6nF8837NbVxRch8hnU4/xgdHJRg/nY5Y0ZWq3Xq6YXW1I8dVhpYSyrMp5WJ5yazhX8Ye0+2eccqKTrgJB5aVkRLQUnDHmQcJ9NO922r81guEd6MA2jhzEKVPS7HFEREg38SHcPeVRxXxzqLidWSpxG7ri4E+aALmDz3mtLjxBg5OX8/igJlgrT6VUkXcvb15Pg0PxZVw2QIibOYBVFlNR3PRDsndcck5g15DAtPIYsMFCwEeTZ3plR+cMUSnFpPxkYqT1wbZZ82VV8R7fAvxmjVblq3sR8Lqdh3i8yQyaLV7x6luPOyex8zK1/IqFCWmxBDu7ZgZrsRDcXsS/oEydd2Vl3gRRCGkgwTZZsXKa4juTtomoxbKW5/oO6EKQu4TH4SdoHFdE1v1X2d4PfIkTgcfhBG58BwSK7CxEBimlYGkytK4lDegB39fyzN7ScQaV6+kXagKHB3MLjhIl/ghHK0p7M+tHb/cvxfqSENSn+Rj19fUUgfB2rKwCoZbn4yGtkHfAgKOj9UYWgwnNcE/eyt
+ 2nIAWKfm
+ 536LRy4GZHRhiATkH7Q/vPjDmjHNEZuxt8uo7QBY6G7l/a63FwKvfoGgy0te/ecMs8zTQcdsDJduQoB6d+TQnDT3degLb9QNk/xcMBQ5YTHxQTzwnKSqi6XceaPMll2qblFllMv1ESd2i/ITmRc/wEuoTaq7s1UpKJ5F9YFX/hd7PltDynKi1NCMqRRUgV+AcwbJ9AgfO0FnfW8aWOYi1vquPC0Gh+za9h7xWD+3X/U/1jJxDljxRqXKZylr3TuV/EZGhXGMTY8KQl1TvvTPlcXD5LmjsbQJpJ67sjfAbGIpLWn53VLoivzqmeG/eZcDuGstOT2k74T4sbAdozC00JqSFj/xVlp7tiIYAFRMrgklKlbZ2PvZOrzf/JaIhAwW3lzSd7CeNkIuNQN7MYRoqkaGFjqPlwJ4scOXrV7WdHFkcFb0BG/Udo4WDtEGFlPXJWBRkeyGPEzLFZzJCFaFRv7BgWTWp79SFMEuXjtjcCuf6CpK1P5mCDX+XxWSq2j5ZGEXgXx6y4++JHQBnrO1xIXaUZ8k9Ldmr9iWmqmoAll3BvfwhYcOE9+pPApV5oCvrSbgKaiT7i4xPkzQzowl0wX8mZtOgPQ09Khb5suZKsy8IKo1xSte+m9ogP32P7hXLRgac3uJUNtQvGn8eXFfTcEHTFwo5Jg923b0ZHONVFLLXZGA1dPmoNnuPNvRq4dMa8mECaSWfqOEmpb/Sd6YxdwQ3/V/szDzyzxkbI4Lp2BUc4qlv0OVEg1SJvkawOyGn02FOkMsPTxHG6k896Ve8iZx3UGluo3ThpNAnTdIyIjx3yjdWGVzd1VUt9QnIwq9PF8xlReLgjh+cil7d1Ag05+gtDnWIOhoCLU3glY//L2t58MRbAy7WrnRZvBTFECb+atR90L/XiKIefbuHU5u91N4MiiV3RkV61jg94ufDkvhhvxpAqzHfGQ5qRZYO25FKV2zDI3k2me1zv4k=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,92 +131,286 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On PREEMPT_RT, a BPF program on sched_waking that creates task storage
-can hang the machine. 
+Hi everyone,
 
-kmalloc_nolock() runs in try_to_wake_up(p) with p->pi_lock held and IRQs
-off, and trylocks rtmutex-based slab locks. Unlocking one can wake p
-and re-enter try_to_wake_up(p), deadlocking on p->pi_lock (confirmed in
-GDB). Patch 2 has the details.
+This series comes out of a set of bugs that were found in KVM where the
+kernel can sometimes write to a random process's user memory[1]. Sean's
+KVM fixes for those have since been merged, e.g. commit 2520694e6048
+("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+They are still required with this series, as they also handle the case
+where the VM is destroyed from another process, which this series can't
+detect.
 
-v1 restored v6.19's !preemptible() check in kmalloc_nolock(). Alexei
-pointed out that this broke BPF arena on RT, which allocated range-tree
-nodes (and a fallback page on fault) under arena->spinlock. v2 tried to
-make rtmutex trylocks usable from there instead. Following Sebastian's
-feedback, that approach is dropped.
+We hit one of the KVM bugs in production, and it was challenging to
+debug. This series makes such bugs, where the kernel is doing uaccess
+without an mm, much more obvious.
 
-This version moves the arena allocations and range-node frees outside
-arena->spinlock first (patch 1), then restricts can_spin_trylock() to
-preemptible context on PREEMPT_RT (patch 2). A held raw spinlock implies
-!preemptible(), so the check does not need to identify specific caller
-locks. This is deliberately a conservative RT-only guard rather than an
-attempt to classify tracepoint contexts; non-RT is unchanged.
+The beginning of this series includes fixes for similar bugs found
+through static analysis with Claude Opus 5.5.
 
-On PREEMPT_RT, the nolock allocation helpers now return NULL when called
-with preemption or IRQs disabled. This restores the earlier RT
-restriction for kmalloc_nolock() and extends it to alloc_pages_nolock()
-(whose zone and PCP locks are also rtmutex-backed on RT);
-free_pages_nolock() falls back to its deferred list. Sleepable arena
-use, arena faults and preemptible BPF programs keep working. New
-task-storage allocations from sched_waking and kprobes fail on RT, as do
-arena allocations (and reservations, returning -ENOMEM) under an outer
-bpf_spin_lock.
+The main change in v2 is where the new check lives. Following Arnd's
+suggestion[2], it is now in access_ok() itself, plus the masked user
+access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
+accessors, instead of in each generic copy helper. This covers more
+(e.g. get_user(), put_user() and clear_user() on most architectures),
+and makes most new user access code get the check automatically. See
+"Changes in v2" below for the full list.
 
-Patch 2 depends on patch 1 so arena does not break on RT. Both should
-be applied in order, ideally through the same tree with subsystem acks.
+I've also taken the liberty of dropping the "RFC" label from this
+series. :)
 
-Open questions:
+The Cc list is wide because the fixes at the start of the series touch
+several subsystems: xtensa/nios2 (patch 1), btrfs (patch 2), BPF
+(patches 3 and 6), tracing (patches 4 and 7), perf (patch 5) and
+powerpc (patch 8). They're included because the new warning in patches
+10-12 would otherwise fire on those paths. The core uaccess change is in
+patches 9-12.
 
- - Is !preemptible() in can_spin_trylock() on RT an acceptable tradeoff?
+== Introduction ==
 
- - Non-sleepable bpf_arena_free_pages() under a bpf_spin_lock on RT now
-   always fails to allocate the deferred-free span, retaining the pages
-   until map destruction. Hardirq and NMI callers already behave this
-   way, but because bpf_arena_free_pages() returns void, callers cannot
-   detect or retry it. What would be the preferred way to preserve
-   deferred freeing from these contexts?
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm(), e.g. when the last
+reference to a file is dropped at exit and its release handler runs
+from exit_task_work(). For example, KVM's nVMX code could write to guest
+memory while a vCPU was being freed during VM destruction[1], and other
+drivers may have similar bugs.
 
- - kfree_nolock() on RT still trylocks the sheaves and memcg stock locks
-   in non-preemptible context. This is outside the scope of the
-   allocation-side fix here; would Harry's recent kmalloc_nolock()
-   series be a suitable basis for addressing it separately?
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the access silently reads or
+writes another task's memory.
 
-Tested on x86-64 QEMU/KVM (4 vCPUs, v7.4-rc5):
+== Fixes ==
 
- - RT + lockdep, sched_waking: circular lockdep splats in 2/2 unpatched
-   v7.4-rc5 boots; none in 4 patched boots (2 targeted, 2 with the v1
-   reproducer). No task-storage allocations succeeded on RT, as
-   expected.
- - RT without lockdep, sched_waking + kmalloc-cg-192 churn (40 s): 0/16
-   hangs on patched v7.4-rc5 (unpatched v7.4-rc3 hung 3/21 KVM and 1/12
-   TCG).
- - Arena test (alloc, free, reserve, faults; single-thread and 4-thread
-   adjacent ranges): passes on RT (4 prod, 2 lockdep) and !RT + lockdep
-   (2 runs).
- - !RT + lockdep, sched_waking: 2/2 clean, every allocation succeeds.
- - Both commits build cleanly on their own with W=1 (RT lockdep, RT prod
-   and !RT lockdep).
+Patches 1-8 fix or prepare places that would access user memory without
+an mm, or that would otherwise trigger the new warning:
 
-Assisted by an LLM.
+ - Patch 1 makes xtensa and nios2 implement 8-byte __get_user() and
+   __put_user() with raw_copy_{from,to}_user(), so that the generic
+   kernel nofault accessors, which use them on kernel addresses, don't
+   hit the new check.
 
-v1: https://lore.kernel.org/r/20260919171443.90512-1-kmehltretter@gmail.com/
-v2: https://lore.kernel.org/r/20261005070625.8871-1-kmehltretter@gmail.com/
-pi_lock thread: https://lore.kernel.org/r/awbvek-HS3OJYJGF@thinkstation/
-Harry's kmalloc_nolock series: https://lore.kernel.org/r/20261115-kmalloc-nolock-fixes-v3-0-9034dd4ecaab@kernel.org/
+ - Patch 2 fixes btrfs's io_uring encoded read completion, which copies
+   to the submitter's user memory even when io_uring runs it canceled
+   from a kworker, e.g. after the submitter exited. (The equivalent
+   scsi_bsg fix from v1 has been merged.)
 
-Karl Mehltretter (2):
-  bpf: Move arena allocations and frees outside arena->spinlock
-  mm: restrict can_spin_trylock() to preemptible context on PREEMPT_RT
+ - Patch 3 makes the sleepable BPF user copy helpers fail when
+   current->mm is NULL, e.g. for bpf_wq callbacks or lsm.s programs
+   running from kernel threads or exiting tasks.
 
- kernel/bpf/arena.c      | 129 +++++++++++++++++++++++++---------------
- kernel/bpf/range_tree.c |  80 ++++++++++++++++++-------
- kernel/bpf/range_tree.h |  15 ++++-
- mm/internal.h           |  10 +++-
- 4 files changed, 159 insertions(+), 75 deletions(-)
+ - Patches 4 and 5 make stack_trace_save_user() (ftrace's
+   userstacktrace option) and get_perf_callchain() (bpf_get_task_stack()
+   on the current task) use is_user_task(), so that they don't unwind
+   the user stack of PID 1 before exec, usermode helpers before exec,
+   or tasks that have gone through exit_mm().
+
+ - Patches 6-8 make the users of the user nofault helpers that run in
+   whatever context they're attached to (BPF tracing helpers, probe
+   events, event filters, synthetic events and powerpc's BHRB decoding)
+   check for an mm themselves. A missing mm there isn't a kernel bug, so
+   these must not trigger the new warning. Patch 9 documents that
+   requirement in the nofault helpers; their other users run in process
+   context, where a missing mm would be a bug, and now get the warning.
+
+== The New WARN ==
+
+The rest of the series makes user accesses WARN_ON_ONCE() and refuse the
+access when current->mm is NULL:
+
+ - Patch 10 adds the check to access_ok(): the generic version, and the
+   arm64 and riscv ones. __access_ok() stays a plain range check, for
+   callers like copy_from_user_nofault() that handle a missing mm
+   themselves. This covers copy_{to,from}_user() where masked user
+   access isn't used, user_access_begin() and everything built on it,
+   and get_user(), put_user() and clear_user() on the architectures that
+   use access_ok() for them.
+
+ - Patch 11 adds the check to the callers of mask_user_address() and
+   masked_user_*_access_begin() (x86-64 and powerpc), which don't call
+   access_ok(). There are about a dozen of them.
+
+ - Patch 12 adds the check to the unchecked accessors,
+   __copy_{from,to}_user() and __copy_{from,to}_user_inatomic(), which
+   rely on an access_ok() done beforehand, possibly from a different
+   context. This is the path KVM's guest memory accessors took. I'm
+   preparing a separate series that removes these accessors, as Arnd
+   suggested, after which these checks can go away. I've uploaded a
+   draft here[3].
+
+With defconfig + KVM, patches 10-12 grow vmlinux by +11,702 B (+0.027%)
+on x86_64 and +65,428 B (+0.15%) on arm64. v1's last patch, which moved
+the warning out of line, is dropped: it would save ~25 KB of __bug_table
+on arm64 (but add ~4 KB of text, and ~3 KB overall on x86_64), at the
+cost of warning only once system-wide, and of fuzzers like syzkaller
+reporting every such bug as a warning in the same helper, instead of
+in its caller.
+
+What's still not covered: x86's get_user()/put_user(), which do their
+own range check in assembly, a few architecture-specific paths that call
+__access_ok() directly (e.g. on alpha and sparc32), and arch code that
+calls __get_user()/__put_user() without access_ok(), mostly trap
+handlers for user-mode faults. I haven't found any of those that can run
+without an mm.
+
+The check also cannot catch a valid mm that isn't the one the caller
+expects, e.g. when a file's release or ioctl handlers run in a
+different process than the one that created it. Code that keeps user
+addresses belonging to a specific mm still has to compare current->mm
+against that mm itself, as KVM now does[1].
+
+== Performance ==
+
+I measured the overhead of the new check with syscall microbenchmarks
+on a two-socket Haswell server (Xeon E5-2696 v3, PTI enabled). I
+compared v7.4-rc5 with and without this series. Each benchmark runs in
+a tight loop pinned to one CPU, 10 times. The numbers are the median
+kernel-mode cycles and instructions per operation, from
+perf stat -e cycles:k,instructions:k:
+
+                                  v7.4-rc5        + this series
+  benchmark                     cycles  insns    cycles    insns
+  getppid() (no user access)      1293    266     -0.9%       +0
+  read(/dev/zero, 1B)             1434    501     -1.0%       +5
+  read(/dev/zero, 64B)            1442    509     -1.4%       +5
+  pipe write + read, 8B           3165   1627     -1.2%       +8
+  fstat()                         1547    705     +1.7%       +3
+  uname()                         1439    484     +0.6%       +3
+  getrusage()                     1928   1283     -0.5%       +3
+  rt_sigaction()                  1348    492     +0.7%       +7
+  poll(), 64 fds                  6816   8000     +1.1%      +11
+  readv(/dev/zero), 16 x 8B       1913   1921     +1.7%     +100
+  signal delivery + sigreturn     7038   4329     -0.2%      +21
+  pipe ping-pong, 2 tasks/CPU    14634  12985     -0.2%      +19
+
+The check adds about 3-5 instructions per user access (loading
+current->mm, testing it and a branch that isn't taken), so the
+readv() case, which makes 16+ small user accesses, adds about 100. I
+couldn't measure any change in cycles: the deltas range from -1.4% to
++1.7%, with no consistent sign, and are within the run-to-run spread
+(0.3-5%). Wall time didn't change measurably either.
+
+For comparison, I also measured making the x86 lazy TLB mode eager,
+i.e. making enter_lazy_tlb() switch to init_mm, so that a task without
+an mm couldn't reach any user mapping at all. I tested it with and
+without an exception for the idle task, and counted system-wide so
+that work done in the idle task and in kernel threads is included:
+
+                                  v7.4-rc5        eager       eager,
+  benchmark                     cycles  insns                idle lazy
+  pipe ping-pong, 2 CPUs         28814  18794    +5.8%/+408   0.0%/+26
+  1us nanosleep() loop           13775   8616   +10.0%/+244   +3.5%/+51
+
+Each time a CPU goes idle and wakes up, the eager switch costs about
+200 instructions and 900-1400 cycles, even though with PTI the CR3
+write on kernel entry is already paid. Keeping the idle task lazy
+recovers almost all of that. Switching to and from a kworker costs a
+similar amount per switch, but that was too small to resolve with a
+schedule_on_each_cpu() benchmark (under 1% of the ~180k cycles per
+operation). Without PTI, the eager switch would cost relatively more.
+
+== Testing ==
+
+Build-tested on x86_64 (defconfig + KVM, defconfig without
+IA32_EMULATION, and allnoconfig), i386 (defconfig), arm64 (defconfig and
+allnoconfig), riscv (defconfig), powerpc (ppc64_defconfig with KVM HV),
+arm (multi_v7_defconfig), s390 (defconfig) and loongarch (defconfig).
+
+As in v1, I have a reproducer only for the bug that patch 3 fixes: a
+bpf_wq callback calling bpf_copy_from_user(), which triggers the new
+warning without the patch, and fails with -EFAULT with it. I ran it on
+v1; the code in patch 3 hasn't changed since. The other fixes are only
+build-tested. Let me know if you'd like to see reproducers for them.
+
+I've been fuzzing this version with syzkaller on x86_64 (syzbot's
+upstream KASAN config, nested VMX enabled) for about four days in
+total, before and after rebasing onto v7.4-rc5 (over 35 million
+programs). syzkaller hasn't triggered the new warning, i.e. it hasn't
+found any other path that accesses user memory without an mm, despite
+the check now being in access_ok().
+
+== Changes in v2 ==
+
+ - Move the check into access_ok(), the masked user access paths and the
+   unchecked accessors, instead of the generic copy helpers, which also
+   covers user_access_begin() without a separate check (Arnd).
+ - Instead of making the user nofault helpers fail quietly without an
+   mm, check for it in their callers that can run in any context (BPF,
+   tracing, powerpc BHRB decoding), and document the requirement, so
+   the remaining process-context users still warn (Arnd).
+ - Drop the scsi_bsg fix, which has been merged as
+   commit 2b2bb55990cf ("scsi: bsg: Don't copy sense data to user memory
+   when canceled").
+ - Add Jens's Reviewed-by to "btrfs: Don't copy encoded read data to
+   user memory when canceled".
+ - Add "xtensa, nios2: Don't use __copy_{from,to}_user() in
+   __{get,put}_user()" (reported by the BPF CI AI review[4]).
+ - Fix the examples in the changelog of "bpf: Fail sleepable user copy
+   helpers when current->mm is NULL" (BPF CI AI review).
+ - Fix the Fixes: tag of "stacktrace: Don't unwind the user stack
+   without an mm".
+ - Clarify the changelog of "perf/core: Don't unwind the user stack
+   without an mm" (Peter).
+ - Drop "uaccess: Move the NULL mm warning out of line", which mostly
+   saved __bug_table space on arm64, so that each offending call site
+   warns, and is reported, separately.
+ - Rebase onto v7.4-rc5.
+
+v1: https://lore.kernel.org/all/20261026215226.3713941-1-jthoughton@google.com/
+
+Please let me know what you think. Thank you!
+
+[1] https://lore.kernel.org/kvm/20261001202234.3794060-1-seanjc@google.com
+[2] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.fastmail.com/
+[3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
+[4] https://lore.kernel.org/lkml/b9959bd7711dee7a83a07b012b5967980d178c95eae90adeebebcb6040fc526f@mail.kernel.org/
+
+James Houghton (12):
+  xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+  btrfs: Don't copy encoded read data to user memory when canceled
+  bpf: Fail sleepable user copy helpers when current->mm is NULL
+  stacktrace: Don't unwind the user stack without an mm
+  perf/core: Don't unwind the user stack without an mm
+  bpf: Don't read user memory without an mm in tracing helpers
+  tracing: Don't read user memory without an mm
+  powerpc/perf: Don't read user memory without an mm in BHRB decoding
+  uaccess: Document that the user nofault helpers need an mm
+  uaccess: Refuse and warn in access_ok() when current->mm is NULL
+  uaccess: Refuse and warn on masked user accesses without an mm
+  uaccess: Refuse and warn on unchecked user accesses without an mm
+
+ arch/arm64/include/asm/uaccess.h   |  7 ++++++
+ arch/nios2/include/asm/uaccess.h   |  2 +-
+ arch/powerpc/include/asm/futex.h   |  4 ++++
+ arch/powerpc/lib/pmem.c            |  2 ++
+ arch/powerpc/perf/core-book3s.c    |  7 ++++++
+ arch/riscv/include/asm/uaccess.h   |  3 ++-
+ arch/x86/include/asm/uaccess_64.h  |  6 ++++++
+ arch/x86/lib/usercopy_64.c         |  2 ++
+ arch/xtensa/include/asm/uaccess.h  |  4 ++--
+ fs/btrfs/ioctl.c                   | 10 +++++++++
+ include/asm-generic/access_ok.h    | 10 ++++++++-
+ include/linux/uaccess.h            | 34 ++++++++++++++++++++++++------
+ include/linux/uaccess_mm.h         | 33 +++++++++++++++++++++++++++++
+ kernel/bpf/helpers.c               | 28 ++++++++++++++++++++----
+ kernel/events/callchain.c          | 12 +++++++----
+ kernel/stacktrace.c                |  8 +++++--
+ kernel/trace/bpf_trace.c           | 28 +++++++++++++++++++++---
+ kernel/trace/trace_events_filter.c |  8 +++++++
+ kernel/trace/trace_events_synth.c  | 15 ++++++++++---
+ kernel/trace/trace_probe_kernel.h  | 16 +++++++++++++-
+ lib/iov_iter.c                     |  3 +++
+ lib/strncpy_from_user.c            |  3 +++
+ lib/strnlen_user.c                 |  3 +++
+ mm/maccess.c                       | 16 ++++++++++++++
+ 24 files changed, 235 insertions(+), 29 deletions(-)
+ create mode 100644 include/linux/uaccess_mm.h
 
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.39.5 (Apple Git-154)
+2.56.1.911.g883d8bcb20-goog
 
 
