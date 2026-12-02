@@ -1,127 +1,182 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDB84606A335
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E9E5606A32E
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhSwalPJ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=czGZLpB9
 Received: by kanga.kvack.org (Postfix)
-	id EAF736B0658; Wed,  2 Dec 2026 10:49:10 -0500 (EST)
+	id A088B6B05F0; Wed,  2 Dec 2026 10:58:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E86976B066E; Wed,  2 Dec 2026 10:49:10 -0500 (EST)
+	id 9B9826B0602; Wed,  2 Dec 2026 10:58:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D754C6B066F; Wed,  2 Dec 2026 10:49:10 -0500 (EST)
+	id 882546B0603; Wed,  2 Dec 2026 10:58:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AA4996B0658
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:49:10 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 34C5F1403B9
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:49:10 +0000 (UTC)
-X-FDA: 85499476860.09.3672621
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 4A9C918000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:49:08 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=lhSwalPJ;
-	spf=pass (imf06.hostedemail.com: domain of mohamedalibouhaouala@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=mohamedalibouhaouala@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796226548;
-	b=NQkRMVPjQIuXXHnZ7b8Rl1ZbcLS+4nGgOhoO3Ee4WxT8/lNioRfv81yWfGISw+UxnvuUre
-	++etlKsRW7jexnfO2t3z6/Uz+L7Q/n/ANHhgjRM4PPfCpX2+ZMhofXalm2WG5V4cSbITky
-	xj17DhYSK/oN+R0Wq17EMHDpWD41lMY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796226548;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 1D1D56B05F0
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:58:36 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A3B071C3A1F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:58:35 +0000 (UTC)
+X-FDA: 85499500590.21.FC9FB27
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012013.outbound.protection.outlook.com [52.101.43.13])
+	by imf07.hostedemail.com (Postfix) with ESMTP id AF5004000F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:58:32 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=czGZLpB9;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf07.hostedemail.com: domain of ziy@nvidia.com designates 52.101.43.13 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796227113;
+	b=iMg6PDQb9AxXQPbXf7Ko+T21F/YY5xa+z7jYUpqSu/CKIb5qB/XIqpbjwncvo76KOGWPqQ
+	hc4NVbw2i2hKUttUFqlnlPsbcQydSM0GObN1tbaCqCOYavM8a20OfXbGr/mT0Q4h1+xD9K
+	0nxwLOYFJryE61uq2aya1FY+6gULu8Y=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796227113;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lQlv7s7MQZyUZyhC7qochRPM3hW5uEIxO4smyUjfENM=;
-	b=A3neIcTTajg9P/zQnXBcPV6IAJqsnOQHeupuJjX5cpsYW/0LC/NMPd/yDs4GvW0AJKF+BM
-	/Ar82QveXfnuS4Z4pAHHIxaTR0r9axFsuQWWnNENmiCWbnaGdF9EMQNHFGNu8z+AX3yiKM
-	Xs5kAzRgYYcMU1tnXEhrGvuvYSZGYrs=
-ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=lhSwalPJ;
-	spf=pass (imf06.hostedemail.com: domain of mohamedalibouhaouala@gmail.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=mohamedalibouhaouala@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so8453086f8f.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 07:49:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796226547; x=1796831347; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lQlv7s7MQZyUZyhC7qochRPM3hW5uEIxO4smyUjfENM=;
-        b=lhSwalPJa/TEjzptUAOMAJ+XDAqzBYbsYhCJDT/eZiArwUmmBj3SZKsh85ssGctUmj
-         HclkAo322wuwOJ7+C/Ge4d3ipgfitccKeSNT+TH3lZ/qMb33oqyszUtYHdt52lxsb7Qp
-         dgG3NS/dbtVG9osLy47HSbfO+kb1KIlh/6nKWgSvhle3D9XOtJqceRFpgJFrM0KkTsqI
-         gAcP4S6jJ2LHCj9Mi/A6BUmXyJAVMYcqJh3sF+C5v//X7qCKQkDKkPXJRdDB37SkNoHJ
-         UpLE5V1BuILMT8uF0F7mpP2fizM7krtBZ5ZnxWm0cWumuoak6znB9o6KAOavCJmuADZJ
-         ikhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796226547; x=1796831347;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lQlv7s7MQZyUZyhC7qochRPM3hW5uEIxO4smyUjfENM=;
-        b=SCx1uw/H7Uh/ldGMPgnSWjo3FdemBVhVJYUhn+mpV4usnNI2enstv6Yy/8Z40VL19t
-         Ag0vK1bBZSqjDnt5VJ6D+pVsqs5bAOnvf0kYKbW6GGS9Z1I3oC7hd3WVYodOte1vVjlX
-         kSwPV7xu+WU5UeLIIIhSv7MrqJJqtGdOapkFMs8lskn3IFp3L+QrMtEQX3RxbIyQYtEU
-         bP6i3h18tATGbAPmqkGdcM1/GRlNaM2grG2cUvQEYhbDV+QUKcS0PNn97uw3GQwqUXqg
-         YFYsBrJ+9rnzG/QDkRDQmL4ssfv5EM+fVIfY7zga8TDuBTRgRX77MLI2VUt1GPeo1JoP
-         dEmg==
-X-Forwarded-Encrypted: i=1; AL+hErGbM+6WDBdBF9+2PAKz3SDMyxz4VPpCcRMUswWybAQNv0u/uOQ68SZyiLwqTfWy9WSiXZZ1W1wfmQ==@kvack.org
-X-Gm-Message-State: APuU4Z+7vmXU7Fn0xo89AoquPbNe0E/+Z+Wc3JWqZHINbQQ6EJdfRbo0
-	RD+VLY+qJi4tr50S6RVqu2BYJJ5CnU0O2ZeH9TurLb92TqKVjBizucjD
-X-Gm-Gg: AZFdTZd1boa/JmtGAI+PeDS/xHSHnRvT8tTThrSNfk3eQ15MNWE17H9eIHWmOn3EH5H
-	S/EDggXvu9Oh1yssSGxFUlelgTrsOZVwz3MjxSfUdcPCWd4PDxMRJ5/kGGOtTv+3njz44DavUSM
-	VDpCQN/EGTkE12ByQUIpUzfd+y0vjQFRxjZUqh5GJHs/atZYFzFQjdfOawGkN1lJYk0FGXeqFfk
-	VafWswB3v22bQdXEidXNWCkaeGZ381AcNiP2gUE4LqC9QgMmV14f32JPP0Hr7Q2grKr5ExRAZsL
-	eDrE8mVZIVvS3G8ZygULjwm0tgckHI+SlFyR3/jSmf07G5wfizx0cW5wl9qd0zXItqj6Cq+4YD9
-	jPxBp8VBBuR4J/0B/K9kb+dIx3oU+2QM0NVAyMTX3qx8A/m+VOlIGOwyS85qKSNocfbAv7njIHe
-	LMu1JKxv5U6YPxqHzbb5nKm307UIYDxYbDzeKmqTUexR6WbgAtzN1ZUoehDAJ7RTXVo4FkTkMav
-	WDuXLdWsTmuvUMvpxrlEBznAoiaGu1c4duJ7OaQwH/INSEpz10UMzSv8nQhFeIfa6ey54lWSkfZ
-	jC08siAuUSqXEoSYFTYFSbdIyVBmECN/CVA8pWGv1FJDLNjPRsG4/2I=
-X-Received: by 2002:a05:6000:3113:b0:4c0:a100:dc7f with SMTP id ffacd0b85a97d-4c0a100dca2mr37205834f8f.43.1796226546591;
-        Wed, 02 Dec 2026 07:49:06 -0800 (PST)
-Received: from localhost.localdomain ([102.105.99.22])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm65369373f8f.19.2026.12.02.07.49.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:49:06 -0800 (PST)
-From: mohamedalibouhaouala@gmail.com
-To: willy@infradead.org,
-	jack@suse.cz,
-	corbet@lwn.net
-Cc: skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
-Subject: [PATCH v3 1/1] docs: filesystems: update filesystem type, superblock and inode documentation
-Date: Wed,  2 Dec 2026 16:48:40 +0100
-Message-ID: <20261202154840.26554-2-mohamedalibouhaouala@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202154840.26554-1-mohamedalibouhaouala@gmail.com>
-References: <20261124223841.45091-1-mohamedalibouhaouala@gmail.com>
- <20261202154840.26554-1-mohamedalibouhaouala@gmail.com>
+	bh=eY69TxTwjgj5UbvzW4+ThBR8XMPHMr9pBoaXbEc3zXE=;
+	b=sFrWHrzMKG4b2olR/wA5iKwFKfkr6gpabeFSw0DuUvOao7AgFc1Abpo9AmIrhcQ4kiMt/p
+	JKq+jSvER32zE9xwGZJUSWa39N0N3wj9Rfobfbkfh1hBnMsT2QqWcs21vC3Gr/Ckzel3Kk
+	+hFY6TXX9stC4T/i/Ix12m2z1bRKwYk=
+ARC-Authentication-Results: i=2;
+	imf07.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=czGZLpB9;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf07.hostedemail.com: domain of ziy@nvidia.com designates 52.101.43.13 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jxLiQMUyfdJ480OuGAkdk09jwbigO6fHlyjdmb+IT/BEcWqFXcvjv+8nQOz2nPEMh71QCQJpJlDkfE1oWKHH128u1x/0pB8I4os+50O34GjHnOUTUykggGyMZcYhEWHFolfBFO7geBs0wYw7b+h434yBaijBeL4s5AFggNmhSdotNoZhQnM5gvFp3gOF0NXCcaiPfn12vPlrKe+QFtkEgYf7T6BqLyVoKX0sMP1jnxmWrPeske/NpgiZgULo6LE5QoGIrf2Ro4UwwyFOAAcdcMU6rtWMLFVa6+ZWsHinZxsefzH8y0RF5IO0L2rcnP0cuOOrX2Pltcn8K/ivzhk4QA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eY69TxTwjgj5UbvzW4+ThBR8XMPHMr9pBoaXbEc3zXE=;
+ b=j26aLAbBOu7FAvUafF56/0wurqHVh6luAep1fJ5IQBnhHPPDp/d6N0l3Cmrgb1QueNq95mUlovNCmO4PShmnKLDfdTET7nKLLOVZ7GgKkar7/lWtPeAbA+e9BCyLn8F3NbIsOWZYwA6cFDPdcmfepHz0FWRZda8B+k9yGveidn7hOowfcHjPoFSFOrcXgdG18MHwT4pwvDAD+dRb7EN4NhCFypP/TUitfuxIH/3q6/v9DbjvyabqwXLmRAS9Y02Wlj3D+ABH3UtFReE9ppUbeOb3qgVSSl2HZjnMv1kwiuhBSHHhn0sJn3NtebYgIaSb4JVBGe4SqezhZXro8A9FCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eY69TxTwjgj5UbvzW4+ThBR8XMPHMr9pBoaXbEc3zXE=;
+ b=czGZLpB93qIGsBFBWaojhgQOrZpNkdNbcfySu/FquJ3xFNNQY8RfO7XO6gAyVjpRZEgl9WrXQq61mkZ4zkhYrVS3xl45X5sLe4OLZ/Q7me+gZ+1K9GYW9W0h+iRifMBHAJ/xic1rvfuzJblHoJ4UPt68ZGLepgWqQRG5K4zx68fpuHDWrJO+jBI4PBMmJR7vck38Da9DQcIhpc0UhpiHXgRfU+hXjzQSRLmuLZ/56Cktq3MRU/ZUjADRw4h2HUryQVjrCJiFXYmGJp1V/NZ9s4Sd6BcLJtJBgjytqfiVCuwfa6+Ht/4zbag4QSHU7PyNQqKG8JH7q0qeMCYR6G41Hw==
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by DS6PR12MB422600.namprd12.prod.outlook.com (2603:10b6:8:46b::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 15:58:23 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 15:58:23 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: David Hildenbrand <david@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, linux-s390@vger.kernel.org,
+ Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH for 7.4-rc2+ 4/7] s390/mm: always clear
+ _SEGMENT_ENTRY_READ in pmdp_invalidate()
+Date: Wed, 02 Dec 2026 10:58:20 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <8CB6B03B-F3D2-42B1-B26C-DD01E81B2A37@nvidia.com>
+In-Reply-To: <a3ff1975-8348-4be5-8979-dd8ffb427d59-agordeev@linux.ibm.com>
+References: <20261015-anon_vma_uaf_fix-v1-0-7b977303b42b@nvidia.com>
+ <20261015-anon_vma_uaf_fix-v1-4-7b977303b42b@nvidia.com>
+ <0dcaca2f-7669-4b20-9204-68ed13d77ffb-agordeev@linux.ibm.com>
+ <6EB52D7C-F253-4698-9A4C-B649E87AC603@nvidia.com>
+ <ecaafbe5-f02f-4dba-8200-c66c26e5710c-agordeev@linux.ibm.com>
+ <6FC6CDE1-3A57-4546-8C1C-6E68352D3499@nvidia.com>
+ <2e9cff95-87ed-4896-9ef2-ce712aa3c79c-agordeev@linux.ibm.com>
+ <382AD8E8-026E-4FB2-8A19-76EA0DC5285F@nvidia.com>
+ <a3ff1975-8348-4be5-8979-dd8ffb427d59-agordeev@linux.ibm.com>
+Content-Type: text/plain
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR12CA0019.namprd12.prod.outlook.com
+ (2603:10b6:208:a8::24) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DS6PR12MB422600:EE_
+X-MS-Office365-Filtering-Correlation-Id: e8e03f30-41bd-411c-8935-08df508d17f1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261022105027099003|261026140227099003|15056099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	JePjaQBSZVJNnswGGNT/ii27x12A4aFfuw43gMqYXilDL7lQ/0uD9BZmCq4Kvz6ZegbrgH6MmQWh73DL5E5tlaFGRxrVwmHIEB0BiHnOxgzbcLFuMtYDbQpHRVaB8u26Mv7WXjcxuBQleHf9c4QoaqmeFqJbghD5hfPwv0ldk1sEhG9dCt28Lq09SsJT3SIq0oEfhyW2jzVQfc2W28EGOkqCIw6ViuuQU5z395YlqhDvz8MlxYRSLtthpruT1xDtcK8PQ7cPc12jnAMV2Ca8oxDWnjNSAhi/TU6wrLZEefHytw0w7Y1ss0y3XV2xhu6TH3uJsBDs0jdhJGx3/zfnY4T4b5qJpDCTnnzDCzV/pT2EIbV6vu4PrxErgJwVKGBolTa8HMgfivXxw/Ci7kPsaeIAgZJ/bVWi0lFWAxKO/51LzqJWSCqXh/mWuytBQLQP9iQVMAnX1pPZgSoH85sMpvhSEekgloOjkAAdOmugAEa4wKALq3/xjTmsWZ1HsY5nNWMVtuaqTne3n/1+DjX9dwile/O6nE69jOMugQrD33HA3QSJM+5yu0icYNTXN0KPpuJO50qh7NfCPPjWYOp07A0a50NmWOBR6gJ1ui3w9l1BguDXq/ZCQCwhicCHhezyx1HbBPRc4Lm3Da6g6jPH0vTrS2JnxXfgT41EA94LXD8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(15056099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?NL/A6omEhfGV5w4w8yGEyDDpjHz+GIsU96yON0C7NvM/rgNOFEAB+6IPqngW?=
+ =?us-ascii?Q?9NigW1PFc6RkLmTN6T438HrFM6JUnGBB5VCzcqtIK3VEHJSB7PdbC4AgPGRh?=
+ =?us-ascii?Q?IKVHyCtZgj2RPHKLpXXx1JuTMDd5dBotzAwW8UrEGyJTcNL7i00KNECi+rIQ?=
+ =?us-ascii?Q?XFHpBiDSl0H0IS7sM+9xRVykwP09OxVRnJRdqymZffyV83JAiwWnzORyAgOB?=
+ =?us-ascii?Q?A1+SmNN2RuMKi1SyYlyzdlzqUtOjSrAxPgnoaSE9a2HRelDOEOKWdieNUCr9?=
+ =?us-ascii?Q?sQVJZhE4srcyp7jSL6zIhg6V1xHViIbjgjJKkrhXLqu15Kv3vwOgZmfjj9Ct?=
+ =?us-ascii?Q?TzzkvV5JCRkp1fl3e+uJUxD1NoIVnOrglx00Oi2srXZeViJBvYjRDWYcKCiz?=
+ =?us-ascii?Q?XzbY/HKcgWW8PYRpne4jVDnA5v9Q7lJFrqkRcss2q7m+wW1sM6lF6RYp1CPJ?=
+ =?us-ascii?Q?3DN4wLFmwVBeEEBoGtd0rXCKjvSCT5S3YxekLOPFPcd8R+EehLBp/qSmxfV1?=
+ =?us-ascii?Q?pXeyfqB94ycLMrYk01n82hLXWbLmwH9pryzwP4giKKbVx8WB/pczp3YZHyC6?=
+ =?us-ascii?Q?jqjGrzKCE+OQ/inuwlGPbyw/woY6vcV5H4MWPbPiye1R40YvrgrsV0leYp4s?=
+ =?us-ascii?Q?KJDgUj8Wsuz0R3CPkXuM8Y/r/HfIexIsOkU2xGTS1ipodygYXBtmE0mD9rkb?=
+ =?us-ascii?Q?YI7iEyQpzbJhk87bem6Xr/BartOPUaqoChUqH2TDPLxd5/4JGtHzgAwT3hNZ?=
+ =?us-ascii?Q?TtgbSuY3qeOF5e7VnN2a0HEUMDKCuOAlqkloCIDDs0d9hx94Sw1GA+t86xv9?=
+ =?us-ascii?Q?xEX7jU1Acum4UJghjuQ7PbtJGZIa7IpwsU01pvCxKslOPsQJQn5oqIk5TsT7?=
+ =?us-ascii?Q?TeE2jOKQucfB8WwjxfZ+lmXW5jOby3/Y+OY8wLJ9AegVEADgNzM3NDslKUdp?=
+ =?us-ascii?Q?f9EB77SrxUxCuSsNG+TVHyQhky7bq34vFcji5sKafHzcCgaLxkCrLCR2nUm0?=
+ =?us-ascii?Q?RzHWv6557+Nk3qF0KKWstnmPGmhhUl26hMIHEj3gNe0BDr3O2mPU5oPMPnX8?=
+ =?us-ascii?Q?vJYkaAdSxdc8ALP8CZcJSS26q+NdeZ6TXpfcUs6ABywboH68WdXAyhuQKgtw?=
+ =?us-ascii?Q?X1kJq/EEDpptkWYvZLGTjSw5k8SgFFf/8a4aD5gs0VTXTypiNyQXqpPilacF?=
+ =?us-ascii?Q?eEBjL6b+NinVT1lcA3laAPwdbROY6Q/upvVH51IZ24Z7yfgKg6t+5XeD/qPL?=
+ =?us-ascii?Q?7WIrxREV8k2avrcheX02ndHOPjzbE3gucyvugh/f53hcYOhSQP4XtPMg3kjU?=
+ =?us-ascii?Q?tYDdyMIZ0ZJUhlhjfN5kwKPvTs8wUjq3QEdxApftjOJ+5swUGDOwMyLyZw2l?=
+ =?us-ascii?Q?wqyd/fT7iuQUoeZeJa/cR1PtHLvI/AiQLb1bVNxEez9BSg4uMlyL7e8VQYub?=
+ =?us-ascii?Q?Z/djcweYArTjkkGDAOGYek+alCCP8BkJQkk2HPiA1ryXJFejRqA6PB95X0FY?=
+ =?us-ascii?Q?y5nJgAyvA2wdIA2D31bT53yPgRs+W9OLdB+OxlRp2zgkkhuaira/RbJEFhKC?=
+ =?us-ascii?Q?gX20dBNCkXgGOT0W1yU8lihQOLF8ONv3BCkgRxOTZppoRGUOu607ohmvsUjT?=
+ =?us-ascii?Q?zZj31y3P3kzDkGGRySaCgvTXgWOu6yB8+fBX6UPp3Brdrzj3F19+seLew/Vj?=
+ =?us-ascii?Q?HpoiRuMa/O6aVgNjDcQmj3JkfhZXiL925577qP4hWlW7TIew?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e8e03f30-41bd-411c-8935-08df508d17f1
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:58:23.3341
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: k+U4L9UxsfGX1sEEYWuHTLIqDXDFpgQYcFOOKRN+zZw6sVtt81Af/iNP5HpHjm4L
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB422600
+X-Stat-Signature: cwxpf87eowfrbctk76suy14ohqu56f5j
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 4A9C918000E
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 5hibzsk4xm1t1uhqj953ykgb3o1d34st
-X-HE-Tag: 1796226548-821242
-X-HE-Meta: U2FsdGVkX195DdMA4r8mXrEwWT+txEXnkbO5m1e7OPVMaBVzBuED5bBBiZ5Me1zymlkHENm1OvYf2kPEPG0dGMFwGuXcmWqborXOUoNi9o5sXOexrsaByfmOr8kboRl7APIGwV2vmkOPchHgN2v2YYKQM2E5SF8i254nYdCWEO8BywFJDBmZCJSQHz4Af5yu3llk4tC4tlx/qXpAeZHmUEt7mpwNv2EF4aeL0QW8t2fET5V6Xym2fa0qxNs6jgLtOlevjeUX5mkambXSiumycLcF4eK6d5r5wh3w1gkEaUCvHhIfB8EyT32lk/YX3srKtdW4Bv3OWE+mLZ0+GlrcIWwBFirF6s5vJcrxi+JW1uZZFJWcSlBICCSGn002Irn0DruaN9bSJnEZmc6w47i3z6kPw7C7VdivY+3V/JxuVxToOkHnL8tng7R7lpzOwiV3v1QOeS9PyqX9k2Ub55K6HtC52rFD2eMrbJrOwpoLR1a39ER6hqiyrYdOMoWOk/jAoaPr5wAItAok+B3Dqk80bFWHbvdKm/FCmBa2I9/OVVDLmTjFTcwCqMahd0zREWUNlAmnulxSLBQYMIL1YuAB2uHg7oFENx4sT5VkWC1IASqhnYQW7extFjGf01pffEIWc8y1TkFXcRWQSHjQBQlIyxdYS23MZmBZkrkwK93BVi83h6iYEQfyyTiRYELSUp2cKYGQ0dmP0+aRb6IJG3sLsEYh+cXcABXBOqFqL2W6ukjLdVPjHeTRr4UJ1a+Gu8CopXK2Wa0xJnqgALqbkehO9tuqDhlGvyOD9UlPQia43qYgz9Wv6X7SH/2Aiio0NP0Sm3KX0E8xKzAkcBuRETd9Uza7e35vGvVulApXs6i7TCEzsW1t37UWVHKqsdjhCn9nSjeuAt2IwHHvWbk7Ln+FK8FISWy3dhX7xZCg+rnzBiBqzadp0kGarOweOUz4cPp/C6UGrSW4jsSatfXZ4fM
- 3MDtSUJI
- fYE0s4V3LhN9CfmFd92nMBxXkXuuapyI0Qo3/u+QFK8fhT2roWgWWFb/gA5JCOC9+6V6jo0jyya/msybyKUfpviVSbETrQoVJws0oTFp/iIcB2ea6UVa0dOtG383SC/YrjjpCafVSjvAXw76JENrBT5P+jhb+3zPajpNHJfc3VgwKU9eWKPMXEgcVE62hNPtY6XlbelV3TPGaNpBjcDP4fks2pNAwPWnI3QnO1FALnu2UJ6nouNdHk46f+MpRMOYHMOuLSTqX/PIqQ1O20F5RtxSpgGbltU4kY0O8A4QNgEZcJGZwBiN17ro12ed3KGmquKGvgp+SzN2Tq76IYarWeFOLpMBoONxF0YXAZARBs/x7Vexn+UGuptGYeJtVMNKANTpixEVrxu4O8gx00YHA0UPCQEgWJwMwhBhZfSkrnWnVwC4/tTuGEm2U1R5RsE3PtUYFHmiGFMkF81LkRAe75K7yPzumfVKwn//kC+2GQqLmEROTCeA63qENrBAHMZA01Ovgkfm7jqQkkp2l7d1IdjnTA6IZWGwjF5Phdsa94g6ZQQ1ctAVedQLRtHx5rCrWcVcDq4Hxf+VFej8wICulZ+hDEGYELkYlPvweNxsLtV41g0rbO04HPO6WTBTlpe5Tx8c0BzoI6GoictUg6KvxtN2OpN8heXfwR1Xn+mtLu4g7nFOLcClqVyk0ng==
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: AF5004000F
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796227112-84411
+X-HE-Meta: U2FsdGVkX19clVbHBn8Y83Cut3N7ndsrVnRkDMxhS46uMAHTTo9oR42D3U/17unpE7GH+QPfNldSiqD/eDJ/b1oMgXBHtFP57ERopKftt+Icu/mcw4GUz+1SP7zuZIM1ikgF+DxwzibHBNDRNDZCT3CYQpRoChngzObY706+tMsBjGhvpCZNgNlgfHUmF5moXgsZoyOtchZramWMK54XkqyelSDiIxSYqX4efc21r1TubHkzJAJnHN2Icu1jj36r/CQHzvKAxi7buZEU2+DzCo4u6wnYnALTwTxDUdBvWeL0TVLga4C8n9ivH1h1lCO+rCWtVZXAr64vSRfSfyol9GFOoAqLy58KyQWsS1lfLRKjaURKxsSDidM+bSf9aKK4YuIw9YLFZbKWVqecedrOjKNIV54uFj2V2kV1G9TVt0b0TGCNiaMK6IK7PDarff5JqXgvwacj2vXwbxrCU5wRalOoFExfWoUVkDj/rI9RCqE5D11R5vomQNdDsQGgOAg473WlGgOHUGGf5Q6th9q6bGdYtwFN1lPIpw1Kzx4Y8QwsRQQFbcdrvoZvlCAYNPdXFyVld5G0hM7QtSaJqP3Y6pldbYN3HSIhHAUyxAMw0UnCQ/Jr6PAwtK2QGo90BFoFIIyOxJNAlKiM+ZNPCl0O0ui7m8tYJwSMxZqHt34sDc/J8qEXlu3W0G3kjPMLCMoqONwC9IWrkqfbIPeNZKBZQUE6fC4Z9PZkO7qAtu+jt9KWi4T2ll18RxVPePzI3dF7kx0HTPxnw9Ig7v0Jv+6+apq4crb5HEUS0Tj1tDZoDLw220EE3G/jGT2+MYJIhUT5t80QMsHXuZfMtMSZcIS6h6rcuKrFIu2qKYPxvsYmpuOY3ABn9miH4VugsIrePJoTDOjLCuh5CKy5bFe1am0lGag60rFaznbiT52ezgWKJLHBmnyBPZitnxgcwFV8ayIfMksmcQh9XwezFc+5sI4
+ uti3gwI7
+ hKHmJUDCLOaLRkV8nx/aUPycKNn0cjI2nGKPW/Ln7p1tNTB1lcsQ4ItdGzvT3ILczmTkr6mlIWk20IAm6IJXd+xlyGAdfQ2XOm4SrchElMewetyZtYdgPz5WP33n5pFpOQYmnDbzVMjdDt9/uG9V2obi0IBuyGJlrrM3YLHm6bNfxFwJ96lojJGtApDe9H7HR8jFZHPC/DHyO1s7QuiqNppzQuqNmClxHkom5kNl9xQ20BS2pPkWAUNo0ONiDKgpm8yh9zVcSPF8AFQVORcg9mzpy4sDP0/QfOOl76ET6+1sExRKkMpLFrqR7n7/0DSlILkREc5uxRS/hPKq84Fg8GbRwL508O3F7FDQ1rU13u4NxDkQZtBZPOvUNgVr+7abqwqFngP3EvDGJYZFvWfiL97p7i7y7FbyMQ9cKkzFaxQdk1g3DWE148wc7+gzUoCNqLSzdbVhw+CmhDcPJUXUN5Ydlo3y+M4BkGg19H882BiXWOXBecdFotUAit9PvV253hppbP8QZo+kb/YrohD0JLjXNFaCrG2rP5h1423XrIptdj2EkBTwgOmuYBJiU6F/4e8Z2ZAfUptpf7NLbC1e+t2lTEOIDdiywIRMHaCqBG0utTa/fIC048fg9F4rIdCHa8KagBVfZm6B0ZFVYtbprmiGaP3B2CiGjy1tTnAjRoiE3auw3+cPUZtX3hLpyNDWzq81eeM6TUnyUD6IhsctT2NEQXL52GXLpB9U0vAnYjSrua/+pb/w3gpu378H99KpKmBBT
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,373 +185,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
+On 2 Dec 2026, at 5:20, Alexander Gordeev wrote:
 
-Update the VFS documentation to reflect changes in
-file_system_type, super_operations, inode_operations structs.
+> On Tue, Dec 01, 2026 at 04:47:16PM -0500, Zi Yan wrote:
+>> On 1 Dec 2026, at 10:41, Alexander Gordeev wrote:
+>>
+>>> On Tue, Dec 01, 2026 at 10:06:11AM -0500, Zi Yan wrote:
+>>>> Thanks. What is the plan for upstreaming this? 7.4-rcX or 7.5-rcX?
+>>>> I would like to keep track of it for V2, since Patch 6 and 7 depend
+>>>> on it. In addition, I will need to convert 3 more places in V2 to
+>>>> use pmdp_invalidate(), so V2 will take a while.
+>>>
+>>> This is 7.5-rc1 material. Do you expect v2 could make it into 7.5?
+>>> If so, I would rather get it as a whole via the mm tree.
+>>
+>> Yes, I am working on it.
+>
+> Great! With your original message slightly reworded:
+>
+>     pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but that bit alone does
+>     not make the entry pmd_protnone(). Clear the _SEGMENT_ENTRY_READ as
+>     well, so that GUP-fast backs off and no longer grabs a reference to a
+>     folio mapped by the invalidated PMD.
+>
+>     Code can invalidate a PMD and then based on folio refcount decides
+>     whether it may drop the mapping. That relies on GUP-fast backing off
+>     from an invalidated PMD, as it does on x86, arm64, and powerpc.
+>
+>     With CONFIG_PAGE_TABLE_CHECK, pmdp_invalidate() already clears
+>     _SEGMENT_ENTRY_READ, which makes the entry pmd_protnone(), so GUP-fast
+>     does not follow it. Do that unconditionally. As noted in commit
+>     7b4dde5e40ad6 ("s390/pgtable: Add s390 support for page table check"),
+>     an invalidated PMD that is pmd_protnone() is fine for the remaining
+>     pmd_protnone() users, which run under the page table lock or are
+>     lockless walkers that should not follow it anyway.
+>
+> Reviewed-by: Alexander Gordeev <agordeev@linux.ibm.com>
 
-Refresh the documented structure members and callback signatures
-for super_operations and inode_operations, including missing
-members from documented structs such as sync_inode_metadata(),
-remove_bdev(), shutdown(), report_error(), and fiemap().
+Thank you for the commit message and Rb.
 
-Clarify inode allocation and destruction semantics, RCU requirements,
-inode eviction behavior, filesystem freezing, and block device
-removal handling.
-
-Also fix outdated terminology, callback descriptions, and
-documentation references.
-
-Signed-off-by: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
----
- Documentation/filesystems/vfs.rst | 181 +++++++++++++++++++++---------
- 1 file changed, 130 insertions(+), 51 deletions(-)
-
-diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index 1824462a4371..b44fefa2d826 100644
---- a/Documentation/filesystems/vfs.rst
-+++ b/Documentation/filesystems/vfs.rst
-@@ -129,6 +129,8 @@ members are defined:
- 		struct lock_class_key i_mutex_key;
- 		struct lock_class_key invalidate_lock_key;
- 		struct lock_class_key i_mutex_dir_key;
-+
-+		struct lock_class_key d_lookup_key;
- 	};
- 
- ``name``
-@@ -156,14 +158,15 @@ members are defined:
- 	for internal VFS use: you should initialize this to THIS_MODULE
- 	in most cases.
- 
--``next``
--	for internal VFS use: you should initialize this to NULL
-+``list``
-+	for internal VFS use: this should be zero-initialized,
-+	with ``next`` and ``pprev`` set to NULL.
- 
- ``fs_supers``
- 	for internal VFS use: hlist of filesystem instances (superblocks)
- 
-   s_lock_key, s_umount_key, s_vfs_rename_key, s_writers_key,
--  i_lock_key, i_mutex_key, invalidate_lock_key, i_mutex_dir_key: lockdep-specific
-+  i_lock_key, i_mutex_key, invalidate_lock_key, i_mutex_dir_key, d_lookup_key: lockdep-specific
- 
- The Superblock Object
- =====================
-@@ -186,15 +189,16 @@ filesystem.  The following members are defined:
- 
- 		void (*dirty_inode) (struct inode *, int flags);
- 		int (*write_inode) (struct inode *, struct writeback_control *wbc);
-+		int (*sync_inode_metadata)(struct inode *inode, struct writeback_control *wbc);
- 		int (*drop_inode) (struct inode *);
- 		void (*evict_inode) (struct inode *);
- 		void (*put_super) (struct super_block *);
- 		int (*sync_fs)(struct super_block *sb, int wait);
--		int (*freeze_super) (struct super_block *sb,
--					enum freeze_holder who);
-+		int (*freeze_super)(struct super_block *sb, enum freeze_holder who,
-+			    const void *owner);
- 		int (*freeze_fs) (struct super_block *);
--		int (*thaw_super) (struct super_block *sb,
--					enum freeze_wholder who);
-+		int (*thaw_super)(struct super_block *sb, enum freeze_holder who,
-+			const void *owner);
- 		int (*unfreeze_fs) (struct super_block *);
- 		int (*statfs) (struct dentry *, struct kstatfs *);
- 		void (*umount_begin) (struct super_block *);
-@@ -206,12 +210,15 @@ filesystem.  The following members are defined:
- 
- 		ssize_t (*quota_read)(struct super_block *, int, char *, size_t, loff_t);
- 		ssize_t (*quota_write)(struct super_block *, int, const char *, size_t, loff_t);
--		struct dquot **(*get_dquots)(struct inode *);
-+		struct dquot __rcu **(*get_dquots)(struct inode *);
- 
- 		long (*nr_cached_objects)(struct super_block *,
- 					struct shrink_control *);
- 		long (*free_cached_objects)(struct super_block *,
- 					struct shrink_control *);
-+		int (*remove_bdev)(struct super_block *, struct block_device *);
-+		void (*shutdown)(struct super_block *);
-+		void (*report_error)(const struct fserror_event *);
- 	};
- 
- All methods are called without any locks being held, unless otherwise
-@@ -219,23 +226,46 @@ noted.  This means that most methods can block safely.  All methods are
- only called from a process context (i.e. not from an interrupt handler
- or bottom half).
- 
-+Exceptions:
-+
-+* ``->free_inode`` is called from an RCU callback and must not block.
-+* ``->drop_inode`` is called with ``inode->i_lock`` held and must not block.
-+
- ``alloc_inode``
- 	this method is called by alloc_inode() to allocate memory for
- 	struct inode and initialize it.  If this function is not
- 	defined, a simple 'struct inode' is allocated.  Normally
- 	alloc_inode will be used to allocate a larger structure which
- 	contains a 'struct inode' embedded within it.
-+	A filesystem that defines ->alloc_inode must also define
-+	->free_inode or ->destroy_inode (see below), because the VFS
-+	default would free the inode into its own cache.
- 
- ``destroy_inode``
--	this method is called by destroy_inode() to release resources
--	allocated for struct inode.  It is only required if
--	->alloc_inode was defined and simply undoes anything done by
--	->alloc_inode.
-+   This method is called by :c:func:`destroy_inode` to release resources
-+   allocated for ``struct inode``. It is called synchronously, before
-+   the inode memory is freed.
-+
-+   The VFS handles inode memory as follows:
-+
-+   * If ``->free_inode`` is defined, the VFS frees the inode through an
-+     RCU callback that invokes ``->free_inode``. In this case,
-+     ``->destroy_inode``, if defined, must release only other resources
-+     and must not free the inode itself.
-+
-+   * If ``->destroy_inode`` is defined without ``->free_inode``, it is
-+     responsible for freeing the inode memory, including deferring
-+     reclamation until it is safe to do so.
-+
-+   * If neither is defined, the VFS frees the inode to its own cache.
-+     This is only correct when ``->alloc_inode`` is also not defined.
- 
- ``free_inode``
--	this method is called from RCU callback. If you use call_rcu()
--	in ->destroy_inode to free 'struct inode' memory, then it's
--	better to release memory in this method.
-+	this method is called from RCU callback, after
-+	``->destroy_inode`` (if any), and must free the memory of the inode.
-+	It must not block.  Prefer it over calling  :c:func:`call_rcu` from
-+	``->destroy_inode``: if ``->free_inode`` is defined, the VFS does the
-+	:c:func:`call_rcu` for you.
- 
- ``dirty_inode``
- 	this method is called by the VFS when an inode is marked dirty.
-@@ -251,18 +281,30 @@ or bottom half).
- 	disc.  The second parameter indicates whether the write should
- 	be synchronous or not, not all filesystems check this flag.
- 
-+``sync_inode_metadata``
-+	called by the writeback code to synchronize inode metadata
-+	that was previously written asynchronously.
-+	The writeback_control argument describes the writeback mode.
-+
-+	Optional.
-+
- ``drop_inode``
- 	called when the last access to the inode is dropped, with the
--	inode->i_lock spinlock held.
-+	``inode->i_lock`` spinlock held; it must not block.
- 
- 	This method should be either NULL (normal UNIX filesystem
--	semantics) or "inode_just_drop" (for filesystems that do
--	not want to cache inodes - causing "delete_inode" to always be
--	called regardless of the value of i_nlink)
-+	semantics) or ``inode_just_drop`` (for filesystems that do
-+	not want to cache inodes).
-+
-+	A non-zero return value makes the VFS evict the inode immediately,
-+	regardless of the value of i_nlink:
-+	``->evict_inode`` is called if the filesystem provides it,
-+	otherwise the VFS truncates the page cache and clears the inode
-+	itself.
- 
--	The "inode_just_drop()" behavior is equivalent to the old
--	practice of using "force_delete" in the put_inode() case, but
--	does not have the races that the "force_delete()" approach had.
-+	The :c:func:`inode_just_drop` behavior is equivalent to the old
-+	practice of using :c:func:`force_delete` in the :c:func:`put_inode` case, but
-+	does not have the races that the :c:func:`force_delete` approach had.
- 
- ``evict_inode``
- 	called when the VFS wants to evict an inode. Caller does
-@@ -281,11 +323,13 @@ or bottom half).
- 	should wait until the write out has been completed.  Optional.
- 
- ``freeze_super``
--	Called instead of ->freeze_fs callback if provided.
--	Main difference is that ->freeze_super is called without taking
--	down_write(&sb->s_umount). If filesystem implements it and wants
--	->freeze_fs to be called too, then it has to call ->freeze_fs
--	explicitly from this callback. Optional.
-+	Called instead of ``->freeze_fs`` callback if provided.
-+	Main difference is that ``->freeze_super`` is called without taking
-+	down_write(``&sb->s_umount``).  The second parameter identifies the
-+	freeze holder, and the third identifies the owner of the freeze.
-+	If filesystem implements it and wants ``->freeze_fs`` to be called too,
-+	then it has to call ``->freeze_fs`` explicitly from this callback.
-+	Optional.
- 
- ``freeze_fs``
- 	called when VFS is locking a filesystem and forcing it into a
-@@ -332,6 +376,7 @@ or bottom half).
- 
- ``get_dquots``
- 	called by quota to get 'struct dquot' array for a particular inode.
-+	Managed under RCU rules. More info in Documentation/RCU/whatisRCU.rst.
- 	Optional.
- 
- ``nr_cached_objects``
-@@ -339,16 +384,17 @@ or bottom half).
- 	return the number of freeable cached objects it contains.
- 	Optional.
- 
--``free_cache_objects``
-+``free_cached_objects``
- 	called by the sb cache shrinking function for the filesystem to
- 	scan the number of objects indicated to try to free them.
- 	Optional, but any filesystem implementing this method needs to
--	also implement ->nr_cached_objects for it to be called
-+	also implement ``->nr_cached_objects`` for it to be called
- 	correctly.
- 
--	We can't do anything with any errors that the filesystem might
--	encountered, hence the void return type.  This will never be
--	called if the VM is trying to reclaim under GFP_NOFS conditions,
-+	The VFS cannot do anything with errors the filesystem might
-+	encounter, so no error code is returned: the return value is the
-+	number of objects freed.  This will never be called if the VM
-+	is trying to reclaim under GFP_NOFS conditions,
- 	hence this method does not need to handle that situation itself.
- 
- 	Implementations must include conditional reschedule calls inside
-@@ -357,8 +403,32 @@ or bottom half).
- 	about whether implementations will cause holdoff problems due to
- 	large scan batch sizes.
- 
--Whoever sets up the inode is responsible for filling in the "i_op"
--field.  This is a pointer to a "struct inode_operations" which describes
-+``remove_bdev``
-+	Called when a block device backing the filesystem is being
-+	removed. Filesystems that support graceful removal of a
-+	device and can continue read-write operations should
-+	implement this callback.
-+
-+	Return 0 if the filesystem can continue read-write
-+	operations. A non-zero return value, or the absence of
-+	this callback, causes the filesystem to be shut down as usual.
-+
-+	Optional.
-+
-+``shutdown``
-+	Called when the filesystem needs to be shut down following
-+	block device removal.
-+
-+	Optional.
-+
-+``report_error``
-+	Called to report a filesystem error. The callback receives
-+	a pointer to an error event describing the error.
-+
-+	Optional.
-+
-+Whoever sets up the inode is responsible for filling in the ``i_op``
-+field.  This is a pointer to a ``struct inode_operations`` which describes
- the methods that can be performed on individual inodes.
- 
- 
-@@ -410,7 +480,7 @@ struct inode_operations
- -----------------------
- 
- This describes how the VFS can manipulate an inode in your filesystem.
--As of kernel 2.6.22, the following members are defined:
-+The following members are defined:
- 
- .. code-block:: c
- 
-@@ -433,8 +503,9 @@ As of kernel 2.6.22, the following members are defined:
- 		int (*setattr) (const struct mnt_idmap *, struct dentry *, struct iattr *);
- 		int (*getattr) (const struct mnt_idmap *, const struct path *, struct kstat *, u32, unsigned int);
- 		ssize_t (*listxattr) (struct dentry *, char *, size_t);
--		void (*update_time)(struct inode *inode, enum fs_update_time type,
--				    int flags);
-+		int (*fiemap)(struct inode *, struct fiemap_extent_info *, u64 start, u64 len);
-+		int (*update_time)(struct inode *inode, enum fs_update_time type,
-+			unsigned int flags);
- 		void (*sync_lazytime)(struct inode *inode);
- 		int (*atomic_open)(struct inode *, struct dentry *, struct file *,
- 				   unsigned open_flag, umode_t create_mode);
-@@ -460,16 +531,18 @@ otherwise noted.
- ``lookup``
- 	called when the VFS needs to look up an inode in a parent
- 	directory.  The name to look for is found in the dentry.  This
--	method must call d_add() to insert the found inode into the
--	dentry.  The "i_count" field in the inode structure should be
-+	method returns ``d_splice_alias(inode, dentry)``;
-+	(or :c:func:`d_add` plus return NULL for non-directories,
-+	and for negative dentries).
-+	The ``i_count`` field in the inode structure should be
- 	incremented.  If the named inode does not exist a NULL inode
- 	should be inserted into the dentry (this is called a negative
- 	dentry).  Returning an error code from this routine must only be
- 	done on a real error, otherwise creating inodes with system
--	calls like create(2), mknod(2), mkdir(2) and so on will fail.
-+	calls like ``create(2)``, ``mknod(2)``, ``mkdir(2)`` and so on will fail.
- 	If you wish to overload the dentry methods then you should
--	initialise the "d_dop" field in the dentry; this is a pointer to
--	a struct "dentry_operations".  This method is called with the
-+	initialise the ``d_dop`` field in the dentry; this is a pointer to
-+	a struct ``dentry_operations``.  This method is called with the
- 	directory inode semaphore held
- 
- ``link``
-@@ -487,28 +560,29 @@ otherwise noted.
- 	d_instantiate() just as you would in the create() method
- 
- ``mkdir``
--	called by the mkdir(2) system call.  Only required if you want
-+	called by the ``mkdir(2)`` system call.  Only required if you want
- 	to support creating subdirectories.  You will probably need to
--	call d_instantiate_new() just as you would in the create() method.
-+	call :c:func:`d_instantiate` just as you would in the :c:func:`create` method
-+	but preferably :c:func:`d_instantiate_new`.
- 
--	If d_instantiate_new() is not used and if the fh_to_dentry()
-+	If :c:func:`d_instantiate_new` is not used and if the :c:func:`fh_to_dentry`
- 	export operation is provided, or if the storage might be
- 	accessible by another path (e.g. with a network filesystem)
--	then more care may be needed.  Importantly d_instantate()
--	should not be used with an inode that is no longer I_NEW if there
-+	then more care may be needed.  Importantly :c:func:`d_instantiate`
-+	should not be used with an inode that is no longer ``I_NEW`` if there
- 	any chance that the inode could already be attached to a dentry.
- 	This is because of a hard rule in the VFS that a directory must
- 	only ever have one dentry.
- 
- 	For example, if an NFS filesystem is mounted twice the new directory
- 	could be visible on the other mount before it is on the original
--	mount, and a pair of name_to_handle_at(), open_by_handle_at()
--	calls could instantiate the directory inode with an IS_ROOT()
-+	mount, and a pair of :c:func:`name_to_handle_at`, :c:func:`open_by_handle_at`
-+	calls could instantiate the directory inode with an :c:func:`IS_ROOT`
- 	dentry before the first mkdir returns.
- 
- 	If there is any chance this could happen, then the new inode
--	should be attached with d_splice_alias().  The returned
--	dentry (if any) should be returned by ->mkdir().
-+	should be attached with :c:func:`d_splice_alias`.  The returned
-+	dentry (if any) should be returned by ``->mkdir()``.
- 
- ``rmdir``
- 	called by the rmdir(2) system call.  Only required if you want
-@@ -587,6 +661,11 @@ otherwise noted.
- 	called by the VFS to list all extended attributes for a given
- 	file.  This method is called by the listxattr(2) system call.
- 
-+``fiemap``
-+	called by the VFS to report the extent layout of a file
-+	via the FIEMAP ioctl.
-+	More info in Documentation/filesystems/fiemap.rst.
-+
- ``update_time``
- 	called by the VFS to update a specific time or the i_version of
- 	an inode.  If this is not defined the VFS will update the inode
--- 
-2.43.0
-
+Best Regards,
+Yan, Zi
 
