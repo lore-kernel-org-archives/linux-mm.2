@@ -1,120 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75B8F606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62BA7606A32F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:47:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cnQTeJsq
 Received: by kanga.kvack.org (Postfix)
-	id 981136B05D7; Wed,  2 Dec 2026 06:45:59 -0500 (EST)
+	id 84C386B05CB; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 959A16B05EC; Wed,  2 Dec 2026 06:45:59 -0500 (EST)
+	id 7FBB76B05ED; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 86EE96B060B; Wed,  2 Dec 2026 06:45:59 -0500 (EST)
+	id 6EAF26B061A; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 254E16B05D7
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:45:59 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B4E521402A7
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:45:58 +0000 (UTC)
-X-FDA: 85498863996.16.ABD72E9
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 1119018000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fkfWhxQP;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 485046B05CB
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:47:06 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id CA92A80211
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:47:05 +0000 (UTC)
+X-FDA: 85498866810.17.891F531
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 970421C0008
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:47:02 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cnQTeJsq;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf20.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796211957;
-	b=v9pWE0jbongHWCdwBxLfTvKn7c+deZVyTR4zli4Y9iUs7QyMDf1vQ+9bKSren6p2M+gC0D
-	sL8alHghaQYdlJj/CWAQjYGWdJu421krAYdzdOqcJiWqXO+NNjJ+g9pW73KcfNVmULfOT4
-	jUPSo5ZZmHM3cI3b7kJ3RzbmPYwSTDI=
+	t=1796212024;
+	b=uLTTi2KHlDRGVoHL6LhrQDZeE+b5fMMfM24CIuWUdSTnxrE/zNeVkYm1FcoPyu+pIkA+EO
+	HR2G8B1EapP7TxY+NwNWaKq6+s87elHNoB6a7B5UHEIdfoNfLGfSGb0Zm4ehdab2OOLDth
+	xw+kdq/PFsQoCM7J/s/O3GNX9Q0ZNGY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796211957;
+	s=arc-20220608; t=1796212024;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	b=re0XpCJZ9aIJRANTnD9l9qDXANqs6gy7DyQYDTjlYSzgZzbJsidJ+j6h5mESA27KBtYcxg
-	Kok6C8Oxi+fLTzvhIHQ5SNmttWDgaOLfiVswYYseewbO0rRBelK2EWwy95hwSbEblwuii2
-	c3UKJx7eNZV4MKWV0fjGXiWs4OsIXdA=
+	bh=3AVhcX7zdvFVmnxK//ApGlIX+BlFYnkW3n4U+CIxYvs=;
+	b=rl1wmPvFODx3Knu2x6QEi77taQc8riWFkIenHDSFjyp4OLEqEwphDOGWrOVcBA5QfKzKyf
+	ggG7wS7T8qckPXGgy3d99PGDwzt4yg7ELFt9KsovGSRV5nVVxs9YDao+LDXqcYlsH3OFla
+	q7towaMjMK9IiZ0xTMvdcdfXmdZ2srs=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fkfWhxQP;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 767CF6277C;
-	Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FB61F00896;
-	Wed,  2 Dec 2026 11:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211956;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fkfWhxQP0yio8lCunj1VLXR76A2hmLCicueloO37EzysdCZEjHhdgXcFuFlD/qwDJ
-	 GkCR/+RgjJS0Sw8QX4uvwN9jwYmDGL4hKXnKfmDPCSYlqawYF+2XBW3U/MzvPvJxCo
-	 hJYCQuDR4+LwlKWIdFpFaxgRX82Nklmuj26/wTZW8DF1IEvy53ldipB0QuXXLDzPlJ
-	 7+9oVS7tSmHqMuf2D/mL2WWlgNIecEYTxR8OMYh7CnuVxyFYaBPNlALODHdiyHqKNb
-	 4fY/1lRdJ8iM/9Cs14xbFrfil1NAymzT54Ee0EHFvbn0L+xAMJH1N/iJVA9oJxzuNU
-	 AVT9VC5FZAS0w==
-Date: Wed, 2 Dec 2026 11:45:40 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axAEv-44Uw5tOsBE@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cnQTeJsq;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf20.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796212019; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=3AVhcX7zdvFVmnxK//ApGlIX+BlFYnkW3n4U+CIxYvs=;
+	b=cnQTeJsqh4xwYjKX1fscSfLuSpHHKJzo6YqkMcPbxlmh1Tc6pw5U07ejMRdEr2kcA2/rRsPvEMlLSp6dnie7tSsL14RwqlJ0c/PGbbGeCWUUG/w69cLj2P9lTXy2tqqLxZHqigs8prD3wctTue5Myiv/QX/H6FhZ20hchTdE/7c=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R731e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XGAFJuz_1796212013;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGAFJuz_1796212013 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 19:46:56 +0800
+Message-ID: <5a59f5c0-14e9-4d0d-b039-97c179ac44a8@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 19:46:53 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/32] mm/shmem: don't skip parts of a split swap entry
+ when punching holes
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: b99dfg3r9qn7cudpnwrngtczwu6dt9n7
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 1119018000E
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: we9g9333jxweyir1nxkzosogo7frpeom
-X-HE-Tag: 1796211956-612300
-X-HE-Meta: U2FsdGVkX18KFyb2kxccr+sUfcPuX/torWek143c4jfTo/fY9+l50IKLplF/gHi1qeJsNscWZt2z0AoNtTJ7ee6vbAhW7Olxcgy5xvtxINshrFMzZqi/aCdD/X3uG0bMbxlsqDX3dL8Xve6M+3vLfqdATphy9Wn8Gf8QRxc3VkWHKLBhPZLfvDvCGfCtys1FtiddFOJ1Pj4o45u7JTYDPLJzLk7olpuVMWVDSnA8aYjIFZke+b8O1uxq2h1PdeEy366iFBQoqmUiZO3mmj+FMJjMxDI4fX8LvhFQRk+BT2nz3Sdb6yswLWAzx9sE7NsGhsFb4E0ifAp8Dp2PIBd4B/dETo2BrOnDgm4olDwRFdPw3K2Xiqvp39NoACcJvnw513VrPNkEqmOiHFFKp0XZQ8oqhiL8Xx6Y6MKXLm+XhIDoP+PP/B4h8e5Ocw7lBnDC3Aw/yecQoPubnGteil9/maiMKN/GzqupECg6DdGwArct24XU5FTkxZPNLh4sw9+S1WPiMma4buNlhJRXh/MK94EZcSH6gcQapRdgeXLxoD/JsMuWtO3l0f8DGKtXiHpY2pvJw57k63HTntXF1+nfr7aW6X7aY7ZB/Cq2bKK4KtCic4cYLRmqMFl16scxKjtZ7564u/Q3B0xU91mfy4TEzyJKwkLk/soxkzK5zlYCq5kdpRwzTphTwvUJiKapeul53/xb+JorI4yqUsvaAWdInS238j4JLfUzX71sKpqjFEVYgyCFA1tg7AQK6JnK1gNFgD8s46Sy7tfssQ6kUFmUQ8/FJ01LJ8L1gGGAbTZIYUOsSRhcykdPpQJTVrFv5/+hU4anZBmib85fG8kXaqMj33456grkMEfp9SwjnqEUSn8JKPix3xjNfLpijRBe2rcnZVsmElmpBvlnKAgJCFBOHzPJpCaDN4Ce+vRk47/4FpTmfzW5AYOUtg6PaFcxEs1dvwGZTaNvhOFLYrgDZZx
- 5GZgEBo8
- ynmFsKCVbonrgTg1uMEIAewdKi3DtdhtyhyJIZE873M2NQOCjKp0g1wfd3Az4ht6mUlzQqm/RyIPUAuVAcu7Eoo0S4UrchyYbUrv4Zryr+31bL8oWyJh4QeuaHCxpeu/w0R0NVg9Wb2NhVk5bhXUPaxuR96KEg5wlQFzd8pOOZItG3EnQZsQWDVptS9pW0JSz+fjolH4wqCIbcouaQnLAfKccleUPHY/juu7FYqMWGptEi+mQkkr8yeE++RNbvaQe4VbLEZT8+SVhvxbIwWoFAKWO0OqlYPLqVM1hXo8asNc+R1NE+u0sqrqHit8LzRXTQW5eQQoizTlaf/QkqAQBOrVDnZySPEEJfL3RrAAB+Vmp8U6ONXKWbxmpOouXMjUzAxbEgXDwGiXCogw2DtYDgBArm+ryqF7BPyibULsR8Sa79yyzqjo7z177aq4m3ZaK/lpqHpxGEq07iUBFGAVTL6JjG6I6R2dT4pnI8lcWhqhqVmLcCzz6UOcQAy3JXzBx/cb2w5Gly+gj+mzVG1ra9+eB2GkZ9KWts3nR7UjWsfXgOf+n28gvVPt9HV87YTQePGVO84PUg8Z3D3Mvi0FTff72UHjcOMh2/ZC2vZDTHv3pWybEpGz+wEkgsBWd51u8D5oB6JJHXmOqkkc+E8LnAlunvRqk4/hrCpVeb9nr2T3y5covHbLRtPhUHBoAv6hf2gDyHRawXp0uyyuNb/n/R3Nwq2kLT7thdq+qQ/PgNouNgsBr+UJL3OywkFiTFla2tXfjrxRx0rZHuhk=
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 970421C0008
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796212022-397197
+X-HE-Meta: U2FsdGVkX18wi8pvO6A2KcmxN2sIrIZ2tHHSLriFoHaHubVyJ8R/HiSbfKINvnYputKbkt6JEC+esq6JX0V2ulXUF21LYHhkLdvbFJrpN+9LPbzhs4+/4cbFlp7v1oJwfAcX+23qhnD+mqNPLaawq7OMH1BqMvicTk1iWLHF0dNmLmVmCL1StFU2Ir+p+B2hiS/MMi4FxS2AvOF6MUPvc2p1NRAfXAiHYXJOVe+p97CYq1rwZzDrXg+t5+V2SPRRNMeA8nLyK04PIdVl9/gOoEf49J9vGyHic85a6A7RgqF8nQrLjIRxTdfnYAMquT5PYVZYM1vsVfl4JSc5st4++NJXdUBhSiCsPyy/d55Ol2SN32tcpKDarxuU/nt0rSmPOgKUPwUULIU1oKL3M27WhKto2oyCzQgELu6/9smNTYJ7bX+kbpuzVDCodEGflK+ClBg9Bso9rNtJ9ExZRkExDKzhb0dNh/iHRfIuef+curzh6CptG1DKqy7BS4Ll8ndU6UotWnQVmqyMbO22KhuAh7nu/Vx8+GmWGLAE4TYt4k4YXM6bhL8CQAkoQCIAq/+j5kzMzQCWCHVYRTE53cErLUOMyu1jrx/B5NhaS/BmCx7lJVMbyOykfbZZJm0NV7p9IQHDEVi/HOIHa2y8qQRY+mAGQg7i0NsxkpL+AMuRnZ+Un/eDC5k9UmIxGUVO/ZNsv1QFcwZ/r0qKXEqaJ/T76rOxbV8m4/8vGAtu1w+ERYa1baSrbx8iAKfNVZtv+DXWHLjrFu0wOzufWL+J+7sPabjrTYeDCh/waaJYwRr0+gibYgpLz9LCpxaXJWW1Ym0/YjldDOfEUJPln7tgGR7XszP6dh9ZOleGtpTLzr9kU7elQ3OapnKZsdTUJVax1h465AxCpg6n6DdZTJl7YKY19dud2Os9DTRFkReBpnkzc5uZ8RjESMhygY0AvH2lD0yo6VtzVBzqv42D6C1OQe1
+ Eh5BI/Rw
+ 5NNAXtGi/ANWEVrIGulzEyFuAF5cprS4cdxD7qDLJGosflI1Shf6VND8yaDDUYlERrPNcxxaY83jyv5l2EzcfNNLNrkwUv32FnvX9V5EJHNWOVDhvanBhsu0Io7KdY7VtYWY1jOYNTeTgiZ/GPB4cm0D6D3QXC0IPtYM6LCEiEdAoRQzK4p1U2WYDvTHCAcqIbamWtuYa707XW2GUZetYoQaEH9rDy+AiRGHQ97LQu1eXc7mtml60tQfpkiTH1hQ7DjbbJwgo/0zKxe7g6sXQnnpFdlBOvGwhcbd/eQhAFb+LBOu7UYyFY6kTC9P7QFm5jmQa0elZrl8mQdBhEBY+BxnVC7Pss0XtGfDIg6mS+hzqGtCwMj7nnYLNv7crSIBzKDEr1G3zjfs2HxXMOBAa/9w5IJhWmA7Fg+UTnIHm3rxPL3Kxo2g8IkTNhpxIKDcMOzgo/eCKz+VD3PCSxrp3Oei+BfNqKcHyhGlWdkCaWXQKxdm+o3AS2Up7SrxgB/Ia0TBp1fRe5hG+oc5jkYya91GrG7AuTNfv/yf4EY9sGKRTo/s=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,30 +135,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> >
-> > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > policy and status files.
-> >
-> > The policy file only sets VMA flags and operations. The status file remaps
-> > a single page, so use the PFN remap mmap action to do so.
-> >
-> > Acked-by: Paul Moore <paul@paul-moore.com>
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > ---
-> >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> >  1 file changed, 11 insertions(+), 13 deletions(-)
->
-> Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> just merged it into the selinux/dev branch.  If you are merging this
-> via another route let me know so I can drop it.
 
-Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-you can keep this in your tree?
 
-Andrew?
+On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+> The final loop in shmem_undo_range() looks up a batch of entries and
+> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
+> folio that is smaller than the swap entry splits the entry. The first
+> piece keeps the value of the original entry, so shmem_free_swap() only
+> frees that piece and reports success. The loop then continues with the
+> next entry of the batch, skipping the remaining pieces:
+> 
+>      hole punch                        read()
+>      ==========                        ======
+>      find_get_entries()
+>        index 192: swap, order 6
+>        index 256: swap, order 6
+>                                        shmem_swapin_folio(), index 200
+>                                          shmem_split_large_entry()
+>      shmem_free_swap(), index 192
+>        order 0 by now: frees 1 page
+>      shmem_free_swap(), index 256
+>        /* 193 to 255 are left behind */
+> 
+> While truncate scans again until nothing is left, a hole punch only
+> makes a single pass and does not revisit these entries.
+> 
+> Consequently, punching a hole into a shmem/tmpfs file with large swap
+> entries can leave old data behind if it races with a read of that range:
+> fallocate() succeeds, but later reads return the old data instead of
+> zeroes, and the swap space stays in use.
+> 
+> Let's fix it by letting shmem_free_swap() return the number of pages the
+> swap entry covered, and looking up the remaining entries again starting
+> at the first index that was not freed.
+> 
+> As the first loop in shmem_undo_range() already frees all swap entries
+> within the range, these additional lookups are rare.
+> 
+> This has low urgency, as the race is hard to hit.
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
---
-Cheers, Lorenzo
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
