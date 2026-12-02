@@ -1,102 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2815A606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 03:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B8A4606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 03:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VEI5hVNF
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=FLnHoBF5
 Received: by kanga.kvack.org (Postfix)
-	id 0EB7B6B05CD; Tue,  1 Dec 2026 22:00:57 -0500 (EST)
+	id 9640F6B05FD; Tue,  1 Dec 2026 22:10:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 074F86B0632; Tue,  1 Dec 2026 22:00:57 -0500 (EST)
+	id 914C46B0631; Tue,  1 Dec 2026 22:10:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EA5696B0633; Tue,  1 Dec 2026 22:00:56 -0500 (EST)
+	id 851666B0632; Tue,  1 Dec 2026 22:10:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B94CD6B0631
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 22:00:56 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D30E5A672A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:00:55 +0000 (UTC)
-X-FDA: 85497540870.29.CFCB433
-Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 7EB9A40006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:00:53 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=VEI5hVNF;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.50 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 5BE366B05FD
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 22:10:01 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4F5BE80190
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:09:59 +0000 (UTC)
+X-FDA: 85497563718.07.073D84B
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 3F66440008
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:09:55 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=uniontech.com header.s=onoh2408 header.b=FLnHoBF5;
+	dmarc=pass (policy=none) header.from=uniontech.com;
+	spf=pass (imf17.hostedemail.com: domain of zhaozhengzhuo@uniontech.com designates 54.204.34.130 as permitted sender) smtp.mailfrom=zhaozhengzhuo@uniontech.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796180454;
-	b=vDvns6nlRfZOfBeveDV7P5B7mABPTQZ/sYHV05EDj8zvTt2gS/awjWA4HZDRZ/ENe1vaTZ
-	wolTeCoJkofwDcr0089DtMEjHQS68JjQJLlxm/iTl5C8yOCMFFKZmyPwflzVNmp4aPZtSC
-	9p9xOwUXpIOwBq/S7SFpQRdKdjPrSAY=
+	t=1796180997;
+	b=EwCoR9oZMMI5E6CvTWqpCBuTcj3iiPAXBDwR9KCCudJYsVq4BTMNnJ0SlzjIjuncy5VLm7
+	BBAWe5ubHkz7d9GcAw5+YnS7r8N6ec99/IwH35sI4JuiBS0uZRXSy7WXL05cZG7nCxj88K
+	qpk0NEayi6kYIWVYPbK+vyy/6hOrfuI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796180454;
+	s=arc-20220608; t=1796180997;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AX3fsHuSZjKv1fDPvtTqJzdW1dAT4KMLVoHaikXC6VA=;
-	b=uqQ6R0u6PZoERhEsYbb+GSZDcgEi0c9zuhslMUQwQCIs31yvbsojhDBmz5KHBo0kYbRXWT
-	PPZDE2SHXL7+r1YAsWY8nT80U84aVBNXNkh6m1KWUTfK/y2nnRlYCJ07Se0+gouXXUADJZ
-	RaLgem3rZZ1NPwRuvvyAnUlq3ejTe8M=
+	bh=jnLcJhS5bFs3/44M+rYh5pZjVebz4A7uf55A8WDrYNs=;
+	b=QAbIVm5wmoFXX7Lp7TxmIosVCei+bjfPFlHMPTgQGC+XJk2p+jZFSsZPAirXWJw7LjDypH
+	mV0nvUfLZiofmhPpJPiNzn5/bqb6LH0OdTiWG4pfVuYAG2DPMUXOG+vvKCIwMM6DHtuoWI
+	JSYdjoBiLKXRF9JcgE0RFhFijuDOEmA=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=VEI5hVNF;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.50 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=8vUvrypcJTvOuO11ANQrYPTs79r45wV5vFRsavkubh0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796180452; v=1; x=1796785252;
- b=VEI5hVNFyOCodGc/xJX348nMOAcR5/9A5antwvrlDepo0Vx53TRXb7s2QX248CvRY3Q9VgQm
- EEI+lBsZrnKDVJVGIK7qXxjlq1iYZfTF+0/uPusN4eOJ2e8Tgf7d54rtjGi4e4p9aum1ZkhdNk0
- mmEKsAcjc2IeXPY+yb6jwDAw=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 04c11007b8557aee;
-	Wed, 02 Dec 2026 03:00:25 +0000
-X-Mizu-Trace-ID: 04c11007b8557aee
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	imf17.hostedemail.com;
+	dkim=pass header.d=uniontech.com header.s=onoh2408 header.b=FLnHoBF5;
+	dmarc=pass (policy=none) header.from=uniontech.com;
+	spf=pass (imf17.hostedemail.com: domain of zhaozhengzhuo@uniontech.com designates 54.204.34.130 as permitted sender) smtp.mailfrom=zhaozhengzhuo@uniontech.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796180992;
+	bh=jnLcJhS5bFs3/44M+rYh5pZjVebz4A7uf55A8WDrYNs=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=FLnHoBF5BmNepFn2EmyFKKHGig4VlXjMd2JOtTPV4O95EUq22A4guxim+s3LY5vVB
+	 pru7QopCXRWpJhgDFtPfnrb88fO2opVMuqI/mLZ3RVm8GEton2g092tiAMVqHYFvx1
+	 AUbAuIf1ucwOEpCEbIInKJT6AfTJD8sQJb7QDq7c=
+X-QQ-mid: zesmtpsz2t1796180988t5d8f1ce2
+X-QQ-Originating-IP: ytWjnMIPKcRN5tgUJ84qGaxgmfwSe4nrcO+p5asLbkw=
+Received: from PECI3347 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 11:09:41 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1973422427614697733
+From: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+To: Kairui Song <kasong@tencent.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v7 00/19] mm/mglru: frequency guided promotion (MGLRU-FG) and flag cleanup
+Date: Wed,  2 Dec 2026 11:09:38 +0800
+Message-ID: <5A5BEF2ECBBDB02B+20261202030941.4140302-1-zhaozhengzhuo@uniontech.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct
- pages since v6.18.51
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <67F3ADCC-2F22-4447-9613-470F369B0FA7@linux.dev>
-Date: Wed, 2 Dec 2026 11:00:12 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- stable@vger.kernel.org,
- regressions@lists.linux.dev,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Sasha Levin <sashal@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E023D39C-DCE4-4B1A-909F-E41683160918@linux.dev>
-References: <20261201180905.2170289-1-jbaron@akamai.com>
- <67F3ADCC-2F22-4447-9613-470F369B0FA7@linux.dev>
-To: Jason Baron <jbaron@akamai.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: gqypwx1udssodh69x4gb8y87ggf5gaod
-X-Rspamd-Queue-Id: 7EB9A40006
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: Mee1Vp/QiDAW6WPEj0MHoRrkrvDMjd9oOPjwxyLsPrVUjuk2nfOBnYmt
+	kScTA4MkBlQAguz61drhhUfwbufEGcL9zA4BRECWp6KCAEI3CRlDFLQwHeJXqRkemAqqPiN
+	J7qVOqxQ7Gz+If23QJTdSOPn9T99zbBFCLxEzp5p+VrTh/ufCEzW5dRyOcCFuyy2xOI1g5F
+	yel3ic8g0QXyhUTRQCN+YxXkkmc0UdNy+sCGpqAzHs31EtNliKKT8TNj53oNwB54EFKjeZR
+	7Q8bOUbLuHk3/WMhwbMfNRdLfWfK74ov4nGOd4oNUyWCkAPd9IetBBea+8egbQBk/ZT+UUZ
+	8ZjJ7bg4GueDNwk9IrGOJUE+SivHi4g6II3aWhT6JtfRqD75xWLjW14D1xsKzkivqE+UWVv
+	zc+g/gao7+UPsknzdpk4enBNHnXIHsg1m1U457kvCGxUA8Efq6VdXNk6Fg1fpdU2mjCGEnY
+	Wdj2gXzaYgO6/nhvo7S2jryoCFj1c0FrwjCb2Ozosy84Nuc39UfyXPnJia/dXcgKP24GVe5
+	8PR/Tx4YEp+2nD6qZqFofANoeVIPKmZ/Ytji9g5WHHpE3l85Jh1nY8TZHb8nO/fqARgEOv4
+	443D63CgVrI7wWUpI50ljKCt6B3WCcnrikasCpsbui6fDE1UCaeaHxGymiHBgsn0SODbD98
+	KMNZ7YsopVYTsqby8+oaNMxv654YKkWQq9gip36LELRWbF3dJvJ/aLIC+YtCuObc7yi4apS
+	+nQZDX7HorGKyPozCqt2Oi1w+hvwRYRyANhizCYiJQF8azcXRHNBp6Q4FcObNKNdy48Gp2B
+	cQkvZSP8oGgb+Ky0fjKGekZ7SDxx6I5QduSjVD3CdRKWClHJv9Z5G9hjizg/HKcTY/97pqd
+	BvR5mRoyGbsPt56JASHVqVPACSszxQDC3+6XC1ImlQei92wBAzmJCk729fJ8WScLflYheOH
+	zEMCDAk8a/k1miZVqucIMKGAcyxCCg0YkFKy1vPcu7PROVUsyZEiRY0Abz5gm+qTAtheQJU
+	2vHGJgSevZ78nU3Ros/FsD7xcR+ypWh87SvsU17pqSPN6kYJcPx2n5RZxj7f4=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 3F66440008
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796180453-481299
-X-HE-Meta: U2FsdGVkX1+p9bqCAJkkcN8Boj6tIkpXsFnyXGk9lGGPf1B9agoL2uy13K1/kSXUNFoCj+OqCOn4O9GtD/TGu5SQaATU41Dsd7YNiTI2oV2peC3LP3SaqugnZcyYLa4ua5XSRxlPgceGlakbmxt/TAP3Y3/nVPGvrH2DoRhbNwDWmkAEoU4M5a3EOlKhf3vvze9QcB4XZB+RF62tRzg0FsaQiEWCLeph/LqouBSFTWQ//nKIjFCFjAikxbF4YIfBai98gufvx8Odd0k6JgT9bvjCtxpyBcGWreo2z+5wCNMNPQ/eTs8uh3QwQxQur6E6gRwK7phVB1Il1PeYG9QG6B/DG7S+iCfMoBX+KiPQxdPt09mnU//4O7ZPESqTFwOcwS/t3pRrnP8mmMtn9cX6C2/KXuN/1vboRWFJm8tznKDwovr0nU1yS/mG5yPiDZNBKDgvyjYkf4HwkUmzj3xJnx3uC+77Ywi30Ta1cM3LAWvCd5IBkPdz+W6WsmC6079bSyQqRVsVu7/Of2rcksW99h6NC+MBxW8EYWADGxFqEAenP3zBccrPXGMAKWuQFL+wFU8vtuu5+LAXD2+GWK8on+5uYwPDGKe3qmA9YOHUjPMDVw3aw7JihCxn1qfETDhNgxqzi2xRuY8g/hWtlYQVbc4o+DL7rmv6bUw7QkjkYaP2hIPr6W7XeG2q2uGDgrFP+FDeH0HxPCw6qfotU7JDh2pvYnzAVrhkOEZbGdK1hnDq1f+1205A0RuStuLOwaUQgLXVjtTTWTjM2rxUedEjILUen3JXO7LIyh5zSd69jwKvqTIvtJn6mEcf/zuy/itc54hPus+gAtuHX2io+xUoNQ9PNWQ154Ru9Jn7/cPxCNkfXxj54cU6rb8Hn5TjdwPDJnHbJp/6o4Py789QWkDomRQzpwWyVDLQUd/BKjGO9UYun+Vzhpg82BLNOblMf+IiwuyDSEnvSTal5fsH2yl
- O+z+bfpZ
- xeII2WkoA//AGhwAJvyFxiYNdMLx1QvCSLrGkTuhwiJa4nhDXXK2iZxWBruSVDleaflpnLya92UOPc5Va9t7/sUvnAqbwXl484HBVQXIKhlmqIZy2QOTf+ZEXthgPJMRZFgrEV3/8l1msr/top/aTFsKjQeEDAuAyZKU+0btfbpz+4BTVn+vMScD5ffioTeVtZOUQktrcyvp79+57CKXRypX7m53I6RoLiGy/VMAGnEiVtyV/cfIxK3a1Wkdy/LchXEtjBHcKXBmc/n5+udHoopBwAZ04fLk12paTrcP7ovrnM4JBVFp+OzISaddWmY+E+XnN5N94p2q7ydctsyoAJGTMiJbMt1H7Uhjuif9PIiOse5EgCdI5pvDhIPPPsHxoHDLWEYblbauoCshk2XVOm5mrNTMgrWNV9BujO0vzoolzfxzY3uKufck0e7z54BqzYBoZNJM3VlwyveCubZckcOnYWVtkGe7G9p6fZY9Y85BKfQX074qv3bDXIGTlYJhFIPi6iZdbsNLoX+J22W/7m2r482g+3ol2ZXt3BRPR+4ewUO4=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: fgnutkkycbkg57bfghb1eou3cprhtctz
+X-HE-Tag: 1796180995-114270
+X-HE-Meta: U2FsdGVkX1/YGgGrYOEFVjhKApzBiFoGh+JzHZRLJuV2mCau1BaifAa2aNB+lOiBvTvJvohJ+DioA3ZSsxSA8BQsFWpfp2FzDWE+Af33/Zg1WZbb1C3xMvYSM+OkFZtttI4hf69+LqYu/T1c5kvBcRIotRPNg1fI+ACLhpO9m0t5m1SBMPiX0nzIsNCM6+kHDh32LQLMgbI2wI0MRAZDkf02hE5B2mXCM3MhOgDe4NRw+gnUfSPdUiaFt/5xN9Ikty8WfOaKPtK3mm4lObpMnuBwFSaBe1cSVCHaEi1cgt9Y0LNdMJfm1oS9vygzjeUqkcmSNLCnWJVr22xLPABbfDMWjB6B25t2jcrsPSyRYtrvmepU5OyUzuGHCpEv318o9nkfCG3eHnb9UdQltgWWZx0+mMQJKmb+SMKWzal0D4D5GzxTmsS3k6TOMx00Uq+HMa7dI6h+Trx3RBLXNgPiR5PfqRIwxKRkp6hi8BqNiYSul70KYtje7q44FhLGFzGbewfMViB0PyJUXJ+5Eo9Adb+ZE1Vug/7A+W/XRT9XXYKepvItfLqdbodp8s6nPAnRyaT9QQhp/MXoqWr9RLdhSUfWP0EqN/FnWCzSnV3yBK3o1wwIs5GSYuQGjknLaJV9nNHdHfVRz65Wjjsux7QzFsWd/9LpRQD6FVoSzCRcCMMFqjwLZIICprugRBa8PD4vbX+iL3qLLj7tb56lhX9zhN7dkUiKSXl1DBLedUYas557GM3+Fg7WjqgFm8j4CMzobIftTB+mO7ztEp+TdsNFkOlmQzuYg7nWlr1ETVqUgB8yemikRHdJZIalDVRxO4WvDslOwM5QHc82SFYNsI9RIMFxCSyeK0zheEG2Gabzvw3SvGTwURL6ltr4ogn1/oPr4PLsvfnrP9DpL8U4TtZdm/wPXkIkyrmJ6puZzBy2zaBv5UsralbfF1wWIJj9lLgWEYizwfbADdTHMVoxxZe
+ V+FTvZIo
+ 3EF97sWCbEHFuguPu/kt5c4i3EEDCOuJ7ZxMhtSg1EVssl/5KIiTwmdfmzQ3v6muv7jpHA5cX61gNqZChaGtvFqaJ2MGRxMfDItGIHd6toj3dkbtenJNdaQ1ONNPbHlZ1tABXHi9/PQ3HKL8HVgvRO3sVqj/0EX50N07yIjxYn79s368tvlY5X9JpnjekpmPbaTeo/OihzS0vf6YIC9GqeWXtJRBC9ut2RLSU1IjznQwrP3p2UhoWNl1j7MmBNzLn6o0Nf/5vOw6C+I0d5hDExSzjkuZO2F4NAPhulcF1GvBgFG7AbDYJl8bpBEAQBgx4vIXRrBOUxwSX1NW+J4qi2tWsE/4rvGm5XAcgz0GNNFOWJGRBlKzMGt7Z32dOkaEJ2OPZC/LSllzzS07+ngCxUz5mdub/G3f0qqc2RO3AYpInolmH5bTsPa1mhI/zCu/6L4r/EukDqx4RQ3S3xDwHcfMnZ4gtj5sc3h0upQ372bGG/k6K/YKwf7AgZ/YHrj2GTClo0uMrY/bzeKFWM0o3fdaaXNLGCjGUnKluP0GUjb1cq5lKN/3mgxqoeBbG5c3UK13r
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,172 +113,20 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Kairui,
 
+Nit: the Tested-by name is missing a "g" -- it should be
+"Zhao Zhengzhuo", not "Zhao Zhenzhuo". The human-readable form is fine,
+and the email address is correct.
 
-> On Dec 2, 2026, at 10:21, Muchun Song <muchun.song@linux.dev> wrote:
->=20
->=20
->=20
->> On Dec 2, 2026, at 02:09, Jason Baron <jbaron@akamai.com> wrote:
->>=20
->> Hi,
->>=20
->> Freeing a hugetlb page that had its vmemmap optimized (HVO) corrupts
->> struct pages on stable 6.18.y starting with v6.18.51.  The stale data =
-is
->> later read as a bogus memcg pointer and the kernel oopses.  v6.18.50 =
-is
->> fine.  I can reproduce this on a vanilla v6.18.66 build in a VM with =
-the
->> short program at the end of this mail.
->>=20
->> #regzbot introduced: v6.18.50..v6.18.51
->>=20
->> Affected
->> --------
->> - 6.18.y from v6.18.51 through v6.18.66 (reproduced on v6.18.66; also
->>  seen on a 6.18.60-based kernel).  v6.18.50 and earlier still have
->>  reset_struct_pages() and are not affected.
->> - x86-64 with CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP=3Dy and HVO =
-enabled
->>  (CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=3Dy or
->>  hugetlb_free_vmemmap=3Don).  hugetlb_free_vmemmap=3Doff avoids the =
-problem.
->> - Trigger: any free of an HVO-optimized hugetlb page to the buddy
->>  allocator, e.g. shrinking /proc/sys/vm/nr_hugepages, or surplus
->>  hugetlb pages being released when their users exit.
->>=20
->> What goes wrong
->> ---------------
->> vmemmap_restore_pte() in mm/hugetlb_vmemmap.c restores the vmemmap =
-pages
->> that HVO had remapped to one shared read-only page.  In 6.18.y that
->> shared page is a copy of the head's vmemmap page
->> (vmemmap_tail =3D vmemmap_head in hugetlb_vmemmap_optimize_folio()), =
-so
->> entries 0-3 of it hold the head page and the folio's metadata pages.
->> Entry 1 contains _nr_pages (512 for a 2 MB folio) at offset 0x38, =
-which
->> overlays memcg_data of an ordinary page.
->>=20
->> Up to v6.18.50 the restore did copy_page() followed by
->> reset_struct_pages(), which turns entries 0-3 of every restored page =
-into
->> ordinary tail pages.=20
->>=20
->> That is correct upstream because 622026e87c40 ("mm/hugetlb: remove =
-fake
->> head pages") makes the shared tail page a properly initialised tail
->> template.  That commit, and the rest of that series, is not in =
-6.18.y,
->> so the shared page here is still the head copy.  Every restored =
-vmemmap
->> page therefore starts with head metadata: PG_head and a hugetlb
->> page_type at entry 0, and _nr_pages at +0x38 of entry 1.
->>=20
->> Those struct pages go back to the buddy allocator stale.  With page
->> sanity checks enabled the problem is reported when the hugepage is =
-freed
->> (splat below).  Without the checks, the next user of a page whose pfn
->> satisfies pfn % 64 =3D=3D 1 sees memcg_data =3D=3D 0x200, i.e. a page =
-charged to
->> a memcg at address 0x200, and oopses in the memcg code.
->>=20
->> Reproducer
->> ----------
->> The program at the end of this mail enables HVO, grows the hugepage =
-pool
->> and shrinks it back to 0.  Run it as root on a kernel with page =
-checks on
->> (boot with init_on_free=3D1, or CONFIG_DEBUG_VM=3Dy).  On v6.18.66 it =
-logs
->> "Bad page state" reports on the first run; it exits 1 when it sees =
-them.
->>=20
->> Splat on vanilla v6.18.66 (QEMU VM, init_on_free=3D1, not tainted):
->>=20
->> [   51.936217] BUG: Bad page state in process hvo-restore-rep  =
-pfn:381040
->> [   51.938599] page: refcount:0 mapcount:0 mapping:0000000000000000 =
-index:0x0 pfn:0x381040
->> [   51.938602] head: order:9 mapcount:0 entire_mapcount:0 =
-nr_pages_mapped:0 pincount:0
->> [   51.938603] flags: =
-0x17fffe000000040(head|node=3D0|zone=3D2|lastcpupid=3D0x3ffff)
->> [   51.938607] page_type: f4(hugetlb)
->> [   51.938609] raw: 017fffe000000040 ffffcdd380bebc98 =
-ffffcdd380bebc98 0000000000000000
->> [   51.938611] raw: 0000000000000000 0000000000000010 =
-00000000f4000000 0000000000000000
->> [   51.938612] head: 017fffe000000040 ffffcdd380bebc98 =
-ffffcdd380bebc98 0000000000000000
->> [   51.938613] head: 0000000000000000 0000000000000010 =
-00000000f4000000 0000000000000000
->> [   51.938614] head: 017fffe000000009 fffff7664e040001 =
-00000000ffffffff 00000000ffffffff
->> [   51.938615] head: ffffffffffffffff 0000000000000000 =
-00000000ffffffff 0000000000000200
->> [   51.938616] page dumped because: corrupted mapping in tail page
->> [   51.938652] CPU: 21 UID: 0 PID: 3199 Comm: hvo-restore-rep Not =
-tainted 6.18.66 #1 PREEMPT(none)
->> [   51.938656] Call Trace:
->> [   51.938669]  <TASK>
->> [   51.938669]  dump_stack_lvl+0x51/0x70
->> [   51.938674]  bad_page+0x6c/0x100
->> [   51.938678]  free_tail_page_prepare+0x65/0x240
->> [   51.938679]  __free_frozen_pages+0x543/0x6e0
->> [   51.938682]  update_and_free_pages_bulk+0x1c8/0x240
->> [   51.938686]  set_max_huge_pages+0x2e3/0x3d0
->> [   51.938688]  hugetlb_sysctl_handler_common+0xc4/0xf0
->> [   51.938692]  proc_sys_call_handler+0x183/0x280
->> [   51.938696]  vfs_write+0x2e1/0x3f0
->> [   51.938700]  ksys_write+0x52/0xd0
->> [   51.938702]  do_syscall_64+0x6c/0x1230
->> [   51.938725] RIP: 0033:0x7fb0d7b14a87
->>=20
->> (Module list and remaining frames trimmed.)  The pfn:0x381040 page is
->> entry 0 of the second vmemmap page of the hugepage and carries the =
-head's
->> flags and page_type; the 0x200 in the last word of the last "head:" =
-line
->> is _nr_pages in page 1.
->>=20
->> This can lead to an oops later when the pages are allocated. In every
->> oops the faulting folio was the second struct page (index 1) of
->> a 64-entry vmemmap page.
->>=20
->> Reverting these two commits on v6.18.66 fixes it:
->>=20
->>  git revert --no-commit d73f79d1a2c2 daeffb841bb9
->>=20
->> daeffb841bb9 mm/hugetlb: refactor code around vmemmap_walk
->>              (upstream c0b495b91a47) dropped reset_struct_pages(), =
-and
->> d73f79d1a2c2 mm/hugetlb_vmemmap: fix incorrect vmemmap restore in
->>              rollback (upstream c7bde43f6daf) then made
->>              vmemmap_restore_pte() copy_page() whatever page the PTE
->>              currently maps.
+> Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
 
-Of course. I think reworking those two commits is a good option as well.
-I found that daeffb841bb9 was backported because b1b7c045e808 depends on
-it. The fix for b1b7c045e808 should be relatively simple, so it's not
-worth us making such a large change=E2=80=94especially in the case of a =
-single
-patch within a series, which is very prone to problems.
+The correct line is:
 
->>=20
->> Happy to test patches.
->=20
-> Hi,
->=20
-> Does this [1] work?
->=20
-> [1] =
-https://lore.kernel.org/all/20261130035130.2441486-1-songmuchun@bytedance.=
-com/
+Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 
-Therefore, I'd rather revert these two commits than merge this fix.
+If this is already in your tree, please fix it up when applying.
 
->=20
-> Thanks.
+Thanks!
+zhaozhengzhuo
 
