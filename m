@@ -1,91 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 735FE606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 19:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06E0E606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 19:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ednCCtS+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIhEPkFG
 Received: by kanga.kvack.org (Postfix)
-	id 73BEC6B0635; Wed,  2 Dec 2026 14:18:53 -0500 (EST)
+	id 237746B05D7; Wed,  2 Dec 2026 14:20:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 69CB06B0636; Wed,  2 Dec 2026 14:18:53 -0500 (EST)
+	id 1E5AB6B0639; Wed,  2 Dec 2026 14:20:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 58BCF6B0639; Wed,  2 Dec 2026 14:18:53 -0500 (EST)
+	id 0D80D6B0610; Wed,  2 Dec 2026 14:20:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 078576B0635
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:18:53 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 983C4A049E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:18:52 +0000 (UTC)
-X-FDA: 85500005304.24.87531B7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id F0F744000A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:18:50 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ednCCtS+;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id DAF816B0639
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:20:39 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7A3FA1C3C22
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:20:39 +0000 (UTC)
+X-FDA: 85500009798.30.6FC76F5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id C1934100016
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:20:37 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cIhEPkFG;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796239131;
-	b=lqj9oBJUzzlyii9RE97AVRXlTTlyTqDLLBQz6IeIyvi2ShlhvAwOZ9PtO4PDNfGPRjrL/W
-	Y7JuowH02JAG80d+rs/e6qFfUXHxGAShHT+ZK88fnekBg1LBFCNwApityYCifjtbPyZjIx
-	6arFf7jJRkYzghKooRWJOBCUbwLZrRs=
+	t=1796239238;
+	b=UVfTRHoNCZl/ZpzN75bGNuDo0CSBiu42upLxVHYZX9P1oPRFHmElIU0B757uaIrUfPEsFT
+	iQnToig4GZTEnS8NorhX5kdEye4dEY97HWFUzBxrjI4rb5fB25G3u3C2ZURQaUptZ4LYXI
+	mGmO8V/KIG/ZngsZ2sxranjwu/QK420=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796239131;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	s=arc-20220608; t=1796239238;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LUneWZOkVvs566l9d6EU8RnEkbyicG++tNbyd/aMtjs=;
-	b=BKMUuG4yg7TtJtMT4Ij+ekhYVmWW0pcX5XNZevgRInNTb5cQuchp25/55F1Wh8xTYx6zn8
-	9np7GTt61hA6xfMdP4Z2i0wU8NYuHvb+4kYeJBmwkXXMJ/7wg8MFf4Tqf6+/S8WvOkPRDm
-	XagzJgH8BX36JxkCbAX/O7TJKHA1ID0=
+	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
+	b=zWHeJuoklvebexYKJEwq05ELJaRNnD6UUzYHFGnnQBD62WSv5kypekgMhu4xzNFzxtFJak
+	Jny4pGLPclkmBp9+ybvEgM5fvPGTOjEKlOuDW13OMgkQLrOcOLehuZTKBPlEOUK+2AR9sb
+	b9u3gWSx5wNDeXkog9mmFx1kKdzVrBg=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ednCCtS+;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cIhEPkFG;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8918861F01;
-	Wed,  2 Dec 2026 19:18:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 085DD1F000C1;
-	Wed,  2 Dec 2026 19:18:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E5DB5456F9;
+	Wed,  2 Dec 2026 19:20:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81261F00893;
+	Wed,  2 Dec 2026 19:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239130;
-	bh=LUneWZOkVvs566l9d6EU8RnEkbyicG++tNbyd/aMtjs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ednCCtS+Advo5Tb5PmXf7k1W/LBJRyHfVZigfJRhrsWn0SoOaJC/Z0g5H0dN01Ayo
-	 wzyRzDjlzOK0lLww1ZZQjCEIiKQb/zmrzSO2d+rcCEdRy/9iuZ2BKdH2EMWvC2dzWT
-	 oOMaWmF7o1vmOVzjbQM9pfKpti0/W8ZB2tC8u1lfTOPEWU3M26ZMbczzFK4A5tf1dE
-	 xmAHzmUfhKBJD5SDLun1zXdehjWM4POeQZaRF8Hjxft3AoZgkEhaBYQYnbiJcCurxQ
-	 J9ECOWT4XSYVGRgRHzPgdN6ODo5purha0cvo78hnyAXv3mJpt/9htk/LT7jEv3yC7p
-	 uy+70hS62QBuw==
-Message-ID: <sashiko-outbox-246545@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] selftests/mm: free the test context when
- uffd_test_ctx_init() fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWlrZSBSYXBvcG9ydCAoTWljcm9zb2Z0KQ==?= <rppt@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>
-Cc: "Peter Xu" <peterx@redhat.com>, "Suren Baghdasaryan" <surenb@google.com>, linux-mm@kvack.org
-In-Reply-To: <20261202-fixes-uffd-sashiko-v1-4-a6f5a874334a@kernel.org>
-References: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
- <20261202-fixes-uffd-sashiko-v1-4-a6f5a874334a@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	s=k20260515; t=1796239236;
+	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=cIhEPkFGgLgGzhkGpKDRtvpbIAImoFQ0c96F2+j635tutbuFujFcDahH4xX5jD90t
+	 IFjFYXhmX+jS0XVJOwnLgQWYx28zBUjcsjxQV66l2RleY/YznDkdPlXeSkWSHpC4ct
+	 KhE97xdlkdqjhDR8IXhAaHaAnae3MMF9ovhWK12kYRxfS8zYR4UB9W5zRzyn5QUVEw
+	 +OP15nRi73hRraVkiHKiAA/UJbJdK2JMVoo//loN/aw9rK5RUr+F9qNaQ9yQvF/qoH
+	 knbk/825sxBvphDxwRVA9BtjLmsYzxPSETA4qyoFdmb9qQnKBl6WIbSw4vavblrqH/
+	 VNuRfNf4WGq0A==
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 19:18:49 +0000
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: F0F744000A
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 20:20:26 +0100
+Message-Id: <DNAHNWO9L664.W4Y7XWZAVPOS@kernel.org>
+Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
+ <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-2-xinmengs@nvidia.com>
+ <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+X-Stat-Signature: snandxh95o6z9esqszpsrnxndbaoums1
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: C1934100016
 X-Rspam-User:
-X-Stat-Signature: 89okexa9s5r458d5mx8h8qhdhdurt86e
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796239130-964937
-X-HE-Meta: U2FsdGVkX19Bv6gYRKhjpehsf+WwKm4AXHI+G+l+Goi4iUUCsL8vfq6RMN0voKkAtoYtxyHhol2WWD2lueWp9LUJoXKP3HePNnp6hNnhRJezbEqi60Cq5MrwV5ehafg9ecHmvAktVwoS2aWLLpE+DjdD2iPhlWc8/w4kMeccHYdIBUJCf78R16zGvwxxuHrr5fotFOXQAobmNF3NnewJOyyqdTJnSAKrhKKtV2JDqQotq17jRFr+chHFbdNte6ER6rGcyLl4BLxofRv5lBd8mq7HLUX2yn3rmxNKsFGOQBlsBrJSxly4xgkiUBZaMP+FFC2A25dqt8cuZames4KUm3k5GaZDofrCIA3S/qPKE2JZA/fu+TfELjmnmUl2oA1qhHHOWE1oxcsbTMMcMZorrclu8j5M0PuuMA7bRdulZKTf6TsFK1WOAC8/yu3/B4VGwOpbGMPO1M08nSi/A8Sj4xscFMJPBt2DNpJ0GGOjOQzX8MN3/uHXvP9o220zEwJDjVZ4wtK+Hxlf0aVu8JjRkmgf2DqYfyGvzNe6/qeoRdHZcf/ju5pnQPR1rGr1kCU5xXr1pRixVWhmkhpiY32gueOooVytpoiKvGfW3DdRIGrGy1XjHKMhrPhfctcAj6xPC83Hn/+lbbwJ2HmewPwAELkSGfchT4Pn+lUwiSQLXPIBtGF111qXx7k/Gx4RIwH/+z/2r8jcN75WrF5DYwAxjCU7ZbD5foxlEy2u5Y0dsccrggcUuMAU1uXvHVZ4IgMOJGGrH2yVqr1NuU7r/QU25dcKOJ0pFjTO7KUQWp7SELLspeLDuklsyQop9r8rirQWPECWsrw3ER5seK2ZPiLwz6asYr/EmDgLig18aLq4K5+zauZKOAjrUb8HuzxXywxDB/M2gIlVx89NwcUrC2BIpi66OrSyv0SDTnb5vVHXLztkQM5OjsxStpwUb4jyILJ2LpXHbAYGvvdBIMH+sXw
- o5r6UPH+
- YGKCtInQu6nnaFqu7OaAkrMe/w51m8g00yCxRUI6zO3luxOANR4AJSOb30Mtt4mfm7casMp0Q/5+KXduf3whXJjp5s4NM4Fry5MDLA48bgK+yGEo/zkjCJ+EDC7hfgFkk79k+XdNW6h0KKLDbEUjOpEf9MlJKeP5HPga95Ge/mGOS+On+QS1tafzaML6iXR+TR6GWYw1uYbMw/TnqM0Oo8ABSCFDf4sDwXOrvmGQrLhlywdKMgPfiXzPqMcKMP3SDyCToWIPfmAW1CVF7E3UYFc4xRtduIYYhEAahk2PslIsJAcKxbUnb+b6hYq+ao0UNf1U+qyhsz3Rp3zvOp6FMJJMYfK84XJl4lXy//qBMekoqWWWsz5MgHpagAFRHxsTCeFePatT3f6E8J2WZKHu4E/4K2v+HvjcJLzocvQRjyOsY6F/OkoyepK/arbawoo61ie3rDX1YJqG8s2Wa3KqgW9Buq5aM4Szddc3FAYmY3KwnpMFyNlKXRVuNFV0TCcSxeHTbs+bu7dceocpOD3c1zAZj0lhVxip/bk7JFsKndFfpY8kK/B/usuVZ23M3lSBSfE0meV0yuljNV+jhLwob6LWByROtIAit6Zo2VpzGWuXIP/E/jawHGHSp4QKx3OimmvL6fKtvMtOGPserlHkCnSyRXg+niHATx32/O4qdraodMkzW3GSXzqJKv+51AejeOxhZzmTlTzrBWylnK727O3jqb8Deu71nrwQvJf6fUPR0PWxyB19KMrX8Pm0mRLRBS0nhQ+L+M49MRRd/kuaeN8L/eRTnAXms6Wvm+sAZqGi0kqfb19anvyGrSVPKjosyEcS3g1b9L1Slf2YM4I3IvJaptPQ5buMafE5QJe1TcgN+XNjL/D4cLsdSc5H9VX3ugnUZ+TqKyi3UcYQ=
+X-HE-Tag: 1796239237-495648
+X-HE-Meta: U2FsdGVkX1/fOxisAxvjgB45V1+RFnbMmAdDLj2GxjhGKE3lc4nzU0GtvTqwOAZsa1BygNSCVnwjjeNKgfhELreog41qA3Nwi5mYzazLa3UQzW/Ydtc4xqHuBpUnUlbmjOjFXzGok2TqIDf3vEqaQD08Vgw5ur35+Oc/5F4jB0xlrv+K8wpUI+pmAOMOmUFhqjHAJHzfVW9kQkXN5e9z1W8JhudWmxgOimI3tsJYTb2wM+bUby60tdjD45dqzckLSMFTrs/KnN8uNz6dw7FC1TLeloXTsXQArtha1myONNTd7CiMIBzX9z1iJJCIKrHJb+PmWci1YCAAm66SV1zWTcD5P42BuCgM/5/Xr3uw4tdn+TgB5SKFIz62ko0yS5UpJKtgwqNQS3kyzigZA0uyt6D2ygIuvV55LjB10NonDps5f76Ll1mTfYhPDBliSSsIxeM2Fd6AAgJYpj5qv0rQpSYTj/E0+8HpVSzZuc2VlcYCxOnkSFZVz0BUUKt6O1JGWdM0MdUi5nlOri0Es2zV2GgjOH4TFFpTq2hYjmG8OIFQh25Q3SpAhNSax2sbavKz90SxqR5iSYW4MZHaKKQfRCz5vMF1lHmE0qPP2x2W0mvjs7dMMi2m7rORybrKTX46PFhENgO/2fRGt2E/zh1WugD6yxpnJ5maf9/SbdBhysyH0HyNN9qkwOvjbxtZAJPdi5QFlajd1UZMHfi1/JX02cKG8Y4zD5y9L6LxhK6doP0eV/tHjHg5Za/dAM2giHoro15ywtUAlk5fZDlmNh5fJzyowcNWiocPNX58km2cKtZzM3Yujd2rzECMAZ2iK+JqBn4nodYsn1PX+yZR6gcJMjvkIWjbCqBsYF07DwIZnhE54exq0Vv0+FbyNdcxhOEcqG+cfRJKR+1XVCIGr1Dy2KZGUys3e7yIx4Duen5Mjv90faHaWAEr8R9qbF+LPSSFXHrCIc3IEJJKdvyqAY8
+ 3naEDLSH
+ LIXjoXN5FFfHSE+4uaUL+GnVfmqwG9cxOlQfhLT54p+7GjVNzvNhXilXuL9A3W3golQJXS74/jyFbznxh53QY4qAIymeDotKvlcyIjVtfbNuZ6T3aJxVyLGb1qvRK6l5IRBd5xiUHwnwtNq0luOa0EhcJrzQlkQV8AV6S6udexsg1rU28mLdtkwqqNg2/DgGPAGuqbflJoOwxICx36pfxv0HxJrOpfmeWA71VB2hnJ17/7kiX4by6bedTrPmoLZ+y/Qr/wp66GALCMla8NJyoRLbsWIMxyIfXoADe+SagcGv91U0YWXSzeT9vZq0D0ZWMBUGJpNHMhsCXxdhra6SxLHIFHeE6u+exNERNAcNAlfVrXwBiFTI0jIybSH6PhlaxaQSnwQclOhCLnIallsz72+OkMYx83RASWV7xkHMyXWoDkr7sBjyDExzCORrKuUslx4WdENoLJqkI4qy4KRWk7KGhRn6mHAX++2vr5zkOFXLBpgqp81OElI+pV4/Uze3MiFgwFWxCK4MmPNuEpejGmFCzfKmkhlPah35nH5B2ySmxTkTySUDz8ufyiXjz7dFJNJH+JNI/zhl04FQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,87 +111,62 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/mm: uninitialized gopts fields used in
-  uffd_test_ctx_clear()
---
+On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
+>> +/// The context in which a VFIO device reference is valid.
+>> +///
+>> +/// Callback views can only be borrowed from the corresponding VFIO tra=
+mpoline.
+>> +/// They cannot be refcounted or shared across threads.
+>> +pub trait DeviceContext: private::Sealed {}
+>> +
+>> +/// A callback context in which VFIO keeps the device open.
+>> +///
+>> +/// Registration data and open data are available throughout such a cal=
+lback.
+>> +pub trait IoContext: DeviceContext {}
+>> +
+>> +/// An ordinary device reference, without callback-specific operations.
+>> +pub struct Normal;
+>> +
+>> +/// The device is undergoing its exclusive first-open callback.
+>> +pub struct Open;
+>> +
+>> +/// The device is borrowed for a VFIO ioctl callback on the current thr=
+ead.
+>> +pub struct Ioctl;
+>> +
+>> +/// The device is borrowed for a VFIO read callback on the current thre=
+ad.
+>> +pub struct Read;
+>> +
+>> +/// The device is borrowed for a VFIO write callback on the current thr=
+ead.
+>> +pub struct Write;
+>> +
+>> +/// The device is borrowed for a VFIO mmap callback on the current thre=
+ad.
+>> +pub struct Mmap;
+>> +
+>> +/// The device is borrowed for a VFIO region-info callback on the curre=
+nt thread.
+>> +pub struct GetRegionInfo;
+>
+> That's a lot of type states. It looks like all of these are only used to =
+ensure
+> only corresponding vfio_pci_core callbacks can be delegated to. Are these=
+ really
+> needed for soundness? I can understand that the `Open` one might be neede=
+d, but
+> the rest might be mergeable?
 
-commit 8ee91369181d6477837e66884f6a29b9ebb0157e
-Author: Mike Rapoport (Microsoft) <rppt@kernel.org>
+I think Read / Write and Ioctl / GetRegionInfo are technically mergeable wi=
+thout
+introducing soundness holes.
 
-selftests/mm: free the test context when uffd_test_ctx_init() fails
-
-This commit cleans up the test context via uffd_test_ctx_clear() when
-uffd_test_ctx_init() fails and initializes gopts->uffd to -1.
-
-> diff --git a/tools/testing/selftests/mm/uffd-common.c b/tools/testing/sel=
-ftests/mm/uffd-common.c
-> index a76851aced4d0..284cd8a9150d5 100644
-> --- a/tools/testing/selftests/mm/uffd-common.c
-> +++ b/tools/testing/selftests/mm/uffd-common.c
-> @@ -325,6 +325,7 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gopts=
-, uint64_t features, const
->  	gopts->area_src_alias =3D NULL;
->  	gopts->area_dst_alias =3D NULL;
->  	gopts->area_remap =3D NULL;
-> +	gopts->uffd =3D -1;
-> =20
->  	if (uffd_test_case_ops && uffd_test_case_ops->pre_alloc) {
->  		ret =3D uffd_test_case_ops->pre_alloc(gopts, errmsg);
-> @@ -337,20 +338,20 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gop=
-ts, uint64_t features, const
->  	if (ret) {
->  		if (errmsg)
->  			*errmsg =3D "memory allocation failed";
-> -		return ret;
-> +		goto err_clear;
->  	}
-> =20
->  	if (uffd_test_case_ops && uffd_test_case_ops->post_alloc) {
->  		ret =3D uffd_test_case_ops->post_alloc(gopts, errmsg);
->  		if (ret)
-> -			return ret;
-> +			goto err_clear;
->  	}
-> =20
->  	ret =3D userfaultfd_open(gopts, &features);
->  	if (ret) {
->  		if (errmsg)
->  			*errmsg =3D "possible lack of privilege";
-> -		return ret;
-> +		goto err_clear;
->  	}
-> =20
->  	gopts->count_verify =3D malloc(gopts->nr_pages * sizeof(unsigned long l=
-ong));
-> @@ -399,6 +400,10 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gopt=
-s, uint64_t features, const
->  			err("pipe");
-> =20
->  	return 0;
-> +
-> +err_clear:
-> +	uffd_test_ctx_clear(gopts);
-> +	return ret;
->  }
-
-[Severity: Low]
-Can jumping to err_clear cause uffd_test_ctx_clear() to use uninitialized
-gopts->count_verify, gopts->pipefd, gopts->area_src, and gopts->area_dst
-pointers?
-
-In uffd-stress.c, main() allocates gopts with malloc() without zeroing it.
-If allocate_area(), post_alloc(), or userfaultfd_open() fails,
-uffd_test_ctx_clear() runs before gopts->count_verify and gopts->pipefd
-are assigned (and shmem_allocate_area() can also fail before assigning
-*alloc_area), passing garbage pointers to close(), free(), and munmap().
-Should uffd_test_ctx_init() also initialize those four fields to NULL at
-entry alongside gopts->uffd =3D -1?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-fixes-uffd=
--sashiko-v1-0-a6f5a874334a@kernel.org?part=3D4
+However, core_write() makes no sense as delegation from read() and vice ver=
+sa.
+It also makes no sense to call core_ioctl() from get_region_info(), so I'd =
+keep
+them separate.
 
