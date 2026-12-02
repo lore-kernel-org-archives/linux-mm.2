@@ -1,147 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9D91606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:36:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 912F5606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8WBeESB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y
 Received: by kanga.kvack.org (Postfix)
-	id 0BC986B063D; Wed,  2 Dec 2026 04:36:14 -0500 (EST)
+	id AF6906B0609; Wed,  2 Dec 2026 04:36:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 06D1B6B063E; Wed,  2 Dec 2026 04:36:14 -0500 (EST)
+	id AA6C96B062E; Wed,  2 Dec 2026 04:36:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E76BE6B0641; Wed,  2 Dec 2026 04:36:13 -0500 (EST)
+	id 996376B060A; Wed,  2 Dec 2026 04:36:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C2D5E6B063D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:36:13 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id D856D1A021D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:11 +0000 (UTC)
-X-FDA: 85498536942.15.0B1264E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 20D631A000B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:09 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g8WBeESB;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 606DE6B05B6
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:36:41 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B0DAC1A021D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:39 +0000 (UTC)
+X-FDA: 85498538118.05.11F19D1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 10E1B40006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JoERje+y;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796204170;
-	b=pZ3ZxxWmqRg/oS3ZjKlgM2VGNvV4kOp5MBhDX6O2dpSJuBMXjpmJ0v1cfu/u5NhHQGtEsK
-	MAgy88chTTjiZ8FlkeADKYL7owyY1/SrNsGlq5O15I2n0CPz75oOh7g2t0HAHyW9sCDMoK
-	wBwGmNM1UmcNwzhLfqADsvc4Yg2kCZI=
+	t=1796204198;
+	b=nDJHAwWvy5D+BN5s5VlxBwHw0bnYk8vPcmYo2VTXIB67gbye/bvp3Z0HVgXtxui/euwYLp
+	j656nnFX8g33zpzpmKeeY5wKbO0kEYIxQBBPJc6dmvCbT2aafxZJPPMRWytjydpxrT5a8X
+	FeYLnDSTHC6U4lOztDtRnhsOkDDGJ+s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796204170;
+	s=arc-20220608; t=1796204198;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uUfd5p1uASl4SmY4ygrlgNkvAU5ChEmQF4Dc3NN9jsc=;
-	b=DKiVCR/5qxsFymkx5gZe+UyJqm+qHHo42BlXAXViJE18xrakXAERxyuDtVu1D/muebQi+X
-	X4EVXlQNjY9c8xxdf3ntabNpeppOOhnnS3VxjKTZxvW1FUq3CifkE7BRWZlcuo5dzD7owu
-	uDDmhT0Mg1DMpI3gLFKW7Hd03LQZ3zI=
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	b=EFgcLCdw7wcQE716gdBRTn457gWaBrEFDuRa0awk0OCL0P5/XiVOiMWIbRU38AQcGshbhX
+	QjuGv42HfBa0AGZntgS0VPOEbTmI2l6bdR5Q7kPXWHEUsBodixuN2Z9dO2uzUkOdSY6YK3
+	f+M/W+mkHSQ6o4nYHG7xO++J9HEqAeQ=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g8WBeESB;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JoERje+y;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C299E626D7;
-	Wed,  2 Dec 2026 09:36:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BD61F00897;
-	Wed,  2 Dec 2026 09:36:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 46D7B402FD;
+	Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883151F0089C;
+	Wed,  2 Dec 2026 09:36:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204168;
-	bh=uUfd5p1uASl4SmY4ygrlgNkvAU5ChEmQF4Dc3NN9jsc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=g8WBeESBkv8+1cTUMjRTA4BYRAfWiomI+6Yxptd6DikOiE8/gor1nUfjt/daRkUBQ
-	 GpWpMAHk9SatOmsYeHrkorquzzUlQInf1VOJm70oF+1R7Q1/1QzkWvhWUlMBdGRhjj
-	 65jRcXJ11gfo4PYsH3xFflZZVeY9VTG90LYdPE8CC1cthYMEAC4UqO2uWDcndxFlYC
-	 lj0Z8c6dXbtdlDSRbGX39G++OqyUIBrmbhlo3zsDLyiYFTGlF/WvBzsELsdUIesO/5
-	 Fga57aO4jWL4LTDIseUEl89/oMBt3NOt5HTorbBK7Eqljm94NTLQYZyi9iV2/9kbaB
-	 mr9TuZONhqujw==
-Message-ID: <cc385674-f679-44ff-9ade-de6f4d8094b5@kernel.org>
-Date: Wed, 2 Dec 2026 10:36:00 +0100
+	s=k20260515; t=1796204196;
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JoERje+yJEVAP7daT6AJUw3y4IFcWZwYpvm5V6ajCYbgnMfNqsr9SdaWMCoF2cJTC
+	 6aQsu0V22p9q8gwJOGXDSOFCEWzzBiZHrdd/l5eI0+hDML4WcHmuCZeCKedXaUzy8K
+	 RQA625Gujj1PSTEo0ypZHy04T1z4RCIFIu70W5IhDSRW3AHtlDSbbjYPoVCQUtz6OS
+	 pNwj77C0179xHrPKve6asVHkivqpPK/l+hHirM0j6/Q2VD+LuT1Cgq43ml7flBbJLd
+	 kbQgESzoabUIR7GVPg/9RXLY43NleZe+JkyzfSe8Dejkdv4DBFd+Vvf8DWi8VcZz/I
+	 6d/rJhburgGMw==
+Date: Wed, 2 Dec 2026 09:36:19 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
+	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
+	Fugang Duan <fugang.duan@cixtech.com>, 
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <aw_jWZ_swp33wzh7@gremlin>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
- vmap() if possible
-To: Wen Jiang <jiangwenxiaomi@gmail.com>
-Cc: akpm@linux-foundation.org, catalin.marinas@arm.com, will@kernel.org,
- urezki@gmail.com, linux-mm@kvack.org, baohua@kernel.org, dev.jain@arm.com,
- ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org,
- leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org,
- maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- ajd@linux.ibm.com, jiangwen6@xiaomi.com,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
- <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
- <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
- <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 20D631A000B
-X-Stat-Signature: a8b3csn7muc5b9aksqic5jgno6uqg74a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 10E1B40006
+X-Stat-Signature: ge5xig9mix8rrehh9nqr41p7eafznu8p
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796204169-134267
-X-HE-Meta: U2FsdGVkX18Jt24K6OaZ12Ti3Rgc6kggltDVHNRldTRPtDQ3FYikPjbgn42+GKGGUeA0KR2xfnMVS0jbnn4fQdy/tS0x4A4xm/V3EFEhsY6a+imODLrurhjmq595j52wwZTOkQ60c/oko/yNlQ04oPyd9uqiWjVmHdSCQ4Q2qaguyyPAd7svUiFBh5/0v9B4xyXkpPgLLad0+ClICulMIny+WTlCZ2OvFcaUMqszNtHbcsMdxgWKDOFRVY16ta4p+At7gGt+7NZsEWZcgH22rj5eyzINrdbcdXz/mNtZmDJ2FiZ+dAzHLnnFx9LwwQbCf7nFkhvftbQr+N/MqQPt8OSrrcHU1ITdAM02M3DKxcniagFhQRyyO4BLy6lPpuUlWI2z//lOGa/ZoDQh9O+3NoSM+lhjLIPwtBAJgKeAhY1bnrDO7bfrung4E8KGsoVHbS8PWPXT+r40+f53Y7phMiOIR8cVUmHVavCWesdOImUdvAwQJCE+ibGSZDhgzlgdbcOpiDlIGrxXoYVcvQgtg6Lj2AVrDfneGmAVQJc38J/4x1FEWVjSPFLleMHtE9fY9YUyerALKwba/Ar7nEfixewHXipzSrvSbcHYt9Ps1RsNpJTsQpznGv2KgBM1bMppJ9mdbwZKqyvjsLTq2O67EpCqPXMLQvTPltFivRec0oz+N+DjW2RDx7YrgvVOIpFvjnlZeMbUisKrLOLiLAjVhvdJ4qrtXa86yl0/VTYYcMtEBnxYETF3eC7RSUvUqQj5wsbfbqEYHPl3c3uNB3gLrvKBbNmlXiCt54RUndlLfPxRdU31a3oghaELcw4JZSReWDdw7M6BOnMmXw/1n4Wow2e4J4y1ufrUUeYO3EG8ZlFJxRfNkafBsrLVXuDiiMrEEr2hJMIPjSk6D4cjrhjaMV90RSMo7xntY93J6tu58jkT63/8VsC4lBgwugVsSykecfuFu9O9dhr5KYgv/ri
- kC88am1p
- qoFdmawwRKb5ms1LNsVjtmtDqYAqDS3JfiTcKjoSNYYnY3W2YLIWyIzCwPBFeZegBEL8ZMdxnzBp5JVziRvlApw3K2jd6tXs9ViGlL5cVB/NnHuvm4NDBt2ogEh3AquTuYU6svm86ICs9IkxfcYD9qPd3ZXvxE5Z8rpk23IL0Ks+k3Phm37xw1JS9srtZwx42VYFO8869BVmd3j/ntDOTHFp0w2wq0fk37THQbGqWEBxJbs7DH+LNwWNxp+qggRKIX0be5HHrPJY1ytnnzgNVfpdjbfoc1vg7mt4lnvsOoPLVMq1dUwzRBZXZg1giqtE3nGXXl5YGQjJFVKCntefbZ4CXTAYYpiB1VnE9Onizm667SLrCgN2WfTo0J++TXCvwow2C9vW9QmVnB2eYnAjbxZo+J1BGVesYm8+J45fHF5Oel4d8SyqLVQkKEM0M6jGiQ6AuJtqE51fBUbX1Ez7/q/sRpeTbRmMGXzJBNXiH+9WUwO9ucthtz2dRcP1AtmM05Zfi0o9S1rZbl3LPz+t6ob2YH2FjQs+qjQlG3xbikscLcG5p6s5tuDHq/kzu2szxPVWtpkSpmjTPmB4dVePOPBhIjNijR8/90YVwOes0W/ZW5nD9gLkwv/vjcQqYwqC6UurDyv+yr2trBvKDloWFjjNNat0IJ/pzB3Nza2/1cecpfO+8o8ZhdfSLd9ielZKT6Uxp2hQmi27ByZQ=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796204197-170538
+X-HE-Meta: U2FsdGVkX18PBwi4rbW9tkPSeqxK+3nGvmQJDzGUJTBPkK1LfsOj5d2IBjUyfHpJAyOM2YWzGsu9z6NRDWbVIw9qrTfiU/c6DhbcQkge9lW0Yt3aiu6/rgXvFZNpcLepZF21mx8L0ls7dPrvqEMl87BPcA69PaRFMEu5wyTEkqkrmUJ/jxVxHeQtYHs8ko4oNCDysGemhThlQpsqgCya9XGAfpSKcjsCWFEUMug2FwqWNoZpt/14Nh23stCFIHQNIhvRbEi9/PkkzQbaGY6daiqE4RzxUZMKPmCgBTvHDlpDGLMEQE0Na2aumWt2+R1JnVn524u7+YKwPxNonf0G9rIvcfs5aXS/bRA9WdWV/G7YLrdtTum4xuAse5bCq67NBlH63McwI1ez4QITs0HF0AvAipt0hy+VuJEP4Dv/b93yeGy7UL7s5+Mn5uKGGIH8I/Z5JrEbLr6szGi1g2MQHwqe7wUHHprJ8Pd6/fHe4ETzQePTh9NFrgO5HVZerxBLO2Sb9DQvGSM9D2zmy+kRCyu/rWiN5MeY+46uxbsTuMasVCt4Er8i7sDI5mCOMDJJOOTiUr9S3oWS8ySWwE9PXeShitAl0zJH2XpXnkGYfLZNlmoTdkgJxIUVbQKvoFRC5YqmJ6kqANGWE7/oo0OUcPQzsA/M+2LMspEf12p1F6sojBhuDAlsMgnYTYeYoK/GhhquSSqA0mBhH9/EhHGlGIS8sS94LGOSN9/WwL5vdYAw5pVgSgVXinMM69/AJGAam80FBgvDbftUiW3CkjMUjbYsvXn2cZzFnoGzeORpdrGYz/H2PL2H7zImDKri4uNrSUhKi7GUmW5aUDR/1p2kIriB488Q5+/8CGzC3hARM+PRqhi5et3eohSOujj/uEm5EpssWN4wkzT8ja79mKkQmBqFfx7HNollgxilWJqWTqQvSQqm1RMEo2aRw+/tHf8ZDysxrpVDxBnGu2j4k+g
+ +rwYnrQw
+ j/tL9y1DjRTcVJ5V2nXp0NVYaBUwXGxanMloEOuKRsUOzqAhbwJ9h7y3fuwjdE2gpTkuUXROj+RkyQYteCzI2b2KowPNJzHNLzls22XPKa3GZrzva7i2Nm84AvOZuGcTN72324VAwiDYI/Qpb1t+zjJ4DcYDwTAUkJAEWuRA2pExo/kwOK4M7i9QM4bBVhkwICECxYjFL2BnuD58kIeOPGL8DH34Zp33S9rrO1y1vLZE6BjUUJNAehYohCw36xZJ5sq1OToZpSxYoGgqdR1CEkbuO51yhmIdsWfiNz6sfDmJyUIL19rjuO1RDiQadNITZiz1YmanrP9vWAx/fmodHxyvwprmMwtnnSstDKLkt0VVIiNpjZpigq+ogN67uhNp6AA38ppAsYFLCNvOGYpiLwEWzvhNuWmW/QVHHQWTWb2w3wuncKcshsfVpUgM6ji54lH97pMJrhK61ydvUkir5SX268hnb716J4InR92cUhCKJmOSUi5e8JTRYpVWOXj5sOw0FxZxhorZ9TEO0C4QoSkTpQHD4cphwqjSIQEwwWedruvcZzV2AdAjLc0suCdObMG/CrsYTAxElji0AFXECaeo3UPFz7+s5wx+cHHMYYLF8cCh7+nWk2dQrsc/6tpHVlY/A8xoPU6jdfJg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,101 +133,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 10:32, Wen Jiang wrote:
-> On Wed, 2 Dec 2026 at 17:13, David Hildenbrand (Arm) <david@kernel.org> wrote:
->>
->> On 11/7/26 14:49, Wen Jiang wrote:
->>> From: "Barry Song (Xiaomi)" <baohua@kernel.org>
->>>
->>> In many cases, the pages passed to vmap() may include high-order
->>> pages. For example, the systemheap often allocates pages in descending
->>> order: order 8, then 4, then 0. Currently, vmap() iterates over every
->>> page individually—even pages inside a high-order block are handled
->>> one by one.
->>>
->>> This patch detects physically contiguous pages (regardless of whether
->>> they are compound or non-compound) by scanning with
->>> num_pages_contiguous(), and maps them as a single contiguous block
->>> whenever possible. The mapping order is determined by taking the
->>> minimum of the contiguous page count and the pfn alignment, allowing
->>> graceful degradation when pfn alignment is less than the contiguous
->>> range.
->>>
->>> Pages with the same page_shift are coalesced and mapped via
->>> vmap_pages_range_noflush_walk() to avoid page table rewalk.
->>>
->>> As users typically allocate memory in descending orders (e.g.
->>> 8 → 4 → 0), once an order-0 page is encountered, we stop scanning
->>> for contiguous pages since subsequent pages are likely order-0 as well.
->>>
->>> With large mappings, vmap_try_huge_pmd() may free an empty PTE table
->>> left behind by an earlier vunmap() and install a PMD while vread_iter()
->>> walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
->>> area until the mapping is complete, as __vmalloc_node_range_noprof()
->>> already does, so that vread_iter() skips it.
->>>
->>> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
->>> Co-developed-by: Dev Jain <dev.jain@arm.com>
->>> Signed-off-by: Dev Jain <dev.jain@arm.com>
->>> Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
->>> Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
->>> Tested-by: Leo Yan <leo.yan@arm.com>
->>> Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
->>> ---
->>
->> Apparently this thing here fixes an issue:
->>
->> When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
->> called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
->> cause a NULL pointer dereference in show_numa_info():
->> CPU 0                               CPU 1 (/proc/vmallocinfo)
->> -----                               -------------------------
->> vmap(..., VM_MAP_PUT_PAGES, ...)
->>   area = get_vm_area_caller(...)
->>     alloc_vmap_area()
->>       // publishes va->vm into
->>       // vn->busy.head without
->>       // VM_UNINITIALIZED
->>   vmap_pages_range_batched(...)
->>   area->pages = pages;
->>   area->nr_pages = count;
->>                                     show_busy_info()
->>                                       spin_lock(&vn->busy.lock);
->>                                       // v->flags lacks VM_UNINITIALIZED
->>                                       smp_rmb();
->>                                       show_numa_info(m, v, counters)
->>                                         for (i = 0; i < v->nr_pages; ...)
->>                                           v->pages[i] // NULL dereference
->> In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
->> without setting VM_UNINITIALIZED in area->flags and links it into
->> vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
->> subsequently assigns area->pages and area->nr_pages without holding
->> vn->busy.lock, without using VM_UNINITIALIZED and
->> clear_vm_uninitialized_flag(), and without a write memory barrier ordering
->> the two stores. When show_busy_info() concurrently traverses vn->busy.head
->> under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invokes
->> show_numa_info(). Because the stores to area->pages and area->nr_pages are
->> unserialized and unordered, compiler or CPU reordering allows
->> show_numa_info() to observe a non-zero v->nr_pages while v->pages is still
->> NULL, crashing the kernel when dereferencing v->pages[i].
->>
->> --
->> Cheers,
->>
->> David
-> 
-> Hi David,
-> 
-> Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on the
-> area until the mapping is complete, so show_busy_info() skips it the
-> same way vread_iter() does, and clear_vm_uninitialized_flag() orders
-> the stores to area->pages and area->nr_pages before the flag is
-> cleared. So this race is covered as well.
+Obviously NAK to this, and everything you're doing. Stop.
 
-Is this patch already upstream or could we still add Fixes and decide on stable?
+On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
+> From: Eric Curtin <eric.curtin@docker.com>
+> The patches here convert RDMA drivers. They apply on top of the core series
+> [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
 
--- 
-Cheers,
+The 'core series' is you taking somebody's previously submitted work, feeding it
+into an LLM and putting your name on it.
 
-David
+> of each other. Patches authored by Ryan Roberts come from his v1 [2],
+> updated for v7.4-rc5. The full tree is at:
+>   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
+>
+> Testing: allmodconfig with the option enabled builds cleanly on arm64
+> with all of these applied, and the defconfig kernel boots to userspace
+> with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+> this series is not otherwise exercised on hardware.
+>
+> Tool use: these conversions were prepared with an LLM coding assistant
+> (opencode with Claude Sonnet), driven by build errors and followed by an
+
+Sonnet... *shakes head*.
+
+> automated review pass. I have not hand-audited every patch, so please
+> review with that in mind and tell me where you would prefer a different
+> approach for your subsystem.
+
+"Please donate your actual human time to stuff I got an LLM to do and do not
+understand."
+
+>
+>  .clang-format                                 |    807 +
+
+<... 12 MiB of text ...>
+
+Sigh.
+
+Please stop with this, you clearly haven't a clue what you're doing and we're
+not interested in your faulty AI slop, thanks.
+
+--
+Cheers, Lorenzo
 
