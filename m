@@ -1,102 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78B63606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 08:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0047606A688
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 08:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZykKjM97
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ixnA3bTG
 Received: by kanga.kvack.org (Postfix)
-	id 9E7716B05F1; Wed,  2 Dec 2026 03:29:07 -0500 (EST)
+	id DBE8A6B05EA; Wed,  2 Dec 2026 03:32:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9BEEF6B05F2; Wed,  2 Dec 2026 03:29:07 -0500 (EST)
+	id D96046B0605; Wed,  2 Dec 2026 03:32:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8ADB56B05F7; Wed,  2 Dec 2026 03:29:07 -0500 (EST)
+	id C85A76B0606; Wed,  2 Dec 2026 03:32:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 637066B05F1
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:29:07 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5668EA021E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:29:05 +0000 (UTC)
-X-FDA: 85498367850.25.A0DF06C
-Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 2106B4000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:29:02 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ZykKjM97;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.229 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A980B6B05EA
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:32:11 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3C2478020B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:32:11 +0000 (UTC)
+X-FDA: 85498375662.08.DA78BF3
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 27253140006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:32:05 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=ixnA3bTG;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf09.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796200143;
-	b=CIuhGi9knQIDEn6wSKexYcldv/yI7Cvhd5EJcW7roIpQpxkgNgk8yBGvzjLZUxKOS/AIIq
-	SSvfkvq2HZeoWzta978rqeG4AsXwAM2/4TcQoPJXkER3lgWH/19qM1QtPDnQ7svuPoiHwc
-	Q+UjzSWaEMk082SBd27KuTa4cIkwMG8=
+	t=1796200327;
+	b=nOnN8MKPlyN+LeRXe2/QOCSJxdL04uIu4QfqsLja7LemwLaM4QI3K5rsKAL/3lJiBANMd2
+	N0g/DMN6O/0pNWgLTNgmPG8mR+xFzMSyCTz6ln1OfdU5V8tIIlXAoTKF/KUyjracgZMsWV
+	+imIrhuJi1vx6CR8jj4z5chU1bDETQU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796200143;
+	s=arc-20220608; t=1796200327;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aeWPCpgVcoD7IwA5IlOr01CPsXlE+S4sZU9O01qj7nU=;
-	b=6fYhVEsxbV8NMPBSKOl8+2M1epafOoui+DAO7RKf495EJ0ux/x7Hum45qZB5TViyWzbY/j
-	WKg6HrbF6ofF1ES5jyO5A8iavTCi6eliYkxzJC6dvUmPTRy4m9BaDj8HAeALfogOHXamhw
-	vu0g1L4WzYAb1ItbFhhfIHpu+YAQMXU=
+	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
+	b=PCqxBsTBKcAzI3Dfh4rs8KsPZTPRtYqmnerI6W46tqpsAA60PleU5ca+1ApTetckQKrABz
+	Nrt0Oyfsmfo9DTT26kf/Sg1IVTWP8pl9OHQ0Eddy/rekYmi/wl7/DwHkuvlSDRUAg4Ib33
+	RXUxVEUDba+VqYsJirAT+4wyzFB1AO4=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ZykKjM97;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.229 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=IXhgsyRqGkKxPGlayX9uO+pRhMR37tACZKV0m18jrVg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796200141; v=1; x=1796804941;
- b=ZykKjM97fSvcuSX/UOmud9eneeDmu7WiyHBgG3OLyAn2ro2xW4Zxwr0POQzdL1sCNObjaWwu
- pVk115S0NiDauhTxCuMzoPutBwvRelm4OqnLrW3zXbEpi3zxcjpndTe1EONqeOJ9jVYaBTFx+jN
- wf1tTXJ5TGDw7tk503yfK6II=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id c4b94bf440fbd9b5;
-	Wed, 02 Dec 2026 08:29:01 +0000
-X-Mizu-Trace-ID: c4b94bf440fbd9b5
-X-Migadu-Flow: FLOW_OUT
-From: Baoquan He <baoquan.he@linux.dev>
-To: linux-mm@kvack.org
-Cc: david@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	akpm@linux-foundation.org,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	hannes@cmpxchg.org,
-	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [RFC PATCH 2/2] mm: multi-gen LRU: scale Bloom filter size to insertion count
-Date: Wed,  2 Dec 2026 16:28:41 +0800
-Message-ID: <20261202082841.294888-3-baoquan.he@linux.dev>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261202082841.294888-1-baoquan.he@linux.dev>
-References: <20261202082841.294888-1-baoquan.he@linux.dev>
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=ixnA3bTG;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf09.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796200322; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
+	b=ixnA3bTGOBoKyrcKsKLpzcfl0oAVJiYCPq60JWIgvP2Xs/C1tCmVaC8GqL89PJpHpXQSFVniPS9OX6oKq3Z/PUpF2eeGyu7+RqonckDx/SmKzCe/E9ihar+7r7H44aQKwY4/VfIn7quQpb0LI1ZssNhdoI2T/aesFPZ3XEQriwg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R921e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8XEoq_1796200313;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8XEoq_1796200313 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:31:57 +0800
+Message-ID: <bd785a68-6240-4649-8ac9-86f7a4c601b0@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:31:52 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-type: text/plain
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: s8cumuebgynbgwdky1x9ch4yqzw88kj5
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very large
+ shmem sizes
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2106B4000E
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 27253140006
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796200142-41495
-X-HE-Meta: U2FsdGVkX18PrjkDDdUA/C+GUXMgHmR9oYfQ/IQSBOVp3FeyElHG6/+v2TrEv482KXZPczeK2UDT+mfGpzQuFC7XzOXl3yftlAbBosc3UPZArSumygtvmDtISWBtziSdHYE2qLaSLicqO8opIXEaSQaL7HgiXF30nhLH2OTgesJ0FUncey+UVcn5qCap+tFbzBJ/JTEAycYYINp7iRCi77oxa30mE8R1g2GFbYVuaIKFh6C4U38Gwuj5ytJ3OLZ6o1SCtJLotK04TytIQTBDfPL6I4AJfyRwzvoomnva7I6PQORyl2Z9gelghLir9R5b7JGoZCLZoLHJTCxVud1/TYX62Yv7mv4K7VJm4Fqb6g0OnrhfDRU04K97d4F/NyQv0HaRLC1a4JcV4/7+LgiM1PbZ3rpdYTnfsop0E79+4D5kdOOktdkx8BW+9/tpQ9yuEw2YspEeYazXfQvDX5YoRiOTLjy5WmKkTDlWAe/cl4uL+je4LngIDZ1+S6qhr5vQcH4A920wfce0x7IOVHT8EhXhrDubtQIJbbC5dEehiYE+iRqKYO4LCmI70RKJ9dxgeh2EE/gYCZaanT+GneJVNyVA1ARSjcal8+8lkFD8weXR8yba+BH1aWdAYube9f/H7ly2LaKDv9C3FOhFHie1ym9PInHn9Aj4+1PxG3QpAekBvQOA0lDgzKGBLeytqzR6anDeTjP9HHrrVRsznfygBgA78qIbbX/E4URP+gg8f9Isyb1kIrIgTl5BwgzVW81NRu44oNZC8WPfpCO5PmyKRoPe4BAkkaeB6mfXhWtxLYqNT28nLUT2dpmDkjKMnsLVM5zbaJ/EMEUseL/E3/dONShI5zcekLxWzMCdtid6NC0oi53FfNmYgZ6Y2cV6g5HT0/rz10jmA7D0b8Dcx3raZUv4xDAlisafcrkinRvarl7wEddxoVrXNp1ZinQNPuvROgnf3P2mgHIZR/gUk6B
- XgRX0jYm
- R69XIh4CwFA8f+Kxi8CgNcqVlpOOZrCD+pEINj0aPnJIcpWtzybLXgnjhxvAMtY2b7QY6oxsOEch8+eqPQCjhbbLQj4Db7og3jGN/H8xjj4Ccfp0bozKB8lklc7kNNxXyIMXKQDLJX6VGCJ6Q2yXkuga3D7HWQijUH47mX6oT8fGA83w0Hfm80GIQ+UwYmVtj6yaYn+O206lczvDDh5PrD9TAjir0d6d745+YHqhSDhX9CGCcefnz/ScZkgM2OOdGuQ1jxYDVLExwUh/tunveVrh+plBUSx9+L1QTaslSpdVu2O3wK60ea2JgcMU4WzeXLwfm1Q+XLGpACuFH1w5CAyf5cPWT2S3lBTNzpGoPc+J5FU6FILBHWELu4v1AE/i/lhAmayG4AduPX65DrXw4LK5vj5WDG/XjS7srQZCVDkp49ReD8Ic4x4CdsgOHBdtdeEIr
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: oxpcgu4nx4xby41mt4e8fb3x5p94ycat
+X-HE-Tag: 1796200325-850164
+X-HE-Meta: U2FsdGVkX1+/a2aCUt33IXjVvSOda6xVW3d6BbzAPoQUkU32CDFLlEYGuaIsGZvJ7r2+ZToxXZeDWpcc9Y93Kc0hbCAFdQccx8Fh54RYM9KLFwzpoo6Oq6LgK4Ok16vlnO8TebwjUONkAs86UaYqCtelmFFL4ZiiRUzlpzfvw/6FGDVQjPjYixvNVB1vna9QsZk7HiK6NOJ625fb5thoPplvO8Ny+F7+wWkojdGi8dBY+uOwV359464ZNU0Ry29g9tu0UvBEq4uGkm4krFRYQHCdrG5lVcGxK5gTxrokuTSq0dZn9T3YIr9AB4AYo7AXHSNMIPxUg9McHUmNrSA8I3Xzms3eFV3tG+ZHbJ1Kn2T4yeIr+bmRoBgAwWPn2TVcfsaHmQAzyx9CI3hK2PDRYtVfBHO8KqNQosWcVsMmDxmcj2npNbWxc1rqWw7ke2D0amviKm06RxmwTL5QX7x1ybw/DusLBjisbuVoIzvIDeIaEB2NEjy8xaDpYmeTekSzL+HPA5zIFuntXmydRf+hnczK2TVcjZ8kUAzBNlXU8KsZkeA+LyPwN7CcUhMXDwnOHdRtpYzTtjCiJhOVGdC6qGHmV8AP4AHzXzTiAVFTdrGS/lkecVjxOcU+asd3a3mZRAMqOKh2+4jb9ialwp+eAlT+r4o/F3gjeQetcxHa09kzPmccyAUc78S8KRj1Mme7vOGun0aa+B7ebe0/gvWK6okk+VDh5X4cwip1+XMOODkYYswNPEUJQQStVtDhgvPg/HdbS+enXCQngUOmjIbhUZ8SDx7feEmuK2LL/88y2Qm4EBaEigjMWC1LSnBjkq/bvmhNC8mMQWJNwEv1iXqm8lN0Oe+E2S5/ZEUPPD2vEUkoeUC1HbZW/nqQkz7Bo8Xuw8zyT4nWkL9qUw811DoqUHkLBurjO5/ojGTbnBE5eg6R2cY6uh+RGwJK6poLaEUNL0UqTKzAJeqAvpxsm92
+ SVwLUbal
+ W3DB0ZdCjzkRPy43cECz0xtjJu53D8Oxe77YQ+iXbrAQkoR4bb+oJllOVNR1HnGB6y4hSrt34sPJYrYMyF9KwoFsr0tWPwmg3DEEgDJVmRGFBYdV/+F6SgKK+Gf4uxhZzygkbUgPmmDrOBVBjnTleiY7eTqmtRbdXWP4XvpwbR7J/AuY7zORXTICmCl5J0Sfhyx5RVXjFAo2YLg6BXNiI3Hn1z1+NqwrxKr5n/viDbQDPZ/uBb4NkOuPz3osaIuTyEoS3cx/3MEYHJAfmWZTkvDscJwL/I9Cr3/Ru3f0VZwecOBbY6RrfaETrAajaGKwtGGGQ2KETp10nZyqfh1HH/R0BzbVwShw4MhFNBInrCDKiTV2UIaEkEDOmCjaOv709CbCzJNeKk9fZVxeflq/dMWE8Qk81PYc0w3LoIj48Y22861qkcK4mtIy7TS8W3JyweiiBlwTBvxkGLASFmwrGdeLtw8teVBu1MfX67pQR2r/h0TnIe9LrwvWPHz7gR0XCcUEz3zs0xFWrCt+QkDY7A+xR1PytzaZficxju2+UwYKBOME=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,340 +135,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Baoquan He <hebaoquan@kylinos.cn>
 
-The filter used a fixed m=2^15 bits, so its false positive rate,
-(1 - e^(-2n/m))^2, followed n rather than the ~20% target: far below it
-for a small working set, far above it for a large one.
 
-Pick m from five rungs, each a power-of-two size.  reset_bloom_filter()
-sizes the next generation from the insertion count of the other filter:
+On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
+> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
+> 
+> With the default shmmax and shmall, userspace can trigger this through
+> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
+> 
+> Consequently, the resulting negative count makes __vm_enough_memory()
+> succeed and lowers vm_committed_as such that it will go negative. This
+> effectively disables the commit limit with vm.overcommit_memory = 2 for
+> as long as the shmem file exists.
+> 
+> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
+> which cannot overflow. We now reject such problematic sizes with ENOMEM,
+> like any other size above the limit.
+> 
+> On 32-bit, VM_ACCT() can still return numbers that don't fit into
+> the long that __vm_enough_memory() consumes. However, only ftruncate()
+> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
+> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
+> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
+> 
+> This has low urgency, as it only affects systems with
+> vm.overcommit_memory = 2.
+> 
+> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-   n <   1200 -> shift=12  (m=2^12,   512 B)
-   n <   4800 -> shift=14  (m=2^14,    2 KB)
-   n <   9700 -> shift=15  (m=2^15,    4 KB)  [default]
-   n <  19000 -> shift=16  (m=2^16,    8 KB)
-   n >= 19000 -> shift=17  (m=2^17,   16 KB)
-
-Each threshold is where the rate reaches 20% rounded down, so it stays at
-or below 20% until the filter moves up a rung.  The top rung caps a filter
-at 16 KB, so past ~39000 insertions the rate rises again.
-
-A filter can now be reallocated while page table walkers run, so publish
-the bitmap, its shift and its insertion count as one RCU object and free
-it after a grace period.  Reusing the buffer when the size is unchanged is
-safe: a walker racing with the clear only skips a PMD it may have kept, or
-walks one extra PMD.
-
-The bitmap is a separate allocation so that it stays exactly 2^shift bits.
-Inline it and the header moves every rung up one kmalloc bucket and raises
-the allocation order by one.  These allocations must not reclaim, so a
-higher order fails more easily under fragmentation.  On failure the
-previous filter is kept; with none, the walker scans every PMD, as before
-the filters existed.
-
-Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
-Signed-off-by: Baoquan He <baoquan.he@linux.dev>
----
- include/linux/mmzone.h |  24 +++++-
- mm/vmscan.c            | 184 +++++++++++++++++++++++++++++------------
- 2 files changed, 154 insertions(+), 54 deletions(-)
-
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index a1437728180d..be9dd773413d 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -595,6 +595,22 @@ enum bloom_filter_level {
- 	BLOOM_FILTER_LEVELS,
- };
- 
-+/*
-+ * A Bloom filter, its size and its insertion count are published as one
-+ * RCU-protected object so that a concurrent reader never pairs a new bitmap
-+ * with a stale shift, which would let it index past the end of the bitmap.
-+ */
-+struct lru_gen_bloom {
-+	/* deferred free, see reset_bloom_filter() */
-+	struct rcu_head rcu;
-+	/* log2 size of the bitmap */
-+	unsigned int shift;
-+	/* number of insertions, used to size the next filter */
-+	atomic_t nr;
-+	/* the bitmap, indexed by get_item_key() */
-+	unsigned long *bits;
-+};
-+
- struct lru_gen_mm_state {
- 	/* synced with max_seq after each iteration */
- 	unsigned long seq;
-@@ -602,8 +618,12 @@ struct lru_gen_mm_state {
- 	struct list_head *head;
- 	/* where the last iteration ended before */
- 	struct list_head *tail;
--	/* Bloom filters flip after each iteration, indexed by level */
--	unsigned long *filters[BLOOM_FILTER_LEVELS][NR_BLOOM_FILTERS];
-+	/*
-+	 * Bloom filters flip after each iteration, indexed by level. NULL means
-+	 * the filter is not allocated, e.g. the spare one was freed after the
-+	 * last aging.
-+	 */
-+	struct lru_gen_bloom __rcu *filters[BLOOM_FILTER_LEVELS][NR_BLOOM_FILTERS];
- 	/* the mm stats for debugging */
- 	unsigned long stats[NR_HIST_GENS][NR_MM_STATS];
- };
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index e46f14b666d1..16c1d5329a59 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -2845,10 +2845,11 @@ static bool __maybe_unused seq_is_valid(struct lruvec *lruvec)
-  ******************************************************************************/
- 
- /*
-- * Bloom filters with m=1<<15, k=2 and the false positive rates of ~1/5 when
-- * n=10,000 and ~1/2 when n=20,000, where, conventionally, m is the number of
-- * bits in a bitmap, k is the number of hash functions and n is the number of
-- * inserted items.
-+ * Bloom filters with k=2, where, conventionally, m is the number of bits in a
-+ * bitmap, k is the number of hash functions and n is the number of inserted
-+ * items. m is picked from the power-of-two tiers below according to the number
-+ * of entries the filter has accumulated, aiming at a false positive rate of
-+ * ~1/5.
-  *
-  * Page table walkers use one of the two filters to reduce their search space.
-  * To get rid of non-leaf entries that no longer have enough leaf entries, the
-@@ -2862,19 +2863,10 @@ static bool __maybe_unused seq_is_valid(struct lruvec *lruvec)
-  * 1 GiB subtree (a PUD): BLOOM_FILTER_PUD next to BLOOM_FILTER_PMD. A false
-  * positive at the PMD level only costs a PTE walk when the PUD level also
-  * passes. A false positive at the PUD level is rare, because it holds far
-- * fewer keys, but it costs 512 PMD walks. So both levels keep the same m and
-- * k, even though the PUD level holds much fewer keys.
-- *
-- * For future optimizations:
-- * 1. It's not necessary to keep both filters of a level all the time.
-- *    The spare one can be freed after the RCU grace period and reallocated
-- *    if needed again. Now: two levels of double buffering take 16 KiB
-- *    per lruvec.
-- * 2. And when reallocating, it's worth scaling its size according to the number
-- *    of inserted entries in the other filter, to reduce the memory overhead on
-- *    small systems and false positives on large systems.
-+ * fewer keys, but it costs 512 PMD walks. Both levels pick m independently
-+ * from their own insertion count and keep k the same, so the PUD level ends
-+ * up with a smaller filter than the PMD level.
-  */
--#define BLOOM_FILTER_SHIFT	15
- 
- static inline int filter_gen_from_seq(unsigned long seq)
- {
-@@ -2882,17 +2874,15 @@ static inline int filter_gen_from_seq(unsigned long seq)
- }
- 
- /*
-- * Produce two independent hash keys within [0, BIT(BLOOM_FILTER_SHIFT))
-- * using Jenkins hash (lookup3).  Two independent 32-bit hashes with
-- * different seeds replace the single Knuth multiplicative hash produced
-- * by hash_ptr(), yielding better distribution for PMD addresses.
-+ * Produce two independent hash keys within [0, BIT(shift)) using
-+ * Jenkins hash (lookup3).
-  */
--static void get_item_key(void *item, int *key)
-+static void get_item_key(void *item, unsigned int shift, int *key)
- {
- 	unsigned long ptr = (unsigned long)item;
- 	u32 lo = (u32)ptr;
- 	u32 hi = (u32)(ptr >> 32);
--	u32 mask = BIT(BLOOM_FILTER_SHIFT) - 1;
-+	u32 mask = BIT(shift) - 1;
- 
- 	key[0] = jhash_2words(lo, hi, 0) & mask;
- 	key[1] = jhash_2words(lo, hi, 0x9e3779b9UL) & mask;
-@@ -2901,53 +2891,146 @@ static void get_item_key(void *item, int *key)
- static bool test_bloom_filter(struct lru_gen_mm_state *mm_state, int level,
- 			      unsigned long seq, void *item)
- {
-+	struct lru_gen_bloom *filter;
- 	int key[2];
--	unsigned long *filter;
--	int gen = filter_gen_from_seq(seq);
-+	bool ret = true;
- 
--	filter = READ_ONCE(mm_state->filters[level][gen]);
--	if (!filter)
--		return true;
--
--	get_item_key(item, key);
-+	/*
-+	 * A page table walker can still be walking the just finished generation
-+	 * after mm_state->seq has moved on, so the filter it reads can be
-+	 * released at any time; keep the read side RCU protected.
-+	 */
-+	rcu_read_lock();
-+	filter = rcu_dereference(mm_state->filters[level][filter_gen_from_seq(seq)]);
-+	if (filter) {
-+		get_item_key(item, filter->shift, key);
-+		ret = test_bit(key[0], filter->bits) && test_bit(key[1], filter->bits);
-+	}
-+	rcu_read_unlock();
- 
--	return test_bit(key[0], filter) && test_bit(key[1], filter);
-+	return ret;
- }
- 
- static void update_bloom_filter(struct lru_gen_mm_state *mm_state, int level,
- 				unsigned long seq, void *item)
- {
-+	struct lru_gen_bloom *filter;
- 	int key[2];
--	unsigned long *filter;
--	int gen = filter_gen_from_seq(seq);
- 
--	filter = READ_ONCE(mm_state->filters[level][gen]);
-+	rcu_read_lock();
-+	filter = rcu_dereference(mm_state->filters[level][filter_gen_from_seq(seq)]);
-+	if (filter) {
-+		get_item_key(item, filter->shift, key);
-+		set_bit(key[0], filter->bits);
-+		set_bit(key[1], filter->bits);
-+		atomic_inc(&filter->nr);
-+	}
-+	rcu_read_unlock();
-+}
-+
-+/*
-+ * Power-of-two Bloom filter sizes.  With k=2 the false positive rate is
-+ * (1 - e^(-2n/m))^2, which reaches ~20% at n = 0.2964*m, i.e. m ~= 3.37*n.
-+ * The n limits below are those points rounded down, so the rate stays at
-+ * or below ~20% until the filter moves up a rung.
-+ */
-+#define BLOOM_FILTER_SHIFT_MIN	12	/*  512 B, n <   1200 */
-+#define BLOOM_FILTER_SHIFT_LOW	14	/*    2 KB, n <   4800 */
-+#define BLOOM_FILTER_SHIFT_DEF	15	/*    4 KB, n <   9700 */
-+#define BLOOM_FILTER_SHIFT_HIGH	16	/*    8 KB, n <  19000 */
-+#define BLOOM_FILTER_SHIFT_MAX	17	/*   16 KB, n >= 19000 */
-+
-+/* these allocations can happen in the reclaim path, so never reclaim here */
-+#define BLOOM_FILTER_GFP	(__GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN)
-+
-+static void destroy_bloom_filter(struct lru_gen_bloom *filter)
-+{
- 	if (!filter)
- 		return;
- 
--	get_item_key(item, key);
-+	bitmap_free(filter->bits);
-+	kfree(filter);
-+}
-+
-+static void free_bloom_filter(struct rcu_head *rcu)
-+{
-+	destroy_bloom_filter(container_of(rcu, struct lru_gen_bloom, rcu));
-+}
-+
-+static void put_bloom_filter(struct lru_gen_bloom *filter)
-+{
-+	if (filter)
-+		call_rcu(&filter->rcu, free_bloom_filter);
-+}
-+
-+static struct lru_gen_bloom *alloc_bloom_filter(unsigned int shift)
-+{
-+	struct lru_gen_bloom *filter;
-+
-+	filter = kzalloc_obj(*filter, BLOOM_FILTER_GFP);
-+	if (!filter)
-+		return NULL;
-+
-+	filter->bits = bitmap_zalloc(BIT(shift), BLOOM_FILTER_GFP);
-+	if (!filter->bits) {
-+		kfree(filter);
-+		return NULL;
-+	}
-+
-+	filter->shift = shift;
-+
-+	return filter;
-+}
-+
-+static unsigned int bloom_filter_shift(unsigned int nr)
-+{
-+	if (nr < 1200)
-+		return BLOOM_FILTER_SHIFT_MIN;
-+	if (nr < 4800)
-+		return BLOOM_FILTER_SHIFT_LOW;
-+	if (nr < 9700)
-+		return BLOOM_FILTER_SHIFT_DEF;
-+	if (nr < 19000)
-+		return BLOOM_FILTER_SHIFT_HIGH;
- 
--	if (!test_bit(key[0], filter))
--		set_bit(key[0], filter);
--	if (!test_bit(key[1], filter))
--		set_bit(key[1], filter);
-+	return BLOOM_FILTER_SHIFT_MAX;
- }
- 
- static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, int level,
- 			       unsigned long seq)
- {
--	unsigned long *filter;
-+	struct lru_gen_bloom *old, *filter;
- 	int gen = filter_gen_from_seq(seq);
-+	int other = (gen + 1) % NR_BLOOM_FILTERS;
-+	unsigned int shift;
- 
--	filter = mm_state->filters[level][gen];
--	if (filter) {
--		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
--		return;
-+	old = rcu_dereference_protected(mm_state->filters[level][other], 1);
-+	shift = old ? bloom_filter_shift(atomic_read(&old->nr)) :
-+		      BLOOM_FILTER_SHIFT_DEF;
-+
-+	/* detach the spare one so that nobody sees it half built */
-+	old = rcu_dereference_protected(xchg(&mm_state->filters[level][gen], NULL), 1);
-+
-+	if (old && old->shift == shift) {
-+		filter = old;
-+		old = NULL;
-+	} else {
-+		filter = alloc_bloom_filter(shift);
-+
-+		/* out of memory: keep what we have rather than dropping it */
-+		if (!filter) {
-+			if (!old)
-+				return;
-+
-+			filter = old;
-+			old = NULL;
-+		}
- 	}
- 
--	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
--			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
--	WRITE_ONCE(mm_state->filters[level][gen], filter);
-+	bitmap_clear(filter->bits, 0, BIT(filter->shift));
-+	atomic_set(&filter->nr, 0);
-+	rcu_assign_pointer(mm_state->filters[level][gen], filter);
-+	put_bloom_filter(old);
- }
- 
- /******************************************************************************
-@@ -6351,12 +6434,9 @@ void lru_gen_exit_memcg(struct mem_cgroup *memcg)
- 		if (!mm_state)
- 			continue;
- 
--		for (level = 0; level < BLOOM_FILTER_LEVELS; level++) {
--			for (i = 0; i < NR_BLOOM_FILTERS; i++) {
--				bitmap_free(mm_state->filters[level][i]);
--				mm_state->filters[level][i] = NULL;
--			}
--		}
-+		for (level = 0; level < BLOOM_FILTER_LEVELS; level++)
-+			for (i = 0; i < NR_BLOOM_FILTERS; i++)
-+				destroy_bloom_filter(xchg(&mm_state->filters[level][i], NULL));
- 	}
- }
- 
--- 
-2.52.0
-
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
