@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BD6B606A332
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:06:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F52A606A337
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x
 Received: by kanga.kvack.org (Postfix)
-	id A42C96B05DD; Wed,  2 Dec 2026 11:06:47 -0500 (EST)
+	id 591DD6B05B7; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A1A276B0622; Wed,  2 Dec 2026 11:06:47 -0500 (EST)
+	id 541B66B0630; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 909296B0661; Wed,  2 Dec 2026 11:06:47 -0500 (EST)
+	id 409AC6B05D0; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 734FE6B05DD
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:06:47 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id DA90E80367
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:06:46 +0000 (UTC)
-X-FDA: 85499521212.03.B954555
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 1FBD7A001C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:06:44 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hWp/7PUF";
-	spf=pass (imf15.hostedemail.com: domain of chleroy@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=chleroy@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 20F6B6B0668
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 27B001C3A66
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:10:54 +0000 (UTC)
+X-FDA: 85499531628.09.591081E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 625FE20011
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:10:52 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AakGL98x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796227605;
-	b=QqI+4sCodEK9SCwMdNdxklN6p4ityWOg1p/iZY9jO7D+u42oLryc5fLm/cFEOE/MvVJEg3
-	bm9aPkM5eknx7+3dgI5s+SJrjYiT8nPHqnoWHNrShbGMN0SYGipqM7W+VKUTwWfic8byEN
-	Fv3TUyKRyRLbH4LTwgb8SOVoeBLJmgk=
+	t=1796227852;
+	b=kwZ9B7La99ENzYLUk7bzhO/39OYZYz/5VcK+vdizJa0Yp4B9MSwVltsNggYMDZj+pSlEgG
+	TcyRwEZj72IcUIh4eBuSql8pRSwjiIsSVeX7CDkKldzMekM5G7kWrqKpHSYi0Qdka17nb1
+	fwmbzzfrAl3J2bTRPOOGpER15rkDhLc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796227605;
+	s=arc-20220608; t=1796227852;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
-	b=4H1BjYwqHLqusNClwgkQD85yGvfqc5xJDXoW7Jl5L46IYHjCw2v5c7N4/+7I5xYXRa7PE3
-	2t1RQpff2iGdMltnriDqMRtDmplpBeyJs1MFSjEysLu0yynuhcHfdOjxQtHtxLS9o3IWz7
-	44gJtC/1ZAEvwXfVJykrn6BznNZiHOA=
+	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
+	b=Zh8uTYmBoJ2Vk/HMu/M8ZOoOT3ehA1HK+X7ehGKjfWBXfAOVS7HmnsZQP3hm+WNmVhE/6v
+	BUpfwHIz6v3uJEVdgR2zwSyNhrswhOr8N99jOIsiAiS/5B46SH3n/i8puIQRMfca/2ViAC
+	Tq01PzdY8h3FpWAHlE7If1RZ3Ln0A5Q=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hWp/7PUF";
-	spf=pass (imf15.hostedemail.com: domain of chleroy@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=chleroy@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AakGL98x;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FE3B61285;
-	Wed,  2 Dec 2026 16:06:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6484F1F00896;
-	Wed,  2 Dec 2026 16:06:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B758A4137F;
+	Wed,  2 Dec 2026 16:10:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049141F00893;
+	Wed,  2 Dec 2026 16:10:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227604;
-	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
+	s=k20260515; t=1796227850;
+	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hWp/7PUFtg6BHZ65SUbT4bOKeDRyd/1EcMeHjUJg6VPgjn4Sg/dRY1CuOlgbnWzpm
-	 NaXUUtBvtUHoHwDKR3wdPeRNvA7csSf+FQGStIaPpzIv+PYPOIOzOjM9E8AF4dVykS
-	 E6ejfL2h5yDVTLdeYIE0L2DndozTpD6pxA7FKjj6F3kE44G2FhUriUUKwrFaeFCEyg
-	 rMoDIV/0ZqOrjDeGdrJE8PCWzvd9QmpHSF/Owp0X0IXx1AHt7yU2c+QtSdrqdGwNsT
-	 ZByJh8k2bXq+2dDxM8mJNqHgJ6igcfhDA3diHYA+z3XaZEYr8T4v9PWJ2vP3oRKF/N
-	 hfYkYin5eVRlA==
-Message-ID: <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
-Date: Wed, 2 Dec 2026 17:06:30 +0100
+	b=AakGL98xGF+w8QmFS+Vzqx3f1MWVJL7/57i5OwfJf3AOEUtKo3uB4YRNHaDJzcr2J
+	 aOGIpEvGWh86ARzXOuyPgqqKS11Mf6KMZekxzTxaGn/fOdq0Q+Ih/rTrnG47Am4wBX
+	 0eneGi739ZCMEW8U8Cb+z5Bvlr0Mq11UO42YO1OGOw4WlEQf2J1wzHohwuIoPQIWBM
+	 ZXFsKCcsCcnKszguiL+TXSHsVsUwKKGI8X6NVlCy86hkx+fbfOIbuDhsQxk9bosUEY
+	 bZpqMH+qaNAW/N8BrJloLyNf/9ORZlsi0usjazJFLukdFUIENgofy0Y7vfha68ryWg
+	 imS2TwC4/Yaiw==
+Message-ID: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
+Date: Wed, 2 Dec 2026 17:10:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-To: Dave Hansen <dave.hansen@intel.com>,
- James Houghton <jthoughton@google.com>,
+Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
+ accesses without an mm
+To: James Houghton <jthoughton@google.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
 Cc: Sean Christopherson <seanjc@google.com>,
@@ -98,25 +97,24 @@ Cc: Sean Christopherson <seanjc@google.com>,
  linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
 References: <20261202023920.595207-1-jthoughton@google.com>
- <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
- <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+ <20261202023920.595207-13-jthoughton@google.com>
 Content-Language: fr-FR
 From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+In-Reply-To: <20261202023920.595207-13-jthoughton@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 1FBD7A001C
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 625FE20011
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: xiiftj91ndmoytsofj9t1ytrgcysm833
-X-HE-Tag: 1796227604-600474
-X-HE-Meta: U2FsdGVkX18bzQjf8mAsIZF0WLVDIhrlo7f4YIiw8Mrfd2OyCcsCKvCf4KTBfZCsQN8n3B2J/MezsyAQCgbqDYB25KgX/DQqo0KXyPFBimGs9bhfiqKM6giTaxPqVRmVJ7XaFN+CXEzkWs/mFV2lGz+RYN/3PYx+ryqxeddaQEx0OsL9uG0VLkEJL3MdYsKwBiw9gp4lKQYKix4VKnspgdGv3xcjSm0AuRW3Z2Oe7EL9VezCzH/sLdJWVvU8HUvt0jw6PSdLkQS7cu3df/U/N1ePeQLR2E3Tp/pzB4yamknC8Goxdspn806dglzIuUyPUbjlcEm0/mzQqkSr+h5UohLsaWbidyFpqKJXGBYqpexaYipYkaiQWoa9ZDxftvqdPrQys/CuaIKMaHrXnBp0P/EJ0GaUB6iGVctq7dbvSuPA8mZNYCyO4ns35Vdw0ycAeaGi3tp0mRMztih62dnnECSqLbBNj4u8ZzVGofqf3wRi1qfx24p9Hxo8fN5L0DngDqM0Z1LzhOOcgYeK8PcjsOupDZVMs4Ljv3vIKLPFPSTOVsksXJWeBTUcwiyiNYHDNPgUzBRRpVj6EVyxAtUCyMr4RQUHn80JLlJWqgpOpmDUXyGlVDVIy5v1g+XB+hau9npYidoM8uzhiXf0FAQ9Ef/MFN/84xx+26quUgphuDQRw3o0In+OAF58NVB4ibvz18ESysOkmYZHh8+8DkEpJ1FveaI9WF7yDbDf5aZNHZ9U2fYuMz8ECBgQr9v6cwLJPNq/QShneUo/ebb7moOhLDYZBQ4uU+bqqN8fXGEdHhvQw56j7O4mnc7ReNopGbcFQlyu6IqrlnNcODHaqcC68k8/iynI1HJ1k7gmnowdRMrcBPot30S8MgYq2fY4iNgW+nuJ4UCNhxRy8ZNf8SoyjqaqKj7k7sep4p3VkviRkou6C8ulxv9qWHM3pnPnF0Axgkul51/3EkdIwTqAJ2J
- iZK2gajG
- hOytj+NnuDSrG/6c4QmmV583pUYZ2cT/fjnpieYGxPc3KpeLxsLtyv4oNsKwz6autEDQf44FKCRkMB+Ayt3nYmSqVeRTa/VXgFUXSLn0x1DAbcjRm0T8+k8t+Kpx1l+WhNIiqLGo7HavFnZeE6RUDoMOo/4Ik4lKrdOw90RkL7yvo/cDQ8i63M6Ssr9rfLjDjEPw3q5tzvkuRlcfLcCGxl/qLwdxnIBBuNxsy8tTU5gbAdo5c+ApW9Q2ZcPjogxpSXo8DBQiL30bDOwOtOb25Sh1/iXgFPGsc1OtOBd4IVZFU6A9u6ItGztsXSbm0vLPQnlUOw0+BQCNXA0zMY7mTpglXOKH3EuM3CAbpYW1WFRp/dcqwSD37xTGqEoCWDvew56I4ZmKcMDa+qbiYNj0Yrn6bZnj0WeMrQXdQ82SEdZ8j35xBp/BEVBQE1T9EC7qCwDT6LRnxZaNprnnC/dRm2rchOLzdtbWesxTxTYyqO/7l1vIDF8Mf1RQDXjpM+IVVxmUV
+X-Stat-Signature: zx95erzpjuszmbmazj8p173dbrcbuhew
+X-HE-Tag: 1796227852-362323
+X-HE-Meta: U2FsdGVkX1+VyviF4ujKZLGQwWsKZCdI8s/36pNQ3fgvWHj+AsOlSOufFH8EuQu4Sv2ptqpevN+klml4ZVSAXXPTa5akRGRijVemXeEaQTQl5SJBWqoONamdzLrQ0g9jytI1EytvC14k4KmLE/Q62urNnrfuTDq24ZexY8H752LNjMYS2JHRVgdy07s/30OcOfL3HuUjvjVFuScUc5rUU3xhyod5tRZeRDLkbe4xuujrqeNsHqRwqR5dpXUuyIwtI7KejL+08S17KFG2vigTgJt94DKNJRfLwMkooyLUxhdBXjrjzJkgxIWXJv136jSC3G+hKLfgYzo/COtLBsJZEPRwJifKMox1MZdADtZ6DtvB7C7cj8n0/6wGMXKWjnDNVdVDYrlSqYArquW1I/1c0pKgt8IfbII0FIcRa13VVbW3qWQPShVLpIOvHxsAw/E8Ul8DJUc23wVYkjMJ69cB3JUNOen8x5oq4JygmXtz06KY6G/A2ISkJC49jMhTCY7w5ZL8dMoYapR1L96rNGnaAxBjfwefW+xstEpDMQdA4zoT0O4uaKYmmmrn56IN8BOioM3Wm+aHzsjtIXl6PDY8WIbKgbgy+pk93dYsDv4mp4o1M1p4LhGJOPeNcHn3UlA4qXQAFC2C4/z1rR86htccnxJ9838GJhcoihC7Q5EvkgWOBriXu/M/I7kKrba3vrwRcSYH5GQ9GHqOM8BVZG16XPbk8mdDWBPhCy8q/JmTCf6AVF2WH/eQwwGpLsMdedwum5DXUweYuBZV745tyLYSok++e4ABF2oMTKy2LVnFzWQu56Q9Lpxj1DV+U1tyL5Sl0QNszvjfzZ2Wq/ZVsaD9HyeJPeaz3uom2wEkBT+c1lDOZuCn/djhQafEZ86DpQ3ImST3qPks1GMddEk34gIVn7yxqxKrTC6I0cpG7BnEBlZpndOo4ZzY1ys3GMzlPeKjT5tk6PP02srBz98Blg5
+ S5EMKaDD
+ 6DAFnFV29kVrzYfoj9+p04Jw69StZyXU49p1W/ttayZnvQDNETHAcIKd//dSRBSR4vs9jmkS68li6keE5icd3FBnS2vvAaIJibyvp/7j1UXClAkWfNpHCrCQHr4dJ6amM3pDPWPEjnxw/kIwCd94YQN55+EfkxK/wsRjPLNDsyPtOAhUyiEF0cqzPeB4+2g+uySSc02qkcTqw1rzVOjFuqMThKRMZ1OKtxYVuxg0dm7MiY4Td+07VvH+HHSaDSWzKXCYagANbrT/WzgZmrhXC0JYyKl8+L5Y5lXxuo0RSn5ZEg9Gd2kPLn/hYMoSwVbSM8QM9leisjjjtLwaGo4s+hEh0ZERDbk7un524S7U28u8F0B1raNMjx/uGCvKQd/H885agkJSj7/42ef4ZOBhZLPey+GPNMAVAPqUreEK4A57EZbaK7yFQPrMAme3iD96eB7pbVOhGFeXLIEm7bd651egbKkrj6BUITJfqZ1Bzf3ZTlvTzghDp/9BjGr4VThet4pDU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,39 +125,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-Le 02/12/2026 à 16:24, Dave Hansen a écrit :
-> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
->> Also about the masked user access path, the principle of that path is to
->> be branch-less, the whole purpose was the remove the test/branch from
->> access_ok(). With your new check it is not anymore branch-less
+Le 02/12/2026 à 03:39, James Houghton a écrit :
+> __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
+> access_ok(): they rely on the caller having called it earlier. That
+> earlier check may have happened in a different context, e.g. KVM checks
+> a guest's memory slots when they are set up, and then accesses them
+> through __copy_{from,to}_user() from whichever task happens to run the
+> vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
+> these accesses.
 > 
-> Branches themselves are OK. The problem branches are around access
-> checks because they potentially allow transient execution paths to skip
-> the checking.
-> 
-> In this case, the new check forces a return before any accesses happen
-> or any bounds checks are done. If the new check was incorrectly
-> speculated, we'd just have transient execution doing what the
-> *architectural* path is allowed to do today.
-> 
-> I _think_ that's OK, at least from a spectre v1 perspective. But it
-> could definitely use some more eyeballs on it.
-
-Thanks for the explanation.
-
-> 
-> I do agree with you about the code size concerns.
+> Add uaccess_should_fail(), which combines the NULL current->mm check
+> with the existing should_fail_usercopy() fault injection, and use it in
+> place of should_fail_usercopy() in __copy_{from,to}_user() and
+> __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
+> should_fail_usercopy(), so only add the NULL mm check there, rather than
+> start injecting failures that some of its callers don't expect, e.g.
+> __wp_page_copy_user() warns if the copy fails twice.
 > 
 
-Behind the code size, my worry is that for a simple get_user() with is 
-more or less a simple memory read, we end up with 3 memory reads because 
-we first need to read paca->__current, then paca->__current->mm
-
-Other point, is current->mm == NULL the only problematic situation ? No 
-risk to have ->mm not NULL yet not the right one ? Isn't it this that 
-had to be fixed by commit 2520694e6048 ("KVM: Reject user accesses to 
-guest memory if current->mm != kvm->mm") ?
+Instead, shouldn't we try to get rid of this unchecked user accesses 
+completely ? Linus started already to try and get rid of __get_user() 
+and __put_user() completely. Shouldn't we continue in that direction ?
 
 Christophe
-
 
