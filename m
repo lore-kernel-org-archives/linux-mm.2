@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDC09606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B4A2606A332
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:57:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzvDVB53
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWgC8qxB
 Received: by kanga.kvack.org (Postfix)
-	id EF4F76B0671; Wed,  2 Dec 2026 04:57:09 -0500 (EST)
+	id 9C5116B05E6; Wed,  2 Dec 2026 04:57:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ECC756B0672; Wed,  2 Dec 2026 04:57:09 -0500 (EST)
+	id 99D666B0672; Wed,  2 Dec 2026 04:57:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E08F16B0673; Wed,  2 Dec 2026 04:57:09 -0500 (EST)
+	id 8B2E26B0674; Wed,  2 Dec 2026 04:57:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 844B56B0671
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:57:09 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 29B861A0222
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:57:09 +0000 (UTC)
-X-FDA: 85498589778.13.7D9C8D8
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 701396B05E6
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:57:23 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D736714022B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:57:22 +0000 (UTC)
+X-FDA: 85498590324.19.C4ECB03
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 85640160008
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:57:07 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lzvDVB53;
+	by imf07.hostedemail.com (Postfix) with ESMTP id 2F4FF4000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:57:21 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CWgC8qxB;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205427;
-	b=0OZjCbeJcQJWRkFjzSmpPllcWwlNzohBNEsh8ys3f1h0WGt8XhIVRgMnHCwlYiT6KYY1FT
-	jXXyybarmSjudSqkUy7b+crTUhI4hiYNtjRjOfz+owze0k/X0X+odNo5dS8/5TmhtIVO5k
-	ZVhaikcfOzNjvrpQWH0QWVrqsH+ktUA=
+	t=1796205441;
+	b=YYtoTKKJW9lwD13BQ7u0oxWqYpSXvoVBSHyvEq0Xsx2r6m3/EUJz0cla7lIZvBgEE5G3qs
+	/qV3LhHiKLsR4igo4ReRHLLW1umBUSeBtnSV6d9kHOLzkZ/a1qQs6JzRFsmOEYCfCmtXmp
+	QaP6d9+CjyiZ+K1ZFhIt3XgEgpbEHUI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205427;
+	s=arc-20220608; t=1796205441;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FOH0nSaRDAdxity6r24+wPQsbL7ss9aM3Rz3RhcpKp0=;
-	b=HHQwGQ7tFy6uUQIT4QqxX0I+JsvcnBktCJjTObac0Q9zxzyTOVdL1SqUk9nHT8wV66/0rB
-	r2irLUacA4v1u3Y8FVVgnROMYIsCx4FAN3Zt5GTlgwwlwj25pUPbCz8QtCTiBuIBXEJ4In
-	ceoCLgoiJyYE5DA6BYZ1NrkKk3qF+MU=
+	bh=Gf1ydc2xX1bF/SCiONQ92C2MPvxZDx76lwsO4iLGppo=;
+	b=n5WeDqYRSo7S4vDklO25E7vuZo0Q9fVlJ796+69Bbo9kaZlDdKcVYPDAcDVWw9Er+IiWgk
+	7lmaSuyEagKDdtg8EFjwIddwS/goaPy8peGqKEoAweU074valMtH2EnkrGVZdf38aL93fp
+	DDvor0kgfFhvc4ggBcnjcOgE63YD90A=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lzvDVB53;
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CWgC8qxB;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BC16D40F4E;
-	Wed,  2 Dec 2026 09:57:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9021C1F00897;
-	Wed,  2 Dec 2026 09:56:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 84C8D40675;
+	Wed,  2 Dec 2026 09:57:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4623E1F00935;
+	Wed,  2 Dec 2026 09:57:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205426;
-	bh=FOH0nSaRDAdxity6r24+wPQsbL7ss9aM3Rz3RhcpKp0=;
+	s=k20260515; t=1796205440;
+	bh=Gf1ydc2xX1bF/SCiONQ92C2MPvxZDx76lwsO4iLGppo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lzvDVB53A6CkVNKdr1kCX2Ty4aJIjWybJGN6esXdxUAjhww01T2ax4BDrerhyLqh/
-	 oqwkfQvj/2Bs4Ex73Hg3eWve+cLimNXORkXLNenh9s98JPpy5WtgSabMz07oRvXOSk
-	 reZxWr3h6uEv9hy0KtlGA5ihFZPXu3UdY75usvxGUdiQWywvEaicvHBohmAhNUJjow
-	 v57iGFuz4x4YW//v9n5rgrwFENDlKDJ5E1EODCqjIIdFwgKmw1v9R+DO1DbI8OVB2/
-	 VpYbwHYBgHzNcMH2Edp7xyeN9iVlC85LXlyzkFRNclv+6TGWrMi5Rzy3UfnohQjq1m
-	 Fy8SqvpvWap3g==
+	b=CWgC8qxBRabUlXy33MB7nmDq1wIyAwMq7ZEbfGqrfH6yd6Qf2X9BQdXTWp5x5OuG9
+	 MaSNbhJuVZ+cj/lQ2JpgUBiC5Ih/OFBsX7hsJlTG6aB8c2ZnMfFASFqZ5XueAanA/G
+	 JJ1x28Z3+aur1Cps4qQ+1IASsfZnpH+BXG5UN+fL2IJ6b/DhfIdmrJtpWKntd7NyzM
+	 KMfcHU7ZP5u9swoIBRD/CRZryrOq+c9auQ99RpwR67BNkDtic55GtPR7C2WD0Yzx4z
+	 F5njzy7+UChPbegRbjdPgx6cje8Lv2vVFuRWGsSJnwtXXDc7E+LzMaIiYj5fBnnLHh
+	 nAcBkAluSizmg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 09/23] drivers: hv: Remove redundant clearing after decryption
-Date: Wed,  2 Dec 2026 15:24:32 +0530
-Message-ID: <20261202095446.2029567-10-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 10/23] x86/kvmclock: Avoid clearing decrypted clock memory twice
+Date: Wed,  2 Dec 2026 15:24:33 +0530
+Message-ID: <20261202095446.2029567-11-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: ecatqn5je3sftondss6f3gdosf33mcgm
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 85640160008
+X-Rspamd-Queue-Id: 2F4FF4000E
+X-Stat-Signature: q88fp5ndmunp5gwekh8sun94f46zqqoo
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796205427-27965
-X-HE-Meta: U2FsdGVkX188eyexUJnWOvXtlG59v9unRYhgocW7VfXCbfEl0n9PgomGbJRE2l3U/V2B0uinelIDoxrb/Lk07e6R41dYWADXm4nXNeq/tBJHogzDEhKpv16U/XiV+SsnjlrV7TSrIU0va4AKSPP7pk1+4Nxel5wcgFuLPC+dC55LXcIwBEybNOZgRkJSGpoLXkV+3veEylaEr5S9dBAn4NaY1kCx5GDHhHr3vBtIYV9tP/VGQdGRCWQGmyVsrjw7fZnVTogcv11oqxCh9OHZFnLFSUQRRdw4W++owiri5cmwYEDC5pe1scX3w+EpDOziZrtBvo7Jb5dTThWMtvnW+BqZPSTsan6jovKqrcRR3fhQTg1ZoLyCsWZbHbAyzXg2l1qL+FaD9g4hwEGVz8rDL/cn1X9PJ97r9IfQb6JUyljWbo8X4KxPrB/8ZfQy1lPpyayQweIF7bRL295r1t7tdUEhW+Aizl3DxS9I7mryfcsB87RylGEjJPURTByLFJ+KH5gOVrFUYA8bmkO1DSx5/LQIp15uHKy9e9sl4gh0XzOt3Sm3krglje3TONL6sXA/M1Bagax74eLs9PPQN7Af0YbNwqtqoSnASN5Tezl74fGNIDde10ERBo11hJRU/mxxgSFFDEUYCreYJulbE+JRSCh68Z6+suPqezWKeklD/7iOobOl819Q1lVaL59m9fyv5gFgLue/jJgz8LG9F7L3XBjB7KC4Cn7R25xAMEyiTci9tTbMh+GppzwOrF3thhjuP050bSPObzYcZ/FKF6meAjJimsc+JDzqqFT2pIc9vboXKpLpLYedIdZ9mjbHMjqJAw8cIw0I9EXlvB27B0Eb8H+99a0vibyOE/ThKkex2FNWtM91DPR7/bP4N3BH0TJ4HXbAKx/0G2KSS5lH/pOTVgpGX7BunwJGGxXwzKiC2tNi2fuiw0IUTKpZaM96QYMQgwWN9XbBT5gsajW+bQS
- Va+yJfGA
- vk1wZs1Snigi25gKGG9CD5rALmFDFkStX3+/UL78rRzci3yzca+0/FsQQDxnNG8uXPGWaJX95Rzrk6k9C1/ounpWFThODCgn/LZZhLAcHL+M0MiKjFMpkap8eax2Ifarv8C4Mqqr/rUGfUmc+UH3W/h0PxHrehm1PYIBTokU/sQsCkRdwj0TyhE8h079X4Ag/EDwQlDW2GLHpTUvwyFBz0YQeObwgULaOJbVarKce69SZ+tMUszeV/Bi2lKI12JD3BataXC85qOM/VUzBcMmvNZCfLPVa8180RKWN/qjwsNoawBkB4tY1XAF+bW1I4egy0GkS+AjVHDdyXGD1ZKnRFyZ3GJr9vjPx4kv2RhI+Ez5+WxoxUGae4boNJiXvcS6xpS0PS/m4KeTk5Oti1WkNFCi1+ZXeRbTQP9aipB9Ha7EQohdLZhQMuEo7nhUbAFK5kgQt4cFLUCZCLB4KAWQzHsHHLsarPJ5CmMef9hYcYnWKxzs=
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796205441-82283
+X-HE-Meta: U2FsdGVkX1/MAytlPZhGA0Z4ZHseHcIhGkkEA3YKwhapFVgjjRqlCibOb9Vtbg0iEhFNAhdF2TbR1XGLjT8JbiubdkO3vjEYa5uTiSkeQMYUsmDQ7c0i+7BtmHFut4JehbUQzLAXupSo3vwUQnaFvxgXjRkg51CkyxwG9o/tyfBeSa7eAFn/2WLoZHP7UuuWYbCvrrF8R+Oc4tTNyEdBHn5VbF9zEZtUr4lTIB/jqOUHDK0UZYV4hU9bEnGDaVVvXnoSyGfKPIYkoIvd3SmnYilLSZQf45uEb7tphu6PjDjR/JL3fs3E2re1M+ImuPM8+lYswon9ALg43pQb9pooykluRi+QwD1S/ApaBtnqbgZu054X2se/KcdBSaPQNqZWJA0TPUgMpcERHVXXZcJtHPGGbWNJoQmme31hsanGteHbTk9WvKoa2oLSmWXV756rnE6FPq2Ineugrjec0zVmozlC7WQEX7qPFXghXWqpY9oiFp3uNDxfFCIQD0qU5+AJ/087eXxcRgA5J8faFnBQeSO9MWlO66cuTZiIdRVHQTFHBRNT3b/kz/agDqObgC3+Mr1mOkU1OfxhEbIyJapUpEQR8+BlVlvoJDuj6xoBZlHwi39F2h5xdAGNP7EQakJbWlSFuRSf+hENqGkMk/7mLQrmtMlDbbsUXusA/QI12wkSk53UJXB0u3EDQ663aH2KP4CWk7IH9W8fyQoISKmatG2OM0Kxj2pENpqzaBymDc2ojGwrQHYJjYAF/QucraPFo9UMo6kqt77C7HD4q/Td/UIiWdzBYAk8QIhU1fs7kxSWvG99Co5z8EiVzNljQmCxt61xrGlF+oSqokuKrVlVqKr6oJIxp7oSyng9ZPIs/JYmLHnp5VQc8cJ/GdCFucU+OU2EYU42DCXLX/b5Sv5wtdcUV80nDADcGoB3A0a3C+SP6ZQZMUob7uKJPNTiFKDuY5A5JZQGs24ivuYFd4t
+ OMRIXkmC
+ JsS/o9SERSeYyBPu5aU6A1ShWuCa+glx8yzfJC40uAhwjdQddXNwFecpklCkC3I90dc90CAXU4FrCuwu9KEhq08t/ju5AjngRj+lXfyUK1WVjG8uiNqRr8wURZoeLQ89qtibpDhm3+fMNxYIQKRyJe1PAAhQw3EBVah05Q2+w9t7JwaSXMPW6xS9lPCK41j1efNZk5LTpMdY2pGiuYvLmW2ENdA7hwoC8TbXjWm/XtgaZkrrVfwwzYi9pdww1OymllY/KcdopB90kyYrWz7uytk81WavZPryy71VP2NH3mNzACHQRG2xui4+K7zJYzgNH1aXZBNZ9GXqmNyuKizkTnbdgK2xHGf+dEowzneSpQnRTl8F1eHfQ+iJ9dZUoeiF0FrMf4Ub8vVxr6+07eLrhRvtapkFJlX+zOrWwB4dJnmT7T+piwgz7tDIWhrpLaBYNruSjnGYPJF6v5mTwmZIgp7eoVCpQeKQoPHaRzYFcacn0bQLPxPT5IiVBwg4T9oc0KZ6Z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,88 +133,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Successful set_memory_decrypted() calls now return zeroed memory. Remove
-redundant post-transition clears from the Hyper-V allocation paths. Keep
-explicit clearing when a path does not call the transition helper.
+set_memory_decrypted() now clears the range even when memory encryption
+is inactive, so call it unconditionally and remove the separate
+memset().
 
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
 Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/hyperv/hv_init.c |  1 -
- drivers/hv/connection.c   |  7 -------
- drivers/hv/hv.c           | 10 ++++++----
- drivers/hv/hv_common.c    |  2 --
- 4 files changed, 6 insertions(+), 14 deletions(-)
+ arch/x86/kernel/kvmclock.c | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
-index b90e6f487533..8b3e34a9d8de 100644
---- a/arch/x86/hyperv/hv_init.c
-+++ b/arch/x86/hyperv/hv_init.c
-@@ -157,7 +157,6 @@ static int hv_cpu_init(unsigned int cpu)
- 			 */
- 			if (*hvp && !ms_hyperv.paravisor_present && hv_isolation_type_snp()) {
- 				WARN_ON_ONCE(set_memory_decrypted((unsigned long)(*hvp), 1));
--				memset(*hvp, 0, PAGE_SIZE);
- 			}
- 		}
+diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
+index cb3d0ca1fa22..c7c306275a64 100644
+--- a/arch/x86/kernel/kvmclock.c
++++ b/arch/x86/kernel/kvmclock.c
+@@ -16,7 +16,6 @@
+ #include <linux/mm.h>
+ #include <linux/slab.h>
+ #include <linux/set_memory.h>
+-#include <linux/cc_platform.h>
  
-diff --git a/drivers/hv/connection.c b/drivers/hv/connection.c
-index 818667ef9c74..856b30462a7d 100644
---- a/drivers/hv/connection.c
-+++ b/drivers/hv/connection.c
-@@ -279,13 +279,6 @@ int vmbus_connect(void)
- 		goto cleanup;
+ #include <asm/hypervisor.h>
+ #include <asm/timer.h>
+@@ -247,18 +246,13 @@ static void __init kvmclock_init_mem(void)
+ 	 * hvclock is shared between the guest and the hypervisor, must
+ 	 * be mapped decrypted.
+ 	 */
+-	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+-		r = set_memory_decrypted((unsigned long) hvclock_mem,
+-					 1UL << order);
+-		if (r) {
+-			__free_pages(p, order);
+-			hvclock_mem = NULL;
+-			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
+-			return;
+-		}
++	r = set_memory_decrypted((unsigned long)hvclock_mem, 1UL << order);
++	if (r) {
++		__free_pages(p, order);
++		hvclock_mem = NULL;
++		pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
++		return;
  	}
- 
--	/*
--	 * Set_memory_decrypted() will change the memory contents if
--	 * decryption occurs, so zero monitor pages here.
--	 */
--	memset(vmbus_connection.monitor_pages[0], 0x00, HV_HYP_PAGE_SIZE);
--	memset(vmbus_connection.monitor_pages[1], 0x00, HV_HYP_PAGE_SIZE);
 -
- 	msginfo = kzalloc(sizeof(*msginfo) +
- 			  sizeof(struct vmbus_channel_initiate_contact),
- 			  GFP_KERNEL);
-diff --git a/drivers/hv/hv.c b/drivers/hv/hv.c
-index fe50090dcc01..9f23c687b57b 100644
---- a/drivers/hv/hv.c
-+++ b/drivers/hv/hv.c
-@@ -123,12 +123,14 @@ static int hv_alloc_page(void **page, bool decrypt, const char *note)
- 	if (!*page)
- 		return -ENOMEM;
+-	memset(hvclock_mem, 0, PAGE_SIZE << order);
+ }
  
--	if (decrypt)
-+	if (decrypt) {
- 		ret = set_memory_decrypted((unsigned long)*page, 1);
--	if (ret)
--		goto failed;
-+		if (ret)
-+			goto failed;
-+	} else {
-+		memset(*page, 0, PAGE_SIZE);
-+	}
- 
--	memset(*page, 0, PAGE_SIZE);
- 	return 0;
- 
- failed:
-diff --git a/drivers/hv/hv_common.c b/drivers/hv/hv_common.c
-index df2577896271..404d2436346e 100644
---- a/drivers/hv/hv_common.c
-+++ b/drivers/hv/hv_common.c
-@@ -534,8 +534,6 @@ int hv_common_cpu_init(unsigned int cpu)
- 				/* It may be unsafe to free 'mem' */
- 				return ret;
- 			}
--
--			memset(mem, 0x00, pgcount * HV_HYP_PAGE_SIZE);
- 		}
- 
- 		/*
+ static int __init kvm_setup_vsyscall_timeinfo(void)
 -- 
 2.43.0
 
