@@ -1,129 +1,182 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E7FF606A68A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 18:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D39360A5BE3
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 18:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFItU1Qo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC126Eax
 Received: by kanga.kvack.org (Postfix)
-	id D12876B05C3; Wed,  2 Dec 2026 13:32:51 -0500 (EST)
+	id 698A86B05CE; Wed,  2 Dec 2026 13:42:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CC5216B062E; Wed,  2 Dec 2026 13:32:51 -0500 (EST)
+	id 670D26B065D; Wed,  2 Dec 2026 13:42:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BB2916B0631; Wed,  2 Dec 2026 13:32:51 -0500 (EST)
+	id 586CF6B065F; Wed,  2 Dec 2026 13:42:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 92DE06B05C3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:32:51 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 26B6BC048E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:32:51 +0000 (UTC)
-X-FDA: 85499889342.02.63A4197
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 4C6EC1C0013
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:32:49 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fFItU1Qo;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.44 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D739F6B05CE
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:42:05 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5ED59160434
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:42:05 +0000 (UTC)
+X-FDA: 85499912610.19.CB53DAC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 89ACA20009
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 18:42:03 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DC126Eax;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796236369;
-	b=d4c0klq7Z2kTg33h5o0jjDnnPWafPzzaVhW2Jfc1F29vZsY4j24BNgb180aWlAe9RPX9Cf
-	ZgV0cquwshWeEcLBkpkpzzvMrNSliImWc9IsRi/idQcAlovrVUHg59NmsJIUZyNTRFa27R
-	0EYF6knlKU9T1sXQx9KmSsEnJmeU8nI=
+	t=1796236923;
+	b=xwkbc9T1hDk81vq9dCxPDgPDOiZgsVRA/cZ8OkqD777HHr1X1nufM8zcYglndllYvSCuzk
+	pvEh0316CHzOf1Gt/q1D9XsSBODYFju+qZyHPbifgej3pqpZJ3JSe7x9SULfQMjxzOf3FF
+	tZ2Z8UXOejtrG9OesmTR1pgCo/S5M7M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796236369;
+	s=arc-20220608; t=1796236923;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+XPqCq6OPlngLUAAvkd+Yof5fgUbVn+QyFRvGcfmO1A=;
-	b=ZXkQ0Av1zRg1sN5UtGW6KZqvqaG9Xe0FuT2FzeseJY8rMUwwh21ZtKjfjqeKoojBNjDmFZ
-	zRNT4Hdb9tU4vgvLpcHyuDiw04d4ri28F8L+GkbDV/qj6hbv3wkfFRaOkRFX8OT+ICyyvs
-	OUw8usFb2KniaQTOD1gmhxWD1+WAqRc=
+	bh=SMiMLR4A1RiuplKT3gLQ23d1/Svv1Su66wcOxoD5jJs=;
+	b=OcaC1ytdPkdWenYXWn3VkBzj32M9IV7z7HFPU0JHrdWeoE9Ob0okHfvOWF6IBXpFj89VYi
+	fo1WswLMWTqsGjEfgmmupr23WY4o6AIlJXUxWyJLxgTEBk1acjD3Ckfmah4YL6KrEYGcHe
+	VUb3dwD/zB2DXh7RdLsVRFPFMpxvpz0=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fFItU1Qo;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.44 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-862b3a39d0dso6218033a34.3
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 10:32:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796236368; x=1796841168; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+XPqCq6OPlngLUAAvkd+Yof5fgUbVn+QyFRvGcfmO1A=;
-        b=fFItU1QoJ5MQOiX6Xgrd3L5wXM420HZ5+qm779QnLEeZMXk62nObp2nGpFDmMG7pJ4
-         gLve21FryxDafynpLl0Q88OVcudcoTTDrCqyQzDcGk4tN/hqQmsmJnFSX0KldnnE36uN
-         auHorvB0n7ApQTE7USSLUptopjWMKUcil/8LaILZM+cJGSdyqybVIRfG16zTjpF2HUbt
-         OtQhDICorP+6YxX69Qz8HHtVzaEsY7NbQwT4vV40Yt779nBDXU10+UzaV0SLkTlyQM8k
-         6WxsxgYkoeaKNptMzE+KIr7fEfbhADhOlUQM3c9fP0+VbtdelKq1P50ifUEWEYKYoXiI
-         Ftxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236368; x=1796841168;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+XPqCq6OPlngLUAAvkd+Yof5fgUbVn+QyFRvGcfmO1A=;
-        b=xME5bm13wBOFMZrgF/tuZdzHJMAiWusNQ0IPRhmzKuPeQCxfMc4dRyJu0bllnMiZGT
-         8rXAm6TODEjWKtEaa2XCXybxzwOilYt/AYuB+wyWjhFzp8d+WWQ6bR7I8mRT+EbjgVpS
-         nFu0yJZTGPSIaRyI1M/KXZmkdOZ00eaHnyoSqDuwozr922W9i2P1sP3Q0OpUlteIBMgm
-         JExpMAtACC2aqNZ7hfObQZpB/2K9zna/FKbIPjH6MVhxdAOzyTHBxir6fFeGF88bh+UD
-         SsFlJARZQ1arijJcwLEvIHMoyjc24pdk+3zmSSlR+FE7jKNMxFrvjBQA7ncWk+yaeNSb
-         zgNw==
-X-Forwarded-Encrypted: i=1; AL+hErFMnUQShINUpAMUooY9MAd1D79uN2dnUdi+7rnT8ghR6MSjXx2iQDiX/7SkBlRK6ymHXFa9XZEn8w==@kvack.org
-X-Gm-Message-State: APuU4Z/0D9siPHJG6/DSu+I2CP63pG+WQXK8H9nxmdRuJ4MfTJxvxf92
-	uRWWzkC6QiBl4e6aoJek32rtnC/yhze6W4Vix6szVm0OxVjH+NMDR9jSJRW6hg==
-X-Gm-Gg: AZFdTZcLGTWc7plInp6fIXd/GPsCK1etEIJsDnHtz0zd5+yoUBGel4bgD+KERJ1O0Ai
-	rP4PFvp6uHa6SVkgO0BCqIUbGOLheXLfGJ9VlrfEDtYpXNkaIXzjk0IbkmeKwymwhqUkSaaZlSN
-	4CXFhPXHSAea4CACgiuLfmDFMTc3S/cCEwAdSD6+96jpv1Sy5rT3KxZcQDEysNiKbLq4CmyRaSV
-	D/JKy84OCxQJ2uIK66Ti6k7E9zLcs2XaMrXnFSpdRqeHN3unrcP5HpbMwWD5TfaY94UOsu7TYch
-	qFz9rMemT773KhRaUB6za9OzXF91dWh39TIW594jFmmbtvKUH9/N1M0ZzZH6v1e5SblipxNI+7z
-	KB+cJIybkptTahdzrqrnxirihaIbXA57SxYJaYDF0284fepr1U5219GJaOPnpW17aDBayTm1MYe
-	volqbROVb5RyMlgocvQre4c9BEST7Rcb1nCb1deoJ73XRa//LYEmY7giU0mOyJO/iBzDO38epYt
-	q8RUR/PUz+k9UC3TuZaDEyem8bJeNKgXB4mnrU0sN9OwvGdFMj9kNZ8MyaIT+hjuzDgUsFa2qMd
-	bI6Q8eb3nra2kfFIu8E1Q6ZUN3Qmlm05ecoeskMXGTdfFsQR2P+TTFzpgJk=
-X-Received: by 2002:a05:6830:b14:b0:81e:a323:f3bc with SMTP id 46e09a7af769-86315963eaemr44690988a34.13.1796236368179;
-        Wed, 02 Dec 2026 10:32:48 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:58::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631682200esm28921621a34.2.2026.12.02.10.32.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:32:47 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:32:47 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Harry Yoo <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org, kernel-team@meta.com
-Subject: Re: [PATCH 0/3] mm/page_alloc: drop the pcp lock before re-enabling
- IRQs
-Message-ID: <20261202182114.2250433-1-joshua.hahnjy@gmail.com>
-References: <20261125212730.1128631-1-joshua.hahnjy@gmail.com>
- <aw4XIYgoOCDA0ND8@minisforum>
- <20261201161138.294531-2-joshua.hahnjy@gmail.com>
- <20261201213125.294531-5-joshua.hahnjy@gmail.com>
- <aw9aooZ8D0per2QJ@thinkstation>
- <aw-IL00YfpKzAKo_@thinkstation>
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DC126Eax;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9B91943C57;
+	Wed,  2 Dec 2026 18:42:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FAC1F00893;
+	Wed,  2 Dec 2026 18:41:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796236922;
+	bh=SMiMLR4A1RiuplKT3gLQ23d1/Svv1Su66wcOxoD5jJs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DC126EaxV+LVU0+5sS4XQ4eCJuE1/qmcXypbspeM5wDv6l51khoyX3Q1njpHZjBrx
+	 WXOTod9rflcUfKO1IkwQUx4X17d++sWnTmcmBnKN722NWhF/P68Q4fGmBZiLcMbNcr
+	 MFJydea7VpzxpQqbFhRED55BkDDUBuk3t/NCOxhFBXPQCriXLZrNaigvzhzg1mVSkr
+	 I9Rc9NSIgQ2k1Rcj9SFtPGhh3RDldKMJe83j99OsyJcmWJX8aQB+5H+uW1amlzH0HJ
+	 1cJV3iAUQ5SsHN6f0GhvXfB7Rf+6JGVIgWiHZnonaQT/H8y5/hrDI/6gBOH9Ao5wI5
+	 r5fBjrNzo9ZjQ==
+Message-ID: <84375aa4-d7d6-476b-9d21-a4fd8d7ee36b@kernel.org>
+Date: Wed, 2 Dec 2026 19:41:41 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw-IL00YfpKzAKo_@thinkstation>
-X-Stat-Signature: tkonx5fs5w6x1rt3yb9xafs569c6ihow
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 4C6EC1C0013
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 30/32] mm/migrate: fix KSM oddity by checking expected
+ refcount without mappings
+To: Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-30-f66094116801@kernel.org>
+ <DNAEORLU5NJT.356GC2XF1PXLG@nvidia.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <DNAEORLU5NJT.356GC2XF1PXLG@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: p9nfek3pub5wzdq8sp98tgsapfxdshc5
+X-Rspamd-Queue-Id: 89ACA20009
 X-Rspam-User:
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796236369-51403
-X-HE-Meta: U2FsdGVkX19HD1tNhXKd2v0gfjhA0PKJ+rKk9miQEu4kcitlYeN37Cor7tjpPVjFeiJYr7zh8dH4PJlG9oZ3tqcgZHPK1rFUgIR9212oCN6TW8jK0kmAaqNlihtTfuoRAqZKBrTQecy4Pugxc/E901q+HNOB8gPS5YCpwJTGrTQ57SZm2npTiUbSKgp90fnvJyIyDum8WzvTgN+Gn7WTIe+6SpgC/HuSyWhIjjcByblG1qPdHpvElr1oMtpxTljeQdchGNQRVnylxD/t/bCRoxq3AUdVBluq2cRRkK/s02kE1RG7+2CtQiM7XUNHW+Krnw8UvJhhDhjNWFDQ0NOExUD4N4FeALaeo3pZMhRDZzFZ2DcZbXZbGpr0aQg6pAPpdqtBhaFUzK5x0GGgeKqVohyhR8uYfhhgdgjp+T2oROsc+hP2R2m9UbU0bd5WV++89uxWv0rWeNfN+mjENLIwelHizn6Ve2Fz+L+eVW0E4Yir3GyxqJ1mpZmBzm1vX0YnFgoXWPuRNje44t1Rt6ywoQJRId/aspi5T2rSORc5mSjy/DIaOZayAZYQuTXVsYaFIwCRuQ9jIwJhngX5l2+NwErmaCFDElZagFitHxlD07WhxLePHOqw4VxVZAmCBbW+i/ZJB0kZG+sKadvP8/Rxcjlf7kiZi9pq/Y0QT6ccOqdETn8Z2aWBzaDze46l9/ollCjQCzUneRBHFfN6ghJdiBpAjWcbOnketDDsUtTRaEOzLONYPaTG7e5QKjmPsstmjIKisKtz8IHnKaGfiwVMG2GgrLc8PYGQTeKrhDxQsOGIOB/fDg2oEBIDMgFoJzoF/Lj9J+vdEzfmxE9QBk/i6IOGYBHDlIF445t7W8XDhhX/WbwMW7DYVZ7sIDQjYsuLeiDKLcp4oE019PsVWEr03p8oGu7l3exvX9ezCJdf8dFjzbrNqe+muUd8dC1Wb4vXH1bT57PtixaKog9LfiJ
- xKNjd/MO
- iVdNioh3H6emuut6BsYCp5TsjVQ21WzlgyghJ91YW42Tk0LwULqvTKhT0+iFLjeN6z66Yk0S1doeDC6ZD2vbVYSxumiZ5hVJWiS7+InwOn9tOpeOs4mffyfyjq5ITSsf2/JCjF0L0AaT17i9DFN6gsKGHNi9S/JpNCQga66X5bgPx3R77CgeOAu6y9Wn3AYUu3TZv+D0T0aEuW3Av7pl/6rws06KZJ4KjXOg1H+p5eZDOpqr8YFaw+TnVe3eBR6Kl/E865pugcXRp+iOGE1Zn0VY30d360cATeKA7+of2GbwJU8335dZ3ELmYMG3/4aNmupxYMdv+RPzlp0V9xbsfXKu6pXGywfOd+MFTxlKSkiSSIhhZmBG4wYEZZ782NBaXysSvoIkCb868NQOO3bIk0E+3evqkFppDCMS1qU3zq3XOtlewMPPAbe2QTkObagCZPmPI5Uw17fuIV1vn81cQhD+pMlThXg6j6PVECXSsrfVbJGMc90snFmmzVTo7U5GlmDFtCJLvGfaKWwrXhBeYRRGGAW0ZWoK3/xJ7GiYLavi6m8L3bUPZBdPX3u6JckZoHoAeKfxxAWPYiPCZiqUV3fgoUx2zL+rwRtn/PxHNXvxo7DoEdjWZsOGPMvmP5x8jFfT8Gw6whB7AxopLaUnb/rLDGJLiTFo2f8f3xGMY5Ne9KG7uxOhAQvuyUznoGp0jmk5xv4515Cj2EZVdTERS31Nz1GPQ9eiGSFjxuqG3QHO6uMvLohwss1phRhHC57VbUAEcJzcAruh/AOsJYdsx0J6Kk6IySRNYwAvhwpwLd3QxHNKqO09zCyiMNzh6Q3JvBHr7s09RdctrpoU=
+X-Rspamd-Server: rspam01
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796236923-227253
+X-HE-Meta: U2FsdGVkX1+NzTi4WRuGZKIAG17+R3uxSGitYf3NwoRC8BMB40AtsOZeiDNKHh/BN5mgxc0Gr9bZKEEEV8OdTbfqh/TUbpAcDR1eml11B4as4P2ycqrMZWvaHfiKOGiEHzxGD3YQ2W6whVJpppDlvfZSPsq/qNvwMENOb1wOJscDmRn/+EXNFEhp240biLfkANZAzXJf5Q5DkoooMnTEPLBI15eUGQMDpLvcnNSZhS8VllCnEnMEMFEO/MGMpxRVzYOv0mDh5oWieWCOoIvXaCEQUlidMgHlU3N1p0gxPm5QSU6SE77EQmElXyRLsGa3Q7XEN728eF/3n68NhG9TOujO3phF37pY5OR/Z+kNkgGvDxvdKtxFqJ7HyuZGREuwJgOkxRjTabSVvgqmzi5StSxEt1WjotagrpvAgXo1Zr6h3mwYI3l0vNm2wkJNDa5MwUYQVIYS3RvHpy5sckikur9TkK5t67c9+Wq2skP6u5MNDRKuNukcdU7BWI3nh61V7hP/mK+KOGYOZc5EeFUOYRyjaUQfqJNDR7RiGExGwcqQMs8zGISRSBuTFGv+WOc+7t+lpwF/yoL+nXi2SjcNOTKsKz+DRhewKhmikFvig+l6xePz8edmmfBMDKlcTWdZa/OPO8QbsGy0mtpsbsyqQ1Kk0mb3oMm7lbLBu+Iz5P5VntI08VUp63RGzEYEcwgZTS0Qd2RPSQlZWukcCPMd4QJIq52tFAHlXiRBePUywxCOpOJDFf3lHPmknNfN4xiCzlH37rCHGd11+0Eha7N0ppJ+iUsFlg5b8TPmQXknEYzEq4lp6qXKpzwfiYUg319ovmBK7B8HhYma/vnw0Am9nNaiHS4B2uLzTJcb8ukNNVx+UNVJmZ1ODXkRAqCUqK+nsNxp5g//LOA1X15UWArTalRk4dkG2Ymb9duvEYmeZgFjNKTqAgewO6oEdwM73+z+ghHkPgeG1pPYoNkStcM
+ 2sC+ezhA
+ hlyvwXhNpPvy2vTGwbKBYEj9PsjnJ8ynOnbMcVvecjkLz8v97Rb+gOddlrLNjHwJv4LmI1fJgtE8RUYR6J+jbQnDUBNMa24AzSplhayeO5SAGXRyg4MYeFx7lr1Cy5iNQRqP6TYbCACAbZV4yL15d6LvyZb6F8Q1USwYIn1aGLIXCFKH/iS2zIQi8i+H3tIesfEvl/vYtqra+YmiXIr045XvS+AB9Y0Z5Sl4DSc/fvEqpYM/N4VgOJpNk9e1qTvkdAh1wi8tP4UZGKd6ddBXYDFo99tomk6X+phdjJeavNKAKl+lNbjBCPhyKxTFlvTBIcUg9xIT5iPSyKgakewvraCsXk20Kw9fxUSeYl0FmJ/DtW9Hg/J55AW6dGD59l1REjL6Mu8MWGpHKUpE32cgps6pU7rrLzw0DZl/VTZLoDAYJhhhPZZWsVODzvHA7uyIESogbYTwKygVO1JBlhT0sM/HMPYBXJPsvIV5XRPpyhE0huObpVMFoxRfO/en3tDViEjf7eFHADhwTReA3z8ezpcn3UjT02OdtEwBbiCWinEEAzupaGdj5zAAMVg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,103 +185,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 03:24:16AM +0000, Harry Yoo wrote:
-> On Tue, Dec 01, 2026 at 11:53:48PM +0000, Harry Yoo wrote:
-> > On Tue, Dec 01, 2026 at 02:05:57PM -0800, Joshua Hahn wrote:
-> > > > > The PCP lock is already complicated and now we're trying to add more
-> > > > > complexity only to avoid disabling and enabling IRQ around the PCP
-> > > > > lock in the common path.
-> > > > > 
-> > > > > We should probably revisit the tradeoff made in [1] instead of adding
-> > > > > more complexity, what do you think?
-> > > > 
-> > > > Yeah, I think this is very reasonable :p It does seem like a lot to
-> > > > remember about when the IRQ is enabled / disabled and who needs to
-> > > > remember what... I also did not really like the fact that the locking
-> > > > and IRQ toggling wouldn't be FILO if we switched the order of the
-> > > > pcp unlock and IRQ enabling.
-> > > > 
-> > > > Anyways, let me do some benchmarking to revisit the cost and the
-> > > > tradeoffs. It would essentially be a revert of Mel's commit but I think
-> > > > there's been a lot of changes on top of it over the years, it might
-> > > > be a bit more plumbing than a simple revert.
-> > > 
-> > > Hey Harry, so I did some quick prototyping with AI (diff at the end).
-> > 
-> > We don't need pcpu_task_pin()/unpin() if we disable IRQs
+On 12/2/26 18:00, Zi Yan wrote:
+> On Sun Nov 29, 2026 at 5:07 AM EST, David Hildenbrand (Arm) wrote:
+>> KSM can add page table mappings to an unmapped folio while it is locked
+>> and getting migrated. While that is completely inconsistent with
 > 
-> Sorry this is not exactly something we've had in the past, so I need to
-> describe it further.
+> The first sentence is confusing, since I read it as if KSM adds mappings
+> while holding the folio lock.
 > 
-> > and so the
-> > regression might be overestimated as we disable migration AND IRQs.
+> How about ?
 > 
-> It's not "overestimated" in terms of measuring performance of the
-> revert... but it's still silly to disable both preemption and IRQs
-> and we can probably do better here.
+> KSM can add page table mappings to a folio that the migration code has
+> locked and unmapped.
+
+Yes, much better.
+
+[...]
+
+>> +++ b/mm/migrate.c
+>> @@ -914,7 +914,7 @@ static int __migrate_folio(struct address_space *mapping, struct folio *dst,
+>>  			   struct folio *src, void *src_private,
+>>  			   enum migrate_mode mode)
+>>  {
+>> -	int rc, expected_count = folio_expected_ref_count(src) + 1;
+>> +	int rc, expected_count = folio_expected_unmapped_ref_count(src) + 1;
+>>  
+>>  	/* Check whether src does not have extra refs before we do more work */
+>>  	if (folio_ref_count(src) != expected_count)
 > 
-> pcp_spin_trylock() on !RT should disable IRQs first and then call
-> spin_trylock().
-> 
-> on RT it should disable migration and then call spin_trylock().
-> 
-> This avoids allocating pages from a different CPU's PCP by mistake
-> due to task migration.
+> Sigh, another special case to clean up later. Anyway,
 
-Hi Harry,
+Yeah, KSM should just take proper locks. I played with that but it turned too
+ugly for a quick fix.
 
-That makes a lot of sense, I tried the change the way you described, so
-on !RT pcp_spin_trylock() is just local_irq_save() and spin_trylock(),
-and on RT it's migrate_disable() and then spin_trylock().
+Thanks!
 
-I ran the benchmarks again with the changes, this one is David's
-benchmark (alloc_pages() + __free_pages() on one CPU). The value is
-mean time it took in ns +- the standard deviation, across 50 runs:
+-- 
+Cheers,
 
-+---------+-------------+-------------+-------------+
-|         |   mm-new    |   revert    |   no-pin    |
-+---------+-------------+-------------+-------------+
-| order-0 | 80.0 +- 0.9 | 85.2 +- 0.3 | 85.5 +- 0.5 |
-| order-1 | 79.7 +- 0.4 | 88.1 +- 0.4 | 87.0 +- 0.0 |
-| order-3 | 85.9 +- 0.9 | 95.5 +- 1.1 | 94.6 +- 0.7 |
-+---------+-------------+-------------+-------------+
-
-Unfortunately it seems like the majority of the cost comes from the IRQ,
-the pin is only about 1 ns compared to the revert only.
-
-And this is the result for will-it-scale (process mode). Here the value
-is millions of faults per sec, also for mean +- standard deviation.
-So higher is better here. Across 5 runs I got:
-
-page_fault1:
-+-------+----------------+------------------------+------------------------+
-| tasks |     mm-new     |         revert         |         no-pin         |
-+-------+----------------+------------------------+------------------------+
-|     1 | 1.065 +- 0.021 | 1.060 +- 0.004 (-0.4%) | 1.077 +- 0.003 (+1.2%) |
-|    16 | 7.073 +- 0.379 | 7.170 +- 0.088 (+1.4%) | 7.452 +- 0.131 (+5.4%) |
-|    64 | 6.921 +- 0.262 | 6.897 +- 0.308 (-0.3%) | 7.091 +- 0.260 (+2.5%) |
-|   128 | 6.208 +- 0.159 | 6.154 +- 0.372 (-0.9%) | 6.334 +- 0.439 (+2.0%) |
-+-------+----------------+------------------------+------------------------+
-
-page_fault2:
-+-------+----------------+------------------------+------------------------+
-| tasks |     mm-new     |         revert         |         no-pin         |
-+-------+----------------+------------------------+------------------------+
-|     1 | 0.743 +- 0.036 | 0.728 +- 0.028 (-1.9%) | 0.765 +- 0.037 (+2.9%) |
-|    16 | 5.213 +- 0.044 | 5.267 +- 0.052 (+1.0%) | 5.249 +- 0.112 (+0.7%) |
-|    64 | 6.675 +- 0.077 | 6.467 +- 0.045 (-3.1%) | 6.748 +- 0.122 (+1.1%) |
-|   128 | 6.277 +- 0.193 | 6.330 +- 0.247 (+0.8%) | 6.306 +- 0.221 (+0.5%) |
-+-------+----------------+------------------------+------------------------+
-
-Compared to before, it seems like we get much better results this time,
-and this is probably more reflective of what we end up seeing in real
-workloads anyways. But note that the standard deviation looks pretty
-high and all the gains are within the standard deviation, so I wouldn't
-read too much into the + as a real win :p
-
-At least we know it isn't regressing too obviously.
-
-Everything considered I think this is:
-- Around 5-9 ns per alloc/free pair in a microbenchmark
-- No real difference to throughput in realistic workloads
+David
 
