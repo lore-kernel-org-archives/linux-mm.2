@@ -1,248 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFAC5606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:17:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA50A606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=coL0Dtz7
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=HMWCaLLh;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=nGYn+knj
 Received: by kanga.kvack.org (Postfix)
-	id 6B0E06B0613; Wed,  2 Dec 2026 02:17:33 -0500 (EST)
+	id 0475E6B0619; Wed,  2 Dec 2026 02:17:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 688356B0619; Wed,  2 Dec 2026 02:17:33 -0500 (EST)
+	id 01FB26B061B; Wed,  2 Dec 2026 02:17:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 550DF6B061B; Wed,  2 Dec 2026 02:17:33 -0500 (EST)
+	id E77E06B061D; Wed,  2 Dec 2026 02:17:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BFB5E6B0613
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:17:32 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 467CD140107
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:32 +0000 (UTC)
-X-FDA: 85498187544.25.E0736D1
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
-	by imf01.hostedemail.com (Postfix) with ESMTP id F3EC140006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:29 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gmx.com header.s=s31663417 header.b=coL0Dtz7;
-	dmarc=pass (policy=quarantine) header.from=gmx.com;
-	spf=pass (imf01.hostedemail.com: domain of quwenruo.btrfs@gmx.com designates 212.227.17.22 as permitted sender) smtp.mailfrom=quwenruo.btrfs@gmx.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C476A6B0619
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:17:36 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 44C93401E1
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:36 +0000 (UTC)
+X-FDA: 85498187712.01.08AB9D7
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 1BAF84000A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:17:33 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=HMWCaLLh;
+	dkim=pass header.d=konsulko.se header.s=ed2 header.b=nGYn+knj;
+	spf=none (imf12.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796195850;
-	b=V/U359powT43I/Mg9l22Cv6FhgpmAJNMEhVYxR3Cgc/oClOIu+jiCcBxJZoSjpgDM0ui3x
-	DdiHuS8vnMLRGDCu4Vn3vTEiu35nmn7l34L3gyBg71/Iu5IXgeI9xFZgVQ1SkjCWmyOhoA
-	ceKha8hGEaUEt8cNQoCzyN4WFl4OpF8=
+	t=1796195854;
+	b=uFeqRLRxHZwsID3Vwop12qKqhVVehRlNh+Dg6WlhOdu7f+75bxK78bfaOVSaYoN3zWdBxb
+	zT6Gdc3Q87MDNaNAWSrnqpWFzcolwHM0rZ9GdSepBpErJIhHWf8nRdO3oQeXw2UCfOZ0p9
+	9TTjHhjplUHwRzwDgDa8nqOIzx4bnBY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796195850;
+	s=arc-20220608; t=1796195854;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lNXzBHeHz0YCRWaJMeDmBaqQLDOFN4/sDK6zrB7oYpE=;
-	b=QnL4w4RIkmsLb6LvqvjoF+EEGHlnhEOOJOyl6qKQBDsIqd1QZx/SKSQeXQogAHsbEvrD9V
-	8IhIfaxHbIQ1ShDcROMvGKvn2lmKeqlQjvQ/sd5ot5mAtjxn7BSmGr7/2mhqZbtHTtaz93
-	3m9awor7VagK1NFIEAhgDpuePDC9ggA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=NqXMhnZ0NuY2LLhBduGmkc6X0/KhR/d6RyEzTwzki7k=;
+	b=l4/SJJToyK8mH9U5zNFn1tUyl07h72W/L6OOBG9j5+xW0xb0w/wWKyO28UenX4lfEjTDqt
+	CRGkTmj+IEHniVPbO9IDbJ8aR8ymkiTHIsk51hhOyxXLWG1gMWghARDPcYkJsFK4Rc/+xA
+	4U+QhcYA+US3yt84v6bnmTr9Y+SVIHE=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=gmx.com header.s=s31663417 header.b=coL0Dtz7;
-	dmarc=pass (policy=quarantine) header.from=gmx.com;
-	spf=pass (imf01.hostedemail.com: domain of quwenruo.btrfs@gmx.com designates 212.227.17.22 as permitted sender) smtp.mailfrom=quwenruo.btrfs@gmx.com
-DKIM2-Signature:  i=1; m=1; t=1796195848;
- mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
- rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
- d=gmx.com;
- s=s31663417:rsa-sha256:jNDg8N7dbQQZVdLdgRwvzjU8vV+x
-   C0YY1b0qyq9Gy2cqUF0BPCqms+bCDbnnTzOygczrexwYilcjcR9Rr781a1+1Wuz4HiRWxs8UIRA
-   mfqSm+ihmzuTzyIJGY7jofkvh4iXKNQI+xioqsIUf8eWIt4PyTxCzNUSrmXOQHs9jPXOKjZgLBr
-   w1jvlPAvCzfXeZCjHNhjaElqXa3jAA8jvF2/2KFw/dveysU4nlJRN2bF9xprmrZHyIndbtFCvb5
-   eA30+z1gMl4ZUxaNCRQufDAA3dblfQjKgyYB0psP9HQ0GolCqg5aCpFKVqPvBFoDLHwnoLQeCf8
-   n/JpjEoB5cfCiQ==;
-Message-Instance:  m=1;
- h=sha256:
-   4tZcVZEgMBwP5yozCFxQxU1Op2ubJvwzKMdtW4okt44=:
-   vlAWkC8WwBWhSG2ANcrELqE6libMUw2oIbp/lkZrp8k=,
-  sha512:
-   SvpP2ED/fGbFNM+uMrunCmfqzZALniqkgbSACMobOtPMFFJoLaNv+qKfJA0/vy5a8Uvusd+BvY5Pbo6J5jVTPQ==:
-   jZEsDTdlKR7bL54Zg0vWqXmX9VzgcO6CAET54InfT7LOkAem6losA9Xte1nRryQksUl4r2C1pY6DA/WFoET4Ig==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
-	s=s31663417; t=1796195848; x=1796800648; i=quwenruo.btrfs@gmx.com;
-	bh=lNXzBHeHz0YCRWaJMeDmBaqQLDOFN4/sDK6zrB7oYpE=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=coL0Dtz77/eU5D4ychpD/er5AOt7dnZuZuAAUle4dwWux6YI1T50NLjzpjISTcpU
-	 CrfCH+iIyY+0fgWYL+1GAAVrKwd89i6inrO2FgmYIyzYilWA0wu+kaHJIRxhO7+3Z
-	 y0NTBQLsmSuIq24whU71bXxKZA430m+XTl5C+Aj5zXp/aezuIfwDSyPBHGEy8Uz22
-	 DuzOeJaGY5EViGp2mtMsmRcmBWmqpTX9qQ8zI/WWzqnLV/x9Wixgcf8xKMZgzR8bt
-	 1RoDdqoyR+naCWhikWE+K+YQEpFVvQYmwIkP/kCDy6jYkIovO/8tvDiPuWppQ0Nqi
-	 UPemaeSGDHEe+JIxiw==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.174]) with ESMTPSA (Nemesis) id 1MOA3F-1xs8UR49gf-00KBou; Wed, 02
- Dec 2026 08:17:27 +0100
-Message-ID: <764fc214-1f91-4078-ba38-0eaa246f8eb4@gmx.com>
-Date: Wed, 2 Dec 2026 17:47:17 +1030
+	imf12.hostedemail.com;
+	dkim=pass header.d=konsulko.se header.s=rsa2 header.b=HMWCaLLh;
+	dkim=pass header.d=konsulko.se header.s=ed2 header.b=nGYn+knj;
+	spf=none (imf12.hostedemail.com: domain of vitaly.wool@konsulko.se has no SPF policy when checking 46.30.211.244) smtp.mailfrom=vitaly.wool@konsulko.se;
+	dmarc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796195850; x=1796800650;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=NqXMhnZ0NuY2LLhBduGmkc6X0/KhR/d6RyEzTwzki7k=;
+	b=HMWCaLLhfCUJO9fSO4N9pRubJIpsBFeTc4UCCK2FZP2kbjA1yM5N29tzKG9PHPi6TvgyLoVQKBekk
+	 Oue5WwXmLPRTHd80mAbidHNFFIpw/YCJePE7RclK5S1nxJtbAwZ2gnwSWS2uQ6UHgbkgIoSYGPNwup
+	 pIM8WqlmHQK1qCsPorEfKhaAqffAtp5rWs8tI/z3TIKycv311NuJJQUzwWb4bMr/aHaJkl0GoEm9Rd
+	 LkWbJvBSsfObFgXamcmf47tsNewYKpAyNcI/zdEcLIOoDll9ctw/Z0eSr0u5cbqnZw7An+uemNWXlm
+	 sFAkUap3MBodPORDf2Y0LwR/+A0jAKQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796195850; x=1796800650;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=NqXMhnZ0NuY2LLhBduGmkc6X0/KhR/d6RyEzTwzki7k=;
+	b=nGYn+knjutv5KUQoyZdpZH+GzHc1sjk3ogBP7c1STyNSMxISVPZf6qb4SKymclRxDMQ0ZnVQFrQZH
+	 F04CeutDw==
+X-HalOne-ID: 6c01c2e8-ee20-11f1-9975-23805aedcc77
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-215.cust.tele2.se [90.129.126.215])
+	by mailrelay4.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id 6c01c2e8-ee20-11f1-9975-23805aedcc77;
+	Wed, 02 Dec 2026 07:17:29 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Jens Axboe <axboe@kernel.dk>,
+	Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-mm@kvack.org,
+	Vitaly Wool <vitaly.wool@konsulko.se>
+Subject: [PATCH v2 0/2] rust: block: add rbrd, a RAM backed block driver
+Date: Wed,  2 Dec 2026 08:17:21 +0100
+Message-ID: <20261202071723.120957-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
- gets dirtied
-To: sashiko-reviews@lists.linux.dev, Brahmajit Das <listout@listout.xyz>,
- dsterba@suse.com
-Cc: clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca,
- jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org,
- syzkaller-bugs@googlegroups.com,
- syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, dsterba@suse.cz
-References: <20261202040816.4163572-1-listout@listout.xyz>
- <sashiko-outbox-244930@kernel.org>
-Content-Language: en-US
-From: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
- BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
- OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
- SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
- BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
- YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
- LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
- AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
- CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
- /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
- GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
- q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
- ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
- CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
- rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
- ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
- 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
- 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <sashiko-outbox-244930@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:HOJZgzMlttfhSbqiwmGvELG+A+7d1n/dRN04ZUVMnw7H1pKF6ln
- cbIOxHDncYPLFC/3BdjzX47wDcZgfDz6o1+mPYzJhovhDqa1ePH+X/uyfhG58jAqtwvKgI6
- AQwtDvX8rnlj7amvQ7dmX8krmFeQBJ0tfz/+VeK88oMXY9LoAAD2fb/GA6Tqb9UxOG3Xcc+
- B3tb9U/r7AjZwAkfhaEeQ==
-UI-OutboundReport: notjunk:1;M01:P0:TTzE4PL9CCA=;G94RugAXpW46b60twzp/R1N8MAa
- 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
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: F3EC140006
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: dxbmpkgp91pso5io59ffnxj4q9ehtt55
-X-HE-Tag: 1796195849-819533
-X-HE-Meta: U2FsdGVkX18kVPYSfQK4LaThR6urW7ct3HisbxRxKVMttcwScJTn4pkMKLy35Y0xGU7OqmdA86ijYJePweS/uKpqdi/8CPTaQ4Elh/xyKNjUoYo1VfSjY/76aattwv7zLuTICL82GAwNSYXPA0iA7UYBZx3LGhjpQ3Qop2KeUztTT6A6GNbyh56V5MQJ2O7L+OR4PKUnuEUmLn8Xq4aOTbPKzhgJZi9I5E9n/lJFuBnRkTN/NO0V/WNISTzgViDgPRiT0T7zEaExsTWjMfiYTklu9jQ5uhR9zIdtRDqvf0hwEOfC4EohxrW3mTEpjI8xFb+JlO7zddzKnj21qGPna5dLSRwKlf+uvY5jGSrz9IwHHrO4FZiwRmvBsmkUI2FgLSZRlFdLqi+iKYO/fla03rGJuBjgLKq7H1IG6k4MzxkrFIAI7GjyZ9/fUgp9RH2Jrc2QWUVqbro1MLZWjNFPPEr+URpTfmAoJioQxkUXqKecin1Jam33GsSenyFWk5rA58++jk44YKVG5yNf183lESJQOM8Gz37OU1rTnr1UQ6Pfnj6vwiRMwIP6rrxdsJi9f6WK5jxr3bqVqGI4660YNtfMGgXAoLpJf1MH3yEdFsFeM5Zt12NqY2HziskhynrM7ydfJQ+hTemyx+6J+4cgqwiZG1GEyujC/m5K1VCnSiyFAacBXIVC16x8HDT8+X2jf+xJjfgqb8kKsCKq0TLvsMEVR7/naglI8Gfh6qVeX71/YOllP6WU1tN7CtuPt11/w/tc9TxeTJyB4ozx6Jkix97wNdOhC4JhH0InZ3CQuQJCvD+mInMNcvAh/WZDGPvPDphIsx2UN0TvyN/Bq1sgFivhHoNzhV4gAUkFNr8htAB2KIj01Z8Jtgac772OvFnoIjGkLws0SXFnGpazVk8PC6vEoKHKdGyg52dwuIfEkw7YghOuJL2soshfJ32C7BnTNgaZLsC0EyxpdDeqrEG
- w/aYH1s3
- emdbAOrKPuNYYZLRXV0eO/r24sA6wpWojHMbUvYNNPIusALWmfY+b1NzrwhqSC3dguKmO1SzmMidgpQyiofE+yIUSh0cKc2U06QVpJ7/0trNldSO9H6hSrJf5iT94O5ZOmznVVh4bhOeQK7m9s2vWM2EyNAcVjRb2DkKYwvQUy2+EUiJmcGxRPDIx05TKZtamJZJ9EgR33hS18RTAc7EtYVSiD1feykNcFZt7N9ZetPhKIIFYan54RO6Ut6yYBSeAIPuxVCY7GmzVw1QRypJW488BDulhcNjL7+jrr6uFrh6RDXw+1TkQ7NGXXSjyhVUtbDZaDsTgVEc2ZlLFeVXKVtutIKjiXE2AGS7HmDLa7TtYerDpfnXFC04K10HcXQSkmKiWykS9aPIHeLRomrSCRE3Ne46FNNitId7vbM3dcpD2ZKmOs6TQ9tHfC2rO0MxPus9wchMQJuWIgyGS5+983xA2aI0VFUoPLn4kvwW42Rmiau9z+xVxp9gpWp8twxj3GatRVqZ2x3i/VCv4Z/bBLVpN2Vnwi3QM9AT+GV/Nu9+o8yBDD0Lt9WLHVNabDsFHT3sYLB4CHoRhbTwPRGo5OBuWJxhJCrxxTXfgWzwNphBpB/Ltyg5VbeQgR7iLfUKsZjiGtr/0CC0kAhgL7dJCCb+TEk4aJyYqkfA3AP2CALmR90mq8qltWF/dqcsysHU2hVItrP8w+SteTnkbWgMSJ/PhxkFO7zsANnjf3iWWyyDZWB6uILD5EYRiXmPDvZ5SOi3Fcc5JS3ws8Es4qODzt2F2Zm1nTkkulp3gSBaO44N1bHfEZIx6wNRRKQZVqK8wkogAN/gj05KYQpgC7vgcifRlQyXcPhW0FQ9w8BBrBbPX8/ggS8TBydHJda4uQVncepVdXKVFv2JHU+RTRtyNrGpeHc1YhhYbEDsudQgsHGg7FYA=
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 1BAF84000A
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: axsxgo7u3uaomtmh3mwdiqwfyyuy97hf
+X-HE-Tag: 1796195853-452669
+X-HE-Meta: U2FsdGVkX18YGodYyPNN2fszZrIYMMHzLH6grdgHzPwisKdcIEfDCAKLjXdtGNKjoy/0TaOuspAdD1O8kPJIAzlXjHUQinsT69tfsrn2SKD98gP5WX6dxO99GH9BybQw6HlSnrAk6IVuii33BVaKDUGeXgPu19EHNHPcv4XfChGpsw6XkJ4doCvljt3qPWbXPfpGBCUs4IHOX5OSInn8A8FbUoSkJejhyGT/P6yX5UM5ZGFUZ+nZqaRJ8c6Tdy9YYo42p5beTB+m/bvZyPzfglHGzC2KMqtU71Pid5XZ/Mr1jvWIMYWhr2zpyPC/ibPEQSAaqB/xrfdwkCqVvcLli19FkSrhitQee/PytSteGi5rfYSuB38iO3TctnzGKvGd/oDta29V+K5ugvUf0clkiqNmeeVatXp3vaFJZHTcIJaSfdbgDYaYmxTY0uQKIXZhkWMfGPIcKWEI7LLW/h68l5pQdghu28LxDTmWSeVitU6TJ72mwsoPddmU1hctEgVOCFlhfBYyjkXe0N9ykvsSIPXRIGLdEmwUjQk2wFm/dCLh5bjO17Tv6cv9O9OqCLDqxLNLl0DqDexdyxVsDjSVkQ2p0dGdroVgOw5T2aoDZlYRyGDydK2HBo/HcNQP/mysUanCbxSIybiub6AJ6ZjHNiYKd0tlIa6ZxogTcjglgVF6gJ2gn1WHGjcIpPOStveUvQ63+lF0FVu2YKHrINFsuKN2i4GIk155eg04gJ46MIOtnbefdLlnJGDWH5RGsokozOz7MbivX66K77JgAwaSBdk4rTgG4tSLbzkoMwnKKuMVRFj+pN6ppkk8oJyGW3U7EBZOsh+ZGQZVlPDT1I1gDrOOLQip5CpxlrmZte+7GtdhbLbm0pNtCtDxKj95Fjck95JbIi351ZtiRuZOuuXNJwzR1Vms2haFfX882s8qohYLo5vTO4eT6a9qjURuGAsVBp3q4UnBtwZ/UEl9BSQ
+ hGHWBgog
+ +aroSZNySFiMHwBIOSCF3Uryd06VJSBe8ITT29EG4hvbi45eBNO+NKs15ZHbAxdQhk1X9/4mYePfry9xjHQ3edlc/VtRoX5v7pOL+O3b7N8Y/bnq2VuAIF5jkI2HJohHSerjlfZsWgaw9PdRuwVWrcbUYOpvzYZybIoqLxDHAH75PhDczW6TQ6ogRQlx8wWhi0QrhcuRM+wBYDUH1/fcgp7yrztegbihd7wNNryXd4sk5MD2ZK64GR5jYXULkTgJovB34tPBDpm1SkqYmmHJ5ro1GF/IOu2FGjBj3HOBWjzx50YtpIbUIKbuybVe2qVIZGE5QK5F2E9KwXLijA4W7h/e3OcJMBqsW8p/hshSNxi/3yo7fB3bIPguiDAIXrgy7q7a4gWWwJNgD/0g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -251,151 +119,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series adds rbrd, a RAM backed block driver written in Rust that
+works like brd, together with the Rust page abstraction it needs:
+
+1) a `Guarded` page kind: a reference counted page whose data is only
+   accessed under a bit spinlock in `page->private`. A guard gives
+   access to the page data as a byte slice while the lock is held, and
+   `try_get_raw()` takes a speculative reference for lock-free lookups;
+2) the driver itself, configured through configfs like rnull. Its pages
+   are kept in a flat array of atomic page pointers, so finding, adding
+   or removing a page takes no lock.
+
+Unlike brd, rbrd never lets a read and a write copy the same page at
+the same time: each copy holds the page's bit spinlock. brd allows
+this race, so a read that overlaps a write can return a torn mix of
+old and new data. In Rust the race would also be undefined behaviour.
+
+This guarantee costs very littlei now. Under parallel load rbrd matches
+brd: with 16 or more threads, writes run at 98-100% of brd's rate, and
+64k I/O runs at 99-103% (O_DIRECT, 1 GiB device, 24 vCPU KVM guest on
+a Xeon host pinned to one NUMA node, both drivers on the same kernel,
+median of 3 boots, kIOPS):
+
+  test                   brd    rbrd   rbrd/brd
+  write 4k, 16 threads  5572    5468     98%
+  write 4k, 48 threads  5444    5333     98%
+  randwrite 4k, 24 thr  5797    5789    100%
+  randwrite 4k, 48 thr  5727    5735    100%
+  read 64k, 24 threads   264     270    102%
+  read 64k, 48 threads   262     266    102%
+  write 64k, 24 threads  258     259    101%
+  randwrite 64k, 24 thr  263     270    103%
+
+rbrd was stress tested with data verification on 4k and 512-byte
+block devices while a third device was created, used and removed in a
+loop, on a normal kernel and on a KASAN, lockdep and kmemleak build:
+no errors, no leaks and a clean dmesg. The Rust doctests, including
+the new `alloc_guarded()` example, pass.
+
+Changes since v1:
+- Rebased onto rnull-v7.4-rc2, which provides bio segment iteration
+  and request accessors.
+- The per-page locking is replaced by a new `Guarded` page kind:
+  a reference counted page whose data is only accessed under a bit
+  spinlock in `page->private`. A `Page<Guarded>` only dereferences to
+  `Page<Base>`, so safe code cannot reach its data in other ways.
+  The lock guard exposes the page data as `&[u8]` / `&mut [u8]`.
+- rbrd copies with the `Segment` read/write API, reads unwritten
+  sectors from a zeroed page and allocates zeroed pages with
+  `Page::alloc_guarded()`.
+
+The series is based on rnull-v7.4-rc2 from Andreas' tree [1].
+
+Igor Belousov (1):
+  rust: page: add guarded pages
+
+Vitaly Wool (1):
+  rust: block: add rbrd, a RAM backed block driver
+
+ MAINTAINERS                    |   1 +
+ drivers/block/Kconfig          |   1 +
+ drivers/block/Makefile         |   1 +
+ drivers/block/rbrd/Kconfig     |  17 ++
+ drivers/block/rbrd/Makefile    |   2 +
+ drivers/block/rbrd/configfs.rs | 192 +++++++++++++
+ drivers/block/rbrd/rbrd.rs     | 473 +++++++++++++++++++++++++++++++++
+ rust/helpers/bit_spinlock.c    |  13 +
+ rust/helpers/helpers.c         |   1 +
+ rust/helpers/page.c            |   5 +
+ rust/kernel/page.rs            | 235 ++++++++++++++++
+ 11 files changed, 941 insertions(+)
+ create mode 100644 drivers/block/rbrd/Kconfig
+ create mode 100644 drivers/block/rbrd/Makefile
+ create mode 100644 drivers/block/rbrd/configfs.rs
+ create mode 100644 drivers/block/rbrd/rbrd.rs
+ create mode 100644 rust/helpers/bit_spinlock.c
 
 
-=E5=9C=A8 2026/12/2 16:21, sashiko-bot@kernel.org =E5=86=99=E9=81=93:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] btrfs: missing Signed-off-by trailer in commit message
-> - [High] btrfs: NULL deref in btrfs_folio_end_lock_bitmap() after
->    GFP_NOWAIT failure
-> --
->=20
-> commit 95b6c92f6e43e75b16963da0d7b8d1fc848e76eb
-> Author: Brahmajit Das <listout@listout.xyz>
->=20
->> btrfs: re-attach folio private when a released folio gets dirtied
->>
->> syzbot reported an assertion failure in wait_subpage_spinlock():
->>
->>    assertion failed: folio_test_private(folio) && folio_get_private(fol=
-io),
->>    in fs/btrfs/inode.c:7616
->>    kernel BUG at fs/btrfs/inode.c:7616!
->>    Call Trace:
->>     btrfs_invalidate_folio+0x26e/0xc50
->>     extent_writepage fs/btrfs/extent_io.c:2058 [inline]
->>     extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
->>     btrfs_writepages+0x129f/0x28c0
->>     do_writepages+0x338/0x560
->>     filemap_fdatawrite_range+0x1ef/0x2f0
->>     btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
->>     btrfs_page_mkwrite+0x856/0x1a40
->>     ...
->>     __gup_longterm_locked+0x1032/0x15c0
->>     ...
->>     blkdev_direct_IO+0x121d/0x17b0
->>     aio_read+0x33a/0x4d0
->>
->> The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
->> file, while the same file is being truncated.
->>
->> A dirty folio of a btrfs data inode is expected to have folio::private,
->> but a folio can lose it while it stays in the page cache and is pinned
->> by an in-flight O_DIRECT read, e.g.:
->>
->>    truncate_inode_partial_folio()
->>      folio_invalidate(folio, offset, length)
->>        btrfs_invalidate_folio()
->>          btrfs_release_folio()          /* folio is clean */
->>            __btrfs_release_folio()
->>              clear_folio_extent_mapped()
->>      folio_split_or_unmap()
->>        folio_split()                    /* fails, the folio is pinned *=
-/
->>
->> or from any failed large folio split, as __folio_freeze_split_file()
->> calls filemap_release_folio() before folio_ref_freeze().
->>
->> When the read completes, the folio is re-dirtied without notifying the
->> fs:
->>
->>    bio_release_pages()
->>      folio_mark_dirty()
->>        btrfs_data_dirty_folio()
->>          filemap_dirty_folio()
->>
->> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
->> touch any btrfs state, and the next writeback calls folio_invalidate()
->> on a folio without private, triggering the above ASSERT() in the
->> bs < folio size case.  If the folio straddles EOF,
->> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
->> instead.
->>
->> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
->> if it is missing.  ->dirty_folio() may not block, so use GFP_NOWAIT.
->> The new folio state has empty bitmaps while the folio, which was only
->> released and not invalidated, may still be uptodate, so sync the
->> uptodate bitmap with the folio flag.
->>
->> If the allocation fails, skip marking the blocks for fixup rather than
->> dereferencing a NULL private, and attach the private in the beyond-EOF
->> branch of extent_writepage(), which can sleep, before calling
->> folio_invalidate().
->>
->> Note: syzbot has no reproducer for this issue.  The fix was only build
->> tested, the race has not been reproduced locally.
->>
->> This patch was written with the help of an AI coding assistant (Claude)=
-,
->> from the syzbot report, console log and review feedback.
->>
->> Reported-by: syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
->> Closes: https://syzkaller.appspot.com/bug?extid=3Dd6f123d4060990f0f3ff
->> Fixes: 0680cbbf39ca ("btrfs: trigger cow fixup via dirty_folio()")
->=20
-> [Severity: High]
-> The commit message is missing a Signed-off-by: trailer.
->=20
->> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
->> index 95c9530554d02..f30f334a099e9 100644
->> --- a/fs/btrfs/inode.c
->> +++ b/fs/btrfs/inode.c
->> @@ -10739,7 +10739,27 @@ static bool btrfs_data_dirty_folio(struct addr=
-ess_space *mapping,
->>   				    round_up(i_size_read(&inode->vfs_inode),
->>   					     fs_info->sectorsize));
->>  =20
->> -	if (range_end > page_start)
->> +	/*
->> +	 * The folio may have lost its private while it stayed in the page
->> +	 * cache, e.g. btrfs_release_folio() from a partial invalidation or
->> +	 * from a failed large folio split, while it was pinned by GUP.  When
->> +	 * the pin is released, the folio is dirtied through here, so
->> +	 * re-attach the private, as every dirty folio is expected to have it=
-.
->> +	 *
->> +	 * We may not block here, thus GFP_NOWAIT.  If that fails, writeback
->> +	 * attaches it later for folios beyond EOF.
->> +	 *
->> +	 * The new folio state has empty bitmaps.  The folio has not been
->> +	 * invalidated, only released, thus can still be uptodate, so sync
->> +	 * the uptodate bitmap with the folio flag.
->> +	 */
->> +	if (unlikely(!folio_test_private(folio)) &&
->> +	    set_folio_extent_mapped_gfp(folio, GFP_NOWAIT | __GFP_NOWARN) =3D=
-=3D 0 &&
->> +	    folio_test_uptodate(folio))
->> +		btrfs_folio_set_uptodate(fs_info, folio, page_start,
->> +					 folio_size(folio));
->> +
->> +	if (range_end > page_start && folio_test_private(folio))
->>   		btrfs_folio_set_fixup_dirty(fs_info, folio, page_start,
->>   					    range_end - page_start);
->>   	return filemap_dirty_folio(mapping, folio);
->=20
-> [Severity: High]
-> Can a failed GFP_NOWAIT allocation here cause a NULL pointer dereference
-> in btrfs_folio_end_lock_bitmap() during writeback?
+base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
+--
+2.39.5
+[1] https://github.com/metaspace/linux
 
-In this case, we can follow iomap, by using GFP_NOFS | __GFP_NOFAIL.
-
-I know NOFAIL usage is not recommended, but at least there is already=20
-the iomap example to follow.
-
-Furthermore, with the NOFAIL here, we do not need the fallback in=20
-extent_writepage() anymore.
-
-Thanks,
-Qu
 
