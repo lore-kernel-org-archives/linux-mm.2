@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDE67606A680
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:31:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 805EC606A325
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hz+z6ChD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvYMfrIG
 Received: by kanga.kvack.org (Postfix)
-	id 067446B05DC; Wed,  2 Dec 2026 11:31:04 -0500 (EST)
+	id A7A0A6B0662; Wed,  2 Dec 2026 11:31:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 03F596B05F8; Wed,  2 Dec 2026 11:31:04 -0500 (EST)
+	id A2AEA6B0667; Wed,  2 Dec 2026 11:31:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EBD636B0662; Wed,  2 Dec 2026 11:31:03 -0500 (EST)
+	id 966926B0668; Wed,  2 Dec 2026 11:31:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id CF0EE6B05DC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:31:03 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 60C921203D8
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:31:03 +0000 (UTC)
-X-FDA: 85499582406.01.DBD9FB0
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 1F2046B0662
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:31:05 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id AAC171603B0
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:31:04 +0000 (UTC)
+X-FDA: 85499582448.26.6F6FEA0
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 8230A1A0014
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:31:01 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hz+z6ChD;
+	by imf21.hostedemail.com (Postfix) with ESMTP id C9EBD1C001C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:31:02 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvYMfrIG;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796229061;
-	b=2PfpC7V/YscKAVThYG5a+GhT4fnH1g5HEMp7Cy9+baxkqy9sH06doYb7MxsLXBEGCVEVJk
-	gweJ7I6jKEbfkE3T4hAPWmRizPCwQUzSFeaPM6Tl+lJAW5MzyQTBm6ksGemdEib3jXwo/j
-	8kS4SCose3pmzWRICOY0cf3ArDYPdhU=
+	t=1796229063;
+	b=3e2rGsjq5N1qbmiTBrFhcfx8Ur9BQ3XzaqDZRAVVTGLzAYH3moO3zMX3yJcqc0z1FemJJ7
+	5lj6At8zMfMLMiaYxcnfZ83or/Oac6nT4vgE3ApSZU6djgW8mly2mMDCakpny6NP5FlP5s
+	Cn8fWilUasdANZx+3p+LQiO3bDe5BNg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796229061;
+	s=arc-20220608; t=1796229063;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s0kwUWHl0Oi7FXO27zoPPCMeQLPEvnTDcwbRtIy3/mc=;
-	b=n9B3EgO3c67Ak52JRy0r/yFPmffyawL7kay3gHOyPUwpQ8RTkZyfI75perjl1rZ2iRBTmB
-	BWYEO+4JQN1uP8zRaC2qyo2IvqZKQFp56bMDYmQwnIKiW6G+9WFbYaQbWC0ZuLxTJZvpc1
-	DpnK666optE6wlZGm5ZcJm6aHnnvBTY=
+	bh=4LCiOM9u4YrEW8Kr1FO4zUo1+yJOjDkbnpgQ1dp+/2w=;
+	b=cMO0CEDukyruBPKSVa1XtPpnLaE+5fzlqRMKkcTW+lKbxfnhlyk8eXbtajjyh4NR603j1T
+	8Eds4PtsSsGrhxoBg0FqWRAj/ZJ50qp5y0QQjIyUxnuI8s6tsAjklGWKQzciuu1NMoPsd0
+	Bi/Jpv1DazEhHuz/KVdPjw+qfooIFss=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hz+z6ChD;
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvYMfrIG;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B7BC245754;
-	Wed,  2 Dec 2026 16:31:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453DD1F00924;
-	Wed,  2 Dec 2026 16:31:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1593641991;
+	Wed,  2 Dec 2026 16:31:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A16BC1F00923;
+	Wed,  2 Dec 2026 16:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229060;
-	bh=s0kwUWHl0Oi7FXO27zoPPCMeQLPEvnTDcwbRtIy3/mc=;
+	s=k20260515; t=1796229062;
+	bh=4LCiOM9u4YrEW8Kr1FO4zUo1+yJOjDkbnpgQ1dp+/2w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hz+z6ChDZCiyjBZ9dqlwDtNyhFxKXy7n1xN4m4Pb5Z3VGJRExsKn9MhlXlPFD1fDN
-	 BMK8ih/dmdAhpgV+Pv4COdItjZrIyzkHZxbum0oKFKCx4kvdEGt8geNM2goRhlvmJP
-	 pssxSsFOoaEBKbreybNR7zHtYrTT8CYC/p3caK1XdkD2Rik6quwuk7ETgQQ8dZejY+
-	 lhgyx/wcAdHBV6QrkQYtg4NZUDdK/JmRQb6KqGaJ1PTtzTXet2OYk9ZCJldZVxsb2/
-	 1Ax1c2DjYna/uoY/2kIva2SoEJ4fu96pRRIjP0+itD4W7k2B1l8nw2veoK/RUhKtBD
-	 M6tlXhle3M3Iw==
-Message-ID: <sashiko-outbox-246215@kernel.org>
+	b=dvYMfrIGcvPJmCokry5Q631UfjbgcbDAhdmxAqbyTmuT4lUo/oMm64luactDLYRAG
+	 OiUjVk/Vse1E2YBPS2CQHXOGQM6M7ewu1HfpjY9M/UHSNxGjVn62QjIGEQQQL1K0Oo
+	 IuEiX8xLk9zTmFoa3FYsCQCajWGZSBbVmJIxq9E++ITUayIH0Q8WzfKlvYAzNLVKnM
+	 KAZ6UIax1ZkhHLdlIFgyIGiGz6l77iYLrMjMxp/vWdW+VZKNY7v+8xz/Sg8Gi/QFyY
+	 Nqdz8VVpJDnz7eHgKOvw9XCxNODcY2zoMtpx7eMaTadlOQQ3r+1oe6IZyhl+2MICvm
+	 tSDFoC/wdmxQQ==
+Message-ID: <sashiko-outbox-246217@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/10] mm, oom: thaw tasks sharing the mm with the oom
- victim
+Subject: Re: [PATCH 07/10] memcg, oom: wait for rcu_call callbacks before
+ retrying reclaim
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michal Hocko" <mhocko@kernel.org>, "David Hildenbrand" <david@kernel.org>
 Cc: "David Rientjes" <rientjes@google.com>, "Ben Gardon" <bgardon@google.com>, "Johannes
  Weiner" <hannes@cmpxchg.org>, mhocko@suse.com, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org, "Chris
  Mason" <mason@kernel.org>
-In-Reply-To: <20261202095450.296675-6-mhocko@kernel.org>
+In-Reply-To: <20261202095450.296675-8-mhocko@kernel.org>
 References: <20261202095450.296675-1-mhocko@kernel.org>
- <20261202095450.296675-6-mhocko@kernel.org>
+ <20261202095450.296675-8-mhocko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 16:30:59 +0000
-X-Stat-Signature: x8ppujcatfjw8tdb6fjbiaujgy6wbu4b
-X-Rspamd-Server: rspam03
+Date: Wed, 02 Dec 2026 16:31:01 +0000
+X-Stat-Signature: dw874jgxg71r5616ixupfxqsc4umw1hp
 X-Rspam-User:
+X-Rspamd-Queue-Id: C9EBD1C001C
+X-Rspamd-Server: rspam12
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8230A1A0014
-X-HE-Tag: 1796229061-599566
-X-HE-Meta: U2FsdGVkX19dAKIn5Hc6Jocl0DyVy5M1I93jBzjjPNrq75z6nIYSG5CRfzQG4c9Jp52F9zgMIDf06d3/+L28CHYJfKT0kql8QzBYMyBCdxWUHNK48mYnzRRYFi0koVEdEVeNsDsMohophZNjj+vw2Qi0BmK07m7q3r3MgxN7yOLI9zKZprloR9GDKE4FX+izsPycTrXj2VWHAmoWnl+BIHxG46Nq8Q/8qTSg8224XJJlgSTvQB5XDvvwcP3aLqJFdRg3dLE8pqrUzQNEmYitbuUKYiiwtJpS/GXmHQv9DSdg2U5W/lrJuAqjH/5f3gXuTWEY4qx9NS0NO5qE8Db0Pfenc+soZbJgVq6crhRcAGIJEYMcrQzSBz3ReKrj/PsJizzzlel9+XZ5TxnaJtDyE4W1zTBjndqHqvVGKv7eimjZ9QzSQ6a/XLzdGRNTCH5ueOZcIRhbqE0uNMaIpDDs3oxWQLZww/WQ8NVQmjP1FQ3rFKN5jbAkskR2HM0Psug42k1r2+bq6WZ5aUOUZtqBZHknGOVW9YAvTexjwFbCGegfM/03FyLEVSxgElnhghmsb7naueyguPkZj8C3ndxTtujZ75LJGvgTn3Fm32S5nIohbGV/V4jlI3dkt19hx+K87b5D1Bv4vF3MC6IyZJJ7siPg65ISMN+WTwgG8QmaoJy+B9Q1oJKyomREloXb84m0AasUmyjo/gG3s/g/Z48vMaEW054jxh7j2G1NyyHaVgNwhlsC60TPAfu1qJwTPpSTJZ6QU6t2RhUm6TSTXy6KmtZlLz3iHHf5JCuinrkZDqY2CqxifEjlJBolcRuOOX/PIvY77NbjBivzeHedlaq4hf58gbnKktDOP6QuThucFtFHeiAsPRqS+Tlm5+fglrRlTWOv5NLsTDijqwzPHeGDfxigaR3g11mMATDhRsvlsyi9deyuAeHwxlh4BAY1LjseA6W9njUa7F6phKEYD5T
- e5TlqgjL
- 13+EF5KHDB7DAECT1/CRCHrd1KtqLPO/ODoqRSABOobYmX1eoB/c6xeLy07jSFINOhE82JRY2MmmQK+FSP4kqrGRIwm+AqDgy6ZuAYd6JydVDbZVPWZPDBT+7lPUlEJHWpqrgWxlMrkBKarH9feEJ4Kx2+nAcpVWcL0szdJRBmAzL4RdWAFJOYUJEexqwfM0f8HNM4MRWp3RrO2MtPSqXq29kv9AGqKXDz3S6sZjF3/aMqql5mKJLvP8dK2ROwg8a6xwbdiXzGXzDQE7mCZfElVsit+rtDphYAxZ4QBT3/2rTgeYlOVGhtkSBt1dpUsElyY5Bjbokq8yeW+wIdi0nSAO4mRX0RXbF/qbrgp3GHI9231Jd2e/EgdHtQ5V6KBOIbSoyGOjm6CXbXSi7c2Rz7UYQkV85Uwc3rpCLcCO32DXt5KavGLvDqccNUGBYesORMyb29UWDAAFH+9zD8fcPbYCUzl0JfArYbW5Ha9jBN26LYDhH7hr5AA6o7H6tefk9Ih2aTqIzQ3My56PVASg2fKR2d8udx5XY/ONhQt9ruTcqZJ1paph1fvMy97VKXUqHV9BshE3y62brb74enUbOrlahJgOF/nuY9LaS41kuSDmRoN2IQ92xlJcap4MTCVfDP3b2nUuzKmX81MG/kfP1c/2FYMsfszjUQpiBaI7tRSfnl7cqBmgtsS98IshL3zx2CB6QlR4DKPCUg4/cdZfZsclqThy557t2ErQsWSsih1ZlYKJi7PaKpq5Cr6nYImtuPhJlS2gUgyd6ZMJzZjQdrvUf1S/1GgROyCY1kLGIFHO/QlowK7+y3p8git11M6E6Ky5dLI5ITNZzGm1jcwKe+wiym+atIAs3BO9Ot7lt8hT+36RLOvkldAcj0Q==
+X-HE-Tag: 1796229062-445974
+X-HE-Meta: U2FsdGVkX1/5ZUlPBSBWQsp97EuxE1kbS5x9bdtirI5k4W5DWcAtiW5nyTcs1TG/DQob7qpXHHz28ABvCVpP6PIFlasnBYKkc8KbmLJrjkpjnRfIKwqhfL2rPSz28yGxbm6C5vcM9pJInVTf+AX3hZAQnEAKCW9HYTOZHFZUULP/m8FjIVSQmdW8X6sS32kFlgCph5lQ6mnNb2F/yrQc0Y5fPXBjSJL9wIruacy7fdoMXZJ3J0ixi93z2BxEskbhfu1ycXCfucmK8lCozHd8Z1EfCv07Oemp5otgyskY3Dq7AbxS8bLNj/tGBKYDkVxNSKIktyohKUqrevo1RGB5JMcP/lC43xjAcbz1ZTT/Eduk4tzYiEBQh0NhWnAM48sJg+17VqybGhbB9fQaiD/I10qYGp8AhTZpC1cHj9BIIlht8KkWT2HMI8BzotTv9vyyTMhVD8xEtRU6DEQ+Jpde0tE95AKRR4CHioc+6UI/Zx3kL8f3wx2iD8bnrLkGwnfvBscJSWFEkXGXz7On2zWYJrrN9cEWdU1QG0SBKD4TvScl8GHLldOywZcfsmUz/OXZsBp9syWiNIcUu4UzB8/2MeE2tGwaqasAOlt6RweOKduvB1xevl8xoFKtbF9RPSW+j4dIe7w4CSE0RrNZR6F6MTjWj95hoz2E2zembbv0hcopnxLw8OsF1zaQPfaIuStoTvWF8wWxUzOcXFXkvapnlUoC29N45BHyUeJlBnhp2pAuFKUJQkteZnovJmgkiBG4AlGfRqwtxqyeSbWM90zYRQOMCgFlR+fWvZip9AEEp6kz06IMGl98bprQLnrd9wASmeTQ4nGKjYQ29fne8Xd4/U6liPMcO1osvldmD30MsXJMbN5JnGXe5r90zvAUBekagIm77dzIJZlObNyYjoVtyz2Kr4Smf5Mk7tTjRiG05a92SB43m3jKgYNYJKRUQHMF/RWV8Y6jCdWIWTefEO4
+ IZGOB9cN
+ oynrjyZ8kVsa4OUkzlyrPx65jjTBM+cy19k8pPUduKG9FwedOFTMyy656Ju+PbkcCszrbgbeq/NMnxmMCJdCb4Og5+N/p93TETclbgKH2F4yQm0T9ZqYnIUesTLtQLO7cT2Kiajjw0dI4RThQ3NVjUf4WOdKXQqnYRq3D4WkrPaxPsJ0Lgw28zuLiv1zSceAj62ZKFcEqpTQXy8bpGeJfKvqsPUnRZpxSuDKX2i0wWZlfXZmlssoi0kEVIEQUxzKmWaAXUCpEA23aA3yKJo1Dhnfd4XMg+J0Icl2y7q/JOeKDTHoqD3MHS1R+tZZSEV4sSeKuDw8XF4fXdwOxIYP+Dcf6zOiRI56lZQiaWpI940VXAwdOPLqbaq8XzYVot2O+98giuVZ1HzcqEsSkIEbrFYCGtxDPYcGq0pw2KX1Kv4K7CMjXB78xr4LjPF6uABc8JKk/6PQUru2QqIa+dU0viqOW4h+lMyxXabFnUtsMrL9/9cPj/Ap3LbT0AR721dvnbA8CqbATDhwrWloamAk3S0kSiW41q1PXJ/3WcCJlG6xCJOMNfScCHWePYPsmqiWgQhaxm6z8TeIhvtYFtki84wXL0ILzLEj49eXkjmsMRTshGEYb2H16fgLDamIQPtWvTzVS8Jr+QXrnFKAbyJ/Y1pOsjQRnrVBwpDZZVrbkSKKCj7w1ghSIl242AKfU1VItbfueO2jbENHnvRRpNt2RlmAAaOaFp2Ck/XvZ/yMHmZopy+pbBipvEwt5FTSpIll1JIP5b8A8VLNCookdladdHZifBX5QDPt/HnamiNjBM9xZ+1a22rEllf+mXg0bXS45yurZGrmgbbe1f9uCQzfu4cyJq7wJD06hac8Ueyfjc7PuMAfAQpGpxQiR1dHXooLKwppBRpmnICp9uk38PZEAWy2e70bEXImFA1u+
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,57 +96,94 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] mm, oom: thaw_process() fails to thaw shared-mm tasks in
-  __oom_kill_process()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] memcg: repeated rcu_barrier() on every retry loop in
+  try_charge_memcg()
+- [Medium] memcg: per-CPU stocks not drained after rcu_barrier() in
+  try_charge_memcg()
 --
 
-commit 342e5dd06461083fcf31f5a288fe32e31c789a6e
+commit cdd0f5947203961fb686dca72c1e12849c882b50
 Author: Michal Hocko <mhocko@suse.com>
 
-mm, oom: thaw tasks sharing the mm with the oom victim
+memcg, oom: wait for rcu_call callbacks before retrying reclaim
 
-This commit calls thaw_process() on processes in other thread groups that
-are killed because they share their mm with the OOM victim.
+This commit calls rcu_barrier() in try_charge_memcg() before retrying the
+charge after unsuccessful reclaim, so pending call_rcu() memory frees compl=
+ete
+before invoking the memcg OOM killer.
 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> index 56e65fa1b08e4..aca0e816b87a8 100644
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-> @@ -990,6 +990,7 @@ static void __oom_kill_process(struct task_struct *vi=
-ctim, const char *message)
->  		if (unlikely(p->flags & PF_KTHREAD))
->  			continue;
->  		do_send_sig_info(SIGKILL, SEND_SIG_PRIV, p, PIDTYPE_TGID);
-> +		thaw_process(p);
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index b75a61ddeded5..33d1e18abeda1 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -2921,8 +2921,11 @@ static int try_charge_memcg(struct mem_cgroup *mem=
+cg, gfp_t gfp_mask,
+>  	if (nr_reclaimed && nr_pages <=3D (1 << PAGE_ALLOC_COSTLY_ORDER))
+>  		goto retry;
+> =20
+> -	if (nr_retries--)
+> +	if (nr_retries--) {
+> +		/* Wait for any potential call_rcu memory freers */
+> +		rcu_barrier();
+>  		goto retry;
+> +	}
+> =20
+>  	if (gfp_mask & __GFP_RETRY_MAYFAIL)
+>  		goto nomem;
 
 [Severity: High]
-Can thaw_process(p) actually unfreeze p here when mark_oom_victim() was
-only called on victim?
+Should rcu_barrier() be limited to run at most once per charge rather than =
+on
+every nr_retries iteration?
 
-Because this loop skips same_thread_group(p, victim), p has its own
-signal_struct where p->signal->oom_mm is still NULL, so
-tsk_is_oom_victim() returns false for p's threads:
+nr_retries starts at MAX_RECLAIM_RETRIES (16) and is reset to 16 after
+mem_cgroup_oom(), while each rcu_barrier() serializes on the global
+rcu_state.barrier_mutex, sends cross-CPU IPIs, and waits for a full RCU
+callback drain.  In addition to running 16 times before each OOM attempt,
+costly high-order charges (nr_pages > 1 << PAGE_ALLOC_COSTLY_ORDER), such as
+THP faults with GFP_TRANSHUGE on MADV_HUGEPAGE mappings near memory.max, fa=
+ll
+through the nr_reclaimed check above and block for 16 consecutive
+rcu_barrier() calls before falling back to order-0 pages.
 
-kernel/freezer.c:freezing_slow_path() {
+[Severity: Medium]
+Can the charges freed by RCU callbacks during rcu_barrier() remain trapped =
+in
+per-CPU stocks without drain_all_stock() running again?
+
+On the first failed reclaim pass, drain_all_stock(mem_over_limit) runs and
+sets drained =3D true before jumping to retry, so rcu_barrier() is only rea=
+ched
+on a later pass after drained is already set:
+
+mm/memcontrol.c:try_charge_memcg() {
 	...
-	if (tsk_is_oom_victim(p))
-		return false;
-
-	if (pm_nosig_freezing || cgroup1_freezing(p))
-		return true;
+	if (!drained) {
+		drain_all_stock(mem_over_limit);
+		drained =3D true;
+		goto retry;
+	}
 	...
+	if (nr_retries--) {
+		/* Wait for any potential call_rcu memory freers */
+		rcu_barrier();
+		goto retry;
+	}
 }
 
-When thaw_process(p) wakes a thread in __refrigerator() (or a thread in a
-TASK_FREEZABLE sleep that enters get_signal() -> try_to_freeze() before
-checking SIGKILL), freezing(current) still returns true if its cgroup v1
-freezer is frozen.  The thread goes right back into TASK_FROZEN without
-exiting, leaving the shared mm pinned and failing to avoid the extra OOM
-kills or panic this patch aims to prevent.
+When RCU callbacks such as delayed_put_task_struct() or tlb_remove_table_rc=
+u()
+free slab objects and page tables during rcu_barrier(), they uncharge via
+obj_cgroup_uncharge_pages() -> refill_stock(), which caches up to
+MEMCG_STOCK_HIGH (64 pages) in the callback CPU's memcg_stock (plus up to a
+page in obj_stock).  Because drained is never reset after rcu_barrier(),
+consume_stock() on retry only sees the charging CPU's local stock, leaving
+charges freed on other CPUs cached in remote stocks and still triggering
+mem_cgroup_oom() in small cgroups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202095450.2966=
-75-1-mhocko@kernel.org?part=3D5
+75-1-mhocko@kernel.org?part=3D7
 
