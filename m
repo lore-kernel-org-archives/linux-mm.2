@@ -1,96 +1,155 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96199606A338
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81898606A32D
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:38:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV3R+Li/
 Received: by kanga.kvack.org (Postfix)
-	id 01FC36B05E4; Wed,  2 Dec 2026 05:28:28 -0500 (EST)
+	id 3BA456B062B; Wed,  2 Dec 2026 05:38:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F11836B05EE; Wed,  2 Dec 2026 05:28:27 -0500 (EST)
+	id 392B36B069A; Wed,  2 Dec 2026 05:38:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E00986B05EF; Wed,  2 Dec 2026 05:28:27 -0500 (EST)
+	id 2A7696B062F; Wed,  2 Dec 2026 05:38:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5B4966B05E4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:28:27 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id E01881A023D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:28:26 +0000 (UTC)
-X-FDA: 85498668612.15.17D0B84
-Received: from relay3-d.mail.gandi.net (relay3-d.mail.gandi.net [217.70.183.195])
-	by imf31.hostedemail.com (Postfix) with ESMTP id E770F20005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:28:24 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=none;
-	spf=pass (imf31.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.195 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
-	dmarc=pass (policy=none) header.from=ghiti.fr
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9FE016B069A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:38:56 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A40F480246
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:38:54 +0000 (UTC)
+X-FDA: 85498694988.16.8C8A8D4
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 0D5A61C0003
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:38:52 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="SV3R+Li/";
+	spf=pass (imf21.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796207305;
-	b=gVOl7uoso+D0g/kM+TdtsO07YAznv2IT7KZc6EyGvYFuJb/Sr8Fu9nUL7PkjYkyedO0P8i
-	GNvW35kUHDUp4Sh5bRhLXJ87UMDFN687TawVqmFupuabOYFKZtCj0bOrS00UlAeyGO+Idh
-	3RMINd8NLGS69ANaoTH6D1ygxhCXx/0=
+	t=1796207933;
+	b=RvcGBzYCffeADvPshQNDfDvpBn/GHw+nkzcLXU8vP/t8treGwk2ynn0xBb/k4MflYp8vqZ
+	1n2YIcRcihg+EYvpTshdRtwsxprUIm7jMdthS4vqqt+yTEVYBGU+lodOPo2h4y5sKLx/Z0
+	q9AHX7T/+Zd9fcHLDPFI+VSUYN28jRc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796207305;
+	s=arc-20220608; t=1796207933;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=uDao/ftnZ40b9dtPEY26mHykeUzt/7OmnJ4uZEcUGnc=;
-	b=KU2J3UxtqSLQNSy52IiTNaN+LPm/ea6TLhJkHyX8pqUwzA1ofg3CJeyugCHomua5XVUYiR
-	jQjJjoFcdG/em95vvOaxa1TuRDc35jRKKYF/w5IRZVYNOWax4gLMhAQoX81WMM4EZKLJSd
-	tsyQjQTSd48UmeyxePH/L7t2K9TyaBw=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=1OkOjupRMcnJWAPJ8/8wxNv4cnwIeYNhTR3Ca23FHcs=;
+	b=oqo04k5g73sR7H48IV/ieNbyUUUPhRya2XGEWQFMGHg1yMse5zuRaTLQHE8lzhxZ4Ho4Bk
+	F1sposfS33hWNPgLuTUgsZVY9msD2v/fXa+jxTlHHp/PjnIPTdHVmBxqHJcLjFVKEfyWGE
+	SoQqvFQhuqRf/LjgfygKoRTm1fxfDCE=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=none;
-	spf=pass (imf31.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.195 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
-	dmarc=pass (policy=none) header.from=ghiti.fr
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 298621FD1E;
-	Wed,  2 Dec 2026 10:28:20 +0000 (UTC)
-From: Alexandre Ghiti <alex@ghiti.fr>
-To: Andrew Morton <akpm@linux-foundation.org>,
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="SV3R+Li/";
+	spf=pass (imf21.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 2818162450;
+	Wed,  2 Dec 2026 10:38:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 10D371F00893;
+	Wed,  2 Dec 2026 10:38:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207931;
+	bh=1OkOjupRMcnJWAPJ8/8wxNv4cnwIeYNhTR3Ca23FHcs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SV3R+Li/nfhAglnRmaIED0BXIIQgG4lCOQ4qU2xICb1cT9AakFp+U8lgSXol4ju2q
+	 TA2E9QJT0bKrvWTqnjUVlWMqJADv8kDlnfgEeUhMfsdsHLWRUt0QWnYtAx1e9ieJuX
+	 Z54UGTV9uDZEMmCyznxt9k+4xWQXGhq91iECgjSvj8qGD8i1ujCfOhuahmSf8vUvPV
+	 jzeq6+8NMLRtz0ASUFxduZN7MzjdX0uJpJ3uCgtM8dlh0QH4Vd9TcV50RKdK+YAn5p
+	 TlO/XDd4EHdzQ3Gg149b2JdGAI1Srj8j46xNlkUVmLjvUqR3bsUAvg3iAuEp/zd+dA
+	 xNvJ47VZJBCvQ==
+Date: Wed, 2 Dec 2026 12:38:47 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
 	David Hildenbrand <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
 	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
 	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Alexandre Ghiti <alex@ghiti.fr>
-Subject: [RFC PATCH] mm: madvise: don't split a PMD on partial THP MADV_DONTNEED
-Date: Wed,  2 Dec 2026 11:28:10 +0100
-Message-ID: <20261202102818.1317130-1-alex@ghiti.fr>
-X-Mailer: git-send-email 2.56.1
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Message-ID: <aw_1N_zn85YSjjRK@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-30-jarkko@kernel.org>
+ <aw86AMDZZdPft3m3@kernel.org>
+ <aw89-6Z7cNQXs_zr@kernel.org>
+ <aw_uHbrZwtRzu1s5@kernel.org>
+ <aw_vr8pSdPtBupK9@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-GND-Sasl: alex@ghiti.fr
-X-GND-Score: -100
-X-GND-Cause: dmFkZTERzQcAYXXVcswDckl7xDskrk4wny+5hH9zI08Njd/607i4pFms5xoRyAvaaE/8InnvRFE4xmlsXzJU6t72oxMBSqm6uWsnd9imQbHDsFJsh25jshpSSUt0WCmpC0aDVgK6w0nEXG3wbJ8yHRqiuu7BMHOWMP5Tk6bUgB4ycJIpK9bCSFsI62zLQCusfExb2k+I4upikwMUOiLdBdCefKqqReyE/u0bXxAvg/TYNV/8Ewmb5m/WJiWABk1U7MhCbsRqF4hnZH9wRkhaPgV7bQwD/jz5Yvm0w2IGIU970hzRt/rjcRv1mqkpxx/z3BhyEUMHZ6l8xK4WxZlpaQ7aJYdoM6U+kQ+yfw7S2OwDybKd78LYvqzcH9EvZUSVqcif63HUSDtwNqZWv085GGT2nhsoKmMQ9ewAD5avJS72Qx9rozn+wxOuHQeqCJyquhN5jmyDGWDeex2NxbpaTWw1zvYCZ/cXOINwICo56JMHvdeypv85x8dLi1bwbTsOg3x2k6BxLdWSTxAjzppp2qIqUtP6xlcNkhtUhqN5710aPoKDzR1tL35XrskUU/1veWp1RpB54G6f7byuwaFKRSAdNNfo8OFAGVu1B+84MpB9P52T7IsxZ7xtf6CAshV8C2JIzCHulBg9bKhOcR252gvXbE6gI7R9tycdHlc+O2ZoqVCWPw
-X-GND-State: clean
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: E770F20005
-X-Stat-Signature: yw4enaf9xsjpqonf79gwiorzc48h96hk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw_vr8pSdPtBupK9@kernel.org>
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 0D5A61C0003
 X-Rspam-User:
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Stat-Signature: mz4r3fifgwp5d3mf9rdhrcewb8p1sren
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796207304-167726
-X-HE-Meta: U2FsdGVkX1+wjI9gIlR/+50swMPFp+2nsrKlZOPACqMpjprDl9rYXIs53+TvZgAfFCg+SsvaQodLYtylUzfnBoYocU40NIZv0vWVBByakHCK8lCdC2cmGsBekcy2Jv5HdgNXOaS+umEFX+BbqjouhtlGeFjfHyc48B6IkJZXOxWpWNnsoChkgG31B6+yKMF5TJ6ya0HZ3C+n5ImHCZfq2szGJQ308/ZjmaPOdvZWOEka45cl/2GpYOUh+kGRC5dODCXYg//DyoeTNm5oKMBCI97hJvxN/KLXy4VeGnuc/cBWUO3M5Qp74TUQDEoj1TF2ojFBwAqh2BsTlCisqml4jS5HWHGzQerWw59LS7IlKalNMKqVk4i39zWsCUemZJrsbM6GXQVRRzmPXWpHS29ZOYj/mNRep8uwI2GhbMY1/GpbBcacIUCebGFQksUDkpQCAkseRjKYgE2uMRrEism6PISCe97O/Z+CMo2FM82vvf0tMV+JIE+X82IfeRALNRgzOAH5rAYBEKqOZo0yIPmS1he2TWgO8nn6hcOp5Ku5qUeos/krTgY2bmj7rijo1mnYMuWQTDbG9cRM2A95hs5wHLfxUyOt7By1N4UU0np+dnuaSsjN17QrMBDW9/DQVPc0ocPRb6ntpV4d9pibGHk6Exn/EB9ydTGs9erYUrBKvzEjXenq79RsB1QNdrLq5mObpjVpTCMwitDC0mqG75qmzYazpbdp7ZP32H7C0OUc19PYD0vArMgtQR+KknMmMVqUreDoylUVoPQ8xTEBpltSBMAg3uTEKgyJte8VVOt9Bk6z+G/4q7ybf4g3bSKvX0yteD0CYmxrtvvH4WxIbtockAt41NFwIr115Vv6F9Sav/EyYQa9l5XG2NHL3wa9IpYutps9+Im6FH1XhKHZFsnaQ1xbWRnrYwSlyRMpRrNVrb+9lSUPdaVVyly/2+YgOMKuUeiqlQgQnj6z4dPDJsp
- W3x3GPY4
- poXsoxy/a+Vt14MOppzThBhx/8rzbcBZz8PY3oRar/wYm0YXzIvqYasT2DVU0GXbA7I5INdDPcLGIE6zXjQFi3Vvbb2t2K2WT+K/mjQy3Q3O4L58q1+sOLH/aViRIgkeov/y2j/k+Ys5AZo9Cmz8XX3y1O7F5peZZgr7+ZmhPYbRtckgVxYvftCQoSibSFEu7tT3oBsikMKLo4/I=
+X-HE-Tag: 1796207932-114858
+X-HE-Meta: U2FsdGVkX18l2o5NrlVDFrtCeoXwRHhOV2yW4CvSshwGAuTNh6qIQZT2vnQRAW00t1wJrGbcG4hxbpiLxca0mPzNRREnrU2lZzX4i+cideQ/OFZkz3FrUmDmB7rcX1KzPeLsQk3L9ObdDNK53bEOSHAPlmKryG/b3YS4vmb8bacA26R4uxcvgvhsZY1AHWvMJXhdGnSb6Ny1Qcg4/oVKlFQD1U+ojkccSwW2H31i59ZF+4jTUhKTDnSK26VlsicDI3wlDV6FSnWcw2wcAUu2Q4lEAYFGdM8Yg6EpN2ztcwqJcTWfdyAIdHfBNht5glLjeZcN6BSiO8GfK1yWc23wDEot/x1AALZfnsA7H+2eUxebQM8iVV1u7krrCFXGdRaydtjRVCOcbh0ybZtedeeRlPbaahfvZ5AC90+AJ1GFLre/DAn9Nep6KhzEKdUFv9YYJVpuYyWyThZi3bsYK/w6sHapHT7YWUl5E0F1AbZ3Od8D8F8jhUAGVtM6Q63jfHdHxXuHqwrJfdFPTE4EdoY89G0ydjyUmjCInkvWznHauAGMaZ+HXQP2ahetfVdmjuNkepjuURXYn8cF/1OC8bymJ4v+iR7ndZi6rXKPnUIMsBvj+SDq/EOkuH3Xfl3W424tzEYAuj0ymOihbywujGPFf9WDAPOGPJ++/G5XOslIlayAaI+/R3rsjf2cC+++is1kJjNyPuQViDqajFCNg8B7GLqGZ5juwIB1kMwoCIWQjJU09fqVejWgXPSYhqN0FyKkCPj/LPuNsvGOLTLqgdjAXCJuBeSGgWF2u30d1BYJa/x7/nq1CgrSgMv1GFh2+/VU5CZaEeRWgizFh7ksSZ5TaVB1slDQLysjIMKySj6SHlSNzmfFO/OcCibGVpTKd6ri28Z7U7DbMw0gNQUp3jdiA5S3zQTMebQcy7VqXol3frXJbTQLOndox+grJawEee2xqgkCPao3PCSN3jKd13s
+ Z33VfdmB
+ kKN4mhSgEzake2s/sw9SL5O+7Af5OhGa80HMljFI5EBaubiZK130SqzB2zkOONuMIYPKppHqM+rExsYYB0dl09O6r8vDekrAC2TY5dOcgkKYoJQw6KzW1ZAPyotfiMGVhjnFyaWbJ51lBL26PAFtGI1dQlQjLJe2xZsiRdxEIzrHqXqaMsN+b0bTXbOmd37Y4mRuv7N1WFTWNxOYpdYcaBqOz/2VusISoXLzCTHhs/NZK0m4R3CVRdRbMFXdLEcB8e2t+tLvQf9iLIJcbfiq3FeRY/Rnpt0eiljEcAoXUkWTXB8wU1EueNbVm91mgDiGaNqVovxE9++P9JHDzZ6KkABejYRbBM12w6JcS/zXr0KgqgymL/RgyTP3RWzWeEaEPEL7xZyVqc5QegqFxbmvo2tlLyvVMZ3azFzZo7qEKwMG8fHlaEhrvfU4GkdrbbgXwjF+kRYUEuBMNFX/nIP/FZogH9PmDksB6/aAbPWBJqEEwox4Ta2UmpoS8M70SGxMd3kFRDMpKmVXFQEs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,265 +158,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
-the PMD and zaps the PTEs of the range. The THP itself is not freed: it
-stays allocated and charged as a whole, now partially mapped, until the
-deferred split shrinker splits it under memory pressure. Until then the
-process has lost the PMD mapping, and the TLB reach that comes with it, for
-no memory benefit.
+On Wed, Dec 02, 2026 at 12:15:16PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
+> > On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
+> > > And if the patch set won't fly, I'll discard it without second thought.
+> > > 
+> > > I can measure this and if the quantitative facts fight against what I've
+> > > been doing, then I can at least fail with a peaceful mind :-) I also
+> > > proactively want to prove myself wrong, and there are odds that of that
+> > > being a legit outcome. That'd be totally fine by me.
+> > > 
+> > > The topic is complex enough that I rather trust in measurement than
+> > > arguments (including my own ones).
+> > 
+> > I ended up doing a trivial and non-portable wrapper called nsexec-cells,
+> > and instead of deleting kselftest, I ported it to use Cells uAPI via
+> > in-kernel syscalls. The commit was renamed as
+> > 
+> > 	"selftests/cells: Add Cells test suite"
+> > 
+> > The code for kselftest shrunk to about quarter of its old size.
+> > 
+> > I can run it either with Cells-enabled kernel or, with nsexec-enabled
+> > kernel by issuing:
+> > 
+> > 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
+> > 
+> > nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
+> > executes syscalls I introduced and pre-existing syscalls, such as BPF
+> > LSM shenanigans, which is a sweet spot complement to what I've created.
+> > 
+> > I've now peaked the source code of Cells a bit but it is not comparable
+> > to my code.
+> > 
+> > My code is not specially awesome kernel code but I mean... Cells is just
+> > across the board quite bad stuff. There's no other way to put it.
+> > 
+> > It's now so that I finished the job; and Mythos finished the slop.
+> > 
+> > So we'll wait for it so that we can let it win this artificially mounted
+> > context :-) Love this reality.
+>   ~~~~~~~
+>   contest
+> 
+> Freudian slip ;-)
 
-Besides, a THP is checked for being underused only once: it is queued on
-the deferred split list when it is created, and the shrinker drops it from
-the list for good once it has found it not underused. A long-lived THP
-whose pages are freed later is never looked at again, so its unused memory
-can't be reclaimed.
+If someone claims that it was done with tears and sweat, it is fine by
+me, and I believe that.
 
-When the underused THP shrinker can reclaim the range later, zero it in
-place instead: it reads as zeroes, as MADV_DONTNEED requires, and the PMD
-mapping stays. The THP is queued again on the deferred split list, so the
-shrinker looks at it again.
+If someone claims that the quality is actually great and it all makes
+sense, I'd think again about tokenmaxxing, start going to gym and do
+something to recover the cognitive abilities on top of that :-)
 
-For an exclusive anonymous THP, MADV_DONTNEED on part of it thus no longer
-leaves it partially mapped: the range reads as zeroes at once, and the
-memory is given back when reclaim needs it, once the THP holds more than
-max_ptes_none zeroed pages. Below that, the THP is not split even under
-memory pressure, where the partially mapped THP used to be split: it keeps
-up to max_ptes_none zeroed pages, the waste khugepaged already allows when
-collapsing.
+I'm also poet of Claude alike Haikus, so let's put the previous
+paragraph into nutshell:
 
-The range is zapped as before when the zeroed pages could not be freed,
-e.g. with max_ptes_none at 511 (the default), or when anyone else may see
-the THP, e.g. after fork or through a GUP pin.
+	AI is like a car; but for brains.
 
-Results on a large production workload (THP=always, max_ptes_none=0,
-allocator purging with MADV_DONTNEED), same allocator configuration before
-and after this patch:
-
-  THPs and memory                       change
-  ------------------------------------  ------
-  THPs partially mapped                   -97%
-  memory mapped by THPs (AnonHugePages)   +29%
-  underused THP splits                   +145%
-  PMD splits                              +10%
-  workload anonymous memory              +0.2%
-
-  Performance                           change
-  ------------------------------------  ------
-  p50 latency                            -1.7%
-  p99 latency                            -2.3%
-  throughput                      within noise
-  dTLB misses per instruction            -0.4%
-  IPC                                    +0.2%
-
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
----
-Open questions:
-
-- MADV_DONTNEED now zeroes the range synchronously, up to a whole PMD
-  minus one page (2M on x86, 512M with 64K base pages on arm64). Should
-  zeroing be capped, falling back to the split above some size?
-
-- A pin taken while the range is being zeroed goes unnoticed, as neither
-  GUP-fast nor GUP takes the folio lock: a device write through it (e.g. an
-  O_DIRECT read into the range from another thread) can land after
-  MADV_DONTNEED returns. Only a process doing I/O into memory it is
-  discarding can see it; pins that exist when the THP is checked fall back
-  to the zap. Closing the window would take a PMD invalidation and a TLB
-  flush per call, which this patch avoids, or GUP backing off on a folio
-  being zeroed. Is the race acceptable?
-
-- RSS (and so oom_badness()), /proc/pid/pagemap and mincore() keep showing
-  the range as resident until the THP is split, where the zap made it
-  disappear at once. memcg usage is unchanged: the THP stayed charged until
-  its split before too.
-
-- The cow (THP_RUN_SINGLE_PTE), khugepaged and transhuge-stress selftests
-  use a partial MADV_DONTNEED to split a PMD, which MADV_DONTNEED never
-  guaranteed. khugepaged sets max_ptes_none to 511 first, but cow and
-  transhuge-stress keep the host's value: with a lower max_ptes_none they
-  still pass, while silently testing a PMD-mapped THP. They should pin
-  max_ptes_none or split the PMD explicitly (MADV_NOHUGEPAGE, mprotect() or
-  debugfs).
-
-PTE-mapped large folios (mTHP) are left for later.
-
- include/linux/huge_mm.h |  2 ++
- include/linux/mm.h      |  2 ++
- mm/huge_memory.c        | 69 +++++++++++++++++++++++++++++++++++++++++
- mm/internal.h           |  3 ++
- mm/madvise.c            |  2 +-
- mm/memory.c             | 14 ++++++---
- 6 files changed, 87 insertions(+), 5 deletions(-)
-
-diff --git a/include/linux/huge_mm.h b/include/linux/huge_mm.h
-index 087920c38163..4ca675435856 100644
---- a/include/linux/huge_mm.h
-+++ b/include/linux/huge_mm.h
-@@ -28,6 +28,8 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 			   pmd_t *pmd, unsigned long addr, unsigned long next);
- bool zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma, pmd_t *pmd,
- 		  unsigned long addr);
-+bool zero_huge_pmd_range(struct vm_area_struct *vma, pmd_t *pmd,
-+			 unsigned long addr, unsigned long end);
- int zap_huge_pud(struct mmu_gather *tlb, struct vm_area_struct *vma, pud_t *pud,
- 		 unsigned long addr);
- bool move_huge_pmd(struct vm_area_struct *vma, unsigned long old_addr,
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 00abd4d250a9..d28ba827f1d5 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3413,6 +3413,8 @@ struct zap_details {
- #define  ZAP_FLAG_DROP_MARKER        ((__force zap_flags_t) BIT(0))
- /* Set in unmap_vmas() to indicate a final unmap call.  Only used by hugetlb */
- #define  ZAP_FLAG_UNMAP              ((__force zap_flags_t) BIT(1))
-+/* MADV_DONTNEED: zero part of a PMD-mapped THP in place instead of splitting */
-+#define  ZAP_FLAG_ZERO_PARTIAL_THP   ((__force zap_flags_t) BIT(2))
- 
- #ifdef CONFIG_MMU
- extern bool can_do_mlock(void);
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 4fc888ddfb69..121da9397194 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -2623,6 +2623,75 @@ bool zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 	return true;
- }
- 
-+/*
-+ * MADV_DONTNEED on [addr, end), part of a PMD-mapped THP: zero it in place
-+ * instead of splitting the PMD, and queue the THP for the deferred split
-+ * shrinker, which frees the zeroed pages once the THP is underused. Return
-+ * false if the caller must split the PMD and zap the range instead.
-+ */
-+bool zero_huge_pmd_range(struct vm_area_struct *vma, pmd_t *pmd,
-+			 unsigned long addr, unsigned long end)
-+{
-+	unsigned long haddr = addr & HPAGE_PMD_MASK;
-+	struct folio *folio;
-+	spinlock_t *ptl;
-+	pmd_t orig_pmd;
-+	bool ret;
-+
-+	/* With max_ptes_none at 511, no THP is ever underused. */
-+	if (!READ_ONCE(split_underused_thp) ||
-+	    khugepaged_max_ptes_none == HPAGE_PMD_NR - 1)
-+		return false;
-+
-+	if ((vma->vm_flags & VM_MTE) || userfaultfd_armed(vma) ||
-+	    mm_forbids_zeropage(vma->vm_mm))
-+		return false;
-+
-+	ptl = pmd_trans_huge_lock(pmd, vma);
-+	if (!ptl)
-+		return false;
-+	orig_pmd = pmdp_get(pmd);
-+	if (is_huge_zero_pmd(orig_pmd)) {
-+		spin_unlock(ptl);
-+		return true;
-+	}
-+
-+	folio = pmd_present(orig_pmd) ?
-+		vm_normal_folio_pmd(vma, haddr, orig_pmd) : NULL;
-+	if (!folio || !folio_test_anon(folio) ||
-+	    !PageAnonExclusive(&folio->page) || folio_test_mlocked(folio) ||
-+	    folio_contain_hwpoisoned_page(folio) ||
-+	    folio_ref_count(folio) != folio_expected_ref_count(folio) ||
-+	    !folio_trylock(folio)) {
-+		spin_unlock(ptl);
-+		return false;
-+	}
-+	folio_get(folio);
-+	spin_unlock(ptl);
-+
-+	flush_cache_range(vma, addr, end);
-+	clear_contig_highpages(folio_page(folio, (addr - haddr) >> PAGE_SHIFT),
-+			       addr, (end - addr) >> PAGE_SHIFT);
-+
-+	/*
-+	 * Mark the PMD dirty, and soft-dirty, as a write through it would. If
-+	 * the PMD was split meanwhile, let the caller zap the range instead.
-+	 */
-+	ptl = pmd_lock(vma->vm_mm, pmd);
-+	orig_pmd = pmdp_get(pmd);
-+	ret = pmd_present(orig_pmd) && pmd_trans_huge(orig_pmd) &&
-+	      pmd_folio(orig_pmd) == folio;
-+	if (ret) {
-+		touch_pmd(vma, haddr, pmd, true);
-+		deferred_split_folio(folio, false);
-+	}
-+	spin_unlock(ptl);
-+
-+	folio_unlock(folio);
-+	folio_put(folio);
-+	return ret;
-+}
-+
- #ifndef pmd_move_must_withdraw
- static inline int pmd_move_must_withdraw(spinlock_t *new_pmd_ptl,
- 					 spinlock_t *old_pmd_ptl,
-diff --git a/mm/internal.h b/mm/internal.h
-index 8942e57744a9..afa301cf8eaf 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -281,6 +281,9 @@ static inline int mmap_file(struct file *file, struct vm_area_struct *vma)
- 
- /* unmap_vmas is in mm/memory.c */
- void unmap_vmas(struct mmu_gather *tlb, struct unmap_desc *unmap);
-+/* clear_contig_highpages is in mm/memory.c */
-+void clear_contig_highpages(struct page *page, unsigned long addr,
-+			    unsigned int nr_pages);
- 
- #ifdef CONFIG_MMU
- 
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 66600e82605c..35114546008e 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -888,7 +888,7 @@ static void zap_range(struct madvise_behavior *madv_behavior,
- static long madvise_dontneed_single_vma(struct madvise_behavior *madv_behavior)
- 
- {
--	zap_range(madv_behavior, 0);
-+	zap_range(madv_behavior, ZAP_FLAG_ZERO_PARTIAL_THP);
- 	return 0;
- }
- 
-diff --git a/mm/memory.c b/mm/memory.c
-index 82e1ec8e44e7..36a43b7ece84 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2112,9 +2112,15 @@ static inline unsigned long zap_pmd_range(struct mmu_gather *tlb,
- 	do {
- 		next = pmd_addr_end(addr, end);
- 		if (pmd_is_huge(*pmd)) {
--			if (next - addr != HPAGE_PMD_SIZE)
-+			if (next - addr != HPAGE_PMD_SIZE) {
-+				if (details &&
-+				    (details->zap_flags & ZAP_FLAG_ZERO_PARTIAL_THP) &&
-+				    zero_huge_pmd_range(vma, pmd, addr, next)) {
-+					addr = next;
-+					continue;
-+				}
- 				__split_huge_pmd(vma, pmd, addr, false);
--			else if (zap_huge_pmd(tlb, vma, pmd, addr)) {
-+			} else if (zap_huge_pmd(tlb, vma, pmd, addr)) {
- 				addr = next;
- 				continue;
- 			}
-@@ -7674,8 +7680,8 @@ static inline int process_huge_page(
- 	return 0;
- }
- 
--static void clear_contig_highpages(struct page *page, unsigned long addr,
--				   unsigned int nr_pages)
-+void clear_contig_highpages(struct page *page, unsigned long addr,
-+			    unsigned int nr_pages)
- {
- 	unsigned int i, count;
- 	/*
-
-base-commit: 0bbbdf85abf48b019cb8dd7a6e87f0a8995fdcd2
--- 
-2.53.1-Meta
-
+Br, Jarkko
 
