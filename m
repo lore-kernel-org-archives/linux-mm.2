@@ -1,118 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31DFD606A338
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 08:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 233D1606A32C
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 08:59:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=h6CNAgTY
 Received: by kanga.kvack.org (Postfix)
-	id 56C186B062E; Wed,  2 Dec 2026 03:56:58 -0500 (EST)
+	id 2FFB36B060F; Wed,  2 Dec 2026 03:59:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 542DD6B062F; Wed,  2 Dec 2026 03:56:58 -0500 (EST)
+	id 2D6F26B0612; Wed,  2 Dec 2026 03:59:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 40B0C6B0630; Wed,  2 Dec 2026 03:56:58 -0500 (EST)
+	id 1EDAE6B0616; Wed,  2 Dec 2026 03:59:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C59526B062E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:56:57 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 195F8C0236
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:56:57 +0000 (UTC)
-X-FDA: 85498438074.13.81B20A2
-Received: from mta0.migadu.com (out-201.mta0.migadu.com [91.218.175.201])
-	by imf14.hostedemail.com (Postfix) with ESMTP id B2C9910000C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:56:54 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XGPEaE+w;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.201 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E6C206B060F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 03:59:10 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0061880212
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:59:08 +0000 (UTC)
+X-FDA: 85498443618.03.13CF46B
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 27DE5C000C
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:59:04 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=h6CNAgTY;
+	spf=pass (imf22.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.100 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796201815;
-	b=HbwX+l8xk+VZRYoRUW6cfRGAQGiahDKI3nmPhFjTcUnQ65vLbaShFrmkfzLA1iGMoIk7OE
-	I+h9C+TVFo3hWQ9l+SZr2vaXVStv9sn6Ctzib6mHXpOzTy3fWbP8tN1NWTUgzN+vGZu8WT
-	ZT+JaCurtXr/j2Lf3OgLkmFi0v41d3I=
+	t=1796201947;
+	b=r6AOk73+8i5aNMpPFT2Xeb4+EwDBymXsRfHla+cIUYPZqBy4LU3Cs0zsiqQOzwm//I/3ui
+	EgRCsR4f53TARJRC4syoRA8+DABueq486eUQEZTnJ0CAhQdq6RhuH8u6WluGcjAV4OsQa+
+	jVklI9KF7lD9emBsLbYwtVUlvT+toEg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796201815;
+	s=arc-20220608; t=1796201947;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EFqi8zUEYOBDhw1LW/q65ZlXnaWk/rCtcg24n3k5y08=;
-	b=ZbeJSNbOcN+WeVDR60xeeH8eVDfleUqOAjcauGXoQPC9UGlNA87DpZIQmko9gABIFrmxGz
-	gQeLTsz1lSS5jjM5TP7zZIzGPYa/HZciWsdJoVsgfDSiHuplMo9YhZSKTqXHJfOvUBKibo
-	k9KeFfALmypA7yKPKH+FRXpAb30xtUQ=
+	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
+	b=Pm6tV2mtQV8pMZBz1Mzdf3jhmElZWzYMUqFMkzeK/zqmHOtPkdBoljniv7Fx79M2aNjijD
+	NSDFsAh/2YIbVt8VSNShyF34GYh+yDIKWNj+S9+6b6rerjD7o4d5bBojQsycdZ5J5RMyZi
+	kfANndxAN4QvxUd9rSy+3C5iffC/KSY=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XGPEaE+w;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.201 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=5HG6WME14fsPnA9rhLNXbSGz2oLDpXzNuaf98+3YOaE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201813; v=1; x=1796806613;
- b=XGPEaE+wwoctbtZI2ImwLEBg2zc6Ph5UttCqTenHkdD0dOaCkI1d575X2a6jdOfF7ZqGopGo
- 4sD9jDn43EFJePpx3/QEsDTez1bjVhZNWbocXg8WFROFBFOXsh7vTrujTbPqq6pb2xBEnCPaAoa
- vk1smd/MO+fc1BdKmn1MlURE=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id bccf2a15e139ae63;
-	Wed, 02 Dec 2026 08:56:52 +0000
-X-Mizu-Trace-ID: bccf2a15e139ae63
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f1deab93-4259-402b-869b-50cedb555e2f@linux.dev>
-Date: Wed, 2 Dec 2026 16:56:34 +0800
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=h6CNAgTY;
+	spf=pass (imf22.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.100 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796201942; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
+	b=h6CNAgTYhhsFBs4Pfnhhpwu9yH7acHuhpoy70HdKAiamLXFl8mKaZBrwItqdGARmf2d3z1AAxW6GjpLTPsLKDcIhrOrMrK+dQ3yMd9YfpGfmDbdAmJ75MelY02h2CUL92f6csA6m7tUtlPB2UmpjU0FEfTZwdk29hSsZldw7g/0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG95GVL_1796201935;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG95GVL_1796201935 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:58:58 +0800
+Message-ID: <1bdd5934-39e1-44c6-b9c5-6bbac87eeb24@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:58:55 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/15] sched: introduce for_each_process_rculock and
- for_each_thread_rculock
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@suse.com>,
- "Paul E. McKenney" <paulmck@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- Oleg Nesterov <oleg@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ye Liu <liuye@kylinos.cn>
-Cc: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack3000@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
- SJ Park <sj@kernel.org>, Gregory Price <gourry@gourry.net>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- rcu@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org,
- rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn,
- chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, urezki@gmail.com, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, tony.luck@intel.com, reinette.chatre@intel.com,
- x86@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- pavel@kernel.org, lance.yang@linux.dev, mhiramat@kernel.org,
- pmladek@suse.com, longman@redhat.com, mathieu.desnoyers@efficios.com,
- jiangshanlai@gmail.com, qiang.zhang@linux.dev, dietmar.eggemann@arm.com,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com,
- james.morse@arm.com, babu.moger@amd.com
-References: <20260921092101.89285-1-ye.liu@linux.dev>
- <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
-Content-Language: en-US
-From: Ye Liu <ye.liu@linux.dev>
-In-Reply-To: <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 7q7i9w58u4ggqxnnon46tye5cgq3ppue
+Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
+ files
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: B2C9910000C
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 27DE5C000C
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796201814-435305
-X-HE-Meta: U2FsdGVkX188tbhGFSyJxmgxyNXKdYKIbLRcro2MpgR4y4MSvPlhuHxXlNnoOTl7LQzrjK9wVd0/DrCxQP1ZCdejGTNplr2pga8pJZtn1nR+SAgdFk1nqSWMlgWDH1eUanTOVA51cclG+DMXn2AnXAfz2dMVfWbW19B/6OOQawwuGxHqoqwPXYxI16S9BkUVGLCBfxGYjvnnUO8u+B8tkZyvJqAX9+338OTfWaWIROg/jdblj96cZH1LCJE6I7ZOQBqRVt2nvsKy++44Tequ3KZzXWcka18FQk+WjOg0feFBXYEUdMFiG8IK3YxueveBTDRndQq+vERzQ4+uJwHwYEA2+2dWxZpIkimaxAhBjklKAj2UBiSMn0Z8S7znP600MGg0XdMd0z86Yl1kxXqOEVYd3vwVnBLFW4DzDCp5A6y4t+7WEF1h5PCUv54E+wGpeMvWW7dkxc+oNucsAaTuRHrHrMNgCKDtH8PYH2Bpwiy7lLbGsoslgpJoxlgV/kYBCJ4m9plDQMeejMARWBv1bGMl+NkWciGBR/2udIz4di9/QDnaOQOayawgTLQlXmsngzy2N3RMw1C+u8U+TW/4WiYlqqovQ5PAsROulv70U06rrwm1T4ovjnyQd+ylLLCazjXCUFwKj5s40un9NM+4tzSQpRIbgXEC4iGZ0nfkyX+JvqezzsftBx5qycobLuXfGI1JnxH9sspt6kcS57ZM3mWVXhwnIb2Ci5X56awQRUo15eP5BvKwi+v5LahujS25++IEW3FrfDqNiVMbRso0a8buI8O/puu/u7oUqQnL8HuJ0Lo/kl8kz+Ov1X4zn9dWnFe8UnGsoJDzsWo2SZtq0EVGN8fF7d/+oy0NqLtfIYrTXueG8qU5EczAIPh+OCetqnqLRjjefadZE97k3XrX+uBLaxHd96t/1s8RN+M4mG71SzjDOdUC72fR7HE3t2qyu4KEQjINvAqpXeh6ipU
- 3PJnxeWE
- Bb7hRAa8La34J0MRIrQ5IZDv+fX0RYlsHuY2eitPQDLmDAGVqV74Ose7E0Dcomlz2MmSY/rT5Fim7FQbEYBMXV6QUVfY3w6kUfsFs+JgAGMMo46tRcXqk2vBw8XQnFT4UJShMyXscNsHhi8ZTpTv+D1UKZqXhK+IktwdZEq70w6PpnSUJvSdjzMihRfHX37yVHCVtmlqr1kaQs/dp+qVeNyro940VjnMAdDh/4s+3XZuJ5MQcmd1DTmsmomBePCxhaSyMWt9LaE7fIG2jIIJRCthM8Tvkmjgns/BGnis2P5OP8ted4b+XHXx8l7zgfo0bfGdmWRYVgTM7eEWrCpabJgiJUR4hSgfkd2YsHLbIp5/MIbbfrcnS7A3MkGOPsNFDkd+hT6JI7hVXEE4EfFVycF3w/vrU9oN2poFGFFPCMCBfKGXHAHZaBwT8QerfmgWZbM2etzRiYEf2CjA9SVY05NkwFmE7FNPh57C9PrmJN1TmWwvtmE6yZrSnm5CTVcu1zDVsNwfkgCUGeDX7pZ5zLiei1LM53RlzYaxcRz/anBBK+DB/80bJI/pZtLGrp5gPRXdkHJuxTryUMd5n81u/rrqCypK2m1ELIGYiiMtNoUGBkGbsoYP97NhRIAdpWgI1gTfLcyxfMztuMh7DiTgU1SbU4o2xHb1hko+CnkJgbmejFnYsuQ3AW3hhvgr70nV971tsRRr0boN3uWeEcyZ3dBTQWnI+Engw/+N6ZowF/rqd6b2uPlVlMlBuJhHj0IJWKhF8g+JIVS1Wa2pYFGVIHRVKzn0otfFj5cBW8a4g0RC9bsvVh5JGphuiUedbEUTETnT3wFlyhf6k3GF2+G/vZTQ3Fw==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: uqhege9fufnpwz4s4zxhbf5yjnp1nfcd
+X-HE-Tag: 1796201944-169231
+X-HE-Meta: U2FsdGVkX1/J6waOgxwPQzeZ4BvNEMGOl4SehpZgfZ+2bBXHxMv4GTcOCvKNDa4UlyDTEC+SYCed+bEr9YaD9QKwNLfKhy4mVuYI/Yk18ThepCzDB99C/0/RywwWC+B69RCu4K/Rp0PllukBeMgI8x8f/z6aCx/gATLZo0pFh/8ubTbrK/0EnZpXF4qnbyusGaf+2pYSiWcH9kITwodyFWi2MQdg4eldbrnNTzX/DevuqX1zvA0b1EUe67J7aBo76Y1z5yC3xiLNpdDZhzVJ2uI/tu9HymscegTyco4Y0tdJxPgv5KazFPmUzHrSbxt90YhxRr8JKBOoS5f9FBAYdphv/WQSPFaa1Z0t1qJ9IakwLIvck3olHxhiQg1RE6KPZ7U8J4S+Uk6damJSnTS48kX8nEe1RAegyv6fTNbhhdM+wWEYt1vMT/JqU0TeVqAZJCz7F/BF8xtn8uC0dzVbBbSwFybx/ChRVQCeRZhVTaJpujsd8YWUs8OtgJ2g7IeH04XN+bKe0MdJvWz3C6oGf4cq3ShLeao1UaBpuy+MstvVM2JqKyqi/Uxf9ova+sZ6KQl9oLYkeMPIst8kHDTeHGkJK1vi0G/smPXrzOag5xxABWq3sXz1yAAqUd9b+YD1o/HhCNWa1Be5yulONzbo+u5+7+vZlPZz1Lu8nvBRtm9wyMld9QAqqeHOwBfm7e1F2yS7MD4y967Tu0akfmYW6n2IC+euu4s1mq0zx3NC6VVZbKMhX/ewflo4+gvufSRSkYyAPB1gO3o+8rE9tajRsuToQXvCcpT+dpRd6538RpJh5brkmrg4VC4fWbH3E8iGnKqQIUsUBMf+xynO9xeM+pj99As7g13QAYJDMeXGikZzgUAJotcCnHJzTxEj6NkpdviM7iKmodl2yHg0jjEuc8Y9UGVrn0FdnFmKc1glPxRwP3NNkEkg6+d/iM/zRNCnm2cfHIK4t2UySy9OZRp
+ QK8mGb0v
+ ntXdtlpiBEnVaSpNRTQbYM9rGoQ5JqFFk5+jyTIsrFMIGvR+HZusJ8v0769f79+cV8aWL1eESWJGxuGNQdl1kh8gwe3zRT5jK7e4aCS/ZRDf3b8rdb31Y47x5RS5xYU/6cClV5YcZ4IPy0vylSaOqseeX9JzWOmkfHONq9A0Q0z+MKQO47bAahqT1i2jsrtWge2SxS5pYPYcIMBQnGdpgFRw5xI2JQijcTeGchozaArRbuGanUW/+DvGX7qlJSPLtSL8aElZaPOvVysf01t5ozbpuHnQaIwp0vJRqXuJkaqWvhb2SOTyTP3tV+SQ0LqYASOlIgPJg2xYzcPLBncjk9oXOTAdvMpmQ7TvUCptC40KXKWwxQA287F/QEQMswff0xxtg98gZ5V+KDfPatwM2BTxmNY/zvQjVLzv5htuyKX1nDhRO20jsLoDh5qnSbLcs1ZefMGHhVulkdXc8PupAFJQ8Qas/282bEOEwg7yt8ZfK792Rc7h16865sbkG7W3HG/HyK9w7lQRnAmTteY4sx8NOUU/gjuH+df54IDA11ojyBAE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,157 +135,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Peter,
-                                                    
-Friendly ping on this series (v4, 15 patches), posted on Sep 21.
-                            
-Per your earlier request, the combined kernel/ patch has been split
-into per-subsystem patches. The only pieces that still need sched-tree
-attention are:                                    
-                                   
-  - patch 1: introduce for_each_process_rculock() / for_each_thread_rculock()
-    in include/linux/sched/signal.h
-  - patch 10: convert kernel/sched/ iterators        
-                                      
-Everything else has been reviewed by its respective subsystem
-maintainers/reviewers, e.g.:
-                                                        
-  - Reviewed-by: Oleg Nesterov <oleg@redhat.com>   (mm, kernel, rcu, lib)
-  - Reviewed-by: Paul E. McKenney <paulmck@kernel.org>   (rcu)
-  - Acked-by: Steven Rostedt <rostedt@goodmis.org>   (tracing/fgraph, unwind)
-  - Reviewed-by: Günther Noack <gnoack3000@gmail.com>   (landlock)
-  - Acked-by: Michal Hocko <mhocko@suse.com>,
-    David Hildenbrand <david@kernel.org>,
-    Miaohe Lin <linmiaohe@huawei.com>   (mm)
-
-Could you please take a look at patches 1 and 10 when you get a
-chance? No rush.
 
 
-在 2026/10/12 16:22, Ye Liu 写道:
-> Hi, Peter
+On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+> A process can resize the underlying shmem file of a SysV shm segment or of
+> a shared anonymous mapping through /proc/<pid>/map_files.
 > 
-> Friendly ping on this series, posted three weeks ago. You previously
-> requested splitting the combined kernel/ conversion into per-subsystem
-> patches, which has been done in v4.
-> No rush — just want to make sure this is on your radar.
+> We account these files by their size when creating them and unaccount
+> them by their size when destroying them, so resizing them can underflow
+> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
+> that are charged to neither.
 > 
-> Thanks,
-> Ye Liu
+> Consequently, an underflowed vm_committed_as lets the whole system commit
+> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
+> underflow triggers a WARN_ON_ONCE().
 > 
-> 在 2026/9/21 17:20, Ye Liu 写道:
->> From: Ye Liu <liuye@kylinos.cn>
->>
->> Introduce for_each_process_rculock(), for_each_thread_rculock() and
->> for_each_process_thread_rculock() macros that combine the existing
->> iteration macros with scoped_guard(rcu), so that the RCU read lock
->> is automatically acquired before iteration and released when the
->> loop exits — including via break, goto, or return.
->>
->> The rest of the series converts manual rcu_read_lock()/
->> rcu_read_unlock() and guard(rcu)() pairs across mm/, kernel/, fs/,
->> lib/ and security/ to use the new macros.
->>
->> Suggested by Michal Hocko for the oom_kill path [2].
->>
->> Signed-off-by: Ye Liu <liuye@kylinos.cn>
->>
->> ---
->> Changes since v3 [4]:
->>   - Fix patch 5 (cpu/hotplug): title and commit message incorrectly
->>     said "thread iterator" and "for_each_thread_rculock" while the
->>     code converts for_each_process() to for_each_process_rculock().
->>
->> Note: Patches 4, 11, and 13 received automated reviews from sashiko-bot
->> in the v3 thread [4] that were verified as false positives:
->>
->>   - Patch 4: claimed the folio lock is dropped before collect_procs(),
->>     leading to a NULL deref on folio->mapping; the lock is held in all
->>     call paths.
->>   - Patch 11: claimed mixing goto/scope-based cleanup in
->>     alloc_retstack_tasklist(); the goto free label handles memory
->>     cleanup, not lock management.
->>   - Patch 13: claimed mixing goto/scope-based cleanup in
->>     __set_oom_adj(); goto err_unlock manages oom_adj_mutex while
->>     scoped_guard(rcu) manages the RCU read lock — different resources.
->>
->> Changes since v2 [3]:
->>   - Split the kernel/ patch into per-subsystem patches, as the
->>     combined patch could not be applied (Peter Zijlstra, Steven
->>     Rostedt).
->>   - Move changelog below the --- separator so it is excluded from
->>     the commit message (Lorenzo Stoakes).
->>   - Indent loop body in macro definitions to show scoped_guard
->>     scope (Lorenzo Stoakes).
->>
->> Changes since v1 [1]:
->>   - Rename macros from *_rcu to *_rculock, as suggested by Steven
->>     Rostedt and acked by Thomas Gleixner, to avoid confusion with
->>     existing *_rcu() list iterators that expect the caller to hold
->>     the RCU read lock.
->>   - Improve the comment on for_each_process_thread_rculock() to
->>     document that 'break' only exits the inner loop and 'goto' is
->>     needed to exit both loops (Thomas Gleixner).
->>   - Rename the stale 'unlock:' label to 'out:' in hung_task.c, as
->>     noted by Günther Noack.
->>   - Clarify in patch 4 that page_pgoff() is safe outside the RCU
->>     read-side critical section (SJ Park).
->>   - CC all relevant maintainers on every patch (Lorenzo Stoakes).
->>   - Drop the mm: prefix from patch 1, as the macros are in
->>     include/linux/sched/signal.h (Michal Hocko).
->>
->> [1] https://lore.kernel.org/all/20260904083001.553587-1-ye.liu@linux.dev/
->> [2] https://lore.kernel.org/all/20260813092933.562028-1-ye.liu@linux.dev/
->> [3] https://lore.kernel.org/all/20260907081334.1152889-1-ye.liu@linux.dev/
->> [4] https://lore.kernel.org/all/20260911075800.491472-1-ye.liu@linux.dev/
->>
->> Ye Liu (15):
->>   sched: introduce for_each_process_rculock and for_each_thread_rculock
->>   mm/oom_kill: convert process/thread iterators to for_each_*_rculock
->>   mm/ksm: convert process iterator to for_each_process_rculock
->>   mm/memory-failure: convert process iterator to
->>     for_each_process_rculock
->>   cpu/hotplug: convert process iterator to for_each_process_rculock
->>   freezer: convert thread iterator to for_each_thread_rculock
->>   hung_task: convert process/thread iterators to for_each_*_rculock
->>   locking/lockdep: convert process/thread iterators to
->>     for_each_*_rculock
->>   rcu: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   sched: convert process/thread iterators to for_each_*_rculock
->>   tracing/fgraph: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   unwind: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   fs: convert process/thread iterators to for_each_*_rculock
->>   lib: convert process iterator to for_each_process_rculock
->>   security/landlock: convert thread iterator to for_each_thread_rculock
->>
->>  fs/proc/base.c               |  4 +---
->>  fs/resctrl/rdtgroup.c        |  8 ++------
->>  include/linux/sched/signal.h | 26 ++++++++++++++++++++++++++
->>  kernel/cpu.c                 |  4 +---
->>  kernel/freezer.c             |  4 +---
->>  kernel/hung_task.c           | 11 ++++-------
->>  kernel/locking/lockdep.c     |  4 +---
->>  kernel/rcu/update.c          |  4 +---
->>  kernel/sched/core.c          |  3 +--
->>  kernel/sched/debug.c         |  4 +---
->>  kernel/trace/fgraph.c        |  8 ++------
->>  kernel/unwind/deferred.c     |  3 +--
->>  lib/is_single_threaded.c     |  5 +----
->>  mm/ksm.c                     |  4 +---
->>  mm/memory-failure.c          | 16 ++++------------
->>  mm/oom_kill.c                | 20 +++++---------------
->>  security/landlock/tsync.c    |  8 ++------
->>  17 files changed, 55 insertions(+), 81 deletions(-)
->>
->> --
->> 2.25.1
+> Since commit 77142517990f ("shmem: update memory reservation on truncate")
+> we adjust the commit charge on truncation, but not when writing or
+> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
 > 
+> Let's fix it by sealing these files against growing and shrinking when
+> creating them instead, similar to what is being done for SysV segments on
+> hugetlbfs [1].
+> 
+> Truncating such files and writing or fallocating to them beyond EOF will
+> now fail with EPERM, and F_GET_SEALS will now report these two seals.
+> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
+> shouldn't matter, as obtaining an fd for them requires
+> CAP_CHECKPOINT_RESTORE.
+> 
+> It's highly unlikely that any user would rely on this: e.g., CRIU only
+> maps and reads these files through /proc/<pid>/map_files, and only
+> resizes memfds. A search didn't reveal any other relevant cases.
+> 
+> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
+> 
+> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
+> 
+> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
--- 
-Thanks,
-Ye Liu
-
+Make sense to me.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
