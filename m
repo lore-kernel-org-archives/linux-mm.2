@@ -1,120 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F52A606A337
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F3F5606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G5XknuTA
 Received: by kanga.kvack.org (Postfix)
-	id 591DD6B05B7; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
+	id 9721E6B0660; Wed,  2 Dec 2026 11:18:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 541B66B0630; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
+	id 949796B0662; Wed,  2 Dec 2026 11:18:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 409AC6B05D0; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
+	id 838E06B0663; Wed,  2 Dec 2026 11:18:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 20F6B6B0668
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:10:56 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 27B001C3A66
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:10:54 +0000 (UTC)
-X-FDA: 85499531628.09.591081E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 625FE20011
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:10:52 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AakGL98x;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796227852;
-	b=kwZ9B7La99ENzYLUk7bzhO/39OYZYz/5VcK+vdizJa0Yp4B9MSwVltsNggYMDZj+pSlEgG
-	TcyRwEZj72IcUIh4eBuSql8pRSwjiIsSVeX7CDkKldzMekM5G7kWrqKpHSYi0Qdka17nb1
-	fwmbzzfrAl3J2bTRPOOGpER15rkDhLc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796227852;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 0F9D46B0660
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:18:02 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 723FDA03EF
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:17:56 +0000 (UTC)
+X-FDA: 85499549352.17.EFE6506
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 753AB180019
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:17:54 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=G5XknuTA;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf06.hostedemail.com: domain of chriswiseman@google.com designates 209.85.208.180 as permitted sender) smtp.mailfrom=chriswiseman@google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796228274;
+	b=Rv7TZiQgsDNlwATnlpoJDUv5V5YjNiJI2XNMChJxFHULRn8NJFOjNZgBKPdxgfJR9Rg83R
+	3UQdRZpmCMEFmmRvkX/ngq1LkYDYnZvWINg+QK48fTYBX4hmlfTtwOPsGt6e96e8VOTSLs
+	kwngkvh7dPISlDRy3H+30Z2zI5iAT5I=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796228274;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
-	b=Zh8uTYmBoJ2Vk/HMu/M8ZOoOT3ehA1HK+X7ehGKjfWBXfAOVS7HmnsZQP3hm+WNmVhE/6v
-	BUpfwHIz6v3uJEVdgR2zwSyNhrswhOr8N99jOIsiAiS/5B46SH3n/i8puIQRMfca/2ViAC
-	Tq01PzdY8h3FpWAHlE7If1RZ3Ln0A5Q=
-ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AakGL98x;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of chleroy@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chleroy@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B758A4137F;
-	Wed,  2 Dec 2026 16:10:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049141F00893;
-	Wed,  2 Dec 2026 16:10:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227850;
-	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AakGL98xGF+w8QmFS+Vzqx3f1MWVJL7/57i5OwfJf3AOEUtKo3uB4YRNHaDJzcr2J
-	 aOGIpEvGWh86ARzXOuyPgqqKS11Mf6KMZekxzTxaGn/fOdq0Q+Ih/rTrnG47Am4wBX
-	 0eneGi739ZCMEW8U8Cb+z5Bvlr0Mq11UO42YO1OGOw4WlEQf2J1wzHohwuIoPQIWBM
-	 ZXFsKCcsCcnKszguiL+TXSHsVsUwKKGI8X6NVlCy86hkx+fbfOIbuDhsQxk9bosUEY
-	 bZpqMH+qaNAW/N8BrJloLyNf/9ORZlsi0usjazJFLukdFUIENgofy0Y7vfha68ryWg
-	 imS2TwC4/Yaiw==
-Message-ID: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-Date: Wed, 2 Dec 2026 17:10:38 +0100
+	bh=SUznDsd95xivKZtrM6kSJeRu4SE6LOieoEeTXk9w5zM=;
+	b=K1SBwGuX7JnPSN6f9phBwWB/7a8tti/BTBbVL6J4BMdv3huS9xyjTP5LwV1xI0hTAZBEIu
+	F0iInfH/yC4HinCM6G2VetzOAR1qmgOzqWOA+2ypKxmjHkF3bE8hMoYAz28eGuOj7Q3TML
+	Mjov5M2V2B/l9pGn4dZNfpuOErKG2bw=
+ARC-Authentication-Results: i=2;
+	imf06.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=G5XknuTA;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf06.hostedemail.com: domain of chriswiseman@google.com designates 209.85.208.180 as permitted sender) smtp.mailfrom=chriswiseman@google.com
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ae25c846edso89284891fa.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 08:17:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796228273; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G0xEBeIaScjClxqPjGPSSxlgigHCUeE2BA+ukf924XAz9fag42wCuNNuKpAEy3kTlV
+         gEmTn2w7ubkCSqK2sswUp0KQzkb1sX5amBy+ywuw8dDNLFgeNiznmLWQam4QoA2awcMl
+         i2MfD6xkqtcybOVKMUWbRMmJRT/mncYPfzDQnn22FMQrHTzCXAlyjW9J3+BrOieNlawQ
+         JhZoBVRF8XOSp3d3cQdL2WWvydMuPA5vZpdqHjxsskpO/NYLuxZVE8gB5j24YjU+IbrN
+         //aROkW2oRxzAB8/meGTDM4f/lzuUCWnh6B5X3qHNU2eZ9g+YtfkaH4jJc/d4fhqcTUS
+         IIFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=SUznDsd95xivKZtrM6kSJeRu4SE6LOieoEeTXk9w5zM=;
+        fh=ori61dL7yH1BHI73Re9NOJR91uZNaO9CbLxO9LdAGu4=;
+        b=h+ca+lR/uy42iYbRh/QQddFBmzv7OGlfEnhbNOL1c4c1nda24zutvQXdOyGYGV0umK
+         PfC7bQXuYYReoKae1RKBkzCF95pmqRmx5zMOhdhlixfOKY8z1kJxx8g2ZtBUX7LSbmFP
+         VPcbKuXm2sWaI5rraCNBJVgqmz4rcAHbjuJyuEPQnGtjKrcLRWPUZRX7dNZyW1ntdhbz
+         3TDarhk4fsdsqY4ueMFGWbG1M3/kwW7qIxgDEy1/9oyEFgk8vwnOV5qgaFUHa1d8ED3M
+         oxkq9WgAQsdQmKTOP+HOYct7F+3D0Si6GNXvBhc844+lusNaGfl4QU/0H7F68Kah/T+T
+         CeLw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796228273; x=1796833073; darn=kvack.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SUznDsd95xivKZtrM6kSJeRu4SE6LOieoEeTXk9w5zM=;
+        b=G5XknuTANXHfXGPpBUaAzPvh2vEwVE1nk43fx4JHLmCx4KHWA6imsjVJmHaYUBRWSh
+         KZ7SDFvP3kd+OxmJHxgGcRWh1czp1p/KjkQ5gHZqB1sQ1gIaq+JQ3syyDSonvJfTNmrL
+         oHjh9O7AkOdronwSbYJX3KePxjW0uzRWSB/i71CDjYuW+yrnMiFIsJYKacFfChZZHQuJ
+         jxePKfkVk7eAsZs+nisWc/70382OvVyYhWPI2xDypSQD0FAXk/A4BW0JRpAs+22Ia8SQ
+         Le7vutJVNSIX8ErvmbS4z2v9qLcRDsFbdXhR4bRQRsiWWZ5JDSN2YjHsJVAyyp89PWN6
+         yoaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796228273; x=1796833073;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SUznDsd95xivKZtrM6kSJeRu4SE6LOieoEeTXk9w5zM=;
+        b=NIwW+ZlH8jXSnj4znRbGc69R9MtfyLi0OeSjy5nrK7tPlt7VTFZ5f1JlJUJYYEVRA5
+         B5wmjJ8HnsAdufIdqkTWOEoku85EKtVSqv7g2Z5jhAIs1rmmdF4AAoc5tn+fRX7ZbKh2
+         uBR12ih4iH9gUroUvsyvckFg14rfg8yPZmMtRONBvImqIYkkn1LqcU3Q7k0SPPfFjWHq
+         XjOiHKDqghFecmC+wYYYs7QpgEvwT/EyWZpbYvwvrVBK0qIkvWwd/n5LV4pIewve9/aH
+         P1cli+eZFF0ub1iFJMeM8+k1JhlKy2O4KAAWWeslZI52Cf4OhyCK7+eagO6zKYG6hdFm
+         02kw==
+X-Forwarded-Encrypted: i=1; AL+hErG8ZS/SneftVrelGIQ71wbkb9lXoFiduypiaBvGOcfYC1xRfcNQUwR0jKSSzyT1KB8t4yEIuAx31w==@kvack.org
+X-Gm-Message-State: APuU4Z+ymCUsk8RBQnnRG8XEOVc3oHW+gAHUq3TT8Re2jreUoN/qpRDj
+	x0YNAGmEYyexBGIO7jXQu2EKLJUw70MEcF3Xbgyfm6rLQQL3XYZs0xmY4ui6JqeIVV5UQJwwX3M
+	0zePVghvUcEA7dhLTWmR2K/aFsNnfxhJeZYQGXONG
+X-Gm-Gg: AZFdTZdHkz0y96pwQ+k5KtugOtN4EpIJz2vKLmmFCAkxLdTwIb1/x49uz3azfi//r2a
+	oHVaey91HpIC0Vb5toIwv1dgsCawuGX8JXy7JOen4BOdiAgqvphNDLlOKffUVbv8jckRHqM00NB
+	Z3rJ+vF2fy2DAvOS9FmjlvV0uu5GskI0CXUnXCUFr8M9NFv5xelYDyEeraFQVPLGl+VbWplW4zP
+	L6JgiSbN6VDQi9D/p04SWBmWz2xTRYaPcxFSyS+18DEvFzHpGzaW9GsLdW/7CD66Wf9VuIzfz6w
+	9IJsVv+b87xswv1ZtLdie49bT6RB1y32VpMn9R6kexK8E8tFzEAYfJvLVrtMahTAD+4QdoNH2ef
+	jDxQ+62rtHtdGWX4fmfzmmwA83IuVyqQHg6gluGLz5IOvsqbTQOI4Ewfpav5EK9/9nsrB+pc2Md
+	vzvuiYBn5re7Av57xiVqzb+/eh7VprowuU7YRLmYcctaPKclETFvD8z2wiVHLsOE9248O4r5+4
+X-Received: by 2002:a05:651c:a1a2:b0:3ae:25c8:dc78 with SMTP id
+ 38308e7fff4ca-3ae7fa65f76mr130655921fa.22.1796228272060; Wed, 02 Dec 2026
+ 08:17:52 -0800 (PST)
+Received: from 913411032810 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 2 Dec 2026 08:17:49 -0800
+In-Reply-To: <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+ <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
+ <aw_SotsMY3wHiNcQ@google.com> <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
- accesses without an mm
-To: James Houghton <jthoughton@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
- Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
- Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-13-jthoughton@google.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261202023920.595207-13-jthoughton@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: Chris Wiseman <chriswiseman@google.com>
+Date: Wed, 2 Dec 2026 08:17:49 -0800
+X-Gm-Features: Aa3M54oZdztEZ7opV3_5UcFmYKTzTd4t0giYGIaszcCkC0G08QfxBJHD-N5g7dQ
+Message-ID: <CALdCroraufkSrg=gnszRrpODLzrRzKyFEWhGHgpnnm-MCQLz4A@mail.gmail.com>
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+To: Barry Song <baohua@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Chris Wiseman <chriswiseman@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Minchan Kim <minchan@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
+	Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: multipart/alternative; boundary="00000000000019c06c0661a8fca1"
+X-Stat-Signature: 9zf9w1cmjsrq4f1cp9eoamjciinyra8j
+X-Rspamd-Server: rspam03
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 625FE20011
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: zx95erzpjuszmbmazj8p173dbrcbuhew
-X-HE-Tag: 1796227852-362323
-X-HE-Meta: U2FsdGVkX1+VyviF4ujKZLGQwWsKZCdI8s/36pNQ3fgvWHj+AsOlSOufFH8EuQu4Sv2ptqpevN+klml4ZVSAXXPTa5akRGRijVemXeEaQTQl5SJBWqoONamdzLrQ0g9jytI1EytvC14k4KmLE/Q62urNnrfuTDq24ZexY8H752LNjMYS2JHRVgdy07s/30OcOfL3HuUjvjVFuScUc5rUU3xhyod5tRZeRDLkbe4xuujrqeNsHqRwqR5dpXUuyIwtI7KejL+08S17KFG2vigTgJt94DKNJRfLwMkooyLUxhdBXjrjzJkgxIWXJv136jSC3G+hKLfgYzo/COtLBsJZEPRwJifKMox1MZdADtZ6DtvB7C7cj8n0/6wGMXKWjnDNVdVDYrlSqYArquW1I/1c0pKgt8IfbII0FIcRa13VVbW3qWQPShVLpIOvHxsAw/E8Ul8DJUc23wVYkjMJ69cB3JUNOen8x5oq4JygmXtz06KY6G/A2ISkJC49jMhTCY7w5ZL8dMoYapR1L96rNGnaAxBjfwefW+xstEpDMQdA4zoT0O4uaKYmmmrn56IN8BOioM3Wm+aHzsjtIXl6PDY8WIbKgbgy+pk93dYsDv4mp4o1M1p4LhGJOPeNcHn3UlA4qXQAFC2C4/z1rR86htccnxJ9838GJhcoihC7Q5EvkgWOBriXu/M/I7kKrba3vrwRcSYH5GQ9GHqOM8BVZG16XPbk8mdDWBPhCy8q/JmTCf6AVF2WH/eQwwGpLsMdedwum5DXUweYuBZV745tyLYSok++e4ABF2oMTKy2LVnFzWQu56Q9Lpxj1DV+U1tyL5Sl0QNszvjfzZ2Wq/ZVsaD9HyeJPeaz3uom2wEkBT+c1lDOZuCn/djhQafEZ86DpQ3ImST3qPks1GMddEk34gIVn7yxqxKrTC6I0cpG7BnEBlZpndOo4ZzY1ys3GMzlPeKjT5tk6PP02srBz98Blg5
- S5EMKaDD
- 6DAFnFV29kVrzYfoj9+p04Jw69StZyXU49p1W/ttayZnvQDNETHAcIKd//dSRBSR4vs9jmkS68li6keE5icd3FBnS2vvAaIJibyvp/7j1UXClAkWfNpHCrCQHr4dJ6amM3pDPWPEjnxw/kIwCd94YQN55+EfkxK/wsRjPLNDsyPtOAhUyiEF0cqzPeB4+2g+uySSc02qkcTqw1rzVOjFuqMThKRMZ1OKtxYVuxg0dm7MiY4Td+07VvH+HHSaDSWzKXCYagANbrT/WzgZmrhXC0JYyKl8+L5Y5lXxuo0RSn5ZEg9Gd2kPLn/hYMoSwVbSM8QM9leisjjjtLwaGo4s+hEh0ZERDbk7un524S7U28u8F0B1raNMjx/uGCvKQd/H885agkJSj7/42ef4ZOBhZLPey+GPNMAVAPqUreEK4A57EZbaK7yFQPrMAme3iD96eB7pbVOhGFeXLIEm7bd651egbKkrj6BUITJfqZ1Bzf3ZTlvTzghDp/9BjGr4VThet4pDU
+	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 753AB180019
+X-HE-Tag: 1796228274-371581
+X-HE-Meta: U2FsdGVkX1/VOB3waPAd6Pzyj2uBnqgXC0vmLVPJRWk8Rep8u8HqFrkZxzVvCcM+e6ioyybuAd3W+HkOb/35VUWrcuPrH5KgVwfo6bvlWR8dW8vL9I2Mp+x9K2Ydi3ccWZz3JzdxY0iA4530yleKME37OCPrXelWvHIbJZEG9fpEpT/bmkF9mt44Nqzd/j/nIQg8JxXwT8ETZImv0Lj9D7a09FKdI/6axuNoUTeWhdW+PIvIfXBJRCt/bjGQsqUc+yRxzaPhHkex/i41g9pgzDlanmOrMzP8Qind5KRAx25Egt+UfeWVGz8lYU9PMPjuXwrtGhK3bZx8lezBeZjy3O1+Zw63l3cjrNcjkMuNk68MPZstcjP8+6DepQtKmSTxvNcExJa3cHEGoAOzM5i/MJ7zNuBtQlZHoJvTht9nfei7XOQu/LmwXOw/M0PUsSMBXbuT9DyrZ+N/uskqKA/ZTAhXN+hN5Gw77MdeEYs6K4zna7gTvm8hxwOH/kMAXIEfIbwYdqvXPAqkoBoMYfz7zSNy6dWoUyaobY8Yj89eZ55lI1A+OhdbxhGfH+JoGBdV1UTSBt8VmK8RCxtxNl8ElWuBom6fTAjJyX9fF4M03ClayA7R63nvQcyWn9jr0gb1UBTu5VSAALRRkd5++DA47NZyVAkHWjgL5sO69v4yE6Exu8UDwuagyiVHaJHw8gSUDaxruovNWxBjIITaRiLMFOZQT5b4dZrvHES9NPDsRJ81/JI3oF/PHVz/KnFXCEL+izRHYLz+lkL13OFYk7JuF7nNvw906Uplj1pUW8VToaAJOsJQ6MbFx5GWL+Dnb0DZ64TwTcIAa8UI88wF84m5mA5M9XILsV2pfWBYbmAn9aJXEK3iFUddXgyjBxEkRkDR6wq2s9XOzcXzW117cKMGcXCWEEEB4R3HzCukapQ6p0Rw2LQQS2bS4/h78qq9EuCUKOxBXOS15sLvfcbXPvJ
+ mNtRDsRy
+ T9mhBYJ5L4n8QJWzHj6iyreZDZ2w0iaZGxI44fAQNnJuJn1b529TdGQPDeCqrxKHt9C6sDuEs80jwIHV9XWdei/SaPkTrDVXVakX2lvXw2w1tr4wDXXzIDW+Lf0EsefnP76MDqIHU6bpPVqvEnEKJyuilnaO6drUJUBr3x7Hrkb1GEoirGKBOeV04JTvN8rjyV56BfQ+Va6eCUpxUVFPaJtXtS5aNFP2S80W1vQTFHfZ01osEHFmL3Z99Lf4bdt+QMgj3qpNpo6SCYLx6c3m46ezbkDlgTLCLDRq7G9Ld2qJKczscL3v3b9JuepySXtGl2IB//nHK8xSrUhn+lEAUBXkjCChaF9CqfCe4mgD1WPZ1iO3C8G1dYDZSh6fxpZude7R7jy5jLyYzwQs7K6jrQKHm7zA8GyfERgNBbPeI/AnGXIWBdwPNvpP8LLsdvryBkd4Uru3e0WEWJOPtVBr7NJC+OvBwYXVIbov+b2nIUbQIX3jDjyEw+Z0FAuAZN8A/0R4J2VrbdKydxtKSVeH3lWIdiKqL/nXKwUglWnit6gnVc7W0LD3eWsKscL/6El/ODz65y8rTd3Ds229rRvmoKLQs21DvP6sKv+TXF1BfqztI9zahx6cfhfJl64pTnRZOEncEO8ZKfBbM7wOu5WkxA0kxNh1CEWUCb8FWnFqWrPt2anQ+NYDYVrQ/iWx/Iku9FP/9YCMSnV4BmNnlVSMvjAt9/vTxoxN93trQywK2xZ5hE4BaTKrJPEcijS8JBgTB2PwmlgcCQkNeOr706me4I/m/KqywuYNWc3ER
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,29 +148,173 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--00000000000019c06c0661a8fca1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Barry,
 
-Le 02/12/2026 à 03:39, James Houghton a écrit :
-> __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-> access_ok(): they rely on the caller having called it earlier. That
-> earlier check may have happened in a different context, e.g. KVM checks
-> a guest's memory slots when they are set up, and then accesses them
-> through __copy_{from,to}_user() from whichever task happens to run the
-> vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-> these accesses.
-> 
-> Add uaccess_should_fail(), which combines the NULL current->mm check
-> with the existing should_fail_usercopy() fault injection, and use it in
-> place of should_fail_usercopy() in __copy_{from,to}_user() and
-> __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-> should_fail_usercopy(), so only add the NULL mm check there, rather than
-> start injecting failures that some of its callers don't expect, e.g.
-> __wp_page_copy_user() warns if the copy fails twice.
-> 
+Android's memory daemon (mmd) doesn't trigger /sys/block/zram<id>/compact
+today - it only handles idle writeback and recompression. Compaction can
+still help during quiet periods after swap-out stops (that's the ~10 MB
+zram drop after manual compact in the commit log), it just hurts active
+faults when run inside the reclaim shrinker. If field data shows
+fragmentation lingering when idle, triggering it from userspace (e.g. mmd)
+is the cleaner place to do it.
 
-Instead, shouldn't we try to get rid of this unchecked user accesses 
-completely ? Linus started already to try and get rid of __get_user() 
-and __put_user() completely. Shouldn't we continue in that direction ?
+Thanks,
+Chris
 
-Christophe
+On Wed, Dec 2, 2026 at 10:21 AM Barry Song <baohua@kernel.org> wrote:
+
+> On Wed, Dec 2, 2026 at 4:14=E2=80=AFPM Sergey Senozhatsky
+> <senozhatsky@chromium.org> wrote:
+>
+>> On (26/12/02 15:04), Barry Song wrote:
+>>
+>>> zsmalloc registers a shrinker to run automatic pool compaction under
+>>>> memory pressure. Because zs_shrinker_scan() calls zs_compact(), it
+>>>> ignores sc->nr_to_scan and compacts every size class, taking
+>>>> write_lock(&pool->lock) and per-class locks (dropping them only when a
+>>>> destination zspage fills or pool->lock is contended). During active
+>>>> memory pressure, swap-out allocates concurrently from the same size
+>>>> classes, so physical pages freed by mid-swap compaction are immediatel=
+y
+>>>> reallocated. Incoming swap-out refills free slots on its own, while
+>>>> shrinker compaction contends with page faults and swap-out.
+>>>>
+>>>> In the RFC discussion, Xueyuan Chen reported compaction stalls up to
+>>>> 269.68 ms (p95 38.86 ms) on a 12 GB Android device. Testing on ARM64
+>>>> QEMU shows that removing the shrinker eliminates mid-swap compaction
+>>>> churn without increasing active pool memory usage for either zram or
+>>>> zswap, and cuts zswap page-fault latency under active swap-out:
+>>>>
+>>>> ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out=
+):
+>>>>
+>>>> Before After
+>>>> Pages compacted mid-swap 2,218 0
+>>>> zram mem_used_total (mid-swap) 121.0 MB 120.9 MB
+>>>> zram mem_used_total (post-compact) 111.2 MB 110.9 MB
+>>>>
+>>>> ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
+>>>>
+>>>> Before After
+>>>> Active swap-out pool size 95.9 MB 95.1 MB
+>>>> Active swap-out p50 fault 3,262 us 2,414 us (-26%)
+>>>> After swap-out stops (holes held) 44.2 MB 65.1 MB (+20.9 MB)
+>>>>
+>>>> For zram, userspace can still trigger compaction explicitly via
+>>>> /sys/block/zram<id>/compact (zs_compact()), and mm_stat's
+>>>> pages_compacted now reflects manual compaction only. For zswap, the
+>>>> shrinker only reduced pool size after new swap-outs stopped; as
+>>>> discussed on the RFC thread, reclaim-time compaction hurts active faul=
+t
+>>>> latency without reducing active pool size, and any proactive compactio=
+n
+>>>> interface for zswap can be evaluated separately.
+>>>
+>>>
+>>> Hi Chris, Xueyuan and all,
+>>>
+>>> Thanks for the patch and the report. Just curious, do we need
+>>> userspace-triggered proactive compaction
+>>
+>>
+>> Wouldn't hurt to keep it around, I guess. But maybe can NOOP it
+>> in the future (removing zram device attributes is a bit difficult,
+>> we usually give around 3-5 years of deprecation cooldown period
+>> before removal.)
+>
+>
+> Hi Sergey,
+>
+> Thanks for your reply. Sorry, I might not have expressed my question
+> clearly. Here is what I meant:
+>
+> We used to have automatic compaction through the shrinker. Now that
+> we have removed it, do we still expect compaction to be triggered,
+> either automatically or manually by writing to the zram sysfs
+> attribute?
+>
+> I know the changelog already says:
+>
+> " Testing on ARM64 QEMU shows that removing the shrinker eliminates
+> mid-swap compaction churn without increasing active pool memory
+> usage for either zram or zswap."
+>
+> But what about periods when swap-out is not active? Would compaction
+> still be beneficial in those cases?
+>
+> Thanks,
+> Barry
+
+--00000000000019c06c0661a8fca1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi Barry,<br><br>Android&#39;s memory daemon (mmd) doesn&#=
+39;t trigger /sys/block/zram&lt;id&gt;/compact today - it only handles idle=
+ writeback and recompression.  Compaction can still help during quiet perio=
+ds after swap-out stops (that&#39;s the ~10 MB zram drop after manual compa=
+ct in the commit log), it just hurts active faults when run inside the recl=
+aim shrinker.  If field data shows fragmentation lingering when idle, trigg=
+ering it from userspace (e.g. mmd) is the cleaner place to do it.<br><br>Th=
+anks,<br>Chris<br></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" cla=
+ss=3D"gmail_attr">On Wed, Dec 2, 2026 at 10:21 AM Barry Song &lt;<a href=3D=
+"mailto:baohua@kernel.org">baohua@kernel.org</a>&gt; wrote:<br></div><block=
+quote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1=
+px solid rgb(204,204,204);padding-left:1ex">On Wed, Dec 2, 2026 at 4:14=E2=
+=80=AFPM Sergey Senozhatsky<br>&lt;<a href=3D"mailto:senozhatsky@chromium.o=
+rg">senozhatsky@chromium.org</a>&gt; wrote:<br><blockquote class=3D"gmail_q=
+uote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,2=
+04);padding-left:1ex">On (26/12/02 15:04), Barry Song wrote:<br><blockquote=
+ class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px so=
+lid rgb(204,204,204);padding-left:1ex"><blockquote class=3D"gmail_quote" st=
+yle=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padd=
+ing-left:1ex">zsmalloc registers a shrinker to run automatic pool compactio=
+n under<br>memory pressure.  Because zs_shrinker_scan() calls zs_compact(),=
+ it<br>ignores sc-&gt;nr_to_scan and compacts every size class, taking<br>w=
+rite_lock(&amp;pool-&gt;lock) and per-class locks (dropping them only when =
+a<br>destination zspage fills or pool-&gt;lock is contended).  During activ=
+e<br>memory pressure, swap-out allocates concurrently from the same size<br=
+>classes, so physical pages freed by mid-swap compaction are immediately<br=
+>reallocated.  Incoming swap-out refills free slots on its own, while<br>sh=
+rinker compaction contends with page faults and swap-out.<br><br>In the RFC=
+ discussion, Xueyuan Chen reported compaction stalls up to<br>269.68 ms (p9=
+5 38.86 ms) on a 12 GB Android device.  Testing on ARM64<br>QEMU shows that=
+ removing the shrinker eliminates mid-swap compaction<br>churn without incr=
+easing active pool memory usage for either zram or<br>zswap, and cuts zswap=
+ page-fault latency under active swap-out:<br><br>ARM64 QEMU (Linux 7.3.0+,=
+ zram0, 16 boots per config, ~240 MB swap-out):<br><br>Before      After<br=
+>Pages compacted mid-swap              2,218          0<br>zram mem_used_to=
+tal (mid-swap)     121.0 MB   120.9 MB<br>zram mem_used_total (post-compact=
+) 111.2 MB   110.9 MB<br><br>ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):=
+<br><br>Before      After<br>Active swap-out pool size           95.9 MB   =
+ 95.1 MB<br>Active swap-out p50 fault          3,262 us   2,414 us (-26%)<b=
+r>After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)<br><br>=
+For zram, userspace can still trigger compaction explicitly via<br>/sys/blo=
+ck/zram&lt;id&gt;/compact (zs_compact()), and mm_stat&#39;s<br>pages_compac=
+ted now reflects manual compaction only.  For zswap, the<br>shrinker only r=
+educed pool size after new swap-outs stopped; as<br>discussed on the RFC th=
+read, reclaim-time compaction hurts active fault<br>latency without reducin=
+g active pool size, and any proactive compaction<br>interface for zswap can=
+ be evaluated separately.</blockquote><br>Hi Chris, Xueyuan and all,<br><br=
+>Thanks for the patch and the report. Just curious, do we need<br>userspace=
+-triggered proactive compaction</blockquote><br>Wouldn&#39;t hurt to keep i=
+t around, I guess.  But maybe can NOOP it<br>in the future (removing zram d=
+evice attributes is a bit difficult,<br>we usually give around 3-5 years of=
+ deprecation cooldown period<br>before removal.)</blockquote><br>Hi Sergey,=
+<br><br>Thanks for your reply. Sorry, I might not have expressed my questio=
+n<br>clearly. Here is what I meant:<br><br>We used to have automatic compac=
+tion through the shrinker. Now that<br>we have removed it, do we still expe=
+ct compaction to be triggered,<br>either automatically or manually by writi=
+ng to the zram sysfs<br>attribute?<br><br>I know the changelog already says=
+:<br><br>&quot; Testing on ARM64 QEMU shows that removing the shrinker elim=
+inates<br> mid-swap compaction churn without increasing active pool memory<=
+br> usage for either zram or zswap.&quot;<br><br>But what about periods whe=
+n swap-out is not active? Would compaction<br>still be beneficial in those =
+cases?<br><br>Thanks,<br>Barry</blockquote></div>
+
+--00000000000019c06c0661a8fca1--
 
