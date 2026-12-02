@@ -1,83 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63394606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 13:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59471606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 13:41:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/TB3/bz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHhabhzd
 Received: by kanga.kvack.org (Postfix)
-	id 7E5BC6B061E; Wed,  2 Dec 2026 08:37:41 -0500 (EST)
+	id 332D86B0631; Wed,  2 Dec 2026 08:41:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7BCFA6B0630; Wed,  2 Dec 2026 08:37:41 -0500 (EST)
+	id 30A4E6B0632; Wed,  2 Dec 2026 08:41:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6D2886B0631; Wed,  2 Dec 2026 08:37:41 -0500 (EST)
+	id 220146B0633; Wed,  2 Dec 2026 08:41:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 401BB6B061E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:37:41 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id CCFE6802EC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:37:40 +0000 (UTC)
-X-FDA: 85499145480.02.47A7388
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf18.hostedemail.com (Postfix) with ESMTP id F1BD51C000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:37:38 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/TB3/bz";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B77916B0631
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 08:41:04 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5CA741A0319
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:41:04 +0000 (UTC)
+X-FDA: 85499154048.30.E760DCD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 8657614000F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 13:41:02 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mHhabhzd;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796218659;
-	b=YpFiVurdp4z8ZM2DQViNzzmsyL/qdW27gspg6L6chzakI2mQXwRIpg3rhTT9ieyNSoiASH
-	IGrsCFo3d2Boat3Fbx+LMjmoGh65fMrlHDbVF/1edhbv4KULNpdsYfyqtOfE8mBsE3XniY
-	lomExhRUGlKLHQIwwXObK41KBinaAnc=
+	t=1796218862;
+	b=JO/9ueDrj7jcq+cdivag0tEcCouxr5y5rtqqxyzAknSxLPkguCj5zkyK/31tUqU0dIVx7s
+	4HVoWnT0uaPefdit08O0xIIYXaZ3JiYfjQUOaK2oANUHB6YCL4XJs7clmD5GaCKt8xjFX6
+	ePBBq3X93jkB03/ZcXm9OdpPmAHgdQ0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796218659;
+	s=arc-20220608; t=1796218862;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2hDiGq7jSgNcgszfeZ2X9aDULK3oaWu5xqYXuOVznis=;
-	b=lYJOKxbOnwpmtQXNIt2ZglRAHvnozD8vQpJoZr4+aAKp3Z+Vssjlj0ooZRK6CdidI3WNoo
-	jX3YL5QlaOPym/tBgZu0iG6GyjfXXliT64XpxI2YnhQIIchJ6wkMfCUInmPdCreTz0vRmK
-	Rzc5YdiBhBAplBsxpDnZYgJ6ZO9jC9I=
+	bh=9TM0yyhTTGVh1LxSaQDIQVcSQKlwBHUSNHstCPlJpZQ=;
+	b=Q7Yge23aSZoVgT+6jn9lR2ZXoBZFKDdpW7EVYQ7xQkUmmQ2raU0opjKoroO8frvAG4m/YK
+	65TX7p0byXDTLrTw7htttSOKFsNcThloDviVe5mQouAVuDn/aol3475OLXG73wXYRDpPxo
+	DjkPJY62zdGBjn1bGoT0rJWgW4qsQJI=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Z/TB3/bz";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mHhabhzd;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1A8E243866;
-	Wed,  2 Dec 2026 13:37:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E4D1F0089A;
-	Wed,  2 Dec 2026 13:37:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EFDA061F39;
+	Wed,  2 Dec 2026 13:41:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29811F000C1;
+	Wed,  2 Dec 2026 13:40:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218657;
-	bh=2hDiGq7jSgNcgszfeZ2X9aDULK3oaWu5xqYXuOVznis=;
+	s=k20260515; t=1796218861;
+	bh=9TM0yyhTTGVh1LxSaQDIQVcSQKlwBHUSNHstCPlJpZQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Z/TB3/bztxHVq7vX+hpT5Y/FrvTtA07PKCGjmwzZRAx3k/O+zsKqAgLBq5M98Hb5x
-	 1r0Mp+pGuiP5smL9OhRL+foQ5NNvS2bQ+Lsgn9t7ToX4eUi3jMvNLEjxsR4FqtLTUe
-	 4tha4vmgKGzMpqsuV6Icl1H3bUJdxbHhQrZ7rsE+Pd7elrZ8p388A8/+GSLjjzVRtb
-	 q4sV68uvO0LserOH0ZAbuxykWIqXz2NUOYwro4Np5gf8sCvoEUvMEq3Wn3jphFCuHx
-	 1aWlx/yyro7Nwrv1yffZgv2dQJr+ttJ3snUqV7FyHHIkmIgp+SvPXi5jCgZMHZrnYZ
-	 EAQJkWUCTJeFA==
-Message-ID: <42981348-b693-4374-b8d7-3520835ebb5f@kernel.org>
-Date: Wed, 2 Dec 2026 14:37:31 +0100
+	b=mHhabhzdydNDvFhzpdZypA723HznNYgbQ9oRv9KedYqEGGcZr5Nt62Y3jYt+2pTOh
+	 c4GbQLQGjPfj7Ll2tmDjtvszxsL1AERLsjh7lTyWCCn0Hw4k5rDmNfy6tv+HLYNjlG
+	 /tuZARqKE3/07cMbaqcpgEB+o8wuldvCMalF4bWtfOKEThKoqTA+VPP6wye8LzBOOI
+	 kVGetemPKu24ZcYn3JosPLexLJXNbMasnlke9No7koJhJ9+lElbQi1KrScIXJL4Xuc
+	 MQr5Wp1c8zVrtN4cV1NyWNGMLYXvAr6raAUJ0hDjWllmgKGub/LHDCwR7ikwxMcvcw
+	 S3FZL0WVUybkg==
+Message-ID: <b1f1a57f-291c-4543-908e-20f055c60795@kernel.org>
+Date: Wed, 2 Dec 2026 14:40:56 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
-To: Harry Yoo <harry@kernel.org>
-Cc: Jialin Wang <wjl.linux@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Khalid Aziz <khalid@kernel.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kas@kernel.org
-References: <20261201154606.548937-1-wjl.linux@gmail.com>
- <5cda167e-4e2b-4267-b6df-a85242684de7@kernel.org>
- <aw91lU_1m__NsxVN@thinkstation>
+Subject: Re: [PATCH v2] tmpfs: escape the space in the mpol mount option
+To: Yifan Feng <evanfengff@gmail.com>, Hugh Dickins <hughd@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Gregory Price <gourry@gourry.net>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261202001843.71256-1-evanfengff@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -124,21 +119,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <aw91lU_1m__NsxVN@thinkstation>
+In-Reply-To: <20261202001843.71256-1-evanfengff@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 7yyxizyzgtp1qa54nrqnoh4bu6jc8w6g
-X-Rspamd-Server: rspam03
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 8657614000F
 X-Rspam-User:
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 3fnhwap6jycdogc7q6cgzeet6ouddhou
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: F1BD51C000E
-X-HE-Tag: 1796218658-473990
-X-HE-Meta: U2FsdGVkX19jddoYQFiHUA//KX4S4g6tpxMqut6h8JDFe545c++xAABXSd79gI+zaiKCJJ9ws/nVBpLat8ECWVxJVXNukPThiF4DXKOl1MRrJYiaX5p0GcvigSH+RM9Ic8l9ymP45SDiIKeJDbE+FlkS1KvxEtDMz2VClshxLCrz/GItWUteg7zsrKeA4DzyfAXWm+ghK97B8gErb5NlmqaIr3kMdgiTNtVQVSKVO8v6jkEr5N+GDuuBfiZMWiuhelfjM66XpdKIoOH+TLfQi+gku6Ilyynt3giKg2Dc9XEIVu7PvYTGIn0JRFpAgdBFV9P17nf/kJNst6hrk/80gsoE+PqEQVrTkgI4qAJ/S30SFp1WDHtin7JLX2YfNRDUpgQ3FTLS5mR3JcvPYlyXi5m0ZLZcz2S/lHu8FthVIJFCl5A1/J84B8HdzRBBLUZO4Xj7k6FTrpa+rd1tdpa1e9sBmxMvdUa5plGDp3fxDA0uBR7kqVTCd8zkQ5PWiENTK7Z9K9s49bFYMOPFBbi33J5nekic6i7zETILK7Y+AQfMPFlZIXBsi4T7bbQmPww3D5unOXS+HJ9jWeYqj1Y74lKM812b7tzuDwjnSYEY+hkLxLC1lUvIft7vD/JAyaD0gOSoVbDdV4uRuyifIMEZ1xELybo/YeazxWJbMS1jQrAi/etsYw7nQ5oSb2v7RMG4LKWKd43pnGAoVcyVaGFYpFHqxpf27IeWBojCjfsVZG2649HqOSaofHUj9z7p86KTc9vjF/+LQLC9XW73FiMsKG7sP1QBiQ8pukmfOchCdq6puZXBlbgdpIFKf2RjJ7+TlN1SPbtML/ZPmQloUbqbC2IZt/0Gn/p7n8A3JqmMXetjN11yjPLrM6Se1cLeWueXyFbxPjr4MLeDQTWtB4+uGGsGajZF8P1vXdjO4+zJaWTtseJ3XnbbURZmepnaU6gxdsL4leGOIOGS6cwxZES
- 5I2JZF0D
- G/j4y4sK4cVDpdOMhVFGfjvV7PnaXP/NVopd/MhIoPXFkk9mv0o7NV1/n6XFZJi4N1U+2rE0RiAks3oTWSmx9biuLioD3RMZR8F5XYmFIDmPvI39xTs4y/kaTXsklKAfwVgEM5p8MLnY8y8cwYShf6mrBZjPa1JIQA+Lj2GqO4Wx7BzsHFDZNvys8Yw3ExR9dmCdObWyC1gahtFbzuCb2NCpeHkWqwZ07L5IOpLxQG5LuIY/U9mXc7nIZS5mGMO6a1tZP7WIb+i10Tb332PISck4Hi95W9tJDhwgM25qQy6px13UfWEEOgld7dEhSEF3HyN/jTEYeieDX3kRLqefaRw/aCsB85JfBcs23OcHiy+3RyuciOFNFEXTQK+YuDBPLIhvj7NatV3FxazqHHpxHz4nUHDXjppDEynErMUdPeZqSGE+BaFnbctPV3d4dJpXMfcfBkDxuRKGdQQpi0OywPPXl7V7/vyJ2rlFR+X7fefy7QepfS7+9vRj/2wFUtAHYozNToYCSUgOY6a7/e5PcH3pr9KFJaWw7HKh029OFhQUF76mwoHxqtodZqQ==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796218862-586404
+X-HE-Meta: U2FsdGVkX1/OJTgEQszmSM3TpgXJjuI/tSXOc7hbuCpnnriUDJ/qWImQeiA9Tah9/SdlnmG6/3ZAXJ+8zaa24nHmbs+rf373b0YUMaGTc8AAb48LXS3SRiFz3rAfpB5/7OxSjodA1Gb9cWBC94upnftpLFMoOh8+OMrWlekp8GFAKGHmV3Gw0Cw/CkBVLm4gajASLW0BVSoWeJYr3ei2og+0y4WDg7G/nZX+55vEQIO6BaC7CJj90AJfAMD9r0GGmI0zrIZM3jCaRXiOMrK7EfPDFeFxEK69fGZgnzL8gB+nzJEBnM5kD6IdoLWbWa3gYf9T/UkK+wPS85i7sFTnK3Ef4aBt0f2UP6hgZctmbgSetZprvTh/n4TkaZux3vcP2iBx/e7kgzxIRF+gLP7jQYAwHuNzesZuOrf5ZpakQPTKvtExaDNxw563cEKL9B+V0YH1zVoc8wgG1bgWQVj9a6I7j/hPA2PZ9Ls+U0WsAqKoycYQsESvZj1s1MqZhEGoWK+1qQtKQynE73Ey2klc1ZD3767/Sq08jdaWIKat0DAfz9zIG5XnJWJkS5ivP6DLLdVi9qXx7lwczim8MNR2C0EElZsk+duoMkq/G2Fp62QAi1ISaN0SuvuBH3fPh6mpBuR+pFx9A+nsjg/tIui7KtTFj77atJcuqycJavlcN3QDZzXlDFXu1ajQXbW1lHr8DTAAVRHkkZuTBxfgU2oG+7m7swjjfmIy7o4ZICpLbXgAAMjk5iCaeuDOv6L+PuErl1ymcS6s3PC4wspgac0ju2UpDsDrTcf6jq7NYPx802yYHXKDVm1n7yYVdchTVrCNB8Dl6Wpsr+Qj66TFg4regI6w8IO26cIP6FN8nDHftiWkP4YeandIC0AN3L5hLc/WqFOgdgI3WBq2VCTNj5k3bvqmArY2NWc+3QW3S0eOno5IsKY8CDF4Uf6Kq8qw5ingccsgqnUn40NsHusCTtS
+ FAiWkwKm
+ N25fePQ+sRKiUEQW4bqg6ysDCrbc6TL++lt8Em6ltpVWUvLRFuPX44dAkSq6EA4bUwLwgAGNqugk07f3Gl1hW2HpkjYuALGq4dapz5+7GODaKO7TaDtihl/jbFyJLUhhkwEKOrgvR5NpzKQ7/fiY9yVKeMFHto8dqjCnsuYk9Ca5FPo9BwrRslD13wyVdTUZqPb+s8eMgR9sUyfJpv8q3p+T44KKiBp1Lzazq5gjf+422u+dqUnbG8ZMU5MVn8aN4HcrNsi5teG+IpqCelj+zUnrn8bRdecJTc6idLliPr1uS9uLbu1hteL2UQ44yz0lxZxq2Xs6vV390AUbQPSz0xhqdNpLoxgDUuZqgb99LEDqv/sqe4LgRrwOwMgmnGDAw5r+GqAC/Wuvr8N8VvaC2tunjhDFhQmk28C/wsvYSKRY4yQSsQw1xPb2czTlO9Nc9e8eaktfLMWoEEr8Qn3TRaZoOztxQKzoJd68zSg0HuMC150jhI9eOu84rAoVtOa9ISVcZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,68 +142,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 03:19, Harry Yoo wrote:
-> On Tue, Dec 01, 2026 at 06:48:01PM +0100, David Hildenbrand (Arm) wrote:
->> On 12/1/26 16:46, Jialin Wang wrote:
->>> Migration fails while a folio is pinned, so isolating it during compaction
->>> wastes CPU. Currently, isolate_migratepages_block() only checks for extra
->>> references when folio_mapping() is NULL (anonymous folios not in the
->>> swapcache). Folios with a mapping are not checked, including:
->>>
->>> - shmem folios allocated by cudaHostAlloc() via
->>>   mmap(MAP_SHARED | MAP_ANONYMOUS) and pinned by the NVIDIA driver
->>>   with FOLL_PIN | FOLL_LONGTERM;
->>> - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
->>> - other folios that can be long-term DMA-pinned, such as swapcache
->>>   folios, ramfs folios, and file-backed folios pinned read-only
->>>   (without FOLL_WRITE).
->>>
->>> During direct compaction and kcompactd runs, compaction repeatedly
->>> isolates these pinned folios, unmaps them via rmap, flushes TLBs, fails
->>> migration, and restores the mappings. On GPU hosts with lots of pinned
->>> memory and heavy high-order allocations, this makes direct compaction
->>> very slow and keeps kcompactd at 100% CPU for long periods.
->>>
->>> Skip these folios early in isolate_migratepages_block(). To avoid
->>> hurting other workloads:
->>>
->>> - Do not change cc->alloc_contig (such as CMA and virtio-mem).
->>> - Only target FOLL_PIN, not every extra reference (such as FOLL_GET or
->>>   short-lived pagecache references). Checking for any extra refcount
->>>   could skip normal pagecache folios during read(), or folios with extra
->>>   references that can still migrate (such as AIO ring folios).
->>> - Add a helper folio_likely_dma_pinned() instead of calling
->>>   folio_maybe_dma_pinned() directly. For folios without _pincount, it
->>>   uses folio_expected_ref_count() so a folio mapped many times (around
->>>   GUP_PIN_COUNTING_BIAS, i.e., 1024) is not always treated as pinned.
->>> - Check folio_is_longterm_pinnable() so we do not skip folios in areas
->>>   where long-term pinning is not allowed (such as ZONE_MOVABLE and
->>>   MIGRATE_CMA). Any pin there must be short-term.
->>>
->>> Also move the !folio_test_lru() check right after
->>> folio_get_nontail_page(). It makes sure folio_mapping(),
->>> folio_likely_dma_pinned() (which may call folio_expected_ref_count()),
->>> and the anonymous refcount check only run on LRU folios. If a page is
->>> freed and reused as a non-LRU or typed page, we will not inspect its
->>> non-LRU fields or risk hitting folio_expected_ref_count()'s
->>> WARN_ON_ONCE().
->>>
->>> Benchmark results (8GB VM, 4 vCPUs, 5120MB of 4KB shmem pages pinned with
->>> FOLL_PIN | FOLL_LONGTERM, 50 x 2MB GFP_TRANSHUGE allocations per trial,
->>> with fragments memory, mean over 3 trials) [2]:
->>
->> But what about short-term pins that are long gone until you actually try migrating?
+On 12/2/26 01:18, Yifan Feng wrote:
+> The policy names "weighted interleave" and "prefer (many)" contain a
+> space, and shmem_show_mpol() prints the name as it is.  Readers of
+> /proc/mounts take the space as the end of the options field, so
+> mount(8) reads back mpol=prefer and an unrelated remount replaces the
+> policy:
 > 
-> Forcing all long-term pins to migrate pages to an unmovable
-> pageblock would probably help here?
+>   # mount -t tmpfs -o 'mpol=prefer (many):0-1' none /mnt
+>   # grep /mnt /proc/mounts
+>   none /mnt tmpfs rw,relatime,inode64,mpol=prefer (many):0-1 0 0
+>   # mount -o remount,size=128M /mnt
+>   # grep /mnt /proc/mounts
+>   none /mnt tmpfs rw,relatime,size=131072k,inode64,mpol=local 0 0
+> 
+> With "weighted interleave" the same remount fails with EINVAL.
+> 
+> Escape the value like the other fields of the line, so that the space
+> is printed as \040.  The mount above is then shown as
+> 
+>   none /mnt tmpfs rw,relatime,inode64,mpol=prefer\040(many):0-1 0 0
+> 
+> and keeps its policy over the remount.
+> 
+> Fixes: b27abaccf8e8 ("mm/mempolicy: add MPOL_PREFERRED_MANY for multiple preferred nodes")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
 
-I recall discussing that a while ago at LSF/MM.
-
-I think there were some concerns around added pinning latency and unpinning
-quickly after (long-term just means "possibly unbounded" in practice, not
-actually how long it will be).
-
-Because once you unpin it would be misplaced.
+I guess that's ok, it changes something that was already user-visible ... . I'll
+queue it but wait for more review.
 
 -- 
 Cheers,
