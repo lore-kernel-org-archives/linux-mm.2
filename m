@@ -1,102 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B40BD606A338
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 06:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07DBD606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmwpVKcF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7KiH5FT
 Received: by kanga.kvack.org (Postfix)
-	id 4148E6B0629; Wed,  2 Dec 2026 01:41:56 -0500 (EST)
+	id 003BF6B0615; Wed,  2 Dec 2026 02:04:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3ED2E6B062B; Wed,  2 Dec 2026 01:41:56 -0500 (EST)
+	id EF6FB6B0619; Wed,  2 Dec 2026 02:04:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3297B6B062C; Wed,  2 Dec 2026 01:41:56 -0500 (EST)
+	id E33326B061B; Wed,  2 Dec 2026 02:04:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0046B6B0629
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:41:55 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 734EA1C1ADA
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:41:55 +0000 (UTC)
-X-FDA: 85498097790.30.6669786
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id A55B740007
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:41:53 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VmwpVKcF;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C4FEE6B0615
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:04:39 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 50CD71A01EB
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:04:39 +0000 (UTC)
+X-FDA: 85498155078.01.355F60B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 7628B40007
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:04:37 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g7KiH5FT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796193713;
-	b=qUW/At8mdElFdzgRZUjumUL1/v8nPzSVbYd/v4cS4ew6G/nD+4j2rKenKYSmhL1edWYV3V
-	S4jlRjjuKHD9pQf8ousTvw1rqzVHWaylKXXO7gLSozBA59YPpUbc778/DocDX+8JAdbRqX
-	DdiO4Lk0R0l8Xjc+UFS9H8dzxp0LFl0=
+	t=1796195077;
+	b=bSrs+vNrD7jJlP5asKQdvn463YaGS+1RphWqWlKjLYwq0PNXM4PiOG95+uUvscYg+xtg7y
+	0TglwAXHa6cD2GBjr9FQAFVf7IEuWB/+SZLcWHQUHctmF9ENQuu38fn0LYUwBoiGOqnpZ6
+	Fog4pIVrBckcTq6lHJz1lgFQUB9dj7I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796193713;
+	s=arc-20220608; t=1796195077;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=61wIluHVa7oO2ZapfDFU3nwbs+jiDyuJF/DwhWTAa7Q=;
-	b=a6JCc6eAEzSY61cXgYWECUD55tujZXhnq1qB/dy1XyySSb/LZxCjXeL5QpPkeuUFoXcrhS
-	EDhJkFHYIwinyrxHiEt4T4kW3vZt4u3/JKyvwiQbj1jsELTOolZaepwD/C5PGwru3K/BiP
-	iIXbxgMqpP8bbSSyWfeNKLMDmG0q+SE=
+	bh=VSnXITdPTkvmj7buH97EuC/MsE+awykvk5MtceXpjhI=;
+	b=EtgNNbH1gWpjisZKEsT9VqV92LKxbFTsYpXYfy7qfVynjOPd9O4sVWvS6lTAfJqEvAg7oC
+	OWz2EpoSvpSkEA523uQnQF2MtAa1l3AUHnuObnB1/VA8ErFIAHTycGq9vL9ndGKXlMA3eM
+	sAzNL5LBjgNtoJngFS2gAfWbYYZJk7E=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VmwpVKcF;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=g7KiH5FT;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 646D14177C
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:41:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 474121F00893
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:41:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F2C316217E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:04:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0711F0089F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:04:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796193712;
-	bh=61wIluHVa7oO2ZapfDFU3nwbs+jiDyuJF/DwhWTAa7Q=;
+	s=k20260515; t=1796195075;
+	bh=VSnXITdPTkvmj7buH97EuC/MsE+awykvk5MtceXpjhI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VmwpVKcFsnHiqNixk/cc7g5nKvI3zMAAPHRurfy5thZMpxiNIyhe2yVGdhvs6aVCh
-	 twL1Fje7+9ZDY3A9Q0cP3VTqNkMBMf77/8Wd8QycdRx14VT4ZuQxh+dHxlJfsOZHtZ
-	 vOWY1fmuvJLxvUPi30ACaTGhXdI+v6SBPeyEiR6m4hd8sLIEURvcvuZtG/CdjgO3Nb
-	 mHq3/OM/WTpi8rdeI2cMzRNC/+a1SyLPiBSg0ElQ+PE9K42w0dn1d4l5IufscVKqHQ
-	 rU9679H8YSx+NtzCTGFLHDkzfHS8+OH+/n6rbO4cmbdiap/kPOezNeJ2O/D3LZ7bxj
-	 ZKUOjx2xJa0ew==
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9210f2622ccso135390746d6.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 22:41:52 -0800 (PST)
-X-Gm-Message-State: APuU4Z+VRhYCYyduwelcxZv9qA8CdAbKQZIInpUfcCDGAZNNtUywGn1R
-	/pCavozn+7HjcHTY7b0kicmsil5jyxQHGx29d3g1tE79nmSLNsppqedr+oVU2vI/JQx1CifoYI2
-	5Tqc7ioUeJYJrPhlL9Ram33nVyTsuLyY=
-X-Received: by 2002:a05:620a:2548:b0:93e:c12c:fbb7 with SMTP id
- af79cd13be357-949bab3ca86mr7370459385a.68.1796193711740; Tue, 01 Dec 2026
- 22:41:51 -0800 (PST)
+	b=g7KiH5FTG5B1bYQW/OV/aHGwOpeizpUyi5XJV4j6BCszec0SoreMNyhhxESSAY5+n
+	 nGtP+QQ56bhlqnoBw0c4nzgY+VAdOoYUsDh63so91U6JrAcjuMALTFIeStluthGKkP
+	 jmLUO1B/9Edkdoxy9QLeN0sg//EQnIMIBJjeBv2QNfeKRH7V++dYevNP1aaLjWt9nI
+	 8aZScomqWX45/DqoSKCnDvtoyCJaJFPu7eZXyN1ClfidD9AOrCwkQWDKsc6VHA8Qk2
+	 5l0RUITCv7CoPkgqNWc4CGpk7oFKWLbaiBgvrCGMVvwK/lNiq3zQTEnTmgHSoURtx8
+	 s8b/CXZr4CGuQ==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f20c3aaa5so1035863885a.2
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 23:04:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFopFKObbCBT1Y1d32/M7pjxYMaX235pb7xG52SGy1d56/tF3oGtm1gEOjj6yhaIOl0TAe/HnxydQ==@kvack.org
+X-Gm-Message-State: APuU4Z+V1ybYMYKmn0eOuI5l5O5DtxXPNGcfyK+rAY5NDVfxYwn4gwGy
+	C7+FuCwEV4XvekSjmHbznfvRu/dLJztmFfEZEqH2j8pavsNIm3IHANLABkaw6EmT+wIpB2OBn41
+	wBCK94gqj9cbYXrYOGvZ2HFpD/SMPHfA=
+X-Received: by 2002:a05:620a:4446:b0:949:6574:f367 with SMTP id
+ af79cd13be357-949bac8c5a9mr7160452985a.80.1796195074863; Tue, 01 Dec 2026
+ 23:04:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202061720.284064-1-baoquan.he@linux.dev> <20261202061720.284064-2-baoquan.he@linux.dev>
-In-Reply-To: <20261202061720.284064-2-baoquan.he@linux.dev>
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+In-Reply-To: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
 From: Barry Song <baohua@kernel.org>
-Date: Wed, 2 Dec 2026 14:41:40 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wSsE0iEJOA5sN_K2F18cGDA4yKZwhYzm0dy4ae3j28qw@mail.gmail.com>
-X-Gm-Features: Aa3M54rptzNYjT1bJR_SYRqyRJYQjDIR97PePQFAhlQzafhkT6_ccldfcFr67YM
-Message-ID: <CAGsJ_4wSsE0iEJOA5sN_K2F18cGDA4yKZwhYzm0dy4ae3j28qw@mail.gmail.com>
-Subject: Re: [PATCH 1/4] mm/mglru: use a common helper to check evictable type
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: linux-mm@kvack.org, akpm@linux-foundation.org, kasong@tencent.com, 
-	qi.zheng@linux.dev, shakeel.butt@linux.dev, baolin.wang@linux.alibaba.com, 
-	hannes@cmpxchg.org, mhocko@kernel.org, Baoquan He <hebaoquan@kylinos.cn>
+Date: Wed, 2 Dec 2026 15:04:23 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
+X-Gm-Features: Aa3M54o2wjgT2axXgSQrDSqP5bLGWlwgwZukVp7sbhKoL6xEj78U3u_sH2Jrb_M
+Message-ID: <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+To: Chris Wiseman <chriswiseman@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: A55B740007
-X-Stat-Signature: d38rwainakfjsgc7pszscirke3eado46
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: gcc9thkbi8gfycg5kwgzcr4jtiuj1dt9
+X-Rspamd-Server: rspam03
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796193713-734950
-X-HE-Meta: U2FsdGVkX18Smdbz1cElYs+ZUukzUF90fz9tOLatk3GgN9KXWNjtqAMGTmw+ZpCOmv7CD929ZbTO3TYS2NMQWEwYoErOilQCmCiDETz+4Bvk7sJIzEPEp9XHl+qES7DTTM4uElZANFVb+tbm+sOfSxl2r/vCsYYrRF1Zd/3R2q9XQ5po0ltH1/nWbHUeQMGH+pKsI5GZQfzcmWQCMOs0k+JoLnfTo/Mcm/PzZC9h30521ZGfGu0ReKo1Gp0gEQXZcUnk9aMXpqYHRdzon4i9C6oThMSMcZUMKAwnFHh1rMrp0GTnqc0oDrMlFHVyoGjiftr/MpiWTdP/+6MDiLStQqkio6RqVssbNay/BBMzHpwevaaB0mI1tcYqiykhjOOn57vqEaf7tWVc7auy/q9ETAqfv8SlQjrPuH5WWUicxsEJs2F9/aOCMad2qtliOb/9pDQw33BtnTz75ZlUra7L4HXLrz+N8jhfVsgLxBtn3L5ZRVFsHixZHS1MP89R49rJRaes/kjDvZnizwgGdQ2dqijqZAPDY17i4DAIg9Jszia/O010b4VzU9d/ozqAJX+E9gX9xojWne0WVdyiQG6PaNAByCyb7qwOqFwBTNL8xP2Os4t5lL6gmotGUxs1UTzy+qBGOeOoc8UMFNEOqVHA2R+xwlHFoo3634Nt9aHmLMOrfuUVfayeotJuPlCD1J6sRLIg0f+HzLHL9fChq2/1um02lGrnKcu7F09E2RWZOVEj7+LFqvi8Pu27VS4Vozt8OB1l6K5At08yBQKkKZp3l2MUw5BDUlSRfYBJZkhD6dDoJcvS8Sv7STv8H0F31j3OS8lwa0OUFmme6QR5X253VavsoIhWUElHWl27QJlkqP9z3x1BOKOk+CVWChK34L83UmATf9q8KF2L9y2j6hzhN6bm2WYHb9G3qBaiUMK7V+fIVrZMh8U8ZHDsOvBsmr+BXCAEUJColICd/VuvGw5
- w5gy1Vu6
- 3uqOXCxnlwgsU1NLx8l2gI1/ntBKHz61lnmDWuJUCRUZgq9Mp23kWj7PO9h8IBzvV7Ic7rW0wVthnhqDvscQegM/6EqcKGeZRjvrxY1aPmzUswIlD9WY9QTuznjYHcrUjLldKTnRiwwrToav7ZS7hPf/UN8m2fmfXf5wn+f/vWxCJWsSqtypusAL3zJFHwASJOLdAjaBtf/yrmyQznv8KvQmzZcthoki5mGiVxmJP965kt40KDTQ28QcefXh/f0HpbUnWMtZYMXzZF6xuL9UikpjxIT4KGPAwvgdFLDKXr/muXQYL/wAGAaNhpoF+nOUkLDGy0cJxyWtY5CrKlch5pNarGmsS+LGPcb4Gw7qlrD/YYKgQJnANqxq3fQcnCHe1QoWz2KWQqITvi7ZpPezDmR8WMDQynr31pmy1Y2fbbuFP/gp51/iVvDBTNk/k3lW5sOPAgeAkpF+Z/9W28MkyQM15Kik5t23mO3S9qr0k8cl0KQ6+Baj50fvgztOvs371WYvQ
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 7628B40007
+X-HE-Tag: 1796195077-279884
+X-HE-Meta: U2FsdGVkX1+uIB8y2Oe9BF9iIpS1EBnDX9PYhLP52BBGA/A2j5WUK2QqgZyXa+VlGkqOXY1Kj5N7XoErcO0AXY9wdtSXUsLR9eLSzr3fDyDOQ6aUbIbLVkEWMUOL5KA1TNRCMdNJJGGIdEroM0o7djoZ/PibgTryIkjKK2lZKYym2d415CKgz2cE+wYDXBGidR7wA19xiZzZ4UNtCaiLWsaktyILrW5YYcUkf2x/1d2KnWu1z9RnAMJQ9igSegjxTt++xpGt5YXDaHZ1LpIT+RdkBhiwFrdg1tykyM3Z8Hy5J6F52nFnNln5+sZ+c7QgJZRUcM+bF6bLZlwZZrdm5WVwc+w5zOddrZDqe0ZG1/tkzm3ILD73C3UXqhAf0kQ+/XQGqqnv7Zdoho1kmY2BmK6tzVHbLQI0mq0plBUfUED0nPzwRVaF2AeOXdzK1io0N7fnwn7WpvcKxdhB5q0Ktkbq7tL84Ob96E+CvCvFPsXo/+8Jr0xiJQAcDZc80snodpn5VKqDHoZGZ1bNt102kRS2Iiqxnv1C2UPj2R4G8mu6xfijPOt3D6m8hagjnztiM31hdaNShh77OgdHmVzCHFPUsyz6kFPXKq08zUsZwstowQ6wYCL7Job4moNaflrna94ykFjcSv1AY97lLGrR/1K6KczHXHVgXsuQdGKQJjEq8Je3117cRyOlNZAEyok0zhKNNZxqbOEeK+7+AS+/0dzVXcpHcbDW0j4fRL7C4SxuwvBkKIA9AW0OchGnkrvjCp3HPn+D9Z68NKVolMfhTDiPVKN/FvPgPRBO0tfJ27Y7+bXfJbrhn5XsUVJiM4nwfUfksLeqUd79jV+UC3kD3IpKxaXls1v711cEK2VRDAKK6/eQdO+isP8wok4iJpfQjKoZaixBMncSgfSSX96R2uVRUMLS9oARouOrKDQrqjolYuMFTWv2FBbSuueeX96cg1sPf156pDhCRjDxZeR
+ g/WMN9xs
+ 9DJoSlqPDRK7l03pnWpN1AGmEqDw6Q1HhFZZ2z15xVa9qWC9lzNqkAegKH+0/5M/E1Lp5kadomZRS1ddHHSkSlwfU/M4CAjoVfd5844POOmKfF9ZaYmFbJH2aIZCq1aj/JijuXp1k/wxLCEVhiG0svcBtgc4fq1dSlOQqLIn9eTreyvDZgPKf6VFUEWQfzNLE5mdgyPaQeyO0By6gaNWm1mIWRN+lybvBb+pj1LmcENlH92QEtvGtGwxRwMXXdUYWPOIWA5ZtnVdO2AsghptjKrd9OEcyrw0Wyp7WMX8l5inILRV9m0OkyTuHFoSb2zg34rU88enthvMeYLNUyZ7UM8grJjrOOB5iwjhN29Cm21lLsY4BfPAYRbCCooX/0YcvWRo5G2ci66SAt4rN9x8NgDQVBeGohzq9D6RHd+eW0slDB0dL8gMwx+WU0y0g/pp/RSu+lWZDIllmRZT0brfkB4h2cbeRK0zZn0pBMFyIVKVt4ddViWWhKrqD0we1MrBUXI+9ifsf11nd1RgJmTAvL/cIlFF8tKKdHjSckT/Y2BD2sOVVEBB5NwVm5aHysiG9XMKd4XBL996DLPepMXOfHMTXRbjhL9U7hDAR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,48 +109,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 2:17=E2=80=AFPM Baoquan He <baoquan.he@linux.dev> wr=
-ote:
+On Tue, Dec 1, 2026 at 11:02=E2=80=AFPM Chris Wiseman <chriswiseman@google.=
+com> wrote:
 >
-> From: Baoquan He <hebaoquan@kylinos.cn>
+> zsmalloc registers a shrinker to run automatic pool compaction under
+> memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
+> ignores sc->nr_to_scan and compacts every size class, taking
+> write_lock(&pool->lock) and per-class locks (dropping them only when a
+> destination zspage fills or pool->lock is contended).  During active
+> memory pressure, swap-out allocates concurrently from the same size
+> classes, so physical pages freed by mid-swap compaction are immediately
+> reallocated.  Incoming swap-out refills free slots on its own, while
+> shrinker compaction contends with page faults and swap-out.
 >
-> inc_min_seq() open-codes the evictable type check that
-> for_each_evictable_type() already expresses through min_type() and
-> max_type(). Use a shared is_type_evictable() helper so the two cannot
-> drift apart, and rename the done label to advance to make it clear that
-> a skipped rotation still advances min_seq.
+> In the RFC discussion, Xueyuan Chen reported compaction stalls up to
+> 269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64
+> QEMU shows that removing the shrinker eliminates mid-swap compaction
+> churn without increasing active pool memory usage for either zram or
+> zswap, and cuts zswap page-fault latency under active swap-out:
 >
-> No functional change.
+> ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
 >
-> Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
-> ---
->  mm/vmscan.c | 17 +++++++++--------
->  1 file changed, 9 insertions(+), 8 deletions(-)
+>                                        Before      After
+>   Pages compacted mid-swap              2,218          0
+>   zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
+>   zram mem_used_total (post-compact) 111.2 MB   110.9 MB
 >
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index be89bc2528a9..257305fe1cce 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -2785,6 +2785,11 @@ static bool should_clear_pmd_young(void)
->  #define min_type(swappiness) (!(swappiness))
->  #define max_type(swappiness) ((swappiness) < SWAPPINESS_ANON_ONLY)
+> ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
 >
-> +static inline bool is_type_evictable(int type, int swappiness)
-> +{
-> +       return type >=3D min_type(swappiness) && type <=3D max_type(swapp=
-iness);
-> +}
-> +
+>                                        Before      After
+>   Active swap-out pool size           95.9 MB    95.1 MB
+>   Active swap-out p50 fault          3,262 us   2,414 us (-26%)
+>   After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
+>
+> For zram, userspace can still trigger compaction explicitly via
+> /sys/block/zram<id>/compact (zs_compact()), and mm_stat's
+> pages_compacted now reflects manual compaction only.  For zswap, the
+> shrinker only reduced pool size after new swap-outs stopped; as
+> discussed on the RFC thread, reclaim-time compaction hurts active fault
+> latency without reducing active pool size, and any proactive compaction
+> interface for zswap can be evaluated separately.
 
-To be honest, I find this quite hard to follow. Can't we just say
-something more explicit, like this?
+Hi Chris, Xueyuan and all,
 
-is_type_unevictable:
-
-((type =3D=3D LRU_GEN_FILE) && (swappiness =3D=3D SWAPPINESS_ANON_ONLY))
-||
-((type =3D=3D LRU_GEN_ANON) && !swappiness)
-
+Thanks for the patch and the report. Just curious, do we need
+userspace-triggered proactive compaction for zram on Android after
+this patch? I mean, do you have any userspace code that triggers
+compaction via /sys/block/zram<id>/compact?
 
 Thanks,
 Barry
