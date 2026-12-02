@@ -1,127 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84F2C606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 04:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17E9F606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 04:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvJv3xDb
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FwXSe0uZ
 Received: by kanga.kvack.org (Postfix)
-	id 9D7556B05C2; Tue,  1 Dec 2026 23:36:38 -0500 (EST)
+	id 3C2F56B061A; Tue,  1 Dec 2026 23:39:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9AEEC6B05CC; Tue,  1 Dec 2026 23:36:38 -0500 (EST)
+	id 3744F6B0622; Tue,  1 Dec 2026 23:39:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8EC866B05E3; Tue,  1 Dec 2026 23:36:38 -0500 (EST)
+	id 289996B0624; Tue,  1 Dec 2026 23:39:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7261A6B05C2
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 23:36:38 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5F8171401BF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:36:37 +0000 (UTC)
-X-FDA: 85497782034.11.EE8C440
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 666B620004
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:36:35 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JvJv3xDb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 01E736B061A
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 23:39:17 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8F4A0A53C8
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:39:17 +0000 (UTC)
+X-FDA: 85497788754.25.66C6342
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by imf04.hostedemail.com (Postfix) with ESMTP id E4A9640004
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:39:15 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=FwXSe0uZ;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf04.hostedemail.com: domain of 38qAPawoKCNE61A4xBz41A3BB381.zB985AHK-997Ixz7.BE3@flex--jenhaochen.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=38qAPawoKCNE61A4xBz41A3BB381.zB985AHK-997Ixz7.BE3@flex--jenhaochen.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796186195;
-	b=I3jkWR2Lusvl2oLezpZy72msI3veZ7J/mp66tjD5XsreKJ2W7iTClNNF6Jq9yHDoW0oZlS
-	uCpY7pg1yaobIKG2kp0hjD00J+WhglbaKV6dj4jC5mxtZk/ESI2+GqInPvQY26jHjojy7K
-	MjtCqr9aHzGjhPuhScLBEf1xs4NAKNM=
+	t=1796186356;
+	b=w0H0V9M4Sg2qns79cyAv/ruqXN03mMLkMhetfKpME4UUMoS8DzIK50f7mBgYY2fAeww0+o
+	PzSWf9ZDR3dpNrIwF6j8MuA96OoA00gugECuybuyV4nt3xbEcqnP0xBB7olbtumODhc/zA
+	Uzlc48yGHNMLHX+eCNbgl8CWACrL0/g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796186195;
+	s=arc-20220608; t=1796186356;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2SXosgUrMYD5eZ34P5QX8QTLoXSe+GXoJ7tLW+thnDw=;
-	b=2gNASBQlYdQW7Qg+e0BFPbFpyKx7DEdc9BSktqilMtCzAlLHKGE3x8BHIeUnFZWGu5nd5/
-	ZPxzuAMkrRSEZZ7S2Pcy3iTwsEqTOAhx1htohgiwTxirT6An/R4WodkKG36KGoEVRyUsdX
-	KxJ7n8mYbYtcVg1hpNaLULYWRkzq0nY=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=v+T0ef4fuXdeqemycZx5zjZd8lddu0p1gqFp3glWggY=;
+	b=liu8uCybfIEeKoJ4qRNJOeuEi/HoG0TrAj3Ez59IG15xeMrHq3Xrgfck/PbIkYuLD6wJO4
+	6gPSOmGjl730w4J/DfkcbeT3owaguRAdvyinq7hMrgnyhz1O6QOEEQr91eyxAjAdX4/vFa
+	HU4+IkjdUL72793gZxr7Vvglw81px7Q=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JvJv3xDb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C27A645399
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:36:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9651A1F0093B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:36:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186193;
-	bh=2SXosgUrMYD5eZ34P5QX8QTLoXSe+GXoJ7tLW+thnDw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JvJv3xDbUOllFCALYqqA2PYfrYELyIYcI3dKFgWzR9yUTXeEehFvZJZm7K4m8XH+e
-	 0qAUdcP9QSCyFm9oOWRlRzrKyvX6S1Bo2HHv9e0QkRLDPQL5yVvRDvx9AUcpbRu7Jj
-	 Z+OrrM7Bxodzw/EpHADdwtuQd2LmYraE6m9uOajgwlVK8Q+urYBA06H/9T720B1c9E
-	 ZQ9ARj5LLlYVIGtDp2TNneNl/h80rDw83vYlmHUOrM3S+90jNZXfzJP0pqGVrhDCg4
-	 rhQRpdqBN5Lx8OsBjn63SR69kP3KZWWe+1Cy6QaKh7JIbftcgwRWvkbnIPN3jdu7jM
-	 P74Q4LFTSzT9g==
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so2236379066b.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 20:36:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFF2r09ERlY5INyU9JwJ2b8VookLP20m3vgTqEBX7O3P7bxmDuFEUZynLYWXD0YjpJbEJhzSiJroQ==@kvack.org
-X-Gm-Message-State: APuU4Z8PNFwwyg6GQ7HpUo+S6yGnf2zwbWbjc93YsKqDLL3R+2YMqhWv
-	PIq+Ve5inEoGlIFmfd7bFBUQwnZXXdpS0Mi9c6VnmOHjtqa7sePyk+LRmNkkaNJMqY7K/IKQ/kd
-	giaznJ10wxqt6YM7l3so0hbLibmPUEdaW+e3U1esmww==
-X-Received: by 2002:a17:907:1c93:b0:c51:9d9c:c720 with SMTP id
- a640c23a62f3a-c519d9cc960mr2043727266b.13.1796186192490; Tue, 01 Dec 2026
- 20:36:32 -0800 (PST)
+	imf04.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=FwXSe0uZ;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf04.hostedemail.com: domain of 38qAPawoKCNE61A4xBz41A3BB381.zB985AHK-997Ixz7.BE3@flex--jenhaochen.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=38qAPawoKCNE61A4xBz41A3BB381.zB985AHK-997Ixz7.BE3@flex--jenhaochen.bounces.google.com
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb8931aeeaso6028951a12.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 20:39:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796186355; x=1796791155; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v+T0ef4fuXdeqemycZx5zjZd8lddu0p1gqFp3glWggY=;
+        b=FwXSe0uZrbtJ5RKVDhyDjZCuDn5Zrkoxg3PK1gZ0zwTL1PLyeq3flCHfb5wZceuxC1
+         J3ITKnMGBtnN/0ats5BswayMq11l0fLLpHOeoktbtqVSo1vEowvSpLWYE3adk/e2J5GR
+         Mf2ECmN0JfRV0/PL2aUm5j7xCqplOspjp9xpxdpQMCXW8+bnhAOpB48rDGFrbGGIqxT6
+         e1PXRNGzbEbh6kuSWY2h3RKkU/aOfaxf7dClWBQiG66wEGaSLgy0lEr4En/RJknBcaVG
+         PwLuQCJmP3yFaJqUpsxFn+/sjLWkQJ3deyWXdnvBVrdcNInTUORq3ohxpXP3l0OShh2p
+         n+GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796186355; x=1796791155;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v+T0ef4fuXdeqemycZx5zjZd8lddu0p1gqFp3glWggY=;
+        b=WVd9DEqEuKR5k8tTBuURngFSSTEa7fKceZliRawAFS9ovDHVvgY5ATUsv9s5vbZ6lS
+         cEFb9FlZZVvaKHJIkCp5vhrFkRgABBdxiyFPGwoP5wk+QCZLhXIdFOcy3TsgR7tv2o2d
+         pI8Y222QjK3zzqtRt96oAwYaZ5dYAaE1EXsNHdbe863phcDqGGs+ZoNzOEbxx50x9L5c
+         DaGO/8I426+UfARabRbG/aJvz2X+UIG8madT9n/KfPKdyDecGsLQXUlhWmidyap5RNdB
+         4tA9SsIBbOJjBcTPn93siFFM3FkIEoJuhclAo4D6+UUfFXL+vhCaTBGW/5EG9bH0tFSX
+         UkVg==
+X-Gm-Message-State: APuU4Z/mJg+qjZ2ITxxhRTEQwx7NYlwP+Lkmvvnr/XBgQk96LMQLhGwk
+	fVjpar7yzrMQgB1d15jIEiragAxmL6UmD0xwo+72qncVnJgBcSGX1MgTXCWIZRV47RnZ3O9zsAj
+	pCvJ71ZMF+1F8GQw7l+07bg==
+X-Received: from pgbq38.prod.google.com ([2002:a63:5c26:0:b0:cd6:23e7:ad7a])
+ (user=jenhaochen job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6372:a708:b0:400:9acd:e3eb with SMTP id adf61e73a8af0-4014d45ee7emr34267193637.37.1796186354411;
+ Tue, 01 Dec 2026 20:39:14 -0800 (PST)
+Date: Wed,  2 Dec 2026 04:39:09 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <20261201-cleanup-inactive-mm-maintainers-v1-7-a20c7610600e@kernel.org>
-In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-7-a20c7610600e@kernel.org>
-From: Chris Li <chrisl@kernel.org>
-Date: Tue, 1 Dec 2026 20:36:20 -0800
-X-Gmail-Original-Message-ID: <CACePvbXOHAfOwj6S2mgbkYXXoqcSi0-k5DFr7pRff_8phj+66g@mail.gmail.com>
-X-Gm-Features: Aa3M54oWPM4D2MjhGDhHH46qhnvVGoj32Tc-hlpdQ68zzbP1I4-lxtzAl78zuEM
-Message-ID: <CACePvbXOHAfOwj6S2mgbkYXXoqcSi0-k5DFr7pRff_8phj+66g@mail.gmail.com>
-Subject: Re: [PATCH 07/17] MAINTAINERS: remove inactive swap reviewer
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin <linmiaohe@huawei.com>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
-	Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202043911.2556266-1-jenhaochen@google.com>
+Subject: [PATCH v2 0/2] mm/zsmalloc: optimize zs_store() fast path
+From: Jenhao Chen <jenhaochen@google.com>
+To: Sergey Senozhatsky <senozhatsky@chromium.org>, Minchan Kim <minchan@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Brian Geffon <bgeffon@google.com>, minchan@google.com, 
+	liumartin@google.com, benwei@google.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: ssxkxatwgrrfy73kjo4fhsade97wkt87
-X-Rspamd-Queue-Id: 666B620004
 X-Rspam-User:
-X-Rspamd-Server: rspam05
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: E4A9640004
+X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796186195-690226
-X-HE-Meta: U2FsdGVkX1/lQCsjAz01QA4ECeqeJutsdr80IeNLmpeuri4ZwLdYA5cixJtCruxshxIN7+dfYXi5CGAQqkjUaq033he57VGXtqEwE1UE8/CubgnwKvWb3eyOD+9xyReDEa/5BbCdSprEr+Dv6vGZAv1v49PzXZraMtr+5sGeoiZM3m/cbdZkhSA95tuDYjZhmerAoyXROnPqRNkaNec7r5DSpJpVap8nU6izHV++1GPyZ1OgIcOy6MvjfsiN4aoCQLAa6sCnv5fnCtaKywZ6rZGMp2bdnffGkB3dNHWD5HLNh9jpUDVhDV6+ufC7lHh3T6N03FXAjTJAv49osveHT1GjjOhNYyRjgOaO7nyRRinthHud9005KxFoHWIYc+lYhr2vdi/Vk5LJtFQYBQi+jtBWEAfyK9pe23pwet9da5DziWwR5twfzJ6bBVRmsgRFASoLaqyNQLEX67Wv/IMYFqyosTPJe1vriDJJgke1Q/LAT0+2lSXaS5oF+QHnwNPM/jmjgj3CsDzzp0H9ahIhpuwd6gNtHBo0Mny7wxX4LSqjJ/dQABgs/zN2J2Kyor2VGlRVRg33Ii1YCG+zFWxQC4yyObkLu7ZKyfnZXWIEE05ckcGF8yLtngIpd+2Imzw+gwmtq4O7XqVjUpExvNssvsfycapp24w2+/bAG6UI8N+PHsqD62RhYdPGWUh9u5s8Xn8c1a2jhEMGAO2PAxXYJgbvTXIhBEMQqp2XcKfFtLE+drzGFrp8irzRgKHakwWb7w/CkWWr7SvYF8pxRiCA3pcjQppqndwvHWlysgyzDxK3wH89bexhBx+mYrZXNPP5fAZmsv/jDG2ZRLw+8W/F8Sbsg2W4BuwzmQur7m/bBeBTLyifR4q4XaYrVzGZ1w+d5I7+8Zcwvv7f/NpsbAI4e2GLXyz1hLSxyGmOvuSJ9XI1X30px+HD0KBpCAD4G/08OeX6eRUSPci0O/B36h/
- y7ytAO7G
- jOFZjBuKTz+2rtXtvBgicYI7q7qhR3TLHWi6NOKQGagQEs50rZB3p/ZoQh0XB5nUU9E7K8tkL0nLuBMSfVaITjMrmRs7aQzJ55bkGiNvb8lbYsScQFcBOnqJjLCt0Q7ArH4/lsysIG0P67o+OP5SCbkQmepDhsU23GCO54fEs6+1k21JcOb6/8/J/8mLOGL6M0bk2vuCOzMg3hD91Oe73OiiiuAMhFobvOG3aTrW4kjFoy4bAQIaLA25s7yeWiJ/QJvA3j3BEw27dHBjndqnhmkb+3k/7yUwbJTw8g/LZFprTaeJ1B9sDbO3zT0hJRz2YWX5SwDbiqLU218VacoqGOww3U7hFuMDzZiwCQgl7kauOiNM8UlpJclB36iyyN99DfbOX1g86Ca21puRNhne4MAl69RoyZqPzMkEYkBLmRoXh2CmFtdQ16+xLJM3ztiqeCoZX0xtl9gF1+1HR9mg+b+tkwO/xEEb23rXNs5t1Ur7GWqtET1MPhCCFUwct9dGvMf6odOLFOyYVqVijrWzAso3X/5SzRIwDY4kgklJvC1a9tf7pXsRRClsj//RzVgMXOnoiwRPSd6vqKty9dQUCQyJ/mPUghrvuPxP/rO4Gk9Cmkq0c5I8SEX6n5gZj3ZwSidk57V6gfHbzFzUSAAVrxmCkf4OJuenLaoODbLpWp/mavacpmG/Yg8iGp5DRh2SP5OhO/atqhw+6X18QWsoh+hPQ6Qj0P0l5wkxrTASahf4J2qM=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Stat-Signature: 1ogydamyj8d8z7h5np6jyihicn449te5
+X-HE-Tag: 1796186355-751794
+X-HE-Meta: U2FsdGVkX193aI6DYYtxlnQa+hSB4LuDJh8hBAvZmctuTSpp7jIxFk/eSrpXQYoEzsbN4ybKx0wivkNI5hwcGsuI44YgprknO4esDttoiN6ykZfy6P33vKsU+CAaPlwiQblJfow/jeD8FnuqDolz6l+Lp7TGa4giCaqZBXncdLEnYgVuJPyx0sqUGxtczRRjBZ5gQxPm2StWCuEhiAobH9nvP3AAkfIFiuyj0YASqDfNWV3ut05zfMgxxOK5hBrIVSzssSJ3GZuG9/Y0jrd/KBk1SrpDy/vKcCyVeTKajYHJ8NKs1lfb9XOeFiWmi+nOcXjaHlQYKcEBQWLV6Am9En20kW43tVK55W0w45Eu7QUtQSs3hutRyQC6MFeudo2GXWZliAXNChpyOcJNsFcB7XkGXlOVc+7xo2IWjPWOcZMfIzr65/RvQ/z9WuV3llG1eD0hLHdQ8sdGYCuT9jtwloqNgddnVkC6+iL+QA6ZFmldlYIiYJD7kOcwRWrxkciNsKEI/0vmm6AVuQMuDjp/2KSDCTnRRL5GsrgqbI1ELTr2VB+sriDWvT9Oa11LUsBltL8XoDPcCS9yuzHJaQsn+1323BPddpsLIYc9/H6nbJuQ16844DjQtsrbveG2ji/fY0vk02VlKJMb8ePDsUTrPxExzx28ODwBNcQRtZsL/Rjntf6QhtI2dR8bXJ0/IcaEQkE3JpEiXSjVS326/dHV0Z9HOuUSX7MmDEUdDO/X2zhPWuNqe8xhT+j985hZ91Ul0/U1Ay4z0lM/oDmGhgR/hamztYvnhUcD0gOyG1g+pw4ARFONStcz1CjODZwhqQXsNdkZDN+p9HoEoJYb79c50plf1t0UwW7Bn2jYRLVsXvg83RjoiMwZDjGWxWUO7zEeujmoZGyej6MjhN9D/ntbmfzyrGpEU92Lq7bB44jn/p0BmpzI5x5OPj37lX/+LJzAvRM1yQ7vUStKdXzxzIU
+ RInjlS/c
+ aFR8vrud2DcBXw123rsGOv+TH49UCL+kl1o0axzZ1KyME3nOHVbLaEVreQCN/87A0qjJzmbCRjmwgiuumk2MsnuIWbzYEuIfzOIpI3h3CpEZ1XJxzi30Spkj4Y29jkU6q6ZVGybM67Y1OMHYkD1ekiYhjJXxr1Wazjdx3upPl3prkuU/yQElVgcILVqOaONub7vH9bjvBt/koeS8Rq4okPjrEnZ0hVjpUJhUA5S3GDXlCCpE7qLcYry90/nmzBikDK00S1UMwa1mlLjOa7JFY/0BOw+72DctvcYhLLK/GzYc/Nflhl2F/eEAgeLvhG2R6Z43EhDlRAMOPJ0g5pf4VCZIDQmW7fPWNwuEBMTOx9YFyV+OB2ZHqWG0vhSD2UnNtGfm+I6YLmL7oa4rsFrstoidqw0mEsCBv7XkC3NTKYUWjR1Cr5aSnKn1LY0B/VYpyG6plwRnRduBZaB5sjkB1hCD/Q88gAyAhmPUBGjgPQb+e3C1SiufX9p7iZHZQNhXu2sx2W2Nzfp9DhP+Iyrq+TiN+ZW1dpzb35hCYrJI2HAhRjtasxO9+2hnONyMAfnIQ9q4b9eZmHYs8YUmph1H0SRndrSK4LZbxKBZcbSttW40Adw8EEr58LzXR0cRL9567VphIniIoswsTsC2HPEJ9QS0/aFBQn88dNbyI2K60jN//lcr0tggQlfhacJvVFyH7+Mp+v8QqiwJbl01BCZXF1IPTFXi193RIX9oUUHbFEp9hRXMZGAppdyni19+vM/NSC0VRY1M7rU7VpTJ4A+6xi5nGiNsQK/xLLPLFgnkoQjBsRGFIEH+cTgdnT73Szgeb265lavzruxaHfgoniswR09XmxjNQBy9JDLUXNNdDhRmnNLb2d2Xsj0rsng==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,44 +111,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 11:01=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
->
-> Over the past 12 months 354 series touched the swap entry, drawing 1,568
-> replies.
->
-> Kemeng Shi - no replies.
->
-> Remove them as a reviewer.
->
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+This two-patch series optimizes the zs_store() fast path on top of the
+stabilized zsmalloc changes in mm-new / next-20261201 (mm tree commit
+5973b750e388):
 
-Thanks for the clean up. I emailed Kemeng a while back regarding the
-reviewer status and got no reply either.
+1. Outline zs_store()'s new-zspage allocation path into a 6-arg noinline
+   zs_store_slow(), matching free_page_chain().  This keeps alloc_zspage()
+   and its zpdescs[] array off the fast path, enables sibling tail calls
+   on x86_64, and shrinks zs_store() by 19-73%.
 
-Acked-by: Chris Li <chrisl@kernel.org>
+2. Pass size_class and a payload struct obj_loc directly from obj_malloc()
+   to obj_write() and mark both __always_inline, eliminating the
+   location_to_obj() -> obj_to_location() / class->size * obj_idx /
+   ZsHugePage() round-trip and two out-of-line calls per store.
 
-Chris
+Cumulative results (base -> patch 2; 4K pages, chain size 8):
+- arm64  Clang 22 -O2:  -5.2% insns/pair, net .text +858 B
+- arm64  Clang 22 AFDO: -6.4% insns/pair, zs_store -56%, net .text +930 B
+- x86_64 Clang 22 -O2:  -5.9% insns/pair, -6.0% pair / -7.3% zs_store()
+  cycles, -5.0% pool growth, net .text +430 B
+- x86_64 Clang 22 AFDO: -6.9% insns/pair, -4.7% pair / -6.9% zs_store()
+  cycles, -4.3% pool growth, zs_store -45%, net .text +446 B
+- x86_64 GCC 15   -O2:  -4.1% insns/pair, zs_store() cycles neutral,
+  -3.1% pool growth, zs_store -56%, net .text +372 B
 
-> ---
->  MAINTAINERS | 1 -
->  1 file changed, 1 deletion(-)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index f18bc3cf07e7..09c169c86b72 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17874,7 +17874,6 @@ MEMORY MANAGEMENT - SWAP
->  M:     Andrew Morton <akpm@linux-foundation.org>
->  M:     Chris Li <chrisl@kernel.org>
->  M:     Kairui Song <kasong@tencent.com>
-> -R:     Kemeng Shi <shikemeng@huaweicloud.com>
->  R:     Nhat Pham <nphamcs@gmail.com>
->  R:     Baoquan He <baoquan.he@linux.dev>
->  R:     Barry Song <baohua@kernel.org>
->
-> --
-> 2.56.1
->
->
+Verified byte-for-byte read-back via zs_obj_read_sg_begin()/end() across
+1,024 regular objects (384..3136 B, including page-spanning slots) plus
+4096 B huge objects, and clean builds across default, CONFIG_COMPACTION=n,
+and CONFIG_DEBUG_VM=y.
+
+Changes in v2:
+- Rebased onto next-20261201 (Sergey's object alloc API redesign and
+  Wenchao's ZS_OBJ_CLASS_BITS lockless zs_free()).
+- Split into 2 patches separating slow-path outlining from the payload
+  location handoff and inlining.
+- Outlined the full slow path into a 6-arg noinline zs_store_slow()
+  instead of only marking alloc_zspage() noinline.
+- Passed size_class and struct obj_loc directly to obj_write() instead of
+  relying on compiler CSE across lock calls.
+- Dropped __always_inline on obj_free(): on next-20261201, Clang 22
+  already inlines obj_free(), while forcing it inline on GCC 15 spills
+  handle across _raw_spin_lock and regresses zs_free() (~+5 cycles).
+- Added bloat-o-meter / net .text deltas and cold pool growth numbers.
+- Link to v1: https://lore.kernel.org/r/20261030121700.260975-1-jenhaochen@google.com
+
+Jenhao Chen (2):
+  mm/zsmalloc: outline slow path in zs_store()
+  mm/zsmalloc: pass payload location to obj_write()
+
+ mm/zsmalloc.c | 126 ++++++++++++++++++++++++++++++--------------------
+ 1 file changed, 77 insertions(+), 49 deletions(-)
+
+-- 
+2.56.1.911.g883d8bcb20-goog
+
 
