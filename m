@@ -1,132 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98C30606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7B32606A32F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 07:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uQLGIQyo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egCaZk+u
 Received: by kanga.kvack.org (Postfix)
-	id B5F3A6B05CC; Wed,  2 Dec 2026 02:29:34 -0500 (EST)
+	id C71946B05DD; Wed,  2 Dec 2026 02:30:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B0F246B05D0; Wed,  2 Dec 2026 02:29:34 -0500 (EST)
+	id C48E76B05DF; Wed,  2 Dec 2026 02:30:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9FDF76B05D1; Wed,  2 Dec 2026 02:29:34 -0500 (EST)
+	id B37F76B05E0; Wed,  2 Dec 2026 02:30:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 77D8A6B05CC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:29:34 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 100431601E4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:29:34 +0000 (UTC)
-X-FDA: 85498217868.12.DEC3223
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 883201C0004
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:29:29 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=uQLGIQyo;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf20.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3EF896B05DD
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:30:00 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CB055A01F8
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:29:59 +0000 (UTC)
+X-FDA: 85498218918.19.34D0543
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id C9433140009
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:29:57 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=egCaZk+u;
+	spf=pass (imf26.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796196572;
-	b=oYnziHgsGkQ2SLYzo5doSBJRp8M6yL/BQCvJqBwpOL6yNf2UDtahxCEOTuUFnAqog080v+
-	tVNAup7yIt7sZaCf3jSZoZUNJeO88CQ3Ra03iRPVx15dxsbaqnWUy0YQ64hXbpW7rq9iYB
-	VKcaIptHJbomU0zJhSJvRJZ3N70vo8k=
+	t=1796196598;
+	b=M0R8PD46BowwiogYv8CnCWPwQeuvcFEH4MyTtCCHDH1j6GDrv6dfHzf0kdI55R2pJVdZtw
+	kqFh9l6cvAUKcxEHGaC9q0HQe673fx/LF19APl2nArM8aUUfR/+dlwxMSkvlCjJVxpyWHy
+	VIYsr8MXFQ1Aj1YKzyE0ADqia75Nw00=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796196572;
+	s=arc-20220608; t=1796196598;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xAeVQPXuzyV0X79lFkXPVtzT0DtarNilaY89SeHqtWY=;
-	b=B0o7WhM2bhVvCDJqwQdR/VbjZcM+W/GDj1vPMUFcgeCppwuobioBI/IiZTPkVMYXTtFXHS
-	LBhkKMjbLzWC/E6AB4hY9zCyNq4c/WRJuHIZ6EeHh2Mq2wT4b+ltgrOvlzziuer0lodUgH
-	rIpofLqHMIYv+/089DVDhyCf9e1iLlE=
+	bh=TE2wKPeRz529zxDPg8HPb38I9fSQc+k3yhcHIWppU0s=;
+	b=19dEI8W7NKWRUVoqyAeM9UVH56BsD2FxU9gYJoaU96zcGqaMByIMTU4+B2Zsbo0Xi6rbG0
+	WnqWBQY3M7Yogtp0jp0Ju4OAlButGYBT27LsAdpDLxyS/dcnEgpQimPCVHvE+dArtXQh+v
+	nDE2CgivIjxr5rAtdtnJS8j2RnQUi7I=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=uQLGIQyo;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf20.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.111 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796196566; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=xAeVQPXuzyV0X79lFkXPVtzT0DtarNilaY89SeHqtWY=;
-	b=uQLGIQyozuDU6DXdS3PETq6t+wud40ukcpIXIQMLeAkTELAH14j/90k1VqtgxNKut1s6atoGB2S0sM91plyxCxa/KcXv2zav9F8fMPYJJDKp3qZ1szHJ+mdVmme/I7/GfdNpgylVKmTfDmx5kPQPiAPiUsTFtXDE77NNrzeKTq4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=80;SR=0;TI=SMTPD_---0XG87DUL_1796196559;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG87DUL_1796196559 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 15:29:23 +0800
-Message-ID: <18f0d812-ed97-437b-8afb-54a55ca08850@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 15:29:18 +0800
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=egCaZk+u;
+	spf=pass (imf26.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D1AE7453EA
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:29:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90661F00896
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 07:29:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796196596;
+	bh=TE2wKPeRz529zxDPg8HPb38I9fSQc+k3yhcHIWppU0s=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=egCaZk+uZYFTirN0lr2cI+GRQnLLc2+4QYhK3NMEN8aBBsUwaBS7YnmMhKPDOTnn2
+	 sFLT0l1jDcfbmlXaa52mcy5DYjju5UAkblXzJmPu42DrQ1DFKgqkp7Xjbkb7N9IeCT
+	 6iTkmKgCx4QZQJlDhbuZjBNu07oxdlkkM8tuxNbGB0460yNDN2vwhV5gFJMyDUcx+q
+	 1+KmXuHqkgEuCiERVimUbBxi2IXMv0yDQRb9SvZNcrWduK/RVY7QzrD/AgGRynxOOl
+	 nG0xIP2BNWN2399OMQFMfmE3P+85bmFFLyO/sz/dE5dmOSPxYmMiVdMOtg+FCosSrp
+	 7YEvBtIQ/Qhcw==
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso16811542a12.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 23:29:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFaktlIpm3D00fmYuNm272r1hTJurpQQPrmLoFcI5NnDshbVAhhcg04r1CJq/UWu1q2PmsyRunJFg==@kvack.org
+X-Gm-Message-State: APuU4Z+M7JP67Bp+VM/147qocjIw8xO6dpgm6s3gSMl6QV2YXhp6jPim
+	zKexRLWKEfHcesilyYzJzpVioxZBlLWxaHMD92VVqphOvOaxXZFUEB63TP67hd2IV2hd0xiwjWi
+	6t26vkP79Id7CTKD72xYFy8Y4Ln3QqwmSyf+XINBTMg==
+X-Received: by 2002:a05:6402:3717:b0:6b5:5ee4:c9d8 with SMTP id
+ 4fb4d7f45d1cf-6ba37ea91ccmr32893113a12.32.1796196595223; Tue, 01 Dec 2026
+ 23:29:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
- requested range
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: tt1ir3sttrf6g7ifpz4rarjkca9mc6hg
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+In-Reply-To: <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Tue, 1 Dec 2026 23:29:43 -0800
+X-Gmail-Original-Message-ID: <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+X-Gm-Features: Aa3M54oMpi5iZU5LgDkvRXQ7YIgoK68uvLmHozuqpiehpPCcEOkgwE0eSOlgEK8
+Message-ID: <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Queue-Id: 883201C0004
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: C9433140009
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796196569-313841
-X-HE-Meta: U2FsdGVkX1/aDTz86zQ0zeJJ5N33mSk4Wf+uSsTWNFQtpaGvGApH29dDdTA40qv5qMPQ8z+YB4arHkMaEWWhlaTVSLAhO+AnL9CHta4r9H1aarZGnEweaeebQxN6lucfEZOmKGCZybkxOm5IUF5CQbBjfBu54pA31Q1/P1lofggwpLr2qkpJo6RP+D3ynq8HJxdOGsBu/u3C5m5u+G6d8+NSwgZK09QGhFBKuTxaR6rqa/OFmMJ1yXroKaDtdl6dhokZF6DReV41hG0Ok7qyohHdNkcZon8dFdTlWqWy8p7RrhCJsEz/k55cuAxz6r0i+A649OuV06jYTldrH+0K5pe3fmUOvksgynTko0zqp1zjNhJJCEXnExsd3gXkwovhohxJxunO9Bk6YLAexEQ3R0zfOu9I7MHtLG7Bi7zoJtrL4f356yqP8XsIlSbFlRyyAZGw1mZxcBMI3CBFCpIV6jextr7edP1GzV0HS6UWfS2NfnQhrNpOiCfrwZC/BoqTg+EmBAwQwYVQ0iZFECcCkk8pcVQJa5nBH3pcu2iKtSx1uZCN4AgKRPxmAaA+/tYqSno4QV7uMkmwoVBoGpkLBqNun8oubk/mdPoGOyWaSmzaD0HLTkiQBQ+Jf0CaF9nJguNjsnym6OthRJCMTEeyTFGAnHaLv2rWaIqJrpUAws6Gb2Bf80Zy4uli2Cb8BdFEODKh11EQgTV7lPyoYptvQgiWKu/viFHRDJJDJP320GwkjOPq0s64sexW2Nvoft8SpGDv1qRGZ7GJKT/kJfo/VFJugrZxtGBJDUDZ+MQNsK4DOzELIZUpmNuwPbnSAy5GmS0D9r65LRU1TrNOgJV7QJ9deSGNEPTIoWgu8gc5bygJOSTXt54e1YG0A/kb2tQGEERt0umDv9Bl7ngeNejf9Q8iG81Iak8obAgLp3OHpELakHN4FjCXMEnbjd8+Hd7z/vViteXNvCjiTj5REp4
- EX7yztN9
- v0zi97DYZzSZcOjMG9ZYFScXsqsXwkm1ahRAKOIf2V+FIEvZAYkYDNNSAag2Yy+eKy/XINTlNxUJ/IWORce9y9Vnsb+bHt53LvboifiX40nfOiE83Yi57MDNIu7/Tz0ax/bLf40Na8INJ5T+d+wHtOW4pmMKmo1gqT7yh9/btUmeLrc6LqW60Eky9mE7gbP2doZpiXHq4pynIYabKqA8RqTb7CT2vwFOvkjf3R1Pa2cDCawAUDcWg0OFIrxoxP8T/Yb80CZxFLvqlwH35hcd+1VbeqC8XKNkYMk8HXyLOg6iRQCu8vG7WGx6Gd47uN8yhke4aXdjY+hfQhyqQWfFnRdX/iXwzqZPx9DbU8G99/QPzxDK7wdVzICnkArX8g6tO2HqrEESbrP7HxRehtBlbckJCp2e5dtMeK0lQepzyIZHY6E/7z0QAOq8Ln2cichZfytvCUE9+R3cN9di0uQKC634wTRHbaeaNSC/LroODxRjyrwEQWvVvnDmTmyaEaH6pjJrmRW2DnuoQmLKpWAs8HoVBWT9doFZKn33Q4R6INOre/Vc=
+X-Stat-Signature: denmxxeuq4ypwtz9axfhzr877ans4p1o
+X-HE-Tag: 1796196597-146170
+X-HE-Meta: U2FsdGVkX18sxA5A88wm57/iOvN2Uk9lnL04UcaJwYSNDLqR5IFCa7a63qzx0n6yTZJNqPDTMCkwKShWqT12SH9qgg6vbW6l9DV6f57Cm4e87PkWQfAsX/BcwxB+S0R3VwvzkCu0bm5H/KIsQ/eQx3w1c9kUiOVNIxNIi1wSzoYamNYXL+bamLqsYt3IUj8PtD05JSuFAc+TtSaz0VmeYA/3F2Je1e2uBFWKGVrjhHZwWruvIz0oEMSOvAhix2dWwj0hALJg9JkmqUL6xtUKvVvkE7dPbcHStmqKhxNrrcHodY74HaxJV8oiwfWqFHehIw78Z5lrI+j3QHPOVVAZ2IIQWQut7LrYIPWbMveXnBGEiluPZQKbzBR2fcdEFm7Z27C8HhxDvUJhZndCajhlQwDWY92c4Ao59z31E8wCwfsvpKQk0rF9Ivf5otHHl9pyzx3R8gTaQ9HV66J2kfQKObW3FXnv6Fmsn3v/UOfsQM7T0RZZmaS1L5bEjqCjw6/4Hzxd6lZCuC5XpCRB5qHBsCQweynkqXz9idpfiqoNEzjbu17mLFYrb7ftAJsHNAJPOTCUo1U7Qnk4Pd3zdj66ksS2N7Ywl6wvN7UVqbhBH8ptSuGdpkvGaTGWw4NOLF31nn3yreqYltMt9AtT5QUWLioQ7vLWzXCPED9xQMNevkWcfm68mCDtZNFvpxje1y2jFioU1NKqTpwQdtjyOVMONgkSexS/3w+vdqjeDc55R4PYyOyMeeHM7Ndvr6LlzC7c8jYXBmw4qY8OJMm0z2kga6BYqvZMRrf996kLa17nPfJTpwn9PIzEuKgYGVC1P/TTIyax9Dyiq/JymA56H+/ZpR4oYJAijRyRZAokiqX2cwfr5kvS+GVKT/V0hLQiUsx1ryu5dQqJQ0Ew7jw9acESVB2LFFibK8DxCMFTNQOXBZ0e2kQPRD+kAQhckebaGcZTclaO3rLuX+Aa8pJiVBs
+ 6FSzKZ6j
+ He9dgXNvvMWzoZNdBtwuU/6I+cBruBeaY1wIkViE0vBi22WiPBnXvOZUFU5+S0d/MthHuVQnCqltqsE90+3cBoX/BuSJs+vw7/WyuM40fxvpwYgkfJfrE1D2OpGyPayEn6KbgFzBX9iyPP/iaheXleZjF8RNj4qEiP5N8Td3GtZTT1b3Y9+fASsVYMjeuKqwYIZ1ijRivVglPZRSvkmb0I33ikvn31W7SByTvHThrvkILrf4U5HI9dcsPn6tdLihnZFa9i63U/tc/Lb/ahBaY09UwZJj2tRb1yv1M2RzPDQarwJqCzMO37wqREizDasrugHKNTcyAlkXxkye0qHucHyHBfuVEhRYw0X95c8qzc0+onj1cVVVG2Kyek44FxjZwNP5i4dOJzjnJoitJy58pMIVDCVxT870FCs1f0/Id3Pjkn3LJtmXyjZIdcu9pWsQoQhoY7RbdJ/AgauvVtOyeledND5GN0c9Vn1cmCurpjGA1oTgovA120EfzQkVnLXIfAXMO1hwwvg9Z0sQAhO6ZAlg5Uk5VVhDZQyBQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,34 +114,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, Dec 1, 2026 at 10:17=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
+e:
+>
+> On Tue, Dec 1, 2026 at 9:57=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> wr=
+ote:
+> >
+> > When an anonymous folio is reclaimed, workingset_eviction() stores a
+> > "shadow" (the eviction cookie) in the swap slot so that a later swap-in
+> > can be recognised as a refault and, if the refault distance is short
+> > enough, the page can be re-activated. This is how anon workingset/refau=
+lt
+> > detection has worked since commit aae466b0052e ("mm/swap: implement
+> > workingset detection for anonymous LRU").
+> >
+> > zswap writeback breaks this in two independent ways:
+> >
+> >   - Over-count at writeback: the shrinker allocates a buffer folio in t=
+he
+> >     swap cache, and the allocation path counts that folio as a refault.
+> >
+> >   - Lost eviction cookie at reclaim: adding the buffer to the swap cach=
+e
+> >     overwrites the slot's shadow, so the original cookie is lost; when =
+the
+> >     buffer folio is finally reclaimed a fresh, inaccurate cookie is min=
+ted
+> >     in its place.
+> >
+> > This series preserves the shadow within zswap itself, without any new
+> > swap-table or swap-slot state. At writeback, instead of erasing the fre=
+ed
+> > zswap entry, the captured shadow is parked in the zswap tree in its pla=
+ce,
+> > so it outlives the writeback buffer folio.
+> >
+> > Finally, the refault evaluation is moved out of the swap-cache allocato=
+r
+> > into the swap-in callers, so allocating the writeback buffer is no long=
+er
+> > miscounted as a refault.
+>
+> I admittedly did not look at the individual patches yet, but this
+> seems to be too invasive. I also wonder how this would interact with
+> incoming vswap and swap tiering work. Seems like it would become a
+> generic problem whenever we need to move a page between swap tiers, we
+> have to allocate a folio in the swap cache, but we want to keep the
+> shadow intact and avoid reactivation.
 
+I feel it is too invasive as well.
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> shmem_partial_swap_usage() counts whole swap entries even when only part
-> of an entry falls within the requested range. Further, when a walk
-> starts inside a large entry, xas_pause() can resume beyond its end and
-> skip subsequent entries.
-> 
-> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
-> smaps_rollup, especially for private writable mappings where the
-> function can be called once per empty PTE, but we can also undercount
-> it.
-> 
-> Let's fix it by clamping each entry to the remaining range and advancing
-> "start" to avoid counting pages twice, and by using xas_set() to resume
-> at the first uncounted index after cond_resched_rcu().
-> 
-> This has low urgency, as it only affects the "Swap" statistics in
-> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
-> 
-> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+>
+> Seems like both problems can be fixed if we can teach the swap cache
+> about a folio being added for paths other than swapin? Patch 1 reads
 
-Agree, this is not a stable fix. I remember I discussed with Hugh early 
-on that the smaps accounting is tolerable here, since xas_get_order() in 
-this function is not reliable either. Anyway, LGTM.
+I am actually thinking the opposite. How about we avoid loading into
+the swap cache if it is not a page fault? The swap cache's folio
+loading assumes it is for a page fault; there are other counter side
+effects as well as shadows. If we keep it that way. During writeback,
+let zswap load into a folio, mark the zswap entry as writing back, and
+submit it to the block layer. Then when the io completes. There are
+two case. If there is no page fault for this entry, free the zswap
+entry and you are done. If a page fault occurs, the page fault handler
+can notice this zswap entry is writing back. Serve the swap cache
+normally by installing a new folio into the swap cache, but don't
+delete the zswap entry until the writeback completion callback. The
+data on the block device is outdated (useless).
+Do I miss any race condition with this approach?
 
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+This fits into my original design where the swap cache is the top
+half, tightly coupled to the user page fault. Moving data between
+backends is at the bottom half of the swap entry.
+
+Chris
+
+> like it does this, but seems like we still need patch 3 to keep the
+> shadow alive inside zswap on writeback. I think patch 1 only moved the
+> refault out of the swap cache but kept allocating a new shadow?
+>
+> I wonder if both problems can be tackled at once if we handle this
+> within the swap cache, and if the implementation would be simpler.
 
