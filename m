@@ -1,140 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA4DC606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:12:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvA4Eq48
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23545606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 09:12:22 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id EB6AD6B0604; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
+	id 3E7CE6B061E; Wed,  2 Dec 2026 04:12:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E8DD66B061E; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
+	id 3B8416B0620; Wed,  2 Dec 2026 04:12:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D7D6C6B0620; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
+	id 2A7616B0631; Wed,  2 Dec 2026 04:12:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6F97F6B0604
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:12:14 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 029DAA6F4D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:13 +0000 (UTC)
-X-FDA: 85498476588.25.F6ED0E0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 4F314A000B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:12 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvA4Eq48;
-	spf=pass (imf15.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 078066B061E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 04:12:19 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 9FA2E1A0220
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:19 +0000 (UTC)
+X-FDA: 85498476798.10.32460AD
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	by imf25.hostedemail.com (Postfix) with ESMTP id BAE60A0011
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:12:14 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=none;
+	spf=pass (imf25.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796202732;
-	b=FlByAh4pomIy6xoka83Fy6G78zTKG8Eh2nz8M8OP8+rOM5YgmjgBr2GLy5GX0aeiDZ3w09
-	IYeX/0KmxIpheZDnbTd8bQ7rTIHOEcgvFKYB2Es6+wQ7gVs2c5SltcTY8PmoOwFMxxgxZQ
-	tWv+EkGCTeaKHq3ZFGQz5PVKcuoLaAk=
+	t=1796202737;
+	b=pccjGMbGHlU2xVKc+FSb6WWHiYnQMNCnE/zyOKbIB0/lDF8ktSNsZ9C6JQdW5OPjUQiPyy
+	VUYZZW0j304ADnHgq3y1stWe3/DO6BGt63AC+OHYr/8zlXMYoQEp1VX1xQ0ht40VCbOfFU
+	gdipNaLb40jvEZc/HqaORuVSkSV+UVw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796202732;
+	s=arc-20220608; t=1796202737;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4Q7XqV/lEcioUghgV6mdxs2NJcO2FQ667lhpTSPKKNg=;
-	b=ALKVhUzQFOpdl3Ra/5Mahm/z3OP7BPubbZ7qHsgQo/Znq2pJXjow0Jml7CF/9RBn9aeQy6
-	O2wmx3NB8bClSQwPU9FB79w6tI7Nuwu7BmK6oHStjVWN1jwucXaO44rGxx3ST4rNAeev0A
-	qRop5hC5hzEzG5t4TaDNJY5OBJfJKow=
+	 in-reply-to:in-reply-to:references:references;
+	bh=kHpiD6qYJ2QS3K3eAVFbXtuIGh8OVzUGPUxo3ukPQfc=;
+	b=lO/biCUPnPxEhVVVk5OULrkv9WWcla/YoVMvvhOr0fdfrcyEWigihz62R8W3wfwaX/3Yef
+	3PWOkVzHPrK4FLSlpXd5bDr0NNBExyL0ynJIr4XXIwhwLAYz/H44UgBP4Enku/jkCWKGmx
+	u8UtnTWnaFU5mG4HY9wNxvpBGt0+xfs=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvA4Eq48;
-	spf=pass (imf15.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C466362608;
-	Wed,  2 Dec 2026 09:12:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766D91F00893;
-	Wed,  2 Dec 2026 09:12:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796202731;
-	bh=4Q7XqV/lEcioUghgV6mdxs2NJcO2FQ667lhpTSPKKNg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dvA4Eq48Vad+zPoBrC2UU8r4fXid12RzwHldfTJ6C2l51lLOAURxiHv+q7ZjPG5co
-	 NeLdkkhMupdenZFMD928t0OrMY6OPZLrgHpolnaYW71MDDwK2bPvUFAe+XGfLTmTNo
-	 ZQI34CpRnKrc5dJaZKyxIzUjI44yvWRqAXLDNS49AO1Di9pELj1KrMiA6QZa/aO1UU
-	 /iNJb2z06kwTeuASoZiLhtBz6AstT3IVicPqpH8cyKJTJXNI+FBPu4naF2NvQmm5dO
-	 qktNak5fXtR8eWJUvH7/m4d/aAqtRrYiXT2XiGL6T76L4Xk/fxcsENRlUPM+/jyDCJ
-	 RBlNgzsb289mQ==
-Message-ID: <e668e44e-fedc-4d89-b964-f0cff4a94db1@kernel.org>
-Date: Wed, 2 Dec 2026 10:12:06 +0100
+	imf25.hostedemail.com;
+	dkim=none;
+	spf=pass (imf25.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
+	dmarc=none
+X-UUID: 6f27a3aeee3011f19a56ed5b684f684d-20261202
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:960ad006-654e-4c8a-bb6c-0211804285b4,IP:10,
+	URL:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:960ad006-654e-4c8a-bb6c-0211804285b4,IP:10,UR
+	L:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:d9899abf7fac105b50c951c20137b95b,BulkI
+	D:261202171206YPWWFIXA,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
+	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:11|95|82|1
+	,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:
+	NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULN,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6f27a3aeee3011f19a56ed5b684f684d-20261202
+X-User: lienze@kylinos.cn
+Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 1083385828; Wed, 02 Dec 2026 17:12:01 +0800
+Message-ID: <b3c2c706-03fc-4f10-9a71-4afb213d0901@kylinos.cn>
+Date: Wed, 2 Dec 2026 17:11:48 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/compaction: do not skip the free scanner's periodic
- lock drop
+Subject: Re: [PATCH 3/7] mm/damon/vaddr: implement sz_filter_passed for
+ migrate_{hot,cold} action
+To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+References: <20261129191416.92575-1-sj@kernel.org>
+ <20261129191416.92575-4-sj@kernel.org>
 Content-Language: en-US
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>
-Cc: Mel Gorman <mgorman@techsingularity.net>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Dev Jain <dev.jain@arm.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com,
- Harry Yoo <harry@kernel.org>
-References: <20261116125746.2897395-1-kas@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261116125746.2897395-1-kas@kernel.org>
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261129191416.92575-4-sj@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 4F314A000B
 X-Rspam-User:
-X-Stat-Signature: dmfc8u4ias1wrwcu4jbtahcjto8grj6m
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796202732-38142
-X-HE-Meta: U2FsdGVkX1/2U4iz8Wg2Q2PosRUJAJfoV6oUqgSju255wF9AYko/LyFv8xN+ZyXFcn+OvC0e9V3628LVB5KPNvZYZ/vkA0Na6NAChrO1LRUwW5uCrCnGJ1WZDzAQc9hMCvLVLqbORmDrLcCpNg+kaniKD8SkMNzdLWZo9XTelvqh1fO39sluPzBSky2aL+pizhq+RLoOmdbi1k4Cv1mLVm25DvSvIBKPh5xSVtGiPTmJYQHEeA7LMdEZp/rrv1bKVc94JHNWQ31dCTN+Y4HKKsU8/twUnzp9lQBW6Ub4/GJXwWwsJ+cAfT9nR7TW3wavGjNuVCKrb55O6jgg4bP6cz0hihROItqX44tYr48TNP0xmAC+amyKtHO0iLG6df0m+uK/TKe5ufceWYvdKXFBm1IsXezNvRizKJ8kUhq5LMs3PTJAh2VIa1dkev77w+L0mczojVjmoHaZFXsuuedytuVuPRcbAhvb1vwn87OajASrJsOwrmMgGcTi+cX2srJN9YWEQMOtWMpxc0/vWaYNp7HTUk6o82oWWbJJb8wEJSjDQr6hQOHK0YE6STmYZXukTrGIgkjb08RETnL7JecFoWE16zqI0Nh39IKFTcfCApVefD9/J54K1j6SISp6UDSa1vBqOhLPyq5XWlhhEXRhjnSfgrAQyZ+3e1xw0GvhQGktu5k1lAZAnegrlPJRqc9ewIXIXZCB5nQwq3FEL9jrW7HhDrzzBDtUHTU3phFJJ/KDCuoNRjqf+EiIY7hjJc9NzKDkkbEG5Bltj0Iwz3JlO/d1rX6jy+n+jS9VeC0PQQ2vwqCgfZEZJIq90jMQziIf8aDjOAoIEki8aU6gNPTYWTvxFdZ7+WIen3wd7TThoBgyZ4ENSUwskrEw41IgRgaWTMz1C/CkL8uHMyynA3aryXvoj039D7PwC6YT7Sl0ZjN6OipddmIYL9SjnSjL5d4avhrAoVS+7KBQ9F0jj8J
- P1cle3ZN
- B+C382BR5zFaixL2XGa+lbuEGUAK3JJmJBPPC0xtXgbHNBja39wOmXOKTLsERvZz9YBQfbCQ9xWCAqjFgwoMUJush6gVkoMwXlghp4GQ/gHjvkGiJWuxiWy+GTtSOPBT0U96cBfJIKofFGr74eiVe76GVLnYGYOW3MYRKQr8U80k+ZE2yQZ6gc+2DsuFzcGhsWD3X6Zz4/NTp3aTlt84YFO0y1BHWgoj688+zaQpUQbsR7onoVDbCNimezC7IgFjKHNKo2J8U7zpU7QzHNPxKP/3zJik7Q9gQUMEHBswMU7icXTb79J8lvUhQoTPaToj7yJYzw3j7r23aOr/lPh4p/BovoViG1o3Bj+AIIs5b9dhNDBjsi5/NHk1PP/5liX0KSUy0MkyKRCV/LaUbOOxWsCmqXmde/3jatyL7Ut5nsuiU58enulH+2ecwZpBuM/pQV4Q5viTQLA+1b0slX0b9MwQmq9FEWklCZgXeF2bAU0SenBYdVD8DfN3Fh4reNmObwjYz
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: BAE60A0011
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: jwd1t1yezrbzadr6eg9b3xjjp4gmj5cc
+X-HE-Tag: 1796202734-573363
+X-HE-Meta: U2FsdGVkX19sZzgZsARH7iRhhdzQ4Ov7ambHOm0mV6h4Mbl/zvag5EAeYofkzgWUfDg2psjM78NmcGYyKPU+I1PeGR/o07VQLVNPIDUyY7rE5vk+Y0ssBojK5CiskMBiGkBSfxB66kwBS/8aD+DUCgBQXdUUgQXwpypm4hRMzS15Add0JFEK31HZkkKElf0aMYaUMbd0lhP7TVDyJ46HN4t6tRolYCzmn7s2v1n7Sa+qBBe7h+derqqoQVI/3gm9M2fLETivrgcWhdx4uNJ2sWojCP1kQBudaOYWiPOlskOlaLz9TRevEWVVLZcYiqgrtlxWEprbDNARftz1PQtcPubuUG/HRqkg/66oc/tyPWwuy6z48gcaVEcvhMTAZhYUS4GmZno/1STFcQO19aswJ/WMmHPcjdyWoH36lrLL/Ed7YF2s5bjcriRnxrQ//NYj7ZV4yRNYP1B0yM1bBmmDKF5Z0QzmACcU36WNpS16TnNybiLVY679piZ2SmqFmfGA9mZucZtY0AuzEd1J8RNMOsIUY6pat4h8gpCq0m3LzgevDILIcs7mNZgRLUYAt+iA0tWrcLtesmk/axAqECxH+jz9vrHc+PTSrbDu3puXFyNFZklX96P/KGdRtv+G2Z61uaQhd0o/fjQ8U05WfgCAWMSwK9HuXGRi8g2z0n/fy5wZK4lWO/MtO+fRcx5iz0UkIS87U+duKEnvzVHCbSdbI6AXjbKoJ5E4WqwbEybmO86qGax/4w+X+z0JGo3MKwOp/FACChXjLitvAwNJr5tI8MDCrjp7lS7R0/3IceXzHs4iypoYzIvxkQ/fXEehi0Dvr8hLINAn/UQFKTKsiY2H4f7VwIx1bt5zPc+9GhnAkmjd3HtDOQvKMgvC0o9VTLJTbOko2aYSFFJ6RVE18kN0njv7GQw10NIIRrez8pWXUR49XPNbCxyGJr9zIOBiCHJj9bk+YEwJUOjbj4xyNrT
+ m+7tVufL
+ QQSTmGEEUNeiKvdRMyjpviesTPveRtET00TVKFWhB2odWrpBHXDBQRgk0M1JJ4C5ETh/TZnuE87L63pHvI5YBatbm8PnJJdstIUK/0rrBFoT5PpxWk1Ws2mVYeNAPi4MXbVOdulgKkHJMaPFnU9bc+G8KELWr+zWaLghB8BGfwM6Sbg3nzF0USaWA0blQvODxtSqsmpxWocFi9ZcSDUCb8Dg7UdoOBRaLeT45Kzblnq4q5No=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,68 +103,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/16/26 13:57, Kiryl Shutsemau (Meta) wrote:
-> isolate_freepages_block() drops zone->lock, checks for a fatal signal
-> and calls cond_resched() at every pfn that is a multiple of
-> COMPACT_CLUSTER_MAX.
+Hi SJ,
+
+On 11/30/26 03:14, SJ Park wrote:
+> Support of DAMOS ops filter and sz_filter_passed support is up to each
+> operation set.  DAMON_VADDR supports both for only damos_stat action.
+> It intentionally does not support those for madvise-based actions
+> because applying filters could make it unnecessarily complicated and
+> expensive.  The vaddr implementation of migrate_{hot,cold} action does
+> support DAMOS ops filters but sz_filter_passed.  There is no real reason
+> to not support sz_filter_passed.  Add the support.
 > 
-> With a stride above one, the scan steps over a compound page, or over a
-> high-order free page it has just isolated, to a pfn that is not a
-> multiple of the stride.  From there it never reaches a multiple of
-> COMPACT_CLUSTER_MAX, so the rest of the pageblock is scanned without the
-> check, possibly with zone->lock held and interrupts off.
-
-I'm adding this paragraph here:
-
-On the other hand, the lock drops can become more frequent than intended
-and thus making scanning progress slower with a stride above one or in
-the presence of high-order pages.
-
-> Count probes instead, and check every COMPACT_CLUSTER_MAX of them.
+> Pass the sz_filter_passed pointer to the filter applying logic and
+> accumulate the number.
 > 
-> Fixes: 4fca9730c51d ("mm, compaction: sample pageblocks for free pages")
-> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-986e8b64-8e65-4e32-970f-4d3ebdf8206e
+> Signed-off-by: SJ Park <sj@kernel.org>
 
-Applied to page_alloc/for-7.5/misc, thanks!
+I tested this with a tiny test program that just allocates 512MB and
+loops:
 
-> ---
->  mm/compaction.c | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
-> 
-> diff --git a/mm/compaction.c b/mm/compaction.c
-> index f1b2060eb201..4465c1551406 100644
-> --- a/mm/compaction.c
-> +++ b/mm/compaction.c
-> @@ -579,7 +579,7 @@ static unsigned long isolate_freepages_block(struct compact_control *cc,
->  				unsigned int stride,
->  				bool strict)
->  {
-> -	int nr_scanned = 0, total_isolated = 0;
-> +	int nr_scanned = 0, nr_probes = 0, total_isolated = 0;
->  	struct page *page;
->  	unsigned long flags = 0;
->  	bool locked = false;
-> @@ -599,13 +599,15 @@ static unsigned long isolate_freepages_block(struct compact_control *cc,
->  		/*
->  		 * Periodically drop the lock (if held) regardless of its
->  		 * contention, to give chance to IRQs. Abort if fatal signal
-> -		 * pending.
-> +		 * pending. Count probes rather than pfns, as the scan does not
-> +		 * always land on a multiple of COMPACT_CLUSTER_MAX.
->  		 */
-> -		if (!(blockpfn % COMPACT_CLUSTER_MAX)
-> -		    && compact_unlock_should_abort(&cc->zone->lock, flags,
-> -								&locked, cc))
-> +		if (!(nr_probes % COMPACT_CLUSTER_MAX) &&
-> +		    compact_unlock_should_abort(&cc->zone->lock, flags,
-> +						&locked, cc))
->  			break;
->  
-> +		nr_probes++;
->  		nr_scanned++;
->  
->  		/*
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+  # ./m512 &
+  # damo start $(pidof m512) --damos_action migrate_cold 0 --damos_filter allow anon
+  # damo report damon
 
+Wihtout this patch:
+
+            statistics
+                tried 533 times (22.106 GiB)
+                applied 0 times (0 B)
+                0 B passed filters
+                quota exceeded 0 times
+                0 B
+                tried 44 snapshots (max 0)
+
+With this patch applied:
+
+            statistics
+                tried 4,304 times (178.858 GiB)
+                applied 0 times (0 B)
+                178.033 GiB passed filters
+                quota exceeded 0 times
+                178.033 GiB
+                tried 356 snapshots (max 0)
+
+Thanks for fixing this.  LGTM!
+
+Tested-by: Enze Li <lienze@kylinos.cn>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
+
+Thanks,
+Enze
 
