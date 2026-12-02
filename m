@@ -1,130 +1,183 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3B45606A323
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A90AB606A68F
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SlAHIzcC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzKnY/OL
 Received: by kanga.kvack.org (Postfix)
-	id DA3BD6B05D3; Wed,  2 Dec 2026 10:34:17 -0500 (EST)
+	id BD0BF6B066B; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D7B176B05F2; Wed,  2 Dec 2026 10:34:17 -0500 (EST)
+	id BA8936B066C; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C6A5A6B05F3; Wed,  2 Dec 2026 10:34:17 -0500 (EST)
+	id A70DB6B066D; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id A2AE76B05D3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:34:17 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 27448C03BD
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:34:17 +0000 (UTC)
-X-FDA: 85499439354.07.E0D66BF
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 5551A40004
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:34:15 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SlAHIzcC;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf04.hostedemail.com: domain of wjl.linux@gmail.com designates 74.125.227.134 as permitted sender) smtp.mailfrom=wjl.linux@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 818356B066B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E35A5A7E5D
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:35:24 +0000 (UTC)
+X-FDA: 85499442168.04.6C92DCB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 1E9FD140006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:35:22 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QzKnY/OL";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796225655;
-	b=paR6IV987+iOL4sqRdWv6eu8rA6xCkA72SgYV0gq1QAuFI8owGCKXkoFZnoirDNPK0yQoZ
-	1GTcnDpyYECrVB1qbgfIyYj3e9SNMaI7g7uHBE7fB0ijyi8LVnL1Y6FQ/Bf8LWT2S8aq71
-	oV5PbI3yy59QQPDq3YQpSm8E+TPyLpk=
+	t=1796225723;
+	b=L8rrJ+sV011hq0vBBGIsNc8qZBD27mc4Ao5Vo6kaDhYcn6FutdS+rGn15Pe0N3bPncmYeE
+	Q+7BwIjCQxnoT4hXk+nh/rsgqJEIeYhQcMHkiLp/cR8uXzpGav/3Fc3IFUd8FKbidcIPCW
+	OKdtyLB50uORWcOjvPttpVRktb4C9H0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796225655;
+	s=arc-20220608; t=1796225723;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4ITmIEPHs7IF14usQyMj9G50C201bSkcKPKMx38e+VI=;
-	b=sujTuEo0KGV2WUyoo3CMqJenGQk2/yUF28F/Z2cZHU6ZPbRWmj5wo+VCh4D70XjZ2bD1V2
-	6ZUA5+KA3Vkq52YAncXF/dfrcWYbnJOIz0D+Uo/f12wXNuoxe4F+j0Vcvcy0Yl+yFDo/LE
-	NgnqcwkeKokv7vH7fVcYEP9T6IslZtg=
+	bh=zQYqXbzfc165QZlWz2FUx1yGrlPvOMRKr+MnrQ1kbCU=;
+	b=wLBUSz1iKYc6bcEujX4Db06VKdhTIbpundFaw2h06h+VHFBjprMAlkZMHlPMwVqwbKpcbh
+	40ivxw8FLG14Wh38c4aaW0+DBxeZL8K86VpJxhY3Ml/52GHMVjKy+gvCWR6nn4J6+BIxzE
+	Er9vKAAZy5ttShS00De6o9BkdCO2p9o=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SlAHIzcC;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf04.hostedemail.com: domain of wjl.linux@gmail.com designates 74.125.227.134 as permitted sender) smtp.mailfrom=wjl.linux@gmail.com
-Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f08b80a840so82765355ad.1
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 07:34:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796225654; x=1796830454; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4ITmIEPHs7IF14usQyMj9G50C201bSkcKPKMx38e+VI=;
-        b=SlAHIzcCfVtXFXfwFkoXejNi1JtzoHeq9wCrcn+1xdLCMYXQ1ql0vIgUb27QW7qitp
-         zBvf2sxRslcA0d3ipRATwg6JDzKjE2o6BffR8l1nw0W5mvOVZAXAMHV67p08BCmPLin+
-         I6frG/7XgWGP/3qxnQPzS41rtd1eb8Uq3vXE/Z1amEYqex5NmjcHgizt2BOiDuGd3h4q
-         n2xjgn+Zb6DaZbTwSYs4cM5x6ev6gaZfJ8Y4u1c8wXjSKm1sNAwLL/aFwJ/Xycho+2p8
-         tP0FRb3nnKFBZoEj8n9GJT1S0nzrWGNbJB4mI0XpZqI2HStOzE9e9FCIu6Auz3lxIfSm
-         foJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225654; x=1796830454;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4ITmIEPHs7IF14usQyMj9G50C201bSkcKPKMx38e+VI=;
-        b=zUZQLYzZfjL3kf/6TW0CgVxNGVtZ8DSNCWUeXY4tz6+OJvZJgo2eW6b+8uC0RBPIsX
-         taW5tv9Fy1vbBxAPZdQ3wKbvRljqzgVRc7faHFe6lE4aNLdGlTmrM+9U2g9F7FhMs3Jy
-         JNAKEmMMF4Mq9edg2mwIaq41INeJCJnISnIQFrXstnMzvaUFwIuMmWraK3oVDc4dJInp
-         vYtJLapYTXsdfUEjMddo0gEmSi47s1+Fudai8kZxDK4FB8LORm5eB4AXHneL7UYfpc0c
-         jLg/W/F1Hc34txAt1ZLumZ0KVG5D8XpJhoLFcs61C/j5cDQes4Ksskfhb2UGyjlT+XhR
-         TIEA==
-X-Forwarded-Encrypted: i=1; AL+hErGjsGQRgZwCD1CPNF/P3P6/QTE8aVji0Ave5iM6NGmBT/ih2BE6QenNcAiV7XS3i/fVPV/ZpMfvWQ==@kvack.org
-X-Gm-Message-State: APuU4Z/GApR78r4mnMX8S+ttr/oGnlbA6KqwQVibo/gApApi0YPnXiUP
-	/jjqEfcmicSCllsqjIThABeh0VAi3+lyK+i1vR7nSQ19FEwarUukH/xC
-X-Gm-Gg: AZFdTZetrP4TuFu5vZB907X3QJ7vY2SM97dtObGRYjE/PmGTQvf9icdfUMjZ020PhoG
-	VDkgBsXNan+d2W2LGkPiiL6jonFC603ZfUHviDm8MW+enrkgoer10dHSO6gjGYL1TQVQ2jeSAVD
-	jxsELIVFZ1UExc4IrJveP9XFkB1im4hwY7F79uorwDNsHIhesJ9ZRIVc4C6qguYMJfHOgHBhs1Q
-	Ge/VrM0zC/GXB4a3+M1UVKJEBJF0CZYHXjdSIHeE0U0sMmkGtbUuW0MSP2dzsPQpaHs68YyA/td
-	yHwLKt96hJfnBj56mA4v85dEkd951J3x1qkY0aqrXoCsYEnQKaABO9KiIaGGG2QMfCir9CNnDEq
-	gjFEOmPWw4pfLCvH0Df1/y0mutBHlHX/ER5HHk471KnYoKsimKoJtM2me7hZBrVbRgQxwAqIcC1
-	ZgXgSPm5eiLMQO1KXnkM2qJC7JY+vOenY1/aWgzJNpZr+CPWX4taZoCYiNOTePxYqz+qo7a9wnY
-	iIAqInkFHnKDPr1KfvVkZTJpIj7IxsSO/P1DCBRJCnvT4Impd2iVelPrHnqktI0xtdkJtSEi1UQ
-	WikAFNwjPo8ynZl+TEAn9hQ5XKvQZ45kRsJ00/GAFTMoKQ==
-X-Received: by 2002:a17:902:db11:b0:2ef:eb06:387 with SMTP id d9443c01a7336-2f03f246dc5mr442174265ad.47.1796225653703;
-        Wed, 02 Dec 2026 07:34:13 -0800 (PST)
-Received: from xbp14 ([101.82.143.240])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0bc695f31sm147605695ad.49.2026.12.02.07.34.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:34:13 -0800 (PST)
-From: Jialin Wang <wjl.linux@gmail.com>
-To: harry@kernel.org
-Cc: akpm@linux-foundation.org,
-	brendan.jackman@linux.dev,
-	david@kernel.org,
-	hannes@cmpxchg.org,
-	kas@kernel.org,
-	khalid@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	mhocko@suse.com,
-	surenb@google.com,
-	vbabka@kernel.org,
-	wjl.linux@gmail.com,
-	ziy@nvidia.com
-Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
-Date: Wed,  2 Dec 2026 23:34:00 +0800
-Message-ID: <20261202153400.274475-1-wjl.linux@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <aw91lU_1m__NsxVN@thinkstation>
-References: <aw91lU_1m__NsxVN@thinkstation>
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QzKnY/OL";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3CA6D43B25;
+	Wed,  2 Dec 2026 15:35:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2041F0089A;
+	Wed,  2 Dec 2026 15:34:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225721;
+	bh=zQYqXbzfc165QZlWz2FUx1yGrlPvOMRKr+MnrQ1kbCU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QzKnY/OLj0m3juzUERiNF5IMjocXiiOD0zV1fx8IzWcAbHdRrkQhbbCWWuYwnldot
+	 q4SKRVIO16KDeyHKxMmLVXLd6ddOkh1yYGIrYWefnf02G0RcsvHCIOvwcV09pu1AN5
+	 +0T7YbtYL7IdY9DTMX4EfS191ty8qH7yHxneKVgnlCGSKza8vFlap+Z7uUNiMTmncw
+	 /x26Dk1+f6UPGZZhxtMEBUQL+1Fm5sDyK0qtBKcRbWC/0LXYs5lWzEaQskBvFTiYTq
+	 PuwNHf5PJt7FCgg1SCoeDBq2HZeIPyIvt4aixLiRPbQYJLmHo56AUFUSJEJ3fOKTOi
+	 dSFG4WaXyjCVQ==
+Message-ID: <2a677bfa-6800-4c83-a5dc-bc791cdbb24a@kernel.org>
+Date: Wed, 2 Dec 2026 16:34:56 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
+ memory dirty
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
+ <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: b9pbdgxn347pujf5exz6jjykt97dqb5m
+X-Rspamd-Queue-Id: 1E9FD140006
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 5551A40004
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: nwncy6m9jphphcuxb8teae16xyugsryy
-X-HE-Tag: 1796225655-127905
-X-HE-Meta: U2FsdGVkX19voSNYHmD2oMNkh9daANybNo8vJJB035xGM7mvafsktQfvOuxFRQ0zy8uWMD4f88L6lKnpwakxnGTcb3M/Qb2SurSrHvABrQeOhJ4weyT22Yb1xTIqpX7TsmHHNqSRnRdH2AGhyUcL8qG9Jq4xyFteoYNJES2X0kwPD7ox2B6+Cz0kfD0LKPL3UXJBbW2/+zaIu+chD+a9AXkpl2+IDmLKw0U9X07+yOdYOWDuOB3QkYSl4c+g5VGyBPpyCvDuBDP6Q4/gia7oYdTUiDMDuW8t0ne8qDOX65i+rF6ULsSVJBwSxYqs86zvdF9ysJk2eJPwcpwzYdpoA/0/tdUsDkWEkBsNHabPkj8w64pTw11Mltt4qGwxV5YNhaw0NtfgV+l5BzGIdMvPZkd6NGW7CymANcjTqvBiGOVJxPGiBkuqit/sGVqDHvl/J4R1ZbOcVQbb/A6sDn4PM/gkt4C+hvoDTxpoaFE8vwz02iBw5SNel918pdtKJxx7fm+v+UlAulT2tYyZMHxo0D+8JtZMPmfHSuFUPwSnH21HpQ/qsgYO/9eb2Y9i/n+LPOd937JvRUHAUq1mxFrQ6KcTxA463/hEI+62f+9itpOyRJBDhUeQUD3Z7Ym2kXrXL/vWhXRt3D5c1ujCTuOhj0mz/Fctix5dEd/wUPjPiMsQX4lZBDTT8BxKv3rRb53pOsmFi+EsOnZsqmCOd0Dn3RNq5PdsohX3NRHmqwujbOxDj3aQMlNgLRjpDhBJLynA+TbtrvAMFu6VN0ZOGMm0jRJX7/X5yoawPewSWLOmWY9l5+5bO+UUKbQP9jZ1Ml/XCRW8PHF7nvRC6r96/UmQYAMkW+iD+43vKsR4M6i0K3KlabalyIz6+aFiDCjpqudY/B0JLdxxBneFyOVMVPFDLC/xagawMsNPkrjb15Gw+YSwgC2dq49Mckq1bRGNLpCUENQz0teFEkj7z4ayJKn
- WatvPX45
- fmVq9Cs9oAdoJDJFkOeko9JAYL70ZHlRInxLPrXj9w3Umm6B+KIvhFNjzZep9cHsRD2AGLQoVnPnzTgUsJeYUCzLonSblxlB7n+JFEYKwGOyLtOiHKkVFQ2X6GtUDeclOR3fX23ZbZMuiWIssWCnhTcOBtRzhh/pW05W0JQwmoz9cjL8Upn3vaCRvIJKN9u9n4zE2UJg+wK7cdNrugPfr2iliE+RbkpAAgRUvF8Fsk0G/04XnJvcq9+S/i6p6Dyfg+3x6z0KETv6y4FgNOs8dp9Fm8Sur+NqwZlxGrHBKZ3pUPrtNHO+5Tet8dnMH6udInnr/22/63JYQ/cBzRZkEjfkm+Gcp6JWVWW9SCs5MZeezK58O9Y3g3cx0AZ+Pu/qyOs9rvuQZ4qQOG2z7cEwdI5w22Hq1D3Oyp3KwMCjpNGpY4GMvrLJu8NZpznUEbsxMf4wyfn/j+pmDkB9+yEako/GXywFbzvGtR8Yu3uHokDHafSZrja8BwlO8Qck2XSLdf94gsgwLUsqO89iYzuBUGCuBOCxi/oI3WvTDEV/x0JZmhYz1Fq2SiM7lLiMzERsmydinwYxe0AoyWBelUoPLnKPQVkIfVeX4Tc+7M/aSxCxle8tavMZORrdHQNXe4l00GjDgQXzja3Y6roh5mjRMt2hODKqR4Z29DZDPz6swncTDSYaNBmz7XhP/zpESbaJR15Gdx33DmlaoJ9yo6vPYdQ8/5Q==
+X-HE-Tag: 1796225722-262291
+X-HE-Meta: U2FsdGVkX1//JDesfpOdyAbyYOiWYac74PhEfM//8sidGZdcHVaf6KHFkjKaEdHsO5Yd2vBiVyt3pFACpPZpv7TDQ1XbiYbpo3zNNfpLugouzo6rTkteAPNNLRluwtK7A3a58wKNXL7jFViCt5YJ5nw7JuPnx6Oyexa9S7TDD2DMKPSGl1e+WKPySSVBBm4HTL0FrIeJRiuQsjziYbt0WlnoqhLySl5AyOthOOVJLUQDWgmXyRDkVWnRpF46XVIlwkxSVf1s76DRXeXwrxX3EI5W2TBGvt7zwBPOll3zY0mEgVOaEpOyF3jOmVJdtzsABkrtt61iqVCGDQrx7BfS4nHgOIHI9dtQOWy64gfjmeRO8AUCVRljBg/kQRKlEwHP8V5/jm0Uu4UeIVUUarvf4qPOaRcfWIOZWnbRO1zV3jIJ72nIBa4rkWvW4nif0zANimHOCPmtBdN8iCnDFlDsVrkRjx7VKvlcQh4dH6BbgNCaaFZI83LI91U+pN1WyiMT3fWOmvvJtiUUJ8c7TP1H28TyhG0l8DIpnL2ABvW8FRHMG4m+3672S3r6NQTAjNoI7p8/2hhUKvVtn2z0fqkTf1Nino8fLX1mL/OSOxGIUAWBCSMVXXNMhLt85Sm9xGt1CviJOYYTwBHlf9YHz4p7Ca5+XISkwxXYMMBEi9F+8QlF6dhDht5bhvJWoDOSBbroSAVKoUJi+8FmflMRN7qkcIEzwC0Zx3OgEna7qKTAgaLtmL9cKyBpV/Np4CVTxsbJoJikj8KiJEcli59CrBu/bgFrhBpB7pkQnsChz3Tyeg4hGoNuLJhbb/7MpM0oU76liwL9xfEzHdLd0NwoLKcjKoyConxIkX+KMswUzTOzN6KJvxZUWFIdoVpP/ICKW3GJo1R8+34OCDpGE/O0B18o8XPSAGEXG7TXGZdccZTcDEXCfa9b0I54BrexGPF3gdc7KrSQL/BzAXIHd823RFf
+ FGRDjYEQ
+ x0XcyHX0l/msrSeJIeGyq7dwNCfbsQMoDFm0Terqj/k0ZhqDKOj/bw2Yusb+VuQwYzZQx3Nn+XEh+wqrZnz/aiOZMeJNSkZbjj+Pd0lTqlJs1yGHVKam0VykBs2F9edZrmGv4g8l+GVPY3d9LfBFNCp8TaoTy1j6Iz0hYsq+TFk8VH/I8GZWftsEoSAAXOPwT/bCR2lafKVJQwxbZFSA/vjl3Mn/x5Gly7kgZeEhzVyUSb+NJTbzW2j+0Ibr1YxTOSV/HHoVwPGxhvhkRKSAKMi3IMH/oxxcNL07n9rBpi+QG+E0+HwQjFw2tuEfFliXd+YskmOexbt9jmePkH9ZupvR0Zoqs1C1Eed9u4GDk5xe2Ltq94CRYwmUDC3D4IlnTp+1mqjazEp/7+DxXFQ/0X5mrpq+c8EDte/tS6yuRU8JM2wD93FJ6zbwzHfrP4cXtdn4m9v8Xl12pWrMFuniyvSmzoXTeqmPSZTQSALLZTqyrqcDxlG8jwEIT6QRNcyhKWobOzPHF17rOLPvn+Z3PyFyGg8lsCEqVYOoyWiVORdzFTWTTBxfAUQh1p/qRvhdEndzriD42qMqN+W7mOnMnYJhDfC4gDkPnH88D70CnmamGjETOHPxVulIzZopc6rrO70TA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,125 +186,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-02 02:19 +0000, Harry Yoo wrote:
-> On Tue, Dec 01, 2026 at 06:48:01PM +0100, David Hildenbrand (Arm) wrote:
-> > On 12/1/26 16:46, Jialin Wang wrote:
-> > > Migration fails while a folio is pinned, so isolating it during compaction
-> > > wastes CPU. Currently, isolate_migratepages_block() only checks for extra
-> > > references when folio_mapping() is NULL (anonymous folios not in the
-> > > swapcache). Folios with a mapping are not checked, including:
-> > >
-> > > - shmem folios allocated by cudaHostAlloc() via
-> > >   mmap(MAP_SHARED | MAP_ANONYMOUS) and pinned by the NVIDIA driver
-> > >   with FOLL_PIN | FOLL_LONGTERM;
-> > > - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
-> > > - other folios that can be long-term DMA-pinned, such as swapcache
-> > >   folios, ramfs folios, and file-backed folios pinned read-only
-> > >   (without FOLL_WRITE).
-> > >
-> > > During direct compaction and kcompactd runs, compaction repeatedly
-> > > isolates these pinned folios, unmaps them via rmap, flushes TLBs, fails
-> > > migration, and restores the mappings. On GPU hosts with lots of pinned
-> > > memory and heavy high-order allocations, this makes direct compaction
-> > > very slow and keeps kcompactd at 100% CPU for long periods.
-> > >
-> > > Skip these folios early in isolate_migratepages_block(). To avoid
-> > > hurting other workloads:
-> > >
-> > > - Do not change cc->alloc_contig (such as CMA and virtio-mem).
-> > > - Only target FOLL_PIN, not every extra reference (such as FOLL_GET or
-> > >   short-lived pagecache references). Checking for any extra refcount
-> > >   could skip normal pagecache folios during read(), or folios with extra
-> > >   references that can still migrate (such as AIO ring folios).
-> > > - Add a helper folio_likely_dma_pinned() instead of calling
-> > >   folio_maybe_dma_pinned() directly. For folios without _pincount, it
-> > >   uses folio_expected_ref_count() so a folio mapped many times (around
-> > >   GUP_PIN_COUNTING_BIAS, i.e., 1024) is not always treated as pinned.
-> > > - Check folio_is_longterm_pinnable() so we do not skip folios in areas
-> > >   where long-term pinning is not allowed (such as ZONE_MOVABLE and
-> > >   MIGRATE_CMA). Any pin there must be short-term.
-> > >
-> > > Also move the !folio_test_lru() check right after
-> > > folio_get_nontail_page(). It makes sure folio_mapping(),
-> > > folio_likely_dma_pinned() (which may call folio_expected_ref_count()),
-> > > and the anonymous refcount check only run on LRU folios. If a page is
-> > > freed and reused as a non-LRU or typed page, we will not inspect its
-> > > non-LRU fields or risk hitting folio_expected_ref_count()'s
-> > > WARN_ON_ONCE().
-> > >
-> > > Benchmark results (8GB VM, 4 vCPUs, 5120MB of 4KB shmem pages pinned with
-> > > FOLL_PIN | FOLL_LONGTERM, 50 x 2MB GFP_TRANSHUGE allocations per trial,
-> > > with fragments memory, mean over 3 trials) [2]:
-> >
-> > But what about short-term pins that are long gone until you actually try migrating?
->
-> Forcing all long-term pins to migrate pages to an unmovable
-> pageblock would probably help here?
->
-> Movable allocations won't try to isolate nonmovable pageblocks until
-> we're really desperate.
->
-> Separately from this issue, long-term pins shouldn't really cause
-> trouble for compaction even outside ZONE_MOVABLE :)
->
-> (The idea is originally from an independent off-list discussion with
->  Kiryl a while ago)
+On 12/2/26 05:15, Alistair Popple wrote:
+> On 2026-11-29 at 21:06 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
+>> Device-private page table entries are weird: they are non-present page
+>> table entries, and the device can write to the memory without the CPU
+>> noticing or the CPU page tables reflecting it.
+> 
+> However the device itself could know.
 
-Hi Harry,
+Right.
 
-Thanks for the idea! Moving long-term pinned pages into
-MIGRATE_UNMOVABLE pageblocks makes sense for reducing fragmentation.
+> 
+>> So there is no dirty bit on the PTE we could sync to the folio. And
+>> usually, nobody cares about the dirty bit for these folios, as these
+>> folios are not on the LRU. Device-coherent memory has the same problem:
+>> it is mapped through present PTEs, but the device writes through its own
+>> page tables and does not set the PTE dirty bit.
+>>
+>> There is one problem, though: when we migrate such a clean folio back
+>> to system RAM, the new folio will be clean, and will be mapped through
+>> clean PTEs.
+> 
+> Unless the driver marks it dirty before finalizing migration. So this could
+> be part of the driver contract - it has to copy a dirty flag into the folio if
+> the page might be dirty. Of course no driver I looked at actually does that, so
+> until such a driver comes along I think this fix is fine.
 
-I tested a quick prototype of this idea. Here is what I saw in testing:
+Yeah. But the question is also what it buys us. ZONE_DEVICE doesn't really need
+the dirty flag. It's only relevant once we move back to anon memory ... so any
+such change would need a proper motivation in why we should care.
 
-1. It does not fix the compaction problem.
+Thanks a lot for the review!
 
-After pinning 5120MB, folios were moved to MIGRATE_UNMOVABLE.
-However, compaction still scans MIGRATE_UNMOVABLE
-pageblocks in common paths because suitable_migration_source()
-returns true when:
-  - cc->mode != MIGRATE_ASYNC (direct compaction switches to
-    MIGRATE_SYNC_LIGHT right after async fails), or
-  - !cc->direct_compaction (kcompactd, proactive compaction, and
-    /proc/sys/vm/compact_memory).
+-- 
+Cheers,
 
-Because pinned shmem folios are still on the LRU, they still get
-isolated and fail migration over and over:
-
-  - Direct compaction benchmark (50 x 2MB GFP_TRANSHUGE, 3-trial mean):
-      alloc_ms:         34,846 ms   (vs 962 ms with my patch)
-      compact_isolated: 57,447,043  (vs 32,272 with my patch)
-      pgmigrate_fail:   57,343,328  (vs 72 with my patch)
-  - Proactive kcompactd (proactiveness=50 for 3s):
-      compact_isolated: 1,318,427
-      pgmigrate_fail:   1,309,575
-  - /proc/sys/vm/compact_memory (MIGRATE_SYNC):
-      time:             842 ms
-      pgmigrate_fail:   1,309,575
-
-2. It adds large pin latency for already-faulted memory.
-
-When pages are faulted in before pinning (common for apps that fill
-a buffer and then register it with GPU/VFIO), they start in
-MIGRATE_MOVABLE. Forcing migration skips gup_fast and copies every
-page:
-
-  - 2048MB pre-faulted shmem (all in MIGRATE_MOVABLE, no CMA hit):
-      baseline:  pin_ms = 13.4 ms,  pgmigrate_success = 0
-      unmovable: pin_ms = 698.8 ms (52x slower),
-                 pgmigrate_success = 524,288
-  - 5120MB pre-faulted shmem (fragmented, 844MB CMA enabled):
-      baseline:  pin_ms = 598.3 ms, pgmigrate_success = 342,896
-      unmovable: pin_ms = 2,550.1 ms (4.3x slower),
-                 pgmigrate_success = 2,181,701 (1.66x per page)
-
-So I think the two ideas work together rather than replace each
-other. Even if we move long-term pins to MIGRATE_UNMOVABLE
-pageblocks, skipping DMA-pinned LRU folios in
-isolate_migratepages_block() is still needed whenever kcompactd or
-sync compaction scans those blocks.
-
---
-Best regards,
-Jialin
+David
 
