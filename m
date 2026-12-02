@@ -1,103 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 073BF606A33A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 05:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 430B3606A327
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 05:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=asiW8ahn
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=WGcmFQSA
 Received: by kanga.kvack.org (Postfix)
-	id 261F56B0620; Wed,  2 Dec 2026 00:29:20 -0500 (EST)
+	id 222DB6B05B2; Wed,  2 Dec 2026 00:36:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 238616B0624; Wed,  2 Dec 2026 00:29:20 -0500 (EST)
+	id 1D3986B05DC; Wed,  2 Dec 2026 00:36:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 150576B0625; Wed,  2 Dec 2026 00:29:20 -0500 (EST)
+	id 09DB86B05E4; Wed,  2 Dec 2026 00:36:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 91F376B0620
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:29:19 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 287991C02AC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:29:19 +0000 (UTC)
-X-FDA: 85497914838.27.E0D6A2B
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 3836640004
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:29:17 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=asiW8ahn;
+	by kanga.kvack.org (Postfix) with ESMTP id D92D56B05B2
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:36:24 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 758D81C16ED
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:36:24 +0000 (UTC)
+X-FDA: 85497932688.26.39A6B71
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 66F81120006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:36:22 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=WGcmFQSA;
 	dmarc=none;
-	spf=pass (imf04.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.54 as permitted sender) smtp.mailfrom=gourry@gourry.net
+	spf=pass (imf29.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.180 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796189357;
-	b=rpj06xuuFDDgqpsGG7doC3TViEv509zrogPckf3pJqzsywEk6HQeo6hDBt1xwoTjee/8a0
-	25sJoact8CUg5DEbY6bTRDteqNIo6QnVoaoVtOpyg/sUClEyTBan2Kup85HrVrTsdNg71y
-	lEJuhl005zhefLYv5uuWp5N0/C63rkc=
+	t=1796189782;
+	b=7x1KTi/e5NNHWjJry+G3hKN9oFWOhKWeCVFEXlu1vb/SZS/pRwLHlnHbZ31o0Loa6cnH6f
+	BG2xIcGRZNVljzO4uYn0kLoYkobD7rEFEMl9GNyZL0fD6hAuPybfWl4yHqxeTAeOo+aE97
+	QBTQ9QGH1lK1afW3IkkYzDPALMsYrOI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796189357;
+	s=arc-20220608; t=1796189782;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/gLsXwCO88v6gH2I+qPhRjcAak97AysThcGLeY7TIos=;
-	b=imPzasFRCYlmnRR2MlwAAiQgSsWDvDL9wLhvjhRy/ULbaVcQybULW7aZ2wVzjeJLXsrvP/
-	TYavDIzrwypppHX/kJSqW5cMt6SbVdt6Q2nTCkoyZGYlLu1Quyr32K9TxPEaeZ5g8Bf2ZD
-	LJ0OsHG/byKGxG2FJLGZ66IiQkOUegc=
+	bh=zPqzRGauaqg6OUDSp3QUrid+PnKHr99xxwPoOcqxzO4=;
+	b=GfQAM3y053CPRPp2/QCcUNMXETPQm3D6iLlFFDjA/jQtfk9oPgqkUxZ2oFdSlmcnPF7QlE
+	U+vO8EQnjHb/LjlXwi+hWXt8zvKIcOE3v0xp25Bw2z09zk+YLg3UHPKBrHS19RbJSK9f9C
+	BdGq9o66DmyjDLK6SmdjGwG9R0ubfTo=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=asiW8ahn;
+	imf29.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=WGcmFQSA;
 	dmarc=none;
-	spf=pass (imf04.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.54 as permitted sender) smtp.mailfrom=gourry@gourry.net
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-91e7af9a67fso77008636d6.2
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 21:29:16 -0800 (PST)
+	spf=pass (imf29.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.180 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-53639b8903bso152704961cf.0
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 21:36:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796189356; x=1796794156; darn=kvack.org;
+        d=gourry.net; s=google; t=1796189781; x=1796794581; darn=kvack.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=/gLsXwCO88v6gH2I+qPhRjcAak97AysThcGLeY7TIos=;
-        b=asiW8ahnRiKk65ATXmlCtyoZXi8qejVhVZmL5id71wHPKHIjXUEJZRrqIH7I/gWByd
-         FNA+HE4FKFCnGdpHKlxAngz3BOSzzsA6bqDXWQ7+Oc0LZSPcEMP3rNsMM94+HWTmyuPA
-         sQJ+eN41Yeqzs5qtSw1vOYmwDKIMl+uQSlrzC6YhdK1lksC1PEou/QJK2OOgscyzWvTr
-         DmAJByxbY9x3VP+Rjh7sz0cTfzs68JPeoGRApb/g6jjQTQxAS+kIULxxpnxVZwUEFVu+
-         r/y7kPiv/g3njOOzjg+1hX4/A5cR/ujN1BC7LcIhEwQOonW/ZPEbrIyBVQ03rSeJcTbe
-         GyEQ==
+        bh=zPqzRGauaqg6OUDSp3QUrid+PnKHr99xxwPoOcqxzO4=;
+        b=WGcmFQSAQqekHotDjrh+4kDzPS6I56WEBQyXh27JLObzWY+thuyU3PJvbDdkWIDi3Y
+         ANDi2/padXrKu774UPlCACPIpK2ZwOCCq8hsdDZx83nHYqvzRJVy0nTUr7TEV2207+Zo
+         Bl6aKtPSuwPCEx9MewWdi85GOTzXcFva+yrqMi9M2CayuVsWvyFPNqsGzyLxdw5pgC+a
+         KFX11m0YaPP2bO8LVzDHvozrZD3E/tPqlRgXqGYjFaHolqBGrtpq0aZrPk/T52ourWYh
+         z9Oc07je9X36a7U7R+0gUEWCyh7dZ9KDNwFDTVEMtjqtd0jM6UK9xTTlmlQabsNGO3Hk
+         5XHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796189356; x=1796794156;
+        d=1e100.net; s=20260707; t=1796189781; x=1796794581;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/gLsXwCO88v6gH2I+qPhRjcAak97AysThcGLeY7TIos=;
-        b=zX/V4CT91nZPVRhrquP0rKwZk9plbrkPRBrKyHZ8dAw6hynR01I2YSGhBwqX6a9ezh
-         GDtl6pIlDbswWf7mLYZYuQ/5/H+2FqpL/I0+w1vOCVtZMsOCGBUp3iOGE+dPhkbeAHNE
-         vavDKjJ3cipJpHwY6zy7bNPe/jATGPTs0A4LKnrvoeCYXSf9xbfEU8kCfkK+vhQV1D+G
-         ih4ZjpSGAo5+m9CUAZQBC5XGQjLPEhbgmDMoZT0wcL1plHZBXvfiHMCJL3XOuc/V0tMt
-         aU48b5oH24HDRPq7LWIVD+Z6GFu3dDwOFOs+QuWBNiEroQryerpMQCodWShSv1BymELj
-         g69Q==
-X-Forwarded-Encrypted: i=1; AL+hErHFA6UYJ5RIW4dih6SIHZlRMQiH0H+sk5UOq4wrNtgAItV3Q8F1atFSM6+AdBOwSwdPjqaqy/SAgQ==@kvack.org
-X-Gm-Message-State: APuU4Z9/hGwdAMf3a0cSg1aeYoil79BhdMVcFKMxns9w3NxL9WSvAh7s
-	AxT0pGku05vwxffxgQKr4AKii00vdy2U+GROkyMzvrWdFKyQmJkajg4QPit2+6sxyZY=
-X-Gm-Gg: AZFdTZdvYcVsTe85ZitIqfttEOy3QmvZwdpLa6uJfVdqevnBtetZ94wvg8JwUQwH8B2
-	EnDoGSqpmnZZcPTYFtFvCT+aNv+zhIvwZQf9NS4iWUmNlxrRXe8fMpxa45sTv1SDOVb23g1dfgX
-	v7IoADuPMFdB4BzVqrOCQS1xLkaK4mEvzV3ZnTa6Y9hS2VakGaDytj/kopifFwRASQrcA8wCtcr
-	SUALdYQuLJo+FZrUgEfDU9vPsf1d+RSXLPaeIbax0UrQ9Rh/bQ2RKW0UEs4qb96qPkOnOazgwb2
-	EIlV1qT4iFmc9Yv9/z4Fv83MM7UHIYg/UBUFl90Cp3rtur4d1hIwJ0A6JuCNuKaCfqIkLwj7X/x
-	Xp+inDfa6aGUU7i7IpfLh+RDwaBXZ4qDlee/Ohe8+9hhyjLXHesLGwmrjR0wKrZIVKX+Q4y8wbe
-	Oo+mLzuf4MC2oXlUSYiPfdE9Jn3/DbjNcHYmxo8P0mqJnwg7JivVgAhUxXxtMinjQ1iPEIUrvBj
-	Jy3QrPIjolhjVFgT+FqGT4WENFnfsNazKh6UdbnVCUL+PxKpHik594hmUSwv9p6q/1HK2Kx2bN2
-	/kfD1AkkBEGrBuMYJGuwUaaUZyYbSPu9OyQqRcwd62pYGGx9Ue9LqGiNn2mnml1SCjpKOwjXjRk
-	luNhIkeXqZuOge9l/aRwhHuUI+d83
-X-Received: by 2002:a05:6214:301a:b0:921:7f88:9ae9 with SMTP id 6a1803df08f44-9217f889d14mr429145356d6.3.1796189356059;
-        Tue, 01 Dec 2026 21:29:16 -0800 (PST)
+        bh=zPqzRGauaqg6OUDSp3QUrid+PnKHr99xxwPoOcqxzO4=;
+        b=sXxplnUNkE+619aOWNRhnehWitRbyR7qWmZJ6rKD7tAAorwC5t97dwQPFVrvjFjnq8
+         KYMAmGtD65vb0Xx4MHsAzRKOJSdlJFQmi389dQRrQ2htJ/Vq7uvZJ5E10ssCZ2EnrK1s
+         iPdLMSInSKhIi7ssF5xnevxrWHgjZEHPGDrc935JxMFyYM72NN85KMLJ4smTOsbiWHUR
+         eeLbtd62nymiVFgmWrXUR1q1Dsm52doX7P9SmZS3eTjYNlLeFzyWlS7wtQdxg/fsvwXX
+         DBurQ6tHX7x4JpJXI5MES4XI/8SieRqmrThjd1hniVQ5vS4DXiGH+BWzHxv0wPATEe2K
+         JTMw==
+X-Forwarded-Encrypted: i=1; AL+hErFgHDFKRgQFRr9PbZsSmYEcuhCuIr4GpsaafzHv4YnXqvOooK6u2qKLDH5vVlYbMDK2Bf7NYH1psA==@kvack.org
+X-Gm-Message-State: APuU4Z90+h6d8RFHZ0QiH2R2j8Vj9HQcf5XTseQnxUqMwu08MvsYS98u
+	H/204pqstSkIN8N3OeOgUjFSDK3K9977TIYgVH0lbv4vcdOoFk4qtFpIs1MdAvVjkyY=
+X-Gm-Gg: AZFdTZc1AajN39xatnLokkqBPwto2DGMV2PdOlWl7OxYbbUAmIqEXWD4kMlUUdr/Yd+
+	s2iV5WsGNE2VSXcvPRZQFUFMsfngW0bGp956IRXcY3ECeXY7/nXaXpvWztn0ZnzTf++wA89AIb7
+	h5ycrdjhnTW2GrPFatB3NhAHWUIaJbahVrlxW4rf0DaA8e41roC6Sej7u1tTNg6m3AKnUX1bl4X
+	SBiNURT7zaD1I9Wo8vt1VqIQk7yRoiKLdPTEveV3K/uJJ2zSMZ3YixlJfZgArfra6JhtK2oI52+
+	z46R0TrO/Q3L+nL+iPV1ssQpsMVI/1YTbYQ2oZ4ORgARYnR4/TQzw/n3XIThJDamgqy22FqO/f+
+	lWa5vQ5A2LPVgKf+D7l5ygRrky8lDJl5uOQDTLGLGMCLjLzys9QLUCiqD4CjPQFRulvjZjurjjV
+	r7HpPxugQSv7LCmycLnkHbb98EbhG6u+xGP527l4ui8aHgCkhbIFtoW0ImnV3GvHY9OzxzDk2a7
+	Y988fh2Y0/TvXlSaumDwyFVK16piUosB4Wpoit3N7itI8CfM65/I27rOGf5os2PAAGNSYMiwmiZ
+	yX0eCdJJTgyYoZEhLCgtNW4DskbvI9sPBoi9uPDTC4mFA+aMCnjjjbuqAPjACwq7piZyItyJJAd
+	+n1nShIg=
+X-Received: by 2002:a05:622a:a38e:b0:55d:3576:dfe1 with SMTP id d75a77b69052e-55d6fce27f9mr601919781cf.19.1796189781434;
+        Tue, 01 Dec 2026 21:36:21 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921645f50f3sm241010036d6.24.2026.12.01.21.29.13
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921645f50f3sm241148926d6.24.2026.12.01.21.36.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 21:29:15 -0800 (PST)
+        Tue, 01 Dec 2026 21:36:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
+Subject: Re: [PATCH 09/32] mm/khugepaged: check for uffd outside the
+ i_pages lock
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -146,24 +146,24 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-9-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 00:29:13 -0500
-Message-Id: <179618935317.1767256.9826095834122728683.b4-reply@b4>
+ <20261129-fixes_core_3-v1-9-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 00:36:18 -0500
+Message-Id: <179618977885.1767256.10130010747849968545.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Stat-Signature: t789j6ynxnza1x3asau4xwqspyy9ba1t
-X-Rspamd-Server: rspam03
-X-Rspam-User:
+X-Stat-Signature: 5m8dggb96yyzaanjsirby6jdd4cdcfqr
+X-Rspamd-Queue-Id: 66F81120006
+X-Rspamd-Server: rspam02
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 3836640004
-X-HE-Tag: 1796189357-24804
-X-HE-Meta: U2FsdGVkX191mYcLq6Qj7GuO1beVsrcW6wlJf5RQMpSRBJSyfCYlI0EzEfvtnp2qiWs+g5ZoIEQ3oqlBkggtJJuEE9EoI1z8gw+maIngQTvh/iFHCH8oXl0ouG4ToJDd6LSnkzDnbQmONt3Htv30A4MLAJ5yb5t52Q/2akC2qVDoVdtvBsrut052LQi4uCxPo3F6KI8qXvSIHNqAOOrmW9Q5PXfowt3Pi/OS2jG8bTAe/zUDQDGmFoIquY/71Uqi9tKsJteZu7nLbXTZwRxxFcpKoILzEhdS/H2lg90FCnp+yXovkjH7X9GfC1ofs6rsabMfpxATq36dTawldw0NpQjiiiZL/biV4vQwgxOgHLVuujfO0bdQuzEgk7NWSSBQf2Z7xM51bsljSYX9okS6qRiYO+0O3PFWc4E6NrGgC3R2AtHZCFglBHNWgyi3BSUfPfzRewF84Vei8zHb8WnqUsn6T9FJvZd2uc8VjN9tWh4IqbVk8g983gQcG61DZmXaH+qFEveeg355u67/PMgDeu0XB+693PkPNYmhxJLmthAm55m46nBdKcXLl5UQfADuAmoIsUxMBFkb10Wp3GkdotJ+E9lHZrdpEQnKiNBYakJF2bGZBzAAaIt3lXE3tjKmgOz8J2jZ2r61mp72BbBfROKSjd1tLo0IWDBn1O3eLm71zoRFc4aaZpIJnnfIzVoO2RZaqsyVrJE3Ek0k/RJ/g8+9revppouWjW5aGF88pObmjxfFSTiYwQ3UJIFCMYtoU5TGo/d2AxksP3ImBa04xAOgY5QIhAJLm8NH87LnwIW+NJb3A8FPdmPfl1yploSEaG2QGILDoibtJDlkPYSY1fHCYLQLYPtNi1AC+NTtqIlDSp/vS6+VQjv/ZpdyBSoBr6DYwWuPbHDZhC/eoxxC9op6GrYd0G9dc3cCTOVlQYCW6zkHQ8Eh42YEh52cQM9URsDNTY54onehDI5DbUI
- qy8wbASy
- 9E0gPhxqOor7oxYcHpgnxnAs+hPnFq7o3otYZjreEBUo5+BIXvVdkSd5VEedghIdSAZfIJZUUt99MMubIWQOVeuxe7qHsTZKVoZ6Trdy3hfg8SkE/CjzvMfVbUhtuGfGqgqGtNnaAQO5tKAa5exSV2qT044l73s3JhxvkjsuFUSlOxCNXAr2y8gf9gwl133+/NW0VSIBM+q8hxlF2ENhDkV8f/19B6ojtG/UZ4pM0x9dZUvX/g8fe2qMiCkToeDV97HHsuPmNeRStRXs/94PpTfWtPSm2O3wbeRmnDhRyCxjfG/J1HT5rvehSOdqLIixnEQvSLywn34HacDJKMD2tXpGGfNFyMJPnIrsDDvPtbbtg52Tb8bPWXr5PFnuePJYsbksGXbZA4ftsXgLGjvVgBYW7EuMTdbWDTGBCQ4yq+e2LSQWo/HR1iwazBnqGjwvHJ+Jx85MfYHj6FJkXTTi1OiETiHLJzhMzDkH67YeZeA5i143FgidE8qJ/r7heChpowMryQJ68xFzdlTwIRuufqqRCVaUSd65f9Qk70tvaRmahzJeHWVafskb8kLvbPfDZFoauURYm4cEAnIICHQEWOOifUw==
+X-Rspam-User:
+X-HE-Tag: 1796189782-626365
+X-HE-Meta: U2FsdGVkX1+FS0Ah2zcnH/2u4WZ80iu1EZWsSuH3VqFlJK4R+JUOkyjjMy21JJAC4pEE59pAhD2WaljLgm9ajUxT8hTY/N0cpITKqIQcEIq+53Yd30c4qdZiw0jaDO6y1gxBnl4qsWyyaaOKpJv/Ya41nq+a8HEXjnrsiHKePyDU/kSjF4ykCu90e/3c8l25JwX5Htq26aUd5Tq/4711sF+U3tjYXmtlnRA38WBJcGBmAFbmALclO1pX+Q7+GNEpmCE2wbUNuLJD5ETf0DytfNXhpUjIqQ+5/fchfo8szzZgbsnXzvALEpPnPD4OKTCj9zLw+/i1CGeX0pJPIg7MrYaO0iTTzz5SA9HrmyluyqDVx8hMOo4H3gCFgBKAVbxNtOFOEF5cV0lOoSzL/1ye3nZTtQABZqZcP522m9BIv+D7f7Bk5Fe8YfGpUE/dx78MeSh09mQzRH1aXfUZZTOgUyWMWPZQ1EZJWma5SfkKEaot4rTkGS68LXkAkV0uGN7iWwUjIm3E7R4LjXZgF6lBXY5JB7rIOqeL7tAWxvlvgb77rAXbGYH+H0POMx5hfuWVLTNy6i9CiiQoxlqMKrjwGb8EglMtqeOrSxgE4gyVyB2AR8AjHiNZMs+ali5VyTinx5oYhWSoR+oxI1Xr9VgeIfdplcbo/RsSaxJ8rpaPHWxbdlx8irW3esvdOpDpHLQaPsCfvsEMqVXqah9wesjzLNeWEedRcBbVN54so3xfJVHc/cg55boiToXkwnhGtrr832NycP4Uc5rjXT+EAvIZDtYNfe125dVY3L59ubDBB1XdXAhxcYDYv2Ut6EFIzpGLYNyLY1/M0rKdC9tlGrkTLgQj6dFMgOwV4m2ySiqfQltYIJ/j+zP6ut747HRBVRy6URnmW3/NF0rmD9VW5MlSo/akDgVJfHJgWTzRn0UW2x+R5WEy5+IWvdm9AGFRfUXUpUEzuTWy7y5Cbqkk/ks
+ 4uf8NNhk
+ okeJeMSmyKFwJMP8tKBAh5q/JVYAj52WJWqvCsgIAQb0Cr0OpY2MlTY14baMNpo2+FYQ942hhBKYAomW1WbfZ2wNJtyDfrNX5/ceFnuZEw9M4w47lYFXt7dOxzeAjLTkJFBXJLm/pKnvQwQLCc6ouFdUp5T/GA7fF1J6stSuzfzyEtf9/lGn+OA2Ga00F3nWIjtAKKIaSBrgN39SIq2e/CSiGQgJhPQp5AX3U14yvNSI9prgi6hTGWUtrAKbBYJ4QfMwj5HzNIC6HJA66IMkNSPrDLnLbtImdPnVBiPe3Yiz6UYGjIKM3bCfR96va+LBM0bahHIjbvVP3vGT6QmR4lNHurmzPnyF3KbunJzVxbxcfFFUMZgIXFx+tQ8dfeofNWOZJkvcw7we/tr0fbRnYS9xjlfkCjLyfgPEOGsl1I4i0PmThMScOYvZGUIUsF39JqQeZup0UaL1piMetwJw2gXToMaqQweJFbVzeDlxL4JCBXlij0OBKrMDaoe0fQrq3xNmvToLQkPrM33fayB7LlEhCZOq6clmDdJzU8CDvNlWoFj8hCpjCVlJxYkODaXmAF36BfBltjUsuPiPh2nFgkkQGZkiEYK7oHB5htkKzP1SPo3aPb9aiTeutSY0SGgnMlaCdE3N0kkeBMf8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -173,33 +173,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
-> through find_pmd_or_thp_or_none() before verifying that the VMA is still
-> as expected.
+> collapse_file() walks the VMAs mapping a shmem range to check for UFFD
+> missing registrations before filling holes. It does this with the
+> i_pages lock held and interrupts disabled.
 > 
-> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
-> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
-> a pointer to a PMD table.
+> Consequently, a large number of mappings can cause excessive interrupt
+> latency.
 > 
-> Consequently, we can end up interpreting the memory mapped by a PUD leaf
-> as a PMD table.
+> Let's fix it by moving the walk before taking the i_pages lock. Hold
+> i_mmap_rwsem for read until the retry entries are stored, and take it for
+> write when registering UFFD missing mode on a file-backed VMA. This
+> prevents new missing-mode registrations between checking the VMAs and
+> installing the retry entries.
 > 
-> Let's fix it by performing the thp_vma_allowable_order() check before
-> the page table walk.
+> Move hole counting and retry-entry insertion into
+> collapse_file_mark_holes().
 > 
-> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
-> by rejecting any pgd/p4d/pud leaves.
+> Also pass end - 1 to mapping_rmap_tree_foreach(), which takes an
+> inclusive last index. Otherwise, a UFFD missing-mode registration
+> immediately beyond the collapse range can incorrectly prevent collapse.
 > 
-> This has high urgency, as unprivileged users can trigger it, although
-> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
-> in most setups.
+> This has medium urgency, as unprivileged users can trigger it.
 > 
-> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+> Fixes: ac492b9c70ca ("mm/khugepaged: skip shmem with userfaultfd")
 > Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-reproduced and validated the fix
+Was able to reproduce/validate that adjacent entries in that off-by-one
+overlap can now collapse without EBUSY.  Also validated that actual
+overlaps can still return EBUSY.
+
+Hammered on the exact conditions dealt with here so decent confidence
+this change is correct.
+
+Otherwise seems pretty reasonable to me.
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
