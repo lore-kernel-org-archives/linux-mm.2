@@ -1,99 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D493606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 06:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C6F1606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 06:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qr//2Q+U
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oUNH6APE
 Received: by kanga.kvack.org (Postfix)
-	id 69CBA6B05E1; Wed,  2 Dec 2026 01:17:52 -0500 (EST)
+	id 4CE736B05EE; Wed,  2 Dec 2026 01:20:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 64E006B060B; Wed,  2 Dec 2026 01:17:52 -0500 (EST)
+	id 47F2E6B061F; Wed,  2 Dec 2026 01:20:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 563BD6B0618; Wed,  2 Dec 2026 01:17:52 -0500 (EST)
+	id 36F7D6B0623; Wed,  2 Dec 2026 01:20:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 2CAB96B05E1
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:17:52 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 21E23C01E2
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:17:51 +0000 (UTC)
-X-FDA: 85498037142.23.E15741A
-Received: from mta0.migadu.com (out-61.mta0.migadu.com [91.218.175.61])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 1150E120005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:17:48 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Qr//2Q+U";
-	spf=pass (imf29.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.61 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C5D586B05EE
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 01:20:40 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 41E881201E1
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:20:40 +0000 (UTC)
+X-FDA: 85498044240.26.F6B1724
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 0BABB100006
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:20:37 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=oUNH6APE;
+	spf=none (imf05.hostedemail.com: domain of BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org has no SPF policy when checking 198.137.202.133) smtp.mailfrom=BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796192269;
-	b=e5Rs1QPyaB9D40DZAFzYYBx946q7FU0S4ajmJlBTKJ2TpsVnPqfxidxDlhckmMEZhvFW6Q
-	BVTqlz15FqDnU1N/wBYc9divEO30Ev4LiashtR/aOexv6NrLSOyvdYdgHzhw4puCbyiYPf
-	0ulp5ZJGe6RICiEHNk1UxxS+4MuUfjM=
+	t=1796192438;
+	b=B4axmevDWVb4YAetXsPyDSvn1537kYsZcODBAGF4b/6CrDzs9Hnr+9kW6mYAxCYYu6n20l
+	6vveZUsp4tU5cGRR4/u6bC+VWfopQhBMxrf9CV2f27IVjkqdDO6kVC+E3HqOExyCD78M6v
+	fop/ID79/2Sx3aEFGsd7RJhYkbN4u9s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796192269;
+	s=arc-20220608; t=1796192438;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=q/plvpAyCtTl9+f1u1Z5ckJ1R48EPAPSiuqZfnYDWbA=;
-	b=JpO1ahyUWVlGPP9CYC1MQodg/5s1sjQsZwOaQfGxFAmieYypBG7xRQmc2/S96gZpg2J1O6
-	gjTJ/FTHImdgHJbPK34kjY2/jtRcXwCBSKYSV3gXfMrmA7AX8jQi1eHBSAFY1j+Dvy7708
-	Os74QnVwRnhUtCr5kbeHcufl5XkN0gM=
+	bh=a8khpzKZO0QlxVt07svxPv9Ie5DsEUFFxvhoGPEtuWU=;
+	b=jWcrQt9aXnXcDqWAYiQMkhzZ0GIrItJ2u3QHmW1Eria8a744M/k3/qGA7FGALPrZFeYCKE
+	//BCMXkWTF6eapASWFb2AN+5x3G67iBlkB/R9owjHTD2lzFy/oZEXKy8UEk+zdXMymLPwa
+	55dQZ00edcDktECHo7BhtZiLoSg2U/s=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Qr//2Q+U";
-	spf=pass (imf29.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.61 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=yvr31JZQuy2/vHMqm4Kxt/XmkWyEhVQP09rLHgKsiyo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796192267; v=1; x=1796797067;
- b=Qr//2Q+U/K0j5eXCmC6jF3Uxvlukt9AWrPkLh793hOh5yHMayQpKNgRGX1mjwrrFif4xo19Y
- 8u40ev8bR/ub41IcrQHvq+/lzUdEmhB60J7uW7fno/sq3cXsxxHvhDdajQZyO/NyEHWojoR/x7h
- /GZ/YvSjp/R4w0qFJqnXmia0=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 8e86ec9d46c83dcf;
-	Wed, 02 Dec 2026 06:17:47 +0000
-X-Mizu-Trace-ID: 8e86ec9d46c83dcf
-X-Migadu-Flow: FLOW_OUT
-From: Baoquan He <baoquan.he@linux.dev>
-To: linux-mm@kvack.org
-Cc: akpm@linux-foundation.org,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH 3/4] mm/mglru: split reset_ctrl_pos() into _update and _reset
-Date: Wed,  2 Dec 2026 14:17:17 +0800
-Message-ID: <20261202061720.284064-4-baoquan.he@linux.dev>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261202061720.284064-1-baoquan.he@linux.dev>
-References: <20261202061720.284064-1-baoquan.he@linux.dev>
+	imf05.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=oUNH6APE;
+	spf=none (imf05.hostedemail.com: domain of BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org has no SPF policy when checking 198.137.202.133) smtp.mailfrom=BATV+b417d6af75d176bc00c3+8501+infradead.org+hch@bombadil.srs.infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=a8khpzKZO0QlxVt07svxPv9Ie5DsEUFFxvhoGPEtuWU=; b=oUNH6APE/+z3nPJ1HcFpfFPmhU
+	Dc6WxUKpdHY5cb59Rs/Ln6NOfvsrb5kxxPf6gENT+8qeDbrwbgtoQPD8QUfDsK+bDleqpjTHR15qK
+	wPfLvot4lxQFs7yLs7YpsTs0SPOHDWnX2AXrn5VicVn1rSpjii+qjfLOk2DdkBaGUkS2tgG3dHEOv
+	ep/W0MwLOs2kTm2uvLs9CHLH+A8nT9D6GGo8MRQLpECfDzMcqpEfYifGOZwTrDy7IxOw/+FqKWkim
+	+0asUEms6Nsha0kP0RPyFGAVSOI/2nNdZZZWKTr8cg2Htu7RT/z98uCW9y/pOFZVkCwyJpPqmkV/u
+	XgDY41+Q==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYdhd-0000000ANZz-3Fy3;
+	Wed, 02 Dec 2026 06:20:30 +0000
+Date: Tue, 1 Dec 2026 22:20:29 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Peng Huang <penghuang@google.com>
+Cc: Christoph Hellwig <hch@infradead.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Waiman Long <longman@redhat.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	John Stultz <jstultz@google.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+	linux-btrfs@vger.kernel.org
+Subject: Re: [RFC PATCH v2 2/6] btrfs: untrack i_rwsem before io_uring
+ encoded read completion
+Message-ID: <aw-4reI2xkbqsV1x@infradead.org>
+References: <20261201062738.1047159-1-penghuang@google.com>
+ <20261201062738.1047159-3-penghuang@google.com>
+ <aw6IE7NugiMw2-ws@infradead.org>
+ <20261201174124.3578350-1-penghuang@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-type: text/plain
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam08
-X-Rspamd-Queue-Id: 1150E120005
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201174124.3578350-1-penghuang@google.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 X-Rspam-User:
-X-Stat-Signature: fhmn9zdmzcqc5n6m5kuzawn67mdbyb3i
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	PP_MIME_FAKE_ASCII_TEXT,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796192268-507671
-X-HE-Meta: U2FsdGVkX18O6x3BL/Lsl6RfKM4PvPoeqeDABA2Q9/eaKHVNcmdsvbFya2exY3eMValxo+7RELNele/mUdp1FbwC6fwKOaQMPpE45MBbXbB4h9RZibr1MF+4keLWvkD6E2cxRtONkqoAjYyZV1fMWUt0AcqvKGNBZtgvR1WV0G/DSCFnqO5txqIUpTG+8WtOJ4tNo1dtqV0wK3JkEj0ojkxuAZ00oIQ4n5rO6n2POE07OiOYD+oKxehqFfw2gn0Qi5KtQ/Grp8yRLQHbeWP+uP+GUjWZMe6H9xfH+oUnTJylrJwCurKGdudMhWYYBsXQrtYrdu0bs6b+ddOQdr545oWKvTjy7HyqUqmX2CyNCvhG0hS5RcGsWxQo4aUkM3WfMkEh5Cac6Qy15OrApZSLjiT3KhLx0YC3jZ9T9MG+T6K9SMbQrAEBTcQbNQD/w/h4pGIuKPGwXqb4H7U940ilxax1jCAA1XNU0V/NDBQg7QJvS8iW40ISjTLmUgdNPG5IfIadpBvOrNLNUTgryayu0XNGjiMr7Rb9Xo2bp84fHrYHY2rvhVQUxbK95eOBlGFRzC//9Tx4Q++FNe7nO8w6ODL4H55zAjaHIYNCo9W6Stsy4gzfxfUW4mh/AaKRtfi0i+MNvRV4szrwBfoCBsMlwpOhI+3p0wBpv81fPB4OVfRIfu9zPr6Poy3ftDhH5Dq451AIX5E6o0YRytsEYDB9V2cQmPnSUJIvRJyBDclZoD+3GhZ1ReakGTnR/8g0d+gOTsqDbxerX2s9q2VKj/wwB3lOMBvr/df3qJ3jVsZaCX61QXHgGRHyAcD3VeDoq/fiJH5+NW/O9rFyavpIA7lhjJdh+RmmOA6aayQE3SVVMw/Tuof5Z7weR2/CW5Xvq0BZ1dUXv6cabehuBbEjDKG5UYHQk7rlhUF30sVMSqDtN3D0C+ee268wIXLSFmZ1X0BzFF0iwPw1CwCJluC2JZq
- 8liZ7iKW
- s0KhOh9aEOe9VLbF8AKMGC7xilELTcmeOiFu2UE93FSDGfG4NVrdH8fN3xXjrqwJq2wrt9Fud1W6L1peYr/sWSus5Cyjxc4uVdmqtBKj8gtFH6jadTqeGgA9bh+MzDOMLYGy9B7M2Ge2K+0/XfUa4JbRwkkuG7V7hv+1FvlypNePcKieRJAFAoEzxE+YK3T6oLW6+7PAywR7WubEDmimczR/S4HXtCppzj4bnuM3u9OBWYCEVOITL2xJ5WyzsbVawdEPVWoJXkeHEKw0zZkzlq8LI+Ons8kfkkH5AYIfq0kGmJqhe7uocue/MY5UuidIicorX01tDse2aIHhl6FQwxCVx7Hf6jckQR+j/ihn5cMOhI9bBY/u1IeCWC6MgRAGvsBOxSQ6VUr8AYoKJbu+liu3LIUiMTbJWfUmk3zw4ijTpH5zTkmjmJwHpyoLTZOvy+9+bHx5LXaBJRbR8oxut3hhQT2bSAvenYlYVtg5456MhDrqOStvX0Qv4PNSCP45MVWsZ
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 0BABB100006
+X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: wwyqfthtndkgpzqonziyog6ktfcyc1x9
+X-HE-Tag: 1796192437-882357
+X-HE-Meta: U2FsdGVkX1+7oSqMAWj2zzOwLKkCMwcaq+otnPhb2wslWyJihzvywU+OvfXcI8pFasziRFKFxjKuOamCP2qlN7ldw6k0sU6ot0BJE/nxO/bHL4vq38xWsTReT8SjFoSCwHt9egxczF4iiK42pDFLR3FqrcZtnL31cyORzXfFSMrMh4cum07BxZw6f0Af4oWxM1jgVgL4u3OWhJTi1Ks5uP136jjRdkcYGU4Na7ydsolYkMQgbiHvhvW+oIgtX3NLp+cIlfiMqccg0bfAuzigKqVc4eiaBKDMKyAAAbYQugULcBF0zkSgSsJ4deyxBizSML/xfLDarR4/bRnTgEBFldfhUemisv6K6P3wkJCyKnS+DYgemBWd5BdiA6QaPcYwLW0D/fTwwssS84Pku9+iFhge6654N1PVrTsckDFDsQCK39W1ip8x93VsvLthE4zU7GGyS+t0V0vB2iis22ZzvgUTaJYiVrnOdsJNNDH4RO7TTBUYWHsFBTH5z6cPUe9M8E3GCevQzKaxzP58KtSkqjUVJyAHHSSv2OtbEwNG8m2ynrYI7WOvEgX28Des4Nz3SH1k3BU4KrsatW4r0ME4fZVM91lgGruNFlrjJGFtMxP46xDXTSPDi3Ukd0nh4XwH4dJrtArVbaA3FtyxFLRnO4PhB/VcN6kXhxK5Cpy85W0m3eHcrLo7zfJgUAoFePrgvRUwGsGFpz0vexzNxD9RRGET5cT2bK1P7jy+glyQYgz/xoa/tRd7XRJFzBILgO9MR2K5Cz4Kq6g/9zE7qRsHrH/wNbXvE/BjKhR49CSaYhu3KFfHaPzohEvIQKn6GCen6tkuurA4NXNDDrYN4lTotBFcvdaM+sSwTbgvPq2txDIzFu4BFPhRkAi+RY/FfWH4uZZmwX/8+Wb743wDUSwzAQ4L/YQRqYXLt3uY649Ex8Shrf/+6+NgQmaXzwE4Ffa7ZDFmZkUUc8Uc3A+TZ4B
+ 0laiC2Yy
+ NOgAIy2Kg75VbA0+9DWnB8/MDAt/Z1CdBcVY/tcYYcZzlsysT2soNPGl+80w9JIYLCp/2U6idhY4Zt7hYaQLM+cEmLjX5YArAwBMjTMbEaOUHNUukuehav0hWVHE4fsTxOHF9QQVl9baJC6d+hQCuQwsmRHPExwzucOWYiIIC9yGPiIYWLWgtHiQ1huOry6FkASiT9afdBVZX+Z8/JGM2a205mDF/7tyylfb5jb+91LjVswEv4n90sZ5N2r7N4qubN88WmsRT/6Ti1zeQKEuUldvKLoVKfvsOBKhoZ3xJqqze1pVg1yD+14DqBcCdZvlT6I4WLEPBCZLXZW76TUw/5qf4cXP49sat7wA7bc+wMmf4I9RhJy5Bq/EiaBmSeEtxc9NupJaaaa1ECGpwuks30SqSP/FDvgWJdWJINUMf3eCy2LN7+JNd5q1S9Qey6y+Y0C7fzSfWZqCNEYYKaFJ40AzPGdU1P4abtBhZfqsBsKiUI7AD5p44ct7pgTSl5DCpqqLWUgFUO4CjmJpvJ5/73adVDtmRYXkCEHHV1UoCISLj5dvRoPhp4ME2SwuXZzHs5vynKLFZv1bYdvkUTRNVWPd+AXhrO9nWbz7gLWHt/T+io4jY46S4ESMerwHXGWfERHabmUEsA0is5a6adTa+s671jdWO8psZbXPKnWlrM3c3enVhg99YVQQ3ac1luKEh22KS6QMb0/TuKrVH1+e83n8u6gl5O67zfKD8+AClJU5oPFQJb0yst8fDZLVgAU06T9UYyCCzTZffDeMZqQRh0vnTV2kinMsRgt5a7JTGvoxPzoRxteG0AnQFlk7C6WWVPwFIdyfOXg51phk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,158 +109,20 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Baoquan He <hebaoquan@kylinos.cn>
+On Tue, Dec 01, 2026 at 09:41:24AM -0800, Peng Huang wrote:
+> Good point.  btrfs_uring_read_extent() and btrfs_uring_read_finished()
+> already call btrfs_lockdep_inode_release() / acquire() for this handoff,
+> so replacing both that and rwsem_boost_untrack() with a proper pair on
+> rw_semaphore makes much more sense.
+> 
+> One small thing: we'd want to disown before submitting the async read
+> (and re-own on error) since completion can unlock i_rwsem right away.
 
-The single function reset_ctrl_pos() handled two opposite operations
-controlled by a boolean 'carryover' flag:
+Yes.
 
-- carryover=true: fold retiring generation stats into the EMA,
-  and optionally clear the slot (from inc_min_seq)
-- carryover=false: clear the slot for a new generation
-  (from inc_max_seq)
+> Do you or the locking folks have a preferred name, like
+> rwsem_disown_read() / rwsem_own_read()?
 
-The boolean also controlled which seq to use (min_seq or max_seq+1)
-and whether to early-return. This made the logic unnecessarily twisted.
-
-Split it into two self-explanatory functions:
-
-- lru_gen_update_ctrl(): fold stats into EMA when retiring an
-  old generation; also clears the single history slot when
-  NR_HIST_GENS==1.
-
-- lru_gen_reset_ctrl(): clear the slot for the upcoming new
-  generation; no-op when NR_HIST_GENS==1 since _update already
-  handled it.
-
-No functional change.
-
-Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
----
- mm/vmscan.c | 76 +++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 50 insertions(+), 26 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index ab5ba9997bd5..9211ffcdcea9 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3262,42 +3262,66 @@ static void __noipa read_ctrl_pos(struct lruvec *lruvec, int type, int tier_min,
- 	}
- }
- 
--static void reset_ctrl_pos(struct lruvec *lruvec, int type, bool carryover)
-+/*
-+ * Fold the retiring generation's controller statistics into the running
-+ * exponential moving average. Called when evicting an old generation
-+ * (from inc_min_seq and try_to_inc_min_seq).
-+ *
-+ * With NR_HIST_GENS==1, the single slot must also be cleared for reuse.
-+ */
-+static void lru_gen_update_ctrl(struct lruvec *lruvec, int type)
- {
--	int hist, tier;
-+	int tier;
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
--	bool clear = carryover ? NR_HIST_GENS == 1 : NR_HIST_GENS > 1;
--	unsigned long seq = carryover ? lrugen->min_seq[type] : lrugen->max_seq + 1;
-+	int hist_idx = lru_hist_from_seq(lrugen->min_seq[type]);
- 
- 	lockdep_assert_held(&lruvec->lru_lock);
- 
--	if (!carryover && !clear)
--		return;
--
--	hist = lru_hist_from_seq(seq);
--
- 	for (tier = 0; tier < MAX_NR_TIERS; tier++) {
--		if (carryover) {
--			unsigned long sum;
-+		unsigned long sum;
- 
--			sum = lrugen->avg_refaulted[type][tier] +
--			      atomic_long_read(&lrugen->refaulted[hist][type][tier]);
--			WRITE_ONCE(lrugen->avg_refaulted[type][tier], sum / 2);
-+		sum = lrugen->avg_refaulted[type][tier] +
-+		      atomic_long_read(&lrugen->refaulted[hist_idx][type][tier]);
-+		WRITE_ONCE(lrugen->avg_refaulted[type][tier], sum / 2);
- 
--			sum = lrugen->avg_total[type][tier] +
--			      lrugen->protected[hist][type][tier] +
--			      atomic_long_read(&lrugen->evicted[hist][type][tier]);
--			WRITE_ONCE(lrugen->avg_total[type][tier], sum / 2);
--		}
-+		sum = lrugen->avg_total[type][tier] +
-+		      lrugen->protected[hist_idx][type][tier] +
-+		      atomic_long_read(&lrugen->evicted[hist_idx][type][tier]);
-+		WRITE_ONCE(lrugen->avg_total[type][tier], sum / 2);
- 
--		if (clear) {
--			atomic_long_set(&lrugen->refaulted[hist][type][tier], 0);
--			atomic_long_set(&lrugen->evicted[hist][type][tier], 0);
--			WRITE_ONCE(lrugen->protected[hist][type][tier], 0);
-+		if (NR_HIST_GENS == 1) {
-+			atomic_long_set(&lrugen->refaulted[hist_idx][type][tier], 0);
-+			atomic_long_set(&lrugen->evicted[hist_idx][type][tier], 0);
-+			WRITE_ONCE(lrugen->protected[hist_idx][type][tier], 0);
- 		}
- 	}
- }
- 
-+/*
-+ * Clear the controller statistics slot for the upcoming new generation.
-+ * Called when opening a new generation (from inc_max_seq).
-+ *
-+ * With NR_HIST_GENS==1, there is nothing to do — the single slot was
-+ * already cleared by lru_gen_update_ctrl().
-+ */
-+static void lru_gen_reset_ctrl(struct lruvec *lruvec, int type)
-+{
-+	int tier;
-+	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-+	int hist_idx = lru_hist_from_seq(lrugen->max_seq + 1);
-+
-+	lockdep_assert_held(&lruvec->lru_lock);
-+
-+	if (NR_HIST_GENS == 1)
-+		return;
-+
-+	for (tier = 0; tier < MAX_NR_TIERS; tier++) {
-+		atomic_long_set(&lrugen->refaulted[hist_idx][type][tier], 0);
-+		atomic_long_set(&lrugen->evicted[hist_idx][type][tier], 0);
-+		WRITE_ONCE(lrugen->protected[hist_idx][type][tier], 0);
-+	}
-+}
-+
- static bool should_reclaim(struct ctrl_pos *sp, struct ctrl_pos *pv)
- {
- 	/*
-@@ -4045,7 +4069,7 @@ static bool inc_min_seq(struct lruvec *lruvec, int type, int swappiness)
- 			return false;
- 	}
- advance:
--	reset_ctrl_pos(lruvec, type, true);
-+	lru_gen_update_ctrl(lruvec, type);
- 	WRITE_ONCE(lrugen->min_seq[type], lrugen->min_seq[type] + 1);
- 
- 	return true;
-@@ -4111,7 +4135,7 @@ static void try_to_inc_min_seq(struct lruvec *lruvec, int swappiness)
- 		if (min_seq[type] <= lrugen->min_seq[type])
- 			continue;
- 
--		reset_ctrl_pos(lruvec, type, true);
-+		lru_gen_update_ctrl(lruvec, type);
- 		WRITE_ONCE(lrugen->min_seq[type], min_seq[type]);
- 	}
- }
-@@ -4170,7 +4194,7 @@ static bool inc_max_seq(struct lruvec *lruvec, unsigned long seq, int swappiness
- 	}
- 
- 	for (type = 0; type < ANON_AND_FILE; type++)
--		reset_ctrl_pos(lruvec, type, false);
-+		lru_gen_reset_ctrl(lruvec, type);
- 
- 	WRITE_ONCE(lrugen->timestamps[next], jiffies);
- 	/* make sure preceding modifications appear */
--- 
-2.52.0
+I can live with the above.
 
 
