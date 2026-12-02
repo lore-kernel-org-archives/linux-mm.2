@@ -1,119 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33006606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:00:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A68B4606A325
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qTXFO6ke
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hSq6OMdN
 Received: by kanga.kvack.org (Postfix)
-	id 2C7546B05FB; Wed,  2 Dec 2026 05:00:51 -0500 (EST)
+	id C16E86B0631; Wed,  2 Dec 2026 05:00:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2782E6B060A; Wed,  2 Dec 2026 05:00:51 -0500 (EST)
+	id BC7056B0632; Wed,  2 Dec 2026 05:00:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 168056B0693; Wed,  2 Dec 2026 05:00:51 -0500 (EST)
+	id A8F2C6B0672; Wed,  2 Dec 2026 05:00:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2EE7F6B05FB
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:00:50 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B19F04024A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:00:49 +0000 (UTC)
-X-FDA: 85498599018.18.7720EE9
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	by imf07.hostedemail.com (Postfix) with ESMTP id DDBB240019
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:00:47 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=qTXFO6ke;
-	spf=pass (imf07.hostedemail.com: domain of 3TewPawkKCMQ3k14x2kr4qyyqvo.mywvsx47-wwu5kmu.y1q@flex--tarunsahu.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3TewPawkKCMQ3k14x2kr4qyyqvo.mywvsx47-wwu5kmu.y1q@flex--tarunsahu.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7D1076B0631
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:00:56 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0310180233
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:00:55 +0000 (UTC)
+X-FDA: 85498599312.15.D9BD825
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 0C0EE100015
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:00:53 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=hSq6OMdN;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf14.hostedemail.com: domain of vdonnefort@google.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=vdonnefort@google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796205648;
-	b=Eea7wMJWozRt6CQwR6g2eAjo9d9wI4GAq9NpZNg4dan71jjJAHSKo7XMkyN7ABu36slmOT
-	CazM7w5Vb/LzByOQPoL3JQs3nHwmped0SZFOWQ0/WDcjlLzW+go6MQ/6hgLSomDwGZ2s5j
-	D3HvC5I0LWif6jJnG+efHR8llauHV7M=
+	t=1796205654;
+	b=dC15AlBiCt7F1hN/lmQFJbkSzDB1l7J+YpX4KPDliAeqh3BBtltZVAMwV4CIKJjLHSRxtZ
+	uUUTyOb/vJgBoV10S0oYdAFulJ7NFE+/zWy23s7OCdTbiUtvzy/4z0aVxUqQjnANUlHzsJ
+	94ibBMmwWZ8twOKlMqshjHRUmmeY5c0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796205648;
+	s=arc-20220608; t=1796205654;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-	b=uqTf8Ljx1qs9sr510xmgGplznmwycrI09aInRaEbZJ4PaZ8xyTkTKD3CfQtkHLTLR1kmtF
-	3uksWuAmF4YjFY7MGgZAuETfH7qvkQmyMiJUpQ3N70MX7rs8GS43e/x0gAoe+cnk4psll9
-	lEjynuGwNIxAdZWJVA8IFcjWKXoADY4=
+	bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+	b=LFso87TwwM0RMQ4ltppPhM9/l0J9591E9fXQh4GeOy+YwZ08tOEj3BpyTDVYzNNVvgGG/Z
+	UuH+qB3mm/alD1M48bcLg7EDbVLBmjImX3kh3CDQKbeXJO+HRRSVvQI1w9AmbqMC50HcAY
+	H+ND0xntDk88kpYg4I/HnZ/bD9CaBw0=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=qTXFO6ke;
-	spf=pass (imf07.hostedemail.com: domain of 3TewPawkKCMQ3k14x2kr4qyyqvo.mywvsx47-wwu5kmu.y1q@flex--tarunsahu.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3TewPawkKCMQ3k14x2kr4qyyqvo.mywvsx47-wwu5kmu.y1q@flex--tarunsahu.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c505ee61160so1209209066b.0
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 02:00:47 -0800 (PST)
+	imf14.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=hSq6OMdN;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf14.hostedemail.com: domain of vdonnefort@google.com designates 209.85.218.51 as permitted sender) smtp.mailfrom=vdonnefort@google.com
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51d016c75dso832772366b.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 02:00:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796205646; x=1796810446; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-        b=qTXFO6kepIqS2sglHsdUYytXMt/QZ3kMBEWoMTc+aj8ykECgxMfw1qACtRB57ZoDa9
-         WVbxPYcbg6GwmSNflA2lUkxzqr/PQz7+L32nGGDaghXcc0nYkX9mV70OQ8sY1AMcOEzc
-         bjsFb+8FrC2K4f0COfgcN95aSFtB+/QkzvF5mS7BdenU6zzvFmQAvnljsbQaRLudOVcA
-         11pDUA7Jsyp+cC3X3V27OFnRZWZNKkqWrsWV9dC52sYo/77MCPLBeeQh8OsUGiJakMUr
-         1Nb+HNmI2UZSRMJysHFr2YX/2curct9sBRC7BZnJd3ju+QT3XPMMC0pfZ1fxeT//1DqD
-         deEw==
+        d=google.com; s=20260707; t=1796205653; x=1796810453; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+        b=hSq6OMdNp9yU11ypEQY6tpoM9+H/pKnRSRbIV8uNC6c9vybGQG5CDS5XpQLa21AkN4
+         iltS8JAXbhkMn3npi8I7FyGhGzBMRKrhkWkZRGysRpcpFhATJJFX0qucxCuG+22vbwiB
+         Y7hxz/8nsRzSSZ12lAcY+NNBMtAbXXXrLaz7pA1Yobv6Ox+c/zViJsc16wfQmJmyrTwx
+         Pd4yy9Geh0r2m/iKFYyocKNOl12+n3XVIOB4dl+elX4xHxI7+M7umFPt08toOMj8Dfk2
+         HiTvScOJ6RUETZaFaJDzS1aiOfC24WfiyodrLD9joWpHjy3/7bxmDB6oW2jo2GTmnqP9
+         HsVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205646; x=1796810446;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-        b=eAHRgyVW7U5WowC0lu4D/PYisv9WFffcy8joGl7W4F1Qu4n2lOFRzdkHyw6srRHl0x
-         Kun/Vm1f4q+WpmF4g8iYNZpDlQ++c/KWBXGBvTXCRekzGcKU5hHfOEhDsJEx6k1nA9B0
-         f+mVfejAtk+xNwx6mQhxpkKAdYR8fRY+AgRKYPpEUnaDKWBn2XYwFrJnlT6aDnXfHLWn
-         Dn+2RvCW0j7usFA5VTjyuzx4JTxygDQW6bPFepnoP+dUk5p+nusfXZvT+VsRFz2wFGon
-         0BNCbrgnB8Omj+3ljef6f4Q1BxUCPLnRBQAmX0wuk03UanmZ9jz/zZSizh34HqROJjZq
-         +81w==
-X-Forwarded-Encrypted: i=1; AL+hErF9VNrl9B1M9hC6uWx64BGlvDRpTQFcezctYXPpmdDzp963iW4Uw7Njl+c+Lik6dI5mb9gjgISNmQ==@kvack.org
-X-Gm-Message-State: APuU4Z9hlEsnHczriYsVVUeKfpVsCwXJvGIaRt6MjKev405bJmmBRHjU
-	P6u4D+D/X+OXcJZw2hqHEjWeazNp1o3RGfeI2nGTggQHD1vq91oFX8a3Z05eF20hCh7lg1Ku1Un
-	n2h/0RWigr2SNfn0+Yg==
-X-Received: from ejde23.prod.google.com ([2002:a17:906:817:b0:c3f:cc01:4b71])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2531560266b.31.1796205645960;
- Wed, 02 Dec 2026 02:00:45 -0800 (PST)
-Date: Wed, 02 Dec 2026 10:00:45 +0000
-In-Reply-To: <2vxz8q2fwhqj.fsf@kernel.org>
+        d=1e100.net; s=20260707; t=1796205653; x=1796810453;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+        b=nFj03lfiThmxa93h71DEYQj6Z9cFFR33Gt740WzEWv2m0gWsvn6pQs88wRmuTP82Kz
+         TNHYsO6Myv1S3MfV0CzlfH06T0eDpbJqEoRjU1KgLmbsqM4EPZ8gOJ5VkFvyzlSVZawy
+         C0ow6gGWNPLB5+5Q2mmB/HkStM/ifN8fRr7lsTg628kksjK0LTlxsDVyuA7RTeL+jxK4
+         BOuCfZ9cLKcNDp2UQ8VDEUyU9q7P/lX+DE166w9nIHUlVjceZ13IG8UDfPVEA7R9FwrT
+         43WcvXqBBnK+J7tUWOseGEhCMvoM36DEma1cRE6oyIAdQNn7lTqomGtbVCD4TNTta/l6
+         bZsQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2dRsgMUKD5FlEfNcylOCz4RTDYmGoXB/7Bx1tHqCwuH3AOovtj0yPV5GCCjFBFfjqE7UEi+kZTw==@kvack.org
+X-Gm-Message-State: APuU4Z8fVmRYcvmUBLALWBEGRlEDz9se8/HoR/Wub8+WMFTuTzNcE+23
+	wMi4Fy+HrDVhuntPSxfMnimP81bvdTOJ3lUhKmjV03FK2zj0Q1/PBFvLtSoPIldRqQ==
+X-Gm-Gg: AZFdTZd/qcD7G+gCU+/NPG+Ckbyc5AGMcVXDHPWP2kOVTTIP7fuWvCDMVthcaw+0Wu+
+	5DSQ18bmUHqWUdMRYm7CGYSQ4sCcdz8dWlCI1pkCDPP4/WAF6qtqVAM+AjlipbzgRd0K5Nge0p3
+	EossHo2AU2VWa2UQzGZ9WUsWitvHtKM2b+ADQvHTCk0353NZ0c9QmJNfFZb55ndyNyWOcc7wWiv
+	ILUDPLWmvEqkArVXmT4bdDkW7YjtoTD46kbgFhvFtK/3/Vv0CGMLnijDPxhviNrlQwL8R3cbOx4
+	pr26r+SGtug+SKg15cQlSqw0obE31ggihjIAjpkpgXUCZ3GIkJS72mW4ZdUDxBOLW7qGurkt1HF
+	37ShRY99gogwxVYjRpFRYu05qgT7OqdK9pC+cH9eyvSZ+YEd/K6vtdoBvPnVs8WRjsN7YYF4j/7
+	2hjBBCJU/FwtWbnfmZogWm+G2aUXzM8bkyCFf9JeAcM1M4cgQrAQHQEasdtgeGfE+KATWMP5gap
+	fUP+5Q4Imkza6HvnHqBJI8gZOn4WrTcxNyyZp9p+n/4CjkYmy5JaOFA9hixV4svqH2mmbQ0dOCD
+	oB9kyqgqC+oWqbngsA8Ktvsw9s3hx7NKk6qZ3TO+G5P6R15xK45osWePhhP6pI6pfDLxgVyJi8W
+	Bqq7HoGt4MeUsEFcFUhYI
+X-Received: by 2002:a17:906:da0e:b0:c46:a72:e0c3 with SMTP id a640c23a62f3a-c513a84dd04mr2658000566b.16.1796205651971;
+        Wed, 02 Dec 2026 02:00:51 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm692933766b.14.2026.12.02.02.00.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:00:51 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:00:47 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
+	akpm@linux-foundation.org, m.szyprowski@samsung.com,
+	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, mark.rutland@arm.com, robin.murphy@arm.com,
+	hch@lst.de, ryan.roberts@arm.com, sudeep.holla@kernel.org,
+	ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org,
+	danielmentz@google.com, linux-arm-kernel@lists.infradead.org,
+	linux-mm@kvack.org, iommu@lists.linux.dev,
+	op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 8/8] optee: Add support for lendable-dma-pool
+Message-ID: <aw_sT2Za4HvDFBDc@google.com>
+References: <20261111110738.872947-1-vdonnefort@google.com>
+ <20261111110738.872947-9-vdonnefort@google.com>
+ <179578166371.172025.1170602724631713692.b4-review@b4>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-19-tarunsahu@google.com>
- <2vxz8q2fwhqj.fsf@kernel.org>
-Message-ID: <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct memfd_luo_folio_ser
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: DDBB240019
-X-Stat-Signature: yhs474yufgb3sf5o5askpcq7qe6zg7jx
-X-Rspam-User:
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179578166371.172025.1170602724631713692.b4-review@b4>
+X-Stat-Signature: 7botdwcr4t7ccs4qdwkp8h51i6nuwjci
+X-Rspamd-Queue-Id: 0C0EE100015
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796205647-219135
-X-HE-Meta: U2FsdGVkX18DbVkDpL5rBS44+o2yItPCWqd28+HFlNBrd93wKQh/o8g2ZAiwMIa9CW23e7CitL1RqrX/sYMof1afn+1Hfct2euIAqaORMYdh/MJzZXaAr5O2165MbzinWR9nffSpNr9HqqAvuRc4nlzkC2Sk1xwHr0+PKQJ5zmAPvQrwnJHGZKomIp4nLGBxKFxnnqY0+xMi7mypBHLD0C1kGo8GGPHZcv/VP1z7w3xD4xdbeh9aJtGyFAJIKmdlmoDo6t1Hf7lCXzhQ8RY0W0FTC2Iu6tScY89Obh0zxSTHz0LDNT9LNECK9iPKt7IbBtRA21W4ydodMDl7hL1Cd91y4ldHFLPyXpBwnS2xJfBZ90C923TFyIuEbC06Ri96/ltlkZ+maYxK8zBOKwoBS7ZALkfN2xSXNH1rDFKh2yhRrzIQWH1TxPd7jgP9j1yqzjomnQbbdWFe5hHbm+wv+IUWlCZEIjRaLLbwcF7Nbff7VgJxyQ9D/ORUQjwEWnfF2Rgcnovp6TErkHvQYhIsV6xnxgZ10O9FF990t2tOC2H5cEI81rlEGCwuHaRcg3E9vfwzHP/yskwSqocOVH265or9sMlPGUlaZR71/34q4LlGeSEKrLeFe1yM884Z43BAsFT+GwwBvZm9PnnPn1a2XDFImuOW8mMZ8OXc2VdKht8l9XvNRE9OZ86tS9icHae6kWdIjijYaf/+dzzTCbMTgcHyy9BvaF+rYMA7k7GnJ0B5k1Y4sR7u5OK7PM3Wx+zP7yMShMz5S0PyaCRJzhS5soKbFJgMcpuns1kQU7Vc//KKrWuMQfWIFtvWOzNodp9XhGxar4M4BjtClgSvyxp+mQUC7bt72w099pe3WScJX6Gr6Th6wh4Mqf/YE77KMzzdFDXDc1b7Pl8HrYPvTfvPFSWyJWJ1dx9jdhcxDXfYtsRF2P+nQOSVFq0Ps+WNvKNvaWeOIFj8F4DOW5/FvcB
- 3AgegLcx
- v1XeVH82YbDbrlOq4sKi2CFLv5l+3eruzIhjsrsCnpru2vsQ+d3Av7k+taa6ExjsCn8UrJPKeLatxaXXe8X6crY6OCgqaGPPGWL0LxrqdhSlKtvfIYopqgtUccMlhZM/DA87f9Py0+47VT4Bck1kzEI6sDiGLfZ+6Ot+p7ZcEKWLXItNlmn+8FlxeQpyb0XxAoJvhM1VrUzVn8iSpp3xuYDXGHr9CAGXytj2MkKWxetKJMiKEGZkG4Pj58n5o9S2uUppmxMgckGSXFCw75vlxxOGChKNn1n5s0jV0Dt9T93CORkVRzki4FY38hTKxgYGKZxHAFtKW4s8zqH0QrQPSqG6Yxu7kRRbLjNhi9xFhSszu4lBXlts3uzsklHXJm708uzdUNU157/FWKW/RZz5Lv9GT6XFImUJ8jfWNMDlU9j3B1kvNh5T4bFvwue3QGJWdc75TzBS8nMfgGRLeA6nW8rIOE/BTCvvgAP1EoeY4MBDhKhh5r6obDYT3PN6bwVevDiuCsRdCiENmn8KSwJ6GLTeStIs25BuD4xehhcMoKn0d41nz9jG9Cmv87oFlvAC4OVEuBl2FmZ3zVY4lHU1Z4VWyhYH1ES4ecZ1HY5F8My05kzjMyIpYIT/7aMpFEcaj/Tnkrs5KcZzwg641U7O5t9YsTt4T4c967ZW5U8eZn80+nB++Z+AqGdfFZVjL1zhdcMn9Gk9iMYN/1jjtajenKHpS0nRTrHVRlTNHgToplUReRhexuu4/uDGdqSM8ioRP/+CrxSRKlLFs7RAEvScIKLuLkSTZkz/xN/eWeMaCTKpyfb8Yzd8aoEcFlFSZ42tNn6M73g6Bu+/K7UmUn1to75GuC/tWI5Z1Yn+j6xE6aK4G39YQNPcZGPv/MVKwXDnTTBk1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796205653-44054
+X-HE-Meta: U2FsdGVkX1+TwKI8zDMcQJ2WGjl2A09FJhXjarYXjYilY+tBHVsyk5Kc/8gVmJLcvq+a7+nItxyLMRw6as9VzGdaUMPLpYhLvuIn0Yh8brCp/Nkh18K2M4jISZhB5QPXKgzx/EIr2uVGBrzUKFR+8q0oL1L+iivg7XDayRjp/HsZNZgi9XbJuUTkD1548jnpz1664NTpqwpejtef67sIomureXc/BQlpJ3sfwD4vGNUrTpvp4wOyorDZuuEXcx0xL2CDAcJDb/mY6ujv8EkaqjKE6NEo7/y67zoesr9rLVOLudaK7cv5IeKMZGX9kQUfvybLPBwYFmSRyzTpsTTg4+meMQ1bXsApgbBd45fzvfSQC8Q7ePhZMy3z6i404UCsV3SOAvKsjbUT1cLQDLEiJe/wGf3jytB2touD5xIYEVO6GIETxLBqtBXPO24rOi1doKsD3Gzb+5X97lb8VI26wO7YtGNOXO9cszvElAi5mnkYcZRmOamOeU/6jRbaCmYQl+OMIe+HGtoH0XiTAODve3zg7ozzmeM9REkZZx04GqR1+gOUtrpgOIZUN/Z8oeenFiNT2EI4VU6lvmeATLhvyvfU+pNngqjdYM75XDbh9hZVFNOe8gJ8FIgRcupozYBXND0NtAEu8kSbTVWeogIyGIe3JI1NXViue+MmDQc9vd0vCpHDSaJDJaSwwoeGbK2lLWEtaTEUX8dOAXJOS1OXnc8YyOm1rEsmisR6JrsgNYhahvZjwrqso34yDYqm3PFE+50UaAiPaxZnB49ajg0jcL59H3b5Y2DD6ef+pyBgPOR7Y3CBuDyNGr8TKiYXDqr2abNiuxhlDKJZO2WZ1h9z8foFtkYk4qHO9f2NkEdx8xspqqhoU93t6lD15cgBiwJqzdNV/eS8ivZ7Kx/0Ugeu+Vg4SByqsty3PBWaSwkb6jRRFUdxnsAOXPB8eQ6Brs9gcR0eeGQKcOC9U3T8WVG
+ N3PsOij2
+ ScSJWWHEW/K3V7k7pBJMMVIniDYGInXgO+GlH+0JVezw2YHnowmpHCSVGtSrC2nwJj/PEdOTrnEg5gF1RCixr/nPRnlZAhJOHGYXw0UcmZQLMjCmWQwkxdx3yNZiU/cdaKeYpJm/s2+e81Aj0P0GyXUy+1yxXNROKYPSwzfyj01dDOysqQms3xon3LgmPrmB9MJJZM/RS2gywzlBaJeCAJpNwTg/VMwR+oU0Dp1gBqUE3ps/qVaqlxUHi4l3a3cGK7oCRC0sYvYLZHqNU9hlccyhqt+Ob39r/Cr5IaLUKCrIcdmchoy/YsNZjc/Wx/+6qnVAZ6jZ/TJvRArw/dbY8N0OjuNjXQbYf29PFoz+rg8MUUQWyUYjUYkCbOQtxpN5vVGHRvnWoZ8xdMxdut/Mo7bFFVDrMXCsGwJS1Iu70no2sid/9ygnNim9vumdmzdTcc3JSrBWAy/Wj9ra+LLQSfcx4dnMkTpSSZJkqAgSHO5MTZPQAuU6XAPde59u4rzRs4i6zJse9h42xrWBTgCQ8uCosTnavfrkybppXfa97SIp0c2CUFAuOwvhqW0NQQ4fYtMlUZ7/xCkoo52yVL0Xj1JFkTCjPl0Zu31J93nL2GsQ7gsLemuDZEEyv2t66AhwBkDwfMZw5T5UliYU8UTjsNPhtTgR6NhRKcKRR89Qlyv2cSVe4OFeVuT0m9gQ0s3+1XQwpCZh7iGlcWZgu61ptE6DzxbW8/VbqQkyj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,68 +134,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pratyush Yadav <pratyush@kernel.org> writes:
-
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
->
->> Precede each serialized folio entry in the preserved memfd folio array
->> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
->> features can append fields to struct memfd_luo_folio_ser without breaking
->> compatibility between adjacent kernels.
->>
->> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
->> per entry and initialize each entry feature header in
->> memfd_luo_preserve_folios(). On the incoming path in
->> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
->> entry feature header with kho_ser_validate() and advance between entries
->> using fhdr->size so entries written with a different feature layout are
->> traversed accurately.
->
-> No. The flags in each folio entry is a part of memfd's ABI. These flags
-> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
-> changes, it goes in the memfd_luo_ser flags.
->
-> Doubling the memory needed to preserve a memfd is not acceptable.
-
-Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
-the kho_ser_hdr for collection entries and we will handle any changes to
-their ABI by their parent structure. So for pci_dev_ser changes will be
-handled by pci_ser feature header. and similarly memfd_luo_folio_ser
-changes will be handled by memfd_luo_ser which is aligning with your
-comment above.
-
-I want to discuss on this approach, same I raised here [1]
-
-collection entry that are allocated by kho_block can easily be
-deserialized as kho block layer has entry_size that is also handed over
-by previous kernel hence the current kernel can deserialize those
-entries based on entry_size. There are no problem in this. (even
-rollback is safe as well)
-
-Collection entries that are allocated by kho_vmalloc, are part of an
-array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
-During time of deserialization, kho_restore_vmalloc will just give the
-array of pages (a folio) that should be deserialized in array of
-collection entry which is memfd_luo_folio_ser, direct type cast with +1
-in loop will not work as the size of memfd_luo_folio_ser might differ
-across kernel. So, Like I suggested to have collection entry size in the
-parent structure (folio_ser_entry_size) is acceptable design here?
-
-struct memfd_luo_ser {
-
-       ...
-       <kho_vmalloc ptr>
-       u64 folio_ser_entry_size;
-}
-
-~Tarun
-
-[1]: https://lore.kernel.org/all/9huzmrrbpb7w.fsf@tarunix.c.googlers.com/
-
->
-> [...]
->
+On Fri, Nov 27, 2026 at 05:44:23PM +0530, Sumit Garg wrote:
+> > When memory is lent to secure world, fatal CPU speculative reads can
+> > still occur while it retains a cacheable mapping. Use the
+> > lendable-dma-pool API to unmap pages before lending and restore them
+> > upon reclaim.
+> > 
+> > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> 
+> Thanks for all the rework, the OP-TEE changes looks good to me. FWIW:
+> 
+> Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+> 
+> -Sumit
+> 
 > -- 
-> Regards,
-> Pratyush Yadav
+> Sumit Garg <sumit.garg@kernel.org>
+
+Thank you for the review, the new approach looks better than what I had in the
+v2.
+
+-- 
+Vincent
 
