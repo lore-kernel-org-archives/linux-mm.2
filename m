@@ -1,99 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E59B606A325
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C68B606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:35:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbLCfqbK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fSJvU2CH
 Received: by kanga.kvack.org (Postfix)
-	id 718986B05B5; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
+	id AC2826B05C6; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6ECA86B05F1; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
+	id A736A6B05D2; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 541BA6B05F7; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
+	id 93A986B0604; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 176826B05B5
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:34:58 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id ADFA71A018A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:34:57 +0000 (UTC)
-X-FDA: 85497475434.01.A630EF8
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 284EE20006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:34:56 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JbLCfqbK;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 27DA46B05C6
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:35:23 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id ACC99160185
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:35:22 +0000 (UTC)
+X-FDA: 85497476484.05.1E9C278
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	by imf08.hostedemail.com (Postfix) with ESMTP id EA8D516000F
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:35:20 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=fSJvU2CH;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.50 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796178896;
-	b=BfyXUV59ew0osbhLJemvNaeTP8On7M7/xERUNAJiqXB+I+mvcSRE+atkqhxSpOylYkMNlV
-	WM6WBhaVSEvIVhHezB9hUGmUIqh3iOzGm0Grimyj3kyLa4H7vatIgPANsD4CUzAU45fOB1
-	8k6TrlDEj1Fa34ZBi+WuH+7xCzWnNmc=
+	t=1796178921;
+	b=c4ZnaFwyL6LbCtac9qXxzquhG3janQz4vds05iP0PRWcNYVk+aUFN5mVgTpCV6b7n+0F75
+	Hnd14DxgldypBBiGW6v3/3ZLC8PWM3rggu6IJM5Iif2i8EnqS3cadYBo/U0DKJdYHupW+y
+	fmqeTvEg+8WXQXi2Dt9WjqkNomBS8F4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796178896;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=16VpngLhEsz69ovQowqdSn4pRunRiERgwCWLqNgtzhM=;
-	b=USoCRT7vm4GOaX8H8W4ecAXUAkaRjwFHEnwE4I4fa4t+vw8uDqKuqp+weK1v/IxwG261IF
-	EKdS6HEtHKk20hKLWeAi2+p+bh7eDoCMC0D3Q6tVugYvn4VDdadrZGfeECDoQAWWhLyT3l
-	9q44efvXr/rg5zLY2NGoRCkHFjKRm9Y=
+	s=arc-20220608; t=1796178921;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
+	b=tAOtIu6fCSXftPryH428PbHybzWMwO5Z/D7iFaZRYE48AMwQeCjZFrAeP9U06+RSDo/YbK
+	6aVKv0J5MEauGty3YBnnjgrfmgSD5tU5ygUEGSORwJH1iWbWd9QAoUFGXACoMLdqqig2lp
+	uz9QQN/cdRqcddzY/xCHywgQdg7f7pg=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JbLCfqbK;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C023C61FC6;
-	Wed,  2 Dec 2026 02:34:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1A51F0089F;
-	Wed,  2 Dec 2026 02:34:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796178895;
-	bh=16VpngLhEsz69ovQowqdSn4pRunRiERgwCWLqNgtzhM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JbLCfqbK6sZ1QAJG3NO5HAYq6cgwXZIhG9ptoKD4kXLZKWUWB/nX2DhNe2PcTZh5e
-	 QT/qhvk2LTUei0KksSM3clAhHZGU+iUIaNR7/ngoBGEI7FV4ELhC2j6AmpMKDJKOEo
-	 NUXLbTxmfINQLPQG+p7rpgCMVIiW6UvJpamza7uUccGd/9aaTNsGHt802WRcV+k7Z2
-	 mb+AgkAeXcRsSE5WhumYYg2bHNNaAHbArcSfqgcfiN+sQ/4Tmk3yXOmjUFmAsMiggK
-	 f1gNnh30N2CTUGntlZQikQfaUntMNZmKV2su2IVSeKCURMmM99g5cC1IBgb7SOvBhU
-	 YrJSJn2BMxTVg==
-Message-ID: <sashiko-outbox-244703@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 43/43] arm64: Enable boot-time page size
- selection
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Curtin" <ericcurtin17@gmail.com>
-Cc: "Ryan Roberts" <ryan.roberts@arm.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Catalin
- Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, "Marc Zyngier" <maz@kernel.org>, "Oliver
- Upton" <oupton@kernel.org>, "Fuad Tabba" <fuad.tabba@linux.dev>, "Joey
- Gouly" <joey.gouly@arm.com>, "Steffen Eiden" <seiden@linux.ibm.com>, "Suzuki
- K Poulose" <suzuki.poulose@arm.com>, "Zenghui Yu" <yuzenghui@huawei.com>, "Muchun
- Song" <muchun.song@linux.dev>, "Mike Rapoport" <rppt@kernel.org>, "David
- Hildenbrand" <david@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ilias
- Apalodimas" <ilias.apalodimas@linaro.org>, kvmarm@lists.linux.dev, linux-mm@kvack.org, linux-efi@vger.kernel.org
-In-Reply-To: <20261201015240.1017259-44-ericcurtin17@gmail.com>
-References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
- <20261201015240.1017259-44-ericcurtin17@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 02:34:54 +0000
-X-Rspamd-Queue-Id: 284EE20006
-X-Stat-Signature: wqy84qcb1ujrkw8h1wpnawkj8ts7wfx4
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=fSJvU2CH;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of kmehltretter@gmail.com designates 209.85.128.50 as permitted sender) smtp.mailfrom=kmehltretter@gmail.com
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so128407535e9.3
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:35:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796178919; x=1796783719; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
+        b=fSJvU2CHr/tdZSEkpk4CV506AWLb05panAokCTKPetcMsjCwfS4Q2bRemWXFMseUz0
+         nGOS4l3Qr8BZBZ1OjOyOl7AM7DSkHCtOysug5ikxwlKwh6RgV4ZfUkOuMzW4quloJ/8o
+         Kb5jGkyXOhvvAdUjppBgjVUqtbiGrmMF1xyn2eMcyX4gLqXQQ1UddBhf5yi5O1fTHzRO
+         YeWsk/XhT+AMwuq4hJx6u/7yzjGR4ky8dLCOwToYY1AlLHj+TlDegJ9z3aOmNYKNdLTk
+         OoET7MScMvNHBKPOK5BtZm92qPz3EXnYT4YVgF4Dsll7sfxYW2rAbK6U09NFNEMAz0UN
+         Wc7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796178919; x=1796783719;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
+        b=vDw/ukkLhVPfsV473BHvoYBT7dFigYnGYPM8NZpxD0OVUjTi4T8HLCLmySYoyGzU5H
+         DLPpFjNRcTmRYEILheC6fWaajPwWEj4fA8FCD9cVGZzUfFGhbxljE3vo9/x23yZrw9Rd
+         8Z2oBawopaV1XKqf0ygLlr7A4tDwDxZvMOvM86pACAoV2qURPpHhWQTtGDdrG+vguoYD
+         /nWRNPQxsRGpH8G3xRqmqJ4+QL6OeG4kMRnVpyA7ei3VMlLihGJq4FTrMKQ+BbG5SMLK
+         1nPRz2UNKmW6SiXqDjxRehMjeAq8HSz1T5EN2pdYbzdhnm6hGll9UMv7GqeYgw9ZoMAV
+         JLKw==
+X-Forwarded-Encrypted: i=1; AL+hErEYNjHWjOMoXFUkYrfR4JxXYMVL5h9r+xZffD5XUXdpMLajqKp0V42QR2LAHjj07gp/ctQ2c8y1zQ==@kvack.org
+X-Gm-Message-State: APuU4Z/aPkYh37n1UZSsVYYS+Sn061D9P5dH35IS3sRo9u3E9PXj0OUT
+	zuWqzW4Rg9mZ+060Z96EZjBvuQ3/vWwWnuZsJ7c1ziUhhxcYW9JhBGeJ
+X-Gm-Gg: AZFdTZdOywD32HYB426EIYs9Usuyb5i8R/Zc71MIAqr6Y46MvzIw60OFX1FnUoL3qwS
+	J8sZ0L8IoGXjP3UCDdmaigdkIQuopUs5eQiyRA6eWBXWU6SA+JoE+g+TJJ75TGg6j2bxU9US5LS
+	GtuoIfGV7rcEtSkAyGhR2VJL/i6wdSs8n1CB+vSQaao9c5TWrFme22Y4WiW2r1sGA3+ONx8dx0d
+	f7GL/6Yr8mUcqgVs20Vk3+VTmBSwRv+UB9p5jVkY0lx/z4T5EJh5vvZmAynt73zZZ5/jpIXAJi2
+	GL4gVNJLWv73JjdseuHuLPHQ1vceowtc3kgSId01WSg3fVLCRrwChoADIRRFYO9hRUUM15zBqwF
+	XyPM4l1VDAQepcxN7d8PWozjifPRoOi4FCu8vqB2taONfAodwSPA3gfUvt9mwAtgYB7AnzWxUa9
+	TfVTPIz0C5yJxwhEXzxQKJFbfGlvXzae7u5sATlvZReJTYzolhF4+aowr5RQ2nTlQ+8MaBrkMzy
+	QZOQImF0UzJ6ZKzknglud6j7ZTC/2Gb8jLRIgE0iuuC7y7p6vY7D3B1EMWzLAZ8Er+8ByicF7FM
+	i0dgVaT6D8+PILsTGxypWBUHE4W5HlWU6ygrMESATNcWkK4Adz5RwMcfE7SBIPd7W9ZKMNKGt/U
+	CyLPccek1T/QQCgvWexvTqjqJavgjU4poa5uBEZeSpJLLQ3kxGnKJMUOVp5J2r9j3MBwtZMDhMP
+	1IvW+FZzE43BTYL0FNb4At67oXYBXJAC0Y
+X-Received: by 2002:a05:600c:45d4:b0:4a2:84c:52f3 with SMTP id 5b1f17b1804b1-4bb8880988cmr796949525e9.6.1796178919367;
+        Tue, 01 Dec 2026 18:35:19 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1056804345e9.2.2026.12.01.18.35.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 18:35:18 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Amery Hung <ameryhung@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Swaraj Gaikwad <swarajgaikwad1925@gmail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v3 0/2] bpf, mm: Avoid allocator deadlocks on PREEMPT_RT
+Date: Wed,  2 Dec 2026 03:35:04 +0100
+Message-Id: <20261202023506.35176-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: pysmp8i8b565sp3yswrpwh4qfzsbqt48
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-HE-Tag: 1796178896-221196
-X-HE-Meta: U2FsdGVkX1/VG8n2atmXqaqP2lcZiaa11RtAHQmwarVH8EzDTZu6+m1/aZOah5kDqChmZzaoEiCB3V+2ZATZXvZI3bXXXgMFmKhezlcZkerNECG4rrHlJRAfEsgqHYaO96NQ62B5uQufpDSd92ViUJjtGMbuo1rUX+hpm2ciNiOvKJdexI5VNIdF2Nwc3RlKmV2yqL79bqUjOitblr1x2amQ+iUv9tR0gcd69HalseEa3XZNwSh3cuC7o1ap502BCvhVUsevXV7xRRo5MPIOtfGBapAM92j4y1rOh6q9qcup6AEr4FZASiGWhnpf3pn/XmDdO0eistshndLPSvyCN4gbdbGty3a7tdhabZ5r84U0I9oy/3S56hvvWHFO+d35R6zNttwCwItAf1JDdAUHQK4UOhjI/d4ML4j0xm8+X2uqEGrCNUyZVJN13jQr2IVQXQUK2Ilze2FonBlJ9i+JbamewVtkABPuRJhBsgq4ANsrvopFE7kDyI0kbj26CeEwU2ptk39JWJViz21lyt/7y6oZCG08aQ1qeHJg7xiU9GEsAGeEoTURfv0oHQMysGPu0y3yyAPN/UHhmqC9twCr7Jqi/tN0NzwC68qpXtEOlaX97ATXt8FFzW9J9JLxexxkUgLDQWgDmQ8x7ncE/tGkERH7QokAtvIuhLiKvRZhOprEEwz0gFcLwmFAl1Zh0dgxvktzwxfwpPI1kdIrdfTAX3NNIifFxu2kpaw5UZak2KG6HnktdQ5C6FdgOm6N84rMFPMl25A8yOpBM3FiMU4H98mGXV1CkwQBA+KbjwJKT0pUsDSXBcTLBf7QPtEkgge7hOobwuliTuTut8xZ6eaj53d+hapR9sYJft9xjUJ+BBtNvu3w/pHK9kJXuLJip6YAoPMtDD4vKF/iIj5CwUSthvbk3aTCNdEwFSr1DnC1DVv4ZwH0VJD6d0gukoBiKRyF75s1umGPAXBJohx0/to
- PXv+wBCu
- Xsg9MfOxy2lT0e0Mxqzw/eb6bBYeepVzI+b0lwXjQxHEFEuC6B8GcOwTEYmkhXv3tNmgoFXOoVTEsgf342xZnq04tXVQaDoOyW4/SYzuKKg2LnGtnPDuoSsGtrorr8hyhhwOXP9X7Mt6fDT7YztixQfthlgeja960uRN2p0oH/kUfDgw2gu6Mft0YWWLlcSI7tT+vDyQ/S7vOBguP9Zhuotw+4XYYW/g8Z063m4cSP69AXExx0OHQc2o+srfg02jVjz0s/EJxz7sFAyww6i26Bk26zhk8ARTdda58BvlRtDI1BIrGkKRQPic+ZtnvcVcdoD8KtJNR5MMsCWjHNW8pVeYrSManovFjoVMrBA+x7tzfcR0hJqmQBsakJq8tvFEKLFh4aYMXz8C4JJuawILBiBgYfqOFH1bfPMHCCj7mTHQqZ+/c91a9FcC4Jpaf1qMT8Vnbmf434RLeLFUKWO/3693uP+Iro6C1bHX+FlNaJ3OAt0FW8Z5p0M400Zs6D4j5isYLgTG+HE/uJrStnSr20+DHuTlt4WFZb+r6vlx6oeQrYCTZHr2RPF7piuLHGYDnGlW/i+x1ZeRTIfCreRSKcJLHRMZKP6oSUSlZVPaP1hB3IwD7eEg9hLhLGRfXo0V/q0sHgjkK6pvT0UaSGaPnblCMwCHY8l7CdTZRiEgRTsOmnTKCXyq/zRzU/t69+No+VJv8sYi1cT6L/zwnm+Dj/mi87hmmxfBgdU0MFpiYSheEnXWushPwruV5Nt/jCD7Dd/KNxRz3VUMJLI7HehILF03do9wg2q1gyqBNCiScOzSw/ut2dDW9HwESaH1bxF8+SbTZt3HLoz3YTLkjCqc4a9exXoR8AQidliBhzoyRK8yYYgji8ADrkrh8hg==
+X-Rspamd-Queue-Id: EA8D516000F
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796178920-375442
+X-HE-Meta: U2FsdGVkX19209/9zNAh1p7cDPDyrRHxOYyOg4QnuzUM1Iqhw/yrC9TmcitL1LIHrKN0BeSVt7RA8mSvyk/cIqtOsweIsq6mroa812N84egXxHQVzwsEm6qS8l/nzxq33uKYlcn5YKvK3H20v6bDwr38AHM5blQb7q931Ae2f4z96UMULnAC5NFTwzlO+Y+DjnitRi3Oi6jlD9kEgaKgYhE1tsTw9x26SjrnWkqsm4baVczSuJCrW5JFegteDKzRU1iyY5Wj0Q7DZJI01XTdQ78vkk55uyBWgvgPpHp2jMIcTVs7eWqlZzr+Yz5JbzPvVPzwrTi1Ls+ocFNqiaI2Jn8cPfY++CLSEMyBoDcRnO/IGWdDyTr4hjf98yFXW/JUr574zqa6ahr9DwhnZIP/DviV07mrxBvybnJ0oz0/CnuGd8wRHKm9OZQ0WxC98+bK5Qv3dTJJ4k3qenTm2dz/LeRPKNrLfdJ84UaF0sdxHQ7LgVpMIfNXAR3sFn1WflFUNuPkNsz5jfweMZF5WCRzVWsjaD9Cpi9R0elSjJ4iBS1sAfHbQ8p8f+KiSY3ZCczxc/h+AiwpmsWLG2pTvxA11GT3f16JCbvWB80z+5rc/4vhauM923e9BT5QblTdZgYUgzr819P8QUPAV/ujJrTO0HVxF6c6BxoBVyFNrjtoAEzR68pT+a3LirE7oDhjYG5Wv4CtJ7XqNPgPF0V5AI9yqJhqvWqpvVmNU4y6Z6nxnfLB+zWK3S/tdBfhO8lRsDXIN1vZ7MhxWDqyaawr8FYcOA6NNBlDj+p7yrGpNZvmKjgVavcfGNhcHlavSdub6eMM6v5hanYbM/WEWxqyd3/EckTPgU8CJ5mWXuJ/9F1DC7uhACasHixreuMo4mK/YAndQO3QjCGHIMPwhgAOeDa618tvmWhroKoi29ElAIsNWKxQyMc4T8ZTsV0OMT+0YAAIuxtaCAg4EdZjeBRyO05
+ cPjwEGrZ
+ H/44627BGFbbAEgzgyhJt4+pN728jrV0kFUF1yZshNJMTV+356q9F1fYRXZ0l+0Z18/3XVgJsqbYAUtAtJe/2c4IV8bgpFMCzdZ//scpuyY53Qaj07HGHqj5kd+JAkYQy/e2PCGMxWyFQmcoI0L+kDYNGw/oAqyzTde4y9xqNOG7oX/Ptvn6f3oHayIWCKmVzv15O4/7TKggYpVejyRmkYH8lhO0kb1n/5Bk/OAJAVEy1Ppu6k0/hElUx6a/mHxZ0EA1xhjdjT1tdQeCxz5RK0X3ZF2f3wtG5d1IXXJYfHvyxyCPewgfMMhB/6TTXJBBLVmtbx+Fk/IYW1X8OwQQDJ9CHvKtm4afhN8ydcwiFNvmc2abQ4yO4XxWjT37LLo4KgWBD8vlPseWdnQEW4RlgwH8ZwmvZftcZT1p6gtqAQ7Ve/elhJ0azoMxtn38Ev1JsBjzDM7m6YuJB2WUWcOzl3i1kxPZ8cFMgMvITnbJoXOnpqc32M7Lr+dMCG3Ze9PK2+JdAHpLt2SCaM/knYf9kIhc/Zq1njhywKE79F6OrWIJxXEsk6FLOwUlhxtK2erT6zQ9AQUrc+oSpQU4S0iNaRZZVy9YXeziDjVU+rTWDKcPcPpLNHdpQPC3+00d41qXuGXzPUTlCa5gsRogqszH+1963YwlU5ZbyeU7JaJIxI9TyWq4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,115 +150,93 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] arm64: Kconfig ARM64_BOOT_TIME_PAGE_SIZE defaults VA space
-  choice to 42-bit
-- [High] arm64: non-constant PAGE_SHIFT and PAGE_SIZE break build in
-  core MM/net headers
-- [Medium] arm64: Kconfig ARCH_MMAP_RND_BITS checks ARM64_64K_PAGES not
-  PAGE_SIZE_64KB
-- [Low] arm64: mm: missing linux/export.h include in
-  arch/arm64/mm/pgtable-geometry.c
---
+On PREEMPT_RT, a BPF program on sched_waking that creates task storage
+can hang the machine. 
 
-commit fdde9968b708f81560ecc9e1237491977b2dbeed
-Author: Ryan Roberts <ryan.roberts@arm.com>
+kmalloc_nolock() runs in try_to_wake_up(p) with p->pi_lock held and IRQs
+off, and trylocks rtmutex-based slab locks. Unlocking one can wake p
+and re-enter try_to_wake_up(p), deadlocking on p->pi_lock (confirmed in
+GDB). Patch 2 has the details.
 
-arm64: Enable boot-time page size selection
+v1 restored v6.19's !preemptible() check in kmalloc_nolock(). Alexei
+pointed out that this broke BPF arena on RT, which allocated range-tree
+nodes (and a fallback page on fault) under arena->spinlock. v2 tried to
+make rtmutex trylocks usable from there instead. Following Sebastian's
+feedback, that approach is dropped.
 
-This commit introduces CONFIG_ARM64_BOOT_TIME_PAGE_SIZE to allow choosing t=
-he
-4K, 16K or 64K translation granule at boot via the arm64.pagesize=3D command
-line option, resolving page and page-table geometry macros through runtime
-ptg_* variables initialized in early_map_kernel().
+This version moves the arena allocations and range-node frees outside
+arena->spinlock first (patch 1), then restricts can_spin_trylock() to
+preemptible context on PREEMPT_RT (patch 2). A held raw spinlock implies
+!preemptible(), so the check does not need to identify specific caller
+locks. This is deliberately a conservative RT-only guard rather than an
+attempt to classify tracepoint contexts; non-RT is unchanged.
 
-[Severity: Medium]
-In arch/arm64/Kconfig, around line 319 in config ARCH_MMAP_RND_BITS, should
-the 24-bit default check PAGE_SIZE_64KB instead of ARM64_64K_PAGES, matching
-ARCH_MMAP_RND_BITS_MAX and ARCH_MMAP_RND_COMPAT_BITS_MIN?
+On PREEMPT_RT, the nolock allocation helpers now return NULL when called
+with preemption or IRQs disabled. This restores the earlier RT
+restriction for kmalloc_nolock() and extends it to alloc_pages_nolock()
+(whose zone and PCP locks are also rtmutex-backed on RT);
+free_pages_nolock() falls back to its deferred list. Sleepable arena
+use, arena faults and preemptible BPF programs keep working. New
+task-storage allocations from sched_waking and kprobes fail on RT, as do
+arena allocations (and reservations, returning -ENOMEM) under an outer
+bpf_spin_lock.
 
-When ARM64_BOOT_TIME_PAGE_SIZE=3Dy, both ARM64_64K_PAGES and ARM64_16K_PAGES
-are n, so ARCH_MMAP_RND_BITS falls through to 28 instead of the 64K-page
-default of 24.  When booted with 64K pages (PAGE_SHIFT =3D 16), arch_mmap_r=
-nd()
-in mm/util.c shifts a 28-bit random value by 16 bits, randomizing user mmap
-bases across 16 TiB (2^44 bytes, one bit below ARCH_MMAP_RND_BITS_MAX =3D 2=
-9)
-instead of 1 TiB.
+Patch 2 depends on patch 1 so arena does not break on RT. Both should
+be applied in order, ideally through the same tree with subsystem acks.
 
-[Severity: High]
-In arch/arm64/Kconfig, around lines 1608 and 1661-1674, does enabling
-ARM64_BOOT_TIME_PAGE_SIZE cause the "Virtual address space size" choice blo=
-ck
-to default to ARM64_VA_BITS_42 instead of ARM64_VA_BITS_48?
+Open questions:
 
-ARM64_BOOT_TIME_PAGE_SIZE selects HAVE_PAGE_SIZE_64KB (enabling
-PAGE_SIZE_64KB=3Dy) and disables the choice's default symbol ARM64_VA_BITS_=
-52.
-Because ARM64_VA_BITS_42 depends on PAGE_SIZE_64KB and precedes
-ARM64_VA_BITS_48 in the choice block, Kconfig falls back to the first visib=
-le
-entry and selects 42-bit VA by default, even though only 48-bit VA is
-supported:
+ - Is !preemptible() in can_spin_trylock() on RT an acceptable tradeoff?
 
-- With 42-bit VA and 64K pages, ARCH_MMAP_RND_BITS_MAX defaults to 27, so
-  arch_mmap_rnd() can shift 27 + 16 =3D 43 bits, exceeding the 42-bit user =
-VA
-  space.
-- With 42-bit VA and 4K pages (ptg_pgtable_levels =3D 4, PGDIR_SHIFT =3D 39=
-), if
-  KASLR places the kernel image in the top 512 GiB of the 2 TiB kernel VA
-  range so it shares a PGD entry with the fixmap, early_fixmap_init_pud() in
-  arch/arm64/mm/fixmap.c hits BUG_ON(PAGE_SIZE !=3D SZ_16K).
-- With 42-bit VA and 64K pages (ptg_pgtable_levels =3D 2, where ptg_init() =
-sets
-  PUD_SHIFT =3D PMD_SHIFT =3D PGDIR_SHIFT =3D 29 while __PAGETABLE_PMD_FOLD=
-ED is
-  not defined because CONFIG_PGTABLE_LEVELS is 4), __flush_hugetlb_tlb_rang=
-e()
-  in arch/arm64/include/asm/hugetlb.h matches stride =3D=3D PUD_SIZE and pa=
-sses
-  TTL level 1 instead of level 2 for PMD hugepages, and huge_pte_offset() in
-  arch/arm64/mm/hugetlbpage.c computes pgd_offset(mm, addr) before masking
-  addr &=3D CONT_PMD_MASK while pmd_offset() folds to the PGD entry without
-  using the masked address.
+ - Non-sleepable bpf_arena_free_pages() under a bpf_spin_lock on RT now
+   always fails to allocate the deferred-free span, retaining the pages
+   until map destruction. Hardirq and NMI callers already behave this
+   way, but because bpf_arena_free_pages() returns void, callers cannot
+   detect or retry it. What would be the preferred way to preserve
+   deferred freeing from these contexts?
 
-Making ARM64_VA_BITS_42 depend on ARM64_64K_PAGES (or !ARM64_BOOT_TIME_PAGE=
-_SIZE)
-would keep 48-bit VA as the only selectable option.
+ - kfree_nolock() on RT still trylocks the sheaves and memcg stock locks
+   in non-preemptible context. This is outside the scope of the
+   allocation-side fix here; would Harry's recent kmalloc_nolock()
+   series be a suitable basis for addressing it separately?
 
-[Severity: High]
-In arch/arm64/include/asm/pgtable-geometry.h, around line 26, does replacing
-ptg_page_shift with an extern int variable break compilation in core code
-when CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=3Dy?
+Tested on x86-64 QEMU/KVM (4 vCPUs, v7.4-rc5):
 
-With PAGE_SHIFT defined as ptg_page_shift and PAGE_SIZE as
-(_AC(1, UL) << PAGE_SHIFT), building with CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=
-=3Dy
-fails in two ways:
+ - RT + lockdep, sched_waking: circular lockdep splats in 2/2 unpatched
+   v7.4-rc5 boots; none in 4 patched boots (2 targeted, 2 with the v1
+   reproducer). No task-storage allocations succeeded on RT, as
+   expected.
+ - RT without lockdep, sched_waking + kmalloc-cg-192 churn (40 s): 0/16
+   hangs on patched v7.4-rc5 (unpatched v7.4-rc3 hung 3/21 KVM and 1/12
+   TCG).
+ - Arena test (alloc, free, reserve, faults; single-thread and 4-thread
+   adjacent ranges): passes on RT (4 prod, 2 lockdep) and !RT + lockdep
+   (2 runs).
+ - !RT + lockdep, sched_waking: 2/2 clean, every allocation succeeds.
+ - Both commits build cleanly on their own with W=1 (RT lockdep, RT prod
+   and !RT lockdep).
 
-- Preprocessor directives that test PAGE_SHIFT or PAGE_SIZE, such as
-  include/linux/mmzone.h:2002 (#if (MAX_PAGE_ORDER + PAGE_SHIFT) > SECTION_=
-SIZE_BITS),
-  include/linux/netlink.h:272 (#if PAGE_SIZE < 8192UL),
-  include/net/page_pool/types.h:56 (#if PAGE_SIZE >=3D SZ_64K), and
-  mm/memcontrol.c:2118 (#if PAGE_SHIFT > 16), evaluate ptg_page_shift in #if
-  and fail under arch/arm64/Makefile's -Werror=3Dundef.
-- File-scope and struct array declarations sized by PAGE_SIZE, such as
-  union swap_header in include/linux/swap.h:121, str_dup in
-  mm/huge_memory.c:1172, and kasan_early_shadow_page in
-  include/linux/kasan.h:53, fail to compile because PAGE_SIZE is no longer a
-  compile-time constant.
+Assisted by an LLM.
 
-[Severity: Low]
-In arch/arm64/mm/pgtable-geometry.c, lines 6-32 use EXPORT_SYMBOL() without
-including <linux/export.h>, which triggers a warning from scripts/misc-check
-at W=3D2.
+v1: https://lore.kernel.org/r/20260919171443.90512-1-kmehltretter@gmail.com/
+v2: https://lore.kernel.org/r/20261005070625.8871-1-kmehltretter@gmail.com/
+pi_lock thread: https://lore.kernel.org/r/awbvek-HS3OJYJGF@thinkstation/
+Harry's kmalloc_nolock series: https://lore.kernel.org/r/20261115-kmalloc-nolock-fixes-v3-0-9034dd4ecaab@kernel.org/
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201015240.1017=
-259-1-ericcurtin17@gmail.com?part=3D43
+Karl Mehltretter (2):
+  bpf: Move arena allocations and frees outside arena->spinlock
+  mm: restrict can_spin_trylock() to preemptible context on PREEMPT_RT
+
+ kernel/bpf/arena.c      | 129 +++++++++++++++++++++++++---------------
+ kernel/bpf/range_tree.c |  80 ++++++++++++++++++-------
+ kernel/bpf/range_tree.h |  15 ++++-
+ mm/internal.h           |  10 +++-
+ 4 files changed, 159 insertions(+), 75 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.5 (Apple Git-154)
+
 
