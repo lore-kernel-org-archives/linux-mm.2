@@ -1,94 +1,174 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A656C606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90149606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2l07Cjx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n/W6zLWX
 Received: by kanga.kvack.org (Postfix)
-	id D17DD6B05EF; Wed,  2 Dec 2026 10:06:24 -0500 (EST)
+	id 577546B0615; Wed,  2 Dec 2026 10:06:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CEF776B05F2; Wed,  2 Dec 2026 10:06:24 -0500 (EST)
+	id 54ED76B0628; Wed,  2 Dec 2026 10:06:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C04A06B05F3; Wed,  2 Dec 2026 10:06:24 -0500 (EST)
+	id 43E036B063D; Wed,  2 Dec 2026 10:06:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 9D42E6B05EF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:06:24 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2B8A0120393
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:06:20 +0000 (UTC)
-X-FDA: 85499368920.17.6E11EA8
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 922CF1C0003
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:06:18 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m2l07Cjx;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2043A6B0615
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:06:56 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id A9004C03A7
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:06:55 +0000 (UTC)
+X-FDA: 85499370390.15.01DA7F0
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	by imf15.hostedemail.com (Postfix) with ESMTP id B41FAA0019
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:06:52 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="n/W6zLWX";
+	spf=pass (imf15.hostedemail.com: domain of dave.hansen@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=dave.hansen@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796223978;
-	b=PjehrHvq9I6owfnJJUAnXlqXnVxR1hpJn0npA+SrH36n+vbrutHRXq4P8IwdL2XGb9lpK3
-	5bmv8Bnomjh7x4MUYKoWOQi2rTag9jGODP4369+IKawG3rbOJfubEIhKTSLYuBn6iPA/Fb
-	5DQdYaYWBJH9ewqj5/Wo93gDBhmdRLQ=
+	t=1796224013;
+	b=57qzr3KplcSzw+F3aniuGpa0OhFFfPk69Uw4NyJwRLsBtHw4bcpgSyJ1B5LanUGaibOOBc
+	yskTA/H4QqfpVEMxz5Kz6P0dyqU9bESuRoRo7ks8keVOs8UiHcS8jJSrAydhq3EkilU+/I
+	kXqLUJQ6A5iOqptafrg6brWB4ElPf94=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796223978;
+	s=arc-20220608; t=1796224013;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KPKtJtzD+0q8055hHZ0fKraGgOWGYbI6BSpkFP0lm3g=;
-	b=lvta2wTE4AiIruMxwuYYdl2+RE1srZ5zHQ1mvXbez68tsK9KIuYrCcTuYRmJIFUaXv5dGZ
-	WG44fbnrHlDpAMvulpqzciCLj8MSFhL9midzYyxTPVF53pFWaA4Csdkf1ocZoyP2p7gt8p
-	2U/UsmKCeWh/+VN+K24Wp1LjZAu0xR0=
+	bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
+	b=K1TYs2v3OvIATHgiSA9Y53kYsMxOaY6fYw+kdvyjYT3k7uYaFfnS/poTeL5vre+JgEbMeK
+	hiLjDNrhl5KTWHVxBtPzqy79pMD6CYlccccP87RK5yUuBUgwYWcxx/snrfJHX1HMxo514u
+	6tsFzNKrx3VRLQOi3hBYD+H8hv0swOY=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m2l07Cjx;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1491261EE8;
-	Wed,  2 Dec 2026 15:06:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BD1E1F00897;
-	Wed,  2 Dec 2026 15:06:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223977;
-	bh=KPKtJtzD+0q8055hHZ0fKraGgOWGYbI6BSpkFP0lm3g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m2l07CjxQsdx83nYMzEDZmWKMsUx+1vGOaimZlGAVOCQr/4/jvHfIg7n8F9XxDJXN
-	 d26HSM4+Pg2yDlOHi+sGb7obW7Vt4zWWvl+px7PFTU68i7+GwrW7foFE8/lR1mg+5N
-	 ZIBBqvUcEeUQh/2Cv2W1sGnxpi2UzNHRh958AqwoMixefPjmuf/tBPX8kN02aYICGU
-	 c4bcmSmyZGkRZmb2ooZSZisIM+QEatpoZDYUYxb90yQmCJYuTrdPl85xN7S0ZCuDLK
-	 KILS+5H5Nmn6uT/ko+CQMmx/xQemf3yRUM8+A4BR2BqxkVA4xOze1NVgLut10g5FVT
-	 XkTpq/t8qhU+A==
-Date: Wed, 2 Dec 2026 15:06:15 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] mm/slab: handle __GFP_NOFAIL better with
- prefilled sheaves
-Message-ID: <axAzFC7EFPJZY3ZB@thinkstation>
-References: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
- <20261201-slab-ai-fixes-v2-2-7419dfbd3bac@kernel.org>
+	imf15.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="n/W6zLWX";
+	spf=pass (imf15.hostedemail.com: domain of dave.hansen@intel.com designates 198.175.65.21 as permitted sender) smtp.mailfrom=dave.hansen@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796224013; x=1827760013;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
+  b=n/W6zLWXpiehiZ4B+07TGm8MiwBPaSn6HE0G149C9GHGfZ2vf0EtSMSa
+   W6YskJmE8syzwFHVCwD02HeSlGQNMIKwhWgYj0UIjyJALEs+yYsknopSL
+   O6HUhap2oI0bv+K+PPZ9cACopJUXn6jyH2xYc2IE8zzaB7TOo7KHp5ZL0
+   nxRYA3yMSSdKHs9Swi9SqP5jV6k5r8UyjznqBo/wn5Fv+Mn4nkA1L9lsu
+   IFF82Q6cWTGhpVsegqQI7xBn9RhyUzEmmGt8fUhhLhqhAycLVN2Ie0Rp/
+   41AyelvO+SLPZFpnoEnTiDFgJc9iOK6t91YBS1n4vimtitvO/9LTOox0g
+   g==;
+X-CSE-ConnectionGUID: Iu8gEptcRbqfR3cfgF6tgQ==
+X-CSE-MsgGUID: sZ2aETQWSwS8fZTX+BDOYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5257162"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5257162"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:51 -0800
+X-CSE-ConnectionGUID: kEdWp1CAQTiOhwaqvrQCCQ==
+X-CSE-MsgGUID: VL7W0YKGQ5Olsdwi0eH2eA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15302745"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:46 -0800
+Message-ID: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+Date: Wed, 2 Dec 2026 07:06:44 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-slab-ai-fixes-v2-2-7419dfbd3bac@kernel.org>
-X-Stat-Signature: 8xfo6wswzb4pbwn7zrgnoq9nd9u7o9p1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for
+ host-shared memory
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 922CF1C0003
-X-Rspamd-Server: rspam12
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: B41FAA0019
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796223978-764074
-X-HE-Meta: U2FsdGVkX1/+UESfTpn+MZQsNwswCHr67pRp5y3MbSYLjgZMfn94g+B10W8AAoMOKI5sVVlIGT5miil96ll+D4D5IVS7bO1IOKpPcF7GASNCOmwoFvUdfG0J3+BuhZGj48FFE3G44K60DT//+xIThGQfezFHQgF9YgyaffJtrYZmMoL9ZsL3ABl9MMyg/bBMAEXbhvYhE+/rGWBHVk/ebdalq8qTLaSPq1hRfBWY8qgjng7ND5/tnpdLAk/0Q9jN8TeTC0gDo9qu1wu4U/dBF3AvYgPG1HLyDnUjqHYa+Wrv8cQ/fqhXTaQR8sYB0cJFy0osVGRK+cDMviR0Kff1zvuLx1x5femrDmt4vb+cmbSXnY7F7XACmLxYuRYfbrvuPuwEy74LQTkgm/a/3aGnnk1KHjASJhpFCpp/XUY/5wVuA0cwaX+J14zVqTCKsspYWsmK1CloiO0QqArUppsVndxL3mu9A//8adOXzudVLy92Dtil+zT4+X5hwzj/SJ0EWfI8uNgWt1YCJOlbYywSpb2WpEzlrG6hlDEOul4kgeSfBLODpFHzoY++AgixvHRFUwFTmTVyJwkTWwFH5RMgmx4LGHOGWuA0aWnp6nu7AMtrkc0JaaqM31tDjmdmUe93KbpWiMtXRDpc+0VZXU3TAJeDEL7Zj6kbm9T1q3QoWo0GIroCpCowhaw8igyLlpwpQ5Rs3SkopHXhjY/vvRY3bTv4plLIoY2xLjINSXN8jrRKSWx0seYewj8QYbfDXzCaY40vTpogsRUh+s7EE8hpYqhKbOJ9bRVa3itHnY/7mVdPUhwCx/3BsxhKSlFi1ZiwQZ3GO+TxiWAm83I8GyG0Yu/D2y5TWNMdtwBMEAR2CvmlrufNZQvaNGqc3nYdZvLbQfqf4gjz6r6P41dp/jvJkH15WV1JdTMEOfe+kxHGKzUHdTtfoxRXF3/XGeKafOeC1hnu6egZHuWqVZZRuWs
- LiOXObOh
- Nf0tHQlriACG2q6RNUa7t61DGIjCuSHokZYcZ/zJ7+SBMqy1k/HG3ZRC++40E+L2eN4IIG4qz2L0AWfFDeVBb+sKFU9ZUPZm6UK5J4XXK7BesEEDK1wmMJmyTjHIjtrxwPmgHuJljVxiD3AckL3dCWK/q6UKU9+Z/9ORhD6BfIRmFj+MwW1ZeNkPNjHC1A8/MqHNGQ+IOQqLOjw4tJvilVWkXb+D2d+YYLFN9yKZ23m7AD1x28Kh51ra/J6wjH23CiivovrefkkBgs+bAS5A3+4OTY8Z/g8S6yV18o2drmXyTdCI5muXPqi2o/n97bZNkxHWf/1MTT7vBiqxy8dJNHVMhXiPErwJRyavcxvWK/t/aRTWWNs9rq6xtliROWOCnxMwWuWci9ZfpKK8ICI+yhb3SXwqwrinfftMp1B/9ZXUXlFrWoc0DyLh2pCmcNqFR4BS1nl/m0YEx6SDRU0+YbgZKFV7I0aj3tD1B9q1rfzA91btH1SNBaQ2+7lgHjySHzmXsH1vugfDk6btTHJlEIk13nOwlffTnxFtCPCoDqG1b5h+XnSNeMz0ggPSfMDlym4mZpC8R97AVIVc=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: xaatui1nowjofnw7y5waim4ntqath1jo
+X-HE-Tag: 1796224012-840858
+X-HE-Meta: U2FsdGVkX19kfHFgzJLJ2wLyJpe1Up2j0Rzpm45JJ+bvjrmjjlugB7S8wlddythTYDY7whaweiABxdrUasDXQT3wfNVlLQFz+Vyck7HxNYNDKHQAyXq/uVTmW0Z3/Zsg0iCBa3c34kAZPkEslqY14MjnRMrAfxHCJtApLM5AXFxbqRR7yVEnCnwKdCjFbzKrwfiduwLOB00rMBOYtj8nsU9PM2jZlSixmPAu9uVwZC3vBLvKyE40ljP3OGS1x/FRYl211z2d3WzO7weTqqcmWVuU8cmUF/uR3/lLWe7yxllCrX6PfmiKUIzFR7FpzMr2CMsvKQlRPqmbzDMuRv/8hBHlRzT1ujl1QKF7dNw68nKvtpYhGfnLF3chlAob/ifve8CUt1aSm2GahA/wK+XPq9dS2Xj372DECk8S3OW+t3DKL6NNcSXUbvxG8NkzbJKVGG2gPDk9+0Rgv9oIaKtI3kF4zz1pbiuRuGP0h87rx0dzu8vFdtqszg5YEJwDK2sgh/BKapmh1dczAyXq5l0urKc06mzWRgMQ/BZAsxnRny00efk9JWlP3vW2V+Smd20ac0nej6g5B4bBkKviE7KbrpMtb/VI/9/UEGCzyJPyz03YF+QDBmJL4u9rWd8Va+Xh7lI6X5OQ63kLCQNLHIqBZbydjCIDk+RoBYCnDDUJ+iN3gwC5QuG+gjvXtviVE1HIv7k8Nrro8nymYth2hLBTrmsKQEa5n5PM8dTw4VVJdfEayHRH1sNj18bRBZxP01JsvrTuGMfQY4MA9RpUL+CItiXxcClOJqBG8s2ih/aTyECW6EDqpglXt+LG00+f5PDH7vvZdixk0KMnNKmPPnYpKbrqsEJScOjqEClE4Sx3OtJ4lDS9GbZjXejYsdWoKOA6FZi4k5krOdYkNKyMyrmbj86lDLFf+P1qaJbIzZLV5NMn3uAiL0ouMH34vnRXg+8yn1jTOrgdYWs5oQPvg2c
+ GM9H8Qrd
+ vqjv/flZ0b0kMKT8tEVLo4gIo6Wnyen+sZ9opBzn250D5YJBwrbQFQ7s5fnQcCkHssdKm8Na8VsREOBWlLnNiNClfgNgcO2dTqXPyPGbEU+OUEbF9bd0u0QO/trgvvwSPrdBbSffJgoqy2pozgakobOGuWa5zfiDSYxudIS0vOJpSJTJNsweKUkIkCoNo3OR9EuX5X7svLoDrhKHbGO0Mm8680FBS3UM8NCd4MYIQNFHBA87MX4qARYgHSqGaaxwS/2X1YxzmtId/9EKbLzK8n+nxCW4uUVqJrO16fORTP0/n7H3rOtJJ5S8c9UjVWRrHEi4op29XspWmMCHKEPYm5Uz2mIvrMvF8vokYro/O+v7f6X7K3zUcDgRQg4qUmATtokOwu0s/gnGPmVthYwiYrsmqcRIzTp5eyWmvaS/lEQSRFh4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,47 +177,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 07:16:03PM +0100, Vlastimil Babka (SUSE) wrote:
-> If a prefilled sheaf is requested with __GFP_NOFAIL in a
-> gfp_pfmemalloc_allowed() context, the following can happen in the
-> initial __GFP_NOMEMALOC attempt.
-> 
->     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
->       new_slab()
->         __alloc_pages_may_oom()
->           if (gfp_mask & __GFP_NOFAIL)
->             ALLOC_NO_WATERMARKS   the slab is pfmemalloc
->       alloc_from_new_slab()       its objects go into the sheaf
-> 
-> So the sheaf should be marked pfmemalloc, but isn't. Fix this by
-> precisely determining in the refill path, whether a pfmemalloc slab was
-> used to refill the sheaf, whether it was on the partial list or newly
-> allocated.
-> 
-> Additionally, remove the __GFP_NOFAIL from the initial nomemalloc
-> attempt so it really cannot end up with a pfmemalloc slab, as intended.
-> 
-> For consistency, also adjust kmem_cache_return_sheaf() in case somebody
-> would hypothetically call it with __GFP_NOFAIL. Just drop it
-> unconditionally and also add __GFP_NORETRY there to make returns
-> cheaper - in a low memory situation, keeping the sheaf from being
-> flushed isn't a priority.
-> 
-> Reported-by: Chris Mason <mason@kernel.org>
-> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
-> Cc: <stable@vger.kernel.orG>
+On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
+> This series tightens the alignment requirements for buffers that are shared
+> between confidential-computing guests and the host, and adds a common
+> allocator for host-shared memory.
 
-s/orG/org/
+Thanks for splitting things out. So, serious question here: Have you,
+Aneesh, the human, gone and looked through this series?
 
-I'll fix it when applying it :)
+Because, I suspect that you want me, Dave, the human to go through
+these.
 
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
-
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-
--- 
-Cheers,
-Harry / Hyeonggon
+There's already quite an asymmetry between submitter bandwidth and
+reviewer bandwidth. If you're not looking at these, in detail, before
+they go out the door but you expect me to do so, I'm not sure wor that
+could possible work.
 
