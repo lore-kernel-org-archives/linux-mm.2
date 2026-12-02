@@ -1,120 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41B7D606A32F
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 17:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3761606A322
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 17:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LVS7ucaS
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Cw3dqHYO
 Received: by kanga.kvack.org (Postfix)
-	id 4243A6B05CC; Wed,  2 Dec 2026 12:49:18 -0500 (EST)
+	id D00976B05D8; Wed,  2 Dec 2026 12:50:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3FC196B065A; Wed,  2 Dec 2026 12:49:18 -0500 (EST)
+	id CD8AA6B0636; Wed,  2 Dec 2026 12:50:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 311626B065C; Wed,  2 Dec 2026 12:49:18 -0500 (EST)
+	id C16206B063A; Wed,  2 Dec 2026 12:50:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0B0A86B05CC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:49:18 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id EA4C440417
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:49:16 +0000 (UTC)
-X-FDA: 85499779512.26.95ED481
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 3127A18000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:49:15 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A55996B05D8
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 12:50:56 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 34256803EE
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:50:56 +0000 (UTC)
+X-FDA: 85499783712.08.CD6ABD0
+Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
+	by imf24.hostedemail.com (Postfix) with ESMTP id DAD1B180005
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 17:50:53 +0000 (UTC)
 Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LVS7ucaS;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf24.hostedemail.com: domain of 3GVoQawkKCG4bQZSTgMZSSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--penghuang.bounces.google.com designates 209.85.160.72 as permitted sender) smtp.mailfrom=3GVoQawkKCG4bQZSTgMZSSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--penghuang.bounces.google.com
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Cw3dqHYO;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf24.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.207 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796233755;
-	b=QVGORPtz8gB5lpYZWOg8YWcreXgXxhU+z66ec9XiRGMm5+l9WKiT18kF82QXvXxSgJ2Aqi
-	ldqZ132Jz60KBj8HTlCdGHWS2B9ahHsqaRKzzOvYaJ8umnnmzJPlAcIRUMzvnGkZF+4Iqj
-	U04KKbZnWnpueTbeEX3sjEwS26Cx0lM=
+	t=1796233854;
+	b=XNehxTJoW0ACFZ+Pj999/WaT9y+xRKpCwv4zonKVNcxU0Zmy9HOCdXzoGoFMN7CRpyvGqW
+	oU/lJiO3WezNkZlafTQVgLEDJhflQ/VqWbFjGcJmRdu+aTqtNPxz7F8rMGKIbSiWdefpc5
+	mI3yjnmHCUqR2BUKZrE12ciRrBw3qxw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796233755;
+	s=arc-20220608; t=1796233854;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qxRYVwuWYYJ2iEBW1c+U+gS1S4dXPRyDcYbrTpAFpjY=;
-	b=Pziha8/DDy2md2jsLCqfl+TTwIUg1ugnqun9YD1BjiZ3m3eRCjRLADTdgX8rxUeGltt7Bv
-	wSZGpP3g00DctiUve6i1NHKMIfqYsSYmw3BVpT+pyBuN+vEZ0KZcK5oY2pevtBliJqCkPM
-	WmL1eRpvUdicMy5AXxKJfq+41oZbTjA=
+	bh=sdMCfJjGQWTE/JQzJ4FnEGrNWVc/e3Hh6V63QQhJdNw=;
+	b=jat0LyhHK0Ctf9nl5d7ptrLZc0dZOI+KwsY4kpaIfyMw9LUTcKZ/G8Ra88ue57nAKS4IE9
+	OuJ3T1wURkdzeN915RXHsgaxQkXhmtq89SJ4fhnrJcpyyfdGPlClCloKXORJZIjyZE88gF
+	qyri1yZI32gwfM3mUnY8bQXJk7fj4gk=
 ARC-Authentication-Results: i=1;
 	imf24.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LVS7ucaS;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf24.hostedemail.com: domain of 3GVoQawkKCG4bQZSTgMZSSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--penghuang.bounces.google.com designates 209.85.160.72 as permitted sender) smtp.mailfrom=3GVoQawkKCG4bQZSTgMZSSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--penghuang.bounces.google.com
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-466d41a1d9aso10368695fac.0
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 09:49:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796233754; x=1796838554; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qxRYVwuWYYJ2iEBW1c+U+gS1S4dXPRyDcYbrTpAFpjY=;
-        b=LVS7ucaS5wvPe8J0d+G0BHjmxfax6aTY821bUTymtNAncUN6AdcKU4HR1ER4dsY7tK
-         8I7aEgaNnAdRfNT3NaYfHlfwCqaxBm6UNp0f5Z6NkWBvcYWzQiaElL2aFVxCud8OJQhT
-         erK4NuoZHVj0TKNiqcLY7a3hrwei0zS1sftTFyMGZzySg+kWrfyAEujmF2nN9ENlx1+T
-         28gqYiVrQvL0U8yivPluXHjLtc9eecNXXk2V17gU4O7+PpfC4NRh8ZOA/VehkoZBvyMP
-         vtr1D6WXMeyb0dN9mdVP81cS1WbQbMLvRXk1Y+DEOYbiaFRIpqX5oKRZeXFr2INZRaue
-         0TPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233754; x=1796838554;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qxRYVwuWYYJ2iEBW1c+U+gS1S4dXPRyDcYbrTpAFpjY=;
-        b=tX+88MGCgcOt5cm+Ip1NtIN/ANKTeti/9MFCT8BhoBo8RSuT29TrAMDd04Yx1Imf3y
-         VynfjKmq9X5xS9ZbvTGU8puUnyMOQ+zptPyGIcd1FnSt5Y3oFVVD4HNPS0krtA1IhpVx
-         mXWmsYnnBBOBrSqQw29/Hh95VuCyObgwF6Ep+hPsR/ajrZYhU7jTEIVcdxSWmXVKzXKv
-         o0Yb/i2dAudAIdeDZiKnwI5fDNDVAdayTid1S8U+ahv8xxNRal9jVKWiB45JQ99sw3PR
-         eHG1AHbaaaXJaH0MJlsKXVFFaVJxJOluLcmFAweLg4/WPjTWyS0ztqfx4kLsAXzJKw4/
-         h8Ww==
-X-Forwarded-Encrypted: i=1; AL+hErEkx9iHDbEvBhzSL9dAAJrUGYxxqrBaqs68pfEtVY3sP5oGTAMR1jor1xoVrRrvPEU4zcP8q+EdJw==@kvack.org
-X-Gm-Message-State: APuU4Z+rPtxfkU9mjVv+dLac76vzXU+vamDmzbWcPjB/+sreMKaittap
-	AM1gPVvErFi3ll4zc1vOgIenm6y2LMEzqs7cKau0CAa0u8Ddu8Tf7Sjih5pCDKPT4XmbjqNXF+p
-	qSs+uKQiWDWdikK/x+g==
-X-Received: from oapf31.prod.google.com ([2002:a05:6871:71f:b0:4a8:57aa:3e44])
- (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6871:4726:b0:4a8:d5f:a1f9 with SMTP id 586e51a60fabf-4bc8308c4d2mr41252973fac.30.1796233753699;
- Wed, 02 Dec 2026 09:49:13 -0800 (PST)
-Date: Wed,  2 Dec 2026 09:49:12 -0800
-In-Reply-To: <axA_8qPG-WBr9t0l@scheduler.schedules>
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Cw3dqHYO;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf24.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.207 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=HuB+UQUheMCLRULcFqTTzhzMpZcmK4pvi87hkQ491qU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796233852; v=1; x=1796838652;
+ b=Cw3dqHYOlqdfPrGpSHNcQxl4XbOe1OkpOjzgG6ckhbpSyZJAedyRzPqFRcHRfLok58xuygIn
+ jYO8fC5gXYKb1lnPShLhfCOqM+pahVaLeCF0mgVqFp8tC/CFMsYJnpxOtPr7gDvIRUO1iyiQQYi
+ 3u2YJ4mpZ1DGlM9d4GPN89CU=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 049d7c3ff86b7275;
+	Wed, 02 Dec 2026 17:50:31 +0000
+X-Mizu-Trace-ID: 049d7c3ff86b7275
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <47d8ddd1-7056-4707-9522-21cb70c99c40@linux.dev>
+Date: Wed, 2 Dec 2026 17:50:31 +0000
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261201062738.1047159-1-penghuang@google.com>
- <aw8ixo21YMqkLQe9@scheduler.schedules> <20261201211018.41673-1-penghuang@google.com>
- <axA_8qPG-WBr9t0l@scheduler.schedules>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261202174912.648822-1-penghuang@google.com>
-Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
- high-priority waiters
-From: Peng Huang <penghuang@google.com>
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Waiman Long <longman@redhat.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, linux-rt-devel@lists.linux.dev, 
-	Peng Huang <penghuang@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 3127A18000E
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with
+ interrupts disabled
+To: Christoph Hellwig <hch@lst.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
+ jack@suse.cz, david@kernel.org, axboe@kernel.dk, hannes@cmpxchg.org,
+ jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu,
+ ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com,
+ bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org,
+ rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com,
+ gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com,
+ ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-4-usama.arif@linux.dev>
+ <20261202162144.GB4653@lst.de>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <20261202162144.GB4653@lst.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: poi8puq5dfggoyuq1kzh35x741gcmgnh
+X-Rspamd-Queue-Id: DAD1B180005
 X-Rspam-User:
-X-Stat-Signature: bqhduazj96hip4qon1kusphrdtpor7uw
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796233755-32157
-X-HE-Meta: U2FsdGVkX18vMmLYWu0n1aVEsb/Gf9lGfyeOrNZq0O36nMQWQO8j6TiMwcEyP7Wa7OnF1RL3XoEd2y2HE1LauErOJhVYNZGcZEw3/xmCZgERcVZIEwGwhFVBVj7lRHXlR1qnYgu8QEaYoV2E9kiyAD0R2diLP0OAisc26As09PnqjocjOyE4Yo+qNOc9lBOw1Rht+vUUpqUHIFULyFXXiMROqMMUydk1aldSfD3QbtVeLJOzEW1cj4/k++/1ZM0Xl0dhYcasKhLmXltnfFzoDudL3Y8POIajePRp0ftZfNsg7ig8aGU+MroQKuguPORWa4C1URXB9d3etrNfuFyDLgUxTAb4SgP8vnsPIxEwC1iCqE+MOOFjTLMkqiWeN3jAvczG80Nxj6hiEKzIp8H2YGskp0GCXz9zscvCT8F09ufg+IJwkkwXL9buI+sa6JqIBZrjQdmrMncHojW9SyqmdA+4rRgvja2OgLQb31diKH5Smb8L+gUMJ+dZh/Y49/jWt2uoI9FA8RvoT6t6LHOy3ERf/IH73Qw32fwP/1lui5Ezr3C9bJaiF+CzDvukUQ7mAdLuhYbrazhXPRbWm6qHY/QQiG0dYouSXs15aHsA6kH6I8M6jHCWi7a5UmSmd2XtXcO9SZWtBRUXMwsZIOvar++s41T+YWZGSnGVVvWWwQEnDng+CeKNJcwarUtuwNNqfOJD5aHY7OK1Fs6AGJ481MzDeUGe/ropCXmcEEmOdJB1cEyAwVlXeiQ/Em/IcgCwgaY2eJzuXZbNAlcoiGIGHjZq+vRM4Msd6q9KRm4KdPsNUKQsWdlX2T7hAxx+bzKIk9eCfgCY+5dyCuDwa6YCT3wyxyFHV3DLe4amq72DBZiFU1ZQIo7jT/Q5okgY7lYyPiqx6SKvYeSuh8RXdm6wuYdzihXWyXjWYMuZRdT/PkLhEHpUSkWe0Kxmfw1hZdMwMFvHYB2xYKI2JtmLZWJ
- 0wxMzoki
- dzMdKbji3CSegjFQ1B5OV9Xh4buiJg0WiH4RvfCWuQ15rnTKU8pIBZNurcKPbO5BEHRuIQXoYIj6zJ5kEdp+MrbqH1P0RFX7+2FJj2RKbmPU95CY435L4cu0+YdDmZqlpDSKcmYD1AihJ83JMC+z6S5Q4/Hz3/rSrYIbWoNMOblBPBxGoNql9O4nw4L40OTaqdXsZ11oy3uQqzN19eFr73lKGKSQ13deq2ctOhgvE3b/jgFnrhWjrRWDBaWhzJVpUAIXfCLmPv5AFk2r6Wn1iSaH1NjPZ2UFr+kTM+aAgZ/sNQZpVhYTWVOrMupQIZ+XzaFAUa5v0JguBNcETO2qFcuARgA3wq4+6dCu5wCZeJW9dogtyAETvFb8crChKA52aA6mQn73tYZT2dqYGKq11GWlx2nolYGddyf9n//505r8t/UM2UbpXkkKfxlvlxlZ/tpjsacbRmbxpryvNhEZEka7gxIB+Ue+LomFhYtnS25xhlVPbZDbrZeDtUbBpx/RpQXMiAaxeXwqyyXztzRU31a8YmwfLtWLhRHOnxbYNNRG5FPj0hoYkNiDdEgjUfAaSLbmCoe+/mzoCQQTJv+sGnkrJJVp6uXrE4WtfMMG8errE237XlgqEyDDHK9q+F1bfZ5k7Na6L6C/bNQPuo40l1LRXdQbaLshtKIuR4tfi/Ji8xq6qCsypYy2N2Onqrlav745TkaqrauP1flV+AUUxVAW8zbtrWAa3NWXdGA9XnLs0n8ZmrRZ+bUFSrWkGRgKjyePj67QPsxSPqDdRJYeAql3E5EcJs1XvrrH08kW4/OUpDZw=
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796233853-714303
+X-HE-Meta: U2FsdGVkX1+GbDphO3R+ZuYmEqAmkup9eq6+JcwgagsCmfP9DJxv1qaB7/jZJpJ9jIQUTm+96g3TorM8NFvS0C3Go/ezpfMv5zae8vBJNpmThpHQuQeL260H2PsBbzrAbTRgOacrDuiZM/7PC6isXzgsesIkAhewANLKFfcQIuDWYw4Wh3vQQ1xLjIy5/5heET+6ELf21bRz7E/+owK/ZEl68b5w03GTVvycggRDLIj0f3GJU9vawkBRo5DHTCciQ17veoU9Vy41J57zaC9akZNb4vZ2np75Lc7pZv6x9mlIiBreNql3BpO4z/s2r5ecqGhu9Eefii9m7U5EeOD8+EMXmlkY+u4yexgF8/5RRcKA1xmTY18A4TvD+rMjzbI8Yw1OkoKzajKGKhGSdGNECsBpRz7y5WoFmeeOUB4xC+xW5+ytn+etLm0YqFJTx6O4+uvE0qHrtuchwKIU89JJM+olFUkx067mkVOQ1Kq8jl/c9KiMLPfmpjQCKgvf17tTb0soQ2XMbTfxuK3dcl8Ovv27G72eYE5jMipse0dNuCr6G30CsB9HFmFepeCUHbWnlDd7TvJyq8TIS1VJDq97k9M5XrfGXc/BOFonN+7pG7lqi6WxBbeeKhLrJ8uRJv8QA1rZe36imICDUg1SqyD9Xm+jwDwonlLX5MdfFd4HMznrJTJVse2CadTQ0Y0YO7bT/pfZ1/oGQuUiZoOtgf1u+8DfM9DcgMlGms5omyorHSE2qpZlr4e0F1fnQHn8G0hcN/fZStfUgCxuIxhsfnPNVsgoG5uVIx0v9Q/c7uvi3jd+1A+HmzeW2Ize0AZOqVhENY5XXTDrMMBAPNYGO8CXngHnXwWOqvltZzmXEknOtdE1IgXVDZ11QpsbCwDowhWHJSwHk3KyH8u1Ls/aqhY1nJOAnEi9Ryy2nISYbGrf95vI+U3SpMOlq5mhx8a1Cz14VSrkTsJoUlgPuwDXkln
+ Hi/euYWs
+ fW1ZHccrsQbubedoSIjK0L3FkFQGLteizg2Bza5YWWeWTF5ZFV4yuLzK3hbuSla8p3ckc6ZfdghYjeyfmx3S4ne6CRd2b2asvumbVvWA4FCulnbRrcKdIFrcK1Gp7pJyzPFRZFIiikTJnGOXlHm4njnueCGjy989P5qZ/l863FQKd6IaMIiYWC57Li0kGKgJwPr0seZiG58z6MmGBvLiXu/aBdlC6HZeSnf+ZNvUW+kM/VwD5XO+w3ozosuEj7M8gAcwATI0eCaKFjDwY6G1IsKKWUQ2Dj+rT9UL0jSNhMbQvQBQOFv96ze8mv48Q9v/bEtz3UgxBwkk8V4Zz59ABo3SAQGZ3+jyRYr3l4f1xEl+9YEv1tpu8PzzegKzPFJWV2WmMUqbp2IKCW8GK1JgR42uzcGULwiYwHx31pIkfypwonr3TPwwcKm2JPVGbvvjghfo4HKJniCX9YwDb6f+rHL1v4xLt1vznbKxB+sMP0k17uXb710u/RoBIgW85JYGpCyAEGaUOtDoDC75L6ptpLO7QevWewpAyaGdmVIJNF4F46QIJpek/tvgJnA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,21 +106,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 07:39:16PM +0300, Kayra Cizmeci wrote:
-> Can't we select one of the readers as the owner?
 
-I thought about that too, and ran into two things:
 
-With a single reader slot, overlapping readers slip through: if reader A
-takes the slot and reader B enters while it's taken, once A unlocks B is
-still blocking the writer with no owner recorded.  We'd also need extra
-sync in up_read() so the owner task can't exit under PE.
+On 02/12/2026 08:21, Christoph Hellwig wrote:
+> On Wed, Dec 02, 2026 at 06:24:38AM -0800, Usama Arif wrote:
+>> -	if (in_task() && folio_trylock(folio)) {
+>> +	if (in_task() && !irqs_disabled() && folio_trylock(folio)) {
+> 
+> I wonder if this should use similar logic to bio_in_atomic().
 
-Keeping a full reader list on the rwsem lets us hand off to the next
-reader, but puts lock/list contention on every down_read()/up_read().
+I don't think it fits here. bio_in_atomic() answers whether the
+completion may sleep, and says yes whenever it can't tell, which is
+the safe default for deciding to defer. The drop doesn't sleep: dirty
+folios are skipped, mapped ones are kept, and filemap_release_folio()
+gets no gfp flags. It only needs task context with interrupts on,
+because folio_unmap_invalidate() takes the i_pages lock with
+xa_lock_irq(), so preemption being disabled doesn't matter.
 
-Happy to hear if you have a cleaner way around that!
+Copying bio_in_atomic() would also stop the drop entirely without
+CONFIG_PREEMPT_COUNT, which is still possible with ARCH_NO_PREEMPT:
+there it returns true even in the workqueue that BIO_COMPLETE_IN_TASK
+completes from, so RWF_DONTCACHE writes would never be dropped.
 
-Thanks,
-Peng
 
