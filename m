@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0CBF606A32D
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DFA9606A329
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 14:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANzXM5aJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIhxZXi9
 Received: by kanga.kvack.org (Postfix)
-	id DEB776B062E; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
+	id 0CB006B05D4; Wed,  2 Dec 2026 09:20:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D25D96B0630; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
+	id 07C8E6B062F; Wed,  2 Dec 2026 09:20:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C3BC16B062E; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
+	id ED3676B0632; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id AA9EB6B05D4
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C53916B05D4
 	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 09:20:00 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DDF53C033B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:59 +0000 (UTC)
-X-FDA: 85499252118.22.EECE93F
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 048A41A0357
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:54 +0000 (UTC)
+X-FDA: 85499251950.21.D2A98CC
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 135DAA000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ANzXM5aJ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf24.hostedemail.com (Postfix) with ESMTP id 53928180003
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 14:19:53 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QIhxZXi9;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796221197;
-	b=2H31cLHNkh+V9aUbG4oWL20oyxWQsuaFnIl6ouGppSBQqsDwYlu3fc9PvjmF1P5JMBW8xZ
-	HMuWwFQu4Pb2ARSlnQY65ZLe+5IhYDhMQVo9zY8b6P4873tzN2QgZHWbAWyTf8dUGDcpGL
-	06aaFCfu/Ge8sX7GJsnumG28KR6/Fvk=
+	t=1796221193;
+	b=dylo6N+LoiDXA+RwLXnGyzOIR8QYTUCVCg3EoHJp0ad9jtIy+Vu8MkdxZ7/A0tlY+Rkv67
+	8YVtwet7Yp09D0CczX24V7pKfmKn98OVKkM9oxV8RWTkSd8hPMWauwbYjMN7zVbVF/Cvv2
+	Ji8TTvdgkeMASFxzHvoNDJvDP3kX1sE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796221197;
+	s=arc-20220608; t=1796221193;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2/y8sR9TAovaQdfNoy9yIC7thT6FFRFdt0aOZ4wcYtQ=;
-	b=LuFTek4YjUTP18aR3YisVKkPTYYiNQkaloT4tuZgVdgqv5rsFthkO9ZYVLomWtifNVEb+w
-	Fa5Ra5iaad1VkJstKNyxzI851YpKpuTkSUY4ES7uepcrrGPF4EPmBp3yrhm9ggvACZZjUo
-	WE3oZYQWRnkhzYMFXFxywwcy93qFMJE=
+	bh=z4ycNy2eD8NiVYInQ0dz0BKhI6uptK9knE0UbFysGxI=;
+	b=gSSUzP5AhY95AYZj0/cuyW+8G3EJ8+0lMShbfnNP8D4thEMdHuwOfy0az3vv4ngcfDJ/bS
+	n1N1UJWpzGj66qcz5oNeAymTcDbI7HExwJLt/2v++OYltYycVBlGRf/fRRfPsPHaOmdAJe
+	4paziUNykAeWMyEsFIoMhvRQGehi/Zc=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ANzXM5aJ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QIhxZXi9;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AA9536285C;
-	Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2C791F000C1;
+	by tor.source.kernel.org (Postfix) with ESMTP id A1D1362856;
 	Wed,  2 Dec 2026 14:19:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C661F000C1;
+	Wed,  2 Dec 2026 14:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221196;
-	bh=2/y8sR9TAovaQdfNoy9yIC7thT6FFRFdt0aOZ4wcYtQ=;
+	s=k20260515; t=1796221192;
+	bh=z4ycNy2eD8NiVYInQ0dz0BKhI6uptK9knE0UbFysGxI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ANzXM5aJufAx833ZQuqdwVVzsdcUBeNSwzeCw/ztb8H0Z2xAOslSWuZruia6Borcw
-	 0WkGI54cGwnAp1VpZTeEU57l+gFOkRUZoi6eKzGNd8PGCBnfXxIbP8j+jX1tSPyCiR
-	 G9riTYKBOBomnI6XDseN0gzVhVDj+4Cgj6ZizQCtDABjTXdStzTzOuBHTIZMVj+jQG
-	 kJF9oDVxkW/XqplcUYNoFu85dLVA8Wvx6xsDvHBLwqqSZ46yHPx73NfomQuKJPrNN9
-	 f0l4Bat3+yhD78U1me2gxg3JTxhheHRbhxo/y7BGYiAprADnXSW4mTAdY+C73D/XPQ
-	 kZ5eAGzMZZDVw==
-Message-ID: <sashiko-outbox-245941@kernel.org>
+	b=QIhxZXi9ANhkGEGiEiOU2SxyNUV/2TUW8Zwz3iqTD6u/jMXc4vRONfR2RaHtFf5uw
+	 Esj4ksJ/fw71Ytzhv+CFtVgmMdpxthWbMEADSf/7sfEF4FIXvTMOcy1nG3l55jx/3n
+	 bcLfRAFF8PeTPCnVMLE6Fs2D0PMi7MNGbLHMt2Mq8JHYjgKdb6mEC5mFwlVB3a4f6x
+	 avpWLDrV6Drt5IdBOVMORU+Xf966of19sl2kO3+TGVXnnAgDPIJkc9CnOtB7difJUj
+	 LBXqRbfXNL3zRvNKnXCvAhjTWRxXyUOGv1tH68+wW3djB/080uU3eySM9cT/vye0f/
+	 Du7Ra4t7aOLZw==
+Message-ID: <sashiko-outbox-245939@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 06/10] mm/migrate: keep folios with private data off
- the batch copy
+Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
+ driver (dcbm)
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Daniel Byrne" <daniel1.byrne@intel.com>, "Shivank Garg" <shivankg@amd.com>, "Ravi
  Jonnalagadda" <ravis.opensrc@gmail.com>
@@ -90,24 +90,24 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kern
  Day" <michael.day@amd.com>, dmaengine@vger.kernel.org, "Vinicius Costa
  Gomes" <vinicius.gomes@intel.com>, "Frank Li" <Frank.Li@kernel.org>, "Dave
  Jiang" <dave.jiang@intel.com>
-In-Reply-To: <20261201141259.2124188-7-daniel1.byrne@intel.com>
+In-Reply-To: <20261201141259.2124188-5-daniel1.byrne@intel.com>
 References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-7-daniel1.byrne@intel.com>
+ <20261201141259.2124188-5-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:19:52 +0000
-X-Stat-Signature: 9dqf5xycsy97r3nn9dw6a5y4mjr1x3gj
+Date: Wed, 02 Dec 2026 14:19:49 +0000
+X-Rspamd-Server: rspam08
+X-Rspamd-Queue-Id: 53928180003
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 135DAA000E
+X-Stat-Signature: q9gdms5bn5set3ka3jyxrch6kj5ft1xt
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796221196-550139
-X-HE-Meta: U2FsdGVkX18pdp3U3KqH0rtCcjEQ9V1hc5deornaGd/deQrwu29A3+uXIjFRxzaqp/fVR769O4YV5ThrMtRACvDidepBkTw5xGNY7o0d51meYHsgqWXF/HLDIofCP9NhhyLu/a2J8eQZW4xN6RIRy08Iivg8JwEilXLtW9PdcaKpUw9cSQ1d9ANszte1Z73eO6dTOL494bb1I+tfRCwAWl5oeThf9l9MNPAXIX/9O7sxGoVhDvagT4GgCt32tCMQn8zhiQPIuWflYgeBRjKQDS/3tnGjbo149nkiT5y2XygmAI9V/MU6qhIfT5ZLmcwDl4oMDbBxiL/LGHtBSK49mgjwiikV8eY2gwykw33eWXqoRr5XzdP+f+FvRKGwD/Xnuix/ObZ9nOgG9faiNSF4ho40te57J4dFrZQxl8DJM6n2t4Wn5N7+pDUKFFohxagSZCZ+taq8WU4mdWtl5bdu/ECTlWosv3Ua3l0lzZ+ksSC4aiU4m96Vh3aY4vk0Zc2T3YEELgCVPJIcbWGwbpwsPey02dqyVnKdeF+uQJGlF/6De3m/FrmOGsrh34ZI6wRB/2cCQ5sIj4thVG7felY4i+WHricfR0+bqT+22SoKBDwEnqQoe0vGo1v0wW5eU78sJqWblw4i9GRfZlFHemNIh3689Itzl6OIZPFNND1SdwVoafTe8rOQFS/BfovsrZKVh9pxrBtRCHWJnJk43br7c85V2XDzM7/ZBQO4gvL/p2+NC8iSl851p+YNQVVdVycn+g+rNfvEb3oyHIYtImbwU3CxDmDQp6RnFihKinDSaDhpWgKoUPzpvh5ffSbzv++gRG+/+M3iOQQ3c3AEuKXrYp62YRulQiEwCZRAEtXOeyUWQ5zsIbjvkvDPizRIG3Jv7RRZVm3IFs03s1j/y3kPuvebIGRU1c0UTE5z6lPIY2iJWr6H3dXvqAQ6zhqmONb4KhAMNs+24kqoa1cP2Jp
- 9IQzs/ts
- vMVv+qdXzQZQp8C7hiM1kA1ENY0U4rFSLltifqUwwc/TEC9eq6DU3UGKCmjbynRdEhxJJcw7O4EuwhkEsw170ymElzj0hOyBZjlXBd9pHjxfCYMUXran+a7ew4GzM7tHrKa+nIf/l1ZY86zL708HOAgCLx8bf0ja7u3SVaIbIMIF5G84VFeirjMxcIG2YmkBBAe0HghfVongeRQccgh/HqeL70q/8DVFdRq+QQFMeCGfV9melQEQGaaYT/7L09BLOG6Xj1yoi3C/0uiPgA5KXtMhYaqSOeG5wbOW0tVDSQ93rNHBHX8ZooAxgsy6AJqDvuHYN2GEWWGbw7h2IsxN0v01D0KSYsJEXlfH7EYm8iUmvg6NWERZnvAhoMU3sIp78tQEFOotVc7bbn9Qjjiijj94bIHjieDH6Jb0cRCZsAV4GXlhsufDwB6pvxl8ICyYZzhlY8Rv91J/J02/q/uL/s9wKhaQxmixTGNP76q/5tIMiCMC5kKbc9xmuViJVduybW8yHadp3YuIPu93FxVXGi5IKRJPluZOq2tBp8Vkl1yxtlK/E564GA4VHpXML+s30rEzhXF9uAeDqSTHkUbYCvy6Eygdm80NdjdmHcUr9n/s5BsukZr7whtrVdWpIpuURp6ea/UgeeZm+B9IloJNSBCCcYnRuIcmzTZP/BhNUgfKiq8dYM6YYWzfgF/f+Xpifu2A1Ivoe9X4o02Te6Aj+GYMebWN0a1CSDn/99T6s7H+w7QIA1buD7gNhSsEMHt7j7MTmYSEXi8c+1h3OENr6k2aSLyoBXXlxiC81nRmg/2KpdBlLaEuCsPVzJjTKWO2BHXPB3DZb7gNutt8JNJEtvvS+ATDNMHnDnqsHgNKLDFJ592qDm9aoij5Xz43SmrLji5V8
+X-HE-Tag: 1796221193-190148
+X-HE-Meta: U2FsdGVkX19S5T6PkKJP7qsyyokd+LPHacdJ15SeJbFmjAUOL8zTG2k5UrSH7yh/st+yXjQ/Y3J0VLXWyQvSts1dEt+sseN+f9nSZxsjf107CeBnlrdZNOW78DJg4ikGoAqyNZf5JuOUeDGZEmgPECYsMQDGhN/bC8Kjg9mj2OVAXEpUPSzQoZMIbCE1m4VZOzLzJ37nTAMgrg3jWalEMGvoADfKisDjvdItOwDwr7oDciqX+DN86DHM59Qdf/j1MzJnec3EpgqWTYqJdussU/1ZnyC/9DpmCFqsBDi+PoR2JmGomqHBQfkjVLkIWcukoNK/dxuFJJubFWpVRn8yKm7vwrhtx6brKQvFKuYxqIZMeCjJlyOGlEJBPLPqWzzqrXU6eXM0rgzw4RgELSrOSWe3oHtWMISM/yIYaogPwUmjcYIEVSPDWBUk3Sh03ZuK+KXARvcWHSJn1Sz5N1iAeHFelwvyeyovI9qfKOZc1j7AUIKJpcxZ5BWY+Kolu7FDr+TgSgkISYwbfSmAL9t/NVHUDhCI6YUm/3jQ4ShHfwlXy3d3dQI+5X8KKNN2P6BCfwjjtjNqa/oeuxo9vjbXRLvafrxXWhu7kiMPxdXxFrgBFo5owXttgh3nOc97fmpDfQ7fhbvnmKqa4fSbDlLpnmkIXgIfbyXTezGC+id8bd5uEuLhVF9/zUjEiosUWD2EVi4PgB0OWV3K5rWkEzpX5sD9k8foe6Z3EIaoKrKQg1l7womutTkMkcQETNekVlCTU6g08TOnw0TSCZpetEs9oNejAk1u8yO8EAeoAV0qEXIShav+CqyfEu3o0iBt3LgxZrp5WAf5iMgWmXZrLXx7anPEbntyi266a9H7DWOkPEp7IifeusMN989rnMqXiTcD9/czINpfZR7EnG8F9MuX165ISqQRH/itFHPIx49RXKC8e/n5lQ3V1q7Y3hapTBpP6eja6IuwO3oJg4SaZ4M
+ promb9Sv
+ ksZDkpj8rf+hXBjBKZOSAJR2ak/dVc+GQ2+G1PyJ6CXD0qoCbsacApstOBomQK8Df4W/lRZi+PsszrSLkziJY1VdTOD3LzHlDVIv4sQKLbLSD8wjkpxEZvIl1eO1c8H1TyGa5wfC5n+G6wTx+vFamgTfrTkgeSd7EAmA4N4C/feKY4poNukUaE3IdNR1S5iCybdqKhZPIyb+BDSDKNl49uKQJdbMm5xFyJW6O8yHb2C5OnU8Asv6cRcAL5dozR5k7ZoYsUC4vDNdZS8K4aEr3ilZ7wmOyhp5fOPactfgkcl/IMt2R5Gr/IUrpK9LnXwX3kP85Ok5qlwHTfsX7FHMje66fADbU4pCpTsZP8HQxkHxnJSr3qwmoHpekFCsKiDOpsEzGLq9UaH9Xa65bAzaKWefHfw4uSD9HhlgKr3ggU9zet8uERvrivBSiBXt98e+A01kVdF+padWorw7dR7qFP78yQM6oJV1b/w4Kcw/5IIC4PL1a8BvH/y1Mw8HuIzoIndSJfSS4vxRgw3LfDfPS2uVRPACtfSyFfBWhsHQML6eCaObQ5zW48c1z33LRUT5MCqFM6g5179JXjyLfrDkGhzq7BNdLpVSSpweKk0O9LuCBor3B3uoQUrNz0QtWDNm/01QNLhIinozVi3rC/jS+FQj/fbR0YdQSHzo0VRyCrEOz9fDdCo2tU7gJZFsiB+NM2FLVJD+376sptk+/xcx3vT8uQWuza4vaALoOaBMiSiD9HScvEHub83+oUBOYh9gdOdZAnk6Q4rMTxRlhGYjQ7kU1urd2naJpD7omDa83pBdHGtBeipNLq1g74NH/TSkP33ljbWjL49JDrHvFZDisntp356jbQtv2Lfi/apODKTnPYNzolq4qoiiiFqYFrfipqgWrMK+hk7XMkHkbMtBxOCqt+mcYjyx8t1AT4mYT82humGt/8Ur/u8e45PzNzClpN16VZjEbFf9XS08=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,66 +119,127 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/migrate: link failure in folio_can_batch_copy() when
-  !CONFIG_BUFFER_HEAD
+- [High] drivers/migrate_offload: premature registration in
+  offloading_param_set()
 --
 
-commit e70a8d154bb9f1be5ae698f19221f707a0703f6b
-Author: Daniel Byrne <daniel1.byrne@intel.com>
+commit 756c8331350631160d2eb5687889ba87ecc81d24
+Author: Shivank Garg <shivankg@amd.com>
 
-mm/migrate: keep folios with private data off the batch copy
+drivers/migrate_offload: add DMA batch copy driver (dcbm)
 
-This commit excludes folios with attached private data or non-standard
-migrate_folio callbacks from the batch-copy migration path.
+This commit adds a DMAEngine-based batch folio copy driver (dcbm) that
+plugs into the page migration copy-offload infrastructure, controlled via
+module parameters.
 
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index 79970170a53a8..e584c37766189 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -1722,10 +1722,34 @@ static int migrate_hugetlbs(struct list_head *fro=
-m, new_folio_t get_new_folio,
-> =20
->  static bool folio_can_batch_copy(struct folio *folio)
->  {
-> +	struct address_space *mapping;
+> diff --git a/drivers/migrate_offload/dcbm/dcbm.c b/drivers/migrate_offloa=
+d/dcbm/dcbm.c
+> new file mode 100644
+> index 0000000000000..bacbcc6891711
+> --- /dev/null
+> +++ b/drivers/migrate_offload/dcbm/dcbm.c
+[ ... ]
+> +static const struct migrator dma_migrator =3D {
+> +	.name =3D "DCBM",
+> +	.offload_copy =3D folios_copy_dma,
+> +	.owner =3D THIS_MODULE,
+> +};
 > +
->  	/* movable_ops pages have a separate migration path */
->  	if (unlikely(page_has_movable_ops(&folio->page)))
->  		return false;
-> =20
-> +	/*
-> +	 * Buffer heads are written through without a folio reference, and
-> +	 * __buffer_migrate_folio() keeps such writers out only in the move
-> +	 * phase, after a batched copy would already have run. Other users
-> +	 * of folio->private have migrate_folio() callbacks with checks of
-> +	 * their own that a copy made ahead of them would bypass as well.
-> +	 */
-> +	if (folio_has_attached_private(folio))
-> +		return false;
+> +static unsigned long dcbm_reason_mask =3D MIGRATE_OFFLOAD_REASONS_ALLOWE=
+D;
 > +
-> +	mapping =3D folio_mapping(folio);
-> +	if (mapping) {
-> +		const struct address_space_operations *a_ops =3D mapping->a_ops;
+> +/* offloading: enable/disable DMA migration offload */
+> +static int offloading_param_set(const char *val, const struct kernel_par=
+am *kp)
+> +{
+> +	bool enable;
+> +	int ret;
 > +
-> +		if (a_ops->migrate_folio &&
-> +		    a_ops->migrate_folio !=3D migrate_folio &&
-> +		    a_ops->migrate_folio !=3D filemap_migrate_folio &&
-> +		    a_ops->migrate_folio !=3D buffer_migrate_folio &&
-> +		    a_ops->migrate_folio !=3D buffer_migrate_folio_norefs)
-> +			return false;
+> +	ret =3D kstrtobool(val, &enable);
+> +	if (ret)
+> +		return ret;
+> +
+> +	mutex_lock(&dcbm_mutex);
+> +	if (enable =3D=3D offloading_enabled) {
+> +		mutex_unlock(&dcbm_mutex);
+> +		return 0;
 > +	}
+> +	if (enable) {
+> +		ret =3D migrate_offload_register(&dma_migrator,
+> +					       READ_ONCE(dcbm_reason_mask));
+> +		if (ret) {
+> +			mutex_unlock(&dcbm_mutex);
+> +			return ret;
+> +		}
+> +		WRITE_ONCE(offloading_enabled, true);
+> +	} else {
+> +		migrate_offload_unregister(&dma_migrator);
+> +		WRITE_ONCE(offloading_enabled, false);
+> +	}
+> +	mutex_unlock(&dcbm_mutex);
+> +	return 0;
+> +}
+> +
+> +static int offloading_param_get(char *buffer, const struct kernel_param =
+*kp)
+> +{
+> +	return sysfs_emit(buffer, "%d\n", READ_ONCE(offloading_enabled));
+> +}
+> +
+> +static const struct kernel_param_ops offloading_param_ops =3D {
+> +	.set =3D offloading_param_set,
+> +	.get =3D offloading_param_get,
+> +};
+> +module_param_cb(offloading, &offloading_param_ops, NULL, 0644);
+> +MODULE_PARM_DESC(offloading, "Enable DMA migration offload (0/1)");
+[ ... ]
+> +/* reason_mask: set of MR_* reasons this migrator handles */
+> +static int reason_mask_param_set(const char *val, const struct kernel_pa=
+ram *kp)
+> +{
+> +	unsigned long mask;
+> +	int ret;
+> +
+> +	ret =3D migrate_offload_reason_mask_parse(val, &mask);
+> +	if (ret)
+> +		return ret;
+> +
+> +	mutex_lock(&dcbm_mutex);
+> +	WRITE_ONCE(dcbm_reason_mask, mask);
+> +	if (offloading_enabled)
+> +		migrate_offload_set_reason_mask(&dma_migrator, mask);
+> +	mutex_unlock(&dcbm_mutex);
+> +	return 0;
+> +}
 
-[Severity: Medium]
-Does this fail to link when CONFIG_BUFFER_HEAD is disabled and
-CONFIG_MIGRATION_COPY_OFFLOAD is enabled?
+[Severity: High]
+Can registering dma_migrator directly from offloading_param_set() leave a
+dangling pointer to dma_migrator and folios_copy_dma() if module loading
+fails?
 
-include/linux/buffer_head.h declares buffer_migrate_folio() and
-buffer_migrate_folio_norefs() under #ifdef CONFIG_MIGRATION, while
-mm/migrate.c defines them only under #ifdef CONFIG_BUFFER_HEAD.  Comparing
-against them unconditionally leaves unresolved symbol references in
-mm/migrate.o when CONFIG_BUFFER_HEAD=3Dn.
+During load_module(), parse_args() invokes offloading_param_set() while
+the module is still in MODULE_STATE_COMING, before remaining module
+parameters are validated and before mod_sysfs_setup() or dcbm_init() run.
+If "offloading=3D1" is followed by an invalid parameter (such as
+"nr_dma_chan=3D99"), load_module() aborts and frees the module memory
+without calling dcbm_exit(), causing a use-after-free on the next
+offloaded page migration.
+
+When CONFIG_DCBM_DMA=3Dy, module_param_cb() also runs at level -1 during
+start_kernel() -> parse_args() with interrupts disabled and before
+mm_core_init() initializes the slab allocator, so passing
+"dcbm.reason_mask=3Dcompaction,demotion" on the kernel command line calls
+migrate_offload_reason_mask_parse() -> kstrdup(..., GFP_KERNEL) before
+kmalloc caches exist, and "dcbm.offloading=3D1" calls static_call_update()
+before poking_init().
+
+In addition, because dma_migrator sets .owner =3D THIS_MODULE, calling
+migrate_offload_register() from within dcbm pins its own module reference
+count via try_module_get(THIS_MODULE), so rmmod fails with -EBUSY while
+offloading is enabled and the unregister path in dcbm_exit() is never
+reached.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201141259.2124=
-188-1-daniel1.byrne@intel.com?part=3D6
+188-1-daniel1.byrne@intel.com?part=3D4
 
