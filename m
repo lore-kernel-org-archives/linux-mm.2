@@ -1,74 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A90AB606A68F
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:35:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 300AD606A325
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:36:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzKnY/OL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnBPeeZ8
 Received: by kanga.kvack.org (Postfix)
-	id BD0BF6B066B; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
+	id 4599C6B065B; Wed,  2 Dec 2026 10:36:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA8936B066C; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
+	id 433056B065C; Wed,  2 Dec 2026 10:36:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A70DB6B066D; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
+	id 2F9686B065D; Wed,  2 Dec 2026 10:36:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 818356B066B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:35:25 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E35A5A7E5D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:35:24 +0000 (UTC)
-X-FDA: 85499442168.04.6C92DCB
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EACB66B065B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:36:41 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8A9C316037E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:36:41 +0000 (UTC)
+X-FDA: 85499445402.30.DC6C4C8
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 1E9FD140006
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:35:22 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QzKnY/OL";
+	by imf14.hostedemail.com (Postfix) with ESMTP id A9B5E100010
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:36:39 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gnBPeeZ8;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796225723;
-	b=L8rrJ+sV011hq0vBBGIsNc8qZBD27mc4Ao5Vo6kaDhYcn6FutdS+rGn15Pe0N3bPncmYeE
-	Q+7BwIjCQxnoT4hXk+nh/rsgqJEIeYhQcMHkiLp/cR8uXzpGav/3Fc3IFUd8FKbidcIPCW
-	OKdtyLB50uORWcOjvPttpVRktb4C9H0=
+	t=1796225799;
+	b=WcbINaKlFi9VrS7kxyaxYNWyHzZ/Scj1p5DSg70IRgfLZHDKTha6Vf9nuvm/zYn3jO8x2L
+	KAXDD9vVFBxr86Q6oJrZz/9p7u0pyvJsiqAZE0kRRtISMrUcnj7/NC1wXHFxk4DwCRpEno
+	xAmqLIn9JCykicDmdyPVco8c5Ob5/LE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796225723;
+	s=arc-20220608; t=1796225799;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zQYqXbzfc165QZlWz2FUx1yGrlPvOMRKr+MnrQ1kbCU=;
-	b=wLBUSz1iKYc6bcEujX4Db06VKdhTIbpundFaw2h06h+VHFBjprMAlkZMHlPMwVqwbKpcbh
-	40ivxw8FLG14Wh38c4aaW0+DBxeZL8K86VpJxhY3Ml/52GHMVjKy+gvCWR6nn4J6+BIxzE
-	Er9vKAAZy5ttShS00De6o9BkdCO2p9o=
+	bh=B9ZMSEp+RdpFOJ+xmk6kvDW7/udj/u2uvs+NK3xjl3c=;
+	b=e33kbhj+zwqnfD+/WHH2/PQdESy4/66p77viXG5xDoAX2xrFJ/cpNyKQqkkSyQcG7Oq7Br
+	xxYg7WLuQhzDh0vqqHflWCIDYS7ZTD8N5BPMYzcXKGwJ1kiqzHNvo5vzxwmiGTXSoydvEm
+	OVshZkCHcSUn1QhhtaXvtBMavM+exfI=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="QzKnY/OL";
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gnBPeeZ8;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3CA6D43B25;
-	Wed,  2 Dec 2026 15:35:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2041F0089A;
-	Wed,  2 Dec 2026 15:34:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D7CAB444BD;
+	Wed,  2 Dec 2026 15:36:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E991F0089F;
+	Wed,  2 Dec 2026 15:36:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225721;
-	bh=zQYqXbzfc165QZlWz2FUx1yGrlPvOMRKr+MnrQ1kbCU=;
+	s=k20260515; t=1796225798;
+	bh=B9ZMSEp+RdpFOJ+xmk6kvDW7/udj/u2uvs+NK3xjl3c=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QzKnY/OLj0m3juzUERiNF5IMjocXiiOD0zV1fx8IzWcAbHdRrkQhbbCWWuYwnldot
-	 q4SKRVIO16KDeyHKxMmLVXLd6ddOkh1yYGIrYWefnf02G0RcsvHCIOvwcV09pu1AN5
-	 +0T7YbtYL7IdY9DTMX4EfS191ty8qH7yHxneKVgnlCGSKza8vFlap+Z7uUNiMTmncw
-	 /x26Dk1+f6UPGZZhxtMEBUQL+1Fm5sDyK0qtBKcRbWC/0LXYs5lWzEaQskBvFTiYTq
-	 PuwNHf5PJt7FCgg1SCoeDBq2HZeIPyIvt4aixLiRPbQYJLmHo56AUFUSJEJ3fOKTOi
-	 dSFG4WaXyjCVQ==
-Message-ID: <2a677bfa-6800-4c83-a5dc-bc791cdbb24a@kernel.org>
-Date: Wed, 2 Dec 2026 16:34:56 +0100
+	b=gnBPeeZ8kFyWlX8aOKCDatKcLNAdPQ3uByqQYmRrx21mTsqQS9wN7QMxny7/n03M5
+	 56L9poCfAfSX6TI3I1FaJcfVo7GfBjQo2SUftIksJldehn2Fab9YfbrRP3cAXhsw8n
+	 ijTw/xQFTVpEifFODT/3xzJe9bBnz17lWK5Sri0yEn7cMSuPqVe6iuR4l3kJr3j2ME
+	 Sddiw71so5x/1KIRMTVeCSl40kDosbhK5BAJuefIJjcYCiVygG1rLbsIo29p99ZL4g
+	 BOkkT2EV2UBseHS698tIlyK2z46DAvXrHNeW6tynSjRUPaflDIS9j/0G+j9XaKMm07
+	 JEnEpMWVFKmFg==
+Message-ID: <2cb17db2-b6c7-4b42-9083-a92761507e87@kernel.org>
+Date: Wed, 2 Dec 2026 16:36:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
- memory dirty
-To: Alistair Popple <apopple@nvidia.com>
+Subject: Re: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed nodes
+To: "Gregory Price (Meta)" <gourry@gourry.net>
 Cc: Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
@@ -94,9 +93,9 @@ Cc: Hugh Dickins <hughd@google.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
  <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
  Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
  Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
@@ -112,11 +111,11 @@ Cc: Hugh Dickins <hughd@google.com>,
  Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
+ stable@vger.kernel.org
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
- <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
+ <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
+ <179619090494.1767256.4287449844580326358.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -163,21 +162,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
+In-Reply-To: <179619090494.1767256.4287449844580326358.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: b9pbdgxn347pujf5exz6jjykt97dqb5m
-X-Rspamd-Queue-Id: 1E9FD140006
-X-Rspamd-Server: rspam02
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: bw7zs1hdpsefizqfxpqs4ypod7pnecn1
 X-Rspam-User:
-X-HE-Tag: 1796225722-262291
-X-HE-Meta: U2FsdGVkX1//JDesfpOdyAbyYOiWYac74PhEfM//8sidGZdcHVaf6KHFkjKaEdHsO5Yd2vBiVyt3pFACpPZpv7TDQ1XbiYbpo3zNNfpLugouzo6rTkteAPNNLRluwtK7A3a58wKNXL7jFViCt5YJ5nw7JuPnx6Oyexa9S7TDD2DMKPSGl1e+WKPySSVBBm4HTL0FrIeJRiuQsjziYbt0WlnoqhLySl5AyOthOOVJLUQDWgmXyRDkVWnRpF46XVIlwkxSVf1s76DRXeXwrxX3EI5W2TBGvt7zwBPOll3zY0mEgVOaEpOyF3jOmVJdtzsABkrtt61iqVCGDQrx7BfS4nHgOIHI9dtQOWy64gfjmeRO8AUCVRljBg/kQRKlEwHP8V5/jm0Uu4UeIVUUarvf4qPOaRcfWIOZWnbRO1zV3jIJ72nIBa4rkWvW4nif0zANimHOCPmtBdN8iCnDFlDsVrkRjx7VKvlcQh4dH6BbgNCaaFZI83LI91U+pN1WyiMT3fWOmvvJtiUUJ8c7TP1H28TyhG0l8DIpnL2ABvW8FRHMG4m+3672S3r6NQTAjNoI7p8/2hhUKvVtn2z0fqkTf1Nino8fLX1mL/OSOxGIUAWBCSMVXXNMhLt85Sm9xGt1CviJOYYTwBHlf9YHz4p7Ca5+XISkwxXYMMBEi9F+8QlF6dhDht5bhvJWoDOSBbroSAVKoUJi+8FmflMRN7qkcIEzwC0Zx3OgEna7qKTAgaLtmL9cKyBpV/Np4CVTxsbJoJikj8KiJEcli59CrBu/bgFrhBpB7pkQnsChz3Tyeg4hGoNuLJhbb/7MpM0oU76liwL9xfEzHdLd0NwoLKcjKoyConxIkX+KMswUzTOzN6KJvxZUWFIdoVpP/ICKW3GJo1R8+34OCDpGE/O0B18o8XPSAGEXG7TXGZdccZTcDEXCfa9b0I54BrexGPF3gdc7KrSQL/BzAXIHd823RFf
- FGRDjYEQ
- x0XcyHX0l/msrSeJIeGyq7dwNCfbsQMoDFm0Terqj/k0ZhqDKOj/bw2Yusb+VuQwYzZQx3Nn+XEh+wqrZnz/aiOZMeJNSkZbjj+Pd0lTqlJs1yGHVKam0VykBs2F9edZrmGv4g8l+GVPY3d9LfBFNCp8TaoTy1j6Iz0hYsq+TFk8VH/I8GZWftsEoSAAXOPwT/bCR2lafKVJQwxbZFSA/vjl3Mn/x5Gly7kgZeEhzVyUSb+NJTbzW2j+0Ibr1YxTOSV/HHoVwPGxhvhkRKSAKMi3IMH/oxxcNL07n9rBpi+QG+E0+HwQjFw2tuEfFliXd+YskmOexbt9jmePkH9ZupvR0Zoqs1C1Eed9u4GDk5xe2Ltq94CRYwmUDC3D4IlnTp+1mqjazEp/7+DxXFQ/0X5mrpq+c8EDte/tS6yuRU8JM2wD93FJ6zbwzHfrP4cXtdn4m9v8Xl12pWrMFuniyvSmzoXTeqmPSZTQSALLZTqyrqcDxlG8jwEIT6QRNcyhKWobOzPHF17rOLPvn+Z3PyFyGg8lsCEqVYOoyWiVORdzFTWTTBxfAUQh1p/qRvhdEndzriD42qMqN+W7mOnMnYJhDfC4gDkPnH88D70CnmamGjETOHPxVulIzZopc6rrO70TA
+X-Rspamd-Queue-Id: A9B5E100010
+X-Rspamd-Server: rspam12
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796225799-426762
+X-HE-Meta: U2FsdGVkX1/3Ul8V8NTbtuiABa/le/u4NKtuvprM+fOjb72q8/yy7Z73Hkrq4HbwU3ehwALXSl1W817jK5jNu0N/yov+zmGwAiGL1ofgOZujw6MTaDbExnabFYVv0LESGRELDEqrXGb+n3lvXGkPQj4IAyzccZ+jezghn7mbx4HarI6h6tUZUDBU95P+o3n/8iNAdTQdaljZu2cT3g08GNHtzh5ArDNSRY7TlnqdSIAe1SnTwp+TS9tPAvl+NA2Xl4odc3TaBwl2mVARMnA6YiD/615BPAfPwM3gTNiHRcZmdAiz5Kw0sx2ya/0S9u3MMnuzjbNchJSdFy2raCLmEHm01lhk6465/FmwnWoccKfkB+8AyRZ59I+/uY2n+hnAXLS3qp4P/CqF77Aw3vwyotU49povEc1uATkogDta/UcCJK5mnB630oRWf0XcwzA4OnlEa/ilFtOeyIz3zGK/MH657niknLXKMWcZUN95R933xLHmqewSecKb862ftg0EHh0OGNMLN2PWOFFWoqJ+Uyc5PpWlZPBDlipnMwZ0ZZJJisH1iVr7mI0HW5pXjMt1FcmfhVHSVtP1IB2qUoGXTTXjD/+fIUbhxnrz1vwlzR1AGKdiua+TBs8bwBCeVkj+d3tSaA6pass1q+4ezxfkPrQdZz1Rbw1h7kDEVsSOut3jGydGngL/SG1AELiR5dAsO0VkakLVqcw0F26ViIyg+wysjg+oAJBt90iMB/WIGKjxKVDugqMK0PeX0o2Joae6ZFgdx2ueAEGE61Qq/21Ba2VTSVRrWf1/7+dScHAHNfNPidliaGZwwA+iGOOMMEIT/jTMlz6ClysBhaB5ov13cLy8k50/PPlwc5oPKr/HwyJYYtnCAndzSXhUuPS98huFcNBs7vr0wLaSU91Kr+wExsam/eGJ2p81Q73PNyHIRFD57QT/vcecqCJBtfSnUQqQHqeExRMBQFFGj6dgFkG
+ R8rv6WC/
+ sZ1VpOfW+baoo6DgXFWb0PxMZ1el4ga5W4JJTB5ZoYmX050i2HDHIsXZyyIqcJZaKNIeXY2POPOyNqqFiooZTUnnq3pwE9xF4kdzMaZ69m80ks899C1J2gP9WF7/pmEWCdJMTuur/MDwv4FZxhq0Ta67WsTm4TWYA1Ms9xN4Dat7gQPaNLAxYzX6l7qbufzPtkZ6qAXvj6TD1tJCU78EJ0kJWf4ISPptjJZgzdOMgpv3fmS1I+D5HeKJJXf6gxcKmpdcqxgBzye2xfKRtI6z5oXxkR78+7T2Xf5ISLBGOUNh6Yq1taHiS8/fCFpO66gwhLw7q+zrfApO/2rqMPA6Kk3DXQ3/i8c5OXVkiinzKTrsDY+NfWDUX7EGzfdYsVBaqTvaIofGVxgDHCIesqNHoY70UhsQoDcGShCmGis2GuO4MoyZI5PKsT0SpgzlqMVUW6Jq3zyFkecJV+LQby2RDT0Dn5ADrVTmpD4V8VI5sIL7lKFPHLmt4Yb7prorkZApUVsEskBZpbRJy5z4p9Tur9TRNUjNBk/fwsIouJRk1j1v6ZQ0Wwcy/Qp+gEuQOyMWklhpVgVghWu3SPirz7YVHHHSMILX+Ed+aIblEOP1ExDp6YSc0N0AR4A8T0XDya7kXyRcnwJ0JYJ1kLsDEOr761YTjMbYOHh60cV7wX+cJREKLxYKMcITvASTnxw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -186,37 +185,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 05:15, Alistair Popple wrote:
-> On 2026-11-29 at 21:06 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
->> Device-private page table entries are weird: they are non-present page
->> table entries, and the device can write to the memory without the CPU
->> noticing or the CPU page tables reflecting it.
-> 
-> However the device itself could know.
-
-Right.
-
-> 
->> So there is no dirty bit on the PTE we could sync to the folio. And
->> usually, nobody cares about the dirty bit for these folios, as these
->> folios are not on the LRU. Device-coherent memory has the same problem:
->> it is mapped through present PTEs, but the device writes through its own
->> page tables and does not set the PTE dirty bit.
+On 12/2/26 06:55, Gregory Price (Meta) wrote:
+> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+>> From: Chris Mason <mason@kernel.org>
 >>
->> There is one problem, though: when we migrate such a clean folio back
->> to system RAM, the new folio will be clean, and will be mapped through
->> clean PTEs.
+>> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
+>> by zero when racing with memory offlining. I managed to reproduce this
+>> in a small VM with excessive set_mempolicy() calls while offlining
+>> memory:
+>>
+>>   Oops: divide error: 0000 [#1] SMP
+>>   RIP: 0010:bitmap_fold+0x43/0x60
+>>   Call Trace:
+>>    ? mpol_relative_nodemask+0x26/0x40
+>>    ? mpol_set_nodemask+0x43/0x90
+>>    ? do_set_mempolicy+0x5e/0xe0
+>>    ? __x64_sys_set_mempolicy+0x6c/0x80
+>>
+>> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
+>> mpol_relative_nodemask() folds the user's nodemask modulo the weight of
+>> the result.
+>>
+>> If memory offlining just cleared the task's only allowed node in N_MEMORY,
+>> but cpuset did not update mems_allowed yet, the intersection is empty and
+>> nodes_fold() divides by zero.
+>>
+>> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
+>> well.
+>>
+>> Let's fix it by failing with -EINVAL early if there is no allowed node
+>> with memory, just like ->create() would later fail for an empty nodemask.
+>>
+>> The same division by zero was originally reported by syzkaller for
+>> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
+>> identified this path in mpol_set_nodemask() [3], but only the rebind
+>> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
+>> to effective_mems, not mems_allowed").
+>>
+>> This has low urgency, as it is extremely unlikely to hit in practice.
+>>
+>> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
+>> Cc: stable@vger.kernel.org
+>> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
+>> Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
+>> Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
+>> Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
+>> Signed-off-by: Chris Mason <mason@kernel.org>
+>> [ david: update description and comment; add reproduction details ]
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> Unless the driver marks it dirty before finalizing migration. So this could
-> be part of the driver contract - it has to copy a dirty flag into the folio if
-> the page might be dirty. Of course no driver I looked at actually does that, so
-> until such a driver comes along I think this fix is fine.
+> fwiw also reproduced finally
+> 
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> 
+> while looking at the test, I wondered whether we could fix alot of these
+> issues by figuring out how do all this work *BEFORE* dropping the node
+> bit (N_MEMORY) and having people check something like node_has_memory()
+> instead - but this seems like it'd be a pretty big lift.
 
-Yeah. But the question is also what it buys us. ZONE_DEVICE doesn't really need
-the dirty flag. It's only relevant once we move back to anon memory ... so any
-such change would need a proper motivation in why we should care.
+Agreed.
 
-Thanks a lot for the review!
+> 
+> I've been learning that node_state[] walks race bigly with hotplug in
+> non-obvious ways, and I don't like it.
+
+Hot(un)plug races with many things in unfortunate ways ... :(
+
+But at least it's not as nasty as memory-failure (ducks and runs away).
 
 -- 
 Cheers,
