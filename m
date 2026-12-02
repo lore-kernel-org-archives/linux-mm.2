@@ -1,113 +1,187 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0D3A606A320
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56067606A680
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=w3yo99ei
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a2CEm0kr
 Received: by kanga.kvack.org (Postfix)
-	id 5B31D6B05D1; Tue,  1 Dec 2026 19:28:16 -0500 (EST)
+	id 770FC6B05D8; Tue,  1 Dec 2026 19:35:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 569366B05D2; Tue,  1 Dec 2026 19:28:16 -0500 (EST)
+	id 7489D6B05EA; Tue,  1 Dec 2026 19:35:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 42C536B0602; Tue,  1 Dec 2026 19:28:16 -0500 (EST)
+	id 636E76B0622; Tue,  1 Dec 2026 19:35:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B00716B05D1
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:28:15 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3092F12015A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:10 +0000 (UTC)
-X-FDA: 85497155940.27.0B4D982
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 8BBB5C0014
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:28:08 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3F8D96B05D8
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:35:31 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id CD70A1A0151
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:35:30 +0000 (UTC)
+X-FDA: 85497174420.08.5DC0669
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012043.outbound.protection.outlook.com [40.107.200.43])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 032C0C0010
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:35:27 +0000 (UTC)
 Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=w3yo99ei;
-	spf=pass (imf10.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com;
-	dmarc=pass (policy=none) header.from=efficios.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796171288;
-	b=ahMlkcLlUk4Al4Wm1674pQ1QtaWvl1/CzI9pvtfHF9DSu7K3vFavx428OBO7phUcSPN5Xu
-	Ztu7PWf6fOocYMKYn66MM/zfGhh/KVjz2UEOOBznf9W4EX8r5ADAjK9VfpCizCAy75Ew/c
-	szWflAZBgEsjUaQiimA/23zipP/iuNY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796171288;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=a2CEm0kr;
+	spf=pass (imf10.hostedemail.com: domain of ynorov@nvidia.com designates 40.107.200.43 as permitted sender) smtp.mailfrom=ynorov@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796171728;
+	b=tUF5Xcv3WN+5VgRVaro3DghDFLzAKKuAdKCZOQVIjcIeONCNIUQLnGKMX/GgclL52msUP6
+	zlb01OVaJAbhK+UmtMyM1XSrQnMb8Wp8TLOmkT5tpIruV/DYu8U9bj6vvJx5/M8Pe7r08Y
+	vpTFni9fF57U1zKgGFta3g2ykvoaQoI=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796171728;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Yjt1QX8v4ZuNml06lzrC30kCOCINW4cBmpAWM7iN3jQ=;
-	b=SG2c4RhrxsrmbNgvYjDh8ltmg5R46qFdTZt+3VnaHEmQv58W0Gookc2OVuCIcxPbBxvKu6
-	j43wOI//ylUd+fsae9cMenINASzzYhmkeexaOflr3RHGWr60DyC3d+bQo0Qq3KxYDIOhyY
-	ZIjJoMHeJRwcrJN3nyJw/FAtYbO7HFY=
-ARC-Authentication-Results: i=1;
+	bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+	b=MY5S1EFSCAesQxxQAobCqWpEWW4ACQ8IpJoirxczzddRTa2aoTqWd4YcYdDHTLho7ZyEbe
+	hjQRBJEpif7vF+MEPRtSa0K/wvHZP48zk/msR4F6bSwsg3DSI+ejpyspv9VlJXs1SwkmFV
+	OR7rdY/CsetnyGc4dGbLDW6ErcroQt0=
+ARC-Authentication-Results: i=2;
 	imf10.hostedemail.com;
-	dkim=pass header.d=efficios.com header.s=smtpout1 header.b=w3yo99ei;
-	spf=pass (imf10.hostedemail.com: domain of mathieu.desnoyers@efficios.com designates 158.69.130.18 as permitted sender) smtp.mailfrom=mathieu.desnoyers@efficios.com;
-	dmarc=pass (policy=none) header.from=efficios.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796171288;
-	bh=Yjt1QX8v4ZuNml06lzrC30kCOCINW4cBmpAWM7iN3jQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=w3yo99eivHAVRg1KYXjwM+kq4xBua2GpWXnqTbV+hUnOs8rl9CQwHPT+y9Uje0+ZK
-	 9icPLKUVhFTMqqkKCRxGYfXaGo1CLjnLKCbQd4QOW+4U9Tf6oN7nIcfDgmgXGYjVr1
-	 4M9KjrCZU61qF5xmg6llcxn4QazGXTytEckKBOrGr1TF0I/XX6IQAUyHOqf0iPWafz
-	 6EpW+wsV4k7E352AlkWpoYSlxjxKyqCtY+Q2cFhAnYMmI58N8vqE9Kx2idfetV07i3
-	 HBdf+2aYpMz6DVRmtfxfuuXp/TsnpPtvKt0OZLfwv0+0LOKB6Uih6k0Bq5zgvk1sya
-	 mfkxc+RpUgp8Q==
-Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWW6M8DzYyp;
-	Tue, 01 Dec 2026 19:28:07 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: tglx@kernel.org,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	paulmck@kernel.org,
-	boqun@kernel.org,
-	shuah@kernel.org,
-	kees@kernel.org,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	oleg@redhat.com,
-	bestswngs@gmail.com,
-	xmei5@asu.edu,
-	xujiakai24@mails.ucas.ac.cn,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kmehltretter@gmail.com
-Subject: [PATCH v2 07/13] selftests/rseq: Test the upper bound of the concurrency IDs
-Date: Tue,  1 Dec 2026 19:27:55 -0500
-Message-ID: <2af58501b3ea3eae3dc82162d9ecba60debd1984.1796169827.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=a2CEm0kr;
+	spf=pass (imf10.hostedemail.com: domain of ynorov@nvidia.com designates 40.107.200.43 as permitted sender) smtp.mailfrom=ynorov@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=L1YXpA5XJSuiGdHaRiRlhlLGUXOCxA9LRo4XiijEwZ1aFEfeO0FphgnplBjA6UXCDtHmujOSCmCrBkf5vWN1jGkXakfnXEnFVfv1S2oAmZxvGaQvC6hEPTKI6JsoupJLOSjEyXh/1D4vXIci9gxTGBZlmdPQop00wL+0hOrHIdgGpCeFGNd+uU2huPA6LtEo+2jHajM+XDLNRNM4R1vyMvWDFfY5iVr60lzxHJCasJJDwnxGY59xXNhQruj71Gnt2msaULkGocjW+aNGRsI2rzbz39bLNRdkBOewfSlUWvL8nqcVMCH7yKtC/utRx6Q8DHBNknNK/b0OTmfOUfXp5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+ b=rARbyIukiif/kEduMpX5eTnyYgASdX8YHYcJGGQF4seex3KEKtmx0eUpcZhCE8iWKC9cZfah3N4xl3wQAC6GpMHcKMZlmqhQxrM31FYtct8N02KbIx3ZZGVIX+lBfyx4qNTZLxJMw/DBDGU0/PHiI1Arn+VjJeNxTwPtXyVcdprgWC510p4wzWdrAoacNpm0jEM+z4ApZsbNtyj7KhEuj4oA0AaYtAG3/DFTuJrS01fA+YvNsqUWGjR7dw2bqUPHiFqAH+kdmMNauEaavz+Y5RO420tzjnSDkJNiEPrDR8MOZR/OTGwlLTDndBsgS7+5cCfUbkJ7u05fnPxzygBC/g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+ b=a2CEm0krGp2XmYPf9iHRKAN7Y3Jjxg4q4P/xybKq0JJ369+qFODVq6x2sXs0uJxqV5lB1AeOIv69q3B6rIewDAJQ5Z9tKJ9Sys+a0CwwK69mSHt1v4rL8hMAqXVouG89l2FozJO4RGwBYjl3EnrR2yDADDfq/Yys+4rwqvhKeViPPJfO6PHUkv3STC/D05tztQEBbb1NlzbzZ4M6ibfivuMqEhpZ8AqN2qud0vZR0KwwmkXDTJTDmKCmdZ9lke29gwhbj1PYNQGxiAQdtIEwT3h9h5YpR63d+SqXhXO6Bi2Gc3S5WwCfcHxWaovsAgGduCoI92963QQWNW35Lovyjw==
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by SJ2PR12MB8718.namprd12.prod.outlook.com (2603:10b6:a03:540::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 00:35:13 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 00:35:13 +0000
+Date: Tue, 1 Dec 2026 19:35:10 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	David Hildenbrand <david@kernel.org>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Kairui Song <kasong@tencent.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw9nvmVZ1ZDTc-lF@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
+ <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
+X-ClientProxiedBy: SJ0PR05CA0129.namprd05.prod.outlook.com
+ (2603:10b6:a03:33d::14) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 8BBB5C0014
-X-Stat-Signature: rzo6tptphaqbburopau6uwmmsezp5kcw
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ2PR12MB8718:EE_
+X-MS-Office365-Filtering-Correlation-Id: ebfda386-059c-43b5-0376-08df500c20b4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|10070799003|1800799024|23010399003|366016|11063799006|4143699003|261009223027099003|6133799003|22082099003|18002099003|921020|56012099006|10067099003|261022075727099003|261102123227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	GOrJ5rbM6Dy32s0Iri4kKWVx4ORVhsMxyaVxP6rXHbKveAUfkaGXQXSxGw5CzAPE0CwWFJSqCy0F3Ed/C1ZxcbCmueXqT72BorHVweNuLOIJalLGJnTo3oZ7aYdo4UiGnYPLUhkzf0Q9h1I1HI2gVHMr014Iau7ZW2pBzWRmxUvUZPaqtOW95j4QbSHCHS7orI8zH2BLCLshX7q1xsU9rl+i+Iz9mVRp1KPt4tF4LfcZSzaNLgyJRdMrr788J/MRC1HwAorlK2mAF0Z12XXHF2LRsrOw5tie0mF86u3JFaeBh7bpJTW4IGVSXSFGEblYGp6xPDET8naL00FeQ3N0ZaAH2Gib5O0f+Zgjnu6SYC9NVxRT/0kf40EF4LHe9OHUyLbcBGIUl25knjJWhkmgSMw72ubYWJUIJB5GTEomK0IpK09AgT3Gv5V4VsrDFwpgjKJHILNiAi9RgA+z2S7zlXnGHIlWqEK557TjV06C3AOsDtAHz0S2UKo3RmzLVLjzQrlXAVfp90VMR+Bc0p08k6jAPyPGZaxduLUBQ6l3RZ1SVUzmlbUmT8MndzC/9mEbFi1BafuiOfPVpsljmlrj7l8Ngv8AyNi58qyx638+p4qQ9RTFQHBYjO2j7cHQoYbQOMB7cMd2Lf9G27sib0T8yeHbuNCIvOFsWxURf8EHmEwA0ETZVTJcMFQ2k3qiSAZc33j4ROKkNoG9a/zxfpneDQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(261009223027099003)(6133799003)(22082099003)(18002099003)(921020)(56012099006)(10067099003)(261022075727099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?9xVZ7iTvBCWiiHnZYizNY0+YBH89AwTshF+ETusBlGJDUCiWpHD1dvSOQ540?=
+ =?us-ascii?Q?163cbEq3Sso0Gcwan25LPSBgw3fMxCw8wwMvXSqtWxL6P3iG/nJzDUbjqCtr?=
+ =?us-ascii?Q?JzTw2dE5DitGoC6CBirTHz5OKTxog0Nr6EExW72zICRJhIyUvHgj9TcNILFn?=
+ =?us-ascii?Q?tX5DX7hVPsvBaGItzesh/9nzc1qWxIX/s12rIEed/IhClNLLzIlqHCry0zcf?=
+ =?us-ascii?Q?MENUamZRDa72mjVsEt++SMxKjafovQqk2Y5DKnR6wl+JcvVXyCSIqyUWC+wd?=
+ =?us-ascii?Q?CVGy0XuQXP5tPglLI6j21qVZBKjU8bFFToTh6oro8LBYdvvjEwMvScXJEics?=
+ =?us-ascii?Q?9pMd4DLj4Kdc5O9CZWLwR6tfehY779iUGEhu/mqs6rP+zms81CCbSHfuPB/s?=
+ =?us-ascii?Q?wLSsECV50p//EOXkfrmc1QOT+p42MZoqkZTQCezEyqO8kVHrzX4P7DlvAQ88?=
+ =?us-ascii?Q?oVb3Wzqw3KvxMYLULxBsNxDEEEujsfGFAPIKI3upDkYA1WaVkrcE1GK8UZRx?=
+ =?us-ascii?Q?aK6yxH5ngGgCMhYQSfdtHdg5PEcpxjtFJoDbli2Zx/TJuyXvAWcAI/NpUY3O?=
+ =?us-ascii?Q?Nm1vzmVr0RKZL+/zt6JKeFL7q3lOpyon0831mjD5JkkJF4EMqLi7kupIUyjQ?=
+ =?us-ascii?Q?2ulzOB3jLg3kG8CY0C6889hKIpj8rl/5l426+oABngxbdcRpyVsuSrNkZp5O?=
+ =?us-ascii?Q?ll/DLiUv74m1aThgE4DjlOvdHwga2kpVpdtaKqs359IdQv2dqk/cQG2fRddG?=
+ =?us-ascii?Q?CxKwQdKy7mhw8kOvTZlMRnTA6kM1zKrag/Q679TicrpaxOPYPSZLTpY5UkUf?=
+ =?us-ascii?Q?1Tq95BwHQgaRWQMMTUTLALfSYPVkbD1lmnDXkP48U5Zhm7B3epTEXC47Kc3f?=
+ =?us-ascii?Q?fn0k0E9lKOfGPER73w3ybmyjSeloKxI8lwVnF2WG9DNfWilQVmocXlBpetlt?=
+ =?us-ascii?Q?UWT3jEyNIO5u5TTabis9L1tL6ATOctKRklXtN0FlLi+yiIc7GV9catp/xG2Y?=
+ =?us-ascii?Q?Cm06NBibX63GKzDwGPVwH2NSCv9nSqHCsEJ9ZAdQEHqc29F3TDiW8Ko/mNDH?=
+ =?us-ascii?Q?OwXv22HDurJHVSMXlWfPHaCSKaTzOXgLFmQf6AKLMnaz1Qsa1yvngfFUwPUb?=
+ =?us-ascii?Q?qwJJ2wUawI0Nl2tK9n9s8EqBIWhekaCPGNWq+e5oNfeDfpVTU2G0fzP6MUox?=
+ =?us-ascii?Q?uOCxc7/XqrCYRRRxu6yeY1EU4ojqRPN5VZVRoJkp2SauVo7vwfuM8mBAIRm4?=
+ =?us-ascii?Q?3F6O9kUlEaR51E8bOoEAJLB9aUivrsZ1Ry5uVdSaZ+LKBttud1/YDc1Oj3q0?=
+ =?us-ascii?Q?EZhCkJU8arwT0eQjy7zaQF0adMIPauKOHRF/FlydPS5jUcGRbZM17FxDzxBR?=
+ =?us-ascii?Q?xYkMscqK5VvClUVKk4yrNvPE15Ovx/mKozrcB5OBMIcdhdRvPKYVxdQUpmqF?=
+ =?us-ascii?Q?h8IqDVhZqQJepWwLebp1MuVgwvj+ZBy+fkPHdD9n1xuyC8lRRyX+vJSdyCtC?=
+ =?us-ascii?Q?w2x7XYfSYjbG8BCWHwaiiJRjjj07gNDQ6ThIIIjTDaqsvzAKVgo9fzyUoTxk?=
+ =?us-ascii?Q?HJiosjDQwvFphxUSGbOBKtE2yRVS0bRYs5JxSg7ar9kw6AYcG1s1NySgLoFM?=
+ =?us-ascii?Q?ZOcayQZPyBiZniIQPCgwHQb53+9MztUgF4Wzp8jThTDqZtwijI1iW0AW0/Xy?=
+ =?us-ascii?Q?cU0n6VPvDmeh8GJxmy0qD2rEPG4RQoII7kpe3gpiL1UDicv9W4Sl8aQlrVe0?=
+ =?us-ascii?Q?RQbqngv67mUozb7sGjIvEZChV/Sx+dW3o+hcuxEBvs1bq5Uc+ns/?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ebfda386-059c-43b5-0376-08df500c20b4
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 00:35:13.3008
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hhY8gHp5Z//r32PXL+/RKDAeolL5mRRfMyJpYbTnAaA7v7XZqgiB3o3hTA1DJ42cVljRFA4HTiJL4hvkuEjlsg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8718
 X-Rspam-User:
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796171288-870894
-X-HE-Meta: U2FsdGVkX1+/6Ffxyf3n74OBMoONHY6Ft+Z7nHPmiUUyx5n435WQUUhgIrWP3/Cci7t8/pkVdyNcm2NxaaL2PmLJFX25GjQvAjF5d91awinb2/1YK1XOHmNYGk9RYmE3cA9z7mnMEAF20G9+kPE+BHYxoH7EICLKktrvgZSGNIMFzMjEvI8GWcuAxmEMw8rihdzoU7dDz5sj6h8qJ6dBi9MQlznPTdT2jtzImKfghkBfWrOYHII6lVQe9Zj21FjmdFq1L2nGSzjW5xvH1ZCdWs1bvYWLFBpDauOQz0daKPKV+8Z9Zvx9NgGdTLflI135mpJxexSDjS23hM4GbxqZ03qFEJAVij0QPGDONU7mpKTky3x28MiYx+e1zUkPNhcnHvpGTu7ejV0oz21ymlKQgXjNoU3yJw4uQc0wF/mGge3uaMIAqnZR21Y1iZFGRvTQ422p3NJpWHjGFcf4NffImSMeVc7UaCeA6FQC0SLmPxMxRIGyUykZgOi3rcFk3YujV/SImHEOAH1YD8OOoJ31ufE/YN4M82ZuQJ9rIR3jgpoGyrCJB7o6BlrBIbVeYpL2zUjyZymm2rM0bJz4mEn5GnYy6evpg3oqhvv+qnwQX/9DvyMIiBU3UwCwctpglR4kzYhZeHUk260yd8VABzd4aLCs0hAPjZyeQbGDLfwGGNuPJx3lQxGhTC/tYwX5bjuleHZy2zb9Vv3H4OpPTP8Hse1L8p2R8sXl6v5Ef0sgJWvt1GKiEe20eg54IFXI9fvi0eGh712FjhP2k9aIL02RlJ7bMH1OHuZtz7CwAmYE/wYrb3H8nz/sV6HFt+Bk2JsvKZ0gdYSgFCyZgkd1NJrs7BVpNjhyvuZj7FhInYRJl5+hIUb1MfMIyK0+tF81aH0dpM9Atpq4CRHLbsRBBmcIMV1bJyfe+icphhln2NlCbMAR/FZj8mcESI5wA7kHXNDadb2kRW4LiTtUKBItosE
- DA2gSqW5
- +Ec3bSq0muxW4WNMHoLniOjBNHRmhy2GZLVib84nfSbrCx8qY9g9Sqy3zPQ9ag8BAqDSrZcGdcigkwbnwAsJDpDNU0SNE/+f92l5DPZw+BWmnRc6fyPaESX3VUlddwLZYZQMSTUV+znljR29slAPgH06DLABGnwlsQ1UANXF3k5IywMPd0rLW7dKU+M/cjlcqOkDotfS8jAm/Sr6xY1Vvr8rgMPKMq88+/1h/CqcC+42T/HK5rvE0aM0oKgYwGOwU02U0BxsxMcH10JcSupOtipp2QE0lUKjaoiK5Q6GoHPXCyk/+Irj4AkYFwtzftBmPtQp0En0AAyh5FlzEM1NMFcMU9J5s6OI6Ei/Rlp81xirmSxKayhgLwxQ2TDLPZTSfqvuvqpU8T10AcyM4ZZdzTPcOZom5t5BSHQdfkFyCUCGSI/iHz2yUftx//m8cM/n7X7n5fwsGWf++af0/f4jc8QEqjxjyf5UwSbfTzw9jlJnt1L8=
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 032C0C0010
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: ye777ug9qjomz1reieoabkwpxx69yj68
+X-HE-Tag: 1796171727-824861
+X-HE-Meta: U2FsdGVkX1/EnbAdw2jR6FeIFiZk7G0RoVSbKycGLYZNaUDAmyXOpciws+t1wMN42z5W2pT6FNcqC64eL1GrnvGaXVKj2Ju8ZW8xVmZO37lkq4pxR4sEbYj7FFxV4EZAnf3s8y0jOLGMY+RnzmBD3GuBbZsYE4R4D31SuuPoy0KNx53P59YmSECQ9II5DVFTU8+12mjwbECVrnpGUIuVJ1dIV1cm0rjg/sYehH/Jnk0D0QxRms/jhueAFNQhxlN42YgE/NUVZ6kviDAgC0OphFgP8b+ufPH27f6JWiV8nYyUL1gyelOo+qiub4CWpARraWAet1t2/uEvB+7j3ktYkhwvtUHxpSbYcCSi5UTwaoUiXz4DZKgATWY580fne151+VZLEikP7Pw6LEWr375RDQLa/LOXCJ0N7p5hQobGxGlhsFeJHu6glUIVJxu1lImYB9Z/nXFCNXNhH1ML/Qw+62CRBxMm7JdYy9kBIwhVLz9WYUFTlHMc117YgVxVKbFZFBzaBedAthqdRSKmkddWTGPJAISli16p6OdFd3/UmnHcb3U2NlmXIpKC4XSXjlf3HlRxI07Y7tOqpocq7hvsiTsKJOYblV/E8o3KENQxTtlEedzPZl2gRjZu9FkUicpUhDUNt9F2DCUwLwtfLpEgqojUBxCg7KZbu/48lrez5a+2nHgTjD4NagJexpcRtR3f1ed688KQ9mYHJ9aDVdLp9F5KNvj3QxXqWaAWQdkcjpna3JdTiHr4qK8mtrEgJ4WcswW4oVO3rROUxGtAsFkNvNKEJ2wtzuDBoUdnImrc4uYCOtf82pnmbH3xIDIy2Ejui72V9pCNb60D8VjMaErqSK6d06c4vgCVUc/U4+xsQhYy2IeCu96z67aOzCmVnSN/VPiVB9xiGUWEZ4HqnnJKiwD636jHa/SpY3NBOMFo2Dip7XFz8as+PehFLttKVWE5MvBD87iQlbKlckTM1Ms
+ R0QPzf+h
+ GLkmLaAn79VjFQcDII107n8xNaGPB5P+oNMVOYybnrXRwNqDnlWJx20n6KokVyy+4GpAY5QZ5VFRD7+yZu0gBQcOVcXB1z+EkkkZ4l+PLmubMo44KbsQM/QraYnQrNEyJSHQseqBhB34VLGS652pLb56tvzeXsoGLp1C2u00NUfNQzi4cC315LWhCGjGqoMYmoX756gxeOO5fWtFqEPL5Z70YdsycLRazZXUr7T3Tuumhcwh9gqlJ2EQ3WdXT/YIDdv9n5TN7zGV51k+PGXNqE1X8AvwwHW9Ue18haO9NnralFg1Q3zBZiMWMHglpzhRG/JwpKqItnCSyaNa9J5WLUK4bcdefqFz/1saLbjeuHhY6jpEIuKxQW+/cl8H85chT2FLyliH1L7ogWMI8ienEP9XSiccQ2W8gEjWoj8wBgIVY4J5qpwjmriJlMpCc9/q6Nd6Pmcuw0JToE/6FBzbyqsFf9MyfYPPWNTFB3J3oLbR4PVpQCW6XxTRYR53kRuuHxCBelIHMW9mqaYT6u9EnTukuZ0A70Yaoo3rng5TU8yZjP0lMADusfmA3C1UGEy9OJZd42rIIIByvU9FDsJuoj441emTBRD3QUQv/iDQIdrjBn8UnggSNisPKkF/uBmVdZvd0jWOB4uXsjHD1SWWLvEhQY4x9lO/kZygN0rSqf23EVgwe2j8kUp6k+hERjoSU3izEfLmdUyvkT/wmTTQjxqZ/z6ZpDvYdu0Pi8woY7gYSlD46z16ppt/8pyMIZ45C/1F8OzC+LkIdNVrB/sNecU95x+MnZikqyGdataUqziIJ4Fo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,440 +190,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-User space sizes its per-CID data by the number of possible CPUs. The
-kernel keeps each mm_cid below that number. mm_cid_transition_test
-checks this bound with rounds of 1 to 16 threads. On all the CPUs of
-a large machine, they never outnumber the CPUs.
+On Mon, Nov 30, 2026 at 11:18:11AM -0800, Joshua Hahn wrote:
+> On Mon, Nov 30, 2026 at 08:48:24AM -0800, Joshua Hahn wrote:
+> > On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> > > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> > > nr_node_ids describes the runtime node ID usage.
+> > > 
+> > > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> > > actual number of nodes is typically smaller. All nodemask functions
+> > > currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> > > on every traversing operation.
+> > > 
+> > > This series switches the kernel to runtime length of nodemasks, which
+> > > also saves up to 8K of .text for minimal config, and accelerates basic
+> > > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+> > 
+> > Hi Yury,
+> > 
+> > Thanks for the series. I think it looks good and a 4x speedup on the
+> > nodemask operations is pretty awesome. I had a question that was a bit
+> > orthogonal to this series, I wanted your opinion on right-sizing
+> > MAX_NUMNODES.
+> > 
+> > Something that's been bugging me is how much memory is wasted by
+> > statically allocating MAX_NUMNODES sized arrays, e.g:
+> > 
+> > - mm/page_alloc.c: node_load[MAX_NUMNODES]
+> > - mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
+> > - mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
+> >                     hugetlb_cma_size_in_node[MAX_NUMNODES]
+> > 		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
+> > ... etc ...
+> > 
+> > In addition to the script to build the configs to match the local
+> > configs... I was wondering if you've thought about this side of the
+> > problem too. To be honest I'm not sure if there is much we can do, but
+> > I thought I would just bring it up : -)
+> 
+> On reflecting on this over lunch...
+> 
+> I did a quick check and it turns out that the static overhead associated
+> with wastage coming from MAX_NUMNODES >> nr_node_ids isn't really that
+> big. I do believe the real cost comes in the nodemask iterations, which
+> you handle here.
 
-The kernel also aims at compact IDs. It tries to keep the IDs below
-max_cids:
+That's ~8K of compile time and 4M of runtime overhead for me. Compare
+it to your L1/2 i- and d-cache sizes to estimate if it's big enough for
+you.
 
-  opt_cids = min(threads, allowed CPUs)
-  max_cids = min(opt_cids + opt_cids / 4, possible CPUs)
+Check my reply to Andrew for more numbers:
 
-Add mm_cid_bound_test. It runs a process on 2 CPUs, on 4 CPUs and on
-all allowed CPUs. The process grows from one thread to twice its
-CPUs plus two, then shrinks back to one. After each step, every thread
-visits every CPU of the process and reads its mm_cid there. The
-largest value must stay below the number of possible CPUs.
-
-The test prints the largest value of each step. It notes the steps
-where this value reaches max_cids or min(threads, allowed CPUs). These
-notes do not make it fail.
-
-The test passes on guests with 2 to 64 CPUs, on tip sched/urgent and
-after each kernel patch of this series. The 4-CPU case is skipped on
-smaller guests.
-
-With 64 possible CPUs, some steps get a note while the process
-shrinks. Two of them, from a run with the four kernel patches:
-
-  #   35 threads on 64 CPUs: largest mm_cid 63 on CPU 62, max_cids 43, min(threads, CPUs) 35, reaches min(threads, CPUs), reaches max_cids
-  #   20 threads on 64 CPUs: largest mm_cid 24 on CPU 63, max_cids 25, min(threads, CPUs) 20, reaches min(threads, CPUs)
-
-Their causes differ:
-- At 35 threads, the mm is in per CPU mode. Every CPU ran a thread,
-  so every CPU owns an ID. The mm leaves that mode below pcpu_thrs:
-  32 threads here.
-- At 20 threads, the mm is in per task mode. A thread keeps its ID
-  while the ID is below max_cids.
-
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- tools/testing/selftests/rseq/.gitignore       |   1 +
- tools/testing/selftests/rseq/Makefile         |   3 +-
- .../selftests/rseq/mm_cid_bound_test.c        | 355 ++++++++++++++++++
- 3 files changed, 358 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/rseq/mm_cid_bound_test.c
-
-diff --git a/tools/testing/selftests/rseq/.gitignore b/tools/testing/selftests/rseq/.gitignore
-index e8afb37121d7..ff63ada38d5f 100644
---- a/tools/testing/selftests/rseq/.gitignore
-+++ b/tools/testing/selftests/rseq/.gitignore
-@@ -9,6 +9,7 @@ param_test_compare_twice
- param_test_mm_cid
- param_test_mm_cid_benchmark
- param_test_mm_cid_compare_twice
-+mm_cid_bound_test
- mm_cid_execve_test
- mm_cid_transition_test
- syscall_errors_test
-diff --git a/tools/testing/selftests/rseq/Makefile b/tools/testing/selftests/rseq/Makefile
-index ac32d6af3b99..b643ce9cb585 100644
---- a/tools/testing/selftests/rseq/Makefile
-+++ b/tools/testing/selftests/rseq/Makefile
-@@ -20,7 +20,8 @@ OVERRIDE_TARGETS = 1
- 
- TEST_GEN_PROGS = basic_test basic_percpu_ops_test basic_percpu_ops_mm_cid_test \
- 		 param_test_benchmark param_test_mm_cid_benchmark \
--		 mm_cid_execve_test mm_cid_transition_test
-+		 mm_cid_execve_test mm_cid_transition_test \
-+		 mm_cid_bound_test
- 
- TEST_GEN_PROGS_EXTENDED = librseq.so \
- 	param_test \
-diff --git a/tools/testing/selftests/rseq/mm_cid_bound_test.c b/tools/testing/selftests/rseq/mm_cid_bound_test.c
-new file mode 100644
-index 000000000000..4cb011b490f8
---- /dev/null
-+++ b/tools/testing/selftests/rseq/mm_cid_bound_test.c
-@@ -0,0 +1,355 @@
-+// SPDX-License-Identifier: LGPL-2.1
-+/*
-+ * The upper bound of the concurrency IDs while the thread count changes.
-+ *
-+ * A process grows to more threads than it has CPUs, then shrinks back to
-+ * one thread. After each step every thread visits every allowed CPU and
-+ * reads its mm_cid there. The largest value must stay below the number of
-+ * possible CPUs. That is the upper bound of an mm_cid, and it sizes the
-+ * per-CID data of user space.
-+ *
-+ * The kernel also aims at compact IDs. Its target is max_cids:
-+ *
-+ *     opt_cids = min(threads, allowed CPUs)
-+ *     max_cids = min(opt_cids + opt_cids / 4, possible CPUs)
-+ *
-+ * The slack above opt_cids gives the switch between the two ownership
-+ * modes some hysteresis. Threads that come and go near the limit then do
-+ * not cause a costly mode switch each time.
-+ *
-+ * The test prints the steps where the largest mm_cid reaches max_cids,
-+ * or reaches min(threads, allowed CPUs). These notes do not make it fail.
-+ *
-+ * The steps cross both ownership modes of the kernel. The tasks own the
-+ * IDs at first. The CPUs own them once there are more threads than
-+ * max_cids. The tasks own them again once the thread count drops below a
-+ * threshold.
-+ *
-+ * The number of IDs follows the union of the allowed CPUs of the threads,
-+ * which only grows. The affinity is therefore narrowed before the fork(2)
-+ * that creates the process under test.
-+ */
-+
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <pthread.h>
-+#include <sched.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "rseq.h"
-+#include "kselftest.h"
-+
-+#define MAX_THREADS	1024
-+#define MAX_STEPS	64
-+
-+/*
-+ * Exit status of the process under test: a mask of the bound and of the
-+ * targets exceeded.
-+ */
-+#define OVER_POSSIBLE	1
-+#define OVER_MAX_CIDS	2
-+#define OVER_STRICT	4
-+#define CHILD_ERROR	64
-+
-+struct worker {
-+	pthread_t	thread;
-+	int		stop;
-+	unsigned int	ack;
-+	unsigned int	max_cid;
-+	int		max_cpu;
-+};
-+
-+static struct worker workers[MAX_THREADS];
-+static unsigned int epoch;
-+static cpu_set_t allowed;
-+static int nr_allowed;
-+static int nr_possible;
-+
-+/* Visit each allowed CPU and record the largest mm_cid read there. */
-+static void tour(struct worker *w)
-+{
-+	cpu_set_t one;
-+	int cpu;
-+
-+	w->max_cid = 0;
-+	w->max_cpu = -1;
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		unsigned int cid;
-+
-+		if (!CPU_ISSET(cpu, &allowed))
-+			continue;
-+		CPU_ZERO(&one);
-+		CPU_SET(cpu, &one);
-+		if (sched_setaffinity(0, sizeof(one), &one))
-+			continue;
-+		cid = rseq_current_mm_cid();
-+		if (cid >= w->max_cid) {
-+			w->max_cid = cid;
-+			w->max_cpu = cpu;
-+		}
-+	}
-+	if (sched_setaffinity(0, sizeof(allowed), &allowed)) {
-+		fprintf(stderr, "sched_setaffinity: %s\n", strerror(errno));
-+		abort();
-+	}
-+}
-+
-+static void *worker_fn(void *arg)
-+{
-+	struct worker *w = arg;
-+	unsigned int seen = RSEQ_READ_ONCE(w->ack);
-+
-+	if (rseq_register_current_thread())
-+		abort();
-+	while (!RSEQ_READ_ONCE(w->stop)) {
-+		unsigned int e = RSEQ_READ_ONCE(epoch);
-+
-+		if (e == seen) {
-+			usleep(200);
-+			continue;
-+		}
-+		tour(w);
-+		seen = e;
-+		/* Publish max_cid and max_cpu to measure(). */
-+		rseq_smp_store_release(&w->ack, e);
-+	}
-+	rseq_unregister_current_thread();
-+	return NULL;
-+}
-+
-+/* Run one tour on every thread. Return the largest mm_cid, and its CPU. */
-+static unsigned int measure(int nr_workers, int *cpu)
-+{
-+	unsigned int e = RSEQ_READ_ONCE(epoch) + 1;
-+	unsigned int max_cid;
-+	struct worker self;
-+	int i;
-+
-+	RSEQ_WRITE_ONCE(epoch, e);
-+	tour(&self);
-+	max_cid = self.max_cid;
-+	*cpu = self.max_cpu;
-+	for (i = 0; i < nr_workers; i++) {
-+		while (rseq_smp_load_acquire(&workers[i].ack) != e)
-+			usleep(200);
-+		if (workers[i].max_cid > max_cid) {
-+			max_cid = workers[i].max_cid;
-+			*cpu = workers[i].max_cpu;
-+		}
-+	}
-+	return max_cid;
-+}
-+
-+/*
-+ * Create or join threads to reach @target. Return 0, or the error number
-+ * after reporting it.
-+ */
-+static int set_workers(int *nr_workers, int target)
-+{
-+	int err;
-+
-+	while (*nr_workers < target) {
-+		struct worker *w = &workers[*nr_workers];
-+
-+		w->stop = 0;
-+		w->ack = RSEQ_READ_ONCE(epoch);
-+		err = pthread_create(&w->thread, NULL, worker_fn, w);
-+		if (err) {
-+			fprintf(stderr, "pthread_create: %s\n", strerror(err));
-+			return err;
-+		}
-+		(*nr_workers)++;
-+	}
-+	while (*nr_workers > target) {
-+		struct worker *w = &workers[*nr_workers - 1];
-+
-+		RSEQ_WRITE_ONCE(w->stop, 1);
-+		err = pthread_join(w->thread, NULL);
-+		if (err) {
-+			fprintf(stderr, "pthread_join: %s\n", strerror(err));
-+			return err;
-+		}
-+		(*nr_workers)--;
-+	}
-+	return 0;
-+}
-+
-+static unsigned int min_u(unsigned int a, unsigned int b)
-+{
-+	return a < b ? a : b;
-+}
-+
-+/* The process under test. Return a mask of the OVER_* values. */
-+static int run_child(const int *steps, int nr_steps)
-+{
-+	int nr_workers = 0, ret = 0, i;
-+
-+	if (sched_getaffinity(0, sizeof(allowed), &allowed))
-+		return CHILD_ERROR;
-+	nr_allowed = CPU_COUNT(&allowed);
-+
-+	for (i = 0; i < nr_steps; i++) {
-+		unsigned int threads = steps[i], opt, max_cids, strict, cid;
-+		int cpu, over = 0, err;
-+
-+		err = set_workers(&nr_workers, threads - 1);
-+		if (err) {
-+			ret |= CHILD_ERROR;
-+			break;
-+		}
-+		/* The first tour lets every thread schedule on every CPU. */
-+		measure(nr_workers, &cpu);
-+		cid = measure(nr_workers, &cpu);
-+
-+		opt = min_u(threads, nr_allowed);
-+		strict = opt;
-+		max_cids = min_u(opt + opt / 4, nr_possible);
-+		if (cid >= (unsigned int)nr_possible)
-+			over |= OVER_POSSIBLE;
-+		if (cid >= max_cids)
-+			over |= OVER_MAX_CIDS;
-+		if (cid >= strict)
-+			over |= OVER_STRICT;
-+		ksft_print_msg(
-+			"%4u threads on %d CPUs: largest mm_cid %u on CPU %d, max_cids %u, min(threads, CPUs) %u%s%s%s\n",
-+			       threads, nr_allowed, cid, cpu, max_cids, strict,
-+			       over & OVER_STRICT ? ", reaches min(threads, CPUs)" : "",
-+			       over & OVER_MAX_CIDS ? ", reaches max_cids" : "",
-+			       over & OVER_POSSIBLE ? ", at or above the possible CPUs" : "");
-+		ret |= over;
-+	}
-+	if (set_workers(&nr_workers, 0))
-+		ret |= CHILD_ERROR;
-+	return ret;
-+}
-+
-+/* Keep the first @nr CPUs of @src in @dst. */
-+static int narrow_cpus(cpu_set_t *dst, const cpu_set_t *src, int nr)
-+{
-+	int cpu, taken = 0;
-+
-+	CPU_ZERO(dst);
-+	for (cpu = 0; cpu < CPU_SETSIZE && taken < nr; cpu++) {
-+		if (!CPU_ISSET(cpu, src))
-+			continue;
-+		CPU_SET(cpu, dst);
-+		taken++;
-+	}
-+	return taken;
-+}
-+
-+static int read_nr_possible(void)
-+{
-+	int first, last, total = 0;
-+	char sep;
-+	FILE *f;
-+
-+	f = fopen("/sys/devices/system/cpu/possible", "r");
-+	if (!f)
-+		return -1;
-+	/* A list of ranges: "0-63" or "0,2-5". */
-+	while (fscanf(f, "%d", &first) == 1) {
-+		last = first;
-+		sep = '\n';
-+		if (fscanf(f, "%c", &sep) == 1 && sep == '-') {
-+			if (fscanf(f, "%d", &last) != 1)
-+				break;
-+			if (fscanf(f, "%c", &sep) != 1)
-+				sep = '\n';
-+		}
-+		total += last - first + 1;
-+		if (sep != ',')
-+			break;
-+	}
-+	fclose(f);
-+	return total;
-+}
-+
-+/* Thread counts from 1 up to twice the CPUs plus two, and back to 1. */
-+static int make_steps(int *steps, int cpus)
-+{
-+	int top = 2 * cpus + 2, stride = 1, n = 0, t;
-+
-+	if (top > MAX_THREADS)
-+		top = MAX_THREADS;
-+	/* Every count on a small set of CPUs, a fraction on a large one. */
-+	while (2 * (top / stride) + 1 > MAX_STEPS)
-+		stride++;
-+	for (t = 1; t < top; t += stride)
-+		steps[n++] = t;
-+	steps[n++] = top;
-+	for (t = top - stride; t > 1; t -= stride)
-+		steps[n++] = t;
-+	steps[n++] = 1;
-+	return n;
-+}
-+
-+static void test_ramp(const cpu_set_t *all, int cpus, const char *name)
-+{
-+	int steps[MAX_STEPS + 2], nr_steps, status = 0;
-+	cpu_set_t narrow;
-+	pid_t child;
-+
-+	if (narrow_cpus(&narrow, all, cpus) < cpus) {
-+		ksft_test_result_skip("%s: below the possible CPUs\n", name);
-+		return;
-+	}
-+	nr_steps = make_steps(steps, cpus);
-+
-+	/* Narrowed before the fork(2): the union of allowed CPUs only grows. */
-+	if (sched_setaffinity(0, sizeof(narrow), &narrow))
-+		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
-+	child = fork();
-+	if (!child)
-+		_exit(run_child(steps, nr_steps));
-+	if (child < 0)
-+		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
-+	if (sched_setaffinity(0, sizeof(*all), all))
-+		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
-+	if (waitpid(child, &status, 0) != child)
-+		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
-+	if (!WIFEXITED(status) || (WEXITSTATUS(status) & CHILD_ERROR))
-+		ksft_exit_fail_msg("the process under test failed to run\n");
-+
-+	status = WEXITSTATUS(status);
-+	/* The targets are reported. Only the bound decides the result. */
-+	if (status & OVER_MAX_CIDS)
-+		ksft_print_msg("%s: some steps reach max_cids\n", name);
-+	if (status & OVER_STRICT)
-+		ksft_print_msg("%s: some steps reach min(threads, CPUs)\n", name);
-+	ksft_test_result(!(status & OVER_POSSIBLE),
-+			 "%s: below the possible CPUs\n", name);
-+}
-+
-+int main(void)
-+{
-+	cpu_set_t all;
-+	int nr_all;
-+
-+	ksft_print_header();
-+	ksft_set_plan(3);
-+
-+	if (!rseq_available())
-+		ksft_exit_skip("rseq is unavailable\n");
-+	if (rseq_register_current_thread())
-+		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
-+	if (!rseq_mm_cid_available())
-+		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
-+	if (sched_getaffinity(0, sizeof(all), &all))
-+		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
-+	nr_possible = read_nr_possible();
-+	if (nr_possible <= 0)
-+		ksft_exit_skip("cannot read the possible CPUs\n");
-+	nr_all = CPU_COUNT(&all);
-+	ksft_print_msg("%d possible CPUs, %d allowed\n", nr_possible, nr_all);
-+
-+	test_ramp(&all, 2, "2 CPUs");
-+	test_ramp(&all, 4, "4 CPUs");
-+	test_ramp(&all, nr_all, "all CPUs");
-+	ksft_finished();
-+}
--- 
-2.47.3
-
+https://lore.kernel.org/all/aw8XThqaTZg_yJWR@yury/
 
