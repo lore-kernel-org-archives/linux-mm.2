@@ -1,92 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE321606A6A9
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09E39606CCFF
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CNZrYaKJ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PDSMd921
 Received: by kanga.kvack.org (Postfix)
-	id 1081D6B05E7; Tue,  1 Dec 2026 21:39:37 -0500 (EST)
+	id 28E846B061B; Tue,  1 Dec 2026 21:39:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0DC716B0616; Tue,  1 Dec 2026 21:39:37 -0500 (EST)
+	id 265766B061C; Tue,  1 Dec 2026 21:39:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E9AA66B061B; Tue,  1 Dec 2026 21:39:36 -0500 (EST)
+	id 0E2D66B061D; Tue,  1 Dec 2026 21:39:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C0E806B05E7
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:36 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 52E0BA730A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:36 +0000 (UTC)
-X-FDA: 85497487152.12.334D375
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 9AD6B1A0009
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:34 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=CNZrYaKJ;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D5ACB6B061B
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 21:39:40 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 58CCB40188
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:40 +0000 (UTC)
+X-FDA: 85497487320.16.5EB6CD3
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 895D240004
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 02:39:38 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=PDSMd921;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 35IQPawoKCIsy8w39vw832v33v0t.r310x29C-11zAprz.36v@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=35IQPawoKCIsy8w39vw832v33v0t.r310x29C-11zAprz.36v@flex--jthoughton.bounces.google.com
+	spf=pass (imf27.hostedemail.com: domain of 36YQPawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=36YQPawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796179174;
-	b=ksP4fl6G84WZc5OOekvlBOiVE+nCeYkLzTKJVQV2uTYEgtCLJCUX7/iS7td+O4HZIhpfdx
-	obB4D0JjuBtiD8jjx1WuiwLAFiScQF0/epSzgZ9IHQRhMTTM5HS6UdnPtl9HgZ0u2PQW1l
-	xBs1FImT91BfGn6m82IuWJJJV8Zh6qE=
+	t=1796179178;
+	b=SiLrJv3Y8DtO6HFZfSf1Uloreou/DD4SibZKDAZoyCSX0/Ltor+ST0kP5W50BpMQPHF2/s
+	OXnCK0mf+SVT89VkKWb7c0ek/R65324KROq36bYLJAotAAy/BqKfdILlPI1F/BFGypkB16
+	aZ3E42ImU3GELWR2L2ILG8/tIYaaD/U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796179174;
+	s=arc-20220608; t=1796179178;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TMeReKoC4NvpZzCgrCHSVmIs0gx+dcl0dloObctf+IA=;
-	b=NsnF5Td/VqO4pYKU6wzQIbu5HMNetPgbvS0Iuji+xfF9UNXeshGbFtM1F8LxZv8lbtsJS6
-	PfwQzFso4REboZtyJ5m1Vy9vZx+G2+bxuCfXGSPj0HY1CuV9kUEh9w9cdn7GBllMqAyZv0
-	7JgkarVWW/NFnhuRkWuPLzGv4g+RxtM=
+	bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+	b=5It8LdLe1zLbm/1BIR/2Po1B00x0/XOXLdz/x1H4UbmCxMx4+TgF0Qalm/8srStGZc6v/B
+	qIo+nP79yby6zpUjSElGjpz0fW0LsuaG8CXLXkriUeIwW/CrVFr36hmGmEbltYNRrZ6zaj
+	z2HeOGQsXsb3wgibPR5vp4j700A06Oc=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=CNZrYaKJ;
+	imf27.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=PDSMd921;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 35IQPawoKCIsy8w39vw832v33v0t.r310x29C-11zAprz.36v@flex--jthoughton.bounces.google.com designates 209.85.214.197 as permitted sender) smtp.mailfrom=35IQPawoKCIsy8w39vw832v33v0t.r310x29C-11zAprz.36v@flex--jthoughton.bounces.google.com
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0578f1d51so140381735ad.3
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:34 -0800 (PST)
+	spf=pass (imf27.hostedemail.com: domain of 36YQPawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com designates 209.85.210.200 as permitted sender) smtp.mailfrom=36YQPawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-89fb6a45c48so9805223b3a.1
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 18:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179173; x=1796783973; darn=kvack.org;
+        d=google.com; s=20260707; t=1796179177; x=1796783977; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TMeReKoC4NvpZzCgrCHSVmIs0gx+dcl0dloObctf+IA=;
-        b=CNZrYaKJ1GeJIOohm2e7ZKfgepBOZxGaRThhL5CgWM5+pavjhlEb2v2XkXjlJDCeqG
-         FGGY3ZKvhNJjGmFBDcQHMUdh8OLfhcJX+9sfcfejU60HnOK68EEjQc8Jegt7JU+uUH2V
-         r/PyUWoDURE0x6ZPkIiuoX1kZNkz87U++I0SSgpsMZtK0BlDnlVL7nn1wizdItLf0W0Z
-         iQdPIthtzstNYvxEHXJQHwln8eDp+TAqWtCymQf7J02chgZAnS1kvBSvkqI5cMnyyttQ
-         E9TOtNJLEk9H4ifsKfeSPUxGRPSWgY8wOUISQR98LlxXrz7aa2m/7YouM8iXhMctSIyj
-         5gsQ==
+        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+        b=PDSMd92119omjIZ3lj89wKf0dD9qyistxGP5JyPbJhuBALlLkbmPyJZ0zfiX9NlTzB
+         ulclAAjBcZL47ZRjjgvOajVo2sLmpzjmyjyO9Tx6DOD7EPUqAi/OEUACKZvROK2xuMWE
+         gVewszAWUOManwN/d5XK2knW7ljDGAGQMuzsIhP0FFwLSBUNkwWmBXRKr1FtwGkvQ6PR
+         SpEleFdg9AtggNWv1QniY+BxPEGttL9k3qwaeMCLX2JJ+PzdriG4kPre1u7XhG0iP2Ab
+         aZ7AEjc+AOL8lkrRQOfUUG/tKngzFXNNTrXJwgV9ZDwwlx1fb8ezyq8hGcVHIAYK50B5
+         kvhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179173; x=1796783973;
+        d=1e100.net; s=20260707; t=1796179177; x=1796783977;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TMeReKoC4NvpZzCgrCHSVmIs0gx+dcl0dloObctf+IA=;
-        b=KJU5b3wT0j/YFtGqcrwAWOtvW6NN+GQqi7bhZkJotDjcLA8AzlsviWPfoeQhgAzfMW
-         rAbqmLq2u0A7vcjMeAnimTUI3bIhzWN1ZNE8FjYN65lEHMOgl1FAdz4OxOVZrYsFUkRq
-         OkhkJ2ncLtUiy2rm8gD1E9AHQFjOHV8ywkplvfh1eM+1zN4W2VWsMUZ5K0bFBxLzkBDp
-         hEO1ttjg4XJ5c/WenA6YUoX/6tucZd1kDnx4tjvTIsN8R4YGGpjC30er/ZzdH3XH3MBg
-         sbVDWD6UvrXJ5sunRvyoUYa5gexTl/c0xxz/U7nNq/EkGWrZMl1kPFxHpmuEKNHyOneh
-         pNvQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/ncdCO9idVFmKtl2EPho828TCoMqhWNBGaXYH4xxpnJoM2fBteY1/lEkRFo8TQU0vvPF5oPF8Kg==@kvack.org
-X-Gm-Message-State: APuU4Z8d3BL3HHeujO8LNX7I+GUWGt/NkM6N3tCnFX9Ye/HM2dNWKLlz
-	L7gtiXTSvOohGCF9bPNmr4PzO5ErGQxf33u5mvad1P+IAbV59NszXezunqG4sANt3x6mtrmgrVN
-	aCnPmr78a96/jMWDDiDUuwQ==
-X-Received: from plrc4.prod.google.com ([2002:a17:902:aa44:b0:2f0:43fa:d088])
+        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+        b=rHQbs4tsvjcWwqkPP/5vKhImhj3sbFwntpkvzPnM9xgd3tbVowj5SLGKjQjcnwg1Yr
+         jS8INU03M6iK9carM1MSajDzEVXVkSMn28Rux22s6drAOqsZGz1EPaGa1DKs2DFL6uwo
+         0iiWxhTwL07xtATmiNoCY+QuXCl94ClQ1q13h1gHt6XcjHL6fLXZE3q+Nj+SIy6kOxGv
+         wZlF3Ntica1vcKoYmSrpadWlZ3aE9iC9Z3wAbtMbWST3fUc92XGshwUo2eoCrIWDLUQh
+         Migf4a6xV5/rejWoyTeozk4cmLRmt4d76dhmuVGv03cRlrqYtZebwuo+v8VYWXTEwRpQ
+         Uvow==
+X-Forwarded-Encrypted: i=1; AL+hErEXKlGdM4ee+2PMH0TySIEYIU+2mVAwMlbV7O4P13P0mZ/kcemEXIUn3p9Ae3pzKaYMq1CIHOemyw==@kvack.org
+X-Gm-Message-State: APuU4Z8AFh6bkPtcwUDUOQPnQVBr5Q7MUobbZhfi/D5FMmPrrrBVP5Uf
+	tzqyyJJM2veHeda1/vhIN1Ff07QWYnbcYsKqZUHIZKoNoXyxhPoj0l2HKos68Etn/FK1sBFAhB1
+	BEXnV28bCHDSHhtAfycaX6g==
+X-Received: from pfbld1.prod.google.com ([2002:a05:6a00:4f81:b0:88f:f68e:660b])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:440c:b0:2f1:4efb:5636 with SMTP id d9443c01a7336-2f14efb56c4mr81598785ad.61.1796179172966;
- Tue, 01 Dec 2026 18:39:32 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:12 +0000
+ 2002:a05:6a00:4407:b0:89e:cfbb:e8a2 with SMTP id d2e1a72fcca58-8c8793b7dd6mr36946682b3a.4.1796179177082;
+ Tue, 01 Dec 2026 18:39:37 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:15 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-6-jthoughton@google.com>
-Subject: [PATCH v2 05/12] perf/core: Don't unwind the user stack without an mm
+Message-ID: <20261202023920.595207-9-jthoughton@google.com>
+Subject: [PATCH v2 08/12] powerpc/perf: Don't read user memory without an mm
+ in BHRB decoding
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -113,19 +114,19 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: wedza1kig1sipt4dewu6poxrfsd8sbg1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9AD6B1A0009
-X-Stat-Signature: bfq68kw8fpbj3hct1g9zuhhznu188ea3
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 895D240004
 X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796179174-509832
-X-HE-Meta: U2FsdGVkX1+7Lr4ODQ/ipGPjgmiNUIYk9pdkGv72SB2zB+UpWN8s+hHe3XSh6l9/RuKJ8IjIRcH7Wuktmavw+wrPIQOHTiBlLtgqoYAecXWtywVylSF25k5DHzu1UXTC4QwLFTzKgMofqs18CDW61qV0nkr58i4IR4vxRccfk6OHXcH11TPz/0qlFL4Xlsfefx+rtAPl36OBU3sz4CL2q0i+7Mked0eM9jfF8VbXmjQjxjWUx0CfSGKSubI4Nt4W4F9vLu7+J5PFbOGaFzfKCa3a3zn57iUor4IIp3YVcpClKO0cua5hHqYewRe7dVs0QeA6wp4dpgJ9bZoLu6S4ahOYe9diXe9eoQmUlrDOkrVvc+aU4gzJO3i9oLQKfrwHvJslvQ5X7JPvho2vbq3yw9B0YZnaAzxqpP5EcOwRFwKfA6VDKdWvzZDQjPyKet5miiUFXDwIfVwVBdqzXZT3lHL4T+ClTNzrgGWNRIZa/hgonF6CSCuIxBSxWGYrbVxWoNnl7aw/IOJVRNMvgIl/ecCsfndZuCJetUg/pqPst5PJKuIbqhxrpaoL5pYNq+To/NqK8l3freNZS8+ZOhXkpSoGAd6VdVsG/2edPij7CSR256QVvmxc5ZTBoxV0cXcPusXvgXPIwUNJaj7oLkRghJNmeSxG2xtckh5ogDmCIYj1JYokZ7EOkRJqkG0RQ9NuF0R8ECBrIW6bgH94wxJTgIJ61zCp9VEaO7OwMdFc/orgsoQ8tww5BaTmcLTHt8VWBRloIYw8QUWoeyglwdMu+JjJcZpmwl5k+DRsqbzzx+YzBQoQ8RWt20IOMnogbZrNQ35RuOI22F0xr4UtN61um8eLmoSAPFE6uSltfEgEyk2wMDnFq0TMLSGbqZ58JDfiOf7FkkE5c0oJ1J57vkKrKyVIl7XXNQEhYWYINgBCA6h9j0x14/FQVhfHUnJSX+Xcipypb6m5qOf/6b58Ffn
- WK5c3GYX
- 4Drj++oJQxzZ/lcx5ThDglRNkqfWinfZVUZ6fgNYhKULqJliOuM7gbImpBy0mlYuzOQwLfmqfHZ80zLLHdYUUe7EM6+aoYTlfljNM/9ZEpTVxKZ6blRgD3lvzdl3SNwoCbn7ceCn6qmOL212bSrGhojoAfURvIypzRLUnuww2taqHLTW0hNQGDMK+UgNapByw2JvpUA/IvrnNc+qWaeNOP0BypX30taeelS/O+rjw4SJtLIaLzIAjzEI/FJy1txDCYeOAQqvQzxEaH8hNSMjQx9HnypNmiU1Pg+ToPUvCS5BM9AlDlp8aLfehRjX6BmtL6RM5QxDpSglx4doJtdqw9eAwZR9Vk3okdk6Rs9Of5A9hjaLCpK7ya8pbLIYkCw4sfTvacHvGZFqWZ8sM9H7IAkw1bj1ev+sEhhhzMJeWMABLXHyX/sdUAr0fWatDNIKCrxhgr/yk6MlcJeb/6AdqJ+rAjgCDoODJA1j0uiEazIJiv5wX6P1v9UmxQr529KefyHe0HoMXgbsFKmyzRGMRK7wKALJ7+7j9Hk7hhpw2XmIYN9EXDH+lcDs4/3jqihhIlnH+X6hfiy2HY2uczwnHGzfOohOKt0Hrw8fdsfyDu5N4gHIO9ejwBx7w2vhx33BWqo3b+dMcoMZe5LmIC95b8zdSDfastlIXCR8JRhhT3/ljbgedXkuZq/4TlaJNiIRofUk29vrhe3NJzwjEXck5KxlI8cpmBLXk9IdOqlt2s3z86D4DxKVbCPsLTtx69EaCxmDJBGXnb5tMpBjoprSILYivEEVgCExoUD8cAcF+KZvGxbk=
+X-HE-Tag: 1796179178-577132
+X-HE-Meta: U2FsdGVkX1/a610WF5ll/QjBU7ozknxuewbu+gAqUpPIRArWZwAMWdD2U2S9siwugG3W2MpNfam3ZDuMbe42NMVLOu4FQpjPvaNFbGEGBIy1q6N7a9gUT5ARvVtcZS29QEGNP0k8xhvIrLV7zKYL7IVBVRCQm+BdaB9OEfkTLS1t6XRv8whwNkCK9qN5ZU2pad/qXTA8PVYt4PWSEcWuH1vRV8t0d6WmtacP8z4inOJ5leTEbE442qo5tS4WtJT+fK+Dz6DBp78kHDMivum2T/4Si/CaEjFGun8kDPE2khUa8QUWQH/mrypmS7HUHHF1RwclP9r9A7wxL8Kd+R2dQfJF1x8u4VYLUEOxYgIMuIqbFK7VapPvDDzOhLqC5cSlBSnlUZK9Ucv6hP1uZOUI6P5zzhPHtBDpwpx9W90zBN3V3Z6IifntrfIMTPF6FGX1mJM3/TqRlDpPrkonEnrxeZOmfuanxKjygXmr0dsLtJCP0YEss9v1RcqTivEtsWWwS6Ej0NJ+f9aTocCujU2b0vI3+ao+DUkgI8yrIkbfcbZBoOZ3QwIz3Am4tk2D5+DjwJbqy422qJUB/sQZ1wxbClRM7iHY3epZhnjcK1VhKdhQNwur1BCJS25EWLYLKOnvE/cD+Aa/DYHPUqCINNUr+gPK/9sdFatksLh0lKTqregQ2JD47r9xu2XL7y2lX4GAfH4X3T/WD/N94UUoiVPGl2Vz1+zcqxqUPEQVwE1iVQtNCx1ZNT4vi54B71mPQJptcMmzfABmiZxHVxcjE4YFc3y5ih2ugbr+U7JgO2VSbA3N0R0nzHHMeVv8mwbmUZN17jhwDTlwGRzj06t3SZ/83V666t9scrm2gkX0w1izd5NpVvNfSzjKp2zq09ZjGBKrmKQOEhd4NLW/VAxGdQ68/EDLNeeqaOxPPuqj5QMbv9zmw5wGq7MMa9ZQ0z+jTI/YeAvaIvR1ap0G8j0T+bb
+ DpEkQElC
+ fSSKCsctZDzMImK17JPXDRVxSxm1+ZOlxwt6oaTDkqVWmY2hco6STcMW4HGOrDihy9M97K9ZlbEQI/EoZwkL6RTV8q2LFwI1+gJE2x3dYXQzI8vQFKtyJWDcCqI3faNhEj4zeMobXp2cAMoSIB64EYbi4eYgxrrfdssxw1o/zRY3+Pmy+thUqZTUdRFK5CKvPubUTg4rhV9cu/NhDCnm4wFpH7p7+mTKilrmrKWxw5k+ut/hsrfyg2QvsK/6RP8vcXdzrsvOrgghReNvTetNRZsJszaMqylnK5KRRm3fUTQFu+6gvyrsm3OUicw/O3Z+feQo6uPQyva4s8VFYYaZzU8apbq6U/S/A68tSUrUHqCYQbpt7SP8lxcfMwKmoNZMP6W5iKut/wPl8AytoZJv3CAw7y/1+Nj/8gIOIMPRnXMM+Y3s7KPMXEGHcVIwwhpNmlJlhpaOUhkqfTzT/7/Tn8+z/8gbKBRyESgGulEJVT0HN6zLGUOAT8qu73hElL1zUPqm4fSex85OSocqiBDrnicQrNgEAEFLCl4r7feOOPoMILXR0/d96xpGOwWg3IZJIZVBfov1FczEOf+ht+m9MdsKJ9Hb8IxxYoLVlEDWXWNHecmncdYz0867gz9Hborx7MnrKCW3UdJMjKQ1H4J4yl9+dv2TDBcoriaSuWUqd0b3u9VUd5mD4crbhQETvF/O8T2SMNrCe4v5f6lXreFPJLD5mEaUYBt85eHGoQjwuoWKPg5QYAEIPKi4bM0cBX84oGktFQTtf4nDz+L/WyrpIG9LmabayEAsJ+as8kQZSd4q2T90=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,58 +135,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-get_perf_callchain() only checks is_user_task(current) when the regs it
-is given aren't user mode regs. That's fine for perf events: a task's
-own events are torn down by perf_event_exit_task() before exit_mm(), and
-samples from CPU-wide events go through perf_callchain(), which already
-skips the user callchain if current isn't a user task with an mm.
+power_pmu_bhrb_to() reads the branch instruction at a user address to
+compute the branch target of a BHRB entry. It runs from the PMU
+interrupt.
 
-However, BPF's bpf_get_task_stack() (and bpf_get_task_stack_sleepable())
-call get_perf_callchain() directly, passing task_pt_regs(current) when
-called on the current task. Those are user mode regs for a user task even
-after it has gone through exit_mm(), e.g. when the helper is called from
-a program attached to exit_files() or to the dying task's final
-sched_switch.
+The BHRB is cleared when a task is scheduled in, but not when a task
+exits, so between exit_mm() and its final schedule, an exiting task can
+still have its own user branches in the BHRB. On ISA v3.1, which only
+records user branches, they stay there for the rest of the exit; on
+older processors, the kernel's own branches push them out after a
+while. If a CPU-wide event with a branch stack samples the task in that
+window, e.g. during exit_files() or exit_task_work(), power_pmu_bhrb_to()
+reads one of those user addresses with current->mm == NULL. (The task's
+own events are already gone, as perf_event_exit_task() runs before
+exit_mm().)
 
-perf_callchain_user() then unwinds the user stack without an mm. That
-access does not reliably fail: the user half of the address space
-belongs to whatever mm happens to be lazily loaded, if any, so the
-unwinder may read another task's memory. This affects e.g. arm64,
-riscv, loongarch and csky, whose perf_callchain_user() doesn't check
-current->mm itself.
+This doesn't read another task's memory: the mm that is still loaded is
+the exiting task's own, so the read either faults, if exit_mmap() has
+already torn it down, or returns the right instruction, if another
+thread still uses the mm. But a later patch in this series makes the
+uaccess helpers warn when current->mm is NULL, and this path can be
+reached by anyone allowed to open CPU-wide events (CAP_PERFMON, or a
+low enough perf_event_paranoid), so it must not get there.
 
-Check is_user_task(current) regardless of the regs' mode.
+Check for a NULL current->mm first, and treat it like a failed read.
 
-Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- kernel/events/callchain.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ arch/powerpc/perf/core-book3s.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/kernel/events/callchain.c b/kernel/events/callchain.c
-index 9d24b6e0c91f..a451ca2a5573 100644
---- a/kernel/events/callchain.c
-+++ b/kernel/events/callchain.c
-@@ -245,11 +245,15 @@ get_perf_callchain(struct pt_regs *regs, bool kernel, bool user,
+diff --git a/arch/powerpc/perf/core-book3s.c b/arch/powerpc/perf/core-book3s.c
+index 10ded865583c..88425e40854c 100644
+--- a/arch/powerpc/perf/core-book3s.c
++++ b/arch/powerpc/perf/core-book3s.c
+@@ -471,6 +471,13 @@ static __u64 power_pmu_bhrb_to(u64 addr)
+ 		return branch_target(&instr);
  	}
  
- 	if (user && !crosstask) {
--		if (!user_mode(regs)) {
--			if (!is_user_task(current))
--				goto exit_put;
-+		/*
-+		 * Even if @regs are user mode regs, e.g. task_pt_regs(current)
-+		 * passed in by bpf_get_task_stack(), current may already have
-+		 * gone through exit_mm().
-+		 */
-+		if (!is_user_task(current))
-+			goto exit_put;
-+		if (!user_mode(regs))
- 			regs = task_pt_regs(current);
--		}
- 
- 		if (defer_cookie) {
- 			/*
++	/*
++	 * The PMU interrupt may hit a task without an mm, e.g. a kernel
++	 * thread, which has no user memory to read.
++	 */
++	if (!current->mm)
++		return 0;
++
+ 	/* Userspace: need copy instruction here then translate it */
+ 	if (copy_from_user_nofault(&instr, (unsigned int __user *)addr,
+ 			sizeof(instr)))
 -- 
 2.56.1.911.g883d8bcb20-goog
 
