@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 773CD606A335
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4FA8F606A32C
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jrlrun+U
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KdrUdOEf
 Received: by kanga.kvack.org (Postfix)
-	id AAB2E6B05EF; Tue,  1 Dec 2026 19:20:21 -0500 (EST)
+	id E2E346B05F1; Tue,  1 Dec 2026 19:20:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A347F6B05F2; Tue,  1 Dec 2026 19:20:21 -0500 (EST)
+	id DDDE16B05F2; Tue,  1 Dec 2026 19:20:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9237A6B05F1; Tue,  1 Dec 2026 19:20:21 -0500 (EST)
+	id C7FD16B05F3; Tue,  1 Dec 2026 19:20:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 699BC6B05EE
-	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:20:21 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id E619B16013A
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:20 +0000 (UTC)
-X-FDA: 85497136200.05.AC1EDB8
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 15A8940007
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:18 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Jrlrun+U;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf17.hostedemail.com: domain of 3QWQPawsKCKYYaYKKTJXGTHMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--suseendranb.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=3QWQPawsKCKYYaYKKTJXGTHMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--suseendranb.bounces.google.com
+	by kanga.kvack.org (Postfix) with ESMTP id 9F1396B05F1
+	for <linux-mm@kvack.org>; Tue,  1 Dec 2026 19:20:23 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 33E7F160140
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:23 +0000 (UTC)
+X-FDA: 85497136326.27.79E1719
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 6734420002
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 00:20:21 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=KdrUdOEf;
+	spf=pass (imf13.hostedemail.com: domain of 3Q2QPawsKCKgacaMMVLZIVJOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--suseendranb.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3Q2QPawsKCKgacaMMVLZIVJOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--suseendranb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796170819;
-	b=B8g+BHOmzlJvdVllyXSsPHixoBzPvti/vxHFs9ppn1JmorC0wqr0Y4AT6AbBNh5RxRTkmH
-	AqzbpLMoo71027aDndFkf2cfxOvbfLR7raq5Ffq+NCmMTvGh4HfRpbw/n6MKZGzaA5xPG0
-	B1NmoWmp49T1AXgJ5w2nHcQA0HS8NG8=
+	t=1796170821;
+	b=5vgnUQ2tFLrKmkFrghhxv+RT93tzJkYvYaaBhYGts+CCYe//nKCLXSp9qdcU0ipHFkTy25
+	ctyYXCzjRfHyOynO3hwG4PqIB2BKeYLGbqVK5rt/3SMcjEr0TCsj6D5hyXqHg3BUg9yS6G
+	Og728HKiYYRyg9Y94Qf5ZvLTqFSJ21U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796170819;
+	s=arc-20220608; t=1796170821;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PiPGvDT3quazREgux8awHme0bPbDZFuaTIzx8BLEyzA=;
-	b=5N2q1e/6gfp5ndc0cpc6/x6MLa10sZ5Kkb/Eb9tyFD5zj+pNhurFHrhLGixMfHS6YCt+BM
-	Jz5/SEfy+0z92KhY4qIudED8qitqESkqOJHebP28SVNSWedpEJ1YsEuhZKlcNL8RK9+OIH
-	C4rxCGlf/IyyKZiBGH2iRcJlBIxxs5o=
+	bh=p64afgbZutNjZh9pHqxrzChtE0+hd5MB94z/UWj6xBU=;
+	b=D/4JHnU5sjZgoGq7gz1Yrksl5OTQBP7Nyns3UoBkliNPMk0kboqEgSDOIVBnP7/D+vlfuY
+	BThOFcFAMtEKPLbRu7yeewD941l24BC/g9DOtuZf3GfluAnEJ9cs/s2aphOFsDvKfBXN3Q
+	1DK+KyKU6L+8+BmVA/v+BtxrV0xqzs0=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Jrlrun+U;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf17.hostedemail.com: domain of 3QWQPawsKCKYYaYKKTJXGTHMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--suseendranb.bounces.google.com designates 74.125.82.71 as permitted sender) smtp.mailfrom=3QWQPawsKCKYYaYKKTJXGTHMUUMRK.IUSROTad-SSQbGIQ.UXM@flex--suseendranb.bounces.google.com
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b59be340dbso3786738c88.1
-        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 16:20:18 -0800 (PST)
+	imf13.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=KdrUdOEf;
+	spf=pass (imf13.hostedemail.com: domain of 3Q2QPawsKCKgacaMMVLZIVJOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--suseendranb.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3Q2QPawsKCKgacaMMVLZIVJOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--suseendranb.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb8b260bb4so7096144a12.2
+        for <linux-mm@kvack.org>; Tue, 01 Dec 2026 16:20:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170818; x=1796775618; darn=kvack.org;
+        d=google.com; s=20260707; t=1796170820; x=1796775620; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PiPGvDT3quazREgux8awHme0bPbDZFuaTIzx8BLEyzA=;
-        b=Jrlrun+UVfNNdng9un/MgsPF+Aur8uA39s97RUvOXgA41LOgQOBs+OWVhPvUtea/cq
-         cTxKEXL7OlIAOYs319ogTdeYFYBBjwfgVXShtfHBndoPyIXJtZMKzI9LX+L+mMnjwDjZ
-         D2A+z4DkWJOpxgDzLZFJGdkf3EuMiJecqTrura6pKEJ84uezemdO852qdvslmItFLgnn
-         YypgKBFRPRY0cwV2kbzdxNjV0oljPhl7BhyBkm0xpCAWyN9ZzncE9/odHkpVzACF23KF
-         f80novVRmfTzFz/FFD5ES8X0UEhuv8Zk7tzu7c71mEPSOqOsLzXK3sZLpW4F14AjOO4H
-         eo0Q==
+        bh=p64afgbZutNjZh9pHqxrzChtE0+hd5MB94z/UWj6xBU=;
+        b=KdrUdOEfWA/pfrjAxXN4cUdURSS9ad0sptyWxtuuSxpWQ1LVB95jOo87m4D5ECFAcP
+         dTIE1zn8NlqC1yTuxSfuaE0jvAq/SXXZ27pNclsNA2FbMOcClhyWkI+u42+tjOPuq4C5
+         7rMgd3aU/1wR9isrsLSIjCxMrzwsgEuJC5pR6festi+uO5Jvy25zbpDHVZhvrTR6D/lc
+         FGU10eYbgJk9YDAr1ZRQPPn/NEoW9qH9iha1+VWlgfGnpuS3NhyYk9g4kNE7qGJzt22a
+         ryWERG0iWb8kWSEqYb37Tg7RsIgOaZw4Kk/g15Q7wSuz3abEzZr+7u/RpYec+dZGAerD
+         UrQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170818; x=1796775618;
+        d=1e100.net; s=20260707; t=1796170820; x=1796775620;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PiPGvDT3quazREgux8awHme0bPbDZFuaTIzx8BLEyzA=;
-        b=r7o0Lb78XmMQ/lEb2O2DE0e9BwtenaCG8z1FivqH4su1p8cv1DKWtk8POACou3C0OB
-         ZYhOlFhVcLt3QTTjf1PWjn9fYmNUy1EwTc4vh/p73kBqkzHTO9NPuvUAs+xk91JSvfSQ
-         DAqmFO5zeraONN0QUa1SqIliKB4+4hEdWMwfFaxuJ/hgA7Ydij6nkGQxBupEVFHlQeqb
-         liM1SxjieBd1J8/bwIATYGXuweXtX48NUozhxg7z6lj1WJCoqUdCMYuvWof0w4+UdhVD
-         BsiYfB50gIjEuxsHKYvdTzrm1FfWPtQuVCtXGSXy6yxdPeHh/nqKP8t+jnsaIz+wOGAj
-         YpzA==
-X-Forwarded-Encrypted: i=1; AL+hErEIKdVpNrHTSS8z2vp3+UOfobe8gYZR2emPBxMDXtV2yF5HBpNFPME8XaQJbtI7w5es0kZW9itr3g==@kvack.org
-X-Gm-Message-State: APuU4Z+eM3zwVXb+tXWLbA0xUlnfOBqCyJ3hJjWxoWlOGtMqXK8WCpFk
-	oYd6wUiL5NRAnuuVIaW/VW5i4361QXftBUPF7+2fK7uUD1VU87LQXiZMM21ije0kGDhVfEEr74z
-	wJH4KQLCejr0TYPo2SpSBiFXlyg==
-X-Received: from dly27-n1.prod.google.com ([2002:a05:701b:205b:10b0:1ac:f9af:14c])
+        bh=p64afgbZutNjZh9pHqxrzChtE0+hd5MB94z/UWj6xBU=;
+        b=nqsl+XQ1DOwToQWu60KYUTDnl3mNLR6xC2a4pduAg+v0rU1TmkK3dI/1IlxxA81f6J
+         1qLgLruJOWUUeyM9KmYLK66288GQ+EQtj5XoOBHTApDoNC/+2b00cI7Erf1MZbmAls7a
+         SWkOasCWUKCv5OdbV9NyiRBH6LEJZo8AYemeIqaQBlTl5OxkVla1NroTBf+T/qm6p5E7
+         0Dg6LutR8J1SWASeAC1QqqDcYkEGM7ALxKtuyoPpQGLpdD1wNcFy+ek880e4HQNZjy+S
+         Uh8caQjTg8hPmlNCHYjiuDJQ476GfZalMdYpw1eRe5F7VLdEUqXDVrO0UUG7jIGhbalZ
+         G6iw==
+X-Forwarded-Encrypted: i=1; AL+hErE1Rfnv2AN7LwB8DU4s2OvjhpMIySYPgOCD3itfPS8Rfe+QILO3qgWEtRuGh08Koda5HBCdBFQ5TQ==@kvack.org
+X-Gm-Message-State: APuU4Z/iqrUNQbjrvlpX3gO9AVQG1GHo7j6YaEuyFY7oW6YBoqZ/rg5f
+	gwz+Y9hH1zDj9xVfFnc/kXh3NTg1BXVpnzHrD0gEpwn6+u7Zzh4ZyFZS+VyRrgPum/aRPsaIRWo
+	pC1iaA4tIandsIBRPgJvwtD2QVg==
+X-Received: from pjbft5.prod.google.com ([2002:a17:90b:f85:b0:3b5:125e:8331])
  (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701b:20ce:20b0:1b5:709f:d57a with SMTP id a92af1059eb24-1b5709fd6e6mr29225854c88.31.1796170817520;
- Tue, 01 Dec 2026 16:20:17 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:41 +0000
+ 2002:a17:90b:3d4d:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3b41c95b149mr38583146a91.40.1796170819987;
+ Tue, 01 Dec 2026 16:20:19 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:42 +0000
 In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-7-suseendranb@google.com>
-Subject: [RFC PATCH 06/11] dax/hmem: bind extmem platform devices with
- per-region alignment
+Message-ID: <20261202001946.1226273-8-suseendranb@google.com>
+Subject: [RFC PATCH 07/11] nvdimm/ramdax: manage bus and DIMM allocations with devres
 From: Suseendran Bhaskaran <suseendranb@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
 	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
@@ -109,19 +108,19 @@ Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.c
 	nvdimm@lists.linux.dev, x86@kernel.org, 
 	Suseendran Bhaskaran <suseendranb@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: d5sz5o3zj9s7f3zqomwreafc8jh8k6zi
-X-Rspamd-Queue-Id: 15A8940007
-X-Rspamd-Server: rspam02
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 6734420002
 X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796170818-919339
-X-HE-Meta: U2FsdGVkX19msj2YvadHAjzT9+I00uNKcbQTlpGHKCSlOK94Hcam/We3H0rldAE0GavIv4jEgGD3dNqK2L1IBFQ/ZZ75D9h9gnS/QyuQ6/to6n7phRY8GTZteXmvg6fem+b1ncM6FT6QucIqVyGLpLBiiVcho49SF/m0cChO4F+7uz77+Nr2UunmID9nOBAtdULt5/Eexz7N9khRfTDbpWNLsav9KoRIqiGD4iDMlWhqpWOirdxTZNUQ3Q+P4+gCX1ngY6bFiBqTqkgM69qD/3y6c/ScnG7J4iddpAc9x8cYihQIHTsTi8IDPeJmRcKClLQmuk+kK+S8M4+/1NN8R5kDMOj/UIpR/O2i3ljgBKRHPR0kIeQYcQaiUXPS26a0+BPNs8ueMbrM3ayqDipeTRTsr8KJy8bVsrY2wUF7NeoGlz5PCGicISJnU/NSMmg1MhP1sTiRzhlR5FnrmxtseCQSRli0wJREOIeelg98ymzkN+R0c54I0jIQP6h7N2I5Aqe0Z8Fd4q5s5hi7c9j8acxKaxhXPQQ4Y3cDBe7ElJSznVCuvzeo7VmoJ9P6c4KdQqM9TB+R3ZYTdGbiMeaIc9hxBB+zKxjeYlVYmE7SrHafnKq4n83poFasuFTc8O4d9ze8QLTAK2wtLgf/1YcwQkkBT98mtrrUCcqfGMWTf/4n9d4zdFZEJqi0fFho80EJjnbWhBAKbbolbNFojLXUp3FbZUkr7bd+yhkUKooZdPB6OarGkqvW+m1EoZl0LEsKrvjXxTPLDU5FStbnUkOf/OAG5jIMV5lvp5QNjbXq+7GNBRbJiiN98IbNWUfDWoYXv0pZqIsxr8vTCJ/WrYFhcfTWwYkOYBk/3VCuE69or6nlCxbaj8i+4sVYKY62cWE6jFqqaOFwrHVxESAeeLZay6JrTrxSkq/HOK9yfdal5Ml9R7CzT57DQwDFaRPio7itDdJt8PnLZEgrFHG0gTJ
- DxxwEP1W
- VJrD2FMNpR/n2OW4iFj8cs/4SLrgGRI/zglO+xbFFCtG1Jx1Jt2oXrJj9MLXQ8EuJgFs5pWixxEM0vJxNXhuw2vHO2XF43XliE1PmfuEYf8qBr7qUf+vDkI/E3NhY0hQIq8PHBptlL2Am1lEdtIiKIET3lG1y91kUCTFZPRzYJifuQPqiQjn61Y2XRYn3+1rK+2tdwpsoZK55BNWnMcdRmnB2G1aBd0Tg6wlZRrtiTkd/EsWW2xppX2v6+jjYodP0sfrRlv934+7mxdc8vfvl3g1sLg72UZc8htqy7+V5V30+4czJhNladnCSMLJbWYWb6h3iPgy6NElCONPFPqJy1PdjhRU0sbFOlMpOaH1LBI2l2dOdcVKYZ3Kuck18rFrCQr/gzLzYcweo6DTrGhsSBlrUDS/ySlIGx3IRaKcsZyCfgrGM8vZg3ogTYBpjMQv/Q8qBamRppKlhOJijvR9SmBJWgA15hlyYBrM8YftbBs101VN4L4I38xvIGA90yTT6uSVkU0eZ12MAUtwgwjZ5SUPApC05ACQTw4QSBSeJycP53F4nWL8b8fOpmkTV9g7qH5UgndvC04ZKsXzPl4wr4wXc4Qd9uJ27wZXahMWU9XtryYMiT/vOlbLENGEgC0OtJggajVGRJtsbmRXev1LgbO8+RLt4PJU1zFdmMu914xTeDhPpeuJFD6uRC9SaS5Tj03avmvOkGfbYSJXiFJAIDs6FrZCX9Y1gRZUCJKi9XzanGD0knkBzIongztle19GlF5phGRhpDK8fNBIlE5QxG4H1guPvywuOBGg/9YMjfZM2wRZTDXpUD8P6hHkCueMlfiZ5Eh8juFOF1b3Jz4v/mYem3g==
+X-Stat-Signature: ntnczkfb36ojpmfnzpxouof153utbew9
+X-HE-Tag: 1796170821-293694
+X-HE-Meta: U2FsdGVkX18oqY5196JiXb+l1Bvm551hA1IPfK4+t6sxYmxSk22a3/4yJln3oGo6IGVEsRQZta9L9LzBmN7JUm8oT4lAnCvSlRqmUN+3QWNw95McGCft+wd6XniieapnJKx0TJY0p0gEh1WohtZoc2I6BHO2JWFzIM0wHhrpyS7FnXF4A0iN01bDXsk9UG7ipx6VF6XI8YyT+QurzX9psUg5aBDjFh+SfcF8f6rVtTYnOo7HBXybW9Kf5KcS3dfb9O0f+nSc0Xe5zfH4+iAbR7cC/YuXxxO4Erg+Zh4WjEOSjyPmKka0L8ETbcCAGIG6JtWZrtA+w8ZwXylcx3eElbHNq0ywh2Oue4ylmxi4mWOK87PNgY13NSX8EWR69GdqC4JaulbFcnv9JUYmzGo4pwh3eF+nDEMsyvvOrl710UpbAGzMVNMCAQJY4dZ35kn7GKZ+CbEMESFRtsxjDTJL2JhUuWsJFXx/p4td/tNbgTV4CLMroIFODjwQii+eDZ05fDjsTYgXcWan+iNTPVgBoQVXG7vQksfQZx/XpZnyqGm6E4PBK5rQkWFtYZAs6Q+C0fNS3qtDtcwueHygm5X2TctnNMdHw+Q28//qkZgK7uVMhU0FaAbg361b0YOmIVDPssduoj2wsJokB7HdUf7Phbsnixt3cPoY7l6pvHMQcVeyBZ1l9cR6llRtyWahrBxhxdKJyVvsBUdkfQXTNIWaKTJUeVi+Z1+Txfcv/eRjnrS/j4mO9ADtSCN5IgjYfUlGC5H65MSqnQdlreRaBxR+Kr4HfkObRIHTqOYh8UEEVbEgG22LFAyLXObgdJQA94XXnc3nXA4f1jrhiN6ILAAHiKlraYiklR+J2iBfJ1vVen3X5VCYC8tMvTlrI0jnur3BQyNnAFggkE3li+cOfXxXLddokSdvxAv2RfdMr3KYCPorKYZ5ijn93VGWFqHI19lzRkpgYlyNCCHuD+zYEWe
+ QQ0GunqW
+ Of+32sZRoy621m7jSMvtd0i1CoAb2U/0qi10fACT8jBPodNCGgbeiKCt2MK53N2hG8e3spl4jHTicb83XpJEVMDadc5WE7zGr78R39XrBb9/kH5snyOmH+B4vQo+M9Gz+QpZpVBOEQTswNNOXxmqeTJgC7rLBhJph9cEox6Omq6x41Ksn2odNXqssHySFOQ5DHyrGQNNJnSbucnIVDbMaS+lXJozn72mbDyL3OOz1r9E9wBq1pLK5IWU+Hp0HqwdS9/aanMCiRe3OwvklWHj54TvNGR01rYoueBi5YlXztqUspwo1hq3+jkNmtukzuPSAgQrCvrVt3D7XF4+1UdAfnV1kaY3XdeRQEw7YL2DubNBc2nXSmDE01HR9jbS5QOY7PiFLH6g3vSVvknS4s6m2Ej5Od+KebIn8ichYzb6KUgMAK4Q2KmCCCZvdYyw6IeYSC+CCq4bykU9vJxlPea9Yt62jD2til7ICRRQerpHpReFmK7TQUdgpsG4M3RZygKtbjRgKh5qEA+3ZTnXotN+oAcSPeAOu7wUnFTqMmgsvvdEM/6+Y9kM6lIg31u3Raof0UDdzmRbqTJ/AJwiks+uTQ9p1XeGj6udFDX9yhoRgXFY2dHzIZlRQTntMMjoDZYxxPnpYczeoBUMBFf++wmkXdflJ5Eiq4u5SZbafnr6ooUh05Y0t9PZXJ3hS18Rn6kVHlbSOcPSMRfzIS91szrAhclN85WgdnRtosPrJmSeE4gyfOCYkIGgONWQtsMk8RIHaXZuprMfeaxlQR6dp4/XbHeMM5kvfJjltGxqAJfqDijn2AxtG/GZ6oYmOSHHHXpUgtOdpdUfvTfRkEEn7WaWRiG6PnQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,133 +129,216 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dax_hmem_probe() only matches "hmem" platform devices, hardcodes PMD_SIZE
-alignment, and defaults to IORESOURCE_DAX_KMEM (unless region_idle is
-set), without checking device identity or a non-NULL platform_data
-pointer.
+ramdax_probe() inherited a static nvdimm_bus_descriptor from e820_pmem,
+sharing a single descriptor across all probed pmem-region platform
+devices (and omitting nd_desc->of_node). In addition,
+ramdax_register_dimm() allocates dimm, nd_set, and the memremap()'d
+label area without freeing or unmapping them in ramdax_remove() or when
+a multi-resource probe fails partway through.
 
-Boot memory carveouts published as "extmem" platform devices need a
-default driver match without hardcoding "hmem" inside mm/, need PUD_SIZE
-alignment (1 GiB on x86_64) when carved on PUD boundaries, and must
-default to device_dax (flags = 0) instead of routing to dax_kmem (where
-onlining into System RAM would overwrite memory preserved across Kexec
-HandOver).
+Allocate nd_desc, dimm, and nd_set with devm_kzalloc_obj() and map
+dimm->label_area with devm_memremap() so each device owns its bus
+descriptor and devres releases DIMM and region state after
+nvdimm_bus_unregister() on unbind or failed probe.
 
-Allow CONFIG_DEV_DAX_HMEM with CONFIG_EXTMEM (using set_dev_node() for
-!CONFIG_NUMA builds), match both "hmem" and "extmem" via
-platform_device_id, honor mri->align in dax_hmem_probe() while keeping
-PMD_SIZE and default IORESOURCE_DAX_KMEM (when !region_idle) for EFI Soft
-Reserved devices, and reject driver_override binds from unrelated
-platform devices.
-
+Fixes: 43bc0aa19a21 ("nvdimm: allow exposing RAM carveouts as NVDIMM DIMM devices")
 Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 ---
- .../admin-guide/kernel-parameters.txt         |  6 ++++-
- drivers/dax/Kconfig                           |  2 +-
- drivers/dax/hmem/hmem.c                       | 27 +++++++++++++------
- 3 files changed, 25 insertions(+), 10 deletions(-)
+ drivers/nvdimm/ramdax.c | 123 ++++++++++++++--------------------------
+ 1 file changed, 44 insertions(+), 79 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index c20667240080..e75b35d9a66b 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1700,7 +1700,11 @@ Kernel parameters
- 			struct page allocation, unmap them from the kernel
- 			direct/linear map, and expose them as "extmem" platform
- 			devices (up to 8 contiguous ranges per node and 64
--			regions total).
-+			regions total). When CONFIG_DEV_DAX_HMEM is enabled,
-+			dax_hmem matches "extmem" devices by default, exposing
-+			device_dax instances at PUD or PMD alignment (configurable
-+			via daxctl, or left idle at boot with
-+			dax_hmem.region_idle=1).
- 			<align> defaults to and must be at least the sparsemem
- 			section size (128 MiB on 4K/16K pages, 512 MiB on 64K
- 			pages), and <size> must be a multiple of <align>.
-diff --git a/drivers/dax/Kconfig b/drivers/dax/Kconfig
-index 602f9a0839a9..834208398f4f 100644
---- a/drivers/dax/Kconfig
-+++ b/drivers/dax/Kconfig
-@@ -29,7 +29,7 @@ config DEV_DAX_PMEM
- 
- config DEV_DAX_HMEM
- 	tristate "HMEM DAX: direct access to 'specific purpose' memory"
--	depends on EFI_SOFT_RESERVE
-+	depends on EFI_SOFT_RESERVE || EXTMEM
- 	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
- 	default DEV_DAX
- 	depends on CXL_ACPI || !CXL_ACPI
-diff --git a/drivers/dax/hmem/hmem.c b/drivers/dax/hmem/hmem.c
-index af21f66bf872..e82ffbadfe20 100644
---- a/drivers/dax/hmem/hmem.c
-+++ b/drivers/dax/hmem/hmem.c
-@@ -1,7 +1,9 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/platform_device.h>
-+#include <linux/mod_devicetable.h>
- #include <linux/memregion.h>
+diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
+index e76fca736d76..cca470d071eb 100644
+--- a/drivers/nvdimm/ramdax.c
++++ b/drivers/nvdimm/ramdax.c
+@@ -11,7 +11,7 @@
+ #include <linux/libnvdimm.h>
  #include <linux/module.h>
-+#include <linux/string.h>
- #include <linux/dax.h>
- #include "../../cxl/cxl.h"
- #include "../bus.h"
-@@ -11,24 +13,25 @@ module_param_named(region_idle, region_idle, bool, 0644);
+ #include <linux/numa.h>
+-#include <linux/slab.h>
++#include <linux/err.h>
+ #include <linux/io.h>
+ #include <linux/of.h>
  
- static int dax_hmem_probe(struct platform_device *pdev)
- {
--	unsigned long flags = IORESOURCE_DAX_KMEM;
- 	struct device *dev = &pdev->dev;
-+	struct memregion_info *mri = dev->platform_data;
-+	bool is_hmem = strcmp(pdev->name, "hmem") == 0;
- 	struct dax_region *dax_region;
--	struct memregion_info *mri;
- 	struct dev_dax_data data;
- 
-+	if ((!is_hmem && strcmp(pdev->name, "extmem") != 0) || !mri)
-+		return -EINVAL;
-+
- 	/*
- 	 * @region_idle == true indicates that an administrative agent
- 	 * wants to manipulate the range partitioning before the devices
- 	 * are created, so do not send them to the dax_kmem driver by
- 	 * default.
- 	 */
--	if (region_idle)
--		flags = 0;
--
--	mri = dev->platform_data;
- 	dax_region = alloc_dax_region(dev, pdev->id, &mri->range,
--				      mri->target_node, PMD_SIZE, flags);
-+				      mri->target_node, mri->align ?: PMD_SIZE,
-+				      is_hmem && !region_idle ?
-+				      IORESOURCE_DAX_KMEM : 0);
- 	if (!dax_region)
- 		return -ENOMEM;
- 
-@@ -42,8 +45,16 @@ static int dax_hmem_probe(struct platform_device *pdev)
- 	return PTR_ERR_OR_ZERO(devm_create_dev_dax(&data));
+@@ -31,16 +31,16 @@ static void ramdax_remove(struct platform_device *pdev)
+ 	nvdimm_bus_unregister(nvdimm_bus);
  }
  
-+static const struct platform_device_id dax_hmem_ids[] = {
-+	{ "hmem" },
-+	{ "extmem" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, dax_hmem_ids);
-+
- static struct platform_driver dax_hmem_driver = {
- 	.probe = dax_hmem_probe,
-+	.id_table = dax_hmem_ids,
- 	.driver = {
- 		.name = "hmem",
- 	},
-@@ -97,7 +108,7 @@ static int __hmem_register_device(struct device *host, int target_nid,
- 	}
+-static int ramdax_register_region(struct resource *res,
+-		struct nvdimm *nvdimm,
+-		struct nvdimm_bus *nvdimm_bus)
++static int ramdax_register_region(struct device *dev, struct resource *res,
++				  struct nvdimm *nvdimm,
++				  struct nvdimm_bus *nvdimm_bus)
+ {
+ 	struct nd_mapping_desc mapping;
+ 	struct nd_region_desc ndr_desc;
+ 	struct nd_interleave_set *nd_set;
+ 	int nid = phys_to_target_node(res->start);
  
- 	pdev->dev.parent = host;
--	pdev->dev.numa_node = numa_map_to_online_node(target_nid);
-+	set_dev_node(&pdev->dev, numa_map_to_online_node(target_nid));
- 	info = (struct memregion_info) {
- 		.target_node = target_nid,
- 		.range = {
+-	nd_set = kzalloc_obj(*nd_set);
++	nd_set = devm_kzalloc_obj(dev, *nd_set);
+ 	if (!nd_set)
+ 		return -ENOMEM;
+ 
+@@ -62,34 +62,28 @@ static int ramdax_register_region(struct resource *res,
+ 	ndr_desc.nd_set = nd_set;
+ 
+ 	if (!nvdimm_pmem_region_create(nvdimm_bus, &ndr_desc))
+-		goto err_free_nd_set;
++		return -ENXIO;
+ 
+ 	return 0;
+-
+-err_free_nd_set:
+-	kfree(nd_set);
+-	return -ENXIO;
+ }
+ 
+ static int ramdax_register_dimm(struct resource *res, void *data)
+ {
++	struct device *dev = data;
++	struct nvdimm_bus *nvdimm_bus = dev_get_drvdata(dev);
+ 	resource_size_t start = res->start;
+ 	resource_size_t size = resource_size(res);
+ 	unsigned long flags = 0, cmd_mask = 0;
+-	struct nvdimm_bus *nvdimm_bus = data;
+ 	struct ramdax_dimm *dimm;
+-	int err;
+ 
+-	dimm = kzalloc_obj(*dimm);
++	dimm = devm_kzalloc_obj(dev, *dimm);
+ 	if (!dimm)
+ 		return -ENOMEM;
+ 
+-	dimm->label_area = memremap(start + size - LABEL_AREA_SIZE,
+-				    LABEL_AREA_SIZE, MEMREMAP_WB);
+-	if (!dimm->label_area) {
+-		err = -ENOMEM;
+-		goto err_free_dimm;
+-	}
++	dimm->label_area = devm_memremap(dev, start + size - LABEL_AREA_SIZE,
++					 LABEL_AREA_SIZE, MEMREMAP_WB);
++	if (IS_ERR(dimm->label_area))
++		return PTR_ERR(dimm->label_area);
+ 
+ 	set_bit(NDD_LABELING, &flags);
+ 	set_bit(NDD_REGISTER_SYNC, &flags);
+@@ -99,24 +93,10 @@ static int ramdax_register_dimm(struct resource *res, void *data)
+ 	dimm->nvdimm = nvdimm_create(nvdimm_bus, dimm,
+ 				     /* dimm_attribute_groups */ NULL,
+ 				     flags, cmd_mask, 0, NULL);
+-	if (!dimm->nvdimm) {
+-		err = -ENOMEM;
+-		goto err_unmap_label;
+-	}
+-
+-	err = ramdax_register_region(res, dimm->nvdimm, nvdimm_bus);
+-	if (err)
+-		goto err_remove_nvdimm;
+-
+-	return 0;
++	if (!dimm->nvdimm)
++		return -ENOMEM;
+ 
+-err_remove_nvdimm:
+-	nvdimm_delete(dimm->nvdimm);
+-err_unmap_label:
+-	memunmap(dimm->label_area);
+-err_free_dimm:
+-	kfree(dimm);
+-	return err;
++	return ramdax_register_region(dev, res, dimm->nvdimm, nvdimm_bus);
+ }
+ 
+ static int ramdax_get_config_size(struct nvdimm *nvdimm, int buf_len,
+@@ -210,60 +190,45 @@ static const struct of_device_id ramdax_of_matches[] = {
+ };
+ #endif
+ 
+-static int ramdax_probe_of(struct platform_device *pdev,
+-		struct nvdimm_bus *bus, struct device_node *np)
+-{
+-	int err;
+-
+-	if (!of_match_node(ramdax_of_matches, np))
+-		return -ENODEV;
+-
+-	for (int i = 0; i < pdev->num_resources; i++) {
+-		err = ramdax_register_dimm(&pdev->resource[i], bus);
+-		if (err)
+-			goto err_unregister;
+-	}
+-
+-	return 0;
+-
+-err_unregister:
+-	/*
+-	 * FIXME: should we unregister the dimms that were registered
+-	 * successfully
+-	 */
+-	return err;
+-}
+-
+ static int ramdax_probe(struct platform_device *pdev)
+ {
+-	static struct nvdimm_bus_descriptor nd_desc;
+ 	struct device *dev = &pdev->dev;
++	struct device_node *np = dev_of_node(dev);
++	struct nvdimm_bus_descriptor *nd_desc;
+ 	struct nvdimm_bus *nvdimm_bus;
+-	struct device_node *np;
+-	int rc = -ENXIO;
++	int rc = -ENODEV;
++
++	if (np && !of_match_node(ramdax_of_matches, np))
++		return -ENODEV;
++
++	nd_desc = devm_kzalloc_obj(dev, *nd_desc);
++	if (!nd_desc)
++		return -ENOMEM;
+ 
+-	nd_desc.provider_name = "ramdax";
+-	nd_desc.module = THIS_MODULE;
+-	nd_desc.ndctl = ramdax_ctl;
+-	nvdimm_bus = nvdimm_bus_register(dev, &nd_desc);
++	nd_desc->provider_name = "ramdax";
++	nd_desc->module = THIS_MODULE;
++	nd_desc->of_node = np;
++	nd_desc->ndctl = ramdax_ctl;
++	nvdimm_bus = nvdimm_bus_register(dev, nd_desc);
+ 	if (!nvdimm_bus)
+-		goto err;
++		return -ENXIO;
+ 
+-	np = dev_of_node(&pdev->dev);
+-	if (np)
+-		rc = ramdax_probe_of(pdev, nvdimm_bus, np);
+-	else
++	platform_set_drvdata(pdev, nvdimm_bus);
++
++	if (np) {
++		for (unsigned int i = 0; i < pdev->num_resources; i++) {
++			rc = ramdax_register_dimm(&pdev->resource[i], dev);
++			if (rc)
++				break;
++		}
++	} else {
+ 		rc = walk_iomem_res_desc(IORES_DESC_PERSISTENT_MEMORY_LEGACY,
+-					 IORESOURCE_MEM, 0, -1, nvdimm_bus,
++					 IORESOURCE_MEM, 0, -1, dev,
+ 					 ramdax_register_dimm);
++	}
+ 	if (rc)
+-		goto err;
++		nvdimm_bus_unregister(nvdimm_bus);
+ 
+-	platform_set_drvdata(pdev, nvdimm_bus);
+-
+-	return 0;
+-err:
+-	nvdimm_bus_unregister(nvdimm_bus);
+ 	return rc;
+ }
+ 
 
