@@ -1,129 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 923B3606A325
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8A46606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8762WTv
 Received: by kanga.kvack.org (Postfix)
-	id 6392F6B05E2; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
+	id 0FCDB6B0672; Wed,  2 Dec 2026 06:14:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5EA006B0672; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
+	id 0D4EF6B067E; Wed,  2 Dec 2026 06:14:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4D8A26B05EA; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
+	id F2C066B067F; Wed,  2 Dec 2026 06:14:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2227C6B0672
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id AD20240298
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:02:16 +0000 (UTC)
-X-FDA: 85498753872.12.846E1E4
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 86E2C6B0672
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:14:15 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1A9311202A5
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:14:15 +0000 (UTC)
+X-FDA: 85498784070.03.3B8A06E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 02B28C0005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oK+Bhps8;
-	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf25.hostedemail.com (Postfix) with ESMTP id 66DF8A000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:14:13 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U8762WTv;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796209335;
-	b=eNRY+8ie9Y1UAutGWY+5F/S89j0iZyetavGoCkL4VNwatxA7KyCUbiql1R3iGdjCGtfn8m
-	eEaYEhRDqZXnFg7e+itg4a/LqvmlbyM26brWW8zaixeAZxW5FGa5ugqEzfQhN6zLdEZm4G
-	q86KjhIZNm/Kmc6pGa1oYzo7Wjg88AU=
+	t=1796210053;
+	b=DpjRxQpXX7WVfGY/tTKCkV/D3lQuNOpJS0ZDvC0mITtPc9I8NpON56pX0z2kCs2w27nVtW
+	iUKlEX7NfzpA+LwdViJ1dXesZt9uEVf/YcJUb4qrgqXiEd4WqWCRxNixxotvP3VFtV2sW4
+	oXc1H4sW0GX/fNlg/owoJ36RqsZykMI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796209335;
+	s=arc-20220608; t=1796210053;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
-	b=i0itidmKZEXQWypYXcu9iSBLFeo1DKrzejNXy7c9NITSRrBn9AnQJbrJscvTg7MxLhPQBy
-	EDrtP+SLGbIIfX68SZrte9pH56ZYMGQxZmysfVQB5KsiU1dULV2PhmM2jaY7VO3qVn+Wf7
-	Sjea9DyiNM0rmQ8Sskt3c4mTcp09Qdw=
+	bh=d7Uvzzp3SR8Q0ESf0LGAjLXxxd8UGwcNk6ArtMo/JQY=;
+	b=VTCuoEPQoHOlThOLhpThWjAjykuSLVFzDcM+ZyqBqv1MBlHj20zFqT128OYEgQieWnT7TB
+	xA2p6zZpVp3Zi+uVZ4IO7lV+dqDzpbIzXU7kteVlovguK7EEw8FncGPRHGf67qMNBSjCRj
+	bf7V/6JhrPkre4v6bMdbSt2SgWc20EA=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oK+Bhps8;
-	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U8762WTv;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2B8154031E;
-	Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26F71F00919;
-	Wed,  2 Dec 2026 11:01:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4EE6844321;
+	Wed,  2 Dec 2026 11:14:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B7491F00893;
+	Wed,  2 Dec 2026 11:14:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796209333;
-	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oK+Bhps8N28HY3+9/kzZ6tIwXLbtyJIX9fQFobK/9IE4PVslFk5WaLBJqjVMGkrmn
-	 jJP6xoWAq0WTCyVrq98buSDEKiaeeWo6Q5rhHtoIWW0ak0elBZYu11bJt/b+QLOfHA
-	 QnJBx2X0xamRnSWNCyIYacaDAe2i4lZM73Wk1y3+VEx6HhTwoOwt38bUz+Xx2EanPE
-	 OsrYmvb1cMC9D72LaeSKiakMLcch3ICyfkJC3HGRgTUvqYY8qJTKqHKCnyKKuQR6wf
-	 X+DYPnzJJeTbSVqep7syBdHgX8JqYN8VCvVJ4z+BgZs9TzF+avQ9G43NI2+PmV0yy0
-	 aUsxO3wnJ3mMw==
-Date: Wed, 2 Dec 2026 12:01:52 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
-	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, SJ Park <sj@kernel.org>, 
-	Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
-	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
-	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	damon@lists.linux.dev, linux-trace-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use
- vma_flags_t
-Message-ID: <20261202-buche-abtropfen-uhrwerk-c21869630581@brauner>
-References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org>
- <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
+	s=k20260515; t=1796210052;
+	bh=d7Uvzzp3SR8Q0ESf0LGAjLXxxd8UGwcNk6ArtMo/JQY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=U8762WTvZji08h7Z0UB/Rh7lXRv8u5kZn/6y/VKO6J3G3tsaU2y44zIj0lR4TTlJs
+	 d+5f8c+b7CH3JnxxAzaVzlBwPLP1V9Mc7pCyIn67CXo891Jx9dKa0hTk4oNKQfAB9z
+	 9g7DbfU1d0gkg9CK6J1T0ob6C9x9WZmD9jrftOYg5AXimwLPL30RBFAW4IoH++B/Xm
+	 rb2BLARgeQ/B/12CKYzP27Mc+iKqLln5qUE5uVdHHaOrvhCV1YTAXE7sfuZBrCuDFV
+	 o3fIOWoRuVX0vqqSb6PlzsR4a+urNwZA/UObisMPwYCGajlGwv+PEGDyroyvgSTwJD
+	 wNUxfD17SNywg==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: rppt@kernel.org,  pasha.tatashin@soleen.com,  pratyush@kernel.org,
+  graf@amazon.com,  kexec@lists.infradead.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [PATCH v2 2/2] kho: drop the handover if preserved memory can't
+ be reserved
+In-Reply-To: <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
+	(Chris Down's message of "Tue, 01 Dec 2026 22:32:11 -0800")
+References: <cover.1796126791.git.chris@chrisdown.name>
+	<58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
+Date: Wed, 02 Dec 2026 11:14:08 +0000
+Message-ID: <2vxzfqwgue7z.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
+Content-Type: text/plain
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 02B28C0005
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 66DF8A000E
+X-Stat-Signature: aisonabqo6bhopbtk9ecx14f8zwoh1yf
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Stat-Signature: 9hs8tkx9hnjf98ub3d6cnk3om3p7hk35
-X-HE-Tag: 1796209334-679692
-X-HE-Meta: U2FsdGVkX18O97CxJbGlgGhvHDzbr7k4pexSZPvbn6wDIMm80aF+qRSoQLzxI71/AE255+DhazB3BdGsN8ZcgiPMt5WvGB33/ymZp/Eb/IYj3OKVbTfqmjeT1TOyeyV1eNo5E6Je5RCuLJsTkG9Rru0uFYfbTE0IXWeZuVcsZ0Jc57P0ChaLaxfP1q1AEY4Gqy7XRe8+QJo1ZrqKEPIauqE4kPfKiEUW6L3Hv3HWnTAm+XLwFoKdg4483ubRsJE9xYfeaMvx1v6A9ljRbeeRbmtOuNGCzKS6v0OLq5sxbAQRxjeIz4g3jwdat6GTZmNBL+Pvv2ZWzfBzfcu+4P6VpUgdX3wILQVz2SVgKBzcq72uMM+H0ttsnGlgoMTqED2tV4V8NR9fAXOr2xQ3p+EcBEcAxzQUSPnMIoKSw65ZHzTahkwbUGBmbPWiWVbj+PnhiJybyVn+H9uLCXr7g98U/wrECUAB9rG2iGROjZfdy9W8ntAY+qnZ/WRAe3C06nclagVDUPIMj4DtQ2XHF+W752f44QmsTmuMoUelm0+zr6oE8ZVGmzhEAeDEdkUKCmhc6HZnSVZd+97E8j9nMFAMHVr5gMRTEaEVWjNjATnzmJOw+UK5TKIamN8cZ0s77uQhcc2ILWoZLiPFW3N76D0zS8LqNlwRGJ326v1EjsiXGynTavPrk3rrq4qM2aQvVc2hxnOeEcD9Gj23o59RkBFzdi5Wsh1O7MxHFx9OzoM38ql6FnLWLQEbseKiDgfys5SNz2MNgV0zF2snZIg8pDjFaKPxCsWneIO/bjYQFoG7qfW9XouhF/1wCE+TpntoprRjvQfHgNx2Oes75jey2005ef2HA+JAOaSYnC99CsVjCEJ9jqcEJs58br5uDhxUrnmUV/rsTyInt9Br3LXF0nxaxVvfst0Z2Qd/8VGiKa2TNjj2M72R/B7aLsFhXNPDQZUJdH8G4reVElrEM6ig4vg
- BBIpQ1Jy
- SLaUyrhFkhmUIM7yh9Pfq6p4uo6c2FoNnri9QeTMVc8PvT5c4aCUHr0j+aCOZeWSSzrML4gy7h4vgUyWf0fQifsJe2j9dGXC4dPmKg3vf+lez0naNu/sDjugi09uvOBQelM2l1QGT08X+NWdqwttculkujs8Hn6Ka3HekXd/yZO8r6q+lI6KrIV8Ximl6cCuxbi+oXlJJrtt9thAfXWJ9IPtcqbIR1ptTbZtS7r2SHwkpUBZrmwtB9qQ4yuafuZm0Q4nWyu8sjyt9bqM7f0bgDaNXrgGE7TdCiJt/kgWijXRQC7gr5j8xmKPHwY96SA8h9WGLR7zn2XD22oeMNoNFja4Ivlty5zAOR2icTHkmC3lw1Ws/Ldn3mdCroDliirA4U2u7YQyS3btTJbj3w16yt6AywB9GzyavRcBMKrrvA+Yne6Han1Zy/8MRE8K+twVboxbzIpw7E7JmxTB6RfFw/WGLjAbfSVyLE1cGe1U9H5QChQB2LDXeBMeZItU1oG7/GpKXv+e0xJZ/4Fuiu3ppjJsQp9Y6CMJs8yO8VAXGtzXBIikye1Yc8dddZo2L4oUwCLckZh9SpsRJT90/3vWphFZeDmTFQdGQul60EuwpnVrg8p/O3HBIQ5ZEGYkRe1UrRHyKEgN+bI97i/HbP1RGycyNbzTG/ZaPZrCqeGZB4YiZ4qg=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796210053-415160
+X-HE-Meta: U2FsdGVkX1+0uTf++atqOUjyTY1Oz5YxDttOY/0SgsEXL3/FLEwIFfFIbx7YELz0PJ4dQtXBxnjNmXsDsQaJ+acb64p7q07s7ehx5zzW4HvsdAV2yxeChhonH3ufX1uG9kBQFkbB24WqFnFmMUj00N4kVm+1P8n/Z35qzM6yBUo9kCAoWjuC3BVn/EXFUDdEfT9sawNnzwCxUZIYHX8YOcl1d/ylUEM3qOB2qshILX8PWYl+56D03r44jacZVMS6OiUk7hhPisEBvznmsFkGXBlC7tvvuiYQVlJiio8ES9JaZcmt+A/JpFpKoZpuqA911MLPTk9z7unTi3e7PMUUoX1i8AVW13jrp97fww78wh87iEUCYyWlqURZqRCAAaRtQP3YsGRoDMoesLx80xe/+3OYNdISeL0A4wsdrK+AN/cnkGD+E8ONXrtsxQV7dg9TJDQRfvySaI6EN60AkQeUJ7N7hneeJy6JLjQtMDm4Wlp09iZmpLitF6iHa4Gwli4ctAJqdubKUBulm1err14xiuEuWZc5fdIobvXssU5NRrDENXBtX8FS6vYu+FehFfvLZYU4GLeazrgltzdPb0FC7V4jxylVPX5MQsjRZQm4fYIrJZ8OdGIk1HCe5igpG30nUuCBB/6bWPNAuCem6Da4s3tHkcPETB2hr0YcNsTn6GvrqEaoXMNMQ26EYkKZjBVNfVtVE3wImQCYZmPoASS/GZNbasahDAKuM79hEfeuj33mQsUWIzo+KEtaQYvC6hwnUdly+uGfVZBXdaHAfbATKggr9vKxpnq/GFXXdYuQB7TXZL2RYtFo6l5C/pAKzaYv3RH/8zv3QgUvtqdL7tWdLPe1YW+lHKSKc6P/ZTCSzFMMntwXYZvqty4Kvd3fg0ilji1jf4S/ovFKF9DB0BbAKECujO4LiYQr+0IG/91D6+Tg/SX4+7X2O/R1J8NlFWjpFTlFLvyqR/+4qswcgox
+ b6HoKUS1
+ +0qKChljhyWuP9EqNvIsLen5Pw1dN1X+SBsxjBJBT5jzgcwjlgVMkxTg/Ma3c+TXZYK3n1FK6z15YSs4/bSFPjvgIXu0PcdlCEmqPQ7pkl8nj3RpgIHJW0qZhjyY3F2EifKRFCa2bEiWpk2Z9z2JUiBRfrgzTxCixVEW7wd7HUZdhSTCparLW9zDjjAXurEoElCvtMe0LzR5sIA56rtoH7iv8yB9aBdEhR7ckicMVo/AYREDfSyF8ibPo0jT94ChIRj8WrF+Mw6EmMsvLksedYTKXdUZao/QGVEakxNo3dKg3Pequ0vdmTxdroaUeu8UqJnUbe0dGoIpIjLdJv2JIs4d1rUAolQiEVyr/2uuM6+nghq3I+oq9yG5zigc23jPg1oJbZK8gM4pMVmDt3LGwKeEIFx++4J3/WjAYXhjdgy2XRgzY1OQj99xZ/9isWdU4WEhAWmArEM9gaCf4VwQ4GxHgkA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,18 +98,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 05:07:57PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
-> determining how much of a VMA to dump.
-> 
-> The flags copied into struct core_vma_metadata remain legacy flags as they
-> are consumed by the binfmt handlers.
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Lance Yang <lance.yang@linux.dev>
-> ---
+On Tue, Dec 01 2026, Chris Down wrote:
 
-Reviewed-by: Christian Brauner <brauner@kernel.org>
+> kho_preserved_memory_reserve() reserves each range of preserved memory
+> in memblock and marks it noinit, but ignores both return values. Either
+> can fail when memblock has to grow its reserved array and can't find
+> room for the new one, which is unlikely but possible. The boot then
+> goes on as if the range were reserved, and two things can follow:
+>
+> - If the reservation failed, memblock_free_all() hands the range to the
+>   page allocator with the previous kernel's data still in it, while its
+>   KHO user still expects to restore it. A memfd preserved through LUO
+>   can then get back pages that belong to someone else. Oh dear!
+> - If only the noinit marking failed, the struct pages can be
+>   initialised later, wiping the KHO magic, so restoring the range fails.
+>
+> Let's return the error instead. The walk then stops, and
+> kho_mem_retrieve() logs the failure and drops the handover. The boot
+> carries on without it. Ranges that the walk had already reserved stay
+> reserved, since freeing them would need the same array growth that
+> just failed. The rest of the preserved memory is released like any
+> other free memory.
+>
+> reserve_mem= revives its regions from the handover before
+> mm_core_init(), and relies on the walk to reserve them. They have to
+> stay reserved when the handover is dropped, so make
+> reserve_mem_kho_revive() reserve its region itself.
+>
+> Fixes: fc33e4b44b27 ("kexec: enable KHO support for memory preservation")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  kernel/liveupdate/kho_core.c | 18 +++++++++++++++---
+>  mm/memblock.c                |  8 ++++++++
+>  2 files changed, 23 insertions(+), 3 deletions(-)
+>
+[...]
+> diff --git a/mm/memblock.c b/mm/memblock.c
+> index a450092a80fb..7b29b657a348 100644
+> --- a/mm/memblock.c
+> +++ b/mm/memblock.c
+> @@ -2746,6 +2746,14 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+>  		return false;
+>  	}
+>  
+> +	/* KHO reserves preserved memory, but not if it drops the handover. */
+
+Nit: I find this comment hard to read. 
+
+Perhaps:
+
+    KHO reserves the preserved memory, but that happens later. Handover
+    failures can leave it unreserved.
+
+Or something to the tune of this?
+
+Other than this,
+
+Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
+
+> +	err = memblock_reserve(*p_start, size);
+> +	if (err) {
+> +		pr_warn("KHO reserve-mem '%s' could not be reserved: %d\n",
+> +			name, err);
+> +		return false;
+> +	}
+> +
+>  	reserved_mem_add(*p_start, size, name);
+>  	pr_info("Revived memory reservation '%s' from KHO\n", name);
+
+-- 
+Regards,
+Pratyush Yadav
 
