@@ -1,85 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18B08606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5E07606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 16:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HW0OaQKi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RoZXIi
 Received: by kanga.kvack.org (Postfix)
-	id CA7D36B0617; Wed,  2 Dec 2026 11:54:10 -0500 (EST)
+	id A37846B062E; Wed,  2 Dec 2026 11:54:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C58DC6B061B; Wed,  2 Dec 2026 11:54:10 -0500 (EST)
+	id A0FAE6B065D; Wed,  2 Dec 2026 11:54:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B202E6B0629; Wed,  2 Dec 2026 11:54:10 -0500 (EST)
+	id 8D7CA6B065F; Wed,  2 Dec 2026 11:54:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 857F66B0617
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:54:10 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DB906C040B
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:54:09 +0000 (UTC)
-X-FDA: 85499640618.14.4F37033
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 580BE6B062E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:54:18 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D39911C375A
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:54:17 +0000 (UTC)
+X-FDA: 85499640954.07.DDAF1AD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 0DA152000E
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:54:07 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HW0OaQKi;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 04290C000E
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 16:54:15 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O5RoZXIi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796230448;
-	b=Zp7xyJl1J08M0bcHhraEar8LK1tdgLy4AmvtXJgOhBtppdaBPbeEFTzkVQIW8FZNM/T9lo
-	yc32ok3yCAtQIB7GZ1g9YQm7uJVghOxhA43AG56AGfABzN3te7WqIg1GidQKdA9y7c2CiW
-	cd9XAJma4iA7w4G7xFGKwByFcsO9BZk=
+	t=1796230456;
+	b=ju8wmjI2fp9PnLG3TUNIexRMcXGMpix4xf6aGC4uv55SLhssrG9Aa3/0At04aG5+I/uqVG
+	vQKfQtQHvIpnZ7NXCCoXXjx2RAR2UPkUnP9ZxZ29N+dYfUICY7Ywj3X5alK74PXTBrDF7m
+	buf44yjLj4F7fooMUetDVMsWmON+T/o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796230448;
+	s=arc-20220608; t=1796230456;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KEXEMMrvVBQV3Lvww542s7IflXOHJo9wD7i6Cx0aPeA=;
-	b=T4cqfuJsVLTqMwMTkrmH4yF9cIwBdJ8DsIpxIM/zHWIL1opfIS2KdcB5K5RcI+DqMbUg71
-	EtIRrcSHJSKzyr48gkp2Qawe/ZFjGXVSbnZamT0LsVZ7fmgXRxdPbIYZZKLY1UapfYVOMX
-	NMnOi5fY0AUZ4hhMpR0WVbav/rxzmA8=
+	bh=8DZsj6vKfUgm3RLlj3AJZnYLvsCWOaHSMm3qOPa8U4E=;
+	b=JUn5mS5aLy+s7/aAtQXqZmpmu8ei/0nYVlYBijr1kcShKlJhkwEQwYNSWXmafTQ1UMivzL
+	VqbV1Ul3XdUny3+UKw+R8zRJ2YY71tCeY+2hrvmVHHlaRul5aCyTCX3Q7MizDv0zxlayl7
+	UC1gurDw8tTcfB4vkzH7knOlSEjQ6CY=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HW0OaQKi;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O5RoZXIi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5C87B400EC;
-	Wed,  2 Dec 2026 16:54:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954DD1F00897;
-	Wed,  2 Dec 2026 16:53:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 447AD408C2;
+	Wed,  2 Dec 2026 16:54:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F1C1F00893;
+	Wed,  2 Dec 2026 16:54:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230446;
-	bh=KEXEMMrvVBQV3Lvww542s7IflXOHJo9wD7i6Cx0aPeA=;
+	s=k20260515; t=1796230455;
+	bh=8DZsj6vKfUgm3RLlj3AJZnYLvsCWOaHSMm3qOPa8U4E=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HW0OaQKiSrjm1xaB5/sDbweMiFn03S3EAXk4vEYQnxwUjp4xc1nSjFEWmQPw4itVC
-	 vwPF8Gq8/JF7HN2yePtWjJkc9HbeiQNI9sjHyNzCo+GsWF2lZty2Jmxh28YNz/8eDB
-	 O7cz9LSCC9fOKJZi2EXZamq6tBmrvQHdg9BZBP9LqvYCl+/mRoW9N0sWcZO23jceES
-	 GnFYnKBUb5tcwI9qZDFmvDagIxbZrf6Lf5xzj/hhFZvsydoaf5qau+9kY7IDa8Ffxf
-	 6ZLFP3N9uIRsXBnAeWN3S58EgFoqyHI/qcb+WQkh5c9hZxPxeqDIEdl78AN4Xs3iR9
-	 Wxbgad0zk20vw==
-Message-ID: <b6e83318-7964-45a5-8fca-5ff9c755d5a3@kernel.org>
-Date: Wed, 2 Dec 2026 17:53:54 +0100
+	b=O5RoZXIiTjfG/LAvABugkDlv0JGaKLaLSHEUoc33coOmwu0k2reBJdrYLBaEK/oIz
+	 supTnkMWo+ALYKAYa7c9CtXaac9dzBqGO6sRf5fWSK0ujyYetVVbi0qLRC4t0CgeIq
+	 SFAPvdqKfjAYydlkM73ytqLFs5mLUiOeIlx0J0R/AMMGyjI48O/if1WZLy0RKIDxlS
+	 ivE0TcaVRRbqIziwR0rKC7uphI1lNLvS+xO2rZapPLJ3R+9qUf8h8C8pOeNYJXYRRf
+	 HGMyljwNNWMm17ubVUlagQ8ULcsUI+hk764w/LBWVifB/3aDc2zv0W2uNaWbwmOQzI
+	 OWDL4y7k3jPdg==
+Message-ID: <10fdd97b-663a-4791-8658-02389eeba862@kernel.org>
+Date: Wed, 2 Dec 2026 17:54:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 2/3] mm/page_alloc: only free healthy pages in
- high-order folio
-To: Jiaqi Yan <jiaqiyan@google.com>, linmiaohe@huawei.com, vbabka@kernel.org
-Cc: osalvador@kernel.org, ljs@kernel.org, ziy@nvidia.com,
- harry.yoo@oracle.com, willy@infradead.org, osalvador@suse.de,
- jackmanb@google.com, hannes@cmpxchg.org, nao.horiguchi@gmail.com,
- william.roche@oracle.com, tony.luck@intel.com, wangkefeng.wang@huawei.com,
- jane.chu@oracle.com, akpm@linux-foundation.org, muchun.song@linux.dev,
- liam@infradead.org, rientjes@google.com, duenwen@google.com,
- jthoughton@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- vbabka@suse.cz, rppt@kernel.org, shuah@kernel.org, surenb@google.com,
- mhocko@suse.com, boudewijn@delta-utec.com
-References: <20261110053331.2708996-1-jiaqiyan@google.com>
- <20261110053331.2708996-3-jiaqiyan@google.com>
+Subject: Re: [PATCH] mm/fake-numa: fix leak of the distance table copy on
+ errors
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261202164612.1573222-1-rppt@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -126,21 +118,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261110053331.2708996-3-jiaqiyan@google.com>
+In-Reply-To: <20261202164612.1573222-1-rppt@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 0DA152000E
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: srbsa58qdcujdje1iwx8jrgoznp9mwja
+X-Rspamd-Queue-Id: 04290C000E
+X-Rspamd-Server: rspam02
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: 6qjgyg8gsy9rgoq35g6nb5nmwrcqyjq5
-X-HE-Tag: 1796230447-249340
-X-HE-Meta: U2FsdGVkX18USVP3wv0uFUU2TW8R6NJ7X42895g8F7T8g22Ies0e5i3mV0a/WJHLf1P1eDJWyK5zcNbjAWzcU7UCtvGbd6rmz/JGMep7Bd2/Rjqc834iyNdW5axKZ43jwvaX6afTJG16DwJhUjHKg/iNtfmnBvVOgmaPnwxxGE4YDpqkxKmfzaOjhjdSZ19HTjY4oNYpIy2z96GW3PrWiLFZrQv5d/Rc9JcNKW9rzk8vIhU4lLvA8gS5dNYfmjh/qTetjzhKjelWfV4JOyH962bB5HuSLr+/PoVCaUQ+Z4Z1vbcWTKNdK2ZHECdyA6DPZewDn93kVeVwUpXkCFV78jxu773hFjzYgDKJogfN9OTcSUzTd3HL0fAyADiM0U8OvnAjqcptX+7RwuYE/W/w9/MgzQd0ec+VdNLA7dXzGoopqu5LpnlvZ7uxRGRvSx2UmLJRZoSxWIg0qvnXuvmTx2FBevSakwnF4zM2368oKjSscmQjltnRY57aVNsEGDEqz14TzdgQ4vuTqjMfZWUn4rOEh8ptdW+WjdRmUgl3DoLqWWO962tMxIrgfCj1Z9XeLXUV50madSD3i6qGROnxWHjvgj3ajXDNtf51NbJq2dyv09romF4X6I74bvEpPnKT8/be/5Eqt3axcLguVvlcaU8oy65MjqPdqtua0IYZp1Q6dcXRFHAM/JrLm+Gb34M+Vv80M4u3SxS0/zjvUjsC6gPANadAC3C79O7P6xNQFT8gAcGX3CjyYs2MfyLdgcQ+4SX6ayrquRDjHorcf9Pa0fbaPpFmuKAJwua3nbMLo7kRO62V9ohd2/YtKMt+G6ftHyvXgtNC/3o1z/oqANRlJxIiQ7m872lfXxSyJuyBidfsb1TlM9oTKS+DP3eSnktduJhkf9PFgs3sZBt4cizQytIvDmeHd2YmB+HUKLEISDMcaqEPVJX/7y2kVNqA3Z5ga1tD76TNVK6KHZnIk3Z
- RjgSziOA
- v1hOBpoNZ1K2DaQo0JrTB4g4UZfze7eXtmtyhGHSaB6zH5VPGwpV+pNEABidM5ZxnNiasz426iMDT1LygyrDx1r5zzQll3a99kRrBbiXRJ+AwltSjOLDDbgxZRZPoH+rttKcHexSIVyxi0U/nUz8e0Bufzb5HE5ckEKvSEf9Tmu1jl8rKMKNCLgmdNDNyz6v/1gb2VAz3aIQHJrCgQL/tK0vAOMVlNw0CnSm+OE1UUUqDT13Mj61Jiw5SLZJyTKpoQEdb0jl5uBzl27xg7C1veL64dXuOnUFBI7iG17omaLhwXtqsrl2dLw2aD8yXyChtjXOWYaOEZU6UGmQgKTK6uEggxEwC4hJ8gOxoHmPffjLihRVQ6mcYysCReO2dK3ZyWnE0FYn1HJgrgOLS9OnN+4z3H1eD2pfBB7m4S3E3yHy+HeKRdfBMl7Nwzu8EVZLQzPZ8QDMH4vnAkjmEVnqZpEcmgabryxgUBWO4P4rRdYCcNNJOck30vMKpTHHk2osDT8WA9eghGEFL8dQXBp49/bevTN7h+ANrXlSM4tIatuih5YpCGOnuUB/dRTk9HgkH1TApFNZGQzAeXRGmUNI7uDaH2etCITu5iXlcuCCGnvP26XyXl6+aFPhTZWXCajugWkinEmwmxL+90a392dblujVODTiKhdaXzjwMgKUD/FZLMbY+itojKM5/W4fO9UYIilA4
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796230455-413142
+X-HE-Meta: U2FsdGVkX18iZxO24H+3170LPIjl8ohXxt33ScRuE4i7e2R0NYLEkHtZJTv+usQSz37WXr53X9TpESkBgWwTHdIa7HBxSwUgn/XXeJjfWSukeqC6IrSl+M6U56RtelefpktTHsCZifHS+szTzHxt24kLvDH9kUD0pIpq0sT/csa3lZbrbZPF+BJi97vo0Vihd9eDKFqbj8eisuJI+9A5XcjaXF6qNzf6fVI7KI2QIHm1ilIT4iBgRK3RzxMLjkOBRVW58QCS5bPXxsN3Wqedv3NzlLr+TVWHeBbDM0TfGUXOyTLC0vaM7RWflx8ZqwFI6k7+EoxeTy4EHmIzDwcMtg8miAYgzyKtoDDkIHQqfRQAOZIROS6WLXOKRpEt3o+Vp06XI/NlI2mq4dl+Zezx2W61gcRMqpLycPP8LXTnvdc4L2tvM+94yEpLyRxrQ3LJGTHobEPIO4HaZXCg+he+lfiYOaI07Jjpw04cInmh3zJMutulTMa0Q9crVAeCU33wclurw58jZlEVzB8oAu+rjGoHoZqsUElDcE7v/z59/agh3CMv6+RTc5xTQpUeF/WaekBaElwR/QnjRoV0J9wU20RhQWe/WloVyZ2yx2raILEOalixVcn1Pe2i1gyl3gInG3ksmnb9lkUUfrzOAVP9bB9G/r1xp9SfUdkgkSS4KpG7LW5gzsrNV8/81cW2H9U5fEqEgHC7BrVqZWiWnPYj8ikN0Aos4jSRXEzLwtQFQvS4L6m9/Ev0Y1aq/y8yAtk7WPJ4fqw/oCVvjWTJTU80E5kI7+jzl/6tfHDCG1V2IPzSNSPulpT54ZxkfLIhF3qTmXhCjuo8x1WgWFIg2o4PKX3mA8D2cuZG0bNvtGblCle7//MgNxFCTsb6kcoHdSMAyK0SuSR1NYe9m5dFRPNMTWiHjLe1UQXdxRY57fS6YkhxHAFNCRwovD0tKcyJRhRWuWfSmoyPc4T5AgeoP6/
+ 7FVo7GSq
+ CrVnKhKlZzJ07ufSg2DO42gjW4yzlnJCMbQPaXnrUbDuc/VPV2+ASRu8dptiqK+huDF78mHTbogJVPeeLxcA7Pw0Fa/GMjfNqWq73CGHrho4cdyh4bqwj/oLywupZKqp7hC87Bg7Sr9bPNC5Ahq2lba+Sr8bx2lFqS1p+JXiz60de3iZHsjn4XRP7QKeRwIILZ1DcQ3Lfqp+3v6jQ0ERIXJSrgkhe4BUlex5XX0aa4MGNAciQ2KQexzJegILbQomlRid5axDtAMEVNCC842IYnLdTxzpUBfe1lZkmcsbmL4hAO5AXtkE+kdtfsmM/pIBiihIP+M6q1CnPxELU7tzBka+dkuV9yz+z4TdWBLjMY6HVAKGTKYvoQVMkArVn0Sko/YgxG7MFy2ZwWKIVsZMjQsCP952LhvRw8npBDdZLSO376MbgJkRLTvIDU8+MqxEoShAzAoIeSEsND1rzK9OFkxSpjV2LvdgwTeYLBtycc4WzEbZDMIW9wC3xCoz1XaMeDP6s7n3bc0fJeypQkBe9BRLNTZUawyKP/Vl9bxVlKogfwLRYIJzjS/CriThPRd+Qup6O
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,67 +141,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/10/26 06:33, Jiaqi Yan wrote:
-> At the end of dissolve_free_hugetlb_folio(), a free HugeTLB folio
-> becomes non-HugeTLB, and it is released to buddy allocator as a
-> high-order folio, e.g. a folio that contains 262144 pages if the
-> folio was a 1G HugeTLB hugepage.
+On 12/2/26 17:46, Mike Rapoport wrote:
+> From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 > 
-> This is problematic if the HugeTLB hugepage contained HWPoison
-> subpages. In that case, since buddy allocator does not check
-> HWPoison for non-zero-order folio, the raw HWPoison page can be
-> given out with its buddy page and be re-used by either kernel or
-> userspace.
+> numa_emulation() copies the physical distance table before calling
+> fix_pxm_node_maps(), but if fix_pxm_node_maps() fails, the copy is never
+> freed.
 > 
-> Memory failure recovery (MFR) in kernel does attempt to take raw
-> HWPoison page off buddy allocator after
-> dissolve_free_hugetlb_folio(). However, there is always a time
-> window between dissolve_free_hugetlb_folio() frees a HWPoison
-> high-order folio to buddy allocator and MFR takes HWPoison raw page
-> off buddy allocator. Worse, a free HWPoison HugeTLB folio can also
-> be dissolved outside of MFR, e.g. when shrinking the HugeTLB pool,
-> and then nobody takes its HWPoison pages off buddy allocator.
+> This only happens with numa=fake= setups that fix_pxm_node_maps() already
+> warns about, and leaks a single page on systems with up to 64 nodes.
 > 
-> Another similar situation is when a transparent huge page (THP)
-> runs into memory failure but splitting failed. Such THP will
-> eventually be released to buddy allocator when owning userspace
-> processes are gone, but with certain subpages having HWPoison.
+> Free the copy at no_emu. memblock_free() ignores NULL, so this is safe for
+> the errors that happen before the table is copied.
 > 
-> One obvious way to avoid these problems is to always check
-> PageHWPoison() when allocating pages, which check_new_pages() only
-> does if page sanity checks are enabled. However, it is against the
-> past efforts to reduce sanity check overhead [1,2,3].
-> 
-> Instead, keep HWPoison pages out of buddy allocator when freeing a
-> high-order folio. __free_pages_prepare() already walks through all
-> tail pages of a high-order folio to check and clear their flags, so
-> counting PageHWPoison() pages in that loop is cheap, as pointed out
-> by David Hildenbrand [4]. Unlike PG_has_hwpoisoned, which is only
-> maintained for THP, this catches HWPoison pages in any high-order
-> folio, including dissolved HugeTLB folios.
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/bug/linux-96a473a0-2815-4091-910e-970513fa6467
+> Fixes: 63db8170bf34 ("mm/fake-numa: allow later numa node hotplug")
+> ---
 
-So thinking about this again (and hating the diffstat with passion) I think a
-better temporary approach (until we sort this all out properly, eventually, ...
-:) ) would be to set PG_has_hwpoisoned also for hugetlb.
-
-I think your previous patches did that for dissolved hugetlb folios ...
-
-Didn't Willy have some patches to do it properly for hugetlb? Yes indeed:
-
-https://lore.kernel.org/all/20260805210557.1118966-9-willy@infradead.org/
-
-Likely we could do it more minimally for the purpose of this stuff here by just
-setting the flag?
-
-Then, as a quick, less intrusive fix, exclude the entire thing from the buddy.
-Don't free individual pages. Just stop that memory from reuse for now.
-
-Of course, we might also be able to do that with PageHWPoison, but
-PG_has_hwpoisoned would be a lot cleaner.
-
-I don't think we want all that complicated "free parts of a broken folio" in a
-commit that actually fixes something real (using hugetlb folios and handing them
-back out again).
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
