@@ -1,95 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 394E2606A31A
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 10:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 923B3606A325
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdKk7AnR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8
 Received: by kanga.kvack.org (Postfix)
-	id 5E4946B0681; Wed,  2 Dec 2026 05:59:12 -0500 (EST)
+	id 6392F6B05E2; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 594EE6B0684; Wed,  2 Dec 2026 05:59:12 -0500 (EST)
+	id 5EA006B0672; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4ABBA6B0685; Wed,  2 Dec 2026 05:59:12 -0500 (EST)
+	id 4D8A26B05EA; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CDFC66B0681
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 05:59:11 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6410B40291
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:59:06 +0000 (UTC)
-X-FDA: 85498745892.03.D9A9103
+	by kanga.kvack.org (Postfix) with ESMTP id 2227C6B0672
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:02:17 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id AD20240298
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:02:16 +0000 (UTC)
+X-FDA: 85498753872.12.846E1E4
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id C4A8640005
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:59:04 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CdKk7AnR;
-	spf=pass (imf17.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org;
+	by imf28.hostedemail.com (Postfix) with ESMTP id 02B28C0005
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oK+Bhps8;
+	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796209144;
-	b=t041XlE/Eirg11jAhIcTs8+HAymXFl2eDtq4IeueeAk+1iZykwD4//HXDQPsNNHQPgGCxn
-	uKKMHL4WHJI9VemRqDAtGVnLhjGqIg5YdCCz0Eqxp8665UbtL+DE4BdVmybPkfG90Xc+kH
-	Bn+Ew7rvrvVCcVzigfDtkHnparha/SY=
+	t=1796209335;
+	b=eNRY+8ie9Y1UAutGWY+5F/S89j0iZyetavGoCkL4VNwatxA7KyCUbiql1R3iGdjCGtfn8m
+	eEaYEhRDqZXnFg7e+itg4a/LqvmlbyM26brWW8zaixeAZxW5FGa5ugqEzfQhN6zLdEZm4G
+	q86KjhIZNm/Kmc6pGa1oYzo7Wjg88AU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796209144;
+	s=arc-20220608; t=1796209335;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JPxE3S8G5XsvRzeRTLGd+G/IODPjwtlxgHGcZBJZAps=;
-	b=AponomQiOlDDCs6oZUZxjeBYRMMdcT8C+Eh9a67+XDwKGvI06AQpoRJ9FjMf/7IBLEOTMe
-	iHk+u/5KZHHyUN+PqyZlbHFCb/MYqFuZWgmca9z0pIEVR1M17WxfDHcOs0oD3s5IGPzcsf
-	rKjTjajjDX1FJlQOR09dWneG4PA2bac=
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	b=i0itidmKZEXQWypYXcu9iSBLFeo1DKrzejNXy7c9NITSRrBn9AnQJbrJscvTg7MxLhPQBy
+	EDrtP+SLGbIIfX68SZrte9pH56ZYMGQxZmysfVQB5KsiU1dULV2PhmM2jaY7VO3qVn+Wf7
+	Sjea9DyiNM0rmQ8Sskt3c4mTcp09Qdw=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CdKk7AnR;
-	spf=pass (imf17.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oK+Bhps8;
+	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BFC2C4074C;
-	Wed,  2 Dec 2026 10:59:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05671F00896;
-	Wed,  2 Dec 2026 10:59:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2B8154031E;
+	Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26F71F00919;
+	Wed,  2 Dec 2026 11:01:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796209143;
-	bh=JPxE3S8G5XsvRzeRTLGd+G/IODPjwtlxgHGcZBJZAps=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=CdKk7AnRuhFw+Ro8BeOTB6qctktnOhFCRBgsRflg2eVwGqdPLSW3nsC2N6UPRggNb
-	 l2/qZ7/8i4XSup7lyE3huLFWPkzBDGXBQpSMTBzX9JoQQ1GT0UjPFiLI/5U28s9RXH
-	 Pn1eWv90yjJQw0dw3ACCbxGAf5vd7Xcdk+OpgOOcZdlwB9LQBqFhIdRfdbSE1tTBS4
-	 ErnU3PZShqceTZ/4hUhr598SnjRc2jsHbzSGVzC533VLM0wIIIhmIEt96nfOgvt2cH
-	 ikS6TjnEoTDaib11zneVCjkpHWhx7Evez8iuQt9ypE93P3bmqacJPvSBB9NgbIWvpA
-	 1+Vy6VU6ckc3A==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: rppt@kernel.org,  pasha.tatashin@soleen.com,  pratyush@kernel.org,
-  graf@amazon.com,  kexec@lists.infradead.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [PATCH v2 1/2] kho: skip bootmem setup in kho_init() if bootmem
- was inherited
-In-Reply-To: <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
-	(Chris Down's message of "Tue, 01 Dec 2026 22:32:09 -0800")
-References: <cover.1796126791.git.chris@chrisdown.name>
-	<ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
-Date: Wed, 02 Dec 2026 10:59:00 +0000
-Message-ID: <2vxzmrqouex7.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1796209333;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK+Bhps8N28HY3+9/kzZ6tIwXLbtyJIX9fQFobK/9IE4PVslFk5WaLBJqjVMGkrmn
+	 jJP6xoWAq0WTCyVrq98buSDEKiaeeWo6Q5rhHtoIWW0ak0elBZYu11bJt/b+QLOfHA
+	 QnJBx2X0xamRnSWNCyIYacaDAe2i4lZM73Wk1y3+VEx6HhTwoOwt38bUz+Xx2EanPE
+	 OsrYmvb1cMC9D72LaeSKiakMLcch3ICyfkJC3HGRgTUvqYY8qJTKqHKCnyKKuQR6wf
+	 X+DYPnzJJeTbSVqep7syBdHgX8JqYN8VCvVJ4z+BgZs9TzF+avQ9G43NI2+PmV0yy0
+	 aUsxO3wnJ3mMw==
+Date: Wed, 2 Dec 2026 12:01:52 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, SJ Park <sj@kernel.org>, 
+	Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
+	damon@lists.linux.dev, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use
+ vma_flags_t
+Message-ID: <20261202-buche-abtropfen-uhrwerk-c21869630581@brauner>
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org>
+ <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: C4A8640005
-X-Stat-Signature: cyxro5qu8msy3x567aiepcbquos3muhg
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 X-Rspam-User:
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 02B28C0005
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796209144-350443
-X-HE-Meta: U2FsdGVkX1/jZCya2Qn4x542v9fXe4kZN34XDLEki+ahC2Ic7oQKn+0A88e7N1bq0R2mZLXphBfcqFsS7ducEfxTfCHYH22Zo+JAXOhLE9GREXv7HexmhQRz2sRfrWzEovL+0dsmCx/e8zbYywwVXHikiqBwbz+Mu2EWKOWB8a4oxBRNPvpe8KfJeCmlyHBxCxFSBvHB3iwBxWNXJmvmJX5A5hs2f9uEYWEqwSyBrQL99w+8XEw6XtQpepNEuTjwtFKx61fHOQJxe1yMyC3IfFzmH9GJ1DmPwtGU1lBLA4svzlICJpI9VlmZJSy6AIanliPfSszd5snRum66PHuMwWUVUeUaYbFX54AOTmTvkB1lmgxxVcVpY5L8X2z3gtZxjMoTB/dTMahLT7wm5iZRXFqe0yVhiAzLjiLPw3UCVr24MRu0U0HeZCdEyH0Nn6f4yRT2Y9DWw43pqIgSiEj5HGRzjbCLDlw+MjZWNuLdRIToB5EeqzUeA6fFpYIe1UcwNHdGZDagHhKmH1lKSiXoUSuGRoP5NFd3aXx47cgRV1hEvxMZPSOoL/cdIh3QYzq66JdCaf74SVqk567sRjg/sXQVAy6GvM32hRhn1DsYCbh4uxD4ybvRqe+74lJozDIKwaQOuGaBrDuDbELHfjcg6IzQrT/TUMYs8Imtz82vt/a3kSCRmOOQd9wzzE3FmZMH6gSmhxpD+N3pFNMzoLaZdZAO9fKCmuWUsDFlpPSG999po9Mu2B16JR0egfEqZM+SW8W4vgqwe3N9UZDTMsZt093bf2HT07P6r5WcY1fcJ9I6lpAhnIAHMRFfekbOVDQQIbObNzr6l+3n2iJHj+M7oHnwungS1CjPJhMgMn31zWKM3JI39Xh2uZ7rtPa0hu/ClMS01M9u+ZF2eSPGfJYG0coRI4tGKE0nSFm0yw9oNCWGQmqegg5UF8VkEASRX4j0+WhfjVzq6ojtYElNFmR
- 2WcP04j/
- S+hnZxKiUSBW9CZgHRvgmWONlmFUoa5zAVJKTaexV3nKOwv2w1Yq5UzAo+kvqdzR0003icImEF9usxUDFGug8JjjZ/hbLxDvTfhSS99dDyQYMPNNeDBgs6ZgjkpXnXiWMn7fWFqdz2I9/ld8hlsjoRggB5wJvHW5L26evvA3lZE8Nk+XSNBSnlHE6UaiTIa9iQ8sjkxxj4D/qa9tMkYktVyCB7RngCr7MIoXeoRHXADTWw2PsngwIeUUX1ynZuqRIQMRltoXqQI1bWMatyr8ypgq3wdGMBgaYwYUbrV9bapaBnwn/j5kFx9Z7Ugk58/rqSqlyA718kIfKxaCx7/fCeseEGij9i90HrtLbUGfSmuLpl402BeTiiRuRe8ugNZbWEK1my848YMW2E/3u4aoBzFYFM4obyW9XXeJNHhGRJrqXpByz1AtsWMxQcnZKWlm0n3Juo4x7uyMA8+wimPI/UBOJmBdDGW+RFO+9vKQJcT+3d5I=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Stat-Signature: 9hs8tkx9hnjf98ub3d6cnk3om3p7hk35
+X-HE-Tag: 1796209334-679692
+X-HE-Meta: U2FsdGVkX18O97CxJbGlgGhvHDzbr7k4pexSZPvbn6wDIMm80aF+qRSoQLzxI71/AE255+DhazB3BdGsN8ZcgiPMt5WvGB33/ymZp/Eb/IYj3OKVbTfqmjeT1TOyeyV1eNo5E6Je5RCuLJsTkG9Rru0uFYfbTE0IXWeZuVcsZ0Jc57P0ChaLaxfP1q1AEY4Gqy7XRe8+QJo1ZrqKEPIauqE4kPfKiEUW6L3Hv3HWnTAm+XLwFoKdg4483ubRsJE9xYfeaMvx1v6A9ljRbeeRbmtOuNGCzKS6v0OLq5sxbAQRxjeIz4g3jwdat6GTZmNBL+Pvv2ZWzfBzfcu+4P6VpUgdX3wILQVz2SVgKBzcq72uMM+H0ttsnGlgoMTqED2tV4V8NR9fAXOr2xQ3p+EcBEcAxzQUSPnMIoKSw65ZHzTahkwbUGBmbPWiWVbj+PnhiJybyVn+H9uLCXr7g98U/wrECUAB9rG2iGROjZfdy9W8ntAY+qnZ/WRAe3C06nclagVDUPIMj4DtQ2XHF+W752f44QmsTmuMoUelm0+zr6oE8ZVGmzhEAeDEdkUKCmhc6HZnSVZd+97E8j9nMFAMHVr5gMRTEaEVWjNjATnzmJOw+UK5TKIamN8cZ0s77uQhcc2ILWoZLiPFW3N76D0zS8LqNlwRGJ326v1EjsiXGynTavPrk3rrq4qM2aQvVc2hxnOeEcD9Gj23o59RkBFzdi5Wsh1O7MxHFx9OzoM38ql6FnLWLQEbseKiDgfys5SNz2MNgV0zF2snZIg8pDjFaKPxCsWneIO/bjYQFoG7qfW9XouhF/1wCE+TpntoprRjvQfHgNx2Oes75jey2005ef2HA+JAOaSYnC99CsVjCEJ9jqcEJs58br5uDhxUrnmUV/rsTyInt9Br3LXF0nxaxVvfst0Z2Qd/8VGiKa2TNjj2M72R/B7aLsFhXNPDQZUJdH8G4reVElrEM6ig4vg
+ BBIpQ1Jy
+ SLaUyrhFkhmUIM7yh9Pfq6p4uo6c2FoNnri9QeTMVc8PvT5c4aCUHr0j+aCOZeWSSzrML4gy7h4vgUyWf0fQifsJe2j9dGXC4dPmKg3vf+lez0naNu/sDjugi09uvOBQelM2l1QGT08X+NWdqwttculkujs8Hn6Ka3HekXd/yZO8r6q+lI6KrIV8Ximl6cCuxbi+oXlJJrtt9thAfXWJ9IPtcqbIR1ptTbZtS7r2SHwkpUBZrmwtB9qQ4yuafuZm0Q4nWyu8sjyt9bqM7f0bgDaNXrgGE7TdCiJt/kgWijXRQC7gr5j8xmKPHwY96SA8h9WGLR7zn2XD22oeMNoNFja4Ivlty5zAOR2icTHkmC3lw1Ws/Ldn3mdCroDliirA4U2u7YQyS3btTJbj3w16yt6AywB9GzyavRcBMKrrvA+Yne6Han1Zy/8MRE8K+twVboxbzIpw7E7JmxTB6RfFw/WGLjAbfSVyLE1cGe1U9H5QChQB2LDXeBMeZItU1oG7/GpKXv+e0xJZ/4Fuiu3ppjJsQp9Y6CMJs8yO8VAXGtzXBIikye1Yc8dddZo2L4oUwCLckZh9SpsRJT90/3vWphFZeDmTFQdGQul60EuwpnVrg8p/O3HBIQ5ZEGYkRe1UrRHyKEgN+bI97i/HbP1RGycyNbzTG/ZaPZrCqeGZB4YiZ4qg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,68 +132,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01 2026, Chris Down wrote:
-
-> On a cold boot, kho_reserve_bootmem() reserves the bootmem areas in
-> memblock, and kho_init() later releases them to the page allocator as
-> CMA. A kernel that was handed its bootmem areas by the previous kernel
-> boots out of them instead. kho_init() must leave them alone.
->
-> kho_init() tells the two cases apart by whether there is a handover
-> FDT. That doesn't work if kho_mem_retrieve() fails. It clears
-> kho_in.fdt_phys so that KHO users don't treat the boot as a KHO boot,
-> but the bootmem areas are still the inherited ones. kho_init() would
-> then run init_cma_reserved_pageblock() over memory that is in use.
->
-> Nothing makes kho_mem_retrieve() fail at the moment, but the next
-> patch does. Test kho_in.bootmem_phys instead, which is what
-> kho_memory_init() uses to choose between retrieving the handover and
-> reserving new bootmem areas.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+On Tue, Nov 24, 2026 at 05:07:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
+> determining how much of a VMA to dump.
+> 
+> The flags copied into struct core_vma_metadata remain legacy flags as they
+> are consumed by the binfmt handlers.
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
 > ---
->  kernel/liveupdate/kho_core.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
->
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 15fb892a4412..43ecef317cfd 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
-> @@ -1928,10 +1928,16 @@ static __init int kho_init(void)
->  	if (err)
->  		goto err_free_fdt;
->  
-> -	if (fdt) {
-> +	if (fdt)
->  		kho_in_debugfs_init(&kho_in.dbg, fdt);
-> +
-> +	/*
-> +	 * We've booted from the inherited bootmem. That means this kernel is
-> +	 * already using it. As such, leave it alone even if the handover is
-> +	 * dropped later.
 
-Nit: I don't understand what "even if handover is dropped later" means.
-Doesn't the handover get dropped _before_ kho_init()?
-
-Also, perhaps "even if the handover fails" is better?
-
-> +	 */
-> +	if (kho_in.bootmem_phys)
-
-kho_memory_init_early() clears kho_in.bootmem_phys on failure. So this
-doesn't work. It clears it because kho_memory_init() uses to check if it
-should even try to retrieve preserved memory.
-
-Perhaps it should only clear fdt_phys and kho_memory_init() should check
-fdt_phys instead?
-
->  		return 0;
-> -	}
->  
->  	for (int i = 0; i < kho_bootmem_cnt; i++) {
->  		unsigned long base_pfn = PHYS_PFN(kho_bootmem[i].addr);
-
--- 
-Regards,
-Pratyush Yadav
+Reviewed-by: Christian Brauner <brauner@kernel.org>
 
