@@ -1,91 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1ABEF606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B246606A31A
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 11:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/KVn8iN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqyUumdB
 Received: by kanga.kvack.org (Postfix)
-	id 330A46B060D; Wed,  2 Dec 2026 06:38:54 -0500 (EST)
+	id 2E2F66B0602; Wed,  2 Dec 2026 06:39:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3075C6B061C; Wed,  2 Dec 2026 06:38:54 -0500 (EST)
+	id 2BA6A6B062A; Wed,  2 Dec 2026 06:39:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 21D3F6B061F; Wed,  2 Dec 2026 06:38:54 -0500 (EST)
+	id 1F7186B062D; Wed,  2 Dec 2026 06:39:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 07A6A6B060D
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:38:53 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7D3A4160226
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:38:53 +0000 (UTC)
-X-FDA: 85498846146.17.C1C632E
+	by kanga.kvack.org (Postfix) with ESMTP id A9E586B0602
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 06:39:17 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 4B2ED1C1347
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:39:17 +0000 (UTC)
+X-FDA: 85498847154.04.D987BF8
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id F21EA80009
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:38:51 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="P/KVn8iN";
+	by imf11.hostedemail.com (Postfix) with ESMTP id B4C2C40002
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 11:39:15 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jqyUumdB;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796211532;
-	b=QsucFdt6R9RlNlizvMnq5Vw3OmfcBdbRZbWG9rytCqt/go/8wabKXsBfxwzOJxEKtmDeWk
-	pTk7m3pbmiYfTqMESI02HbPWcu1zCn9cFMfnL59BPvEOXLymVMKEEAworJYNpfqP/FpkHm
-	yqPzCjpA+aHccUynb7BzJU+Mafa30tQ=
+	t=1796211555;
+	b=tspOz6AbA8VUuZ1P3m31mVP/tWo0VEV4qMCGlwb1F5Uv3LTAmaQuS7dN1MivYIWv+DEraO
+	At0OKP+z9PZAlUVg07I6ALfUjTuVooZF+0SG/A9wRTYn2B0OVF+qufbK7mUA7aXO1UW9wX
+	sE3y/gNzdy0aROR3peCWYZtoztk7+Kk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796211532;
+	s=arc-20220608; t=1796211555;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:references:dkim-signature;
-	bh=0swxwOFCTMDWpdLFvXd64eAD8C9Jn+ERRmZtX5+HrmU=;
-	b=js3Q+oH7rgIFFkG+BpTmpis1FzQUchR5uxz6PdA050Cla5XypSwgy2C1pOEx2lNx9AQUSq
-	pXhQpBFJyA5PZuTR8J9VSIVQTdI2q9Q+bQrn8W82yhMd7cefdyzwzv/E8xGizLmO/L7+9w
-	9FySNPN9g/QTCvcFNJrs8FHCOv71RDE=
+	bh=Q3GOrn1MJD61AXLVMREkti8baOvybMdAxjEIB6YrWGo=;
+	b=gQPwwq2Mbgl++tAiT8GLyDB+mPvQrmGytnaigBtvdgpcr+wwnH46Dh5RQrFy10ZyxPa4Cx
+	MmlPslnKpdDE3v/P4XQnpE3P2285A3GoBZaRTFJ/kqAOJn4965x+ZNBsiCznAMarEhEzwQ
+	YlTnwzQGdsLqDXz8FIOOxeX8o3M9y9w=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="P/KVn8iN";
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jqyUumdB;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 751FC62245;
-	Wed,  2 Dec 2026 11:38:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791C91F000C1;
-	Wed,  2 Dec 2026 11:38:49 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 42DBF60E89;
+	Wed,  2 Dec 2026 11:39:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB05B1F000C1;
+	Wed,  2 Dec 2026 11:39:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211531;
-	bh=0swxwOFCTMDWpdLFvXd64eAD8C9Jn+ERRmZtX5+HrmU=;
+	s=k20260515; t=1796211555;
+	bh=Q3GOrn1MJD61AXLVMREkti8baOvybMdAxjEIB6YrWGo=;
 	h=From:To:Cc:Subject:Date;
-	b=P/KVn8iNlwc9N04nqG7wkqp0N+ZsbIws0bJDV1YrH6HNsiiEDjHCQNAbxl7cw/KSC
-	 RiiytYL3VP2rZF0srUqznO02PbuUFthGrRJ83GN2t46pCbcGacb/+UlRItqCPZ3tB2
-	 osJf3VrYED/yYJHap1H2g9m99kG8d7jrNvOI+N/MDCRrexos2yRZ3+KarvN3jGQXuB
-	 Spnj/orlLFBSTevqEmcErfmmRrVIcE+76PaMQBuSiyOVZqUFYl2D/HqO+sgEHK3B33
-	 aJU+Biu1jalnUL3y88d60zg6Vu/OHTomhS+Y9oMtvY2mwp9FABwZZIX3EtR+wewau8
-	 HBQNt6K4J9khA==
+	b=jqyUumdBsrIUvCcyDOQfGV6Xzlkgml0Otk5Wy+GXh6MVg8RfWcXrlQfwvADEqyQGw
+	 VdF2NrrVY2Re+7xMyvHQp6YbIzkc0ZyrELFcMz4Olrvtq7TEUo7PtOx6sQqk+eiBnn
+	 cSnFjrrhHS+kOoGc8uOixlRsmtOx875NY0+bJzi9VspS2p7f+lFvphvk5RzyJVaqHY
+	 jTNUWq//xhAChZB0lTaPUadYJ0uF298InK3Ie35zNzDrc6/Jzxoypiyse5rRo7qJwq
+	 D5dqkuCyRjL+3c4Ub9DPcVLFLEh01vVohQdtb5KXYFgNVfGMYzqio03ptAjHMIUzxe
+	 IzT+SbfU5pMcQ==
 From: Mike Rapoport <rppt@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
 	Mike Rapoport <rppt@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] mm/secretmem: disable memfd_secret() if secretmem_init() fails
-Date: Wed,  2 Dec 2026 13:38:46 +0200
-Message-ID: <20261202113847.1412019-1-rppt@kernel.org>
+Subject: [PATCH] mm/cma: fix handling of free ranges that cross 4G for multi-range areas
+Date: Wed,  2 Dec 2026 13:39:09 +0200
+Message-ID: <20261202113910.1412130-1-rppt@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: F21EA80009
+X-Rspamd-Queue-Id: B4C2C40002
+X-Stat-Signature: ooaz8715i9rfru1qtqekfh6p3tbp5qfc
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: qcpjimcz5h3t7u9kpgk45iiixq7khg49
-X-HE-Tag: 1796211531-803708
-X-HE-Meta: U2FsdGVkX1+p8p4G+XDVJl3Z/IoY6aNf4LKzgwhg7bNP9n8q6WBs7WoJwyH/xiXzOBZjSHnnzRJYbaY71G6dJrPvKLJtmdK+8gz+meM+HinxQGVfeYnBJ3Yapm85k8C9aRIJckdsFFobFJemtAnd/fjJVOjKkVdoH2FcuDTAoKOJhjUo/R9HTCgFakme5rOEvBQefGGw1/FRp+d4SWB7x+35R9tfCquUr4JNogwBL7OuBx6XESOXw8hkp5+ghWQDoeGJo4IB16gq6+eKRY5nJVyBsyDq148Su9AHvQuI4r51dd2zXp3vwv6PuVsrTj4JJaX63bO97ZKuZSSUAxj1OYz/ZMLvd3LIBvHVUy5MEZMkm7wasSo4YvdktaRVLmHR1j0F35exalvK5ks/hkxQn2G3ppyWwD+u0XkZTAOh0nLhdrdZquOXwmORDO8LYnxAdyvbJj2yMF088oji4Skkhp6rCMXjxhgHcKTbL4E6lZVc028vAfEBf+eEouwFOMwuHQMGD9d2rITW6vHCNCU2hRd71u8rs9hr8v1GiAcFIPvyEmF2HVVt+sy7nbClcBOo4bVeF+n3EM/nVvQk76oViuMW09BVdPf1/8i/iznQjyod5Qgvp5fZUNbqelvAQdDP5BUTwJWbnjaIKQgZNkqlUPFWrYR5q9ISulzofUtTCVvoq57Hf4PzXdR0k2F4qPW8nt434/lByw8gjrz4VFNRoc0coXFUZsu+DPst2TMZrqXOB4Hgvb3oQX5DOcKoQ+Y86AtZTUCS1t4rQa2pA76WHpj4Xi3d94cedp/jpyNnGd4shYjf04WExoKKwOQgx7GZMK7ESymWY+99ec6pfqM3VHU6ZCRaoK7Mxv6ZaYf+VUlXzgILbdZDDCjTLm+4v5u0tvzLoFugjmSh2nGcSNCBIFZPworVYPIPyG0n14DZ2U+/dJyv1aTVOotzhYSStu6QztzAjmt+SpV4e/to/GT
- m/+sTQ06
- av5wL5UKn+m4UMVP3KjGR1ATDhyXTzL2WmoQHvC3gPY44/pbaJqVvnRFja2Ate5x7+iAPZSFRF47lgrl0ETyKcgihnQg64YvOV41plL7bSo6er+N3ruS5U+bHHi7Apol/ksCytajg2LoYjD3ba4+hmTOQhEV8+7dskd8I8W4U7uF1tuTagnWSO11eS8Dfyhl4BTLLYfFVthoxkEJsz0d5c/N4Ib9XJXG3jHQBPo8lCuvwAfwXhXxrNHdGG0vajlnQfOasD0OI5zjKSWng32HW+jswlXbkVfU81xmpd753YAIsTXK1OHqXn9mZWL93AFQm4q+hmYyrPBcg1/Fa1irVtzHLohi8ZZ48PUamJvmNSnJC9eAq2qlZ/oCBwnuWmbSJXjbI8h1IkdCY+TJJPoYT+LPup2VMaL7MOqmZP3OPf9kzjDr62vnG7z8kWY5mX4OXLW3gD0L0iUS6dOIdULm1GVG+AzQDE+78/qPygt43+G5PwVCI1ljXp+JQrbaGzrWnSWWcqaKM3mtVRvuxlDLYGhH8CncfDRzKoiuBUgKb3KM/M38j4ddeEkEzKQ==
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796211555-815455
+X-HE-Meta: U2FsdGVkX18Hs7HoBg/Qe+htdEmyWS57t5xnzbFivBZ4jgfS6e3Kpat+8mSioK8I+HZlF/LqCIRLdf8juLhiQIDj6pyPwaI0IKBvOiIah5nsZFWH6abAcSSDY+eO/M5A5J3G3wGiMKk7o8X12c2zOvymFbzz93jkTompcsbAbh6Vxm8qt9dqj1ggMAQyXmE/nM4gB6FN7byShQtuaTEzRDd6gTd6RqGCmdGsx8CiEujfIF1B6u0CtBwPkWTVpzcj8TzDXk12N4Bx+jPiG9A82QkPNLvVaoaVb6LR98KKNPGLyGOfyp9xUgG0T7soGrQymSfWLC3HcFTe/2qGfAORZPn/xxiZJK0I/y+HN0a0Zt9KCHpzu8RZM7AJf5PXeDnRnc3rota4TdWPD7e7Mm1dpb9llxtZDINFDLVCgifMBSBBA481yYI//xpoAvcv0zwra6WZz1Nwns9scWidL5usgjd1I0F8JJ3ga0b2G7Lm/ggFVNvWkHF1oMMv2xVlgaX3aZ6CpkDDut6RRh6UqjfR7zRVoTL6d/VdKMteynDqP1R49IAL9wnIK5+doxVp3aLe/yy1UEW/DFdJH241Ycn3NoGeUmboXmrMuGm1tjsARqyoE4Ner45AcBinSx/9WXvTCAvNnkdU9ZD63J37BsV/Dn9BWzFOHjJtojImusQSJxGUji6Yl7hpBCHa7Tt33oq8OsFlue/brbpZk5KQ/QCOFouBxPidIIISe7Tn0vKnn6wBsTLg8+tFis4X33E/Ddtdl9mpN8ohfxRhALDXWbtPeO8/z6Jqxh4FvxlpB5HonBQO2Zfg27bTHB4Mfmv9YafY32GN0b1NZ0YoPoDSKIc9sHBBSx78kZKCH5g5MO34TUP2ex7AZ3iqLImhF5EtPfhY0atX98q7R+Nrzg5R8gfbAeFO/mVuSMIPl8jXn92HF5ZSMCN76PJtr7lnaW2e/gctrkiyO+zclvhHYkce04T
+ X/oXBceZ
+ 6E+9SwOL7pLJWZAkujz8ZZR7gV3U5dmaIqO0CHdlFaSGeiVNc7r9lE6EiEQPgkY9N58Y33srQDCcxrIxLtq23a290vJeyyNB0pOOKlMrpDeTl4LLgk2zZ8sSgofSOx3J57Xl9nOmvaDPAdhCKzH1lYyYOpJaNtXDC1X64GcQULeFp3kP2OpqvJ8XBEHDuH1fr/IsoyVh7BYYWPPFIjLXzD+ce6Q6HAUIkTDxhHUsbCJi6JqefQta9rah153UQe9pRFfHB013dJZJzbZ7m+M4RPjrEl3gyDBQ3fz2V4/lWoHX8YeRjuHzG2vTbg1f53WP5i+FfMr1TrJneYNSEZ0tOxf7iybPfngu/NVxALHqknqjhFoxF+f/r9rwTOYqZps1CaiOhlL/ADOOpCkkKbKa08XM8XM1jiQDyH0A/DjjK2CM6d/Z0I8M8ZAm3LrlQiwA6xBPEum1+Sv7w95KtUFy/WoyHCSQnjL9coITI/ZMLQ32OByFiJuOhLj1qCPz5uqpzSmRtSqxxrDyCgUk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,43 +99,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 
-If kern_mount() fails in secretmem_init(), secretmem_mnt holds an error
-pointer, but secretmem_enable remains set. A later memfd_secret() call
-then dereferences secretmem_mnt in secretmem_file_create() and oopses.
+Multi-range CMA areas are placed only above 4G. cma_find_free_range()
+enforces this by skipping free ranges that start below 4G, including the
+ranges that cross 4G.
 
-At fs_initcall time kern_mount() of a pseudo filesystem realistically
-fails only when a memory allocation fails, so this is unlikely to happen
-in practice.
+On systems where RAM is contiguous across 4G, like QEMU arm64 virt
+machines with more than 3G of RAM, the largest free range of a node may
+cross 4G. When hugetlb_cma falls back to a multi-range area, it cannot
+use any part of that range and the reservation fails if the remaining
+ranges are too small.
 
-Clear secretmem_enable when kern_mount() fails, so that memfd_secret()
-returns -ENOSYS as if secretmem was disabled.
+Use the part of such ranges above 4G instead of skipping them.
+
+Comparing a phys_addr_t with SZ_4G causes warnings on 32-bit builds, so
+make cma_find_free_range() a stub that returns 0.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-ad411cd2-f343-445a-b61d-9fb3eb712762
-Fixes: 4eb5bbde3ccb ("mm: fix dereferencing possible ERR_PTR")
+Closes: https://sashiko.dev/bug/linux-59c2cbb5-4dcf-49a5-90c2-72f5b734d510
+Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/secretmem.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/mm/secretmem.c b/mm/secretmem.c
-index b3f79ad56790a..2eef8415d70f5 100644
---- a/mm/secretmem.c
-+++ b/mm/secretmem.c
-@@ -358,8 +358,10 @@ static int __init secretmem_init(void)
- 		return 0;
+This can be folded into commit 64910601efce ("mm/cma: simplify
+cma_declare_contiguous_multi()") in the current mm-unstable.
+
+ mm/cma.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/mm/cma.c b/mm/cma.c
+index 0c97aadcfea40..de35cfc023404 100644
+--- a/mm/cma.c
++++ b/mm/cma.c
+@@ -504,6 +504,7 @@ static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
+  * Find the largest free range above 4G that can hold a part of a multi-range
+  * CMA area.
+  */
++#ifdef CONFIG_PHYS_ADDR_T_64BIT
+ static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+ 		phys_addr_t size_align, int nid, phys_addr_t *basep)
+ {
+@@ -511,13 +512,9 @@ static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+ 	phys_addr_t max = 0;
+ 	u64 i;
  
- 	secretmem_mnt = kern_mount(&secretmem_fs);
--	if (IS_ERR(secretmem_mnt))
-+	if (IS_ERR(secretmem_mnt)) {
-+		secretmem_enable = false;
- 		return PTR_ERR(secretmem_mnt);
-+	}
+-	/* no point searching if the system can't address above 4G */
+-	if (!IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT))
+-		return 0;
+-
+ 	for_each_free_mem_range(i, nid, MEMBLOCK_NONE, &start, &end, NULL) {
+-		if (!upper_32_bits(start))
+-			continue;
++		if (start < SZ_4G)
++			start = SZ_4G;
  
- 	return 0;
+ 		start = ALIGN(start, align);
+ 		if (start >= end)
+@@ -532,6 +529,14 @@ static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+ 
+ 	return max;
  }
++#else
++/* no point searching if the system can't address above 4G */
++static inline phys_addr_t __init cma_find_free_range(phys_addr_t align,
++		phys_addr_t size_align, int nid, phys_addr_t *basep)
++{
++	return 0;
++}
++#endif /* CONFIG_PHYS_ADDR_T_64BIT */
+ 
+ static int __init cma_range_cmp(const void *a, const void *b)
+ {
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-commit: e685fdf67323bade713c5f81015eda5094b3261b
 -- 
 2.53.0
 
