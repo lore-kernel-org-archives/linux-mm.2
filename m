@@ -1,88 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98E2B606A322
-	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:08:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28A5A606A323
+	for <linux-mm@archiver.kernel.org>; Wed,  2 Dec 2026 15:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGDPOlGz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgP4+jPY
 Received: by kanga.kvack.org (Postfix)
-	id B950E6B060F; Wed,  2 Dec 2026 10:08:23 -0500 (EST)
+	id 46EEC6B060B; Wed,  2 Dec 2026 10:10:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B45846B0632; Wed,  2 Dec 2026 10:08:23 -0500 (EST)
+	id 4465C6B0644; Wed,  2 Dec 2026 10:10:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A5C566B063F; Wed,  2 Dec 2026 10:08:23 -0500 (EST)
+	id 3644B6B062C; Wed,  2 Dec 2026 10:10:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 77C316B060F
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:08:23 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B34F0C03AA
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:08:22 +0000 (UTC)
-X-FDA: 85499374044.23.FC51F68
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id EDB55A0016
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:08:20 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OGDPOlGz;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id EDE5F6B0644
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 10:10:56 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 836B31A038B
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:10:56 +0000 (UTC)
+X-FDA: 85499380512.30.895A0C9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 60A2540024
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 15:10:54 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mgP4+jPY;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796224101;
-	b=DUEpVG8u+FZ4Ann+tM50H6KNpY6dfThhlR92E3EuxHkYEcq3R4u+CGD6VrpB6WO93ozO+b
-	BiZvL2DcWaMezcZHCD5YCbqelYvlASZBZIomfBVLH76L7AUc5CNMYuGClC+uJKliyhTkNe
-	2nGyQmEeHd2RBg20MsbUMLLj9GU+pfA=
+	t=1796224254;
+	b=s96NtXByyLxtB/Y4PX/fnrvxhGQF4c1+QKt7jQBB+KBd/T5Otueslf4JKireiyyvQf/mgs
+	GhszNnOAenUOm+wcRkMpoqyx0sTWDaVjtSzBysd0ah4ANXsWiht/r9UoOE6b+NQ+dtFyGH
+	UEYgstrja4FxSY/WrQesnwgf2OpoNqA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796224101;
+	s=arc-20220608; t=1796224254;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=A7zoj6v8rwekYOak1HnTStSxquS/9tKrJExgSTdDbHU=;
-	b=zQ14tFjqXVaJODvmXzaORQUlyNWR6cpiIK9NUJnb0ZoBDB+AT2RhUyPbD6c8ujsmW0zK/H
-	K1KjEvk+dsD/RpuUVmVzOGwND/2POhjGM2sXIiOXI6sCX2A7tk3/oFaOU534T9kQIlKJKz
-	BEfIcBaSoydEgg0UDmQSbTThccOdTA4=
+	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
+	b=WwUi3Eocwd5weRfJ9rn+0fLGd/FSnGNngEIcZRM+rik6CB2dTOG9HMV9FeqiSv3w+hojMK
+	yior47+wpIEGlnowgk98y+bQS+L1eOKdcNmRGlJUsXnbXGg7tr7QjoU1jR03UsRMP108gG
+	cA/S9WpOXL0946ce2iSUVt2xHGEKGu8=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OGDPOlGz;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mgP4+jPY;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 62DD8626C9;
-	Wed,  2 Dec 2026 15:08:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7637A1F000C1;
-	Wed,  2 Dec 2026 15:08:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 84A5A435BB;
+	Wed,  2 Dec 2026 15:10:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2241F000C1;
+	Wed,  2 Dec 2026 15:10:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224099;
-	bh=A7zoj6v8rwekYOak1HnTStSxquS/9tKrJExgSTdDbHU=;
+	s=k20260515; t=1796224253;
+	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OGDPOlGzJCo0kZdgq3cte1OKZvkDJ3pZVEHPc2rIovIUIIsHDIx3L5JwIHUhVqoxf
-	 Jtt+oec/+k6fuRYzpG1fFXncOg3FHHLpmOhBpRxF/ZfE/UcmDEA1QluHHQCjklYVBz
-	 dNMVR2fN1oF0YdaCn/lhYDOxkOlns/C8V8Zhv3UWEbWfgBb4eHHYqnfoIbfZp5c8rL
-	 +e3SG41wDn8YHWz+ul8eYdWTKfEXyWJDxPHt5mBm39Sf/fDr8GXJxxc2GiflQSCU65
-	 WoxcTmcac8wJZCD0AvYvMOIbux7NGuRXm0AcRDilnsCmZd6suT3YjdKn0m0vATHQWY
-	 UOmzy6xVevK+w==
-Message-ID: <3f646827-97e8-4b18-93cb-901c57158560@kernel.org>
-Date: Wed, 2 Dec 2026 16:08:05 +0100
+	b=mgP4+jPYd+J4+LwtWH9kW3SjqqPG+gPwKZwJfsWeeoHXGvr4hMJ9zR7sghA/g8iNO
+	 YXmvhOIGzX7fXNlbnEGI1zw0vOX3vdpgyuaPUkpdXnSbRRiv4q2do5X26ZhHQimj1r
+	 nq/CeUcuS6oWWCLvl413ElTzz191GdaSNxWdPLjtaX32Egwh/jCAmr8I7EAjZOvwol
+	 0fArR7Xr/vmy0zGi/bcTpgXy8eoklGJL1GE2i/ho4A+GRksgHXkX0sj4s0iDSO0duB
+	 SqqFEYN0Koj6G937htFJwSrKRdzpKvRq+LXpNOXA4be/cu3Z4gRehpVsijWUk3vftT
+	 DVSa+mRwJTd1Q==
+Message-ID: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+Date: Wed, 2 Dec 2026 16:10:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
- migration
-To: Usama Arif <usama.arif@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
- jack@suse.cz, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
- hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
- tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com,
- ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
- byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
- matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com
-Cc: stable@vger.kernel.org
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-2-usama.arif@linux.dev>
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+To: Mike Rapoport <rppt@kernel.org>,
+ Suseendran Bhaskaran <suseendranb@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams
+ <djbw@kernel.org>, Alexander Graf <graf@amazon.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Changyuan Lyu <changyuanl@google.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
+ <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
+ Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+ kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
+ x86@kernel.org
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <axAvBGwomUIAwRLo@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,22 +140,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
+In-Reply-To: <axAvBGwomUIAwRLo@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: h5r4eknx5myg74us93hborcwybap7y3s
-X-Rspamd-Server: rspam03
-X-Rspam-User:
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 60A2540024
+X-Stat-Signature: shzrsrrgxwysxu4qt8fsek87u6g3k953
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: EDB55A0016
-X-HE-Tag: 1796224100-698646
-X-HE-Meta: U2FsdGVkX1+/mUC478tgze+r74UEn7JHlIkWLxdvCuXPeZ7haVgOlFMSFPXr8rbYRRoLcNOL3aQNBaXZovYoLVBL6/c5zoAeLMdCHT4M/EJvFipmbhdDaCiFTmJJ4+YvLZAafPUtM9dx4kQskLN35mj2NbzyDjjogZDqgzqjJZGGWaJ5cs4qb9NP3sfVlVXrSpeP5g0WzhbdIm0cW0aUY/fPSxsvmWI78JmVVznBkcOx6YWK6w8Ja0vVYewAjW20+9gJ/oh3LsUJMlCgsebYF7ZFshl6IuIdcbR1KVTrO/6X92ewkcqV87vZm1t4UNDN/42GLRxHiEWHYcVwkRmuMV9PIuR4/wK63nxsF4RnrqwykN0/fFqVpzWQHwKQ+qd83v6cC3Bo3vi3bAWfRVCKLMNy60y8SQXI/KuFzRaDsCQ/CikkenCrEFbVSa+EjSy5JHF0Fh7yevi1MmsgRJtm+CseIS501xaewaw7mLTWXu5bcLSKcIKW6Ss/9GklYesYsnT4EHeO6JPcgpovH5GmnBLfOCDI3DUQ0efRNySBrxCpN95XOHJULlQ/39OZDBnJpql+1KdpfRafq75+NmK/aM5Xjefi2qbJJ3qZ1Mp4tn+LYANbVAYfJDyCSzqR80WnvcVbuqabcSmUAxVFEaX7Ry+yuViQUq7bsBumHX9HIm2+eaBZDmfxwk+3Pm4pD938H3FJ22skpUSQgAUP0cwR+VJMdn7bzylilH6JXJvfXFiRuwBVtfoHwcCR2RUIIdZ1SxPWjWUpvAGxnaHvIKlt+jyvNzHM8HA7ljTD4ZArJxd5pixCeLvo75CCA0KtGDnMPpDrAnSw7z8q17aWmP7ASErr7AmMneBW9KdUrApYyKBxCpIH1GZseLpG0CF4HRr5HfwbB+3Jz6Lwo/JGX1YouWhzgIYvA8/tSxyrA0glOc5p9EaU95aS3aJSXQzu+UWLER/PSxGO3H3+3P7c5DA
- Kw3sn3iT
- gqI6jbyMjD9vqZB+dVZWZQvsZnx6cceje54Mq8YijIfwZ9UflwnNnY7kLmzyINhVWCxXc7S75r0eZem9tQjn2iQiCFz0OWkPS1gOXH0Al/qXIL5G/TC05nyyHeb1xU2IXGpE9RsIy7N0mYQo5htykbZqHy7CigcG+ne8p7VBdk4sHEBIWFYM6/UbEJymLpNF6MpxOmXlirNxj+yrYlAYjQ3bGe3Wlmitl/lxINzijdwHu5uv4j3Q2Zv4EuUgKhqE2p4N3lVt4xyGeWRxPNpduQ3VxNIwIAEA5WiEEySSunM5JdwSjMCP0XHD3sRYGLsOKR9ZzJ5UUEtoq0KPDVddi19u2+TXlW/W48Tn370FWHmwl6Wu6mID8Q6o/OkAei7kQaKabFS6dJ126+tcdQWuXBLaKa7WiJlo2i0Fa1vWT9Yk55mZWxCxpeNtRXuCkNZB3w1Z8mncHc+tHWFL8Da77RWX8KpA94RL2W+vBMctgWh1P4RFn5QnFE5EXiDZzQpTQJNZjr4tRLsR+S6OQpgfLZYOZA2zbbzFiJvfMuzap8eHH12DFF1iJEtjMh+MRMAt8D60dkI926GE/87DmqjpHlQRkK+ch0fAafoNMXgtjyLNSLkf0WpMOn3LCgk5cOFAjypTi
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam04
+X-HE-Tag: 1796224254-618234
+X-HE-Meta: U2FsdGVkX18lCyUTxJWo89BJbVf70GQGVoMtyfF2aTql1ldU1/doyvPralLXYXKbBLjkNeeouxQGIRoS1wGpP4BXOrmPsNY97a30UHZxRsNq8Gy0T2Dx6eI2cTsJp3szeJQkLSsr+bzm4WL/mQ7aiB+217W/Wj/qlDBWMJu+zfgQCmEAELWrMgBOZ+P0y0q71GWDM7RycbscUfTgvTG/l2C9/ASfljC8Yew0XKnZliayeavtfmiLFdCMVAnHtJLoC4E5VkPC1JHVuTJk2vPJToFmK4hJsk78wZji8iT8RdhbzUHuCALLw/LZOW6dUHFPgPBYQSdpOpJWjDLyeyjsf7fcvc8iWUWyP3XeSN77Cf6Cy1GyTE4bcJW8nvFOKpTOS6N+xU0OdNhQ8QOrq+9Eq1l+lHgzOjC/9CCAjsz23oYPw1pUXF87LSqyu+eXj/oSd81BZCtYkU7zi4+lxMWQ05Mk+gDmtdYToYU3pH69DyMQ4V2yAdL+J+W97LmgHVk5zM5aCFxQIaz+1YCR8S7E4BpYm7m8BmLnp+tpReHUBpfjFYyahIVshBSxhfGINMrBV4+WRtglV4Ey4Cc0fSLxbQPcNrhHdzZl+YAOpV9dddMMok0YaKodBBk+PD1FVEnjJ6zv/Gb1fqbryzVCrR9O1b1VhI+OgiF3REL3DDf3Jmhhzn+9RLZbuTikTea3hbCuiTbUqoBYaNkE96UQyUwMX1rXNWOsR32y4tY9aLf0RVA/0OaxH2Cd5Y0T4NN1xPn+em/wJWtJUOsvEtOih506JbcCiT6HMEn3gMd1HCxfj+C41O+ddXj0QlWHDKz/FbtaiLhx7FpysaqDy/eieG+0wBoo+bvgPjueavKsPWMeIrFqr/Yw55JzT6uNjCfwC4l8MtQk/SIPdF+sA1k+2r+grWxlUuRpuKaLpVHlTpjBZz9OkRcRqtQOaK0OMFa/FdhSzt3J0U8ROGtlg2FNpUm
+ zwdMG/rM
+ bFwO4Xrg38UBjCSgo7FVP39Op6kbTUlybah/DBSrgCD6ezANFqJUkQP82rZSoTxMWxVnCWnJPqFsWtF5i9AS8x4REtH/qnHKLiBm7eAKzYY9tHHMrSegqbJiw0RiARYZ1iE2tL+i7i9NQf8MjMPoXlkcNymMcrqKcYVoAAVqJusqDZ7QgHTR8X2JJV9H6e8tvbdbUkF5rFA0qJkCQZqsCNY4ZxecvzsxUwFY5SlXyVNL7ijli0VKMsLSoVKJnNByD7H1widlNdTPekJcVxM99FB+4WHaLzEqyV4Ti+R/tP0fKO+HHni/mNCjiQXpclu0qyAhRrTFq4xbsK7S86Wbud617H1nPiKS1hFXF1nJ1S0NECEaoAhVTjXim4XigkO8wMl/LOHMDNE+bIPXU0yHcRufUoEsojiLdWEHb7wjwFU3GJ5/ru6v/pWsFpQTTQLubLuaCseo0YgBLS4YshNtMvmYDRTPBF+QwGt4XRYVdOO55dJk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,41 +163,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 15:24, Usama Arif wrote:
-> Migration moves PG_dirty to the new folio but not PG_dropbehind, so a
-> migrated dirty dropbehind folio is cleaned without decrementing
-> WB_DONTCACHE_DIRTY. The counter leaks, and every later RWF_DONTCACHE
-> kick asks the flusher for that many more pages. Copy the flag along with
-> PG_dirty, before the new folio becomes visible.
+On 12/2/26 15:45, Mike Rapoport wrote:
+> Hi Suseendran,
 > 
-> With RWF_DONTCACHE writes and compaction running for five minutes, 1313
-> to 1709 pages leaked, all of them migrated.
+> On Wed, Dec 02, 2026 at 12:19:35AM +0000, Suseendran Bhaskaran wrote:
+>> Many server workloads need a portable, NUMA-aware way to carve out large
+>> aligned regions of DRAM at boot -- keeping only a modest pool of System
+>> RAM per NUMA node for the host kernel while handing the rest off to
+>> external memory consumers outside the buddy allocator and boot vmemmap.
+>> Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
+>> across KHO live updates, /dev/pmemX block devices backing fsdax
+>> filesystems, and other driver-managed memory pools.
+>>
+>> Today there is no portable way to establish that split at boot across
+>> x86_64 and arm64:
+>>
+>>  - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
+>>    absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
+>>    dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
+>>  - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
+>>    For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
+>>    node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
+>>  - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
+>>    ~16 MiB/GiB of boot struct page arrays upfront and preventing
+>>    ZONE_DEVICE or driver-managed attachment.
+>>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+>>    after early allocations (and boot RAM cannot be offlined on arm64).
+>>
+>> Design
+>> ------
+>> This series adds CONFIG_EXTMEM and a single boot parameter:
+>>   extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
+>>
+>>   <nid>|all    target node, every node with RAM, or any node if omitted
+>>   <size|max>   bytes to carve (multiple of <align>), or "max" for all
+>>                available aligned RAM above 4 GiB and keep=<size>
+>>   <align>      power-of-two alignment >= section size (default: 128M on
+>>                4K/16K pages, 512M on 64K pages)
+>>   keep=<size>  minimum System RAM to leave uncarved on the target node(s)
 > 
-> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> ---
->  mm/migrate.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index 96b66a272379f9..81a8e46778610f 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_space *mapping,
->  		folio_clear_dirty(folio);
->  		folio_set_dirty(newfolio);
->  	}
-> +	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind */
-> +	if (folio_test_dropbehind(folio))
-> +		folio_set_dropbehind(newfolio);
+> I agree that we need a generic way to define memory carve-outs, but I doubt
+> that a command line parameter is the way to go.
 
-I think I assigned Jan a Sashiko report about this yesterday :)
++1
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-
-I assume I can pick this independent of the other ones (this through my tree,
-the other stuff through Andrews tree)?
+And I am also not convinced that we want more of special+weird core-mm
+infrastructure KHO for ("mm/extmem: preserve carved regions across KHO kexec").
 
 -- 
 Cheers,
