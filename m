@@ -1,64 +1,64 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DBE6606A69F
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41B0C606A696
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:55:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XlE+oefo
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oiO4Wpa6
 Received: by kanga.kvack.org (Postfix)
-	id 673046B05BD; Thu,  3 Dec 2026 09:54:28 -0500 (EST)
+	id 5D96D6B05C1; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 64B026B05BF; Thu,  3 Dec 2026 09:54:28 -0500 (EST)
+	id 5B17D6B05C2; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5894C6B05C1; Thu,  3 Dec 2026 09:54:28 -0500 (EST)
+	id 4C7D76B05C3; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 30A246B05BD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:54:28 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0C824140761
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:54:26 +0000 (UTC)
-X-FDA: 85502967732.12.563B669
-Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 0CC3240009
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:54:23 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XlE+oefo;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 2DEFC6B05C1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B20D512074D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:55:46 +0000 (UTC)
+X-FDA: 85502971092.27.32E2176
+Received: from mta0.migadu.com (out-90.mta0.migadu.com [91.218.175.90])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 8DA1D40012
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:55:44 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=oiO4Wpa6;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.62 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+	spf=pass (imf12.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.90 as permitted sender) smtp.mailfrom=hao.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796309664;
-	b=qEu1cE9kBOdqcTsoYC6hZqC7Jq6Kckxi66ODeN2Bf3IzLs7vKWW5+eIp+hpJvM/8tZJY25
-	pJPhgME0dP/dxt8bSuNO62VqhFYIR+N64Y6bDvr+RbOSfqxiT7LMDiqbjMZbeuVDc6ClEU
-	+VY0bkHjBtT+ztolKWR4+j8n3bqamhw=
+	t=1796309745;
+	b=QjLfkcgnb35UwoENgSqlEGBHLxip3KvrsiNW1aRJ5parqDUeoRh8W+BaJ4qrm6nUfTDI3a
+	zDfUy9dCdvSgDgR+hB76OO87FQfVGMP76F5j9p4d6tPG8PY/ZizY9A+NYOaDvvllaPOxo4
+	26/2N6zCE6Oi6InzQMVWuPNJqejcevA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796309664;
+	s=arc-20220608; t=1796309745;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vr+TtZJgfVmeIhXaLogqILLBoPcEPlzoj9fxq4BzxU8=;
-	b=WNLldBtEQO8Y3AsIxYX561YGh/Cmn5qaPnY/o1yAJVdX4qC/jaExpJTLUlOM7Cj9ZMB8ZI
-	wwV1XgCPUS6Sq+Wv7Ocb+m5cSl1bD4NJwzA3GNpecuKrfnaLmHEzQfq1d9Ic62XA9669eG
-	H04y/p3ipgYAXTjLuia6J96HS9smE+w=
+	bh=V7SCrIhwujnY2HkOncONxs7M7ohZk3fLlk6xY4QxqXs=;
+	b=KdIevrsDX3HO6hJH2p7i4ZmnhXFGCvoBbwu0WaBH2xae2XG3H7hlYtoQXUyoqCkiHYMTdV
+	TSW7cYO4Yw5QJYpAfmMPh6UwP/C6ROLnFFzMSNNrMbK+euGnwEzDC6thc8VB5ZIUvkaIvQ
+	XeGjMRou+bindNj7Lag5awhskcmyOHQ=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XlE+oefo;
+	imf12.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=oiO4Wpa6;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf27.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.62 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+	spf=pass (imf12.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.90 as permitted sender) smtp.mailfrom=hao.li@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=iwCUXFDxQLBnDBnEd5fjt8hGs5mZYn7dX3009oDR0Xc=;
+DKIM-Signature: a=rsa-sha256; bh=dBh6ss7iklwS2EJhIWOEtKnA5Hkr2R2LiT8MgTp818I=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796309662; v=1; x=1796914462;
- b=XlE+oefo76xGVjyt8GZTxEP3yiXheoP13flppAaQrzvDp7WVDDDj4VAn89bBI6jDHZw4EbDp
- e9D5jiYVJjaPxhzPxW0gaY7vmEzKeAjJjESkLj3ZVldTdPbKz5Wrk6/Ny8FNNAVv4K29yKgwIvg
- CQy6IENCjNo8cxMc+bRnngNc=
+ t=1796309743; v=1; x=1796914543;
+ b=oiO4Wpa6cR2EHv2Xuh7kL26eRoiKqxwn0w0dGYn5DD32J6nLweyNtNpeEruIseL5VL3SSBVV
+ E8zL2mYMo/TA+PHJf/tVo70YsS52ch6BkSNAhz80SiNmvBtVuqNfFYy1iTL19vQCT1y24rlnHeQ
+ XXmStE9Xm5mQgr5H9j5WrVGI=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 2d3019dcc0b60f67;
-	Thu, 03 Dec 2026 14:54:22 +0000
-X-Mizu-Trace-ID: 2d3019dcc0b60f67
+Received: by smtp.migadu.com with ESMTPS id d411ee7e151e7e23;
+	Thu, 03 Dec 2026 14:55:42 +0000
+X-Mizu-Trace-ID: d411ee7e151e7e23
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:53:47 +0000
+Date: Thu, 3 Dec 2026 14:55:06 +0000
 From: Hao Li <hao.li@linux.dev>
 To: "Harry Yoo (Meta)" <harry@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>, 
@@ -84,29 +84,29 @@ Cc: Vlastimil Babka <vbabka@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
 	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
 	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH slab/for-next v2 07/14] arm64/mm: specify
- SLAB_MAY_ACCOUNT for pgd_cache
-Message-ID: <axGCYYL4G7x3jnQz@fedora>
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH slab/for-next v2 08/14] powerpc/mm: specify
+ SLAB_MAY_ACCOUNT for pgtable caches
+Message-ID: <axGCrkl53C9R6qxj@fedora>
 References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-7-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-8-7c680f02a734@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-7-7c680f02a734@kernel.org>
-X-Stat-Signature: scon8ns9q9erixgbi39jxfmedafaqh8n
-X-Rspamd-Queue-Id: 0CC3240009
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-8-7c680f02a734@kernel.org>
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 8DA1D40012
 X-Rspam-User:
-X-Rspamd-Server: rspam01
+X-Stat-Signature: zf6kfxqsrkcg7zpgm63ht8rb9zkaaoxp
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796309663-352290
-X-HE-Meta: U2FsdGVkX1/HViQl+Gif7ejd/o6gR84Tij9IcxidBWDVTOSlFdn8g7YBPxqvbe44F3utKkFNh2a29j9xKfxPUSL8bU8xpHzuHnp3kWs33KkEXL8l35JPqSFB8S6kibLV3m8rBCNBy91clY1Gr9GXI6K8t3B85vQmjUM/I9Wg58tJ7vC42/9UzlkB2RTsuDPE++iRqvk5v+4W8RGmiNxuo5RSU3K8takVH1hL2qEd45eHKC6VP4djKh2zZIGzwpAhxsCcOvMaNcqNfGv3A4CzEzTXvLN/qgTdybFp9GTAZJa5ojHVAovqMQWJ1N6GIlR2xCQ5JSLNW6NWdKQHJMMBeFSRu4PsnEucFJ2Zel4zZAUlik7ZVgtdqlqNdGzNITpoufOA0xpEfYv1rCAzQWq4YvlkRpyRzPYqadMYQOIPGIbblCQQMS6a2uaX0j6wTmCsUZNNsvlyr2qSmP7S9lmYIM6CA4EqbSlvKNw8iXFkWdtcD6r+Gd3n4Ekn1KCBco4rHOoYG7tEU6p6uHLKfeqs4FqHSiGZPSvvnwqV5ee3QWA4WPgEqtwCrBCdTlMNjdjKx+41SirJgosik1A9rO8ScKCrRoHzw2DTV7Y4ACDAd5FP39HSrNk9FjbnHDANv/94hOwzijTT7g9zEdbnYbI/Tec6WibsYSNzb3wLGLC9QQ8dpE1/TpVCQnQjn9JaPMpxBgYEeQ9YxsUl3qq/DO439kU7ZyxrBhS7EhXiV7Gk0Y1vF4QNOxtFmCeO/VwS0CispbFLRpeYbxxtNQTBZ9S/SwpHkN00UsA/VtK0XQZDG3qJWZLYn7USAVlM2fH9VhOD18JaYaOarzH7k11VqfEWnJl+sARmdPcWhHV+QBmF64TV+xtg8ppYC8d4LyAHXydyMjPFAMCMrXICIMm3cclLcZpRxC5vke/r0kpfQSCngORgKjchpyBLT0MMoomBBtqw/109L28udgdpMau/Hgi
- ypTEuFhc
- eeMa9gDGGLe1PE8Ekz7aHq9VfpeDJV3ew9d2z6OzZokebEQUOyfC0QBLA7PLQXyrGIPcH6iielD7KcLJ72OJHLmUTtvd6P6Hpf9TEKEEQFlVzzC8U1zYAh5CWKvFCrzmHPmrpDU7r1Te5ltfsLQIK+5AaZLCrVuyJChZiLEH6neGHRHCtKxWKW+kctGGRj1azrkYhJEx13mNW3itw2WOcI72A96ZE9GZ2gBHGkFn2rTewUPuAI1ntJR87aUquSzgHqqTEWsBDr8mHlRbbcxrXEYt5QSN/6F4HGzNedQOXpjDUbI/6vRIoNimuaXHRwn3CNNkUh+VZf8T2J2Re8pwiyAIxrAhuvMZ235Ju1aNOx0fR9QIXlOR2TFHFqDbDDfHSaCD8PFtPprhiuOEEtPNfIAPgMFifBAgbY8VE043wrq0KDSCIBFyGNkuieAF9MYPEnSY6d09UeZ5yNCQPOMkb9djbYjqyTgvcIVl0ZCnUdJ/MxM6Uyq16fj1PzGp18fheAQG7esM79Eikd4H6BHFBuF1WlSFLC3ySxjY+bv8pQg/6VQrzceXh/vBbxCIcxYPdNb9jvovXth0Xc1hE/omI+KxOiduV0JWlGGUprhcr9egFEejJ8NrswAkroNCBqFdfd2QDdT3tBWHv642RxOGn0Nwf+hBpgVmGnDvrj1wUILJG/bY=
+X-HE-Tag: 1796309744-377893
+X-HE-Meta: U2FsdGVkX19Zlx1Ks37Z6GJ5LVR0I6n4pryWtqx5d1H0Elq9UH/rFWexnqUBEcUMNnsvBjDLElFHlk8yyTnSTWFo0iMSHvnaWCECXUCGIPiDH2CoCP2BgzyvkT3hcRc93kzUX9eycQtdXHbJ7YSnp2WC774AQiEMkzdexowQ9UYQ/rYQ7rmaY1REwnMvp71UPJ0BSON+QcRVPIAtzmjemF+aSZc70J8ktXT6sK6C1ftgv61LQJA21Dm2tVTXDkEDNapuDLFfKObZy4uA/pPmIH4A8OEw5L/FLwzCbl+QUQrXoZ9qrdOwXFOdl84opfYKN5pv5bTtAfMzVkvnkfWkXBwKkwrkqgwE4MmzPcp7qx96oCDevQ7NjMeLHeCb1HxrX8IwZ9AJ2bnV/Dtyn1wk1TVAksQZy1Md6BFvwBlFBuhl0FtMqmqWGJbingIiT8YNTGzUTIJRdmsZQkHwNJuAtYoQhncZfb/rWmZxFN9KReYer8cuKm166wFETDl0jthJuvzEZvN6Kmuk4vu1im8SJgdZdjxZJCEO0h0sdDe/Rgx3xsKYpDGh2TD+Gjko/+EIP4EE6M+YH6MsOziYS+ZevWivfTJnBj/KhATBdYjSci20Hmo406yTYmJFrPr84uzap6lMHKm+BEV/PJM1lDUFjkQDIR65alWfB/mbAKEw3e3HaZA3ENiXkQfNuXTLWWN6KHd8lZqxDj4xEjyC4744xrSiuFBtTtiQiC3pH45l3+qBiY1D+yYqqA690U/3VAWwp+dwQweFDJL+AS0Ef3uLwudyqTssslvJ2qfqDgbpoKLUj4/qPZ0pDVoUjTbrbEOXeFeiYvwilvtrK3UfTMy6kijprtcNrkOpKr2cTUafwF4KQEPXVzKNuWdQMYTW+EmShPt6BYeDCsrKdA5yApEcxCT3wSIIBOXS63qL2A0VNFSdfWUlyRXPdZsdKlvWkP+8L/kFbZ8DQwEhbYOspvH
+ 5yRit9gC
+ 2vp5rRtvOhHiM54ZKpEMnlcWKUS3NBqkejHc7QQKalLAdkWUnrpywyj3GsgTcNBy+sb4hQmPfv01Noz7T7vo/6leexFqhaTLdSYcH8QX/Ue/NQ1ThcmdWVXQlYLDzfofxLe5IYuFY8YhjL9FH0qWSNB4WEqtxEv3s2bbbSW7EyXMej6pytEZq+2ZO10V4gpV+Ub2PJdD+bqD5vFUmOIhUeAJk0EE3uAhAGnipoBu8TRzWsY8GOAsOLkW9mqg+YhMTd2UA4ztiohaXa8HyLNkfV5szEGLjaAl8YLz07V06WSGMDm7KlCQs8TZYVJD7HqsA0v8Kc2jit6BEVbnT7+fWdWNUF2rXTkytXtzipHP1j7kPkMLLEM2T6zYiAQeZnemoURPYbztEg2TZtDPFLkLxNTZumHrKuqunPsrRiFBB76svWMsB1DV9bMGSccLguVV4J+z/tf1cVP0KcUITv6mUzqr0s7EPyQXpj1mvAcXZKcGipM7kt8WWtR8nrYdgnE3FJDpGO6Ci+tX5CEle9+HsFQGkairYIjIdxyeNfIdwvIKRagUhDSeXBmMGNvlOaDvJYC99VEvtFQGMnCwGOGgV+QzSgFA6q7gL2uKFnjo5cOmhw+F+Ptk7anE5QuuSbqfPYNieebwKvciiYFc5CuhHcZIFjA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,25 +115,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 09:37:08PM +0000, Harry Yoo (Meta) wrote:
-> When PGD_SIZE != PAGE_SIZE, user PGDs are allocated from pgd_cache
-> with GFP_PGTABLE_USER, which includes __GFP_ACCOUNT. Specify
-> SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
+On Wed, Nov 25, 2026 at 09:37:09PM +0000, Harry Yoo (Meta) wrote:
+> User page tables are allocated from PGT_CACHE() with
+> pgtable_gfp_flags(), which adds __GFP_ACCOUNT for non-kernel mms.
+> Specify SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
 > __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
 > 
-> Path (e.g. 64K pages): copy_process() -> mm_init() -> pgd_alloc()
->   -> kmem_cache_alloc(pgd_cache, GFP_PGTABLE_USER)
+> Path: copy_process() -> mm_init() -> pgd_alloc()
+>   -> kmem_cache_alloc(PGT_CACHE(PGD_INDEX_SIZE),
+>                       pgtable_gfp_flags(mm, GFP_KERNEL))
 > 
-> Cc: Catalin Marinas <catalin.marinas@arm.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Mark Rutland <mark.rutland@arm.com>
-> Cc: Anshuman Khandual <anshuman.khandual@arm.com>
-> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+> Cc: linuxppc-dev@lists.ozlabs.org
 > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->  arch/arm64/mm/pgd.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
+>  arch/powerpc/mm/init-common.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 
 Looks good to me.
 Reviewed-by: Hao Li <hao.li@linux.dev>
