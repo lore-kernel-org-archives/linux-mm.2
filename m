@@ -1,113 +1,214 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A6BA606A682
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A77BC606A68B
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VmkYpvAX
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=pOCh3CDR;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=hgU/IHyV
 Received: by kanga.kvack.org (Postfix)
-	id 91D796B00EF; Thu,  3 Dec 2026 14:25:02 -0500 (EST)
+	id C0F6E6B05B5; Thu,  3 Dec 2026 14:29:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8CDD16B05B1; Thu,  3 Dec 2026 14:25:02 -0500 (EST)
+	id BE6176B05B7; Thu,  3 Dec 2026 14:29:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 80A796B05B7; Thu,  3 Dec 2026 14:25:02 -0500 (EST)
+	id AAE0F6B05B8; Thu,  3 Dec 2026 14:29:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 15CB56B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:25:02 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 9207EC010F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:25:01 +0000 (UTC)
-X-FDA: 85503649602.08.E14977E
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 53CD3C000C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:24:59 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=VmkYpvAX;
-	spf=pass (imf28.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796325900;
-	b=4/Btp05n3lIgtOeeu61ovkaFlh6PE2mSOic6u6YYryG2E7j+it/Q+DIV6MLMdBlXuZkoqJ
-	w8iwNJh1hAwd9P4xpBaTBgeAQFtha8iXjTBwLMavQ6cNbRgafn/3J3ArcWE1w42EZmRam9
-	xkYv+r+1d28n8RyoUAvecDGXZnGh83o=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796325900;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 81FA66B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:29:58 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DB8B012011D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:29:57 +0000 (UTC)
+X-FDA: 85503662034.20.E17F91B
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	by imf18.hostedemail.com (Postfix) with ESMTP id D5A901C0011
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:29:53 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=ti.com header.s=proofpoint-05-2026 header.b=pOCh3CDR;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.s=selector1-ticloud-onmicrosoft-com header.b="hgU/IHyV";
+	dmarc=pass (policy=quarantine) header.from=ti.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf18.hostedemail.com: domain of b-padhi@ti.com designates 148.163.154.28 as permitted sender) smtp.mailfrom=b-padhi@ti.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796326194;
+	b=dfWPOsc3hoaSlPFAgaFSwifAgJKE+XoQSaawqX9nN+myQ3yujbbGFehTWb8jncmfwwhRPj
+	lh3DsPBeroz/etRHIcdq8t1C6dKOKutV0TjBfD6thEpMySlgp/pwo1mdUe+6L5F9Nbe+P+
+	3A0kN0sAzy8PzYDcmzzQIzjH+43b0qg=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796326194;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KJaqdEcVn2hnvTqFbgaQl2zxy86VglkOMfyXjU1D48M=;
-	b=bFN18JZ+kQiY3vucGyzXBN4c88nibj/vijqYXn3kzFqmqgeYChA6haH9Y63xw0n0g1SjAR
-	BblyODPtW4btEqUbyTu1dOtYfhQXB7ILXoFt7LA0ZgqN4Vf8tleJ3JFqIgz5J4IDgnvLyu
-	wIBhDgDWQby3jhvCd20zyvzekIVAyfU=
-ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=VmkYpvAX;
-	spf=pass (imf28.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=KJaqdEcVn2hnvTqFbgaQl2zxy86VglkOMfyXjU1D48M=; b=VmkYpvAXk4FcWrr2smuP5F9F4+
-	dwEUjyAWIhxj5SiWYWX1WjsN4fj/DEmx+1TZo4rex1xUWqj9DWKHDB8UkXbGxYm29o8dAAyTp7lqH
-	yzmpkF1CFvlPKAFuR6I2Qq1ekx1Cjly9ROKWx5fz/2NnLJHjp1nW2VkDBueF5Fcbu1TJKhi3gpmgA
-	QWk5HMMg2krF4NN91y/DjV7lGBFEWhzZ36mMRrfwhSH3cK7aak4vXCyve+RohHM63/f95ie0zxZ8Q
-	xfJydzUnKcpUISCfaWght2o6hbL+gkrjpDNQpbpKOg8zvQhgGFAg8bSSlYmK1Uz6OT471qa2LLUD6
-	kEYzzTRg==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCQA-0000000FnNQ-1Sh4;
-	Thu, 03 Dec 2026 19:24:46 +0000
-Date: Thu, 3 Dec 2026 14:24:40 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 00/17] MAINTAINERS: remove inactive mm maintainers and
- reviewers
-Message-ID: <blgm6hhcnvsaiim7e2jhbafeinftgbc5i4wi56cjfrkssfglhv@fiwze3d4p7rm>
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=nuBqQchW5P+n8PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=;
+	b=0Oy3fgc6INC95gEpPjj1aZe/IjojoG/j1sItssJYm233rH9MUxWTkhjBG5RB5Lk0FGXCRC
+	3opOsJ9alYFsd5AltFOKmKZLMjdiuh7sqvAP3Vj4JsTHIO/gIBJXJhFmnUx0HgAUr3w84x
+	vEExbBk/snltPk52m3I9nCxyByQcxTI=
+ARC-Authentication-Results: i=2;
+	imf18.hostedemail.com;
+	dkim=pass header.d=ti.com header.s=proofpoint-05-2026 header.b=pOCh3CDR;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.s=selector1-ticloud-onmicrosoft-com header.b="hgU/IHyV";
+	dmarc=pass (policy=quarantine) header.from=ti.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf18.hostedemail.com: domain of b-padhi@ti.com designates 148.163.154.28 as permitted sender) smtp.mailfrom=b-padhi@ti.com
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3JK7DW2140320;
+	Thu, 3 Dec 2026 13:29:40 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=proofpoint-05-2026; bh=nuBqQchW5P+n8
+	PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=; b=pOCh3CDRT6OwoNm1tFDfTwoKq/eTg
+	mbHlFE1hJ++jYNQZbEexqtYnOQ1BnxZL8z2xIr7DdqjXpAqpFSi8uqzNNXU+jAwb
+	lk4go1xL35W1R5eIQiHmunsJsCZXwNTWt8VstyefuFnc0KVTPlrzIGSBvhMZnTWJ
+	O5fcVV2sRWmzw58uoCXW02snilI4rF7CAtHqd4rU7ge2s2G7h5irIAPx/8shUrnY
+	kaoWmJf0y5T0gmy7IK2+7mOP/HZ3y10lIxg2wnQOTn6dyubMVeYBo8SgWsGDetDi
+	ytz5hIUNvn2zdh9vTrtFJH81vebr5H9ASEC5ztuoU7+MPBKZVlujg5WVw==
+Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010025.outbound.protection.outlook.com [52.101.46.25])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jbby9h1eh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 13:29:40 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QaN6jIZBeX/9kVv94u2BlSto+/k2/K6ism4dBCN1HKdHycOja7B/qrOEg1JWvk3XUkPRHBiLSsFRp9MoEn5RUwFIEHWcza2vIE48rNemyWOE3rTZE940vTlU2PNvwWfsirj4rpdYcXjdqre8PPG2nyboB/ZlN1xEBlF2F9XHaVAV8/tbq1DYJGk7Y858gWxTNH/Z5V/OrYJVIZyTFGsGfETqKs8i30LPTXp8EJ1vj0TNW5N6WKZ7zvVluNPTblpvUQuAorJozt5Pze2tdSQ0mHKhy4zdytVC7T3kawjXsSOemAPSHfVkogsRYVm/Aacjoe2ieafSHIAOkQEaav7pZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nuBqQchW5P+n8PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=;
+ b=hVlnLujLqTR63S16CS+6OJ4bWTo1ConqVp08+gCotrMwlHWBYIzL8OCi2qQSO5MPuyN+3RSsSXFTUUqW3E9K7bdYy+pOXHFvkKjp1gE5zXzzMDeo/TXOiTOK+jV5H9tWMwLBPsSQX5nWAbXdmqeudZcJZhQ3x6/V0rV3m4+9DTBjt4bC/FT9DL0jqnjdNKmm1jRxBUqoUh12HuUQEJEJ76fWrVk5MGmBFyYuNe6dzdT5iWHjfm8iUyk+L4hbZ88YzpYfDSr6XdXDQAMfbOA1jetROKEAutKp59jyJM5XO+9q+Z9+IT4A9YWDTaJ2k19R+FqDFPVJjpjClee49kQTwQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nuBqQchW5P+n8PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=;
+ b=hgU/IHyVOwhtejj+aBP98evlDGEiAbHMBBiVoJpXi6/AID/m8/zL4x5FX1g7H68xQ5Cqn9qjIX7tlktiGQygqDtDbnV3UN1B7xbl9aQnrvnkzC45T4dyw+JZpZ7zWIHcSZFRK25v9aIEI81PeuXvhU97vwr0Yna5gs6NVYaQOW0=
+Received: from DS7PR05CA0083.namprd05.prod.outlook.com (2603:10b6:8:57::29) by
+ IA3PR10MB562419.namprd10.prod.outlook.com (2603:10b6:208:70b::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 19:29:37 +0000
+Received: from DS4PEPF000001C3.namprd21.prod.outlook.com
+ (2603:10b6:8:57:cafe::1d) by DS7PR05CA0083.outlook.office365.com
+ (2603:10b6:8:57::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6 via Frontend Transport; Thu, 3
+ Dec 2026 19:29:37 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ DS4PEPF000001C3.mail.protection.outlook.com (10.167.23.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.0 via Frontend Transport; Thu, 3 Dec 2026 19:29:35 +0000
+Received: from DFLE206.ent.ti.com (10.64.6.64) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 13:28:36 -0600
+Received: from DFLE210.ent.ti.com (10.64.6.68) by DFLE206.ent.ti.com
+ (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 13:28:36 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE210.ent.ti.com
+ (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Thu, 3 Dec 2026 13:28:36 -0600
+Received: from [10.249.144.74] ([10.249.144.74])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3JSVmP3224258;
+	Thu, 3 Dec 2026 13:28:32 -0600
+Message-ID: <b6c27681-f4c5-491a-82c0-7475e256f881@ti.com>
+Date: Fri, 4 Dec 2026 00:58:30 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
-X-Rspamd-Queue-Id: 53CD3C000C
-X-Stat-Signature: 4fgt89m76xwtutz511asbng5ny19shqm
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+From: "Padhi, Beleswar" <b-padhi@ti.com>
+To: <m.szyprowski@samsung.com>
+CC: <linux-mm@kvack.org>,
+        "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+        <rppt@kernel.org>, Rob Herring
+	<robh@kernel.org>,
+        <saravanak@kernel.org>, <oreoluwa.babatunde@oss.qualcomm.com>,
+        <chenwandun1@gmail.com>, <akpm@linux-foundation.org>,
+        <regressions@lists.linux.dev>, Nishanth Menon
+	<nm@ti.com>,
+        <b-padhi@ti.com>
+Subject: [REGRESSION] of: reserved_mem: allocate and map the reserved_mem
+ array early
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001C3:EE_|IA3PR10MB562419:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1e484035-99fc-4d5c-0076-08df5173c3b4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|7416014|5023799004|261009223027099003|3023799007|18002099003|261026140227099003|56012099006|261021123027099003|10067099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261022075727099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	keZnieiIp2PKJ4Q0/wu3CRHfTD2+Q6sjM7J2GocDJwuB3at/1+c5pDCQVDzOzqZ8Ty3NyarX9/we6sUkUjyulDfrEYD672vFZUITmbd0gi6QDr10V4R4YplTXWwHNnhnagmtmy7sX2sgWZhh4glkjCu2+PBMK5L9P/OUpaL0xGJADtemWu/L81NlLNYBEt2cdRShkuGMJsUDRVcXW6q4N+uFh3OVG4g2QoxiTlhwDgNa2/Vj3+pqh+uBeeDX2xzsZKRsquSWcV5Mj/7uSL1nJvbd9RKMAbO+R2sygDNuB2m3p/RxZDbxZ2i7zvZufporuf58ZutsGfgIBvnu8OgVO0YiyWN5X+eYss92ayaQg63R35k3xgqHcRieLtS3GLTOUIkkUUZg9nfYk8d1utyye7/o6tGAcIV0bJVBuZ2SMbo5iEhoArFQ0GzD9IarAU3NYQVqPjzZh2S5Z6gwN9n31oVjEHReL2LKTveKMXOhQJS80FGbzLW9s6hct371Pwgbg2MMbTozAuo7Zk12thOl9MSNUpHQb6c+rON2+/KcusSllPOxgUVloi8INMDClNu2NKjXBO3Rzcx41ynfNGjjQmkIJko8A/iT5IOMxPE2UGrt/OzgFruj+fspu0Zv4JwLdqd+FdTvst1KkH9qwKlGOtJyzmSKylvevGGhNtM0iXpWiF7f/5qSbvlukk/rkTb4EFCqbXxtInYpgS4KXVmkPg==
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(7416014)(5023799004)(261009223027099003)(3023799007)(18002099003)(261026140227099003)(56012099006)(261021123027099003)(10067099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	W9MHf9jSBvt72LiIu/ispkBMzKaSHXhSL+jlh0QaZCerwWfyc8w8HXA21D2fuDz1yOHPyyUymxsB51k3UlitoMzSFiceOlHyf0+KSyzvhXJZOIAiLxB4vxpqCYcTFVspoHkv89Tey7Y8ZG2MwrIbSP2kz7dckl9HxY5tPqg6mNhjhCGI3JBTtAV1YDOdoh1HS40cs81ER2qJ8JlrUeZtX/W4/yMUIgY9o+j8tzPyKK3/IikmXVq3+GTVgFcMfZVsEdLoRHvUiZq73Bod52faPSEUeUArRiKjbeeyzY7l43mntYXL6pc0b0w7MDClY/8gx1rR62a8TM2+2mmSqS5gg7HSeT4XKQKtfWZnJkzbc4YvKXDXTVLQhJUnbMW+4hK3xqY98x/bLZn8vKskKjCAvUSYI+NAJoAOGXnDfDG4uVhc95WrStwkY/PgeLSlFAaI
+X-Exchange-RoutingPolicyChecked:
+	E3+rTKeUgSNIJrgbNDeaW4JhOLV89qZmhQOKpXve4G1cQy3zS7yqGv0F6jndpNhAdTVZ9Sus/8dCxHXhtthvu8KVw+9n/usNobLHnjHDa5gTwmC3CXABa+WHW8XdfW2jf8mIp1bwqJiq3biD0CM8+wnX3N/roWUvwX/LTG2wo0VUFkpf0Mw6B/Ie9xTTd+nhzEbcXV01yiqjK6WrfSTGKmpQtVZnMr9Iay2BG7F/AFVSZup70OvT2h7NXxyhs7LmCb5bOTo2RuaPI9u7a6A/U4F+t1CwuxzPrDqcrT1X/XVED5JUiY7J/tuq/1pr4RVEWWs45nkXaTv+95JbGvV9kg==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:29:35.5393
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e484035-99fc-4d5c-0076-08df5173c3b4
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS4PEPF000001C3.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB562419
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfX/7dH2bJAfJqD
+ DFbH2OFdr+nK4pvc+riGTKmyFlgOFVPt6W/MCve/I17Z/4n4NfgrBTvjJxH0mRv1+FjcN188O7e
+ OS2K9oGurOiIbrgDZmbexIlbifSW7Hs=
+X-Proofpoint-GUID: 0IPQgbcQDYVQIkoTImXE_kgenk9C9KoT
+X-Authority-Analysis: v=2.4 cv=OoTaWC/t c=1 sm=1 tr=0 ts=6b11c324 cx=c_pps
+ a=1s4lD5itHyb3CJ4oxNoLhg==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=jwouBfj2j3NM8CExmVVE:22 a=fYtaCpb4xXGEEVd-Zk4A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfX2107ru+5wAy5
+ J3IzjZ7VDMTiLpIJaSipBN4Mu1e8AXry0s8g93DF1oszbLZLPMb4gfS6Tq9gwfu3h0z8GjiEm27
+ s6RHosffuyg79ixn2ADtRGdzYNR/sQ4AWgJEPr3GMJywzcvJYfTDrV3OJXj8XHm1K0cO8eMT73V
+ ZYsadNo+Kxe5tuE+RXS62E/vrExy7FSzJ/WnV3mSg2xgJV1d4XpYai4NrH3NUE8HpCNGWwArssk
+ ByIHVQtEgZ4YrBEnxggWp1jur4renIZ/vGKhMg3+kCDKYY3yW0JH7roSrkE3xPQles7ExUL02xi
+ t8/kdczwkeTSC1rEntWllDZvRdeVkccC4Kp7rxS3NoLOFOXk2IW9Bts2GUCJdKKNOspv2c129Ce
+ eaniuNMchGIcJjhRewPNye507v/W+igle7TeLuRcpgGXj2TLO8DMdPAJdiiohs5m8lzk22o4ldF
+ gNYIu0PjirgTqbKSMWg==
+X-Proofpoint-ORIG-GUID: 0IPQgbcQDYVQIkoTImXE_kgenk9C9KoT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 malwarescore=0 bulkscore=0 clxscore=1011 spamscore=0
+ lowpriorityscore=0 phishscore=0 suspectscore=0 priorityscore=1501
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030077
+X-Stat-Signature: onoantoi94ac6cjcddymjb4z1k55iwmq
 X-Rspam-User:
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796325899-816339
-X-HE-Meta: U2FsdGVkX18q/UEZKr33fWNjbgjsxsDX35mqxTeAU5eBxzHGXJTJFPN/jlJ84jHakpO26EMks7XgngIwYro4bWYmHh2lNrixTkCJwuHniUkXef7PIvxMt+xCe/BmGIMILT7mpGU6svJ9SGBMecudq6Usf64O5KDbOFXomxCYzSIbb/oRPSShdhrTa+cQaXd9lcZbqDcQn8+Knx4J+G0rZ21zFkg7ELNAMYfxla9cQ18TK3aRakiW9ZsrGfd3g9nuCM90iZUMKD9mkw0Akz2w28iza7x71Hm1/erOrQb4C7WjdKJcskA2KwM0W1xEBOipLElqa6y+TZcMzUgnl2vOen93WN3nnqOrNVufSHIXoFENO6QXKb0btVqvCFCO3g0DFjWN0n9zM6Q5ObsoZ5EI163LedV4XPQL2LIlBSsmU18+v1qeQqPNT6Od/E3zb+yg9vUFz9gQUF/oItYKQIV3MMoQsYMYnv3vhLvZNWk4xAuKxTjcuCSwYM2OHm8/ZpfFY/Cw34qr+3zBDvHUAylBN1EIE6K1PY8TMVlm+pSBGtQh0iZ3goxVXobTK42NlHiW3N0+WlFJlLbhSaesS7nKB16Dh5i5B6i+5hqiM7QaRAXcC8eiUKsFCbpWEFaThGjtUQAjE4raqPoY4HG5Uujg7rlzzZV/+Dvtw5grk2ByEBvQi8Hu8KWrZzn1MK/eJv1o153gb7vXfhd11gBkU2EiPCun4yMR5UHWTC4gQor2KLAtTPVZfBW+Uryz/GBY7aoGAfJGof+swEw3ZXLhcY2WuoffZB1b/Q2MQPCFj2qS4/iLM1qflOdGxF/s2u0G0837MiayHKGDgk2gAnwSeIeHTDXcseADZTv0ZK9VrKJGLViIJO1f63FrhhfZikt/lMC5TWnglj1yjEpr1GUQJtYNS6S9gA1US+FZJsIpCcLFMdHCiOKOa2fm/f+ML3aYzR1lHwJc3B5txGYEciF6Q+e
- z4dwLywX
- 2MF4ywBkPfKrddjWWXoyQeKOcU1JONR2gZ8cUvHNQdymhzsG/ZmDKf2aPj2GtBJft6/KQSWpnrqvt/SxPMzLiZHRuWbIr9IgSyG5r3cwvldlnXZ7ppM7KIhiKOxYAjT//sSO9qL7jga2+kV3G3E5A2PxqE+ChrDu7GO+ndR/d7/C2GGk8ec+WIc7Gy2gPZY0Rw5tg7q25K/qUKBOkx5+6TP7Jqf8ymR0Piwbh4jleJ+I0IoQ9elehsrf8BqLtp0QQYB9KYUFqm5RlvniiC5w+2Y2UMJIuLU8o5n9f8UNvNVlVSlSnzRkxreO+ewPhnUP/5SB9jFenQ4B/Afy4PDURYqsorNgKzZUp9xmo5ADsyI2G6Oib78U1pozk9FlQMTgsSen4OzbS7g9ROHsSWvqmtdS/poHGXVYj64RMnJJsso3FdD6HiKxNYZLrRtcwGPUrsb5p8Qa4UiCQBXOEyPEaIgs4eRdnRWEJjSqklCmOm6bH7eOVJiIBaUMKFH96SW3mRylrKAbE2/K/7NJ13DFzFLu4iXfOcxUk0i3iYz8cbdmq8x0ZTyIVVXHUf8eBA4uPw0lBrc2bS0wZFboRXuf9+MghhSHsOMunPY1w
+X-Rspamd-Server: rspam11
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: D5A901C0011
+X-HE-Tag: 1796326193-123738
+X-HE-Meta: U2FsdGVkX1+pkJHboY49oRRTWnVfZd4jgQbhjtjNqiOkSphwYKgYzI6+lAqJjDr0bgSPDYfwvN9fWFYtPTKcB4Nla+zRxXAcOpZ0D9ixrHtHyCKdxH8qA31eoHVsKhG+Fa+/07NUxjY+8FgFG/avaymXhuEDMGPZnB4dfKJ8Tc0qMdjOk6E6T6I6c0HW9bnHIGzVoHvzpvEFxMXozBcrlO+KkZSLqNYg4QrXzAF9YuS/1e+FlUOR+U0FeIYNssX5/C7/KU+2A0hND5MBne1VoBX952Ie8enL6+OeC2UmwccNv6YcCmI7kd8qcUFkASfJ2tggx3MFgLEVpr+qBbz79TWxEiCfzT8Pb2TY/U4dJuxt+mCrm+zpqYRA5DFqR+O+1R91yX8qc1as0tC+LzGRCH2GvTVC9s2lzG4wfxJHLa7HLNH5jqpzEu/RL7dl+yktIWmb4J20t5rbAr3K94iz2WORwg9f694ZszdQioi7D21wEWvG781UtFfEGoFSzo83pEGu7nx4Rswq7QCKVafn7i3DraF5dKnM1lNEfGFw9p8SmzgqbhipkVcEoW8RzUZNrPhyjUBmKOkvbSHfGhRZhj711tq0/O5yLrX/n2gXLKwZ7dJmx/OaePpuiurJbL0zHXvyARqReTtIcbHJYxYYzdO/RspfZIER5cHWI8OXPUC+YWBlGoxE1IGZkVH2j9cJxxowdEcqb1rZg31ibOwzao1xqDeO12lNDpOZQZM833MI9auqtrH6XECPmk0HhF+Cd0ZClmN2Kg7Fs/sHcXgqTOLDOcb7y8v9g99CdUok97DkBAYZie4+ECbalti+5siFTLbROImZvHv79LsK1QNXQ2zLjYTBvP4ftF484vvkCxwLm9DAvdCLRSynKq40X6QNyXoI6DB43YqQvXUwM8MWiLdD4Fo+SvJEIvi3K+7+Vfm8k4PDMZOvUs9/nUkwj8VMu3hghV0HJz1CoFsGBkw
+ Rr5x/opc
+ izV0hzPVFjABVEHL7uFy7hMtGe6KUQ+5Rmp4nnsS5rzX4whT9iLgaxo9LM3Y6vMiI9ORBdaredC+ru37Gxj4P7TpEXxfQQzf/fSQOcbjawN+OyDOuHJGANu2H7QKBjv58xfUAAVIb+9VwRt3NFGB3J1FfwndIdfScw0tRpp//zhjJhStYYttS9inD/Ic87yYFKvMS0BA1sMT0K9014mBYaoSOwHJWTrfD88x6Qxcd3RcPYXCwCoGJK+LmdBNY5wgV2kTbHDWYmy5LoE4BIoqZz57CteZRpU6Kaizh29LV9DhyJOatOWMZyHSf30wkl3x97BL82pqjhJKrBnpvaEgSEmB7z6c5daSMUgNlI9zRQ+bSffd9Aj0TPUGsmqE5f8xtMzHlwEg3GNAXWQAX94++RLSHyMPU39tWZXhwI09dAsy4f0J+196IgSBWbElktRIh/C7ADOJrIV2Ye09Mvi+ooqRbAjCEeiTfOwtvWcvlvnIgprSIhIf6samEyOhn+FD9rFnbHO9t03N2mZIU8d2hQnEHJeyK9D6eU9Ju6T+7Tzi5Uai5xoQCCGtgMSa+474F6dUbKlgqXKxT6OP7ogePRoFBS0c6lk17a0TeaI1crcxOzgrPmRByM5GHZHDsWlVtWymQmC9e+9EvZI4NvM82yyWy9E2Ko4iw8ZaPAug70NlQepB+6NSnPO/8uLjjOxhumdmQC7TxxO3Z5SNyt1GwZdDTVbBpBOJXtauetAXZDCpDqw083SsmkoJxeBGZ91uKqjPiktHl9iTTf+AisybP2U66ETMmndMuFKfmYs94frIw2hnf/pFPU5OWShHnru8tU5f2B5tThbh8qqY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,123 +217,130 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26/12/01 06:58PM, Lorenzo Stoakes (ARM) wrote:
-> mm has moved to a proactive model of maintainership, and as such,
-> MAINTAINERS needs to reflect those who are actively engaged in
-> maintainership and review upstream.
+Hi Marek,
 
-As someone asking others to help, this is not a constructive way to
-engage the people trying to donate time to maintain or review things.
+After commit aa05faf815836 ("of: reserved_mem: allocate and map
+the reserved_mem array early"), the boot has been broken on TI K2G EVM
+boards on keystone_defconfig.
 
-I don't know how much time I will have to dedicate to R/M at my new
-position, but I have negotiated time to do it.  Your changes don't stop
-me from reviewing things but it certainly doesn't encourage me - quite
-the opposite.
+1. On next-20261103 the board prints nothing after "Starting kernel ..."
+Same can be verified by fetching data from KernelCI dashboard.
 
-> 
-> Therefore, this series removes maintainers and reviewers from mm entries in
-> which they are no longer active, based upon on-list activity over the past
-> year.
-> 
-> Activity is measured as replies on linux-mm to other people's patches which
-> touch the files listed in each entry.
-> 
-> Everybody removed accounted for less than 0.5% of the review in the entry
-> over the past 6 months. Only entries which saw at least 100 series over the
-> past year were considered.
-> 
-> Removals are per-entry, and a number of those removed remain active
-> elsewhere in mm.
-> 
-> This is no comment whatsoever on anybody's past contributions - it is
-> simply a bookkeeping exercise so the entries correctly reflect those who
-> are actively engaged in the community.
+2. With earlycon enabled (the only change on top of next-20261103), the
+log ends here:
 
-I think your script misses some important details.
+```
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-g1fac120bc25f 
+(arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build 
+arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build 
+arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 23:21:13 IST 2026
+[    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), 
+cr=30c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction 
+cache
+[    0.000000] OF: fdt: Machine model: Texas Instruments K2G General 
+Purpose EVM
+[    0.000000] earlycon: ns16550a0 MMIO32:0x0000000002530c00 (options 
+'115200n8')
+[    0.000000] printk: legacy bootconsole [ns16550a0] enabled
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] Switching physical address space to 0x800000000
+   <hang>
+```
 
-Please provide the values required to meet the proactive model of
-maintainership and reviewership, from your perspective.
+3. Reverting only commit aa05faf81583 on next-20261103 makes the board
+boot fine to userspace again:
 
-Who has decided on the values required to meet the matainership or
-reviewership level?
+```
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-gddae9990d91d 
+(arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build 
+arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build 
+arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 12:04:37 IST 2026
+[    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), 
+cr=30c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction 
+cache
+[    0.000000] OF: fdt: Machine model: Texas Instruments K2G General 
+Purpose EVM
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] Switching physical address space to 0x800000000
+[    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
+[    0.000000] Reserved memory: created CMA memory pool at 
+0x000000081f800000, size 8 MiB
+[    0.000000] OF: reserved mem: initialized node 
+dsp-common-memory@81f800000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff 
+(8192 KiB) map reusable dsp-common-memory@81f800000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
+[    0.000000]   Normal   empty
+[    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
+[    0.000000] Initmem setup node 0 em 
+0x0000000800000000-0x000000087fffffff]
+[    0.000000] percpu: Embedded 16 pages/cpu s34252 r8192 d23092 u65536
 
-Are numbers kept hourly, daily, weekly, or yearly to meet these
-values?
+<...>
+```
 
-How do you handle a specific file being monitored closely by one
-reviewer/maintainer and only being a small number in the metrics?
+4.The same holds on the latest tag next-20261202: reverting aa05faf81583
+together with the two follow ups that depend on it: e4c9df05d81a ("of:
+reserved_mem: Drop node_fixup, CMA can handle it internally again") and
+c025fbcb8c91 ("of: reserved_mem: mark the early_memremap() array helpers
+__init") also boots fine to userspace:
 
-What about specific areas within a file that are closely monitored by a
-reviewer/maintainer?
+```
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc5-next-20261202-00003-g15aab7f330d7 
+(arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build 
+arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build 
+arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 20:47:32 IST 2026
+[    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), 
+cr=30c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction 
+cache
+[    0.000000] OF: fdt: Machine model: Texas Instruments K2G General 
+Purpose EVM
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] Switching physical address space to 0x800000000
+[    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
+[    0.000000] Reserved memory: created CMA memory pool at 
+0x000000081f800000, size 8 MiB
+[    0.000000] OF: reserved mem: initialized node 
+dsp-common-memory@81f800000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff 
+(8192 KiB) map reusable dsp-common-memory@81f800000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
+[    0.000000]   Normal   empty
+[    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
+[    0.000000] Initmem setup node 0 em 
+0x0000000800000000-0x000000087fffffff]
+[    0.000000] percpu: Embedded 16 pages/cpu s34636 r8192 d22708 u65536
+<...>
 
-Is there a delinquency period where someone may have been sick, on
-vacation, or otherwise unable to achieve the proactive model number?
+```
 
-Does it matter if your job is to focus on upstream or if you're only
-able to work on upstream in a limited capacity?
+Board: TI K2G EVM (has Cortex-A15)
+Defconfig: keystone_defconfig
+Toolchain: Arm GNU Toolchain 12.3.Rel1
 
-If you are removed due to not donating enough time, how do you regain
-maintainership?
+Do you possibly have any ideas as to what is breaking in the code? Happy
+to run any experiments or provide more info if you need any.
 
-I have negotiated with my employer to get a percentage of my time for
-the community, how can I ever ensure I can dedicate enough to reach
-'actively engaged' status?
+#regzbot introduced: aa05faf815836
 
-Since this is an email quota, how does one equate a rubber stamp or
-spending tokens vs reading through changes and providing feedback?  Does
-it matter if it was tokens spent vs time?
+Thanks,
+Beleswar
 
-The metric being volume of responses encourages cheap responses over
-thoughtful answers.  Essentially, you are rewarding AI slop or blind
-review tags over peoples time.
-
-If you want to be transparent about these changes, please provide a full
-table of the statistics for everyone within a section and the cut-off
-point.  Before you do that, please provide the value (email count?
-percentage?) we are being retroactively judged against.
-
-I know I haven't been as active as I wanted to be and that's really
-upsetting on its own.  This change makes me want to leave entirely.
-
-Lorenzo, you have made 21% (7/34) of the changes to the Memory
-Management areas of the MAINTAINERS file in the last 6 months.  Does
-this meet the maintainership level of engagement?
-
-Who is deciding these things?
-
-Liam
-
-> 
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
-> Lorenzo Stoakes (ARM) (17):
->       MAINTAINERS: remove inactive per-cpu maintainers
->       MAINTAINERS: remove inactive memcg maintainer
->       MAINTAINERS: remove inactive memory failure reviewer
->       MAINTAINERS: remove inactive GUP reviewers
->       MAINTAINERS: remove inactive migration reviewers
->       MAINTAINERS: remove inactive MGLRU reviewers
->       MAINTAINERS: remove inactive swap reviewer
->       MAINTAINERS: remove inactive KSM reviewer
->       MAINTAINERS: remove inactive slab reviewers
->       MAINTAINERS: remove inactive zswap reviewer
->       MAINTAINERS: remove inactive KHO reviewer
->       MAINTAINERS: remove inactive THP reviewers
->       MAINTAINERS: remove inactive userfaultfd reviewer
->       MAINTAINERS: remove inactive VMA reviewers
->       MAINTAINERS: remove inactive mm core reviewer
->       MAINTAINERS: remove inactive mm misc reviewer
->       MAINTAINERS: remove inactive rmap reviewers
-> 
->  MAINTAINERS | 28 ----------------------------
->  1 file changed, 28 deletions(-)
-> ---
-> base-commit: 996888d33a3e7fb548a0d85e85b4a5cfed0c8ec9
-> change-id: 20261201-cleanup-inactive-mm-maintainers-4950822d5d11
-> 
-> Cheers,
-> -- 
-> Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> 
-> 
 
