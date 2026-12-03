@@ -1,97 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1208606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2CB61606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YdpQGypw
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TtlzynD5
 Received: by kanga.kvack.org (Postfix)
-	id A8FD26B05C0; Thu,  3 Dec 2026 15:07:42 -0500 (EST)
+	id 474A86B05C1; Thu,  3 Dec 2026 15:08:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A668F6B05C1; Thu,  3 Dec 2026 15:07:42 -0500 (EST)
+	id 44C8A6B05C2; Thu,  3 Dec 2026 15:08:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 97C5B6B05C2; Thu,  3 Dec 2026 15:07:42 -0500 (EST)
+	id 362A86B05C3; Thu,  3 Dec 2026 15:08:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 70B8E6B05C0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:07:42 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DAD841A0133
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:07:41 +0000 (UTC)
-X-FDA: 85503757122.21.4EBE639
-Received: from mta0.migadu.com (out-96.mta0.migadu.com [91.218.175.96])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 9F79C4000B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:07:39 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=YdpQGypw;
-	spf=pass (imf11.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.96 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 19B996B05C1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:00 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 96A5A16014D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:07:59 +0000 (UTC)
+X-FDA: 85503757878.09.410419C
+Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 811B940015
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:07:57 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=TtlzynD5;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf17.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.149 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796328460;
-	b=MyAOxqPv/SvdsfZ586XWSM1kxST2PrazcHaovxUXoWdtGvBEtZn9VQ3P2EKH1hmID/BM9t
-	V/fHt0Th+5S37YQ4cjNp4SyXnjDgBkZf2Qb1ZchlDWTMe7G70PDE5XE0nqgzQsJaV4iYBE
-	iSa0NBQAKq0G5KMK0yagb4rZSa7Qtgs=
+	t=1796328477;
+	b=WQuWiiWGCGN2R0qOyDnPwi/IqtoB/IjkA4CMYHlEjo/dTTwpMuQEcjnivxtxp4X9Rq9qHG
+	4JvPQ2/6FalWoqhxEf56jdUy1qK7ic0nJoG8FCeoozGqEXZVKujmUlbpV0ksbd98VZR6VA
+	3yEQRR14vDKJQxwqViimTd43KcEJL4w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796328460;
+	s=arc-20220608; t=1796328477;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MJpjdzR38YmmMiKmqo2n8mFoHvIVWZMnTg4rlhhRfEA=;
-	b=s9/bUbcvpdW4FEGjSS0qodrWNd8iFudB/ja/VYl4lVg+ZA37AX3Hj48+c4qeHq5D9Gtyz8
-	1Osw30Ew8Vpv6TJ+/eAvcCgmXqrKuzniBHIQxjh2adsrQh1DE3IYJrxU0T3cgVNoTpi7lj
-	mdQ9QcHgqphYbT1KK39UdNPm78Vc3BY=
+	bh=wS0aDssTTqul0ENIM8mUHVnwouVeTVgGoVFbJcA8Crg=;
+	b=dubKNGHZ/iNWYBpDjjr9epfdw0aggpgpv88EpBeevcyBwJtgIJz0dSOIX5cbtbeNb5PT77
+	Ox3pGuF/96+GZbge7EQVXfFt6XZPv3CkxwYiK+M3SLN0Cq1+fJMlUI0E53CJ/YaVjBNEvY
+	YDTXbMrVscdl6s2vjb+pkCKcuYoxemk=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=YdpQGypw;
-	spf=pass (imf11.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.96 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=TtlzynD5;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf17.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.149 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=T2joZXsK9FJkjhgcQoouG+FmKgdGFdGskxbk+AI4D7o=;
+DKIM-Signature: a=rsa-sha256; bh=RZeP50Vrv8qyfUswV8ryoYn/O1LlF4rrtSFpBNqks1Q=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796328457; v=1; x=1796933257;
- b=YdpQGypwCr3MktghQfDRJIemnyDnx8SgjFniOJpKzBEfaxjA5EgiBbSHoQeUeSCGcYMAfQJW
- 0sBesQUBORiIBHAqN0hgRQXk5xJdGU1N4jdUVoLri0nrJAU+9aa2joLmaWKV/lZP6ebtYlzCevD
- 8HUIrOHIJ7JpU2hDIhodbMy0=
+ t=1796328476; v=1; x=1796933276;
+ b=TtlzynD5EJpqhgW82gTPwwRaRqdPArgFIJC4z3CFLYAc8b6uwSuBTRIzH25NKzBdCo+YkDu0
+ QBD+OjfJkrWa09jzquTPJUVeb9d1fVmWNsYoFQFLByQr/3NHEYSEEB7IMt8o22Gwf446qFgX+iu
+ HMHdAWQlm7vL+P/s7vsiyi7o=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 074663fee1317809;
-	Thu, 03 Dec 2026 20:07:37 +0000
-X-Mizu-Trace-ID: 074663fee1317809
+Received: by smtp.migadu.com with ESMTPS id 734d12786da5932c;
+	Thu, 03 Dec 2026 20:07:55 +0000
+X-Mizu-Trace-ID: 734d12786da5932c
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <ec0854ea-944e-4848-add9-061f60f5dc6b@linux.dev>
-Date: Thu, 3 Dec 2026 20:07:32 +0000
+Date: Thu, 3 Dec 2026 12:07:54 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Alexandre Ghiti <alexghiti@meta.com>
+Cc: Pedro Falcato <pfalcato@suse.de>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Jann Horn <jannh@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
+ MADV_DONTNEED
+Message-ID: <axHLt5GiyFV0DvGS@linux.dev>
+References: <20261202102818.1317130-1-alex@ghiti.fr>
+ <axBclzdTGie9Szz2@linux.dev>
+ <CAEmasaW1OYAiUaeDHXzK+sxsD_bPFD1wo-+dPLJ4BzNffABkmA@mail.gmail.com>
+ <axGEZylbb6Xx2sbT@pedro-suse.tail5790ac.ts.net>
+ <CAEmasaWFDjgPmnjjPd788BtyJDECGpg+JY3ctR=jqgXv2betMw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: hughd@google.com, david@kernel.org, baolin.wang@linux.alibaba.com,
- hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com,
- chengming.zhou@linux.dev, chrisl@kernel.org, kasong@tencent.com,
- baohua@kernel.org, shikemeng@huaweicloud.com, baoquan.he@linux.dev,
- youngjun.park@lge.com, alex@ghiti.fr, linux-mm@kvack.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com,
- atish.patra@linux.dev, dgreid@meta.com
-References: <20261203180253.2129141-1-usama.arif@linux.dev>
- <20261203120318.93fa59f7c29f7a030338df8f@linux-foundation.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <20261203120318.93fa59f7c29f7a030338df8f@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 9F79C4000B
-X-Stat-Signature: q5h1wqyf37zu8pnexgejmknsfj66zrcs
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAEmasaWFDjgPmnjjPd788BtyJDECGpg+JY3ctR=jqgXv2betMw@mail.gmail.com>
+X-Rspamd-Queue-Id: 811B940015
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: 6xzmbqc8ehot7ebutigj8px65hhnbm7x
+X-Rspamd-Server: rspam07
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796328459-963670
-X-HE-Meta: U2FsdGVkX19ycoF9NCBRxpeCeqlAVpHq2GQPkE7cq3FZ44OfJeg7c2qXy7dyvl3H52EIj7IV1B16/uGEXYn6LsBsU895PaATF2cDkE0Pz2PxM7AMUrt80q/8332l5DRTzM2FdYnRN+U/0HvLaTTKwwEBabewz8nRI6cQgHp2syLYdhSWssWHHoRzK4W+LrU4077TJDAS7scxNRLb5DYiCSvJKjm/3VuLLPkopaFcpYcJUL9CWiRAldvgt0TlvjZTuS5BdgmdgG6ATLETxKb32x3o+bjuxiRkbolOTlQ6/fd0NMaJEwPRGbhR4ARG8ey/ZejjoJz4Kl9SqhzymxOAAWFy5+QT18dQxucwl3SWaWWRj6FY+aywkMiG1TRkvg2ff9BPB7Jru7TfKE+9ICFwfFldvfRciu9awZIDa3oC5nGtW0oSoG4XtwUrFeKejbnhm24I9CZza4qi4t4Bw/NKhegpI6V5nL8SquU5H2SkARnxYm8LNzftThz0Wd0CIvj+BHIi61nkQICsFpexNQZaR3nyyvAvOac6JdBCQ/TCfR/CzbBsIks0XrnbA81IFk6mKfaJmXBPGVkK7RIxpqtsJ2p1YSMo8t/34sb06BzaGdKnStcREE9tO/Heyc5eknot7q4WNVnmNvR0g6TNO2WTdtqN0+zIpooX4sNR4Xf7VmwKmt97Z/cjxNjINtAEjJ7RkaN2uiuJ7ldt/tYGxfp6I2AM79tui3sXtBOY251Rf44ygVqIM2DKT1N/MQ5UYn6jsZp5kHNfSkbU+cxASf9l1ZzUT2S4dKb7e4q+onBAStG/6VAuYLXepkBUx6yvJbmecL11PstbVqYyA/VyXXOrRVhSCvxDfX49YMqzgN6Mq/YjoyfW2dWGhZ+pRi8c5nab6e9AvXIzLL7CRqCdJinWjoBq56bLP5KZALUN3SmRGY53NLMr4mTBbesQ0ca9MoRoRmV3v2beAefnuE53rfk
- QvvhAFSM
- sDXsMZR9H+7HF9QSax6GBN9BJdQxaO1oYbhyTXbdy/YWGcgDIGWqPdYLlu2t5RN1vnCus5ZkC98W83wEfUxyyMpaoxhVvx4HP8NZ8zEsmi5Ous+Y44dmuY8ZU5T3wZ7j9ljVuCoRb9RFNw9av5f9MIlSBoYGnw5fpaZuAL8cJDqTAPxL5iZxAuW7HH6t+yyNljVsLCxfMgPM8yeKRsO1FqoS4jwJBjHcWjb13GvQ7r5encbPGKYA/QMf+bhryduU8qrwayB8IdWTBFfftghoY/Wzo1x+txB48cgrwXM+PecXWU9NQ2rrPYOv3GZppwL1z0yjEv4ptPYjnlDGo0gVUvpcmfAVlAEOgyDVGInDMOg5tZ+ZORhJgPFT6urK5fbrwqcpSW2vMbbzP/KQFrWy2JX/q5lSl0QNSqB4OkzTlLw0FBjYrY/RjcN4M9RofpeFJZTd0QvpPQ5YYf8rtacUPbwL4N3LzJzJJFTjMi0IHhod282E=
+X-HE-Tag: 1796328477-258440
+X-HE-Meta: U2FsdGVkX18TQZWhaxRvsU30tNv32r7Ax1LusGOWfiC7As4PxYeXgEBW2lGzJ6Ianlhse4LLZhs8hOfuOLovMqPCnA+/pAgkROCWnR6aW5PVNik4wzrcMO/mcmHTeiKaN/KJqHkeTHwiDDyZgqK0vxax9Itk7JLxX805agbcXpjphhjrbhemaL/EBEkfW4O+YhXsGJtPIRenou7dQ+xpWDgcrx88vOrCfn2Eseo3EzYomSYtuWXLLL4Df5qpmOZz5FoAnzXNHGAnH6pOqA2z9a/3Buaaw53udcEqEgfmaQ5MlfvjHmLjjMYV8ILetBSRs8d33tSqe0o6eHbfSmg77yCeUZhXpcKE/PNi9uZiR6SlzCHAiqKiGYl8V/T5BY0rjakz9LTcn0/5OZMSVTsZ6UtbYrggfyHOTWzzAVY4XznSsIuVBlFi1BA5H2Rq+zV3oe4c/zyjC3zidUbMXZUhB178R7MWgn++X28Z+bKfDE1G7V2vS5ZRLfwGmmKtHw6344jOhHbBkc5+j9wbrSZrHJTCDNllRXrQy6CxNeEAzUXJAC8NjksNYKeCYLwowVnoA/S8WMH4pS2YiMO7foaO1qQ5yA1YXyO2bygvwdZyxkAKaEX+pxm8mRuCcZzSX0SFCY5BB1SNnv8i9hhYSWt7Y4ahl9vlEQur4qQW+bON1YTXC+sL6+PsaDlbbMKXGsHquLVppCYyLKjDlPEBmUTtIutZozv0DSc0UltbFQJbUuuk/gVPzNAq56fmzPJoHIPgi1TKzorKSoM7NtD4r3Vuc0ujVr/+VapBKufMjYIvKbCxIfWzuThRKYzQrG+zL2iBNL6AptgswP4LjmBLsS2hGX75XUEegkv5jThY4jYCH9fpeSABxN4/69kEcozT0pa5IhbZlXJWEOE0b5FPWk63rZlPUXmiDoa62Q3kDfZ8YJVGR1uiMWQtmE/VxHLptA9yZgduvmdc+aLNwyC+tVf
+ jTvGAsdK
+ JmyItXTEIdg4AQm8VMKK9yoGVa69yOI53GaL3pps6XnUFSvBCsMtbC6GxfCJXb+aMPSLda0d/DftwXO9iT8v3F8HZWhT36bgTLeJVXgeRUrf9hWUAg14K+aqT/2r0qALzWYqSBMwj9D+tp8W/9eXjR4otJkQ2on+hUuF3YfVdSVX/QGQwIljKPyVd6lTSKWTyxCQmjffcrrr4PILIxpCzIVmoACmaMDx7OzW8/wIw+GLfESKT3bOMbBES2yDHxX4hlzmkBZFHr7/7dkTFf/UgCyhr2WoEE/tbw3EMIRtHB68ApWiisvlS/bpr7ijKnyIWEqWJRoweXeZAi30fMmBXjGzCfUOXat6uCoPxW9C7DPMe+ogGq5777fJj6rDY7n8zmMuLWcZPTWCv/RAAv+dIjO2t++2W5BRjiWGrdVFD61VDvIfqV9n6C1kJ0gow9jfdvvfl3Tk66agUp3Cvx2OdseC60emH348AhOb1W9KkItXucNjR65l+UipgzrsHObVjRsR9qUZg0Dt/aNJ/k9sTXfDsprhANS9K3Zge4ELlWNpsV5jefgiFTt3DJN8XW+8/988UpAkDUciO9KmlWaL0WGfhnoAN/kPDUnXh
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,59 +105,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 03/12/2026 12:03, Andrew Morton wrote:
-> On Thu,  3 Dec 2026 10:02:53 -0800 Usama Arif <usama.arif@linux.dev> wrote:
+On Thu, Dec 03, 2026 at 04:36:31PM +0100, Alexandre Ghiti wrote:
+> Hi Pedro,
 > 
->> Commit 7ed825f0f766 ("mm: bypass swap readahead for zswap")
+> On Thu, Dec 3, 2026 at 4:08 PM Pedro Falcato <pfalcato@suse.de> wrote:
+> >
+> > >
+> > On Thu, Dec 03, 2026 at 03:53:08PM +0100, Alexandre Ghiti wrote:
+> > > Hi Shakeel,
+> > >
+> > > On Wed, Dec 2, 2026 at 7:04 PM Shakeel Butt <shakeel.butt@linux.dev> wrote:
+> > > >
+> > > > >
+> > > > On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
+> > > > > MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
+> > > > > the PMD and zaps the PTEs of the range. The THP itself is not freed: it
+> > > > > stays allocated and charged as a whole, now partially mapped, until the
+> > > > > deferred split shrinker splits it under memory pressure. Until then the
+> > > > > process has lost the PMD mapping, and the TLB reach that comes with it, for
+> > > > > no memory benefit.
+> > > >
+> > > > Isn't the actual problem higher and unexpected memory usage? Application or the
+> > > > malloc implementations do madvise(MADV_DONTNEED) to release memory and expect at
+> > > > least decrease in RSS. Why not fix the cgroup memory usage as well by
+> > > > synchronously break the THP as well. See
+> > > > https://lore.kernel.org/all/20211120201230.920082-1-shakeelb@google.com/
+> > > >
+> > > >
+> > >
+> > > The memcg charge is not the problem I'm facing (though it exists!). My
+> > > issue is that the allocator leaves many partially mapped THPs, even
+> > > when that memory may be reused soon after (which userspace can't
+> > > easily know), and the TLB benefit  goes away.
+> >
+> > I would say doing a madvise() *at all* is silly; at least every time a range
+> > is free.
 > 
-> That's in mm-unstable.
+> It doesn't happen every time, it only happens after some threshold
+> that needs adjustment.
 > 
->> made
->> do_swap_page() skip readahead for zswap entries, but
->> shmem_swapin_folio() still only skips it for SWP_SYNCHRONOUS_IO
->> devices.
->>
->> zswap decompresses in the faulting task, so readahead has no I/O to
->> overlap and only slows the fault down. And since zswap loads are
->> exclusive, pages read ahead but never used stay uncompressed in memory
->> until reclaim compresses them again.
->>
->> Use swap_entry_synchronous() in shmem_swapin_folio(), like
->> do_swap_page(). zswap entries then take the SWP_SYNCHRONOUS_IO path,
->> which already uses order-0 folios once zswap has been enabled. Entries
->> on the backing device keep cluster readahead.
->>
->> On productions hosts that run VM workloads backed by shmem guest memory
->> with memfds and swaps only to zswap, about a third of shmem readahead pages
->> were never used. In a QEMU guest with a 2 GB memfd in zswap and
->> page-cluster=3, faulting in 10% of it left 36 MiB in the swap cache before
->> this change and none after. The memcg grew 24 MiB less and the faults took
->> 12% less time.
->>
->> ...
->>
->> --- a/mm/shmem.c
->> +++ b/mm/shmem.c
->> @@ -2570,8 +2570,8 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
->>  	/* Look it up and read it in.. */
->>  	folio = swap_cache_get_folio(swap);
->>  	if (!folio) {
->> -		if (data_race(si->flags & SWP_SYNCHRONOUS_IO)) {
->> -			/* Direct swapin skipping swap cache & readahead */
->> +		if (swap_entry_synchronous(si, swap)) {
->> +			/* Skip readahead: synchronous device or zswap */
->>  			folio = shmem_swap_alloc_folio(inode, vmf, index,
->>  						       swap, order, gfp);
->>  		} else {
+> >
+> > >
+> > > If the allocator stops purging hugepages that are only partly free,
+> > > the THPs stay intact (along with the TLB benefit) but RSS grows
+> > > noticeably, which is also unacceptable.
+> > >
+> > > So what I'm looking for is a way for userspace to tell the kernel
+> > > which parts of a THP are free, so that the kernel can reclaim that
+> > > internal fragmentation when the memory is actually needed.
+> > >
+> > > But since David says MADV_DONTNEED means zap, I'll try something else.
+> >
+> > MADV_NOHUGEPAGE? But that requires a VMA split, which sucks. I had the
+> > idea (from Kiryl IIRC) on my post-LPC list that splitting off these
+> > hints onto a separate tree (freeing us from VMA splitting) could be a
+> > good idea.
+> >
 > 
-> So I'll add this as a squashable fix against Alexandre's "mm: bypass
-> swap readahead for zswap" if that's OK.
+> I thought about using MADV_NOHUGEPAGE indeed (and all the other
+> madvise flags)...The hint tree sounds like a nice idea indeed.
+> 
 
+MADV_NOHUGEPAGE takes mmap lock in write mode and malloc implementations are not
+keep to do operations that take mmap_lock in write mode.
 
-Ah its not really a fix, it can go in separately.
-
-Thanks!
-Usama
+> > Either way, you still pay the system call, which still sucks.
+> >
+> > *Something something *transparent* huge pages*
+> > (I didn't have time lately to work on this :/)
+> >
+> >
+> > --
+> > Pedro
+> 
+> Thanks for your comments!
+> 
+> Alex
 
