@@ -1,92 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F59E606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 05:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF197606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 05:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rR/Zjhsr
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/
 Received: by kanga.kvack.org (Postfix)
-	id BB4896B05B2; Thu,  3 Dec 2026 00:29:14 -0500 (EST)
+	id 1C9C06B05B3; Thu,  3 Dec 2026 00:29:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B62F86B05B3; Thu,  3 Dec 2026 00:29:14 -0500 (EST)
+	id 179AB6B05B6; Thu,  3 Dec 2026 00:29:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A9F2B6B05B6; Thu,  3 Dec 2026 00:29:14 -0500 (EST)
+	id 041216B05B7; Thu,  3 Dec 2026 00:29:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 88CF46B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:29:14 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0BF69A05D6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:29:14 +0000 (UTC)
-X-FDA: 85501543428.07.5F32D89
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf26.hostedemail.com (Postfix) with ESMTP id AF362140003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:29:11 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="rR/Zjhsr";
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf26.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CEA396B05B3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:29:58 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BA5B080564
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:29:56 +0000 (UTC)
+X-FDA: 85501545192.23.56CF69A
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 19DEE40007
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:29:54 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="nFEdqK q";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf07.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796275752;
-	b=a/Oh0h/QFhNpaPu8axLGY8MRulOHLUIuSP60hI1KlKI7xCZKtl53Uusto/ueVhAmGA+Rsw
-	0rthelhq9J5wj5OsdAs+at7gAiBxkHH/dNlHg85GHf8oobh/1Hf5XoTuhCm4YMMxssyL66
-	OFf8DenYHIodOcoC+HPyFqrnzAhX+PM=
+	t=1796275795;
+	b=bAxqQXKxY7uAjxS+OJv8g0wegLYebUnYfO0WF4tgnGfl+rgxaK0aaiOH9Zpb30zyHSfSbK
+	pLGjV84DHbadI458Oj5xlrT6fi75kkmskBrshxh3fNFGCr0LBSwWxH6ZP7MR2jajMTZCc3
+	oZka67aPt7GTtFn0fNFcY5a1/vanUmw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796275752;
+	s=arc-20220608; t=1796275795;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=34hfzCVr7DRLl8DFdl1iTSUp3CPhOcq70j39lDAdx8E=;
-	b=QStCEMfUMPZm2pfgQaBCRwzkmiL8M/GpBsG44mFDQKZ1DsI4AqQeCCNjs8TZVsuCa/PKFr
-	906iy8sXJURyxk/VSG38NYLFAxOoJbi/jGa4oUFlgbg7XTcT5yB4RPSN16Rbe7eU12sLGW
-	xTVuEhvHA/EbtoZ9HeVW+AFD67FDmts=
+	bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=;
+	b=xRd4sVuGsTHeH1vLFGv60EQKihmzl5EafHlUv9OGVys1RZBXbZqJnUYpeJGWts/stzeCeu
+	6apYVGLIbIoLGz3LU3eviPCH32ukZ8fww9N9zvWKTC56QuvqUbYH/fEfCySGWRHK7/KypT
+	EpvVcB0t9k0xnLkh7fcaAVBU9Fzah7M=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="rR/Zjhsr";
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf26.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A5C121516;
-	Wed,  2 Dec 2026 21:29:07 -0800 (PST)
-Received: from [10.164.19.62] (unknown [10.164.19.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 089EA3F632;
-	Wed,  2 Dec 2026 21:29:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796275750; bh=fMMN443de4qilvmOLYvstDFboyqNtVbEXDv+Uiioujo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rR/ZjhsrxzFo68x4LhGISlKphmsQrOfPW6DT33mlZ5LRbR0DutJoVSYBNYHZw2OUZ
-	 9BC/+iCw/WlJjukvATXm45px7uxPwqi3aArXEjyfF6WJ835ko+xDzItgZnlb0/VC1M
-	 MdKDiqx61eueL0+T73ww8h7NnxJLgNnclXeyqEZk=
-Message-ID: <3906ecb0-f548-4695-b024-23a235ee3ce9@arm.com>
-Date: Thu, 3 Dec 2026 10:59:06 +0530
+	imf07.hostedemail.com;
+	dkim=pass header.d=surriel.com header.s=mail header.b="nFEdqK q";
+	dmarc=pass (policy=quarantine) header.from=surriel.com;
+	spf=pass (imf07.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=nFEdqK
+	q/uS8/sYETDDN2ezngW7e7QkXhl6aBHWgCAuHDUN0Ptm8/iCfubd1lo8xvIDIqyuDK0VRlp+rqXXK
+	K1WS3Qhwi3Zr/c1yDOyo0Qu9sigi5AdYWiVZ1QHFvFeO6H00QFvnx0T2M0glwXWQ0EGOm4RTncvb+
+	keHqkPSVol9fwhbfMjZ7ZBA+V9JcjGsukRmQo53tWiRT60uFbd3Gve223wXzmJFv+u28xaR659rhf
+	hs5Kwdxv8EmUqVD0ylzaX/jPhJxMiit0a6ebLQRHrHZ/XGNMZ0wFZxU2+JeRXy6RhJFzP3xQZ8b5n
+	TPu7Tg5mtQwWtGxA5OkcrHjZYKxg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYzO7-000000022Cg-0ckN;
+	Thu, 03 Dec 2026 05:29:47 +0000
+Message-ID: <07ae47c3edf6e76e9adad8316ec36e36fb587686.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 02/54] riscv: test for Svnapot in pte_napot()
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 00:29:46 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/8] mm/vmalloc: use ALIGN_DOWN for vmalloc end alignment
-To: Ye Liu <ye.liu@linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
- Uladzislau Rezki <urezki@gmail.com>
-Cc: linux-mm@kvack.org, Ye Liu <liuye@kylinos.cn>
-References: <20261203-vmalloc_cleanup_1-v1-0-6ebde19040f4@linux.dev>
- <20261203-vmalloc_cleanup_1-v1-1-6ebde19040f4@linux.dev>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <20261203-vmalloc_cleanup_1-v1-1-6ebde19040f4@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: gresrpe71kk4nkx6de69kkw5mx7sscui
-X-Rspamd-Queue-Id: AF362140003
+X-Stat-Signature: i5qed7ijbrqebifgrktyi3ib8izrgd4r
+X-Rspamd-Queue-Id: 19DEE40007
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796275751-217403
-X-HE-Meta: U2FsdGVkX18c8oMtAldh90gfXBH6fW7Ih7NlZ0yRUcgP8boCkGJhlybX5dXQU9LfLeYh4Qk9wJ/LGiJeSiiD92InrSJrAlB/1sy2m+mXGvk7m4uR7uhZVrBAOama95+84YpMrGLhB8dsl87lAkkxzlmk/YxR/OXH3aYMGzK9N6hpnBJ4dyxwwYoTFX3Y1IwtQQC+qAMdijhgd61BX32XFMBREws8gSvFuihXIB3tpuTZ4AI2tOAVA+6KsT9qx2/WZmyPCkPcdcUb/fhVXBvTUgpM5PnDAB8yCjnqi3xOBzEz8rNb2JS6r79bPMpYe7xzXSHZVrGUfQdazCvmg38LSm1TbNAWdaxWuBN9jY7FZR+k4XGV7+SSQz5TYcb0l7CturxeaBc7uHbgBzdAkYf10tnD1vjeIIBpgaT3FE3adWJFHbWRzftDt72tn/JWetP6OSlUv3jFysShoV3DT6Dc4mfdkPGPxpfBPidxPVXHMOeOl4TM4l3VFhkxEndwfqhy/+L9P/y8xtgIyFvLSNKP8G944xGRacPrAB/EAP1h1iOU9CtCLK9uXkM1RSbgEKHjnPtkHupra/CUcfNmsOUYGc07O6LgnsKNIcTzQH+PPW4l1ey/iORiwllQI8/mNdZi2wKZ188KpmAWGhalQTmN/oT/You1EP63c79M6cxAZNi2MNLVp9bnY3+K/Ip6bJiQVvNaE/GVyWrRy9NOs0LogUjxxSdYD19UaYf+zepGpS5Fifl0Jzf9zoADZftAmtFYWYzHdBeP7ymdb4SdMNvOtptHLJeKk7GyGwWyPLwt+Ui+HBCtc6LI9jXeVaMvdx06R9+fA6ny5ZhhpTyNjqqikpL3Jo0f7sDp/bL4frw+RVBvlrVS9B1BLS2S9V7cg/n62MJCMLWawbDCu0OQxIwc0duRLQbvL9Z8o52i87ch+0x3LDfS58NTU3DCk1XJRN+xwYMlLEgJpjMTK61nWME
- VCWi/ccQ
- PbRJZ5uHJnTpjwuGBJpxHJA6tlsXSsNo1f50Q7ZJ/jZWK7PPVwEQapcTt4WLVd5FOiHWt6oi6nrtvrF0mglNwN95JR8Fr2ghvHKG68tHpt1TvaNq1C07pUAAl8dZMhn1h+kcC6y0oxEHbSCLtCad5QUSEYBMEd6zlP1CdOsJp4qHrp+cs9IE8UhXBoMbR7GS3bKFWdMVH9SI0jp8i3FkZ+kDYrhIZ+FADEzAWP1pfUD7SZmI5XPmakzUJBDsN0fse95O0wZgXXWIvK5eAMDwkf2qtcidZja5GxsV/kn27ZdSrAlohSgpMMirxWNJsu8tKf8SeoulY0WzdVunRKuZ5iCHQBlOey9imDDLCTwEofSNuiwjdmomgBSmS5LoGCGlsnu8DldyQmAle/Uj+RwUfYrHjXxmWuUsoSPjfAwTKu6AJdGx2xlYHojyeWXWeZbdVaYqzqPeY+LHwbI/+a6GmdV0sn0xXEOuPc5GHzvNR1LSsO1478F/lCgxCkrBvwK4vNIwUvHcOun2UP0tUZ5bOlBDxwPYmKBitrsbHDGC0w8kIVL5N0ITLb/7XcA==
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796275794-741913
+X-HE-Meta: U2FsdGVkX19rStY8KOTiR0XkRm0xSzQzq3bMicCQ6c4kyARgr6nXrUjC9oKhANuln66enODDoEIt4e0TQMuhn2w+FHJYTwpzHOWRxTOOyijVplwrES7RYKkM2T09kLZxZNBtTGhUwmcKgjJYArIby1CZSTKBODg3DkwtugN0JSAkegXRQ/be1zx8+KZeM/hH76BF+FxnBPTz2a8G/tFsZ6PZuAaB5R1nFk7aOXT2niXC/ZzolGk/lZIZKQooJOrk/HuVWGRniXum3L3+XL9lp/tAbh2/IsFK6mhQWfAFHDM3OmqwUuoszvSBGd5WKekfIK45FeaYfoEk9cHQtHjELRnw+v5yhzZ848R2YgD3nWw694whXyllnNELUFzgZkTRzHDiNbBLMv4vsD4Ff/oya7P+E7CDLw6zF9v5tj/EALVMWuCwZXx+RdYNgdeL1f43kayn3U/WA1mXoIqZTa2VVqmhc4TXp0mS69A+HQt9PBUPFjfKKSBGd7nUb//QJ1nZX72F7e6LiBzzWohVKG/Z9LKrav8Z593hSho+zRVqrkYooJgKoNWMxq0xwQsBlUzlVRQApcOrneaJr91mp79Y7nitR/dG6ihTAoff5xiz62nJc467g1DFoeN0Ru7zMEef7LlP253YwNm/SDSnAkxfSSCV2ncehxiDJYa2lEkREFBwOkHBM0GPngavSlYjpWdRCac/cbFhphw1bQXk0RQ+o/8UhsfK1/UzK4V14ZVVNz/yfPfZanfK75vpck6XBxKOfvrd0FuAdSBUaGn4LcvYNe7bDkgCoZoxHPh8EblzUwcEkzecz2TK3BQSgLlnAgJyMa7QPfpyKnB0a5oX2L7pJx4wBX/RUyrAgE8PHoNpiXUCk8aaRHT++Xlvk/YLEZpRzLwCLvzP8Q6emto+0ISrw7gMciBZpb4XPhD8XMS0F0KcqX+LGcar32f3XmpO6jmeyDIs4vNffmKYYavmPmQ
+ fpAuXsXg
+ 2O6O3nFOQeG/F+b0zoOMPPZhMTzBiUHY1yGy+Wty9IGWnmf3lTZ3sS9x36VzMIi8+q0mIBXYEdNpb17jydbg0LJHYATT+8mD+5fKcMuxZ+br2SjvEE9xXnGDh5xhpH0LwV6XJrc5hozBcyE0zcauBhUkYZ68Edd5dySpuJyk23tPNRkIwRGGIk3VHREJs7w+7rbEy2hOqRJqt19SMS29ERwKnXKsFbBFeIN0PU1ohtHZIzcqAHQaPcUyerFuLj1huY7YMZimNJPjVms+hKKkwl4TdEO3kY7PVbkg40JI+vf0f3t1tFpjaL/mibKIIXx6+nryuc2wthh3jwo6IxgMcMLk+0ul8CnAx6LzdGb/P53DuczXgMWN1LTIVnm+1SoTRLxq+6ZKU6q3KraLhcu39fHXqbfD3W3iCY8zHeIsy7XUgYMW6fPKNYPYTK/OXyJDf1UQCtQ46rxk0QyUCcnUhhx09XhrxJ+IAQnRUaq1nisGgznmdm051ZH21e1uFuX49+Ef4nMLT11J+gzaJBSSP0S0JHFJ21CfiO+lPJCop+4My+ylWoIivztCsKQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,56 +138,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> pte_napot() tests only bit 63 and relies on its callers to check that
+> the
+> CPU supports Svnapot.
+>=20
+> On T-Head CPUs bit 63 is not the NAPOT bit: it is set in the non-
+> cached I/O
+> mappings (_PAGE_IO_THEAD).
+>=20
+> pte_pfn() checks has_svnapot() before pte_napot(), but
+> pte_leaf_size() does
+> not. With CONFIG_RISCV_ISA_SVNAPOT=3Dy on T-Head, a page of an I/O
+> mapping
+> looks like a NAPOT block and pte_leaf_size() derives its size from
+> the
+> alignment of its PFN. perf then reports a bogus page size for
+> addresses in
+> I/O mappings.
+>=20
+> Check has_svnapot() in pte_napot() so that its callers don't have to,
+> and
+> drop the check that became redundant in pte_pfn().
+>=20
+> Fixes: e0fe5ab4192c ("riscv: Fix pte_leaf_size() for NAPOT")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
+Acked-by: Rik van Riel <riel@surriel.com>
 
-On 03/12/26 6:52 am, Ye Liu wrote:
-> From: Ye Liu <liuye@kylinos.cn>
-> 
-> Replace open-coded & ~(align - 1) with the standard ALIGN_DOWN()
-> macro, matching the existing ALIGN() usage on the adjacent
-> vmalloc_start line. No functional change.
-> 
-> Signed-off-by: Ye Liu <liuye@kylinos.cn>
-> ---
-
-Reviewed-by: Dev Jain <dev.jain@arm.com>
-
-Might as well do for addr_to_vb_idx()? Also could you confirm whether
-VMAP_BLOCK_SIZE is always a power of 2?
-
-
->  mm/vmalloc.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index ee722162da7c..56f0bfc3147c 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -5166,13 +5166,13 @@ pvm_find_va_enclose_addr(unsigned long addr)
->  static unsigned long
->  pvm_determine_end_from_reverse(struct vmap_area **va, unsigned long align)
->  {
-> -	unsigned long vmalloc_end = VMALLOC_END & ~(align - 1);
-> +	unsigned long vmalloc_end = ALIGN_DOWN(VMALLOC_END, align);
->  	unsigned long addr;
->  
->  	if (likely(*va)) {
->  		list_for_each_entry_from_reverse((*va),
->  				&free_vmap_area_list, list) {
-> -			addr = min((*va)->va_end & ~(align - 1), vmalloc_end);
-> +			addr = min(ALIGN_DOWN((*va)->va_end, align), vmalloc_end);
->  			if ((*va)->va_start < addr)
->  				return addr;
->  		}
-> @@ -5211,7 +5211,7 @@ struct vm_struct **pcpu_get_vm_areas(const unsigned long *offsets,
->  				     size_t align, gfp_t gfp)
->  {
->  	const unsigned long vmalloc_start = ALIGN(VMALLOC_START, align);
-> -	const unsigned long vmalloc_end = VMALLOC_END & ~(align - 1);
-> +	const unsigned long vmalloc_end = ALIGN_DOWN(VMALLOC_END, align);
->  	struct vmap_area **vas, *va;
->  	struct vm_struct **vms;
->  	int area, area2, last_area, term_area;
-> 
-
+--=20
+All Rights Reversed.
 
