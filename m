@@ -1,68 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67C22606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:48:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41C2E606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCoM1zkk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=je/jQNb/
 Received: by kanga.kvack.org (Postfix)
-	id 8211E6B05BA; Thu,  3 Dec 2026 03:48:48 -0500 (EST)
+	id C66BD6B05BB; Thu,  3 Dec 2026 03:48:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7F94B6B05BB; Thu,  3 Dec 2026 03:48:48 -0500 (EST)
+	id C3F2D6B05BD; Thu,  3 Dec 2026 03:48:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 734AE6B05BC; Thu,  3 Dec 2026 03:48:48 -0500 (EST)
+	id B5CBD6B05BB; Thu,  3 Dec 2026 03:48:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 2A3896B05BA
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:48:48 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A52DD120603
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8C21C6B05BB
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:48:49 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0CFCA405DA
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:48:49 +0000 (UTC)
+X-FDA: 85502046378.20.037C512
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 564C64000A
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:48:47 +0000 (UTC)
-X-FDA: 85502046294.03.818A452
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 1B2F840006
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:48:45 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HCoM1zkk;
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="je/jQNb/";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796287726;
-	b=w/szr8hw+QrvXh5C7t9dsnAPeLqTm8Est8SpVtRVSo/oBP3obUw83/GvoR5GOB9kJF5jGr
-	ZhMFcLpd1U6CNiSyZ8ymi9g2LcHfCT/McggfLVktB28uo4UJXbcdZsRYM8K0SqhaZjm+XS
-	fy3PXzRiyISl4xr9aU+N9Q4sStaV/yc=
+	t=1796287727;
+	b=1phsmhTKd4fJdD+WCk8CMgsUFHdDsaIgEAdEVANJ2cxfZ54skagc1eyKRPLPUIgnmRCaFi
+	adz+SMvVPCtYLiXJ+KCsFJyNVun0C7aYrjSVAXNddJcD/xu76BRut84MiDOT+0E5sF/YbA
+	Ww3IuQt2bPUkuYtLyWwlfaUmOhdbTME=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796287726;
+	s=arc-20220608; t=1796287727;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2b6WuG01cO3LON0WlYn7FFNjl9N5dULbnoCO833Ew0k=;
-	b=wPd2fp1Iq22F5WtSGvbWXccTcn7VNHPjMh3Dlg5DRCA6h4TkJtJSWywIbPAYL/YdR3/6Hz
-	IM80jxqkwU5+cIe0zhX89b+KC7Hi7jccVN4l0+QY3snd+T1ECC5naFB3/lm2R1PxiLBZe0
-	PWuUkQqKUdjXPFm3UF8srAOMj3eZVe8=
+	bh=hXBOAw7GefsEpKBRSLh4yXp0sB5OEDUi75Jejz/ngtM=;
+	b=Q5lTyNPTKa3Z+qEUKWTmvTyPn/YgZy1eHgUdieTIVnjThiefrxXbm74j+XVOfrlDl/NPtP
+	YHEOurL9iI3LvQ7xZVqb/6O4TUqOV3iGhcozSL6CSu+/W/1vlqqFnsz/W3DKMZEGm/JTnj
+	aBT6AvgGBdTxZV+VnabKqDCbxFaKLXc=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HCoM1zkk;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="je/jQNb/";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A729A6203B;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7D16440588;
+	Thu,  3 Dec 2026 08:48:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28251F00893;
 	Thu,  3 Dec 2026 08:48:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35461F00893;
-	Thu,  3 Dec 2026 08:48:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287725;
-	bh=2b6WuG01cO3LON0WlYn7FFNjl9N5dULbnoCO833Ew0k=;
+	s=k20260515; t=1796287726;
+	bh=hXBOAw7GefsEpKBRSLh4yXp0sB5OEDUi75Jejz/ngtM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HCoM1zkkSJ3waFLrgQt/eQwnhQLda2WdbX3b+4l6uDD2tn6CsMOPQIBSQ03H4A4oB
-	 EcltgCzR6Rt9Y+PD6L5vPTSJuK1ErQkDs0Tu/AN+f1GIOJgeBpq/XGBJe3/bdTFAV6
-	 2JNEACLaJtlmBUAW6/le6fE830TcEnJspmgFCFD9lhRrVkEjIImTQICXWVlrfwWxJs
-	 VRLBXyYOelNiX4793+2gm+nyFtJmywcTiKJq79JjMpeG8ljtGUUWf4LaOvGvUNgHpK
-	 Ci2yFk7chkD19KmVI2nhHXvgDe9hS2DKvJBjWUd+o5axYYzXgOBMGBcANNqL/2yEAc
-	 GA34kzVIgSS1w==
-Message-ID: <sashiko-outbox-247384@kernel.org>
+	b=je/jQNb/3ttj9/SWS0c9elx1x+OjQOIUpNpwoJcWJ9lLDpAtrHIcBdKrlRXpWR7SY
+	 ur+TajZMFP8UcV/yK61zdPTZJNj0oM/f00hSNz+XaR9cNhz0wbr7GMNJ7XE/90Mzpg
+	 t+0X07yO9xTvFIp4L8wbSo+076TE90s9YPnRzLJxmTPxtJ+xOe8jJnQg3F6Rs3RI9m
+	 yDmKVY/3GC5ZwqNAFAqsbIKAjG2mrFJlDN6xO0QQohh+HhfZTAbWLQGAhYxGgeo9nB
+	 CyoNAPFhR+YoblaDbMN1mHtKaVdgGxRdGPMcSmnGCa2UQHzHvuLTqJh5y3JGCgDHgR
+	 hYn+jc6KFEMzw==
+Message-ID: <sashiko-outbox-247385@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 2/3] mm: swap: skip swap tiers above the memcg max
+Subject: Re: [PATCH v12 3/3] mm: swap: add debugfs to set memcg max swap
  tier
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Youngjun Park" <youngjun.park@lge.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
@@ -70,24 +70,24 @@ Cc: "Johannes Weiner" <hannes@cmpxchg.org>, "Chris Li" <chrisl@kernel.org>, "Kai
  Song" <kasong@tencent.com>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Nhat
  Pham" <nphamcs@gmail.com>, "Baoquan He" <baoquan.he@linux.dev>, "Barry Song" <baohua@kernel.org>, "Shakeel
  Butt" <shakeel.butt@linux.dev>, "Yosry Ahmed" <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>
-In-Reply-To: <20261202084826.2131931-3-youngjun.park@lge.com>
+In-Reply-To: <20261202084826.2131931-4-youngjun.park@lge.com>
 References: <20261202084826.2131931-1-youngjun.park@lge.com>
- <20261202084826.2131931-3-youngjun.park@lge.com>
+ <20261202084826.2131931-4-youngjun.park@lge.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 08:48:44 +0000
-X-Rspamd-Queue-Id: 1B2F840006
+Date: Thu, 03 Dec 2026 08:48:45 +0000
 X-Rspam-User:
+X-Rspamd-Queue-Id: 564C64000A
+X-Rspamd-Server: rspam12
+X-Stat-Signature: cmok6seemrpwtnuwgzs1zhyxtg6banut
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam03
-X-Stat-Signature: jp3gbx35a1d6mou43gdi7yxutm4pxhrd
-X-HE-Tag: 1796287725-212791
-X-HE-Meta: U2FsdGVkX1+J3lrQe4mRnQ2e9RSoC3UmcT2Oyh4o8IQuhkMYNwdqgkdwnvUHFf60KS+CX5zJAnjpR/1cRwQXvcjQ93mEL6IsYhSUgtCReRT2KCxQM9ncRmUjG8TCdG9txuYipmED6ffk04YwRt6ChDuM01/LCbIYb7pbVzTvusHM9lROTMt6Km6p0d2hpxK5QeRfiieISouLgNKEKqByw5CskPp24O28BFIjZs/NPAotWiLy0Ws5TDx4+KgvUpKCROLfdMO4h0RsSq1gHHSg5Pbe6pWuYHIE8cGqwANc0RSCXHeBWliRLPnR0zBEqka06o2S9q88K0jWIhTS9wliDiYmzEhP939mXlukntY7rDQF4e65aRZw0kudsx2AtFTpQAbJ4rt/OXqyejg5EAV9ckR0lzAkn7sGumj9ftY37hZSJ1sVoBETLN1NruSb5qNDGTD/S+rUS0T79ER0up05H8OpY2zSx837dRgcGtUWhSpWU3ax88NxgWAwdsmD+UZMOpGxDoZXZ88dw2JFlpB00u0YGy/mHdYA+++zv0DG5oEB4zpoYGW3Zg+Bj7KhpDM9KjeTsnW2smiwGbo4B8VXT5hwwE6+ExhTxeF8z8UYuSq39mz+RuxuRdojw+8XZGLXNabNnmOhqcyE8HMe68Eq9BqtmS0Tm5bZo2WaRPkxmbwr0RiH1M6JPFCE0ClWRy+eBgPVFDeBtckGEFJjQ7z3CAzLucn5Vhhh6lvBGAmKSPXlGpdNVSdrrgD2unXDbKUQFmKYuBJ0jd/pg9KDazn+Gi5Aw2hE0qS26O5gR+sK83aUWqCuB4OCXTYkySQTwTu/HRWwoooFzdffGlv4Z++rpkRmu2x/WvAZi8Ka1ZDGPCu+4cNXICegzxTTCT05HQQgpzudooxRJbcrYtiXcNp6w6BVUioqn/r77K1TJ31L/66XGvxtscLOfkIIWQUW0+0Trw1RcymbCaNJhI5Igqc
- EiWX383m
- 7C9g7cxZQbbqJwHR1rjBkEXQXeOETZmD8prUN1tZkbH+Pu1HgLlkHT8epiXRs8NNEKSuNrCoUhXmwST9x7i7sJJuQwka5QHbRhYRMaomO2AukyoKNGenU7oD5g0IE7gCH1XOADXDHVkP/hw3lO4p8PXpMeidDWBGUBHmov8wRcwvhj8elyMOTc6/uWz1iYCjJrw8/JOa0HBsKlXKvylAJsxCMniL0bRd3pzLKxR6mprw3coJaXrAuy8HbAuMkUWm8iGZsN30ELIMJa6YGQkjc2zeLFAWf8oV0FHevQkcWyX7YYvD16rZlsDvd7rva27SVj54PuSe4KL17p+uPMOkZJ49UnnW58tnRtLW+lZSJ5vg6TCTT5ZSK+zAgk4vDk2YWh2gOzD/pIVTk9RIh66owPv0DUwUTz8TvvFLi2ZF7UBoXigMAawNd0tpeVPrZdPQl2/OYwDw2Rzu01iycyNyr6XMIgHuTY2YLowtfTMw5XzzBJehZJ2diua4OKva3NS9b3gLbN0mULlvKdw90L2Jof+iXM53XvevAdt3eihsEf/hi55mJ5ZqqFvqJOpMg2W7wMYoLW0uHrv9ZZmJk9/tjBC7rOV9hZ1zqLLwMN7o0P2Wt9S7WYDAShCvrupCHc0eD58zjYahHTqwHkhHqnh7qx6kIDB4eYyBOYxs1Deox+rqIrmbSFlqeNuSpdRfuY98G7z61u7M/HG/Zu1GsrJV/NY27AYg95NJjHj97fGjjPtJQxaDHs9SinxbDHr0tYUuolXVJPpwucayAlue5eX0rqK2DhsXmpJcM1oGo26yA3VEEiMEPiGcY1r97yn4MzG1+21gE1VU7u5Z34SHZFo1b6ZJbDPDCsK1mLBeG2hmbsoJdiWUBWrCIlR8uJcfqk1xKUHCCTs91WH7hFZM=
+X-HE-Tag: 1796287727-399498
+X-HE-Meta: U2FsdGVkX1+txavQvkmXEXZ9aVr8M1ycrZRrOhPSqIZK4GonHebMOaYdkz1HtJBxLutkzUdgQebw32p+O4Zds2ikmYkfDm26vQbaNPAHZvnRTUEZJUmgdIqSrxeuHLjMYdo4H6x6zGVACTPcY4aLE3+kXcpay2aJ/RJLSmns/B6LgVpz24FVW2YaCfwobj/RKJdCRzl3qFe5mh3+kYulrt9RbOuz8FExmNVt4eRk4qpiq95Nqd9rT92u6CCYACrifsj32GWr0acWHL6APmNkZ2SvxbzKVXeey+J9O5G0LNTYwHKHV02WV+sH45T1k45Y44LOpApWAIphVB97/FYM70FyI+vbfcA61Fnrp4UorV75EYMkH0Wum/QU2oyl0+BWCWcO+7V9c+++TJZ+VSW1SWjWgC0mDKjXS2Hcg5Nj5bBWU1YLbDgbKjN06yzP+z4SxDN1C2sFJ2fB4uyyxMvt4SzvmoMEwR69AtxMhRrxuINoAepIz4Ih5lZ1I1xWa8xSCArQ8dBa2i/AF/hXU/5OWoduKI5FPptkiJyg91M1kvR7pjqgpGycxD5DH1siqzJnSSI4HLRJzUwi8yUjLBPzybDFqi9rhfaGS685RT1TMN46BTjToxPifrpvUea0NIcz+0Yhoy4wU8so35vJ5wYulLSjQH76OsOuR+TUrCecdGKWCLTLAWSjEAEXFZz0eXXNui9XRzJsmDcIqqH+n/3s3CiVd3feHDuMmdCVyio65A0pCUTKQusDtFNe0uSin0KEzeVtV8io/onYDv6aOE/Scg0iL6gdmhoCs15qzbBNFOaeRpJp8lduzZR2M478H3KZOtTC4ukIcfmpf16nGiSQXKg/tOXO662Oa24T5/UCb3rewLq6wvDrQHZtkmOGjtqCOsMHXlq2+t1tgca1yLszdGLB+0x5fOQA5s/i3KoDOe9lK/4SzsA1oUA6kQIeY/aoEEZzTPHniccnLOHur4G
+ ueGgbaap
+ 2QLqO5PBSRzLgIR5V29aWef3cB2yIpfa0XBLum1oZubvQzmnb5yWNPI04Pi7s48A4vXa1c2j4Uo/zGA085Pc9L1IavHhCsy4ipyfVvq6pSigDvkfIQFXOaeSqS16mZBYI9mxJHPY/lcY3K6Xd9ydS6m04gml17acOgzCpnqBxoixEFEMRx6gqRHrC5D/hrdan9JNq0wJ9JUXnyVcRDQIy3BRZNoSE8vToe4/svoXaGJ+0fecOqy7FouazehlZN4GBRiua2Jdf/uPc5N05phkZjkbBn62GXbhx6vqUOx13+bAQU5GHWu/qDcH/6HBGoVxwR0jGfEKcNTH4NKti2H7KiB2oU1ga3NX8WM6telXczLvzoDPr8I5YZT5kjfB1w6rfkW1VYm2Tvw8BhspotyCEId3QyEqdybb8unDX+0zy+Lg9lu2aP3aj7TbRYtyh6iqvRMr3xtqcoeHNnaP5b0/h6kgYAoiMLvSw48Nh6NAakbySzJQn3IGdzT/DU/RiwY7xTzgnjFyoxgbeZ/IFQKsqbXvXVCLfEup/8PtOlki6M0HCR3yZRcLcHEIhQ6qCFxepXoW9KEHOEF1SykPDJ0MS875c03KQ1k2R2UCYdX0vNG65hkrFMS5bSfXQ2NM7+LDv9kUSUFBM16xmjddfKl7zeJCLgXnWA1lQj+sQX0X1TMy0ZYEJbJGGvYVfTD+RN/yAxoKeZZm4JOFebinXixNeg6S8aFlqYLV69JuwqhJV1PN3VYxj9UEcu1GD1HP77H1tN1eJ3inGiYZ+5WIY+iCIEIpE3Qzp3QHPYkFEaujPzFLwWe4QMb53VaC3V+c13jfkaTjn7OpTi/F8GJ3aPjn/MnDibgA28h1rSMOWVfYmgckhP9bFQsxanEr705qVUmd/U6SoAYPl4udGHqA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,124 +97,195 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] mm: swap: broken percpu_swap_cluster handling in
-  swap_alloc_fast()
-- [Medium] mm: swap: unfiltered discard and -E2BIG return in
-  folio_alloc_swap()
+- [High] mm: swap: tier limits break percpu_swap_cluster and exhaust
+  free clusters
+- [Medium] mm: swap: cgroup_get_e_css() resolves disabled memcg to
+  ancestor
+- [Medium] mm: swap: folio_alloc_swap() ignores memcg tier limit on
+  fallback paths
+- [Low] mm: swap: SWAP_TIER_MAX sentinel collides with valid priority
+  32767
 --
 
-commit c316a03b87811115cdd04e1144bda00848de29fa
+commit 2d5665a5aba7f63f5075e6bf592fe86a3b0bdc09
 Author: Youngjun Park <youngjun.park@lge.com>
 
-mm: swap: skip swap tiers above the memcg max tier
+mm: swap: add debugfs to set memcg max swap tier
 
-This commit introduces a swap_memcg_max_tier() helper and skips the
-per-CPU cluster fast path for tier-limited memcgs while filtering out
-swap devices above the memcg's maximum tier in swap_alloc_slow().
+This commit adds /sys/kernel/debug/swap/memcg_tiers to configure a per-memcg
+maximum swap tier (priority) and enforces the effective hierarchical limit =
+in
+swap_memcg_max_tier().
 
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 95928d9f85da0..d30ee41f82176 100644
+> index d30ee41f82176..6acf177cb2dfc 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
-> @@ -1439,6 +1439,15 @@ static inline short swap_tier(struct swap_info_str=
-uct *si)
->  	return si->prio;
->  }
-> =20
-> +/*
-> + * Highest swap tier the memcg of @folio may allocate from. No limit
-> + * can be set yet.
-> + */
-> +static inline short swap_memcg_max_tier(struct folio *folio)
+[ ... ]
+> @@ -1439,14 +1441,219 @@ static inline short swap_tier(struct swap_info_s=
+truct *si)
+[ ... ]
+> +/* Highest swap tier the memcg of @folio may allocate from. */
+> +static short swap_memcg_max_tier(struct folio *folio)
 > +{
-> +	return SWAP_TIER_MAX;
-> +}
+> +	struct mem_cgroup *memcg;
+> +	struct memcg_swap_prio *r;
+> +	short max =3D SWAP_TIER_MAX;
 > +
->  /*
->   * Fast path try to get swap entries with specified order from current
->   * CPU's swap entry pool (a cluster).
-> @@ -1456,7 +1465,12 @@ static bool swap_alloc_fast(struct folio *folio)
->  	 */
->  	si =3D this_cpu_read(percpu_swap_cluster.si[order]);
->  	offset =3D this_cpu_read(percpu_swap_cluster.offset[order]);
-> -	if (!si || !offset || !get_swap_device_info(si))
-> +	if (!si || !offset)
-> +		return false;
-> +	/* The per-CPU cluster is shared by all memcgs, so skip it if limited. =
-*/
-> +	if (swap_memcg_max_tier(folio) !=3D SWAP_TIER_MAX)
-> +		return false;
-> +	if (!get_swap_device_info(si))
->  		return false;
+> +	if (mem_cgroup_disabled())
+> +		return max;
+> +
+> +	rcu_read_lock();
+> +	if (list_empty(&memcg_prio_list))
+> +		goto out;
+> +
+> +	for (memcg =3D folio_memcg(folio); memcg;
+> +	     memcg =3D parent_mem_cgroup(memcg)) {
+> +		r =3D memcg_prio_find(mem_cgroup_id(memcg));
+> +		if (!r)
+> +			continue;
+> +		max =3D min_t(short, max, r->max);
+> +	}
+> +out:
+> +	rcu_read_unlock();
+> +
+> +	return max;
+> +}
 
 [Severity: High]
-Does skipping swap_alloc_fast() whenever swap_memcg_max_tier(folio) !=3D
-SWAP_TIER_MAX cause every allocation on a SWP_SOLIDSTATE device to isolate
-a new cluster from si->free_clusters while still installing the lower-tier
-cluster into percpu_swap_cluster?
+When swap_memcg_max_tier() returns a limit below SWAP_TIER_MAX, how does
+swap allocation interact with percpu_swap_cluster on SWP_SOLIDSTATE
+devices?
 
-When swap_alloc_fast() returns false, swap_alloc_slow() calls
-cluster_alloc_swap_entry(si, folio).  On SWP_SOLIDSTATE devices,
-cluster_alloc_swap_entry() does not use si->global_cluster; it jumps to
-new_cluster: and pulls a fresh cluster from si->free_clusters via
-alloc_swap_scan_list() -> alloc_swap_scan_cluster():
-
-mm/swapfile.c:alloc_swap_scan_cluster() {
-	...
-out:
-	relocate_cluster(si, ci);
-	swap_cluster_unlock(ci);
-	if (si->flags & SWP_SOLIDSTATE) {
-		this_cpu_write(percpu_swap_cluster.offset[order], next);
-		this_cpu_write(percpu_swap_cluster.si[order], si);
-	} else {
-		si->global_cluster->next[order] =3D next;
-	}
-	return found;
+mm/swapfile.c:swap_alloc_fast() {
+    ...
+	/* The per-CPU cluster is shared by all memcgs, so skip it if limited. */
+	if (swap_memcg_max_tier(folio) !=3D SWAP_TIER_MAX)
+		return false;
+    ...
 }
 
-After allocating a single folio, relocate_cluster() moves the cluster with
-its remaining free slots onto si->frag_clusters[order] and caches the rest
-of the cluster in percpu_swap_cluster.  Because a limited memcg never uses
-swap_alloc_fast(), its next allocation isolates yet another cluster from
-si->free_clusters instead of consuming the remaining 511 slots, draining
-si->free_clusters after 1/512th of the device is used and starving large
-folio allocations.  At the same time, an unlimited memcg running on the
-same CPU passes the check in swap_alloc_fast() and allocates from the
-lower-tier device left in percpu_swap_cluster.
+Every swap allocation from a limited memcg skips swap_alloc_fast() even if
+percpu_swap_cluster.si[order] already satisfies the tier limit, falling back
+to swap_alloc_slow() -> cluster_alloc_swap_entry().  On SWP_SOLIDSTATE
+devices, cluster_alloc_swap_entry() isolates a fresh free cluster from
+si->free_clusters, allocates one folio, moves the cluster (with 511 free
+slots remaining) to si->frag_clusters[ci->order] in relocate_cluster(), and
+stores the next offset in percpu_swap_cluster.  Because the next allocation
+from the limited memcg skips swap_alloc_fast() again, it abandons that
+cluster and isolates another free cluster, draining all free clusters on the
+device at 1 folio per cluster (0.2% usage for order-0 pages) and causing
+large-folio swap allocations to fail with -E2BIG.
 
-> =20
->  	ci =3D swap_cluster_lock(si, offset);
-> @@ -1476,10 +1490,14 @@ static bool swap_alloc_fast(struct folio *folio)
->  static void swap_alloc_slow(struct folio *folio)
->  {
->  	struct swap_info_struct *si, *next;
-> +	short max =3D swap_memcg_max_tier(folio);
-> =20
+In addition, alloc_swap_scan_cluster() overwrites
+percpu_swap_cluster.si[order] with the lower-tier device, so subsequent
+allocations on the same CPU from unlimited memcgs pass the check in
+swap_alloc_fast() and allocate from the lower-tier device instead of the
+highest-priority tier.
+
+> +
+> +static void memcg_prio_free(struct memcg_swap_prio *r)
+> +{
+> +	list_del_rcu(&r->node);
+> +	kfree_rcu(r, rcu);
+> +}
+> +
+> +static int memcg_prio_parse(const char *tok, short *val)
+> +{
+> +	if (!strcmp(tok, "max")) {
+> +		*val =3D SWAP_TIER_MAX;
+> +		return 0;
+> +	}
+> +
+> +	return kstrtos16(tok, 0, val);
+> +}
+[ ... ]
+> +/* Set (or remove, for SWAP_TIER_MAX) the max tier of memcg @id. */
+> +static int memcg_prio_set(u64 id, short max)
+> +{
+> +	struct memcg_swap_prio *r;
+> +	int ret =3D 0;
+> +
+> +	mutex_lock(&memcg_prio_lock);
+> +	r =3D memcg_prio_find(id);
+> +	if (max =3D=3D SWAP_TIER_MAX) {
+> +		if (r)
+> +			memcg_prio_free(r);
+> +		else
+> +			ret =3D -ENOENT;
+
+[Severity: Low]
+Does using SWAP_TIER_MAX (SHRT_MAX, 32767) as the removal sentinel in
+memcg_prio_set() collide with valid swap priority 32767?  Because swapon(2)
+accepts priorities up to SWAP_FLAG_PRIO_MASK (32767) and memcg_prio_parse()
+accepts "32767" via kstrtos16(), writing "<cgroup> 32767" removes the limit
+(or fails with -ENOENT) instead of setting the maximum tier to 32767.
+
+[ ... ]
+
+> +/*
+> + * "<cgroup path> <max_prio>" sets the limit, "<cgroup path> max" remove=
+s it.
+> + * An entry of a removed cgroup is shown as [removed:<id>] and can only =
+be
+> + * dropped by "<id> max".
+> + */
+> +static ssize_t memcg_prio_write(struct file *file, const char __user *ub=
+uf,
+> +				size_t count, loff_t *ppos)
+> +{
+[ ... ]
+> +	if (*target =3D=3D '/') {
+> +		cgrp =3D cgroup_get_from_path(target);
+> +		if (IS_ERR(cgrp)) {
+> +			ret =3D PTR_ERR(cgrp);
+> +			goto out;
+> +		}
+> +		css =3D cgroup_get_e_css(cgrp, &memory_cgrp_subsys);
+> +		cgroup_put(cgrp);
+> +		if (!css)
+> +			goto out;
+> +		id =3D mem_cgroup_id(mem_cgroup_from_css(css));
+> +		css_put(css);
+
+[Severity: Medium]
+What happens here when the memory controller is not enabled on the target
+cgroup?  cgroup_get_e_css() returns the effective CSS of the nearest
+ancestor with memory enabled (falling back to the root memcg), so id becomes
+the ancestor's cgroup ID and memcg_prio_set() silently modifies or removes
+the ancestor's tier limit.  Similarly, memcg_prio_show() uses
+mem_cgroup_get_from_id(r->id), which also calls cgroup_get_e_css() and will
+print the ancestor's path if memory is disabled on that cgroup.  Checking
+css->cgroup =3D=3D cgrp (or mem_cgroup_id(memcg) =3D=3D r->id) would avoid =
+operating
+on an ancestor.
+
+[ ... ]
+
+> @@ -1495,7 +1702,7 @@ static void swap_alloc_slow(struct folio *folio)
 >  	spin_lock(&swap_avail_lock);
 >  start_over:
 >  	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
-> +		/* Skip tiers above the memcg limit. */
-> +		if (swap_tier(si) > max)
-> +			continue;
->  		/* Rotate the device and switch to a new cluster */
->  		plist_requeue(&si->avail_list, &swap_avail_head);
->  		spin_unlock(&swap_avail_lock);
+> -		/* Skip tiers above the memcg limit. */
+> +		/* Skip tiers (priorities) above the memcg limit. */
+>  		if (swap_tier(si) > max)
+>  			continue;
 
 [Severity: Medium]
-When all swap devices with swap_tier(si) <=3D max are full while higher-tier
-devices still have free space or pending discards, how does
-folio_alloc_swap() handle the failed allocation?
+When all swap devices at or below a memcg's max tier are full (or none exis=
+t)
+while a higher-tier device still has free space, does folio_alloc_swap()
+handle the failure paths in a tier-aware way?
 
 mm/swapfile.c:folio_alloc_swap() {
-	...
+    ...
 	if (!order && unlikely(!folio_test_swapcache(folio))) {
 		if (swap_sync_discard())
 			goto again;
 	}
-	...
+    ...
 failed:
 	if (get_nr_swap_pages() <=3D 0)
 		return -ENOSPC;
@@ -224,17 +295,16 @@ failed:
 	return order ? -E2BIG : -ENOMEM;
 }
 
-For a large folio (order > 0), get_nr_swap_pages() is still positive
-because the higher-tier devices have free pages, so folio_alloc_swap()
-returns -E2BIG instead of -ENOMEM and causes shrink_folio_list() and
-shmem_writeout() to split the folio and retry order-0 allocations that
-also cannot use the higher tier.  For order-0 folios, swap_sync_discard()
-walks swap_active_head without checking swap_tier(si) <=3D max, so it
-synchronously discards clusters on disallowed higher-tier devices and
-loops back to again: even though swap_alloc_slow() will skip those
-devices.
+For large folios (order > 0), get_nr_swap_pages() is still positive because
+of the higher-tier device, so folio_alloc_swap() returns -E2BIG and causes
+shrink_folio_list() to split every large folio in the limited memcg even
+though order-0 swap allocation cannot use the higher tier either.  For
+order-0 folios, swap_sync_discard() discards pending clusters on any device
+in swap_active_head without checking the folio's tier limit, looping back to
+again until all pending discards on disallowed higher-tier devices are
+drained.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202084826.2131=
-931-1-youngjun.park@lge.com?part=3D2
+931-1-youngjun.park@lge.com?part=3D3
 
