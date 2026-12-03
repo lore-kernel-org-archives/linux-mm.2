@@ -1,142 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 223DA606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8ADF7606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RG5NRfun
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mHTNcmZ3
 Received: by kanga.kvack.org (Postfix)
-	id 00EFD6B00EF; Thu,  3 Dec 2026 03:33:45 -0500 (EST)
+	id 961256B05B7; Thu,  3 Dec 2026 03:34:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F29296B05B6; Thu,  3 Dec 2026 03:33:44 -0500 (EST)
+	id 911B36B05B8; Thu,  3 Dec 2026 03:34:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E17B46B05B7; Thu,  3 Dec 2026 03:33:44 -0500 (EST)
+	id 84D846B05B9; Thu,  3 Dec 2026 03:34:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 7FD756B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:33:44 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0DF43C05E8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:33:44 +0000 (UTC)
-X-FDA: 85502008368.20.CCA47AC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 44DEE1C000B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:33:42 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RG5NRfun;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 622736B05B7
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:34:32 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7E0771A0588
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:34:31 +0000 (UTC)
+X-FDA: 85502010342.04.05BE2C4
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 3155040004
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:34:29 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=mHTNcmZ3;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf27.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796286822;
-	b=C1BXBLmGods3lwJRpNW0zMDTyODDtjPQdbz49i0z2e8fp1dFgBMCzQq3A1Lk4dq4Fll6vv
-	JC3OzpGul9y27Jpl3Jx7ngWGo5ARMkFiDU9a2l9LoZfYu3qp8FsAc1NtLe8QVw9ti7Xd4+
-	HMLQLRmi3drSywwPhStDCb57ziqGpUI=
+	t=1796286869;
+	b=Qok5Qh6wKR8bB4rseHsdivPeZOajkzXjWA3FtznCht/j20UXb5PIVdetTwaHW9eGthftPq
+	OH/N3ZPzr8Psu+bc2yg+jJzIURgZZybowTsYvAPen2dbznjZdIsLCiNbXUqu5VMBQ9TZ7g
+	nDkge7SQ1nLyK1BVDplWlKHEH9sCDgI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796286822;
+	s=arc-20220608; t=1796286869;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bSmvB4UteYmp1Og9sTVEjsimkPz76j1nZyCGecbcjhY=;
-	b=4JWCpCc5JjuNGlnmlInzQQQMzYntDwcNMCgNdYSaipfpE5ulFLVzHYIhjoSS4JrrWRD2lA
-	xUMZF+FyDjx6hCmfZnG5aeT+CGxtDmwKR545NY+RYDSUB5IzBrmZ3XAlzUZ4Kk+NogSwIO
-	CV7uSeFO05soiKZ/8GfCss5IUP3TzjI=
+	bh=CCdiKvMM8My5rgAQXcskQwlIxIReDQtFdpHRZUB3i1o=;
+	b=Qp19Y2Gb9rO0v7Us2Njmhbnss6dTXP7/m7fuOSYjieH77H4Hmc3QVQv7/XagkRzhyn7z7V
+	VDeS+mqEJ60OH4DjaSIV3EM0jFBVVqVqZdeSYS1agNp7ayB1BRpOKPA+ns2pE0iKOd4nXB
+	0UbRoSqG8SrC0RysUeLoTfMEgPc5UZM=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RG5NRfun;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61A184147A;
-	Thu,  3 Dec 2026 08:33:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990F51F00893;
-	Thu,  3 Dec 2026 08:33:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286821;
-	bh=bSmvB4UteYmp1Og9sTVEjsimkPz76j1nZyCGecbcjhY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RG5NRfunO+F4qIG5FKpM3dF3gt3F+pZEVoHsP/5r+MSoMBLZwCYdnD23o0E9lAtjx
-	 Z3wY2Umrt8qkAkLFZc/iCXzlqiGOCN3cxYcfj4q296herhXpLhpEYM3QAQQNgvSQP4
-	 tgjEMA9/wbsrQeXgqzYprvKs4+Tz2KxbMsHs25pgiVa/A5skg/LR0CJSZrdn7OjhBU
-	 vtkNRtxLcgqWlfmo9x1z+Gl0vrxDMTuoeRvh30wBJGf4djp0qadsS6HT4dsQXgjTxt
-	 EzIzbycNiUv7m6IPRZPShJjziKamvDcT5Av9wE7fTlIEUllIdmxub/TG3CKBDyUYul
-	 VXtU4SrNOQvAQ==
-Message-ID: <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
-Date: Thu, 3 Dec 2026 09:33:34 +0100
+	imf27.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=mHTNcmZ3;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf27.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BD4B714BF;
+	Thu,  3 Dec 2026 00:34:24 -0800 (PST)
+Received: from [10.164.19.62] (unknown [10.164.19.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CDDD53F86F;
+	Thu,  3 Dec 2026 00:34:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796286867; bh=ZEVLFIOsLDxHNZv5w+0/c/YdXEnwwBJhWED8Fm75QeM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=mHTNcmZ3smVnXaPGmyEJEfCXRVWHhWEbyvoDuDUaEZEA+fDuEgYKaI5moQdX4XTJw
+	 rbeJ5BcNs5QFgDNuVtuTIGZVnN+53uffW6yhboxq/lmC6ncm9Q4imsOOAwcI9Rc1oL
+	 acMMSeA/Wf0X+TzQ8BYyicKekuQr3gm75MSkxIbs=
+Message-ID: <2ec15e68-5993-4186-bf0a-198a5630cfe9@arm.com>
+Date: Thu, 3 Dec 2026 14:04:22 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] backing-file: enforce write seals and writable mapping in
- mmap
-To: Dominik Maier <dmnk@google.com>, Miklos Szeredi <miklos@szeredi.hu>,
- Amir Goldstein <amir73il@gmail.com>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Liam R . Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org,
- linux-mm@kvack.org, dmnk+artist@google.com
-References: <20261203020416.3569911-1-dmnk@google.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH] mm: page_alloc: do not capture HIGHATOMIC pages
+To: Qi Wu <shijing.wuqi@linux.alibaba.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Mel Gorman <mgorman@techsingularity.net>, linux-mm@kvack.org
+References: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261203020416.3569911-1-dmnk@google.com>
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261129142350.123923-1-shijing.wuqi@linux.alibaba.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: c4hui4n15bg3o7ms594aipgmjx75po71
-X-Rspamd-Queue-Id: 44DEE1C000B
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: u9hnicw5fegeougxdms9dqc4i478tp4j
+X-Rspamd-Queue-Id: 3155040004
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-HE-Tag: 1796286822-442147
-X-HE-Meta: U2FsdGVkX1/dtviXjDV9sR4i188fNoVyM+ngTBbfTBrPUHAW9q3dL6WnU5kuI7EXjxAW2oHRBL6e7r480GCqs9CRM/J/GAIGZt8yyEdjmjGujISWvfcp90+4MCHRHC6dUY3Tpa2pfFlFzgZzIT2k7wAGWHMT3PyWU1fJuULVVBV1feSojzKHpHg+j9OXd8Jtp/LS94f79nxF05ugnoX8x1JNW4ymSjMTxsyGCjF37KTvWEsOlH8JDXTzRxbiiAsRDpj4n4vWyr5eeKjrwvimo9nQSjdXJC1jwJxvwEs15AI6GA61J+bJPNCwtWkltMjbnUHNODCsGESoAMKwwuz34RNjPgWIVQLlEPkZdd9/B7TIAMqCLjyxAKqSNY8VZhfTLn71SHZ8MQWGMHiHymmrt98BH3G8pjdelhBiUNsH6q7iHI1bXoSif/KNNKYjzuBiIYo5cLzG7/wcr333pFVOOmSOcqvdq5bf3zD42zTPx4k5QVyJWyzuPdqhQ1Whgkoiwxh71tbDdNc/zk+bMi+CCFWo4lfBBbXhzZtdyLH1IsP/AYQ5h8R3/gHf4RI5AeDJbsJGki6GZIM2qWUhINp3A65+T6qV46/jkJtzVVafVnMRgIbohVS9/KlDr0S1uwk0hwSFgv/f+BFr8EgsDIb05PKL2Lv79CMtLqDWetWRXyI1gdXmg0aGl9AOx3x0Xhka2abTVbV2evm4lAWen47s2xhKedCLMLAm++NFvY32hlfS0Us8jOqzk+bNQlEnfdxJ/iDP28hkzmZLfoVTtMK26ARo9JuqPtrhW8677LPZfy1agZBsuCLjmMphDr1SmQD8ZBx0ogvfeJ7mjxBULteoWWIixqE+MJ25ocruRdNouIfVnCbV2TiBToFMDFtxstTZqxwo62aktwfez0MDfVAEXQRYHyBxxdDdfCo5LGrUOsqG41TaRR6laYTcevNhHZlYk0ryXcs7aR82kUA0x0J
- ZNTYWBz3
- dI9ULNphjKL3BBcbqqmO4lqtiUKlraPBYkjs+B1f+1h25UccvrVBNuRUx8VY++f9ccw02Bb2bbjVlajgy76Qo4tt3juLrDz3zuhpBj3dmSJyJFSdShXyXU3L7QhwSeceXK8ZkTpiMGYRkBdw9yJ9FRwgdPaacNE6vGraQjR8FwYdXCHTMxAi8/JJOiys1faJd4EiN8ycvm/yAQz5vTAqA+iUo+WK7Is0KuONb4XIJ/dunnIMe/CLFUrdMcdWtVzwmrxamAkaFY4M47P273F5lmU2+8Omr0rGFuMZDJP9PtJl0HJDIq2I/3LOa1hSu8/1LRzelSzC73K/h3oRMsf6HCcYqa543ylHMGVzNKTXGjJU56OoYRskjjm76l7Mm0U8qptd19hSwmEGL9JXUQyyCma4ocQbk0RUNcSzkjn5Mb2F97m5C4ZFzpbKfHF91i9KkbdKpU01l10N0StE3GJcCqahl22oC94QGUi6xKkz1fe4GJ476d0L6jngNT5xI2vJp6lP3wJvbhio9VPdFXZmby0J8b6UxGs5Nvyw+thKJHIT+l+75O2PBb/BFveGe4gPWYjyoPnqpa5d0Z4noffgriDaEz3QMrUBJszAz
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796286869-862612
+X-HE-Meta: U2FsdGVkX18ULKKZ6pBzdjavM0a1ghCU20DkL+A4iLVrKEOPR6X4P40of93keIk32Layuo8hqFZ8vr5IXrN+iWzl1YUGnnQIjvaAMgLZsMhoflqTR/3pBBSrvdaheTxxC8xveDOKArBeBPCm5+AubAj3QtayOYLagrHa27exKixCZB8hqw0E0blOBUrZ09+XARBxiBZPli01A5+UN2KAxzu1210fk2UydxDvjcxhx8I0UCQ6UX4MoxKxi5riV7E3jm4uxU1gpaEZG7EfPsd4KI+qp3A5+qOuy9tklIsposMHwfJq79Ke1eYWz+4L5W/9CT2UwYVI1GDg9wns8TSLifFFdvrgEHyKy0hzmC6T21ri9npBqJD5XOa3ry4h9Zm+KyfWurZ7C8SuNy04mDoIq91q/otm7MPo0dWsmzzP2y6hdxeZKydqSm8dLehPTlpx8PRoQVqNIkajUxWkJlCd/VmVOx2uMLmSHtkVk49SUZOIxzh1qnbjVVRWXlX4R7+Jt/YMW+CZzDwoij0Zatu4qzBCijQmYr6auOtNe8Zd8wn0uDiyE11lNaF/EDXhN/lhNL1QrSyjbEmg/wxtNxxqNMcw0ElAZMuve6oW6NLGNMtO5T9XmQFZZhZXxTSU/bbIETaE5Vq3wvQTFLfVE4zLt/UP4iSOCW1Tv+WQoUjbf7P39HX4tFn/FCySgzuKgn1REgvXDwjgyoR1IBOIIlAsWq+tEA8jDCd69if8e59RUKXOUYuw3wdccMxa50YueTkjIM1WIR6P9O3EKE/DSK7XSyLXV172+BV51Mmi9qP0fvYr8CWnEtFrAXe8TKj+y5mDHIpiaCzD6p0UuwM2Db4SUi9rIgHCpiKC+IwicC0oFdXIdRSji3lvbvNDa8e1CEf6VKQywvgJzNgLIDEbiyKt9RnaLMZj+uaYUhdDAe4bIdNSnSnbc+xtn3UoQU0MwSUoQp5Lc5G6Wh6/ddb5gxh
+ 1ntwY+Tf
+ M5RLJRHiy2LtslQmXOhkDOGPWE+8/GEZneaf04suYxJ0lB9z/y5Tdj+NPXzq2C+J2E/ntUreaK1XUS+VPzrWCHPSbbsg6QXPD8s+mXQLOXeCkiz4M8f+j0N9IqCnqP3fJkv75olRnl6tT/Io/I29q2XG14Xe4nIO03uw/8+USHfVITtr/aJpZPmxdSjyUW7KsEM1k+MyEOXN16i6EBkhGMFaNg4pOWNuvZFb4sytSGyKF0onLWScfyK/eqZjBxbABVZwRfRCqfweWwNsCBOJsJRFiYUhmRv3YTKmolfKrS9e9eufMBiEeDNs54QSP3rDkpsaj9ohlEHm1e/Eme1jUT4dYR8bPHClRYcQIYy+3j0UGcSXlJVGeZeB8cdauMoBaztGSF4jxTYFzgeppCUcgU2z3WFiJYmfO5G/Hvya4JXGUSoOu5SfEfXzZ8h70/gbfMt2cEfPH2HZD783lsj4DOHX9HaxDY2UCJ8lZ9uTWF7dHNiGE4J6sNC3dmTpGXtT1TejS2Q8hO6axgwofU3uW+2XcT7sH0cKq+6Dm84rVwuTp51KJOUkuA7R6lArhOZ48I2YeVCz+5pPbJ3njlznjOxakyIJRuL/ssohwbco7K7cTNZg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,17 +97,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 03:04, Dominik Maier wrote:
-> do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
-> mapping_map_writable() on the outer file before calling ->mmap(). When
-> backing_file_mmap() switches vma->vm_file onto a backing file,
 
-Ehm, what?
 
-Lorenzo am I daydreaming or is that completely shaky?
+On 29/11/26 7:53 pm, Qi Wu wrote:
+> compaction_capture() filters CMA and isolated pages but not
+> MIGRATE_HIGHATOMIC. A captured page bypasses the buddy freelists, so it
+> escapes the ALLOC_HIGHATOMIC check in rmqueue_buddy() and the
+> nr_free_highatomic watermark accounting: a plain blocking allocation
+> can consume a page reserved for atomic allocations. HIGHATOMIC pages
+> reach the hook through PCP drains, which re-read the pageblock type
+> before calling __free_one_page().
+> 
+> The gap has existed since capture was introduced; commit 7e8756d7ad22
+> ("mm: page_alloc: fix non-movable reclaim storm in defrag_mode")
+> widened it by sending non-movable order-0 allocations through direct
+> compaction when defrag_mode is enabled.
+> 
+> Refuse HIGHATOMIC pages like CMA. The page then enters the freelists
+> and the allocation falls back to get_page_from_freelist(), where the
+> reserve checks apply.
+> 
+> Found and drafted with AI assistance (Qoder); build-tested only.
+> 
+> Fixes: 5e1f0f098b46 ("mm, compaction: capture a page under direct compaction")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qi Wu <shijing.wuqi@linux.alibaba.com>
+> ---
 
--- 
-Cheers,
+I think the main bug is about policy: IIUC a non-highatomic request currently
+is able to take a highatomic page only via the PCP. Once we are in the
+zone a highatomic page can be taken only by highatomic request.
 
-David
+So with that in mind I think this patch is correct for its scope:
+
+Reviewed-by: Dev Jain <dev.jain@arm.com>
+
+But the bigger question is, compaction_capture() captures a page for an allocation,
+with no context as to who will consume that page. So for example with an
+ALLOC_NOFRAGMENT request, we could mix allocations in pageblocks.
+
+So perhaps there should be a check after looking up capc->page, whether
+this is suitable for our allocation.
+
+
+>  mm/page_alloc.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 2fef4092c913..4443d715df2d 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -735,6 +735,10 @@ compaction_capture(struct capture_control *capc, struct page *page,
+>  	    is_migrate_isolate(migratetype))
+>  		return false;
+>  
+> +	/* HIGHATOMIC pages are reserved for atomic allocations. */
+> +	if (migratetype == MIGRATE_HIGHATOMIC)
+> +		return false;
+> +
+>  	/*
+>  	 * Do not let lower order allocations pollute a movable pageblock
+>  	 * unless compaction is also requesting movable pages.
+> 
+> base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+> 
+> Notes (not part of the commit log):
+> - Checked against akpm mm-unstable (890dc639d8a3): compaction_capture()
+>   is identical there. The in-flight freetype_t rework and the
+>   "claim blocks captured for non-movable use" RFC touch this function
+>   but are not queued yet, so this applies cleanly to both trees.
+> - The hit rate of this path can be observed with the
+>   mm_page_alloc_extfrag tracepoint (fallbackmt=HIGHATOMIC).
+
 
