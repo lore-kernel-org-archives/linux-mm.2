@@ -1,131 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88498606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9496606A33A
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7XL6msb
 Received: by kanga.kvack.org (Postfix)
-	id 9668B6B05CD; Thu,  3 Dec 2026 09:26:01 -0500 (EST)
+	id 9671A6B05CF; Thu,  3 Dec 2026 09:26:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 93DDA6B05CE; Thu,  3 Dec 2026 09:26:01 -0500 (EST)
+	id 93E446B05D0; Thu,  3 Dec 2026 09:26:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 853CB6B05CF; Thu,  3 Dec 2026 09:26:01 -0500 (EST)
+	id 87C4E6B05D1; Thu,  3 Dec 2026 09:26:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 65EE16B05CD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:26:01 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 066F9C0751
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:26:01 +0000 (UTC)
-X-FDA: 85502896122.03.2FF6603
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 35E2A40004
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:25:58 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=o66O9JSs;
-	dmarc=pass (policy=none) header.from=samsung.com;
-	spf=pass (imf11.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 687DA6B05CF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:26:13 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id EEE29806C7
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:26:12 +0000 (UTC)
+X-FDA: 85502896584.19.B436C75
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 59DA540011
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:26:11 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E7XL6msb;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796307959;
-	b=V0hxwUQC9+5R6KS/SwfGrIh5gENcGf8kX9Sz1QWAcL/jgebLEsMa+Rz9oY3oA7hR1x1xuB
-	m6iMOAtqGEqpnsyA1L/pSdVvSzlwIspfUdWHGHvKKxucDZhm0xesHV4rMJCJwYZAHgj1Z6
-	9LNxgZTzSOq+hIS35GAFTgYEgsEvBGY=
+	t=1796307971;
+	b=EfCoqXHWk4xvRis9a9TcNcbkloIG27du+Lq6CqFemAy8wdlPc7hvsfWITBs9A8Xbw0wLpA
+	6nfbJwC/4rn9kMn6U+0XrfGvnfgh88te8REV45Sg862siJWP/4WhSDx3OyxL0x3s/i2ugc
+	4FlUNBFVQEeP5lgcW9LSGnBiNozsrGE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796307959;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796307971;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
-	b=qgdzmkpf2kPqIHRIAaPC7JUSIQPPkdEGz0HYssGYb+WdXglUGQA19glXTaVZn9kG6/p4aI
-	gwaDqw7wVrDW5nWo3aURgQAtZYVnizm75eGr/nzbXQALCju0m+oeGE9hCIqGQdN1tKS08Z
-	AwcfgapsWHB+qPce2VbxyrO1JmVvbag=
+	bh=PunW3UPFA76DszS2UdQxqdA+Phm6lMJqECqkJmxfYfU=;
+	b=JAPjfMQYTQThS0TdLA89Kv87TDFZVoldkkDaJusaxtSZkLpBnSaStyxkl3A6UfAB8hHnfr
+	zB9KohqD7vnIGTm8sd5PPgFN7i5xVdBTeOCkS9lNCtOd0DO1ag40kY4YHTQNC+niDyO3IQ
+	oItAyy+PvLdozYTkKYGCelbJuHzNn2g=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=o66O9JSs;
-	dmarc=pass (policy=none) header.from=samsung.com;
-	spf=pass (imf11.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j;
-	Thu,  3 Dec 2026 14:25:56 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796307956;
-	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=o66O9JSs8/pvGChhQclnOqP/j0tEZenzrvb0iKRMFHX2yIcRBJFCERXR1cJjt98jd
-	 pw1pNeTgP97e2DuEMULr/WvDlmHHoqkNCKINwQBhAzwBPmGtcyu4PQYrKG9pByeI0/
-	 uF1y8XxRq2wgzNvABvHlX6YwO7dKkGrv7Nd13mog=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa~txJGD4BY12761327613eucas1p2E;
-	Thu,  3 Dec 2026 14:25:55 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203142553eusmtip29d5c347e7eb1409f08b4c9cce401b1f5~txJEIx-Wb3180631806eusmtip2h;
-	Thu,  3 Dec 2026 14:25:53 +0000 (GMT)
-Message-ID: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
-Date: Thu, 3 Dec 2026 15:25:53 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
- 9
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axDTLreo7yRoRPrp@google.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
-	<axDTLreo7yRoRPrp@google.com>
-X-Rspamd-Queue-Id: 35E2A40004
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E7XL6msb;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id DBC4A62343;
+	Thu,  3 Dec 2026 14:26:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F36A1F00898;
+	Thu,  3 Dec 2026 14:26:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307970;
+	bh=PunW3UPFA76DszS2UdQxqdA+Phm6lMJqECqkJmxfYfU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E7XL6msbSBZxgtTCAXHTpSYgN/y56n/2nv4QkWFdL22VO4hY93HL3QSpqZVOvMnIU
+	 L+Q1eN3AQTUcokiYQfEt32VJz/zvy9/5YkbmrgyjLAGwYsz5un43xkGlBoArAbKZAI
+	 iFdoLwcIiPC5mEsUpzqDgRWQjRsMDUWhy8zwKc8VDjIIdqYictVbvsAynPVBE02Zlr
+	 6VjUtQGDVhgGkjuf4y7j2Q++6Xn43y97geY5ho63nAnJKRUp99ba2Rc0Y0dXWsm6th
+	 c5hAwoh3+6RusxSNJOF8o1DQerFKzS/uNfxcQoIDZSiGBZm/4Nu4dzS+WDueRlhPXW
+	 wQaXDvs1OPKVA==
+Message-ID: <sashiko-outbox-247961@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the
+ folio lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, willy@infradead.org, jack@suse.cz, david@kernel.org, axboe@kernel.dk, "Christoph
+ Hellwig" <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com
+Cc: linux-kernel@vger.kernel.org
+In-Reply-To: <20261202142513.2951661-3-usama.arif@linux.dev>
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-3-usama.arif@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:26:08 +0000
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 59DA540011
+X-Rspamd-Server: rspam12
+X-Stat-Signature: 5j9gnzbqx3a9kyy4tgwxx54emq1ointw
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 5twg5q414trmz9kstqju6cayfwqbncfs
-X-HE-Tag: 1796307958-355957
-X-HE-Meta: U2FsdGVkX1/kUxhcn+xsuXJ0sWf8lh/eXjIWQzG9jssmFUxd/3zlVqZlo5J/BDPpFIYxpoUL233W7GXmVTTUNUh0zFxXh+mU8hWE9Wj63eaF318WNbcBHfA3wQIY2392it4OYwnstqeYIHuizFsNdjNpftEtWMkAUKKgXfwbTSPCL43XzoIsT3rxp9Xx4vQPKmRh4YE0UhPhTVzMyoKPz2i85FrEC6lV7cAeVScH5RVgGI8h5glx2PqMdrL/YIlOwv4TI+mboCpFwG5gnpROiys94/mVAli08YBwqfI3d9jVCHDdjFfGmKf0Iidx6Xek6OybwsesofmSsiCJ6YZjSoiEVSz5Hfkakeo63zPNyXn/jrqpTXJmnL4/ptofufxLb35i6O/BV9aaH41+FHLrXyVxuCIZnVwG3PlfK+saj3alk4Ae/nn5T55uf/WkBl0VyqIs8bLX0LJCJIBh9lm3N4V5aDdVzsqIWb3kizqmo8+eaNlTVPHET/L2gOjsFY7JNQh6YEyO1khCTL45Z86cv8W8fNXC7CPBrIV/+pFaL1UGIDq4xFdBKi5NqDR8DkhESPmJev7szwKFp3G0MkGk5ldfqY8oIQacOOqHCt4jaYhL78wgO14597Srm2MGbEIleR38pq4/E2bOIk+iHHd1JskE1amJvw9niHgopbHFW2mccG3UeNfmAd/vEOwuzu5NAx7bEl+sGyQ6LcWMN1TXEqDsG6NRqtCN4yOwAy+Gh4W2tr93sxqbgJIg7QQxMi1SlnF2P48rgl6qVmfW0PG2TPpk7ASq7mKE+yBYoErtisP2ZItO4q/MFjCjJ6yJxB2INNj8GYqyxtkEocY15bYcltd6ioHLSf3fRs77P0Tos/Rm0lcWWq0cTy+IGK+O8aCvAHhV0ep7hzP0Q+04hbNAsyBI1Euj36N67jJhS3jdCDjvKobF1xmAcuivVE/ACHeKLhUUH87XvgIHSxZG5iP
- B9Zjhc7z
- CSpwlrljf3UP8CaVjSLIB5N8XaSeldZKGwJ/dmd4qKZDPOv2erjMsPDSIWcW6ECxT9dg9kbICQUrFJTPGiTqaDUGLes/ojO2RxIW2lvTIZJ7empDKelOxhjMovCcWTGZC+iJxkbObbsy5ORYjI4zkqtUufbnAgVfH95M/ySimTg9hiuOb9uXg9hvTlJSRTtZf6AtRrTwQDbMJ6tvLFpDO8IwLpa3k1Wkb0Ua5LSi6a+1819bECOrNdkPBPHcuvwifzXyqPsHKFi7vmpzgJw83/epBOqGnhUrgaCcF5ZDkxRwcjo82bkbtr/2GIjdcLQMzkMJfKFL9hnG5JmYyDTOFCcsixpOo2AH5FFHqGDAVPcKD77w=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796307971-997038
+X-HE-Meta: U2FsdGVkX1+y7UhPlP/Q8nmCL6vriFqnhBOU7FtBtnaKvRwDnylOtJxo4rNUDcV+ZU/A9XU4fUw7nGPe4Myf4v/xWSHT57KnQ/7bN4HtmRT+/E3mXH3VQLfchvVzWdmC6TWJLrjz/GAkkac5SRPUD1NzgnLXH2vAX7hMY9QRqw9N5kSpPr0E8YkIySOo5rDpdgpBG5f1BtW7kDIp5cMxL5kxsp54OU2rAS+eECZ8s4EsSf9s9kzA0llvVYrQacwUgbwySdyEdz/phVfw94crGoGAMdm/aS3tasOSVFW9zEhYGdxL+x5tigmz63L3FGQ4aCiL8rkjbGx9D40iY1QVw3FRlLXLrVK8vrKxL+yizECiKCcIG55bzKCUQAYFbK6J1OrF0bUcKa9KMLTGFJ1B7f0mpRwwZ+qZhJjqT60lU+e8gUArpCwcenaFm6uevBrlk14Ct3IaSAGLiLsB6+DDwm6kxc9zuFFLI8RxrJ6y4gYmjip8aXI44A1uiXCZvLplDdhv3Jo2IvFSwWbLdJQo4W+j6FuvHQuqXthc12Z9807POWCVwOGr5N9o6Cn+Yo5/7p88Zjc+fyRER5r2tdxqSTxLa6kxFF4cW2fFKAhP4INyy9mQmAMwIZmlASh4A5Hwo7SQT+ScoO0Oue/r3mWG5dCFscZ2c0kAiwyJIw3+1cGNvr0Yqp+NaFjD6lGMhAP1Er0urBFGUnaTFKGPf5fRqL4x+RLFoh/1jWrqYvHa90fDRMhbGZIeu1OdJlT71DeawJSXQmEguS3JMiGUHFMkJegqa8lJhkPyvTDG5+wOVhkzd2E90hdMq4apMQsZN6NN/YlWsDi06N8PT5dyTFnkJPXSitetoo15BFnHjlMa+Y+bibYNw6mZoMAfJmwdcjCf0cjY2O0DC5aMl1xL5R20TZAq1TVOdlDilQV7yBlH9HzXxPPqGedhwNHT0Ii5fBesDhSrmwChJIIPBMODHMI
+ PRxlZo+f
+ o2QSeGwM+RkSZ4+S4mlRPb5i4HibDOP7MkBl6WFfGlh5sW3U8ueUL/aVnFUsrP7DdCNxxDGbw4n6D/3ZDpzrhAExiiGQ6kwXm0scvQmnOByArulAqCJXfpmdmIKDbtIwKaJw17+kfkWyqtr13GYnMXQw7tJUkrDo23tiYzG6YqjrCKwpdwP4Lc5K7NCvORUY7XhyS/Zuj1ptUKyRrBb7q1ROK6kIdqisOMGKdgpVnRO/C/5tNW0bmQXxuIUy8j8D7WyH25cOYDpTHAxW37NRfYfFII7sMqnRZLOxT+jVpXKBqVmC1MzB4Bw2Nb3EjnRPqmMRxPdcLJamqGpySLiz/RAGwvBGFvUThnefulQfqXppNYCGWwiyha5l1uGLhrjN3ldbHOIzcwqWeXm1gTZHhHzJSDa3vLwDLr3DHiutMdSO5OuVed+tKH3IaafVnk1mm3nUPVULIU5hsO3uscn3+IYRESQvaHocfcotkaJRN2feM0E+XEj5gl12sZxyiIknh7wPeCTj7egkWzLkq/fPi4ARnR/c2xmZ78G64T5kFddP4dr59ncgMM0Zg1urkk11rzV6gDg54SIHMS9PGET6+H9Pp3UbWL1Vrfynm6cvW+RcsbBRB6v+dxTYvIW20yWVVPXgGv8S7W82seGxOX5NwOmBIZRcjvJGCxomQbxiv5ahpv7tSa2CanXROUmy5LabPkNRHgQn7lH0h24vZi5GhaZeG7pJH9Nd8t7LNqX/4fF0Ayk5YvEACtlLGkgs2mX2ayxYn+KqqjcAxznxfwn5twSpbRwXQ9viSUTF5n97bhMf9lvx5z2gSyT+CdDQIXUe58kjUwmwEk/Er1/G5gBIk3qIZP+JWV/MNMXQ6NuHrwqPSMwVAAkG+5TXbYoPVutUujzRIxOaGa/55G3jbZP+XwR8ZPCnK4wDh0b/s
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,45 +93,70 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/filemap: 32-bit unsigned negation in
+  __filemap_get_folio_mpol()
+--
 
+commit 692fa43d891b2d863f2536d0298d2c5c841d89bb
+Author: Usama Arif <usama.arif@linux.dev>
 
-On 12/3/26 03:26, Sergey Senozhatsky wrote:
-> On (26/12/02 18:32), Michal Wilczynski wrote:
-> [..]
->> +++ b/drivers/block/zram/backend_lz4hc.c
->> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
->>  		 */
->>  		pr_err("invalid compression level %d\n", params->level);
->>  		return -EINVAL;
->> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
->> +		/*
->> +		 * These levels select LZ4's optimal parser, which on a page
->> +		 * compresses 2-5 times slower than level 9 for well under
->> +		 * 1% smaller output.  It suits data compressed once and
->> +		 * read many times, not swap.
->> +		 */
->> +		pr_info("level %d compresses as level %d\n", params->level,
->> +			LZ4HC_OPT_MIN_CLEVEL - 1);
->> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
->>  	}
-> 
-> My preference would be to just return an error.  We should not correct
-> "bad" user input.
-> 
+mm/filemap: clear PG_dropbehind on lookup under the folio lock
 
-Levels 10 - 12 aren't bad input today. Zram accepts them and they compress
-within 0.05% of level 9. With the vendored lz4 they select the optimal
-parser, which on 4K pages makes the output at most ~0.25% smaller
-while compressing 2-4x slower.
+This commit clears PG_dropbehind and updates WB_DONTCACHE_DIRTY under the
+folio lock and within the wb transaction during cached folio lookups.
 
-The clamp is there to keep existing settings as fast as they are now.
--EINVAL would instead break them on a kernel update.
+> diff --git a/mm/filemap.c b/mm/filemap.c
+> index 64eefcdb24b39..a49cca600f8c3 100644
+> --- a/mm/filemap.c
+> +++ b/mm/filemap.c
+> @@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct add=
+ress_space *mapping,
+> =20
+>  	if (!folio)
+>  		return ERR_PTR(-ENOENT);
+> -	/* not an uncached lookup, clear uncached if set */
+> -	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio))=
+ {
+> -		if (folio_test_dirty(folio) &&
+> -		    mapping_can_writeback(mapping)) {
+> +	/*
+> +	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
+> +	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
+> +	 * sync.
+> +	 */
+> +	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
+> +		bool locked =3D fgp_flags & FGP_LOCK;
+> +
+> +		if (!locked && !folio_trylock(folio))
+> +			return folio;
+> +		if (mapping_can_writeback(mapping)) {
+>  			struct inode *inode =3D mapping->host;
+>  			struct bdi_writeback *wb;
+>  			struct wb_lock_cookie cookie =3D {};
+> -			long nr =3D folio_nr_pages(folio);
+> =20
+>  			wb =3D unlocked_inode_to_wb_begin(inode, &cookie);
+> -			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
+> +			if (folio_test_clear_dropbehind(folio) &&
+> +			    folio_test_dirty(folio))
+> +				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
+> +					    -folio_nr_pages(folio));
 
-If you're fine with that, I'll return -EINVAL in v4.  Or I can drop the
-patch and pass the levels through unchanged.
+[Severity: Medium]
+On 32-bit architectures, does passing -folio_nr_pages(folio) to
+wb_stat_mod() corrupt WB_DONTCACHE_DIRTY?
 
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+folio_nr_pages() returns unsigned long, so negating it directly produces
+an unsigned 32-bit value that zero-extends to a large positive s64 amount
+in wb_stat_mod() instead of subtracting the page count.  Keeping the
+signed long nr variable or casting folio_nr_pages(folio) to long before
+negating would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202142513.2951=
+661-1-usama.arif@linux.dev?part=3D2
 
