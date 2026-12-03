@@ -1,107 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A4BE606A330
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16FC3606A33C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW4LzWR/
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn
 Received: by kanga.kvack.org (Postfix)
-	id 260E16B05B4; Thu,  3 Dec 2026 08:00:06 -0500 (EST)
+	id 2150D6B05B8; Thu,  3 Dec 2026 08:00:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2116D6B05B5; Thu,  3 Dec 2026 08:00:06 -0500 (EST)
+	id 1C5296B05BA; Thu,  3 Dec 2026 08:00:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0D9886B05B8; Thu,  3 Dec 2026 08:00:06 -0500 (EST)
+	id 0B57E6B05BB; Thu,  3 Dec 2026 08:00:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D03786B05B4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:00:05 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id BDC53A8233
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:00:04 +0000 (UTC)
-X-FDA: 85502679528.06.8B0F657
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 05DE1C000F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:00:02 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="WW4LzWR/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D98526B05B8
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:00:47 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7D39E1C3D90
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:00:44 +0000 (UTC)
+X-FDA: 85502681208.08.E0C0613
+Received: from mta0.migadu.com (out-158.mta0.migadu.com [91.218.175.158])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 270092000E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:00:41 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=W6u2S+Rn;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf13.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.158 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796302803;
-	b=PA1eDuKb/zBF5Jx1ARmxgi19tj+WUAw0QehGA1xZUnLWY+fBubNgAZgUBz9VRM9sjP6SKG
-	94YUN9KaceNgYILN6cIojJPIWvWtj2V4a9tRjdVpLFYo4jggdeDLIEtWX1Q65bLUJ9YEsY
-	DWkf37wFAKCIUSBCkSKfwwwNvw9cTyM=
+	t=1796302842;
+	b=z+/M1N2d9HtpWkNxLgPGchs6W1m2uBeb43U4xm8mQcDIUCTk0bkQpls+U51w8yvpxJWpqn
+	Epidro+oZJWqePw18y5GQJmoycB8fZKzXWnur/fyR1LGS+EAm9Fhe+klBnG8ZCUkqHYEOV
+	m0FMUe/jgUys5NkWDYGQYG/0cyrccE8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796302803;
+	s=arc-20220608; t=1796302842;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y76DtkQU87RW5Jm0rtuSdsXudhZc62fvADer6XJZK3A=;
-	b=GXtAaCH9+L3Z1PMHYgsoQRTjgVrsTnehFj2gJEmVLf07t1pm0SBoLQPgA9Psmx6ENg6WY1
-	Bs7unIFFnlR2M5v7JmVThAFr/ThtN+XnAqBtmKKgEu/mPSDPYcLUMFwFdRAadHhDV4CHDQ
-	ZyvSgp73CGGB2DkOJK8/eBQElys5llA=
+	bh=1zav2tsWK1RACeeqoPAbRdFHzAX6xygqCU7XNF2amJ0=;
+	b=SIiLMkR0EVTK0sMZr/MUmIFNWFQTBztTWshAWUDA5RLCcPHXH6WhTkMB75LDWGxo+o7BS1
+	uFeyWn8Srw4NNRCHNdDPh7R6avcMHMfTCy1l1Ck5bn8FkfHJkag6EUiOQNHEtuns0+LfNC
+	eQqCrjeN0pcRiEvjiP0kXRkAavc7Ia4=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="WW4LzWR/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 026DF4052E;
-	Thu,  3 Dec 2026 13:00:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2794A1F000C1;
-	Thu,  3 Dec 2026 12:59:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796302801;
-	bh=y76DtkQU87RW5Jm0rtuSdsXudhZc62fvADer6XJZK3A=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=WW4LzWR/MAsUbvZAaJD9RFqSZ9D72Y/buRMdAq1DsxvTKF1ZAtk7E+7i76AfSGViu
-	 2k21Q/moHa5aqTblw2oj5zrAjaHr9d9OVSMd98Er9BxT9yJIaEBu6TLGKbz4SAn3Bx
-	 ZqT1YUNLTyPUQvQBksMyPCeW/i8FKlAGzhjbQS66Jsg6piJ+JoaHJAXzCgK+Y6Jkhx
-	 NSpPSp1JR0v5P3Eq4s24y9tWt2DiB5U/ejxEuqoslLcNB4WYCS/1VbAKqJHMiVjeTF
-	 w9juN9wtKwiwceGbON2KkquZ7H2iuwIK4BdS6epJ+EBe4gaWFsBdIceEc/vfxF6Cju
-	 vh1K7jDzF/9fQ==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Samiullah Khawaja <skhawaja@google.com>,  Pratyush Yadav
- <pratyush@kernel.org>,  Tarun Sahu <tarunsahu@google.com>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,  Alexander
- Graf <graf@amazon.com>,  "Andersen, Tycho" <Tycho.Andersen@amd.com>,
-  Anthony Yznaga <anthony.yznaga@oracle.com>,  Baolu Lu
- <baolu.lu@linux.intel.com>,  David Hildenbrand <david@kernel.org>,  David
- Matlack <dmatlack@google.com>,  "Heyne, Maximillian" <mheyne@amazon.de>,
-  James Gowans <jgowans@amazon.com>,  Jason Gunthorpe <jgg@nvidia.com>,
-  Pankaj Gupta <pankaj.gupta.linux@gmail.com>,  Praveen Kumar
- <kpraveen.lkml@gmail.com>,  Sagi Shahar <sagis@google.com>,  Vipin Sharma
- <vipinsh@google.com>,  Vishal Annapurve <vannapurve@google.com>,
-  "Woodhouse, David" <dwmw@amazon.co.uk>,  Luca Boccassi
- <luca.boccassi@gmail.com>,  Jork Loeser <jloeser@linux.microsoft.com>,
-  Chenghao Duan <duanchenghao@kylinos.cn>,  Zhu Yanjun
- <yanjun.zhu@linux.dev>,  Sourabh Jain <sourabhjain@linux.ibm.com>,
-  linux-mm@kvack.org,  kexec@lists.infradead.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: KHO bootmem without pre-reservation
-In-Reply-To: <axB_E-nx98Y57s8q@chrisdown.name> (Chris Down's message of "Wed,
-	02 Dec 2026 12:26:59 -0800")
-References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
-	<axB_E-nx98Y57s8q@chrisdown.name>
-Date: Thu, 03 Dec 2026 12:59:53 +0000
-Message-ID: <2vxzmrqmtt86.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=W6u2S+Rn;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf13.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.158 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=6ENR+qaBLcyKyLk3r5eej1yBKZWOpXYvpn4gACI5ujM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796302840; v=1; x=1796907640;
+ b=W6u2S+Rnvt90XxQ1dBfXyV+h15sNvmGboc2075RKt+9V56fJDrZGVpIKKwcwfhgRVqXSMLJs
+ M18I1OIwbeEM++WJvvq8BOPsKGlAtY2mDmSOZZD8IDns+GCIwrzgxlpU2O+927aErf3Q75ylvO9
+ 5etKF94m82AHyL/oHlzyARmQ=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 936803bbff5e718a;
+	Thu, 03 Dec 2026 13:00:36 +0000
+X-Mizu-Trace-ID: 936803bbff5e718a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <72aa22d6-9212-4778-9657-c52bdca3f159@linux.dev>
+Date: Thu, 3 Dec 2026 21:00:25 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 02/11] mm/kmsan: undo the shadow mapping when the
+ origin mapping fails
+From: Hao Ge <hao.ge@linux.dev>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
+ Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kasan-dev@googlegroups.com, linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261116071325.263682-1-hao.ge@linux.dev>
+ <20261116071325.263682-3-hao.ge@linux.dev>
+ <CAJuCfpHOZS6mp_no3wKmU3-S4HKspnbriUw8Mwtxf3nmw0-pfw@mail.gmail.com>
+ <CAJuCfpFv=sCeib+SDWJNW6oqbNnhT+m3YjnfKh8jNkquzuYORg@mail.gmail.com>
+ <793d63ff-c48b-431d-8a2a-4044feb45721@linux.dev>
+ <81b05a10-1b20-4132-8cc6-c71b88f21414@linux.dev>
+ <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
+Content-Language: en-US
+In-Reply-To: <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Stat-Signature: 5z9hhpamkm8mrn9jmdd7zxzrn8m3nb13
+X-Stat-Signature: hs4ucgaqw17xx5is4k3qzc8qi9y8xr3z
 X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 05DE1C000F
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796302802-508408
-X-HE-Meta: U2FsdGVkX1/WzP2peIEGD6dOSDQsR45wLz9kvaIIrZuhprIV6rtO2NQ1xlYBhGBImrv9GGyU4YS96OX6sRNJHTvTmTYCkjuUTxuHS/PGfxVp08sYqufZ3zNyFZVqgqFatfMv1QZ5s4nWdhPUZ/gRejBGPI+Z69MpLciYhDCo8ejXOxtXQDsqv5tNw5GVMkI/gpyh2bVKFIY9PjVR8V35XEjLi4+zeVvsxFx0LfsDbijU087UtZ16/FhSd7htFri+Rl7mknJkizRofFWx4nUXqtSd+ivpVmcfOo0zW5KUpJywwT8Re4B6utnATsTiOElv9siXUM3Byz8n2EfbwnzhpzwANdxhW4u4OU8Qd/tr8Do2kD/XDdWjCVgSjTzq8LWUfug/6Zyj1gt8WXLA6N8d1ONpq6hhLKzqupwNEpaP2rb9Ywwglqprc36PhORTt6D3zedKoC3VGBvGsceaRC61wtvvBxX1HbQPuyWOL38uui+PMIBguTemvPTfWWHCW+QcIkMeW5EwnbxxAqAGndOWgOH5HbMxf1BofRuuyLovsCDuzlUU7mZOnOEhAirG8pfvkctUFDX+QsZCMRXdIpu4MJsSUihF8FEFs8nlgkDlfywHQTVzi5yiC69UU2ViEr08JjnUbH8/UGfBhGLp8j6AI58aIZ+/Fv6+V90vaM8mdkVkKNk5omzmtPg/4PaJBMmbJuxyiMbpU2np32TbkFHLy0Xrf0Kk6l64v7HzQ8dKRrpnD9IvfBn6knXiQq/U2UCSvuUR3ACE2Uwciire1J+mPKsI4hZG2X+SS4SWAYh3Xv7mPvm3ZA3fPdKUUODxe4F1+CYsN5byn5TJghHtkIrRKR1R2hLqSKII5l6P/DWlnV7gBppT0G+1ApqJzdwaaF3B8dX+R5nxcfxNSq9pLZIYpTqEvMFAj1OoHkmLPxLzq4by054FIPP0H25AGiZbpWaTUXJ/yJrysTbzYtBj0TC
- 7qvetfqD
- kj9GYYTMniQQxcQ5/j9DC63JAR1wnrzy/JpFsJug/WuFVXPJUbZtwZNd2AoAHdy6UB7xwy1B8WZwRsJ0jQH14yFGC2P9FeZ3U4N6YGS5loOrdgFlmSOfRj955V4IYyTyCq6W8PIRAAIu48pAIclzlYrBe+21u1w/8T9lv6cHLy7YgCGZhvMiSzFX5l5U79T80O3hLWsMQiOCa0KqknCU92bUzu8t/2iwLdai1zJ+eHrjYzLhQSk4yksjP5iZ+cVZ+r0bMzcLiCd0R2DlB70KmGCP98FwFr6gXEqEt3D25/tXxRDHIQEuUSDKpUtDCacZ68KLbTj7mMEdt/RTR6aBa78wR/LVQAr3gTnOO++OI8HL1p8mkAy2d+Zm6Pw9ZT/VA4xvhzJWtxXhZG3H4VxZz6J7rb92UxqT+tdg5i5VpI56KuCGNJLzEA92LxcO97ENvqIBo/XUm/jrZZ9HXhlj8QD87/S6RmQY/OcNotxlPZmMfSN/JwrRmRHJ/KGpCKLoF6Da1CF8fSEVZYmRtkUARwJ1KmItQidk0C7Bsfg1Bqy/aD70wnq+r+jfk0IHX5XW4oh+YJLRPasl69UnBu+zESRoBuA==
+X-Rspamd-Queue-Id: 270092000E
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796302841-433521
+X-HE-Meta: U2FsdGVkX1/MOroom7yi7/FVmqFtCNor1ozAkalnh1yxSf5X3vdWxzmg6Ov4eMHu70OVJzPVfLQnn9MVgvGSdhLn4277Q+8y/Y9UB1QqpWJ4Wu+f2CC925yUqT2V31N2vBeDFs3TD2FEgOWYTEm3pvm9BZxnsgi7nangXegocA4TFd8Vw9Z0rPMQXM0IZX/2C1vApmZCdUuKz3w1Wf7XxL5EJpcMVF61MJgepBan42WHsNkShsvJhbJbvXJyzZc7xsx7Z9x5oVN8nQX6GLnqQPOecC5BH5GvBWUUBnG+BhvXua/ExnKzn81WCSwCVHdF7YcsGH8yjHGTMVmBecJjzW751QPs+0gtK1zpWbEmv2FkbwWmhRS+jhwqRmXapcpzUUC3sOFmxpNyFmMlG/W2BxmFxLb01KSBqU8kH3cQsDSI7sjfW563fvU8vlEXRGDZp8e1SarUA1JnhDb6HTztpf82gMX2WqliaL6Vf3SvbIqCLiGFVE8Tnkp2EhV8kBSyQctjL2sj2rirXtrj7Xbe3vs/CVPxnNYlqVKYGYr2Q5u2MsE+KSbL3TEdZX6myGNK1T7Awpm9VBtg4PCJp4T25D+jJJqadImWX0xjUCjcPS086VjV21i25g7IgTDrZ1CQ79A+RzTNjz4iFBV1Q/BJV1WBbhqK76i2V4pWht3/8sP8+DcBHKyoFuLzvkH4aUq5cJYLVF3VjCbZdn5Mkew7txlHoVQTzKIbEzytUQO4Ua4CbNp/A3FWaHj9I412htzhgr9eK3N8ZcvPkESBfTRhjBdWTZ6jRDr+EnfCoLdrOZ5lQbzeDONYsqAdg011CxIaUosBizxH1YbHm8L6h0RWGfFNydSge/eThjncJa8h1ynzPmj2B8nZCtPNQcOwWD+oI8YJpwvTNV4uJ0qPrOoTcUhUojRsJewOAmmQmLrG1dOoLY6RxECt6MTtdYeGhDV3AW1E46xoEAoOWwJSgf1
+ 1V4Mp6f1
+ WjOXUAdEJayahMMjEGJk7MDK3nEEFPKSEA9GcJ9wxpPcjKFk+kNc3JT7ZY08oKBX88IIIKJXMV9WCM0Oi74Z7GIX3YrfiqGE+nz9MjTOIMpr+SzJ32zxkfpOLxrprLhIu3FyAB8XxzYYHG7BZbOEvMyWJWnNSaxYIElDlDCWaYdvFdmkZbV82sTc+BsQLWVgaLMcgdFHyABcQJqr6A9cGBA+5dQpJL0FrikcGzPmrM5yTS0zVxm1E662dPdqEBkPKeaQ2utGGkg4Q7jWZzXYg6203fke5tEXZ9I5xW2v73/nhS8E5avlEhu49utpvnEPjSM+CPlTpI5bWpbFvg97kPqQNxJol5N4Ob7UqYLfOwk/hdPlPXTnD8OTNpczSZWoXFwoZV9dkKApVHohnh6CjXwH6lV8SqI3C60asKOY+uSfW334UMgQNWoyfWjYtLv4Teps5g8ILW4gF6VYe17tAyCqKnROzIZfgWDu7Tg65X1Xw5Kao1EufjkIuG4tDbglTPKqPQsdEbnCcZLusk88xKA5qve3eOiW5f2W8kMaD/chzlsfEWmlPgPYxufplrgEJtyR9Z9xey41M14b3T3LPRz+FcgHmZLNvetPE2uTRTXVhA9+JvhLcijaQLWAqJtFW01wb/s3CrhUoUDcA2GkY7IvDZmXLwInTsulRGlZM5S2q9y35DBvT+YftULD8lauDIiWNYYlKW5OKQsJjv20WOsAQ9GVDI0DlAJi0DWDUEweNYH2jHq7Vfnf4Sg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,131 +112,250 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+Hi Suren
 
-On Wed, Dec 02 2026, Chris Down wrote:
+On 2026/11/25 16:20, Hao Ge wrote:
+> Hi Suren
+> 
+> 
+> On 2026/11/23 18:15, Hao Ge wrote:
+>>
+>>
+>> On 2026/11/23 16:12, Hao Ge wrote:
+>>> Hi Suren
+>>>
+>>> On 2026/11/21 05:49, Suren Baghdasaryan wrote:
+>>>> On Fri, Nov 20, 2026 at 9:14 PM Suren Baghdasaryan <surenb@google.com> wrote:
+>>>>>
+>>>>> On Mon, Nov 16, 2026 at 7:13 AM Hao Ge <hao.ge@linux.dev> wrote:
+>>>>>>
+>>>>>> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
+>>>>>> the origin pages. If the second mapping fails, the first one is left
+>>>>>> mapped, and the callers do not roll it back. The next vmap of the
+>>>>>> same metadata range hits the stale PTEs again and fails with a
+>>>>>> WARN_ON() and -EBUSY in vmap_pages_pte_range().
+>>>>>>
+>>>>>> Undo the shadow mapping on that error path, the same way
+>>>>>> kmsan_ioremap_page_range() cleans up after a partial failure.
+>>>>>> __vunmap_range_noflush() only clears the PTEs; nothing has touched
+>>>>>> the shadow mapping, so no TLB flush is needed.
+>>>>
+>>>> After a second thought, kmsan_ioremap_page_range() does not skip TLB
+>>>> flushing. __vunmap_range_noflush() comment at
+>>>> https://elixir.bootlin.com/linux/v7.4-rc1/source/mm/vmalloc.c#L497
+>>>> says:
+>>>>
+>>>> The caller is responsible for calling flush_cache_vmap() before
+>>>> calling this function, and flush_tlb_kernel_range after it has
+>>>> returned successfully ...". There are no mentions of guarantees that
+>>>> mapped PTEs require explicit access to be cached. Please double-check
+>>>> if this is safe.
+>>>
+>>> That's a subtle detail. I've looked up the relevant documentation.
+>>> You are right, and my "no TLB flush is needed" was wrong.
+>>>
+>>> The Arm "Learn the architecture" AArch64 memory management guide says it
+>>> in "TLBs and Changing translations":
+>>>
+>>> https://support.arm.com/documentation/101811/0106/TLBs-and-Changing-translations
+>>>
+>>> If you change a translation table entry, or the controls that affect how entries
+>>> are interpreted, then you need to invalidate the affected entries in the TLB. If
+>>> you do not invalidate those entries, then the processor might continue to use the
+>>> old translation.
+>>>
+>>> The undo changes the shadow PTEs, so the TLB has to be invalidated.
+>>>
+>>> I also checked the Arm Architecture Reference Manual:
+>>> https://support.arm.com/documentation/ddi0487/md/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-16-Translation-Lookaside-Buffers
+>>> rule R SQBCS:
+>>>
+>>> If a stage of translation is enabled for a translation regime that is not out-of-context,
+>>> any translation table entry for that stage that does not cause a Translation fault,
+>>> an Address size fault, or an Access flag fault is permitted to be cached in a TLB or
+>>> intermediate TLB caching structure as the result of an explicit or speculative access.
+>>>
+>>> So it may already be cached by speculative access even if there was no explicit access.
+>>>
+>>> For the kernel side,  Documentation/core-api/cachetlb.rst
+>>> https://elixir.bootlin.com/linux/v7.4-rc1/source/Documentation/core-api/cachetlb.rst
+>>> says that The "TLB" is abstracted under Linux as something the cpu uses to cache
+>>> virtual-->physical address translations obtained from the software page tables.
+>>> Meaning that if the software page tables change, it is possible for stale translations
+>>> to exist in this "TLB" cache. Therefore when software page table changes occur, the kernel will
+>>> invoke one of the following flush methods _after_ the page table changes occur:
+>>>
+>>> The condition there is the page table change, not whether the range was accessed.
+>>>
+>>> Likewise, I believe flush_cache_vmap() is also required.
+>>> The sequence in cachetlb.rst is
+>>> flush_cache_range()
+>>> change_range_of_page_tables()
+>>> flush_tlb_range()
+>>> so the cache flush has to happen before the unmap.
+>>> This is exactly the contract that the __vunmap_range_noflush() comment you quoted spells out,
+>>> the caller is responsible for calling flush_cache_vmap() before the call and flush_tlb_kernel_range()
+>>> after it.
+>>>
+>>> The code will do:
+>>>
+>>> --- a/mm/kmsan/shadow.c
+>>> +++ b/mm/kmsan/shadow.c
+>>> @@ -258,6 +258,13 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+>>>                                             o_pages, page_shift);
+>>>         kmsan_leave_runtime();
+>>>         if (mapped) {
+>>> +               /* Undo the shadow mapping set up above. */
+>>> +               flush_cache_vmap(shadow_start, shadow_end);
+>>
+>> Sorry, this should be flush_cache_vunmap.
+>>
+>>> +               kmsan_enter_runtime();
+>>> +               __vunmap_range_noflush(shadow_start, shadow_end,
+>>> +                                      gfpflags_allow_blocking(gfp_mask));
+>>> +               kmsan_leave_runtime();
+>>> +               flush_tlb_kernel_range(shadow_start, shadow_end);
+>>>                 err = mapped;
+>>>                 goto ret;
+>>>         }
+>>>
+>>> Thanks a lot for catching this, I learned quite a bit about the TLB
+>>> along the way. 
+>>>
+> 
+> Let's revisit this. Unless I'm missing something, the unmap counterpart,
+> kmsan_vunmap_range_noflush(), appears to be missing its TLB flush.
+> 
+> Taking vmalloc as the example:
+> 
+> vmalloc
+>     __vmalloc_area_node()
+>         vmap_pages_range()
+>             vmap_pages_range_noflush()
+>                 kmsan_vmap_pages_range_noflush()
+> 		    installs the shadow/origin and flushes
+> 		    their TLB at the tail /* flushed */
+> 
+> vfree
+>     remove_vm_area
+>         free_unmap_vmap_area
+>             vunmap_range_noflush /*shadow/origin PTEs cleared,
+> 				   no TLB flush */
+>             free_vmap_area_noflush() /* area -> lazy list
+> 
+>     ... later, when the lazy list is settled: 
+>     __purge_vmap_area_lazy
+>         flush_tlb_kernel_range(start, end);
+>         /* no shadow/origin tlb flush */
+> 
+> So unlike the normal paths, KMSAN performs the TLB flush when the range
+> is reused and re-mapped, rather than flushing it immediately after unmap.
+> 
+> I'm not sure this is safe. Reading the documentation, this should not be safe,
+> perhaps I have misinterpreted the documentation.
+> If this was intentional, maybe a TLB flush is not required here, but if so I would
+> expect it in the purge instead, together with the main range. After all, vmalloc is
+> frequently called, and lazy TLB flushing is an existing optimization for vmalloc.
 
-> Hi Samiullah, Pratyush, Tarun,
->
-> At Meta, the size of the bootmem reservation is currently the main thing
-> stopping us from enabling KHO more widely, so I'd like to spend some time
+Update this point. While the logic is shown here, this change is not present in v6.
+I originally expected this to be relatively straightforward, so I've spent the past
+few days working on it. The code change is not large.
 
-Why? What exactly breaks due to bootmem size? Did you try with Mike's
-sizing fixes?
+However, I've noticed one subtle detail about the x86 TLB.
 
-> on reducing it. Before I start, I want to make sure that I don't duplicate
-> or get in the way of what's already planned or in motion.
->
-> Here is my understanding of the situation as it is right now. Please let me
-> know if I have anything muddled!
->
-> - On 21 Sep [0] there was discussion about dropping the pre-reserved
->   areas and relying on dynamically extended bootmem instead, perhaps with
->   a small bootstrap region. Samiullah wrote up the initial ideas.
-> - On 19 Oct [1] there was discussion about the report about CMA pinning,
->   and Tarun's work with David on migrating movable pages into CMA.
-> - Mike's sizing fixes are now in the liveupdate tree, and the notes in
->   this thread say that the bootmem layout is still expected to change.
->
-> I have a few questions:
->
-> 1. Samiullah, is the design doc public, or could you share it? I couldn't
->    find a link to it on the list. I also saw there's a mention of a Google
->    Doc attached to the calendar invite, but I didn't find a link to that,
->    only to the Meet link itself.
+static void init_flush_tlb_info(struct flush_tlb_info *info,
+				struct mm_struct *mm,
+				unsigned long start, unsigned long end,
+				unsigned int stride_shift, bool freed_tables,
+				u64 new_tlb_gen)
+{
+	/*
+	 * If the number of flushes is so large that a full flush
+	 * would be faster, do a full flush.
+	 */
+	if ((end - start) >> stride_shift > tlb_single_page_flush_ceiling) {
+		start	= 0;
+		end	= TLB_FLUSH_ALL;
+	}
 
-I don't know if the design doc is public, but I can share a brain dump
-of the ideas we discussed.
+	info->start		= start;
+	info->end		= end;
+	info->mm		= mm;
+	info->stride_shift	= stride_shift;
+	info->freed_tables	= freed_tables;
+	info->new_tlb_gen	= new_tlb_gen;
+	info->initiating_cpu	= smp_processor_id();
+	info->trim_cpumask	= 0;
+}
 
-The main idea is to use kho_discover_noprsrv() as the primary source of
-early boot memory. So we probably keep a very small bootmem size to
-bootstrap, and then try to discover unpreserved blocks of memory at
-boot.
+On x86, when we call flush_tlb_kernel_range, a full TLB flush will be performed
+if the range exceeds tlb_single_page_flush_ceiling (which defaults to 33).
 
-The algorithm currently works with 1G blocks of memory since the main
-user is hugetlb 1G pages. But the 1G is a pure hueristic and we can tune
-it to something that works better, or perhaps even search at a smaller
-block size if larger blocks don't provide enough memory.
+void kmsan_flush_tlb_range(unsigned long start, unsigned long end)
+{
 
-I think it is a promising idea, but the main concern I have with this
-approach is reliability. The number of blocks the discovery algorithm
-can find depends on the placement of preservations. If the preservations
-are fragmented enough, you might not end up with enough memory to boot
-at all. You are unlikely to run into these situations in testing. In
-production, I am worried that a few machines in a large fleet will fail
-live update, and it will be quite annoying operationally.
+	flush_tlb_kernel_range(vmalloc_shadow(start), vmalloc_shadow(end));
+	flush_tlb_kernel_range(vmalloc_origin(start), vmalloc_origin(end));
+}
 
-You could further optimize things by computing these unpreserved blocks
-from the previous kernel. This also lets you make sure there is enough
-memory for the next kernel to actually boot. It is slightly better than
-failing the live update _after_ kexec.
+@@ -2447,6 +2448,7 @@ static bool __purge_vmap_area_lazy(unsigned long start, unsigned long end,
 
-If we can solve the reliability problem, I think it is the way to go.
+        if (nr_purge_nodes > 0) {
+                flush_tlb_kernel_range(start, end);
+		kmsan_flush_tlb_range(start, end);
 
-I explored another option that is much simpler but has some big
-tradeoffs. We could simply turn off bootmem-only mode right after
-memblock is allowed to resize. The cost you pay is that now all
-preservations are in memblock so all reservations need to do more work.
-You also run into the risk of memblock array not being able to fit in
-available bootmem.
+If the lazy region being purged actually exceeds 33 pages, we will end up issuing three consecutive
+full TLB flushes, two of which are unnecessary. I still need to think about how to optimize this,
+so I will defer this part for now.
 
-If you only do large preservations primarily, like 1G, this idea isn't
-too bad. With a large number of 4k allocations though, the performance
-really starts to drop.
+That said, it has been a really good learning process for me.
 
-For the VM use case we have today, I think that is fine because most of
-the memory is in 1G pages anyway. But other use cases that need 4k pages
-might suffer.
+Thanks
+Best Regards
+Hao
 
->
-> 2. Is anyone working on an implementation at the moment? If not, I'm
->    happy to take this on.
-
-Not that I'm aware of.
-
->
-> 3. Is the main open problem still how to guarantee that the next kernel
->    can boot when the preserved memory is badly fragmented, or has the
->    thinking moved on since LPC?
-
-Yes, that is the main problem in my mind.
-
->
-> 4. Would smaller reductions to the current scheme be welcome in the
->    meantime? I haven't measured anything yet, so please tell me if I'm
->    missing something. :-)
-
-Yes, if the changes are simple enough.
-
-Here's one thing to try. Currently there is a single global bootmem
-allocation. This means on NUMA systems, one unlucky node gets the
-allocation. This node has more CMA memory than others, and is more
-likely to run into memory pressure. We could spread the global bootmem
-evenly across nodes to reduce this a bit.
-
-I haven't ever looked at the actual numbers, so I suppose the first
-thing would be to measure if it is even worth doing.
-
->
-> Either way, I can measure on top of Mike's fixes and test with our
-> workloads, and I'm glad to pick up whichever pieces are useful.
-
-I think you should try Mike's fixes. They reduce bootmem size a lot. You
-can also tune down bootmem_scale, but that's a heuristic because you
-have to guess how much memory future kernels would need.
-
->
-> I'd also like to propose that as a topic for the next call if that sounds
-> good? Is that scheduled yet, by the way?
->
-> Thanks,
->
-> Chris
->
-> [0]: https://lore.kernel.org/r/20260925143000.2729890-1-pasha.tatashin@soleen.com
-> [1]: https://lore.kernel.org/r/20261025143601.2564170-1-pasha.tatashin@soleen.com
-
--- 
-Regards,
-Pratyush Yadav
+> 
+> Would you mind taking a look at this concern, or letting me know who I could ask?
+> This would be a good opportunity for me to brush up on my TLB knowledge, and I would
+> greatly appreciate your input.
+> 
+> Thanks
+> Best Regards
+> Hao
+> 
+>>> Thanks
+>>> Best Regards
+>>> Hao
+>>>>
+>>>>>>
+>>>>>> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
+>>>>>> Cc: stable@vger.kernel.org
+>>>>>> Suggested-by: Suren Baghdasaryan <surenb@google.com>
+>>>>>> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+>>>>>
+>>>>> Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+>>>>>
+>>>>>> ---
+>>>>>>  mm/kmsan/shadow.c | 5 +++++
+>>>>>>  1 file changed, 5 insertions(+)
+>>>>>>
+>>>>>> diff --git a/mm/kmsan/shadow.c b/mm/kmsan/shadow.c
+>>>>>> index 0c88d89bf0d6..212449db34a1 100644
+>>>>>> --- a/mm/kmsan/shadow.c
+>>>>>> +++ b/mm/kmsan/shadow.c
+>>>>>> @@ -258,6 +258,11 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+>>>>>>                                             o_pages, page_shift);
+>>>>>>         kmsan_leave_runtime();
+>>>>>>         if (mapped) {
+>>>>>> +               /* Undo the shadow mapping set up above. */
+>>>>>> +               kmsan_enter_runtime();
+>>>>>> +               __vunmap_range_noflush(shadow_start, shadow_end,
+>>>>>> +                                      gfpflags_allow_blocking(gfp_mask));
+>>>>>> +               kmsan_leave_runtime();
+>>>>>>                 err = mapped;
+>>>>>>                 goto ret;
+>>>>>>         }
+>>>>>> --
+>>>>>> 2.25.1
+>>>>>>
 
