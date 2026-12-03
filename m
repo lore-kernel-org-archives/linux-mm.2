@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1CB87606A336
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98BF2606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgMILf7c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bhj5zK+l
 Received: by kanga.kvack.org (Postfix)
-	id 46A0D6B05BB; Thu,  3 Dec 2026 06:38:39 -0500 (EST)
+	id BE61C6B05BD; Thu,  3 Dec 2026 06:38:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 419FD6B05BC; Thu,  3 Dec 2026 06:38:39 -0500 (EST)
+	id B954B6B05BE; Thu,  3 Dec 2026 06:38:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 30A2A6B05BD; Thu,  3 Dec 2026 06:38:39 -0500 (EST)
+	id A839F6B05BF; Thu,  3 Dec 2026 06:38:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C529D6B05BB
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:38:38 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 6A40614065B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:38:38 +0000 (UTC)
-X-FDA: 85502474316.14.B9B0EFA
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 726AF6B05BD
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:38:53 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 14ACD1C3DB6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:38:53 +0000 (UTC)
+X-FDA: 85502474946.18.BFD4D37
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 97889120005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:38:36 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FgMILf7c;
+	by imf09.hostedemail.com (Postfix) with ESMTP id 40A69140003
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:38:51 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Bhj5zK+l;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796297916;
-	b=8jhk6T2pssWSsRk/QEGBhTHS3c6Fh4Vp1EnnOD9NNYqz5lhOUhuUWYpQCI23rh0P2M8pu7
-	UwYDkw7LfgVqcMEf2+1vrcihvucYYnKr3EsLi8IWLLmjYnr3/NXxSpF1m06aTKsuQoP82x
-	phRqRXccraSIv3f0FMdujjeZQBR9FDE=
+	t=1796297931;
+	b=VkuPuFAy8cGGa9s9ROGD12bkHGaNt+9L3WVzO+t1p8ERbd2c/grQSLCIeZO5SS2/2mERbc
+	IovISVRN0oJCoBhUBWNDDxHa0lkkcKf+z7YdM+N8eXC7XQklJGQatL0c9gP69bLCML1Fdi
+	BAdcho8DqkdotnqDmvxXsxydA3rczO0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796297916;
+	s=arc-20220608; t=1796297931;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BSPgBs8S/zQ/pxQNGEPzWCqLOya1J6mnqRCa3ARJ5TY=;
-	b=Uyj/UaX8bBCFicc1tYTqg9fJ6uU87Gcpk+A469JyBaIVhn80WFjhf4LQLZ7p6hfX7kcUE0
-	xCqRWrimBX4AhktEnjknX+BDELFG6HXG6LeSbIQjhTw8c7bqmC2chNPe2RrYIgSwnR/Mwc
-	QxOy5aj+/WR+emQWCB3bVnCAKfCMsr4=
+	bh=SJsU1bOUzt+YsVESQvQbLGMrKW/Fii2kv8ZPCYbi0q4=;
+	b=xmBTbwPSBJdppmH1H7M8SjlkoANrTKa0r0A/xH3ZLgAtT3v6PZf4EXsAeJb2JLyH8DKtAU
+	FTDahvETIm8baEKP9I3vqfX4k7Pi8uNF4KmkWi8D6/lcLIz7PBd2P7sdmoY2KTAsRfkwWt
+	GAGliak/qsI3PDpavDog2rHisKRqUkY=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FgMILf7c;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Bhj5zK+l;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 16E1B4395E;
+	by sea.source.kernel.org (Postfix) with ESMTP id 87EF843AA4;
+	Thu,  3 Dec 2026 11:38:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8663E1F000C1;
 	Thu,  3 Dec 2026 11:38:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D4D1F0089B;
-	Thu,  3 Dec 2026 11:38:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297915;
-	bh=BSPgBs8S/zQ/pxQNGEPzWCqLOya1J6mnqRCa3ARJ5TY=;
+	s=k20260515; t=1796297930;
+	bh=SJsU1bOUzt+YsVESQvQbLGMrKW/Fii2kv8ZPCYbi0q4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FgMILf7c78rR0biO7qSNJ9CKYPkb3cZ5CIfgbV+xCRDYQPPP+q4zmiXwVpF0Lfsns
-	 nt1HQzlx4t7MytpT9PYsewLuHlA2vXU8zN18EHU+KIz9dn5eWv/BmGGX+MW3GYjbBm
-	 4bkfkw0HZUDMoRDcA10mUWJPRKv+nu/lFPF56l4Dj4WhD05yz+rNTv2KYM4tAe/dC0
-	 aIBd/UHCIbgVIHA+P1+NNoHg6BsehNRX2Vm1YWXA3aS9rdC74yF/qWmNviTSAEJs24
-	 sU56sd6zE3cc0niIJ2O2iUyF2DvYyU0b+tPNq5hxNBltcAz1uc4pJDvKg+pGEOISt2
-	 uarFEyaLUeYDQ==
+	b=Bhj5zK+lTT7LP1YT3TaA8iKFoDR+JgKFDgqXPdrjucuyJf9jZTlxJBMsd8g7b0cxq
+	 r6C1u83NBPijlimjBxXefYb8Q/vRWHRD2OvRCos4+BR2iWjfxLQrfarIOz3QKSZvm8
+	 GDaTZCYIQhPAwk7qjnrJRmWP8UQq8+d1VZr3+9df4mpy7e8hiwXU8Xo+fzmy3AH3/U
+	 vaAb4AC4f1mcbEnzojuyDorKeDGcqGcbedG8yfvH26ASyQSgYbYB777m6IDtftRQZF
+	 ENzJ3Sj+VurhVbzOXGzTg3YDSuxoEumXe/oLyWXl+6qMj43NWAxwY/cbTC+LVjX2HH
+	 yIj5Do1nMgSDg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:26 +0100
-Subject: [PATCH v2 03/35] mm/hugetlb: restore the reservation when racing
- with another reservation
+Date: Thu, 03 Dec 2026 12:37:27 +0100
+Subject: [PATCH v2 04/35] mm/hugetlb: return the reservation to the subpool
+ on error
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -113,26 +113,26 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2414; i=david@kernel.org;
- h=from:subject:message-id; bh=pxNsqloSG98PWvSaa6Wyaqe1KRe3EKh+NPzClYlloCo=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6q8vqTeLld7PJ8xytvr1vHtJ5gZFtWpvcw3DdYUz
- /vFXyjeUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwETEchn+KXRIPvh1k/PaFSX2
- 2Y4f3rNcZE3Q3+/tWvcgIkioRljMmeF/qluL6ya3ytlrvGe9ZbX58f3Cxmmxl9fb902afKr6wdW
- 33AA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4816; i=david@kernel.org;
+ h=from:subject:message-id; bh=kqd2PNPya5CwzSgL0g8RYUQ/zHdNuWyR40cjBMBGDSc=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6rUvfoPqznkBUTNTeMzd7zBn9bQolImsMJ+XmDR1
+ 1+GVw52lLIwiHEwyIopsgQF3zd4+XJdbbUbHzPMHFYmkCEMXJwCMJGJwgz/lPdvfGGhl+rsZnJU
+ nCnESjQu6tKeNyW+a5qSNwhOexAsysjwLjJsURVvCFtTTOCXGrbwt3wp+nd6zTjdzz7UnpF4t5M
+ FAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 97889120005
+X-Stat-Signature: ip4mnfjm17usesczcohk8ker1c5skhgq
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 40A69140003
+X-Rspam-User:
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 1zw4tc93p4nohr43jhebb97quh6sa7mn
-X-Rspam-User:
-X-HE-Tag: 1796297916-778183
-X-HE-Meta: U2FsdGVkX1+p+Ao92TP0STA+rYlajmM4jgN/a+u/ZMzkPkZ2tGg6+ExpqZO+96jWjVdHfgGshBHqQmm0msQEhm9XL1T3AdUgdJ0/GbO6bQDlzEWGfZcGy70VrFXNqPUm5vez8hdMqmDysxOlY6lNQTDCDTOAkHdhY5JQfiGuB/lV/PqZ5QfZZl4WcZaYohoKwDM03mKbicJ5lg7FDg88/Px8rA0wGTCDwxgQotwdEFcvTIn65zpE3lkPLJZfARYofpxqzFtFcXTYI5bSyQiPibBn0MLk+kGK11b3jya2c056Fna2E+aFHZvYU8iJnSUKM7qqLSlkivPRctWCcMC1fQSdv1ECTXyZXddmQDfeUVM0NV2sZdf4yMA9JId9QDMNV5wE0ubW7kOkmzq2NEpYid95+vwdnBAGQhP7tpqPw1GwuuQdq0z7QivSXK3wGt1bz55pB8pPrRu/l3qXmrNF5ePn5zvjUAHftHuPeVIq8/LJDTmmwTvDdOws0+7dt6ltYElkX7goLTz7qhEZ29cCfaFZEsiqqRBLCU8kHzrnbDTKsr7DMxd1gN11qydZ10sAdyX/qOoCdLwr+1LIeAvvQOOdKsqKHVpZv5GnK+OFPPyEjkX6uOMYKNF01amQIbqvemX2QNm1xW1K7UFSn3wYhPAccW9uWnRECerqhZpZoSFD132dxXMfKLft4AdWL1bbeHBUkQFTqcjNZNsCZHtZpiaW6VGApv5qGB1k7MRos11LTUFpFRK080nGD50G7VuJczhwGat4rRLNDyLkTBjxYjdCzuFGt5w7bBc06FEuiUsjiPuFViAIVQ43lLGuOsAC2vjXMYQiRCZ7DBEw4MTqBTDhJYSb4n31NcggoOY5hxfmkrBHvdbcFw/lm6Ve6MCkHCV+CHpcF34WejHxfOz3zyEKlE4pr7ZnxrmTwjIDaWrGXuVuRq8Kc6Q/Jj+anRU9Fh5sH7g7QDTvWisSZgo
- yvq5MqL8
- yOsFXZ4hN2Wqn8j62ANn4aObAJ0jT5WuNbOklbwz3+3OtXOO7rz5OQZklkyAMhd9eGHT1p9OjiUlXxkWqSTKMznwum9ysWTeSjZ8B9E0VbPdnuR3PkM6Lw8KrIWa0mYMYnZx/x3T2NEdYrQevRY3+ZG5cDEgkGl07cQPKv3OJYnZMnVt+41JO31WJGLoChabsZ1gl0fT5T+pCdfZkJMNixuAjLsFBkT/caybxZLJ0MiuHrPKdV96cTvjnxjPgtAzO0MJdVCAS8VxOV7WUfiuAP+l1+Vs7eNAEZCeSi7jyH0zC/TTD1EahOYxQocm2qthy8Er44f58PAfteBa6bKfkeXihSS5dowV3HFgP4FvVpPWsLPzy7qltLgUyjaemfxIcpUFjYCg27/Bo/wqRnQuN+GHWlHOgGwixpcCcI10fGWX6/Fqy2PRXOwlgAhpYgmgzc6/5sFyrsJ9CFyefzNbdjpVqYUomtQ9fOev+O/5qtOr1K8SOKWiD0F5/U9zL6B/FibeqHE8tMYozHoWAOUv6JRvt8EkQEVxYwhMLtSykJHyp9Kc=
+X-HE-Tag: 1796297931-744583
+X-HE-Meta: U2FsdGVkX18kuGMKCRwW/s42ommuey9V7W8Wn4ZESVjqqmJEeuIllsBnng/eXU5m2UaC3MqGTe6c1TjnMFXMcdfzuDlrt+bIhfSHMRB49bpU56fbY7smVdhC7wk0qROE1jGXnYYnJBvBOy23MywPtEDtODQbIxHw/O9gWZTsqIHQMdhdF32UJ+rUeaXSHav73FRhJOgh3F8YUUX+X4c2wiXaxkNXjJH4nB3DIV3XYP+qsHxGIvDxcElq4zA4Oish09jP9fNm6t/wujlRdfsjaAF8RCzmpva5Hy6kynGraRp3Es1y3aHE8xvPj+XeVRm1/zwMIJqWFQankuO3rIlEpgb4xGgali8Ns8K+SruhHRGZrdkcw/+RvbOXJjNVl4jekV8JCd9nRO3Hwl0jbRGeSMStjYQTRsUUxoIrHeNZk+LB/2uuG+a4e4RJy6qp3EGH2kp8yVhXvCahtqL2XJBOPtmoJmXGYNi/4I1AYiIGBHHq9u0SkcrjsBdILgdUhQwe6ka8gyKkKEvNwTqA69cK0KoNMVzABe1rK8WQC/poO6sSICwtHgXbfR/X6xf/PI2M/CGIGbRuUcdFJPdUEjDK/cfpe87+D9eLvG9xTEmzN+yhMiJqmo6bwMc3a4gNCmU1NHWKt1LuApdRF7ErfMZhPnUu3pO+FR1puMAejFV6cUz+X7oTRjshW8LoFEoGReYj48y1cvPwr3PEhL1e6bTqvzA+pgA9cTU/lrczFzKsyS3QO13apzm9f4QQJnEkwEcNBgjbgTRzzqB2ev6xw0Eu6gNte0WeTNGYklrNGpcochf2aqWlgscS/qr7qLVftNE0xjppNmg5/Y3Bx4/aIK1QevEVZNClf592HGA8z3RdX9cz3Y3YDMqgwF7EDI/9MWeRdpJUA/hSFGh0UY75cnCLYen74+Y/7PP92IdiJBahQTRVk/RNZUNLyLR2Dhzx5Qzpqo3xzB9YeN+/Y2nqEP+
+ PRzLGh7h
+ SiuTyWGhYRFqTsOy1QYQC9XNzbPmYwY74YgHq+KOizJsJcGXPB/t6qM3DOnV6kYYFcon+YaRF0nbPB7AgQBWoX5NLKU+SoeXr83lKH/uNMNQgRVSGCajNd0Zqd/2WArg72/FTJbHmVnLK60t8H5ZqYNE7GYy6dvxbx466RFUXxH6scKr8I+QOT1DicSnm0ikO8R8fP4SUf8gGDjfL2a8WGSQDfhIJ8tGsNTB5jQ2GijG/fCVKLd1ORhdEjBwxi3hfZoGtJqPr+AvP3KTP1M5e5RiG4wJethzB3mp66eWb1JyI9GaM6Nb8PYixY+rTY0XK/CqHePwlAGyPJ4M+pJhSADZCnub3/FFjQyomIJQ1YGDM4yjFVy3gO+qLNmEMiDJ25K1GvvhhEuPfvnZzAzyvf4ZZUoz8bhMrKtRB5Ybp4yZzq1TT6hSw8mQztscanEFARP3hBcByeStfcEBt84PMukj9tEW+SP8cvN41ql4V3LfvLp6/GAppufQX9OIUwS5/BpdLHmWMh04YvwPJ4ZHF0zspAVSuFaL3BOBbmhkaJTkgKGU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,60 +142,113 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 When we fault in a folio in a shared hugetlb mapping at an index that is
-not reserved yet, alloc_hugetlb_folio() can race with
-hugetlb_reserve_pages() reserving that index, for example, because
-another process mmap()s the same file without MAP_NORESERVE.
+not reserved yet on a min_size= mount, alloc_hugetlb_folio() can take the
+reservation from the subpool minimum, and we perform the reservation for
+the folio's index in the reserve map.
 
-vma_commit_reservation() will then find the racing reservation in the
-reserve map after allocating the folio, and we consume that reservation
-instead: we return our subpool charge, drop a global reservation and
-uncharge the cgroup reservation of the folio. However, we don't set
-HPG_restore_reserve on the folio.
+If something goes wrong before adding the folio to the page cache,
+restore_reserve_on_error() is supposed to undo the reservation in the
+reserve map, and free_huge_folio() is supposed to return the reservation
+to the subpool, like we do for CoW mappings already.
 
-If we then hit an error before the folio gets added to the page cache,
-restore_reserve_on_error() assumes that alloc_hugetlb_folio() performed
-the reservation in the reserve map and removes it, and free_huge_folio()
-doesn't restore the global reservation. The reservation of the racing
-mmap() is then gone, and a later fault at that index can fail with
-SIGBUS.
+However, as the folio consumed a global reservation, it has
+HPG_restore_reserve set. So restore_reserve_on_error() keeps the
+reservation in the reserve map, and free_huge_folio() restores the global
+reservation instead of returning it to the subpool.
 
-Reproduced by artificially delaying alloc_hugetlb_folio() right before
-vma_commit_reservation() during a failing UFFDIO_COPY, while another
-process mmap()s the same file: once all unreserved huge pages are in
-use, that process gets SIGBUS when touching its page.
+Consequently, the reservation from the subpool minimum is stuck at that
+index until truncation. As vma_commit_reservation() does not charge the
+hugetlb cgroup reservation, a later fault at that index will consume it
+without a cgroup charge.
 
-Let's fix it by setting HPG_restore_reserve, so the error path keeps the
-reservation in the reserve map and free_huge_folio() restores the global
-reservation. On success, adding the folio to the page cache clears the
-flag.
+Reproduced with a failing UFFDIO_COPY on a min_size= mount, followed by
+a fault at the same index, inside a hugetlb cgroup:
 
-This has low urgency, as it requires an error after racing with another
-mapping reserving the same index.
+	hugetlb.2MB.rsvd.current: 0 instead of 2097152
 
-Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and hugetlb_reserve_pages")
+Let's fix it by clearing HPG_restore_reserve in shared mappings as well.
+On success, adding the folio to the page cache clears the flag.
+
+Note that we have to clear the flag before vma_commit_reservation()
+now, such that the race handling can set it again when we raced with
+another reservation.
+
+This has low urgency, as it only affects the subpool minimum and the
+hugetlb cgroup reservation accounting on min_size= mounts.
+
+Fixes: 1c5ecae3a93f ("hugetlbfs: add minimum size accounting to subpools")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ Documentation/mm/hugetlbfs_reserv.rst |  4 ++--
+ mm/hugetlb.c                          | 24 +++++++++++++++---------
+ 2 files changed, 17 insertions(+), 11 deletions(-)
 
+diff --git a/Documentation/mm/hugetlbfs_reserv.rst b/Documentation/mm/hugetlbfs_reserv.rst
+index 4711029bd067d..7c13f79603eee 100644
+--- a/Documentation/mm/hugetlbfs_reserv.rst
++++ b/Documentation/mm/hugetlbfs_reserv.rst
+@@ -257,8 +257,8 @@ compensate.  See the section
+ :ref:`Reservation Map Helper Routines <resv_map_helpers>` for more
+ information on these routines.
+ 
+-For CoW mappings, alloc_hugetlb_folio() calls
+-folio_clear_hugetlb_restore_reserve() if the reservation came from the subpool.
++alloc_hugetlb_folio() calls folio_clear_hugetlb_restore_reserve() if the
++reservation came from the subpool.
+ This makes free_huge_folio() return the reservation to the subpool on error.
+ 
+ 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index bf2265bc6eb71..fbe79ae4c0f3c 100644
+index fbe79ae4c0f3c..025aae6d0b72e 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -3222,6 +3222,11 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
- 			hugetlb_cgroup_uncharge_folio_rsvd(
- 			    hstate_index(h), pages_per_huge_page(h), folio);
- 			spin_unlock_irq(&hugetlb_lock);
-+			/*
-+			 * We consumed that existing reservation and must
-+			 * restore it when freeing the folio due to errors.
-+			 */
-+			folio_set_hugetlb_restore_reserve(folio);
+@@ -2722,7 +2722,9 @@ static long vma_del_reservation(struct hstate *h,
+  * In case 2, simply undo reserve map modifications done by alloc_hugetlb_folio.
+  *
+  * For CoW mappings, allocations using a subpool reservation leave the
+- * flag clear and the reserve map unchanged.  free_huge_folio returns the
++ * flag clear and the reserve map unchanged.  The same applies to shared
++ * mappings, except that case 2 removes the reservation from the reserve map,
++ * unless updating the reserve map fails.  free_huge_folio returns the
+  * reservation to the subpool.
+  */
+ void restore_reserve_on_error(struct hstate *h, struct vm_area_struct *vma,
+@@ -3200,6 +3202,18 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
+ 
+ 	hugetlb_set_folio_subpool(folio, spool);
+ 
++	/*
++	 * On error, let folio freeing code return the reservation to the
++	 * subpool, unless we consumed a reservation from the reserve map.
++	 *
++	 * In private mappings, the reserve map might not exist or already
++	 * account for another folio at this index. In shared mappings,
++	 * restore_reserve_on_error() will remove the reservation we are about
++	 * to add to the reserve map, unless updating the reserve map fails.
++	 */
++	if (map_chg != MAP_CHG_REUSE)
++		folio_clear_hugetlb_restore_reserve(folio);
++
+ 	if (map_chg != MAP_CHG_ENFORCED) {
+ 		/* commit() is only needed if the map_chg is not enforced */
+ 		retval = vma_commit_reservation(h, vma, addr);
+@@ -3230,14 +3244,6 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
  		}
  	}
  
+-	/*
+-	 * Return subpool reservations to the subpool on error. A CoW mapping
+-	 * might not have a reserve map, or it might already account for
+-	 * another folio at this index.
+-	 */
+-	if (map_chg != MAP_CHG_REUSE && vma_is_cow_mapping(vma))
+-		folio_clear_hugetlb_restore_reserve(folio);
+-
+ 	return folio;
+ 
+ out_subpool_put:
 
 -- 
 2.56.1
