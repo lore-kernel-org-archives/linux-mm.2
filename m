@@ -1,62 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3BD94606A334
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F2AF606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qRZ9XxMp
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RCWKnmkL
 Received: by kanga.kvack.org (Postfix)
-	id 60CA86B05B4; Thu,  3 Dec 2026 11:43:53 -0500 (EST)
+	id EE6AA6B05B6; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5BDBF6B05B5; Thu,  3 Dec 2026 11:43:53 -0500 (EST)
+	id EBE496B05B7; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4FAC06B05B6; Thu,  3 Dec 2026 11:43:53 -0500 (EST)
+	id D10B76B05B8; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 175546B05B4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:43:53 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 82BB6A843E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:43:47 +0000 (UTC)
-X-FDA: 85503243294.24.47F2CB4
-Received: from mta0.migadu.com (out-27.mta0.migadu.com [91.218.175.27])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 7085020005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:43:45 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=qRZ9XxMp;
-	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.27 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	by kanga.kvack.org (Postfix) with ESMTP id A163E6B05B6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8E01F1406F8
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:43:56 +0000 (UTC)
+X-FDA: 85503243672.23.1A09D01
+Received: from mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 57BC51C0004
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:43:54 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=RCWKnmkL;
+	spf=pass (imf21.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796316225;
-	b=a9Q7l0ytyqlg7BEFxXHkzufMHzPcWae1WmRghOsxptmDrL5n9rMKyItQeZUjRqF52Zjpcc
-	12OleY6Q96PCZveSPW/WJ5WD0wiT11G1TIjgbF53yymhjdRp1sD3gP+giDVU+dX7jedMly
-	/6N/Lb2QbcAaAChsz9FMP1OCj1dsgkM=
+	t=1796316234;
+	b=zKTQhOPLDXsJsuLTQteTjxY/mwryQw+hkMXUoxV32b19M85w+fUTSBhQlccszaHCpiJc00
+	U7WAGOzEOuzPOV5RsM8mssJ8PBxWHKIuDwBbvOIpKzv4Q8nNk8JtVY7+NYVuOyqq+6Q1m9
+	wp58aILEmX6+s2xI5jhlLGYXjQFrdCk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796316225;
+	s=arc-20220608; t=1796316234;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=npBFOKXqA2YlqfFQNKIIpU0WcECUTagarbJk4mjguZs=;
-	b=lQdLwYob9aHp+gjoOdCYxv5OdoEFndo99gCMGfQ+drgakbRMaPlqpzML+6jzTleKOYKnV3
-	nggDMZ+uUAgg8cdxutgA+10S9HQ0+Iv7Lg5tac2LZYZ2TmwocMzlrg20vWo6msSRTxezJh
-	SF9kFVUhoJYOD6i4bvMoWXp9/m/6NRg=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=pGtfiRvmmRks3gRhfm4rAdhYjY05wdEP72GaNOQ6SSo=;
+	b=c5pPn9EKDn43XHmh6BLCxbiFloeAiEou+ETVh/mmzyqqx55zmytjKqTaJ9dMFi6CY3MpYY
+	NH8kk8JcGmhAIXsn8+r7hVKq8C0SkzrlLfCo12F8wBd3ft3MV92P43mcWqJfmVsuwQu3LJ
+	j4l0JseYHyYASb92JEEZb5DodYjWE/8=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=qRZ9XxMp;
-	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.27 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	imf21.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=RCWKnmkL;
+	spf=pass (imf21.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=oieten3aRfWTTywYqk3JbVzqKg3EDP5y+QFbbdfdLQM=;
+DKIM-Signature: a=rsa-sha256; bh=Zg+tE0UBjMrv7Y2hEfavwd2q3FWEm1Wl1OTnsc5eBjk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796316223; v=1; x=1796921023;
- b=qRZ9XxMp2OrjY0r5gZEUCdRpJxTJC2rrz8HsMLkgkl8NBUL38FgFGtQGQGvFawKiPCOu29wL
- uCEu1FF3eQED9LoGijh+WJT7wMf6szwY/tvTG55zh/h8bCDbPCxlRI/D2rr2pl/bagbcPnt0ngh
- 6dd7GZ7G1jJTmfT3EvoDD1dw=
+ t=1796316232; v=1; x=1796921032;
+ b=RCWKnmkLGmWA1z0g9Pvz1S/YgbLJAJmFfG95CAJwIne4hSvQ07AbJ8KKhhO+FqABoI/tPcbY
+ SuPdgp9TpwiZn6dXS27/vjjAL+PzLMrQMj6kuPrFSLxspBJiSRtjYlOQ1uzGRTKHSXJsLZQSbug
+ Osjcwq1OY2xm1ys9Z7K6jAp8=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id 81d738d2fdc44aaf;
-	Thu, 03 Dec 2026 16:43:43 +0000
-X-Mizu-Trace-ID: 81d738d2fdc44aaf
+Received: by mta12.migadu.com with ESMTPS id 55287fba70c1233e;
+	Thu, 03 Dec 2026 16:43:52 +0000
+X-Mizu-Trace-ID: 55287fba70c1233e
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -74,27 +75,30 @@ Cc: akpm@linux-foundation.org,
 	kunwu.chan@gmail.com,
 	klarasmodin@gmail.com,
 	baoquan.he@linux.dev,
+	Kunwu Chan <chentao@kylinos.cn>,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v8 00/14] mm, swap: extendable swap devices (xswap phase I)
-Date: Fri,  4 Dec 2026 00:43:22 +0800
-Message-ID: <20261203164336.864691-1-baoquan.he@linux.dev>
+Subject: [PATCH v8 02/14] mm: xswap support for zswap
+Date: Fri,  4 Dec 2026 00:43:24 +0800
+Message-ID: <20261203164336.864691-3-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261203164336.864691-1-baoquan.he@linux.dev>
+References: <20261203164336.864691-1-baoquan.he@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 7085020005
-X-Stat-Signature: 3sqtpmwhf7iwciwc77g8a4zsx5tesi7g
+X-Stat-Signature: w6f7mpkabxhd1jumepdy65h7d6bzu6ce
+X-Rspamd-Queue-Id: 57BC51C0004
 X-Rspam-User:
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796316225-643717
-X-HE-Meta: U2FsdGVkX195MPPGNcgfbWU5r7UOJXTZVBmuxMwy88sy/GqzGDUrKLi76g5HsSPflidWKUecenmeroPJCNSyo/sFJTmMHThooA/4+VSHgKdAh6uXOtYCVt4ETBTrpfJIDYfnZO977m7uJVuJlz6NQX+LhdfLMBXHPr8OLAdfWS8Dwh94wXTN7cnWE/5Ep8YVU+rEAhn2sjvVVSGoh8TflG13Ym2wExdMOjI/jbIyCYmBtg9UtS1+6ZZfoh2e58TYaoUoQu9ZNNyZ/rgNi1ue80iNxFN2S7a7h/U+vYqODpmktS9nwlgYwlmwqf8H7tQr4QD7r0IbfaTiQHL5pIRJrgNzogzYi+lCiQrRQGW4VKM7qECvgoyUd4XldO0Spk1C3QV2evSsvr9GYNcAu5ZiVFDCNrvI75QKdz4IUGX+p7QNoH6JgSm0C3hc3PHu/RBAAF0UWbXBnnWYW/4OQXscTkMieUTxTDE4M+Jl9u0O2P9J1j3HFU57Jr/M8z/Dgv1AK9qeOscR/AuBDz6pdmgLYohqH0Z54+L4U4an7LWAcFAtCaaGDFZ2PjDcdkzd5kAD2R2CtGnuhgI5m5TGQxB7lEXhUvyQRmdCRq9+CCllkkUq/YVh9PHjTDaShYBAdpEjoiaYe6/9lE/iPzvcuiJOL0ghErzR25kZUFpSPO9vah+KbsOcJoAEoqlUFYnDgJ3eJdNaEHbChChdVIDvBMZLD+C7C+QzSDOY58sYDmKuiUeYbxKxDzm07uW16bIXwkAEQk4taZFKriDlm+SGaZ7vBNFtSqqz5e2CuDzt/BKdpKSVsfmG470FNDmcws0qM9poBAT9FegNUBDX8Io/XRtVrSPQ5wsPT+cMiCI151NVea26QeN3ioKzLdaeOgPgPuypTEJndWFbL+25CjVgA1L1YXC6CCrcTLsukGIubfb4aB8HqZME5f4kJBRF4Or0hg7CHrXIMzgPQo1F5fGOa7Z
- d3qc/n6w
- MS+Zw9FmUV7DECSh516xfoB8blnz7KSvgaMwVG1DVM8aDhdsdt2yi1vXWn+y4ZbLCKeSh8yitYhPsIO6NkR1NGBN7ipK9VKbteKszlsyi75X+SZSuRu/bnKFD+kokSNoIULemM1vXsePaOtaPSwS5wfSvgdzbJY94bzFQJ5J8/QzW0WMNmDKgN/gOslQ1k1svgexzH1heO9EoCFoM/K2Fev5hOCxpll6ifJpPMJI721AGpAhcyoZGAgXbUGQ5bhs7FPpAkHqzHAjGgQbMw3zamMXO4pR1a8Pz+aMhWC8rc49QpsW+4zyhH8NiyJtsBtUCY/tAp9wBV7tSa3m/dDayURtb4goGr1kDkIe98Rql4BxTpVnM1otjt5NzHnl65tJN4wZvybLTW0KZ/uducmBt6Z7TfY5bhkczNXI2OQ6Y80kNfLjy7Cb4LwNZop0JgKk2nOgKTrP7sildJqM2qcnQmzjqy0DDxsVdkQsMdOuaVtkqU4t4bPj8DI+ZOT/l1dN2ha+UmeL2oSveBGJMBZYKXKMPeDvtu4qYHd562kveM1T2VoQkNeBIAqt5cGuFJ/LryxrD2HrcaT1HAt+iXFGRMwIE0g==
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796316234-77819
+X-HE-Meta: U2FsdGVkX1/a/1UUBHx5x7w28iMwsXMz/7xjChzswWFGKmwaNaAt/+nNMGiSmuOoPjcOwNIDzRjbbQHIPQLsmp5jSZswY78UJMX/htWAs9pfqvzPr5X0gT1XawAwYD8YBgAcD/8CPYV7iNmVviJ7TAr331j8wMHSxotYmlgMM2okSRVpT50bTDkt8KbcRn6liBft1YnzG7M0Dv523ZxI4meNBA/HpuOuNiGkRUPrVVaWGGdWSplnuEYiPOBAKtuqB0iszAZ5MspXWzqLVcrITlafrlcP//oclm5p662fgujoAfgkZu7VZ3lwN/9oSIVQLsiFch23DqfRXfIJMJoEb6+Z0Ui/r98/eRBs7KBpAfGaA2F8Q0uxJ4nBlkV7vAmyvuWC5GyLj2VaGhQbYSKl7n5JALl1shl17OgPK2HLWVyFMlEX6FeN++ScpfGf6l9E8zFCqlqw8qJgjhc6I6bW33aySZW2BkX8YZ4q+ZXkYA1SWXjAfBPCee4Ay8crZAR6OTeGR5tPxgTmyAbUi8yL08p8H7tRarkAaQf7Fx8x8E4WT/psJDfZgRePIAvag6/5fI04VDNC1bPfGSVmSkRCl3T6na5zSQn7cjS3FSp9z+iBpcTKDfq1wLHVNvEjAWWKiInWMclHRRRqWFYRXXq+Z0I0vG9dsft8OrfPwz2LJl0hbKBYGX4QnTag8aKyutWO7VC8G+PI97O62iH0FmKRIQSyIsHvc5lrmMsS6Sa4foS/sodZfWJ2VfCbUkZ6G8LYCqycia70Awwv7BkI9APB9S1jVVCsry53yJNvotJnGWnLMyciSnyLtGpQpru51vBvrPwm9UujkaezGItG1IzM6qmIaLYRPbhkmuhFH8YT2syDRe8AEtGYSfYutaos2ZZlnmoBJlzGEwYTXEdh0NKI3oriE/yeKeKR/c9J3LVyDuPxxPuRWq6w79WnuFiQipKZpab+GbVTJFZjYns0x4q
+ VNcrSq/z
+ UTI82bx1kiEpgN5MRifKLQp+tdIAQp9eOO/eCnuxiMKa95d1YKXkvf+4RpGYvjaib34NNBGfvkbBFQZseXkbS0nL04rNwwpicUeuEEgol1HFFbFZanRJNy//fZTVLSzCaT3Pi5x252D7ZkRGHlt88ingTNjMdY1QRvQXgxlSJI3bnYRI5fiEA/T0g7jMr9EYMqcqEFsdtekO1YDNcurNlJBwXLqjYFiVKom9w6nn8fJ8T46KJvQbG9WLtfPFzWKl3dBxamOuxHYzx0Zy/bUxD8lGHbyRRPBvy7xC+D4zys0ba1u5Z48FcymXslyx/BiD3TkJygkWJeN83actjTqoVdTIa82qsemVSL4MP2rRzvWl0/nhtilhrxYGJrd8jiERVEeeNv4QGFxBVn1TBQNUfAsNES/jLjE1jICC2Q+YzOlX085jHsu8apgUv2t9XiYF1m4eoTWPjNTSM1bDB27GvtxdC8XJZhL7vozlfdOvDK5zwkytB9uPpWjWBiQ+EB+5lgcQoepKwOT9ldM6MseWI/GU4o1LWGhfbMhvx
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,343 +107,368 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Baoquan He <hebaoquan@kylinos.cn>
-
-A normal swap device has a fixed size, set when it is enabled. This does
-not fit zswap well. With zswap the swapped data stays in RAM in
-compressed form, so how much swap a machine can really use depends on
-how well the workload compresses, not on a number we pick before we know
-the workload. Size the device for the worst case and most of it is never
-used; size it for the average case and the machine runs out of swap
-while zswap still has free room.
-
-xswap is a swap device with no backing file. In this phase its swap
-entries hold pages in zswap, and its cluster_info array lives in a
-VM_SPARSE area that is mapped a chunk at a time, so the device covers a
-large swap address space and costs only the chunks it has actually
-used. The device grows as the workload needs it.
-
-This series is the device itself: the sparse cluster array, growth, and
-the interfaces that create and destroy one. It is phase I of five; the
-physical backend, the swap accounting, the swap-table backend records,
-and the runtime shrink build on it.
-
-Runtime shrink is left for a later series. The plan is to run it only
-when the device has nothing live: no entry and no backend record points
-into the tail, so no swap reader has to be tracked. It would lower
-nr_clusters_mapped under si->lock and unmap the pages behind it; cluster
-0 stays mapped because it holds the bad-header slot. The details are
-still being worked out. Note that without shrink nothing breaks: the
-device keeps the peak range, and only the cluster metadata for that range
-stays allocated.
-
-Design notes
-------------
-
-In this phase the device is only a swap address space. si->max is set
-when the device is created and does not move for its lifetime; what
-moves is how much of it is mapped. swap_info_struct carries
-nr_clusters_max (the swap address space) and nr_clusters_mapped (how
-many clusters are mapped, always from cluster 0). get_swap_device()
-rejects an entry past the mapped range, and the walkers that scan a
-device stop there.
-
-Growth starts when 85% of the mapped range is in use and aims at 65%.
-The call comes from the cluster allocation path: growing maps pages
-into the VM_SPARSE area, and mapping can sleep, so it happens before the
-allocation that would otherwise fail. One grow maps at most four chunks,
-and one chunk is PAGE_SIZE / sizeof(struct swap_cluster_info) clusters:
-85 with the current struct size. The four-chunk bound keeps the time
-spent mapping pages bounded, so on a large device the in-use fraction
-stays nearer 85% than 65%. Mapping a chunk and putting its clusters on
-the free list happen in one si->lock section, and the larger
-nr_clusters_mapped is published after the clusters are linked. An
-allocator takes a cluster from the free list under si->lock, so it can
-never see a cluster that the published range does not cover, and a
-reader can never see an entry in one.
-
-A burst of allocators can hold every mapped cluster off the free lists
-while usage is still below the threshold. When an allocation finds no
-usable cluster, it maps one more chunk and retries the whole scan once.
-
-Creation and teardown
----------------------
-
-The device has no path. swapon(2) opens the given name as a path first,
-and only when that open fails with -ENOENT is the name taken as a
-request name; the exact string "xswap" asks for the file-less device. A
-real file or directory called "xswap" keeps precedence, a path that
-fails for another reason is returned unchanged, and "./xswap" or an
-absolute path is a file as usual. This is the same rule swapoff(2) uses,
-and the path is copied from userspace once.
-
-There is one xswap device per system; a second create returns -EBUSY.
-/proc/swaps shows it as "xswap", so swapoff xswap and swapoff -a both
-tear it down. Its counters are in /sys/kernel/debug/xswap/xswap.stats:
-
-  type 0
-  clusters_max 5120
-  clusters_mapped 85
-  usage_pages 0
-  tail_free 84
-  grows 0
-
-With xswap.max=10G the device has 5120 clusters (with a 2 MB swap
-cluster); an idle device maps one chunk of 85 clusters and the tail scan
-leaves 84 of them free.
-
-Hibernation device discovery skips xswap devices: there is no block
-device to resume from.
-
-Configuration
--------------
-
-CONFIG_XSWAP depends on SWAP, 64BIT and ZSWAP. CONFIG_XSWAP_DEFAULT_MAX
-sets the default size of a new device; it takes a percentage of RAM, a
-size, or "max", and defaults to "200%":
-
-  CONFIG_XSWAP_DEFAULT_MAX="200%"
-
-xswap.max= on the kernel command line overrides it:
-
-  xswap.max=8G          8 GiB
-  xswap.max=300%        three times RAM
-  xswap.max=max         the largest size the device can address
-
-The address space cannot move once the device exists, so the size is
-settled at creation. That is why this is a boot parameter and not a
-runtime knob. The default priority is the highest, SWAP_FLAG_PRIO_MASK,
-so xswap is tried ahead of an ordinary swap device; a lower priority can
-be passed in the swapon(2) flags.
-
-The device needs zswap: without it swapout takes a swap entry and frees
-no memory, so creating one fails with -EOPNOTSUPP.
-
-A cgroup that cannot zswap (its zswap limit is zero) is not given an
-xswap slot; the allocator skips the xswap devices for that folio.
-
-Limitations
------------
-
-This phase has no physical backend. If zswap refuses a page the folio
-stays in memory, so an xswap-only system can run out of memory once the
-zswap pool is full. Keep a real swap device on such systems; phase II
-adds the physical backend.
-
-An incompressible page is refused for an xswap entry even when the pool
-has room. An xswap entry is not put on the zswap writeback LRU in this
-phase, so a page stored uncompressed could never be reclaimed. Phase II
-gives xswap a writeback target and the page can then be stored and
-written back.
-
-xswap does not allocate large folios in this phase. The allocation walk
-stops at the first device for a large folio, and a new xswap device
-defaults to the highest priority, so the folio is offered to xswap,
-rejected there, and split into base pages; a lower-priority block device
-never gets it whole. Creating the xswap device below a block device in
-priority avoids the split, at the cost of offering every page to the
-block device first. The data is still swapped, in base pages.
-
-The device does not return its unused tail while it is enabled; destroying
-it returns the whole range.
-
-When every mapped cluster is held elsewhere, the allocator maps one
-more chunk and retries the scan once. If that still finds nothing, the
-folio stays in memory; it is not a correctness failure, but under
-pressure it can look like a false OOM.
-
-Overcommit
-----------
-
-An xswap device advertises its whole swap address space as swap
-capacity: si->pages is what /proc/swaps and SwapTotal report, and what
-nr_swap_pages uses to decide that anonymous memory can be reclaimed.
-The backing is the zswap pool in this phase, and real swap devices in
-the later phases; the swap address space is not backing store in either
-case, yet it raises the commit limit that __vm_enough_memory() enforces.
-
-Which semantics this should follow is not settled here. Counting the
-swap address space lets a workload commit memory it can never back; not
-counting it changes what SwapTotal means. swap_info_remove() skips its
-commit-limit probe for xswap, so destroying a device does not fail on
-headroom the device added and a workload may have committed into, and
-real swap devices keep the probe. The limit can then fall below
-Committed_AS; new allocations fail until Committed_AS drops. This is
-left to a follow-up, together with the rest of the swap accounting.
-
-Testing
--------
-
-QEMU KVM guest, 8G RAM, booted with xswap.max=10G.
-
-The shell's swapon(8) opens the path and reads the swap header itself, so
-the util-linux swapon(8) cannot pass the request name through unless it
-knows about "xswap"; a matching util-linux change that lets "swapon
-xswap" do it will be posted separately. swapoff(8) passes the name to
-swapoff(2), so "swapoff xswap" works as is. Without that change, create
-the device with a small helper that calls swapon(2) directly:
-
-  #define _GNU_SOURCE
-  #include <errno.h>
-  #include <stdio.h>
-  #include <stdlib.h>
-  #include <string.h>
-  #include <sys/syscall.h>
-  #include <unistd.h>
-
-  #define SWAP_FLAG_PREFER	0x8000
-  #define SWAP_FLAG_PRIO_MASK	0x7fff
-
-  int main(int argc, char **argv)
-  {
-	int flags = 0;
-
-	/* The request name is never a path; stay out of any cwd file. */
-	if (chdir("/"))
-		return 1;
-
-	if (argc > 1)
-		flags = SWAP_FLAG_PREFER |
-			(atoi(argv[1]) & SWAP_FLAG_PRIO_MASK);
-
-	if (syscall(SYS_swapon, "xswap", flags)) {
-		fprintf(stderr, "swapon(xswap): %s\n", strerror(errno));
-		return 1;
-	}
-	return 0;
-  }
-
-  # echo 1 > /sys/module/zswap/parameters/enabled
-  # ./xswap_on 100
-  # awk 'NR == 1 || /xswap/' /proc/swaps
-  Filename                Type        Size        Used        Priority
-  xswap                   xswap       10485756    0           100
-
-The functional test reports 30 checks passed and 0 failed; the overcommit
-case was run separately with vm.overcommit_memory=2:
-
-  - create and read the size; SwapTotal stays fixed and SwapFree stays
-    in [0, SwapTotal]
-  - grow past RAM; stop at the device size (the cgroup runs out of room
-    and the OOM killer takes the workload)
-  - an incompressible page is refused and stays resident
-  - a cgroup that cannot zswap gets no xswap slot
-  - swapoff xswap, swapoff -a, and a recreate at the same size
-  - 2000 create/destroy cycles
-  - overcommit: with vm.overcommit_memory=2, 8.15G of RAM and
-    overcommit_ratio 50 (CommitLimit 14.56G, Committed_AS 4.65G), a
-    10.49G device and its swapoff both succeed
-
-The whole matrix ran on the 14 patches alone, no later phase was
-present. In addition:
-
-  - swapoff name semantics, 11 cases: a real file keeps precedence, a
-    dangling symlink reaches the device, a directory is EISDIR, only
-    the exact name is accepted, a stale name reports ENOENT, -a tears it
-    down, and destroying with 935,112 kB of live pages keeps the
-    workload alive
-  - 2000 create/destroy cycles: no per-cluster state is leaked (largest
-    slab growth 263 objects; vmap_area's +1561 is the known lazy
-    vmap_area freeing)
-  - dmesg is clean; the only unusual line is the memcg OOM kill that the
-    cgroup gate test asks for
-
-Performance
------------
-
-The phase I configuration has no physical backend: the swap address space
-only names pages that zswap holds, so the capacity is the zswap pool.
-
-The measurement that matches this phase gives the base kernel a zram
-swap device and xswap its sparse array, with both keeping every page in
-zswap: memory.zswap.writeback=0 on the test cgroup, so nothing is
-written back to the device, and THP off. The xswap arm has no other swap
-device, so the physical backend added by later phases is not used. On an
-x86-64 server (2 nodes, 72 CPUs, 252 GiB), usemem touches 64G in a 48G
-cgroup, one thread, interleaved NUMA:
-
-  kernel  rounds  median wall  swapout pages   pswpout
-  base    6       151.8 s      6,833,914       0
-  xswap   5       145.2 s      6,833,856       0
-
-The medians differ by 4.3%, which is below the run-to-run spread (base
-131-166 s, xswap 138-161 s): the sparse slot array does not cost more
-than the zram slot namespace. This usemem run was taken on an earlier
-mm-new snapshot (3d27e49eb905); the series in this posting is on
-1a7610248a38.
-
-The latest kernel-build run used the same no-physical-frontend setup:
-a 1 GiB cgroup, THP off, zswap enabled, and memory.zswap.writeback=0,
-so both arms kept every page in zswap. Five rounds were run for each:
-
-  configuration   median wall   throughput   total CPU   peak RSS   zswap peak
-  base kernel     225.58 s      15.96/h      5657.9 s    867 MiB    193 MiB
-  xswap           225.21 s      15.99/h      5580.8 s    863 MiB    227 MiB
-
-The medians differ by 0.2%, well inside the run-to-run spread. xswap
-used 1.4% less total CPU and 0.5% less peak RSS. Its zswap pool peak was
-227 MiB vs 193 MiB, and the zswapped total was 635 MB vs 516 MB, with the
-same zswapout page count on both arms. Neither arm had physical swap I/O
-(pswpout and zswpwb were both zero), so this run measures the sparse slot
-array and the zswap frontend, not the phase II backend.
-
-The earlier v6 pageout and kernel-build runs exercise the physical
-backend added by later phases and are not repeated here.
-
-Change history
-================
-
-v7 is here:
-[PATCH v7 00/14] mm, swap: extendable swap devices (xswap phase I)
-https://lore.kernel.org/all/20261129150755.191662-1-baoquan.he@linux.dev/T/#u
-
-v7->v8:
-- Rebased onto 1a7610248a38 (mm-new, 7.4.0-rc4).
-
-- Patch 1: the struct page array is replaced under vn->busy.lock, and
-  the old array is freed after the swap, so /proc/vmallocinfo cannot
-  walk a freed array. (Sashiko)
-
-- Patch 11: the fallback grow checks SWP_WRITEOK, and after a forced
-  grow the whole cluster scan is retried once, so a cluster moved to a
-  fragment list is still found. The four-chunk cap is kept; the 65%
-  figure is a goal, not a bound. (Sashiko)
-
-- Patch 13: no-cache allocations scan the fragment lists first; a folio
-  that cannot zswap still reports MEMCG_SWAP_FAIL; and a split is asked
-  for only when the avail list shows a real device with room. (Sashiko)
-
-Baoquan He (13):
-  mm/vmalloc: support vmalloc-backed VM_SPARSE areas
-  mm, swap: refactor free_swap_cluster_info to take swap_info_struct
-  mm, swap: use a VM_SPARSE cluster array for xswap devices
-  mm, swap: widen swap_info_struct max/pages to unsigned long
-  mm, swap: create the xswap device from swapon(2)
-  mm, swap: refactor swapoff and add xswap_destroy
-  mm, swap: require zswap for xswap devices
-  mm, swap: let the command line set the xswap device size
-  mm, swap: add CONFIG_XSWAP_DEFAULT_MAX
-  mm, swap: add xswap grow trigger on cluster allocation
-  mm, swap: add debugfs counters for xswap
-  mm, swap: do not give an xswap slot to a cgroup that cannot zswap
-  mm, swap: skip the overcommit probe when removing xswap
-
-Chris Li (1):
-  mm: xswap support for zswap
-
- .../admin-guide/kernel-parameters.txt         |    9 +
- include/linux/swap.h                          |   15 +-
- include/linux/vmalloc.h                       |    2 +
- mm/Kconfig                                    |   20 +
- mm/page_io.c                                  |   13 +
- mm/swap_state.c                               |   24 +-
- mm/swapfile.c                                 | 1118 +++++++++++++++--
- mm/vmalloc.c                                  |  183 ++-
- mm/zswap.c                                    |   34 +-
- 9 files changed, 1285 insertions(+), 133 deletions(-)
-
-
-base-commit: 1a7610248a3802e38124ce66b07eef12277be9a0
+From: Chris Li <chrisl@kernel.org>
+
+Introduce extendable swap device support - xswap.
+
+An xswap device has no backing storage and no swap data section, so
+it wastes no disk space. Creation is via swapon(2) with the name
+"xswap", added in a later patch.
+
+Zswap writeback is gated on whether a real (non-xswap) swap device is
+active. nr_real_swapfiles counts such devices and is maintained at
+swapon/swapoff only, so the gate reflects "a device exists to write
+back to" rather than "a device currently has free slots". This keeps
+writeback working even when the real swap device is full, and avoids
+a double decrement when a full device is swapped off.
+
+An xswap entry is not added to the zswap writeback LRU: with no backing
+store there is nothing to write it back to. zswap_lru_del() tolerates
+that, since an entry that was never added is on no list.
+
+An incompressible page is stored uncompressed only because it can be
+written back later, in LRU order. In this phase an xswap entry has no
+writeback target and never reaches the LRU, so such a page would be
+pinned in the pool for the lifetime of the entry. Reject it instead,
+the same way a writeback-disabled memcg is handled. A later phase gives
+xswap a physical backend, and the test becomes "this device has a
+writeback target".
+
+A VMA readahead walks the page table and can reach an entry on another
+device. Skip an xswap device there: its entries live only in zswap, so
+there is no IO to read ahead and a speculative read would take the entry
+out of zswap.
+
+An xswap entry is kept out of the zswap writeback LRU but still counts
+towards the pool size. With memcg disabled the shrinker walks the root
+LRU, finds no entry it can write back and is told -ENOENT without
+counting a failure, so the accept-threshold loop would spin. Count that
+as a failure; the worker then stops after its retry budget.
+
+Reviewed-by: Kunwu Chan <chentao@kylinos.cn>
+Co-developed-by: Baoquan He <hebaoquan@kylinos.cn>
+Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
+Signed-off-by: Chris Li <chrisl@kernel.org>
+---
+ include/linux/swap.h |  2 ++
+ mm/page_io.c         | 13 +++++++++++++
+ mm/swap_state.c      | 24 +++++++++++++++++++-----
+ mm/swapfile.c        | 34 ++++++++++++++++++++++++++++------
+ mm/zswap.c           | 34 +++++++++++++++++++++++++++-------
+ 5 files changed, 89 insertions(+), 18 deletions(-)
+
+diff --git a/include/linux/swap.h b/include/linux/swap.h
+index a3a98dc474c3..9b73a038e542 100644
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -201,6 +201,7 @@ enum {
+ 	SWP_STABLE_WRITES = (1 << 11),	/* no overwrite PG_writeback pages */
+ 	SWP_SYNCHRONOUS_IO = (1 << 12),	/* synchronous IO is efficient */
+ 	SWP_HIBERNATION = (1 << 13),	/* pinned for hibernation */
++	SWP_XSWAP	= (1 << 14),	/* extendable swap device */
+ 					/* add others here before... */
+ };
+ 
+@@ -378,6 +379,7 @@ void free_folio_and_swap_cache(struct folio *folio);
+ void free_pages_and_swap_cache(struct encoded_page **, int);
+ /* linux/mm/swapfile.c */
+ extern atomic_long_t nr_swap_pages;
++extern atomic_t nr_real_swapfiles;
+ extern long total_swap_pages;
+ extern atomic_t nr_rotate_swap;
+ 
+diff --git a/mm/page_io.c b/mm/page_io.c
+index 12deab296718..54bdeab13641 100644
+--- a/mm/page_io.c
++++ b/mm/page_io.c
+@@ -259,6 +259,12 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
+ 	}
+ 	rcu_read_unlock();
+ 
++	/* No backing store: keep the folio; ctx->sis is not set yet. */
++	if (unlikely(__swap_entry_to_info(folio->swap)->flags & SWP_XSWAP)) {
++		folio_mark_dirty(folio);
++		return AOP_WRITEPAGE_ACTIVATE;
++	}
++
+ 	__swap_writeout(ctx, folio);
+ 	return 0;
+ out_unlock:
+@@ -516,6 +522,13 @@ void swap_read_folio(struct swap_io_ctx *ctx, struct folio *folio)
+ 	if (zswap_load(folio) != -ENOENT)
+ 		return;
+ 
++	if (unlikely(sis->flags & SWP_XSWAP)) {
++		/* An xswap entry only lives in zswap: zswap_load() must hit. */
++		WARN_ON_ONCE(1);
++		folio_unlock(folio);
++		return;
++	}
++
+ 	/* We have to read from slower devices. Increase zswap protection. */
+ 	zswap_folio_swapin(folio);
+ 	swap_add_folio(ctx, folio, READ);
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index da65d75ceead..90cd99c25dfe 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -899,6 +899,10 @@ struct folio *swap_cluster_readahead(swp_entry_t entry, gfp_t gfp_mask,
+ 	struct blk_plug plug;
+ 	swp_entry_t ra_entry;
+ 
++	/* xswap entries live only in zswap; readahead does not help. */
++	if (si->flags & SWP_XSWAP)
++		goto skip;
++
+ 	mask = swapin_nr_pages(offset) - 1;
+ 	if (!mask)
+ 		goto skip;
+@@ -984,6 +988,7 @@ static int swap_vma_ra_win(struct vm_fault *vmf, unsigned long *start,
+ static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
+ 		struct mempolicy *mpol, pgoff_t targ_ilx, struct vm_fault *vmf)
+ {
++	struct swap_info_struct *si = __swap_entry_to_info(targ_entry);
+ 	struct swap_io_ctx ctx = {};
+ 	struct blk_plug plug;
+ 	struct folio *folio;
+@@ -992,6 +997,10 @@ static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
+ 	unsigned long start, end, addr;
+ 	pgoff_t ilx = targ_ilx;
+ 
++	/* xswap entries live only in zswap; readahead does not help. */
++	if (si->flags & SWP_XSWAP)
++		goto skip;
++
+ 	win = swap_vma_ra_win(vmf, &start, &end);
+ 	if (win == 1)
+ 		goto skip;
+@@ -1000,7 +1009,7 @@ static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
+ 
+ 	blk_start_plug(&plug);
+ 	for (addr = start; addr < end; ilx++, addr += PAGE_SIZE) {
+-		struct swap_info_struct *si = NULL;
++		struct swap_info_struct *entry_si = NULL;
+ 		softleaf_t entry;
+ 
+ 		if (!pte++) {
+@@ -1020,14 +1029,19 @@ static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
+ 		 * holding a reference to, try to grab a reference, or skip.
+ 		 */
+ 		if (swp_type(entry) != swp_type(targ_entry)) {
+-			si = get_swap_device(entry);
+-			if (IS_ERR_OR_NULL(si))
++			entry_si = get_swap_device(entry);
++			if (IS_ERR_OR_NULL(entry_si))
++				continue;
++			/* An xswap entry lives only in zswap; there is no IO. */
++			if (entry_si->flags & SWP_XSWAP) {
++				put_swap_device(entry_si);
+ 				continue;
++			}
+ 		}
+ 		folio = swap_cache_read_folio(&ctx, entry, gfp_mask, mpol, ilx,
+ 					      addr != vmf->address);
+-		if (si)
+-			put_swap_device(si);
++		if (entry_si)
++			put_swap_device(entry_si);
+ 		if (!folio)
+ 			continue;
+ 		folio_put(folio);
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index d59fa8220862..558c4b75bf92 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -66,6 +66,7 @@ static void move_cluster(struct swap_info_struct *si,
+ static DEFINE_SPINLOCK(swap_lock);
+ static unsigned int nr_swapfiles;
+ atomic_long_t nr_swap_pages;
++atomic_t nr_real_swapfiles;
+ /*
+  * Some modules use swappable objects and may try to swap them out under
+  * memory pressure (via the shrinker). Before doing so, they may wish to
+@@ -775,7 +776,8 @@ static void free_cluster(struct swap_info_struct *si, struct swap_cluster_info *
+ 	/*
+ 	 * If the swap is discardable, prepare discard the cluster
+ 	 * instead of free it immediately. The cluster will be freed
+-	 * after discard.
++	 * after discard.  xswap has no bdev and never sets
++	 * SWP_PAGE_DISCARD, so it always takes the free path below.
+ 	 */
+ 	if ((si->flags & (SWP_WRITEOK | SWP_PAGE_DISCARD)) ==
+ 	    (SWP_WRITEOK | SWP_PAGE_DISCARD)) {
+@@ -1277,6 +1279,9 @@ static void del_from_avail_list(struct swap_info_struct *si, bool swapoff)
+ 		 */
+ 		lockdep_assert_held(&si->lock);
+ 		si->flags &= ~SWP_WRITEOK;
++		/* Count active devices, not merely those on the avail list. */
++		if (!(si->flags & SWP_XSWAP))
++			atomic_sub(1, &nr_real_swapfiles);
+ 		atomic_long_or(SWAP_USAGE_OFFLIST_BIT, &si->inuse_pages);
+ 	} else {
+ 		/*
+@@ -1310,6 +1315,9 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
+ 	if (swapon) {
+ 		lockdep_assert_held(&si->lock);
+ 		si->flags |= SWP_WRITEOK;
++		/* A full device is still active and skips the add below. */
++		if (!(si->flags & SWP_XSWAP))
++			atomic_add(1, &nr_real_swapfiles);
+ 	} else {
+ 		if (!(READ_ONCE(si->flags) & SWP_WRITEOK))
+ 			goto skip;
+@@ -1323,10 +1331,11 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
+ 	/*
+ 	 * When device is full and device is on the plist, only one updater will
+ 	 * see (inuse_pages == si->pages) and will call del_from_avail_list. If
+-	 * that updater happen to be here, just skip adding.
++	 * that updater happen to be here, just skip adding.  @val still has
++	 * the off-list bit, so compare its counter part.
+ 	 */
+ 	pages = si->pages;
+-	if (val == pages) {
++	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
+ 		/* Just like the cmpxchg in del_from_avail_list */
+ 		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
+ 					    pages | SWAP_USAGE_OFFLIST_BIT))
+@@ -3330,7 +3339,8 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
+ 
+ 	destroy_swap_extents(p, p->swap_file);
+ 
+-	if (!(p->flags & SWP_SOLIDSTATE))
++	if (!(p->flags & SWP_XSWAP) &&
++	    !(p->flags & SWP_SOLIDSTATE))
+ 		atomic_dec(&nr_rotate_swap);
+ 
+ 	mutex_lock(&swapon_mutex);
+@@ -3440,6 +3450,19 @@ static void swap_stop(struct seq_file *swap, void *v)
+ 	mutex_unlock(&swapon_mutex);
+ }
+ 
++static const char *swap_type_str(struct swap_info_struct *si)
++{
++	struct file *file = si->swap_file;
++
++	if (si->flags & SWP_XSWAP)
++		return "xswap\t";
++
++	if (S_ISBLK(file_inode(file)->i_mode))
++		return "partition";
++
++	return "file\t";
++}
++
+ static int swap_show(struct seq_file *swap, void *v)
+ {
+ 	struct swap_info_struct *si = v;
+@@ -3459,8 +3482,7 @@ static int swap_show(struct seq_file *swap, void *v)
+ 	len = seq_file_path(swap, file, " \t\n\\");
+ 	seq_printf(swap, "%*s%s\t%lu\t%s%lu\t%s%d\n",
+ 			len < 40 ? 40 - len : 1, " ",
+-			S_ISBLK(file_inode(file)->i_mode) ?
+-				"partition" : "file\t",
++			swap_type_str(si),
+ 			bytes, bytes < 10000000 ? "\t" : "",
+ 			inuse, inuse < 10000000 ? "\t" : "",
+ 			si->prio);
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 6a66b898ab47..52f350b2c452 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -885,7 +885,8 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, struct hlist_node *node)
+ }
+ 
+ static bool zswap_compress(struct folio *folio, long index,
+-			   struct zswap_entry *entry, struct zswap_pool *pool)
++			   struct zswap_entry *entry, struct zswap_pool *pool,
++			   bool can_writeback)
+ {
+ 	struct zswap_comp_ctx *comp_ctx;
+ 	struct scatterlist input, output;
+@@ -934,9 +935,13 @@ static bool zswap_compress(struct folio *folio, long index,
+ 	 * save the content as is without a compression, to keep the LRU order
+ 	 * of writebacks.  If writeback is disabled, reject the page since it
+ 	 * only adds metadata overhead.  swap_writeout() will put the page back
+-	 * to the active LRU list in the case.
++	 * to the active LRU list in the case.  An xswap entry in this phase
++	 * is never put on the LRU, so an incompressible page stored for it
++	 * could never be reclaimed: reject it the same way.
+ 	 */
+ 	if (comp_ret) {
++		if (!can_writeback)
++			goto unlock;
+ 		rcu_read_lock();
+ 		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+ 			rcu_read_unlock();
+@@ -1093,6 +1098,11 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	if (IS_ERR_OR_NULL(si))
+ 		return -ENOENT;
+ 
++	if (si->flags & SWP_XSWAP) {
++		put_swap_device(si);
++		return -EINVAL;
++	}
++
+ 	mpol = get_task_policy(current);
+ 	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+ 					 NO_INTERLEAVE_INDEX);
+@@ -1508,10 +1518,15 @@ static void shrink_worker(struct work_struct *w)
+ 		 * There are no writeback-candidate pages in the memcg.
+ 		 * This is not an issue as long as we can find another memcg
+ 		 * with pages in zswap. Skip this without incrementing attempts
+-		 * and failures.
++		 * and failures.  With memcg disabled there is no other memcg,
++		 * so an empty walk is the last one and has to count.
+ 		 */
+-		if (ret == -ENOENT)
++		if (ret == -ENOENT) {
++			if (mem_cgroup_disabled() &&
++			    ++failures == MAX_RECLAIM_RETRIES)
++				break;
+ 			goto resched;
++		}
+ 		++attempts;
+ 
+ 		if (ret && ++failures == MAX_RECLAIM_RETRIES)
+@@ -1531,6 +1546,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+ {
+ 	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
+ 	struct zswap_entry *entry, *old;
++	bool can_writeback;
+ 
+ 	/* allocate entry */
+ 	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
+@@ -1539,7 +1555,10 @@ static bool zswap_store_page(struct folio *folio, long index,
+ 		return false;
+ 	}
+ 
+-	if (!zswap_compress(folio, index, entry, pool))
++	/* In this phase xswap has no device to write the page back to. */
++	can_writeback = !(__swap_entry_to_info(page_swpentry)->flags & SWP_XSWAP);
++
++	if (!zswap_compress(folio, index, entry, pool, can_writeback))
+ 		goto compress_failed;
+ 
+ 	/*
+@@ -1598,7 +1617,8 @@ static bool zswap_store_page(struct folio *folio, long index,
+ 	entry->objcg = objcg;
+ 	entry->referenced = true;
+ 	INIT_LIST_HEAD(&entry->lru);
+-	zswap_lru_add(entry);
++	if (can_writeback)
++		zswap_lru_add(entry);
+ 
+ 	return true;
+ 
+@@ -1667,7 +1687,7 @@ bool zswap_store(struct folio *folio)
+ 	zswap_pool_put(pool);
+ put_objcg:
+ 	obj_cgroup_put(objcg);
+-	if (!ret && zswap_pool_reached_full)
++	if (!ret && zswap_pool_reached_full && atomic_read(&nr_real_swapfiles))
+ 		queue_work(shrink_wq, &zswap_shrink_work);
+ check_old:
+ 	/*
 -- 
 2.54.0
 
