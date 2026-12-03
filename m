@@ -1,100 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D87CA606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 04:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BFC1606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 04:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cLL6GfpC
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef4lHPub
 Received: by kanga.kvack.org (Postfix)
-	id 004E76B05B2; Wed,  2 Dec 2026 23:09:32 -0500 (EST)
+	id 9809D6B05B4; Wed,  2 Dec 2026 23:12:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F1EAC6B05B3; Wed,  2 Dec 2026 23:09:31 -0500 (EST)
+	id 931566B05B5; Wed,  2 Dec 2026 23:12:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E0DDD6B05B4; Wed,  2 Dec 2026 23:09:31 -0500 (EST)
+	id 847326B05B6; Wed,  2 Dec 2026 23:12:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7551B6B05B2
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:09:31 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 056BD14059A
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:09:30 +0000 (UTC)
-X-FDA: 85501342542.02.4F7D88B
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 1642340006
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:09:26 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cLL6GfpC;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf07.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.110 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0B4A96B05B4
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:12:02 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 29D15160561
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:12:02 +0000 (UTC)
+X-FDA: 85501348884.05.E2CF4EC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 6CA8E40004
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:12:00 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ef4lHPub;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796270969;
-	b=rtoCqyNgEiN2bHxKCYZdJY+kbpfyz88sPJ8mfFxIY4r8BkmynXLvxS7uxd5Ov9OP398hlm
-	/rdEgH0UYJN+wdPubro/gTf3bzbrMJCER9NeNHGDu2deHyHxL21acH9ZtYSyqT1wK3msIn
-	rGIORoX+WWCYdaC6rzNZ+DyTj4f5U2k=
+	t=1796271120;
+	b=2QSrg8Uh4Ub6XaBH5vCo1kVldp0FXf4WUjBz/j0h+BIQLUMY/Vpre8TmeUUwby+tKvGVUI
+	LtLgLdpXZJ9XinvPgJwak9jewgIm98sf49lO7m8XY1tsqHn55D6et/DQiqvGQ6inPhcve6
+	U8qP6n5HxRJSI9e5ONzactvjT+nVzTQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796270969;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796271120;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
-	b=A2aedBohubGXlRfYSjFzDlaVu6qLPx5X2OOJv22/tNPs3T/+fB8om0cnCBfVaBQnZCQ880
-	tgpY4OhBCyQC4QSCNbnBbhZ1LMQ4S5j8SkBxLsXRwp2RZjJMCWA0jvrpXP5r6v+Wid3RYB
-	hadtSWhaDTlPR/q3raEWbK8l2NiaL60=
+	bh=U+x10qG8/GRNuPuy7HlHKhY0uEAD27cGjzEABXIONIk=;
+	b=Zn2Dx60pM0Dh7BGIUmn4U/JCfgX0ykwIQda79PYZwY3HvUKnB+wzu5W2xmjzBDRcA7y3sD
+	W5aHcBQIZs0REfotBchDU+O8iPbED+rRNTVIodbZ8tn5rd/ET3d+lE9T+DkdAREUjQTEoh
+	nmCOpyKSOYP3FIdTdwLl1i1OuOxtTTA=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cLL6GfpC;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf07.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.110 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796270963; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
-	b=cLL6GfpCBnUa6yO98lJnbfcF/TpYcGZDzBZQQdqcShtO4JihHvPBFBSRbywFWN6Bnd5P33m1c5Apx+9gwa9czbnoHxfpPs2VPUVImHHmfc56PzZVa2LIqLZe5gEujB1Nuiyj6cG57WjnMWmW7dHxF6Ni3P51+6TTTW5bSYf7GOA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGCph30_1796270960;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGCph30_1796270960 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 12:09:21 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
- <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
- Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
- Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
- Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
- <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
- <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
- <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
- <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
- while the node has room
-In-Reply-To: <20261202150538.294531-6-joshua.hahnjy@gmail.com> (Joshua Hahn's
-	message of "Wed, 2 Dec 2026 07:28:52 -0800")
-References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
-	<20261130215258.2202513-3-joshua.hahnjy@gmail.com>
-	<87qzg1yv12.fsf@DESKTOP-5N7EMDA>
-	<20261201155714.294531-1-joshua.hahnjy@gmail.com>
-	<87fqwgzau0.fsf@DESKTOP-5N7EMDA>
-	<20261202150538.294531-6-joshua.hahnjy@gmail.com>
-Date: Thu, 03 Dec 2026 12:09:20 +0800
-Message-ID: <871p7zxaxb.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ascii
-X-Stat-Signature: kmh5wqfqiytcso4imxt6p5dunndxaz5t
-X-Rspamd-Queue-Id: 1642340006
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ef4lHPub;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 963A0432F1;
+	Thu,  3 Dec 2026 04:11:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B811F00893;
+	Thu,  3 Dec 2026 04:11:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796271119;
+	bh=U+x10qG8/GRNuPuy7HlHKhY0uEAD27cGjzEABXIONIk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ef4lHPubBWXv86grvB1UjF8Xzc56nRvqBPSIG7Vcx7qIa5vwPlpAgVyc+N1f5fHKd
+	 CSWBq221cmWURByzDuepBdOYs3iHtLviao4ALxc7t0lzy7cooLwp8kO/BLedhzjqJI
+	 YeF9SprrE456AZzrvfAZeRizlC00AyT19CdM7GYoJog7Smzmgpnk0IkVQcLzBSCJlW
+	 Va90rHPjGoYV5B+jSk8aNh+b0dkXSg3zdoKEVk1bQ65tvwSYsZz99ryrvZExzfGhE6
+	 aWexMfvQKr1XlS7udh3k3cI0RaGIjBHItiTOAJLm6GuZAyRaUxe8NiG7YNCGGfdwRy
+	 Gqfnya5oUJfNA==
+Message-ID: <sashiko-outbox-247147@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
+ gets dirtied
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brahmajit Das" <listout@listout.xyz>, dsterba@suse.com
+Cc: quwenruo.btrfs@gmx.com, clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, syzkaller-bugs@googlegroups.com, syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, "Brahmajit
+ Das" <bdas@suse.de>, dsterba@suse.cz
+In-Reply-To: <20261202041128.4168140-1-listout@listout.xyz>
+References: <20261202041128.4168140-1-listout@listout.xyz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 04:11:58 +0000
+X-Stat-Signature: cj1s9z75h51wwsxjz96ci4cuarbznft8
+X-Rspamd-Queue-Id: 6CA8E40004
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796270966-893864
-X-HE-Meta: U2FsdGVkX197dJ74PrCDkA7z4Zp8HLin+GNzMQU7Ynobt2zioTJPOHsNM1z6JpaWL7m8vYRH4nboH+4Up76QqhOzfwLut1zOv+m/65vkGZUGGxJhb1ly0HodHuLdv3BP+A2gWiWxovRlymaVulhu8rINQ0hnbTB18VlSyv89fPjaeQrCEiK+HkswVs4UkhqeKUyl5TNYr/WHcrs18rRiUi1vENNOa9h6iLCDOojrk8iPwRGG8nsUNrZEwSJ/UPWsFu+aZIUe/49W+kH0U77nw5QkWHzvDQKkhI8xP4ThaaoD3WLG+8aTbSp+zvMW90eOvFvBlBNu6S3EnCOXtjAsDCj/Tu4C14ZjHSpPJhawUgnOCTAeKz4MvyX3XZJLgGb6BUH4ErES2l7hzYOWZ+jgeSmLVov2u/3Me20ldg1hAD8Gx17dxpr4TXXIZmCulcrkK2LhvhpkrLdW3K/O8Rca4pfz/2UlS4dhJeIqCakF8asDWrneYck7yWBuSEy9EdGt4thbX8YBJOVE7wuGViDERBor/pV/F+S45GcQBdlDdNwngb5Z64cNVkAjxl/4VVy12SWkfrr+1eEUKV/L9+Tb/id9qjHrEKFgT1USu2H2QXc+PFTr6QpKLM60AFwdxhU4RCsUy4JWCg8pyeSDEWL3wtSnyhQYYk6h9aQzPfNfvOPTp/Wk3j7iE7pcduXohttqY4wpNCgBJsjRcdkheNrBzJ6wf5DQe+ycB6Nxk+gyPCHJeBwWcxPoyylnoZ1z2h3XNZzUJj57+uHsmU1hOWJGkeiBsE3fjf+eKO4S+w0/KrkOqSW5wuzoWgVRP59J72clhq7qjBUb8+d2xWCSK5SSBugue5aCVkXYSCH/b5ggfIIMMQA830/OIlRgxk8O3cpKhK9yeLXLTmxFmXs+xYQaT5AxY4r5X8mT+dtiEiFaL21GuNWthQ2FlS9eS5CVLY3/En6RJLcMyZtCJg/HHX6
- v0bq5SJr
- Lg5JBLMU85rZ2n6OoRAtSyT3YqKGTvYlFGowDrxioQhaLERa4KYBbRZY0PTNgmVaS/3zaKRTSvFlTwLr7qZ+i2j0aMNUMZYmnLpaGceLFHi+acsfYbqNWh4PfW8zxX34VemrpXThI28hIPBtyqpEBDKji+9PodbI2J/Ox6n/nx3ZJdEJOOvlKE6MO3/TxgZ+qeoCz8JpslZf+2ZcUfIybEYDvlNMtixHqoKzWb7YQvEKvV46eYqx7N/CspeQIYUWEOLwp6GDcJUQdu3SzuwMCDNGQ0X/9u37V1vjEtcWp+eFNdHJ3IfalKlT5/FKGSH3QmhSwp6DTcf/36mhqRsaPWnI4gLh7CO6GHmHuRzRrFuIvJ5WvVd6MpuylWhvYfRFIUmeEhHG0MaTwhgFvSutbpm0+2PkN4iXgd11XEd5sfaZpmRpHFrFNg7ebicLRHFqxUpH7
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796271120-657316
+X-HE-Meta: U2FsdGVkX1+IuWA1fMOq0Ga0zHSnBfyso7UCXInXFr+pst1d7WYps/AFSWNk8NWQBfl4mglrssaxi02cjH3zM15ILfnXuVP0z3Sg+ZjdNIwIGneaUgM5ANAi7IdqB+QVUZB3fhuHRvw4eG4vs6uh/mMCY0K6EHwQ7iCSnbNPu6nzSAJth6V9sPGGnYbd/e2ymPfPy0roAYqiCx5h9lK8kb6zTgMJQrLdW/9IcaN+ycc+L8zI8ZECUsb7+AVIk9l1gBSZKVOhnxO3Muql7RZJ8/CrDvNVauYi55hdyALagIzacXGcBRLoBZ4kmG6BcosjXoiV4EwDQYeHjxyy+f0nJ5UszR/pA0BUDyGbv51XCIBI/N4TGtS1YiNz0HZau5lziNPfgxBApqmb9GmDXbJQO9eYvxarVDmGxXbCiryICqohespRggbhFbZlqI8oapjeqzGMmxjIGr73Bsa20fAD05YVmOcuWXCM9Q/xXaJtReOtKjFXdgq+XdNR5rpi9xwB3cVNTEswrXTAmWhtuLcJmBKseuv+RQ0d8atu2/Hx/kCAMXnjPhWLRSxnFyjDkc08IhCdhd/o+D9bsLsaiwEFaAC9THBAuxxqvWYCc7awLNZ+cj5T1Wpt1OewWjTtrgSVmAJNsepFTtxq1dK93KPF5MmOGc1Wh627qHcyDAEmXnN7wdJNJYJTjfAy4QOAenNbsH15bB2xCX3Fwx4fIuZnyXKHteeuyoJC5zRW52RCHS5Lfh+BFJ88abX+Kiigi008k0sXGfNLVX5xDj8iok2Gn5J5Ic2dENs+T+yTKBitaUovv0Qz7olLTA+rGB02ZORN3igp7AFKh9A+cYFmAtgJUZ9FzWgiyC6nZY05CY9sMmsVmbdEGyV9YMD+nesmBp4EbnHxKMPQa8sfPzCIyfJXWH1i1yFhgqFlLzKhQNvR3ohxAWNGPgUn95Tn8hUruOCJJsHPvqutPjEiJjSYKq6
+ 4B/XeqJV
+ PDNrTdOibSYHlJSNRysQNKga/kKxERyjj8vngdpUSiRqDDQI7OqmmxtTWvn0lp8/B0zBgRHzJzVFInJrzh3xaCotc2xuFOcizDNQBMDW7ZWw/NbFrQ72dmdwD9GjMivDqsFMLKuIILPGA4V9iZmkcNVYMdbZsmRsE+waD+hZS4i3wYrF/dVrz1OMN8KiV2QR97HZ+vZeqVTCFaCr/bchn+wXBtg88eLTYS5xcLhPBpqzPIDvO6tA725nZbu1tQ5EyBkiZU1kDfLwVnEeaBq971ydKdw9haR76ZXYqBC8oWZdl1m8X6uRHOjVCLB+Onjaf8kmtW/+gfOSFWyaXxlwoyqnv2NFoIjKPamzSKfashKmJVNCIGJO88IvGM4vQRC57nJogmnFMcT+TzLBmvmoXl0VbmT2PuRoyo1LZEDt+mzxFbAtxuahkGBxAb/Q6Ys6IQugDVS7HHkF0S5GNBmu+wT44aX1fyMI8bp/mdnRB2RrbW/4Kvn8Heha4/TLRBhfQnAStO/FVl39WB1r2wRwLxBdvhfcUCCChhSn9fZ+HILsZfqUqdjDNXwq1YpP0OvHlMdd0NFfTCBFfxlpvXnwHgnYBvIuUXhjDIu36wYO/9BG/+fTkg6jWR5UnHbm0yw1KUAn+sDMKImd+KYxupOIkq+KyQe8bI09Ahqr4JBxxF3JiN29/vlVcCF0TC27T7beO3DDUDDFmfrri8CGqyIi3UiXusthmSEh4bcHbHAVPaW7rXBcNfi62pbs0H8rCKTKzhMdbsJupb+D0//15n/TwebS9mPbWz7sOKuUmKHmfGVFdrdhKGqPrcLLRVclQUaLogC59P/ii7BCAfEdfgG31px4NjdA3GS0/ndthwe5rphZPRF6F7lQwt0ZepLTpR/3Fga2FUj03QiyqdTxW58GOgbvgwKkH6dHcoJ9dG9Af7zrpTMRaGhvBu10CeO2P0p5U6ADgH5ZkLjNTw/nvCNiffB/e84Vy
+ f/Ye02TP
+ YUxuJKYfH4noVVKFBD1wk5UAJno7E6fl
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,97 +94,174 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] btrfs: NULL pointer dereference in extent_writepage() on
+  GFP_NOWAIT failure
+- [Medium] btrfs: unsynced subpage uptodate bitmap in
+  btrfs_attach_folio_state()
+--
 
-> On Wed, Dec 02, 2026 at 10:16:07AM +0800, Huang, Ying wrote:
->> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
->> 
->> > On Tue, Dec 01, 2026 at 09:45:13PM +0800, Huang, Ying wrote:
->> >> Hi, Joshua,
->> >> 
->> >> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
->> >> 
->> >> > When a memcg hits a memory limit, reclaim demotes folios from toptier
->> >> > nodes and only swaps out the ones it fails to demote. Demoted folios
->> >> > stay charged, so it does not bring the memcg closer to the limit.
->> >> > It still counts towards reclaim progress though:
->> >> > - try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
->> >> >   pages are not swapped out.
->> >> > - try_charge_memcg(): Demoted pages count towards progress, so retries
->> >> >   are not used up.
->> >> >
->> >> > When toptier nodes have room, this is the undercommit case that commit
->> >> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
->> >> > describes at the end. A memcg at its limit keeps demoting its own memory
->> >> > to the lower tier with no bound, as long as demotion target nodes have
->> >> > capacity to take the demotions. This leads to memcg-limit bound
->> >> > workloads on otherwise empty machines to run mostly out of the lower
->> >> > tier. If NUMA balancing tiering mode is on, the demotions constantly
->> >> > churn against promotion that then brings those pages back to DRAM.
->> >> >
->> >> > This has been observed in Meta production workloads, where we see
->> >> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
->> >> > continuously being hammered while DRAM still has 60% of its memory free.
->> >> >
->> >> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
->> >> > node that pgdat_free_space_enough() considers to have enough room, as
->> >> > long as memcg can swap. This is the same check that promotion makes
->> >> > to determine when the toptier is full.
->> >
->> > [... snip ...]
->> >
->> >> > +	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
->> >> > +	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
->> >> > +	    pgdat_free_space_enough(pgdat))
->> >
->> > Hi Ying, I hope you have been doing well, thanks a lot for taking a
->> > look at the patch!
->> >
->> >> pgdat_free_space_enough() is much larger than WMARK_PROMO.  Is it better
->> >> to use a watermark that is closer to it?
->> >
->> > Yeah, that's a good point. Thinking about it again, I guess space_enough
->> > is only the ratelimiting threshold, so it wouldn't make much heuristic
->> > sense here anyways. Maybe pgdat_balanced() is a better fit here? Then
->> > this check here will be in agreement with kswapd.
->> 
->> I'm not sure whether it's good to use pgdat_balanced() directly.  Could
->> we use a simplified version with just some extra free space to deal with
->> stats drift?
->
-> I think you could have an iterator that just checks the usage against
-> the promo watermark, maybe like:
->
-> for (zone) {
-> 	if (!managed_zone(zone))
-> 		continue;
-> 	if (zone_watemark_ok(zone, 0, promo_wmark_pages(zone),
-> 	                     ZONE_MOVABLE, 0))
-> 		return true;
-> }
->
-> As for if we need the extra free space I'm not really sure. It would be
-> there to prevent an accidental demotion skip, but given that the drift
-> can be at most 125 pages per cpu, I'm not sure if it's big enough to
-> cause too much concern? Also I think this would push the error in the
-> other direction where we demote when we have enough room.
->
-> I don't feel particularly strongly about this, just wanted to think out
-> loud. FWIW I think migrate_balanced_pgdat() does something similar.
-> If you think this will be a concern, I'd be happy to just change that
-> watermark check above to promo + step.
+commit 0c19f450904f3d6a2c814ed2d4ee9f4abff7f475
+Author: Brahmajit Das <listout@listout.xyz>
 
-[snip]
+btrfs: re-attach folio private when a released folio gets dirtied
 
-IIUC, if memory usage < DRAM size, we want reclaiming; if memory usage >
-DRAM + CXL size, we want demotion to create DRAM -> CXL -> swap memory
-hotness tiers.  And we demote in between as well.
+This commit re-attaches folio->private in btrfs_data_dirty_folio() using
+GFP_NOWAIT when a released folio in the page cache is dirtied, with a
+sleeping fallback in the beyond-EOF branch of extent_writepage().
 
-If so, I think it's better to use WMARK_PROMO + drift margin, to avoid
-missing the second situation.
+> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+> index b2739838c6462..9d54dbd015918 100644
+> --- a/fs/btrfs/extent_io.c
+> +++ b/fs/btrfs/extent_io.c
+[ ... ]
+> @@ -2046,6 +2053,17 @@ static int extent_writepage(struct folio *folio, s=
+truct btrfs_bio_ctrl *bio_ctrl
+>  	pg_offset =3D offset_in_folio(folio, i_size);
+>  	if (folio->index > end_index ||
+>  	   (folio->index =3D=3D end_index && !pg_offset)) {
+> +		/*
+> +		 * btrfs_invalidate_folio() requires folio::private for the
+> +		 * bs < folio size case.  A folio can still get here without
+> +		 * it, if btrfs_data_dirty_folio() failed its GFP_NOWAIT
+> +		 * allocation.  We can sleep here, so attach it now.
+> +		 */
+> +		ret =3D set_folio_extent_mapped(folio);
+> +		if (unlikely(ret < 0)) {
+> +			folio_unlock(folio);
+> +			return ret;
+> +		}
+>  		folio_invalidate(folio, 0, folio_size(folio));
+>  		folio_unlock(folio);
+>  		return 0;
+> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+> index 95c9530554d02..f30f334a099e9 100644
+> --- a/fs/btrfs/inode.c
+> +++ b/fs/btrfs/inode.c
+> @@ -10739,7 +10739,27 @@ static bool btrfs_data_dirty_folio(struct addres=
+s_space *mapping,
+>  				    round_up(i_size_read(&inode->vfs_inode),
+>  					     fs_info->sectorsize));
+> =20
+> -	if (range_end > page_start)
+> +	/*
+> +	 * The folio may have lost its private while it stayed in the page
+> +	 * cache, e.g. btrfs_release_folio() from a partial invalidation or
+> +	 * from a failed large folio split, while it was pinned by GUP.  When
+> +	 * the pin is released, the folio is dirtied through here, so
+> +	 * re-attach the private, as every dirty folio is expected to have it.
+> +	 *
+> +	 * We may not block here, thus GFP_NOWAIT.  If that fails, writeback
+> +	 * attaches it later for folios beyond EOF.
+> +	 *
+> +	 * The new folio state has empty bitmaps.  The folio has not been
+> +	 * invalidated, only released, thus can still be uptodate, so sync
+> +	 * the uptodate bitmap with the folio flag.
+> +	 */
+> +	if (unlikely(!folio_test_private(folio)) &&
+> +	    set_folio_extent_mapped_gfp(folio, GFP_NOWAIT | __GFP_NOWARN) =3D=
+=3D 0 &&
+> +	    folio_test_uptodate(folio))
+> +		btrfs_folio_set_uptodate(fs_info, folio, page_start,
+> +					 folio_size(folio));
+> +
+> +	if (range_end > page_start && folio_test_private(folio))
+>  		btrfs_folio_set_fixup_dirty(fs_info, folio, page_start,
+>  					    range_end - page_start);
+>  	return filemap_dirty_folio(mapping, folio);
 
----
-Best Regards,
-Huang, Ying
+[Severity: High]
+What happens during writeback when set_folio_extent_mapped_gfp() fails in
+btrfs_data_dirty_folio() on a folio that is inside or straddling EOF
+(range_end > page_start)?
+
+filemap_dirty_folio() still marks the folio dirty with folio->private =3D=3D
+NULL, and extent_writepage() only calls set_folio_extent_mapped() in the
+strictly beyond-EOF branch.  For a subpage or large folio within EOF,
+extent_writepage() hits the !folio_test_private(folio) check, triggers
+DEBUG_WARN(), sets ret =3D -EUCLEAN, and jumps to done, where
+btrfs_folio_end_lock_bitmap() dereferences NULL bfs =3D
+folio_get_private(folio):
+
+fs/btrfs/extent_io.c:extent_writepage() {
+	...
+	if (unlikely(!folio_test_private(folio))) {
+		DEBUG_WARN();
+		...
+		ret =3D -EUCLEAN;
+		goto done;
+	}
+	...
+done:
+	if (ret < 0)
+		mapping_set_error(folio->mapping, ret);
+	btrfs_folio_end_lock_bitmap(fs_info, folio, bio_ctrl->submit_bitmap);
+}
+
+Even if another path attaches folio->private before writeback runs, skipping
+btrfs_folio_set_fixup_dirty() leaves the fixup and dirty bitmaps empty for
+the dirtied blocks.
+
+> diff --git a/fs/btrfs/subpage.c b/fs/btrfs/subpage.c
+> index ebf18efe1ea31..c779bf4771b98 100644
+> --- a/fs/btrfs/subpage.c
+> +++ b/fs/btrfs/subpage.c
+> @@ -36,7 +36,8 @@
+>   */
+> =20
+>  int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
+> -			     struct folio *folio, enum btrfs_folio_type type)
+> +			     struct folio *folio, enum btrfs_folio_type type,
+> +			     gfp_t gfp)
+>  {
+>  	struct btrfs_folio_state *bfs;
+> =20
+> @@ -59,7 +60,7 @@ int btrfs_attach_folio_state(const struct btrfs_fs_info=
+ *fs_info,
+>  	if (type =3D=3D BTRFS_SUBPAGE_DATA && !btrfs_is_subpage(fs_info, folio))
+>  		return 0;
+> =20
+> -	bfs =3D btrfs_alloc_folio_state(fs_info, folio_size(folio), type, GFP_N=
+OFS);
+> +	bfs =3D btrfs_alloc_folio_state(fs_info, folio_size(folio), type, gfp);
+>  	if (IS_ERR(bfs))
+>  		return PTR_ERR(bfs);
+
+[Severity: Medium]
+Should the subpage uptodate bitmap be synced with folio_test_uptodate(folio)
+inside btrfs_attach_folio_state() instead of only in
+btrfs_data_dirty_folio()?
+
+During an unaligned shrink truncate on a pinned folio, truncate_setsize()
+detaches folio->private via truncate_inode_partial_folio(), and then
+btrfs_truncate() -> btrfs_truncate_block() immediately re-attaches
+folio->private while folio_test_uptodate(folio) is true:
+
+fs/btrfs/inode.c:btrfs_truncate_block() {
+	...
+	if (!folio_test_uptodate(folio)) {
+		ret =3D btrfs_read_folio(NULL, folio);
+		...
+	}
+
+	ret =3D set_folio_extent_mapped(folio);
+	if (ret < 0)
+		goto out_unlock;
+	...
+}
+
+Because btrfs_truncate_block() (and similarly prepare_one_folio() ->
+prepare_uptodate_folio()) skips reading when PG_uptodate is already set,
+the newly attached btrfs_folio_state is left with an all-zero uptodate
+bitmap, and a later btrfs_data_dirty_folio() sees folio_test_private(folio)
+already set and skips btrfs_folio_set_uptodate() as well.  If only part of
+the folio is later marked uptodate, can_skip_one_ordered_range() can trip
+ASSERT(btrfs_folio_test_uptodate(fs_info, folio, cur, range_len)).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202041128.4168=
+140-1-listout@listout.xyz?part=3D1
 
