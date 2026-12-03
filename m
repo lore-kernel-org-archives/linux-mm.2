@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EB32606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E901D606A685
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxikqRvn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh4HTWKX
 Received: by kanga.kvack.org (Postfix)
-	id 515666B00EF; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
+	id F00666B05B3; Thu,  3 Dec 2026 10:29:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4C6CB6B05B1; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
+	id EB11D6B05C2; Thu,  3 Dec 2026 10:29:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3B5096B05B3; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
+	id DC7726B05C6; Thu,  3 Dec 2026 10:29:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 226C66B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B46CA40749
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:28:47 +0000 (UTC)
-X-FDA: 85503054294.22.B8742B9
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id BDD706B05B3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:29:01 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id A457B12062D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:29:00 +0000 (UTC)
+X-FDA: 85503054840.01.5FDD4E8
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id F103340010
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:28:45 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DxikqRvn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf15.hostedemail.com (Postfix) with ESMTP id C7A07A001C
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:28:58 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Nh4HTWKX;
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796311726;
-	b=YBuHqXlRhmI5JDbAaL4INLn3LCR7AUch2GBAK97mlloYkPdKxN/lA/XLIorAyLCJutDhEt
-	sZba5eGQvbJ9NILmk6ra2wZBaeKiknGFnFUH5pAbL5kfqmC2vQ0RotxlO50LHYzDRhE05C
-	7xQJ1lRnV+gkPmM8p4bx/bJ7xtU73/w=
+	t=1796311738;
+	b=5RjZhPzKgEuW5ZGoblzhA92UsZcRyIMPKMIqRAcDmuIaQVKYIEbQi2WFneoamksntE5Nkz
+	stDTyOqkx3bsa8/itBkebCyYIXvmy0tztmY7Knt4lHRCh7Mspp2T9L8ySUAEYT5ROs9/EL
+	D+vM1JDPg6MwJs1k9wApmiB7jIqqoho=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796311726;
+	s=arc-20220608; t=1796311738;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=isuIuWRPhMrDzFwRHp8JVNcCpKMVHsVwbjqbv9cpeAc=;
-	b=vwslCPTYClz5YpcT8rN4kGIsfDDCF162QUfa5O9Thuy+O/AMMTLpHOf88iKFYzQozPBvs6
-	EqqrSrr39T4UhtdIAskiqbO7Ey7BKE7mkZwRb6AeCBVK+MDbql0WiLPPudZQOkezfFTGcU
-	1XY5wHsh+sknAQzG+WlkS30UAK3/dDI=
+	bh=kAuiN4YPkGqTEnuJXywfYutPFxsCI+ahb39083N3dkc=;
+	b=kZ0E1966ZCRF3zR41WPqALJKmWDouQYSJoX0sQWB42Rvija7Rw23w+NSRN5YHnSWxy8c5o
+	d2qmF66DuDFxpMwQA7tTFuaLiJCkC20ueq/eG3NNVyVNEAs8Ta2YP+hT/0HHN4o9FaaaSw
+	SLkGJ4jP8Ag9qT6bxBjG26MF/QOK3Oc=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DxikqRvn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Nh4HTWKX;
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 70123628AA;
-	Thu,  3 Dec 2026 15:28:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B141F000C1;
-	Thu,  3 Dec 2026 15:28:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 65FC261FC3;
+	Thu,  3 Dec 2026 15:28:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B5391F000C1;
+	Thu,  3 Dec 2026 15:28:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311725;
-	bh=isuIuWRPhMrDzFwRHp8JVNcCpKMVHsVwbjqbv9cpeAc=;
+	s=k20260515; t=1796311738;
+	bh=kAuiN4YPkGqTEnuJXywfYutPFxsCI+ahb39083N3dkc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DxikqRvnl7wv/BHufY0ij9p2bfqLfEILx2bP0fj2Z66BxmWNvnIXdJEQquQpMF4Sr
-	 gC0qv7c7RxhGaG0hZi5gCCfORpHUfpGmxyIAn1fFQxuzPsPIdgEEUuKDBXFmdcAOHB
-	 UY8A+CoiWyUBztzm2EGyXsQ7kAVjwrz0TaScX7JRyyDqYmmDn8upfjb/gBbDtvn5iJ
-	 eFBNNawN+hXV1M8BSxGBW/5ZzoaN3wUtmoTS9ssYsw21Lttngl1J7U2nttIgcoIQtd
-	 TkbFnQW1/vBhddnWAxd+pVWPdqN8sMPtHthvmv8UobHB1OrNXWjX2qsfcuKdOE1CZk
-	 I4c0dcsMkuyIQ==
-Message-ID: <9c6d8f6f-b9f9-41ab-af10-4cc0fca9e68f@kernel.org>
-Date: Thu, 3 Dec 2026 16:28:38 +0100
+	b=Nh4HTWKXLm2Ydseu3ffLAa8imfGJ+rh37fXC3fwMwDayw670lKvQXZgGKymWHEb9B
+	 IHYPS0y1V1pgeErBYdMxHwWVi9T4CsUhil6N0uN+O49Fp72wBp3Q0L3MkaFaqhx4rU
+	 gNTWDRwCmKFjXnims7/Dwr0bEhT4EILVPmCU4V2TGkIM6NeHZhTYxSaRhRiK9izN4f
+	 gKGm1C5daKa/8ukO4fhEE0kiYxGBm5NIYhxfbL0mTUlwMO7vGCek1G7ojZNPrEU+OZ
+	 83LkBNjw97OEtnCtV/u6SUs58MVj0PSYgbnwCwyLBHJE05h+f/dZBZYWH/wdVFS2z0
+	 Ft3ARf620KRBg==
+Message-ID: <b58c2bdb-ed67-4eed-ade4-6f71e3b0c6bd@kernel.org>
+Date: Thu, 3 Dec 2026 16:28:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/3] selftests/mm: add a probe for FOLL_FORCE writes
- through /proc/self/mem
+Subject: Re: [PATCH v5 2/3] selftests/mm: skip the mkdirty ptrace write tests
+ without FOLL_FORCE
 To: Nikolai Dokutovich <ndokutovich@gmail.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
@@ -76,7 +76,7 @@ Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261201191644.44219-1-ndokutovich@gmail.com>
- <20261201191644.44219-2-ndokutovich@gmail.com>
+ <20261201191644.44219-3-ndokutovich@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -123,21 +123,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261201191644.44219-2-ndokutovich@gmail.com>
+In-Reply-To: <20261201191644.44219-3-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspam-User:
-X-Rspamd-Queue-Id: F103340010
-X-Stat-Signature: qibuwobbuxc5oyin1mkp749tcqtj8m9n
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796311725-516692
-X-HE-Meta: U2FsdGVkX1+8mU57Cbq99fEVTibr2BseSWJJPRq0DIHAtK+MR+mBPuHLtP6jFTOyLEqFSpZ69watdnhNPy3B4G7G4MRewLDfKqdjwQStVMHk0aO41x34mpNMStXw6hjX/3qxjITmlAgKlq7Ar9DLLLreOEI/zjUZ6+pYFsCVti3R5q0m2nCu4gdfFstVOmflXkrXwZsxZNS4bOI9bpImGUDZjuoqeHx/HKhXSIbbJ+q3pIFBodm/zWkY0DfAlu+ibjaXGpC7lz1ypVbVeNEiIHLca8kgc8z1ugrv60qE/5sLhG+ooWp13/6BJGBsO1InAVuo18rW6UVemDT9Pb757f2RfOH+T15JEDec/Ldq7loJNOlHhka9vFHtC+KkbqmL/pvEN8LyIHYccraZeNUZUIG3mXAElVWnuFAxYjTTxluZFoXNO2VthOm6xQ3RYGZFagjWP9HQPQHuhoNaiWATsQx5lI8KJTFboAQ5tPD9kadyO5vCan5yowKPKLCr1CzfN0qm2csaS07kF5a60zAONknRslMSfuhVnKmJervoBy5cfA0SmCArJ65OdY9hwqCF+MkVtxRP/B4i4piYHj4LsOxQysixZQf71RLsvrpVCcrBa/KuqPFZ7Uv0cuYJCGoIpR/jYR8NqfHVYycGkpxAJKVbrlNjb6K8a8vKpMFPvOAsWd/xObXWd/WJLzt6WaovkBIiWH3xE/VOrhBqQ+zy0+DZRgiP9feKCizlXuF7tR6HyRlyk6dHlNuUNbHdqQ2Nb3l09/KNcy9VVSl1JnS1qVFrHkMbHa4bdQ5chh0UKSYFo3CHB3oTkRfBdRnSkWAyFI6/4LSZ3JeI8kaft8LIvssxIGQMP47hsTc4V7X9WYmt44Qt2Ich8oJnN/ZHMZx0GLyAsWg32J/bte0i6EFU6JwA/I0weWbQkr5IVQ7oXdDt/cSAQ7zg08qqHgtRL0gu9vPcKj/dqgJ8k3W+8ZG
- vNM+oD3q
- YdYxz2HS/bilDOKNrdy14x/C59YSlTF34/xlkRCWYfSN7voZGP2eJNfDKixcsb/x879OuuYcDftTNhD9gQhFYVeJ7XYCqOtOFJ59wroL4pjGixRe96hxq7fOKdpit/w5bqQKRyJ1y2oa6cnI4+SrfMHSWoB6HWmwzK5Tyskg9F3tTJ4Mg7k8LsOzqK78FZ0dUyUKeeN73CTDgcQfbDTF43BShAuE1eZS2HHCn2PghC8YvJS9pfJiwaSvBriZgxCt9Xcm6YNL5XynvPoZqC5TlQeLR2SjV7NcRhqSJWen/PyLgZwwhfWfFW8pQkWkfdV0V0BBuyzCOrV62ptoU9WkFQQYWuFR3pF6mWPOySUP3rvTQBNoSFHxIF1qPzDhsxH8j0a1mY0HGEM0qoHuna82guAmDAOFQCrNG+8AV2zRrh2crqNGZT2hIuugi64jNitlQCVaBvweD/wbH/M8+2tpMQLwfjA5sSX7UEzTcmO1dEe2dzDbC6O/wykBJftaWj1RSMxuGmwRh8twu7i0yNOtVypITY4b6rrQ8oWS0fZBNu9GbqauNjSh+ZKO2OtLMeB2hQCfs
+X-Stat-Signature: ywhuq3b7ggpi7ix9c9x97yo1h8ekzm6r
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: C7A07A001C
+X-Rspam-User:
+X-HE-Tag: 1796311738-618931
+X-HE-Meta: U2FsdGVkX19hAXlCr0N72fJ556nmlVlO8JYW6/uw8a903zG186I0l1xUgzDaDr9kUk9bWNUtfT9/aKpfpGf9+6xrWGjjwvzyPUUBkHzUxV1mKEAAywXY80A90WkbJe3PvyPWbo+6kQgPRM5WN1ZIoqPUVkDCpufYihQ7MPccgz1jcQ31SU6QjFfPYFi7hkbVupALn/OV8aWS8BSYtShEKZQrojsVkLtFBp4OxPVuNKv+kFNOrt1r/i022GKDW7e4/Zq/jU9MpUHBW/LlLRgH9+vOcVCFQTad3u7fePNrl0bFfc/3uGXAFn5VYFuTZga9m/2LR2eHemYoRQUzgVIWwbTQLrzS4KZNFvw7Sfi/Jry5yc2g0VOaez0SCsjwKwGQpjISH4OcP53+5goEbicARiXatApc8q9daFOQfo6e1+X9e6Gr3uSbhGbtmXTqv7B3dwybr0uA7YiLYR4wu+7KNqmz9UfpQhcScmdHI44blLd2VHNEpYd6af7vG3rBZdl7EusexpAIYrIRWkUI7y6gY2VPVTyQYic9gg8puh6eiRnUK7tVGI4xkxT1xzlafGcQABgd5HLX3wEb9MbKpV6gpWkKedKklorkSiYtIqBDV78GVksktcUMMZ/3LZBc+wnVF4UYhzqVd7uHtq1yFPgZHBVCauq9GdrH0I/kSZkak6dgQCHYLMRmF3d/wGmC8QNjdRNiFkW5uPelyDOQSGHP0kh3Bgc8bvUN3pdZOwg0CcbW/TjfjWPrMoYlXcdapZnS/hgsTY0C8SP4YBdbTRv8M2YyDuN0r16rcVCmwH5V8S8aY/ebOS49IPqr/79FY774N3ZzV7t+hCPwWxm/E32TiuM1Rm0RMGf4mjPCnX7Gb+Kn4TluUXg6dbcH2itWHjoX+rgRwz42EbLA2VSAba/4N/SbnQUTZMYFDiAc0wsIDaFMWs1qtTDek5BwC1ov9QNK0h/v9zgr4CX1m9Xvm4u
+ L7cs+jhu
+ drOHKg09QsByQaGCj4HNkczLfmwxpIydhcl3ApjOLSwcJvQQ8opCsoPv3qe7zOCQdl+Xe+n/mUBJ1jrkFkmz+kFRmBH9lkJUu2V2UChevnY1n57rVxDqm9Kmf7n8eSI7R9XWysfBvPx2ESXxVpGsZMU2xMXThxu5VEQGpfHADDIMeleT0mWX3AliICxlYw70qGAm1chCBZu0Ddi814tZzza4xJummwNcHgiCe+4l21YJmbnMjsVr4YBB9Ik+Ivw+GWgPtxv8VibgmJOENU2aaQuhEoQ6i1wdy/GlmII1UKT88ahNEoaXTK8x/J32+ksw7PQVNm+hLStIDuaBBkkuwL6lkPAg5GEO2dIY5KpVd+Wsf3GQdaOaIXMTp8T8v2y8gE4X4ymG8OgF1TKJ7qV6hHc9sPy2dbf5Q3yRjdCpfOSCFpgLK/Df33jiocffWMr0+E9Q6yO0KWHqPs7SQ2hTYDaE6Q7w31D9JOnCXGPrLYgvBmC76cY89pVrM5bdLz673tJzQ9kqMgsJTfF7ZGIHX98hdT+J9emQXq1QGxsUPSn8Q6AnJhPZRdZMQ0Z5gI6JXVx0U
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,36 +147,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/1/26 20:16, Nikolai Dokutovich wrote:
-> mkdirty and the ksm PROT_NONE test write through /proc/self/mem into a
-> mapping that is not writable.  With CONFIG_PROC_MEM_FORCE_PTRACE such a
-> write is only allowed for a caller that traces the target, so both tests
-> fail instead of skipping on a distribution kernel.
+> Both ptrace write tests fail when the kernel does not allow forced writes:
 > 
-> Add a helper that performs that write on a scratch mapping and caches the
-> result.
+>     not ok 1 write() failed
+> 
+> Check the permission at their entry and skip instead.  The other subtests
+> do not depend on it and keep running.
 > 
 > Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-
->  bool detect_huge_zeropage(void);
->  
-> +/*
-> + * Whether a write through /proc/self/mem into a mapping that is not writable
-> + * is permitted.  Probed once and cached; the permission depends on the kernel
-> + * configuration and on whether the caller traces the target, not on the
-> + * mapping.
-
-I'll likely reduce that down to "Whether a write through /proc/self/mem into a
-mapping that is not writable is currently permitted." when applying.
-
-> + */
-> +bool proc_mem_force_write_allowed(void);
-> +
->  /*
->   * Plan 9 FS has bugs (at least on QEMU) where certain operations fail with
->   * ENOENT on unlinked files. See
-
 
 -- 
 Cheers,
