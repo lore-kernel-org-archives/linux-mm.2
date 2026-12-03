@@ -1,90 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F03D606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 00:29:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7757606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 00:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPKm5Hos
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdI+iPRC
 Received: by kanga.kvack.org (Postfix)
-	id D00516B05B4; Wed,  2 Dec 2026 19:29:26 -0500 (EST)
+	id 86B6E6B05B5; Wed,  2 Dec 2026 19:29:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CD71B6B05B5; Wed,  2 Dec 2026 19:29:26 -0500 (EST)
+	id 842DC6B05B6; Wed,  2 Dec 2026 19:29:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C143B6B05B6; Wed,  2 Dec 2026 19:29:26 -0500 (EST)
+	id 780086B05B7; Wed,  2 Dec 2026 19:29:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A2CCA6B05B4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:29:26 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 17EEE16052A
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 5ADF36B05B5
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:29:28 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C8353120544
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:29:27 +0000 (UTC)
+X-FDA: 85500787974.05.19C903C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 22A1714000B
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:29:26 +0000 (UTC)
-X-FDA: 85500787932.23.837D7FB
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 8038340004
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:29:24 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jPKm5Hos;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GdI+iPRC;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796257764;
-	b=lUHoAZKyLzyDEQL3IJzfpeBe96yOrv7XQMJyPSZDJFJ/wFp9J3FwovSos3D+8Fvc92fMv9
-	oBq5TRMk8dUmE/2DuTD3JErqdut62nEH1Yi61/A+0/EbB84YjEp11EKPfiGyjSkCrUUsHi
-	uaqEqw1rp9SBsBG3vPxDPu+pWZTwRp4=
+	t=1796257766;
+	b=A0yfB1haoPrvrB9Xm2hdUQuDPRFWemuX0PZzDl18KzxxhcUhyoCMLgCat366W0mEqBZhEb
+	pqh9NcDo8Ddb+N6zcJA4bk6Lwgd5N+RhTWNJ8U902TDJhSuCzswv75Xz1kmYS52Kdy3nyZ
+	JD1MXyZFElTrjdnRt6kAruz/doJ/Bkg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796257764;
+	s=arc-20220608; t=1796257766;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=W5L5tQNPiNhBClX6/teNnQch+S+h2y2CrEwnkxibU8s=;
-	b=q+pL0iYtLOlTY1AuGfoTSXgdNHo9hXHP+M+oPofsMwDTZgOzQ54ZJszEcE70J0gWDBGAXx
-	+3zHMxk9RYv/tYE5A5hGvv4iVCd01ZPmvuVvYVQMTiqKi6jZO/OYyoDR5Z8b62Yb54517c
-	6y7p346dCXrqEpS2PENjiq4nLTxvojo=
+	bh=d3O4IbNcCoVizaqP+KtBOUWwSzGMHyxhTaugyAMrbAs=;
+	b=2nXSeUUKYogxe+3sxE2WxG3CmBQoYjoEKjxYjfPGkJCVcGGt95xGhPD8gMasVOHVyeYFKM
+	xIcK93dDEx5ILRZz8enLBCyMINV5mkdzEwC4DW6KETrNCARNMJKy1aRqSkoElfUpFxD1WX
+	htNr0yAXyhMDij0IyqoAQZoTP5hSAP4=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jPKm5Hos;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GdI+iPRC;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A9DFF44497;
-	Thu,  3 Dec 2026 00:29:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82851F000C1;
-	Thu,  3 Dec 2026 00:29:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6457C605D0;
+	Thu,  3 Dec 2026 00:29:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D78D1F000C1;
+	Thu,  3 Dec 2026 00:29:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796257763;
-	bh=W5L5tQNPiNhBClX6/teNnQch+S+h2y2CrEwnkxibU8s=;
+	s=k20260515; t=1796257765;
+	bh=d3O4IbNcCoVizaqP+KtBOUWwSzGMHyxhTaugyAMrbAs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jPKm5HosW7dQRAbXPXmGkSg+ePwXSHEpooY8rPz4LCvquONNHGqLvqtZR5whaFZFZ
-	 Ztq+ZEf1zMbu+BWWMB5ADV1rolzK3fw/mek2oDzt1J7TUvfyM1Hchfuyo4L9CPXJLz
-	 KL9+iTaoD65hs1+e9cVmvz3JZBZbZDboNsOKA6G81RBflmt+L9BVOUQjGR8al+U6jK
-	 kKvWSRTA4Z4bFTbAlCsnbey/pPbNx3YXbFM6Tuniy5rm8thUSHp54Roffuu3h3Ou0c
-	 6+AQ71PPuU/PtDZogVddnGuW4aN+iihs2ZSaT0VLwXYKcxEy3YIgtTeCG1uPTzWZbv
-	 0V0p+APmu9NHw==
-Message-ID: <sashiko-outbox-246859@kernel.org>
+	b=GdI+iPRCFUeGHffG7wOQuQJeysT3dhCV60Ieai0e69uMVf8qJYY7gnV9b5z4UXAPY
+	 RQ6G2vcpknF4CvSUkKaeBXfitkjm7p1ilJNn5jA9Eu+kpPx7jzDNI/VJ5C8DZY2oGU
+	 mBpTfZ5vnECVVVLcl/YcTdXUwkR4sY7CEFW3qYj/MjpgkhX5k70B8aI+T9Mkw5PASH
+	 R9VMCTUssX5WInSEDMynTNOIm8MnRmzBSfCRHpDdUf8imnVpYyfC/oTlFE41gdUEuf
+	 RTXWeabXLWQ4TmMK/goC0M9tKzjOM1QY1usArYjFvYPpVnBLhF9icPEC+j6sTeHQyb
+	 5IEsrCqdiQONQ==
+Message-ID: <sashiko-outbox-246861@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/13] selftests/rseq: Test two race windows of the
- concurrency ID mode switches
+Subject: Re: [PATCH v2 12/13] selftests/rseq: Test the concurrency IDs with
+ an io_uring SQPOLL thread
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, tglx@kernel.org, peterz@infradead.org
 Cc: mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org, kmehltretter@gmail.com
-In-Reply-To: <212cdc1e4b36069d1fb0129e8179b5350df329d8.1796169827.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <32e29cac5aef20170afe774074529c30a973c94d.1796169827.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
- <212cdc1e4b36069d1fb0129e8179b5350df329d8.1796169827.git.mathieu.desnoyers@efficios.com>
+ <32e29cac5aef20170afe774074529c30a973c94d.1796169827.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 00:29:21 +0000
+Date: Thu, 03 Dec 2026 00:29:23 +0000
+X-Rspamd-Server: rspam08
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8038340004
-X-Rspamd-Server: rspam12
-X-Stat-Signature: saiggo4d4exbznfsaaoi9za3phos3kxh
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796257764-715376
-X-HE-Meta: U2FsdGVkX1/dxpUjIh/QYp36BxnTUd8C1gmjIC8KochddCSNqVPSmp40go2EmjmUJGB/IrUgTm3XJLr0T3twxe/AUT4MCBM8dYS366VpUnOwClGa5pB/UY5FfIRJ46LOrdIRegQQREDGsSquBb3xUcvS+dhmCc7cuTNuQzWpMadGHZiOD9bJCsoakL3qVH5rYGJJrsmVrS8eE38P/GHWHP4J45YzIThiqLW8NUxIZHIsp+1NWwDJfyFn86Yt02P24iwQRFKz+931oRF/LQL1u4lBOiPzPLxkkTuipiyaLeA6dGVSuOx1w6/pxU5gXkRvQ5QxD28TxglzS/HGkPYo3580M8j3Aw/aGK5Ny/eL3COQ92nibIYhfjo3ZbjJpS/JrN2JbXxlGq/7GrelT9fGWHC5G6RgnDiGGwmyRnrWoPwe7eW5D3B/9Id2TzD6YhrcHyFdJwd0OAOBen8AihM6VUH0PFeh+6qF6Y1PtiAAUMi7kjOZ9o8ttm6zgK1lRPQuWLAX+bRhuCL0KtDoLdGQJiIJUU149LT5XZI/EqbjHc2+dSFRuVoFeM+t1Dnp2i3Cgy/xpZO7gp6GEsT/Tp4UZPZodNqzwb5k9qilvlH1wwTvk/aP9sEmQGtif0lAzXwIOOkyd+rVdICFtZXH9bSZyb76NDT1HLp9+e2i7P8MHWfImPy7dEiW8ykGu6vp5d3l8EpNLeG20dGkqHUNAP1LxOaHHJPU0u9+rINaEJfro1mC+eP0AWmXgqJJRwiubH5ty4fjtnXTG6NEVjfErCjitLU1FRTg/kVdggnNOboh6wSavAJMU6obfVKmlMCf79JJgyiI/3MXfTQFJmOD7/0lgRA5FHW3gruLUF6g/w0pad96JVmACrgvLbFdR91HQUbdw4GWItWehWBC3s9a814mJHXihVGxSciZ39CIkKyBZeGq+2Km2pH62KvGPOUs/f2Mu1Q1yg4bO7Qk4CD4xpr
- 5Mp5hmqL
- rlLUK1j+9E1eX6W01l8j9LZrGj3UCQki8Mwlb2yH+TgGTltBFbQ+QhlkLaBn+4TsKBI6sG5t8PidAn/Ok0mZ2jAwE8GnPmqrq6X0pye7cTGPQ5VFTrS40DZiTEqmOyX7kbJZRXrOxrXGFc5v83GZVcU8gS1uRVI1qLdnYHXOyHv2E/WoJ73DnWXh79jgDFKls0qDqDNQiT0Uue3sPsTJUFIpA3XUH1LS80wwntY8mPV3kPr6T8uqircZ+VIVGFLKLp1zLPd47iU5NafPZQXvQu6ATbQO8YdurePpOtKXKrcf8L7k2ULDqKiOyp7WIMywSicEs4htFtYi1t+OFKjxHIhrJoGP0GxMvm8Ajs8Z7CYTnBv5zukclJnC+KiWghmUSICnm+vPgxybzdEkBrVZiOrgO630Fu4bmx2poAC0zeN4xuPmBrdWZQTbw7oDv+YpvJcm6VIULYfWwMfyz16TPLcLHfLe0d6ftnsXkpi5dacdFRMg9F4p4bpTwS55OnMFCJQapCY0+jxnw552cfJfQGuFFSOm2W434uujdIfljsLERIeQwSxXzdDzENDiWdHknxomvSQvmmXiPaSjy810Kg7ydprWjgaWpuyh4JoE5HfOwfR5ibvroY7GkquSdU2ZGoTnez/sC7U99ElBAH7vwlsalyhNYs25VQ5CgOP8SRvCg0CYGV1CfN5S7bmpdQOmoQEt74Wcn1pp4LhT5jsLyp3c1vriJ8IyLEwBI6UpaFSCxfPp1eDtrUlVfAFPTWPMWNiVTklxUsuZOppDRhuNByRBHkF9KiIa16Nir5G0yrYb7ngwzVk5xTGtOau6od0yV4LWNZPvO9s74hCH3UMkpQb0X3BSzGDUxyhlz
+X-Stat-Signature: ak9nwbnyxthzsxyanjuticnrdix4df3y
+X-Rspamd-Queue-Id: 22A1714000B
+X-HE-Tag: 1796257766-891849
+X-HE-Meta: U2FsdGVkX1/MADKeZBlzmi6vD2kPAXL/5lyFL3aTe7WoDPOcxyj7gUASSMvS8MfzALVIlcDsxAXiead4Mk4CpJ6HlOw68/u+V8cRYdT983Ai4Xd+eRMGAph/jTwq4JeLfPaGZUsmshm7zn+p5cvVLrE4LGJg29EB9a22uhkzrITFQtFUV5s4723P4i/GyIk3XomdFSohvo2qBbexTvkXzZk/zsCdstkimA4pmy3cMLr5odylOQqDtVzP0Cl2HanPmJfWOEcviWQbcV3i6HC/4j47E5mT8bOQjS/gPevuz8jtWRONq2M1wIr6Rn1lwnsip44mi2oBuJ4kh4JqHnZcSsYXFDVtOn1+G29auLAV7QtPdGT1kxp3Wv/+UigZnA68s7PJNKj5pzeMYnqGm505LwAI18wiQYpGwhiZZX0+hZ0XpIeVm6JJ7x7PFYH0TJkz3ISAH6ppyTD4+8i/8ZNfIjIUpaun2WMOKiooxJ+S+bDUJfz6Tbfegcw/8CEdBkRZEr+7NSHZ93I5gpHS1exSRfm6a5MM5VnR7wMa62o9jd7LYNNxq5AjVM/laBMpBF4lCJIi/+VTleY9sOPsiHcDvFPmdXr+ORKeghocHjq9k/4x76ornHMnvSm0WbNPEkjTQaqtgLSUJM5+sGvooYkMnaTmhH0tyCLK2qf6abzs/qnXy0ZmTXFaEpQGf08Tja+llCgCjC0Nn+RtIx/9Nig780Z7vgN3eS/DytjLDaU5992AAYlVOy86XbNWWG9M3SKlZrl+yI20ARovQk4YpFvGqVdYyaIYmSPRqcP8+Z6O68SK0Aho9PzGgOjshsPG94DMvseZNX7lGsCDAMmovDIJ2uZHGcCsiatywBDfhlIt4rVVzfoxKe0Qer6EIFxAMAQm8zV2mz/dW8msFcJ6wfhzs9gyDvIIgi/WyPK28uEpCOO9HJ2hGKyeqJhY56nHw+1TseBtUkyFU41SX5Y0V88
+ sMCSqtnh
+ CweN+yStrZw1zTOllztX2Yqnh7er/FzQybg1A+d6U4nyplYs13/bsFtrlXxOpJVBVg2QW6HmmCU2oEQJx1aiHjBxXeK5KOoKwGgrx3gPvcIIgz0Iaqe7oW6oiV2CI8wdQ7VR2h4VuibvmYpCMyLmWY0mg+PL763JQ15gW87P4EStSvh3U6pEgG4ETiZI6LCEj+WLtN4vhW23AVh23VcZ7IzyHJSst6nt3IPzQ9jG9ef78TBg6QIFqjNk3bFKabIPbRBflZ4j6PGuixt1ohXDxF3HSUTl9oSNkNoS8XXKTuLeULfnZ88dhPFb/Qz8uQdJBVz2NvX8zMiRXAfWiKhD703BBs3br4VcDwFAEeyrD69rz51JlwtUuluL+LoktLvp/U8zE35ETO/rhm9BYPaTyqYaRFKzGLroeCvlTQLfDCWcZLWvwyOPneFQAdkm1UkRmzYanSl85CyeRdoV/cq4jmQPos5Fd24M6xd2bQcfOL4XWzG47Z40lkoF8Y5LlCxPE1YxipiNBZhTqraBjPZFEMkVanZB4ifSOZaEwtYyH5OhzhaU/PjLqVQPji05i9rlkv6nz9IFB13z9xtdr9ae3Xo5ngfHP+RLrgwxzTF4Bx3y3/NBKJ5cHmUomcZkQ88BxGIu66mEvFb4r86uv8hAlJa4GSI5aX7CdWiNcV+kleCYSX3CHQwXRVA8wqWXdsP05SXmzafFlZ9YGCPyVSyp28nPYFE6hjsSYTZgNT1IAR4k/JrnB2kKWii1r9xurwyfT1cZueGYzSc2TrQHj7G5ZiJgb/9Rc4k2lxax3M3lg5M4qb105GtTqfQ+0DGK7TX87pZDH7LLBb5D79t+ZZseeGv2lkUHF0YDhQbhvL4erF598CQlVnYLYGYmncQIfwLLTR8yONpFax95/q6E=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,55 +96,59 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/rseq: insecure /tmp file creation in
-  make_loop_script()
+- [Low] selftests/rseq: make_cpuset() leaves errno unset when cpuset is
+  absent
 --
 
-commit 96307736da2af3de9716a28136bee61c98351a48
+commit 7a51e225defb2839cf22c783f313236ef694db36
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-selftests/rseq: Test two race windows of the concurrency ID mode switches
+selftests/rseq: Test the concurrency IDs with an io_uring SQPOLL thread
 
-This commit adds mm_cid_window_test to exercise two race windows during
-mm_cid per-task to per-CPU mode transitions.
+This commit adds a test case to mm_cid_bound_test verifying that an
+io_uring SQPOLL worker thread inside a 2-CPU cpuset does not widen the
+mm's allowed CPUs and concurrency IDs.
 
-> diff --git a/tools/testing/selftests/rseq/mm_cid_window_test.c b/tools/te=
-sting/selftests/rseq/mm_cid_window_test.c
-> new file mode 100644
-> index 0000000000000..32527fd3015f6
-> --- /dev/null
-> +++ b/tools/testing/selftests/rseq/mm_cid_window_test.c
+> diff --git a/tools/testing/selftests/rseq/mm_cid_bound_test.c b/tools/tes=
+ting/selftests/rseq/mm_cid_bound_test.c
+> index 9795cc030e7fe..e39f0aafad319 100644
+> --- a/tools/testing/selftests/rseq/mm_cid_bound_test.c
+> +++ b/tools/testing/selftests/rseq/mm_cid_bound_test.c
+
 [ ... ]
-> +static int make_loop_script(void)
+
+> @@ -413,13 +499,172 @@ static void test_widen(const cpu_set_t *all)
+
+[ ... ]
+
+> +static int make_cpuset(const char *root, char *cg, size_t size,
+> +		       const cpu_set_t *all, bool *added)
 > +{
-> +	char *const av[] =3D { exec_path, NULL };
-> +	FILE *f;
+> +	char buf[256], cpus[32];
+> +	cpu_set_t two;
+> +	int cpu, n =3D 0;
 > +
-> +	snprintf(exec_path, sizeof(exec_path), "/tmp/mm_cid_window_test.%d", ge=
-tpid());
-> +	f =3D fopen(exec_path, "w");
-> +	if (!f)
+> +	*added =3D false;
+> +	if (read_file(root, "cgroup.controllers", buf, sizeof(buf)) ||
+> +	    !strstr(buf, "cpuset"))
 > +		return -1;
-> +	fprintf(f, "#!%s\n", exec_path);
-> +	if (fclose(f) || chmod(exec_path, 0755))
-> +		goto unlink;
-> +	if (execve(exec_path, av, NULL) =3D=3D -1 && errno =3D=3D ELOOP)
-> +		return 0;
-> +unlink:
-> +	remove_file(exec_path);
-> +	return -1;
-> +}
+
+[ ... ]
+
+> +static void test_uring(const cpu_set_t *all)
+> +{
+
+[ ... ]
+
+> +	if (make_cpuset(root, cg, sizeof(cg), all, &added)) {
+> +		ksft_print_msg("cpuset of 2 CPUs: %s\n", strerror(errno));
 
 [Severity: Low]
-Should make_loop_script() use mkstemp() with fchmod(), and try the test
-directory before /tmp as mm_cid_execve_test does?
-
-Opening a predictable PID-based filename in /tmp with fopen(..., "w") and
-chmod() is vulnerable to pre-created files or TOCTOU replacement on
-multi-user systems before run_child_join() calls execve(exec_path, ...).
-Hardcoding /tmp also skips Case 1 when /tmp is mounted noexec.
+Does make_cpuset() leave errno unset when cgroup.controllers is read
+successfully but does not list "cpuset"?  In that case test_uring() prints
+a stale errno (or "Success") via strerror(errno) before skipping the test.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796169827.gi=
-t.mathieu.desnoyers@efficios.com?part=3D10
+t.mathieu.desnoyers@efficios.com?part=3D12
 
