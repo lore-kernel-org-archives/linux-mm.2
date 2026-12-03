@@ -1,112 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58D0C606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:18:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4217606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:32:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URhEy9mt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsQKyicQ
 Received: by kanga.kvack.org (Postfix)
-	id 5C8686B05B2; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
+	id D61396B00EF; Thu,  3 Dec 2026 17:32:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 579B16B05C4; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
+	id D38E16B05B1; Thu,  3 Dec 2026 17:32:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 468096B05CA; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
+	id C4EE16B05B2; Thu,  3 Dec 2026 17:32:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 111916B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9A3EE6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:32:50 -0500 (EST)
 Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 84C67C01AF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:18:33 +0000 (UTC)
-X-FDA: 85504086906.12.C84F2A3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id BEB3418000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:18:31 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=URhEy9mt;
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5061E1401A5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:32:49 +0000 (UTC)
+X-FDA: 85504122858.12.AA8848C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 50F2EA000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:32:47 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FsQKyicQ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796336312;
-	b=xGlZvmK9QCiMc5stRb+PaCgs6kViOktF3PhSfanXn+zIljeYJQ2wUNSOZwb5DzLpMtgiFC
-	QOW3ppgzON/C7xe9qaLCBOZHCDU7AvXn1abj14nE3XGnli0T7C+rV7sdVExtBLAo6f4n26
-	rgVErR7dEhtv6GhFuZFKz5s98GQe+IQ=
+	t=1796337167;
+	b=eIDN7R93bgwFKTSVNM64notsvGdbmbSgeiyXmNdpPfoYnhutaJUpfNLdA1CMSnDQeOMyLf
+	9Zk0rBoj6NKpkTN68V59WUn+COld491jTBJdyd8qugHOkvXAlEVKUxp8SQTxCVLd15KnVw
+	jxlUcrahY2rdb6W3/bNBVAkv5q92vx0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796336312;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796337167;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
-	b=b0DrO+yjAdkRGgfmYjunKqQkIdstgnCi3GQZbTRwMiDLdWlKgfrEXnFjQ5Pv9OwpzMIyAE
-	dN8tw1v+41pOvDKnlqSQ6i+CzsPdZIzzN97etyEoLKIFVidAcK+zTN3eQQchVygLQLREiU
-	TVQMZwzHrEXHTDsRXLyA24RCvngIDQE=
+	bh=oPEEO2SMmxgc4ejiQS6wgqo/fKd1s5wCsl1sa0A8kio=;
+	b=AZ3rkPWP8BxPMBhqwR4sO2UExo0pQUR0vZonWJ/oCUoRpz6YDMjKvPY/Y1teUA6qb3JErB
+	cEm34CnbKK8GoOt24VxOlDqTnsEmwX2pxA12gu5f5oXZIVnP3YyuXiBiSfeCdhiRHsTAQH
+	daNwqDPf8bFXM47UwGdzv5QkthLltS4=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=URhEy9mt;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FsQKyicQ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf25.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E76784447D;
-	Thu,  3 Dec 2026 22:18:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5A71F000C2;
-	Thu,  3 Dec 2026 22:18:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7842860612;
+	Thu,  3 Dec 2026 22:32:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C061F000C2;
+	Thu,  3 Dec 2026 22:32:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336310;
-	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=URhEy9mts2NpvkqLIpHgZETD75bxMxo9uU3s+f/3MapAXDdSSSf7KrMbS2GiiZ4t5
-	 XqDzNEAh284GprmT/husm3UUBsZGPRrHlZBT+0/H0FFCAWg/SU+ZiRPZ2qrvn5x5uc
-	 NKNvXFPduznBrDQ+4OqDRkZ8Cj0wng1gMPSCqAOFihURPx7zdWibxhkFaujTVzQ9co
-	 3Sopv8pxd5JbTGhxRLqyOFHrEzX8bY+ErbA636Y82OyhL2t8WnPIdK5m/I434f9S38
-	 jnbCqFzhml49BcEGGV8rC+Ywvzpf4yBcTut3VBbKseX2PF9Guxzc427+6sSfC3PIdQ
-	 +dwQ9ZRhmGB+A==
-Message-ID: <sashiko-outbox-248736@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 18/19] mm/mglru: folio LRU refs based active/inactive
- number accounting
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
- Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
- Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
- Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
- Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
- Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
- =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
- Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
- Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
- Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
- Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
- Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
- Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
- Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
- Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
- Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
- Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 22:18:27 +0000
-X-Stat-Signature: uj8trw3ij3dytzp6whnkrsjsm4q39sh3
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	s=k20260515; t=1796337166;
+	bh=oPEEO2SMmxgc4ejiQS6wgqo/fKd1s5wCsl1sa0A8kio=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FsQKyicQm2Gy20/5Ycy5XlkSGrwOO3UACm5zHHcSwF8m6UrFkOKs9/CT0IAI5uMVf
+	 Wj6bRCW2pAGeSvddNZWXf1XcylWcs/r0jZY0A/7Skxm5lY3H87RRtuvlTzXOXenFz3
+	 09V7C2efEml5ZnmuyCzx8qr4vN+WD1enuYOeNQhDfNM7x5nE/2AkV9aywiYcAVi+iP
+	 q+y6AnwqlF44cIJWH/1alVfrefrn+AZIIIOdoh7dpHA7GdfuYCMAxBzXujTPe6/Je4
+	 8tfT5gJ3BI1OTO8yahVBlTO3E6ubjZOsJpLCuer5G+wNCgyQxRRO6+9vu6AFewC8er
+	 TKulNFxcVBjgg==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.ams.internal (Postfix) with ESMTP id EB36C198003A;
+	Thu,  3 Dec 2026 17:32:38 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 17:32:43 -0500
+X-ME-Sender: <xms:Bu4RayVPn_H3mJj1lrZxOlaORRYjMZUUZlFRkcUEQSZJCQI0TXOCNw>
+    <xme:Bu4Ra9ABfWDzIrsdrmjBu49_uaDJ9_Ud_0nRXbtgiUJwprZJhrJAuXBenLYRbflj9
+    08FfEoNuXUXyNYlCGReApgwTC03id_5VB5S1KmV7dsCsRp1Nnd-nzY3>
+X-ME-Received: <xmr:Bu4Ra9gsB3DqnvjQKlwgAXmn9qWdHfLw1BRsX_h8wDUMo8T53XnLPki3BxQ>
+X-ME-Proxy-Cause: dmFkZTGqLs8mAEv0xxh1mx8rgqxF7XxYxBEDrAei/x5K+DoyDTCXl2LazGw/aE0cZIBDxh
+    igD57H/rcwQ66cRjkrVB9Tq3jOZSjjvYR4TTEDE6BP1v+LWGOL2H8HkIZLZWrhOeFxt2ia
+    mDjO8u6NntnlKGza7Ku5GwCFK5bfm+qoO3ijaCCIE51A4Y6yIofGlkz7nZOVq7Z1wX+YgT
+    Y1ZpfI2fq0IUx/NdIoAcbTaZWeSm2qAzZ0crcsAH+fVhQrbYfNhPWbQ/04rxPcO70S2xLj
+    8Lqt12dg2PxfcCT8A3PKCaAzNzeQSOMbIBVOflMwsrma2kfDTHQVs3ONpbu84degiYhpGC
+    1LTISGxer1z18+j6KYJ0poWJA2NnDw4osTAS1TwBFsYzWz73DGJiO8s8qAgKcr1e6w58do
+    YVvXLTHcA8lYTRKZUMsveCltbWoDKDX43TGszXWJCQLhm59+p+cbSvNi+gZh3CUP6zh9wx
+    mBFG2D7SAmbbMgVRWbEq2rJtgt15to9USHcpx80toGdXFFmtLmw0ABxkFU+ve8tGjSMEBd
+    GZ0j0xzsLSdKzk71d9qWWdCUL69PWev6+AalZ3svycL/y2bwj/05jvQt8bbbZkgzvI7w8F
+    t93QhoOTJJa0cESm5CydllK/zVsZ80wX+cOoVihRY7sa/kpObJN+dpHUKusw
+X-ME-Proxy: <xmx:Bu4Ra87csn5iW-rfefKxnJRj_Tj9wxp_7cFi-LukAmXhByoarv3Fjg>
+    <xmx:Bu4Ra_8zVfh_jnRypbRB1aLyewWc2g25V6icUMDL8w3GGZBW_zbHFA>
+    <xmx:Bu4Ra7_ysySCw31d6MGC2VAUkG4koM4aHKrFB0RdeGd1kjEycBImbw>
+    <xmx:Bu4Ra16o-DCMrKxNNSmb25LWjafvVcubjp_C-qeUUnFhKtrvC4MwMg>
+    <xmx:Bu4Ra_UIOi6lqc3jUKov5_H8DiGF7azP28HXbCB1EJ4tFfrhi5Inl5FD>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 17:32:36 -0500 (EST)
+Date: Thu, 3 Dec 2026 14:32:35 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Harry Yoo <harry@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Dev Jain <dev.jain@arm.com>, Usama Arif <usama.arif@linux.dev>, linux-mm@kvack.org, 
+	kernel-team@meta.com
+Subject: Re: [PATCH v3 2/3] mm: page_alloc: make the high-order watermark
+ check honour ALLOC_NOFRAGMENT
+Message-ID: <axHtJTlj0WDyXYf_@shutemov.name>
+References: <20261116125103.2894162-1-kas@kernel.org>
+ <20261116125103.2894162-3-kas@kernel.org>
+ <sashiko-outbox-218808@kernel.org>
+ <av8GvDahjRIKXUIa@shutemov.name>
+ <awh3A3CIwxL5v-1K@thinkstation>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awh3A3CIwxL5v-1K@thinkstation>
+X-Stat-Signature: cgx1kab1fgfh34n18dww5uaardaswxzd
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: BEB3418000E
+X-Rspamd-Queue-Id: 50F2EA000B
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1796336311-947171
-X-HE-Meta: U2FsdGVkX19Ic+MrYSlW02jhc+3Ev1CJizhPtjnVG3gya8VTL9xy+g6K929rV1M0ja/2ljbpdLvsR18vhG9kbyev+IzGzpVofHsysWVBOx+QXAx3fQ6UbA7axDhT0Mej5ufVRhdxMa8+5RSKHF8UVPWy7olf3Gl1R2RAvpWpWR2buO8hqF2lxa5nyNOywpCB7oJDiO+hi12QqUBd9EPwswmb40a4rgX0PGxKZg8Ux/rR5NYT0s9qmKULSgU9WYDqOXks+smwebe6K5I07ieh9kUWE9JsiiKI99JgrOmFGMdMaDDoAJSkt2oTrXY2ZRFLVsX8iJJFa3//i0AyS80925jTyshiz9NKgFrTATlP/Wa05kIxTp+sBrZR5FnhEkcf/m1H4LWplcl5sAsHAouO4uXQ8g1PCNoX/IDiIlDQsXUNz1jeTu2mu2cds1+wh5mseFpaHvr9MZVDm9/yQe1ASozwq1250mSbD6B1UhsxvX1oPkumQJ1+DqTmtYAmNStKeqrBjg/tz/d36y3jcVCyd3ECXmA0S5n1kSYwt+D8lWCPIwcqfW3PemWcsQDMkLWce6ndmxpxOHrYXVqRCNDvYLvKmAjFBLJC4tJK12m/AEVhkZc+Q0AtETG0V6Yf8iV+jTFy8xiEVWF2+yBxOLTr/RADabXCH6eniRL87ssFoNH0ONGYd67xbrSc2V8anJG/SWVyH81X6xfTRIc8MtU8NQqrVPdJTWh86Hpeerz25YQeuEsnVfdhhVviySFTqEtR/KjrqYvhMOgdOFia/hQq9MgEbWbz6vqMSwCH05y58ddlqAYngPlqAozQN8BHuYPhnyeWE3fU5lMigfApf4PxaHBCI/VBqlpsZd5dMrZvp3NBFyvcX31kqc406lIbwg8FWCkbXSXDc5nf7zHkYD+ospxJ34X7noyVRKsIk3MTvZwvZV9J0irmfyQjKhLfezBa4Q/SdetNGfD+bpJ78YA
- 9Idun+um
- 43raZm++dXbpFl9S31H+6T4Tc6u5XE11dCoAPHGOIj6M0ihR4NHV01CYGX7zRSLleb8rE+QkZ9T3b7om+Rf+64e0jLjKhrbwiQlPP6cJyUm3J0IO+vgxQ3htvmzUDvBon4CepXLm0ha3AEz0jPHiGZiQNfXcis0ergHhD0JouGrK49vDE93ZDBG5w7md8KhRQMvPG7jnotQWTAvRGgzkPY1ZBhghL6Y7+troGWR13HNUEICK5UX4eaf+4wkEfHKfU26E2JKalQFXUw3HzxZh7VCu/FT9AtxILY+lAA8/qdtvk2bsXlBBT5AJ1fZ88uhOA742eO8LNQ07MzG39lnwfu9EiyJVfmklTg8iL0+zt94dRJ1aNIybPVnVfKRPL29p92D7xzViNDYSa54p9arx5VCRr2w3NatjiHiPvWapEf9U0yXhkXwVtQ7CJcdGGQ+4zSWpmwI1Iu6BB9LHe+SGcZPS6pi186WuA5BnfWsv33qHCcHI2ZMNK8+rf6OBouS6zZa+a0N7fM4gmG4QBG2J39EDyHzXfiUenjIQxr/n1+tbVRU/k6vQ5ZfSQdC3t5bdhWv5swrhse/+ymjYVlK/J6ksbbXeOWZwAP2RAn6edBnfUOCAuG+NGVIpqSmg2HmAoIe7+lO/gUhoAWgTe7yXNoUKfcLlEiYgy/ACRDXusiCo9yV6XU8xh+v3sb9S6Dk43GpMfIPVfVog0DO/L+kdQhkx3orkq6IdklHcm0qbUDHeEbbgF1cI8y4gco6o4ifUow2N7nrjF8rljJlj4JsLi6r0elu8y2nfIKvV+RudTuxcQI1VhxqLH85SY6xze2C3emE6htv05nb/V4Bq64wfJYAYeF8pmEj8YKH/K7XtrTwUtzMF7ikNt4rYIy8BQyDqocEkoMbQaDqES39WB/+wfn9jym1lqZ6M9BpeW4+RFRdNNfHXgvP75BJ7sAry/9umZ6AMN
+X-HE-Tag: 1796337167-122236
+X-HE-Meta: U2FsdGVkX1+GHsjufT0PXohETAebmgeFR7H3z9J9YrtD46lZAnbDqOOkIdkA0dk8R6h2EkYfJuH7/pWBeQg0JrlKwNU44OSDqhjYAF60Xb7ZSVwyQygWwAAnZHMMA9vRXBthbm5QQgHj5FU7hX5Oc2qwya+hUAtVOhmOr9rQUH8/rpLros1I8J/nQD3mDVR/TckpAYnuzeHHWQVIj/MbnEPI/oybUA6Qb6ZQN8DB6SNFn7BhTM73DlO1qsRQis9rTWQrThBEuvIi/em+sE6Aujj2xr8rK87vfAkyF5sJwETbi0oWiOAjbBavlFnHp5rXeB/gZHKAlFcgOLHDiacLLqHTYlcXvb6PIJVtGohCpEJZllctJiZQZfgKZFZWYc8tNHH+esiz6AlPC7raiFmwxCgk+Qr9kXQ/sbApjGX8YFpL+2RqTLViCQXH2sCcsV2EezcXDWpVJ4QhyZIENhqOwedCxtz3Pwr+hz7uZLneYYxHTzQd2ezWnfXvew0d1GmMmvPpeO6oa5Ey+tkuA9GXRRukTOY3aZJOIR2jnu4fxkJ29FfKUm6yxJVZgbuspx+Qkf2ppz5YcPMM1tdqx+V/4DohetvQG+qfdk03BFbCjpS1ek3OPmlqx98qGnGXs8Jb2MRkCDCRzLyAGlKFIfgsuKCCdEnSMZJ0Rfgqrztqygk9omakevjZ1NL3Tp45pWFI+Hv3tIRGhh33pmOo7pi6KN6aWJzXDbo081W3PGtgUxFtU+ogRIG2Zypncls1VmQXKnGMfkTRkFO7SMFrAfmPJ0rbNVwSgUto5+TtVFvtC6dvbqhXoSudYTbbqmyHyNwVsPUn5EjN5/WNevkInDFgYB44d+8K+7W7SzgKxJbJQ9dWCNDPT0D+RPFUQ7u0ylE+2cSWvHbOIYzzRwNVD/7iVr0Dkn46jpPIcIWG8fVwEKQjtZnEE2TqCIqmfwqRH96TgSdoWmVJc9xVHJgiXuM
+ 4iJRivjo
+ Zrk9RXnwC3sbltiXrIg+7APs68Y4iMJHDwPjRdsd51wl61L61G24UIPKWZL4Wr/FRuw2yfRVq2STp/z3Tvtt5khCsjlHFzlLhrTa1sqxpCr4w4g6gXxQhyr8pwM53RZwzLPBCpvHACFYekqoWA3VARlyiH6VrqrpasyP1kCx80XiE8kUkOE/9K1Iw01drg2eACEI++c708jouSKSe7jBkpxuMwcjNYdLmhrrGroXzAlkr4wZu3RiRxZi40eHFXx51aP7SmrALCWGoOnoIVmJHPH7E8wGRlWoGKSUzZrFGL5zAuLISTqrOdWnnj4dukkUbnbTbPMl/bDI6cQ8eBrYkogBy9jTCOPJ0aP5sVvB5egFIi9cjYXFR0GdlTSqZQ+KDGoE1aOU4W0epMHhr15hebOFaBYVhhUgaOe1jbF8gl6hmNpd88WS9a1YDWYinLnTRl1lMV+LlV6aSMdQrQXn2ihIk9a+H4AgW+rfFY3jhvmtXI5D4vf3VPnCEdDoAlE7qICfv10PrR2Wa4BKguAtO/DhE/HG/q8jMqhujg2FTMUPxxR7KH+tbL7t+OQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,57 +133,41 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/mglru: MGLRU and LRU-refs helpers remain in
-  include/linux/mm_inline.h
---
+On Thu, Nov 26, 2026 at 06:39:42PM +0000, Harry Yoo wrote:
+> On Thu, Nov 19, 2026 at 02:25:10PM +0000, Kiryl Shutsemau (Meta) wrote:
+> > On Tue, Nov 17, 2026 at 12:51:34PM +0000, sashiko-bot@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue to consider:
+> > > - [Medium] mm: page_alloc: should_reclaim_retry() counts unusable
+> > >   migratetype pages
+> > 
+> > Not a regression. should_reclaim_retry() never filtered by migratetype.
+> 
+> ... actually I had the same question as Sashiko. It's not a regression
+> introduced by this patch, but we might still need to fix it?
+> 
+> Looking at the hunk I was going to ask "what guarantees that
+> should_reclaim_retry() doesn't keep returning true when it should not",
+> otherwise seems like a similiar issue fixed by commit 4cd78a2dcfb ("mm:
+> page_alloc: make defrag_mode retries follow the promoted order")?
 
-commit 70cce79e82aba13eb665d2df32d86bad5be87398
-Author: Kairui Song <kasong@tencent.com>
+It keeps returning true only while reclaim frees something, as for any
+non-costly request.
 
-mm/mglru: folio LRU refs based active/inactive number accounting
+At order 1-3 that is real progress: reclaim backs off for
+compaction_ready() only above PAGE_ALLOC_COSTLY_ORDER, and that back-off
+is what reported progress with nothing freed before 4cd78a2dcfb. These
+requests are movable, so what reclaim frees is in blocks they can use.
 
-This commit switches MGLRU active/inactive LRU size accounting from the
-generation window to per-folio LRU refs counts, treating folios at or
-above LRU_REFS_ACTIVATED as active.  It adds folio_reset_lru_refs() and
-batches active/inactive updates during page table walks.
+What they miss is compaction priority escalation: should_compact_retry()
+is not reached while should_reclaim_retry() says yes. That is the same
+without defrag_mode.
 
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index 51e896d4e07bb..e198456e0607a 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
+Filtering by migratetype there would make them fall back while reclaim
+still makes progress. defrag_mode is meant to run reclaim and compaction
+in full before falling back, and to fall back only to avoid OOM.
 
-[ ... ]
-
-> @@ -322,6 +342,12 @@ static __always_inline bool folio_test_workingset(co=
-nst struct folio *folio)
->  }
-> =20
->  #ifdef CONFIG_LRU_GEN
-> +static inline bool lru_refs_is_active(unsigned int refs)
-> +{
-> +	VM_WARN_ON_ONCE(refs > LRU_REFS_MAX);
-> +	return refs >=3D LRU_REFS_ACTIVATED;
-> +}
-> +
-
-[Severity: Low]
-As reported by David Hildenbrand (Arm) on v6 [1], should these MGLRU and
-LRU-refs helpers move out of include/linux/mm_inline.h into a dedicated
-header such as mglru.h or vmscan.h?
-
-This patch adds lru_refs_is_active() and folio_reset_lru_refs() and
-expands __folio_set_lru_refs(), lru_gen_add_folio(), and
-lru_gen_del_folio() here.  mm_inline.h is included widely outside mm/,
-whereas these MGLRU helpers are only used within mm/ and mm_inline.h.
-
-[1] https://lore.kernel.org/r/1b88fc30-a3d9-473c-92b7-701cc563be1c@kernel.o=
-rg
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
-8-0-64f81c876c15@tencent.com?part=3D18
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
 
