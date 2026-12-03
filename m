@@ -1,147 +1,152 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EE4A606A335
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4AF1606A334
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DOG6Tcz5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t6KBlf4g;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=y9WHbtiL;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zkn+wYAE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uAyL1xcB
 Received: by kanga.kvack.org (Postfix)
-	id 537806B05B1; Thu,  3 Dec 2026 04:58:26 -0500 (EST)
+	id EB6FA6B05B2; Thu,  3 Dec 2026 05:02:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 50F6C6B05B2; Thu,  3 Dec 2026 04:58:26 -0500 (EST)
+	id E8D406B05B3; Thu,  3 Dec 2026 05:02:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 425036B05B3; Thu,  3 Dec 2026 04:58:26 -0500 (EST)
+	id DA3E06B05B5; Thu,  3 Dec 2026 05:02:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 190B26B05B1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:58:25 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6AFA61605BC
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:58:25 +0000 (UTC)
-X-FDA: 85502221770.24.125908F
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	by imf18.hostedemail.com (Postfix) with ESMTP id F23591C0009
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:58:22 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=DOG6Tcz5;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=t6KBlf4g;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=y9WHbtiL;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=zkn+wYAE;
-	dmarc=none;
-	spf=pass (imf18.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796291903;
-	b=MIlOtGyMOCCTiFMscnd7yH4AA0Q4y4HffT2Kj11tqu8bkuuVTRjZLnacbEtgoQolRiFKJe
-	455tbvA/PkBdRM0qPXKI0lRbOWemmpEMBXLTHcDbrwqoJyagaVRoEtw6Bv4XY/2iJbhwI8
-	Ql8Y26Ypl7mwNYxgxEbMCmG6WUDj5mQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796291903;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id AF0426B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:02:23 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 11AB11A05F2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:02:21 +0000 (UTC)
+X-FDA: 85502231682.15.DC3B663
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 198CD140010
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:02:18 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=uAyL1xcB;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf26.hostedemail.com: domain of shijujose2008@gmail.com designates 209.85.161.44 as permitted sender) smtp.mailfrom=shijujose2008@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796292139;
+	b=Tb6LShVghnkeaKDr5C7rZ54E/WLjs1QEvG0di6VRA3hbME8iTUL6xEwJjCoQB7zZMHhprx
+	AE/M3cGvQ2f7qkNTNr5rajthsTQZqtfBpr2ayOwMUHJ8yXzNpFwbUvw8mwpVcHXEodjIJ/
+	6Bc83KK5Ilyh8guDTrDOLz344mfkS1Y=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796292139;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=HfPF5+Gv0IFkD3+5YkJ7TIqyKhzwaodhpy3DEBP44OiYV1uzJRe7u1DVaTPvGsG2C6Re2I
-	/hEp+1RcGK1oWGWN2Py4uepy8mmmIz59NjmPhq9gcRVgjXa0lleAJfuqf1XhQjJUkFuYrG
-	pQqD3IiX17nS4TB7Xvld8jNQK/LsDYk=
-ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=DOG6Tcz5;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=t6KBlf4g;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=y9WHbtiL;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=zkn+wYAE;
-	dmarc=none;
-	spf=pass (imf18.hostedemail.com: domain of jack@suse.cz designates 195.135.223.131 as permitted sender) smtp.mailfrom=jack@suse.cz
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CCC7F5CA05;
-	Thu,  3 Dec 2026 09:58:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796291901; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=DOG6Tcz5dcR9CVKi/M1s7LMiB8ngVV090L1rR0+3+QKgwLpFaP8hG0Qu7r2UrhsP4Iu5xo
-	oOD10PB4SIW+5wWcF6OjTldmADEa0/Wo24T3rijleQPQfSMAJMSLOTHlxWPecp0m9UMEYK
-	svNDBOQGaVD3ZxNB57krsOJY6OLmFzo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796291901;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=t6KBlf4gQYw/HWELL0iA7clOphGs8xPlCETPaZ/CARrnsgn6qrTZU4OAHxBMhAZ5AOaqUc
-	jmeNJvvV1Ew44nBg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796291899; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=y9WHbtiLLNsExW4o1kCvXHMB+4eBNxntkB9zrtmck+EAw3x20e5SC1GQW199KlQboqDvOR
-	FihpIrFx1iFfDz2tf2IMQvJ8uKglrnkth9eZMZuEZTWxDnESIvQHwQwWG/ymumCqHZb5kQ
-	5vkqyfbRFyjU+XMxSFPYyUlBG7oOKcQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796291899;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=zkn+wYAEMKdTnYYgnB2HokbSvKM6dX+34y+0ojjJ4KTJEkh3Twf4HGgsicoHtgAkvs76dt
-	O4FevU0yQcGQ0hBA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A0F311348F;
-	Thu,  3 Dec 2026 09:58:19 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ZNkBHzs9EWtFfwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 09:58:19 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 337178D7DE; Thu, 03 Dec 2026 10:58:15 +0100 (CET)
-Date: Thu, 3 Dec 2026 10:58:15 +0100
-From: Jan Kara <jack@suse.cz>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org, 
-	jack@suse.cz, david@kernel.org, axboe@kernel.dk, 
-	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, 
-	tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, 
-	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
-	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, 
-	joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, 
-	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, 
-	shakeel.butt@linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on
- POSIX_FADV_DONTNEED
-Message-ID: <whn4cxqhnpqrmctzikfqjmjckt4elijgma3ulj7smxyd6ta5u6@pws3o7sb3bey>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-5-usama.arif@linux.dev>
+	bh=JgeN0v3BiG4tivhQ9bzmQrz3hKQ3K7Y9H1E5W7VGfyM=;
+	b=JzUp0R2keFiiX0mz4PwfLS3euzAlWymiaowCllDMzM/sa8FGO8q9x4ncb6mAIpA9nBwk49
+	gPgWawU7Fc6eQD1F5DKjuuLDt5oep34KtBD6YUmtsB3/W4FMtG//upqC+KysE46GIdJMW5
+	aTyHfZKBnZyP9CFCSZ/t9tokyNXUu6A=
+ARC-Authentication-Results: i=2;
+	imf26.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=uAyL1xcB;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf26.hostedemail.com: domain of shijujose2008@gmail.com designates 209.85.161.44 as permitted sender) smtp.mailfrom=shijujose2008@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-7190d9bdb2cso8672880eaf.0
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 02:02:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796292138; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i9Y3O51Rq/LLXCAvkZk+qRc1qLPC4jASfZnFsU8nBUPlkqLv2Gr/SOH7cX47kkphGn
+         Jb1yyZZW9saAuUOtb6TD1PWB8iDoV1kxEoppjvSBz5M1oOrVpYeAKsZvbsWZqq8Xf6vz
+         ABdyUDuHFqCJ2Uq/Fc71TCEnkZihWvBTpUvVCwJTjscuXVui4RtPql+3FhG2A9mPk756
+         1eFi9Nv+Wsf8azmEo3LRkhNkJbgcsXVGyCxy75YFR+e11S1nr1RvbLXWr1E2pbjpyL7e
+         rGnGFLinNid8Os5G1h1TM5GGvwadYauDxhhrjZSXRG0JUqSxn1SeChtROidzrNPU9ujV
+         QJYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JgeN0v3BiG4tivhQ9bzmQrz3hKQ3K7Y9H1E5W7VGfyM=;
+        fh=2MCvGkRLxgN5MiqW18WPjflJhIRx6SavnivkSlDnDTw=;
+        b=Fj/7ZtygV6WJX/rCnRKtZwlJk0UiizIinRnLkGVoS+J/nhPKExhlPGIpfF7YJk0hcP
+         bXejKCZCWhxRY341Oogc2RcRc1iEx/WUteubcZ2M9C8YywHHSugx8fQwo9t7UYW32ePb
+         t0gNosk6Cc+Xoq/zVL5yLfRzRCQcCXezpRUyI9JDlm5KKtHZD6aEg1fDEOFXMvvg9X6S
+         7cP4z51fribLmFpOlWdNJTog2sr6WeB/lsRypoU4loCTAXpI5xpPCNcGLl+Vi6RfFCWf
+         KKshaPOHLRHq2s5TmGTfUrc9IrxYHF1X8y3FByAs6C6mxA5CWzBJBTMsQsBClWG7T1la
+         QErA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796292138; x=1796896938; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JgeN0v3BiG4tivhQ9bzmQrz3hKQ3K7Y9H1E5W7VGfyM=;
+        b=uAyL1xcBsk0GhwnJK1E4H09t63dO7QbNlTfxcO2gxWwfVOCU4MKLjXIL0aiEm0se9L
+         805Wz48Y7hCrb9juro91ZdAquXW4JzNZxs4r7t35SREGdIF9S5U16qsTY6+vpR7B0+Yc
+         N7b5xWowWe7UW0hYelEp0PKB8yWQ+r0VblxSuMXShl/m1Vjiw3FOkhqpsa3WYN3C8wnl
+         DGaDVKLR1c6ZTY3b8zxHqAQEI/1TpvYjO6mPZbjpCUs/7HZgG5ylPdhTWnHmOJXKP8rV
+         h104sEk2f3I5WMn1WxklppyD57jxmmyZrQw17XIYINXNH+f8sXNo8kdoc7ay/OwOzW1y
+         uUAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796292138; x=1796896938;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JgeN0v3BiG4tivhQ9bzmQrz3hKQ3K7Y9H1E5W7VGfyM=;
+        b=y0IS+AZAG190qFWlnBSDMK4nUPWQ2ozo/5/A6cT/Yl+mEfUpkPR+rzsbGwJTyNxGNV
+         FeVqSjkLjk4VIx4F9W17e0wWrNWZZCJPqwrVKb20+gz5INohConqR8Le93IFZVkkktty
+         lcZ7nFG2S4+pweopJBcq7GXPmyfj1Azgg1N7MTqHVOG1qUDQ2OvnLgcwFsKU8h2k9luG
+         Z77eUJSxZuOwdzsae6Vcc+zpzC/w8HktPBFNcJPZrkrhp2x/91iOnyujMSVZLDKAnbRa
+         tCtYnvbsAEDOGQjLV5HWJzNn6m1dDbglE8x57tHHYnu39Hcj1Hw48FjGY3J+LuYqSAGG
+         76bg==
+X-Forwarded-Encrypted: i=1; AL+hErF+DqbdlaFdd961tBZjlwezTUarHOIW5AlLUfdNuoS5DmH749ynWdcsAk0O7yJyzicDvmqCFkL7pg==@kvack.org
+X-Gm-Message-State: APuU4Z/d2EYb38dlXQkY7Hawlt83TE1gIBsKmqRMNglV/KtHFU5TgAxy
+	s0iaBOBvvR0loz42sqAfWjqr+T6tJTInqmnplXoGuW2YU0Cojc7b8gUjatlxarwgK3GAiUKXXik
+	ASp8efvteusYBkDq7bP6z3EXx+gPQ82Y=
+X-Gm-Gg: AZFdTZdJVBFplIoMtcGWLvcmslwDGiGIpT8WawF/xZ03DOIzPjyZgwJLkff0RQp8B3D
+	Rq++KE5rYoB3WxXB23s7v98p/ZDYn0ldwu19rlyYVz56yBiJJzeHIIQpZbtJAqZQzMMBgfyPo2c
+	jglmE2n6tJYHiI6BBUEOu2zmYpIrDmY/xvXZkkWGqVs3ncHhvmesB0hzC0/0D1/lWtoKvGzhk+D
+	JbUylLFfJtKj4DJxUjZnJ9AbydzI5cIy20I3P3uw4svT5z1S1HhEzOZg39tcv2PA6wFfVynnTtO
+	zjzEpwwJF+wchfHgRqyS0aeKradeUHi1d1RCkfBp/9IiaAohGGMUHrJ5PNEgijCe3Dn0L35f+x1
+	rQZwZDBptYIjatCPQ+6Zb+z5HFWpHTaXKdjpe
+X-Received: by 2002:a05:6820:6fd0:b0:71a:f390:ae61 with SMTP id
+ 006d021491bc7-71b39605c7amr28425794eaf.86.1796292137990; Thu, 03 Dec 2026
+ 02:02:17 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202142513.2951661-5-usama.arif@linux.dev>
-X-Spam-Level: 
-X-Rspamd-Action: no action
-X-Spam-Score: -11.51
+References: <20260726212812.89266-1-shijujose2008@gmail.com>
+ <20260726212812.89266-3-shijujose2008@gmail.com> <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
+In-Reply-To: <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
+From: Shiju Jose <shijujose2008@gmail.com>
+Date: Thu, 3 Dec 2026 10:02:07 +0000
+X-Gm-Features: Aa3M54rwuvp3Yux4sfjS4cn9kWSWuinTU9-N7lwYDDtX4Iv6R5gc_B2-Ak7Qwj4
+Message-ID: <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
+Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
+To: Borislav Petkov <bp@alien8.de>
+Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org, 
+	dferguson@amperecomputing.com, linux-edac@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	tony.luck@intel.com, lenb@kernel.org, Yazen.Ghannam@amd.com, 
+	mchehab@kernel.org, ashok.raj@oss.qualcomm.com, jic23@kernel.org, 
+	linuxarm@huawei.com, rientjes@google.com, jiaqiyan@google.com, 
+	Jon.Grimm@amd.com, dave.hansen@linux.intel.com, naoya.horiguchi@nec.com, 
+	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com, 
+	erdemaktas@google.com, pgonda@google.com, duenwen@google.com, 
+	gthelen@google.com, wschwartz@amperecomputing.com, wbs@os.amperecomputing.com, 
+	nifan.cxl@gmail.com, tanxiaofei@huawei.com, prime.zeng@hisilicon.com, 
+	roberto.sassu@huawei.com, kangkang.shen@futurewei.com, 
+	wanghuiqiang@huawei.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Stat-Signature: iqby3hbgi61y3yrfiy355czqfe58bs3y
+X-Stat-Signature: baqudurnd35nn6zfmopdq6n63nd89t4p
 X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: F23591C0009
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796291902-665867
-X-HE-Meta: U2FsdGVkX187ikZ9JgZMJm67udXQCC+MHvlqkwGdOPKZWmY7/U/TOk7pL1gUTjeIVrP3vPFRLmLcK2saNMp+PnwRixhmHWS7yQFppI1sxqmdwqbX/zT2jZoCyh36y9GcemNikhs+z6lcA1WHONR1+No50xnA8na7G0OqWZg+X6Wcx2jaBAml7xlg2IO03jLnjunH1VjH8oUpa7fbbnGwVkRvjeYAKmBG4ver4moN7jTm7qN0GY02Oy+2h1BAxdFayAuuZExkAimynPm2Fk+ODt0BgVETHKgrMmF95JfQOJleG6eB1eN03n9ZYRi6HWtDPRk/aej0kODpDuyenz1q5KhAKfHytgzdfVjYEOM9pUX72sVEy6lj3gPDoCYCsxrboJGmTZ/8Eilu2XRx5tdixiwnGhxBk2izluFA3ttOJbDIo+sXonvpw/omH2qjgZiA+41rIWXZi427sJJu4MkgUctawDKT22GApO3DABRbK+EmTjrWsJJfA9CPY7hFv8BVzr2Zr9sOs00CBHomafq4oaeVQV9q6ZEaLGQey58ZeJuDkFD2s8e46sA/Q74OrV6Si4UcikooA1c4UdmyMTBs76ZcgOSthYlJJAx4v/QnxLcFElBXpIsCS+4RD4cR9KhXUr3QMjuS/58a1PnOsStAcAue2pwIjD2FMxvCtQKeMK/anefopSKBSCHUu6DCclM7uEqLhbLYmR6quCxfXoDhMbrAjOnbpndyR1Xb6WG1ug7K+SG13eJ4Zxa9e9N2Qdf2EUG/4+TE5dkfh3vmcEcTAStQBqEaO7ZYAnAIIBA31gdEJDsNrci0+MOKHen01wcrku4ixRSpo5id2R8wj3Nj6Zr6gu2CC9zkh3OAVYb1+UkddvPdxISMm4EfBiJnQHMsV7wVNUyXvRyxj7AyweztEM/UhfxYKSefc5baZ0b2XCck2pSBYl0eXxNjDuTeLl6m2srD/Hg5oGUj9+9BSjp
- LmIRyXuE
- UBnRyLqguZH3XOYMyAW6vM+c29WigVMO3UjQRsGoEThiaNrF6buurwc9FkrxlN0xmzZT35TMso5yEQo30WMvxoN8Bv8PfmMV+zmQpRcW8VmqJPpXxV6Tc2Bw1V8ohsu5xenV/gU54OZJbGkxk2ZKAUJfon1jYN3JLbl0wQ3dVXJARRHpjPXKNpnadAcqoNehB0s3sf6QQ6tYbcLrMQF8+1cn8lw/wp2fuab2KrnRbm57SphXObbb1mZRWBL+Tin4f95nXGyuGnOJLowyayUL6j83vn/o+Om6kPfH/NE0GKbqWN84DW0qQOle+qv+SrtgDOoQsMiloptpa57zuLUS0gsQIEA2/LwNAWHD/fbJ7gzzSKEBfnm93CDsYWXu8tclsKtBJHbF/bYZVVYZsDE5Nwtpof2NI8I6UOhe9hpfMHOcAAAztTvARvIkJmtOB9yMnqZERpu/0AcH+wSkF1X3/u55Q/u0xwXxZFQBE/wxnYZ9qZwgqd7s9POiuWn4SMM6vi2/q/3pYTD7Ko/tF4Rfof4QMZKOuDwdL9BODyb2YGHQYRgCMHXD6rCh8MSEbieDHj5aaXal8OSakLVxIZ2l1cEj5pGwlcpIanh7TU6SUYPULztBxXr0U2rajG4p4yez/OBPl4foMFZ8ZRRM=
+X-Rspamd-Queue-Id: 198CD140010
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796292138-310789
+X-HE-Meta: U2FsdGVkX1/cnewBEMBYXkNgF9D28LgfwqxfUqkgPavj5yOu0AhMH31HYl/UT3+HVlCutVwTR/2i0l//h1rpnavdhGD5GVhUdjYzQTfJowFQc8k0Hg2GFnNuV6JHBh/lXQifYWJL5Hidtk8JxNLEoliXBP+Aa1Ke/97XvtIzE7CFd3SM+YfDfqnzfmR+wllLeFzg8heW9vgJws/915F0Izb6JSnRQkaDPlKIc/ka7Ir0FSzea/VQPBaxHfj7MNmgHf+ZAvMubiVYfEWKyc3fS1SpW728j6g5jxjEerkBjZAlQXMtyBoZOGItiM3DaFry+zRN3OB4PZPwtd2VSkqDKllyPC7qLN6vLZZu/4cxXli1wDdj8P4T6BZqV17PJ2FMBLKQ5TdrioxNyvW1ClFweve+jYQQvL52b3X2rmyvCZzwcSXSWcyqpadj0monFd6exOuhZIuYG2r5bViw19AgN2Q7iJViRUvwm1G0jN0yINRGIeIF5tpQGRhY3DSKESqcnrUjYuhWF3FuWZoSs43DqqksO+SLeD+27Z3vgjmIhz1UjtkMIjfKS4VQF4niOnOygmcMOnH/iTllcFhF+NscrK0qGpXFzYr77GNR7X6LvQD5Ors0KhcBQTbuysVyKBnoz0Ezw/auO3dtTUQD7VZgfqruWdplCAmzSf6GiRGKcBLcI9+isacrvihaO1Ip4EmFGw7Bb5R+/NC06hpx5nCup6smRuX43AHUbizGYeVUcAApDMh8CrJQB6AGvHnLCdqiwfC8HbbzcKSxuhQJV7ddjzQlGkWK6qK798l7gUUjtDEae9+161F5PyaVYKF741n73o3slTfh4NNh3V+/95DSRrXK7wgO9HMDtBt5XEAvxkFCeXAOlU9HPM2MQearLJwwE8R5BuwIt9uASyiCVJG5mg4lU/nuePaLCoLnjrNSE3J+5g8mFcTIjJ0oaxaLbZoKtnwFzjInQ85dQXS/QFf
+ xl8YU9ft
+ Kj7ineypgHwrZ+4LY/tAokx1VDYdXng1kNd5ON51N6IeRVHdt2SwWvZpte98IGNLjofT1tP+Xi8CSiuj6a24LhS6udNnb0kVx+RN6wWt59bzodGGBjrqTWVaMItKy9AiQDkLkMml7GfA5xDnsUZ9eDXvwa+GEjA5zdRtLWcA4lgepR+fEwF+cXGDcIUMLJJBDD9dq1p/Zx2C6OcxYb4OjIDEoO+O5396mQsis5hLVFHjieCJnyvYyQ+Rf7K+JDnmV6e6j6qmOp13YjYsfMeS2eeT605SLUztObzlWgZGGgZwptEUZCrN7S800eAw1gRkSNdRuffarEYb8ZbJdhil7dRnSfEPLz10dERh/dZmUCnvYqsC8FXPYiBO4vyGaqDQVvp7q6T21ln3Dc0a4gGG1HMCYMh9BWOZx8Ox28ZPUCJEflixkc07f4T/HrWMRuolG07eSAF+dppClVFDnpki7Q6R88De+QiXK/QeRrQDQJ/fuuCcORB+BIvVUoKyqNyUK7hN31hkkqTCCWvMgfpZ93zQizNjoqGdL9krxEFSUwy6K/nx9z6YAbw2ijheJn4u3kFEsC5hFJvcWeEQRgRHZ1rpviIKPAYEss7K/DugP+Idn3I3NjVqKEVfVS0PAs7DZJaAZHCT1vXblLZkl/BGiseTvby9QjXeb1Tu6akKDzWrqTuLoghYdqyd0R5gWitLlSP0/qHq4LwWPcpxh8+1kwHVlKzDcAOnhkYj3BgF2rgLFSdpD4W3KPj9khg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,166 +155,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed 02-12-26 06:24:39, Usama Arif wrote:
-> POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
-> under writeback when invalidating. With large folios one writeback bio
-> can hold hundreds of megabytes, none of which leaves writeback until all
-> of it completes, so on XFS DONTNEED right after writing a new 256 MiB
-> file left all of it cached. Syncing first avoids this but blocks the
-> caller, and RWF_DONTCACHE does not help writers using a shared mapping.
-> 
-> Mark the unmapped dirty folios in the range dropbehind before starting
-> writeback, and the unmapped writeback folios after it, so that writeback
-> completion drops them as it does for RWF_DONTCACHE writes. Marking the
-> dirty ones before submission lets their writeback complete in task
-> context, where they can be dropped. Folios that were already under
-> writeback and complete in interrupt context stay cached.
-> 
-> Skip the folio extending past EOF, which an appender calling DONTNEED
-> after each write would otherwise have to read back. Only do this for
-> regular files on filesystems that support RWF_DONTCACHE: those are
-> prepared to drop folios at writeback completion, and unlike block
-> devices, regular files rarely dirty an unmapped folio without its lock,
-			^^^^^^^^
-This doesn't put peace into my mind. So we "sometimes" corrupt the
-WB_DONTCACHE_DIRTY counter. Not good and I'm not sure why you thought this
-is good enough. See below for more details.
-
-> which would race with the WB_DONTCACHE_DIRTY accounting.
-> 
-> On XFS and ext4, new files and overwrites, written with write() or
-> through a shared mapping, were then dropped within a second, apart from
-> the EOF folio; before, most stayed cached.
-> 
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-
-...
-
-> +/*
-> + * Folios under writeback cannot be invalidated. Mark the unmapped dirty and
-> + * writeback ones dropbehind so that writeback completion drops them, as for
-> + * RWF_DONTCACHE writes. Only filesystems that support those can do that.
-> + */
-> +static void fadvise_mark_dropbehind(struct address_space *mapping,
-> +		pgoff_t start, pgoff_t end, xa_mark_t tag)
-> +{
-> +	loff_t isize = i_size_read(mapping->host);
-> +	struct folio_batch fbatch;
-> +	pgoff_t index = start;
-> +	unsigned int i;
-> +
-> +	folio_batch_init(&fbatch);
-> +	while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
-> +		for (i = 0; i < folio_batch_count(&fbatch); i++) {
-> +			struct folio *folio = fbatch.folios[i];
-> +
-> +			/* Don't mark the EOF folio, appenders write it again */
-> +			if (folio->index < start ||
-> +			    folio_next_index(folio) - 1 > end ||
-> +			    folio_next_pos(folio) > isize)
-> +				continue;
-> +			if (folio_test_dropbehind(folio) ||
-> +			    !folio_trylock(folio))
-> +				continue;
-> +			if (folio->mapping == mapping && !folio_mapped(folio) &&
-> +			    (folio_test_dirty(folio) ||
-> +			     folio_test_writeback(folio)))
-> +				folio_mark_dropbehind(folio);
-> +			folio_unlock(folio);
-> +		}
-> +		folio_batch_release(&fbatch);
-> +		cond_resched();
-> +	}
-> +}
-> +
->  int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  {
->  	struct inode *inode;
-> @@ -37,6 +75,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  	pgoff_t start_index;
->  	pgoff_t end_index;
->  	unsigned long nrpages;
-> +	bool dropbehind;
->  
->  	inode = file_inode(file);
->  	if (S_ISFIFO(inode->i_mode))
-> @@ -111,8 +150,6 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  		spin_unlock(&file->f_lock);
->  		break;
->  	case POSIX_FADV_DONTNEED:
-> -		filemap_flush_range(mapping, offset, endbyte);
-> -
->  		/*
->  		 * First and last FULL page! Partial pages are deliberately
->  		 * preserved on the expectation that it is better to preserve
-> @@ -135,14 +172,27 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  			 * file cache which is not what was asked.
->  			 */
->  			if (end_index == 0)
-> -				break;
-> -
-> -			end_index--;
-> +				start_index = 1;
-> +			else
-> +				end_index--;
->  		}
->  
-> +		dropbehind = end_index >= start_index &&
-> +			     S_ISREG(inode->i_mode) &&
-> +			     (file->f_op->fop_flags & FOP_DONTCACHE);
-> +		if (dropbehind)
-> +			fadvise_mark_dropbehind(mapping, start_index, end_index,
-> +						PAGECACHE_TAG_DIRTY);
-
-Why do you mark dirty folios as dropbehind here? Isn't that unnecessarily
-expensive? We could just filemap_flush_range(), then mark dropbehind folios
-under writeback and then invalidate whatever is already clean and that
-should be good enough, shouldn't it?
-
-> +
-> +		filemap_flush_range(mapping, offset, endbyte);
-> +
->  		if (end_index >= start_index) {
->  			unsigned long nr_failed = 0;
->  
-> +			if (dropbehind)
-> +				fadvise_mark_dropbehind(mapping, start_index,
-> +						end_index, PAGECACHE_TAG_WRITEBACK);
-> +
-
-...
-
-> +/*
-> + * Mark a locked page cache folio dropbehind, and account it in
-> + * WB_DONTCACHE_DIRTY if it is dirty.
-> + */
-> +void folio_mark_dropbehind(struct folio *folio)
-> +{
-> +	struct address_space *mapping = folio->mapping;
-> +	struct inode *inode = mapping->host;
-> +	struct wb_lock_cookie cookie = {};
-> +	struct bdi_writeback *wb;
-> +
-> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-> +
-> +	if (folio_test_dropbehind(folio))
-> +		return;
-> +
-> +	wb = unlocked_inode_to_wb_begin(inode, &cookie);
-> +	folio_set_dropbehind(folio);
-> +	if (folio_test_dirty(folio) && mapping_can_writeback(mapping))
-> +		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, folio_nr_pages(folio));
-> +	unlocked_inode_to_wb_end(inode, &cookie);
-> +}
-
-So as you glossed over in the changelog, this can race with
-folio_account_dirtied() which isn't necessarily called under the folio
-lock. Both places will see dirty & dropbehind set and increase
-WB_DONTCACHE_DIRTY. You need to hold xa_lock for &mapping->i_pages to make
-this safe, which luckily shouldn't be that hard to do...
-
-								Honza
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+On Thu, Dec 3, 2026 at 6:34=E2=80=AFAM Borislav Petkov <bp@alien8.de> wrote=
+:
+>
+> On Sun, Jul 26, 2026 at 10:28:12PM +0100, shijujose2008@gmail.com wrote:
+> > +static int ras2_scrub_monitor_thread(void *p)
+> > +{
+> > +     struct ras2_mem_ctx *ras2_ctx =3D (struct ras2_mem_ctx *)p;
+> > +     bool running;
+> > +     int ret;
+> > +
+> > +     while (!kthread_should_stop()) {
+> > +             mutex_lock(ras2_ctx->pcc_lock);
+> > +             if (!ras2_ctx->reenable_bg_scrub)
+> > +                     goto exit;
+> > +
+> > +             /*
+> > +              * If ras2_get_demand_scrub_running() fails here, re-enab=
+ling background
+> > +              * scrubbing immediately may not be possible or correct. =
+In that case,
+> > +              * the admin or firmware may need to re-enable background=
+ scrubbing
+> > +              * after demand scrubbing has finished.
+> > +              */
+> > +             ret =3D ras2_get_demand_scrub_running(ras2_ctx, &running)=
+;
+> > +             if (ret)
+> > +                     goto exit;
+> > +
+> > +             if (!running) {
+> > +                     ret =3D __ras2_hw_scrub_set_enabled_bg(ras2_ctx->=
+dev, ras2_ctx, true);
+> > +                     if (ret)
+> > +                             dev_err(ras2_ctx->dev,
+> > +                                     "Failed to enable background scru=
+b ret=3D%d\n", ret);
+> > +
+> > +                     goto exit;
+> > +             }
+> > +
+> > +             mutex_unlock(ras2_ctx->pcc_lock);
+> > +             msleep(1000);
+> > +     }
+> > +
+> > +     mutex_lock(ras2_ctx->pcc_lock);
+> > +exit:
+> > +     if (ras2_ctx->driver_active)
+> > +             ras2_ctx->thread =3D NULL;
+> > +     mutex_unlock(ras2_ctx->pcc_lock);
+> > +
+> > +     return 0;
+> > +}
+>
+Hi Boris,
+> Uuff, is that part of the functionality which is supposed to reenable
+> background scrubbing once demand scrubbing is finished?
+Yes.
+>
+> And it needs to be a kthread because you cannot know when on demand scrub=
+bing
+> will be over?
+>
+Yes.
+> And that "logic" around kthread_run() is an unreadable mess for which goo=
+d
+> reason?
+>
+> What are we trying to achieve here with those gymnastics?
+>
+> Why is it so important to restart background scrub when demand scrub is o=
+ver?
+The restart background scrub was added log time ago based on the
+feedback/requirement from the
+Jonathan/community.
+>
+> If the reason is a good one, why don't you have a simple thread which che=
+cks
+> whether demand scrubbing is on and then doesn't do anything. If demand
+> scrubbign is off, it would start background scrubbing again.
+>
+> What is that unnecessarily complicated synchronization even needed for he=
+re?
+These synchronizations were added in the kthread scrub monitor
+function to fix the corner cases
+reported by the AI based code review in the previous versions,
+especially during/after simultaneous
+cleanup in the ras2_mem_drv_remove().
+>
+> Thx.
+>
+> --
+> Regards/Gruss,
+>     Boris.
+>
+Thanks,
+Shiju
+> https://people.kernel.org/tglx/notes-about-netiquette
 
