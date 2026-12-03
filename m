@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FBB6606A335
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1990606A336
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ke0xKUzU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=envci4No
 Received: by kanga.kvack.org (Postfix)
-	id B728F6B05C4; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
+	id F1D786B05C6; Thu,  3 Dec 2026 06:40:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B221E6B05C5; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
+	id ECC9A6B05C7; Thu,  3 Dec 2026 06:40:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A11566B05C6; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
+	id DBB616B05C8; Thu,  3 Dec 2026 06:40:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 78BD76B05C4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 255641A05FD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:39:51 +0000 (UTC)
-X-FDA: 85502477382.12.4A333BD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 518A0100006
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:39:49 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ke0xKUzU;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id AC0266B05C6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:40:06 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id BD3D31C3DB2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:40:05 +0000 (UTC)
+X-FDA: 85502477970.04.DADBE8F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id ED95A4000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:40:03 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=envci4No;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796297989;
-	b=y7GwgYPVvXi3w1g4BZDM8MjB89qzpNJcwMOcr/K7DNN6+UwjzKkj2Bb8CwrnwDYhdMEBHJ
-	6fTy8pDB+5aQiL5jBSGZWQoEGzpsdkQEbYqjxCPRzOIS0zZ737ybEAPTiyYB8gu3uk/ouW
-	VoT4UGaumqNOLom37UfQD8lfADKz/f0=
+	t=1796298004;
+	b=QiSGhdVtk+T6WexdP4Ygw21s+ptloiubPGtv1PTn/d1AgsMUr/U2urNhv8pEbFFPq5hRxi
+	zqDFbTnWfxZww8ce9oaKyo5JE0NZqdIzIyWw7FLvatzZNLqwEjjU9D1IebRyWnDp+b547Y
+	NnYLXUDjll/VRysxnLbZxRDfKPXgQ4Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796297989;
+	s=arc-20220608; t=1796298004;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MPnnrqGJhlXg7P1iqmmF3gG9tQL8F7o5KFhZKLkg+qQ=;
-	b=5q4eZ3JT8hkFpDgetdUdVbHugRbxWbJBRtYgovhO65cSO5wNf3UHUCQM4P0UvbW3qRz82y
-	7fX8bPyfWJVpA6xx4cjMgdAhHuK/lbmUhZ7/Y5eBd1thCasrl2K0d1kHBk/PWvF/j4OQ1L
-	d0gzpqarqpdw9eWgBjcMMU+Vn9rQk2U=
+	bh=bw+y7ZSvyox2jzHgS/6Lzrc5eZPyOaphgJ6T6xGeKxI=;
+	b=qKYFWGiViGiadkki4WIYMeIX+9wRU4pWhNSDs8a4ylvHagkeNyqsfJcEisCMVYqdaewHaL
+	OMegoqEh4I6aSYKK361fD34w8HMqf43+hMsL6W/9536tHXxJgNK6GrWsWZNLBl61tzEnR9
+	Pl3w9JeXEpf5uJ94wXOeoDCKzyTeRUs=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ke0xKUzU;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=envci4No;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9BE4342E00;
+	by tor.source.kernel.org (Postfix) with ESMTP id 6EDB96125C;
+	Thu,  3 Dec 2026 11:40:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124B31F00893;
 	Thu,  3 Dec 2026 11:39:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4351F00919;
-	Thu,  3 Dec 2026 11:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297988;
-	bh=MPnnrqGJhlXg7P1iqmmF3gG9tQL8F7o5KFhZKLkg+qQ=;
+	s=k20260515; t=1796298003;
+	bh=bw+y7ZSvyox2jzHgS/6Lzrc5eZPyOaphgJ6T6xGeKxI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ke0xKUzU3S/BBJKwgea3WDITsegC7JA8k6hDR6TMaOy/TAkwxD+lcLacdIdR3NN4X
-	 phQlSq0i7Vun/dlo//VC4d9KTXoon88EExq2CeP9r6PwnMdOv9oWkNZc2oe1FLCykc
-	 YU+5hjZSnE+Qwm9WlGnENU+9l4b+YnBa80wgssz7wWL01dGaom8LNRuVHZV+ZLQVjE
-	 9trSBOqwDmlthZ0nmXL6xD2JAlQmzt4MoD4ZthGroTYrZXrkwTlzPEXZDNZygwxkK7
-	 Hz6MpzApJ3zptcaGydF+nQhbJSOiWtKwboivl883b/PsKiFb2mpOHPlBQoVviY1QYn
-	 ZZV6ooYMuRufg==
+	b=envci4NohS4bEq0wM0Pitt1ONhivTuS+Vnbo9KLBHBSkEW5X2dl6ipXh6h11Zpim/
+	 QSylo6D18uvimFYduuQqFpwaFKUbLLGwoe8MGQRY3184RdQZFELHOfw0lkQyA1ku43
+	 fN+K72gZrxWJ7R3jxG6LiUDRXQVAsnCWChTddEBoCgGC/TPrdTDL7JYD9b1Z3fxPG0
+	 qe8wD/GRYQEo4h1l665ij6TaEUb6znTALh06NQjUXH3JDbBfWur1n4zj9aIdY6N+9A
+	 R5SYrExiKCfqDbbxGDlUvyvP8U5Sx/fs4Wu4LjvOULlu2m/iUrUUWAXsI6tmpZxXPo
+	 sNdhwwjdAh6AQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:31 +0100
-Subject: [PATCH v2 08/35] mm/memfd: mark new hugetlb folios migratable
+Date: Thu, 03 Dec 2026 12:37:32 +0100
+Subject: [PATCH v2 09/35] mm/hugetlb: free surplus folios of other nodes on
+ free
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-8-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -111,26 +112,26 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
  stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1382; i=david@kernel.org;
- h=from:subject:message-id; bh=QmXHPJVr6Ke3nVaRfJTX+tAot9y4q/mkItVsxYV22AE=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6raV6VfC1vZuaV+woPpz6UL60s2+8vJ6J9ZVi7Fy
- 30k5q9tRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABP53MXwV2D+zKdzD+4W2PpN
- 4lz63Y5/Hxf1OJ3a+08taVauxJQrZ8sZ/mcefao9k2tRxS5DpcxLLBMDLsdfnLbMNiFkt8zHbf+
- E1jMDAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4794; i=david@kernel.org;
+ h=from:subject:message-id; bh=3By+Dsdm8BrJOwdUuKf+LaNuecrVwUNv0VObea66Ot4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6oYlHfZXE3Z916BW+lv3v0rhwze7jixPjnk43GTs
+ 5Eie/kzO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE9gQLk4BmIjjMkaGK5XS3fsS5/BYpZ3c
+ KPT7p/Bq4UWlM9zt33UeELOs+OPoyPDPWEvWrePBbMFr2/pYFOf6HNCQf/5tXvu2xvkvlR7kafk
+ yAgA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Rspamd-Queue-Id: ED95A4000B
 X-Rspam-User:
-X-Rspamd-Queue-Id: 518A0100006
-X-Stat-Signature: mjj6wyn1g3i1gp3r45wnmpdnypzqn51q
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam02
-X-HE-Tag: 1796297989-7985
-X-HE-Meta: U2FsdGVkX191teH+zjMU7O8mF4rBMBQ3dDbXtjCgBaXci0K16BWt6aJb+y/IKQ+njBq2SXKmKnsuzOFk9v/PmknrmbTIAjg8Wlf3LaS/hcqN0ea43FgvuKtqJprRav2oiexF4MXhiPsmRE445h4nv1ib+IOjAm/2gVo6JRsWxXOfF0o99jVZ27GKksYCObOo325a1QN/hZeU55BPJ2eYdKEzakCe8r2DPrIJ0HaKqndUQXan45Ptx/mnwP6UVO8oZ9imKcCGdap9roaf4qJdkno21RBDy7EQPsszYyuRQyJGeJBTupBG5Pq0rXp97bBEE8P4DQCqj12Y4oosLsB0xI+rUir3oFsrfCQMVtCK9vHshbdI8/XQqV6NEwfqWnaPwPvyGqC1Xj5Lb1dnBgNCVvfJBE3J49Up3qdSQ/CF+yYfAAPvSrqEQZd7mPVi87qAGbgn95diDkDCEa46LrAYMXapFdeNmr89ko/XpM8BKteWcegGGwiTQYbzgb5rGuEAm5A6qzfh9SGRZyycw8lNkOeVLghBxh0Q6LtptEWyicxLAZp2fFEZgcu61kAVFAga+JH1tXJDaBdq4wWTmRBdQAifdGv2O79kWIMKa9kE3d8/wu8dmRvyVR2rcf6HadDVwMTDfxPv4+opI/qdyX+uSM8LAVW32KVkoNzHT+TK65xmwzoxOnmhVhkuzwWj/B5P66DB1iXwDGGEkzZDlp4IwI2wBy/Ryfcm27f56Py/0N9bOQHBqCfdjIEteLfUc4QolvdnMWfwG2fOaSsz/imoJKEXDIIYjxATVkQaUUznBgXyvcnjv60m09v1OSFkD35hBbi1SvSdPCKQRjFU46ru9wIIVQ2QyketjJm6msZXhBbhWEDJOvvj1VzZUtIB231n+E8tuW1wxJK0Xs/hmJwX19b9Lk6AvWL4wMRoLMJPUeEEmfqYe+BDkjoZLCL6t1G9sT+JSFNrIEuBqJrvgb4
- xMfgH3tP
- jAT2DTh0jgFJskPLwM3bU+Eipdzqc90jfMaPKcnjpefm8gk/gAVZ6to4UGmR7fFIhepja2xnppXtjzSq5YzFWSF19kljZKNNK+gysyWTDgh6khtBaiZIY+UoPhsm1Rm20xEDuNOWHP91OyBKsQeDrzVHe8pDoQJ+lzjWw87gQJNwtgkh9BliHtxp5o6FR4U3Rn1LR0DqTO8hJ0p3lvtnusgm7L9VlaVqAIOq0VYyn7KzVfhMyjC+nSEinYpWDybpwWYrTag5Jm/P5+e+UbJvQPNNNt4HFzldfNzDu/iK38W3GRZVpGWoLdCpr1T2b781IvRepi5aca8uqYg/YNXwIrBHU2OkbissZjswaVDtVKzTerAyf0RtgUtUs9kQeM6VPL0s3B5g28aaMHGvOxX9WNJ66aEuBHi2KlLZtb68+5GHFuyHo6geEMB2PH0aKS1iKxtZnnQqxwyxoZuxduuxxZY09NHI+R96kWI2pLeYcK3fD8HtGD9UHMMNmSfhRJifBQ/x+P3DRfMpW6SF3e2h8xYaCFtn1NIx5M6krjnXujcehr5k=
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ie9bg18jpahn3jxgwso1k5msqym581sc
+X-HE-Tag: 1796298003-480371
+X-HE-Meta: U2FsdGVkX18E2AZNXaeP5HywUKzVdd5QM0XOOAX1N44RQRAAAOaWGiJFA144eKXGMF6ipIczftGQ/O3Xob9+fjKsJONeyoduD3rlxxFJyo37oPuyNWWPeKpoN+zdwIeHWO5sXJmYirDvwVhYi/RlYplbAOvI77FNdmsD+Pji0fQw1Z6p/YrS80S+lex2W1j03kqiRsvTQLr1Ao/FAPeOhjttIOl9Zf/RiOj+sC5dryzRKjmIPTQMsDK6ArQrETPZjbZ+M1eNkOkgpW4XhdRR4y50+jKCkpI2o/jPwx1/e4PhtaXHRJ4Bf+FCpeDnFHE3bVLCTiPn+Oq3IIyz9uFD+ajtykiOYqS/pg+oqGkdLlXVTOaQh2tWi/DxoBSPTW5Mcke5SnV/4nN2N2IzK/cqchCGLbv3I7mKaODr7wMuANOgTtPVNJB7r3UEcRYJ55n0K4+OohJ98tSEJsszhz+cNf4Ugk9NCchu002h+GcVoIzDdvXVMEtMpU3/wtQG7Mc0o6nPYAuERVs0A5H+1hJfSdKEg6tq/r1Zucg8jW+7dopJwMMIvcQqTl58S966860J+Io1QGo3oqelAjxCAPcdzy/4PtZdsXPBWZ1d+Q/bjaEy178hjuE71N1MxJSD/Mr8YZApGIsqSC19uF38D+1AJmIQNyKb246HsDELBdD7HUHRjzy5OX5o9JByD2+s9sXLjOp/VJxSxYZrioMVnuwFEDMAWMHrjfJg5WxK4IzIr5Bhkb7EUp/L6qvz1CPE6mP1LTlWQyIdp/ZdlbNzUTuxqHMIDfE8BwKzMuhN3Or3NtMCOrN0yf9K3/DZM3awmKMEbeIJNGjjA27008YaV86X7+NAUraHDWI9WVzX9HhVnUWug5BBRSmwiu9reoPD7J+Z8G2iygc4hvcGHG5UAwDTlPHr9lmjU01wLO1mObJ6E43oUbKNxU+nQcPmnmosFIf2NTvCABVOY0IQyQphYHF
+ L7lspDrZ
+ c/kOQkSOtG0gd1a90BjtASYq1JGEdVD0tddwKwn41RNXqEKtBM96aq2mwv9EBhIwhO0Z4mpmwwEBsHH6sQ5GAcXUmbITUfsNmlIEqTD7EpP3OmdtHJJQUHKuGveGMTAKNhbtcqcvCJ3HYV8J65zM9GJ7XxTFganx/P2Wa7OKKcP7wJYDSlMdJxIT3jvJeKdY1BtWj4xNo3D9r0iZmWOQcHCmBa/FU2Gn99bt9fHhPM4WoHMvGGCZmBnq0/rlWgedezjVWFZBrbAr3uMWgPRoPBwjx4+ujj3Oj/ZbOibQuSWqQ50Z0WYE2nWh3KJnuzrEpKUxvuoAQULnETCpmFVUPaYWXpCQdSHZ9yNncypoURa9BTdGYCM/xu279/Hq6HO3CdKNnI0sZEEGyFHVvx2ZgbXSXos1hW6/N3PWPULH3GUSPWcgp7WtaIOlgJ+5XC48fpDgIS1y0oouJYiLKcbDKNPHDGd/dXWttIXMdhK80IOVeEL2n6804oA8qoheFXXgYItp+pOCFl0rARvqZ2Pj12ZYwavbHtRZ/3OSm3YpBT2/TXqj6W45CWuq2VZJcJrf1mMiWqDlR00Mc2fE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,43 +140,123 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-memfd_alloc_folio() adds a new hugetlb folio to the page cache, but
-never sets it migratable, unlike hugetlb_no_page() and
-hugetlbfs_fallocate().
+Surplus hugetlb folios are accounted per node, but reservations are
+global. When free_huge_folio() frees a hugetlb folio whose node doesn't
+have any surplus folios, we currently keep it as a free hugetlb folio.
 
-Later faults will find it as an existing folio and never set the
-migratable flag.
+However, we might then have surplus folios on other nodes that are no
+longer required for the global reservations.
 
-Such a folio can never be isolated for migration, even once it is no
-longer pinned, which breaks memory offlining, alloc_contig_range() and
-memory failure handling.
+This can be reproduced with two NUMA nodes, nr_hugepages=1 on node 0 and
+nr_overcommit_hugepages=1:
 
-Let's fix it by setting the new folio migratable after adding it to the
-page cache, like hugetlbfs_fallocate() already does.
+ (1) Allocate the single hugetlb folio on node 0 from the pool.
+ (2) With MPOL_BIND to node 1, mmap(MAP_SHARED) a hugetlb memfd that
+     needs a single folio. This will reserve + allocate a surplus folio
+     on node 1.
+ (3) Free the folio from (1).
+ (4) With MPOL_BIND to node 0, fault in the folio of the memfd, which
+     consumes the reservation and allocates node 0's free folio, and
+     immediately punch a hole, freeing the folio without restoring the
+     reservation. Node 0 has no surplus folios, so the folio is kept.
+
+The pool ends up with a free surplus folio on node 1 that nobody
+reserved:
+
+  HugePages_Total:       2
+  HugePages_Free:        2
+  HugePages_Rsvd:        0
+  HugePages_Surp:        1
+
+Let's fix it by freeing a surplus folio of another node when
+free_huge_folio() keeps a folio whose node has no surplus folios, using
+the same rule as for the folio's own node: the free folios cover all
+reservations without it.
+
+With this fix, the surplus folio is already freed in (3), as the two
+free folios then exceed the single reservation, and we correctly end up
+with a single free folio on node 0 and no surplus folios.
+
+Note that the freed surplus folio might have been required by a task
+that was bound to that node. But we don't care about that: reservations
+are inherently not NUMA aware, and anybody who needs guarantees on
+specific nodes has to preallocate, like QEMU does, for example.
 
 This has low urgency.
 
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
+Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
 Cc: stable@vger.kernel.org
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Tested-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/memfd.c | 1 +
- 1 file changed, 1 insertion(+)
+ mm/hugetlb.c | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
 
-diff --git a/mm/memfd.c b/mm/memfd.c
-index 0e02ca69d27cb..6340e8a7c4355 100644
---- a/mm/memfd.c
-+++ b/mm/memfd.c
-@@ -152,6 +152,7 @@ struct folio *memfd_alloc_folio(struct file *memfd, pgoff_t idx)
- 			}
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 662cb87fe740a..5984377160d37 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -142,6 +142,8 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
+ 				unsigned long end, struct folio *folio,
+ 				zap_flags_t zap_flags);
+ static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
++static struct folio *remove_pool_hugetlb_folio(struct hstate *h,
++		nodemask_t *nodes_allowed, bool acct_surplus);
  
- 			hugetlb_set_folio_subpool(folio, subpool_inode(inode));
-+			folio_set_hugetlb_migratable(folio);
- 			folio_unlock(folio);
- 			filemap_invalidate_unlock_shared(memfd->f_mapping);
- 			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
+ static inline bool subpool_is_free(struct hugepage_subpool *spool)
+ {
+@@ -1767,6 +1769,7 @@ void free_huge_folio(struct folio *folio)
+ 	struct hstate *h = folio_hstate(folio);
+ 	int nid = folio_nid(folio);
+ 	struct hugepage_subpool *spool = hugetlb_folio_subpool(folio);
++	struct folio *surplus_folio = NULL;
+ 	bool restore_reserve;
+ 	unsigned long flags;
+ 
+@@ -1815,19 +1818,35 @@ void free_huge_folio(struct folio *folio)
+ 		folio_clear_hugetlb_temporary(folio);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
++		return;
+ 	} else if (h->surplus_huge_pages_node[nid] &&
+ 		   h->free_huge_pages >= h->resv_huge_pages) {
+ 		/* Free this surplus folio that is not required globally. */
+ 		remove_hugetlb_folio(h, folio, true);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
+-	} else {
+-		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
+-				    -(long)pages_per_huge_page(h));
+-		arch_clear_hugetlb_flags(folio);
+-		enqueue_hugetlb_folio(h, folio);
+-		spin_unlock_irqrestore(&hugetlb_lock, flags);
++		return;
+ 	}
++
++	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
++			    -(long)pages_per_huge_page(h));
++	arch_clear_hugetlb_flags(folio);
++	enqueue_hugetlb_folio(h, folio);
++
++	/*
++	 * This is not a surplus folio on this node, but we might have surplus
++	 * folios on other nodes that are no longer required, as reservations
++	 * are global and surplus folios are per node. So free another folio
++	 * instead.
++	 */
++	if (h->surplus_huge_pages &&
++	    h->free_huge_pages > h->resv_huge_pages)
++		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
++							  /* acct_surplus= */ true);
++	spin_unlock_irqrestore(&hugetlb_lock, flags);
++	/* We might be in atomic context, but freeing might need vmemmap pages. */
++	if (surplus_folio)
++		update_and_free_hugetlb_folio(h, surplus_folio, true);
+ }
+ 
+ /*
 
 -- 
 2.56.1
