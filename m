@@ -1,150 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1D96606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32320606A334
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e+5fBfRc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWAWN68O
 Received: by kanga.kvack.org (Postfix)
-	id 8F17A6B05BB; Thu,  3 Dec 2026 15:14:44 -0500 (EST)
+	id F10936B05B3; Thu,  3 Dec 2026 15:17:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C8646B05BE; Thu,  3 Dec 2026 15:14:44 -0500 (EST)
+	id EE85B6B05B4; Thu,  3 Dec 2026 15:17:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7DEFB6B05BF; Thu,  3 Dec 2026 15:14:44 -0500 (EST)
+	id E260F6B05B5; Thu,  3 Dec 2026 15:17:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4DCCD6B05BB
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:14:44 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E4F0F4014B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:14:43 +0000 (UTC)
-X-FDA: 85503774846.17.FD6FE1E
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	by imf05.hostedemail.com (Postfix) with ESMTP id D4FBF10000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:14:41 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=e+5fBfRc;
-	spf=pass (imf05.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.50 as permitted sender) smtp.mailfrom=jthoughton@google.com;
-	dmarc=pass (policy=reject) header.from=google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796328882;
-	b=dNX2QVaSyw35HLAuL4YVgr+z6+cA4LfBRL+3x6a0rylp9TtIGKn6njZe0/xlp7XzFG3JKU
-	MlNmBISQKGn1RiitL0yUfUiymWQFpNZF3AV2vH+VrraDJQemEkPLsu3d1YXurRVXwq4zSF
-	lneMM4anrr5hWG8q86DQgMUWp74WPKM=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796328882;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id ACDD76B05B3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:17:08 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 409361C1DFC
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:17:08 +0000 (UTC)
+X-FDA: 85503780936.19.E20EC52
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 74A7614000F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:17:06 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NWAWN68O;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796329026;
+	b=QLYD0KpmjFflkI5TUVwUTGjXZwtUV0lnmfI85J6NazmaIPdjznnjY6WHCQoq4rTSVpHGDY
+	XS2NaiDDbD6GE2xjvNMWWRs5rRYpo7/ZCQkFUtNPODfBSAeanYVwLj+8NzKVOWCO+8X0UC
+	OoZT1bqtP9wq2wvfrHaNNHlPbr1Jq1U=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796329026;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
-	b=e81QvP5Hzj90O2Yh8qsI0qvWXjVplcJLORVpjnV7X37pcEztGRjC0QmNmgzA+BtYv88U1r
-	ZbhCtBt2922MKkRh/7Mn22DulEA2PXffper6vHyQVW/qJSC8au4aVvFomhS3CDMUVB1T5v
-	iOUTt/Laau7SyjOAuKFrzP3axSeKP0A=
-ARC-Authentication-Results: i=2;
-	imf05.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=e+5fBfRc;
-	spf=pass (imf05.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.50 as permitted sender) smtp.mailfrom=jthoughton@google.com;
-	dmarc=pass (policy=reject) header.from=google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c50e26763a4so48562466b.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 12:14:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796328880; cv=none;
-        d=google.com; s=arc-20260327;
-        b=La02sPHtN6VPY2/sQZUdEuBjY2Ns5/SIAxvT9A8jmOevtuOx5TdWCt/UL1Elt5djM6
-         9DIU381B26iYkr1q1tdQDPLeZ7ZeHxehyXS+cHkzCsaRswLsjRNOtATadbhCvbAP8zdr
-         O0iusAa8AIzfzuNXmNmxgVUgas5DMvMzZgX2IKXDH/VLAWPT4IKj2ExBewOCH2Vdm5hU
-         c8LyAKSeilBhSJ7Z0zZFne+SUYUBDsA/XrWypFcrWgUkqP9T9Bj6u3efQulY4pqj8muL
-         f3WShV7AiguGXqdONOAdnAvKSpbxBkiThwIyMZv/d2NBODLmWhkFxl77rkqfFdRmV/2H
-         LKjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
-        fh=gLY7OPrxt/PKTLuFNgS4fxAg9KrqEox5r7hEk+InwVc=;
-        b=Vb7293i0pP3JNyvU5z9YiGWrD1l0KFq4ARQ0Qq1ePY6vZhgtrarB3BWxubHvZU6j3I
-         Zk+D18/O/5wZCfQJezzlsqctaHEUiuJEvRhrudNMI6HN2dcbZbGwE7MatD6kKSdpL0cN
-         lC3nlEIjHdb6bbpC+ooNFYxXE1gn9h/S3pWg4lR4i3r0ms7WqpITr3VWTTVrd4ge6Lgi
-         1zRonJp6hhK6qDFdHH4rBKZwSwXOHVLTQAI38fAHsjxzEH+VKssPU2iQq6e2bXuzlQT3
-         2b5Kyx/GzQzROK1qfkEtuyKOjii42e18gj1avfFjaHdA85dbVjE+HVku3PE/J4Xh3bPV
-         iIJw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796328880; x=1796933680; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
-        b=e+5fBfRchxt2kGbPWeg3J/xgiV/+c3ASzLZ/a1kN2SmcwFacRmOPaFroFp/Y+SVWOU
-         FN191YSzgslJY+YCb8R2ha2JXJgIdjTQ7ufQeoaTroRc5m5UT/NnoxwkBkKbPKMkvyaS
-         RJ4MeFZe3BlLzWevP08LRKiOGy3PFnb0pddP2Vz+3DL/HVQJHPYHrWzWU/3gfT/DV34t
-         eNU4fv8J95AmtVwWh8C/wvhYQFn4PjhzyI1TmLAzXj8R0q46zguz6K54YxTFKzGKWk+Y
-         6+8PAhSWN9yYHib8KM2HLhnxmgPKPgu2W/8gfMbAMiNIdlnNScu8de0o65ZCSEBT822c
-         KWIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328880; x=1796933680;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
-        b=aNwCL+B8mwOibZBa1oX6Cm5gR3AB9T4Yp6DnlnFxlIrsvpxTqs+WxZzlPoQ/CGaLpz
-         mjz3gf1cn/K0bzyzIcg2oHIcAmFSci8Tc63ajGFPN6yrt+2JIq75UqW7dci2HZosx6zd
-         Jh/EzIIcJyJsM656GEF35gdWywTZDZkYKu/QIFWn2kdvkopFAy5gd3zWAxhPSW/4YW0S
-         tkTAipo95XuF8Y5TDfTh7qvmMc5YP7Q2I1wMsI8bpbF3p/ZVtIDK+/sjdg26BJZ/JP/P
-         D0I8Cuj5DYZNAdU2iJmC7o+DjyEwAHVZ5RfmNW2/S3kmkLK/P8jep+zlZE9LBQIbt6+D
-         e9MA==
-X-Forwarded-Encrypted: i=1; AL+hErEjkYcw8YLCo4swagH5wECAN0kCi+YpSdwvSSg7IRJo4l5r8V2Whqc6r408IcRCI9uOW0P8P7KNgA==@kvack.org
-X-Gm-Message-State: APuU4Z+Uy1s9k+RkOU+s4Ff08+b5xbl6QbZmK3kPG2EEZWBSmd8iW1iN
-	ItTgSg51uxlTDh4nb6Du/lL6oJ1wAntX4c9ULoyJkItd1P1EV3WY1dP1g0r61EbrQlpwI7Zhc/Y
-	zCxAPqN/MIhBpX5sK+0vV8G832df/4YQTVj80rEDh
-X-Gm-Gg: AZFdTZdaY3Si2lR9vNimpbIYfsPhNrYrlib3wlrWwiDxMqrfGn7ms5ojATWS89/tIbd
-	ghFmR4b40JIotGaInz/UlJ5DwlwOL0aPRhj2vPUTG3d+GE/VfIi2aev5TBfH28dn8RJOX75wmW8
-	OBbc7H30IUo4Lv2NDGmjvEsZ7VYCml+oLiMUrY2E8SKF9XRHWbmT8mSDi0T3dxZjtfwDNFbQDZp
-	vqSjiQES1eH3pYZW7yeev/wx+ge356FjtnvDthmGJ3VVT5EoKkE5I0r1O5p1sILQyyCWkUshUP8
-	KZeV6O6c3V9Z9P46HE0bsUHzL3uL4y1sG8pyK1x/l4h9rfRp/S1BjSgij513i1uO2jPJ2vG1BZ7
-	gecuFoB7AcBp4kCdNjL/XpzTT34zL6D0ueMRaCyhpC4slCOxOQdmgDn4/L5Mzh9n6rMmse6oeyf
-	FVdUIopCpLvssEcul+sj/6gpXPP7I5u+TBgU2aQWJVcJ+EgsdudXxNvZlTc2mYQXQyd893cj7fU
-	WqbYS2babdTKOG0Wkbyzoda98mNV8IgXQ==
-X-Received: by 2002:a17:906:1310:b0:c31:8984:7fad with SMTP id
- a640c23a62f3a-c513a999e32mr2897779766b.15.1796328880081; Thu, 03 Dec 2026
- 12:14:40 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201150801.2239894-1-jthoughton@google.com>
- <20261201150801.2239894-15-jthoughton@google.com> <sashiko-outbox-245282@kernel.org>
-In-Reply-To: <sashiko-outbox-245282@kernel.org>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 3 Dec 2026 15:14:03 -0500
-X-Gm-Features: Aa3M54pvUpI5wrOKKRuYBplUiy4-dxQK-mo5BlfVOOWuecThRQOzYY_mGMI7U20
-Message-ID: <CADrL8HXXE7TA8TWc7-qyB4ukzoLi4mbe5VXgh5yydqd+_F26Zw@mail.gmail.com>
-Subject: Re: [RFC PATCH v4 14/18] hugetlb_vmemmap: Use vmemmap_update_pmd for
- replacing in-use PMDs
-To: sashiko-reviews@lists.linux.dev
-Cc: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Andrew Morton <akpm@linux-foundation.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Nikos Nikoleris <nikos.nikoleris@arm.com>, Linu Cherian <linu.cherian@arm.com>, 
-	Mark Rutland <mark.rutland@arm.com>, David Hildenbrand <david@kernel.org>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Nanyong Sun <sunnanyong@huawei.com>, 
-	Yu Zhao <yuzhao@google.com>, Frank van der Linden <fvdl@google.com>, 
-	David Rientjes <rientjes@google.com>, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
+	bh=xYSBE2wrToo2Ukk6EdE42PV8Lcb4gfQzuGUsXAwqkQc=;
+	b=KNa8Z6XsvITalUjfTVq9zgrUKpvvwlSerpWo9cKyukr3zJ5oVKGQwnsm0z+EBT3Of5iV2m
+	phLUbIQd+4AR9UziOwcsXvH/nc7g6n6etK/HwjJ5Qd9+kt1qtIST9vNpK0idRe0xCH5yex
+	pTqGI5fW3QQMSuX6llURuLxEADyWb0U=
+ARC-Authentication-Results: i=1;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NWAWN68O;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 606B442470;
+	Thu,  3 Dec 2026 20:17:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9519F1F000C2;
+	Thu,  3 Dec 2026 20:17:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796329025;
+	bh=xYSBE2wrToo2Ukk6EdE42PV8Lcb4gfQzuGUsXAwqkQc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NWAWN68OQwlyhma/BCtCA35CeYfbnAtTT8Kj2ofejl3/AMJyILNwK3Az+gs+3euaA
+	 5UfKjWy4thp54oB29Z3P/j9oWYqrnNVro20fgXTF2ZScDEyYDjtevtJlPPplKppPoV
+	 /UUfYiYEekFa1Nk5CoSoVHcae5i3TBIbr94+8OfZASaQi+PRV3hchlriXgjqvx+cYY
+	 8KAcrzm1LOxXOaQVm3lSM4BrXQiCNC2LfyQ9fVGcTbIBdbOoeqS0ktPg5ZZmEwTdtl
+	 tswPZwMuIoNwz+zOfy7s4AAukpa2lG2QZr9gny7JuA98OSUB5DTF6YUdVyMtgGA33K
+	 4GHGl71f/Ycag==
+Message-ID: <sashiko-outbox-248613@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 08/19] mm/mglru: make folio lru referenced times
+ count a generic API
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
+ Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
+ Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
+ Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
+ Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
+ Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
+ Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
+ Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
+ Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
+ Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
+ Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
+ Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
+ Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261204-mglru-fg-v8-8-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-8-64f81c876c15@tencent.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: D4FBF10000D
-X-Rspamd-Server: rspam03
-X-Stat-Signature: fn3h4eb5es9g4ciudru711bwokh8h1gi
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+Date: Thu, 03 Dec 2026 20:17:01 +0000
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 74A7614000F
 X-Rspam-User:
-X-HE-Tag: 1796328881-845848
-X-HE-Meta: U2FsdGVkX18wQkCzCUiYXF2tpxyemNNgaerbsHUItnXMIro10SQSWafZCFNk8/VZLpKpR8Tf4qp/4OhgmjXlnJg38zW482RpTLd6c4vHWtz63cIloDWOf5Czl4G4ywuvV328yApVVQLTrSoL8ourRax21a97jbPJiRAlt1/1S9EsJ2YyhA7g9/VKzkhGn0PaNQAWzYz+QJVVyeqB4JUzREZgh46Qff2X0CbwqvzDpSumRL6sCSERrDajKjEoE6REEOPQ+JaS3uhhzv/h8SvnbOf7kaP45VQ6wvwJCSeLNPzwcbmYaCNvb320T+w4PXe7l5G38Outac9l+oFzbrTQs5GOaM04LN6LQv48Btm1XCXd9S2/MSgTsAHYtiRcSd8XPUbg9crRRPW4nMnZFzucQp3KBD6fjC5EaNeddfv2AKojlzn8L6BX+lDJaqXyqM1vAb9ruRxe1p3fysgT7dicS98wEtf3PNTwMWaxTdyB7xAo6W8mnLO/cRR+JygzofthfHpmaA6pUI03Zzp+1ynAEWroF5OtTArMUYsGwafX75HTbIGmfJefLc+thJiQjmFpswDw4vloiQyrVeK+hPtihugmltfwCHNBHplswu7xNF3cFfc9GSjESs4tbTsLxlJnrdNszEcvM47SZc5IAWuNk6qy8wNVUlEWphw+LKOnG0A54JTilibz7XlGbiaait/RBkQ0Lw8djQHCRC8mr0M2F3FaUzA6W6bmD8Px0EtTN4FSKBdGo3yjgVvUKjHoCkNjFdUyuRrP/epycFqSJo1Mwydjj7Bd05qJoMVWs1dn3IFdUJD5THcJnqHg1TN4VdrU1TP523Fw+GmLQqgtamORe3Upn1tCSAnnrZdaJxyuPyVJlkL1FpBg+nGlwwhwojvQmHu4eHr0sUTpbmthv3E4gNtOK3V4NYD4/GB1Iw4ng06niwhO6n7cnSOEnrqfwQReN5iIuKf4jS98nZJFFbN
- a3IBt6u8
- I4tkDCbDsrecSGSLiGsgtSa6rpinYNbEhQAoWfLvl43KoiGPcxWoRXAR7LF4Sr673dQeaJyW3EjLEJB4c6LAYponRyC37UaIyI7KtnbC4yo87oh+KjJK7fP4FqBVxrsnVNN9yoWIYJnjRJp5i+sgvhUL2G4JYCVz+G38Nlik06Mr6SFlG8NkZULndTjLWIDZpMUI6Nkgj546QZ0uae1Az7dbS1yj4W1bFOLs2Y12D4EnAm8nM4IR0cGG4dQ+/G1LdY5UiQnukNlPSDqIvf+GmEbn6Vq33oUnNiy3DHuI/MQr5yZJl9rHiv6lK2tS3W+klphPZgi0XBrOIEuWzaOYVwMl4OnSIpelF3cLP03BVZJ/UqB4ueQMMbliT4hHa9C9WOH/UcZJnt2zQf+kG3UJbOIL1Fe1TLToCi0ntmf5DQL9qjYBZ9xukAPlyfwRTICZB4McSZUq2ynqX6aFNNqIoXSY7OoIpX826OEAHlx+v9e1+GYVslq9ailTXy9GabfBkrlPmLM5fhpsqyKNYLrgKNJL3Nf/RiJacl6+ArrErXqS69Y6s2IPRQs7ZTQ==
+X-Stat-Signature: 39ysb8qnyag9sxx6rpa1edjhudrgeayd
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796329026-33612
+X-HE-Meta: U2FsdGVkX1+QqdvS69D5xwf4Y2ER6AKTZH8R+6OoCZ54msCbciA9nTrniC85Wc9WwQ0iA1iNz8SWxjS1ZMxoj4pL0l8LlW0wY43WRiKvGZnUM1mq8NKDO2UvOf4WgnNTomZNdf6ledA5TMfq/yTF5vTVlLbBVpHN1VYOtEBIPkVDMKg5ReASCVu2UlVUcy4NbnCQOSbTtlKDpi06tNBo8Q1QrU9XhJgJER3CEJdSww0eXpTRkmz8kUi0zFXWcZyC6oh88JSjIwXtYHqdwPrWLKBB/bvadNHg8xWKsNTLMMHJkF8O7pVW5IDrqnkXKrxWaWF7Vsec0R8NPue1XAANqQgqK5BgqCNv981Sn5xrbR3hj0K5JYxCbRCyA723x/jmbBq/7HyyokYL7DUOphDwfCoAEBIquTP6DN7XJ532peGizGJgLtDWh03RhqEIZDYYyoYPG53OTfaMBukHFcv60aBwjeG02HsdyMa/UEqErx0W9O0s4KOYgZgvpD5yy4imxNSjsrNKW6yHSnW/NHd7H3mssnYvkJfFVIWQlBTCqalqAXAYdrPk+i+KRdw5C3nKMx/s6Aenf5NT1v5ZNPPNJrQvLIl/pnLBhj3gCdDxjh79/rEKomLXaFFZYbW8i3aTeSWgvGCWowqQqbT48Pk/MIaDxk+NRAz699bgG8puup6h96cy5kBtrdvD0lJQ70X5Ze3XA3GSpSH1WHpFnIfBshBvZ+ewoJYWKiVAosqO0XfVV96Xzo2XUuaCWumZloyiiCbRQU6Y+XirAfMuNPtpRcrbE/JJurxEoLXkSFCEXgIDahZ31rzOidW0Hm8E6t+7VVBfRGJ1MirKDG2x+hMnn9oE8xl2CpnDZd10N+8UEq3TzOVscqUjEFCj4seKDbROpk/Cz8wFBuCmSaVxrXkNNAAKTEOmEfaLmoZ0k6Ds0KiX+xbxRb5QJ5DpsEJ9dbg5MgPpSTZj/nwq8dcnIDT
+ vLN4sCLO
+ XZY8CXbePpIojNxhaiSiLAjjyNaKjxR2rh6eLnBrnhC1VCBtr77ycA+VRVCfyUlM8yZdMitH19KlAUsA8MxYbUtZV4p4pbtnE33IL+062Jzxn6sEcQu/y7766uD3kqgSDuYqDIwoFZ5QvndE6GYutAkwDUSnkygh+d7knblgeAa0kmdbPRIXqhievGJXmhmEjP9SJze3b1cB7Dd4rfowhGqr3wJGCzOmfrASQhLuswfLYVCxoLJthSB4SAmuw8G6hxD0eCPx82myX9f59aanj5hAyJTS/UD20+ag8qcFO24kU+/EBL5lNZiEdNiStT2phdLuCt8xjphdtd4WMu2weCOmxBbijP3AekAThS+i00owoxtH7WO2cYNaM4QCDJFCXtTWtg34uceMihuq3nZrmujy5/kxJERhFztA+io+3aALjQLSBFDMgCqqJnYPnhqagvANSTgkP6njhh6yzRr/fBYou1MBvEwao4BSQpjluz/ApnT8p3Z7oCuXT8roXunQ4AlLKulcFEC8hAMNeAxGKjEo7q2S8/tezEt7MLpQlKHGfDDsTwiVIeWRrA3HDo3vjI+0Wya6kBSLy6l2CNCboHJNhrnFx4CuQljHK47/h6m1Y2AcO7iN0ra32MWqC/j2joIrdHfZv2YHvpl/n3yL1bh4YYjTX7XC1huvzsvxaTPRlM18FZwZkiDbfBFiekGWgEdoPUgiP6ldWnPZKkdv0jcb+PEo4dE4d9CaipjndSnufz2KShyK7RTceRuSFk11o4o4zt/dQKDF3yMgIrJi5kuXV+Y2HOYGzeci/5GDfweFNmXhWtG8NF6tuV1eX0LU9ArEyMQbfIUTrKRCtFdSWitCJvp+kVYpt8ZtC4UH5w9j3bqyw+dXFhbqOHVM1laTjaCYdYxCLMZPuTU+hQ906bg7W88FeBINDwoueW0uqXe10D8MamJqJJac44wqlI5AcufFWd71zr57Va14rIWb6CMSYU8np
+ cbLwbB9X
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,79 +115,143 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Wed, Dec 2, 2026 at 4:20=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] mm: pgalloc: unguarded vmemmap_update_pmd() breaks !CONFIG_MMU
->   builds
-> --
->
-> commit a3d7576c0c3addc7b2e755448281986800bebe5a
-> Author: James Houghton <jthoughton@google.com>
->
-> hugetlb_vmemmap: Use vmemmap_update_pmd for replacing in-use PMDs
->
-> This commit introduces vmemmap_update_pmd() to replace in-use vmemmap lea=
-f
-> PMDs with page tables in vmemmap_split_pmd() without faulting, and moves
-> split_page() after the PMD update.
->
-> > diff --git a/include/linux/pgalloc.h b/include/linux/pgalloc.h
-> > index 9174fa59bbc54..37f930bec1dcf 100644
-> > --- a/include/linux/pgalloc.h
-> > +++ b/include/linux/pgalloc.h
-> > @@ -26,4 +26,27 @@
-> >                       arch_sync_kernel_mappings(addr, addr);          \
-> >       } while (0)
-> >
-> > +#ifndef vmemmap_update_pmd
-> > +/*
-> > + * vmemmap_update_pmd - Populate a PMD that is in use by the vmemmap.
-> > + * @addr: Base address of the remapped PMD.
-> > + * @pmdp: Page table pointer to be overwritten.
-> > + * @pgtable: Pointer to the page table that the new PMD will point to.
-> > + *
-> > + * This function is only to be used to update PMDs that map the vmemma=
-p to
-> > + * point to a page of already-populated PTEs that map the same pages.
-> > + *
-> > + * Implementations of this function must ensure that, while the update=
- is taking
-> > + * place, CPUs will not fault on the remapped virtual address range.
-> > + * Architectures on which pmd_populate_kernel() does not guarantee thi=
-s must
-> > + * override this function.
-> > + */
-> > +static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
-> > +                                  pte_t *pgtable)
-> > +{
-> > +     pmd_populate_kernel(&init_mm, pmdp, pgtable);
-> > +     return 0;
-> > +}
-> > +#endif
-> > +
-> >  #endif /* _LINUX_PGALLOC_H */
->
-> [Severity: High]
-> Does defining vmemmap_update_pmd() without an #ifdef CONFIG_MMU guard bre=
-ak
-> CONFIG_MMU=3Dn builds?
->
-> Files compiled unconditionally even when CONFIG_MMU is disabled, such as
-> mm/filemap.c and kernel/fork.c, include <linux/pgalloc.h>, whereas
-> architectures supporting nommu (including arm, riscv, m68k and xtensa) an=
-d
-> include/asm-generic/pgalloc.h only declare pmd_populate_kernel() under
-> #ifdef CONFIG_MMU. Guarding vmemmap_update_pmd() with #ifdef CONFIG_MMU
-> (matching vmemmap_update_pte() in include/linux/pgtable.h) would avoid an
-> undeclared function error on nommu builds.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm: PG_workingset set before PG_uptodate in
+  folio_migrate_flags()
+- [Medium] mm: /proc/kpageflags KPF_REFERENCED reports MGLRU refs parity
+- [Low] mm: unaddressed maintainer request to split MGLRU helpers out of
+  mm_inline.h
+--
 
-I will fix this as suggested, like:
+commit 1ce1bf59d4884a8811452eef49a607c737b4800b
+Author: Kairui Song <kasong@tencent.com>
 
- -#ifndef vmemmap_update_pmd
- +#if defined(CONFIG_MMU) && !defined(vmemmap_update_pmd)
+mm/mglru: make folio lru referenced times count a generic API
 
-Thanks.
+This commit makes the folio LRU refs helpers available regardless of
+CONFIG_LRU_GEN, moves the lru_gen_* helpers under CONFIG_LRU_GEN, and
+drops the separate PG_workingset copy from folio_migrate_flags() now that
+folio_migrate_lru_refs() copies it.
+
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index 3cdad5765b58d..1749cbddf1258 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+
+[ ... ]
+
+> @@ -228,7 +234,8 @@ static inline void lru_set_refs_flags(unsigned long *=
+flags, unsigned int refs)
+>  		*flags |=3D BIT(PG_referenced);
+>  	if (refs & BIT(1))
+>  		*flags |=3D BIT(PG_workingset);
+> -	*flags |=3D ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
+> +	if (LRU_REFS_WIDTH)
+> +		*flags |=3D ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
+>  }
+
+[Severity: Medium]
+As reported by Lian Wang on RFC [1], does this leave /proc/kpageflags
+reporting the parity of the MGLRU refs count in KPF_REFERENCED instead of
+whether the folio was referenced?
+
+lru_set_refs_flags() encodes PG_referenced strictly as bit 0 of refs, so
+PG_referenced is clear whenever an MGLRU folio has refs equal to 2, 4, or
+6.  stable_page_flags() in fs/proc/page.c still copies raw PG_referenced
+directly to KPF_REFERENCED, misreporting those referenced folios as
+unreferenced to userspace tools such as page-types.  Checking whether
+lru_get_refs_flags(k) is nonzero under CONFIG_LRU_GEN would preserve
+KPF_REFERENCED semantics.
+
+[ ... ]
+
+> +/**
+> + * folio_migrate_lru_refs - copy the reference state to a new folio
+> + * @new: the destination folio
+> + * @old: the source folio
+> + *
+> + * Transfer the reference state to @new during migration: the MGLRU
+> + * refs count, or PG_referenced and PG_workingset (bits 0-1 of the
+> + * encoding) for the active/inactive LRU.
+> + */
+> +static inline void folio_migrate_lru_refs(struct folio *new, const struc=
+t folio *old)
+>  {
+> -	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
+> +	folio_set_lru_refs(new, folio_lru_refs(old));
+>  }
+
+[Severity: Low]
+As reported by David Hildenbrand (Arm) on v6 [2], this patch and the rest
+of the series still keep and expand the MGLRU and LRU-refs helpers in
+include/linux/mm_inline.h rather than splitting them out into a dedicated
+header as a prerequisite cleanup.
+
+mm/vmscan.h already has a CONFIG_LRU_GEN section, and all callers of
+folio_lru_gen(), lru_set_refs_flags(), lru_get_refs_flags(),
+folio_lru_refs(), folio_inc_lru_refs(), and folio_migrate_lru_refs() live
+under mm/.  Should these helpers move out of include/linux/mm_inline.h
+before the later patches modify them, or is there maintainer agreement to
+defer the split to a follow-up series?
+
+[ ... ]
+
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 96b66a272379f..f59dd50b3f229 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -807,8 +807,6 @@ void folio_migrate_flags(struct folio *newfolio, stru=
+ct folio *folio)
+>  		folio_set_active(newfolio);
+>  	} else if (folio_test_clear_unevictable(folio))
+>  		folio_set_unevictable(newfolio);
+> -	if (folio_test_workingset(folio))
+> -		folio_set_workingset(newfolio);
+>  	if (folio_test_checked(folio))
+>  		folio_set_checked(newfolio);
+>  	/*
+
+[Severity: Medium]
+Can moving the PG_workingset copy into folio_migrate_lru_refs() cause
+concurrent waiters on newfolio to falsely account migration as workingset
+thrashing and PSI memory stall?
+
+CPU0 (migration)                  CPU1 (reader / fault)
+__migrate_folio()
+  __folio_migrate_mapping()
+    xas_store(&xas, newfolio)
+    local_irq_enable()
+  folio_migrate_flags()
+    folio_migrate_lru_refs()
+      sets PG_workingset
+                                  folio_wait_bit_common_timeout()
+                                    !uptodate && workingset
+                                    psi_memstall_enter()  <-- false stall
+    folio_mark_uptodate(newfolio)
+
+__folio_migrate_mapping() publishes newfolio into mapping->i_pages with
+PG_locked held and PG_uptodate clear, then re-enables interrupts before
+folio_migrate_flags() runs with preemption enabled.  Previously
+PG_workingset was copied after folio_mark_uptodate(newfolio), whereas
+folio_migrate_lru_refs() now runs before it.
+
+A task blocking on PG_locked in folio_wait_bit_common_timeout() during
+that window sees !folio_test_uptodate(folio) && folio_test_workingset(folio)
+and charges delayacct_thrashing_start() and psi_memstall_enter() until
+migration unlocks newfolio.  Calling folio_migrate_lru_refs() after
+folio_mark_uptodate(newfolio) would preserve the previous ordering.
+
+The comment above folio_migrate_lru_refs() in folio_migrate_flags() also
+still mentions only PG_referenced.
+
+[1] https://lore.kernel.org/r/20260804074935.99991-1-lianux.mm@gmail.com
+[2] https://lore.kernel.org/r/e85a2666-9722-420b-9a60-9d4251fc3d4c@kernel.o=
+rg
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
+8-0-64f81c876c15@tencent.com?part=3D8
 
