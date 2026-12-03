@@ -1,98 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24A10606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA524606A691
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPiTs/ob
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QgZv77Pl
 Received: by kanga.kvack.org (Postfix)
-	id 43C4D6B05B3; Wed,  2 Dec 2026 20:14:59 -0500 (EST)
+	id CF34B6B05B9; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4138C6B05B8; Wed,  2 Dec 2026 20:14:59 -0500 (EST)
+	id CA2CA6B05BA; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3539B6B05B9; Wed,  2 Dec 2026 20:14:59 -0500 (EST)
+	id BE04E6B05BB; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1155E6B05B3
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:14:59 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 51F541A052A
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:14:57 +0000 (UTC)
-X-FDA: 85500902634.27.81F1C03
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id A21451C0003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:14:55 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="VPiTs/ob";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9AF0A6B05B9
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8FFBAA7FE5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:34 +0000 (UTC)
+X-FDA: 85500906708.08.DED4128
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E31FA4000E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:31 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=QgZv77Pl;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf01.hostedemail.com: domain of tujinjiang@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=tujinjiang@huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796260495;
-	b=VBjwS4QW9ee00aKHmXaNoJcEE1ZXyw23LsXeY6Aabg6a2S9HRCUdtjLf1YDmwQznuECj63
-	sXXQyqvqrib92/9FKDbiDWaAp22/Mxe78nVbTlYzziLgTs1pzcM+P7UlGohGPW0Yfs2RcJ
-	y05uL58UwCCzlckd7pUbc72e2rDnbYc=
+	t=1796260592;
+	b=aBmSbsjueL8OCgKnpcJTwqxIPliGawQyk9rXaashv67rUimOH/sZQAtFX/HDjplBVgeiVm
+	q4QM3IQVNg7INY+OWwKOhsT/6ofq218+9BSQvyy+GXE2uygy8tQgWWIWw1idunCGBtv7fL
+	UNHuK6Y2D5qRwV5nEoNCjZF9iR3KFYc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796260495;
+	s=arc-20220608; t=1796260592;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=OKiPaCbxVZxzsGu7iWyrCZLXpzKhe25qzndiB7wU2Q0=;
-	b=GpvDGIVo2Y/R6CRaNeP8VSVDZuSHwfvwQm3x++BSAMdkCn3tdvN9b+Ve2RxIq/DZXMP2G/
-	lKwP6gl5MH/0fZHBMzB8k58eEUWul8hQlrFiDhzMCFOLE9v4DjXl6HyMye6aXr9Iec5QR0
-	sKMDuKhnCeaGr8A7v1/hYRvqzyltxB0=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=BHx+F2WZ2EKlza8A9HPuoZ7GzFV/mH9vH5Eh3CL3aD4=;
+	b=08wawvmgAc+ZnZAOKNjoApXQt717+Lxu/oue3rF1MszuNefU630rnD1wya03gUYLCV8Bvm
+	rSkfE+QVRsY5dQ5Wb1Ju7CtwMTMM49FkvPjEiBXl6yfQY/25Bsf7uEwrnsJRZ4HefgUv70
+	TpXdxgCNtTJEq8vGAWYN+WHj4GBInCs=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="VPiTs/ob";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EFEAD45030
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:14:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D383B1F0089B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:14:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796260494;
-	bh=OKiPaCbxVZxzsGu7iWyrCZLXpzKhe25qzndiB7wU2Q0=;
-	h=From:Date:Subject:To:Cc;
-	b=VPiTs/obyBmAMT0BHfMtVx9QDJcVRFn0hi4vl25FxGvoir/haLWgHAbZMXXbbDlOO
-	 HbaYn9oiftMkzZfVMDzqfcJFph3RMpwt6KiuHyP+GKrLorekY4CX4G6bBKbVYFzbU0
-	 1oXfj24XEttuP4u90S/vT11K0sINqGBEeFhyQSvIhvFsllgZovdGkYBtwsR1/csJSb
-	 mYjoSJARR8VToP4faVSeGBFdYUdMX4kQ/sULpV1iU9sNoZzjmOXMa3HeMu2Fy+nlHW
-	 +qJfTVlpf7bt9hnCVwfYlhgLNKbpfdI52eIHR1zIHsrm1SmyFpbRW+DXglm61lAeKc
-	 FIO1XMMz+NqVA==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4d427836e9so1799262466b.1
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 17:14:54 -0800 (PST)
-X-Gm-Message-State: APuU4Z/k4SHJSyhSi5XL5Dt7aYCvenikGkwaGp6aX3wG+3p04QHYu65v
-	05RjGk48FV7MCPrBGj0oa0hnEdQWlJRPZhW7vkC+GfzLv3S2eNSJHlU9BYDJ3hAHnXPeoI12JcW
-	D4IbQx9B50Gx/Vkbi70ASD+5HjlxLA+4lf1X5qD/uMg==
-X-Received: by 2002:a17:906:c10e:b0:c41:5e31:5184 with SMTP id
- a640c23a62f3a-c513a99abe6mr3286916666b.13.1796260493795; Wed, 02 Dec 2026
- 17:14:53 -0800 (PST)
+	imf01.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=QgZv77Pl;
+	dmarc=pass (policy=quarantine) header.from=huawei.com;
+	spf=pass (imf01.hostedemail.com: domain of tujinjiang@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=tujinjiang@huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=BHx+F2WZ2EKlza8A9HPuoZ7GzFV/mH9vH5Eh3CL3aD4=;
+	b=QgZv77Plkvnk2K3TH2buzUTOdHn+43uD+Wzk10cWtFgEza59BGaXXu4fOSLSCFm4lOQlF+MuE
+	pRTY5d6dOi24iKH+86RmeI5ikGxfFmS3YzcZWWAUyychq9L6fkmk4TpuuMDvZq+MSiCegO0HvJ6
+	nYxzZVtTFyfXcYqjpt58FIM=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jfxWW5yCpz1T4my;
+	Thu,  3 Dec 2026 09:15:19 +0800 (CST)
+Received: from kwepemr500001.china.huawei.com (unknown [7.202.194.229])
+	by mail.maildlp.com (Postfix) with ESMTPS id 8288440561;
+	Thu,  3 Dec 2026 09:16:20 +0800 (CST)
+Received: from [10.174.177.174] (10.174.177.174) by
+ kwepemr500001.china.huawei.com (7.202.194.229) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Thu, 3 Dec 2026 09:16:19 +0800
+Message-ID: <98a3a40f-6ba1-4990-8695-63440f8ac8d3@huawei.com>
+Date: Thu, 3 Dec 2026 09:16:18 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Chris Li <chrisl@kernel.org>
-Date: Wed, 2 Dec 2026 17:14:42 -0800
-X-Gmail-Original-Message-ID: <CACePvbWec3ypy2B7DT+0fFkP-sAhbUQgcTFWwJ_PB0T3Z2EbNA@mail.gmail.com>
-X-Gm-Features: Aa3M54qbr0IWBg7SYqs9mbkkltxiv57N4Qhroebhrsl0sIJc54TGzjN4l21caNk
-Message-ID: <CACePvbWec3ypy2B7DT+0fFkP-sAhbUQgcTFWwJ_PB0T3Z2EbNA@mail.gmail.com>
-Subject: Upstream Swap Meet tomorrow
-To: linux-mm <linux-mm@kvack.org>
-Cc: Nhat Pham <nphamcs@gmail.com>, Kairui Song <kasong@tencent.com>, 
-	YoungJun Park <youngjun.park@lge.com>, Yosry Ahmed <yosry@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, David Hildenbrand <david@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: o44tfw7o91a3ii9fmmcafnqeygmzkiki
-X-Rspamd-Queue-Id: A21451C0003
-X-Rspamd-Server: rspam05
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] arm64: Add PUD THP support for DAX and pfnmap
+To: Abhishek Shinde <abhshinde@nvidia.com>
+CC: <akpm@linux-foundation.org>, <catalin.marinas@arm.com>,
+	<dave.jiang@intel.com>, <david@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mm@kvack.org>,
+	<ljs@kernel.org>, <mark.rutland@arm.com>, <peterx@redhat.com>,
+	<ryan.roberts@arm.com>, <sunnanyong@huawei.com>,
+	<wangkefeng.wang@huawei.com>, <will@kernel.org>
+References: <20261117020237.4037980-1-tujinjiang@huawei.com>
+ <20261202122347.1402285-1-abhshinde@nvidia.com>
+From: Jinjiang Tu <tujinjiang@huawei.com>
+In-Reply-To: <20261202122347.1402285-1-abhshinde@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemr500001.china.huawei.com (7.202.194.229)
+X-Stat-Signature: abhr364uw6mirya7k5rc8act6foqi71i
+X-Rspamd-Queue-Id: E31FA4000E
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796260495-510991
-X-HE-Meta: U2FsdGVkX18V0eaQxeFj18i94BCYJLFYzGqgYOn/VkyR1nuBmrxwLonZpiE3cwnAImHeGuWwbyfzImtplgZDdCl9UlgSIk7sudk+EdhrcCvmmE7LPOHvCHH6Cqnrlfx4PY1Yh+ZjdkszZDLy2t7+Z90miX+cpI+31qODbSQWizDwFhCSFPB12unmpWHnRlPzvxtrHd9kecEJt7rxI471tMMfgl0u8ySHhy6kaK/ES+oCK5W5WeXWWRiHYKEarCOoFCBpgbzp2bzvBGmhvgz73EcFEcEXxvKfd8flxZPgYX8UVEVSeHOrlX7TS4+nyw0BFpGkrA4Vvvvh5eaSq/mlySxkinBkfUjfhljdC6/TkmhvSlaLYxPBWg0ZL/XxRVT02vFDYdcIWIkzPj0mXcZBj/+q4IZyvCrjmDTu8GjM+rGbd7uHNI0ENVCTaFALJtvTe41nw96U8HzeyMZgzbeeuWfxjaaj39MxtVNdL1vzh5r/DKEpL38r7yXFN2a9q47FsorYgddPC7UgI9h2LYyFSdnEH8itEyiKAI9HCSAoZeEnH+r1ZsZSQ8nRDhPkkxnumtDp+ubmnM7h+E8HtUHrOoYN9J88jz2giAW+lBXkX6b0ROl1oy6f7eCN5Eq66ohXRDY5DYP63USTfFVCEMpHGDhEVYZ0izsRJpnxc/70eDuDQMg0BngnWu3EnwVbnoG0Hq+03Q5joy6GrSd2X0OYVNcwU5/Q7RiqNTm4DvO+PIp/c3MSVXUPIEXn52/7GpTlca1xU4JEnEMVRr8riY+r1OapBOH12gKDVimPFFcp2fZyfpGhQ2nm3s0vgIxIm+oRo+AaTtVRL9cEobm0OXI7kGwmxLwzcvlphuROZHTGthR1YS/Twmhw8WFJJKV3EZd9uFHcgQhE+xy0X9QUVZIVhEPUsajYbstOVIXNwc07PWX3agR/DwVpySGh3uMZZDgPA5l4kT2wQEDSU3+k1EP
- Ksp9PRwe
- 1kdq3EPeBPv40e22pvjmQWPLaVXNICDIbGNC/drD0uEi4CgnmbF2U/W7GdLa+E9Lh5a4hDsRM96g3HLhYMdpK1xXN67j9VxdRkSsx8md2HR3pozl3Q9FxRydTwNbin2XnmAanbMKc6Ctt1QxVkJpaEqDj+G4C6iDx3tltwYOQJ/fXqgNalkOvyH0TUq7KRfRsvFHXRX+SOk9Stnx8J7y+vFo9CI1Suko4uQpuB2f+O8tvptbntoyJtHCNuTiKdr8Rtr0ti9aKkfD3CyjWj+CG3jLOYYO/VvkupF6ZWHs5bdJC4d9ZI/hOBxnDoyfhKnNgPscBXeoZf0Ohd1mCEIyjQqj002Cswq9NmpkcU7OyrfzV6P/tm2IGjN3fMrWOEymGhxuaajANl3LRYtyxLxndar43DORaScoXnlaxFwPK8iVB50e3WwHoAlg6gDKn0XCkMYLkEfZyQUzPlz4cs0QiK0oQqsYsSMazWFwwaFVKbzvbg4pcDDM7Dl2VnY8BXTw3Y+EoUUM7kNwURgagYjvR3CYkbbwxfdKoYe8hEFSXQon9rV8=
+X-HE-Tag: 1796260591-411048
+X-HE-Meta: U2FsdGVkX19QNVJ0nFy4gDCWma39c0At1ejMXaJw9sbfha4u5d/SCzF5++MoEP56RQGSDQS1hqxAVIuwwxHi2WAQPJkqSLQ75aVtOmALrc3cGbv638/E2/iCXDdgkRtX4PtHtbkKZKOXNAV6mAdzRDfzzo9P4jQWVHjm/vU4D1JF80ivvq9aDvXBhGZnVOFLQj1bAZCeVkwadw2EYtgZarQWl3BIcBW5xf6JEQ7tHwbdBso47846DjX2qhWfyD8Z3+6fT1WZhRCps5CGAr2zIJ7S2ntM7luS4BuRaMYF/66ZlP/A1fU9+VStrD50Vf7v/8uu4grkh/F45pYKqGHfxVzKUWjuxEPzcP9iMYoXnf8YjTTeCo6lBjmpIDs5yKpLGdHEe9mLoTODFCVxUl4R3gWc0Cx0GHb/IfwN1qtFscSH1Svv1CB0KE6e1TLVPcjjFKtZ3WZzIEGXKLQyATsSzXhuzhJpn6b8zzdy/fyQJuchIrYo+IZ5L0dQz6S5qHFGbLRNem7sBTemtRfwHmyx37504iAfGG5eWDK5BEjNecaRyevOEi8BWSrzWlxqHdhSOTw2StNA8FqdxQDbkvq9khkJIK0Ki+25dJ5Kh3jNqLO6XRyOXiDmAbq0hMKLkBVB1uSZSLhZj4teSONujIj9TK+87IUhxq3lmk/yIWuEYY4xNWC/tenBEjIhIp0EoNyh64ixm7TTREn7hWevKqnHjrKXH8ejXGfhgaHDiFhufMJ2lTOc45kjIFeJ9RLh/5jDNQFQahd5NRAKgYXooZwNzNTN785URQqL924My+4eWik2jS1zG27HIAF13AM2XbgJEBx8PcFN9gULn0GecnAXPxpXZG9HIfGGhvUn4VwL8IM7jVBzTMtYBrhPwPIxAAN9EdUJV623PWNEnEm4iSZOLvsAmNQR2MRTLI4mQhjwIUPZrPVVaTvMGLUe5/LuJwBeNHKj+ltus0gq7GYhqc+
+ HI31jpUm
+ 8xjImvOzDgX+BEbyLNERjPicdEuYYYtRmaA0m+OLk7sho8/upM3bx6tEPOSqEnvIRxN10y4sqaWQWO8JI7BXD+5vMAO2Za6LIekYemx1vz+48Unw+0lUdzeB4PYs3Fr4F17JAKcPdjpjMYZZTrmiWno3xkg6buohS0k5gkstIGioTteNWg2cZNIrBBSIVv74zvuMHtZ4acz3HzFQIX/753awCSd1/mqRI8RwBYjhDm9WzwPilF97uoKiG4zxbxDczrVi9/lngmiHONqbsYN4S1sSEY/b5LJ9OQF5MbxmURHme9gwQ534DEcMzGcJ5sj/gZbPUg3XRDVWK/AnHi7NEa42O+n1cHlD/r3UMLHipPJAWgVe6FOqwr/j4/xl9hpoiSthTn6M/r8JZ21/EjV2ZgQdHJYfm9OZ9YupNfo8kIL99+lxw9EUTfMT+jcJ5pdqMgG0QM0u40sMD83opO9MXxziMklA+Efs0l0XnFAFlc1+nkslsG0ZDfrgYUe2FENBszrdYFWaz5w2EbuZji5eIh1QM0jfCSQaA2ilp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,20 +104,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nhat,
 
-Per your request, I will host some regular meetings to discuss
-swap-related topics.
-The meeting is Dec 3rd (Thursday) 4pm-5pm Pacific time zone.
+在 2026/12/2 20:23, Abhishek Shinde 写道:
+> Tested by applying the series on v7.4-rc2 with 4K pages, doing VFIO
+> passthrough of NVIDIA GPUs with nvgrace-gpu-vfio-pci on GB200.
+>
+> Tested-by: Abhishek Shinde <abhshinde@nvidia.com>
 
-I'm starting a new thread here. The original thread is here:
+Thanks for your test.
 
-https://lore.kernel.org/linux-mm/CACePvbUtbMyqvVtTa4AdyiTqHfSUekv1FzHOAKPaEDh6v-B4Lw@mail.gmail.com/T/#m622d16d0befe3b539d103ba60b65bb996c5838f2
-
-If anyone else wants to join, please email me off the list so I can add you.
-
-I'm very sorry again for the unexpected email spam caused by the
-repeated invite event.
-
-Chris
 
