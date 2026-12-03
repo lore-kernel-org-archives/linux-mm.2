@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18F45606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:15:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4ACA4606A332
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dA7oh8qK
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eunaA67T
 Received: by kanga.kvack.org (Postfix)
-	id 302C96B05D6; Thu,  3 Dec 2026 13:15:43 -0500 (EST)
+	id 267996B05D9; Thu,  3 Dec 2026 13:15:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 265A76B05D7; Thu,  3 Dec 2026 13:15:43 -0500 (EST)
+	id 23DC86B05DA; Thu,  3 Dec 2026 13:15:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1566C6B05D8; Thu,  3 Dec 2026 13:15:43 -0500 (EST)
+	id 0DF026B05DB; Thu,  3 Dec 2026 13:15:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D268B6B05D6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:15:42 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 628A0C0162
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:15:42 +0000 (UTC)
-X-FDA: 85503474924.11.9968AF8
-Received: from mta0.migadu.com (out-86.mta0.migadu.com [91.218.175.86])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 56D6D1A000C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:15:40 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=dA7oh8qK;
-	spf=pass (imf19.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.86 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id E10616B05D9
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:15:51 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 6A99BC0852
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:15:51 +0000 (UTC)
+X-FDA: 85503475302.27.C27C207
+Received: from mta0.migadu.com (out-94.mta0.migadu.com [91.218.175.94])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 672541C0012
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:15:49 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=eunaA67T;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.94 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796321740;
-	b=KoOCiHk0QuPDI85cxWP+EYfLqET9OOGLf48jRd+WMiHetf7kBGnRiy+ZzXYX6DVqpIIMAi
-	1nvOf6fHpbgQepy4tC9YqLKs+K+Xtsc5En+VGSntAnPnXT4CttUyNPc48RsZJlxquNuA/n
-	4kfiz5zsDvi8RLxMXYRNBBDf8t2kEXI=
+	t=1796321749;
+	b=f8t3QhMx+/xQwo31ykEOX1suy9nMgZs/ju7OjbMd475aeImarKFGM6WBx/mABiM7vXBhDP
+	TsJypuk3O2KkmdXqqgWAakWg6KihVhE1nWfmCaLDiH6D+2IfUiITqofQWyIKcC8NbRKYFS
+	cY3LQiQAyycpYbfLagyFTIM29fR/sVI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796321740;
+	s=arc-20220608; t=1796321749;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hKtXbFWYjDLDDyBePHfIdc3rElEQck5FTY9pLmiIK1U=;
-	b=NUFmNXV9EesqjcgrDH12kDg8qeQ8fER7nuADZV0oXjomXfQcsW28Vjtjk1BcKEFG2QHoak
-	p9/aPnPu+eLjBbJPdzYWcvgUxOswW/zrqQSWY6uHExTNJAPAFHzWh+8lNsUVF/8XIp1rlC
-	ziKE95ognMmEexYAvL/GS8kFsFIMFns=
+	bh=AtGMBSxmdHWFM17iRjZPYis6xIyvmPPgeeWAAGQiMds=;
+	b=65bxz1iabRM9lREEszMPjfqPN9qnGxao2rLOFvlLSUh5l5ZY3+Ifexc8uV97tmsWEY0CCd
+	qqDmB+etd7PY4Wjd144Nx2mjnUwVEfuW7Wj36qWUxZkrf0TRgGOeE1KrORNCMKqN9+PFzZ
+	BQbRQEcKnt9VCu7pvlEkvv8aXbJ9opo=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=dA7oh8qK;
-	spf=pass (imf19.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.86 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=eunaA67T;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.94 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=c5J3q+GxICf85hz9Jqs/tGJ3EfL+RwyDhMaRYqzJLoM=;
+DKIM-Signature: a=rsa-sha256; bh=IM4aOmZUo0hdp22QujOpCJhVlcje1gJhU91d4PqAo9g=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796321738; v=1; x=1796926538;
- b=dA7oh8qKMo6dQPZCyEb3MBic5aSPxpC+Tx0umeeaN4znK+Y56cCiIz2N7Vh+p5W38KxcWCgA
- 8mNFZrQ36b6kheyqwhGjH9kvf2MSTItwYpKBVoN1UB92lk8VoruN9Ngpke5bzto/TbIl73R4Wde
- ZnpCTa4lBvmzvAc8ftuKGQ5o=
+ t=1796321748; v=1; x=1796926548;
+ b=eunaA67TkbRVI8odqIoxTGKEh2D59LMMs93hv46IY49khc0SxxQufbw7i3kh7avoFrdi6Sda
+ KvtW/yI3S47yNP0H8yjj9SbnbJEiqGrpvpiHna+HbdoG44ip+OjeKAcwTHXnRa4oKLm3viW/fGQ
+ BDIK2ghGj2rwra4Aw05RbM1M=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 749a9a885b611f9a;
-	Thu, 03 Dec 2026 18:15:38 +0000
-X-Mizu-Trace-ID: 749a9a885b611f9a
+Received: by mta11.migadu.com with ESMTPS id 4da9cb45be60939a;
+	Thu, 03 Dec 2026 18:15:48 +0000
+X-Mizu-Trace-ID: 4da9cb45be60939a
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -76,9 +76,9 @@ Cc: akpm@linux-foundation.org,
 	baolin.wang@linux.alibaba.com,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v2 20/32] mm, swap: charge an xswap entry when it gets physical backing
-Date: Fri,  4 Dec 2026 02:13:07 +0800
-Message-ID: <20261203181319.901844-21-baoquan.he@linux.dev>
+Subject: [PATCH v2 22/32] mm, swap: do not retake the cluster lock when uncharging an xswap slot
+Date: Fri,  4 Dec 2026 02:13:09 +0800
+Message-ID: <20261203181319.901844-23-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261203181319.901844-1-baoquan.he@linux.dev>
 References: <20261203181319.901844-1-baoquan.he@linux.dev>
@@ -86,18 +86,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 56D6D1A000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 38fgzpfwqee5iy614pizhnphikfk49w1
+X-Stat-Signature: 3i8scxi6uddc6i1qsxcjc4nzk3p7dm31
+X-Rspamd-Queue-Id: 672541C0012
+X-Rspam-User:
+X-Rspamd-Server: rspam10
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796321740-370383
-X-HE-Meta: U2FsdGVkX1+cAWBxE4A02Nv6NEZzX0zmjiG687JrvMHof5rC/9dmGQFsA1d/uQmQ/3NBDHRDsMjYNKKk5ZunjucEJcBFM83qp1nV468DL38JZB064SJvaRUdi0+6rOFmVtF65Wgh2SVHnvEDUuesZSdPvoHFFjhhlZkE2/54yb7B+MUzEpT4Ny8nsPl4/FvqZWu7AbwrKO3UJC2DUNoTenSWhH93wCODc5FR6SH4MxKv0yTHf7wzUIz8nQBY8NZREk94eb6cukDq3XsUbIBAhIJB4o3kRRvIiuT5kZ55huSayMcZGi83e2jnC62ouE9d9zgJsOSfbBC5kFxNFplNtOzAoDqsy7il26Qtwz2QdB14uxyyfhRiLbLpxlCvWvBRNPT2kc9dTjdRrzGdA836mqU3z77tOr3YgyVWtZqYRQereyjegoFNawqKcmik0uqPrU0L6C6mcVBxcqNhUnISICShGAO/j3Mb4r+oloF85vROKqw8hH9XiVfJVIqOW1PzY4wjKH6VYt7pCrdc/Nf7otzWafAGh5CJdeHTAONM62a/Eq4Xjk4F/qITVGJKdwsPCinuRIXdS4gloz5OZL7YRDM63LWgRNXHDYIT7mRgIVcqBJ2nv/kVEYgjeo4srMCZKPCVTfDrHzoVdhDvxjGFRmWT0bp4DYzfl1lQciBENDV6ura5KF4asbMrJAB32JwNx7rC4vleUweZwycPk9hm5bXb089j094H+xSVkXNqQkmr7gwqHK/dJ+AYzFhMm9ys9EBpHA4SbGarlN/Z8D+pur0aBICk5rqyT7LLRWXR8oJXt0u4XobO+LLamZoRMp6oSDKjKpX4f1OgLXptQOroqR0tTqdyJBNFCNp/oTdv0cynsourliNb14REA7r6C5DpfiT/z/GNT6PerPVrmAp4E//6gO+JXzZJiEsNJNixMPsHMik3pGD8hbSLtdDyRuabVnx1NHbjgroH0xBVZwQ
- F8KhBwuN
- LX3uVawFpwk8aWY7cB4cQqH1tAkSdVccJHGSN7+PG1/kAd3j+ZApm4Iiqven7uLBwEr1VISSnkwD5VEC9mdA7ROGdbGaYaRHsMzgD4XajtFke2RbEm3Kwq/akWVWDKGVyOWykuScSMF6haY06lO/B4Wm9HJSDytHmoPJFCp5AxJUjodV0HIPKBp1dmEX2iHWJsvmh6tSVZdyd3QBRLN1y0EkaOOBwseieiLaH2x922Dbum4yBQgAtdMYT1buh/bis8Z64B4k/yAKvc9XP33sijQUA7dljjaqfgano/eafeBIKlRHkEvArdxkMwROpuSimtxmgtE6SEPkyhtYHCprhWpzCN5/dDwmmaSBOC6QtMm9ogwMehLy7JmBPdhn1pO9XNvnqhYeio3aiend7tA4f6p0zobqDBhHmr5Zr1SHk19dOPnJ2lcRsvL5uV+mvasVbLWpAn8j4cCaAmHJhQbHf6OmoKnMbrpECQNJxMd0s7MktJTLtjCo2I8cu31E4IWJGfpK8OjsJwgnvvTux5CkPXBA4Yw==
+X-HE-Tag: 1796321749-118553
+X-HE-Meta: U2FsdGVkX18BgCPru0KdqcfYt0k7fgvBfghF8lflBp7/Dl2KqoKFhm0Km3UJR8cQyL3zt4hAKB7cQ2Sg1WLMh/T+/TskEwb0ZTRjRpN9m0E+jIFzw0S81jzE8Bo/1WVr6lTZuyzCtuc4rI9HRjFvIjsOAdZG9h7YOPGSwMdfFV8/aj29CdpSY1a8QBqaBtcSiCZgrAkiUMlsyE78T1ZuxZl8GMIGucqxK54aQWmIjNX9/2L+8XwD2ZxXkWJJBqvEBVAIxM6689QJUfJyJ+A4yl/nQGUjyG109Ml2xjNY4WdcEsgP5DdJpXJ7ZR6/Oe6Ecyhfmr2Ezl+//LPsUJqRPeiaAZENhq+O3iXs43DTxg5HgaUo6N/eN1XyXnsPTyYFP6whPo7Px+ckT6+y8UeZyvljVLuPH3FQ8X+77HzomP+3i8R/E+41msMuLOuIyWioOIaCaCuYbJZ53jYYDcQH5okVP1MTRyMGyuq9QZv8qVYrKuAEOj7jMSOkJCL2KAL1go8LZYE5Y84xGwRrgyOlpAAn1GPpU2/1ts+6gVXqgZLqb0WEHe5pZwqi1jprH5FAzF88VAW5E/CIrBf8EOjk1Fl/YDBUZwV80/aqICRfjjd1k2UBIekDGlxSLeQqfG97nVxoiq2U8o1TO520qMe4dVPJrvhj8kCK3j25cCXXAKZ+qaC+x+XXDxC5IVD5vT0cIKS3Ha7BpB4w5YxWxEC+OUaSN6rhzTigqoy8JcWndQW/vMOvKeAZCUE7kLzaNcQDXPIOYZxzEhScV5drp9wxALdokRGg40hlShhM+d3j9UxLnS8qnlRGIpTqrHoiSHSq0lQIDbQk/XgrxOGF6aUWN2C5NUZrEAkcKvYgqUnQ53zqPxsaOVre9IleD3Hb4/apaZ3M10Mj2WkGd0GpevnAyRsMVauItIJMptYb1estmpU3NMDwdQHs+PsajzePwZtan/Kse4aqWScEoiUmjMN
+ +TTbjPU9
+ 7G92DeAT8VaoRDARoAbyz37roU3k80id/u/8S5NLdLEp2k3v/MJwCEIstBB1FKEuMyxhoJMbkkASSg/VzCY6vW6z2AROnaN8kMb9a6j5xdUEsOYO9N0bhuoQ40nP8+BMa9EZP2IkRg0sDlsWFLXewF/RgnSQAz1Fq8vj08T/1xF+1vxWaQDLRQSYJZDgPQfiCjRe4VrUOhX6KTDi5e/vL+Gk/S42pMKrGqXSL93eI3Bz94BohXM6SonQDtbdwcnMz1ufEJCnFov6/pAurhjk4hH7ZUoFNpXmpK0DzXWnjK1GSNkeXE3N+nnYUmUBhynh6bQwOIo840BpGM3XgG9gllj/g4XZ1K7F3YSsYkxpPzrYYf01GCj9IHT17QsZ2KjOBbnK2wzkzXdS8Yi8ijtFmBMKSogn9cKSwqIwBQvo012uc4K3x+3X2PUqkf7G/gYOaNI7A
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,126 +106,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Nhat Pham <nphamcs@gmail.com>
+From: Baoquan He <hebaoquan@kylinos.cn>
 
-An xswap entry is recorded but not charged at allocation.  Charge
-memcg->swap when the entry takes a physical backend slot, in
-xswap_backend_alloc(), and uncharge it when the backend is released.
+xswap_release_slot_backend() runs with ci->lock held. Its callers free
+the slots of a cluster they have locked. It called
+xswap_backend_uncharge() to give the swap charge back, and that takes
+the same cluster lock again to read the owner out of the swap table.
 
-memory.swap.current therefore still counts the pages that do reach the
-disk, and memory.swap.max is still enforced on them.
+A spinlock is not recursive, so it spins forever. The swapin path hangs
+on it:
 
-Suggested-by: Johannes Weiner <hannes@cmpxchg.org>
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+  do_swap_page
+    folio_free_swap
+      swap_cache_del_folio
+        __swap_cluster_free_entries
+          xswap_release_slot_backend
+            xswap_backend_uncharge      <- spins here
+
+Read the owner from ci directly instead. The lock is already held, and
+the cgroup id is still in the swap table at this point: the loop clears
+it after this call.
+
+xswap_backend_uncharge() stays for xswap_backend_free(), which runs
+without the cluster lock.
+
 Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
 ---
- mm/swapfile.c | 57 +++++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 55 insertions(+), 2 deletions(-)
+ mm/swapfile.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 313aa2af0b73..02724de7811a 100644
+index f7ffbc659716..baebd30cf889 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -103,6 +103,11 @@ static void xswap_clear_cache_only(struct swap_info_struct *si,
- 				   unsigned int start, unsigned int nr);
- static int xswap_reclaim_backing(struct swap_info_struct *si,
- 				 unsigned long offset, swp_entry_t xentry);
-+static unsigned short xswap_entry_id(struct swap_cluster_info *ci,
-+				     unsigned long off);
-+static void xswap_backend_uncharge(swp_entry_t entry, unsigned int nr);
-+static void __xswap_backend_unlink(swp_entry_t entry, swp_entry_t phys,
-+				   unsigned int order);
+@@ -3437,6 +3437,7 @@ static void xswap_release_slot_backend(struct swap_info_struct *si,
+ {
+ 	swp_entry_t entry = swp_entry(si->type, cluster_offset(si, ci) + slot);
+ 	struct swap_info_struct *psi;
++	unsigned short id = xswap_entry_id(ci, slot);
+ 	swp_entry_t phys = { .val = ci->xs_table[slot] };
  
- static int xswap_create(int prio);
- static int xswap_create_by_name(const char *name, int swap_flags);
-@@ -3439,6 +3444,8 @@ static void xswap_release_slot_backend(struct swap_info_struct *si,
- 	psi = swap_type_to_info(swp_type(phys));
+ 	WRITE_ONCE(ci->xs_table[slot], 0);
+@@ -3445,7 +3446,13 @@ static void xswap_release_slot_backend(struct swap_info_struct *si,
  	if (psi)
  		xswap_free_phys_slot(psi, entry, phys);
-+
-+	xswap_backend_uncharge(entry, 1);
+ 
+-	xswap_backend_uncharge(entry, 1);
++	/*
++	 * ci->lock is held here, so read the owner out of the swap table
++	 * directly. xswap_backend_uncharge() would take the same lock
++	 * again, and a spinlock is not recursive.
++	 */
++	if (id)
++		mem_cgroup_swap_uncharge(id, 1);
  }
  
  /*
-@@ -4896,6 +4903,7 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry, unsigned int order,
- 	struct swap_cluster_info *ci;
- 	unsigned long nr = 1UL << order;
- 	unsigned long off = swp_offset(entry);
-+	unsigned short id = 0;
- 	swp_entry_t phys;
- 	unsigned int i;
- 
-@@ -4927,7 +4935,21 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry, unsigned int order,
- 	 * The slot is a shadow until the reverse map is installed below.
- 	 * Physical swapoff can see it and retry; the window is short and
- 	 * try_to_unuse() reschedules.
-+	 *
-+	 * The xswap entry was only recorded at allocation, so charge the
-+	 * physical swap here.  On failure, drop the physical slot range without
-+	 * uncharging it.
- 	 */
-+	ci = swap_cluster_lock(si, off);
-+	if (ci) {
-+		id = xswap_entry_id(ci, off);
-+		swap_cluster_unlock(ci);
-+	}
-+	if (mem_cgroup_swap_charge(id, nr)) {
-+		__xswap_backend_unlink(entry, phys, order);
-+		return (swp_entry_t){};
-+	}
-+
- 	/* One IO reads a large folio, so its range has to be contiguous. */
- 	VM_WARN_ON_ONCE(swp_offset(phys) % nr);
- 	VM_WARN_ON_ONCE(off % SWAPFILE_CLUSTER + nr > SWAPFILE_CLUSTER);
-@@ -4957,8 +4979,32 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry, unsigned int order,
- 	return phys;
- }
- 
--/* Undo xswap_backend_alloc(): the zswap copy is still in place. */
--void xswap_backend_free(swp_entry_t entry, swp_entry_t phys, unsigned int order)
-+/* The ID that owns an xswap entry, or 0 if it has no owner recorded. */
-+static unsigned short xswap_entry_id(struct swap_cluster_info *ci,
-+				     unsigned long off)
-+{
-+	return __swap_cgroup_get(ci, off % SWAPFILE_CLUSTER);
-+}
-+
-+static void xswap_backend_uncharge(swp_entry_t entry, unsigned int nr)
-+{
-+	struct swap_info_struct *si = __swap_entry_to_info(entry);
-+	struct swap_cluster_info *ci;
-+	unsigned long off = swp_offset(entry);
-+	unsigned short id = 0;
-+
-+	ci = swap_cluster_lock(si, off);
-+	if (ci) {
-+		id = xswap_entry_id(ci, off);
-+		swap_cluster_unlock(ci);
-+	}
-+	if (id)
-+		mem_cgroup_swap_uncharge(id, nr);
-+}
-+
-+/* Drop the physical slot range and the reverse mapping, without any charging. */
-+static void __xswap_backend_unlink(swp_entry_t entry, swp_entry_t phys,
-+				   unsigned int order)
- {
- 	struct swap_info_struct *si = __swap_entry_to_info(entry);
- 	struct swap_info_struct *psi = swap_type_to_info(swp_type(phys));
-@@ -4987,6 +5033,13 @@ void xswap_backend_free(swp_entry_t entry, swp_entry_t phys, unsigned int order)
- 	}
- }
- 
-+/* Undo xswap_backend_alloc(): the zswap copy is still in place. */
-+void xswap_backend_free(swp_entry_t entry, swp_entry_t phys, unsigned int order)
-+{
-+	__xswap_backend_unlink(entry, phys, order);
-+	xswap_backend_uncharge(entry, 1UL << order);
-+}
-+
- static int xswap_map_clusters(struct swap_info_struct *si,
- 			      unsigned long start_idx, unsigned long nr,
- 			      bool link_free)
 -- 
 2.54.0
 
