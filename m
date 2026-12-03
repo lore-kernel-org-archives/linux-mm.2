@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F609606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C22A606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3nWPjJP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=coLdCQ9x
 Received: by kanga.kvack.org (Postfix)
-	id 4DE556B05C4; Thu,  3 Dec 2026 17:00:54 -0500 (EST)
+	id 441126B05C6; Thu,  3 Dec 2026 17:00:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4B4E56B05C5; Thu,  3 Dec 2026 17:00:54 -0500 (EST)
+	id 3F0EB6B05C8; Thu,  3 Dec 2026 17:00:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 355786B05C6; Thu,  3 Dec 2026 17:00:54 -0500 (EST)
+	id 293286B05C7; Thu,  3 Dec 2026 17:00:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id DE10E6B05C4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:00:53 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id CFEAA401A2
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D35266B05C5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:00:54 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2CE58160199
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:00:54 +0000 (UTC)
+X-FDA: 85504042428.16.52B63CF
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 440A920006
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:00:52 +0000 (UTC)
-X-FDA: 85504042344.20.4B75879
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 9D6B3140014
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:00:48 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Y3nWPjJP;
-	spf=pass (imf26.hostedemail.com: domain of nphamcs@gmail.com designates 74.125.224.44 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=coLdCQ9x;
+	spf=pass (imf31.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.128.171 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796335248;
-	b=C8mAzz7fTXfbnuDE1FJ9lJ9m8VsinxsSfy05STa6H0Vhie9nXQemPUtPW7xISeoWuv1PY4
-	ZZT0T7KT7du3cKPSnI+KzWhhIJPXp7sNgh5ghNf1qSQ6mxHZKqWEVVwYAilOtjzNtEc+Cp
-	Ym8Xd+RL7YvXtk5JDRMR7TK1qgebn/A=
+	t=1796335252;
+	b=yJ0lavLuZhRfi1z+J13zTWwbUxxGjcKweCHQyKRXZ2D2DxaTX0v72nXq2OzMnN78xNXrNY
+	I2pmzEVzcv89gwMX7NjkwKPImLOhD6TzFi4VMAXaglAS71W5+mhwssbTed1/HQXYkwBTQV
+	XH3bvqaGzUMrVXRT62TL90MFv4bvxp0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796335248;
+	s=arc-20220608; t=1796335252;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=v9WQBM+L4C1aIdBGwc0+b9IXu0r5QbwGvfM9Jbxz/ek=;
-	b=MRQBWQKxXAvpDwD8lk5Ssskaz1hDH/lIahHB7hkoPN/89n3sKpCb17g1o6Tw3jhQtbV/9V
-	W5hiZfQ5mhFw2R2bbfgA3qdxSN4GloM/JoPGe6WNkZs+H3H6ABCjAO8K0PTH/VvzSe/Wdt
-	kCyyyBTjGGIxTGe6EIYdfT24GXbChXM=
+	bh=A39D+kDBAeXNAD5MT0EfM+MBML0hCWMWGQ5cr4dNF0I=;
+	b=luoQIQ3SOXsgeoMakyl+cVs0wlNyl58qmQyMwjvN9kYEFDnQBsLjiozQA6SnYungzFZHcK
+	Ie1M+5ZFhjurlONPj6DUyTwolzB3xnqI8apniNm3Um191MSwrCCmcMI+ERQfXVXgM5Vrki
+	Kj48QyceWSCpI+0FUtKusTn36jDY1Wc=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Y3nWPjJP;
-	spf=pass (imf26.hostedemail.com: domain of nphamcs@gmail.com designates 74.125.224.44 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
+	imf31.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=coLdCQ9x;
+	spf=pass (imf31.hostedemail.com: domain of nphamcs@gmail.com designates 209.85.128.171 as permitted sender) smtp.mailfrom=nphamcs@gmail.com;
 	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67da564d9f2so317400d50.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 14:00:48 -0800 (PST)
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b360828905so2676857b3.2
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 14:00:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796335247; x=1796940047; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796335251; x=1796940051; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v9WQBM+L4C1aIdBGwc0+b9IXu0r5QbwGvfM9Jbxz/ek=;
-        b=Y3nWPjJP8fhjuZ6sbAdfNP56hlYXdtNyutBAkbdRj8ORyu0wS83tcXCvLfuaWeDtI7
-         uBHWaGtSaYN0cPpKU33JsjEanYS44V3LzfBkIZMmsUpzFD5QjiEOHn2cfXQ++5K10iHw
-         TXJChFfZKlCeyXrdM6nS71Ip2zwhYAW8gIaowb06eOGTWDp63ZT8pYIzydgF09zW6LM0
-         yUQxo2kJW0baIiu6mOt+6na6KRIQ7+6NpuidCy6D1wAtN0sAvVCx+8YGtzornfcqd4J2
-         smUc05oLU68K2CQ7mgmV+w910apphnvhVCo1lxoMlg5ymdaVOm6KX5Z0LpekzkNNkgXp
-         5xAg==
+        bh=A39D+kDBAeXNAD5MT0EfM+MBML0hCWMWGQ5cr4dNF0I=;
+        b=coLdCQ9x+73Yu1FMiiyHb+KnxFcTjG2XHd+W8fsoeWnzrHCvplPiLYwOruOSVKubt8
+         /hZytqmdGPgAkrqtK10QCdw/qS1hsHfQbNT56Undw3tFg1DryF28eb36lGjshjNaa2Sj
+         BcPzXfVUY0cmXVd+48bOMq8RgjkiG3r59UZj7cDXJBt4IjB24QDWVQLwsilmxis/ySCm
+         DTguRItQwPFR1kPkQHusjiOXRiOFhttV/yyzKmb6PBUczj/5P8aNu6/ATjRSOdop6mb7
+         EFTEdDv3cIFGG2D1RrnHDuTZlZcOW5xAvk1Ag+cEZpc6hzAcXHzYpuToFh29Zk2SEGjR
+         G7/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796335247; x=1796940047;
+        d=1e100.net; s=20260707; t=1796335251; x=1796940051;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v9WQBM+L4C1aIdBGwc0+b9IXu0r5QbwGvfM9Jbxz/ek=;
-        b=NekKtMl8NFDDBvE7u6WBl49FdDvE/CQTyDgzDbjQ60c7RmU5Ok6CNiE2zoI2qrewaN
-         S+674Ht8r1orZui1bXnL6+bFA9iJA3dBGePzxOEvyAo4QZbAVja/7TnCQ76RIvB/u4tm
-         RggTN1IcSJs6UGQbH6KcHWSBJvuCjSiWjfa2PNSlof8I7FdDXT3YZMe6QbvjNNLXO8B8
-         Zt3DDxxMVHkW3V3w0YoGwTf7zdWBc9p2j7Bm8fWWpC9Ixjo+aQbeDORd4JgYSbBFtASC
-         H6opgG4YpzDwmJk5T0xzMwgaD1XHCKgOvvPORi+HOPpaw9MstaVBKFMeQlnOAL9Nk2Ys
-         7JxQ==
-X-Gm-Message-State: APuU4Z/vFvKTRNfKvabmjuBt9TIBPo1LeYUiKCDk7KnK6G+YGRTzzcbU
-	lgLoAaAwUizm5RfYAMUwCCg0WCU+g42v1TFuRAFq1lXT8gZkBN7Z+N3ZGDvku/cj
-X-Gm-Gg: AZFdTZc6LHGS1kn5H7GRr8rAqSTT7pEzsqJO2qOwKVXdD4sALTE8aaoCVPRZGHU1xoD
-	ujfmdb6XeyMt4iBe/5WpikMUTDjcOU1MgdAumK4LcX4w/fv+JtEuP/ctriaxbvpsin/qPZfxtsR
-	6+BcS2xPD9LpjeQ1CGigLevPv0j1c6Sm6VIqKuwdOK8UiUlMtfy09qTAzsw5TOtOyDwLZ7hrgQI
-	s0ANmaB31Fg85Ybif6mJtzQZpxLyYOYXXFtwYdhwucXqfEWEjbIDoRDYnyBXE9VnE5HwtMK1By4
-	rx5WmktYipJmIAsZHupLTDFzJW/Sl2S2gADwoBG6nCmQhNg/YsUoPkhbw0GlsPD4OWEUv7mpYvv
-	Ro/FJay3S5KNnL6YLc2pKsnANbm+7wNelzLk1qE5ykAvQP5boGwe5kQRFbbT33LC/ap6y5TyTf9
-	mcnVac9uxFaB3b7+luFEkYeB3pgMxjjnDslZyDX7kRRr0BQZH16v1QcuNOxf2qtcbkfkz1kyifo
-	53gKFLZKBVH4Gje91X4JcQabF82ylqZwGJeSsek2m0JHvX7LscKwVtwUkQBbNan8lbsXhTCnMq2
-	RDikGjF/Ebuc/lT78YR4ZJSxDjRYVv3LWEh+Rwca+BG2dbuUuJPVTqGlSFcfKSlIXT4JC1+LWn2
-	wIADgGqAkMxEfw8eJJpgJOJ1mBNsh15bMLFCgOA==
-X-Received: by 2002:a05:690e:4089:b0:67e:ad77:e538 with SMTP id 956f58d0204a3-67f72423437mr63575d50.67.1796335246202;
-        Thu, 03 Dec 2026 14:00:46 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5f::])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd04b79sm206551d50.10.2026.12.03.14.00.44
+        bh=A39D+kDBAeXNAD5MT0EfM+MBML0hCWMWGQ5cr4dNF0I=;
+        b=MeBBmO/c2P1AGU7SjUVMpDf30ydOPgqeV/7NK3T/4iYa22NOLA37aOOeN0v+K8ULiu
+         SYY3J+QkU5/rgtpIQ6YJKpfsFvH78XoPCMxh7UqmS7XJ4vhfLTuFOesvnh82DX/u/qCR
+         SpPddkcL8zwR/n6e3CQwMQX3GNbulJf9P+Ts6RQBe3Z2Tp3d8zl/8y+36jz7JvCDwOyo
+         YJdgMSKLJr4B1OCNafYx61OIDLye0bTMIKzIO0uzSyelRuMqNjzemJ4tpTwwkmLVMxLY
+         Dnewqil+6PP9+vW+BiA/X6i/prEvkm08A3eKBtxxDsdUtHkd4ooKHAGCSNlcHrilWGbR
+         oX1A==
+X-Gm-Message-State: APuU4Z8qWT5ImaIgEnDd6U6+StRTC6VnajNb0Q4AUeiA0YjKWm78ebcd
+	8/qZt0isI1L3cqq79MBVkfT0EYe1hWocFnbEDWb+/ijN3t5LdfBEh5SEjdaJBPvl
+X-Gm-Gg: AZFdTZdmV3TMqW2P9ZtN4JoI8pdhwIXR54ytEGtmTv8fSMVJhoc4fMs/1fzbx/qdASJ
+	3TrnYxGmw4yLb0MlsFZLKigez4SLjzfpldLEKGCRTp760csCL5PNlDgff9LUsG3f6/s3MKzfkLW
+	qUwRGy4UA1IdviRDxANacv+amjl0Iz16twYjS6CpsIxQNAe8fSwERTo0y9+c9T4ZrMbT83AREFu
+	6eM7omkLofruNJLwcPll8F8LajssmozNQsrBUNreuKUlCDtiJdr6v2apEya4mRO84NLjpU9Cs38
+	X+9PUfGj+tqOSu0W5ykg+ZfKynBrnXJAtUR9SK2uNfBT43Eqb7mzkUPlr49vX5aMBu75qmkvfSr
+	xibrd1cNtt+n0jPUK5/3xxtaSP7AUuRKNUgRJfouvh79uUa5yBnZjBhVWWVg2nfqSTyyVgkKgVL
+	VslvwPMWWRgEempdSbWA+xV9/mQC5k6RKUg7nfKTyYguUmhoBvFdaOTuu+X6wo7IvmAfxr0unSu
+	gYbb+8+aOaoS5KQF0XMNDg9u1cXzlwoueJJMljOcxfE8zXpzqfUCCIZRjuD6wQo098YiFtAnLsE
+	3HP4Mmffo7bF4/jMGlNhO+hKsXcT2WcrjDzwldn4Z/qFH0Rml6wZB0q3u8ADUx4AKOCFGvya4hs
+	C6apKMt4XDsB4ajEFm0l2FNCZPEFIaA03mBn/ROyB+WG7udyBZq4T9ceoB3o=
+X-Received: by 2002:a05:690c:b9c:b0:8b3:5314:54ff with SMTP id 00721157ae682-8b660d480camr1188937b3.62.1796335251051;
+        Thu, 03 Dec 2026 14:00:51 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:4b::])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660df8d33sm977387b3.39.2026.12.03.14.00.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 14:00:45 -0800 (PST)
+        Thu, 03 Dec 2026 14:00:49 -0800 (PST)
 From: Nhat Pham <nphamcs@gmail.com>
 To: linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
@@ -130,28 +130,28 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	Tejun Heo <tj@kernel.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Subject: [PATCH v7 18/20] mm/zswap: store compressed entries only in the vtable
-Date: Thu,  3 Dec 2026 14:00:08 -0800
-Message-ID: <20261203220010.1302207-19-nphamcs@gmail.com>
+Subject: [PATCH v7 20/20] mm/swap: move virtual swap metadata into vswap clusters
+Date: Thu,  3 Dec 2026 14:00:10 -0800
+Message-ID: <20261203220010.1302207-21-nphamcs@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261203220010.1302207-1-nphamcs@gmail.com>
 References: <20261203220010.1302207-1-nphamcs@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: z1681aef34j9j4zuwtta1ii16nk846mi
+X-Stat-Signature: 1rgu6t4rjrio9ekf9gx9tykfporufc8t
 X-Rspam-User:
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9D6B3140014
+X-Rspamd-Queue-Id: 440A920006
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796335248-6265
-X-HE-Meta: U2FsdGVkX18UifeBrAZEBkglu3q79GReUf+Szutb9R8kMdiCxlVWBNvAhZDdGsJ/zmEis4wsN95JUP+4KfucuWeHU4oGPExFIr+ugYN/fQJCjqk9NBRCdk15HJlBp5HQl5fNVM6MwRw9nvLRD1iYZyQA8mU/bfy4TUeZssCCOqYOYtVfeiNeEVgCIMGZ5y/VkV+MekUC2wUxGUKIsOdradbn9xLFgbkMeYO2Ucf5UrBlEN9gXsIGRsDJXkPT6/hhXgIeAFPu43p1PKvNo/QDnHlynGSJQbHT3r1po7PdJCKkFruQSEbnf+ixWOas2XGVK0MU68uDQYzH0bqWzDWZ0o/GSxZSMpF4eGcmQgUCxxeO5Hv2yqSsl1+uqFmTS9ZCOPBQId/XZDyXn2EYSh0qj4eBvhujtj+vpfpHbH2kIrinj2rebhRcBnfhiaV6SDPsmJlQunOQ7Jd1sT1CfPPuudh9Uo17WzE1QfcMGxNrD5MrNvrWafY3mBwKUFJrIvqtDH9l4ca1ZzoIHc2VqlRGUPhUd/cxj9H92aHC/0ucsmjgPnUmAkMDUS9iS54WG/CMDxSKB6FVWaSGYlIH7RxjW5IftZGiyMNpy1l0+JWpkotH4YkGNdpW+gIGXu1rfVM9SXLlgv/5kVxmW+kXXS2NqxvUD6deMvm0O1jQKiCXWKVDnujUr+M9pOya9+c9btN1cdxCC/8/bAuAYdr1QMd749XWej5JCZnHFIaxnoTuwwoJsaIANlwvU33pW++PxVEZ1U44hDIQiFMJEZ0DvyYiR36ykR7LcKRx4o5pr9GL3O9GoV4EgrNwVJd49uJzuwnPmqSo5Frs3ju017S9Eys6gYPzzPBWtnTXb4WGernQdtlwMAr7cE9tj5KRa2NrzFpuoUbFxwrBtN6+KLHzJUp87yZp6vijq2+T6JkmC0N+xg+jCYcGWHsBewLMoHMhu9uorSNLWRRGYAAcjTUF23/
- RNrFK8C8
- 6vja6t4TXe0GB9f0qAWWBO9j9Jh6qL9RFgsjD40B73TjJW/fQ0p3Z9aYnZMDfObR84dq5ebRSN3YhxOQVAp6rcrQ+Vr8elcd17EIL9ZZxdd3/5NmNpXNZE6FVJYmEI2rEOn7sQnV4lkhu3cE8BNbKxhnFog0VwLZdtDZfRAFFRuLnMFGm8peIKE5WkU77MK6QqoDw3vy/AEBCbcwz+T31ttFBYSISc/z9P7K2ZAxmXzhrhj0hoGTC9Zp/MazIFbNkqNEKTznA56L3BAv9l6KA7hmj4B2/s9eBnFN4v3WmIg1NLTrHXPRaBt2Xxblhn4MzYf6Om71hvzHr6//hJq0LwGBQZUGalQP8UusEtItf2ezblMYzIZRfFwkvInGtk9aKwKkNJw1vOgyPsmZyHJwpBoyN2uPGTCkGvmDUVslAyG+Orp5+lbjfAg3uBt3iBU/bMHDEUNGxKZPcaRFIKXe2edr5/klHayZHXbWut90sPP9OtTE3Jhk7nikiiwPVdJLElEBr/mUVQmGmNG9sJf8gN5SDvjfOkAkMWHARuDH1i7NnpGhKBeh1cO8J8R7t6ZK9xwzB88F8m+F/fFHZoVuMlt9PN56slFnBtff5N44nyqIfkXG7IvXBRt/H7XzZWgNtLFa3vHzU3Jxe+uMOLTAu1Ny3hv2/1Is5OzsKPLm8dgtIeDT1ayvRuqnfmcao6qELTeMSxo/Cu+2AzGioHoMVpbQEE9le1l4Cyd09blGOl4WChT0=
+X-HE-Tag: 1796335252-473591
+X-HE-Meta: U2FsdGVkX198r7mZ0rQzPlhPyl6gbZkujqPkuIF4i4T+aZA1wVR4yJ8wUHV+xRxfXfpALWXCCrVbgcYwLITwdjeUgmVCA6hhsp6RiV3rKOXgNxF4zxn7NyEe5eNn6C6s10IjIAPvC5Vch2q3/ytsziLQQKviciIz4aZA3cE5r8n95wYkVDa4TuKNffOkot0j3+TfME2rL0zCuGmNOS/ZNxRh1rVez0SuriPbwAD4kC/e4UEO4v1tQiygaxax8zHSciWNlR8A2h7h+Q+xsrEXZTzWfYCojGwmdrSukVURwJ1VpCYiQn+XkCdYJRJnZxSjCBcI2yXNZIbt0PqzQ9pfMk9/KK3w2SpOvwFKuPZTeykRBOqYoKLc9Z7atKBJI1cVayTos17rUCovnhK98eg/swrGN8Y7qE+GQKH3URls3iCqct3xafGVlnDfneiCpO68RYJsq3TAiTxDIBgR5J3enGkRw0DruhagYY3an/rD6VTrj+pJCjlnSsOWYmyzvPV9OW1LX8ixQZ/HjkzQpa7RBqkkG1dhrDtK64d2TYWjQiulwU/S+EUhTVCexkGNLVa9y5ofInY5UglNYsfzqvQsR4uyp/xir1gzkmLjoxHtaR8NEWLOe/YuKnbzEnh+nf+Sxgswocq1p22PKdn/+MEFfCAQ+pNGSSAvXd2LoWmIEnchrSXZo1HtvhNr8e26omeLWCz8sA/AQJyTuOd82H55hM3q9G5e6PBEDasZDKT9vDOH/QNZxkLch0SNPJqmxMO069jXqMaZvqJ5yWkDGIVHaUWuLnCKpV0hfrg5Dm6SZ7aKyQkI5x9fhhFF2ydJPp6vHm4uPjno0vgp47sxmXOZ4usuT1IrAVQcHnq00Pnbk4q1s07cvyE+pdrulrb0xqMxKr7Bizn8Nw8VEQlxhpByJy6/7hpbDQZGdwK/er1WWOc5QeRd+msEOt4AVVgZA6lkb3ySnqWfxxpBjVGoPAj
+ ZuFL4O0y
+ 3jHkllNjEnJf+fdY/ej9SXObxbVMzVnOluKj7GkIpRB1SmexfJW3pgPm6axmHLg+OMLwbTQwVhxAQqrw/hrkb7N2oDeEeaM8KXaHDSg/AuvsTsLniUb39r8VVvA++tviJ+skwkLua0ptwbeFW9tVMSCwPsxu/Z/Y48B+vClQ8CcxiNj+m3gPmANIxuRKnylULG9ysxtpyUHMSv1tqSAEZRVnLi9qOwS/l/RvS7oSxHXIhbosfmZ0HNXJl2QCHvwPLxWc9o5UQJPuyNCpBPVd89OP3d4+jMGMgfIj30I30Fx0Joc1Zb0Yh2tQYnxUjRT4sCPtmhcKomaTV6/Dy8TVt4su8DLPZdoTCxmORV0gjQQKFRbddQPMrGBqjuokPMEa9IpZafyGsWopdLG0RXoja7m1ZwwfQBUoPaVB67xHefmHj674/i60BRukW4NlQMPmPa7ZUREJuo63EO1QjKr66LQaoYlIHpynXvJm00XzpNMkog3o+z/rQXx7QUZU1oUP2wdhnFwMRdqH8bfeI9B0uevwgYE2rByCswAPKytRFpOx3NPu7YYvVAFBPwK2zzYyuOOGKkFQmnPBaE1z9XhWKmbZ34MzhIOXubz+d9Bt/c9ObSYSlNDqHx9EEpyeDScxqQSiPLmN9Tv6eTiXX4YDjHeW7aDNzaag4UIPQ8dt6bk/iUitCC4nMGDuA88SJImWdS0JuahAsrS6ugVpG9G0YHoOaM+mk7MY1hwZnxENRjEg1nJ3uuRvCOc5cGQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -160,450 +160,842 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Vswap is mandatory and supports 32-bit systems, so the vtable supplies
-every zswap lookup for decompression and writeback.
-Remove the redundant per-device XArrays and call the virtual entry
-helpers directly.
+Physical swap tables hold reverse mappings and marks for bad and raw
+hibernation slots. Ordinary swap uses the virtual slot for its cgroup
+owner, swap count and zero state. Hibernation accounts its slots to the
+root cgroup directly.
+
+Move the cgroup table, overflow count table and zero bitmap pointers
+into the vswap cluster descriptor. This saves 16 bytes per physical
+cluster on x86-64 with CONFIG_MEMCG without growing the virtual
+descriptor. Where the zero flag does not fit in the swap table, allocate
+the separate bitmap only for virtual clusters.
 
 Signed-off-by: Nhat Pham <nphamcs@gmail.com>
 ---
- Documentation/admin-guide/mm/zswap.rst |  12 +-
- include/linux/zswap.h                  |  13 --
- mm/swapfile.c                          |  12 +-
- mm/zswap.c                             | 185 +++----------------------
- 4 files changed, 28 insertions(+), 194 deletions(-)
+ mm/memcontrol-v1.c |   4 +-
+ mm/memcontrol.c    |   6 +-
+ mm/swap.h          |  14 ++--
+ mm/swap_state.c    |   6 +-
+ mm/swap_table.h    |  51 +++++++-----
+ mm/swapfile.c      | 194 ++++++++++++++++++++++++++-------------------
+ mm/vswap.h         |   6 +-
+ 7 files changed, 161 insertions(+), 120 deletions(-)
 
-diff --git a/Documentation/admin-guide/mm/zswap.rst b/Documentation/admin-guide/mm/zswap.rst
-index 2464425c783d..6dbe6ed7112a 100644
---- a/Documentation/admin-guide/mm/zswap.rst
-+++ b/Documentation/admin-guide/mm/zswap.rst
-@@ -59,19 +59,15 @@ returned by the allocation routine and that handle must be mapped before being
- accessed.  The compressed memory pool grows on demand and shrinks as compressed
- pages are freed.  The pool is not preallocated.
+diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+index 570bb5006328..cd365873861f 100644
+--- a/mm/memcontrol-v1.c
++++ b/mm/memcontrol-v1.c
+@@ -313,7 +313,7 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+ 	if (nr_swapfile)
+ 		mod_memcg_state(memcg, MEMCG_SWAP, nr_swapfile);
  
--When a swap page is passed from swapout to zswap, zswap maintains a mapping of
--the swap entry, a combination of the swap type and swap offset, to the zsmalloc
--handle that references that compressed swap page.  This mapping is achieved
--with an xarray per swap type.  The swap offset is the search key for the xarray
--nodes.
-+When zswap compresses a swap page, it stores the zsmalloc handle in a zswap
-+entry. The corresponding virtual swap slot points to that entry in its vtable.
+-	__swap_cgroup_set(ci, start, nr_entries, private_id);
++	__swap_cgroup_set(ci_dyn, start, nr_entries, private_id);
  
- During a page fault on a PTE that is a swap entry, the swapin code calls the
- zswap load function to decompress the page into the page allocated by the page
- fault handler.
+ 	folio_unqueue_deferred_split(folio);
+ 	folio->memcg_data = 0;
+@@ -383,8 +383,8 @@ void memcg1_swapin(struct folio *folio)
+ 	nr_pages = folio_nr_pages(folio);
+ 	start = swp_cluster_offset(folio->swap);
+ 	ci = swap_cluster_get_and_lock(folio);
+-	id = __swap_cgroup_clear(ci, start, nr_pages);
+ 	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++	id = __swap_cgroup_clear(ci_dyn, start, nr_pages);
+ 	for (i = start; i < start + nr_pages; i++)
+ 		if (vtable_type(__vtable_get(ci_dyn, i)) == VSWAP_SWAPFILE)
+ 			nr_swapfile++;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 03f78a11138f..58478af5696b 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -6093,7 +6093,7 @@ void memcg1_swapin_abort(struct folio *folio, struct swap_cluster_info *ci)
  
--Once there are no PTEs referencing a swap page stored in zswap (i.e. the count
--in the swap_map goes to 0) the swap code calls the zswap invalidate function
--to free the compressed entry.
-+When the swap code releases the virtual swap slot, it frees any remaining
-+compressed entry.
- 
- Zswap seeks to be simple in its policies.  Sysfs attributes allow for one user
- controlled policy:
-diff --git a/include/linux/zswap.h b/include/linux/zswap.h
-index b90f330f87cd..08bbb567b83e 100644
---- a/include/linux/zswap.h
-+++ b/include/linux/zswap.h
-@@ -28,10 +28,7 @@ struct zswap_lruvec_state {
- unsigned long zswap_total_pages(void);
- bool zswap_store(struct folio *folio);
- int zswap_load(struct folio *folio);
--void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries);
- void zswap_entry_free(struct zswap_entry *entry);
--int zswap_swapon(int type, unsigned long nr_pages);
--void zswap_swapoff(int type);
- void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg);
- void zswap_lruvec_state_init(struct lruvec *lruvec);
- void zswap_folio_swapin(struct folio *folio);
-@@ -52,18 +49,8 @@ static inline int zswap_load(struct folio *folio)
- 	return -ENOENT;
+ 	for (i = start; i < end; i++)
+ 		if (__swp_tb_get_count(__swap_table_get(ci, i)))
+-			__swap_cgroup_set(ci, i, 1, id);
++			__swap_cgroup_set(ci_dyn, i, 1, id);
  }
+ #endif
  
--static inline void zswap_invalidate(int type, pgoff_t offset,
--		unsigned long nr_entries)
--{
--}
--
- static inline void zswap_entry_free(struct zswap_entry *entry) {}
+@@ -6185,10 +6185,12 @@ int __mem_cgroup_swap_charge(unsigned short id, unsigned int nr_pages)
+  */
+ void __mem_cgroup_swap_record(struct folio *folio, unsigned short id)
+ {
++	struct swap_cluster_info_dynamic *ci_dyn;
+ 	struct swap_cluster_info *ci;
  
--static inline int zswap_swapon(int type, unsigned long nr_pages)
--{
--	return 0;
--}
--static inline void zswap_swapoff(int type) {}
- static inline void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg) {}
- static inline void zswap_lruvec_state_init(struct lruvec *lruvec) {}
- static inline void zswap_folio_swapin(struct folio *folio) {}
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 8f38737d8aa6..d71fccce5ae3 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -1603,9 +1603,6 @@ static void swap_range_free(struct swap_info_struct *si, unsigned long offset,
- 	unsigned long end = offset + nr_entries - 1;
- 	void (*swap_slot_free_notify)(struct block_device *, unsigned long);
- 
--	if (!swap_is_vswap(si))
--		zswap_invalidate(si->type, offset, nr_entries);
--
- 	if (si->flags & SWP_BLKDEV)
- 		swap_slot_free_notify =
- 			si->bdev->bd_disk->fops->swap_slot_free_notify;
-@@ -4086,7 +4083,6 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	spin_unlock(&p->lock);
- 	spin_unlock(&swap_lock);
- 	arch_swap_invalidate_area(p->type);
--	zswap_swapoff(p->type);
- 	mutex_unlock(&swapon_mutex);
- 	kfree(p->global_cluster);
- 	p->global_cluster = NULL;
-@@ -4715,10 +4711,6 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 		}
- 	}
- 
--	error = zswap_swapon(si->type, maxpages);
--	if (error)
--		goto bad_swap_unlock_inode;
--
- 	/*
- 	 * Flush any pending IO and dirty mappings before we start using this
- 	 * swap device.
-@@ -4727,7 +4719,7 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 	error = inode_drain_writes(inode);
- 	if (error) {
- 		inode->i_flags &= ~S_SWAPFILE;
--		goto free_swap_zswap;
-+		goto bad_swap_unlock_inode;
- 	}
- 
- 	mutex_lock(&swapon_mutex);
-@@ -4761,8 +4753,6 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 
- 	error = 0;
- 	goto out;
--free_swap_zswap:
--	zswap_swapoff(si->type);
- bad_swap_unlock_inode:
- 	inode_unlock(inode);
- bad_swap:
-diff --git a/mm/zswap.c b/mm/zswap.c
-index e527a34e52a8..c4fb6af8b300 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -158,12 +158,6 @@ struct crypto_acomp_ctx {
- 	struct zswap_acomp_req decomp;	/* unused with on-stack requests */
+ 	ci = swap_cluster_get_and_lock(folio);
+-	__swap_cgroup_set(ci, swp_cluster_offset(folio->swap),
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++	__swap_cgroup_set(ci_dyn, swp_cluster_offset(folio->swap),
+ 			  folio_nr_pages(folio), id);
+ 	swap_cluster_unlock(ci);
+ }
+diff --git a/mm/swap.h b/mm/swap.h
+index 0d87de6eaddf..1bf4821cdfef 100644
+--- a/mm/swap.h
++++ b/mm/swap.h
+@@ -57,13 +57,6 @@ struct swap_cluster_info {
+ 	u8 flags;
+ 	u8 order;
+ 	atomic_long_t __rcu *table;	/* Swap table entries, see mm/swap_table.h */
+-	unsigned int *extend_table;	/* For large swap count, protected by ci->lock */
+-#ifdef CONFIG_MEMCG
+-	struct swap_memcg_table *memcg_table;	/* Swap table entries' cgroup record */
+-#endif
+-#if !SWAP_TABLE_HAS_ZEROFLAG
+-	unsigned long *zero_bitmap;
+-#endif
+ 	struct list_head list;
  };
  
--/*
-- * The lock ordering is zswap_tree.lock -> zswap_pool.lru_lock.
-- * The only case where lru_lock is not acquired while holding tree.lock is
-- * when a zswap_entry is taken off the lru for writeback, in that case it
-- * needs to be verified that it's still valid in the tree.
-- */
- struct zswap_pool {
- 	struct zs_pool *zs_pool;
- 	struct crypto_acomp_ctx __percpu *acomp_ctx;
-@@ -185,7 +179,11 @@ struct zswap_pool {
- static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_BH);
- static struct zswap_pool __rcu *zswap_current_pool;
+@@ -72,6 +65,13 @@ struct swap_cluster_info_dynamic {
+ 	unsigned int index;		/* for cluster_index() */
+ 	struct rcu_head rcu;
+ 	atomic_long_t *virtual_table;	/* Backing pointers for vswap slots */
++	unsigned int *extend_table;	/* For large swap count, protected by ci->lock */
++#ifdef CONFIG_MEMCG
++	struct swap_memcg_table *memcg_table;	/* Swap table entries' cgroup record */
++#endif
++#if !SWAP_TABLE_HAS_ZEROFLAG
++	unsigned long *zero_bitmap;
++#endif
+ };
  
--/* Global LRU lists shared by all zswap pools. */
-+/*
-+ * Global LRU lists shared by all zswap pools. Releasing an entry from the
-+ * vtable takes the cluster lock before the LRU lock. Writeback drops the
-+ * LRU lock before revalidating the entry under the cluster lock.
-+ */
- static struct list_lru zswap_list_lru;
- 
- /* The lock protects zswap_next_shrink updates. */
-@@ -200,7 +198,7 @@ static struct shrinker *zswap_shrinker;
-  * This structure contains the metadata for tracking a single compressed
-  * page within zswap.
-  *
-- * swpentry - associated swap entry, the offset indexes into the xarray
-+ * swpentry - virtual swap entry whose vtable slot holds this zswap entry
-  * length - the length in bytes of the compressed page data.  Needed during
-  *          decompression.
-  * referenced - true if the entry recently entered the zswap pool. Unset by the
-@@ -232,9 +230,6 @@ static struct zswap_pool *zswap_entry_pool(struct zswap_entry *entry)
- 	return xa_load(&zswap_pools, entry->pool_idx);
- }
- 
--static struct xarray *zswap_trees[MAX_SWAPFILES];
--static unsigned int nr_zswap_trees[MAX_SWAPFILES];
--
- /* pool counter to provide unique names to zsmalloc */
- static atomic_t zswap_pools_count = ATOMIC_INIT(0);
- 
-@@ -256,39 +251,6 @@ static bool zswap_has_pool;
- * helpers and fwd declarations
- **********************************/
- 
--/* One swap address space for each 64M swap space */
--#define ZSWAP_ADDRESS_SPACE_SHIFT 14
--#define ZSWAP_ADDRESS_SPACE_PAGES (1 << ZSWAP_ADDRESS_SPACE_SHIFT)
--
--static inline struct xarray *zswap_tree(int type, pgoff_t offset)
--{
--	return &zswap_trees[type][offset >> ZSWAP_ADDRESS_SPACE_SHIFT];
--}
--
--static inline struct xarray *swap_zswap_tree(swp_entry_t swp)
--{
--	return zswap_tree(swp_type(swp), swp_offset(swp));
--}
--
--static struct zswap_entry *zswap_entry_load(swp_entry_t swp)
--{
--	if (is_vswap_entry(swp))
--		return vswap_zswap_load(swp);
--	return xa_load(swap_zswap_tree(swp), swp_offset(swp));
--}
--
--static struct zswap_entry *zswap_entry_store(swp_entry_t swp,
--					     struct zswap_entry *entry)
--{
--	if (is_vswap_entry(swp)) {
--		vswap_zswap_store(swp, entry);
--		return NULL;
--	}
--
--	return xa_store(swap_zswap_tree(swp), swp_offset(swp), entry,
--			GFP_KERNEL);
--}
--
- #define zswap_pool_debug(msg, p)			\
- 	pr_debug("%s pool %s\n", msg, (p)->tfm_name)
- 
-@@ -1138,7 +1100,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 	 * old compressed data. Only when this is successful can the entry
- 	 * be dereferenced.
+ /* All on-list cluster must have a non-zero flag. */
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index b03871d63408..003147bd7ac4 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -201,10 +201,11 @@ static int __swap_cache_add_check(struct swap_cluster_info *ci,
  	 */
--	if (entry != zswap_entry_load(swpentry)) {
-+	if (entry != vswap_zswap_load(swpentry)) {
- 		ret = -ENOMEM;
- 		goto err;
- 	}
-@@ -1264,8 +1226,7 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
- 	 *
- 	 * 1. We extract the swp_entry_t to the stack, allowing
- 	 *    zswap_writeback_entry() to pin the swap entry and
--	 *    then validate the zswap entry against that swap entry's
--	 *    tree using pointer value comparison. Only when that
-+	 *    then validate the pointer against the vtable slot. Only when that
- 	 *    is successful can the entry be dereferenced.
- 	 *
- 	 * 2. Usually, objects are taken off the LRU for reclaim. In
-@@ -1288,7 +1249,7 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
- 	/*
- 	 * Once the lru lock is dropped, the entry might get freed. The
- 	 * swpentry is copied to the stack, and entry isn't deref'd again
--	 * until the entry is verified to still be alive in the tree.
-+	 * until writeback verifies it against the vtable.
- 	 */
- 	swpentry = entry->swpentry;
- 
-@@ -1588,7 +1549,7 @@ static bool zswap_store_page(struct folio *folio, long index,
- 			     struct zswap_pool *pool)
- {
- 	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
--	struct zswap_entry *entry, *old;
-+	struct zswap_entry *entry;
- 
- 	/* allocate entry */
- 	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
-@@ -1607,29 +1568,14 @@ static bool zswap_store_page(struct folio *folio, long index,
- 	 */
- 	entry->pool_idx = pool->idx;
- 
--	old = zswap_entry_store(page_swpentry, entry);
--	if (xa_is_err(old)) {
--		int err = xa_err(old);
--
--		WARN_ONCE(err != -ENOMEM, "unexpected xarray error: %d\n", err);
--		zswap_reject_alloc_fail++;
--		goto store_failed;
--	}
-+	vswap_zswap_store(page_swpentry, entry);
- 
- 	/*
--	 * We may have had an existing entry that became stale when
--	 * the folio was redirtied and now the new version is being
--	 * swapped out. Get rid of the old.
--	 */
--	if (old)
--		zswap_entry_free(old);
--
--	/*
--	 * The entry is successfully compressed and stored in the tree, there is
-+	 * The entry is successfully compressed and stored, so there is
- 	 * no further possibility of failure. Grab refs to the pool and objcg,
- 	 * charge zswap memory, and increment zswap_stored_pages.
- 	 * The opposite actions will be performed by zswap_entry_free()
--	 * when the entry is removed from the tree.
-+	 * when the entry is removed from the vtable.
- 	 */
- 	zswap_pool_get(pool);
- 	if (objcg) {
-@@ -1641,7 +1587,7 @@ static bool zswap_store_page(struct folio *folio, long index,
- 		atomic_long_inc(&zswap_stored_incompressible_pages);
- 
- 	/*
--	 * We finish initializing the entry while it's already in xarray.
-+	 * We finish initializing the entry while it's already in the vtable.
- 	 * This is safe because:
- 	 *
- 	 * 1. Concurrent stores and invalidations are excluded by folio lock.
-@@ -1658,8 +1604,6 @@ static bool zswap_store_page(struct folio *folio, long index,
- 
- 	return true;
- 
--store_failed:
--	zs_free(pool->zs_pool, &entry->handle);
- compress_failed:
- 	zswap_entry_cache_free(entry);
- 	return false;
-@@ -1668,7 +1612,6 @@ static bool zswap_store_page(struct folio *folio, long index,
- bool zswap_store(struct folio *folio)
- {
- 	long nr_pages = folio_nr_pages(folio);
--	swp_entry_t swp = folio->swap;
- 	struct obj_cgroup *objcg = NULL;
- 	struct mem_cgroup *memcg = NULL;
- 	struct zswap_pool *pool;
-@@ -1730,17 +1673,10 @@ bool zswap_store(struct folio *folio)
- 		return ret;
- 
- 	/*
--	 * If the zswap store fails or zswap is disabled, we must invalidate
--	 * the possibly stale entries which were previously stored at the
--	 * offsets corresponding to each page of the folio. Otherwise,
--	 * writeback could overwrite the new data in the swapfile.
-+	 * Drop any entries installed before a partial store failed.
- 	 */
--	if (is_vswap_entry(swp)) {
--		if (index > 0)
--			folio_release_non_phys_swap_backing(folio);
--	} else {
--		zswap_invalidate(swp_type(swp), swp_offset(swp), nr_pages);
--	}
-+	if (index > 0)
-+		folio_release_non_phys_swap_backing(folio);
- 
- 	return ret;
- }
-@@ -1756,32 +1692,15 @@ bool zswap_store(struct folio *folio)
-  */
- bool zswap_is_present(swp_entry_t entry, unsigned int nr)
- {
--	pgoff_t offset = swp_offset(entry);
--	struct xarray *tree;
--	unsigned long index = offset;
- 	unsigned int i;
- 
--	/* Virtual entries have no native zswap tree. */
--	if (is_vswap_entry(entry)) {
--		for (i = 0; i < nr; i++)
--			if (vswap_zswap_load(swp_entry(swp_type(entry), offset + i)))
--				return true;
--		return false;
-+	for (i = 0; i < nr; i++) {
-+		if (vswap_zswap_load(entry))
-+			return true;
-+		entry.val++;
- 	}
--	tree = swap_zswap_tree(entry);
--
--	if (zswap_never_enabled() || xa_empty(tree))
--		return false;
- 
--	/*
--	 * A pinned range is at most SWAPFILE_CLUSTER slots and is aligned to
--	 * its own size, so one tree covers all of it and a single lookup is
--	 * enough. Scanning only part of the range would report a false
--	 * "absent" and let the caller read a stale copy from the device.
--	 */
--	BUILD_BUG_ON(SWAPFILE_CLUSTER > ZSWAP_ADDRESS_SPACE_PAGES);
--
--	return xa_find(tree, &index, offset + nr - 1, XA_PRESENT);
-+	return false;
- }
- 
- /**
-@@ -1817,7 +1736,7 @@ int zswap_load(struct folio *folio)
- 	if (folio_test_large(folio))
+ 	if (!swp_tb_is_shadow(old_tb) || !__swp_tb_get_count(old_tb))
  		return -ENOENT;
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ 	if (shadowp)
+ 		*shadowp = swp_tb_to_shadow(old_tb);
+ 	if (memcg_id)
+-		*memcg_id = __swap_cgroup_get(ci, ci_off);
++		*memcg_id = __swap_cgroup_get(ci_dyn, ci_off);
  
--	entry = zswap_entry_load(swp);
-+	entry = vswap_zswap_load(swp);
- 	if (!entry)
- 		return -ENOENT;
+ 	if (nr == 1)
+ 		return 0;
+@@ -214,7 +215,6 @@ static int __swap_cache_add_check(struct swap_cluster_info *ci,
+ 	 * (e.g. uniformly ZSWAP, or mixed). The order-fallback loop in
+ 	 * __swap_cache_alloc_folio will retry with a smaller order on -EBUSY.
+ 	 */
+-	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ 	ret = __vswap_check_backing(ci_dyn, round_down(ci_off, nr), nr, &type);
+ 	if (ret != nr || type == VSWAP_ZSWAP)
+ 		return -EBUSY;
+@@ -240,7 +240,7 @@ static int __swap_cache_add_check(struct swap_cluster_info *ci,
+ 			     !swp_tb_is_shadow(old_tb) ||
+ 			     !__swp_tb_get_count(old_tb) ||
+ 			     is_zero != __swap_table_test_zero(ci, ci_off) ||
+-			     (memcg_id && *memcg_id != __swap_cgroup_get(ci, ci_off))))
++			     (memcg_id && *memcg_id != __swap_cgroup_get(ci_dyn, ci_off))))
+ 			return -EBUSY;
+ 	} while (++ci_off < ci_end);
  
-@@ -1847,64 +1766,6 @@ int zswap_load(struct folio *folio)
+diff --git a/mm/swap_table.h b/mm/swap_table.h
+index f723ce4f2fca..bd1d9909113c 100644
+--- a/mm/swap_table.h
++++ b/mm/swap_table.h
+@@ -316,8 +316,11 @@ static inline void __swap_table_set_zero(struct swap_cluster_info *ci,
+ 	swp_tb |= SWP_TB_ZERO_FLAG;
+ 	__swap_table_set(ci, ci_off, swp_tb);
+ #else
++	struct swap_cluster_info_dynamic *ci_dyn;
++
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ 	lockdep_assert_held(&ci->lock);
+-	__set_bit(ci_off, ci->zero_bitmap);
++	__set_bit(ci_off, ci_dyn->zero_bitmap);
+ #endif
+ }
+ 
+@@ -330,7 +333,10 @@ static inline bool __swap_table_test_zero(struct swap_cluster_info *ci,
+ 	VM_WARN_ON(!swp_tb_is_countable(swp_tb));
+ 	return !!(swp_tb & SWP_TB_ZERO_FLAG);
+ #else
+-	return test_bit(ci_off, ci->zero_bitmap);
++	struct swap_cluster_info_dynamic *ci_dyn;
++
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++	return test_bit(ci_off, ci_dyn->zero_bitmap);
+ #endif
+ }
+ 
+@@ -344,62 +350,67 @@ static inline void __swap_table_clear_zero(struct swap_cluster_info *ci,
+ 	swp_tb &= ~SWP_TB_ZERO_FLAG;
+ 	__swap_table_set(ci, ci_off, swp_tb);
+ #else
++	struct swap_cluster_info_dynamic *ci_dyn;
++
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ 	lockdep_assert_held(&ci->lock);
+-	__clear_bit(ci_off, ci->zero_bitmap);
++	__clear_bit(ci_off, ci_dyn->zero_bitmap);
+ #endif
+ }
+ 
+ #ifdef CONFIG_MEMCG
+-static inline void __swap_cgroup_set(struct swap_cluster_info *ci,
+-		unsigned int ci_off, unsigned long nr, unsigned short id)
++static inline void __swap_cgroup_set(struct swap_cluster_info_dynamic *ci_dyn,
++				     unsigned int ci_off, unsigned long nr,
++				     unsigned short id)
+ {
+-	lockdep_assert_held(&ci->lock);
++	lockdep_assert_held(&ci_dyn->ci.lock);
+ 	VM_WARN_ON_ONCE(ci_off >= SWAPFILE_CLUSTER);
+-	if (WARN_ON_ONCE(!ci->memcg_table))
++	if (WARN_ON_ONCE(!ci_dyn->memcg_table))
+ 		return;
+ 	do {
+-		ci->memcg_table->id[ci_off++] = id;
++		ci_dyn->memcg_table->id[ci_off++] = id;
+ 	} while (--nr);
+ }
+ 
+-static inline unsigned short __swap_cgroup_get(struct swap_cluster_info *ci,
++static inline unsigned short __swap_cgroup_get(struct swap_cluster_info_dynamic *ci_dyn,
+ 					       unsigned int ci_off)
+ {
+-	lockdep_assert_held(&ci->lock);
++	lockdep_assert_held(&ci_dyn->ci.lock);
+ 	VM_WARN_ON_ONCE(ci_off >= SWAPFILE_CLUSTER);
+-	if (unlikely(!ci->memcg_table))
++	if (unlikely(!ci_dyn->memcg_table))
+ 		return 0;
+-	return ci->memcg_table->id[ci_off];
++	return ci_dyn->memcg_table->id[ci_off];
+ }
+ 
+-static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info *ci,
++static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info_dynamic *ci_dyn,
+ 						 unsigned int ci_off,
+ 						 unsigned long nr)
+ {
+-	unsigned short old = __swap_cgroup_get(ci, ci_off);
++	unsigned short old = __swap_cgroup_get(ci_dyn, ci_off);
+ 
+ 	if (!old)
+ 		return 0;
+ 	do {
+-		VM_WARN_ON_ONCE(ci->memcg_table->id[ci_off] != old);
+-		ci->memcg_table->id[ci_off++] = 0;
++		VM_WARN_ON_ONCE(ci_dyn->memcg_table->id[ci_off] != old);
++		ci_dyn->memcg_table->id[ci_off++] = 0;
+ 	} while (--nr);
+ 
+ 	return old;
+ }
+ #else
+-static inline void __swap_cgroup_set(struct swap_cluster_info *ci,
+-		unsigned int ci_off, unsigned long nr, unsigned short id)
++static inline void __swap_cgroup_set(struct swap_cluster_info_dynamic *ci_dyn,
++				     unsigned int ci_off, unsigned long nr,
++				     unsigned short id)
+ {
+ }
+ 
+-static inline unsigned short __swap_cgroup_get(struct swap_cluster_info *ci,
++static inline unsigned short __swap_cgroup_get(struct swap_cluster_info_dynamic *ci_dyn,
+ 					       unsigned int ci_off)
+ {
  	return 0;
  }
  
--void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries)
--{
--	struct zswap_entry *entry;
--	struct xarray *tree;
--	unsigned long i;
+-static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info *ci,
++static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info_dynamic *ci_dyn,
+ 						 unsigned int ci_off,
+ 						 unsigned long nr)
+ {
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 3f6c56c51c2c..a9ee5bd1f86b 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -443,19 +443,21 @@ static void swap_cluster_free_count_table(struct swap_table *table)
+ 		 swap_cluster_free_table_folio_rcu_cb);
+ }
+ 
+-static void swap_cluster_free_table(struct swap_cluster_info *ci)
++static void swap_cluster_free_table(struct swap_cluster_info *ci,
++				    struct swap_cluster_info_dynamic *ci_dyn)
+ {
+ 	struct swap_table *table;
+ 
++	if (ci_dyn) {
+ #ifdef CONFIG_MEMCG
+-	kfree(ci->memcg_table);
+-	ci->memcg_table = NULL;
++		kfree(ci_dyn->memcg_table);
++		ci_dyn->memcg_table = NULL;
+ #endif
 -
--	if (zswap_never_enabled())
--		return;
--
--	for (i = 0; i < nr_entries; i++) {
--		tree = zswap_tree(type, offset + i);
--
--		if (xa_empty(tree))
--			continue;
--
--		entry = xa_erase(tree, offset + i);
--		if (entry)
--			zswap_entry_free(entry);
+ #if !SWAP_TABLE_HAS_ZEROFLAG
+-	kfree(ci->zero_bitmap);
+-	ci->zero_bitmap = NULL;
++		bitmap_free(ci_dyn->zero_bitmap);
++		ci_dyn->zero_bitmap = NULL;
+ #endif
++	}
+ 
+ 	table = (struct swap_table *)rcu_access_pointer(ci->table);
+ 	if (!table)
+@@ -471,12 +473,12 @@ static void swap_cluster_free_table(struct swap_cluster_info *ci)
+  */
+ static int swap_cluster_alloc_table(struct swap_info_struct *si,
+ 				    struct swap_cluster_info *ci,
++				    struct swap_cluster_info_dynamic *ci_dyn,
+ 				    gfp_t gfp, bool locked)
+ {
+ 	struct swap_table *table = NULL;
+ #ifdef CONFIG_MEMCG
+ 	struct swap_memcg_table *memcg_table = NULL;
+-	bool vswap = si && swap_is_vswap(si);
+ #endif
+ #if !SWAP_TABLE_HAS_ZEROFLAG
+ 	unsigned long *zero_bitmap = NULL;
+@@ -494,19 +496,20 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
+ 	if (!table)
+ 		goto lock;
+ 
++	if (ci_dyn) {
+ #ifdef CONFIG_MEMCG
+-	if (vswap && !mem_cgroup_disabled()) {
+-		memcg_table = kzalloc_obj(*ci->memcg_table, gfp);
+-		if (!memcg_table)
+-			goto lock;
 -	}
--}
++		if (!mem_cgroup_disabled()) {
++			memcg_table = kzalloc_obj(*memcg_table, gfp);
++			if (!memcg_table)
++				goto lock;
++		}
+ #endif
 -
--int zswap_swapon(int type, unsigned long nr_pages)
--{
--	struct xarray *trees, *tree;
--	unsigned int nr, i;
--
--	nr = DIV_ROUND_UP(nr_pages, ZSWAP_ADDRESS_SPACE_PAGES);
--	trees = kvzalloc_objs(*tree, nr);
--	if (!trees) {
--		pr_err("alloc failed, zswap disabled for swap type %d\n", type);
--		return -ENOMEM;
+ #if !SWAP_TABLE_HAS_ZEROFLAG
+-	zero_bitmap = bitmap_zalloc(SWAPFILE_CLUSTER, gfp);
+-	if (!zero_bitmap)
+-		goto lock;
++		zero_bitmap = bitmap_zalloc(SWAPFILE_CLUSTER, gfp);
++		if (!zero_bitmap)
++			goto lock;
+ #endif
++	}
+ 	ret = 0;
+ 
+ lock:
+@@ -528,14 +531,16 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
+ 
+ 	/* The cluster must be empty and not on any list during allocation. */
+ 	VM_WARN_ON_ONCE(!cluster_is_empty(ci));
++	if (ci_dyn) {
+ #ifdef CONFIG_MEMCG
+-	VM_WARN_ON_ONCE(ci->memcg_table);
+-	ci->memcg_table = memcg_table;
++		VM_WARN_ON_ONCE(ci_dyn->memcg_table);
++		ci_dyn->memcg_table = memcg_table;
+ #endif
+ #if !SWAP_TABLE_HAS_ZEROFLAG
+-	VM_WARN_ON_ONCE(ci->zero_bitmap);
+-	ci->zero_bitmap = zero_bitmap;
++		VM_WARN_ON_ONCE(ci_dyn->zero_bitmap);
++		ci_dyn->zero_bitmap = zero_bitmap;
+ #endif
++	}
+ 
+ 	/*
+ 	 * Make tables visible to cluster_is_usable() after everything is
+@@ -562,6 +567,7 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
+  * bad slots for swapoff, and non-swapoff path must never free bad slots.
+  */
+ static void swap_cluster_assert_empty(struct swap_cluster_info *ci,
++				      struct swap_cluster_info_dynamic *ci_dyn,
+ 				      unsigned int ci_off, unsigned int nr,
+ 				      bool swapoff)
+ {
+@@ -578,11 +584,12 @@ static void swap_cluster_assert_empty(struct swap_cluster_info *ci,
+ 			bad_slots++;
+ 		else
+ 			WARN_ON_ONCE(!swp_tb_is_null(swp_tb));
+-		WARN_ON_ONCE(__swap_cgroup_get(ci, ci_off));
++		if (ci_dyn)
++			WARN_ON_ONCE(__swap_cgroup_get(ci_dyn, ci_off));
+ 	} while (++ci_off < ci_end);
+ 
+ 	WARN_ON_ONCE(bad_slots != (swapoff ? ci->count : 0));
+-	WARN_ON_ONCE(nr == SWAPFILE_CLUSTER && ci->extend_table);
++	WARN_ON_ONCE(nr == SWAPFILE_CLUSTER && ci_dyn && ci_dyn->extend_table);
+ }
+ 
+ /*
+@@ -606,7 +613,7 @@ swap_cluster_populate(struct swap_info_struct *si,
+ 		lockdep_assert_held(&si->global_cluster_lock);
+ 	lockdep_assert_held(&ci->lock);
+ 
+-	if (!swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
++	if (!swap_cluster_alloc_table(si, ci, NULL, __GFP_HIGH | __GFP_NOMEMALLOC |
+ 					      __GFP_NOWARN, true))
+ 		return ci;
+ 
+@@ -620,7 +627,7 @@ swap_cluster_populate(struct swap_info_struct *si,
+ 		spin_unlock(&si->global_cluster_lock);
+ 	local_unlock(&percpu_swap_cluster.lock);
+ 
+-	ret = swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
++	ret = swap_cluster_alloc_table(si, ci, NULL, __GFP_HIGH | __GFP_NOMEMALLOC |
+ 					       GFP_KERNEL, false);
+ 
+ 	/*
+@@ -674,14 +681,15 @@ static void swap_cluster_schedule_discard(struct swap_info_struct *si,
+ 
+ static void __free_cluster(struct swap_info_struct *si, struct swap_cluster_info *ci)
+ {
+-	swap_cluster_assert_empty(ci, 0, SWAPFILE_CLUSTER, false);
+-	swap_cluster_free_table(ci);
++	struct swap_cluster_info_dynamic *ci_dyn = NULL;
+ 
+-	if (swap_is_vswap(si)) {
+-		struct swap_cluster_info_dynamic *ci_dyn;
++	if (swap_is_vswap(si))
++		ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++	swap_cluster_assert_empty(ci, ci_dyn, 0, SWAPFILE_CLUSTER, false);
++	swap_cluster_free_table(ci, ci_dyn);
+ 
++	if (ci_dyn) {
+ 		/* vswap clusters are destroyed, not returned to free_clusters. */
+-		ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ 		xa_erase(&si->cluster_info_pool, ci_dyn->index);
+ 		move_cluster(si, ci, NULL, CLUSTER_FLAG_DEAD);
+ 		vswap_cluster_free_vtable(ci);
+@@ -910,7 +918,11 @@ static int swap_cluster_setup_bad_slot(struct swap_info_struct *si,
+ 	need_table = !ci->count;
+ 	/* Need to allocate swap table first for initial bad slot marking. */
+ 	if (need_table) {
+-		ret = swap_cluster_alloc_table(alloc_si, ci, GFP_KERNEL, false);
++		struct swap_cluster_info_dynamic *ci_dyn = NULL;
++
++		if (alloc_si)
++			ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++		ret = swap_cluster_alloc_table(alloc_si, ci, ci_dyn, GFP_KERNEL, false);
+ 		if (ret)
+ 			goto out;
+ 	} else {
+@@ -1088,10 +1100,14 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
+ 	 * The slot carries no swap count and is freed by offset.
+ 	 */
+ 	if (likely(folio)) {
++		struct swap_cluster_info_dynamic *ci_dyn = NULL;
++
+ 		order = folio_order(folio);
+ 		nr_pages = 1 << order;
+-		swap_cluster_assert_empty(ci, ci_off, nr_pages, false);
+-		if (!swap_is_vswap(si)) {
++		if (swap_is_vswap(si))
++			ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++		swap_cluster_assert_empty(ci, ci_dyn, ci_off, nr_pages, false);
++		if (!ci_dyn) {
+ 			/*
+ 			 * Folio already in the swap cache: we are allocating
+ 			 * physical backing for its vswap entry. Point each
+@@ -1115,7 +1131,7 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
+ 	} else if (IS_ENABLED(CONFIG_HIBERNATION)) {
+ 		order = 0;
+ 		nr_pages = 1;
+-		swap_cluster_assert_empty(ci, ci_off, 1, false);
++		swap_cluster_assert_empty(ci, NULL, ci_off, 1, false);
+ 		/* Exclusively owned by hibernation, must never enter the swap cache */
+ 		__swap_table_set(ci, ci_off, SWP_TB_HIB);
+ 	} else {
+@@ -1249,7 +1265,7 @@ static unsigned int vswap_alloc_cluster(struct swap_info_struct *si,
+ 	ci = &ci_dyn->ci;
+ 	spin_lock(&ci->lock);
+ 
+-	if (swap_cluster_alloc_table(si, ci, GFP_ATOMIC | __GFP_NOWARN, true)) {
++	if (swap_cluster_alloc_table(si, ci, ci_dyn, GFP_ATOMIC | __GFP_NOWARN, true)) {
+ 		spin_unlock(&ci->lock);
+ 		kfree(ci_dyn);
+ 		return SWAP_ENTRY_INVALID;
+@@ -1257,7 +1273,7 @@ static unsigned int vswap_alloc_cluster(struct swap_info_struct *si,
+ 
+ 	if (vswap_cluster_alloc_vtable(ci_dyn, GFP_ATOMIC | __GFP_NOWARN)) {
+ 		spin_unlock(&ci->lock);
+-		swap_cluster_free_table(ci);
++		swap_cluster_free_table(ci, ci_dyn);
+ 		kfree(ci_dyn);
+ 		return SWAP_ENTRY_INVALID;
+ 	}
+@@ -1266,7 +1282,7 @@ static unsigned int vswap_alloc_cluster(struct swap_info_struct *si,
+ 		     XA_LIMIT(1, DIV_ROUND_UP(si->max, SWAPFILE_CLUSTER) - 1),
+ 		     GFP_ATOMIC | __GFP_NOWARN)) {
+ 		spin_unlock(&ci->lock);
+-		swap_cluster_free_table(&ci_dyn->ci);
++		swap_cluster_free_table(ci, ci_dyn);
+ 		vswap_cluster_free_vtable(&ci_dyn->ci);
+ 		kfree(ci_dyn);
+ 		return SWAP_ENTRY_INVALID;
+@@ -1718,14 +1734,14 @@ static bool swap_sync_discard(void)
+ 	return false;
+ }
+ 
+-static int swap_extend_table_alloc(struct swap_info_struct *si,
+-				   struct swap_cluster_info *ci,
++static int swap_extend_table_alloc(struct swap_cluster_info_dynamic *ci_dyn,
+ 				   unsigned int ci_off, gfp_t gfp)
+ {
++	struct swap_cluster_info *ci = &ci_dyn->ci;
+ 	int count;
+ 	void *table;
+ 
+-	table = kzalloc(sizeof(ci->extend_table[0]) * SWAPFILE_CLUSTER, gfp);
++	table = kzalloc(sizeof(ci_dyn->extend_table[0]) * SWAPFILE_CLUSTER, gfp);
+ 	if (!table)
+ 		return -ENOMEM;
+ 
+@@ -1741,10 +1757,10 @@ static int swap_extend_table_alloc(struct swap_info_struct *si,
+ 	count = swp_tb_get_count(__swap_table_get(ci, ci_off));
+ 	if (count < (SWP_TB_COUNT_MAX - 1))
+ 		goto out_free;
+-	if (ci->extend_table)
++	if (ci_dyn->extend_table)
+ 		goto out_free;
+ 
+-	ci->extend_table = table;
++	ci_dyn->extend_table = table;
+ 	spin_unlock(&ci->lock);
+ 	return 0;
+ 
+@@ -1759,6 +1775,7 @@ int swap_retry_table_alloc(swp_entry_t entry, gfp_t gfp)
+ 	int ret;
+ 	struct swap_info_struct *si;
+ 	struct swap_cluster_info *ci;
++	struct swap_cluster_info_dynamic *ci_dyn;
+ 	unsigned long offset = swp_offset(entry);
+ 
+ 	si = get_swap_device(entry);
+@@ -1767,32 +1784,34 @@ int swap_retry_table_alloc(swp_entry_t entry, gfp_t gfp)
+ 
+ 	/* The source PTE pins the entry, so its cluster is alive. */
+ 	ci = __swap_offset_to_cluster(si, offset);
+-	ret = swap_extend_table_alloc(si, ci, swp_cluster_offset(entry), gfp);
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++	ret = swap_extend_table_alloc(ci_dyn, swp_cluster_offset(entry), gfp);
+ 
+ 	put_swap_device(si);
+ 	return ret;
+ }
+ 
+-static void swap_extend_table_try_free(struct swap_cluster_info *ci)
++static void swap_extend_table_try_free(struct swap_cluster_info_dynamic *ci_dyn)
+ {
+ 	unsigned long i;
+ 
+-	if (!ci->extend_table)
++	if (!ci_dyn->extend_table)
+ 		return;
+ 
+ 	for (i = 0; i < SWAPFILE_CLUSTER; i++) {
+-		if (ci->extend_table[i])
++		if (ci_dyn->extend_table[i])
+ 			return;
+ 	}
+ 
+-	kfree(ci->extend_table);
+-	ci->extend_table = NULL;
++	kfree(ci_dyn->extend_table);
++	ci_dyn->extend_table = NULL;
+ }
+ 
+ /* Decrease the swap count of one slot, without freeing it */
+-static void __swap_cluster_put_entry(struct swap_cluster_info *ci,
+-				    unsigned int ci_off)
++static void __swap_cluster_put_entry(struct swap_cluster_info_dynamic *ci_dyn,
++				     unsigned int ci_off)
+ {
++	struct swap_cluster_info *ci = &ci_dyn->ci;
+ 	int count;
+ 	unsigned long swp_tb;
+ 
+@@ -1804,15 +1823,15 @@ static void __swap_cluster_put_entry(struct swap_cluster_info *ci,
+ 	VM_WARN_ON_ONCE(count > SWP_TB_COUNT_MAX);
+ 
+ 	if (count == SWP_TB_COUNT_MAX) {
+-		count = ci->extend_table[ci_off];
++		count = ci_dyn->extend_table[ci_off];
+ 		/* Overflow starts with SWP_TB_COUNT_MAX */
+ 		VM_WARN_ON_ONCE(count < SWP_TB_COUNT_MAX);
+ 		count--;
+ 		if (count == (SWP_TB_COUNT_MAX - 1)) {
+-			ci->extend_table[ci_off] = 0;
++			ci_dyn->extend_table[ci_off] = 0;
+ 			__swap_table_set(ci, ci_off, __swp_tb_mk_count(swp_tb, count));
+ 		} else {
+-			ci->extend_table[ci_off] = count;
++			ci_dyn->extend_table[ci_off] = count;
+ 		}
+ 	} else {
+ 		__swap_table_set(ci, ci_off, __swp_tb_mk_count(swp_tb, --count));
+@@ -1825,7 +1844,7 @@ static void __swap_cluster_put_entry(struct swap_cluster_info *ci,
+ 	 * also possible that a pending dup just attached an extend table.
+ 	 */
+ 	if (unlikely(count == SWP_TB_COUNT_MAX - 2 || count == SWP_TB_COUNT_MAX - 1))
+-		swap_extend_table_try_free(ci);
++		swap_extend_table_try_free(ci_dyn);
+ }
+ 
+ /**
+@@ -1845,6 +1864,7 @@ static void swap_put_entries_cluster(struct swap_info_struct *si,
+ 				     pgoff_t offset, int nr,
+ 				     bool reclaim_cache)
+ {
++	struct swap_cluster_info_dynamic *ci_dyn;
+ 	struct swap_cluster_info *ci;
+ 	unsigned int ci_off, ci_end;
+ 	pgoff_t end = offset + nr;
+@@ -1854,6 +1874,7 @@ static void swap_put_entries_cluster(struct swap_info_struct *si,
+ 	int ci_batch = -1;
+ 
+ 	ci = swap_cluster_lock(si, offset);
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ 	ci_off = offset % SWAPFILE_CLUSTER;
+ 	ci_end = ci_off + nr;
+ 	do {
+@@ -1875,7 +1896,7 @@ static void swap_put_entries_cluster(struct swap_info_struct *si,
+ 		 * slots will be freed when folio is removed from swap cache
+ 		 * (__swap_cache_del_folio).
+ 		 */
+-		__swap_cluster_put_entry(ci, ci_off);
++		__swap_cluster_put_entry(ci_dyn, ci_off);
+ 		if (ci_batch != -1) {
+ 			__swap_cluster_free_entries(si, ci, ci_batch, ci_off - ci_batch);
+ 			ci_batch = -1;
+@@ -1898,16 +1919,17 @@ static void swap_put_entries_cluster(struct swap_info_struct *si,
+ }
+ 
+ /* Increase the swap count of one slot. */
+-static int __swap_cluster_dup_entry(struct swap_cluster_info *ci,
++static int __swap_cluster_dup_entry(struct swap_cluster_info_dynamic *ci_dyn,
+ 				    unsigned int ci_off)
+ {
++	struct swap_cluster_info *ci = &ci_dyn->ci;
+ 	int count;
+ 	unsigned long swp_tb;
+ 
+ 	lockdep_assert_held(&ci->lock);
+ 	swp_tb = __swap_table_get(ci, ci_off);
+ 	/* Bad or special slots can't be handled */
+-	if (WARN_ON_ONCE(swp_tb_is_bad(swp_tb)))
++	if (WARN_ON_ONCE(!swp_tb_is_countable(swp_tb)))
+ 		return -EINVAL;
+ 	count = __swp_tb_get_count(swp_tb);
+ 	/* Must be either cached or have a count already */
+@@ -1916,19 +1938,19 @@ static int __swap_cluster_dup_entry(struct swap_cluster_info *ci,
+ 
+ 	if (likely(count < (SWP_TB_COUNT_MAX - 1))) {
+ 		__swap_table_set(ci, ci_off, __swp_tb_mk_count(swp_tb, count + 1));
+-		VM_WARN_ON_ONCE(ci->extend_table && ci->extend_table[ci_off]);
++		VM_WARN_ON_ONCE(ci_dyn->extend_table && ci_dyn->extend_table[ci_off]);
+ 	} else if (count == (SWP_TB_COUNT_MAX - 1)) {
+-		if (ci->extend_table) {
+-			VM_WARN_ON_ONCE(ci->extend_table[ci_off]);
+-			ci->extend_table[ci_off] = SWP_TB_COUNT_MAX;
++		if (ci_dyn->extend_table) {
++			VM_WARN_ON_ONCE(ci_dyn->extend_table[ci_off]);
++			ci_dyn->extend_table[ci_off] = SWP_TB_COUNT_MAX;
+ 			__swap_table_set(ci, ci_off, __swp_tb_mk_count(swp_tb, SWP_TB_COUNT_MAX));
+ 		} else {
+ 			return -ENOMEM;
+ 		}
+ 	} else if (count == SWP_TB_COUNT_MAX) {
+-		VM_WARN_ON_ONCE(ci->extend_table[ci_off] >=
+-                               type_max(typeof(ci->extend_table[0])));
+-		++ci->extend_table[ci_off];
++		VM_WARN_ON_ONCE(ci_dyn->extend_table[ci_off] >=
++			   type_max(typeof(ci_dyn->extend_table[0])));
++		++ci_dyn->extend_table[ci_off];
+ 	} else {
+ 		/* Never happens unless counting went wrong */
+ 		WARN_ON_ONCE(1);
+@@ -1952,6 +1974,7 @@ static int swap_dup_entries_cluster(struct swap_info_struct *si,
+ 				    pgoff_t offset, int nr)
+ {
+ 	int err;
++	struct swap_cluster_info_dynamic *ci_dyn;
+ 	struct swap_cluster_info *ci;
+ 	unsigned int ci_start, ci_off, ci_end;
+ 
+@@ -1959,13 +1982,14 @@ static int swap_dup_entries_cluster(struct swap_info_struct *si,
+ 	ci_end = ci_start + nr;
+ 	ci_off = ci_start;
+ 	ci = swap_cluster_lock(si, offset);
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ restart:
+ 	do {
+-		err = __swap_cluster_dup_entry(ci, ci_off);
++		err = __swap_cluster_dup_entry(ci_dyn, ci_off);
+ 		if (unlikely(err)) {
+ 			if (err == -ENOMEM) {
+ 				spin_unlock(&ci->lock);
+-				err = swap_extend_table_alloc(si, ci, ci_off, GFP_ATOMIC);
++				err = swap_extend_table_alloc(ci_dyn, ci_off, GFP_ATOMIC);
+ 				spin_lock(&ci->lock);
+ 				if (!err)
+ 					goto restart;
+@@ -1978,7 +2002,7 @@ static int swap_dup_entries_cluster(struct swap_info_struct *si,
+ 	return 0;
+ failed:
+ 	while (ci_off-- > ci_start)
+-		__swap_cluster_put_entry(ci, ci_off);
++		__swap_cluster_put_entry(ci_dyn, ci_off);
+ 	swap_cluster_unlock(ci);
+ 	return err;
+ }
+@@ -2216,11 +2240,11 @@ void __vswap_release_backing(struct swap_cluster_info *ci,
+ 
+ 	lockdep_assert_held(&ci->lock);
+ 	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+-	batch_id = __swap_cgroup_get(ci, ci_start);
++	batch_id = __swap_cgroup_get(ci_dyn, ci_start);
+ 
+ 	for (ci_off = ci_start; ci_off < ci_start + nr; ci_off++) {
+ 		vt = __vtable_get(ci_dyn, ci_off);
+-		cur_id = __swap_cgroup_get(ci, ci_off);
++		cur_id = __swap_cgroup_get(ci_dyn, ci_off);
+ 
+ 		if (cur_id != batch_id) {
+ 			mem_cgroup_swap_uncharge(batch_id, batch_nr,
+@@ -2391,7 +2415,7 @@ swp_entry_t folio_realloc_swap(struct folio *folio)
+ 		spin_unlock(&ci->lock);
+ 		return vtable_to_phys(vt);
+ 	}
+-	memcg_id = __swap_cgroup_get(ci, voff);
++	memcg_id = __swap_cgroup_get(ci_dyn, voff);
+ 	spin_unlock(&ci->lock);
+ 
+ 	phys_entry = folio_alloc_phys_swap(folio);
+@@ -2558,12 +2582,13 @@ struct swap_info_struct *get_swap_device(swp_entry_t entry)
+  */
+ static void __swap_cluster_finish_free(struct swap_info_struct *si,
+ 				       struct swap_cluster_info *ci,
++				       struct swap_cluster_info_dynamic *ci_dyn,
+ 				       unsigned int ci_start,
+ 				       unsigned int nr_pages)
+ {
+ 	lockdep_assert_held(&ci->lock);
+ 	swap_range_free(si, cluster_offset(si, ci) + ci_start, nr_pages);
+-	swap_cluster_assert_empty(ci, ci_start, nr_pages, false);
++	swap_cluster_assert_empty(ci, ci_dyn, ci_start, nr_pages, false);
+ 
+ 	if (!ci->count)
+ 		free_cluster(si, ci);
+@@ -2582,12 +2607,9 @@ static void __swap_cluster_free_phys_slots(struct swap_info_struct *si,
+ 	lockdep_assert_held(&ci->lock);
+ 	VM_WARN_ON(ci->count < nr_pages);
+ 	ci->count -= nr_pages;
+-	for (ci_off = ci_start; ci_off < ci_start + nr_pages; ci_off++) {
++	for (ci_off = ci_start; ci_off < ci_start + nr_pages; ci_off++)
+ 		__swap_table_set(ci, ci_off, null_to_swp_tb());
+-		if (!SWAP_TABLE_HAS_ZEROFLAG)
+-			__swap_table_clear_zero(ci, ci_off);
 -	}
--
--	for (i = 0; i < nr; i++)
--		xa_init(trees + i);
--
--	nr_zswap_trees[type] = nr;
--	zswap_trees[type] = trees;
--	return 0;
--}
--
--void zswap_swapoff(int type)
--{
--	struct xarray *trees = zswap_trees[type];
--	unsigned int i;
--
--	if (!trees)
--		return;
--
--	/* try_to_unuse() invalidated all the entries already */
--	for (i = 0; i < nr_zswap_trees[type]; i++)
--		WARN_ON_ONCE(!xa_empty(trees + i));
--
--	kvfree(trees);
--	nr_zswap_trees[type] = 0;
--	zswap_trees[type] = NULL;
--}
--
- /*********************************
- * debugfs functions
- **********************************/
+-	__swap_cluster_finish_free(si, ci, ci_start, nr_pages);
++	__swap_cluster_finish_free(si, ci, NULL, ci_start, nr_pages);
+ }
+ 
+ /*
+@@ -2611,6 +2633,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
+ 				 struct swap_cluster_info *ci,
+ 				 unsigned int ci_start, unsigned int nr_pages)
+ {
++	struct swap_cluster_info_dynamic *ci_dyn;
+ 	unsigned long old_tb;
+ 	unsigned short batch_id = 0, id_cur;
+ 	unsigned int ci_off = ci_start, ci_end = ci_start + nr_pages;
+@@ -2618,6 +2641,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
+ 
+ 	VM_WARN_ON(ci->count < nr_pages);
+ 
++	ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
+ 	__vswap_release_backing(ci, ci_start, nr_pages);
+ 
+ 	ci->count -= nr_pages;
+@@ -2640,7 +2664,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
+ 		 * backing of vswap entries was already uncharged by
+ 		 * __vswap_release_backing().
+ 		 */
+-		id_cur = __swap_cgroup_clear(ci, ci_off, 1);
++		id_cur = __swap_cgroup_clear(ci_dyn, ci_off, 1);
+ 		if (batch_id != id_cur) {
+ 			if (batch_id)
+ 				mem_cgroup_swap_put(batch_id,
+@@ -2653,7 +2677,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
+ 	if (batch_id)
+ 		mem_cgroup_swap_put(batch_id, ci_off - batch_off);
+ 
+-	__swap_cluster_finish_free(si, ci, ci_start, nr_pages);
++	__swap_cluster_finish_free(si, ci, ci_dyn, ci_start, nr_pages);
+ }
+ 
+ int __swap_count(swp_entry_t entry)
+@@ -2700,8 +2724,12 @@ int swp_swapcount(swp_entry_t entry)
+ 	ci = swap_cluster_lock(si, swp_offset(entry));
+ 	swp_tb = __swap_table_get(ci, swp_cluster_offset(entry));
+ 	count = swp_tb_get_count(swp_tb);
+-	if (count == SWP_TB_COUNT_MAX)
+-		count = ci->extend_table[swp_cluster_offset(entry)];
++	if (count == SWP_TB_COUNT_MAX) {
++		struct swap_cluster_info_dynamic *ci_dyn;
++
++		ci_dyn = container_of(ci, struct swap_cluster_info_dynamic, ci);
++		count = ci_dyn->extend_table[swp_cluster_offset(entry)];
++	}
+ 	swap_cluster_unlock(ci);
+ 	put_swap_device(si);
+ 
+@@ -3879,9 +3907,9 @@ static void free_swap_cluster_info(struct swap_info_struct *si,
+ 			ci = &ci_dyn->ci;
+ 			spin_lock(&ci->lock);
+ 			if (cluster_table_is_alloced(ci)) {
+-				swap_cluster_assert_empty(ci, 0,
++				swap_cluster_assert_empty(ci, ci_dyn, 0,
+ 							  SWAPFILE_CLUSTER, true);
+-				swap_cluster_free_table(ci);
++				swap_cluster_free_table(ci, ci_dyn);
+ 			}
+ 			spin_unlock(&ci->lock);
+ 			vswap_cluster_free_vtable(ci);
+@@ -3898,8 +3926,8 @@ static void free_swap_cluster_info(struct swap_info_struct *si,
+ 		/* Cluster with bad marks count will have a remaining table */
+ 		spin_lock(&ci->lock);
+ 		if (cluster_table_is_alloced(ci)) {
+-			swap_cluster_assert_empty(ci, 0, SWAPFILE_CLUSTER, true);
+-			swap_cluster_free_table(ci);
++			swap_cluster_assert_empty(ci, NULL, 0, SWAPFILE_CLUSTER, true);
++			swap_cluster_free_table(ci, NULL);
+ 		}
+ 		spin_unlock(&ci->lock);
+ 	}
+diff --git a/mm/vswap.h b/mm/vswap.h
+index f3a55414c6b7..3af7d73b7b1c 100644
+--- a/mm/vswap.h
++++ b/mm/vswap.h
+@@ -107,9 +107,9 @@ static inline void swap_rmap_clear_cache_only(struct swap_cluster_info *ci,
+  * reads atomic; it does not permit backend changes. Revalidate speculative
+  * reads under the folio lock before using them.
+  *
+- * Zero-backed slots use the swap_table per-slot zero flag (same as
+- * direct-mapped physical swap), via __swap_table_test_zero() and friends,
+- * which fall back to ci->zero_bitmap where the flag does not fit. Cached
++ * Zero-backed slots use the swap_table per-slot zero flag via
++ * __swap_table_test_zero() and friends, which fall back to
++ * ci_dyn->zero_bitmap where the flag does not fit. Cached
+  * folios are read out of the swap_table PFN entry; there is no separate FOLIO
+  * vtable type because the folio pointer would duplicate that PFN and
+  * would go stale on folio migration / split.
 -- 
 2.53.1-Meta
 
