@@ -1,98 +1,137 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52186606A333
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A75A9606A680
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mNSWfCD0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/hOmESd
 Received: by kanga.kvack.org (Postfix)
-	id 7D4BA6B05E4; Thu,  3 Dec 2026 06:45:19 -0500 (EST)
+	id 9A9696B05E5; Thu,  3 Dec 2026 06:45:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7AB2D6B05E5; Thu,  3 Dec 2026 06:45:19 -0500 (EST)
+	id 980CF6B05E6; Thu,  3 Dec 2026 06:45:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E9006B05E6; Thu,  3 Dec 2026 06:45:19 -0500 (EST)
+	id 896BF6B05E7; Thu,  3 Dec 2026 06:45:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0EE5B6B05E4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:45:19 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0B550140656
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:45:18 +0000 (UTC)
-X-FDA: 85502491116.18.6A01A92
-Received: from mta1.migadu.com (out-15.mta1.migadu.com [95.215.58.15])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 4A896140012
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:45:14 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=mNSWfCD0;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.15 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 545036B05E5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:45:20 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6C1B7160641
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:45:19 +0000 (UTC)
+X-FDA: 85502491158.06.7EF4B14
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id AE51580009
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:45:17 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="N/hOmESd";
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796298316;
-	b=dGoNgVowVSM/qSv7PpBANgLAOcgNhDPjQuPT7e3L6Rpj7BAvfpXzK0n3tyIAmwE4vfmVjk
-	qQHURYoe4zcwlt4ly9lG6TXsu0tSvptDKClP/yJXwcaKW7aD5TT+EroeJWtHYRbyY1UnUG
-	fdvjSX2dXAp+SUANCBX7yv+VzM3E/MQ=
+	t=1796298317;
+	b=34K0XPNqL90+/GQ7VuUOtJLV77ABEStmcdR5enYCNT4HARtyHJgsjAQ1i1nH8TZpGkxt+d
+	tfo1bk7BQNn5PLzY7bcl9rv/qBdSGwANX93uFwL7VhSR79e9rlOUeEPbto/AXm4EkUIp7r
+	LpA64+a4bR+FHgGcACVnqLjKWnMFx+s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796298316;
+	s=arc-20220608; t=1796298317;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dnx6jUOTMRWu8VZCKGYeBLbjc17IEL0wPzThIvkj+M4=;
-	b=zvZ0476dXZ37SNIYaJjf5x+0nTP9JM7XsfuGuky2UWnxfF7J7mkeS31AQL8gyhxd0/tfKC
-	a7dO4XLepA1FLVKNdr8JfBZFlNZG7hJ/O/eKj/XxnDUPL5plbKbww1ZC/99ABF7fZT8Acu
-	NaAChrXXFV3ZmVYpLYiy0/7bKtBYeh0=
+	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
+	b=BJ/DEVN/B7PihgXuDWVOovfpbk8xbjheMw9UbyAAeqcsssYGEDRobxBTCs5fc6PSPWbuJe
+	xoIBWFzUvyuxPX7MRdYlYl+O7gqy2FKosQQ53v6DDCCSEaVC1RIn+buInqEVz5aTrwYOpm
+	3o+VO2qUu+6xxrgpVDhesgMxUL+WVHM=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=mNSWfCD0;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf26.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.15 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=4vPvAoB5PpByLr+l6ZqOLUtsx7dViW1nVWFz6y/tzHw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796298311; v=1; x=1796903111;
- b=mNSWfCD0AKqQOOVrCFR5iBvF+mzKDq0csJ9EZyUDdpfVa2OagED1gl/1SkRannVX6I4lRRhD
- clUxfuGmk17tO6e+RdapOEXeOWHfnBg+G/85g34dED/fFkLxJf0ExRY6q+NP/Sfi8jz4sx+Ra2b
- gNEH/5Gt7ZTT+0eI4zpJHDuo=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 95852f3273da7d4a;
-	Thu, 03 Dec 2026 11:45:09 +0000
-X-Mizu-Trace-ID: 95852f3273da7d4a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6b3e8e40-0ba0-484c-808a-d7b4c23335ad@linux.dev>
-Date: Thu, 3 Dec 2026 19:45:04 +0800
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="N/hOmESd";
+	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 49CD06285B;
+	Thu,  3 Dec 2026 11:45:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E211F00896;
+	Thu,  3 Dec 2026 11:45:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298317;
+	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=N/hOmESdQioDYQQD+XS9Hx+tZ88s8LTORa4lAMaYmKUBt/dAFsX1buIQoCAy1YtiG
+	 YHLYjY6ESCOiGNKF0G8JY9yEjIyUc0/hhdVGA4OYpi12d3x2RZLChrvr0QOOAwwJMf
+	 X9s7Wm+Cu7sYVGkcPxjNiRZhP8gpMOxU/xwZeM+VRWmVHxNZSiB7uFdrnIDoNBlBH5
+	 xrF0Ue2qdEhMsJzUl4AOpx8KshNR4ejDfHVV8LsMTFAp/ZpYN9RQio7R1rwjlLFato
+	 OoEfyApAvCi/xG0y1LQ5Q//auNh/FYQFK6olyyT6YD+43cRMuDTCDMeXJfX6SGHryP
+	 RllSFV0Uqwt2A==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:53 +0100
+Subject: [PATCH v2 30/35] mm/hugetlb: unshare PMDs of a split VMA if
+ allocating its lock fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
- Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
- Bobby Eshleman <bobbyeshleman@meta.com>,
- Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>,
- virtualization@lists.linux.dev, kvm@vger.kernel.org, linux-mm@kvack.org,
- akpm@linux-foundation.org, cuitao@kylinos.cn
-Subject: Re: [PATCH v2] vhost: account the per-device kernel allocations to
- memcg
-To: Stefano Garzarella <sgarzare@redhat.com>
-References: <20261120054517.526275-1-cui.tao@linux.dev>
- <aw6nar3Mkcnce6rj@sgarzare-redhat>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <aw6nar3Mkcnce6rj@sgarzare-redhat>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-30-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6125; i=david@kernel.org;
+ h=from:subject:message-id; bh=eApEWLAZ1zdY6mEEFEZVs1AksN/fgAmg0CmZ+Z/enrc=;
+ b=kA0DAAgWx+nLGEVVu3kByyZiAGsRVH2iZa1B5A1DSN2z19TWWufHK4IJlZ+BK3KAUDrpWTOUU
+ Ih1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsRVH0ACgkQx+nLGEVVu3mJEAEAu+h0
+ QJ1u/eqE/KKsrbrAjd+R5yWi/2yJIa+2yCqq3UcBAIXhlSwSnzGiMCQ0292J8XEuZNkdlqPo4bj
+ O4rHUUWAC
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Rspamd-Server: rspam08
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4A896140012
-X-Stat-Signature: xodae9rh5jhyta7hk8trnnqc53kdkasf
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Server: rspam02
-X-HE-Tag: 1796298314-67574
-X-HE-Meta: U2FsdGVkX180MsBZJfN1Ta1TPSka/fAqmnbXAzkFxVl/2FLmXRqV4LX1edjQ0s4ERcaW9E6EwzaRWCI7dkMQusNxLZ3srtg+gcClnPxjoEPZcqA07rxedYYf4Z2Agc+cpH0PunzHCwF3zRzXKSQDKmdsxGjoRsL1sFaLF0pOZm3CysMkMtLgRoVoQ8uFCLgzEvo4+5lR5qMvfQYac2iyqOV0Kc4kj0t7DIEyL1MrCs9UsTd9XsHmsauFTAQLR2gMtZwhJG1Y79rSdaQmtqkPDnXG3BPSidUpxT0GMxlDqPgSb5ZBNb9hPGXnUuoJDpAWK90oSFQh5pwbrFhfjX+cPMf56etQe0otHF8uT4R9HqZXP/OcuBsvjf24Tl6tKDWWEREWSEjuimO68KcieDpFPetxsjA0s24U/NdJ+nz6KDFiiT9k0yNnig536265HiNbonHrnkxWCKamdxdblBUXMADaY5EDAZjHOafxzn/Y2rLXbI6fg9fNsKhA9KlEfI7YwGN3cOEcs6z/tO0Mi123Jn3zXUaQO7fhsUy7Q2NoLAjGS3PRbEAlCwtv+OrWCZgLRxZ/Je4a/PIYjJ+onEKvcEcw8PRuXxWeCxY0CMIPFk/n2UDPxVTYkKZq22W52Z6oxMWvtuAVHxSJjY+ijiM28LDHKaSd5Pe9j0P6ozKzVRY7dhtjY01t7kS5o0Pb1TLawUQFmexdMmtPNopWhjJOxJTkC7uZrKxdEoWw6ZkvDkmcE9OcE4kJ5qqwCgQg26qZLqJf1YARenHRlsbnQoo8W2Ams1C0Oxxlul9c1IpJDOzsmxdik/cjhgR9DXF9Gf75V8GdTo1z7x7r+46FPOWzroahM3W7E5YXgxflnfJ85nZ6bgnv7M+qjrXBPH4tFEycd+0cJG3QXIiIr45/YNQoxk9gggElHk3BoBnp7AelDSp2lT/YXjbfnIQhOnvpI5URJhK25JGvV4Wjf381jJf
- j9tlxM8f
- nWoxCZdsRAOpkTi2xGfKSZuf6TJfbAo4Hg0yhFucWEEOdu64U8YY5cWWq8A4qmubUWxPTM32tZmTA2NE6ncV1ddMqbPrel1metMptecsvWlhZBRlXSAQnE1tikg6mRTiBm6mvEYD36se1rdY83da2q19ixlgkcfukL9J9H90EIM3xTWq6o2VNVpRCmuYmkLYz93d7vjLH90vM7YFbq0him61D0DuUXfSgsGbLa1A3OEyk5BdGPVHNQ3VS/jBdLOTwEDNBJzZ/qL9EnenPjhV9rK1oLAkH3opYtkgvboZuJOioAiVCuT2Ll5SANs0bMY4q477HKaWcerbctNPEhOJuQbN5eDL+jIr8kpRbLzgzk9924Lpf9KhFccFSQHBHvNowXs04m98bXwRh3P4ChSe+jXmgqy8QfUyVRZCft2ZFtCIxOKbFbCii33wiGD1mjLRCb6iSF13YN9bq0mCO9ueXVe9qLXHACatH5x6hR16THF8QIJstXbgXnVWCKj0TGrv3Z5KI84XMtrJ8axpoTXhfO5G8H3i+bsVtPMNeFWC+t40zr4bxAQvCkmphew==
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: jqjzsooythf6o77dp4nrhs6kwcmwypiy
+X-Rspamd-Queue-Id: AE51580009
+X-HE-Tag: 1796298317-130473
+X-HE-Meta: U2FsdGVkX195cnCS1uahIDD0n7U+ultREQEmaM/P5Q8nYrFM16Y11KOJX1kdbzxdQQi033MB5PjE69MvDZ5/crelZmUJyzpifaW82BHizCOsnfIiPNMl8oyP/a6/VAVF4Iy9cbwEY0MWmrN+iJW4hp0KddhvvGcWdOQ/R4eHySZflkLEY+Jkm4Rcc6sC6ANK6L1HiXgDcmsRmZCljn4ySLXqVmlmXNC0e/ycAVDdUC3k0hKjPctocYPVkhLPYjqX9w8SaVUn0Pol3j7VYcLRW06AYEBJ4L6yS31bMV2nnVmidts1Th45ZhrLen/qNmhLo2bAJVbVd1QY0ZU7iqO5IwwmMPt0YQzXRE33+4Rw43DQkO61cxw27HIUjd9ZbQa8HPW3qIuT2dWotPey4VstAN+wyv5DpXCWE92etmTuLNNx5/ljKgzecPuAMAt1ePO7JcaiDa1RzBDqwpW9Ein2ArGm0sLy59xe3KKy3uBcOdl4pNlwvkFpM7RU+l1ybCQwKocwPmy9yY+d81Q2JkAmv40DGwFzOw/UYRyrsvX+iXxy4gO2/FEJzYDeiicsdStgR6YXkeMPgzF/AScDLY12YW4r+JN5l/byiPblXdahbhzj2i6xDS24snHmUJakdJNt2UBk3HUppe8iLxEPXeOt1Q5Dm8w/w8SZEM1nQEOWW4QvGjMrATK6C/lyVSUSUtnUJ1i0nWlSp4kDk1tZJ/Hj0bhw3LfdJLFu82LQg92bUnk0oJE8I76C+0uB3BHE9Osv2dNXl/YB+J92ScWWlQgrkWNMvX+36ZdxnUw2jMdo6bc/yGCEZQfexyobIe463MDl5TQirfSG10lE9fQK+vldYiYeKKACAZxBBcX5uj4rMsFLEP9/WEPIhriFOeot17bjxMsfh8vR+l4mBDUdqecvUBxe3qO7wOTJv7SLfZd2KJ5ZEJMEmd/6kusM0szWFUHL704ObdndgrOxnS3aTwx
+ FNW3k7CL
+ gL3RCfLnqAtYPx40Tm4GHl/Tta6YQ0Kk7+oQ2EwIh/ma7qhGKj0xTkaWFBmHLsGkymBpeN/XCV6Y7ipNo4rXOoLHuX9+ECqoGSemVpqBwKS8g1lvNqtjXFLNdwqtQG4p+GacVXx/0UeKBqNsVLytgtj97LPV+uWF6OcyABLSkB2RC3TvF3w2pu57CaICZIUGSz0PVf22fUEDhbbpRupoCPu5IqZlWRuzLrCbOqGNuOi5sQAJZdg8LiUMyJyIvss8/gmRvKYqwkxuX8wTNGpOr3/qBxoMIGU+B7mZHG/Sg+S9N2GTV1m01CdF+fMwAqxZzqXEQv54Gd9stlDxdgK+s1xb0vBYZBqfG6KOFMLORBKw5GoSTLzFb2LYiod/79yZ/oI0yRgc9DVe5tVfEPfa/T3riSdy8gl58omzznQVQbIIfOpyvVC8XWyZeWm2X/wO9cTEOxxTqE0S95lVrCe7OraUJgcgi1dp096D/sZOrRBKcuJ3iTcWK752ai7nDJk9tXyhZkGerpBommOy5ZlXLvAg+el+etFNf9aeq27SiTgA4BaA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,171 +140,163 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, Stefano,
+From: Chris Mason <mason@kernel.org>
 
-在 2026/12/1 18:56, Stefano Garzarella 写道:
-> On Fri, Nov 20, 2026 at 01:45:17PM +0800, Tao Cui wrote:
->> From: Tao Cui <cuitao@kylinos.cn>
->>
->> Everything except the worker struct is allocated with plain GFP_KERNEL:
->> the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table at
->> VHOST_SET_MEM_TABLE whose size follows the user supplied region count,
->> the pending message nodes, and the vhost_net/vhost_vsock device structs
->> with their fallback to vmalloc.  The worker has been accounted since the
->> vhost_task conversion.
->>
->> A container that can open /dev/vhost-net or /dev/vhost-vsock, which
-> 
-> Why not including also vhost-scsi and vhost-vdpa in this patch/series?
-> 
-Oversight on my part, no deeper reason: I did net and vsock first and
-never went back over the rest of drivers/vhost.  v3, following on the
-v2 thread, extends the accounting to both: device and vq structures,
-the scsi command pools and tag bitmaps, the target array set at
-endpoint, and the vdpa address spaces, mapping file and config read
-buffers.
+If we split a VMA that has shared PMD page tables mapped, and allocating
+the hugetlb VMA lock for the new VMA fails, a fault in the new VMA can
+race with a hole punch and access page tables that were already freed.
 
-Thanks,
-Tao
+__split_vma() calls hugetlb_vm_op_open() for the new VMA, which
+allocates its hugetlb VMA lock in hugetlb_vma_lock_alloc(). If that
+allocation fails, the new VMA is left without a lock.
 
-> Thanks,
-> Stefano
-> 
->> device plugins hand out with passthrough, holds roughly 150KB of
->> resident kernel memory per device after SET_OWNER.  Charge the rest the
->> same way the worker already is.
->>
->> Acked-by: Michael S. Tsirkin <mst@redhat.com>
->> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
->> ---
->> Changes in v2:
->> - rebased on next-20261118, where the vq->nheads allocation now uses
->>   kmalloc_objs(); the flag addition follows the new form.  No
->>   functional change.  Carries Michael's Acked-by from v1.
->> Link to v1: https://lore.kernel.org/r/20261106131829.3228926-4-cui.tao@linux.dev
->>
->>  drivers/vhost/net.c   | 14 ++++++++------
->>  drivers/vhost/vhost.c | 17 +++++++++++------
->>  drivers/vhost/vsock.c |  5 +++--
->>  3 files changed, 22 insertions(+), 14 deletions(-)
->>
->> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
->> index 435d8ed3851f..390858056d20 100644
->> --- a/drivers/vhost/net.c
->> +++ b/drivers/vhost/net.c
->> @@ -249,7 +249,7 @@ vhost_net_ubuf_alloc(struct vhost_virtqueue *vq, bool zcopy)
->>  	/* No zero copy backend? Nothing to count. */
->>  	if (!zcopy)
->>  		return NULL;
->> -	ubufs = kmalloc_obj(*ubufs);
->> +	ubufs = kmalloc_obj(*ubufs, GFP_KERNEL_ACCOUNT);
->>  	if (!ubufs)
->>  		return ERR_PTR(-ENOMEM);
->>  	atomic_set(&ubufs->refcount, 1);
->> @@ -302,7 +302,8 @@ static int vhost_net_set_ubuf_info(struct vhost_net *n)
->>  		if (!zcopy)
->>  			continue;
->>  		n->vqs[i].ubuf_info =
->> -			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV);
->> +			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV,
->> +				     GFP_KERNEL_ACCOUNT);
->>  		if  (!n->vqs[i].ubuf_info)
->>  			goto err;
->>  	}
->> @@ -1340,17 +1341,18 @@ static int vhost_net_open(struct inode *inode, struct file *f)
->>  	struct xdp_buff *xdp;
->>  	int i;
->>  
->> -	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
->> +	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
->> +			 __GFP_ACCOUNT);
->>  	if (!n)
->>  		return -ENOMEM;
->> -	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX);
->> +	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX, GFP_KERNEL_ACCOUNT);
->>  	if (!vqs) {
->>  		kvfree(n);
->>  		return -ENOMEM;
->>  	}
->>  
->>  	queue = kmalloc_array(VHOST_NET_BATCH, sizeof(void *),
->> -			      GFP_KERNEL);
->> +			      GFP_KERNEL_ACCOUNT);
->>  	if (!queue) {
->>  		kfree(vqs);
->>  		kvfree(n);
->> @@ -1358,7 +1360,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
->>  	}
->>  	n->vqs[VHOST_NET_VQ_RX].rxq.queue = queue;
->>  
->> -	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH);
->> +	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH, GFP_KERNEL_ACCOUNT);
->>  	if (!xdp) {
->>  		kfree(vqs);
->>  		kvfree(n);
->> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
->> index dc973287567c..e8f9dce52aa7 100644
->> --- a/drivers/vhost/vhost.c
->> +++ b/drivers/vhost/vhost.c
->> @@ -526,10 +526,14 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
->>  
->>  	for (i = 0; i < dev->nvqs; ++i) {
->>  		vq = dev->vqs[i];
->> -		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV);
->> -		vq->log = kmalloc_objs(*vq->log, dev->iov_limit);
->> -		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit);
->> -		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit);
->> +		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV,
->> +					    GFP_KERNEL_ACCOUNT);
->> +		vq->log = kmalloc_objs(*vq->log, dev->iov_limit,
->> +				       GFP_KERNEL_ACCOUNT);
->> +		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit,
->> +					 GFP_KERNEL_ACCOUNT);
->> +		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit,
->> +					  GFP_KERNEL_ACCOUNT);
->>  		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
->>  			goto err_nomem;
->>  	}
->> @@ -2052,7 +2056,8 @@ static long vhost_set_memory(struct vhost_dev *d, struct vhost_memory __user *m)
->>  		return -E2BIG;
->>  	if (max_iotlb_entries <= 0)
->>  		return -EINVAL;
->> -	newmem = kvzalloc_flex(*newmem, regions, mem.nregions);
->> +	newmem = kvzalloc_flex(*newmem, regions, mem.nregions,
->> +			       GFP_KERNEL_ACCOUNT);
->>  	if (!newmem)
->>  		return -ENOMEM;
->>  
->> @@ -3407,7 +3412,7 @@ EXPORT_SYMBOL_GPL(vhost_disable_notify);
->>  struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
->>  {
->>  	/* Make sure all padding within the structure is initialized. */
->> -	struct vhost_msg_node *node = kzalloc_obj(*node);
->> +	struct vhost_msg_node *node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
->>  	if (!node)
->>  		return NULL;
->>  
->> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
->> index 88a310390eb0..2fa205967f8a 100644
->> --- a/drivers/vhost/vsock.c
->> +++ b/drivers/vhost/vsock.c
->> @@ -719,11 +719,12 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)
->>  	/* This struct is large and allocation could fail, fall back to vmalloc
->>  	 * if there is no other way.
->>  	 */
->> -	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
->> +	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
->> +			     __GFP_ACCOUNT);
->>  	if (!vsock)
->>  		return -ENOMEM;
->>  
->> -	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs));
->> +	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs), GFP_KERNEL_ACCOUNT);
->>  	if (!vqs) {
->>  		ret = -ENOMEM;
->>  		goto out;
->> -- 
->> 2.53.0
->>
+A VMA that has shared PMD page tables needs the hugetlb VMA lock, since
+the lock synchronizes huge_pmd_unshare() with concurrent page table
+walks, including faults.
+
+want_pmd_share() and page_table_shareable() prevent new sharing without
+the lock, but a split leaves previously shared page tables in place for
+the new VMA, and hugetlb_vm_op_open() can't currently return an error if
+the allocation fails.
+
+This can, for example, happen for an OOM victim. Then, nothing prevents
+a hole punch from unsharing the page table of the new VMA while a fault
+in the new VMA is still using it, and the last other sharer from freeing
+it:
+
+    fault in the new VMA             hole punch, then munmap()
+    ====================             =========================
+    hugetlb_vma_lock_read()
+      no lock, does nothing
+    huge_pte_alloc()
+      pointer into shared table
+    folio_zero_user()
+                                     hugetlb_vma_trylock_write()
+                                       no lock, returns 1
+                                     huge_pmd_unshare(new VMA)
+                                       pud_clear()
+                                     last sharer frees the table
+    huge_pte_lock()
+    set_huge_pte_at()
+
+Let's fix it by unsharing the PMD page tables of a new VMA that has no
+lock. Also, exit hugetlb_split() early if the original VMA has no lock,
+as it cannot have shared PMD page tables then.
+
+This has low urgency, as it requires allocating the hugetlb VMA lock to
+fail during a split, which is practically only possible for OOM victims,
+and a race with a hole punch.
+
+Fixes: 131a79b474e9 ("hugetlb: fix vma lock handling during split vma and range unmapping")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: return early if the original VMA has no lock, adjust comment
+  and description ]
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ include/linux/hugetlb.h           |  6 ++++--
+ mm/hugetlb.c                      | 17 ++++++++++++++++-
+ mm/vma.c                          |  2 +-
+ tools/testing/vma/include/stubs.h |  3 ++-
+ 4 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+index 49dad5ae57512..aea18895e1459 100644
+--- a/include/linux/hugetlb.h
++++ b/include/linux/hugetlb.h
+@@ -274,7 +274,8 @@ long hugetlb_change_protection(struct vm_area_struct *vma,
+ 		unsigned long cp_flags);
+ void hugetlb_unshare_all_pmds(struct vm_area_struct *vma);
+ void fixup_hugetlb_reservations(struct vm_area_struct *vma);
+-void hugetlb_split(struct vm_area_struct *vma, unsigned long addr);
++void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
++		unsigned long addr);
+ 
+ unsigned int arch_hugetlb_cma_order(void);
+ 
+@@ -457,7 +458,8 @@ static inline void fixup_hugetlb_reservations(struct vm_area_struct *vma)
+ {
+ }
+ 
+-static inline void hugetlb_split(struct vm_area_struct *vma, unsigned long addr) {}
++static inline void hugetlb_split(struct vm_area_struct *vma,
++		struct vm_area_struct *new, unsigned long addr) {}
+ 
+ #endif /* !CONFIG_HUGETLB_PAGE */
+ 
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index e529994ee9f73..1c7259d80615e 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -4909,7 +4909,8 @@ static int hugetlb_vm_op_split(struct vm_area_struct *vma, unsigned long addr)
+ 	return 0;
+ }
+ 
+-void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
++void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
++		unsigned long addr)
+ {
+ 	/*
+ 	 * PMD sharing is only possible for PUD_SIZE-aligned address ranges
+@@ -4920,8 +4921,13 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
+ 	 * walks (except hardware and gup_fast()).
+ 	 */
+ 	vma_assert_write_locked(vma);
++	vma_assert_write_locked(new);
+ 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+ 
++	/* Shared PMDs require a hugetlb VMA lock. */
++	if (!__vma_shareable_lock(vma))
++		return;
++
+ 	if (addr & ~PUD_MASK) {
+ 		unsigned long floor = addr & PUD_MASK;
+ 		unsigned long ceil = floor + PUD_SIZE;
+@@ -4940,6 +4946,15 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
+ 			hugetlb_unshare_pmds(vma, floor, ceil, /* take_locks = */ false);
+ 		}
+ 	}
++
++	/*
++	 * If we failed to allocate the hugetlb VMA lock, unshare everything
++	 * that the new VMA covers.
++	 */
++	if (!__vma_shareable_lock(new))
++		hugetlb_unshare_pmds(new, ALIGN(new->vm_start, PUD_SIZE),
++				     ALIGN_DOWN(new->vm_end, PUD_SIZE),
++				     /* take_locks = */ false);
+ }
+ 
+ static unsigned long hugetlb_vm_op_pagesize(struct vm_area_struct *vma)
+diff --git a/mm/vma.c b/mm/vma.c
+index c82e9306b11ac..183bfb8ba4703 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -590,7 +590,7 @@ __split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	 */
+ 	vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
+ 	if (vma_is_hugetlb(vma))
+-		hugetlb_split(vma, addr);
++		hugetlb_split(vma, new, addr);
+ 
+ 	if (new_below) {
+ 		vma->vm_start = addr;
+diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/include/stubs.h
+index 9f5b8e996abf6..6ddecf587d9be 100644
+--- a/tools/testing/vma/include/stubs.h
++++ b/tools/testing/vma/include/stubs.h
+@@ -466,7 +466,8 @@ static inline void vma_adjust_trans_huge(struct vm_area_struct *vma,
+ {
+ }
+ 
+-static inline void hugetlb_split(struct vm_area_struct *, unsigned long) {}
++static inline void hugetlb_split(struct vm_area_struct *,
++		struct vm_area_struct *, unsigned long) {}
+ 
+ static inline bool vma_supports_mlock(const struct vm_area_struct *vma)
+ {
+
+-- 
+2.56.1
 
 
