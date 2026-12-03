@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB195606A330
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C83DB606A338
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PR4M6uKA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYs0QUPZ
 Received: by kanga.kvack.org (Postfix)
-	id 022CA6B05BC; Thu,  3 Dec 2026 07:29:42 -0500 (EST)
+	id D1B6C6B05BD; Thu,  3 Dec 2026 07:29:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EEE0A6B05BD; Thu,  3 Dec 2026 07:29:41 -0500 (EST)
+	id CA4ED6B05BE; Thu,  3 Dec 2026 07:29:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DB5C06B05BE; Thu,  3 Dec 2026 07:29:41 -0500 (EST)
+	id B934C6B05BF; Thu,  3 Dec 2026 07:29:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5D0F16B05BC
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:29:41 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id F05AA1A0620
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:40 +0000 (UTC)
-X-FDA: 85502602920.07.21C8DB5
+	by kanga.kvack.org (Postfix) with ESMTP id 2AB346B05BD
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:29:42 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3CF95403A6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:38 +0000 (UTC)
+X-FDA: 85502602836.17.DC721F3
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 58914140011
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:39 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PR4M6uKA;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 96A61C000C
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:36 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CYs0QUPZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796300979;
-	b=kK1G5Yje5HFol/3PSebS/sHE+sVGvJm7aMth7ZQZybnFs9VM5ZwvZoljDK1JB3cPeGfGu8
-	kJUuRoIlsXgGtEag2/kaFbvLQEAe6PemPXadOEv0zZXM7W61JaDrwdc74X3hv2is74YgUO
-	ZoHbnvlVwH3DgMH5nf2Fmi4z+WMAfI0=
+	t=1796300976;
+	b=XAVuZzgoz8YjZ1Jxys/GxVnNpmz8Da+htH2UoCwWxwSNozx5IN65tE4qLAx7PW2JhLV68t
+	Kf2fKz1SppWUX2WdTZNZRMgAgmYH9FZids70yYLIKOcyuj+5oY3od6lTsNO6y0Z/X3FEYR
+	tJmlPVJs5IThfqlzoLQGNi3aTCJekwM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796300979;
+	s=arc-20220608; t=1796300976;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=I5Dg4J4B8ciTCKkdT3qbVR6wMtnRN/BEe9F29CJ1uaY=;
-	b=LPu3y5h9QquD1Dt7aofboUfy+pAE5MLF9FcpbYBF/5qvyPc7jTSo+Me6wBBW7sAPFj+6oN
-	B7g8GUyJgWxK5Ib8Kc9k8YMp0zp2+UvJYCSzzFNOcNNf0q/kVc9+CNWo8fEQiqzujBNDz1
-	380XifLK2jOfC2jbi3avm5yZhJ8V3SU=
+	bh=IEBz4bOoOnvgDVrUF+F3MRHGyGjHdqL/96JOUy/b/kg=;
+	b=FgVqvYb9LZX7GH4SYjarvSNqM7Oqv0OPqqJ2cjgtpm+P31pVY2wBvi8B71WnF/2eZlliXo
+	xnbe0vNlGlm1w9nyF1+iqokuJhIukmGzLh9+1reybdctx2BmtyS81MWlt+2rw8RcjYzcT8
+	9OXV6JWXIgOk8ua113+u1EDqa/eJCrE=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PR4M6uKA;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CYs0QUPZ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BCFA5444E3;
-	Thu,  3 Dec 2026 12:29:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE691F0089A;
-	Thu,  3 Dec 2026 12:29:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DE10243683;
+	Thu,  3 Dec 2026 12:29:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9231F00896;
+	Thu,  3 Dec 2026 12:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300978;
-	bh=I5Dg4J4B8ciTCKkdT3qbVR6wMtnRN/BEe9F29CJ1uaY=;
+	s=k20260515; t=1796300975;
+	bh=IEBz4bOoOnvgDVrUF+F3MRHGyGjHdqL/96JOUy/b/kg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PR4M6uKA3Q5Om1yLtPNFOReC7/58RY8pVhI/R23OdwkxBP5iCu5J3cI3HPxOezfS7
-	 9bPyDz94KisxHkBK1KLew4B2V2Q/ZCa0CMR3tUM0hefOESRZPA7cJDkwULkQO1/uZx
-	 qd5KTCoFUrkjC6uBUjVwWrl0dN7zMSLngQgdKcUtyNtBc5DLRRt+QjP4B/J0b8Jznf
-	 A38xJ51dJUh2uI9PoPEa3FY4ypF1WvkoY85Vck0Kblv5K26ANNmw3WId5F9BAuCdxA
-	 1KVfPeUB0MWTWhZUmULjgHYVdFL1zpnratydninxiPypfUbuZ0PRs1lJv3rqxiTagW
-	 vf/1E+fJXbGAQ==
-Message-ID: <sashiko-outbox-247752@kernel.org>
+	b=CYs0QUPZjOiuayZXMaPmxhFf4SDSrzCapN1JB1XUfIz7sq17ts5GyJJsYuh6nzKPv
+	 uDhJxxMxCMlnjv+x6nWF70XFhgA+ira3IBLR6FnK7EgsX0mZCISZ+U4qfEvDptPnan
+	 iyA5STz+75CAlR+YsILEUZDHu8+JUIDw26C/bK+xFSjQtiCDA7KE2zjp3UJsBgFnTE
+	 yoWH9SVNpOu+MHTWLq2AwwPIB2ygdt39NHGyYbVfgZLMyTId22P8/lsb9L5ZuFKgu4
+	 cpAXi0gZLw+B2u0rzWhmDl/L8umnfZCssbwTjBNGdlq4ZinD5fUZgB0thvkoDvsGAq
+	 mOjKY6I3mh/FQ==
+Message-ID: <sashiko-outbox-247750@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 29/35] mm/hugetlb: don't share page tables of a VMA
- during mprotect()
+Subject: Re: [PATCH v2 27/35] mm/hugetlb: only check PMD table sharing for
+ PMD-sized folios
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Muchun
  Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@kernel.org>, "Andrew
@@ -95,24 +95,24 @@ To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Muchun
  Kumar K.V" <aneesh.kumar@kernel.org>
 Cc: linux-mm@kvack.org, "Gerd Hoffmann" <kraxel@redhat.com>, "Johannes
  Weiner" <hannes@cmpxchg.org>, "Chris Mason" <mason@kernel.org>, "Jiaqi Yan" <jiaqiyan@google.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-27-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-27-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:29:35 +0000
-X-Stat-Signature: 8yaqds4y1kar3be3tduqqd4bjk8ub7g3
-X-Rspamd-Queue-Id: 58914140011
-X-Rspamd-Server: rspam05
-X-Rspam-User:
+Date: Thu, 03 Dec 2026 12:29:33 +0000
+X-Stat-Signature: me4etqiuaa91us8ak9em9idzzhck7zd8
+X-Rspamd-Queue-Id: 96A61C000C
+X-Rspamd-Server: rspam10
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796300979-383346
-X-HE-Meta: U2FsdGVkX1/L4jVtH9rloqhCKLB03a67SOxWNYAsuVfOPbcq5zLOHLHnaVgsSu5RPCAGSD0EEw62YQSglA3xV3h1ht8Y7XZ1GIdh87I+8yG6KUFgez72tbMT6IqMH2gjLH7l9OQ1+P2igHCHXX4BIbhEq4zZPHl3FIJXCUKEjfl9j1ZobRjYC+eeTfq/3KxGxxwlAFNXIqZ45lspXnwgHPou1S+6r357l3XZo1JJ107pP6rEeYXTEcBkBMaQHZjgAODXvgAnxwg8oJpM5k9TjRXN2DZTcA6idMqJT7SJ7bGBpoFPh4yEMJac4VoNZtNFj/hvzhrFBX9FoReo02EVWhFIiJogtWnWP4BfHjfO++TItBa/cg9x0CCIMzpJrg61xB0tK49gs8IisstZiV1YZdU06h1hoSs/Tua1Z4VdXXfNlEY3GkhvmjReheWrFyOUvl5t4mACoWt8/xvwsA7H+avIFz3z7wv6yLvrR5ScuF+COpGvFFBHjWFT4RxyeNA846mGLlVMcqo0frhiLqL09zbaY/pU7CCIEp3ommAjngWJqx0tz3JKTyPR73Tj6/OCgQAc6OyuqYlql4gfAnfnXTVQ8c51WVlxkcN5vPOwoSoTbDLWvUHfCbRKEOxjUVHTc5sxVgTgU7JAlcBAnWC9XXYx0ToqE43s1FimIs3k7wzhCdLx7vB5CnwidMx0JmBWpUY6YXJJoP6lq9wUjMx+inzW7PrYVyXeL7xfuGbRY41SLtKGPRe9AJVsfadTngfkMj8+LXqtyALfcsAES0rYa6JTZolSVvMmQOqx4nXbcScHtL5kChrgV4L57SHPNNWSXI0oV1JN8UHJMT5BQDy9rWF5EOeycV4U4bNFwLmIDBeyTnYrOexRCnpHOysZg414G1XwtJ0ptMaZ+Y6JuNljN/2R5OAIWqdRrEtplgTNcrKdNqiKjncavXNQI6kt24NHJTUjYYibqLQc0uwiuKg
- gwuWS9Gs
- kfiNnkBEBoshQ1zKQGdYCxouIU5/4m9F2TLifUthiozxheoo84qHFe8zmlq5/ZKT9/K3/XOEU7EP+hd9S3AGStVwfhHKdcVu6hICEcmXC2vZH0bEVriJbyU4DBmpQu2qa4F4o9BUPVZSzbDMy3Mk2vCl6mLc3V03lsO6ANyL/ZsT8HaX73hcH/Tz77hUoH/b0P0UWD+yiHKuZBGbv75DzAwbxqTv+LgPQ0twYnpwEqnZnBYSfW8RnlGHxHTFcGczAqJyXTK2+hQDRRK5EgkcEfFp4ZGYgoz5wyBub/+FApaC1XfNOEz1iM/Q1pAuLkwzUn3j82F+9vWSq9kWRzQgP2H8xbLQb0n8BgH16RCP0DEZ69RVSVnHQCWHk4ml3vah18xGVOkp5J1G2iNcIUFN+JVLbUz4n1q168ze+u+se96tBK7wG6ix2lQmCuyTyFx3ynaF9TXZZTpnPxy+qx4ezGrgRacofjJ1uHuG9j9j61huVYvNU9QISbIQyJxISkCdf9bgydRz6bTCmriBBWgF4wq19YSwf8lLZJJUauRF6oJ9becjXEJ1QruoDVOvGdkN89UTgj21dJzeN4dpDgstueOYCrkBKX9w2UtUZuqQkQU9Bi7QizauzizS1gqLH3clroAust4q2/l+qehD7mcc0pKx+xJBLfIpo6rAO3RFPLgTGxKqChsXTrnBSriMi8tgMbsLhRH97v56BTxeTxxwP4IYq1c7sGSGgSoo5Tipeb+mckMGe9DHtdDnejCs2Ldx+zx0Uhi7/lM9O3pGODuDC/3IgkO9qWWHu9BbgBW/EhKnuTak5X4Bui6tXK7/hl7h46EZ7mIqonUm12bpViqap6H8OCHfho2B9MwPUeXJABI/2sZMR9QS1p3d92/bPiMxvfVVrZCYXSUX9CTqsyP6go7Ve0f1AQBSlZK38Vx9OUpvy9D0=
+X-Rspam-User:
+X-HE-Tag: 1796300976-928247
+X-HE-Meta: U2FsdGVkX19bAkhr3ywR/JCwRO6Dlx/EJ9W9B/qL/IzBNKgSH72qo12Gr5RaRQCw1pdComNAojw+AclGm//EKUTg2ds3Usqdz5wejSe55MPy4krrpc7mHj2Rlo9PwSBk7AcwBnGNEFdwh2PfZpLHzPWIaH8YmA/Tlj1C2LPdvNddDZnp5vM1R0toei+U33zFXvonIlLQj34ofWbMEeZGC5mE0u4xz/+p6RIFd80Mt5ylc1cySX76swHInRo07U7xMiMMADHr+pkh80qXcGT/vhRoqFsb7Rd+mAJXqBMechdUUxlfJ9gIAX+12Cl3uXsOz3TD7e+XqDB0XQgon3hPp1s1sJc1jxr7qpJYRiYTvG/t2iikgpOE1TFoIW3U8BoGQWt6U74da2Cn5Snnw/qNPio1iZx2yU2ofZlfqwIx8kOS9I7Z+tXYyy/nkH45BrY5WdDv3EURtFJwTtIgi94cUmoS19MMp1XKbhwEqauijaEjbRIdUqTQ8xDIPI4gVwDNkMhHTpAb3DFqX7bFRctTah+/9sPAtJlSrpneCIukeNvoilEhaPjnEpuvHfEadnOnEBHO7vE5ea+mLwTZdCv1eAUZL2aFh0WEMwE5QH6sNrpaQAterNaAqJ1rul/0W5Azhr/pzh3gqjvG956cZnrXGKz73OVzhGn/6asrEMehCyy1aXBFj3RugdsC4QIRoIMSy8t1SC8S1/OxW+19HJP8qQyeIvh9IjkKdJBQ/YbW/ug25sjMDOuS0R6dILB2BYH8O2QSBMU2COa7LoJpM6F5rBt7Dsopa9HWB3Lcw4Y9xOEQ/oa99mCXdKOMnFtiGUhhO7EEyQ1z7rmf0PHUmYMtjjaLmwynI7m7dlNHo9KDsjpPXMI98mdXU/LWKbPFnNZZpzBKd8CuuuUCv9CEMX8ImzPDOVOGRPhFp7GJnWpzA82BAROQyktyhTaUb4NFLH9nyeiPN2wnKXLQAKy1kOW
+ XPaVNd+k
+ bSZnO2buL4pEHYSJUiemKi1S0l1YurK//7g+HwY/2KKy0QqyS7bPdNIMJ2jntoBVE3Nz3BnBhzX88kiF6iQmGliMC3f9VuRvJASmXFbX/+GF0rdLYHYfnXzAlCMkfeU7z+8UEGEEHwJAEJM3J1cuigVXRkKI0unkVFH5AXu6n2OQWpRKmyygNPXsyfhkRehLo/dhnIP/mv/0Ol4Gm5z75S7iFlN6z2jF76cpl9a2ZXcuT7q7Rrc78TJqu3mpn6egPa2UZzHdekY5gt3qbMONGohc0o7KSuLru9p4J5IMzSCB2MrEoJ9Vvc85DKR4mf4O0WVJFT5GL6a70WEBMiCj+XpwfPjmBEkBz5fZGDFJ9s455NvscQxeBbMeK8c59Je9mTkivL7fPgvJgYwCbT1RaIHC0yFlH+XdjGT6H6Lz6LTaWIwOxVa0zSFoYbIULkEt/FORmMhwMmRwgdU1f0mxlDNhzD//SNPpzkzfrtOuggxOWeJt3PMEdRY+xGZffp+f+/svl/iWKbv+S0zCI/SWR3THihLTL5gM+CubURsvjy0RPqy1yGAA4tC//EiIiGcIDZSZl/Dlvp0KoJnX0WZiKAwCAhBLRghPV2e1rC6DXRo14bDrkmSbD/dU0grqAkVX/N0S+soSqNg9vb4NI79zfKO0DdGLMCZwCwgRY2ytS6RlIDPedTJTIOtGNvilXRdq58DlEJyJnQF1PK0ImuHEEuQI0EFIkJ5QwahKT0AR5PKgqKIfOfpXySh13L6V674Esxor6A7SEwoacD9Q6bmbdrOiBIHDqamjkJ7V5uubgGmBsZjQyKazp53+O6EhZmwi/q3UwWRXlILO3DsT/RADmoUi3BRg6VXYYfVHIy5vTuPDHO3pD2+RmJ8k2LC9dl0ThXYbdmk9Mr03Y4dGVJmZwHC8/CFjqOkai/SyqNx4cbVBJLV8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,68 +124,53 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/hugetlb: unconditional mmap_read_trylock() per VMA in
-  huge_pmd_share()
+- [Low] mm: update folio_maybe_mapped_shared() kernel-doc for
+  hugetlb_pmd_shared()
 --
 
-commit 7cc2082640f3ff384fba3f898a1612b0c39ddaf2
+commit bede3b675b31c20070ddfc902b25a666f7cf92fc
 Author: David Hildenbrand (Arm) <david@kernel.org>
 
-mm/hugetlb: don't share page tables of a VMA during mprotect()
+mm/hugetlb: only check PMD table sharing for PMD-sized folios
 
-This commit takes mmap_read_trylock() on each candidate VMA's mm in
-huge_pmd_share() so PMD page tables are not shared while mprotect() is
-updating that VMA's flags and page tables.
+This commit adds hugetlb_folio_maybe_mapped_shared() to restrict the
+hugetlb_pmd_shared() check to PMD-sized folios, and switches the smaps,
+pagemap, and mempolicy callers to use it.
 
-> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-> index a23d36e7b8e93..e529994ee9f73 100644
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-> @@ -7303,15 +7303,23 @@ pte_t *huge_pmd_share(struct mm_struct *mm, struc=
-t vm_area_struct *vma,
->  		if (svma =3D=3D vma)
->  			continue;
+> diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+> index 0d5414392d870..49dad5ae57512 100644
+> --- a/include/linux/hugetlb.h
+> +++ b/include/linux/hugetlb.h
+> @@ -1386,6 +1386,22 @@ static inline bool hugetlb_pmd_shared(pte_t *pte)
+>  }
+>  #endif
 > =20
-> +		/*
-> +		 * Stabilize the svma flags, as mprotect() changes flags
-> +		 * before adjusting page tables.
-> +		 */
-> +		if (!mmap_read_trylock(svma->vm_mm))
-> +			continue;
-> +
->  		saddr =3D page_table_shareable(svma, vma, addr, idx);
->  		if (saddr) {
->  			spte =3D hugetlb_walk(svma, saddr,
->  					    vma_mmu_pagesize(svma));
-> -			if (spte) {
-> +			if (spte)
->  				ptdesc_pmd_pts_inc(virt_to_ptdesc(spte));
-> -				break;
-> -			}
->  		}
-> +		mmap_read_unlock(svma->vm_mm);
-> +		if (spte)
-> +			break;
->  	}
+> +#ifdef CONFIG_HUGETLB_PAGE
+> +static inline bool hugetlb_folio_maybe_mapped_shared(struct folio *folio,
+> +		pte_t *ptep)
+> +{
+> +	if (folio_maybe_mapped_shared(folio))
+> +		return true;
+> +	return folio_size(folio) =3D=3D PMD_SIZE && hugetlb_pmd_shared(ptep);
+> +}
 
-[Severity: Medium]
-Does calling mmap_read_trylock(svma->vm_mm) before page_table_shareable()
-and hugetlb_walk() cause avoidable cacheline bouncing on peer mms?
+[Severity: Low]
+Should the kernel-doc for folio_maybe_mapped_shared() in
+include/linux/mm.h be updated to point callers to
+hugetlb_folio_maybe_mapped_shared()?
 
-Each trylock/unlock pair dirties two cachelines in svma->vm_mm (mmap_lock
-count and owner) and contends with unrelated mmap operations in that
-process.
+It currently says:
 
-Because mapping->i_mmap holds all VMAs on the inode, such as unpopulated
-VMAs after fork(), concurrent faults in multi-process workloads bounce
-mmap_lock across CPUs for every skipped VMA.
+include/linux/mm.h:folio_maybe_mapped_shared() {
+ *    #. If hugetlb page table sharing applies. Callers might want to check
+ *       hugetlb_pmd_shared().
+}
 
-Could this pre-filter with page_table_shareable() (using READ_ONCE() on
-svma->vm_flags) and hugetlb_walk() under i_mmap_lock_read(), then take
-mmap_read_trylock(svma->vm_mm) and re-check svma->vm_flags only once a
-populated shareable candidate is found?
+Leaving this unchanged invites future callers to call
+hugetlb_pmd_shared() directly on non-PMD-sized hugetlb folios and
+reintroduce the same ptdesc union-aliasing bug.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-hugetlb_fi=
-xes_2-v2-0-9bbeabb555d2@kernel.org?part=3D29
+xes_2-v2-0-9bbeabb555d2@kernel.org?part=3D27
 
