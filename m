@@ -1,125 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04F03606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 00:25:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50597606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 00:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=omSGuzGN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ShW876pp
 Received: by kanga.kvack.org (Postfix)
-	id F402B6B00EF; Wed,  2 Dec 2026 19:25:15 -0500 (EST)
+	id 756736B05B1; Wed,  2 Dec 2026 19:28:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F17F06B05B1; Wed,  2 Dec 2026 19:25:15 -0500 (EST)
+	id 707D06B05B2; Wed,  2 Dec 2026 19:28:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E071F6B05B2; Wed,  2 Dec 2026 19:25:15 -0500 (EST)
+	id 5F5EF6B05B3; Wed,  2 Dec 2026 19:28:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 65FEF6B00EF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:25:15 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 079FB1A051E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:25:15 +0000 (UTC)
-X-FDA: 85500777390.16.91FBD14
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 35CAE20002
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:25:13 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=omSGuzGN;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf31.hostedemail.com: domain of 357YQawsKCPYqsqcclbpYlZemmejc.amkjglsv-kkitYai.mpe@flex--suseendranb.bounces.google.com designates 209.85.210.197 as permitted sender) smtp.mailfrom=357YQawsKCPYqsqcclbpYlZemmejc.amkjglsv-kkitYai.mpe@flex--suseendranb.bounces.google.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4064E6B05B1
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:28:02 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A92851602C7
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:28:01 +0000 (UTC)
+X-FDA: 85500784362.17.816E1DE
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 06ADD2000C
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:27:59 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ShW876pp;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796257513;
-	b=XdAOtdEbizqL1/9F8Mm46FgSJpLlc7kvgGlzH8ygbYhlC9NDmvM5Valnt+luq82Ou0CcY2
-	sTH/ASEh8Mp1enPITx0UERUeywqj5/92H3s0fq5PK8t3/zkNWwtnCVWeOOI2RpPZo3vj0K
-	n/celFndzwOoUagRIAfmXf8eVmJ7U6Q=
+	t=1796257680;
+	b=HNzyuQ9eg4S8mYqJbvL2MFzu9NMqa1fFHkIXavDyvezwQUKV1cRjzzuFhULwzwnod17d8O
+	EmCxZ5urel5rmecWDvyEts+s5Wp3U5Gsm4ZmxNM+eXzxCeOtYLh2lST3Fsk4OLsg6fyp9w
+	b9cAOkht8MKbUwGgg3HuUB88KCfURG0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796257513;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796257680;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-	b=UWWytt+PgLgb5ztAD9RrszR4LhR+4nQOllmhhx8JCo34wheJohHvgiloPSKC5+IUm3BSFi
-	ykhElyGbOSvkNgCVEIfJkuQLa/X6U+ZYwPX9rYhyAGJ4IvyShMCyKZMxG/E+A58ktGVBuG
-	ylRSam+i6bgLK8W1xkhKFyVpV1R7uNg=
+	bh=fkj+Nnk9apMOwKoq4jrWMIRPWthE2Aou2uSkaVSASpI=;
+	b=uO23AWV8StYg6jMxCGLu1XkTxqFLdCZ8jWv719TlSE7qtsjJmpcRjZAwEbyKTSuCrzo0Mz
+	WgOmCEwZLjbVH/kWHr39+Oh/gVmEQu0EqggiH4BJAVmhDBQkuy3YnY+QiILUyWEpkRvgDF
+	kQbDOB1UxAfq3jQRhqb8J/i/xYOT3fM=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=omSGuzGN;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf31.hostedemail.com: domain of 357YQawsKCPYqsqcclbpYlZemmejc.amkjglsv-kkitYai.mpe@flex--suseendranb.bounces.google.com designates 209.85.210.197 as permitted sender) smtp.mailfrom=357YQawsKCPYqsqcclbpYlZemmejc.amkjglsv-kkitYai.mpe@flex--suseendranb.bounces.google.com
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-89e05d31e54so9898238b3a.1
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 16:25:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796257512; x=1796862312; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-        b=omSGuzGNGi8L+0WJplGIKCzF0W09HWPYbW2svbPjSviuDUWC/yWAtCnsgDAAponjwX
-         spaksVku9InTy9uPJ/4O9GMjhCDL7jD2mnMm/2cM4yE2idnVySI7ybndAFyoxEr5VGk2
-         MR6U+mwPnX0gsaikLQqbj0Um2X//iyid2C9bthl9xi1k31p/bYHnFmFM7tKRIiCvWNSV
-         kGKjTJ++V8N6wFyRuUrOmIWtTZ7lhQ/wh8GLjAtSZNhKzFPo8/9t6VFOvGCg5WhJOBuG
-         6e7M3hEyRmvuZpCP8uBSJg6ZJ5Zirft6TLiFIcQhokKNXEEzHgT3ak8i6fzJygAP6P1Z
-         LwJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796257512; x=1796862312;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-        b=VHOXVA3PpgUbzNZJq75jJNKrBlkGx9ISEkc131f75S7eBby4QpwW+/RdJIZLvuUIvR
-         aSPXvb0CAbKhk0ulk3jxeUSbsjxYT5gKnlhk0Mwn3GTryn4CW73qNfwN7jgmVYnCU1CU
-         Plj8jk9E4iKhpYrqJQ6SL8yfpEpd1P98hn0rSrTfJzaMS6IhPc/VEZOFQzxElWJU9MaV
-         sgRWJjVfRvv7IRMAGFJ2pWwPFogvsVjHpRViShMPITwKCl6J6IAlfDD+z61GNR83ZJeH
-         6US34IN/q0HBK1p7ny14i0DjkVtkwPswqF3o7R0Rj/qUls63AZ0zEwcly50we+06VnEo
-         P4Ow==
-X-Forwarded-Encrypted: i=1; AL+hErE7P1dxYaYj0ERCWE88umpmpAJC21YQHq1qLwAfHWho2eMBbyNfcTwpBeepY0jBgWEmsrRQZIMHeg==@kvack.org
-X-Gm-Message-State: APuU4Z8ShtHZdyi5aIVANh5ACpPNTw2cISwJCVh8CEximNzzlMGB64sG
-	rV3ZXKp/RF0/4dsqD6VzitRE3JPFLrr7reOqo62K4ug4zO+iOXvkCaGwn87JYIAykIJknYhzgJl
-	bWQZE0aAjTEXLMrPIpsM+oL5Kxg==
-X-Received: from pfoa6.prod.google.com ([2002:aa7:8646:0:b0:8a1:6f:7af2])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:2c94:b0:893:32df:ebdd with SMTP id d2e1a72fcca58-8c8792a48d8mr40145387b3a.4.1796257511490;
- Wed, 02 Dec 2026 16:25:11 -0800 (PST)
-Date: Thu,  3 Dec 2026 00:24:37 +0000
-In-Reply-To: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ShW876pp;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 066794061C;
+	Thu,  3 Dec 2026 00:27:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75371F00896;
+	Thu,  3 Dec 2026 00:27:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796257678;
+	bh=fkj+Nnk9apMOwKoq4jrWMIRPWthE2Aou2uSkaVSASpI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ShW876ppZqjxcuyTc6swRpJ57vzpP0T+N2rjog/OgNSKPYZbZB5ZjwW6nYGrqYo+E
+	 nWLRKa0RqgZe2408qLnUTa1dEySQtrRbNe+e2AoECGJlGoGClz6PFYdAzYwj4mfLll
+	 GqkN9V6PSO3pt/IzR7PUh6W6oPGI0X3yHC2VKs42O+joJ5uGKbFA+i6LyvsLPE/Mv1
+	 rqbSsF1CIl+MJEZnVg7g4CSE0PVw70yJ6hphTP3v4dybODUBaaDskyKA7CtNCkflkv
+	 OyAwAVc88dui/NoDlcLtUt+2MxRUN50EtSqo4UrEbJpd1CUfGlD6H3zwdH8k1M5GMV
+	 nxQVAljZHr1uw==
+Message-ID: <sashiko-outbox-246842@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 05/11] mm/extmem: add architecture-neutral external
+ memory subsystem
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Suseendran Bhaskaran" <suseendranb@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Dan Williams" <djbw@kernel.org>, "David
+ Hildenbrand" <david@kernel.org>
+Cc: "Alexander Graf" <graf@amazon.com>, "Alison Schofield" <alison.schofield@intel.com>, "Andy
+ Lutomirski" <luto@kernel.org>, "Borislav Petkov" <bp@alien8.de>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Changyuan Lyu" <changyuanl@google.com>, "Dave
+ Hansen" <dave.hansen@linux.intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "David
+ Rientjes" <rientjes@google.com>, "Frank van der Linden" <fvdl@google.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, "Ingo Molnar" <mingo@redhat.com>, "Ira Weiny" <iweiny@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Michal Hocko" <mhocko@suse.com>, "Oscar
+ Salvador" <osalvador@suse.de>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Shuah Khan" <skhan@linuxfoundation.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Vishal Verma" <vishal.l.verma@intel.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Will Deacon" <will@kernel.org>, kexec@lists.infradead.org, linux-cxl@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev, x86@kernel.org
+In-Reply-To: <20261202001946.1226273-6-suseendranb@google.com>
 References: <20261202001946.1226273-1-suseendranb@google.com>
- <axAvBGwomUIAwRLo@kernel.org> <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203002447.1164611-1-suseendranb@google.com>
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams <djbw@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: d9hmwkgi8mr44wbgw4c7rcagxahpjrt3
-X-Rspamd-Queue-Id: 35CAE20002
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+ <20261202001946.1226273-6-suseendranb@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 00:27:57 +0000
+X-Rspamd-Queue-Id: 06ADD2000C
 X-Rspam-User:
-X-HE-Tag: 1796257513-83220
-X-HE-Meta: U2FsdGVkX19de4debLA3RKhHzyA6cVcQ5pp8gM8a6MLaz3JwnZBjZLwV2XvU/5fCdo5wV0vAgPMsYGDqaQgwqI5mvS/0Av/thNQdznV+4JsEF9tGTt9JIIIiwNo3xai7cyxsb4FHcphbrHBFwHecTDWOcetcw+K3jqshSUyZPxPpfbfx0RgblcQXOp0NLwjqhUOIeXfYXOPl8OTR569gSu3a8UPObVTlDc/462wJrR11uWkDirDhbvxEhswz/DnSwiC4bIGV6rcJRQ+zUeNI2XWwbyff6/BfVBN0ZOKnpeencQFSI8E5vwuCdH8RapzR5wnlNB5yS1bNXgodOKMQORj3Y1FjuKV2iLR48i1Bppmk4bUccmIvrKbrtFmRIX78+tnlxeBmberuYemoEK+7/UDHp/MQC+hUuhaXBd8gfeowea1GDGC2ykV9KVRAjBLwSc+u2KQ+P6XQtJHrr6qjYrFjgiYmWLVbXEjLJHG4CSUlTL9js/KwNCutcyN3fYbz/RxG0V4YNihHDTEwvHldrJiEU73BgzzrEIs3GYSzo+QZ0AsQWvOdB/DShv/p92FdmfoiJ5hW1MuTjrJ21X3ySaMKRaHevSWo4aPL8tpSs/3pTuqTYYiByZF8iNXKKGX1TZvPPQ0su5V+VQqAOM21QBuXldVcWG5k1T8aw1SqaiIpfqQDtcVihXAa4gATVPdpRYh127wwDHi5JqQp6qn48uII4JYHQwdvSsjoDfeuHfCUCzJ3PCqu3an0jIT9eTjAilKfLq5TdzaxEliUaGoqtK8v8l3lKPnvsxHdOzzgaYMZ0UEshXVyjCYtdlt9euu3fFhpLg8vAVZ3+8pJnVL5ozOyo/gnrpP/jjrj4HbB5jj2vv2beNdUq8lXsAhnkB7Uirjtty1Cra39M0CnSOvpQLn4ULHEhOSs9NNrlziNgbQnvuTwErml7n1dpcaE2Y+9YvrcLPRuSpjJehWSh1Z
- xAoyXeis
- ZVRcwG/I9/lhnaILbngT0lE8OawxNnKQ3sj2WDCisqBLqPfBPAV/MMjmkSqcztaQqFuwfXYa7W6EihHwzuj1t6i4Ed4pOWBioiLsrd8/qSfHGKJJav9LZlifG64TWLJIf9aUzi0hdZ9YAFCSsvTi48X3HWA/A5UTfs7wEm44NVwO/8WeTGMeoQcmoduYhnqXExZPNBTbgThHVnxisGU0fZdXBqoB8koeRpq0VU1BPv4xdA7mHIa63NlmaRsAg8F7Q45s2DM1ELRJKErfkdu98y2dztYODU2wXZcD8Pdi9ocSR82qw69xYZzuMeEt9uw5oK/1kRBab5bHWuknio2O07eC4MJtArtpGkh89Q8nbOutGHfsOZmL5eSZqXNtRpJAeT1CdjlCGf3BqAHpaJOSq7A8Eb8iR4kc9hk5zHB+9RhnoDelNQnYgyA4Gu7bsHecgV7iRpdfvqzVwxYOq27zZc7qFfz2ZlaPBNaIt9s9W+uXJu2nQsFuKpU2LA1va0d+DKUMxvcpmgGta14B22r0DhrmVw1GXMOy6aMxSWfNXHXT9QJ6X/pQC0yLnug3giXh7radN3/aUg5ENIepFoA7HD7zzULzrTvFRnDkSSqqX5Z72wN0HTbBWSH7IOwk51qPunT0xboPJCkT+lNICGM1BP0DS6uQ7+mAkezbe3UIop4ebM4yvNTxL38f8GsjvfJCw/nTIc9zHBL53j9r10AcAcEDPsg1SDHz3LS1BYtQMHRQ3dhmYj/iH+VT85V9EnONea0XW0Utl+v61Q3Acld5BBxQ6ZNutPlNuCDG9FuwL7h7TUwskehRP2isz7EiJVzcOyRhQ
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ibim69cwpukfedatdnqwb3zonei34u4g
+X-HE-Tag: 1796257679-288074
+X-HE-Meta: U2FsdGVkX19Md/rd0dxc25kCiPWvQ/wfj7tNTklqv0sSRJjh9WkHVlRs2U3FigUlHZrOZMAfBztO7nW1A+wFeAlOGxoatoNyouVz5zvw+6mWR28b8eoRTbJfdmHbrEm+990Cq22+OeLbE2MFxha7NA5mZ/gIZJbeC63IdrZUeHv92UMEbJ4QoKXVYkdzrUaMZG6dw2ryuhlWhQ6rqiD59LQo932qdSSiuoJYho4peNKbe9hDlujBDTN1BswI7slqdokLmGVasntPmjMqvIMdynCO8U0jAhf8jiXaL+Pels5r5vVEMt2frJid/3YfD3G3QkaXnnrUcJ/pJK/m8T+5oaFf5OxC6t2PgihMO3WlvsrgNo4A8ZpPdraw6ddn/enGA7runog1hNnjZc1v9ocQBqkgrzNvfXGjHSn+nde0Fy8PXtM2Ns1g5AvIVLcv7R5NDKtnEhF4IuaWsYp78u9KZe/cR4BZiofrt2ffZaUNwm3YMZoH1UXCm6vMPlD2OwPFTqA6AtHPvED4oyvTsBhXDSEbZ/714f5M+VDSbsmd7Z47Qb6Ot1tW1BomlV4QyrgRtsthAwiTgaogrfu/AFm0gdNGXpccg5CY2IqCVpg/1fJiUvv2Mb8UJVlUg0S1xDObygobZdQu6qCvrc5HcCwJhinTq5OFvH91rCAh5Of3veui4JaI3MbR1mcv7dtwjbDawKeAFp4ZsXtC1tDNX0KLGXCTfFOK/hhVa2LVu7OG1QRL4V9EfvifVICByNY8KM4TcI05uDXPHkAlxbVIs+belSRCNYkXzbaUVwxfp13ygaJYxoghUIxRbhKVGzES76Z8Rb7znGS7klx84ADx/+vo+v7uc82SX8rdVodWt5orqIuzlbIyQftuG512OirIaCAUUoso97dI5zpXfRWh6PCnORsnkSuo9Er/OGQxvRKuN8wn1Dlblgxyiy9tzbLFTgY63B8r2YAcuRAJ+GuqCPG
+ 68lq+3f6
+ vo2DvHbdFKdGzlw0LGMfeJL1ftGzpCa5qETP1hjiDpCvoip5pmcPQh6ORrRGjNL90ztq2Da9YvAAQpvcekEYa6aUYgt+z04uq7aTC45atVKxvO01Yf/OyZWC5gZxNPUx0FDLxPnnBGH14yadwRlIJQU26UL/xmePU8Ao72l+jGntkOCndFJwol0uGTH6Oxl+WbwcWplTVlBUzgYty2VZwbQwPI3+x0aWt1zaoh+3u7sxqh0C8UJ95qTPDTB3+s81k6DORPbTHxvIvVWC2upiD+GVsktAGS46Rzfk9YToFpoRjvWaAZOdx1Ad2gLqCTAPyRgEM3ut4Qb90fOhpra0oPoGskvLwaXLjmSVJ8hoGPavly5zPQkNGz2Qx2P4D9XlDIvlraqFRBTSpDSNqXwPSbouqta4ZcRfjVMSfV0h2EdhaoUag8qb519xer8pf85GGItzNhDtEVuvKfnTakoqTEmNKdC+X7vqc7GQrakxxWy2ur5mprpRUdt4lVoNGv8IwUjGgyYsX3ad0yI3b2N0xQ6ZaZBgAwfEe71rhMGApki9cvfnAr/x+8gKPDvsnE03Tihcovl3ptNaLncLdwSlJNPHCFjkwH1jm/ubmKqQmDU/Qd4CM9z5FGZn2S59b+W6TTSXP0/pbKPFURLUaOauwx+bwI4DaM5gcy1j/t8iOowIdomwOlTKWRtL0F25Uw78rzgEfGAvpfAeuCTZ7foPbYWmShPKt8ui59lUc1Fkz8WfzV15mEfttD72c0wvR8dVO24E/1Gydvb4IQGNseLjh4eXC3gvBvznOhUHj9jJ4eeyo6T41Qj8P+Bcl943OrJPjzWTu
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,59 +106,131 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Mike, David,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/extmem: premature memblock_phys_free() before
+  memblock_remove()
+- [Medium] mm/extmem: unreleased System RAM iomem resource on unmap
+  failure
+--
 
-Thanks for taking a look and sharing your feedback.
+commit 832cde3acb6d693441f2a529f057ca782a706be9
+Author: Suseendran Bhaskaran <suseendranb@google.com>
 
-On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
-> I agree that we need a generic way to define memory carve-outs, but I
-> doubt that a command line parameter is the way to go.
+mm/extmem: add architecture-neutral external memory subsystem
 
-The primary requirements I am trying to address are:
- 1. An arch-agnostic way to carve out memory across ACPI x86_64,
-    ACPI arm64, and DT arm64 without per-host firmware changes.
- 2. NUMA-aware carving without hardcoding machine-specific physical
-    addresses or firmware holes.
- 3. Preserving the exact carved ranges across KHO kexec.
+This commit adds CONFIG_EXTMEM and the extmem=3D early boot parameter to
+carve NUMA-aware physical memory regions out of memblock, unmap them from
+the direct map, and register them as "extmem" platform devices.
 
-Specifying the carveout via the kernel command line was the most
-straightforward way I could see to satisfy those across both ACPI and
-DT platforms. If you have a different mechanism in mind, I would be
-glad to hear it and explore that direction.
+> diff --git a/mm/extmem.c b/mm/extmem.c
+> new file mode 100644
+> index 0000000000000..e5be9fcb6bbd6
+> --- /dev/null
+> +++ b/mm/extmem.c
+[ ... ]
+> +static void __init extmem_carve_node(int nid, const struct extmem_rule *=
+rule)
+> +{
+[ ... ]
+> +	nr =3D memblock_reserve_contig_multi(rule->size, rule->align, rule->ali=
+gn,
+> +					   high_min, nid, flags, cands,
+> +					   max_ranges);
+> +	if (nr < 0) {
+> +		pr_err("failed to carve on %s above %pa (%pe)\n",
+> +		       scope, &high_min, ERR_PTR(nr));
+> +		return;
+> +	}
+> +	if (!nr) {
+> +		pr_info("%s has no carvable memory above %pa\n",
+> +			scope, &high_min);
+> +		return;
+> +	}
+> +
+> +	for (k =3D 0; k < nr; k++) {
+> +		memblock_phys_free(cands[k].base, cands[k].size);
+> +		extmem_regions[extmem_nr_regions + k] =3D (struct extmem_region) {
+> +			.base =3D cands[k].base,
+> +			.size =3D cands[k].size,
+> +			.align =3D rule->align,
+> +			.nid =3D cands[k].nid,
+> +		};
+> +	}
+> +
+> +	if (extmem_commit_regions(nr, "carved"))
+> +		pr_err("failed to remove carved range on %s\n", scope);
+> +}
+> +
+> +void __init extmem_init(void)
+> +{
+> +	unsigned long orig_end_pfn, new_end_pfn;
+> +	unsigned int i, j;
+> +	int nid;
+> +
+> +	if (!extmem_nr_rules)
+> +		return;
+> +
+> +	orig_end_pfn =3D PFN_DOWN(memblock_end_of_DRAM());
+> +	memblock_set_bottom_up(false);
 
-> That sounds backwards to me. These ranges should not be mapped from
-> the start.
+[Severity: Medium]
+Can memblock_double_array() allocate the new memblock.memory.regions array
+inside a carved range?
 
-Agree that not mapping them in the first place would be much cleaner.
-Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
-run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
-kernel meant RAM was already mapped and had to be unmapped pre-SMP.
+extmem_init() restores top-down allocation before the carving loop, and
+extmem_carve_node() frees all cands[] from memblock.reserved before
+extmem_commit_regions() calls memblock_remove().  If memblock_remove() ->
+memblock_isolate_range() triggers memblock_double_array(&memblock.memory,
+...), the new array is allocated top-down from the highest unreserved
+address in memblock.memory, which is inside the unreserved cands[] range
+being removed (or at the top of a node to be carved by a subsequent rule).
+That range will then be removed from memblock.memory and unmapped from the
+direct map by extmem_unmap_regions(), causing a page fault or memory
+corruption when memblock.memory.regions is accessed.
 
-Please let me know if there is a cleaner way to avoid mapping them from
-the start (for example, parsing NUMA topology before setting up the
-direct map, if that's an option).
+Keeping each candidate reserved in memblock.reserved until after
+memblock_remove() succeeds and deferring memblock_set_bottom_up(false)
+until the rule loop finishes would avoid this.
 
-On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
-> And I am also not convinced that we want more of special+weird core-mm
-> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
-> kexec").
+[ ... ]
 
-The motivation here is live-updating hosts where carved regions back
-running VMs and the exact same physical ranges and contents must survive
-KHO kexec.
+> +void __init extmem_unmap_regions(void)
+> +{
+> +	unsigned int i, dst =3D 0;
+> +
+> +	for (i =3D 0; i < extmem_nr_regions; i++) {
+> +		struct extmem_region *reg =3D &extmem_regions[i];
+> +		phys_addr_t end =3D reg->base + reg->size - 1;
+> +		int err;
+> +
+> +		err =3D arch_boot_carveout_unmap(reg->base, reg->size);
+> +		if (err) {
+> +			pr_err("failed to unmap [%pa-%pa]: %pe\n",
+> +			       &reg->base, &end, ERR_PTR(err));
+> +			continue;
+> +		}
+> +
+> +		extmem_regions[dst++] =3D *reg;
+> +	}
+> +	extmem_nr_regions =3D dst;
+> +}
 
-Existing KHO preservation mechanisms (reserve_mem= and
-kho_preserve_pages()) operate on System RAM tracked in memblock.memory
-with boot struct page arrays, whereas carved external regions are
-removed from memblock.memory before struct page allocation. Because cold
-boot specifies sizes rather than fixed physical addresses, Patch 11
-saves the resolved region descriptors in a KHO subtree so the next
-kernel revives the exact same ranges.
+[Severity: Medium]
+If arch_boot_carveout_unmap() fails, does dropping reg from
+extmem_regions[] leave its range registered as System RAM in
+iomem_resource?
 
-If there is a cleaner way to preserve those resolved ranges across kexec
-without adding KHO support to core mm, I would be happy to explore it.
+release_mem_region_adjustable() is only called later in
+extmem_publish_regions() for entries that remain in extmem_regions[].  A
+region that fails to unmap was already removed from memblock.memory before
+sparse_init() and has no struct pages, so leaving it as System RAM in
+iomem_resource on x86_64 allows walk_system_ram_range() consumers to
+dereference unmapped struct page pointers.
 
-Thanks,
-Suseendran
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202001946.1226=
+273-1-suseendranb@google.com?part=3D5
 
