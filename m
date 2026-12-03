@@ -1,93 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 677F0606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49E0E606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCIqqtG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QDJvcQZc
 Received: by kanga.kvack.org (Postfix)
-	id 2EC9F6B00EF; Thu,  3 Dec 2026 09:18:14 -0500 (EST)
+	id 5AAF36B05B2; Thu,  3 Dec 2026 09:18:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 29C9F6B05B1; Thu,  3 Dec 2026 09:18:14 -0500 (EST)
+	id 55C036B05B5; Thu,  3 Dec 2026 09:18:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B2F56B05B2; Thu,  3 Dec 2026 09:18:14 -0500 (EST)
+	id 44A9D6B05B7; Thu,  3 Dec 2026 09:18:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E75946B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:18:13 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E80AAA80CD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:18:12 +0000 (UTC)
-X-FDA: 85502876424.10.5743D5F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 4625E140013
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:18:11 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SaCIqqtG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 148206B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:18:19 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8A6D712071F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:18:18 +0000 (UTC)
+X-FDA: 85502876676.28.7B517C3
+Received: from mta0.migadu.com (out-126.mta0.migadu.com [91.218.175.126])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 51F8980011
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:18:13 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=QDJvcQZc;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf30.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.126 as permitted sender) smtp.mailfrom=hao.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796307491;
-	b=Sr9JmRXZ9lBh2KjxWegFt/htzpCN4eSmgZFKSIOYxKRokxTXJYVRhqerKedqJm6vQuB6lb
-	1W7Mq+/bv0Bswdma1QT2rlQZbjhIx7Ta50kkkJLAUEXvoII0okXHiNoLzizzmEsvq4oOi4
-	wkW11L5elwGmtPoOFaWFTlHGK3y89Pg=
+	t=1796307496;
+	b=rszKrbjQ4rLQGtEZcFas5FT8rI+Jau+I2GO373cCRAHGm1XsHWXVCiYpdOYkWAgoCnPmvN
+	NLT7o2jJWaZDsvtWbDot7ikY5cPrgSSD985AohXLFP/GCMwQZcmwnp0ocR5/c0HRhjTMAo
+	7ZS8Y8sqpUwi4qFQNUgCN7QZcMbZ3q8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796307491;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796307496;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/gog0zo0AVuh/UFTfrwJobjTdJQY5noIxhZ7qRzf/7I=;
-	b=YEsQbRoGJXrHNWYsEdTXa9O/N46nkqZzle3uv69kaD4mFd0fO40KaED+xuTHyhAGzVu4zu
-	aKc+IQbPrEfjKHtK4s/V/d72cpqQ/YnQzICQtcGwc8zlEa3cywNSVZbGoipEghE0nXU4oQ
-	qSEzy2aHX5nM5emYJf4mF+dGpaCh1J8=
+	bh=QRsF9puGeyosF/QZRGchJAFRwy4XAM350SjW7HgBK5Y=;
+	b=fDJm+1y+Cs7gvKho1KhRsbFaCu6VFisTwwMvFp6rBb9KN5tMKMN3i/DgQSjmGTclv8DKqx
+	EcVNGY119LguE2gRofJJj2tJqVdnR3gTD256HmlMFAHxRXN8SEWFMGmVQCs2chEeuZ+8R9
+	e50eUioeKG1cao4x+omGXEN1UBOX+GM=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SaCIqqtG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DF4B140F26;
-	Thu,  3 Dec 2026 14:18:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0FC51F00A18;
-	Thu,  3 Dec 2026 14:18:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307489;
-	bh=/gog0zo0AVuh/UFTfrwJobjTdJQY5noIxhZ7qRzf/7I=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=SaCIqqtGzHgQHzLFWHWggX0T/j7wjAHMYt3ZH2LWUXd4wUoMLChYse1TTWnxSpbK6
-	 45loDXkn6H3NctiY0sAY4J2A8CUW8r2LXhmpxnbkpqsZDVQlcWY3LXev+MeHRFFS4d
-	 iwPU/8rG05mYZNGn5hVTCxLRVXVE3IxsImgrg+VsnkqyGDEHqCUxTX9PdXoeOzsA1a
-	 EJExad5w1p2ij+dJMJGaZCkqamNiJcOhpSNFQRtLRXE3JoiicjLOi1e29LzRKSJvYA
-	 azDRwtfKexqHSfmho0pJVq++PUa4mvBFjXbVsUq1pCQxRzHTaCwNNkY/0sm+oywDFc
-	 ZXNm6JqQ7FgEA==
-Message-ID: <sashiko-outbox-247942@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 05/10] riscv: implement preemptible this_cpu void
- RMW operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
- il.com, 
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261203135328.32990-6-cuiyunhui@bytedance.com>
-References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
- <20261203135328.32990-6-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:18:02 +0000
+	imf30.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=QDJvcQZc;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf30.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.126 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=Rg6K4h6/kySwYmiPvtPSiqCrai3k8yXeiiQqi+kiCGs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796307487; v=1; x=1796912287;
+ b=QDJvcQZcIdvqjEWx4C/hHA5YsxeFcSn5gUHZd8qlrDhpi9mRWVxxaDqlfIMLKp0xdgWs0GaO
+ W9hE/emwY/lAJccjy1YrXZlEPnRH3e+ecgF7E0dCIcSMyQRN/OVjHQkCgZGYgpmPvLRGJJ9ZxxP
+ EgCHuANxxSeNgrSXyNbO0n8M=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id c5f57345048f755d;
+	Thu, 03 Dec 2026 14:18:06 +0000
+X-Mizu-Trace-ID: c5f57345048f755d
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:17:21 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH slab/for-next v2 14/14] mm/slab: do not set
+ SLAB_MAY_ACCOUNT for all caches
+Message-ID: <axF1jxUBKq0Y00tw@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-14-7c680f02a734@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-14-7c680f02a734@kernel.org>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4625E140013
-X-Rspamd-Server: rspam12
-X-Stat-Signature: 38wji3ohah8nac4kfdan5tk8w1run9ex
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796307491-202124
-X-HE-Meta: U2FsdGVkX18WY2azkFerRonnJwzc7No1et0xVUChqfXBUPTe2luScv5jaMKVrzfm2POQy8b3CIZnkOHZg4/RNpauPO4V8pZZTUkciheDiTquZXlmV8j7kgvpVByEwb8JdG3Y0KEp1jV6zIIczAKiSTFNgIWSc5A4UTBLR8PTFYS3Sloi/McNrCN1bqOVG9N8rbgLhkrh6tkxGnGFttsMWr982VyG897LAHlatEyjxrwYzdUxsL2q5cpMrb34bO6Oc/Nlt4CsjHTVMW3Zl1qTST8l4K0BiyskX6ozGqqh+sFnN0nuMUR39FaI+G3MufEIAsqsZ4XDpsRTcnfv6is5EUjsqN4J5VShQgTP2T+7hDzxPNBQOhIjWHbVkwC+isZD+nHmTTkU/8HQc8ut67U7iEplFsF0IJKTlBwA+YdAYVfEIoy5ueV88jAU115prtM8ognfOFpJnuaVL/Eqz2Jl98AZ8jdP0ca5FHOQHXWg5DgT1+90MdD1PErT9NUb6aiRB/4gTxE6C6qYScc1ZqfuEIqIIp/I6HbV4IPcB8yIZha4fzN+ywTPv/RmgBVrUIeY/TFhrkL+8zdeddYDQTjYHW5A3PvluHqQY1OSxu7XIf5ilaAlbUSpQV5CRIJ4n1TS2cwETEkjzZ1emqCeb4FjRkl3+wC1W2xrKSV8wxSVJeEQy52u9gq6KDIvLNG2tHjP+zDVTTTRS/wrOdEBfEywvNaZOguILwfIRS6G2UiTlx9W0UBw6wT/hsKl7oneTpU6fyaPOj2B5QmakZWJEVRNVQSvJ+bM54MwTorpZqnuvwBCFd2CS6i4+HEaPyCoYZMPO6sKCgDY9aRM5Vdi+XNrsx84miErADgWjFmHElK1KK5cBiF50NNYYIwCCMw/kb5z7MO7GR8F57MKAIUAddLTKTxVQPBAN0DnU2HW8jESNDiUXuanuqmjEwoGz+nIYlcc8YSzAjx9lb+IF1tfAIm
- 07AXt4FM
- XMRYZiL0Av6/UjeruPV80swp5HlWrLpTcV0Q6XCR/qCVctON+fW2M8N6F+oFCC+cqrdOUpaPGoIrqijq1Zjzy0N2kXBN9he7NXgA/SAoWyIFKqXn/IF94jFctSmNHdmH6eLKGyGY3pw9yyaZlaAtezRxHnM9hS7VzVgAJEERUAz8rYyYdhXUA4LKeLmUVyr24OWsBw2KylqvKhyU5u091TKzEkxvZtw8d5Y9sbH7wmazrY3ARFdMLmQ6RFl48tSTmVbc9d/z4PnoXE76kBZaw/pJGrdCpWNtXt4C9BtAWax8df0t49l4z/ss3AQIVipZNQH/0C18A3pwBum2GdwnAzNfItailnVoy4obQI2gBbu+ICHXbKMlPKuI/MujijODKZqOrh+NeAgoBgZfVr5TjleXG4QaPepG/GUozkC3+sDQm5nvxefZfM1ErML6vEc3w4nkdawVoOJgHUOj70/pyKXb06QyXapR/acAJwH1H4eMtqufcui3gnXeqRzlAS0DsM4n8IocozQuZiZxZC8WnikJjTRgE4DX5nEVWvqK0B7xDGsf/RoGSYp4M8ui5UjTRkHyBqGOXXhC9dge6eE7YtTRSx9yW8mdNh6pVKair9KHzqMaYA6HvXhJspv0bGrLCXLLU92HIrJ8/yGUm83tAi5zBYsm38BBewr/gjm04yoHwbLwvJZAYkRT2ntW5SIXLmf5h/TyM4TaOuLWP6wpPC2lAOFaXZ8CLbUIKIrHT5CQRZwA7Cm1kLGUr3OqRZBdDOIA4lbr8/qeEj7Zyuo5/bkItWHEfNtWOWHWJDMaX0rRKkF25P9rqEqLdqOg5LfK0neM906WhVRm7Y6t4P93WO7oeujiuxzscRAD0AVnxmoc6j2AthZq8KLpd8fzPhmuvxibVNarl4TjLbzKS5F4Jrttv+X6GGSjvPet9lxUspzSQ6EJeH+l9kadcwEcaBVlGvbmN/lX3IqU5eFPbk8CgfvHGunkA
- U11Jz5NW
- SQ+L6PSxvuk0ByYLILYCNw==
+X-Stat-Signature: e3z5j6tmyykt1x13cu8b1tesszhfjwqs
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 51F8980011
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796307493-343480
+X-HE-Meta: U2FsdGVkX1/r7ws2+YoWgaGhT3943PxSm7ZgSvrn6danLZWg80Vx0FCJhJ9lxCkLFvG7so0uLdQHuyKzYFt+Vt8hL95E0gwIzXE/6XJ5xslHp5YcnxX46f0TGj56R992x8qvL28w1OUNg40fMOU2nhUXJLwhGf2CIJTTZvIESZFTSUULePjOuSDi4aclO09i2/749U2gmFYnNyDIm41d/4JwUEMPyJiynRwDsYH8F1IcC+X+68mT/I1K33n3WL9z9N6iJ2+vB5wepm6YEyA8NEQykLSc0XV2UhBd4JR6uPVy3J0dlQPJl/Ku2lyV6z1MhsbqrJezm7nYgTvAezmt6neJ4sus+LdVNen59v9ugkZ3WqX+qM1sTrvqc0+qTsmnt78+m4fcp0u0bDux9ApFv/hkWzF4LbJJdgBgQ1vdlEz7I7HBfZxPIjNIpHvwoQlTTRU549SMamISN1shGk3YcWtG3cTZOgE3TPohCjlonUXFGil0+Z7XOUPJW3UJK2bfPk3S8EklHA5ybw6AIMAe/ZIQE7fnF04gitc9zCEmQCi66BGkZ94hqrsisW0oqCVD5CbaCnS4WCLsWbaKKJw1b4OtOdpGyJPnUHNLgaGk7shIf1lUoTKn7gApW1D6nAfIMV83O+vnA1QSXBHH8z6c/E5SdCtkuV8GBBamA2GCauovhiPzrpO8jAQtijt9DVKXo++H4kndIOhEDiGEEpCk1yYkjFheNVead+SY85H+tRXOviMUc60zc21cA0lRpgnaqlpsk0noSdhdiBR0GkX9GwkSBicpbrNti4t9ci+fKPD6D5aJ4x0DhXa476USmdBHYdXfvMliRRjYTDIsFmw7cAIRr6Yau/Vjybgcb900IGG/KG7bJsXoZpGZkkMBKAzCzFOGMsvURWx1PEuE+ZkUGE8/1M/n6+RL/qUIks6BTgdQ9h+KSuUbCuKx+XajBFtOtILEQGsDm/SzAHKuqIV
+ /QO258sm
+ V+by8JQj12W39URZsYDCYW+kXRMN9ylNgGq6XRarygqbmWkyLJPvUuuEcW+DO/Fb3ts1KiMFU9mODsoChDMgN1vLpbyiqWn3YZv+3Tl+M9q9AT+IGTbEaiGNflvbxIiJ+tmCwfXNkhQ5H/hoDMj8tOU25NcbsELBKDii5bfvCgho6Mmq9ldSTkvvtql86+V3iDyp/uM0qte5qVX45Ct6a7uFig3sKJKhFxEI3oATVu+uum3p66VF57SL9j2TkorA1PX2n4J/IZ0Tk2aLgN/j3Z+sNR8wsZlzyzVBrePTPP65oaSvm7lTYsRtA9nM82aBP2t7XWJFMfi434frbGHf+ZkhJA/AvYh9C+bmQHuBHxrDNRX+1g7BIGpz71l3wbiXKoh9WFlyJ0RRIt2QnyrJBuCze7W4UpjiVpkkDV+lFtoMdibyoCTSSWg+xAjlp1mPxyWOjj5ke4VFlg1Yfl8Ea/dq4lZHHCJOIrAL/GlCfM8n1/cvHIrQQaAoP8MJRVZcJlz/wza1R0BoLhP7MLoa2aSUk8I5m194QJMEHxGP0G5pUpWk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,64 +113,84 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] riscv: shadowed local variables in __PERCPU_8_16_OP_CASE() macro
---
-
-commit b17c7b8c85ff68f07d099aefa48ef38f45469f69
-Author: Yunhui Cui <cuiyunhui@bytedance.com>
-
-riscv: implement preemptible this_cpu void RMW operations
-
-This commit instantiates the 8-, 16-, 32-, and 64-bit preemptible per-CPU
-RMW helpers for addition and bitwise AND/OR, and wires up the void
-this_cpu_add/and/or_*() macros to use them.
-
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-
-> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
-cpu.h
-> index cd88618889494..e39210ddd5026 100644
-> --- a/arch/riscv/include/asm/percpu.h
-> +++ b/arch/riscv/include/asm/percpu.h
-> @@ -221,6 +221,23 @@ PERCPU_RW_OPS("ld", "sd", 64)
->  PERCPU_RW_OPS("lw", "sw", 32)
->  #endif
-> =20
-> +__PERCPU_AMO_OP_CASE(add, 32, .w, +)
-> +__PERCPU_AMO_OP_CASE(and, 32, .w, &)
-> +__PERCPU_AMO_OP_CASE(or, 32, .w, |)
-> +
-> +#ifdef CONFIG_64BIT
-> +__PERCPU_AMO_OP_CASE(add, 64, .d, +)
-> +__PERCPU_AMO_OP_CASE(and, 64, .d, &)
-> +__PERCPU_AMO_OP_CASE(or, 64, .d, |)
+On Wed, Nov 25, 2026 at 09:37:15PM +0000, Harry Yoo (Meta) wrote:
+> Now that all caches whose objects may be allocated with __GFP_ACCOUNT
+> specify SLAB_MAY_ACCOUNT (or SLAB_ACCOUNT, which implies it), stop
+> assuming any cache may be used with __GFP_ACCOUNT. This avoids wasting
+> the objcg slot in slabobj_ext for caches that are never charged to a
+> memcg.
+> 
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  include/linux/slab.h | 16 +++++++++++++---
+>  mm/slab_common.c     |  8 +++-----
+>  2 files changed, 16 insertions(+), 8 deletions(-)
+> 
+> diff --git a/include/linux/slab.h b/include/linux/slab.h
+> index ad645967a3ee..8525e70eaa76 100644
+> --- a/include/linux/slab.h
+> +++ b/include/linux/slab.h
+> @@ -201,14 +201,24 @@ enum _slab_flag_bits {
+>  /**
+>   * define SLAB_ACCOUNT - Account allocations to memcg.
+>   *
+> - * All object allocations from this cache will be memcg accounted, regardless of
+> - * __GFP_ACCOUNT being or not being passed to individual allocations.
+> + * All object allocations from this cache will be memcg accounted.
+> + * SLAB_ACCOUNT implies SLAB_MAY_ACCOUNT.
+>   */
+>  #ifdef CONFIG_MEMCG
+>  # define SLAB_ACCOUNT		__SLAB_FLAG_BIT(_SLAB_ACCOUNT)
+> -# define SLAB_MAY_ACCOUNT	__SLAB_FLAG_BIT(_SLAB_MAY_ACCOUNT)
+>  #else
+>  # define SLAB_ACCOUNT		__SLAB_FLAG_UNUSED
 > +#endif
 > +
-> +__PERCPU_8_16_OP_CASE(add, 8, .b, +)
-> +__PERCPU_8_16_OP_CASE(add, 16, .h, +)
-> +__PERCPU_8_16_OP_CASE(and, 8, .b, &)
-> +__PERCPU_8_16_OP_CASE(and, 16, .h, &)
-> +__PERCPU_8_16_OP_CASE(or, 8, .b, |)
-> +__PERCPU_8_16_OP_CASE(or, 16, .h, |)
+> +/**
+> + * define SLAB_MAY_ACCOUNT
+> + *
+> + * Objects will be memcg accounted when __GFP_ACCOUNT flag is specified.
+> + * Requesting __GFP_ACCOUNT allocations without SLAB_MAY_ACCOUNT is not allowed.
+> + */
+> +#ifdef CONFIG_MEMCG
+> +# define SLAB_MAY_ACCOUNT	__SLAB_FLAG_BIT(_SLAB_MAY_ACCOUNT)
+> +#else
+>  # define SLAB_MAY_ACCOUNT	__SLAB_FLAG_UNUSED
+>  #endif
+>  
+> diff --git a/mm/slab_common.c b/mm/slab_common.c
+> index 193b5a03bc47..464695504248 100644
+> --- a/mm/slab_common.c
+> +++ b/mm/slab_common.c
+> @@ -367,12 +367,10 @@ struct kmem_cache *__kmem_cache_create_args(const char *name,
+>  		goto out_unlock;
+>  	}
+>  
+> -	/*
+> -	 * For now we assume any cache can be used with __GFP_ACCOUNT and thus
+> -	 * may need to store objcg pointers for objects
+> -	 */
+> -	if (!mem_cgroup_kmem_disabled())
+> +	if (flags & SLAB_ACCOUNT)
+>  		flags |= SLAB_MAY_ACCOUNT;
+> +	if (mem_cgroup_kmem_disabled())
+> +		flags &= ~SLAB_MAY_ACCOUNT;
 
-[Severity: Low]
-Do these __PERCPU_8_16_OP_CASE() instantiations trigger -Wshadow warnings
-on __ti, __off, and __addr under W=3D2 builds?
+Btw, say maple_node/sk_buff/... could be merged with cacheX before. After this
+patch, cacheX loses SLAB_MAY_ACCOUNT while we still set SLAB_MAY_ACCOUNT for
+maple_node explicitly, so they can't be merged anymore. Not sure if it matters,
+though.
 
-__PERCPU_8_16_OP_CASE() expands __PCPU_OP_CONTEXT() at function scope and
-then calls __PERCPU_AMO() in the Zabha branch, which expands
-__PCPU_OP_CONTEXT() again in a nested block.
+>  
+>  	/* Fail closed on bad usersize of useroffset values. */
+>  	if (!IS_ENABLED(CONFIG_HARDENED_USERCOPY) ||
+> 
+> -- 
+> 2.54.0
+> 
 
-Because asm/percpu.h is included widely, these six instantiations emit 18
--Wshadow warnings per translation unit regardless of
-CONFIG_RISCV_ISA_ZABHA.  Moving __PCPU_OP_CONTEXT() in
-__PERCPU_8_16_OP_CASE() after the Zabha early-return block avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135328.3299=
-0-1-cuiyunhui@bytedance.com?part=3D5
+-- 
+Thanks,
+Hao
 
