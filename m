@@ -1,90 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17546606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:32:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6644606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIp+4pZr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTxcA0u+
 Received: by kanga.kvack.org (Postfix)
-	id 16E8B6B00EF; Thu,  3 Dec 2026 01:32:27 -0500 (EST)
+	id 120AC6B05B1; Thu,  3 Dec 2026 01:32:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 11E9D6B05B1; Thu,  3 Dec 2026 01:32:27 -0500 (EST)
+	id 0F82C6B05B2; Thu,  3 Dec 2026 01:32:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 034D86B05B2; Thu,  3 Dec 2026 01:32:26 -0500 (EST)
+	id 00E1A6B05B3; Thu,  3 Dec 2026 01:32:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D854D6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:32:26 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 64DBD1A05AD
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id D87586B05B1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:32:33 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CC2EAA060B
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:32:26 +0000 (UTC)
-X-FDA: 85501702692.12.86DDD03
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id CC3B34000B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:32:24 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nIp+4pZr;
+X-FDA: 85501702692.07.3B7BCE8
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 2F74B14000C
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:32:25 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTxcA0u+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796279544;
-	b=W/J7NsVxNpWmyDqV0PwH4XtSqhMCR1uxHmw7UpIsTw67WvpkJ9ieGqedxaF5FeIxxL5amq
-	OwQ9hbNeukkH+VjvLbm6aK6FxP9KPncgmhI8GI/gLiUWYd1Uo5u2bwObiYm9oU/zwK6P3I
-	4k/gHtZE3Jw0najd7liLMgssCnaIudI=
+	t=1796279545;
+	b=O72pgwf2NKxreCKI/gfkEnEacmRWU9Ma/4CYJtYmq7GbQilV4mzrQTxLFqoCDeqhQDr2Aj
+	koItD5R4L1gnXywIfdqFWXtsVT5raflNGvawZ85Cg+LZZ4pQ6/e9CYMHD/NgL2CAahcZZA
+	xJ834KWCF75F+L/tgKekhvSWHypmaLI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796279544;
+	s=arc-20220608; t=1796279545;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IOaiKKSSnJKcoSyqWbUOL4152C/cZVHE2/Y3vD1qoLk=;
-	b=COCRWQT8qmIxgLzEytft1ZPBe15ryj2YolPg+EnHKGgU1NO5HQedMqvu88J1hX48n7FXek
-	7j6vtRtcW6z7KLiXJVLuYDh4xGJNyw+GRrs3ZAFWwKFsR/p+pNSDfBedSuEMllL+FHzeAL
-	1kURgzN1+Q0OsFpDEh/NHmh3bzS47/w=
+	bh=LsbmrEQu9zfnL9tBy7a2aU0qZFMhiF8RHl7POFZxJ60=;
+	b=oMI5AqTVF5+JNX6w2yMhZ81dux9F9rHSCAgO/ZswwoNkRdswN2AWoSlVoOVzQ3sEyfkVyv
+	rMK9wBgOVoZ6iCp2+hR/jRHaTWkj5C9iHu6pd/G2saSjOWP38R52IFWQWx/0zUA4S4tPUR
+	Bnhl/cBfLOmQmXbv9vXKJq2GgUEdGok=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nIp+4pZr;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTxcA0u+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8388F60617;
+	by sea.source.kernel.org (Postfix) with ESMTP id 274E8454E6;
+	Thu,  3 Dec 2026 06:32:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1E01F000C1;
 	Thu,  3 Dec 2026 06:32:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D821F00893;
-	Thu,  3 Dec 2026 06:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796279543;
-	bh=IOaiKKSSnJKcoSyqWbUOL4152C/cZVHE2/Y3vD1qoLk=;
+	s=k20260515; t=1796279544;
+	bh=LsbmrEQu9zfnL9tBy7a2aU0qZFMhiF8RHl7POFZxJ60=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nIp+4pZr6gWeNWKAgThfkAYol8LqVyd7xDDQ91MULH+dLSIt1beh2qluaeL6msd+u
-	 /ASBQJLWURbGmhRtdIyg9qAbxNWiCKIIH0EZkcojLMQagVA1Jgdo75UP6B57RkMyjG
-	 OVQglk+Lbd6qm5+/H7eRxvoHjbxZBf+TlG2LxsEQTtVESo2TopCmF3B4+o5SHIEnV/
-	 S2Su5HlTXG6xCKnRH3Y971ZK0lu3x6+gWFxJXZDL+IFgpOtMqCLl5mPimW721flGjb
-	 C9IallPdaP/jz6w5vVodWiXvWMuROuFZXvgNSfP+61khox63uJEY7kaITk6dbb4nJY
-	 ComhRxIQt9ttw==
-Message-ID: <sashiko-outbox-247236@kernel.org>
+	b=dTxcA0u+uUd+jd2DRebWJi3dtC0gi7H/CzUHsip+WrBNGdrIDKRDzmEvxEBgWTOGc
+	 j+Eej/Ng7Q0jCVuaWVZXDKyokeo6lTtVbgCLlmb9vFSFDS37OWpxSq9HMUxixhiktv
+	 +VEeVFuwgAI+2uTFK7HJvvuhrlM7k7FuPved8ktFLmeOCRhb/5yCUHfeqmFII4rXrD
+	 kKErcPNfFxKAug99BlCBqBf+ccagOTuLMguFtMrRYyo9+fM/0kKpnJIA93fDYMUBzs
+	 2hKGslSH4iqO7N+7uBM+06C0GkJnzDifeGC89HJdrweG6XfywBbfVx87YmYy85LM9I
+	 JZMbvYHX52eEA==
+Message-ID: <sashiko-outbox-247237@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] kho: skip bootmem setup in kho_init() if bootmem
- was inherited
+Subject: Re: [PATCH v2 2/2] kho: drop the handover if preserved memory can't
+ be reserved
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org
 Cc: graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, kernel-team@meta.com
-In-Reply-To: <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+In-Reply-To: <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
 References: <cover.1796126791.git.chris@chrisdown.name>
- <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+ <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 06:32:22 +0000
-X-Rspamd-Queue-Id: CC3B34000B
+Date: Thu, 03 Dec 2026 06:32:23 +0000
 X-Rspam-User:
+X-Rspamd-Queue-Id: 2F74B14000C
+X-Stat-Signature: 9gy8onhk4app9fszwf88hpdun9b5idxo
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam03
-X-Stat-Signature: a61fjaeh6cp43jec83u9ighf851smo95
-X-HE-Tag: 1796279544-526622
-X-HE-Meta: U2FsdGVkX1+eKzLqFI0npPI6ciD2JFQQdRIps66EAEyRWLFhZL7yMMHsvbJD1PUtKSdHZyRx9UyXxNcUSCVWOVkMhjtIZOknkAUW1LChosTSdLLt08WuBO5zaFJHRF4u0sHY1pF0xWKbG6Gf6njzWN6OPivOLXuX7+9Wrhc0Ofk3hfcWA++z37cIcrEOgwMdH/rYgZAqLlnb7Y97oMhWeJQnMZzpQFPnJKHGNWrUHcsIrQsS+COoffwf/68xOSFRWJfbdJ93LfwbnynfRtZa/gcREyFwTZbumB2jnI2d7f5woEPKpRPY7I7VRhMtEmv7aKyVTt4lH5zPLDOvwvfqYI4s2qruATkUBxumsY5k3MYMikGzeT4YQAr5D0cXBE4eygZe9GFGfaveUznTKeXcUtx1gUB8BTNUA3d2IVZA7EI22MEm6inqeize70SR1/Naox6P/MjPLYYr5K2xIS87/uVt9eljndNI6pQpJ7ojt/HEKXNiBVvyLBThmiU7fApIV7JpRj9Lm+ipbRxvlxoBK6cmEwfzC+E6/kQ7aALNwtyli236fRzOc55fMyUH7YyoRVVJ4oNN96VyADCFA9fhHz2C/T2XW7vqgiKaaPmPGrVk/kApV5j+Houf77k3ZrMgrhKdF3sb45j8v3zARvlnvnT5eJubuUWTzYWOl71OcUGEI577szlhGCfRMIoSWadBZLetLqkxYOlPYcdMXTs3CvnmN8DJ3RzcKCnwCo8oAUonNdStOS8m/dA0bU6K+LLopsY3PcAoUn5bsrScq0ziMpIY9fOl11GlI7uIwWknfKMlH2eGL3edpqElOWmhjq9DR6R6wUNrK5vCIGq+Kk1swpHHbjLUOijpOKtNtKP04Jd0Kdv8XAR9idglSCrRJRCCNdccaQb1piLEznVGbAqOLo+KFB9awtmTFQ7C1XAtZ3NWfmsYE2UUhathh2jtUQxbO7YepEEz4hn8Uch4zRp
- i4GbCeVm
- xOz43QdMTm8LaVdrt5iQeZFJ8K0gUtJzG3wmfdMI4As/FV2oCoAVNvwsAvwoDUXpG/O/0IjyMRNfO63cKofaYXB5DP2ZEy5VMUbHcOswnTiiKMz9qg2ObuR+lPFW+L5nsv6HVFC1C1y7Ljol47qL3uRKPtOtrX1duMt5fT/4QdwFAJOE0NwI1I2oV8KA57MB1TUolPhVPU72613Qu/yLfGmBaYXFVWiSwiUk3nc4Bq+5vznVvY+DjW4U3JaQoCtkziWqF94HHxPoAbRQaHyumFkWUkxakidwM+s7wEIC0eWHKHoHsGvSSKpf/T3L2XGIOGaA80HYMSULHPI0KGmJj1r/1WMdS/8iuPQgmnY1sToA8nP5JlG3GJP5SioTG9tY3TltpHTnFo0q9VcOeEmUTSXNA2yY+vECNn6fC6DUGuD+aSZTCT8bMqWm3DNR519MbPPFdY5r/HXZpOHLNgBUfZRRMPG/0xHHEDHcPw0qA9O1dp5ZmXoWr9fT5rcU0iyBblv1uo/7D5uU0Dg51M+N/5hCWwiBrSOjatuqbnyix2I4OWJca5HaGO/jph0ootfEFZSnPGuXH+c/nlLq6aobYX/wPITjI6A/tiv6d/s7lILn+VnOeZsRYc0D6Lh6vVIdfWjTg5wfTPq0Mm3GqAHvD7HFrZrqkq9hNXlCbjS06UNX7Hc+zvCTqwlsFesvOF/SIgSbVy4tgVZYihaKgjuYQ04LwxdA462oAxC7clpzMlG5pK7brrA4z8R82IpY1zEllVz8FYoyYh/0ymrMqxV9lQMeKg2e1OX5FFSzH0TeoZJTF1uPrarC+cYaWvvW0kMbN3S/5spKEuN+XwZI=
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796279545-516768
+X-HE-Meta: U2FsdGVkX1/Pq3sMRma8l3j6CDU9iTAfI795+9E5fe6Faw0VNfw/OWgsleIJnhdeJLJVKtrZNQNBiKDwAofFSSxDcAQGWzBAnd3cjbPbkkb0b903iTioVdgoRvD18Ehu0K1ADtQstFEPrUMBRO6zhGa/BIRi+4ekGAHfZ68er7dM0uMKgLFCW5qLj2+56M1OsYI0QOx75Wzkbq+TT09P2DN30SO+86L/hrXQ5FvtAh/5/ahramtFU92JcTWJ1SGh8u2R5OaNLNayFgrl3JYTbNCpfg0X7F2apSXnt/52udz/yVJFRp/Po70PWlUuxZGilFWY0VmcGIL9vOrLEWUDXw6wLo8WpcHPUEYdnvGwfhh2olroN3IcHu9Gy8EmWfYLn91MTn0YfHcnHCFu1PGutDTQb0avc2sEfZ83BynvnkyPu7D1REnZUKsazFr5wfoE5TmxkQD+8zDTJS3g/CFZvvCIY4Bqr1mOtvXTx+R1bBaEJBcWM+bX1YTMQDwhbKxHnWgfQvIrLAmeobKasb031wP+F09QnxsJl4TcDwCvEOOlOdt4Hp4ZqquvM3w0h0/k7/UMKv8pCx8DAnRbUIHDnCgZbIWHLsjLF57z/6XvnDmtlNn86D+L6rYQGBiC1SSzufcUtjeEzYDkboLQj+FSKqaeuEYi7scEc9RllK3FPSBOFI9GEX8IVu1q1ZmdTkzQwj9LlzDHgWRU7kYXLRJUxhcRwBF+zZ7JX5s93fhnBobaERTmtggNGhaJxitHMI/kcNOUmVz49SGeBlwQplD8HnNZn71b6cdB1FwGL6C824nrp4j44D2RvO5xi0xOGo+VrMThp+gMjGg1+2KmC7LCWIgJm3n5cbVixPcS4DfEOfSjGZUE91/SHUdaq2q8xwzr9GKQJgFgW/pOQSkifUdZLSgADcHX19BFo5g+GGAj2zgeu2cmctAiyy1mcp9IO+Q+iiLrhk0YKw3gVSiTiI3
+ 7a6EJpXK
+ mx1ea+cIrWsmyz9gkNBORdziFZbzGROqVxD7AHzNgKaLPTE00ExK/RCLrMfHyYJf9uwUgv9SsirkJn0BOPa1OIPfYHmdAkv1/HCGlbCHqXS67gbVwsqcQ8M/Ud0N+e76MYwE3soVGyJYBXVyh5jQL6Arz+mR8MClfLG7NTtqUE3NBJkN0HhLPcNecyI9/qz0ZuTbgML2aKTSMnsW7ZVwlhMkPfAHS8moLz7lPNoDXjYGtxRYvTzzUiwTjwDO0Wd94jpkWHKSXhYyrryCXFZKqkxctrufJ/GcA0JoWWvaLf4H8ReMiCETIUCHdkxdcWF8kPOjiMsxRl6IwsXOhzZRprTw3c6DOPQ88ZZeSXVso2jf9km8Us2efycniYnpL6FPgK6+Wqias0bK6p2lT53xxInw6gX33d3Oc2ZqFaeBsIFyiHEbeE2lH4COGCrwsqENvwehylRqx65CUTX7YkHQ63BTh4Up3ZItD7yWp+rZtF/xSrm75jpeuCunmdTmFOBKqjXKKue/5zUjz1WtNjdxTmxorl62OqEX/b7INyB7M42hMqVEK1CIeqA0RrdUmm0vmey5/Mq5XzvnY9QbE7YorRbjhnp5Jvip6koHD2RiEIJGMJMzQgHajBbh9N+fpceE7pF0omxmTWxQf6cCFcwS97MNrec0ymhyL0BAQwa801CIsiqPYY6c/5v/KmhWXVFfYOQTEhpwF6LSWdDs/ZA2LvFUtr0yrIRHdCsK/RYRspCEvmRgxc8a/m0GT0w24/wjNsVjzjOF96Cmd4Lemn+dOfH5zw2LIDdOXWEcy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,53 +94,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] kho: err_free_bootmem in kho_init() frees active inherited
-  bootmem
-- [Medium] kho: kho_init() skips CMA accounting when kho_mem_retrieve()
-  fails
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] kho: kho_init() uses is_kho_boot() instead of
+  kho_in.bootmem_phys
 --
 
-commit 8ab45df6c0cc32b7be0a781a67fbb61c13c0156f
+commit 43513d95ccfc673fefadf352275abd473f3def20
 Author: Chris Down <chris@chrisdown.name>
 
-kho: skip bootmem setup in kho_init() if bootmem was inherited
+kho: drop the handover if preserved memory can't be reserved
 
-This commit changes kho_init() to check kho_in.bootmem_phys instead of fdt
-when deciding whether to skip releasing bootmem areas to CMA, so inherited
-bootmem is left alone even if kho_mem_retrieve() fails and clears
-kho_in.fdt_phys.
+This commit checks the return values of memblock_reserve() and
+memblock_reserved_mark_noinit() in kho_preserved_memory_reserve(), drops
+the KHO handover in kho_mem_retrieve() if either fails, and makes
+reserve_mem_kho_revive() reserve its own region in memblock.
 
 > diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 15fb892a4412d..43ecef317cfdf 100644
+> index 43ecef317cfdf..a0429e85132bc 100644
 > --- a/kernel/liveupdate/kho_core.c
 > +++ b/kernel/liveupdate/kho_core.c
-> @@ -1928,10 +1928,16 @@ static __init int kho_init(void)
->  	if (err)
->  		goto err_free_fdt;
+[ ... ]
+> @@ -1731,13 +1738,18 @@ static void __init kho_mem_retrieve(void)
+>  	const struct kho_radix_walk_cb cb =3D {
+>  		.leaf =3D kho_preserved_memory_reserve,
+>  	};
+> +	int err;
 > =20
-> -	if (fdt) {
-> +	if (fdt)
->  		kho_in_debugfs_init(&kho_in.dbg, fdt);
+> -	if (kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL))
+> +	err =3D kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL);
+> +	if (err)
+>  		goto err;
+> =20
+>  	return;
+> =20
+>  err:
+> +	pr_warn("failed to reserve preserved memory: %pe, disabling KHO revival=
+\n",
+> +		ERR_PTR(err));
 > +
-> +	/*
-> +	 * We've booted from the inherited bootmem. That means this kernel is
-> +	 * already using it. As such, leave it alone even if the handover is
-> +	 * dropped later.
-> +	 */
-> +	if (kho_in.bootmem_phys)
->  		return 0;
-> -	}
-> =20
->  	for (int i =3D 0; i < kho_bootmem_cnt; i++) {
->  		unsigned long base_pfn =3D PHYS_PFN(kho_bootmem[i].addr);
+>  	/*
+>  	 * Failed to initialize preserved memory. Clear FDT and radix so KHO
+>  	 * users don't treat it as a KHO boot.
 
-[Severity: Medium]
-Should the err_free_bootmem unwind path in kho_init() also check
-!kho_in.bootmem_phys instead of !is_kho_boot()?
+[Severity: High]
+When kho_mem_retrieve() drops the handover by clearing kho_in.fdt_phys
+while leaving kho_in.bootmem_phys set, is_kho_boot() becomes false even
+though the kernel is running out of inherited bootmem.  Does that cause
+kho_init() to mishandle kho_bootmem in two places that still check
+is_kho_boot() instead of kho_in.bootmem_phys?
 
 kernel/liveupdate/kho_core.c:kho_init() {
+	if (is_kho_boot())
+		kho_account_incoming_bootmem();
+	...
+	if (kho_in.bootmem_phys)
+		return 0;
 	...
 err_free_bootmem:
 	kho_out.fdt =3D NULL;
@@ -152,35 +161,22 @@ err_free_bootmem:
 			free_reserved_area(start, end, -1, "");
 		}
 	}
-	...
 }
 
-Because is_kho_boot() checks kho_in.fdt_phys, if kho_mem_retrieve() fails
-and clears kho_in.fdt_phys, a subsequent failure in kho_init() will take
-this branch and call free_reserved_area() on the inherited kho_bootmem
-regions that the kernel booted out of and already released to the buddy
-allocator.
+First, if kho_init() fails and jumps to err_free_bootmem after the
+handover was dropped, !is_kho_boot() is true and free_reserved_area() is
+called on the inherited kho_bootmem ranges, which are actively in use by
+the running kernel and already released to the buddy allocator by
+memblock_free_all().  Second, on the normal path, kho_init() skips
+kho_account_incoming_bootmem() because is_kho_boot() is false and then
+returns early at if (kho_in.bootmem_phys), leaving zone->cma_pages and
+totalcma_pages uncounted for the inherited MIGRATE_CMA bootmem
+pageblocks.
 
-[Severity: Medium]
-Should the call to kho_account_incoming_bootmem() at the start of
-kho_init() also test kho_in.bootmem_phys rather than is_kho_boot()?
-
-kernel/liveupdate/kho_core.c:kho_init() {
-	...
-	if (is_kho_boot())
-		kho_account_incoming_bootmem();
-	...
-}
-
-Before kho_mem_retrieve() runs, free_area_init() marks the inherited
-kho_bootmem pageblocks as MIGRATE_CMA, and memblock_free_all() releases
-their free pages into the MIGRATE_CMA buddy lists.  When kho_mem_retrieve()
-fails and clears kho_in.fdt_phys, gating kho_account_incoming_bootmem() on
-is_kho_boot() while returning early on kho_in.bootmem_phys leaves those
-pageblocks unaccounted in zone->cma_pages and totalcma_pages, causing
-CmaFree to exceed CmaTotal in /proc/meminfo.
+Checking kho_in.bootmem_phys in both places would match the early return
+in kho_init().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796126791.gi=
-t.chris@chrisdown.name?part=3D1
+t.chris@chrisdown.name?part=3D2
 
