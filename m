@@ -1,101 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8950E606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EAAB606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ehQ1sfX+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pAF06MkS
 Received: by kanga.kvack.org (Postfix)
-	id BA3B96B05CB; Thu,  3 Dec 2026 06:58:29 -0500 (EST)
+	id 9CD856B05B4; Thu,  3 Dec 2026 07:01:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B72906B05CF; Thu,  3 Dec 2026 06:58:29 -0500 (EST)
+	id 97DB36B05B5; Thu,  3 Dec 2026 07:01:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9EC8C6B05CD; Thu,  3 Dec 2026 06:58:29 -0500 (EST)
+	id 86C7B6B05B6; Thu,  3 Dec 2026 07:01:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 705F06B05CC
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:58:29 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0E1EAC066C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:58:28 +0000 (UTC)
-X-FDA: 85502524296.08.692EDFD
-Received: from mta1.migadu.com (out-242.mta1.migadu.com [95.215.58.242])
-	by imf05.hostedemail.com (Postfix) with ESMTP id DDECA100009
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:58:25 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ehQ1sfX+;
+	by kanga.kvack.org (Postfix) with ESMTP id 5706A6B05B4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:01:24 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C199FC069B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:01:23 +0000 (UTC)
+X-FDA: 85502531646.05.48C47AB
+Received: from mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
+	by imf26.hostedemail.com (Postfix) with ESMTP id B6B0B140010
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:01:21 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=pAF06MkS;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.242 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
+	spf=pass (imf26.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.44 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796299106;
-	b=ZU1JzmGHDKCEoIaGyXl2X6bT18sl5gNm+uk+GaMTQAKOBSozu0eFC3TuALxbSq52aIqPnk
-	5euC2LYdcAiu0ABUuxMv9ykm2FwCoXs/BuapYHrtMTut+/3vh4CMqM7R5dAYJt8Yc3fznL
-	5NRP9zRxbgQl9/1NnAUKnPNhoPqKtPw=
+	t=1796299282;
+	b=D+kjbxOc0NwqHJE9uanZu6KWkeIqmAhCV76dGJn4J1ULPGdOnbJft+VfU90ODl1aJVRw+J
+	Tu6zm94yukEV7gYVs/ZOBZGhKuRW8E1UOY0TeiLi9GJEC6xZv6NIEmEIsev31opKyft2bQ
+	k9fmoTn/tKwDMyf38+ffqoebHEHo3nk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796299106;
+	s=arc-20220608; t=1796299282;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=H+VZ68acM0iJAh8+w6X5hges2xwpKi0ZzUk3qCuxJTc=;
-	b=xXiWxxl8/PT3ZMK95gAxZaMBe/VSNjRt5+4oNcaALYi6Z9pR6+E3H/gBRIiI9Qbc492tCL
-	RhGUYYLw0gVSnFlvyWVMprYXZfS8mpsXUEkL/heiuIxS07BkHx7kGNk7Tb+Guz8kPOlnmk
-	kmiYRjC2ZD/bLv1fp8UTOo3eDQXEOL4=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=hh06U8hxUSM5u71eP5+aWhlrJriJtoIG/8+s8NsspLY=;
+	b=0sa4Z2xQjcY2HRkOtsPi63mQyfCqQRw4/VPB3D7i1irHM8zgIz/2XxOL92Bj5p/OxxENOT
+	R5REL4Ylj9obI0Yvt8YMGy4zSwlyb0hYUoyncp9ssOINGtjE6IBp79Xb7RY5UW3A04FpjS
+	EChsnNazd68d11sGVbMh+BsVj5T+tHY=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ehQ1sfX+;
+	imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=pAF06MkS;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of lance.yang@linux.dev designates 95.215.58.242 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
+	spf=pass (imf26.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.44 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=LtNswJr5c20bf7z5BGmTiTcBdP4fBTIxJpP9F3IvMuw=;
+DKIM-Signature: a=rsa-sha256; bh=8W80PJeUYEwU+frFQNmxnw8UeJpyaXx978DskOeS4D4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796299104; v=1; x=1796903904;
- b=ehQ1sfX+cTEMtYf6VcRHppq+7AVEYhbkSszq4N6d43pUc4p4hgiBq9mzeG63WJxyaGm8KJMh
- pOLY19ao9quNR4FJ6kiu/uZTa5pTPMaRWDsBI3w9doYF6aDha6WuE+F8v6IFWSUJ06fghizJ9YN
- 88wa9wHBoCehQ3tr/SnP+9S8=
+ t=1796299280; v=1; x=1796904080;
+ b=pAF06MkSvfekxD4JteUXVREeLoba3p37qKOcppllbZUsRAIbYjpE5CzcnLPqXoDRv4b7ao5s
+ UCRBhu61aozu5x7Sk7zJTaqy+SbiUKGuVgk1PtI1sDQTPWP1XkYjtHXM9vM8//xC9isvPVQSU80
+ VqcvJeB1PRiPt5m2xYt4pr4w=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 4fa716cbd2977bcb;
-	Thu, 03 Dec 2026 11:58:24 +0000
-X-Mizu-Trace-ID: 4fa716cbd2977bcb
+Received: by smtp.migadu.com with ESMTPS id 4f7f0447a3d8a699;
+	Thu, 03 Dec 2026 12:01:20 +0000
+X-Mizu-Trace-ID: 4f7f0447a3d8a699
 X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: songmuchun@bytedance.com
-Cc: akpm@linux-foundation.org,
-	rppt@kernel.org,
-	maddy@linux.ibm.com,
-	muchun.song@linux.dev,
-	david@kernel.org,
-	mpe@ellerman.id.au,
-	ritesh.list@gmail.com,
-	aneesh.kumar@linux.ibm.com,
-	pavrampu@linux.ibm.com,
-	lance.yang@linux.dev,
-	qi.zheng@linux.dev,
+From: Tao Cui <cui.tao@linux.dev>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
 	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH 3/7] mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
-Date: Thu,  3 Dec 2026 19:58:14 +0800
-Message-ID: <20261203115814.30106-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261201115651.3400202-4-songmuchun@bytedance.com>
-References: <20261201115651.3400202-4-songmuchun@bytedance.com>
+	akpm@linux-foundation.org,
+	cuitao@kylinos.cn
+Subject: [PATCH v3] vhost: account the per-device kernel allocations to memcg
+Date: Thu,  3 Dec 2026 20:01:06 +0800
+Message-ID: <20261203120106.2607381-1-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: a3gkiicbi856qytp5q374gf6tqj6cmut
-X-Rspamd-Queue-Id: DDECA100009
-X-Rspam-User:
-X-Rspamd-Server: rspam04
+X-Stat-Signature: tqktf16oe73a73wirg94cfmebk41ae45
+X-Rspamd-Queue-Id: B6B0B140010
+X-Rspamd-Server: rspam10
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796299105-611892
-X-HE-Meta: U2FsdGVkX1/IsFX03SUuDhnP1YY977yb+63gXcCfCoNzUbO90GxD0JHSf609Ki3pXUi+h7H6590lW+yf2Nx0hwg5vY6nFOzfMrsiUp0vFasaazLQxt6Wyy1LJRiCed0wlqO5Eky/u9KkHkXejuiqZkfAJ/680FYG8OtYKTO3+Oq42JhO3Wls/o29M//1+WmVuUTbwOiCJUxIi8VCupbZth7WQEYTsTecKOsRBf1heHBqoFtPhQI5JveIaknHurbhQnnTAoABP4TSCbNbBer71uL5q7V1bxasr/l8M95Z8IJyfX+xN+QncghQ9DrWp8tBFcWDQx7Vt4llcnOUZ+Z5+4aAkWupHGU2nfkutBWgAJmGAhapVGt8JhqNGi8DlDx2O+4jl/7DgRXhgwvE/w8xqQuYgs1uw6O7rDDX0SgHrBY2CFURXcD6Uv8Pt5nsahXdEXQA+DsO5O4lwaMEnjI2D4swVNyO7EphUoHuyb0xuv8SMT+RWj9ggB4iRjP0WuzjDGwBHlKvkmrVmcRsOGc+jmYscedCkmKTvXCU0CcLwm6JN8guLl2jI2DU1HW1xx3xP76O9bSktUOZJSMTGVDL+K67ZaFD6mufI+zlgVxlIRjbXqmFZ40jdBSiNU+l6eSIeX9cnK52QH+byHmKtTSVcVL+VaiMjz00CWIp4faqebxMJxB/Z+JBLLyIxqbG8tjxHnI8N0ImIho3uLA+AZ98/JhP4uPyzf1Ze4iLoKzPQ4klXao04NU0X9Pl24giVXzF2WhAhwairiIPQOgwTt7Zrew6ZQIKkbTGSvDF3alANuNUqa7Nha795s8pKW8CHRq1/JWDHA3KOt7rKyF7TcjYIpK/cUaVMy7TSJJaLlBTa9IDzv5Cw8DLwKHLIKqF9pvYWEN0JoIf+LTuQsgdRleyLrISgCjIFtpRXgFEAzOC5b7mODVlI6Ct3Kp0Nfr3dNdWwsIuQYBFLTaDBhZSexi
- 1BvFXWnL
- FPmxLSaMLX5HZQS0qWIkMowSrxyqAXKdGD9qTXlj4ubzDwtH8n6d6JbiTRJrDJZwhetoe7CpMTX63whJP+h6NAzCsTcYVKJNfPqPTpKU06io+Ld9JZNpoKVDT1+9tiOmgjoq1gHJFBetxIXaxxXtXnSgj/BAww1Iy6ZUT1sjB8yy07+m/LnZepR0s/qsfQH0/39gm5V3ateCeMl02qrH5LWkpUja50ecoW5/tjlV/1nvM/NwcI03jOhfG7U1Xt21fnc1mCEO8/Du1H6by9y1+HhW1Y5Qr0Sc8Sm3kNukEg4hukuJeTxK/aXL7vypU2cWCNwU0tdX5T9fLP1LxFCFDBmo6RCUMW1wEih0adLBBSqu64MoyGX7jl/aRVMgWXSESUAQHbf/jgV02pSlqZw1yy/fvK2+yaQH5AiWZ0xv0/t/CQ0wHbyk4Tpboon+UMfSnDOL52VRQx600BDCw77zlQ72MnY1x5tsTheedzHCXX4xYOItUgTxFb9MnxAqyFsyZi3FoLBD0I+IQu/4OolQuLxQKfDSDmkRoiqBBL90LD2kLd84f9FLltYfT8utlWvwyul8oKVNdzgpqP//RvPkhxkynUyyUNPYeJd3KBMMi/YTX5mk3g3fZn2iuRg==
+X-Rspam-User:
+X-HE-Tag: 1796299281-165621
+X-HE-Meta: U2FsdGVkX1+/jCy9oN0ehuYVa8fHKtfJ2GCH/FyMtnVeg4ZZw/31Qt0J4Jo+JwBRwzoTeJ+WvVfysLi4qYR4IRTYQX65D6BXf+ZyaUDuB36wTxhA8foYtv4XECmwB3J+ksex5hYo4ZIKdSAyWLNHroEGqqdKkrLtDyqHUht65Ye++NS2OZQVec9/XwE7DFsl7FCBkr8doeXxNL5I8hkxo2nLJyPVpKsU0Sntpl9IM/WXxXHxND0sDI3vyRDefQFJNNp2WPDZ57OS18XJWSa7X8daXkcW21Fh/sC+q3IwPaf83St7bTrdQSaf5yO5zdUKfOmk86x9Hr4dTCSfyyswsUKC2HAi8MFYrwUqL9YSqIN1uPpnvDzgkCduZTU+1FMTlqOI14XPvP0QkZvPNd7eKnWStGFdwMBiAXV5kAHx3lZALJPaNS7RiuQX+ih82lhHFs7GeyB3IaiLx3Py2LxAZIdcsqaDdD+1Dd43mwBAxIYm80zUUMIuG0sMugcPxcZnCGeYgj5sUuuTr3Tie3lvTGqOCEPjKQkpeEtQ4ob32ANRrknQGF8GrgWZNhhSUAZ985t62MXcZwYEO+82o4V6PCEpyJwoYGbsdV+XjZ80x5AqKRclLBL/6uf+hkC/IzdZbpRBI59qx4H+1oqgpFRk2pLCFU3QxZszVIODNwQwHDKKpQ59JNgyH9H6EOumo026Hg3qGUUL4SM0ZaSS/cHm6FhsduI/tBut+0GUjRp7K6pS4uiQQZAlUBv95oShZ8mwIuxvhzii+Pgu4g1KWc4y4gL2/9aur3HUWki7qn2yNtfvfbVuUnWgZEgG5txKoaLWZVrrNowolGjXWz8KpCYq3qneFko0jbWAiyJK7uZjpIGfsXivyUZQvcd9tIk7bGpyeH0UYKzG9UiaC8A8EXnDC7nM3ADkuRc0d4q2JNj/FNCG52tM+tbBZKw2GCq6c4Ho4ZbzDJNL6gHThArN4lH
+ 2mh5hKkS
+ ABpiCF8QBUNj3M7vi2S7lfxWAKC41aVDRQIX3KfNNZ6BM3lqwcHV0DiHKdJtJ+r4sV5E0+diDbck7aCj+MEUiX0oRK+F90LuRVWeRsRX7WJJgvKeXrn0vyNZybVue3g5r/2bYpjdZFygbxoBpEyfl1i7DCuIhM4CGaxxqVyAzOZ1Y+x2Lb5TLkehU3cs6NXGWjLMicu+KTiFsn1nlg5aXIZTggXkFJDJC7x75YNXHFM/3ZLaNILyZO2hGqQYxh/9ciNy92bHnO1p1QjtOwHcBFHLLPp6RdOgRqxYuFIefevJQqfSTYKXgdbIN1sawDXnR41X8wUmtm3fIT6da7GFDKNPrilJXag+h7ub6LirqXJRYkp3Oyec511MvgRav/NcYelG6kvQmZqupqC8wXbzkpGtcFK1TSOS7owVxhcnrolkk3fQz46oykra8Uphu27ul4AuZ2H1m9MtBjY42ICorHBqtEFQXlWwb90QfKmK3z82rf2LGFPfex5LuSfkQYPejUICwgbSL2Z8vy33XXxkUYZBAbB11VJEuPPHnGde978H9Qa0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,68 +99,311 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Tao Cui <cuitao@kylinos.cn>
 
-On Tue, Dec 01, 2026 at 07:56:47PM +0800, Muchun Song wrote:
->Generic vmemmap population rejects existing PTEs in optimized tail
->ranges, even when they already map the expected shared tail page.
->On PowerPC with 64 KiB pages, multiple sparsemem sections can share
->one vmemmap PTE, so successive section population may encounter an
->existing shared tail mapping.
->
->Allow an existing optimized PTE to be reused only when it maps the
->expected shared tail page, without acquiring another reference.
->This is needed before PowerPC radix can switch to the generic HVO
->vmemmap population path.
->
->Factor this handling into a separate helper to ease a later move of
->the generic vmemmap optimization code into a dedicated source file.
->
->Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->---
-> mm/sparse-vmemmap.c | 48 +++++++++++++++++++++++++--------------------
-> 1 file changed, 27 insertions(+), 21 deletions(-)
->
->diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
->index 4ac4c09b1bf8..6ec0cac8eab6 100644
->--- a/mm/sparse-vmemmap.c
->+++ b/mm/sparse-vmemmap.c
->@@ -235,15 +235,14 @@ void __meminit section_vmemmap_optimization_disable(unsigned long start,
-> }
-> #endif
-> 
->-static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
->-		struct vmem_altmap *altmap)
->+static int __meminit vmemmap_optimizable_pte_populate(pte_t *pte,
->+		unsigned long addr, int node)
-> {
->+	const unsigned long pfn = page_to_pfn((struct page *)addr);
->+	const unsigned int order = pfn_to_section_compound_order(pfn);
->+	pte_t entry = ptep_get(pte);
-> 	struct zone *zone;
-> 	struct page *page;
->-	const unsigned int order = pfn_to_section_compound_order(pfn);
->-
->-	if (!vmemmap_optimizable_pfn(pfn, order))
->-		return vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
-> 
-> 	/*
-> 	 * Before slab is available, vmemmap optimization is used for early
->@@ -257,7 +256,10 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
-> 	zone = slab_is_available() ? device_zone(node) : pfn_to_zone(pfn, node);
-> 	page = vmemmap_shared_tail_page(order, zone);
-> 	if (!page)
->-		return NULL;
->+		return -ENOMEM;
->+
->+	if (!pte_none(entry))
->+		return pte_page(entry) == page ? 0 : -EOPNOTSUPP;
+Everything except the worker struct is allocated with plain GFP:
+the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table
+at VHOST_SET_MEM_TABLE whose size follows the user supplied region
+count, the pending message nodes, the vhost_net/vhost_vsock device
+structs with their fallback to vmalloc, the vhost-scsi device struct
+and its vq arrays at open, the per-vq tag bitmap and command pools
+sized by max_cmds and inline_sg_cnt, the target array at
+VHOST_SCSI_SET_ENDPOINT, the vhost-vdpa device struct and vq array,
+the per-asid allocations, the mapping file, and the GET_CONFIG buffer
+sized by config.len.  The worker has been accounted since the
+vhost_task conversion.
 
-WARN_ON_ONCE() sounds good here, like Chris suggested, may save the day
-when something goes wrong ...
+A container that can open /dev/vhost-net, /dev/vhost-vsock,
+/dev/vhost-scsi or /dev/vhost-vdpa, which device plugins hand out
+with passthrough, holds roughly 150KB of resident kernel memory per
+device after SET_OWNER, and a vhost-scsi device holds a few hundred
+KB more once its per-vq command pools are built.  Charge the rest the
+same way the worker already is.  Per-command allocations in the
+request path, the per-entry IOTLB map nodes, and vhost_iotlb_alloc(),
+which drivers/vdpa also calls, stay uncharged.
 
-And, yeah, better to flag what’s off early instead of staring at -ENOMEM :D
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Acked-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+---
+Changes in v3:
+- extend the accounting to the vhost-scsi and vhost-vdpa backends,
+  whose allocations follow the same per-device pattern, per Stefano's
+  review on v2
+- rebased on next-20261202; the net/vsock/vhost.c hunks are identical
+  to v2, carrying Michael's and Bobby's acks from the earlier versions
+Link to v2: https://lore.kernel.org/r/20261120054517.526275-1-cui.tao@linux.dev
 
-Otherwise, LGTM, feel free to add:
+Changes in v2:
+- rebased on next-20261118, where the vq->nheads allocation now uses
+  kmalloc_objs(); the flag addition follows the new form.  No
+  functional change.  Carries Michael's Acked-by from v1.
+Link to v1: https://lore.kernel.org/r/20261106131829.3228926-4-cui.tao@linux.dev
+---
+ drivers/vhost/net.c   | 14 ++++++++------
+ drivers/vhost/scsi.c  | 23 +++++++++++++----------
+ drivers/vhost/vdpa.c  | 14 ++++++++------
+ drivers/vhost/vhost.c | 17 +++++++++++------
+ drivers/vhost/vsock.c |  5 +++--
+ 5 files changed, 43 insertions(+), 30 deletions(-)
 
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 2adfe3678f76..36f76327610b 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -249,7 +249,7 @@ vhost_net_ubuf_alloc(struct vhost_virtqueue *vq, bool zcopy)
+ 	/* No zero copy backend? Nothing to count. */
+ 	if (!zcopy)
+ 		return NULL;
+-	ubufs = kmalloc_obj(*ubufs);
++	ubufs = kmalloc_obj(*ubufs, GFP_KERNEL_ACCOUNT);
+ 	if (!ubufs)
+ 		return ERR_PTR(-ENOMEM);
+ 	atomic_set(&ubufs->refcount, 1);
+@@ -302,7 +302,8 @@ static int vhost_net_set_ubuf_info(struct vhost_net *n)
+ 		if (!zcopy)
+ 			continue;
+ 		n->vqs[i].ubuf_info =
+-			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV);
++			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV,
++				     GFP_KERNEL_ACCOUNT);
+ 		if  (!n->vqs[i].ubuf_info)
+ 			goto err;
+ 	}
+@@ -1340,17 +1341,18 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+ 	struct xdp_buff *xdp;
+ 	int i;
+ 
+-	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
++	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
++			 __GFP_ACCOUNT);
+ 	if (!n)
+ 		return -ENOMEM;
+-	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX);
++	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX, GFP_KERNEL_ACCOUNT);
+ 	if (!vqs) {
+ 		kvfree(n);
+ 		return -ENOMEM;
+ 	}
+ 
+ 	queue = kmalloc_array(VHOST_NET_BATCH, sizeof(void *),
+-			      GFP_KERNEL);
++			      GFP_KERNEL_ACCOUNT);
+ 	if (!queue) {
+ 		kfree(vqs);
+ 		kvfree(n);
+@@ -1358,7 +1360,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+ 	}
+ 	n->vqs[VHOST_NET_VQ_RX].rxq.queue = queue;
+ 
+-	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH);
++	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH, GFP_KERNEL_ACCOUNT);
+ 	if (!xdp) {
+ 		kfree(vqs);
+ 		kvfree(n);
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 8beeff06a7a7..ca1bbb95f4a5 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -2020,18 +2020,19 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
+ 	if (svq->scsi_cmds)
+ 		return 0;
+ 
+-	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL,
++	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL_ACCOUNT,
+ 			      NUMA_NO_NODE, false, true))
+ 		return -ENOMEM;
+ 	svq->max_cmds = max_cmds;
+ 
+-	svq->scsi_cmds = kzalloc_objs(*tv_cmd, max_cmds);
++	svq->scsi_cmds = kzalloc_objs(*tv_cmd, max_cmds, GFP_KERNEL_ACCOUNT);
+ 	if (!svq->scsi_cmds) {
+ 		sbitmap_free(&svq->scsi_tags);
+ 		return -ENOMEM;
+ 	}
+ 
+-	svq->upages = kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES);
++	svq->upages = kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES,
++				   GFP_KERNEL_ACCOUNT);
+ 	if (!svq->upages)
+ 		goto out;
+ 
+@@ -2040,7 +2041,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
+ 
+ 		if (vs->inline_sg_cnt) {
+ 			tv_cmd->sgl = kzalloc_objs(struct scatterlist,
+-						   vs->inline_sg_cnt);
++						   vs->inline_sg_cnt,
++						   GFP_KERNEL_ACCOUNT);
+ 			if (!tv_cmd->sgl) {
+ 				pr_err("Unable to allocate tv_cmd->sgl\n");
+ 				goto out;
+@@ -2050,7 +2052,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
+ 		if (vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI) &&
+ 		    vs->inline_sg_cnt) {
+ 			tv_cmd->prot_sgl = kzalloc_objs(struct scatterlist,
+-							vs->inline_sg_cnt);
++							vs->inline_sg_cnt,
++							GFP_KERNEL_ACCOUNT);
+ 			if (!tv_cmd->prot_sgl) {
+ 				pr_err("Unable to allocate tv_cmd->prot_sgl\n");
+ 				goto out;
+@@ -2101,7 +2104,7 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
+ 	}
+ 
+ 	len = sizeof(vs_tpg[0]) * VHOST_SCSI_MAX_TARGET;
+-	vs_tpg = kzalloc(len, GFP_KERNEL);
++	vs_tpg = kzalloc(len, GFP_KERNEL_ACCOUNT);
+ 	if (!vs_tpg) {
+ 		ret = -ENOMEM;
+ 		goto out;
+@@ -2380,7 +2383,7 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
+ 	struct vhost_virtqueue **vqs;
+ 	int r = -ENOMEM, i, nvqs;
+ 
+-	vs = kvzalloc_obj(*vs);
++	vs = kvzalloc_obj(*vs, GFP_KERNEL_ACCOUNT);
+ 	if (!vs)
+ 		goto err_vs;
+ 	vs->inline_sg_cnt = vhost_scsi_inline_sg_cnt;
+@@ -2389,15 +2392,15 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
+ 	nvqs += VHOST_SCSI_VQ_IO;
+ 
+ 	vs->old_inflight = kmalloc_objs(*vs->old_inflight, nvqs,
+-					GFP_KERNEL | __GFP_ZERO);
++					GFP_KERNEL_ACCOUNT | __GFP_ZERO);
+ 	if (!vs->old_inflight)
+ 		goto err_inflight;
+ 
+-	vs->vqs = kvzalloc_objs(*vs->vqs, nvqs);
++	vs->vqs = kvzalloc_objs(*vs->vqs, nvqs, GFP_KERNEL_ACCOUNT);
+ 	if (!vs->vqs)
+ 		goto err_vqs;
+ 
+-	vqs = kmalloc_objs(*vqs, nvqs);
++	vqs = kmalloc_objs(*vqs, nvqs, GFP_KERNEL_ACCOUNT);
+ 	if (!vqs)
+ 		goto err_local_vqs;
+ 
+diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+index c729efd108d0..9a5bd454fe7b 100644
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -120,7 +120,7 @@ static struct vhost_vdpa_as *vhost_vdpa_alloc_as(struct vhost_vdpa *v, u32 asid)
+ 	if (max_iotlb_entries <= 0)
+ 		return NULL;
+ 
+-	as = kmalloc_obj(*as);
++	as = kmalloc_obj(*as, GFP_KERNEL_ACCOUNT);
+ 	if (!as)
+ 		return NULL;
+ 
+@@ -385,7 +385,7 @@ static long vhost_vdpa_get_config(struct vhost_vdpa *v,
+ 		return -EFAULT;
+ 	if (vhost_vdpa_config_validate(v, &config))
+ 		return -EINVAL;
+-	buf = kvzalloc(config.len, GFP_KERNEL);
++	buf = kvzalloc(config.len, GFP_KERNEL_ACCOUNT);
+ 	if (!buf)
+ 		return -ENOMEM;
+ 
+@@ -1159,7 +1159,7 @@ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
+ 			!(vma->vm_flags & (VM_IO | VM_PFNMAP))))
+ 			goto next;
+ 
+-		map_file = kzalloc_obj(*map_file);
++		map_file = kzalloc_obj(*map_file, GFP_KERNEL_ACCOUNT);
+ 		if (!map_file) {
+ 			ret = -ENOMEM;
+ 			break;
+@@ -1521,7 +1521,7 @@ static int vhost_vdpa_open(struct inode *inode, struct file *filep)
+ 	if (r)
+ 		goto err;
+ 
+-	vqs = kmalloc_objs(*vqs, nvqs);
++	vqs = kmalloc_objs(*vqs, nvqs, GFP_KERNEL_ACCOUNT);
+ 	if (!vqs) {
+ 		r = -ENOMEM;
+ 		goto err;
+@@ -1689,7 +1689,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
+ 	    (vdpa->ngroups > 1 || vdpa->nas > 1))
+ 		return -EOPNOTSUPP;
+ 
+-	v = kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
++	v = kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
++			__GFP_ACCOUNT);
+ 	if (!v)
+ 		return -ENOMEM;
+ 
+@@ -1711,7 +1712,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
+ 	v->dev.release = vhost_vdpa_release_dev;
+ 	v->dev.parent = &vdpa->dev;
+ 	v->dev.devt = MKDEV(MAJOR(vhost_vdpa_major), minor);
+-	v->vqs = kmalloc_objs(struct vhost_virtqueue, v->nvqs);
++	v->vqs = kmalloc_objs(struct vhost_virtqueue, v->nvqs,
++			      GFP_KERNEL_ACCOUNT);
+ 	if (!v->vqs) {
+ 		r = -ENOMEM;
+ 		goto err;
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 2d0238aacc6a..f62ff9e5aa24 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -526,10 +526,14 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
+ 
+ 	for (i = 0; i < dev->nvqs; ++i) {
+ 		vq = dev->vqs[i];
+-		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV);
+-		vq->log = kmalloc_objs(*vq->log, dev->iov_limit);
+-		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit);
+-		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit);
++		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV,
++					    GFP_KERNEL_ACCOUNT);
++		vq->log = kmalloc_objs(*vq->log, dev->iov_limit,
++				       GFP_KERNEL_ACCOUNT);
++		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit,
++					 GFP_KERNEL_ACCOUNT);
++		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit,
++					  GFP_KERNEL_ACCOUNT);
+ 		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
+ 			goto err_nomem;
+ 	}
+@@ -2052,7 +2056,8 @@ static long vhost_set_memory(struct vhost_dev *d, struct vhost_memory __user *m)
+ 		return -E2BIG;
+ 	if (max_iotlb_entries <= 0)
+ 		return -EINVAL;
+-	newmem = kvzalloc_flex(*newmem, regions, mem.nregions);
++	newmem = kvzalloc_flex(*newmem, regions, mem.nregions,
++			       GFP_KERNEL_ACCOUNT);
+ 	if (!newmem)
+ 		return -ENOMEM;
+ 
+@@ -3414,7 +3419,7 @@ EXPORT_SYMBOL_GPL(vhost_disable_notify);
+ struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
+ {
+ 	/* Make sure all padding within the structure is initialized. */
+-	struct vhost_msg_node *node = kzalloc_obj(*node);
++	struct vhost_msg_node *node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
+ 	if (!node)
+ 		return NULL;
+ 
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 03a3b833640d..b31262a2b11f 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -719,11 +719,12 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)
+ 	/* This struct is large and allocation could fail, fall back to vmalloc
+ 	 * if there is no other way.
+ 	 */
+-	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
++	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
++			     __GFP_ACCOUNT);
+ 	if (!vsock)
+ 		return -ENOMEM;
+ 
+-	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs));
++	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs), GFP_KERNEL_ACCOUNT);
+ 	if (!vqs) {
+ 		ret = -ENOMEM;
+ 		goto out;
 
