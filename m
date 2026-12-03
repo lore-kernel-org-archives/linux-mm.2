@@ -1,149 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9F0B606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:32:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D254D606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:33:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3jaDqR0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cR3j1Ulm
 Received: by kanga.kvack.org (Postfix)
-	id ECF5D6B00EF; Thu,  3 Dec 2026 11:32:18 -0500 (EST)
+	id 000CE6B05B3; Thu,  3 Dec 2026 11:33:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E7EA46B05B1; Thu,  3 Dec 2026 11:32:18 -0500 (EST)
+	id EF3E06B05B5; Thu,  3 Dec 2026 11:33:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D1FFE6B05B3; Thu,  3 Dec 2026 11:32:18 -0500 (EST)
+	id E310D6B05B6; Thu,  3 Dec 2026 11:33:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A85686B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:32:18 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3410DA80B4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:32:18 +0000 (UTC)
-X-FDA: 85503214356.10.5AC5AB0
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 2821610000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:32:16 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=R3jaDqR0;
-	spf=pass (imf05.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.49 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796315536;
-	b=pprygv6Fqc3bJXqj6yA6whVDqNzw9yE/Rnn5NOMIq0eYMcNrDtnH+RpTzc4y+CTWQHlUwl
-	DI2o09JlwM9vfyGCX0y4zQNbVLWc/U0sOSV51kgpMLMsggXki1hpiskTBjGof/upS8m61t
-	vxlvr+Gjh6S2kjQTaYeMMGGBrbP2WdE=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796315536;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id BE3B06B05B3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:33:01 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 581C5C0819
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:33:01 +0000 (UTC)
+X-FDA: 85503216162.18.8797F1B
+Received: from mta0.migadu.com (out-7.mta0.migadu.com [91.218.175.7])
+	by imf15.hostedemail.com (Postfix) with ESMTP id F2563A001D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:32:56 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=cR3j1Ulm;
+	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.7 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796315578;
+	b=k6NTyvgs7WVHwhCtQCgOOgrbie+iFhMJitcnc9D2/tocXv50XNgF0LJB0e3v8VDCMC+6df
+	b17YfdU8W98bVbwT9Ecma0b7r8foK1EpMlCcipczJcjG3QV4SG+EnrLf6NdDtkNqDHZ/Cp
+	l6ucMU8IH94UZ3O7MveEkJvngxRqdUA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796315578;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7SUzx3D7meoveTDVf90yOHv62F+8qbOcodwoKguj9+s=;
-	b=E2xvH9bIciN/u5UpsV8ocPcBh5Kwv+k50wEbhsbEqssUUlT1DKzA5sNAaZHA16faHUaqnh
-	rKsXjb+gJuOR8SefZeGB0HkG2JceXyOIRVlS1HpjXZYU9yDszPEzJkBR5jCXIasCZUzQ5N
-	BFFHs38rdV/+3R6cis/uZRrIKNzabSY=
-ARC-Authentication-Results: i=2;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=R3jaDqR0;
-	spf=pass (imf05.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.218.49 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c521de65d01so9005766b.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 08:32:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796315535; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qdCB546vc5RbPzYu/I997cb6c/WzHuiFeGMAaFJH77o3rAprmnvCsVurLUTtolNI4G
-         Sah2XxsE0z9Qvt6ibetvcicGe7wPrRtY1giiBcNG4xT6Lo+2Yd7SmY38mwZRI3LgqaDU
-         mHWmEJd+p8yQLG7q4pxXig2Br5jo3K6pz13uMuVUa2x/KE6FedluWPhjs7BVqCJ8jeE9
-         DJSz+Um92qafQEyi2bwUhBCN+2iaaJalPZmYOaO7rrwMslZX6rbKG6XNDDVp/WQuEWce
-         5eu0zqB0MKHW8Plv6B9RHa7Hcijr6sn4HBRCDEcc4ZxAZBcAumPNxwAPrEUMmrk+wEFH
-         V0kg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7SUzx3D7meoveTDVf90yOHv62F+8qbOcodwoKguj9+s=;
-        fh=rkTUw+xFr+WWmRGA+0zk6qxKJIMNv8pyB/XW2xHSzTk=;
-        b=f3AN8pMQq5y10l28M0PXFH4iJnrd9FfwOT1RJzDZq51bQTsvnh0r/rSw5lJE/sirjK
-         ekFndSJZpKoL5xmEYeRPAdI+9sxyjmgEZb+aXdVeI3pxsXY8w20j34tEASSiBeQT/pNU
-         3d/tZLY0F207N/JsFYIAJ+pa1WYdoJCUkLRhYgPmJW3LBnOMO33CLBsTAqclv2McavmP
-         nXUcoKxvuugSFIr5DdqZPCXwmFfsdPIKOORkOdV95rZpcN6XgjR4bG2HQXbcTi8DMXdk
-         CKrYs6U77zw7GK2JEOD1TJs7mi0c3itwFbCORhXar82iHIo1QVI8QL1Nk3uHZODYJKfA
-         KPWg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315535; x=1796920335; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7SUzx3D7meoveTDVf90yOHv62F+8qbOcodwoKguj9+s=;
-        b=R3jaDqR0YTE9/LS7suco5AxAjP4gRspPf9fJ6cXX9Fvqb3/hNJVdP4DqrWowKlkBA2
-         tOVMUNmgN6ikyguvaGAR7GxXsfVtawfdSoilccK3I628N9touGtv9LLlfjdT27KgT9cM
-         TbLiCQnQ8bKhTyQjhJ8NflgInkaYgiWP4oipGiu8ffnuSL7ZabhfB45UjUPvO66LT+3e
-         wctZW16vPYw38vROw7Z1hY7cvs2h3ov7YXV/x9ENIi8a/2KLlTIq2SuRchKQpNeVjnY6
-         XJry8h3ZYD9pA8FGWJrbsAkalO5SrUsLgxpmk/Icur6l5nkTwExk2EJlULR14XtKTOuA
-         bPAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315535; x=1796920335;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7SUzx3D7meoveTDVf90yOHv62F+8qbOcodwoKguj9+s=;
-        b=ickkWVPQl0UlGuFb6fk8kKou+TRoo2UVofSkFLI+TE/VMzWfCs762C3UoM/Yp17S/l
-         IP7ZFR8+NZuPSKJnPmmdFw1OraPAbQxb/XMDfkHx3aWhOqzmpPWaK7GPjzgF5Cfo2R9+
-         /sOjPIusCyujiinA46ImoUkXtsneOZkwiBMW2C37j3rj+QVTMuatQqDolNhuxSKHxpSB
-         EZ8M61pZvuB4U59hSlBny7b5NX0ZvLjVX+oyrvJkNrRS5cr7KCg42FEAKcPUgokzadC4
-         rq76DGnG5Rj/dBDuLIdJ/rSw11eJhrK3j4Uk3hLF5Wmyi7hnWSyDWz34go/Sp4YaXX/I
-         htiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZHyTYNGOT9wlD0DIrOzwak618T3FC/wEUjL3U649NwWAKa0cJ2P05T0BE9p5/fEDZnOvxAVKsjA==@kvack.org
-X-Gm-Message-State: APuU4Z/y/NbgBUlkx45bJ4pQhDJ3njKs0bS1g9FKE7HcsjjrrOn+QSso
-	SGDRyRt9gzFm5BdNDQ3C5W8b9bajGxNU8aKnJAk2bmM8q4xrUkjTv2VufWJi0s6V1LQZuujS2e4
-	99qC70Nedd0JtvZneFdx+fg8Zxx6P+SUaOa4t9ZA=
-X-Gm-Gg: AZFdTZfJo77uCfHZDFuq9begUKaAs32UJXQyZwsHHzReOgbHMG5WWtZchou1S+H++FO
-	LuyDDIa9dXHtV3SNx4FEiW3OAcDidI7MQjS1tGFrLQfpGzZCg0G8OAT4tlqWRbG1c1u6vjYNbV5
-	X7t57WI5illK0MBPxpX+4uNy25MVzFikRDY1K9GyXelbJPW2HWNPbJzTQ8fHT9QmHMOPV7AdsQj
-	omxWEYx42cD0GSv8Vs/+jzBLI4Lo2d9MAROlEM2RWeFjOOBjJ0L1EUr4mbOnCJaVutw+5pLeaFO
-	i0TcfQ18SkD2LnpqoO+KxXXgX5pfrAK8be8QQMHA+60xzdm1KLxkjs6soZZej7XGNnCa+rxX4Wg
-	CJBUYIzvyHR7wvxsT5828Ej8LqttQXqh0qcNk6gFpCBJfX6zm/4l6g+nzvi5y9BJnRAnrxFk=
-X-Received: by 2002:a17:907:d0c:b0:c51:a221:b0de with SMTP id
- a640c23a62f3a-c51a221b18dmr2435728566b.44.1796315534686; Thu, 03 Dec 2026
- 08:32:14 -0800 (PST)
+	bh=tUUC3xbj7w5sMPFzv1G2mcJvbz8bwyrKR+TPy4sRknA=;
+	b=bx1XyH3lSY4HUKAL+2/Mn7m3sYrQ0OieS2A9oWmd+p919CwphAdyEP1DwAW8lxYqZi3Ul4
+	KA5xyIAwmd2hodyDlfXel0FbYqbsiE9/iSF/ypnaYMyUGw9W10vpso67zKqA42+3BNM0KA
+	6YkAMyPYb86E0qx9kz9Yuf95DLY0vlE=
+ARC-Authentication-Results: i=1;
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=cR3j1Ulm;
+	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.7 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=19CcVcW2tcnUug1Rvbp6Mtmo9b0FuWGfZLZTGDErnkQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796315573; v=1; x=1796920373;
+ b=cR3j1UlmsiHFiXgJyKvf2F408RqT2qheoy/EYfC+taLc2Q52AzUn4xOVz3Al0HvD971NKCx5
+ QKMFvO4Ae7LN2aCecmggw8vXzg7p0y/Hz7m7fbbr5xcHJvFxUqx6sE+0ZslgiIzbbLfqBSxHlyC
+ PK2TKsuLD4zeYYd2iusA3PeI=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta10.migadu.com with ESMTPS id ada92b88671ee05d;
+	Thu, 03 Dec 2026 16:32:53 +0000
+X-Mizu-Trace-ID: ada92b88671ee05d
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 4 Dec 2026 00:32:46 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: hu.shengming@zte.com.cn
+Cc: akpm@linux-foundation.org, urezki@gmail.com, linux-mm@kvack.org,
+	zhang.run@zte.com.cn
+Subject: Re: [PATCH] mm/vmalloc: skip clearing page array in vfree()
+Message-ID: <axGZrprCKoZlXjGz@fedora>
+References: <axF-wkau6VGK81Qh@fedora>
+ <202612032337460577xHiN4sP0VLnsUJRU7NbC@zte.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201175729.790028-1-alex@ghiti.fr>
-In-Reply-To: <20261201175729.790028-1-alex@ghiti.fr>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Fri, 4 Dec 2026 00:31:37 +0800
-X-Gm-Features: Aa3M54oLah79xI34z0IJk1FknpUqiF66v0THOIoSjLJUSNYTm7YpznFxizWH2oY
-Message-ID: <CAMgjq7AicLjfOe5RVtkPCmzqNQSf+An+OzfwevkVUwxqyAT=Zw@mail.gmail.com>
-Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-To: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: kqzsqdk5efenny17akfe7ujxb9h1ksad
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <202612032337460577xHiN4sP0VLnsUJRU7NbC@zte.com.cn>
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: ynk691ku3jn1pw1kfisjrrtquemjgn3w
 X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 2821610000D
+X-Rspamd-Queue-Id: F2563A001D
 X-Rspam-User:
-X-HE-Tag: 1796315536-112642
-X-HE-Meta: U2FsdGVkX19xfR86MhrnRdmS/hbwupg2yCIqKnmO3uEwuzsaqxtFpp0F37oVyo9t8JEmq9zP8m/9qmZKu9FuKuQ/cyQrijF7Mx6pMdjbf5Lp/e/vAUOcOUEX/vuFR2jd6UDGvW4laD8t/Z4S2Lwz+HjS7HTHDE4KBIsBMXWzCrg4llqB2UyhMJGml50DKC9lBh6rgx7hiK8xvFJH7yOBqkaENc8fCHVOPVjFbLtkKw6C3WvMwsYmlz+nGdDYJD8su7ZgPsL1nZdIrqPf9uOYL9OZOXPVmpJGDcbX0YRSByXqYL+XrlNcZzDe/a8s/QoTSFMaYV3nJS+oVthI8nNvaoIJM7uhTyeP832mhkZwWZwca4Fn4U5oTyVQ7+O7k0CIcq5BY/awn1FS7JBjdDRt9zwL3Mx3oMMlZvHtweHPfXKjiRApwv9i1RC0uJ7ybRZiYEguFdOg347VVBlb3+xjrBm0kJRE9A6jvDEX35/siM3Z/id6kqNC+VhOG7yEBFKedp2BBtGpJGHyN1EFZY0Lv1hTHKLIAJSgGeEhrPBsvyO1tFtvRM43VyB0MwBlEd+lRLb7F5IOy2XLhG1eTmQUyg6iwa47cI7CPMhN+0JuBO29uzX/a55IsTzNx5Yj+bpKAiUJvRlse2AHX/M1LJdtK+PbeFCqH0Uozrw+L7EG1qKdf4gIfqoGIwv8JIRV3UkOu9x0QErwNrhHCjECreCH7CCMDt/FaAgq3jQgBULeq4OGCVPLVNVpEK/Ks7X2mj1Wb71a7hpLGS+LMudHVNLF1AGU2WLnMKazorZWocJePZLC4O0zbGofx3PeooPjuqFUvvXMAHZNO5ETppB6/B1BahCDb/uwXOW/ChKOT0ZtgmywKYtZjTQ4o2hTI8+bWrrf2pUo5Ew/kxbx0dR0YFExvEhqTqID1H1WIvqSSZ3ZsUaVEySCoDJbhEQEbLg3RJcNEsPSL4h1VH1jwIezePU
- N51RDAA9
- DXhkOQeZ9eki17CqI14OLRiH4F41npCS7A5lVAf6nT1jlUSyaIwkFpvJBRXhu3Hy5/Ym4p+NtPP9y8UhLAiQ/0NewcYG9sziX9HvD7l2WoUrHrMLAPJI467VKq3VxL7xrXtU6RxGXIBghZ1RuCP/QBWOLhYS636aGCuuIxAiHIa0I8c6CGkEAEhJQPFqd+zKIQHRnO/LM3vK5vLoT6r13T033bTPanzyzSi7dJaUwMpuApR776IpcQypOcC/rUmomFZljQ3UtV7Kl4Hq/X36VhHaA27MpUiVoTshhA1U7e39SZP4ucNpbar5Ew5B/iq48FLra06XAQgBKywEFNqCROBwUR1mOWNhzqENppPSgupQ7CYFJ3VsSSyOsOx18CYO7qdFcOKew3w5UlYg3gpHwwbHgLDwJjdzoudahYlnVZ6VtNksouVlB7CTdMqgglc+YLbp/EEX19LaR45QotsKmjVaClc3dZKkYFtzV+gSOLs7veafVxxd8c4cFLfvq70toCSYm9+XyNFSZtx2cDs5HOhBCTbTXqzLjRDb7ZRrs0xteVvg40i2iT/dnobMKql3IoR0RRTKlujBgZg4tzsitLswdRThmJSKIR5i/LwT4433yf5UPD8tbD+lpRA==
+X-HE-Tag: 1796315576-469645
+X-HE-Meta: U2FsdGVkX19bZ3Lmmzs4TnzjmRPYeHCk0d+Ez/LsSa/ftHTvSxiuTXnLVxBOha7AjKZyLLwSUgwQ/SgS/hrcd1MuYuFP3c6/GzaSzOYvG7Tgbt4S/YgZ/wi3KMZt2pYxG8cKici8GEvoO/gXnk1UiXGhg3M3nsYXpNoeXDrU25rS+4KljPQ/1MINvrjUv8dFs8NIplI5WGv4mcIqrnQzCGFiLhYK53GOyjZeVWAzUDkHLNSMkDDTJEt8V02ivqVdGaeIIQQ9bpMM9Jm+k0BR08xRFeHFgw0Vc31lIy70QNyjjD1XRQCuUsYbcsXeHPa97Uy3GJuCk05QveZjtpBfHzQDT1ipQH91ujazw5ZVccsP2o3Iw7s0Zrs2kRQuBSdfpFeeA56so907ittqt00xzENU8aTjmiIwERTNEFSv70CnRqQaNrSLFGAhrGmDl8UXwoji6oRPDVUi7CVgScxDrU1uKRLs9J1g26ebxb0XjkKvtH/CH7eJY3JPjREByXO6Sx44xA4EbrbEq2JiKZecw5WKsXRLmqwI2b/8tWDx1C4vEXie9aVPiT7JyS/CKINIcyNNdGSFAZe97JWCEzEAUgPBJNavIHJGqJZ69jsl4SakfdNLMXe5hIaXn9rud2YjRZ54/RxtB6PXwgeAi3qJjbItai+EzABvylFLA7TFb9BdDN8FkrOuxYWQhiSScVEWc1ruMSUY79/7wnoq5h9uBhYdqmhERlUo4tbJcWNV+r6i2oB0cYT62jIT6sct/YuVnYi0lkaj0MpIO07APE03Gs2fHlQ2fwaluPUYKRYmAGhvg/HdEaE33Rr+p5iaXZ1fLlnbzxSSB6II5aOFeFjt6idjvW3ngauU/LLt4suWAOFn/bbDFAPXCAUIWGdAQ/rZmx4sWjVKKyHAQp5QWc2YsXPgAKqwVHQGVNZTqDr7aUlQN+/c3XhjkOJ7zFfjmnhw8dt39HQGj5aAwvzBicb
+ AcfzSFmi
+ MN8UgEpQS7W+2PmDpLPfQA/4ubRq9gNCe3Ikv6MGc98lqQ+Kou1/lhgXU2d8wddXivvf0BbD+QNKUSJwkgm/Wm/md/Jc1mFEgRF+6scHAsTKNI63VQYe/DwzYgs4174qCSXWDTLRchX3XX0CVudgPwWTtjsjtERw8vGK1cRkxZu+QcD4gPAReP4bSr8IWf27SVq4rnPt/xbG5dOyKXrUu94vbpt71YEOgjqX7SH2sFIOZjhX5Yo9yDq/+aN4uJCb8KgBA2nsCUAc09Njs93emhW+s5/daZP5h4ronxcceSIv9b+KZESzFhxfEWdlkfAJLOcjLLLEYXSCzoi1CEjT+VVqoUNJ67sJ4ePg0y8DSTQv3aX/sAkUH1ipjpp2zWZ3qQu/sj29fF9IwalYEg3NgBEjbady2wA72IkvEO6t/4aWTG8J0U26m1eL8PQJaq5jpuT+oYOodBRgO0c1MMOO8yTDfam7ZvsVAII7FnursAsR3SpJ22CI+p9u+NWwiqcD8R1cvE+AYzt50S+MV6RbtXYcSGVs9gzmpjv2SVIt8fWmJlZ5TOQ1+hhleO9njlU7k8mm5TeTcD3fegZkXsMrBj8rGBwv2w4CFelrw
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,87 +92,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 1:58=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> wrot=
-e:
->
-> When an anonymous folio is reclaimed, workingset_eviction() stores a
-> "shadow" (the eviction cookie) in the swap slot so that a later swap-in
-> can be recognised as a refault and, if the refault distance is short
-> enough, the page can be re-activated. This is how anon workingset/refault
-> detection has worked since commit aae466b0052e ("mm/swap: implement
-> workingset detection for anonymous LRU").
->
-> zswap writeback breaks this in two independent ways:
->
->   - Over-count at writeback: the shrinker allocates a buffer folio in the
->     swap cache, and the allocation path counts that folio as a refault.
->
->   - Lost eviction cookie at reclaim: adding the buffer to the swap cache
->     overwrites the slot's shadow, so the original cookie is lost; when th=
-e
->     buffer folio is finally reclaimed a fresh, inaccurate cookie is minte=
-d
->     in its place.
->
-> This series preserves the shadow within zswap itself, without any new
-> swap-table or swap-slot state. At writeback, instead of erasing the freed
-> zswap entry, the captured shadow is parked in the zswap tree in its place=
-,
-> so it outlives the writeback buffer folio.
->
-> Finally, the refault evaluation is moved out of the swap-cache allocator
-> into the swap-in callers, so allocating the writeback buffer is no longer
-> miscounted as a refault.
->
-> Results
-> -------
->
-> Measured with a sysbench OLTP (MariaDB) workload in a memory cgroup sized
-> so the dataset and InnoDB buffer pool both overcommit it, with the zswap
-> shrinker on so entries are continuously written back to an NVMe swap
-> device (classic LRU; MGLRU off). Anon workingset counters over each run,
-> baseline vs this series, mean +/- stddev over 6 and 8 runs (runs where
-> mysqld aborted, which happened on both kernels, are left out):
->
->   workingset_refault_anon   17.93M +/- 2.17M  ->  12.70M +/- 1.08M   -29%
->   workingset_activate_anon   3.52M +/- 0.45M  ->   1.03M +/- 0.09M   -71%
->   workingset_restore_anon     721k +/-  126k  ->    153k +/-   18k   -79%
->
-> Normalised per transaction, the reduction is -34%/-73%/-80%, while the
-> swap work per transaction is unchanged (zswpwb -1%, pswpin -1%), so the
-> reduction is not from doing less work. The run-to-run variance of these
-> counters drops as well.
->
-> Throughput is unaffected: transactions/s is 806 +/- 122 -> 861 +/- 94,
-> within the run-to-run variance.
->
+On 12/03/26 at 11:37pm, hu.shengming@zte.com.cn wrote:
+> > On 12/03/26 at 04:55pm, hu.shengming@zte.com.cn wrote:
+> > > From: Shengming Hu <hu.shengming@zte.com.cn>
+> > > 
+> > > vm_area_free_pages() clears freed entries in vm->pages[].
+> > > This is needed by vrealloc() shrink, which retains the array,
+> > > but not by vfree(), which immediately releases it with kvfree().
+> > > 
+> > > Add a clear_pages parameter to skip clearing when the page
+> > > array will be freed. Pass false from vfree() and true
+> > > from vrealloc() shrink.
+> 
+> > That's interesting, how did you find it? It's a very tiny gap, I guess
+> > it's reported by AI.
+> 
+> Yeah, we need more tokens! I spotted it while using AI
+> to help trace the vfree() path.
 
-Hello Alexandre,
+Thanks for telling, I personally would not change it because the cost is
+the function interface change even though it's an internal function, and
+the gain is about 2% only for vfree(). Anyway, leave it to maintainer
+Uladzislau to decide.
 
-Sorry I joined the discussion late again :P. was busy with a few other
-things. But as I took a look, this one is really not just a zswap problem.
+Thanks
+Baoquan
 
-Swap readhead also suffers similiar problem and about 3 years ago I
-tried to implemeted something like hold the shadow in page->index
-until the folio is added back to the VMA (actual fault) and it worked
-internally. Because when the folio is still in swap cache and being
-mappingless, it's folio->index is compeletly idle. And given the fact
-that folio->index is suppose to mean the offset in the mapping, when
-the folio is in swap cache mapping, it's offset is swap entry which is
-in folio->private already, folio->index then can be used for something
-else. IIRC that's not hard to implement, but it might be a bit ugly
-unless we find good definitions for helpers and structs and need some
-smart tricks to handle a few corner cases. We moved away from that
-during the rebase because the gain was trivial for ZRAM, and since we
-mostly use ZRAM, we tried pushing that upstream, but it's very
-outdated. But will something like that work better? And maybe we can
-work on a similar approach? So we can reuse it for both ZSWAP / common
-SWAP readahead.
-
-Oh and, we need to carefully handle the usage of folio_add_lru(),
-refault evluation must be done before that. For readahead and folio to
-be actually installed later, we need folio_mark_accessex(). (This is
-somehow related to my recnent work with MGLRU-FG, but for now let's
-just use folio_mark_access, later we can use a flag to tell LRU that
-it's a mapped fault and not a common FD fault, LRU_REF_MAPPED there).
+> > > On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
+> > > unnecessary writes when freeing a 1 GiB vmalloc allocation.
+> > > 
+> > > Note that Baoquan He's ongoing VM_SPARSE series adds new
+> > > callers of this helper. These callers should pass true
+> > > to preserve the existing clearing behavior.
+> > > 
+> > > Link: https://lore-kernel.gnuweeb.org/linux-mm/20261129150755.191662-1-baoquan.he@linux.dev/
+> > > 
+> > > Signed-off-by: Shengming Hu <hu.shengming@zte.com.cn>
+> > > ---
+> > >  mm/vmalloc.c | 15 +++++++++------
+> > >  1 file changed, 9 insertions(+), 6 deletions(-)
+> > > 
+> > > diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> > > index 320e981188c9..fa402bd38879 100644
+> > > --- a/mm/vmalloc.c
+> > > +++ b/mm/vmalloc.c
+> > > @@ -3541,14 +3541,15 @@ void vfree_atomic(const void *addr)
+> > >   * @vm: the vm_struct containing the pages
+> > >   * @start_idx: first page index to free (inclusive)
+> > >   * @end_idx: last page index to free (exclusive)
+> > > + * @clear_pages: whether to clear freed vm->pages[] entries
+> > >   *
+> > >   * Free pages [start_idx, end_idx) updating NR_VMALLOC stat accounting.
+> > > - * Freed vm->pages[] entries are set to NULL.
+> > > + * If @clear_pages is true, freed vm->pages[] entries are set to NULL.
+> > >   * Caller is responsible for unmapping (vunmap_range) and KASAN
+> > >   * poisoning before calling this.
+> > >   */
+> > >  static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
+> > > -                   unsigned long end_idx)
+> > > +                   unsigned long end_idx, bool clear_pages)
+> > >  {
+> > >      unsigned long i;
+> > > 
+> > > @@ -3558,8 +3559,10 @@ static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
+> > >      }
+> > >      free_pages_bulk(vm->pages + start_idx, end_idx - start_idx);
+> > > 
+> > > -    for (i = start_idx; i < end_idx; i++)
+> > > -        vm->pages[i] = NULL;
+> > > +    if (clear_pages) {
+> > > +        for (i = start_idx; i < end_idx; i++)
+> > > +            vm->pages[i] = NULL;
+> > > +    }
+> > >  }
+> > > 
+> > >  /**
+> > > @@ -3605,7 +3608,7 @@ void vfree(const void *addr)
+> > >      if (unlikely(vm->flags & VM_FLUSH_RESET_PERMS))
+> > >          vm_reset_perms(vm);
+> > > 
+> > > -    vm_area_free_pages(vm, 0, vm->nr_pages);
+> > > +    vm_area_free_pages(vm, 0, vm->nr_pages, false);
+> > >      kvfree(vm->pages);
+> > >      kfree(vm);
+> > >  }
+> > > @@ -4643,7 +4646,7 @@ void *vrealloc_node_align_noprof(const void *p, size_t size, unsigned long align
+> > >              vunmap_range(addr + (new_nr_pages << PAGE_SHIFT),
+> > >                       addr + (old_nr_pages << PAGE_SHIFT));
+> > > 
+> > > -            vm_area_free_pages(vm, new_nr_pages, old_nr_pages);
+> > > +            vm_area_free_pages(vm, new_nr_pages, old_nr_pages, true);
+> > >          }
+> > >          vm->requested_size = size;
+> > >          kasan_vrealloc(p, old_size, size);
+> > > -- 
+> > > 2.43.5
 
