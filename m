@@ -1,112 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41B0C606A696
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0CB9606A330
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oiO4Wpa6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf
 Received: by kanga.kvack.org (Postfix)
-	id 5D96D6B05C1; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
+	id BF6666B05B4; Thu,  3 Dec 2026 09:57:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5B17D6B05C2; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
+	id BCE026B05B8; Thu,  3 Dec 2026 09:57:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C7D76B05C3; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
+	id AE3F16B05B9; Thu,  3 Dec 2026 09:57:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 2DEFC6B05C1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:55:47 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id B20D512074D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:55:46 +0000 (UTC)
-X-FDA: 85502971092.27.32E2176
-Received: from mta0.migadu.com (out-90.mta0.migadu.com [91.218.175.90])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 8DA1D40012
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:55:44 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=oiO4Wpa6;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.90 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 80A0B6B05B4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:57:01 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 17776406AD
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:57:01 +0000 (UTC)
+X-FDA: 85502974242.08.375B7FE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 6099C140004
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:56:59 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tn7ptamf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796309745;
-	b=QjLfkcgnb35UwoENgSqlEGBHLxip3KvrsiNW1aRJ5parqDUeoRh8W+BaJ4qrm6nUfTDI3a
-	zDfUy9dCdvSgDgR+hB76OO87FQfVGMP76F5j9p4d6tPG8PY/ZizY9A+NYOaDvvllaPOxo4
-	26/2N6zCE6Oi6InzQMVWuPNJqejcevA=
+	t=1796309819;
+	b=wHvxVBgaYQrUsbZMrec0BNhcNa3VQelDlSR12To7p6JBYun8bo0DbtzfunuKE8Anm94h+E
+	ZLGNN6UEiDBbeA1dz61JT19Z3SnWLOk4KFBUP/4AtUrxaLTNiySs+R9L5a4DvItOc1S3ST
+	S7aGRe7+4AoC1rxMls+5j/kFfKIicdQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796309745;
+	s=arc-20220608; t=1796309819;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=V7SCrIhwujnY2HkOncONxs7M7ohZk3fLlk6xY4QxqXs=;
-	b=KdIevrsDX3HO6hJH2p7i4ZmnhXFGCvoBbwu0WaBH2xae2XG3H7hlYtoQXUyoqCkiHYMTdV
-	TSW7cYO4Yw5QJYpAfmMPh6UwP/C6ROLnFFzMSNNrMbK+euGnwEzDC6thc8VB5ZIUvkaIvQ
-	XeGjMRou+bindNj7Lag5awhskcmyOHQ=
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	b=E79Jx4Hc1GDFbBEItKueZKDNG4dJNLK0zQYFysCXKVgBzFHtCRev7dDDYy7VHasEQpFvzy
+	SN+eD6odI+nvow7Ek+T5xtAkkouhGWsJRyK2Tby0FZeOkrGtfeTfNoESTZKdhRpDxPn7da
+	duuGmPVvWSRayDlkNa1W2L9WXRVwIKk=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=oiO4Wpa6;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf12.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.90 as permitted sender) smtp.mailfrom=hao.li@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=dBh6ss7iklwS2EJhIWOEtKnA5Hkr2R2LiT8MgTp818I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796309743; v=1; x=1796914543;
- b=oiO4Wpa6cR2EHv2Xuh7kL26eRoiKqxwn0w0dGYn5DD32J6nLweyNtNpeEruIseL5VL3SSBVV
- E8zL2mYMo/TA+PHJf/tVo70YsS52ch6BkSNAhz80SiNmvBtVuqNfFYy1iTL19vQCT1y24rlnHeQ
- XXmStE9Xm5mQgr5H9j5WrVGI=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id d411ee7e151e7e23;
-	Thu, 03 Dec 2026 14:55:42 +0000
-X-Mizu-Trace-ID: d411ee7e151e7e23
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:55:06 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH slab/for-next v2 08/14] powerpc/mm: specify
- SLAB_MAY_ACCOUNT for pgtable caches
-Message-ID: <axGCrkl53C9R6qxj@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-8-7c680f02a734@kernel.org>
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Tn7ptamf;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BD263629DB;
+	Thu,  3 Dec 2026 14:56:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B91F00896;
+	Thu,  3 Dec 2026 14:56:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796309818;
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Tn7ptamfBM9UReVVX8bIbPvmIaiustHrVci4FMFQu9VmgPsB4A/G9lD5/Cs2QvSuV
+	 OdsX0RairNwAr8iN6wuWM9Mmve6QqwTdF2xSPt2w4NOowhgpgfoNKeF0S+kCQsyKNI
+	 fMspIarpbSXVCrzwfrDhG0xeHeni+ujj8wbzsMkXfWnBXbojAx1A5okX3TJVBgc/iX
+	 wDsZFhFZc/unYAI9Nrd28tFl5QxvCMSpz1dD81dn9+kere46uLb+je2WVQhQu0/mkn
+	 neI10U/YGP5tPUCgMNdR4nI79q4+29GdLFen/+24iycF65ueTMs9i7ZSRTDlv9u4DH
+	 3nGSpMmcXTLog==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 03 Dec 2026 20:26:42 +0530
+Message-ID: <yq5acxri2z11.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-8-7c680f02a734@kernel.org>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: 8DA1D40012
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: dtm9xchp84wgcboh7hk9chsy8csp68x7
+X-Rspamd-Queue-Id: 6099C140004
 X-Rspam-User:
-X-Stat-Signature: zf6kfxqsrkcg7zpgm63ht8rb9zkaaoxp
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796309744-377893
-X-HE-Meta: U2FsdGVkX19Zlx1Ks37Z6GJ5LVR0I6n4pryWtqx5d1H0Elq9UH/rFWexnqUBEcUMNnsvBjDLElFHlk8yyTnSTWFo0iMSHvnaWCECXUCGIPiDH2CoCP2BgzyvkT3hcRc93kzUX9eycQtdXHbJ7YSnp2WC774AQiEMkzdexowQ9UYQ/rYQ7rmaY1REwnMvp71UPJ0BSON+QcRVPIAtzmjemF+aSZc70J8ktXT6sK6C1ftgv61LQJA21Dm2tVTXDkEDNapuDLFfKObZy4uA/pPmIH4A8OEw5L/FLwzCbl+QUQrXoZ9qrdOwXFOdl84opfYKN5pv5bTtAfMzVkvnkfWkXBwKkwrkqgwE4MmzPcp7qx96oCDevQ7NjMeLHeCb1HxrX8IwZ9AJ2bnV/Dtyn1wk1TVAksQZy1Md6BFvwBlFBuhl0FtMqmqWGJbingIiT8YNTGzUTIJRdmsZQkHwNJuAtYoQhncZfb/rWmZxFN9KReYer8cuKm166wFETDl0jthJuvzEZvN6Kmuk4vu1im8SJgdZdjxZJCEO0h0sdDe/Rgx3xsKYpDGh2TD+Gjko/+EIP4EE6M+YH6MsOziYS+ZevWivfTJnBj/KhATBdYjSci20Hmo406yTYmJFrPr84uzap6lMHKm+BEV/PJM1lDUFjkQDIR65alWfB/mbAKEw3e3HaZA3ENiXkQfNuXTLWWN6KHd8lZqxDj4xEjyC4744xrSiuFBtTtiQiC3pH45l3+qBiY1D+yYqqA690U/3VAWwp+dwQweFDJL+AS0Ef3uLwudyqTssslvJ2qfqDgbpoKLUj4/qPZ0pDVoUjTbrbEOXeFeiYvwilvtrK3UfTMy6kijprtcNrkOpKr2cTUafwF4KQEPXVzKNuWdQMYTW+EmShPt6BYeDCsrKdA5yApEcxCT3wSIIBOXS63qL2A0VNFSdfWUlyRXPdZsdKlvWkP+8L/kFbZ8DQwEhbYOspvH
- 5yRit9gC
- 2vp5rRtvOhHiM54ZKpEMnlcWKUS3NBqkejHc7QQKalLAdkWUnrpywyj3GsgTcNBy+sb4hQmPfv01Noz7T7vo/6leexFqhaTLdSYcH8QX/Ue/NQ1ThcmdWVXQlYLDzfofxLe5IYuFY8YhjL9FH0qWSNB4WEqtxEv3s2bbbSW7EyXMej6pytEZq+2ZO10V4gpV+Ub2PJdD+bqD5vFUmOIhUeAJk0EE3uAhAGnipoBu8TRzWsY8GOAsOLkW9mqg+YhMTd2UA4ztiohaXa8HyLNkfV5szEGLjaAl8YLz07V06WSGMDm7KlCQs8TZYVJD7HqsA0v8Kc2jit6BEVbnT7+fWdWNUF2rXTkytXtzipHP1j7kPkMLLEM2T6zYiAQeZnemoURPYbztEg2TZtDPFLkLxNTZumHrKuqunPsrRiFBB76svWMsB1DV9bMGSccLguVV4J+z/tf1cVP0KcUITv6mUzqr0s7EPyQXpj1mvAcXZKcGipM7kt8WWtR8nrYdgnE3FJDpGO6Ci+tX5CEle9+HsFQGkairYIjIdxyeNfIdwvIKRagUhDSeXBmMGNvlOaDvJYC99VEvtFQGMnCwGOGgV+QzSgFA6q7gL2uKFnjo5cOmhw+F+Ptk7anE5QuuSbqfPYNieebwKvciiYFc5CuhHcZIFjA==
+X-Rspamd-Server: rspam01
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796309819-623750
+X-HE-Meta: U2FsdGVkX1+qiXYRRMhiYpsAQk7GgGVVFOhbzfUXXFUYkAMIcZzbc7F+73uzYZ2dPwvqauZTnzUVPgCQSLNaKYUJZ2w0fVgRI2TaqZxZC9Bcz+d6zG+FrOlMxdTrDWWGw/X75cjx02kDcFf5zGPnMIpAWh1Bx7eu/fp+yXfCewS22gVBmt+7g4URJ3UEkQ2g1bD04as839JzcYGvBgjpdXeS92v3W+NBH/ATpgc0l/1gWOF2+cxrNoHwUEio9Dg52S5UX3pDKYER0Im05dnizHbRUimRZK4k/61jvqRi/fBkr3nQoa7ZxnrURtTPLZh8yBrsCPC4B7AB971Q0UzArRqrrgieZBGgbLQpKeCAsWZNABcLHbrk0bclleQB2fxgHxFbWT5x4R25TLmdh6JRjsnO7mVafHbssjyRl5hWvTG24ybdsYX6vguZUekVxlHP7wUckGVxAwcQZO/+WiS7RISNn5gUfmGt6Sk09nSallovCI/vTU2GVhf8lgUMW65RanvC6b/3V/wYKnwYFK5rIw/YphrK6M5nbnG9wszYeWWXEoVs9hwdnX5B3GGFTvoo2Ua6iOxXKJnIxgJSPLpsYXFEGUX4IYxXc9jRYqa1riAMQiK7lNad6W84plv2rO0ypITB28caY/Rs5+UQE04A1px3KYmYW10zeqgemn5oGPpXoBMamXhMvLQL24akN+STvpBCxFM8DiC2x6BJ94XrNe5awx7cH1G2WqNPrreDVSU072/skhXUraPLzYthAfsXFgY9erPUxsOwuao5pjPoSNa5P6Rp/VpDGbWV9EnonUgdiCn8iXi6RU9G+ebcdpVOKML3N3FwCeSavGIVddRdm4UxgjXfjBn2yYG7bzPqmMOkbe1mjr479YQu942xPd+xmpuUM5bemC5n8fJ29GrTPG8L5zkRvUFOBOFSsGcnZ8hPt6L3KnhAIx0tCFcWlQ42homrNEJaZYs6lCoxd6T
+ HG/4UJbX
+ apEJYsVaz2tb/jtRrSl+0Geqc+Kltw8wNYYiyiiNSJmChbb7nb4iEDQ8xxFHVxbMQhl5X007VUjiMIflHHQjZKukY+JimLDWkOE47w1js2neQH9Ir/yQll8s5m4qW32MuEKn2S5CgmUFpwKacHSTcADRILmSD/fdQC2NHuaa9nmSDEEjyrkZPu9xlkMBEma+Ri61Z5GImYEWQ6Bv3s/9NLoVIJl31gn+7gef0w0JZHeLodXC6wYZDMuCwH6fw5STPwwtQGct3TLSN95yUKKffCFiw9nhNmd6ksG1aQ7MI9MtT0SCAxWvQvfpYwUxTYXRhcWFsJIzQ03K/9fxhpup17HRu6oKaRhYVMzdhP7fKTJwcFOSang9H1zVKfD/4KVTFqTo4bmWhqUg6tePOUN0byoWMAjJio3ywHNCvk7gcNbfdueRBXd5Os0RG9ASZmTRR/5erDM6VDgugFSdxppItOGyd+w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,30 +134,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 09:37:09PM +0000, Harry Yoo (Meta) wrote:
-> User page tables are allocated from PGT_CACHE() with
-> pgtable_gfp_flags(), which adds __GFP_ACCOUNT for non-kernel mms.
-> Specify SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
-> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
-> 
-> Path: copy_process() -> mm_init() -> pgd_alloc()
->   -> kmem_cache_alloc(PGT_CACHE(PGD_INDEX_SIZE),
->                       pgtable_gfp_flags(mm, GFP_KERNEL))
-> 
-> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  arch/powerpc/mm/init-common.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+Marek Szyprowski <m.szyprowski@samsung.com> writes:
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+>> Confidential-computing shared DMA allocations require CMA backing memory
+>> to be aligned to the architecture shared-memory granule. Passing explicit
+>> alignment orders through the DMA allocation stack exposes this derived
+>> constraint to callers and requires separate preferred and mandatory valu=
+es.
+>>
+>> The DMA core already records whether an allocation needs shared backing =
+in
+>> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contig=
+uous
+>> entry points and derive the mandatory alignment there before calling CMA.
+>> Preserve the existing alignment clamping for ordinary allocations, while
+>> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT =
+so
+>> callers can fall back to the page allocator.
+>
+> Do we really need to pass the information about required alignment to eve=
+ry
+> low-level allocator? I think that all low-level allocator obey the common=
+ rule
+> that the buffer is aligned to the nearest power-of-2 larger/equal to the
+> requested size.
+>
+> IMHO it would be much easier to ensure that the caller simply aligns the
+> requested buffer size=C2=A0to the shared-memory granule size?
+>
 
--- 
-Thanks,
-Hao
+
+We already round the size in paths such as dma_direct_alloc(), using
+cc_shared_round_size() before passing the rounded size to
+__dma_direct_alloc_pages() -> dma_alloc_contiguous().
+
+	if (mark_mem_decrypt) {
+		if (cc_shared_round_size(size, &shared_size))
+			return NULL;
+	}
+
+	/* we always manually zero the memory once we are done */
+	page =3D __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
+					allow_highmem, attrs);
+
+
+But dma_alloc_contiguous() caps the alignment at CONFIG_CMA_ALIGNMENT
+(also documented in Kconfig). The rounded size alone cannot tell us the
+required minimum alignment. We pass the DMA attribute so the CMA
+allocation code can derive that minimum from the shared granule size and
+check it against CONFIG_CMA_ALIGNMENT.
+
+When the shared-memory granule's alignment order exceeds
+CONFIG_CMA_ALIGNMENT, we need to skip CMA so that the caller can fall
+back to the page allocator.
+
+Rather than passing an explicit alignment value through the call chain,
+I thought it was clearer to pass the DMA attribute and derive the
+required alignment where we check the CMA limit.
+
+-aneesh
 
