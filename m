@@ -1,114 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E81B606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63838606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:13:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKqN/34S
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iJHAq1Wt
 Received: by kanga.kvack.org (Postfix)
-	id 854666B05B4; Wed,  2 Dec 2026 20:12:14 -0500 (EST)
+	id 65B346B05B6; Wed,  2 Dec 2026 20:13:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 804F56B05B5; Wed,  2 Dec 2026 20:12:14 -0500 (EST)
+	id 632A06B05B7; Wed,  2 Dec 2026 20:13:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6F3D86B05B6; Wed,  2 Dec 2026 20:12:14 -0500 (EST)
+	id 4FA8E6B05B8; Wed,  2 Dec 2026 20:13:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 04C996B05B4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:12:13 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 83A19160499
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:13 +0000 (UTC)
-X-FDA: 85500895746.15.CFD586D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 95E3740008
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:11 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fKqN/34S";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796260331;
-	b=GCHqnG5pFw9dXAbrSXtDWRNW6u0+KLzy0H5CAvS9kdoqnbM2zyuGFpeHoJjzfKlEZvYR+4
-	TGu7Bx/Ns9YdqkLcy4xD4V3kvTCFLGYcIMps2+JBvPi9e84p4l537qJpR7A1zEPIMsyxXA
-	R3gZlZDj+NZ7IHtse3sQvOh9GHc6fAc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796260331;
+	by kanga.kvack.org (Postfix) with ESMTP id 210356B05B6
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:13:13 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A6A73160499
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:13:12 +0000 (UTC)
+X-FDA: 85500898224.07.4ACD09F
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	by imf11.hostedemail.com (Postfix) with ESMTP id AC79140007
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:13:10 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=iJHAq1Wt;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.167.43 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796260390;
+	b=HiFpwJo6zL2Bn1Fo1PHNluFUdEDvlonrxn437RsgCfvPAwLK+KitgiH7IKHhGbrD+bdCo0
+	YjMT76TXe/ltBU9QKV/rf1pTT/OW75jt96szTFKStiS0eNMG4J7dw8rdu1AGoZ1ImGu9vj
+	wDwceg/PZq/gk+I8IGP1Q68Kpl7evhc=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796260390;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+nm55+QH0ORL5pF69HrAyGag5vPPf+2ptGmTecH0m9s=;
-	b=a4HQknkUONk/2T9AMwggGEiOMpjQpUkCCXZ7ehRIzy/CjwkLDAnC2t+wr/daR7cN6hQh4b
-	WhaRnnTv1Wdf+EJ9V2DdlNwiXtipyE0livj+1jdshMhBPmYir5lgrn6SrQzgx5vadhb7Ds
-	UkCC/2Z3TqJi9UIchF5Oq3KRsKVMPNc=
-ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fKqN/34S";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BC1614577B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2AE71F000C1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796260330;
-	bh=+nm55+QH0ORL5pF69HrAyGag5vPPf+2ptGmTecH0m9s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fKqN/34SarkfaqGVzd/NgIT/bwKKEx+JpLVZbPF+82rrvTKs4nZWFpQZenGRerY0K
-	 ypgRx7og+7aycQEDwdNoE9QgaKJOBEEh79QFGRfdnE06Wy0s4LgBFblpz8OWv8x+CM
-	 RqeTvgsPeKwXoF2QSatneLTSz2geSjAcEeosVbaeObmkbZHooFD5oKsk0/aAb3oBr6
-	 j6uqjxXr2L/A2rlwp1RL/qUmKWmSsfHx5wPrZ0bvzK1j7eIzhneV03qVj6xkAdCLct
-	 KtWWOavmlsaU4Vgc9UcIE+/x6V0fEjFOL/EeOfFm8UBR58Ab/lHpkX0E/GKajykfh2
-	 qMQD7HDuKV/lQ==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c523e545e45so185852066b.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 17:12:10 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG4ARxx3g7pZE4K8fIF3PsUtnKU39gBWKvR8Q05EjWOR9arjSYQa2XSoOkR+fSPIF5wpEtvkjX8uw==@kvack.org
-X-Gm-Message-State: APuU4Z+K2yQNjA46FQTWJl2kxX0/p866mBtkqrF3av/BTuybbMnjitGH
-	m0wLI9HDFqKbmGFd/oZpDVDJdDCQGc+xKLkliTJcrWJuOlKNBKWGzgjB+faJeQwGGEuRGnEPtm+
-	ddaur4X7qxFMXjPKrX2O/09mfaqnf10w=
-X-Received: by 2002:a17:906:4750:b0:c3f:dce3:20d5 with SMTP id
- a640c23a62f3a-c513a88a462mr2665207966b.22.1796260329430; Wed, 02 Dec 2026
- 17:12:09 -0800 (PST)
+	bh=pqwtI/13c+ZUfUj38+iV8zFQpNGTdHjqHgi7x0DwbOA=;
+	b=7nPjQXzBDiW09RnBwmouzYj8jKbYEIQv5lzBIe0iXmKUFctAuTEaxhi9JsR3JcDKgIl58z
+	PfJrmBxFAJn1Nwq+VMx3RRuQYxsGGUZleu2tZkJcA1FxFXTAu6jsox6MQl+RSsrJtKdMug
+	/NXlmG2xQJbw+RdE8PVfurdBIndm018=
+ARC-Authentication-Results: i=2;
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=iJHAq1Wt;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.167.43 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5be4716d76fso1399474e87.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 17:13:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796260389; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B1//3YeFsfixm0sz1bDeIVZeTnMgUXJa8Zp0CzsM+7dd42jWQdM4ExorbImXMj7ZBj
+         7xy9cG4MFI5RwsLJCFg2nuVlvWzOfBAt3H/Pms96t+dk+ZAvZ5AKLNJLJVxGTwLjM097
+         G5NpiP18zobJBgPkeWdHFFEvW2qW2XO4ooQuhNNzW6JJ6pMY1IMvxBsC6CLfP/m10Xbm
+         Lcg7BCRq/uAsNrx4m+5AHgfJ3ebqjvBJi1w83GYT/KPl14JHaIcxY3RKb2V9QANWjfYJ
+         htJcCjdk6nCTqx7CMcID6fqoqRKYv87WgPxr+ziIH6QFfnxud+IcdrNGdUvFwpIDbPpS
+         dkDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pqwtI/13c+ZUfUj38+iV8zFQpNGTdHjqHgi7x0DwbOA=;
+        fh=dlOBh7ktV7+48wHN3DzoIacmjpNpq2ISUtvS02O6BtE=;
+        b=m4nz7dLuDwB+TGzR7QgiWODf5QQ+ig+Ljo6T1gDeSPx+ujFyLwWqoiM6400bKxJf9/
+         iJdX4Whx8xbK35MU6ipWwozQ0B6H1Pgh0sdfdl52PpwIY7L54+Bl1DcreUfBXwD1W2bg
+         29uTTu2Bd96KmhKVkOcOvHVbcT3uXG9cpeAy9E7pbGXv3yfxp5n6a7BNsVB6DHTs8UsT
+         R4oY/oHYx/IDliMDN0rHd7BRfeFQaiykuzDZtnGLbPmxrFtgnNo2U3GG5/63qNxhx4Zy
+         iYXzMgQ144kxX9c+x0/3/kyFIfzwzI1Zk8tMDGDgUtNGBZbiEPVm1dmPLiamWMcBWBhx
+         zbwg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796260389; x=1796865189; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pqwtI/13c+ZUfUj38+iV8zFQpNGTdHjqHgi7x0DwbOA=;
+        b=iJHAq1WtzT9UH1IZB3qb6S27jGL0u+wGbyixLtNdxTt63ltUzQg2lPaBMDlRjTcjTJ
+         VnYWsXLwclylWsYYuRy/215/ej9gx4p0++OpdLAtqsK9rFjjZgDVzxRVWO/OLZ6sfaWg
+         b7DIlIiLdJsocRJPzvxVY5K9DtruqKLatZ2xvOmqOuymTLsSsWKNIGKkvnoSc0qE8Zwh
+         T4uOfq4oPRo2JmpOgOeFNmwHqMW855JtCwX91gx40atJxEpf3nasUd5IAaU7O3nJkgN+
+         4PpeFimp48l20i82fd57mC+TeHOCePJ9hQQmdzCJCIXnaXoTtie9jxKhtkQURhjoYf5l
+         ihiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796260389; x=1796865189;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pqwtI/13c+ZUfUj38+iV8zFQpNGTdHjqHgi7x0DwbOA=;
+        b=Y6PeT0wuxKN60uFcKgqmhDRJwkVJ95QvUDl42zd9OExbovI93cGyMwI6YhDolz2QQm
+         Cr2xpOtRPm7M89NO7gS//3XRLRZjA8FA7EgngCjLPQaj/akCKIJy73EzTBPUQtBOhN6s
+         thMP85HhVLOCs7f2azWazi9o3+V+C0X7CTsJyjdsZU+HJMa1G6bDv2EVgcHzq+LtVtri
+         wlVluR5PUT7s+TeHoNKlV/Hn7X1WrzrXSvj0PAMla7h4ZHkJs37XLNmGWvquStAibMma
+         eFPynCAe/vt0+sVCHxVZU7V7/YP16BWbJz7Gc2bkzwtcz6P443OYNNj8QvtFVq18Vke8
+         V6oQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcUGadWlO+62KfUwxKk+7+VZUMb4MrSPeRzdL1ApDhyRUYEkeoJZ2nz5WmFo7eJHUZKcvEmMc89A==@kvack.org
+X-Gm-Message-State: APuU4Z9UIEMo83aSS+RHcUVyylmQMn9vHT0RvT4tHp3+UZB4bmZHyHNt
+	PeOgbBBNa02Vhlv6z/w/cQy0vmYJdjhGirGOEMXvQlEw7UpIc1gOfbak26gLzIQ5B4d8l/9KeWJ
+	9KIcraTeICYZ8NoE7u5gAebuNND6HQ6Y=
+X-Gm-Gg: AZFdTZcoH/vbhCdc9x5L2z0aavTGuBfRqNM8ufwKdm46A/xzMqKZiHr+d4ExJQbUa4q
+	RxwvrkHbqV9mLe3erHjocy7+o6d/m1l56Uoxw6lh/bda9+JvkhV57IVHS5R2+kFz5d95fdcrpzL
+	ZLHN00g91UNHQJHE/CEigbSF/selODb+o9j5dds3jwrKcqkTEHXJJ2hqIhfvt29UdqN5uLRKJ9L
+	BFh8gyr3PzOLEqSMdZPqkA5Ixg9ru3iO4UHBLEz8WsmHamwaAhkLrVbpsBY5NXbvvo+XeDa035Y
+	cAcbrLWTO37j3sjq+186Cz0V4wdx//xoskEW5qbBtVVjRMYF+ah1ceXwggSRJo7tDdicyFwKpCq
+	sZD3bU15eFqVuietuqOOMtceyNfsnfvA1GFhefGO+8rziXwOPAh5ImWsXcgA=
+X-Received: by 2002:a05:6512:234a:b0:5c1:57b6:c731 with SMTP id
+ 2adb3069b0e04-5c37aeaf196mr62526e87.0.1796260388653; Wed, 02 Dec 2026
+ 17:13:08 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
- <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
- <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com> <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
-In-Reply-To: <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 2 Dec 2026 17:11:56 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
-X-Gm-Features: Aa3M54r8y6KpzWJWBCODZ9a0bGb1nEqXbFXPpNIG1qt0cR7cfMv65M1KEK7R-ro
-Message-ID: <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
-Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-To: Chris Li <chrisl@kernel.org>
-Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261202121419.4026587-1-hanchuanhua@xiaomi.com> <CAGsJ_4yayU6ukCS1gp-_dA847KxgpUnw_6BVq2rrgWSgXy9XWg@mail.gmail.com>
+In-Reply-To: <CAGsJ_4yayU6ukCS1gp-_dA847KxgpUnw_6BVq2rrgWSgXy9XWg@mail.gmail.com>
+From: chuanhua han <hanchuanhua802@gmail.com>
+Date: Thu, 3 Dec 2026 09:12:57 +0800
+X-Gm-Features: Aa3M54p474g3IyZvOFhABwVTZ-Bzw1YvVeUF0zlBsd4niFj_7xbeMWmYhbzs9Kw
+Message-ID: <CAD0eUraapJF2DqC44g5J5VKuiOph6g2ao4SctWQwyXycL0QyEQ@mail.gmail.com>
+Subject: Re: [PATCH] mm/mglru: document swappiness for the aging command
+To: Barry Song <baohua@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Kairui Song <kasong@tencent.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Baoquan He <baoquan.he@linux.dev>, "Liam R. Howlett" <liam@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 95E3740008
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: AC79140007
 X-Rspam-User:
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Stat-Signature: ozck45c3i1xfznr4pxiwqpqcpi568k4i
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam03
-X-Stat-Signature: su8uuqqnx11pqw7xcnjc5d8b37diyqiw
-X-HE-Tag: 1796260331-613387
-X-HE-Meta: U2FsdGVkX1/DvMO8Z7f7+9AFZ0nNyWiVOmwROGcawa++5Ib1SVwS95rqBhWUzGb/AcxaLh692tKnIl4aJe6RhhMafVCIeIMImKUFvGyUe6hLTcWakRbp884cfhBEROT3gz0J21ctPFecd2gWmk92tbWRV8RXoGzoRIEIww0lQhXpwAR6wWZELcyaWIn76cy9Tx49ly/+eDj60iRA+WNfWL1hOIa+apuCzBrwCktJ951yz34VDB8+d/1ZDyRAzHNjPIoOYJ1qeW6Qsl2TXY1A4H30C/nItayB63XM4lWNDHm+bQUgyEKr/3JPyRXBzyqsX2evmzl7siljqcKF4Nn90m3LpPEqK8CqVvivH0BqoBBINsexNjtzCPxG9MpZ8e6BLlaiYP1i4jsERZxFYPPFn5s1wSWCidtM5OqeOA/vP78zp3+IBDfGAgtNHaT30IYUZbjWxheXW7fFdiYxkVeOnCOftIKYgysKl1eH+2Uyl86QFf4AXzHG5wVuKlJDQUTh1WoCR5m+vP7LpBNoLrqG1PqYd7oF45g5vhngyRBu6x37JO+UpGFlz4Ut98iRQyBGbcaAVInPoLpxa/glbcrI8/+CZqPX3HMW1mIn3tkgTqUFdsTntAKxbCCBqmSincDKgG5dzqcoSkWFekylzmVdqrR+7oR3Dy+LRzNrxfFtBaAp0fJ+LfN5RmLO08I4KYCBI461ZJBNOzARMz5o1mbTfwsgCbjVlLSTTkbj/QrFmk+rIU7M/+auSRHaBl/7ZB8hCPyJel8LpxFjGyDab5uqxSG0JlWwaQR0YThet2t3rNeUYH/YLVbvOrpMbP9DBnYBT3b0iwe+5c+OgFMFD6G9FK7JT0Hd/cx+YC8VNYIYRB64+NyUhWa5dK48j2n8no5fNdN8AHhIrLt2D7kdIE9+WoIPPEkWWim2kkNBHRSDVCC8m/CGOHxnbxZ85Dx38dGcNhU91hbFcvK9xK20cR3
- O78agNMY
- p8hA4stCepn2gbPA0MX0JBVIyUdQnWLpk4XN1ayO2oNp+msRkPrzFDssrwCbpinsPjnWZLiH3g0yms6Wrn3IpNRcA9iBEvqgZdt7njxa020rTdKfBK3mfysaeIUHdwptTY216L8onNCmVPybfr2XGyOYVOTp5Aj/zUJqJ6g7fpTuYthSqWbGIO1waI02RYzWBEX8JZsYuEA5Jis+dW8zm7YSvpop7UwzO0aC5ZAhE/fbPaD9NnqyfN7aWA3QmcVUPtw/osVaOb49lh7OjaBMch0SCR3WhLqVZTxdvwJlNSLOb9bCWbyUytoyQVHZWGW5EiHHcyYrMM7p6/ljEIVRICFbBq7C7NIh/IIRI+7UEK1tmHfcpIsiBkK2OnphuU7St9JlmGRR7Aill7iQpEneMIaoCovqnawe1PcQF85fw9z9LuHt8kguRLzFEOd3UJDDHN+ah9uTh6d8dHqI9f3bZ0eiXB5TErvF9MhSvryoUyxqVZ8Or4iIbwQUmPKh+2SSAsImCj+bR0sro4d25URdlgdXCoTXKp33JJWQ7g/NR/M1cTPsnIILx0R7dXNNwSkupFUzpGNRCYi6+v6flgTgymxIA1w==
+X-HE-Tag: 1796260390-969579
+X-HE-Meta: U2FsdGVkX1+uv60S+RrWT62JbHHxEVa0+oh8ATpy77xrxOT3tjBAXaZvY2eLixxKWdLbptM8khxxF7Jop3WtPL5O7Wig/rJJcoLeXfz5/Yn+GlhcExX3XSRS3efHx65f941LCAKXkrxepYhKLsFdV2Lswjs6O9aFkIb+82L/cXz6N+6VxYhtrQ6iE9NCTq2MzDVmpLUW9XM7xihxHwGmSWLOUwS4KaQ7B9DeHsn894IAFfd2XIOcRk33zsnZKO7weTBZBQdVkCdjO1MAhHy9zin6k/GLW9efrz+F/aWvGSxL5m8BrM/tJDGw85h7pgGa2/+21AeGIXyhQAyNqTsPxXNx0H+Vi/TfhCV8BwuyxV+tblmelffey09Ivh01PM/SisgWTRsZro7KPQPoOqGoebd0hFy3aRTrHu8rmE6khWFXWWxx9eSyXUpIBbU/GyY5Mj5KfecQM+67HR+n2fSAHiQhj+MMjgJX11j+Ne/N0zJcXPaj+poYTNq1wc/Bg1ieTXTUAFKJYxzd7MZX0suIGv1Tz8v/6c2O69ejpP/zmpeM1VFQhHiRJuyV8/38HjEHujl6QxkeTUO/1UyVNAAgRvv33e/KpPhV5YaY4gcC5dIxp0alTLx4jFDGwuEIwEZC3k6QGiyCxq01jSHFNUjxFaoTVc3ZphIlaFky4iuB48mtdCJKMQgUfSYfT+ZuVLli8kqeScVkGZywLGENC3J5M6qZtdiHSPvUk5qZvpe6/2+xe10M5LhAYB+CXHRmChMicvTNXt4YlM2MrQXz7sHBhqOh0UmL5y9GZmj4eKVQns35fSZebIaiEYmmjUurbvDNI1bSLc1C0JEwIVtonQ+qzMFnE5U0Wt95/RKJNyVl52XN859G2DL+p30xJ7WV5lg9Br2J0uRsvrcsdFnG1DAqslZk3N1PD2GmbyTX18BuysL1C76//9QpL0ggoFFlefdWfMx977QxdMGGEgwxg8W
+ 7xrUwaE/
+ VRb/3gqJxy+SC1wZzgDUwHTpAGJd+kB8mPsfae09kiBydWXCpRflPtZ9HyLXJFbNdlyfvSfATxev/D6HQJdyW+rOgoruGGIPWx+czA2OYx6T9Hejli2lamWX6g4C/M01Vw+oZbVPKj7AIVZp/n3G97/fEIz9qYZt4FHL8CaFa6Q5jOHd85N+fR79JBs2GllUbZy4NN6TUNN2e1Vex1xegQ8NharyT3fKjlYR2Vlxp7soJdKcDidi1Ka4lyzE1UdaprmwCLxp7mRQ/jNfKXHSqNrdcSWQZIkDm5yOcqEyGWEXBPGlmJK4xlDl7iLAFLhMedJqDhGN0JtpdyHDuh1wqB4Pblvk7vmP8zT2F2O/9whTFxajPKFJJlsbfl7wZ9QGa3cjaXeWEhSl0tqIy45ZCLeE63ry+XvESjlYKrpi7j+cqjxHTtW0tinkhx6NFNZZmXEVpKVg63bARCvmR+LkjtPsDCn1WlQGNUyYtclesxdwyz/Fplpw7M1HCe7d1067hFxwCiC3ByxekXqeF5wIpCQ1OrP75gUTI4NlDltStskyljW6bT2T1IlWSUOf5VWPmf8sCTR/TO8QZL+10I5r2HdviTuGWRSd0rz+NUIfUydyBc3lau/Ymdnf3sZmxU9FOFZ6+8VPAZ38LwRQ+A0442ld4XJHwB0Mnpq/Vhv46nn+U6Wz0WlGcy2f4h4B5FYKJG1oIjdR6jUVRgZLXU5hCxso6jg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,84 +151,118 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 10:55=E2=80=AFAM Chris Li <chrisl@kernel.org> wrote:
->
-> On Wed, Dec 2, 2026 at 1:57=E2=80=AFAM Alexandre Ghiti <alexghiti@meta.co=
-m> wrote:
-> >
-> > Hi Chris,
-> >
-> > On Wed, Dec 2, 2026 at 8:30=E2=80=AFAM Chris Li <chrisl@kernel.org> wro=
-te:
-> > > > I admittedly did not look at the individual patches yet, but this
-> > > > seems to be too invasive. I also wonder how this would interact wit=
-h
-> > > > incoming vswap and swap tiering work. Seems like it would become a
-> > > > generic problem whenever we need to move a page between swap tiers,=
- we
-> > > > have to allocate a folio in the swap cache, but we want to keep the
-> > > > shadow intact and avoid reactivation.
-> > >
-> > > I feel it is too invasive as well.
-> > >
-> > > >
-> > > > Seems like both problems can be fixed if we can teach the swap cach=
-e
-> > > > about a folio being added for paths other than swapin? Patch 1 read=
-s
-> > >
-> > > I am actually thinking the opposite. How about we avoid loading into
-> > > the swap cache if it is not a page fault? The swap cache's folio
-> > > loading assumes it is for a page fault; there are other counter side
-> > > effects as well as shadows. If we keep it that way. During writeback,
-> > > let zswap load into a folio, mark the zswap entry as writing back, an=
-d
-> > > submit it to the block layer. Then when the io completes. There are
-> > > two case. If there is no page fault for this entry, free the zswap
-> > > entry and you are done. If a page fault occurs, the page fault handle=
-r
-> > > can notice this zswap entry is writing back. Serve the swap cache
-> > > normally by installing a new folio into the swap cache, but don't
-> > > delete the zswap entry until the writeback completion callback. The
-> > > data on the block device is outdated (useless).
-> > > Do I miss any race condition with this approach?
-> > >
-> > > This fits into my original design where the swap cache is the top
-> > > half, tightly coupled to the user page fault. Moving data between
-> > > backends is at the bottom half of the swap entry.
-> >
-> > Nothing seems to prevent your approach: the races we (my llm and I,
-> > mostly my llm tbh) found (the slot freed and reused while the write is
-> > still in flight, a second write to the same slot after a fault,
-> > load/invalidate freeing an entry under writeback,  swapoff waiting for
-> > in-flight writes) can all be fixed.
->
-> Thanks for checking and raising the swapoff case, that is a good
-> point. I am thinking zswap writeback can just add a reference count to
-> the swap entry for the writeback and release it when done. That
-> ensures the swap entry will not be freed during writeback. Then most
-> of the races you mention for swap entry shouldn't need special
-> handling.  Swap off is different, draining the page table is not going
-> to free those swap count own by the write back. Because swapoff is
-> very slow and writeback is very fast in comparison. Mark the swap
-> device as not in use then wait for outstanding writes to complete
-> before trying to unmap the swap entry, we should be good? Can you
-> check on that?
->
-> >
-> > But wouldn't that defeat the purpose of the swap cache as the
-> > synchronization layer? We would have to reimplement that
-> > synchronization inside zswap.
->
-> Swap cache as a synchronization layer is designed for page fault
-> synchronization, which is the tricky case to get right. That is why I
-> don't want unnecessary complexity in the swap cache. It still
-> synchronizes page faults for the write back case, independently of the
-> writeback itself. Zswap, or the swap tier layer needs to manage the
-> writeback lifecycle anyway. In your original approach, when writeback
-> finishes, it needs to install the previous shadow back.
+Hi Barry,
 
-I think we still need to go through the swapcache to synchronize
-incoming page faults on the writeback page, otherwise we could end up
-with 2 copies of the page, right?
+Thanks for the review!
+
+On Thu, Dec 3, 2026 at 5:36=E2=80=AFAM Barry Song <baohua@kernel.org> wrote=
+:
+>
+> On Wed, Dec 2, 2026 at 8:14=E2=80=AFPM Chuanhua Han <hanchuanhua802@gmail=
+.com> wrote:
+> >
+> > The fourth field of the aging command in /sys/kernel/debug/lru_gen is
+> > documented as can_swap, but lru_gen_seq_write() parses it as a
+> > swappiness value, the same as for the eviction command.
+> > Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
+> > anonymous memory only") added "max" to this field, but documented it
+> > only for eviction.
+> >
+> > For aging, the value decides which pages the page table walk scans: 0
+> > skips anon pages, "max" skips file pages, and any value in [1, 200]
+> > scans both. Document the field as swappiness.
+>
+> The description is correct, but the subject is misleading. You're
+> fixing the documentation, not documenting swappiness for the aging
+> command.
+
+Agreed. I'll change it to "mm/mglru: fix the swappiness description
+of the aging command" in v2.
+
+>
+> Also, please fix your Git configuration so that the From and
+> Signed-off-by email addresses match.
+
+Sorry about that. Gmail rewrote the From header. I'll add an in-body
+From line in v2 so the author matches the Signed-off-by.
+
+>
+> >
+> > Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+> > ---
+> > Tested under QEMU x86_64 without swap. A task in a new memcg touched
+> > 64 MB of anon memory and 64 MB of a mapped ext2 file, leaving the anon
+> > pages in generation 2 and the file pages in generation 1. After
+> > "+ memcg_id 0 3 swappiness", lru_gen showed (seq age_in_ms
+> > nr_anon_pages nr_file_pages):
+> >
+> >   swappiness 0, only file pages scanned:
+> >             1       1013          0          82
+> >             2       1013      16394           0
+> >             3       1013          5       16448
+> >   file pages moved from gen 1 to gen 3, anon pages stayed in gen 2.
+> >
+> >   swappiness 1, both scanned (200 gave the same):
+> >             1       1017          0          82
+> >             2       1017          1           0
+> >             3       1017      16398       16448
+> >   anon pages moved from gen 2 and file pages from gen 1, both to gen 3.
+> >
+> >   swappiness max, only anon pages scanned:
+> >             1       1028          0       16530
+> >             2       1028          6           0
+> >             3       1028      16391           0
+> >   anon pages moved from gen 2 to gen 3, file pages stayed in gen 1.
+>
+> These words don't seem relevant at all. Please drop them in v2.
+
+Will do.
+
+>
+> >
+> >  Documentation/admin-guide/mm/multigen_lru.rst | 8 +++++---
+> >  1 file changed, 5 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentat=
+ion/admin-guide/mm/multigen_lru.rst
+> > index 9cb54b4ff5d9..431013f098de 100644
+> > --- a/Documentation/admin-guide/mm/multigen_lru.rst
+> > +++ b/Documentation/admin-guide/mm/multigen_lru.rst
+> > @@ -122,10 +122,12 @@ the former is the largest and that of the latter =
+is the smallest.
+> >  Users can write the following command to ``lru_gen`` to create a new
+> >  generation ``max_gen_nr+1``:
+> >
+> > -    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
+> > +    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+> >
+> > -``can_swap`` defaults to the swap setting and, if it is set to ``1``,
+> > -it forces the scan of anon pages when swap is off, and vice versa.
+> > +``swappiness`` overrides the default value in ``/proc/sys/vm/swappines=
+s``
+> > +and the valid range is [0-200, max]. If it is set to ``0``, the page
+> > +table walk skips anon pages; if it is set to ``max``, it skips file
+> > +pages; otherwise, it scans both, even when swap is off.
+>
+> I'm pretty sure we don't scan anon when swap is off, as
+> can_reclaim_anon_pages() returns false. So please drop the phrase
+> "even when swap is off."
+
+I'll drop the phrase. As far as I can tell, though, the aging command
+doesn't go through lruvec_evictable_size(). When swappiness is given
+explicitly, run_cmd() passes it straight to run_aging() ->
+try_to_inc_max_seq(), and the page table walk only checks
+walk->swappiness in should_skip_vma(). can_reclaim_anon_pages() isn't
+checked on this path. My test ran without swap, and with swappiness 1
+the anon pages were still moved to the new generation. The old
+can_swap text ("forces the scan of anon pages when swap is off")
+described the same behavior.
+
+So the phrase isn't wrong, but it isn't needed either. I'll remove it
+to keep the text simple.
+
+
+--
+Thanks,
+Chuanhua
 
