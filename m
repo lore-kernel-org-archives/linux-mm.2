@@ -1,97 +1,133 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 152F5606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C722E606A33E
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Z3gBmBLV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQWhuKny
 Received: by kanga.kvack.org (Postfix)
-	id A1C6F6B00EF; Thu,  3 Dec 2026 11:02:15 -0500 (EST)
+	id D957E6B05B2; Thu,  3 Dec 2026 11:15:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9CDA16B05B1; Thu,  3 Dec 2026 11:02:15 -0500 (EST)
+	id D46656B05B4; Thu,  3 Dec 2026 11:15:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8955D6B05B2; Thu,  3 Dec 2026 11:02:15 -0500 (EST)
+	id C34B86B05B5; Thu,  3 Dec 2026 11:15:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5BE0D6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:02:15 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 898331A0777
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:02:14 +0000 (UTC)
-X-FDA: 85503138588.07.0AA3982
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 2969D1C000F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:02:10 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=Z3gBmBLV;
-	spf=pass (imf20.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.115 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+	by kanga.kvack.org (Postfix) with ESMTP id 9D3EF6B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:15:27 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 60B991A0783
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:15:26 +0000 (UTC)
+X-FDA: 85503171852.30.B196653
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 4AD4740015
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:15:24 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aQWhuKny;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of ardb@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ardb@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796313733;
-	b=yQm0acdOIWVZwxN/WFpRKZNtDLhzVlG9AM4t6tLofzg2lYW1WOXSrF708a+u0ch5uHkY70
-	gQQ18nBQbPtYnTOsmFSpVKnCmqENAupDF7PDJwqJwwcoY2LOknFZYeUmWCBQUIf7a0W7Lv
-	tgZLPGU2Ju4Nc20283x5njwJoK+klD4=
+	t=1796314524;
+	b=H/PRCoeN+AIl3suFzwj2FDApJ4y9KuWwG4mHyua0fuV+QJKaHAtxbRaSWNhkUT0rDxZwT+
+	hCg6aUwM4eMT9UT+o88tdAlS7BcACx/41j8sDqqH4x8vea76T3i91pHMTthRHdPNoZJ6xF
+	fzDZJNK8/JVQLHKStRNQ8O7tcw7+XeU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796313733;
+	s=arc-20220608; t=1796314524;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=A3J7MFiIdnMWbyRdlXlbs1ph/d9/UfKx4i0LQbukfqw=;
-	b=zRsufwH0xFju1OPu6WzSLfIYDhPTUAUFhpefBupr3JN+2LlmdSAQMHELGMpAX4VfG95I2f
-	WYEVkVrJlosNE2PQ+UjC2LqKRaNn6/hdOmMnpXop38vYxQb9hSNN/4UPx5gEkvQIuNUoX5
-	TX2CEqODgrJcOUN5WxLGKDZY/k5I59Q=
+	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
+	b=s2pB9ZkwtqbsDswckOuKEicGgikt8oVfNjbV83beEwui6hGy1eaIeCTCvbB7OA400VOD/R
+	G5QIyz5Y8vguJoaF6fvLXXq/72WK0vcfwJOkuAAdNyc3m5//Z+7JQjUqYzNT3+oc0omXGc
+	L6MMDJYX6R3IWH+gswzTyhz7ZQ9LnTc=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=Z3gBmBLV;
-	spf=pass (imf20.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.115 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796313726; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=A3J7MFiIdnMWbyRdlXlbs1ph/d9/UfKx4i0LQbukfqw=;
- b=Z3gBmBLVwebzoH99mnSZX/+1EpUJbizTwafDtHZ2rVMMHtKG/yMFtHLx3MHfXJQ6gQ0TcQ
- BNfeDF0PrJFyX3yvwJWRVVIySVqSWelBZinIBIRonV8QZtYSu+UaLgV4YI3rN+sbuxoY/N
- cmqx7mvYUWszg6p4tk71CWvgSfHhj/WmY+V26p3HpXl56Hg2TB9DjpQGfy06gWfwq5sTFe
- 3GrcF97Bo2kaHsz2iJtWBuPdCUnaDk0n5N4sjv6LZUhE2M6Sz0bYb/s9z/CwQzXEpOWLOc
- yuh+ZZtj79eo0EicqGCFv/SO3MAmbwvZp10zeltWmQZMqYbL8Md1FLnzzNVeNg==
-X-Lms-Return-Path: <lba+26b11927c+aa0289+kvack.org+liuxiang.277@bytedance.com>
-Content-Transfer-Encoding: 7bit
-To: "Barry Song" <baohua@kernel.org>
-Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Yuanchu Xie" <yuanchu@google.com>, 
-	"Wei Xu" <weixugc@google.com>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, <linux-mm@kvack.org>
-Subject: Re: [PATCH v9 12/16] mm/mglru: restrict eviction accounting to eligible zones
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Date: Fri,  4 Dec 2026 00:01:22 +0800
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20261114200803.23129-13-baohua@kernel.org>
-References: <20261114200803.23129-1-baohua@kernel.org> <20261114200803.23129-13-baohua@kernel.org>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Message-Id: <20261203160122.1562883-1-liuxiang.277@bytedance.com>
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aQWhuKny;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of ardb@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ardb@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8094341E5E;
+	Thu,  3 Dec 2026 16:15:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2E1A1F00893;
+	Thu,  3 Dec 2026 16:15:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796314523;
+	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=aQWhuKnyiq6Uiqbynz2eyhfI+OatBQTNLKIo7AfjvFWms+49l1FCkf328k++CP7QQ
+	 tDcSX7qdI7penvZ2gRbiF0+RBsHxQ7thtu3ota4nIAUCe9JnInFs8NOxp+f2p+kvd8
+	 N9irncoReiUWfAuzgn4W0elau7Y7pTUZ+ySPV9UlyIBNSd9w2oGzvUGYJAUuDYPYae
+	 GcFzZSsVcrDAlrYvxCMQ81siQ4g/6AB3PXe27ffUX/lboSq/T7hiz7HgBqazrASLtj
+	 B8UHWXQ6xXrkj42yDGM4BdNa+fMnkXBIpECfLFA2YdCFo324sUo4GeAyAjFJhYtEZE
+	 1KG5Iw63tbbtg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 355EF198003A;
+	Thu,  3 Dec 2026 11:15:20 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:15:20 -0500
+X-ME-Sender: <xms:lJURaxGPD-62RBiwUuvehRoksHt5HrMSDbLtQuXkBAvSpqxUCe2y_g>
+    <xme:lJURaxIEZNSR2SAUQoAThVjpV2KOIRsHcrOWNz2OcXgFMG7ooNnix0Tp1j0UTzbJI
+    2XRdlXRlxbHT6y2QbpQzRyf05tIYENPi6IwHIRsMWbuyOdxGZWPhhyx>
+X-ME-Proxy-Cause: dmFkZTFG6foWzo6yftxjdr265sX7MnV7kNxbgfEcq57JkbfF7sXvNHT21Y5jInMb92KhQh
+    qZuEmoeMHUHqNw/RtNT5GQfpJccjiYcBNxmzhgbAxxSLJQuJUvpLYg9O3Z6Os/dPz89OCF
+    poSywk8NMDk4pVSt7Nt5XALGZMuuvr74lzaw/uL2wcXYLg174gOG26E5W/BRNtjNmzRuu0
+    //vQPM2HIM8mwETDY4pcFO65KZQ/H3cJCIYmbEdkZTFXN8SKebX2WAAByboFixIxlPcyjd
+    gh4KXwhGXX+ZGNLz8pDMT9nXiIw4cItDj8SH7zg14L2kAXxB7fldvWpSB3XrAZF2JZmXCg
+    JKB/cQCs0zr9n3Zgj6JiqfVCWll7H4dsxsWmjwhZItauel9DeslDmxHRktcmQsgWkbsdPM
+    QbCpT1lpGGl05fCNJ7Wm2iUFqplnQCsNZz8RUf55pC4rWch1tT2qgOQUsPRhDRzLokkqCk
+    //kY4vABGiMzh1rIdG5Bel1/zozlNeO+JfwzFCEHzvuyEy6UMIO/Qnha6atd4dpNcGVbMs
+    xj1/eswQ+pwz0nr8wc8b7exqQKnikin/tmsTG/3N8UmfFGKvIWnXG40kBEqGGbwyEJqwsq
+    UH5D80tWAoWSEoTMRTsV7HLLBguVk1g4+H08Gp9Td+Gqx3E15VbWcnRltbig
+X-ME-Proxy: <xmx:mJURa_XmhAviwRolSVl5CwTlOu5ycVrYXn1XP_QhTlHkJxtv1nptPw>
+    <xmx:mJURawpqYQgnowDciiXvEXUuCPVS9lazOvC0w1KJ9iH917PNCzNOww>
+    <xmx:mJURa0d_Y4gi2KADr3BqyeNAjSgtzVxWXvjwWx9CYRZSJyKqozRyMQ>
+    <xmx:mJURa2F6DX9IwgJpvYJEev1t0n88RqMrchj2TANg15x7OsDwl_bSHw>
+    <xmx:mJURay1I9Ho5RHzP0nVlds4-oTyMUSHd0j3v4qIOsJGumA7uFo_NLnDl>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 31435F80096; Thu,  3 Dec 2026 11:15:16 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Stat-Signature: 68oti5a5krn6b7ffooubyerw3rpswiuo
-X-Rspamd-Queue-Id: 2969D1C000F
+MIME-Version: 1.0
+X-ThreadId: Aiv10jouAmtc
+Date: Thu, 03 Dec 2026 17:14:55 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Dave Hansen" <dave.hansen@intel.com>,
+ "Pankaj Gupta" <pankaj.gupta@amd.com>, "Thomas Gleixner" <tglx@kernel.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Cc: "Arnd Bergmann" <arnd@arndb.de>, "Dapeng Mi" <dapeng1.mi@linux.intel.com>,
+ "Marco Elver" <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+ "Tom Lendacky" <thomas.lendacky@amd.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ linux-kernel@vger.kernel.org, "Mike Rapoport" <rppt@kernel.org>,
+ linux-mm@kvack.org, linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+ "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
+ "Karl Mehltretter" <kmehltretter@gmail.com>
+Message-Id: <fbce8196-0017-41f6-bd3b-c21a7bd19339@app.fastmail.com>
+In-Reply-To: <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
+References: <20261203113547.250526-1-pankaj.gupta@amd.com>
+ <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
+Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 4AD4740015
 X-Rspam-User:
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Stat-Signature: omrcfwthx3hngefykugp5xrw46q38hgx
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796313730-575365
-X-HE-Meta: U2FsdGVkX1/QCN55plGnKsoKzpTfl1RXAyWo15IoNzFEl/I4AXHoNQUfJi+l7xaTAulW/SZZBYhe7T+QM4IGoMHTZrFL9OJINr04GFmLoH5X6XrJGINSbesMHTSAvtLvXe1rfwVXyIqZF1RzvdHpqPyIYN3H/q5SQvDc+bGNCvwrsWQFbZD3OY6FwpTIcf7w0HrvD5IDXplO+U1UxXaB6EU3tzBdXSIGKDYoAkulNm+IxBIGBKNea85n5uR3lGkXmaTpVptXyTBtVjjpKLJhCdxfIqZeOYbROjta7c3rZSfIp3qQ6dcBZ9wNLgBqwgnHasQjA3/kfVuEwe2NwX7MiSt5cq/Cf10cOqI4UlBeFFfvGV14Bi0PCKwZTpBtraVeZAWK/aOImqvfxGntzIPgX0MW2G6Q1NUKb24FalSHxmDeP9Ed9UDhVT889sjZ9nogYwKybAxs8XFY/5u9ylRD4Z55fuVUZ0ETYF0X1Q8MmWRevDseK6S97LsRysZS3UxuZO/Rf781O2JaPlZvfN11bfRF7y27mBGFZXsKtismrAtTlgRZV5zKGtbW/BhwUShxZ4HLQDDh0Dgbqisu1EhofzT9H10RSgM38bMUABOJNcuylCwKBdFANSHWfIA7GIu3xd/mEpl4yZzU+KKQl2a5sYM5AIu6B/IDNCHu67nHJIsEUSc7D/xDG1EPxC2BZFjM6rH1l4HS+ecchci2wpktU/WS72LsrvcPJWGb0xJY8T9i0x3sMXRm7qIpdfxExwZDC/tJOhY97U+uBtH1UIWNql5ak1idO9ORu7HNbFBT41erB1wZs54XeXRJPmS1UFomLeCzVcR69MFB9mcdG36JdtusD7TOPXqv+1tf95x1K7Pv3+ikUsYWkpHQ+vyZOsYdkxukaBPOCeHnVeDS8XZgewfTC6XdSBPYfh2wuLLA3OttBKL2ABW8eZhwHH+59CKtFlELnZscK2CbfRorptW
- 83ZuXXim
- cicpxHUIzGs81/jOiCySE2Z15ox1wdTfVwQNlnS5zyzeRRYVylAPjDwbXX2g0GR4RMJCS4EXK5sBXJMpTId8u2llSBv335jKrwT9VlXJPXgwmAAwTxuGOyin51nCtSxx6IP5GwoDfZBodo5zFO3l/guag6RCqmoSJ5oLjxDpyHOQAnQnI101YdbxazRPDSvB67DTi3mtW3CY+3POkDLfDUgWVt4z38D/1uJwmMqfAieM0yoyiio20tnDgMBjf+mZIG5FoI6yKmQO+oJ4pCm1mUmzoXgI2Yq0u+gm1j0O7THTpdOWjvgztrdTQ2FmoXJWPlHIFL3Fi8M/JhlOxeP8wRho/s78l+dx/rr9y9iB9eGb574Rfe2rql4GS/OHO/QSeyf6JbJ5mB9LZ2Tw=
+X-HE-Tag: 1796314524-902283
+X-HE-Meta: U2FsdGVkX19ZlOTUS4/qVLqWa0W6GZ1CrcDAWKhCJQWcCWlmWOfUU8wlH5Ob6EhLnDoX4tkPHE5qLeFm7McVtjBTXk1P/0KvirckxNCJfvwun2cmtpWadvOhxJC3wDwx39+Bf+W5SM66zesD7Q4kOuGD/ZDqocvFGk/ymIEiHbQjNPtWhkC/+YaKBKi1xyiss58C9uF8gcbADgxAkpZH3nYU9xTP7/kLMF4pIRY6Y3hHSk4qLpy1NcErYEGaqICaVxQD/03XVujSaln8TmwatAEiRIltGSDr4ICcD67tUdEA5gFAJjBWK2i6ZAfv6ZmSREF3Pv4bnS62Jtrs48KB2j2+QPVSBPOqbp3ce6oX2VXiy9HV4Rak2vR6si7hfZuRRnvIj6+a9NHYu4xdNoJZVvazJBpYw38Hy2W0IE0QVhYiV/xVoIEN070g5qz/LoKUyXnSC4meSsmzppFzGvHGVT8WaNfcZ2vfD3+OwTTMnLCtLSWYO+vQGzRV5pOyJ+2QSmETQKh8Km5dCf8btABxdBc/eNA3C5BZICmcl/8prY5euLzbX3eteBF4FMBa6lETVvlX2M19j7PrvetjKfjY5Jnbafaknr7KjJwnASSykgKJTlfyRO79aOi93bCxOgilY9XBjnpWJgdu41PqTnK+dxzrWQySogzrySzFN8uz84j8p57k+YoVSpV9IYv6XB30mRsHy8SzJadQFfy7daMehZofH1nusglGfzhzws+0/OXJX+gk09dMaq3EluHHv2c3HMeZMjqudNQIimHHT5fT4WfOvT6XC7lLzh4jF6ZPShUUEBmILJvSd72yQgKG/7LAW8TCDmnSj0BtYYA7R2wjaj7+tYsfE9CMJafFlNh6/tcWIcHZ8D3UJd5g8uSnkAi20U3dcmyO7g3xb+vlIOwYtGj2QO+cQNX4ATrCKl/L2o+1FcpfIw1f4YgxxBHJM5CqdP+/Og4uU24dlDoNAeY
+ 4siL8nnh
+ xyiYUEyAGVSyITKRt8j8ARb8lHum2OOTnAUdDE8H/kYbf6C5t9iLOR0xFMNeu9dBx47FNPq0oVxVCCR+dqp1aNRcxEWy5Z6+zb/7d6wy/M1FQOUUUDJt3S4xendW8/pvfUTj1210AHg/LLALRbwfp4xyiCXRFqEVAiHCrcdZPg/NvTFs6WJYlz/fPB1T6hmL2V7t4DY+gnxjKEPyGc7r0G/Az6KFeVjKrCIcji75vGCyXB3k0USUTK4iF+EaEORmEMrn+k6aBd66M7+LkMM9HZIAIxptUW3FkogK7hF+rTc+3FY4lS9E89Nbnba47ER80QboNexsCUR0IW+Zn/OBT1HYwPCRg7gHtdl6M9WE0H86MagWJEpbV14lCjCJFeCOOfWRSA29k0JwjShpJhBbGq1Z28NVROLOnNe0t2UgTg8Wxip25YASSuyUhxlgVxkdgEEZdtYAtNyWSurT1ezPSjNNkcslRKkMTW6u6oTGKv+LPz1VatJB47HKQrA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,81 +136,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Barry,
 
-> Second, the LRU size check is coupled with the min_ttl check,
-> which can lead to premature OOM. For example, consider a system
-> with 100 memcgs, each containing fewer than 16 MB of evictable
-> folios. At priority 12, shifting each memcg's LRU size by
-> sc->priority can yield zero, causing all memcgs to be considered
-> unreclaimable even if their generations are older than min_ttl.
+
+On Thu, 3 Dec 2026, at 16:20, Dave Hansen wrote:
+> On 12/3/26 03:35, Pankaj Gupta wrote:
+>> +			This option is best effort and may break the mutual
+>> +			consistency of the various memory descriptions provided
+>> +			by the platform firmware.
 >
-> These issues should be addressed in a separate patch series
-> rather than as part of this eviction accounting change.
+> I'm not sure folks are going to know what "mutual consistency" means.
+> *I'm* not sure what it means.
+>
 
-I looked into the premature OOM side of min_ttl on mm-unstable (leaving
-the first issue, per-memcg min_ttl enforcement, for a separate
-discussion). Are you or Bo already working on a fix for this? If not,
-I plan to put together patches for the two issues below soon, and would
-appreciate your feedback on the direction first.
+I could explain what I meant by this but I suppose that is not your point.
 
-1. Regressions from commit 30d77b7eef01 in lru_gen_age_node()
+> Why don't we just say it can and will break things and stop there? If
+> folks want to know more details, they have git blame and the changelog.
 
-Aside from the sc->order != 0 OOM issue discussed in Bingfang's recent
-thread, tracing your 100-memcg (< 16 MB each) example turned up two
-other quirks from commit 30d77b7eef01 ("mm/mglru: fix ineffective
-protection calculation"):
+I'd prefer to refer at least in some way to the fact that it may not be
+possible to reconcile these with descriptions coming from the boot
+environment. But I suppose even mem= and memmap= themselves could be
+contradictory.
 
-- That commit added set_initial_priority(pgdat, sc) to
-  lru_gen_age_node() specifically to lower sc->priority on the first
-  pass and avoid premature OOM when min_ttl_ms is used. However,
-  balance_pgdat() calls kswapd_age_node() before kswapd_shrink_node(),
-  which is the only place that initializes sc->nr_to_reclaim. Because
-  sc->nr_to_reclaim is still 0 (< MIN_LRU_BATCH) on the first pass,
-  set_initial_priority() in lru_gen_age_node() returns early as a no-op
-  and leaves sc->priority at DEF_PRIORITY (12).
-- Boosted reclaim with !sc->may_writepage (and !sc->may_swap), where
-  the node is already balanced and lru_gen_shrink_node() bails out
-  immediately, is not excluded from the min_ttl OOM check either.
+I'm fine with reducing this statement to "this may break stuff when
+used incorrectly"
 
-If nobody is already fixing these, I plan to send a fix for them soon.
 
-2. Decoupling the size check from per-memcg lruvec_is_sizable()
 
-Even with sc->nr_to_reclaim initialized before kswapd_age_node(), the
-granularity mismatch you pointed out remains. In shrink_one(), using
-(size >> sc->priority) per memcg works because reclaim is progressive:
-skipping small memcgs at high priority simply prioritizes larger ones
-first, and if that is not enough, balance_pgdat() lowers sc->priority
-on subsequent passes so smaller memcgs get scanned later. Reusing
-lruvec_is_sizable() in lruvec_is_reclaimable(), however, turns that
-progressive per-memcg filter into an irreversible node-wide OOM gate on
-the very first pass, before sc->priority ever gets a chance to decrease.
-
-Instead of summing the whole node indiscriminately, the idea is to keep
-the per-memcg eligibility checks unchanged -- only memcgs that are
-unprotected and whose oldest generation is already older than min_ttl
-qualify (young memcgs within min_ttl contribute 0) -- and sum the
-evictable pages (across MAX_NR_ZONES) of only those expired memcgs in
-lru_gen_age_node(), then apply the size check once to that expired
-total. Compared to the current per-memcg check, this avoids premature
-OOM when substantial cold memory is spread across many small memcgs, at
-the trade-off that if expired memory is scattered across many tiny
-memcgs, kswapd may spend extra passes lowering sc->priority to scan
-them before triggering OOM.
-
-Before sending the patch, I'd like to confirm two semantic questions:
-
-a) Do you agree with moving the "big enough to be helpful" size check
-   from per-memcg to the sum of expired, unprotected memcgs on the node
-   (or do you prefer dropping the size heuristic from min_ttl
-   completely, so any non-empty expired generation defers OOM)?
-b) If we evaluate the size check on that expired total, do you prefer
-   keeping (total >> sc->priority) -- which scales with node size (e.g.
-   allowing OOM when total expired memory across a large node drops
-   below 16 MB at priority 12) -- or using a priority-independent floor
-   such as (total >= MIN_LRU_BATCH)?
-
-Thanks,
-Xiang
 
