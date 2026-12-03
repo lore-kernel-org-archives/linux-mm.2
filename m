@@ -1,162 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AAC55606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6949E606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=El1rlcXd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hh29VMfe
 Received: by kanga.kvack.org (Postfix)
-	id 687DC6B05BD; Thu,  3 Dec 2026 10:36:56 -0500 (EST)
+	id 948CA6B05C3; Thu,  3 Dec 2026 10:37:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5E9B56B05BE; Thu,  3 Dec 2026 10:36:56 -0500 (EST)
+	id 8FFF46B05C5; Thu,  3 Dec 2026 10:37:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4643E6B05C1; Thu,  3 Dec 2026 10:36:56 -0500 (EST)
+	id 8365D6B05C7; Thu,  3 Dec 2026 10:37:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 8B5A46B05BD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:36:55 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0516112079A
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:36:49 +0000 (UTC)
-X-FDA: 85503074580.14.2BD2960
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	by imf17.hostedemail.com (Postfix) with ESMTP id E388840005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:36:47 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=El1rlcXd;
-	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of jgg@ziepe.ca designates 74.125.82.172 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 601D36B05C3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:37:48 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id F21C2A83D5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:37:47 +0000 (UTC)
+X-FDA: 85503076974.28.C568BDA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 5D078100006
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:37:46 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hh29VMfe;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796312208;
-	b=ATmxeawYH3tnvnakCvhMaK8lCwhD++8R6bRzLHkmRrewOV8vsre8IRjO3r8ncvUCE/wqPt
-	rSpZeUmlqgRGFGFj7WDzmTgC/yt7I1lIuJ3ngSuMIRLonUQ6d/YMx1PevKglq4IZ3ZDLjR
-	71AZPSZVEoyeXXyfK+sgSPdLHwIVl4k=
+	t=1796312266;
+	b=nYZAMBIkPbkabnNcF7LpmIuF2Xbo0WNdpTmqeP1hrh9kt8wJPz5w4aoGDvKTZ1JdUSQxMQ
+	jQRmCiv84ex4QInUeePrTUPtUpPxocoRTgq3RQZEQKrriCjNLqmwUMMDFY/OJjsIsBv5J/
+	aCaq/2cu19D3D9ZiHv0+VK7zhn6Yjr4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796312208;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796312266;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-	b=cmAkTNcK6VRVKPZaQgNI6dHjMarbl/AqWA0rXK8maZjTOCvtr6aUiqNaty04S20Tck++Ov
-	t4Jx31lk+9vuTl9Zy5bAiPEh2e4E+xFJ/qpxqlr1B/4arpaCS5E2H8ZaeqMM6nhxpwrVEq
-	3cFJairS5WLjwNj2FRN5G5G/bpDaFiU=
+	bh=wsKSENjWKQRm4S7YysAUZVQHXZBu3ud4UHXDdO59RKU=;
+	b=G/tsFxCkvPX+ESUeG5o8TKUzl2+ZVj9iHfR19U5uUvsv4WEyiz2tqyTh/OARUHn4peWx5L
+	GgMb5hPctpuIr1fXelPVx0a4Hq9fdXDhUeVyM7KgM9RDQLGY2Mqlj3aVDADChtoz0pMaDE
+	zr4jOAvbnKjCf1c8vAx7isI2EXRAZV4=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=ziepe.ca header.s=google header.b=El1rlcXd;
-	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of jgg@ziepe.ca designates 74.125.82.172 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386d1859e1cso964621eec.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 07:36:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796312207; x=1796917007; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-        b=El1rlcXdG+tAHvX4CL3i1yOiLu5AMdHnld0VL0ljG4EQcAF+2HQSTDqaOpAi0QljAi
-         AZaGj84WoSoY5cV8UsbtPMca0AUDljmrcIoDUvy4sE55RuWE0dmf6vQZ834lXcqubxhH
-         t5qr4emJ9TGsheednO5rCvwmT7LOnh/zgpDphdhpW2QA6ROzJI6TiirnIpg5FyjqLgdy
-         jzgcuC/cw6qZojk8WHzjJ4ZDoGgd4M0+OFrzSaWyr+oBgz40F5uKy7v9trhu1XFxDxYU
-         uAnp6IWvxq0u7+j4eLVvcCrX5IKKsSBb7zJGrxTr6DzuZm8/DLj/zTC4ctYorkn5pEjC
-         OPVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312207; x=1796917007;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-        b=cIBTjBwJqeGQIsYeXzKq5Ok9mlm3uNhGxiscUiZXTlJQk/E9xjiZN+5CsyMPhxVv1G
-         6JELU1NBCGYc5urStQHdGFW2RyT/0q5TrTXCgwz/RuNbhK9cLq8kg0w98NLC2XNQQTnk
-         JyCAkB2oNf6htpiFL070JGIxu5n9MtmhdMu1lbfX8xOaNpgnok2W3jcf+WjSGSKwxCVF
-         cUPtCgunH+FgI96Mu4+juLDVUzjetyXdO/mqnkOIZ2Dyk6UxqHAfmCwDEAK7VjhkVX+5
-         0WmsDuCL00KK1hgbWJ6dyEkmm67jHtVZSncEHI510hPYVur2Ry1hMtAV9wwep0d1L/Yl
-         5rPw==
-X-Forwarded-Encrypted: i=1; AL+hErH5AOOxGyBgWFY4aZpeDsVFT4+SInsnq/rFNlfJLPtMWn9Wjfegh8zrOksM/lylRUqSPeidhI8X5g==@kvack.org
-X-Gm-Message-State: APuU4Z/BIYVKmzb5fMHEsyN5LL7BNZwE8NQxdN3Z7JUTcyK/v+F5549n
-	BMkkSFNhNkxNQfw8CylpECJMvyNOKurHJ50ZJP3eYZMhEr4dZHHBH97k/AXi35blPhpYG3nZt/N
-	cinML
-X-Gm-Gg: AZFdTZfEzRcRZRSP0syPivz19AMSY4Dzr3S5FlWhz4yTXit+N5SjIx+H++9A2hx7K1g
-	xLR9rJRCLuNj7Ry4XQWPKu4WOv0nTCSS2fIgbVq33y2PfDCnVWqW5F4NgStfXhhVJik/fILLT+k
-	U7+makSIcu/KmtpEhu9OdJzbyplbPoWEdGRrW774Rcv8vYKsEuxtNhIQULMF746/g9lLqIkKcCt
-	bXuRxknKsSrF0/3Y89qrzy216qaDlj8mzp/BoXzV8pPGh4FdAB3qgUlOqHD/gmSz/bl0vQUCtH1
-	9GUnnD1RxsaQWGZFRDvE/p/ypgYCRRDZjRZfmc0Tc6M9nWNA5IBNUbP/J+LToC8S9Rt+pNEnZwu
-	rVPQjrt/Ah6hTyCd7UjDIP/txI3zbv1VFfeivpDPnGtIQZLHtf5M3WjewTM6EBAtg3I7UFHBUvu
-	DO/EXuuGLVPGtGKMVBPz8RlHHziuq1kY+oz5o8LI+r2Q2Rze/XCj5jmWHJ4j+HcRxMnOHQNk8rP
-	U0kxE/LLZ7wDvy8UAnKjxCIhP7nDB1x/efMc8qluVIcYKP0wZjwZYNGal68zKfKFz9KmzOwakdR
-	2TA=
-X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38742cf7cfdmr2341854eec.5.1796312206401;
-        Thu, 03 Dec 2026 07:36:46 -0800 (PST)
-Received: from ziepe.ca ([140.209.225.78])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm130328725eec.23.2026.12.03.07.36.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:36:45 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xZ8rU-00000006lIB-2LN9;
-	Thu, 03 Dec 2026 11:36:44 -0400
-Date: Thu, 3 Dec 2026 11:36:44 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-Message-ID: <20261203153644.GA1074888@ziepe.ca>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
- <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hh29VMfe;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C75A43E30;
+	Thu,  3 Dec 2026 15:37:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341151F008A0;
+	Thu,  3 Dec 2026 15:37:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312265;
+	bh=wsKSENjWKQRm4S7YysAUZVQHXZBu3ud4UHXDdO59RKU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hh29VMfekTOGoW8NLgCFlyNizegPPcbsO8QxE1jVBZVPpWvrZMvBFn7ksR7sV1xMO
+	 6tS++HpaVsvuGBIdTL9eNvcIAL8PdvKZHSVXIEJTnthV+nBnI1JrgMWVrVqAz6RDyo
+	 nmekXc8h4sb9hcz5yH62l0TCOZiJ9o09I72wPMw5wuTXbz19n4Qrf/wfmNj+Ek87k2
+	 ky+pJAo4pEhJ6gGqA+TVVcacf7/F1iaZzk8Gzb44TAajCEXGBTxwf1fLMYH08CNlGE
+	 dh6s2bWdXXhuJiOZAA7icghg34bPRCXUiGH3gaZeNnksRj6xcpjt7as50GBy5nL/YI
+	 JaCDFEzDf3fGg==
+Message-ID: <sashiko-outbox-248130@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] mm/damon/ops-common: use probe hits weighted sum in
+ damon_hot_score()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261203151352.731319-3-sj@kernel.org>
+References: <20261203151352.731319-1-sj@kernel.org>
+ <20261203151352.731319-3-sj@kernel.org>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
-X-Stat-Signature: iqdbcbpuxxwhpr413eusujsm5961z411
-X-Rspamd-Queue-Id: E388840005
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:37:44 +0000
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796312207-751856
-X-HE-Meta: U2FsdGVkX1+C21iynDsB4SsRZ3bqpGoiyG6vgbRldDgTE2Z5CqbohMF/qeC26Igv/TxwIFKtFfpyJlT56zViYhn0dXaiZ5JykRpIe9kWrLLJfoENAQSIcGGa4KgWIcUdQDyCRCbesw3AVVVYAUxzt05xSNFm9zX7fBe8Y2FlK7phSNiezXOz7kf4yJxZiQ07DvUj+mPOlu9xVeImA+pU+fI0E4uT4Ftm/XQ/k1bFCU99kP/ACSO0Q+UnVn68CWJqaG0cqcjx26U6F/juLK6MdREXtlyVOFUg7A6Zd5JhRiTJNUp0xnRF6oJrAJjwE64DqZQoELTyySdkbXLGS++GdeXnSzQSWHu6TmyA18CkoEnyvR7REqdwvF6ZPCpXzXCdrF/1ZC6mPks3JDab/xvBM/m9HpGeGbOfEZed+n9a7WHrYvGXySsGf4Mh6Wt1Zkws+LbhbSgwDT29nVnnQwfmqbKL6VeUvoZs0xydXko/l3o5S82hnWQjn6804yRhojjgbDZ6cXiEYYuUYfY7orIw0M2y7TJk0PTxwIokD9AsAa4GdOWBy9EK5yIpgEb7NlHHHsUhlXDSvO7a/LSpisWyHpQBc8L/Xu+p3myFwOAdeyXnXwGDOj5jhaY8UeqexUgc4AJ6KDO5w3y6dZdk6PvLNV+A2JbbTwRm+tOrGI/9xMGjv2R5C1vKyId6biTI2UGHKg2Us3GwFerZhLCRdyK4100PpT4GyauCYZKvmUzlY7mmGhUqnsZ5ct+F64Vf/ra6S+PTRO0UDtsx5rxWhkYfCJB3juvxwfM1IPiwSnaUU+ChBsJhLxqhMnylSNTbAG65LfUy8QUq8qSVJH9+D7/kRx3vu9NhMc0fV7V2z7yEwCM9G8wR4I5IGIKIk/Nb+cpM62cJRRDSzOt0m1Y5CyJ/tE4zG4KMhFsPBtNjLXT0G2UqRCaPobeHUSar7GYGuIa6ULxiox6MzJZKaZ0hEqa
- QTAdCXlJ
- il5MGBWZK6LTP0463q+9aZm9B+TcliZ6oTF5GwaVRBrEELf2AxZcf2Ak/KL5Th8UIEStXCRwe4AeZozPRhY2AqMg/3mmJRDQZ8c8lU5zwRpSZlD3kdxzTSgmqbVGKkFbPPC/J1dN8+imszX8PYJhEtPfCatJCDjLipYDNef4NIyn1VX9lao25mUOWOJeHVtnD2jNm1qdxEcqFKsbzt3Hxb951A8n/vXHikzbRvn0Ecksbi+4YgCFTAmDsFnEwgwstvi1bszNxwcKzKgi/OdP9h1v77B9v83cxWsNbHsrxA/Eev0e8DtPWLLYtavCK/syugfghBm/b8n6F/N7BFDf0Dq/R9bbI6rm3tdBKYnJu+ZDPV4odAAPK8KRtMZ/TpT65uDGo+nTFHSgmWyFFnfvqliaBmdhlN/sJvAqfafNCRLM4obh2TTDql/JVju4fbpInMQ7gIO94dlZdoEn9seyo939OwX40r+gajcn2d6w8tZRBTNg=
+X-Stat-Signature: 3oxuspyypis7g714fkgfzu6b4qxtagyx
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 5D078100006
+X-Rspam-User:
+X-HE-Tag: 1796312266-213735
+X-HE-Meta: U2FsdGVkX1/RzbHNBE1IkUZNc3ga8eqhaf5FqjrSjsT9XwUhufik7lICuVjNXkTXj9e+Y01RW/jQgk3rLzWeU7msi5D7GcTpv7grj+EFzX9Ko69Q+IUxYWOgRjgjssWLmMaeOuLo5wXjxSz7KsJqfi86AwPneGwDHJf1cmJfiIgvUu8p8s6m3AapH8GItE0ThbGm3xHy/2/3vfDNVefUgP7DLv9nf9YyNLBRZp7B1veCyNXt+uJYtcHSaXid9qPCDQDvSvgOhRDtqJOX0Gfr7JfW2/GbgNkfsa2qKlazlvg5NJ11+IZCL0QY6bDz/yKpPCtTwMqe7TRqsM7UR5fo9066OVpdee6JxzIYuC08Y4HfDL4B0doURDaZ9iM6E/WJdTHEAILtogWm0+ac/nqO5DadH4w+LN3REkBgqMaiopPE1PbyyaEuZEkOR/CP/iNRpDbYWoskQ4t/hnszOEqWN6Pc4Wy5jEc422s7kgM8KAySxK5NnKV50huQ6kfNvqi1RQPVi+O44rK7/BEn66K1+mcG9EvwwyGlHxUkxLvvxFsbx/4QeX3bUrrxiNX3yO9fJ0K0prb4F+xQB7UQEd6FZklpJ4StNoE5q3IS1khc7ydQZ/j6q5xahAEiVbyweD81agxVOCRO/ITsrm8kGTo0nauivwKlp9+TBRF/nvIQFY/2Dona3s3BH6LoDCvmOAwxPlDyim4cRl2LQ+lyl2oLYHATpUIHlmDHkpWrXdLz+kPyQQgFykK+loGxRKRjhqqpzM/A5tnDVCJoRtLG18KEy0irPPl9VfrwhHNyP8apIf5JeZdFS5P+3aRHG6hSSKr81wf5L5ZzYfdKY9KF11eIuxplDPgYwVRv6KTPmSY/pU0wKe8AszbQ/hwT9Cng90gmcPHu2/ig7NLdrPNIGF3QiZN4HK9B10WKp2HfPjBFa98BbIbB3pIiUxTqdVwpyvk8T+FR/Vz1LmGCQOkGT+R
+ 4oLkM0c9
+ DRjEAKVA0PgbZJIhfxqlS8fSqQr+S7lIGbBD4gFjRORcNaGURoo9sD0j5ws570hlSwuGaD1Kkp/jwzfmmRWlzKLn/Ix36MnPhhm0lSJYD1GThr5cZ7tDIMBBjIGvHu8BqruR6z11Zx5PE8W/BPrtyRuzquNOTM0hMwNkgNHJGND4LDoKmz0QGJAihhCF95E8jEp/35F1RkJ6Np4XhxCOOld6Y1tH4aGGOZxz245vt+qQYp6m0YYJ9Af1m5Mc/dwo7v97oMS5/rtouexNc95Lef1uAHLXrF2bSyWnjUDjLA2pJFYKJm6xGUFTi3nGlEgvKRfRvFsOCV0AMBFC0zkK9OjUOyhjpqLGS5zC53ZSBTbhaf5ZpwpgUQC2awp3EE5YrJ7pvJlZxYaGPWCVnx82AQRNTN2nsgAbleht0oqnjqB/N0p5FSnSc5z5T1EakCgCvvuQdMkd+P6PKDst+9PRD4dJsZjbkdL6FmMhHTAtJEtwecIpiEERE8wjTCusDgZ+W3/E2vStlEHX2Mto2fnkA9NsYx4jcU5iOW3qnaUtM2j2RvdswlA1HnA2w+bqDyuUE1+MSOXcZvKbDHMwTS9TxRdXz8wYBK0yjbIqlYflLJm466vTnkGB8V9Z4lFUXyxmwE1JdScGYGwHwbjupvAt0jUUr0GLb9stG9VFCoTI4tgxRUirccdIm0gulsSxzcCi1mlGWiQcGd1KA5IpsiO+CWz99Ner7lmptvFPCt+/1F9J7dblW71+beqjysC5CRreWzZNpazXH5YforXRIEcw+HZmMkn6tH5WQqG+swcLTGywWdQR6TwF/Lnt4pJ7+qczG6g1qR2XcSGtR7SicJ+Shlfch5YHnuyueJNqbTwvkvyissYg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,101 +92,69 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 03, 2026 at 02:13:21PM +0100, Marek Szyprowski wrote:
-> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
-> > Confidential-computing shared DMA allocations require CMA backing memory
-> > to be aligned to the architecture shared-memory granule. Passing explicit
-> > alignment orders through the DMA allocation stack exposes this derived
-> > constraint to callers and requires separate preferred and mandatory values.
-> >
-> > The DMA core already records whether an allocation needs shared backing in
-> > __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
-> > entry points and derive the mandatory alignment there before calling CMA.
-> > Preserve the existing alignment clamping for ordinary allocations, while
-> > rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
-> > callers can fall back to the page allocator.
-> 
-> Do we really need to pass the information about required alignment to every
-> low-level allocator? I think that all low-level allocator obey the common rule
-> that the buffer is aligned to the nearest power-of-2 larger/equal to the
-> requested size.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/damon: 32-bit overflow in mult_frac() inside
+  damon_freq_subscore()
+--
 
-The CMA API is a little weird and doesn't do that..
+commit 3b171ba030ec37fe884a6ae50ff0018c6075df31
+Author: SJ Park <sj@kernel.org>
 
-dma_alloc_from_contiguous() is probably the wrong API for the users,
-all of them are doing like this:
+mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
 
-			page = dma_alloc_from_contiguous(NULL, 1 << order,
-							 order,
-							 false);
+This commit adds damon_freq_subscore() so damon_hot_score() uses the
+weighted sum of probe hits instead of nr_accesses when probe weights are
+configured.
 
-Which effectively makes everything aligned to the size in the first
-place. 
+> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+> index 38720794c9fcf..adbdba6dc6da0 100644
+> --- a/mm/damon/ops-common.c
+> +++ b/mm/damon/ops-common.c
+> @@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struc=
+t *mm,
+>  #define DAMON_MAX_SUBSCORE	(100)
+>  #define DAMON_MAX_AGE_IN_LOG	(32)
+> =20
+> +static int damon_freq_subscore(struct damon_ctx *c,
+> +		struct damon_region *r)
+> +{
+> +	unsigned int num, denom, samples_per_aggr;
+> +	struct damon_probe *p;
+> +
+> +	samples_per_aggr =3D damon_nr_samples_per_aggr(&c->attrs);
+> +	if (damon_has_probe_weights(c)) {
+> +		num =3D damon_probe_hits_wsum(r, false, true, c);
+> +		denom =3D 0;
+> +		damon_for_each_probe(p, c)
+> +			denom +=3D samples_per_aggr * p->weight;
+> +	} else {
+> +		num =3D damon_nr_accesses_mvsum(r, c);
+> +		denom =3D samples_per_aggr;
+> +	}
+> +	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
+> +}
 
-I don't really understand why we have both
+[Severity: Medium]
+As reported by Aveline Noir on RFC v3 [1], can mult_frac() overflow 32-bit
+arithmetic here?
 
-static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
-		gfp_t gfp, unsigned long attrs)
+Because num is an unsigned int, mult_frac() computes (num % denom) * 100
+in 32 bits and wraps whenever num % denom exceeds UINT_MAX / 100.
+damon_valid_probe_params() allows denom up to UINT_MAX, so with
+samples_per_aggr =3D 100 and weight =3D 1,000,000, 43 hits wraps to 0.
 
-And
+When freq_subscore wraps to 0, damon_hot_score() negates age_in_log and
+scores hot long-lived regions as coldest, inverting DAMOS quota
+prioritization.  Using div_u64((u64)num * DAMON_MAX_SUBSCORE, denom)
+avoids the overflow.
 
-static inline struct page *dma_alloc_from_contiguous(struct device *dev,
-		size_t count, unsigned int order, unsigned long attrs,
-		bool no_warn)
+[1] https://lore.kernel.org/r/179623279152.18.12629425945716322074.b4-reply=
+@b4
 
-Can't the atomic pool just use dma_alloc_contiguous with a size
-instead of the other API?
-
-I say this because:
-
-> IMHO it would be much easier to ensure that the caller simply aligns the
-> requested buffer size to the shared-memory granule size?
-
-The overal design of this series is to hide the set_memory_decrypted()
-inside the allocators.
-
-So, IMHO, it is a mistake that cma_alloc() or related isn't calling
-the set_memory_decrypted, and all the remaing calls to
-cc_make_shared() look misplaced to me because they are not immediately
-linked to a low level allocator.
-
-dma_alloc_contiguous() has attrs in this series, and it can be updated
-to call shared versions of both the plain and CMA allocators and just
-return already shared memory directly.
-
-This would eliminate the rest of the open coding of cc_make_shared(),
-I think.
-
-With another little fix to allow the NULL dev we can just use it in
-the atomic pools directly. For example a little helper like this:
-
-static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_pool,
-					     unsigned int order, gfp_t gfp)
-{
-	unsigned long attrs = dma_pool->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED : 0;
-	struct page *page;
-	void *addr;
-
-	if (cma_in_zone(gfp)) {
-		page = dma_alloc_contiguous(NULL, PAGE_SIZE << order, gfp, attrs);
-		if (page)
-			return page;
-	}
-
-	if (dma_pool->cc_shared) {
-		addr = alloc_cc_shared(gfp | __GFP_NOWARN, PAGE_SIZE << order);
-		return addr ? virt_to_page(addr) : NULL;
-	}
-
-	return alloc_pages(gfp | __GFP_NOWARN, order);
-}
-
-Shows how it would be organized.
-
-This helper is quite close to what __dma_direct_alloc_pages() does, so
-perhaps there is some room for further sharing in this twisty maze of
-allocator paths we have :\
-
-Jason
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203151352.7313=
+19-1-sj@kernel.org?part=3D2
 
