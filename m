@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E5D360A2616
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7DFA606A6B5
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=RYnRcACM
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WZgpFrHk
 Received: by kanga.kvack.org (Postfix)
-	id 164A36B05B6; Thu,  3 Dec 2026 05:14:32 -0500 (EST)
+	id 24E0B6B05B7; Thu,  3 Dec 2026 05:14:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 113F66B05B7; Thu,  3 Dec 2026 05:14:32 -0500 (EST)
+	id 225DF6B05B8; Thu,  3 Dec 2026 05:14:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF6C76B05B8; Thu,  3 Dec 2026 05:14:31 -0500 (EST)
+	id 162AE6B05B9; Thu,  3 Dec 2026 05:14:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 779AF6B05B6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:14:31 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DEEF2C0654
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:14:30 +0000 (UTC)
-X-FDA: 85502262300.12.71FFF1D
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 1511916000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:14:28 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=RYnRcACM;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D3C456B05B7
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:14:33 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C43341C3E93
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:14:27 +0000 (UTC)
+X-FDA: 85502262174.13.B5527A7
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	by imf22.hostedemail.com (Postfix) with ESMTP id ECC53C000E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:14:25 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=WZgpFrHk;
 	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf08.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.179 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+	spf=pass (imf22.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.174 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796292869;
-	b=BPySfDEpEFPV9+96C7Uf1lZH7MdSz6DUQkN0jnG5pnAhTYjVopS7lcshGtYdpyn96OQyV8
-	Yg+t7KW+OH239p9aBGg1sBhqr/5bdBo5xMsfMxeWdNqXivF5nYpEuYdtVNAVrRztQU2+0H
-	II2C54u/c9lmxJks3SD2K+0araQ1RQg=
+	t=1796292866;
+	b=6DJn5SKPDbWAgPHtAz220FiRprRLCV+bxlhCA0ghxFx+XHAfSsJe3e9XFxlKRuggUOkY+1
+	heXklbxgEXRdb5/kdCOac9pZ4GnzWyWo8fYW5fJ13n3egiNJodSBUGiyRvCbGPP1NQRH9Z
+	gYwvuadAfJxjPbw/4eatA7jxIJBFUA0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796292869;
+	s=arc-20220608; t=1796292866;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gngqIBJj8BvMSf71DDAkh0ByBrw5UFz2PN9rkYewBWE=;
-	b=MmZJ63VTA2i2IFfZcOysa3HPmVHG/rfukEhvMXX/v8e0sIvuzz4PWJj6P72A6LYxt7zsZy
-	pnfT04E0xD9bCuPzEAu+2DQylDXpInMr1F5kasXLtn4NJiAbncTdejYW/wI56B5Fq97Zwb
-	ujx8my9/wos6E7lSviYodVzPcysBOn8=
+	bh=A7U2Jbji0rlgPA29mGqM7xcw5Bdh4gtNq0aU1GFUumg=;
+	b=X2DWMiYeE4zgd+7bg4pUqPaLa8SgEv8npSs50cUFY4zEQyzIvSoa9V/dGhLsyG6LzteFfn
+	l99lJNJ9441D1FRRWvmYRDMhgwrKDpCQicjntAuzG2ztiRRPG1RRuQ12hUHF68SgtasSuE
+	phqiLl4w23OKmsBrDoDIakaNlPrRPr8=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=RYnRcACM;
+	imf22.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=WZgpFrHk;
 	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf08.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.179 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38190551625so25989926eec.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 02:14:28 -0800 (PST)
+	spf=pass (imf22.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.174 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385d8a00598so24421923eec.1
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 02:14:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796292868; x=1796897668; darn=kvack.org;
+        d=chromium.org; s=google; t=1796292865; x=1796897665; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gngqIBJj8BvMSf71DDAkh0ByBrw5UFz2PN9rkYewBWE=;
-        b=RYnRcACMoAJRP+uwNwifrY5Qj762rDE230vDlmU6deiJ5PeB0v/uYfwryLf0QpWq3T
-         BU+p7HqkcRr1qTdApUm7l391fDap1/rumUraBQDQ/QJywkR0jGAvTrs+jWlAKD6cO3O8
-         rKjdIuSZ0/0HqIuoPHvVDJlRaWXbgS5y8FVMQ=
+        bh=A7U2Jbji0rlgPA29mGqM7xcw5Bdh4gtNq0aU1GFUumg=;
+        b=WZgpFrHkQRtasZXsS7jYZoM5lkbX7M3ghcTt2oGtVnwpvs6oQWgU1SJnqCFqfjFxPw
+         i3TEqKBVM0oPmSWx96NN60f3jdLg8JIrAUBXCzITJOT3fbWKjcIDWiAwsgWje6khSSJX
+         NboeVofWFZ9lVV0TWtC49PEFoNn3CaKzGxVWQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796292868; x=1796897668;
+        d=1e100.net; s=20260707; t=1796292865; x=1796897665;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gngqIBJj8BvMSf71DDAkh0ByBrw5UFz2PN9rkYewBWE=;
-        b=YEJP/Rd9fBky0yrPYVy5Sc6+Q8JJKc7kv4HrAv7CiCeZo6areIN2IDKvgs8jzBMHXj
-         zZylWTG2HaBBhe3y0WlBckj41sClLjHVJ3nykuVH4YcDoOA9ftc3GIdML1YnB7MEQTn/
-         uPgmcpqwh6i/pXaWwzKKa35af02PwwcBKQHkkFBqBlPJYyDxFH2TeQ5GLsjzCSK3zYB8
-         6nnU8jzDHvEpvyj4AwOawrqLo0WWSErFZ9PKFHPe+7W2rQ8nYlVM3EN76knM9RqxfgtT
-         kIIj2+8zM8Hqbsv2AciKN8wAkL54MXyjjqSBZCMwtjCyZBzHdzk+dxESyIZWWtlW1JwB
-         0Rng==
-X-Forwarded-Encrypted: i=1; AL+hErE3JWKG2lBlUUpSfnp6+HbjRiCdia2AGbdmmtYf5I8+ul4j4rZh0YovJ7+xZ1Hr0661dItapxsNPg==@kvack.org
-X-Gm-Message-State: APuU4Z+fi8pqfA8Am6C+0NzEW7ZDiShQd0koEwKPBV0Z3SZvxbnI1qC2
-	nNiWoIW6auU4RjiA9uZgzyI0LPfvv9jxFbEXNC5XaCdNmuy2A93VtNsEP3ATrzgwKg==
-X-Gm-Gg: AZFdTZczDjZ6udxL1tzz4Ki9Rr4rCA2WPfiZh6xzQmG5OkowyYfcgxQLe+n9UM4OlRt
-	lJqqX0P8wz+Br1GpPJ3MjM7tdr9mGxZnsYxc1fvNVtiYE7l52e/ydnNZQyFEKprkh86JeZ87ni3
-	awAHFUB2Do/kVs7qNXAQgIOMOnhLvsyWGH6+AZ2ckH9478d/s7J9CtOW0wmlGDF0T3JUt0P7SnO
-	bOJbsP1BDFPnBqZfpmHcL06w+0AlGJ4dHtvVTUOQPt55jU/kEGK4tj0IL1Hf9fCeIPBwp7nsJpx
-	PWfWVSTItvFRo058CcyPyAdJ85yjp7pDAv+6Jqj7H2JItZVkDK8KIJVjdx+FX9Adk8hHVTO04Am
-	CRUxLrVmVaKjeq5SylohRkGP9h0yA89KVXaJVVGGeR5MfhCEWNY1q3sgqz+RzDfQtgnQ5p+JA/n
-	o0SKXaERO4Jizy5cBaV4s9fzT5FR6b+x8iXU2cJuYQvvMYZGwZKc6omVZvs5G4fovxqlPb9sDmb
-	5z0WORRQDAUDCj2dZFBEx5M5Ens0Es3f5HeNSs++DLJtautHqXhojW/R56iQ8HDIvq1+aB8WyLD
-	KfERlaREbpZczJdB4MT3ng4LviZnej6W/OQc9rSxmtnlPvNUSDiXNjC4UfkvgbLQm2wMzE6QupV
-	lBKP6r+6Y+qE+tRR/wg==
-X-Received: by 2002:a05:7300:d508:b0:387:3f07:4869 with SMTP id 5a478bee46e88-3873f075a3dmr3435413eec.37.1796292867818;
-        Thu, 03 Dec 2026 02:14:27 -0800 (PST)
+        bh=A7U2Jbji0rlgPA29mGqM7xcw5Bdh4gtNq0aU1GFUumg=;
+        b=TPuo7wArsklNgWB2nrSRHdHuyEOfRD1uxFI/JBfepNVSweiiEnAKdhJcGaZnbyee6z
+         8gw9bdidl16f6l4m3yaxrwTeGGpBHwCbxRSKhM+ctOpCq7I8ZkUAKuNuJOEssnQr7G+r
+         VbqoTdRiD2cBWr4lnLr4dqYXtDM5Nvncx0j2LNiOonTa3A5xnU1vW4BaeTv6FUYN5ASp
+         NpDg/CUpyYyO/8qeuuIwSJLmQOSgACnkGv4R4EfHfq1a+EUyjf1eyeWu4X9+W+D/9b78
+         9hg68pnTwfwSRkEIN7CrAo9UMhtfoKpWDnfwkrnUW69i3Bmoo85LIhGgUDE+SU+oPLol
+         3nTw==
+X-Forwarded-Encrypted: i=1; AL+hErEKVao2yJvZItjSCC4LVpm8el7IOj/Vtp7jHHDUCuP47IlYDBWsBhPOhCClhujBpG2KvVD8a94Skw==@kvack.org
+X-Gm-Message-State: APuU4Z+7/TfXBF/iS1U+mZrzLmo142KXJDQj7L/K3/9MUzRBgVHno7CI
+	b+44kRsuZyY52wUJbv9jnfDJ+/CePf1DrT8fa/bzC26jRQiUM8euzKTyUYJ2n2Es1w==
+X-Gm-Gg: AZFdTZdArKw6+ZcLw852lJoSrkju6Vf7anXMZXmm6p54KgiXV2djpb12XAo/CAMgk84
+	pLGy/gbB6ZO6wmZtPL3vDdypdpMZQhfF/HpfCYoP3MPjaa73fjHMEQHj/Lpw7ZiNO3Rix66bzqR
+	+vwJ4IMa/8Owj2+kPR5Zv5aPeb9Tu8pKeeWGNE7jR7PZAa7XpM9UeeuRl2wud1eLJb/u3w4ATPR
+	LbrlYHhP5NzhOtgRP9yVEaBuFsNnB7524LH9epbpdhjqXZRi8bRRyqlJoGW334mgGyyaSFGzHpK
+	Z7v2Cvu7kaiuBU+kvgRdbLyMrlUFf1WrUOlYcvbG2T4MroN2SBN5HzR2ZgILcdnkufJTZrbu3hA
+	FXtY5fieakEjKWAcc3UemS1fFLmwH7cJaHHz+CzqW83oe3eaBLq/EheLl/0DpO5s6ZV/8r0csSq
+	rrk+qnvXUS2K7Jb3O+pDLRS8mYjlh9s+bLucPFsxw2E+pSa6/ug3u+fhXv1M8Sy/Q4gHUlHSpG8
+	11lqrGoq7NzwdazSS25QQI9c/KhfvCFHYDhd8RexPEpFW/4N4XzvDBXP+zBrwIddSrosjf8O8Ox
+	C8otGIcS+3hd7dPA6lLV6AGoWf3t7SZPBV93sduuZirUsvwSQ1dQwwofTveno+YkU3Ee55WGCfi
+	V2fogdMb8Av0ScMxrqSRICICh2t33BBDwyqmukEA=
+X-Received: by 2002:a05:693c:414d:20b0:386:9f89:aa80 with SMTP id 5a478bee46e88-3869f89aee3mr37800688eec.0.1796292864799;
+        Thu, 03 Dec 2026 02:14:24 -0800 (PST)
 Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm142897056eec.21.2026.12.03.02.14.25
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm142897056eec.21.2026.12.03.02.14.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:14:27 -0800 (PST)
+        Thu, 03 Dec 2026 02:14:24 -0800 (PST)
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Yosry Ahmed <yosry@kernel.org>,
@@ -103,28 +103,29 @@ Cc: Brian Geffon <bgeffon@google.com>,
 	linux-kernel@vger.kernel.org,
 	linux-block@vger.kernel.org,
 	linux-mm@kvack.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [RFC PATCH 3/4] zsmalloc: add deferred threshold compaction
-Date: Thu,  3 Dec 2026 19:13:36 +0900
-Message-ID: <20261203101411.3609533-4-senozhatsky@chromium.org>
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Chris Wiseman <chriswiseman@google.com>
+Subject: [RFC PATCH 2/4] zsmalloc: introduce lockless zs_class_can_compact()
+Date: Thu,  3 Dec 2026 19:13:35 +0900
+Message-ID: <20261203101411.3609533-3-senozhatsky@chromium.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261203101411.3609533-1-senozhatsky@chromium.org>
 References: <20261203101411.3609533-1-senozhatsky@chromium.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: a9tqxt3jx48d4abk7mxpq4kpxqxhzun1
-X-Rspamd-Queue-Id: 1511916000E
-X-Rspamd-Server: rspam05
 X-Rspam-User:
+X-Stat-Signature: 5tkkggcjr8mcne5due445damtqk9k1ub
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: ECC53C000E
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796292868-141428
-X-HE-Meta: U2FsdGVkX18HspH33s04qRdrDVViK4t3uvBZIVQTBZ48etwLDV2TgPACyRz6oJRncaWFc2dIzie9rlE8RQYz16L/l/QNLgwU/7sA+x5fQ9nyr5mmkEp/ET+eJgCj0B442LK+n12z1nZx5H2NWbaDCsRvEWUUGWgpV7jnd4pZ188/Oci3IYnVPnMEeCA0CeHmU9zMIqq5zZ+ZnswchE1nQb8HLUXJL46gZoph4hss8qKBlxe7gn7vg6Qb8XgQ82gb+OqHNPh3EAAV7sSUUB2RchspnmBOtGAP0WxeyT6JnvZXFk9AQUwECneTpP9gqNHV924xUtEEPZsNdttGvodXABdDCbXknr1/KQ+GKfLyCvKUEdENWKlIZiW2XbhpDMlbU94cJjfYBeIi/j0D6GF07A2N0KClqOVC6JO9/R03CzzOq45Q81PAQ7hmESR1ipfVLu+JswKt5pfpqo18nb+hDdB2X7liLiB+Ukgf+yTDQ5wHbV9Wpm2gt8DfLQ1lfoP7CBFIbdDSLPjLHv/ypO2Zbm8OJy+KxBGQIyEY62Q8vOZMtd3x+1f6XWh4GsvG9xxT9aQeMcdW8mTZ+fb+DSKJNgDHNaXURDLJTdp0ZxX7b5t6eP9k3HAgRrqG6nqX+E+TbpmO71bNEdlYjTptwdgEnnmhECeUlHcnTYUHbjDHLjJrYBsi2sI7QfpMYibNCHmg07gAw8M5kUkVCh5jUPSY/P8FEdsm/t6DPSz3pwOFqzOnkoyhEwNtxoVR938lT4V+nniU4uZpAUn2gPzRHVlC3YkxWM8SkhQeSyFS/KzmlLhM41phz1CGt4zo0MrHtxdXUw39gbhtLz/0LtirkhMXc4XC6l8XZrllrq63d/sk75LIBJNZvx38O9gHGp5tESgdoILBNAzqQE2LlgIsE/qsIHBXhirj+axuhmQpv+xQiKvr26L6E0j4e9NKFbJRFCBWFTPO0bYuWG+jYqeI9nC
- CZjrJ2V0
- foe4npgEUdAy1B5hsywmlYnJIFlWp7xmt+McYW3ftpbzFqubgYthiqHFHks8YrUrHWBzgkI4O8SMyzcNGXeWit7lhq0vrjyCjnjLc5dt8EWoXXad17T9V5iF74A0HrqwdwcOom5lJNrdAAVBYJlDSKNCwZHSUCHzCNY1cUFC9m1MRnirwseZohp6EtSGC3VAzAk3iVjEb5asCDydqAKCnfynpLT5mIj3MrdWjgCiEgT9KuQEn9yBoH0LJYwPQNF4WSmsaCOth52ol0D42Uq2IbaErV5ygb+pzTRN7DQLisEFu1qOGtqXNHBjGueTxPmiwJYQGA1CjjYvHiV2IUAfGj7nX0X9gUfTcu1mETeIl81NKVtiJevd3NGblFsL075MzPY/AOHP7h+l4QC/tIBa8W9xJrnNsO2C2VzAuX+ndYGZu5WfegtKJkp08y0g8dHEoWwhYRYmChXqMTvGTWFR3TBGMDKLU1va/w2Je4JOoqEJjeYIKsNWpUNrYNOeFL2WuX9d0GrGw55fwT32Ws3z53oKOkPQwkwh0jrY52uV39be37P1YrXPwuFLWoM+EbU37R72ZDBQUvD4oP6dGq80GUopfHu3xrQPq6vDDQQy+YI7ghsZbaUJuJysbLM3XVcZofhd5oKfbcruEQ/A=
+X-HE-Tag: 1796292865-110220
+X-HE-Meta: U2FsdGVkX18684q8OJym9X8VR35Tx8WuUwylekMFVwOu66HxlQtfFbvnWrTieapgFBgZbQc9reDhiFN9DvduKKm5JAbatESS3TegI+tjniEVij6YosMSYhNne2hUHBuXLzfO6gUPQbWmwocsrK34M/Gn3R4x/Vs570Y5CkDsyInqmgglps7PtczNVXXw2N1/4D3xv+kUpKayXS83ARUfwJLMfYoFRPKEH5Yphl54vGt0cqqF4HqM+YaG07mUYyDuMI/dBmk+mKLxZK1TWPHT/FBq1TCfdTYs4QZ8dg1z9U3uvrVszVB/PJPtGWP7KCUgL+uqaiPH8F4prNTBKt+4o6LuRux4QtUlImFam2ZzzWFtAxjygTfRzSBU/oZlN7VkT9STxKFXAnSHnbfCjpzZysja8RRG09JSPz220ICgGz0t6ECKz2w1R8VtiRWRi8LfglXJFgxsZtsR9O6ovoVIa+MyPnqx4bUSNjIGIz4T6E7EY1TPSXbi4qnGzTWhLk9sHSOpCrU0Z5o3J7WqxWchsd7A9Fvtrpa08504yf7lFNxFimaDeygWooPySfZLKbr8XYmVaeMMZhDTEFSq2Xddn88UM8NkRNuQu/LUVCg9CR2ruFOtqFM/+FnCOBmsFQ4shRbEP/KUcEylPCCFmdwP83FMgoX6Uug4QUKyn6VddyDyfHMmbDeb/SRk41cmIGt3wLiPZxRHQ9dr/ctwCd5OYTAdCt8NC3t+1zD8w7prIwXfyyZU9z4lXSvBVFcB2DWf2Mhe388ldsp8KnDNLdZRPklYPs1Jygj9xh+PS6lCWgVqXumjN1Ask/V5+6BhulqgRayfgYCsFHAp8qHu2hOZwEjr7qQHFlFM/BO46SWTUUcqAYhpk9wQkD6NnZRq6QBDIKaac0Zxvv3xWLzT6w98QTi05j+6DJuT2u9Q2oNsAK5qwLIIgHi54cAh0Utxt7qLQ21b2X3z1SGrw88n86b
+ 0KtdRren
+ 7GCOrnERU50LTiAmCuEz9jImR5oJzuvGCE9JWqMJC1LQopetaQTfGt1XZ7nVODVQreEEMppPdK2fH4KEmPnsFka2XtcWhTxbD3B+8y+qJwdMfEvJVevzTBH4s/4cKnEaKYomRJcXFbwkfzhViaROijspGpSKP9mJz3JyGpLbiUC2/rWMA27Nf2dRWvGigJbCK2fSKlLRCnOjm9vnW9XmrP97dfoypamrtcitfML5Yri+Huj5BVoIf1D4o7QLaCzPnLO4R4Erz9Oah/Bov0HdiyKJU0cLwNMnlLtaVIY8TmpC3rY/j0Lz3+poojxZ/TSQwNoCKBRcJFs6WTSIvWL5x77hlX6vxc8AkfNcRMbeccdNjdiEV92mdjyDcbbd0UepFM5CdDAlEsEKVKnPiijNFQpWqvlsqvBIKYk8qiQg9aSbaLt4v13yUJyA28QfnlhOX5Q68mxjNTtMH9ehp+T55SRLo2o66fBQio426rKXDDAJPdNV3HZzZ+vYVzDRvom9Yevvk/EfEpcMMtFRYBXXCnQnmVnzuskJXvXVmHAsHhpqo0MzQoZSkVfljWbb1DxFbIYiCS4SmfmQz8HlzbO49S3Vcpz6FBBq4n1SGlmv9uikBh5BEzzad2OJlEPnYAC3W+X4hHLg0FpJYzFCy9OIfUVVnQE/rw32JwT5+zg8/QAcZmeBvCZa2BS1wdA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,222 +134,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing the shrinker stops mid-swap compaction stalls, but workloads
-that free objects (app exit, large swap-ins) can leave fragmented pools
-behind [1] if userspace does not trigger compaction, or when swap-out is
-proactive and never hits global memory pressure.
+__zs_compact() always takes pool->lock for writing and class->lock
+before checking if a class can be compacted, which can be expensive
+and slow if the locks are contended.
 
-Add a per-pool delayed work queued on system_dfl_long_wq with a 10s
-delay.  The idea behind a 10s timeout is to space out zs_free() bursts
-(which are common) and compaction.  This, basically, replaces shrinker
-compaction, that triggers only under memory pressure and potentially
-overlaps compaction with heavy swap-out IO, with a proactive compaction
-that keeps pool fragmentation below requested margin (even on a system
-that is not under memory pressure).
+Introduce an optimistic lockless fast path and check
+zs_class_can_compact() locklessly at the start of __zs_compact()
+before taking the locks; once locked, the loop checks it again
+with exact counts.
 
-x86_64 QEMU/KVM (LZ4 zram):
+x86_64 QEMU/KVM (8 vCPUs, LZ4 zram, 64 MiB across 64 size-class
+buckets, medians across interleaved boots):
 
-Proactive swap (memory.reclaim, 16 x 20 MiB apps, kill half each round,
-4 rounds, 12s settle):
-                                    shrinker  removed  deferred (5%)
-  Post-settle overhead avg (MiB)        72.2     72.2            3.0
-  Post-settle overhead avg (%)        48.86%   48.86%          3.79%
-  Total pages_compacted                    0        0         17,886
+                                            before    after
+  No-op compact (2000 calls)               9.50 us  6.01 us (-36.8%)
+  Partial frag (4/64 buckets, 50 rounds)  11.75 us  8.68 us (-26.1%)
+  Contended compact + 4 I/O threads       10.27 us  6.40 us (-37.7%)
+  Contended concurrent I/O p99             4.57 us  4.40 us  (-3.7%)
 
-Without global memory pressure the shrinker never runs and 72 MiB of
-holes stay allocated, while deferred compaction frees 17,886 pages once
-after the 10s delay and keeps overhead at ~3 MiB (3.8%).
-
-Active swap churn (4 vCPUs, 512M RAM, 4 x 140 MiB, 16s, 3 runs median):
-                                    shrinker  removed  deferred (5%)
-  Mid-swap mem_used (MiB)              136.1    140.9          140.5
-  Total pages_compacted              220,864        0              0
-  Access p99 latency (us)              13.89    13.93          13.81
-
-Under active swap churn incoming swap-outs refill holes on their own,
-so deferred compaction compacts 0 pages mid-swap, whereas the shrinker
-compacted ~221k pages for a ~4 MiB difference.
-
-Parallel munmap (8 vCPUs, 8 x 64 MiB swapped out, 10 rounds):
-  shrinker removed:           median 8.84 ms (mean 9.09 +/- 1.62 ms)
-  deferred (threshold=0):     median 8.59 ms (mean 9.03 +/- 2.13 ms)
-  deferred (threshold=5):     median 9.16 ms (mean 9.70 +/- 2.12 ms)
-
-All three are within noise, with no measurable zs_free() regression
-from fast zs_class_can_compact() check.
-
-Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [1]
+Suggested-by: Nhat Pham <nphamcs@gmail.com>
+Suggested-by: Chris Wiseman <chriswiseman@google.com>
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 ---
- include/linux/zsmalloc.h |  3 ++
- mm/zsmalloc.c            | 84 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 87 insertions(+)
+ mm/zsmalloc.c | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/zsmalloc.h b/include/linux/zsmalloc.h
-index 3232bc9c33b2..a90079bb00ad 100644
---- a/include/linux/zsmalloc.h
-+++ b/include/linux/zsmalloc.h
-@@ -12,6 +12,8 @@
- #include <linux/compiler.h>
- #include <linux/types.h>
- 
-+#define ZS_DEFAULT_COMPACT_THRESHOLD	5
-+
- struct zs_pool_stats {
- 	/* How many pages were migrated (freed) */
- 	atomic_long_t pages_compacted;
-@@ -54,6 +56,7 @@ size_t zs_huge_class_size(struct zs_pool *pool);
- 
- unsigned long zs_get_total_pages(struct zs_pool *pool);
- unsigned long zs_compact(struct zs_pool *pool);
-+int zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshold);
- 
- unsigned int zs_lookup_class_index(struct zs_pool *pool, unsigned int size);
- 
 diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index 6e4caf264330..920ac07443ae 100644
+index e4a359fcfaa8..6e4caf264330 100644
 --- a/mm/zsmalloc.c
 +++ b/mm/zsmalloc.c
-@@ -32,6 +32,7 @@
- #include <linux/scatterlist.h>
- #include <linux/spinlock.h>
- #include <linux/sprintf.h>
-+#include <linux/jiffies.h>
- #include <linux/types.h>
- #include <linux/debugfs.h>
- #include <linux/zsmalloc.h>
-@@ -41,6 +42,7 @@
- #include "zpdesc.h"
- 
- #define ZSPAGE_MAGIC	0x58
-+#define ZS_COMPACT_DELAY	(10 * HZ)
- 
- /*
-  * This must be power of 2 and greater than or equal to sizeof(link_free).
-@@ -270,6 +272,8 @@ struct zs_pool {
- 	struct zs_pool_stats stats;
- 
- 	struct dentry *stat_dentry;
-+	unsigned int compact_threshold;
-+	struct delayed_work compact_work;
- #ifdef CONFIG_COMPACTION
- 	struct work_struct free_work;
- #endif
-@@ -426,6 +430,9 @@ static void init_deferred_free(struct zs_pool *pool) {}
- static void SetZsPageMovable(struct zs_pool *pool, struct zspage *zspage) {}
- #endif
- 
-+static void maybe_schedule_compact(struct zs_pool *pool,
-+				   struct size_class *class);
-+
- static struct zspage *cache_alloc_zspage(gfp_t gfp)
+@@ -535,18 +535,27 @@ static struct size_class *lookup_size_class(struct zs_pool *pool, size_t size)
+ static inline void class_stat_add(struct size_class *class, int type,
+ 				  unsigned long cnt)
  {
- 	gfp = gfp & ~(__GFP_HIGHMEM | __GFP_MOVABLE);
-@@ -1492,6 +1499,10 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
- 		__free_zspage_lockless(zspage_to_free);
- 		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
- 	}
-+
-+	/* Created a hole in a partial zspage, check if compaction is needed */
-+	if (fullness != ZS_INUSE_RATIO_0)
-+		maybe_schedule_compact(pool, class);
+-	class->stats.objs[type] += cnt;
++	WRITE_ONCE(class->stats.objs[type], class->stats.objs[type] + cnt);
  }
- EXPORT_SYMBOL_GPL(zs_free);
  
-@@ -2123,6 +2134,77 @@ void zs_pool_stats(struct zs_pool *pool, struct zs_pool_stats *stats)
+ static inline void class_stat_sub(struct size_class *class, int type,
+ 				  unsigned long cnt)
+ {
+-	class->stats.objs[type] -= cnt;
++	WRITE_ONCE(class->stats.objs[type], class->stats.objs[type] - cnt);
  }
- EXPORT_SYMBOL_GPL(zs_pool_stats);
  
-+static unsigned long zs_pool_can_compact(struct zs_pool *pool)
-+{
-+	int i;
-+	struct size_class *class;
-+	unsigned long pages_to_free = 0;
-+
-+	for (i = ZS_SIZE_CLASSES - 1; i >= 0; i--) {
-+		class = pool->size_class[i];
-+		if (class->index != i)
-+			continue;
-+
-+		pages_to_free += zs_can_compact(class);
-+	}
-+
-+	return pages_to_free;
+ static inline unsigned long class_stat_read(struct size_class *class, int type)
+ {
+-	return class->stats.objs[type];
++	return READ_ONCE(class->stats.objs[type]);
 +}
 +
-+static void async_compact_pool(struct work_struct *work)
++static inline bool zs_class_can_compact(struct size_class *class)
 +{
-+	struct zs_pool *pool = container_of(work, struct zs_pool,
-+					    compact_work.work);
-+	unsigned int threshold = READ_ONCE(pool->compact_threshold);
-+	unsigned long total_pages;
-+	unsigned long pages_to_free;
++	unsigned long obj_allocated = class_stat_read(class, ZS_OBJS_ALLOCATED);
++	unsigned long obj_used = class_stat_read(class, ZS_OBJS_INUSE);
 +
-+	if (!threshold || atomic_read(&pool->compaction_in_progress))
-+		return;
++	return obj_allocated > obj_used &&
++	       obj_allocated - obj_used >= class->objs_per_zspage;
+ }
+ 
+ static void __init zs_stat_init(void)
+@@ -1999,6 +2008,9 @@ static unsigned long zs_can_compact(struct size_class *class)
+ 		return 0;
+ 
+ 	obj_wasted = obj_allocated - obj_used;
++	if (obj_wasted < class->objs_per_zspage)
++		return 0;
 +
-+	total_pages = zs_get_total_pages(pool);
-+	if (!total_pages)
-+		return;
-+
-+	pages_to_free = zs_pool_can_compact(pool);
-+	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
-+		return;
-+
-+	zs_compact(pool);
-+}
-+
-+static void maybe_schedule_compact(struct zs_pool *pool,
-+				   struct size_class *class)
-+{
-+	if (!READ_ONCE(pool->compact_threshold))
-+		return;
-+	if (delayed_work_pending(&pool->compact_work))
-+		return;
+ 	obj_wasted /= class->objs_per_zspage;
+ 
+ 	return obj_wasted * class->pages_per_zspage;
+@@ -2011,6 +2023,14 @@ static unsigned long __zs_compact(struct zs_pool *pool,
+ 	struct zspage *dst_zspage = NULL;
+ 	unsigned long pages_freed = 0;
+ 
++	/*
++	 * Fast lockless check to avoid taking pool->lock and class->lock
++	 * for classes that have no compactable pages.  The exact counts
++	 * are re-checked under locks below.
++	 */
 +	if (!zs_class_can_compact(class))
-+		return;
++		return 0;
 +
-+	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
-+			   ZS_COMPACT_DELAY);
-+}
-+
-+static void init_deferred_compact(struct zs_pool *pool)
-+{
-+	INIT_DELAYED_WORK(&pool->compact_work, async_compact_pool);
-+	pool->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
-+}
-+
-+int zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshold)
-+{
-+	if (WARN_ON_ONCE(threshold >= 100))
-+		return -EINVAL;
-+
-+	WRITE_ONCE(pool->compact_threshold, threshold);
-+	if (!threshold)
-+		cancel_delayed_work_sync(&pool->compact_work);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(zs_set_compact_threshold);
-+
- static int calculate_zspage_chain_size(int class_size)
- {
- 	int i, min_waste = INT_MAX;
-@@ -2165,6 +2247,7 @@ struct zs_pool *zs_create_pool(const char *name)
- 		return NULL;
+ 	/*
+ 	 * Protect against races between zpage migration and zs_free() /
+ 	 * zs_rebind_handle() (only when ZS_OBJ_CLASS_BITS does not apply),
+@@ -2018,7 +2038,7 @@ static unsigned long __zs_compact(struct zs_pool *pool,
+ 	 */
+ 	write_lock(&pool->lock);
+ 	spin_lock(&class->lock);
+-	while (zs_can_compact(class)) {
++	while (zs_class_can_compact(class)) {
+ 		int fg;
  
- 	init_deferred_free(pool);
-+	init_deferred_compact(pool);
- 	rwlock_init(&pool->lock);
- 	atomic_set(&pool->compaction_in_progress, 0);
- 
-@@ -2257,6 +2340,7 @@ void zs_destroy_pool(struct zs_pool *pool)
- {
- 	int i;
- 
-+	cancel_delayed_work_sync(&pool->compact_work);
- 	zs_flush_migration(pool);
- 	zs_pool_stat_destroy(pool);
- 
+ 		if (!dst_zspage) {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
