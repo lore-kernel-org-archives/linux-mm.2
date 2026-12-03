@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33F74606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 635E6606A338
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pV1IeC7J
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BQAaNMXs
 Received: by kanga.kvack.org (Postfix)
-	id 7E3C96B05BF; Thu,  3 Dec 2026 11:44:28 -0500 (EST)
+	id 264926B05C1; Thu,  3 Dec 2026 11:44:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7BA596B05C0; Thu,  3 Dec 2026 11:44:28 -0500 (EST)
+	id 23C7D6B05C2; Thu,  3 Dec 2026 11:44:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6F8626B05C1; Thu,  3 Dec 2026 11:44:28 -0500 (EST)
+	id 179D96B05C3; Thu,  3 Dec 2026 11:44:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 3B9FE6B05BF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:44:28 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B56EF1A06BF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:44:27 +0000 (UTC)
-X-FDA: 85503244974.29.0522FFB
-Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
-	by imf22.hostedemail.com (Postfix) with ESMTP id BC8FBC000C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:44:25 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=pV1IeC7J;
-	spf=pass (imf22.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.75 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E89246B05C1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:44:31 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7A85B1605C5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:44:31 +0000 (UTC)
+X-FDA: 85503245142.12.A2C6541
+Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 6B18E4000C
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:44:29 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=BQAaNMXs;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf11.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796316266;
-	b=BPcn3kZCiTRxa/T1RVVlpRCM0rP7Z5M+RVX8L+0gr3MOHBX0uUGByMH7y6mL6cFdo4XJ/6
-	sncRBZCNd0lqidcE++FFLUyUvPRspKxqYRQlscKgbM+HPG8Pb5UGgiE1ItILYW20fwRmol
-	hNdyjsxb4+eNH+D3pYQnvkulgzRVZWQ=
+	t=1796316269;
+	b=BnkWL8Zzxf6LBVDqcAWjNGJOeeuLuTRGY3ikhR1Fa6gcbU1cyK4kMb88ZTr33XBerGfKMf
+	PQ82Ab/ru1uLz642Cx5vq1JKBSxbHTmgZomITNEA7YTaLA5CtFF2BsJaMOvPZj8Yvb1dwf
+	agrNK5eB2byWSG9UTNKV30zKwv58Zmw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796316266;
+	s=arc-20220608; t=1796316269;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cdSgugpkftqzOIkaqIninFyN6NpM7RgXI07YueRjrWI=;
-	b=KWqNPxczMJVAjaWurs7Gn+s25xHC9ieIfDVxUwRlsW7DSj9pc33881fmRscJTIE/yazcxW
-	6n4PWRMsopG2jHzhYkznUdIJIvB/cSdCPTb4CUtdZak8YlJjFpOvbvTkPerFpPhRAsun3R
-	NAaRWOqUM8F991BkCqYCDINV3ezNvrQ=
+	bh=DYQ7zJ50rb8VOoPYOra9GdI41CkUpWQlSUYJOOJtLao=;
+	b=sbKFJWpiAUlaDY6l65tuf7cqDqAwlDGqI9LC3UQ0ll6d67VWXNrN8QuxPCIOGtNGcesHn9
+	ExKpuMymnos9Y4zdkw85idFaAbvONLmC1bB0NzibD2fsPr4K2QaSrlXgqqDdCpbGK+FBH/
+	7dvM6+bqtVcH6Cve3e3gOZ0s/iIoiLc=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=pV1IeC7J;
-	spf=pass (imf22.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.75 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=BQAaNMXs;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf11.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.158 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=6klAZhcqi6Lxv1H5Iuh6bSjCwyF2IL6jR8nNZYpIyqE=;
+DKIM-Signature: a=rsa-sha256; bh=+yAiuIFYVr3+0OQE+cv2N59mSojKiu1LmTrb6IwrG3Q=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796316264; v=1; x=1796921064;
- b=pV1IeC7JpBer7uOdSandsRFXRd2puEzGidiYzg1Xep1Ih3JYdsBm3go/re5oU3m6KPAqmq1s
- a4LJWZDLBc5UCf1O8HDiZXtsnpzPSjeEcj50owrGzIdYG41sEWReTqfiDGX4M1Q9q708Yt0k5fG
- up5HhC0JNbp9H+moIavfFS+A=
+ t=1796316268; v=1; x=1796921068;
+ b=BQAaNMXsWMju93f/BC5A2eo9L/g2etIJJlHdsVaphuFnFo1Eo0mEf3Wx5paHIdwD53sZoO2B
+ AP1fP9iN7JxLylCzD0JpAHpTps6eGmYmSlJExec4PQgCWNPWTm076vQMZINeggyjRy1PfAjOhes
+ RCIswHH9KpqSjyXOz0C8U36g=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 73b05876c02b44f8;
-	Thu, 03 Dec 2026 16:44:24 +0000
-X-Mizu-Trace-ID: 73b05876c02b44f8
+Received: by mta11.migadu.com with ESMTPS id 1ae6939a54407a5e;
+	Thu, 03 Dec 2026 16:44:27 +0000
+X-Mizu-Trace-ID: 1ae6939a54407a5e
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -76,9 +76,9 @@ Cc: akpm@linux-foundation.org,
 	klarasmodin@gmail.com,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v8 07/14] mm, swap: refactor swapoff and add xswap_destroy
-Date: Fri,  4 Dec 2026 00:43:29 +0800
-Message-ID: <20261203164336.864691-8-baoquan.he@linux.dev>
+Subject: [PATCH v8 08/14] mm, swap: require zswap for xswap devices
+Date: Fri,  4 Dec 2026 00:43:30 +0800
+Message-ID: <20261203164336.864691-9-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261203164336.864691-1-baoquan.he@linux.dev>
 References: <20261203164336.864691-1-baoquan.he@linux.dev>
@@ -86,18 +86,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 6B18E4000C
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 4xacgxyrttynhqxs9ntrmef18j1xi5as
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: BC8FBC000C
+X-Stat-Signature: h8eyqbz4zyx33ko4hpdt5xcwduynew5r
+X-Rspamd-Server: rspam07
 X-Rspam-User:
-X-HE-Tag: 1796316265-508341
-X-HE-Meta: U2FsdGVkX1/20t1yznOLQ9+HUCPj6iRvMOFIByAdtRytKQwkuvTQUiAMkTUJLPNam3ASjSev0AXRKWXCbMsMpo9zZA1X5OAyHIEMYLxIgNAIAl0zkWiWJ3Z74D4A7fcJZD7MzoSjZrOdmljOcJ8pRxx2RkaVHoYZoJKBJXbd9j9UJfabLzXaoRIYSfYxQjbrkWHa3p4P8ht9lKhQ+VTQ0E6L/w7woa3JSv4+6xUxb86xnLxGwB5WvJPV09ITdNa/gd3cNJlM1NCiB7ZvL3B7BWqPkTrg5Z9EyRo4VmiRaEcQtIIOAxEnFmKACGsH11z6hPmLuhE24X1SS/ypGKGmUrAuamK99zmKQjKjmMvRPAahutKdKO1x3J38h0ofucAV3RyABu1I9lCoAta/zk67ybZI1mwKD+a28tPW9Rfa9YGuxruw0QCMjFxhU5+fCUImc6awtl+nPPcIDYd/AhIfkoyx968/u7zE+Ntp1G+qXlC0wp0gp9YZBI3W2B/AW6zFZqW5ZZcPd2KPCU8IjcNvVfzGx0+ZYhMIvyGI6uByulk/TcnA4/93c2ODa8Qv3so5SiciInzWAE6tdvtudbSQanlGe/6aXAHw0HUjSO92AioLzdSXtCLomaACWI9Pnxmp/oF+zuaWXOv1sKrHMNzQmU3NzbmeGa2Hdyh4GzWfgk3xgqPZIp2ydON8ZUKmw3LSlKVyJjNyWXhTBkdmTAk9iQn1zHCuUzoZi9XNsWb/HK1/m/0H1BFfQedp4G3rr7XRWgK7dB5DyD8Oy/ZTgek4hOjeTX6px9e/XvoW5mZmHgOhTUk/ZWNlaHBGKfS5juBTy2TzXKMS1wi3jx0AWH0TC9W9Gnk7BHUGop+IlOdDe90w7fAjrerLSsQv79ZaFaTSQsmhUdBTMFEQMzfyqTAHSF8g0jmAWHIf1BxZegl5bKcQWm7fmH8xoiE/uuDCrzWpiObihPl6RFHz73lIaYg
- 8VBvSAxy
- DGIccjD12Q08senDaMFvIY1GGQF2JjJDP2ZW1cB9SDQcQifJjV7CGXe1G0VIjTkLzFngqdc8Ua1a67e346igETFe27LIzoZFT+SJesowwfpZOlvktXniiSHN9NdF0/Oi6EBggTFyJNQV86RGNDpv1pIapUnErL0DVx3dKpOXvEQA4yF63fEutEykJSic8NnhA34YQEAwLeJU2Eqh42qB5cpTaQZfAEIGEpa3eJ7r81xadTTJKQWiC9VwVXlMdbCYmuOrpRsNzLWP4yx92YrXsXmkHjqC/zTovNOLSiydwBdlgVflopcan1dGiNXiyvqkZuFcPYPoE2Bc2TEzwKzUZkFXyPGNajh1tJb9E1fe4hXjHoXEaMNc4HhS1PnhHtJq9NRN+4ui+q8GRlFXb1GcEOdQHgta+RXaGouFDQNr5oEVa6IyPzmfZlGObjzGLavq9ZZ8MaJKeeLv91MxGifqLgg0fo1XpflqUTw6LZ3LctCBFW39q2tp5Hmrs+JcALYqg+wlAbIfXAhICYgoJNyRRWBhiRhhqGUdi0qN44W9U7qZjd1kyz3ItiYAyGQ==
+X-HE-Tag: 1796316269-166054
+X-HE-Meta: U2FsdGVkX18UkL6itPx7mW5aCjTgFxL019XiMv1AKfFqErrUDoVuugQNjkY24B9odR4RN+gT6qdbIlDwc97sm3MH9kVRuc6ew9WM9ZwMian2QoMTgiU210fhDbgey6+7ZAqU6sy3uIjKCAMlY7Qc8gV1OubNPMBhYCh+ErIu6A90uDKEhreboKxsUX1GmnTOwMoNkPYCl6iRhCOd2nGgPZgrsrKXU511Rco6U0b0bfcPuvC1e4Eg9GKmmCytKquw6cQWD43ZjhuH1nLSGIObIDn5Tt0AKYp4RL7sbhWb0Nife9NsWUp0cLLFgpHN96/1CJhc8o/YzquYWOcYdV33OaHKsR/1Ucys1+BEHFjrOHM2jSV9EU2bgW2B4bXr5WTx6mu31qSuY8kNP9mtOzg2U1KaAq7tN5V9+L4liVeAtQmkuKR5nd3Qs7KbNV2JXMyyT9VtE7lhbPe8J33U4Ay9PZWjWoezw5fdAK4FzyyuJihtO37RX4zdxoWyLVIrifFbeU4mOSc7HCTXhxQfYlACRkDKWxB1NFB4y48mgEESfP8pYj0TRpPkeDYU010LvDOrB3cWHrJAVqDt8kkoqz+Yjnb+vtmhz/LiSVwSluAkyplZ7jX6uoClRGFaDMFsJ/6QGpi1JIgpIWjw/5tsTvy+qHc2+HCWinxcrOWpuJafpBAa9rHVYko4COHXSgHA4vQM2UlE07pzHZKfVhzN0s8GsxyyNwQdh9MYzz16lIBBqHP6gL4ks056K3gdI7bFLY5Dkl3MuaSxCQtkvJ2OC4VW9UdYAGA5d4tEXtKqj/ISz161joKLPu9PKI+As5Zhde1QSRHP5PSAmSrELx3KTzZfjx3n1+tsGUvS46VaAKe3cI1zh+muM/cVgEh4XuLNURT0IZc9T/kjscOjr1Ii57k14M1b5GuJqsnZgOFucQZ0X96AOXjZGZK3IHDReLSd4HgHANI0qTLwNY4uRWoUcwB
+ 1M5yUTay
+ Iz5Z/FNGBunI9gBtjzE/rfLUtPxOP5ah9/dQ+VSeKQHD9e6ea9pMXPc05Im5Wfas8UrEbvroEXE56aRKD/tlV8CqMuYjJjYGtkoT7KycdxHEOos2Gv+mwa5VqQsz6Xl388Z/GO0e/WH5CDtbx76hgY9xlog+23RdOsEp1HsUjJJbK6teLQGwq8rlaja1rTfhaPt8iDGx5/oP3+ukJQk3utJeap4Feylwe9SsXV/XKK83Sytp2PMMPJSU08W0bVYWEWqQYwpHpLy5SsY90NDkjh/g88mMW7ybHVb+n4DfmXlkaXC8wy50D9Rn9ZSanOe/jRxuyHjvzBVcEwgtRKY+oRyp87Ns/0e8uwGLv3ABmKq8OwddDY2ybcG+2iQyiRHoljT16XtcyCm9YbMqjrSWUB6b0YoHw1XjRp8EibCGv0eTbA1u2RP4dKqyWUlRdWlcgy2s2vHn6Td+1wmx+ItMc/95een4+3nNvm7y7NVO7Eq9OQCN0Y/4+4asxSgcDKMudAVrokMjfWN3mTfJNZtcSaJPDebZPK4BdoZXL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,268 +108,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Baoquan He <hebaoquan@kylinos.cn>
 
-Extract __swapoff() from sys_swapoff() so the teardown logic can be
-shared, and make it work for file-less devices.
+xswap pages live only in zswap.  Without zswap, swapout cannot
+free the page, but still takes a swap entry.  So the device consumes
+swap entries without freeing memory.  Fail to create a device when
+zswap is unavailable.
 
-Add xswap_destroy(), reached through the name /proc/swaps prints.
-"xswap" is not a path, so the name cannot be opened, and "swapoff -a"
-passes it back unchanged.
-
-A real file or directory keeps precedence: only a name that cannot be
-opened (-ENOENT) is taken for the device, so a plain file is never
-mistaken for it.  The name is compared with strcmp() against the one
-name the kernel prints, so there is no parsing.
-
-Destroy is serialized with create by xswap_ctl_lock, and it refuses a
-device that is pinned for hibernation.
-
+Acked-by: Chris Li <chrisl@kernel.org>
 Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
 ---
- mm/swapfile.c | 148 +++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 127 insertions(+), 21 deletions(-)
+ mm/swapfile.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 4e598ab8da65..1f319e365b68 100644
+index 1f319e365b68..ba899e349e99 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -69,6 +69,8 @@
+@@ -4089,6 +4089,10 @@ static int xswap_create(int prio)
+ 	unsigned int type;
+ 	int error;
  
- static int xswap_create(int prio);
- static int xswap_create_by_name(const char *name, int swap_flags);
-+static int xswap_destroy(void);
-+static int xswap_destroy_by_name(const char *name);
- 
- /* Serializes create and destroy: at most one xswap device exists. */
- static DEFINE_MUTEX(xswap_ctl_lock);
-@@ -77,6 +79,11 @@ static inline int xswap_create_by_name(const char *name, int swap_flags)
- {
- 	return -ENOENT;
- }
++	/* xswap has no backing store, it relies on zswap. */
++	if (!zswap_is_enabled())
++		return -EOPNOTSUPP;
 +
-+static inline int xswap_destroy_by_name(const char *name)
-+{
-+	return -ENOENT;
-+}
- #endif /* CONFIG_XSWAP */
+ 	mutex_lock(&xswap_ctl_lock);
  
- static void swap_range_alloc(struct swap_info_struct *si,
-@@ -3360,13 +3367,14 @@ static void flush_percpu_swap_cluster(struct swap_info_struct *si)
- 	}
- }
- 
-+static int swap_info_remove(struct swap_info_struct *p);
-+static int __swapoff(struct swap_info_struct *p);
- 
- SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- {
- 	struct swap_info_struct *p = NULL;
--	struct file *swap_file, *victim;
-+	struct file *victim;
- 	struct address_space *mapping;
--	struct inode *inode;
- 	int err, found = 0;
- 
- 	if (!capable(CAP_SYS_ADMIN))
-@@ -3375,15 +3383,30 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	BUG_ON(!current->mm);
- 
- 	CLASS(filename, pathname)(specialfile);
-+	if (IS_ERR(pathname))
-+		return PTR_ERR(pathname);
-+
- 	victim = file_open_name(pathname, O_RDWR|O_LARGEFILE, 0);
--	if (IS_ERR(victim))
--		return PTR_ERR(victim);
-+	if (IS_ERR(victim)) {
-+		/*
-+		 * /proc/swaps shows a name that cannot be opened; accept it
-+		 * so swapoff -a works.  Only -ENOENT means "no such path",
-+		 * so a file of that name keeps precedence.
-+		 */
-+		if (PTR_ERR(victim) != -ENOENT)
-+			return PTR_ERR(victim);
-+
-+		err = xswap_destroy_by_name(pathname->name);
-+		if (err == -ENOENT)
-+			return PTR_ERR(victim);
-+		return err;
-+	}
- 
- 	mapping = victim->f_mapping;
  	spin_lock(&swap_lock);
- 	plist_for_each_entry(p, &swap_active_head, list) {
- 		if (p->flags & SWP_WRITEOK) {
--			if (p->swap_file->f_mapping == mapping) {
-+			if (p->swap_file && p->swap_file->f_mapping == mapping) {
- 				found = 1;
- 				break;
- 			}
-@@ -3402,20 +3425,50 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 		goto out_dput;
- 	}
- 
--	if (!security_vm_enough_memory_mm(current->mm, p->pages))
--		vm_unacct_memory(p->pages);
--	else {
--		err = -ENOMEM;
-+	err = swap_info_remove(p);
-+	if (err) {
- 		spin_unlock(&swap_lock);
- 		goto out_dput;
- 	}
-+	spin_unlock(&swap_lock);
-+
-+	err = __swapoff(p);
-+
-+out_dput:
-+	filp_close(victim, NULL);
-+	return err;
-+}
-+
-+/*
-+ * Drop @p from the avail and active lists and undo its accounting.  The
-+ * caller must hold swap_lock and have checked that @p is WRITEOK and not
-+ * pinned for hibernation.
-+ *
-+ * Returns 0, or -ENOMEM with swap_lock still held.
-+ */
-+static int swap_info_remove(struct swap_info_struct *p)
-+{
-+	if (!security_vm_enough_memory_mm(current->mm, p->pages))
-+		vm_unacct_memory(p->pages);
-+	else
-+		return -ENOMEM;
-+
- 	spin_lock(&p->lock);
- 	del_from_avail_list(p, true);
- 	plist_del(&p->list, &swap_active_head);
- 	atomic_long_sub(p->pages, &nr_swap_pages);
- 	total_swap_pages -= p->pages;
- 	spin_unlock(&p->lock);
--	spin_unlock(&swap_lock);
-+	return 0;
-+}
-+
-+/* Common swap teardown after list removal; shared by sys_swapoff() and
-+ * xswap_destroy().
-+ */
-+static int __swapoff(struct swap_info_struct *p)
-+{
-+	struct file *swap_file = NULL;
-+	int err;
- 
- 	wait_for_allocation(p);
- 
-@@ -3426,7 +3479,7 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	if (err) {
- 		/* re-insert swap space back into swap_list */
- 		reinsert_swap_info(p);
--		goto out_dput;
-+		return err;
- 	}
- 
- 	/*
-@@ -3466,15 +3519,21 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	kfree(p->global_cluster);
- 	p->global_cluster = NULL;
- 	free_swap_cluster_info(p);
-+	/*
-+	 * The device is off swap_active_head and no longer WRITEOK, so no
-+	 * reader can observe these; clearing them here needs no lock.
-+	 */
- 	p->max = 0;
- 	p->cluster_info = NULL;
- 
--	inode = mapping->host;
-+	if (swap_file) {
-+		struct inode *inode = swap_file->f_mapping->host;
- 
--	inode_lock(inode);
--	inode->i_flags &= ~S_SWAPFILE;
--	inode_unlock(inode);
--	filp_close(swap_file, NULL);
-+		inode_lock(inode);
-+		inode->i_flags &= ~S_SWAPFILE;
-+		inode_unlock(inode);
-+		filp_close(swap_file, NULL);
-+	}
- 
- 	/*
- 	 * Clear the SWP_USED flag after all resources are freed so that swapon
-@@ -3485,13 +3544,10 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 	p->flags = 0;
- 	spin_unlock(&swap_lock);
- 
--	err = 0;
- 	atomic_inc(&proc_poll_event);
- 	wake_up_interruptible(&proc_poll_wait);
- 
--out_dput:
--	filp_close(victim, NULL);
--	return err;
-+	return 0;
- }
- 
- #ifdef CONFIG_PROC_FS
-@@ -4114,7 +4170,57 @@ static int xswap_create(int prio)
- 	goto out;
- }
- 
--/* A name, not a path: only -ENOENT from opening it gets here. */
-+/* Tear down the file-less xswap device. */
-+static int xswap_destroy(void)
-+{
-+	struct swap_info_struct *p = NULL;
-+	unsigned int type;
-+	int err;
-+
-+	mutex_lock(&xswap_ctl_lock);
-+
-+	spin_lock(&swap_lock);
-+	/* Only a fully enabled device; a half-created one does not count. */
-+	for (type = 0; type < nr_swapfiles; type++) {
-+		struct swap_info_struct *q = swap_info[type];
-+
-+		if (q && (q->flags & (SWP_XSWAP | SWP_WRITEOK)) ==
-+			 (SWP_XSWAP | SWP_WRITEOK)) {
-+			p = q;
-+			break;
-+		}
-+	}
-+	if (!p) {
-+		spin_unlock(&swap_lock);
-+		err = -ENOENT;
-+		goto out;
-+	}
-+	/* Refuse swapoff while the device is pinned for hibernation */
-+	if (p->flags & SWP_HIBERNATION) {
-+		spin_unlock(&swap_lock);
-+		err = -EBUSY;
-+		goto out;
-+	}
-+
-+	err = swap_info_remove(p);
-+	spin_unlock(&swap_lock);
-+	if (!err)
-+		err = __swapoff(p);
-+out:
-+	mutex_unlock(&xswap_ctl_lock);
-+	return err;
-+}
-+
-+/* /proc/swaps shows XSWAP_NAME; accept it so swapoff -a works. */
-+static int xswap_destroy_by_name(const char *name)
-+{
-+	if (strcmp(name, XSWAP_NAME))
-+		return -ENOENT;
-+
-+	return xswap_destroy();
-+}
-+
-+/* The swapon counterpart of xswap_destroy_by_name(). */
- static int xswap_create_by_name(const char *name, int swap_flags)
- {
- 	int prio = DEF_XSWAP_PRIO;
 -- 
 2.54.0
 
