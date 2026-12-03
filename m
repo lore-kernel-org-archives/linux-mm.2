@@ -1,88 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEA10606A335
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E808606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lMwYrQV8
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5tdZUyi
 Received: by kanga.kvack.org (Postfix)
-	id ABB486B05C0; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
+	id 7648C6B05B9; Thu,  3 Dec 2026 09:39:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A93216B05D9; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
+	id 714A36B05CF; Thu,  3 Dec 2026 09:39:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9A8E16B05DA; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
+	id 5B6FA6B05D1; Thu,  3 Dec 2026 09:39:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 771076B05C0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D2589A7846
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:38:08 +0000 (UTC)
-X-FDA: 85502926656.19.983A068
-Received: from mta1.migadu.com (out-31.mta1.migadu.com [95.215.58.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id E4BE940004
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:38:06 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=lMwYrQV8;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 30C406B05B9
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:39:53 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E947CA0777
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:39:50 +0000 (UTC)
+X-FDA: 85502930940.20.68E4317
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 5E8531A000D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:39:49 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N5tdZUyi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796308687;
-	b=tQda7zk9ssQ1Jx4ZWet1WErQIeKXEq6q5kJ2ciDCIu6o/+IOVB7N85T2K1LCQL3B5nDdw7
-	OMW4em+MNIGyh6s2U/EyLZMUZyNHy/xI1+G7EhYFyKPgW8+tGutnaqFR7ZsG+o54S8COc6
-	M1TMCbhG4Nc9DUu3ynn+oMIV6VE1PeE=
+	t=1796308789;
+	b=GPF9UV2nT4BXeWIKMq8kKJDFRM7sbJM+x9NAh2xCBDm6nwoZ7W2ExyMbD9BzimJfHhAX9R
+	jlvkpZW6DXxLDKCR/P4fze6KFAJQq5hOkadYl4H4p2sFyD56rS6q93EyeBB1olgOU70yrI
+	BbZ79c0IZHLK8qBuXPxw0Xz1w7I40ks=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796308687;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796308789;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QDIEWsBToD2GpsIsKuzmOLj09XcVdR6wNbCNfgB9prY=;
-	b=BL0SgxIs07nK56bKGxPhyGUT8K04qZ/EPLyRUU7G8Dc4NTwomf2+/S9LnQ9udwKProhnHK
-	wZ/v0Xc6lP9LQoNg8UKblw/dr08PdGcDF4gZeV54OGEtdFD8eLW13rmvC4Kg8R1Ke+wHyU
-	8pvF+HoUwHDEZVM8nXfBLtUVoGSy9/k=
+	bh=08+eGcFNk13JfURg87YlLOO7rC5byqBuO5OCdEV9KvI=;
+	b=k3t+X8vcFephKPE8VSwnkH09ypIieCBDm6fg2oPlxcHZsIipUJUJ7wxpdqNcQoiWhB+2ZA
+	v3FQCiALtslPbG3tCuUy7zGKfIMGS9LfGbe3JFi0W9swO3eEt5fofQgM9J0BIC0lTheErC
+	iR8Lj07Lh+qz+5ZL2kQokeoWNXInklU=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=lMwYrQV8;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=R8aaK6AWLfc2KjwtpKq3NolAoVtPdG0ZzuYEfoShVWU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796308685; v=1; x=1796913485;
- b=lMwYrQV8aYmJk4P5mQrwlfnRQan7drprt0hGKUb3ViGmHvmZSDJDayeUXln3VJnYpyIU2jUM
- MejUF2oe/Mo5mzV40xRHPS55aNuOyGBZtsWDz7mEaZt5k0ldE2nTtCfI4+61u6nXyKapthHjuWD
- WE0vWD0JHZgOdSqtRjxToYeo=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id 35264847a82603e7;
-	Thu, 03 Dec 2026 14:38:05 +0000
-X-Mizu-Trace-ID: 35264847a82603e7
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 22:37:54 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: hu.shengming@zte.com.cn
-Cc: akpm@linux-foundation.org, urezki@gmail.com, linux-mm@kvack.org,
-	zhang.run@zte.com.cn
-Subject: Re: [PATCH] mm/vmalloc: skip clearing page array in vfree()
-Message-ID: <axF-wkau6VGK81Qh@fedora>
-References: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: E4BE940004
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: y4xgun4kw3ur5qzxymi55tei4wuxmxp6
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N5tdZUyi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B84236062C;
+	Thu,  3 Dec 2026 14:39:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506951F00893;
+	Thu,  3 Dec 2026 14:39:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308788;
+	bh=08+eGcFNk13JfURg87YlLOO7rC5byqBuO5OCdEV9KvI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=N5tdZUyiMtMexoEUv+P9AHIh827qWjlVP+DYgpi8FrqssAuIBgktvyrivTwEdxKc/
+	 Rn+mHaFkUou/qCdEg9Bz4R7XM1N4l93gCY+XpHFBM8JEn4VV2y7Ys5Dh0WtWIJo2Wc
+	 DmgwAIRHPPEWX5B3Paf0PS32SFj17eGiURxNKAmefjHSERUEoTzZLdy6BIo8nVsT+8
+	 TZvUjg49wQpOjghN1eBTelpj3n2k81sGTRYAjDLAvWidRMcCTpj0G4V8AHdN9JIxcF
+	 SoqLhS+iRI8q2rS0mLDzqKIs+liO3tpMtlXPJXxBJ7JomfjD8NJn2eK50VDtx4Uqw0
+	 cf0hXgEOIogog==
+Message-ID: <sashiko-outbox-247988@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 09/10] riscv: implement preemptible this_cpu
+ cmpxchg128
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
+ il.com, 
+ morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261203135328.32990-10-cuiyunhui@bytedance.com>
+References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+ <20261203135328.32990-10-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:39:45 +0000
 X-Rspam-User:
-X-HE-Tag: 1796308686-682300
-X-HE-Meta: U2FsdGVkX1/bD2L74CHBcw2njoWUa3O0dHGkOs6TBkDad5xKLg9UpkKoPA2CTWDA880PlcTInV1QTg5voj1Xjkij2Vm6lviZIDpqALrlN5A4TTWzjoO0poIvh+QxX7RG+Td4w7bcScd0Nd0jzINvNHiK4+l9DCTc8tAetwcjZyHcNeXZolpGwLBPw2Gx5EGOgahjpF4grCJ+YNgodEy40lvT+Jddk4KB/YxbrqMJhQmLKC2pvYsEdT+UyUi+am74dXoP1Hg3XGARBbL5Vl2OZOafD2Sj7amDGEppi3OSNfAwR+FtXB/lQuIjuWU8skAPKiPeM9CTT3XXLE10cifTBMgitiSgWLf8ti2IrPtUIMR11tAm6y5XRQ4pRMKb+eEzPegAEFyXvnHBTKrMc34CO0J6ONMZkiI4qLCKgb3SLeY2fuxaYng2oyCn+pQWsRb4y0rgIDa42dlmFxFHyqyjwjaWqAGRb3ghYTtrN2X6ZCdyQaax5Y4PNe4TdGjTrUjlaBU06eb/9IbXffT6VOTcQPxHs2DPm+Vxz06DJgLUCePUlA1QeawxSovPst7UjfxTUfQuPOYh4tz1tCZOAq8zTThwEu9K0QSfbdlD3NwwIrzm00bB5Wvxre+2N+RK0k+SiKSY9t0KcCvC3/YFlTk1dd95GUFijfb1YuuO0m1WfdD/Rs8zpAoh0BKSMRmBZXH3/P1WoW1uo1+dxJHM2mSawS/PIcS8VXSOqZFjIealvLZ7uXJHIMISRfFSJyW12rmaSJFpxo4E7xaUYoNn85ltxANEPf60SQwQSAEk4+xwFi8+JHf7TrCYrqYodBehfYavWTj/fX8XWqaT9T0mzV+SmrtcgZR3VckQlcJDgdTo+LRpLgd2Q5kFsGPM9nMHshSAF0Kfqrb+Yxn4obg74wHDjIIkFSKhnAB7JQ6l/wpvkY4OYUDlrDXsc8Oo4zIFKj4jGWudhdqPxAnMgvdzJxe
- kVdO9Lv3
- QlaVPTyenAyMO2C/Fm1MPmujISRo4bUPCdjrycCtXbu8IHHyPlnRrZ6IMbFT+jV92SeJGyBjr7/RVnCheRFsL9+37p5KU5nsx8DZ23tsrzkMjIwaDEsx3ekekSf20LVcTM0qm8z+thjIRl6DOlCfbqKi6KbrL0bciVWbtk6/LmO7fvNs59fu2KywHOssQ+KkiCrxk6vrOObsr+NVK1zNjjxFw31EXJtvKJXYHq496QKbCq2nLp73EgvSnq854frUzxNMpoD+QPsJwBj1pNWlPEVYmUd3wM5f5mIwO6dz6k2p1Co8N0apSJiP2OAYhtJcgwqVlLokryAFkGbJTRU0c+yCHqpYWSFl3FYjTLSiMTiPf6TP6EbEEhxkVGFcuk1DCWrWMhbNQoDLLZZk5jNlLdIBFKDG3JmqGzqBb/ptbKhrrt/LOBCRVRLbgOtLsml6OYwvR8GXxYIArgWrk+L8SbbSxYCw9Hw5ZRP/zl5oq4pGjrgsQlHsR1SKbooBGEx+RICmhXGX/ErEUObM6wNDZmdpxVqlsIdjc6QAX8gXhpUfJCz8nwhklVf8kai99a4drl+xu5RLfIUyhvxgVXexJ5KG45ui68P5ks5WA
+X-Rspamd-Queue-Id: 5E8531A000D
+X-Stat-Signature: fb9uyn7up9pdhubmtcjrkydqdgtm94n3
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796308789-627895
+X-HE-Meta: U2FsdGVkX1/jeJjCCDOfqjL/F4Kz7vhBg5SpR5LmzyFVIN+GIR0y+uHiKXq9PDKd1xnEHfIHxP5SwBoeH4a7ZmzQ3cvx//x/3jBmAUHIuU95bH8TR2V/gsNlgDKmZ2iqOpDj3e+9aV0EGkQ2KtcdiDr/WGrtlaR51/tY3OoLHOrqbDt1zpqS7gfeJWhN+9HCk/0CBDFfGO3v4SBKOl+WaoVa1j2rhdEej0+XFoDKhGOcpiXVAf/VAWlGYNziI3jto1w9kgd7ohlvBEWaYvmvb4II3oUssb7buzxH+i/U8ngdBdSoMGtb+vwhOKAd+vwZrW+W/agr5zC/+tblPgna1Swrn2TvGv+LNX4tTuLfDFui0jNK6uXPXhhF1T9JeHTk/a2dqIDqkGuVHD+iDTE2b2jhkand2Q8gkguMwxfOM2xEV5MSBusVuDKVrbOT3IQmwufWnPS4ga0bZPT2JDzUNWBJKVZtDUFkFsUI8hnqf5SNQtq7rNGEPGFtTP3GNOyEZ4HDla91OpCu72MHyay6EqTrWCgCfQUa9h41pHs6cSclqQ9uyX97rxI40ZO3nB2brTxKlXUwItcFO09LJZ0nlCfGRAFPQvUfiu8Xf9dRtSScUsj9xhPoPIHemSCEvTfhtVMuhlaWzF05rOmUHYSnCQpW6xO9Rpi+oYQ9j0GM6PTiXlCEU+4eqfgr3n+HS3C7ahB7IHIbP8zugSi5smknC1DCrhh6fY2N62TkTDi6EWSqADxpWQFhybZx2TN9JlUw60wPlEHTPNmmpzqfKM05Nab8Sw7eLTk1Pf9vv6TmNYT9XHMpzuoWHKiJ6Z9PkSVV00fqLidIhLd18acv5L+I1ZusDhv4izSuMffokB5EOfRqVi51fqkYsQIz6ESfT5W3MvTnKajYMse/6/9LbRCotOIvilLYGyiX3HrqhUL98MhF7aQV+pbn1K1MtyKfVjFUgcMqpSHznw83HPL6gp9
+ VAo8T126
+ ta4l2hS5EOdsdr9NR/A1JHtWX8vTqGX/zO9kZKVE1NguZiv29Dj62QeonkybUFEn4C0KsSE2zqhj4qflVhExeagYfBXCLzKHzoa7luVWlDsFF3/R3jRL+1rZPxWZVhXZMA2nQcGD8xU2+qkrVcK4J1XNMlFJPjs85Gyd6netSc2k3FohtRUOP9SVgsAknv21rD15KHuHx73peYqwUi9pLHuSqyKSrfnqmiVWALuPBeSP5xWrHjKuraKPUlMRJ0V2cTo5YHgO0nAfn+LmxkoJfUhLhy8UPnndk//3aDNlgspaXLfEgGx6fH3SVtXM25R0JtzZJfNFX23gA2vQ/vecp1nS3Q8yAQzUEnDrGihjpN4eScxM2TrP6KZisyy7yvMTUi+Iv+fSuZWbGu5ApGEHbHz6iryD8N98Ww/+8mKm8ziBtPwdQuQ9FvV0O6NIxIJQ+ekBNzsb8/Hqekr2oo+6+506BjHJyBWvi/ufbFler2T209hjfLIPeLEZyIFNbDK4Hmh+VkP50zR22yqonNVJgrnui2vBuM2JzXuXa9DziDlvrArfRDETS/9klSdF9GApVVkIs4xs7f/NinWfzGw0wg4SNN9VxsjjqyZqWUSPJV/ohwF601/MyPeekgXgqTGp6IM4YikHKwUOEDCAEvOX2tggHod5N+Khb3rDubeJuAUN3dZIQYnzmzQmJjHgONgcH3tadjr1JBplTPnI+6h9yzY+mC6d1KwfgqPuNq5sMRPL1GUjxhaGE18pstKkFVgcSfHQ3v/sq1f7OGb5TMt15QRrDe+MamrWlNlzXuFqo8MdUUizSOoWpHpfKQ1GfwRpEyxc6b46yNutQZJOFbRx7awFIC3BZk7PpokIQGlWdoAdglcybZ47zP57yOpLPx4hc6Js3lnctu2ue0iFYSykRsWRqUK1f9FMkzjuUhEt7/N4f0R2GC+195yzU5XPLBHEbeFstgJEQFUV5hyVre6Dcv+M5yQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -90,89 +93,68 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 12/03/26 at 04:55pm, hu.shengming@zte.com.cn wrote:
-> From: Shengming Hu <hu.shengming@zte.com.cn>
-> 
-> vm_area_free_pages() clears freed entries in vm->pages[].
-> This is needed by vrealloc() shrink, which retains the array,
-> but not by vfree(), which immediately releases it with kvfree().
-> 
-> Add a clear_pages parameter to skip clearing when the page
-> array will be freed. Pass false from vfree() and true
-> from vrealloc() shrink.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] riscv: __percpu_generic_cmpxchg128() omits RELOC_HIDE(),
+  duplicates generic
+--
 
-That's interesting, how did you find it? It's a very tiny gap, I guess
-it's reported by AI.
+commit b38800d13faff5874a8e355c1c5f3c4b3deddc6f
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-> 
-> On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
-> unnecessary writes when freeing a 1 GiB vmalloc allocation.
-> 
-> Note that Baoquan He's ongoing VM_SPARSE series adds new
-> callers of this helper. These callers should pass true
-> to preserve the existing clearing behavior.
-> 
-> Link: https://lore-kernel.gnuweeb.org/linux-mm/20261129150755.191662-1-baoquan.he@linux.dev/
-> 
-> Signed-off-by: Shengming Hu <hu.shengming@zte.com.cn>
-> ---
->  mm/vmalloc.c | 15 +++++++++------
->  1 file changed, 9 insertions(+), 6 deletions(-)
-> 
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index 320e981188c9..fa402bd38879 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -3541,14 +3541,15 @@ void vfree_atomic(const void *addr)
->   * @vm: the vm_struct containing the pages
->   * @start_idx: first page index to free (inclusive)
->   * @end_idx: last page index to free (exclusive)
-> + * @clear_pages: whether to clear freed vm->pages[] entries
->   *
->   * Free pages [start_idx, end_idx) updating NR_VMALLOC stat accounting.
-> - * Freed vm->pages[] entries are set to NULL.
-> + * If @clear_pages is true, freed vm->pages[] entries are set to NULL.
->   * Caller is responsible for unmapping (vunmap_range) and KASAN
->   * poisoning before calling this.
->   */
->  static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
-> -			       unsigned long end_idx)
-> +			       unsigned long end_idx, bool clear_pages)
->  {
->  	unsigned long i;
-> 
-> @@ -3558,8 +3559,10 @@ static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
->  	}
->  	free_pages_bulk(vm->pages + start_idx, end_idx - start_idx);
-> 
-> -	for (i = start_idx; i < end_idx; i++)
-> -		vm->pages[i] = NULL;
-> +	if (clear_pages) {
-> +		for (i = start_idx; i < end_idx; i++)
-> +			vm->pages[i] = NULL;
-> +	}
->  }
-> 
->  /**
-> @@ -3605,7 +3608,7 @@ void vfree(const void *addr)
->  	if (unlikely(vm->flags & VM_FLUSH_RESET_PERMS))
->  		vm_reset_perms(vm);
-> 
-> -	vm_area_free_pages(vm, 0, vm->nr_pages);
-> +	vm_area_free_pages(vm, 0, vm->nr_pages, false);
->  	kvfree(vm->pages);
->  	kfree(vm);
->  }
-> @@ -4643,7 +4646,7 @@ void *vrealloc_node_align_noprof(const void *p, size_t size, unsigned long align
->  			vunmap_range(addr + (new_nr_pages << PAGE_SHIFT),
->  				     addr + (old_nr_pages << PAGE_SHIFT));
-> 
-> -			vm_area_free_pages(vm, new_nr_pages, old_nr_pages);
-> +			vm_area_free_pages(vm, new_nr_pages, old_nr_pages, true);
->  		}
->  		vm->requested_size = size;
->  		kasan_vrealloc(p, old_size, size);
-> -- 
-> 2.43.5
+riscv: implement preemptible this_cpu cmpxchg128
+
+This commit adds preemptible 128-bit this_cpu_cmpxchg128() support on
+RISC-V using amocas.q when Zacas is available, with a local-IRQ-disabled
+fallback otherwise.
+
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
+cpu.h
+> index 5e7365044eae5..a9d8620417e1b 100644
+> --- a/arch/riscv/include/asm/percpu.h
+> +++ b/arch/riscv/include/asm/percpu.h
+
+[ ... ]
+
+> +static __always_inline u128
+> +__percpu_generic_cmpxchg128(void __percpu *pcp, u128 old, u128 new)
+> +{
+> +	unsigned long flags;
+> +	u128 *ptr;
+> +	u128 ret;
+> +
+> +	flags =3D arch_local_irq_save();
+> +	ptr =3D (u128 *)((__force unsigned long)pcp +
+> +			 __my_cpu_offset);
+> +	ret =3D *ptr;
+> +	if (ret =3D=3D old)
+> +		*ptr =3D new;
+> +	arch_local_irq_restore(flags);
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can computing ptr directly from pcp + __my_cpu_offset without RELOC_HIDE()
+be miscompiled on CPUs without Zacas?
+
+When this_cpu_cmpxchg128() is called on a static per-CPU variable in
+.data..percpu, GCC assumes arithmetic derived from that symbol stays
+within the object's bounds and does not wrap, risking miscompilation and
+per-CPU data corruption.  SHIFT_PERCPU_PTR() uses RELOC_HIDE() for this.
+
+This helper also duplicates this_cpu_generic_cmpxchg() from
+include/asm-generic/percpu.h, skips CONFIG_DEBUG_IRQFLAGS checks by using
+arch_local_irq_save()/restore() instead of raw_local_irq_save()/restore(),
+and loads __my_cpu_offset unconditionally even when !CONFIG_SMP.
+
+Branching on system_has_cmpxchg128() in this_cpu_cmpxchg128() and falling
+back to this_cpu_generic_cmpxchg() would avoid the pointer provenance
+issue and drop the duplicate helper.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135328.3299=
+0-1-cuiyunhui@bytedance.com?part=3D9
 
