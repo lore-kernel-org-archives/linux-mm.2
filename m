@@ -1,110 +1,136 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AC30606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8258E606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=OoSyUpEM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1vdX0WP
 Received: by kanga.kvack.org (Postfix)
-	id 90B586B05B1; Wed,  2 Dec 2026 20:24:15 -0500 (EST)
+	id CB5C96B05C4; Wed,  2 Dec 2026 20:24:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8E2D86B05B4; Wed,  2 Dec 2026 20:24:15 -0500 (EST)
+	id C8D236B05C5; Wed,  2 Dec 2026 20:24:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 81F896B05C4; Wed,  2 Dec 2026 20:24:15 -0500 (EST)
+	id BCA7C6B05C6; Wed,  2 Dec 2026 20:24:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 23C186B05B1
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:24:15 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id AD8171C3CA6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:24:14 +0000 (UTC)
-X-FDA: 85500926028.17.B0E8B32
-Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 11FC620002
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:24:11 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=asgari.net header.s=zmail header.b=OoSyUpEM;
-	dmarc=none;
-	arc=pass ("zohomail.eu:s=zohoarc:i=1");
-	spf=pass (imf31.hostedemail.com: domain of alireza@asgari.net designates 136.143.169.50 as permitted sender) smtp.mailfrom=alireza@asgari.net
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796261053;
-	b=eWVJP2vZlXzH5RKp0hQTgmI64I7qikoY7l780mObx/Lz2WWVfIX09kxgZ90fkBraZat+gA
-	823EPqFWijWIbLDcvjysWnMGIvjB51AzCe6XTI+R4fvzqW0tkPw5YdfObWIk35nn7RZ36P
-	PYDvKsEITT34I5BqxihQ94StaHVxYR4=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796261053;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 93CFF6B05C4
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:24:44 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D52731A04EB
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:24:43 +0000 (UTC)
+X-FDA: 85500927246.12.C82D93B
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 1351A4000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:24:41 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=k1vdX0WP;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.214.170 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796261082;
+	b=Pt/ia2TWHbp2itk/47Ijg5HSpEnFxRRM+xQhQdp2pdvzaZx8pIWMnw/NSMPtJuYHLSD1S8
+	Q4vh1MhIv9OpEiz2YidlayGdbSdB6GJRtTPypn1/JaOBdBeGK7Gd6np2P8Pzu7fuIpQXO+
+	30q/hSlLKriH2p+UPOjUOg8iv9wEJVM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796261082;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=stOpbKJR9rvvJYXmo7eGoixQS75g8r1c4iRt5WfX2SU=;
-	b=SeCJLqXwGudP4eZDfyj9LV2P5cyhoanJhrOS7a3T0VDYwIXUpPlS/3O7zZZzJwTEk1iod/
-	U0t9quGYqgF6Da4rJIlVq+Dhdi29tII6vXP6BXQKxDM6Dv8vWKZ3p4Ak8VyWdT0SCwZkWv
-	Pww0PO2TVEPUU0cYrp8CPglJgl9fzqU=
-ARC-Authentication-Results: i=2;
-	imf31.hostedemail.com;
-	dkim=pass header.d=asgari.net header.s=zmail header.b=OoSyUpEM;
-	dmarc=none;
-	arc=pass ("zohomail.eu:s=zohoarc:i=1");
-	spf=pass (imf31.hostedemail.com: domain of alireza@asgari.net designates 136.143.169.50 as permitted sender) smtp.mailfrom=alireza@asgari.net
-ARC-Seal: i=1; a=rsa-sha256; t=1796261041; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=BQAuN1EZOOLnatxn5I++rM3sU2WQoSNQwsvpoVvoQ/p05IyenJSNN052B96krmQ1NJFjYqUKw8PgU7SPC+qS+Ufp1OTnKDUm8gB9pG7cbabfFi5Ag94kPpxYJLuHca+k4DRlcqKXAFwIIjC1vQtSy/yO/BFuVS7csPT62y+yqV8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796261041; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=stOpbKJR9rvvJYXmo7eGoixQS75g8r1c4iRt5WfX2SU=; 
-	b=Cg/saayvuTsBWDeM/auHC7vqc6Slekmgjco9vWiMnIQiQRysac3a1VXO5fmUelKEeNFKOTfG2Ud91eoMtSvQvudC8LEYLPbbZnySxUNlN61sZEicGWMiwDV5F1wos4Ft+23tfefuqV25v9LnTyvVC2hpN2DtqANvw1/jESF2BKI=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=asgari.net;
-	spf=pass  smtp.mailfrom=alireza@asgari.net;
-	dmarc=pass header.from=<alireza@asgari.net>
-DKIM-Signature: a=rsa-sha256; b=OoSyUpEMoU9sr6x9q3oUU1tEpfL+7v73kwnWrBbogmRrkTc7nx6DFZgynEf5pQ/lvA4aybnRdLSw6EEk/1uPRmAO/pkd93heba/RYq48huTIcwzzaAvOpxFPE/QqI0etHyLsTtQSviz/JO907J0biUJytIk6HMD1jRZ8phtxqJg=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=stOpbKJR9rvvJYXmo7eGoixQS75g8r1c4iRt5WfX2SU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: from mail.zoho.eu by mx.zoho.eu
-	with SMTP id 1796261040407239.82189989196013; Thu, 3 Dec 2026 02:24:00 +0100 (CET)
-Date: Thu, 03 Dec 2026 02:24:00 +0100
-From: Alireza Asgari <alireza@asgari.net>
-To: "Chris Down" <chris@chrisdown.name>
-Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
-	"linux-mm" <linux-mm@kvack.org>,
-	"Johannes Weiner" <hannes@cmpxchg.org>,
-	"Michal Hocko" <mhocko@kernel.org>,
-	"Roman Gushchin" <roman.gushchin@linux.dev>,
-	"Shakeel Butt" <shakeel.butt@linux.dev>,
-	"Muchun Song" <muchun.song@linux.dev>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
-	"David Hildenbrand" <david@kernel.org>,
-	"Pablo Neira Ayuso" <pablo@netfilter.org>,
-	"Florian Westphal" <fw@strlen.de>, "Phil Sutter" <phil@nwl.cc>,
-	"Shuah Khan" <shuah@kernel.org>, "Tejun Heo" <tj@kernel.org>,
-	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
-	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
-	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
-	"netdev" <netdev@vger.kernel.org>,
-	"linux-kselftest" <linux-kselftest@vger.kernel.org>
-Message-ID: <1a23980510b.3d4752d5694007.6472714936139772114@asgari.net>
-In-Reply-To: <av0dwzvTBXXLqWCa@chrisdown.name>
-References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <av0dwzvTBXXLqWCa@chrisdown.name>
-Subject: Re: [PATCH RFC nf-next 0/9] netfilter: nfqueue: account queued
- memory and reserve capacity
+	bh=5HSfSvLa//CfBVH0hhFHTxv3wB6wVs82gac0sHka624=;
+	b=HOBw33gVLGjMvItwVRZWT269zXGXGmJWTmsQoAdwnMQOgrXT6NOn1Rk5C/Tu9Isf1SDXNC
+	EaXKZRsICSjynZGb+gd8C9G2r/lYRZql63jSApY70tNKLNKLPUgKAQarigPhPjmsHdsW7j
+	QyGRVnPR0EIkg1l02jRCXvCXPSRxUOY=
+ARC-Authentication-Results: i=1;
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=k1vdX0WP;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.214.170 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0464dd6b6so84435265ad.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 17:24:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796261081; x=1796865881; darn=kvack.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5HSfSvLa//CfBVH0hhFHTxv3wB6wVs82gac0sHka624=;
+        b=k1vdX0WPIvPjRBpwdy3nX/gUdAN/cNTstvLRG8mLgPrW2IGK0tsq5v9X34A7/QGUEB
+         469/vGaZ3IOtqumkR6Z0wDtdgbdU1SYmxZDuHgB5jKqt8nKKAb964o7xWw7xK26GaVZG
+         zH1Gl38ytDyDceT0Ep4ubZAmu8xYyBY64XmKl5aD2wOQktNe1jtW48VpxbYPj3bWiiJd
+         /psxSeLYNQE+y1j6uuuV87a0ERi0WQd1Yq2yqB4Bb7HsMQdwSha7MI38rgwu4Ls1e89U
+         ou/sDSCgAhjL6X13zvmwWneg0DH+vXOVUgwka7ouSyPY+C0a1skj/PFRdW3sSRUZT6mt
+         UXEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796261081; x=1796865881;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5HSfSvLa//CfBVH0hhFHTxv3wB6wVs82gac0sHka624=;
+        b=IWrhvGfwOMr2Q8oHzZ9DdEkDD6JAq1q1qRiudi/s6khRxLKpT7MwN1oicP098kGVHn
+         E6NBUUHx6yg+nSZA2/fl88PIgPJNp8IAM/73aD8QPuzs5SIJLK07YgCm8O3sAXjTphUE
+         6RY9xId379dRh2o1fUjNB2u5Sq0GPVZyA9Mtq2DnnusqBhNDEuYKJLNFcX7aNrXZ5QEW
+         rUQuu9QZoclW7+cqbLU4CBln9/nWRBaQLHTqVDcwQbDmt223t9aQLwafgTkdNANzxXfh
+         +CRQd5Ql+yQ4di05DCL2kloLHCpd42ZNUoMcU8QFXRPwsUCe1cckA0wtDa0z7wHuUmha
+         9hXw==
+X-Forwarded-Encrypted: i=1; AL+hErG8tTviWh0wDyBvlG4+3GtwYuRFA+up7MR0ZLJL6aUaRzYdBNdIC4Cv+WjvuMZueq4pEoIH7CPsfA==@kvack.org
+X-Gm-Message-State: APuU4Z9c/DMiBSvPhP7WrxRgpvaYlIxjxxfdld4oOlVe4lm62htbXiFM
+	APcY08Rbao5f9DxR13DvqL8yoq3iv4wJXeXR6kAmBs3hbyVE9M/Y0MJW
+X-Gm-Gg: AZFdTZfbkwIPm5v8+/ZApRvR8f6GPHPjwqXCSe9N3vOZk3Civ3xBxr9wvGP2tSjBHlB
+	odpi+NKc6xiod0BcC1unhQrVe9LQkimjp59o/ok3AlapDnaQCM87n2sh1xI8fo+3YX7ZwRVNEl9
+	OJM7nW73wXNktovUDa2an5s0imIehqSIYV07poh34tlM6+28VBtt9Trcb28bMeahdkC9RFyQ3GK
+	Jn23g0YXQNotoziF11dRwWl8gWkSTI/zyeeSeR4n7urUY/szqkp+Pn91pEUQ15XIwEz2Vux5Y21
+	C/yO+KC+Czui6lphhz4x1FHU5cEmGmAGZ8TZ0eNn7PGXGT4hiN+/jIkjMC8pmLBGDhkt3c/vb3G
+	O5zDiNAGJ3fEfyonBMXYOzWAmBV48X55+nqwQAqPDWymJkMnHHGiM2LhDGw20rsSN3JIeKM3+aC
+	nR2T+p0KA+xUFiOi8wIfLp7wlx+O7ooj7tqmrS4rP9g5NwR7IXx5M+HLXhNjuAUGM/T0y/w3pVs
+	XO0495iss+x1RuBsmXaPoW8Nl5Zam8xSAmvOlC77OKoVTXlh/T9gZh9y6NHPdhR6jXj6iJ3yeN8
+	lkQdrLxQ7DEdat8hbvdkp3rWiQAJdTZ8L3upEedos2c8bVw0wydlvoS/gjeTklIcEKtqHeuTgP3
+	v1raVag8G+G0HUVjp2kIddnI44zJBYO2s2g==
+X-Received: by 2002:a17:903:2307:b0:2f1:9012:79fb with SMTP id d9443c01a7336-2f190127b52mr14859775ad.7.1796261080588;
+        Wed, 02 Dec 2026 17:24:40 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f18c0cc955sm9152925ad.29.2026.12.02.17.24.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 17:24:40 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 01:24:39 +0000
+Message-Id: <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
+Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
+ Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou"
+ <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>,
+ <benbwgardon@gmail.com>, <bpf@vger.kernel.org>, <linux-mm@kvack.org>,
+ <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Ben Gardon" <bgardon@google.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Johannes Weiner"
+ <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Shakeel Butt"
+ <shakeel.butt@linux.dev>, "Roman Gushchin" <roman.gushchin@linux.dev>,
+ "Tejun Heo" <tj@kernel.org>
+In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
+References: <20261202210415.517651-1-bgardon@google.com>
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
-X-Stat-Signature: jc46fjfubf1rkqq786uays43kfegnigg
-X-Rspamd-Queue-Id: 11FC620002
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796261051-593303
-X-HE-Meta: U2FsdGVkX1++AKwtkU/ACVqCInFR+hR1IlugbJZZsWw/Ki9T3O1R+KmCD4F7dcM+Zva+WOiAWyvZflJh4yx7dj9XbSjLuaKLMlsNUdgUeR/DNfvmB/aeKDmGRenwSxg0ksrEFfPRyBCAfNDEbzhpbXORLVvWQR9spf3GqpturWfU2o/SLJhjc+Ipp78L414O9fcXn636h4T7ycORO3kgT7psvkHleyIr8UMZOJ0M3DL8i88mdzqVonrIZ0iVXVaxxkE+huvNmkCbH1F9jl6oIFH6BpiVWEWriuStP7ajQvy19C2Al5IIbg3Y2jOoj8Pm5gqnsadEzOAVrrKHtwtoYqwN8QvvOjvbiHDYRT5SfhB1KO1YZSAhEDCdaNabOlvwskEJoossn5xmHKavrPZrEizoWjMBNez368PVjUp1fUf2+W5mRDZU+O6nXO93FyMOVrCHhq8D89UszAnQWf46tI81Jq9g6NGELmENl+kPIgPFDrQuNe0Ps/ZRv09hSgHeJr/Yng0LMWCpkPTSKFzM2LefZ946UH77iO9tKlXCaZ1Wj5MECvdRhqy4/jKGkZhsjo4mXED6Oil4Ya0NyJc2bDQ9/LKcZ2sQEgNHKbIE5QCnuETPkAVwcQ/Qvz0tLdEcqE1tZkGi6wWVIx2LnPWFSlZv7VzxEy10BgfWRn+MJIkD5eDUX85j4A957VnQ4u4CCu/TCrCjKh3xFrnvXHHIW9clNOdWsj26w+aQO6j31dzBSomj6eXc4HEMhBB4ST7/6FxuCT9GwHjZ0oioUMVnTP5l40DBCquMI2ikVRr1pELPP6Q9caw7cjntRzp7hYWqqAStV6PVBus763lfLQCCQmWv3KxuMunBCMWjoglMDm2WCwGolu9HGoPSLK1NEwIzDU62VK/zYdLXWDBWeQAKZj8Io4alzpEBaeb+Wiw40RMto2bJDxtP7EH0X2Byklhrj3as9trS0eUT4eWpkJj
- pmbnwi2z
- ew6cGKQHmtxs/Mbv7A4GbXfaPXl2owTtRH181nm/Uhn88rrpgTezRmTz3ZngDlseSJwLQW9SmSOCi1K6pKjDjuozeqpU40d23vuJUzRLMrQYV597EI3UAfGp9aJAYKR68yvP7QSfCRaQBrJDHlhq3poSE5KP1Yz0vaYLLoc/421LPNnRa5vrH9DKoIrw+bKlwTmIX6EhlFTCtF/TvQ2tYaF0WN9sL5HNly02DT3ST4MEHb/xAz01Fs5ODeYsRKbGSfvYKlP4OXbTfoIZIphpFI3CdrVHH5NZPHQDM1fwdWECW/Grwi3gLDC5vSJQd9p9t3gtYgUcxUhc+JhiScBtHB6KaS6qd9ZZ1Ulbrm73GXl7+pvnPF+CHh3mmx8/cjSEXKfXr3axniLIXBXrq2icXx09eRK3K6UpXhbej5UohSaS51OpT8d4LzTjqyEPEGVxXs4CEkCGjCsp0XPJqMFfrLvzK/3Asne9c7JtEyYC830tZtcDY/sNKoUEt2aHw63zEQssrovq3+t+aR6Fo5NtBUCm6qpnapO/teZ7RLpYtWqoxxcomnBydXOj/B4gKM2uDRAxzrs2o9rlfjom0OickEGhA5z3FRhNSxRhasIK/T3dIrvJ/y+1AZkAhL/oc/qw20YRoQ0yFBJ6DIESoJyMXMAJsQC0/z5j+jDXzuIW+GBa/mBmQ7WYRyujntqrxFbw95YCi8RnDGZPOBlAp/Aq7zX9n/BDUHQcKoM2RXJtLBrCz9Fx+mdkCUm+Hs50Af6qUeSTyZxRnnGKByawIn4Y1I2DSFIM5+XKrxOurs/FAiJ6hqLIiEzCM3ko3nK1RpNEUs3O1OqYWiQIJ2qHg2o0mtf8pTnzl4ar4P40k+D+yFJbQUx8Pl2/msAaiuygURcOJ0OCoOZtAoydZWIUVBUJyiQSmC9aC4MoG/aS1
+X-Rspamd-Queue-Id: 1351A4000B
+X-Stat-Signature: zanx5zaok9d3s7f5yaowniceu5tj89f1
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796261081-573992
+X-HE-Meta: U2FsdGVkX19keQ+SjCdHNZw8ZvYsgS5fV5YeQZCZ7+gjn0Gji7U03J4XMZedRaF9TV2h0ovE3upDezbPQwPLWfFHY17m6MmouBiqN/gi1KIV7l3l6T1yjRNZsnSK6sTPCRhcGcgToXeERrK/Wv8ulhFFAD7QeeISEsVmMPNUSd1ICJagJJ6ZSsJuGm62r8lsbk1oB8AMts2za242dKUjZeMyhEZNb3PfHSMbApTiAl6FnbDTbXs8u6FuEw0580qbCrCu6bGf/nfYLmbB7SsYyN76lBoe51bhut6fFIBWIlaOFpAF0fGE0tz8dpROCYY2+xfs2YUDqdk5rGvDwhGHzaT5iUZUH/0NK10VSy+xqoLzQQrnd3gxlsomLJZL6wP/C8U1hHip8+ap/bryMlx5Nl+W7MH2NuNsEpCfbc1GxYbHy+MgC7XtnEC1RIg6FfMcJGoKzIkVV9n43SO8yhLJSIgFiZhN6jJeqYwHW7mBhPWhajUt3g8homcQvI+InXxYeYyFxRWSq1pkLoBoC5BJZlTPfLPKdD33A/Bo4sTqyOCb5QEt0rswuS90RxprNpGQh3PxeE+Jq7G8iOXg/hFfA55htqmyRawAXe/Pq2vKpZo/9a7Ghn96afFcLe+heodhtMRXO2eZRXtvasWYxpSaHUrMbT7X1h5/PMy8PeHyc3Un+urNThMGKTmEHxBBiHa+RcZmNzlWtKtxpOES3qC4pxDUaUojusIGWkP6IzpTsn+4Aas1awHpk2kxsG1BOFzDzfOE4P3l/lvX5sDQMhv1KZdWq2zzJiZgYSDGR0XVOymW/KMcmiI2BImriCJulzOsoHuP4GitOVSJpKGd2nMk3/rpw/Lq/l9wxa1JQ8405rQZH9k/zqA3DLYhhGRB0gIkMhPHqFoAaUJ4YDa4mxgI3vfdjyYfIfkswXUavSEbbaAWpIVgxk1KscUaO1TZEd4x/YVZHuAweReAmcLrU0N
+ z4F54vBO
+ hDgz0fbGvbsWDLb8EpdJdO6QnOoYkG6NgeEsDuwsFjYee0vSw7r40zpm1xcfXeCtHnMXLTvtZt5fhlD+wyfWtW0rQ678MGFDTqYp1BjzHG5xH9F+jn5L29U1qP0k8YWI4P0kqzpRvijxzGv6IpXk64+SGIm/Fxeoo67IMIqZPnh8KoM1uW/rE42BjAlarlLe/Nnd/mLlhLOYf2zLPB0qj0y5I8Qgby5+jqUmWktAZv/WxQKLFem89watSb/1SqoNS2mYp+WYVuVVAuEiO+UxdgP+tdy5P21EZi9V4CNHHYr6GItnbZ0v6qwR1heHCkdv0+9HmPcNIPZtKx75u/mlcGthMBOjiU50vH+iZ+L0X+COta5F1/T+lB4WKjbeyEzH2L1eCe/P/WEtQ+VwVJx8HymYcx2Wp/wmy9h93rj+NolRugnfIQjuT6AhIFIxzbspDPjf8Kh7+i6k+kKmcfdyergz7FQbQl4SdJCl5x8gW95Rz1v/3QPQpb0KQbtqqd+PyEGN8jozah9mJZY0VEbJQhekwue7FzOBsYivWMUShagDMAMj+VgzdaMj4ilcPBLFMEXG2h9gaBb+uoI+ScJJhF1rGAl3ADgHkhM05nRUeGBxEpFElUrwlMVknzh5FCNvuXdMb7iOH+QevsXxTdWP6tie4kBQ+R0v3XrGBQ5m6Y/ZQX+yTsy+wPd9l1XaNeFpmDKKjfnWonq2nK5twZHc4mucFX5gzGqPQVRnPG3FAANdTtEm10DYSBcg+iOnmL6n9HeMwOlwhHlxd+SXkqBsSN9fzObzJaoueF9bokRJJoTI1nVIk3V1Y0tWKONmTE5PZKkXF
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,80 +139,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+On Wed, Dec 02, 2026 at 01:03 PM Ben Gardon <bgardon@google.com> wrote:
+> - Patch 11: A systemd-oomd style BPF OOM policy example and selftest.
 
-Thanks for looking at this, and sorry for the slow reply.
+In v3 we agreed on a production ready policy that users can enable
+without clang and kernel sources. Roman agreed in for v4:
+https://lore.kernel.org/bpf/87zf5x1tqx.fsf@linux.dev/
+but this v4 still doesn't have it.
 
-> They would just need exporting.
+On bpf infra side we added support for struct-ops in lskel.
+So there are no blockers to have builtin bpf_oom policy in vmlinux binary
+that just works out of the box.
+The user should be able to load a different one, of course. Ideally signed bpf.
 
-I'll try obj_cgroup_charge() and obj_cgroup_uncharge() on the objcg
-captured at BIND. On my base, the helpers take a size_t but use
-unsigned int for byte counts in the per-CPU stock. I'll check the
-largest charge and refund, and what happens if the owner cgroup is
-removed while the queue still holds a charge.
-
-> most of that memory could be reclaimed.
-
-Agreed. I'll try allowing reclaim during queue configuration and check
-that a failed resize leaves the previous configuration usable.
-
-> the excess doesn't have to come back as the queue drains.
-
-Yes. On shrink I'll keep enough charged for the larger of the new limit
-and the bytes still held. If those packets drain, the surplus can stay
-charged until the next configuration change or queue destruction. That
-lets me drop the refund worker.
-
-Thanks,
-Alireza
-
-
-
-
-From: Chris Down <chris@chrisdown.name>
-To: "Alireza Asgari via B4 Relay"<devnull+alireza.asgari.net@kernel.org>
-Cc: <netfilter-devel@vger.kernel.org>, <linux-mm@kvack.org>, "Johannes Weiner"<hannes@cmpxchg.org>, "Michal Hocko"<mhocko@kernel.org>, "Roman Gushchin"<roman.gushchin@linux.dev>, "Shakeel Butt"<shakeel.butt@linux.dev>, "Muchun Song"<muchun.song@linux.dev>, "Andrew Morton"<akpm@linux-foundation.org>, "David Hildenbrand"<david@kernel.org>, "Pablo Neira Ayuso"<pablo@netfilter.org>, "Florian Westphal"<fw@strlen.de>, "Phil Sutter"<phil@nwl.cc>, "Shuah Khan"<shuah@kernel.org>, "Tejun Heo"<tj@kernel.org>, "Vladimir Davydov"<vdavydov.dev@gmail.com>, "Zhang Jiao"<zhangjiao2@cmss.chinamobile.com>, "Song Hu"<husong@kylinos.cn>, <cgroups@vger.kernel.org>, <netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>, "Alireza Asgari"<alireza@asgari.net>
-Date: Wed, 18 Nov 2026 04:38:43 +0100
-Subject: Re: [PATCH RFC nf-next 0/9] netfilter: nfqueue: account queued memory and reserve capacity
-
- > Hi Alireza, 
- >  
- > Alireza Asgari via B4 Relay writes: 
- > >3. Whether the proposed bulk reservation interface is an appropriate MM 
- > >   interface for this use, including the explicit restriction of charged 
- > >   growth to 64-bit kernels. Is this compatibility tradeoff acceptable for 
- > >   the initial interface? 
- >  
- > Hmm, I don't think this needs a new interface. obj_cgroup_charge() and 
- > obj_cgroup_uncharge() on the objcg you take at BIND already deal with root 
- > ownership, reparenting and the kmem statistics, which is most of what patch 
- > 4 reimplements. They would just need exporting. 
- >  
- > >4. Whether non-reclaiming reservation growth is the desired failure policy. 
- >  
- > I don't think so. A long-running cgroup usually sits at memory.max, mostly 
- > with page cache, so resizing the queue would fail with ENOMEM even though 
- > most of that memory could be reclaimed. 
- >  
- > >Increasing capacity obtains the additional reservation before publishing 
- > >the new limit. Failure leaves the existing configuration intact. Shrinking 
- > >preserves queued packets and retains page-rounded backing for the greater 
- > >of the configured allowance and outstanding saved charges. Excess capacity 
- > >is refunded as entries drain, with refund work serialized against resizing 
- > >and coordinated with queue destruction. Refunds settle the actual memory 
- >  
- > Keeping the charge at the larger of the limit and the bytes still queued 
- > makes sense. Otherwise one could shrink a full queue, charge the refund to 
- > another queue, and leave the old packets uncharged. But, unless I'm 
- > mistaken, the excess doesn't have to come back as the queue drains. 
- > Configuration already runs under the nfnl subsystem mutex, so if the excess 
- > is released at the next configuration change or when the queue is 
- > destroyed, it looks like mem_work, mem_mutex and mem_stopping can all go. 
- >  
- > Thanks! 
- >  
- > Chris 
- > 
-
-
+pw-bot: cr
 
