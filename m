@@ -1,112 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE0AC606A6B8
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 21:20:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1AE5D606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 21:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUzRQofG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XPB7rl24
 Received: by kanga.kvack.org (Postfix)
-	id E68CD6B00EF; Thu,  3 Dec 2026 16:20:57 -0500 (EST)
+	id 3215E6B05B1; Thu,  3 Dec 2026 16:22:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DF29D6B05B1; Thu,  3 Dec 2026 16:20:57 -0500 (EST)
+	id 2D1776B05B2; Thu,  3 Dec 2026 16:22:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CB9FF6B05B2; Thu,  3 Dec 2026 16:20:57 -0500 (EST)
+	id 1E7CB6B05B3; Thu,  3 Dec 2026 16:22:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B12E6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:20:57 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2B9301C224F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 21:20:57 +0000 (UTC)
-X-FDA: 85503941754.10.3DB4429
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 7976B80007
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 21:20:55 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUzRQofG;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 9EFBC6B05B1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:22:08 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 28994160143
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 21:22:08 +0000 (UTC)
+X-FDA: 85503944736.15.43D15A7
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 983141C000A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 21:22:05 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=XPB7rl24;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf18.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.10 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796332855;
-	b=dJryXNvqk9EPasl6QIYzvAN4ZDU0mXgesiIh7Af2WlsLmuQy2M9bBcjKW5hZjO6vdSCncJ
-	5nPZMP0V7VLRUR5zY941uQdx9/yWFyvthotEpBI30qxOCfF6KY5uMdztkY8LUE7vHlHFeD
-	Qgen1bzdpFai1dNZsCFgrpO/xMC3GRI=
+	t=1796332926;
+	b=nve9TRRuT+wqB06Sb+iIZ6BV8G7ZS6Q9GOh+wDn2e/m7jiVZP0WPZtE3r26KG7jYBFJzp2
+	FjYc6WGgbWaWNashbtP+tbyTHmWWOKo/Pncs0mIn6z6HkcLHF4oBFfisc9ATUUzihD7xMk
+	9viEXwgPQPCCrIz4RHNkcVsJ2bXR9b0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796332855;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796332926;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iyNt9q2jgFAvv+ssxRpCSWB9Jils8OkCwSiXj6SozZ0=;
-	b=CdZtQ4hqBo3wjRLQ9P0fKSLnmEPmmIfv79kTiG/oBqUtCwtRlKbRgyFqaO07SCoo17q4DK
-	ModkJ0Pwdnjx8XEWUfhN5DwlPCDXo3eIIEo9Z+/ILHUyx0rqb1aaC9lBiypKtB8bhznL8E
-	G9nygKz7UMp26SGbXg1O+Ftw8WbMtlw=
+	bh=/Dfr309PJPVKd2zeZJhB7/c6i3XmqHvnRITImPTLFPI=;
+	b=5FOf7vNUsW0Hadmh01cgkGq6ptl8VZmbDRbUo4PEiV+RZXk8NuFxsJ9pzFD+LPvVtX4Cp2
+	sLpiDbgy+tzVssRImiFUDgujCGK2N1bIm0K6utYwSrCvpHqIvfxwWnEnk3CkuXHlpzQXpv
+	2sAitdLuCe2zbHgzreyHQb7t34KwdVI=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cUzRQofG;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7D18E42B72;
-	Thu,  3 Dec 2026 21:20:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 970821F000CE;
-	Thu,  3 Dec 2026 21:20:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796332854;
-	bh=iyNt9q2jgFAvv+ssxRpCSWB9Jils8OkCwSiXj6SozZ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cUzRQofGIjQZALx3APMexvKalLCf+2Neq5tylYHE1p50mfLhmXvQ4pfAeh8BFqrvi
-	 ZwjgFI/oMr7/57FVY/bK+hGLNGnBQBk2NGqgLKo1rYGSfSiHKMb+b5mUKNynRS0EEz
-	 tfaddD2ADoLTGtkFSsU2lU9/3vFoQUM/SDdVq/EdBqaWGM3gngTbEW0OxrAOsoXPug
-	 ceZkdFzGmjwUfMlipISYwKS6NMXg2BDD9DDpbHoTY78bsk8qSSJRj8jnlBWs48Vni/
-	 b89T+W/MjR9bVym2QZ1VXl9P/+V6wu0Cv2ku6QmdXE6Gm6cYiYk7fhy63O1tcxJJSC
-	 dY2/0gYkEWCNA==
-Message-ID: <sashiko-outbox-248681@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based
- operations for MGLRU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
- Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
- Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
- Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
- Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
- Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
- =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
- Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
- Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
- Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
- Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
- Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
- Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
- Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
- Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
- Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
- Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 21:20:52 +0000
-X-Rspam-User:
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 7976B80007
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	imf18.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=XPB7rl24;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf18.hostedemail.com: domain of daniel1.byrne@intel.com designates 198.175.65.10 as permitted sender) smtp.mailfrom=daniel1.byrne@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796332926; x=1827868926;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=/Dfr309PJPVKd2zeZJhB7/c6i3XmqHvnRITImPTLFPI=;
+  b=XPB7rl242bkpjrjC+mGjdgW+TTHoQ+JkAxBYMO0hu3uYVIVAuuUuXz07
+   cAJDhjNcAL2QG31LNcRFxS19HYy4gU2S3Alln/u4O5eqyNN+TzKhWMa9T
+   AbwDD9XNMjVT70wJOojGT8G6WTV6sl1N1jX13FHooEUxhlKKvvlKqOFGM
+   mdltsSP6oDT/+F1+tEMSKD+w9gDXqXBnJb/6AxRCjx1jJbsqxqtn30oJx
+   jfI4qW7MNpgccFBjqv3Rnsn67DGVK77lxpXcU4Gg1Ptf1I6V0ITLVnCJT
+   VifSonv2D6UdmIJg0c/ARxM6gUqnPgfTINu2avqoMuApGbf2HE2Y+R7e6
+   A==;
+X-CSE-ConnectionGUID: IfcGOZpHQqSCvn8mgVmGvg==
+X-CSE-MsgGUID: yA4gFxDIS4udbM5QAi19LA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5245214"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5245214"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:22:04 -0800
+X-CSE-ConnectionGUID: 4kE91rjTQNCBxVQmogjUTg==
+X-CSE-MsgGUID: B31+N9vDTu+cqTr41z1LeQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14484204"
+Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
+  by fmviesa010.fm.intel.com with ESMTP; 03 Dec 2026 13:22:05 -0800
+From: Daniel Byrne <daniel1.byrne@intel.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Daniel Byrne <daniel1.byrne@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Shivank Garg <shivankg@amd.com>,
+	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
+	dmaengine@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 08/10] dmaengine: reintroduce DMA_MEMCPY_SG
+Date: Thu,  3 Dec 2026 13:15:42 -0800
+Message-ID: <20261203211542.2877574-1-daniel1.byrne@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <aw8lMdRzFU54KtSy@SMW015318>
+References: <20261201141259.2124188-1-daniel1.byrne@intel.com> <20261201141259.2124188-9-daniel1.byrne@intel.com> <aw8lMdRzFU54KtSy@SMW015318>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 983141C000A
+X-Stat-Signature: b9991g3nge4pzrf8abprt7jwerz9jrto
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: nzncancf45e3hhoi1zuamkq38ewif8pe
-X-HE-Tag: 1796332855-769227
-X-HE-Meta: U2FsdGVkX1+pXbvQD6dozxjFvBbir4hyUoEfHyQRjfY9WVN28Ipg5if0S6myG1Y4w5iocDUqkcL2YmD2mRRh8dPk1rnJE1jz+X9A+zCJEYIDH/b2wMQGyP1qiCw1Wy7MHH8sahzWHky4mSxLDInByU8bQuAU6LBiTTUJ1RXVgfodwAWbHFcmIRMz1JymJmWoY6rmGQ+6XTl13m8Zj2Bs+xrwqBAV5M6QH2vhkwXSg2yFp0mzDPCS3MwyWXqcZuZHblHELhpImBV0AnX+LdovIOHHV9hiTxlWL+deIlrPnKBTE/q9uBa7dNzXO0+5172F0qNTo7gxy5ErhII84xbtnMEe0yNTuaVRGsserZpYQ52SP+gyhgNPo6CTxy6B2+UkwGD6F28UPnKl7A5eYpYwNiCDDNQZg6uO3eh4nXOfFXzQHcrqa7yp7ZuN07IWX98TTG0g7R2Of6BOIvPVE21wD5vMDpgGGUpSEa0jCM8s421Qqgep0bUHds4+Hdr3oRrq3nL3LP6Z2JJJQubIbQ2RZ5SrrHNWYGprT4n7Iu+DovaewJDw3gJxPbKKwgALc8bmnEaviMNN/hbrf9QkinKSVJ3wDoLslZwASoE01fIUt/l/EWdfga0zRdPesguTyVS4/8w4/2KVIBXHo1qfbz2XW9cHbzm6TwwT4O/JDFkrqF+Km818+dE7CEaU711bhOedDWTDJQXC6zdH1rw9hH1wNWZNQgcZPGL4D2HZKCiJtLVJ1gO4wigOba+3BuewS2kKsHo9IAQgSxuaJkoELd4ol3Gmhszq3QpxE2aZkLiMcCjUA+M29xTM36ajoEEKBIzuQo4arlmP2rPxMS+j9LpAh9+fC/AKjMewB94EyUDaJqWgbwh8boQ9DZ+eqeEVFe5oHzrVtUJgw8w1HZ2Ym+fpERYWoqduQ/0+UATtjrOTqSbrFPSUA+fIZoniBwC3CFu9aJruA9Sz845/urLxJsB
- FBG+MiH7
- lhYqJsW1tLxTPGx0Bw/tORazOxJSieDfpkh4m5nfQHM4HgsWKgyWNHB9XLa6cE4Rnr4PlOuF2r4jG32/gcp1wwObQzNcX0/mXc0tNjzBxc/+b+zI0gc0Mk6klT2QJebvCiC3uB+XrgFhS2wOmhugHx5xOVIJGwT3cr3NlEwgLa9uZoVpPA6VflFiEnQ3ZB/og+KuvmLjy8qOlDWoeJAwNpxpLGfUWTa2KOGOyxnhug+lFXkjxpGABWMHbBdFEeAAPlquA4oRdbQLjc/5gY68/noWQ/wWyJ2AJgT1K3GYInGEc+aN5STssY8WPGiFnAc9aIGSqaHuN3Bp/4nbzccbNceGC8XjBxZaxSPXcnwYrC5p/3Rchv6brN984IE2zauqflax8V43VcUg8NAa9Csj9Tsbx9ku4tUindG4pfFANprlSm87EKjedbJscNF7aOKUhr4O8Ja91X4mKmvpyhHdRU6I/5R5222I8eJ1Hls9YDv9Z1oXqpJaaB1j45EBgaocZTX5sUBZFqL7Z8p8CRkMVR7mbBIj2FhUuLpKqaOcHP8UV/ZnSjyeJSuoXo0fZ4vQSpjfxHjKDDca5trWWGH/mIWaVcigSN080L8By+CLs69zwdDWRGfn3s7HwI5xPELjDE70vYknDNTJjNVEP2J3jG7LjCDvkf9Rp31zvskhAqG4o8RlZVnw/0Q0xmMm1sQ97P0k4Qa7P/dU9viVY5Srblbi7wOh/sB9N+OmhlnJko4qoZoLypwdVED6dpCbV6NbuWrWoVkuhlV6asWashb/vfl6UfxynxDyNmf4ZOv6oRBM966T8SEMJjxJnXZgBp2pdkrGDrf6rqQ5aGIFpO38btVmTWR0vN/K2mcjVpRN15RT3w0z7kas4E6dDHa6SqeJtfRnqOkxW2aaBxXX0NZkNkIWfLbVC9M6YJVTU2GVvO1Nbf0Kjc9ctBTBmmEssaBGgFs/9
+X-Rspam-User:
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796332925-888747
+X-HE-Meta: U2FsdGVkX19TmJ1wYDDS1BfaLBXaufIA0Fl9AadH8tBXEbJzP+54Gd565eIxFUQ4Z7DQMvGUiSQRRrk+LB7vjXFT3hrcw/bv6el2lK59E9fPcK9F8HKseWE202DZaly+CAqQ9zFYDPztmOfSAl7nZjR+9JNI/yGwUhwg/pnC5GHSRVJHoMYcrjg75s+32gonlJDUK8OQMkldFfe9hSQAkXM5IsuMSXmlHquqx0ed9zLhmFKS7AWa35PWSpJoKljnCMB6Mm3uF+1/gwXFORYovAeaWX2tE+rLFUWgZsf+HQRGY+Sl21jX6OAjGQLOJIUIMk4b20oDGeCLyj6pgpGIR9J02+a+DLW/JKxbn5FBCG71n3Q6YdGmANmXVUkw0mcjZtXu6Ifr2PDKXwvmHKAiKfNnwahBFpAS+BiQzbelZ09L9WmAGK60rMvdxHtM6DmkrhAj5ghYCtGevXyaSv3xJqIG7iOBHrNGfmtzhA1OXHZezTjAe3jtorRncWEjF10/ZPWEJO82rRqb0BuEnp4bW7QY1rV71yXSRaezEGfU7SMWu9VJfXyxJKIz978v99PV0ZzL+KPh6X9t2n5itS+UySJ61bXq8Wq/8bGsZ6bt+TBSLDa2VJ32vib89sUWhaEmh47T4NhIghK4qtrqiX/E3HRnDYBiMgWxvMSAlrDVZWun5xKGjerm/mWfAMB0ExdRPBrx0IQI9xmZW+c4TloUafQEHuBJhRsJEnTcrV6SN03n39SlkZQJQq3Eq4A6ljKXGpmWiBa3N3t2TYJdOPb8KUK3iPJRqzK+7QoHr28lPfIIS6csPfXosfyG8mGfFvRTf135yOoRCzD9Efi3Dip+0IGdRQ3ET/ZSObQ0DRqRbQjNKm7rVwdIJJdGGqQEQQBNvqHknpPPl/XToU9/1NB9egMkWTfxQxn9FXwprnMHTNwj/B+QcO51k/m42ujuEKmabTRAL+BK/1ZW/YcdnCO
+ tYBxX5oq
+ /poj3aHoMbXR1oINjJ7cENxfq7mXrB7vEDqHUIMTL83ef0RXQmjP2ugo8aWgirvLAg4N0uaJTHBmSvyLEpIL9KSAtEQ8MsG3eUCVaCYmEHROEqJba1Z/cweuifAy4/yvsUAPan/BM0VrZcK+6IMJFIce0oJNBsLTDgZb9OfCKLl6N32+Qa8mOmP4gEYW/KsNcsLDMj8aPMlre5b59WmipRag9kRJ6bou/ABTRhmVP5LOp2TtPI8Wu/0ETcbie/2RQLKsggXBHuOEuhTwcEIwy6lCYFB6cer7wcgLWcUtV4JxK9+Vg1wNSFM+socvuu7L1JA91qx8jpZP3kvkno0fKWHJ6jjZIvDIZwdxZQgYGMYry0HA/z2RksLDCd7kTKy4W53qozncST8VrTW44kF4PyyIaRVgd+mhjv4MVwdg6PoQGOTIYCHIglazId+KYwa62/h5hOMQzKCAOQY295UFrRKbhxiLlk21nY6wkSg6ifw4Br8s=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,82 +109,70 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/madvise: open-coded LRU and MGLRU ref manipulation in
-  mm/madvise.c
---
+(cc trimmed to the lists.)
 
-commit fc7c744a30464213e9e1a5e43f610a1bb8e8a4d7
-Author: Kairui Song <kasong@tencent.com>
+On Tue, 1 Dec 2026 19:51:13 +0000, Frank Li wrote:
+> The key is how resolve src_nents != dst_ndents case. and each sg is miss
+> matched, for example:
 
-mm/madvise: adapt for LRU refs based operations for MGLRU
+Hi Frank,
 
-This commit adds madvise_cold_prep_folio() and madvise_pageout_prep_folio()
-to update folio young, workingset, and LRU reference state for both the
-active/inactive LRU and MGLRU during MADV_COLD and MADV_PAGEOUT.
+Thanks for taking a look at this.
 
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 227f1c759668c..28ffaf921e9f0 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batch(unsigned l=
-ong addr, unsigned long end,
->  				     FPB_MERGE_YOUNG_DIRTY);
->  }
-> =20
-> +static void madvise_cold_prep_folio(struct folio *folio)
-> +{
-> +	/*
-> +	 * For the active/inactive LRU, a folio demoted out of the active
-> +	 * list should have PG_workingset so its refault is still accounted
-> +	 * as a workingset refault, and the referenced bit always needs to
-> +	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-> +	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolatio=
-n.
-> +	 */
-> +	if (!lru_gen_enabled()) {
-> +		folio_clear_lru_refs(folio);
-> +		if (folio_test_active(folio))
-> +			folio_set_workingset(folio);
-> +	} else {
-> +		folio_test_clear_young(folio);
-> +	}
-> +}
-> +
-> +static void madvise_pageout_prep_folio(struct folio *folio)
-> +{
-> +	unsigned int refs =3D folio_lru_refs(folio);
-> +
-> +	/*
-> +	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-> +	 * the rest at it: MADV suggests the folio is cold, so the eviction sha=
-dow
-> +	 * should not record its hotness in the high tier counters, but
-> +	 * the workingset classification is preserved for PSI.
-> +	 */
-> +	if (lru_gen_enabled())
-> +		folio_set_lru_refs(folio, refs >=3D LRU_REFS_WORKINGSET ? LRU_REFS_WOR=
-KINGSET : 0);
-> +}
+I kept the rule that provider.rst still has for this type:
 
-[Severity: Low]
-As reported by David Hildenbrand (Arm) on v6 [1], can the LRU and MGLRU
-reference, workingset, and young state updates in
-madvise_cold_prep_folio() and madvise_pageout_prep_folio() be moved into
-folio or reclaim helpers?
+  No matter what the overall size of the combined chunks for source and
+  destination is, only as many bytes as the smallest of the two will be
+  transmitted. That means the number and size of the scatter-gather
+  buffers in both lists need not be the same, and that the operation
+  functionally is equivalent to a strncpy where the count argument
+  equals the smallest total size of the two scatter-gather list
+  buffers.
 
-Branching on lru_gen_enabled() and manipulating folio_lru_refs(),
-folio_set_lru_refs(), and LRU_REFS_WORKINGSET directly couples
-mm/madvise.c to MGLRU internals that otherwise stay inside LRU and
-reclaim code.
+So the transfer ends where the shorter of the two lists ends.
 
-[1] https://lore.kernel.org/r/fe08f69a-0e62-4e4c-b87f-d4f3f9fb2a0b@kernel.o=
-rg
+The way I handle a mismatch is that the provider walks both lists
+together. Each piece is as long as what is left of the current source
+entry or of the current destination entry, whichever is smaller, and
+then the entry that ran out moves on to the next one. That gives at
+most src_nents + dst_nents - 1 pieces, so 7 for the 3 and 5 entries in
+your example. If a provider cannot do the whole transfer, it returns
+NULL from the prep call and the client falls back to the CPU.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
-8-0-64f81c876c15@tencent.com?part=3D14
+Since there isn't a provider in this series, the patch doesn't show
+this. I have an idxd implementation that builds one DSA batch
+descriptor with one copy per piece. It is not posted yet because it
+depends on idxd fixes that are not all posted, but I would be happy to
+share it. This is the general idea:
+
+	dst_avail = sg_dma_len(dst_sg);
+	src_avail = sg_dma_len(src_sg);
+
+	for (i = 0; i < batch_max; i++) {
+		dma_dst = sg_dma_address(dst_sg) + sg_dma_len(dst_sg) -
+			dst_avail;
+		dma_src = sg_dma_address(src_sg) + sg_dma_len(src_sg) -
+			src_avail;
+
+		len = min_t(size_t, dst_avail, src_avail);
+
+		/* one MEMMOVE element of the batch: dma_src, dma_dst, len */
+
+		/* a list moves to its next entry when this one is used up */
+		dst_nents -= fetch_sg_and_pos(&dst_sg, &dst_avail, len);
+		src_nents -= fetch_sg_and_pos(&src_sg, &src_avail, len);
+
+		/* Stop when either scatter list is consumed. */
+		if (!dst_nents || !src_nents ||
+		    !min_t(size_t, dst_avail, src_avail))
+			break;
+	}
+
+I can send the whole patch as well if that helps. The client in patch
+10 does not rely on mismatched lists either. Its two lists have one
+entry per folio, with the same length on both sides.
+
+Thanks,
+Daniel
 
