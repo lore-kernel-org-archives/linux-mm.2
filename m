@@ -1,140 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F94A606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 02:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A4B5606A334
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 02:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=RSqkiLcx
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=neM3/zHh
 Received: by kanga.kvack.org (Postfix)
-	id 1FF5E6B05B8; Wed,  2 Dec 2026 21:27:00 -0500 (EST)
+	id 785216B05BA; Wed,  2 Dec 2026 21:30:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1AF316B05B9; Wed,  2 Dec 2026 21:27:00 -0500 (EST)
+	id 736E26B05BB; Wed,  2 Dec 2026 21:30:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 09E156B05BA; Wed,  2 Dec 2026 21:27:00 -0500 (EST)
+	id 624926B05BC; Wed,  2 Dec 2026 21:30:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id CF9FC6B05B8
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:26:59 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 4595F1C3D23
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:26:59 +0000 (UTC)
-X-FDA: 85501084158.20.207E989
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 6A4F840003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:26:57 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=RSqkiLcx;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf01.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.210.182 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 4000D6B05BA
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:30:39 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id C9E22C05A5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:30:38 +0000 (UTC)
+X-FDA: 85501093356.22.2C063FA
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 1222080004
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:30:33 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="neM3/zHh";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf02.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796264817;
-	b=vGNqgp+m7coxbGZcgt1uqLVPG2Xa/9oHPh2ioIc8tUMBVQ1WreVMc+xpQVjh0AIBtdwTU8
-	TzLrBilxuSQKeoPnEI3XvrB2DuJz7XhYBbuCpuTVaR3v6YQED0S7EAAHSIvEZbsDcdAkRh
-	nbrNmu0WAQk6r91FEdel8xvDOfUtjZk=
+	t=1796265037;
+	b=IRioLW6xG8rsPa+/DHe5f6MfuIIwjNvsBwo2YXyQgzvhRbRf0vkDKz8/XmYh1c2mphK1vJ
+	BBfdPE9dE/QFZIdKw1Csb2RL34ETvjf/e/+xY8GD0YrevKuQHPY3BnoAfAEwwZkpC6m/UY
+	aM0mG1xleHBFnqAOSPHfaYrYS8W6x7I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796264817;
+	s=arc-20220608; t=1796265037;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
-	b=PBdPaRntgRBlDoi40Vm5zHNLP4OgMduLOsfNQhIbxzts1je8tfqvkO4hjpeUJtzkFuxGxS
-	WFYK9jT3MSW6gDfhvQWLUFu0cMKS/Wx49TPq8xU4Sxsyui66duKw2Ay9vQyhm2twn5YpN4
-	YDjiBOGZzUHSqFEq9eIsvECc6Ft1/m8=
+	bh=U+tuZq1cxjTzoj/cTqv1qOO/8DxPTybPH6Ag/U3yzbc=;
+	b=4Qif/aZkLAuCEh+COeOyOfyJN3xj3qpuf73U/zarZMT239AGa8CA8EjaJRKigsym4WKIAb
+	oW5GcncgYfY0glCBTC4zqnK3bwk0RxnTu5U3Je7YXa2JMfQHy7zCAa5nZFPlzp/6DEISV4
+	DKA8EjQjecYnfKk/f7puHmSz+IJFWn0=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=RSqkiLcx;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf01.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.210.182 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so6645328b3a.2
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 18:26:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796264816; x=1796869616; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
-        b=RSqkiLcxjOsAcaMKDpB92dGO2vF8mccgZ+opZKW8q55CHBWwQPiS7HgxFbbMQARWww
-         PLGOZ2+Ws80TbgnX8qp57GGY5Xo1he4STBIhXyY3skZde11aG1wrq6YDKYgZ26PaRdzA
-         dYdK42IugCweWmvJ5XV8Z+1EvHvZI1BMckwN4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796264816; x=1796869616;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
-        b=yHnd/kDbfZZ+dm9s85V3b5J3FJb/IUwm27FqByoG1O9cqQSYZphEcnoyLiIaBAiHn/
-         6oLwEIB0ElY+DE+JXE/fDu/VHk4CKE/OH1kz/30iIW5rvErheMY14OGdEgaEjhH+z6JC
-         kn8l1adc6CfEOQHpgSk1jMKZvl9xMGbbcvivQGOxYt/g3jyxx4raUKYb3tO0fKo9qpGZ
-         htV1an/FPBUpfWeMYlxnLlmCMTauUhHwJzrM9p3PtgyTebv/R+6rR0xA3plBQJ+D9eCQ
-         cT5+JmEM6SkWHGACZVx62oEY4FHijt349wVIurjyh69gHnAdme9ddW0e7o4pxz/zm52y
-         TLoA==
-X-Forwarded-Encrypted: i=1; AL+hErE8ld890Hp7LhFNzotYmu2bIADRJImu4ZB1T9k/jdjUuJb783Gz/i7M6gG8p9pLQ2rVEBa7CxbR0g==@kvack.org
-X-Gm-Message-State: APuU4Z/T62hRRojBG/aTP+VgDLGNHg5/ekHTBwMjYszljNQOQpCmtif5
-	yMu8Xo/Alzm4OxthTvxYAuZcqkGH2WLvinQR1X7P/PEbXujbhB6RpbaWWIZ4vxZGBQ==
-X-Gm-Gg: AZFdTZdoOxQvyGRq0p2DekwDEQuv9kixje/1TbEgujNQzxPhSMi5B+CJC3rKoJO7DRI
-	tDmaMqMKC8VPTBjqtHxrbGFvUjiir97F8SVH008arCgAlVGnW1T3yUX0JKRJ1eGQRHS4kptgLae
-	CFiK3QnVqJIAROj36RWZvvxcWTsRTe3SXAzVSh3UKNUf1bDhVzDFEGXBeegR/udqiVKBwwbGsyI
-	uDKYXj7RJBkI+vOlYjjFx0afPwaf1lSBI+WPM21BhCaCAh/xc8bH88fKddEiTSWeQr9NOjvO/BS
-	t8YY47ryvHW3J+7LTLGf6Ji/7KXVMPdLIafVdf6DDyjxCTCFFw4suRth0Ru7mHDlapA4DR5j+1I
-	W9w9nX9aW6+pCMen7v3j+SewOxtryLJEbvVQwyVl9t9X6vfpbfK9mdj/M00O/0yAmHf1F3pIu0h
-	+0YpSEI+YELb0Tu+pZ/K8newYuEQapqQUUlcnbss8EEXwjRQQz8qt7n8bbhYnBZkEj8n3l3Ftg/
-	TtowiOaW1mf7bqvru8dkYcV3NX/0ypgJBdP66HWJ7sJOIqXDxDfYKO9sE22Wo1aqL9A1PDE0Vhe
-	FzE0mvUpKq+Ps69A58Dshy/zG5ZCm760Ms7MhF5FOXhx1GoUaJGT5l8pO+g8Un4TMeunEA==
-X-Received: by 2002:a05:6a00:1ca7:b0:880:4b56:dc28 with SMTP id d2e1a72fcca58-8c87b9cfac2mr43595284b3a.15.1796264816319;
-        Wed, 02 Dec 2026 18:26:56 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm19327408b3a.16.2026.12.02.18.26.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:26:55 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:26:46 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, linux-alpha@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
-	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
-Message-ID: <axDTLreo7yRoRPrp@google.com>
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
- <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+	imf02.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="neM3/zHh";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf02.hostedemail.com: domain of fengwei_yin@linux.alibaba.com designates 115.124.30.99 as permitted sender) smtp.mailfrom=fengwei_yin@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796265030; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=U+tuZq1cxjTzoj/cTqv1qOO/8DxPTybPH6Ag/U3yzbc=;
+	b=neM3/zHhuMcNfIldIztSKlPCi3SA8Ta95I0zbsu+FpPtBGwDS3lGju4rlI9oBGNVsnMlnacPjDt8QxY0oKTx++lsYPGn6LI1bxdyNmKSom3P5OIpDwQQc61OjxaVaHJvJ+XB20uf6Wn6kajOstIHZLkvT1GJqna7ehPO2XuGqQs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=34;SR=0;TI=SMTPD_---0XGCLpNU_1796265026;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGCLpNU_1796265026 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 10:30:29 +0800
+Date: Thu, 3 Dec 2026 10:30:26 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Nicolas Pitre <nico@fluxnic.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Jan Kara <jack@suse.cz>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org, linux-mm@kvack.org,
+	selinux@vger.kernel.org
+Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
+ the anon page offset
+Message-ID: <axDUQrXHSCHASqta@U-V2QX163P-2032.local>
+References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
+ <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6A4F840003
-X-Stat-Signature: iypjxjheobmspchfkcaaqhwcjjsakfo4
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: 1222080004
+X-Stat-Signature: juuun3n6xduxsbuw8or55yuygkzxohng
+X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam02
-X-HE-Tag: 1796264817-197150
-X-HE-Meta: U2FsdGVkX19pFShGkOneNdPddsF4F50DoFxfuelANT8qTV4v44W7szHvfe/sK/R1NFGDssXHBdTPwPuZ2aDNVmzOqhmfrWP2sachVIBiUQU4urcpmAF1kSSc87muPvYOjVX6neq97KBmLa8PftBAnXoRvodgKvFtYuzh9VvNe90w6EmdzEWlidE1okokQXBa6Lu4MNNRiqOAfN+uku/I9FHqpg1q9ue2PF74PrbKDu3hLwjV6UhB20HivygLoWRqodat+e9XRYDOTko3HIFLxptrtcUIndqDQjr8oPSpKKIpZ1ZRMwm97u8Su1kvRYnV3NiCu5G0MFqsigCelKyKwCuTXn0zZXexb/Eo3E7GdaDnir71wX1Ybe4fqroSdV4nMuhhGzh7zJlehTcoapTkO3CyOUtHtyQAHWlscLFZHXWsxPiDxrgLbh+TE8AMZFCUcH4X5zqYCH9dHmKew6csJK0KsoxlykapMqp1CsxzZh/JqT053w/kn2H4oFW4khFcMXZ/fQBYd7bDwpvQ8U2B2RjuO8PaK8UuuhnINaSJIPQ5338w0yK+qADW+J3nYQCBcM9opORK/gduVGAYEuq95BXuThqoAxQHyC/KX93s8hR6HvN+y8eWohaKYsHfjSykvMl6939gqGDGOm/6CZtYQXnIdnblEDjeMPuoanE45jJXCNndS1ymGWQob5eK9cQ0VG/rFktG/2FgUmh8PxMp19rEY+HWsqISd9ED1GAjEaGGrkXTCvlw6Oneeu4gAirUB48no0eMV7mCVnRufjxXC72m5JrTgp+N35jylErPGqKDR+SrFv9fJVF2VsSYLI7FllQ8GHrjVqulma48oEUZJtdItI+0Oq9MAgbLxr5VbSAUEdM6QyDV6RU/YOanLnbM2InTdqiaRnkaLr1bzwnJm4rLVgbe6ig4X0PlQJY78YQgx8qBtO2qViljY3j1gVDqE8IG2jJzs3ffgCuSG1D
- hnkCQ8t2
- X/nxnjng4yi0DtkOQwgBt/DNhKfL0s6jl6Bq/wcYL5AU0DNOWUtp3DHXPPggx8VfXodYMbkLTE+ckScqqJD1SYcgt291q0X8gSwxvhfsW4KQETDSFmopSCR+/yNq95MszNhl0rYdoN8CivZaD0qbLj3peqpljUzWs5g2O5Yvb/v6x14c7o5JAsdOgOMReCmWbyVPCmbkZcrQmEv6h5cfF//vNvA0Pn1Jce0qzndDgIr+iEYLtpp7hYjxj0RWPuskGI+v1ppJpJOnIJUi/c4/ohMlu2cWePuKd+YzoCCFtRXAiJ3e2tLLfwLg6jN7/ynADvmex//l9SumrvYTVkCaVGillclqrE4q31z6Wjt/J/NQrmm27GP3neLzmPvdm7szfk2fnVGmPQGQV2lWLjCH6HKkdVAqi361DiGrv5jrjrBUToF8ny2yi3Y9u20rzq9Zp2my39Aih2d86hDAK47F0YbnjgQ7xGzcvYUy51dupkRdjIw6w5JgAx3Ji8CKDopbtdIXDjpJI5KahjnsGqIL06PEKeHAt5pdfv9wnEMUJOwClCnBaxeIFIX//jjpsadlp08aawC/9y/9Xa7xmOgAmP4BWP1jXmVLZHCflU1vyRpfLq60oJY3Cd93urOO/SV4wFQYakch6P0BDxE0+VUtv4pvbpA==
+X-HE-Tag: 1796265033-994668
+X-HE-Meta: U2FsdGVkX19ZKx9GxKwDrH234aEy0knINYSAsh+3ts6SY2yTAWMpceFPb3qrwslBV1y5Q7zg0x/v/NakkCTb3vEUtjPsP5170nnkq3WcU82/Ka5PL94EHX6UY7qA6qxVuDaIPVFUbrQJ0qs5CM65d0+8QFG9UsKMTWGc+usjkoCijp+T/QuOVcE823FLtQ1BYUZevnj2hjpkQvcfAkdiJqYk3AjVg5oDJE3dgVsWUpIn+jfOCFxeYvS2k59ZKzGIYVhpC0OEIy8x315sCkqEg1aWTBZtBoBdOsMHSsFH45rBvaY9pxTWYGY/Vu/V1JX+7AAeUoJi4vYX5abBTCqhsBXih318aurUp0oiYOvCEmE0tTjt2a4jhEk0c7qhsCxvimYjR62Vzjy6IGpZsO+4fAUbEFKo/6n584l2ZqWHbhozLZiTkxLgUYJTfFNlb0QY6nE0R4GMkAVEYbQim+CPkyUhINnS5J8d8kHH6oYYHqkJINoeEgCsz8bqDx+nN1MCjtjl5opeYHkXhZcJVC4G3pJpAzl3h5qPMZXKbBAgje9b3Z/LiLi8kOzakSzWEcf0qnwSwAIxkOwB/My6wI7wXFXu5mnmG2bMQuDB8/GuW/swopYl7Y7iCaoiDVKEPVX+GWN33GwpjUAwftWOw6ecDLehzL9jsgBEoRdvRwuA+zQeqh02ZBHtwf5GJ/tQ+e+ZdB5u0QA1z8FJ9ALHWTjgXlWnVxe8Wri1eoI1+odLDIzN3YETmWuHKvx73dI0sXlGeiXQLux7pPz63Y5e8NQ0Hyb/M36ySmoExjS8a/rKvU6oYHwZKnO2FuHHDPJ1ZJtafJGfzQhZrel2kWNtmmOKaYETxMnAgtWCuEM+/QOGuIwpJn+qV4InqI8hPQAShSLYv+ijykcCQD59y3+hVyjW5PCEgB1YmNVQ5BMMsFx2aVHzJhy8Bx1c+i6/UAij03YSvtr0QeIBeGBxevb00kw
+ DvnvkO/i
+ EDQd+5IZIjeEtITfal3WFBtFuzKpRdfG5XgRkINGthRUdXY3ThJi2cck2jm/qk653HTNYdFzko5MmQ4WfDnZHmiseN+d1vxdUnnM92kCTXacflMQreEX8XBCfmG02I9nKYotiDUWbncy7BSiwkQbgg0q4lv+0Cq92nmryGme8bI+gqcn7JpKWUSBh/ovjfQsfyEMSXugUTxaxPUngrIbhwRnO7wnAymwSW1+4n5e07NMY8Fn3G0S6J2t76bLF9bBNfnzNEWd9YzIzAwMFjaRrE4GMdE1kbaAnZMXqKcgSxhbbQLRS1ue6701Hid1eIag2QLM6E7yrlkU9B9pkw20Ag8eebc4Pa/r3VArdzMqnxwxXjSAiXjUBxfaxNALyPsiEEBrNbcviJ+XnCpunhX5gF5WgYntJHL3TNqPxSa/I/fuFSMnd5yk77aRUbLBvO+D8LVZ77qZ1m/ySOqt90fI/gtascXxIvmvoj/6qaZTYELAuIr5TXGx10pAFmeG8+YaAqCxRTElo6JnYo/rTJ1ejDG9ixy0A7Ih032ABUrv6OA0UIu9AaerYgn3K/w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,25 +114,157 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On (26/12/02 18:32), Michal Wilczynski wrote:
-[..]
-> +++ b/drivers/block/zram/backend_lz4hc.c
-> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
->  		 */
->  		pr_err("invalid compression level %d\n", params->level);
->  		return -EINVAL;
-> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
-> +		/*
-> +		 * These levels select LZ4's optimal parser, which on a page
-> +		 * compresses 2-5 times slower than level 9 for well under
-> +		 * 1% smaller output.  It suits data compressed once and
-> +		 * read many times, not swap.
-> +		 */
-> +		pr_info("level %d compresses as level %d\n", params->level,
-> +			LZ4HC_OPT_MIN_CLEVEL - 1);
-> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
+On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
+> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
+> first PFN of the range in CoW mappings, such that __vm_normal_page() can
+> reliably identify CoW'ed anon folios without arch support for pte_special.
+> 
+> However, vm_pgoff is also exposed to user space as the file offset,
+> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
+> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
+> reports PFNs to CAP_SYS_ADMIN.
+> 
+> Consequently, such mappings can leak physical addresses to user space. In
+> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
+> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
+> mapping of /sys/fs/selinux/status can leak PFNs that way.
+> 
+> We don't want to expose the PFNs of mapped pages to user space.
+> 
+> Now that we have the anon page offset per VMA, let's fix it by storing
+> the PFN in there instead. That value is never exported to user space.
+> 
+> We already handle the anon page offset properly during VMA splits etc.
+> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
+> which includes any PFNMAP mappings.
+> 
+> This has medium urgency. Do not CC stable, as backports would be tricky
+> either way and not worth it.
+> 
+> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  fs/cramfs/inode.c               |  7 +-----
+>  include/linux/mm.h              | 10 +++++---
+>  mm/memory.c                     | 55 ++++++++++++++++++++---------------------
+>  mm/vma.c                        |  6 ++---
+>  mm/vma.h                        |  3 +--
+>  tools/testing/vma/include/dup.h |  3 ++-
+>  6 files changed, 41 insertions(+), 43 deletions(-)
+> 
+> diff --git a/fs/cramfs/inode.c b/fs/cramfs/inode.c
+> index d4cd03f4f60d5..9b05250b2198c 100644
+> --- a/fs/cramfs/inode.c
+> +++ b/fs/cramfs/inode.c
+> @@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct file *file, struct vm_area_struct *vma)
 >  	}
+>  
+>  	if (pages == vma_pages(vma)) {
+> -		/*
+> -		 * The entire vma is mappable. remap_pfn_range() will
+> -		 * make it distinguishable from a non-direct mapping
+> -		 * in /proc/<pid>/maps by substituting the file offset
+> -		 * with the actual physical address.
+> -		 */
+> +		/* The entire vma is mappable. */
+>  		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
+>  				      pages * PAGE_SIZE, vma->vm_page_prot);
+>  	} else {
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index abd427c136409..00abd4d250a99 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
+>  	 * mapping not embodied in any attribute of the VMA.
+>  	 *
+>  	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+> -	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
+> +	 * range in the anonymous page offset, which may otherwise cause
+> +	 * spurious merges.
+>  	 */
+>  	if (!vma_flags_is_mm_backed(flags))
+>  		return false;
+> @@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(const struct vm_area_struct *vma)
+>   * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
+>   * page offset within the file.
+>   *
+> - * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
+> - * have their page offset set to the first PFN in the range.
+> + * Edge cases: nommu does not abide by these.
+>   *
+>   * Returns: The page offset of the start of @vma.
+>   */
+> @@ -4680,6 +4680,10 @@ static inline pgoff_t vma_last_pgoff(const struct vm_area_struct *vma)
+>   * This value is used for tracking MAP_PRIVATE file-backed mappings by their
+>   * anonymous page offset.
+>   *
+> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
+> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
+> + * first PFN in the range.
+> + *
+>   * Returns: The anonymous page offset of the start of @vma.
+>   */
+>  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 90fc7c3951247..82e1ec8e44e74 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
+>   *
+>   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
+>   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
+> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
+> - * mapping will always honor the rule
+> + * set, and the anonymous page offset will point to the first PFN mapped: thus
+> + * every special mapping will always honor the rule
+>   *
+> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
+> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
+> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
+>   *
+>   * And for normal mappings this is false.
+>   *
+> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
+>  				if (!pfn_valid(pfn))
+>  					return NULL;
+>  			} else {
+> -				const pgoff_t index = linear_page_index(vma, addr);
+> -
+>  				/* Only CoW'ed anon folios are "normal". */
+> -				if (pfn == index)
+> -					return NULL;
+>  				if (!vma_is_cow_mapping(vma))
+>  					return NULL;
+> +				if (pfn == linear_anon_page_index(vma, addr))
+> +					return NULL;
+>  			}
+>  		}
+>  
+> @@ -3217,22 +3216,17 @@ static inline int remap_p4d_range(struct mm_struct *mm, pgd_t *pgd,
+>  	return 0;
+>  }
+>  
+> -static int get_remap_pgoff(bool is_cow, unsigned long addr,
+> -		unsigned long end, unsigned long vm_start, unsigned long vm_end,
+> -		unsigned long pfn, pgoff_t *vm_pgoff_p)
+> +static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
+> +		unsigned long vm_start, unsigned long vm_end)
+>  {
+>  	/*
+>  	 * There's a horrible special case to handle copy-on-write
+>  	 * behaviour that some programs depend on. We mark the "original"
+> -	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
+> -	 * See vm_normal_page() for details.
+> +	 * un-COW'ed pages by matching them up with the anonymous page
+> +	 * offset. See vm_normal_page() for details.
+>  	 */
+I wonder if the comment above shoud be moved just before
+	vma_set_anon_pgoff(vma, pfn);
+in remap_pfn_range_prepare_vma()? As this function doesn't update the
+anonymous page offset.
 
-My preference would be to just return an error.  We should not correct
-"bad" user input.
+Regards
+Yin, Fengwei
+
 
