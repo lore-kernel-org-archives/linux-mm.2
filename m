@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E629606A330
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:15:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60D2B606A334
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zl2BJk7D
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fi1lsK/f
 Received: by kanga.kvack.org (Postfix)
-	id 96A036B05CD; Thu,  3 Dec 2026 13:15:02 -0500 (EST)
+	id 859426B05CF; Thu,  3 Dec 2026 13:15:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 91AD96B05CE; Thu,  3 Dec 2026 13:15:02 -0500 (EST)
+	id 809016B05D0; Thu,  3 Dec 2026 13:15:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7BB686B05CF; Thu,  3 Dec 2026 13:15:02 -0500 (EST)
+	id 6F8036B05D1; Thu,  3 Dec 2026 13:15:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5B7A76B05CD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:15:02 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id EFA8F806D0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:15:01 +0000 (UTC)
-X-FDA: 85503473202.03.96222DC
-Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 000E78000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:14:59 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Zl2BJk7D;
-	spf=pass (imf30.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.55 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 427DF6B05CF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:15:12 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id BB6F4C0793
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:15:06 +0000 (UTC)
+X-FDA: 85503473412.20.30457E2
+Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
+	by imf21.hostedemail.com (Postfix) with ESMTP id AC4251C0006
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:15:04 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="fi1lsK/f";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf21.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.59 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796321700;
-	b=A3Lzw1gwfH1wBy/Arf350CXV7p6xESJbsifTdqx+GcaVvED3UfAkeaWjblKHjv7KH97JxV
-	lSlT4cK/4+qfWOw/KC4EkD99GsO5p5VSLPNQHcKUoLyxRCE1dPF4Dl6smW4GWQXH8oPsQ8
-	YngG0uBIo09mniRK0sEng7bHYNernZM=
+	t=1796321705;
+	b=yaUI6LXJ8b3fy8VRsS6igAA6LJ8qVLOICk63G6d072KDjMeHt6wwGY+fh9Iu8eAaMzzQ+Y
+	1dbuYLoLZcpDvc1p5vrXVNwaO4vx1u7/nik5G02QmjNpPiR4DYkk8v0MohpFIhYtq7qmkh
+	QUtIH87cZ61CIoJTPmYnN11m1Bdn8Ig=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796321700;
+	s=arc-20220608; t=1796321705;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YRwtFt5F6lJimPA1aq9yVxC0eCPUpAwvydD0snenymg=;
-	b=pVevtbdrvTVM13XBCxjy39A693RXUh93q/tiD/pt/eSMHuvP1T/asFMcztmAGadeNTOMCg
-	Ue/0km3UjNgzjaAt3BScDmDG2PGD0f1FYfr4V23Y9tb34B7CLWctmXkSaMHtZhPNr+J3pj
-	Mm0D3bCCIvRUQ2vRJkdSBUOVcUN0ULs=
+	bh=1zZLCUHf4NfAmfUJlcmQiFx7A+k+MFmwIZE6K+lUCqg=;
+	b=1PXDWIQl93jOkATgGmq2u0LGwaUpEcIoTt/o6hSC2eDq/J+dSGNFhJj683wDA1Inpf/i8Q
+	MbshXLpO2nWTLAhu1tlQHP3lL5lpPmhGPH94khmELtfoCYlXgRtiXsGKEjOowxpzVVTUmh
+	aLOxTbKFdAp3xs7qZUIueFixj2hKQjg=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Zl2BJk7D;
-	spf=pass (imf30.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.55 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf21.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="fi1lsK/f";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf21.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.59 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=+26+mB+6ESNr3qhTFu0Z9yVqaaCTZqMj60A7lahNADU=;
+DKIM-Signature: a=rsa-sha256; bh=aFP5CVc+72R19YhGK6Xp/ikd0IPXo5daL3zm9QJrCMc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796321698; v=1; x=1796926498;
- b=Zl2BJk7DiFGKm5KeMn3gDY3g502RhyZBE61YGcg8yR5GqAmrXdY4JbBUZf27aEbJd+pXEcWR
- 7z0fb1j45fDscYbFAPtga/LdGRBdOeXPOMQB2Es4rQnLr2yi21ZR+fxq6Osb4rFXB6AXN0CYCuq
- 06TS8sOQfo0S8j7eflfLMbOM=
+ t=1796321703; v=1; x=1796926503;
+ b=fi1lsK/fjZSyWeef0vCnvUXkL0fU39r4yVx3OZx/snNtN671El6IhLD47fj4bBY2OKbCbcPf
+ LqLf4LbMvFL/y1Zrl2V1JoKjhXjL7nKApyAqRItkuV12kVwcH13GFFMd9/YW1RLgygcG1c5rivv
+ QHyS95v3A4uWgqiM8+KfsgZ4=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id a2ff359e37e51a06;
-	Thu, 03 Dec 2026 18:14:58 +0000
-X-Mizu-Trace-ID: a2ff359e37e51a06
+Received: by mta12.migadu.com with ESMTPS id 55241c869f2811dd;
+	Thu, 03 Dec 2026 18:15:03 +0000
+X-Mizu-Trace-ID: 55241c869f2811dd
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -76,9 +76,9 @@ Cc: akpm@linux-foundation.org,
 	baolin.wang@linux.alibaba.com,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v2 15/32] mm, swap: pass the folio order to the xswap physical backend
-Date: Fri,  4 Dec 2026 02:13:02 +0800
-Message-ID: <20261203181319.901844-16-baoquan.he@linux.dev>
+Subject: [PATCH v2 16/32] mm, swap: enable large xswap folios with a contiguous physical slot range
+Date: Fri,  4 Dec 2026 02:13:03 +0800
+Message-ID: <20261203181319.901844-17-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261203181319.901844-1-baoquan.he@linux.dev>
 References: <20261203181319.901844-1-baoquan.he@linux.dev>
@@ -86,18 +86,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: AC4251C0006
+X-Rspam-User:
+X-Stat-Signature: d3xwmbnt1e1r1pjwbhpwf3bc8fqhffak
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: y4ncrjfrxj51bb7zaob5mjb53nt8ynsf
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 000E78000D
-X-Rspam-User:
-X-HE-Tag: 1796321699-103240
-X-HE-Meta: U2FsdGVkX19aHPmF1PrVQISXQ4WQOrjkbnwLoD+bNDOVCnooGCCjQoDuNR3zSmrB1pYb6nPAAK6Xj/eeWIgRIDa6qVVa339ltQnRDMDUT69w13IpAnv903INUoAVKaHK7vHZN4KmFH+/Z8jMsuYz6YdhwCiBT7ZtIZYZJml6AdxRMRk6Mb0dYVmd3IRzQZRCDCKnFG63UEDprObVNNxIJ2Emyqo3kcLhxeMMxO2zBw21gDFpugQBQHUeQw7X61s1BmcBuxu+hGlV7Vg+d7hNJ2W03Mg1NHd5LntBizTXS2c3UjvmIJLs1SMyoEWXpP9eAYBhMWJSEQrQtXIhD8vK1ZSFhMgxHGvsobVDB+2rc5y9PfTfq2LvbdHBSPSl4qf14ZdqqtLnYFp4w/TN/EfGxvSv0Pey+RCn5ZhogvU3SCILcjH/ZMQfJvbBZ53w2KixU9CUj8c7+9xWNVMdLRrzDzlun0KCcVcgqOxt8czTBWxQ0qYASUr6pMxrdITg08VXyPk26CV0IkD3nNFYObsuJEeUTtuN2bMIrhn0l68EQmP/zGVtTwjCUImEw95dz13I2ZmdnuxISIDl7jbo96rBcj48qG1OFWRT0BjDni6DSySQyf18zTZUsD7zmzusah2PiwbNK3dxGuPl1TuPyi+X1Aj04ObFWl3Zt/PVm6C/vz4CnmaRZHbP9WompzthRSm7khWLIDgjGk1HNIoKsfk1Xj7K1HZkFk2IwCeXiVNST5Gl8qsN7wVhWqSenWpgxlL7nJ5U3U/MPJFJIuy59RmncpPUC9D/wrEkKrJM8pyeUvHMkn1rwHFaUKRiQR8GAxQ6PgrOD9i6tHaGb3ryy749JgnvRFqt174un50mEL7AA83ug3yAsEIBLT8SnE61Uir2xDgUFO+sXPtly/3GY4VsG6mmMCPJzYjtkwX5KrgvTkJArjdULlNX5VRo9aHs3TsaM2UZ2LGI91XWkyW/nZo
- 5lmWF6gm
- A5mWhcalM9g1ixLD1kPmVrNsYN3yWxNDaZ5UreaSIjTuENK4autXtvzJ9IhDuevyxuZDBObmdccAQoEnnugkme6W0h8cJVi7zNQZzWXszUr3zF2xS7LGhNSU+DH+xrlQxkUQ0OTygq7A7ptq1QaVZiSdodAI7A7I4bpCoomA6jaUrG8WdTOY8BemKnqT+fiZLB8y0c4msP0PhXH6mckfNHxpNe+fYXCZqE4QxaUGUD2QFVIgM10JEzes8vLM1SvxNEE34Mvnfdrd0fRPIkz9uK1/Ndl396bVCskGE1iWo7e7NswnE7a3pU/lmPbcTJrtBKSfVnYWrB8TPa6snVe10CzlhRaVPm5TjIuLjTPnxySoRoGaww7QOlzbsxieYERY/ypoEUgISNbeIVkPmUaz8nS/R9OA/14dgjh2qIqCimwd+PRdCYazqsU2PPV5wtFGAuVFQ
+X-HE-Tag: 1796321704-192619
+X-HE-Meta: U2FsdGVkX1/t6LxAkTJ/kSjwmGC+HWJ6jpW7hdqG1MGgaFYUMOOeZibjSkaLpcjPWEgCc7iWcv4hLuuSVPPRBEAvhJZiFgjmHY92wpN6gnAnSTgujiV+8LroEZf8nOnjxocg/4AF5pDGCg/h6Mt5lrAISi5s2So3qeQCez/ZRxS7DXfa7EciULaoYsIHmMAqCtaelFFIGgcu3j0w3VDMH0/BQPQB3dOUBs2uiSep9Av+8/G2Hzw9r6kfJ7FNcUTmuwg1MClaec4l5e+TRsfOuUjqOj+GG8wO31/e1IxjwiaCw/3BbijLZBSyDNpN+gLYzEYlIio9wPdqUlLcyUNY/BuJR1VJsfjm8qR5zIWcrlMNAOuXh/j0NghwFRq6XI1ah1pSb+C6WTNLyeq6Sl/xq1ikeNjIurbqUGMO4ebR1M54nDqkq7EV/7IQAhqyD4Gk3i/n0ZSfRiKBsimt46cNhLjDgRASf5gopg9ogLRXbcOY/cLJK+HeI7R1FCHjoleug/w/JkwOKEAKJzLksJijsJnH7sKO8v9LHY94qiTWkQ2IUZlZWBbFZZKVWaMkuBNtlwZdJ3dKDhJf22XuIMXTeMGYBuQQL3qWNppLdYjVt9jOOXNBLo5TR6a45v6AvHwytrjheXlIvc5lbc+TJKgtT3vZEBB9ygjgFocpJBQXN+4CZrKs1yyk+s4bWDTlGnXpFOf0+rjFCxu/wwuf7m4CwxM5MsFzb/95ODC16QWLl2MRQv61b0hRyPBoNhEIZ/KznMVO1y4U5StnYa0oE/U/D7GuzJZZ+z98ggYOFpJ/eYIjMaAQeuTs4YQdc3leHvw0/evfOATgEf+yghHZ4udcHHCYfmtpnGb6w0nxXAMgxckqONjMzy2WgXf4qcvtoZIqGhDcNUMeyyVJ2MkUBbtiN+i6MfzmB+SFSsiVQg+SKVW3uTaKcglhxbc7J9MLS4gQr1mNWxOOkaxPpmSScYh
+ 9XAEAq8h
+ ANyDDtRn0P2nj8grySRB/Yr27RvDBgvab4p3r0JZYkJoNSN0DSo9diu2a9RWPWEOKhivW8M7mQHpjl5pVBFnu0cKeHu/MsKuhmxnDOPZHLHVEajEOydV9SvJn6RrmNORyq/7oXIUeeckKso0AzQAjnerZlYt9GWuCa4XWSEBRzlgX7Z/qQDdFAaIadVlraxYGxE/CcLYwHmlF5UBa681JkwjK83bUOvQA+NYH+05XAjiVOO3Rgzf4Tj+gYWcGqrjVJKOGvqgsAM0+d1AjEFwdcHtQ54LUYfPX1F1ljBkJayjNY0QZD8ZaOdN8x0+DmzBAh+yj0Ia9dPdrFD7mM9qVpXxNrKe2DjglwqR9FIMyi8B4/zPV1obCYAXn0QFDwJjkVockW1qSEnQ8bNTACPIKTaRX6leJUpXeWYC8to7ZGcl6kTmjWA3B8B5xYbIeLZxhfd2m
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,297 +108,350 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Baoquan He <hebaoquan@kylinos.cn>
 
-An xswap folio can need more than one physical swap slot.  A large folio
-needs 1 << order contiguous slots on the real device, so the physical
-backend must know the order when it allocates.  Pass the order to the
-backend functions, set up every slot in the range, and free the whole
-range together.
+Allow a large order on an xswap device once a block device can back it.
+The physical slot range has to be contiguous because the folio is read back with
+a single IO from its first physical slot.
 
-Callers still pass order 0 for now.  Large xswap folios are not enabled
-yet.
+If the backend refuses a contiguous slot range, return a split request to
+reclaim instead of activating the large folio over and over.  shmem
+cannot repair its page cache state on such a return, so it keeps
+can_split clear.
+
+When reclaim cannot enter the fs, a REQUIRE_NOFS block device cannot
+back the large slot range either.  Carry may_enter_fs into the large-backend
+check and into folio_alloc_swap() so the folio is split instead of
+allocating a slot range that writeback cannot use.
 
 Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
 ---
- mm/page_io.c  |   3 +-
- mm/swap.h     |  10 +++--
- mm/swapfile.c | 120 +++++++++++++++++++++++++++++---------------------
- mm/zswap.c    |   4 +-
- 4 files changed, 80 insertions(+), 57 deletions(-)
+ include/linux/swap_ops.h |  1 +
+ mm/page_io.c             |  7 ++++
+ mm/shmem.c               |  2 +-
+ mm/swap.h                |  6 ++--
+ mm/swapfile.c            | 77 +++++++++++++++++++++++++++++-----------
+ mm/vmscan.c              | 44 ++++++++++++++++++++---
+ 6 files changed, 110 insertions(+), 27 deletions(-)
 
+diff --git a/include/linux/swap_ops.h b/include/linux/swap_ops.h
+index 3e3f14e3b98f..3962482fad9d 100644
+--- a/include/linux/swap_ops.h
++++ b/include/linux/swap_ops.h
+@@ -29,6 +29,7 @@ struct swap_io_ctx {
+ 	bool			in_thrashing;
+ 	unsigned long		in_memstall;
+ 	bool			may_enter_fs;	/* this context may enter the fs */
++	bool			can_split;	/* caller can handle a split folio */
+ };
+ 
+ /*
 diff --git a/mm/page_io.c b/mm/page_io.c
-index 5aa3717b3d70..71e442a8f744 100644
+index 71e442a8f744..080255ac7314 100644
 --- a/mm/page_io.c
 +++ b/mm/page_io.c
-@@ -265,7 +265,8 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
- 		swp_entry_t phys;
- 
- 		/* The pool refused it: fall back to a real swap device. */
--		phys = xswap_backend_alloc(entry, ctx->may_enter_fs);
-+		phys = xswap_backend_alloc(entry, folio_order(folio),
-+					   ctx->may_enter_fs);
+@@ -269,6 +269,13 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
+ 					   ctx->may_enter_fs);
  		if (!phys.val) {
  			folio_mark_dirty(folio);
++			/*
++			 * No contiguous slot range: split instead of activating a
++			 * large folio over and over.  Only reclaim can take
++			 * the pieces back.
++			 */
++			if (folio_test_large(folio) && ctx->can_split)
++				return SWAP_WRITEOUT_SPLIT;
  			return AOP_WRITEPAGE_ACTIVATE;
+ 		}
+ 
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 344f7edf5e15..f1c4b116c003 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1954,7 +1954,7 @@ int shmem_writeout(struct swap_io_ctx *ctx, struct folio *folio,
+ 		folio_mark_uptodate(folio);
+ 	}
+ 
+-	ret = folio_alloc_swap(folio);
++	ret = folio_alloc_swap(folio, ctx->may_enter_fs);
+ 	if (!ret) {
+ 		bool first_swapped = shmem_recalc_inode(inode, 0, nr_pages);
+ 		int error;
 diff --git a/mm/swap.h b/mm/swap.h
-index 6e3128c54b4f..9739f9d9e9db 100644
+index 9739f9d9e9db..1260b0ac6f41 100644
 --- a/mm/swap.h
 +++ b/mm/swap.h
-@@ -510,8 +510,9 @@ int shmem_writeout(struct swap_io_ctx *ctx, struct folio *folio,
+@@ -247,7 +247,7 @@ extern int swap_retry_table_alloc(swp_entry_t entry, gfp_t gfp);
+  *
+  * folio_put_swap(): does the opposite thing of folio_dup_swap().
+  */
+-int folio_alloc_swap(struct folio *folio);
++int folio_alloc_swap(struct folio *folio, bool may_enter_fs);
+ int folio_dup_swap(struct folio *folio, struct page *page);
+ void folio_put_swap(struct folio *folio, struct page *page);
  
- #ifdef CONFIG_XSWAP
- swp_entry_t xswap_slot_backend(struct swap_cluster_info *ci, unsigned int slot);
--swp_entry_t xswap_backend_alloc(swp_entry_t entry, bool may_enter_fs);
--void xswap_backend_free(swp_entry_t entry, swp_entry_t phys);
-+swp_entry_t xswap_backend_alloc(swp_entry_t entry, unsigned int order,
-+				bool may_enter_fs);
-+void xswap_backend_free(swp_entry_t entry, swp_entry_t phys, unsigned int order);
- #else
- static inline swp_entry_t xswap_slot_backend(struct swap_cluster_info *ci,
- 					     unsigned int slot)
-@@ -519,12 +520,13 @@ static inline swp_entry_t xswap_slot_backend(struct swap_cluster_info *ci,
- 	return (swp_entry_t){};
+@@ -258,6 +258,8 @@ extern void __swap_cluster_free_entries(struct swap_info_struct *si,
+ 
+ /* linux/mm/page_io.c */
+ int sio_pool_init(void);
++/* swap_writeout() wants a large folio split; reclaim only. */
++#define SWAP_WRITEOUT_SPLIT	0x80002
+ void swap_read_folio(struct swap_io_ctx *ctx, struct folio *folio);
+ void swap_read_submit(struct swap_io_ctx *ctx);
+ void swap_write_submit(struct swap_io_ctx *ctx);
+@@ -386,7 +388,7 @@ static inline struct swap_info_struct *__swap_entry_to_info(swp_entry_t entry)
+ 	return NULL;
  }
  
--static inline swp_entry_t xswap_backend_alloc(swp_entry_t entry, bool may_enter_fs)
-+static inline swp_entry_t xswap_backend_alloc(swp_entry_t entry, unsigned int order,
-+					      bool may_enter_fs)
+-static inline int folio_alloc_swap(struct folio *folio)
++static inline int folio_alloc_swap(struct folio *folio, bool may_enter_fs)
  {
- 	return (swp_entry_t){};
+ 	return -EINVAL;
  }
- 
--static inline void xswap_backend_free(swp_entry_t entry, swp_entry_t phys)
-+static inline void xswap_backend_free(swp_entry_t entry, swp_entry_t phys, unsigned int order)
- {
- }
- #endif /* CONFIG_XSWAP */
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 0e4b468ad87b..6bc14f5d1618 100644
+index 6bc14f5d1618..f1257ae98685 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -4663,8 +4663,9 @@ static void xswap_free_xs_table(struct swap_info_struct *si,
- 	ci->xs_table = NULL;
+@@ -1372,13 +1372,35 @@ static void swap_reclaim_work(struct work_struct *work)
+ 	swap_reclaim_full_clusters(si, true);
  }
  
--/* Order-0 slot from @si, no folio attached; goes through the per-CPU cache. */
--static unsigned long xswap_alloc_slot_local(struct swap_info_struct *si)
-+/* A range of 1 << @order slots, no folio attached. */
-+static unsigned long xswap_alloc_slot_local(struct swap_info_struct *si,
-+					    unsigned int order)
++#ifdef CONFIG_XSWAP
++/* Whether a block device that can back a large xswap folio is available. */
++static bool xswap_has_large_backend(bool may_enter_fs)
++{
++	struct swap_info_struct *si;
++	bool found = false;
++
++	spin_lock(&swap_avail_lock);
++	plist_for_each_entry(si, &swap_avail_head, avail_list) {
++		if ((si->flags & SWP_XSWAP) || !(si->flags & SWP_BLKDEV))
++			continue;
++		if (!may_enter_fs && (si->ops->flags & SWAP_OPS_F_REQUIRE_NOFS))
++			continue;
++		found = true;
++		break;
++	}
++	spin_unlock(&swap_avail_lock);
++
++	return found;
++}
++#endif /* CONFIG_XSWAP */
++
+ /*
+  * Try to allocate swap entries with specified order and try set a new
+  * cluster for current CPU too.
+  */
+ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 					      struct folio *folio, unsigned int order,
+-					      bool no_cache)
++					      bool may_enter_fs, bool no_cache)
  {
  	struct swap_cluster_info *ci;
- 	unsigned long pcp_offset, offset = SWAP_ENTRY_INVALID;
-@@ -4677,26 +4678,26 @@ static unsigned long xswap_alloc_slot_local(struct swap_info_struct *si)
- 	 * again.  Start from the cached cursor if it already points at this
- 	 * device, but never install this device for the next swapout.
+ 	unsigned long offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
+@@ -1388,13 +1410,24 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+ 
+ 	/*
+ 	 * Swapfile is not block device so unable
+-	 * to allocate large entries.
++	 * to allocate large entries. xswap has no backing file, so it can.
  	 */
--	if (this_cpu_read(percpu_swap_cluster.si[0]) == si) {
--		pcp_offset = this_cpu_read(percpu_swap_cluster.offset[0]);
-+	if (this_cpu_read(percpu_swap_cluster.si[order]) == si) {
-+		pcp_offset = this_cpu_read(percpu_swap_cluster.offset[order]);
- 		if (pcp_offset) {
- 			ci = swap_cluster_lock(si, pcp_offset);
--			if (cluster_is_usable(ci, 0))
-+			if (cluster_is_usable(ci, order))
- 				offset = alloc_swap_scan_cluster(si, ci, NULL,
--								 pcp_offset, 0,
-+								 pcp_offset, order,
- 								 true);
- 			else
- 				swap_cluster_unlock(ci);
+-	if (order && !(si->flags & SWP_BLKDEV))
++	if (order && !(si->flags & SWP_BLKDEV) && !(si->flags & SWP_XSWAP))
+ 		return 0;
+ 
+ #ifdef CONFIG_XSWAP
+-	/* Grow before allocating: mapping pages can sleep. */
++	/* A large xswap folio needs a contiguous block device slot range behind it. */
++	if (order && (si->flags & SWP_XSWAP) &&
++	    atomic_read(&nr_real_swapfiles) &&
++	    !xswap_has_large_backend(may_enter_fs))
++		return 0;
++
++	/*
++	 * Top the range up early.  Every path below leaves through `done`,
++	 * so this has to come first; mapping pages can sleep, and doing it
++	 * from the allocation that would otherwise fail leaves nothing to
++	 * fall back on.
++	 */
+ 	if ((si->flags & SWP_XSWAP) && (si->flags & SWP_WRITEOK) &&
+ 	    xswap_should_grow(si))
+ 		xswap_grow(si, false);
+@@ -1696,7 +1729,8 @@ static bool get_swap_device_info(struct swap_info_struct *si)
+  * Fast path try to get swap entries with specified order from current
+  * CPU's swap entry pool (a cluster).
+  */
+-static bool swap_alloc_fast(struct folio *folio, bool may_zswap)
++static bool swap_alloc_fast(struct folio *folio, bool may_zswap,
++			    bool may_enter_fs)
+ {
+ 	unsigned int order = folio_order(folio);
+ 	struct swap_cluster_info *ci;
+@@ -1731,7 +1765,8 @@ static bool swap_alloc_fast(struct folio *folio, bool may_zswap)
+ }
+ 
+ /* Rotate the device and switch to a new cluster */
+-static void swap_alloc_slow(struct folio *folio, bool may_zswap)
++static void swap_alloc_slow(struct folio *folio, bool may_zswap,
++			    bool may_enter_fs)
+ {
+ 	struct swap_info_struct *si, *next;
+ 
+@@ -1749,7 +1784,7 @@ static void swap_alloc_slow(struct folio *folio, bool may_zswap)
+ 		spin_unlock(&swap_avail_lock);
+ 		if (get_swap_device_info(si)) {
+ 			cluster_alloc_swap_entry(si, folio, folio_order(folio),
+-						 !may_zswap);
++						 may_enter_fs, !may_zswap);
+ 			put_swap_device(si);
+ 			if (folio_test_swapcache(folio))
+ 				return;
+@@ -2094,18 +2129,20 @@ static bool folio_may_zswap(struct folio *folio)
+ 	return may_zswap;
+ }
+ 
+-/* Can a non-xswap device still take a slot? */
+-static bool real_swap_has_room(void)
++/* Can a non-xswap device take a slot in this context? */
++static bool real_swap_has_room(bool may_enter_fs)
+ {
+ 	struct swap_info_struct *si;
+ 	bool room = false;
+ 
+ 	spin_lock(&swap_avail_lock);
+ 	plist_for_each_entry(si, &swap_avail_head, avail_list) {
+-		if (!(si->flags & SWP_XSWAP)) {
+-			room = true;
+-			break;
+-		}
++		if ((si->flags & SWP_XSWAP) ||
++		    (!may_enter_fs &&
++		     (si->ops->flags & SWAP_OPS_F_REQUIRE_NOFS)))
++			continue;
++		room = true;
++		break;
+ 	}
+ 	spin_unlock(&swap_avail_lock);
+ 	return room;
+@@ -2123,7 +2160,7 @@ static bool real_swap_has_room(void)
+  * %-ENOSPC if no global swap space is available, or %-ENOMEM if splitting
+  * would not help.
+  */
+-int folio_alloc_swap(struct folio *folio)
++int folio_alloc_swap(struct folio *folio, bool may_enter_fs)
+ {
+ 	unsigned int order = folio_order(folio);
+ 	unsigned int size = 1 << order;
+@@ -2165,10 +2202,10 @@ int folio_alloc_swap(struct folio *folio)
+ 	 * A folio that cannot zswap can only use a real device; skip the
+ 	 * scan when none has room.  The failure is still reported below.
+ 	 */
+-	if (may_zswap || real_swap_has_room()) {
++	if (may_zswap || real_swap_has_room(may_enter_fs)) {
+ 		local_lock(&percpu_swap_cluster.lock);
+-		if (!swap_alloc_fast(folio, may_zswap))
+-			swap_alloc_slow(folio, may_zswap);
++		if (!swap_alloc_fast(folio, may_zswap, may_enter_fs))
++			swap_alloc_slow(folio, may_zswap, may_enter_fs);
+ 		local_unlock(&percpu_swap_cluster.lock);
+ 	}
+ 
+@@ -2212,7 +2249,7 @@ int folio_alloc_swap(struct folio *folio)
+ 	 * The folio can only use a real device and none has room; splitting
+ 	 * cannot help.
+ 	 */
+-	if (!may_zswap && !real_swap_has_room())
++	if (!may_zswap && !real_swap_has_room(may_enter_fs))
+ 		return -ENOMEM;
+ 
+ 	return order ? -E2BIG : -ENOMEM;
+@@ -2640,7 +2677,7 @@ swp_entry_t swap_alloc_hibernation_slot(int type)
+ 			swap_cluster_unlock(ci);
+ 	}
+ 	if (!offset)
+-		offset = cluster_alloc_swap_entry(si, NULL, 0, false);
++		offset = cluster_alloc_swap_entry(si, NULL, 0, true, false);
+ 	local_unlock(&percpu_swap_cluster.lock);
+ 	if (offset)
+ 		entry = swp_entry(si->type, offset);
+@@ -4691,7 +4728,7 @@ static unsigned long xswap_alloc_slot_local(struct swap_info_struct *si,
  		}
  	}
  	if (offset == SWAP_ENTRY_INVALID)
--		offset = cluster_alloc_swap_entry(si, NULL, 0, true);
-+		offset = cluster_alloc_swap_entry(si, NULL, order, true);
+-		offset = cluster_alloc_swap_entry(si, NULL, order, true);
++		offset = cluster_alloc_swap_entry(si, NULL, order, true, true);
  	local_unlock(&percpu_swap_cluster.lock);
  
  	return offset;
- }
- 
--static swp_entry_t xswap_alloc_phys_slot(bool may_enter_fs)
-+static swp_entry_t xswap_alloc_phys_slot(unsigned int order, bool may_enter_fs)
- {
- 	struct swap_info_struct *devs[MAX_SWAPFILES], *si;
- 	int nr = 0, i;
-@@ -4734,7 +4735,7 @@ static swp_entry_t xswap_alloc_phys_slot(bool may_enter_fs)
- 			put_swap_device(devs[i]);
- 			continue;
- 		}
--		offset = xswap_alloc_slot_local(devs[i]);
-+		offset = xswap_alloc_slot_local(devs[i], order);
- 		put_swap_device(devs[i]);
- 		if (offset && offset != SWAP_ENTRY_INVALID)
- 			return swp_entry(devs[i]->type, offset);
-@@ -4760,25 +4761,33 @@ static void xswap_install_rmap(swp_entry_t phys, swp_entry_t entry)
- 	}
- }
- 
--swp_entry_t xswap_backend_alloc(swp_entry_t entry, bool may_enter_fs)
-+/* Back the range of 1 << @order slots at @entry with contiguous physical slots. */
-+swp_entry_t xswap_backend_alloc(swp_entry_t entry, unsigned int order,
-+				bool may_enter_fs)
- {
- 	struct swap_info_struct *si = __swap_entry_to_info(entry);
- 	struct swap_cluster_info *ci;
-+	unsigned long nr = 1UL << order;
- 	unsigned long off = swp_offset(entry);
--	unsigned long swp_tb;
--	swp_entry_t phys, old;
-+	swp_entry_t phys;
-+	unsigned int i;
- 
- 	/*
- 	 * A folio that was written back, redirtied while still in the swap
- 	 * cache and is now written out again still records the old slot range.
- 	 * Drop it before the new one replaces it.
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index c3ba8050ed89..74920609a2b9 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -613,10 +613,46 @@ static pageout_t pageout(struct swap_io_ctx *ctx, struct address_space *mapping,
+ 	 * or we failed to allocate contiguous swap entries, in which case
+ 	 * the split out folios get added back to folio_list.
  	 */
--	ci = swap_cluster_lock(si, off);
--	if (ci) {
--		old = xswap_slot_backend(ci, off % SWAPFILE_CLUSTER);
--		swap_cluster_unlock(ci);
-+	for (i = 0; i < nr; i++) {
-+		struct swap_cluster_info *oci;
-+		swp_entry_t old;
+-	if (shmem_mapping(mapping))
++	if (shmem_mapping(mapping)) {
++		/*
++		 * shmem_writeout() cannot repair its page cache state on a
++		 * split return.  ctx is reused across folios, so reset it
++		 * every call.
++		 */
++		ctx->can_split = false;
+ 		res = shmem_writeout(ctx, folio, folio_list);
+-	else
++	} else {
++		ctx->can_split = true;
+ 		res = swap_writeout(ctx, folio);
++	}
 +
-+		oci = swap_cluster_lock(si, off + i);
-+		if (!oci)
-+			continue;
-+		old = xswap_slot_backend(oci, (off + i) % SWAPFILE_CLUSTER);
-+		swap_cluster_unlock(oci);
- 		if (old.val)
--			xswap_backend_free(entry, old);
-+			xswap_backend_free(swp_entry(si->type, off + i), old, 0);
- 	}
- 
- 	/*
-@@ -4794,7 +4803,7 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry, bool may_enter_fs)
- 	}
- 	swap_cluster_unlock(ci);
- 
--	phys = xswap_alloc_phys_slot(may_enter_fs);
-+	phys = xswap_alloc_phys_slot(order, may_enter_fs);
- 	if (!phys.val)
- 		return phys;
- 
-@@ -4802,53 +4811,64 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry, bool may_enter_fs)
- 	 * The slot is a shadow until the reverse map is installed below.
- 	 * Physical swapoff can see it and retry; the window is short and
- 	 * try_to_unuse() reschedules.
--	 *
--	 * Owner first, then the reverse map, under one hold of the lock.
- 	 */
-+	/* One IO reads a large folio, so its range has to be contiguous. */
-+	VM_WARN_ON_ONCE(swp_offset(phys) % nr);
-+	VM_WARN_ON_ONCE(off % SWAPFILE_CLUSTER + nr > SWAPFILE_CLUSTER);
-+
-+	/* Owner first, then the reverse map, under one hold of the lock. */
- 	ci = swap_cluster_lock(si, off);
--	if (!ci) {
--		xswap_backend_free(entry, phys);
--		return (swp_entry_t){};
--	}
--	/* The table is preallocated above, so this cannot fail. */
--	if (!xswap_slot_set_backend(ci, off % SWAPFILE_CLUSTER, phys))
--		VM_WARN_ON_ONCE(1);
--	xswap_install_rmap(phys, entry);
-+	for (i = 0; i < nr; i++) {
-+		unsigned int slot = (off + i) % SWAPFILE_CLUSTER;
-+		swp_entry_t cur = swp_entry(swp_type(phys), swp_offset(phys) + i);
-+		unsigned long swp_tb;
- 
--	/*
--	 * The folio can lose its last reference while the owner is not
--	 * recorded yet; that path cannot mark the slot for us.
--	 */
--	swp_tb = __swap_table_get(ci, off % SWAPFILE_CLUSTER);
--	if (swp_tb_is_folio(swp_tb) && !swp_tb_get_count(swp_tb))
--		xswap_mark_cache_only(si, ci, off % SWAPFILE_CLUSTER);
-+		/* The table is preallocated above, so this cannot fail. */
-+		if (!xswap_slot_set_backend(ci, slot, cur))
-+			VM_WARN_ON_ONCE(1);
-+		xswap_install_rmap(cur, swp_entry(si->type, off + i));
++	/*
++	 * The backend refused a contiguous range.  Split here; nothing else
++	 * will, and an activated large folio just comes back.
++	 */
++	if (res == SWAP_WRITEOUT_SPLIT) {
++		int order = folio_order(folio);
 +
 +		/*
-+		 * The folio can lose its last reference while the owner is
-+		 * not recorded yet; that path cannot mark the slot for us.
++		 * The slots exist but no backend is recorded yet, so the
++		 * split only has to re-point each piece at its own slot.
 +		 */
-+		swp_tb = __swap_table_get(ci, slot);
-+		if (swp_tb_is_folio(swp_tb) && !swp_tb_get_count(swp_tb))
-+			xswap_mark_cache_only(si, ci, slot);
-+	}
- 	swap_cluster_unlock(ci);
- 
- 	return phys;
- }
- 
- /* Undo xswap_backend_alloc(): the zswap copy is still in place. */
--void xswap_backend_free(swp_entry_t entry, swp_entry_t phys)
-+void xswap_backend_free(swp_entry_t entry, swp_entry_t phys, unsigned int order)
- {
- 	struct swap_info_struct *si = __swap_entry_to_info(entry);
--	struct swap_info_struct *psi;
--	struct swap_cluster_info *ci;
-+	struct swap_info_struct *psi = swap_type_to_info(swp_type(phys));
-+	unsigned long nr = 1UL << order;
- 	unsigned long off = swp_offset(entry);
-+	unsigned long poff = swp_offset(phys);
-+	unsigned int i;
- 
--	ci = swap_cluster_lock(si, off);
--	if (ci) {
--		unsigned int slot = off % SWAPFILE_CLUSTER;
--		unsigned long *xs = ci->xs_table;
-+	for (i = 0; i < nr; i++) {
-+		struct swap_cluster_info *ci;
- 
--		if (xs && xs[slot] == phys.val)
--			WRITE_ONCE(xs[slot], 0);
--		swap_cluster_unlock(ci);
--	}
-+		ci = swap_cluster_lock(si, off + i);
-+		if (ci) {
-+			unsigned int slot = (off + i) % SWAPFILE_CLUSTER;
-+			unsigned long *xs = ci->xs_table;
- 
--	/* xswap_free_phys_slot() clears the reverse mapping. */
--	psi = swap_type_to_info(swp_type(phys));
--	if (psi)
--		xswap_free_phys_slot(psi, entry, phys);
-+			if (xs && xs[slot] == phys.val + i)
-+				WRITE_ONCE(xs[slot], 0);
-+			swap_cluster_unlock(ci);
++		if (!split_folio_to_list(folio, folio_list)) {
++#ifdef CONFIG_TRANSPARENT_HUGEPAGE
++			if (order >= HPAGE_PMD_ORDER) {
++				count_memcg_folio_events(folio,
++					THP_SWPOUT_FALLBACK, 1);
++				count_vm_event(THP_SWPOUT_FALLBACK);
++			}
++#endif
++			count_mthp_stat(order, MTHP_STAT_SWPOUT_FALLBACK);
++			/* Pieces are queued; the folio is still locked. */
++			folio_clear_reclaim(folio);
++			return PAGE_ACTIVATE;
 +		}
-+
-+		/* xswap_free_phys_slot() clears the reverse mapping. */
-+		if (psi)
-+			xswap_free_phys_slot(psi, swp_entry(si->type, off + i),
-+					     swp_entry(swp_type(phys), poff + i));
++		folio_mark_dirty(folio);
++		res = AOP_WRITEPAGE_ACTIVATE;
 +	}
- }
  
- static int xswap_map_clusters(struct swap_info_struct *si,
-diff --git a/mm/zswap.c b/mm/zswap.c
-index c367fd04551d..dfb7ea058d66 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1161,7 +1161,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	if (res < 0)
+ 		handle_write_error(mapping, folio, res);
+@@ -1587,7 +1623,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				    split_folio_to_list(folio, folio_list))
+ 					goto activate_locked;
+ 			}
+-			ret = folio_alloc_swap(folio);
++			ret = folio_alloc_swap(folio, ctx.may_enter_fs);
+ 			if (ret) {
+ 				int __maybe_unused order = folio_order(folio);
  
- 	/* Reserve the destination before dropping the zswap copy. */
- 	if (is_xswap) {
--		phys = xswap_backend_alloc(swpentry, may_enter_fs);
-+		phys = xswap_backend_alloc(swpentry, 0, may_enter_fs);
- 		if (!phys.val) {
- 			ret = -ENOMEM;
- 			goto err;
-@@ -1206,7 +1206,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 
- err:
- 	if (is_xswap && phys.val)
--		xswap_backend_free(swpentry, phys);
-+		xswap_backend_free(swpentry, phys, 0);
- 	swap_cache_del_folio(folio);
- 	folio_unlock(folio);
- 	folio_put(folio);
+@@ -1606,7 +1642,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				}
+ #endif
+ 				count_mthp_stat(order, MTHP_STAT_SWPOUT_FALLBACK);
+-				if (folio_alloc_swap(folio))
++				if (folio_alloc_swap(folio, ctx.may_enter_fs))
+ 					goto activate_locked_split;
+ 			}
+ 			/*
 -- 
 2.54.0
 
