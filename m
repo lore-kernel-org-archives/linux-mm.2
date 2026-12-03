@@ -1,179 +1,162 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53DDC606A330
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AAC55606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=RsIYNleR
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=El1rlcXd
 Received: by kanga.kvack.org (Postfix)
-	id 528736B05BA; Thu,  3 Dec 2026 10:36:50 -0500 (EST)
+	id 687DC6B05BD; Thu,  3 Dec 2026 10:36:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4D98A6B05BD; Thu,  3 Dec 2026 10:36:50 -0500 (EST)
+	id 5E9B56B05BE; Thu,  3 Dec 2026 10:36:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A2426B05BE; Thu,  3 Dec 2026 10:36:50 -0500 (EST)
+	id 4643E6B05C1; Thu,  3 Dec 2026 10:36:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0735E6B05BA
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:36:49 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id F2889A83D3
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:36:48 +0000 (UTC)
-X-FDA: 85503074496.20.7B95F37
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 745FB180005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:36:46 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=RsIYNleR;
-	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}");
-	spf=pass (imf06.hostedemail.com: domain of "prvs=079744775e=alexghiti@meta.com" designates 67.231.145.42 as permitted sender) smtp.mailfrom="prvs=079744775e=alexghiti@meta.com";
-	dmarc=pass (policy=reject) header.from=meta.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=fail;
-	t=1796312206;
-	b=V62cmU2JZ/BvinKsIkgApaP7Eq9V6EFM1re0NdQymREEsjT0NxJ/6CIP6LEp1JwrY1//Ib
-	2qXPxY21Kn1625luUimzoCDTBl1WSGIeNXg5+Dq43XprmFzJ1XY4rGHEHO0Pv62Vx7eDTv
-	igPB6I2H8drke/YFk8LSGaF6XcrzhSA=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796312206;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8B5A46B05BD
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:36:55 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0516112079A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:36:49 +0000 (UTC)
+X-FDA: 85503074580.14.2BD2960
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	by imf17.hostedemail.com (Postfix) with ESMTP id E388840005
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:36:47 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=ziepe.ca header.s=google header.b=El1rlcXd;
+	dmarc=none;
+	spf=pass (imf17.hostedemail.com: domain of jgg@ziepe.ca designates 74.125.82.172 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796312208;
+	b=ATmxeawYH3tnvnakCvhMaK8lCwhD++8R6bRzLHkmRrewOV8vsre8IRjO3r8ncvUCE/wqPt
+	rSpZeUmlqgRGFGFj7WDzmTgC/yt7I1lIuJ3ngSuMIRLonUQ6d/YMx1PevKglq4IZ3ZDLjR
+	71AZPSZVEoyeXXyfK+sgSPdLHwIVl4k=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796312208;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oM5WrcV7gs0aW3tjeHSBePiMwmpXIAdjS5LZXDYM5qA=;
-	b=zb7dPGrk4jzXPVsdJc8DSHlLKOZ0IonMXjPIA2rqbUq5kew9Te9mR8dw+ERib2rQDwordJ
-	Gdf4+wq66gsdcRb4a8INW2b8CrqeH3kj+hVlYJO4oMamKY7fhL+OXsAH2FIuCZ3ObiVFYR
-	2lF5GaGJ8suFCfPLEFsOwTiZpk6mFrs=
-ARC-Authentication-Results: i=2;
-	imf06.hostedemail.com;
-	dkim=pass header.d=meta.com header.s=pps82601-s2048-2026-q3 header.b=RsIYNleR;
-	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}");
-	spf=pass (imf06.hostedemail.com: domain of "prvs=079744775e=alexghiti@meta.com" designates 67.231.145.42 as permitted sender) smtp.mailfrom="prvs=079744775e=alexghiti@meta.com";
-	dmarc=pass (policy=reject) header.from=meta.com
-Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtrGR2196636
-	for <linux-mm@kvack.org>; Thu, 3 Dec 2026 07:36:45 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=oM5WrcV7gs0aW3tjeHSBePiMwmpXIAdjS5LZX
-	DYM5qA=; b=RsIYNleRwEKcOlyc2tHtEdqvgJDr980xN3lCWDu0T0wf+EVx+Ewil
-	NdLjgvT9ykBGytc14LPTMucoiEOvsQZv/9ngog3LwyLjmUSd23eNFjw6iAYlOzJ1
-	lzGrWbBY5hdqVMeOoOySWHMrJYWTCmaNqUBUpXiF7HrqPf4HR0XxOFvSq3i5tapu
-	MmhgelGorCBHBiCsfvGFY/n8kfeVvQ+wf8S38brw63d+0UH8L4Um90e0n+csOhVZ
-	iv0lIEIhMZHTZqBUnUKDSu5YiTwtE2wGCWHchwGzJR5WO4hnf2yAHii0roEZoi2D
-	WdMUwyBWdfs675OkskRF5E5CtIngcXvHw==
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jb8t00xv7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mm@kvack.org>; Thu, 03 Dec 2026 07:36:45 -0800 (PST)
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6b3dc91781fso6316116a12.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 07:36:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796312203; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gTLkgdAqPve8TH2T5qEfKrwQSOSWkYhZSLr7dPNvywtDiUqIKQhnTXxJNwDDLYxXLx
-         uJXSxALsQe6S7p9e5uALBsSdm2koppYfjeweQ326Ei+HaZI2lJr+QWpxUQNM1tl7cu/a
-         L37t/zCcp2EjGckb7puyjO6MkZf71EcfxPfp7XM7kqdccILmzX5AUh/Hv+s1cYQ1zk81
-         Wx0lhLBhwDS5oJFlsNFn05EDv2luzHw5GUoCBwzJTqoSrcwI8NV/0WjwXIQYrj5kS3mR
-         uwIClK7+cHN4v1iAk6v/vzIoVEcGaMkPww2hywiuN0S+kcj6qLpu1CNhAb9f+r45GIHq
-         BF7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=1haxmyBbv/KIe2DMDsvQuySU4RyJ4MfmvvpHcRd9TvQ=;
-        fh=YvyFBYQ7YyksENyYhjmlnYmvDnUaV+J175HF7TKJT6Y=;
-        b=JWQrzh9HIt8XY89z7paHF2y/SISHBRpSllEw1TTbbL1c9vVhTbFwZ0OW5+nSX25+V9
-         Cwxa5Z4BiI4YSvRZbJXlM9DSUJDCFjyNG+Dli4Tna+uuDEBEcNu679Dc3n9sCDYOURDQ
-         vJIxZHjb3eFuo0JIQprhgJnqdnlq4zdt5gYPqArId7fdqqKnLx/zCIfwCbhH4W9XjvJo
-         5gCzPhdnWWHy2WJvIrK0HzUtU7f9zakxpbEPc+wx6K+zFp+F0qmYz+3tozt15lfvsNF0
-         +NGAPiCgb5iZftFJx6r71PY3Nidbcb0UOAlQOIXZ5HX8xukb0cahMVjEuItQXwaV6A0b
-         MzTQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
+	b=cmAkTNcK6VRVKPZaQgNI6dHjMarbl/AqWA0rXK8maZjTOCvtr6aUiqNaty04S20Tck++Ov
+	t4Jx31lk+9vuTl9Zy5bAiPEh2e4E+xFJ/qpxqlr1B/4arpaCS5E2H8ZaeqMM6nhxpwrVEq
+	3cFJairS5WLjwNj2FRN5G5G/bpDaFiU=
+ARC-Authentication-Results: i=1;
+	imf17.hostedemail.com;
+	dkim=pass header.d=ziepe.ca header.s=google header.b=El1rlcXd;
+	dmarc=none;
+	spf=pass (imf17.hostedemail.com: domain of jgg@ziepe.ca designates 74.125.82.172 as permitted sender) smtp.mailfrom=jgg@ziepe.ca
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386d1859e1cso964621eec.0
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 07:36:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796312207; x=1796917007; darn=kvack.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
+        b=El1rlcXdG+tAHvX4CL3i1yOiLu5AMdHnld0VL0ljG4EQcAF+2HQSTDqaOpAi0QljAi
+         AZaGj84WoSoY5cV8UsbtPMca0AUDljmrcIoDUvy4sE55RuWE0dmf6vQZ834lXcqubxhH
+         t5qr4emJ9TGsheednO5rCvwmT7LOnh/zgpDphdhpW2QA6ROzJI6TiirnIpg5FyjqLgdy
+         jzgcuC/cw6qZojk8WHzjJ4ZDoGgd4M0+OFrzSaWyr+oBgz40F5uKy7v9trhu1XFxDxYU
+         uAnp6IWvxq0u7+j4eLVvcCrX5IKKsSBb7zJGrxTr6DzuZm8/DLj/zTC4ctYorkn5pEjC
+         OPVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312203; x=1796917003;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1haxmyBbv/KIe2DMDsvQuySU4RyJ4MfmvvpHcRd9TvQ=;
-        b=o4S/o3y7rgCLotl687LUoSEfVSSI01+pYD37oaA8e1ia3adoFv0/n9FKtITvz0KalJ
-         6CkAqvQXmvx0MEESqfxZMMFlDLdCbrVindPlgjsFsjkJPgd/uKgV3syQaJR31GyU0HZE
-         qGgP50yr5aHNMjNin+Vt8d/+1soBq/GYt32fC3E04sKnjWd4UBByU/ehEdWPrhhGNmum
-         F84hKNE44iV1dH+zofRt8kjhSFVg9WLeMAZw8JXQJxIzxqiDjS7qjMlqeSz1HopuLf+a
-         kgsNdTx9YGR9APYglm070flwpwpAhHoEwdeGjAxnaiclImloKpabUYk0f+FCltrjJZVh
-         bJFA==
-X-Forwarded-Encrypted: i=1; AL+hErGG0ikZ43dg/PntPbEdSHyn5ioPClEM/Cm4CZ8TrEJIGtFv2Vq4zcQpXdzj+O8g47l/nYE5Zt4CCQ==@kvack.org
-X-Gm-Message-State: APuU4Z8oAE3KHjFSBUGSUzZ3gemEbnoPx8u4aRR+ZLNEkjXr9E+tPt40
-	Cikol4KsfP/+ZJa2A/dp11zVnQ4rt82AvbKo2ZhGRZPLNCz6Yuszy6B907AT5E5OUGdR+ddLz5j
-	zoAtSg80995ULksgwPWnRSgcS2fpttZjmLxHwD17vUaif/a6GA5W11Cn9HP+/E1iRzyeyyIG0eA
-	jWIcU12j7KBDmk9Kwxid/3OyMuaw==
-X-Gm-Gg: AZFdTZdr7tAl/8vFpyVldmER5PV/xdK5LQ9oBvqInIUVfPnt0gcyBmyRdh/x2dhsa9e
-	b+Nyvn7X0Zzf0W9NT6an8ViyjtL+4F9U5rvW3QhG7njc6B1jQWHOnJ7mvlQGUTvsGlmjR69h5x1
-	ZSImxmJCT4mOqXElk77jS4kR0qhQHsbkqnu2w20XSyCDIv1Z1KRRbeHqtZfQCcMgYtvtOdXjjRN
-	Wnmb+7kWtQd88GXiA==
-X-Received: by 2002:aa7:d351:0:b0:6b4:86e1:cc67 with SMTP id 4fb4d7f45d1cf-6ba37ea0b91mr23059179a12.27.1796312203266;
-        Thu, 03 Dec 2026 07:36:43 -0800 (PST)
-X-Received: by 2002:aa7:d351:0:b0:6b4:86e1:cc67 with SMTP id
- 4fb4d7f45d1cf-6ba37ea0b91mr23059141a12.27.1796312202688; Thu, 03 Dec 2026
- 07:36:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796312207; x=1796917007;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
+        b=cIBTjBwJqeGQIsYeXzKq5Ok9mlm3uNhGxiscUiZXTlJQk/E9xjiZN+5CsyMPhxVv1G
+         6JELU1NBCGYc5urStQHdGFW2RyT/0q5TrTXCgwz/RuNbhK9cLq8kg0w98NLC2XNQQTnk
+         JyCAkB2oNf6htpiFL070JGIxu5n9MtmhdMu1lbfX8xOaNpgnok2W3jcf+WjSGSKwxCVF
+         cUPtCgunH+FgI96Mu4+juLDVUzjetyXdO/mqnkOIZ2Dyk6UxqHAfmCwDEAK7VjhkVX+5
+         0WmsDuCL00KK1hgbWJ6dyEkmm67jHtVZSncEHI510hPYVur2Ry1hMtAV9wwep0d1L/Yl
+         5rPw==
+X-Forwarded-Encrypted: i=1; AL+hErH5AOOxGyBgWFY4aZpeDsVFT4+SInsnq/rFNlfJLPtMWn9Wjfegh8zrOksM/lylRUqSPeidhI8X5g==@kvack.org
+X-Gm-Message-State: APuU4Z/BIYVKmzb5fMHEsyN5LL7BNZwE8NQxdN3Z7JUTcyK/v+F5549n
+	BMkkSFNhNkxNQfw8CylpECJMvyNOKurHJ50ZJP3eYZMhEr4dZHHBH97k/AXi35blPhpYG3nZt/N
+	cinML
+X-Gm-Gg: AZFdTZfEzRcRZRSP0syPivz19AMSY4Dzr3S5FlWhz4yTXit+N5SjIx+H++9A2hx7K1g
+	xLR9rJRCLuNj7Ry4XQWPKu4WOv0nTCSS2fIgbVq33y2PfDCnVWqW5F4NgStfXhhVJik/fILLT+k
+	U7+makSIcu/KmtpEhu9OdJzbyplbPoWEdGRrW774Rcv8vYKsEuxtNhIQULMF746/g9lLqIkKcCt
+	bXuRxknKsSrF0/3Y89qrzy216qaDlj8mzp/BoXzV8pPGh4FdAB3qgUlOqHD/gmSz/bl0vQUCtH1
+	9GUnnD1RxsaQWGZFRDvE/p/ypgYCRRDZjRZfmc0Tc6M9nWNA5IBNUbP/J+LToC8S9Rt+pNEnZwu
+	rVPQjrt/Ah6hTyCd7UjDIP/txI3zbv1VFfeivpDPnGtIQZLHtf5M3WjewTM6EBAtg3I7UFHBUvu
+	DO/EXuuGLVPGtGKMVBPz8RlHHziuq1kY+oz5o8LI+r2Q2Rze/XCj5jmWHJ4j+HcRxMnOHQNk8rP
+	U0kxE/LLZ7wDvy8UAnKjxCIhP7nDB1x/efMc8qluVIcYKP0wZjwZYNGal68zKfKFz9KmzOwakdR
+	2TA=
+X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38742cf7cfdmr2341854eec.5.1796312206401;
+        Thu, 03 Dec 2026 07:36:46 -0800 (PST)
+Received: from ziepe.ca ([140.209.225.78])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm130328725eec.23.2026.12.03.07.36.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:36:45 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xZ8rU-00000006lIB-2LN9;
+	Thu, 03 Dec 2026 11:36:44 -0400
+Date: Thu, 3 Dec 2026 11:36:44 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+Message-ID: <20261203153644.GA1074888@ziepe.ca>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202102818.1317130-1-alex@ghiti.fr> <axBclzdTGie9Szz2@linux.dev>
- <CAEmasaW1OYAiUaeDHXzK+sxsD_bPFD1wo-+dPLJ4BzNffABkmA@mail.gmail.com> <axGEZylbb6Xx2sbT@pedro-suse.tail5790ac.ts.net>
-In-Reply-To: <axGEZylbb6Xx2sbT@pedro-suse.tail5790ac.ts.net>
-From: Alexandre Ghiti <alexghiti@meta.com>
-Date: Thu, 3 Dec 2026 16:36:31 +0100
-X-Gm-Features: Aa3M54rVF5HCAwQTsCm9FQTydnk8Kbhr3yWI3yCkRHGy5eG-1X6geh6EvnUdl7s
-Message-ID: <CAEmasaWFDjgPmnjjPd788BtyJDECGpg+JY3ctR=jqgXv2betMw@mail.gmail.com>
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP MADV_DONTNEED
-To: Pedro Falcato <pfalcato@suse.de>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
-        Baolin Wang <baolin.wang@linux.alibaba.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
-        Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
-        Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
-        Kiryl Shutsemau <kas@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
-        Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-        Lorenzo Stoakes <ljs@kernel.org>,
-        Suren Baghdasaryan <surenb@google.com>, Jann Horn <jannh@google.com>,
-        linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=KKvPn1Fo c=1 sm=1 tr=0 ts=6b118c8d cx=c_pps
- a=9KvDgq78n9V61H3VJbnhTw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
- a=VwQbUJbxAAAA:8 a=1XWaLZrsAAAA:8 a=JRZsSiBIqqjZBLoJK0AA:9 a=QEXdDO2ut3YA:10
- a=j5kO0B45gQVIxiUYEfTy:22
-X-Proofpoint-ORIG-GUID: j34932PlrmGSwJ0-k6lH75b0CxXCFSlR
-X-Proofpoint-GUID: j34932PlrmGSwJ0-k6lH75b0CxXCFSlR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfXzUVxKETG28zI
- qCo0T+BsgkEeub0nD+Aatbd7s7xzVfuKCb7vMMVkmGwhajMJdFr3mc40qwHP2HsFgGE/Bd78w/3
- DQB74EIfADg3C72XYxFRTmdBsJL73ms=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfX6v+6tiHOnhmM
- BrCrFHqjRbvuErGnycsh9Fs3mSBG/DJcTJEbvCxcH3Kd5Q+LFEGdGiDMre8mWhZNvxPIpHFSGc4
- 25WCpteZyCCe54Zi4WcB6yCVo/d6r3kO6VSfH6+sGzHj7o1Lnj7We6i3o8AYL00G+GN1YgXLB0Y
- OhT4hf5soE1qYXRXkn4lfA8HuuVamsLDdUckWKIY/XWyv+NVXw5tH61mJXMqP+2Ko8yIao6y4Ea
- JWVMWY8dYA1kWl9NsxiZ6MQJ7axFYCMGtE8m2c6+qAAwJz9SqBjIJ4wgNoW0mib6uTGkPQMNpe1
- 4upnH+XeIMZmzzr4bPBxi2rRDL62iwx4BYJFGrAwvyG7l3dp7qXJ5mFtS8KRgmNWpZA4u5hvFmZ
- 7YErXJBMD7+iFBPBppCPAlGpVU9o/dnAT0yubKwpFPgIxFVMdry1+nJCp3o0iR2Ik+SHI5ugk1z
- s5tL48bTXIm6utTe4Ng==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
-X-Rspamd-Queue-Id: 745FB180005
-X-Stat-Signature: 8citp1nu3ryh1w86pgtda5gduhnnc85k
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+X-Stat-Signature: iqdbcbpuxxwhpr413eusujsm5961z411
+X-Rspamd-Queue-Id: E388840005
 X-Rspam-User:
+X-Rspamd-Server: rspam10
 X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796312206-773613
-X-HE-Meta: U2FsdGVkX19xy/jmeNPEhfTxDV5yKXIrzc69GdI7j/FNgtcdAV080Yg50Rk41UbcMxW4+J+ttydSgxFtFN7gRBtrMJQSwQ7xTqJp9j6OGkpaQ05qqwzDexoGKhUlEvFyWiZ9lzj7V41fXV+id9SFNY4dxUU+ubzb6mBKSCV27+lsq4xtXM574v6MgPTMTE/YVQIkyUjvd7y1J7MKBJgrNc3fe8JHfvOwsR2n1St/Naq7CcZgv3FNqcvD5jEuyuVhjELrfSie7Nv3dJTsI0fXdK3AbRgXlGq8OqQaE4mUCByPxIEw+pGr6rGRlWbQ/gY5D5y5uqeUUY/Rr0ZSD89j/NhOyGohZBm6MpZH6CjICEjAyy4GJU4l26/j/7stqBwnE9gM9atLh/Ft0aVEcywt5/128hmI/5ix6vHwAqT9+avGQC/KiiosNWElr4X7fG57DvTR+rcdQTRMSWU1LS4KhNdMZt8CD0bcb6joqvOPxnmC6lnwLo1jUGHQaOCLyZZZFMkIDILu6zzXsvArHpoPjtkRpW2zilSU2Lxnu0ZChhzIuQsIF5fTHA+mNXVflRwCe82qVFrEu+y8Mz7V0LAVl15H60es9Z2zJoIV1PDrvH1vMwthbqR/gqagbcA33dr4+wGwLlzx96xovpZC4YUcsuD+1KInjDE22CEwMpyy2G+65Wl7xl36N+yfpP01Qv4xhoUEy7UOm1/6c1W2F7Mm4cX6Ipxt8QkJ5FbSahGmVSsD9WxUPHPnkWmBT8oph1ShyHNB/e07B3B8f3ciJQA1oxuHQp5rM+oN3Aygb8XNNWT682lNF+4K2RFTsiNEGEeNfi+S9XWm/0Hunly6b1fS1JZYQCX8gHj0/bubRSebzdcNCvm1mhtQfbmpu9/FXe9GZ8g5Ct1Ja9wBWYdbTCmXGcgAMTbD4qZDyyMVZvbiLPBP6iYwLS9IfdRPmX3pUvoDxxFGtyOb7Bj2bcXaB8G
- P2wARiA7
- 0f60KJ1KBCf0pV2PZ/Cc/6cNXIFNJ+g81U12R+nc6T162b+x81AmLHkZD38swNpUhnKQGexcfDVvWYM22CkSCiyit1tZHkVCQ/MjYqReOP7cgPjiNLClksREfANIdDyd+lq94YCdtyiAmopZU0+nVQsldxlSSUArnmcDLR0L5TqM87qsSuel3jJP1rbnWtBM2hPlsUDy1cpCBJiGhqfIUn+hKJ+1nMAdfi1veGO/jpXGsKMbD6WeiDhl2O2twhXFmk1HGIgSlPCogBZ7CQPyBdxY1PdHK2XeY1VJgWQvWYNFBR+HmKpoOrDCgzGTEy9uV9dTA4uNyEgMyC4KHAdYylUgKxzCtf9tTOVTvF150Gf5yCnyw7zQjcGmnabh4ermyYVfF+IApe3Vg7cSxG1xGAS9EuTDN/JVzxlKAuWxFHS0HomFw1FOIIxj/ynaZFq+hIz1j9MKzP2Bl14LSpICivITHU8whm8CP5pNUvdWsXhyv7d+BAZrSF483MjCXM6CjZx5KO4YfaBWbyJaXBxMn33ow8Amc/ayMEviMJIkj+kOrix23eTa7DhSeviw4WKUayGVAW68T0z2YwVc4PQQNVGD0DGkUcylv6G5a+NpkFandVX5f9hgbNi/PjI5LKJm54stFCSmsR4u9USAUZu2zROXYFxQvJJtMZYFUuEhYkz8Wi8LbD8UZn0fOcBbgtrPOx53gCkouxWEPrqDiOfjEhPs9xuGyLpGhaAKW75I/vKDmxdhkhqstvbPXwyAwYWyjfNRppYHEdkDyJSUQCnpwSglQvh7TpAC+cr5gq2cFAEfgOmADU+RF5/QbGA==
+X-HE-Tag: 1796312207-751856
+X-HE-Meta: U2FsdGVkX1+C21iynDsB4SsRZ3bqpGoiyG6vgbRldDgTE2Z5CqbohMF/qeC26Igv/TxwIFKtFfpyJlT56zViYhn0dXaiZ5JykRpIe9kWrLLJfoENAQSIcGGa4KgWIcUdQDyCRCbesw3AVVVYAUxzt05xSNFm9zX7fBe8Y2FlK7phSNiezXOz7kf4yJxZiQ07DvUj+mPOlu9xVeImA+pU+fI0E4uT4Ftm/XQ/k1bFCU99kP/ACSO0Q+UnVn68CWJqaG0cqcjx26U6F/juLK6MdREXtlyVOFUg7A6Zd5JhRiTJNUp0xnRF6oJrAJjwE64DqZQoELTyySdkbXLGS++GdeXnSzQSWHu6TmyA18CkoEnyvR7REqdwvF6ZPCpXzXCdrF/1ZC6mPks3JDab/xvBM/m9HpGeGbOfEZed+n9a7WHrYvGXySsGf4Mh6Wt1Zkws+LbhbSgwDT29nVnnQwfmqbKL6VeUvoZs0xydXko/l3o5S82hnWQjn6804yRhojjgbDZ6cXiEYYuUYfY7orIw0M2y7TJk0PTxwIokD9AsAa4GdOWBy9EK5yIpgEb7NlHHHsUhlXDSvO7a/LSpisWyHpQBc8L/Xu+p3myFwOAdeyXnXwGDOj5jhaY8UeqexUgc4AJ6KDO5w3y6dZdk6PvLNV+A2JbbTwRm+tOrGI/9xMGjv2R5C1vKyId6biTI2UGHKg2Us3GwFerZhLCRdyK4100PpT4GyauCYZKvmUzlY7mmGhUqnsZ5ct+F64Vf/ra6S+PTRO0UDtsx5rxWhkYfCJB3juvxwfM1IPiwSnaUU+ChBsJhLxqhMnylSNTbAG65LfUy8QUq8qSVJH9+D7/kRx3vu9NhMc0fV7V2z7yEwCM9G8wR4I5IGIKIk/Nb+cpM62cJRRDSzOt0m1Y5CyJ/tE4zG4KMhFsPBtNjLXT0G2UqRCaPobeHUSar7GYGuIa6ULxiox6MzJZKaZ0hEqa
+ QTAdCXlJ
+ il5MGBWZK6LTP0463q+9aZm9B+TcliZ6oTF5GwaVRBrEELf2AxZcf2Ak/KL5Th8UIEStXCRwe4AeZozPRhY2AqMg/3mmJRDQZ8c8lU5zwRpSZlD3kdxzTSgmqbVGKkFbPPC/J1dN8+imszX8PYJhEtPfCatJCDjLipYDNef4NIyn1VX9lao25mUOWOJeHVtnD2jNm1qdxEcqFKsbzt3Hxb951A8n/vXHikzbRvn0Ecksbi+4YgCFTAmDsFnEwgwstvi1bszNxwcKzKgi/OdP9h1v77B9v83cxWsNbHsrxA/Eev0e8DtPWLLYtavCK/syugfghBm/b8n6F/N7BFDf0Dq/R9bbI6rm3tdBKYnJu+ZDPV4odAAPK8KRtMZ/TpT65uDGo+nTFHSgmWyFFnfvqliaBmdhlN/sJvAqfafNCRLM4obh2TTDql/JVju4fbpInMQ7gIO94dlZdoEn9seyo939OwX40r+gajcn2d6w8tZRBTNg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -182,86 +165,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pedro,
-
-On Thu, Dec 3, 2026 at 4:08=E2=80=AFPM Pedro Falcato <pfalcato@suse.de> wro=
-te:
->
+On Thu, Dec 03, 2026 at 02:13:21PM +0100, Marek Szyprowski wrote:
+> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+> > Confidential-computing shared DMA allocations require CMA backing memory
+> > to be aligned to the architecture shared-memory granule. Passing explicit
+> > alignment orders through the DMA allocation stack exposes this derived
+> > constraint to callers and requires separate preferred and mandatory values.
 > >
-> On Thu, Dec 03, 2026 at 03:53:08PM +0100, Alexandre Ghiti wrote:
-> > Hi Shakeel,
-> >
-> > On Wed, Dec 2, 2026 at 7:04=E2=80=AFPM Shakeel Butt <shakeel.butt@linux=
-.dev> wrote:
-> > >
-> > > >
-> > > On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
-> > > > MADV_DONTNEED on a range that covers only part of a PMD-mapped THP =
-splits
-> > > > the PMD and zaps the PTEs of the range. The THP itself is not freed=
-: it
-> > > > stays allocated and charged as a whole, now partially mapped, until=
- the
-> > > > deferred split shrinker splits it under memory pressure. Until then=
- the
-> > > > process has lost the PMD mapping, and the TLB reach that comes with=
- it, for
-> > > > no memory benefit.
-> > >
-> > > Isn't the actual problem higher and unexpected memory usage? Applicat=
-ion or the
-> > > malloc implementations do madvise(MADV_DONTNEED) to release memory an=
-d expect at
-> > > least decrease in RSS. Why not fix the cgroup memory usage as well by
-> > > synchronously break the THP as well. See
-> > > https://lore.kernel.org/all/20211120201230.920082-1-shakeelb@google.c=
-om/
-> > >
-> > >
-> >
-> > The memcg charge is not the problem I'm facing (though it exists!). My
-> > issue is that the allocator leaves many partially mapped THPs, even
-> > when that memory may be reused soon after (which userspace can't
-> > easily know), and the TLB benefit  goes away.
->
-> I would say doing a madvise() *at all* is silly; at least every time a ra=
-nge
-> is free.
+> > The DMA core already records whether an allocation needs shared backing in
+> > __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+> > entry points and derive the mandatory alignment there before calling CMA.
+> > Preserve the existing alignment clamping for ordinary allocations, while
+> > rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+> > callers can fall back to the page allocator.
+> 
+> Do we really need to pass the information about required alignment to every
+> low-level allocator? I think that all low-level allocator obey the common rule
+> that the buffer is aligned to the nearest power-of-2 larger/equal to the
+> requested size.
 
-It doesn't happen every time, it only happens after some threshold
-that needs adjustment.
+The CMA API is a little weird and doesn't do that..
 
->
-> >
-> > If the allocator stops purging hugepages that are only partly free,
-> > the THPs stay intact (along with the TLB benefit) but RSS grows
-> > noticeably, which is also unacceptable.
-> >
-> > So what I'm looking for is a way for userspace to tell the kernel
-> > which parts of a THP are free, so that the kernel can reclaim that
-> > internal fragmentation when the memory is actually needed.
-> >
-> > But since David says MADV_DONTNEED means zap, I'll try something else.
->
-> MADV_NOHUGEPAGE? But that requires a VMA split, which sucks. I had the
-> idea (from Kiryl IIRC) on my post-LPC list that splitting off these
-> hints onto a separate tree (freeing us from VMA splitting) could be a
-> good idea.
->
+dma_alloc_from_contiguous() is probably the wrong API for the users,
+all of them are doing like this:
 
-I thought about using MADV_NOHUGEPAGE indeed (and all the other
-madvise flags)...The hint tree sounds like a nice idea indeed.
+			page = dma_alloc_from_contiguous(NULL, 1 << order,
+							 order,
+							 false);
 
-> Either way, you still pay the system call, which still sucks.
->
-> *Something something *transparent* huge pages*
-> (I didn't have time lately to work on this :/)
->
->
-> --
-> Pedro
+Which effectively makes everything aligned to the size in the first
+place. 
 
-Thanks for your comments!
+I don't really understand why we have both
 
-Alex
+static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+		gfp_t gfp, unsigned long attrs)
+
+And
+
+static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+		size_t count, unsigned int order, unsigned long attrs,
+		bool no_warn)
+
+Can't the atomic pool just use dma_alloc_contiguous with a size
+instead of the other API?
+
+I say this because:
+
+> IMHO it would be much easier to ensure that the caller simply aligns the
+> requested buffer size to the shared-memory granule size?
+
+The overal design of this series is to hide the set_memory_decrypted()
+inside the allocators.
+
+So, IMHO, it is a mistake that cma_alloc() or related isn't calling
+the set_memory_decrypted, and all the remaing calls to
+cc_make_shared() look misplaced to me because they are not immediately
+linked to a low level allocator.
+
+dma_alloc_contiguous() has attrs in this series, and it can be updated
+to call shared versions of both the plain and CMA allocators and just
+return already shared memory directly.
+
+This would eliminate the rest of the open coding of cc_make_shared(),
+I think.
+
+With another little fix to allow the NULL dev we can just use it in
+the atomic pools directly. For example a little helper like this:
+
+static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_pool,
+					     unsigned int order, gfp_t gfp)
+{
+	unsigned long attrs = dma_pool->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED : 0;
+	struct page *page;
+	void *addr;
+
+	if (cma_in_zone(gfp)) {
+		page = dma_alloc_contiguous(NULL, PAGE_SIZE << order, gfp, attrs);
+		if (page)
+			return page;
+	}
+
+	if (dma_pool->cc_shared) {
+		addr = alloc_cc_shared(gfp | __GFP_NOWARN, PAGE_SIZE << order);
+		return addr ? virt_to_page(addr) : NULL;
+	}
+
+	return alloc_pages(gfp | __GFP_NOWARN, order);
+}
+
+Shows how it would be organized.
+
+This helper is quite close to what __dma_direct_alloc_pages() does, so
+perhaps there is some room for further sharing in this twisty maze of
+allocator paths we have :\
+
+Jason
 
