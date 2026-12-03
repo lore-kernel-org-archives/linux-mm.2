@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05702606A69A
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72192606A332
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V21LobJE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKfFdTnM
 Received: by kanga.kvack.org (Postfix)
-	id 6ECBF6B05BD; Thu,  3 Dec 2026 12:15:33 -0500 (EST)
+	id AE50A6B05C1; Thu,  3 Dec 2026 12:15:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 69DFD6B05C1; Thu,  3 Dec 2026 12:15:33 -0500 (EST)
+	id ABC656B05C2; Thu,  3 Dec 2026 12:15:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 58D456B05C2; Thu,  3 Dec 2026 12:15:33 -0500 (EST)
+	id 9ABFF6B05C3; Thu,  3 Dec 2026 12:15:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3205D6B05BD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:15:33 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A439C120711
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:32 +0000 (UTC)
-X-FDA: 85503323304.20.2D24093
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 2D3A66B05C1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:15:35 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 757151A0707
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:35 +0000 (UTC)
+X-FDA: 85503323430.07.B29B4BE
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 04FC940005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:30 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V21LobJE;
+	by imf30.hostedemail.com (Postfix) with ESMTP id C6F7680010
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:33 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KKfFdTnM;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796318131;
-	b=fKcJEdSaL6lAa1F5gnTdd3/MX26GuZCKL5ilB1F7/080pjEnRJeHnoEmKEmvZF/WWJ0LqD
-	cQbQAKHD2ZPOBhVaKx8O0kbdWMV3GtXSIV2676Ojk0WjfEuJPK5QnTMaYp2whSh8e3PZYe
-	oCCiC4W9ws8dHWVfsYM1HNwhUj/xSxw=
+	t=1796318133;
+	b=RJS48fvtmWtMVX7+jkmUVnIS54idEJKFweWkfNaRdtJT9QZj/6I+sIdVTjHpt3Ksocju3R
+	2vPv/5Th+qDk7C62IzM8rihe/Jll9l/MbQVO8i0DoGgGLBYkwoju54yaaAuN+hMePuU1HH
+	DIcnZ8MvIyrfSUYmSW3CLzf+YAdcm0g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796318131;
+	s=arc-20220608; t=1796318133;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=M92Dcq3rQIhCrRQbkiPTNprexy2yL4GhqPxg6eYxiM4=;
-	b=rDl7HJ4Tb1pgAfEITnEfeUhYLQdpiNzTXD/ghyv6tdP0KlDu36F21e1KIwx3BECN0vgs1k
-	lypKkLosUeRO8rtodFXdAyJi09Pt08Y/T5GITJeju4AG03tlqmvTayNpHcA+mZmJtY3NxM
-	E0xCkcq/5+dwVgm/w5o6wUc1GkwVWKI=
+	bh=m92/2ZNLv+gbTnC2Plv4FaLdDrbwbMNj5HTOHtV8hS4=;
+	b=WBA1JIY4K06tL1JHt4GpPN8Um9rQtJ1sNRYpP21WXa/1uohvmIhvlr4b0oEwt90zx059t/
+	tuTk7KnLARi0J0uVXtcuPooN3JD/CsZYjESIjTVmze8q9AV9ddMYzfqXnWIFASz1ig6ErQ
+	eggjsJSikxbc1mmvXV2pyEcOiXGj1Ks=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V21LobJE;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KKfFdTnM;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4EF7360ED9;
+	by tor.source.kernel.org (Postfix) with ESMTP id 53EEC611D2;
+	Thu,  3 Dec 2026 17:15:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830A61F0092B;
 	Thu,  3 Dec 2026 17:15:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953891F00919;
-	Thu,  3 Dec 2026 17:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796318129;
-	bh=M92Dcq3rQIhCrRQbkiPTNprexy2yL4GhqPxg6eYxiM4=;
+	s=k20260515; t=1796318132;
+	bh=m92/2ZNLv+gbTnC2Plv4FaLdDrbwbMNj5HTOHtV8hS4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V21LobJEeRJ3Dy5FO5+zQz8ezEh5VGOqyBfyX7OZiaOTAZv80WSZWu3vvfgje54w8
-	 r552bg5KuWozJvTpDR8q8i1BL6jAICoKhzCRmJ190QXAVoM5kjgikErv6D5QUIoR2L
-	 FrEmBipgD6iVpdEaUWZ43hLpaF1jDXvBgSIXa7ywleIO3bg/gbKzOSqU/vHD8n9IKF
-	 MfRZJhX9vjv0jA0rCN65XKvxUD5JFaElurIjT9oB6JtESbykDcxe3XraV3vSRvOhwA
-	 532altlSdiDwTXoDo2SRNnQfkLJ93M6iU8o47GWq6dFx4PJRJURGOd1/WPRWPZhmMA
-	 teZ0B2I+pD7AA==
+	b=KKfFdTnMDMb0JRzCaZK2V0dZJ9VBkuKw3iMko4vNstgn9QtwB/ley+5Io6sUfJDRh
+	 3vt8xogK5yELS73EBPAiD9gLiyfRUecIhzHc5HdRP3ZHBem83Pj9K8FYV3aVXxyN8U
+	 lklpu0g3MhEVH/MVcigCenl740Y6OyyN85FeYfcIaQJ2Lq2NcEYpAcIiyi7dvVTIio
+	 VADMlXZ8WSpfcoSL8FtupGp+o0mDZrRSUfIUdrlATQecvdUuiTFRhza+S8UarKKcHd
+	 B64lDVhgi8E2ZWlUH6A0gnoxsqyBULFdMv2sBLZLlc4JU/FSWux4i+FQpUjUzEpmc7
+	 4K3SwTHCauzpg==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Thu, 03 Dec 2026 19:15:21 +0200
-Subject: [PATCH v2 1/4] userfaultfd: write-lock the VMA before clearing its
- uffd state
+Date: Thu, 03 Dec 2026 19:15:22 +0200
+Subject: [PATCH v2 2/4] userfaultfd: mark zero pages moved by UFFDIO_MOVE
+ soft-dirty
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org>
+Message-Id: <20261203-fixes-uffd-sashiko-v2-2-308ce557a7b6@kernel.org>
 References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
 In-Reply-To: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -84,13 +84,13 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspamd-Server: rspam08
-X-Stat-Signature: xggiqujmmw3g7w1b4fxe4nym597w49w9
+X-Stat-Signature: bnnbf4tpi7u1mwitafgyiz5rnyukxcu9
 X-Rspam-User:
-X-Rspamd-Queue-Id: 04FC940005
-X-HE-Tag: 1796318130-625947
-X-HE-Meta: U2FsdGVkX19zzNMN+Fc/yL6mvxc4RwCMlQJ+W8KPg9hcXqXnfOqdZ7fJByTdFh5GUJz5oIzHGIWuA/RrRfQwhlL0bmmF51QwhoYKjE8kswzSGzIdnKl2U1juSSdNS/i+z3KpPdR4tQllONoSiXI+l5XXyXMV5P2YugxYT7h5FYTOH6/BkD6rS3hrqvz+mJ+AuVOXV+/PAWJl5AScy4sj4tkjN+NHhFNi8Y4/Lqi/2R8Q0R1SalIw9K3wSOzguSjahtXxxYPQsfb86DB+xQ9Df80I60LsDaBFw2QOI/l8EI408+V1L/b2CN/NgIsMG5TaeaLNFZjuTB0QbgCjvOeUf9Q5GxS71zrgkDUHKCzY+aG8pQrCB1LzqNQcVtHLcNYwPWiG9EnlP745I8nsHFRXHpPnATWRpuUY+C5FFmls+rym29p5U8lDFDsFvGz9FBzm++ESPCHWiPNTltSZZMiZ2QbgOFkGgt2f3ut7Hzrbbyq+HZpVQijkt89SbbSq2YEoYb2KYFLDXg3ybNHe25uZQqpFgDsW8WI7eRLEtE+0E97qsAtTeFUDSXN8FQIiKfhCzGjRDdLl62jiM2EyP3j2jSlEhkw07Dq+T8hW8BSr+TfXAsu0f1557iMOZ2tXyTkLANgV6geV6zs/J6FBaIPfWSrRWLh8HilYAJ5ZD2UHIlGtiRjfCIS15bx9Tr+95p0is8IWS2WqyRB4DkmfyMJV9ErqIh2LoTothfnOYa0HrJaUHiWg5TXoYlm08LXbFReevLI047dZWKzUVzdP+IVeTsDorUJ9Nb0Gelq4Izv1pGJdtg5UTAPRn03vrcQ/VhFpnC5VVNCTq5H5tFFfMCDVaoyX6tMo1l2mrrIeh91CpwHdmETo2ohlu/gya2I0U87DdlyIRoS03m5fndewkDYT0qCmvCorScdD534zBnL4m3rnxiTim+0PE9sRO1x3UrdKBSA0H2fUFuXNZDMakAT
- zSQWgTw+
- JrXuH4OIYj+EcUjOUwZ+1ZokgkcltaW7nZANdliKnIzWCTGRMrRWAP3f1jbOv3Hcizdf5TY7lqDVbwefIr5MhD7nYJCg1uwRzoy5QVF7Da9b6VjQ7HmnROeqhKcuHKyi/bR6o/DPkJTMr2jxH2OwlbFgsqUiyLcOdpLOiNZAsig29bf09eUogpNM2d8+EJ1CDga/pNAz8SyuEqhvalctj/COkunKcLwtzu932VzMOcOJRrMob5pY6d059m7mkvOmBlGGZ+5RapWnW0Ii2sJJ7jgLsfn2UqnnksnTZwnPGMFJzhjBE2ahrYh3Idd0HZwOKXnORaDYe1dHg6SFF4y2COYhAgtuab14SFUgwe2ZkU/cU+zTQ0Dn2dzM0gLVmoOpg9xHWnfEXFOsWkJFeYZfSJ4b71KurNMNxa9mAIrZS1IC+YAbUghF8MgSuRKFviIA6um8pums6N6fGsJ+6KPBItkI0mB+KPcn7jvrchYj7AL7MXO6U6VKRkXbiQNKPuWDyK8Djk0BecfOp8VEvKgiKHwjiQ/qsX7llpsdPic8ZuZGpuBk=
+X-Rspamd-Queue-Id: C6F7680010
+X-HE-Tag: 1796318133-105738
+X-HE-Meta: U2FsdGVkX19oqO0By/AH/dWEiJ1MDyHZVfaXYaviapicynAucj3jUL64d4o12oW3P9f7e0bQSP8sSoJgveDSgmMRpGnRm0Wr00s4gs+RPBQHHtY8KXH1kaEz/12vDRbYET+WPNc3n79xjoOYn/IAxrFCM3SZ7hD0j2wj9/vbMQuoAo0DT0iml25HpusC6gLbF96FAzPB4rslv5cwMk2DwkFT0Kgs1E9yJOzykiRb1PJlt9UNTs3w8B/aJvNgvey/efanHtkoUrNb0K0NjGA5lziPVGjJlF6mZ5NfweK2WvlfJSeiOl7PnaTx9FR3FrrjoqTrZZdkbiZZ8w8ndhBxtpJEMC3FxqgaR53evVfjwwo7+9hxkvIBrRDY9ZJxlKzUatyRhrd0c75WdQHL7j1F8w4rzrqcBJ+9EK5zOfQUgnlk4BFJ7VSf78NIRDl1nBwFY8HsKzC+bgu0WfU/I3x1o8JnaSaE1np1475rPTQDMPLNeTsQYnRi33hlQ3LD8SuA4kSNvWQ4afqL5wkCK9TnODxRbLh6Xb2U+YVFn+6fIJynERAe9DJ5nvubdivohLb0SfQEHBJwsM3ALF7opkxaeTwxGT1KZl5Y2xu6bDDN3fcMD+PG6moNvtNYp3C6I7EjS8BxO/lVz8FIGba1h9fFwnOzPBx6m4I5PnEDQm6RcVrEHh7GV7UPHAangPw5sR1MoDZEFXwDUhuu4neyryj20ttsArQl0ymkWxD3XJjs7gre8a3KSEg9hTH0V3N7eXvhyNyh3wjDpxrNE/uvvIz7Tpdj3PBj25dja+yXyu1LVQ9x0XfuA/CyqwQYUPHh80fsrGqUzM5RcIU+91U/wt3Gh2ASWFHX5eO38PZ3TUXABh3hQ6pJKLL7PLGhyOmbQ4kkUSEGLs4bWJLGfvreBHvTTr0l54WDmhuIjUtUS3Skfl4KTVN2aK0X5if7hsgIpSG3/nG4QnNlwQpARL2dRGt
+ 6crtZVnE
+ rCkPX1bXS/BIHTIaOtanB234gSc86IG6XvhiluxvGelNokJaEmrWhEIs9Oes5ddmnK2Et3nSzjfq/5A6/wWaAsBfhUB/uY6XDzz1RU14ikDV8BQW9b6c5bh1XT0Lhv64qh6OZd/8QfrhGZ9cmgJv7HOZesdRsBZw6Mi5r6MsISCHICTGjSxf9QDIKn6iEdJGa8NsHRoj75rvmRjXKCiZPi074cgvD8gXwBGo2dbjddXW+Cbhp2RKNe5Ta/2hfcQCm/m5bBboNmfFdGZIfv2j/4M2qP57P4TqigGjte2y9eNnLnUj+j6mHbuMQRmequaDsKiBFPkaSlINETLpyPZEiYnWLA9rhKyDiVVjjU6FVRfM3TOHBzlFjAig+rY9+ey7031bQy4flkjn6IRJ4goGZ7PglKO+KMnslOw50CPQ9eE2wRtY4LdzQcymKLr/4WUjpqMnAmexs8keaBmEci5rjX+KLZdbVCGl7cWZlAHBIl6tDlHxTsGyeSuNOlXmfb1d0Yf8eQwDjkK6clvlIWJn/sosppa6YieqvuaSFJVSrp3W9nnCzBgx/yXUmrNTBfJGfZif8f6jLJKAyuSo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,67 +99,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-UFFDIO_COPY and other uffd operations run under the per-VMA lock. They
-check that the VMA is registered with a userfaultfd, but not that it is
-registered with the userfaultfd that issued the operation.
+Commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for both
+present and swap pte") made UFFDIO_MOVE set the soft-dirty bit on moved
+PTEs, like mremap() does, so that soft-dirty trackers such as CRIU notice
+the move.
 
-When a userfaultfd is closed, userfaultfd_release_all() clears the uffd
-state of its VMAs without write-locking them. Another userfaultfd of the
-same mm can then install a write-protected PTE in a part of the VMA that
-userfaultfd_clear_ptes() has already walked. The PTE keeps its uffd bit
-after the VMA is unregistered, and a later write fault makes it writable
-with the uffd bit still set.
+It missed move_zeropage_pte(), so a zero page moved by UFFDIO_MOVE is not
+marked soft-dirty.
 
-  close(uffd1)                        UFFDIO_COPY(uffd2, MODE_WP)
-
-  userfaultfd_release_all()
-    mmap_write_lock()
-    userfaultfd_clear_vma()
-      userfaultfd_clear_ptes()
-        change_protection()
-          // walks past addr
-                                      lock_vma_under_rcu()
-                                      validate_dst_vma()
-                                      // installs PTE with the uffd bit
-                                      // at addr
-                                      vma_end_read()
-      userfaultfd_reset_ctx()
-        vma_start_write()
-    mmap_write_unlock()
-
-  write fault at addr
-    do_wp_page()
-      // the PTE becomes writable with the uffd bit set
-
-UFFDIO_UNREGISTER is not affected since
-commit 35f7ecd55ce7 ("mm/userfaultfd: write-lock the VMA before waking
-waiters when unregistering").
-
-Write-lock the VMA in userfaultfd_clear_ptes() before walking it.
+Mark the moved zero page PTE soft-dirty as well.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-5cddfd13-146a-47fc-97f8-feca4b2339b4
-Fixes: c88033efe9a3 ("mm/userfaultfd: reset ptes when close() for wr-protected ones")
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+Closes: https://sashiko.dev/bug/linux-0c1c66e4-231d-4567-a40c-42243a875a5d
+Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/userfaultfd.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/userfaultfd.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 65f7399e79b65..772adff8883d3 100644
+index 772adff8883d3..6c5e5b0c7d784 100644
 --- a/mm/userfaultfd.c
 +++ b/mm/userfaultfd.c
-@@ -2216,6 +2216,9 @@ static void userfaultfd_clear_ptes(struct vm_area_struct *vma,
- 	if (!userfaultfd_protected(vma))
- 		return;
+@@ -1433,6 +1433,8 @@ static int move_zeropage_pte(struct mm_struct *mm,
  
-+	/* keep uffd operations under the per-VMA lock away from the walk */
-+	vma_start_write(vma);
-+
- 	if (userfaultfd_wp(vma))
- 		mm_cp_flags |= MM_CP_UFFD_WP_RESOLVE;
- 	if (userfaultfd_rwp(vma))
+ 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+ 					 dst_vma->vm_page_prot));
++	if (pgtable_supports_soft_dirty())
++		zero_pte = pte_mksoft_dirty(zero_pte);
+ 
+ 	/* Re-arm RWP on the moved PTE if dst_vma is RWP-registered. */
+ 	if (userfaultfd_rwp(dst_vma)) {
 
 -- 
 2.53.0
