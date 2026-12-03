@@ -1,78 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 887C7606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC257606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRJlHiiW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+g3bJTS
 Received: by kanga.kvack.org (Postfix)
-	id AEFA36B00EF; Thu,  3 Dec 2026 12:19:38 -0500 (EST)
+	id DD87C6B05B1; Thu,  3 Dec 2026 12:20:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A9F2D6B05B9; Thu,  3 Dec 2026 12:19:38 -0500 (EST)
+	id D880E6B05B8; Thu,  3 Dec 2026 12:20:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 98EF46B05BB; Thu,  3 Dec 2026 12:19:38 -0500 (EST)
+	id C503D6B05BC; Thu,  3 Dec 2026 12:20:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 65F0F6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:19:38 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A7EF4120754
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:19:36 +0000 (UTC)
-X-FDA: 85503333552.30.56972EE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf23.hostedemail.com (Postfix) with ESMTP id DB3D114000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:19:34 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gRJlHiiW;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9EBDB6B05B1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:20:52 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id DC0B11A07E2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:20:50 +0000 (UTC)
+X-FDA: 85503336660.15.4AE9FC0
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 017FD120008
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:20:48 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q+g3bJTS;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796318375;
-	b=OgqePcZywYZdBOUyWm15vvSL2A1DqKEiqFuKcUHm5P0nAlWeFjQTsgPibSDCIcvvbVNb+A
-	CyyBVtbE9iAz2LFNGVMIzlripNViT10plODJlflBlFeI5Csj0SYeNFQKFF6j/Z6Dmvx9NV
-	wT2mzNttNZMN9Lx9WtMOfWGNd5IQ5ig=
+	t=1796318449;
+	b=BrWKQ3hfyKgUoKz/gs58cHdMnjVFwz5BMObrT0r7NpBGiyP+U946K3c0xM4InxICxlKrXA
+	zJIHUBz3N0Y0sLhBBjVS8Sxz+bhOklgASP6ZAdJkj+3sIn3bUqAj+KnhFEsKjzEX8UJxmX
+	pzJ8TxdoGkL7vSai0InyTJGU+Ie73RI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796318375;
+	s=arc-20220608; t=1796318449;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rwDphU6/bJskgJ7skObOh5GGjD+9BMUi3ne3F94kmVY=;
-	b=HjzhARS2x+u90xz8bxcWrxpVJCuFlu1neCSLYAUnzZsqL+y9YAMQH+eJvTdBZrpC8uE5kS
-	KrNC89wOyswjQSnLb/9Utzhno9lMBqqpifDoE6rZnLasYvpsWOQGdAZcFDXUTIhqOvigL0
-	UjpOy/1ZQI8njNTVbTZhJQ5SQ90jhxs=
+	bh=9ufs7X4wznslb5/LUe8wkyYqG7yj3a/5Mn+Wr1UIANA=;
+	b=vRT3i5mGrbHmY86QXzdLr4Ttbw8jMG1yXfRv9dvZztOJY+c2kHY6rw3kwLKtZuv+wHnVhN
+	I57OXC8t829rQ0/8nT7fAzUl2uJK4VcBtjYBx0jx+SON1s7/UXqdlSupiwyI4lSQM0I+xs
+	dNc+FKSwDwO08czvdsb5bNrybnZMj0E=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gRJlHiiW;
-	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q+g3bJTS;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6FA4B612AA;
-	Thu,  3 Dec 2026 17:19:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BD41F00896;
-	Thu,  3 Dec 2026 17:19:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2572743694;
+	Thu,  3 Dec 2026 17:20:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 053031F00898;
+	Thu,  3 Dec 2026 17:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796318374;
-	bh=rwDphU6/bJskgJ7skObOh5GGjD+9BMUi3ne3F94kmVY=;
+	s=k20260515; t=1796318447;
+	bh=9ufs7X4wznslb5/LUe8wkyYqG7yj3a/5Mn+Wr1UIANA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gRJlHiiWHTa0L/pJxnEgSzZuknvckL8S68bCNcSPGOV1tVhiPqBuBAn3/yr2umVhI
-	 eNSPuJZdOTWC/t64tE3BYCO/2DH4yfQerIblSPq9+aDLytCZoyEb5+OkEk8s5rFMQs
-	 g2KdH85lxRucnL5Kcr8OFyjAktLpCnvl/rtk/G1UKhvL0SbaNE/pX/VhA9zwR6yJgw
-	 9bkyrg+NHcqAW68Vea7ovi1oagEUr7QV8EUCNmpGt+mxTIDF7aMsL053OHGr3dvos5
-	 M8wh7yaFnqcAL4kgR+eo3k7pElpj1jbZvKAsCrvGMsyxuWTTOlzQJyxEog34IXzByR
-	 3trGmyCAs6f0A==
-Message-ID: <ea72ff1f-91f0-4e4f-9cd9-b893ce0fa516@kernel.org>
-Date: Thu, 3 Dec 2026 18:19:29 +0100
+	b=Q+g3bJTSVXcIwuvn1DE4F+IvWLtrAf/edR8eyQsvzF+kJjkOPmv8rJ62K5S+3AEZ0
+	 te2cBgfW80DjBpeasdVGVTCDoqfwux/dhF5G77YYXpc6151zTS/PCw8NvGBmLQuqQg
+	 qAv9RxXVmfV9JQ8I/SXuHIi7Y/yEW2Q6CDyVEAnEcQ68/lR7OHnVsaxe6VcOHVFjRQ
+	 KP2ekw/IO0eHNdL60v928CWsdew9gJklzndUhkMlJfQTftVmLmlZuEb2Ki41vW59k9
+	 omx1Th5IXhfm4UKkAGjwK92SmElT5WMiblMfCZ4UhRtNut+eFudGaFak8QcX+MuzHU
+	 2/moeYCDFov3Q==
+Message-ID: <172cc928-9758-43b4-b6ba-a577fee991cf@kernel.org>
+Date: Thu, 3 Dec 2026 18:20:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER
- range_init stubs to inline
-To: "A. Sverdlin" <alexander.sverdlin@siemens.com>, linux-mm@kvack.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
+ 1G page support
+To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
  Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>
-References: <20261203154538.1660381-1-alexander.sverdlin@siemens.com>
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org, kvm@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+ <axB5fhoV2W9lZmZy@e129823.arm.com>
+ <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
+ <axCX__5GSm1nGo5t@e129823.arm.com>
+ <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+ <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
+ <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+ <axEzokrHgG-UP5Qi@e129823.arm.com>
+ <97de3320-c9ef-4658-a358-d330ee6909d7@intel.com>
+ <58e73673-d5f8-4eec-ac5a-3b8f0b562073@kernel.org>
+ <7dd16b92-612e-4d90-a705-f2b5e918845c@kernel.org>
+ <265c6949-2427-496c-837b-b472ccc093c7@intel.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,22 +155,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261203154538.1660381-1-alexander.sverdlin@siemens.com>
+In-Reply-To: <265c6949-2427-496c-837b-b472ccc093c7@intel.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: 9krwjn3qtyw7o7fgyou899d98j6doqic
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: DB3D114000D
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-Stat-Signature: f44wtxbcdjd75p6biwahohkumqfzapm9
 X-Rspam-User:
-X-HE-Tag: 1796318374-699218
-X-HE-Meta: U2FsdGVkX18mMrNAVbc1JRo6HsVkw1FLZMbRlXCobKJmRFG+Y7xAymxxvRxUAUn5/EUep57nGqsK8E/I4GbPZMgsHuy4oRbJ2RC3ErU6s8ug3IP1pVRcw+vNU3AAfgT1m4brwZdiQeMhmLTOMBiDP2cwUyg0vTTM2EUGGzJkDW82EiLsfqPcDfU+KMTmU0s1XdrrbFU1/DYyRxWPR2iCfoBg7lzTl5IoETG/tmFVXkbdN23+2rtpxdRPzgoBHuDkknHiYJMn4cGUemszA3zwJky+cKZ+Qxey+N1vOBeU+nPRHtOnaGIzmA10+vl1w18JomKwFpoUu3dr8pDihVOmUAAH1hqeAom83CwFj4lZ5q4YZSlCSdMT2/+fRwsSAUi5wAJ0CObMeZT1P0YkgxCoIt4yiyFK3zgLq5jyQ4Q1pDTJ8/fp669sEJxCbXp7V3RAb1z6IIt+FhczjnT2L80v4Kq7DcQ54TZZi+pmKxVX47KDvCxOm3Z9hR+vkIP9Uc4MG008KtVjoIyMhfLKIaYMYRJ8ElYevCmCf/KdAf/H5qkSAfWlk2mW03pL8mVbPwn50PRzmZHseATo3vZXJE90SFL/cDgGoSpFyWPje5J8U1+FG+ndmil5YM2bIm8T1QnnHGqy459B1QB9SmaNVHbx4TIRwIvGjgnJWLMPDb8KKIDb2yVkj+/BVP55nCZ3KztgD1W4izX6zQGOLF7XM2Bsqlm7r1jWT0UJHWPeORzjBqjB6jVY1VOvjuRxqa3SZ3aU6PFVmzZb67qwY+/tGCFhhWkXUM+xxd5dkfWGHUa+cz4jABdlLrbPMBav6nNLQ1GVoU/ZiOnaw8PjxyJE/rI3uCySM+pJbIL7Q7HM6HMz0s76226d+S55JuVh58HAWaf74yLKjjb84N554qMIKAEJj8LXvv6Uar3l69B3F4dwF/gAWFMo/3rXbikMTWuXg7HyA6JWeXfR3/N7/RUx5wE
- IwkTG9J8
- hq1oxhohmnOk0zEZ27/7XKaprnSFNunF9Ws3/B/DgZCZJW5FsSvruuISOyb0LvzM0EknsTm48QbNAGH4vek2/jgna87xFMq4IAH3UzmbxnmMcdM1VDvnn/9tPnKd0aa7d5y1K/24I2/MaoGZUOCWGkd5lvcrxymktlonwOs4GJ5SFOlsZ/ksIyQzeFBW7ILndHmv7I9HeW1gEj8anfn2Ht1fELpc/jDN2349JZ5h4gPapxAgLSTS7uwyrPRZrGFFr1LTTZNqy8yhcStrBZLdRggrDhuzxMd95EHsP6V3+rRQFYe4QuYamEbqTeav+bk1YHA5IV6GiQUfjCXnzO7hABYrkqX8+hvrjSwXagPlVH+olhlJnl2ivtcwELAHxMWBtuBgEfdcuAaKOnv4Js2hDO9car/mIRV/My6N7Jl1vaNm2JvJzFaYX7KH2OV/S5YPNHtJnmRfllEDNGw7rpcsKBZR48dh759a8pFmHZtyWBIFPGjHxtZOVWvwHZcuY8XFcT5TIDrl/+qpwGbx8TmgcxpbYwsgp1A/yaYzE30H+xh6tOy0Fmj9zrx1d2aaNisIyXTmALK80P30yIQaMCqXCgaxpbKBhDO0koGiiAKQU9adixHzbBGXo40yAit64F9Wh42+GrO+vOG6ntRKVC4h7Lx6bbAE4/LhIuLIWICyML/eETOk=
+X-Rspamd-Queue-Id: 017FD120008
+X-HE-Tag: 1796318448-329756
+X-HE-Meta: U2FsdGVkX181BloLyGFpAp/v8KyKw4lrQckE6WmIy4lfB6AWOaP1/rwyHv+uobYYYLmn/wf3ZIFGWjvgkQSEUNW5jmbTnHOrU0mLFDcc4Aqm59ZFmxIO98rH+nlTIIDoP4j3G4Imi2AqrfMXrCRDEhRa6RKTs1Hlff5Dw37mN78OJ4SoOUF1exM8FePCt4vOAxhSrQbv2BZmYbI+MlOdwwOv4DXqZvaew8dQJdIwa8/Vu3shXGesCkL8gPf7q6fyo7E4kGHt9MVckCwdcdRDv7sIZgmEboNiqwBtsq+vsi0Cup9wVb+GUaJZLKqvHJd+npbw9ir+YpPz10YsrAqPDXIxxbCa++1bm1MN6izirVjdGWHHAUawYQFLEr2J+HU/YDgVAS++KYQjijXVyX/+dxw/5VxXmzNgchbPmoErOGjfhYLeJXk9EOdgUm3TeA+WIwwJNg/NRCkNeBEdY021/kQjU8DvwwNaMTTOsdXBxeOFGRRn2kEmLmPrxhnDQ7LHDro4RRSppUwSnNzpbKITlNs5meuq1biiC0re4O3k39PaIytSWKz+M8Mt/ehKJMHhAQflV8ms3nHt+aXdb6SqJRP6YDtUGgG+TSBgj3ThRldkVfqUfU+sw2dnVX3ZYVsCZQRHMVP+YFyVab/XnADRWl/aHQFkZzR/kIaHBNI+nfe1/GBRW6ANV7ZEAbPJ9qAm9kAJTOeQhVnvqoqksxDZLgYqhIWXV0wuS9o27Pq4Nlabzx1zl2LL1Jya5azTcw6xtvlA8V3903XG9mLc+KF8opISibnt88N2XOgt2Uc8bJV0PjtFfnTiuaPX+DTHu1muXoYTHyqVSs1QvStHITmasmx46/MokYytpkrEW1N4HkTYJiM++gLMKccgL6WSKXwnN/K72ltNWNKO0jOCcXkGSdz1V6QxQg3jnJq7otO5jxrZthvaCc30lYFH5He5ALEkiAbs5fcsBNx4eegmZx0
+ Wbpz5bgB
+ ZX09pVGhCHRHQ9aMOX841fOqBQSbn0AuGIgNXq1uRv/V1+c6I8HJatfwIjNxw28tsumA1UFsSRV+9PTjaiONpYok9wa7yBNAt7l/Y3yHpM2+TkUW8vrv8/zyz7h+Dn21Ol42Xrw7X+uQL7nqMT86KZbqPFhTkY+27lkwJrpF8lT0UxsAwL8MWIEhqzXIwVuqoaFHBMaypMYUiWMkuaxgGByeIT33Zj2AF6rizB8IkObEJ8YSuGz3G1I0pGg99vr4yuBi/djD30TY5297QBQ86alSCLA/MdQGCXW8b8/s5oJL+oDaUiNahQPvAiRiLwRkSaDJUy3VdG9IvaGTFTHdAPnHf+Zq6KcOq1iIT0xP965NLbfYjw6QxPxMrXMzwySYa0WaM4TJR7Eu40U96YPpLwpxe1vN99o4s+gFeHQCJdNudYLADqoUHn30C3PfFhDwUwSFnaJBcUK2Xfvrx2qUOvhVvpL4il60Ba6FOt53Kd5Zx4xsLnnJ1fSqFbiiRqhU9hOX4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,90 +178,20 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 16:45, A. Sverdlin wrote:
-> From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+On 12/3/26 18:18, Dave Hansen wrote:
+> On 12/3/26 09:07, David Hildenbrand (Arm) wrote:
+>> To be precise, it did trigger on CPUs without support for 1G pages. Now it would
+>> trigger for:
+>>
+>> * nogbpages,
+>> * debug_pagealloc=on
+>> * CONFIG_X86_DIRECT_GBPAGES=n
+>>
+>> Your call as an x86 maintainer whether that's acceptable 🙂
 > 
-> Without CONFIG_MMU_NOTIFIER, mmu_notifier_range_init() and
-> mmu_notifier_range_init_owner() are macros which discard all arguments
-> except range, start and end. A local variable which is only passed to
-> them is therefore reported as unused, but only in !CONFIG_MMU_NOTIFIER
-> builds.
+> This is 100% totally acceptable to me. I fully understand the tradeoffs.
 
-Let's remove most of the 6.1.y details below and instead say something generic like
-
-"This already caused problems in stable kernels (e.g., 6.1.y [1]), so let's just
-prevent more problems like that by avoiding marcros here."
-
-[1] https://link.to...
-
-Thoughts?
-
-> 
-> On 6.1.y, the backport of commit 92daa8652f88 ("mm/hugetlb: fix mremap
-> deadlock when PMD sharing is possible") left such a variable in
-> __unmap_hugepage_range(), breaking -Werror builds. Mainline and newer
-> stable trees are not affected.
-> 
-> Callers must not care whether these are macros. Turn them into static
-> inline functions with the same prototypes as in the CONFIG_MMU_NOTIFIER=y
-> case, so that all arguments are consumed and type-checked. No change in
-> generated code.
-> 
-> Build failure on v6.1.193 with CONFIG_MMU_NOTIFIER=n:
-> 
-> mm/hugetlb.c: In function '__unmap_hugepage_range':
-> mm/hugetlb.c:5509:27: error: unused variable 'mm' [-Werror=unused-variable]
->        struct mm_struct *mm = vma->vm_mm;
->                          ^~
-> 
-> Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-> ---
-> 
-> 6.1.y still has the vma argument removed by commit 7d4a8be0c4b2
-> ("mm/mmu_notifier: remove unused mmu_notifier_range_update_to_read_only
-> export"), so this will need an adapted backport.
-> 
-> Changelog:
-> v2:
-> - extended commit message, dropped Cc: stable
-> - re-formatted functions' headers
-> v1:
-> - https://lore.kernel.org/all/20261202121602.3159289-1-alexander.sverdlin@siemens.com/
-> 
->  include/linux/mmu_notifier.h | 19 ++++++++++++++-----
->  1 file changed, 14 insertions(+), 5 deletions(-)
-> 
-> diff --git a/include/linux/mmu_notifier.h b/include/linux/mmu_notifier.h
-> index 5db78e5761c5c..191cfa95375ce 100644
-> --- a/include/linux/mmu_notifier.h
-> +++ b/include/linux/mmu_notifier.h
-> @@ -570,11 +570,20 @@ static inline void _mmu_notifier_range_init(struct mmu_notifier_range *range,
->  	range->end = end;
->  }
->  
-> -#define mmu_notifier_range_init(range,event,flags,mm,start,end)  \
-> -	_mmu_notifier_range_init(range, start, end)
-> -#define mmu_notifier_range_init_owner(range, event, flags, mm, start, \
-> -					end, owner) \
-> -	_mmu_notifier_range_init(range, start, end)
-> +static inline void mmu_notifier_range_init(struct mmu_notifier_range *range,
-> +		enum mmu_notifier_event event, unsigned int flags,
-> +		struct mm_struct *mm, unsigned long start, unsigned long end)
-> +{
-> +	_mmu_notifier_range_init(range, start, end);
-> +}
-> +
-> +static inline void mmu_notifier_range_init_owner(struct mmu_notifier_range *range,
-> +		enum mmu_notifier_event event, unsigned int flags,
-> +		struct mm_struct *mm, unsigned long start, unsigned long end,
-> +		void *owner)
-> +{
-> +	_mmu_notifier_range_init(range, start, end);
-> +}
->  
->  static inline bool
->  mmu_notifier_range_blockable(const struct mmu_notifier_range *range)
-
+Cool, so we'll just move forward with this patch here as is :)
 
 -- 
 Cheers,
