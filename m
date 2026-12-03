@@ -1,82 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA9A5606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9308F606A334
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:10:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6LtDsOF
 Received: by kanga.kvack.org (Postfix)
-	id 3BD056B05B1; Thu,  3 Dec 2026 05:04:03 -0500 (EST)
+	id B6B296B00EF; Thu,  3 Dec 2026 05:10:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3952A6B05B4; Thu,  3 Dec 2026 05:04:03 -0500 (EST)
+	id B1BBB6B05B1; Thu,  3 Dec 2026 05:10:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2D1B96B05B6; Thu,  3 Dec 2026 05:04:03 -0500 (EST)
+	id A31766B05B4; Thu,  3 Dec 2026 05:10:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 009E36B05B1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:04:02 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CE909140622
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:04:01 +0000 (UTC)
-X-FDA: 85502235882.10.37838C5
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 20DAB12000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:03:59 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=none;
-	dmarc=pass (policy=none) header.from=lst.de;
-	spf=pass (imf29.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 3C2EC6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:10:00 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C833F1C3E8F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:09:59 +0000 (UTC)
+X-FDA: 85502250918.16.20AE31E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 3DAEF1C0003
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:09:58 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=M6LtDsOF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796292240;
-	b=PTz+54KY8CGvXIPY/MLJYUU9bQsslxDJmJ6mZcmBcT3yGMvCKcyE/GGHIj5Xb0+A+KktFM
-	wGP8YOI9ZRnjeLPeff1SeFYl7TEPtpAQr7R3LPvft3hiGIa/sL/bAT6w6dLtJHNQmO2vuU
-	o33bDXV0CHlXFs6To8aEBinOHvcBZG8=
+	t=1796292598;
+	b=kfyrONSqvlJaeTy6NFZFqjKu56YzwyFYfYxZSRTFMZk0vDsskXdpv7LunYKmhiO6S/MAnh
+	zDUoUZnpoC1BnigybgRosbmbITRq8d75JSaPs7tGo9F/QZaLlIX+LvNZjLFTxqGhr4Pq0+
+	GyqQdwZyqbJ5MmXEn+meQcehjdl36IA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796292240;
+	s=arc-20220608; t=1796292598;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vt5TLHvcY4ZMsnHajRoN7zn1ydNwJYfWPtxO/A7QUJA=;
-	b=tD44sBdwZrS5WGQCJjKDR/9Yjk9F/hYJMTXE6SEdGaqtpI3KBHY7MsJRKgL3fP0U/bMvq1
-	12lDtjJZK4CsRN9/3azpYQul0lrYWzt/Nw3kUHtjPQYlIVxwLqffKbav/tnQFNrL7qnQd8
-	SgPdZrODQRhSTXo8WNIoOqvk4Q6eBgY=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=EHwh6GxQQPeSXbB0UqMLFghQGfjfmYUnXQeT19VKtl4=;
+	b=r+Zsmk1zZcMbyliVy5FkAaOc6wiAqGgzaC9zGheLZ/670kmZoLdWgIjcbLUJZ0tgO5WgaC
+	Pqm5HhKJ9m4O/hR7eoQ4S9g/ukRpnKoXKdYZsReV/6IYLhkzIfMXpL5Zb20PvtsnlucX3k
+	ldprIowqYcNrmaKjaEX4qrMzbXr8sjk=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=none;
-	dmarc=pass (policy=none) header.from=lst.de;
-	spf=pass (imf29.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 7E72168BFE; Thu,  3 Dec 2026 11:03:55 +0100 (CET)
-Date: Thu, 3 Dec 2026 11:03:55 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Naman Jain <namjain@linux.microsoft.com>, hch@lst.de, axboe@kernel.dk,
-	akpm@linux-foundation.org, viro@zeniv.linux.org.uk,
-	osalvador@suse.de, logang@deltatee.com, leon@kernel.org,
-	kbusch@kernel.org, ssengar@linux.microsoft.com,
-	linux-block@vger.kernel.org, linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
- extraction
-Message-ID: <20261203100355.GA6235@lst.de>
-References: <20261203084315.3776182-1-namjain@linux.microsoft.com> <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=M6LtDsOF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B031E6129F;
+	Thu,  3 Dec 2026 10:09:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77D531F00893;
+	Thu,  3 Dec 2026 10:09:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796292597;
+	bh=EHwh6GxQQPeSXbB0UqMLFghQGfjfmYUnXQeT19VKtl4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=M6LtDsOFu4bVoOONHtzqo7XBkYRqoHToH0MmMtQ0Db9Ml4D+pJbzkoMmPYg4Jmu/S
+	 tsZEKGXzxLU9pNdJ9r4x1ShJ4nClvGGAuvdDqqRtd+J2q6ZTG78NWFfX6DoA9fRgwh
+	 96X5BGekjV2dhC3LBmuzChWi4tjUPgZbaAPoQwpbID1YPr6vAk+uPbvgE2IhAJnaM4
+	 a8dDJasybarK+IPNSLWIPCNYSx8ezOwevBaZl4+x/r0mT7WbDfrHZcQFr4pm452xWA
+	 jkCdhTAKffYP9rbVUGlhH+dOOrC1kBYWQajfDY920DuovR9bwFt1xsn+5D2sTzcRbb
+	 QOOKJAUI2sQ+A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator
+ for host-shared memory
+In-Reply-To: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+Date: Thu, 03 Dec 2026 15:39:42 +0530
+Message-ID: <yq5aik1a3cbd.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
-X-Rspamd-Queue-Id: 20DAB12000E
+Content-Type: text/plain
 X-Rspam-User:
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam03
-X-Stat-Signature: aiunctxpeyh5okxhmb9dxitasxgsnkhn
-X-HE-Tag: 1796292239-674812
-X-HE-Meta: U2FsdGVkX19c6K1s0xvNqKIMOh8KLtiNdwAWoTaD4qzCt0D9LWUP9kDFq78oXbcPqq/FY8vBUdxQwxKhbtPczqRef6LbxGCpxNGeLPgnKoXUp6FkWH1Lnx509gb0fqlOtOGLf78TWr/iQLxdEqIlbQ/7HLVCeGLOWGfUV7aZrG6rr8tGfg8cRRewdmS6NT0wFUAoJDn/A+aN69MeM8mlJBj+UP5Xa7QaT4kXjqay+9MUgLaKES9Apz/XPVm6G2L98+/7CWROuGUeBTbPQbVgYnDXCU+5w8oSP6mPJG1CfzlnRV0HRfXCJJCtJqd8+uPTbNmpi6YA2jkAVWJLNF+ZSD/tIjGDuSalshQjffOLBGPyXTEliHgK6REG6i5CKQozUSTjCdz5uKymVMJdUTuLFxd2bBl6XUUXt7+Fc4BJL+sBgEMX7sZw6B4QB0cY+weyLnQ0Q0p7Vj+5Y3aRVH/4SMZEBdikAiUnv+Wy0sSPIhd/+95XolFzsxm5IdlTVuMUZEHbf4xIGKfG8706ooo5YbBtebTEBTryCxmv/yxp2gRaQrXFUjYgBHh2rTBwxNGS0r7VeF5DDI8BtM66GEE4jytMffRZFH1DsGZwg0Eg/IlB5NrX3gtj7AMi/RrGncY+xUQ5pOIqe0wFsVAVEhZkM6lm58RQTtC1w2p4JzUG3igg9R+XFD7NREaFrWjdDjb5eo3ycHX5TX9sCf0wWNewacYbIVLp6VeSlRd7DjYN5o8YwZfyKcYw3SEiMhImiVlUP7AFh026eW2nmvEjeF45k51MQDG/Bl9hbZdoiGBxoAPWcNouLjf7yXbH8TxknSchKepr2dMtRkvPOt5k6AoSUfClQGPQ3jd4njnCbQ+tzH7TJDxZC9hi6YC1JGb9cWAN2yE2BOh3GZIZyT+BIqhvE5Ibh610Y4I+0MqltXoy9IB1oA70JpuvuTuA+zgUmVwgRQk3fOdEZxy8GiReLrq
- 90Qe87Az
- YnmMsrtZVtZwxUKy/hLKDllv0FblUUjM7swjBA5xrQFCXiyEn3iEPljiCEi7McGAdUuv6zk3eJattEzbVr3T9ZzecPtmOC6FhwW/jol/s1BcEHranLpvv292hO4y+fz5zA2CziycFT/jfVvt04JbOoWz4eHM26k91L5Yqc45MtVQ6ZizNz62o3ojuMiWe/YRIFq0/IIGy92uyrWEgl1R6TO73hg==
+X-Rspamd-Queue-Id: 3DAEF1C0003
+X-Rspamd-Server: rspam12
+X-Stat-Signature: tqxof5ngppo16nzihejpnt9qdrize81m
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796292598-46918
+X-HE-Meta: U2FsdGVkX1/SKzkTKk86EUWhi6NboHa0mFArz2vykPy7Cd5G2Cua06QVmVfcNtOz7ahyN6sAUYBNjrpVxszSj0N8CPh0WwRnQ/XwfuhRyLxSjeSlBXBQdTWLU6Y7m+pcBIcnSZtDFu4Ng1JF+dLBSR4j+NhcgLw8G4Za4Y2zIx9USEw6OZygksw1h7M6l/BLAQofql/QyzmLDxxwMDjpWewqyJ4PlFLOAPMwG8RFYg2N3a5/pdj7mku5NoPnj4vV6gpThbLue0xX3TgCWcd47DQEtAx9GehJD4DqQgM+W6/DNihdTlsWLlxcZKhfZjy7lscDvBI4bN3NunWpkbssbEyIpirGOPZKbgIGIAzubob5JceOQgF6zNeCYaWGAKABBAb7ZZnyXQUa1Sq8W8zzjih8DE3DqiALQ8AJIgk/Ag1Cd5ufpHqIgfzCnSrA9Pbx2kk79F40CzsqaDcQf4BamZACBs+8HIfBWYiHTO4Osj7mm8ALiUHDdTRFPDSayxvREGiBozmqtLv68JSB/Aw6SoTy3HKz35hSJxfpjY+YYc/a5VrVOCHL9J2befL5LRcrvumyUY0uw4mLp+8LJq/+3V26c2PP5BZWG7H4qnn0FgdmFwwyCQptsIsWj77h8rp1OrlewoHpf2zBKKj7sq7AsnLzjyCSF5I1XdCZrodOdaJXixhxgpptFx2FylvaO9ixTMcvG4fxyKaQcT1SP47lmscQQQtN5Vz3j+5PsGk7R6OTH2irrn4ahO7dFt6TQ4IGIw6UpfLwaQHyZ6yPRqzpTLc3XnMFQj5llv9BUI5zwS31j7aNxwMJEJ2qmFdYCZvbsJqpO5gCd09dV2deDqeFmdgmARxK8y7oTXMm7C7l2LJQGib8mOvXv09ae7qbwTI3IB9NCDZyfJpXI7+Koy+z2/rQ2+qHT7Y37GHcDr+rIEbQGeHayjqmla/uP3rDbPVV+1cyx8bUw6WM9rlOj1I
+ xkjuN2UO
+ kaJIbwftUEKXSBzjxykNSHh3gT5IIGgttaIRcDCJ/IDRKTh8nnnmjTk3A0WIEEZWWxTFkOYGuqNUGyzJ/QxqkMGMAzsFZA6dkUp8vNzqzlVH/5ZxQ2DoIoGQsg4/kGJHRN/5lZdqeSplvWzcK+rSMZUvNC4oWZG4bXalwfKBV5St425tdYT6LBJYp/KoBI8EMRSMARZ3eqF4Tr5LiKJYVDYU5NmwuUXWjzOQxYodxIc+tecIwAFBongX4r+lySfKJmON9dGrWnnx5/iJL9wRfhfTIORMXpV7c02WOHqZ2BRP0h6gDlF1nXWfII6ay9qe9UUehb00hD8ZyctoT8y18SOCA17PnJmdWzdvtvE8anYwWaWSOcYRCfw6q5Aq2vtuTfKqe9oW1PEUmxxS6asPqmc/hJG+Rmr+PWQ3PQZoL7LdMrHtH1Eu+50JHt+52uI4aUzSzgNLUo9jXbpuRMiX5l29rqA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -85,60 +130,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 11:02:29AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/3/26 09:43, Naman Jain wrote:
-> > Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-> > in a single bio") made bio_add_page() reject pages from different
-> > dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
-> > with compatible DMA mapping requirements.
-> > 
-> > Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
-> > compatible zone device pages") allows these pages in separate bvecs.
-> > Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
-> > prevents physically contiguous bvecs from different pgmaps from being
-> > merged into one segment.
-> > 
-> > But iov_iter_extract_bvecs() still rejects pages from different pgmaps
-> > without checking their DMA compatibility. Direct I/O uses this helper,
-> > so a non-atomic request submitted as a single bio transfers only the
-> > data before the pgmap boundary and returns fewer bytes than requested.
-> > 
-> > Fix this by moving zone_device_pages_compatible() from blk.h to
-> > memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
-> > zone_device_pages_dma_compatible() to make its purpose clear.
-> > 
-> > Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
-> > ---
-> 
-> [...]
-> 
-> >  static inline bool folio_is_device_coherent(const struct folio *folio)
-> >  {
-> >  	return folio_is_zone_device(folio) &&
-> > diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-> > index 56c59a2b589d3..32b57f5747782 100644
-> > --- a/lib/iov_iter.c
-> > +++ b/lib/iov_iter.c
-> > @@ -4,6 +4,7 @@
-> >  #include <linux/fault-inject-usercopy.h>
-> >  #include <linux/uio.h>
-> >  #include <linux/pagemap.h>
-> > +#include <linux/memremap.h>
-> >  #include <linux/highmem.h>
-> >  #include <linux/slab.h>
-> >  #include <linux/vmalloc.h>
-> > @@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
-> >  		unsigned int nr_to_add;
-> >  
-> >  		if (*nr_vecs > 0 &&
-> > -		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
-> > +		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
-> >  				pages[i]))
-> 
-> Nit: ^ I'd just fit that into a single line to de-uglify.
+Hi Dave,
 
-No, avoid ureadably long lines.  This is excactly as it should be.
+Dave Hansen <dave.hansen@intel.com> writes:
+
+> On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
+>> This series tightens the alignment requirements for buffers that are shared
+>> between confidential-computing guests and the host, and adds a common
+>> allocator for host-shared memory.
+>
+> Thanks for splitting things out. So, serious question here: Have you,
+> Aneesh, the human, gone and looked through this series?
+>
+> Because, I suspect that you want me, Dave, the human to go through
+> these.
+>
+> There's already quite an asymmetry between submitter bandwidth and
+> reviewer bandwidth. If you're not looking at these, in detail, before
+> they go out the door but you expect me to do so, I'm not sure wor that
+> could possible work.
+
+Yes, I wrote this series. I used Codex to improve the grammar in commit
+messages and code comments, and as an additional check when reviewing
+changes I made.
+
+This is v11 of the series and incorporates feedback from earlier
+reviews. It has evolved through those discussions and is not an entirely
+new series.
+
+Was there a particular change, comment, or commit message that prompted
+your concern? 
+
+-aneesh
 
 
