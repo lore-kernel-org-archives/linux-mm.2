@@ -1,99 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 125F2606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8780F606A330
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:53:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW19n40n
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fqQRhifl
 Received: by kanga.kvack.org (Postfix)
-	id E1B026B05B8; Thu,  3 Dec 2026 08:49:51 -0500 (EST)
+	id 042C36B05B5; Thu,  3 Dec 2026 08:53:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DA7606B05BC; Thu,  3 Dec 2026 08:49:51 -0500 (EST)
+	id F35E16B05BA; Thu,  3 Dec 2026 08:53:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CBB936B05BD; Thu,  3 Dec 2026 08:49:51 -0500 (EST)
+	id E23FA6B05BB; Thu,  3 Dec 2026 08:53:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A7F176B05B8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:49:51 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3E796A06ED
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:49:51 +0000 (UTC)
-X-FDA: 85502804982.23.C117296
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id C12A220007
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:49:49 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FW19n40n;
-	spf=pass (imf31.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id BF6FD6B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:53:48 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 45593C0714
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:53:48 +0000 (UTC)
+X-FDA: 85502814936.04.3B676C9
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 06839180013
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:53:45 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=fqQRhifl;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf24.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796305789;
-	b=57vs+ahf4ENchD8gBa6WYZ5wsdubW6HEyzOV+hsWpG40+I+mKQCqbFgkIF5MtaPCd4YBcj
-	ybT4bGfbN2lzm7OIVj5x7UMMt05E2a/H7uNN09Dp+BGyRHY0vMv4pp/UkoQgTU+VI6W61c
-	kibajaZpdi/eq8VfxZAwF71CoggVTqU=
+	t=1796306026;
+	b=p0C+QTNpe32sSQLN4jvTDyzyI5Vk4y3BVnAcJ3B20xIs0rpmaA8j7SxwNpVLxsny7FaeEf
+	PkMzHj5VMBYn22BH+2OnehUs8nsYS13QdMTPSzJCt+w/tOs7VvHDiguAknYZwGz0v/ox6g
+	8aNnKF6R8JYpkwnOKuYk685Qy74j9CU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796305789;
+	s=arc-20220608; t=1796306026;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=MmpUA/7ie1Ti0rW9653F2BmS/BAVtiWczx6VHPJ6qS4=;
-	b=7f5BN6faMUaPfKHiGlnLS98NN+v4gDdSMeQOWJfP2Zm1gygGDV6tJ+8zNs+EZ+kD8gQhzl
-	2ovvASlsryHIPcvd+3+ABprroTUpgg99iTg/HR9BRnW6j54ZgBN+h8gsGfYrjWNDyw41pj
-	u5xkhpEvUTeSv9kulZHAAz2x1N8AtSI=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=R3rx3oqfQfOkfTGqhL3TEnY75Dpou+sLQo77xmfdS7c=;
+	b=w6o7t13hF7kRAGH2+kW2nmQNQgs0dbPEKpuIAKMg2z702HMU9ZAAyRykNdf2/4b55tthHN
+	pEVVaWmQOduO7dyqL0ogA44IgXz6VC+B5YuF4/tl7+UIEpiykIU0mLFQeyKxknUzrlG4Kc
+	ebM9Gt15i/MYOzAMJHZ5n5Hyi1P6lKE=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FW19n40n;
-	spf=pass (imf31.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0561243D92;
-	Thu,  3 Dec 2026 13:49:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A955B1F000C1;
-	Thu,  3 Dec 2026 13:49:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305788;
-	bh=MmpUA/7ie1Ti0rW9653F2BmS/BAVtiWczx6VHPJ6qS4=;
-	h=From:To:Cc:Subject:Date;
-	b=FW19n40n3PWIGZTOqvjFDcsAINg43SLebeIZFvoKRl96iRGsbzzVJWKsbgSVA3MAP
-	 VsdXqEMxhToXzKihZ/wfSMjqqPKrWAvQ531b6EiHyJ0WzujFAsfNGyVEUhOXPdhnSW
-	 4Fr1NgX382aF4bj0o6xeaViq1Qr5/yRUqSJYVKphellrUcYw/DaF2jp7+qFMaKDfJI
-	 Vix2n4c7g4HdsxeKq0qhK97sSKbj3kXilKfZKt4OXT7IdDePxW0w2gE7XZjwiWHBgm
-	 iiep/gw7GPOvbUwClIwTR0YZOd92BSIiHDvj2YN2slWctQXWSavzb5PPldnCmNqrBr
-	 pEhx14Ss+y2ZA==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: kernel-team@meta.com,
+	imf24.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=fqQRhifl;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf24.hostedemail.com: domain of oleg@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=oleg@redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796306025;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=R3rx3oqfQfOkfTGqhL3TEnY75Dpou+sLQo77xmfdS7c=;
+	b=fqQRhifl8mzPTPgWisqD2uYyrmcwkLTklgNMKlBgZGGTNnjAvEbOkTI9Oi6RMMtP7qjZtm
+	Y+Tl19gQ94e1lqvz9mq7N0EpUYmqy8J9pQvRYLenrLcXOzWl7hB5Uy3iTJ/e0NENcxlcjY
+	m/0g4CiOL4iJVYoqX85tjUx129gVTD4=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-371-A-6DfSrJMI2D4nQMMaCYkQ-1; Thu,
+ 3 Dec 2026 13:53:41 +0000
+X-MC-Unique: A-6DfSrJMI2D4nQMMaCYkQ-1
+X-Mimecast-MFC-AGG-ID: A-6DfSrJMI2D4nQMMaCYkQ_1796306017
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AA2FC18A5DB2;
+	Thu,  3 Dec 2026 13:53:35 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 5AA891956054;
+	Thu,  3 Dec 2026 13:53:27 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu,  3 Dec 2026 14:53:35 +0100 (CET)
+Date: Thu, 3 Dec 2026 14:53:26 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Nicolas Pitre <nico@fluxnic.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
 	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	linux-mm@kvack.org,
-	LKML <linux-kernel@vger.kernel.org>,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	Uladzislau Rezki <urezki@gmail.com>
-Subject: [GIT PULL] slab fixes for 7.4-rc6
-Date: Thu,  3 Dec 2026 13:49:41 +0000
-Message-ID: <20261203134945.222052-1-harry@kernel.org>
-X-Mailer: git-send-email 2.54.0
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Jan Kara <jack@suse.cz>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org, linux-mm@kvack.org,
+	selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
+Message-ID: <axF0VqUwSjUTIZWY@redhat.com>
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam08
+In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: wmAw4oRTQWE_OEBhPWFWy07Cvrj-mjwEMh06wSkc0XQ_1796306017
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Rspamd-Queue-Id: 06839180013
 X-Rspam-User:
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 9gwyqdy6y3nfrqpaida1eqjhmnsrppmc
-X-Rspamd-Queue-Id: C12A220007
-X-HE-Tag: 1796305789-804282
-X-HE-Meta: U2FsdGVkX1/+DM9jn4DLV5QJALSpGYQ4lSkqxw8DeUZfEsdZd0OsNx07dJNTVAaCeGnBw9pBPqEEzdaJUwdcUB02QFueG5PiUKmbiRqSKqkHA9Cyedac/geGTDfe5AwIskvDCGxhuuZYuo1a8Xe1yGQ10/spV5Q0pO6jwVN+MKnD2FIA1tXhkEHWLzR/dlAFToN3ZT62CKIr6ykdWdtgJJCYrMBMeOYiXrO/CxFCTgbeC5OjX0p/yCarHNiV/wKvVVVK4dOlRtmNkYVl/jyBJrm3mv3Rm9P4Fgaw0qfSQXKLaYFtOjd+OCLO8me8XDk7V15WlO/0LG/yXIU7BTHSi4shuoJ+pmshFJZ0snUBMS++MNh3Y3wQOMWxNaJhoTJedez1ULo08pEwiE5XJLAjbBUyLfjhU3NUFVd1jETl76NmU/Mn0aLzVgOevpqIphw7lt6Hejo3xlNE+xVzLqYDjRYsQs0t5vaMI8R2aRcsC26QcNSMOkVnMP8BoqhdzpGFRDxLjwzxMP/KTeyOkm77RkD+a3aNev7dMntJu9mKgTEOz8EKXtC0gIrgO+qWxh3m7dP8boKdEasXdrnt0je5dHYsSQr1ulNAxg/thN2zCxy93lhWe5+4sTpD1QkOXX4lDSbDWJW22oJOI/qKoSNDYMbP2gm1TeqOiO9+cvMLE7MCfqcm9Y03KEfUmsL2WZlFjzGv+Ri7NTKfMZCY9mfFCsByOTk8ISPDj2nzfO8XYfRq0x+/+b3G2OJPyBdfSwYdq1m/7dAH829cgNAAPI7pNYsR51yqT9kL78m1NV4MCms736Ih3lETa6Rl9IxD0OoCKp6FFDBgy8+OlPJZsGiFNnhSnzSW286h28Fq9rqXB82IdiYBGVh8EHkjUfB2oJPqfgVU4BzRnhZayryGNJoo3WSzgr9nSJVQOthV6/xXnA8VBZ6sY2JrAKtbIfPUYdHFk1mo+YGl1E73DQDSAeR
- szZtu9/v
- XpZlkwGwlbAAw0aHN7Vl0/3JGviq1sSUWWZEgrf1rlbfEtk2wakg1ykAr2nlQgldje5E8M2KMjNgVkhiE/ulX4jDjtXLqrnCOXhm0qYoBiYn/x9Tx61xUIdhOLr4QDipqx/gSOHH69yKE+nsNWPEAgXQk8AUJMWyCSmHdeG0zIDNXdUtZ92/kUJ5cJ63lFQeuJHb2EdbXuYxkJqqrrpW7+Zbahj/c39PMcyiOzqiptodms/Tw6kJSgTNCZ13or8SPkSZdgFxski25AtHLZdoHYhWDa/RJMCfxpiNObowA7vHnSYOYV1Rx/fYGNzPRdzNzvfOvJLdlgFYPDnbXjuVfZhgF/djzJtz6z/jKAM2c/0OTuHWFMo+fJ7J04Uuxtd5HyILq1qYe4iA1fZvm1fyUJFEJwl5TiRC1PyZwvrTPSU7J+bP+2nzO874gZnBQ2l0mQfEhPSCOSxgCMJj1g/xPXDU55Q==
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 5kjp66upzbqckyyd54d1cnjn11g3a9p1
+X-HE-Tag: 1796306025-464719
+X-HE-Meta: U2FsdGVkX1/lrkcp1gGW30p8/4/7AIGDRU5gkaL11QLfKoNW/SannYLf9glnLSoKaol6DDzJ4IVae1xKCVTeonw0UEuwgJ8I1NG16F3Nr4mbOkmmQwXgWgXjTPvmMTfF/bE2JAd/f/qtFuGIalbOznsOoqddAFsMCZ28fto4O3NYy2mFKMH238ujD0ScuRZ85FF3zs8xThQsvxC5rBLHpsQkUiiZRVJNV87cHvSgcAtyLl+DyR0tBeB5/7ryvH+v2ItkO5zVCTgBjr4JBoor3eyDWka422Ky1GdjJ3S4nf4aJe5Wwu87yS04lysZiri9ZjCJFCGtcR5Z7SJ9tFpEOgsJhHuuExEQe3rMyI9USspNdnWfva4YEVX2OyS6s5dCPaxcWOpSCKLCc8E+k+KvxMJK8zTaTwOVSlAyq3Y5vN8/VqKY6WlMARsDSdFAYZe660YWyHCC30P4VHYXtSjP7CAgOeVJAZ97ewWj+gVHS4lA0hdwIwinWUod+eI1DP2h1nzlXdYfA5Xv7W9n/tcFq8ZaqBfdolwnct0Hmlc70mozh+XQ/KnhXhjewkTvIwi7rGIcpOte2QImdtXouctPA7L/VRElF2LoNyy0nkqS28vVFYPFb40Q8XLK+OidzqXBNrzQwNR7Tzr7VCnkzpBWYB1zGDhy7M9Bwz+siGT5qjVasKZYbJrJz8pv/xH/SGWLVuiLOm4UQfpzTpl6cyNpp+yW1WahajEzXUqQad0KuEKRFdfdRIguEdtAeAED4EdZO1fh0SBSBmAPhhszODZrNUGUA6Cm3bfciWDtrq/rLwnXSttFDJiKuLURUMiM6+um4rSAzGC5Fc7/iHo2PO5Vmk7ThT0mVyZ9FXLIZ+mEcGo9qFiymrjwOvpMit5kTXtuMgIH2hnRktknBCWQsKRD1l8WsrMpmE+4CgC4Ru/QTUKNHJ6vyS0eovwKqvvMpKD7OZj00K+GL+J0H1G44cZ
+ vexJG6ly
+ HSH5f7N/d7mfTTxb2eCDkJ9WyDa+Dl7hZRcBD6lxOrEoEXovLbhP5kpm4m1KaDmRELV7aU401Z3nyitnWp2Nle/f42rZZYEZwvEb1Y1/Ih/NFBgysycWrOGUBMjZMSSDZCVaAXD1o3GCcpyL1LvvlEVYp3wvCI09tRGXzbgnaG61qY42E+8XHX0FrI07kcZ2jrFVtUOC65OwChni/ocQwGiiY8mH2JQXi20qBvDM4NlOH2S5T19ehh8XLoRJMqt7CvcnyloUph6vg95hH0gcQceLMRgrb28Bbc+6/u1lvuWH42LM7lp12EJ2/wnXiOuNxKyl7ct+s2K/9nVauWdwR9CztUpjNIeqpifFXWg6QEk/Zr/G6C9uTvwWBYsWlppbDJStNlam2lfFpT9FoZpGQCZzjsbwYB4PgvVqhjic52CMqF9be02OubUnZNokFMr2UZ+7qqQJCqSulyobSw/8OiL3auYlHZF9nt+Wi+4AGXk7yQDotrb9vcS0UoTS+IjC6Ra70Kpjqw43yoAtI1SHXz2JnfwwGfiSfIDunIy/02FGZKScQ/94dBk8lEYziPR3GOKYeyFGQyFzR+qOpH/Ku/w+30O5c29lFmnfDNJbrOd7GR+xMHSal/HSFwN6WrIIb5ZaYZezKiA/cL58XHoyEPgY0iqObJZwBCXOSCzifyqofBX0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,47 +133,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Linus,
+On 12/03, David Hildenbrand (Arm) wrote:
+>
+> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
+> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
+> the VMA flags, assuming that a trap instruction in a VMA implies that we
+> installed a breakpoint there. But we never install breakpoints into
+> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
+> trap instruction at the offset of a uprobe, executing it in such a VMA
+> will find the uprobe, and instead of delivering SIGTRAP, > we let the task
+> loop on that trap instruction forever.
 
-please pull the latest slab fixes from:
+OK, I guess this can really happen if prepare_uprobe() wasn't called...
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.4-rc6
+LGTM,
 
-Thanks,
-Harry
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 
-======================================
-
-- Stable fix for the kvfree_rcu boot parameters rcutree.rcu_min_cached_objs
-  and rcutree.rcu_delay_page_cache_fill_msec being silently ignored since
-  kvfree_rcu() moved from RCU to slab in 6.14. (Zhan Xusheng)
-
-- Stable fix for a possible deadlock in kvfree_rcu() under memory pressure
-  when rcutree.rcu_delay_page_cache_fill_msec is set to 0. The minimum is
-  now 1 ms. (Zhan Xusheng)
-
-----------------------------------------------------------------
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.4-rc6
-
-for you to fetch changes up to 0983f88e2d6d734dc35cd9ba4f4c3b4082555024:
-
-  mm/slab: don't queue the page cache work under krcp->lock (2026-11-23 14:12:59 +0000)
-
-----------------------------------------------------------------
-slab changes for 7.4-rc6
-
-----------------------------------------------------------------
-Zhan Xusheng (2):
-      mm/slab: restore the rcutree. prefix of the kvfree_rcu parameters
-      mm/slab: don't queue the page cache work under krcp->lock
-
- Documentation/admin-guide/kernel-parameters.txt |  2 +-
- mm/slab_common.c                                | 10 +++++++---
- 2 files changed, 8 insertions(+), 4 deletions(-)
 
