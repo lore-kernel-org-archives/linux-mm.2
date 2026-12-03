@@ -1,147 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A8F6606A335
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A4BE606A330
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kyqQdutP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW4LzWR/
 Received: by kanga.kvack.org (Postfix)
-	id B572E6B00EF; Thu,  3 Dec 2026 07:55:01 -0500 (EST)
+	id 260E16B05B4; Thu,  3 Dec 2026 08:00:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B08166B05B1; Thu,  3 Dec 2026 07:55:01 -0500 (EST)
+	id 2116D6B05B5; Thu,  3 Dec 2026 08:00:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 932C46B05B3; Thu,  3 Dec 2026 07:55:01 -0500 (EST)
+	id 0D9886B05B8; Thu,  3 Dec 2026 08:00:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CD676B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:55:01 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 032081C3E34
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:55:00 +0000 (UTC)
-X-FDA: 85502666802.19.88E2FED
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 0AB65180004
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:54:58 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=kyqQdutP;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796302499;
-	b=nFxa3dnKQLtkTltpAhPPHWa4q9Nw0XAkWAJKMs2jKjOWoDiB/WT6v4/CddXlpfYIiI64WJ
-	xcVD/wI+lOCsnTldvlH4ZKEmEMIzs111qrlY4bj6x2IaPMqt6WEtS+mdGK+rgW7Ze54m8T
-	aq2KcS9dSLlXJPLEpc8prq7kMZ+cXAo=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796302499;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D03786B05B4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:00:05 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BDC53A8233
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:00:04 +0000 (UTC)
+X-FDA: 85502679528.06.8B0F657
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 05DE1C000F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:00:02 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="WW4LzWR/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796302803;
+	b=PA1eDuKb/zBF5Jx1ARmxgi19tj+WUAw0QehGA1xZUnLWY+fBubNgAZgUBz9VRM9sjP6SKG
+	94YUN9KaceNgYILN6cIojJPIWvWtj2V4a9tRjdVpLFYo4jggdeDLIEtWX1Q65bLUJ9YEsY
+	DWkf37wFAKCIUSBCkSKfwwwNvw9cTyM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796302803;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=;
-	b=S6C/645U12GnKFfsbo+YRh/liH9LgqHJxFf38KCpVB/u2Mpci4mumRzjxVxmnopRROtCLw
-	xgA6u4aUE+t7Y5weEb3ErwEmrihUNvThA/DqKqwNM9jFXy9BA+UFcw7uOB+ZEfRh/WJWHV
-	6C8qLt0ys5VlMHqv3ORVuz9T9dDHZuY=
-ARC-Authentication-Results: i=2;
-	imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=kyqQdutP;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of jiangwenxiaomi@gmail.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=jiangwenxiaomi@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e47347279so8830098f8f.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 04:54:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796302497; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Aw8lFhCOKCQ0sTYnAjTQkNmMC4gh8+nkpGEYicg6isv+JIQ9FsuyPQrRzC6scg2fOZ
-         LKJAujPehgsVxeGTFpZk9wQn2c8RDLJ4XxjOnJ8Z3cjqneZdvLo1VXicTOAlaOk8MB7J
-         Btm8evN6KSrkg31yewNV7nckAuSzyq6ERAgi4SwXEiap2eAmotK8b17q+3b4wRwz/mkr
-         wopmnBX7yl+gNvsO+8XN5yeBdlboYYnEs3xrKXq2Lih5kPaLK+25hQZcnSYmKyXKCLek
-         KwNCbdSa7aOKYftNqua3GXUM/siKYVaG2b+Witp655rMjbDrKOcG8pfJJuT8yEgLVEmt
-         kzCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=;
-        fh=2YP2iUPeIT8whrPjxKyB8ZWbNbGjriVqiIJxwllb2GM=;
-        b=FAzA6Chf0jvfmXKBYZa+dtLuYzT4Dy8oJxiT8mCCGQViADDDNDwn2oSxJvHTKXDt2k
-         GC3ihcf1wdFZ50mNXSbhyg9zTdbMeETpBKnzewfjVWGsVG11PEtsBXETqy+9I8dAjcJe
-         7RUSzRh0HdSFwCD5dxHyEang2Xzq5pMLXpvSm5y/vbPeirpGgRH1c6ISORecBz2u6+OJ
-         sO9IvB6NDcSBhJFoZ639t6ismXou3T2BOUr2PRFJrMjbFESoreEs5SgrNQWg0sx8use7
-         aed2iLiB6CW2BkVVfxEV06g28OYiWBdQV3ReoEgyk4HhoGExJsUFPEbZ6ntRkdHK++kZ
-         A0JA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302497; x=1796907297; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=;
-        b=kyqQdutPCtoaMSZNW785zv3wdEMkzl85XUjK7N4amKd/Ddcjj8IAvXga5jweLvZJsD
-         0xQSdft3XBbgkbvv0NBXdeC/j8FokbsNCdPiTl3+VOmxwftxend4U/b1aqAe4WPfhwmG
-         5klBpgVZEUCISZt1BQltlnElSLi3C6yh6al/RBsdHbnO96INFOEtg5bT5Q8SJlcpeVPi
-         u/8lYq/iqBnN6Au3O5ORjODHdO+Ggffx5/GpDqZ6JyYlktVHr/HVQIoiO7rSPo82JJLX
-         LfBO2jb1hEiZq8BClolWiOA8peTFhPHqEETXKBnv6g9cNNCRcpQZBeL11g+O54cbuHLk
-         k58w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302497; x=1796907297;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=;
-        b=nmlW6hK7DM3kImiaYtcYa9ns+UQMd19eQvqBxNPeqnv+dVFrDpYAQV2CDA6LWrugPm
-         DWyLfWhMnvChNMCbAvq5p0jXgvy92a5B5BpGM3zQlFMvO/mCFGq2f92X1HHzqxdo1zn6
-         IQJT2lNTz7hDJFWwoeTBVA+eyxZVfM3nQXbotEJ11asnKF1rKCCbETRqGM/6fpEm4F47
-         GSMLcjCuQBZpY3MiLDD8qJMqrZ3ZiJW9yAOKcSR3ldR16AEOmcR22I54ilrgZbu2wnsw
-         LMoFSCb5yjnYtk7w4wquRwU/aSpuaDOgv+kpxQ36hzrF/ig9bthyIV8mWunT0UyGyBNI
-         iv+A==
-X-Forwarded-Encrypted: i=1; AL+hErHohm1pKXxqNRnxptUDXnjOCbe5l/F5MBuqZ60dgQ4DwIyl2fsTZ5bgWG4HHfFyV88le77M4wP4TA==@kvack.org
-X-Gm-Message-State: APuU4Z/WNFZgANajHGYNoqOPCtVehrCBXm0fG3kWtBPiSTLUoKLfsTCu
-	0s9AZUxI9WA15mv7P/cASDueKUmP8cDlmJhleMxAAeNtatEbOV8uSr7sxs80s8WmHBsKsmGBaU/
-	cDJVLZYJciEel+AJk0VkpQByKcQVQ2oc=
-X-Gm-Gg: AZFdTZc0H4SMw9E6MKtTLsM16WA4F7A1R3VejpHEH6fpWSrwvKZt4j1l20qbSljIZk6
-	2eN2jaQ73bx9wQdImq+J6i5byPkDGC67toYM1ca7wGV4XcX7I+3Pqd3by2xJ0mXJe9wUNBswscP
-	rLufK7JH9Duu4WA7F1NW9l18NjVYuWCSZj9zsCkeC9K9RyDasVJd99Ce5grEq36GPiRwB1Sluel
-	KAEHIuJMb03g4Gq47yCKxlA7By6xC5Vm5jiS37Oh1jF+07BgPxVyxSDZdx+IOiMs2D1WXQ2SW4/
-	fmnujeitAjNqVsDrJpu7aZfByYMl+YksI25ATi0f2s8x3oOLt7dsB4/Z3dy5fXYFS2QvUpIQKO0
-	jgRTi6AycOliElv5z13nF5VuEX8s3jrkEMJMAig==
-X-Received: by 2002:a05:6000:2dc6:b0:4b4:55f3:a7d2 with SMTP id
- ffacd0b85a97d-4b455f3ae70mr82871478f8f.54.1796302497373; Thu, 03 Dec 2026
- 04:54:57 -0800 (PST)
+	bh=y76DtkQU87RW5Jm0rtuSdsXudhZc62fvADer6XJZK3A=;
+	b=GXtAaCH9+L3Z1PMHYgsoQRTjgVrsTnehFj2gJEmVLf07t1pm0SBoLQPgA9Psmx6ENg6WY1
+	Bs7unIFFnlR2M5v7JmVThAFr/ThtN+XnAqBtmKKgEu/mPSDPYcLUMFwFdRAadHhDV4CHDQ
+	ZyvSgp73CGGB2DkOJK8/eBQElys5llA=
+ARC-Authentication-Results: i=1;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="WW4LzWR/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of pratyush@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pratyush@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 026DF4052E;
+	Thu,  3 Dec 2026 13:00:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2794A1F000C1;
+	Thu,  3 Dec 2026 12:59:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796302801;
+	bh=y76DtkQU87RW5Jm0rtuSdsXudhZc62fvADer6XJZK3A=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WW4LzWR/MAsUbvZAaJD9RFqSZ9D72Y/buRMdAq1DsxvTKF1ZAtk7E+7i76AfSGViu
+	 2k21Q/moHa5aqTblw2oj5zrAjaHr9d9OVSMd98Er9BxT9yJIaEBu6TLGKbz4SAn3Bx
+	 ZqT1YUNLTyPUQvQBksMyPCeW/i8FKlAGzhjbQS66Jsg6piJ+JoaHJAXzCgK+Y6Jkhx
+	 NSpPSp1JR0v5P3Eq4s24y9tWt2DiB5U/ejxEuqoslLcNB4WYCS/1VbAKqJHMiVjeTF
+	 w9juN9wtKwiwceGbON2KkquZ7H2iuwIK4BdS6epJ+EBe4gaWFsBdIceEc/vfxF6Cju
+	 vh1K7jDzF/9fQ==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Samiullah Khawaja <skhawaja@google.com>,  Pratyush Yadav
+ <pratyush@kernel.org>,  Tarun Sahu <tarunsahu@google.com>,  Pasha Tatashin
+ <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,  Alexander
+ Graf <graf@amazon.com>,  "Andersen, Tycho" <Tycho.Andersen@amd.com>,
+  Anthony Yznaga <anthony.yznaga@oracle.com>,  Baolu Lu
+ <baolu.lu@linux.intel.com>,  David Hildenbrand <david@kernel.org>,  David
+ Matlack <dmatlack@google.com>,  "Heyne, Maximillian" <mheyne@amazon.de>,
+  James Gowans <jgowans@amazon.com>,  Jason Gunthorpe <jgg@nvidia.com>,
+  Pankaj Gupta <pankaj.gupta.linux@gmail.com>,  Praveen Kumar
+ <kpraveen.lkml@gmail.com>,  Sagi Shahar <sagis@google.com>,  Vipin Sharma
+ <vipinsh@google.com>,  Vishal Annapurve <vannapurve@google.com>,
+  "Woodhouse, David" <dwmw@amazon.co.uk>,  Luca Boccassi
+ <luca.boccassi@gmail.com>,  Jork Loeser <jloeser@linux.microsoft.com>,
+  Chenghao Duan <duanchenghao@kylinos.cn>,  Zhu Yanjun
+ <yanjun.zhu@linux.dev>,  Sourabh Jain <sourabhjain@linux.ibm.com>,
+  linux-mm@kvack.org,  kexec@lists.infradead.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: KHO bootmem without pre-reservation
+In-Reply-To: <axB_E-nx98Y57s8q@chrisdown.name> (Chris Down's message of "Wed,
+	02 Dec 2026 12:26:59 -0800")
+References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
+	<axB_E-nx98Y57s8q@chrisdown.name>
+Date: Thu, 03 Dec 2026 12:59:53 +0000
+Message-ID: <2vxzmrqmtt86.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
- <20261202091212.363755-3-jiangwenxiaomi@gmail.com> <sashiko-outbox-247456@kernel.org>
-In-Reply-To: <sashiko-outbox-247456@kernel.org>
-From: Wen Jiang <jiangwenxiaomi@gmail.com>
-Date: Thu, 3 Dec 2026 20:54:45 +0800
-X-Gm-Features: Aa3M54rakUljxorJ6yQT1Oyx-igYylgZ1oIsYR6rOOL65jA_9_u-eSpiBN-1Ytk
-Message-ID: <CAHKocdHKmBkypsMW-D72YhZ7pdQTb6ZS8s0UbxicPUwarb7qXg@mail.gmail.com>
-Subject: Re: [RFC PATCH 2/4] mm/vmalloc: add VM_HAS_HUGE_VMAP
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org, 
-	Barry Song <baohua@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, David Hildenbrand <david@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Leo Yan <leo.yan@arm.com>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, kexec@lists.infradead.org, 
-	Wen Jiang <jiangwen6@xiaomi.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0AB65180004
-X-Stat-Signature: u3qfgexezitxsorzu9sxr61oy9ebozir
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam02
-X-HE-Tag: 1796302498-790207
-X-HE-Meta: U2FsdGVkX1/izpytdE6ZoBiO2u/6IDg2ifoRitZfKtqcMwzSlYJ+QKy6mX4SkmSQZT24COL5Ks0TmtiGPOZCgckzMVmOSkBf84FJrycZcor8a5KFAQP0erShhJgW+RdNIeWI6i28KCOA1KmbPhPQ5e14QG7iVK5S5BERWYpSqD/EfhsmqMHUfq+qmPqe9nc433Dwzzof94uXsy9abJiSA6Y44iNRzaC3ROXbHMzQ3vPdskH46b/kUFc5LZhaWitQTt+MdF4YRXaJDWOAEDBPUjFt3b4hg46I4OR8p44ZXklRX9DyUeCy3RauZG0Jhl5LWewDysY7USoZHDXfdkiN4JVp5606XwakHAji65Rz3yv5xH1LO3uepygIlEVwtl9HdkNJm4Uao83zkBrcVTbiSUcY0LFChw1xSPBkWA+OOkwk5HPxkOzC4cvhjNUPbXCbEAILpiE9vycSoMf+pgE7cfx1n5KLjVnk/gStu8C6bE6WOvQcPu03k9yJK2Q/SlVeFl1neE7EzCFLxhiE8b1+IPw6HS1Stfebz1dS58dcqq7Jyrm/E8q2ddTVN8q1I6iv76dHo10z7W0/S9qxpYbdwtgk/NZdw1bCfPsOFqi4MCQ+4xeLals1X9hjkKqWG2RpVjz86DNKlUqqrusv8VnePxo3u0+T6p857VfRbbYLNFC36KGF62aB/u+hh9S4vtQANItc8wL6KLTBhoCGFPQK/H3MivL2CUnXnEuozbK2o7pWoD5958vrqE7AN+4X+8wRnh5Ja6XWudv9/xsS9H9vuAxpnrJqCxp8LZ1QJjbQ5X+1fSKhdwu5zZVtNYI8g+DfvqpIoenwz8vCl9T1pJwDoQYaLY9xRbwkExmsNwq5ui8euUEdOZB436Hbn4AK35cMH+H8tnd4az/78/THmcfKUlR6TihIYTFfZaC4QOh2QJT2BYIbeuauWaExFjWdEzAtsmnXcRM3mlLT3RjSjXr
- JkqOxoIn
- dsN2YmA1+HvK//WrLupcbdq2Rpg9PLTpHRnO3ILODpnzZJ9F9HZfrTiGV0Z2YN8GzK71yogSbhfLxnhK1cqhBZYly2n0ORuDDa/em+2xvzdBDTKQaWEGodyjfkweoOhIQE8VFJsOsz0kkzcUsVwHidulOBvh30HEHxwEb59yugRjj1cKFElso+FdAiqv70uuB4Yw5rKfNgKFh9rVbhg+rI6QQVBIXnqGyw/aLpKc7Ewo/Zp7IWOkM2wEgAjs0AEFeROByCkaWSTYPfzhv6Cp693OZIqFEtutN6XfBgudtRpYsqrKOHWcTi3Pue4hZAsLK73CJ5fRpKixbl+7BSnfDOrzC9zQRWZjkgBxHCk1Rd/yXMFnhA6epX1iKCDz+nQUDhJk5WK6qpzlazO/mp2GM2kotI+lPa2NRX3xC7P9YwgzN+RXWf1Dfp4tUMrlZcNZqrdlAVFsV9LI39gcdsWEzA1g2op2dm/AtopJTUnLjHbOP5idYJETDROhF9gw6LyLrSkKos95+pRt6NSXIh+CN1hykztGmmydSXXRtiCFxeMFBPW423RlTp+H53K6Cf4yaqmTq8ru23JnjK+gUbpF4U4Qac4JEAM6xtPouiCF8ScYSTlSuo3Hz2f1zGQYxqgabRb/OqlYlFRhhtF5sI2CHGzG76/FQ9l7BulX+CG9HPaO31TZIqis+IRh0ZPjuuTWxVQIq1i4U/z0lwDytMR2FBHAeZDrLj0FO2f7cdyJEs+T9MG05VBkXGx3dYFWG0X+5siCHkobPCxTQmOaqNSgrkxg/hZ4kS/14D1ovNtPIIlZIJVaZkvSTaVDttmW+AWOKY2vgnMb7+GNSlPbt3McPf32hPOqZipsSYDjqK4kK4w1IOQ8H3XzfQFbkQw==
+X-Stat-Signature: 5z9hhpamkm8mrn9jmdd7zxzrn8m3nb13
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 05DE1C000F
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796302802-508408
+X-HE-Meta: U2FsdGVkX1/WzP2peIEGD6dOSDQsR45wLz9kvaIIrZuhprIV6rtO2NQ1xlYBhGBImrv9GGyU4YS96OX6sRNJHTvTmTYCkjuUTxuHS/PGfxVp08sYqufZ3zNyFZVqgqFatfMv1QZ5s4nWdhPUZ/gRejBGPI+Z69MpLciYhDCo8ejXOxtXQDsqv5tNw5GVMkI/gpyh2bVKFIY9PjVR8V35XEjLi4+zeVvsxFx0LfsDbijU087UtZ16/FhSd7htFri+Rl7mknJkizRofFWx4nUXqtSd+ivpVmcfOo0zW5KUpJywwT8Re4B6utnATsTiOElv9siXUM3Byz8n2EfbwnzhpzwANdxhW4u4OU8Qd/tr8Do2kD/XDdWjCVgSjTzq8LWUfug/6Zyj1gt8WXLA6N8d1ONpq6hhLKzqupwNEpaP2rb9Ywwglqprc36PhORTt6D3zedKoC3VGBvGsceaRC61wtvvBxX1HbQPuyWOL38uui+PMIBguTemvPTfWWHCW+QcIkMeW5EwnbxxAqAGndOWgOH5HbMxf1BofRuuyLovsCDuzlUU7mZOnOEhAirG8pfvkctUFDX+QsZCMRXdIpu4MJsSUihF8FEFs8nlgkDlfywHQTVzi5yiC69UU2ViEr08JjnUbH8/UGfBhGLp8j6AI58aIZ+/Fv6+V90vaM8mdkVkKNk5omzmtPg/4PaJBMmbJuxyiMbpU2np32TbkFHLy0Xrf0Kk6l64v7HzQ8dKRrpnD9IvfBn6knXiQq/U2UCSvuUR3ACE2Uwciire1J+mPKsI4hZG2X+SS4SWAYh3Xv7mPvm3ZA3fPdKUUODxe4F1+CYsN5byn5TJghHtkIrRKR1R2hLqSKII5l6P/DWlnV7gBppT0G+1ApqJzdwaaF3B8dX+R5nxcfxNSq9pLZIYpTqEvMFAj1OoHkmLPxLzq4by054FIPP0H25AGiZbpWaTUXJ/yJrysTbzYtBj0TC
+ 7qvetfqD
+ kj9GYYTMniQQxcQ5/j9DC63JAR1wnrzy/JpFsJug/WuFVXPJUbZtwZNd2AoAHdy6UB7xwy1B8WZwRsJ0jQH14yFGC2P9FeZ3U4N6YGS5loOrdgFlmSOfRj955V4IYyTyCq6W8PIRAAIu48pAIclzlYrBe+21u1w/8T9lv6cHLy7YgCGZhvMiSzFX5l5U79T80O3hLWsMQiOCa0KqknCU92bUzu8t/2iwLdai1zJ+eHrjYzLhQSk4yksjP5iZ+cVZ+r0bMzcLiCd0R2DlB70KmGCP98FwFr6gXEqEt3D25/tXxRDHIQEuUSDKpUtDCacZ68KLbTj7mMEdt/RTR6aBa78wR/LVQAr3gTnOO++OI8HL1p8mkAy2d+Zm6Pw9ZT/VA4xvhzJWtxXhZG3H4VxZz6J7rb92UxqT+tdg5i5VpI56KuCGNJLzEA92LxcO97ENvqIBo/XUm/jrZZ9HXhlj8QD87/S6RmQY/OcNotxlPZmMfSN/JwrRmRHJ/KGpCKLoF6Da1CF8fSEVZYmRtkUARwJ1KmItQidk0C7Bsfg1Bqy/aD70wnq+r+jfk0IHX5XW4oh+YJLRPasl69UnBu+zESRoBuA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,98 +110,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 17:26, <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] kho: missing VM_HAS_HUGE_VMAP and page_order in
->   kho_restore_vmalloc()
-> --
->
-> commit d2fc3c17bc7bc213d515a16185a8e014dcf7b7c0
-> Author: Wen Jiang <jiangwen6@xiaomi.com>
->
-> mm/vmalloc: add VM_HAS_HUGE_VMAP
->
-> This commit introduces the VM_HAS_HUGE_VMAP flag to indicate that at leas=
-t
-> part of a vmalloc area has huge page table mappings, and updates
-> is_vm_area_hugepages(), vrealloc(), and KHO to use it.
->
-> > diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kex=
-ec_handover.c
-> > index 42c6609a1766a..c2d5823b498a3 100644
-> > --- a/kernel/liveupdate/kexec_handover.c
-> > +++ b/kernel/liveupdate/kexec_handover.c
-> > @@ -1288,7 +1288,8 @@ void kho_unpreserve_pages(struct page *page, unsi=
-gned long nr_pages)
-> >  EXPORT_SYMBOL_GPL(kho_unpreserve_pages);
-> >
-> >  /* vmalloc flags KHO supports */
-> > -#define KHO_VMALLOC_SUPPORTED_FLAGS  (VM_ALLOC | VM_ALLOW_HUGE_VMAP)
-> > +#define KHO_VMALLOC_SUPPORTED_FLAGS  (VM_ALLOC | VM_ALLOW_HUGE_VMAP | =
-\
-> > +                                      VM_HAS_HUGE_VMAP)
-> >
-> >  /* KHO internal flags for vmalloc preservations */
-> >  #define KHO_VMALLOC_ALLOC    0x0001
->
-> [Severity: Medium]
-> Should kho_restore_vmalloc() also set VM_HAS_HUGE_VMAP and area->page_ord=
-er
-> when restoring an area with order > 0?
->
-> kho_restore_vmalloc() maps the restored range with vmap_pages_range(...,
-> PAGE_SHIFT + order), creating huge page table entries when order > 0, but
-> never sets VM_HAS_HUGE_VMAP in area->flags or restores area->page_order.
-> After restore, is_vm_area_hugepages() returns false and shrinking the are=
-a
-> with vrealloc() attempts to unmap tail base pages inside a huge mapping,
-> triggering a warning in the vunmap path and clearing the entire huge entr=
-y.
->
+Hi Chris,
 
-Sashiko raised the same point on my local run before I posted, and I
-left it alone on purpose.
+On Wed, Dec 02 2026, Chris Down wrote:
 
-As the comment says, kho_restore_vmalloc() recreates an area from
-memory preserved by kho_preserve_vmalloc(), and maps it with the order
-recorded there, which is the page_order of the original area:
-
-  kho_preserve_vmalloc(ptr, preservation)
-    preservation->order =3D get_vm_area_page_order(vm)
-
-  kho_restore_vmalloc(preservation)
-    shift =3D PAGE_SHIFT + preservation->order
-    vmap_pages_range(addr, addr + size, PAGE_KERNEL, pages, shift)
-
-So block mappings only appear if the previous kernel preserved a huge
-area. None of the in-tree users does:
-
-  memfd_luo_preserve()
-    memfd_luo_preserve_folios()
-      vcalloc()
-        __vmalloc_array_noprof()
-          __vmalloc_noprof()
-            __vmalloc_node_noprof()
-              __vmalloc_node_range_noprof(..., vm_flags =3D 0, ...)
-      kho_preserve_vmalloc(folios_ser, &ser->folios)
-
-  kho_test_preserve_data()
-    vmalloc_array()
-      __vmalloc_array_noprof()
-        ... same path, vm_flags =3D 0
-    kho_preserve_vmalloc(folios_info, ...)
-
-Without VM_ALLOW_HUGE_VMAP the area is mapped at PAGE_SHIFT and
-page_order stays 0, so preservation->order is 0 and the restored area
-is mapped with PTEs only, which is what page_order 0 without
-VM_HAS_HUGE_VMAP describes.
-
-> Exposing and calling set_vm_area_page_order(area, order) in
-> kho_restore_vmalloc() would restore both fields.
+> Hi Samiullah, Pratyush, Tarun,
 >
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202091212.36=
-3755-1-jiangwenxiaomi@gmail.com?part=3D2
+> At Meta, the size of the bootmem reservation is currently the main thing
+> stopping us from enabling KHO more widely, so I'd like to spend some time
+
+Why? What exactly breaks due to bootmem size? Did you try with Mike's
+sizing fixes?
+
+> on reducing it. Before I start, I want to make sure that I don't duplicate
+> or get in the way of what's already planned or in motion.
+>
+> Here is my understanding of the situation as it is right now. Please let me
+> know if I have anything muddled!
+>
+> - On 21 Sep [0] there was discussion about dropping the pre-reserved
+>   areas and relying on dynamically extended bootmem instead, perhaps with
+>   a small bootstrap region. Samiullah wrote up the initial ideas.
+> - On 19 Oct [1] there was discussion about the report about CMA pinning,
+>   and Tarun's work with David on migrating movable pages into CMA.
+> - Mike's sizing fixes are now in the liveupdate tree, and the notes in
+>   this thread say that the bootmem layout is still expected to change.
+>
+> I have a few questions:
+>
+> 1. Samiullah, is the design doc public, or could you share it? I couldn't
+>    find a link to it on the list. I also saw there's a mention of a Google
+>    Doc attached to the calendar invite, but I didn't find a link to that,
+>    only to the Meet link itself.
+
+I don't know if the design doc is public, but I can share a brain dump
+of the ideas we discussed.
+
+The main idea is to use kho_discover_noprsrv() as the primary source of
+early boot memory. So we probably keep a very small bootmem size to
+bootstrap, and then try to discover unpreserved blocks of memory at
+boot.
+
+The algorithm currently works with 1G blocks of memory since the main
+user is hugetlb 1G pages. But the 1G is a pure hueristic and we can tune
+it to something that works better, or perhaps even search at a smaller
+block size if larger blocks don't provide enough memory.
+
+I think it is a promising idea, but the main concern I have with this
+approach is reliability. The number of blocks the discovery algorithm
+can find depends on the placement of preservations. If the preservations
+are fragmented enough, you might not end up with enough memory to boot
+at all. You are unlikely to run into these situations in testing. In
+production, I am worried that a few machines in a large fleet will fail
+live update, and it will be quite annoying operationally.
+
+You could further optimize things by computing these unpreserved blocks
+from the previous kernel. This also lets you make sure there is enough
+memory for the next kernel to actually boot. It is slightly better than
+failing the live update _after_ kexec.
+
+If we can solve the reliability problem, I think it is the way to go.
+
+I explored another option that is much simpler but has some big
+tradeoffs. We could simply turn off bootmem-only mode right after
+memblock is allowed to resize. The cost you pay is that now all
+preservations are in memblock so all reservations need to do more work.
+You also run into the risk of memblock array not being able to fit in
+available bootmem.
+
+If you only do large preservations primarily, like 1G, this idea isn't
+too bad. With a large number of 4k allocations though, the performance
+really starts to drop.
+
+For the VM use case we have today, I think that is fine because most of
+the memory is in 1G pages anyway. But other use cases that need 4k pages
+might suffer.
+
+>
+> 2. Is anyone working on an implementation at the moment? If not, I'm
+>    happy to take this on.
+
+Not that I'm aware of.
+
+>
+> 3. Is the main open problem still how to guarantee that the next kernel
+>    can boot when the preserved memory is badly fragmented, or has the
+>    thinking moved on since LPC?
+
+Yes, that is the main problem in my mind.
+
+>
+> 4. Would smaller reductions to the current scheme be welcome in the
+>    meantime? I haven't measured anything yet, so please tell me if I'm
+>    missing something. :-)
+
+Yes, if the changes are simple enough.
+
+Here's one thing to try. Currently there is a single global bootmem
+allocation. This means on NUMA systems, one unlucky node gets the
+allocation. This node has more CMA memory than others, and is more
+likely to run into memory pressure. We could spread the global bootmem
+evenly across nodes to reduce this a bit.
+
+I haven't ever looked at the actual numbers, so I suppose the first
+thing would be to measure if it is even worth doing.
+
+>
+> Either way, I can measure on top of Mike's fixes and test with our
+> workloads, and I'm glad to pick up whichever pieces are useful.
+
+I think you should try Mike's fixes. They reduce bootmem size a lot. You
+can also tune down bootmem_scale, but that's a heuristic because you
+have to guess how much memory future kernels would need.
+
+>
+> I'd also like to propose that as a topic for the next call if that sounds
+> good? Is that scheduled yet, by the way?
+>
+> Thanks,
+>
+> Chris
+>
+> [0]: https://lore.kernel.org/r/20260925143000.2729890-1-pasha.tatashin@soleen.com
+> [1]: https://lore.kernel.org/r/20261025143601.2564170-1-pasha.tatashin@soleen.com
+
+-- 
+Regards,
+Pratyush Yadav
 
