@@ -1,90 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6644606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2DC5F606A32D
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTxcA0u+
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=NWPWtbDi
 Received: by kanga.kvack.org (Postfix)
-	id 120AC6B05B1; Thu,  3 Dec 2026 01:32:34 -0500 (EST)
+	id 47F626B05B2; Thu,  3 Dec 2026 01:34:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0F82C6B05B2; Thu,  3 Dec 2026 01:32:34 -0500 (EST)
+	id 430766B05B3; Thu,  3 Dec 2026 01:34:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 00E1A6B05B3; Thu,  3 Dec 2026 01:32:33 -0500 (EST)
+	id 345976B05B4; Thu,  3 Dec 2026 01:34:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id D87586B05B1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:32:33 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id CC2EAA060B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:32:26 +0000 (UTC)
-X-FDA: 85501702692.07.3B7BCE8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 2F74B14000C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:32:25 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTxcA0u+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 0E6426B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:34:34 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 77C9AA0612
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:34:33 +0000 (UTC)
+X-FDA: 85501708026.08.1C0043E
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 4BD09140005
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:34:31 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b=NWPWtbDi;
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf09.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796279545;
-	b=O72pgwf2NKxreCKI/gfkEnEacmRWU9Ma/4CYJtYmq7GbQilV4mzrQTxLFqoCDeqhQDr2Aj
-	koItD5R4L1gnXywIfdqFWXtsVT5raflNGvawZ85Cg+LZZ4pQ6/e9CYMHD/NgL2CAahcZZA
-	xJ834KWCF75F+L/tgKekhvSWHypmaLI=
+	t=1796279671;
+	b=ulb+oNcXs+MdaacR1L1/tqmSYLkL9spnIBDwTbsJdVoyeaJ/UGqan87EyCNAkSY5NFODh9
+	leiXpIDSSI7+nQp9a1iMXQt3oEgnlgCM43VgZ2gntidxQVYFPN6vttjk3+R7G+fkYK/hIm
+	K1vRMXzBh2T+RCZwec67ZDMfo9ibOXQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796279545;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796279671;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LsbmrEQu9zfnL9tBy7a2aU0qZFMhiF8RHl7POFZxJ60=;
-	b=oMI5AqTVF5+JNX6w2yMhZ81dux9F9rHSCAgO/ZswwoNkRdswN2AWoSlVoOVzQ3sEyfkVyv
-	rMK9wBgOVoZ6iCp2+hR/jRHaTWkj5C9iHu6pd/G2saSjOWP38R52IFWQWx/0zUA4S4tPUR
-	Bnhl/cBfLOmQmXbv9vXKJq2GgUEdGok=
+	bh=zA/vJrhbkoJKVWobgkcpvdnUDA8PWdzKkl4/IV6SW0U=;
+	b=7zCvESTyafqeCKZq8EFT9Bw118fdFU0y42AyGqiKDkOH5qlqM6BlWPP5espH3azLgYYg69
+	Ob8a5RqLCemk2fBgM27GhlpljxYjv2UvfyFQKHRxDxrzRgGL1HorDfn/eILJIoCNQn3msg
+	LTEu7VQLu4Np+r35B//DjxrXhsk3ODc=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dTxcA0u+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 274E8454E6;
-	Thu,  3 Dec 2026 06:32:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1E01F000C1;
-	Thu,  3 Dec 2026 06:32:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796279544;
-	bh=LsbmrEQu9zfnL9tBy7a2aU0qZFMhiF8RHl7POFZxJ60=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dTxcA0u+uUd+jd2DRebWJi3dtC0gi7H/CzUHsip+WrBNGdrIDKRDzmEvxEBgWTOGc
-	 j+Eej/Ng7Q0jCVuaWVZXDKyokeo6lTtVbgCLlmb9vFSFDS37OWpxSq9HMUxixhiktv
-	 +VEeVFuwgAI+2uTFK7HJvvuhrlM7k7FuPved8ktFLmeOCRhb/5yCUHfeqmFII4rXrD
-	 kKErcPNfFxKAug99BlCBqBf+ccagOTuLMguFtMrRYyo9+fM/0kKpnJIA93fDYMUBzs
-	 2hKGslSH4iqO7N+7uBM+06C0GkJnzDifeGC89HJdrweG6XfywBbfVx87YmYy85LM9I
-	 JZMbvYHX52eEA==
-Message-ID: <sashiko-outbox-247237@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] kho: drop the handover if preserved memory can't
- be reserved
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org
-Cc: graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, kernel-team@meta.com
-In-Reply-To: <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
-References: <cover.1796126791.git.chris@chrisdown.name>
- <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
+	imf09.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b=NWPWtbDi;
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf09.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8605440E02A9;
+	Thu,  3 Dec 2026 06:34:28 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id oV9ulQ9Hl82N; Thu,  3 Dec 2026 06:34:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796279665; bh=zA/vJrhbkoJKVWobgkcpvdnUDA8PWdzKkl4/IV6SW0U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NWPWtbDiJJtMSvN9Q2K4dDuctR9+XET8XYhHu3ey9b16vjejd9b8tOlt3NYFGEqZP
+	 St5YnAWP2QcQ620t93DUA9EUjrKUjAdAj07zI3GFOGJC+0MQdSdW47reN2AxdTXYBu
+	 nC6wVzbJWSjkOtt6Y768+IcyvxL9Onfl/V7agUXzjiKsHs6iubcx62SiHFyt0OimLN
+	 JDCH9NFJxoV1UlOXDWR1RP3M931EXzDSZfpqejuY2+hgT0XPoIreGCDGb7POUqepGA
+	 iSQrj2/OO3COSTRDpyinLDQ2IsEK1Yrnq+ZYQ+0rv08wYPBqcpp0h4MB78bfQzWnXT
+	 w3d8VmS/EGfTVqnGFZeoPmyBR+ZHTm/e6yCjPmwHaqSVcuM7kR5nvbv8vTrjZ94+X0
+	 GgMtj7cPylw7eRvDJVfj6gkuA8alS3Njjw/lFqR4XREydVhooCBz1vrBv0864hrWSC
+	 NzjU4zaoLtT+LA08OeKbT7jLI2vLEPfZYGoCMo0UMmmRe7tycRZlw7f7MWmjGe1p94
+	 99D834cJNBTz3+64ltSeY3yOMfEQzw4AnQgp8GOhFVAxiXavXgABm1x+HgjZ/D76SI
+	 HCEV/WtNtoZmxvb/dNX4NlGDEwJ7aQ853JoSpKHqUjgngFgxRPn28B+9vKDPrQtNdi
+	 ax5gCpQxqW/FEUNKwch1SyGg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 3988840E00C2;
+	Thu,  3 Dec 2026 06:33:48 +0000 (UTC)
+Date: Wed, 2 Dec 2026 22:33:45 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: shijujose2008@gmail.com
+Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
+	dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
+	Yazen.Ghannam@amd.com, mchehab@kernel.org,
+	ashok.raj@oss.qualcomm.com, jic23@kernel.org, linuxarm@huawei.com,
+	rientjes@google.com, jiaqiyan@google.com, Jon.Grimm@amd.com,
+	dave.hansen@linux.intel.com, naoya.horiguchi@nec.com,
+	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com,
+	erdemaktas@google.com, pgonda@google.com, duenwen@google.com,
+	gthelen@google.com, wschwartz@amperecomputing.com,
+	wbs@os.amperecomputing.com, nifan.cxl@gmail.com,
+	tanxiaofei@huawei.com, prime.zeng@hisilicon.com,
+	roberto.sassu@huawei.com, kangkang.shen@futurewei.com,
+	wanghuiqiang@huawei.com
+Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
+Message-ID: <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
+References: <20260726212812.89266-1-shijujose2008@gmail.com>
+ <20260726212812.89266-3-shijujose2008@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 06:32:23 +0000
+Content-Disposition: inline
+In-Reply-To: <20260726212812.89266-3-shijujose2008@gmail.com>
+X-Stat-Signature: wyc8whwrf3zptnpzbydoawwd1bei465w
+X-Rspamd-Queue-Id: 4BD09140005
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2F74B14000C
-X-Stat-Signature: 9gy8onhk4app9fszwf88hpdun9b5idxo
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam02
-X-HE-Tag: 1796279545-516768
-X-HE-Meta: U2FsdGVkX1/Pq3sMRma8l3j6CDU9iTAfI795+9E5fe6Faw0VNfw/OWgsleIJnhdeJLJVKtrZNQNBiKDwAofFSSxDcAQGWzBAnd3cjbPbkkb0b903iTioVdgoRvD18Ehu0K1ADtQstFEPrUMBRO6zhGa/BIRi+4ekGAHfZ68er7dM0uMKgLFCW5qLj2+56M1OsYI0QOx75Wzkbq+TT09P2DN30SO+86L/hrXQ5FvtAh/5/ahramtFU92JcTWJ1SGh8u2R5OaNLNayFgrl3JYTbNCpfg0X7F2apSXnt/52udz/yVJFRp/Po70PWlUuxZGilFWY0VmcGIL9vOrLEWUDXw6wLo8WpcHPUEYdnvGwfhh2olroN3IcHu9Gy8EmWfYLn91MTn0YfHcnHCFu1PGutDTQb0avc2sEfZ83BynvnkyPu7D1REnZUKsazFr5wfoE5TmxkQD+8zDTJS3g/CFZvvCIY4Bqr1mOtvXTx+R1bBaEJBcWM+bX1YTMQDwhbKxHnWgfQvIrLAmeobKasb031wP+F09QnxsJl4TcDwCvEOOlOdt4Hp4ZqquvM3w0h0/k7/UMKv8pCx8DAnRbUIHDnCgZbIWHLsjLF57z/6XvnDmtlNn86D+L6rYQGBiC1SSzufcUtjeEzYDkboLQj+FSKqaeuEYi7scEc9RllK3FPSBOFI9GEX8IVu1q1ZmdTkzQwj9LlzDHgWRU7kYXLRJUxhcRwBF+zZ7JX5s93fhnBobaERTmtggNGhaJxitHMI/kcNOUmVz49SGeBlwQplD8HnNZn71b6cdB1FwGL6C824nrp4j44D2RvO5xi0xOGo+VrMThp+gMjGg1+2KmC7LCWIgJm3n5cbVixPcS4DfEOfSjGZUE91/SHUdaq2q8xwzr9GKQJgFgW/pOQSkifUdZLSgADcHX19BFo5g+GGAj2zgeu2cmctAiyy1mcp9IO+Q+iiLrhk0YKw3gVSiTiI3
- 7a6EJpXK
- mx1ea+cIrWsmyz9gkNBORdziFZbzGROqVxD7AHzNgKaLPTE00ExK/RCLrMfHyYJf9uwUgv9SsirkJn0BOPa1OIPfYHmdAkv1/HCGlbCHqXS67gbVwsqcQ8M/Ud0N+e76MYwE3soVGyJYBXVyh5jQL6Arz+mR8MClfLG7NTtqUE3NBJkN0HhLPcNecyI9/qz0ZuTbgML2aKTSMnsW7ZVwlhMkPfAHS8moLz7lPNoDXjYGtxRYvTzzUiwTjwDO0Wd94jpkWHKSXhYyrryCXFZKqkxctrufJ/GcA0JoWWvaLf4H8ReMiCETIUCHdkxdcWF8kPOjiMsxRl6IwsXOhzZRprTw3c6DOPQ88ZZeSXVso2jf9km8Us2efycniYnpL6FPgK6+Wqias0bK6p2lT53xxInw6gX33d3Oc2ZqFaeBsIFyiHEbeE2lH4COGCrwsqENvwehylRqx65CUTX7YkHQ63BTh4Up3ZItD7yWp+rZtF/xSrm75jpeuCunmdTmFOBKqjXKKue/5zUjz1WtNjdxTmxorl62OqEX/b7INyB7M42hMqVEK1CIeqA0RrdUmm0vmey5/Mq5XzvnY9QbE7YorRbjhnp5Jvip6koHD2RiEIJGMJMzQgHajBbh9N+fpceE7pF0omxmTWxQf6cCFcwS97MNrec0ymhyL0BAQwa801CIsiqPYY6c/5v/KmhWXVFfYOQTEhpwF6LSWdDs/ZA2LvFUtr0yrIRHdCsK/RYRspCEvmRgxc8a/m0GT0w24/wjNsVjzjOF96Cmd4Lemn+dOfH5zw2LIDdOXWEcy
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796279671-309460
+X-HE-Meta: U2FsdGVkX19rxKInx26HsZmAYQahb8GXiE1VRUot+z2ChFezzSobM7ypdP/OPo3LxYMsTlqCSHfdJmtwcyvSk8Pq365aN0YfVuSj/jB0CipAFVgFM+rwW4fTjpHhYdAi9rcJfZG33OlvX9u0MZ7u7i73kzaS6vx8RbwyXdWksbdYZjfmFbsGhMf9qnY9rvzC98ueWktXcJL0HOj59bbgvObPGU9pc7yysi9+KZudql57zRZokYwK7ZHDyWvkBKL6icfk0dfkq2oiRE+q+e1Rr8g+33CimYggT3JNoxSr4b4B+YBtB1OEDobhIN1fwarOmzGhvmdDzr4WboCDkHibAXQaaX3hmP0PPtjTVeDJwaViPNXTiUv/WdxbDO3FRW2fb0bIw8CvAKNYe1SaSBiTvr+3a2CSxLS6cuynd0PvQYEM+lwXPODegVbHs+izlmztpDnLl2FXwAfv8iDpL4aYN/9BrubORq+orHBfcFmYndnNiNSOA4H5og7KsCfjKL4xfvYSFAzRrqBcRI9AMu6WbLSmoray3E8YL9xKHr8ICsExvVTdJ/bvA+Prjuw4pC0HDTYn5iZfY/SFiZ+X0Oo0qAHU/8oMZewa1iWZCKlXKuT+ZiGxHXqUt+X7diYqhALURyzC0gJ787s50LtgAPIZGPRJsQzrZTGjx2nTSGQvqAIwuTursKfcSZP8O76ghCMhBNMF3bg2ElhUVNNOOOCxOIH4NkJLGv11ZaRh6DFZIpX/DKiqTwZUXzC0Dg3IRxMEWJCOPAgnn/9O6O3HNpBxb9rfUpPd4Q8XSrwPxYxXxx5MjxgSanzNho07Sl7RSVtS7hqOKgV71CpxewLbg9nSOozgzCg/EA9MFdf+JxgGxllwjMTAQHTn/w70jWuWXtJc+e3IfC98QdWCNb6bOLz+gVHj83UJfump+UE40suT1RRRlOTYAaKWSQINNPRxKqfQAqsjqV1KIYtOdnFv0HP
+ Pl6RHhqU
+ CGiImoA65t9qvs8JPqPaJDo+qnhjwFYjiiGkTEoh1uE630GKO25cX+ZvQ2A8DMfTN5aJ8y/KMG/mI6WIBNApTDx4HLCV4aGhNIhSogFmvh8OSAUWamslfGCcmjq4hK7kgtI2sSIcCJ+0fJ/+BB8dCBaCcEvjiYNwbhHFZuelhASM70ZoYy/Bq9QmmAvKbuLlttwAA1a+emjANb7sKMg4TpEpunrejgy+esQoZMvku0Vu2UJp8VqRhDiA2+w+yY+8srgsa8VuC1JR8JyE5rZMEwxoa1lomo3eixYv9Qe9O4/SpxcaGkH8EovR6qMbcNtOuQgRDVKJaqqR1my+F7yv7r4w+RnFwTDh2Gc4moghwVc3e488Y4OuuSzYCxzXUNd0FQwtiNsONTAw+o/5y89H4LYuoz2tg/LtJaLzkYH0XcB7uhNesEsuhWhdptxCxcr1Sz+rP3/yVuuvgVDB+9XRehFlKqSLS9WviyzjFL8TkqaJLr4uINzvSp4eBceSrXhZDt6WgeN8AQDN1vDE97FXS7EkF5juWT3LzoAp6TOu+DYdzjZ4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,91 +118,75 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] kho: kho_init() uses is_kho_boot() instead of
-  kho_in.bootmem_phys
---
-
-commit 43513d95ccfc673fefadf352275abd473f3def20
-Author: Chris Down <chris@chrisdown.name>
-
-kho: drop the handover if preserved memory can't be reserved
-
-This commit checks the return values of memblock_reserve() and
-memblock_reserved_mark_noinit() in kho_preserved_memory_reserve(), drops
-the KHO handover in kho_mem_retrieve() if either fails, and makes
-reserve_mem_kho_revive() reserve its own region in memblock.
-
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 43ecef317cfdf..a0429e85132bc 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
-[ ... ]
-> @@ -1731,13 +1738,18 @@ static void __init kho_mem_retrieve(void)
->  	const struct kho_radix_walk_cb cb =3D {
->  		.leaf =3D kho_preserved_memory_reserve,
->  	};
-> +	int err;
-> =20
-> -	if (kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL))
-> +	err =3D kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL);
-> +	if (err)
->  		goto err;
-> =20
->  	return;
-> =20
->  err:
-> +	pr_warn("failed to reserve preserved memory: %pe, disabling KHO revival=
-\n",
-> +		ERR_PTR(err));
+On Sun, Jul 26, 2026 at 10:28:12PM +0100, shijujose2008@gmail.com wrote:
+> +static int ras2_scrub_monitor_thread(void *p)
+> +{
+> +	struct ras2_mem_ctx *ras2_ctx = (struct ras2_mem_ctx *)p;
+> +	bool running;
+> +	int ret;
 > +
->  	/*
->  	 * Failed to initialize preserved memory. Clear FDT and radix so KHO
->  	 * users don't treat it as a KHO boot.
+> +	while (!kthread_should_stop()) {
+> +		mutex_lock(ras2_ctx->pcc_lock);
+> +		if (!ras2_ctx->reenable_bg_scrub)
+> +			goto exit;
+> +
+> +		/*
+> +		 * If ras2_get_demand_scrub_running() fails here, re-enabling background
+> +		 * scrubbing immediately may not be possible or correct. In that case,
+> +		 * the admin or firmware may need to re-enable background scrubbing
+> +		 * after demand scrubbing has finished.
+> +		 */
+> +		ret = ras2_get_demand_scrub_running(ras2_ctx, &running);
+> +		if (ret)
+> +			goto exit;
+> +
+> +		if (!running) {
+> +			ret = __ras2_hw_scrub_set_enabled_bg(ras2_ctx->dev, ras2_ctx, true);
+> +			if (ret)
+> +				dev_err(ras2_ctx->dev,
+> +					"Failed to enable background scrub ret=%d\n", ret);
+> +
+> +			goto exit;
+> +		}
+> +
+> +		mutex_unlock(ras2_ctx->pcc_lock);
+> +		msleep(1000);
+> +	}
+> +
+> +	mutex_lock(ras2_ctx->pcc_lock);
+> +exit:
+> +	if (ras2_ctx->driver_active)
+> +		ras2_ctx->thread = NULL;
+> +	mutex_unlock(ras2_ctx->pcc_lock);
+> +
+> +	return 0;
+> +}
 
-[Severity: High]
-When kho_mem_retrieve() drops the handover by clearing kho_in.fdt_phys
-while leaving kho_in.bootmem_phys set, is_kho_boot() becomes false even
-though the kernel is running out of inherited bootmem.  Does that cause
-kho_init() to mishandle kho_bootmem in two places that still check
-is_kho_boot() instead of kho_in.bootmem_phys?
+Uuff, is that part of the functionality which is supposed to reenable
+background scrubbing once demand scrubbing is finished?
 
-kernel/liveupdate/kho_core.c:kho_init() {
-	if (is_kho_boot())
-		kho_account_incoming_bootmem();
-	...
-	if (kho_in.bootmem_phys)
-		return 0;
-	...
-err_free_bootmem:
-	kho_out.fdt =3D NULL;
-	if (!is_kho_boot()) {
-		for (int i =3D 0; i < kho_bootmem_cnt; i++) {
-			void *start =3D __va(kho_bootmem[i].addr);
-			void *end =3D start + kho_bootmem[i].size;
+And it needs to be a kthread because you cannot know when on demand scrubbing
+will be over?
 
-			free_reserved_area(start, end, -1, "");
-		}
-	}
-}
+And that "logic" around kthread_run() is an unreadable mess for which good
+reason?
 
-First, if kho_init() fails and jumps to err_free_bootmem after the
-handover was dropped, !is_kho_boot() is true and free_reserved_area() is
-called on the inherited kho_bootmem ranges, which are actively in use by
-the running kernel and already released to the buddy allocator by
-memblock_free_all().  Second, on the normal path, kho_init() skips
-kho_account_incoming_bootmem() because is_kho_boot() is false and then
-returns early at if (kho_in.bootmem_phys), leaving zone->cma_pages and
-totalcma_pages uncounted for the inherited MIGRATE_CMA bootmem
-pageblocks.
+What are we trying to achieve here with those gymnastics?
 
-Checking kho_in.bootmem_phys in both places would match the early return
-in kho_init().
+Why is it so important to restart background scrub when demand scrub is over?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796126791.gi=
-t.chris@chrisdown.name?part=3D2
+If the reason is a good one, why don't you have a simple thread which checks
+whether demand scrubbing is on and then doesn't do anything. If demand
+scrubbign is off, it would start background scrubbing again.
+
+What is that unnecessarily complicated synchronization even needed for here?
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
 
