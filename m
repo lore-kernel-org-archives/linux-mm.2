@@ -1,140 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8C0F606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDEF3606A32D
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=R3BCRODs
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=i6OcA8R8
 Received: by kanga.kvack.org (Postfix)
-	id F2A0C6B05B2; Thu,  3 Dec 2026 03:51:02 -0500 (EST)
+	id 0679E6B05B6; Thu,  3 Dec 2026 03:55:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EDB486B05B3; Thu,  3 Dec 2026 03:51:02 -0500 (EST)
+	id 018256B05B7; Thu,  3 Dec 2026 03:55:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DCA846B05BE; Thu,  3 Dec 2026 03:51:02 -0500 (EST)
+	id E6FD36B05B8; Thu,  3 Dec 2026 03:55:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B2A566B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:51:02 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 42B4C1A05DF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:51:02 +0000 (UTC)
-X-FDA: 85502051964.27.58DE38B
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 2F3541C0003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:51:00 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=baylibre.com header.s=google header.b=R3BCRODs;
-	dmarc=pass (policy=none) header.from=baylibre.com;
-	spf=pass (imf21.hostedemail.com: domain of ukleinek@baylibre.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=ukleinek@baylibre.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C2C606B05B6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:55:26 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 514EDA81AF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:55:26 +0000 (UTC)
+X-FDA: 85502063052.16.923CB21
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 59E21100007
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:55:22 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=zte.com.cn header.s=z202610 header.b=i6OcA8R8;
+	dmarc=pass (policy=none) header.from=zte.com.cn;
+	spf=pass (imf05.hostedemail.com: domain of hu.shengming@zte.com.cn designates 160.30.148.34 as permitted sender) smtp.mailfrom=hu.shengming@zte.com.cn
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796287860;
-	b=NLAfPHKcFsYM7H+/vRDAVgJX0YpdIK2HUpeig6JoWppW5gdI2I1aJaC9UVjtCs1dJEVMCZ
-	blw4PXTB6Pen9ZSmjgLuuo7ASUhgF1j8L3/HrLH2eyk1Qrv1Rsj70wWLMwG4Htxw32fYyM
-	umGbkszT7mFhBYI2yyBlCRocKpI1iVo=
+	t=1796288124;
+	b=ShbiseULaXDlrU0yBdtuioRwn15McwvEG1YvMGfZVDb1lMTcni4YJAKrrGQfW8ASAd/fPS
+	NKRmam26H2QbG+vYk8nF0V486Sc5UPPDmj8zVjc2EUYuARELBT2f8falC9iFN9Ubz2FbXH
+	L9+KepBlZiGZ0gA2mbx2wuPM0Befy1A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796287860;
+	s=arc-20220608; t=1796288124;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
-	b=Scea4ESJRSSBj2MatLCb6cLmUndqp+GYJhPeJWr4RUyf3i0SK1TRDM6a8EyBZclRG+8uHr
-	JlhLWApmUx1RzaTOHtlGkehHCfZr3rwS8yIdd6n79A4QpWQwMe5XUYotM5YJrmL/30d9kZ
-	upbadS2iUxTlfoiIErqQvsP4hsS2qzA=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=fLZtkUwm4mZTc9oGYS0jsu8lmqbkFIqNFWwWe5mapy8=;
+	b=1J1Wi0wwaJRJpRZ4yh+R/VTheog13y4C5rxeMmW5ztTByzKv8BBR097bwQeKs+QrL27who
+	Pzs1rLZ2fOzu1/T6++xcdPqXNqV8jCNLrfwl3gHStWRR0/63amFm4HhK8guBZb74hOlziB
+	eMVK33qbEROT4MWwYEpDi0fscWUftdY=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=baylibre.com header.s=google header.b=R3BCRODs;
-	dmarc=pass (policy=none) header.from=baylibre.com;
-	spf=pass (imf21.hostedemail.com: domain of ukleinek@baylibre.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=ukleinek@baylibre.com
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso101323075e9.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 00:50:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796287859; x=1796892659; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
-        b=R3BCRODs5NixUY5dZdr/G2z5pv52LidJCwLeZ/1l//CZPRXxrjYLcy05yaHE5pCoqZ
-         s9LgCVKTPaUw62D6+KZg2nxWfKUvaWS6pb3o277aicITV+LWTi1bdjrhIGik1SPmZCIP
-         ynOqgRJDaYY3M0YMrFLJ05x9THE/7UXZBnII2wmRqj6NuwhN80gbKGP0PzjjwDny2tbM
-         0D74AmnQEVBph3Iubfui+1uV2FECG32UgRQ8AQHzL76Fnauta4kY3si3/jSBXhJ5RxOI
-         NJMobyf/gvAbowyBuqIkz8lnIlsw5XHTn5CvKjqtABtnM2hASS3nbj92FDs9V8ve02Yp
-         knDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287859; x=1796892659;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tOm1DROR7dehcmGQigHpam9p1j+DWX0YPGvFgFoMa1I=;
-        b=ipkwX7Xhh2mkVrVJLxic42hhds1zdYKQaVHdapGKeZXLHfZ3fhcEy6FqPZGkzS+pU1
-         4FQmHQgOcwJw9dzNCiaRXMBOcuvfSCclxEgD5YQG8SbqM15fUtQ11m8oH7RWbjDPhhKs
-         5Vj3iHTh6YLz0TCD8/svAELeCtXu73hpqg+ZSyypwfxFG8eQy9te1cwc38zmAOpdep5Y
-         XrSMmA4i+DF7NAAIrveo+aCS82hS5TSNfQa+lIRZPJW0iiNV2qDbm5/pf1l6Y8vGe8bY
-         XFLMMSqRIGpCwDf2/6iGmkWNaV6FVZpSSbii6HzDCYVjw16kd4HrZaoPFjljR+PANBGL
-         JiaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPzo8Lo8oKsd3BNI2lDEsxTN+UN4yh52EQb5gYw9uHf0MZyYu/MlGkaFQoroG+XgEiLToDoQm8Kw==@kvack.org
-X-Gm-Message-State: APuU4Z/zZuCeHaGqFbOE3lMLiWKiaBa6HacoCIjSllpin82Dk4JbqRhH
-	BoFKd8m9ymLjWSrqUnV8G9QdS2Wf2N9DcX+Wkh2nQO4Mqzu7aFU/4JG4Tw40DZ1c7mo=
-X-Gm-Gg: AZFdTZePokzaDyqOqtyecn2fyVjUX1jEvjQaIQmFhN2Ng9cippfn3p1m/a4C9gFfK7R
-	IuTdNAf+A191Sm2ndxvnxS13joflHNxTsspvWOEQooloK4bdxYJWLnczHhQgt/69HKj4hGozPJP
-	MCaiVPSPDJvCSPZyNnJXu4RfJZcoENruAi2jWDAY4YlSkMQFgjNmHpl+kJ5TBdzxrhZN9eZLWmo
-	N0OqEjPebAwo+xgphCy/rdCKLfvzJ1XdTUqK76b8C1uAEufTFbNSoDIBl8Td//Y9nqRB8ocfHVs
-	TcuXZJ0es6psn1ZT1rEHBdbgV4IMy/GikPV9lFNUjKOsY1r+VUUanboFvM4BOJ46q5OLWvdnIob
-	xw9J7PETBTxLPTZWajl1da4JiDUpXF4tXTtR4X7ZovAOZBDVxcALv980KUuty/gUEeEKrIsJtMi
-	aLQ/isvbjaWOTf5cRuuZfjVm2di47PUXK4G3K+h2ZeZv4/a5/ZK7mr082GDLo5cJ5UfJoxtin7A
-	09GPycEilnTOZXl2QXlcFJyqlwofOdHLxVm4lMZ+vum4K84SUeb1XynPH5AuzG/+KCxsa2fEK/N
-	SkgcmTfHeWdrOFHwM5Qc3heiQnDxszHfr2yduECvygOc+yAaIGTkgnSrgSM40/UdmoSCNvmb92s
-	Lxsd7GI1clDMWxNCVJmy2S+yLMr0OUSeeXkQ=
-X-Received: by 2002:a05:600c:4f4c:b0:4bb:8503:69f4 with SMTP id 5b1f17b1804b1-4bb888097a2mr1014372845e9.5.1796287858654;
-        Thu, 03 Dec 2026 00:50:58 -0800 (PST)
-Received: from localhost (p200300f65f125a0827810b02e4c0a7c9.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:2781:b02:e4c0:a7c9])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00792dasm58876095e9.5.2026.12.03.00.50.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:50:57 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:50:56 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Suseendran Bhaskaran <suseendranb@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Dan Williams <djbw@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
-	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
-	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
-	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, nvdimm@lists.linux.dev, x86@kernel.org
-Subject: Re: [RFC PATCH 06/11] dax/hmem: bind extmem platform devices with
- per-region alignment
-Message-ID: <axErzFs_riTWoR9a@monoceros>
-References: <20261202001946.1226273-1-suseendranb@google.com>
- <20261202001946.1226273-7-suseendranb@google.com>
+	imf05.hostedemail.com;
+	dkim=pass header.d=zte.com.cn header.s=z202610 header.b=i6OcA8R8;
+	dmarc=pass (policy=none) header.from=zte.com.cn;
+	spf=pass (imf05.hostedemail.com: domain of hu.shengming@zte.com.cn designates 160.30.148.34 as permitted sender) smtp.mailfrom=hu.shengming@zte.com.cn
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jg7kF3rpRz4yjjH;
+	Thu, 03 Dec 2026 16:55:17 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796288117;
+	bh=j2amiOgtuTPhblljoiD7/ChF/ErJ4FX0LEHilky0/I4=;
+	h=Date:From:To:Cc:Subject;
+	b=i6OcA8R8JygTyBSFJfMKnNhvC/YKaS1tYSENUiGeW3dOhUrunkFrNoNrqCjbk9oJX
+	 XEbNjKQpK11tJxeoNW8u8zhzlq5oXOuo0vNaEcX9fwvGc8WubFx2yZ5D98oDxTv4U3
+	 T3Mv+OI3SnTb6C+FPieVTQlPOpn8sw1bwleaJB6JoFvDgwU6vn0rFCUg9zPXNlKUYU
+	 jw6rJD1nTBi3Z5Kpf2UtU+T3R8JvDN5Xa6RcCzYx1SmKJtDZhZZQtdv8YIFFhELp+f
+	 l3LCgwSwV/npTC3GTMldNFUn/pEhjLzGC57xZlPNIqS8tNEfp1Gc1A7HMhN8KCN8SW
+	 v5KvtPMunPIOw==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6B38tB8x000334;
+	Thu, 3 Dec 2026 16:55:11 +0800 (+08)
+	(envelope-from hu.shengming@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 3 Dec 2026 16:55:13 +0800 (CST)
+X-Zmail-TransId: 2afa6b112e7138e-d5106
+X-Mailer: Zmail v1.0
+Message-ID: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
+Date: Thu, 3 Dec 2026 16:55:13 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="h4uphukzctstqz4h"
-Content-Disposition: inline
-In-Reply-To: <20261202001946.1226273-7-suseendranb@google.com>
+Mime-Version: 1.0
+From: <hu.shengming@zte.com.cn>
+To: <akpm@linux-foundation.org>, <urezki@gmail.com>
+Cc: <linux-mm@kvack.org>, <baoquan.he@linux.dev>, <zhang.run@zte.com.cn>
+Subject: =?UTF-8?B?W1BBVENIXSBtbS92bWFsbG9jOiBza2lwIGNsZWFyaW5nIHBhZ2UgYXJyYXkgaW4gdmZyZWUoKQ==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6B38tB8x000334
+X-TLS: YES
+X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 16:55:17 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B112E75.000/4jg7kF3rpRz4yjjH
+X-Stat-Signature: tdfjhdfot9dzgxd689mscfhkn9eh783a
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 59E21100007
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2F3541C0003
-X-Rspamd-Server: rspam12
-X-Stat-Signature: 9dcrcepm6j1xinrmkj8dzuqm116echta
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796287860-364490
-X-HE-Meta: U2FsdGVkX19+xQZMk8uCWcCUtfQ3h6NSwilGwq2e4Cig0GfQ4dv77eCkRimokeWlUqPkAwXqfLPRdAPIIX4kwQxVQiDFksc0JpIxe3rdjf5mw8yPCTwmawZMJM1b+MlXtJ42lEa40r1oQjLWKGWuUrFF0o7mWPfFeQOW21N5dZtcswYPuSy03wi8KnoDcbrDP/T0cFlSsCMljeiEcp3lVFNRYqrFF/C30MkbYDoOepVpBghte5v93/YkbTcPbbj5omkH0Lnk9kldHKv9+cMuM+l6LfHzIgLBo94DH1b7TS5XKOjYk5I3PQ0Q9qzGsxnOM4NTrO03uTstksW81cZ+wdkzAc1H01AxM/GM9vYOYiKLNPKDOgOfQcZAqQmESYgS49sFMj4t2NG9mfeCucZEia9wOVQoGZv5KlAoA1LBtn9sIB61XZR3mcqfkpQ9WjHmDctGWNaEQMc0OIBBObgqlIdpj9oFuCyrcU3rrqB3D3n3l2LYczP5li72iCwZiiCl5hXOkSszkE+AQdyiMYpjNqVpQzaeNi2pPXBHC8jofPNLS5jK/Bic4O2WpKba6QAqYWwnk7WWtzO+dEI4wkemhEYGo7NA2eJxp5yEIpSXMM1QfOejlz+AAic4hJlTmnBmeyGxed7/z5KsczX86UMpUlFi91Zw74pL5D0KBK6Um0K5cKsN3l6Q1PnM0ErAtDe/x48j9RNNlJqW/iH+ysZODBqaG6D/nrl0oYf3QaIxH3UcnfdBcIet8bW/gxBFnr96TOjPM8aNwslmhIGKHBHh/eqOIuKx9eIpAL87GE3zEulsrz+XermpZOhiC/meJZ/hEISYIDcXor/HAn6Zf3ogS2D3/W159iFbdZjcPevfEvjBwqjKpvfutW1uuueadM5JnHRgpVKfacZ9yZ5XXHrk8VQK4dmfgEY7wj5RH6Xr6gLXXrHUepAzMdhw/W+QWkFtRCYPsyP12KFcaZO7Utu
- 0403OsBJ
- NeWhMDcw/k0PUzyvQJOzezs+ijxO+lKXLShEB55qBfPZEeUaiE4mUW5be6et+vc340gOymzbmqo0F5zvJRuAF0TM7UbDPLZSzbEMjjL11TsA8cVJDeS6AUsyHZm5TltthgqbLHv9Gi4Xu9cpwZ0HGMv1ZsLsICZomxhFqCtOENQo822S04+mSlP9nS7nBz+9YrzymNKpWEGqOKWFR4W+TMALsLNksSYU2D6daITBX2ZbOFjSZRLBlaaC8bbMGoFQj2I+Zv5gQwmEUWWIWtcCYjVkW7XJiTJBzNzGSeoPatgDuVNXvc1RbUche0X9Uz2/rv8BCXtX3vkCh9TkpylwUJ9OMa/ETUfKMGjEa1fUVTtIGsjuRurfZDkxWHmNwBGPaBZqKCpFYi6prrU25f+yw5LvtsxVRpYib1Hvvr77DQuFhqjJ870nD46vJwyovc1wuijRTc1nI0q7YXKH444yOzNtXeaV9zGkCaHdBwbbw3fhLlyGe8FWhhFgI4g0Np583By2oZnVxB4S4FgPWuWQmofvyvrfwfZvUrHER0k+4mInIngoqSb849v5zlYTVlc+G5459hUkmAsV1J5EkUmRhhfHGxNu0nE41ElYafexUd4aKE+Nzm8IZR8SapyC+Gbuol9Fed/6RT1obIXzfVTBr1DPeJEBgAI/pj0KoBGW5Aolroq5KW4Y5WlP//8/IhF5HzBwgn1NE17qnK+G+dYE6t0+zm2ClewU+JQG5UdyYt84pf6VYyfDe2D8eymiuPABkNNM1eqj9z1Fo5yKa9lWruItdtA20bHye7Ymy6Yb3a1voFbwBYIvKLNmWFYA+4nw96Wy2J5bLvhm5KkBcIisFMQ486Afjj45y8mwBstjn6O3uHGA1t1kQFjupzw==
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796288122-903307
+X-HE-Meta: U2FsdGVkX1/diEKg+CIzPYWo1feunIPUHU1hqY/l5a9ptqWgybQ2OLCGHuhMD9OZ8IwwqYnQXWk4AeMQo8qsjvmzadHkfUqAO9pzZ7wNclrwN+M/j19oQvdl9Xak5N8m1XUUCBdnp8/QkY4VtsHX+x9tA4p090qIXusH92WPqy6JtksWw4Hw8/V7yE3icDoPAM8aEvV4pI13oDLEltMhx/k47WlXD8mVWIFkfvmAnev7GzqEW1niz2dwF1YLBf7Z5zTqdlDUPPtBhlLMrbt+alhgLER6JC4GZQD65GIgG9hxUJWIwStwJA8Oy5KoNHq8XKwrhrX7VqJ3CyuOnoBiMHDtiby++sLoSKBOO3gmYPwxzfHXhEaoGKqq7SBBXji3BCR3vfNQg5NiNxOkvmkI1TCjP3fBBNrrPyTC0bdxOk7XBDTqpbd7+f1q+wqjpWsPzf46s4k48tcmaT8HoG4I9bXzMeXbQIPxOuG10X4vo5JHNE+qLvrzD0bspBV7Ops5qwIQoPxpr/WG/wjcroUtH+uboSkzbAiTLBC/YObbziqrYZbbCsCRD9ceBOY+4lUh1R0nCLFTb1hYWhE3L5fCtvTsnhns8QbPM99YIoVcwgWcATcKpkOemkt5p13BhyppElI61opqZSrdJxuL7h190IROMsFKlKOKIJBRdBeuEIg5WnH7NwQIpbqdCOfTnbpNZLFdhm2QRJGAOhv87UHhkpjgZtsyiNiFjN6KhogrvWz6RGHt4Znw10DWh7x5lOgtEAvxt3zACWsl6cU8BDhrknwMcyXTo1MYpXA8jELqY912UBpmmLSKUkWVNmGfYZaReqAAstZdZ7d+n4eiC7yNeo4mtYOUhCt2VU015d7joBbR+Z2CSzDFjnb8Q+RQ+4zij6rInGO0PFMLnxGElTQ6+T2soUFFy1hFa3KwkgqL64AVHg3aHObs+v0WeHd+h5ehfifb8MG8Kf7f8hnfSSj
+ T3GjJ+DO
+ wwNSRzGFoC0o1u0D2Dqm/mvhoj/aDgIW/hz0HRITIhJjDmk9GeElHorwoPHUYiKhKdEKAvOLGeE++6ACx4LDLtBjBs5XUTfrlnJjG8/bGKDVbABhLo8z2gJomUxS7SXx0wnxjVBx+YKQwyg0AyqjPX2TMSkgE8otGE3raLyUrnvKX+HM8Hqogvtn9nXGIQ3XsoAS70URwTfDSL+FSwp4N3eNQ3G+34lJUKa7soMMBm/Opgws0yJ511KWI5+M9g1HhpZa7gNveZbFLYXFQb3aJEy3A2Hb9XI3ecKfwBXm8lniiuAN1p/g0DRg/Rd3TSeTLuKDHD3YLAhbGQbaTprF3n0akZGDa917pcdi2X4Tq+hAt15mjYwHN7j/+mJhf7b8wSeLGi6naURMlBl2LgegdvS19YYZTeNp0nL5I1ULTZQZ6O7e0I6cSartKkyaykPiPz6DCoxxBx7EL5BnZ8NSHBsxO22aKiLNa6SmjPco1zBgKBMkZU0vsjcVXpONx9fz7g4vpV9bzyFCsBadK4D9eBj6ckw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,119 +107,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Shengming Hu <hu.shengming@zte.com.cn>
 
---h4uphukzctstqz4h
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RFC PATCH 06/11] dax/hmem: bind extmem platform devices with
- per-region alignment
-MIME-Version: 1.0
+vm_area_free_pages() clears freed entries in vm->pages[].
+This is needed by vrealloc() shrink, which retains the array,
+but not by vfree(), which immediately releases it with kvfree().
 
-Hello,
+Add a clear_pages parameter to skip clearing when the page
+array will be freed. Pass false from vfree() and true
+from vrealloc() shrink.
 
-On Wed, Dec 02, 2026 at 12:19:41AM +0000, Suseendran Bhaskaran wrote:
-> diff --git a/drivers/dax/Kconfig b/drivers/dax/Kconfig
-> index 602f9a0839a9..834208398f4f 100644
-> --- a/drivers/dax/Kconfig
-> +++ b/drivers/dax/Kconfig
-> @@ -29,7 +29,7 @@ config DEV_DAX_PMEM
-> =20
->  config DEV_DAX_HMEM
->  	tristate "HMEM DAX: direct access to 'specific purpose' memory"
-> -	depends on EFI_SOFT_RESERVE
-> +	depends on EFI_SOFT_RESERVE || EXTMEM
->  	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
->  	default DEV_DAX
->  	depends on CXL_ACPI || !CXL_ACPI
-> diff --git a/drivers/dax/hmem/hmem.c b/drivers/dax/hmem/hmem.c
-> index af21f66bf872..e82ffbadfe20 100644
-> --- a/drivers/dax/hmem/hmem.c
-> +++ b/drivers/dax/hmem/hmem.c
-> @@ -1,7 +1,9 @@
->  // SPDX-License-Identifier: GPL-2.0
->  #include <linux/platform_device.h>
-> +#include <linux/mod_devicetable.h>
+On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
+unnecessary writes when freeing a 1 GiB vmalloc allocation.
 
-Please don't add that header. I work on removing it and
-<linux/platform_device.h> already gives you struct platform_device_id.
+Note that Baoquan He's ongoing VM_SPARSE series adds new
+callers of this helper. These callers should pass true
+to preserve the existing clearing behavior.
 
->  #include <linux/memregion.h>
->  #include <linux/module.h>
-> +#include <linux/string.h>
->  #include <linux/dax.h>
->  #include "../../cxl/cxl.h"
->  #include "../bus.h"
-> @@ -11,24 +13,25 @@ module_param_named(region_idle, region_idle, bool, 06=
-44);
-> =20
->  static int dax_hmem_probe(struct platform_device *pdev)
->  {
-> -	unsigned long flags =3D IORESOURCE_DAX_KMEM;
->  	struct device *dev =3D &pdev->dev;
-> +	struct memregion_info *mri =3D dev->platform_data;
+Link: https://lore-kernel.gnuweeb.org/linux-mm/20261129150755.191662-1-baoquan.he@linux.dev/
 
-IMHO this should be const, I think that needs another const for
-alloc_dax_region() so that should probably go to a separate patch.
+Signed-off-by: Shengming Hu <hu.shengming@zte.com.cn>
+---
+ mm/vmalloc.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-> +	bool is_hmem =3D strcmp(pdev->name, "hmem") =3D=3D 0;
->  	struct dax_region *dax_region;
-> -	struct memregion_info *mri;
->  	struct dev_dax_data data;
-> =20
-> +	if ((!is_hmem && strcmp(pdev->name, "extmem") !=3D 0) || !mri)
-> +		return -EINVAL;
-> +
->  	/*
->  	 * @region_idle =3D=3D true indicates that an administrative agent
->  	 * wants to manipulate the range partitioning before the devices
->  	 * are created, so do not send them to the dax_kmem driver by
->  	 * default.
->  	 */
-> -	if (region_idle)
-> -		flags =3D 0;
-> -
-> -	mri =3D dev->platform_data;
->  	dax_region =3D alloc_dax_region(dev, pdev->id, &mri->range,
-> -				      mri->target_node, PMD_SIZE, flags);
-> +				      mri->target_node, mri->align ?: PMD_SIZE,
-> +				      is_hmem && !region_idle ?
-> +				      IORESOURCE_DAX_KMEM : 0);
->  	if (!dax_region)
->  		return -ENOMEM;
-> =20
-> @@ -42,8 +45,16 @@ static int dax_hmem_probe(struct platform_device *pdev)
->  	return PTR_ERR_OR_ZERO(devm_create_dev_dax(&data));
->  }
-> =20
-> +static const struct platform_device_id dax_hmem_ids[] =3D {
-> +	{ "hmem" },
-> +	{ "extmem" },
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index 320e981188c9..fa402bd38879 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -3541,14 +3541,15 @@ void vfree_atomic(const void *addr)
+  * @vm: the vm_struct containing the pages
+  * @start_idx: first page index to free (inclusive)
+  * @end_idx: last page index to free (exclusive)
++ * @clear_pages: whether to clear freed vm->pages[] entries
+  *
+  * Free pages [start_idx, end_idx) updating NR_VMALLOC stat accounting.
+- * Freed vm->pages[] entries are set to NULL.
++ * If @clear_pages is true, freed vm->pages[] entries are set to NULL.
+  * Caller is responsible for unmapping (vunmap_range) and KASAN
+  * poisoning before calling this.
+  */
+ static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
+-			       unsigned long end_idx)
++			       unsigned long end_idx, bool clear_pages)
+ {
+ 	unsigned long i;
 
-Please use named initializers here (i.e. `{ .name =3D "hmem" },`)
+@@ -3558,8 +3559,10 @@ static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
+ 	}
+ 	free_pages_bulk(vm->pages + start_idx, end_idx - start_idx);
 
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(platform, dax_hmem_ids);
-> +
+-	for (i = start_idx; i < end_idx; i++)
+-		vm->pages[i] = NULL;
++	if (clear_pages) {
++		for (i = start_idx; i < end_idx; i++)
++			vm->pages[i] = NULL;
++	}
+ }
 
-Best regards
-Uwe
+ /**
+@@ -3605,7 +3608,7 @@ void vfree(const void *addr)
+ 	if (unlikely(vm->flags & VM_FLUSH_RESET_PERMS))
+ 		vm_reset_perms(vm);
 
---h4uphukzctstqz4h
-Content-Type: application/pgp-signature; name="signature.asc"
+-	vm_area_free_pages(vm, 0, vm->nr_pages);
++	vm_area_free_pages(vm, 0, vm->nr_pages, false);
+ 	kvfree(vm->pages);
+ 	kfree(vm);
+ }
+@@ -4643,7 +4646,7 @@ void *vrealloc_node_align_noprof(const void *p, size_t size, unsigned long align
+ 			vunmap_range(addr + (new_nr_pages << PAGE_SHIFT),
+ 				     addr + (old_nr_pages << PAGE_SHIFT));
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRLW0ACgkQj4D7WH0S
-/k66MwgAmH9uEwNJU6DB/+qFYCKOXR8/MjdClsWmq2yAkw9xyWML9a+dxyxkyuUu
-32jzceMDw9qOKu7gfosMx/8MyJEjak2Tiqa99G5DllAJwJuRQ/IUkKC4FiGj/doa
-A/fIHcYI26Ycl/1WLYRltbEb70hliibFD/iwaD9DXmsbnO9ZjAC7uQOL2tRR2e0x
-+daX9+740Bq+VRn8ArBo4NfZ8qcClBUO/BqGKRChCD/mchAi9JVEoM+xTkDMpNGJ
-7elxGRtaMi58K3cgQ+PhHMv86p3KNiQrDV0ieTrHE5fYPgRCKJ3R3EYyksgCRgqW
-xg5Yl7jyK3vqj59vqtNg6l6afZCZ1g==
-=ZpX0
------END PGP SIGNATURE-----
-
---h4uphukzctstqz4h--
+-			vm_area_free_pages(vm, new_nr_pages, old_nr_pages);
++			vm_area_free_pages(vm, new_nr_pages, old_nr_pages, true);
+ 		}
+ 		vm->requested_size = size;
+ 		kasan_vrealloc(p, old_size, size);
+-- 
+2.43.5
 
