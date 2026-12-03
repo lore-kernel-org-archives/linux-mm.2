@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94B3E606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA68B606A32F
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ctpUZunN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yb+G7mY1
 Received: by kanga.kvack.org (Postfix)
-	id AE9DC6B05B9; Thu,  3 Dec 2026 04:27:59 -0500 (EST)
+	id 237096B05BB; Thu,  3 Dec 2026 04:28:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AC1566B05BA; Thu,  3 Dec 2026 04:27:59 -0500 (EST)
+	id 1E75C6B05BC; Thu,  3 Dec 2026 04:28:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9B0606B05BB; Thu,  3 Dec 2026 04:27:59 -0500 (EST)
+	id 0FD436B05BD; Thu,  3 Dec 2026 04:28:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 7C8AA6B05B9
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:27:59 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0CC91C0646
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:27:59 +0000 (UTC)
-X-FDA: 85502145078.02.EDE4AC5
-Received: from mta1.migadu.com (out-29.mta1.migadu.com [95.215.58.29])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 2040BC0002
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:27:56 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ctpUZunN;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id E20AF6B05BB
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:28:08 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 664B1405DA
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:28:08 +0000 (UTC)
+X-FDA: 85502145456.11.D590C45
+Received: from mta1.migadu.com (out-34.mta1.migadu.com [95.215.58.34])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 8E57F140006
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:28:06 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Yb+G7mY1;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf28.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.29 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	spf=pass (imf23.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.34 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796290077;
-	b=2koQfmOI5GVHhFMY5UNAPnbJDAoCCcrKKXRlcGyNvTpkbdXLd5RXciukL/yVP7GCIn90x7
-	XdFbUGsGhS/ImqzXSzoYoz2t1dvt5PO4JuGuvoRvYYmJH2CDSZNs5LHZzJrc4fZX7tkmvr
-	EovDQXNwVeUpUZsQGPYABdnER9F9v1o=
+	t=1796290086;
+	b=ABm8G7sFIqeSBDAQd+nBHX8fnJio6R6MlGPuTvHFhXvox+IJPMbz9VD6tbd87PYh5mTSrU
+	oESWXIfVbgmnPiw/Hcf4FaYf4jSBR9Ze3p58TuoT4qv5YpvhTFNIABvM8UpZhS/12v7Hkd
+	4OUmAfv7X9+Q3brYqGQVw5LXNZwFt4g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796290077;
+	s=arc-20220608; t=1796290086;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IaWQ6UvMKlGtHYLxw4WhLwPdOZ2DpLOIKDNfJdPvSyg=;
-	b=GQUHTLl5UiKsTA2SqdF2eQwAgXqtw1zecRxk/qHDHJYsqnuwE2feNXlttxnznW4jogbLUo
-	WlxfK4N99kkzDgcs9HSS26KVegajso0BOihJ/pI7rudomiZ1+UY9nv7imBN0oXH9S2yTFe
-	h53pupXP4/5y/GTou+rhfPluAMuvlY4=
+	bh=QBE9tVogzCHY6Gnkecz3fAM8G85tlH+gMP8PI0ZbTxI=;
+	b=6PNwNPHXdiiJIzl+wg/9cVlVbfw8+OtltngpTh7WQgrsrLCIn0TGgr/k8t5tO/vB7JWjYL
+	qmvdGvY/m/ylGfeIgVQegLSzVKN5wQTTzU8eouVTdNjhqG/aCnB5nkOG53q8cgZ3N5jRMM
+	W4EI7ipNGEgf5lXDkQhxPbLyEWl2Yek=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ctpUZunN;
+	imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Yb+G7mY1;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf28.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.29 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	spf=pass (imf23.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.34 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=hY+cpLNRROP83Gdlmw7cjlHDRXZFo9fka0OdZNa5PNQ=;
+DKIM-Signature: a=rsa-sha256; bh=xUnXIdFpVLe+8UNXXbmSiIFQ7IyBhOzyfrFH0dC+05c=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290075; v=1; x=1796894875;
- b=ctpUZunNPmexpSI1VyDMUaSm8/5s2dQI01TCDfsa6pjXua2QZFwfuTlI47KcFixKkjPBMsnc
- 8cwCBl/GezBaFiZTgIj5cq0BxYFUkFGhs5MsJKPSYRU0KcJRtf9qmAl6vF8doMM2EcrRXrIDOfH
- ixulQEE2y99UfRW8svB4Inwo=
+ t=1796290085; v=1; x=1796894885;
+ b=Yb+G7mY1iAerEVWTqnwxR9po0Q+0yt6k2MXGVLoEWpmL+EiVQxhph80f3cV5wUxFefkm8TeK
+ SobSNnvVxYRSIc2x6HBV53xS43U3KaKZRbTs1I/N0LqGRb9F72CYPIlOtsRAi0czb+bBXIkAP0h
+ 5e9PXHppuejIhiW0KxibzyBw=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 146f5cc8c8c1853c;
-	Thu, 03 Dec 2026 09:27:55 +0000
-X-Mizu-Trace-ID: 146f5cc8c8c1853c
+Received: by smtp.migadu.com with ESMTPS id 0fabaf45938aa5d0;
+	Thu, 03 Dec 2026 09:28:04 +0000
+X-Mizu-Trace-ID: 0fabaf45938aa5d0
 X-Migadu-Flow: FLOW_OUT
 From: Hao Ge <hao.ge@linux.dev>
 To: Suren Baghdasaryan <surenb@google.com>,
@@ -81,27 +81,27 @@ Cc: linuxppc-dev@lists.ozlabs.org,
 	linux-mm@kvack.org,
 	Hao Ge <hao.ge@linux.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 02/10] mm/kmsan: undo the shadow mapping when the origin mapping fails
-Date: Thu,  3 Dec 2026 17:27:20 +0800
-Message-Id: <20261203092728.157806-3-hao.ge@linux.dev>
+Subject: [PATCH v6 03/10] mm/vmalloc: fix a typo in the __vunmap_range_noflush() comment
+Date: Thu,  3 Dec 2026 17:27:21 +0800
+Message-Id: <20261203092728.157806-4-hao.ge@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261203092728.157806-1-hao.ge@linux.dev>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 115trpszf3sp13r5qmjf7m5y31g5g7j7
-X-Rspamd-Queue-Id: 2040BC0002
 X-Rspam-User:
-X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 8E57F140006
+X-Rspamd-Server: rspam12
+X-Stat-Signature: zga1db8n47ynr3d1c3wdwkiczmbsr91f
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796290076-133086
-X-HE-Meta: U2FsdGVkX1/VF6sWYLKiR7zea7BsRZVYp1vDxOLOH+Qwk3JnzlZ9Ty5jicMxo27dJMQE70u5Mm+FIrfvpdfBcYU6nvj3/VwYMHtYX6GubyQjmL0Qq2z4V5JuZsHQb9akqzyekWoYE8Y/mTiahLbg7FCc07sCXkE/FOXBYYOZBph35IprAdAX4svQIsAiktr2XFkL/k/1HnvnnIxjkfSvL1afps8hmtt81c10D1v+HNLzfUIVwcUalH3nUzq5J3K6OJrVwl1cMTCu+CL7ArGM05l0a6SXNXRD+WqjJ4+0hndHlK3QlaxNB0wSjwOjwutAnL3XexNAVwg4hRPAQS2VDYgGDP6wFJMGAAwAlssHw/ps3/ez12HZO/idxfpYKiQVLl5c1jcgUoAHXHhHDl1jFn9NQAKJI8dwVhujK9OvDSTmCcFg5mZ+xzBzmIGQBqRUXAtK0Hl7sBhYncaKDn6m63Tn1qGWH1r8euwKRdwc06M9kZ26UQQwEZThTMfxdjXKAK9lyj5FmYp0ZifjDGlOsApHlrqfg/K61MytlGL2TCrW33+oCgYJt7gz/L9dWq/H+U8U0HIf8g4PqLjTXYzD0CcWiNCx+3ogWM/XMJT1Sire6Sw+lSsiroA4mr1sxiqiKP2av45d1ecDtewr7qnvJ9yZt2kbJhRGVfh24WgitsLDLup+npcl3Jjl87RlfnI8Im2Wyebp1fB5z1BbXvQB6XaM2ZyDWIkynM1VJsBJ53lBjAcggkG6vGaNY7jAFH4Q+NjO3yV/aP97DqtWd+gBoCBTBwYBtvGW/jNROUI787k0WtC+nK2Dtin0mX9E4RE5xR9TTaUnkgRLflc4mItnFYFE4a8pzMVczTa4NV0hTanrPMMmL8kmAjUx+uzayavi7MijwXB7q9KAPajSU7gbNFxpXavz7SGAJdJNyJNjxWs6bfdFJyh1DC1jSJa7F6k7fm6ArdOIRFftrZAMMIX
- nxRzj9v3
- knGq5Wujj4jL7sc/RltDfLBY+upz3RwUEsWLlLjfHgDhga2Pox/1mQ9sYienFNbByM6TF21U3R74OKmKaChiVC4NtYZ974zOkGScSM0Iu2JByyOTt0WYXKfrCyre5bk1xyh3z1vX1LjvdIrXoEZOqxfbqyK/H1ELBIBJ30tVDSNVsBsFEtsjEdjAHaw1xlCWE3daSqlJvM3AeNVLoSsxXo/81m8p0K2Rkuazx/IfmXu57+BXiJhXmIkZPYS0XGzPbKHUpaMV+QcKAy26rZvw0yNwmEChCiVWOFZJ8PRCF8fNNAj7BNy7Nnlo0Q7TMJDn3iU/4rqcEAK+he/Ac8lEUNZwAIVyQ/6rwomzAwkDckqkiV/mv1N8IrEqNgj3Ps/dD8fKWusdZ0sPN5GVTiXXootzGBYpCtaVclqanWcYD0cFgrbzGa4gS/N2UYVW3L3/TBsYAaIUO7XzfmyfdcPwpcGJZljvpnrddrxe116HMGHO5XTnHCAfswUpRrVp6aBiklRb2LYvW2ZbyaYSPHRdh70r3bUbJUWVI2yB0EOKtFM4MXQ+l2gZBXXtORg==
+X-HE-Tag: 1796290086-841940
+X-HE-Meta: U2FsdGVkX1/ansXAR0vpmkMvy6LHcZKP9Yfk5uFEno3LAiLI18ZLfDwq/1S4uxrHSwMKifB383KZGp9wkK7aZsI7pojL4cmJtx08h6zLgHeH3qMPLVaLfS6nESKiCEBPrX3CK4t3CBF9JUu0KkkEhDNqwuX801qdBGJ4cCDlit8NoDMcJZCUzMJz8W44HJq2O1y1LiEo33tpMz9is7jESjbiAcQJP59ICw+hRn8/YNqyEM3qhZkh+dlOKXySIUjapnqmYERwAYtzhrsi15nb02bQrM/dypGtbvmB/v69jK9ZNkVY2RCoFeRoZ4WheBcdilkGQozQNMgF5qf0Oo+5iGeemqqg+3E848ub4hZT44GbGZiFHLapvz9OOfykj4l6+S1bJ8Srt+K2nI8KsFSbxHoXtcnTYOsNDV+Tt8QrhDiUGckgrWR5eFYT46bb4rsgOaGOFiZ6YX0LmU5pWpw7dslwHGEa/KVbStqiUVSk5eDic7YHSvBQSb/gZ05a5QvzzsQdHg8yIfgAugZ6ZFk6J+a6iQk4MFHhf8ecOdHvCfiOmkrKen5UHh9E1Ih4LQWUofxLJlID6FXD63XxgZ9X08F5XvRy1twcscNtfHVzlwOdBSlMH3KMGx8OIi8+rm5LVTuHXcfwjIw48vae1Lt8B8Re52JWrnsfRZVghTZw1YF1B8z94YlcJdHTgdxwZOtrceE3rYbTXAX7tvmH8ooKHn5qN4amn2nZZwktnjooM5S1BxJwuKpEv/oNNKt/fY8rwTtCdb+AfCaoFkRliD9zYgCYMRCLU5qAHvSEVD0ZhJH2nhjwR5veVXuhCFVRpy4Y1DH17HGucioNNu6y//CKIDavOYylErxhCs2JZ+pE48QXEgWPnZW18shomAxNewNY4ai1vcJFOcJqqQ06q40DdB2NDWdfz58l7g/IBXhGcMTfalshk+xT2+3nZePlfP2HmcJT+uSKFse5tSp/H1w
+ acmVHdaR
+ iaCfLGhus+L/4kQwc2QCJs/wEYqRTXC8cy2/i7h/iAyInW1uSjTOBEr6LS/x1JTb7/Gk+PuMHDU+VVipq18mg63svFig7xIg1GRrlX8uy/uH6PA0m6wwHOgsfneG4erRU91h9PVhNPRsNxTMpmDDQ4M8259Si7JwdqNq4aLe8R34m9hYeAQ8OQRGEGg3r0+IT4cTK00PSVk7CboJXtDk6nPVgwYF9H+8hnoOsyt57c3qlp+kBjithXJ7Y2B71JLRviDaknd0ZX72/KdJztq+LaTWrgvVlE8pXXz7yxOUmGaXT2J/o8Z6nz6ZKMe3nfZgZKMBwqB7Axh30aTKYh4lKmAsdID+Mm7Q8EWNofRMP/6pmzSFnE9FP+AQjq63KO9jnLIIFTy1ZTw5Lkk8nLfe8N1Is5vn5LB+vcpUhSwVd9mFaAd48Zwg1zJitr4kMxPet29rf+iSLEqjKGiGFXFcMfOsBRetXsUJry4GSZtmqjZUDleAR5bhUx9Q/DKfjtw9s8ncz5wxQ4R8gWq6G8hRx1rBMfXjSDWrZ4xx+EKzL+vKUAx60OsjswLFUP/UTYaQF4DJUR6N85TLBjnQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,44 +110,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
-the origin pages. If the second mapping fails, the first one is left
-mapped, and the callers do not roll it back. The next vmap of the
-same metadata range hits the stale PTEs again and fails with a
-WARN_ON() and -EBUSY in vmap_pages_pte_range().
+The comment asks the caller to call flush_cache_vmap() before calling
+this function. flush_cache_vunmap() is meant here, the old comment that
+commit 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range") replaced
+said flush_cache_vunmap(), and Documentation/core-api/cachetlb.rst and
+vunmap_range() both use flush_cache_vunmap() before the page tables are
+torn down.
 
-Undo the shadow mapping on that error path and flush the cache and the
-TLB for the shadow range.  The mapping may still be cached even though
-nothing accessed it, and Documentation/core-api/cachetlb.rst requires
-the cache flush to happen before the page table change and the TLB
-flush after it.
-
-Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
+Fixes: 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range")
 Cc: stable@vger.kernel.org
-Suggested-by: Suren Baghdasaryan <surenb@google.com>
 Signed-off-by: Hao Ge <hao.ge@linux.dev>
 ---
- mm/kmsan/shadow.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ mm/vmalloc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/kmsan/shadow.c b/mm/kmsan/shadow.c
-index fa2a403d87c2..1af03f83d2ea 100644
---- a/mm/kmsan/shadow.c
-+++ b/mm/kmsan/shadow.c
-@@ -343,6 +343,13 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
- 					    o_pages, page_shift);
- 	kmsan_leave_runtime();
- 	if (mapped) {
-+		/* Undo the shadow mapping set up above. */
-+		flush_cache_vunmap(shadow_start, shadow_end);
-+		kmsan_enter_runtime();
-+		__vunmap_range_noflush(shadow_start, shadow_end,
-+				       gfpflags_allow_blocking(gfp_mask));
-+		kmsan_leave_runtime();
-+		flush_tlb_kernel_range(shadow_start, shadow_end);
- 		err = mapped;
- 		goto ret;
- 	}
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index 1fe81a7e617b..1580b2c72727 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -506,7 +506,7 @@ static void vunmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
+  * vunmap_range_noflush is similar to vunmap_range, but does not
+  * flush caches or TLBs.
+  *
+- * The caller is responsible for calling flush_cache_vmap() before calling
++ * The caller is responsible for calling flush_cache_vunmap() before calling
+  * this function, and flush_tlb_kernel_range after it has returned
+  * successfully (and before the addresses are expected to cause a page fault
+  * or be re-mapped for something else, if TLB flushes are being delayed or
 -- 
 2.25.1
 
