@@ -1,90 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 190B5606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 876BC606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zd9Szs71
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUAkufqR
 Received: by kanga.kvack.org (Postfix)
-	id 731A66B05BD; Thu,  3 Dec 2026 10:25:30 -0500 (EST)
+	id 3FF846B05B5; Thu,  3 Dec 2026 10:26:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6E16F6B05C1; Thu,  3 Dec 2026 10:25:30 -0500 (EST)
+	id 3AFBA6B05B6; Thu,  3 Dec 2026 10:26:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 61E196B05C3; Thu,  3 Dec 2026 10:25:30 -0500 (EST)
+	id 2EE306B05B7; Thu,  3 Dec 2026 10:26:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2734F6B05BD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:25:30 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B8C051C3897
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:25:24 +0000 (UTC)
-X-FDA: 85503045768.24.1BB953F
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf09.hostedemail.com (Postfix) with ESMTP id F3A3C140003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:25:22 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Zd9Szs71;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf09.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 0DB1A6B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:26:52 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id A3F2AA07AF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:26:51 +0000 (UTC)
+X-FDA: 85503049422.20.5E4BF7A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 03E35180004
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:26:49 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GUAkufqR;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796311523;
-	b=UedfQI3jQZ7OkXZAkOrGl1bJ/ahWZ7E7LvSvOffF++0Jo23eETwohZto1okmXDRKKEDLUM
-	hVERr505bmsvuoAUwa95/jbUawg8pnTPk8QtQIPtxeDLhOF7x3IbnZbfjHxDSbsaCkFEO6
-	PDgX3n4pHNkZAlL4XbfTSfzgspe3LDY=
+	t=1796311610;
+	b=3tQp7zVg4PpofQw7KZlzmFQSHuTsN3T360bQAwNxa9/YsJN6ZPbkilx8BWX3CwttwWJlxO
+	9XTvAocFpRuvarFHihgdfZU94xJxytIF4fpAsHLp61VhAzs7593KqBxmbSKzUgnLGyTALr
+	ktBP8HNoyizbt1a0NWogMAYL+cxe0xI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796311523;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796311610;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=holSBhHB0ZZHwz744WUHtm82GpQsOo1agYEJi9qfASo=;
-	b=IByahdZXVAsGqE1CaCrOINY7DDShC/mUJofNISHZzmIxoklBpcKkM0Cqx5f6qYdWCo9Of0
-	tLonHsDOF/0XgTisySeP4nBMkNtf0yCSmHjBWi7em3wyUuaI9RQtOpmCYdXc/cu/sWhT9R
-	ieHO/ivdiyMsrvaH2+2XyzHkSdR/u2o=
+	bh=3/bRbPMQrz2udl/nByhAmZ+jy0gSXLikeSMofbgFZ8w=;
+	b=Xnu/0kRYwMFPyv7dr2EF/GBQJjlEQa6Ge/rC51T7SXCBJAJ5L730ELgzs+cwY10Ezbb4eP
+	Bvbb5S7Jn88KlVehO7j6ZIWe+2FCHmE49XFwNhN+xBwgneV9FvaXGIchOiIv/kdOBszsln
+	pQny6EXlHrZYDhpovTe1KYkzU9TgHk0=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Zd9Szs71;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf09.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5B026152B;
-	Thu,  3 Dec 2026 07:25:19 -0800 (PST)
-Received: from gaia.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0F9F93F7D8;
-	Thu,  3 Dec 2026 07:25:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796311522; bh=12zcIbpyzq2m4081eNeTaEDX2J/QGSEzsOvc1ptUHwY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Zd9Szs71tHUw0Z9Um3GGZ4EvXGuTxcoV1Sb24wQ09X/78sYZwmDx5YgrVz9FRPrVY
-	 RMj9quGPloFCiaFnBzEn28drEXryV5h6y/c1KVZAgWZ07nu9ci5cdl5F94CnkuWZVG
-	 D6F6ac14bLNSXApbBZTfcoxpqP4WUIPvuxyQp2+c=
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Weilin Tong <tongweilin@linux.alibaba.com>,
-	Breno Leitao <leitao@debian.org>,
-	David Hildenbrand <david@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] mm: kmemleak: do not hex dump objects once free tracking has stopped
-Date: Thu,  3 Dec 2026 15:25:13 +0000
-Message-ID: <20261203152515.2270778-3-catalin.marinas@arm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203152515.2270778-1-catalin.marinas@arm.com>
-References: <20261203152515.2270778-1-catalin.marinas@arm.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
-X-Rspamd-Queue-Id: F3A3C140003
-X-Stat-Signature: t9t5ux1uwub4ybi9a5pxgc7n1edhxdmw
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GUAkufqR;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8A10662A23;
+	Thu,  3 Dec 2026 15:26:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08F11F0089C;
+	Thu,  3 Dec 2026 15:26:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796311608;
+	bh=3/bRbPMQrz2udl/nByhAmZ+jy0gSXLikeSMofbgFZ8w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GUAkufqR2kcBihYRmluSELlNk9oWWkbRKKjSqtHrXeKwI0jDQSbTKOYYkQhhdpIAN
+	 HkKRdk+F2kEob0oRHgp1vsMsJRry/KzRL35KRXL7v0OTKkipVb42LRNCxvv+hG2f3B
+	 hmQ/lnvag1RYQ+eU+Jnhd8X57EwLpsoKG9LldI4bkNZezrETO9Ql5kCZjfw4cpt+ns
+	 w7q/gXrmotgID6EBoCFKqsQrMs9Bljdn8PeRMZA7b+dVFZMgYjenePHTbCg2+hKZRx
+	 BUnrF++BJlgk40fq0RIyfTLT+mI8O0NlIPS0k20LIBlZfHA+W9Qjgc1S0aOBsB2ouS
+	 Nh+/p2Dh0Moqw==
+Message-ID: <sashiko-outbox-248105@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] mm/damon/core: apply damos core filter in
+ __damos_valid_target()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261203150821.730276-3-sj@kernel.org>
+References: <20261203150821.730276-1-sj@kernel.org>
+ <20261203150821.730276-3-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:26:47 +0000
+X-Stat-Signature: 74oyz3ub4dyf78phyt67tzs4qzfqswd3
+X-Rspamd-Queue-Id: 03E35180004
 X-Rspam-User:
-X-HE-Tag: 1796311522-266021
-X-HE-Meta: U2FsdGVkX1/FdITXzeuVV0N6k3RFJlXhVa+g4G5RRwI8QjNQNy2/vNxg5YzvUkX/Mx7TXajBeSejJa4tJEZK5zjiCl4pNxHQDl3JGJ+zKU8o8D5OeY0HkuX4ZEDLJ7+bFQiLSLWwbb5B/k28k82uPxj/7z95TawmbvEWUtaMkFosn8Xk93b75qiBgqE9RlZ9zdNRze8ZmTice+/A5SgatGw2FHk5zWFL0wwW5pCLENDbNDyCcDdhC+0wKyO6fejAUWwS+baLUY+1Jc88qbDzOG7VrB7y4Eiu0qXIkhQ6GKGml1CcJrNk1Q6cQFZf8zdtxUbxuVa5oqzUgEzgjfpDyLd0+8o0WBLBsBjT7grFqOSlZeE+2CT31NVEFvbLpCZPGigXjN6Yy14o6EDitq/kCF2u/yMAhALmZ4IBQuObRHH2gO6nU8bDMMyy9atoG+0SpLhVLN5ew/bwkuuZ54Y+UU6D8zNKkYb7c5Xr0eP07lZrdA0CMrlEBDDzAWwtgf0+CFjanqVi/v6uFgZBo7LWCEkPqGnfklpRVD/0lsJcNuAqx2stSIXyS8ftwxnM3EknT/hbsAcxZq6s+TL7UgUEosBagMw2aKyAGKZ5/63AOrmcHndRasK4TRlKykq+YmWQlFHuSVAmHdda0GqwAT5bukhS78igVh3D1/c4rvHF1lUIUEWM3bzttURL7LcWw3y+96EooFBYHLa15THLzTFVRSrdMWrIzrBcRQD5x68qgwCQOcOOnturALYgFNaAr9vrBW9hHN3mWQTSYmVO6cpFIK5Es7EHRjyjeIgfuZxO8aaKLI/Sxxy2UWJ9mmED4usxLabEexz3nhh9FV2DAoP1dfd1DykqOdx4lk7czlddh8z2y6IPea/RYRYg44II8Vaeq5cGM6nz1CYTE9O2IZfWSC3ZuOTlNuEpRHW20NOf8CAAmrKyllovPUX5PHA2NlZr6r5pg+/0vIJX4Z1epP8
- HLLR+eSF
- 5c1yGj/SG8tv3xOi4aL6WDSqd7+WHkW2ZYP8E8lMVZ/yUJW4kb6iJ2UUqb1A6QaemoX34fYRmhMRcT7JBVoS8Y1oSxcJcEauAMwFdzSB0x3CltQ8XHGcS5Eskgj2MaSqubtngorYcfzsLuchIN0LnKcU2KlXyBm76A6t5Dyc4+ayncw+75DY2+iiDFibdc3AAIur3jD5ozImH63gQLXyAc1WIGGr2UnkDOMz1yYpP59Qp8ycTfKKfXz3E7ahZSftgdOkeAU3sun2CCCuNrVv7R3d+JW6hgSZqKMxPc0IW64dyC1yZDZfD9eAXpHIZjx5W/1z/Hv/fwqYnLDLYfKZNMvDfFygFPN4Nc1r6/wkAjv0uq1jHjKN41td4GWWZ9b9zDB5628iIG9C0jJXMYXt9/w3t2VFsfABoxikFthnjI8aZWI7QumDjqa7uEGilel+AwN3kROr8/Oj3OBlIjSsv29wKyDz561xQn8vJDLJ4ifAB55c=
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796311609-621089
+X-HE-Meta: U2FsdGVkX18i2iavwnIVJq9l+hCoXgQT5UNFPWndd+wn5zcR+C7x0lzuev6u1+7UnqtDN8KewwRiF3We0hdSL6haVi2+O8zSdzS2+L9IAmuMV1gO5puMC3pFV6NKQTTAvQIxDhjIPAoSGqw8VCkjHPv+QW5+s6YQ7e53zIXHcNqbO4g5tsZTfA7SMoAccG2X8YArMz0cokuvbd063+HG46aVeyDHXQFR7b2AWAlDoBGPdhUN4lenxy2RDQ2TrQDIO4iwLDbzRLyg3MGlz6oK49yvJ7Kdvdkwh7Y9VrHEjkUpj9CMJeM3tnkSzjFwn80nl1sEbTbH7zsoTZrklCSY+h+f4vRKcZb9XNO+QdnI/Mse1JePjLeVhZZFtBopYvP6Fo8fTxCEz0SAoxJGJeT2qzcNfICTixuNX4dOCtXwrxjK2903L8e7UnTjuqKXJ703GAiNwXrkIdUK3lqjG1u6bbBBDsKp68fx6diArXl2PL72Qi5eKChssqLh7TqKGkwv9sX62YHMc0QUO64va9l18od8fh+5AF0qITx9OvRuOvREp6WE7iJZ46QhLQcWw/3+cxLqdHScFwmlK15q7xzPiLIoC7WpQ+RCU/0vFL2j0F34vtJQiViNXUwJTAgAQ40Z8lhywWEJuFzlhm3Wf/DmAb1lz+KAqX/GfJCZnEfjAqide8ZGjAce0LowvydnJtOB9jSX2jPvAGvZOasTMtyhNvXdxpYualtn4VWpp9HgBuu0hsVcOdP/9fuVcp0rrUGMTqPxZrafG33/Rv4TlDKj/tbLunuoZCX1R2D5ngy1dfZDbNgUKyJYmeaFsdEaSvBlcQKub24ITP6eg5sa30vF7g0PIYZiJFio7HRI0kREe/uvANuKb7IJqnbn5nRj0zRW0ZKrenBcxshRFQNu0PawEzDJhRWZGZIlTQ+Pz1K+OeIQqyaPzAhazLY7FPP7VwyGacLuyMFag8K60i4j9Gg
+ PiuqXmjJ
+ 4w/WTiQ0I17lwcfm63WD7IWudYvjmKoe/gQV9QzVlNx2eZBmIunZDPz0CbDfCGXguVKOvhV/GMsGjM+uERtHLGngSyQIZ/I7Q+le8OWwvLWioIcG8hvbFiuAEdKZj5yzyeU1FqdL/EMF71oXaabWvhURQDnmXvk3dfskCsz9yepqQogKBvVXgICn0SobLfGMWG/ppIA0lzVaDiK5Ih1GBwlC427Rbgs+sKOVjYLOAOknTB+dfFpGvAgtX35chnQ9MKSt0kW9uGCbrCkyqgX0BBMSY4iRPQGjarQgwyrGMmbuui/2PA0x8HUN+BsH8cif8OGWsygWzZFcdPrRrYmdSt0G6AgLIuJeGoO0cUThJvx8LDZO5pHKJoXnhJN6nnbcpTDeQGvyTlK+Tw37arza/jrAs7VIYdF4sqNZn+rfk1+hDI3Yfn8+9k5CxJqyTAIgLDGWS4VksCfNab9eqtLA6KQHxNlrz5wH6k6Cz8rPqdYopcZU2XRACdzZuX1Iz2PesfWcs6Jv0EvKnzbtWZrrQumYhcKtF8H8GMdmBet1z2nQ8EjqXDAm4sjCpS9dJLHoeHA1lePMnLcwGRrGTUUoDphRn40d0TRmVyuk+N/hFQnSbyVkWVEueeRuWEDeWkdZ8Dqs3lqUNnxbfHkYpLj8akU5dzCyswcSXi5Qx/B05/s1oLljleM55qhRkaxl8FnDge5WuwFRhqVunXcJ97XYIksnEPeg3CYc6zoHeo6s5B/yJGisLOB/qdTTqN1qO0qO59bdjIbMEg1nzRyzEZ1sNxoMiWHtBVGvSo9xQGkp4bb/ow2IVQz8FuT14UDVNqcpLPP//5Mlbl2Pwu8DdsKMDyRNU9sXaOdBpykuwY7lK0RUYC5I=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,40 +92,95 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-If kmemleak is disabled after reporting leaks, the metadata is kept so
-that the report can still be read, but kmemleak_free_enabled is cleared.
-kmemleak_free() then no longer clears OBJECT_ALLOCATED, which the report
-checks under object->lock before hex dumping an object. Reading the
-report can therefore hex dump memory that has been freed, or unmapped in
-the case of vmalloc and percpu areas.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm/damon: core filter runs before access pattern in
+  __damos_valid_target()
+- [Low] mm/damon: commit message misstates parameter added to
+  __damos_valid_target()
+- [Low] mm/damon: redundant damon_sz_region() assignment in
+  damos_apply_scheme()
+--
 
-Skip the hex dump once kmemleak_free_enabled is cleared. The callers
-hold scan_mutex, under which kmemleak_do_cleanup() clears the flag.
+commit 65ff401f1d42c531dc70b0b39a702a59a8905c6f
+Author: SJ Park <sj@kernel.org>
 
-Fixes: 74341703edca ("kmemleak: Report previously found leaks even after an error")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
----
- mm/kmemleak.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+mm/damon/core: apply damos core filter in __damos_valid_target()
 
-diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-index 9c2d01fd4113..0fd3ea174367 100644
---- a/mm/kmemleak.c
-+++ b/mm/kmemleak.c
-@@ -311,6 +311,13 @@ static void hex_dump_object(struct seq_file *seq,
- 	if (WARN_ON_ONCE(object->flags & OBJECT_PHYS))
- 		return;
- 
-+	/*
-+	 * Frees are no longer tracked, so the object may have been freed or
-+	 * unmapped. The callers hold scan_mutex, under which the flag is cleared.
-+	 */
-+	if (!kmemleak_free_enabled)
-+		return;
-+
- 	if (object->flags & OBJECT_PERCPU)
- 		ptr = (const u8 *)this_cpu_ptr((void __percpu *)object->pointer);
- 
+This commit moves DAMOS core filter evaluation into __damos_valid_target()
+and splits out damos_access_pattern_eligible() for callers that only check
+the access pattern.
+
+> Treat DAMOS core filter as the primary method.  Handle core filters and
+> damos_access_pattern together in the central region selection function,
+> __damos_valid_target().  Update __damos_valid_target() to receive
+> damon_ctx, to allow it access to core filters.
+
+[Severity: Low]
+__damos_valid_target() already received struct damon_ctx *c; this commit
+adds struct damon_target *t so it can be passed to damos_core_filter_out().
+
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index 2766ebec01501..b0e9325e032b6 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+
+[ ... ]
+
+> @@ -2550,6 +2554,15 @@ static bool __damos_valid_target(struct damon_regi=
+on *r, struct damos *s,
+>  		r->age <=3D s->pattern.max_age_region;
+>  }
+> =20
+> +static bool __damos_valid_target(struct damon_region *r, struct damos *s,
+> +		struct damon_ctx *c, struct damon_target *t)
+> +{
+> +	if (damos_core_filter_out(c, t, r, s))
+> +		return false;
+> +
+> +	return damos_access_pattern_eligible(r, s, c);
+> +}
+
+[Severity: Medium]
+Can running damos_core_filter_out() before damos_access_pattern_eligible()
+cause DAMOS_FILTER_TYPE_ADDR splits to break region size checks?
+
+For a partially overlapping DAMOS_FILTER_TYPE_ADDR filter,
+damos_filter_match() calls damon_split_region_at() and shrinks r in place.
+damos_access_pattern_eligible() then checks min_sz_region and max_sz_region
+against the post-split slice instead of the original region.
+
+A region larger than max_sz_region can then be split into a smaller slice
+and erroneously receive the scheme action, while an eligible region with a
+narrower filter overlap is falsely rejected under min_sz_region.  Regions
+failing nr_accesses or age are also split before later schemes evaluate the=
+m.
+
+Checking damos_access_pattern_eligible() before damos_core_filter_out()
+would preserve the previous semantics.
+
+[ ... ]
+
+> @@ -2896,8 +2909,6 @@ static void damos_apply_scheme(struct damon_ctx *c,=
+ struct damon_target *t,
+>  	}
+> =20
+>  	if (c->ops.apply_scheme) {
+> -		if (damos_core_filter_out(c, t, r, s))
+> -			return;
+>  		sz =3D damon_sz_region(r);
+>  		if (damos_quota_is_set(quota) &&
+>  				quota->charged_sz + sz > quota->esz) {
+
+[Severity: Low]
+Is this sz =3D damon_sz_region(r) assignment now redundant?  sz is already
+initialized to damon_sz_region(r) at the start of damos_apply_scheme(), and
+nothing modifies r in between now that damos_core_filter_out() has been
+removed here.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203150821.7302=
+76-1-sj@kernel.org?part=3D2
 
