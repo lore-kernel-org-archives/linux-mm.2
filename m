@@ -1,150 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4059D606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:09:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ABF9E606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cXZx3BEa;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cXZx3BEa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/hqGHNg
 Received: by kanga.kvack.org (Postfix)
-	id C12F26B05C5; Thu,  3 Dec 2026 10:08:40 -0500 (EST)
+	id C632C6B05CA; Thu,  3 Dec 2026 10:09:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC2D36B05C6; Thu,  3 Dec 2026 10:08:40 -0500 (EST)
+	id C12FD6B05CB; Thu,  3 Dec 2026 10:09:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A8B2F6B05C7; Thu,  3 Dec 2026 10:08:40 -0500 (EST)
+	id B02716B05CC; Thu,  3 Dec 2026 10:09:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 71ED56B05C5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:08:40 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 55C84C0769
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:39 +0000 (UTC)
-X-FDA: 85503003558.09.8841AE7
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 2F56118001E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:37 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=cXZx3BEa;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=cXZx3BEa;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf16.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.130 as permitted sender) smtp.mailfrom=pfalcato@suse.de
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 89C316B05CA
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:09:37 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 21F4B40732
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:09:37 +0000 (UTC)
+X-FDA: 85503005994.20.7AA9904
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 7BBF6C0011
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:09:35 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="A/hqGHNg";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796310517;
-	b=Uy8ZdREX98Y8fTFHlpheHaA+NZX05F/Is3/4BJhda3fW9TrlSKNisO5DldcfphnbqNLY2G
-	SRjqOAkCf3LiwdKxFpGiXrtc7QdaSAtgMheHtLAD51HeBcBY0wZJRRTbezvtLMlLeI5Wbb
-	DwRh7GDtpVfJjwJKJL3/tOgDGKAtjRs=
+	t=1796310575;
+	b=LhyE4Ev3OTKnmeT6EZscvAk/PqmArjw0Le+3ep6+xX6ONBX2C2ODSoNjo38Tr0wrDpZkez
+	5QBd5puYke6LDIlVblwkW6FpXRvK4lts2VmfjoUoWeoJKNqMElz1i5saXcwMUzY/64dxPU
+	NcErENzxppug2Kl7+SHBfZA3hGe4/Ys=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796310517;
+	s=arc-20220608; t=1796310575;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=Aj2c584I2OXVuizVToVvmnnU1Fy4lTEPbA/T0cc55mljHpGn7VWl9XEXcKazMnqDkn3pgR
-	MD1maP0/59us5M9cE0A7nuXBaB7fvG0zrixoYOC50YxfM5xFQTIlRKhqYlQkyAPKO01zEK
-	PWrFuz+/t2ySJbSwqX3/3J7dSn09gA4=
+	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
+	b=8gkbIpfyMW8tGolCVIvUSnc7q/S77ya1sgbzn7akY94kNInd9bCiX3iRqVfK7UItyfBWdQ
+	un9YWPfhF34AUOXDVoaOFmxU5EYOoWGmitTCCYqvEwIX7VIy07KqB9A1qoL+FZkbTe75yi
+	WTDF7BkdHw/FTQ+M+/uUe5+vh/eXduI=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=cXZx3BEa;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=vlgJub6H;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=cXZx3BEa;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf16.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.130 as permitted sender) smtp.mailfrom=pfalcato@suse.de
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9675C371AE;
-	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796310515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=vlgJub6H7LB9F/HtzXdc+9Vuu6Z0oBWVHVqaic3UJMXCdkItzDODChdp83m13QFIptXbPK
-	YdYL3WVZkGV5nEk6ZdR0GhNxELJi9hS65v1YU7nhMfcYbu6cO2PXHQO4t4AHlP3MS6lSmy
-	L0sU8udEj7Vw4y9uRxR3mpOeu6Km0Rk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796310515;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=cXZx3BEag3cPoxV3nnltuyLKvaNNQsG0NsH8zGPLA07ftQHY9oBe+pCGWdMeABOREvTls1
-	Wf9HWo1J96KZBVDw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796310515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=vlgJub6H7LB9F/HtzXdc+9Vuu6Z0oBWVHVqaic3UJMXCdkItzDODChdp83m13QFIptXbPK
-	YdYL3WVZkGV5nEk6ZdR0GhNxELJi9hS65v1YU7nhMfcYbu6cO2PXHQO4t4AHlP3MS6lSmy
-	L0sU8udEj7Vw4y9uRxR3mpOeu6Km0Rk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796310515;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c411fGO0Ar+1iUHdmvJj45UtVqxAm5CG0ln+rVn3gzM=;
-	b=cXZx3BEag3cPoxV3nnltuyLKvaNNQsG0NsH8zGPLA07ftQHY9oBe+pCGWdMeABOREvTls1
-	Wf9HWo1J96KZBVDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 12C3B134F6;
-	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id OMq7M/GFEWsRRwAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Thu, 03 Dec 2026 15:08:34 +0000
-Date: Thu, 3 Dec 2026 15:08:32 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Jann Horn <jannh@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
- MADV_DONTNEED
-Message-ID: <axGEZylbb6Xx2sbT@pedro-suse.tail5790ac.ts.net>
-References: <20261202102818.1317130-1-alex@ghiti.fr>
- <axBclzdTGie9Szz2@linux.dev>
- <CAEmasaW1OYAiUaeDHXzK+sxsD_bPFD1wo-+dPLJ4BzNffABkmA@mail.gmail.com>
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="A/hqGHNg";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E9E7D609E2;
+	Thu,  3 Dec 2026 15:09:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E481F00893;
+	Thu,  3 Dec 2026 15:09:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310574;
+	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=A/hqGHNgfAsy+XA+u0DZ7GXCRnkQ1BdWxQO5UEayFhq7RbCarFFNbB3e5h/cmHcx7
+	 uNKnRgSUSz0gyEFxxqNUHeGpm3TRHhzyNp5qluPmiuYRGdeig5ZUQEW28EeBDJLSJK
+	 V9rk8PmAySHmJ9rkNjmFQkcZqP3wYQqB30cK2Rri5vE5KFtEPcvTKGTcFdKmtHgUld
+	 bxGsqKfMqPSIkHej02QWCJpkD0F4FjVFlJW/7lxPG/2jugvRPg5c/tBKG9QOrX2IcT
+	 ruCqE7YWln1pe9PkZvmwcfwaKjzuJHWRHnzrXH/wDCcUAze0FeFglCbATPPblrTppc
+	 Nm5FZkSnAyZvg==
+Date: Thu, 3 Dec 2026 15:09:24 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
+	selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
+Message-ID: <axGF4UXgFUXe6YHC@gremlin>
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAEmasaW1OYAiUaeDHXzK+sxsD_bPFD1wo-+dPLJ4BzNffABkmA@mail.gmail.com>
-X-Spam-Score: -13.30
-X-Spam-Level: 
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 2F56118001E
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: r533xt9qbj98wibwqzbsfi4exyqutiuc
+In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+X-Stat-Signature: ygoti5j5keri58ymkpwipbi5ak5xnp97
+X-Rspamd-Queue-Id: 7BBF6C0011
 X-Rspam-User:
-X-HE-Tag: 1796310517-50255
-X-HE-Meta: U2FsdGVkX1+tIcVl0vZEP1LAHazJ7+n9cZ+HuZpJmuLpzHj+Zt29SOrUUgeZTlkVrpRkT1kHSJA4PJqpKCMC5e62tebS7NrEv1OL0TN2kcMeY4V/V30V7js72PqGbqa5CnotoNYNn1HqtQc97oWHveGXS/MtQUqp+IMaPF6mmmhl0ai18MhMwusl1z4EOJCIezh9DdoFPRj1SHA9f7h6mUOytXovGRl/k4WG7/s9b3loNo6a1gJTEu1V+Kzf4IQGwlw0ujgcSZ40OJ18eNuAGP9ei1YGbrOOZtuJ7oR3zC+m/mQX4ZYdV+5CyKiSW+ie+6FYQvRhyDF9CgSJpENNLVfpxjOlVV4ZQoQgpyAusxrXZVp3YR7zSQDT3A2d6zT/siZV12n/JHYWLD37dpjlT38hQujJ4mA/4Vwz4tQHVmJFAx0ladwgmfy+5GJgcN7dzHB2b0YgaGknqqfccExH+t81Xs9Ftfaq4kSMpAeZuGLAHNT8xY07hplj/t7SzNNtrKpW8QArtDIM8XWGX5BU+3kFbwkRuX9jP2bdStEbaug6A8EuAp0cIE7dczyG4gnbgua32xUIrzTPTd97N7RGJiDE/hTpwlisESYQYU3Zi6FV0irXHORTY8uROiDA0RoP9ncGNyYKKXAhpwdJ1WpnohQFytbmxNNF5f9NojGBs4KLnfk/LbXRH5JmW0MgiJiZlxccAM/OxyQVmmvZbohKI5hA3xxLxdPce7VQjKFQJ2yXW1/c+g6A+r2aCoiX4MdKQRlP2ryjgxzREKQRgppLfP30ek5ql55XiPLmZujxd3IgM7vtd4rSZYFf3yqG/iELlEykaFXtkH5RR/9ZTvUx4pHVVSUCHpFv2/kYTIhOGpiz26wTyi9WhhxnJHQab2EZPKRv4hmuszr/ICAChvu6Iyicfoy/0jQxQXHN4NUz3J5ZwY2N1197ZtlF2iIqpKj6+QLJWNFY5Ulqd0rWWbZ
- 6uqv/6I9
- aPR5u0pOqauaOth0xObkfaAZiU3f5matIqpAlmoCWZ1I9EG4sIy9MHVDVejoatNdnJwvIZm/ITB9TeTpP9t3yUl8hDOkNjmCSWglTU6BHQPWQcMwNxlXi09s6x1q1vQ1wGI85P55RBFd1WNek6TmnVFKM5qq40bV3PrBmspFD27pChoKgyKfvWbWMfR1zSv0FMEFAVcQRbER73B9SxxQB20PjKU62bv0y0OhMMgyuvMM6NqDP4+3vr2ogzX+nLhRNWUVgIqZA76ljDx6ZsN35xsO2lC+CpUl+Dn3qRTJYxNvck0v52OATRh9v2lAy3xuDU0ZA4f/x0iKrTcJSblCEZHGA/kaoKxxsxE7U4HnPq7wF7WWBFUOvQ8jGrt/UW9Zr2HdLD1peZpiZ3i6r3Zpq06Cik7FnecdHuXetj3dAM7mA0JcnJe0oqA9wxgC1f3RsTMOtc9mqZIq9gaOFRKc/VzapvQWeug/soW3+I9rhCM3Ogd71Klxuujlz1Sd2ERhpzQTn0OvRWscXqlw49q6G5QwW618yqwa2JT/psrTG85oEIjkipVwsKYTdsrfVCJOjlZ11bt7K8roJSZbUvt985kuW5SmIJ717SmLdKfvzCGsWrJQ=
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796310575-147550
+X-HE-Meta: U2FsdGVkX1+HQVcxUuud/X6bkFXB6sMLLIF07zpFdRGA1bCxG+a6n7snDEUml8nWTTE3KImaHvD7ij4ZjXVt/NqXYJUIctTlzxl+Dn3X39KXr8vJ7I2sIZwBXYZFNwIP524b4+K479ZSFevHEr/XNEG0Jy35qctY7oPN2WFP2WZ9KoO4FfD/SuQCDJXa8/qlSjVRFafi9p3TkLCTsEL2bRITXotYV2KUdEbEiWKVHvQrmL5rD1BJXq27hnJ8f6/uLRpN0Mk7uLuiKPHiOcXhuuIdSUlTi47vQffsOPXFzW4lGy2C0+FGsRg7ygugb/oa7VqiY6My74zbRmVV2b4EFY9Hp8en85zsV4LoY5zJXnSqk4PKTM/LprJZR0F1D5ninU0FjnQuOrcFMUPWHZQB0YNlAO2t3oTryQ15Cf/pSGY3C1moiQ3EPjFklWnj98hHz4m2B+R59GCB82251A56IPxoPQzPPwYKA7aT9gRAGCPbvcJzUOtCZQ5TDY9zIQ8MYJ7Kcblx40lGSwz4cvZA0PK5sBVXeyKg6xKtrWt8uhBFSVyCtbR4TvkCus22Elp8s5uJro9tF2M4pwwApvhup8joO9peCLq2i69Unq3/kaA1ms72SNqJJ2C+1+EAhlwqFIuVc+mixF+LOfnajHTDA5cfAvdJCblstzszVega5AfFlww34VTinNSGIbU0+TMFJ4Y3pulE4ElauCgHq0qjVbcST0bwNRXmcu3Qd+LledLOMPGXATAtbkDDf3Q+cyqj/I7wZSEVXW3Fj6TnXdE8V9IFDmyhVCRvcuT2vRxE2TXKc5pNblqpKhZkDKgmsDSOUYZyvd+4FmJ9ayCEBToXkSfbrHnAjAMT5r+J4NAjCCTV0iU12dwDAqY6yq/cXHXck5nU1zx15+S/M8Nq6OXQERLUSZyQG+xSEdFiBV/nYdPWfNwMJONAHaW7hGQsHA5dzVawEQwwFzCnVPBJC/f
+ HALwrxeh
+ 8UNtZ0x6636RaI41ElgjRvDizfEhGEMGgAV+dFlGmOdC55dq84FYNF4zxfiwEhAOuqHeJw4qNJ61MnvXxONl5L8GRMW0egu80a5SuL20RHFAUabu8fXePnb8ML+lKC1ntPfmugs+z44rtnF/TTJ9fX1Uz7UwH1O6ALyGimNOUtEZGo7r9yC5Sw5/B3mCYxjUE5BGoJcwKQ1FxP3R0rG1aU0itGqzimDVPUwprrnYBKsztSji4yeI2hVs3ZnOOwmXozAFBXIS5SoHoRB2nsSZd0ba1EYeusxw9DURsK6x7H10Ysx/13yBXhr7F9S+UFSCrX1fzQBg1H9HoSRU6ykiSbUWoqw0rDAc1Sb7RKQp06WRMX5cE468jE3527Z9LSihuRL23zV0dnOAdkLYZeg+VRgdF3kaxWldKnbqhCEccqBxu4OvRIkUgIcRITLUeFFfoDjy4GIG20Y8wdv1STA5FRUHbTYwFXDRI7ZNGEH8lCgXjLKRhbmw0PLHHuaboodDL7F9qNBTdT+PjnRTZKVqPr/2MiLvV4pK5o37P9PoAF0Mzawnd3FEB9YkWrJ4WYbC7EiNlW7ud2dXgkQHEf22TmPVciJZXnQ8E6Zhv
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,58 +107,137 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 03:53:08PM +0100, Alexandre Ghiti wrote:
-> Hi Shakeel,
-> 
-> On Wed, Dec 2, 2026 at 7:04 PM Shakeel Butt <shakeel.butt@linux.dev> wrote:
-> >
-> > >
-> > On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
-> > > MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
-> > > the PMD and zaps the PTEs of the range. The THP itself is not freed: it
-> > > stays allocated and charged as a whole, now partially mapped, until the
-> > > deferred split shrinker splits it under memory pressure. Until then the
-> > > process has lost the PMD mapping, and the TLB reach that comes with it, for
-> > > no memory benefit.
-> >
-> > Isn't the actual problem higher and unexpected memory usage? Application or the
-> > malloc implementations do madvise(MADV_DONTNEED) to release memory and expect at
-> > least decrease in RSS. Why not fix the cgroup memory usage as well by
-> > synchronously break the THP as well. See
-> > https://lore.kernel.org/all/20211120201230.920082-1-shakeelb@google.com/
-> >
-> >
-> 
-> The memcg charge is not the problem I'm facing (though it exists!). My
-> issue is that the allocator leaves many partially mapped THPs, even
-> when that memory may be reused soon after (which userspace can't
-> easily know), and the TLB benefit  goes away.
+On Thu, Dec 03, 2026 at 01:33:24PM +0100, David Hildenbrand (Arm) wrote:
+> Uprobe writes breakpoints and updates the reference counters of SDT
+> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
+> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
+> "struct page".
+>
+> However, valid_vma() and valid_ref_ctr_vma() never excluded such
+> mappings. For example, cramfs XIP file mappings use either
+> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
+> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
+> enabled before such a mapping appeared fails with -EFAULT as well,
+> leaking the uprobe.
+>
+> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
+> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
+> the VMA flags, assuming that a trap instruction in a VMA implies that we
+> installed a breakpoint there. But we never install breakpoints into
+> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
+> trap instruction at the offset of a uprobe, executing it in such a VMA
+> will find the uprobe, and instead of delivering SIGTRAP, we let the task
+> loop on that trap instruction forever.
+>
+> Let's fix it by only considering VMAs managed by core mm, using
+> vma_is_mm_managed().
+>
+> Move the existing VMA flag checks in valid_vma() into a new helper
+> valid_vma_flags(), and call vma_is_mm_managed() from there.
+>
+> Then, check valid_vma() also in find_active_uprobe_rcu(), and
+> valid_vma_flags() in find_active_uprobe_speculative(), essentially
+> reverting 83e3dc9a5d4d.
+>
+> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
+> valid_vma_flags() would be wrong as we don't need exec permissions.
+>
+> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
+> covers VM_IO mappings as well for anything we would probe. For example,
+> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
+>
+> This has low urgency and is likely not stable-worthy.
+>
+> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
+> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
+> Cc: Andrii Nakryiko <andrii@kernel.org>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Reported-by: Chris Mason <mason@kernel.org>
+> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I would say doing a madvise() *at all* is silly; at least every time a range
-is free.
+Looks sensible, but obviously defer to the uprobe folks, so:
 
-> 
-> If the allocator stops purging hugepages that are only partly free,
-> the THPs stay intact (along with the TLB benefit) but RSS grows
-> noticeably, which is also unacceptable.
-> 
-> So what I'm looking for is a way for userspace to tell the kernel
-> which parts of a THP are free, so that the kernel can reclaim that
-> internal fragmentation when the memory is actually needed.
-> 
-> But since David says MADV_DONTNEED means zap, I'll try something else.
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-MADV_NOHUGEPAGE? But that requires a VMA split, which sucks. I had the
-idea (from Kiryl IIRC) on my post-LPC list that splitting off these
-hints onto a separate tree (freeing us from VMA splitting) could be a
-good idea.
+> ---
+>  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
+>  1 file changed, 20 insertions(+), 10 deletions(-)
+>
+> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+> index 6015289fd92c6..a6c178f99ea11 100644
+> --- a/kernel/events/uprobes.c
+> +++ b/kernel/events/uprobes.c
+> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+>  	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
+>  }
+>
+> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
+> +{
+> +	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
+> +					     VMA_MAYSHARE_BIT);
+> +
+> +	/* We can only write breakpoints to mappings managed by core mm. */
+> +	if (!vma_is_mm_managed(vma))
+> +		return false;
+> +
+> +	if (is_register)
+> +		vma_flags_set(&forbidden, VMA_WRITE_BIT);
+> +
+> +	return vma_test(vma, VMA_MAYEXEC_BIT) &&
+> +	       !vma_test_any_mask(vma, forbidden);
+> +}
+> +
+>  /*
+>   * valid_vma: Verify if the specified vma is an executable vma
+>   * Relax restrictions while unregistering: vm_flags might have
+> @@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+>   */
+>  static bool valid_vma(struct vm_area_struct *vma, bool is_register)
+>  {
+> -	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
+> -					     VMA_MAYSHARE_BIT);
+> -
+> -	if (is_register)
+> -		vma_flags_set(&forbidden, VMA_WRITE_BIT);
+> -
+> -	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
+> -		!vma_test_any_mask(vma, forbidden);
+> +	return vma->vm_file && valid_vma_flags(vma, is_register);
+>  }
+>
+>  static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
+> @@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
+>
+>  	return uprobe->ref_ctr_offset &&
+>  		vma->vm_file &&
+> +		vma_is_mm_managed(vma) &&
+>  		file_inode(vma->vm_file) == uprobe->inode &&
+>  		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
+>  		vma->vm_start <= vaddr &&
+> @@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
+>  	 * that whatever we speculatively found is correct
+>  	 */
+>  	vm_file = READ_ONCE(vma->vm_file);
+> -	if (!vm_file)
+> +	if (!vm_file || !valid_vma_flags(vma, false))
+>  		return NULL;
+>
+>  	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
+> @@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
+>  	mmap_read_lock(mm);
+>  	vma = vma_lookup(mm, bp_vaddr);
+>  	if (vma) {
+> -		if (vma->vm_file) {
+> +		if (valid_vma(vma, false)) {
+>  			struct inode *inode = file_inode(vma->vm_file);
+>  			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
+>
+>
+> --
+> 2.56.1
+>
 
-Either way, you still pay the system call, which still sucks.
-
-*Something something *transparent* huge pages*
-(I didn't have time lately to work on this :/)
-
-
--- 
-Pedro
+--
+Cheers, Lorenzo
 
