@@ -1,99 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8E96606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 00:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B64C606A332
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:06:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nJ+yM/k6
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=e1ibTI++
 Received: by kanga.kvack.org (Postfix)
-	id F10476B05B4; Wed,  2 Dec 2026 19:56:16 -0500 (EST)
+	id AB9636B00EF; Wed,  2 Dec 2026 20:06:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EC1126B05B5; Wed,  2 Dec 2026 19:56:16 -0500 (EST)
+	id A6A3A6B05B1; Wed,  2 Dec 2026 20:06:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DD6A96B05B6; Wed,  2 Dec 2026 19:56:16 -0500 (EST)
+	id 983166B05B2; Wed,  2 Dec 2026 20:06:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C33726B05B4
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 19:56:16 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 6845AA7834
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:56:16 +0000 (UTC)
-X-FDA: 85500855552.11.7E30EB0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id D56CB40006
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 00:56:14 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nJ+yM/k6";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 7117B6B00EF
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:06:48 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DEB4C12050A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:06:47 +0000 (UTC)
+X-FDA: 85500882054.17.E0A1ADB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id F38E610000A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:06:45 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=e1ibTI++;
+	dmarc=none;
+	spf=pass (imf05.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796259374;
-	b=8W3dN5Cra4C2I+BEAKQ7aznCLJLvzDDnlJOowxskoLeDMT7bjNViDS233rWdTuNCup2+Xx
-	7tvhrJSgDQfuPcuDA+OD/2kBlU/sMSBSIAl3AO940Gcq+G2n9/bp93/W4moWKitpDGSDz7
-	fZ4HaY9oTZPzatdebo6qUCd+omdDwnw=
+	t=1796260006;
+	b=x6CefbV7BCNOB8SQ6pANhMRXqciXmESzfvzJ6DjLgke02bOL7HO2ji/zs4d/Xjr7W2HG2C
+	UBP0SysA5bjVACfCvonISBVeRL6tflQ4ReDD3vXaStFOjK4jQp2/4JFPK4jCpHhNwj87VK
+	Wp6L7s/2sxBa0SV6IGZ04aL6X6gPFjI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796259374;
+	s=arc-20220608; t=1796260006;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/Hmbv5bjicKtHjSaccMVELC2wU09Oa9RTDdohJOpPkU=;
-	b=xUqlrldxq7UsBTZXwL1G0WuLI+LXWxhnsV5gjIW0qZx/OYdFfmE99jt3C2tneKNtU0T/4K
-	ttCIUv+0RmI/fdbdmv5LVpZw+qKV1C7gz2ariWZ6+0gRk4XAJ16rC2DHfTEB2rlFWEtvhu
-	h8cBGVYFi8p6hc2QfGwHlmqP/ooJJBY=
+	bh=7XtWoIxKRGudumMFWLlctB0LO8dhnEb/FUElp17EvwA=;
+	b=TgIQvxN5FzQ9BkzZOXRkXiyEcqIwj1VjTTAHdEMIkosjn0iVLTr/zlL8RtxkywHViL/IBw
+	TgIfTs+BxglUjsY3iPYTNezJXKhSUk7trCeYBoUFKpJicn+1XSoq3Vrwo25pDqnTijsRyk
+	s9+hc+JZKhFcXjv/dOlA2f9bBO/A4ng=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nJ+yM/k6";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=e1ibTI++;
+	dmarc=none;
+	spf=pass (imf05.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6BB4D61126;
-	Thu,  3 Dec 2026 00:56:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7C911F000C1;
-	Thu,  3 Dec 2026 00:56:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796259374;
-	bh=/Hmbv5bjicKtHjSaccMVELC2wU09Oa9RTDdohJOpPkU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nJ+yM/k6MjMaSlhG0wvoNE13so3FzBKOygxqIYr5HMZiBxvD86MsG4ZZE1LcwgBec
-	 K53hLtY7RZET+bxomiDAwbAKLz7viVB+DYPniTMYI1O5lARLTrn496c35ywTA1+6EK
-	 eDAkbShdrs9h5oN5pcVrSdWdr9JSkK2sLGyDOYBDupjsqhXY7GXEIMZ8TopGPQSulS
-	 hiCy3BXhCmWswxEgOEwcjIoo3OXB/FKyYe59CWVvvEhGuz8toGT6xBwMrnjo9OC/8A
-	 15VlUc5q7/upZjWu3RVit4SYYULLZYRnNkD93x7KE70zdHTqjugrPVzLFRZ1OG/IuE
-	 LrHB6KNoHaoZA==
-From: SJ Park <sj@kernel.org>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 0/3] mm/damon: treat DAMOS core filters as a primary target selection method
-Date: Wed,  2 Dec 2026 16:56:06 -0800
-Message-ID: <20261203005606.1139214-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202151518.618069-1-sj@kernel.org>
-References: 
+	by sea.source.kernel.org (Postfix) with ESMTP id 307DF41A76;
+	Thu,  3 Dec 2026 01:06:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8B41F000C1;
+	Thu,  3 Dec 2026 01:06:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796260005;
+	bh=7XtWoIxKRGudumMFWLlctB0LO8dhnEb/FUElp17EvwA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=e1ibTI++QLIfDPFH/YjoTUCxH0BIbdbEU7giZMSPwzwuoR2LtnZb2BF7aFjJRGgQe
+	 mQ+F1jkNda3EP0q5ErY00F0SpR1eSMlOGyC2pPJxfYra4vUqUa5iSRzpGmI8RoMDW8
+	 v23YmmUcmgdhO3+jC1YTw5MW8Lceu7x8FbviyVCs=
+Date: Wed, 2 Dec 2026 17:06:44 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qian Xiao <heyheyco@gmail.com>
+Cc: Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, Krystian Kaniewski
+ <krystianmkaniewski@gmail.com>
+Subject: Re: [PATCH v3] xarray: fix index jumping backwards in
+ xas_find_marked()
+Message-Id: <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
+In-Reply-To: <20261129235255.848478-1-heyheyco@gmail.com>
+References: <20261124213424.2224554-1-heyheyco@gmail.com>
+	<20261126190847.3064508-1-heyheyco@gmail.com>
+	<20261127222110.3755894-1-heyheyco@gmail.com>
+	<20261128191203.6d8a42b8a55809048367f903@linux-foundation.org>
+	<20261129235255.848478-1-heyheyco@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: D56CB40006
-X-Rspamd-Server: rspam12
-X-Stat-Signature: bpqauj4jrg6ybay9nk7jtam8cwbbrcpc
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 8raweoxnwwx8dimnqoha5ct49wc6w9s5
+X-Rspamd-Queue-Id: F38E610000A
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796259374-393110
-X-HE-Meta: U2FsdGVkX18ui1BzB1gWpWw0I0vUhVBftkLh4XV6v2k7R9teMdzoH9ToCdEHRD+ATk5mfQXpKJc7u1gjyv9M7TNjVqgPZI5tdToUzkA13vdXGpCa7DAW9aRmkYOGVfVW61pTcQMnuEVCBVhCImMXjoapusEU4MSA1CcTdYI0iYZ1zy6dV1kW8ngx42i9YFnDaO7UB5ZgjFgacLRRW3dlWqjPYEr69qGqi7ofQU54LETP+y4RxohhGDNUptrC8ycwI9+FJKtkhove1msQS7hIaJidCdzwlws6gA+648pluZudjBtWra8P8VyFJFCEsn7QmCQcqwhLBz6Kgn35RTfCkymiacWvj5o2S3bz6fZlDNLKPGg1csvci3TmfKzbmqyKxn87DinFyDqGFwFCEy+gGviXVA5EDTteBnTfEyKP6khUOFsahItUd/mWpBfMZj6Amt7e+dfDwB++VKhADAKh0L66D8PMBZfLk7GvSrlQic2yN3+R1+LNiHIJvILznrJpPPVjAjNcz/hhyR6uKD1IDbCzLUhUaGCTmf8oqFw5GH/8oHGu/0T8iCBONuczj5tBeTexr/3Hnr1piEsmmGlV3Sd/fZnhHPg2TOHCT1xJeT8b9Gx+6DwyhduH4/JtKDYQ3bgzuZ+MXJ2nyYwWsITX7QGGapC4yWP6sij5MJvyLJSczsT7kbbLij7cS/0Lt6cWeB/EJtUHkDK44z2K4qCavx3ctycvDxtEByuJtjEj3g2BuGRbgDi9KK4/9EuPqw3JNUQzLvLAprIpawFy79KcBMT/43T4ZLJQ13Y8H4teeM1DNNNU/3GEBJTbOIMal5R9ls28+DEMNgP153dW6nY71iGxAli/VKm1aPVgxKet0m+kivai0hJPkJL/fLH1pR9OvCtSGK+Mve9rcefrWFfF27ANXovumjEKmBZqjaUYXDmYkx8f6W1mc4azTxnWzzV89VmHYBir6+qEzWyHKP6
- C7mQBA9b
- 6+mUozs7iM1BsffbAYfSZh3JvTPN9cvSm15wl5cKp34Xdf8V1LWJYixAju5aw7ogzZA05qqpaN273BTsS8TOrih1ycAJS/CsLD0IXq4ZJgSgb4h8SDcD3XRx+W5YNXavfm2zTyOxsyTCS1yFY936imbZsQimpX/YboJT8TnZjJri/+wXSpo9YqjwZNVr5OO64my153nScLg+JDAvrnx3vzzYPJDrHLP2g/uSFRItVYO6K8vBxHBWzwXd4tUBJq2JjvDaFnkDcNMXlQm+cn/lHsl2w15dgy4oPpyN7Q5kr6XwIzO5K4oJUBTAK0uOdvsrfv7jhJwX6QyX7ZQOhkOs8wn6mu/XhyHyB/77hcG5Jhe70fikokWbLW5L+3q4guFc1sgRAJ1JEyoZozNCz31lXB7HXUPKF9GbOETbmi82OOU/6BW2T+QRe5TB00iJ+sI8ugyHPvgfC926h3kw=
+X-Rspam-User:
+X-HE-Tag: 1796260005-434405
+X-HE-Meta: U2FsdGVkX1+a/artUDoRc6A/GbPfr2KIc2DCOS3leaWnxtv4K4hSbX92LiPATQUezy14ci7qcbTTAEkYsh3PS3uLpKf2YJ2xyiVFehhjB0TEmAGscBgvdmqq0vUUFwVIS+/KHzAaMa+wlBFVrT9G+KlafgwfEWHCVx8hN2DDWxI+iNQ+bTZ0M8oMWxgRj8SgJdxYmOt4nl8kYIcqRcNm2cus0HSv5gbD24lQw3ZOwQzbrmmLevrLXnscxoDLGNxbCRuoiOyDAq4GMybGj+2xlGOQE1QhPZUGlX8eSquSGrwqARzzgh9mEcs0haAx0poLvBFqLtNhML2SiNVw1PFwHRgSeUdWT6n0cZfSrwIJgiS50E+xOKL5/rIWUueXYwozxEUGxIUG9SwcdPh4rDcXTWf1unCCg/bkKTZnY97zJv8NX8CmCpyvDX4ZP4jDirooGICBXPSZ994N166guJI7u3TSUegr6a+7gJ3RT/W8y6Re9KZmRNK2l/uo3ZwDzzl/j+Lwe+wlpBATfDkY+SQVgPlLKfUsDUqyWawx1TXheE1J2owtlNsxO3M2UZbL14WG72AtYm7hLiGhOtQ+wv8tL3rk0qR1haGgY3NkCmS+yNrf4H/yDzJMKyTguPhhTfVqLf8Z6pBRejWWlVXR4cXuPWANXdqbLvn0cZodcdu9/ZCNq3Uh6iyDBxcrHC7CdIxQ8RJXPlgmkcgQS/GMzuyNhGOIr/dclqxgVe/kQiiAhM/qK3RqFwoJudkjINEyDR70z8Xglbbj9ddqAmRzHkWu0n/5zvYfPIpSO7wrJLPvKCXo3ftcoW/SEVTW7gUQUuUwkMoa8+p9eW0SS3bIkXcR6VfWdwgyX+LaQ0caqWZ1ARqcaM2ExY4XwHQBlEjcJygeSUAFIxuhOvoiYyhPTPnvpF/G4hzl7aUO3gcRPPjEMDVSO1ETVn/qB/SpQJRzsMB6e0lDUw4TE+kO5ZIjNHm
+ X3WGolsd
+ hCFHGweg95uQIBAVEiyUtgaOAYx0BP0L+p/+MAjaj/cll7DTbaKA2/SwlZ+zcjQq7aG8SUeQ5c6Q7jyYwNkm5e2qnXfVi8D9zJqxkbYoxvR8sz4wdbwef4D6G58ZfBg4D0foqKH5A0uZ4MsgJkAMFT+sMQSAcTanHpM9CiLvgV2/lKyok8nEvQkIH1XfMw53kQgCi0s8JECDcbotOMKNt+UACotOs51DLCCqy989+xlFflI2vPgvqa9E24Bvz4J++hhlztlKlRDgvXWLNkOXJ02+wFanX2UOZPyLs/lLru3+Mr63EiyGtlSEbXKOr/BPs1dX44X68TURwzHa5P24YSxeBbnT22oF66M00TGkAduEILpsSWwQrFiVjNWEtzX5RAXRJfLJ865IhpONI6HlJpSOD6l4PtsRfnOO2v99UDuPrtvF58d5ySkhFZqKPUK2znUVTMQDj8rRYDcGfIy2rwctgbCl1RWx7mav4TQpdPbzW8vtPWNq/NsF15g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,25 +98,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed,  2 Dec 2026 07:15:14 -0800 SJ Park <sj@kernel.org> wrote:
+On Sun, 29 Nov 2026 15:52:55 -0800 Qian Xiao <heyheyco@gmail.com> wrote:
 
-[...]
-> One consequence of this change is the behavioral change of
-> eligible_mem_bp DAMOS quota goal type.  It was ignoring core filters.
-> This change makes it aware of core filters.  It is difficult to imagine
-> real users that depend on the old behavior.  And the new behavior is
-> more intuitive in my opinion.
+> On Sat, 28 Nov 2026 19:12:03 -0800 Andrew Morton wrote:
+> > What is the relationship between this and Krystian's identically-named
+> > patch?
+> 
+> Thanks for taking a look. Krystian's patch is a4e667346a8d. It only
+> changes xas_find(). This is the same fix for xas_find_marked(), and it
+> doesn't touch xas_find().
+> 
+> > The kernel was not built.
+> >
+> > Well that isn't encouraging :(
+> 
+> Fair point. I've since built an x86_64 defconfig vmlinux
+> successfully, without errors.
 
-Ravi found there are users who depend on the old behavior.  I will [1] post a
-new version that keeps the old behavior for the quota goal type.
+The bug is legit and your patch (after fixing the Sashiko thing) fixes
+it.
 
-Andrew, could you please drop this series from mm.git?
+I'm struggling to figure out the userspace impact of the bug.  It seems
+to be minor.  afaict it's
 
-[1] https://lore.kernel.org/20261203005328.1139049-1-sj@kernel.org
+__folio_mark_dirty() -> set PAGECACHE_TAG_DIRTY
+
+WB_SYNC_ALL or tagged writeback -> transform PAGECACHE_TAG_DIRTY into
+PAGECACHE_TAG_TOWRITE
+
+writeback_iter() -> start IO on PAGECACHE_TAG_TOWRITE folios
+
+concurrent split -> uh oh, this makes the marked scan of
+mapping->i_pages move its xas.xa_index backwards.  This can consume
+background writeback's page budget before it reaches later dirty
+folios.
+
+I could reproduce the backward jumping in test_xarray and in a kernel
+module scanning a real tmpfs page-cache XArray.  The module set
+PAGECACHE_TAG_DIRTY itself - I couldn't reproduce the
+writeback-didn't-write-enough-stuff thing in actual testing.
 
 
-Thanks,
-SJ
+It turns out that there's more to the world than mm/, but Token Taxing
+Terrorist couldn't convincingly find any other xarray users which are
+impacted by this.  DAX and memfd are "maybe, possibly".
 
-[...]
+
+I've temporarily turned your patch into a series of three:
+
+1: add the test
+2: add your fix
+3: add a (needed) -fix for the Sashiko thing
+
+I like to stage the test before the fix for simplifying the
+test-without/test-with testing.  Shall scrunch everything
+together later.
+
+
+Sashiko -fix:
+
+--- a/lib/xarray.c~xarray-fix-index-jumping-backwards-in-xas_find_marked-fix
++++ a/lib/xarray.c
+@@ -1544,8 +1544,10 @@ void *xas_find_marked(struct xa_state *x
+ 		entry = xa_entry(xas->xa, xas->xa_node, xas->xa_offset);
+ 		if (!entry && !(xa_track_free(xas->xa) && mark == XA_FREE_MARK))
+ 			continue;
+-		if (xa_is_sibling(entry))
++		if (xa_is_sibling(entry)) {
++			advance = true;
+ 			continue;
++		}
+ 		if (!xa_is_node(entry))
+ 			return entry;
+ 		if (xas->xa_offset != get_offset(xas->xa_index, xas->xa_node))
+_
+
 
