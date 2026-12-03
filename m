@@ -1,111 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CCF9606A681
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 559A1606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UuYSWd9t
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cq9AxsHZ
 Received: by kanga.kvack.org (Postfix)
-	id 9FF146B05C4; Thu,  3 Dec 2026 09:24:20 -0500 (EST)
+	id 8789C6B05C5; Thu,  3 Dec 2026 09:24:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D6566B05C5; Thu,  3 Dec 2026 09:24:20 -0500 (EST)
+	id 850956B05C6; Thu,  3 Dec 2026 09:24:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8C58B6B05C6; Thu,  3 Dec 2026 09:24:20 -0500 (EST)
+	id 765F76B05C7; Thu,  3 Dec 2026 09:24:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 6B5FE6B05C4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:24:20 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id F307F406D6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:24:19 +0000 (UTC)
-X-FDA: 85502891838.20.F42D6B5
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
-	by imf04.hostedemail.com (Postfix) with ESMTP id C871C40004
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 50FCD6B05C5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:24:23 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9413912071E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:24:22 +0000 (UTC)
+X-FDA: 85502891964.12.BF5F0C5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	by imf19.hostedemail.com (Postfix) with ESMTP id D37FE1A0018
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:24:17 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=UuYSWd9t;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf04.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.253 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=cq9AxsHZ;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf19.hostedemail.com: domain of wsw9603@163.com designates 220.197.31.4 as permitted sender) smtp.mailfrom=wsw9603@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796307858;
-	b=Uuxws2++pq82AD7PAgzQl8cQNaenKaAmbvsbCSvyKc0dLeacGa2IzPKvAP+1B3J0V/hv4i
-	ILMpHIAS9wAnTlJ30tYaw0XT/5ZLZdtWrOvjcY2FOpnlkg/PgW0v6aiwfw2t0h035zKpsA
-	l49OENs3OeqjwD6kWlS6pKDAYFlI3RA=
+	t=1796307861;
+	b=rR4lSwTGnLkkOXMnpf/hKltTRT2OuK9RVexWJLdKPAg/8GE5ZRHj0PVz7ixWBnTiutFee5
+	ue/iqcnBoesij3b5SngcEQYPMNg5vv5GyDon62X6R+d5VWicz9R3WA0cKYkvzFGvSbvMmu
+	PmIH8BSGW++YFPsOrpENz7qKHvWrgiI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796307858;
+	s=arc-20220608; t=1796307861;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gLYOESdoL/cn1EiAYGFvqilMJ7+3aTM2MUKNI1t8sqE=;
-	b=XlTPbKhuW+7yyaFALq1V1Zku7voipU3QDZad/003Wu/ejVY3WGfMD2S2lFaHaUVxRXuGvF
-	IYDFd+2o0oGi7B9ERFxVnrmU/+0A5yrYXubmALoFefamAompkymKR0J6CX9SG74PFfU42K
-	3hCBPmWbAJdJjPPyCQ98WGv+9jkCMeo=
+	bh=l+gJAoWZBbyB4eXYYo7aLSksZY83NtOOBd6WiG0Gckw=;
+	b=WOFlIVjhsTr38yZg/WGGLjRwSwjdh0BJ/HWXJgngWnbMZmoytrjPT5xcbT7T83Z7gG33CH
+	bSjXLDLjlMvbIKUbBCxLf4n4jwWUI0Rq9RV3sdIyzIaY71ZnlGEbqhWMljwWndisxJf3Dz
+	FcsJVIeWfifLQHx45hUvAdTMwH/Vdzs=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=UuYSWd9t;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf04.hostedemail.com: domain of hao.li@linux.dev designates 91.218.175.253 as permitted sender) smtp.mailfrom=hao.li@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=hVHv5lioG+qAM81vcxLTYIzQl+XxNBUKON57kWR4JOw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796307856; v=1; x=1796912656;
- b=UuYSWd9tZKX+faLKNL+egNGEjNykk8Pqy284o4kWzdIEx3VoOBhpYMvLJwpJzqgNfu6XdGKO
- oV85fYKweFdowDx5OQsCsWRfQiRs5q8Wn+fHaFPJ4ufznJK7ZlXFplBrdBwUe8HZrecAlJnw0Cf
- Zr7Dcj2A7ALDEwkl2OzKD2Ow=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 60fb58d5e2863311;
-	Thu, 03 Dec 2026 14:24:16 +0000
-X-Mizu-Trace-ID: 60fb58d5e2863311
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:23:22 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 01/14] mm/slab: allow passing
- SLAB_MAY_ACCOUNT to kmem_cache_create()
-Message-ID: <axF7BPbiK5sYwJpK@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-1-7c680f02a734@kernel.org>
+	imf19.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=cq9AxsHZ;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf19.hostedemail.com: domain of wsw9603@163.com designates 220.197.31.4 as permitted sender) smtp.mailfrom=wsw9603@163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l+
+	gJAoWZBbyB4eXYYo7aLSksZY83NtOOBd6WiG0Gckw=; b=cq9AxsHZchiHMJtKFv
+	3/4kFBB7KS75/jYadeCKIJSQk88dMvVF/1bM0xYDAQHt/yU3WcPd+4l7tsGKYvnu
+	/zd0CzQk65oTzN3txFOkxRucLH3odHqbFp0xi44herr8tureHOFUz47OT3KLVLSo
+	CkP6iKf1feIq6TBUbSd2x9PJs=
+Received: from wang-MACHR-WX9.. (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wB3Ps5mexFrJSl9Lw--.28678S4;
+	Thu, 03 Dec 2026 22:23:49 +0800 (CST)
+From: Wang Wensheng <wsw9603@163.com>
+To: vbabka@kernel.org,
+	hannes@cmpxchg.org,
+	surenb@google.com,
+	mhocko@suse.com,
+	brendan.jackman@linux.dev,
+	ziy@nvidia.com,
+	akpm@linux-foundation.org,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	shikemeng@huaweicloud.com,
+	nphamcs@gmail.com,
+	baoquan.he@linux.dev,
+	baohua@kernel.org,
+	youngjun.park@lge.com,
+	david@kernel.org,
+	linux-mm@kvack.org
+Cc: wsw9603@163.com
+Subject: [PATCH 2/2] mm/page_alloc: Move PF_MEMALLOC warning to nopage tag in the slowpath
+Date: Thu,  3 Dec 2026 22:23:06 +0800
+Message-ID: <20261203142306.468748-3-wsw9603@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203142306.468748-1-wsw9603@163.com>
+References: <20261203142306.468748-1-wsw9603@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-1-7c680f02a734@kernel.org>
-X-Rspamd-Server: rspam09
-X-Rspamd-Queue-Id: C871C40004
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wB3Ps5mexFrJSl9Lw--.28678S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXF47GFWkCFyfArykXry7KFg_yoW5Cw1UpF
+	ZrAr97Aa95ZF13Grs3Za1v9F15C3y7WrWrGFy2gry8Z3W3ZFyUKF12ka4j9Fy8Xr95Aa43
+	XFZYy395XF17ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piku4UUUUUU=
+X-CM-SenderInfo: pzvzmliqt6il2tof0z/xtbC+RYbI2sRe3ZRNgAA3H
+X-Stat-Signature: wt46zmbxteag51smi1cjkrtmwwwnjam6
+X-Rspamd-Queue-Id: D37FE1A0018
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Stat-Signature: 4bmq9sshybpg3o5geaf3sf995urbkxcy
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796307857-352498
-X-HE-Meta: U2FsdGVkX1+altHV02B7KonzMh4eoF5Xkr7ag7qloLinNZh02eYuGPBfVMU4SvqpK5xB3s7yb4YyMsIOszEOVx0sC565nQ1GmIo0+MB9zCAq85Acm7+KuQnvimu1ngpKQK/i51vd2/aB8RCvWx72R7qGBIxCzHnNCcBpfhAlnU30BHCWXPJR6BljfJhq6myMPAjXM4+X7l6yRzu/YJVJmWGX8kylDtsEhmYZ18RiL7P9GlVaxdGkK93ven9mer60HPiN4T+y/c6G8JPIfoNeFykeflGkyqYO8yjPcOMjsBD7TBTn30zfFduvWR+kYVbhh/7dTlXbsxx7XtvXAgfG0UZi7etnoWeK2eY26/c2r8jpTEPbl0mu1U0dEI+TJyUc4PxmKty2fSGRl+AYvm4NqX58/Elm9jy6JeqmAzFxqWWJReZG6JCLQh2+G0B+gNTLvMg26FsFt8fi5e3mkUcWKXIv3VH+Ec8QQ7YSfUDrlWuQn3X34wY2xwksz57kHZWJn3hsW2xTanMEXNbAH5mEgW0kInzVGwplED2eap/+xlG1LxT2Fs9CixCTk7wcOk22YPHW05oDm6VYf90dDRC2pGN7fLVpwtSlMzaLgSXH6vq8I2+d0M5cInahbFefkUOuDEFV4kSPuiZCtYNOtygt7j0ENtfyL4N3BzCcQRGFVgA8A7p0pgOur9aKPqzgSihaxAUswwzWbiHrbbdNVqkaZ61tm/CcxF/Ejco1QfMiKJg1gCezY142gN6fRF46/lN6OaU9g9mDlrTSob9joU/XFC48L+TEhnlJiBEfcufRcGd7dYwoD98PyISbpqb5/PBgJPQ2qdDM4cUsZWTN4fQRN+R2pbckOKjhIJqRHb0bOwaLRHN7I0UmsuSUbSz6LyRg1iZAaE1M2JCZkfx0/+GVRur6X9fPiG33Vbf+LzjdXV60G9e9BWbhbChwokfcNqqSfZ+zLDnzMYafur41H1F
- cGq7mbw9
- PGzbIUhdar+x5HKVvrJV5h+SFiL7nxVXmhodvPCj4jQUpZZ/PgyLBWFokKf6qS7TFjRZih6fLL2MuLeB18vzt7nIwQPz+D9L126fmY2aDWK5mt00Dmc1ViIEK8A0z1RJ/a56+n70yiCP1VB1nYuvCgu97+g4YtINmkdHy+UWNKEZSgjtLoIDrRYDMtGXXsfyT6h41VUZ5zRq5V0gKRIwfFe0ix+hFER1729YsYfkN4N6vuvN6q+u7g2secCqINXqDA2jTTpTx1G2Kfi7JQMnX+mUC40AIDCUnAEetvHTLKb/FhYiYQ5dasPPBU7/c+IEHmDVj7hFlN4bMz90sQvLuPhXjXKFv27ntMxFjTcMUI3lCsVgMKX+fg9fWaTOO5/XXRmdZPwHU/Klo607qQm1WJDGsEAWyTroJGaByISZMsAAOIDMtQTyqwr4vK8MQhPPyBkVPVZeczyz7BjpDIay5KWP0gI9v49TNOJTzBQc0GVCbSohdELvJAmUgK+J+Zu04rzd4vQdYkBxmmdoyYDdZU6QQeswEpeyVfhPA+QkypM8EY+4=
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796307857-554076
+X-HE-Meta: U2FsdGVkX1/DtJY0C0IT6XtBxmaowtf43ZaG1Zj7LSkHrFV2ycv44peRt1WJqEa0d/DOZCQw/ibwcYOk/Ba4gGelWcgNLKr890vsXNuCKIwvSxX2dtdXFsdo+fplGbUdV0xFpsib309Om6PKLWzXUM3GHfWmTiseIcGA0k3a3QlTe4mvk9uvMZbWV0VrSKCxlh0/9RgMYgPLQNpBZEmLnn/DPpAD0jQWjQHtsOcn2hD4ebE3zBBrtAt8t/F/WGq3DvpW66UCKselHT5ngM8Oy76dvpQNeEXrE9ztdtM8zxuC6mjAXGwg840vCHS/VVgQamgLMnUPGDFuRQdpdemg21+14JriJmtgwDgbRJUuQMogzhodka+vdeKSzTQOOWmcR62cmfZ+pgSRucwB8s7L/62Q3gT4uG3s5stkiawcn6VfAqXLi4xa+L9BOiBA1b1/MWvFNQsllf8NKjZu28IL66yQXdJ7ul+iJa7vbHTxWydw0zmFkS0Fid76zd0e4Cu0cdEfgaVHZQvETC9rB5G9MIvicjHax2h/IM+tWzPjdLRLs8jsFvo62RRzUtbpeuyr0pQ+u6JL3osohA1/XHzprPPL8uTFi8bUmYgaFU/f8E6wvniLIVHJVD6LdZLbM4fy/pnjwZCaanHh6IfABeZCfW6br8u2raB+W1w1NaPXcfd5UdeDl/TXK2ILJHWrMMmbH3B5Wtj4hYSWBPPBjlTFoIuGTb6DM8lWzaSkWZFJK7Biwa8TlF9ZVHvsB1pGpNaAwDh7cu0rzL2vmWyd5P6zfICeYBNdfWR1cvVatY4FyVh/GgEs2IVvmtS5s+ggo6ixgiV69WhwDGVqt+qM4o+0Gq1P4et7dvK3k0/c/9Is1fp2EuXQNBf4V5DtoWZEcHEMSSR3sOho7q4QZTfy31i7zcHMpVQQqwcvPudC+m1a6VrsHFRSR5YCGKi8tet99bcBDJwHpDuErzyKOB7FHMT
+ RfNcI/KB
+ h0IUeck/4NS8QRkG4ogrwY2NJlkDmWZQH4uGP/8QmXipeA8EWUWdv36oNiTXRqYPRYljPd7oMma1w4lwj9J+7mScHFC/Fatg+5yrJUTo83m+pd48HWuGvJeRgvSGcZLWjHQAM8vdKUUYdn0ZCzd2aXIZ9GevkrU95QgDJLSAlzVZ1Hsg04qUAlUEsvDvFrg/7ci1ak5aUPDfNrqlNy4Y+Hg4IHTQ9cerBp7jQ+8oxhXM7ZZYg9RTjKeOYEi/J0ftmoXsl61bC8n8j+6ILKtP1JCuiPJPN/zVEdU+P8ZWHsRdxKeKXi6DXmNpUcwYYrCb6ykU8Ezxx/IPbRXfcLGN2fHofRNITI3vSjEXw1hNurIGjuszJaOwpYuf84GYs66hG3tRn8raP+oXraGvrguyVKAvyLU0JmxY47E9BpwcUNNvtR27GL2Fje7z6hp9D3D3ZPn4d6RvnXtr0eN1cw6zHzBrhVq0PnyN8/B3WD0MZRuD+xHpA6YZ1Ud2fbGuqYaP64jrzyPvpnZeBdjHejSVByTE31tyL3Rrg8ENOjOtJDwVSPhEvcfQL3q7T19D2eL/3L5ro/GMmBeJ6Qgm8h161ZApABmbRa0BHAACt
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,27 +108,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 09:37:02PM +0000, Harry Yoo (Meta) wrote:
-> Callers will specify SLAB_MAY_ACCOUNT for caches whose objects may be
-> allocated with __GFP_ACCOUNT. Accept the flag in SLAB_CORE_FLAGS.
-> 
-> SLAB_MAY_ACCOUNT prevents merging but is not part of the sysfs ID. This
-> was fine while all mergeable caches had the flag. Now that callers may
-> specify it, encode it in create_unique_id() to keep the ID unique.
-> 
-> Define the flag in tools/ as well to avoid breaking the userspace tests.
-> 
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  mm/slab.h                  | 2 +-
->  mm/slub.c                  | 2 ++
->  tools/include/linux/slab.h | 3 +++
->  3 files changed, 6 insertions(+), 1 deletion(-)
+It is not uncommon to enter __alloc_pages_slowpath() with both
+PF_MEMALLOC and __GFP_NOFAIL set during memory reclaim. The original
+warning was placed where an allocation attempt had failed, intended to
+alert about a potential silent stall: with PF_MEMALLOC, direct reclaim
+cannot be performed, while __GFP_NOFAIL forces the allocation to keep
+retrying.
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+Commit 903edea6c53f ("mm: warn about illegal __GFP_NOFAIL usage in
+a more appropriate location and manner") moved this warning to the
+very start of __alloc_pages_slowpath(), before any allocation attempt.
+This causes frequent false positives: PF_MEMALLOC allows allocations
+to ignore watermarks, and the fastpath only checks the low watermark,
+so the first allocation attempt inside the slowpath is likely to
+succeed.
 
+Move the warning to the nopage label to suppress these false warnings.
+The following calltrace triggers the spurious warning:
+        __alloc_pages_slowpath
+        __alloc_frozen_pages_noprof
+        __folio_alloc_noprof
+        __filemap_get_folio
+        ext4_mb_load_buddy_gfp
+        ext4_free_blocks
+        ext4_ext_remove_space
+        ext4_ext_truncate
+        ext4_truncate
+        ext4_evict_inode
+        evict
+        iput
+        dentry_unlink_inode
+        __dentry_kill
+        shrink_dentry_list
+        prune_dcache_sb
+        super_cache_scan
+        do_shrink_slab
+        shrink_slab
+        shrink_node
+        do_try_to_free_pages
+        try_to_free_pages
+        __alloc_pages_direct_reclaim
+        __alloc_pages_slowpath
+        __alloc_frozen_pages_noprof
+        __folio_alloc_noprof
+        vma_alloc_zeroed_movable_folio
+
+Fixes: 903edea6c53f ("mm: warn about illegal __GFP_NOFAIL usage in a more appropriate location and manner")
+Signed-off-by: Wang Wensheng <wsw9603@163.com>
+---
+ mm/page_alloc.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c913..abdf4ba3f757 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -4823,19 +4823,11 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
+ 	nofail = gfp_mask & __GFP_NOFAIL;
+ 
+-	if (unlikely(nofail)) {
+-		/*
+-		 * We don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
+-		 * otherwise, we may result in lockup.
+-		 */
+-		WARN_ON_ONCE(!can_direct_reclaim);
+-		/*
+-		 * PF_MEMALLOC request from this context is rather bizarre
+-		 * because we cannot reclaim anything and only can loop waiting
+-		 * for somebody to do a work for us.
+-		 */
+-		WARN_ON_ONCE(current->flags & PF_MEMALLOC);
+-	}
++	/*
++	 * We don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
++	 * otherwise, we may result in lockup.
++	 */
++	WARN_ON_ONCE(unlikely(nofail) && !can_direct_reclaim);
+ 
+ restart:
+ 	compaction_retries = 0;
+@@ -5124,6 +5116,13 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		if (page)
+ 			goto got_pg;
+ 
++		/*
++		 * PF_MEMALLOC request from this context is rather bizarre
++		 * because we cannot reclaim anything and only can loop waiting
++		 * for somebody to do a work for us.
++		 */
++		WARN_ON_ONCE(current->flags & PF_MEMALLOC);
++
+ 		cond_resched();
+ 		goto retry;
+ 	}
 -- 
-Thanks,
-Hao
+2.43.0
+
 
