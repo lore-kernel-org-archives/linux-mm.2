@@ -1,91 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF180606A336
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 03:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3BD59606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 03:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiRslxrM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQ073pbi
 Received: by kanga.kvack.org (Postfix)
-	id 92BA66B05B5; Wed,  2 Dec 2026 22:16:52 -0500 (EST)
+	id 229886B05B7; Wed,  2 Dec 2026 22:17:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8DD136B05B6; Wed,  2 Dec 2026 22:16:52 -0500 (EST)
+	id 1B2EE6B05B8; Wed,  2 Dec 2026 22:17:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7CB396B05B7; Wed,  2 Dec 2026 22:16:52 -0500 (EST)
+	id 0A2646B05B9; Wed,  2 Dec 2026 22:17:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D04D6B05B5
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:16:52 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id BCCA8A05AD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:16:51 +0000 (UTC)
-X-FDA: 85501209822.11.7CA8366
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 2D98E40005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:16:50 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eiRslxrM;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BEED66B05B7
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 22:17:52 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3B6BE1A0195
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:17:52 +0000 (UTC)
+X-FDA: 85501212384.03.75CE9AF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 8FFEF4000E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:17:50 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EQ073pbi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796267810;
-	b=rCy6cRoHIWOhPcDT+DXKU2Rl6oW4MvOb8c69Xn1EI8z41e+aOhcw8G1YzjVJkJ16QNjfhO
-	Rqv0nVOG82W1dP48nmJiasG9oHFQOpsavImVCRWzWa9u30saYJ0LB9CZHI731vu5SGiPST
-	osX+3bjwFiXTojX+oZyMIvmD8XmM7KY=
+	t=1796267870;
+	b=um0TDmpvjzQ6nUDmaegLvWZxqEFk22Q/pESAn7LmAa/I6nFErje3jAPJZ3rgOQTxUEGncc
+	NoGBRcDdKlzyVn4lcZhLmLmm4Sz5YSa1QoLuQ5vsorWCWghRo/GXp0Pnc+wBq68kbe2RFK
+	oSC95TPuDyVkH813v3EnCf+oqbsxVp0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796267810;
+	s=arc-20220608; t=1796267870;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ktroy5CuilSPNxxHet6xQ5QZ1vdqdeXY0zFNvKWblXM=;
-	b=100+c5EQ/pqG0R30BHASymre/irDIcRXaj3zER+NQeuEfYTV2f4t23U3dJasvc+iiDmDJy
-	TVvswcEqadqJe6AWRiX+0KlZ6PPfQITNXdiEMJHCqzy0hPns+x2EYqs+uC3xtZSaji6J6T
-	Vaz5a29U5RX2zhgjqPlwdghrjA4Xxr4=
+	bh=Cj6XgEzg57rzKaCYJvbVy/Rp3GxBx5JVg3UBrbny9qA=;
+	b=rj/BDHK2iDyJlZoi06MkJimkvDi48cuTcmuUyKsJhC9N2B+maJm5TvtJxieDQzLwsT63KM
+	DoTdxExFFpNVTT6raqOCFbJvXoc4Mpk0ot4WeLj2PvMEnbLUWSfKqQkvhMpkIhsg+FEt2w
+	i2K+afa7lsKTb0JfDFtmUj0fxPkqfxs=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eiRslxrM;
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EQ073pbi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4F11F403CF;
-	Thu,  3 Dec 2026 03:16:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8EAC1F00896;
-	Thu,  3 Dec 2026 03:16:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8A7FD61FAA;
+	Thu,  3 Dec 2026 03:17:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D43AA1F00896;
+	Thu,  3 Dec 2026 03:17:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267809;
-	bh=ktroy5CuilSPNxxHet6xQ5QZ1vdqdeXY0zFNvKWblXM=;
+	s=k20260515; t=1796267869;
+	bh=Cj6XgEzg57rzKaCYJvbVy/Rp3GxBx5JVg3UBrbny9qA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eiRslxrM09IJDlAcfmFLxOeAnhF91d85C+g6VbW9iu7y3OJfs0DxvuNXY47Q0HJ/b
-	 RqSzYXlX8E7+/V262Hlq3P6hQqiFYvEuLrK+JD4aRqY5p1Cyx5BhhrD4mnd4g2nZHB
-	 Kz0pdTHcoeXH+oxOIgIj7bO9yYiIrhxQphq4v6lBlf/dQXmKWn2rG3HLLagby5GeGP
-	 hl4Rm6PoTOUsXxHDpoqb57aOyTWYTfec+UmmL3imB13GnMG7GD2h57t51o5xIPJiAn
-	 DpTA/HzOCvTSD2c6MR3FJeQ94cJRIc701tVgiSTRbuf52tWcw+nUI+K0uMtgmqZEti
-	 I6SxNzz833fcA==
-Message-ID: <sashiko-outbox-247068@kernel.org>
+	b=EQ073pbizt0+F9DndALFXZYCUcZRB5JOA51ixEOuPmby+z9CReHOwSq01wd/ly2Pf
+	 wGJEEe6kjJoFiM5j5mSl3U7GYCaexkgST8DdzcjscYoyqjd5NWTBKGY3p5iu5ra/qF
+	 Bkd9AvnwExbeYapovutQ1WnXlVFr5wvI6DOhATpTlTcHdEXRY0L52CvqX2LLF34o65
+	 PuhEYa189LknCrla+zwA9J3FFcACbzc8ZRP8YCQ838NPWIipbXfGySAjLHvI1Tt4wC
+	 t9lOsfdlmUHo2X/m4rBIvyS/Jp12z4/QgSrgq7N7jCo0cIT0l3bIlQso4dwOWi9P7S
+	 dtOX2G0egeiig==
+Message-ID: <sashiko-outbox-247085@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 21/22] coredump: Use PAGE_SIZE_MIN for the
- zero-fill buffer
+Subject: Re: [RFC PATCH v2 13/13] mm: Use PAGE_SIZE_MIN/MAX where a
+ compile-time constant is required
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Eric Curtin" <ericcurtin17@gmail.com>
-Cc: "Ryan Roberts" <ryan.roberts@arm.com>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian
- Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, "Kees Cook" <kees@kernel.org>, linux-mm@kvack.org
-In-Reply-To: <20261202031533.1665444-22-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
- <20261202031533.1665444-22-ericcurtin17@gmail.com>
+Cc: "Ryan Roberts" <ryan.roberts@arm.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Dan
+ Williams" <djbw@kernel.org>, "Vishal Verma" <vishal.l.verma@intel.com>, "Dave
+ Jiang" <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>, "Ira
+ Weiny" <iweiny@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Harry
+ Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter" <cl@gentwo.org>, "David
+ Rientjes" <rientjes@google.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Chris
+ Li" <chrisl@kernel.org>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Nhat
+ Pham" <nphamcs@gmail.com>, "Youngjun Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Nico
+ Pache" <nico.pache@linux.dev>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Muchun Song" <muchun.song@linux.dev>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Jan
+ Kara" <jack@suse.cz>, "Uladzislau Rezki" <urezki@gmail.com>, linux-mtd@lists.infradead.org, nvdimm@lists.linux.dev, linux-mm@kvack.org, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261202031647.1690622-14-ericcurtin17@gmail.com>
+References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+ <20261202031647.1690622-14-ericcurtin17@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 03:16:48 +0000
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 2D98E40005
+Date: Thu, 03 Dec 2026 03:17:46 +0000
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 8FFEF4000E
+X-Rspam-User:
+X-Stat-Signature: y7e1r6wpaxeayfzrjticybxnzcqj7xjb
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: jb7taspxrou4tddttaci45tqod8rt1oo
-X-Rspam-User:
-X-HE-Tag: 1796267810-965148
-X-HE-Meta: U2FsdGVkX198IBCA67+T7+vGzxrwQ9RQl16T4q+rz0ShYhddiyXVquGlEkvAbApGhUbMW10ED4F2grgJ5cvY13Os29uUlMWAabjnxmVL1gqYh56svCamKDhHDGrunp2gFbT0LzhCMUeY/jRB2cy/DJxDa682HIAMuybGtz0DpTAz6fZETIxHQOCI5hG6owYqInqzp1l4U6Whnos1fLcZ+nslfPp3QWTsFZoCsy/OKbpoKAud1oPX9VrokwtUc/lI6wdC0Yjp6lDbIotr/YJp7Cr4lTj6jl/EB05xCCj6quY2YlTWRy7RxnXJ4ySK4dxwcT2ESmGokjr5AO8+R8R9bGQluLZ5pp/zrUx6kcpJ6cY4Xv5bSMtwdeTKwFjPUlNgjY02u03AYjWhbWsAqODMxAmEI5Ljz5SX9ecn21EevBph7KqbwVddLSVkbkSTqZ/cF/RQ4PYb2x5oKEufx3L9U7LS8sDOnP0UcK5XlSJQJ4WfNV+nbOA1NAaLz5ZpmJPRa/GuJm8W4TuN/4G/Elz3Cac7ofOrxHbe+qb/YOL6Jb8yT+AnyDLOHiLSVswE5LcBqVJfBnVa8YJqLvSQXDktXEo+RvjiTTg77xN+cH8kOZ+ynLpcd0yXifA/zzDzrh9Ps3ZG1EefQa5jhJ2q1qPyVGwnAURi/y3hvxrKxqkCYnqs+EBoeBYL3hCN5+2aUFtooKRMc5QQLt9jg/oR0XqTvSYwH9wpRLzRw7sKfKuksykqIaveKaDd1Jn6Dkib4qJawuvCSrGI7ObwofULqz0KPiF6/JhZIIfZo6uqkrCiu6SAQbxV8ON1YqueQH2fEQj1L899d6eA5Vj5Ak6cmB3dg96UYBRrP5KgCO7iWAY4RUhtZkJE3P1055NoY6aJyGKsNUAfTNT6rByFzPAJ5EtDNoROM2UT+0nBRH56j0YCpZoHrEm2WWr7VUjtcb6dFPc7BCW8rrQvSvsyk+yXFnb
- wEO+xxdF
- WLcD+6/o4rx/NK4GZaJESzk1YoeL0juoDx9FXegh20TJrKYBNUT0DoSl42HzdswwJpcGoaO2sC/3jwWjPYYJC/L0b34YQXa3HlPzJ7okpkNUgmuUkBmnii2qv4RzUL43TqjGRS++YBSQ9K9gXCsBkX9hpS6Pt/ejz9fvlALaaO9w6cIXv+K+50TTdEC0kRaw8p4i5sZvLxyf5Pal1USSdSJJIRmsAaAW7nftK+5q5arIHEH+bN1rELniy8Rj56g1u/qKBzBH0BbjcyOOz8P7+sIl0Rgplr78EdcrNQZT7tDT4cn7j6fqUS7Um3n3SR4L72nbj8VAQ/NuzCJdgo6DA8HO4d6gLUmbW5dljJcJ8ceMW1tcTN4fkl/jWgt1bRtmhnmkRkvbBmkhgusUE6+tmWaeVX5Lv9+W9znddH6eRH7ru+FCDp7SjBdWByyrrOHJ3fM7H2HgFgmDj/JkSoD9qFXL9W/MUG/LxngY8AbaVfWGUfHLLw/dMEEpwAaohIzkXYzbPMznObUB7k92X7g277cZUYpZBMr12DuVGkQAtNmMXP51SReFDjxZ9U2S+Qs4da/7DH1B5e/jGVcG2hsjMbfSsAPAtObHjOekdb1oxBMW7h9cE9TqeyjPnAno6CT5cl+fl5g8b0TtZwzYKNo6tcIIJwnIzjFyeeRX6yK2GkXdw17Up6y6ZR8uZwY8Q/AichmmsVUKNNqjPP7hlWyRmHE4HNPIG10dfOXgS+8t9seoNTxysEkfHpaDpOvGXeW+OV+w9MC7eGrfwn3vBkbrOAgy/ijFxaWoRD+v97mayJmHO22gtJqVfWhBJaUcfMl7n1gZ6l3XD0uhh8F39QwZyDAyjnCQAoxQ2NPPrK1b1/gsZyITSeMojDosoUPAVQml2lpfDC3f3WoB+TaZuU7XubDwoQs6HZQMhR2bl
+X-HE-Tag: 1796267870-211023
+X-HE-Meta: U2FsdGVkX19x6TRb6NNfvYvjICe+V4F9VVADqCNGLxg24SCqWYyZjVY1Kf7Z2UMfAYnhhUw+olL4z48Gt9FC17p455VZczQZx0Ahlj3vYnGJnRycjd7Zafayojao5lPXKJk0ymGGK8JPmtAW6VelIryVPNU+mRihml/N5ON99T+eC0+78B81SN7ROOAjArA6XsTMHJzns5d+K/rAAWVO/kxS0iNpR25JvUv8hLT7XvqHtd9cenu/qKfJCULgsRe0E7vFhostK7TJ+Q3pK+mclbw7jxgD48gfFzV4JoTP96TRG18UOX43A+loc39+PZyGldpkXvFBBNpLfUHtlI1TrFIUz/KMUqZshpfPW4xw+fe66yBINo9WUKuaUTojKsRZkcl1jqg4k4IwYsf1mEJ9RWG166qp6uXv3qKTKyfRCgf2M/ypidwCwBaNRJ4hLkzmiRed2aq7m4nlZi0wE0OJ7BqeHepZOVLaQ+FyZBcTbHfjJu9IwCKHtRQxMguymN+JrhoU/0ycKBjnSH109Ukn37/+7ZLbH4GiTtsCE5Cscnhzs2y9nRb/z9NOR10V5QzQfoNlQYTWENVkRRPec+tqBPFu66/P2h1a3iKnQqwjiBzE4mbf1sMUhTP+m5d1JgV0rSsYzRrbMf4jfTZQANK90Jg3Gnl6wRhSZEg5nId1kPlZaGE3nNfcXteuIVg778wD0zWCHTnTNbDiMJQ02GOa7/pzSVzylSUOXh+5LQs7bSyr++C7+WXMWxabqRxJidm1LLPMlTm/96UV3LXqor6mdvtOB2hy73DOTLLNSIDTwMgQlIDLUaODadr68+U97UI3JORNC/ZAUh+xwlw+zt5MxV6c4Jg+/p2HKHgLKKQ5+9/pixoxtOB7phw2EwNRVeaVXi777bBmiLivlxXli6ZVw2oZQ00MkPA1YG+yCwFN+bxYTt/DQK+J0s2zpWB5ythrFyjUwdLw485HfIhp81U
+ zcf7vwSK
+ BMWgrI3aFIdK7eWLsQ6Ff9JupCDFB3o1+7+EnU2rZw7QqTGvifmkb/dvMA23NVrgP/ZIwwOIJuvi2urvlZTWvbWaXoVRRtpBmUbBOdSWo9UtNiJ5Jhmivd8LnbiPLxyeDJkTq0MCFu/gytOoZXnkcpU78bS34113chreUUA26cIEHeXd52uNhVBM9ktMgibcBvOTe2o4L3891wRqoa/iLt3d8Gx+FunSYfKpp+7l8am19ufYg/Kq+xloD7tkQAqjSDw+M5d/yuU8TCDsv+9+miN8+MAI2uoofnQMo0jTg1s/CERG1oPDCqzMOMWgG7lRHFT+L+X6OTtrJnDlaXTkp8yGZplGixV3hXCGdbl0xn2EflJWJt8HAMLl9BcpEn/TSsx5b9NyNlcVjUxxBS9O76azLQJ3deSMr7bsUaKgdM1UurVJz43dmjRBXGJZrqcmPqjv3VFaWG8khdHdvPYH6r+GHQasC8pZpLmF5CjS1B7czE7D4rKf5ZWvo1W/l4ZYl1tG8tUOz+DCCByN1HfmLCj8d/nQSyZj+I2uRl4+W57TcwXUtK4C63x+ErjgUizTfem/m6n4sfV77694nrJYH9NvNYG62B2kVI/1TnvGT+xU+LIRzZXexODDpZSbhHIxp/7BnJ4SVFcgM3GHq+5kyhO3sVJ2AJdanPOiQiXyBAVvWPcmVut1gdCBSZLDD6swmKBrn3PO39Lnfx6WFYjSP0ZvCiijBLOABHW/Zn0zzTm8UVJJ5E/kl9LGwEnrUSn3KxqXO2bCijvtzzBbfheMGDzm4QKDwUcYh1TQ7b9Y67cCtc7UGWMooWfwKJaiEe9gTEwqzJ+Ve+cLBFIfhDQWEvY3bM7cj01J3beFxu6hpkW3HNUGaXQebS/wUUEBw/Dgi8Xozbx6u9Hj/5SBzDzOkMx93Q+ezXRVDJOozn85cDsEGBWdVJxYUlaPWuk5KPiqgktcC2T3GQFFDeu0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,76 +115,160 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] coredump: undeclared PAGE_SIZE_MIN and
-  DEFINE_GLOBAL_PAGE_SIZE_VAR break build
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] mm: build failure due to undefined PAGE_SIZE_MIN/MAX and global
+  var macros
+- [Medium] nvdimm: ND_MIN_NAMESPACE_SIZE remains an enum constant in
+  include/linux/ndctl.h
+- [Medium] mm: unconverted PAGE_SIZE preprocessor checks in struct
+  page_frag_cache
+- [Medium] mm: shmem: unconverted file-scope str_dup[PAGE_SIZE] in
+  setup_thp_shmem()
 --
 
-commit 814f39fe7ab34dd716c7efe55a610f159148a21b
+commit 1cac4650f751e6c541c62da4b800a07041aadd02
 Author: Ryan Roberts <ryan.roberts@arm.com>
 
-coredump: Use PAGE_SIZE_MIN for the zero-fill buffer
+mm: Use PAGE_SIZE_MIN/MAX where a compile-time constant is required
 
-This commit reworks ELF_MIN_ALIGN, elf_format, and the __dump_skip()
-zero-fill buffer to avoid relying on PAGE_SIZE as a compile-time constant.
+This commit replaces compile-time uses of PAGE_SIZE and PAGE_SHIFT in the
+mm subsystem with PAGE_SIZE_MIN/MAX, PAGE_SHIFT_MIN/MAX, and runtime
+page-size global variable helpers to support boot-time page size
+selection.
 
-> diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
-> index bf7f8f47548d3..9adec104a2113 100644
-> --- a/fs/binfmt_elf.c
-> +++ b/fs/binfmt_elf.c
-[ ... ]
-> @@ -93,14 +90,14 @@ static bool elf_core_dump(struct coredump_params *cpr=
-m);
->  #define ELF_PAGEOFFSET(_v) ((_v) & (ELF_MIN_ALIGN-1))
->  #define ELF_PAGEALIGN(_v) (((_v) + ELF_MIN_ALIGN - 1) & ~(ELF_MIN_ALIGN =
-- 1))
+> diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_d=
+evs.c
+> index 3aa0a9026efa8..10d5ce31eb4f1 100644
+> --- a/drivers/nvdimm/namespace_devs.c
+> +++ b/drivers/nvdimm/namespace_devs.c
+> @@ -1478,8 +1478,8 @@ struct nd_namespace_common *nvdimm_namespace_common=
+_probe(struct device *dev)
 > =20
-> -static struct linux_binfmt elf_format =3D {
-> +static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct linux_binfmt, elf_format, {
->  	.module		=3D THIS_MODULE,
->  	.load_binary	=3D load_elf_binary,
->  #ifdef CONFIG_COREDUMP
->  	.core_dump	=3D elf_core_dump,
->  	.min_coredump	=3D ELF_EXEC_PAGESIZE,
->  #endif
-> -};
-> +});
-> =20
->  #define BAD_ADDR(x) (unlikely((unsigned long)(x) >=3D TASK_SIZE))
-> =20
-> diff --git a/fs/coredump.c b/fs/coredump.c
-> index 82ef9d115999a..e9658771c2173 100644
-> --- a/fs/coredump.c
-> +++ b/fs/coredump.c
-> @@ -1442,7 +1442,7 @@ static void dump_end_record(struct coredump_params =
-*cprm)
-> =20
->  static bool __dump_skip(struct coredump_params *cprm, size_t nr)
->  {
-> -	static char zeroes[PAGE_SIZE];
-> +	static char zeroes[PAGE_SIZE_MIN];
->  	struct file *file =3D cprm->file;
-> =20
->  	if (dump_sparse(cprm)) {
-> @@ -1460,7 +1460,7 @@ static bool __dump_skip(struct coredump_params *cpr=
-m, size_t nr)
+>  	size =3D nvdimm_namespace_capacity(ndns);
+>  	if (size < ND_MIN_NAMESPACE_SIZE) {
+> -		dev_dbg(&ndns->dev, "%pa, too small must be at least %#x\n",
+> -				&size, ND_MIN_NAMESPACE_SIZE);
+> +		dev_dbg(&ndns->dev, "%pa, too small must be at least %#lx\n",
+> +				&size, (unsigned long)ND_MIN_NAMESPACE_SIZE);
+>  		return ERR_PTR(-ENODEV);
 >  	}
+
+[Severity: Medium]
+Should ND_MIN_NAMESPACE_SIZE in include/linux/ndctl.h also be converted
+from an enum constant to a macro?
+
+include/linux/ndctl.h still defines:
+
+  enum {
+          ND_MIN_NAMESPACE_SIZE =3D PAGE_SIZE,
+  };
+
+Because C requires enumerator values to be integer constant expressions,
+compiling include/linux/ndctl.h will fail when PAGE_SIZE is not a
+compile-time constant.
+
+[ ... ]
+
+> diff --git a/include/linux/mm_types_task.h b/include/linux/mm_types_task.h
+> index 11bf319d78ecb..37fa179e8ae18 100644
+> --- a/include/linux/mm_types_task.h
+> +++ b/include/linux/mm_types_task.h
+> @@ -35,7 +35,7 @@ struct page;
 > =20
->  	while (nr) {
-> -		size_t chunk =3D min_t(size_t, nr, PAGE_SIZE);
-> +		size_t chunk =3D min_t(size_t, nr, PAGE_SIZE_MIN);
+>  struct page_frag {
+>  	struct page *page;
+> -#if (BITS_PER_LONG > 32) || (PAGE_SIZE >=3D 65536)
+> +#if (BITS_PER_LONG > 32) || (PAGE_SIZE_MAX >=3D 65536)
+>  	__u32 offset;
+>  	__u32 size;
+>  #else
+
+[Severity: Medium]
+Does struct page_frag_cache just below this in include/linux/mm_types_task.h
+(along with include/linux/page_frag_cache.h and mm/page_frag_cache.c)
+also need conversion to PAGE_SIZE_MAX?
+
+include/linux/mm_types_task.h defines:
+
+  #define PAGE_FRAG_CACHE_MAX_SIZE	__ALIGN_MASK(32768, ~PAGE_MASK)
+  #define PAGE_FRAG_CACHE_MAX_ORDER	get_order(PAGE_FRAG_CACHE_MAX_SIZE)
+  struct page_frag_cache {
+  ...
+  #if (PAGE_SIZE < PAGE_FRAG_CACHE_MAX_SIZE) && (BITS_PER_LONG <=3D 32)
+
+Because (PAGE_SIZE < PAGE_FRAG_CACHE_MAX_SIZE) is evaluated first by the
+preprocessor on all architectures, non-constant PAGE_SIZE and PAGE_MASK
+will break preprocessing of include/linux/mm_types_task.h,
+include/linux/page_frag_cache.h, and the BUILD_BUG_ON() checks in
+mm/page_frag_cache.c:encoded_page_create().
+
+[ ... ]
+
+> diff --git a/include/linux/slab.h b/include/linux/slab.h
+> index cda126def67af..8078eb3eb0f5d 100644
+> --- a/include/linux/slab.h
+> +++ b/include/linux/slab.h
+> @@ -653,7 +653,7 @@ static inline unsigned int arch_slab_minalign(void)
+>   */
+>  #define __assume_kmalloc_alignment __assume_aligned(ARCH_KMALLOC_MINALIG=
+N)
+>  #define __assume_slab_alignment __assume_aligned(ARCH_SLAB_MINALIGN)
+> -#define __assume_page_alignment __assume_aligned(PAGE_SIZE)
+> +#define __assume_page_alignment __assume_aligned(PAGE_SIZE_MIN)
 > =20
->  		if (!__dump_emit(cprm, zeroes, chunk))
->  			return false;
+>  /*
+>   * Kmalloc array related definitions
+> @@ -664,6 +664,8 @@ static inline unsigned int arch_slab_minalign(void)
+>   * (PAGE_SIZE*2).  Larger requests are passed to the page allocator.
+>   */
+>  #define KMALLOC_SHIFT_HIGH	(PAGE_SHIFT + 1)
+> +#define KMALLOC_SHIFT_HIGH_MIN	(PAGE_SHIFT_MIN + 1)
+> +#define KMALLOC_SHIFT_HIGH_MAX	(PAGE_SHIFT_MAX + 1)
 
 [Severity: High]
-Are the definitions for DEFINE_GLOBAL_PAGE_SIZE_VAR and PAGE_SIZE_MIN
-missing from this tree?  Neither symbol is defined in include/vdso/page.h
-or any other header, so fs/binfmt_elf.c, fs/compat_binfmt_elf.c, and
-fs/coredump.c fail to compile.
+Are the prerequisite definitions for PAGE_SIZE_MIN, PAGE_SIZE_MAX,
+PAGE_SHIFT_MIN, PAGE_SHIFT_MAX, and DEFINE_GLOBAL_PAGE_SIZE_VAR*() missing
+from this tree?
+
+None of those macros are defined in the repository, so the build fails
+across include/linux/slab.h, include/linux/mm.h, include/linux/mmzone.h,
+include/linux/swapops.h, include/linux/leafops.h, mm/memcontrol.c,
+mm/memory.c, mm/mmap.c, mm/page-writeback.c, mm/slub.c, and mm/sparse.h.
+In preprocessor conditionals such as include/linux/mm_types_task.h and
+mm/memcontrol.c, undefined PAGE_SIZE_MAX and PAGE_SHIFT_MAX also evaluate
+to 0 (or fail under -Werror=3Dundef).
+
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index d065b26a94dfa..5d60c15af51f4 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -1169,7 +1169,7 @@ static int __init setup_transparent_hugepage(char *=
+str)
+>  }
+>  __setup("transparent_hugepage=3D", setup_transparent_hugepage);
+> =20
+> -static char str_dup[PAGE_SIZE] __initdata;
+> +static char str_dup[SZ_4K] __initdata;
+>  static int __init setup_thp_anon(char *str)
+>  {
+>  	char *token, *range, *policy, *subtoken;
+> @@ -1178,7 +1178,7 @@ static int __init setup_thp_anon(char *str)
+>  	int start, end, nr;
+>  	char *p;
+> =20
+> -	if (!str || strlen(str) + 1 > PAGE_SIZE)
+> +	if (!str || strlen(str) + 1 > SZ_4K)
+>  		goto err;
+>  	strscpy(str_dup, str);
+
+[Severity: Medium]
+Should the identical file-scope str_dup[PAGE_SIZE] buffer in
+mm/shmem.c:setup_thp_shmem() also be converted to SZ_4K so mm/shmem.c does
+not fail to compile with a variable-length array at file scope when
+PAGE_SIZE is non-constant?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202031533.1665=
-444-1-ericcurtin17@gmail.com?part=3D21
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202031647.1690=
+622-1-ericcurtin17@gmail.com?part=3D13
 
