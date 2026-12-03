@@ -1,78 +1,77 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D31BB606A6AC
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD9CB606A33F
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmVDXGTe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mu89N6Yi
 Received: by kanga.kvack.org (Postfix)
-	id 6DE606B00EF; Thu,  3 Dec 2026 08:42:36 -0500 (EST)
+	id 817866B05B1; Thu,  3 Dec 2026 08:42:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6B6026B05B1; Thu,  3 Dec 2026 08:42:36 -0500 (EST)
+	id 7EEDA6B05B7; Thu,  3 Dec 2026 08:42:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5F2BD6B05B7; Thu,  3 Dec 2026 08:42:36 -0500 (EST)
+	id 72C0D6B05B8; Thu,  3 Dec 2026 08:42:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 438726B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:42:36 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C8BAB16069F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:42:35 +0000 (UTC)
-X-FDA: 85502786670.02.F4094A6
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 096AC6B05B1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:42:41 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 711E51406D1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:42:40 +0000 (UTC)
+X-FDA: 85502786880.09.9F7E71B
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id E553780011
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:42:33 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nmVDXGTe;
+	by imf10.hostedemail.com (Postfix) with ESMTP id A5BCBC000D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:42:38 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mu89N6Yi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796305354;
-	b=ShPR+CY0x6j5UiiYKgOxRidnSQ555RjCjVjqwoSF7G0Dbsi6ImXAPHrmCp7Taul5J2yWH+
-	xNKgHCCFDKADyptvDDnbUa1pn6vqlVcPl9iKyqX/0gDlfFc95C4BMeaHDYLUb5HnUKdTwx
-	JDqW8pMsPAPyrYhk7qdh/QjRtrUBvXM=
+	t=1796305358;
+	b=dYjKqLoZPBzK63fuzdKd/rYs0X2yupnLTh7gBcl/1hP8g5jwvI2xZ+s4Mmu7G0kEG2hdzz
+	kIE7XftR9lbPZzfbh5gzCw109BGmpim+my28jc/3kkY5Hc9rX5z7ip2iccGlnIU6KWAPj2
+	T1VcYqmQntSfDhC/B1Kgzkja5YKDMok=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796305354;
+	s=arc-20220608; t=1796305358;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=Pm9BMt8IKPQ7U2Xbh6WNxfeAOfmdLucXIMa+Gdyqqfc=;
-	b=fAbeCorKUcJu/GHryz/pfSz5QsIvIdSE8ThRIWWvAZTm7NtyZfXFjbNqPLMgDgXbPY8jUE
-	mcSMlNZ07OIuSOYGUJBp7OC7MvD2ORlaNNS2P1Ia9KZeN96bPQDK2F8OZe2GSG1Uu4BRiU
-	wzLPoFQbzd2h3cOdotjK2GHhST4Yuv4=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=OYw6JCplNmhJx6k9HUxfJPmV8STT+xSoacYMVClCRz4=;
+	b=TeSjF6Jq3xsK74rPgYAQ5ChG214EvrCFYwPdv3gK6Pz/pig/djT5hSe3wqQo+dYJu7BKqC
+	B3RMHrRWfpbp1hYkRhF3QCqJivOIxHPXmEGby7lR+VS9lMJFuLlkMqNETyp9jLkm+qsijl
+	a6J/9L69norG9XqedY+sMJLLP1ZXpOE=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nmVDXGTe;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mu89N6Yi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2531D45354;
-	Thu,  3 Dec 2026 13:42:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD441F00896;
-	Thu,  3 Dec 2026 13:42:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DD603452EE;
+	Thu,  3 Dec 2026 13:42:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3D5E1F00896;
+	Thu,  3 Dec 2026 13:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305353;
-	bh=Pm9BMt8IKPQ7U2Xbh6WNxfeAOfmdLucXIMa+Gdyqqfc=;
-	h=From:Subject:Date:To:Cc;
-	b=nmVDXGTeAaoPrICqWotv2xDamKIeMoeUThXVUEEnTP36dadQtdCPOMxatr/bNQVcj
-	 u6N0greJVL2XJujSS9+XEcfbd3f99GWgn8PQJPs1vWpSKB0NWMmg348V6qX9qRnE55
-	 n8eIkYP4pdVp37ajy31Y5pii28E2c98IJaxoMl9uC3t5oNzRFGkQH4VNSYiAYs/S7V
-	 0ucVFzWm0Vg9SVO6fV7T7BL4TWXYz7WrJf2TzIAq8aDwRCPWSIQSLkOCBKMya67yGq
-	 7y+pMJpU98Iw15HtbmPjmpiGD3kgLdM3zlf4DFsv1cYOZS9IdahhO/RCplCenoYb5d
-	 k7dhbtbo1uzRg==
+	s=k20260515; t=1796305357;
+	bh=OYw6JCplNmhJx6k9HUxfJPmV8STT+xSoacYMVClCRz4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Mu89N6YiOgITQEUMZ/Mlwr9Zivd/pSS4Vkp++w4PzZ1kcZsqZJj0f54N+B7Q5RfgZ
+	 rETxJTjwt+fcTytlblLX9rjNmTcmd5sPFt2oN64eXM+g4zMNI2boUV9kx7sJNesVWb
+	 TYj8CfvrvQe4lSBH9jv9muaHw4i1fz8enRqKM40SwtWiSrpydRKbZ5EfLzzeMw420O
+	 6WQz81LOkBnIdqhlVhkB9TS4k8AlG7aX0LYdxvPhyxweGL5DBx4XMxzq2ufY2SZfBC
+	 dBm2omZu3HphbdtKbhcKNR7JyyRr9Pp/ZLf47+6rcjHQa24EjCinUQThc2UVlYcWPE
+	 hVIrEFDiXsCWw==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Subject: [PATCH v2 0/3] kmem_buckets entry point rework
-Date: Thu, 03 Dec 2026 14:42:17 +0100
-Message-Id: <20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org>
+Date: Thu, 03 Dec 2026 14:42:19 +0100
+Subject: [PATCH v2 2/3] mm/slab: add own entry points for
+ kmem_buckets_alloc() family
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALlxEWsC/22NQQ6CMBBFr0K6dgxTtIgr72FYtDhCBVszRZSQ3
- l1Aly5f8v97kwjEloI4JpNgGmyw3s0gN4moGu1qAnuZWchUKkRU0N511/kKyPU8AtPLcws6RSU
- LlIU6GDFfH0xX+1615/LL4WluVPWLa1k0NvSex7U74LL7JeTuf2JASCHLDaoMtcrN/tQSO+q2n
- mtRxhg/k9Ed+8sAAAA=
-X-Change-ID: 20261116-kmalloc-entry-rework-a0162912968b
+Message-Id: <20261203-kmalloc-entry-rework-v2-2-d718dc4fd906@kernel.org>
+References: <20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org>
+In-Reply-To: <20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org>
 To: Harry Yoo <harry@kernel.org>
 Cc: Chris Down <chris@chrisdown.name>, Kees Cook <kees@kernel.org>, 
  Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
@@ -80,18 +79,18 @@ Cc: Chris Down <chris@chrisdown.name>, Kees Cook <kees@kernel.org>,
  Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
  linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
 X-Mailer: b4 0.16.0
+X-Stat-Signature: o7f5pjb965p44qj56dpeymsq1gr4tkhx
+X-Rspamd-Queue-Id: A5BCBC000D
 X-Rspam-User:
-X-Rspamd-Queue-Id: E553780011
-X-Rspamd-Server: rspam12
-X-Stat-Signature: r6nbwxri8u8xfbkyhdq1ughripswk4a7
+X-Rspamd-Server: rspam04
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796305353-131377
-X-HE-Meta: U2FsdGVkX1+3+md5IUutxtLJzy27xqy34j5qAVsmRgBcXUEModQZ4MkFII8/1Y2QmD7aD68zfegZm2dBrA69rcf/XWUcboja9sm1G7EMIG3Z2ODSZzBHUyB2SrCM49aS2fGULodjp8vHMXHWCimODJznd4cDK4OgrGVscUQxQEm5YyuRT4Yze0xrPIIeTWnTMjaajv3WMWiWt+95nGM45MZliW0HcG5j3C+PMGi96uTXPoVEhbHrGYZlnMAVP8a7k7iCt4ZxyCah5IkGcAX7Q653LQOlx5SjiAnWviUrzPfXBOIBTk9ffFsHduTN5HQfJtU1k4vTYDqtFj6+lgS0pBfRygVQ6AhWuZ0GV/hrqq00NOOeNWYgidtJ+sA5q9RyXzAsqVYAOr6EdoZTn3DuFj+zDrZi1AWaMxMeEr4STQ9NOXAvGDU+t1xHHUO4GOTbidT5H/vFZC04TZWm3UgHlzaef373l2WWzxg3kQ3ibZwbkhqdbsBjz5wo11d1yCsBPY+vHxb48ns1XK7HAW1hsm3PH6Tqck+vx7IWcFcMl8RnJTpfUwASwzYu3xrN3IbXwa58chF3+6vq2JesqGH9Y3H8LfgSxnH0uYYvyEoN7wJCT9kWrl/QhsCRdXKgiPw8X4F66/OaXB7Q2Y5a/GwdWOTjeqiGF+EiwWdMBWUAM7eFQVWP1jaYsXgK11+boC5JLV3rgwUG9sSfU/FfEhHYzPQpCdbJ9RDLxjSjYKAI9G4bVW8jN/ZVfNik+1xF2ZZQ6e8k9Qr7CJU2rrd0rKG8xjkvafc1q4ID85uJ5vYi9pKvr0dhbAiuw3tNt3Zy685gXDzAcI83f+jDAs+TyuRVt5S/JNPtcAw2VNh5/91BxpRut5tn+c/xF/AbVYUJWSQmxbgtNDl7KTPo/CR8x9iQYtiLc+G6zo/MLPrOz3cLlUChVzXHmDUJnmk7N1pm+cD3y1Fa0M/NraWDFI18Ynb
- /Jc65YVj
- 9RP+x4MK7IAvAXlwWvU9BzhZZFrgJPRwer/8BWKmYVx7hf8OgmPV8z+BvYgBfBtdUW5Pq+Jbvs5i+q/ckRpb2lIyRu+trD9y8jvI1YDWbjMreZoG1SCIkC9q9R8cVKF/PEOKm4XLirxnjEL6ERdZCA/UaoTW+Ss+YXYXAQmHv1s2L9L43jgxEVZN5i2zD8d9Fwd68PozGeV5emK8Qbz5MMgEnMe9wsiD1CcRvmuJIbwrnbLEm3UP5+Tyi2DR3LIA13eBtyUAwenJDoNv1iW7EXxG+t5ZWrPobR0O6+iQYOWEZRBhZ4nnRFVsASNyGzBon3E5+w09FQaiaZDxHPBr2RRskKgap3q/MTqh2NFrdk9HGme+3aokuZ3FE3Jfbq/QC9oVscc9f8cZ+aY4B6Sn3ibh38pE+2ZCNdBUvrmK8nQoDL1QtHSAhGtSqRE4XZcW9c8KEm1wzXr7PF3CjrYbIWC+utyPM6M5t5ghdNY3SG6mEZIQrSVMgIJG2coogWBKW9L1kiOGt0gVYErlnVIH8ViIuD6WKTtyC9c8SWm2/2VIl0L01yllQmHXxD5hV+0Kw5b8br1FHJJp0hR11yxmME0o+2LGY0yhhUIwcKjdsmVbuu0GPTW02yM+Rng==
+X-HE-Tag: 1796305358-447381
+X-HE-Meta: U2FsdGVkX19vRGUsDSjxeYt2vB9DuBNVqumGaaQqcLOx/JjwqGKGxmedGj9xNnUVdebA8p+wqN3kSqiaT+TeNoXrhoJyhaTGmRnHexRuOM5SmLr0Rcq4V+yo5uEhX8nPpTOt1rEU/12o+j2Ym/N3OercjKDleUStmZpiFjNWz30q24xSVIe6UAbznW7IzueoYGElaM1Aew37qPonvDZeEFtiAcW0XLd7boqcwZe0zHQNKiMGcFPs+ivv3plum3M0hBV1Gk7xE1Gn+F4bPKmRTx7nR461vpJ53R3+3oZ2Xbj1AC4JG6BSsoPDV8x03EbFIb9gS4gndw/lFuyw6Jl+HVrE7tAmXYCU66nOZJ2v/SIyZ12tZpQicpGoKKSiHRN2U7B1I4jQnWlT+CvvBzv1Ii33YIrbsGIir3LU8E54aqUyyCE9zN/QY+0C4TJVD1AbsDwoGxrhv2NFUAbCTffzfw5mNBF/EYNoEI/1Ss2pDxjYRPAeB3LtzFQky2ye9jxJP7pZk/dkIolslRkaLLALoDHCSNjCCOdidr9QQALCiU6mFxCV/MQcaOSeDr/q2MipXfOXuCHTr6f8v+BTBOeqQZykDoQh/r0EcyqovV1bpkjfFCZER2v2ok23sdzN0K/J2SSh5caaMuWGj8q/ICI2Ee5pxnRrWmPueyX25wdOiRK5YUgDHKHupRif1eXd4mz35ZFBv2xXZh4ZFATgVoyIVeRNoQm3B+vH4GIb4dqUmRoytDLuEgPFCXkXOn+gCqO85YqGvd+XZVlsc1+J48WibM6yk7ngj2F3ERukLY8hDagmOkuixGKdxI5Acys8NMhUqI844dwd3qblRuezQxnLxIvZQW1FNk7Y5Lrpqfk+Gx+qZg3lFhjNhF8k82s1TLwh+HO8PZQwll1N0WQB0geDNqZV7qjmOimBI6B8W6b/OjIra7g9pI29pPikGOgmaNiTrJoQVOtCvuYNKRCgJ2f
+ hzVPifc3
+ XiGrqcObnVZ9kFgE/4DR5YDc8BqlX7pEl1fsgzuTqUZtwpcUpFLrHzHFjtmpAlH6gnBoqyaHMwihf9D8eqMyX0WY7y/8U0ASB5G+bvT2XYPtWB/tsPJV9CcE4ma+pMGrS1PLJonhYkrNewtxZqeSlgHqO5L8jZzu+S3zFxiwjJ2LCP9clo+ngs3akPlKFQC7CdHTJP4aRFYJ5egq70U1rU7nrfWLquehS5gBdosgygTeDf98+i83RXKYLZoBCeTmNjRlhNO/Gj17IjEqsqOQthv2qvdArf8M/Kk0upL/db3xr7mPTyjY4peqm1+OFgQKGxWUAFv8TpXmYu+ObnqTs5YPU8k1W51QrgjNUuHfMEPEbPfpCOSLeTCDFQNEHBVTRmxYIYS4tEaINb5qa7QwI8yB1F0GmMtLsIRcBV6MeL9stZzvqxd8lRobksg23frmofA5i0zg3gOj0pUdIEPwuINjjEfGgI68OwKpWGM3eRV6LqgsM/D/fWOs6XUyL5G7tF9htJuddCrfvN+M=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,54 +99,209 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When pondering the boot-time slab hardening features patchset [1] it
-occured to me that the kmem_buckets handling could be redone in a way
-that there are no kmem_buckets pointers in kmalloc_node() and two more
-functions, and we can drop some of the tedious parameter declaring and
-passing macros (except those for randomizing tokens).
+The way buckets have been implemented was to extend
+__kmalloc_node_noprof() and two more functions with the kmem_buckets
+pointer parameter, which means all kmalloc_node() callers now have to
+pass NULL. To avoid this extra parameter with CONFIG_SLAB_BUCKETS=n,
+we added macros for parameter declaring and passing.
 
-So instead add own entry points for kmem_buckets enabled allocations.
+This can be avoided by creating own entry points for kmem_buckets
+allocations and not using the kmalloc ones. They all end up performing
+__do_kmalloc_node() internally.
 
-The first patch is a preparatory cleanup. In v1 it also attempted to
-make the new entry points cheaper (in terms of binary size) by making a
-bet that one extra call in the allocation fastpath is better than many
-functions inlining the same code.
+Since it's just 3 functions with few callers, do not try to do anything
+special to eliminate code with CONFIG_SLAB_BUCKETS=n. Only make sure the
+bucket parameter is changed to NULL in that case because it would be
+ZERO_SIZE_PTR otherwise.
 
-Since it was however visible as 10% slowdown in the proposed slab kunit
-benchmark [2], in v2 the new intermediate function is also inlined. It
-still removes some duplicated code) and we pay the binary size of the
-new entry points (about 1k each). In the last patch we however save
-passing an unnecessary bucket parameter in all the kmalloc_node()
-callers.
-
-With v2, the benchmark [2] shows no difference in performance.
-
-If this is accepted, [1] should be rebased on it as it makes the
-slab_buckets boot-time handling really straightforward. In fact
-CONFIG_SLAB_BUCKETS could be repurposed to only control the default
-behavior, while the code is always compiled in.
-
-[1] https://lore.kernel.org/all/cover.1794506262.git.chris@chrisdown.name/
-[2] https://lore.kernel.org/all/20261129212551.1812084-3-rientjes@google.com/
+The removal of the now-unnecessary parameter macros is done separately
+next.
 
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
-Changes in v2:
-- Make sure token parameter is passed to the new entry points (Harry).
-- Inline ___do_kmalloc_node() as explained above.
-- Link to v1: https://patch.msgid.link/20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org
+ include/linux/slab.h |  27 +++++++++++---
+ mm/slub.c            | 101 +++++++++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 103 insertions(+), 25 deletions(-)
 
----
-Vlastimil Babka (SUSE) (3):
-      mm/slab: add ___do_kmalloc_node() to deduplicate code
-      mm/slab: add own entry points for kmem_buckets_alloc() family
-      mm/slab: drop BUCKET_PARAMS and KMALLOC_PARAMS macros
+diff --git a/include/linux/slab.h b/include/linux/slab.h
+index cda126def67a..d9592e700d03 100644
+--- a/include/linux/slab.h
++++ b/include/linux/slab.h
+@@ -1175,11 +1175,22 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
+ #define kvzalloc_flex(P, FAM, COUNT, ...) \
+ 	__alloc_flex(kvzalloc, default_gfp(__VA_ARGS__), typeof(P), FAM, COUNT)
+ 
+-#define kmem_buckets_alloc(_b, _size, _flags)	\
+-	alloc_hooks(__kmalloc_node_noprof(PASS_KMALLOC_PARAMS(_size, _b, __kmalloc_token(_size)), _flags, NUMA_NO_NODE))
++void *__kmem_buckets_alloc_noprof(kmem_buckets *b,
++		DECL_TOKEN_PARAMS(size,	token), gfp_t flags)
++		__assume_kmalloc_alignment __alloc_size(2);
+ 
+-#define kmem_buckets_alloc_node_track_caller(_b, _size, _flags, _node)	\
+-	alloc_hooks(__kmalloc_node_track_caller_noprof(PASS_KMALLOC_PARAMS(_size, _b, __kmalloc_token(_size)), _flags, _node, _RET_IP_))
++void *__kmem_buckets_alloc_node_track_caller_noprof(kmem_buckets *b,
++		DECL_TOKEN_PARAMS(size, token), gfp_t flags, int node, unsigned long caller)
++		__assume_kmalloc_alignment __alloc_size(2);
++
++#define kmem_buckets_alloc(_b, _size, _flags)	                             \
++	alloc_hooks(__kmem_buckets_alloc_noprof(_b, PASS_TOKEN_PARAMS(_size, \
++			__kmalloc_token(_size)), _flags))
++
++#define kmem_buckets_alloc_node_track_caller(_b, _size, _flags, _node)     \
++	alloc_hooks(__kmem_buckets_alloc_node_track_caller_noprof(_b,      \
++			PASS_TOKEN_PARAMS(_size,  __kmalloc_token(_size)), \
++			_flags, _node, _RET_IP_))
+ 
+ #define kmem_buckets_alloc_track_caller(_b, _size, _flags) \
+ 	kmem_buckets_alloc_node_track_caller(_b, _size, _flags, NUMA_NO_NODE)
+@@ -1360,8 +1371,12 @@ void *kvmalloc_node(size_t size, gfp_t flags, int node);
+ 
+ #define kvzalloc_node(_size, _flags, _node)	kvmalloc_node(_size, (_flags)|__GFP_ZERO, _node)
+ 
+-#define kmem_buckets_valloc(_b, _size, _flags)	\
+-	alloc_hooks(__kvmalloc_node_noprof(PASS_KMALLOC_PARAMS(_size, _b, __kmalloc_token(_size)), 1, _flags, NUMA_NO_NODE))
++void *__kmem_buckets_valloc_noprof(kmem_buckets *b, DECL_TOKEN_PARAMS(size, token),
++		unsigned long align, gfp_t flags, int node) __alloc_size(2);
++
++#define kmem_buckets_valloc(_b, _size, _flags)	                              \
++	alloc_hooks(__kmem_buckets_valloc_noprof(_b, PASS_TOKEN_PARAMS(_size, \
++			__kmalloc_token(_size)), 1, _flags, NUMA_NO_NODE))
+ 
+ static inline __alloc_size(1, 2) void *
+ _kvmalloc_array_node_noprof(size_t n, size_t size, gfp_t flags, int node, kmalloc_token_t token)
+diff --git a/mm/slub.c b/mm/slub.c
+index ff69988204c1..17199fef1a2d 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -5728,6 +5728,35 @@ void *__kmalloc_flags_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t flags,
+ 	}
+ }
+ 
++void *__kmem_buckets_alloc_noprof(kmem_buckets *b, DECL_TOKEN_PARAMS(size, token),
++		gfp_t flags)
++{
++	const struct slab_alloc_context ac = {
++		.caller_addr = _RET_IP_,
++		.orig_size = size,
++		.alloc_flags = SLAB_ALLOC_DEFAULT,
++	};
++
++	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
++		b = NULL;
++
++	return __do_kmalloc_node(b, flags, NUMA_NO_NODE, PASS_TOKEN_PARAM(token), &ac);
++}
++
++void *__kmem_buckets_alloc_node_track_caller_noprof(kmem_buckets *b,
++		DECL_TOKEN_PARAMS(size, token), gfp_t flags, int node, unsigned long caller)
++{
++	const struct slab_alloc_context ac = {
++		.caller_addr = caller,
++		.orig_size = size,
++		.alloc_flags = SLAB_ALLOC_DEFAULT,
++	};
++
++	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
++		b = NULL;
++
++	return __do_kmalloc_node(b, flags, node, PASS_TOKEN_PARAM(token), &ac);
++}
+ 
+ static noinline void free_to_partial_list(
+ 	struct kmem_cache *s, struct slab *slab,
+@@ -7102,26 +7131,10 @@ static gfp_t kmalloc_gfp_adjust(gfp_t flags, size_t size)
+ 	return flags;
+ }
+ 
+-void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long align,
+-			     gfp_t flags, int node)
++static void *__kvmalloc_fallback(size_t size, unsigned long align, gfp_t flags,
++		int node, const void *caller)
+ {
+ 	bool allow_block;
+-	void *ret;
+-	const struct slab_alloc_context ac = {
+-		.caller_addr = _RET_IP_,
+-		.orig_size = size,
+-		.alloc_flags = SLAB_ALLOC_DEFAULT,
+-	};
+-
+-	/*
+-	 * It doesn't really make sense to fallback to vmalloc for sub page
+-	 * requests
+-	 */
+-	ret = __do_kmalloc_node(PASS_BUCKET_PARAM(b),
+-				kmalloc_gfp_adjust(flags, size),
+-				node, PASS_TOKEN_PARAM(token), &ac);
+-	if (ret || size <= PAGE_SIZE)
+-		return ret;
+ 
+ 	/* Don't even allow crazy sizes */
+ 	if (unlikely(size > INT_MAX)) {
+@@ -7147,10 +7160,60 @@ void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long
+ 	 */
+ 	return __vmalloc_node_range_noprof(size, align, VMALLOC_START, VMALLOC_END,
+ 			flags, PAGE_KERNEL, allow_block ? VM_ALLOW_HUGE_VMAP:0,
+-			node, __builtin_return_address(0));
++			node, caller);
++}
++
++void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long align,
++			     gfp_t flags, int node)
++{
++	void *ret;
++	const struct slab_alloc_context ac = {
++		.caller_addr = _RET_IP_,
++		.orig_size = size,
++		.alloc_flags = SLAB_ALLOC_DEFAULT,
++	};
++
++	/*
++	 * It doesn't really make sense to fallback to vmalloc for sub page
++	 * requests
++	 */
++	ret = __do_kmalloc_node(PASS_BUCKET_PARAM(b),
++				kmalloc_gfp_adjust(flags, size),
++				node, PASS_TOKEN_PARAM(token), &ac);
++	if (ret || size <= PAGE_SIZE)
++		return ret;
++
++	return __kvmalloc_fallback(size, align, flags, node,
++				__builtin_return_address(0));
+ }
+ EXPORT_SYMBOL(__kvmalloc_node_noprof);
+ 
++void *__kmem_buckets_valloc_noprof(kmem_buckets *b, DECL_TOKEN_PARAMS(size, token),
++		unsigned long align, gfp_t flags, int node)
++{
++	void *ret;
++	const struct slab_alloc_context ac = {
++		.caller_addr = _RET_IP_,
++		.orig_size = size,
++		.alloc_flags = SLAB_ALLOC_DEFAULT,
++	};
++
++	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
++		b = NULL;
++
++	/*
++	 * It doesn't really make sense to fallback to vmalloc for sub page
++	 * requests
++	 */
++	ret = __do_kmalloc_node(b, kmalloc_gfp_adjust(flags, size),
++				node, PASS_TOKEN_PARAM(token), &ac);
++	if (ret || size <= PAGE_SIZE)
++		return ret;
++
++	return __kvmalloc_fallback(size, align, flags, node,
++				__builtin_return_address(0));
++}
++
+ /**
+  * kvfree() - Free memory.
+  * @addr: Pointer to allocated memory.
 
- include/linux/slab.h |  64 ++++++++++------------
- mm/slub.c            | 149 +++++++++++++++++++++++++++++++++++----------------
- 2 files changed, 133 insertions(+), 80 deletions(-)
----
-base-commit: bc8dbe6c5b86e3e6331f589166afb7d310b604d2
-change-id: 20261116-kmalloc-entry-rework-a0162912968b
+-- 
+2.56.1
 
 
