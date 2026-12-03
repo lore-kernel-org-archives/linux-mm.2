@@ -1,86 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C384F606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6948606A330
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:05:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1d4V7lIn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCbR86So
 Received: by kanga.kvack.org (Postfix)
-	id B03426B05B2; Thu,  3 Dec 2026 17:05:33 -0500 (EST)
+	id 055D16B05CF; Thu,  3 Dec 2026 17:05:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AB3346B05CF; Thu,  3 Dec 2026 17:05:33 -0500 (EST)
+	id 02C6A6B05D0; Thu,  3 Dec 2026 17:05:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9C91D6B05D0; Thu,  3 Dec 2026 17:05:33 -0500 (EST)
+	id EAB816B05D1; Thu,  3 Dec 2026 17:05:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 776776B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:05:33 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0480B1201A8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:05:32 +0000 (UTC)
-X-FDA: 85504054146.29.37B251F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 4183720007
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:05:31 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=1d4V7lIn;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 18F7B6B05CF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:05:41 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 143041C268F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:05:40 +0000 (UTC)
+X-FDA: 85504054440.27.C379DBF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 1AD614000F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:05:37 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CCbR86So;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796335531;
-	b=tyovsJmjlzW5uvFQjxFhuz5TMQGYI8we7SzSBXrUHyXGUpFdTZDtRGAkw6F1DUchRE7ldz
-	F6pE5K5kWoS/qhX2SgAS2QIR/PvvMtimsMwfgeeD9qFKrewQR+HZe+3VGi7xlqiTSAN9L0
-	5pDn62JnsxFrBZiIX9qGSXtKChj1kgo=
+	t=1796335538;
+	b=kSlePbzGeN+o1un+icQUYNFfmUdw9TThqO8guzgBsdKeez+VYan0E/0Gt+8fFqTwhfStFs
+	IBuo92CTJoWnLTyUuIAYDrC62U+/gQ8Yu/UewOtX3uxzB6N9r7J1FqIOhx/0KFW7XmvZBt
+	CPRS8xUiE8evOuV4zUmkpoit2wjmrkk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796335531;
+	s=arc-20220608; t=1796335538;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=e2Ce4FbGS7l+QuPKDtNXrRldCfwyyuplTLoUwps+9hc=;
-	b=4kjUl/6uAu4SqKGP5257uw2Nk3ELFmYu4bDSOhmPplzejcKqtgwd4HlUbGANEPqgcViKyE
-	RKVU/Yer3sSaottUCDeC9TD/DGwQ7aJL50i5upWPiaQqVOxoAdrti5HvV36BXKYzYN4lKW
-	gG+kyWWTNx/mVQhjmSFzhHEyrJEQxsk=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=CYJosfxzXS/bTPACOb0C7yTpfogRtFIVlC/1sGE/t4Y=;
+	b=jcoK5MpOdaYEYZC4WOyLQeYNWgpCUPpxWAN9qu6tVS6k0UuhMGHZrKgECbdijCYJTKVxEK
+	//JiVII1hXQmHliLz7XdiVOtt2J+fmgh4M6c9KztK8vaSD51ibdw+1bwD5nLlKH6Q0nvS7
+	JRbHnbHXLfMeZKUmUhrTOnEFei01VPY=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=1d4V7lIn;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CCbR86So;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of kas@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kas@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8480A435C9;
-	Thu,  3 Dec 2026 22:05:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A81B1F000C2;
-	Thu,  3 Dec 2026 22:05:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796335530;
-	bh=e2Ce4FbGS7l+QuPKDtNXrRldCfwyyuplTLoUwps+9hc=;
-	h=Date:From:To:Cc:Subject;
-	b=1d4V7lInN5n4elEFfpBT+4AhQUKfwIlCKygF2mZ0Dsv8KHSRwnR0cPI5fU6ERe/8Z
-	 SmHhRrNW/jXxRJPGG8ecXhQPl5SAsMgB6SxIaY9iAH1zOsaeijOut6o1QNEZkRUHCg
-	 5sW8jglhrva+5Jio+9Pm2sMCyS4YzBAUoyqt6mE8=
-Date: Thu, 3 Dec 2026 14:05:29 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-mm@kvack.org, mm-commits@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [GIT PULL] Non-MM hotfixes for 74-rc5
-Message-Id: <20261203140529.b8e4969ca2250a3dbce3f49f@linux-foundation.org>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8413C62041;
+	Thu,  3 Dec 2026 22:05:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AE21F000C2;
+	Thu,  3 Dec 2026 22:05:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796335537;
+	bh=CYJosfxzXS/bTPACOb0C7yTpfogRtFIVlC/1sGE/t4Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CCbR86So/mj0orBn7vnEMCPUZy3D4VkDLmiKOXEjjMJrCAoo0Jz/WLNmNFnX9idlA
+	 mgWBtfMvjf9BNyj6K4gvk5WU+XeYBFHBXOXyLxF1YORuvJxxzS+uc6p2aTtFifGLCE
+	 yhrB4cZQLDZBd8xXY4GBwmMgVLosDMYe40hgnlffmWLvXYAg9LQiznm+E/xamlHs3E
+	 g1UFlcli3AhQXCPXbTaxShftYy7hrbortKpe/m9HX0IdV92pFqBCUXMH/AxHr7T4g9
+	 YhdUWxCGBWRaR5asaWW7Ic4IZBXbP8jxCmTcMIBVKzSbokHK8Hjxns31hw57t5zXJv
+	 oHwSsEE7bWOGA==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 77441198003A;
+	Thu,  3 Dec 2026 17:05:28 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 17:05:33 -0500
+X-ME-Sender: <xms:p-cRa76DK51MAWKqUG9N_qHJz8uPMcKx3EE0VUtY7EP7YDNKcgL8_A>
+    <xme:p-cRa2HODxfkI4T_rrMbhD5MaDCkiP0_kh9UJYjf1Vs2PyEVM_Vw7HLKNpyKW6kA_
+    7HVnXUc6kmRwiB0xPqaGjJFN1ZYSutGfL2OXJMrfa6wEF7rbaePYPzogA>
+X-ME-Received: <xmr:p-cRay2QWadDJlFZ2H7rmcoMjNGlfY3MU9McU73HdrLSu4ovmRZG0qK3qjI>
+X-ME-Proxy-Cause: dmFkZTEE6/L/FrJvnTQI+lqdmizkAo2UYmsbMOPa9Cd5DeGohrQbjq//md289iGoU4lc8b
+    eHuJtnbwee5oztI3eTvnpJpOvYxUf79+8y/23BQQOY6X6R40jopygnK3Lyol3NDUVXVTXU
+    Z+Td9wtipZgO8VnxFU1FrblnZyzQy/5Nwrp5WjYnkDTBmDBk/4freRPKtaCJz+f0K8QEcp
+    t4TAcLd+SxxGTCzzbIh5/7J/DoQcYJk/GQRQJJnxLMOPZ9jFGCwKfRr7pcIWzNt+k6V7Jt
+    PPf3G9neV89cr0HaiyfP5Guf3fUnKTDXkJwv4xOlMDKMpgqd7kicwJzquO0738Y8e+pGSA
+    n/s4WecRcYMBbqGuGV6VvxRwYpljkqQnzxIFQCwQd5rfjV1Cwi4xOd1v/sHKan9wHgAio3
+    2Pc+IY2vNC7RMJ+iH6nfXd2tfM+XGB6gi1GEVHs/WzS8EVFsAbZqUEtjAOCV/WiO+d11hL
+    O2uHb73K1hbx9Pomc88c8b4gxPnbfk138F0fRLxSz86lwbDSidH4wIMUJfGVsWSJpBgUZn
+    xCUxZYQiLgfvxHAIXQKGjJCBhdnqXqxp8G3axtuCUVWCiiN5ZIGOR1FJ3mXpNxBPArwvMS
+    +95E5LMMViSA9YetQ8Qyo2Wkgx9+kv1J3j3ikBJvXqp945uP9iCfdI5RZDrA
+X-ME-Proxy: <xmx:p-cRa1MgSQsTaEce062aiaK5Y2PMCdh5MfMRrosyVNypUt8i5wH9oQ>
+    <xmx:p-cRa_AhQ8lTB6_X89YyBFIK8TAsEYGvPoMZ1PVg78JA1jdpf_H_-g>
+    <xmx:p-cRa8RbiLrwu8Kz-kBxSctmvgKW8Sw1Rkspk7Gm5xXUFbWo7Jp-Zg>
+    <xmx:p-cRazY3kf8p3GDEI5cPvJMjbyR7Io3NKesGtRoCcV32VAcfxKQN2Q>
+    <xmx:qOcRa2czuGXUccBQoov2lkbt7eSXHOnh_C9L43WiV-VP1qwQ3WQ4Ye3l>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 17:05:25 -0500 (EST)
+Date: Thu, 3 Dec 2026 14:05:24 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Harry Yoo <harry@kernel.org>
+Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
+	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
+	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
+	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
+	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
+	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
+	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <axHjfsDZpq0Oj3-W@shutemov.name>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
+ <aw12ZA6QugnWNSnX@thinkstation>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: dpqywr6zqbad4smes7mirukok93hbfo4
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw12ZA6QugnWNSnX@thinkstation>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4183720007
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796335531-994619
-X-HE-Meta: U2FsdGVkX1/wCDeTC27PQ4iRF6bCqvOwRRT56B4/v/82arGaSsfYiFFnnaKhq0QyPLaYlHD+iG/g+BMIQTdLEEGIjYNsmURlZlhP1+eyPBtPeZi8rfqwRNdO2FAcNaL4SqeoH+UTwBePw7uTPNsKxwzsHNuwaUBsZmiAGQm18avRzK9WoWCmErm+ARIQhaVd4foYZo0tT/WBxqLyYGClWaO2j/Xd80gqGYmfxbamHmjrkS5Bbl+r8oT2VuUWImrvGYh+QQzk6GhSb44LmqDGheEjKWlHoEahwn3LldoKbatYk3jAeYgAlE3Ac4bY04zW/g7BCk4LqgJmG7MX4uLKzP2tYM2/69AcCNlwXd233rDSRWbuEfsJ63REaLCvzmleiAE0uDpymixl6ju2tC/NDKARW39bHLvjVUOKw/Hi80kfVx78XNK3M55Py+OPeKNLbiNWwyNUQS9eIR2KI0D9l50CwRoxInfutCIMKbkAtqOT+wHMcfAO4c5r2+vUOnaIdzPCOJZkU9FmyxbXkgMn2pp6PBLEYgYiwt8Ze75EwYvR88k2x2VGzxNgqKFuNkn/kqyEhrzGK+pa56P69NFinfnyNhwYL4ZG3gtldpmLschlZXc3TiElYh+mXU1iPLqT8WAJce9CnGOn6nAAz2iQPcA66u1Sy7wWCDiFiAly1EEovnD9o62BbBOXiDr8qFsVoFYDb+tt1ryRhq2GEPAmCPaw6pvc322418li9Upi4KbVYEiIw9wRyFqCXhCcgPOKk7A0G/yDBPDX7q/KiJ2zk5oM+s63bZ7YXsW+Z6OBepGVI3+2OUpX1LxTpSZ3zaQn56OeuAWfRtW755xBNYRzT8YUTlMSyDRd533kYsw7PzjPkh1ZIjadq/0XTPeBALOP/X0LEYDRYZH1P2Qi1VonNVj4wQzNujO3/qY4rLqC3/Omp33hRGcVNopX3fgMG1H9SbHoinfy2RuO6Me4zoa
- X+qrHTbA
- +F13i3wnBhCy00bGz/o36XZh60Z6LrtPw9UZP9slPa0LPm8Ad+NfbezhCdKDLwNKE1eH0l/G0eE8J5MIN5mfIlRFquBeFgBDJ8nsB1FAUuArbXEt3YKiSf3rs5oAaxAqCNRLSmMlglj5cS9gjoq26p6xOj74lA+3t2yvJ0NIAy74LQnKKzHwmTcmZwdABp6D9u3vtt4nNcDwuYVzzP6hKDl0gbd8MfMS75+RVKt9/sii0uN0d7J32ZxmKV0MW9uqZlUdG37dbjvQUoBDtW7L/V8X7slCE3nWz5HXuAIVUWIX8pEMfU45M++8yevMAceeBwcYCy8QYVJMta97bkk21SMEoWK0z8ONyebt6iPwfVu+g/md4RShNSnzW4Z9kXOVgB5IQVT1GcthnQwl9QuNL8/f7zqQ4qjrCDgZCdQ8gnvOLSDWj888iywvnT7w9DtIuCU24jc8XGRbDFRQ=
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: mnuuf4wim6ubowcc1uztg3rsqns9esub
+X-Rspamd-Queue-Id: 1AD614000F
+X-HE-Tag: 1796335537-685905
+X-HE-Meta: U2FsdGVkX1+FidFolN9lyNm1lVgOJkOQlh/Pey1w7FYJYgM8+7RfSc9E3LjkDwL0zdC+eE18P7pOnLx82BCuu5Vy4ZmMAtjxxlvAPDHSXEtMB9Oj45eRP0fTdUagvokdjngFzYXU2Qh3NLI21WJfv0X6eYd9UY25Rgiazc3uDyK6kd2b5daNHOYPBJ0L5ECyY/8wJ3zFAchOSIhbWOy3i5LBJVN9x+fpv/K9wHAe8aJTgdnflxhYxWR6IY5ZRrDEJIR/VsnVM3zEIrTVAsqxYZp/1hPz6zXn+uo0Qe12j22UwGfGd3APXGv1UWlllMHGlbzaFufeva0b+WeWNwkvtCdwQwyrWXY5FgYANKmXBpDT1nkSgDIW5RxeYU07l126VBxB7KPFcxABer2+lE4Xv0w+mQ6DqEdIjYtOR3xa+wiSMZTYARWX4zzwDyfDs0fBxrKFhfcwtQzzYCbiYM3r+e7bOIJ+bf4wH9clxrWMJ+JrjVtoyxeDrEccM/zlfpxLBmrYQaQTNb1TUIjIsEw8rI6zSLIaiGi36hRf2nEzyv0CrfE0V8pNclt4B6q5Yjx/m0nhpU5qrOvDztDOsUEhipv9dY21dBMhmXu4Sx/q7z9k+lhfBFslay2qvRkpRgnjc/TpgimqyKJC/gKgOl/svEnk5/CLhGkeL3eswl2qxmhlq/gYS2k1UC/BLy1Irqz9frRMHbNP0fS8m2ZC1JVY95wNA/B1cJ99PtOJQ1tdnUN1dKtVCP4DQuSqUlI0uiY9FRwh1oLEBsIit8S/O/+WKbKwBd8w+JrKEEwo+kbMLbVRvr/zt7aDbJx5YrFK1APQ98DJ7Rn4twZIj1Ufv4ezfOOpiE6Tzf6JZrSwkeNf6w8ce1dtRZldN19e2kUGcrmiy+3ToxDR4T7JmZ3QE00No+0tf0vMXHvE3GhVK5t3naS6x8Pp9urI9E6+3dLpcRhwp3qhhX1J2Jm/bO0hJPF
+ 89fNudX+
+ 6Bp01yW/WyZqFukIHpiUVieLzDhBET+oNfeD+zv6G/2RS+znu8P+/RUDiikvOBOMpUNpf59k2wHlCTW79ItEZ+HFx4u88gPVo2z8RqZz9sVv3eABOOMNKF/FieqsoIEJqJ+GHd7ddGh88BOLEzZE/pbkLO2T7nMSjq8woDQzreDluEJhBxbFAS7UAftNRYrjdF+Ji7yBa6vr8z1YLxcJJ3fCD1eUd8qfvJR+mBTvoEJSVuTHC0zN24koJaj33PTL6EbHX+Dn+kKPf3ahHfkRzg5iEvr+WPxyzHfuKOmVO7rVv6rXCdKNfkYdGvW8O/o57OdjDQb9gSwke1CZeJJg9phKGk2UkMpsd14oPTMWi7ZUwue8VsymwcLwJTJzEOHZMrzKiguhlPjZ1UCoVg19rP8ELEiihWU9/NDHDZwsUox3Np9echl8d4MUMeOay5AuDZLwNewp22jBV7I0+TREXewQHNP9dP5YsJQTmuvM/id32fl+LXI/279UvH2d+M0gi+eWEOjgW4wA5+M3q42AMyye2lvaXMjUxi+KZIiewYcM+QOhA8ZrTGts/C6S5rOkNanPOlBI6HXRAk3lgHiGM6nXowujeLn0FXJPpT1dl7dvQgmI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -89,101 +129,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
+> > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+> >  	bool can_retry_reserves = true;
+> >  	unsigned long alloc_start_time = jiffies;
+> >  
+> > +	/*
+> > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> > +	 */
+> > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> > +	    !(gfp_mask & __GFP_THISNODE))
+> > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+> 
+> Does this apply when the order is not costly but reclaim_compact_order
+> is promoted to a costly order by defrag_mode?
 
-Linus, please merge this batch of other-than-MM hotfixes, thanks.
+No, the check uses the request order and the promotion happens later.
 
+I think the question is whether, under defrag_mode, a __GFP_NORETRY
+request whose reclaim and compaction get promoted to pageblock_order
+should skip direct reclaim like a costly one does.
 
-mm.git review status for linus..mm-nonmm-hotfixes-stable
+Such a request of order 1-3 currently compacts at pageblock_order,
+reclaims at pageblock_order and compacts again, then fails without
+dropping ALLOC_NOFRAGMENT.
 
-Everything:
+Buffered writes to a block device look like they hit this: the bdev
+mapping is GFP_USER, so its large folios are unmovable, and
+__filemap_get_folio_mpol() steps down through orders 3, 2 and 1 with
+__GFP_NORETRY. With this patch the costly orders fail fast, but each of
+the three small ones still pays for a pageblock_order pass.
 
-Total patches:       11
-Fixes: tags:         2
-cc:stable patches:   4
-Reviews/patch:       0.45
-Reviewed rate:       36%
-
-
-
-The following changes since commit 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d:
-
-  Merge tag 'staging-7.4-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging (2026-11-27 11:36:48 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm tags/mm-nonmm-hotfixes-stable-2026-12-03-14-02
-
-for you to fetch changes up to d9472b052944503f2d43787ffdf52fc822b98c5e:
-
-  .mailmap: add aliases for my many identities over the ages (2026-12-01 19:50:15 -0800)
-
-----------------------------------------------------------------
-mm.git review status for linus..mm-nonmm-hotfixes-stable
-
-Everything:
-
-Total patches:       11
-Fixes: tags:         2
-cc:stable patches:   4
-Reviews/patch:       0.45
-Reviewed rate:       36%
-
-Summary of patch series in this merge:
-
-- "ipc/msg: prevent reads after queue permission revocation"
-  (Hyunho Song):
-
-  Prevent a blocked receiver from taking a message sent after IPC_SET
-  revoked its read access. Make it recheck permissions before receiving,
-  including when IPC_SET races with its insertion on the wait list.
-
-Summary of the 9 singletons in this merge:
-
-An OCFS2 quota-file extension failure no longer tries to free a NULL
-chunk, which could oops instead of returning the error. Allocate the
-chunk before extending the file, so allocation failure also leaves
-the file alone.
-
-Unregister the JBD2 shrinker before OCFS2 journal shutdown takes its
-semaphore. This removes a lockdep warning during unmount; the reported
-cycle did not establish an actual deadlock.
-
-----------------------------------------------------------------
-Andrew Morton (1):
-      ocfs2: unregister the JBD2 shrinker before journal shutdown
-
-Atanas Filipov (1):
-      mailmap: add entries for Atanas Filipov
-
-Hyunho Song (2):
-      ipc/msg: keep expelled receivers from taking new messages
-      ipc/msg: serialize receive permission checks with IPC_SET
-
-Lyude Paul (2):
-      .mailmap: fix alphabetic sorting of Lance Yang
-      .mailmap: add aliases for my many identities over the ages
-
-Mukesh Kumar Savaliya (1):
-      .mailmap: update email address for Mukesh Savaliya
-
-Tushar Nimkar (1):
-      .mailmap: update email address for Tushar Nimkar
-
-Vivian Wang (1):
-      mailmap: update Vivian Wang's email address
-
-Yuanfang Zhang (1):
-      mailmap: add entry for Yuanfang Zhang
-
-Zijie Zhao (1):
-      ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk()
-
- .mailmap               | 18 ++++++++++++++++--
- fs/jbd2/journal.c      | 17 +++++++++++++----
- fs/ocfs2/journal.c     |  1 +
- fs/ocfs2/quota_local.c | 13 +++++++------
- include/linux/jbd2.h   |  1 +
- ipc/msg.c              | 14 +++++++++-----
- 6 files changed, 47 insertions(+), 17 deletions(-)
-
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
 
