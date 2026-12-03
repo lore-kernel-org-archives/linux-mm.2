@@ -1,71 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90E35606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:17:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2047C606A330
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W04I9hgp
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JrJZWED5
 Received: by kanga.kvack.org (Postfix)
-	id AC7E96B05C2; Thu,  3 Dec 2026 10:17:30 -0500 (EST)
+	id 34D356B05D4; Thu,  3 Dec 2026 10:17:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AA00B6B05D4; Thu,  3 Dec 2026 10:17:30 -0500 (EST)
+	id 3256C6B05D5; Thu,  3 Dec 2026 10:17:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9B5706B05D5; Thu,  3 Dec 2026 10:17:30 -0500 (EST)
+	id 23A836B05D6; Thu,  3 Dec 2026 10:17:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6DA596B05C2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:17:30 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id EB5B2140785
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:17:29 +0000 (UTC)
-X-FDA: 85503025818.01.2612976
+	by kanga.kvack.org (Postfix) with ESMTP id EACC36B05D4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:17:32 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 89373A821F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:17:32 +0000 (UTC)
+X-FDA: 85503025944.12.5DB2D75
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf18.hostedemail.com (Postfix) with ESMTP id DBEDC1C0009
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:17:27 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=W04I9hgp;
+	by imf13.hostedemail.com (Postfix) with ESMTP id 940BD20007
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:17:30 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=JrJZWED5;
 	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf18.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	spf=pass (imf13.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796311048;
-	b=8CphLUNDzO2FKpD+yiq2Q0HGyG8lYYS/ppkQxc23VcojveV1g9h3OJOSf7oFnj6olDQTxh
-	GXVJpYnkEK9XNLwsszhNcDCxG8MJL82iuNNyvwc03b/I+CLVqHEzrkAgI6qbXk5wKlOHRl
-	8AcraNrBM6uGihvEKS5iY/KGbTnehiQ=
+	t=1796311050;
+	b=s0Lo5DcwssKM0BEYeu7ifqAmPZ1nExEN0LIfACfMsEdS6/lvnGUfDMe/BzTU7zykj/ksKK
+	IjvNNewMlgpFAYuNGaCNnMfMFnvJ0K+uJkOvTnYRM8wezNqL6ouyuQn7/oE57fw5tQub/B
+	lQRSiv3MilCGSgbqQqreiEf3UiwZ8NA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796311048;
+	s=arc-20220608; t=1796311050;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yvJ/g+Sho4i8774LhDBu+oa67Ae0nerCPUcNPbgBKZQ=;
-	b=gZL34btQnAUV+ZP5q+ZMkQKXPWrB8zfkjqRTUtYAa03vn1XN4x7ZTk7IQeH/mBbolWg78L
-	mSRiK84qPuR/SEhd6T8dUEsQCdAp72zdONDpWGO875ophI68ewh6SYSayuX1ug4RmxGP2c
-	S6qL0+fTM4uCFD94AqQ86RshQVKGl1M=
+	bh=dAKRs/QA2xkr3nBfRAO3vBgp/UxLBv0E9vpAhHQ2rCo=;
+	b=aOe6GDxocl2LVFDlZ1Jf/SuUXFP16FTGkOJgmW45/7ZbeoDv9ag/ateF56YKkBuIiSIPqV
+	GDd2eYp3j0DJWZruFBlT9diO2COnvwCOcLWEvqlWjoCeG7M6gEgirJqDjEdi2H0elfd0Ju
+	C4jZYPgMSlfT+UQpMhddYecWmkm4ZH0=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=W04I9hgp;
+	imf13.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=JrJZWED5;
 	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf18.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	spf=pass (imf13.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1ABAA14BF;
-	Thu,  3 Dec 2026 07:17:24 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E8B4F1516;
+	Thu,  3 Dec 2026 07:17:26 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6AF583F7D8;
-	Thu,  3 Dec 2026 07:17:24 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4232C3F7D8;
+	Thu,  3 Dec 2026 07:17:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796311046; bh=F++8GQl5AX9N2E44AJxrahn7c99qXy1C45Uii/trGv4=;
+	t=1796311049; bh=z9RSf9cJyF6A77w7xHqfbRw9KhYLI5v+mK4scUaxRoo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=W04I9hgpnhywDIeFl8IBztI8tEohUQ6GjRX0EAcPp49xoWO6bRITDI5et4tYHt9mb
-	 Qcfx6ZSdLlMMDzadhXBpR+XOCr+aY8yr6qWfB9hDRQQ9f/E46Q6Nbkp9oVesvItp42
-	 YSZXIgn4VUFD2wQuzwPdhUV9l5oN6uR51F8tVz4A=
+	b=JrJZWED5mC614/ii0Ihp/wySw213PQqbYKeyV1qc8daq8wNv1i0AiYr6oWZDtNiHK
+	 waDNHShEnUVU/nsRHCa9PkCOBTGR9k+HP0Q92/+RRSu7t/Aa2KbNK0g7WhGdrMHdUa
+	 524jIlGayXcsu67P0TPR0Z1NmoTXCNn3AA6b16QM=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Thu, 03 Dec 2026 15:17:17 +0000
-Subject: [PATCH 1/3] mm: gup: handle fault retries in __mm_populate()
+Date: Thu, 03 Dec 2026 15:17:18 +0000
+Subject: [PATCH 2/3] mm: gup: remove unused argument in
+ populate_vma_page_range()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-infinite_mm_populate-v1-1-da5f1bccb3a2@arm.com>
+Message-Id: <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
 References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
 In-Reply-To: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
@@ -79,31 +80,31 @@ Cc: David Hildenbrand <david@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, 
  Harrison Crosse <harrison@crosse.dev>, Yeoreum Yun <yeoreum.yun@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3858; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=F++8GQl5AX9N2E44AJxrahn7c99qXy1C45Uii/trGv4=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrEYf/DT6SWPk3+dUIywUxl7s6aPiArP7Ho68qo
- HU79KpISLiJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaxGH/wAKCRBt1cPRWsUx
- M11nC/sF9VXaDoC0NBewV57+do1U4qc7PbRBqO5AnSHwPx4ns8EiSgJOGIgO+KGaosHqdfsZqZD
- AUVNz5olunEk3jCGff/MFvwauAtoF80pYWmNQMnIy+fP/1XXoWO/MO3T4cOdu8luxolHEQrKl5s
- F/8N+TFL2gaaWCINcDxj+ywlDB86nlOdvTV1hYcfzhm4q1v/A/r4u0V7DLheV08rAFSJN7Vci3F
- Uqt6eiYxOYJZv/Um2vael9ITnzTniijBDjv38Qj4u6VBUp1NNUOfStoIV6ShyeGLpRewbQ/GoJT
- JggwD9qxty0qDrCtqZNt+OQHfes+0ovRhj+WxAcJb/ar8DYpsoru+OxBjLgR0JISE/8zH8AYSAc
- zcMccFFtXtyM+Vb9AXsK8sbGfRVKT1F5sKAdgWA9S+7AJUA567rH4UFGgmGa/XTaqGsh5YsfQNh
- AY5JkKnJL+0AO2ZEAYbauU4lUHrVJBUPNn4E+9vdLYBJyrg/dfkdt8PEaGXTtJxRTkcWE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2902; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=z9RSf9cJyF6A77w7xHqfbRw9KhYLI5v+mK4scUaxRoo=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrEYgAkKljrqoGu0/UPLq7h/xZpVOvjOcrmEWnU
+ nEtumsLQWaJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaxGIAAAKCRBt1cPRWsUx
+ M7STC/9Mp8rqTYtlHWxShKJPvFgmc+LYtKnpoJkCqA6PnLYULP6U4kAxncBNK9IpJfswhD4lR8f
+ etBpkdC/TFFx8pF+UigfPRIohQFbgzRqq436tLBz+dcQ8uUzioYTV16qvkvxpra8onNugqRnAjv
+ vlIs25rcMh1CE5C6J64I+UAzuk4yCrAkgwOm5mk7apu9qK2UHAOUNxt3wyMsWgJEwz+ywzFxqVA
+ AcZKna/eWoHAEcuDHXdSdKhwk9O4K9BJTYLOT6KSoba9BejQ6Tf/vwfBxkdoge57ltVg266DR+u
+ bziI+R2lRPR/CEYWNKNDolY1ZW7qBY/2l5WqfzrZgdCeikkBPi02fvgVGm6xj8aIfh0YUxbCVjO
+ lBqVFLYb3GbJ15TVWwVKLFrteCKcqVD4nE5+g4MWyPK9lfIZ0xcEPnLt1BkfV+QVOyWergx1umu
+ S6clrVbI7BeNCBOGIO4PDgl1IvUQPM2LfijNS4tvaV+AilfqAy3BjliHINwM21oIOlBZ8=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Stat-Signature: suuoog5adnjaqfmxak6g6sj61agmyzum
-X-Rspamd-Queue-Id: DBEDC1C0009
+X-Stat-Signature: gm7qm8uadjh43jqkscmuxft9d8w57ns6
+X-Rspamd-Queue-Id: 940BD20007
 X-Rspam-User:
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam01
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796311047-473907
-X-HE-Meta: U2FsdGVkX1/eoAPs71dJZfbaNenZsBDy5ELGC+j+zTfIOwZdHTMfBZ2FkUVJRsKW4hTDrKj4bAcFRwJqiZKqhj24f6C2du7lbNy2d7/SBitMCwACZjVnzWjVpRspep7qLr+c3RdqYBcZfOgrT4eG5Ye0ULZLcYHHSW+7xoY5lZiLOyaqzoOThYf1HUftfzjBBHsKMDh2yUabmSyrM58LAmm7a15ugVvuFcT6Brq9TKeDnOcKWRcOWyq775Z3LX2bmGEkq5XhnSyOaA7uRnfbmdpUx8chcQMk3n7+J3hDK+4M/D37iPhYE4M10mO+aIge5guVWSBpGXHwL9L4wVBVKiRfto94od4LNvPz3kJKu3B8nhYaaHbsXo9hANvIr/iYna61spZdMnEQnYZjdImDLkP+4DgwF2kxeD/3CTIniNyUXjkaJ+yous1eyXpr/y0voQy0DQCz3z4u7xiD3HDQt4kzh/YlMRzzzPXnt2Vpwr7On9ZE+Sk4ULdmB2twjb3enpwK287YxMYFx1WsmoNixApdHPxejXgB3asb44mlNj59ZN4DCVVVQ/hbuM3j1hY9iWsbtlAA06shrKV2exclZSApzReZLmDOsjUsxnIBCREyyZEMXYTtqqWTdHvZDhxd6DCD6OzMWP1UwmdULrirxcwc74EMStD5fEGgZ/kmMXl+Aqm4VdjBRr9PtNClN7hhFW46MOOwo3OeOwaPolqdJJcA3oj82wVgC9blBfJExvT0VCQ4zDcU2YHRqEbOne2JIS+drgFhvDcQ/Yn6CY68EelwsdJtG2e2+/0WAXyi2tT6/vhHr+Ei9ZyacX8s1khy2iobiflgqE1VhzZfo5rBEKOaYoUSwRAqvN/h4PLBQct3N35tdAEYHaTwlMTUGrNllMMyXHblUNjGV6GcpzyLNG1esHd91eoxU3HrO2vIwTsOK/uw+XTY/HQ1Do3kwClvl05dqx3UXuieScsuQUZ
- M45ZPuRZ
- RD64CqzarVHkUR/Gyi3Dk3flO63q/C9YmB1etyVv1ymwn//LB0uWmlKfqBEbHLXddP4dO5szyYvIsSRcFrGeCh1qiEjoL7KO6HL1Lsiwz/u3uBnC8bDTsxhWnNSzrEcawHqxMrcd4xetHBSlJ/rJACyyFX5rTT7Q66Ajn1aOYadg9OuQ4/HW1MlMnb+UsWMIH8KD+xD4MHTSYOmacfdTcOyEfrrPHw4hb+9RTAWgcyBaFUbteW5igWam99c2GfmmxcWgNksArfbm5/pHoN0Sa1HnhN/+PRJq7rDQUWQZ6xGPvh8L/QpEHOsHJ7VyLytZSwcBQjD9RHV3f09raBUKSVaXgnHPWdSCGmxa/jiKKMJAQfBIXuqXX9JWk/PBrIpL8z8H2d+oje5Jf+ObdgOkmw5zfqGKDGwgzLThQ4XACwEl2AtJTq74eKud/WglvoJmVQg+kadL5PFTFT2Et3KHOufMDUPfAUV6HG17dYQZNlQcVUxaTMuKoC3lWsb0aDoz45C8PEiNyxu7eOUkNrtMRceRtFw==
+X-HE-Tag: 1796311050-44287
+X-HE-Meta: U2FsdGVkX1/XE5zJnuvRADrMpFjqvkEgIlhKRHK4tqk+m+OAOoUAHTHKYX2HB+d2bZhRenSlmnePOCHObZwhqyzhvJm0BokI8pi/SEA+uHbd8mHuVZbKCaFz6ekJna0UlpWkhMDTAKWWsoAnFc+rYZ6+/F537SPMONLkcsuNgsSeFhaGre5kgKbwsxhfzoRwQf5I5lOA0VXyxfBIUJe6cW2rRHv99dhkQhHDxqOdD8FVCk64Cq3MidpxlDiiUbVjXnWZbAir1svrIIGqPJ7eLm7SGSUfcZWGLVF2E++9vgoNH6OWY5uH8mIBAYW5NDTuxWc2LQTgNYSWBD3PRm1UlNMgdieqSn2Ju4f5XPedG53IySV3dADqSXM3lEvd2+LTCUyMYCxHnd6LeYzTLC1DdfvgtWJkFhruRp2luVKaD4GuXSecPzwBMfzbT62kBg57FsxWYSoAsNl1FWw08AFTJHNrcwNuXk00Js4G0H/s+cKQswCwswZkyMPyk6qbOtmzyb57peGnor5wdiBOA4bNMFDFRR8WRirWQUTVr+qh3FIuVt9zk3rL+jWc8wZiBbuCunWSPywCYdWarPJMk3RzjBvUKj2tQV0DeJ1fGhmZYagbjf5GkA5RKRnZwXkLgTVUXIdESvb756GUbavk5XUq1BKKnR86HCEypeaIRVd5QcaEAfHiGO1UyJZdd8XNM4WZTXua4XN0Szdm6UN30xcb9LIFRIEaGjOBp4C6mxcSTABoNlbTOCYAybC0EtzdTpmb7L+Jx5efnur7Ijo57EIjtNHNIEGaJsAG8skhDZnRIN+xgK9Ik6Kw3k8iUxoUpvGnpNZpgSgjSvSMDfb6neSSwxVlYsR4dGy5SZ5+wXfjPB2Gx04zQwGTO3wTwfa91LKl57YenWrUP/CSeQlZDTK5bL8CKafBiAicmm5a70JQtHjrY1kR+n/xU2O6lUBPjanGSghMekx7fQw43gVnScT
+ wmsTSyNx
+ plWjljDyDP8rArBuVSsUQemHoVUXzE+WP6YKvWdCWCWV2AdI9jlcwaFJfsrvVkv6b4DBIZe/4xBVCtMJCqnvU2uTAC0+61p7ZrDOtplxtrN7yVgHbRa6j7iPB/l5cyX9h9V4AkxbaKkJ2I4k63ESmfFH9nWKXAg1RIpUHFQPldftLEoA5E46IggCiA7UNsigGv2le6QM1UCy94XuAQ0C8RMs89l+YF2Or9vGwuhpdmRCA9TwCro0lgO4X0WpFcHBxAOT/DVlerrddnWM0wcNIB2Tz/UqxesoU0HeRShrk/JwBKV3YDzND02clLrDVgRBXsSZarUFNkaD3vrBhSn0ATgAHwGXfiqyeW6lQDWlatG4L/MdXwTXBJJAUaP2AhCxN2p64JjkBZErTBu8Le1cefIQ3Pt+9oWqBm49vGf2AeT4PENili1qEybD4wqlUHPg1PBPz5ajUEmSqChDlws77UNg/ftBXXl56GbZUDs0umaLYsVTjrR3RS65FmfmAxGn6nU2VZwOoz2Z6T1cn0qEHaxseig==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,105 +113,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When populating a file mapping whose reads repeatedly fail,
-__mm_populate() can retry the same page indefinitely.
+Current users of populate_vma_page_range() set locked argument as NULL
+always. Therefore, remove locked argument from it.
 
-On the first fault, filemap_fault() may drop mmap_lock before reading
-the page and return VM_FAULT_RETRY without reporting the read error.
-__get_user_pages() then returns the number of pages processed, which
-may be zero. However, __mm_populate() retries the faulting page without
-FOLL_TRIED, allowing this sequence to repeat indefinitely.
-
-To address this, track whether __get_user_pages() dropped mmap_lock
-After reacquiring the lock and looking up the VMA again, retry a single
-page with FOLL_TRIED.
-
-Fixes: 6b4c9f446981 ("filemap: drop the mmap_sem for all blocking operations")
-Co-developed-by: Harrison Crosse <harrison@crosse.dev>
 Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 ---
- mm/gup.c | 27 ++++++++++++++++++++++-----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+ mm/gup.c      | 4 ++--
+ mm/internal.h | 2 +-
+ mm/mmap.c     | 4 ++--
+ mm/mprotect.c | 2 +-
+ 4 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/mm/gup.c b/mm/gup.c
-index ec0bc9920216..d2ff0b667e37 100644
+index d2ff0b667e37..4c0d00c37c21 100644
 --- a/mm/gup.c
 +++ b/mm/gup.c
-@@ -1886,7 +1886,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
- }
+@@ -1966,9 +1966,9 @@ static long __populate_vma_page_range(struct vm_area_struct *vma,
  
- /**
-- * populate_vma_page_range() -  populate a range of pages in the vma.
-+ * __populate_vma_page_range() -  populate a range of pages in the vma.
-  * @vma:   target vma
-  * @start: start address
-  * @end:   end address
-@@ -1905,8 +1905,8 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
-  * If @locked is non-NULL, it must held for read only and may be
-  * released.  If it's released, *@locked will be set to 0.
-  */
--long populate_vma_page_range(struct vm_area_struct *vma,
+ 
+ long populate_vma_page_range(struct vm_area_struct *vma,
 -		unsigned long start, unsigned long end, int *locked)
-+static long __populate_vma_page_range(struct vm_area_struct *vma,
-+		unsigned long start, unsigned long end, int *locked, bool retry)
++		unsigned long start, unsigned long end)
  {
- 	struct mm_struct *mm = vma->vm_mm;
- 	unsigned long nr_pages = (end - start) / PAGE_SIZE;
-@@ -1949,8 +1949,10 @@ long populate_vma_page_range(struct vm_area_struct *vma,
- 	else
- 		gup_flags |= FOLL_FORCE;
- 
--	if (locked)
-+	if (locked) {
- 		gup_flags |= FOLL_UNLOCKABLE;
-+		gup_flags |= (retry) ? FOLL_TRIED : 0;
-+	}
- 
- 	/*
- 	 * We made sure addr is within a VMA, so the following will
-@@ -1962,6 +1964,13 @@ long populate_vma_page_range(struct vm_area_struct *vma,
- 	return ret;
+-	return __populate_vma_page_range(vma, start, end, locked, false);
++	return __populate_vma_page_range(vma, start, end, NULL, false);
  }
  
-+
-+long populate_vma_page_range(struct vm_area_struct *vma,
-+		unsigned long start, unsigned long end, int *locked)
-+{
-+	return __populate_vma_page_range(vma, start, end, locked, false);
-+}
-+
  /*
-  * faultin_page_range() - populate (prefault) page tables inside the
-  *			  given range readable/writable
-@@ -2028,10 +2037,12 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
- 	struct vm_area_struct *vma = NULL;
- 	int locked = 0;
- 	long ret = 0;
-+	bool tried = false;
+diff --git a/mm/internal.h b/mm/internal.h
+index 2132dd593b44..6d1dccd03284 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -945,7 +945,7 @@ struct anon_vma *folio_anon_vma(const struct folio *folio);
+ #ifdef CONFIG_MMU
+ void unmap_mapping_folio(struct folio *folio);
+ extern long populate_vma_page_range(struct vm_area_struct *vma,
+-		unsigned long start, unsigned long end, int *locked);
++		unsigned long start, unsigned long end);
+ extern long faultin_page_range(struct mm_struct *mm, unsigned long start,
+ 		unsigned long end, bool write, int *locked);
+ bool mlock_future_ok(const struct mm_struct *mm, bool is_vma_locked,
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 7618e72766a5..4b104217a153 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -986,7 +986,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
+ 	if (expand_stack_locked(prev, addr))
+ 		return NULL;
+ 	if (vma_test(prev, VMA_LOCKED_BIT))
+-		populate_vma_page_range(prev, addr, prev->vm_end, NULL);
++		populate_vma_page_range(prev, addr, prev->vm_end);
+ 	return prev;
+ }
+ #else
+@@ -1010,7 +1010,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
+ 	if (expand_stack_locked(vma, addr))
+ 		return NULL;
+ 	if (vma_test(vma, VMA_LOCKED_BIT))
+-		populate_vma_page_range(vma, addr, start, NULL);
++		populate_vma_page_range(vma, addr, start);
+ 	return vma;
+ }
+ #endif
+diff --git a/mm/mprotect.c b/mm/mprotect.c
+index e18d4e12fc34..209efa869174 100644
+--- a/mm/mprotect.c
++++ b/mm/mprotect.c
+@@ -851,7 +851,7 @@ mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
+ 	if (vma_flags_test(&new_vma_flags, VMA_WRITE_BIT) &&
+ 	    vma_flags_test(&old_vma_flags, VMA_LOCKED_BIT) &&
+ 	    !vma_flags_test_any(&old_vma_flags, VMA_WRITE_BIT, VMA_SHARED_BIT))
+-		populate_vma_page_range(vma, start, end, NULL);
++		populate_vma_page_range(vma, start, end);
  
- 	end = start + len;
- 
- 	for (nstart = start; nstart < end; nstart = nend) {
-+		unsigned long populate_end;
- 		/*
- 		 * We want to fault in pages for [nstart; end) address range.
- 		 * Find first corresponding VMA.
-@@ -2058,8 +2069,14 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
- 		 * Now fault in a range of pages. populate_vma_page_range()
- 		 * double checks the vma flags, so that it won't mlock pages
- 		 * if the vma was already munlocked.
-+		 *
-+		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
-+		 * the faulting page with FOLL_TRIED, so the fault handler
-+		 * reports errors instead of making us retry forever.
- 		 */
--		ret = populate_vma_page_range(vma, nstart, nend, &locked);
-+		populate_end = (tried) ? nstart + PAGE_SIZE : nend;
-+		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, tried);
-+		tried = !locked;
- 		if (ret < 0) {
- 			if (ignore_errors) {
- 				ret = 0;
+ 	vm_stat_account(mm, vma_flags_to_legacy(old_vma_flags), -nrpages);
+ 	newflags = vma_flags_to_legacy(new_vma_flags);
 
 -- 
 2.43.0
