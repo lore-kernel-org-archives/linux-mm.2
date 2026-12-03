@@ -1,91 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A09E6606A683
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:08:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 323C0606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:08:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpSNx0wO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXYlhkKJ
 Received: by kanga.kvack.org (Postfix)
-	id 711336B05B7; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
+	id B75926B05BA; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6E78B6B05C5; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
+	id AD8036B05C4; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4217F6B05BA; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
+	id 9297D6B05BC; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 159486B05B8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:08:32 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 67CBC1A0495
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 672746B05C4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 97C2B120780
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:32 +0000 (UTC)
-X-FDA: 85503003264.19.BB1C753
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id B68E44000E
+X-FDA: 85503003264.30.F02657A
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id ED042A0023
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:30 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DpSNx0wO;
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kXYlhkKJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796310510;
-	b=jgzOrPPVvAu6tE9FMQjAiZoTamVZWec45H8zkq+nFLgnhE+i9cZCYj7uhEhgydKy98b+lI
-	Ziyj2JiRlrXJi6kQw2Uim/hWNYMCpCAE88rXkX8urCw76Eu3Pv/bShme1fS7G6L/gdz1ZN
-	rQZCCGPvu0OzNOQi/amjyb5tthtQb50=
+	t=1796310511;
+	b=Z7WgE22YK3e1AXfrhH1H2oXMHokn2IGkZ5t+KMCG9eWIzH9nkXuUegLKV3kzmJ8RNsgaf4
+	H2gXn6wIJPD6P1Z8t7FTiMK2qCfNXuF0zHTWFOOEG5iR/tHUVrl6C/t92K8TfMeCuE4asx
+	dfWChrfSanjU5WqckkX9C/UL14sO9kU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796310510;
+	s=arc-20220608; t=1796310511;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1vxT0VRPkxgDlpNauR/ptBq7q/zirl3Mg6GCIje+XIk=;
-	b=dwE35bFbLzlrt3t8sfpYZkvHCehn7VkBvA0EZG5ShH3s6KWx5xbLnNN+NP11qR73ibP7Wa
-	3yz/ddpmgE9/K1tWPzY4k80z+plOoFGYdENZUqnQDHENXT8QE5ep5MFfKFYQv3X+Djnlq5
-	k4WPOwUuY5z17lCiJI0gDMPwmQozXCg=
+	bh=nvbq9Dn6OdwOnmRfdVZylALWCJQRLc/r0GiVR6g22+U=;
+	b=HdPrzd2la6U3pw1npLVEbOtidqO7K8EFbFF80NwblFBFhySMCYrGYw9oPbjPnXqGn75o/A
+	YBP2Jp9HN2rnFQdMj7WXnBaRz9TjLPlwGH74OPFnTLlLXI12BRgyskMQgRHCZdqvjc9GDE
+	GmN6/j21RjZ+SHbCsddUUkTCv8gY5PM=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DpSNx0wO;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kXYlhkKJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1712444709;
+	by tor.source.kernel.org (Postfix) with ESMTP id 88E5A62A00;
 	Thu,  3 Dec 2026 15:08:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35B51F0089A;
-	Thu,  3 Dec 2026 15:08:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2336F1F00899;
+	Thu,  3 Dec 2026 15:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796310510;
-	bh=1vxT0VRPkxgDlpNauR/ptBq7q/zirl3Mg6GCIje+XIk=;
+	bh=nvbq9Dn6OdwOnmRfdVZylALWCJQRLc/r0GiVR6g22+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DpSNx0wOvneibS4qwCCDrW5rje2yT/x2BQ/GHVZJpQxeZs62lUcjayZhumc1gdgA6
-	 NpUt6XiRRzq8zAobXCo/wEPEyYN6QSI0gumQ5AlvKmewF4obGZ5ue6mieWXHDWGNiy
-	 fQ2uj5Bg4hSSUSeDJiWuR9pmJXEKSZew7pX2MxTWS7QYjiWQDKg7oRqs/H10JoH/n2
-	 3JvlwmxjNBS4nLxBIZQNa1zyx24w65R/u6eQiK6CAg6GF3+ZLcAbACgnfsViOZLRsR
-	 5WoKmJpH54UbEDyBeWQAEbhW6cCJ7RgWIwQf6j20tx29Q+JhrWglSjdsPGAnF/4SO/
-	 2ICboMJmSIlsg==
+	b=kXYlhkKJ5UmEiYSAV9qmPc22PmIdJVa0yjDTz5hnAn1e79D1uzgw3QimY8WMXYwuf
+	 TcfRDRaoRie+wxV4n5L/8d9WQiE/PmrGYTRGrMH1mjq1h+PjTIPFf3ZFo5hwLj3Ie7
+	 vkjcRglCS7bUo05lGPD/GYK3G3waPtIv37zz4XRxJBD1LLv3zLjgcz1qrK/6uOTNnd
+	 n66/yQht5CXCCGLn1hd3s68nd/mLdt9IjUrW4rGTBhcUebFLTNb1ib6/VWm7lgx93P
+	 CulmorMgWVZCqrjXRJYH/2kwP49qKtrn9qzLZxq5EzZVlnxygRCjefNgcLThBaoKOq
+	 Ks+KHJkw9PhbQ==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: [PATCH v2 2/3] mm/damon/core: apply damos core filter in __damos_valid_target()
-Date: Thu,  3 Dec 2026 07:08:18 -0800
-Message-ID: <20261203150821.730276-3-sj@kernel.org>
+Subject: [PATCH v2 3/3] mm/damon/api: clarify node_eligible_mem_bp is access pattern-eligible
+Date: Thu,  3 Dec 2026 07:08:19 -0800
+Message-ID: <20261203150821.730276-4-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261203150821.730276-1-sj@kernel.org>
 References: <20261203150821.730276-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: B68E44000E
-X-Stat-Signature: roxmytwucwge6uzrpqantrksbggaex6w
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: ED042A0023
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam02
-X-HE-Tag: 1796310510-107639
-X-HE-Meta: U2FsdGVkX19QzQtUBMzUdtctTVXqUCV8IApRw8biRIYwHCCS53OJcmeNaGeBY3QrCV5rWQcv4VL/n+PCin6jfK681mRJqff5X2E44EBc3GQF9Szzw+4uoDYwK11G31ZNg1BBWD9NDUH1l2vp95WgejFqYPVAUJoPQL/U8+0eZPXCtxbRBrs3lEYHXmGAKPjxdqkxMfKwcnYrnoZHAfkX4gY6goQ5z7m3wVzPwONH1X9pb/6BjNKISWu00N4sa3uYzEP1mCXFkOrpljisklzo0sFANO3SDa4aIO4r/tp4nI1PXr/5q5AAl3I1BFjGo4TrUk/QwERoFz34VbF2DN5f68gadiaeKA+OitCYPubOsT7HadBQ5h5eDQFDKRoUybpqIgnTcoRvEMf3pA9I2m4Bmd5N4L1ndrCEi/DLiNA05a5grEcngF3CHTs3wV66ShIENrVX39WfPLvIPeRZtge2H0j5OoxbVRscWTAHoNBd9WXMPsB3cCBLe5SGpokBQ4hdpZPgpP9/aWkXEDwMnOHvOqQ/O0N1wsXgI5pzIZ/Pw7GqsDlhJhV36BFpOWgoBtWkZx8lRys9eTEVR3VeJ3NQoKh4/3M9z4RMNvgZz+QlM+Z+zcqde/+g/YFjyqTh5FsAwY3U/Np8c1Ca1WdHfP6JFpwU3w85dHl2LvoPoVyjuU6xP1cItULUn4Y4BxhODWAi63rKrMsbpF39X/mxcINSL9vRnkKBgM7kqPlEQYMXwBGPdZGye7Bei3EIeHYxD3iGmh+vjrNWC18eg8Wo4hTyVwnLzMhBrSxeEQlnipDAvXybfPRLCdLCH1UEv21HS79QRGSJDeDjfx0oo1BjVZry9cWAFglt0WvGzmCcP6D1kt09iGSdKV3sIVkAj0AlMiXAfzuPWbvxXrMG8F3jBvJg4+UBcXFqIvpz/RpgZW3bIhZCBqcOKP6Pqek09a6Ouxa2AtRZHnHjjbJCfaQAbS8
- lARIoAdT
- MhdcWID48TzUjpw0bqJ4hCpVk1gzL15LLHIWInmuJUu0EejzfQHgDPEQqDpWf5OIpyeI7FWAsBXob7tmHue1k2QGA1ZBptzC3Z4qsoxg6oD9cbdaWDg8sjSofY0NabL8yoDUwGy/ksMIiruwXbMlENrOzuV+gvBBCHVCAUwbCvcHIVnVlbprBQOUdcWwbMM++xGLWb67/+fuvKuzrhV1oHbEZppiwgGHfVrs0BRS6MBgZMU9Olw/sC99S0rCuaPRyZ4ouS5s5OP1NrHt2A3O/Yb8xRjSGQhRv6xWJ2cqhZ3dEzgBb6xf1tG5pdlox0f7BtGrQ8I3IU1F2qULInlK1lpgYdH0Fe6cyZdRj4na2HiLqwbMbe4Go7IxuYTlGlANOgye8fSD+Iz9ixfYkpp7dBVCLP73e76qh6Y2AvCSpU0s4yG6S3jFpE5nf9c03oPWzpZfF0K93dxi+aLCz+i9etrxNernS5nyFcJpBer/GKnUfwxcac6QHRN8FNQgrQC8cW++b
+X-Stat-Signature: 5qtmgmtcwqxsfuu5becjqjg8g4zjfngx
+X-Rspam-User:
+X-HE-Tag: 1796310510-780209
+X-HE-Meta: U2FsdGVkX1+mU945Vbj57am/V6aaDyh1VKnKmS/KNgcuVte+Zs7bYWbP+V+IqKTU0fUY+Xr522cJBoQP+fwNo9miTiJquXXkze333qPpU0Bc/q9D8C9KQfC3iawaKyhcFYz1qJFMRld0f7DHZ/iw4ZTbO/tDvU93RkwH+BUADNImcwtrnQFxVsXRf7oyryTGU+RE/aHX5rcUwHGjn9k3r6VZHUFbjBuL9PNwEZuxPGoRqSRU62qgjVI6grr5ijHH7flYVXLOnZdRS2jV27NWPMIWPQdJ234+qp4Km+hvTFpjjlKMtLNvFjYXS2cuPGoynGZHC/aHv6VEg0uhvzHxwD1sFBchF9mSCv5OT9EgylURstF154WrJiG6DeFWB7KcWf/eO8c2DHLv3/0n/nzc7AXW8zKz3gWrqhvjLSY+9m2kOklceZVVunaS19W00UerWkJzzWN2fgTKTPowP+B8je59NZ3iisjc5Ofzg79yBKkx9SuKCRyr9DHOyyTZwsfH5ADeqXCGcY797bxWu29b/I1LuOI7dCarMCZ/WyphwN+WqSgd2oiEoHbyySIvSEIbdYHNeH0LFiFMTxp3r42ppLb1crpci013mdVIgqSvN4ITUzjrIe2hR8C3LX+qVOxtXQZyujBmqZ4zcgsuomaHOVkNrfqbOswmysDEOtLGuDAplg757txWf40EQ6TWjEuaIsN8u+F6ih7KWLIG96NDOwliPTAZb062Uv+QrcDHqV4/usMu11o/I8oAWcIYBFXj+5xhN4kxkp1WkSRgd46e6cqjwjCODL20ByPN82KhqOmUfuY5uFLrU6pFnr2GY0+nO2dPbzNhLvwoo80l+TzQFel7/tVoUB0SFa7IgnyzmbqPRFXEemapKQ93j+/+NrsdRB/LSGH3CGJ7HDM5cBeW5dYzUDegGP9735JJWx8pCcZxGm3czORu6Lerg/NvOctOwbyiIXG4X5SyX2Pi25S
+ cpbF4HGl
+ 8ZUp8cEvp85yjUZ1TyPnKg0NoWFNR5yu/wz6xN4h9U8DE41C5sd9iXnFJTR40Z7y7sWkyxcn1WhOUGImZY3E4Gae44OccSWb/zQEKTLC+aUhEFLrmGObR7zIiKpA+EKmh/mB+nxs8UGxOl1AEgqsHkDw7KBg6X08O9ZeenQhDQMzT8pTWbLMTaj36ZKkt76+nNDr+7Q2Ev0Xaw3zaBM+WFo2/vvOnzCxjxPyRkw+XcppXRJZrgVTi5KZmCqsJNia+VEWpBK/kB+TJtYiVPJlUVSj1vBtA/r4iZeojiIuyH9LWY/XqJSDQ06MjzCQm2FbRWuxVS/xdjdok5Q4yIlvUwQbGIU21F8txMsgNwe3NKE3QxqsvHhlVWhrmrswQ2+jbLCyEEpGKJgA6wvBD1stdYwcNY0fuEhKH7IflGbOjWwtuKsqg7NSHG/tH4iFGpnjCmcojDxSHBtNaRav8GxKCDSwUxAEPobQdrSAot92uVjl6yzdSb6y4HWViZxiSn6zwe3PTjXAsXaakUo1cgJlKKxAEeO3lb4eB/ZUd
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,120 +96,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DAMOS uses damos_access_pattern as the primary target region selection
-method.  Meanwhile, DAMOS core filters are used as a secondary method.
-The filters are applied when needed, in addition to damos access pattern
-check.
-
-There is no real reason to keep filters as secondary class.  DAMOS core
-filters are effectively applied on every place that damos_acces_pattern
-is applied.  The node_eligible_mem_bp DAMOS quota goal type handling is
-the only one exception.  Having DAMOS core filters handling in multiple
-places only makes it easy to add mistakes.  Also, probe_hits_wsum DAMOS
-core filter type is the only method to specify DAMOS target regions with
-probe_hits.  For this reason, core filters become the primary target
-region selection method in the attributes only monitoring mode.
-
-Treat DAMOS core filter as the primary method.  Handle core filters and
-damos_access_pattern together in the central region selection function,
-__damos_valid_target().  Update __damos_valid_target() to receive
-damon_ctx, to allow it access to core filters.
-
-The node_eligible_mem_bp DAMOS quota goal type intentionally ignores
-core filters.  Keep the behavior by splitting damos_access_pattern check
-logic out of __damos_valid_target(), and call it from the quota goal
-handling.
+The node_eligible_mem_bp is for memory that is eligible by the
+damos_access_pattern.  It doesn’t count DAMOS core filters.  Its name
+and the kernel-doc comment are not quite clear about that.  Update the
+kernel-doc to make it clearer.
 
 Signed-off-by: SJ Park <sj@kernel.org>
 ---
- mm/damon/core.c | 31 ++++++++++++++++++++-----------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ include/linux/damon.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 2766ebec0150..b0e9325e032b 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2535,8 +2535,12 @@ static noinline_for_stack void kdamond_tune_intervals(struct damon_ctx *c)
- 	damon_set_attrs(c, &new_attrs);
- }
- 
--static bool __damos_valid_target(struct damon_region *r, struct damos *s,
--		struct damon_ctx *c)
-+static bool damos_core_filter_out(struct damon_ctx *ctx,
-+		struct damon_target *t, struct damon_region *r,
-+		struct damos *s);
-+
-+static bool damos_access_pattern_eligible(struct damon_region *r,
-+		struct damos *s, struct damon_ctx *c)
- {
- 	unsigned long sz;
- 	unsigned int nr_accesses = damon_nr_accesses_mvsum(r, c);
-@@ -2550,6 +2554,15 @@ static bool __damos_valid_target(struct damon_region *r, struct damos *s,
- 		r->age <= s->pattern.max_age_region;
- }
- 
-+static bool __damos_valid_target(struct damon_region *r, struct damos *s,
-+		struct damon_ctx *c, struct damon_target *t)
-+{
-+	if (damos_core_filter_out(c, t, r, s))
-+		return false;
-+
-+	return damos_access_pattern_eligible(r, s, c);
-+}
-+
- /*
-  * damos_quota_is_set() - Return if the given quota is actually set.
-  * @quota:	The quota to check.
-@@ -2563,9 +2576,9 @@ static bool damos_quota_is_set(struct damos_quota *quota)
- }
- 
- static bool damos_valid_target(struct damon_ctx *c, struct damon_region *r,
--		struct damos *s)
-+		struct damos *s, struct damon_target *t)
- {
--	bool ret = __damos_valid_target(r, s, c);
-+	bool ret = __damos_valid_target(r, s, c, t);
- 
- 	if (!ret || !damos_quota_is_set(&s->quota) || !c->ops.get_scheme_score)
- 		return ret;
-@@ -2896,8 +2909,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 	}
- 
- 	if (c->ops.apply_scheme) {
--		if (damos_core_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
-@@ -2957,7 +2968,7 @@ static void damon_do_apply_schemes(struct damon_ctx *c,
- 				s->max_nr_snapshots <= s->stat.nr_snapshots)
- 			continue;
- 
--		if (damos_valid_target(c, r, s))
-+		if (damos_valid_target(c, r, s, t))
- 			damos_apply_scheme(c, t, r, s);
- 
- 		if (damon_is_last_region(r, t))
-@@ -3218,7 +3229,7 @@ static phys_addr_t damos_calc_eligible_bytes(struct damon_ctx *c,
- 		damon_for_each_region(r, t) {
- 			phys_addr_t addr, end_addr;
- 
--			if (!__damos_valid_target(r, s, c))
-+			if (!damos_access_pattern_eligible(r, s, c))
- 				continue;
- 
- 			/* Convert from core address units to physical bytes */
-@@ -3565,9 +3576,7 @@ static void damos_adjust_quota(struct damon_ctx *c, struct damos *s)
- 			(DAMOS_MAX_SCORE + 1));
- 	damon_for_each_target(t, c) {
- 		damon_for_each_region(r, t) {
--			if (!__damos_valid_target(r, s, c))
--				continue;
--			if (damos_core_filter_out(c, t, r, s))
-+			if (!__damos_valid_target(r, s, c, t))
- 				continue;
- 			score = c->ops.get_scheme_score(c, r, s);
- 			c->regions_score_histogram[score] +=
+diff --git a/include/linux/damon.h b/include/linux/damon.h
+index 45c82f536da5..f60e696d69c5 100644
+--- a/include/linux/damon.h
++++ b/include/linux/damon.h
+@@ -149,8 +149,9 @@ enum damos_action {
+  * @DAMOS_QUOTA_NODE_MEMCG_FREE_BP:	MemFree ratio of a node for a cgroup.
+  * @DAMOS_QUOTA_ACTIVE_MEM_BP:		Active to total LRU memory ratio.
+  * @DAMOS_QUOTA_INACTIVE_MEM_BP:	Inactive to total LRU memory ratio.
+- * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme-eligible memory ratio of a
+- *					node in basis points (0-10000).
++ * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme access pattern-eligible memory
++ *					ratio of a node in basis points
++ *					(0-10000).
+  * @DAMOS_QUOTA_HUGEPAGE_MEM_BP:	Huge page to total used memory ratio.
+  */
+ enum damos_quota_goal_metric {
 -- 
 2.47.3
 
