@@ -1,94 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFA7C606A334
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:22:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1262606A32F
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uyb31lrN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oc9j5fh9
 Received: by kanga.kvack.org (Postfix)
-	id DC2C76B05B4; Thu,  3 Dec 2026 04:22:10 -0500 (EST)
+	id 0ADAA6B05B5; Thu,  3 Dec 2026 04:26:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D4C3D6B05B5; Thu,  3 Dec 2026 04:22:10 -0500 (EST)
+	id 05E046B05B6; Thu,  3 Dec 2026 04:26:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C624C6B05B6; Thu,  3 Dec 2026 04:22:10 -0500 (EST)
+	id EB5856B05B7; Thu,  3 Dec 2026 04:26:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AB5626B05B4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:22:10 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 387341605CD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:22:10 +0000 (UTC)
-X-FDA: 85502130420.25.E118426
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf19.hostedemail.com (Postfix) with ESMTP id D11641A0012
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:22:07 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=Uyb31lrN;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=none (imf19.hostedemail.com: domain of BATV+fcbd9762cdb9baf8b465+8502+infradead.org+hch@bombadil.srs.infradead.org has no SPF policy when checking 198.137.202.133) smtp.mailfrom=BATV+fcbd9762cdb9baf8b465+8502+infradead.org+hch@bombadil.srs.infradead.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C15826B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:26:44 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 57C6C405D3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:26:44 +0000 (UTC)
+X-FDA: 85502141928.23.9F81A76
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id B53914000A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:26:42 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oc9j5fh9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796289728;
-	b=XzgghkRzyerN1eNxYN7UCLT52bTeM+8cEaR1+NbvF+CX6yA93soO/YCc6gbyxbpnVOdDt+
-	vwr5hjOp//37/E57o8X5hFmEb3CrcCPXZxQfnT2mclgr98V0DB2+v9l1GBaJ8PU2uu3Fa9
-	snZCtSVbJ4G/btXCQaRQkcJmBMCHao4=
+	t=1796290002;
+	b=GPRj53tlu7N8QpAs3T9//hB60PdaSsw7wefP3cEgJPsakcFTLc18suT9u1RjaWl5h1nI7P
+	D0BZOG70y/yozNm+qzZ/HrUhHZzkB18c3eGs627/1SRSVLqH7uj1TuC1xpH7MAi7AcagAP
+	GNv6ifVxoJU2OpveBwlAsnCg4Z/z+QU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796289728;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796290002;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=A6p0zkubaU42I+Gd5shcJw6MuWN7eH5+G8Xe09dOZYM=;
-	b=segteYRsF3WK3tQtkDevUny9t4/i0iw2q40UDkJuyH19B+TjY/o7E4q9unDB7MJXDPqzYz
-	WXw1sLi0DIXC94gFGoX7xoUrbWBq0VFUj/zcq9dFaFJEfLo3zOkC52L6TkslYFjfNPZj1S
-	V9onoqidPO6In5rzGraPCLZLhbzNNfY=
+	bh=XHMPx2x4BOPZSf4uRdAUpSK3AsO/OmBiW7dV+D+nVGw=;
+	b=OhTvmg1vyr0YGk/aqH29sWEZppLtseDeTjxQCFyJ/98X6fs3KTw3LRCHmwbOujlglzdi/R
+	+B9TeIv25qgoBQ/+GNgO0WMGerwFH7DmIzxuVs+osL9Ac2H+8TfzkDyxO7+qAtM52msoLv
+	nYCQIItAiaXsglNRYDgtZaY7+rRH8/Y=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=Uyb31lrN;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=none (imf19.hostedemail.com: domain of BATV+fcbd9762cdb9baf8b465+8502+infradead.org+hch@bombadil.srs.infradead.org has no SPF policy when checking 198.137.202.133) smtp.mailfrom=BATV+fcbd9762cdb9baf8b465+8502+infradead.org+hch@bombadil.srs.infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=A6p0zkubaU42I+Gd5shcJw6MuWN7eH5+G8Xe09dOZYM=; b=Uyb31lrNVdTS2wJmluBaXu7U2F
-	uHOhz0ypGDbaOfL5UdMhg03g8Fj5ej37sYFMm+bKpkHy3s3PujXUVCHLdi6fK8DDFLRIMUf/O7nu+
-	BmmqF8fFsQ6DF700qBKZQ6q7sB8xmKFs3iDOxzcucOm3W1MinqwqNY7YWVA09Ee3siM5cl6mQrajh
-	ArpQvv/v1Ploy8zOcd7aQYGUEXy2djxY7Vr3Hnb+7ZO3qBxmiacSiTEreH1TqZJtOsIEJkdK1EWyl
-	PAECV2/1nq3mKwp2QUHsesZGm5fehCFIHSb4/93zuF74XvwHLBUx65TBvruqwXnrVaz9I8TF3vVUf
-	SRYYRw3Q==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ30w-0000000DyF0-0VNy;
-	Thu, 03 Dec 2026 09:22:06 +0000
-Date: Thu, 3 Dec 2026 01:22:06 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Mike Snitzer <snitzer@hammerspace.com>
-Cc: Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>, linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org
-Subject: Re: [PATCH v12 0/7] mm, iomap, NFSD: stop DONTCACHE writes reading
- back shared pages
-Message-ID: <axE0vh_NJDG_pSM_@infradead.org>
-References: <20261112190911.84702-1-snitzer@kernel.org>
- <iushs6l3mjqkq65srej4gevaf2oeazy5j5miaipy6yxscetzjd@d4ti4qgbhman>
- <avtr9YaUNyjGHk4h@kernel.org>
- <axCkYqYo0E4DzscV@hammerspace.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axCkYqYo0E4DzscV@hammerspace.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: D11641A0012
-X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: y6ega9qry6s4xikhewb4suunhy1grk9q
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oc9j5fh9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D9667625C7;
+	Thu,  3 Dec 2026 09:26:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58001F00896;
+	Thu,  3 Dec 2026 09:26:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290001;
+	bh=XHMPx2x4BOPZSf4uRdAUpSK3AsO/OmBiW7dV+D+nVGw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oc9j5fh9YEqjA9HdBpcyT/22nVwND/Vqql8MAX4M/lLDPgkCV4BrSv2m0wL/qTGoU
+	 Y6lqDmwcAqKUNxUcvKF6U2lYy+dD3NkB3gPSfe2PsCRSILTSirb66Z1727AVBGkhHw
+	 zxU7KtYQmfaoQ4x2kQCXWRgtRR/ijeCV8vJ2wCf5ZcHEgH9JNsLgU8i7//Iy6DbQMS
+	 5+s7tusybt6Z0DhubGj5yM2Y+ddSWWn8+gtY2EWxRgFZx5MJ79hgSAxlAxCk3h+IIO
+	 /LrNuw93mohNQwcZfEF+n2zg+FLL/Pw9SvN31khwawBh/ePeJcvJCirh2nvj6XQiVS
+	 Ik8YfC0fJyJuQ==
+Message-ID: <sashiko-outbox-247456@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 2/4] mm/vmalloc: add VM_HAS_HUGE_VMAP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wen Jiang" <jiangwenxiaomi@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Uladzislau
+ Rezki" <urezki@gmail.com>, linux-mm@kvack.org
+Cc: "Barry Song" <baohua@kernel.org>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Anshuman Khandual" <anshuman.khandual@arm.com>, "David
+ Hildenbrand" <david@kernel.org>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
+ Deacon" <will@kernel.org>, "Leo Yan" <leo.yan@arm.com>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Alexander Graf" <graf@amazon.com>, kexec@lists.infradead.org, "Wen
+ Jiang" <jiangwen6@xiaomi.com>
+In-Reply-To: <20261202091212.363755-3-jiangwenxiaomi@gmail.com>
+References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
+ <20261202091212.363755-3-jiangwenxiaomi@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 09:26:40 +0000
+X-Stat-Signature: bq7qzuajkqc55euj54eg8adhsqshw4fw
+X-Rspamd-Queue-Id: B53914000A
 X-Rspam-User:
-X-HE-Tag: 1796289727-534381
-X-HE-Meta: U2FsdGVkX1/jQlR7pNMkO14wMBz3M0IWhzXi2mMCyleBbsh4RTM9zjYB3Ot4zoMqvjYKm4PShuHz0lQ9RWWAs3HpoYVuQIi/oC/Oniv6N70429DbkRUzz0q+AGB78c90Lji7wl0w9BBntTG+TXSRC1JDMbmpPXszJHNgcFlSHDf68kdDa7EK9Uy9MpikRHbjx4si/rZSrU3lvkBx3QIJncNkVlwprlVbOu6kGDsolatjOlTi5nLnkki3JNOtcfsTCJ3X4ZAtYN+/H+3g49AbmXJSpns8/XBVc2GBhKmrbRnX6pU0G5V+qbn5Mc77717MCKIOxChHkBHB1GQJkXtuuU9KCvKrpsEem7SuR8TKtlcswUMBcKLgQu1oWi0z8wLdt1/zOEWzEntXq31KQVsHrFsX2S0iCUGRMQSPDGmtgEtJQnZ6M8CIE2pP90TY/TGyn16TeopdqGS9TBs7Epq3K/YlPzEIyYjzumMTDfUuSzAZiJUAZc2KlDtaFSLjr1eLnWNt32lSf78FeYsHErIBdR+BcjB54K+xKVuVzzbgEw6m/FRVtSbXmAaQMmUYHtzmTK0AUlzMbMW4gPb2TRAgm7sBI7hYxHYiS5wClIrh70ptAF401FlCNCNOI5AUheCYNwMtj1vDwr1q/Q86qxL8ezE8HLyXz3MNdAR1EaiYXH3a/f7MMRuNYNTTfIEThOxFhkfespzAlkH+4+sPE8UeGhK7tuVGchnbdyNzGEVtGIATcVasKPmTa+bD03zipR6/+L6UVLaOc2Hzuu/LZ3e+oRORZ77tnCW0uZ5iPWjB6ya9t6isETV/G8lf0rOGYnd97ToIRf0AYltZ1CQ+bJlP4OkUAGYOcAev5XWsDS3noM4y9qz20AOHQx220aAKT9BfcCmfreyXGzK+q25botDAT2QLxD1FIt1AorQ+24pfN0FN773f1AV3zoUXy151j/ENiiKltXeCM+HQBpWeuzc
- MyvWRf9D
- R0lJhDJOkmuDeQLIFmNxDds3WNUMKWSkvHmMd0Quq5Gk+WR3JuaGgyLBuxdDaB9IuedxUK+rcnoQheJ4yekhqoAOruMg7uN9ooLFC7ON5QG25JL9E61aJg85HFCOuM192AjcvMCmxeBZE9SVMfK4+QrQRTSud3Beqii2NGbqIw6SSo97hiE0n1z7gNPJT4wZnj6n0162T8i+WZf3mT5Ri9vZPhZ8TgtzUGbAeUCCkTKlZk3gbe3xwbZVK9iCW9vXIKAeRoHwrfh/H7N1K1gtcegvhgDBX49yadfelt0lln/s739xKUTLuMbhHcSAYQVE+3rDuRQVA51rnaUvjUX8L8h774I6OswuN2exiQbhn85xEgIBULfrt+f8fPEc0KEIwLPiuDF4N9NjcXMChOo4xnuwvx7lGN8IP1MxwLExFhtVgrsvyXyk6I6TAK0/WKrHTDKyA5xg/fJCoZz5cKA5ZO9OC4t9RvEopl5Xfai6rcqGkBOzBpvxwnRyTYu/HgthbgkuxDF0biVmFZvrcenXAegewH8srehh/H3V5ejD34USkRObUJ+kilbdqHXL5ohbXFpdXGxWkYYgyTTsfySm6pjA+pWeOVUTGYcdGgIuhNyEdBm8nARp1ZyuhhFVCgfCt7dEfWGRafpCiVsG2EO2MGxqhABY/3/O2vr/o3S3SKEY+nxYEOmFvMUYDRC+qsbnG+tCsRXo+5Ee/cEYDN34S1aVsimMS5ack+IxsMvvnS/jKAH4PP9RYhkPVuaNiHfrMlpB2TmYqmq70vOFeOEyZeiY6vg==
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796290002-183707
+X-HE-Meta: U2FsdGVkX1/ZJTr2nw6YTcdCIPUUQz5Nt24NzSeWjrU8mNpRMeWIcc1UJafM1qP2KHEc/tMyLEbILkr7aRgJYrTwDn7P8fcsZtFfoBsrluyyFW5lmTEzvyR8OH+xslgYQnI9uuJrVhLjXJRZiGxf33Jr1y2dOykMYWeK2GDI0B6s5+iSp70uuq97nDd3I4E2eFqN+rM4+aJMVd7AvA9IyLjB014OdEYl7GiKLNoUr5JGDHaroG748Nm9uKX4kDb5rEZpZUKlnzetVB0nJL7xvonblce692DxGrtJqhjv+ykadjw7xyTlQPJPpwK0Ui+2T9DWL670saeO2vvS7uCnmYvKbROI7ogTN9HmJd1/c0YzOx+RS8lWIqy2UCZrkWdjXge33VHOVB/9Hj8P30zbOR+rWLueJFyUD/heFyMVf37xldKhlOPTYP/Zub66q+LeTglDVtz77QghIGHXB/ylDis/t6mQLuANVNFUqaUdBpeTuUqWlhL5ElvQ6dLssxru7YdsicR0dksA4uWGMpoab3fj3dI/1WDMaKiQdab7GqEJJHHLglq3Cx1yruccNR++8dwNk1N8Io0HUqmoVKlUjCWy6liIzwthUQ61/syf/7CvIrzo2m82yQ7wPeaIg4U79KUV4zr5oXgtCfV6yWueF1ZqTaePX1lEBusKENBFffkTZI60/HdEKvR2kAmpxHQAbw/EdmBVjO2gfD4ScoUN9MfumqTsvNfNZb17HKteNAFcggiSfM/5LildoUhk20I28uENn19qzyscnB262WXWgVzdkG3ybnKl/ms68u9yKuBEZQbZXHQru7Qyrtu8s4KwlZ6UBhD1+DND0pNWrc4gGyGyotiqwdt0QWNNZOq+vxtuR8FviDQ4apudHDsXtTXQAp9C3AoBM2TAMZ+JvOIZA6vuzbtuy8tGD7b8+pNsnyFTttco7EyTTBLKbB0ARukabYFj3+RwwlWga7r7V34
+ UhVRBiR1
+ aKJdD+ibBTVH15KSVbG4Dhk2+8pZxexTIDrERAsFMiuXzBCjZPweYwqkp/gKPza65L6oYKepPhDUwyeRlpT92GlFALYXMdHrXNNdC039pHrW7u3kvobGDvUcf66wUigAkWq4Llci9dnKWNHiwmWWbP0ycJGqXMH+NcAjfsXvOVh9hUKKQsKs5rJTdL/sy6+WsSdN7vCMe3zhpK0WHthPICQNIaGxI+1yq1Qg7YuaaWb9+QQNl0hMRx7+hERTNJ/BortVt0vj5rkVRkAza1W2L6XEoEmp9p0YjRp4PKdXWBjRQAr2JXN2L3ONbdYztSueyH+1PzTcXqrkWqEelOp7/HOmcN+Jr0JOc32vfd51ac3WU84EvT2gwBvEbiSvzcqmWAFT5RS18BvWJHg4bvh2QvrkrBSKiZ5XVKpKTBLD0hSZng6NtK1Xd4Q0m1d1tse6hKy6J8sJugqdwpWD/FBvo5Q9rqZY1z3kilfbHLbC2a5+9D6pqpen6xf58mte0X0NmbGmw/jRFrrpZAcJC9kiltGAs5p/bD1NqQCe/1zJnOqOUO8hZ4g6NtYSQ1OthlufbAPr0D7Nd8wgHGaSWpboHBqarOW/WgjObEmQYlzMmp4Or4mBPR/fQpCu7N9Aw3a1ADaKJ5R0lo7eAUALDRVYFalFgr7SEnMeIzAMbRNZQUhNuPrCHDzdKQjDzvGVx3cJPsEx7lnXBx2Fq+T/QAc0x3zXpynFl/FbiB2XebnorysJrIJ7JLmPnVtTQrqSTFLk42D9dP50M8oQHf588kLDGR+6DCaErB1p2TJmGo3Psl7y+GsoetJDXx5NndJnxN/4/hvHw9Ynalc77oTAkyieTWKRE9PbcW12dJx6ISFrkmK1KWOGZTQjy9u3zBJnRKWQOxSAf/ec9BapWUC9CcxTuDIHyZOOIYjdjicVyYI+zLqEOV3MT58sR8aWtxGNPzfW9WhaeoI+zypTFsnY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,10 +98,55 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Mike,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kho: missing VM_HAS_HUGE_VMAP and page_order in
+  kho_restore_vmalloc()
+--
 
-even when you drop me from the recipients list, all my points about
-forcing this benchmarketing code onto the kernel still stand.
+commit d2fc3c17bc7bc213d515a16185a8e014dcf7b7c0
+Author: Wen Jiang <jiangwen6@xiaomi.com>
 
+mm/vmalloc: add VM_HAS_HUGE_VMAP
+
+This commit introduces the VM_HAS_HUGE_VMAP flag to indicate that at least
+part of a vmalloc area has huge page table mappings, and updates
+is_vm_area_hugepages(), vrealloc(), and KHO to use it.
+
+> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec=
+_handover.c
+> index 42c6609a1766a..c2d5823b498a3 100644
+> --- a/kernel/liveupdate/kexec_handover.c
+> +++ b/kernel/liveupdate/kexec_handover.c
+> @@ -1288,7 +1288,8 @@ void kho_unpreserve_pages(struct page *page, unsign=
+ed long nr_pages)
+>  EXPORT_SYMBOL_GPL(kho_unpreserve_pages);
+> =20
+>  /* vmalloc flags KHO supports */
+> -#define KHO_VMALLOC_SUPPORTED_FLAGS	(VM_ALLOC | VM_ALLOW_HUGE_VMAP)
+> +#define KHO_VMALLOC_SUPPORTED_FLAGS	(VM_ALLOC | VM_ALLOW_HUGE_VMAP | \
+> +					 VM_HAS_HUGE_VMAP)
+> =20
+>  /* KHO internal flags for vmalloc preservations */
+>  #define KHO_VMALLOC_ALLOC	0x0001
+
+[Severity: Medium]
+Should kho_restore_vmalloc() also set VM_HAS_HUGE_VMAP and area->page_order
+when restoring an area with order > 0?
+
+kho_restore_vmalloc() maps the restored range with vmap_pages_range(...,
+PAGE_SHIFT + order), creating huge page table entries when order > 0, but
+never sets VM_HAS_HUGE_VMAP in area->flags or restores area->page_order.
+After restore, is_vm_area_hugepages() returns false and shrinking the area
+with vrealloc() attempts to unmap tail base pages inside a huge mapping,
+triggering a warning in the vunmap path and clearing the entire huge entry.
+
+Exposing and calling set_vm_area_page_order(area, order) in
+kho_restore_vmalloc() would restore both fields.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202091212.3637=
+55-1-jiangwenxiaomi@gmail.com?part=3D2
 
