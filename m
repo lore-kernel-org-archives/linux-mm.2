@@ -1,153 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D7C6606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8106E606A33C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:58:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cPccHj1m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSwj6XQ0
 Received: by kanga.kvack.org (Postfix)
-	id 8959A6B05B9; Thu,  3 Dec 2026 15:43:21 -0500 (EST)
+	id A187C6B00EF; Thu,  3 Dec 2026 15:58:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8469C6B05BA; Thu,  3 Dec 2026 15:43:21 -0500 (EST)
+	id 9C9206B05B1; Thu,  3 Dec 2026 15:58:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 75EF16B05BB; Thu,  3 Dec 2026 15:43:21 -0500 (EST)
+	id 8DE0C6B05B2; Thu,  3 Dec 2026 15:58:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D75F6B05B9
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:43:21 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 47253120157
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:43:20 +0000 (UTC)
-X-FDA: 85503846960.19.A59C794
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 0ED1614000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:43:17 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=cPccHj1m;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf23.hostedemail.com: domain of wqu@suse.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=wqu@suse.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 593F46B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:58:51 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 50B0DA0136
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:58:50 +0000 (UTC)
+X-FDA: 85503886020.05.D0C1F6D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id B521E40008
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:58:48 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WSwj6XQ0;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796330598;
-	b=6sNw+rJjCL7PCZWVNuCVBdADkbGlyHrHUxcoSyYNPDMHlsOPw0O56kP8gWtc6w98MRY+OY
-	pyS6zDIcD8UHRuT5sStxBBgjsqwB/ApXKIoW4YsOToUaj374My9dKpgpKvD2bR7MQeSMsh
-	yOY5sq/63eTFlCd1WdovzMlktaqUeiw=
+	t=1796331528;
+	b=AUx1P5hHMCbKwY45a7K6icvVTZPYjwf0xXnKqi7ApFdPs6PZsw2ykSk74Ps/Qz7jRLCLR6
+	59S5rJexy4rH7a8iSjkG4Axf5PcnNsvkAY5Pp1CNgjFVUZPF9OXoZ8EoPh6zvPPjyBNYky
+	xV777cFArTVicY4iNo8tLOsj9b53fec=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796330598;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796331528;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y1hrgPCCjpS26tvosP5sOVrjFo6Vg2BVZPm1gUNckp4=;
-	b=6sLsZs/RTBaJ0uRJK+YIGM5s5qQyLz5HR2jUK9HYdw1OtxNeAhyr/zqK1plXS8g6cnr81p
-	b9FlRyP0humlnwqKTKYxKvqXiVFIgTZwIYUGjy6wfH+/drjtZfkdn3t08smbbXmWl4lJFF
-	XnZjOQUubmKpEy4cWo0dSmoe0FoRoIg=
+	bh=/xuEoBH14W2C9wTYfgjGb4aDFMSX7+EXwq1EvOXDbD8=;
+	b=C/riosIigX8usHH1ifa6LFM+t4QazmVscD1TsoLxPJEEtLBBchyNIzASNSuIs3nbmYiknp
+	HDJF8key9ragaZVZ2ki5uc1v+CuNL3x3EW9DgLkhbQ7i+p+kNdkvSF3TQtYJ1sdq84BGOw
+	zb8m7oK6Ga2PbMSLD4INzaNHhI+h9Jw=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=cPccHj1m;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf23.hostedemail.com: domain of wqu@suse.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=wqu@suse.com
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso1974105e9.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 12:43:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796330597; x=1796935397; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y1hrgPCCjpS26tvosP5sOVrjFo6Vg2BVZPm1gUNckp4=;
-        b=cPccHj1mJIUOE+5tyczjRaXKpschYZRQhsDHTO6J12PPmqzkK/DIAO8FTNcjk0eDqa
-         5W5L7X7gkdj7f7sOR3mLsAkY/QvmuPoeu/oFce+rI+j4UFwmgYtNBgb4ogWxY/6pegVk
-         B+PMVeM0l9CA3Xz2UgM1prpWiLbrtFaxJbiCsogJUsybizvo3sC+2MgsEx6FIw+GYix8
-         rdumtlOeERAgUu3ROVO2jX7OLOTrw53kg5606WCR70wSuLiZCkXf3VbVjpIljB/cH9mh
-         WKKLLUDlE0AqnMQ/1S/m9q1E6J0ZSanFkzN7hRKi7EmsfYd9Wzp9jACE79pHyYe8Ir7Z
-         pzYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796330597; x=1796935397;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y1hrgPCCjpS26tvosP5sOVrjFo6Vg2BVZPm1gUNckp4=;
-        b=PcHDrnRFVXJuIqX/c8D7IRB/mVw0uo+D0BbO/1tOaPS9PBnuzvCSo9w1sVZjJKR80r
-         dyeUrAAMgl4w2HOl7oYKNmx7Ni2vAsIVw4w5Dk4PMYYwqAmVPH+ctkd+SIvBllnTmHdo
-         Qoqzyyptd0VfcOoY88q9MEt2kHKms8Z4cyeDsGto98JMBTmBd9mgenJ5PnmXgb3rT+E5
-         SZBXh/tunrCBbtU54jn9k+o0j7B2lT2zRV8VSkLwxXJmWj1iGoBjwM9WhpsDqzXF8qc9
-         KxH8QYTqC/3QZOY9syf183cz+ZbHwZ32SD5pMUy8XmUMW7z2go+aZZakoNJv+hAeJvzg
-         fbZQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+544xnOsfShi7TrQq6vdKG5qKUJcAYKRKYsS9H5hCTcLsdPBEItlC/3Bsb3817C/bkZkJamF2pw==@kvack.org
-X-Gm-Message-State: APuU4Z9eHmJakO4ctbuW010N83IVQxmpQncRmrYjLQIQ24Apsxk4IRma
-	FQKgJdgByzfyUlDCP+yVhvb4Lq/VIz13kgAUPYCn70uIUJX9qOw79ca56BomP5kA23Y=
-X-Gm-Gg: AZFdTZecwgL5ywEfFMFsD8JLVWWIfOoqBRlafK9jbmXgJjtNBt7RrnmGw+vb4c1rcS/
-	HZYApiNP8zp0JUFDLnNCCMF26ukbwL4z7tduzPx9krtvt6kVWVCEPQn2x1CdTSIRZ3MMTBHcWCC
-	7ua1Mg6iKhjHnP5pnsR2YTkyrglJUu/7++CKNrqFAZhd79z6xabPK3mu2K/uzUsRj4kOGoSp89q
-	TxtfD3PyZscbhynnv6X9S4ShaggfOJVrUBMU7n+VShu4nKU9Pjk+Neq/klivCOJan6b/i1FiIGd
-	yni7C9XxSBOZyRUVtDEjChdILeAMFTnL4mLxdqAQkLIQvi4LTZTZRFGLGfyyMQ+SmFK12KoiK9n
-	5cvLy6ScluYNMGpQ9kwcthotmwGsNIalEGHGlruITcm3uEmTJHwlOG7Zcgyeax0o5ouJSyMhg4O
-	BNvk4ogC2la4c3sw3tqOW6nhrKZCwJ10OzFJXFm9FKXPqkDukX20ouyLN2vBDCOXhjQxf7Du5Yw
-	DfkVwiolpoXHvdto0b4pQ1/fdkuIQSVEf2uvU5ZomfomPVsQnwD7H/hH2HH4bp0Hoch+vUvprvS
-	3KEgSxu07XZiTjqYtB4m
-X-Received: by 2002:a05:600c:8719:b0:4bb:e402:33ae with SMTP id 5b1f17b1804b1-4bbe40234eamr55215695e9.16.1796330596720;
-        Thu, 03 Dec 2026 12:43:16 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa33sm315465ad.13.2026.12.03.12.43.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 12:43:15 -0800 (PST)
-Message-ID: <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
-Date: Fri, 4 Dec 2026 07:13:08 +1030
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
- gets dirtied
-To: Pedro Falcato <pfalcato@suse.de>, Brahmajit Das <listout@listout.xyz>
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, clm@fb.com,
- mason@kernel.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com,
- peterx@redhat.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- syzkaller-bugs@googlegroups.com, Brahmajit Das <bdas@suse.de>,
- syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
-References: <20261202041853.4184717-1-listout@listout.xyz>
- <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WSwj6XQ0;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 369DD61D04;
+	Thu,  3 Dec 2026 20:58:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827A11F000CE;
+	Thu,  3 Dec 2026 20:58:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796331527;
+	bh=/xuEoBH14W2C9wTYfgjGb4aDFMSX7+EXwq1EvOXDbD8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WSwj6XQ0axyIy8uq5krU0AzsHaQXVJML9X+1dUC7FcHjCoKfRiz60qpGlvOst91Sg
+	 GQGFP27o3WSdjLCnam9/MgtM/rUhE/nQXnr19yRJn0JBwDcpkDHm81M+1ZWIgft/Nd
+	 TZJ6cC8IcRwXlBGPVRT15JviAWcda5iuAaMn7wa7X3BphLv0KRM9V5+wN3sAmQtw0m
+	 2VLHtK3yt593rPRDJe/35r5TW1wAausR/Fp3bUGXVRuclJzBiy+IjIoTaJ+2T8Lmxg
+	 kX/vDWRznujyz+LBVZP+t5wFjA8o4yZHFRWD+GveRuqq7yszDP80rAm9ujiiyAghJ6
+	 jkDsKfrS13j7Q==
+Message-ID: <sashiko-outbox-248657@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v4] riscv: Synchronize instructions written to
+ ESP32-P4 PSRAM
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VsOtdG9yIEh1Z28gU2lsdmE=?= <vitorhg20080@gmail.com>
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, kees@kernel.org, david@kernel.org, akpm@linux-foundation.org, linux-mm@kvack.org
+In-Reply-To: <20261202205804.435026-1-vitorhg20080@gmail.com>
+References: <20261130122328.280061-1-vitorhg20080@gmail.com>
+ <20261202205804.435026-1-vitorhg20080@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 20:58:47 +0000
+X-Rspamd-Queue-Id: B521E40008
+X-Stat-Signature: qijj17cpqzdwakrzr3jx48kn974umzo8
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0ED1614000D
-X-Stat-Signature: eshjhsd4pbqwm65r19wja9gs5usr9e7f
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796330597-897488
-X-HE-Meta: U2FsdGVkX19iw4dW+EYUpH5QML2eXdGh2kIwEGkatDMUVP7vXKLT7hdR+9DhzxI+P/t8aDzuSnl5ekRJbYTH+ikiYdtkirqNX92GcZRU1ipZXlqpJ5mgqM9VKr86RKOg7FyCn1JrldTwELIUOTstzn10g8MWKIQmpiYXUspR3ndE5mvYW9OXy8groMPc5n79bzoWudNPwJkV7uBNnl4pBO9P/XX24S/y/Dgj1YuQDyeK05VIGPZ8t8Q99mT1SH2jQBKgZXGoQfYeCIHv2kukHFc3yK3bx+lG84RyHspgN8J2CGPVkSYXUay2tPRkvDGcwbRIUaJHgaFB4KZl/Ox4ovCD68azY9rfiT7aP8CiL6wM+oYKQb/O5u7XmfIuo8VvHkr4Uq4NwYYg0vJutYA73tBxfAhPmTccaWZOGeEoPtI7DBypgrEFSLXV0YrOoB8PZkeH6mDX+mGUmY6OCHhhNuco4N6+XLt4qf7OTYd7EazhfMfYSHAHHZE6icewuPQ+IDkPmivpVEb974a8jsWpQoTLEyHnrWLHMgMJqY1oT2VYg+QfIibED3eig0DLn7K0o384M28Vjed00tMb5/OrHp8wQPX4v3K3Zk2IYrtzmtG6KE4wg2wzwvFwlhfffa67aiZSDO439i7qcVucYMi/4VC85kY6oI6MdGnSd8M93GFDIeZtSttWxt2JH/5B8lpNwYRq3/uXaqG9xMg3M4LQImFVG/aACRE/MItSWWKGu3L3kqHvWn7jfBoGnPsdPdXFN8yxKaZDsKXixNyz1gOQQ28YyJ36orRie9ayFaxrEES/C+XBWuaBmGJVcoq502u6cZ3G09a9QoYwegoR3Y6oW0uslb86Y+ZYfOuZvPjXh2hnMZVrh1ZmtiFYw7T800PksrgGSPHGDSHbOqNsu/9fLg0IY7GS3Lib65DAdpR6E9wYKvEZUkTfSuQnlgAJm2sLeYBsevd5xYR+6nbA6ya
- JImfhX/7
- eBh2L7EzLy+undWxJ+XuRvV0OrdCHHNrmBiaYCV7zmmKcnl9lC3a4ePZCs6YsC+s3GjRuK8kpbSIaQI8Ix/NlCJfYB4ZjK0oOd7Hyk/AGvLHEpgmJK8cw5q6d3jZh1UszvCSOt5PmiWvZSbhLlpN8Lw1MeCV9c63mHThn8341Zf6oDjbf+ju3Y9KrgyFkcZqY15YtGP0XQc1S/EGCPunZEBCrDxcK5KtJJb5GEHV3stPa4WomvmCeVsDTn0VZ9eekWSmxAMYpOYkeA8pbgMSNBNygZ9OpZq51pZ55oj4kIduoY0xEaUfqb3mhlA3NLyRyUgc7799j37DOT/D5FKKoqTPSUOlOCNenBRzHTze2ypgj9EJrZIbZ9qy2kc6sgXzWu1wsT8rpDeljKFqaBI/ILssip1e0v3ofEZpkA9E70V/isLccDYG+H7h32lD3yQjQd+B6YjQW4UlczFfl0bVMypEJEfDUbNhD+ZX7dJMOAKBofHc9oPAYYw/0VlkgTqwSH139LTlURkKwS/uOSvF2Il+Axd6S73+5sCUCp/+K8VYAQEd9YibMEJnH6NhZi3irR7fdZvq8f+CGMjxyQIsgcZKbgFI2lZpxEzaOjZLTej6uHgomcpg7He/5CJDeE4GSssMDk4qpCcv8zbZ4/vc0UJ9r8QfLwyxT9Ld21TtZUNmjAKJW9Cdu/bJtsnDkb6R6GkC8vETalCyOtuLEnd6wuNcAxA==
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796331528-76550
+X-HE-Meta: U2FsdGVkX18bJsm9niYBF/CvIZapqG7PBhTY2bHKH5JsktwchHkxwCj0J8n0ysqefHJZkphODgR37Z0UbGJkFJrwRiC1roxIeazGlt39GmmQjweAmGS+c29J0ew+3uFJWbMuzcyNI+sGR4X/+XjO6btGrujG9us9oOcfM92qVFKeeEPOr7/395TyXaUppRy0EYuvcGp/6PUkLMJkWvuWMveAblOIMaDkFl721kNOO+IgB/D4ONXF+QV9NmdPXh797IH8Sb329+EQ90BpkTVHnPaGLg+SKUpb5lUsP9EEq1I3lheEL0YR0fE1wTucGG+CIKP4MfPvV1uunJBkLkOvS5AGU71Vm1uP8Fi6XZ9M5DJXC1Z82FEZtcFsEVkQJN2ZIlJ8ig+yaomfzIo2E5AHTXXKBMfHphYyouyQI5/gAAQqwCcVaUsoAVmSzaQMb3w908a8/uEaIqMKASVRFPzmO4gGbK+wgJ1vYa4Kja//FzqZaGWGh51tFV0pK9+rUSwWRa+ITbkxp19Z6oFOqksbmBECxrcA2krV+UBnv5exjAtbJJCbYd7WDUpI7FyVplluagtHXMSqVGCSm1bknmHTJYVjDkhFNgHB9oScv1hOkfR96BJTmTnJupFsq3dK3bQ6MntAmWruNhRcWn0B9C3dCi99gMwZwGDIFZuG6/66pkvf0s9tEYguomNZ5jr6zHny+LK4yu7AmkrS45wL5X47ClIzLRvjEVbU9a+UrG4nMAKgIlcysnVLhceVrDjWOc2AEq2dWlMwJeXFJ8kfhHMv9wNZYpLhboIRyooRAuIaPEswafSkWTEJJa2cvV1a4DoQBYFCxjpG4LqTvrALJ6+Gd6YGxkaLUpStW5lHjFe/n3GzQRCAdMXImZvixwMvI/puaw/NdD0SAVFvaAUC9J3yzcGAOIptGBcwCPpY+SP6x7zALvNTuXjomuqRPQveBHyHEVLccDmLom7eDNdLHr6
+ g2yE0KOE
+ dq9vSjUSXcPm7oirjh+o1FRdCbE4AcJXFFb7DjTMWe3cV14xfc8qFa3uvbS+aYaz2rZavPPYHID1/rmm5jHLS16H1bk9hm7IGdcBSEYlUQ683FuEXMpHt9wIbawDfm7R+f3toRmeoSeabZg4Y+rqMDt7peP4qhQM58aY/MrMxMBQYBxynlt0x8jcfLUnDsOJu9913O97lOIqsS2Xwh74pFFpzQf47Wb/UdoHx33taC/pI9+4IX3AdalomTKTK4Z3f5lf9bpBKTI86ojXvDNV3/eM3vpopSioyk5kVicL+2P52D+ZYqJ+FFtBPq3x0BxjgRJcTpYTaU9xTHtksq9lLqZiD1VBTwHA8a2XUsXGjOc2xNhKpKRGUnWHYQrxoi/pOtYQLC2L88nbVik0uix4KtGVL+RDO4W5EmG2xhy8PySzE26P+27xUrrCAu+iN/CrRpDP5FzaCl1kuatmQuWkd5lkPIP0xnXxVaPYlWIjA/QFqOPtwO9L4d6kEvlU/wRd2Vd4wjEJavogHeycXXHDh/tGM2Mixyhldeh8dv7DbK3TShjyklhZiEm86FuTAmUtLLa1fPLnkoN9ebCW0WGDZYVi1W1Pwhfv+OP+A8UqoGizQJPDCu0kRKGrKCLtA00HRR7wTui/68k/qelHpDHgqmHcHYV2+HC77lzwZobARXcAvxTiLbaOyp4Eunig7yWy1W1JdPe12d0hpuGLyAbDTDE/YT06eggWTVZnNZcdzqBPjn1E1EiTBr+RS+ASI8Ro4QhBWSs4vUOoBcKw7rKIq/F6Io9f0Wo/IrtoDcFrGP2NNPSBpvBCzEsJtbxdsC9woV9a9ZjXBaGUV76d6E3mixgfGs5ZrM5u3fM0vvMW7nDpvoKTmLlyLDJH4Pa1Ob+60knj9IO3DfSbXtE0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,65 +92,110 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] riscv: undefined CONFIG_RISCV_ESP32P4_CLIC leaves ESP32-P4
+  cache sync dead code
+- [Medium] riscv: global icache flush in patch_insn_write() breaks
+  stop_machine()
+--
 
+commit 1ae24c8e510defc8fad5a55c9c5e8db58020214d
+Author: V=C3=ADtor Hugo Silva <vitorhg20080@gmail.com>
 
-在 2026/12/3 23:58, Pedro Falcato 写道:
-[...]
->> When the read completes, the folio is re-dirtied without notifying the
->> fs:
->>
->>    bio_release_pages()
->>      folio_mark_dirty()
->>        btrfs_data_dirty_folio()
->>          filemap_dirty_folio()
-> 
-> FWIW, this sounds like a variant of
-> https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
-> (which I will respin soon)
+riscv: Synchronize instructions written to ESP32-P4 PSRAM
 
-One assumption doesn't meet the current code.
+This commit adds L1D/L2 writeback and L1I invalidation routines for
+ESP32-P4 PSRAM and wires them into kernel text patching, executable
+loading, NOMMU mappings, remote VM writes, and riscv_flush_icache().
 
- >  - ->dirty_folio() relies on buffers/IFS/etc being attached to the
- >   folios. It _cannot_ attach them itself, as dirty_folio() cannot
- >   block.
+Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-ref=
+erence/system/mm_sync.html
 
-Iomap is already attaching it:
+> diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm=
+/cacheflush.h
+> index c2b0a2928f067..10cf0a105fe17 100644
+> --- a/arch/riscv/include/asm/cacheflush.h
+> +++ b/arch/riscv/include/asm/cacheflush.h
+> @@ -75,15 +75,30 @@ void flush_icache_mm(struct mm_struct *mm, bool local=
+);
+> =20
+>  #endif /* CONFIG_SMP */
+> =20
+> +#define flush_icache_range flush_icache_range
+> +#ifdef CONFIG_RISCV_ESP32P4_CLIC
+> +extern bool riscv_esp32p4_cache_enabled;
+> +
+> +void flush_icache_range(unsigned long start, unsigned long end);
+> +int esp32p4_sync_user_text(unsigned long start, unsigned long end);
+> +int copy_to_user_page_checked(struct vm_area_struct *vma, struct page *p=
+age,
+> +			      unsigned long addr, void *dst,
+> +			      const void *src, int len);
+> +
+> +#define flush_icache_user_range_checked esp32p4_sync_user_text
+> +#define copy_to_user_page_checked copy_to_user_page_checked
+> +#else
+> +#define riscv_esp32p4_cache_enabled false
 
-iomap_dirty_folio()
-   ifs_alloc(inode, folio, 0);
-     gfp = GFP_NOFS | __GFP_NOFAIL;
-     ifs = kzalloc_flex(..., gfp);
+[Severity: High]
+Is a Kconfig definition for RISCV_ESP32P4_CLIC missing from this patch?
+Because RISCV_ESP32P4_CLIC is not defined in any Kconfig file in the
+tree, CONFIG_RISCV_ESP32P4_CLIC is never set, riscv_esp32p4_cache_enabled
+is always false, and all of the ESP32-P4 cache synchronization code in
+setup.c, sys_riscv.c, and cacheflush.c is compiled out.
 
-Either it's already a bug, or we won't hit such folio without private 
-for the non-sleeping routes.
+> diff --git a/arch/riscv/kernel/patch.c b/arch/riscv/kernel/patch.c
+> index 2b5adf01c5502..a10b91a445c94 100644
+> --- a/arch/riscv/kernel/patch.c
+> +++ b/arch/riscv/kernel/patch.c
 
-> 
->>
->> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
->> touch any btrfs state, and the next writeback calls folio_invalidate()
->> on a folio without private, triggering the above ASSERT() in the
-> 
-> ? why is writeback calling folio_invalidate()?
+[ ... ]
 
-If a folio is beyond EOF, we have no need to write it, thus can go 
-invalidating it directly.
+> @@ -237,13 +238,24 @@ int patch_insn_write(void *addr, const void *insn, =
+size_t len)
+> =20
+>  	return 0;
+>  }
+> +NOKPROBE_SYMBOL(patch_insn_copy);
+> +
+> +int patch_insn_write(void *addr, const void *insn, size_t len)
+> +{
+> +	int ret =3D patch_insn_copy(addr, insn, len);
+> +
+> +	if (!ret && riscv_esp32p4_cache_enabled)
+> +		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
+> +
+> +	return ret;
+> +}
+>  NOKPROBE_SYMBOL(patch_insn_write);
 
-Or is there any better solution from the perspective of MM?
+[Severity: Medium]
+Can calling flush_icache_range() from patch_insn_write() deadlock inside
+patch_text_cb() when SMP is enabled with two online harts?
 
-Thanks,
-Qu
+flush_icache_range() calls esp32p4_sync_text() followed by
+flush_icache_all(), which sends a synchronous remote fence.i IPI when
+num_online_cpus() >=3D 2.  However, patch_text() runs patch_text_cb() on
+all online CPUs via stop_machine_cpuslocked() with local interrupts
+disabled:
 
-> 
->> bs < folio size case.  If the folio straddles EOF,
->> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
->> instead.
->>
->> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
->> if it is missing.  ->dirty_folio() may not block, so use GFP_NOWAIT.
-> 
-> NAK to this approach. I need to think about folio_invalidate() and its
-> interaction with GUP a little harder.
-> 
+CPU0                                  CPU1
+patch_text_cb()                       patch_text_cb()
+  atomic_inc_return(&cpu_count)         while (cpu_count <=3D num_online_cp=
+us())
+  patch_insn_write()                      cpu_relax(); /* IRQs disabled */
+    flush_icache_range()
+      flush_icache_all()
+        on_each_cpu(ipi_remote_fence_i, ..., 1)
+          <-- waits forever for CPU1 to handle IPI
 
+Could patch_insn_write() call esp32p4_sync_text() directly without
+flush_icache_all() so stop_machine() callers do not broadcast IPIs?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202205804.4350=
+26-1-vitorhg20080@gmail.com?part=3D1
 
