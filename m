@@ -1,149 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67985606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 02:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 722E7606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 02:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MDtJfJNN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMNmVj7N
 Received: by kanga.kvack.org (Postfix)
-	id 1A69C6B00EF; Wed,  2 Dec 2026 21:23:14 -0500 (EST)
+	id 702B26B05B2; Wed,  2 Dec 2026 21:24:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 131186B05B1; Wed,  2 Dec 2026 21:23:14 -0500 (EST)
+	id 6D9DD6B05B5; Wed,  2 Dec 2026 21:24:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F13706B05B6; Wed,  2 Dec 2026 21:23:13 -0500 (EST)
+	id 5F07B6B05B6; Wed,  2 Dec 2026 21:24:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 7400C6B00EF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:23:13 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id F1B23120543
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:23:12 +0000 (UTC)
-X-FDA: 85501074624.19.5BF1FF8
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 9C32414000B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:23:10 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=paul-moore.com header.s=google header.b=MDtJfJNN;
-	dmarc=pass (policy=none) header.from=paul-moore.com;
-	spf=pass (imf09.hostedemail.com: domain of paul@paul-moore.com designates 209.85.215.179 as permitted sender) smtp.mailfrom=paul@paul-moore.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 305036B05B2
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 21:24:54 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id B771B160544
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:24:53 +0000 (UTC)
+X-FDA: 85501078866.04.A950E83
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	by imf29.hostedemail.com (Postfix) with ESMTP id BA224120008
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:24:51 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gMNmVj7N;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.130 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796264591;
-	b=N9PBa6qkePjWDda93+5Dvo9LbhHIGaCFHWQrzAv2XH1w5qIGaKapvGQ8jBT2AKIT2jpuUi
-	1ellzZCu5+xm8xCS5yIFzLpBUTgPP7pFzJBpd/OIuua2HVutrAzGsZzkf/op6yVt88JDRH
-	Wx0nINms+mTVvuaC9JOEV3Mtik1dq7I=
+	t=1796264691;
+	b=7BMZURIYbltgLFjb81LBnRtLRNhiAZx9E0gp9Z8V6g8YhLtoPM+kXD3wQD0U9LCI4o9TJL
+	ffOUhmhYvfZmqkrLdbSO6idWEv/oDpG1pRe+Jejwbv/yIgaYhERyW39BDRxGQ6ROOJFChE
+	WUDvBdTQxBuqey4hWt7KhnSskkzFIh4=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796264591;
+	s=arc-20220608; t=1796264691;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-	b=Qs8Wr7Hq8r7+2cgOdkcU7CX95c/2+NIhtVj73yrqjfIzlBM4ASUhCSIV44Yq9g3EW1c8Aj
-	pUlXHI9fr2PQ3dzkWySV9NO7M0qq3ovuPYgkWtP4S+1ggZporewaGJG/e7lKWL8mm9iiZI
-	dpxJ+24aR62EwC/GpsW/CEqoVw+7YMI=
+	bh=D6613l29/9gmkyQPI+Ime3U9r1Tvd/sKm6IFECehaGw=;
+	b=aYGBHbzFpauesxu0hB3KArZiRY0LtzaSU3XoCyuOpejw07q770BDV8w9uvuDAptiCcnw4L
+	j1E4lhgO9X6b/rFfncFJIBC0lKBnaWuxj+8iHzZEJGv1HBeK2FHL8sgMpbFXykLvweLnBZ
+	ZMX9hEGy+KPxaxPgD3EgEAmmMFS7Xk4=
 ARC-Authentication-Results: i=2;
-	imf09.hostedemail.com;
-	dkim=pass header.d=paul-moore.com header.s=google header.b=MDtJfJNN;
-	dmarc=pass (policy=none) header.from=paul-moore.com;
-	spf=pass (imf09.hostedemail.com: domain of paul@paul-moore.com designates 209.85.215.179 as permitted sender) smtp.mailfrom=paul@paul-moore.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ccca948203aso9520557a12.3
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 18:23:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796264589; cv=none;
+	imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gMNmVj7N;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.130 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
+Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a50e0f92so2200311a34.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 18:24:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796264691; cv=none;
         d=google.com; s=arc-20260327;
-        b=ryq7WiPFVRgZB9qHC5gKMQEUujcQoc5rlCbZfSwK11YKvRbuID7F5PQ8yKarL7CnJ+
-         aEhydRBK7UN2dH+unGqT3E6dLAQQPfaBJ1aqbuyZvR58f9BPDXdbuj5l3UIBZ2kmfsKi
-         LB5ymxxtYrHu4r9S6Y00s4ejOxu/cgSTeqabi6pGrWMs6FAHIWuaka5n2Es8tFqciXem
-         /La1BAj+LMPACt1p/88/JpFSPHWbzQwvzW+GG0xKPzh1pKepA7UNNUJzUozSHL0x0Wrs
-         dXZoyQl1899xcAdbjtiWOQcUeL717RNBHbXGAkyonLtspDOzd5KVmjtECUHc+pbxMwH+
-         aqpQ==
+        b=Q5lR7Dnb3Dg5mhOLZNDJ7TnbRuvAqbCvBIR139s1AbB8qhl/j5LsHviAeqhkpixG7F
+         RIllWZGL8hfmj6dDXX6RuJ86LU4oHhEVzaKfUzqaI2bEJ36dhOkD7Gt9KRrs3qpmPkru
+         uxoXvIdLMEBcTKVHWZSBBvP7wEvE+vapnUuzzF7olTX2f6yJeGvSNWacYnepMLxE9z1X
+         cJXS2nG4leT+MsE+KS43jW6rIt8xg3okVACljzc7UcWEiXGax5eG9QetLhS3mN3iX8la
+         ugB9Zi5iHKUISoUR507mno/pvnMj+IsOZwdlbaRye3ahPUckdXY2V9JUn/3MtUIb14bP
+         VmjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-        fh=bOzmbx56FqN5Gr7OLN4gRcSgcHPCvTivHUbhZFQwnIs=;
-        b=eTnWdCdTJsKkyiv/rScFgzaTvQpBjbdVUApA6RnTBFkQK+nLYup5X3sId+GF3uXGEJ
-         GMVew+wIxVS0A9+6z2S6CakYWcRdNmL33lBXk3G98B29ikHe6Gnmgw5KaS63ja+LgrA0
-         /KzgCqUUr+0WrICxe6AT1MqKhxj795E0/t2kbukhVzgU2IBfmcUELHUVa2mBKl1NUWt3
-         qqtCw8K/CGa0ytLKdkwYg0C7Ht1TTJuXlr0YF8deiH8mmTgHHORivbRFXAn9CS7fbySv
-         +HCCIHkBdEalPMMyXGrmbTppi0qHWD7LdS3YZB2QxN2b7+R80RkLHaOxqS7Uk8pcctSs
-         lPVg==;
+        bh=D6613l29/9gmkyQPI+Ime3U9r1Tvd/sKm6IFECehaGw=;
+        fh=W+C3t0C9RYSptHUxn3/s4UN/cAZ3MHIXqoYi9Ofp4gs=;
+        b=l8E4l2PHGwUNYPVg7e7659X4WnFOKAi3KezndboETp2/03rI8awivtlpixsYdapCAT
+         oTabS4/9Vv/rqt1ljTecZLTJOO5Rr18DGZ8fdj8RV16pMIN9vX6GaArv+ezN99ZTWFSP
+         jzgisX1CzECUwBNzuwKPjUf8+ViW/6tNzhMdnb4oRLgK+Waku+oAwjrp3YIM9KwO7T0P
+         WS+RWnKNoSD/TOAKqbOl//cuYjENgQg7IrxtKIRk+fbj1sVOuF7zerCcbAU4WW0UE8MZ
+         v8zNYHX+vgmvgk3mj6+RzMygm9CNC8Y6GFtBe5IW20MLNU1wGJjL4umlbcOnkz/CipXC
+         uuCg==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796264589; x=1796869389; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796264691; x=1796869491; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-        b=MDtJfJNNLvV3rBi8khoKs4ZUXYm1M9MJ41czlBaQ2hvNVeBgwS+N30o9J7DSW4HanS
-         mAzSAmDrTTaQZu4AjMtwcYkSdlDR/COHs/UjKHEU9jAZLebIPX2ZceVn5doK2p0Y1MaS
-         VyxUlf2COkeDbZdBmunhxqUm5I3F2WR+6Yu8uSy5hiP0AKoOnDo7+vEeofUKgokfZIY/
-         4eUccjG7IslPoushj6MGp2AxmnfNSbcV18H05aOQyfImKNv0u37J8rkFkc4un2YmM5hh
-         BUl2al+TbofhPheSCahNlVUvjkKILM6uYcEf22ooln57o+9FhMchQ/82OHQw2W+cGJb3
-         e9IA==
+        bh=D6613l29/9gmkyQPI+Ime3U9r1Tvd/sKm6IFECehaGw=;
+        b=gMNmVj7N5/0kEznSaHiTnGfM6XYKOxPyTJKo+PxO5OUuzJsXTB5k5jUyjqpgCXVUY7
+         FsBYNsLzRkbxSF4NuoW+6PqpLXFoLI4xQulHqaWn/sQfbyhnu3gRThbyLbEazUTeOS9P
+         i7ltHsuAfwE5KmtMl7/3s2Mi9v41JXBbSUgf1bXicaEmj/waJRBW9jU7/YdJnNtE4nQY
+         aRV0PdtB0HfXyRbMeAhEBz1nzCt9jblnuqg7R+VFhMjWLslJYxe/3x17wrscXamxoGzG
+         Tw7nY7wwR01Gcff0uQco7UCUq1b3j1zl1tbdsLYsjm28dfznVUDSjPAhgp5aKhjDsxZM
+         9B3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796264589; x=1796869389;
+        d=1e100.net; s=20260707; t=1796264691; x=1796869491;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-        b=BFws1YEkNnPjVfeMam8QKKJXiBEi2QTxyZytU2N3J3zTcxPHnNCJtVfEX0Hj/r6bGh
-         JgWa29HN3Z0GlulcopKOgBWG+pIgKMJqNJhqUsk97EeYy9Rd7I74emsQVxFalvYSC63n
-         INDVpeev+bnos8aRxaVHpGWm88VuPP823UpiBIq0Qg7eNdYujUauT2aeKuUd4F0JWuz2
-         Y38s/ZBJqCMS/OpcCcDqzJ9bunuWxjJk71TIqQJC9eK8RUqWDo4nGpcTqSQZRudVVqDP
-         uj21fGhnLnwGFV8zIWNQTj1qEq5iy8JOy2vsqepDr4ZzMVyM5+IahwzeBG3UapcI3175
-         nMhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEg4VFa/ipT45qkpT/QdTLtwZfdd/FNgEeJLupikh79/Zo3RAWTq1EB6B0TmiL7DHBdwtK/pl/ClA==@kvack.org
-X-Gm-Message-State: APuU4Z9e/u+rL7FtfiHtW2HGNWvNIiaAuLDD/ThM48zaBLs2PSx9Uup2
-	Vra6TBLXms7B5yPxt9AisiFj0786ZZA7wQnhuNelmka+xRSYzrU+Vu4Q+M9+k2IdidTfj+Gma9/
-	5D3fxqwiuJBSN2KEhDtLwhysgPoQFwb1YZ9FUJNug
-X-Gm-Gg: AZFdTZeIfqAVIMRsyBTnm4EnJFRgF9bmLfQvD1ZkRTCeocSUTo/vb1FBcFkxB+1Z9PH
-	pztE4evNeNUZgaALnzk/AUYO5HHjx4bb7WmqDOKt0yWJh9M9yQEHT5vla9QY1q09N/lEi3vM58V
-	ofhnkbafsJG5PcWypBdpCCGUmvwJiwsRPLmNMvd5sfgm0QzT0NlWtyjGq27a3UCjMb8cCVlEe48
-	NEOmtIsTr3TZyUxfGdUBEeMwel4+Z8rgQRxjVoqlP5S/3dzIUBzjiCDoehRN2fX8okDBTnoEDBT
-	M29eX2xmy1Pvo7/TbUEsZXAuOriOozDqJsC5uYtBQbpe+oKsfETqI4JMvM1zITETOReRPw0NKWv
-	qpD8z1JJWLdSQfs9N2QONYzNSmwMC6w1/Lh55it9P72xdZ4gsA3LFHY/iKH6XTkdpk29K0w==
-X-Received: by 2002:a17:90b:578b:b0:3b5:a3:4433 with SMTP id
- 98e67ed59e1d1-3b500a3463bmr27000421a91.34.1796264589301; Wed, 02 Dec 2026
- 18:23:09 -0800 (PST)
+        bh=D6613l29/9gmkyQPI+Ime3U9r1Tvd/sKm6IFECehaGw=;
+        b=a5vpnK48mO0BLl58PFGXFeFKFCHV6N4qZin2S6oiP4zxrVObpSQqjXxSuXE/3Q5Gnp
+         Qi5BtywoleEK4pA3TEhr5D3ppsmLe2d73yXY1Bf9U3iT6ut3WFNb1J16mgdpKpUzq7uA
+         ZJBu1345/0VLJNEE2FD+APC+H66vwC3ZT/vtki0foY5TtO1nsmZqnNelegi/esQqueej
+         Rr6Y8w7Q9QUjhWS8Zxo1DeQ2CfwmGrK3zacBY9TtRIosK8o1XKcYiJT18HegI6oKolun
+         k2QIddQs3JJjbJuAYXimEbiyFgqDVzzol2R9BR5W5/vA+Zn15dSoYq8cahi4GRrFYDW9
+         y4lg==
+X-Forwarded-Encrypted: i=1; AL+hErGD/f+387CAPxlxaRAPKpUWXymt081621/67TdXwfXHyW3SoH64dH5N9s/emOs1uiQtOQSqptTypg==@kvack.org
+X-Gm-Message-State: APuU4Z++XnvXtGFXea4uH47NY8040VHzcT6izTxcgENTIKrOMrjqpgyo
+	VjwupGJuCnlYFJimeXnbkz6tk7zLLtbFBALwgaxvLOxm4hw0FWtbPGZMgS/IPCwwWlcVtb8YhGd
+	4S9aEN7gDHR68CKlXqCxjdcG1k9NahrI=
+X-Gm-Gg: AZFdTZe/zOT51m8oNQIFZr3LON+naxeGWPew3j2HJ33o1fioDyzZlx8PrU44out/3lf
+	CpQqmrglDiV9SN29wnzXKf5UeArufIYoiBGteImoU3wK3dGHQk7SZZp3WLemhcrhbf8ciHVjyX6
+	VmcJ/K2NApQuu3iLdom3lhe8AhDF68mnUApUlXgxkFLxckb4uq4NJz0dYSPFyLm+sBAMXTEyTAJ
+	hHGY+RKpHvnhtj7Wg4AUQkoQJTR4d6/c97S0NCc8rSPybAcumhvrTwi3b4IN36GqS1q92M6Azh4
+	OjG8lrpu1GVjd7/CJNp6feh/4rPfT6Koa7LeW64DwQXedrUsFErLcFGbWOvipot/QI1WYm3WUP7
+	KG/Zr7xjnHrSwZ9TloDHOZCpayNskUC5kTNiZXQIwnLdIfgm4fr+dr3ARBzy/dOrwwObI6fkERE
+	SjZVVc5r9X1x1GkNsTExdoJUoV1ms=
+X-Received: by 2002:a05:6820:1344:b0:71a:e091:7368 with SMTP id
+ 006d021491bc7-71b3920f35fmr34611192eaf.3.1796264690504; Wed, 02 Dec 2026
+ 18:24:50 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260907-selinux-pokemem-v3-0-0bafbaeafe50@google.com>
-In-Reply-To: <20260907-selinux-pokemem-v3-0-0bafbaeafe50@google.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 2 Dec 2026 21:22:57 -0500
-X-Gm-Features: Aa3M54r7IY8HxspoSwcxwV9DbKR7nom8AL02p45wk7bOUpe1xivT_Vnvb9JjAXI
-Message-ID: <CAHC9VhQ=YAVmtidQXU9PE5nx85txy3ERQHMZjUGC4Ug6pjEH1A@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] proc,security,selinux: let SELinux block
- FOLL_FORCE for /proc/self/mem
-To: Jann Horn <jannh@google.com>
-Cc: James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Jeff Xu <jeffxu@google.com>, 
-	=?UTF-8?Q?Thi=C3=A9baud_Weksteen?= <tweek@google.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	Ondrej Mosnacek <omosnace@redhat.com>, selinux@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org
+References: <179623279152.18.12629425945716322074.b4-reply@b4> <20261203013945.1143848-1-sj@kernel.org>
+In-Reply-To: <20261203013945.1143848-1-sj@kernel.org>
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Thu, 3 Dec 2026 13:24:39 +1100
+X-Gm-Features: Aa3M54qXOIQJ2MWG5ONAnQvPRuoTPqPZD5F4MFmPdRnq4Wa-P4BD-pq3R87I8e4
+Message-ID: <CANOyQmF_OGe=geeevstXV+YMauJ2ieZbkhjcW1JCT=F-B8LYgg@mail.gmail.com>
+Subject: Re: [RFC PATCH v3 2/2] mm/damon/ops-common: use probe hits weighted
+ sum in damon_hot_score()
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Stat-Signature: t8nhxu4r98m4ejc95je4jpqc6iiadwbe
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 9C32414000B
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796264590-657975
-X-HE-Meta: U2FsdGVkX1/0L2RrUEK1fYmFf7SkP0KGHmRcejt5CjgBbayE7kQ4tqq8dO8/qhdg8VjrKShi2TtgUt2d++ks7DQoiMBDjqUxJEh82u0h+Pr9J97zy/wQmmwEfHs+zojKWGiaQNs19yjE4A7SIiNVMIRT7whHEuWLWu8BY+0ruW1ubcejqIVUgBA0cwfFFrLMVsxIg99JuXzEFVBBpLsE0DTyV+cG5gaf/ExdjSUvqQ/Y5c8GXAD3BYRiUQFJuk+Pd/EBWyh2O5xEfeIEdO4VaskV9vUhTUo+B/GYoe8DPNNosVJrwky/JaFlaVHtTUU/k4tKTWpuQgHL4lsP21UI4FlK7jY/uxRSAOEb35IYbWzeDa00RtHfUbr6TvVPjsVhzGdG1QmA/1AQ11PuymeHP18e1j8gInHUwcPHgSOu7BMwq3izax/oX7jnaOhz/IDe5PYuCyQzkUSseWxzymcjonv8CkAB/L0loeAxExC6wAUj3c5hhWgNW1EhxmD3AkGgO0pG/00wYrVkXRD6FPZxv/stptieizcT6EB3cZZSReWoJ4elD/f3VAM9TDl+Cjf/l89IQF0o0oj6FJ3wVL7rBo3RR0ogogUUZanZTv5t83daAxTcZ6KlHed1PmzMq/TPh3EYjeetIB4H9aW2whRvPFmarqgzQ4TuBr6qNu76HfwdPn4C/K5v8vsH9JIg6d7P+r5dVh9oXuxENM1qbPKz/NLdSLYFXHdLVk849Q7S5OjPkA7OegBEtrvgiMLkdBS6hbSQzuUKlYHuvvRg7n2nYS7Z4KNG23XWdWszoa/284o7m0YFYCTjBXCBC938OXoSn7ajQ///dp4eweZQHc0Ie9o7JRSeS9g9jxRbowU091bmgXBs/eB6nYdH5xzdlZvQiAb02ImRwJxrNs2Ux54e19Ggv/2Ojdxea4jiOiVZGhPYZ2Mix6kYJrhPgKphyDMRyf0LqfrtZi8K8QLXkB/
- 7Ckm6Jeo
- 7ZK8vaDHynTA3vAc9yvdPJVi8tMeGvanTzklpq7Iq/WpfePdDNOm3sn/EsvUkYrXts0xbKYNTI+7KifRJwAbIgbgn7gm2A2fj61hPJvXrtdrH1vvh6efjdWLUb+AeOt1fIT42L7tlIdzLKBGosfAfAX2v6XzLtJf0jgZ4iZZD/AlbQYzpyZh230vzfBMsftFitZZ9Mu7UuxrTF/M13kKDc+p/Fj6LO/E4QZlmTr9m/DflKNDrPBn91ZF/3lH+G+Zqyn0uUaAHCM3tkgAzPPvwVesa6Z8iq+b7zymfq4NQYynQ7foavOH3w33EQcQHmXGut93mK7lYROtIMqivEQhOL9AJFfqNpW3+v9cZrD+iOJlz+KNY+raBVvJ7iik3Kc5cnvESwjGadY86E6ZikGwrDuSwPrE1XinVlhfM56RLNKvvlQWlb3MqZ5dAUqab+cL7uHPXWkmGhEGifvLP5STvJJr1XvDLBKDj26uQchMiTJ8fxrP5MkjPWYVo6DFGV77RlZLLFgLU1NglUOJ8JPv+IsNoTLG6ri5UoIpPxJzc8Oqfo+hT8LXBFYwsA8cQUMcfaoaSrBZR06F8vjQ3VlgyBBMFBEEeqiEdyMaxPdL7r5hxfwNnFEDb7xZMyfnBPqj/IsLExs6p7ZtEP1UInXk9qCRcsrytOeOk+RVMKGUk0dc6lBpl7Q0gfeSQ9tzsAmXaYlsvvzKPSc7eT5dkF9qi61HX6FCKS4fJ5qQ11rxNsbZJbWytGZJ2RFxYx1dKE/VYc0oh5WxSVPwAC3v0er39OaqGgwUfyLpHjn7CDoSINv5xCJxAZVPlArc/kjvoYIGVNBF6FDXN3DAJ5N3SRVEw51n20ouXvoz3bYhPJQwIvwMlSQO/fcxQN7pOog==
+X-Rspamd-Queue-Id: BA224120008
+X-Rspamd-Server: rspam12
+X-Stat-Signature: e6xxbi3agq38oaugi3hrsgin5p3ugo56
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796264691-733355
+X-HE-Meta: U2FsdGVkX18iEeYdmq7aQJ8Jv28f9dh2i2Okw4gDO7HKO40jZWO26p/cyJXA6YThZREmy2GajqN3UU3rMkRAXnLexi/LeGWN7da6OClRrz1IscnIpjb858PSxhVx8gWRjKyFKLp1rCs1cU2+10eA+7G8iJLhGXxHQ9L6FIPlMjddzdSu+NlM8Dx+e50eGsqpGsd63n52Yqrq4QBvzxCxtH27ELARsQx23oP4rcmT78oa5AeUQ+T/C5m6fHJPxarXFkS5GaYaa8B3U8BEdlIORVebcYX4phn5Idqqn1ixiTpxWO/1y3huL3ULiQ+VTrsSlEemeCWZjGG/g/iDXyloP3gINuT1HnvK79tz/+MH6p5Xz4wXskI27JEyZHjCbpZibI8al+fiAZ42EQVhc0O9HSB1bxQ3F9BhnX8Y1xwme0T1Tq8uGtcAu+kT9KEVPXqmGqRmYQc7QwovV9waefBPcmOzgLtDdu6WD3qIORfr5lRfipU8DVaZZFnVaKWeREEVJWg+e4aGiEP6euT62SwHY9Obx4HoBb2lDKy5OU41AFx1NU8OwPlnfSOkOu293EeELk2MOBjBrj+h4+TNaE1Gv9W6gRsNDBWL9+N50UEsbg8pvkiH1KbDCTYa1F8w3wFWGzzqPZVCjpb5uYT2kD8lF5yy6Tl3oaJ4ENrb7Iskjb2L207kmd08v0m0xXIo2rASP4DsVf5e5re/WmIxnHnBo0I3K1AA6N132C9GfeGMUgy7CVSPsE3AqYUpSKsUeynua2aKi3neYNcnvzLZ38/kcly34SkyHBfOWpkrrhk3YWTEAm/8XkLc5rqd0aak4xxXDmoNMZ2nviNHeelu8d6MeU+yX9Y4BXZ21Z9SsDfNDVQuMxrVzp1lqVGkt5pSo9G57iCA0unFU18KpdJhOjeJb85fSDLpuOKSFUf7u6GKhEmm64jZRB8b1lCg7FZRDOCMS8qOb5PT4shoiJdNsUs
+ GaOyr3Nt
+ 8y1x90s9UEBGe7wP3dNuBFT4eUmwMYTNAOVTYE8R4zCkzfv9qS8+JmLPKA0ZhA1m2RaOqIa6toGGBybquwuoO/4WgUe47AmlN9jVMW0VX8ThxA+47jp8iYONVTGXYNfrnBbn/HLtoawg3RLx2r+Q1+wkrbdlKuyRYF+TrT8jDxuhiJvVIeUkRNEHIJq3+qv5nWjqsxxksVFkr5682CICqzv4/j5WMB9FHBqRlajx3HlcXE0GmaLIzMhLoXaYJgfMHOS8FsW3nNseJpJP6RbKZVhOzzz1ixlHRHXEUKFx1/kV6y50VOwrLkKqzH8EN2iefEW9TDyKSw1HQD8cr9iwzWgFpDKfAR8dPAI6CtjX6CYhwDrMCjTm8iaS6gUsRunnV1XdB2yRzYlcBwqEhBh5y139CkQGmr8ZhBlQCa2+GAdZxF4C+u1/dDYI+7ZvyO5Ek/T0GuM/+3UqmCveGTgBeRWp1DtYvZoI8TsIIorzo3NYVT/ssC03KzQa9HE30OG/1jPqhHc5zzKCYF9rPvd4OwCvf7W8Gy8I62XF4M96CvQkyqgYma6zFczY8zDc6SP1AdlSixgASsCW6M5FtJ7gQzukebTU1of6tG3QjyODkGnFX/PzQsQ/HQFLR2vHtPSedPVWiFB8sh9C3CNz4EzjNJVdznhkehxBzFajKY8tZzGSosaracYpUT8KHSw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,94 +144,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Sep 7, 2026 at 5:00=E2=80=AFPM Jann Horn <jannh@google.com> wrote:
->
-> The goal of this series is to let SELinux prevent the use of FOLL_FORCE
-> when a process writes into /proc/self/mem and the system is configured
-> with PROC_MEM_FORCE_ALWAYS (which used to be the default behavior, and
-> is still used by current Android devices).
->
-> Android has SELinux policy that attempts to ensure that only trusted
-> code can be mapped as executable in several system processes, but this
-> protection can currently be bypassed by writing into /proc/self/mem.
->
-> I wrote this series after discussion with Android security folks about
-> the state of proc_mem_foll_force() restrictions on Android.
->
-> I'm sending this to:
->
->  - maintainers for LSM hooks
->  - maintainers for SELinux
->  - maintainers for VFS (because I think they generally own procfs?)
->  - some MM folks just as FYI since this touches GUP usage
->  - the Android folks I talked to about this
->
-> I think this should probably go through either the VFS tree or the
-> LSM tree.
->
-> The motivation for this series is that Project Zero managed to write a
-> remote exploit for Google Pixel partly because of /proc/self/mem, see
-> <https://projectzero.google/2026/01/pixel-0-click-part-1.html#whats-the-p=
-lan-seth-and-jann>.
->
-> Signed-off-by: Jann Horn <jannh@google.com>
-> ---
-> Changes in v3:
-> - pass opened_by_owner as boolean flag (Christian, Paul)
-> - call security hook independent of kernel config
-> - documentation changes (mainly to adjust for changes above or suggested =
-by Paul)
-> - add acks
-> - Link to v2: https://patch.msgid.link/20260825-selinux-pokemem-v2-0-b46b=
-c64916d8@google.com
->
-> Changes in v2:
-> - change SELinux hook to only check PROCESS__PTRACE (Stephen Smalley)
-> - rename ->introspection to ->opened_by_owner (David Hildenbrand)
-> - rename introspect_mem_foll_force hook to mem_foll_force_opened_by_owner
-> - improve comments
-> - add ack/review trailers
-> - Link to v1: https://patch.msgid.link/20260818-selinux-pokemem-v1-0-90cd=
-2357ee05@google.com
->
-> ---
-> Jann Horn (3):
->       proc: refactor /proc/$pid/mem to use struct as private_data
->       proc: query LSMs for introspective mem access (if PROC_MEM_FORCE_AL=
-WAYS)
->       selinux: require PROCESS__PTRACE for FOLL_FORCE introspection
->
->  fs/proc/base.c                | 43 +++++++++++++++++++++++++++++++++++++=
-+-----
->  include/linux/lsm_hook_defs.h |  1 +
->  include/linux/security.h      |  7 +++++++
->  security/security.c           | 25 +++++++++++++++++++++++++
->  security/selinux/hooks.c      | 31 +++++++++++++++++++++++++++++++
->  5 files changed, 102 insertions(+), 5 deletions(-)
+Hi SJ,
 
-While working through a patchwork queue I ran into this patchset
-again, which caused me to double check Linus' tree and linux-next for
-the patches.  Somewhat surprisingly, I didn't see them.  I'm guessing
-this was a misunderstanding as last I saw Christian had merged them
-into a topic branch for v7.4, I argued that was premature as I hadn't
-ACK'd the LSM bits (Stephen had ACK'd the SELinux bits), and there was
-no real resolution in the thread.  Since I didn't hear otherwise from
-Christian, I assumed he was still planning to send the patch for v7.4,
-but apparently that wasn't the case.
+On Thu, Dec 3, 2026 at 12:39=E2=80=AFPM SJ Park <sj@kernel.org> wrote:
 
-Regardless, not wanting to lose these patches I pulled the first two
-patches from Christian's topic branch (the procfs refactor and the LSM
-hook addition) complete with his sign-off, forward ported them to
-v7.4-rc1, merged the SELinux patch on top of those into a new topic
-branch for v7.5, and did some basic smoke tests tonight (everything
-looked okay to me).  The three patches are in the
-lsm/topic-7.5-03-lsm_foll_force branch and unless I hear an objection
-from someone, I'll plan to send these up to Linus during the next
-merge window.
+> You're right.  But it is hard to imagine if this will be a common and rea=
+l
+> problem.  Do you have specific use case that this can be a real problem?
 
-https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git/log/?h=3Dto=
-pic-7.5-03-lsm_foll_force
+Yeah, I don't think this will come up in normal use either. So it's up to y=
+ou
+whether to change it.
 
---=20
-paul-moore.com
+Thanks,
+Aveline
 
