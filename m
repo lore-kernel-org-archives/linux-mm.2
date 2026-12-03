@@ -1,113 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33FBC606A682
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEA10606A335
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:38:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iqcgrCtn
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lMwYrQV8
 Received: by kanga.kvack.org (Postfix)
-	id 38E9B6B05B5; Thu,  3 Dec 2026 09:37:51 -0500 (EST)
+	id ABB486B05C0; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 366A46B05BF; Thu,  3 Dec 2026 09:37:51 -0500 (EST)
+	id A93216B05D9; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2A2EA6B05C0; Thu,  3 Dec 2026 09:37:51 -0500 (EST)
+	id 9A8E16B05DA; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0F43E6B05B5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:37:51 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id A7E15A8320
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:37:47 +0000 (UTC)
-X-FDA: 85502925774.12.C0DFD61
-Received: from mta1.migadu.com (out-23.mta1.migadu.com [95.215.58.23])
-	by imf29.hostedemail.com (Postfix) with ESMTP id A485D120013
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:37:45 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=iqcgrCtn;
-	spf=pass (imf29.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.23 as permitted sender) smtp.mailfrom=hao.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 771076B05C0
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:38:09 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D2589A7846
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:38:08 +0000 (UTC)
+X-FDA: 85502926656.19.983A068
+Received: from mta1.migadu.com (out-31.mta1.migadu.com [95.215.58.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E4BE940004
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:38:06 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=lMwYrQV8;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796308666;
-	b=l1Z84T9j7/iK6YL3h4lVAaZrQE6cF3LJQjT96Dkduv9S//dj0JotnH3SPNVoZBLcFqZ47p
-	lXWSB7XKogdI06C3qpT/1+hPuW7oq1DDjUKs7sa2X8VGICwxbk8rF7zgH//Npez4t/d+j1
-	cyBb+mkiP2wTdOTZnvz5pDr5FJUkqRw=
+	t=1796308687;
+	b=tQda7zk9ssQ1Jx4ZWet1WErQIeKXEq6q5kJ2ciDCIu6o/+IOVB7N85T2K1LCQL3B5nDdw7
+	OMW4em+MNIGyh6s2U/EyLZMUZyNHy/xI1+G7EhYFyKPgW8+tGutnaqFR7ZsG+o54S8COc6
+	M1TMCbhG4Nc9DUu3ynn+oMIV6VE1PeE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796308666;
+	s=arc-20220608; t=1796308687;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=u/sZ43CtsatgcLByph+Mszo24qr8McsuK03/fpBzrCs=;
-	b=LEJOfdTuO8oXff3ZFpeF8Ua/NRSgpxvx4u5XccYs68hlAlIOfs2t1L/4TCih1nDqSDla2+
-	AabI1r1ZsPlpGycXnDnlrg6NNp08wPZcwrPCrlLMD3Rnc62aY5LSk07WuRSxcvCJ+oTqBm
-	rvx1OzXAyOK6Cnn2bnaqiu8f5FDhEhs=
+	bh=QDIEWsBToD2GpsIsKuzmOLj09XcVdR6wNbCNfgB9prY=;
+	b=BL0SgxIs07nK56bKGxPhyGUT8K04qZ/EPLyRUU7G8Dc4NTwomf2+/S9LnQ9udwKProhnHK
+	wZ/v0Xc6lP9LQoNg8UKblw/dr08PdGcDF4gZeV54OGEtdFD8eLW13rmvC4Kg8R1Ke+wHyU
+	8pvF+HoUwHDEZVM8nXfBLtUVoGSy9/k=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=iqcgrCtn;
-	spf=pass (imf29.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.23 as permitted sender) smtp.mailfrom=hao.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=lMwYrQV8;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=3tXayMbI/mYd3TxIlp6Hqm1HgvWj3yM63x9AbrEnjCE=;
+DKIM-Signature: a=rsa-sha256; bh=R8aaK6AWLfc2KjwtpKq3NolAoVtPdG0ZzuYEfoShVWU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796308662; v=1; x=1796913462;
- b=iqcgrCtnSGIhv7kR2cVyR/FOMY+O20JonQQFG5lOnT90rwztW3pIZPMg2FbHIjjy05N2V7gC
- fNzQqtPxONFAxCqsTRPtpgyQ2coPhvdAhDNSKiA6H5z+wjLYCc2Sg9khm9Y9Ib5aKRn/Rb45aCl
- aulv+XTc5mrfZoSsX+Q68qZM=
+ t=1796308685; v=1; x=1796913485;
+ b=lMwYrQV8aYmJk4P5mQrwlfnRQan7drprt0hGKUb3ViGmHvmZSDJDayeUXln3VJnYpyIU2jUM
+ MejUF2oe/Mo5mzV40xRHPS55aNuOyGBZtsWDz7mEaZt5k0ldE2nTtCfI4+61u6nXyKapthHjuWD
+ WE0vWD0JHZgOdSqtRjxToYeo=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 7f613f6d896ef488;
-	Thu, 03 Dec 2026 14:37:42 +0000
-X-Mizu-Trace-ID: 7f613f6d896ef488
+Received: by mta10.migadu.com with ESMTPS id 35264847a82603e7;
+	Thu, 03 Dec 2026 14:38:05 +0000
+X-Mizu-Trace-ID: 35264847a82603e7
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:36:57 +0000
-From: Hao Li <hao.li@linux.dev>
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 14/14] mm/slab: do not set
- SLAB_MAY_ACCOUNT for all caches
-Message-ID: <axF9JUMywglaob8D@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-14-7c680f02a734@kernel.org>
- <axF1jxUBKq0Y00tw@fedora>
- <axF7O_lIG4zf9L-9@thinkstation>
+Date: Thu, 3 Dec 2026 22:37:54 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: hu.shengming@zte.com.cn
+Cc: akpm@linux-foundation.org, urezki@gmail.com, linux-mm@kvack.org,
+	zhang.run@zte.com.cn
+Subject: Re: [PATCH] mm/vmalloc: skip clearing page array in vfree()
+Message-ID: <axF-wkau6VGK81Qh@fedora>
+References: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axF7O_lIG4zf9L-9@thinkstation>
-X-Rspamd-Server: rspam08
-X-Rspam-User:
+In-Reply-To: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: E4BE940004
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: nuteu8wat19wdqcsfmdc5rcer4rqmk6s
-X-Rspamd-Queue-Id: A485D120013
-X-HE-Tag: 1796308665-793452
-X-HE-Meta: U2FsdGVkX188xMoutJ4GCvVPvNjtwDZjIA2Xn1xTbIjcp4xak5FUaNw8Cayx36bNoR2fPh9YdJ9FWqX1Uh/23hR4QV0yucabaiIjjc3EpGC45TGJfEEFj+rUC+Q01B3WjQHNxy220reZuLLzMtapgrqZTppCXpiC4tDPk3cQlo+FSLsgdanm+YCUZBogqG1WroDrKgWJZDVU1o+ZvBRqkgCpyA7UfeIMPqs0YwyQAFM+XruCPlPGfly3wmOKwF6wjQoQs2qhP8Ac/KE7owPmQblZ2dErXn55R6U87n6/lh99rTFD+dZAhswUmAsW+G5JND04NY7SNWlhTKYclBoidROaWWMKNX6PS+FhCCofCNhlXwsU4Qcp6AyQBWi3HoOHc8WdGRwzg3geuwMenYlfXGMGa9DFjFUO1rRTZg+abOFZ4hnTBgl8fX5JTGS7rexvRY86MXE8HEqPLQW4KRi5r+Hsr6SdS/UWLPWEPwZejR8T3KR+L2iom5JkPF7FpwgbtDCO/GPJNp62gYmZn0K9S5t8Iyj0vXIY6gfd4kKQQnSTB/5ahG9Nk7ahgok7c7HyQzBZQP3WCV4WdYA9qAb4eAhl3/AWtW+byTSkxfq53dDv86xkw+h1FPdo+eWzNa2bzV8pHvp5kqGNospPGg4CmeXu+MyVaumfZPH15KuC21d8EraW+Y0e5aWDWi3iSW1fzpKXeDQaFQT1hvJ8ReXVzRxFUvsyjOKsodQMzCk4R99PCslsv1gJLA1caOC007A02iCOE8Fkgj2FH5wo8B6AINDvgdIlCILTgqpDtL3I3vIE29nK9TyhLSMrvndJLQTCzYPcAWXL7JhkySONV1Kc8gGXPqek7l8mlpe9Add+M2WthpGhcNzovf3mBf148HnGJ7sosOFgGOfiVNDR/wbz5Sh9fMgG5br9Unv8g3nRA6u0HaiccWZ3cU7wonxaMSOgcRVSDKUEE4q6fH/ai5u
- CxdbaMtB
- wLmtq9vyvkDajcGMq99xJChVoyToK38Hn5YpBYosH9hTyzSF6xtn1bQWhQdguI4WnDnLpcQkHfW90PqWOK0ocvpWfCRUr1QEYHjWcr95DMl6OdLWtVKa8Z1NlPCcZMsw/1oQi3Vctu4Lm5tr9KKXNzkCeOW8j3uJvHOZf+U28NBS+cqp4IaA2mlh4+OJHuqa+d0KWMA6kk/vMvAn0VKjzojZ/ICYEmJBLm5T1Ljeu3YjCSu3ACmzNI+sJpMWCulBgRauUrO477NFJZvHIgyuPdo+MOnnDfP1OfUbhFXZzBgrMuD/C3rqKcCmafZ5yjFsk/ZHC+5dYP5ZtAYiKcU16ZnTH3p+5vX2GiVCVhfuesfEe8stKXHB/BMKgiNo4uzXNkFmUIx0ii1QVIuF16SQTGYflW+GA4P2OZSyikQf7VPWzofwhBSmz3l/PR8UAbmzWyR1BL8RScloNLZQrnX5ntsiqn1VSzopMcAhD+q8/ga65W3o+7C6mOtRBaC+FBKQA332vyuw6c8MojeNb5CKuem+zxw4z8Njxy6AXwI3bMlQiE4E=
+X-Stat-Signature: y4xgun4kw3ur5qzxymi55tei4wuxmxp6
+X-Rspam-User:
+X-HE-Tag: 1796308686-682300
+X-HE-Meta: U2FsdGVkX1/bD2L74CHBcw2njoWUa3O0dHGkOs6TBkDad5xKLg9UpkKoPA2CTWDA880PlcTInV1QTg5voj1Xjkij2Vm6lviZIDpqALrlN5A4TTWzjoO0poIvh+QxX7RG+Td4w7bcScd0Nd0jzINvNHiK4+l9DCTc8tAetwcjZyHcNeXZolpGwLBPw2Gx5EGOgahjpF4grCJ+YNgodEy40lvT+Jddk4KB/YxbrqMJhQmLKC2pvYsEdT+UyUi+am74dXoP1Hg3XGARBbL5Vl2OZOafD2Sj7amDGEppi3OSNfAwR+FtXB/lQuIjuWU8skAPKiPeM9CTT3XXLE10cifTBMgitiSgWLf8ti2IrPtUIMR11tAm6y5XRQ4pRMKb+eEzPegAEFyXvnHBTKrMc34CO0J6ONMZkiI4qLCKgb3SLeY2fuxaYng2oyCn+pQWsRb4y0rgIDa42dlmFxFHyqyjwjaWqAGRb3ghYTtrN2X6ZCdyQaax5Y4PNe4TdGjTrUjlaBU06eb/9IbXffT6VOTcQPxHs2DPm+Vxz06DJgLUCePUlA1QeawxSovPst7UjfxTUfQuPOYh4tz1tCZOAq8zTThwEu9K0QSfbdlD3NwwIrzm00bB5Wvxre+2N+RK0k+SiKSY9t0KcCvC3/YFlTk1dd95GUFijfb1YuuO0m1WfdD/Rs8zpAoh0BKSMRmBZXH3/P1WoW1uo1+dxJHM2mSawS/PIcS8VXSOqZFjIealvLZ7uXJHIMISRfFSJyW12rmaSJFpxo4E7xaUYoNn85ltxANEPf60SQwQSAEk4+xwFi8+JHf7TrCYrqYodBehfYavWTj/fX8XWqaT9T0mzV+SmrtcgZR3VckQlcJDgdTo+LRpLgd2Q5kFsGPM9nMHshSAF0Kfqrb+Yxn4obg74wHDjIIkFSKhnAB7JQ6l/wpvkY4OYUDlrDXsc8Oo4zIFKj4jGWudhdqPxAnMgvdzJxe
+ kVdO9Lv3
+ QlaVPTyenAyMO2C/Fm1MPmujISRo4bUPCdjrycCtXbu8IHHyPlnRrZ6IMbFT+jV92SeJGyBjr7/RVnCheRFsL9+37p5KU5nsx8DZ23tsrzkMjIwaDEsx3ekekSf20LVcTM0qm8z+thjIRl6DOlCfbqKi6KbrL0bciVWbtk6/LmO7fvNs59fu2KywHOssQ+KkiCrxk6vrOObsr+NVK1zNjjxFw31EXJtvKJXYHq496QKbCq2nLp73EgvSnq854frUzxNMpoD+QPsJwBj1pNWlPEVYmUd3wM5f5mIwO6dz6k2p1Co8N0apSJiP2OAYhtJcgwqVlLokryAFkGbJTRU0c+yCHqpYWSFl3FYjTLSiMTiPf6TP6EbEEhxkVGFcuk1DCWrWMhbNQoDLLZZk5jNlLdIBFKDG3JmqGzqBb/ptbKhrrt/LOBCRVRLbgOtLsml6OYwvR8GXxYIArgWrk+L8SbbSxYCw9Hw5ZRP/zl5oq4pGjrgsQlHsR1SKbooBGEx+RICmhXGX/ErEUObM6wNDZmdpxVqlsIdjc6QAX8gXhpUfJCz8nwhklVf8kai99a4drl+xu5RLfIUyhvxgVXexJ5KG45ui68P5ks5WA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,49 +91,88 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:27:25PM +0000, Harry Yoo wrote:
-> On Thu, Dec 03, 2026 at 02:17:21PM +0000, Hao Li wrote:
-> > On Wed, Nov 25, 2026 at 09:37:15PM +0000, Harry Yoo (Meta) wrote:
-> > > Now that all caches whose objects may be allocated with __GFP_ACCOUNT
-> > > specify SLAB_MAY_ACCOUNT (or SLAB_ACCOUNT, which implies it), stop
-> > > assuming any cache may be used with __GFP_ACCOUNT. This avoids wasting
-> > > the objcg slot in slabobj_ext for caches that are never charged to a
-> > > memcg.
-> > > 
-> > > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> > > ---
-> > > diff --git a/mm/slab_common.c b/mm/slab_common.c
-> > > index 193b5a03bc47..464695504248 100644
-> > > --- a/mm/slab_common.c
-> > > +++ b/mm/slab_common.c
-> > > @@ -367,12 +367,10 @@ struct kmem_cache *__kmem_cache_create_args(const char *name,
-> > >  		goto out_unlock;
-> > >  	}
-> > >  
-> > > -	/*
-> > > -	 * For now we assume any cache can be used with __GFP_ACCOUNT and thus
-> > > -	 * may need to store objcg pointers for objects
-> > > -	 */
-> > > -	if (!mem_cgroup_kmem_disabled())
-> > > +	if (flags & SLAB_ACCOUNT)
-> > >  		flags |= SLAB_MAY_ACCOUNT;
-> > > +	if (mem_cgroup_kmem_disabled())
-> > > +		flags &= ~SLAB_MAY_ACCOUNT;
-> > 
-> > Btw, say maple_node/sk_buff/... could be merged with cacheX before. After this
-> > patch, cacheX loses SLAB_MAY_ACCOUNT while we still set SLAB_MAY_ACCOUNT for
-> > maple_node explicitly, so they can't be merged anymore. Not sure if it matters,
-> > though.
+On 12/03/26 at 04:55pm, hu.shengming@zte.com.cn wrote:
+> From: Shengming Hu <hu.shengming@zte.com.cn>
 > 
-> Hmm you mean SLAB_ACCOUNT and SLAB_MAY_ACCOUNT should be cleared at
-> run-time during merging decision with cgroup.memory=nokmem? 
+> vm_area_free_pages() clears freed entries in vm->pages[].
+> This is needed by vrealloc() shrink, which retains the array,
+> but not by vfree(), which immediately releases it with kvfree().
+> 
+> Add a clear_pages parameter to skip clearing when the page
+> array will be freed. Pass false from vfree() and true
+> from vrealloc() shrink.
 
-Ah, not really. I mean, assuming kmem is enabled, before this patchset
-all caches have SLAB_MAY_ACCOUNT. After applying it, some have the flag and
-some don't, so `if ((flags & SLAB_MERGE_SAME) != (s->flags & SLAB_MERGE_SAME))`
-in find_mergeable() might not hold anymore.
+That's interesting, how did you find it? It's a very tiny gap, I guess
+it's reported by AI.
 
--- 
-Thanks,
-Hao
+> 
+> On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
+> unnecessary writes when freeing a 1 GiB vmalloc allocation.
+> 
+> Note that Baoquan He's ongoing VM_SPARSE series adds new
+> callers of this helper. These callers should pass true
+> to preserve the existing clearing behavior.
+> 
+> Link: https://lore-kernel.gnuweeb.org/linux-mm/20261129150755.191662-1-baoquan.he@linux.dev/
+> 
+> Signed-off-by: Shengming Hu <hu.shengming@zte.com.cn>
+> ---
+>  mm/vmalloc.c | 15 +++++++++------
+>  1 file changed, 9 insertions(+), 6 deletions(-)
+> 
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index 320e981188c9..fa402bd38879 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+> @@ -3541,14 +3541,15 @@ void vfree_atomic(const void *addr)
+>   * @vm: the vm_struct containing the pages
+>   * @start_idx: first page index to free (inclusive)
+>   * @end_idx: last page index to free (exclusive)
+> + * @clear_pages: whether to clear freed vm->pages[] entries
+>   *
+>   * Free pages [start_idx, end_idx) updating NR_VMALLOC stat accounting.
+> - * Freed vm->pages[] entries are set to NULL.
+> + * If @clear_pages is true, freed vm->pages[] entries are set to NULL.
+>   * Caller is responsible for unmapping (vunmap_range) and KASAN
+>   * poisoning before calling this.
+>   */
+>  static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
+> -			       unsigned long end_idx)
+> +			       unsigned long end_idx, bool clear_pages)
+>  {
+>  	unsigned long i;
+> 
+> @@ -3558,8 +3559,10 @@ static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
+>  	}
+>  	free_pages_bulk(vm->pages + start_idx, end_idx - start_idx);
+> 
+> -	for (i = start_idx; i < end_idx; i++)
+> -		vm->pages[i] = NULL;
+> +	if (clear_pages) {
+> +		for (i = start_idx; i < end_idx; i++)
+> +			vm->pages[i] = NULL;
+> +	}
+>  }
+> 
+>  /**
+> @@ -3605,7 +3608,7 @@ void vfree(const void *addr)
+>  	if (unlikely(vm->flags & VM_FLUSH_RESET_PERMS))
+>  		vm_reset_perms(vm);
+> 
+> -	vm_area_free_pages(vm, 0, vm->nr_pages);
+> +	vm_area_free_pages(vm, 0, vm->nr_pages, false);
+>  	kvfree(vm->pages);
+>  	kfree(vm);
+>  }
+> @@ -4643,7 +4646,7 @@ void *vrealloc_node_align_noprof(const void *p, size_t size, unsigned long align
+>  			vunmap_range(addr + (new_nr_pages << PAGE_SHIFT),
+>  				     addr + (old_nr_pages << PAGE_SHIFT));
+> 
+> -			vm_area_free_pages(vm, new_nr_pages, old_nr_pages);
+> +			vm_area_free_pages(vm, new_nr_pages, old_nr_pages, true);
+>  		}
+>  		vm->requested_size = size;
+>  		kasan_vrealloc(p, old_size, size);
+> -- 
+> 2.43.5
 
