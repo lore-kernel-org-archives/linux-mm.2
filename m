@@ -1,117 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73BAC606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EE4F606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Unwy909B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf58sJB8
 Received: by kanga.kvack.org (Postfix)
-	id 75D136B05B2; Thu,  3 Dec 2026 11:54:26 -0500 (EST)
+	id 4EC696B05B4; Thu,  3 Dec 2026 11:55:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 70CB56B05B3; Thu,  3 Dec 2026 11:54:26 -0500 (EST)
+	id 475D16B05B5; Thu,  3 Dec 2026 11:55:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5FBEA6B05B4; Thu,  3 Dec 2026 11:54:26 -0500 (EST)
+	id 38C2C6B05B7; Thu,  3 Dec 2026 11:55:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 3C4666B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:54:26 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id D3747160640
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:54:25 +0000 (UTC)
-X-FDA: 85503270090.06.F9D22D5
+	by kanga.kvack.org (Postfix) with ESMTP id EFBE96B05B4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:55:05 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7CCFB1606C9
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:55:05 +0000 (UTC)
+X-FDA: 85503271770.24.7EA67D2
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id E6F17100006
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:54:23 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Unwy909B;
-	spf=pass (imf05.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf20.hostedemail.com (Postfix) with ESMTP id DCDE41C0003
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:55:03 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bf58sJB8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796316864;
-	b=7pmKanhvg7EbZBPLzF5mClXgylQgwR06P2SiIuPs52WV5aArm/NSt5+PojRp7A/Ta1uFej
-	CgaWghqfAwVe4U/7kOCEehDViIMZ05FsgwgxOVlVg8OTUr6oXQSqQw/Nma5ajNnnn5LyP3
-	T27nf9wV+rx8plRmu1d0AM7oSnYlMHU=
+	t=1796316904;
+	b=bzZjgIqlTP3G0axG3ahRom1Pb+S1G03TsEpedBfhJw13ghpm3IDod4pqZoA/gxs1X7mnu1
+	Kp69hvEBbzdidYbxTehwrGbtC5X/+lQzNGtUPFUZM1XZ8E6o9hxSq9Q8OLiwRadzhnzE+1
+	tDDxBwNbFjcD5uL6Rsj6dH3yj4yqx6o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796316864;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796316904;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IL+PK59EVJmycy8Cny0/2i0+1myLqhT9vJ3O/cgQIuY=;
-	b=iKVX3t/gcJnMhgUE0HVi5mKJ0MiEvoGLtxEJHIpXGOLnpDXjLNMzDixZj0GHwkUfPP8S+J
-	IwZGWBxhJ7ocMI0Xgk4v4/3WoSpcltpAUmZvFihlAfIK4nvbvIgjkDTRl//kC1vs3wnLtg
-	EeLGxHSFTGNLNZyPnfeayqjoMDzDTgI=
+	bh=uKKnjLHQemJGmzlLnyLLRwzCxFbmogCO3kbNgsmLDQs=;
+	b=2pDPHsZt5UljZAbvYpsmB2eN+VePp4G9klhaKBrHEXW/TA786A4zTIDIU36xpHqKVxos5z
+	Y2lnlsEqmV5Oz66oixR5WDfkHI8NcwExZedafK9nTVahxaqONWtkI+SrAFYdH+O6WGKhx+
+	ghZ41rDcvCaeDU44csNBVHCiIa/hSpg=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Unwy909B;
-	spf=pass (imf05.hostedemail.com: domain of chrisl@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=chrisl@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bf58sJB8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E15142E1B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:54:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C299E1F00A15
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:54:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 343AC437FB;
+	Thu,  3 Dec 2026 16:55:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4419F1F00893;
+	Thu,  3 Dec 2026 16:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316862;
-	bh=IL+PK59EVJmycy8Cny0/2i0+1myLqhT9vJ3O/cgQIuY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Unwy909B/iDAKTYLxTY+13QBis+LOIFZtpDW1SsXQImS6TLjljKHZfGTACW97MoM/
-	 JCHPyUb4CSM/1RvwK/6OENnoRmQ+sLOqfKO08TGU6NeNIVrka8UhZMwXt34Hs0TyMS
-	 nASDnAQCNnedPJWWb4TE9V09/qXFuziLLwv7cZNSA5JVl+vTzMW8EdQM8QkN5PjFf9
-	 0Mz+F8BO/tjaSEKPpOXcu6b0gxBRcaB8jQxndM/r6+TV6NnHNgBjLFCROYEU5O2mlx
-	 WQ5z6AgL5XbLv+YFih1SIZ7WfFYh2tZ/3CBR12WyGFSNyOOw0+69m+/vhQag2Ite2u
-	 UO7kZA594OaeA==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c516a574bffso10611366b.3
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 08:54:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEV/K8Lmg4ZttbiS39aCegepxog3h+1Y2KvjAZ7YossMBQi8Sh2xP2PuNNPHas/9tUi8hcvZx/1SA==@kvack.org
-X-Gm-Message-State: APuU4Z8hcOS3kmIlyGdulmQ0BQjKF1T0lptQKMmOzWR0xzh6zZKMHEul
-	joUtIdfS/fzDHpiUtbbnX8PCNNJpSZD5U+vewNCf/9okq2ZOUbt6pESTiH5fouS2Y1FYQkv3ccc
-	kpwt2UXob5n8urq5Odjrd8rltFGIfNZk/NCGVF4nbKg==
-X-Received: by 2002:a17:907:e11a:b0:c3f:98d4:dfe2 with SMTP id
- a640c23a62f3a-c513aac21bemr2348559766b.18.1796316861496; Thu, 03 Dec 2026
- 08:54:21 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
- <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
- <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com>
- <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
- <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
- <CACePvbUcTFT0t7nTQ=-RzRQe63Ro9o=qPFwxh=RorDjBaaKRJw@mail.gmail.com> <CAO9r8zMAhHU5YH71y6iEo6NoZtGMc3B8sJ02ou+xug8OMM=m-g@mail.gmail.com>
-In-Reply-To: <CAO9r8zMAhHU5YH71y6iEo6NoZtGMc3B8sJ02ou+xug8OMM=m-g@mail.gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Thu, 3 Dec 2026 08:54:10 -0800
-X-Gmail-Original-Message-ID: <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
-X-Gm-Features: Aa3M54oHIvTBl2dF4uVTfV-SMuuolSwWxmVMCJXZy_GDdb-jqCIRiTTA8FygYzQ
-Message-ID: <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
-Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+	s=k20260515; t=1796316902;
+	bh=uKKnjLHQemJGmzlLnyLLRwzCxFbmogCO3kbNgsmLDQs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bf58sJB8/GYU6bsKeLtddJ/R2MFG3ZAlirAJRD7yKRTP1Ri7i1v4ZFG848sI4Qusl
+	 tmbwEB4jqAsyB+PpzfWovha93Xt+OCBzxyPKbX/9JPbisQYRAbtH98r3Zg1uiKcrQg
+	 acmW+UVivDI/+9LcJzoBdkFV5DjkxhUxy57dvt6CBc+DM3RSyE8oi6J6l5xwdN0hMm
+	 c9Lt7Szd8clbZ2SjXZnHx2E/A63yKiLNUGV7IEMQ3wpWygF+U0/13vduELZPbxdYzr
+	 v5TF3f1VfTrrymUc8v5n0sEGAAt2PGQfWFiSGOurVAQMy6O7231ow/+9hcTTNCfzq2
+	 7wns0GXLkS/jw==
+Message-ID: <sashiko-outbox-248221@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/fake-numa: fix leak of the distance table copy on
+ errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mike Rapoport" <rppt@kernel.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, linux-mm@kvack.org
+In-Reply-To: <20261202164612.1573222-1-rppt@kernel.org>
+References: <20261202164612.1573222-1-rppt@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: E6F17100006
-X-Stat-Signature: x6jxizi49hk4uw6o8xcstastikh775e5
+Date: Thu, 03 Dec 2026 16:55:01 +0000
 X-Rspam-User:
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: DCDE41C0003
+X-Stat-Signature: yrfurhjx56ci11g9yf7darsbge5hscw9
 X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796316863-638165
-X-HE-Meta: U2FsdGVkX1/VVzykz4P2eLDefIXftWK0fzZefiQK9v0962eLPTXPzSEgLkngLoqRHwuNdZGUP3MvjpdL3jv7DIcBy4LkLGvJBQSgo2WBXawr/F1BxyuSl7Ig8Oo84CwHFZYL3oHgX5M62exthIub1XvkJgfoq4O7U9YcGTDgWUFvkByv8RmgPfWj+vMmS/TdiHwbSQGM6zLYaIwJDObkQSro3KXscFzzfIZlgVPSLK94K+wqiTLCmCUs8leYRoi8vTtvsQxI32umG3iXXX11ct6O87sz7XAOq+3Y8ThG2zaUXdlRiP6zu0gm4ypLbLxW+9EB3e8pinUZ+pZSXUiD9kWBIoWQkGBCip1dE+Trj9efz/7NqmeKZJTa1NKNsfPmTPw0xxEf6Ugh9xCoe6CBU6TuYdhXEVR4D0zNP+t5jPi0s4BEiMUsqd4NfX8chtI/eXsYuNKi924Sxwm1e8msUeYYS41yIkn/D78Iz/EotD2+JTxjU5vVGTBSjJ/WWOkxbSfs5FMJhNJjoUxSB3fqKHsRfxz34bcshXTY6i9jGDZh0GilJPyL7Twf5mwz3rFXfCXBpGOGCgvqbCbigU/H9VBdr17ERNVdJCwDJBcL3VOeL0KyJlo86u2sQcBFvj5iVrYYwAMhHoW+nn5NQ+FLh8Y0JcnME1bJ2l2uV6C1mA1VWg3nMlqGJf+t96Z3gj6SXdWUW85PGr49GB5zasovZ9xY2/OEoACg19H8irzMco191lIwDo5tizyNzIXl7gOyir3FhCgRc+9KhQPUhSLp47wtxGBF3heJZhXEwYGtREMqWdUblyF+mnPcZjR+Xtw/JMS9SP1oI5nirYKIyuB4PucJzfu0rUaOqLHv4mZfrYcbbb8W86PpUGiTnx5QLCNeOPYfJeQ/w+wsaPflvIF55vju5Nuc8CnwHR3wd0u5VA1zNIyP+hLS8RkfIQSrNdCtoGaH+EarGoHgcQqQOBU
- nN9LvMa7
- yKf3zql74mLlZg8AAlrEf+w9QC/0RqnCDRzTibkWiChKBhWcOI14sirhGiUgHe3s99XnNSUgOPZrbQcearH//arKbVF4fAfqdbPjZpsCCA3FZqJt3B2jnDTuvGtnKwoAmwXTo52UPHYpb+u+6FAQIEkzjqbLmnERISmTPnvbWR6PCQjJ0ppmjnoKu7LgLvEI1xxDTG4JbNo1/6PMoHcqqUo9tEY3AKmcOcep6HXRDVcVvG+yjv4lblovkihWra8c1NCF17ww8kJ/B5DsOSzwz4/pz1N+T3ZjmpqbOH4oiZcVNocSQKhzbkeP5FhG8CJ4vXBudyx6ty7Qn+zVWpaf+Xyv3zx8HvmIVV6ZrUWhsuqbF3b6pCG7wTyByFuBGZYqM9X0xRlJBxMUdH0A4C3tPS4+9R6URnjj9L0G4+xekTvjxTP1XvU0BAMMXUWdNq/MZQ4zmRLA9/96ALlaYWbfDEs6o32NirSVAvI3FVVc546bd3H0dQR8pxE6GI+WjVIh1jU795Ff6m6STvYjobjAZxY5Zqqygmet4vcvOU3q6uupAi+9Wg1vEeh3U6LIIP0N+P89d
+X-HE-Tag: 1796316903-992876
+X-HE-Meta: U2FsdGVkX18Tw7exzN6DAOhzldtIWoFzpy3T/sQ7YSA6WgSJEVS6U4Ki8lhRpmmL1wdmuQ6YoGbB4TLck5kGt8cNqzNZuA495hCPWX4PeBrCnVJIPcmHltqyINZh2SzT2cxPrtXiNKU4q320fvn4V4FQcMFZf8nNS5InEkU0RWLJ9UISrlYR37t0Yb6UAKt4UigO7eO1RkN8OjCSjecjUMBjrpf6asGociuX2PitGM2+vyy3oMIgxPmT8cZtZRHiq4yU1QAGqy9wvFpimbVD7F64yRiYsNsAKHruE7letxXDqxLxJXDSlUFbQFE4R+G3PeSb3NN4MoIFT8UIAI9vfALo4lwQWF7ueoSv5dAHDq+4g3lYJZ9c026Vz0ZXiPYNGeJhQYnZqrWMLaMPxcDMojwyuXEMzJZcU6eM/0aCm+J46Y58hUVt0CAXeTOaYeT9j/ONHzRP2XD4PUKPHVdsfITHW5AKVKS+oX9sShsS1A7BEEz5ywgVrB/w9FGvU62HFZM+LrA51R4Ajc704R6AMTU8AJU5se1twG/u1ogz8CCwQT22nagwxGadsrXMNCKmXbIQIa4zDpi8trVE8z8l3KnnJAQM8N555c8kvHlx5LOKS6WQQMdyAJrqmCRjcsaFcNb797eoCcFbdBTx/Tw9oIBOq5hTECo0do8KDbpliJJ1l3PjRGWfyPeRoUxGb8MgA5KIxaHsk9blQK9D0busHmWdVy6jj8j27hQUxxQB4MNR1iBHvFDKFm0cHA88/uuREkWyYM56op8OPn4f5zS246n4YEibS7t3Z5eoHO6mkEO/tdhETxUZip0yJfmFbPwBt9NXXixmyy5F3F3StAflTL7NAN/plBSQxnulrW5MLpt1d1QXysat2XUydpQiONWatFAjaH13u27hQlIsp9ru4Z07EwpJrDCvCsMGr/WD3hGfIXxJsje8tbQv+KgS6xUNBzpDnxdRAqIP9GdMDsC
+ bU6qNzr3
+ CSBJVyxIJd5XGjzjMGhtzdYxx+4TFt9Mrhsjv3C4H4Iu/odkp8lVPAK287OhLZoAsj3B6lScZzJdWFCIZVGYhX9IMaWLR2l58v6TpNboSHL/YbhsPyokwCpUK+44FfPkzYjtrXy+esBWj5GpBQXuaSE7b32TOx+ke36m27ZRk8bmU3UEm3s5TopWrAj/KV566kgKyYnYXBJkPnmF+IVao16eSz9l2VEburCfXiEftTgCPaF8t1FR2fph22Dbx+jPp2kLFHL4Vo0/UOzTqn7yezl6uZd3Eklh+J6F5nsXbje5lmVQXJaiAqApLKrjWHrWCnMoqJ748hMCzmfb2V3cMGUaQi0pekY/a+lNeBKoeQJxLFUknplKfJ5lTyLoxZRz3FZgPEbvA5KnnHzGn3SQdnz2aarEa8Rvg8ofjPa6ikbPJIMkjddCgoqqf88RjSf5gQ2dVq5voIfIH5v9EVQn03WHSz9JYTOVLR9sTVBE2BoKQCr9WHhdYlLhQCaNS/g75fmVsvqggqTtwKNtn3l9QTvCTMYCcEoevGRA6C1yLUi/4rDPAwuKObEHUwrVn2o2pgvFoVsWG1XXIpf7sIPhsenclxwVvKW6pf1I+YbePZYFKYhY8KkK2oqSsHfbYHpyCyp1RwpcCGjnjEwtTRXEZLoLre1MmsYSO0tJpFwWX4KWCQd2xqvEts5fwHTungjGK+U2bx3tbKtyVLuWD7IN55fwPp1ug6JL/vo7FeCeuKezByWJI0l9DbP894u0MzvlSeKRFFYi5GnkBl2tmrGcRcMXxiOzIgDbpjsRBC3Ye6qdkf7myFv8om2Rljg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,67 +91,37 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 3, 2026 at 8:23=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrote=
-:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/fake-numa: missing Signed-off-by trailer in commit message
+--
+
+commit 6fee39a2a55ee7144e4b3c511eb81670693a5b69
+Author: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+> mm/fake-numa: fix leak of the distance table copy on errors
 >
-> On Wed, Dec 2, 2026 at 5:51=E2=80=AFPM Chris Li <chrisl@kernel.org> wrote=
-:
-> >
-> > On Wed, Dec 2, 2026 at 5:12=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> w=
-rote:
-> > >
-> > > On Wed, Dec 2, 2026 at 10:55=E2=80=AFAM Chris Li <chrisl@kernel.org> =
-wrote:
-> > > I think we still need to go through the swapcache to synchronize
-> > > incoming page faults on the writeback page, otherwise we could end up
-> > > with 2 copies of the page, right?
-> >
-> > The incoming page fault is still using the current swap cache part. So
-> > two page faults are fine there.  The write back is using a different
-> > folio not insert into the swap cache.  However the folio being written
-> > back is not visible to the process so that is fine. The page fault
-> > data will load from the zswap entry into the swap cache.
+> numa_emulation() copies the physical distance table before calling
+> fix_pxm_node_maps(), but if fix_pxm_node_maps() fails, the copy is never
+> freed.
 >
-> What happens if they race?
+> This only happens with numa=3Dfake=3D setups that fix_pxm_node_maps() alr=
+eady
+> warns about, and leaks a single page on systems with up to 64 nodes.
 >
-> - Zswap starts writeback, allocates a folio *not* in the swap cache
-> and swaps in into it. Assuming writeback won't delete the entry from
-> the xarray or free it as it does today.
-Ack.
-
-> - A page fault happens on the same page, now the page fault allocates
-> a new folio in the swap cache, and decompresses the compressed page
-> again into it.
-Ack.
-
+> Free the copy at no_emu. memblock_free() ignores NULL, so this is safe for
+> the errors that happen before the table is copied.
 >
-> Now we have two copies of the page in memory at the same time.
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/bug/linux-96a473a0-2815-4091-910e-970513fa6467
+> Fixes: 63db8170bf34 ("mm/fake-numa: allow later numa node hotplug")
 
-Ack.
+[Severity: High]
+The commit message is missing a Signed-off-by trailer.
 
-> Userspace mappings point at one and zswap writeback is swapping out
-> another. You can't have two folios pointing at the same swap slot, at
-
-The folio being written back can be considered a bounce buffer
-belonging to the block device side, it has nothing to do with the
-upper part of swap, PTE etc.
-
-> least not without a lot of special casing, or having the writeback
-> folio just written out directly to the swapfile without getting the
-> slot first. The data can also get out of sync if the mapped folio is
-> written to before the writeback folio is written out.
-
-That is the one byte refcount in the zswap entry we are discussing in
-the other email. We can use some exploration to see exactly how bad
-the change is; now, with LLMs doing most of the heavy lifting of
-validation.
-
-> Overall, I think it opens a large can of worms if we do not go through
-> the swap cache. A lot of things can break.
-
-Think about writing the compressed data to drive case. It is the same
-set of complexity you need to deal with any way.
-
-Chris
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202164612.1573=
+222-1-rppt@kernel.org?part=3D1
 
