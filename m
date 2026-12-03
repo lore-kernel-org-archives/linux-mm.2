@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32134606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17CB8606A32D
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfrmDnK8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8BxUcNn
 Received: by kanga.kvack.org (Postfix)
-	id EA0DE6B05B3; Thu,  3 Dec 2026 14:44:49 -0500 (EST)
+	id 9243B6B05B5; Thu,  3 Dec 2026 14:44:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E51466B05B4; Thu,  3 Dec 2026 14:44:49 -0500 (EST)
+	id 8AC376B05B6; Thu,  3 Dec 2026 14:44:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D8E5B6B05B5; Thu,  3 Dec 2026 14:44:49 -0500 (EST)
+	id 7E8FA6B05B7; Thu,  3 Dec 2026 14:44:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id A81BC6B05B3
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:44:49 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A71C5C0116
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:44:48 +0000 (UTC)
-X-FDA: 85503699456.21.A3F235A
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4D9416B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:44:51 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id C055914011B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:44:50 +0000 (UTC)
+X-FDA: 85503699540.23.A4172A1
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 0A4752000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:44:46 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cfrmDnK8;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf30.hostedemail.com (Postfix) with ESMTP id 06AAB80005
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:44:48 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b8BxUcNn;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796327087;
-	b=1fMcTS2mgCrqW6rHgXqirBcm69cRTcnlDOOOpdHdJcOXK97WfqUVub1/+C3H757U6KnNAK
-	Q4IffJLDqVbN/sxcH9vBT5/qn5Z91ow6kXOs5FwsUaK37UAx+R6hWh7GdyIW7RFa7KRvZB
-	eCafdQBuNlOmbGktsEo31cT+fGgBNR8=
+	t=1796327089;
+	b=m7TxqfUZOl6KG9u79xbfxMiIKY8s2M8ABjCRwCDzpNyo4nAPmLlcg+OyZ5LNLzCixst3ze
+	5OA5dDnzBbPgCqhO6fM7cADbdM1+a/XZ3n17vFDiKi5PM7MH2pIktfb5qM3p3Yrl0OQOCe
+	d42O/8HFMlJhWcEDxL8ov2GG40ptVbA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796327087;
+	s=arc-20220608; t=1796327089;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jg8kBC9uXpRioU3gYVFfCzao2sAJFfn5g3V7IW8C8TA=;
-	b=raGE+8yWChyTYrKuxTAQXBTuGFYV5EcT5gOPSUhtPjJ87U78en4bRPNGWmFKRFzJ+759q4
-	zOzaEDZF6v7iRe1ZNnfMpCUIUiLWgTQI584ep3o4mjJ3r8s+29b+YhsvcQJHi7rJgopphk
-	29sudzfNmu3ZsRYzeEFpJEdCXDW1FIw=
+	bh=5BgUDUo0EN5nJiVogU5S0OwnKDvPscQq9rV8pZoKlu0=;
+	b=MqDX1br9grPqBB58AJ8oDe5Q6vjL10y+gjx328tnyjSwblxGiIZ+r8wxdeFb5T1s8E6fs7
+	fW6Z2K1rs08lBO6tgx1dtyoTZBEHVtczheq1hyIhU0oWXS5daedBFHJW8vTiSvOo9XtCH2
+	DLvJ0TwSWChWJnWGjn6k8JFYyvvUgxg=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cfrmDnK8;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b8BxUcNn;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 898A943E6C;
+	by sea.source.kernel.org (Postfix) with ESMTP id 48E8F413E7;
+	Thu,  3 Dec 2026 19:44:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4B181F0092B;
 	Thu,  3 Dec 2026 19:44:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894241F000C2;
-	Thu,  3 Dec 2026 19:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327085;
-	bh=jg8kBC9uXpRioU3gYVFfCzao2sAJFfn5g3V7IW8C8TA=;
+	s=k20260515; t=1796327088;
+	bh=5BgUDUo0EN5nJiVogU5S0OwnKDvPscQq9rV8pZoKlu0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cfrmDnK8MIBN3EkPHu+2B4F/TEA250QO6FcT6gI7Ecb5GHV40lbdTfqNFS6PBkF1y
-	 jZZkZz6QS68lOMyyjRX4HaSwmjrptbxtAA71nLwRfw9mAwfnr16JLmgPp4lup0XVpF
-	 UoBaR/1pNt9cAV1IiaBvZUWszsotHFYFBd9FabQRu02Pa4a2mbVSu0AUtP3jotcMOU
-	 KLO7nA/x6jJpKlZf1+k1aHJdBw0b/SajAY27Ui7P5n+5V/Il1Q8z6wI99cN23ra2CE
-	 PvwOTpLXkCD9BeIDwodFD4PjgYma1Mr/HqTQw+gp3ey7QU5g3RC/oHmI3+t/D8VnwM
-	 GqGdmsnnp9Zyg==
-Message-ID: <sashiko-outbox-248542@kernel.org>
+	b=b8BxUcNnaG5rxteDECIdVGjEtdCxJrWtNvKunWw2uhlJEgfd9pcbk23bsmJfF3F4E
+	 aJCzsuBU9P92VhnnENCxtqY3PblX0bSXDoVoNOBsXkXbkO5YB01u4bdn09cniEBkZq
+	 mAIZ2W2/TXeoNXrC1jqTA+keuIAcIGtyYluQHewIwU9gUeAvfqL4pbk60+sP4/4Uuf
+	 sEhOHB9218WTyCFPtnEGV7qaB964SjcEVBhiNopRcRR7ia1UZW6LGE/XpYqS7VHWTu
+	 L/A4+HRCS9acDe1G32cndV36bb9gWsg81x4gxaZAi7tFS5EiqaKXIYxNwjhJ82frA2
+	 Yh4bPJQdRgqBQ==
+Message-ID: <sashiko-outbox-248544@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 05/10] mm/vmalloc: reject an unaligned range in
- vmap_page_range()
+Subject: Re: [PATCH v6 07/10] mm/vmalloc: undo what a failed
+ vmap_page_range() installed
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hao Ge" <hao.ge@linux.dev>, "Suren Baghdasaryan" <surenb@google.com>, "Uladzislau
  Rezki" <urezki@gmail.com>, "Dev Jain" <dev.jain@arm.com>, "Andrew Morton" <akpm@linux-foundation.org>,
@@ -76,24 +76,24 @@ To: "Hao Ge" <hao.ge@linux.dev>, "Suren Baghdasaryan" <surenb@google.com>, "Ulad
  Vyukov" <dvyukov@google.com>, "Dennis Zhou" <dennis@kernel.org>, "Tejun Heo" <tj@kernel.org>, "Christoph
  Lameter" <cl@gentwo.org>
 Cc: kasan-dev@googlegroups.com, linux-mm@kvack.org
-In-Reply-To: <20261203092728.157806-6-hao.ge@linux.dev>
+In-Reply-To: <20261203092728.157806-8-hao.ge@linux.dev>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-6-hao.ge@linux.dev>
+ <20261203092728.157806-8-hao.ge@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:44:44 +0000
-X-Rspamd-Queue-Id: 0A4752000E
-X-Stat-Signature: wkzpb1ir5wcd7stqxz9bkma4698rkqx8
-X-Rspam-User:
+Date: Thu, 03 Dec 2026 19:44:45 +0000
+X-Rspamd-Queue-Id: 06AAB80005
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam06
-X-HE-Tag: 1796327086-749764
-X-HE-Meta: U2FsdGVkX19hfFjlKgktm53ExgTeVe9HOoELwP5d/76StwL+OuTQo1vkrh68sFyXvkqxHhv1eA6eEF3uqe1SVbI2fCfTQE90Q0YTzi2sS7uclA6IgkPd/3pktrC+4ChHHypJvyy4pe7NXvrOzjyk6ytIH3hrQ27R/M6B+bHqHdlohpc5UpW5Ub8jfRAQ0vMfNY8OjxV8oo3r0uxfKjVhpyvCF7/Lq/HZuoSoV5+7RZPXVXpCuCJhpAo1b/G955or9YV4NO6ZreUAvOfAwwtDJ9wkiBnwy1NKOJTSEC74h3IqUI0JsUYmb+y4RATJYEuZHBBAi/+X073XFVnibRbCtgfcbr7++XvwI7hsUyK2Aflc6yqUw4IlrV7KlBMZejDCxl31Z4E39WmyCetsiHTEEPxbzj6pr6bgVNVg0G7IeLIgkcpZFPb+yREX/G4iB/QwCrX2aapMU5d+flfs/kFYijjSegK0jzlmNp0ohsqtqDIwe2BvhrMEZxqQ1D+rIr5183KVaNt1Pi3hjyHa5uaCJ0T3b54QU3R2aCbuZWJy7kXW3wG93bgcjcz6ppPZBmLO2K+MIpu94l1wJGlRT/jwowRZxsgr6xOlKd5E9Y8KKr3SYLElH2uwJNznAzwWRHRmuKdfIkOdjSU4bqjOoU6aLzDhPisuibPtn13AYneSurvP9bTbDf3KTS3y59Pq+A7+IeJpjULZX6YzdUVVbCo/Tom0a9ecvkF+kjNWulxZUPmb548G4XeLEVXNbNo1nWt3I5HydtmEiFP+/TEFSjoj2uqim7AJUKM30gVg0V0czi6AukqZlfOXMUE2EkghjvHXmJ8eQfgclnrmwlG8mxq6KBBqW384N0EHKaoQ+1iCJl+/wtqJYmn6QbwWFpk/tExot+yTLk+isd8EMYFMncKdJ54EHRjy+bgFUaFkE9P+TjYHLBCty1AyryH/YPYxCQ8/FKp36wefpFrTrbWPPKx
- 0SksEOjq
- soFyeuO4tA2cMYRn79ihzcRohJ4Oe6+rmtKcuC2UCJk8ZasgRDoW/Tms6sjhl4Z4i+FQGQyNSrAEV3qenMAoenQDJRb5ui4so0dtbY+GNBKdDGpON4VezbH+y+HFTzBz/2YZKOjds5G6APMiO5P1DXTK4alBP3Cuk4DyqdBbiEEz8hoQsdU8034Rs+acN/XvdHXigW5lQbUgAwqVI8QDqhczkCOZLM7QGhsRx8u8eCuYpTXeGL3VZz3D6HzIO4QKEpkUcXMS0QSUh+AnxKzYvuLs7Qw+iEKyNrFjNbpsXFNsAPwbPJe6xzc1H+aa0KiS94M+mVkzdmdwtlrKDWoxRZ+T0WaPGyKaB0ZPncEmd+LRukhPLzF52FQqB33DvuNWSn/E3+nr5f8Pljm1cUVPCUFkBoG0JeVvY9TTPZeLCfQ1fXZVHBpaoosY3dbO4/dO6JvGBH9Ea+cupfkc3A6xuhlcALuK9LjdnzlFH0bH+6vvvUSe0UEtIzz4PNxGkYShqK4+e5/Sn8OO59JwrjScHyTSHr0wiShmZX0W8T50PAPEo9tVFjEICDH2wYpnzJ02x4QfMBlAeRW6k2ClKg3zx/XEoVk37WUdk/QL5alaudIbUvb5c/zf6ohGK8ll5GBsmcnBfeztMM15efaFK8IFCg6P3VWeNHVFmnLSi/MHfIRftnFms7ugLcZK2TFCBIWE9BiRrYT4KF1l6jAxkkAqSa6g2OrSpOKpYITjIcvvOhWVDQhtypvBZwnLUKbFgyuUZoXRXQ5awWFAPzstvx+Da16LnBqwgMcJ8QjMMFdalcdeetvIiOAgOuDcpXDfpqcnRU5sUlUQJQD/vg2TIGhI8jvfo8uBxIbGYPNOX0NcQp2RArVuZKj4zxRJqqP+07hqtc5HzoNDC3ap27g9CYkkLLJlqcFGZqpc9hIaHTN+yNVmM4p3rl++yAp0qFW3dJZgV3b0W
+X-Stat-Signature: rzqies3k1gq16rwq6688s59qskmg4j8w
+X-Rspamd-Server: rspam07
+X-Rspam-User:
+X-HE-Tag: 1796327088-308881
+X-HE-Meta: U2FsdGVkX194EgZs16UEKA773WSQfyTHxbS5kK19kYIFKvkjlwIUQytFNw5hlAGQ92GXrqyeOqZR6zKAF3EjNAMXORuT37dtpoVdADScDxh2mf+FldR1xweSMXKoHTCSNCNQHrfWOzMMrEowlh5rNLZ45lQUW4ByFoukE62pOML0MCzWUWHWjIBDEgCy+OlO+SM6IdVqfibJk/Aebufnz5qXZLfCOr8QAJAJhucjMtDDIR7P91QWBEP1l5mWh31/Yj7ILIftjulKkEwnZsQ7te3IViRGvypg5V4FIWL0Cpfe1pvRC0B2hmHbv0h0tdZWLDnw3i6DF1QO5p/Bf4MVnyE4fgz6W74zqWq983f34jo7oKWRSiyyQJxnIWdcJ3gahe3hYNlci7k6TTdyR4JwSnurkkwZctdgPe+QvJ+umQJU288on88w3YdSoCB3qtxE7V8gSGKXyut3e+O7i/GvWs1gA+FqhOp4UUZa+PGLjdvRF28PphrsnM1Kho9gV40VlChQkKWqeO2c2rSQPdNpeHE6GK9M4EscQwTpU9sEdPK3WjqjjMZFu26GLCdkHgo2soPfERTIvup11qrsUpKeo1iUgbsBcciVcHAm0/clgtj9kz+hiD5wfsG/N0ic/CfjqoZjxAFJNzcihzLpNbTMCi4sIPMD6qJhbRuE3yylDXoW4jH9G/VzFDKmscloOS8StYiGyHbQG/gn83JcD80uGzD5m2suegcXxmDkrABWox+pMSIxRO1gq49653NyXGM1ywlwJ9tl/3B6Rn4NuEcJPlVP1o3ueCAS5xlqvX7Of7P+afKc7LarQxYiGFQW34NSrqWjRfFWQiIfrH5fTCXOEpycf+/AwsXsdFOtBjug6Lx+BWlavz1wzcAZeDQLyq1IyLScbIte3c79ZOi5+ytfsb3b30LtDddmiL1AMXi87xyCond4YJIt4yiU6q6+3J0qjbnHiqSj6yAX4x2dOJe
+ WoCI6kac
+ 4Y8QADnyvPJApZqWbrA7HDX4CPpZCKHXc+eZhmmc4YVIxMGbIOwBs+gmrEzNRjjLzaqs6JpOovWrjyMpVTt0qh1vEdkiqo7QMpVzDJGrdItX85LycJUjYMSd/vimLpuoQPycenUO9TxPtJopdfy3MKk160YsbPkVQtLScltMcEELAwt8kaUmyoDDjJOil8NzKuGxp1ApvXCGjo/1A498SDwqoWEDLiAj2a17WrEMirGy9ttTLZZN3l5KVLT3x8ojiLpHoiCPYM9n+0T6vjvOH4q2DxpgyznewIuKzOelwPSOyWD0EXURDIXHGRctfyc6UkrezYPiwDix67UfIVjq1DyHeevHGQKaKwVbVLiNU9OXZq+DY16y9wVt3e4Ik+3PqchHIjNij6i7limrwrRn9OCvf1p5ZQvj6i4geMoHMkQT+a1D4/r7VJ42VFwRQGvWmW2Ar5OvblBuFQ2BzxZk+6aTz0CQHYLHYQvJbxTZP2APVGR46aTEGH0TrNpP0LGiF341vAw7/NlZBnyXIlUw8WsC+ZVnQ07M1pi0bVRafxGEBXNoj6IxcPzaBnIWMgzoPAFwU9iRvxGGFgO6EgbTOrmed/4RMmH5FBm0//Eut/RMDRKKyMlqf7vGTpOPfdYe9Vk3jOGrrEFPp1vBWeY8I0EKTgkDlGufKMEmtvRTqLMPUC1/W+MiQ27c4/smYtmucbtFcHZsd+UckbG8e1aUkM4n0tP0cqtFY0H8RQJYNMUpbDSlg/jrBCPzwrLXtZaa0hXwFHoZXLUY9cSXNbbpwZJBqU1ubVzBoQb7paLYlwN94PtR/2ndVe9EoRAwYM4U3MiaZb+Uxznzd8OLd3G1DDtRKhOpW7+wEsM0I+JV5lyeUs4dAgbRhYrBN5cc1hpIybdSq/2Ycew7YeksqkpB1FlWU99IOeFAxqP7Aqxt4ED+K64m7s0zkHzEC/ltpg0m+PprW
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,56 +105,77 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: vmap_page_range() alignment check breaks omap_cf_probe()
+- [Medium] mm: vunmap_range_nokmsan() sends SMP IPIs despite
+  atomic-context contract
 --
 
-commit 875f66737f08161fc6c689e08e79f67012524a9b
+commit a6c5a3931affbc3848f78bee8cb75dc56e46f428
 Author: Hao Ge <hao.ge@linux.dev>
 
-mm/vmalloc: reject an unaligned range in vmap_page_range()
+mm/vmalloc: undo what a failed vmap_page_range() installed
 
-This commit moves the PAGE_SIZE alignment check from vmap_pte_range() to
-vmap_page_range(), checking both addr and end before installing any page
-tables.
+This commit tracks how far vmap_range_noflush() walked and introduces
+vunmap_range_nokmsan() so vmap_page_range() can unmap partially
+installed PTEs on walk or KMSAN failures.
 
 > diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index 6e25c2db8a9c8..5453df175a571 100644
+> index 8540f20eb9b6b..7ac74a866408b 100644
 > --- a/mm/vmalloc.c
 > +++ b/mm/vmalloc.c
 
 [ ... ]
 
-> @@ -369,6 +366,11 @@ int vmap_page_range(unsigned long addr, unsigned lon=
-g end,
->  {
->  	int err;
+> @@ -552,6 +579,29 @@ void vunmap_range_noflush(unsigned long start, unsig=
+ned long end)
+>  	__vunmap_range_noflush(start, end, true);
+>  }
 > =20
-> +	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
-> +		return -EINVAL;
-> +	if (WARN_ON_ONCE(!PAGE_ALIGNED(end)))
-> +		return -EINVAL;
-> +
->  	err =3D vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
->  				 ioremap_max_page_shift);
->  	flush_cache_vmap(addr, end);
+> +/**
+> + * vunmap_range_nokmsan - unmap kernel virtual addresses without the
+> + * KMSAN part
+> + * @addr: start of the VM area to unmap
+> + * @end: end of the VM area to unmap (non-inclusive)
+> + * @can_resched: whether the unmap walk may call cond_resched(); pass
+> + * false from atomic context.
+> + *
+> + * Clears any present PTEs in the virtual address range, flushes TLBs and
+> + * caches, but leaves the KMSAN metadata to the caller. The undo paths
+> + * use this for a range that is not going back to vmalloc, which would
+> + * flush the TLB lazily, so nobody else flushes it.
+> + *
+> + * This is an internal function only. Do not use outside mm/.
+> + */
+> +void vunmap_range_nokmsan(unsigned long addr, unsigned long end,
+> +			  bool can_resched)
+> +{
+> +	flush_cache_vunmap(addr, end);
+> +	__vunmap_range_noflush(addr, end, can_resched);
+> +	flush_tlb_kernel_range(addr, end);
+> +}
 
 [Severity: Medium]
-Does this alignment check break omap_cf_probe() on ARM?
+Is vunmap_range_nokmsan() actually safe to call from atomic context when
+can_resched is false?
 
-In drivers/pcmcia/omap_cf.c, omap_cf_probe() declares an I/O resource with
-DEFINE_RES_IO(SZ_64, SZ_4K) and passes it to pci_remap_iospace().  On ARM,
-arch/arm/mm/ioremap.c:pci_remap_iospace() adds res->start to PCI_IOBASE and
-forwards the unaligned vaddr and end directly to vmap_page_range().
+flush_tlb_kernel_range() (and flush_cache_vunmap() on PA-RISC) sends
+synchronous IPIs via smp_call_function_many_cond() when there is no
+hardware broadcast TLB invalidation.  That asserts IRQs are enabled and
+in_task(), and can deadlock if two CPUs wait with IRQs disabled.
 
-Previously vmap_pte_range() only checked PAGE_ALIGNED(end - addr), which
-passed because the size is SZ_4K.  With the new checks on addr and end,
-vmap_page_range() warns and returns -EINVAL, causing omap_cf_probe() to fail
-with -ENOMEM and breaking CompactFlash initialization on OMAP16xx boards.
+This commit only passes can_resched =3D true, but commit "mm/vmalloc: undo
+what a failed __vmap_pages_range_noflush() installed" calls
+vunmap_range_nokmsan(..., false) on GFP_ATOMIC vmalloc failures.
 
-drivers/pcmcia/omap_cf.c should be updated to use a PAGE_SIZE-aligned I/O
-resource start before or alongside enforcing this check.
+__get_vm_area_node() only rejects NMI, hardirq and softirq contexts, so
+an IRQ-disabled task (e.g. a kprobe BPF program in
+rhtab_map_update_elem() -> rhashtable_insert_rehash() falling back to
+vmalloc) can reach this on a mid-walk page-table allocation failure.
+
+Either defer cleanup for non-blocking contexts instead of issuing
+synchronous IPI flushes, or reject IRQ-disabled contexts and document
+that IRQs must be enabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203092728.1578=
-06-1-hao.ge@linux.dev?part=3D5
+06-1-hao.ge@linux.dev?part=3D7
 
