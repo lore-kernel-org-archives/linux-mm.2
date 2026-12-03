@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72192606A332
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:15:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5272F606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKfFdTnM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvdqWo8+
 Received: by kanga.kvack.org (Postfix)
-	id AE50A6B05C1; Thu,  3 Dec 2026 12:15:36 -0500 (EST)
+	id 196486B05C3; Thu,  3 Dec 2026 12:15:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ABC656B05C2; Thu,  3 Dec 2026 12:15:36 -0500 (EST)
+	id 0D1BC6B05C4; Thu,  3 Dec 2026 12:15:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9ABFF6B05C3; Thu,  3 Dec 2026 12:15:36 -0500 (EST)
+	id F2B4A6B05C5; Thu,  3 Dec 2026 12:15:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2D3A66B05C1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:15:35 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 757151A0707
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:35 +0000 (UTC)
-X-FDA: 85503323430.07.B29B4BE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id C6F7680010
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:33 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KKfFdTnM;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D72B46B05C3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:15:41 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 592C9160704
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:41 +0000 (UTC)
+X-FDA: 85503323682.09.CA55EDD
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 7861C1C000A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:15:39 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AvdqWo8+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796318133;
-	b=RJS48fvtmWtMVX7+jkmUVnIS54idEJKFweWkfNaRdtJT9QZj/6I+sIdVTjHpt3Ksocju3R
-	2vPv/5Th+qDk7C62IzM8rihe/Jll9l/MbQVO8i0DoGgGLBYkwoju54yaaAuN+hMePuU1HH
-	DIcnZ8MvIyrfSUYmSW3CLzf+YAdcm0g=
+	t=1796318139;
+	b=GtBN59kBeKCpQwNvAVs8OsdaJjYpxgKwVfrfLNdGtB88+ByPD3FSKRCbI8nTs3p7bSgGIR
+	a5F8q3IHltSA8SSh6NCXb80MxeFc1P0h4KgS1fVoIPDZTfdHeLxSmZFJnB7+jMriGp8XBb
+	yBg2ymk4ghmPT0EXdFq+1CjW1QD+WXg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796318133;
+	s=arc-20220608; t=1796318139;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=m92/2ZNLv+gbTnC2Plv4FaLdDrbwbMNj5HTOHtV8hS4=;
-	b=WBA1JIY4K06tL1JHt4GpPN8Um9rQtJ1sNRYpP21WXa/1uohvmIhvlr4b0oEwt90zx059t/
-	tuTk7KnLARi0J0uVXtcuPooN3JD/CsZYjESIjTVmze8q9AV9ddMYzfqXnWIFASz1ig6ErQ
-	eggjsJSikxbc1mmvXV2pyEcOiXGj1Ks=
+	bh=Q+Q/nu2uw2ms0oOiZUeD4KfaNAj0b1YISAS62drZMRo=;
+	b=J3jo5NUQTbeyCQwYLIK2YhvHXiHIrmRxqCxAWP5RnP654N9eFTtsasQCTh6yIDiRbd9k/F
+	geXvjqZcqKnNgrJ+luOt+VMxWIfkYArezr4t4o+ft/9hHl9drUmAAFZLmbMMMEXC7yAHlZ
+	48YMAPSzso1sSwPfkKkgP5OXs/8ynW4=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KKfFdTnM;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AvdqWo8+;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 53EEC611D2;
-	Thu,  3 Dec 2026 17:15:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830A61F0092B;
-	Thu,  3 Dec 2026 17:15:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C0F6D41497;
+	Thu,  3 Dec 2026 17:15:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5A41F0093B;
+	Thu,  3 Dec 2026 17:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796318132;
-	bh=m92/2ZNLv+gbTnC2Plv4FaLdDrbwbMNj5HTOHtV8hS4=;
+	s=k20260515; t=1796318138;
+	bh=Q+Q/nu2uw2ms0oOiZUeD4KfaNAj0b1YISAS62drZMRo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=KKfFdTnMDMb0JRzCaZK2V0dZJ9VBkuKw3iMko4vNstgn9QtwB/ley+5Io6sUfJDRh
-	 3vt8xogK5yELS73EBPAiD9gLiyfRUecIhzHc5HdRP3ZHBem83Pj9K8FYV3aVXxyN8U
-	 lklpu0g3MhEVH/MVcigCenl740Y6OyyN85FeYfcIaQJ2Lq2NcEYpAcIiyi7dvVTIio
-	 VADMlXZ8WSpfcoSL8FtupGp+o0mDZrRSUfIUdrlATQecvdUuiTFRhza+S8UarKKcHd
-	 B64lDVhgi8E2ZWlUH6A0gnoxsqyBULFdMv2sBLZLlc4JU/FSWux4i+FQpUjUzEpmc7
-	 4K3SwTHCauzpg==
+	b=AvdqWo8+5gyjtC7XYwNSiuByF/WmeahC/m5ePn/HgpVMKvqeFZwAFAMJXtmzeOrYa
+	 /6FpBoHGR1OjyQdedHmFELrZlg2g0eJoYMqXDy33KoxMR7102EVvK7siYHKR6IyOWT
+	 SU71xViw9uj8HT7cN8oFSWDnWWKjVgrUfXUxI8VS0zveOHlwb9Kyy1pETea0SEii6N
+	 wVStt/2m/OymTpH35cDxuOBY++/w5/9QDy6AyWiAvIhedG0Xi8GFRsYpSl2FuwVNR3
+	 JgXU9ikmE61w7qe9W6HG0iOY/WIrfpjlypg9hyTm1obq2yVWKcIUzWWPUmEvx+fRlq
+	 ExcPE237kieYQ==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Thu, 03 Dec 2026 19:15:22 +0200
-Subject: [PATCH v2 2/4] userfaultfd: mark zero pages moved by UFFDIO_MOVE
- soft-dirty
+Date: Thu, 03 Dec 2026 19:15:24 +0200
+Subject: [PATCH v2 4/4] selftests/mm: free the test context when
+ uffd_test_ctx_init() fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fixes-uffd-sashiko-v2-2-308ce557a7b6@kernel.org>
+Message-Id: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
 References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
 In-Reply-To: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -79,18 +79,18 @@ Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
  linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.1-dev
+X-Rspamd-Queue-Id: 7861C1C000A
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-Stat-Signature: bnnbf4tpi7u1mwitafgyiz5rnyukxcu9
+X-Stat-Signature: 6yxwe1q1dkg5y69fat3x58yyofkf6s9o
+X-Rspamd-Server: rspam07
 X-Rspam-User:
-X-Rspamd-Queue-Id: C6F7680010
-X-HE-Tag: 1796318133-105738
-X-HE-Meta: U2FsdGVkX19oqO0By/AH/dWEiJ1MDyHZVfaXYaviapicynAucj3jUL64d4o12oW3P9f7e0bQSP8sSoJgveDSgmMRpGnRm0Wr00s4gs+RPBQHHtY8KXH1kaEz/12vDRbYET+WPNc3n79xjoOYn/IAxrFCM3SZ7hD0j2wj9/vbMQuoAo0DT0iml25HpusC6gLbF96FAzPB4rslv5cwMk2DwkFT0Kgs1E9yJOzykiRb1PJlt9UNTs3w8B/aJvNgvey/efanHtkoUrNb0K0NjGA5lziPVGjJlF6mZ5NfweK2WvlfJSeiOl7PnaTx9FR3FrrjoqTrZZdkbiZZ8w8ndhBxtpJEMC3FxqgaR53evVfjwwo7+9hxkvIBrRDY9ZJxlKzUatyRhrd0c75WdQHL7j1F8w4rzrqcBJ+9EK5zOfQUgnlk4BFJ7VSf78NIRDl1nBwFY8HsKzC+bgu0WfU/I3x1o8JnaSaE1np1475rPTQDMPLNeTsQYnRi33hlQ3LD8SuA4kSNvWQ4afqL5wkCK9TnODxRbLh6Xb2U+YVFn+6fIJynERAe9DJ5nvubdivohLb0SfQEHBJwsM3ALF7opkxaeTwxGT1KZl5Y2xu6bDDN3fcMD+PG6moNvtNYp3C6I7EjS8BxO/lVz8FIGba1h9fFwnOzPBx6m4I5PnEDQm6RcVrEHh7GV7UPHAangPw5sR1MoDZEFXwDUhuu4neyryj20ttsArQl0ymkWxD3XJjs7gre8a3KSEg9hTH0V3N7eXvhyNyh3wjDpxrNE/uvvIz7Tpdj3PBj25dja+yXyu1LVQ9x0XfuA/CyqwQYUPHh80fsrGqUzM5RcIU+91U/wt3Gh2ASWFHX5eO38PZ3TUXABh3hQ6pJKLL7PLGhyOmbQ4kkUSEGLs4bWJLGfvreBHvTTr0l54WDmhuIjUtUS3Skfl4KTVN2aK0X5if7hsgIpSG3/nG4QnNlwQpARL2dRGt
- 6crtZVnE
- rCkPX1bXS/BIHTIaOtanB234gSc86IG6XvhiluxvGelNokJaEmrWhEIs9Oes5ddmnK2Et3nSzjfq/5A6/wWaAsBfhUB/uY6XDzz1RU14ikDV8BQW9b6c5bh1XT0Lhv64qh6OZd/8QfrhGZ9cmgJv7HOZesdRsBZw6Mi5r6MsISCHICTGjSxf9QDIKn6iEdJGa8NsHRoj75rvmRjXKCiZPi074cgvD8gXwBGo2dbjddXW+Cbhp2RKNe5Ta/2hfcQCm/m5bBboNmfFdGZIfv2j/4M2qP57P4TqigGjte2y9eNnLnUj+j6mHbuMQRmequaDsKiBFPkaSlINETLpyPZEiYnWLA9rhKyDiVVjjU6FVRfM3TOHBzlFjAig+rY9+ey7031bQy4flkjn6IRJ4goGZ7PglKO+KMnslOw50CPQ9eE2wRtY4LdzQcymKLr/4WUjpqMnAmexs8keaBmEci5rjX+KLZdbVCGl7cWZlAHBIl6tDlHxTsGyeSuNOlXmfb1d0Yf8eQwDjkK6clvlIWJn/sosppa6YieqvuaSFJVSrp3W9nnCzBgx/yXUmrNTBfJGfZif8f6jLJKAyuSo=
+X-HE-Tag: 1796318139-185857
+X-HE-Meta: U2FsdGVkX19TLXLDgcAsUaiORrWv95LRmFoeS7zo7F5tjyn4RXnvsLBbr8hfPnHr2sWtK3ShPxTeelGD+qgr6FUbSuTDxSZFFMYzOtQCLYIv5ahifA7/wIs1IbYEpeHi5A5FnZehnHsr/F8jbWN7PfOhLBczJY79Zn1Lv4TxYArzD4NR7pCkYCm/onALKEy3NxkwBvpIVutecUi6IoyoGJTIabS/Pf66gpw88htUx2w1yTXrKmzVl+ZceorlJqatOsjj20HE+EQntO3LoWoLNLlk6d/q9dBPTutQ6jF2VFAyI17fw+X/6YyZX3N2gCbfFLHHblC+O6z1dw8vFUsFbo2Mm0zk7Axr4d0+x9cTaou2O35dSEf9tqTbQEZJziUDcaRDux2CCS05owqN3xDTX4+SM4RniSEvJZ6v7n6WNkJ94wp+/hj3fXj5dl8n6cM64eJYbzccrrjrphBD5D8CD0ySVRhUVkiym0bhBMT0w6hDH//esTfk1VB/jZERfD8k/C4ewJO10vrtzgBpEjZ5t7S+tKLpgyYADOUw3Qs/2JBe8jZa03ub41AWbtZMH2EWKxBpmkKdcPcUU0a53hQQOpWbJtN2iW6K0sCNEz0CZuJRTgYdJ6OsOS8ldkKbs7j/x15+pbAYEenhtX1ByM1q48fMC5Pfp+eq6FUELetoebVoPXC9LciyDlb+paePnY+Ba/CeC2Ab2y9SpRO1cZBwE6TRgqLT7rcfjss56cXXR2OAcRAjR/rpTO7PG8Uu4nm3+GkdnPit8oA5dSyFxBQASM07iwjHssGCM+Lpoxk03d07yUjSAtHtdMxlFpgnJvTvfzlnnUpPmHpnpWTUzyxImZfZ1p3rNc0EBGZXqIYftGscAyQQN4AxXwrAIbPLrGkeULIt0YI/RXlUigdZPIQCUhbAs0oZcLy7TW26GBOQOBjzGpkY3L1nvuCsT9L+eIQZCgw22zsVSIgl9MKeEzP
+ mp8Trv2p
+ 2BnVfu54gkEmOiR4CH56UyzpGhSVIY/1vxzxG6aPkMTgLjq/cimptEFbfo8f+3w+8Fm2FDD/FhB4p0d15JbL455qNdhTPH9ATxYNCToRimSMzd0iwY5b7McrlqfzT/kOBq9c35FEgMEqOYhoXTSrSSk7qG+zzD5Rn8wLs/GZKrpyDS2eKxGYLGjhEn6C1YbpC/Riewt3iBXiuDD1fZLT2q01CcN3k6Un4+i4c3xKiW5+J8ZKDiGcS/rpelDtrRH0x7FmdWm5onF9FqgbaNH2d/Kug6qdjR1SrsbVhexs6q/8+MfoY+koXvlAx23YGSy0VUjwCTdTpwSW8WVUJQrcQiISG/raCaS4vncwRK2Kef3eWjeVcG8pS/Wlb4IaXiemjcOV71iUXn1vWkn02kJCccU5QQwXVFkfM6aJdcUJ72IygaXfStCnUI/DBPxcElrwBsurML6EM0z02x/xVFLvSpEwBQq5vZE0Lw+qA0xqqA5Q6tlcf7qopPfp80Q4ZUd8b6QCxkKPBYNKR9gPcAisKZ05S40e3jYXU5RuMu77qjEppt3QAbYLCN/TsO+FkgexO9QEFBbHWWFppZsU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,38 +99,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for both
-present and swap pte") made UFFDIO_MOVE set the soft-dirty bit on moved
-PTEs, like mremap() does, so that soft-dirty trackers such as CRIU notice
-the move.
+uffd_test_ctx_init() returns on errors without unmapping the test areas
+it has already allocated, and userfaultfd_open() leaves the userfaultfd
+open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
+on to the next one in the same process, so everything allocated for the
+failed test stays around until the end of the run.
 
-It missed move_zeropage_pte(), so a zero page moved by UFFDIO_MOVE is not
-marked soft-dirty.
+For hugetlb, the leaked areas keep their huge pages reserved, and the
+following hugetlb tests can fail to allocate their areas and get skipped
+with a misleading "memory allocation failed".
 
-Mark the moved zero page PTE soft-dirty as well.
+Unmap the areas allocated so far when uffd_test_ctx_init() fails and
+close the userfaultfd when userfaultfd_open() fails.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-0c1c66e4-231d-4567-a40c-42243a875a5d
-Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Closes: https://sashiko.dev/bug/linux-3a91f55a-ede8-4950-bbda-cd0b03f9076a
+Fixes: 1c8d39fa7b63 ("selftests/mm: call uffd_test_ctx_clear at the end of the test")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/userfaultfd.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/mm/uffd-common.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 772adff8883d3..6c5e5b0c7d784 100644
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -1433,6 +1433,8 @@ static int move_zeropage_pte(struct mm_struct *mm,
+diff --git a/tools/testing/selftests/mm/uffd-common.c b/tools/testing/selftests/mm/uffd-common.c
+index a76851aced4d0..82af2b2964b23 100644
+--- a/tools/testing/selftests/mm/uffd-common.c
++++ b/tools/testing/selftests/mm/uffd-common.c
+@@ -269,12 +269,17 @@ int userfaultfd_open(uffd_global_test_opts_t *gopts, uint64_t *features)
+ 	uffdio_api.features = *features;
+ 	if (ioctl(gopts->uffd, UFFDIO_API, &uffdio_api))
+ 		/* Probably lack of CAP_PTRACE? */
+-		return -1;
++		goto err_close;
+ 	if (uffdio_api.api != UFFD_API)
+ 		err("UFFDIO_API error: %" PRIu64, (uint64_t)uffdio_api.api);
  
- 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
- 					 dst_vma->vm_page_prot));
-+	if (pgtable_supports_soft_dirty())
-+		zero_pte = pte_mksoft_dirty(zero_pte);
+ 	*features = uffdio_api.features;
+ 	return 0;
++
++err_close:
++	close(gopts->uffd);
++	gopts->uffd = -1;
++	return -1;
+ }
  
- 	/* Re-arm RWP on the moved PTE if dst_vma is RWP-registered. */
- 	if (userfaultfd_rwp(dst_vma)) {
+ static inline void munmap_area(uffd_global_test_opts_t *gopts, void **area)
+@@ -333,24 +338,30 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gopts, uint64_t features, const
+ 	}
+ 
+ 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_src, true);
+-	ret |= uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "memory allocation failed";
+ 		return ret;
+ 	}
+ 
++	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
++	if (ret) {
++		if (errmsg)
++			*errmsg = "memory allocation failed";
++		goto err_unmap_src;
++	}
++
+ 	if (uffd_test_case_ops && uffd_test_case_ops->post_alloc) {
+ 		ret = uffd_test_case_ops->post_alloc(gopts, errmsg);
+ 		if (ret)
+-			return ret;
++			goto err_unmap_dst;
+ 	}
+ 
+ 	ret = userfaultfd_open(gopts, &features);
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "possible lack of privilege";
+-		return ret;
++		goto err_unmap_dst;
+ 	}
+ 
+ 	gopts->count_verify = malloc(gopts->nr_pages * sizeof(unsigned long long));
+@@ -399,6 +410,14 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gopts, uint64_t features, const
+ 			err("pipe");
+ 
+ 	return 0;
++
++err_unmap_dst:
++	munmap_area(gopts, (void **)&gopts->area_dst);
++	munmap_area(gopts, (void **)&gopts->area_dst_alias);
++err_unmap_src:
++	munmap_area(gopts, (void **)&gopts->area_src);
++	munmap_area(gopts, (void **)&gopts->area_src_alias);
++	return ret;
+ }
+ 
+ void wp_range(int ufd, __u64 start, __u64 len, bool wp)
 
 -- 
 2.53.0
