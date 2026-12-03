@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C2A3606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D7B6606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:22:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xHkUfKkj
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IxUE507s
 Received: by kanga.kvack.org (Postfix)
-	id E37E26B05B7; Wed,  2 Dec 2026 20:22:29 -0500 (EST)
+	id 6BD976B05B3; Wed,  2 Dec 2026 20:22:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DEA106B05B8; Wed,  2 Dec 2026 20:22:29 -0500 (EST)
+	id 66E846B05B8; Wed,  2 Dec 2026 20:22:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD8A26B05B9; Wed,  2 Dec 2026 20:22:29 -0500 (EST)
+	id 583F26B05B9; Wed,  2 Dec 2026 20:22:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A46116B05B7
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:22:29 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 234031A00C5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:29 +0000 (UTC)
-X-FDA: 85500921618.08.0ED2E34
-Received: from mta1.migadu.com (out-220.mta1.migadu.com [95.215.58.220])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 187E040004
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:26 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=xHkUfKkj;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DC4966B05B3
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:22:34 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4DC02C0562
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:34 +0000 (UTC)
+X-FDA: 85500921828.10.9B50625
+Received: from mta0.migadu.com (out-35.mta0.migadu.com [91.218.175.35])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 36F5220005
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:31 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IxUE507s;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.220 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
+	spf=pass (imf31.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.35 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796260947;
-	b=KT0zBA0AxS3n7Y6oHkzCLnrOWHKnygECMX17KUbU8lEmkeCpS9NtwCb4bLbXTqjAQcHvOY
-	yZjnJzZDncgegyVoSZsaB3R1WfYnAMogB4bbK/pg2pXw8DtbAWyh3uMvwTG1PErWDsU3vK
-	X/87K7D0a2iOMDpoLVtgU0+SicIT3us=
+	t=1796260952;
+	b=cNns7m/H5/W4Qrk13wqF9xvjQUC705KB+BFJViNdXkpMRE/SM8xMLMLev9ZLzhQJUGGD01
+	eWupRwc787I4y05zReoG8OJNCJ8WTgBT2bZgID33oDb6g0gYKmlAizdzFMjtlUwzezd7pg
+	XTDuBg/73WzxSbOcdsBQL7SzeF+lpso=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796260947;
+	s=arc-20220608; t=1796260952;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rIVINq6yi3oCAwSslSBeQqMnhxnUkiS7l3kDFfFJapg=;
-	b=ZF75mRV9ZkD7oszupqOhicN0nzP+LQDfeSyMNUUSV4OhqCZsdSIdOI0wQ9BvrkvJjfzsCl
-	9pXV7CTzI2Vpn1PEdkkfkvm7ov+L7sbraO15zIVhjZK/ExB5YexrXiSYVJLnC+NCj2zffP
-	OKQuzywLxEm7pZUgN5D5sDfdggVM5Pc=
+	bh=te3MqM94a48ToRFq8uEPtPUSnIeoZdls0eNni3GdKcI=;
+	b=JVPIseC+J4u6Rn5m64bFvWuCHBpS6bBa8L6A6Iqj4+T33GlDGGwq2j14+MzD0bxsguK3Y8
+	qrAhOoyGe/ovj/YefOg39/Zgd5HdcNCD6bW2tblRajTkJRX9ZJ25lfwUn3ab8MNvhFVoXu
+	81h1zGya1PmogAV3VBiyCG3FqiqkD78=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=xHkUfKkj;
+	imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=IxUE507s;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.220 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
+	spf=pass (imf31.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.35 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=g3uEp8IVhdctgvkCcth4Cd3dtgkvjamxxtSHm1RUSGk=;
+DKIM-Signature: a=rsa-sha256; bh=mefNhuXIKMkefcmrG5n/cGGXwTmdocUL29Ocu+GUD/A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796260945; v=1; x=1796865745;
- b=xHkUfKkjWVf2MI32pK/Ut63Z8159Ik0lmednRzcn6zOStFilHDXfXWuSuA/f2AZp8jlH2OBA
- SElGpsAwjTD7ex2X+ETAwL5UIkf6XyPpAsk5T63x62M04vKjfZOHrN0c0f8RiljDfKGfoHunDEh
- 31BzXPETyScZrb54GlVC7xlE=
+ t=1796260950; v=1; x=1796865750;
+ b=IxUE507sgqy1rM6cvg8kmB0WdYRMb/xjsI6E4zZm1beH+AoU2R/SXV5p4LtaGUxMBdlzX6v3
+ uPlnPCoqgpzpwE6ktqGZ0agiWVsplgUKeU0HSaVHTZ3r2IFLIR1WXDS0cBVXcHrwvg9NKX+VLoo
+ nxn+Fwv8SOkvr/ARRuzvNB3Y=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 04759c1d7d24ba42;
-	Thu, 03 Dec 2026 01:22:25 +0000
-X-Mizu-Trace-ID: 04759c1d7d24ba42
+Received: by smtp.migadu.com with ESMTPS id 4e8cd89ea699da73;
+	Thu, 03 Dec 2026 01:22:30 +0000
+X-Mizu-Trace-ID: 4e8cd89ea699da73
 X-Migadu-Flow: FLOW_OUT
 From: Ye Liu <ye.liu@linux.dev>
-Date: Thu, 03 Dec 2026 09:22:12 +0800
-Subject: [PATCH 1/8] mm/vmalloc: use ALIGN_DOWN for vmalloc end alignment
+Date: Thu, 03 Dec 2026 09:22:13 +0800
+Subject: [PATCH 2/8] mm/vmalloc: extract pcpu_release_va helper
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-vmalloc_cleanup_1-v1-1-6ebde19040f4@linux.dev>
+Message-Id: <20261203-vmalloc_cleanup_1-v1-2-6ebde19040f4@linux.dev>
 References: <20261203-vmalloc_cleanup_1-v1-0-6ebde19040f4@linux.dev>
 In-Reply-To: <20261203-vmalloc_cleanup_1-v1-0-6ebde19040f4@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -74,18 +74,18 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, Ye Liu <ye.liu@linux.dev>, 
  Ye Liu <liuye@kylinos.cn>
 X-Mailer: b4 0.14.3
-X-Stat-Signature: uawnqhehbcy1tudfkb9p3xaiwxnp4igm
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 187E040004
 X-Rspam-User:
+X-Rspamd-Queue-Id: 36F5220005
+X-Stat-Signature: 3o6xwsinf5rhtwhycm45p1gjjm4uq7g6
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796260946-489554
-X-HE-Meta: U2FsdGVkX18IkpkulyNwcruARQXvMD5Q4rdC8zcUEJb4yWzlpiyzANng/3LWuORA2Ua3TOnnbBESWVKusx7zqDC+K1cpV4MxyXxSdFCvmcQotD6YGvSbCZs0hdIqHMCGef2XuwP8csg/H+fA/vsCXqzLFUYZgpvEDpw+fppCTn49mm9pa9rNWFe5K3VPg1rDXHrsZrdnp9u/corIrFlFUzqJUyyF0w1X4Beu6a5nP7CWXjYSRI+s3lWSm2QrcowKA2twQOow6T9zOfPDogo+zG7VTT9S5BdSBe+9xdlb62WDj78Q6mVi4QxlKBq0m3aeicMtVfQ1HE9ygV3GIXSo2zIYqTgtzxoVKi0PvMnqImgT/KgfOqJ5RCAAMxv6wFFIId0w1Bj2fGaCuuYePursrvy4stxTl30SLf1bBQjbirXWQOw1jo0O0lio/1yQIuUJK0pOHv3oCQ/+vSdjCMDoFsb37VkUCRiCeluPyrg/vJdKqUzlsySddvVwJ0bDMypqgTeppZX7+o4KVNbBMPJBpcdp10BHfD7R5/2Zme+Rm8gfyCfm3et821ChtQFvVqcFT85k/uA/Q8Db/bb3X/Ch7vgTaNKjy/0FDX/YPk55+/Fcpa60h5nCv6/gi2qWPGXWWTD+st2uuJIfNh6j97+GPj9OxZRUMObn/VvqWuq6jWMjOrNhiLrugcGF8GpdOzjQm6yLjD0R9w8gPkDYiMg9aqCfbT/iKDtdq2cP6xwIr6PpmWCfd/ul90R2HYjZUu5t7XjP61gwOcsSOOZgVpx0+6Zclbi41+9rlFJzW4trEoxhcZ1PhuVLGskhHTVBv15mt+u7RI9bf5fwQB4BujB0BWaSjw81D4X3EPpm93U7XZmG16p/By0atSGtVNPoFqIMce2GMSxD+8INcB7XnbhyrDdcJukIgHDaBG6fgYCGcHZXsQAEV0BiCWI1ThnbwW8Q3Pmeqxd26eyRn540va4
- khOMNXeR
- 5rpq/bTpQdFV0n7NnZAjWyN++sc7uXf7mKFMQnvSBo9OgJ5+AoZfqtBz0Bow2mP3DVXwk+bhfr9DXAyJcqNwRglqG0UfZDOr3xGOwmTaDJA07R6giHerJzjrFK2WkfO0xMM8PP4rrcgrYPICfr3ZcTyXB8PE+JQZSzdWe0Txa2KD0bsK85Hu7Fub1yZgbxZWD60S630wGDCjBI+YCftS+P5csC8RxEThJGcX1J5vEcfqoFZJLkMUJobfYARWCYkSAknU36Z3h6YNj3ya/Zufi/YyDwR5wJTY0N/0HUm+RTgXg7vP8zEjpCTKqmFBqPs9uAlXG4cRzGBxH7a0fkxN3KJhVcKVtGKAJ6KOVohICFBjUZePcqjUKO5vs71ro7Tbjfrnt7lIdHVORYthAJF7ME3VgvvGuQZpimIvglSyQXaZx3129mLB+yEsXnNDZa7tWUFDTrh8q2mn/fYw70Bj8D+LElbniX5BLJX6uoTnFTZObsRmrqi5BW+OaFg==
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796260951-30138
+X-HE-Meta: U2FsdGVkX19riegQuHjdl5SV8adfl9BXeeJA/slHfJ6p6zTsQZeX4YOpCWUbzG+ojmq7A+kQn/D1rsLg23FlMaOHTJ42wCc9wF8lqPmNOiAzQIxmxNJKv8kmLQaQQRW7K/URFvl/07x1FWKwXpU6m87dR1hPAtBRnmSGsY3D6iYLzAKVWdZ6b+eL7Ik6E+BCSnTjEjK8RDjOjqxYH+qiOoj2GTABadKb4wx1t/Uu3lxF1hQYSuX3g5lI51u60N9UKkn4JJk36cmTnSrtzxfNd8oC7RewJG7++J00Jc87Fd2c47cL9wxfFKzE1PDaMQDHb2IxvV5k740JKlf4V07wW8Dx1JIavKOGmXMHXJn4JuybqeqZR95c0tVmQb1datFTlZFas5AkUqylbsvwGMqlyAduI3L2zSd/kDNBhgtWohr2DxWPgKPOT1yNdMGU6N6g3UAgwsMZBgLlRee92MZlcRQFHnEdQDBirdoALMHWyLb1h9aMLcwiuMnDK/GUo4BbBaLYNZ1ywrs6KWGApFipt5qnR4/vc3DH+6tZwTq1PbaZfLitoPyIE6LpJwP2RGMfrVPsr8j6vWVpdNf6AaMkpMjiz+jQOUC2n9jFhbB2a8WyghZyaohsgKPhlP1/kVy0TsT58TvYvY1OfH6hDziftxAEakz1o3d2nF5FRUuOCadsorlM1CGrxGupj0qONV0cwlwPvFbVga10Qbbv5iC3avEoDN71F4Fn53spXLb4R1xJ8HLyhRr3XzfqK7IpT2i3Iw9wFNytbxx+1wA39swkoNZ6JCO4kbFjosUAWBwUz86pgtfo5417c1kp8q/ghcdyuHdzGaoXr25NuJSHLuoQkduFdVU/OMJo0KYVRQLIEGzqEdB0PvXrkcyo61uArRWENFSx02B/bbCx1whaqsmoMno+bnKHL+f8ZoEP5meo8PcWCk6/0DRQNZFtvCLLRPxLYMGBaK97ShHCTi5G/va
+ MkoDKLM1
+ OpDo2CVw+QHNNHqv0FB3UmEDcT/BmutR7z5BJQQ8OolGiKib152EZWSTZUUhU9NmhLX5pobToSkC1dydHERR/z4QXpV23fSkyZ/4dkY0zn0YLZBWi5z0i8UXC9c9YqpcSyeKkaKGuCudx96yevZv5k5eW3yuAMhG8bKo9CA9xleO8iQ+wuIfaU8eeQkXq3EsKxkWZJg36fy/2d1PCHEwpV+VuRvQD6WCvdtEE7ASwb5T0FaAMM6B0AMxVchrZEMnBmsIDBxf1GrIgbyeux/EgKT8cb8iSE4ounY7AjWn4bHXH3ucZ0iqA1CL0yYBqMHwLclo0r8q80DEvNAYYTTSjLF8l7YmruayEMhQ3/2BbHLyll5m3ZlIKd9v+annDX+bLFOW62mDeTTs56DCplclUm1glnJ+SIqZx/wHhiC3/cvj4z1alB0+vFNZHPQPO1FxIU5Cc1zWxjBN9sA4G7T90enC37jnjwJfALOr8Zyyv3PDoNYZb3tLdumlksg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,44 +96,86 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ye Liu <liuye@kylinos.cn>
 
-Replace open-coded & ~(align - 1) with the standard ALIGN_DOWN()
-macro, matching the existing ALIGN() usage on the adjacent
-vmalloc_start line. No functional change.
+Extract the repeated pattern of returning a vmap_area to the free
+tree with KASAN shadow release into a pcpu_release_va() helper,
+used by both the recovery and err_free_shadow error paths in
+pcpu_get_vm_areas(). No functional change.
 
 Signed-off-by: Ye Liu <liuye@kylinos.cn>
 ---
- mm/vmalloc.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ mm/vmalloc.c | 38 +++++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index ee722162da7c..56f0bfc3147c 100644
+index 56f0bfc3147c..1f6ef2530e9e 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -5166,13 +5166,13 @@ pvm_find_va_enclose_addr(unsigned long addr)
- static unsigned long
- pvm_determine_end_from_reverse(struct vmap_area **va, unsigned long align)
- {
--	unsigned long vmalloc_end = VMALLOC_END & ~(align - 1);
-+	unsigned long vmalloc_end = ALIGN_DOWN(VMALLOC_END, align);
- 	unsigned long addr;
+@@ -5181,6 +5181,24 @@ pvm_determine_end_from_reverse(struct vmap_area **va, unsigned long align)
+ 	return 0;
+ }
  
- 	if (likely(*va)) {
- 		list_for_each_entry_from_reverse((*va),
- 				&free_vmap_area_list, list) {
--			addr = min((*va)->va_end & ~(align - 1), vmalloc_end);
-+			addr = min(ALIGN_DOWN((*va)->va_end, align), vmalloc_end);
- 			if ((*va)->va_start < addr)
- 				return addr;
- 		}
-@@ -5211,7 +5211,7 @@ struct vm_struct **pcpu_get_vm_areas(const unsigned long *offsets,
- 				     size_t align, gfp_t gfp)
- {
- 	const unsigned long vmalloc_start = ALIGN(VMALLOC_START, align);
--	const unsigned long vmalloc_end = VMALLOC_END & ~(align - 1);
-+	const unsigned long vmalloc_end = ALIGN_DOWN(VMALLOC_END, align);
++/*
++ * Return a vmap_area to the free tree and release its KASAN shadow.
++ * Must be called with free_vmap_area_lock held.
++ */
++static void pcpu_release_va(struct vmap_area *va)
++{
++	unsigned long orig_start = va->va_start;
++	unsigned long orig_end = va->va_end;
++	struct vmap_area *merged;
++
++	merged = merge_or_add_vmap_area_augment(va, &free_vmap_area_root,
++			&free_vmap_area_list);
++	if (merged)
++		kasan_release_vmalloc(orig_start, orig_end,
++				merged->va_start, merged->va_end,
++				KASAN_VMALLOC_PAGE_RANGE | KASAN_VMALLOC_TLB_FLUSH);
++}
++
+ /**
+  * pcpu_get_vm_areas - allocate vmalloc areas for percpu allocator
+  * @offsets: array containing offset of each area
+@@ -5215,7 +5233,7 @@ struct vm_struct **pcpu_get_vm_areas(const unsigned long *offsets,
  	struct vmap_area **vas, *va;
  	struct vm_struct **vms;
  	int area, area2, last_area, term_area;
+-	unsigned long base, start, size, end, last_end, orig_start, orig_end;
++	unsigned long base, start, size, end, last_end;
+ 	bool purged = false;
+ 
+ 	/* verify parameters and allocate data structures */
+@@ -5382,14 +5400,7 @@ struct vm_struct **pcpu_get_vm_areas(const unsigned long *offsets,
+ 	 * and when pcpu_get_vm_areas() is success.
+ 	 */
+ 	while (area--) {
+-		orig_start = vas[area]->va_start;
+-		orig_end = vas[area]->va_end;
+-		va = merge_or_add_vmap_area_augment(vas[area], &free_vmap_area_root,
+-				&free_vmap_area_list);
+-		if (va)
+-			kasan_release_vmalloc(orig_start, orig_end,
+-				va->va_start, va->va_end,
+-				KASAN_VMALLOC_PAGE_RANGE | KASAN_VMALLOC_TLB_FLUSH);
++		pcpu_release_va(vas[area]);
+ 		vas[area] = NULL;
+ 	}
+ 
+@@ -5433,14 +5444,7 @@ struct vm_struct **pcpu_get_vm_areas(const unsigned long *offsets,
+ 	 * being able to tolerate this case.
+ 	 */
+ 	for (area = 0; area < nr_vms; area++) {
+-		orig_start = vas[area]->va_start;
+-		orig_end = vas[area]->va_end;
+-		va = merge_or_add_vmap_area_augment(vas[area], &free_vmap_area_root,
+-				&free_vmap_area_list);
+-		if (va)
+-			kasan_release_vmalloc(orig_start, orig_end,
+-				va->va_start, va->va_end,
+-				KASAN_VMALLOC_PAGE_RANGE | KASAN_VMALLOC_TLB_FLUSH);
++		pcpu_release_va(vas[area]);
+ 		vas[area] = NULL;
+ 		kfree(vms[area]);
+ 	}
 
 -- 
 2.25.1
