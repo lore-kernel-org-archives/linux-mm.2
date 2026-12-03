@@ -1,127 +1,164 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6424606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CAE30606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:50:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjLAa3kf
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm
 Received: by kanga.kvack.org (Postfix)
-	id 926106B00EF; Thu,  3 Dec 2026 05:46:26 -0500 (EST)
+	id E0EFA6B05B2; Thu,  3 Dec 2026 05:50:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8D59F6B05B1; Thu,  3 Dec 2026 05:46:26 -0500 (EST)
+	id DC0506B05B3; Thu,  3 Dec 2026 05:50:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7C4DE6B05B2; Thu,  3 Dec 2026 05:46:26 -0500 (EST)
+	id C886F6B05B4; Thu,  3 Dec 2026 05:50:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5534C6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:46:26 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E7AD0A8054
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:46:25 +0000 (UTC)
-X-FDA: 85502342730.16.826B958
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 05D7080005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:46:23 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=bjLAa3kf;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf30.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 920626B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:50:07 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 20156160610
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:50:07 +0000 (UTC)
+X-FDA: 85502352054.14.0D1BF60
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	by imf21.hostedemail.com (Postfix) with ESMTP id BA52C1C0003
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:50:04 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=IEQ+GkPm;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf21.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796294784;
-	b=p8D3ktOsCfI2mzDWC8fdmecr0M2is6UIO9X+3g/QcLwzaYEfNH3HqYkLkPKt7/3jlZeEhT
-	gIK/bVWHmpkhXUFLC3OGjXgeSEXoYwmRadfdyZTBNiL7nVKUxaWTgGUtKhHrqhVFJl0IDT
-	fd4DxSTCqnuvT4Q3gxbrkDy6qGerIq8=
+	t=1796295004;
+	b=aUbNUsrewJ9p9xk55sElW3w8aKMllK9AFvKI6AsB+AarbK4FF2P2wQmv8xC1q4XP3FAtUP
+	tPWfduPvSeFUzVg29aPVSI08tS/02tED3zgce/7DArNspZxLsTxpLXu2P6+zopBbX578j7
+	Whf2/mYAOwmt3C9iHvOfLcl7XeqVsUA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796294784;
+	s=arc-20220608; t=1796295004;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=su1/ODI56zbEXAtcP0qgMTEmWaJ2D0m+NrbsO1uGMzQ=;
-	b=7f6Z9dlCncxWF89B1nXfP+Xtw6ypiApvSiTYUyjUb8+6sI8c8t2b8IFWu2HTFNCoUN8duT
-	OLQgP59n4I+C9FJSn+MFvt/yANRQ5Mcm6CHMfZPg/7UamouTWjgvp9eYV2Bl4RXq2NnBhW
-	86qtDcZ0uKlNA/GP9t5tyUTQxandboM=
+	bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp9ikj7djOihGEk=;
+	b=geVeTuaEJj8zn5at/DoQyx18GuyDb92uRztAwSAuml/R2URCDvGGwB5hbgH4Jec3UERpMc
+	YHCQ1kZNrFNsLM76JYvE7XzRv3dyM0P4H+9TzMdagVe5jUHHM9TshDxxiF1+PiEtAlBWs3
+	G2NGU/htkrX2EXYxi36ipL9ILvtkQYg=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=bjLAa3kf;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf30.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48dee593f18so13490451f8f.3
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 02:46:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294782; x=1796899582; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=su1/ODI56zbEXAtcP0qgMTEmWaJ2D0m+NrbsO1uGMzQ=;
-        b=bjLAa3kfNP1H1TIzIy4soSJuraNZByiTGF2BMpuu2yykjVMyIYmKnL/8/0zTqCrUiW
-         cfQKIP4gmEJOBuPn5tcrYlbJpXpF9/r188qCpVpDFxzt4wd4n2x6EAVuEAOlwXUCwMue
-         Sl8BWg7OAgj4Gl5oXKNvfosE1MzXZxPI6YFUtS+ZtzxMv5lVH4e3UhG7d8LqBVzTdPFx
-         uC36p8cV4qClDnZcOkgLq2naDeR4AFAdWOKDrkw9yp5IxokpPc4/DJxvg0Cgig8VAT0D
-         8qsbGEq+liYHeZ2/2mz95hzAwfi9xJUBVm0cVsSvivWkbbHQ0JF5aJufahjPWuHbplHL
-         Sy4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294782; x=1796899582;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=su1/ODI56zbEXAtcP0qgMTEmWaJ2D0m+NrbsO1uGMzQ=;
-        b=1vfz8kB1n2noDdf5KCi36N8SheCI8xhYOX5rXWqbi2ZAVaUZbfJVp5qRo/T6F4xkSY
-         i1lau1+fWS3qSrAKJtn6FT0RiaAd5xPwvhe2u5gacy7qwf8BQPUi10vlvBpkhWWgz1yO
-         VTpi7CRMm1AQPHXRoEO/6WxEJOD0hVh3MHHv3z8V6S6uFKhbXNLppQZ53kgkiNNJzgio
-         qf1xc/VVdfO58AO4o7dvmP/AONObULMz1QJetn+JAwJhxQItSoy5vxyckD5NxcFEkn8H
-         NKH5WUyS94vOrqqspDn/RzQgGCmg7pwNhu5qdLEfaFlQz20YAmj5aCgyiHKAoU/cpc/J
-         8iPg==
-X-Forwarded-Encrypted: i=1; AL+hErHEAzGDHEERko8sCi9w6hHsXRGyp/KAy/wYfV2Hi8Bwt1KCBTJ7gXbLcJWQd7rJh3LL2Pq9F2jEdQ==@kvack.org
-X-Gm-Message-State: APuU4Z/J7jTChQezo+uxec2oPHO7AmgiHg2uyBxhnE1MYuxQw6syR/6I
-	R2GJtYNv+yhjAV+aiK8pwIS5eogtvOlGc6+QLCADSajhnBWLRG+wkLas
-X-Gm-Gg: AZFdTZfQ1w5QVHfqEVlnye2HtujCT0xirZVu0prVGOI3C0TnxO+wm0BYGFFScuy36pI
-	JBFKBDujcIonUjFXRFXsrnsDYxVrIqiLRoNNylXHxX4bZbn1JB3Tq9OORAdwAEug6ZBkVtdl/ey
-	wsoswccbqL7A0UWj36fComeLMNiSaexSulcDBmT/mQafDZHfqfuCx2L2Q4nd7t2eJ8dqxIt88Bl
-	oIkNGz77wSksCZ8NlLJfb9ikIaaQjZ0xOq5iLWpvttScizCc0AmM0vE2ykYWkIYHus48u5YF7C7
-	CdDORO7XsnQGp8xnQnEtML77YEh9kmRNEBx6eBvuzgA4cBEEByaKbacCkH8jIAkxnUoXtVbHqVl
-	4EEaZqtSE/swPPjRtn4Kz3HfXH+U4kcLPSb6/uPjUI4pUXx0KdY25F4eaVh7ZCVRJ5uPUOgqZ6b
-	Fu3p0Ccc3Cw1/JiQ2qSUoeQfYEiD7CHQgXox8jL1YrGpn22ylRWT8v26bmWc06axFIPZZodkkPo
-	kJ31/gLqQdzmTpNEa9tFPACeJeYYTMMmb3wYG9hX3p8HncokYOzrDNQZcHRWn7+TI6ucOnoHuTA
-	9Rsndv1n6NzbN4CQ4Tq1Lk/7DAwqzhLNhz2A7NwE5Fh86VQlDQLf+v8=
-X-Received: by 2002:a05:6000:27c9:10b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4abb30b85e2mr62399777f8f.30.1796294782314;
-        Thu, 03 Dec 2026 02:46:22 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm85571553f8f.16.2026.12.03.02.46.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:46:21 -0800 (PST)
-Message-ID: <b8314367-a53e-4d2e-ae1f-03fc70ecd063@gmail.com>
-Date: Thu, 3 Dec 2026 11:46:20 +0100
+	imf21.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=IEQ+GkPm;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf21.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYTPe3167680;
+	Thu, 3 Dec 2026 10:49:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp
+	9ikj7djOihGEk=; b=IEQ+GkPmWQjFjEgTpJzfVaa6TCN6D9tDUMJzIGiUni9/cx
+	uwjyPBBW5TDTjJ3ENcQ7bKN679uGkGyd5/6a9JgpoA814tiUtreinJArUa5ZrWTq
+	UdxJDDaCsOPyPjjOtAXzvaoAtxpZlU7FCuRJ7oFb0QNOrWHdjW1bQ1fqKuuD5Ifo
+	AuJTZE8QyY53ULwIjvNIQycpzgQq4nOefwcnOkq4gxNNtq2fql0bnzdZeH5VzUrs
+	QzmHwMcToNU7gliuQ+9vov+sfl93dw59GG6nKbob6vxn/9J3yDGOZBJqaqmAz3zz
+	k91zHEwYLfqkHSQIKrTQNBti7fB8CHkixHD8wqHg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp66fnk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:49:33 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJMTS1784747;
+	Thu, 3 Dec 2026 10:49:32 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa0wba-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:49:32 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AnS2f49480068
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 10:49:28 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 758D72004D;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C2D620043;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from osiris (unknown [9.68.31.201])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 10:49:27 +0000 (GMT)
+Date: Thu, 3 Dec 2026 11:49:25 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Borislav Petkov <bp@alien8.de>,
+        Brendan Jackman <brendan.jackman@linux.dev>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        David Hildenbrand <david@kernel.org>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Suren Baghdasaryan <surenb@google.com>,
+        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <20261203104925.77590A0b-hca@linux.ibm.com>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/shmem: don't allocate the replacement folio with
- the folio locked
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org
-References: <20261202221938.32846-1-azpijr@gmail.com>
- <58f4b1fc-1a99-4a30-b9b7-347475a2cf4e@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <58f4b1fc-1a99-4a30-b9b7-347475a2cf4e@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: u3mjteqa4znthzdtb4hkamdc6srot3ph
-X-Rspamd-Queue-Id: 05D7080005
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: vt1KbqcP_-wWRcRbmHSaQPwmSCeOhlht
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX10QVg05Jce2n
+ v8Q89xdeslW8LRxw8BcREEijpiL11QbNUq/B9gMOcigVdOSOSCkLmodRuMjS8yvduA3C3TJ3vCw
+ I89tAQhrx17qUHozmyqS/cYepkOm448=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX38rlyWE5i+/d
+ vQuNWgnvAvLFsmMZfvE8MleT3cyVFLC4sQfvK9SVmdJbb9bWXxxVxhEaqvzq78ufPN2FXBsjwKU
+ bFnviAMwZ5c/W18iBn5A8YiQq5xxP0dP2GIjNAXLnYxE3LbmwzG8JsOwXrikHwapBjydZc1GHqA
+ 1pvckxorxLu3RSPqkOKl7E6q2mnqZGukz+yfG/908YV7E5voJmXUz6XsWCNnSB3anmLq4ESaos1
+ rs7HFhEtvPbaSwBLGT4LNhALI+VVxnCGNT4JKZoFfSbDUbHJWgjCjP0WUSqOfjD9qfTwiGDvEmq
+ evqtUD0DSe5eZoiaFwmhhAbX49EHgW9YRa7Pl+9sJPZHpFyiQaIeTeBuyEb6RKQrL9z3jQ3C2Y+
+ 7OEtoijUKV7qw3inCQGQZfPj6yLJfmfvUuGStH1I8ElnRGwm0X84v3MEVFkxDXorAYhU6ARdAxK
+ 9QLGTUvG5BPnq2BmZog==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b11493e cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=J2XX09t26SrUNmF2IVYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: DjOG5fNf1JHKpWnyPRBCUhqIJ_T83M0P
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030042
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: BA52C1C0003
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Stat-Signature: kwfiqx3s7c76ynhtdcx8kaa8pytcwzc3
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796294783-769806
-X-HE-Meta: U2FsdGVkX18GfYgd8DKMaz4FLHpq6W7b2sCXZRbamDXR2PMS/5LyEImqPUZWXtznu3V4x3Abl2eOOIrfrFo7Yc+ug6KzifzU1PQEcjSTFZZmO9ATAhu6vZv9PQqpJUPGNr50QwRLB5xXt2KfdEHxQDp/NLD+oVsHkl74EKRyL5LkQm9yZ+/A06XypTd/fUF3SF9mxgd3mhO42LVPbvzcgUT2o0xPlaRueFSQ0SiSvjPf5K7PLHA4GK/9+uGcy5trT+GYhYjvs0KiXuRLVrhqeSs4s4Q8iktKa5aTi1uBofeHFjE4JY3AKh6iFYqCV+rJpnyYZgbdMJTNweBZVstCu0++BPfZ7MLa66kFul6fb7GX97bxAh6Rnsw8kjdL3j6c00hhlPU23CYZ4wiBIjmvyVhGaZsHGTBMNlGQX/82ZYGAQ0M2sxVMF2D/9UjtAUKeL7DNH9fwEzM3ozDxCAnjy+S9sdqET2uC4vnoCphbGwNTWT+ql3m9RUe/94pegVadSFkctsJnRq9SWxhhD0W0lI11VMYSBbTlysezGqa6I1h0+VfYcWFdzpHZmklLUB0Z+SKZ1wwRcG8qnu2wFWlXw/jaRac8hvDkvYxNtSA0WLz5xpNSYFR4O4UABPFeLwnzzos7XAmP54VPF767hGAQVD9Fsn2E+rsYq+3C4f0q86niaQeDSPFgcAC1zs5FbW21tSW6HrO6bNw3nZvswkaGjj2IQxx5GbG0Mtj0K7m9Gt1umMSs3DLzFrXMXyy+GWlNuupZ8jjKfSg7zUDMe9Q3SZzcg3KleTVSkp33aEuYaaCi34rCmCg2lIMsaBKymR8M1svKV/9iHc/wmmdRXW7UqtznedtBM7GKzLUlVtlRc+9AkPAYjnbRBmaM7CLmlJCn1LxODEBu3ZpJsibOJ58ALqlW1cmT8cSzLDusFdymQM8B9tZVBwS8TBE9F25sDwDJkkVhUxklH3Xp0Rue1j3
- Ye9b5rvn
- zuWoifBy4hG9Z7GvHQ5otzeFmm+zrqkBPdbEPozWQYCDcOKpgXlmQjzpqCgJ8sEMc/fjt97gPDPl6PmO8nhgJCIZNO+kxFz4mKsVd+F9lIbkXoLbzo9S8iSvn6RGIPXQsQqWdtEib+/BqitAFCd0ohOEQPUByrjagVBoMotHmr/o69QYix8VtQVTinI7npkSJiWurgGudR3Cc/xaQnSHJC/1Yz9zBS7i9m57ayXJMRXSNZ/Lviz5s6WJKbOL9l8XSjqBaHDVKDaEQyxrQVzPpW57fzrhSem5agxgo63badz2E5FN+NjDk4DsT78wzRjmAlQI+GY1IDVxK3KPhkwdN2qp44iOx3rv8Qd2oU4k/2aD9Tk+t/GOu8dDlPV/ab5Grc3AIlsgeMCLAdl9TGd/csh9cjsE39W6YuHDxsJBdQC2xLMhf9dddP/9QyVANfcBuLVjtki4aDMjCagPxgO+5wDovBsY1g1ltFBSRzHPRAUC03SVoQ1zLQxelKFnApWNEZswloo7YNSjkhMos5UL2T8BQjWTw0341ukAAArGlh5yqniH9o4RSSLLDfxwFr2iOoZNJJVW8qAGijmzWXF56r9QHr5ltV3L1yuVQVgVtN2Sfhrm8ieBgxzeW1Ztz+fCL8ZqW1nqnohrHYJIrf3/BnoqFOQ==
+X-HE-Tag: 1796295004-220311
+X-HE-Meta: U2FsdGVkX19vZ4gtrBwGvotkqf3mSgXMtGRRFT0OiPpHSlJHO3+DT5XxFRNNvbSQNldUybGx592yO4TSVGXURt7ucLRjFrB3HT34L6F140dG8JJiyU1uTXD0827VoeM5pjOjlyqZrfBbMncyaxK3JmNzhN8dhjFPUc3nPFvGzm1jBlnr9ady5pIJqoCZq3JXPYwR1PLsobpNzgcQ++Wqi59UGBwXkgXdEwfXl7Bi62Dbq7VzAc5tz+RaP90ymgrveVB8gpPlXoWRJEksjVHOW0X/cmvaKrTTcMakOshiutJFGOQ2H3dFa1rf5V7dLtkFySwTcjqHUNYkB8Cuwk7Lik0dhlAwywhMYyHN0RHwTAtHX04OKjI84pmnxwOAwNJiq1o2kBqX/D2XnpMFmvA9s0oHIORs/JDkaS0Q5hLh7Vk7gY+I4qk/A3B9oXeyJnwxJnceSINV+3TaQWAVxIaykXIoXfqjHpz6asVhzOvvPtA6yVA8jPrydjhJvF2oRp/iGvk9V36Y8btSoHwn6Hp0BxL2ga/R5eKh2RFXMUMzOvkUSaP+91nY2hTwlp1YGHMHt33slb3DMESScW9rrnyndH31qmFzl0Giq7QRIffJLyVjsgtEHaTqN9YLRhFWEsqeA65DFCSExUgenc/e2olJds4Y2/fwMzQLB0F02/yaTd6wOJRuGKe1t+pT25/e1PbYcO7fUts2S6YC6JjEs8EFNbzOlWbVaj4XbJ/DLbt9zp8Fu0xbGVJTRzFSP2QoVe+MBc2I97jzGO/digA8tx7wOeeQeQNePQZqG8pTZqdmxGudeJ7C21tcJWyj6lmouGgiPZAjUJtqP08mvJ5R8lFSNXUwoNpc3HHEvRX7+qaoZ3s1b3e023YaI8nkLwyr7YBGwUDkNzbii/AyCtn8zkBtJmVu9RFOl8GlMNOOI61MufcASZGOOIpMqBwdOuO2/pLAsjaADMPvPjfif71r8Xh
+ iOYVCnsW
+ WP44meHP4bbGMya53Kxwgbq98A+YBnAvT6QsKiRIAcOtAaRSKDLMU7vmCQMBA/g/Ag3abrv0mYqfxSYv+DMdzHI4QadGEFNJSfCQr05tA2iz/n62aUeJ2wTbEmbf6QpHrTBRg4hRPtU4EvDIuRPe78wcEzqnIw/JnhKoIaZoJMBNZHiuI2pKO5dUd0nEPYbnKsPVDyx4xfcGxiWCW6nZTS8WQsRBKUqX6t+ZpTMcbmkVcjUmVNTCc2L2y9eTjDY7uwynzD6Aico2O+pltBz35gNuqCc6mljvfy1j0GB6a1++Iujx5lV6rQuR6Ok7vHhgbZZKaJB4diWmDGUR2+BfLN3o45E9yEevJdvpE2+GtoWsWcpPTzFG8a8i5tmrRYxLwyStmDLcQhYLdIOAZwDJrrRYflNkDx/NuFoW+NymFJU+zZnxNHiNUEoFZAED6h29pLePz+E9aQVNzt63YBK01gm0Wofw/S29Rq/wHRO3wIkWlG8xu8zitYJv9NXGGI4gP8RMP
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,38 +167,90 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 9:39 AM, David Hildenbrand (Arm) wrote:
->> @@ -2636,6 +2639,9 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
->>  		index = round_down(index, nr_pages);
->>  	}
->>  
->> +	if (shmem_should_replace_folio(folio, gfp))
+On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> inittext section writable").
 > 
-> Can we cache the result and reuse below?
+> Remove it.
 > 
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> ---
+>  arch/s390/include/asm/set_memory.h | 1 -
+>  1 file changed, 1 deletion(-)
 
-sure, will do in v3.
+I'd rather keep it, since it would be useful for execmem_force_rw(), which
+is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+set_memory_rwnx().
 
-> Or even better, check for "new" below instead of shmem_should_replace_folio(). I
-> think that then nicely matches the "new = NULL;"
-> 
-> That means we would move the
-> 
-> 	if (!new)
-> 		return -ENOMEM;
-> 
-> out of shmem_replace_folio() here.
-> 
-> Is there something that would prevent that?
-> 
-> Would look cleaner to me.
-> 
-> 
+set_memory*() calls are quite expensive on s390 (I guess that's true for all
+architectures). Collapsing calls doesn't seem to be the worst idea.
 
-yes, that's the early -ENOMEM from v1, it skips the swap entry checks
-Baolin pointed out..
+Something like the below maybe?
 
--- 
-cheers,
-jose a. p-a
+diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
+index b453dd2d6a8e..580d81324e82 100644
+--- a/arch/s390/include/asm/set_memory.h
++++ b/arch/s390/include/asm/set_memory.h
+@@ -23,6 +23,7 @@ enum {
+ int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
+ 
+ #define set_memory_rox set_memory_rox
++#define set_memory_rwnx set_memory_rwnx
+ 
+ /*
+  * Generate two variants of each set_memory() function:
+diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+index 27c32fbabfec..0bbdb63a406d 100644
+--- a/include/linux/set_memory.h
++++ b/include/linux/set_memory.h
+@@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
+ }
+ #endif
+ 
++#ifndef set_memory_rwnx
++/**
++ * set_memory_rwnx - make a kernel mapping writable and non-executable
++ * @addr: page aligned start of the kernel virtual address range
++ * @numpages: number of pages in the range
++ *
++ * The mapping is made non-executable before it is made writable so that it is
++ * never writable and executable at the same time. A failure may leave the range
++ * non-executable but not writable.
++ *
++ * Flushes the TLB for the range.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++static inline int set_memory_rwnx(unsigned long addr, int numpages)
++{
++	int ret = set_memory_nx(addr, numpages);
++
++	if (ret)
++		return ret;
++	return set_memory_rw(addr, numpages);
++}
++#endif
++
+ #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
+ /**
+  * set_direct_map_invalid_noflush - remove pages from the direct map
+diff --git a/mm/execmem.c b/mm/execmem.c
+index 349cadd87486..16d795097878 100644
+--- a/mm/execmem.c
++++ b/mm/execmem.c
+@@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
+ {
+ 	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
+ 	unsigned long addr = (unsigned long)ptr;
+-	int ret;
+ 
+-	ret = set_memory_nx(addr, nr);
+-	if (ret)
+-		return ret;
+-
+-	return set_memory_rw(addr, nr);
++	return set_memory_rwnx(addr, nr);
+ }
+ 
+ int execmem_restore_rox(void *ptr, size_t size)
 
