@@ -1,98 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FCA0606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:09:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3F2D606A339
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:13:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSYDLjep
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XHbe0hKq
 Received: by kanga.kvack.org (Postfix)
-	id 404006B05B3; Thu,  3 Dec 2026 06:09:58 -0500 (EST)
+	id 25E9E6B05B5; Thu,  3 Dec 2026 06:13:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3B4166B05B4; Thu,  3 Dec 2026 06:09:58 -0500 (EST)
+	id 236136B05B6; Thu,  3 Dec 2026 06:13:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 27C816B05B5; Thu,  3 Dec 2026 06:09:58 -0500 (EST)
+	id 14CC86B05B7; Thu,  3 Dec 2026 06:13:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E1DD16B05B3
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:09:57 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6DF03A065D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:09:57 +0000 (UTC)
-X-FDA: 85502402034.16.79094A7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id D23048000C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:09:55 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hSYDLjep;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E968F6B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:13:58 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8236A1C0F87
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:13:58 +0000 (UTC)
+X-FDA: 85502412156.26.E1BEC57
+Received: from mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 4B4BBC0003
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:13:56 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=XHbe0hKq;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf22.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.102 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796296195;
-	b=8gZU1iylj3YnnGNX/dcZLOwIV1BbxKzIzCwHwna3jrHTdRyo0gh/5MHzswQsNOdKMDzDze
-	Vwon54MT+BqeyJZiLD6BLB4WKd6xIMIZAMkJRkADzYPruZkONsMdsSuF05JEggqvh8l5H/
-	J4jc4yp4qa/lOWngxdPq0rgleHtuYk4=
+	t=1796296436;
+	b=H3ta34MiVY+0VrXYnp0UIE3vXpJ0m6bZnNwBBQTZZbXIqBVy13gGKDGwuoobATU5L8MYoJ
+	AWHI42Ctxhq9dODUGhPVGxbvrqSEyNaeq7mE4rZ3lYgLq54y7erH7EacnPgddnkTvXesJ4
+	bNZB16xd98Sn9s6zmFuqHIFrV+v0//I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796296195;
+	s=arc-20220608; t=1796296436;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y5aFVciITNA2J0MuwDodPNKbItQpQQTSEYxu707X9HU=;
-	b=eaZo6FLX1HlBUB2BrO4VKediCju/wXX4lBMp3y163Pv/ClUw57oZuHVSRzL/2ULWWmaAkD
-	c3OrZnv7BwPW9T+P/hOJySNeNTa1HwbWPNv/vDcI29Kwe0f6vKpfDnZTX35M81vXYGSQE1
-	HtqkrQzOkxOq/j3ZuobQwM+IWraPucI=
+	bh=T0pTszg9cQCQ6HBtSu6QtN/qiFdANbTWtds4Cqhj8SY=;
+	b=k7f2SThBLy7BONfXlJWUKfqxorVLKa+B/9RSSaOiCh80PMLEgTDONtKACidJvjZdoyl4pg
+	CGAzlVCDHAZgPGEyDmCzzjIjoZRlHZZGYP6pnBnf5KVGfoIbGuvsXYv7XlbdTsiPh1AHLx
+	PPzq6LUXgKxjmkGCGVI0CIe7v9qgxbU=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hSYDLjep;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6951D61E5D;
-	Thu,  3 Dec 2026 11:09:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16E931F000C1;
-	Thu,  3 Dec 2026 11:09:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296195;
-	bh=y5aFVciITNA2J0MuwDodPNKbItQpQQTSEYxu707X9HU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hSYDLjepwbKMWQGTb5kN3Ya31BF4AjkP8xNRNloIs57aenQ+jn2kU/AuGZe+/jwSe
-	 ZEZVYPlk6uDbdYRHgjhGn3yvDycKD2S8nZcyUMC8Ydc+3cJPPjMyGFHOzSKzRBQuCM
-	 SUjf1f0TAtkUGrKfKWEBABYQ85pXmZY1loXg7AcLpvKTpJK9p3Oh8nZrnzntFtjvBx
-	 tBstYrwt7JW/zO0je6bJEiDja0zP9/fGjmbqbUy06tXa4mk4YlpmA7Yo72s3uDAv6H
-	 CwjTtF8av/CVnOiNGTO2XCyEnjehZPsBjg9fCASgDeiw5P8t/OS8F4TgAoUy+HAPcC
-	 JC+2eSG73f/cQ==
-Date: Thu, 3 Dec 2026 13:09:47 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: me@amir.fyi
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>, netdev@vger.kernel.org,
-	linux-mm@kvack.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=XHbe0hKq;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf22.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.102 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=T0pTszg9cQCQ6HBtSu6QtN/qiFdANbTWtds4Cqhj8SY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796296434; v=1; x=1796901234;
+ b=XHbe0hKqJ/z2hxrJIT6XL6NdITu6ohAYHPiPbNyBV5x7Y7qnXEQyl/EYpB3utIbsvA6+xMvx
+ EXgqvwLn/pd42vaa4S4/+E4nIIfwHRk7/qUsn2uv18pDyqgWtuVgy4qKZT2acFzWx5/Oei4cQQR
+ m611eRTdXLH/YapxcwCVFvAk=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 1a19c0dc4923c78c;
+	Thu, 03 Dec 2026 11:13:54 +0000
+X-Mizu-Trace-ID: 1a19c0dc4923c78c
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
 Subject: Re: [PATCH net v2] tcp: avoid table_perturb overflow on single node
  hosts
-Message-ID: <axFN-7lcSvotpJ2H@kernel.org>
-References: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+From: Muchun Song <muchun.song@linux.dev>
 In-Reply-To: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
-X-Stat-Signature: 1mxqc1bgdz7cxexnztn3ro319ojp4x9b
-X-Rspamd-Queue-Id: D23048000C
+Date: Thu, 3 Dec 2026 19:13:34 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ netdev@vger.kernel.org,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <5973F1BE-2789-412E-A333-920F7B1C7515@linux.dev>
+References: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+To: me@amir.fyi
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 4B4BBC0003
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796296195-653457
-X-HE-Meta: U2FsdGVkX1//uUmcC43PjeMugyEvOQnwV8ZXlD/6k0eGP6EFPHlj56OA+GI6MZ/8Xua5O2+z/z+MzupMhnj+KhAGQRF5DSRTXOhs/FAn5OCFuLc9bkx24yyKwx7KOXVqXQ9uDrLHBJztWZA2nWokWpTvBVjYcUGq1D3pyVxUBaJewn60NEn1WkWdgGOgVYwqppyv4aCw9lDpQi+WFh1LcmzGlva2wGM5VkKY1mUbnR5dPirtTwyM4vFm9iEsMg7aIn3TRfRYCPG4o/QO2KtBNMe09pQ7CefotCk7loN9CTDKQbDB0hYey6CU470ApQcOXxMhDbimzdzfJoKNtWp3z+L79L1uyK4dw2KSdKVPbt2niqKdO23gdzxAm9l+2tvHOe7cdRdugPCBvHEmksG718OsvpVRX6oQlPkgkGPwnwfXNZmPvabhZaKO8s1P2mMM6kM0qHlLiju0/JLCj+m4gQKndFp0kFJMlfovkd/FNdvA7NKooghRzltK0CWfiOhIJcFSkgEx4qKORXBuhzidmrk4jYliHjJJKjKtgytfcO3WdWu/Ge7YlVV2c/3EGtcg+6sRWOJ1NwgG87mqZXnwD9CowOcBwot/XxBCmXdDEv4LETv0dP0mUDklCnfF3j3as3AB5v2FfYnpqsciZTclIUqNuTmOsJ86isEhj9VvjqDnYQqghx9iNUv8g81EzP4/V4/pUDYNZEDvjvTlAlc3bgJ6UxIunSifDaAnsIQGy/J1lIfaZ5sjswlj7dfMRjPvwziN1nyijGFnciZuz2EfRuPl7VacT5DNHB0nagJW1vMozmCeNzK74vKeOw83ZPd2i/QwJDv0LOgXbldCeF7xRm78SGXacCxRnDzqtxBCNCOJRRs6xG4gPh7jmjMowurjc3ew/TTR/6vx33Y6+rgnBXLsevGjxv84dp8XLR3GQnAqf3/c0mVHpeGpjEpJxOJcu/G3vcevGfnxmfkADcj
- I2rGC2C0
- GhGLMSV+UPl1dnC7o2aidKW+PGdttAXgOPB2iSQmSjLjjAeqmUGr/ZH/O15MfJgdUcUqrNp+k7Cmv55mTyR+6gfLmemNUvpdsq80NF3mna8DBT5llX0C75FYmshErR8MTFEzthMZjv/944scafpCQrF2pVBC6nEc5F4VR8pfIz2tsz3HQyVGSJKBzUfy+a0F4LtXvgfw7IjFSQvudKRpO8nyAHuwbYy9IJtDeaNaS2fy7jSHBtqyrQWRDkEYJDoxaCVb6Hyjb4Z4cQOeVYk9nTKdPg0QVHNg5QpuuyjoUKQ9p0j65SnNQFJPxRyWzxrdzXv5Q5mJrJwWQgP7Lqvjo2/kyJshMsaGBGH47LkK7Uy5R9mEEHaylODPpHZhS1dNNJV8O5cv8CqyUk6+QXDuNL9yKvTko8GJjzeh+anI5sKW0h/HA2u1MA3wbmNrVavr8KX8LWoRB+0xYg0wo6edTexUvTgh0fH7kMjtJ1q8ANgyHeruAVgvOXUcjekZDq4dx6aCGpafaecF4UtphJQP8RbmzrNpzGw1FsdTLYssMWPzcGUlUvPmq2EXWsc6/ftTK0BpPXV+jFU4rbu5WuGRKWeg23JsKUMR2o5QV306nDVkuGBjQf6kFdDT/ZD/mAqPZ9cTmK81czGjClCKVHxwUeKTkag==
+X-Stat-Signature: tutx1aa89zhwxmkbwthqza858dng9fgm
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796296436-629165
+X-HE-Meta: U2FsdGVkX1/d2KqcKBTeQFbLXp5Y+ZE49mXff7M1oofQ8D+E2UV0Mc96BaDIEg9L+HqmWOLCfPO1lP8teIhq7R3/NEEex46TOtY+idJqNmxlkUc45SMAmmTCNHOidrwuupfPSGLp3N4OwGgL6uvrIEobUrOsY7K30xZdsQBkOMFHogEn4SiS8WI954MquCnmgVmszRNSYuY2r5lnopyL6NMN35keqX/QF3zFx3jJlvFUoX7v10j0sex6zi0VAQSjNkvq6WEzeE1w6jvLua7mcW2mwP1EfJscyrrZaJG34XB9ZWhkiGnq9Tiv/BJYoBi2iX4sz+r5Edc//2rzw9A2z5ZoYSmg5+ozhrnHNGc5txkIyCbZ7bTmixgXz9Scw9k8GT6ioS+u349FvRRD1s9v/K577OCK9lnuglTtB0gWhq7idN4ttnbRjGF2ZwVB9alnhCP2CfbmYDU+zP5QpXMZR3LwdTnzlWgCt8w7hkkBAtndSq1eqdd2OQR9tH9E9dhVgRQk1sKTMf1qTVE/y/Stcyp7hgvH2XbVGCZkhyt/RcaHdThGeVOym40uWhQi2MY+uBXL30ODjDo5W/+OMxN0JgGUequHRoI68zly9KgJ87a3bOTV/QBLzDmRK70idqzTFjCEon0Lac9q5iqs6OFHYTQwsPVsjwwDDZZoGQiMjOqxxA1NmhoyNafjryXAiuYvQejKDJolIN59rOC8mmBTqVyFV0kyfq06atfRbt5LHPLc2ycqM9R58KJeUX+cLMbMSMtXtz+OY0uZcfbTiTgyyn48ztaKaCsEf8c/3/I/r+g3SlOl+kWyErHTXvyHPGcSi2Ric4B/1C3Q8EwH1d8lnrZ6iPwmOBI+bl/lOsIjUDNeQ3FmAj6Zl5y6blzgk8TmVlZA9H213lrG7CWz+4oRV6HSu3jno/fmp4SEGS/Hl6s1JsQ9cIjeBVXtNyBibontjsQiaWWa00AxAb5DFqU
+ QrycoJus
+ hp87eZApM0D1HGUWni9k+lu3P/UDfhpzgCzPCuGIsaM3T4Sof28m3xawmyiVgVRwrKGeVcy3PEp8aEPFThP+TsXRGNf0/VhuuiL5bkWqw+kyxB8Ut0GOzRlSkBLoBRp777IQQd6O7CEw1AYeYK1JC3NqWseEo3HLML0kCXBWrZJPBi1l7HqDcAZg7hUc1vSmhJKjZTY2CuT5JE2fRzSw6K3g+henGGE4GDqj8tHBh+xFZGgPLyQIqL8raPCVCLja+KL5ONobRr/8Z430krEl8Qve/bW9KSnu1ddSStYu0YJ2uWpd8iyKf0X/adLa3s+8/D8dL+AH1HeB4rSI3Sp48uQSiELLrQznRwO76PIUQuQSv2OVPOR08uoDaYt1Fo042UvSM4wivmIOQvtGwJ4dnZUTYnsB7DFXGsmhKmtwG+rLIgP5mMEjN9b3oqT3nNmC8HE5NSCAurGuIBnukx1QYrncnUAt1ekyLaFFTkBU8xGfmnnfqBKp3U8uYOsq+tgPU7OFmZ61m87VU6fb8EZx3QYMr0M+SbNWiyB9ST1oB2etLFqYlHqFmvHLYYpEX+hkQnuQFjLovoIgcNiU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,99 +105,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 07:35:03PM +0000, Amir Hosseini via B4 Relay wrote:
+
+
+> On Dec 3, 2026, at 03:35, Amir Hosseini via B4 Relay =
+<devnull+me.amir.fyi@kernel.org> wrote:
+>=20
 > From: Amir Hosseini <me@amir.fyi>
-> 
+>=20
 > Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
 > allocate table_perturb"), table_perturb comes from
-> alloc_large_system_hash(). On 64-bit hosts with more than one node with
+> alloc_large_system_hash(). On 64-bit hosts with more than one node =
+with
 > memory, hashdist is set and the table comes from vmalloc_huge().
 > Everywhere else it needs one contiguous 256KB block.
-> 
+>=20
 > When that block isn't there, for example after many HugeTLB pages were
 > reserved at boot, alloc_large_system_hash() retries with smaller sizes
 > and ignores low_limit. The caller is never told. __inet_hash_connect()
 > still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
 > writes past the end of the table.
-> 
-> I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
-> to fail just this allocation. The table was halved to 32768 entries and
+>=20
+> I hit this on a single node QEMU guest with KASAN, using =
+fail_page_alloc
+> to fail just this allocation. The table was halved to 32768 entries =
+and
 > the kernel crashed on the first connect().
-> 
+>=20
 > Switch to kvmalloc_array(). If a contiguous block is free, the table
 > comes from the linear map. If not, kvmalloc_array() falls back to
 > vmalloc(). Either way the table keeps its full size.
-> 
+>=20
 > kvmalloc_array() was also proposed in 2022, but
-> alloc_large_system_hash() was picked because it spread the table across
-> NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
-> large order pages from buddy allocator"). Now vmalloc() takes the whole
+> alloc_large_system_hash() was picked because it spread the table =
+across
+> NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: =
+request
+> large order pages from buddy allocator"). Now vmalloc() takes the =
+whole
 > table as one block from one node when it can, and only spreads the
 > pages when there is no such block. That is the same case where
 > kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
-> 
-> Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
+>=20
+> Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate =
+table_perturb")
 > Cc: stable@vger.kernel.org
 > Suggested-by: Mike Rapoport <rppt@kernel.org>
 > Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
 > Assisted-by: Claude:claude-opus-5-5
 > Signed-off-by: Amir Hosseini <me@amir.fyi>
 
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> ---
-> I also tried a 2 node guest. When I forced vmalloc() to use smaller
-> blocks, the table was split evenly across both nodes.
-> 
-> The low_limit loop itself is fixed in a separate mm patch [1]. The 2022
-> discussion where alloc_large_system_hash() was picked is in [2].
-> 
-> [1] https://lore.kernel.org/all/20261202-mm-hash-low-limit-v2-1-44a8d2426acd@amir.fyi/
-> [2] https://lore.kernel.org/all/CANn89iKeOfDNmy0zPWHctuUQMb4UTiGxza9j3QVMsjuXFmeuhQ@mail.gmail.com/
-> ---
-> Changes in v2:
-> - Drop the NUMA branch, use kvmalloc_array() everywhere (Mike)
-> - Explain why NUMA hosts keep the same spreading
-> - Say that alloc_large_system_hash() ignores low_limit, and fix the
->   hashdist wording (Mike)
-> - Link to v1: https://patch.msgid.link/20261201-tcp-perturb-kvmalloc-v1-1-deee7c745fa3@amir.fyi
-> ---
->  net/ipv4/inet_hashtables.c | 10 ++++------
->  1 file changed, 4 insertions(+), 6 deletions(-)
-> 
-> diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-> index 860145d810ed..59507d78b42f 100644
-> --- a/net/ipv4/inet_hashtables.c
-> +++ b/net/ipv4/inet_hashtables.c
-> @@ -1310,12 +1310,10 @@ void __init inet_hashinfo2_init(struct inet_hashinfo *h, const char *name,
->  	}
->  
->  	/* this one is used for source ports of outgoing connections */
-> -	table_perturb = alloc_large_system_hash("Table-perturb",
-> -						sizeof(*table_perturb),
-> -						INET_TABLE_PERTURB_SIZE,
-> -						0, 0, NULL, NULL,
-> -						INET_TABLE_PERTURB_SIZE,
-> -						INET_TABLE_PERTURB_SIZE);
-> +	table_perturb = kvmalloc_array(INET_TABLE_PERTURB_SIZE,
-> +				       sizeof(*table_perturb), GFP_KERNEL);
-> +	if (!table_perturb)
-> +		panic("TCP: failed to alloc table_perturb");
->  }
->  
->  int inet_ehash_locks_alloc(struct inet_hashinfo *hashinfo)
-> 
-> ---
-> base-commit: b6c8f45ed340f00bf2004d407cf7316fe3e24c48
-> change-id: 20261201-tcp-perturb-kvmalloc-2e3de54b992b
-> 
-> Best regards,
-> --  
-> Amir Hosseini <me@amir.fyi>
-> 
-> 
+Thanks.
 
--- 
-Sincerely yours,
-Mike.
 
