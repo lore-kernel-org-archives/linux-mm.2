@@ -1,111 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 434B8606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 714F6606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nNkRLNAf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcJLe2oV
 Received: by kanga.kvack.org (Postfix)
-	id 9417F6B05D7; Thu,  3 Dec 2026 10:17:37 -0500 (EST)
+	id 48B796B05B1; Thu,  3 Dec 2026 10:19:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F1AD6B05D8; Thu,  3 Dec 2026 10:17:37 -0500 (EST)
+	id 43CBE6B05B3; Thu,  3 Dec 2026 10:19:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 806EE6B05D9; Thu,  3 Dec 2026 10:17:37 -0500 (EST)
+	id 3797F6B05B4; Thu,  3 Dec 2026 10:19:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A63A6B05D7
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:17:37 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8EF614070D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:17:27 +0000 (UTC)
-X-FDA: 85503025734.06.9AD49C1
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 472A24000F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:17:25 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=nNkRLNAf;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf12.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
+	by kanga.kvack.org (Postfix) with ESMTP id C34466B05B1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:19:55 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5702940757
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:19:55 +0000 (UTC)
+X-FDA: 85503031950.29.DFBFF8D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id B47A7140007
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:19:53 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hcJLe2oV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796311045;
-	b=PUaPTAGAGLDoFpShDzAG601hRVK5lF8iMPkT/9nEdgjG9Dc60qvbfrM57LVdlSCVb6aizp
-	FV6zvtS/fckbsdGzx4I0Ycu/2jNT12Tuy7QooT+Kjx01ahARK3jbn01RESJ7z/P71XHy+O
-	3yjnLNYfIuhYMq+kgGDAhTlQZDMFDd0=
+	t=1796311193;
+	b=3uEA5UZbEYwZi4noYBLqCQtb+KB206qBZyCraZZps/hv+xEpWRzn2lewmVHbWPJfbofGE6
+	uTeMm1wozKAylcSPvw/8yl6HMv86Rgu+5Db0OXcAku7ZW0ngbbrzqzVpsGLQ0JMixglXzr
+	ckDGN0IEa1zvHzk3xENVN8N1Dkur1Do=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796311045;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=LPh3mJwwXLdpNGDhGXvM9yTVAdBUBkJxhkyXb0b5Y9g=;
-	b=LA3N/7lITnKUgugxEqTuLcIHp9Ycv8F/y0cngpih1VGLY0boQ4/xGd+m1U34j26AMuy6Dx
-	M3tNx93bDdexRMayQsds/eEQl/fhThJzp2ttuNH/bqIJvkbBMHQsafYjHCOm+8EjepunmQ
-	Vl+7KEf9vf0ZU20Selv9pPad3GNlo0k=
+	s=arc-20220608; t=1796311193;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=aa3IGw18Y9hCzq9PKWLFg96ZuZcYLo+PZneSD3C28OQ=;
+	b=nLrOhZwA7y3CsS6VqIJzPMsvaR0FCK8SOMETBt+uwxe9qpVenDghSlNCZg/EuIcejzS869
+	SngU+vZM4miZvVWlMgYmD3/lrS7yzVegVA83zKuRMiqGEC7B6n+aSTXbX2i+0VNkUd+Vwh
+	9DQ2/9WupMWjcsu1rrCLWgGtnwhDSf0=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=nNkRLNAf;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf12.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4710C497;
-	Thu,  3 Dec 2026 07:17:21 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 93F243F7D8;
-	Thu,  3 Dec 2026 07:17:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796311044; bh=7CUWInWq1TGzmw2MFK7HC78en+eqjRdTC9q53Rc430o=;
-	h=From:Subject:Date:To:Cc:From;
-	b=nNkRLNAfwRdUCBLT5T7uKtHMcnX4IWc5y3Eefy8kS/un5AFLSsYlywlO0EiI6CaXU
-	 of02+0/6dBdpD2yiU5GmLKCBV1u+N7UUPDDbX1roDl+wbGCDc9EUabQpt70zM1KGas
-	 QrERwG/lPKshX5y/oc7uVpSXd7oFxS+1NyyAI/70=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: [PATCH 0/3] mm: gup: handle fault retries in __mm_populate()
-Date: Thu, 03 Dec 2026 15:17:16 +0000
-Message-Id: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPyHEWsC/4WNWw6CMBBFt0Lm25opSgG/3IchBMtUJrGPtEg0h
- L1b2YCf5yT33BUSRaYEl2KFSAsn9i6DPBSgp8E9SPCYGUoslSxRCnaGHc/UW9sHH17PYSahRlW
- 1pxZVW42QpyGS4feevXWZJ06zj5/9ZZE/+ye4SIGiQY1nU9d3bMx1iPaovYVu27YvMjhAUbYAA
- AA=
-To: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, Jan Kara <jack@suse.cz>, 
- Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>
-Cc: David Hildenbrand <david@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Harrison Crosse <harrison@crosse.dev>, Yeoreum Yun <yeoreum.yun@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1911; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=7CUWInWq1TGzmw2MFK7HC78en+eqjRdTC9q53Rc430o=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrEYf/c1mgVFpDAKgZpD1z7EtFn7zZOWqddIlnb
- qrywyYd5m6JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaxGH/wAKCRBt1cPRWsUx
- My23C/4k1OfTWSS5scd96EVPuL66Q2832xv0XhklCMbhPps1bhpZA3dwC8I2zQEmXJXt/J1jtu6
- xDRgclbdAdH0kptqrTuzUG2LdBUVtsLoEzErpTix5t1K8ehtiwj9tAd/W3S31WlEAtVP/uJcDe/
- kN6lbBUfIIIW6UGcC5/X/Lzmftp1NIeVG1JoOC0L7s415tECCa+o//f8Y1z0f0OE3m89IUh+bKY
- pfp5tvVrtOqwHcQUujXEqwuV9YD58Xy8D0OR3sS9WYOJORI47Rj/+jyM84G+u8QZx9nzaSfX2ou
- A6QEPpZqZbm1Jh+rRVpsQMnaXR+CG+Dije8yWIu58Jth/61Bz3HLfIh335WCZSjBLWpxp3ray7W
- TOtuiiK2P7fRB6bz2zQ5afrGuBWuZmjHl9/Kc4xUbJ+RyjxrLjAolC2ssg0L0Un/V7Nix1RLxXT
- eoDcBFsoKKzWnQvdPgCPXdHdoDTqgbfnUB3yfD51Fvb7jcTk+AU1c+CHu+NmVcarNd/MY=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Stat-Signature: 4b76c5k8dpin73b83fjzso9tdo96tgft
-X-Rspamd-Queue-Id: 472A24000F
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hcJLe2oV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DC5EC434BB;
+	Thu,  3 Dec 2026 15:19:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D40B1F000C1;
+	Thu,  3 Dec 2026 15:19:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796311192;
+	bh=aa3IGw18Y9hCzq9PKWLFg96ZuZcYLo+PZneSD3C28OQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hcJLe2oVFM4Gtkfy+vQ/tweYbvWI09mInZc1FNXP/cAFIvb0urktCdluCeIBqRPNT
+	 2zHXOo3BZ/TRP4R1sDnGrtooSf8yW9eu9c7Tqi+Rb54dq6ZONEM5PXVnwCFdSnUP0C
+	 PslN8zohrZ/KyBbL077ZLzn2d74S3xR7R3GS/RzNWZXW0UxghtvAsJG3yfETI6pBCn
+	 XHYa6rcyVky/H3WCgb3dNjSQ2ALhc1/U9LzJF6aWHWq5zZnjZB4vOpETaUoCrP9koo
+	 xcC1zrBgrM6uPQivKHx6h+xctbXibFUZB6xVx0xcD6XzFltG71ojqlWZK2Stxn/Ige
+	 i5zxluNnL7SNA==
+Message-ID: <sashiko-outbox-248095@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] mm/damon/tests/core-kunit: drop
+ apply_scheme()-internal filter tests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Brendan Higgins" <brendan.higgins@linux.dev>, "David Gow" <davidgow@davidgow.net>, damon@lists.linux.dev, kunit-dev@googlegroups.com, linux-mm@kvack.org
+In-Reply-To: <20261203150821.730276-2-sj@kernel.org>
+References: <20261203150821.730276-1-sj@kernel.org>
+ <20261203150821.730276-2-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:19:51 +0000
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: B47A7140007
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 87ex7ik33bnsauz7979s9a1nfy3ipuwd
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796311045-619447
-X-HE-Meta: U2FsdGVkX1+9L/tq3Ib5mPAGTplhKLeKYe70MgoKKKxBVoAtAJGjbWQ+rRrW1DRxIjr5s+3KV1vOGOwQy3KWOzOrrHkU/vy061ycCbD6oL5JCLGaBuhVhdEQ59PLcXlXwlYEvXcDAK2/laMwNAsegrZ3nqyUUaZiukHg0X0mM2ijhlPkg0JSDMlWjeL6ZD8NMwpDKwUSfyox5HaJu1Qx8qMbGxoiLRjU1FvkrGS+giU8Eydd0vl3PTmfzRXvRQ2fE+J0O4XglfB/G9a+RFl9Yi5cyqMRQHmKKurmMfcetftz9LI97L6sTGJP1AqXN+O9NXKhyYVS3hPxeVxL+uEA/EErGp4BthSYcnNB5jtiqw5TlHjUzQyOkEVYePBU+qyESVeaZBk3tk5fhimn+8qook8vK+SipV0/8rCfzDQDZxKNHNwK3o5FMyG8nYiMBsa4uWpR3uI5EutJpng5p9hJ0ILPvlj3jKXvS+1KKXAOqy64mNCGxTHPT54rg8ie+5mOJUTJIEVuBT/R9kCUAEDouW2aVLdJ90UBEUUa9a17PjFRHebrVE3J8xNMS//E1qiTmFXRzfGjQazh3MTopspdwslPBM6T+GEIPBMngYTBT6kUnS1klF8GUQqZVcVsbLLsrfKC+zNFReSXzsCR3332hWJqi59ef5A3RFeaP94yXcSQtRtyLhw4N7cMq/jMI5soYFonZowB6II9A7LGcAWmRuUpiW+T8gJ26c92Sr0P0ydSxc6FmnL/Eb+Y3FJ8ZEtZt5XYGOvcc1w5xJUtLc9QYKKbYXdsHPf037O18eHyjeJ8chBnDWrhXGvXnivFCADzRy4TVFvL+BvHxdMCwpDZFzAoRb6YyRPOa06bJWgFkJqA80zAf2q7hbY0vQTTaAtOsAO5PMQyZcx70Qdumql7Cc/HnvhJX2BsRq8w3wGysxeAlWn3vFb0bT9jURW3+mW7PThywYNn59gcMsuwcYv
- GGfcN6vy
- 7N7rX8kut62Zlm5L3Hv7xlUPhG9EubeFKT5UvfIGcwDfJgmpEhkPA8DQjZLlOB2YfzXnJhfZzysA9pu95GLp9QaV+fQjSQIN1t2n6Wx270eaMyghZ5LRHHDIlrAMoJ8wHVT8uwQlYU2GCeNT7Z9SSCUKuTLCps+oya6jpFnGaIDfZC1TjXtBz08q/4omZxTNLgZNaeIz0cwtR6eSwe+mqZcGmwi0F5JonqVoDs6a6zM58oS8Xr8a588W2Zpqe+nF58w9gEjBBLP2Vsu++675IGY/yiwcggiU90Dn9DZHpeD8e517xhq1Z17BbGZT3mQC4hjvjbeFkz/6i5fM49X1lqzvQFohCv/p4NFlHsei/0Qqrh7O6/BzT6rHkQmDNNrqNirB/evdGVCV88MV1a4pmzXOVbbian7T2IlX2LbtBRdbrqcMJTc/B2FxKiX8+oMzWg3L4QfccRahf+r+AL3nOOqvUhxf2HO1SUJcCpKC16atTy58kwwtuNuMP834MzEA2MTWCK0yxWTLzXHbjGGM5n+TyuSzD3XQ+Rc/wetUmV0J5lyY2pI+tS0FwGTUDHj2gbWiRvrze+pkpPqyRA5NlDpX44LTGyJ83JfYE2Wa9Avagj08A4egW0+FOgCnuv9ADb6ENRnbmjJDIRRH+Tu6+00g8GI4NKpAuyuLsW1hi1QWvbDfzjKN4POUk4Bz7375blqpnFZ2/RgPscmmdUiYwB9SX9JM7ZG0UwND/yHQQ8scrDwzp6VUeh0bwy7xgAGcNzQdik8lxkKIX3Y3s0ql/OkTZ+KHLuAp/XvJxPBKmOqg+OKtzDTs7nkoxEjHNgfh0mGZq8vzydJp7k9/7Ndwr0zigiasgwQ9yUatT5D9lHnZisL259gtk6p3jqviXb4ezQjxDAZ9/Q4zVgsi+CtRjXUp0Ia2+KmR2FoC+dCJEKnCjmbUngVALGWuQak2GLVVBgRiS3twyJKksvUc5gHgRedNIVBTn
- kASBsEjA
+X-HE-Tag: 1796311193-24396
+X-HE-Meta: U2FsdGVkX1+9PqYcrnlRB/4MCHvrXPw1nI32HQUJO/H9dT7l0WC7aTfgFqkKpCYB4Ava8p32PlMASB8OTmjom2Q5QSUeMZBwWVLNE2IgjfDruxt1IZuxkZlREcisw9035Vgq3FnTxvb1S1WFMEuBgEITu7QDLWcz/Wy2EJsx2gBwmA2h8VokOAwEGcxIyt56mNsyT4TGq6Z71hhha9gRf/bfDcRdFpSorqupmKa6ptVeJEOnr9YCs38NvsoawyChVmoornxEojklmOL8PqbC+lNddRDypB4/YJX+JXorwpl+bf0E42SI/qid0oP+tNKKNp8UkvqwBnAvSARk5wgythD9OKOnw+lFG7WnFgDFR5GNaLPLWULhgm0O7Fe0G4KZwmpoPE137NVlu9w7xHEQGVgjbAcuEF/XKtYnyTb2j9iM3WDD5VrEi+mUB6q3VLqHFoPy2GP90eTW33vJIAi5u8XaJsLx6lBU9flF6Zm3/0THRv98EaIP9AeJEk1zfUjP2I9iIKM7OoS8sEW6JtnjObVZLMfVwm9mJNQIwLIAGvSsoIkc9Q8mafdfE5EGTq0Z3kjNN6zFavZnZf+CzUBflkNjqUdLcQDOmR0399vAyKui0/YzWbGHyOhiPQc1XK9usI/2S1buVMPIq4Z9yXkXUfdmvHxCLlaKcbt7r/z7a9oE3YCqZuxj45tlgZtUlYmBcY8MJ0bjELSvNiHonj3BSqcRcMTFid8PirkBcCt2q3vgah0VMEWCRroGZiCWvL2OWSK5bHiprZLNT4HMnKtcT6je7ufbZ9O3q1zthR37JoJXebqVCPktby9IPqm4pqy+oz5NhxmSbmVcGyl2TGeHEYFHkWyIbciU2Tm7fy45FmMuJPY+rFRrjYXgICRT8QL4gNhVGUkanUgO7j/uCbcGcSDcDKG+WKn0LbHULh6IyzsMlv4Nj3Vc7Zi/l8MQoJS3tYUbY1B9Dvk6FFopw8w
+ yeNw39NZ
+ 8HC7vby/Vo6Vy6cPgVrh81i/7wAgpGdMWBG7KIoDsCH27xBi2GnUnFgJ0otiVYw8cy/ETqH4EmWVeETPu1tEEEAGjDpztWonsIqVIsTezyggtpKjFBBC2QKclo1Nj4dnjxPmpqKQFalGbNR8wGnZxPw8eVIe9ukwUKie0sArn0vIrgk2ocadBUEUFHXHj50q1NRBKmsywQvVnBEX9N429IoRZmMGVER0JK5mEv3l5Cxote4638MpWzdzoYm4qUdAZ75rQ9pWEagMj8pllZgGWL7kH525nwnnxCF2au0qhH1yUihdk1wL3vmEeQe8vWNYSphLS3mGDMLYsOd5DU/6c4pAR7V6edDKntnWYwwDmO51i9FE2zISYZJPOvkwMU5xzGaFx9nZ6+NnwV6EzDo3tbKEyf6MKRHbf/HZvEaeCFbAQndRGLJit/gb5Si4tKs6mCMmWYrjsubwPBkDQtNdqR+4bYDaTljzEHN5bC7Q7MIRqPY/BZOO6BXFM1vtLdaLLh7Y1JqAVtKNFf6G2ciPz4b0b2+48Ox3hYvZa+tMq0SRizGidxwm1qscEzIsDNXQFWC27gtQlbsNJI9iStOaZiHmiSXGskUu89rxsgpR6NUBMuAlxrFVQGmOmXwqatmouqIFndR+MpJE18OMBFUZWAGOkegfGBWu3AlZYqpyR6vcJrZ9Ug46sa4Rgkm6oNFZX2/WzpJAMitDtHafWjL7/I9zsEwq21p02t2iu9adGoyW+Dz4ynDZoniiDEBdVfeyHsLgICUrIAqfZ5aWbFdoSivb9ud/rwkUjfMF6xBJjGR+Rc395BeNFPRIJ4PKcdE4RdP6i8G2GQI2grPUGdvmNhfjMjpApGZg9GNB0SnL5x2oCxkE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,57 +92,47 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-When populating a file mapping whose reads repeatedly fail,
- __mm_populate() can retry the same page indefinitely [1].
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/damon: inaccurate changelog and lost damos_core_filter_out()
+  test coverage
+--
 
-On the first fault, filemap_fault() may drop mmap_lock before reading
-the page and return VM_FAULT_RETRY without reporting the read error.
-__get_user_pages() then returns the number of pages processed, which
-may be zero. However, __mm_populate() retries the faulting page without
-FOLL_TRIED, allowing this sequence to repeat indefinitely.
+commit 883df66be28904c403ef8497729b0e102d93b4f3
+Author: SJ Park <sj@kernel.org>
 
-This patch series addresses this problem including small cleanup and
-based on mm-core/for-next
+> mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
+>
+> Two kunit tests that were introduced by commit 1c3352282063
+> ("mm/damon/tests/core-kunit: test the size charged for a filter-trimmed
+> region"), damos_test_apply_scheme_filter{ed_sz,_sz_unchanged}(), are
+> arguably doing duplicated tests.  Those are testing core filter
+> functionality in damos_apply_scheme(), only because the filters are
+> applied in damos_apply_scheme().  But the core filter functionality is
+> already tested by damos_test_filter_out().  Remove the duplicated tests.
+>
+> Signed-off-by: SJ Park <sj@kernel.org>
 
-To: Jason Gunthorpe <jgg@ziepe.ca>
-To: John Hubbard <jhubbard@nvidia.com>
-To: Peter Xu <peterx@redhat.com>
-To: linux-mm@kvack.org
-To: Jan Kara <jack@suse.cz>
-To: Josef Bacik <josef@toxicpanda.com>
-To: Johannes Weiner <hannes@cmpxchg.org>
-To: Lorenzo Stoakes <ljs@kernel.org>
-To: Liam R. Howlett <liam@infradead.org>
-To: Vlastimil Babka <vbabka@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-To: Michal Hocko <mhocko@suse.com>
-To: Jann Horn <jannh@google.com>
-To: Pedro Falcato <pfalcato@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Harrison Crosse <harrison@crosse.dev>
+[Severity: Low]
+Does removing these two tests drop all KUnit coverage for
+damos_core_filter_out() rather than removing duplicates?
 
-Link: [1] https://lore.kernel.org/all/20261118-mmpop-populate-v1-1-9c561d178d11@crosse.dev/
----
-Yeoreum Yun (3):
-      mm: gup: handle fault retries in __mm_populate()
-      mm: gup: remove unused argument in populate_vma_page_range()
-      mm: gup: make mmap_lock acquisition in __mm_populate() killable
+damos_test_filter_out() only calls damos_filter_match() on a single
+DAMOS_FILTER_TYPE_ADDR filter and never invokes damos_core_filter_out().
+Dropping these tests leaves core filter evaluation (allow/reject,
+default reject, multi-filter trimming) and size accounting untested.
 
- mm/gup.c      | 30 ++++++++++++++++++++++++------
- mm/internal.h |  2 +-
- mm/mmap.c     |  4 ++--
- mm/mprotect.c |  2 +-
- 4 files changed, 28 insertions(+), 10 deletions(-)
----
-base-commit: c03465593e556e594b4efb1f6cb26565f11dc8b8
-change-id: 20261201-infinite_mm_populate-6d659390695d
+The changelog also omits that the follow-up commit "mm/damon/core: apply
+damos core filter in __damos_valid_target()" moves
+damos_core_filter_out() out of damos_apply_scheme(), which is why the
+tests cannot stay as written.
 
-Best regards,
--- 
-Sincerely,
-Yeoreum Yun
+Updating the changelog and migrating the tests to cover
+damos_core_filter_out() or __damos_valid_target() would keep coverage.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203150821.7302=
+76-1-sj@kernel.org?part=3D1
 
