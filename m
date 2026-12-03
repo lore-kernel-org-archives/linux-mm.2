@@ -1,101 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA524606A691
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DA58606A681
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QgZv77Pl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRf93obh
 Received: by kanga.kvack.org (Postfix)
-	id CF34B6B05B9; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
+	id 838136B05BA; Wed,  2 Dec 2026 20:16:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CA2CA6B05BA; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
+	id 80FEA6B05BB; Wed,  2 Dec 2026 20:16:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BE04E6B05BB; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
+	id 6FF736B05BC; Wed,  2 Dec 2026 20:16:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9AF0A6B05B9
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:16:36 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8FFBAA7FE5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:34 +0000 (UTC)
-X-FDA: 85500906708.08.DED4128
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
-	by imf01.hostedemail.com (Postfix) with ESMTP id E31FA4000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:31 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=QgZv77Pl;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf01.hostedemail.com: domain of tujinjiang@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=tujinjiang@huawei.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 42AAB6B05BA
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:16:55 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id AEBC7C058D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:54 +0000 (UTC)
+X-FDA: 85500907548.25.E385F1D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 16BCCA0012
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:52 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FRf93obh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796260592;
-	b=aBmSbsjueL8OCgKnpcJTwqxIPliGawQyk9rXaashv67rUimOH/sZQAtFX/HDjplBVgeiVm
-	q4QM3IQVNg7INY+OWwKOhsT/6ofq218+9BSQvyy+GXE2uygy8tQgWWIWw1idunCGBtv7fL
-	UNHuK6Y2D5qRwV5nEoNCjZF9iR3KFYc=
+	t=1796260613;
+	b=G4uq7bd21nclALbzvcekhopaQjXLIyqUFKJDiFOqyiMYVWHn3RrrE1URK3OEeRs83fSOQe
+	wwBI4Skiua3sQBoLtpKtV4JQhMZgVxSo4u1zhbFOzSc2DJlKGXmVZgFZXhEYmgMMkAKmf9
+	k5W4ukMO2ntuRxZsTSsFsln8vRIp91E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796260592;
+	s=arc-20220608; t=1796260613;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BHx+F2WZ2EKlza8A9HPuoZ7GzFV/mH9vH5Eh3CL3aD4=;
-	b=08wawvmgAc+ZnZAOKNjoApXQt717+Lxu/oue3rF1MszuNefU630rnD1wya03gUYLCV8Bvm
-	rSkfE+QVRsY5dQ5Wb1Ju7CtwMTMM49FkvPjEiBXl6yfQY/25Bsf7uEwrnsJRZ4HefgUv70
-	TpXdxgCNtTJEq8vGAWYN+WHj4GBInCs=
+	bh=EjfAGn9vpk52JIaXvrOcOG4z1svPNUcQoOir3Tlg724=;
+	b=MavjCwaUimrHWs+/XdInUpn+SnxNqxAqYf+140gYnDgsMWypFCJ1+cTOHnWhcmpjRZU9PR
+	BD+FHvPerL7rHXoYb56JKaYtzolVuADBXj58uV48TjT657v9k3Qc33vzl/JWUb0s4olN8z
+	rr1aUMbTipCwpfTX7UgX8kS+bJmA79o=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=QgZv77Pl;
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf01.hostedemail.com: domain of tujinjiang@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=tujinjiang@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=BHx+F2WZ2EKlza8A9HPuoZ7GzFV/mH9vH5Eh3CL3aD4=;
-	b=QgZv77Plkvnk2K3TH2buzUTOdHn+43uD+Wzk10cWtFgEza59BGaXXu4fOSLSCFm4lOQlF+MuE
-	pRTY5d6dOi24iKH+86RmeI5ikGxfFmS3YzcZWWAUyychq9L6fkmk4TpuuMDvZq+MSiCegO0HvJ6
-	nYxzZVtTFyfXcYqjpt58FIM=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jfxWW5yCpz1T4my;
-	Thu,  3 Dec 2026 09:15:19 +0800 (CST)
-Received: from kwepemr500001.china.huawei.com (unknown [7.202.194.229])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8288440561;
-	Thu,  3 Dec 2026 09:16:20 +0800 (CST)
-Received: from [10.174.177.174] (10.174.177.174) by
- kwepemr500001.china.huawei.com (7.202.194.229) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Thu, 3 Dec 2026 09:16:19 +0800
-Message-ID: <98a3a40f-6ba1-4990-8695-63440f8ac8d3@huawei.com>
-Date: Thu, 3 Dec 2026 09:16:18 +0800
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FRf93obh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 49FBD4191E;
+	Thu,  3 Dec 2026 01:16:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B9DE1F00893;
+	Thu,  3 Dec 2026 01:16:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796260612;
+	bh=EjfAGn9vpk52JIaXvrOcOG4z1svPNUcQoOir3Tlg724=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FRf93obhB2tLuxu0uRieIGIWXogiavzAuMcVuebsOsIVYqWUKjw4dj8Yk6/k24cZl
+	 QgTxkxxwGIyQ/CNVEvh8ybgDq0I3tef1MxUxryuViL1K0CI2S1+fybA3mrUAqQGm2o
+	 55eLpOYTPY9aTnOFekjd/N9N24lyZrN9eG4ewuGUga8Vzm0Hrx4Ij1O6vdKsZfMLr/
+	 TxSdx55igKldGGMhp4RR+3E/MmUDb080hoAM1Hxke44/WgctmQ3+UOOUR21H+L2DOL
+	 E5m566UhAAJ+w3zRJNg9tcz9RxNTzEO+YshRw+8JrLYYb2p0ynWJvUKh+MFJSvB36r
+	 wLF//31YCliWA==
+From: SJ Park <sj@kernel.org>
+To: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
+Cc: SJ Park <sj@kernel.org>,
+	linux-mm@kvack.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Chris Li <chrisl@kernel.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Nico Pache <nico.pache@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Gregory Price <gourry@gourry.net>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Hugh Dickins <hughd@google.com>,
+	David Rientjes <rientjes@google.com>,
+	Yu Zhao <yuzhao@google.com>,
+	Vernon Yang <vernon2gm@gmail.com>,
+	Zicheng Wang <wangzicheng@honor.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Kairui Song <ryncsn@gmail.com>,
+	Xiang Liu <liuxiang.277@bytedance.com>,
+	Ehab Ababneh <ehab.ababneh@intel.com>,
+	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>,
+	Lian Wang <lianux.mm@gmail.com>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Kunwu Chan <kunwu.chan@gmail.com>,
+	Hui Zhu <hui.zhu@linux.dev>,
+	Maxim Muzafarov <maxmuzaf@gmail.com>,
+	Tianyi Chen <hi@tychen.cc>,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	damon@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	Kairui Song <kasong@tencent.com>,
+	Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v7 12/19] mm/damon: convert to LRU refs based operations for MGLRU
+Date: Wed,  2 Dec 2026 17:16:37 -0800
+Message-ID: <20261203011638.1143557-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] arm64: Add PUD THP support for DAX and pfnmap
-To: Abhishek Shinde <abhshinde@nvidia.com>
-CC: <akpm@linux-foundation.org>, <catalin.marinas@arm.com>,
-	<dave.jiang@intel.com>, <david@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mm@kvack.org>,
-	<ljs@kernel.org>, <mark.rutland@arm.com>, <peterx@redhat.com>,
-	<ryan.roberts@arm.com>, <sunnanyong@huawei.com>,
-	<wangkefeng.wang@huawei.com>, <will@kernel.org>
-References: <20261117020237.4037980-1-tujinjiang@huawei.com>
- <20261202122347.1402285-1-abhshinde@nvidia.com>
-From: Jinjiang Tu <tujinjiang@huawei.com>
-In-Reply-To: <20261202122347.1402285-1-abhshinde@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemr500001.china.huawei.com (7.202.194.229)
-X-Stat-Signature: abhr364uw6mirya7k5rc8act6foqi71i
-X-Rspamd-Queue-Id: E31FA4000E
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: f1im35tt6x8myt4d9y47g36f5ps4pah6
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 16BCCA0012
 X-Rspam-User:
-X-HE-Tag: 1796260591-411048
-X-HE-Meta: U2FsdGVkX19QNVJ0nFy4gDCWma39c0At1ejMXaJw9sbfha4u5d/SCzF5++MoEP56RQGSDQS1hqxAVIuwwxHi2WAQPJkqSLQ75aVtOmALrc3cGbv638/E2/iCXDdgkRtX4PtHtbkKZKOXNAV6mAdzRDfzzo9P4jQWVHjm/vU4D1JF80ivvq9aDvXBhGZnVOFLQj1bAZCeVkwadw2EYtgZarQWl3BIcBW5xf6JEQ7tHwbdBso47846DjX2qhWfyD8Z3+6fT1WZhRCps5CGAr2zIJ7S2ntM7luS4BuRaMYF/66ZlP/A1fU9+VStrD50Vf7v/8uu4grkh/F45pYKqGHfxVzKUWjuxEPzcP9iMYoXnf8YjTTeCo6lBjmpIDs5yKpLGdHEe9mLoTODFCVxUl4R3gWc0Cx0GHb/IfwN1qtFscSH1Svv1CB0KE6e1TLVPcjjFKtZ3WZzIEGXKLQyATsSzXhuzhJpn6b8zzdy/fyQJuchIrYo+IZ5L0dQz6S5qHFGbLRNem7sBTemtRfwHmyx37504iAfGG5eWDK5BEjNecaRyevOEi8BWSrzWlxqHdhSOTw2StNA8FqdxQDbkvq9khkJIK0Ki+25dJ5Kh3jNqLO6XRyOXiDmAbq0hMKLkBVB1uSZSLhZj4teSONujIj9TK+87IUhxq3lmk/yIWuEYY4xNWC/tenBEjIhIp0EoNyh64ixm7TTREn7hWevKqnHjrKXH8ejXGfhgaHDiFhufMJ2lTOc45kjIFeJ9RLh/5jDNQFQahd5NRAKgYXooZwNzNTN785URQqL924My+4eWik2jS1zG27HIAF13AM2XbgJEBx8PcFN9gULn0GecnAXPxpXZG9HIfGGhvUn4VwL8IM7jVBzTMtYBrhPwPIxAAN9EdUJV623PWNEnEm4iSZOLvsAmNQR2MRTLI4mQhjwIUPZrPVVaTvMGLUe5/LuJwBeNHKj+ltus0gq7GYhqc+
- HI31jpUm
- 8xjImvOzDgX+BEbyLNERjPicdEuYYYtRmaA0m+OLk7sho8/upM3bx6tEPOSqEnvIRxN10y4sqaWQWO8JI7BXD+5vMAO2Za6LIekYemx1vz+48Unw+0lUdzeB4PYs3Fr4F17JAKcPdjpjMYZZTrmiWno3xkg6buohS0k5gkstIGioTteNWg2cZNIrBBSIVv74zvuMHtZ4acz3HzFQIX/753awCSd1/mqRI8RwBYjhDm9WzwPilF97uoKiG4zxbxDczrVi9/lngmiHONqbsYN4S1sSEY/b5LJ9OQF5MbxmURHme9gwQ534DEcMzGcJ5sj/gZbPUg3XRDVWK/AnHi7NEa42O+n1cHlD/r3UMLHipPJAWgVe6FOqwr/j4/xl9hpoiSthTn6M/r8JZ21/EjV2ZgQdHJYfm9OZ9YupNfo8kIL99+lxw9EUTfMT+jcJ5pdqMgG0QM0u40sMD83opO9MXxziMklA+Efs0l0XnFAFlc1+nkslsG0ZDfrgYUe2FENBszrdYFWaz5w2EbuZji5eIh1QM0jfCSQaA2ilp
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796260612-654346
+X-HE-Meta: U2FsdGVkX1/5Qp4NJQx2D53eLpfMugZzYdSMdacnJ0kZRe9tMNpumb/YdBeGIHPj8UECd6jfI2nBr18hzFvP97kWHrORSG8J4o2wDFSSc2GGayRqAWiFrLoo3C3uMS28UHaiPfPwJ6my45RlG6ocgbFBWG/Gzj0mLEMEfJYer7t7rx6pgusl54xd3XCRUccEi5XcICwpTi0PKd0d9wf/xLRsEje2hc85Ynt+uagzRwBNA3yPULq3B+PEVfp/LiknrAVdDmc/ujUtavzYSvvXcQFfXIn9M46o8AUnHEuB2021APdDwzXGQ7rw4x7DcMD5c3Kgvi0JONworViVBKpeX/3+r47WUdTgY7+Pa4mDoAHNPqXg2o1diYdKN38qsbccWi4Ui/CJAFNolgIrriWMJa3XkQdj7DiibAG/0VNXXjljr+Y3asO0SRH0OI/UCWwLjLqHxOT9WK+26gcRFGQQMkPrjIkFH2KfMHhdyLJnriRHgo+jJmc4+n1kPZSU3AArG+/sz/O2tVr3GUA+2YiyDWPI9v7KXS2boyDRrY5VztFSeHxGUuWOMkmzBTRFKe/4iWduS3zs/9MAp189aF0XZyosMr6kJj6MonJkJPyhhQeCQBdqLOSSGK3lhGbofvuyBgsGwG/Ln6Vc9fuVaKEVIF5Ddc5CCSMUrBbSuA67gY16be7xuDKCdkkfawI8EKKzIueS6Bfnp0x17+42rMy+8fZaHKBa97XHviCbUd7OzCFlVslfxLkG+QT5P50V9QX0TkuRBv8MQZtfx+75mHhV9/BbgszqajFi/S0/N91CCbJ6JTsqDlvRGWkEcJiKAqwhsiM6n90OG9x2iO7dF/ORey7NUb+TnunaEH9QqglLsqkpuhYC0FMun9wi9MIVvIYvLpS5IAOB4Hcl+6j38ZQrlm6W0NyRfqI5QyFGS+uSe6A/+RmZGnspGiuouxAOYcevuK9RMMpXtet+V4rBnbF
+ RVIGR89F
+ h2BbKaCtA34TS+gNHDUHGtjeSvBb+B+VvB+G4/OYIiAu0slMkHmuzFS66CjsS9hsSu01wmqXm/MZ61cgnvh2PRia7vkPFdSRzdUSAS4PYN6HDV/Pwad/vg3XJG/dxPTlw6K98Rh0q6PNUQ/IBk4UmnRkkBaSu7Rh0c2XCiykA9f5fwtkwc5QLm2S+Y64x88zCKT+ixCw6wlT73WK1DbzTXyWMTHJHWbECG2Wb36ZVZ+KtQuuRxqW2L5o9wKXIbYAuwvIhdTCVdK+R/nmUG+8aD2bstjwDKa/WO/VGpHwVu8LGU6R8fDXrg3MVAqSDAuaIC5Wd0+Cj/WxtzjzDvebFuUoKFW8S578SztMRQWbVplF4pIld/urNkHhNykkDGpqxgZsLTc5RBnSejtk1diii91LHwGeJESP1Hy3goniqaNZNoWI195Y0ul9BhGSaXeiGA3P1yEwt39sQZrm5otBuHra7e2xd2aneXaMDZuWAa/LAoZll77tFb4Ng2a9D/hxRkiHHSwZbn6TvnTYLjWBKvPBZhEGeu82AL91J1y2C9RI9xThimrfJMh2z58q4lANgv3VR94CUU6jANCcQ4ovd48V3kQ9bjjhNlXOqF9xTssKxmaZZHxuSAukS01DTkHCqNjUm6PYtx+TaBdDL7sLcnk5jjVghL8mN7sS+0eqdgtUo3IG4I6+rgxKLo2IAzqRX62FkJ9lbLt9gGr63Dc8QHl6T8bbsHmgxvi2vaZEGKhLr5D+Iue3d95RGKA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,13 +144,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, 02 Dec 2026 04:18:52 +0800 Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org> wrote:
 
-在 2026/12/2 20:23, Abhishek Shinde 写道:
-> Tested by applying the series on v7.4-rc2 with 4K pages, doing VFIO
-> passthrough of NVIDIA GPUs with nvgrace-gpu-vfio-pci on GB200.
->
-> Tested-by: Abhishek Shinde <abhshinde@nvidia.com>
+> From: Kairui Song <kasong@tencent.com>
+> 
+> damon_pa_pageout() cleared PG_referenced directly, which under MGLRU
+> corrupts the folio's refs count. That flag is now
+> bit 0 of the count (LRU_REFS_FLAGS).
+> 
+> Reset the count instead under MGLRU, with folio_clear_lru_refs(), which
+> also clears PG_young.
 
-Thanks for your test.
+Looks good to me, thank you!
 
+> 
+> Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
+> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> Signed-off-by: Kairui Song <kasong@tencent.com>
+
+Reviewed-by: SJ Park <sj@kernel.org>
+
+
+Thanks,
+SJ
+
+[...]
 
