@@ -1,87 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B3AD606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 223DA606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOtw5SKI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RG5NRfun
 Received: by kanga.kvack.org (Postfix)
-	id 143206B05B5; Thu,  3 Dec 2026 03:31:19 -0500 (EST)
+	id 00EFD6B00EF; Thu,  3 Dec 2026 03:33:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0F44E6B05B7; Thu,  3 Dec 2026 03:31:19 -0500 (EST)
+	id F29296B05B6; Thu,  3 Dec 2026 03:33:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EFDBB6B05B8; Thu,  3 Dec 2026 03:31:18 -0500 (EST)
+	id E17B46B05B7; Thu,  3 Dec 2026 03:33:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 22BFA6B05B5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:31:17 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 7FD756B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:33:44 -0500 (EST)
 Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D6410C05E8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:31:15 +0000 (UTC)
-X-FDA: 85502002110.20.6ADB96F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 2475E20004
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:31:14 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cOtw5SKI;
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0DF43C05E8
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:33:44 +0000 (UTC)
+X-FDA: 85502008368.20.CCA47AC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 44DEE1C000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:33:42 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RG5NRfun;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796286674;
-	b=dQsLpMvE+tEcZ/oC9WUY+Ivf/q+fX12L93obi5J6Q28zi4VQ4AAr4GcrlO2iwiL2AeDPBQ
-	bCVXN3OYIMoSzQNAPWrL9507l8NDOuR6epen2M7ZswZFPpySnExQiCWVzh8Br/PBj2gJaO
-	EV9RvVd1343fW+z7uy9MpU1tMPcfOM8=
+	t=1796286822;
+	b=C1BXBLmGods3lwJRpNW0zMDTyODDtjPQdbz49i0z2e8fp1dFgBMCzQq3A1Lk4dq4Fll6vv
+	JC3OzpGul9y27Jpl3Jx7ngWGo5ARMkFiDU9a2l9LoZfYu3qp8FsAc1NtLe8QVw9ti7Xd4+
+	HMLQLRmi3drSywwPhStDCb57ziqGpUI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796286674;
+	s=arc-20220608; t=1796286822;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xXc4Zttg/dpPwf1RUHTnIHXI6IaiTa+3GCvqII4jSos=;
-	b=ewZwesJGbnaXby7sMZGsBHt/FxqCVfpNvEB9O+hZkbkIMC2ubJD+AMsJThI6Gp6W2lSxDK
-	UdbjjSPpBP5VnF6cmczNyGLz1wkj5WX0gwyplxwN4gz/3RgPCIBtYAlVCWo9wYNEis+hJb
-	QCXaDOQJ//d9TzYSkHmDqXpL+l25FaE=
+	bh=bSmvB4UteYmp1Og9sTVEjsimkPz76j1nZyCGecbcjhY=;
+	b=4JWCpCc5JjuNGlnmlInzQQQMzYntDwcNMCgNdYSaipfpE5ulFLVzHYIhjoSS4JrrWRD2lA
+	xUMZF+FyDjx6hCmfZnG5aeT+CGxtDmwKR545NY+RYDSUB5IzBrmZ3XAlzUZ4Kk+NogSwIO
+	CV7uSeFO05soiKZ/8GfCss5IUP3TzjI=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cOtw5SKI;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RG5NRfun;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 94CCC60D79;
-	Thu,  3 Dec 2026 08:31:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33ED91F00893;
-	Thu,  3 Dec 2026 08:31:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 61A184147A;
+	Thu,  3 Dec 2026 08:33:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990F51F00893;
+	Thu,  3 Dec 2026 08:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286673;
-	bh=xXc4Zttg/dpPwf1RUHTnIHXI6IaiTa+3GCvqII4jSos=;
+	s=k20260515; t=1796286821;
+	bh=bSmvB4UteYmp1Og9sTVEjsimkPz76j1nZyCGecbcjhY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cOtw5SKI80k3o2l/JK6Qd3fM1TXxl6M/kAhYWydLl12MSkGxqnOudWc2Kh9dP3LYs
-	 A2db7ucxRonefq8QBO3Yhri7cjEw3Howwo3PSHxXYpuWUnkdl+yab8EVBahx/hhd8m
-	 evS3C1PsTYJY+4d22iaIb6ac2nyv8j7BQ4CYUjLBf3LesTFKHg1vS4CdE7c9PIGC7Y
-	 JPXUyez1k12ZlpZho2PELWkJKYD9/fNXcDYQ5dszxv1fsV5YhndniRw/JYvuBBhi4e
-	 KDd/UFJ7ZHLwC5NkxIlhs5KIq9P0jzVUozyrEq+rr5HxoOnI+0OMrfspwTTvywRSQh
-	 QdrghOocVUl4w==
-Message-ID: <cd1dc451-84ad-4abf-89b3-2571470838b0@kernel.org>
-Date: Thu, 3 Dec 2026 09:31:04 +0100
+	b=RG5NRfunO+F4qIG5FKpM3dF3gt3F+pZEVoHsP/5r+MSoMBLZwCYdnD23o0E9lAtjx
+	 Z3wY2Umrt8qkAkLFZc/iCXzlqiGOCN3cxYcfj4q296herhXpLhpEYM3QAQQNgvSQP4
+	 tgjEMA9/wbsrQeXgqzYprvKs4+Tz2KxbMsHs25pgiVa/A5skg/LR0CJSZrdn7OjhBU
+	 vtkNRtxLcgqWlfmo9x1z+Gl0vrxDMTuoeRvh30wBJGf4djp0qadsS6HT4dsQXgjTxt
+	 EzIzbycNiUv7m6IPRZPShJjziKamvDcT5Av9wE7fTlIEUllIdmxub/TG3CKBDyUYul
+	 VXtU4SrNOQvAQ==
+Message-ID: <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
+Date: Thu, 3 Dec 2026 09:33:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: use softleaf_migration_mkreadable() in
- change_protection()
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Tal Zussman <tz2294@columbia.edu>
-References: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
+Subject: Re: [PATCH] backing-file: enforce write seals and writable mapping in
+ mmap
+To: Dominik Maier <dmnk@google.com>, Miklos Szeredi <miklos@szeredi.hu>,
+ Amir Goldstein <amir73il@gmail.com>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R . Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org,
+ linux-mm@kvack.org, dmnk+artist@google.com
+References: <20261203020416.3569911-1-dmnk@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -128,22 +122,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
+In-Reply-To: <20261203020416.3569911-1-dmnk@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Stat-Signature: f8jsjrfjqqnnr4pqai7zwwjxagaczqmd
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 2475E20004
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: c4hui4n15bg3o7ms594aipgmjx75po71
+X-Rspamd-Queue-Id: 44DEE1C000B
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796286674-716978
-X-HE-Meta: U2FsdGVkX1+UHiH5GfDXbLfCkBB91XhcA9oaCv0oLsdTDOmKBmIflB3qRWY6J1AxsMLURcoJcgGnqryXUQFX9mSmNbKHhUY1KsDBFuGYGC6FcECVbq5IXcnmscZ6CVLz/bMHO/lyRrDy83FddRSFnA0AwqRpE9GjCj+v4nxYLQ91c+EoMYa6nqfadI1cZg1hz+viDp0RVRA2x92bRskBO3MDf5rS1XRcG8XenrDyjn4uWAVrO9hIJpeojDyjjd979x9qQ9Bn4FDdGNl4AsamhN3uaJuJwmyRWRkOOgq1c3yfq5Ai5QK9Yjmgz9D6IdZEa+z0Uexii022gRYsD3X3X6E693NHVspugHlxoJAE8rYmri3JZMS83HbGh3kHOX13XlhyabAVqCWpn3bzYD6ditzWh/frT4PlYnjSm3JLzKwBPpYzPNd8QtqLxMUPRDPDozSrJmJMEK7LCv+cXKTQDjtWDNwkV491V8gd9AlvS2pG3RaFAm9wkbTqrrfK8iezEednwsAF3nxCJ9HfjaD6sx1U1wuusfbYlu8u0j7ErXBOU01r0mEx2Oj8C22pffAWwFzo6lxMpln5CVBoC8hFatDydGI4LU8TkU+qZY2RvQBcQlNsRqDO+kWdQzzMUfwv/mgrz0jpTKo2TV0jaMgJrnF1DjHAlPDRqIAq8ugHMuR32xrx6JpF48W/96UxTJfbiUPAnYvIK//rGGx3UrINQsQvwKNr/ebo4p5ERYrrRVlhFPmlDmZ19xqAaF4C1gv/hABT2gb6rXftzs+zi4uqvMZfAaOIGTVb7Uh8g1oFQHgZqDq3invmJo0TYhKraF8IKlYEakvpOIgCSEVjAZIHWW+TQAEBnFvhiTDUbrGH8rbFYOmn/G7buCHaCURZsvMwFw6ek3G7sLihY+kohsxtW3zjxW4v5wK4OtkOcSka2kwycPy6aWhD/T42T/kMUKG0lq9G8/gpPs6VEJ9qCE9
- uaup8B4w
- kr+X14qj8A166c8KXqx+WJsLI84WTK4BRJl0EgVNdRz6/B2dLFT6MsHuXXEmjOKhEZ3VfEL7fNUcl0Fl6UcQazEAHydexo7ddmP0SCKP1fjXo0C1CqfDZAdu+qmXRi6Zd84ee6UH+ZBrYLSzhdjsaqzJ5ZpCngLn+HXwBqyrDIWGoHnGKV16CpHXFKvsl2IsGoMC1+UvmLyu7WbbDgnWdhqa2VDybowcYpVxqvDyBC0+wBLWbeXze7h3Od25SJnwXq1E4pCKVzscDzquMwjpMacwJt0z0JiZ2A0BgXe2fSKJFrf1qIZJOAlAHW+c/G6TGs5FfyrwAo/HQWn46EKBanAk1qeYW/1xhEgoW3wNLOjNMX9RiqP6mKCOmIkRSI4V0i7NEe2pQ1MvaUt2/yEBEg3pyN7gyOk8iMnbxfxgPNGTVsOfkZNZ646L5IvkT8xLuTHEzc7hDjMBVZK2jL1wNC+4aSDYSP73Q9EOaW9NMoV6HgmbuShcUIDaGZrRc2a8eMaFwunIfBEj7GTF3g2T+VZzye7rUoom4qUjB3rZsmbHmgLM=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796286822-442147
+X-HE-Meta: U2FsdGVkX1/dtviXjDV9sR4i188fNoVyM+ngTBbfTBrPUHAW9q3dL6WnU5kuI7EXjxAW2oHRBL6e7r480GCqs9CRM/J/GAIGZt8yyEdjmjGujISWvfcp90+4MCHRHC6dUY3Tpa2pfFlFzgZzIT2k7wAGWHMT3PyWU1fJuULVVBV1feSojzKHpHg+j9OXd8Jtp/LS94f79nxF05ugnoX8x1JNW4ymSjMTxsyGCjF37KTvWEsOlH8JDXTzRxbiiAsRDpj4n4vWyr5eeKjrwvimo9nQSjdXJC1jwJxvwEs15AI6GA61J+bJPNCwtWkltMjbnUHNODCsGESoAMKwwuz34RNjPgWIVQLlEPkZdd9/B7TIAMqCLjyxAKqSNY8VZhfTLn71SHZ8MQWGMHiHymmrt98BH3G8pjdelhBiUNsH6q7iHI1bXoSif/KNNKYjzuBiIYo5cLzG7/wcr333pFVOOmSOcqvdq5bf3zD42zTPx4k5QVyJWyzuPdqhQ1Whgkoiwxh71tbDdNc/zk+bMi+CCFWo4lfBBbXhzZtdyLH1IsP/AYQ5h8R3/gHf4RI5AeDJbsJGki6GZIM2qWUhINp3A65+T6qV46/jkJtzVVafVnMRgIbohVS9/KlDr0S1uwk0hwSFgv/f+BFr8EgsDIb05PKL2Lv79CMtLqDWetWRXyI1gdXmg0aGl9AOx3x0Xhka2abTVbV2evm4lAWen47s2xhKedCLMLAm++NFvY32hlfS0Us8jOqzk+bNQlEnfdxJ/iDP28hkzmZLfoVTtMK26ARo9JuqPtrhW8677LPZfy1agZBsuCLjmMphDr1SmQD8ZBx0ogvfeJ7mjxBULteoWWIixqE+MJ25ocruRdNouIfVnCbV2TiBToFMDFtxstTZqxwo62aktwfez0MDfVAEXQRYHyBxxdDdfCo5LGrUOsqG41TaRR6laYTcevNhHZlYk0ryXcs7aR82kUA0x0J
+ ZNTYWBz3
+ dI9ULNphjKL3BBcbqqmO4lqtiUKlraPBYkjs+B1f+1h25UccvrVBNuRUx8VY++f9ccw02Bb2bbjVlajgy76Qo4tt3juLrDz3zuhpBj3dmSJyJFSdShXyXU3L7QhwSeceXK8ZkTpiMGYRkBdw9yJ9FRwgdPaacNE6vGraQjR8FwYdXCHTMxAi8/JJOiys1faJd4EiN8ycvm/yAQz5vTAqA+iUo+WK7Is0KuONb4XIJ/dunnIMe/CLFUrdMcdWtVzwmrxamAkaFY4M47P273F5lmU2+8Omr0rGFuMZDJP9PtJl0HJDIq2I/3LOa1hSu8/1LRzelSzC73K/h3oRMsf6HCcYqa543ylHMGVzNKTXGjJU56OoYRskjjm76l7Mm0U8qptd19hSwmEGL9JXUQyyCma4ocQbk0RUNcSzkjn5Mb2F97m5C4ZFzpbKfHF91i9KkbdKpU01l10N0StE3GJcCqahl22oC94QGUi6xKkz1fe4GJ476d0L6jngNT5xI2vJp6lP3wJvbhio9VPdFXZmby0J8b6UxGs5Nvyw+thKJHIT+l+75O2PBb/BFveGe4gPWYjyoPnqpa5d0Z4noffgriDaEz3QMrUBJszAz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,58 +145,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 05:59, Chris Down wrote:
-> change_protection() downgrades a writable migration entry to a readable
-> one in change_softleaf_pte(), change_non_present_huge_pmd() and
-> hugetlb_change_protection(). Each of them open codes the same choice:
-> the new entry is readable exclusive if the folio is anonymous, since a
-> writable anon migration entry implies AnonExclusive, and plain readable
-> otherwise.
-> 
-> PAGEMAP_SCAN's write-protect path needed the same downgrade, so
-> softleaf_migration_mkreadable() was added to leafops.h for it. Let's use
-> it in change_protection() too. Each site still handles the soft-dirty
-> and uffd bits itself as before. hugetlb_change_protection() only looked
-> up the folio for this choice, so its local goes away.
-> 
-> The other places that choose between readable exclusive and readable
-> migration entries, such as try_to_migrate_one() and
-> __split_huge_pmd_locked(), carry over the exclusive state of the page or
-> of the old entry rather than downgrade a writable one, so they are left
-> alone.
-> 
-> No functional change intended.
-> 
-> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  mm/huge_memory.c | 7 +------
->  mm/hugetlb.c     | 8 +-------
->  mm/mprotect.c    | 7 +------
->  3 files changed, 3 insertions(+), 19 deletions(-)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 4fc888ddfb69..ce028838bdba 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -2704,16 +2704,11 @@ static void change_non_present_huge_pmd(struct mm_struct *mm,
->  
->  	VM_WARN_ON(!pmd_is_valid_softleaf(*pmd));
->  	if (softleaf_is_migration_write(entry)) {
-> -		const struct folio *folio = softleaf_to_folio(entry);
-> -
->  		/*
->  		 * A protection check is difficult so
->  		 * just be safe and disable write
->  		 */
-> -		if (folio_test_anon(folio))
-> -			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
-> -		else
-> -			entry = make_readable_migration_entry(swp_offset(entry));
-> +		entry = softleaf_migration_mkreadable(entry);
+On 12/3/26 03:04, Dominik Maier wrote:
+> do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
+> mapping_map_writable() on the outer file before calling ->mmap(). When
+> backing_file_mmap() switches vma->vm_file onto a backing file,
 
-softleaf_migration_mkreadable is not upstream yet, so this change best goes
-through Andrew's tree.
+Ehm, what?
+
+Lorenzo am I daydreaming or is that completely shaky?
 
 -- 
 Cheers,
