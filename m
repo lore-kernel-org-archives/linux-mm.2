@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68E5E606A330
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F6C7606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7WHUWpp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkWFkTyv
 Received: by kanga.kvack.org (Postfix)
-	id 757E36B05D1; Thu,  3 Dec 2026 06:42:07 -0500 (EST)
+	id 66EC16B05D2; Thu,  3 Dec 2026 06:42:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 709186B05D2; Thu,  3 Dec 2026 06:42:07 -0500 (EST)
+	id 5F7806B05D3; Thu,  3 Dec 2026 06:42:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5F83D6B05D3; Thu,  3 Dec 2026 06:42:07 -0500 (EST)
+	id 4E6476B05D4; Thu,  3 Dec 2026 06:42:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 29FEA6B05D1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:42:07 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B8CF81C3E58
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:42:06 +0000 (UTC)
-X-FDA: 85502483052.09.CD3D514
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3270F6B05D2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:42:22 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id C4B60140656
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:42:21 +0000 (UTC)
+X-FDA: 85502483682.22.CA01119
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 093BC8000C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:42:04 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l7WHUWpp;
+	by imf21.hostedemail.com (Postfix) with ESMTP id 04E361C0008
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:42:19 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XkWFkTyv;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796298125;
-	b=0HgZcrcTTgPXd7uLPuRUjezGz0SF5LjZZhcm0ZhHUxsPbn8uZJItoJ1Qvhyt0Fe76/JJiI
-	RJaGs/4+D6/ViyWquJgzEFkSy3/UKr3MGKG5Ej7RwRq45uKb8rI8tw3pb391DaMLdk4OWw
-	SJr9RUZcpkz5ogjBcH5rLx+P92bveUo=
+	t=1796298140;
+	b=TAPyegCrh893D6iy+ubVnUHsRv5EcUE/CrNNyFvZLoilJ2I+30WVIBF19npo6LHGb1r4HQ
+	nlUfS3lpkp1lMQ1gAb+V0PhvpuhxTlzBQ/hGinS6on+Od454iEJCtaG3mojnMpOl1qzlFb
+	+RnzB03pIG9SqKkuC7dR6YGDSoL0f58=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796298125;
+	s=arc-20220608; t=1796298140;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=one2Xhm0MMH9WIZcExgON7qrLd4BC9Q/nEgqMZPpkSY=;
-	b=b5rlRkQsBCE/wf4J756z3Pjkv9OoXhlKTq2auG+al1BYG5s7XnPhhGt8DQNSExkvNvRjP2
-	k8dnItlVh6wiNEHS3Y3sbNOAWrJx4yPw6+8Hbas1rsoQWJy8vQ/B1uBFsO/ydojGGHEiaL
-	+/ClJso/jWEKkM6G8wMjbip9CXv/QJ4=
+	bh=kKSk+K1lZ8BA/NuP5ptOPoUUpV4fKGxCjJgOl6oCmGI=;
+	b=RwTOHL8DXLS1TWG6HCj4SLuRmf/JfGNpzyR76nNHI+pRtt3+tHJfSHwYdOXD9R1DQjDKu1
+	6+rMpIzcw1SNUJfRh2Uhb2B1C2OHY38JlP0IxV/DPsdNtUQllYcvjMAeEisOALfVxU33HZ
+	Em0Q79JK8tfj7moj8SHQ6lD7IvlFiqs=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l7WHUWpp;
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XkWFkTyv;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9407B627CF;
+	by tor.source.kernel.org (Postfix) with ESMTP id 9FF14627E4;
+	Thu,  3 Dec 2026 11:42:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0DC91F000C1;
 	Thu,  3 Dec 2026 11:42:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E9E81F0089A;
-	Thu,  3 Dec 2026 11:41:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298124;
-	bh=one2Xhm0MMH9WIZcExgON7qrLd4BC9Q/nEgqMZPpkSY=;
+	s=k20260515; t=1796298139;
+	bh=kKSk+K1lZ8BA/NuP5ptOPoUUpV4fKGxCjJgOl6oCmGI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=l7WHUWpplDzTfmE5S2rMd/g5CZJLG54pwfjr/n6WMySGSYUJGcdZXvjHtdtKtm+SU
-	 tuf6tki3LjysEI0fBHJLD1Tl9yH/cdmZXalaTCqK4WhNuqvvnEvNLBwG/Gjg7bw2Ym
-	 f/pDnXns29eoUS7gr6cVJAJ1Vcu59DT/WKi/NwEgqCwib7QJfeHjCMR8UQhzgjd1KG
-	 EbtNxC1rGM7SBWWHBjE0qZYXFOLxonyHKgU9rdHNNbUbcNMXeWnjbiK6D2v8hdyUUR
-	 sElWoOBJoX+yp785eRUJISajybYxxeL8urKBcwtgh84uAEZzP6/qkNmuH7gHHQ3zR3
-	 C6bbYdvejyPfg==
+	b=XkWFkTyveVp44ll3p7MzpXo4XTCnLbb/JMFf4qHa1eVdCmGzwQWDc0MyeHQADI3av
+	 AjCHsWkf2z1kc1Rxbyf1eic1hH6j1+ENWH/jXMPY9S3CHLrALSD5+eciOokiwMb4NK
+	 K6EKd7rHjSQN63XrcmaZzSPR4ZO7tONSY3mHXttlxl3UtX3cAXQRhTd4Gucx6Eq5G/
+	 QDCcsNkO/fmwIlxT9FHGV7PGq5P4ZVN03oFhtOzhQd1+tfmCx/8RRU3fBs3jTW6LEm
+	 GziC/MiQwXl1ogzVOsoy8fSPeZ5pmemd0cSgWBis0zDQimhBhsk7zfCIRG0jQTWzD2
+	 Yfm4GfVtwauqw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:40 +0100
-Subject: [PATCH v2 17/35] hugetlbfs: don't overflow the pseudo VMA address
- in fallocate()
+Date: Thu, 03 Dec 2026 12:37:41 +0100
+Subject: [PATCH v2 18/35] hugetlbfs: don't overflow the end of the unmap
+ range on 32-bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -110,29 +110,28 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- Sashiko <sashiko-bot@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2462; i=david@kernel.org;
- h=from:subject:message-id; bh=Pb3PDrF1NMF/4OeNBILQOqDZeS5Ujgkkd9fYX7WN7MU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6ovB+kXVZdfONb46oXpqgnLt2jbreXQOWbzQn3jb
- L21ZWE3OkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZiIiBkjw8JvnjvE3zgkz1nE
- 8Wzf/bS2Hqknvy/Xss9YFJLk2yt9tZnhn87aLf8Or1p+d+8CC9lDG2rTXJSSpa/IzBbYqveGTS1
- ajxcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1967; i=david@kernel.org;
+ h=from:subject:message-id; bh=IP1T7MjtGphxN7M3XfrLxhf+XjSNGN8FrA+qYH1SHIw=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6q/fuHrm+d04CjD4vXh0o8Z3KsO567LmRFo/YlpW
+ 0VDgsirjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACby6h0jw5qlNzoXL1ZbGdCk
+ +bttq+zMCcuCOSamvpb7YFHa+efjtGpGhhMTjrl8kaz6FHDGJMDnq3TAX/Eo/alLGl7waVqHKkU
+ sYAUA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: jrz8pmtwfuak7qxmac8rm65ho5zcqjn6
-X-Rspamd-Queue-Id: 093BC8000C
-X-Rspamd-Server: rspam10
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 04E361C0008
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 4qrsd4n5f877skbcodowtphojfmdxjj8
 X-Rspam-User:
-X-HE-Tag: 1796298124-911241
-X-HE-Meta: U2FsdGVkX18AAzUyEWxZYn1WbQKlFMaLQeXxu374vrIWKWlqMw0bk+wJBliOvp/QMEdu2DIUhMPqB1KD+uWF1Myn5rb0+HhLlbZjD3+HjUQ96XPSfpU+Ip2MF0GPjYpiBmLAM0p1joTlrAVQFEPbmexEgFppNPim2O2zNjK94OFC7MiFxUrilyPJJQqjHkS+B1Php7vK0PbRt1BwXkWHSCJzfLuvkMIqBps1pgpUBa7CZKW34H87YrFyuOp+YNqP6oeFFvSjmEkm8TACGCHOBdEbW9G1UWssLetvG5WestTq9A2rQcTLToCJSgZ9HhQoS/OQtS9UhbvxwFG0cSfyGHKgVmvC/rUrqFT8P792AQIECrMm3A7S+Ga4aCtGTm5kl/Yvizw1EZHVmQyg3jshtx/n7d78EQI6AyheIfEFpFbNYnUx4De6dWJzqtf31+kK4xCtW8l5hc7v40xSODHilYVPXl7p8qYZQmNH/qqPuKfJaeRxAFOOu4n7eEWZ5locPjlWdp0ShHKTxpRD9LvdP3kqxQ74RwCcNnwEfPaN3GNA4HnoNBqTliy5iFGaETQhWTmL/EPNRbIHqyFbuyXphbGzsUmtCL3NORb1IToXznqxDNk7EoJQ9AQMt7qJZSddtqcPHXWJ0VMU7JaTD/wVw0/KxW00Q2WSKMG2pIbA09I8d2f1IoNO3LuyRPDSiSHIWcqEGM53u3VMVFlFz90InvGQUcdYhSaDrvgw8wLsf6rU5uQBo3oJCzAi0Tp8SO5+4mX2PMyTjFTNMasRJKCxg7EAOVHxTqOug3bpFA3Vxl/49A54jnYybXCC14ucxQv1NV+b5/0gOY/0Q4CRrcVFdmHqtKdSIaPRlhRcwE4wZHH3hA9L1n0+dRbgdhCT3EqE2kpwHFZjpQVi4Y81flP2pxGBv2CyPhysv7WgIJxEtEznmDRHQSLla3deTiDKP/WRpRh2Syo6rk4CSIsx22A
- SsOQ0U1e
- WbhvO9aKGPXb3HPYiiC4aDaHT4N5HzqhKf+54XBoev7HVlxR0RY6WmvQsGv39PfUZ+Sn2idFwXnFa9D3y91myyLHekANRfLcYexrgZu7YOpyb99bxbbmXVLsBBnDSpB4f5qQWRE8J3RyChyQJ3VzbWGcfTsvSQS1dyHSBm5CdKZKLV6Khg2ZirQEv+AF5+5GP3++3R2zbG7odp54QKmg4J40oEw+toy0MBJwX2HRV166G95mvx1sG8ZTkYaewafu1qL4XDYojxfXNw5uy9HmgGYWA+hDRiRZcGGuQTzWBkeuXWTRsgVC4cFylcKcxC6JXe/1UHuDBM89pSL73RoFhQ3m0OGPdCgszOvcJ/UmWJAQEcoeBCN9b0Zes/stsfp4tLL3qPRc3eHtkqycWYyjQqi4TU0Nl9YLjxiLCVJwwAvOQ1+9ocjDBmsOik8YLxzqFT5iHwTWjzCun+Yw/hzOzidHZTz9kjgcM6L1z8sNgyEmssxa2h/Ba5tSMzrMS6mzehSe2ubrMnFBhcqd64XcWwU2S2e1/JL7l9bCblcK1r7mecwM=
+X-HE-Tag: 1796298139-508024
+X-HE-Meta: U2FsdGVkX19KnxHOog/IZvs08o0vOfWv3qaXvGGtMc39SMof0jhdODpBaeu0XlvmBajyPNq3Q7bnvhkPx5yBzxxDWRwLqneDX6MF97fJvBuhrSGrL4a+4Zm037U3BfS1beFlFrgPKgR4a/3X9jGMPwRBui81x7hlEZG3oIifLc4Jutwj0zGSOk4D8VZ4FyLstmtRovoSHxPOkPMYf1Py+BSoGIi8JcDrSXPKema8rgmtdXZWns0PrfKnDwOt8pOQeqGiTBqKDcqGoeqgytIJc09flNmyTd9jI+dOz+TsXYvBZl82zOzaPu4PtIoJBgw2tMOgVA8qDf1te1bHBcm0EU8duD9xe+bG92U9Wx3+DkNnToi68PdOKq1xhqj2WlpXAGgQ4uYSW+p3pZcwm7RFHQHlNzXIlIt6y/rjNEBGHSwXqW9P9dUgCAsEzhZtLiEsslhUeUO5hGUgA90oMroaW51+T92LQ6+r9vAfD86Mc500iqRNOeGTk0Edv8b4j/4bv38GLYK3MlD9TYAQ2o/1v+lprXVho5dQitQpZ8o6R98fG1SMzAQ3X3X/2S/Od0bi/1gf3CLsQMqywAyF/vHAN2eTqXoLCOUPySbY73x2elILTX7WGmUYWGvDOPQyTijpz73ACwIuGWhC+MJqFogvpx5oT4auPJBgXhLtpVVsnps034IfyJLmgZa8rod94iP4GgC+UlI4ytK7X1LNvp2bhia2SQHmndxJUmwgwK53dxwVRdE6BpSopsyLYrds3aeGkKIrvs1i0CWHRFhQ6sJ8nGdUItONr3kAUwsOELYV6v9Lh4r6oc86YbsfhKJhAGS7LDwxeanQdxRJWVbn8lwpmbBaVjCsRUR0R8KHrr4/N3Tx7ztAePuf0BxCRgpPCjL7ZfNmUZOl4D9X7mdxYp1EA4b4y3A4hQkA1orHOoLs513CFpHCtt5XIp7e8ymTbJ3kM/b62zmoCt43/TL18lg
+ 7oQY9La2
+ /EuGYtWDAWrSnVbwcvwCW92J61Q/B8AKmxV5/j+HbKPUHF0tKW5bR2ePKkB2te+0oSuuG/oHqUU7AeCcOoN0KTrl7/PGT9dCMok9R5g7dRfmrtQTJDAKrV6vcPhn6EZLxaQthYkAa9VVWw3D6ae/xV/jjbI1iAeh3wnaRlEkCQ2ierUH62Kd977drscwnTJZ6VYpcKWKBZZkPe6QWHj8FX+Lhr6noYpPEEogv3Vu1W/xwfXvmlsVzV9BIfzZDoptLMj8l4I3tamtZd4mMDKgZlL2QkoR5hijf2nxQovUar9zYHwocOEsHhfjQMNAsmDjwWEcCSaXcaDC/0+18WUz/a6GtAmufkXRtT02RUbYDxNkVh1eSi8nwi+CNFmS0DLbOataBAg3EaqLm7vqGoioKNR9rHfMxfvs3r1XBVBJEfyLihJQR6nvMoc9e+rRS8X9QE7pk0cnaPBvvAlf2CSWsM0Uj6PZiP1g7Z8HTZ8/eLDQeIY4fi1n7nMLnMb4gBHlAJ82GLBMZGA8PAUwNJmiQsJb960m125R0Z9fQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,67 +140,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
-at address 0 and file offset 0. It passes the file offset of the folio
-as the address. The reservation code then derives the reserve map index
-of the folio from that address. Confusing.
+When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
+vma_offset_end() to translate the end of the range in the file to an
+address in the VMA, limited to the end of the VMA.
 
-However, on 32-bit, that address overflows for file offsets at or above
-4 GiB, while we still add the folio to the page cache at the real index.
+However, the end of the range can lie far beyond the end of the VMA, and
+on 32-bit, calculating the address can overflow before we limit it.
 
-Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
-consumes or restores the reservation at index 0, messing up the reservation
-accounting on truncation and eviction.
+Consequently, we might unmap only part of the VMA, or nothing at all. For
+example, when punching a hole covering the first 4.5 GiB of a file that
+is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
+hugetlb_unmap_file_folio() later unmaps the page cache folios, but
+anonymous folios in private mappings, and for example poison markers,
+stay in the hole.
 
-Let's fix it by setting the file offset of the folio in the pseudo VMA
-instead, and passing address 0.
+Let's fix it by checking whether the range ends beyond the VMA before
+calculating the address, which also simplifies the code.
 
-This has low urgency, as it only affects 32-bit kernels with hugetlb.
-No need to CC stable.
+This has low urgency, as it requires 32-bit and punching a hole that
+extends 4 GiB or more past the start of a mapping. No need to CC stable.
 
-Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/hugetlbfs/inode.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ fs/hugetlbfs/inode.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 4290e88f23c5b..81c5a3efdc4dc 100644
+index 81c5a3efdc4dc..9b2c61339f830 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -727,7 +727,6 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
- 	struct hstate *h = hstate_inode(inode);
- 	struct vm_area_struct pseudo_vma;
- 	struct mm_struct *mm = current->mm;
--	loff_t hpage_size = huge_page_size(h);
- 	unsigned long hpage_shift = huge_page_shift(h);
- 	pgoff_t start, index, end;
- 	int error;
-@@ -774,10 +773,11 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
- 	for (index = start; index < end; index++) {
- 		/*
- 		 * This is supposed to be the vaddr where the page is being
--		 * faulted in, but we have no vaddr here.
-+		 * faulted in, but we have no vaddr here. Let the pseudo VMA
-+		 * map the folio at address 0 to avoid overflows.
- 		 */
-+		const unsigned long addr = 0;
- 		struct folio *folio;
--		unsigned long addr;
+@@ -363,15 +363,12 @@ static unsigned long vma_offset_start(struct vm_area_struct *vma, pgoff_t start)
  
- 		cond_resched();
+ static unsigned long vma_offset_end(struct vm_area_struct *vma, pgoff_t end)
+ {
+-	unsigned long t_end;
++	const pgoff_t nr_pages = end - vma->vm_pgoff;
  
-@@ -790,8 +790,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
- 			break;
- 		}
+-	if (!end)
++	if (!end || nr_pages >= vma_pages(vma))
+ 		return vma->vm_end;
  
--		/* addr is the offset within the file (zero based) */
--		addr = index * hpage_size;
-+		pseudo_vma.vm_pgoff = index << huge_page_order(h);
+-	t_end = ((end - vma->vm_pgoff) << PAGE_SHIFT) + vma->vm_start;
+-	if (t_end > vma->vm_end)
+-		t_end = vma->vm_end;
+-	return t_end;
++	return vma->vm_start + (nr_pages << PAGE_SHIFT);
+ }
  
- 		/* mutex taken here, fault path and hole punch */
- 		hash = hugetlb_fault_mutex_hash(mapping, index);
+ /*
 
 -- 
 2.56.1
