@@ -1,103 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EA4C606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:43:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fxDIK+MO
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 600CA606A33A
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 07:00:07 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 6B69D6B05B2; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
+	id 861416B00EF; Thu,  3 Dec 2026 02:00:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6193A6B05B3; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
+	id 812A06B05B1; Thu,  3 Dec 2026 02:00:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4E1526B05B4; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
+	id 728656B05B2; Thu,  3 Dec 2026 02:00:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 297466B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id A4286805A0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:43:40 +0000 (UTC)
-X-FDA: 85501731000.15.F19978B
-Received: from mta0.migadu.com (out-231.mta0.migadu.com [91.218.175.231])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 61AB61C0008
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:43:38 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fxDIK+MO;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf18.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.231 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 24EBF6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 02:00:06 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B7353A8157
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:00:05 +0000 (UTC)
+X-FDA: 85501772370.30.FE46AA6
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 02F5DC0010
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:00:03 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=none;
+	spf=pass (imf28.hostedemail.com: domain of 3cxMRawkbAD4x34pfqqjwfuuni.lttlqjzxjwhtsyjsy.htr@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3cxMRawkbAD4x34pfqqjwfuuni.lttlqjzxjwhtsyjsy.htr@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796280219;
-	b=jM9ACCM/QGrhqcEWZ9MypAISymxS7uaZ1eMseZ2whp1DVcDh70RULedyYyEA3Nm2m53bsm
-	gYPsPvbw8kb4ZguKN1ZIDzvN54UKUbwLvi4HRy3/s/HvFIhUq+OoTyZGOcYLIQ3WuOk++I
-	mUsYQCy251jc6et9XHRFx+KePKAdQVI=
+	t=1796281204;
+	b=mJsy6bqviBgg/YqBNgtiV5+vc9ISRu01M08GKRF0iOrD5qbjD3Y/067W+yUn85DKTO55Qw
+	9UPxp4NdA5ErVJcJJiUpszx/vTCdquk++UTxIFFpxP611HTVeFehoZ6bNKA2LISZH/XagU
+	+xYulur4zPFBNgvgjqNHZgz/upyMR7Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796280219;
+	s=arc-20220608; t=1796281204;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FJ3NvNeZFhxBK5Q/Wt6+x9HSK/nuMnK4ocMWN8amH/E=;
-	b=RVMrZ9xJfMeYPTh5TAvTAZlRSFPgbZstseb7IZb9SipqkKbJUo527xMCNuAAdmUhxwY53p
-	OP+fwzyQEt/1OtPaqKqkSJZ8XzQNX2DZbPVXmKRKpzWF30uB6E/E7SgTXIZ+0EPfcaMrYT
-	j/uSmvW4qswP1k/F9oi1wqAaCksHUx8=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references;
+	bh=iRGSCJe75zpcWYp2frS9fFk+TkfUIio2efclXmbSnNg=;
+	b=cU8iUgJMdHO6eNW3I5DezMuNFlnQicC9wl0x6VYKTVFyztkOX+HaKiQZ5S5LNojctrPM2Q
+	jlzGbBDloINgBCWqDyuBSKcPIpYZLsYFdgZyLVXQbAiyzlpPPSWFv6wcWWf0GRmVCWNgAQ
+	H9J7apecuDkdhPM7BKAeL1NJIfd7Hp4=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fxDIK+MO;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf18.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.231 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=qtw2voJWhgxwGpCWmQKzhv9jGxNk8Px1gt+Lnlgw6LE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796280216; v=1; x=1796885016;
- b=fxDIK+MOLH3DyyRJBEDAZpQXJJr6AzaairnCJV1zkv5PoOPGMWTTMqbKMySUPEgUZGSyiufa
- VbHRKqQ3kL4tyT+PgJoFo+crvDf12HwJc0Gglf7+kdg8ZIuVLlx9Ewgbt0O61N6OW+roe9ZW4xF
- U10uI8JRH3kEM9Dr1TE2Kh6M=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id b452fe735176fd4d;
-	Thu, 03 Dec 2026 06:43:36 +0000
-X-Mizu-Trace-ID: b452fe735176fd4d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f3525ca5-1037-43a1-8291-70675826d635@linux.dev>
-Date: Thu, 3 Dec 2026 14:43:12 +0800
+	imf28.hostedemail.com;
+	dkim=none;
+	spf=pass (imf28.hostedemail.com: domain of 3cxMRawkbAD4x34pfqqjwfuuni.lttlqjzxjwhtsyjsy.htr@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3cxMRawkbAD4x34pfqqjwfuuni.lttlqjzxjwhtsyjsy.htr@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-83edc5c5ae9so12864996a34.1
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 23:00:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796281203; x=1796886003;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=iRGSCJe75zpcWYp2frS9fFk+TkfUIio2efclXmbSnNg=;
+        b=NA9yNB1J6IWrg5ROSsbA+3aBhwdVPHxWHCLq7p5LOveko6cHu0j0obOOAqMAE56Nxh
+         R7fgGGB+pI7fuNeWvlSYUfbuKbG3ybFqZlfba8ba70RJJ/jkCddvRieRQ0vRpKq0Ar8A
+         c7IYCnAXOKkn5hoOnMP+Re0465s8wFWGLD9hdOB9lcaM4+gH1n5DQM1zB2J8Z+LOgByD
+         390YizLcOYFU4Ungm2ELZqkPGidjomWUJ17XQ+k+kiiwoc024r7AHiF3nHO74koOEv7H
+         3JgAYT5NrYfZG8wI+M76KuRO5EDcIzerCzntoqoBDN2MIKBeWBWmLoPxrg9yFlx9jYJl
+         bVdw==
+X-Forwarded-Encrypted: i=1; AL+hErG6/RYB0Ka5TeO1smKCquuizmj3+8NooHJMJguady9j/plVuj8oKxi7Yv1PPjNYjXZ8RaVXSjhK4A==@kvack.org
+X-Gm-Message-State: APuU4Z/AxttTRKk+KrGnagP4nu5X8dsdN69SZkFMceO6bGUknT65hOuR
+	tT8rz/Hp2OLasNDD9acQNk4O/u1jVchxfd7hV8RqZcJG/1R0ReRQKN0KRLQolQZVmw1I3zp3aY4
+	RBOmj3lZkJVMVA7dt7OZ/B0hK75w9Y4bCuSuaYZPrQYwHaFG1lUqI5TtSDRI=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/mglru: fix the outdated can_swap field of the aging
- command
-To: Chuanhua Han <hanchuanhua802@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, linux-doc@vger.kernel.org,
- linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
- Shakeel Butt <shakeel.butt@linux.dev>, Shuah Khan
- <skhan@linuxfoundation.org>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Chuanhua Han <hanchuanhua@xiaomi.com>
-References: <20261203040003.16978-1-hanchuanhua802@gmail.com>
-From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261203040003.16978-1-hanchuanhua802@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:1387:b0:71b:1d8c:af83 with SMTP id
+ 006d021491bc7-71b39038c51mr34885042eaf.0.1796281203019; Wed, 02 Dec 2026
+ 23:00:03 -0800 (PST)
+Date: Wed, 02 Dec 2026 23:00:03 -0800
+In-Reply-To: <20261126190847.3064508-1-heyheyco@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b111373.3ba11d86.1c9c77.0048.GAE@google.com>
+Subject: [syzbot ci] Re: xarray: fix index jumping backwards in xas_find_marked()
+From: syzbot ci <syzbot+cif1b1747c51179b79@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, heyheyco@gmail.com, 
+	krystianmkaniewski@gmail.com, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, willy@infradead.org
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: b46i5jh53zac7zjdrar95tsitbgtioju
+X-Rspamd-Queue-Id: 02F5DC0010
 X-Rspam-User:
-X-Stat-Signature: u5kdhoi9ahabhem95tmzrm8sgp5w4xxs
-X-Rspamd-Server: rspam11
-X-Rspamd-Queue-Id: 61AB61C0008
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796280218-513425
-X-HE-Meta: U2FsdGVkX1+aP1LrLbIg7XZZ+lEYvXZywqTE0DWFwkRmDSfUoD2XkrCQCVcIQ8vDHfkm+BBnE+fPaX8OWeu3B9RSeAXbZfnIxOwRL5EAkngSM4HUNAcmpcj+4xqNiorF78XJwfRGNHHCN0eSrM/YUIUjomvcOuDAqzuUVP9/Lyp6mRlKD9sHVSOjJcYNIwrme3ngAUpBAY18k9stZNomnQDq9tEY9AohOOGMl3Rmh5FhsAKpM2eO+4rxP0rKMmTQVnDjGCSCoyPmPEkn719cm9+/IsPhsRfGKHBXsD9KseuSBD4t0z6pn3Un5XV17i+609t8SfcTMbsRqcnMldF36BFvfnht8NnExMkWfIA5Kg5IMxVVZNooDjky3FD1r7jYPOOsKb6z/WR13oVNJ55oXZJZeNBqjQcgTto3vC1o5BX9zRsRfE694yaAqxIVb32nCmJZwk3yRuxntCVv+hzlJhul00s/jYW0nmhKdAr/IevvFJ+REbSjv3OnbK0rP6nSkZSwS7RMMOeDVBxeRlVSJ3JEpk2Jvh/ssJeBuzeg8QlnGGzOwuenaGGS2Cg6kAKBvyLR06Y65Mw2DVuHiqpKT2qHpB5eGalmd/Kg8icvgvBSDhFMUll2Y5v1b2L0u26iNH/DyEQMpJ0JY6X4KUBL84uLr4PxYCt1LWqceSYXrNmNZ0XyhadGayv1h+E1RJGfYfGQaBgFQHCDKZ/KlePNWqZgm+QBECuIo7NCkS051cUWUL8yFhIQQZXT5Iapy/hLZ8KF4puL7joAfBCM+j930hrVL44CLgm9ihSlEW+EX68STT5qOPP6i0gFhuU0yC/sZmO0PqMGZWBnuYJ55y9N5m05DH0a7X/hOrz49KevM8omKozjXQ8tjxS+cmGhoXFH8pjrW8IHAxvy43XbZObrprcm4Ti8h9b3de3z4TTovsYzk8ClxsoD0IaE/sgdQ8fcEdHajogup0Cn2fHWuRb
- Kr7EYr+q
- VxlcoAmal4bnsCsQUO/kvBgZ49f8VWeziVMS44pL3LN2HnybdNo6mIz1OrlZt+NXgqyqdXh9eWVhWpliWR9LbqMiOZKlUXntZzxzykEwCUqT7P8IyoBw0Q6xYvzW9e4rXMl5CyeIVVvMxbQ6yRxYtYqqs3YWe+ktG6r1XJX59t+gNLKWRlLvx0gVbycBMUvItGiCmfMM+sv32lfsIPlsThBa+xR4Dw+f/MEKIDSzb7AYifyzqS5J+oDAaom75YPT53Ej3equlf3AJX/z++1D+qYHCaV/Vi6io+Qj+0EnHX5L98yztieOJ8c6jN6KWMEay1C8PUzP8Oi4OAE5igtzPdGofd4szOrc5D9QMyYjpb94IVQCD659Ba7yy4yQIplA6O4QEd63X0tkb5vdLx78C7j8umgFuVvZEMrqA+Thw0OUBYX0q9/a1x6hbZAWhFa/7pgPtXS9dfvW3GScf1P3/s7Xn8CIJx6xAwZEQVc+/2nNk1uk31Jt3f/2Yu00S8yoJbkiCrkqrIlCV6NMqeqHsFeuvhUBI4rMt3fPDR0kGpI9F63Eow0cVzxZFs8S1o4U4kQEhS855rccMCT1es5Acyg/KrFK/ExYCIf4JVmC3aysB1inlyXRHzMWtq8iZ/TDqe1cK
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796281203-198702
+X-HE-Meta: U2FsdGVkX1+LGSpVRUYXUw5vIVdjlP914ip+ZWjGTmEd4eHTIKjKOL9JdwMNOm2LtIOP5BUBO4bU1I8B0cIWhEYieEQaoeuJQjzABn5STuoUiNR/kDzWTj8M3YrWzgaceILNFZI2mqJBQA/HP9zjNzp6iPVrY6mPvI+F4Qfna7Tz866qT3VH4eYGzcT/LLQmHD8eO55VkAfj4GsPQEnhaMKo0TMbyeYXrpPbhkohX24mxiD9ors5Iua2HJD3gkgNDfcDvt8rG4EYOwuYeTn2yylILyEYKsJuSIO0RAcIt70HJqpnRNbu1klkhsSbdI4SeTmCdpV91sf9xMa+H9KMvlw3T0GdqIcJ+AMG+eGRt1nouycj6miHyQccRE5vKjhvmQAi9+bmljCiXqzf0KgBqXgfDiezhYzT2BPJlf0QVVySu/iPGPpzQ99lwFU9h2MyNzgqUAqoMCOU0Aqc7HOZ01QTzoqsSi0FSRoxfF7uohUanpyu1xbSPYI8+9x+MchL3kNTgDCWgy/OacAttuZ/KladCpVszirswV/jxVOJJkMsMG9mwrSpvX1/0G9bui/8+mOjsmCZyUiiKIDqrjsTt2ZAVKo1OBefidrERKI2CQtZyZVS667YXhOXQK+Ex8J/OoKvLngug7cwky5g/SElTMM5IYMXe4Cj18fZeSHpwQTMauDl/ssNVXRY466PWp8ghCukQWyK+eCgEuWo09yn/E3BAnqvxkmGmJfuQlkoVjFZZl2W6g26DZTVJRxZzRTVpIgtsfKguNAjNb2On77F+GSgihRdq80TwAXV+AzpuyzQDe+QNVPdEAy9Sml0AZEi9WMZRwMXE1HRZG4zqBs65aT180YE1uoxEu+UyuvkRC3FNPSGEVHPw2ab9PgDhgS2yaHqL9AaiGN+ryTvn5UExJbumyGPSIdG9/wZ6W9HDH7wuI1miZNQ1do+rGUwUsuW/F+mEh6V9VdaOYuqww5
+ lEjlE1dw
+ HnY8dfMxArL9qw9KRHL/D0xkAqsBpIy1e74AQpFMzk9dbDqxsqHXFQ9r7aHSkYJ8r8wz/SZwTcJAfsWcIR2etl/wHtHIQ9PYl6vBuTJvUTjraO8WErrOZV/PLM2TdCZu4lBlkKW3w1qi7VDIeKkHZtaYLv0QXRsqENyb6vOV37jjfzXqK4xojV6hEyzkyMYDlja/GLChL2WAjE4QgReic3AA4JmA6Txi4DXecbJvMERl6k5YnJYC9JtEocQwmrL5g4qgWV9JP8eOPq7RGnoWDqSiW9lBezkHq7cw31Z6U2R4YgZJ39v9W85u0JnqJmIFX7/qhxaCODa9BB/to38GiJgvOZShytw9b2n5aOjTDkMD+5phM5rD4ubdJe7Z1bLW/YhwkeU9sksNa5O+1kDIU9dTo5sHc30ADgVovUvfl5mOB2xPkBjoQB6lk5Nf6xNSpUThm9n8sQheUtSlDj2ESzVEumUwxV3plKogjWUBgffdCQtfSyUcKWkEW6MsvmCPfsReeTkJE9Is8jk2IymFbPmvZKwZ2d0ZBB+Y8kzU1vYZDFqV8RTgQqccFdV/tmh/uV54TgiKm03RijBtVWjNN4cytn9QgbCdrqDPOK6gB+poCaFi4tEx9w4fLMSwqjwgy8/4hmhivVN8fpBozeaux/+ffcCTQr8LuXpMYkzq8LBsZtzQPLODbwx20jbvGbimT1OAlLp7RzQtL9+vmA29cBVLXKgmYzivgHp4hlq80PEEahM5xe1+FaVwRYP3JwLvL8vkoc6mBl9XYrCrytGyEg/EmE+PC+hL/Lt+ICqSj9D4X/0p6KoYnznIqDR8RnsHwfEr4IMCA9CLcBJdywuSid+ZidNcUwU5CWb5LMPidw4cmKKuFGjnTnMtEaSvQopTOmCmnWdP9o0SFsJrJ9Vl5leh9wKVqp1j0K9naMde2BDytMUhOev1X2qyGeFwndqHTo0mMvluJbUTeNLQHtR1wOh8k80Np
+ YvKJXPqp
+ 6h7iECTanFesME8u8/rJ9w+sO9wVcQngxOi4WzffY/DVeHMNCItKeyA1dsWxNAiDORpBCQUn7+K05B52RURlCaFa8PkqIRW2qfJ5ldt6JJRHib1Z4dD/GfvE4u6jDm+zhuovsBte9ENBTnVhFAMaKjxtOw3efO76Ci9Ec82TRFw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,66 +99,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chuanhua,
+syzbot ci has tested the following series
 
-On 12/3/26 12:00 PM, Chuanhua Han wrote:
-> From: Chuanhua Han <hanchuanhua@xiaomi.com>
-> 
-> The fourth field of the aging command in /sys/kernel/debug/lru_gen is
-> documented as can_swap, but lru_gen_seq_write() parses it as a
-> swappiness value, the same as for the eviction command.
-> Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
-> anonymous memory only") added "max" to this field, but documented it
-> only for eviction.
-> 
-> For aging, the value decides which VMAs the page table walk scans: 0
-> skips anon and shmem VMAs, "max" skips file VMAs other than shmem, and
-> any value in [1, 200] scans both. Document the field as swappiness.
-> 
-> Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
-> ---
-> v1 -> v2:
->   - Reword the subject to make it clear this is a doc fix (Barry)
->   - Say "VMAs" instead of "pages" and mention shmem VMAs (Barry)
->   - Fix the From/Signed-off-by mismatch (Barry)
->   - Drop the test notes (Barry)
-> v1: https://lore.kernel.org/linux-mm/20261202121419.4026587-1-hanchuanhua@xiaomi.com/
-> 
->   Documentation/admin-guide/mm/multigen_lru.rst | 9 ++++++---
->   1 file changed, 6 insertions(+), 3 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-> index 9cb54b4ff5d9..7c2c6af61fe0 100644
-> --- a/Documentation/admin-guide/mm/multigen_lru.rst
-> +++ b/Documentation/admin-guide/mm/multigen_lru.rst
-> @@ -122,10 +122,13 @@ the former is the largest and that of the latter is the smallest.
->   Users can write the following command to ``lru_gen`` to create a new
->   generation ``max_gen_nr+1``:
->   
-> -    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
-> +    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
->   
-> -``can_swap`` defaults to the swap setting and, if it is set to ``1``,
-> -it forces the scan of anon pages when swap is off, and vice versa.
-> +``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
+[v2] xarray: fix index jumping backwards in xas_find_marked()
+https://lore.kernel.org/all/20261126190847.3064508-1-heyheyco@gmail.com
+* [PATCH v2] xarray: fix index jumping backwards in xas_find_marked()
 
-Or could this also be `memcg->swappiness` under cgroup v1?
+and found the following issue:
+UBSAN: shift-out-of-bounds in xa_find
 
-> +and the valid range is [0-200, max]. If it is set to ``0``, the page
-> +table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
-> +file VMAs other than shmem; otherwise, it scans both. For any nonzero
-> +value, anon and shmem VMAs are scanned even when swap is off.
+Full report is available here:
+https://ci.syzbot.org/series/c1effee3-f992-4c4c-a1f3-63e64e1fa823
 
-It reads a bit odd at first glance.
+***
 
-Maybe add a note on why we still need to scan here — e.g. to update the
-stats? Demotion could also be a case?
+UBSAN: shift-out-of-bounds in xa_find
 
-Thanks,
-Qi
+tree:      mm-new
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm.git
+base:      7903e5d4dcaa83ff649ac1573619e7dc35c84116
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/5a93f427-8e6a-4190-863a-de5526fa8d7c/config
 
->   ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
->   employs heuristics to reduce the overhead, which is likely to reduce
->   the coverage as well.
+------------[ cut here ]------------
+UBSAN: shift-out-of-bounds in lib/xarray.c:1530:20
+shift exponent 60 is too large for 32-bit type 'unsigned int'
+CPU: 0 UID: 0 PID: 35 Comm: kworker/0:2 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Workqueue: events debugfs_reap_work
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ ubsan_epilogue+0xa/0x30
+ __ubsan_handle_shift_out_of_bounds+0x36d/0x400
+ xas_find_marked+0x106f/0x15b0
+ xa_find+0x17a/0x2b0
+ debugfs_reap_work+0x97/0x210
+ process_scheduled_works+0xc5d/0x1650
+ worker_thread+0xa47/0xfb0
+ kthread+0x38b/0x480
+ ret_from_fork+0x514/0xb70
+ ret_from_fork_asm+0x1a/0x30
+ </TASK>
+---[ end trace ]---
+Kernel panic - not syncing: UBSAN: panic_on_warn set ...
+CPU: 0 UID: 0 PID: 35 Comm: kworker/0:2 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Workqueue: events debugfs_reap_work
+Call Trace:
+ <TASK>
+ vpanic+0x26f/0x710
+ panic+0xc5/0xd0
+ check_panic_on_warn+0x89/0xb0
+ __ubsan_handle_shift_out_of_bounds+0x36d/0x400
+ xas_find_marked+0x106f/0x15b0
+ xa_find+0x17a/0x2b0
+ debugfs_reap_work+0x97/0x210
+ process_scheduled_works+0xc5d/0x1650
+ worker_thread+0xa47/0xfb0
+ kthread+0x38b/0x480
+ ret_from_fork+0x514/0xb70
+ ret_from_fork_asm+0x1a/0x30
+ </TASK>
+Kernel Offset: disabled
+Rebooting in 86400 seconds..
 
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
 
