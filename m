@@ -1,104 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDEF3606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 08:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91E27606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=i6OcA8R8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AIGIH9Xb
 Received: by kanga.kvack.org (Postfix)
-	id 0679E6B05B6; Thu,  3 Dec 2026 03:55:27 -0500 (EST)
+	id 62A8B6B00EF; Thu,  3 Dec 2026 04:08:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 018256B05B7; Thu,  3 Dec 2026 03:55:26 -0500 (EST)
+	id 5DB706B05B1; Thu,  3 Dec 2026 04:08:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E6FD36B05B8; Thu,  3 Dec 2026 03:55:26 -0500 (EST)
+	id 4F1B66B05B2; Thu,  3 Dec 2026 04:08:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C2C606B05B6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 03:55:26 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 514EDA81AF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:55:26 +0000 (UTC)
-X-FDA: 85502063052.16.923CB21
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 59E21100007
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:55:22 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id C79256B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:08:39 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5B82CA0629
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:08:39 +0000 (UTC)
+X-FDA: 85502096358.20.E86DAA2
+Received: from mta1.migadu.com (out-72.mta1.migadu.com [95.215.58.72])
+	by imf05.hostedemail.com (Postfix) with ESMTP id EDC78100007
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:08:36 +0000 (UTC)
 Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=zte.com.cn header.s=z202610 header.b=i6OcA8R8;
-	dmarc=pass (policy=none) header.from=zte.com.cn;
-	spf=pass (imf05.hostedemail.com: domain of hu.shengming@zte.com.cn designates 160.30.148.34 as permitted sender) smtp.mailfrom=hu.shengming@zte.com.cn
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AIGIH9Xb;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf05.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.72 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796288124;
-	b=ShbiseULaXDlrU0yBdtuioRwn15McwvEG1YvMGfZVDb1lMTcni4YJAKrrGQfW8ASAd/fPS
-	NKRmam26H2QbG+vYk8nF0V486Sc5UPPDmj8zVjc2EUYuARELBT2f8falC9iFN9Ubz2FbXH
-	L9+KepBlZiGZ0gA2mbx2wuPM0Befy1A=
+	t=1796288917;
+	b=yEdOf2j9TFVtK93a2rMsW/ZFGx7B3Eu0+tAn8nC05h/uE7FpujWEi901hWNvrfSKMAnmm4
+	CMGHRhUhdm8QaG0cWI9XxURG6Mq0SzHAOxjhCR/4EQL7aestUlwrDxrEJohPyAqZS2r7iV
+	anG55BikCxy/WjbOLrwFcvLfi6N5+vQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796288124;
+	s=arc-20220608; t=1796288917;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=fLZtkUwm4mZTc9oGYS0jsu8lmqbkFIqNFWwWe5mapy8=;
-	b=1J1Wi0wwaJRJpRZ4yh+R/VTheog13y4C5rxeMmW5ztTByzKv8BBR097bwQeKs+QrL27who
-	Pzs1rLZ2fOzu1/T6++xcdPqXNqV8jCNLrfwl3gHStWRR0/63amFm4HhK8guBZb74hOlziB
-	eMVK33qbEROT4MWwYEpDi0fscWUftdY=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=jwy/whYNWVJfPKPeloPxRivGnt4MqE60jA0E7ErQdFs=;
+	b=xz6v1o7qqE20tqxetvA7QwiLGbLEii4pRaYjilZVZG9c/mPRQbAGRti0XIz/eOeJhnPLvK
+	UYxhSCVp4v5VsQHb+MUp8WFBoiuOs1g2JFxFikKGLrZGknihiMp0vjmmQFkFPtDI+5bstC
+	VlNBKAdnt23DgOeTXyf7ZMnXWMDNlfk=
 ARC-Authentication-Results: i=1;
 	imf05.hostedemail.com;
-	dkim=pass header.d=zte.com.cn header.s=z202610 header.b=i6OcA8R8;
-	dmarc=pass (policy=none) header.from=zte.com.cn;
-	spf=pass (imf05.hostedemail.com: domain of hu.shengming@zte.com.cn designates 160.30.148.34 as permitted sender) smtp.mailfrom=hu.shengming@zte.com.cn
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jg7kF3rpRz4yjjH;
-	Thu, 03 Dec 2026 16:55:17 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796288117;
-	bh=j2amiOgtuTPhblljoiD7/ChF/ErJ4FX0LEHilky0/I4=;
-	h=Date:From:To:Cc:Subject;
-	b=i6OcA8R8JygTyBSFJfMKnNhvC/YKaS1tYSENUiGeW3dOhUrunkFrNoNrqCjbk9oJX
-	 XEbNjKQpK11tJxeoNW8u8zhzlq5oXOuo0vNaEcX9fwvGc8WubFx2yZ5D98oDxTv4U3
-	 T3Mv+OI3SnTb6C+FPieVTQlPOpn8sw1bwleaJB6JoFvDgwU6vn0rFCUg9zPXNlKUYU
-	 jw6rJD1nTBi3Z5Kpf2UtU+T3R8JvDN5Xa6RcCzYx1SmKJtDZhZZQtdv8YIFFhELp+f
-	 l3LCgwSwV/npTC3GTMldNFUn/pEhjLzGC57xZlPNIqS8tNEfp1Gc1A7HMhN8KCN8SW
-	 v5KvtPMunPIOw==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6B38tB8x000334;
-	Thu, 3 Dec 2026 16:55:11 +0800 (+08)
-	(envelope-from hu.shengming@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 3 Dec 2026 16:55:13 +0800 (CST)
-X-Zmail-TransId: 2afa6b112e7138e-d5106
-X-Mailer: Zmail v1.0
-Message-ID: <20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn>
-Date: Thu, 3 Dec 2026 16:55:13 +0800 (CST)
+	dkim=pass header.d=linux.dev header.s=key1 header.b=AIGIH9Xb;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf05.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.72 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=mHxMLy+mhblxlrAXfhL4M0yziNebmN55c4aAJXEVMuw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796288915; v=1; x=1796893715;
+ b=AIGIH9Xb6JSSp4cplNU5vCkWClHlG5+w/sYq7kv7JsomZnbhwzQ3egqN84BfpA84Zydfpr60
+ G+wcSuY1xa4b7VOKv+JuMRrmYJZ2w3O63gh/9ieKwbLxaSSfiumiZyWSt1Yk5kaN11EzstjHPA2
+ UyRFsDC41uvGHLE6Jzi9oF9s=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 7a7830ed6a1789eb;
+	Thu, 03 Dec 2026 09:08:34 +0000
+X-Mizu-Trace-ID: 7a7830ed6a1789eb
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <61b3e09b-4b60-4654-b612-c8cf24b2574d@linux.dev>
+Date: Thu, 3 Dec 2026 17:08:26 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-From: <hu.shengming@zte.com.cn>
-To: <akpm@linux-foundation.org>, <urezki@gmail.com>
-Cc: <linux-mm@kvack.org>, <baoquan.he@linux.dev>, <zhang.run@zte.com.cn>
-Subject: =?UTF-8?B?W1BBVENIXSBtbS92bWFsbG9jOiBza2lwIGNsZWFyaW5nIHBhZ2UgYXJyYXkgaW4gdmZyZWUoKQ==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B38tB8x000334
-X-TLS: YES
-X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 16:55:17 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B112E75.000/4jg7kF3rpRz4yjjH
-X-Stat-Signature: tdfjhdfot9dzgxd689mscfhkn9eh783a
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 59E21100007
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mglru: fix the outdated can_swap field of the aging
+ command
+To: Barry Song <baohua@kernel.org>
+Cc: akpm@linux-foundation.org, axelrasmussen@google.com,
+ baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, corbet@lwn.net,
+ david@kernel.org, hanchuanhua802@gmail.com, hanchuanhua@xiaomi.com,
+ kasong@tencent.com, liam@infradead.org, linux-doc@vger.kernel.org,
+ linux-mm@kvack.org, mhocko@suse.com, rdunlap@infradead.org, rppt@kernel.org,
+ shakeel.butt@linux.dev, skhan@linuxfoundation.org, vbabka@kernel.org,
+ weixugc@google.com, yuanchu@google.com
+References: <f3525ca5-1037-43a1-8291-70675826d635@linux.dev>
+ <20261203084013.13396-1-baohua@kernel.org>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261203084013.13396-1-baohua@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: EDC78100007
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796288122-903307
-X-HE-Meta: U2FsdGVkX1/diEKg+CIzPYWo1feunIPUHU1hqY/l5a9ptqWgybQ2OLCGHuhMD9OZ8IwwqYnQXWk4AeMQo8qsjvmzadHkfUqAO9pzZ7wNclrwN+M/j19oQvdl9Xak5N8m1XUUCBdnp8/QkY4VtsHX+x9tA4p090qIXusH92WPqy6JtksWw4Hw8/V7yE3icDoPAM8aEvV4pI13oDLEltMhx/k47WlXD8mVWIFkfvmAnev7GzqEW1niz2dwF1YLBf7Z5zTqdlDUPPtBhlLMrbt+alhgLER6JC4GZQD65GIgG9hxUJWIwStwJA8Oy5KoNHq8XKwrhrX7VqJ3CyuOnoBiMHDtiby++sLoSKBOO3gmYPwxzfHXhEaoGKqq7SBBXji3BCR3vfNQg5NiNxOkvmkI1TCjP3fBBNrrPyTC0bdxOk7XBDTqpbd7+f1q+wqjpWsPzf46s4k48tcmaT8HoG4I9bXzMeXbQIPxOuG10X4vo5JHNE+qLvrzD0bspBV7Ops5qwIQoPxpr/WG/wjcroUtH+uboSkzbAiTLBC/YObbziqrYZbbCsCRD9ceBOY+4lUh1R0nCLFTb1hYWhE3L5fCtvTsnhns8QbPM99YIoVcwgWcATcKpkOemkt5p13BhyppElI61opqZSrdJxuL7h190IROMsFKlKOKIJBRdBeuEIg5WnH7NwQIpbqdCOfTnbpNZLFdhm2QRJGAOhv87UHhkpjgZtsyiNiFjN6KhogrvWz6RGHt4Znw10DWh7x5lOgtEAvxt3zACWsl6cU8BDhrknwMcyXTo1MYpXA8jELqY912UBpmmLSKUkWVNmGfYZaReqAAstZdZ7d+n4eiC7yNeo4mtYOUhCt2VU015d7joBbR+Z2CSzDFjnb8Q+RQ+4zij6rInGO0PFMLnxGElTQ6+T2soUFFy1hFa3KwkgqL64AVHg3aHObs+v0WeHd+h5ehfifb8MG8Kf7f8hnfSSj
- T3GjJ+DO
- wwNSRzGFoC0o1u0D2Dqm/mvhoj/aDgIW/hz0HRITIhJjDmk9GeElHorwoPHUYiKhKdEKAvOLGeE++6ACx4LDLtBjBs5XUTfrlnJjG8/bGKDVbABhLo8z2gJomUxS7SXx0wnxjVBx+YKQwyg0AyqjPX2TMSkgE8otGE3raLyUrnvKX+HM8Hqogvtn9nXGIQ3XsoAS70URwTfDSL+FSwp4N3eNQ3G+34lJUKa7soMMBm/Opgws0yJ511KWI5+M9g1HhpZa7gNveZbFLYXFQb3aJEy3A2Hb9XI3ecKfwBXm8lniiuAN1p/g0DRg/Rd3TSeTLuKDHD3YLAhbGQbaTprF3n0akZGDa917pcdi2X4Tq+hAt15mjYwHN7j/+mJhf7b8wSeLGi6naURMlBl2LgegdvS19YYZTeNp0nL5I1ULTZQZ6O7e0I6cSartKkyaykPiPz6DCoxxBx7EL5BnZ8NSHBsxO22aKiLNa6SmjPco1zBgKBMkZU0vsjcVXpONx9fz7g4vpV9bzyFCsBadK4D9eBj6ckw==
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 6a4rt8nap4cdm5zzksc3fjeh3xb155xh
+X-HE-Tag: 1796288916-893836
+X-HE-Meta: U2FsdGVkX1/hF4B4VzXAygQK0msbMpeAxNt2xvTN+Nu3v/9Icm6OPXXb+/TzOojOV8WYYdor89zLn4rKjwSHVsPZia3etYkdfZOZlIOEsC02Ku7514aEanFNFeOgiWCNJeS+ghx0swmFkNmA+im1yonCKAIZJpb/GaXjKyTNLN9awPiJbw6XbpR5wShRyVEBVVR1UoiTnxft3i2CKqKiDqfYNVgWBGYSY2zyMPKqQ47bLIMTUgq3ftW8JX3wn2/i8vO0Iz+X1b/VMM6sAMtRjKIp1VsHCMcaoxRlBbM8PACgyWsTHooIRGkRo+HElj1ae/Vo0q2jNCyh/cjnDRZ3k5t58njDshLOqHEJue171L7H4oqV5qtdEhaae667dDC/wcjsaaswUQKoIXHr20o+85wdToqzArSb7yIsmZmrtnLP2XzHc4QX3Qty8GN+LeVkHGbFNsDOo3arX6eTW1aY5ri1mb/esE5hhjrBH741Hiyv0nOxqQawczNWXCBjWXrsl9Gco4v5htDnfE7F6cwzSbz03JmVgCMiAqZOczKeX477vunGNMYV49JJld/OWd4OytCTMrT0DzwgT+9ytvl9GBi0azuhVFl4RFUyUa1h9z07KCHqSBtd+fT3svEH5O6mkSnA/d2LQk85xEmxZz/fM5OURnWuXVo1LD2t1D/woQ52MDcr687/YKsQyHigsu6Yla5ZvtvMFtHEYnMCHcjVanCLsWP24D7d+fhysIm5X6owZwGdS+btiBA4lpHaSG2aisXpm5PKP7N2s/BgY6259AQlLpToi6RdlCuyzvs6XmHxbbuWV6aDb/HFFTFaAYxOiHWBq7l0JUh+kvv4wkfMih9zRxf67TmZTl2I60entP73ZfjXDxix/q/jcABIkHw52inOZlon+MbQ2m+5F58JJGPPTCTpN/wkLfwJHeVwtwM4vMt4MCvAGKlfRJxCVaVp2QHvuMV8xk+M6Nrb166
+ QXIXBy45
+ McYyR8eikcuHQy3cN2dqnZf9c2A9f/3nVONj+PAX5gzTIcZ1/RVLZv0D5qLdvzf12cOYOuunF1Jik9L3ummLNuZpCImg0F5uqWtBq4PAOVjM3ZdnKDbmPDn7bnThq9deLLnhCEN4FmidUAsK5xOOn4ZDilyhTuvdtt3iGZCAYE+ka0m9p5U9jBxcff++Ns5d1/5KdpnQrY7KHQqOHc8T9pjifcIhxZxDtfRUKAKemuJISGVPogpXSan7xMCb5ShRO0SdLhtLDDP5j+ebP6b+JWwlhIlOg/je4+wZbxyY1iTNhSHXSVMgeocqM1+uyXTaPK+2OnDoCziSZr4s+JpznFoj8b/ca0RmThS6hFKQQ82drme1m9ML1fiCurVmuMsvDdLXJgOewgZa3JMcXyZg2rlQE7QO7G4SRS6uXuD9ZsmcmdZQW6M6IagzIiXE+dMiyT/mjdMrvC7BpvkqNWog/dwnt4xswZoBw5vD3yz819tmwYvINPxUFtsdnOQHrjWTOLzTp7ylnVxNsMsiT5eZQo4Biu93gKG/XYQ/JUG4/j0XnteDdR4yt4igiXG9L2fZ5pDbP+qJTNKJMI4kRhu7OuvaVtJCj8WGUEYV2jX3X9wUtGLUyPefmond3QPdvIrQqCZTc
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,83 +101,159 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shengming Hu <hu.shengming@zte.com.cn>
+Hi Barry,
 
-vm_area_free_pages() clears freed entries in vm->pages[].
-This is needed by vrealloc() shrink, which retains the array,
-but not by vfree(), which immediately releases it with kvfree().
+On 12/3/26 4:40 PM, Barry Song wrote:
+> On Thu, Dec 3, 2026 at 2:43 PM Qi Zheng <qi.zheng@linux.dev> wrote:
+>>
+>> Hi Chuanhua,
+>>
+>> On 12/3/26 12:00 PM, Chuanhua Han wrote:
+>>> From: Chuanhua Han <hanchuanhua@xiaomi.com>
+>>>
+>>> The fourth field of the aging command in /sys/kernel/debug/lru_gen is
+>>> documented as can_swap, but lru_gen_seq_write() parses it as a
+>>> swappiness value, the same as for the eviction command.
+>>> Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
+>>> anonymous memory only") added "max" to this field, but documented it
+>>> only for eviction.
+>>>
+>>> For aging, the value decides which VMAs the page table walk scans: 0
+>>> skips anon and shmem VMAs, "max" skips file VMAs other than shmem, and
+>>> any value in [1, 200] scans both. Document the field as swappiness.
+>>>
+>>> Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+>>> ---
+>>> v1 -> v2:
+>>>    - Reword the subject to make it clear this is a doc fix (Barry)
+>>>    - Say "VMAs" instead of "pages" and mention shmem VMAs (Barry)
+>>>    - Fix the From/Signed-off-by mismatch (Barry)
+>>>    - Drop the test notes (Barry)
+>>> v1: https://lore.kernel.org/linux-mm/20261202121419.4026587-1-hanchuanhua@xiaomi.com/
+>>>
+>>>    Documentation/admin-guide/mm/multigen_lru.rst | 9 ++++++---
+>>>    1 file changed, 6 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
+>>> index 9cb54b4ff5d9..7c2c6af61fe0 100644
+>>> --- a/Documentation/admin-guide/mm/multigen_lru.rst
+>>> +++ b/Documentation/admin-guide/mm/multigen_lru.rst
+>>> @@ -122,10 +122,13 @@ the former is the largest and that of the latter is the smallest.
+>>>    Users can write the following command to ``lru_gen`` to create a new
+>>>    generation ``max_gen_nr+1``:
+>>>   
+>>> -    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
+>>> +    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+>>>   
+>>> -``can_swap`` defaults to the swap setting and, if it is set to ``1``,
+>>> -it forces the scan of anon pages when swap is off, and vice versa.
+>>> +``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
+>>
+>> Or could this also be `memcg->swappiness` under cgroup v1?
+> 
+> Good catch. Currently, the documentation only mentions
+> /proc/sys/vm/swappiness for both the eviction and aging paths.
+> However, we actually override either vm_swappiness or
+> memcg->swappiness in cgroup v1.
+> 
+> static int run_cmd(char cmd, u64 memcg_id, int nid, unsigned long seq,
+>                     struct scan_control *sc, int swappiness, unsigned long opt)
+> {
+>          ...
+>          if (swappiness < MIN_SWAPPINESS)
+>                  swappiness = get_swappiness(lruvec, sc);
+>          else if (swappiness > SWAPPINESS_ANON_ONLY)
+>                  goto done;
+>          ..
+>          return err;
+> }
+> 
+> I guess we can put some words for both "Proactive reclaim" and "aging" path
+> with the below incremental changes?
 
-Add a clear_pages parameter to skip clearing when the page
-array will be freed. Pass false from vfree() and true
-from vrealloc() shrink.
+LGTM!
 
-On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
-unnecessary writes when freeing a 1 GiB vmalloc allocation.
+> 
+>  From 36deb839afb2c1a3421a54889c1e43bdea438016 Mon Sep 17 00:00:00 2001
+> From: Barry Song <baohua@kernel.org>
+> Date: Thu, 3 Dec 2026 16:33:50 +0800
+> Subject: [PATCH]
+>   Fix-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
+> 
+> Also mention that the swappiness override can override the memcg's
+> swappiness in cgroup v1.
+> 
+> Suggested-by: Qi Zheng <qi.zheng@linux.dev>
+> Signed-off-by: Barry Song <baohua@kernel.org>
+> ---
+>   Documentation/admin-guide/mm/multigen_lru.rst | 18 ++++++++++--------
+>   1 file changed, 10 insertions(+), 8 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
+> index e59621fb052f..cfb208430411 100644
+> --- a/Documentation/admin-guide/mm/multigen_lru.rst
+> +++ b/Documentation/admin-guide/mm/multigen_lru.rst
+> @@ -125,10 +125,11 @@ generation ``max_gen_nr+1``:
+>       ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+>   
+>   ``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
+> -and the valid range is [0-200, max]. If it is set to ``0``, the page
+> -table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
+> -file VMAs other than shmem; otherwise, it scans both. For any nonzero
+> -value, anon and shmem VMAs are scanned even when swap is off.
+> +or ``memory.swappiness`` in cgroup v1. The valid range is [0-200, max].
+> +If it is set to ``0``, the page table walk skips anon and shmem VMAs;
+> +if it is set to ``max``, it skips file VMAs other than shmem; otherwise,
+> +it scans both. For any nonzero value, anon and shmem VMAs are scanned
+> +even when swap is off.
+>   ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
+>   employs heuristics to reduce the overhead, which is likely to reduce
+>   the coverage as well.
+> @@ -153,10 +154,11 @@ generations less than or equal to ``min_gen_nr``.
+>   
+>   ``min_gen_nr`` should be less than ``max_gen_nr-1``, since
+>   ``max_gen_nr`` and ``max_gen_nr-1`` are not fully aged and therefore
+> -cannot be evicted. ``swappiness``
+> -overrides the default value in ``/proc/sys/vm/swappiness`` and the valid
+> -range is [0-200, max], with max being exclusively used for the reclamation
+> -of anonymous memory. ``nr_to_reclaim`` limits the number of pages to evict.
+> +cannot be evicted. ``swappiness`` overrides the default value in
+> +``/proc/sys/vm/swappiness`` or ``memory.swappiness`` in cgroup v1.
+> +The valid range is [0-200, max], with ``max`` being used exclusively
+> +for the reclamation of anonymous memory. ``nr_to_reclaim`` limits
+> +the number of pages to evict.
+>   
+>   A typical use case is that a job scheduler runs this command before it
+>   tries to land a new job on a server. If it fails to materialize enough
+ > >
+ > >> +and the valid range is [0-200, max]. If it is set to > ``0``, the 
+page
+ > >> +table walk skips anon and shmem VMAs; if it is set to > ``max``, 
+it skips
+ > >> +file VMAs other than shmem; otherwise, it scans both. > For any 
+nonzero
+ > >> +value, anon and shmem VMAs are scanned even when swap > is off.
+ > >
+ > > It reads a bit odd at first glance.
+ > >
+ > > Maybe add a note on why we still need to scan here — e.> g. to 
+update the
+ > > stats? Demotion could also be a case?
+ >
+ > The context is already clear that we're talking about > aging:
+ > "Users can write the following command to ``lru_gen`` to > create a new
+ > generation ``max_gen_nr+1``."
+ > So it should already be clear that the scan is for aging, right?
 
-Note that Baoquan He's ongoing VM_SPARSE series adds new
-callers of this helper. These callers should pass true
-to preserve the existing clearing behavior.
+Fair enough.
 
-Link: https://lore-kernel.gnuweeb.org/linux-mm/20261129150755.191662-1-baoquan.he@linux.dev/
+It just seemed odd to me that we still scan anon pages in the swap-off
+case. That seems fine as is — the aging section covers the details of
+what actually happens.
 
-Signed-off-by: Shengming Hu <hu.shengming@zte.com.cn>
----
- mm/vmalloc.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Thanks,
+Qi
 
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 320e981188c9..fa402bd38879 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -3541,14 +3541,15 @@ void vfree_atomic(const void *addr)
-  * @vm: the vm_struct containing the pages
-  * @start_idx: first page index to free (inclusive)
-  * @end_idx: last page index to free (exclusive)
-+ * @clear_pages: whether to clear freed vm->pages[] entries
-  *
-  * Free pages [start_idx, end_idx) updating NR_VMALLOC stat accounting.
-- * Freed vm->pages[] entries are set to NULL.
-+ * If @clear_pages is true, freed vm->pages[] entries are set to NULL.
-  * Caller is responsible for unmapping (vunmap_range) and KASAN
-  * poisoning before calling this.
-  */
- static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
--			       unsigned long end_idx)
-+			       unsigned long end_idx, bool clear_pages)
- {
- 	unsigned long i;
 
-@@ -3558,8 +3559,10 @@ static void vm_area_free_pages(struct vm_struct *vm, unsigned long start_idx,
- 	}
- 	free_pages_bulk(vm->pages + start_idx, end_idx - start_idx);
 
--	for (i = start_idx; i < end_idx; i++)
--		vm->pages[i] = NULL;
-+	if (clear_pages) {
-+		for (i = start_idx; i < end_idx; i++)
-+			vm->pages[i] = NULL;
-+	}
- }
-
- /**
-@@ -3605,7 +3608,7 @@ void vfree(const void *addr)
- 	if (unlikely(vm->flags & VM_FLUSH_RESET_PERMS))
- 		vm_reset_perms(vm);
-
--	vm_area_free_pages(vm, 0, vm->nr_pages);
-+	vm_area_free_pages(vm, 0, vm->nr_pages, false);
- 	kvfree(vm->pages);
- 	kfree(vm);
- }
-@@ -4643,7 +4646,7 @@ void *vrealloc_node_align_noprof(const void *p, size_t size, unsigned long align
- 			vunmap_range(addr + (new_nr_pages << PAGE_SHIFT),
- 				     addr + (old_nr_pages << PAGE_SHIFT));
-
--			vm_area_free_pages(vm, new_nr_pages, old_nr_pages);
-+			vm_area_free_pages(vm, new_nr_pages, old_nr_pages, true);
- 		}
- 		vm->requested_size = size;
- 		kasan_vrealloc(p, old_size, size);
--- 
-2.43.5
 
