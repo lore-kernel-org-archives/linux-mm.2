@@ -1,102 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D8E2606A336
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EA4C606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wdWAi/2p
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fxDIK+MO
 Received: by kanga.kvack.org (Postfix)
-	id 6AD606B00EF; Thu,  3 Dec 2026 01:39:28 -0500 (EST)
+	id 6B69D6B05B2; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 65E166B05B1; Thu,  3 Dec 2026 01:39:28 -0500 (EST)
+	id 6193A6B05B3; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 59B546B05B3; Thu,  3 Dec 2026 01:39:28 -0500 (EST)
+	id 4E1526B05B4; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 38EA96B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:39:28 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 210831A05AC
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:39:27 +0000 (UTC)
-X-FDA: 85501720374.10.BAFBFE4
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
-	by imf16.hostedemail.com (Postfix) with ESMTP id C983E18000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:39:23 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b="wdWAi/2p";
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf16.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.220 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 297466B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:43:41 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A4286805A0
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:43:40 +0000 (UTC)
+X-FDA: 85501731000.15.F19978B
+Received: from mta0.migadu.com (out-231.mta0.migadu.com [91.218.175.231])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 61AB61C0008
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:43:38 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=fxDIK+MO;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.231 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796279965;
-	b=eaDC0GpgoZ4NEK3RW8/jhY4sZeg+iOBtkMjI9GavdbqZDx78aF0DCJtiwB2SmTjNAsh02Y
-	FS3VA1Ww/gIjXPeHk55unl3F257RaikmwF3Ef9t3mo4GqXImPRxaOvT7nY47gjV1U63uUU
-	EPZwtN8VifZ6AD3tsrqwj3QeP2arK4U=
+	t=1796280219;
+	b=jM9ACCM/QGrhqcEWZ9MypAISymxS7uaZ1eMseZ2whp1DVcDh70RULedyYyEA3Nm2m53bsm
+	gYPsPvbw8kb4ZguKN1ZIDzvN54UKUbwLvi4HRy3/s/HvFIhUq+OoTyZGOcYLIQ3WuOk++I
+	mUsYQCy251jc6et9XHRFx+KePKAdQVI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796279965;
+	s=arc-20220608; t=1796280219;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=h0E7gtvwDlU1s0XQQG4E9CfB3MaDFbZYJBgfnFlzdLs=;
-	b=C9Aa4yaLhNrxYNZrF9Y6HUtkAx99AIVsT+aUghCS4/6P4L8OsvJN8wifKao8gS1oK55UdO
-	XozlEu4JPZxszY0A3RHeip2t6w6ZknfFCtKZjjmrAJY+ISIejYNDVFMoOgo7ObWq/vn4fK
-	Hix1uMeLtiBR1QEjiWk3bLm+sDwdM88=
+	bh=FJ3NvNeZFhxBK5Q/Wt6+x9HSK/nuMnK4ocMWN8amH/E=;
+	b=RVMrZ9xJfMeYPTh5TAvTAZlRSFPgbZstseb7IZb9SipqkKbJUo527xMCNuAAdmUhxwY53p
+	OP+fwzyQEt/1OtPaqKqkSJZ8XzQNX2DZbPVXmKRKpzWF30uB6E/E7SgTXIZ+0EPfcaMrYT
+	j/uSmvW4qswP1k/F9oi1wqAaCksHUx8=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b="wdWAi/2p";
-	dmarc=pass (policy=quarantine) header.from=huawei.com;
-	spf=pass (imf16.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.220 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=h0E7gtvwDlU1s0XQQG4E9CfB3MaDFbZYJBgfnFlzdLs=;
-	b=wdWAi/2pUXzoSlbdjLQT+MIqc6iUuPK2rRmnFgoqMGQMUUYMbCBkDQIkvShkw39+BUgM2XiCU
-	ADibDmnIn2ijz8bow9tH+w2UU88nbRnU56My5aGHAlnXP+hH4L5aRCZynPAfqPaLeTlUtoY6NYB
-	qbL9LYbluSxDZJmr+Cu6L6g=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jg4hQ3P5Lz12LG5;
-	Thu,  3 Dec 2026 14:38:30 +0800 (CST)
-Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0D60940579;
-	Thu,  3 Dec 2026 14:39:14 +0800 (CST)
-Received: from [10.173.98.163] (10.173.98.163) by
- whupemk100004.china.huawei.com (7.152.185.74) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 14:39:12 +0800
-Subject: Re: [PATCH] f2fs: let memory-failure remove poisoned page-cache
- folios
-To: Kurt Lin <lylin1023@gmail.com>
-CC: Andrew Morton <akpm@linux-foundation.org>, Naoya Horiguchi
-	<nao.horiguchi@gmail.com>, <linux-mm@kvack.org>,
-	<linux-f2fs-devel@lists.sourceforge.net>, <linux-kernel@vger.kernel.org>,
-	Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
-References: <20261202-f2fs-error-remove-folio-v1-1-645aef601439@gmail.com>
-From: Miaohe Lin <linmiaohe@huawei.com>
-Message-ID: <45aac4ce-c2f4-f513-4f2d-958c729b0db9@huawei.com>
-Date: Thu, 3 Dec 2026 14:39:12 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.6.0
+	imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=fxDIK+MO;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf18.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.231 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=qtw2voJWhgxwGpCWmQKzhv9jGxNk8Px1gt+Lnlgw6LE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796280216; v=1; x=1796885016;
+ b=fxDIK+MOLH3DyyRJBEDAZpQXJJr6AzaairnCJV1zkv5PoOPGMWTTMqbKMySUPEgUZGSyiufa
+ VbHRKqQ3kL4tyT+PgJoFo+crvDf12HwJc0Gglf7+kdg8ZIuVLlx9Ewgbt0O61N6OW+roe9ZW4xF
+ U10uI8JRH3kEM9Dr1TE2Kh6M=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id b452fe735176fd4d;
+	Thu, 03 Dec 2026 06:43:36 +0000
+X-Mizu-Trace-ID: b452fe735176fd4d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f3525ca5-1037-43a1-8291-70675826d635@linux.dev>
+Date: Thu, 3 Dec 2026 14:43:12 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261202-f2fs-error-remove-folio-v1-1-645aef601439@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- whupemk100004.china.huawei.com (7.152.185.74)
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: C983E18000E
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mglru: fix the outdated can_swap field of the aging
+ command
+To: Chuanhua Han <hanchuanhua802@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Kairui Song <kasong@tencent.com>
+Cc: Axel Rasmussen <axelrasmussen@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, linux-doc@vger.kernel.org,
+ linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Shuah Khan
+ <skhan@linuxfoundation.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Chuanhua Han <hanchuanhua@xiaomi.com>
+References: <20261203040003.16978-1-hanchuanhua802@gmail.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261203040003.16978-1-hanchuanhua802@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspam-User:
+X-Stat-Signature: u5kdhoi9ahabhem95tmzrm8sgp5w4xxs
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 61AB61C0008
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Stat-Signature: mhb9sprxjxs7enoshm9hxr6grcyg8t6q
-X-Rspam-User:
-X-HE-Tag: 1796279963-215524
-X-HE-Meta: U2FsdGVkX1+sJWQueQlv7qdKKarzHbZ2sLKfSIyW0E1PpCcBeEBPvDGXa5R6nr48Zh/h0xuGnUqlFuYamSLv73rtAHSqBzrb7T+tNHDHNIntO8L3/jcAXYg3Nvi/1AJiYZO/wa9Q4Y3NUz78F5unhcFTSkCDTcTetEs7MSpgaQcEP9OnVWkVIdw3ZWPBYDMPwuWLfmUauJvNdwynxzytLztYam5ZfYymJqRMBYtZdJXZXds+Ic2H6WDwKc8uubXx01tHBU/h0UdZHr9NUbBL/vp11v909GFN3z+enev8NVmvf3DjkRfbePsYOeGQ1h/cZ0G2QMwFcJV/FYrMIYMUlt1JaPt5wACDugYzXfW9zQ8bkloFGlhVk5iSClEFeUXYTZtVWhg/p6GxH1t/f5fj56YokavdKyjnvruYmErBykedCHUiq+w7uWcUPUAcCABSomEmYogaLJhLWC6+YRfTE2F4fvhOyTnJBDIFbkwoYOt67HBuNUVEire/gQC3bQh3eNb4snRJOVI5AoseQOOIW1oDdkHnMmAAZV19kzxAd6iVvd+C4nTNCGUtSgaKhPzv7UKFrLNWS0cig4ngjL46c6J0C1nNVxOxE3xzUqngCaj4m/6dJrioYf1EpyPPxBbEOuH8r+Hsoy8BoSkFv5dqWXcCKKBLbomtoDl1gtIfXgG+FuiNYoNmV0LUx8FeFQ5iXpEuZtwJmZ2zxppQjFP+shccD7LrHMv1a/D5re2yjZkS6BUL3NVbiyZk40yEQsviYU7WcuCik334dfsaa0MZRkkkJyob0Aid/JAY8iNU1eefQ8BTMB1WnrOQUZq/Vd0EWeN7xI3W0nLUAHkU8lILxpzgGRaLxLfmYgF1ZdyTAqofcMVg/cmmixdVgG8LnPVLh9NcSAwLAR/mC1Mv6P/gdkTPsYEkCjzLe1rW7C03GEupy3VNklIT9H4aDdB0avbn3zFWZzAn0+OGrkq6a1l
- g6ivaAA/
- zGuCZNmnS7um1cHXXW6qPZJqkKtW+PtkeyOdDT6glyZu8H4880lEqRn5RqqJJacSj0bFVVoFGP6x7PiF3DwIABvzAfnKbSyarUiU0wP/rdM6q7hmcxG9Num4MLi/jUGRJBFFx24g0pzh/dn7tedvqtKsyBGxkpIoTdATw0Dy+S7kDd2b6V6ox2wrWcu/zOgsCsxc7jXs/qogwmD4X65nCUh+U8MF6ZDJq8qeKEGmjnJIgNUTh/M/p06sqobMfXPOnsMEIy7snP7TWiVZ6gPHYw6Gyrgd9yxVVIHxmXhwPjZffqHqmwS+nik8ajN7yXFo/PGPLV1xUzzpN8LbYdLHwMURPkXEVQMs5G29XtMCOZ2RokXyxkqTj3/Q5/RCnaEYCLc0t1CcGKlAIggztxBC3rgu5244EFVSC48JDivCplGp/mxDka+5PFMgAUPNqNy6ZDFlbvS0WufkvBQBA3kooSPzy7SqXoTr98Ev9MvM1RJsUwXORTXRrOJ8uwY2vsRK/9rshGfChBa2SfW3rls/ClWpXLcLjr8HptZ5rgSvXBLY4JHk=
+X-HE-Tag: 1796280218-513425
+X-HE-Meta: U2FsdGVkX1+aP1LrLbIg7XZZ+lEYvXZywqTE0DWFwkRmDSfUoD2XkrCQCVcIQ8vDHfkm+BBnE+fPaX8OWeu3B9RSeAXbZfnIxOwRL5EAkngSM4HUNAcmpcj+4xqNiorF78XJwfRGNHHCN0eSrM/YUIUjomvcOuDAqzuUVP9/Lyp6mRlKD9sHVSOjJcYNIwrme3ngAUpBAY18k9stZNomnQDq9tEY9AohOOGMl3Rmh5FhsAKpM2eO+4rxP0rKMmTQVnDjGCSCoyPmPEkn719cm9+/IsPhsRfGKHBXsD9KseuSBD4t0z6pn3Un5XV17i+609t8SfcTMbsRqcnMldF36BFvfnht8NnExMkWfIA5Kg5IMxVVZNooDjky3FD1r7jYPOOsKb6z/WR13oVNJ55oXZJZeNBqjQcgTto3vC1o5BX9zRsRfE694yaAqxIVb32nCmJZwk3yRuxntCVv+hzlJhul00s/jYW0nmhKdAr/IevvFJ+REbSjv3OnbK0rP6nSkZSwS7RMMOeDVBxeRlVSJ3JEpk2Jvh/ssJeBuzeg8QlnGGzOwuenaGGS2Cg6kAKBvyLR06Y65Mw2DVuHiqpKT2qHpB5eGalmd/Kg8icvgvBSDhFMUll2Y5v1b2L0u26iNH/DyEQMpJ0JY6X4KUBL84uLr4PxYCt1LWqceSYXrNmNZ0XyhadGayv1h+E1RJGfYfGQaBgFQHCDKZ/KlePNWqZgm+QBECuIo7NCkS051cUWUL8yFhIQQZXT5Iapy/hLZ8KF4puL7joAfBCM+j930hrVL44CLgm9ihSlEW+EX68STT5qOPP6i0gFhuU0yC/sZmO0PqMGZWBnuYJ55y9N5m05DH0a7X/hOrz49KevM8omKozjXQ8tjxS+cmGhoXFH8pjrW8IHAxvy43XbZObrprcm4Ti8h9b3de3z4TTovsYzk8ClxsoD0IaE/sgdQ8fcEdHajogup0Cn2fHWuRb
+ Kr7EYr+q
+ VxlcoAmal4bnsCsQUO/kvBgZ49f8VWeziVMS44pL3LN2HnybdNo6mIz1OrlZt+NXgqyqdXh9eWVhWpliWR9LbqMiOZKlUXntZzxzykEwCUqT7P8IyoBw0Q6xYvzW9e4rXMl5CyeIVVvMxbQ6yRxYtYqqs3YWe+ktG6r1XJX59t+gNLKWRlLvx0gVbycBMUvItGiCmfMM+sv32lfsIPlsThBa+xR4Dw+f/MEKIDSzb7AYifyzqS5J+oDAaom75YPT53Ej3equlf3AJX/z++1D+qYHCaV/Vi6io+Qj+0EnHX5L98yztieOJ8c6jN6KWMEay1C8PUzP8Oi4OAE5igtzPdGofd4szOrc5D9QMyYjpb94IVQCD659Ba7yy4yQIplA6O4QEd63X0tkb5vdLx78C7j8umgFuVvZEMrqA+Thw0OUBYX0q9/a1x6hbZAWhFa/7pgPtXS9dfvW3GScf1P3/s7Xn8CIJx6xAwZEQVc+/2nNk1uk31Jt3f/2Yu00S8yoJbkiCrkqrIlCV6NMqeqHsFeuvhUBI4rMt3fPDR0kGpI9F63Eow0cVzxZFs8S1o4U4kQEhS855rccMCT1es5Acyg/KrFK/ExYCIf4JVmC3aysB1inlyXRHzMWtq8iZ/TDqe1cK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,35 +106,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/12/2 1:15, Kurt Lin wrote:
-> f2fs_dblock_aops has no ->error_remove_folio(). memory_failure() then
-> falls back to mapping_evict_folio(), which cannot remove a dirty folio.
-> So when a dirty f2fs page-cache page is hard-poisoned, recovery fails:
-> 
->   Memory failure: 0x6289: Failed to invalidate
->   Memory failure: 0x6289: recovery action for dirty LRU page: Failed
-> 
-> madvise(MADV_HWPOISON) returns -EBUSY and the poisoned folio stays in
-> the page cache. read() keeps returning its contents without an error,
-> and the next fsync() writes it back to disk before reporting -EIO. With
-> a real memory error, the kernel keeps reading the poisoned memory.
-> 
-> Set ->error_remove_folio() to generic_error_remove_folio(), as ext4,
-> xfs, btrfs and others do. The folio is then truncated at the time of
-> the error, and f2fs_invalidate_folio() drops its dirty accounting:
-> 
->   Memory failure: 0x742b: recovery action for dirty LRU page: Recovered
-> 
-> madvise() returns 0 and nothing is written back. fsync() still reports
-> -EIO, and an atomic write with a poisoned page still fails to commit
-> with -EIO and is rolled back.
-> 
-> Found and tested with the help of an AI coding assistant.
-> 
-> Signed-off-by: Kurt Lin <lylin1023@gmail.com>
+Hi Chuanhua,
 
-Reviewed-by: Miaohe Lin <linmiaohe@huawei.com>
+On 12/3/26 12:00 PM, Chuanhua Han wrote:
+> From: Chuanhua Han <hanchuanhua@xiaomi.com>
+> 
+> The fourth field of the aging command in /sys/kernel/debug/lru_gen is
+> documented as can_swap, but lru_gen_seq_write() parses it as a
+> swappiness value, the same as for the eviction command.
+> Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
+> anonymous memory only") added "max" to this field, but documented it
+> only for eviction.
+> 
+> For aging, the value decides which VMAs the page table walk scans: 0
+> skips anon and shmem VMAs, "max" skips file VMAs other than shmem, and
+> any value in [1, 200] scans both. Document the field as swappiness.
+> 
+> Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+> ---
+> v1 -> v2:
+>   - Reword the subject to make it clear this is a doc fix (Barry)
+>   - Say "VMAs" instead of "pages" and mention shmem VMAs (Barry)
+>   - Fix the From/Signed-off-by mismatch (Barry)
+>   - Drop the test notes (Barry)
+> v1: https://lore.kernel.org/linux-mm/20261202121419.4026587-1-hanchuanhua@xiaomi.com/
+> 
+>   Documentation/admin-guide/mm/multigen_lru.rst | 9 ++++++---
+>   1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
+> index 9cb54b4ff5d9..7c2c6af61fe0 100644
+> --- a/Documentation/admin-guide/mm/multigen_lru.rst
+> +++ b/Documentation/admin-guide/mm/multigen_lru.rst
+> @@ -122,10 +122,13 @@ the former is the largest and that of the latter is the smallest.
+>   Users can write the following command to ``lru_gen`` to create a new
+>   generation ``max_gen_nr+1``:
+>   
+> -    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
+> +    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+>   
+> -``can_swap`` defaults to the swap setting and, if it is set to ``1``,
+> -it forces the scan of anon pages when swap is off, and vice versa.
+> +``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
 
-Thanks.
-.
+Or could this also be `memcg->swappiness` under cgroup v1?
+
+> +and the valid range is [0-200, max]. If it is set to ``0``, the page
+> +table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
+> +file VMAs other than shmem; otherwise, it scans both. For any nonzero
+> +value, anon and shmem VMAs are scanned even when swap is off.
+
+It reads a bit odd at first glance.
+
+Maybe add a note on why we still need to scan here — e.g. to update the
+stats? Demotion could also be a case?
+
+Thanks,
+Qi
+
+>   ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
+>   employs heuristics to reduce the overhead, which is likely to reduce
+>   the coverage as well.
+
 
