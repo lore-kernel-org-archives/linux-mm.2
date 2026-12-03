@@ -1,117 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C51AC606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4716F606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 14:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQrur7T
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXPxCFml
 Received: by kanga.kvack.org (Postfix)
-	id CF4446B00EF; Thu,  3 Dec 2026 09:30:46 -0500 (EST)
+	id 532896B05B3; Thu,  3 Dec 2026 09:33:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CCB9C6B05B2; Thu,  3 Dec 2026 09:30:46 -0500 (EST)
+	id 4E3986B05B9; Thu,  3 Dec 2026 09:33:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C08B66B05D8; Thu,  3 Dec 2026 09:30:46 -0500 (EST)
+	id 3F8C06B05D8; Thu,  3 Dec 2026 09:33:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 9D77A6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:30:46 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3B0D31A06E0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:30:46 +0000 (UTC)
-X-FDA: 85502908092.28.168D990
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 1A0EA6B05B3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:33:51 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id B3377A0736
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:33:50 +0000 (UTC)
+X-FDA: 85502915820.26.B26608E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 6870A2000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:30:44 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NiQrur7T;
+	by imf23.hostedemail.com (Postfix) with ESMTP id 1284F140014
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:33:48 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cXPxCFml;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796308244;
-	b=jQ10/Tt8NrP7/b0Cp6NzkRqJY0EMi8Z+Gj5hjwlqU1gLQ7IM9HVy0Gnso3BHtOB2feEOcl
-	0ZstAHcxB5yVSvz299IL0TdJ6iNuBrHf+PZBLzmjcNOA9yBbrzuALDX7q8O2F0yGkztGBr
-	wR2R7uU8tYGLP9jQvsxqs02WaD/TUcY=
+	t=1796308429;
+	b=OxW3EBsNilbK02V1yp9VIqt+14ewBbXLLjrvUNeCVC3WcMhhj5QDNekida6d5Rqt1kPQan
+	9nOc8rm03b+tWGqdkseggbj1JCUvnnJxpAvFeHTwJsAd21hsUD9TYmRum2orfgxIzXsyvR
+	Sf40Omm7Mt3jaWIHZAtlPwEasG7KfEw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796308244;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796308429;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=;
-	b=plkHfyi5ODqtalww8yx0v50KtB2lPKpPJp66rOVJT2Ui/LNnlUjcPAxcJLyiayJkdotVKE
-	imPls2QIqU93ANZFDHARfk0T2CCJLkuHB+40KXzC1glfGO6cLmtfRcTkfEc9lUWQQWm6/J
-	pNZK7y3qDeCE/DFFBt57rwe4EVofkD4=
+	bh=y85dfMMGgjfH8LA91KrLsbkbkOiNS66urmsMRj02x+U=;
+	b=wXH4+eeyECipl5wHOAXcEOUvokNCfnAI9j+tGprPE1b0oRxSpwfeEN8MeyXYKIswwZ7/DL
+	uN81ERtvdWz3nKWq59b2HbkwT77NHHRSx8Ujo4xujGgTQuOsUUNGn9qQVeRiaaTRXzCHM8
+	gnqE9uktOTS4AfAfle/T6qN/2/1Ipxk=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NiQrur7T;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cXPxCFml;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8C7EB44988;
-	Thu,  3 Dec 2026 14:30:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6621F00893;
-	Thu,  3 Dec 2026 14:30:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 340F240830;
+	Thu,  3 Dec 2026 14:33:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4B2E1F000C1;
+	Thu,  3 Dec 2026 14:33:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308243;
-	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NiQrur7ThAApmq+vySzZX3s2Wlc0jaSeT27ToY8sug1nS4bx0ihy9294bkFkEPkgy
-	 CmrqlhFwFmcvBb64eFrUGIXvUCZSnHzytf23FwPUFYDWsoJetzVQBT9r485+hVuKtl
-	 8Saay1kuPhlNfbVag0tgF0q2LigX96NVq5f9HTtenvrGPgkBXb3cwyZ2oH+C25TiYu
-	 JVYdPgBhjKvXY1jqe8BWwdpfFfD2q2oFn0xU/aVAmQZ2lai3qoer4M6j7pHWnL1cze
-	 Cc1EkyZG9nxtPAwma1ACbPeen8crbEiiVEsDJD86EWPpF1t4LxLHkgNMR1wxNxIaSq
-	 aPrepM1P2DhDw==
-Date: Thu, 3 Dec 2026 16:30:28 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-Message-ID: <axF9BESVLl_aMnLm@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203104925.77590A0b-hca@linux.ibm.com>
-X-Stat-Signature: 1p6hi4m6cf8sg567ctbjg61gk4j16e56
-X-Rspamd-Queue-Id: 6870A2000E
+	s=k20260515; t=1796308428;
+	bh=y85dfMMGgjfH8LA91KrLsbkbkOiNS66urmsMRj02x+U=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=cXPxCFmlsdvtVHf1KRrJt+Dt/Spv1LaD9O1IkGIL6cliE6ASNJinnZhmF91u4phO8
+	 xJLXC1/y5RrcKYYzh0n40RW1YJSrfCoEcvWfpgIUCnSIFx3z/xoi4WxZ9D8rTKsCG8
+	 VAP8SmoRI++svko61Z5Qh9uxr1oWCLVtoo27oWFjw+qPvFWZJQb5yaJYmTUZ3I6AED
+	 ZcGOzROaXqY5mcraYr7gH9mdegkj88qD89erkKVdjHYrBmP0ivDc1oDOjQ+0+a5CBa
+	 7iZntWuGFahOvHtoAEMWen9lpY59z+o0YWmXwI8wWhUDsJMY5O+MQLpmaG/TWsEyA8
+	 Z5UYmRn7aHBcg==
+Message-ID: <sashiko-outbox-247978@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 02/10] riscv: add infrastructure for preemptible
+ this_cpu operations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
+ il.com, 
+ morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261203135328.32990-3-cuiyunhui@bytedance.com>
+References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+ <20261203135328.32990-3-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:33:45 +0000
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796308244-720058
-X-HE-Meta: U2FsdGVkX1++1HaAciebYRCByeMxhdGdLkTDoZEWBlCXyqKmTuRgIxHRTCQ/RsFj7uG2MuW8ar6XHuc4tF77cXaiGdeMYe88AFgTqvZ7VAD/CHeHGUscvua/eO+k0mmmbK2nIRlyWFtBbtcMH/JBVpasb+rAFfPuNrGCVnjrEWrvlw66+P24C1pPaQ6T53EI0Vuq3YlEsoy/f30RIvV8q1qKhm3pwYY7eDD8mww2EQwwSSFXOdRgbLs0EP5u7Nw8SOIRZFtMc7XIwvdXCD2pwd6fHff6tPcriSi87SqW/2EU3MmgELRqMrTimfizpuziWzOxOtjqYKlE0OVub+W1gVQgQ9LXRbaPvz5PPNpIis4Qw8+U58jj9yvCEcZ/ifuvCvzjMoGPv2tPhOdcMYvkV+ba9aFK/K9pfMJMVU11cBOxayjOfi8DovwQ8fu4n8yyHYLyq49V4Ymr/IbdVtG4TWDteR/3qN/22C0KMRFuGyl22sn1qsjBNVIQZpBb3Hr5g8J6TEmCzL0Xs8viFTeuYm4BLVxGyQwxtdaz/Q6Nq1wjrbGZaK27MjQoJkYOXDnWIrB6XfQEjrSGjLXq+nWD8avxRaLQ4zSjHX8JRlmfDcd4SQOpilTjVc00CfV1mNBlSVhFrvhV0QzZTksRkWy0JDP0CLpwDz9M1WuL45IXWpfkZ8j1M0vHEfgmORfFT64x04PCn9ZJp67WarbqHRZvD9HZ0VadkyGJqvgK4eRt0yohrddaBsq1BnTNM2yTgjJJgYO7VtYu4uAWXgRUaZxwNO/OzvjQWTlMoZvVwl8oGYS0wnPcnrI9RifJKMPxgpEFu4cW3HHPKOwn2JAnOCWpldkLeUGpceOKo43IPHc9QHscr0MVY6YDCSmerG2c235nJFogjs2/AVRpV/Qlq65ITuRYll9Xg//IJhc6faE5M0MfahJvHE3nqBd8ZK7Hc0iSMj8cimG48Zz3KJiX/PI
- qonA1JzO
- nRo9zz103FdKNtch4ZOMIS/R0HYPqQmvqlKT7wuQZDOgLKqRjpjlboxiAsUXcoXYhZkLig65JIupRKN+MptuJJK+e7y+ceUb+XwBhZTgWtB4tWqIEfokHpPgodWuX2wXBFNfQBXnZiRNYTQQEm88WX6hRfmZZfAnyOtxAx54+xE5ICdf1LV+YcjHnhaQzzfHJQ3wI9HHIjZWO/74gWjF6YHuB5ULccKquokvTaOuYT+pncvZLthBl7mVs+KOCL7xxXHIzKNBYGTpbSYrF91RSU+8x/r56BhpsuMR4rJu/Vx/1gH717a6NzweOzmm2m6WwQhufHD5idbb0AFy/zBDpVEg1IA5qaWxCpbbZCwkgr8ls3nw/D+Z9roug7+IoPY5kYimoZLFNkTrPNE9bpJIe7lZp2MIO6kMnx7A+w953cjXGERTwx1Qypyn4FX8cnou8vE+ww2ZZQu9bISmJwtSYdkQddMd7XY7thRPTh6G00F5lRZXq7cVIkQKPwuuos86xAYZddhBH/XVhf2MwE41EicNONHQzpNu4drmsJdUrM1CVRJ2Sj6ufD4rDivO5OqWFuZvjlVXMkSbw+2SedWXruhFdSg==
+X-Stat-Signature: qz65g74h3rheiu3bqbc1ey88nykuxswy
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 1284F140014
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796308428-373193
+X-HE-Meta: U2FsdGVkX1/gnLlkVBGJJGuArNNpdewQE2GOZ0TgsGpD1u6fMpGtByx49vQoJMAq7Ecze8C08vUlrXtmExKzjO3ELYEjSkFLp7m1jgqo4GGjgnFEU3DKdU+oTY8OmPKSUpekNzbayJnA62BMGfQb0XuKiz5KB3w+JMD9mxaNgF1JQIKAT4kP/ODmP12jJf0lMLLdVV6IZAcKJxbJYgK/gy9hFTVzatwxMJQKRuZn9NtwfSH5X1lpd0RcSIJmrcFof+YvZ26RvgjV5xpo3TIbBWRJ8sv59y3pS9Qh4vaqc09IUBmHOuw1RUQ4LpmDRad2xZYxRkfVImGZKeq7tHmfnk6msDnjaVpbAoV/zFz/U/Sv91EwytbC4hpn/4LaepVrxxzJTSpubO+96H+7TQ6qI45wyoqEJB531R/iMcrD84Yu+VIAGAaLbwibuwqwGpQ4xfLyeG1ClTNkGXJlZABgcJOkvqj6dF9OkafH8FP3k+tZ/zf1dCPbgyB/JN/PiNTIYkX1z18XU/PAbCdozlTnPHpWZXO4xcdLS3LICdV3ZHBGrcmkPbN3KB0AEYpY1Gwwb1CMG5H0Uu/iRsjOMH21oCeRqVvts9kO31RpvukQsJPBlWzLVZxMlLMW3U23/cdkyIc+rH40LpAnHlPprMj1RDA2Ohz0BNeSEUcrHa+ziqkORfDy++YMbLkm3RWvGXGZjPMeZCZejNob+Tm85rvdPAKOkUcNxSFUrt7cNq660AAYAU5fDNpVqZioEJqZBvPBvj6HmSKwfBP4MbiY5tjNjqRlF36dKEkOyjs4Wgm80gOkmCR1GVOz/kcm+yfUWhX7XSFODs7deOoi7P9EiGO063hB95csSlNzgep1aYBL3l5o6UV4WTH8d5v15WyuCEHFE64jc5mCvRnQUv0wa+LptUpI988q89g1zGu4duVmMjdvDtPBxlK3jb/Wnlj7X1nnRWY400pWDbNfZYyR97S
+ dTNUw8lT
+ UqO9ljae7luadz9v9iYsZMfpLHTpaYKshx4VAHjcSU98+qEkw/uJ4xkkpWPMfP99qvLosasVyZWl8N5il6dhqWxq4LcS9VJzNika7oIZn7YeNtYR8XQKYXXRlYFV4qQytdcOR1jZOSHVTAWO4C12IIB0dkqRkRzEzfdfEZdx9LQpAdcvhUrkjmKHVHCUgf1J9Yrdz+faiF/GYHv6IuJ0X5jSFRXBluSB+ljH2WV07zLatRaDzOQhkpJPoyRKI/SnsumsEeVC64vnfRjLhaMoYuSTtmdu8kcGZz5M3WaJBGGqyHbtVywrx5zpbIKOlK9SmhxxIy8tptfJcoaNDfr9vFmERoVp7J0httrrZ2XLh0c43rUDiBQhly52UxEKy7/p3/TBTTSQXescG1EmgwTLfhMMMcB6ziLG4i9gRU+RDP4JXlr9iR1ezosSf6QcxZM5C1SvYDm+x9crSZj8HjaxWjscaB/zo8F4mKF2pETpJiYc5wdHTWCsNiEHsluS8x3Q8cDOLuIKuhHA7aZzE6+deJbyR01SzhwLyswS+oGE/PyE4VUcMR/dgLeSNWKlqUUvxZS1mD2rKCwdLFlG4YFxDoBSsgqD5ASiF4apzKRdhTy9UUU+TY3hQgnEzfJIW2ZfK8u3f8OUtg1tHcvxGpg2559OghtQxqLOJ4zviLIXHtRlmwswxopHkpoe0V3AEAjNq+afr7KJBG0SyhPfZQYpPhfmtqO9fFkJCHMlOd+OZGSbrSZduZpN7fixtrlubEVw0gVL5NUC2p3ie+MehIfzCD1kx7XYuU0SeejrkRR3gL5Qw5dZYTbUGGZ2TC4xmlFy5mmi3ArMYv/5OgYWbnQoIW743o23WuaA+YV//bsDdsKaTZa+1HzwWOCb0UwsSpj1fj6fvbq7IJOr0P72G3wkfFqb+cbpW5gS6vou2uyaBZzcF2x4TFHNQVcMPc8y9BTZyoTFrA33Le69yqo1IK2chy5f68Pui
+ FORbozb7
+ vRn5qY0niYuCKsJFNptG+g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,109 +95,248 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
-> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
-> > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
-> > inittext section writable").
-> > 
-> > Remove it.
-> > 
-> > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> > ---
-> >  arch/s390/include/asm/set_memory.h | 1 -
-> >  1 file changed, 1 deletion(-)
-> 
-> I'd rather keep it, since it would be useful for execmem_force_rw(), which
-> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
-> set_memory_rwnx().
-> 
-> set_memory*() calls are quite expensive on s390 (I guess that's true for all
-> architectures). Collapsing calls doesn't seem to be the worst idea.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] riscv: noinstr violation in riscv_pcpu_regs_fixup() and
+  entry-common.o
+- [Medium] riscv: thread_info.pcpu_gprs padding pushes scs_sp across
+  cacheline
+- [Medium] riscv: unconditional pcpu_gprs migration fixup overhead on
+  CONFIG_SMP=3Dn
+- [Low] riscv: asymmetric gprs operand syntax in __PCPU_GPRS_BEGIN/END
+  macros
+- [Low] riscv: redundant pcpu_gprs_exit store in ret_from_exception when
+  zero
+- [Low] riscv: handle_kernel_stack_overflow() leaves stale
+  thread_info.pcpu_gprs
+--
 
-I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
-added on x86 and maybe others as well.
+commit 072f5f618ab3d6a5823cb33debcecd13e832daaa
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-Since the rework is going to be slow, I can take it from here and post
-a more general patch that updates other architectures too.
- 
-> Something like the below maybe?
-> 
-> diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
-> index b453dd2d6a8e..580d81324e82 100644
-> --- a/arch/s390/include/asm/set_memory.h
-> +++ b/arch/s390/include/asm/set_memory.h
-> @@ -23,6 +23,7 @@ enum {
->  int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
->  
->  #define set_memory_rox set_memory_rox
-> +#define set_memory_rwnx set_memory_rwnx
->  
->  /*
->   * Generate two variants of each set_memory() function:
-> diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
-> index 27c32fbabfec..0bbdb63a406d 100644
-> --- a/include/linux/set_memory.h
-> +++ b/include/linux/set_memory.h
-> @@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
->  }
->  #endif
->  
-> +#ifndef set_memory_rwnx
-> +/**
-> + * set_memory_rwnx - make a kernel mapping writable and non-executable
-> + * @addr: page aligned start of the kernel virtual address range
-> + * @numpages: number of pages in the range
-> + *
-> + * The mapping is made non-executable before it is made writable so that it is
-> + * never writable and executable at the same time. A failure may leave the range
-> + * non-executable but not writable.
+riscv: add infrastructure for preemptible this_cpu operations
 
-Heh, it is never writable and executable at the same time indeed, but a
-failure in the middle of set_memory_nx() just leaves the old permissions :/
+This commit adds per-CPU register tracking in thread_info and pt_regs,
+inline assembly helpers to delimit preemptible per-CPU regions, and an
+exception-return fixup routine to recompute per-CPU offset and address
+registers after CPU migration.
 
-> + *
-> + * Flushes the TLB for the range.
-> + *
-> + * Return: 0 on success, negative error code on failure.
+Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+
+[ ... ]
+
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
+cpu.h
+> index faf9a75ec66d7..3cd60ef18815e 100644
+> --- a/arch/riscv/include/asm/percpu.h
+> +++ b/arch/riscv/include/asm/percpu.h
+> @@ -3,12 +3,58 @@
+
+[ ... ]
+
+> +/*
+> + * Mark a region where the per-CPU offset and address registers may need=
+ to
+> + * be rewritten by exception return after migration.  The three registers
+> + * must remain distinct for the whole region.
 > + */
-> +static inline int set_memory_rwnx(unsigned long addr, int numpages)
+> +#define __PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)		\
+> +	__DEFINE_ASM_GPR_NUMS						\
+> +	__PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)			\
+> +	"li %[" #off "], " __PCPU_GPRS_VALUE "\n"\
+> +	"sh %[" #off "], %[" #gprs "]\n"		\
+> +	REG_L " %[" #off "], %[" #pcpu_offset "]\n"\
+> +	"add %[" #addr "], %[" #pcp "], %[" #off "]\n"
+> +
+> +#define __PCPU_GPRS_END(gprs)						\
+> +	"sh zero, " gprs "\n"
+
+[Severity: Low]
+Should __PCPU_GPRS_END(gprs) format its operand the same way as
+__PCPU_GPRS_BEGIN()?
+
+__PCPU_GPRS_BEGIN() takes an unquoted operand name and wraps it in %[#gprs],
+while __PCPU_GPRS_END() concatenates gprs as a string literal, forcing
+callers to pass gprs to one and "%[gprs]" to the other.  __PCPU_GPR_NUM()
+also uses __stringify() while the asm lines use raw #.
+
+Using "%[" __stringify(gprs) "]" in __PCPU_GPRS_END() and __stringify()
+throughout __PCPU_GPRS_BEGIN() keeps both macros symmetric.  It would also
+help to note in the comment that pcp must stay unmodified and off/addr
+cannot hold live outputs before __PCPU_GPRS_END().
+
+> diff --git a/arch/riscv/include/asm/ptrace.h b/arch/riscv/include/asm/ptr=
+ace.h
+> index addc8188152f7..355818c709b36 100644
+> --- a/arch/riscv/include/asm/ptrace.h
+> +++ b/arch/riscv/include/asm/ptrace.h
+> @@ -53,6 +53,8 @@ struct pt_regs {
+>  	unsigned long cause;
+>  	/* a0 value before the syscall */
+>  	unsigned long orig_a0;
+> +	/* Active preemptible per-CPU operation, if any. */
+> +	unsigned long pcpu_gprs;
+>  };
+
+[Severity: Medium]
+Should this migration-fixup infrastructure be gated on CONFIG_SMP?
+
+On CONFIG_SMP=3Dn kernels tasks cannot migrate and per-CPU offsets are
+always zero, yet pcpu_gprs is unconditionally added to struct pt_regs and
+struct thread_info, entry-common.o is built unconditionally, and
+handle_exception()/ret_from_exception() save and restore it on every trap.
+
+Adding pcpu_gprs pushes struct pt_regs past a 16-byte boundary, growing
+PT_SIZE_ON_STACK by 16 bytes on every trap frame (to 304 bytes on RV64 and
+160 on RV32).  __PCPU_GPRS_BEGIN()/__PCPU_GPRS_END() also add extra loads,
+stores, and fixup calls on every this_cpu operation to recompute pcp + 0.
+
+[ ... ]
+
+> diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/as=
+m/thread_info.h
+> index f10ba62b61016..51c4076763c1b 100644
+> --- a/arch/riscv/include/asm/thread_info.h
+> +++ b/arch/riscv/include/asm/thread_info.h
+> @@ -63,6 +63,7 @@ struct thread_info {
+>  	long			user_sp;	/* User stack pointer */
+>  	unsigned long		syscall_work;	/* SYSCALL_WORK_ flags */
+>  	unsigned long		pcpu_offset;
+> +	unsigned short		pcpu_gprs;
+>  #ifdef CONFIG_SHADOW_CALL_STACK
+>  	void			*scs_base;
+>  	void			*scs_sp;
+
+[Severity: Medium]
+Does placing 2-byte pcpu_gprs before scs_base push scs_sp into a second
+cache line on RV64?
+
+struct task_struct (with thread_info at offset 0) is aligned to
+L1_CACHE_BYTES (64 bytes).  Before this patch, flags through scs_sp fit
+within the first 64 bytes; inserting unsigned short pcpu_gprs at offset 48
+adds 6 bytes of alignment padding and shifts hot scs_sp to offset 64.
+
+Because handle_exception(), ret_from_exception(), and __switch_to() access
+TASK_TI_SCS_SP(tp), every syscall, IRQ, and context switch under
+CONFIG_SHADOW_CALL_STACK will touch two cache lines instead of one.
+
+Putting scs_sp before cold scs_base and placing pcpu_gprs after scs_sp
+keeps all hot entry fields in the first cache line.
+
+[ ... ]
+
+> diff --git a/arch/riscv/kernel/entry-common.c b/arch/riscv/kernel/entry-c=
+ommon.c
+> new file mode 100644
+> index 0000000000000..164505962d131
+> --- /dev/null
+> +++ b/arch/riscv/kernel/entry-common.c
+> @@ -0,0 +1,30 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/compiler.h>
+> +#include <linux/percpu.h>
+> +
+> +#include <asm/current.h>
+> +#include <asm/ptrace.h>
+> +
+> +/*
+> + * If the interrupted context had an active per-CPU operation, rewrite i=
+ts
+> + * saved offset and address registers for the CPU on which it will resum=
+e.
+> + */
+> +void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs)
 > +{
-> +	int ret = set_memory_nx(addr, numpages);
+> +	unsigned long pcpu_offset =3D __my_cpu_offset;
+> +	unsigned long gprs =3D regs->pcpu_gprs;
+> +	unsigned long pcp;
+> +	unsigned int reg_pcp;
+> +	unsigned int reg_off;
+> +	unsigned int reg_addr;
 > +
-> +	if (ret)
-> +		return ret;
-> +	return set_memory_rw(addr, numpages);
+> +	reg_pcp =3D FIELD_GET(PCPU_GPR_PCP, gprs);
+> +	reg_off =3D FIELD_GET(PCPU_GPR_OFF, gprs);
+> +	reg_addr =3D FIELD_GET(PCPU_GPR_ADDR, gprs);
+> +
+> +	pcp =3D regs_get_gpr(regs, reg_pcp * sizeof(unsigned long));
+> +	regs_set_gpr(regs, reg_off * sizeof(unsigned long), pcpu_offset);
+> +	regs_set_gpr(regs, reg_addr * sizeof(unsigned long), pcp + pcpu_offset);
 > +}
-> +#endif
+
+[Severity: Medium]
+Can riscv_pcpu_regs_fixup() call non-noinstr instrumentation from
+ret_from_exception?
+
+ret_from_exception invokes this helper after irqentry_exit(), outside RCU
+watching.  regs_get_gpr() and regs_set_gpr() use unlikely() instead of
+unlikely_notrace(), so CONFIG_TRACE_BRANCH_PROFILING emits calls to
+ftrace_likely_update(), which can tamper with SR_SUM or enter the tracer.
+
+arch/riscv/kernel/Makefile also builds entry-common.o without
+-DDISABLE_BRANCH_PROFILING or KCOV, UBSAN, and KASAN opt-outs, leaving
+riscv_pcpu_regs_fixup() open to UBSAN and KCOV (on GCC < 12) calls.
+
+Using unlikely_notrace() in regs_get_gpr()/regs_set_gpr() and disabling
+branch profiling, KCOV, UBSAN, and KASAN for entry-common.o avoids this.
+
+> diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+> index 628b85e3915a7..65298ac828959 100644
+> --- a/arch/riscv/kernel/entry.S
+> +++ b/arch/riscv/kernel/entry.S
+> @@ -198,6 +198,8 @@ SYM_CODE_START(handle_exception)
+>  	REG_S s4, PT_CAUSE(sp)
+>  	REG_S s5, PT_TP(sp)
+> =20
+> +	pcpu_gprs_entry tp sp s0
 > +
->  #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
->  /**
->   * set_direct_map_invalid_noflush - remove pages from the direct map
-> diff --git a/mm/execmem.c b/mm/execmem.c
-> index 349cadd87486..16d795097878 100644
-> --- a/mm/execmem.c
-> +++ b/mm/execmem.c
-> @@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
->  {
->  	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
->  	unsigned long addr = (unsigned long)ptr;
-> -	int ret;
->  
-> -	ret = set_memory_nx(addr, nr);
-> -	if (ret)
-> -		return ret;
-> -
-> -	return set_memory_rw(addr, nr);
-> +	return set_memory_rwnx(addr, nr);
+>  	/*
+>  	 * Set the scratch register to 0, so that if a recursive exception
+>  	 * occurs, the exception vector knows it came from the kernel
 
-And this is lovely :)
+[Severity: Low]
+Does handle_kernel_stack_overflow() leave a stale thread_info.pcpu_gprs
+value active?
 
->  }
->  
->  int execmem_restore_rox(void *ptr, size_t size)
+Under CONFIG_VMAP_STACK, handle_exception branches to
+handle_kernel_stack_overflow before reaching pcpu_gprs_entry, and
+handle_kernel_stack_overflow tail-calls handle_bad_stack without calling
+pcpu_gprs_entry or clearing TASK_TI_PCPU_GPRS(tp).
 
--- 
-Sincerely yours,
-Mike.
+If a stack overflow hits inside a __PCPU_GPRS_BEGIN/__PCPU_GPRS_END region
+and a nested trap occurs during handle_bad_stack() or panic(),
+ret_from_exception will run riscv_pcpu_regs_fixup() on the stale descriptor
+and clobber two unrelated GPRs in the panic path.
+
+> @@ -281,6 +283,14 @@ SYM_CODE_START_NOALIGN(ret_from_exception)
+>  	move a0, sp
+>  	call riscv_v_context_nesting_end
+>  #endif
+> +	REG_L t0, PT_PCPU_GPRS(sp)
+> +	beqz t0, .Lpcpu_regs_restored
+> +	move a0, sp
+> +	call riscv_pcpu_regs_fixup
+> +	REG_L t0, PT_PCPU_GPRS(sp)
+> +.Lpcpu_regs_restored:
+> +	pcpu_gprs_exit tp t0
+> +
+>  	REG_L a0, PT_STATUS(sp)
+>  	restore_userssp s3, a0
+>  	/*
+
+[Severity: Low]
+Is the pcpu_gprs_exit store redundant when PT_PCPU_GPRS(sp) is zero?
+
+Every path into ret_from_exception already has TASK_TI_PCPU_GPRS(tp)
+cleared, so jumping above pcpu_gprs_exit executes an unnecessary sh zero
+store on every syscall and exception return.  Moving pcpu_gprs_exit before
+.Lpcpu_regs_restored avoids that store on the fast path.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135328.3299=
+0-1-cuiyunhui@bytedance.com?part=3D2
 
