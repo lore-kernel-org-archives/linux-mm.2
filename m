@@ -1,136 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF6CD606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:43:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2B0F606A335
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RybzO/4h
 Received: by kanga.kvack.org (Postfix)
-	id 2298D6B05B5; Thu,  3 Dec 2026 10:43:15 -0500 (EST)
+	id 7FADD6B05B6; Thu,  3 Dec 2026 10:45:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1D9E26B05BB; Thu,  3 Dec 2026 10:43:15 -0500 (EST)
+	id 7AB576B05BB; Thu,  3 Dec 2026 10:45:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F0576B05BC; Thu,  3 Dec 2026 10:43:15 -0500 (EST)
+	id 6E7EB6B05BC; Thu,  3 Dec 2026 10:45:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E12996B05B5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:43:14 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 567E8160764
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:43:14 +0000 (UTC)
-X-FDA: 85503090708.08.8E472C6
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	by imf24.hostedemail.com (Postfix) with ESMTP id A576F180007
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:43:12 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="FZ0LYV 1";
-	spf=pass (imf24.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
-	dmarc=pass (policy=quarantine) header.from=surriel.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 4CCAA6B05B6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:45:19 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D3D72C07D6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:45:18 +0000 (UTC)
+X-FDA: 85503095916.10.E1FBE99
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 411FF120014
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:45:17 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="RybzO/4h";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796312592;
-	b=uDHKqJNcEqGjfXFuHP7FbfawEmJJfIof6DVvY+yPsHvPE+74GGEUVVI5OkfI34N1pXAkCC
-	SWV5skuqzWScKTHhci9PJ6Jhnwjo+FrXoAqXGQcZ/c7/s5Hr00ITr78fiAPYKKw7sGfR8s
-	ijHHil4wYYXtAFlqO+NOalJ++uM1xPM=
+	t=1796312717;
+	b=y0B5a2Ozf9P3PhL/0hTIaUayljrNnllJmIMNamRqUzM2NwrB4kwF8FtFxK4PajTE3i7vRo
+	+BeOcepePcSV+KGg0HmUI6jcy0geND2eSiKpmOalITu55wQwwVAi6I8MA7pwVtlAMsEQX1
+	4Nt5R9+Qi6jGT3V2bN7HBLGN5KddqQU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796312592;
+	s=arc-20220608; t=1796312717;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=;
-	b=tGU93P/RGqQc6G/OCjUM0uEfRgLmw2FuPH8t2l5d4GTzzMY53fjg9AtiCicb/BrM6AERCP
-	6uTI96VxGQ3ZmKnm3SH82PT3GZENjTVKY6u+8QXO3s8MPm2CUnWc8M09ARRbKxQ/h3JNC2
-	DbpZc/FTRUE+9zb9DlA2JZ/MaNvm0jo=
+	bh=Kbs//+v8qWHweUz+40gi/HNUH+PfXK3PJNze1ejc3Yw=;
+	b=MUjBoxBXhIu6fKzCrCrQOXKSyeDi3vBLYPS2QxRSjVL1CfEbNNVBmL3465+VA8a6shQLs2
+	uSumew8Fw7/pa3u2n7dBwS8YrJ4USjapvGojSz+9eV+oEYt6bSsmPgaVWYJGCFKmKDqQu0
+	IWuBmsmUUXO2trcC6da0todSa9nUUNs=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=surriel.com header.s=mail header.b="FZ0LYV 1";
-	spf=pass (imf24.hostedemail.com: domain of riel@surriel.com designates 96.67.55.147 as permitted sender) smtp.mailfrom=riel@surriel.com;
-	dmarc=pass (policy=quarantine) header.from=surriel.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
-	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
-	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
-	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
-	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
-	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZ8xd-00000002DVm-3LRG;
-	Thu, 03 Dec 2026 15:43:05 +0000
-Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
- WARN() in __cpa_process_fault()
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:43:05 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="RybzO/4h";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 79FBB4011E;
+	Thu,  3 Dec 2026 15:45:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338661F000C1;
+	Thu,  3 Dec 2026 15:45:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312716;
+	bh=Kbs//+v8qWHweUz+40gi/HNUH+PfXK3PJNze1ejc3Yw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RybzO/4h9hQikXKWXTve6r3VITFLPp8DMK5N0FhwvjzyzB/Sz0001cYehcLj7VDRB
+	 r6R28k15ycF3+ua3hoaZ0jtGSnj22qBcoSoSP9n1QbX4oi1Q6GNkUqIJhMkGdPzJsx
+	 4UYA7TGBoX1U3+jza0FWDqF542vG+iQD0jwkMhJ3hevYDiqAC3yaNeZDz037bEXnFd
+	 dkvKTxA0v8Z0zddHv5+sOY4t0ne0ffez+hA0dXkReC6XDpLEuGv3HFfnlqgvWII7FE
+	 f716hq02kLsphQwdBPGzBBENiVa7BMHp8goQfVQ4tkhfy5jKS9npDXxqrlo9cFo+gt
+	 /6qumh3T47mFg==
+From: SJ Park <sj@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: SJ Park <sj@kernel.org>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 2/2] mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
+Date: Thu,  3 Dec 2026 07:45:08 -0800
+Message-ID: <20261203154509.733967-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-248130@kernel.org>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: A576F180007
-X-Rspamd-Server: rspam03
-X-Stat-Signature: ohmz7cnczbzkoa8kod6dg1a7izt7xzfb
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: xofsfw7g8nsynyeb4x1s9eyh9trg53e3
 X-Rspam-User:
-X-HE-Tag: 1796312592-701041
-X-HE-Meta: U2FsdGVkX1/7w1AsxTVqx54MbnNpjUxr58mXPx4DnqICnC0B4QqmI45rzJTrrFm9upvseBh4A+hWIjsEYPwohGSH5SMDqjkZel2FOvyJlnXoTrrpV2dPIP1cTtCGQ9rWYj1NgdEt7TEybHltFtPPLXiEDdOZQHnheRJ8T7iV8+8vA/dK79lQgokISvMMsmEi/0bhOqLJCbrsx6l1rSnnH7lCx/5DaOcnoFLMiQVuSxLGKHqOO0A+6shH5DGDQFvbVTBpxr4FZxTC/CPu6XGon7ijYyksEXhl+c1NC+BL7fOlDp1SyqFlROBrri2ga2Iu4Zmyt/J+7SJmJ2hFOOdZWBy5vyryYsQYK5UQDGgEgKroZQudo23Axz13jc+7hQpBpxleXp/OyHsq0JzE+YeAZJP2tkzinLWmC4S2h68G07kRXElII8xSN51OdI6d8pIKC6sv3ZBilYWHyyc3r3VjpfQZ4d+Mv5fDFnTTWqAYBReCZvsb6I5SHMSPI0ZA1zM4Eo7q8XxPz7yLfS/4xk7o7vxKOtDloTYg7eyutEhCdbETcKWvOprPmPaOYy6YFF5S+x7AYEjRNg/9LL/hNls3VJmZedYq0p0FYgul5SrqnJFvrb7tsSIXLRoU2C01awMdHWX6Ao9cutbf0LG/gPo2bi3jcKZtaWn1rkYEhwl7B8facJVPR/bfmOFwJ9lcJApU1GKF0sjrIy+Khgv5dtNRJbDDEwkKjUz6PqNgieTxHjPKeOaRl3EPZdoQZBmCzI+Hvwap7KDQ4RDJgN20ZCvXKnWtEBUog3+9+eWc9TMxuJleFDJ33E7AlGywTgRHEx94ymwQujcUVNIBUrfF4r7100tuKk9LzTvJIcBoD7NuOrT8Spr+RfzZCDlOy6l1Wjvl0+1D/SbQyOaMncaBoTIabIOENkA8CrTSUMBsKxnKM7Ldqvp9MvweAa29DQkoXrTlAlEMuRoJpqahsfNdsZr
- b8ohTkDB
- LNdvytWUBKxCinuX1raVyleRg35nfFw9iYcGx5Za0gd2LLzEl4h2Od8JFS8uJ2icgOWuYUNIeEoZJWOu3WnzDRirXReb/b6HqqTfXCnDJOHfMd2jZwDyxie6a0gDJYGzSUHzKhRO+/QPrRLl0glvPy5CeBnqEBJonrKh8RpMFJzm+GZwvbEWu7y2fw96dcqXHB55ekDk4mFObuO4+yqkSsDll0afPO3pKveyfAdRlkcMTtkz0/5aZSeUvlb0+sDr6AngkUo7molbjn7rId3hK3g0Lgnb+2keu5/G55OgjSv33/9CQTLNhjLj6OonjcS6uoljggdSADC98RnQU4OdOQDo0lrHmNreg+6R9wfcVG5FuYczCWcRWms69Q25+j3EFnoFrRROaD7NmPHL3jCEWmKcJUhViQj9y0Sx9ncKPCXmNm/ELvc2Bt9KNTq1ffU73JZh9I0CBiCGXUTa8DcMFHlKmUz3jsHWko5SGHzwxmUWiX7Li7+xJy/qdYRHAuqOyz8IUvFuFfsdl+LlmzV1gzPH8zEoT5K4DJF1X4dbm+4n2Vkb8eL3147/nrE5AtF9x7pwK0UwiCOZCG8y1nkdHl91OZs2jZxbm4K7/LtnCozyqm4HHQL8apWJI/67aOFZ4k+7Y
+X-Rspamd-Server: rspam11
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 411FF120014
+X-HE-Tag: 1796312717-787183
+X-HE-Meta: U2FsdGVkX1/WSFngoodLrxX0/8OpAe990N35Y5juAGRX88UTFb+CDz07zHJOxwUCttCekvE3JCGEYywN+vV3l4dGuwZEek2x2EdQDgloHnL1ypcPaoR9SXxHbxl3XPKy1BbpFNWhsMfOrLhbbMKkT5bhYBxyJOGCKCA8UVTWOy8FAN7sjUfQLrtM+Lx6qU4Vh4aHhuJaxkhQV+N3XjA82Kw8jneQL7qcR4gG36PYMsF6YXOCi4VogzCqQizibNFZQp0l+GpWh9e0EKE7wWxcDFHk926+F3SGSYFrZYpAGBVHC9p1gkO6YyHDzRFOqFtNGph5DEzhQ2OHBXkEH6IpwAmzTuSDSFMwVlpcPHEDKqMDBhEgluy0SBoILtwNMo1cIKtk2f5IZ9UaHEQ/ckD2vVasgBRSzdKShMr6ohQ97ErItuHh418D5s5njLXSbyoqX/FG7Bc1Uo37Zb/trScrokK7OFVOiqnzbUB2rYca9upDe4O9ti+StwgXKppzWUccWUoa0zf6acuZ6oIbBpBpi/1y7WdpPIgWn2FUSZk2UokkwyikhjvoGB6arIDpVkMAy3CCPySHrj674949lFIdZp7F1sjmN22slOpkD4HtD7TfwyiCSY+6tbI8gsRYls0RxRatnT67OhG/yNGTDe2XpgXFdZNH/wReZ6eKS8xwneQ1QsKPyeEKF/BF6jOzdy0JFwQNYEChtjd1NOQg5g4j8lpt6uhMvwg/jBjy+ipMsLCtRTA/txs9nUGvwb06EnheAcK4/u15jxRldL9Fch8QFrjJSCkUXQ3UcLOJIa2MOjvGO8RSPSfPBfkE6TH101pYuVJtE9XyCSxDY0h4ar8F3c+e+Zn3SoWJ3Rh7IGB/utMA6a70sk+E924ODyudgl2m40LvljYJFbuiu4QyqmGtzBv6384f+n0RG7OuSex7dwSuDf3apC8Y/WUnog9yeJamIB2LUV6FNeTBC9l3SQ+
+ D1m96FJC
+ f38DaUzV7FlfdPhmks4iVDDVlONfQKGVbqCWiEh4wsoqywdVr2sP+WpmdERNwCbUJi9Qb9ZD+Ka3jTG0IYudDqqCOx0Q/cxUaRIt0GmSzOIQOBEx45xwUSW1MwhYihi0/INhPMzMmMm6khVPLhZpjMEPtOAP0K9xIk7jVVjHeSIzvDSOdH0iXNSQ4sXvnskkWvv48YvCgH58wFewD3UiIIkkhDyJrk3kq2QataRusqSYJDMSnhreVtVP4XN8rEvobMVmTFas3Wp5NCdlPlyZOUCKRBdCBw/oAzt7QUTXGBxVYlkP8zUK7P6UxpjL/ZFUw8X8moa0SdWTR7AEuQfDb3kSc5PnZ70BCUB/1i0MZB0IIiSYwIfdI7sZUtoKqgIrhHQ2mVgwSQdKKJe1c+LhXcwQn6E31TgLQgaFJ3osIJIRUJGxhT7yV5kQIMEjd6FIsFXAGs+zbOT+dPHAgclN5byVtzM/X8NT8Oo0KbEEau2W17yNX6wKL12xMpG+tt0002jib
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,17 +95,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> WARN() prints its message at the warning level, so the KERN_WARNING
-> in the
-> format string is redundant.
->=20
-> Drop it.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+On Thu, 03 Dec 2026 15:37:44 +0000 sashiko-bot@kernel.org wrote:
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/damon: 32-bit overflow in mult_frac() inside
+>   damon_freq_subscore()
+> --
+> 
+> commit 3b171ba030ec37fe884a6ae50ff0018c6075df31
+> Author: SJ Park <sj@kernel.org>
+> 
+> mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
+> 
+> This commit adds damon_freq_subscore() so damon_hot_score() uses the
+> weighted sum of probe hits instead of nr_accesses when probe weights are
+> configured.
+> 
+> > diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+> > index 38720794c9fcf..adbdba6dc6da0 100644
+> > --- a/mm/damon/ops-common.c
+> > +++ b/mm/damon/ops-common.c
+> > @@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct *mm,
+> >  #define DAMON_MAX_SUBSCORE	(100)
+> >  #define DAMON_MAX_AGE_IN_LOG	(32)
+> >  
+> > +static int damon_freq_subscore(struct damon_ctx *c,
+> > +		struct damon_region *r)
+> > +{
+> > +	unsigned int num, denom, samples_per_aggr;
+> > +	struct damon_probe *p;
+> > +
+> > +	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
+> > +	if (damon_has_probe_weights(c)) {
+> > +		num = damon_probe_hits_wsum(r, false, true, c);
+> > +		denom = 0;
+> > +		damon_for_each_probe(p, c)
+> > +			denom += samples_per_aggr * p->weight;
+> > +	} else {
+> > +		num = damon_nr_accesses_mvsum(r, c);
+> > +		denom = samples_per_aggr;
+> > +	}
+> > +	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
+> > +}
+> 
+> [Severity: Medium]
+> As reported by Aveline Noir on RFC v3 [1], can mult_frac() overflow 32-bit
+> arithmetic here?
 
---=20
-All Rights Reversed.
+As we discussed on the thread, it is difficult to think this as a real issue.
+
+No blocker in my opinion.
+
+
+Thanks,
+SJ
+
+[...]
 
