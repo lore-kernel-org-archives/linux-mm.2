@@ -1,80 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ABAB0606A334
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EB32606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ptv9lLAu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxikqRvn
 Received: by kanga.kvack.org (Postfix)
-	id 782336B05B7; Thu,  3 Dec 2026 10:27:12 -0500 (EST)
+	id 515666B00EF; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 733196B05BA; Thu,  3 Dec 2026 10:27:12 -0500 (EST)
+	id 4C6CB6B05B1; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 621BF6B05C4; Thu,  3 Dec 2026 10:27:12 -0500 (EST)
+	id 3B5096B05B3; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 3741A6B05B7
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:27:12 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B7AAF4074A
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:27:11 +0000 (UTC)
-X-FDA: 85503050262.29.65D2FD2
+	by kanga.kvack.org (Postfix) with ESMTP id 226C66B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:28:48 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B46CA40749
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:28:47 +0000 (UTC)
+X-FDA: 85503054294.22.B8742B9
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id ECEF7140003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:27:09 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ptv9lLAu;
+	by imf12.hostedemail.com (Postfix) with ESMTP id F103340010
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:28:45 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DxikqRvn;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796311630;
-	b=LWUpuNXCBLHh/fGNjB4k59xifxVLq5REec1NBy+XyI8h83jk4mgnJkr4bS0D6zyaPTWgW9
-	4P0nQ3te8I1rVDASkyjIZU3H3k/EOAkg2K6lVCuNHztOHNHDga1Jue1fKPhrOq0GVkJHHe
-	Gsughjsx4jWvoHQigegPZR8mXqecZus=
+	t=1796311726;
+	b=YBuHqXlRhmI5JDbAaL4INLn3LCR7AUch2GBAK97mlloYkPdKxN/lA/XLIorAyLCJutDhEt
+	sZba5eGQvbJ9NILmk6ra2wZBaeKiknGFnFUH5pAbL5kfqmC2vQ0RotxlO50LHYzDRhE05C
+	7xQJ1lRnV+gkPmM8p4bx/bJ7xtU73/w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796311630;
+	s=arc-20220608; t=1796311726;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hHdRwfaMvA7SivKxIC+4MhfYhVS7FEdHdMD9NhMxkR8=;
-	b=MnMaJ1BdkWp5m3gKTUjHfs0no3eu2AchXBMhXRpBj/HWhl4g0TDISH14N8p9hMN+dzmRJ1
-	yAJE4YjyTV+VO72gc7ZlCQDTM+wSBQDonlERv+ikjawSG+40z7A8Gx1o4DZQ3IXbZAMEaM
-	o5nfpp1ibH8/2o3TdI0p/wCuOO/nuYc=
+	bh=isuIuWRPhMrDzFwRHp8JVNcCpKMVHsVwbjqbv9cpeAc=;
+	b=vwslCPTYClz5YpcT8rN4kGIsfDDCF162QUfa5O9Thuy+O/AMMTLpHOf88iKFYzQozPBvs6
+	EqqrSrr39T4UhtdIAskiqbO7Ey7BKE7mkZwRb6AeCBVK+MDbql0WiLPPudZQOkezfFTGcU
+	1XY5wHsh+sknAQzG+WlkS30UAK3/dDI=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ptv9lLAu;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DxikqRvn;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7BA0E628AA;
-	Thu,  3 Dec 2026 15:27:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866D91F00899;
-	Thu,  3 Dec 2026 15:27:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 70123628AA;
+	Thu,  3 Dec 2026 15:28:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B141F000C1;
+	Thu,  3 Dec 2026 15:28:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311628;
-	bh=hHdRwfaMvA7SivKxIC+4MhfYhVS7FEdHdMD9NhMxkR8=;
+	s=k20260515; t=1796311725;
+	bh=isuIuWRPhMrDzFwRHp8JVNcCpKMVHsVwbjqbv9cpeAc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Ptv9lLAuhMMvk/RcjWgXlDu1n2ZUl76od90xt6Zqwk3sxz+niCPCajHTdncvSrHok
-	 GFlPHSfQGrllGrG5KVyy733fg6XOyW25E4h1DQAYmexkmVCYOFnfHDG1TdVGCPK497
-	 tzA6gGfXSgVugajqf12vCqpHhEUjf32WttEE66R2ofI9IuY8iSblhbG/qp955atHV4
-	 SGygPJ8PeEhIXRd38QFzbTC5ePe/5/wFAuzdaoMazL4bp37uN31wt2lNVBA06kXZ4z
-	 rq51uPRMnzDiZQAv7CKFCdhMxQuSpl78zuA5aJr8mKjxcTDXV1tpjUc9V7fnW4FuW7
-	 AXBJ3ND5jVcJA==
-Message-ID: <6d5eafe9-2abb-4473-b487-0b0a2ce2f619@kernel.org>
-Date: Thu, 3 Dec 2026 16:27:03 +0100
+	b=DxikqRvnl7wv/BHufY0ij9p2bfqLfEILx2bP0fj2Z66BxmWNvnIXdJEQquQpMF4Sr
+	 gC0qv7c7RxhGaG0hZi5gCCfORpHUfpGmxyIAn1fFQxuzPsPIdgEEUuKDBXFmdcAOHB
+	 UY8A+CoiWyUBztzm2EGyXsQ7kAVjwrz0TaScX7JRyyDqYmmDn8upfjb/gBbDtvn5iJ
+	 eFBNNawN+hXV1M8BSxGBW/5ZzoaN3wUtmoTS9ssYsw21Lttngl1J7U2nttIgcoIQtd
+	 TkbFnQW1/vBhddnWAxd+pVWPdqN8sMPtHthvmv8UobHB1OrNXWjX2qsfcuKdOE1CZk
+	 I4c0dcsMkuyIQ==
+Message-ID: <9c6d8f6f-b9f9-41ab-af10-4cc0fca9e68f@kernel.org>
+Date: Thu, 3 Dec 2026 16:28:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] userfaultfd: mark THPs moved by UFFDIO_MOVE
- soft-dirty
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+Subject: Re: [PATCH v5 1/3] selftests/mm: add a probe for FOLL_FORCE writes
+ through /proc/self/mem
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
  Andrew Morton <akpm@linux-foundation.org>
-Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-mm@kvack.org
-References: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
- <20261202-fixes-uffd-sashiko-v1-3-a6f5a874334a@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Xu Xin <xu.xin@linux.dev>,
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201191644.44219-1-ndokutovich@gmail.com>
+ <20261201191644.44219-2-ndokutovich@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -121,22 +123,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261202-fixes-uffd-sashiko-v1-3-a6f5a874334a@kernel.org>
+In-Reply-To: <20261201191644.44219-2-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
-X-Rspamd-Queue-Id: ECEF7140003
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Stat-Signature: bcgss717pzmg7sqoisj46bu9b4mdiycs
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: F103340010
+X-Stat-Signature: qibuwobbuxc5oyin1mkp749tcqtj8m9n
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796311629-959344
-X-HE-Meta: U2FsdGVkX1/WkY5wJHKs1R6JPGJT6GqMQgO1bqbOzPHBaAXSaXqo26YkbW9tMpjvCDFRdqr/e7pXceyKZ8vIcHyMJv5ZE7mGHZywjDhotkAxwuhFIQU7sgNrIsgf9nYHvreiOueW9HGOjZv8peR0vhCdloA5lSUKApm4U2NckmiCJijAHnsX3gjHzdPpajXteO+Q427JC+zo/P7TqG9QCKfo8EeweRbpqDW7J7ZiChtsFrhvMev/DliQNOuGv+aSbffBcot4e9Cd2KT3px5NiuSpAbBZznWuPHr2RFK0YnoX0NGRvAeZkWoKcsygp+d/AhqvhWI86ftLGNe7wp1stIg5mpIXOhZxAJ5TiH0PeAU/1EIdOsOVyzfdsfW8ObNNzR+fAGJSGsmKMIXXxsLQfrxu4g6fRI7uvJ43hqWyuXc+GT++tYRz6bpBKgEzsdpwef1HbOp3/+jJgA191LJ8dV2mDfEClP/xikYf+a5vn/gP8Vy+kfKSlPCely2qCY5vIn4tFsm4JLEGHXqThmub4qIV6x3HXhcBy1+wJvb3ZI0dv0mshMHlitvS03/6c9NLbOC/vN1OABGtFTf0VGR+UBrjIJzYVkTVavK7a4QawfyjyKQ4tL0NzgPB+Q2lzrxD+H3Qrz4tCsJej5iCT6lmvXiJy4hee1CgUMTuboVSH07+m0UixMoY0gl8Agz43xWr7EfRmeL7na67K+ZZH/LfRPXbO26rO2sJ7D/bPk6VND3m3eNrZiJo1SzMmkSZ2Y1PjtP+qIpYIv3TLrwnp3VA0ha5tpR2zqn0TbUAJc+/wF8bMSkswamjZ8d0yKlMORACs838l0m4qgQlU1jikpp75RabDx7QhCcTTIiJ910N5CttWta6harrDheqMTh0z5LaA2L/ZKwqpnaTyfLE16c55YOUeXHcOrkvK4gInRqVyayNsVxfmUsMB3fFiJ99reKJKzOdWU1bYXU144AKmO9
- IUgnhTyu
- SSjPzbxI+7De+VT56oFeXDPREw8tHcs6qMBjUhd4/ufYD/ySm5JKfRy0izivuItI1thyNNVuWEW/LrBN1xsjqIv3H7YAem5kz8xcYblDDWebpbWNwZFhlxh6GeXD8Xg019fwZHk5HW+YhNqWdP2D0wxrvQR8qRZf7Uri40+nVW2JBQzeWDoOvG+IPvgqJF8lmlOE9+gTJvaeQySw5xfnWmUhUsPHnCmQxGc1Yf4pEsHUTNuFfMNyzv6VAkipyjQo89kXVycDP6pAxW1BxjYNuTJ33lWXdfUtfh0uNAz+2PanuxjpwP/3zhVY5ZT59uiTuWyOnBvo78b2LZsbAcSqy1IjLU7zQAQE3vrUo3bASlZX8bk7ZK6L3VdugbhEjWRaXRPhO7j5ls5w/yduxNMG1CfrlrdSRQ2YWNaG6z50EN3/FcUlOHf9/s+cM1tTcx1tE4slnxntkCLJ+c/xdJr1UpOY5fPzgs1xUP6lgQ46K8QfhJO7zNPsIh4S1avlZa4XThxdMxfmPAOnkUNT94rjmAncfFC6Y82cb1tF4T0Lyg/8Wbms=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796311725-516692
+X-HE-Meta: U2FsdGVkX1+8mU57Cbq99fEVTibr2BseSWJJPRq0DIHAtK+MR+mBPuHLtP6jFTOyLEqFSpZ69watdnhNPy3B4G7G4MRewLDfKqdjwQStVMHk0aO41x34mpNMStXw6hjX/3qxjITmlAgKlq7Ar9DLLLreOEI/zjUZ6+pYFsCVti3R5q0m2nCu4gdfFstVOmflXkrXwZsxZNS4bOI9bpImGUDZjuoqeHx/HKhXSIbbJ+q3pIFBodm/zWkY0DfAlu+ibjaXGpC7lz1ypVbVeNEiIHLca8kgc8z1ugrv60qE/5sLhG+ooWp13/6BJGBsO1InAVuo18rW6UVemDT9Pb757f2RfOH+T15JEDec/Ldq7loJNOlHhka9vFHtC+KkbqmL/pvEN8LyIHYccraZeNUZUIG3mXAElVWnuFAxYjTTxluZFoXNO2VthOm6xQ3RYGZFagjWP9HQPQHuhoNaiWATsQx5lI8KJTFboAQ5tPD9kadyO5vCan5yowKPKLCr1CzfN0qm2csaS07kF5a60zAONknRslMSfuhVnKmJervoBy5cfA0SmCArJ65OdY9hwqCF+MkVtxRP/B4i4piYHj4LsOxQysixZQf71RLsvrpVCcrBa/KuqPFZ7Uv0cuYJCGoIpR/jYR8NqfHVYycGkpxAJKVbrlNjb6K8a8vKpMFPvOAsWd/xObXWd/WJLzt6WaovkBIiWH3xE/VOrhBqQ+zy0+DZRgiP9feKCizlXuF7tR6HyRlyk6dHlNuUNbHdqQ2Nb3l09/KNcy9VVSl1JnS1qVFrHkMbHa4bdQ5chh0UKSYFo3CHB3oTkRfBdRnSkWAyFI6/4LSZ3JeI8kaft8LIvssxIGQMP47hsTc4V7X9WYmt44Qt2Ich8oJnN/ZHMZx0GLyAsWg32J/bte0i6EFU6JwA/I0weWbQkr5IVQ7oXdDt/cSAQ7zg08qqHgtRL0gu9vPcKj/dqgJ8k3W+8ZG
+ vNM+oD3q
+ YdYxz2HS/bilDOKNrdy14x/C59YSlTF34/xlkRCWYfSN7voZGP2eJNfDKixcsb/x879OuuYcDftTNhD9gQhFYVeJ7XYCqOtOFJ59wroL4pjGixRe96hxq7fOKdpit/w5bqQKRyJ1y2oa6cnI4+SrfMHSWoB6HWmwzK5Tyskg9F3tTJ4Mg7k8LsOzqK78FZ0dUyUKeeN73CTDgcQfbDTF43BShAuE1eZS2HHCn2PghC8YvJS9pfJiwaSvBriZgxCt9Xcm6YNL5XynvPoZqC5TlQeLR2SjV7NcRhqSJWen/PyLgZwwhfWfFW8pQkWkfdV0V0BBuyzCOrV62ptoU9WkFQQYWuFR3pF6mWPOySUP3rvTQBNoSFHxIF1qPzDhsxH8j0a1mY0HGEM0qoHuna82guAmDAOFQCrNG+8AV2zRrh2crqNGZT2hIuugi64jNitlQCVaBvweD/wbH/M8+2tpMQLwfjA5sSX7UEzTcmO1dEe2dzDbC6O/wykBJftaWj1RSMxuGmwRh8twu7i0yNOtVypITY4b6rrQ8oWS0fZBNu9GbqauNjSh+ZKO2OtLMeB2hQCfs
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,34 +146,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 19:20, Mike Rapoport (Microsoft) wrote:
-> UFFDIO_MOVE marks moved PTEs and a moved huge zero page soft-dirty, like
-> mremap() does.
+On 12/1/26 20:16, Nikolai Dokutovich wrote:
+> mkdirty and the ksm PROT_NONE test write through /proc/self/mem into a
+> mapping that is not writable.  With CONFIG_PROC_MEM_FORCE_PTRACE such a
+> write is only allowed for a caller that traces the target, so both tests
+> fail instead of skipping on a distribution kernel.
 > 
-> A THP is the exception. move_pages_huge_pmd() creates the destination PMD
-> from scratch and does not mark it soft-dirty, so soft-dirty trackers such
-> as CRIU miss the move.
+> Add a helper that performs that write on a scratch mapping and caches the
+> result.
 > 
-> Mark the moved THP PMD soft-dirty with move_soft_dirty_pmd(), like
-> mremap() does for PMDs.
-> 
-> Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
->  mm/huge_memory.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index d065b26a94dfa..f0cb8b0e469f4 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -3014,6 +3014,7 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
->  		_dst_pmd = folio_mk_pmd(src_folio, dst_vma->vm_page_prot);
->  		/* Follow mremap() behavior and treat the entry dirty after the move */
->  		_dst_pmd = pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
-> +		_dst_pmd = move_soft_dirty_pmd(_dst_pmd);
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+
+>  bool detect_huge_zeropage(void);
+>  
+> +/*
+> + * Whether a write through /proc/self/mem into a mapping that is not writable
+> + * is permitted.  Probed once and cached; the permission depends on the kernel
+> + * configuration and on whether the caller traces the target, not on the
+> + * mapping.
+
+I'll likely reduce that down to "Whether a write through /proc/self/mem into a
+mapping that is not writable is currently permitted." when applying.
+
+> + */
+> +bool proc_mem_force_write_allowed(void);
+> +
+>  /*
+>   * Plan 9 FS has bugs (at least on QEMU) where certain operations fail with
+>   * ENOENT on unlinked files. See
+
 
 -- 
 Cheers,
