@@ -1,93 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 323C0606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:08:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1515C606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXYlhkKJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2
 Received: by kanga.kvack.org (Postfix)
-	id B75926B05BA; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
+	id 35FBB6B05C4; Thu,  3 Dec 2026 10:08:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AD8036B05C4; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
+	id 29B3A6B05C5; Thu,  3 Dec 2026 10:08:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9297D6B05BC; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
+	id 162A06B05C6; Thu,  3 Dec 2026 10:08:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 672746B05C4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:08:33 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 97C2B120780
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:32 +0000 (UTC)
-X-FDA: 85503003264.30.F02657A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id ED042A0023
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:30 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kXYlhkKJ;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9279A6B05C4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:08:39 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 202B64071D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:39 +0000 (UTC)
+X-FDA: 85503003558.06.0D68BC3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 19FB5C0015
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:08:36 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IbpR1a+2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796310511;
-	b=Z7WgE22YK3e1AXfrhH1H2oXMHokn2IGkZ5t+KMCG9eWIzH9nkXuUegLKV3kzmJ8RNsgaf4
-	H2gXn6wIJPD6P1Z8t7FTiMK2qCfNXuF0zHTWFOOEG5iR/tHUVrl6C/t92K8TfMeCuE4asx
-	dfWChrfSanjU5WqckkX9C/UL14sO9kU=
+	t=1796310517;
+	b=duhdI7U2FQZrBs2zfzfT0t3nPk2GhB8SLDVsis3qxRP6fvbERgKlDegF+f9xpxDLgbfoX5
+	s0OXv6JKRh5SF7nSTh/IcDzYxwIC106Qpv3E25zTrjHPBqSf0WvWGFvvDXDKO611Fq8JJL
+	DiJXq90+eWJdRuD6655DzmoOtgS1iUo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796310511;
+	s=arc-20220608; t=1796310517;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nvbq9Dn6OdwOnmRfdVZylALWCJQRLc/r0GiVR6g22+U=;
-	b=HdPrzd2la6U3pw1npLVEbOtidqO7K8EFbFF80NwblFBFhySMCYrGYw9oPbjPnXqGn75o/A
-	YBP2Jp9HN2rnFQdMj7WXnBaRz9TjLPlwGH74OPFnTLlLXI12BRgyskMQgRHCZdqvjc9GDE
-	GmN6/j21RjZ+SHbCsddUUkTCv8gY5PM=
+	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
+	b=ln7O7GCle60qiX3CRj7KBUFOOes22FphnXytPW1je4VT8VOYriovgqNEz0Ll+wpw/HFRgF
+	cWeZLVG3B30XRSRTecw5Oo/nqvFY3UfBRh85WED/FlnvQmhdmgkd39AZbQcs0dGLcoQ+Ri
+	Wllq3sDeXhYjPJp/toH05Z/Tg4tGLWQ=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kXYlhkKJ;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IbpR1a+2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 88E5A62A00;
-	Thu,  3 Dec 2026 15:08:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2336F1F00899;
-	Thu,  3 Dec 2026 15:08:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7F37344377;
+	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608D11F0089A;
+	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310510;
-	bh=nvbq9Dn6OdwOnmRfdVZylALWCJQRLc/r0GiVR6g22+U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kXYlhkKJ5UmEiYSAV9qmPc22PmIdJVa0yjDTz5hnAn1e79D1uzgw3QimY8WMXYwuf
-	 TcfRDRaoRie+wxV4n5L/8d9WQiE/PmrGYTRGrMH1mjq1h+PjTIPFf3ZFo5hwLj3Ie7
-	 vkjcRglCS7bUo05lGPD/GYK3G3waPtIv37zz4XRxJBD1LLv3zLjgcz1qrK/6uOTNnd
-	 n66/yQht5CXCCGLn1hd3s68nd/mLdt9IjUrW4rGTBhcUebFLTNb1ib6/VWm7lgx93P
-	 CulmorMgWVZCqrjXRJYH/2kwP49qKtrn9qzLZxq5EzZVlnxygRCjefNgcLThBaoKOq
-	 Ks+KHJkw9PhbQ==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH v2 3/3] mm/damon/api: clarify node_eligible_mem_bp is access pattern-eligible
-Date: Thu,  3 Dec 2026 07:08:19 -0800
-Message-ID: <20261203150821.730276-4-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203150821.730276-1-sj@kernel.org>
-References: <20261203150821.730276-1-sj@kernel.org>
+	s=k20260515; t=1796310515;
+	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IbpR1a+2jAAUy1PhGCGsWEzIvHUTd8PGp9nSywm20ogxLmTkuKJcz9t5A0FG+N4Td
+	 uPloTjPpEwKu8aoOvq6xKuP/UCfQaQsyN1D4VY4/m6DCrn96fP5I7TgENlh/xSZsX9
+	 nXsl+lbsvNJYaydp3FNyAO7fg4g0vSxBuOCqYcAYcycL2Cafqq/CB5YTeUvk/VtWLD
+	 b7rU9fkYVG0jinRIhMNyC+VhGvtsA16sBqDiES5zVtcNJp4dwAPrAcarFu+d/zqzod
+	 uj387fH+ApsoS27eWRj/W7qbE2LCIdHkefovO1EgXdl/KPwSBt0hjWNPhf76/toDmQ
+	 gEBx8Y/zncZzg==
+Date: Thu, 3 Dec 2026 15:08:33 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
+	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
+	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
+	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
+	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
+	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
+	cgroups@vger.kernel.org
+Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
+ for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
+Message-ID: <axGErSYXcGHW7dTh@thinkstation>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: ED042A0023
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 5qtmgmtcwqxsfuu5becjqjg8g4zjfngx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
 X-Rspam-User:
-X-HE-Tag: 1796310510-780209
-X-HE-Meta: U2FsdGVkX1+mU945Vbj57am/V6aaDyh1VKnKmS/KNgcuVte+Zs7bYWbP+V+IqKTU0fUY+Xr522cJBoQP+fwNo9miTiJquXXkze333qPpU0Bc/q9D8C9KQfC3iawaKyhcFYz1qJFMRld0f7DHZ/iw4ZTbO/tDvU93RkwH+BUADNImcwtrnQFxVsXRf7oyryTGU+RE/aHX5rcUwHGjn9k3r6VZHUFbjBuL9PNwEZuxPGoRqSRU62qgjVI6grr5ijHH7flYVXLOnZdRS2jV27NWPMIWPQdJ234+qp4Km+hvTFpjjlKMtLNvFjYXS2cuPGoynGZHC/aHv6VEg0uhvzHxwD1sFBchF9mSCv5OT9EgylURstF154WrJiG6DeFWB7KcWf/eO8c2DHLv3/0n/nzc7AXW8zKz3gWrqhvjLSY+9m2kOklceZVVunaS19W00UerWkJzzWN2fgTKTPowP+B8je59NZ3iisjc5Ofzg79yBKkx9SuKCRyr9DHOyyTZwsfH5ADeqXCGcY797bxWu29b/I1LuOI7dCarMCZ/WyphwN+WqSgd2oiEoHbyySIvSEIbdYHNeH0LFiFMTxp3r42ppLb1crpci013mdVIgqSvN4ITUzjrIe2hR8C3LX+qVOxtXQZyujBmqZ4zcgsuomaHOVkNrfqbOswmysDEOtLGuDAplg757txWf40EQ6TWjEuaIsN8u+F6ih7KWLIG96NDOwliPTAZb062Uv+QrcDHqV4/usMu11o/I8oAWcIYBFXj+5xhN4kxkp1WkSRgd46e6cqjwjCODL20ByPN82KhqOmUfuY5uFLrU6pFnr2GY0+nO2dPbzNhLvwoo80l+TzQFel7/tVoUB0SFa7IgnyzmbqPRFXEemapKQ93j+/+NrsdRB/LSGH3CGJ7HDM5cBeW5dYzUDegGP9735JJWx8pCcZxGm3czORu6Lerg/NvOctOwbyiIXG4X5SyX2Pi25S
- cpbF4HGl
- 8ZUp8cEvp85yjUZ1TyPnKg0NoWFNR5yu/wz6xN4h9U8DE41C5sd9iXnFJTR40Z7y7sWkyxcn1WhOUGImZY3E4Gae44OccSWb/zQEKTLC+aUhEFLrmGObR7zIiKpA+EKmh/mB+nxs8UGxOl1AEgqsHkDw7KBg6X08O9ZeenQhDQMzT8pTWbLMTaj36ZKkt76+nNDr+7Q2Ev0Xaw3zaBM+WFo2/vvOnzCxjxPyRkw+XcppXRJZrgVTi5KZmCqsJNia+VEWpBK/kB+TJtYiVPJlUVSj1vBtA/r4iZeojiIuyH9LWY/XqJSDQ06MjzCQm2FbRWuxVS/xdjdok5Q4yIlvUwQbGIU21F8txMsgNwe3NKE3QxqsvHhlVWhrmrswQ2+jbLCyEEpGKJgA6wvBD1stdYwcNY0fuEhKH7IflGbOjWwtuKsqg7NSHG/tH4iFGpnjCmcojDxSHBtNaRav8GxKCDSwUxAEPobQdrSAot92uVjl6yzdSb6y4HWViZxiSn6zwe3PTjXAsXaakUo1cgJlKKxAEeO3lb4eB/ZUd
+X-Rspamd-Queue-Id: 19FB5C0015
+X-Stat-Signature: orhrtgkmmaxdzufqneqomo3yy4xqz3eb
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796310516-209308
+X-HE-Meta: U2FsdGVkX19UgV346uscr39dG800xQFGWSfv6G7eFrJjc3Rar9+Iu6F/jtG4A41uvMeftKTkW89OBMS5TNBDeYD/c4aP6godklv7EcEGeQd6Tnvyq8t0xW28t8PTA4slVw0EUGcoq/7ZruGOF9HBrIeqMUryc8llXtcqf1OYudWRVkXzTvKfrEdkybK+BxRefUzVyzCyYN4wbdV0UGKlH8IAszCI8Jn9Z6ENqzgu5vhlh17sxwkFxu3UeApn+Vkoj5dc6VFcUDjA4Db8nTD+MdkfrAmwyK0osdzl75vMCQkoKSG3Wl0eUmBdRAW2k/MN6hyimMylmJPcXZm2q7fWBkcB9emluwMJHijTWnzBaz9nXX/IZRc00ZD8D5Oey1pIoq2MNgPw/assKyKmk2L4BxQbujk4mLPG+dG0kD0IfcG/vRd0hg4zi6zfzBzVrzllksj85Rx4geOmWzjB05w37CbpNE+WjlYycW0yCe8qAsZ142uAYonW5dYveZqmO0yPwMhpYKNMznCPAlM6RodgFH1Nvjvv2ausNbH2dMOsI4oUXSMe8CbNXu8bwJ6i4rN0BUN56imjMD9EMzuHT10OKWYxHlGIJ/QJD99IHtSqEgthsDTL2JWcdm7UoaZvQ7JeQTDNOE4SzxN2jtTNzLu499Xo0/LRdJQ4tk9gwjfbiBsIPtZqODDMdOY0itvorwghlo7nus/6rFqBTQvBhcW1A7xVajtzmbnNJ9qkfwhxWmxAU27ZrPq8EkTSMEumyhmokfT9DVHkIV2Py+6jOzOvilZW1B1m2SEsauCVoaKlkK4zPgTUpPHes0eZmiO0Mk+Kk5P3oQmp6BwWVIbQyWdGadn03nPkbuJaNlXejxAAEM/wF3tGMgCgSuavMDRPC3NPkoyiXFl4CFUwA4A1KOqaomvI+eFxaBOSqxLmHkeUKqhuT237irWpkOGxFjSHvHhnlGA9ij3Rb06FJKCJ0eC
+ q73evOXQ
+ 6XtHd4yCpgqTvI/oQLyrAQL/dSixYKDBfRt4rsU3hdrIbt0dUI/LjbSuP0g369pcRkjHBVwWYQSlS7lQl7xJgYVMmMjE9RLdHdBoNsX6NjmILcjRSn+aSU6JwNUdX9N9VZTIP3A0mnPuJuzicrefQIOXNmDaoUY9DobIiqBU7FIHOmf/UYaV9bd5Q5HHFXtbuyG1DN7R4aegT30EiD8Hk81elAD3hkDKoIu6sumRfNXUsmvUqK7nvRfxqgl4elnDc7qrtzfGAIsKne06L51DRpLx8qZjGt+sficMsd3edFat1X8tjEerWkx+3qoYHLMSqNyOup9jGB19opfoCUNnkTNGsp3WWY5DUPL2D5Im5fah1xBGHxEIqejn/eSlC6brahSz3Trhe/+Vv4oLLfbzDg+UEdv7R9+d3SHAtp8dT+TDBSkj8eEi7Hlb+gNRyTcdPVV/8m0eQm0RUPoQQYW2K+7mAyCJCnRFf5hkl6MJyzGXN8nvYYrKHrIx40/8eMTe128xVnXxjt65xCkVIcUTwfZps4OkP2aCY8TuLoIZdxu2gsqCDduvjKbUGG5c3KvosHqwz7bWlXnQO9U/mHlJhOW37eKGxcZG8eyHTd5s+MqGT35LOodExn3x+arLShtU99fJ/oRXN02Ju+2vF4DeBBaNEpuEjiAmXvNtKXfLex2HnSZ7zvbEJV4BBgN6PebB2tvRKmkwEg6M7cZk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,32 +130,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The node_eligible_mem_bp is for memory that is eligible by the
-damos_access_pattern.  It doesn’t count DAMOS core filters.  Its name
-and the kernel-doc comment are not quite clear about that.  Update the
-kernel-doc to make it clearer.
+Thank you for the all ACKs and reviews, folks!
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- include/linux/damon.h | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+I feel this is almost ready for mainline but given that we're already
+reaching -rc6 soon I guess it should target v7.6. I will give it a
+couple of weeks and post v3.
 
-diff --git a/include/linux/damon.h b/include/linux/damon.h
-index 45c82f536da5..f60e696d69c5 100644
---- a/include/linux/damon.h
-+++ b/include/linux/damon.h
-@@ -149,8 +149,9 @@ enum damos_action {
-  * @DAMOS_QUOTA_NODE_MEMCG_FREE_BP:	MemFree ratio of a node for a cgroup.
-  * @DAMOS_QUOTA_ACTIVE_MEM_BP:		Active to total LRU memory ratio.
-  * @DAMOS_QUOTA_INACTIVE_MEM_BP:	Inactive to total LRU memory ratio.
-- * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme-eligible memory ratio of a
-- *					node in basis points (0-10000).
-+ * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme access pattern-eligible memory
-+ *					ratio of a node in basis points
-+ *					(0-10000).
-  * @DAMOS_QUOTA_HUGEPAGE_MEM_BP:	Huge page to total used memory ratio.
-  */
- enum damos_quota_goal_metric {
 -- 
-2.47.3
+Cheers,
+Harry / Hyeonggon
+
+On Wed, Nov 25, 2026 at 09:37:01PM +0000, Harry Yoo (Meta) wrote:
+> TL;DR
+> -----
+> 
+> The purpose of this series is to convert existing slab users that
+> specify __GFP_ACCOUNT on allocations to specify SLAB_MAY_ACCOUNT on
+> cache creation, to reduce memory waste for slab metadata with
+> CONFIG_MEMCG=y && CONFIG_MEM_ALLOC_PROFILING=y.
+> 
+> Longer version of the cover letter
+> ----------------------------------
+> 
+> Currently, there are two ways to charge slab objects to memory
+> cgroups: 1) specify SLAB_ACCOUNT during cache creation, or 2) specify
+> __GFP_ACCOUNT on allocation. The latter method made it impossible to
+> assume that certain slab caches are never charged to memory cgroups.
+> 
+> Since commit d4404b0f5b8b ("mm/slab: stop allocating objcg pointers when
+> unnecessary"), slabobj_ext allocates the space for the objcg pointer
+> only for caches with SLAB_MAY_ACCOUNT. However, kmem_cache_create() sets
+> the flag on every cache, because any cache may be used with
+> __GFP_ACCOUNT.
+> 
+> As a result, sizeof(struct obj_cgroup *) bytes are wasted for each
+> unaccounted slab object when both memalloc profiling and memcg are
+> enabled. This is suboptimal when memalloc profiling is used to
+> profile memory allocations on production.
+> 
+> So, let's make memcg charging opt-in and stop wasting memory!
+> 
+> New rule for slab users: a cache must specify SLAB_MAY_ACCOUNT
+> (explicitly or implied by SLAB_ACCOUNT) for its objects to be charged
+> to a memcg. Otherwise __GFP_ACCOUNT is ignored and triggers a warning on
+> debug kernels (CONFIG_DEBUG_VM=y).
+> 
+> The approach is quite straightforward, but converting all caches that
+> may pass __GFP_ACCOUNT without SLAB_ACCOUNT at once is not.
+> As a best-effort approach, I swept the whole tree (with help of an
+> LLM) for paths that pass __GFP_ACCOUNT into slab allocations either
+> directly or indirectly.
+> 
+> While I tried to make sure the sweep is exhaustive, there can be a
+> missing conversion. However that is not a correctness problem:
+> the objects are just no longer charged to memcgs. Patch 13 adds
+> VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
+> missing conversion.
+> 
+> Patch 1 allows passing SLAB_MAY_ACCOUNT to kmem_cache_create(),
+> patches 2-12 specify SLAB_MAY_ACCOUNT for the caches found by
+> the sweep, and patch 14 stops setting SLAB_MAY_ACCOUNT on all caches.
+> 
+> Memory savings and testing
+> --------------------------
+> 
+> On an idle x86 VM with both memalloc profiling and memcg enabled,
+> slabobj_ext memory (the alloc_slab_obj_exts entry in /proc/allocinfo)
+> drops from 1,280KB to 910KB (-29%) after boot. The savings are expected
+> to be larger on real workloads, which allocate far more unaccounted slab
+> objects (8 bytes per unaccounted slab object).
+> 
+> Each tested cache was verified with the warning in patch 13:
+> I confirmed that 1) the warning is triggered without the conversion,
+> and 2) specifying SLAB_MAY_ACCOUNT resolves it. However I could not test
+> io-pgtable_armv7s_l2 and sun50i's pt_pool caches due to lack of the
+> hardware and emulation support. So they are compile-tested only.
+> 
+>   cache                  tested  environment
+>   ---------------------  ------  -----------------------
+>   radix_tree_node        yes     x86
+>   maple_node             yes     x86
+>   buffer_head            yes     x86
+>   skbuff_head_cache      yes     x86
+>   fanotify_*_event       yes     x86
+>   smack_rule             yes     x86
+>   io-pgtable_armv7s_l2   no      compile-tested only
+>   thread_stack           yes     ppc64le (64K pages)
+>   pgd_cache (arm64)      yes     arm64 (64K pages)
+>   PGT_CACHE (powerpc)    yes     ppc64le
+>   PCI_DMA_*_tables       yes     s390x (zPCI + vfio)
+>   hostfs_inode_cache     yes     UML
+>   sun50i pt_pool         no      compile-tested only
+> 
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+> Changes in v2:
+> - Rebased onto the latest slab/for-next.
+> - Collected Acked-by from Jakub and Reviewed-by from Casey. Thanks!
+> - Patch 1
+>   - Resolve "sysfs: cannot create duplicate filename" warning by
+>     encoding SLAB_MAY_ACCOUNT in create_unique_id() (kernel test robot,
+>     Sashiko).
+>   - Define SLAB_MAY_ACCOUNT in tools/include/linux/slab.h to fix
+>     the build of tools/testing/{radix-tree,vma} (Mike, Sashiko).
+> - Swept the tree again on the new base. No new cache needs
+>   SLAB_MAY_ACCOUNT.
+> - Re-tested all the conversions on the new base.
+> - Link to v1: https://patch.msgid.link/20261021-memalloc-prof-dont-waste-slabobj-ext-metadata-v1-0-096800aa3330@kernel.org
 
