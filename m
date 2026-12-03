@@ -1,130 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAD21606A69B
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FB2B606A32D
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 10:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=KKfHyqZi
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=XHoQTRpD
 Received: by kanga.kvack.org (Postfix)
-	id B01966B05B8; Thu,  3 Dec 2026 05:14:36 -0500 (EST)
+	id 1D89C6B05B9; Thu,  3 Dec 2026 05:14:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AD8C16B05B9; Thu,  3 Dec 2026 05:14:36 -0500 (EST)
+	id 1899B6B05BA; Thu,  3 Dec 2026 05:14:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9A0636B05BA; Thu,  3 Dec 2026 05:14:36 -0500 (EST)
+	id 09EE86B05BB; Thu,  3 Dec 2026 05:14:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id F34A86B05B8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:14:35 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id D3D701605F5
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id D3CD06B05B9
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 05:14:36 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 51151C0659
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:14:36 +0000 (UTC)
+X-FDA: 85502262552.23.D636E92
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	by imf23.hostedemail.com (Postfix) with ESMTP id D80E4140006
 	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:14:33 +0000 (UTC)
-X-FDA: 85502262426.12.2FF4C29
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 0698740007
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:14:31 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=KKfHyqZi;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf17.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=XHoQTRpD;
+	dmarc=pass (policy=quarantine) header.from=amazon.com;
+	spf=pass (imf23.hostedemail.com: domain of "prvs=79090e8ed=dipiets@amazon.it" designates 35.83.148.184 as permitted sender) smtp.mailfrom="prvs=79090e8ed=dipiets@amazon.it"
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796292872;
-	b=dVMdkMMiUQm6vag/twyCddFZ4QQjfUo1JgesgRiwI3dB+4bLLw4crf6p8NsPVpigHOEq0i
-	nesV1ycL0Xi+4CW0uG6RNPfQIAI+/5bgJXz1Od/ysHYVzOqogPGNA3Ktjp6K74OnJn3tjW
-	oPakh3+aNaTYXesC0HHCyoriu9Y9EDM=
+	t=1796292874;
+	b=M9GT2xs2dg1HrpYl/auab6LK9zfxAg02S+1uVdfmx5hREBlONjnn6k7ak4CHBZFlkFtjeu
+	e/S25C/ZiLKzAHRdrOKwd7tpPs5oFG1DCsu8YljzXSFMlYoAOBL3APiTXks1qGbW4bViLH
+	x13ITm9asmjL7xG2M4Sn+9TLPUm2de8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796292872;
+	s=arc-20220608; t=1796292874;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AM6mD56b8+clA+AOmq3E1SVFB+KBdL7g3+DeoLkCGQA=;
-	b=B1ocTDJ9/Yc5fPwS2DLNrlB9/PPA0GudGg7dyiERwZx5vFIYxD66kMqL9Dwg+Ncu+9NFej
-	gztIkjHI3sTTTW5mLZLnMlfE+rTJj7y/jlJMgmZZxr6nEoWGHwhzFgr9h0g/8kCg8r5wMt
-	IjmIq0qLKxutwui4dZwOob967TaJNPc=
+	bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
+	b=7xmg/xPWXJ4kVsMDsjYAaXQK7phvNZ4VF8iquvpPP6tb2Q6cugBEowFYplPiaHRcL2SMwB
+	Fx3MV2BmrW3NzJNpLDkoA7pPcHMnQaKk/8mRKllReDOdbEj0T2Mgp/lrKof3tFZjYU42g9
+	Z4UczCs5EetDvUQ5VtNQhg3LBaHKg2k=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=KKfHyqZi;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf17.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso11457276eec.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 02:14:31 -0800 (PST)
+	imf23.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=XHoQTRpD;
+	dmarc=pass (policy=quarantine) header.from=amazon.com;
+	spf=pass (imf23.hostedemail.com: domain of "prvs=79090e8ed=dipiets@amazon.it" designates 35.83.148.184 as permitted sender) smtp.mailfrom="prvs=79090e8ed=dipiets@amazon.it"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796292871; x=1796897671; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AM6mD56b8+clA+AOmq3E1SVFB+KBdL7g3+DeoLkCGQA=;
-        b=KKfHyqZiTCMhvsfgO5i5uYoTck+9VwQ6rZovcrqgz+PQBVVcMJsLDBhE4B6pQNX4hp
-         PgxdFS8BxtEFeA00b2ScVdER37GJiVgJ+r7RVm/UIJ+OMf7SMzKLzD3Vqf6/2N5AKJWm
-         //OYtk6TkLslr/LINTXxJHG/g1x0aD+1T1yJI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796292871; x=1796897671;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AM6mD56b8+clA+AOmq3E1SVFB+KBdL7g3+DeoLkCGQA=;
-        b=Mvx3CzoaQTO2oarvct0W44/ibHWFb58KzTsw5il8C1HiTr/D+VDH6dquzWhrqCRn1l
-         tBDe3mfZPi4E4Q7PRdkDvnuZt+AWufUBZ/epM0apIecPuBoAjx6g77lFTbvls74trovV
-         YSom5M4CkVq6L/uUQrGktmG+3yT5P2ajYWEffUDFFTnIa2PLHmOYWYYIfzm6FPjKu4UI
-         CBawIirFNlhAzHgROgy9wWWgSMbE9f6RVFRz6xxYgcV6KYFEfbXZgicF0mq6rtRKnPUJ
-         Lwj6HIqi9AU8uB6eXZx7sC2lmtFo+0XwmtYfTfhYxK9hX8g56t/t6hxmx84nJwKGPe03
-         yAIw==
-X-Forwarded-Encrypted: i=1; AL+hErHKmIywGl+05BWg0HfH42IVrPgLXAT3zmRv++J+AnX0mn8BOce2nkdox8SVuiYzF7mLz+Jk0fkUMw==@kvack.org
-X-Gm-Message-State: APuU4Z/rbrlg78CRbei+R9WG9R44hUxn5jDlEbbIXut88TiPCD88BuuS
-	7IPLtaWV7eX8CgfdP/sXjFCxw9FlUNmMJpPcR3X0IvandwTqhXiQLO9PfmKqEzE9Og==
-X-Gm-Gg: AZFdTZfakz0r+LS/u2k1OtULt4Z4K0t9OsqgLzWotCCRhDgaYQPjH9xhcMZPBXwD/jI
-	pdWRyKJ6gOsowbF0P+wu/8HQG102r9j9eF2oK/GxIAIE2oM0U4yS3AiWbFfNWr8rcqrqRNqcJ18
-	VkMOi0Uete1sw1qbYqX5L+thLnS/Fj3oogpSfeimMB4KDWGMXzEyasgp4i7VTfwHQVcOP4R+GvR
-	/Ch5JMjrSN88cja9DOIn2scyWoFzdo8VpnI8gFeRW8WTnfybms6GRvs34uGobew8FETEjBFPGNq
-	9oXhT9f4DUCNgKtpos0IF2DnnxNhfrFUYnk9aVQugdvTP+FsjeKLhBQ+gNGd3APDRCQxjxRWZAT
-	C3eL5PRdavFZ6Opjyrh+Iq4vuYMGN+Bea5luIz1WvFsDPdxDi7vYJQy9STEoc8FMYQsQcXpBlHE
-	z5aYfkOoatHVCCPqfW2f4gULhjRcNvIHlE5BXU3cE2741/Gef3xplxAec9Bfo9zvFECB7DoEocO
-	AGgwSecCqrXAYQNH8bdOBr1WoBDQKIBUXxioQkrwi9V+y5iR0Ue+v29uH0zYUXxfPMm5x5LRc18
-	0huWcCWRo0X+UX7wBZCfIU8Gm685S9U2MW+lCCOvFzQZ2GlwUgCiwQRUDNCLtgDbY/8L+0+455v
-	6e5OyGigkdmGQ3s7JlQ==
-X-Received: by 2002:a05:7301:4710:b0:378:314:4042 with SMTP id 5a478bee46e88-385702587c5mr38096398eec.14.1796292870730;
-        Thu, 03 Dec 2026 02:14:30 -0800 (PST)
-Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm142897056eec.21.2026.12.03.02.14.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:14:30 -0800 (PST)
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Barry Song <baohua@kernel.org>
-Cc: Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Xueyuan Chen <xueyuan.chen@vivo.com>,
-	Nanzhe Zhao <nzzhao@126.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [RFC PATCH 4/4] zram: add compact_threshold sysfs attribute
-Date: Thu,  3 Dec 2026 19:13:37 +0900
-Message-ID: <20261203101411.3609533-5-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261203101411.3609533-1-senozhatsky@chromium.org>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796292873; x=1827828873;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
+  b=XHoQTRpDuawjLyprWRwCRavppx0xVXiZfPsUzKCLyWNFNS2cu7ObjVEU
+   tjRdCmPdzUyCC24t4Va6JqYKAHFS2gxg2d+227ozeAYkutpMeeYVKti4y
+   iSRDMJ83/Q0BrAxRGyRVQH7RvcfWQgdywcUlieFkIKG6DtdrlqX8FKtn/
+   azFziyhWQpsH73PicsXMW1zreAJCB2bQKCtG2I7TZnSOzBokoH6crZk5u
+   ClIoMEQXvZQcqXUPXfMylZH/A1MuLiKMSyLjVkU0CFzsIvRU+scLmxtzo
+   Q1CLGZCSWdx0hhyuLQ4RuOf9dcMhVLBssqhfC+eM9G3OjO+GV4Tz6XTKk
+   Q==;
+X-CSE-ConnectionGUID: wuCsT05sTcGaDFZ8EFmylQ==
+X-CSE-MsgGUID: X1dxy3eGTiKaii4tMeF4iQ==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787011200"; 
+   d="scan'208";a="35597619"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:14:28 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:13496]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
+ id 3d1a0b1d-87df-4611-bd97-096c699b2920; Thu, 3 Dec 2026 10:14:27 +0000 (UTC)
+X-Farcaster-Flow-ID: 3d1a0b1d-87df-4611-bd97-096c699b2920
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 10:14:27 +0000
+Received: from dev-dsk-dipiets-1b-77b833da.eu-west-1.amazon.com
+ (10.253.66.177) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 3 Dec 2026
+ 10:14:20 +0000
+From: Salvatore Dipietro <dipiets@amazon.com>
+To: <pfalcato@suse.de>
+CC: <abuehaze@amazon.com>, <agruenba@redhat.com>, <akpm@linux-foundation.org>,
+	<alisaidi@amazon.com>, <almaz.alexandrovich@paragon-software.com>,
+	<apopple@nvidia.com>, <blakgeof@amazon.com>, <brauner@kernel.org>,
+	<byungchul@sk.com>, <cem@kernel.org>, <david@kernel.org>, <dgc@kernel.org>,
+	<dipietro.salvatore@gmail.com>, <dipiets@amazon.com>, <dipiets@amazon.it>,
+	<djwong@kernel.org>, <dlemoal@kernel.org>, <exfat@lists.linux.dev>,
+	<fuse-devel@lists.linux.dev>, <gfs2@lists.linux.dev>, <gourry@gourry.net>,
+	<hyc.lee@gmail.com>, <jack@suse.cz>, <joshua.hahnjy@gmail.com>,
+	<jth@kernel.org>, <kirill@shutemov.name>, <liam@infradead.org>,
+	<linkinjeon@kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+	<linux-xfs@vger.kernel.org>, <ljs@kernel.org>, <matthew.brost@intel.com>,
+	<mhocko@suse.com>, <miklos@szeredi.hu>, <naohiro.aota@wdc.com>,
+	<ntfs3@lists.linux.dev>, <ntfs@lists.linux.dev>, <rakie.kim@sk.com>,
+	<ritesh.list@gmail.com>, <rppt@kernel.org>, <rvvandan@amazon.com>,
+	<ryan.roberts@arm.com>, <sj1557.seo@samsung.com>, <surenb@google.com>,
+	<vbabka@kernel.org>, <viro@zeniv.linux.org.uk>, <willy@infradead.org>,
+	<ying.huang@linux.alibaba.com>, <yuezhang.mo@sony.com>, <ziy@nvidia.com>
+Subject: Re: [PATCH 0/2] mm, iomap: account dirty at page granularity for per-block dirty folios
+Date: Thu, 3 Dec 2026 10:14:00 +0000
+Message-ID: <20261203101400.257462-1-dipiets@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
+References: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: mabrrsqb5myphuaf6ncot6rjjbqsrt49
-X-Rspamd-Queue-Id: 0698740007
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: c81pok1ugxajhr89hz4ys1zoykjsimij
+X-Rspamd-Queue-Id: D80E4140006
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796292871-736676
-X-HE-Meta: U2FsdGVkX19OjGZ2w4sIL8sXJauSZlW3lveBTtiL8Ie+SV6Viz43W/xxMGzhe4huy6qR3twfll0+la/OH6dH9tPqMZCUS1DVUM7MOvP1O0Er8Bn7Ocf5DZdeBVo848FKhUmeCR6qHyAiCEER50Egl/2zm86q2T6mweQlFdFFX31DDPuX2iXwmtur4PhwGWH3LO4+T+T6l3K0DptnqBzvrlOjTm4783nKg+pp9wMWVlhRqcXbM8ASaS1Ygqlnel6LOPzdms7o6ONUQq9MfW7wC+AR413yxNCL48dqwaYLMqpO1XGHfxfRBKZRMT+BFrvrJW8qyUQqRFNymBltXIr65lgGEjLgwSEKajoVpXEKr36PttzCh/0qI1TzVmx4zdNoFs5RXDViIXlMZnuh5pOGp5gYolGs0Wd+bgQYnJUpZYMgjWurnXYIJkVa3R+5QDFWIAla6TWmTR5emCXVtvq4lmlZSa/eCvwNxcBtXZiIoOts9d1xvEQVKZgKSrABb0TrOr4TVpiNOt+n9VKUsTVENMFWTjuRuw3JWfIJLNIut/ykjSWIlDXMJVvFqYwibu94bZj8AEEt4O6zh0D4YqtPl4Ky9RjUw59tvo4pIKcmGczA57FcaXIWa7nBJ/UMmL6ZwOpCk/S5wc1VtqJfWe8BPciiQRrgYAI9NOs6Osh+OlPR7JR9xu5XmgkZwAjW65wQQAuTBm1raT8wLASql+KE+WJ76klZf4IyovBbo7isCsPz6yLOUYnUlLnrCUZ/o8BZcc9B2yPFX40EjGCAvKP/H3rafTLHQr4HFSrwRtbjMTwFyLB73nbEo+U2iAdMqEHOW1V9ckw4uP8KGCUzqI/CpZi1ue1SqtOB+9/C+EjCtO4a+lGCNGc21pJJcmDhC03ZEg7LkrRKDoD2vvf+lL0HjtLE2eoF1nX5IqUBRlkW7bY+qheEF66fWP3lIUY+o0slmFuSNiAKQ1SH9utZz9p
- iWm3Ov0i
- U7rRJExEqPAlPre8XE7pEjBgr3L3yg1Z4fXvkDFnLRK7Eqk3mUj7UbqYetkm2aYhMIwWFWxAsmNoOU3mMc3NvYGImP950bxDxcJ4HJvgB3OSrQ1s3cIKtp/6k61Th7+k1AT6V/84UuaDCycsx4yFTS3/0P/88EkdbP9aCGBxaUIikkQZbkrnBvfC6LNc2Lvn4sj7K09ugpEWMOhYkgBjecmjC8jjIrV0KQAMeSA1Bfy0Yo+Z4yF61ivQpxCsMxITiEZ04PpHpwGFObYb88uhFO0TenTu0tKtEROwUKA0eSwB9nUv7qkCncDc7jm+b64ffR/9dGVRb2C11Z+pcdmGaWjWdc8VkEkQccr/rFMitu3c52lp4nhztt5HC9fykNdHHerGfSEhRWOsIhCAS8hlQNIBDm5eUuDz6G01Ksfdm7nrX8L//o83xxVVHvlTHCEbE+/tB9nzAvSxEI/Y44Lh9yqNTEiFOiQ1jiIwAGGxTa++LV8hlLsGKJrpebYrI/zHVm3H/CwomKHeq1IHIOpu3nb1wFrBRM9+mmlBlRXyXyA8EJPJpbCJHwOMqWnsKjjOYVEdrZRnEu8wnmMKf2cTdz7Eqqs/wWf1e34QNgZw1KO4YByx/hPIF0noMvBrtfLeaOtuVvwhrZTSMFQ2Fp+4G5yjdnfZJDP3Krj+o
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796292873-693141
+X-HE-Meta: U2FsdGVkX19aBCR0MrqRhbc45v+wFLxTqgBNvkhyMCu5zLIEIA+oOCQDEMeCCXiD2sM5tjwIDqUs8uhQfNHpYtY9liIfhuVsbb5QbWhm/P+yXFVueVMC+Uu0hJVvOyibMFpwG9e06DS74VNfNlex3/GkbX6hl1BuwAk/wQmwl7KqjZM89uKj+C9A9yM8kMAt/WbCG2wXlCBvqOVMolKzDLacS2ajZAK9bgq568y9AJYpEmpy4QqrkEGFwXSpEiK75gwwK1E/IizTeC57quDmesoJJrm4c42MBgbuzm1xsQcc/2kvUhhUGLxNrDre+3pB8YhNldpWNOaaqDh2OX8BxCrIYSY9gbvtBTKC/aTrWgIpVvPoU0s3vlcfYlGkSNQvbrjTcyEHCZDgK6vauJohRGRADXba5r9Qz5ETnmM4BQaZYO2dFTfYNJoncm5jPw8HIq/oPIahGcyjkZvEChP1i4y+J7g4fmZEG1k0WNh+ZO3okHqWbsatHVW8TsHM9zDUlxxffCYkysoY9fa1Af3pNDgXfDVN92pcjdYAMqoZp1TU/Dhl6jhpHMR3NqMI8f+ChQnXtskmCjUB0eqPfbERmuaEqJd9Z9SIMbuLvjMCUKzGKsa/qiU6kZglHluAo4NKe3fuArN0tnvpxm6X1gzw15rZOUy4ZbUm56k+XYpkeCewHyEkmW5jsFZNnqXV+dRs8V/P2wDX5+RDgvOKNONta978vVJo/mB56rRecNHDTDmRwguIW7UL3NpKPkah8nCFu//589vmgj7To30dLZFUTJhzTcOqbylMWZ9NP2kunYLViat0biCL5nSGjvF6ddTTHYkDmF8iIJYGNkps/KdLSK8rBABb54PAFUd88UHanOAT+0Jsw8T4q3uoLDD8cdKA/wZmU1EMZAJvWJ2HdtFUwMph7aR5tMDQwtLdFPtcIcKwejgW2ZgRKUo+pf5AkoKztfjdWMDq8Tm2ZzBvwzC
+ Pp5uVKBF
+ i4IKXSY53vPMsqjy9nDdCvKMKnveGt0W5XfpB1tUFAgef8cojPLpAGaq29rM3rV55xR71H7Pn+pLkrcBz+beUMSPAWp98iY00pPlD0G/Ac6LserJ59XcL7lQ53XMNaq9rAbm7Q2eIaBc2AA8mO/Bggo1E43+btWPv74CA5BIErT5daTsap0q6UHn1REFP4qPaby28dnm42fsaClMXa3pRO5tWkE+W3c+Ouyx58tla/VSg5TgcgQfja3Xj/7PmJU0o2gWBVMhFxXroWlatSB2EuEOzpUSTYo6+DZ7k7k+SgXu6k5givGC/G4grCG5Or6w+4Llb6k1Y/uLy7u4p+TpLyp5fFYNFO+AGf/luCMnzUgtuQAeGGpPfFjn7CKMxfgsJXPhkLkmHSSl0TcwZ1j2z2KhO1hQqavkN3R2ImwGvKKWtKyzJh9OSjgX+MtyYPzwPsFWU+vf4vn5luZhLkbngdLOyUk0uBgrLoHpqV+0JrlAci4edvLk4rdPEuZNH4bVyjY4eWng1bS4E5ye/tz/X++VF4OEukxTQ/aC2SHYdU8BgRF5LA+yjKulCDohrraBilt7FkiX8tcf6mFh//Otg9rQmsSnoxktxhp6zKRdKnBVtKtgnT3JfV0T6yI6e0UF7kEBSdb6rOxgCi33ECqjoD40VR8bHOh0jZiMe50Nc0VFsoxrADVl/OzxZTXjc2ODoa1UJ5WphRK2lVDILq/THBlUwcBcXwcW7segpKAmMblJ/zlUiD22CZkwZTER/PnnvNNwHZV+nSTO4KJTYj/lGekPRv9SbjJpCKfxfz7ICKQ8NodR8eBRi4d8HYjigsxYIvn4WqEdOnQ9OFsTocItZEx2hOXiTSYajxBrLPKAdysSskiJkqaOYMmfKZIn7WwJlJpm40SekzxD39l/HzPZx2ZZw7WZGQPVEaK+EovIZLC4A126o/aaed3qwqYPQxvjiuCU6fp8PJQSokMmEiEsRCYNZ2+2x
+ l/aCFpdB
+ 90DzLq9k6wA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,154 +132,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a per-device sysfs attribute, compact_threshold, to configure
-zsmalloc's deferred compaction threshold percentage at runtime.
+On Fri, Nov 13, 2026 at 07:13 PM, Pedro Falcato wrote:
+> I think you'll face strong resistance to any of these options.
 
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
----
- Documentation/ABI/testing/sysfs-block-zram  |  9 +++++
- Documentation/admin-guide/blockdev/zram.rst |  2 +
- drivers/block/zram/zram_drv.c               | 45 +++++++++++++++++++++
- drivers/block/zram/zram_drv.h               |  1 +
- 4 files changed, 57 insertions(+)
+That's fair, and I'm not pushing any of them.  They are just some
+tests we ran to understand the problem, not a proposal.
 
-diff --git a/Documentation/ABI/testing/sysfs-block-zram b/Documentation/ABI/testing/sysfs-block-zram
-index 1ea9018a627f..84a924f4e8d2 100644
---- a/Documentation/ABI/testing/sysfs-block-zram
-+++ b/Documentation/ABI/testing/sysfs-block-zram
-@@ -57,6 +57,15 @@ Description:
- 		allocator zrm uses. The allocator moves some objects so that
- 		it could free fragment space.
- 
-+What:		/sys/block/zram<id>/compact_threshold
-+Date:		December 2026
-+Contact:	Sergey Senozhatsky <senozhatsky@chromium.org>
-+Description:
-+		The compact_threshold file is read-write and specifies the
-+		zsmalloc pool fragmentation percentage threshold for deferred
-+		background compaction. Default is ZS_DEFAULT_COMPACT_THRESHOLD;
-+		"0" disables deferred compaction. Can be changed at runtime.
-+
- What:		/sys/block/zram<id>/io_stat
- Date:		August 2015
- Contact:	Sergey Senozhatsky <sergey.senozhatsky@gmail.com>
-diff --git a/Documentation/admin-guide/blockdev/zram.rst b/Documentation/admin-guide/blockdev/zram.rst
-index db256c53b127..0c18b7fd144a 100644
---- a/Documentation/admin-guide/blockdev/zram.rst
-+++ b/Documentation/admin-guide/blockdev/zram.rst
-@@ -254,6 +254,8 @@ compressed_writeback	RW	show and set compressed writeback feature
- comp_algorithm    	RW	show and change the compression algorithm
- algorithm_params	WO	setup compression algorithm parameters
- compact           	WO	trigger memory compaction
-+compact_threshold	RW	show and set fragmentation threshold (%) for
-+				deferred background compaction
- debug_stat        	RO	this file is used for zram debugging purposes
- backing_dev	  	RW	set up backend storage for zram to write out
- idle		  	WO	mark allocated slot as idle
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 36873b655d66..058aa089a18d 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -1962,6 +1962,41 @@ static ssize_t compact_store(struct device *dev, struct device_attribute *attr,
- 	return len;
- }
- 
-+static ssize_t compact_threshold_show(struct device *dev,
-+				      struct device_attribute *attr,
-+				      char *buf)
-+{
-+	struct zram *zram = dev_to_zram(dev);
-+	u32 val;
-+
-+	guard(rwsem_read)(&zram->dev_lock);
-+	val = zram->compact_threshold;
-+
-+	return sysfs_emit(buf, "%u\n", val);
-+}
-+
-+static ssize_t compact_threshold_store(struct device *dev,
-+				       struct device_attribute *attr,
-+				       const char *buf, size_t len)
-+{
-+	struct zram *zram = dev_to_zram(dev);
-+	u32 val;
-+	int ret;
-+
-+	if (kstrtouint(buf, 10, &val) || val >= 100)
-+		return -EINVAL;
-+
-+	guard(rwsem_write)(&zram->dev_lock);
-+	if (init_done(zram)) {
-+		ret = zs_set_compact_threshold(zram->mem_pool, val);
-+		if (ret)
-+			return ret;
-+	}
-+	zram->compact_threshold = val;
-+
-+	return len;
-+}
-+
- static ssize_t io_stat_show(struct device *dev, struct device_attribute *attr,
- 			    char *buf)
- {
-@@ -2062,6 +2097,12 @@ static bool zram_meta_alloc(struct zram *zram, u64 disksize)
- 		zram->table = NULL;
- 		return false;
- 	}
-+	if (zs_set_compact_threshold(zram->mem_pool, zram->compact_threshold)) {
-+		zs_destroy_pool(zram->mem_pool);
-+		vfree(zram->table);
-+		zram->table = NULL;
-+		return false;
-+	}
- 
- 	if (!huge_class_size)
- 		huge_class_size = zs_huge_class_size(zram->mem_pool);
-@@ -2898,6 +2939,7 @@ static void zram_reset_device(struct zram *zram)
- 	guard(rwsem_write)(&zram->dev_lock);
- 
- 	zram->limit_pages = 0;
-+	zram->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
- 
- 	set_capacity_and_notify(zram->disk, 0);
- 	part_stat_set_all(zram->disk->part0, 0);
-@@ -3038,6 +3080,7 @@ static DEVICE_ATTR_RO(io_stat);
- static DEVICE_ATTR_RO(mm_stat);
- static DEVICE_ATTR_RO(debug_stat);
- static DEVICE_ATTR_WO(compact);
-+static DEVICE_ATTR_RW(compact_threshold);
- static DEVICE_ATTR_RW(disksize);
- static DEVICE_ATTR_RO(initstate);
- static DEVICE_ATTR_WO(reset);
-@@ -3065,6 +3108,7 @@ static struct attribute *zram_disk_attrs[] = {
- 	&dev_attr_initstate.attr,
- 	&dev_attr_reset.attr,
- 	&dev_attr_compact.attr,
-+	&dev_attr_compact_threshold.attr,
- 	&dev_attr_mem_limit.attr,
- 	&dev_attr_mem_used_max.attr,
- 	&dev_attr_idle.attr,
-@@ -3140,6 +3184,7 @@ static int zram_add(void)
- 	device_id = ret;
- 
- 	init_rwsem(&zram->dev_lock);
-+	zram->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
- #ifdef CONFIG_ZRAM_WRITEBACK
- 	zram->wb_batch_size = 32;
- 	zram->compressed_wb = false;
-diff --git a/drivers/block/zram/zram_drv.h b/drivers/block/zram/zram_drv.h
-index a3fa6e3d007f..86a959f594ae 100644
---- a/drivers/block/zram/zram_drv.h
-+++ b/drivers/block/zram/zram_drv.h
-@@ -143,6 +143,7 @@ struct zram {
- 	 * the number of pages zram can consume for storing compressed data
- 	 */
- 	unsigned long limit_pages;
-+	unsigned int compact_threshold;
- 
- 	struct zram_stats stats;
- 	struct zram_pcpu_stats __percpu *pcpu_stats;
--- 
-2.56.1.987.g2ec0ab4260-goog
+I'd like ideas from the community on how this should be fixed.  In
+the fio test the regression cuts write throughput by 59% (from 9,984
+to 4,061 IOPS), and anything that reads files sequentially and then
+rewrites them in place with small writes can hit it.  
+The fio reproducer is in [1].
+
+What approach would you suggest to fix this?
+
+Thanks,
+Salvatore
+
+[1] https://lore.kernel.org/linux-mm/20261027112702.3747009-1-dipiets@amazon.it/T/#m3e489f6e0f25f3499b1e95f36eecd4e346324342
+
+
+
+AMAZON DEVELOPMENT CENTER ITALY SRL, viale Monte Grappa 3/5, 20124 Milano, Italia, Registro delle Imprese di Milano Monza Brianza Lodi REA n. 2504859, Capitale Sociale: 10.000 EUR i.v., Cod. Fisc. e P.IVA 10100050961, Societa con Socio Unico
+
+
 
 
