@@ -1,138 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13D8A606A334
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:28:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gGY8VHYc;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nZ0w4Vy8;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0cNaybu;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KTva1eyT
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1CF1F606A339
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:31:20 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 1DC986B05B2; Thu,  3 Dec 2026 08:28:38 -0500 (EST)
+	id 0AA166B05B4; Thu,  3 Dec 2026 08:31:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 18D1A6B05B3; Thu,  3 Dec 2026 08:28:38 -0500 (EST)
+	id 081C36B05B5; Thu,  3 Dec 2026 08:31:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 07CD76B05B4; Thu,  3 Dec 2026 08:28:38 -0500 (EST)
+	id F00B36B05B6; Thu,  3 Dec 2026 08:31:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id CAF776B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:28:37 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 57BDF160662
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:28:37 +0000 (UTC)
-X-FDA: 85502751474.22.48187F4
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 3CCC9C0002
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:28:35 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=gGY8VHYc;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=nZ0w4Vy8;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=G0cNaybu;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KTva1eyT;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf28.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=pfalcato@suse.de
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CE3FF6B05B4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:31:18 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 91A211406B0
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:31:17 +0000 (UTC)
+X-FDA: 85502758194.25.CC7E859
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 79DAF20013
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:31:15 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of listout@listout.xyz designates 80.241.56.151 as permitted sender) smtp.mailfrom=listout@listout.xyz
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796304515;
-	b=nDgK0omo8+bFrWTUEHl+bNR3G5JCVNa6dshi8QKesVyJpNPzCzYJkNlJW2+SWI+ip0J018
-	5DyUOHES3uOqu1phXj4p6fUaSd2o1ZkP8nzwsbBj3Tkq+Cp4uu/hL768JNd7HMnFzNY8QN
-	/DYagRMNeCOF14xGXo3Qpra15RqK3Gw=
+	t=1796304676;
+	b=2MC43+qw9PsLNvVNGQwsCwS3Go6zQoa6iJWXqW9AUMzJzE94MB428Teu7INGbaDXW23Qht
+	D3ydpnAIb5I1MuJLRIxxe5AvvyKA46sCSZju03zUGfp7gt+kM5WobcffYOeocgtj7gFmGQ
+	i8C5uNTVGqQrpLFlkXeQ6y/yiaZUdX8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796304515;
+	s=arc-20220608; t=1796304676;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
-	b=Rc7fScAtozi+cQPrOaKETyVjSedcMtUbVnUyyFZjx1mgL1qP6muymnVJnU0NMACBFFQQAw
-	7sctj4JP6q16Epe15jjrohRWFWwseZa03I0RS8pQYa57D3D3qNE0AL5paiVaLAiUnuFsIn
-	5KZATN5QY0ZF5Z16D5p+q9mAov6Cs90=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cSplIuQNWgvw/Bh6UOt6Gd2MhGpsepIfcdPRUdZ5y0A=;
+	b=hXCbuAWQc4xXwLslf2ESwJA4TUgv7m25hEmNCjUBxYy21DZ7qtxnD/FLPkq+vDbRwpyyFU
+	fXjzgBDyNJ506E5iMqNAGdnbOzwmGnbheQ2UTg2QkYhEuJTZIRXWcwkzgdYTW4xLpUAi3X
+	0LTYs/5JnY/WP9orNuAjmNIbKwRou6k=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=gGY8VHYc;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=nZ0w4Vy8;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=G0cNaybu;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KTva1eyT;
-	dmarc=pass (policy=none) header.from=suse.de;
-	spf=pass (imf28.hostedemail.com: domain of pfalcato@suse.de designates 195.135.223.131 as permitted sender) smtp.mailfrom=pfalcato@suse.de
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	imf03.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf03.hostedemail.com: domain of listout@listout.xyz designates 80.241.56.151 as permitted sender) smtp.mailfrom=listout@listout.xyz
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CF6145CDCF;
-	Thu,  3 Dec 2026 13:28:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796304513; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
-	b=gGY8VHYca9B7IqEmvySNybT57n40CDAw+pyluWqdus82PvdakwCPD+uzkpvbHYfjtPMMXe
-	PSeGkEIEQGMj504MZ8M7juvcBXqWNzqgUH2xkY2KUNolfim04jqxvXgKbII23mwBoQlFpQ
-	5Vm5S/bk7iyzXvaC+5Lwl8VFCEv13Xs=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796304513;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
-	b=nZ0w4Vy8fWbGXFjTgOTy05Z0jAsAYoWhKyb6VWsT9xTOEQ1JzsoLXTWUhxhCdyZyU/BSK3
-	Z0/AWvRxoUoCYtAA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796304510; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
-	b=G0cNaybuJC8YqgJop3WGW0kT9x8L1cNEFr2+g8O8FJJGx28YMhHMr5cjRriGh9n5UiSZ6A
-	yzZnNZUUrkRPu6wZ4vUntpGXkmPsvLfWenWJWSNVBoFVbitQsx/EjfSAM+lFEDqibFRYpp
-	EFfUmaNPogQuTNKNYwBS0KTOOj3Gyqw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796304510;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5yCurnU9pZyPN21ZG1YWNPyUoLBIY6wSxo1FwhaIoLw=;
-	b=KTva1eyTnlW4nwCKTA13+7U9nX5v9x189mxf79zITgu0Ii+2UBX8suiMDqCcAXUbo0Kld8
-	FqZ02QccWmQsiGBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B4FD3134F6;
-	Thu,  3 Dec 2026 13:28:29 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id zKroGH1uEWsBXQAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Thu, 03 Dec 2026 13:28:29 +0000
-Date: Thu, 3 Dec 2026 13:28:27 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Brahmajit Das <listout@listout.xyz>
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, quwenruo.btrfs@gmx.com, 
-	clm@fb.com, mason@kernel.org, david@kernel.org, jgg@ziepe.ca, 
-	jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, Brahmajit Das <bdas@suse.de>, 
-	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
-Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
- gets dirtied
-Message-ID: <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
-References: <20261202041853.4184717-1-listout@listout.xyz>
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jgFrc3C2Lz8vZQ;
+	Thu, 03 Dec 2026 14:31:12 +0100 (CET)
+From: Brahmajit Das <listout@listout.xyz>
+To: David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org
+Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>,
+	Chris Mason <mason@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
+	Brahmajit Das <bdas@suse.de>
+Subject: [PATCH v3 0/3] btrfs: fix dirtying of folios that lost their private
+Date: Thu,  3 Dec 2026 19:00:56 +0530
+Message-ID: <20261203133059.2193197-1-listout@listout.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
+References: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202041853.4184717-1-listout@listout.xyz>
-X-Spam-Level: 
-X-Spam-Score: -11.80
-X-Rspam-User:
-X-Rspamd-Queue-Id: 3CCC9C0002
-X-Rspamd-Server: rspam12
-X-Stat-Signature: r9sbwjtit14n6ympmr55cfhdtdr8zdki
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 79DAF20013
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,
+	FROM_SUSPICIOUS_NTLD,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796304515-823382
-X-HE-Meta: U2FsdGVkX18J+nSnrzLAJQh1lrogehaWhxQW/tOAAHe/5qQWPTyEK6Isbypca1yqYGjnh5hGy4x/of+XveDMxvPkXIf1zIuc1A3d44JgbzuWpW/pfigE19V/OFqdw/UiNhijWGAu1JjnVMeHUJt0OUElpRNkxP0HcSNKxKJN8myquEW6eLrKXHY5brNCi1iy5DCxK2v8LmFfFpLqsgObcCcG4iKj/O0MJ9Vqk2EQW1FxnBm4r1ilFWA7BAA2R/kZil5dGNKWmPYZJXENE7+47NtreqOHVh8E2F7p/YGnhncsLHeOyJlOnd47eM4dI0XbB8yItDQKwuLJ70B61NcrzOlJqVyklFO2saZ0g7UKRPHvxgWzIUaJyRJTIwjtgg4IdBdVGr5dQYkXMRjD0FMeuXLgbmvaKuXj8kTbn/m8mRGeOdUvmMRMpuUJxtcgyVM0UdmVkVo5h0PE6gCpzJ9fpuhwLKMmaVm3MLJ+X6j8bHjf0bQYFnjjOzwBCYuYm5KTyhnUjEjv5Ex1noatbJWiagDv/R7SIcPzPHfDp1QGUW+nERmbT79LlSOAU63vQ0SUyWdYxk6irI9ZDfECPk8vXlq2z+eYjHs/w70Q9rShUh5/3EFRsJ1uYY8g+z1yBXpNRh6dePXm6bQUtZRGUZ0wCWhgTBCnzlNw1gpzD3j47ann1oZgbc4xl1xOz5tJGOTr6WrWYzGsH1RbogrSTwBkFiopC+y9YG5muW3K2NSFl17mtS8ZHUYVQrflwzvkuPF99PB0Q9DPd8GlfgWo0Fj8ZWxeFqgJmIp+E8Lr2T1qqVuVXh5dhPj40KyT0i/zcwjm/kySINmfQ8RPU/V2uqx8Jw2nPbnUm9jZlXFmxnllN1Ru6+KoNHYlppV+w+QlXOVf8Vsqqvb9m+GTv5NcoGvKoUOE8RkepSaLl2MZCDy2tJL4vxChP4l5L5pzToA6DDkz3DF6V1bKjiWJDgQuv/m
- EtQlL4PF
- AHQqiQWkwjVZxZadZ6L+dypbjaB+GHrH4i1Gvi2kPyvmidJIr/jUBrmj4yhepkqkKpHcTfvUqcfmb21zHhCj4K5BFwwcsU/3UrVbJPx4FsBnEZEmu1y1x0J2YXUvl9EolwBmc5fkyORD7vH0nnPq98uNKOlduqG3atGzR70gHVNjTQF/WRlkTD2yO/oQ5gw356d+lkCaQ0RcFNBda9ShS1/xZ+AHgaejdoK9L9Cpok3qGuCiQTzUw43YFxvFCX9AIkpOWV7+tqFZMRFFsPeaEuRAUhLncEYr3PKCMZdG9Y0b/2UeRplfb37Hq/XgXwGVgNfJfLx8fd0WqRNE+KMSHMzypjJqmUDvmqsAbybSSlojgCZU0V/e61j2Mb1/0BQXfLwV467PpBpwVC6C3q+pC7LRE7AwyWMTYF3no9YtM+fVmTLeaz5Iz434olp7jTOmJYmRNlSn3Y5u57fHWD8MQemEB4NEjuggI+uhTQfRTX18gmtejw0NODfDE7vaP446pn5Ubd4Q1bUVrZGlgjVKcDxenVq8rOhmYKQ92k1+H8qimFjdchn+zFqFL2Rl81JTj7DTS/QhdHlFUYz9CJykBO04SfSqFqlp2ki3NaJSiKpC+nW/+sKTJ+gZCBdQSrILvM/aMY3yqOB1hqcc=
+X-Stat-Signature: pman4myj9ifp8uobbrcjarwrb93uti6m
+X-Rspam-User:
+X-HE-Tag: 1796304675-154763
+X-HE-Meta: U2FsdGVkX1/J73TJn+17OuQ040fNZHB+ciSymX/7goSa2qeGu3OQavdFeZGG8RR4+cBuC9A81CNlmBDwdEKKVk4u3cpQK3hT2gcsoKy/bRorxORxCHWh2I6ZJaWdSqyv71oOGG1iI3fCuvV/H0HRmxRw3OqANKeKK9/sktZHjGC18P+hOLW5NONuziJy+3/bCggKPd7qnsnBK/rqSojgzUbrQADggS8sB1/sqCc9/P9U8A8xJVD+eEleFu78g6XcRcvTL9HtrRBlfYgP/MVew5GpY1TDOdm+D98LzSZvpvXEOooYOv0FJ8luCu+ZjWQNBOJVwQvqWZM0u1KN4W7CaCrCOXBCwMSJMlSX09Jr3lh1iOm425s3ZTRkTv47MS1QwWbuZbZwBhgcguWkvLW9+kmt23qugAoNgBNitp3+ms7maXRKIYTBuKV8eHWh/f8RYKtBWbCfLXc2pkxcVpyr0uKSt8Ac064twTtCaJgCRjEHIdmH+oskpfPmP2HCM/hVGx/L4wYXuXWbwviUcmCfBAtnozKB7wB0gO3iLA180LAkQ3UWaECkHsMYjL6SrJuMqsI3ziA4dr/2B8h0213TwegDTpojO283QJccJ9Dw99+RYNu9bVKsMZ7bKEl308j0REe9z7ez+Df6F5MVGEpNW8neRKgYeA+T1klhbFi0Docc3Q82MdOuiQsWBgnCGp73ll1REoPc+at7VxGJzLyPQpbp4T05E0Wrzx220enTsS+LKNlNfNy1KgKfYQTqlxJ7I7O/q1PrdtDz3Q+yYYKvrLja8IEq8In6zNjNllFvKw3AA4g/s3vy6hD89+IQfi0t+HurfThImYAfElj2ov2rleWUO+bfOjFZlukDLXdqgLT0EgWuUgVyaiINITpoPzOiajz4OwTQRxjdwgVrc9RhLXv0CrikQbrs1mbdHwangaSjmV+rVQ9x+R17q2RuC0zfs/tV1JQla57zpwgG5dn
+ 5ufV+y65
+ ppMri/9Br+bodEiXWoTZe3kgwudBNfOY6b+VH26Z/ILHvwAnTc9YxpoVL20xOEknQb/AWt/6fU7+HPScipZVv8LkS2FuoSwUl4QAef3fbnERKZhzueCIwo1j2flC8aVtgVwhOtz30bz57dw/KIACH1iC/YQnAsW3lRltuLpaafINMxXShamQLBmRB6R6VBIsLUmDwULLic/YjxQSpaU1LLgnJQsvvxxeWtAuqxWqNUjKcqoM/NVOVxUP5EYGnakEbnbYKK1NQyXiD5u+/1egQofdrH3YLe23BWBJaeU7NfAHrU91mbWlpDVq+0buG8JOYl5rdT1lgjJAz0BMcj8h0KIyje1PdqVZgGYxDDW17snYRNNP0yC9d3XY5L3MiFE9FgGgmAf8+XUmq8OVns6MiA70U+ZG5UKqkXgkqSCcZ131ALO2NYCu1n0A/FXpzEVzn6Bt+IygFBrcJGnioOI6iR8nrwFtxyU6yANiGeYFamuNJDZz2DrDOyL0nWgRmnEuUK4Gl+NdFdzWd36cukGYL7tzZ2rzXywpPwFvhfWiysP3CD+Vnyj5v1Cbota++OlTGjYN6
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,77 +92,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 09:48:53AM +0530, Brahmajit Das wrote:
-> From: Brahmajit Das <bdas@suse.de>
-> 
-> syzbot reported an assertion failure in wait_subpage_spinlock():
-> 
->   assertion failed: folio_test_private(folio) && folio_get_private(folio),
->   in fs/btrfs/inode.c:7616
->   kernel BUG at fs/btrfs/inode.c:7616!
->   Call Trace:
->    btrfs_invalidate_folio+0x26e/0xc50
->    extent_writepage fs/btrfs/extent_io.c:2058 [inline]
->    extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
->    btrfs_writepages+0x129f/0x28c0
->    do_writepages+0x338/0x560
->    filemap_fdatawrite_range+0x1ef/0x2f0
->    btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
->    btrfs_page_mkwrite+0x856/0x1a40
->    ...
->    __gup_longterm_locked+0x1032/0x15c0
->    ...
->    blkdev_direct_IO+0x121d/0x17b0
->    aio_read+0x33a/0x4d0
-> 
-> The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
-> file, while the same file is being truncated.
-> 
-> A dirty folio of a btrfs data inode is expected to have folio::private,
-> but a folio can lose it while it stays in the page cache and is pinned
-> by an in-flight O_DIRECT read, e.g.:
-> 
->   truncate_inode_partial_folio()
->     folio_invalidate(folio, offset, length)
->       btrfs_invalidate_folio()
->         btrfs_release_folio()          /* folio is clean */
->           __btrfs_release_folio()
->             clear_folio_extent_mapped()
->     folio_split_or_unmap()
->       folio_split()                    /* fails, the folio is pinned */
-> 
-> or from any failed large folio split, as __folio_freeze_split_file()
-> calls filemap_release_folio() before folio_ref_freeze().
-> 
-> When the read completes, the folio is re-dirtied without notifying the
-> fs:
-> 
->   bio_release_pages()
->     folio_mark_dirty()
->       btrfs_data_dirty_folio()
->         filemap_dirty_folio()
+From: Brahmajit Das <bdas@suse.de>
 
-FWIW, this sounds like a variant of
-https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
-(which I will respin soon)
+syzbot hit an ASSERT() in wait_subpage_spinlock() when writeback
+invalidates a beyond-EOF folio that has no folio::private.  The folio
+lost its private while it stayed in the page cache, pinned by an
+O_DIRECT read, from btrfs_release_folio() during a partial invalidation
+or a failed large folio split.  When the read completed, the folio was
+dirtied again through btrfs_data_dirty_folio(), still without private.
 
-> 
-> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
-> touch any btrfs state, and the next writeback calls folio_invalidate()
-> on a folio without private, triggering the above ASSERT() in the
+Patch 3 is the fix: it re-attaches the private in
+btrfs_data_dirty_folio() with GFP_NOWAIT, and as a fallback in the
+beyond-EOF branch of extent_writepage().
 
-? why is writeback calling folio_invalidate()?
+Patches 1 and 2 fix problems that already exist and that patch 3 relies
+on.  Both were found by Sashiko AI review of v2:
 
-> bs < folio size case.  If the folio straddles EOF,
-> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
-> instead.
-> 
-> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
-> if it is missing.  ->dirty_folio() may not block, so use GFP_NOWAIT.
+- Patch 1: the -EUCLEAN path of extent_writepage() for a dirty folio
+  without private dereferences the NULL private for the bs < folio
+  size case.  After patch 3, this path is reached if the GFP_NOWAIT
+  allocation fails for a folio inside EOF.
 
-NAK to this approach. I need to think about folio_invalidate() and its
-interaction with GUP a little harder.
+- Patch 2: attaching a new folio state to a released folio that is still
+  uptodate leaves its uptodate bitmap empty.  This is now synced in
+  btrfs_attach_folio_state() for all callers instead of only in
+  btrfs_data_dirty_folio().
 
+Open question: if the GFP_NOWAIT allocation fails for a folio inside
+EOF, and some other path such as btrfs_page_mkwrite() attaches the
+private before writeback, the folio passes the -EUCLEAN check but only
+the caller's range is marked dirty.  The rest of the data written by
+the O_DIRECT read is then silently not written back.  This was already
+the case before this series for any folio dirtied without private.  I
+can mark the in-EOF range for fixup in btrfs_attach_folio_state() if
+the folio is already dirty, if that is wanted.
+
+The series is build tested only.  syzbot has no reproducer.
+
+It was written with the help of an AI coding assistant (Claude).
+
+v3:
+- Split into a series, adding patches 1 and 2 (Sashiko AI review)
+- Drop the explicit uptodate bitmap sync from btrfs_data_dirty_folio(),
+  now done by patch 2
+
+v2: https://lore.kernel.org/linux-btrfs/20261202041853.4184717-1-listout@listout.xyz/
+v1: https://lore.kernel.org/linux-btrfs/20261130182637.468143-1-listout@listout.xyz/
+
+Brahmajit Das (3):
+  btrfs: don't dereference a missing folio private on writeback error
+  btrfs: sync the uptodate bitmap when attaching a data folio state
+  btrfs: re-attach folio private when a released folio gets dirtied
+
+ fs/btrfs/extent_io.c | 35 ++++++++++++++++++++++++++++++-----
+ fs/btrfs/extent_io.h |  1 +
+ fs/btrfs/inode.c     | 16 +++++++++++++++-
+ fs/btrfs/subpage.c   | 18 ++++++++++++++++--
+ fs/btrfs/subpage.h   |  3 ++-
+ 5 files changed, 64 insertions(+), 9 deletions(-)
+
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-Pedro
+2.56.1
+
 
