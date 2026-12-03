@@ -1,63 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2CA5F606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9F08606A338
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZyIE/ZNa
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rq/OnDQL
 Received: by kanga.kvack.org (Postfix)
-	id 571546B05C6; Thu,  3 Dec 2026 13:14:34 -0500 (EST)
+	id F0E216B05C8; Thu,  3 Dec 2026 13:14:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 521D86B05C7; Thu,  3 Dec 2026 13:14:34 -0500 (EST)
+	id EBE7D6B05C9; Thu,  3 Dec 2026 13:14:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 410376B05C8; Thu,  3 Dec 2026 13:14:34 -0500 (EST)
+	id DAD816B05CA; Thu,  3 Dec 2026 13:14:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1CC806B05C6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:14:34 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8E7451A04F3
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:14:33 +0000 (UTC)
-X-FDA: 85503472026.24.C8F7FFA
-Received: from mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 9DE5818000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:14:31 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B6CB36B05C8
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:14:38 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 51E97120808
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:14:38 +0000 (UTC)
+X-FDA: 85503472236.09.03FFE12
+Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 4AAE8180005
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:14:36 +0000 (UTC)
 Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="ZyIE/ZNa";
-	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Rq/OnDQL";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.34 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796321671;
-	b=i1rRrvEOC57KrxEf9mY2SdnCyHMhHHhKVnDL72QaGX+Z+VCZqd4kYjpxin57/Sn0G+vSJS
-	7R75+GfcMMDLDFcCjV882KglsFhQttYzzkvVFPY5eB2VBqwYTqEbtC38Y3Ob2IIgIJY2w+
-	uVpz69t5W0kQijMU4ZEFt/IVu8xG4aw=
+	t=1796321676;
+	b=OHKHR86nkK3+1v44FstbeiUPhEVbsEto51eT/CB93l5Rl5Sh87A5z62yZYk1/SfaDB1cqv
+	oJJnOEHceldzrYaK8mdzXANDXJuM4DAFP3EC8/h8Z7CB5Ya7QfwtTy7F53fsx446focZXr
+	EGl7zr/lJRHBadloec05nfNOx8uFYL4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796321671;
+	s=arc-20220608; t=1796321676;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eYy7kFfY57PoPMystCcZTy1yOZOJJXltAKDrVUoxrSI=;
-	b=buDFaIm81mplSwPLwg4+Gsyf+0T490mzUCc+vl2XHEXhk3sfmwyg/HPtdUaxQ2WqU4IBAs
-	vgzGIZBqP8iuNqJwMi+iFKymJnwooFgMWD+52gpOiWfk0PBwo6nGrGJwgjnvWqVKUwjw3o
-	I6JFA0BIz7xf/mKrwwutvxuu1EdW3ZQ=
+	bh=bSzcOnF+pdAMX+xgbg5rDbyFXzBospyN6suDmDTW3v8=;
+	b=d0HJBVwmy5DiM8lbMlhgCuCLctE9xy1p27cfV48LkQcHgk8dHxvH20AahUtdEnXjaq5UBS
+	Cbzvr7eiWeuUYQtZ0lStdhlZw61pV8Oom7UjQJ6I1RV2gCtNeDMHVFv/06cfswnwu9Rzdg
+	orR05+iYr2P287AjPEtAU/5+s8tQozk=
 ARC-Authentication-Results: i=1;
 	imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="ZyIE/ZNa";
-	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	dkim=pass header.d=linux.dev header.s=key1 header.b="Rq/OnDQL";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf24.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.34 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=BxNx8aU57E7C2lAb7cn7KgdogXtewnQUSkMWeVmfp4c=;
+DKIM-Signature: a=rsa-sha256; bh=zPG5KQ5bmbJWbpvOnx7XX/RgEXG0Cw3PXsBl3fS3X2k=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796321670; v=1; x=1796926470;
- b=ZyIE/ZNa9SpqZVFUaP49hWiSvWOL4J2y6NyL7r07XGKMyM8xcxOG5VBlZUSviPQxRpyMBocr
- gCDZepKeq2ve2+CfP7FFbXYL7yi0wAyFjH8GSfF8LXQCicqX67holzupVGrd3jE+yKDD+SDlWML
- 5NoJyPHolGMobPy1eQxyUMh0=
+ t=1796321675; v=1; x=1796926475;
+ b=Rq/OnDQL28KWc1MynoXCtSfKyDlgiyZCI4uUOkVE5zKdWaY0VEyZwcs1uhccXCQ+7/RL03wv
+ /2boSMRDRPFxXxqSbRtHK6O1SWTKDp+xCTfMRUm3nz4sohLzctkc53ie/dKnOM16s6sEGSUU5OF
+ zjU/8AA1pnf7wytR2StXbx/o=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id fddf7328bcb874b6;
-	Thu, 03 Dec 2026 18:14:30 +0000
-X-Mizu-Trace-ID: fddf7328bcb874b6
+Received: by mta10.migadu.com with ESMTPS id 14e5fb093ad41359;
+	Thu, 03 Dec 2026 18:14:35 +0000
+X-Mizu-Trace-ID: 14e5fb093ad41359
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -76,9 +76,9 @@ Cc: akpm@linux-foundation.org,
 	baolin.wang@linux.alibaba.com,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v2 10/32] mm, swap: drop a stale xswap physical slot range before reallocating
-Date: Fri,  4 Dec 2026 02:12:57 +0800
-Message-ID: <20261203181319.901844-11-baoquan.he@linux.dev>
+Subject: [PATCH v2 11/32] mm, swap: publish the xswap backend owner before its reverse map
+Date: Fri,  4 Dec 2026 02:12:58 +0800
+Message-ID: <20261203181319.901844-12-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261203181319.901844-1-baoquan.he@linux.dev>
 References: <20261203181319.901844-1-baoquan.he@linux.dev>
@@ -86,18 +86,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
+X-Rspamd-Queue-Id: 4AAE8180005
+X-Stat-Signature: frth86zzztnperdk7ksp1xqqonh5szmg
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 6im7szd6e3okyjqjhqzyaqee8qgnffo3
-X-Rspamd-Server: rspam01
-X-Rspamd-Queue-Id: 9DE5818000D
 X-Rspam-User:
-X-HE-Tag: 1796321671-517455
-X-HE-Meta: U2FsdGVkX1+dTKaQP/fCyRkOkVBaFN2UVajhkTTi2snJWaJiUvYFnxdogjhKfT5TJ8fKkFC4pDjc1ChlxFZufqVLTFmPpyJTAFTi9uBD5PTXXFBAl+SB2FBtRl0Wd4/sNnWz2EQi5Mj2pcqLlBc9RLrIS1nHfUi+WADmxw/8lWHKTZVxymZA8gJkCa6OgTpPc9lENEF3ve/YhfQCaNMkOuXqQj7YhKO+CXSfMo8GEpngEX73knGqfpjH+h6CeWUxnrCqIea7LFiUk1Wdq+324iml+50T0WVsS9vhf4/jnxj93T6/ULPhBlS42VcBDvrdH7wVePUrnRumrIDu+ooJ9+EFCAuCShBQP6ec2nHYK1sUw+EQUcnULHztRfxuu065vCEr6DmHP5lvyV/PRusOeGAIrLQDskked/N6Zh39+SoPV5Q/fg6vDrbM5ZAT+rBts1dGus6XD+BEr2Q6yAhXgzoyKE8//6RBaY6hfyD0GMl7Fl+3/plbeXIqIQXITLXDJJLSEKZCwPXuShqtzIxxu0X611Q2KQm0uFcrl4CVY2KQYH22u8xBlGjy5lRFzC9nhFdEbHg8n2WNxjaCpkKY6PonLA6PWYO9Epi7wXHsG5YH1T8pyCNp34KU68zxbgflYqIg8Mo9s77p55C6Oqu5gZlP2Icx4mNzmoVTeIpWJDYS6G+WrNyqBn5BnoJ78+RE9y8bfHJBRGa6iaIyIIEQuZsuc/J74lcB8xCyh3A2yYqL302aqm1m5rF64FAXvTikzQ4Vxvf/xU41jKzOvm5dFdSU0VGkkB4SpAM/VvcYaL8cmI4UQLeyVbOwsJdkqtCYDcSil8EPZT18tAmbRE2Ar4NLKbyUOjUM4D2rso6Li5rhrxuzblG9Vk0bwWOmBIboifSeoNBqubmYQDtqZnBL5Ut3yKdXuO07oNuodo6DMNrk5XkanvBcup0Q+MQfHIn+qs7UXhhd6YOQvoD+TH8
- 3nXzJJbd
- RB7yNdsbKD5lyPRe0M2l9GEx+9J5TgAv9bUSGv3IKYQJ+duuVfTGtDbG5Npjmk7jenRwGU/CT2ZhvIYqXLvt+ubihlapxW0QMEg4XqZsj73CX+AXYBhNKmQIiHbqeNHHsrVLSsg+ZD+frZvGDcmDwQrIthDcQU1gILzZOStmQsdOlyUTmy1hbIZ79lJk3lcen7GIbQI6kPNjZkij+yprekLGfV9pyqNtzYpGDljYvKmjBb2HtEgbgJqGszuCPLxnqLwOWAh5ZWb2OPHUWsQAWv+ARBFUTrG4ZI0qFF/PDeYiYJDRqz79Il/rW9gL17fLmtR51LvmeM/ZtosRGTnAzPQP4fYFCYr9mMjOGc1UmeuY7c7YXIXH0kCTeWktjy+VJop5ttDAWEepyJA64bZMXpkCx1uWH5wr7U9q9xDJReVM42wkR5/PWZeLjpTFBC7YaONql
+X-HE-Tag: 1796321676-759558
+X-HE-Meta: U2FsdGVkX19XxXbiXBnfR7eFfYvR1zCoF7NLHtc6VgZniKuExbjeHlI9u29aGsiZU0qbIbBE4KPSX8P2wmMRbuY81x8xw6QJSlZhFlXz1wNljWIhx+Xd8uysPip+/EmK1KKho94Nlc3Ub1QsOiGjLRMIu5mJBeujB1grgFrc5Eu/tn5Ed7yZu9KhuUh++kKd6jEQgAkSadWg/pTDymTJSjP3kFZSYbc3nyU8QT2fIz6s37IbP69qan1js/TdsJ5jRvR4fCxjoo2AC4KD5wTN1HNaA3OcRoi05iRjdxy+WZq/meGB+7fLdpCQ1KMs1IwDbJSXqYlaGVpdhjIGsFylEUsc2fjKJzcX8IYnAgYUbCHRnFzz7ryuMmySKtPi6lBpv2w0OEYToAJkqlKiG2b7bvYTOyJiNOudkT6vTqOGzE/EbhB8kj+rOmPDBTUyQwFO9osIU+xxLtFzS6pVuPjDrfiXAPw1JJaMsLeSvWNsEBPmpR7UEurYUh3/hc8gdwlZV7QBBDRgizZy/sB5wnZbiTKhNya9sjxi3XFoZDD13Sw4MCKhiAg22DdLNB+qjYfhCjkGKmdCouiFp1H1dYSenGeyjrZ7FSxy+shQrAe9WZ2JAfpp8KGv6diO2C/2FJd4u/d0FwcZGWLsA1qVhPBsgTp9Wk97ClsAOoONp44wrbDX0gjR2uHvubMCNYIQzWU6S/NGCbjR9VPK5RTteqPMokP+/sQwAcyV6+rnzzIH2o4gpRntHj4GmtE1tVNb3wbAb4vgDUXtljrQpizzgZD8ejmrs710nbHV4setlYUtWBrlyW1mrs+3MXrf6wzG5t/FZE2ctKZSzLRkHHnrZFSJFY8RYNpKL82i7Qymh3gcKiygXrE6g2qDZaVRTCCn5ZYJCfw7bCmAtEdMcxlVW1TzTVeVEoCA4rMq46yiyMF5do/5LN5oDyDDpaIi5/fshgqzLKC3OJC5fQcac4cpd64
+ AJ3zoqKk
+ D/itWolHyPimJgNgBGEzhHfDBJMcSxtnAi5bzbap4UJwozhy8LYq4eqZFKWxx6Y+JMMXUMRwBTCoayiMhtveleDyozTSZNchGTiVzOVphLfdV9lQV7TUbYJnZPtg4zNdvhE67SQnm7a/ysla2ckII5YJwMT/NnLw07+z1o60ooxIdaeqAvZAi1z54yY1nrrMz/rrXGN8sHbL18EvTH2EEHX9XG/qxoR7TZa8G5NrClECIRoPjUYxjJIp5hnTV2tFMDPfQ1CA5Qc6YYv/u0YErBaZdHJ2676CpCtFBEKH5swpF/NYNHHvHNTqk3Wt3q+OlcbNmgiDUJcefFcY7JhJXpapqEkiF8xkFsuG0XSg7/pJXM33ugfV2DZ4Vro0fqYZxF311Y2XkVzgtPfp+t3w0DXjkUMz7bYFmXpJrUtJrVksizSC4ztOOPjh+v22OSkoABI7w
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,43 +108,97 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Baoquan He <hebaoquan@kylinos.cn>
 
-A folio that was written back, redirtied while still in the swap
-cache and is now written out again still records the old physical slot range.  Dropping it before the new allocation replaces it prevents the
-old slot range from leaking.
+Preallocate the backend table before allocating the physical slot, and
+record the owner before installing the reverse map.  A slot is then
+never visible to swapoff without its owner.
 
 Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
 ---
- mm/swapfile.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ mm/swapfile.c | 51 ++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 30 insertions(+), 21 deletions(-)
 
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index f90bddce62a0..e55711300169 100644
+index e55711300169..adc7f41cd8a3 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -4761,9 +4761,22 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry)
+@@ -4761,8 +4761,8 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry)
  	struct swap_info_struct *si = __swap_entry_to_info(entry);
  	struct swap_cluster_info *ci;
  	unsigned long off = swp_offset(entry);
--	swp_entry_t phys;
-+	swp_entry_t phys, old;
- 	bool recorded = false;
++	unsigned long swp_tb;
+ 	swp_entry_t phys, old;
+-	bool recorded = false;
+ 
+ 	/*
+ 	 * A folio that was written back, redirtied while still in the swap
+@@ -4777,6 +4777,19 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry)
+ 			xswap_backend_free(entry, old);
+ 	}
  
 +	/*
-+	 * A folio that was written back, redirtied while still in the swap
-+	 * cache and is now written out again still records the old slot range.
-+	 * Drop it before the new one replaces it.
++	 * Get the xswap side ready before a physical slot exists, so the
++	 * reverse map installed below cannot expose a slot with no owner.
 +	 */
 +	ci = swap_cluster_lock(si, off);
-+	if (ci) {
-+		old = xswap_slot_backend(ci, off % SWAPFILE_CLUSTER);
++	if (!ci)
++		return (swp_entry_t){};
++	if (!xswap_xs_table_locked(ci, GFP_KERNEL | __GFP_HIGH | __GFP_NOMEMALLOC)) {
 +		swap_cluster_unlock(ci);
-+		if (old.val)
-+			xswap_backend_free(entry, old);
++		return (swp_entry_t){};
 +	}
++	swap_cluster_unlock(ci);
 +
  	phys = xswap_alloc_phys_slot();
  	if (!phys.val)
  		return phys;
+@@ -4785,31 +4798,27 @@ swp_entry_t xswap_backend_alloc(swp_entry_t entry)
+ 	 * The slot is a shadow until the reverse map is installed below.
+ 	 * Physical swapoff can see it and retry; the window is short and
+ 	 * try_to_unuse() reschedules.
++	 *
++	 * Owner first, then the reverse map, under one hold of the lock.
+ 	 */
+-	xswap_install_rmap(phys, entry);
+-
+ 	ci = swap_cluster_lock(si, off);
+-	if (ci) {
+-		unsigned int slot = off % SWAPFILE_CLUSTER;
+-		unsigned long swp_tb;
+-
+-		recorded = xswap_slot_set_backend(ci, slot, phys);
+-		/*
+-		 * The folio can lose its last reference while the owner is
+-		 * not recorded yet; that path cannot mark the slot for us.
+-		 */
+-		swp_tb = __swap_table_get(ci, slot);
+-		if (recorded && swp_tb_is_folio(swp_tb) &&
+-		    !swp_tb_get_count(swp_tb))
+-			xswap_mark_cache_only(si, ci, slot);
+-		swap_cluster_unlock(ci);
+-	}
+-
+-	if (!recorded) {
+-		/* The backend is unrecorded, so the data would be unreachable. */
++	if (!ci) {
+ 		xswap_backend_free(entry, phys);
+ 		return (swp_entry_t){};
+ 	}
++	/* The table is preallocated above, so this cannot fail. */
++	if (!xswap_slot_set_backend(ci, off % SWAPFILE_CLUSTER, phys))
++		VM_WARN_ON_ONCE(1);
++	xswap_install_rmap(phys, entry);
++
++	/*
++	 * The folio can lose its last reference while the owner is not
++	 * recorded yet; that path cannot mark the slot for us.
++	 */
++	swp_tb = __swap_table_get(ci, off % SWAPFILE_CLUSTER);
++	if (swp_tb_is_folio(swp_tb) && !swp_tb_get_count(swp_tb))
++		xswap_mark_cache_only(si, ci, off % SWAPFILE_CLUSTER);
++	swap_cluster_unlock(ci);
+ 
+ 	return phys;
+ }
 -- 
 2.54.0
 
