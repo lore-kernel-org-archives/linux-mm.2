@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FB54606A334
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E638C606A32F
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOoXw6ym
 Received: by kanga.kvack.org (Postfix)
-	id 094A96B05B7; Thu,  3 Dec 2026 15:18:18 -0500 (EST)
+	id EEE216B05BE; Thu,  3 Dec 2026 15:18:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 06C526B05BD; Thu,  3 Dec 2026 15:18:17 -0500 (EST)
+	id EC4B16B05BF; Thu,  3 Dec 2026 15:18:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EC4D56B05BE; Thu,  3 Dec 2026 15:18:17 -0500 (EST)
+	id DDA946B05C0; Thu,  3 Dec 2026 15:18:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 616966B05B7
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:18:17 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 26F441C1461
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:18:16 +0000 (UTC)
-X-FDA: 85503783792.27.BAF27E1
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 7D36816000D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:18:14 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rn5Lsjsv;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CB796B05BE
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:18:38 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4FF15A6F45
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:18:37 +0000 (UTC)
+X-FDA: 85503784674.05.15DE1CF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id A7A78C000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:18:35 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZOoXw6ym;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sergeh@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sergeh@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of sergeh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sergeh@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796329094;
-	b=XjmlO405ICuOtL++w2BTF8Bf8Wde9giwsRNkZnwc3GfvMQGEUpMWfwZqRyFsq79ygUMrrW
-	BJdUmpBqKrtk/Dlll5tcExLS+ERrZM/IcUETNl8RHbxj22Vhclx65XAf5fwPQP57y8a3he
-	/2IktrsDWSUO87aS4Dfg+Qtg+HrzJfc=
+	t=1796329115;
+	b=MM0ObBGmBHi7dW3b1TMiZ16o/ILMCuxD7oNSOwFoxCW2Uc5rIzIKgCa1nhCxNjsyTBhWww
+	4GjDkBwd2dVTfAVkNZZ5mTKU/1eOFocuxgIhq4B6fvBqeKUhBuX4LN04nH/hU+2/dvNmjC
+	mNV3P4Cl8qkHnmtiezvG/bvgqRNThho=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796329094;
+	s=arc-20220608; t=1796329115;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
-	b=XqwFQbgg4kx5NdTT1BY9WEcWlX0rNL/anB+TFD7aZrs2H1Qtyq6/lt0AcRjBG4QWdOvg8x
-	kR8ZmqPojARbwPEsGB7B086SBu20AUfOplnTWCgms4Um/MLwP9OJQZcpxHS0WZv/4SruTG
-	AuwlCVNW0m7Hvl84i8dfmp//M4hIw+s=
+	bh=QsupYiSy3gX6i2H2Lo6rXm+HrR8bE3Y1k8nkRiAzz34=;
+	b=Df3XWHliDMqNbbr1HWUi3b/MQE8fO1MN0KMB7xa+t9qhm2J0VT+yXWsdtzUka83wqxweMj
+	/vZJJ9LtQx7NhWe9uYlrVpi+T/X/7nLneSeoomPnRFfitD0r25O9ahdadicU/boO3zaH1l
+	5D6yhd+CkRoSqTTT7cUDHeuBbncFmmU=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rn5Lsjsv;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZOoXw6ym;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sergeh@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sergeh@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of sergeh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sergeh@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AF2544355A;
-	Thu,  3 Dec 2026 20:18:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507631F000C2;
-	Thu,  3 Dec 2026 20:18:12 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D686E60181;
+	Thu,  3 Dec 2026 20:18:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D2931F000C2;
+	Thu,  3 Dec 2026 20:18:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329093;
-	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	s=k20260515; t=1796329114;
+	bh=QsupYiSy3gX6i2H2Lo6rXm+HrR8bE3Y1k8nkRiAzz34=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rn5LsjsvuzNVZ8RR+wJW/fdHxM/+V+eSknHQC2kS4lOJ/Q4QK3Lr+mLzbMoE7IZ7v
-	 IrYHIYBFMMYVJkNL8eFjIQdW0YMU5o3pZWbdx+g6yFLty84wbsF+aIQJBZHZ5KOkyk
-	 tKxEl8hrpt6xaJ2z12/Qoew0labz2ypON88VbmvbMngkYmzjLjuOMkcs9WGTz9TqH4
-	 WHzAFl+JYKI4ulyai5JO08rF1oYJGgBbWRak1oTLb5QEHd0mG0fXTFw1xlASsr6Tgn
-	 XJUDtZP7zDH2kbVN8+me0urolnpq/oy6IcU3rEHRw5cOcJ7HV2fixYySEqDmijZWZY
-	 Z/BPK6y62x8+A==
-Date: Thu, 3 Dec 2026 14:18:09 -0600
+	b=ZOoXw6ymcKyV4WgigmUhqvXYl4cp86WDapeuy46FPUysEDTN1b1AJShY/oXSGF5bA
+	 SBVeRN3emBO1CIRJ8IQtGbmh2ZKrVpVtZtfmToAOob0AGtCRdj+zSUHguTrr5FM6mo
+	 uW1hr9EcX0NpudOixFBu+0taIZcaSOoY3pZcYv2aQlf1PE5zB8AowyHZOl3HSSm1is
+	 VSxHuIX1/wa0Ce2hVibidAVkufxKxLHk8MCK9ce9D/HcXv/qWfXZ+o4a6VogyuUvd4
+	 Rp/0KKxY1V26riTTMckjxMhpqVfFLDlbT/wmJCs26rIX2kRsZOC44uL05Rv7p4Vo/s
+	 hF61w+wbRk07g==
+Date: Thu, 3 Dec 2026 14:18:26 -0600
 From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
 To: Christian Brauner <brauner@kernel.org>
 Cc: Jann Horn <jannh@google.com>,
@@ -72,28 +72,28 @@ Cc: Jann Horn <jannh@google.com>,
 	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
 	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH RFC 01/19] proc: copy namespace link after dropping
- exec_update_lock
-Message-ID: <axHOgQJTg7DwhmjU@shallyn-amd>
+Subject: Re: [PATCH RFC 02/19] kcmp: look up epoll target without
+ exec_update_lock held
+Message-ID: <axHOkvppdZi8vo1n@shallyn-amd>
 References: <20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org>
- <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
+ <20261124-work-exec-update_lock-v1-2-e489035395b8@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
-X-Rspamd-Server: rspam04
-X-Rspamd-Queue-Id: 7D36816000D
-X-Stat-Signature: uhc9kysgcow5m89resipnb4ekkxuqrhu
+In-Reply-To: <20261124-work-exec-update_lock-v1-2-e489035395b8@kernel.org>
+X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: A7A78C000B
+X-Rspam-User:
+X-Stat-Signature: sd3tgngb67qkduoggkpryosbf3n43uz9
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-HE-Tag: 1796329094-999677
-X-HE-Meta: U2FsdGVkX1+s/ujLfqo2ntciSZd825GO5jkS09UeaaCJWOQBJfPifdT3tK7EJrcDcji1M703I+GtEV2JqSXSRVNXUx3Px01xtTdbSIORX2QYgugbvh4N9eGbKA3oDPjWcNqWbDcpvsm7CRwBNae1Sdw5ZQnbOmmz81P/z9+GPmWGtca7Vbul3fdcXzdQ71tc9ZZo2oOA387WwZSIyYjy5Z8vLjrhh8ODbP6b3brX/l1XCaCjGgf8T4E3vwhg76mqw9p5x4JXNZ4emSejge6wbbLhXirhAKVwSxsSAiIBS7Q8wfiQzuQdwPCYa2jh5iGXytBJVWonBnsBNasfgMktnJIBjv3YR/yDbazDe+vsjlli0IQzoH2tDrUA7o+NraQ5VWDGIMgI8+q2IUiNukYBU0Xv6qbC50DLVT0YRTQlAHUpekxL4a9SNRG/aUo8xuR1RfuonsWHqFHkFJt8belBZABep+Uz9qkjuNemUw6ULynJcBRbr3rqJ1O9B81tClrmVc0xQd/2gQR2sp5sSrqamBmxbYjOwXrrTqWn5QSarkqsKQSJosuIDUJdRXxjh8fJ1JSDH2k4zLykyMXfgpCJzdoIRrSxARcXwU7pVEddmv7aTvTujhAQaQUV6MdTla3FRQ59e7Nn7HZmlLkCIKYNVi1+lDLfb2G0OmQuWC5c26Q3B6ow1lQ9qbAdiPX34TxZib4cZezcqm37mcpJl2aa30+x9v5riYKRhaKvvb7xGGNvhltblBXBduQOWNuTkhOXxbeRnapqcEv8aCha9Oe+sFy0t375QsqCdaNEiP9OAVDr7g6/6TEVyUQM8cwybQjZShq+f9KF1/U20tVf7l3eWgt2PeCe64iU1CVBQAu1AAyn6dO96SDkQuaexxbcWfy8kg15+6dGLU6HDsCKsu8U42Ol4Po+ZI3imGet0/oB9anEK3PD7GxbKn6xcsBHC93tMLqbjpLmWy1xx5fZcAK
- NuZf2T2o
- pDANfH9TDE4Sr+sBWZ/wpsf3UklTE6t2JXK9Pp+16f8qfhgQrPsxuLXHWMKMUk69WY1ZW3O7tW5+e9ct8Ri93FJeOQXeNet5P4YjKcgXQXM1gbMabxaHzcVNi2PVb0yPRhZJopxSzeuOPiIOnBPYUMD1tMHilIt+sXYIRKP1j2Q8giFOmeCOM7qXZzEzv8HeQG4Y6TityChdplBxqMwyhyTt3vma003SsbzkIK30rGIUuF2+THjcnHxY9tbP3KUDubzxLxIYegPmZIWwWGH+FRqLzmaOdrNpoat/rpkK28sPQNadL+xipdwqMJ/EdPdlz7mNY4DZ/mGvatvi0FybbvHroUZSbjFixafKPi4yrHCZWUDrAgRAemsfwCQInZk3DNdgFdPquuklsRTliLv+/czLGMYY6YsLvLT2J7GQ5ytj5xKdLxumHwDG9sLCpn3MiHVapWnZfGm2zJr1VgvtuqIozOKrnNvfPDw/SeCFEBXBFM3vkgWYp7YDxIO2DMBsr8B1Flu1ASgzoiwHD9UoCqlwRBHAUQ4h7Oh8sI8pbP51ZaEE=
+X-HE-Tag: 1796329115-955556
+X-HE-Meta: U2FsdGVkX19PolMG6SiTyzsWqXdkuT4LnvsP2M2vBNBmIarNCvYWOKZIw7TaiONirp5p1BccvjBDcFS+DNFgvccN7fx/MhhvNRgeWnu0X62kGDDdcfu6PFzR6d5DDre8xIzi1Co4TvuDZj9PRG3UMM1kKJ/4rBL5AMZMvD9XqzMKpz6LXA/mg2pSlLQP2uGuVq0O0EmcWpIXfEOwsLKb5SVHqnzNCkY/b1uUApPsDE7ZV+1595uLCtgdC/dSkFHPzTgPv0Tc6qqe9BealkvxJD22Dcbq/cmz0x22uJdJSmIAyDaITf17jZxZ0r47C0eRLmeUeutE7kzZcpFJHbWXphMdNCjoJ2CZmvbQg323Im1EipbKCRl6c0wDnVGJsYVmEeQ0tJcHr6yG/L4VWUJIt4InnGuBWy3xkLbuCsD+stpUVyg58kyR/9jwuj17j1v+fVzKl6GWN4+DjQcaqC05GEkPbOrbIOrTdm+hpoD5bn60ga9CvdeOACrRO46KDPfjiMdKvnVlNgqo4aSRy/ekWEkIU0WjEYraqBSXUXdt4kDF3M29XcD4gEAhjmTKYLzcy3shfW6zbxyNjp6YNdxnwjKGp4Al8WZB3FTQdgUoCcx2Qzp1oP+zW9X31irKWfpwx6pb4AYP9CkJYDrmvTrScysVbbuW4gBpQDKmdVZ435RLRJAKzwnsB94pVjS0wk6Xhn+H43p6Dn8qm44e4gclY/yoYVLzdCXNi7XK0X7Zs9f/04Z6E/2J1q4GpS8FHUGIG8+cXe5Qkk5nfS3mUfEEDKvi87MEpv1zOQ6ykkUsSWQ5pWHm9mBXehm8XFw3K5ZzgzstsnrgX2fxsmAPTz6VJ8JkRjp0oEJFThyz+dTsl0AD0rUmDpKmEMQ3rKRM0CO6G5nq71YpYGn228FGnaTDtefHdxHzHVj/tM5mkVyWcet9dPKyRDyfEYueTCbZ8p2OG7JH9EoNB1qzHNx3wqs
+ veddZfMy
+ x9NWrLLcLJRNi2CnGQYjTjGF3sq462i4FwmO4RnJ7paPzWL3ealTrHCjSlXYtaLsSTz94O4iVQE/tBRbKQwIwzg0Tyaim9f4YfsEAMe7pyrc6TaE22IAbxJg/Vzup35WRkV8WBDKypz96e3IlHGExVr6yno+Y/pZDz/QNqZuCkY+EWQs29XcUc/aLYibkBdZasj2rN34rqjeN2HYsNK7fKq+Ry75ChXS7KPVBq9XqRVQ2Ofk6528uAHFHdV5HwiTZ5QybxxX4JrPbvUKtfeXSZjSiHE5U5STWwwkRLa6D2Z0SkqLv45l6PnvYj7Je5jlA1mt4DsghAwCswxF81ECDFsO5RQ3q3nfl8w1em4GEZEHZpfrfWTc2ZfTFa0wLcpEF94shDHpJcSs5abLTY1nwuPhkUkk/WnnCWr4726kp3sKVXDNMvb0PW451cfLNEIlZTOaFqjf5EiGCyGYUHDtRvK7Gu3jqo9Ko7I+CCmF2L93GQ2DOl2yzhFiEBpDNeaqj1clRomtu2p+a8jeAUxpkEDP6s5vX8uP/IXRfJlwFFT/D6H+2uNy9lNN0h1s+qalt2dfYBZcWd4E2zGY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,22 +102,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 11:58:24PM +0100, Christian Brauner wrote:
-> proc_ns_readlink() copies the name of the namespace to userspace under
-> exec_update_lock. If that faults the lock is held for as long as the
-> fault takes. With a buffer in a mapping of a file on a FUSE filesystem
-> or in a range registered with userfaultfd it's the caller who decides
-> how long that is:
+On Tue, Nov 24, 2026 at 11:58:25PM +0100, Christian Brauner wrote:
+> kcmp(KCMP_EPOLL_TFD) holds exec_update_lock and two things both of which
+> are susceptible to page fault induced, userspace controlled delays:
 > 
->   locks held by ns-reader/230:
->    #0: (&sig->exec_update_lock){++++}-{4:4}, at: proc_ns_readlink+0x180/0x340
+> (1) cpy struct kcmp_epoll_slot from userspace
 > 
-> In the meantime an exec of the task waits for exec_update_lock past the
-> point of no return. And everyone else who needs the exec_update_lock of
-> the task queues up behind the exec. So a read of /proc/<pid>/stat hangs
-> as well:
+>    locks held by kcmp-reader/233:
+>     #0: (&sig->exec_update_lock){++++}-{4:4}, at: __do_sys_kcmp+0x2ec/0xb10
+>     #1: (&sig->exec_update_lock/1){.+.+}-{4:4}, at: __do_sys_kcmp+0x210/0xb10
 > 
->   task:exec-task       state:D pid:229
+> (2) takes the mutex of the epoll file to look up the target file.
+> 
+>    locks held by epoll-waiter/236:
+>     #0: (&ep->mtx){+.+.}-{4:4}, at: ep_send_events+0x10a/0x9f0
+>    locks held by kcmp-caller/237:
+>     #0: (&sig->exec_update_lock){++++}-{4:4}, at: __do_sys_kcmp+0x2ec/0xb10
+>     #1: (&sig->exec_update_lock/1){.+.+}-{4:4}, at: __do_sys_kcmp+0x210/0xb10
+>     #2: (&ep->mtx){+.+.}-{4:4}, at: get_epoll_tfile_raw_ptr+0xa5/0x190
+> 
+> In the meantime an exec of either task waits for exec_update_lock past
+> the point of no return. And everyone else who needs the exec_update_lock
+> of that task queues up behind the exec. So a read of /proc/<pid>/stat
+> hangs as well:
+> 
+>   task:exec-task       state:D pid:235
 >   Call Trace:
 >    __schedule+0x1691/0x4b00
 >    schedule+0xe0/0x2e0
@@ -132,7 +141,7 @@ On Tue, Nov 24, 2026 at 11:58:24PM +0100, Christian Brauner wrote:
 >    do_syscall_64+0x110/0x600
 >    entry_SYSCALL_64_after_hwframe+0x77/0x7f
 > 
->   task:stat-reader     state:D pid:231
+>   task:stat-reader     state:D pid:238
 >   Call Trace:
 >    __schedule+0x1691/0x4b00
 >    schedule+0xe0/0x2e0
@@ -148,41 +157,151 @@ On Tue, Nov 24, 2026 at 11:58:24PM +0100, Christian Brauner wrote:
 >    do_syscall_64+0x110/0x600
 >    entry_SYSCALL_64_after_hwframe+0x77/0x7f
 > 
-> All it takes is being allowed to read the namespace links of the task.
+> All it takes is being allowed to kcmp() the two tasks.
 > 
-> The name is formatted into a buffer on the stack anyway. So drop the
-> lock before it's copied out.
+> Stop that and copy the before the locks are taken. With the locks held
+
+"Stop that and copy the (what)"
+
+> only take a reference to the epoll file and look up the target after
+> they have been dropped. The epoll file is still taken from the task
+> after the access check and with exec_update_lock held.
 > 
-> Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+> Note that the target is now looked up a moment later. So if the task
+> execs in between and keeps the epoll file the caller may get to compare
+> a target that only the new image registered. The caller still only gets
+> at the epoll file while it's allowed to look at the task and all it
+> learns is how two files compare.
+> 
+> Fixes: 0791e3644e5e ("kcmp: add KCMP_EPOLL_TFD mode to compare epoll target files")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
 Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 
 > ---
->  fs/proc/namespaces.c | 7 +++----
->  1 file changed, 3 insertions(+), 4 deletions(-)
+>  kernel/kcmp.c | 72 +++++++++++++++++++++++++++++++++++++++++------------------
+>  1 file changed, 50 insertions(+), 22 deletions(-)
 > 
-> diff --git a/fs/proc/namespaces.c b/fs/proc/namespaces.c
-> index ea6ec61a0430b..4c91ccbed21ef 100644
-> --- a/fs/proc/namespaces.c
-> +++ b/fs/proc/namespaces.c
-> @@ -92,12 +92,11 @@ static int proc_ns_readlink(struct dentry *dentry, char __user *buffer, int bufl
->  		goto out_put_task;
+> diff --git a/kernel/kcmp.c b/kernel/kcmp.c
+> index 76476aeee067b..8102e5825efc5 100644
+> --- a/kernel/kcmp.c
+> +++ b/kernel/kcmp.c
+> @@ -94,6 +94,34 @@ static int kcmp_lock(struct rw_semaphore *l1, struct rw_semaphore *l2)
+>  	return err;
+>  }
 >  
->  	res = -EACCES;
-> -	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
-> +	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
->  		res = ns_get_name(name, sizeof(name), task, ns_ops);
-> -		if (res >= 0)
-> -			res = readlink_copy(buffer, buflen, name, strlen(name));
-> -	}
->  	up_read(&task->signal->exec_update_lock);
-> +	if (res >= 0)
-> +		res = readlink_copy(buffer, buflen, name, strlen(name));
->  out_put_task:
->  	put_task_struct(task);
->  	return res;
+> +static void kcmp_unlock_tasks(struct task_struct *task1,
+> +			      struct task_struct *task2)
+> +{
+> +	kcmp_unlock(&task1->signal->exec_update_lock,
+> +		    &task2->signal->exec_update_lock);
+> +}
+> +
+> +static int kcmp_lock_tasks(struct task_struct *task1,
+> +			   struct task_struct *task2)
+> +{
+> +	int ret;
+> +
+> +	ret = kcmp_lock(&task1->signal->exec_update_lock,
+> +			&task2->signal->exec_update_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * One should have enough rights to inspect task details.
+> +	 */
+> +	if (ptrace_may_access(task1, PTRACE_MODE_READ_REALCREDS) &&
+> +	    ptrace_may_access(task2, PTRACE_MODE_READ_REALCREDS))
+> +		return 0;
+> +
+> +	kcmp_unlock_tasks(task1, task2);
+> +	return -EPERM;
+> +}
+> +
+>  #ifdef CONFIG_EPOLL
+>  static int kcmp_epoll_target(struct task_struct *task1,
+>  			     struct task_struct *task2,
+> @@ -102,18 +130,26 @@ static int kcmp_epoll_target(struct task_struct *task1,
+>  {
+>  	struct file *filp, *filp_epoll, *filp_tgt;
+>  	struct kcmp_epoll_slot slot;
+> +	int ret;
+>  
+> +	/* This may fault so do it before exec_update_lock is taken. */
+>  	if (copy_from_user(&slot, uslot, sizeof(slot)))
+>  		return -EFAULT;
+>  
+> -	filp = get_file_raw_ptr(task1, idx1);
+> -	if (!filp)
+> -		return -EBADF;
+> +	ret = kcmp_lock_tasks(task1, task2);
+> +	if (ret)
+> +		return ret;
+>  
+> -	filp_epoll = fget_task(task2, slot.efd);
+> +	filp = get_file_raw_ptr(task1, idx1);
+> +	filp_epoll = filp ? fget_task(task2, slot.efd) : NULL;
+> +	kcmp_unlock_tasks(task1, task2);
+>  	if (!filp_epoll)
+>  		return -EBADF;
+>  
+> +	/*
+> +	 * This takes the epoll mutex which is held across page faults. So
+> +	 * do it after exec_update_lock has been dropped.
+> +	 */
+>  	filp_tgt = get_epoll_tfile_raw_ptr(filp_epoll, slot.tfd, slot.toff);
+>  	fput(filp_epoll);
+>  
+> @@ -153,19 +189,16 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
+>  
+>  	rcu_read_unlock();
+>  
+> -	/*
+> -	 * One should have enough rights to inspect task details.
+> -	 */
+> -	ret = kcmp_lock(&task1->signal->exec_update_lock,
+> -			&task2->signal->exec_update_lock);
+> -	if (ret)
+> -		goto err;
+> -	if (!ptrace_may_access(task1, PTRACE_MODE_READ_REALCREDS) ||
+> -	    !ptrace_may_access(task2, PTRACE_MODE_READ_REALCREDS)) {
+> -		ret = -EPERM;
+> -		goto err_unlock;
+> +	/* Takes and drops exec_update_lock itself. */
+> +	if (type == KCMP_EPOLL_TFD) {
+> +		ret = kcmp_epoll_target(task1, task2, idx1, (void __user *)idx2);
+> +		goto out;
+>  	}
+>  
+> +	ret = kcmp_lock_tasks(task1, task2);
+> +	if (ret)
+> +		goto out;
+> +
+>  	switch (type) {
+>  	case KCMP_FILE: {
+>  		struct file *filp1, *filp2;
+> @@ -203,18 +236,13 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
+>  		ret = -EOPNOTSUPP;
+>  #endif
+>  		break;
+> -	case KCMP_EPOLL_TFD:
+> -		ret = kcmp_epoll_target(task1, task2, idx1, (void *)idx2);
+> -		break;
+>  	default:
+>  		ret = -EINVAL;
+>  		break;
+>  	}
+>  
+> -err_unlock:
+> -	kcmp_unlock(&task1->signal->exec_update_lock,
+> -		    &task2->signal->exec_update_lock);
+> -err:
+> +	kcmp_unlock_tasks(task1, task2);
+> +out:
+>  	put_task_struct(task1);
+>  	put_task_struct(task2);
+>  
 > 
 > -- 
 > 2.53.0
