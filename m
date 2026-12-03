@@ -1,114 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05528606A333
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18065606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 15:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwpGIV3H
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aVELk8/H
 Received: by kanga.kvack.org (Postfix)
-	id B87C86B05D1; Thu,  3 Dec 2026 10:15:52 -0500 (EST)
+	id 398F06B05D3; Thu,  3 Dec 2026 10:16:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B37846B05D2; Thu,  3 Dec 2026 10:15:52 -0500 (EST)
+	id 3498B6B05D4; Thu,  3 Dec 2026 10:16:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A4E0E6B05D3; Thu,  3 Dec 2026 10:15:52 -0500 (EST)
+	id 25EC86B05D5; Thu,  3 Dec 2026 10:16:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7BF496B05D1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:15:52 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8D5F51A0722
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:15:50 +0000 (UTC)
-X-FDA: 85503021660.12.083F131
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id A3CEBC0019
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:15:48 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gwpGIV3H;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id F30906B05D3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 10:16:14 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8799B40742
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:16:14 +0000 (UTC)
+X-FDA: 85503022668.17.1BC25F5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 13D2B40010
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:16:11 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="aVELk8/H";
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf27.hostedemail.com: domain of lkp@intel.com designates 192.198.163.19 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796310948;
-	b=r86uISCu/IzlPvnPzgb3J+oPxOX0H8OoHu9PAvMEDNVdDxBtQjD7a7LnKPLsvpcnRyhlkz
-	JW/oHeGCcXCKeE7+ke3CdPleLBICMPZ4fX2w20fTx6FyIyEZoz2Ksk4c5Vm2MlI1vgLdH5
-	KBofjRic1+mCuwGJ0TFyMpVPAXi1ngE=
+	t=1796310972;
+	b=ZYkIVB4eKZMzQI4HDD0umjDbQOCv7FqegeXmd7+GQCkF5KUI5GfsdUHQ06tOHB3TRVJycz
+	IhUypHgAFGtxj/qkGvJx9G044hWvri9SuS3Cfb8jcItAfLCND5FkFGiPZOEHLo/EmdTxnx
+	1t8NhzDt0WvGMmDe3d2nB8zctKTFUho=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796310948;
+	s=arc-20220608; t=1796310972;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
-	b=qN8dxLLEweG/Kap6OS+QwPNJrFgoAlxo0N6R10xnXyMlFLQofcws9x9qD30QoCPnz7z2lC
-	SQh729yHOtZer9tKNNmfihcitt/gqk3EQegYIDgfRd+SWYVEzipGVwqw5amvJu4Mct0OQp
-	3S8zBEfiK/4wHqgSOzlD5oyUm97y7Zc=
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references:dkim-signature;
+	bh=JJl65KXW8sqOchP2+iX/IRbWpc9NZK6yhAZpyxAU+DM=;
+	b=QNaR5GNsWsA03h4+Nu3UuGc7M1RZgg6fdz2v/sunThDuaSzV4uOR9fUG3LQhilZ19Vc+X+
+	798zBXdYGVfyo6QKilnbss9eWLW/8iuuzTU9D/nkdPORmhQvmqmUTUbIOZIarbOtE0iKtY
+	SkBlObFeJZAgtzyoVnWnqXskv7cDJ74=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gwpGIV3H;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1A353618AE;
-	Thu,  3 Dec 2026 15:15:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36CD41F0089A;
-	Thu,  3 Dec 2026 15:15:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310947;
-	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gwpGIV3Hf9NnL2MywHTgvu0GZKA+af21UCPkvyznzE9QdiWovYa1CqNe3ZUPgn8ZO
-	 MdY2HP5CP5rZYhLdHFclJUUcV122LhBKUVBBYISvtj0BEXbjo9tf3TVZdBn56qdDlE
-	 cFi4jjiMCIyauqLBIMbWmbqPFvGUfz9QjvRhHQEJkLMOMhcCAo/K5c2ZocoeBWTSdG
-	 nRAs8UvFaCDRKcTQyJvXCkgK8cS6Tudk6aj061IAv869aXE8VV9+8VcsRYRVoZS9gO
-	 sUB/aYSiFvSpQFI+0Ks2NA3Nm1ro04VS+JCELBNj/gQ9A44hL5xQzzprAVCtQnmUoc
-	 JOrxEOd71G4Lg==
-Date: Thu, 3 Dec 2026 15:15:45 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Hao Li <hao.li@linux.dev>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 13/14] mm/memcontrol: do not allow
- charging objects without SLAB_MAY_ACCOUNT
-Message-ID: <axGG6GrNXeJ4sKux@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-13-7c680f02a734@kernel.org>
- <axF6fxtwhiVSmpwI@fedora>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axF6fxtwhiVSmpwI@fedora>
-X-Stat-Signature: 47jmda4gia3q83m65snytdc89skyg9uj
-X-Rspamd-Queue-Id: A3CEBC0019
+	imf27.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="aVELk8/H";
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf27.hostedemail.com: domain of lkp@intel.com designates 192.198.163.19 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796310973; x=1827846973;
+  h=date:from:to:cc:subject:message-id;
+  bh=JJl65KXW8sqOchP2+iX/IRbWpc9NZK6yhAZpyxAU+DM=;
+  b=aVELk8/HuZiqzNAssepEtsZbDS4KYEXN8qvqTHl6hEXLG0bEJxfKu4v3
+   i54xv9fzGee3uOvZuvWnx1VlrNJ0wPxtMNkSc8tkVsvzTBhCd6alot9Rz
+   EFa/EJ8H/KWKTjb6av+uBop3zfIPSw5fTjRpZwNHS+5TaVHDVXhQN0KVv
+   qSjSpBxSowFjbQxOLd/3AX5hR5PtRvyqgD+5uKnETp3+X/6QHdYdjWOOc
+   VOZ9PuzdEaqnsqQBhZDenDAg1A8BM6IN1FHOzbIpgItrkkWigGtEKJESn
+   TiAMiZh4hDj1vizDMDWFDLzrH9NsmPSPGhQW5N8+Uf9UczJrq/GZ1tjn4
+   A==;
+X-CSE-ConnectionGUID: 8P4VfXd1RyGV+HsCfxD+IQ==
+X-CSE-MsgGUID: v1bdVeoTSa60ucgltWDMWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5291574"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5291574"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:16:11 -0800
+X-CSE-ConnectionGUID: s+jFLXLpQmSnHX/3ozjCoA==
+X-CSE-MsgGUID: zHjmM+TzQlOBun1HHIsXPQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13668734"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa004.jf.intel.com with ESMTP; 03 Dec 2026 07:16:08 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZ8XW-000000003ne-0vzy;
+	Thu, 03 Dec 2026 15:16:06 +0000
+Date: Thu, 03 Dec 2026 16:15:41 +0100
+From: kernel test robot <lkp@intel.com>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Nathan Chancellor <nathan@kernel.org>
+Subject: WARNING: modpost: vmlinux: section mismatch in reference:
+ show_flags+0x18c (section: .text.unlikely) -> initcall_level_names (section:
+ .init.data)
+Message-ID: <20261203161257.Vzx7Ez60-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Rspam-User:
-X-Rspamd-Server: rspam04
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: kfoymxyxhorj1x8oiux9boy9d64934fz
+X-Rspamd-Server: rspam11
+X-Rspamd-Queue-Id: 13D2B40010
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796310948-54062
-X-HE-Meta: U2FsdGVkX18zmoisJWp8hHibReEAPQwv/PbtF3P9RSoZ3IKONjgpMQ/CzjbrFZvf+0cngtDKxRfmpFFsBx34+kF8y4dFJwX/Rr4emZRmedzrmeZfC7TQbAo3ENVGMlSzqlBQiKX/FXS5C/TB46XwuqSbjPCAkDOmnN5PSBVe+hZTsabuh80EOYVD6ENxPOB6tFGOrKXIVdlGtOrgx5UMfzw64bmD/scPUwErRvAPiVS1wpOYXyhHEw6lCptxi9srBj8U4uXmezCoKDXU/d43+SUM0Om/oAxhlCCpDOoeIXbLKpiuv0SUnQzd1OmHAu00MqO76l/c1B+zysrwW4uy1CveJWouLRG+W/pWpchuU+EEQhf4IMDd2S/qJXqEYQjFKAfEOKDtwqTYtSYLAb9mB9MoJ00GFBSOZ0SX1Z5P3r82otiJabbD+UFYwMHwztLfK/s6OMjXVtGou2XcSpULqSnn0757Pcpa/qnDcrYML4VxyLKp7liGhjq1tZObof6yTmYbeHuC1RdEXs0pynCuFTY72FpNVU+u2M5IL3D60lD8vhtkmU3CXzlIklZYj325ZUbEtklvSqCz6rH6jYe0zEn0Qh6tuemE7DJBYmUgu3bl7JU4qpenbKrrkMrf2w+kCaASdv4O+Z+NPpo6DrTKM94KpUeS8Pu5BxXhm9FqWbHDdTM8+6itXHKy50FhpbiJryhIMzLSYjt6sU3f0eZca+fKKEY59B5E1aMYQz63TES6p988RIMURhtYDf4mRhf5EhpUjgUXK+lNfM33G+lDWGOZFT/NOyv+MqAaXQ3/hRZhp01DRHJLMleobkolFSYEDzo43OXGurxBtluq8pgP8QvuFh6b1JXm4/ZkOgTFLiND3r5oZaRFqCl65IprCPYDagiO0vUuc1w2bQuwhdLdMjjfHQQCvU+wgRlOg3KPp1sfwvbRbTJdAz3p/JPe6C+EXGdT7QgEHInKbDG4REj
- oQ48dB0v
- bN35TJtO8TUX+vbcMCvyKcDPfr8Thh/+tslmaBIPed7g0lXuY9sHVKGPMQb8jcjJ8Z7jbNXSh/tt1ivakCSTmOqQJK4kev/F6+r5VS8gSqcFHdmL4qQnN2W8EORLOyheiY/dPxLvQsBp06F8N5BAfPywEcKuLNWCqt41i56RfuHimlrliBnvPbOsR0WUGaHB4cWyqBXONR6GPvifW3cFXYDllB4YeER75t9dZijQ5TD7XYIQD6K6aRy7F5ZYPPe/w7Y/ZzuMASbh6JRCHr6G8OsTdoCtDal3fGzaM+KdyRh5pC/rfjM+WFaQmtEFkVJDzT+vvhuYFasp8vQoX6mm4GF+v2Nhd28G8Cgg3AFF1NYg5OAOmVKEXzsUHFProXyIHaLwiw64d8XriizBcKxfbsb0BrmTY5XdTiFly6ShbruCX3AwB8UJ/cOpLcJa+wbNEfJG7nzKXkCmsRalnRbvtF6PJXlF4+5KTpZXoiA94oqB8Nz5zf/OqtOtG2WVwsgLxETJtRKHXmlsIWlao17CcyH6X3l6YecrKhCvGWBNMyewkS4ixZve46l/iKMp0S4lhVQvos488O0fIwfUXCcn6ckewk7gKLOIIXV1J
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796310971-463579
+X-HE-Meta: U2FsdGVkX184Mtfs3gGY6xgBz/UHkBGGPvvwjgJALgnuTatFcXGAw/GaSsFShN89zsyeISbMUOWCWrXEqjYxlaf+11pQoDm7RcZbIIU1rtOzH2V9Re73rh3BMOLUWgn+Qli0CHFqBWHq4FcatmGyGhD4fpIRDIYQlxdz+S9z8eRdAeYo8kjAZ139YiXq/62bKRNcjvH6c1/o999Rj80GBnqV2FV1nEG7LfyWtuE/lZauIfYAmrCauILEI0VIzsAiv7mOh4G3IjetK5L8/wvmqOMD5QIAxuPAIU068fqjHArFWeXx8i7cxssZLqEe7pQMUjvDeWvDj2mBL2Q8jGwm9kZ1MXhRlZCB5Lx5+ithm1WEHopHiEn9u/PVbuapEkrrPYtcQN+PeDBXbX+qlZkGZ9369wJJdYzfI/fmsU9KZJiJys7qGg29RBTL1lO8zYOX0bCYGaiGylu/T8BnmVr7YS0FqEh22G7dWOC/VRDz/myS+53JSOoiomzQbVxiqzQDcWMyL3qYuOSDLutG16mh+RUMvjMpAvRrCoSuyOWEjh71J00P5PbzTgLRjEzE7xcMKZIlQQ4d0boyRnjqSekR7tKg5BdZluyhEMbbxnkJlOM/oMtZiqhsIBe3Zkw5l1V0JHf0qLuUZWlpn4qkB22JgZAzxPGYJ7WxoiYfshDTlqd6Yw4M5MtvaOabAL4666VfRr2aLHUL491PAkszZH6kYdQNPX7dvhepRC+Esxtsn5r7L+axrpgWu5en1M7C2mNt0jQl3dWXpFGkUdPi06MyV7BkAEaycY0PMZ8aFvFDo9KUF+Bt4ej/D0htztjsvO8RAIpRHmpIoaYOE80fJbpb4zjBqSu0XRyM/LXCHK9gHiqbH54gsFhmjC4CAqQzRNj/oPXOkzYwmr1YTCrEhiV2TPJmckMV85+kr6Sq3+Ql+GHRg+dX/WuRrQ6hEaAiFJf7t4eSbhkUBY23lbUyVE6
+ uU0zrC+3
+ +UHYP8CNw5tCv9HlohLF8F8jbwd120tu3EosKCKAl8VD6iGjF9M9QWvQyHAFqtujdgGVXqHAUoSUL2vjhr0BhNqEVuSAcHapOfMQ8RMVkHDxY627q51vmQ7EFLht91W0HalemIJGUBV1/ZV50WT02QynAuHrzrnAf2/E8PIPxf2IU3Ra/k/98nE8EpuseOwqGsGVIS19Fzjktr9CaiPSHJpMyWB2uGmvg0bTWrNizxuCFfqTK+ARoRwFNYB496nTB/IFELH3VDuO5EQkJZWJZ9DNBtriY/kGZLuQZl17eBwK1wg142KD7tfT4u7LzXhW7sVIMyHPpb6RzbZ+/aPBxw6aUWZquvTa/uVvb0ZB/xO04trzW0N8dgCDS9lMhpsysw+YIu22yIsUUoHTZ4hG2bf5lL7iK7cYsjcoSRVT6M9StTZqgqXg0jsJjmrefo/WAGlcLG5+PdBuqI56lUKLUV1sYHYbvXllleDuY3y8Lri/jHHstkocaaeW4XEjTZyqYpgRRni2mJwqkQFYmdtzKkiw0OlcGSZiIzRYtgUhRLtisSuU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,50 +106,35 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 03, 2026 at 02:21:00PM +0000, Hao Li wrote:
-> On Wed, Nov 25, 2026 at 09:37:14PM +0000, Harry Yoo (Meta) wrote:
-> > Objects of a cache without SLAB_MAY_ACCOUNT cannot store the objcg
-> > pointer once slabobj_ext space is no longer reserved for every cache.
-> > Skip charging when __GFP_ACCOUNT hits such a cache, and warn once under
-> > CONFIG_DEBUG_VM to catch callers that did not opt in.
-> > 
-> > Refusing the charge here is sufficient for correctness: an object that
-> > is never charged does not access the objcg slot again, and the free
-> > path already skips such caches via slab_needs_objcg().
-> > 
-> > Cc: Johannes Weiner <hannes@cmpxchg.org>
-> > Cc: Michal Hocko <mhocko@kernel.org>
-> > Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> > Cc: Muchun Song <muchun.song@linux.dev>
-> > Cc: cgroups@vger.kernel.org
-> > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> > ---
-> >  mm/memcontrol.c | 6 ++++++
-> >  1 file changed, 6 insertions(+)
-> > 
-> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> > index a07cc73acfc7..0eddb16173fd 100644
-> > --- a/mm/memcontrol.c
-> > +++ b/mm/memcontrol.c
-> > @@ -3707,6 +3707,12 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
-> >  	if (unlikely(*p == NULL))
-> >  		return true;
-> >  
-> > +	/* Do not allow __GFP_ACCOUNT without SLAB_MAY_ACCOUNT */
-> > +	if (unlikely(!cache_needs_objcg(s))) {
-> > +		VM_WARN_ON_ONCE(1);
-> > +		return true;
-> > +	}
-> > +
-> 
-> Would it be better to put this check before `if (!objcg ||
-> obj_cgroup_is_root(objcg))`, so we can catch abnormal cases more aggressively?
+Hi Arnd,
 
-Makes sense, will do in v3.
-Thanks!
+FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+commit: 94bfc7f3b0c7c33331ba4ff6cc64ff309dfcbce8 err.h: use __always_inline on all error pointer helpers
+date:   6 months ago
+config: xtensa-randconfig-r2307-20261202 (https://download.01.org/0day-ci/archive/20261203/20261203161257.Vzx7Ez60-lkp@intel.com/config)
+compiler: xtensa-linux-gcc (GCC) 14.4.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203161257.Vzx7Ez60-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 94bfc7f3b0c7 ("err.h: use __always_inline on all error pointer helpers")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203161257.Vzx7Ez60-lkp@intel.com/
+
+All warnings (new ones prefixed by >>, old ones prefixed by <<):
+
+WARNING: modpost: vmlinux: section mismatch in reference: strcpy.isra.0+0x14 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
+>> WARNING: modpost: vmlinux: section mismatch in reference: show_flags+0x18c (section: .text.unlikely) -> initcall_level_names (section: .init.data)
+>> WARNING: modpost: vmlinux: section mismatch in reference: show_flags+0x190 (section: .text.unlikely) -> set_reset_devices (section: .init.text)
+WARNING: modpost: vmlinux: section mismatch in reference: __trace_event_discard_commit+0x43c (section: .text.unlikely) -> initcall_level_names (section: .init.data)
 
 -- 
-Cheers,
-Harry / Hyeonggon
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
