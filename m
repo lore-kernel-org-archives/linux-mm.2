@@ -1,119 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 159F0606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2BC2606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgo/n7rZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mi7ZzWly
 Received: by kanga.kvack.org (Postfix)
-	id 18C166B05C5; Thu,  3 Dec 2026 07:34:04 -0500 (EST)
+	id DC21D6B05C7; Thu,  3 Dec 2026 07:34:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 163FC6B05C6; Thu,  3 Dec 2026 07:34:04 -0500 (EST)
+	id D99486B05C8; Thu,  3 Dec 2026 07:34:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 02BEE6B05C7; Thu,  3 Dec 2026 07:34:03 -0500 (EST)
+	id CAEF06B05C9; Thu,  3 Dec 2026 07:34:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CCC1E6B05C5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:34:03 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5EDB0A6EF2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:34:03 +0000 (UTC)
-X-FDA: 85502613966.15.E4EFDD0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 81CC7A0006
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:34:01 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="lgo/n7rZ";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id A360B6B05C7
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:34:23 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1D2EC80483
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:34:23 +0000 (UTC)
+X-FDA: 85502614806.18.EDEBEB1
+Received: from mta1.migadu.com (out-60.mta1.migadu.com [95.215.58.60])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 532A840003
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:34:19 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=mi7ZzWly;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.60 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796301241;
-	b=FCxbBqHYkE3YyKXA1fI9opevGKycMtQy3evCGaHdzaXiH11j5QbqmIOrkvyFLP8yiTlwed
-	gM64uo+dKGFlfW4Crh0rJnqWpjzoiivEsSOrUs0/LThf8D2Vg1sxtx/FTG+QTxaNEGKp/7
-	I5NYoSeMIwvHHjzLPbWexIhF/bItOKg=
+	t=1796301261;
+	b=aWVwMOf9VmsoMQ59C0HHv99ll2W9mh/4QWzxCzFC8i2tNMpPYmSgF/nUy319YG36hG+slG
+	dhQ1q0LVMI1PuEjAQ58LTRgk8TfY/z65+MlQ/G3eaEwqKpf7GBkAhybKNxOkAcjMu2nqRo
+	xaGcnS0dhcrvN1Oiemg1KtEwvVOCnjw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796301241;
+	s=arc-20220608; t=1796301261;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pCGpOPGwljivawzBtMAB6yKs4YewFkHyLEJMsjRVfug=;
-	b=v4rb9VJGov+khPQe2g1kAJxtfkM2vjXdzn9mWxm16Yselz686e4YzOVmGnMCJaPth/SY2H
-	Yc08BwXFLVjDda4nRYupq+0Z16q9mMw+HJAPzGOT34A3UCW3n8oFnrJj4SEa9FkbC7aAx4
-	1vH9zulgz4YjPS6fqxC6iiMNt8J1LDw=
+	bh=VXvFmXVRiToCaEnasV2EhZYiL6oHgZ3/BDt2ppsZNzs=;
+	b=v6PCHJ3zqeUFjk8jv7TUbnxarXDpIR2oYN8ataKsUumYWJAFDdBigYZstovs1U+LkB6UYS
+	4HFwXyE39JwnOvWmCTopEhuGTP3vZEZ6bYIAgh2PeSOLeLC01BxtX413t4ROPaKVnCmZoR
+	GAdelqzekYnQeNCCE3IvnSUBERk1/zw=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="lgo/n7rZ";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DBA5541B26;
-	Thu,  3 Dec 2026 12:34:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C30A31F000C1;
-	Thu,  3 Dec 2026 12:33:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301240;
-	bh=pCGpOPGwljivawzBtMAB6yKs4YewFkHyLEJMsjRVfug=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=lgo/n7rZkr4TjxNgcF35NkkeRFv67vYzC0lu+/QUMvlZ7pB1LjJ/xzgNsp53WZ1Lc
-	 snXItLEVmOKU2MmlIqTfHvE/EKfhm7+ePsU7SSM2lcqaxU372+diINaJBEZcaeJgFg
-	 imexY7mn+/u2XNbgyHELBeRDLxmzI9HUNWJYIT2kyLmzltz4J5pgOdLdBOa6wXvutN
-	 DkbiHiMNgVjhfR2bQ0kRMm1U802QOWkYEDhw4jDMPrksZ2PlSQePJdfysgj6IIAltL
-	 7CPupE21lFStaelXOUZTUCb7J6/UmFuqQwN1w8XV1s4Ap6suWZ9/No2jgJx7JF0Cx0
-	 +98MUmGZs9qFQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 13:33:25 +0100
-Subject: [PATCH v2 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
- the anon page offset
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=mi7ZzWly;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of cui.tao@linux.dev designates 95.215.58.60 as permitted sender) smtp.mailfrom=cui.tao@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=XDOlqQTCGZuer/w6sNft3R9lXOC/l62dyIxngfDtDS8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796301256; v=1; x=1796906056;
+ b=mi7ZzWlyRoFlAcL5XZ8AUGxyZQaGV+lLEKkzfr4MLn5rD8BBrLvfNxughMBgnVX85tddE37x
+ XsX68Oxs9tduXliprbBYK/TAyE0XYYxa9hyj/N7MJVlsOjIxvvGvY/ZSYq+b6z4+1NsUrsFlkoq
+ SpmFEKGcEKHNg6OPjFe39q34=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 5a2c9e702ca6cc7f;
+	Thu, 03 Dec 2026 12:34:16 +0000
+X-Mizu-Trace-ID: 5a2c9e702ca6cc7f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <c5a50143-912f-4555-a002-b37651a4ff81@linux.dev>
+Date: Thu, 3 Dec 2026 20:34:04 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
-In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
- Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>, 
- Stephen Smalley <stephen.smalley.work@gmail.com>, 
- Paul Moore <paul@paul-moore.com>
-Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
- linux-mm@kvack.org, selinux@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10841; i=david@kernel.org;
- h=from:subject:message-id; bh=tXds8F7cL0Z6JOGzEMPYKWZLoS9P51IuOrX47JZXkkU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFE+e4Bd0LXn/j9NMi0+XPw2bybPTilPvMr3fjcu+0v
- GXtj1JvdJSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRxSmMDH9T9saHCxfvZPnt
- vk7RIYcjYY7j3bBaocbNoqwLL5o8i2VkOPl4h0aItKlb/OXjQV5KSyMXPxPPWFoTd29V0XPblf/
- /cQMA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 81CC7A0006
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: aw6xpy6nrkpnh8d4rh1hxqhdfzhank8s
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ Bobby Eshleman <bobbyeshleman@meta.com>,
+ Mike Christie <michael.christie@oracle.com>,
+ Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, linux-mm@kvack.org,
+ akpm@linux-foundation.org, cuitao@kylinos.cn
+Subject: Re: [PATCH v3] vhost: account the per-device kernel allocations to
+ memcg
+To: "Michael S. Tsirkin" <mst@redhat.com>
+References: <20261203120106.2607381-1-cui.tao@linux.dev>
+ <20261203070711-mutt-send-email-mst@kernel.org>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261203070711-mutt-send-email-mst@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: d7hywpywsfa9pqgq57q4b4wz5pokndah
+X-Rspamd-Queue-Id: 532A840003
 X-Rspam-User:
-X-HE-Tag: 1796301241-428531
-X-HE-Meta: U2FsdGVkX19Y+nfbEZTZQZVkOsPISm0mrdP268qmUmYIw/p9l6yxAhAl0ipG5aRU5SX+kZWzqw9xN2fgjvieginrC64ZUTPE7WeO60Wp50COA16vHHsrb5dkUIAcZ5nUpMOsV75c+4J3KUyI/zYj0u047vSORUbm+ec4/t3o7Y7BVK4dB/l0l6J4LfgCJ7t9IRBO1uy0xe8xYjRACLq7YlFbUYlWU5v6glCeI3ETkPCz8J04dhwEyeAE9u317nTgQ2cspOHGMNzJNyFEbvtdcHMnC5DKKlvE5EOR5FCFakQh2q8m9hsANdSAjJP2xYEYRXK+/C14B7upUlc7q/orbhZnrWNnOOnY/cI5HWQydAm5xOdmuFOHt1jIETk74RRBtWEAV2e1BQ44EM4yiJmS03gcYDaEollsB7Hqa9B1otsRAdeC6xWOolaphxd/VAbk0vo2OJO4fVlU02RNBz255Uq6dYp2uG/ao79ccKpPx3tHLgHuEw6Bp84J4It69guPd91KTvYqx7nRVPYTS0zE0KmqyLOe46r/pfr1veTLG1f0afYi2qrzrf1vGx/X28hm1MMqFOuv6CJni/I2LxDoTKbBXEyq/oUVg2Ytfl2bMIgMoZK560hxhAD+jfht55mARPkwY1H+dZ1ypMm99IJy8j+jZRtSRs2D9vHSL0Mpl7gZusD7kjO7IXN/mFNHeUDklTSuCz8cgC29RxtWkUSaq7eopk5+9x+yhRktevHOxkOpuL0g6mjIx2ZonygeSI7TbjQv3vCdafAjqWsul0cB7mUekKOvELUr0mGr70C88G2uVnatXQw+xwDcnNmo9sQbKGsQOw6Fjbp7a65AvHf8Yqh0JS9T6cBUEzu7cmT1hdIzdxGFcB3pg/1S117RF6vGeL9ZWIgd3M5LwoE3xTtZCK4UB2i+b/rrQ4JD762r7bdf5Q42xX8JP+Jg5NhDXnZK3JpuD7OkUISKhtlxb3Z
- YzBEMsvg
- J2bmB0ikbm9eSMrVtssnHKo6g+4tnzfc3vnTBaYbZJMLJw9Guu3ewizz/tILjBssQkUK0zogyXjFpGtRhK3Cw/JOUpexAQT1yi8Y40pwDHwhCZGyn3NnUlfOicz8R17c1biViSvGXsmfv5Ao596+kHyANJfuAIkLyvsCN5pWEEaPku61auAL0cs3kPrhxohwydY9hUaGGBZvrUL6vOm3PjzRKWJ0ErEsTn9oe9ZkB/ImUD+divO86shSwY/P1MuWByLd0uEqEVZG3Z/qOAsyom4kqsVteUvHqnkEQVrP/O0A+QVapvjjG35gv66EYLWmwMBv9R2DnhJ+M44RsP0MN20mCfBZ19r4t0Z8qf40vv1E3izZ0KBVQfC0+3EssvhKRB6jx3riNs0xjFrC9GC40DCstuOD7EK8W/AwuR4Gf7t0IM22rTus2G52pCOCifiaVDYfnBpctqxvSwUNkVIS7qyDLcaypj7bFwA9X0ruGbk6LERrW4qzl0rjYfi9wbTec7aCxXPn7VIg61xKbt88zNinr1SM5jlFYIKsm2PCxxmLV4MI=
+X-Rspamd-Server: rspam04
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796301259-467062
+X-HE-Meta: U2FsdGVkX180pw4eq6Lz0VCh/1qAoFuGp1DHOfDViU8Srrmy5u5lcmx5av7E04Vn9u4WTtffCNKzYXuyuRbhKm1zvIz9jORlBXdTkImUOveXraHW1pgEWv+dHx8LakLfybAgW9FYYTlJ3v7sU1ee05ITMSvnWN6tSw0Ap8Je7I5CWZGMAQ0eKsZfgvWl4cT5vQf9NRCmrP5Xwn/lY9bYNCrnIznapFrLMQPeRMF1xc9he1O84qJR44QEWIF8sodbfvYwdAIknSoALO2jXkgV060OAI21F8g0VHm4Myl0OnsXCNwEPp/F8XFcJ13wM/+yyGhLjEEEuVChSuweYSMAPluHcTSwY2jKi1YDEzCZ6NHfNME/R8k2PHoutJlpwnI1hzYCq7H8+u48LyA/Qjt5+nT6P0MDUJw/VdxjbzYFKDulbfR5G/xyPgrvI/0+JJDfCBOqyUnvwlUt7WZaWv37U7bzNxzvhn7O5rTu+nDU1C7pg686yUoF3eGbVYeGXwOfhNJAT1JWCBOizT5MNsCa269lkR+OIbRxjfJyG61+K/Y9cFQ/YqFlrdqfijavOGc5yvgRUk+jepJAl5j3OMy99vSNDraKgTGCdx+k+wshP3gIYLIf2gB7rIQcvrACsgPtjs4fvhvLzQGCvhMkIJLqDqOOJTuhX8qT76Y/GzX43qHKHDTpq+MUglpDde9gp3VvHSNPb3KlSurvgFDJGzihiHbmENn8iYlm+VmGmN9m6615xNR7C7IDfF90d+ul9sRVZ2r6RiORKGaW0oSOv/zNyvz+sJ2lB94QLo8ACNdg+H6odgh/keWxGqeEGcUVQXZNYXVJhgM+M7zGh6alAgNiyJs0l7nUCz9AGhTEXVZQiFw4hdEcYD/uyCRM46szkpWzbE7rWP7ZWKwnLecQcNX21oaOykJdBQvFEmKfQmWgSpOWsECaHjc/96Ocjmy2G0NWaezTV/lEPCaz4vJ67Pu
+ Dnh0Xkij
+ rlwyqvOtUW+oIOjdtDKXP3rxmPvKNh4DyvSE19JbZa32W5JERbYwqKWzM8s8REjFKAVDJuDpUUwI3/DFhie7z/zMDRz2hLKy2JyrLNRRv/AqlFz0WU17Wi1JJ/pJoxLsyLZ/JLsxnZe/RGhhE6kpTW7BkjlZZyNtn067JbjgfRQ9ZQIleEHFl5BbD3kXCuK/t1WodGVUz7/6JXBU/GRthU2Pau0AKvRC5j91RUijL9/+UvrjsovRkgsrqrUe3RvXFTWZIuakmKivVYG/Kv+ilSzKXLzm5gXykfWHbwxJHFP+fHWqN6TTIB4g0uPjy2tYme5jbar4RRp5GTR5ASdB5qLDoGNZDSSf10jDX2/Na8apMcJixOaYouHV/jL5nL5vgL4optOnpXwpjxWQ3cZKP8lErXLvYYB2u2jBzwIRUO8yhH/urb/d8GXiPWoLhdHilGEyBnMQKHwgPt4eTd3NtWgngeSHF5sLI5W9yhhWBrEHesTorFVdIUw2YL217M652i9rCWMpWy5oUeAtUaDlyOqKD3GSAFDDQZu4xAa7j1gRclAqXNnIRL4AgBSIBJhokdMatcxTDjNKG1Jyb8vwUkasvhsZwOz9bRuUp3bZP0gEDlRAGgmm/TbWA8g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,291 +103,338 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
-first PFN of the range in CoW mappings, such that __vm_normal_page() can
-reliably identify CoW'ed anon folios without arch support for pte_special.
+Hello, Michael
 
-However, vm_pgoff is also exposed to user space as the file offset,
-through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
-and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
-reports PFNs to CAP_SYS_ADMIN.
+在 2026/12/3 20:07, Michael S. Tsirkin 写道:
+> On Thu, Dec 03, 2026 at 08:01:06PM +0800, Tao Cui wrote:
+>> From: Tao Cui <cuitao@kylinos.cn>
+>>
+>> Everything except the worker struct is allocated with plain GFP:
+>> the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table
+>> at VHOST_SET_MEM_TABLE whose size follows the user supplied region
+>> count, the pending message nodes, the vhost_net/vhost_vsock device
+>> structs with their fallback to vmalloc, the vhost-scsi device struct
+>> and its vq arrays at open, the per-vq tag bitmap and command pools
+>> sized by max_cmds and inline_sg_cnt, the target array at
+>> VHOST_SCSI_SET_ENDPOINT, the vhost-vdpa device struct and vq array,
+>> the per-asid allocations, the mapping file, and the GET_CONFIG buffer
+>> sized by config.len.  The worker has been accounted since the
+>> vhost_task conversion.
+>>
+>> A container that can open /dev/vhost-net, /dev/vhost-vsock,
+>> /dev/vhost-scsi or /dev/vhost-vdpa, which device plugins hand out
+>> with passthrough, holds roughly 150KB of resident kernel memory per
+>> device after SET_OWNER, and a vhost-scsi device holds a few hundred
+>> KB more once its per-vq command pools are built.  Charge the rest the
+>> same way the worker already is.  Per-command allocations in the
+>> request path, the per-entry IOTLB map nodes, and vhost_iotlb_alloc(),
+>> which drivers/vdpa also calls, stay uncharged.
+>>
+>> Acked-by: Michael S. Tsirkin <mst@redhat.com>
+>> Acked-by: Bobby Eshleman <bobbyeshleman@meta.com>
+>> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+> 
+> 
+> what tree is this against?
+> 
+> error: sha1 information is lacking or useless (drivers/vhost/net.c).
+> 
+next-20261202, it's under the --- in the changelog, easy to miss,
+sorry.
 
-Consequently, such mappings can leak physical addresses to user space. In
-particular, since commit 8be71e1ba093 ("selinux: mark status and policy
-inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
-mapping of /sys/fs/selinux/status can leak PFNs that way.
+Both sides have moved since then: your tree got the used-ring batch
+revert, the busy poll fix and the vdpa iotlb changes, while -next
+picked up the vsock guest_cid annotations, the mmap_prepare conversion
+and the kmalloc_obj refresh that turned the vq->nheads allocation into
+kmalloc_array().  The only one that touches this patch is the nheads
+one, v4 keeps your kmalloc_array() form and just adds the flag.
 
-We don't want to expose the PFNs of mapped pages to user space.
+v4 against vhost.git linux-next follows in a minute.
 
-Now that we have the anon page offset per VMA, let's fix it by storing
-the PFN in there instead. That value is never exported to user space.
-
-We already handle the anon page offset properly during VMA splits etc.
-Only copy_vma() must be taught to not reset it for VMAs not managed by
-core mm, which includes any PFNMAP mappings.
-
-This has medium urgency. Do not CC stable, as backports would be tricky
-either way and not worth it.
-
-Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- fs/cramfs/inode.c               |  7 +---
- include/linux/mm.h              |  9 +++--
- mm/memory.c                     | 81 +++++++++++++++++++++++++----------------
- mm/vma.c                        |  6 +--
- mm/vma.h                        |  3 +-
- tools/testing/vma/include/dup.h |  3 +-
- 6 files changed, 63 insertions(+), 46 deletions(-)
-
-diff --git a/fs/cramfs/inode.c b/fs/cramfs/inode.c
-index d4cd03f4f60d5..9b05250b2198c 100644
---- a/fs/cramfs/inode.c
-+++ b/fs/cramfs/inode.c
-@@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct file *file, struct vm_area_struct *vma)
- 	}
- 
- 	if (pages == vma_pages(vma)) {
--		/*
--		 * The entire vma is mappable. remap_pfn_range() will
--		 * make it distinguishable from a non-direct mapping
--		 * in /proc/<pid>/maps by substituting the file offset
--		 * with the actual physical address.
--		 */
-+		/* The entire vma is mappable. */
- 		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
- 				      pages * PAGE_SIZE, vma->vm_page_prot);
- 	} else {
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index abd427c136409..778b1354f5d18 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
- 	 * mapping not embodied in any attribute of the VMA.
- 	 *
- 	 * Additionally, private (CoW) PFN maps encode the source PFN of the
--	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
-+	 * range in the anonymous page offset, which may otherwise cause
-+	 * spurious merges.
- 	 */
- 	if (!vma_flags_is_mm_backed(flags))
- 		return false;
-@@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(const struct vm_area_struct *vma)
-  * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
-  * page offset within the file.
-  *
-- * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
-- * have their page offset set to the first PFN in the range.
-+ * Edge cases: nommu does not abide by these.
-  *
-  * Returns: The page offset of the start of @vma.
-  */
-@@ -4680,6 +4680,9 @@ static inline pgoff_t vma_last_pgoff(const struct vm_area_struct *vma)
-  * This value is used for tracking MAP_PRIVATE file-backed mappings by their
-  * anonymous page offset.
-  *
-+ * Edge cases: CoW MAP_PRIVATE-pfnmap regions have it set to the first PFN in
-+ * the range.
-+ *
-  * Returns: The anonymous page offset of the start of @vma.
-  */
- static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
-diff --git a/mm/memory.c b/mm/memory.c
-index 90fc7c3951247..d11074b461e14 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -649,6 +649,30 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
- 	print_bad_page_map(vma, addr, &entry, sizeof(entry), page, PGTABLE_LEVEL_PTE);
- }
- 
-+static inline void vma_set_cow_pfnmap_pfn(struct vm_area_struct *vma,
-+		unsigned long pfn)
-+{
-+	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
-+	VM_WARN_ON_ONCE(!vma_is_cow_mapping(vma));
-+
-+	/*
-+	 * There's a horrible special case to handle copy-on-write
-+	 * behaviour that some programs depend on. We mark the "original"
-+	 * un-COW'ed pages by matching them up with the anonymous page
-+	 * offset. See vm_normal_page() for details.
-+	 */
-+	vma_set_anon_pgoff(vma, pfn);
-+}
-+
-+static inline unsigned long vma_cow_pfnmap_pfn(const struct vm_area_struct *vma,
-+		unsigned long addr)
-+{
-+	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
-+	VM_WARN_ON_ONCE(!vma_is_cow_mapping(vma));
-+
-+	return linear_anon_page_index(vma, addr);
-+}
-+
- /**
-  * __vm_normal_page() - Get the "struct page" associated with a page table entry.
-  * @vma: The VMA mapping the page table entry.
-@@ -687,10 +711,10 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
-  *
-  * The way we recognize COWed pages within VM_PFNMAP mappings is through the
-  * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
-- * set, and the vm_pgoff will point to the first PFN mapped: thus every special
-- * mapping will always honor the rule
-+ * set, and the anonymous page offset will point to the first PFN mapped: thus
-+ * every special mapping will always honor the rule
-  *
-- *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
-+ *	pfn_of_page == vma_cow_pfnmap_pfn(vma, addr)
-  *
-  * And for normal mappings this is false.
-  *
-@@ -745,13 +769,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
- 				if (!pfn_valid(pfn))
- 					return NULL;
- 			} else {
--				const pgoff_t index = linear_page_index(vma, addr);
--
- 				/* Only CoW'ed anon folios are "normal". */
--				if (pfn == index)
--					return NULL;
- 				if (!vma_is_cow_mapping(vma))
- 					return NULL;
-+				if (pfn == vma_cow_pfnmap_pfn(vma, addr))
-+					return NULL;
- 			}
- 		}
- 
-@@ -3217,22 +3239,12 @@ static inline int remap_p4d_range(struct mm_struct *mm, pgd_t *pgd,
- 	return 0;
- }
- 
--static int get_remap_pgoff(bool is_cow, unsigned long addr,
--		unsigned long end, unsigned long vm_start, unsigned long vm_end,
--		unsigned long pfn, pgoff_t *vm_pgoff_p)
-+static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
-+		unsigned long vm_start, unsigned long vm_end)
- {
--	/*
--	 * There's a horrible special case to handle copy-on-write
--	 * behaviour that some programs depend on. We mark the "original"
--	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
--	 * See vm_normal_page() for details.
--	 */
--	if (is_cow) {
--		if (addr != vm_start || end != vm_end)
--			return -EINVAL;
--		*vm_pgoff_p = pfn;
--	}
--
-+	/* We must span the entire VMA, see vma_set_cow_pfnmap_pfn(). */
-+	if (addr != vm_start || end != vm_end)
-+		return -EINVAL;
- 	return 0;
- }
- 
-@@ -3370,17 +3382,18 @@ int remap_pfn_range_prepare(struct vm_area_desc *desc)
- 	const struct mmap_action *action = &desc->action;
- 	const unsigned long start = action->remap.start;
- 	const unsigned long end = start + action->remap.size;
--	const unsigned long pfn = action->remap.start_pfn;
- 	const bool is_cow = vma_desc_is_cow_mapping(desc);
- 	int err;
- 
- 	if (!range_in_vma_desc(desc, start, end))
- 		return -EFAULT;
- 
--	err = get_remap_pgoff(is_cow, start, end, desc->start, desc->end, pfn,
--			      &desc->pgoff);
--	if (err)
--		return err;
-+	if (is_cow) {
-+		err = check_cow_pfnmap_range(start, end, desc->start,
-+					     desc->end);
-+		if (err)
-+			return err;
-+	}
- 
- 	vma_desc_set_flags_mask(desc, VMA_REMAP_FLAGS);
- 	return 0;
-@@ -3394,12 +3407,16 @@ static int remap_pfn_range_prepare_vma(struct vm_area_struct *vma,
- 	const bool is_cow = vma_is_cow_mapping(vma);
- 	int err;
- 
--	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
--			      pfn, &vma->vm_pgoff);
--	if (err)
--		return err;
-+	if (is_cow) {
-+		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
-+					     vma->vm_end);
-+		if (err)
-+			return err;
-+	}
- 
- 	vma_set_flags_mask(vma, VMA_REMAP_FLAGS);
-+	if (is_cow)
-+		vma_set_cow_pfnmap_pfn(vma, pfn);
- 	return 0;
- }
- 
-@@ -3436,6 +3453,8 @@ int remap_pfn_range_complete(struct vm_area_struct *vma,
- 	const unsigned long size = action->remap.size;
- 	const pgprot_t prot = action->remap.pgprot;
- 
-+	if (vma_is_cow_mapping(vma))
-+		vma_set_cow_pfnmap_pfn(vma, pfn);
- 	return do_remap_pfn_range(vma, start, pfn, size, prot);
- }
- 
-diff --git a/mm/vma.c b/mm/vma.c
-index c82e9306b11ac..f99f50ca94777 100644
---- a/mm/vma.c
-+++ b/mm/vma.c
-@@ -2006,10 +2006,10 @@ struct vm_area_struct *copy_vma(struct vm_area_struct **vmap,
- 	VMG_VMA_STATE(vmg, &vmi, NULL, vma, addr, addr + len);
- 
- 	/*
--	 * If a vma has not yet been faulted, update its anonymous pgoff to
--	 * match the new location to increase its chance of merging.
-+	 * If an mm-managed vma has not yet been faulted, update its anonymous
-+	 * pgoff to match the new location to increase its chance of merging.
- 	 */
--	if (!vma_has_anon_rmap(vma)) {
-+	if (!vma_has_anon_rmap(vma) && vma_is_mm_managed(vma)) {
- 		anon_pgoff = addr >> PAGE_SHIFT;
- 
- 		if (vma_is_anonymous(vma)) {
-diff --git a/mm/vma.h b/mm/vma.h
-index a74143bd22746..8e506f5d15a79 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -290,8 +290,7 @@ static inline void assert_sane_pgoff(struct vm_area_struct *vma, pgoff_t pgoff)
- 		return;
- 	/*
- 	 * File-backed VMAs have arbitrary page offset (either page offset into
--	 * file or for pfnmap the PFN of the start of the range or drivers may
--	 * set arbitrary page offset).
-+	 * file or drivers may set arbitrary page offset).
- 	 */
- 	if (!vma_is_anonymous(vma))
- 		return;
-diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/include/dup.h
-index f9bafe4e20158..9e72d5f06e10e 100644
---- a/tools/testing/vma/include/dup.h
-+++ b/tools/testing/vma/include/dup.h
-@@ -1741,7 +1741,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
- 	 * mapping not embodied in any attribute of the VMA.
- 	 *
- 	 * Additionally, private (CoW) PFN maps encode the source PFN of the
--	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
-+	 * range in the anonymous page offset, which may otherwise cause
-+	 * spurious merges.
- 	 */
- 	if (!vma_flags_is_mm_backed(flags))
- 		return false;
-
--- 
-2.56.1
+Thanks,
+Tao
+> 
+> 
+>> ---
+>> Changes in v3:
+>> - extend the accounting to the vhost-scsi and vhost-vdpa backends,
+>>   whose allocations follow the same per-device pattern, per Stefano's
+>>   review on v2
+>> - rebased on next-20261202; the net/vsock/vhost.c hunks are identical
+>>   to v2, carrying Michael's and Bobby's acks from the earlier versions
+>> Link to v2: https://lore.kernel.org/r/20261120054517.526275-1-cui.tao@linux.dev
+>>
+>> Changes in v2:
+>> - rebased on next-20261118, where the vq->nheads allocation now uses
+>>   kmalloc_objs(); the flag addition follows the new form.  No
+>>   functional change.  Carries Michael's Acked-by from v1.
+>> Link to v1: https://lore.kernel.org/r/20261106131829.3228926-4-cui.tao@linux.dev
+>> ---
+>>  drivers/vhost/net.c   | 14 ++++++++------
+>>  drivers/vhost/scsi.c  | 23 +++++++++++++----------
+>>  drivers/vhost/vdpa.c  | 14 ++++++++------
+>>  drivers/vhost/vhost.c | 17 +++++++++++------
+>>  drivers/vhost/vsock.c |  5 +++--
+>>  5 files changed, 43 insertions(+), 30 deletions(-)
+>>
+>> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+>> index 2adfe3678f76..36f76327610b 100644
+>> --- a/drivers/vhost/net.c
+>> +++ b/drivers/vhost/net.c
+>> @@ -249,7 +249,7 @@ vhost_net_ubuf_alloc(struct vhost_virtqueue *vq, bool zcopy)
+>>  	/* No zero copy backend? Nothing to count. */
+>>  	if (!zcopy)
+>>  		return NULL;
+>> -	ubufs = kmalloc_obj(*ubufs);
+>> +	ubufs = kmalloc_obj(*ubufs, GFP_KERNEL_ACCOUNT);
+>>  	if (!ubufs)
+>>  		return ERR_PTR(-ENOMEM);
+>>  	atomic_set(&ubufs->refcount, 1);
+>> @@ -302,7 +302,8 @@ static int vhost_net_set_ubuf_info(struct vhost_net *n)
+>>  		if (!zcopy)
+>>  			continue;
+>>  		n->vqs[i].ubuf_info =
+>> -			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV);
+>> +			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV,
+>> +				     GFP_KERNEL_ACCOUNT);
+>>  		if  (!n->vqs[i].ubuf_info)
+>>  			goto err;
+>>  	}
+>> @@ -1340,17 +1341,18 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+>>  	struct xdp_buff *xdp;
+>>  	int i;
+>>  
+>> -	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+>> +	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
+>> +			 __GFP_ACCOUNT);
+>>  	if (!n)
+>>  		return -ENOMEM;
+>> -	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX);
+>> +	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX, GFP_KERNEL_ACCOUNT);
+>>  	if (!vqs) {
+>>  		kvfree(n);
+>>  		return -ENOMEM;
+>>  	}
+>>  
+>>  	queue = kmalloc_array(VHOST_NET_BATCH, sizeof(void *),
+>> -			      GFP_KERNEL);
+>> +			      GFP_KERNEL_ACCOUNT);
+>>  	if (!queue) {
+>>  		kfree(vqs);
+>>  		kvfree(n);
+>> @@ -1358,7 +1360,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+>>  	}
+>>  	n->vqs[VHOST_NET_VQ_RX].rxq.queue = queue;
+>>  
+>> -	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH);
+>> +	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH, GFP_KERNEL_ACCOUNT);
+>>  	if (!xdp) {
+>>  		kfree(vqs);
+>>  		kvfree(n);
+>> diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+>> index 8beeff06a7a7..ca1bbb95f4a5 100644
+>> --- a/drivers/vhost/scsi.c
+>> +++ b/drivers/vhost/scsi.c
+>> @@ -2020,18 +2020,19 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
+>>  	if (svq->scsi_cmds)
+>>  		return 0;
+>>  
+>> -	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL,
+>> +	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL_ACCOUNT,
+>>  			      NUMA_NO_NODE, false, true))
+>>  		return -ENOMEM;
+>>  	svq->max_cmds = max_cmds;
+>>  
+>> -	svq->scsi_cmds = kzalloc_objs(*tv_cmd, max_cmds);
+>> +	svq->scsi_cmds = kzalloc_objs(*tv_cmd, max_cmds, GFP_KERNEL_ACCOUNT);
+>>  	if (!svq->scsi_cmds) {
+>>  		sbitmap_free(&svq->scsi_tags);
+>>  		return -ENOMEM;
+>>  	}
+>>  
+>> -	svq->upages = kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES);
+>> +	svq->upages = kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES,
+>> +				   GFP_KERNEL_ACCOUNT);
+>>  	if (!svq->upages)
+>>  		goto out;
+>>  
+>> @@ -2040,7 +2041,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
+>>  
+>>  		if (vs->inline_sg_cnt) {
+>>  			tv_cmd->sgl = kzalloc_objs(struct scatterlist,
+>> -						   vs->inline_sg_cnt);
+>> +						   vs->inline_sg_cnt,
+>> +						   GFP_KERNEL_ACCOUNT);
+>>  			if (!tv_cmd->sgl) {
+>>  				pr_err("Unable to allocate tv_cmd->sgl\n");
+>>  				goto out;
+>> @@ -2050,7 +2052,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
+>>  		if (vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI) &&
+>>  		    vs->inline_sg_cnt) {
+>>  			tv_cmd->prot_sgl = kzalloc_objs(struct scatterlist,
+>> -							vs->inline_sg_cnt);
+>> +							vs->inline_sg_cnt,
+>> +							GFP_KERNEL_ACCOUNT);
+>>  			if (!tv_cmd->prot_sgl) {
+>>  				pr_err("Unable to allocate tv_cmd->prot_sgl\n");
+>>  				goto out;
+>> @@ -2101,7 +2104,7 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
+>>  	}
+>>  
+>>  	len = sizeof(vs_tpg[0]) * VHOST_SCSI_MAX_TARGET;
+>> -	vs_tpg = kzalloc(len, GFP_KERNEL);
+>> +	vs_tpg = kzalloc(len, GFP_KERNEL_ACCOUNT);
+>>  	if (!vs_tpg) {
+>>  		ret = -ENOMEM;
+>>  		goto out;
+>> @@ -2380,7 +2383,7 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
+>>  	struct vhost_virtqueue **vqs;
+>>  	int r = -ENOMEM, i, nvqs;
+>>  
+>> -	vs = kvzalloc_obj(*vs);
+>> +	vs = kvzalloc_obj(*vs, GFP_KERNEL_ACCOUNT);
+>>  	if (!vs)
+>>  		goto err_vs;
+>>  	vs->inline_sg_cnt = vhost_scsi_inline_sg_cnt;
+>> @@ -2389,15 +2392,15 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
+>>  	nvqs += VHOST_SCSI_VQ_IO;
+>>  
+>>  	vs->old_inflight = kmalloc_objs(*vs->old_inflight, nvqs,
+>> -					GFP_KERNEL | __GFP_ZERO);
+>> +					GFP_KERNEL_ACCOUNT | __GFP_ZERO);
+>>  	if (!vs->old_inflight)
+>>  		goto err_inflight;
+>>  
+>> -	vs->vqs = kvzalloc_objs(*vs->vqs, nvqs);
+>> +	vs->vqs = kvzalloc_objs(*vs->vqs, nvqs, GFP_KERNEL_ACCOUNT);
+>>  	if (!vs->vqs)
+>>  		goto err_vqs;
+>>  
+>> -	vqs = kmalloc_objs(*vqs, nvqs);
+>> +	vqs = kmalloc_objs(*vqs, nvqs, GFP_KERNEL_ACCOUNT);
+>>  	if (!vqs)
+>>  		goto err_local_vqs;
+>>  
+>> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+>> index c729efd108d0..9a5bd454fe7b 100644
+>> --- a/drivers/vhost/vdpa.c
+>> +++ b/drivers/vhost/vdpa.c
+>> @@ -120,7 +120,7 @@ static struct vhost_vdpa_as *vhost_vdpa_alloc_as(struct vhost_vdpa *v, u32 asid)
+>>  	if (max_iotlb_entries <= 0)
+>>  		return NULL;
+>>  
+>> -	as = kmalloc_obj(*as);
+>> +	as = kmalloc_obj(*as, GFP_KERNEL_ACCOUNT);
+>>  	if (!as)
+>>  		return NULL;
+>>  
+>> @@ -385,7 +385,7 @@ static long vhost_vdpa_get_config(struct vhost_vdpa *v,
+>>  		return -EFAULT;
+>>  	if (vhost_vdpa_config_validate(v, &config))
+>>  		return -EINVAL;
+>> -	buf = kvzalloc(config.len, GFP_KERNEL);
+>> +	buf = kvzalloc(config.len, GFP_KERNEL_ACCOUNT);
+>>  	if (!buf)
+>>  		return -ENOMEM;
+>>  
+>> @@ -1159,7 +1159,7 @@ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
+>>  			!(vma->vm_flags & (VM_IO | VM_PFNMAP))))
+>>  			goto next;
+>>  
+>> -		map_file = kzalloc_obj(*map_file);
+>> +		map_file = kzalloc_obj(*map_file, GFP_KERNEL_ACCOUNT);
+>>  		if (!map_file) {
+>>  			ret = -ENOMEM;
+>>  			break;
+>> @@ -1521,7 +1521,7 @@ static int vhost_vdpa_open(struct inode *inode, struct file *filep)
+>>  	if (r)
+>>  		goto err;
+>>  
+>> -	vqs = kmalloc_objs(*vqs, nvqs);
+>> +	vqs = kmalloc_objs(*vqs, nvqs, GFP_KERNEL_ACCOUNT);
+>>  	if (!vqs) {
+>>  		r = -ENOMEM;
+>>  		goto err;
+>> @@ -1689,7 +1689,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
+>>  	    (vdpa->ngroups > 1 || vdpa->nas > 1))
+>>  		return -EOPNOTSUPP;
+>>  
+>> -	v = kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+>> +	v = kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
+>> +			__GFP_ACCOUNT);
+>>  	if (!v)
+>>  		return -ENOMEM;
+>>  
+>> @@ -1711,7 +1712,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
+>>  	v->dev.release = vhost_vdpa_release_dev;
+>>  	v->dev.parent = &vdpa->dev;
+>>  	v->dev.devt = MKDEV(MAJOR(vhost_vdpa_major), minor);
+>> -	v->vqs = kmalloc_objs(struct vhost_virtqueue, v->nvqs);
+>> +	v->vqs = kmalloc_objs(struct vhost_virtqueue, v->nvqs,
+>> +			      GFP_KERNEL_ACCOUNT);
+>>  	if (!v->vqs) {
+>>  		r = -ENOMEM;
+>>  		goto err;
+>> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+>> index 2d0238aacc6a..f62ff9e5aa24 100644
+>> --- a/drivers/vhost/vhost.c
+>> +++ b/drivers/vhost/vhost.c
+>> @@ -526,10 +526,14 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
+>>  
+>>  	for (i = 0; i < dev->nvqs; ++i) {
+>>  		vq = dev->vqs[i];
+>> -		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV);
+>> -		vq->log = kmalloc_objs(*vq->log, dev->iov_limit);
+>> -		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit);
+>> -		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit);
+>> +		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV,
+>> +					    GFP_KERNEL_ACCOUNT);
+>> +		vq->log = kmalloc_objs(*vq->log, dev->iov_limit,
+>> +				       GFP_KERNEL_ACCOUNT);
+>> +		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit,
+>> +					 GFP_KERNEL_ACCOUNT);
+>> +		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit,
+>> +					  GFP_KERNEL_ACCOUNT);
+>>  		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
+>>  			goto err_nomem;
+>>  	}
+>> @@ -2052,7 +2056,8 @@ static long vhost_set_memory(struct vhost_dev *d, struct vhost_memory __user *m)
+>>  		return -E2BIG;
+>>  	if (max_iotlb_entries <= 0)
+>>  		return -EINVAL;
+>> -	newmem = kvzalloc_flex(*newmem, regions, mem.nregions);
+>> +	newmem = kvzalloc_flex(*newmem, regions, mem.nregions,
+>> +			       GFP_KERNEL_ACCOUNT);
+>>  	if (!newmem)
+>>  		return -ENOMEM;
+>>  
+>> @@ -3414,7 +3419,7 @@ EXPORT_SYMBOL_GPL(vhost_disable_notify);
+>>  struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
+>>  {
+>>  	/* Make sure all padding within the structure is initialized. */
+>> -	struct vhost_msg_node *node = kzalloc_obj(*node);
+>> +	struct vhost_msg_node *node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
+>>  	if (!node)
+>>  		return NULL;
+>>  
+>> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+>> index 03a3b833640d..b31262a2b11f 100644
+>> --- a/drivers/vhost/vsock.c
+>> +++ b/drivers/vhost/vsock.c
+>> @@ -719,11 +719,12 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)
+>>  	/* This struct is large and allocation could fail, fall back to vmalloc
+>>  	 * if there is no other way.
+>>  	 */
+>> -	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+>> +	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
+>> +			     __GFP_ACCOUNT);
+>>  	if (!vsock)
+>>  		return -ENOMEM;
+>>  
+>> -	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs));
+>> +	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs), GFP_KERNEL_ACCOUNT);
+>>  	if (!vqs) {
+>>  		ret = -ENOMEM;
+>>  		goto out;
 
 
