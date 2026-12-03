@@ -1,75 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01BA7606A6AE
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:39:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FBB6606A335
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+aZlFIg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ke0xKUzU
 Received: by kanga.kvack.org (Postfix)
-	id 2230A6B05C2; Thu,  3 Dec 2026 06:39:37 -0500 (EST)
+	id B728F6B05C4; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1D3096B05C3; Thu,  3 Dec 2026 06:39:37 -0500 (EST)
+	id B221E6B05C5; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0C1906B05C4; Thu,  3 Dec 2026 06:39:37 -0500 (EST)
+	id A11566B05C6; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id DA1166B05C2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:39:36 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3C2FD12066F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:39:36 +0000 (UTC)
-X-FDA: 85502476752.28.9F21FD1
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 78BD76B05C4
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:39:51 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 255641A05FD
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:39:51 +0000 (UTC)
+X-FDA: 85502477382.12.4A333BD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 6EFDE1C0003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:39:34 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=H+aZlFIg;
+	by imf05.hostedemail.com (Postfix) with ESMTP id 518A0100006
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:39:49 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ke0xKUzU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796297974;
-	b=F8swYukrDl07RlTT9cQ36nvdGLOBrJ4HPw65Ec+7x8LAas74pYmUv/XfX4rUCl0aB6VrVB
-	Xi90QDJ1NdmjWWD7XU/VKi55VEZ74xoqL0H0EG/OcCw95waRJTPNOOiJ8v4qeZvmejVQEu
-	IO1p7p9TTNVPyhJwuugpmZ9x6T753aw=
+	t=1796297989;
+	b=y7GwgYPVvXi3w1g4BZDM8MjB89qzpNJcwMOcr/K7DNN6+UwjzKkj2Bb8CwrnwDYhdMEBHJ
+	6fTy8pDB+5aQiL5jBSGZWQoEGzpsdkQEbYqjxCPRzOIS0zZ737ybEAPTiyYB8gu3uk/ouW
+	VoT4UGaumqNOLom37UfQD8lfADKz/f0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796297974;
+	s=arc-20220608; t=1796297989;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
-	b=1042vJ/ewEclt3Zh4p7rlJvSYzJXBc+mr5Ukq2ar6PMKgETp5uROqHDKxsLGLowh585QDs
-	Sce8xWP4hD4ZcWvm8PMjy3ddkA04yzfCjW4EkMEUPNFFj+ixkSzN7WvazfuoelBQdIAQAs
-	AcH9pGZX3hOl0KEiwH3+HL+VmKwjkZA=
+	bh=MPnnrqGJhlXg7P1iqmmF3gG9tQL8F7o5KFhZKLkg+qQ=;
+	b=5q4eZ3JT8hkFpDgetdUdVbHugRbxWbJBRtYgovhO65cSO5wNf3UHUCQM4P0UvbW3qRz82y
+	7fX8bPyfWJVpA6xx4cjMgdAhHuK/lbmUhZ7/Y5eBd1thCasrl2K0d1kHBk/PWvF/j4OQ1L
+	d0gzpqarqpdw9eWgBjcMMU+Vn9rQk2U=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=H+aZlFIg;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ke0xKUzU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AABC44111D;
+	by sea.source.kernel.org (Postfix) with ESMTP id 9BE4342E00;
+	Thu,  3 Dec 2026 11:39:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4351F00919;
 	Thu,  3 Dec 2026 11:39:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751031F00898;
-	Thu,  3 Dec 2026 11:39:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297973;
-	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
+	s=k20260515; t=1796297988;
+	bh=MPnnrqGJhlXg7P1iqmmF3gG9tQL8F7o5KFhZKLkg+qQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=H+aZlFIgFbGuk6DYREm9rH8YJRWxT6KvDnyTdj0Bu/TABAfvTO2H4Hl0MgA6D7FG8
-	 uU3PedyHkM0OWN1aWh7ThhknYefyO+lb0BX8TQudmT+pr6smXWZstfpIPprLu7/06t
-	 DNhPwQfSPzAg2sUCC51dWBYkRH1MVWQ/dqqWV3JIr20C36P+7ekBVZCkW7c6KZdi9C
-	 ZBaYl+ey9tWvEzRl6UuCdjTcFnAmdI5IC7yhzarGcCd59RJLeMEg4IPlSoa5Ub7pq3
-	 jbSoNSGAwlG6Ys1iAuK7xPUbJeQGYO65li2u0jCrvdWHQimz1JVDfqROdKoaASAMxH
-	 h+OZrUL8uR6ZA==
+	b=Ke0xKUzU3S/BBJKwgea3WDITsegC7JA8k6hDR6TMaOy/TAkwxD+lcLacdIdR3NN4X
+	 phQlSq0i7Vun/dlo//VC4d9KTXoon88EExq2CeP9r6PwnMdOv9oWkNZc2oe1FLCykc
+	 YU+5hjZSnE+Qwm9WlGnENU+9l4b+YnBa80wgssz7wWL01dGaom8LNRuVHZV+ZLQVjE
+	 9trSBOqwDmlthZ0nmXL6xD2JAlQmzt4MoD4ZthGroTYrZXrkwTlzPEXZDNZygwxkK7
+	 Hz6MpzApJ3zptcaGydF+nQhbJSOiWtKwboivl883b/PsKiFb2mpOHPlBQoVviY1QYn
+	 ZZV6ooYMuRufg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:30 +0100
-Subject: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
- migratable
+Date: Thu, 03 Dec 2026 12:37:31 +0100
+Subject: [PATCH v2 08/35] mm/memfd: mark new hugetlb folios migratable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-8-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -112,26 +111,26 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
  stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4096; i=david@kernel.org;
- h=from:subject:message-id; bh=5YsqrIJExRkIYUACTunrH/pCGkN9bLOfPb6x2tkfXEg=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6q25U8vTuXwOJj++5Gq0IPe+hdZPrvnuN7+aqaUe
- atCx/JvRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABNpv83wP+SvzUZh3famCVkW
- qdrmO6N+r39ynuXWNccTCa9iElz3nWP4pxul+VtyIfeJBGMWlTlVD8ND+fae1yh6xeSTLSF2seU
- bCwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1382; i=david@kernel.org;
+ h=from:subject:message-id; bh=QmXHPJVr6Ke3nVaRfJTX+tAot9y4q/mkItVsxYV22AE=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6raV6VfC1vZuaV+woPpz6UL60s2+8vJ6J9ZVi7Fy
+ 30k5q9tRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABP53MXwV2D+zKdzD+4W2PpN
+ 4lz63Y5/Hxf1OJ3a+08taVauxJQrZ8sZ/mcefao9k2tRxS5DpcxLLBMDLsdfnLbMNiFkt8zHbf+
+ E1jMDAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: 7krghajstssmjwdyaktirgc63n4rh91y
-X-Rspamd-Queue-Id: 6EFDE1C0003
 X-Rspam-User:
-X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 518A0100006
+X-Stat-Signature: mjj6wyn1g3i1gp3r45wnmpdnypzqn51q
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796297974-975171
-X-HE-Meta: U2FsdGVkX1/tUCXFJrKNm69bwZ21fYEwYy+YhzK1GV1HgosBLyoHHFNdUskD6KKfd+PH56HIbKio9KAoD98hKhwDsXo9VGdwTZobUJ4KP9hCGTI9hUVQ5J5MYmS0oO7FGkJ3j8Cbjz1WYyd+AEwUeL0/dYlrbS5BgUU0uKBqSdQowCRDw8WoWVqdsSpiZBD1nVXSe312eRP95Q5nXhRRyPHIMF4SDXdQRfl92Zr1BJSr1U0WDHCm+0877tnKAC0kzB+Oe4BBu5W1Wv0GTCaMHTCes1+P5gkRRqcaRKMjCeqDwriI6OscJP6sdNH6NamMe/haXvnqiJBkPyrejYv/iPQzF4xEgi2QPvmxi46qxKhqPRKWzZN16PDu52LgQBkgY5KedJixccVhZf6XD/8BeLgBO++fcF76XUVGfur/37IDsYPWas8w9stBuvrO6Z0X7xnXoH5RegH9i76gOXS8ESEDlTO0ztOVSZ3+D5ESHoLX8zhj3DkBVMm9/2DhgBShr0sW2xFY4HPrbBj84AKm2n/+1/R0c8U+KLCe05pMNuH3mWqI3acWou7lEZoqAc6SAgzs5PL//eCc1tIJDdCOTgOu0lbO8KWMjLbexEVFJLZWJUSdG3z96mGK7jXOKCrlMXTjm4vYdAvBeKApdZlwiZ4Uyuk3zbvcBWEh5LFJG5TB3fUlsxqNa1a7zdKireY7T/WmKX9WI6hwy4Gk/sUP8wFd1OLEprr9LUifgFcS38pe6tISphPb3Z6Pdv/9I2SFP3z+sCprZ4ciIqIFDjtNjhuB1XuVzJeYzoyvcZDCiNi6vVPz4ToZXlukNKUQ04OyMkvaoyozK4aDZ6OeVBUa+7UE7WynLUE39Yu8yNHYd45XC4N26ICWpiXgcDJBnmwygrXTFhcOkjh6O3LBS9WxK4loAz7lael4/4eyQAIOVJLZdkwWHT5QwBIYS5wLE+x/MnoYrYHUZVedYeYcNbz
- BtAkc5Vy
- yKNYsixoLh7WSHOiVmkt5xibE908W2GrvcGkxzu85a7zGzAwKymrkbdopNgL79A1rqyy0jfSXuYnBGzNzibheRIfjSskOcN+BM+0dFknSoQ/xVLstZqM2jvP/P7Veb6c4/5X7VL8hYki2CT1tDrRiJNxnkUSKFnmXmaGqNKsiScGFNRHHG+sKm5hrfqRESdDM6Ku+DNGdjrnIkfAwZ2q4LqSHFTkMLNuIvv+4KV3VNk08N/kMj4wWgYdGtoD88cNG9j5fWvxBAC3RGIx3NjagLnSBwEc7xJMdV6qd5hTxJMdUM1tUJ6UsMfnigsOWYBHrXO8rKBVnNNNZfjdzyMFweXUc7s1NM/ARzzZeNPSf1a+tr1aHafgXHhyCYb8sVZe70HM9hxeqIxY6Nk/3cW2LduskqeYWgfv/XOptyFqvtac2yMQqOu3G82b3W2TXMPNnz7y8emB0709+Ygrd7FGLQF5ZrYY1g1BKEAEvGNr81Bl1qPfm6gzl5Xubf9+K+QY59ICU/J5QXjBJVxpN8JKwEA/s2gN2MAVEemJ0GGDuQsaPa50=
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796297989-7985
+X-HE-Meta: U2FsdGVkX191teH+zjMU7O8mF4rBMBQ3dDbXtjCgBaXci0K16BWt6aJb+y/IKQ+njBq2SXKmKnsuzOFk9v/PmknrmbTIAjg8Wlf3LaS/hcqN0ea43FgvuKtqJprRav2oiexF4MXhiPsmRE445h4nv1ib+IOjAm/2gVo6JRsWxXOfF0o99jVZ27GKksYCObOo325a1QN/hZeU55BPJ2eYdKEzakCe8r2DPrIJ0HaKqndUQXan45Ptx/mnwP6UVO8oZ9imKcCGdap9roaf4qJdkno21RBDy7EQPsszYyuRQyJGeJBTupBG5Pq0rXp97bBEE8P4DQCqj12Y4oosLsB0xI+rUir3oFsrfCQMVtCK9vHshbdI8/XQqV6NEwfqWnaPwPvyGqC1Xj5Lb1dnBgNCVvfJBE3J49Up3qdSQ/CF+yYfAAPvSrqEQZd7mPVi87qAGbgn95diDkDCEa46LrAYMXapFdeNmr89ko/XpM8BKteWcegGGwiTQYbzgb5rGuEAm5A6qzfh9SGRZyycw8lNkOeVLghBxh0Q6LtptEWyicxLAZp2fFEZgcu61kAVFAga+JH1tXJDaBdq4wWTmRBdQAifdGv2O79kWIMKa9kE3d8/wu8dmRvyVR2rcf6HadDVwMTDfxPv4+opI/qdyX+uSM8LAVW32KVkoNzHT+TK65xmwzoxOnmhVhkuzwWj/B5P66DB1iXwDGGEkzZDlp4IwI2wBy/Ryfcm27f56Py/0N9bOQHBqCfdjIEteLfUc4QolvdnMWfwG2fOaSsz/imoJKEXDIIYjxATVkQaUUznBgXyvcnjv60m09v1OSFkD35hBbi1SvSdPCKQRjFU46ru9wIIVQ2QyketjJm6msZXhBbhWEDJOvvj1VzZUtIB231n+E8tuW1wxJK0Xs/hmJwX19b9Lk6AvWL4wMRoLMJPUeEEmfqYe+BDkjoZLCL6t1G9sT+JSFNrIEuBqJrvgb4
+ xMfgH3tP
+ jAT2DTh0jgFJskPLwM3bU+Eipdzqc90jfMaPKcnjpefm8gk/gAVZ6to4UGmR7fFIhepja2xnppXtjzSq5YzFWSF19kljZKNNK+gysyWTDgh6khtBaiZIY+UoPhsm1Rm20xEDuNOWHP91OyBKsQeDrzVHe8pDoQJ+lzjWw87gQJNwtgkh9BliHtxp5o6FR4U3Rn1LR0DqTO8hJ0p3lvtnusgm7L9VlaVqAIOq0VYyn7KzVfhMyjC+nSEinYpWDybpwWYrTag5Jm/P5+e+UbJvQPNNNt4HFzldfNzDu/iK38W3GRZVpGWoLdCpr1T2b781IvRepi5aca8uqYg/YNXwIrBHU2OkbissZjswaVDtVKzTerAyf0RtgUtUs9kQeM6VPL0s3B5g28aaMHGvOxX9WNJ66aEuBHi2KlLZtb68+5GHFuyHo6geEMB2PH0aKS1iKxtZnnQqxwyxoZuxduuxxZY09NHI+R96kWI2pLeYcK3fD8HtGD9UHMMNmSfhRJifBQ/x+P3DRfMpW6SF3e2h8xYaCFtn1NIx5M6krjnXujcehr5k=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,112 +139,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
-hugetlb_migratable for a new folio once they installed the PTE.
+memfd_alloc_folio() adds a new hugetlb folio to the page cache, but
+never sets it migratable, unlike hugetlb_no_page() and
+hugetlbfs_fallocate().
 
-If they back out after adding the new folio to the page cache, for
-example because the PTE changed or is no longer empty, the folio will
-stay in the page cache without the migratable flag set.
+Later faults will find it as an existing folio and never set the
+migratable flag.
 
-Later faults will find it as an existing folio and never reset the flag.
-Such a folio can never be isolated for migration, which breaks memory
-offlining, alloc_contig_range(), longterm pinning and memory failure
-handling.
+Such a folio can never be isolated for migration, even once it is no
+longer pinned, which breaks memory offlining, alloc_contig_range() and
+memory failure handling.
 
-Worse, if the folio is not longterm pinnable, because it resides in
-ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
-forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
-be fixed independently.
-
-Let's fix it by setting hugetlb folios migratable whenever (1) a new
-anon folio gets mapped; or (2) a new folio was added to the page cache,
-like hugetlbfs_fallocate() already does.
+Let's fix it by setting the new folio migratable after adding it to the
+page cache, like hugetlbfs_fallocate() already does.
 
 This has low urgency.
 
-Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
+Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
 Cc: stable@vger.kernel.org
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ mm/memfd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index f64c3293fd109..662cb87fe740a 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5972,12 +5972,11 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- {
- 	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
- 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
--	bool new_folio, new_anon_folio = false;
-+	bool folio_locked = true, new_anon_folio = false;
- 	struct vm_area_struct *vma = vmf->vma;
- 	struct mm_struct *mm = vma->vm_mm;
- 	struct hstate *h = hstate_vma(vma);
- 	vm_fault_t ret = VM_FAULT_SIGBUS;
--	bool folio_locked = true;
- 	struct folio *folio;
- 	pte_t new_pte;
- 
-@@ -5997,7 +5996,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 	 * Use page lock to guard against racing truncation
- 	 * before we get page_table_lock.
- 	 */
--	new_folio = false;
- 	folio = filemap_lock_hugetlb_folio(h, mapping, vmf->pgoff);
- 	if (IS_ERR(folio)) {
- 		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
-@@ -6067,7 +6065,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 		}
- 		folio_zero_user(folio, vmf->real_address);
- 		__folio_mark_uptodate(folio);
--		new_folio = true;
- 
- 		if (pagecache_folio) {
- 			int err = hugetlb_add_to_page_cache(folio, mapping,
-@@ -6088,6 +6085,7 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 				goto out;
+diff --git a/mm/memfd.c b/mm/memfd.c
+index 0e02ca69d27cb..6340e8a7c4355 100644
+--- a/mm/memfd.c
++++ b/mm/memfd.c
+@@ -152,6 +152,7 @@ struct folio *memfd_alloc_folio(struct file *memfd, pgoff_t idx)
  			}
- 			filemap_invalidate_unlock_shared(mapping);
+ 
+ 			hugetlb_set_folio_subpool(folio, subpool_inode(inode));
 +			folio_set_hugetlb_migratable(folio);
- 		} else {
- 			new_anon_folio = true;
- 			folio_lock(folio);
-@@ -6170,11 +6168,10 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 	}
- 
- 	/*
--	 * Only set hugetlb_migratable in newly allocated pages.  Existing pages
--	 * found in the pagecache may not have hugetlb_migratable if they have
--	 * been isolated for migration.
-+	 * We must set hugetlb folios migratable whenever (1) a new anon folio
-+	 * gets mapped; or (2) a new folio was added to the pagecache.
- 	 */
--	if (new_folio)
-+	if (new_anon_folio)
- 		folio_set_hugetlb_migratable(folio);
- 
- 	if (folio_locked)
-@@ -6668,6 +6665,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 		if (ret)
- 			goto out_release_nounlock;
- 		folio_in_pagecache = true;
-+		folio_set_hugetlb_migratable(folio);
- 	}
- 
- 	ptl = huge_pte_lock(h, dst_mm, dst_pte);
-@@ -6716,7 +6714,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 	/* No need to invalidate - it was non-present before */
- 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
- 
--	if (!is_continue)
-+	if (!folio_in_pagecache)
- 		folio_set_hugetlb_migratable(folio);
- 	if (vm_shared || is_continue)
- 		folio_unlock(folio);
+ 			folio_unlock(folio);
+ 			filemap_invalidate_unlock_shared(memfd->f_mapping);
+ 			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
 
 -- 
 2.56.1
