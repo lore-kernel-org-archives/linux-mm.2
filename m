@@ -1,135 +1,171 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 501DC606A33A
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E53B4606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDfjz5+O
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Uvt65I5f
 Received: by kanga.kvack.org (Postfix)
-	id D8EE26B05BE; Thu,  3 Dec 2026 08:56:14 -0500 (EST)
+	id F3D376B05B2; Thu,  3 Dec 2026 08:56:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D40276B05BF; Thu,  3 Dec 2026 08:56:14 -0500 (EST)
+	id F14396B05C1; Thu,  3 Dec 2026 08:56:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C2CD16B05C0; Thu,  3 Dec 2026 08:56:14 -0500 (EST)
+	id E03216B05C2; Thu,  3 Dec 2026 08:56:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A02736B05BE
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:56:14 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id DDD8D406A2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:56:13 +0000 (UTC)
-X-FDA: 85502821026.03.AA889EC
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 9A38A140002
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:56:11 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=uDfjz5+O;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf09.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BCEDE6B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:56:30 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5DCA54069A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:56:30 +0000 (UTC)
+X-FDA: 85502821740.09.E56150D
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 5CD964000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:56:28 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=Uvt65I5f;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf01.hostedemail.com: domain of cuiyunhui@bytedance.com designates 209.85.210.179 as permitted sender) smtp.mailfrom=cuiyunhui@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796306172;
-	b=1ge4ptOpSzTUOa2Th+YG5e5hu4oD6YBM/50DVHW9gkau0nT5DqeiNEIIHWczsUDVuUf+me
-	h7XTWuTUYw6sq4hn9AYaYLd1faUM8loNrS6fp+6S+fRni2Xp1U3TIjN7R2bj3Ne5ayek1T
-	WcjWEgIR8iTxA8NaURKhcwQKFtjF63E=
+	t=1796306188;
+	b=MPZlCvV9oAE6N7rtZZW8qyDs8ZLTDeIQ1KNZvlH7BJBiNK73OmTZ2D6dA+6L3dJ/PTvrGr
+	kOlVuhhkj07M0OdLC0DOgeKinY9pjgQhH4woL5teypGBEJmTDYf0JqD0XAt1N2kyQpAIJn
+	huSNnIF1i1HFVj9LjU+UAlWsuw9Tv+k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796306172;
+	s=arc-20220608; t=1796306188;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ch9btgGR+zqxLCbMl5L4LoVgSWxBmuAnLEaxG1JCgbQ=;
-	b=JupLtUlp+USWi6xgGE3gHcjlUu5zDZ1VSnBszY7hakNuO+u0Ro2BkBymlmqBk3pp2MuLzv
-	gcMmMtd9PvpO6xGrYfVHDahoGGNgX/+YAPA4Jd1AkMaFuit3ltLupGIUBHede0CH4YMDpV
-	1Cq0Ads0F2LhpTkgrcp0PbjGI6WoU6M=
+	bh=wY+cVPhkd+8ku1/q5wSOwLSdgTc9jxisiih1/dyJ50U=;
+	b=VjNBDWp3/Rx9GhjJcGlX+8UHLaws8+9CGM5cDnCpecifkeQE9OZ2rXbHXYtiV/MCKyxxff
+	e6JhMjzBtRHPhSslEOnldL/QH5P5JTFZak+YwIeyJ5z9pNi54src+0h6VDlLgViHtQThIy
+	c6WhQVMQTUI5BmdX8pfENMDfFMk6Vkk=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=uDfjz5+O;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf09.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A3749497;
-	Thu,  3 Dec 2026 05:56:07 -0800 (PST)
-Received: from [10.164.19.62] (unknown [10.164.19.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8086A3F7D8;
-	Thu,  3 Dec 2026 05:55:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796306170; bh=ZR1u/Hwqo13TRHCguYl7U0WO7eWBgUEKIc8+lTsfyl4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=uDfjz5+ODkO5acKnpXujwQlizR2EBDz0qdND36w3PXIf7vpbhlJ+kWZS9MJ6mSWMr
-	 RLjR8U1hnHHJmHwFJMnKlg7EpGENifVcn9ppiijm9HUIPbnEe+3/tqxP1RefwzYCad
-	 3MPNhG4RqBai3GFK0/9u6mon5ABNmV7WrY1pqia0=
-Message-ID: <cf57ebc4-25f8-4532-9b2b-853630c289e6@arm.com>
-Date: Thu, 3 Dec 2026 19:25:47 +0530
+	imf01.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=Uvt65I5f;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf01.hostedemail.com: domain of cuiyunhui@bytedance.com designates 209.85.210.179 as permitted sender) smtp.mailfrom=cuiyunhui@bytedance.com
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a9f9473029so10673108b3a.2
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 05:56:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796306187; x=1796910987; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wY+cVPhkd+8ku1/q5wSOwLSdgTc9jxisiih1/dyJ50U=;
+        b=Uvt65I5f9h2d/pGr4J6t4kG3E0GBuG3lzuS76jGUJc9ySKNIUHGGcqEzOxVauc37ls
+         tmKrJNhPwArpC0HqAUaGgOBxA5zC/p4rXDKNIeF4y+t63YoTmj0jl+7F7U/oZvaWSsXV
+         NkHFr1IZjPEoB3THqNRQA566+ZsdaR5+4EecmbLoe+jfR36EuYGn+cx9hnuWJhIs3Otk
+         5fQTXNshw7hjJ22QZjFTQevFCvalMSIk6n//tZZ0xsAeqMwW9GfCoaCbL2xRtf58wSrF
+         nLU3VpLgnMym2AGnCeB1JV8KNSFWFQmJDi17cdU5dlgCT7PazTj54MgVPpIndQK2Thg2
+         cVOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796306187; x=1796910987;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=wY+cVPhkd+8ku1/q5wSOwLSdgTc9jxisiih1/dyJ50U=;
+        b=XzyZIIa2/0XgqwqzRd3xVHmOl68MuP4LVLwwW+RXetoFINGZLtz8FR7JJQKTXiFIaQ
+         wPJx6uuJECn01xX3a8EHVzyyszIKCd5fdge/unkjODm6+XXu5fEQGGFQqhn8SiRvp39M
+         6dE504xsLwLmfR75hCZgBD0WLSp0ktibWhQAale8TgaWWJi+8Rtl4+RG9qmFnUrUmyFr
+         scyH7uKRJ5TrahWu1MpkazQoDHhCxQ4JfckfH7aR8I3TU3RtFS5xOevbJsXyyVdtO7Ps
+         pTY9UBFAMd2AQ4xCEwuIc8haM0Z8nDi0rIOtwaZpO9XR1GVrAXnAKr7/TgzlTNl1izMw
+         RiBg==
+X-Forwarded-Encrypted: i=1; AL+hErHMWLYt4racgD5xfRJ2v0bfag3DSbJe+iyzMnkfuXYH97AWSkQdRC6cLxBbKtUeKks+P6qJPN/Fzw==@kvack.org
+X-Gm-Message-State: APuU4Z+EUy4a3UK0PGz8Tcc3xJdiOr+3o7VqL9ScMUfHVqEGfc2wkjg3
+	+1I+VcZe57PxBrRIAlKx+50LgIOGljASBxKLVytINg/f6hhRlFyvsR7MshgmDECNEAo=
+X-Gm-Gg: AZFdTZc7zArKwLytO5+hKvGQQ/wSav4mrPcEQEnCEAV1tTJBxCZkKQ6is8dxHt3IMqG
+	1U1BI7RpNA8VdE2q8PVwL6GmfQCv2lk/8qR91lG46a7OvfHTr5rSw63B8ukpvopl8tIHWXojf7E
+	l28INPOM794HOAZ4sLRiepwEiAQivbg6takKXZU8QvI0iVShXYDSovmJWl5fPjQggCU7Ib1Md/C
+	JZrkZaiZfhIVvMlL0KPA/yRxmXMblFyN8BTETg8KB1AO64D7dTBlqJdkFOwD7cv2AUroNVRqlYU
+	UxK1nDsAfwGe1ntAioF2/kJPOLia1K2IRGYs5XWqrWtEHlgnSuQdl/jjaxlc0pSm1DTpH0hgrFa
+	+6TnwH6ZmfDkvZ/EzLSC3hKzgmwglOpNakyPVNSjyj6zCx21clg+4gtm3SuVdEv74U5iQpFsEVk
+	PeU+EDnqiMmMJ4BE7jwM2JdYrsLSwXeuLq353JWcXo2z0NDqa5C17dNJqY8Qk0thNAeINo5F3+H
+	b7IeLiiFTwvEIYAPdHCjnDyf/Avo/5rEM3NKuX7p1lt/rnDjA1OgWfnM8ZXTHms0QucaKAHxfUI
+	16OzPRRf5waIoSJbKeHgM0H1uOCx/5vZWxv31Iw6xcypNxtA0Ew5bwymkEbvdtQ39Efy
+X-Received: by 2002:a05:6a21:328b:b0:40d:5157:feda with SMTP id adf61e73a8af0-40d515808e1mr19546426637.3.1796306187148;
+        Thu, 03 Dec 2026 05:56:27 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4aca2sm23807023b3a.32.2026.12.03.05.56.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 05:56:26 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	dennis@kernel.org,
+	tj@kernel.org,
+	cl@gentwo.org,
+	oleg@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bjorn@kernel.org,
+	pulehui@huawei.com,
+	puranjay@kernel.org,
+	broonie@kernel.org,
+	cuiyunhui@bytedance.com,
+	dave@stgolabs.net,
+	david.laight.linux@gmail.com,
+	jszhang@kernel.org,
+	tglx@kernel.org,
+	conor.dooley@microchip.com,
+	thuth@redhat.com,
+	ajones@ventanamicro.com,
+	ben.dooks@codethink.co.uk,
+	rkrcmar@ventanamicro.com,
+	samuel.holland@sifive.com,
+	zong.li@sifive.com,
+	debug@rivosinc.com,
+	seanwascoding@gmail.com,
+	andybnac@gmail.com,
+	menglong8.dong@gmail.com,
+	cyrilbur@tenstorrent.com,
+	wangruikang@iscas.ac.cn,
+	atishp@rivosinc.com,
+	apatel@ventanamicro.com,
+	arnd@arndb.de,
+	nathan@kernel.org,
+	nick.desaulniers+lkml@gmail.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	qingfang.deng@siflower.com.cn,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH v11 04/10] riscv: implement preemptible this_cpu read and write operations
+Date: Thu,  3 Dec 2026 21:53:22 +0800
+Message-Id: <20261203135328.32990-5-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ehj5m6ce4owbwuopbfzdkt4zkgo5b6z8
-X-Rspamd-Queue-Id: 9A38A140002
-X-Rspam-User:
-X-Rspamd-Server: rspam01
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: a4g68tukpuf49cxdwen7jr1jgsor41wh
+X-Rspamd-Queue-Id: 5CD964000B
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796306171-865861
-X-HE-Meta: U2FsdGVkX19LFRX0LQnaJx92nWfidFFiOM+sxs81HS4ktTEXG5Nad3RW5jkyfqJdyAQQksrnoudjPVNPiGaJq2kFuoaSPaGAuI5P2h7hsHinLKyZKDT3Vg2K0YTbRB9f6NA4mHrxwbV/4MBRBRGROUWLgnsfYADCUChp1EKcybkFIPOexmITFHYgAE6yP8C0IMv5u6WudRl970DWS3qsQffHTh4klcKHzMZLCh2UN3c0USs4vrP2Z1teEViO1lPRaoL7nfWRQOGH2LKCW57im1KDyN0qpIc1jUarMA4McvENt/7gfUAmMqP48vmhubqXm0I50TsrEskqM99sck1kUvvPWE3DgOq5qt9OOKtUlCyGAjsF90LEhFyHebSb3U6KR5H494tB5L/b/ql2fvXFOBrEekBw6fBKbdfxv2kcALM6wgaAuT8uIkpqOnbptGL8VDjewpTLeM5lFSiGNzYQWybCFd5NjhZmEUz42AiL0xX8Gld9tL9tvnwzrZjHhMoN/XFNEjB+KdJbS2jRhRh3qhdyjlGnpxXsKjpDjTy+wyCaXPsiE7l6cPh0rVz4zTkSAavMpIpJdqxyatDwOvOKM5k8JeXx1bOSm18FTH7ipCcjQnJmlaxupIqCjondz/EFsm3QqjbQS5Mn6m9Ix4XnsenwBtZn/I/8CAgL0A0IheTfvkevXPv+MIuAE4q252LJZwe1Tfo4r+sBsK1lQZQMfOcRYaDUN5X9ppI+n7aW+jzOHZ9SSwyqn3AwUFSrOVrm0VTRxAZZXAm0oPDt14Ya4IX7nznOTsqdkp8KQHnuzZMSZqoTGaikeI7L6O4GtHxzuxL/HP7b+BGoVBVzmgSvlhjAh7kPB4lFY94wNLIDq+/RS9pFnoYF814cw4HoXKT2kKc3Di5WGTvTTjymr4Illm9jLgCj6uB1fu2nObGhfuRyksGiGW4BN1vgCK/aimOz/ZseflnqSvVPnualqcq
- tN5eGngA
- ollCPGNAHflwEhMJm427GGFbgt0zXxXPiATWViBZWddlIfqelcym4xd0FTGgvoqA4xGJz7mIf+bm7XZe2GNuNp60l7xERCQAy0BVDwY0/z/Sik+VNPCgqkKxR4IXEK3JdqLjVA5znmJYsyc1uLl3HgPO+OCv9FztEsr4N8StrxwbFBvAHbNIPr0hjfms1z+ntPLyi2aDZbBdPlct/IapdonWAavbaWABqsdsEyNK0PgW9lfn1csqf5N7kd0RgekxysniVOOYp9o2vKUIDttwrcuMYL1Bnd1+8YdmMSt/DwusaHkQN7RGbyEL+XqgwQxX9XS8VO+PJYJrchksVwa5FvjPnusQeGdHQ8f5BGQu9Vzz0Z59zes9U6GRy2wiI43bkHRQgsH88+rqqAfL4TW0z4m3fmShKxINwVoQ11v3UmkYoBWZ2ANNyyfMON3Uuir1SVJdRf8Yan8gzvOO87Ny+E+NKOOb4ZCEq4Lwg9H6XzOT3IxnhO3t/aUBlZBVgkfEgYMlLQpivmka7xjjGyHbLyOl/dblvLEaTkB1Sydge3KWryFT86RRkeMiZoKqO8d/NYjd/sRtVRU8Y8e4/Fo6QqOOBy/7T1nOD6bNrQ0BlnkGtOsV5HoIhMcVDc8pmJW00YA+ukmxa/DE5w6ve63kZivWlxceRWzLUB5Qa
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796306188-836754
+X-HE-Meta: U2FsdGVkX1+mVJ1VLm4YLKxgr74kW5ZfdaemY3KtMDy0jcknZ/4QhwJiom2/Dn4I0TZ5qAr1d8Lsgk0KqzXmhrc4+yxFNj+FWQSKaAoVaS4U5tTI9LJXazBJ9h3+Xq6j+Wma9dvc2rBzWgN/gyn68uoy3P8RZI9MjxB2EUXqQyhhIuH5Tuh6B6uo4kS0RDnNQ2/b94opFS60z7Imfj0QxFo4vDPBwEzK6815nNxKd0zNK2psFKAjU8RQdRiFIifidXYLrOu6akPtQnvKc2SB4fKtQ43Ze8exEg0j4xJkj60Z/88ytuk/AqFTlkf6yEZHcFefEUXHJ8Pf3MpV8MZ1f9gRyThJ1KaY2dCiFZYeVgESX/iRGVxy5lsgcxnN9CH7RUMPylZJA+qPRqMLZsY11SNt4Xwinq6LYmxDWUwrB7curqvUeA4qhAQeiFelDI65gI/8SfEGY5dRe8Wm0QRm0+GtArfW+iruQqvtSNt/nkvz4y/ojCSMFFVehzrjdiL/RrGDiytcY4WctYkEeBF9a21LhmrDitk1Dgcph2k3q+kEab5aEO2/hgIIC1FfpWFH0PPcIwA/+NPYyr2DgyjWCF7PPHYkwrPL+HCUCPVOTCr96qO6NUmfkbCx/eUpb4erqsjafA6y8LIJ7xk1sSqcH6OcGnt1eWQWHsr9Ojmfo/1O52YeQFngbUyXOZ5nXN72Xd5PHz0s4jpJ4OKfkGQ3QOFgNIYv3upgzaroy10kqeIbtbggdLFdqzt6QK6h3qGdY9IY2vJ2h0jWwDt+pnMx2E0S+lMQQWrNWWNr8kDK0Ii8mqslyRLV+DjNCr7dRKNt6dUg17wOaak8xxUG1rNiJ7ZnsgkeQS6D2P2hQw1GPaGgl6UlQLkR/RCxGPt9otIQ3W0CoFiWRxj/Sf0GEih9YuXlTGK2gdLJ4I7HSsmd1GCb95pOr2hRbvtnAMQZwrhNdlxEZ9Nh5DX5zWHXF+q
+ xmP57Vga
+ ZHNOFTlMQ/6+bjJoqUeoWgf14dC9ec034POaLmgEbGpxXEEwk3Htx47LcTfZCJ8QteKr2RRHVCatRW/yi6vpXGx9juvDbiLCxI7rDTn+AOJriOuGxV/dQJWQQaUVaxRhvlTT6sjerxDX0JHJP7ZBCxAAtloTMkMuHe3g9bzoZL+fILABxm12BH3WofSM1Pu6UegOhlIpiR7grncYaHA5LY2+zdSruRhjmLyQuNPCOCc3WR+SNNGM4VVoKu/kBMvt7GjqSM18t41uTa93bxHYHThdP53JJG9IgfVDp8hIfvvvFdyuXVj6jVnCQXeDC7yNQBv4P7AF/dQsbqif2TWn5CLt0FS0fiHvUrog9X9l6h1kbCGdpR0yGRv8zObgCg6IBljp6K+H4iIyaRVQhN0FuicmAEnumhJXlhSA3qwCJ/9by25yupDQumnHwfJHtINanqWADWsXjDAi+y5y5QXjzeT1EvYY+X73dIhXFoG9n+ud6+tB0uRuvGStSJeRRkoeiaJ1nw2dOPAOg+NU9/2L93tGPkqNypT75ISLvYMiOFMkvG9MXU6GD+R0D7/N31BMZyl/Q1xf/Fm42U8BwsP7namz2jO0l8mCSLNm1/kzC5WPDU2AC7ErzqN53YaN+9EfdcDy8e2N/iI3dM0PUKg6OJ7KBp3mPhVd4kNn8vQrpbT6eU6VMEtTwPtGlgfYMLTuOwL33
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,53 +174,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Apply the recoverable per-CPU address handling to read and write
+operations so they can remain preemptible across CPU migration.
+This avoids the preemption or interrupt masking required by the
+generic fallbacks.
 
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+---
+ arch/riscv/include/asm/percpu.h | 66 +++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
-On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
-> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
-> the rest of the range. Consequently, the exit of the task can be delayed
-> for a while for a large range.
-> 
-> Let's fix it by checking for a fatal signal before each PMD, simply
-> breaking out of the loop. User space will never see the return value,
-> so no need to return -EINTR.
-> 
-> This has low urgency, as it only delays the exit of the task. No need to
-> CC stable.
-> 
-> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-
-Reviewed-by: Dev Jain <dev.jain@arm.com>
-
-
->  mm/khugepaged.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index 091e4136ba037..0495fb1a9e31c 100644
-> --- a/mm/khugepaged.c
-> +++ b/mm/khugepaged.c
-> @@ -4,6 +4,7 @@
->  #include <linux/mm.h>
->  #include <linux/sched.h>
->  #include <linux/sched/mm.h>
-> +#include <linux/sched/signal.h>
->  #include <linux/mmu_notifier.h>
->  #include <linux/rmap.h>
->  #include <linux/swap.h>
-> @@ -3372,6 +3373,9 @@ int madvise_collapse(struct vm_area_struct *vma, unsigned long start,
->  	for (addr = hstart; addr < hend; addr += HPAGE_PMD_SIZE) {
->  		enum scan_result result = SCAN_FAIL;
->  
-> +		if (fatal_signal_pending(current))
-> +			break;
-> +
->  		if (mmap_unlocked) {
->  			cond_resched();
->  			mmap_read_lock(mm);
-> 
-
+diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
+index a5ceedc934b54..cd88618889494 100644
+--- a/arch/riscv/include/asm/percpu.h
++++ b/arch/riscv/include/asm/percpu.h
+@@ -176,7 +176,73 @@ __percpu_##name##_amo_case_##sz(void __percpu *pcp, unsigned long val)	\
+ 	(TYPEOF_UNQUAL(*__pcp_ptr))op(__pcp_ptr, ##args);		\
+ })
+ 
++#define PERCPU_RW_OPS(load, store, sz)					\
++static __always_inline unsigned long					\
++__percpu_read_##sz(const void __percpu *pcp)				\
++{									\
++	__PCPU_OP_CONTEXT();						\
++	unsigned long val;						\
++									\
++	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
++		load " %[val], 0(%[addr])\n"				\
++		__PCPU_GPRS_END("%[gprs]")				\
++		: [gprs] "=m" (__ti->pcpu_gprs),			\
++		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
++		  [val] "=&r" (val)					\
++		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
++		  [pcp] "r" (pcp)					\
++		: "memory");						\
++									\
++	return (u##sz)val;						\
++}									\
++									\
++static __always_inline void __percpu_write_##sz(void __percpu *pcp,	\
++				       unsigned long val)		\
++{									\
++	__PCPU_OP_CONTEXT();						\
++									\
++	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
++		store " %[val], 0(%[addr])\n"				\
++		__PCPU_GPRS_END("%[gprs]")				\
++		: [gprs] "=m" (__ti->pcpu_gprs),			\
++		  [off] "=&r" (__off), [addr] "=&r" (__addr)		\
++		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
++		  [pcp] "r" (pcp), [val] "r" ((u##sz)val)		\
++		: "memory");						\
++}
++
++PERCPU_RW_OPS("lbu", "sb", 8)
++PERCPU_RW_OPS("lhu", "sh", 16)
++
++#ifdef CONFIG_64BIT
++PERCPU_RW_OPS("lwu", "sw", 32)
++PERCPU_RW_OPS("ld", "sd", 64)
++#else
++PERCPU_RW_OPS("lw", "sw", 32)
++#endif
++
++#define this_cpu_read_1(pcp)	_pcp_wrap_return(__percpu_read_8, pcp)
++#define this_cpu_read_2(pcp)	_pcp_wrap_return(__percpu_read_16, pcp)
++#define this_cpu_read_4(pcp)	_pcp_wrap_return(__percpu_read_32, pcp)
++
++#ifdef CONFIG_64BIT
++#define this_cpu_read_8(pcp)	_pcp_wrap_return(__percpu_read_64, pcp)
++#endif
++
++#define this_cpu_write_1(pcp, val)					\
++	_pcp_wrap(__percpu_write_8, pcp, (unsigned long)(val))
++#define this_cpu_write_2(pcp, val)					\
++	_pcp_wrap(__percpu_write_16, pcp, (unsigned long)(val))
++#define this_cpu_write_4(pcp, val)					\
++	_pcp_wrap(__percpu_write_32, pcp, (unsigned long)(val))
++
++#ifdef CONFIG_64BIT
++#define this_cpu_write_8(pcp, val)					\
++	_pcp_wrap(__percpu_write_64, pcp, (unsigned long)(val))
++#endif
++
+ #undef __PERCPU_AMO
++#undef PERCPU_RW_OPS
+ #undef __PERCPU_AMO_OP_CASE
+ #undef __PCPU_AMO_OPTION
+ #undef __PCPU_AMO_OPTION_END
 
