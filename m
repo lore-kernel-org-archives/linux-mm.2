@@ -1,62 +1,63 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39A2F606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41FB0606A330
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 18:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uQHXzsHI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jUgvx13p
 Received: by kanga.kvack.org (Postfix)
-	id 56FB56B00EF; Thu,  3 Dec 2026 13:13:31 -0500 (EST)
+	id 4AAF86B05B2; Thu,  3 Dec 2026 13:13:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4F89F6B05B2; Thu,  3 Dec 2026 13:13:31 -0500 (EST)
+	id 45B8C6B05B6; Thu,  3 Dec 2026 13:13:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3E7116B05B6; Thu,  3 Dec 2026 13:13:31 -0500 (EST)
+	id 3234E6B05B7; Thu,  3 Dec 2026 13:13:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0CBDF6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:13:31 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9748F160435
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:13:30 +0000 (UTC)
-X-FDA: 85503469380.25.E1B2089
-Received: from mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 57D5420009
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:13:28 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=uQHXzsHI;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.40 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 02E7B6B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:13:34 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 887808074D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:13:34 +0000 (UTC)
+X-FDA: 85503469548.23.1B95890
+Received: from mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 5A5D840005
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 18:13:32 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=jUgvx13p;
+	spf=pass (imf17.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.43 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796321608;
-	b=jSVOmXd4FQIXlePza+H9q2HkrNvAbC0KU1uknmWQYxgrYChPaoWTI99UbPzqocckVhxxAd
-	ec5BziW+iriXNvuGI25Yd1Uky/ghjGjgMJObQL6kCzFpoqqHKol31lexJCMU6N+U1Vircx
-	I+54CGRScsMkqssFaAuqadNgH3orB3c=
+	t=1796321612;
+	b=3fV25RKq29dyK9bU0/O9vLXPdDOw/3d/5p/FsniCaog2BOG6k1o3sd5gk+KbZMnFhmktb/
+	inuwaxxOw6c7UWA/FAp6o72qElqERHpCo8dqcbPiLuQNi4GG/Iksabokp25nFLADtd8YRA
+	Jyhi/StX3W84fdc+0DJQWIwebDmc6wA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796321608;
+	s=arc-20220608; t=1796321612;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=Ix9AXq/rXrihISjXoEENytqrkAPuNq5hXmwI2V2wXog=;
-	b=EzFyfZXaSnvQroFE8jJ3BOIDhw1BJEVgr40+ppN7hjeLu933XvHyOHrTUMb1M+UM9PWKRY
-	6Ki6YPCpnL+nBliz/Og9/gNEzGBZjX6H3JxsqFHwjoN52/v/UwSuLveq23TSE3gd11Pql1
-	sUV4rLJZGG7w+PRCn6HFTCL3TcfRpYE=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=lmSHKWhRzCztRSkdv7mD3ZIaiwQWXSY7mqqyFxRw6uw=;
+	b=rCeqxGXH7gRJv3XAZ9WMkHxWzdVeP2JzW6UCUXJ+eRwvbLMJi494Sm5wpw9mQATEJ9wc9u
+	a4rDDK3CRoTs7Nl5BdZpLpgGA1UvpvBS22QJmR0BHUb0BWYUgKCVobI12B2kr89M5db+b+
+	kq80mgdrbuZOD6sT68NpO9nUHrZrOvg=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=uQHXzsHI;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.40 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+	imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=jUgvx13p;
+	spf=pass (imf17.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.43 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=BmpT+u0SW1azQzNG9SIVgQUyxDBDcim8oBuw2npUA/M=;
+DKIM-Signature: a=rsa-sha256; bh=lQKzhwSpne0ZPtJIFGwy4XQ+d5GI0pwiHaRNWTBcf3M=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796321606; v=1; x=1796926406;
- b=uQHXzsHIO0kH787Fv5vQLlx9Z1UpLY3BXuQJlhwP2hmIVxcY44vMYL5mAZmYvVlwUlazsj1w
- Hs8SfHNqh+JfoJP4Q9iJCWkNca47pPic+H1aakdDBhhkkrNkgnWlMTXlMpdI6IZBPm76ui4As6I
- fyhNb7OdBerZZnakrdndynxQ=
+ t=1796321611; v=1; x=1796926411;
+ b=jUgvx13pDwwf5J/7i3lahaF4x+Dd2T5JUv9tdCLQm5O1jZL4vbD7oG6FYLNGPPzLdomyF4AD
+ dDiPUPO3APvWZdoVxO/xXpY5HoTdrB3fqrvsEQ7iFvRv/ywyj4y2eE1FJ1QEbL4NL7QWOVsbR5+
+ 4IRLQOKzi+OK3p/BWVStf/dk=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id d93e974bfc8657fd;
-	Thu, 03 Dec 2026 18:13:26 +0000
-X-Mizu-Trace-ID: d93e974bfc8657fd
+Received: by mta10.migadu.com with ESMTPS id 86c44747a1fc78d8;
+	Thu, 03 Dec 2026 18:13:30 +0000
+X-Mizu-Trace-ID: 86c44747a1fc78d8
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -75,27 +76,28 @@ Cc: akpm@linux-foundation.org,
 	baolin.wang@linux.alibaba.com,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v2 00/32] mm, swap: extendable swap devices (xswap phases II-IV)
-Date: Fri,  4 Dec 2026 02:12:47 +0800
-Message-ID: <20261203181319.901844-1-baoquan.he@linux.dev>
+Subject: [PATCH v2 01/32] mm, swap: prepare the swap IO path for xswap backends
+Date: Fri,  4 Dec 2026 02:12:48 +0800
+Message-ID: <20261203181319.901844-2-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261203181319.901844-1-baoquan.he@linux.dev>
+References: <20261203181319.901844-1-baoquan.he@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-type: text/plain
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
-X-Rspamd-Queue-Id: 57D5420009
-X-Stat-Signature: ic3h4ni77gxncshgc14w5ui4hc73q6nt
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	TVD_PH_BODY_ACCOUNTS_PRE,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 6d3oeu53esrpr677i7a4bye7g837jjqh
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 5A5D840005
 X-Rspam-User:
-X-HE-Tag: 1796321608-401500
-X-HE-Meta: U2FsdGVkX1/WIc4XpdrJZ60YCv5aoXwv17VlCDgWIe/bXmNJY4+RqxYys67eEnRL1KojMjG71tLj9OMRXiYHS16pWo+tqKblXB/Au42AYlZSoZMHJzimmOs1YcQiHR3QBMkZo3RFf9mWn4lGr0M6N+ViQ4HScNYm1zN89k6d7NXqXItHyfK4nhFd+z2/vTQjM8Kw4wgc2TSre5QjFPAixYhblQ/NKblZuSFJpe5UUkLrsiRSSDbgfO3twlmwnl1CYzK8BvkZ8VEhr3UIXdTicPRwytEFkq9INBcLqJFOI5I0VAtAN6JT8cbtu8zDTeKrbBjyDLIVkCSAbgKBoT+e8YhkN0699GbiNAmU/pdQptPL+XdJ5yndSoDrQ82CXiMjBxqA7vNOSvDM49UTRQNI4zI59nKcsQqLEAwBfjmpngUbjuCbr7SZmuHCmez9L885sMUPg9cwAw14SzXXefZ9vYxwHSgtDI+7Osn6SyiBBt2+7zu3bnpTZ2uCteYkNVUmAZ9eM+S4644/US86lpuqtJcNPUQTZNmAsK+Gd2FQ7uYKUDDS3xVs5I6vnGF+hFiJ4O7fd7+NmsxCUptL+ZgHZWpFIksKmF9RpMbrXQ5JGXhvdg7rCkEtsVT9ocmWbCE+V8H18OaoelgddUmpIxVJpj0P8ZRZpdj+RdfOBwN67bMRuMpV0eyuDnpLJw5eCku7/oIiLB6ibp+O3GPWQmFmtUAinFJV288oepw/TdL0wm4b8o4MesMWyhrxJQYngAqcHrDIneplCf7VxNoJiRuQb4AHDlgTiMXfmdBTjgaEkWBGGSnDSTrcK1HWbUvIkiERuWz/I1y7nDhppgCPOqG1s62OVPskWkD8duY8MZ85eVVVSb4uu6Unr68SBVCTnZRWU9k4ijAGDoxnWTVLDFewIHQmNeq1DtlkgpVEUuW+TwwcPfFxT4tGZ6iH5K4saO045aCKbLbiOO8dMb+3I+r
- D8VqtHRw
- 6BklQeh9pzkZwJqwEgoDc/LQTQdlKRj6X8auhTIHMcDL+THt8kpqmk/37iAnUCikG+zxK+BcKzUlEF352RDb13dvB3speiKrhXv10oBETK9GdHxVNLnK3us+/8BaEeyzeVqHpg/X8drP3yeHwwJvRUbNgMgQghHJ9MiYP4DjaJ9ZJRochvx9buCZYkC3YxZYuQzBHVCZZYsTCQYYNQ2rMcgEJZDVNffYrcQE4C26GtzLrNX9qawrkBA3J03+7U3t71uNyucMPUhBN7Xlbs7Idjqleo0d932jmadntc286L6/LSuWM7YgMSNqV4EwNp7Ep6Kta2CijzSmwbi/FFJWABZc2QwhosJMk90qNa+llUwQo+3FzHwlBwmYv1kwlhowKnIoaWzASzLEHkMwizoS/UrF0Rf8YHAmbb5xqB2vMmjICGCSX8RPdflJiE7J1kBDkY8ZOoFvAn/AVKxAnQ9KaNhywAjK4KdVgbekXocA584rpyXg=
+X-HE-Tag: 1796321612-765320
+X-HE-Meta: U2FsdGVkX1/iSN0w8Q3GCipqf+E49cCXPxVdzSAm6XsYgLbNTwmJH7UFG60Mu7jMIlaVf+BSrdyNKCEV3RMvJEnDwllXIN3kJH1QreL3PSjVFQGbULspfxqOomBrb31j0Y56wYuWdqGenchJclTUHtOH1Ebd5eTy9SIxZvF1FoTGl+v/LTarfD8j7v8XMkcjq/5+9/Uu1kFh2Ee4I6hpI0jaCwfSUBkiu55VBCwOiQ0Ss881wLJZDS8i5+VbAPMzE3gUPxiQrNN659hIxbyRPA5cOZJHM4eh2mSje3oX3yEr1Ui+D6b8NQYh5lYgAipovFEE461hlCPCXVSZMpV4GE16kJrPZnaCHb9Tq6sYYmihn4kK67nCF4g9bWlULqlHfttdkZrOlytTIetpu7mz+gjiKPCfSODb5mLXlzhB6UnI2FVrON1Ipu1bvgATKFd1DeVYty45Vkznsg3CemNhJRJylp0efh8OgwVN5kHuR7Qv4B80cT++FA8utTzmAJQAYBBXCx0DD0talzOZCoSxZQ/clIfH/O/H3Luvp0rmQ/yhowkBZ+yuwbrNK9ht7hPCcz0dUAtvs9bhF1LSHsfnM0x0gs0vLBIqBIys+g/kXkIaYPrG37vM3u4eYdpn8jppbEU0uep/bl7vfSleqWVz00OseKi12VWBd2TNqSErvuivoAcJjLBhoNSLnIx3PxKCVmt4YUV80Jik0Q7x3iDsAhrX31RAf04fGWRrJuKDYD7+SuGFFg+sHIa4efg1GOU8FKPFpMefbb8iDt1WfQUEjGqJH8idF4pP9kLX76bGRbgdeZfH+MgJQg2O9rctq7I5qmmLXeWpRUjAIWVLxyL+ie9XnUVJr+iuMRo51JrOlqO9T1YX9tYg+zu/Zd/iQ8Xo2QdknXqa6CyfYbqgBjN3TZ2/pQ8s8azaPCvMDypwbGVzqd0tj4kOTfWEWwWgQ5f6SM24toQeA7lUS7irp1a
+ It2IvjXM
+ QwvSJZbytUYFrpX4Wma1JbWRGu6WjNRKdwm8Vi0F300J4rlEsc/zPDxmchF4N4oG4vUr0XJHVP0C0V8UV1eXS8bqJ37wMv0BZLr4WDMRnZc/zFGBsTRHIdRBUZTAhUuhunfO+gm4cgDZL2XTZAPr41kCXIJcKbDy8JFwKd0Om3IrMmNwH8lMaQbhBxKeb7BNY1yELbkewyfTJN5id9aG6QIL9MT1Y04+IVvViD2yP2gSltiFicRZ7mUiebDuUfKauHY8UDYvq3pD0j+aMstfW8Rr9U4SwsAltPj+Cchbg/lvRmcFqeWxecqhtuqw8Ndfx6hYT1W/lDpvnsbO3CuwYAbZJW2JEwIP3XtXZzOA7DpFMdvLu2awbUXMwFsKefm405Y3/RmvGnUpVbxmNWTglTkQPi1Jf3BywgNIk2S0bIqp0LKZPdpvbBKW6mpR+gNvkDDU8FpdorwfUT4EnOypXaOuLFg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,208 +106,304 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Baoquan He <hebaoquan@kylinos.cn>
+From: Nhat Pham <nphamcs@gmail.com>
 
-This is the second part of the xswap series. Phase I, posted
-separately, added the file-less swap device: a sparse swap address
-space that grows on demand, with the data stored in zswap. This part
-gives the device a physical backend, accounts the swap that really
-reaches a device, and unifies the per-slot backend records. It applies
-on top of the phase I series.
+An xswap folio is written to a physical device, but stays in the swap
+cache of its own xswap entry, so folio->swap no longer says where the IO
+goes.
 
-Phase II (patches 1-17): a physical backend for xswap slots
------------------------------------------------------------
-A zswap-only slot has one copy: when zswap evicts or refuses the page,
-the data is gone. A slot can now be written to a contiguous range of
-physical swap slots on a real swap device. The xswap slot stays the
-identity, and the physical slots are tagged with their owning xswap
-entry, so writeback, readback and rebuild can find each other.
+The batched swap IO path takes the bio sector from folio->swap, which for
+such a folio resolves the xswap device. That device has no bdev and no
+extents, so the IO is set up wrong.
 
-zswap eviction now has a destination, and a refused store falls back to
-a real device instead of leaving the page resident. A cache-only entry
-releases its physical range early. A large xswap folio is accepted only
-when a contiguous physical range can back it, and is read back with one
-I/O; otherwise reclaim is asked to split the folio. THP swapin is
-enabled for entries whose whole range is contiguous on one device.
-A backend that requires NOFS is skipped when the caller may not enter
-the filesystem.
+Pass the entry explicitly instead: __swap_writeout(), swap_add_folio()
+and swap_ops->can_merge() take it as a parameter, and swap_iocb records
+the first entry of each batch. The merge check, the bio sector and the
+completion path all use it.
 
-This partially refers to Nhat's vswap-v4 series: patch 1 is consistent
-with his patch 3, patch 18/19/20/21 are from his patch 8. Tagging a swap
-table entry with its owning xswap entry, releasing the physical range of
-a cache-only entry, and enabling THP swapin, the principle is similar,
-but the implementation is not, because the underlying data structures
-differ, add Nhat's Co-developed-by.
+Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
+---
+ include/linux/swap.h     |  1 +
+ include/linux/swap_ops.h |  9 +++---
+ mm/page_io.c             | 59 ++++++++++++++++++++--------------------
+ mm/swap.h                |  3 +-
+ mm/swapfile.c            | 13 +++++++++
+ mm/zswap.c               |  2 +-
+ 6 files changed, 51 insertions(+), 36 deletions(-)
 
-
-Phase III (patches 18-26): swap accounting
-------------------------------------------
-An xswap entry is recorded with its owner at allocation, but the swap
-charge is taken only when the entry gets a physical backend slot, and
-given back with it. memory.swap.current therefore matches the backend
-device's Used page for page. A zswap-only entry is not charged: the
-compressed pool is already charged as memory, and charging it as swap
-would count it twice. memory.swap.max=0 still permits swapout through
-zswap. cgroup v1 keeps memsw on the slot, so xswap must not touch memsw
-when it uncharges the backing.
-
-Phase IV (patches 27-32): per-slot backend records
---------------------------------------------------
-Every swap device keeps a per-cluster backend table, allocated on
-demand: 512 words, one per slot. A word is either a zswap entry pointer
-(low bit 1) or a physical backend entry (low bit 0); zero means no
-record. zswap entries are indexed here instead of a per-type xarray,
-so a lookup is O(1) by cluster. Reads take no cluster lock; the table
-is allocated before the first record is published. A folio's slots or
-a cluster's free batch are released with one range walk. The xswap
-specific hooks run only on xswap devices.
-
-Design notes
-------------
-
-An xswap slot is still a swap entry: the physical backend is a range of
-slots on the real device, not a separate address space. The reverse map
-is kept on the physical slot, so the physical device's reclaim scanner
-can find the owner without walking the xswap cluster array. The owner
-is published before the reverse map, and a stale range is dropped before
-it is reused.
-
-Testing
--------
-
-QEMU KVM guest, 8G RAM, booted with xswap.max=10G. The complete
-46-patch queue was built and booted on 1a7610248a38:
-
-  - functional matrix: 30 checks passed, 0 failed; the overcommit case
-    was run separately with vm.overcommit_memory=2 (8.15G RAM,
-    overcommit_ratio 50, CommitLimit 14.56G, Committed_AS 4.65G, a
-    10.49G device) and passed
-  - swapoff xswap and swapoff -a, including destroying with 1,075,128 kB
-    of live pages
-  - 2000 create/destroy cycles: no per-cluster state is leaked (largest
-    slab growth 196 objects)
-  - a cgroup that cannot zswap gets no xswap slot
-  - the vmallocinfo-reader stress with the grow test is clean
-  - dmesg is clean except for the memcg OOM kill that the cgroup gate
-    test asks for
-
-The backend-specific tests were run on the previous base; the rebase to
-1a7610248a38 is patch-identical (range-diff reports no change), so the
-results carry over:
-
-  - backend readback: every byte still holds the pattern (1.57M pages)
-  - writeback + destroy: 3 cycles, the backend returns to 0 every time
-  - THP swapin: 570,880 pages read back
-  - shmem and split fallback: PASS
-  - memcg charge P1-P6: ALL PASS
-  - limit and race tests: PASS
-
-Performance
------------
-
-The phase II backend is about capacity, not pageout speed. With the
-complete queue on an earlier mm-new snapshot:
-
-  - 128 GiB MADV_PAGEOUT, 144 threads, interleaved NUMA: 87,540 vs
-    87,015 instructions per swapped page (-0.6%), 3,296 vs 3,304 MB/s,
-    about 40 seconds of pageout on both. The difference is within the
-    run-to-run spread.
-  - usemem 64G in a 48G cgroup: with both kernels keeping the data in
-    zswap, the median was 151.8 s (base) vs 145.2 s (xswap). That 4.3%
-    difference is smaller than the run-to-run spread.
-  - kbench, 1G memcg, 40 jobs, THP off, no writeback: median 225.58 s
-    vs 225.21 s, total CPU 5657.9 s vs 5580.8 s, peak RSS 867 vs 863
-    MiB, zswap peak 193 vs 227 MiB. This run measures the slot array
-    and the zswap frontend; the backend is not used with writeback off.
-
-Limitations
------------
-
-A large folio needs a contiguous physical range. If the range cannot be
-allocated, the folio is split; a zswap-backed or mixed large folio is
-read back at a smaller order. THP swapin is only used when the whole
-range is contiguous on one device. Writeback needs a real swap device;
-xswap-only capacity is still the zswap pool.
-
-xswap.max=max reserves a large vmalloc range for the cluster_info
-array. The per-type zswap tree of phase I is gone in this series: zswap
-entries are indexed in the per-cluster backend table (phase IV). The
-overcommit semantics for the swap address space are still open, as
-described in the phase I posting. Runtime shrink is phase V and is not
-part of this series.
-
-This series depends on the phase I series ([PATCH v8 00/14]); apply
-phase I first. The base is 1a7610248a38 (mm-new, 7.4.0-rc4); the phase
-I tip is 779bedee9865 and this series ends at 3722b1e2daa3.
-
-History:
-======
-[PATCH 00/12] mm, swap: give xswap a physical backend (xswap phase II)
-https://lore.kernel.org/all/20261003005900.909710-1-hebaoquan@kylinos.cn/T/#u
-
-[PATCH 0/6] mm, swap: charge xswap for physical backing (xswap phase III)
-https://lore.kernel.org/all/20261003011111.1003090-1-hebaoquan@kylinos.cn/T/#u
-
-The entire xswap code can be found here:
-====
-https://github.com/baoquan-he/linux.git xswap-v8
-
-Baoquan He (27):
-  mm, swap: tag a swap table entry with its owning xswap entry
-  mm, swap: prepare the folio-less allocation path for xswap
-  mm, swap: add a physical backend for xswap slots
-  mm, swap: support swapoff of an xswap physical backend
-  mm, swap: use the xswap physical backend
-  mm, swap: fall back to disk when zswap refuses an xswap page
-  mm, swap: reclaim physical slots backing cache-only xswap entries
-  mm, swap: drop swap_folio_sector()
-  mm, swap: drop a stale xswap physical slot range before reallocating
-  mm, swap: publish the xswap backend owner before its reverse map
-  mm, swap: skip a NOFS backend for xswap physical writeback
-  mm, swap: pass the folio order through the swap slot allocator
-  mm, swap: allocate a multi-slot range without a folio
-  mm, swap: pass the folio order to the xswap physical backend
-  mm, swap: enable large xswap folios with a contiguous physical slot
-    range
-  mm, swap: enable THP swapin for xswap entries
-  mm, swap: do not retake the cluster lock when uncharging an xswap slot
-  mm, swap: uncharge an xswap backend where its record is cleared
-  mm, swap: account xswap backends for cgroup v1
-  mm, swap: drop a refused xswap backend slot range directly
-  mm, swap: route xswap by the zswap eligibility without flushing
-  mm, swap: keep a per-cluster backend record for every swap device
-  mm, swap: encode the per-slot backend record
-  mm, swap: add accessors for the backend record
-  mm, zswap: index entries in the swap device's backend table
-  mm, swap: release a range of backend handles at once
-  mm, swap: only run the xswap backend hooks on xswap devices
-
-Nhat Pham (5):
-  mm, swap: prepare the swap IO path for xswap backends
-  mm, swap: split the swap memcg charge helpers
-  mm, swap: do not charge zswap-backed xswap entries
-  mm, swap: charge an xswap entry when it gets physical backing
-  mm, swap: don't gate xswap on the physical swap free count
-
- .../admin-guide/cgroup-v1/memcg_test.rst      |    2 +-
- Documentation/admin-guide/mm/zswap.rst        |   12 +
- include/linux/memcontrol.h                    |    6 +
- include/linux/swap.h                          |   74 +-
- include/linux/swap_ops.h                      |   11 +-
- include/linux/zswap.h                         |   15 +-
- mm/memcontrol-v1.c                            |    3 +-
- mm/memcontrol.c                               |  170 +-
- mm/memory.c                                   |   25 +-
- mm/page_io.c                                  |  119 +-
- mm/shmem.c                                    |    2 +-
- mm/swap.h                                     |   52 +-
- mm/swap_state.c                               |    9 +
- mm/swap_table.h                               |   92 +-
- mm/swapfile.c                                 | 1567 ++++++++++++++---
- mm/vmscan.c                                   |   48 +-
- mm/zswap.c                                    |  258 ++-
- 17 files changed, 2008 insertions(+), 457 deletions(-)
-
+diff --git a/include/linux/swap.h b/include/linux/swap.h
+index 7979b56e5224..0c13f2c620e7 100644
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -415,6 +415,7 @@ extern bool swap_entry_swapped(struct swap_info_struct *si, swp_entry_t entry);
+ extern int swp_swapcount(swp_entry_t entry);
+ extern struct swap_info_struct *get_swap_device(swp_entry_t entry);
+ sector_t swap_folio_sector(struct folio *folio);
++sector_t swap_entry_sector(swp_entry_t entry);
+ 
+ /*
+  * If there is an existing swap slot reference (swap entry) and the caller
+diff --git a/include/linux/swap_ops.h b/include/linux/swap_ops.h
+index d57b95931cd9..58100dfac056 100644
+--- a/include/linux/swap_ops.h
++++ b/include/linux/swap_ops.h
+@@ -10,6 +10,7 @@ struct swap_iocb {
+ 		struct bio	bio;
+ 	};
+ 	struct bio_vec		bvecs[SWAP_CLUSTER_MAX];
++	swp_entry_t		entry;	/* First entry of the batch */
+ 	int			nr_bvecs;
+ 	int			len;
+ };
+@@ -40,15 +41,15 @@ struct swap_io_ctx {
+ struct swap_ops {
+ 	unsigned int		flags;
+ 
+-	bool (*can_merge)(struct folio *folio, struct folio *prev_folio,
+-			size_t prev_folio_size, int rw);
++	bool (*can_merge)(struct folio *folio, swp_entry_t entry,
++			  struct swap_iocb *sio, int rw);
+ 	void (*submit_write)(struct swap_io_ctx *ctx);
+ 	void (*submit_read)(struct swap_io_ctx *ctx);
+ };
+ 
+ void swap_fs_prepare_rw(struct swap_io_ctx *ctx, int rw, struct iov_iter *iter);
+-bool swap_fs_can_merge(struct folio *folio, struct folio *prev_folio,
+-		size_t prev_folio_size, int rw);
++bool swap_fs_can_merge(struct folio *folio, swp_entry_t entry,
++		       struct swap_iocb *sio, int rw);
+ int swap_fs_activate(struct swap_info_struct *sis, const struct swap_ops *ops);
+ 
+ #endif /* _MM_SWAP_OPS_H */
+diff --git a/mm/page_io.c b/mm/page_io.c
+index 54bdeab13641..2bc3b46e5529 100644
+--- a/mm/page_io.c
++++ b/mm/page_io.c
+@@ -265,7 +265,7 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
+ 		return AOP_WRITEPAGE_ACTIVATE;
+ 	}
+ 
+-	__swap_writeout(ctx, folio);
++	__swap_writeout(ctx, folio, folio->swap);
+ 	return 0;
+ out_unlock:
+ 	folio_unlock(folio);
+@@ -340,34 +340,33 @@ int sio_pool_init(void)
+ }
+ 
+ static bool swap_can_merge(struct swap_io_ctx *ctx, struct folio *folio,
+-		int rw)
++		swp_entry_t entry, int rw)
+ {
+-	struct swap_info_struct *sis = __swap_entry_to_info(folio->swap);
+-	struct bio_vec *last_bv = &ctx->sio->bvecs[ctx->sio->nr_bvecs - 1];
+-	struct folio *prev_folio = bvec_folio(last_bv);
+-	size_t prev_folio_size = folio_size(prev_folio);
++	struct swap_info_struct *sis = __swap_entry_to_info(entry);
+ 
+ 	if (ctx->sis != sis)
+ 		return false;
+-	return sis->ops->can_merge(folio, prev_folio, prev_folio_size, rw);
++	return sis->ops->can_merge(folio, entry, ctx->sio, rw);
+ }
+ 
+-static void swap_add_folio(struct swap_io_ctx *ctx, struct folio *folio, int rw)
++static void swap_add_folio(struct swap_io_ctx *ctx, struct folio *folio,
++			   swp_entry_t entry, int rw)
+ {
+-	struct swap_info_struct *sis = __swap_entry_to_info(folio->swap);
++	struct swap_info_struct *sis = __swap_entry_to_info(entry);
+ 	struct swap_iocb *sio = ctx->sio;
+ 
+ 	/*
+ 	 * Callers flush a batch this folio can't join before adding it,
+ 	 * see swap_read_folio() and __swap_writeout().
+ 	 */
+-	VM_WARN_ON_ONCE(sio && !swap_can_merge(ctx, folio, rw));
++	VM_WARN_ON_ONCE(sio && !swap_can_merge(ctx, folio, entry, rw));
+ 
+ 	if (!sio) {
+ 		ctx->sis = sis;
+ 		ctx->sio = sio = mempool_alloc(sio_pool, GFP_NOIO);
+ 		sio->nr_bvecs = 0;
+ 		sio->len = 0;
++		sio->entry = entry;
+ 	}
+ 	bvec_set_folio(&sio->bvecs[sio->nr_bvecs], folio, folio_size(folio), 0);
+ 	sio->len += folio_size(folio);
+@@ -388,7 +387,8 @@ static void swap_add_folio(struct swap_io_ctx *ctx, struct folio *folio, int rw)
+ 	}
+ }
+ 
+-void __swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
++void __swap_writeout(struct swap_io_ctx *ctx, struct folio *folio,
++		     swp_entry_t entry)
+ {
+ 	VM_BUG_ON_FOLIO(!folio_test_swapcache(folio), folio);
+ 
+@@ -410,9 +410,9 @@ void __swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
+ 	 * swap_read_folio(). But the write path opens no pressure window,
+ 	 * so there is nothing to order this against.
+ 	 */
+-	if (ctx->sio && !swap_can_merge(ctx, folio, WRITE))
++	if (ctx->sio && !swap_can_merge(ctx, folio, entry, WRITE))
+ 		swap_write_submit(ctx);
+-	swap_add_folio(ctx, folio, WRITE);
++	swap_add_folio(ctx, folio, entry, WRITE);
+ }
+ 
+ /*
+@@ -493,7 +493,7 @@ void swap_read_folio(struct swap_io_ctx *ctx, struct folio *folio)
+ 	 * window opens, so that each batch is billed for its own read
+ 	 * rather than for the next folio's lookup and decompression.
+ 	 */
+-	if (ctx->sio && !swap_can_merge(ctx, folio, READ))
++	if (ctx->sio && !swap_can_merge(ctx, folio, folio->swap, READ))
+ 		swap_read_submit(ctx);
+ 
+ 	/*
+@@ -531,7 +531,7 @@ void swap_read_folio(struct swap_io_ctx *ctx, struct folio *folio)
+ 
+ 	/* We have to read from slower devices. Increase zswap protection. */
+ 	zswap_folio_swapin(folio);
+-	swap_add_folio(ctx, folio, READ);
++	swap_add_folio(ctx, folio, folio->swap, READ);
+ 
+ 	/*
+ 	 * Synchronous devices do the whole read at submission time, submit
+@@ -563,8 +563,6 @@ static void swap_fs_write_complete(struct kiocb *iocb, long ret)
+ 	bool failed = ret != sio->len;
+ 
+ 	if (failed) {
+-		struct folio *folio = bvec_folio(&sio->bvecs[0]);
+-
+ 		/*
+ 		 * In the case of swap-over-nfs, this can be a temporary failure
+ 		 * if the system has limited memory for allocating transmit
+@@ -572,7 +570,7 @@ static void swap_fs_write_complete(struct kiocb *iocb, long ret)
+ 		 * folio_rotate_reclaimable but rate-limit the messages.
+ 		 */
+ 		pr_err_ratelimited("Write error %ld on dio swapfile (%llu)\n",
+-				   ret, swap_dev_pos(folio->swap));
++				   ret, swap_dev_pos(sio->entry));
+ 	}
+ 
+ 	swap_write_end(sio, failed);
+@@ -644,7 +642,7 @@ static void swap_bdev_submit_write(struct swap_io_ctx *ctx)
+ 	bio_init(bio, ctx->sis->bdev, sio->bvecs, ARRAY_SIZE(sio->bvecs),
+ 			REQ_OP_WRITE | REQ_SWAP);
+ 	bio->bi_iter.bi_size = sio->len;
+-	bio->bi_iter.bi_sector = swap_folio_sector(bio_first_folio_all(bio));
++	bio->bi_iter.bi_sector = swap_entry_sector(sio->entry);
+ 	bio_associate_blkg_from_folio(bio, bio_first_folio_all(bio));
+ 
+ 	if (ctx->sis->flags & SWP_SYNCHRONOUS_IO) {
+@@ -673,7 +671,7 @@ static void swap_bdev_submit_read(struct swap_io_ctx *ctx)
+ 	bio_init(bio, ctx->sis->bdev, sio->bvecs, ARRAY_SIZE(sio->bvecs),
+ 			REQ_OP_READ);
+ 	bio->bi_iter.bi_size = sio->len;
+-	bio->bi_iter.bi_sector = swap_folio_sector(bio_first_folio_all(bio));
++	bio->bi_iter.bi_sector = swap_entry_sector(sio->entry);
+ 
+ 	if (ctx->sis->flags & SWP_SYNCHRONOUS_IO) {
+ 		/*
+@@ -691,13 +689,15 @@ static void swap_bdev_submit_read(struct swap_io_ctx *ctx)
+ 	}
+ }
+ 
+-static bool swap_bdev_can_merge(struct folio *folio, struct folio *prev_folio,
+-		size_t prev_folio_size, int rw)
++static bool swap_bdev_can_merge(struct folio *folio, swp_entry_t entry,
++				struct swap_iocb *sio, int rw)
+ {
+-	if (swap_folio_sector(folio) !=
+-	    swap_folio_sector(prev_folio) + (prev_folio_size >> SECTOR_SHIFT))
++	if (swap_entry_sector(entry) !=
++	    swap_entry_sector(sio->entry) + (sio->len >> SECTOR_SHIFT))
+ 		return false;
+-	if (rw == WRITE && !folio_blkg_can_merge(folio, prev_folio))
++	if (rw == WRITE &&
++	    !folio_blkg_can_merge(folio,
++				  bvec_folio(&sio->bvecs[sio->nr_bvecs - 1])))
+ 		return false;
+ 	return true;
+ }
+@@ -713,7 +713,7 @@ void swap_fs_prepare_rw(struct swap_io_ctx *ctx, int rw, struct iov_iter *iter)
+ 	struct swap_iocb *sio = ctx->sio;
+ 
+ 	init_sync_kiocb(&sio->iocb, ctx->sis->swap_file);
+-	sio->iocb.ki_pos = swap_dev_pos(bvec_folio(&sio->bvecs[0])->swap);
++	sio->iocb.ki_pos = swap_dev_pos(sio->entry);
+ 	if (rw == WRITE)
+ 		sio->iocb.ki_complete = swap_fs_write_complete;
+ 	else
+@@ -724,11 +724,10 @@ void swap_fs_prepare_rw(struct swap_io_ctx *ctx, int rw, struct iov_iter *iter)
+ }
+ EXPORT_SYMBOL_GPL(swap_fs_prepare_rw);
+ 
+-bool swap_fs_can_merge(struct folio *folio, struct folio *prev_folio,
+-		size_t prev_folio_size, int rw)
++bool swap_fs_can_merge(struct folio *folio, swp_entry_t entry,
++		       struct swap_iocb *sio, int rw)
+ {
+-	return swap_dev_pos(folio->swap) ==
+-		swap_dev_pos(prev_folio->swap) + prev_folio_size;
++	return swap_dev_pos(entry) == swap_dev_pos(sio->entry) + sio->len;
+ }
+ EXPORT_SYMBOL_GPL(swap_fs_can_merge);
+ 
+diff --git a/mm/swap.h b/mm/swap.h
+index d488a69c2809..8979e8a7eb42 100644
+--- a/mm/swap.h
++++ b/mm/swap.h
+@@ -259,7 +259,8 @@ void swap_read_folio(struct swap_io_ctx *ctx, struct folio *folio);
+ void swap_read_submit(struct swap_io_ctx *ctx);
+ void swap_write_submit(struct swap_io_ctx *ctx);
+ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio);
+-void __swap_writeout(struct swap_io_ctx *ctx, struct folio *folio);
++void __swap_writeout(struct swap_io_ctx *ctx, struct folio *folio,
++		     swp_entry_t entry);
+ 
+ /* linux/mm/swap_state.c */
+ extern struct address_space swap_space __read_mostly;
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index c66b4bbc3af7..e15b20274dfb 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -504,6 +504,19 @@ sector_t swap_folio_sector(struct folio *folio)
+ 	return sector << (PAGE_SHIFT - 9);
+ }
+ 
++sector_t swap_entry_sector(swp_entry_t entry)
++{
++	struct swap_info_struct *sis = __swap_entry_to_info(entry);
++	struct swap_extent *se;
++	sector_t sector;
++	pgoff_t offset;
++
++	offset = swp_offset(entry);
++	se = offset_to_swap_extent(sis, offset);
++	sector = se->start_block + (offset - se->start_page);
++	return sector << (PAGE_SHIFT - 9);
++}
++
+ /*
+  * swap allocation tell device that a cluster of swap can now be discarded,
+  * to allow the swap device to optimize its wear-levelling.
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 52f350b2c452..b6a328ab787a 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1167,7 +1167,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	folio_put(folio);
+ 
+ 	/* start writeback */
+-	__swap_writeout(ctx, folio);
++	__swap_writeout(ctx, folio, folio->swap);
+ 
+ 	return 0;
+ 
 -- 
 2.54.0
 
