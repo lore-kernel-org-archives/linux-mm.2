@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FDF9606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35728606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wlo5/fuW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ia5SqHKP
 Received: by kanga.kvack.org (Postfix)
-	id 397866B05C0; Thu,  3 Dec 2026 04:28:45 -0500 (EST)
+	id DD16A6B05C1; Thu,  3 Dec 2026 04:28:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3481B6B05C1; Thu,  3 Dec 2026 04:28:45 -0500 (EST)
+	id DA8796B05C2; Thu,  3 Dec 2026 04:28:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 237046B05C2; Thu,  3 Dec 2026 04:28:45 -0500 (EST)
+	id CBE566B05C3; Thu,  3 Dec 2026 04:28:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 01F586B05C0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:28:44 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 265F5805E9
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:28:44 +0000 (UTC)
-X-FDA: 85502146968.22.5149AD7
-Received: from mta0.migadu.com (out-57.mta0.migadu.com [91.218.175.57])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 343C04000C
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:28:41 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="wlo5/fuW";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf07.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.57 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A30D86B05C1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:28:53 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 34C2A1C3E2F
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:28:53 +0000 (UTC)
+X-FDA: 85502147346.21.B55C0A6
+Received: from mta1.migadu.com (out-75.mta1.migadu.com [95.215.58.75])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 52109A000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:28:51 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=ia5SqHKP;
+	spf=pass (imf15.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.75 as permitted sender) smtp.mailfrom=hao.ge@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796290122;
-	b=ZtwFWewY0Heq5ejoef0BUIiQCAy/01bZ9CyLILaGPnMTWEN4SjimiVxG72yjYIcC+CTEOV
-	cWHafgJ3Q1NqHwhN//xU3znLaTOuGlRs9x35HX+wftQv7m0KVRvcdNx2F3IB7uuwYhQM6y
-	XttUjhbee4POcIWMdagWzouw5yCbKic=
+	t=1796290131;
+	b=2e+6lpN13cUnHUpnXAqjEsoWEUXZxJJA/plnstsub+MwoCGwO7tB3iGbjQQe5LOTDH7lyv
+	e1C/2+FOh4RLFAlYNNlcY7ERqeUwChHPT6d02bWdEUNVvB/Qvos2exjHG/6ZRqrC2iEy2b
+	AyMiqeVHNthseKEUw+UwDppAh2/H9eU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796290122;
+	s=arc-20220608; t=1796290131;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TUGebG2xUhsS6PTN+i5ma7fqv2JCkl6F12fJtYQotVs=;
-	b=NBEB/YdFr4QPs5plbHUuNUk63w9FLhgLd7NPFfFirNxDJXlUPkcb2wj0wlQW32Cahe4KG0
-	pXIhk4Sv/OodUyZ/YP3ctcxA+oohP4E0O/jyoITGdOgCyGsfNZ7qF+BrzSoN9h29jD6nbc
-	aFSJQ0mNjIGcwarpEt0qesJljPYltsw=
+	bh=mTW/HacUG/ALB8ZT4VWhSPYgMzPH7AeDgTKYM0DW15Q=;
+	b=bM9LPUIHJSoGfI4hDucM+kM8qcH+V0MHG48hj0s93AzTJ3a74y1tHBVBHq0tz7gEXHAHLH
+	fufCF/5KOq4NiUoduGMT0s6W0cQcdaDcYSH+0xJ19aLMvqlS254zfIenHc0Z3ZrU48njjD
+	StyZIC1Ei2deCBZd2UZv6QjvK2eKr+c=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="wlo5/fuW";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf07.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.57 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=ia5SqHKP;
+	spf=pass (imf15.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.75 as permitted sender) smtp.mailfrom=hao.ge@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=fQ+bHlTk5wGdbJNpqPjyCZNPBnVY/1hozgBmEt1zZtk=;
+DKIM-Signature: a=rsa-sha256; bh=AmgCxe8QUlM6Ibu6ZBb/pjUmsSGJRjxvkaNVlGN3oGk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290120; v=1; x=1796894920;
- b=wlo5/fuW8+slfE4tG2iMv2iQ81FC6FMNwdDJo9I5fnjH3kzjGuogUx38+hCtG0oI4p55VjB5
- BAgD9TSGqzCKggccZBsGm6hmFiCmAPkp4K9yZdBsLq4X0MLMZ3DuqkqQ6NbvIk7Z9EN4u6jJsSK
- wdc4WFYx4RRe137cKrTONmcw=
+ t=1796290130; v=1; x=1796894930;
+ b=ia5SqHKP7DP5YWl0ah6mNpgZlvhbtstdZgof2K0hpZizR5yUpm8X5Ynp8eCHUQOrC2xBA5mG
+ 8BWm/++g1PZIflhAc8/h/w1vbxE9ITIRFN56SLwfdICGcMvcUOyk2Cb+dPi2TKB+CSZIoEyZ7tt
+ LNdE9U5CJGmYK/xgdytI4G/M=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 27e72087f47e41ab;
-	Thu, 03 Dec 2026 09:28:40 +0000
-X-Mizu-Trace-ID: 27e72087f47e41ab
+Received: by smtp.migadu.com with ESMTPS id 1d12c3498238fd93;
+	Thu, 03 Dec 2026 09:28:49 +0000
+X-Mizu-Trace-ID: 1d12c3498238fd93
 X-Migadu-Flow: FLOW_OUT
 From: Hao Ge <hao.ge@linux.dev>
 To: Suren Baghdasaryan <surenb@google.com>,
@@ -81,27 +81,27 @@ Cc: linuxppc-dev@lists.ozlabs.org,
 	linux-mm@kvack.org,
 	Hao Ge <hao.ge@linux.dev>,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v6 07/10] mm/vmalloc: undo what a failed vmap_page_range() installed
-Date: Thu,  3 Dec 2026 17:27:25 +0800
-Message-Id: <20261203092728.157806-8-hao.ge@linux.dev>
+Subject: [PATCH v6 08/10] mm/vmalloc: undo what a failed __vmap_pages_range_noflush() installed
+Date: Thu,  3 Dec 2026 17:27:26 +0800
+Message-Id: <20261203092728.157806-9-hao.ge@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261203092728.157806-1-hao.ge@linux.dev>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 343C04000C
+X-Rspamd-Server: rspam08
+X-Rspam-User:
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: n3jzaqqygujuprhioi173oh4bmboqsho
-X-Rspam-User:
-X-HE-Tag: 1796290121-888201
-X-HE-Meta: U2FsdGVkX1+J3YQ4DhrR7Gxj7Z+3oLH19FnqQkygYX2cMNrcHWbGa439tD6VT9Tm1BewIGn68hC4rSnuO5TvX7KarmGdZf9UF7m1XJ2QKJcbqMhoz5M227nFhFVCBmXe2HOT+5tCa8V04Z91H08HD8qNGGIQqbyHnPW7ryBISVtQ9n+o2jyKQn56ygP4nD95GJlDSRbe7LJdY1o8877yui47GQfPPwpRm1gSgQ7z/ttgJCRSnOcEBKbdhzU08HUercXI3kmK/Pv+i4wbYizejp8H8RSUv+D/UmmHCMjN8tSO4mOpu8ZvWvsVrxrMVrw6O/bakDKnHN0UNr3Oj6C81WE0aDG1RsPEgbuNYxStPZBpSdk1/el7K/2X81zdBdeP8+O2p1WgFBC2R9it5h8PfeF+t8dkEO4e6NlWLKv5S58L8qpQ2nH+q8UDbvn0mK19xn75c5jy08X2cO3ogugQfCBBYJWjv+tYVtOvLX8fRgZujOI4hftnZ3TE+5uRf9KQqKPzIr/E22RTd50A/GMCFlceh3h17kR/Pk2wxGoS1ogkD8jZwJRuuc8NSTsh8zGzR+N2HRhWOCo4J+OS3hpqJKr430pGQU4KrDZkheD0k9pY5OBBgAr1M+ZDRhkji1c2A2XyvDbGGpZrC9HEdmcJv7mFwBanoNTqnhpRImXSmXuSxomEc+BznS/1kPzBuMJFV6fzmde2iAcGSZOZXH6sxHDr8ne1r3dj8ZPJiDPr9OiHPAYplRoHA8NRyvaYUdcvd+x0cJkTnQejQdpRmEuGTUBjDZRyCRSkN0FVh36zIsOpLKnRPsAFbIQSBKxv29MOycwKWUmg8RLOXKUDigRhgZDmim/MAjcZd2NooMnvQKsdvBM5MDw4M/lvaZCUOP+uXCex8eyvs3QXWyVF/2pEXA4FX55wTWu1uRRJurU1e4gxAjW2Q3z7PBm7zJwoZSU1mqF1UkMOe7jIheg5bBY
- 6+kjmPAy
- jlDh4DevDNlsYXbEdqk4hvVVnOLr+UZ2bqgjbqTo6iMOOmI0kPyG9zLY+OmRkv+W2XDqkxRK5mFF9L6W7sOTTOXFHJDoEX1lYW45iWWknec8AsCTXYW0/Tyffc3LWv3fgCYo0qAdK5uPXo6EbrNbzWJQ36HXjZ6jDpYZnnTHegVCjy5QSc+Fhd0M7PiI/w9oeR4ul2uokJBkyNT088vbWd0sqO7r+6bNxhs5xRxLsBmJIuIY6yqRotFBtmyuBh454rMC56dIluswcZwsp2o2NOMh5emE5zwVndNIY0ZNbgKuI8nN02wydJxR7xPbmJ500ZBGH9URfqZX8FTgDtb35BlY/bjFkrOC4DjfkRyI8pO4+iRt6aSxcBQc7kUuL6JfLqNvD8jUEIb0H3CuuQYvmycBqyP1r30av8NmkhYLj9NEUd1j2q5fj2JL/EzSbXIU0DeyHS9YUm9ztTp4tZMnKIXkCSaoB4TI+ZrzCGD+GIl4QYeLpvggE1EH6Hver8skUvHhnEL9WZ7kEH0oCldI2bduhXofkLWH7b8BclmVO3g3gN99R9/iD8Ttqp7w9Rj4lQu2DPr/el3egMX4=
+X-Stat-Signature: 3eyqnmgcyd3i1aeo9iq1shp3oao856f9
+X-Rspamd-Queue-Id: 52109A000B
+X-HE-Tag: 1796290131-337349
+X-HE-Meta: U2FsdGVkX1/HvooMDeFgHXOnY/2VMu9CGWZ2Lebx7PRAjMNl7yUlYN3bDS0gYaAhh4pss7gGDA47pc/2egQNkQFThPwhx/x8wPoNn0b5+XLvQtjTYSPn08yE8Diig/tkL8693Tt37VJt8/r5cd0RkB6zCz5EyomnYRO8mmb9SZMMStK8/U5wiLbr3Bf7L1UXX6ckU1BOuzhoJkCUA2QQskB+/cFnn3caUldttyOO8YQsPHEHitX1RlOOJBRPdTEhjukgUULZ0WbqH+bq47b172gwGgkPNgZCQghh0UOs3vVoFzwuqVIwCWegDZRQ76dJlouUBmAVBVkkmiCjgJbv2Kn0c66cg1+Afv0n8Unz145hIYoY3GcaMuOO1nyqZhb+I9bFbx0lghHLG6SlFa/Is4ZLJYn89T30eyFudt6pELZqnUw9Ku/DTl0L0Q7kjOvNZonbF9mkX5nQTnmGJQPqixtn6TE5qk8Il9aTD5R6pYuRgyx5ymvU9H2KPrS+DOqv8yAATMqwEmVGxYbqYVuIWrjwrERudzuVfWLz6a1uQHSgPkz/5XkYHXoN3guqjX8LEG48x+MyGVm7JMpljXl2Tnc6mjMDCePD/DyKdm17P+wMLlZBUjpDfz+xVUq9s/ECVH/NV+QBhOUDnw3c/GuOk+oxS2O/PbdmLi3SrIWncrHIyQQWFLb40RIGodEoBN/wtOMh90Erunij4ScQn4Mnaf3WdHEjmPEgIeJ29vrs5PO1D/6CD+Z8mUDgyiTpsug3Bfbw+9JRiH7JiMn/1OtT/6w5IP9ALX9RUv+6HfPiKPv6vrYaZveeO9/YU1sD14MZYe8/xVqCcLVpOwTJBUQ7vRcJpzIT/ZWXv4C3Dnpv1Yl2WDvxTcZu2Uj2xVQdcaKn+RWuQDOVfuf8QvazgwOv5n76ej6gQUOeSkIb7c4b5NW2aQoN9l8hD6YCkMvVyxb4KCCj1DCoJ1t28GJlEHt
+ FnlRp5wp
+ lhwUILUuzW2fTJvMskr5csAFOxnK2znK5ASUr6rtoCm1zeOOHlPaZ52gWGY1sQn7xnEm+YPXzThnKEcPNN1WgjFxj6d13aco0aToeZxTbUsrn7/YeU2Wc/q3ui2+YsrrUg6/bFuttaEPSOfrW2dpc/9L/04cv0GrHQSv/QXFPhla37lBmqHCK9a24OrpdakXEl39vUwKMb4RnSRtfDJXflvwRfnit81JOimNmgmKI/SRRKcpT7IKx+3edE1jeJ0xD54KdwOUmvsdyA2Unr25/Pc0lh4gWBHyjV3NTv6mqGIvHzgSRLunsDX0meNoKl6jqBDGQR6Ev9/o/Fgqbgqb8Yf5S7fsrHB6xxX9eNWb1Zx6Md/f07Tr2jE9NNeXeEeJWi24pFnrNUeQoWSP6IfRsMqca9/0KSPKTtU+PzJhYGke2HJnvNiPRFa7VMES/seBH68feMWgnF+SSS/7rcTkt4oWBOnifSQvmSBKk43/nASoHxDl8/JbKEGNfusG0A2y3M835YwmViBsuRCJExmRrcs2rWCwQTj6q6vJ7V+3Sp8DclllDIs7wB9o+xnpf+UQv+x3hfZv1rbBbCSK7xH0A+7wV78tts9YfvFpjDy/hdBVtCiS6YttDMZZWjFjblBlfIftYWbtohjTAoYhUaI8WUMwyNwOVwy7XpgiJPTOpCEdcueRP5jaVaainUQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,225 +110,309 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vmap_page_range() maps a physical range for ioremap and arch setup
-code. The walk may fail halfway, or the KMSAN metadata may fail
-after the walk, and the PTEs installed so far stay behind. The
-callers do not agree on who cleans it up. The ioremap
-implementations free the vm_area, which unmaps the whole range,
-and powerpc calls vunmap_range() itself. The arch setup code that
-maps a fixed PCI_IOBASE range either ignores the return value or
-has no vm_area to free, and leaves the PTEs in place.
+A page array is mapped into a contiguous virtual range by
+__vmap_pages_range_noflush(), which serves vmap_pages_range() and
+the vmalloc paths, and by vmap_pages_range_batched(), which serves
+vmap(). The walk may fail halfway, and the PTEs installed so far
+stay behind.
 
-vmap_range_noflush() now takes a mapped_end argument that tracks
-how far the walk got, and the error path undoes [addr, mapped_end),
-never past the failure point. The PTEs above it were not installed
-by this call and may be in use by somebody else, clearing them is
-not up to the undo. If the walk completed and only the KMSAN
-metadata failed, the whole range was installed by this call, and
-all of it is undone.
+The callers do not agree on who cleans it up. pcpu_map_pages() and
+kmsan_ioremap_page_range() roll back what they mapped, while
+vm_module_tags_populate() and the __GFP_NOFAIL retry loop in
+__vmalloc_area_node() expect a clean range from the mapping function.
+For them the leftovers stay mapped, and the next attempt to map the
+same range trips the WARN_ON(!pte_none()) in vmap_pages_pte_range().
 
-The flush_cache_vmap() also moves after the error check. Flushing
-a half-installed mapping is pointless, and on UML it is worse,
-flush_cache_vmap() there is flush_tlb_kernel_range(), which syncs
-the PTEs into the host OS and would leave host mappings behind
-for a range that was just freed again.
+Both __vmap_pages_range_noflush() and vmap_pages_range_batched()
+now undo what they installed, up to the point where the walk
+failed. vmap_pages_range_noflush_walk() reports how many pages it
+mapped through its index into the pages array, and the batched path
+uses the end of the last installed batch.
 
-The undo paths use the new vunmap_range_nokmsan() helper, which
-flushes the cache, clears the PTEs and flushes the TLB, and leaves
-the KMSAN metadata to the caller.
+Going further would clear PTEs that are not ours.
+vmap_pages_pte_range() fails with -EBUSY instead of installing over
+a PTE that is already set, so a PTE below the failure point can
+only be ours, and a PTE above it belongs to somebody else, for
+example when the caller's range overlaps an existing mapping.
 
-All callers are sleepable, the teardown passes can_resched = true.
+The flush_cache_vmap() now only runs when the mapping succeeded,
+as flushing a half-installed mapping is pointless. The undo flushes
+the cache and the TLB itself with vunmap_range_nokmsan(), which
+leaves the KMSAN metadata alone.
 
+The KMSAN metadata is set up for the whole range before the mapping
+starts, so the undo tears it down as a whole and flushes its TLB
+right away, since the undo paths do not go through the lazy purge
+and vmap() may retry the range right after. The undo may run with
+a non-blocking gfp mask, so it passes gfpflags_allow_blocking() as
+can_resched.
+
+The undo calls a new kmsan_vunmap_range(), which tears the
+metadata down and flushes its TLB in one go.
+
+Suggested-by: Suren Baghdasaryan <surenb@google.com>
+Suggested-by: Uladzislau Rezki <urezki@gmail.com>
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-178439@kernel.org/
+Closes: https://sashiko.dev/#/bug/linux-a99dfd25-ba6c-40a4-94db-2046a2d97d70
 Signed-off-by: Hao Ge <hao.ge@linux.dev>
 ---
- mm/vmalloc.c | 72 ++++++++++++++++++++++++++++++++++++++++++++--------
- mm/vmalloc.h |  3 +++
- 2 files changed, 64 insertions(+), 11 deletions(-)
+ include/linux/kmsan.h | 19 ++++++++++++++
+ mm/kmsan/hooks.c      | 12 +++++++--
+ mm/kmsan/shadow.c     |  4 +--
+ mm/vmalloc.c          | 61 +++++++++++++++++++++++++++++++++++--------
+ mm/vmalloc.h          |  3 ++-
+ 5 files changed, 83 insertions(+), 16 deletions(-)
 
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index dcf3ddc0c6c0..0f2b50ad1a7d 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -188,7 +188,8 @@ static int vmap_try_huge_pmd(pmd_t *pmd, unsigned long addr, unsigned long end,
- 
- static int vmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
- 			phys_addr_t phys_addr, pgprot_t prot,
--			unsigned int max_page_shift, pgtbl_mod_mask *mask)
-+			unsigned int max_page_shift, pgtbl_mod_mask *mask,
-+			unsigned long *mapped_end)
- {
- 	pmd_t *pmd;
- 	unsigned long next;
-@@ -203,12 +204,15 @@ static int vmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
- 		if (vmap_try_huge_pmd(pmd, addr, next, phys_addr, prot,
- 					max_page_shift)) {
- 			*mask |= PGTBL_PMD_MODIFIED;
-+			*mapped_end = next;
- 			continue;
- 		}
- 
--		err = vmap_pte_range(pmd, addr, next, phys_addr, prot, max_page_shift, mask);
-+		err = vmap_pte_range(pmd, addr, next, phys_addr, prot,
-+				     max_page_shift, mask);
- 		if (err)
- 			break;
-+		*mapped_end = next;
- 	} while (pmd++, phys_addr += (next - addr), addr = next, addr != end);
- 	return err;
- }
-@@ -245,7 +249,8 @@ static int vmap_try_huge_pud(pud_t *pud, unsigned long addr, unsigned long end,
- 
- static int vmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
- 			phys_addr_t phys_addr, pgprot_t prot,
--			unsigned int max_page_shift, pgtbl_mod_mask *mask)
-+			unsigned int max_page_shift, pgtbl_mod_mask *mask,
-+			unsigned long *mapped_end)
- {
- 	pud_t *pud;
- 	unsigned long next;
-@@ -260,10 +265,12 @@ static int vmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
- 		if (vmap_try_huge_pud(pud, addr, next, phys_addr, prot,
- 					max_page_shift)) {
- 			*mask |= PGTBL_PUD_MODIFIED;
-+			*mapped_end = next;
- 			continue;
- 		}
- 
--		err = vmap_pmd_range(pud, addr, next, phys_addr, prot, max_page_shift, mask);
-+		err = vmap_pmd_range(pud, addr, next, phys_addr, prot,
-+				     max_page_shift, mask, mapped_end);
- 		if (err)
- 			break;
- 	} while (pud++, phys_addr += (next - addr), addr = next, addr != end);
-@@ -302,7 +309,8 @@ static int vmap_try_huge_p4d(p4d_t *p4d, unsigned long addr, unsigned long end,
- 
- static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
- 			phys_addr_t phys_addr, pgprot_t prot,
--			unsigned int max_page_shift, pgtbl_mod_mask *mask)
-+			unsigned int max_page_shift, pgtbl_mod_mask *mask,
-+			unsigned long *mapped_end)
- {
- 	p4d_t *p4d;
- 	unsigned long next;
-@@ -317,10 +325,12 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
- 		if (vmap_try_huge_p4d(p4d, addr, next, phys_addr, prot,
- 					max_page_shift)) {
- 			*mask |= PGTBL_P4D_MODIFIED;
-+			*mapped_end = next;
- 			continue;
- 		}
- 
--		err = vmap_pud_range(p4d, addr, next, phys_addr, prot, max_page_shift, mask);
-+		err = vmap_pud_range(p4d, addr, next, phys_addr, prot,
-+				     max_page_shift, mask, mapped_end);
- 		if (err)
- 			break;
- 	} while (p4d++, phys_addr += (next - addr), addr = next, addr != end);
-@@ -329,7 +339,7 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
- 
- static int vmap_range_noflush(unsigned long addr, unsigned long end,
- 			phys_addr_t phys_addr, pgprot_t prot,
--			unsigned int max_page_shift)
-+			unsigned int max_page_shift, unsigned long *mapped_end)
- {
- 	pgd_t *pgd;
- 	unsigned long start;
-@@ -346,11 +356,12 @@ static int vmap_range_noflush(unsigned long addr, unsigned long end,
- 	BUG_ON(addr >= end);
- 
- 	start = addr;
-+	*mapped_end = addr;
- 	pgd = pgd_offset_k(addr);
- 	do {
- 		next = pgd_addr_end(addr, end);
- 		err = vmap_p4d_range(pgd, addr, next, phys_addr, prot,
--					max_page_shift, &mask);
-+					max_page_shift, &mask, mapped_end);
- 		if (err)
- 			break;
- 	} while (pgd++, phys_addr += (next - addr), addr = next, addr != end);
-@@ -364,6 +375,7 @@ static int vmap_range_noflush(unsigned long addr, unsigned long end,
- int vmap_page_range(unsigned long addr, unsigned long end,
- 		    phys_addr_t phys_addr, pgprot_t prot)
- {
-+	unsigned long mapped_end = addr;
- 	int err;
- 
- 	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
-@@ -372,11 +384,26 @@ int vmap_page_range(unsigned long addr, unsigned long end,
- 		return -EINVAL;
- 
- 	err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
--				 ioremap_max_page_shift);
--	flush_cache_vmap(addr, end);
--	if (!err)
-+				 ioremap_max_page_shift, &mapped_end);
-+	if (err) {
-+		/* Undo the part the walk installed before it failed. */
-+		if (mapped_end > addr)
-+			vunmap_range_nokmsan(addr, mapped_end, true);
-+	} else {
- 		err = kmsan_ioremap_page_range(addr, end, phys_addr, prot,
- 					       ioremap_max_page_shift);
-+		if (err) {
-+			/*
-+			 * Only the KMSAN metadata failed, the walk mapped
-+			 * the whole range. Undo it all. The callers are
-+			 * ioremap and arch setup code, always sleepable.
-+			 */
-+			vunmap_range_nokmsan(addr, end, true);
-+		} else {
-+			flush_cache_vmap(addr, end);
-+		}
-+	}
-+
- 	return err;
- }
- 
-@@ -552,6 +579,29 @@ void vunmap_range_noflush(unsigned long start, unsigned long end)
- 	__vunmap_range_noflush(start, end, true);
- }
+diff --git a/include/linux/kmsan.h b/include/linux/kmsan.h
+index e071c33abded..02b46e44385a 100644
+--- a/include/linux/kmsan.h
++++ b/include/linux/kmsan.h
+@@ -161,6 +161,19 @@ int __must_check kmsan_vmap_pages_range_noflush(unsigned long start,
+ void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end,
+ 				bool can_resched);
  
 +/**
-+ * vunmap_range_nokmsan - unmap kernel virtual addresses without the
-+ * KMSAN part
-+ * @addr: start of the VM area to unmap
-+ * @end: end of the VM area to unmap (non-inclusive)
++ * kmsan_vunmap_range() - Notify KMSAN about a vunmap.
++ * @start: start of vunmapped range.
++ * @end:   end of vunmapped range.
 + * @can_resched: whether the unmap walk may call cond_resched(); pass
 + * false from atomic context.
 + *
-+ * Clears any present PTEs in the virtual address range, flushes TLBs and
-+ * caches, but leaves the KMSAN metadata to the caller. The undo paths
-+ * use this for a range that is not going back to vmalloc, which would
-+ * flush the TLB lazily, so nobody else flushes it.
-+ *
-+ * This is an internal function only. Do not use outside mm/.
++ * KMSAN clears any present PTEs of the shadow and the origin of the range,
++ * flushes TLBs and caches.
 + */
-+void vunmap_range_nokmsan(unsigned long addr, unsigned long end,
-+			  bool can_resched)
-+{
-+	flush_cache_vunmap(addr, end);
-+	__vunmap_range_noflush(addr, end, can_resched);
-+	flush_tlb_kernel_range(addr, end);
-+}
++void kmsan_vunmap_range(unsigned long start, unsigned long end,
++			bool can_resched);
 +
  /**
-  * vunmap_range - unmap kernel virtual addresses
-  * @addr: start of the VM area to unmap
+  * kmsan_ioremap_page_range() - Notify KMSAN about a ioremap_page_range() call.
+  * @addr:	range start.
+@@ -365,6 +378,12 @@ static inline void kmsan_vunmap_range_noflush(unsigned long start,
+ {
+ }
+ 
++static inline void kmsan_vunmap_range(unsigned long start,
++				      unsigned long end,
++				      bool can_resched)
++{
++}
++
+ static inline int __must_check kmsan_ioremap_page_range(unsigned long start,
+ 							unsigned long end,
+ 							phys_addr_t phys_addr,
+diff --git a/mm/kmsan/hooks.c b/mm/kmsan/hooks.c
+index f2d6a598ad3c..674a89196d49 100644
+--- a/mm/kmsan/hooks.c
++++ b/mm/kmsan/hooks.c
+@@ -147,6 +147,14 @@ void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end,
+ 			       can_resched);
+ }
+ 
++void kmsan_vunmap_range(unsigned long start, unsigned long end,
++			bool can_resched)
++{
++	kmsan_vunmap_range_noflush(start, end, can_resched);
++	flush_tlb_kernel_range(vmalloc_shadow(start), vmalloc_shadow(end));
++	flush_tlb_kernel_range(vmalloc_origin(start), vmalloc_origin(end));
++}
++
+ #define KMSAN_IOREMAP_META_ORDER 1
+ 
+ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
+@@ -213,7 +221,7 @@ int kmsan_ioremap_page_range(unsigned long start, unsigned long end,
+ 		mapped = __vmap_pages_range_noflush(
+ 			vmalloc_shadow(start + off),
+ 			vmalloc_shadow(start + off + PAGE_SIZE), prot, &shadow,
+-			PAGE_SHIFT);
++			PAGE_SHIFT, gfp_mask);
+ 		if (mapped) {
+ 			err = mapped;
+ 			goto ret;
+@@ -223,7 +231,7 @@ int kmsan_ioremap_page_range(unsigned long start, unsigned long end,
+ 		mapped = __vmap_pages_range_noflush(
+ 			vmalloc_origin(start + off),
+ 			vmalloc_origin(start + off + PAGE_SIZE), prot, &origin,
+-			PAGE_SHIFT);
++			PAGE_SHIFT, gfp_mask);
+ 		if (mapped) {
+ 			err = mapped;
+ 			goto ret;
+diff --git a/mm/kmsan/shadow.c b/mm/kmsan/shadow.c
+index 1af03f83d2ea..fb65178426be 100644
+--- a/mm/kmsan/shadow.c
++++ b/mm/kmsan/shadow.c
+@@ -332,7 +332,7 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+ 	origin_end = vmalloc_meta((void *)end, KMSAN_META_ORIGIN);
+ 	kmsan_enter_runtime();
+ 	mapped = __vmap_pages_range_noflush(shadow_start, shadow_end, prot,
+-					    s_pages, page_shift);
++					    s_pages, page_shift, gfp_mask);
+ 	kmsan_leave_runtime();
+ 	if (mapped) {
+ 		err = mapped;
+@@ -340,7 +340,7 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+ 	}
+ 	kmsan_enter_runtime();
+ 	mapped = __vmap_pages_range_noflush(origin_start, origin_end, prot,
+-					    o_pages, page_shift);
++					    o_pages, page_shift, gfp_mask);
+ 	kmsan_leave_runtime();
+ 	if (mapped) {
+ 		/* Undo the shadow mapping set up above. */
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index 0f2b50ad1a7d..1ba543b039af 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -752,7 +752,8 @@ static int vmap_pages_p4d_range(pgd_t *pgd, unsigned long addr,
+  * may have contiguous chunks, as hinted by @shift.
+  */
+ static int vmap_pages_range_noflush_walk(unsigned long addr, unsigned long end,
+-		pgprot_t prot, struct page **pages, unsigned int shift)
++		pgprot_t prot, struct page **pages, unsigned int shift,
++		unsigned long *mapped_pages)
+ {
+ 	unsigned long start = addr;
+ 	pgd_t *pgd;
+@@ -775,6 +776,7 @@ static int vmap_pages_range_noflush_walk(unsigned long addr, unsigned long end,
+ 	if (mask & ARCH_PAGE_TABLE_SYNC_MASK)
+ 		arch_sync_kernel_mappings(start, end);
+ 
++	*mapped_pages = nr;
+ 	return err;
+ }
+ 
+@@ -785,18 +787,35 @@ static int vmap_pages_range_noflush_walk(unsigned long addr, unsigned long end,
+  * The caller is responsible for calling flush_cache_vmap() after this
+  * function returns successfully and before the addresses are accessed.
+  *
++ * On failure the PTEs installed by this call are torn down before
++ * returning, so a retry sees a clean range; PTEs that were already
++ * there when the walk failed are left alone. When @gfp_mask cannot
++ * block, the teardown skips cond_resched(), it may run in atomic
++ * context.
++ *
+  * This is an internal function only. Do not use outside mm/.
+  */
+ int __vmap_pages_range_noflush(unsigned long addr, unsigned long end,
+-		pgprot_t prot, struct page **pages, unsigned int page_shift)
++		pgprot_t prot, struct page **pages, unsigned int page_shift,
++		gfp_t gfp_mask)
+ {
++	int err;
++	unsigned long mapped_pages = 0;
++
+ 	if (WARN_ON_ONCE(page_shift < PAGE_SHIFT))
+ 		return -EINVAL;
+ 
+ 	if (!IS_ENABLED(CONFIG_HAVE_ARCH_HUGE_VMALLOC))
+ 		page_shift = PAGE_SHIFT;
+ 
+-	return vmap_pages_range_noflush_walk(addr, end, prot, pages, page_shift);
++	err = vmap_pages_range_noflush_walk(addr, end, prot, pages, page_shift,
++					    &mapped_pages);
++
++	if (err && mapped_pages)
++		vunmap_range_nokmsan(addr, addr + (mapped_pages * PAGE_SIZE),
++				     gfpflags_allow_blocking(gfp_mask));
++
++	return err;
+ }
+ 
+ int vmap_pages_range_noflush(unsigned long addr, unsigned long end,
+@@ -808,7 +827,13 @@ int vmap_pages_range_noflush(unsigned long addr, unsigned long end,
+ 
+ 	if (ret)
+ 		return ret;
+-	return __vmap_pages_range_noflush(addr, end, prot, pages, page_shift);
++
++	ret = __vmap_pages_range_noflush(addr, end, prot, pages, page_shift,
++					 gfp_mask);
++	if (ret)
++		kmsan_vunmap_range(addr, end, gfpflags_allow_blocking(gfp_mask));
++
++	return ret;
+ }
+ 
+ static int __vmap_pages_range(unsigned long addr, unsigned long end,
+@@ -818,7 +843,9 @@ static int __vmap_pages_range(unsigned long addr, unsigned long end,
+ 	int err;
+ 
+ 	err = vmap_pages_range_noflush(addr, end, prot, pages, page_shift, gfp_mask);
+-	flush_cache_vmap(addr, end);
++	if (!err)
++		flush_cache_vmap(addr, end);
++
+ 	return err;
+ }
+ 
+@@ -3742,13 +3769,15 @@ static int vmap_pages_range_batched(unsigned long addr, unsigned long end,
+ 	const unsigned int nr_pages = (end - addr) >> PAGE_SHIFT;
+ 	unsigned int prev_shift = 0, batch_idx = 0;
+ 	unsigned long batch_start = addr, batch_end = addr;
++	unsigned long nr_mapped;
++	unsigned long mapped_end = addr;
+ 	int err;
+ 
+ 	err = kmsan_vmap_pages_range_noflush(addr, end, prot, pages,
+ 					     PAGE_SHIFT, GFP_KERNEL);
+ 
+ 	if (err)
+-		goto out;
++		return err;
+ 
+ 	for (unsigned int i = 0; i < nr_pages; ) {
+ 		unsigned int shift = PAGE_SHIFT +
+@@ -3758,8 +3787,10 @@ static int vmap_pages_range_batched(unsigned long addr, unsigned long end,
+ 			prev_shift = shift;
+ 
+ 		if (shift != prev_shift) {
+-			err = vmap_pages_range_noflush_walk(batch_start, batch_end,
+-					prot, pages + batch_idx, prev_shift);
++			err = vmap_pages_range_noflush_walk(batch_start,
++					batch_end, prot, pages + batch_idx,
++					prev_shift, &nr_mapped);
++			mapped_end = batch_start + (nr_mapped * PAGE_SIZE);
+ 			if (err)
+ 				goto out;
+ 			prev_shift = shift;
+@@ -3779,12 +3810,20 @@ static int vmap_pages_range_batched(unsigned long addr, unsigned long end,
+ 	}
+ 
+ 	/* Remaining */
+-	if (batch_start < end)
++	if (batch_start < end) {
+ 		err = vmap_pages_range_noflush_walk(batch_start, end, prot,
+-				pages + batch_idx, prev_shift);
++				pages + batch_idx, prev_shift, &nr_mapped);
++		mapped_end = batch_start + (nr_mapped * PAGE_SIZE);
++	}
+ 
+ out:
+-	flush_cache_vmap(addr, end);
++	if (err) {
++		if (mapped_end > addr)
++			vunmap_range_nokmsan(addr, mapped_end, true);
++		kmsan_vunmap_range(addr, end, true);
++	} else {
++		flush_cache_vmap(addr, end);
++	}
+ 	return err;
+ }
+ 
 diff --git a/mm/vmalloc.h b/mm/vmalloc.h
-index 4ec114a75f04..4406a1c5b1e9 100644
+index 4406a1c5b1e9..fe6314ce55e6 100644
 --- a/mm/vmalloc.h
 +++ b/mm/vmalloc.h
-@@ -47,4 +47,7 @@ void vunmap_range_noflush(unsigned long start, unsigned long end);
- void __vunmap_range_noflush(unsigned long start, unsigned long end,
- 			    bool can_resched);
+@@ -40,7 +40,8 @@ void clear_vm_uninitialized_flag(struct vm_struct *vm);
  
-+void vunmap_range_nokmsan(unsigned long start, unsigned long end,
-+			  bool can_resched);
-+
- #endif /* __MM_VMALLOC_H */
+ int __must_check __vmap_pages_range_noflush(unsigned long addr,
+ 		unsigned long end, pgprot_t prot,
+-		struct page **pages, unsigned int page_shift);
++		struct page **pages, unsigned int page_shift,
++		gfp_t gfp_mask);
+ 
+ void vunmap_range_noflush(unsigned long start, unsigned long end);
+ 
 -- 
 2.25.1
 
