@@ -1,90 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFD30606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EFC3606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLZUOiA2
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TITcktMk
 Received: by kanga.kvack.org (Postfix)
-	id BA97C6B05B2; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
+	id 82AB46B00EF; Thu,  3 Dec 2026 01:17:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B80DB6B05B3; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
+	id 7DB1D6B05B1; Thu,  3 Dec 2026 01:17:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ABD896B05B4; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
+	id 6CB4E6B05B4; Thu,  3 Dec 2026 01:17:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7FC916B05B2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D6E7540584
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:16:11 +0000 (UTC)
-X-FDA: 85501661742.18.F8525DD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 4694480005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:16:10 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OLZUOiA2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CD63D6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:17:48 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4AE34A8177
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:17:48 +0000 (UTC)
+X-FDA: 85501665816.01.805CA6F
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 6F88820002
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:17:46 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=TITcktMk;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.169 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796278570;
-	b=lxvJmi0C92B9mJRBTC5EP/EYbljqPiM9MJLImlug613MtaE+trF6kWKSJaeNGtTZsYMFBV
-	HLM88n48xM17iHsUZZN/VGuwjq4nskY/2qwjrIeNVwMWv3WKVIeASrCQu5/Ww/b8+i9HCO
-	e+DWS2txtjcVmdRFHKqxCmv+x5CXxdM=
+	t=1796278666;
+	b=BtaQNMGwlAYAMwIub6s6PeFxLugNWlHcu834S6jNtdsqX0WT45KzJiIAAwkIzWJFtzqRpu
+	vQA7DzBUQicRc864bn1JKOD0Fr5cxiKIP3D5zlLkqB3CYFSjFbZmh4rI6hcUy1hCGe6z0v
+	3gsdnz0n2NV+FZJQ9eviEEWYHHJ3P/c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796278570;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796278666;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pwIFsxJnEXwmmtT27XKmitzTrb+Sf5wHVFVzDeSynrc=;
-	b=ay68W+KzUzG1CpLWiMJdJZfpNCAKnSgoCEcysquI9KP7pgDopUvWpA+Fkznigj9v/fsnYN
-	lSuxUcwNeSe8LRl5zm6YZBHKL4ol408Wx1dZ2kMnX4sXf7mY6pEYxSlRYXUCq4KARvOCK1
-	4GQ5K+SQcCI/0h8V7YRajjLV7ZoAtSs=
+	bh=89AqTCWV2FDEornbUUKD2Ls4TcVn0KPrCMGWus45/1U=;
+	b=7HFZUeQCFXFoi9R3TATDu9OLatHitnySETOXP+Iam76ATyk9LwT48hraiKOBmpiZf8nHny
+	Wjwj+IG7xOxhKznuXE+nhrXrHlGVsC14PySjkl3QW1XCKGys1/K0GtEI14/jAUYCREvJra
+	iw/in80gsqUDDkxOht8lZVV+AbYEC0w=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OLZUOiA2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0BB0F611AA;
-	Thu,  3 Dec 2026 06:16:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800101F000C1;
-	Thu,  3 Dec 2026 06:16:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796278568;
-	bh=pwIFsxJnEXwmmtT27XKmitzTrb+Sf5wHVFVzDeSynrc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OLZUOiA2Cj477E+JMvgPgb2ZlEbAQoldxJKE4zZLWhqcG1WSub0deqBrjUxiAMBw/
-	 8e3dfymQ5uYokFDxjfkqqj6d3fSAyHJdTnqvgdgs5tpiz4kZg1xKhG+W8qL21WfBaw
-	 mH65Npq1MxDL/ScHas0J2pN3zrE8G2aiDF2XAZ0EPnZQt5wVk/9nxKuM4mWfl0WTs2
-	 6iAlMdqyvBcS5nyjHQM6GYof7B4dJTnu1aa5fCeNCIqp2wqxEvCeB6LbjdeT8MTNJa
-	 T/Q595rvQimPORYFHalgsQwqkQDs/uAvTCsb0fjvOlf4fVfxLiqHsfwy2Pzf1UKZNX
-	 zMqvLIZiXqbUQ==
-Message-ID: <sashiko-outbox-247223@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] lib/test_hmm: don't allocate device memory chunks under
- mmap_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Mokrushin" <a.mokrushin@ideco.ru>, "Andrew Morton" <akpm@linux-foundation.org>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>
-Cc: linux-mm@kvack.org, lvc-project@linuxtesting.org
-In-Reply-To: <20261202061535.38176-1-a.mokrushin@ideco.ru>
-References: <20261202061535.38176-1-a.mokrushin@ideco.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 06:16:08 +0000
-X-Rspam-User:
-X-Rspamd-Queue-Id: 4694480005
-X-Stat-Signature: okdk9w1o61tcqww667hkzdx8fs6xmgqg
+	imf31.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=TITcktMk;
+	dmarc=pass (policy=none) header.from=chromium.org;
+	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.169 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386cf1041cdso15587580eec.0
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 22:17:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796278665; x=1796883465; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=89AqTCWV2FDEornbUUKD2Ls4TcVn0KPrCMGWus45/1U=;
+        b=TITcktMkoiDUxgWr4LHUs/wwaBd7MEGNYooTLlUr+XpYxV2CF11PwFWsXhURQuOc9w
+         CBpktJ/TiN8iKZ9Nh5ZiiaxIaeTDQzFBlEgktOXJRezHMnKi2QCzOQ5aLzCve6As0xb1
+         fJYPtPGirZPkqL3qW4xmcnJruENL6Gugs8T5U=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796278665; x=1796883465;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=89AqTCWV2FDEornbUUKD2Ls4TcVn0KPrCMGWus45/1U=;
+        b=0to+oktP1CSmDEX5SFwxXfn7v/VqETP8DXfH7BP+t48Oh14be+WFgfYY7rC/SYnyEH
+         pMTz17rAHRblH1yc7uxiSXzsmWvjC4uh3zdzaQpgxAdyF7NLVU7D1OwqZZYxT54fIaWu
+         CL21H70EhEA/4ZIarf69T/tWSK/uEcneVHWwDt4m8HlRaEGgSpuioDeYsGusXFmcKIZI
+         AZVQb9a33N2Ni3M25X1qU7NnQumnW7I3kK+i0rSFY37+oMQT6rk+FonKUqLJKXY4BBem
+         Eyod+yTOkvY3LE69MUTJ/fmi+jzIT3/D1mSfKEO+ykOnHZh/T9E9dVLbYWbZ87Jtp0eP
+         aLtg==
+X-Forwarded-Encrypted: i=1; AL+hErHL5CIGqQcj5sIaIpi86lQPEUIWIK9b0gz8+E05ElzmYOqNWWCCKBIQ1jNWT6Qlc0T26IUk+ZFAjQ==@kvack.org
+X-Gm-Message-State: APuU4Z9ip+KqoMF79sCzGVeMfDoTzBQjOuL25nT1VcitFYm0MwaiFLji
+	VsaIEVx275uUypwBkJ5QKuXhiztX0P9h6nZ67ztz6cOA4omVZ7ijh49aIu7Mballlg==
+X-Gm-Gg: AZFdTZfYErvhD1LXWL3ZiPsm/KR6emv9SjqcjpSttJcNA0IGwbFnHxXfNVzpCMW2niD
+	7g8e7K6rcTPGfyjy6PIN9uR/P6e+KjuxUllMiv/l/3Q2+tM5gkrwgUM/XsrA2C4InGmMsLrazg4
+	T9+qikhOiHIocjTeVrPDiARpTWRUzOmr4L0bsV0cChuTCgC6/DWguz1qa+fHMk1DURxs4u0F+sW
+	c4puU/cJr78AkkWsk1Sxth8G9DEh5B1F1Huqzps7Ik2ujdAYmeHGPhOr/OF2I4gw9hzZdD/fzk5
+	J2+GPdHGK4a67i3N0h5ckmVB56obMqYXTXxS7uhmDSbBgQ+kjl+SOY0Mao3z3xIr95eCtW9Lsqg
+	kcc22p0ZBZQ9r3jM86kHvbfEyDCkZaoZCqmLQkz3z/u8qOk8vNpbgL/cdIeEdEMxt6meRhT9wkJ
+	hXLJ6ETVxGtH1jr4ZjrjY0qKx0KBrBGmpHtTeiChlEvH8jbZxoBPL2SUGRX7vKibaXfLpBjHH1S
+	mGsEWRUC+IqaveFHFHvuOT4tCkU6UCzHuGmn9a8bEzPT/qJA/1eUuv5ckicvgPm3nCDKv/6z+1s
+	W3RqyqPpfr5LJbNhOzh+O5c1wy0+rHErC34Ak3TT6c3gs8/VPKyuvvWaWl5gUF3FMf99
+X-Received: by 2002:a05:7301:dd83:b0:386:5adb:ac29 with SMTP id 5a478bee46e88-3865adbb03fmr35711083eec.7.1796278665069;
+        Wed, 02 Dec 2026 22:17:45 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm89066691eec.18.2026.12.02.22.17.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:17:44 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:17:40 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, 
+	Chris Wiseman <chriswiseman@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Minchan Kim <minchan@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Nanzhe Zhao <nzzhao@126.com>
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+Message-ID: <axEI2AOKkQakQNG7@google.com>
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+ <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
+ <aw_SotsMY3wHiNcQ@google.com>
+ <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
+ <axDcRh5HUDWJQXfe@google.com>
+ <CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com>
+ <axDhwDyXvP7jRmoP@google.com>
+ <axDknU_Jp0asc1nS@google.com>
+ <axDxrAla_MHEVROJ@google.com>
+ <CAGsJ_4xFZQ1howBA-_GRwTP7n9MYmxObzAEMaTEzEGrK8FuPGg@mail.gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4xFZQ1howBA-_GRwTP7n9MYmxObzAEMaTEzEGrK8FuPGg@mail.gmail.com>
+X-Rspamd-Server: rspam07
+X-Rspamd-Queue-Id: 6F88820002
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam02
-X-HE-Tag: 1796278570-16980
-X-HE-Meta: U2FsdGVkX18SDDDqEYn1GEdIK2vXGxHg+7gGanHm7SmMx9ZnDVuSrIX6XKbMM3CIfw/2PSnrzkyoEMFPVsEOW8Ruxo5H+kR2OyRZPvQGboEhmiPMcahF+YrvsziDevnk4FMh+cdxE/MwaBHUYIHz9OudohzNqizfXP8UajJgP/o2cYj3SbYPUtEuLpsPG5NbPDHztXaRDu6/2fgW8EZJyfnhsolEQsz4zNSY3f7cTj7y5iO2QIs0O5Huplk1mRxmGUFymOqt+y1jUsMDz7oHOgavnLI+Y/K548i8ihNzkNIC90JxHBQPrqThDHiqT45lqDBs+nRdS6IVYXv+hPWDPE5YAFIXmCdIm4jygW7VS/85sDdD9EU80ilvCrBUeaq9VzMzbDwUIacYv1oZ12Ennwg8ZsrBKxX5iPVOUD5eByAIV3KHKP8Dvi8XngKTC5E++WxXt1t+jHsjhU6fayoslS0Thfp3pUX9q+ZcsLn43fGOm9wlTXvGUG+Ih/XqnrgA6eGpTdEwWJUNppqkt0darQNjWRQkWuneK4xqgXG3lgRB35eu2z6zW188KBOM3Zw2l2Otw3SIR7fcidudOXXGLXOLcBMBthJXxMT1mTbWvOE7eFdPb3GR9q/lKDHHyRkZ85pYPQkC8NIR61Q5JpTzVNo1exs7qgpkzW0+Dp5fUTJsc3dAA1hlQEVppvKo4YA+DY9k60+suMvZ8wMYtQ/G0mYRNuDqZPiYgH2LWJKDlBFNiURIQueR5TSiD//72qG0sz+4zoop73MY47U2jQDWxhcQtESz9nkz51SXqeka5NGWcD2WimVCV0Lb782/9VyCx5VsFGzc4avRtWpXq707Z1zPRY9JLsFlIudwNbvud7H+BZHYm9YTe0v3vyXgVbpyS5ASYeogg2HhG7KKjI95ggJOKcnMnNK/DVokYFmzzwA72NeAKmpqg8neRJ8sVm+WRinuAKpehbN6ibKLe7X
- fyQecmq/
- +4GbJW2F3frD6lwEZWXIhkO1Oz9FRtZCDFuqOjHAOeJ+igLm9atTsJ8fBPVJfWo3dqpLLx5VwJGSIBZ+akjpZzGFDuQWYEDOtBTUxXFcE2c6lPHKeznqjDgEbAAC0k0uvAzXkHC41OjGieOvzDBt//wTHSOWnZPZ7IS2ij4ZGJ1EiNLSaDRC70TO8pugI2q3ZYgoBvsESUpEtgaPWdUjoTtXACfy06HqVCyEFJmpjn6D5ufVi2h3a30kxnMOM3t4aLP8kc9x9HcU8ZSlwFWEFm3FmU472Qd4NG2hbNhz24tl56sgj3cI9z3MiZlieEPyzPyd0vcrdn6a/0kwGjVoG7qyc83DBOHyaul82f19XV9LHF4PgnKzu37XerzTpEtmx+MoO0o5yN5WmmMVVdLLJsCGoIkBJl177ioB5RZ7N81a/dKt39TmXv6UCLW9QVqlunqw90oOXV6ahOIeOOz/OVzPXDu/EXLNP9MeZv4Vi6yH/sHBcyX6C+J5HVPmgYGnzt8p6jHsz1FxSyiAFjtpLL8SqWSREj3gEavy2WWNi6wC4cEObATKDi3RsGnPgHCUuepXa5Lh/oAbXM3pvf1gMypZK3Im7vrAUbvZTLaEa/ER7mhq/pcN2D5PcMZg9IJlrMDDrbIdrGf9EaGEF662C7nG5peuFfCLtGyGsjhrDKkf1p8b8nioFU8f4X4XpvARElYtRHAe1AFkv3CHcBH0mY7C5htdVDdMc2rHRh14u/+b967uiCmIhsG80xYYDIaFjhediPwnz0g8Yc7il1X8K81EhS2L0zDfE27g3aVIxVvWvHmFp+VVG36Tdypk029Fc21WBJtz6pqvC/rzUOGQPPVFHi2lhKRV5P+1mJwS4Fn48vJ6v/O6C6RYMsa58WDLPPObHHLcODIxsiiI=
+X-Stat-Signature: sezynhb7ebwpscrhhigmusr9s849qjbw
+X-Rspam-User:
+X-HE-Tag: 1796278666-545866
+X-HE-Meta: U2FsdGVkX18KIq1fs//tawMK3Hf6mcPSfwP+zTEa1vMEcc9NsYU8LpeeaCa2J1AUxJYkL6GPYHrsnXZhypTqAffD7XZl5lN6CZk+ejS4AjMYIwAcOoaeH6ATqapzdwhWRsXNosmwOB3Ad1q31jY3t5EnvXVuK/z3SaX/oABduyXW/vUsFyFApL8iqy9VCBOOk95hDF9Fu6UrHY8cDLg52QI53oLI9AbEcgvP0f8gKyqvFY8jgmeONP+tdzpfg2M5cD0UAliXbomPrsbBrV0HfUuKZTWRsur5rT5zl8h87Nw7Xx3Ke6bJUTFkH4OZqQqJrrF4xl8ojNd5gCqLo9vMaknnkbXwEZ/KFfTTm9X4BEOnV7LJTo8gx3EtZotXHjTnYY04dgwHHS0KjaRX75XUQlEPueS4OzaLdJL5Nx4gonauNqJ5RnoI3uBG7k/HYT1lYu1EHsrQhDVgi66bsGxBci5xlGN2gNCR7ze16wng7gYk9RWHkXibvV+uS6+cp90K7X4S2VK+RnLDG9mhvC3BM5KMqKVOtFgb/ExETr0MYaSiGysxi8VKf0DFwekH3lklo+wTccLzToAlk6VgLDYzc6kuFEVXA2EOYoiK1dv9als9FCDcONdHttNy5YApu0r+I4fhBxiJD9WZRxH9egDZNiLeDdEarN5APGOSWW6J0b+2QO6LUjXraEPtulZpPqwvkuE1xaJv7PkI1nWZM5l7q91H9N/bfj23AWZgJA1+suLt/O8wuyzYg+NeDBEnr8amMM1yUr0Ta95RUeS38OeCOC7qi+S2+2GG5RI92q/PXCJZ1Gha5mm7Us9OQ7uEjsef9RmcuZhZAj7KF9lpZlqrRkcBrbUySslGWq3Y0oDjvqCqIvpuvl0dhLHw1FvTgSncx5h3KowbKKwa0fBrpv0/xo1aappf+IKInCKCNAEPzZwQJwZg6OoksSfiIt0Z5M2hay4u1a+L7Vr5salUr8t
+ xTInorqi
+ EOR8srV5ff660C7okdB30g8e60wpozON0sJtF+Ev8KnFrdgX0f7/5w3oXdRUhLvnCn9tMKLOWuxYC3kEEbZOBv2l0riE+ldTAzKTsqmkXKj3o6z6++F8qW3xMdxQLxpJpI0Dy6IGdAePILM9abuQPyb0nkROaY6CsjZriqe1pOH14fV7pzkX0S89RB4xqPvvOSE2u/DxqXgQ/Ihw7c97KDvgcocvOjSx6Wqv4ViTMgy15LLEaxvyDY4ebd/oMyx1WB+c78FJdyaCPWBS6N/TnNC42DeadYvxlzpLBlqVy7vHR/aQa7DDPk7MLO+jTtJv0RmBQdOQKHG8yUBPwrN34dcEZVoMqPRlV8iA5oca7EmvLY4JeytqZhMJdP9bfXTpxvXU8y6sBrBLQcieK9WYIFfVAMX5JyqieM1fb9fyz9+KAVvCA49iMj9YDTTwAzZwU8FIxQcGlMw/DWXSDyaVY5u/jO5w+G0HGIzdxJnqB85bFcpeshwmhE8Wl0bHkYQaaN/GwyLzyZWY4rlsvqbqHHkZgkGui/zpQq6k7n+N+atikTGKEwOWxW5Vu+1V+3WzLKawBqxSWcmXLHK0T2Kmyt128tnsBPO6oSQZzMdJgNwJO6ZKMfsI8hDSuzzyXvf8rbewRpTm2XG9n0d2tqMpVVxYdkw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,180 +133,53 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm/hmm/test: broken base-page fallback in
-  dmirror_migrate_alloc_and_copy()
-- [Medium] mm/hmm/test: partial split crash or loop in
-  dmirror_migrate_alloc_and_copy()
-- [Medium] mm/hmm/test: unbounded chunk allocation loop in
-  dmirror_migrate_to_device()
---
+Hi Barry,
 
-commit acf453213f1810f4cf9d9256c95b4bd7dcb938c3
-Author: Andrey Mokrushin <a.mokrushin@ideco.ru>
+On (26/12/03 13:10), Barry Song wrote:
+> >  static void __init zs_stat_init(void)
+> > @@ -1461,6 +1471,7 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
+> >         struct size_class *class;
+> >         int fullness;
+> >         struct zspage *zspage_to_free = NULL;
+> > +       bool kick_compact = false;
+> >
+> >         if (!zs_handle_is_allocated(handle))
+> >                 return;
+> > @@ -1481,6 +1492,10 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
+> >                 } else {
+> >                         kick_deferred_free(pool);
+> >                 }
+> > +       } else if (READ_ONCE(pool->compact_threshold) &&
+> > +                  !delayed_work_pending(&pool->compact_work) &&
+> > +                  zs_class_can_compact(class)) {
+> > +               kick_compact = true;
+> >         }
+> >
+> >         spin_unlock(&class->lock);
+> > @@ -1488,6 +1503,8 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
+> >         if (zspage_to_free) {
+> >                 __free_zspage_lockless(zspage_to_free);
+> >                 atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
+> > +       } else if (kick_compact) {
+> > +               kick_deferred_compact(pool);
+> >         }
+> >  }
+> 
+> Hi Sergey,
+> 
+> Thanks very much for the quick patch! I'm always amazed by how
+> quickly you come up with patches :-)
 
-lib/test_hmm: don't allocate device memory chunks under mmap_lock
+:)
 
-This commit moves device memory chunk allocation out of
-dmirror_devmem_alloc_page() so that memremap_pages() is not called while
-holding mmap_lock, instead retrying the range in
-dmirror_migrate_to_device() after dropping mmap_lock and allocating the
-needed chunks.
+> For both zram and zsmalloc deferred compaction, the kick is currently
+> in the free path (zs_free() or slot_free()). I wonder whether we
+> also need to kick compaction from the allocation path.
 
-> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-> index 893caab93bac2..8d9f51443d209 100644
-> --- a/lib/test_hmm.c
-> +++ b/lib/test_hmm.c
-[ ... ]
-> @@ -757,29 +757,9 @@ static int dmirror_allocate_chunk(struct dmirror_dev=
-ice *mdevice,
->  		pfn++;
->  	}
-> =20
-> -	ret =3D 0;
-> -	if (ppage) {
-> -		if (is_large) {
-> -			if (!mdevice->free_folios) {
-> -				ret =3D -ENOMEM;
-> -				goto err_unlock;
-> -			}
-> -			*ppage =3D folio_page(mdevice->free_folios, 0);
-> -			mdevice->free_folios =3D (*ppage)->zone_device_data;
-> -			mdevice->calloc +=3D HPAGE_PMD_NR;
-> -		} else if (mdevice->free_pages) {
-> -			*ppage =3D mdevice->free_pages;
-> -			mdevice->free_pages =3D (*ppage)->zone_device_data;
-> -			mdevice->calloc++;
-> -		} else {
-> -			ret =3D -ENOMEM;
-> -			goto err_unlock;
-> -		}
-> -	}
-> -err_unlock:
->  	spin_unlock(&mdevice->lock);
-> =20
-> -	return ret;
-> +	return 0;
-
-[Severity: Medium]
-Can removing the !mdevice->free_folios check when is_large is true cause
-dmirror_migrate_to_device() to allocate 256 MB chunks in an unbounded
-loop?
-
-On architectures where HPAGE_PMD_SIZE exceeds DEVMEM_CHUNK_SIZE (such as
-64 KB base pages where HPAGE_PMD_SIZE is 512 MB and DEVMEM_CHUNK_SIZE is
-256 MB), pfn + HPAGE_PMD_NR <=3D pfn_last is never true, so
-dmirror_allocate_chunk(mdevice, true) puts every page onto
-mdevice->free_pages, leaves mdevice->free_folios empty, and returns 0.
-dmirror_migrate_to_device() then sets next =3D addr and retries the same
-range until memory or iomem_resource is exhausted.
-
-[ ... ]
-
-> @@ -874,9 +890,20 @@ static void dmirror_migrate_alloc_and_copy(struct mi=
-grate_vma *args,
-> =20
->  		if (dmirror->flags & HMM_DMIRROR_FLAG_FAIL_ALLOC) {
->  			dmirror->flags &=3D ~HMM_DMIRROR_FLAG_FAIL_ALLOC;
-> +			fail_alloc =3D true;
->  			dpage =3D NULL;
-> -		} else
-> -			dpage =3D dmirror_devmem_alloc_page(dmirror, is_large);
-> +		} else {
-> +			bool empty =3D false;
-> +
-> +			dpage =3D dmirror_devmem_alloc_page(dmirror, is_large,
-> +							  &empty);
-> +			if (empty) {
-> +				/* Retried after a new chunk is allocated */
-> +				*need_chunk |=3D is_large ? DMIRROR_NEED_FOLIOS :
-> +							  DMIRROR_NEED_PAGES;
-> +				goto next;
-> +			}
-> +		}
-
-[Severity: Medium]
-Does jumping to next when is_large is true and mdevice->free_folios is
-empty break the fallback that splits a compound migration into base pages
-from mdevice->free_pages?
-
-dmirror_device_init() allocates the initial chunk with is_large =3D false,
-leaving mdevice->free_folios empty.  On HMM_DMIRROR_MEMORY_DEVICE_COHERENT
-devices, dmirror_allocate_chunk() uses a fixed physical address range that
-is already mapped by that initial chunk, so a later
-dmirror_allocate_chunk(mdevice, true) call always fails.  Before this
-change, that failure returned NULL from dmirror_devmem_alloc_page() and
-fell through to the if (!dpage) block to allocate order-0 pages from
-mdevice->free_pages; now goto next skips the split, and when
-dmirror_allocate_chunks() fails in dmirror_migrate_to_device(), the
-compound page is left unmigrated and dmirror_do_read() fails with -ENOENT.
-
-> =20
->  		if (!dpage) {
->  			struct folio *folio;
-> @@ -894,8 +921,22 @@ static void dmirror_migrate_alloc_and_copy(struct mi=
-grate_vma *args,
->  				nr =3D folio_nr_pages(folio);
->  			}
-> =20
-> +			/* Split into base pages only if all of them are free */
-> +			if (!dmirror_has_free_pages(dmirror->mdevice, nr)) {
-> +				*need_chunk |=3D DMIRROR_NEED_PAGES;
-> +				if (fail_alloc)
-> +					dmirror->flags |=3D HMM_DMIRROR_FLAG_FAIL_ALLOC;
-> +				goto next;
-> +			}
-> +
->  			for (i =3D 0; i < nr && addr < args->end; i++) {
-> -				dpage =3D dmirror_devmem_alloc_page(dmirror, false);
-> +				bool empty =3D false;
-> +
-> +				dpage =3D dmirror_devmem_alloc_page(dmirror, false,
-> +								  &empty);
-> +				/* Only if another thread raced for the pages */
-> +				if (!dpage)
-> +					break;
-
-[Severity: Medium]
-What happens if dmirror_devmem_alloc_page() fails partway through this
-split loop (either because another thread took pages from
-mdevice->free_pages after dmirror_has_free_pages() dropped mdevice->lock,
-or because alloc_pages() failed)?
-
-If it fails at i > 0, dst[0 .. i-1] remain populated without
-MIGRATE_PFN_COMPOUND while dst[i .. nr-1] remain 0; when spage is NULL (an
-unbacked compound entry), __migrate_device_pages() then calls
-migrate_vma_insert_page() across all nr subpages and dereferences NULL in
-page_folio(migrate_pfn_to_page(*dst)) at entry i:
-
-mm/migrate_device.c:__migrate_device_pages() {
-    ...
-			if ((src_pfns[i] & MIGRATE_PFN_COMPOUND) &&
-				(!(dst_pfns[i] & MIGRATE_PFN_COMPOUND))) {
-				nr =3D migrate_vma_nr_pages(&src_pfns[i]);
-				src_pfns[i] &=3D ~MIGRATE_PFN_COMPOUND;
-			} else {
-				nr =3D 1;
-			}
-
-			for (j =3D 0; j < nr && i + j < npages; j++) {
-				src_pfns[i+j] |=3D MIGRATE_PFN_MIGRATE;
-				migrate_vma_insert_page(migrate,
-					addr + j * PAGE_SIZE,
-					&dst_pfns[i+j], &src_pfns[i+j]);
-			}
-    ...
-}
-
-If it fails at i =3D=3D 0, break exits the inner loop before src, dst and a=
-ddr
-are incremented, and the following continue re-runs the outer loop at the
-same address without setting *need_chunk.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202061535.3817=
-6-1-a.mokrushin@ideco.ru?part=3D1
+So allocation path doesn't create fragmentation.  It adds a new zspage,
+but only if other class zspages are full.  And that new zspage with one
+active element is the worst case, but there is nothing to compact: we
+have all full zspages and one nearly empty zspage.  Am I missing the
+point you are trying to make?
 
