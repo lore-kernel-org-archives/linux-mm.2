@@ -1,118 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5274606A32D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58D0C606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 22:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkCChf6n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URhEy9mt
 Received: by kanga.kvack.org (Postfix)
-	id E4CA96B00EF; Thu,  3 Dec 2026 17:14:48 -0500 (EST)
+	id 5C8686B05B2; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DFBF36B05B1; Thu,  3 Dec 2026 17:14:48 -0500 (EST)
+	id 579B16B05C4; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CEB996B05C6; Thu,  3 Dec 2026 17:14:48 -0500 (EST)
+	id 468096B05CA; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5B90D6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:14:48 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E091CA73B3
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:14:47 +0000 (UTC)
-X-FDA: 85504077414.02.23A6D95
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 111916B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:18:39 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 84C67C01AF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:18:33 +0000 (UTC)
+X-FDA: 85504086906.12.C84F2A3
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 039D6C0008
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:14:45 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hkCChf6n;
-	spf=pass (imf22.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf16.hostedemail.com (Postfix) with ESMTP id BEB3418000E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:18:31 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=URhEy9mt;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796336086;
-	b=L1aX9VMDb1cWDrHWwSpe+xqipAFYogxcKIdH70deh894hLVG5v2bHkjv+hUZQtN66Ch83I
-	OpaKsplhhvfbOiWOX3eMnZki0twKj/c2RwE+wDjFS2f+JiZkpuKIOFO8xbgr3zB5ggZnSr
-	zI9+gTEaodqxfpTCIb0rbza4qlmbD/g=
+	t=1796336312;
+	b=xGlZvmK9QCiMc5stRb+PaCgs6kViOktF3PhSfanXn+zIljeYJQ2wUNSOZwb5DzLpMtgiFC
+	QOW3ppgzON/C7xe9qaLCBOZHCDU7AvXn1abj14nE3XGnli0T7C+rV7sdVExtBLAo6f4n26
+	rgVErR7dEhtv6GhFuZFKz5s98GQe+IQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796336086;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796336312;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=K6RtAfQrLKoDLaU/zBvV4op02/vOsrpo/SCi6ICUI1M=;
-	b=LNkAeZcfYkc+ECuurkcYRE+kzGqxC61tt9kF6Fqz4Bm/8Lrrln8Nklu+agN6ALd/WMqKvF
-	GiR0kYr003hctR4owQaTMxZ9yB2dK3/xQpzklIWuAvCUcpQ7hlxIkn1aJrud2PDQ6YxXbn
-	EgawqXPXdPn6rqQjFyEfm9JEqdj0C7I=
+	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
+	b=b0DrO+yjAdkRGgfmYjunKqQkIdstgnCi3GQZbTRwMiDLdWlKgfrEXnFjQ5Pv9OwpzMIyAE
+	dN8tw1v+41pOvDKnlqSQ6i+CzsPdZIzzN97etyEoLKIFVidAcK+zTN3eQQchVygLQLREiU
+	TVQMZwzHrEXHTDsRXLyA24RCvngIDQE=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hkCChf6n;
-	spf=pass (imf22.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=URhEy9mt;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3ACFF45A43
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:14:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7031F000CE
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:14:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E76784447D;
+	Thu,  3 Dec 2026 22:18:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5A71F000C2;
+	Thu,  3 Dec 2026 22:18:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336085;
-	bh=K6RtAfQrLKoDLaU/zBvV4op02/vOsrpo/SCi6ICUI1M=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hkCChf6n1GA/ZStEqAPsL1G3iT3XW7VgDQ2e03NqoKN0rqx+EQx4tdAVSuMQr3oa9
-	 TgGUqjoRLtLRLQxeKfBuoBzHRBnwVEpzBqeN48AKQxzQ/6CXC+eDs6kQIhDIvhSaBk
-	 sQBchvmAf6YQDxa+fT+L3EcUUvnVo0HBDYp+HOVIspENlUe1GId+cDEueZFNuXY67o
-	 OHlLjV2waon5uu5/E4L/RyL8WfS7ZykGyOa7US9NRY4meyW6L8LwRAfI3w/u0jBs0D
-	 jR2/UDHkTRuooD+u4HMuYces7ocXinuuTdH4RDA9iF7ULfGpNA6wGYIDIdkJyA6TyO
-	 jo+k+g70ltgQw==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c523a954b36so56127466b.3
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 14:14:45 -0800 (PST)
-X-Gm-Message-State: APuU4Z+lEpuuYpcuq6vca7xJInxIdvyEpFvpr/OwQIjNanGhVsdCvvDe
-	Wlp487Jxxdkwx4BSd+6+3pJ3bigNp7v7eD+9UqncTt+am+5DVwXsPYRMd77FrVyEpR71OU3/eyu
-	o3TyCm5ESUgtXbWFaZLuaCbIC7sTf/jg=
-X-Received: by 2002:a17:907:6093:b0:c52:5b03:6224 with SMTP id
- a640c23a62f3a-c52624b581bmr283466b.21.1796336083589; Thu, 03 Dec 2026
- 14:14:43 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261203220010.1302207-1-nphamcs@gmail.com>
-In-Reply-To: <20261203220010.1302207-1-nphamcs@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 3 Dec 2026 14:14:31 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOsyFWcB3omX4aHu8Snfrc-bsv50EMygK0b_wARPwVWMg@mail.gmail.com>
-X-Gm-Features: Aa3M54r_bI-qhKgyb0xJU4fZxfvxnV0Rm2v4ZaAngFg0HLXFAmFD37sdQacoDzw
-Message-ID: <CAO9r8zOsyFWcB3omX4aHu8Snfrc-bsv50EMygK0b_wARPwVWMg@mail.gmail.com>
-Subject: Re: [PATCH v7 00/20] mm: mandatory virtual swap
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Hugh Dickins <hughd@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Arnd Bergmann <arnd@arndb.de>, 
-	Karl Mehltretter <kmehltretter@gmail.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
-	Marco Elver <elver@google.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
-	"Borislav Petkov (AMD)" <bp@alien8.de>, Jeff Layton <jlayton@kernel.org>, linux-doc@vger.kernel.org, 
-	cgroups@vger.kernel.org, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Content-Type: text/plain; charset="UTF-8"
+	s=k20260515; t=1796336310;
+	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=URhEy9mts2NpvkqLIpHgZETD75bxMxo9uU3s+f/3MapAXDdSSSf7KrMbS2GiiZ4t5
+	 XqDzNEAh284GprmT/husm3UUBsZGPRrHlZBT+0/H0FFCAWg/SU+ZiRPZ2qrvn5x5uc
+	 NKNvXFPduznBrDQ+4OqDRkZ8Cj0wng1gMPSCqAOFihURPx7zdWibxhkFaujTVzQ9co
+	 3Sopv8pxd5JbTGhxRLqyOFHrEzX8bY+ErbA636Y82OyhL2t8WnPIdK5m/I434f9S38
+	 jnbCqFzhml49BcEGGV8rC+Ywvzpf4yBcTut3VBbKseX2PF9Guxzc427+6sSfC3PIdQ
+	 +dwQ9ZRhmGB+A==
+Message-ID: <sashiko-outbox-248736@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 18/19] mm/mglru: folio LRU refs based active/inactive
+ number accounting
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
+ Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
+ Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
+ Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
+ Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
+ Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
+ Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
+ Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
+ Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
+ Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
+ Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
+ Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
+ Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 039D6C0008
-X-Stat-Signature: hqqasstzhfe7nqjhdsu1uk5fxqmsjyd5
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Thu, 03 Dec 2026 22:18:27 +0000
+X-Stat-Signature: uj8trw3ij3dytzp6whnkrsjsm4q39sh3
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796336085-801824
-X-HE-Meta: U2FsdGVkX1/52WOpOqc/Q5tZrfaXqiOgnTNiLfmZ7QFY3L6VH2gde2LlfVusGlpqQbgaQpdqAp6u/8IwP2O2tlWzL41vUT8Lo33mwU1ZWAOvsuj/4UFwA2sby1esGGU/6OsQt1v9zvV29vDIpaXR9q76bGf+luaunbLQZPC66RLmR+GsU5R9KF48BFNtDrRmRdoq7m/jhpVC433LQ2dXhWzXkOLBIamEbQWj6YgrjCI4vjBba3BWgoPDfbNkRV5oRFXeMBhuCHmg0b1V05fsWi9UcNPUbPS8ohnhvFxV2UXgZVMQRqU70kQozqKBiEF8nnKCn2og0xIm36FSstCC8a9kjQLmcu/kPvaJ6tx6WI2Le4M7H/E6eJRHQBpBF9AoUaCbMxYhNb1KkuWHWkKafTyxFWXbCCZXGbMaetphHmR/OgZ3Q/Q2JgugQFKP9K80n7tk4wc9h7GEKbon9xBYv4ARYgCFmmSaNldTLMyz/WnhT+SCuZqe9DgAkxdMNXZrEG3J8F6Ky/++n/D7UkBiiV9p9vD2z895wJMn3OsuS9MmMKy0+V4QlFqtfQaTyDABoYYZ0Fc4zXYPa655QHlUQpigEF84M/D/sQUYh31SwcwI+hhJRj+HYh9BYAXxHiIVllmhpNw5lddcvnAUu7Ipr7/snx22mPdmLNguWlErVX0OnIEv2EPuDyCak48tsIa6x6TqAiaXa4UDGeThH72yrFwcx5tqnW+2jTuN1sVK06zt7+RRgR/S9U/3uWTtRVvVcW5dAjLxH62g1xBKPdHWMpC0fy8UY0ZUseqLMv7qbkvK4SF1ss9uwjrRAJylAiC/FTlWlAiar9GwT8VETrxS7aPHJfiFLGuD1/1CSWnVpwwOWoo6xQjMpvidW7YR5xuunHZMohObHBuI/SrnhctPbowkRNzeQo1BBdq4ltKZNDXoWhf53L5y8MUEXVs0WybpLlDGJZmOkPKGMhtEIFb
- R8v/GuPY
- QWwnwS0rAcHRx7WNRcyNEA6ZNojeq6mrWiquHPcG4qZLSWyHH14nD2U8wixvOqu1QPVswpGAByOlYiB8v0OwNGmw13/g4nA8L7wQHBinQoThJvqKBQU3iwsMhKvyhyFoQRgaGcMcruQNqe03zmmVCH/Vd8OkyPFu+pxlvYqPFvcKV+z5A7t/ajUp0MFUvOHZlHuTQa/MrlE75Ls29UkK5arxg4A9fMnVrZrOZ1r1ntzEAKBEudl6APpXjxyfZorUANWVGhkFFyAJQ5ci3KySmx364h1U9OWXuKibkuC3Ssu8nQdU5AukicIvPXTFSBUo+9KKUh+PVSF/Wi1ODCvyNoFuJBw3eVClDnqsQvn/zOzr60LFJ2B9wbwLfvXpRPLU56g0HNguYtCwn6st32VIhx0ajI6t6WNsp2KN2XpYb/4osaceBhfQzSjqkzv4s3bH0NolYpbLNmeMlf8s4XmS/2e/MmIhCZVNDgP5Y1O/YmDYqdmeFcTZK9FD/0TgcoYrRZGEIwriLr6mDwvzn9J2IE2KF7aLh0vT2f4RV
+X-Rspam-User:
+X-Rspamd-Queue-Id: BEB3418000E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796336311-947171
+X-HE-Meta: U2FsdGVkX19Ic+MrYSlW02jhc+3Ev1CJizhPtjnVG3gya8VTL9xy+g6K929rV1M0ja/2ljbpdLvsR18vhG9kbyev+IzGzpVofHsysWVBOx+QXAx3fQ6UbA7axDhT0Mej5ufVRhdxMa8+5RSKHF8UVPWy7olf3Gl1R2RAvpWpWR2buO8hqF2lxa5nyNOywpCB7oJDiO+hi12QqUBd9EPwswmb40a4rgX0PGxKZg8Ux/rR5NYT0s9qmKULSgU9WYDqOXks+smwebe6K5I07ieh9kUWE9JsiiKI99JgrOmFGMdMaDDoAJSkt2oTrXY2ZRFLVsX8iJJFa3//i0AyS80925jTyshiz9NKgFrTATlP/Wa05kIxTp+sBrZR5FnhEkcf/m1H4LWplcl5sAsHAouO4uXQ8g1PCNoX/IDiIlDQsXUNz1jeTu2mu2cds1+wh5mseFpaHvr9MZVDm9/yQe1ASozwq1250mSbD6B1UhsxvX1oPkumQJ1+DqTmtYAmNStKeqrBjg/tz/d36y3jcVCyd3ECXmA0S5n1kSYwt+D8lWCPIwcqfW3PemWcsQDMkLWce6ndmxpxOHrYXVqRCNDvYLvKmAjFBLJC4tJK12m/AEVhkZc+Q0AtETG0V6Yf8iV+jTFy8xiEVWF2+yBxOLTr/RADabXCH6eniRL87ssFoNH0ONGYd67xbrSc2V8anJG/SWVyH81X6xfTRIc8MtU8NQqrVPdJTWh86Hpeerz25YQeuEsnVfdhhVviySFTqEtR/KjrqYvhMOgdOFia/hQq9MgEbWbz6vqMSwCH05y58ddlqAYngPlqAozQN8BHuYPhnyeWE3fU5lMigfApf4PxaHBCI/VBqlpsZd5dMrZvp3NBFyvcX31kqc406lIbwg8FWCkbXSXDc5nf7zHkYD+ospxJ34X7noyVRKsIk3MTvZwvZV9J0irmfyQjKhLfezBa4Q/SdetNGfD+bpJ78YA
+ 9Idun+um
+ 43raZm++dXbpFl9S31H+6T4Tc6u5XE11dCoAPHGOIj6M0ihR4NHV01CYGX7zRSLleb8rE+QkZ9T3b7om+Rf+64e0jLjKhrbwiQlPP6cJyUm3J0IO+vgxQ3htvmzUDvBon4CepXLm0ha3AEz0jPHiGZiQNfXcis0ergHhD0JouGrK49vDE93ZDBG5w7md8KhRQMvPG7jnotQWTAvRGgzkPY1ZBhghL6Y7+troGWR13HNUEICK5UX4eaf+4wkEfHKfU26E2JKalQFXUw3HzxZh7VCu/FT9AtxILY+lAA8/qdtvk2bsXlBBT5AJ1fZ88uhOA742eO8LNQ07MzG39lnwfu9EiyJVfmklTg8iL0+zt94dRJ1aNIybPVnVfKRPL29p92D7xzViNDYSa54p9arx5VCRr2w3NatjiHiPvWapEf9U0yXhkXwVtQ7CJcdGGQ+4zSWpmwI1Iu6BB9LHe+SGcZPS6pi186WuA5BnfWsv33qHCcHI2ZMNK8+rf6OBouS6zZa+a0N7fM4gmG4QBG2J39EDyHzXfiUenjIQxr/n1+tbVRU/k6vQ5ZfSQdC3t5bdhWv5swrhse/+ymjYVlK/J6ksbbXeOWZwAP2RAn6edBnfUOCAuG+NGVIpqSmg2HmAoIe7+lO/gUhoAWgTe7yXNoUKfcLlEiYgy/ACRDXusiCo9yV6XU8xh+v3sb9S6Dk43GpMfIPVfVog0DO/L+kdQhkx3orkq6IdklHcm0qbUDHeEbbgF1cI8y4gco6o4ifUow2N7nrjF8rljJlj4JsLi6r0elu8y2nfIKvV+RudTuxcQI1VhxqLH85SY6xze2C3emE6htv05nb/V4Bq64wfJYAYeF8pmEj8YKH/K7XtrTwUtzMF7ikNt4rYIy8BQyDqocEkoMbQaDqES39WB/+wfn9jym1lqZ6M9BpeW4+RFRdNNfHXgvP75BJ7sAry/9umZ6AMN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,96 +114,57 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 3, 2026 at 2:00=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote:
->
-> Changelog
->
-> * v6 [v6] -> v7
->     * Append five patches that make vswap mandatory after the optional
->       implementation. Keep all swap counts, cache entries and ordinary
->       cgroup ownership at the virtual slot.
->     * The mandatory conversion removes 437 lines net across 19 files.
->       Calls to swap_is_vswap() or is_vswap_entry() fall from 61 to 25,
->       excluding definitions and assertions. Physical cluster metadata
->       shrinks by 16 bytes on x86-64 with CONFIG_MEMCG.
->     * Rebase onto mm-unstable. Keep the cluster XArray in this series;
->       the v7-compatible VM_SPARSE variant is evaluated separately.
->     * Restructure the patches for review. Keep I/O preparation ahead
->       of virtual-entry storage and allocation, and split allocation
->       from the zswap/zero backends.
->     * Split physical backing into allocator, backing-lookup, swapoff
->       preparation and final wiring patches. Register the physical
->       backend with the virtual layer.
->     * Walk PTEs and shmem for physical swapoff. Extend cache-only
->       backing reclaim to allocation-range scans.
->     * Fix cgroup v1 accounting and failed zswap writeback rollback.
->       Register the vswap statistic only in swap builds.
->     * Enable 32-bit with a one-word vtable.
->     * Expand the zswap shrinker benchmarks and add MariaDB read/write
->       results.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/mglru: MGLRU and LRU-refs helpers remain in
+  include/linux/mm_inline.h
+--
 
-Not sure what others prefer, but I usually put the changelog at the
-end, and only the most recent one with a link to the previous version.
-This avoids the cover letter getting too large.
+commit 70cce79e82aba13eb665d2df32d86bad5be87398
+Author: Kairui Song <kasong@tencent.com>
 
-[..]
+mm/mglru: folio LRU refs based active/inactive number accounting
 
-> II. Design
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Patches 1-15 build the optional vswap implementation, roughly equivalent
-> to v6 in functionality. Patches 16-20 then make it the common layer for
-> ordinary swapping.
+This commit switches MGLRU active/inactive LRU size accounting from the
+generation window to per-folio LRU refs counts, treating folios at or
+above LRU_REFS_ACTIVATED as active.  It adds folio_reset_lru_refs() and
+batches active/inactive updates during page table walks.
 
-I assume that if we decide to go this route we will fold these patches
-into the series (i.e. start with always-on vswap to begin with)?
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index 51e896d4e07bb..e198456e0607a 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
 
-[..]
+[ ... ]
 
-> III. Mandatory vswap
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> In the v6 version, vswap keeps separate virtual and direct physical swap
-> paths.
->
-> At the last vswap sync, we discussed making vswap mandatory to simplify
-> the implementation. Patches 16-20 apply this conversion after the
-> optional vswap implementation.
-> Anonymous and shmem swapping use virtual entries throughout, with swap
-> counts, swapcache and cgroup ownership held at the virtual slot.
->
-> Physical swap supplies disk backing and raw hibernation slots. Its swap
-> table records reverse mappings to virtual slots, so backing reclaim can
-> find the owner directly. Compressed zswap entries live in the vtable,
-> removing per-device zswap trees. Initialize vswap automatically when
-> CONFIG_SWAP is enabled, and move virtual-only fields out of physical
-> clusters.
+> @@ -322,6 +342,12 @@ static __always_inline bool folio_test_workingset(co=
+nst struct folio *folio)
+>  }
+> =20
+>  #ifdef CONFIG_LRU_GEN
+> +static inline bool lru_refs_is_active(unsigned int refs)
+> +{
+> +	VM_WARN_ON_ONCE(refs > LRU_REFS_MAX);
+> +	return refs >=3D LRU_REFS_ACTIVATED;
+> +}
+> +
 
-This section should call out the extra memory overhead when zswap is
-not used. More generally, I think the cover letter should call out the
-memory overhead for zswap and non-zswap cases (I believe the former is
-0?).
+[Severity: Low]
+As reported by David Hildenbrand (Arm) on v6 [1], should these MGLRU and
+LRU-refs helpers move out of include/linux/mm_inline.h into a dedicated
+header such as mglru.h or vmscan.h?
 
->
-> IV. Benchmarks
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Highlights
-> ----------
->
-> The largest gain is with zswap and its shrinker. Host usemem throughput
-> rises about 47% and wall time falls about 32%; kernel build wall time
-> falls 3.6%. With zswap, usemem free time falls about 10-11%. MariaDB TPS
-> rises 11.7% with the shrinker and 6.8% without it. Mean p95 latency
-> falls 12.0% and 6.2%, respectively.
->
-> Overall wall-time and throughput regressions are mostly a few percent in
-> tight-memory microbenchmarks. Some separate costs are larger: cgrouped
-> SSD usemem free time rises 3.8% and host-zram free time rises 7.0%.
-> These overheads are a tradeoff for simplification: ordinary swapping
-> shares the virtual layer, removing separate direct physical paths.
+This patch adds lru_refs_is_active() and folio_reset_lru_refs() and
+expands __folio_set_lru_refs(), lru_gen_add_folio(), and
+lru_gen_del_folio() here.  mm_inline.h is included widely outside mm/,
+whereas these MGLRU helpers are only used within mm/ and mm_inline.h.
 
-Do we know what the specific cause of regression is? Is it something
-that can be optimized later while keeping vswap always-on?
+[1] https://lore.kernel.org/r/1b88fc30-a3d9-473c-92b7-701cc563be1c@kernel.o=
+rg
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
+8-0-64f81c876c15@tencent.com?part=3D18
 
