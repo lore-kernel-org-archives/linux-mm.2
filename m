@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F4056606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F5B1606A333
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 11:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEgcWshi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsLccNX1
 Received: by kanga.kvack.org (Postfix)
-	id CFA7E6B05CD; Thu,  3 Dec 2026 06:41:07 -0500 (EST)
+	id 9051C6B05CE; Thu,  3 Dec 2026 06:41:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CAB716B05CE; Thu,  3 Dec 2026 06:41:07 -0500 (EST)
+	id 8B4A96B05CF; Thu,  3 Dec 2026 06:41:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B9B966B05CF; Thu,  3 Dec 2026 06:41:07 -0500 (EST)
+	id 7A40F6B05D0; Thu,  3 Dec 2026 06:41:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 870B66B05CD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:41:07 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id E8DDE1A05CD
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:41:05 +0000 (UTC)
-X-FDA: 85502480490.12.FA339F3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 1F0D82000E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:41:03 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cEgcWshi;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 035536B05CE
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:41:21 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0DFE51C3EE6
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:41:21 +0000 (UTC)
+X-FDA: 85502481162.10.CCBE098
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 56337140002
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:41:19 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WsLccNX1;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796298064;
-	b=3FD8Trxc9SjH+EfgLgn5SLggvWqb9o6edyNQGaxN5kjYJR29jg1IG8KD5rAG64rE1v+bBe
-	Pc9oyZDVVXzX+dm+YX3vzVnLEzeKyN0ZG8cE/EeWQajfonu+nYRYvu6TiyFUgdixYtR7aQ
-	gM3ISmhLtFs7Z/6vIbxgr5gX9CReZI8=
+	t=1796298079;
+	b=wZq8/zPlxeY/CRoNgUjllimSJT/bJkfu/m1N2cKs8sPTB7kthObqiGFplJR4x5pVCHDXH3
+	2yCpoxL+U2wgmkiqZIi1GGyaXd6m7m4/L8fo7gI+4BKgVhnvcBmC7DHqCuMGLukK6crDb/
+	GHCv+49e+XJTYPrbkr6sRpfwYJVhauI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796298064;
+	s=arc-20220608; t=1796298079;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4y90YBpANoENJFb4rl/22Ueirujk6FJMXuiCYOWobjo=;
-	b=MF24sjL0dYzY/EAt38n7vAOVNs9ZDWbMfJEb4qj+XYVimBSWfxqjNfLiqUDoVM83zDjQNY
-	i7FKwA6kNCSmXi9Dk4NxyI+HPE7P9VefeZK1QyM6RBocChFMSewXSvQwyRg8khYaI/Qjux
-	AAup5/cUm8fwktAsT/cs1+NfTbbnNV4=
+	bh=DEzU2zAD9NNhG+RkbRjZe24FHYLMHhu/LVx4i14kItI=;
+	b=P08lN8bNxwq995cbx0MB9Xz89/+CsXzU2VjY4hT9DnQHsJ0IPslPVQMx3vKaSSRZv0UrCd
+	fS48e2HyyaRwUkkqlCoebA8PyY+V5h/ww0Tsoq/xbaqfnKmybq1ZZkmkMz61lEc36dT/d4
+	wkUCDhSRbaILgZ0pVMIUeyuhK1khxGQ=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cEgcWshi;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WsLccNX1;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 792BA4163C;
+	by tor.source.kernel.org (Postfix) with ESMTP id E26326279E;
+	Thu,  3 Dec 2026 11:41:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2A5A1F000C1;
 	Thu,  3 Dec 2026 11:41:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A39A11F0089A;
-	Thu,  3 Dec 2026 11:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298063;
-	bh=4y90YBpANoENJFb4rl/22Ueirujk6FJMXuiCYOWobjo=;
+	s=k20260515; t=1796298078;
+	bh=DEzU2zAD9NNhG+RkbRjZe24FHYLMHhu/LVx4i14kItI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=cEgcWshi680i3RJnrStYAMToln58Jt/ljEKJ4AN9ctX0xBgt5Zvja4KDcnXViDCYu
-	 FK+Cu2DZicl2xN0nZobLJApJpJj4/YnIpw0ueSzXHMlzVKk1gxnApWQQYLt3F6Pq6N
-	 N0PufUdGuTakHMwBoKamq1+sjQZR5utNvYQhttDxnYn2CqgjukyX4r9qFOqpxnBs/4
-	 hAvdghhuiFsH6b9g34Z0ikOQbn1Kfni6Sa/6FGQSXt5Uj2ktr4QXiw+VDrE+IDuf8k
-	 bpjhJzXO0ny5/Z78CG1vOgjuHZEJnQWECCuk5xLFLBU2p0aohQRMF03zlHRzQuDodT
-	 uyBbRT1VxBCXw==
+	b=WsLccNX1wpYBA0agUb8qzcqsyKJy8R9iqQ23CpcAUUXb0egO9Yceug9MUtL70xao3
+	 mQauEGo1ZA9kp+R/RgNABnwMChXQWQz7iQNvhFct8+4Tr9GR6xlqV+lQwILyGaG2Lt
+	 m/2zHulC6JZxsJJIno6d2z+axMSfQdWT2r71niHDgaRFM9dnf3VUw1O2S4zOPhdK7Y
+	 fSmvtFh1o9x8FcXIK2VaiNiYFvAWnlBgktEJLFVpgqN2plmjjew4EJ6ESzoDZB6c0c
+	 8I3geIjAPVyW2wQ03OxGQHvxveuZ0PdLcY4b5E9HHZjDFQs2mjkBOM3/nBK6Lcw7n1
+	 e/xlKWvifnhsg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:36 +0100
-Subject: [PATCH v2 13/35] fs/proc/task_mmu: don't clear VM_SOFTDIRTY on
- hugetlb VMAs
+Date: Thu, 03 Dec 2026 12:37:37 +0100
+Subject: [PATCH v2 14/35] hugetlbfs: fix integer overflow when punching
+ holes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -110,28 +110,29 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
+ Sashiko <sashiko-bot@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1940; i=david@kernel.org;
- h=from:subject:message-id; bh=Jmv3/qrA6LjZ1O9FVSGfrO/6xuhD5QpPFS2DCeVfBmw=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6p5Qy6vWKq9Smf6kyeHvez8hKezv34S9vjhDI2NL
- 3g+lvrXdZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRtjkM//MtWevPGtjwb7yV
- 0mAsFGSYtUbb7vyubz/3drivzitbmMvwP2R2VQpP1nnzWxLrdr9fUyN5vdImbn/r6TVn+Nzjvl8
- NZAcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1913; i=david@kernel.org;
+ h=from:subject:message-id; bh=mAsXOKRcKA7ewZ5f1afGnJRGNXNb8mMRY2usxE8QpMY=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6qXnktcFzBLp35Tfc/fzRcKez7s/cHyQul26M7/f
+ sfLOjeZdZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRQBNGhln8Rp/2Z73Q4Z3G
+ E+/g+Wemsc3xqpY7c6f9s9KyyonX+sHIsPjEzNtXtlkf5nfL2+qgkHv66r159ms+1JYwz+lf9Om
+ 5CT8A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Queue-Id: 1F0D82000E
+X-Stat-Signature: otocpxege3owcojc95ursxm3thqy1hwh
+X-Rspamd-Queue-Id: 56337140002
 X-Rspam-User:
+X-Rspamd-Server: rspam01
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam03
-X-Stat-Signature: get9cg73paioaynyggka3h9b688qcpnt
-X-HE-Tag: 1796298063-883594
-X-HE-Meta: U2FsdGVkX19wIwZ+6igRSCz4UeFsamOgc8pPUH8quaBh16ZZX4WzvdgeivGXcD57AkFHTKx6qyXV4r/HTPI9h5T2HsHpKKAPwLDTAHtCvm9UG9WtaXx4Aam6jj8XGsYthXfpgfbmogoHyGUd0yaR+I6Cy+X4ErWFnamIvsebppAcO4omUy03QvwWT7F9PzsaqKXX4beNuq5bAapPRkFRYoFKIx0VIyL8id7neACrxrCfmcQOXT/GpKZygZzs4mh8POfii3X5JyYU147kFXi1MLst6p9Mb5q7WsQnFDf6nTeCYCi7uU+gJO2YwFuhjG7i9X+glDuy8smkI6fYGmPyrV6CUZg8teBULWQIyuws7LN85p2SqwR7ARu7gcxASoAoHawiBap47P/87oTcBzp3XGzSMqmfWdDHpraHKci4F0qpp5LUArXRAZJxj3QmiexdoW2f11X5+dbKt723N8QXKZ6Gjqpn/bhXz39gkdnBgFn9gxt4QhyQlWXjUjgCktyRBvQPi3dQjReFWkCDEI//mYlEQyu1HMDX+couOMPJva1e1XE1w/Bw44ZF5sw2vNcupPIi0qGD1LQs+W3pq4bbC87+iDTM/lmay5f1yLMqi0d08CbUQZ4tzm2MRyBAm8oP5uW3uJS0UgCaPRp508VVpE7T3dHnrNBRJHE+Cvi3WMfhHZ0eA2q3PlQHmkiT3Jz0Zcq9G+nGxHyfnqAdvDdKBWiVUZ5u/csne24aMtUlap0vhLRTdv+NerYgCcXDYe+X58DEyIfJ0Vwva0xgsVcjC2l7T1aAN5RHPLSIkaE+t70DUj5HxSl0fnv4lh6gQOTAOblJ5031vVVcBxERM9NKGBbpmHJRgHTnRjBk2hVEj/QS0rVhx5RnkOrfr1sepS9IByTmNOT+7lItoId9iyeLfqjEHfgC4G1jum8g1ER5CUTbWvlNVjev500sHvw+KCr8XLtUNv80xbDg4FGNamQ
- bRZiFmxO
- h4FCcjzmMBrdLgGGYaLFev5cKmkfuZn6/mxjRuLrcZJIv6gLoARWTa65PbBTGuYAUIqAUBs88i8hlNJuT+Lvz01faqYz2+1/6UXXIidyEaVr6ljDGy0NvpAjaeJXUJGcIBkmB37xXU0rBKd7BHzdxpM8zVxIbMpjD4A0hpHhbVgXD1g1JinxmaPRX2mNm870mwQdt6BP21Z9MM721X3IV7vX41klP2lNrrfh4Z46k62X0I/BNTHibawua/JN/RAjJow7HRbZ7vCP0Ekw4coEvjmmorPcVyGuSa911uz4jjcfCU0Z8p4/llaWQwCOh84TdldcfiKRwFiy6T6xYJWOzMGC19lRnVqnt1wGORhC1Oi89FkfKJsLuvrdW2cSlB8FmN/G1Q+KoMrSVyLVXkbSHoZ3iCf0eux+208XlxPpqHu+umVVtm4+TOMTk1zs0BTGJAMLizQNMOUIOHknOPI+4bdRABcrCMG/s26NRyW8VV/CguWd+U8TyxgFQTZO064xxqS1gvSfEul8FhHnL3VYuOxBLhqCm6cKTxV+Jym87nGS7NEWvmKA0R+2oyxkmG58hJATZ2Px/m6DPsKqB1kQblBR+iA==
+X-HE-Tag: 1796298079-242296
+X-HE-Meta: U2FsdGVkX1+dNW0irRACoYQ1I3/RvPlyayhm2OwQjq1k7zx33pR1u4xeM0FCyNVwRJbFSdaJMsr8+NtbUdE+l99JHGzpTDc4FlB0SRamXL4rplRC0PyeN816ui3NKZ9th7kxK/iYXYiFhr50WqavvJYmZjMk7Kr8A7jcwir1HWQv6jJNnbBTPa9PAH8EIubYAkc1gfC4Cq1ORGVtGhWBMaRZ6VPMTLQh0ULKVlDavikd6OjT0wGvnu0MRG7lV6YNibvqVwmVwB9hVAVo/3pdbfzl4cmMmB4PeITsp6Xp5Awzh+ZMZIhf6ZaQzrs4oELLeaxKTxVrT4yfdAsV6e0qB8DXEzWbIhQtn1UMAJ5aWfIL6UZyVux4VnpMOsg90ijQ/xIdH23Ih4vXgP/i63xQEyj6XRbf/JXFp9URO9/xkoBuXtgrn4SOEZrWETjCh+ahx1GIxyzru4pD5bpvOUvGheZPAmwXXqQZEkEdttUXTCB75WFogwwv6ItcUXcCOkS45YR9uKK3Zk9BP567HHgF9Gn4cHgdkV2QGlakhzgtTh/boifigz1ARR5azX7KvDpzoNvc7m/eAKI7A6CFZlovRm81leZxrw4MNzOgfSRDxD3TiZZOgh8HE217bI/RBXXPbOYUusIlt1LvWelpAiHwNVEw8/YrCjFigULYVPJxWFwV3XKIWX+3O7DiLXFuZy0TdYO8vKz+NodN5Vj8Xyp7jkhFf25mNI+RXBTRnUC/itBzWkxjDtCm0cF8RUZOXQdrRS6Iv+FIVjbw94U+YDysy8v572GGYgKzPuMvFk4Od92OkWlPeGw3MK+c55fOAW8Jeu1o7ZS6IbuyYMFSaJ8Gx3kK6gtHaUZNcEUxxlTkdn6TIxHx6QeNTqtRala6d3rYcODUMD+cmslyeujUxLHTuLamDP82/AVtbnRdg6CTVWlAvNr4adDZbPZO0JT5hZpHzabRzPl/MLmAA7LDKhy
+ G8wxWy1S
+ Z29R2Bg9Oq2qKS8AJNeHCxe/h4rRbnZ93+HkpNQTfVytU+OrCraU7gJDEy8wXb6DnshDqWq9mRb/GRv6+5LcL4fsmRXI1lTKWfxz+5XAb2sleAbAym/N1hPHbkuFZRBLFl7miCYIW6WzGgCt9OVoXmJLPtObgt3pJmqTc58V6FHQerU0r3u6iv8ECaCB+jHWO9cylEAAsWpC+uzP41ZwLGI9yY07U6+bm72roE9h7sRPZdQFY7obfIqwtLXA3XVj+EcfVWm4NPbyHgbS/xiVpKhftYS0Vf3BejUKvGm7RsTddKf3IEoxtBIXwjqNVSbBfmMdr+jjJkHP4Eg0SrxQ9IZ48l/6cPwvLjIDBkr8Y9oeus41VnVjWvyp2lg4pGVSWsBHw5UklPcVCpsIAZEEE13vfdSJtCBZOX6hI7oETacy9PxZXTy5g9K2o/plGqUe+jUW+dGJZroolYUcXNx4+a+JJ8HFuF56SLKtQbOIocfd+DZKj014vrUqBxjw16tkQ48Dact9rFnCIiinrIIdR4yQy5g5cEzbN9qPZbvUe5Wxvqfo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,58 +141,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
-("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
-vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
-clear_refs never clears the soft-dirty bits of hugetlb entries.
+hugetlbfs_punch_hole() rounds up the offset to find the first full huge
+page in the hole, and zeroes the partial huge page before it, starting at
+the offset.
 
-However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
-CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
-without VM_WRITE can then loop in __get_user_pages() until the task is
-killed, with the mmap_lock held for reading:
+However, if the offset falls into the last possible huge page below
+LLONG_MAX, but not at its start, rounding up overflows and hole_start
+becomes LLONG_MIN.
 
-    __get_user_pages()
-    retry:
-      follow_page_mask()
-        follow_huge_pmd()
-          can_follow_write_pmd()
-            pmd_needs_soft_dirty_wp() is true
-          returns NULL
-      faultin_page()
-        hugetlb_wp()
-          set_huge_ptep_maybe_writable()
-            no VM_WRITE: the entry stays as it is
-        returns 0
-      goto retry
+Consequently, we will zero from the start of that huge page, not from the
+offset.
 
-Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
-treat hugetlb pages as soft-dirty.
+Reproduced by allocating that huge page with fallocate(), placing data in
+it through udmabuf, and punching a hole starting inside it: the data
+before the hole gets zeroed.
 
-This has low urgency, as the loop can be killed.
+Let's fix it by clamping hole_start to offset + len on overflow, as
+there are no full huge pages in the hole in that case.
 
-Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+This has low urgency: hugetlbfs supports neither write() nor mmap() of
+that last huge page, so only something like udmabuf could place data
+there, which no reasonable use case does. No need to CC stable.
+
+Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/proc/task_mmu.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/hugetlbfs/inode.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index d2a524c6ad4b9..de8eded04e32a 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1802,6 +1802,9 @@ static ssize_t clear_refs_write(struct file *file, const char __user *buf,
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index 4a92f31c88e1a..8ac8925d7ad8b 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -672,8 +672,12 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
  
- 		if (type == CLEAR_REFS_SOFT_DIRTY) {
- 			for_each_vma(vmi, vma) {
-+				/* hugetlb does not support soft-dirty tracking. */
-+				if (vma_is_hugetlb(vma))
-+					continue;
- 				if (!(vma->vm_flags & VM_SOFTDIRTY))
- 					continue;
- 				vm_flags_clear(vma, VM_SOFTDIRTY);
+ 	/*
+ 	 * hole_start and hole_end indicate the full pages within the hole.
++	 * If rounding up overflows, there are no full pages in the hole.
+ 	 */
+-	hole_start = round_up(offset, hpage_size);
++	if (check_add_overflow(offset, hpage_size - 1, &hole_start))
++		hole_start = offset + len;
++	else
++		hole_start = round_down(hole_start, hpage_size);
+ 	hole_end = round_down(offset + len, hpage_size);
+ 
+ 	inode_lock(inode);
 
 -- 
 2.56.1
