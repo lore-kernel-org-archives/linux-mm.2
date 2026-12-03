@@ -1,131 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EFC3606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:17:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17546606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TITcktMk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIp+4pZr
 Received: by kanga.kvack.org (Postfix)
-	id 82AB46B00EF; Thu,  3 Dec 2026 01:17:49 -0500 (EST)
+	id 16E8B6B00EF; Thu,  3 Dec 2026 01:32:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7DB1D6B05B1; Thu,  3 Dec 2026 01:17:49 -0500 (EST)
+	id 11E9D6B05B1; Thu,  3 Dec 2026 01:32:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6CB4E6B05B4; Thu,  3 Dec 2026 01:17:49 -0500 (EST)
+	id 034D86B05B2; Thu,  3 Dec 2026 01:32:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CD63D6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:17:48 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4AE34A8177
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:17:48 +0000 (UTC)
-X-FDA: 85501665816.01.805CA6F
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 6F88820002
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:17:46 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=TITcktMk;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.169 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D854D6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:32:26 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 64DBD1A05AD
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:32:26 +0000 (UTC)
+X-FDA: 85501702692.12.86DDD03
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id CC3B34000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:32:24 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nIp+4pZr;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796278666;
-	b=BtaQNMGwlAYAMwIub6s6PeFxLugNWlHcu834S6jNtdsqX0WT45KzJiIAAwkIzWJFtzqRpu
-	vQA7DzBUQicRc864bn1JKOD0Fr5cxiKIP3D5zlLkqB3CYFSjFbZmh4rI6hcUy1hCGe6z0v
-	3gsdnz0n2NV+FZJQ9eviEEWYHHJ3P/c=
+	t=1796279544;
+	b=W/J7NsVxNpWmyDqV0PwH4XtSqhMCR1uxHmw7UpIsTw67WvpkJ9ieGqedxaF5FeIxxL5amq
+	OwQ9hbNeukkH+VjvLbm6aK6FxP9KPncgmhI8GI/gLiUWYd1Uo5u2bwObiYm9oU/zwK6P3I
+	4k/gHtZE3Jw0najd7liLMgssCnaIudI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796278666;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796279544;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=89AqTCWV2FDEornbUUKD2Ls4TcVn0KPrCMGWus45/1U=;
-	b=7HFZUeQCFXFoi9R3TATDu9OLatHitnySETOXP+Iam76ATyk9LwT48hraiKOBmpiZf8nHny
-	Wjwj+IG7xOxhKznuXE+nhrXrHlGVsC14PySjkl3QW1XCKGys1/K0GtEI14/jAUYCREvJra
-	iw/in80gsqUDDkxOht8lZVV+AbYEC0w=
+	bh=IOaiKKSSnJKcoSyqWbUOL4152C/cZVHE2/Y3vD1qoLk=;
+	b=COCRWQT8qmIxgLzEytft1ZPBe15ryj2YolPg+EnHKGgU1NO5HQedMqvu88J1hX48n7FXek
+	7j6vtRtcW6z7KLiXJVLuYDh4xGJNyw+GRrs3ZAFWwKFsR/p+pNSDfBedSuEMllL+FHzeAL
+	1kURgzN1+Q0OsFpDEh/NHmh3bzS47/w=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=TITcktMk;
-	dmarc=pass (policy=none) header.from=chromium.org;
-	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.169 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386cf1041cdso15587580eec.0
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 22:17:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796278665; x=1796883465; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=89AqTCWV2FDEornbUUKD2Ls4TcVn0KPrCMGWus45/1U=;
-        b=TITcktMkoiDUxgWr4LHUs/wwaBd7MEGNYooTLlUr+XpYxV2CF11PwFWsXhURQuOc9w
-         CBpktJ/TiN8iKZ9Nh5ZiiaxIaeTDQzFBlEgktOXJRezHMnKi2QCzOQ5aLzCve6As0xb1
-         fJYPtPGirZPkqL3qW4xmcnJruENL6Gugs8T5U=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796278665; x=1796883465;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=89AqTCWV2FDEornbUUKD2Ls4TcVn0KPrCMGWus45/1U=;
-        b=0to+oktP1CSmDEX5SFwxXfn7v/VqETP8DXfH7BP+t48Oh14be+WFgfYY7rC/SYnyEH
-         pMTz17rAHRblH1yc7uxiSXzsmWvjC4uh3zdzaQpgxAdyF7NLVU7D1OwqZZYxT54fIaWu
-         CL21H70EhEA/4ZIarf69T/tWSK/uEcneVHWwDt4m8HlRaEGgSpuioDeYsGusXFmcKIZI
-         AZVQb9a33N2Ni3M25X1qU7NnQumnW7I3kK+i0rSFY37+oMQT6rk+FonKUqLJKXY4BBem
-         Eyod+yTOkvY3LE69MUTJ/fmi+jzIT3/D1mSfKEO+ykOnHZh/T9E9dVLbYWbZ87Jtp0eP
-         aLtg==
-X-Forwarded-Encrypted: i=1; AL+hErHL5CIGqQcj5sIaIpi86lQPEUIWIK9b0gz8+E05ElzmYOqNWWCCKBIQ1jNWT6Qlc0T26IUk+ZFAjQ==@kvack.org
-X-Gm-Message-State: APuU4Z9ip+KqoMF79sCzGVeMfDoTzBQjOuL25nT1VcitFYm0MwaiFLji
-	VsaIEVx275uUypwBkJ5QKuXhiztX0P9h6nZ67ztz6cOA4omVZ7ijh49aIu7Mballlg==
-X-Gm-Gg: AZFdTZfYErvhD1LXWL3ZiPsm/KR6emv9SjqcjpSttJcNA0IGwbFnHxXfNVzpCMW2niD
-	7g8e7K6rcTPGfyjy6PIN9uR/P6e+KjuxUllMiv/l/3Q2+tM5gkrwgUM/XsrA2C4InGmMsLrazg4
-	T9+qikhOiHIocjTeVrPDiARpTWRUzOmr4L0bsV0cChuTCgC6/DWguz1qa+fHMk1DURxs4u0F+sW
-	c4puU/cJr78AkkWsk1Sxth8G9DEh5B1F1Huqzps7Ik2ujdAYmeHGPhOr/OF2I4gw9hzZdD/fzk5
-	J2+GPdHGK4a67i3N0h5ckmVB56obMqYXTXxS7uhmDSbBgQ+kjl+SOY0Mao3z3xIr95eCtW9Lsqg
-	kcc22p0ZBZQ9r3jM86kHvbfEyDCkZaoZCqmLQkz3z/u8qOk8vNpbgL/cdIeEdEMxt6meRhT9wkJ
-	hXLJ6ETVxGtH1jr4ZjrjY0qKx0KBrBGmpHtTeiChlEvH8jbZxoBPL2SUGRX7vKibaXfLpBjHH1S
-	mGsEWRUC+IqaveFHFHvuOT4tCkU6UCzHuGmn9a8bEzPT/qJA/1eUuv5ckicvgPm3nCDKv/6z+1s
-	W3RqyqPpfr5LJbNhOzh+O5c1wy0+rHErC34Ak3TT6c3gs8/VPKyuvvWaWl5gUF3FMf99
-X-Received: by 2002:a05:7301:dd83:b0:386:5adb:ac29 with SMTP id 5a478bee46e88-3865adbb03fmr35711083eec.7.1796278665069;
-        Wed, 02 Dec 2026 22:17:45 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm89066691eec.18.2026.12.02.22.17.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:17:44 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:17:40 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Barry Song <baohua@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, 
-	Chris Wiseman <chriswiseman@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Minchan Kim <minchan@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Nanzhe Zhao <nzzhao@126.com>
-Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
-Message-ID: <axEI2AOKkQakQNG7@google.com>
-References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
- <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
- <aw_SotsMY3wHiNcQ@google.com>
- <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
- <axDcRh5HUDWJQXfe@google.com>
- <CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com>
- <axDhwDyXvP7jRmoP@google.com>
- <axDknU_Jp0asc1nS@google.com>
- <axDxrAla_MHEVROJ@google.com>
- <CAGsJ_4xFZQ1howBA-_GRwTP7n9MYmxObzAEMaTEzEGrK8FuPGg@mail.gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGsJ_4xFZQ1howBA-_GRwTP7n9MYmxObzAEMaTEzEGrK8FuPGg@mail.gmail.com>
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: 6F88820002
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nIp+4pZr;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8388F60617;
+	Thu,  3 Dec 2026 06:32:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D821F00893;
+	Thu,  3 Dec 2026 06:32:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796279543;
+	bh=IOaiKKSSnJKcoSyqWbUOL4152C/cZVHE2/Y3vD1qoLk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nIp+4pZr6gWeNWKAgThfkAYol8LqVyd7xDDQ91MULH+dLSIt1beh2qluaeL6msd+u
+	 /ASBQJLWURbGmhRtdIyg9qAbxNWiCKIIH0EZkcojLMQagVA1Jgdo75UP6B57RkMyjG
+	 OVQglk+Lbd6qm5+/H7eRxvoHjbxZBf+TlG2LxsEQTtVESo2TopCmF3B4+o5SHIEnV/
+	 S2Su5HlTXG6xCKnRH3Y971ZK0lu3x6+gWFxJXZDL+IFgpOtMqCLl5mPimW721flGjb
+	 C9IallPdaP/jz6w5vVodWiXvWMuROuFZXvgNSfP+61khox63uJEY7kaITk6dbb4nJY
+	 ComhRxIQt9ttw==
+Message-ID: <sashiko-outbox-247236@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] kho: skip bootmem setup in kho_init() if bootmem
+ was inherited
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chris Down" <chris@chrisdown.name>, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org
+Cc: graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, kernel-team@meta.com
+In-Reply-To: <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+References: <cover.1796126791.git.chris@chrisdown.name>
+ <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 06:32:22 +0000
+X-Rspamd-Queue-Id: CC3B34000B
+X-Rspam-User:
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: sezynhb7ebwpscrhhigmusr9s849qjbw
-X-Rspam-User:
-X-HE-Tag: 1796278666-545866
-X-HE-Meta: U2FsdGVkX18KIq1fs//tawMK3Hf6mcPSfwP+zTEa1vMEcc9NsYU8LpeeaCa2J1AUxJYkL6GPYHrsnXZhypTqAffD7XZl5lN6CZk+ejS4AjMYIwAcOoaeH6ATqapzdwhWRsXNosmwOB3Ad1q31jY3t5EnvXVuK/z3SaX/oABduyXW/vUsFyFApL8iqy9VCBOOk95hDF9Fu6UrHY8cDLg52QI53oLI9AbEcgvP0f8gKyqvFY8jgmeONP+tdzpfg2M5cD0UAliXbomPrsbBrV0HfUuKZTWRsur5rT5zl8h87Nw7Xx3Ke6bJUTFkH4OZqQqJrrF4xl8ojNd5gCqLo9vMaknnkbXwEZ/KFfTTm9X4BEOnV7LJTo8gx3EtZotXHjTnYY04dgwHHS0KjaRX75XUQlEPueS4OzaLdJL5Nx4gonauNqJ5RnoI3uBG7k/HYT1lYu1EHsrQhDVgi66bsGxBci5xlGN2gNCR7ze16wng7gYk9RWHkXibvV+uS6+cp90K7X4S2VK+RnLDG9mhvC3BM5KMqKVOtFgb/ExETr0MYaSiGysxi8VKf0DFwekH3lklo+wTccLzToAlk6VgLDYzc6kuFEVXA2EOYoiK1dv9als9FCDcONdHttNy5YApu0r+I4fhBxiJD9WZRxH9egDZNiLeDdEarN5APGOSWW6J0b+2QO6LUjXraEPtulZpPqwvkuE1xaJv7PkI1nWZM5l7q91H9N/bfj23AWZgJA1+suLt/O8wuyzYg+NeDBEnr8amMM1yUr0Ta95RUeS38OeCOC7qi+S2+2GG5RI92q/PXCJZ1Gha5mm7Us9OQ7uEjsef9RmcuZhZAj7KF9lpZlqrRkcBrbUySslGWq3Y0oDjvqCqIvpuvl0dhLHw1FvTgSncx5h3KowbKKwa0fBrpv0/xo1aappf+IKInCKCNAEPzZwQJwZg6OoksSfiIt0Z5M2hay4u1a+L7Vr5salUr8t
- xTInorqi
- EOR8srV5ff660C7okdB30g8e60wpozON0sJtF+Ev8KnFrdgX0f7/5w3oXdRUhLvnCn9tMKLOWuxYC3kEEbZOBv2l0riE+ldTAzKTsqmkXKj3o6z6++F8qW3xMdxQLxpJpI0Dy6IGdAePILM9abuQPyb0nkROaY6CsjZriqe1pOH14fV7pzkX0S89RB4xqPvvOSE2u/DxqXgQ/Ihw7c97KDvgcocvOjSx6Wqv4ViTMgy15LLEaxvyDY4ebd/oMyx1WB+c78FJdyaCPWBS6N/TnNC42DeadYvxlzpLBlqVy7vHR/aQa7DDPk7MLO+jTtJv0RmBQdOQKHG8yUBPwrN34dcEZVoMqPRlV8iA5oca7EmvLY4JeytqZhMJdP9bfXTpxvXU8y6sBrBLQcieK9WYIFfVAMX5JyqieM1fb9fyz9+KAVvCA49iMj9YDTTwAzZwU8FIxQcGlMw/DWXSDyaVY5u/jO5w+G0HGIzdxJnqB85bFcpeshwmhE8Wl0bHkYQaaN/GwyLzyZWY4rlsvqbqHHkZgkGui/zpQq6k7n+N+atikTGKEwOWxW5Vu+1V+3WzLKawBqxSWcmXLHK0T2Kmyt128tnsBPO6oSQZzMdJgNwJO6ZKMfsI8hDSuzzyXvf8rbewRpTm2XG9n0d2tqMpVVxYdkw==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam03
+X-Stat-Signature: a61fjaeh6cp43jec83u9ighf851smo95
+X-HE-Tag: 1796279544-526622
+X-HE-Meta: U2FsdGVkX1+eKzLqFI0npPI6ciD2JFQQdRIps66EAEyRWLFhZL7yMMHsvbJD1PUtKSdHZyRx9UyXxNcUSCVWOVkMhjtIZOknkAUW1LChosTSdLLt08WuBO5zaFJHRF4u0sHY1pF0xWKbG6Gf6njzWN6OPivOLXuX7+9Wrhc0Ofk3hfcWA++z37cIcrEOgwMdH/rYgZAqLlnb7Y97oMhWeJQnMZzpQFPnJKHGNWrUHcsIrQsS+COoffwf/68xOSFRWJfbdJ93LfwbnynfRtZa/gcREyFwTZbumB2jnI2d7f5woEPKpRPY7I7VRhMtEmv7aKyVTt4lH5zPLDOvwvfqYI4s2qruATkUBxumsY5k3MYMikGzeT4YQAr5D0cXBE4eygZe9GFGfaveUznTKeXcUtx1gUB8BTNUA3d2IVZA7EI22MEm6inqeize70SR1/Naox6P/MjPLYYr5K2xIS87/uVt9eljndNI6pQpJ7ojt/HEKXNiBVvyLBThmiU7fApIV7JpRj9Lm+ipbRxvlxoBK6cmEwfzC+E6/kQ7aALNwtyli236fRzOc55fMyUH7YyoRVVJ4oNN96VyADCFA9fhHz2C/T2XW7vqgiKaaPmPGrVk/kApV5j+Houf77k3ZrMgrhKdF3sb45j8v3zARvlnvnT5eJubuUWTzYWOl71OcUGEI577szlhGCfRMIoSWadBZLetLqkxYOlPYcdMXTs3CvnmN8DJ3RzcKCnwCo8oAUonNdStOS8m/dA0bU6K+LLopsY3PcAoUn5bsrScq0ziMpIY9fOl11GlI7uIwWknfKMlH2eGL3edpqElOWmhjq9DR6R6wUNrK5vCIGq+Kk1swpHHbjLUOijpOKtNtKP04Jd0Kdv8XAR9idglSCrRJRCCNdccaQb1piLEznVGbAqOLo+KFB9awtmTFQ7C1XAtZ3NWfmsYE2UUhathh2jtUQxbO7YepEEz4hn8Uch4zRp
+ i4GbCeVm
+ xOz43QdMTm8LaVdrt5iQeZFJ8K0gUtJzG3wmfdMI4As/FV2oCoAVNvwsAvwoDUXpG/O/0IjyMRNfO63cKofaYXB5DP2ZEy5VMUbHcOswnTiiKMz9qg2ObuR+lPFW+L5nsv6HVFC1C1y7Ljol47qL3uRKPtOtrX1duMt5fT/4QdwFAJOE0NwI1I2oV8KA57MB1TUolPhVPU72613Qu/yLfGmBaYXFVWiSwiUk3nc4Bq+5vznVvY+DjW4U3JaQoCtkziWqF94HHxPoAbRQaHyumFkWUkxakidwM+s7wEIC0eWHKHoHsGvSSKpf/T3L2XGIOGaA80HYMSULHPI0KGmJj1r/1WMdS/8iuPQgmnY1sToA8nP5JlG3GJP5SioTG9tY3TltpHTnFo0q9VcOeEmUTSXNA2yY+vECNn6fC6DUGuD+aSZTCT8bMqWm3DNR519MbPPFdY5r/HXZpOHLNgBUfZRRMPG/0xHHEDHcPw0qA9O1dp5ZmXoWr9fT5rcU0iyBblv1uo/7D5uU0Dg51M+N/5hCWwiBrSOjatuqbnyix2I4OWJca5HaGO/jph0ootfEFZSnPGuXH+c/nlLq6aobYX/wPITjI6A/tiv6d/s7lILn+VnOeZsRYc0D6Lh6vVIdfWjTg5wfTPq0Mm3GqAHvD7HFrZrqkq9hNXlCbjS06UNX7Hc+zvCTqwlsFesvOF/SIgSbVy4tgVZYihaKgjuYQ04LwxdA462oAxC7clpzMlG5pK7brrA4z8R82IpY1zEllVz8FYoyYh/0ymrMqxV9lQMeKg2e1OX5FFSzH0TeoZJTF1uPrarC+cYaWvvW0kMbN3S/5spKEuN+XwZI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,53 +92,95 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Barry,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] kho: err_free_bootmem in kho_init() frees active inherited
+  bootmem
+- [Medium] kho: kho_init() skips CMA accounting when kho_mem_retrieve()
+  fails
+--
 
-On (26/12/03 13:10), Barry Song wrote:
-> >  static void __init zs_stat_init(void)
-> > @@ -1461,6 +1471,7 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
-> >         struct size_class *class;
-> >         int fullness;
-> >         struct zspage *zspage_to_free = NULL;
-> > +       bool kick_compact = false;
-> >
-> >         if (!zs_handle_is_allocated(handle))
-> >                 return;
-> > @@ -1481,6 +1492,10 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
-> >                 } else {
-> >                         kick_deferred_free(pool);
-> >                 }
-> > +       } else if (READ_ONCE(pool->compact_threshold) &&
-> > +                  !delayed_work_pending(&pool->compact_work) &&
-> > +                  zs_class_can_compact(class)) {
-> > +               kick_compact = true;
-> >         }
-> >
-> >         spin_unlock(&class->lock);
-> > @@ -1488,6 +1503,8 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
-> >         if (zspage_to_free) {
-> >                 __free_zspage_lockless(zspage_to_free);
-> >                 atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
-> > +       } else if (kick_compact) {
-> > +               kick_deferred_compact(pool);
-> >         }
-> >  }
-> 
-> Hi Sergey,
-> 
-> Thanks very much for the quick patch! I'm always amazed by how
-> quickly you come up with patches :-)
+commit 8ab45df6c0cc32b7be0a781a67fbb61c13c0156f
+Author: Chris Down <chris@chrisdown.name>
 
-:)
+kho: skip bootmem setup in kho_init() if bootmem was inherited
 
-> For both zram and zsmalloc deferred compaction, the kick is currently
-> in the free path (zs_free() or slot_free()). I wonder whether we
-> also need to kick compaction from the allocation path.
+This commit changes kho_init() to check kho_in.bootmem_phys instead of fdt
+when deciding whether to skip releasing bootmem areas to CMA, so inherited
+bootmem is left alone even if kho_mem_retrieve() fails and clears
+kho_in.fdt_phys.
 
-So allocation path doesn't create fragmentation.  It adds a new zspage,
-but only if other class zspages are full.  And that new zspage with one
-active element is the worst case, but there is nothing to compact: we
-have all full zspages and one nearly empty zspage.  Am I missing the
-point you are trying to make?
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 15fb892a4412d..43ecef317cfdf 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -1928,10 +1928,16 @@ static __init int kho_init(void)
+>  	if (err)
+>  		goto err_free_fdt;
+> =20
+> -	if (fdt) {
+> +	if (fdt)
+>  		kho_in_debugfs_init(&kho_in.dbg, fdt);
+> +
+> +	/*
+> +	 * We've booted from the inherited bootmem. That means this kernel is
+> +	 * already using it. As such, leave it alone even if the handover is
+> +	 * dropped later.
+> +	 */
+> +	if (kho_in.bootmem_phys)
+>  		return 0;
+> -	}
+> =20
+>  	for (int i =3D 0; i < kho_bootmem_cnt; i++) {
+>  		unsigned long base_pfn =3D PHYS_PFN(kho_bootmem[i].addr);
+
+[Severity: Medium]
+Should the err_free_bootmem unwind path in kho_init() also check
+!kho_in.bootmem_phys instead of !is_kho_boot()?
+
+kernel/liveupdate/kho_core.c:kho_init() {
+	...
+err_free_bootmem:
+	kho_out.fdt =3D NULL;
+	if (!is_kho_boot()) {
+		for (int i =3D 0; i < kho_bootmem_cnt; i++) {
+			void *start =3D __va(kho_bootmem[i].addr);
+			void *end =3D start + kho_bootmem[i].size;
+
+			free_reserved_area(start, end, -1, "");
+		}
+	}
+	...
+}
+
+Because is_kho_boot() checks kho_in.fdt_phys, if kho_mem_retrieve() fails
+and clears kho_in.fdt_phys, a subsequent failure in kho_init() will take
+this branch and call free_reserved_area() on the inherited kho_bootmem
+regions that the kernel booted out of and already released to the buddy
+allocator.
+
+[Severity: Medium]
+Should the call to kho_account_incoming_bootmem() at the start of
+kho_init() also test kho_in.bootmem_phys rather than is_kho_boot()?
+
+kernel/liveupdate/kho_core.c:kho_init() {
+	...
+	if (is_kho_boot())
+		kho_account_incoming_bootmem();
+	...
+}
+
+Before kho_mem_retrieve() runs, free_area_init() marks the inherited
+kho_bootmem pageblocks as MIGRATE_CMA, and memblock_free_all() releases
+their free pages into the MIGRATE_CMA buddy lists.  When kho_mem_retrieve()
+fails and clears kho_in.fdt_phys, gating kho_account_incoming_bootmem() on
+is_kho_boot() while returning early on kho_in.bootmem_phys leaves those
+pageblocks unaccounted in zone->cma_pages and totalcma_pages, causing
+CmaFree to exceed CmaTotal in /proc/meminfo.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796126791.gi=
+t.chris@chrisdown.name?part=3D1
 
