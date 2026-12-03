@@ -1,126 +1,169 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2615606A32F
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7642B606A339
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 17:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RJ4mRvLE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaE7h5E+
 Received: by kanga.kvack.org (Postfix)
-	id E24C86B05BB; Thu,  3 Dec 2026 12:02:23 -0500 (EST)
+	id 4FE8D6B05B3; Thu,  3 Dec 2026 12:02:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DFBFF6B05BD; Thu,  3 Dec 2026 12:02:23 -0500 (EST)
+	id 4D54C6B05BD; Thu,  3 Dec 2026 12:02:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D11B76B05BE; Thu,  3 Dec 2026 12:02:23 -0500 (EST)
+	id 3C4F26B05BE; Thu,  3 Dec 2026 12:02:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AC71A6B05BB
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:02:23 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id A8EC0A842D
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:02:22 +0000 (UTC)
-X-FDA: 85503290124.29.9B98BCF
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	by imf29.hostedemail.com (Postfix) with ESMTP id B6B81120019
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:02:20 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=RJ4mRvLE;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf29.hostedemail.com: domain of 3mqARawsKCIExzxjjsiwfsglttlqj.htrqnsz2-rrp0fhp.twl@flex--suseendranb.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3mqARawsKCIExzxjjsiwfsglttlqj.htrqnsz2-rrp0fhp.twl@flex--suseendranb.bounces.google.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796317340;
-	b=yQMMnrgtsg89zBzWY4E1RfTDQRsDX9dqto3bPp6cRVJAu5eAw4v7/zEZQGbJ2FLQIN72bX
-	0LBERgI9xX30czurOkXdXRHF7x6vdhznfr4ai9PckJ1aoMbFYkQaLJqDC2bQRnbuTrUmjZ
-	u1GpJL1DE5bhomgQWBTv2OUnN7tjSlg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796317340;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 119336B05B3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:02:58 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 940D51A07BB
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:02:57 +0000 (UTC)
+X-FDA: 85503291594.16.2779D14
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 3AE9C16001C
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 17:02:55 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HaE7h5E+;
+	spf=pass (imf08.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796317375;
+	b=WJm43xukSZKvpdp+OU6P/R58RydhT110qeWRej9M2DcGcoAuySClzl0sOqXxJBZtqNLEEq
+	6THKXmyZHb7vjml7EceZO6zZdSiZGsD9E1rTjIr+uJ+01hEk7VkkUQZOj36S89jzFx0/of
+	0N3og9oJVdc8j0khvlr+tMd3amRlPYY=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796317375;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=D087ZCYjlYVMs+4aSwyHru0jvEINoAAdrZKjRL9oSMk=;
-	b=T4GCv5QRcOP5PSUhDKNf+nndr1FFewNi4XePUvpykpNn1uSIIApCYpDOlcy9maNjp6JUNA
-	r1nddHbaxjkFEw0JKS3d1CajwcGndtyHWfFm8fDIP6/9M9iPgjGshKtu/izyJ7rexrla6t
-	ss7rF36OFg+nX233eKX4EislVqboPS0=
-ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=RJ4mRvLE;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf29.hostedemail.com: domain of 3mqARawsKCIExzxjjsiwfsglttlqj.htrqnsz2-rrp0fhp.twl@flex--suseendranb.bounces.google.com designates 209.85.167.197 as permitted sender) smtp.mailfrom=3mqARawsKCIExzxjjsiwfsglttlqj.htrqnsz2-rrp0fhp.twl@flex--suseendranb.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5735cd94235so49444b6e.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 09:02:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796317340; x=1796922140; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D087ZCYjlYVMs+4aSwyHru0jvEINoAAdrZKjRL9oSMk=;
-        b=RJ4mRvLEk+RYAaf8/zR0uZP/6+pl0FlMmLJzCPEvMlJLS/shkuLS/NKFB2Xpo9QTWu
-         H/iHFTu88xYwGIAX0k83SxuCeI456QVCP7Qk+4yPhutzDKL2DhDVpHsW6KfEfUlDIY95
-         BmC5MWZtcAsuGBLQm3ZxEaMEHsSAeXMKOY/YGHx2c9cZCANi4XFMbazCJbZCTTBeH4xd
-         WZdWQ6BBubW9ChqrWmlVKAJKNDnaEC9iCGYMjKF8QzEpCCxIE2M8x3kHbFjqlm/4lQM0
-         Yylg7hvV7FZCtb+lsBjFsfyC+14DB2zcciB0CsbVmKnoLZgekOXd+gZg3cs32VZdrnL2
-         UNfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317340; x=1796922140;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D087ZCYjlYVMs+4aSwyHru0jvEINoAAdrZKjRL9oSMk=;
-        b=VkVfuhqfp3g816LOBKr6RX8WvesgMiblhlK17ef7S1gHuayyHWzQwjoqZ29KjnVMpN
-         xN5/ttybSEKu18/uR69653ayDI84hzDI6lR8Omz75ePEDjHnNI6uRO4em8SMDdKDPbXc
-         AeOuKugZFb4L4UrF4zMWPBelc7SzgldUXx3YBIB6+Lyw7WarIFWOT7fGUmCsDHdJlHp1
-         vkmHGOOeJjGQwZEzBTTthu1notbkNwItKiGPGytXyzNWPtOXPsalNT7o7MvyNfGiOMsG
-         bfOzDJuyBwh3eYTMIwLOJ3fHg/NEvoSMPtwn3Krgip4eswgHGdN7eBHLJwuAXuCy40iG
-         eiuw==
-X-Forwarded-Encrypted: i=1; AL+hErHXVek1fR/dMTTiqut2Oobt6tvHe9/HM4PYNVtQh89kUpdqgHosbHbAqKkxNLOhxCRewbwcHHLlhw==@kvack.org
-X-Gm-Message-State: APuU4Z/SdnPBJiKrfKD6xnfaKibfpsipD1MOQQby+6IO2AvakkW/gem1
-	/b8KScCWSbjzpkcoG1EKFnWDr/oqE8PuB8TsE6qossZx/xNV4g2+xlpG0MHM/GGTcZDDWHfb1mV
-	saU1DM+2HQpgHuWfqx6j/wF7uhA==
-X-Received: from oobeu17.prod.google.com ([2002:a05:6820:3091:b0:716:84f6:89ba])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:161f:b0:71b:8a74:fc20 with SMTP id 006d021491bc7-71b8a7501c1mr24340469eaf.39.1796317338834;
- Thu, 03 Dec 2026 09:02:18 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:02:07 +0000
-In-Reply-To: <13f4b407-7020-451f-89c9-61bfa59c763c@intel.com>
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Cmxbo4a8D3QhPdvpDu/4URiIlE06Prt6wtwVe/aefZ4=;
+	b=VmpBEoz4qZbMY0irtHkJ6semnYpg9ARoljrkIrCQgq5Fr50bHlT6uxITR2SK2F3tHwwMMB
+	4N71xqcuZsrbUGUCTnUVM07CRoGrioQNtjuRKZfQWfAR/rp7EoTSGbNaJgEbHlgNteoaek
+	qgsT1KGUWeTP23dzR0jpSVhY1lUEMwE=
+ARC-Authentication-Results: i=2;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HaE7h5E+;
+	spf=pass (imf08.hostedemail.com: domain of devnull+kasong.tencent.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+kasong.tencent.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9BBD060D71;
+	Thu,  3 Dec 2026 17:02:53 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796317373;
+	b=j8Culc7PrXmfBm9+15G1BH8xOQOKwXM4K3ZXSl4QZxrn8Ggwib3UlHDbt6oMU1qWnRWi
+	 QhaHIfsBlJs0COALi6u68MIwW02HjR+kZZKLq2oq1nbz2P7WD25gj65vIZwcRZTVnImzM
+	 QVLfOuo8toq54cUFyXd22Ohuv4nZSy+tblDmFvqZtOgq4XgljY3jUtdVF7tM7sIGIliFw
+	 TfTdd9x3LO2sqmwdcy2trj+TijChrbovYoVPbeOmyn0kSzzWCSCsNmD3qyOzks1IJFvvX
+	 zvIrCV/6C+QaUWwFovKY1I5BYI+NqRyxE1qIwIpUgWzwYXp1DCMQKu0/CSLzeSIK3qA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796317373;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Cmxbo4a8D3QhPdvpDu/4URiIlE06Prt6wtwVe/aefZ4=;
+	b=vdU/W1JNuKp4tBPg+E/NoqQHms7NXT2C0Duee2cORkKazVY/kw9j2A9aAArsJsLyX6UT
+	 5oeljBCTfavoDoaDqKyKlsq/fK259D/Y0ojlGA8zmNAs5jdGgaUvFD6fRL2ql6Q6u5xaT
+	 B33W3+6zlLkCy7m5XrqsTuuJAZka2fFCV54vVg3+QZahQV60UKLZPezTETiIf7B1JG0QB
+	 g7KTJl3JuhsrzQqtwZM8G6IYxjvFaSimIYe11fs9sMFP9C2ZTkZdXlOISlDOjY2vPlUHk
+	 1xDOJMOri0lVZWM9bSD05OEuWHoubrI/cIVqJF6Ujy23PLyuMWxJ31KuVI+YffWSEng==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 71C691F000C1;
+	Thu,  3 Dec 2026 17:02:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796317373;
+	bh=Cmxbo4a8D3QhPdvpDu/4URiIlE06Prt6wtwVe/aefZ4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HaE7h5E+uddbFsJm89339PBNReZDNNCySfC2viaBEuMWYf06GxVDPTQpZG++Wiegv
+	 RVtnaGyd0qNDQOPduKtc9PYN6vf2E5DlssEvlzwdFXZYE/kWoSfDwA/h1zHl2E9CED
+	 zaV7X4eTN8176QyFX4A/AA2r4x9WpD/2OAnpT0Gv/dQM13dXrDjJzeehAlwT+Ko4jw
+	 A/oy+hUm/dB0Bf3jMWsR47fRVX6YD4gN28sMKJJp2h7N609q+PxZtr7Zi4t5pqpoo4
+	 m86Dg6Y8E5NcXEDfeLW6SKB9VGLrSN7ZZbBfBQzqwIuIPTt+UaA1VH4GYnzVVFbaLH
+	 j+l6Gj7CFkTTw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BB9154FA3B;
+	Thu,  3 Dec 2026 17:02:49 +0000 (UTC)
+From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
+Subject: [PATCH v8 00/19] mm/mglru: frequency guided promotion (MGLRU-FG)
+ and flag cleanup
+Date: Fri, 04 Dec 2026 01:02:31 +0800
+Message-Id: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261202001946.1226273-1-suseendranb@google.com> <13f4b407-7020-451f-89c9-61bfa59c763c@intel.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203170208.4170050-1-suseendranb@google.com>
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
-	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
-	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
-	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
-	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: 13e6pmqo3snruiqu6e4zwmidxugk65py
-X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23Qy2rDMBAF0F8JWldFGr2z6n+ULvQYJSqNXWzHt
+ AT/e+UEahV3M3Bhzh2YGxlxKDiS4+FGBpzLWPquBvt0IPHsuxPSkmomwEAzA0Avp4/hSvOJCg/
+ RKiMNqEDq+ueAuXzdq17fHnm8hneM0+rXjXMZp374vt+a+br3qLVMbrUzp4zKZJNPwtWhXybsI
+ nbTc+wvZC2eYaOO84ZCpRk0qhhAJ2/2VPxSzphoqKg0hiSV1F6F5PZUNpTrhspKgTNtFIssZL+
+ naqOcu4aqSh0iQkZnPKQ91Q2F9k26UpszeuGckP6fN5mN1tFQU6lyWnmnk9WJ/aXLsvwA7ALN3
+ hYCAAA=
+X-Change-ID: 20260722-mglru-fg-3a2c8574725b
+To: linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+ Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+ Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+ Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+ Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
+ Ehab Ababneh <ehab.ababneh@intel.com>, 
+ Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
+ Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
+ Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+ Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
+ Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, 
+ cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
+ Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Ridong Chen <ridong.chen@linux.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796317365; l=33995;
+ i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
+ bh=ffHTeTKVEScTNg7SGGXKx7gWpEZjcWX70DGdfqw4qB4=;
+ b=NCHlIprTF5EOkXOf2lUfS11rvg+cWJAFaxNiXZMaX7n4ynY4Luu0lxJYKhuzXWg2CLqMtkIPC
+ kuMcytilV76AF3ZJ/0lxzEIgmYbIe+WpOl/pYiQ3II6SZHSoxXazVDf
+X-Developer-Key: i=kasong@tencent.com; a=ed25519;
+ pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
+X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
+ with auth_id=562
+X-Original-From: Kairui Song <kasong@tencent.com>
+Reply-To: kasong@tencent.com
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: B6B81120019
-X-HE-Tag: 1796317340-176330
-X-HE-Meta: U2FsdGVkX1+Y+NLYnKUG4tdXof1x81SbLjdmEZSZdlpMOB+BqT5lU2hDic8zT9s6F7a4sB1f7iks4SkU1WbDrUC4eOb5oITQmvwMs8N/a+TArsUrPa4qxfxqJhdZ3ZJyYAeoz+kGa+uzOx6pBQ3rnErZpsD52PTwtnfOTdVgLJa/iWrDOmWW3JnWJB4Vd/pH7OmiglWd0smTslvwLhknnhVLg1ZaQftF91k+3fyL1ep+1ZjI+FylUXop8qjFlv++cPGE4HCkg2B/qf4SnQ1B3A9xQKL2soccyFMQYfGB2jVaLTBBk7BeYp7gbsFaPV1y3HKrPClcZlSFTgbKYb2EJrXy+IUxEO7kdoyCtv+gOyR0aJLrzb6LjwGzipI35gVVPtWncTeH2hrZ/4qiMxuRCgYKYBj8FJSG//DRsEKwqBjajo77mZt114TmyLLNeFl1t25+ODnyH8nkFbXYivhplG2owZUoL2JyUvn9SJ8g/n1Df3pEbPBpKk/ceS7cDPEc14JqyVN/m9+Eoo6lSo7AtcGDrR9p+TwSGuYtjpHNV+pffiWkXB6UYik217qFMw5JjyIv/DhIZ8LppV8iEdycNxgFzT1uyWkoUgxD84eM/7+gtrmQtAPmGgn4uG5eqxslLrq0huJk/8hYtAu/FoO3Bkl/qnkOY62HfhPNik/bsESlsiNczTP10ZPavyOfmLJPUYzOGKqpalqG1YavxrsjDN+hOepeGBWCDtfKvOAZNZFS60+Aaszo+PVf4OjA6Xj9UcwWDQgg71c2GpBwTj0nZV5/srZ5vqx9FkiMsRiQddgoqtL5BaMqUJ34FoYpX16enRP3SPz+Quo02ekP/sf97VjdMdKEq/soJFa1UxXu/m6+At07x0GnTIapF7eUXfxWQtVowP2CyfHRPe2ME70PY7n+CztHCiCSasmJjCfq9WuX1RIAplx8AsDwO5QFAuQrNjqwCRIxJyHNPUPpwiK
- KyL2VoRO
- yop5LTEvhCMNa/lzgDaLAqxglFgY84fR7uKNGP5vTSBQeYib0isu7X/JCQ4hzvoCazZwAn6/vT+lEja8GKRiqNcONL1idTsJJHog8XgMqWQVf69neZVUvwlXz5JuPwhIsOtprfp7HpFM5BLT1yACEIf1pk30M/qasTPi+37c3wKJ4VBjGtOi34Mf/wFgt5TuPtvjW+YwPItrzZB2QaqjjS95A5E613oztjqMk0AjL2TQm0W3ba2jBMo6YSg6rGJ9goguCpV6LHX7IXfFz7gZU+3HGYSQAznjX7/j6A09UEON5auUqtNHyGcDbCHjfsVsBVJu7Cj6s5WgpGqr5/qbUh9mEqGToAx1h4x2m1iEFLzP/66WtvRf1JjS53G7m2qxJvBRlInWYzDv5fcQ0gdTNtoqF4L92Kj1wKcNzWnbOX6sp6Uv/8JCa0gHMKRHCsNzZMeU8r/w1a+q/YCK1nyZXoSWgPh+xK9Tc24yH+1etMp27q2NCU/3yi+SI27OXqjr6H2GwmW+PdjdH3oHEejqS8rx9uB7+9uyxxC4R+ppXBk1FMZDz1vkHFNWgQCLfaRac9SfLR2WBw3neh4IZl0paSR+fRwyrfWVmSwO03Ugy0KMFo16CBs/THzFUpmwLPEQdn1Q5gQGMXUQnt3hMsP++p0hF3RiEmqtlV27QpNbrYUo+pcv/iBt692KpaRptt3eO6hRgw5D4YedXYIGnWOa2j6Pl0Srww+1b5nFUNPgrhxBbs02F4GSnJm3W8+3p4HqIBvYigbO8HlVi8CF0iIEp8hoh2+xFl1MuhsCd1qzA76TvtILIkirvGnEt1xnR1zUaJy3E
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8enzcccc9bjiruhz176bnfnywd44ho7f
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 3AE9C16001C
+X-Rspam-User:
+X-HE-Tag: 1796317375-246480
+X-HE-Meta: U2FsdGVkX1+jq2RlBLm3Q5kWcZ7ZuhLx9hYiJvd7UtS+kYNOb9vmo+Fn/u2AaKZclU/sA9VFOhPBn904sYR5OZGZsRqYzYQn52B5MZwUhto1trwVeXSdVtYTNMaoRJaaspSH5Vee48CkHLo8L3LCwzgd5jjY9p7U4OsIKFLxgShPGo8qb7kRln5HLIDGhLQjZDPm9sGOw7c4jqPNJn1FSu/ExTuv8wGCZv7Cj0nZbwlbDcRy6REloQigWdXSALi3hOfSNo6x75v2D7fPiOHtxS7aagaqeQcFQnXgSzIB2BqNyUYCGG0ER86iRaYZtv7d0DhKewdosQ9H4xCDAOAbffVi2z9VQEzXuMPsQN9WMkAw//VZJchZV4HuujwqYTb2aUJSfQBaLRNQtWYGlNH4va4SQyuMSFZjT7J4fzJj+uGDUZdFUauJd8LLRSlovMYDnsU4km7PQfXljIRgysRlJ9qK0LxOr+rU8bSJ7luY1Ug13AT5leojzyaPlYl3DjAGl2f49uV7PXXHUsIauK+MhJ6Me9d6+GJG2m/4efQdnzjNc4TJNK/BPQ+xa+jdxESRXu9e7PoYh2cAsXb7ajfgJ0OOtBlh0/V4lJhXCNcSkgjeZ/xCO54EImqcExwe6BlgWy8OaofgMd2OUZP0Qc4yr4OQ7KFqQNKdflrYN03r9+HiSOi5puYAKgHfktmArw6eVQTjv9exA2tk5bJ1m+fxWkIBIT5l6bj84LUi7dqb2zmyK2GLm61o4lvs5kh+rwPNs3hyC6kp9Akk/lUzUE6vafC4mKwWv3RQHujHjfdhAx+wEpdGBB12fJHI9v//1iOPs9dR+M49FqX/Z01jdWJEAxd9OUXm0aD9lSJIaqfv0rXjPX8/33RjrkNMDf90CBf2SXIK5FSS6hUE3Y1TLwDlFCPnbqYWX0qFx4+W1ZpSVeGiTz4zQOlVuSBYSyoYFrET1gQ8olWjZTuPTsKHAMo
+ YfDZK/YW
+ RkjRIMPNZ4BxvLGXYD60VWbnmyudpDI0N4erJYwTPyNll7xVSj4SjmifNk+WOMaXRxzfW/hVJNJ8tDhrQTxUgxf3iJjmkPkl6Vcy1yQFghjesgsU98cMXrHzOsHdEKWRFB5PrHL70rz90EGY4ajplFr78T25AFgqJgsZUbnurg9Q1BmUNM64w+q7BQ2BunoqgZnMKCfmrVhZEd3jGYU66vMqCzaZ99KBdMp18cfUr4UB3zL1vCsJOgLA7FMDv1wW+eE6UaUiIEF0Ce0otaAP+C/LZ7sb3dTzI5cpb4xNQY0+UC94zR9tg0nCTPG7TbkKuURkejn4aSw5N+vp1piK+K/5aCOh6tWkPBW79jjZQURRHPF6lZmMecfgCy/mS08OQEac0fzbvbh7ZAWhZBVy3yGfp5tlgBlUQUn8eTWMiPsThC7VMB6dIcTsqBHvnqZMpq8rfg9ETKMpyoTELOcUY7Er4boGzVxDT3zCZE0Irtir4s+iNvzqbwvjfA4w2omD/bchaUFIdYtNW+EhlW0C2rf0VfZK+xzsH1yngadwh1wTzdjxB5icH6scUVX5dJRfMu6n/I3uJeryP6hVaMX+/n1QiiVG+zV+XboG2HaQozvtyiGYUL2S+bJ1aNKay6PwoJkrSs0FVSoRJ9ExvMrV3dr+F8lnMzinjnrm0/B2tJ10T1hjG61rx7QjFawPIIASzblVmIjbkJPp4I4dHNVxF0jK3cEexRqdUwGQqocQWA4a41RM1Ae8mg9B+xQhkbuen8oAnlXz60stbj+WL7SozgjlIPDSgYn1qjG9cMooelp0WQoSa39c+REM1E7oPcltsUbVsIY6aGk+XM3V4WhTs3I/RYlHmmjn7CGDbWmCrbl837D1TD0KwnCKwz9edktF0h/lSh9J7Vt6AxN/sDDoIDe8b+5jvHIemtRdHi63D8+4kODyPV+6mg/qt9sPO/vKatu1qyiVWabRn++fo6rs5NHx/FyC6
+ BNVjpkD8
+ dcB00faNpXGZSYF0FYiLCJsQ/2QksXE5uRM2PFPZaLPDxNC2hwlmcRs1DdgFlvnHY9rdbRXzpvgF7I4M7Gp31PtAf0nF7TaTKPJMP8zfBPrbqXnVyvSskvT62+foFTymGy9dYGmrwWoaHRRN1Stb5/ikHtxt4buZBuSnrMRKzVw7f8ZgPW9kHkutmxsdKi7UzaNW8OnPK/JFHn1LDESHykSq3d98qYdFmOMP8uqoZNGREKzLVW8q81KIgA1svMin74DasvqiLBE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,66 +172,652 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dave,
+This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+this year [1], based on current mm-new. Depending on the workload, it
+improves the performance or reduces IO by roughly 10% to over 50%,
+fixes multiple long-standing issues with MGLRU metrics, and drops one
+page flag.
 
-Thank you for your feedback. Agree that the cover letter jumped to the
-solution too quickly. Here is the goal and reasoning behind it.
+The series has been tested on multiple platforms (desktop, large server,
+Android phone, x86_64 and arm64 VM boxes) covering many typical benchmarks,
+databases and real applications, so far everything looks nice, with good
+test reports from other individual testers too.
 
-On Wed, Dec 02, 2026 at 04:34:59PM -0800, Dave Hansen wrote:
-> I think this jumps to the solution space far too quickly. What is the
-> actual goal? What does the carve-out achieve?
->
-> Do you just want to do your own memory allocation? Are you trying to
-> reduce 'struct page' overhead?
+Different workloads may get a flat, minor or dramatic improvement, the
+gain here is mostly from real improvement of LRU's ability to distinguish
+the hotter workingset.
 
-The goal is to let DAX/libnvdimm consumers use normal DRAM
-without x86-only hardcoded memmap=nn!ss ranges (which break when memory
-layout changes) or per-host firmware setup (EFI_MEMORY_SP): e.g.
-/dev/daxX.Y for guest VMs persisting in place across live updates, or
-/dev/pmemX for fsdax where block-filesystem semantics are needed instead
-of tmpfs.
+It also redefines the Active workingset metric for MGLRU, which fixes
+under-accounted PSI and poor active workingset readings. Cloud
+platforms like Kubernetes derive pods' working set from it and use
+it to make eviction decisions, MGLRU gave an unstable one there, and
+users ended up disabling MGLRU to work around it [20]. That is also
+a major blocker for us to deploy MGLRU widely.
 
-Primary requirements (as in the other sub-thread):
- 1. Arch-agnostic across ACPI x86_64, ACPI arm64, and DT arm64 without
-    per-host firmware changes.
- 2. NUMA-aware partitioning (keeping System RAM on every node) without
-    hardcoding physical addresses or firmware holes.
- 3. Preserving the exact ranges across KHO kexec.
+The new MGLRU-FG's design is kind of a mixture with LFU, it uses unified
+access frequency to distinguish hotter folios, but it still reclaims by
+generation. The generation and bounded refs together form a
+"logical refs count".
 
-For allocation, yes: consumers allocate out of /dev/daxX.Y (or fsdax)
-directly via existing DAX and libnvdimm drivers, not a new kernel
-allocator.
+Accesses increase refs. When a folio's refs reach a threshold, the folio
+is promoted to the next newer gen, and promotion caps the refs at a lower
+threshold. A folio with lower physical refs in a newer gen is
+logically hotter than a folio in an older gen with higher physical refs.
+Hence gen aging lowers all logical refs without updating every folio,
+avoiding hot cache pollution at no added overhead, while greatly
+extending the ref counting and hotness distinguishing ability. It also
+balances page table access counting against file descriptor (FD)
+access with a defined rule.
 
-Reducing 'struct page' overhead is a secondary benefit. Boot skips
-~16 MiB/GiB (4 KiB pages); post-bind, the overhead depends on how the
-region is bound (e.g. raw pmem uses none and huge-page-aligned
-device_dax on x86_64 shares tail vmemmap pages).
+The work here is mostly just a re-explanation of MGLRU's existing
+mechanisms, everything is already there, we just connect them together
+in a different way.
 
->>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
->>    after early allocations (and boot RAM cannot be offlined on arm64).
->
-> Could you talk a bit more about this, please? You're talking about
-> limitations of the existing implementation, right? Why, for instance, is
-> enhancing runtime memory offlining to fix this not an option?
+This version is rebased and retested on top of mm-new, which includes
+Barry's swappiness rework [16], and this series combines very well and
+became more important after that. High swappiness now drives aging and
+reclaim more aggressively, making the existing PID protection very
+inefficient. Meanwhile FG can promote reused file folios much more
+proactively, and the build kernel test shows a significant improvement
+for that case. I also observed FG performing better in generic cases
+after that series, as the more proactive aging populates more gens,
+which lets FG distribute folios among them more evenly [19].
 
-Yes, some of the problems are current implementation constraints. Even
-if lifted, I feel a few gaps remain with runtime offlining:
+Test results (CLRU means classical LRU):
 
- - Across KHO kexec, live ranges must be excluded early; post-boot
-   offlining runs too late on unpreserved RAM. kho_preserve_pages() and
-   reserve_mem= are already early-boot reservations and keep the range
-   as reserved System RAM, blocking DAX bind.
- - On cold boot, 1 GiB PUD mappings in device_dax (x86_64) need
-   1 GiB-aligned chunks. One unmovable page would block offlining its
-   whole memory block.
- - Offlining leaves the range as IORESOURCE_SYSTEM_RAM, so DAX requires
-   hot-removing boot memory blocks and re-adding them as ZONE_DEVICE.
-   In-kernel helpers exist (offline_and_remove_memory()), but it still
-   initializes and tears down boot struct pages on every boot.
+Build kernel test:
+==================
+This test is reworked: with the recent swappiness changes, behavior
+differs dramatically between setups, so it is now split into two groups,
+mild swappiness under mild pressure, and extreme swappiness.
 
-If you'd like to suggest a better approach for the requirements,
-I'd be happy to look into it.
+For the mild swappiness range (60/100/150), with ZRAM as swap (256G,
+lzo-rle) and a clean make -j48 defconfig build from an existing source
+tree on an NVMe drive in a 3G/2G memcg, the average of 2 rounds across the
+three swappiness levels:
 
-Thanks,
-Suseendran
+Reading with 3G memcg (lower is better):
+         real       sys    pgpgin   pgpgout pgmajfault refault_file refault_anon
+CLRU     1m33s   10m08s     9.76M    38.05M      1.85M         466k        1.85M
+Before   1m32s    9m27s    12.56M    40.49M      2.35M         345k        2.31M
+After    1m32s    9m15s    10.44M    35.74M      1.80M         347k        1.76M
+delta    -0.2%    -2.1%    -16.9%    -11.7%     -23.4%        +0.4%       -23.8%
+
+Reading with 2G memcg (lower is better):
+         real       sys    pgpgin   pgpgout pgmajfault refault_file refault_anon
+CLRU     1m54s   25m47s    66.35M   158.02M     15.51M        1.57M       15.52M
+Before   1m54s   25m15s    75.47M   183.48M     17.33M         973k       17.17M
+After    1m52s   24m00s    69.67M   171.01M     15.51M        1.19M       15.36M
+delta    -2.0%    -4.9%     -7.7%     -6.8%     -10.5%       +21.8%       -10.5%
+
+We can see the performance is better with lower sys time and total pgpgin
+with the mild setup. The slight drift of the file/anon counters is mostly
+swappiness balance policy differences, which looks OK to me as the total
+refault and IO dropped together with the build time.
+
+Swappiness is still respected. The extreme points below show a major
+improvement with disk as swap:
+
+Using the same setup, first with ZRAM as swap, then with an NVMe device
+as disk swap:
+ZRAM as swap:
+        sw   real  pgpgin  pg{steal/scan}_anon  pg{steal/scan}_file {anon/file}_refault
+CLRU     1  2m06s  68.70M       9.86M / 50.91M     15.14M / 25.67M  2.08M / 14.97M
+       100  1m32s   8.88M       9.15M / 49.65M     562.0k / 667.9k  1.69M / 409.9k
+       200  1m36s  22.35M      19.53M / 79.35M     151.1k / 227.7k  5.52M /  84.2k
+Before   1  1m42s  36.95M       8.45M / 15.43M      7.02M / 15.49M  2.19M /  3.58M
+       100  1m32s  11.80M       9.83M / 20.29M     780.5k / 830.1k  2.16M / 321.8k
+       200  1m41s  46.04M      29.87M / 68.96M          0 /      0 11.68M /      0
+After    1  1m46s  42.75M       8.84M / 15.80M      8.72M / 20.35M  1.96M /  4.54M
+       100  1m32s  11.08M       9.69M / 19.64M     804.0k / 856.6k  1.95M / 364.1k
+       200  1m41s  32.89M      27.00M / 57.04M       1148 /   1152  8.13M /    480
+
+Disk as swap:
+        sw   real  pgpgin  pg{steal/scan}_anon  pg{steal/scan}_file {anon/file}_refault
+CLRU     1  4m23s 153.56M      10.90M / 61.31M     36.00M / 55.81M   2.43M / 35.83M
+       100  3m16s   9.95M       8.22M / 52.72M     588.5k / 652.4k   1.93M / 435.3k
+       200  6m19s  25.36M      20.21M / 98.19M      94.6k /  94.7k   6.30M /   9365
+Before   1  3m07s  27.18M       6.41M / 11.55M      4.83M /  8.80M   1.38M /  2.53M
+       100  2m56s   9.52M       6.31M / 13.75M     609.1k / 628.3k   1.26M / 251.7k
+       200 10m30s  71.66M      38.59M / 92.30M          0 /      0  13.87M /      0
+After    1  3m18s  33.86M       7.60M / 14.89M      7.74M / 16.41M   1.37M /  4.14M
+       100  2m46s   8.94M       5.69M / 13.86M     704.1k / 741.3k   1.09M / 268.8k
+       200  6m03s  30.04M      19.72M / 49.85M        194 /    194   5.00M /    142
+
+For sw=1, pgpgin looks higher, but that is because files are reclaimed
+even harder, as swappiness asks for, while the performance is still OK and
+better than CLRU.
+
+For sw=100, the reading suggests the performance is better with a better
+reclaim balance: pgpgin and total refault are down with both swap
+devices, and building is ~10s faster on disk swap.
+
+At sw=200 the disk swap build goes from 10m30s to 6m03s, almost halved.
+The existing protection almost stalls the build there, while FG promotes
+folios much more proactively. This is consistent with the pgrefill
+counter below (Before -> After):
+
+pgrefill         sw=1              sw=100            sw=200
+DISK       3.78M -> 10.23M   16.02M -> 24.17M    8.17k -> 34.28M
+ZRAM       6.28M -> 11.09M   22.21M -> 30.94M    5.20M -> 42.85M
+
+In summary: MGLRU with FG respects swappiness well and improves the
+performance by a lot, with lower pgpgin and almost half the build time at
+the high swappiness values. The cases where MGLRU used to fall behind CLRU
+now lead as well.
+
+FIO cached read with zipf
+=========================
+(This is a simplified version, fuller coverage can be seen in [17])
+
+Using an NVMe device, in a 16G cgroup, total file size 40G, this
+measures the LRU's theoretical ability to distinguish the hotter
+portion, 2 interleaved runs per config (only n=2, but it reproduces
+the picture of the matrix in [17] just fine), THP off, swap off:
+
+Using read()
+------------
+numactl --membind=0 --cpunodebind=0 \
+fio --name=fg --numjobs=16 --nrfiles=1 \
+    --filename_format="/var/lib/kmultibench/realdk.\$jobnum.img" \
+    --size=2560M \
+    --buffered=1 --ioengine=sync --rw=randread \
+    --random_distribution=zipf:$ZIPF --bs=4k --time_based \
+    --ramp_time=120s --runtime=600s --group_reporting
+
+Avg IOPS (higher is better)
+ zipf:θ       CLRU | MGLRU before (vs CLRU) |        FG (vs CLRU) |  Imprv.
+  0.8       396,247|      403,014 ( +1.7%)  |    468,872 (+18.3%) |  +16.3%
+  0.9       601,304|      616,291 ( +2.5%)  |    713,928 (+18.7%) |  +15.8%
+  1.1     2,077,516|    2,158,626 ( +3.9%)  |  2,462,189 (+18.5%) |  +14.1%
+  1.2     4,439,193|    4,546,680 ( +2.4%)  |  5,204,998 (+17.3%) |  +14.5%
+  1.4    14,318,444|   14,122,531 ( -1.4%)  | 14,620,584 ( +2.1%) |   +3.5%
+
+refault/read (lower is better, defined as workingset_refault_file / reads)
+ zipf:θ      CLRU | MGLRU before (vs CLRU) |     FG (vs CLRU) |  Imprv.
+  0.8     0.21707 |       0.21288 ( -1.9%) | 0.18887 (-13.0%) |  +11.3%
+  0.9     0.14359 |       0.13994 ( -2.5%) | 0.12292 (-14.4%) |  +12.2%
+  1.1     0.03919 |       0.03785 ( -3.4%) | 0.03267 (-16.6%) |  +13.7%
+  1.2     0.01609 |       0.01551 ( -3.6%) | 0.01323 (-17.8%) |  +14.7%
+  1.4     0.00167 |       0.00182 ( +9.0%) | 0.00133 (-20.4%) |  +26.9%
+
+For typical read() following zipf distributions, FG improves every case,
+mean +12.9% IOPS and -15.7% refault rate.  FG protects the hotter part
+of the workingset better when under pressure, the only case where MGLRU
+is behind CLRU is also ahead now.
+
+Using mmap
+----------
+command: numactl --membind=0 --cpunodebind=0 \
+fio --name=fg --numjobs=16 --nrfiles=1 \
+    --filename_format="/var/lib/kmultibench/realdk.\$jobnum.img" \
+    --size=2560M \
+    --ioengine=mmap --rw=randread --fadvise_hint=0 \
+    --random_distribution=zipf:$ZIPF --bs=4k --time_based \
+    --ramp_time=120s --runtime=600s --group_reporting
+
+Avg IOPS (higher is better)
+ zipf:θ       CLRU | MGLRU before (vs CLRU) |        FG (vs CLRU) | Imprv.
+  0.8     1,062,221|    3,591,468 (+238.1%) | 4,066,055 (+282.8%) | +13.2%
+  0.9       658,512|    3,785,168 (+474.8%) | 4,475,720 (+579.7%) | +18.2%
+  1.1     2,183,796|     2,166,070 ( -0.8%) |  2,451,181 (+12.2%) | +13.2%
+  1.2     4,785,117|     4,710,772 ( -1.6%) |  5,199,245 ( +8.7%) | +10.4%
+  1.4    20,654,851|    20,685,287 ( +0.1%) | 21,598,890 ( +4.6%) |  +4.4%
+
+refault/read (lower is better, defined as workingset_refault_file / reads)
+ zipf:θ     CLRU | MGLRU before (vs CLRU) |     FG (vs CLRU) |  Imprv.
+  0.8     0.12460|      0.02124 (-83.0%)  | 0.01898 (-84.8%) |  +10.6%
+  0.9     0.13972|      0.02010 (-85.6%)  | 0.01717 (-87.7%) |  +14.6%
+  1.1     0.04036|      0.03955 ( -2.0%)  | 0.03446 (-14.6%) |  +12.9%
+  1.2     0.01689|      0.01673 ( -0.9%)  | 0.01507 (-10.8%) |   +9.9%
+  1.4     0.00209|      0.00206 ( -1.4%)  | 0.00184 (-12.0%) |  +10.7%
+
+For typical mmap read of file following zipf distributions, FG also
+improves every case here: mean +11.9% IOPS and -11.7% refault rate.
+MGLRU remains far ahead of CLRU at theta < 1.
+
+Worth noting, without fadvise_hint=0, we will see a regression like this:
+ zipf:θ      CLRU | MGLRU before (vs CLRU) |       FG (vs CLRU) | Imprv.
+  1.1    1,949,856|     1,667,041 (-14.5%) | 1,708,521 (-12.4%) |  +2.5%
+
+That's because MGLRU deliberately disables hotness tracking for
+MADV_RANDOM areas while CLRU still has refault distance. I don't think
+this is a blocker: that is exactly what userspace asked for, and we do
+plan to unify refault distance and improve shadow usage [8], [9], which
+should also help with workingset shift [18]. FG is the baseline and we
+will revisit that later.
+
+Worth mentioning: a previous version test showed FG slightly lower on IOPS
+for one config while its refault rate was actually lower. It is mostly
+due to locking contention:
+
+The earlier perf lock contention analysis shows the lazy promotion could
+make MGLRU's isolation a bit slower than before:
+
+command:
+<same test command above, with 4G memcg, zipf:1.2 and a 300s runtime, and below tracing>
+perf lock contention -ab -- sleep 355
+
+Result (runtime=300s, 4G memcg, zipf:1.2):
+  config:θ       IOPS | mean clat | sys% | lruvec lock total wait |
+  CLRU          1,868k|    8195 ns| 6.01%|          ~10 s         |
+  MGLRU before  1,677k|    9173 ns| 7.25%|          ~75 s         |
+  MGLRU after   1,837k|    8488 ns| 7.33%|          ~78 s         |
+
+MGLRU now promotes more folios due to FG lazy promotion while holding
+the LRU lock, which is a good thing for most cases since it protects the
+workingset better. The lazy promotion cost can be reduced later by
+batching and prefetching during scanning as demonstrated before [12].
+
+MongoDB YCSB [2]
+================
+With recordcount:18000000 operationcount:27000000, threads:16,
+100% zipfian reads, workloads a/b/c, in a 12G memcg, n=2, with a
+5000 IOPS cap on the block device, and a 0.25G WiredTiger cache to
+simulate a slower device and stress the LRU more:
+
+Throughput (ops/sec, higher is better):
+CLRU:         13,474.85 ops/s
+MGLRU Before: 14,101.40 ops/s (+4.6% vs CLRU)
+MGLRU After:  16,577.92 ops/s (+23.0% vs CLRU) +17.6% vs Before
+
+READ p99 latency (us, lower is better):
+CLRU:         69,028.33 us
+MGLRU Before: 65,065.67 us (-5.7% vs CLRU)
+MGLRU After:  6,977.67 us (-89.9% vs CLRU) -89.3% vs Before
+
+READ p50 latency is essentially unchanged. The setup differs from
+previous posted ones as I'm trying to enlarge the test matrix, but
+still we are seeing very nice results.
+
+Chromium & Node.js test [3]
+===========================
+Using ZRAM as swap, 64 workers (32 memcgs x 2 NUMA nodes), 256G
+zram, 1h testing:
+
+                 Total requests:
+MGLRU Before:            146,229
+MGLRU After:             242,644 (+65.9%)
+
+Worth noting there seems to be some reclaim balance jitter for this
+test, while the balancing in upstream is not doing very well at this
+point too, so this is worth more investigation later.
+
+LevelDB Scan/Get
+================
+I also retested the LevelDB benchmark from the cache_ext paper [4].
+Interestingly, mainline MGLRU already beats CLRU on this one after a
+recent change in lru_gen_folio_seq that bumps new folios with refs == 1
+to the second-oldest generation as discussed. That change accidentally
+gave random reads a higher hotness level while making sequential reads
+much colder as described before [13]. However it's unreliable and
+incorrect because it depends on LRU drain timing, and hurts some workloads
+as reported, or where the sequential part is actually hotter (any workload
+involving hotter large file and many small cold files will be affected)
+which is reproduced below.
+
+This series improves it while covering ordinary workloads too and fixing
+more regressions:
+
+LevelDB Scan / Get, Throughput Total:
+CLRU:         4708.3 ops/s
+MGLRU:        5026.9 ops/s (faster than CLRU, but hurts other workloads)
+MGLRU After:  5179.2 ops/s (even better in all cases, and no regression)
+
+The hot-sequential and cold-random workload can be easily reproduced with
+SQLite and grep. SQLite continuously scans and looks up a small hot
+portion of a DB file, while grep iterates over a set of small files much
+larger than RAM [5]:
+
+         SQLite scan & lookup time:       Grep iterate time:
+CLRU:                       14.51ms               13281.37ms
+MGLRU mainline:            567.05ms               13694.47ms
+MGLRU After this series:    10.58ms               12930.43ms
+
+The grep cold portion is larger than RAM and accessed only once per
+iteration, so there's no promotion of any of it. CLRU handles
+this reasonably. Mainline MGLRU has a clear regression; MGLRU-FG not
+only recovers but is able to catch some hot parts from the cold grep
+workload. This test is somewhat subjective, but the signal is clear.
+
+An alternative fix was discussed previously too and I tested it as well
+[17]. FG is still better, and its gain holds on top of it.
+
+Android (For reference)
+=======================
+Testing on Android is quite difficult: lack of mainline support, and it
+is very noisy, but I did an informal backport on top of the 6.1 GKI tree,
+testing with a Pixel 9 Pro (16 GB RAM, 8 GB ZRAM, Android 17), preserving
+the frozen kABI layouts so the implementation is limited [14].
+
+The "before" and "after" kernels share the same base and differ only by
+the FG series: the "before" tree has MGLRU aligned to the current upstream
+code. (And BTW that alignment also improved the performance by a lot,
+which matches the report from previous MGLRU reclaim optimization
+series [11]).
+
+The workload is a churn loop driven over adb: 34 common apps and 20 Chrome
+tabs are launched and cycled, with a brief scroll per app during the cold
+build of each iteration, 16 iterations per run, about one hour per run. The
+loop exhausts memory in every iteration (zram peaks at 6.9-7.8 GB of 8 GB,
+MemFree down to 130-335 MB in every run). The two kernels are run in an
+interleaved rotation and compared both on matched per-iteration samples
+(same period, same iteration index) and on paired run totals, which
+cancels most of the run-to-run drift. I've repeated the test for several
+days and times getting similar results.
+
+The memory-management stack in Android is built around the non-FG MGLRU
+behavior, and the 6.1 base lacks some of the upstream infrastructure. Even
+so, FG holds its own, it lowers reclaim traffic on both the file and the anon
+side:
+
+                          Before     After   Delta 95% CI   Avg Improv.
+-----------------------------------------------------------------------
+workingset_refault_anon    1.43M     1.25M   [-23%, -3%]          +12%
+workingset_refault_file    1.54M     1.39M   [-17%, +2%]          +10%
+pgscan_anon                4.04M     3.56M   [-20%, -5%]          +12%
+pgsteal_anon               1.64M     1.45M   [-23%, -1%]          +12%
+pgscan_file                7.49M     6.52M   [-17%, -5%]          +13%
+pgsteal_file               6.55M     5.63M   [-18%, -7%]          +14%
+pswpout                    1.82M     1.62M   [-22%, -1%]          +11%
+pgpgin                    23.56M    20.33M   [-18%, -7%]          +14%
+pgmajfault                 1.61M     1.42M   [-21%, -4%]          +12%
+pgpgout                    3.39M     3.48M   [ +0%, +5%]           -3%
+
+Numbers are trimmed means over the 12 interleaved runs per kernel: the
+highest and lowest run are dropped and the middle ten averaged. It's
+the vmstat delta of one full run. The 95% CI is a bootstrap over the
+12 rounds of the paired run-total ratio (After vs Before).
+
+Despite being noisy, every counter except pgpgout and
+workingset_refault_file is improved by ~10% on average, with a 95% CI
+that stays clear of zero. We have been seeing
+positive readings since v2 of this series, and still holds the same
+pattern with a few days of testing. I think we can safely say that this
+series is beneficial for generic Android workloads.
+
+I also ran the Android Jank test from Zicheng [6] for previous versions,
+and did a test on another Android phone with a 5.15 kernel on Xperia 1 V,
+[15], the results are all looking good or basically flat.
+
+Redis / Valkey
+==============
+Valkey in a 2G ARM64 VM, 2.4G dataset, using 8G ZRAM as swap and THP never.
+Note, PT walk is missing there due to lack of hardware capability:
+
+$ cat /sys/kernel/mm/lru_gen/enabled
+0x0001
+
+valkey-server --maxmemory 2560M
+valkey-benchmark -r 3000000 -n 3000000 -d 1024 -c 12 -P 32 -t get
+
+For every sample, 20 rounds each:
+
+                            Before         After
+plain GET              679,151 rps   707,938 rps  +4.2%
+plain GET + BGSAVE     481,886 rps   494,153 rps  +2.5%
+
+Small wins: the dataset does not fit in the guest, so this case runs
+mostly under swap pressure. Nothing regresses, and GET throughput still
+improves by ~4%.
+
+Metrics
+=======
+The new defined LRU refs based MGLRU metrics reading also provide a more
+stable and useful active / inactive / referenced metrics:
+
+Pool over 3 test run with make -j48, defconfig, ZRAM as swap, 3G memory.
+reading during a build test:
+
+      │ smaps Referenced/Rss % min/med/max │ span │ stdev
+CLRU  │  99.4 / 100.0 / 100.0              │  0.6 │  0.0
+MGLRU │  38.0 /  99.6 / 100.0              │ 62.0 │ 12.3 - erratic and unstable
+FG    │  99.9 / 100.0 / 100.0              │  0.1 │  0.0 - matches CLRU
+
+      │ active_anon % min/med/max │ span │ stdev
+CLRU  │   0.0 /   1.1 /  24.9     │ 24.8 │  4.5
+MGLRU │   3.7 /  96.4 / 100.0     │ 96.3 │ 23.7 * chaotic, almost random
+FG    │   0.0 /   0.9 /  12.3     │ 12.2 │  1.9 - matches CLRU
+
+      │ active_file % min/med/max │ span │ stdev
+CLRU  │  34.1 / 43.8 / 52.2      │ 18.1 │  4.7
+MGLRU │   0.0 /  0.1 /  0.1      │  0.1 │  0.0 * useless, always ~0
+FG    │  24.3 / 33.5 / 42.2      │ 18.0 │  5.7 - matches CLRU
+
+Note, the goal here is not to match CLRU, but CLRU was clearly doing
+much better on this, so using that as a reference shows the
+reworked readings are indeed normal and reliable, which should hopefully
+help solve the metrics problems, for example, the one in link [20].
+
+Others
+======
+
+Additionally, PSI, smaps, and readahead should all benefit from better
+accuracy since this series unifies the flag usage between classical
+LRU and MGLRU.
+
+Other tests such as MySQL are looking fine, with no regressions. There is
+also community test report [7].
+
+Refault distance is not included yet, so MGLRU may respond more slowly
+or too aggressively to workingset shifts. That can be added later, as
+previously demonstrated and discussed [8], [9], [21], [22].
+
+Extra note about future development: this series is actually highly
+compatible with ideas like workingset reporting [10]. The "gen climbing
+folio" design may appear to conflict with workingset reporting's idea,
+but it doesn't. The solution is simple and straightforward: once we can
+extend the generation number to a larger value (e.g. 64 or 128), the
+refs-driven promotion can stop at a lower gen (e.g. oldest_gen + 16),
+leaving the remaining newer generations as perfectly time-gap-separated
+bins. These older gens can be considered as expiring gen.
+
+The tier count is not fixed either, we'll need to find a way to tune it
+if tiers go beyond 4 though, but that shouldn't be hard, not a blocker
+either.
+
+More details are in the individual commit messages. LLM is used to help
+improve the comments and tests, all results are double checked.
+
+Link: https://lore.kernel.org/linux-mm/CAMgjq7BoekNjg-Ra3C8M7=8=75su38w=HD782T5E_cxyeCeH_g@mail.gmail.com/ [1]
+Link: https://github.com/brianfrankcooper/YCSB/tree/master/workloads [2]
+Link: https://lore.kernel.org/all/20221220214923.1229538-1-yuzhao@google.com/ [3]
+Link: https://dl.acm.org/doi/10.1145/3731569.3764820 [4]
+Link: https://github.com/ryncsn/emm-test-project/tree/master/sqlite-grep [5]
+Link: https://github.com/purplewall1206/android-perf-bench [6]
+Link: https://lore.kernel.org/linux-mm/92DCEFFD13221261+20260828102344.1537874-1-zhaozhengzhuo@uniontech.com/ [7]
+Link: https://lwn.net/Articles/945266/ [8]
+Link: https://lore.kernel.org/linux-mm/20260502-mglru-fg-v1-0-913619b014d9@tencent.com/ [9]
+Link: https://lwn.net/Articles/976985/ [10]
+Link: https://lore.kernel.org/linux-mm/20260417025123.2971253-1-wxy2009nrrr@163.com/ [11]
+Link: https://lore.kernel.org/linux-mm/20240123184552.59758-1-ryncsn@gmail.com/ [12]
+Link: https://lore.kernel.org/all/CAMgjq7Agqr1FLcG3HqT_M_1s8cHc21qQKTM-JS67-3gfQ6azPQ@mail.gmail.com/ [13]
+Link: https://github.com/ryncsn/linux/tree/kasong/android/android14-6.1-mglru-fg-v4c-20261010 [14]
+Link: https://github.com/ryncsn/linux/tree/silsrc/android/android13-5.15-yodo [15]
+Link: https://lore.kernel.org/all/20261114200803.23129-1-baohua@kernel.org/ [16]
+Link: https://lore.kernel.org/linux-mm/avd5bI-b9y1nKWw5@KASONG-MC4 [17]
+Link: https://lore.kernel.org/linux-mm/CAMgjq7AEf_cJsLw4fxs7m5ntYPW9mjCOC_-w5j6ihk8F=xLRWA@mail.gmail.com/ [18]
+Link: https://lore.kernel.org/all/CAMgjq7C1A2axrGiQzo2_9d6N9MQNP6Lg+ZqcHsac+qGvt8OL4A@mail.gmail.com/ [19]
+Link: https://github.com/kubernetes/kubernetes/issues/127844 [20]
+Link: https://lore.kernel.org/linux-mm/CAMgjq7DDUHrHEXiGDnPn6+keL6VxWWMabAr-BRrNM_bwsKPZnQ@mail.gmail.com/ [21]
+Link: https://lore.kernel.org/linux-mm/CAMgjq7Deg+VT8SuGArC-BFF43E2_tKbrvsf=pbdaJBR3RAqp8Q@mail.gmail.com/ [22]
+
+Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Link: https://lore.kernel.org/all/20261119154001.9b9f953136935a09e8a50af6@linux-foundation.org/
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
+Signed-off-by: Kairui Song <kasong@tencent.com>
+---
+Changes in v8:
+- I ran a few end to end test, no observable difference from v7 as
+  the code is basically identical, but micro benchmarks seems very
+  slightly better.
+- Fix Zhengzhuo's tags, collect new tags,
+- Foldin a micro-optimization from Andrew:
+  https://lore.kernel.org/linux-mm/20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org/
+- Fix a racy usage of folio_set_workingset in MADV_COLD path, due to a
+  rebase mistake in v7.
+- Fix a potential RCU lock warning during intermeidate commits, do not call
+  folio_lruvec without holding RCU lock first. Final code is identical.
+  And slighty change the patch order, helpers come first, then MGLRU changes.
+- Link to v7: https://patch.msgid.link/20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com
+
+Changes in v7:
+- Rebased onto mm-new.
+- The changes are mostly about naming and folding and micro optimization,
+  test shows no measureable performance difference from before.
+- Rename folio_check_lru_refs to folio_test_lru_refs.
+- lru_gen_del_folio(): check for a folio off the gen lists with a plain
+  read, and clear the gen, set PG_active and read the refs in one
+  try_cmpxchg.
+  https://lore.kernel.org/all/sashiko-outbox-229933@kernel.org/
+- Add folio_mark_accessed_vma() for the zap and split paths.
+- Fold PG_young into folio_test_lru_refs() and folio_clear_lru_refs().
+- Add __update_lru_size_lockless() instead of relaxing
+  __update_lru_size() to avoid conflict with other patches.
+  https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmail.com
+- Reset the refs in lru_deactivate(), lru_deactivate_file() and
+  lru_lazyfree() instead of clearing PG_referenced to avoid counter
+  leak on switching.
+- Explain vma_has_recency() in the split patch and what
+  folio_inc_lru_refs_fast() is for, and simplify its loop.
+- Collect tags, and drop a few from the reworked parts.
+- Link to v6: https://patch.msgid.link/20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com
+
+Changes in v6:
+- Fixes potential active / inactive counter drift when MGLRU enable /
+  disable switching race with counter update.
+- Minor optimization for clearing refs:
+  https://lore.kernel.org/all/CAMgjq7Dd=Y+GekSD9WO5oGdoa+S1eG3T-U=VsCexopvb723zFA@mail.gmail.com/
+- Re-measure most tests, I got a +3.88% - +28.61% reading vs letter +3.5%
+  - +16.3% reading for FIO with a single round of testing, so kept
+  the old data as the code change is minimal and the readings basically
+  matches. Similar result for build kernel and other tests.
+- Avoid potential counter leak when reparenting local stats:
+  https://lore.kernel.org/linux-mm/CAN_Opa-+nb0vxQ+HsENCG2fEEMZoxG9Sy_DBC4CLkWjNLzDWKw@mail.gmail.com/
+- Collect tags, and adjust according to patch update.
+- Adjust a few patch order, rename one patch about PG_workingset helper.
+- Link to v5: https://patch.msgid.link/20261119-mglru-fg-v5-0-9eee2fe97a2d@tencent.com
+
+Changes in v5:
+- Rebased onto current mm-new.
+- Code and design are basically the same, mostly rebase and adaption and
+  comment updates.
+- Drop "mm: mglru: reparent folios from all generations": the fix it
+  carried is upstream now.
+- Pick up two patches from Ridong Chen to avoid conflicts.
+- Fix a build warning with CONFIG_LRU_GEN=n.
+- Share the ancestor walk between lruvec_live_lock_irq() and the new
+  folio_lruvec_live_get()
+- Note in __lru_gen_reparent_memcg() why the read/set/add of the child's
+  counter cannot lose a lockless update.
+- Say in the gup fast helper changelog what the fast path gains from it.
+- Re-measure almost all tests as the recent swappiness rework changes a
+  lot of things, and it turns out most result are still same or even better.
+- Comment and kdoc updated, documentations needs more systematic update later.
+- Link to v4: https://patch.msgid.link/20261016-mglru-fg-v4-0-2106750c0bfa@tencent.com
+
+Changes in v4:
+- Defer folios at the tail of their LRU instead of min_seq only:
+  https://lore.kernel.org/linux-mm/CAMgjq7AOhDkuZZnWrGDguMvNtarZ7s0Ouzs1xYi2O4AkPEPbTQ@mail.gmail.com/
+- Re-read max_seq inside the folio_inc_lru_refs_walk() cmpxchg loop, and
+  apply the reparent fix before the lockless change.
+- Tidy up a few code shuffles.
+- Use generic refs-based helper for smaps, DAMON, khugepaged
+  and madvise with better kdocs.
+- Add community Tested-by tags for unchanged parts.
+- Link to v3: https://patch.msgid.link/20261003-mglru-fg-v3-0-cbd4546a5bd9@tencent.com
+
+Changes in v3:
+- Micro-optimization for page flags operations: if the flags are
+  unchanged after calculation, skip the cmpxchg.
+- Avoid touching folio_activate even in the cold path. I tried multiple
+  ways for that lockless promotion, PG_lru in the earlier RFC, and
+  previous folio_activate, the new speculative barrier + retry seem the
+  best solution.
+- Apply tier cap for MADV_PAGEOUT.
+- Only promote folio during page table walk or rmap if the folio
+  is in the min gen. May be worth trying to enlarge the range to
+  (max_seq - MIN_NR_GENS) in the next version.
+- Fix a potential folio leak caused by reparenting.
+- Retest shows great results especially for the Android case.
+- Link to v2: https://patch.msgid.link/20260911-mglru-fg-v2-0-f26e5cb26da7@tencent.com
+
+Changes in v2:
+- Rebased; dropped v1 03/05/06 (already upstream), folded v1 01 and 07
+  into patches 01 and 04; new patches 06, 07, 10, 12, 13.
+- Make folio_test_workingset() itself arbitrate, dropping the parallel
+  folio_is_* helpers; convert the last raw PageWorkingset() user
+  (erofs). (Johannes)
+- Use LRU_REF_MAPPED/LRU_REF_EXEC flags instead of is_fault/is_exec
+  booleans. (Barry)
+- Fix syzbot "WARNING in folio_inc_lru_refs" on off-LRU folios.
+- Account active/inactive per folio from refs, not the gen window:
+  /proc/vmstat and memory.stat no longer jump on aging or reverse on
+  swapless machines.
+- Make folio_inc_lru_refs() lockless; add folio_inc_lru_refs_fast()
+  for the gup fast paths.
+- Convert DAMON and khugepaged to the refs-based operations.
+- Drop the lru_size WARN_ON_ONCE() and lockdep_assert_held(): the
+  counter is lockless now, so transient negatives are expected.
+- Link to v1: https://patch.msgid.link/20260804-mglru-fg-v1-0-4d8dad39dad6@tencent.com
+
+---
+Kairui Song (17):
+      mm/memcontrol: allow update of LRU statistic without holding LRU lock
+      mm/memcontrol: avoid potential counter leak when reparenting local stats
+      mm/memcg: add folio-based lruvec live helper
+      mm/mglru: make generation page counters atomic
+      mm/mglru: frequency guided workingset promotion (MGLRU-FG)
+      mm/mglru: make folio lru referenced times count a generic API
+      mm/mglru: move add/del LRU size accounting out of lru_gen_update_size()
+      mm/mglru, gup: mark folios referenced via a fast helper
+      mm/mglru, smaps: convert to LRU refs based operations for MGLRU
+      mm/damon: convert to LRU refs based operations for MGLRU
+      mm/khugepaged: convert to LRU refs based operations for MGLRU
+      mm/madvise: adapt for LRU refs based operations for MGLRU
+      mm: factor out folio_mark_accessed_vma()
+      mm/huge_memory: mark folio as accessed more accurately on split
+      mm/mglru: make PG_workingset helpers work based on folio LRU refs
+      mm/mglru: folio LRU refs based active/inactive number accounting
+      mm/mglru: make folio_inc_lru_refs lruvec lockless
+
+Ridong Chen (2):
+      mm/mglru: rename the generation offset in lru_gen_folio_seq()
+      mm/mglru: skip the flags cmpxchg when nothing changes
+
+ Documentation/admin-guide/mm/multigen_lru.rst |   4 +-
+ fs/btrfs/compression.c                        |   1 +
+ fs/erofs/zdata.c                              |   3 +-
+ fs/proc/task_mmu.c                            |   8 +-
+ include/linux/memcontrol.h                    |  71 +++-
+ include/linux/mm_inline.h                     | 417 +++++++++++++------
+ include/linux/mmzone.h                        | 150 ++++---
+ include/linux/page-flags.h                    |   2 -
+ kernel/bounds.c                               |   2 +-
+ mm/damon/paddr.c                              |   4 +-
+ mm/filemap.c                                  |   1 +
+ mm/folio.c                                    |  93 +----
+ mm/gup.c                                      |   6 +-
+ mm/huge_memory.c                              |  13 +-
+ mm/khugepaged.c                               |   2 +-
+ mm/madvise.c                                  |  50 ++-
+ mm/memcontrol.c                               |  15 +-
+ mm/memory.c                                   |   4 +-
+ mm/migrate.c                                  |   2 -
+ mm/page_io.c                                  |   1 +
+ mm/vmscan.c                                   | 553 ++++++++++++++++++--------
+ mm/vmscan.h                                   |   2 +-
+ mm/workingset.c                               |  47 ++-
+ 23 files changed, 942 insertions(+), 509 deletions(-)
+---
+base-commit: f5df8b99f71e2e4c4eadefe5ffa8c3e61b261010
+change-id: 20260722-mglru-fg-3a2c8574725b
+
+Best regards,
+--  
+Kairui Song <kasong@tencent.com>
+
+
 
