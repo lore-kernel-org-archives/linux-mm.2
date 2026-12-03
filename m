@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD0D1606A332
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:29:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB195606A330
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 12:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3wnkl1t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PR4M6uKA
 Received: by kanga.kvack.org (Postfix)
-	id 7C4266B05B8; Thu,  3 Dec 2026 07:29:37 -0500 (EST)
+	id 022CA6B05BC; Thu,  3 Dec 2026 07:29:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 74CF06B05BB; Thu,  3 Dec 2026 07:29:37 -0500 (EST)
+	id EEE0A6B05BD; Thu,  3 Dec 2026 07:29:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 63D4B6B05BC; Thu,  3 Dec 2026 07:29:37 -0500 (EST)
+	id DB5C06B05BE; Thu,  3 Dec 2026 07:29:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 747E26B05B8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:29:36 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id ED669A0657
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:30 +0000 (UTC)
-X-FDA: 85502602500.08.BE7BD6F
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5D0F16B05BC
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 07:29:41 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id F05AA1A0620
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:40 +0000 (UTC)
+X-FDA: 85502602920.07.21C8DB5
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 50219140005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:29 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O3wnkl1t;
+	by imf26.hostedemail.com (Postfix) with ESMTP id 58914140011
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 12:29:39 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PR4M6uKA;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796300969;
-	b=bfVcv4JMpvOVu/DznHv+up9FCY4xU/vSuKo87HWnOS0g9FHbgOIH847HWOiVaF3RMAZ5if
-	EeUiZ3IRfQzqm52gp2OMTouszwJZu4FnggBY31oSBTKN6HSpPRBadEu8hHGe+PUjILuYsX
-	gn0zmIxGU0CBL2dMVOL64Lp07pYwJ2Y=
+	t=1796300979;
+	b=kK1G5Yje5HFol/3PSebS/sHE+sVGvJm7aMth7ZQZybnFs9VM5ZwvZoljDK1JB3cPeGfGu8
+	kJUuRoIlsXgGtEag2/kaFbvLQEAe6PemPXadOEv0zZXM7W61JaDrwdc74X3hv2is74YgUO
+	ZoHbnvlVwH3DgMH5nf2Fmi4z+WMAfI0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796300969;
+	s=arc-20220608; t=1796300979;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=82zUnK6+MtwP3uzV6nFoO7w3IHgpbg0smb5nRijVjsA=;
-	b=hK5LAm7aluCC3sMuZd6k+f5bc+Tn5rLi5RmAjrZLJoZmTbJ18mIbqaLKnBcTZzVTCMm+/c
-	eNRN51Xw5KX/NzxaqVm2cT4s1CCOACjK1f4zNjH4A4HJ5WYHn4n9Phub0k/0qyZy/phN+B
-	GsOVIoKGAw50luvVYuDRGB6EYePIIm4=
+	bh=I5Dg4J4B8ciTCKkdT3qbVR6wMtnRN/BEe9F29CJ1uaY=;
+	b=LPu3y5h9QquD1Dt7aofboUfy+pAE5MLF9FcpbYBF/5qvyPc7jTSo+Me6wBBW7sAPFj+6oN
+	B7g8GUyJgWxK5Ib8Kc9k8YMp0zp2+UvJYCSzzFNOcNNf0q/kVc9+CNWo8fEQiqzujBNDz1
+	380XifLK2jOfC2jbi3avm5yZhJ8V3SU=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=O3wnkl1t;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PR4M6uKA;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8F37844054;
-	Thu,  3 Dec 2026 12:29:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5111F000C1;
-	Thu,  3 Dec 2026 12:29:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BCFA5444E3;
+	Thu,  3 Dec 2026 12:29:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE691F0089A;
+	Thu,  3 Dec 2026 12:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300968;
-	bh=82zUnK6+MtwP3uzV6nFoO7w3IHgpbg0smb5nRijVjsA=;
+	s=k20260515; t=1796300978;
+	bh=I5Dg4J4B8ciTCKkdT3qbVR6wMtnRN/BEe9F29CJ1uaY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O3wnkl1tTPtiujUpmTtz9BtN+8p8PJNwNxRlN2pmp4qzsubsxNGFWXfPEZ+xqDczv
-	 8TgLktGQ8EVVHFfcmgODCXmrj9mI5vwJYC7jlNHSOZ6Rd6cXbn4Wz0a90M3S1lFhOp
-	 kIJoZw5UKIO6c2VgHPfKIvAMqkz6+JC926j3/kzmiIhaisJamKlrgganS//9M8wVnf
-	 SveXd2+sz5DdLbMpZH57dE7/S2YFJHeipNH8WTd+Bt88gabnVHOEOasSQMXed+xLLZ
-	 p2tp+GrgTmueHJU7cyher83tzFblWX0A0o1x1mUoTidXHnqKrigFK7YW1j/zj2mZle
-	 jy8CiJRMev+Cw==
-Message-ID: <sashiko-outbox-247741@kernel.org>
+	b=PR4M6uKA3Q5Om1yLtPNFOReC7/58RY8pVhI/R23OdwkxBP5iCu5J3cI3HPxOezfS7
+	 9bPyDz94KisxHkBK1KLew4B2V2Q/ZCa0CMR3tUM0hefOESRZPA7cJDkwULkQO1/uZx
+	 qd5KTCoFUrkjC6uBUjVwWrl0dN7zMSLngQgdKcUtyNtBc5DLRRt+QjP4B/J0b8Jznf
+	 A38xJ51dJUh2uI9PoPEa3FY4ypF1WvkoY85Vck0Kblv5K26ANNmw3WId5F9BAuCdxA
+	 1KVfPeUB0MWTWhZUmULjgHYVdFL1zpnratydninxiPypfUbuZ0PRs1lJv3rqxiTagW
+	 vf/1E+fJXbGAQ==
+Message-ID: <sashiko-outbox-247752@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 18/35] hugetlbfs: don't overflow the end of the unmap
- range on 32-bit
+Subject: Re: [PATCH v2 29/35] mm/hugetlb: don't share page tables of a VMA
+ during mprotect()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Muchun
  Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@kernel.org>, "Andrew
@@ -95,24 +95,24 @@ To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Muchun
  Kumar K.V" <aneesh.kumar@kernel.org>
 Cc: linux-mm@kvack.org, "Gerd Hoffmann" <kraxel@redhat.com>, "Johannes
  Weiner" <hannes@cmpxchg.org>, "Chris Mason" <mason@kernel.org>, "Jiaqi Yan" <jiaqiyan@google.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:29:26 +0000
-X-Stat-Signature: ocqypnbquep8u4yg1nhuj3df1g4toq4h
-X-Rspamd-Queue-Id: 50219140005
+Date: Thu, 03 Dec 2026 12:29:35 +0000
+X-Stat-Signature: 8yaqds4y1kar3be3tduqqd4bjk8ub7g3
+X-Rspamd-Queue-Id: 58914140011
+X-Rspamd-Server: rspam05
 X-Rspam-User:
-X-Rspamd-Server: rspam04
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796300969-934949
-X-HE-Meta: U2FsdGVkX1+5Iza+8hWdt+3SoY4e5sddy0mP8scy5Ms9Vle57Rc8gCvi6Yi4O5VHqKCB8WRVCuu9suNjmmTNKN2KuVICGaX0QINrJMuwRBmhx3DyvFgHyYanf7es3ZK8fj3SMlC94DNNyG5fPFjcgxnt0AKCeol+dy9rpvdB6fFZyv95EJSEOUhZEJVJQC1RieibPmIAcQ3ozm9vGCn10/3Q8ZCPz9zGZYqAMyNcXGvlNR6atvUyVR/Z65y+aiXseMUhrkqziDE+gEnJKJYMBLFPKt6E4LiME3VNAkhFBQfGv8Y2adyCd1i6jO64oxRShq3TGWKw8zwNOFPdWw8YPwhEVs4Jxfq3+sJaER1QLhEB5jyHHF+pS7ohfjApCGAPK8BHGinNObjm2VjI6B5+HQx27FXpNTdr3t5wpPqpre/+rLYD9qBecVG0Nn2ZCLcdDF1oB1w04bRp0g54jP5BfWKv+7NvnSh8x0Agxlb8atxKP4Pmox8xZR7kAy9SLNaJqy4O7QVdhXaEESL8Eo6ZCdaIg38gKk7djj3nQsDEPhTEBaJ126TR9Dgw++kXjc2eEOfnwMrBcvJ4up4e0Ual9ncprJ+KoB6vyQEvhur/UhzQ07Xu1dXvTUgikEQLbS+97S8a6WZDAQcwSaopIl0GWJ4eqx5SEwExbj/BddVLTA26MjuYKZp8V46g+kp6meANQ2n9xSqRgmfJajMQVcKJzvCGac1en7RGvmhWm1UNTGd2q8kGLJVvKfdgycfnLysrWOCbaNIIwcYJACbfRN79iWOSs5/NzGy8Q9KviIAwfjMZYNdZsPhdW9wmo3cdEKuxq8Nm3dhI11W1pRzzt9KSzkqwz37xt2hkoZXR6E2S4SOsgNpBgFTiypqczgJB7ZkPxrvMw0proI55RnvJLeCtesHFhITiWVuupdKyxLQVyQIvxQVFL9LXRCygInFK9c+53V8l6SnW8Y++lVs0G7V
- fhKo87Ms
- Ij1aTttwpJTRN8pglS+ERyxUacWlIPfk28RSOYYTI4ggaa7pb/LENKd2P6jvM7jyjxkDje43Pn9HhAYZQ6j0zDCefCJDTnm2UnCPFdMgu0zks867c9zSzjg+kKITDOrbj61K6crAsnrHUs2fldZfJ9e9v8tHKOsp5r0BNVlHP/Ujbze+BhILxG3iN+Mp93NEhQ9O0+yLWQFUXCjSVbkMvXSpm3YXAaiQ3JeRV8g3jZ07k5LE+X8kn0ZxLaRRSjnkkRck48Bs1AmZ+BfmW8Qot/WZ7l1TjWI1rK67meNeiTV/xd5oynQCpOP2Odf2joiL+Zi1eMGYXvZx2zEcWWruay7s5SozfJoCoFkYHPmH4us97luXjm09GDee7Sb87+q7jsRORQRGAoHtt86sU/FZl0sLiaIb2TRi9xVl2exjjxpTe8udNjZOJgp/5yzV7ihcCb9LCv2ggntq2Y6LPkR/Fze4uNb9sJi1GWziuMQplQyopXypbWZDXHZ+vXYKwSntunjnylYfUYqx/Z2h8B7rBDnqSs5d5PQs0MQSuvJTdNT2GpJlx4GJP/3xrteno4vmBqWDW7Je1Ml+bARCG+y0JQezCvz7sCUXcsd8/s1mSpSeEZm1SdR1Ne/rca1ufp47lKpTO8Kyw2UHW8vZjYz+TsC5KIGSc8goRLQHRBNK+AUg02KOchU0utg4d7l6YTXxegGauLesAV78zdpfx+7hHKRNtDHGqQGIqdECCjkTogZtFk16YnpX0wszQ957AAXpExm2rOffWxozdl2bXYD+fMweaEaV3pAx6qKgPpgbVDfmzF/PNHKG6OfShltQqlTHqSMoIzz04hB9NLNp1JjD1B71X0TEXXiMUDmmCcQnTERSpZPhflswehh3cVIL9Hca6LKr6BZzcDGhLPxc0JoKVTj3DVOKAj+xe91+TglWrUcnn/yo=
+X-HE-Tag: 1796300979-383346
+X-HE-Meta: U2FsdGVkX1/L4jVtH9rloqhCKLB03a67SOxWNYAsuVfOPbcq5zLOHLHnaVgsSu5RPCAGSD0EEw62YQSglA3xV3h1ht8Y7XZ1GIdh87I+8yG6KUFgez72tbMT6IqMH2gjLH7l9OQ1+P2igHCHXX4BIbhEq4zZPHl3FIJXCUKEjfl9j1ZobRjYC+eeTfq/3KxGxxwlAFNXIqZ45lspXnwgHPou1S+6r357l3XZo1JJ107pP6rEeYXTEcBkBMaQHZjgAODXvgAnxwg8oJpM5k9TjRXN2DZTcA6idMqJT7SJ7bGBpoFPh4yEMJac4VoNZtNFj/hvzhrFBX9FoReo02EVWhFIiJogtWnWP4BfHjfO++TItBa/cg9x0CCIMzpJrg61xB0tK49gs8IisstZiV1YZdU06h1hoSs/Tua1Z4VdXXfNlEY3GkhvmjReheWrFyOUvl5t4mACoWt8/xvwsA7H+avIFz3z7wv6yLvrR5ScuF+COpGvFFBHjWFT4RxyeNA846mGLlVMcqo0frhiLqL09zbaY/pU7CCIEp3ommAjngWJqx0tz3JKTyPR73Tj6/OCgQAc6OyuqYlql4gfAnfnXTVQ8c51WVlxkcN5vPOwoSoTbDLWvUHfCbRKEOxjUVHTc5sxVgTgU7JAlcBAnWC9XXYx0ToqE43s1FimIs3k7wzhCdLx7vB5CnwidMx0JmBWpUY6YXJJoP6lq9wUjMx+inzW7PrYVyXeL7xfuGbRY41SLtKGPRe9AJVsfadTngfkMj8+LXqtyALfcsAES0rYa6JTZolSVvMmQOqx4nXbcScHtL5kChrgV4L57SHPNNWSXI0oV1JN8UHJMT5BQDy9rWF5EOeycV4U4bNFwLmIDBeyTnYrOexRCnpHOysZg414G1XwtJ0ptMaZ+Y6JuNljN/2R5OAIWqdRrEtplgTNcrKdNqiKjncavXNQI6kt24NHJTUjYYibqLQc0uwiuKg
+ gwuWS9Gs
+ kfiNnkBEBoshQ1zKQGdYCxouIU5/4m9F2TLifUthiozxheoo84qHFe8zmlq5/ZKT9/K3/XOEU7EP+hd9S3AGStVwfhHKdcVu6hICEcmXC2vZH0bEVriJbyU4DBmpQu2qa4F4o9BUPVZSzbDMy3Mk2vCl6mLc3V03lsO6ANyL/ZsT8HaX73hcH/Tz77hUoH/b0P0UWD+yiHKuZBGbv75DzAwbxqTv+LgPQ0twYnpwEqnZnBYSfW8RnlGHxHTFcGczAqJyXTK2+hQDRRK5EgkcEfFp4ZGYgoz5wyBub/+FApaC1XfNOEz1iM/Q1pAuLkwzUn3j82F+9vWSq9kWRzQgP2H8xbLQb0n8BgH16RCP0DEZ69RVSVnHQCWHk4ml3vah18xGVOkp5J1G2iNcIUFN+JVLbUz4n1q168ze+u+se96tBK7wG6ix2lQmCuyTyFx3ynaF9TXZZTpnPxy+qx4ezGrgRacofjJ1uHuG9j9j61huVYvNU9QISbIQyJxISkCdf9bgydRz6bTCmriBBWgF4wq19YSwf8lLZJJUauRF6oJ9becjXEJ1QruoDVOvGdkN89UTgj21dJzeN4dpDgstueOYCrkBKX9w2UtUZuqQkQU9Bi7QizauzizS1gqLH3clroAust4q2/l+qehD7mcc0pKx+xJBLfIpo6rAO3RFPLgTGxKqChsXTrnBSriMi8tgMbsLhRH97v56BTxeTxxwP4IYq1c7sGSGgSoo5Tipeb+mckMGe9DHtdDnejCs2Ldx+zx0Uhi7/lM9O3pGODuDC/3IgkO9qWWHu9BbgBW/EhKnuTak5X4Bui6tXK7/hl7h46EZ7mIqonUm12bpViqap6H8OCHfho2B9MwPUeXJABI/2sZMR9QS1p3d92/bPiMxvfVVrZCYXSUX9CTqsyP6go7Ve0f1AQBSlZK38Vx9OUpvy9D0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,59 +124,68 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] hugetlbfs: stale 32-bit overflow comment for vma_offset_end()
+- [Medium] mm/hugetlb: unconditional mmap_read_trylock() per VMA in
+  huge_pmd_share()
 --
 
-commit 1066e25fedaf1d0622de39c29514e6fdbc96098f
+commit 7cc2082640f3ff384fba3f898a1612b0c39ddaf2
 Author: David Hildenbrand (Arm) <david@kernel.org>
 
-hugetlbfs: don't overflow the end of the unmap range on 32-bit
+mm/hugetlb: don't share page tables of a VMA during mprotect()
 
-This commit fixes a 32-bit address overflow in vma_offset_end() by
-checking whether the unmap range extends past the VMA before shifting the
-page count.
+This commit takes mmap_read_trylock() on each candidate VMA's mm in
+huge_pmd_share() so PMD page tables are not shared while mprotect() is
+updating that VMA's flags and page tables.
 
-> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-> index 81c5a3efdc4dc..9b2c61339f830 100644
-> --- a/fs/hugetlbfs/inode.c
-> +++ b/fs/hugetlbfs/inode.c
-> @@ -363,15 +363,12 @@ static unsigned long vma_offset_start(struct vm_are=
-a_struct *vma, pgoff_t start)
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index a23d36e7b8e93..e529994ee9f73 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -7303,15 +7303,23 @@ pte_t *huge_pmd_share(struct mm_struct *mm, struc=
+t vm_area_struct *vma,
+>  		if (svma =3D=3D vma)
+>  			continue;
 > =20
->  static unsigned long vma_offset_end(struct vm_area_struct *vma, pgoff_t =
-end)
->  {
-> -	unsigned long t_end;
-> +	const pgoff_t nr_pages =3D end - vma->vm_pgoff;
-> =20
-> -	if (!end)
-> +	if (!end || nr_pages >=3D vma_pages(vma))
->  		return vma->vm_end;
-> =20
-> -	t_end =3D ((end - vma->vm_pgoff) << PAGE_SHIFT) + vma->vm_start;
-> -	if (t_end > vma->vm_end)
-> -		t_end =3D vma->vm_end;
-> -	return t_end;
-> +	return vma->vm_start + (nr_pages << PAGE_SHIFT);
->  }
+> +		/*
+> +		 * Stabilize the svma flags, as mprotect() changes flags
+> +		 * before adjusting page tables.
+> +		 */
+> +		if (!mmap_read_trylock(svma->vm_mm))
+> +			continue;
+> +
+>  		saddr =3D page_table_shareable(svma, vma, addr, idx);
+>  		if (saddr) {
+>  			spte =3D hugetlb_walk(svma, saddr,
+>  					    vma_mmu_pagesize(svma));
+> -			if (spte) {
+> +			if (spte)
+>  				ptdesc_pmd_pts_inc(virt_to_ptdesc(spte));
+> -				break;
+> -			}
+>  		}
+> +		mmap_read_unlock(svma->vm_mm);
+> +		if (spte)
+> +			break;
+>  	}
 
-[Severity: Low]
-Should the comment immediately above vma_offset_start() be updated as well?
+[Severity: Medium]
+Does calling mmap_read_trylock(svma->vm_mm) before page_table_shareable()
+and hugetlb_walk() cause avoidable cacheline bouncing on peer mms?
 
-fs/hugetlbfs/inode.c:vma_offset_start()
-/*
- * Can vma_offset_start/vma_offset_end overflow on 32-bit arches?
- * No, because the interval tree returns us only those vmas
- * which overlap the truncated area starting at pgoff,
- * and no vma on a 32-bit arch can span beyond the 4GB.
- */
+Each trylock/unlock pair dirties two cachelines in svma->vm_mm (mmap_lock
+count and owner) and contends with unrelated mmap operations in that
+process.
 
-That interval-tree argument only bounds vma_offset_start(), not
-vma_offset_end(), and now contradicts the nr_pages >=3D vma_pages(vma)
-check added here.  Leaving it stale could mislead future readers into
-thinking the overflow guard in vma_offset_end() is redundant.
+Because mapping->i_mmap holds all VMAs on the inode, such as unpopulated
+VMAs after fork(), concurrent faults in multi-process workloads bounce
+mmap_lock across CPUs for every skipped VMA.
+
+Could this pre-filter with page_table_shareable() (using READ_ONCE() on
+svma->vm_flags) and hugetlb_walk() under i_mmap_lock_read(), then take
+mmap_read_trylock(svma->vm_mm) and re-check svma->vm_flags only once a
+populated shareable candidate is found?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-hugetlb_fi=
-xes_2-v2-0-9bbeabb555d2@kernel.org?part=3D18
+xes_2-v2-0-9bbeabb555d2@kernel.org?part=3D29
 
