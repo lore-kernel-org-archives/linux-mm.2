@@ -1,112 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2E10606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E81B606A32D
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=JcdbxdbZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKqN/34S
 Received: by kanga.kvack.org (Postfix)
-	id DCAC76B05B2; Wed,  2 Dec 2026 20:08:40 -0500 (EST)
+	id 854666B05B4; Wed,  2 Dec 2026 20:12:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D7B8A6B05B3; Wed,  2 Dec 2026 20:08:40 -0500 (EST)
+	id 804F56B05B5; Wed,  2 Dec 2026 20:12:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C6A0B6B05B4; Wed,  2 Dec 2026 20:08:40 -0500 (EST)
+	id 6F3D86B05B6; Wed,  2 Dec 2026 20:12:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 9CB186B05B2
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:08:40 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8FBDAC0586
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:08:39 +0000 (UTC)
-X-FDA: 85500886758.02.72019F8
-Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 63D4640007
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:08:36 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=asgari.net header.s=zmail header.b=JcdbxdbZ;
-	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of alireza@asgari.net designates 136.143.169.50 as permitted sender) smtp.mailfrom=alireza@asgari.net;
-	arc=pass ("zohomail.eu:s=zohoarc:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796260117;
-	b=JfmPiW/F0CzsdOTtXVECMu0En3SANLTbNbp6HGXvEigmvk+FJ57XONCg+fsFymfb0O0lJM
-	HkTb4isaiC59FErobeF2qa8GkXB5O/PIS5VBp0glIad7RfUWHO9bI/+Nc4aK5QKySaTFrK
-	p1RHQB0TCx7n3myr+ZmyEr4vapZP1g4=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796260117;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 04C996B05B4
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:12:13 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 83A19160499
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:13 +0000 (UTC)
+X-FDA: 85500895746.15.CFD586D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 95E3740008
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:11 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fKqN/34S";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796260331;
+	b=GCHqnG5pFw9dXAbrSXtDWRNW6u0+KLzy0H5CAvS9kdoqnbM2zyuGFpeHoJjzfKlEZvYR+4
+	TGu7Bx/Ns9YdqkLcy4xD4V3kvTCFLGYcIMps2+JBvPi9e84p4l537qJpR7A1zEPIMsyxXA
+	R3gZlZDj+NZ7IHtse3sQvOh9GHc6fAc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796260331;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=;
-	b=Stdv/mBb56Oa+sqAXHGLKdAoMvT5DHKuTtOI18+kxf+ivQ6v4jY8XIBPqXWshW9AevI3nw
-	B8F99XKre3uVCwLgmSI1yEyXCN2c2DaI/vuC3NTO3VsRQ/0LkpzljVM0azIYDG5r8AMdge
-	X48CHKZvbUty4l/1WRlDrnx13F9bt0Y=
-ARC-Authentication-Results: i=2;
-	imf17.hostedemail.com;
-	dkim=pass header.d=asgari.net header.s=zmail header.b=JcdbxdbZ;
-	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of alireza@asgari.net designates 136.143.169.50 as permitted sender) smtp.mailfrom=alireza@asgari.net;
-	arc=pass ("zohomail.eu:s=zohoarc:i=1")
-ARC-Seal: i=1; a=rsa-sha256; t=1796260101; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=Wk+1DFh4vwZq5pu3k+lg+9KoWJQls1NYn8mH8H75P842H2THLeg3yKlCSZWQAxCNDuHHoodDxB2kUYGjJS1rUL22virX90McSH34aYBcVUcoGVvr+loDpuTgdps4gFXkpjgmqh0ocJ8L0asLcuGpsntPQ2L1eU2b3J3bY4FBrCM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796260101; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=; 
-	b=Y1ABSj53Qhwo+SGT9Xp3/kntbAe3nkO8600lB8Qz+i1B22wTV0Zs3PTL25BQo7XFobcwSB7qe1dx2zJtdT9TAneR2DDkqC8bQMKal2fgAAsAjnI7zCuv5P80xK4Wa6PBi8any2cEMGSE8+k1BXBkod8qxXeHxNdFP7/wceBXDf8=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=asgari.net;
-	spf=pass  smtp.mailfrom=alireza@asgari.net;
-	dmarc=pass header.from=<alireza@asgari.net>
-DKIM-Signature: a=rsa-sha256; b=JcdbxdbZD41WQUrCUTrSLKenrfDUEHkrasV0u6p7uhnOrct8SPkwHNS4vlHihoWwetyP3p7t+2WMAK6sYPC/onAIx1z84Do7TGZDQYYc1fqt+NN2+LznxVgrevrxD85XrhF6tONR+nurjP3yzzOtPQmprvC2QrrxjbJDabuNf/Q=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: from mail.zoho.eu by mx.zoho.eu
-	with SMTP id 1796260099785260.68242869912706; Thu, 3 Dec 2026 02:08:19 +0100 (CET)
-Date: Thu, 03 Dec 2026 02:08:19 +0100
-From: Alireza Asgari <alireza@asgari.net>
-To: "Florian Westphal" <fw@strlen.de>
-Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
-	"linux-mm" <linux-mm@kvack.org>,
-	"Johannes Weiner" <hannes@cmpxchg.org>,
-	"Michal Hocko" <mhocko@kernel.org>,
-	"Roman Gushchin" <roman.gushchin@linux.dev>,
-	"Shakeel Butt" <shakeel.butt@linux.dev>,
-	"Muchun Song" <muchun.song@linux.dev>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
-	"David Hildenbrand" <david@kernel.org>,
-	"Pablo Neira Ayuso" <pablo@netfilter.org>,
-	"Phil Sutter" <phil@nwl.cc>, "Shuah Khan" <shuah@kernel.org>,
-	"Tejun Heo" <tj@kernel.org>,
-	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
-	"Chris Down" <chris@chrisdown.name>,
-	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
-	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
-	"netdev" <netdev@vger.kernel.org>,
-	"linux-kselftest" <linux-kselftest@vger.kernel.org>
-Message-ID: <1a23971f6b0.1bb54762693766.1734365631840356032@asgari.net>
-In-Reply-To: <avuHxb9In-dIYj_G@strlen.de>
-References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-6-b9cc30819997@asgari.net> <avuHxb9In-dIYj_G@strlen.de>
-Subject: Re: [PATCH RFC nf-next 6/9] netfilter: nfqueue: account saved skb
- bytes per queue
+	bh=+nm55+QH0ORL5pF69HrAyGag5vPPf+2ptGmTecH0m9s=;
+	b=a4HQknkUONk/2T9AMwggGEiOMpjQpUkCCXZ7ehRIzy/CjwkLDAnC2t+wr/daR7cN6hQh4b
+	WhaRnnTv1Wdf+EJ9V2DdlNwiXtipyE0livj+1jdshMhBPmYir5lgrn6SrQzgx5vadhb7Ds
+	UkCC/2Z3TqJi9UIchF5Oq3KRsKVMPNc=
+ARC-Authentication-Results: i=1;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fKqN/34S";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BC1614577B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2AE71F000C1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:12:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796260330;
+	bh=+nm55+QH0ORL5pF69HrAyGag5vPPf+2ptGmTecH0m9s=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fKqN/34SarkfaqGVzd/NgIT/bwKKEx+JpLVZbPF+82rrvTKs4nZWFpQZenGRerY0K
+	 ypgRx7og+7aycQEDwdNoE9QgaKJOBEEh79QFGRfdnE06Wy0s4LgBFblpz8OWv8x+CM
+	 RqeTvgsPeKwXoF2QSatneLTSz2geSjAcEeosVbaeObmkbZHooFD5oKsk0/aAb3oBr6
+	 j6uqjxXr2L/A2rlwp1RL/qUmKWmSsfHx5wPrZ0bvzK1j7eIzhneV03qVj6xkAdCLct
+	 KtWWOavmlsaU4Vgc9UcIE+/x6V0fEjFOL/EeOfFm8UBR58Ab/lHpkX0E/GKajykfh2
+	 qMQD7HDuKV/lQ==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c523e545e45so185852066b.2
+        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 17:12:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG4ARxx3g7pZE4K8fIF3PsUtnKU39gBWKvR8Q05EjWOR9arjSYQa2XSoOkR+fSPIF5wpEtvkjX8uw==@kvack.org
+X-Gm-Message-State: APuU4Z+K2yQNjA46FQTWJl2kxX0/p866mBtkqrF3av/BTuybbMnjitGH
+	m0wLI9HDFqKbmGFd/oZpDVDJdDCQGc+xKLkliTJcrWJuOlKNBKWGzgjB+faJeQwGGEuRGnEPtm+
+	ddaur4X7qxFMXjPKrX2O/09mfaqnf10w=
+X-Received: by 2002:a17:906:4750:b0:c3f:dce3:20d5 with SMTP id
+ a640c23a62f3a-c513a88a462mr2665207966b.22.1796260329430; Wed, 02 Dec 2026
+ 17:12:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+ <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com> <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
+In-Reply-To: <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 2 Dec 2026 17:11:56 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
+X-Gm-Features: Aa3M54r8y6KpzWJWBCODZ9a0bGb1nEqXbFXPpNIG1qt0cR7cfMv65M1KEK7R-ro
+Message-ID: <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Chris Li <chrisl@kernel.org>
+Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 95E3740008
 X-Rspam-User:
-X-Rspamd-Queue-Id: 63D4640007
-X-Stat-Signature: ttcmhjguzog1c9sa7t4q3rhtozk5cb7t
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam02
-X-HE-Tag: 1796260116-23623
-X-HE-Meta: U2FsdGVkX1+5j4XT14QVq+spEKg0ejSvH9RRSMfd2wngvdST5s1Af6sPuUvTRIS0terEpgQNPKHcnIV/q47rTaUzOgpPiTc5QHGZASeGFYoFQF6IYdDR+yjbAjKXFPsZ5QqyEypBYlFr+dulHGpNfJiRtQsWDrNfezbVX8bA4JlotMhpcz4gQvfgC+f7mVw1VspdTm5zzn8nZ3MgyUZiqJWX6aa8v4zGq6GhrlslGiYBXW0BnhztdaoBJ1h822KXzXh0i/sZEeXjBcwHLds9BEc1rYb5K1vjgycK5K3gDRitOB7Mcrv3LKITOGma4Gb5LgigzbVulL3A5F+ew3Oibs0Bj3ZXMQvLwEyhjmAyKqACGiFUzeYXLZGammisRmU6mdB4YGWeAZhucMPCgT+7BCDFizMPBsLQ3OyelQ8bPw+k/wQsJDclDdvhzv2C4qsWrmqgjfA+OddORXBErW4j/ZwfwJUFzoJBf3VngfMuGb9VVz6WqsDHfyEmyfUZ8BufSvjCjFhDdjT0YCqtilDX7iiA5t2WWfcYnmgOwiXkVyNiv8jXpCrHU932enU6dHKDqAX/DiCaa3tLAA+eCtxpTT+cAVPXRcf3s8NH8a4L/9SDwLYycJlTUrT2SLMJT5mcnViv7+tO4rZVcYjH1RhIzPE1EtsqkFm8hC69iqeNI+MWKtkJT0lceq1dpS1kxr9SjeOPoJRWNpzRRvvshOHOxMthSRdU6UQBoB0Csw/5JS4yEul2HMY20Y0T1DgAaKijQ/Xi/zuqJ0ArJo/6TA+/9aPw8DJi+cEONHY8jJtxpLykasfBEFKG7DxBD8stkMIoLNITJZ/k60bhEVNWoRXgMryPskpzFvAb013PQGywuHs7BiMXc2Bc48eYw4Z1UVSAlKCUA7Pn8y8u6rBiPpDqlttoxsKGgBlZ+EBF3UvFjBbvIwSLPEsOVDaS5qlubLPegmeTB9bAYl+CcneAiyK
- UcotTVZi
- I6Mj90yZvcTZRpjSk3FjEH8QfUJthDaLjXy12fTB6yRi0ehLhdoVwZ/6nD7wy/kwzww2fdtzOmTGLIhUrw41WILfEGzOkQrTlrBqYXuP20cbPMtv1OHSDICrwII6nY60n0+JJiK6qD7c4B6bH3ePYmCWcy27tcDvtPZOlhmTJeOZZmssPcKo3QfMR6EDQ+gObj8sT8H5nfnT6/7HQ+J0YUSNglTu7kO7G5ovVUWG/B6+DCkxVMfUko0AOfZvVpG2kqem8HB9VsrFELs4gDStkkNHYImNfK3tWLiO3XPUVT9ujf9QZqmV2L3yh8OvyXa7tfH0K37ryUHPvvD5T35ksqmE/JoSCIwNsNY6ehvP8vAHrP57D7Yw9PVBmZ64Z8/kUFEsHOQE4zfGGzxzy8ydGaslms7bU2yw2mXXjmO05MH3xRbc3nfrveD4Va9i4BgFDros3PMI7DxMKfzQUBeK5hxsYPPmb/oktac+DJGZMJSbyz0atoG012iUGBAZMAB/fblI4SNmsvVgZTOqziCQkszBRUk++qrIlbkG1ILZKydruPqSdCU29XhiHo8ByVMmyqYfYhdFpQrUSf79Il00ooHaA4tj3uD20sY7fwHST0kCtJoavl140TIrWX61nZ2IEWW+WtKSPYU4we8YOQ5TwEjaxJp96DX2vqt8DMybwwBoBY2Y3IiCtT5h1G8ZEfzLQRYZ4dkTTMCFNGYVmsuBoxBPyBUNn8AyvvpG/htm8ieIwAYImODyhcYBu0cEo9nrTn1MJn8BJ1fxNys1YQGMlpWMDCPnvBTx0si+TyXFmp3nBzAF/fKPyzX9wCTEu6ogzhhobdBF7s5o/kc8G74NBn7ANLTScBO1mVEdRO3fuYgjU/J3l73UkHqikDo5MhY6f6sxdStCnvPg2bI6TOd+D20RSXhYREZLSekB/
+X-Rspamd-Server: rspam03
+X-Stat-Signature: su8uuqqnx11pqw7xcnjc5d8b37diyqiw
+X-HE-Tag: 1796260331-613387
+X-HE-Meta: U2FsdGVkX1/DvMO8Z7f7+9AFZ0nNyWiVOmwROGcawa++5Ib1SVwS95rqBhWUzGb/AcxaLh692tKnIl4aJe6RhhMafVCIeIMImKUFvGyUe6hLTcWakRbp884cfhBEROT3gz0J21ctPFecd2gWmk92tbWRV8RXoGzoRIEIww0lQhXpwAR6wWZELcyaWIn76cy9Tx49ly/+eDj60iRA+WNfWL1hOIa+apuCzBrwCktJ951yz34VDB8+d/1ZDyRAzHNjPIoOYJ1qeW6Qsl2TXY1A4H30C/nItayB63XM4lWNDHm+bQUgyEKr/3JPyRXBzyqsX2evmzl7siljqcKF4Nn90m3LpPEqK8CqVvivH0BqoBBINsexNjtzCPxG9MpZ8e6BLlaiYP1i4jsERZxFYPPFn5s1wSWCidtM5OqeOA/vP78zp3+IBDfGAgtNHaT30IYUZbjWxheXW7fFdiYxkVeOnCOftIKYgysKl1eH+2Uyl86QFf4AXzHG5wVuKlJDQUTh1WoCR5m+vP7LpBNoLrqG1PqYd7oF45g5vhngyRBu6x37JO+UpGFlz4Ut98iRQyBGbcaAVInPoLpxa/glbcrI8/+CZqPX3HMW1mIn3tkgTqUFdsTntAKxbCCBqmSincDKgG5dzqcoSkWFekylzmVdqrR+7oR3Dy+LRzNrxfFtBaAp0fJ+LfN5RmLO08I4KYCBI461ZJBNOzARMz5o1mbTfwsgCbjVlLSTTkbj/QrFmk+rIU7M/+auSRHaBl/7ZB8hCPyJel8LpxFjGyDab5uqxSG0JlWwaQR0YThet2t3rNeUYH/YLVbvOrpMbP9DBnYBT3b0iwe+5c+OgFMFD6G9FK7JT0Hd/cx+YC8VNYIYRB64+NyUhWa5dK48j2n8no5fNdN8AHhIrLt2D7kdIE9+WoIPPEkWWim2kkNBHRSDVCC8m/CGOHxnbxZ85Dx38dGcNhU91hbFcvK9xK20cR3
+ O78agNMY
+ p8hA4stCepn2gbPA0MX0JBVIyUdQnWLpk4XN1ayO2oNp+msRkPrzFDssrwCbpinsPjnWZLiH3g0yms6Wrn3IpNRcA9iBEvqgZdt7njxa020rTdKfBK3mfysaeIUHdwptTY216L8onNCmVPybfr2XGyOYVOTp5Aj/zUJqJ6g7fpTuYthSqWbGIO1waI02RYzWBEX8JZsYuEA5Jis+dW8zm7YSvpop7UwzO0aC5ZAhE/fbPaD9NnqyfN7aWA3QmcVUPtw/osVaOb49lh7OjaBMch0SCR3WhLqVZTxdvwJlNSLOb9bCWbyUytoyQVHZWGW5EiHHcyYrMM7p6/ljEIVRICFbBq7C7NIh/IIRI+7UEK1tmHfcpIsiBkK2OnphuU7St9JlmGRR7Aill7iQpEneMIaoCovqnawe1PcQF85fw9z9LuHt8kguRLzFEOd3UJDDHN+ah9uTh6d8dHqI9f3bZ0eiXB5TErvF9MhSvryoUyxqVZ8Or4iIbwQUmPKh+2SSAsImCj+bR0sro4d25URdlgdXCoTXKp33JJWQ7g/NR/M1cTPsnIILx0R7dXNNwSkupFUzpGNRCYi6+v6flgTgymxIA1w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,78 +117,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Florian,
+On Wed, Dec 2, 2026 at 10:55=E2=80=AFAM Chris Li <chrisl@kernel.org> wrote:
+>
+> On Wed, Dec 2, 2026 at 1:57=E2=80=AFAM Alexandre Ghiti <alexghiti@meta.co=
+m> wrote:
+> >
+> > Hi Chris,
+> >
+> > On Wed, Dec 2, 2026 at 8:30=E2=80=AFAM Chris Li <chrisl@kernel.org> wro=
+te:
+> > > > I admittedly did not look at the individual patches yet, but this
+> > > > seems to be too invasive. I also wonder how this would interact wit=
+h
+> > > > incoming vswap and swap tiering work. Seems like it would become a
+> > > > generic problem whenever we need to move a page between swap tiers,=
+ we
+> > > > have to allocate a folio in the swap cache, but we want to keep the
+> > > > shadow intact and avoid reactivation.
+> > >
+> > > I feel it is too invasive as well.
+> > >
+> > > >
+> > > > Seems like both problems can be fixed if we can teach the swap cach=
+e
+> > > > about a folio being added for paths other than swapin? Patch 1 read=
+s
+> > >
+> > > I am actually thinking the opposite. How about we avoid loading into
+> > > the swap cache if it is not a page fault? The swap cache's folio
+> > > loading assumes it is for a page fault; there are other counter side
+> > > effects as well as shadows. If we keep it that way. During writeback,
+> > > let zswap load into a folio, mark the zswap entry as writing back, an=
+d
+> > > submit it to the block layer. Then when the io completes. There are
+> > > two case. If there is no page fault for this entry, free the zswap
+> > > entry and you are done. If a page fault occurs, the page fault handle=
+r
+> > > can notice this zswap entry is writing back. Serve the swap cache
+> > > normally by installing a new folio into the swap cache, but don't
+> > > delete the zswap entry until the writeback completion callback. The
+> > > data on the block device is outdated (useless).
+> > > Do I miss any race condition with this approach?
+> > >
+> > > This fits into my original design where the swap cache is the top
+> > > half, tightly coupled to the user page fault. Moving data between
+> > > backends is at the bottom half of the swap entry.
+> >
+> > Nothing seems to prevent your approach: the races we (my llm and I,
+> > mostly my llm tbh) found (the slot freed and reused while the write is
+> > still in flight, a second write to the same slot after a fault,
+> > load/invalidate freeing an entry under writeback,  swapoff waiting for
+> > in-flight writes) can all be fixed.
+>
+> Thanks for checking and raising the swapoff case, that is a good
+> point. I am thinking zswap writeback can just add a reference count to
+> the swap entry for the writeback and release it when done. That
+> ensures the swap entry will not be freed during writeback. Then most
+> of the races you mention for swap entry shouldn't need special
+> handling.  Swap off is different, draining the page table is not going
+> to free those swap count own by the write back. Because swapoff is
+> very slow and writeback is very fast in comparison. Mark the swap
+> device as not in use then wait for outstanding writes to complete
+> before trying to unmap the swap entry, we should be good? Can you
+> check on that?
+>
+> >
+> > But wouldn't that defeat the purpose of the swap cache as the
+> > synchronization layer? We would have to reimplement that
+> > synchronization inside zswap.
+>
+> Swap cache as a synchronization layer is designed for page fault
+> synchronization, which is the tricky case to get right. That is why I
+> don't want unnecessary complexity in the swap cache. It still
+> synchronizes page faults for the write back case, independently of the
+> writeback itself. Zswap, or the swap tier layer needs to manage the
+> writeback lifecycle anyway. In your original approach, when writeback
+> finishes, it needs to install the previous shadow back.
 
-Thanks for the review, and sorry for the slow reply.
-
-> I think u32 is fine for those.
-
-I used u64 because the byte allowance is derived from queue_maxlen, and
-the multiplication can exceed 4 GiB. I don't have a use case for more
-than that in one queue. I'd keep the packet limit as configured, compute
-the byte allowance in u64, and cap it at U32_MAX before storing it.
-Would that match what you had in mind?
-
-> I'd suggest DEBUG_NET_WARN_ONCE() here, unless you have a strong
-> preference/reason for a full splat here.
-
-Agreed. I'll use DEBUG_NET_WARN_ON_ONCE(inst->mem_used) for the teardown
-check.
-
-Thanks,
-Alireza
-
-
-
-
-From: Florian Westphal <fw@strlen.de>
-To: <alireza@asgari.net>
-Cc: <netfilter-devel@vger.kernel.org>, <linux-mm@kvack.org>, "Johannes Weiner"<hannes@cmpxchg.org>, "Michal Hocko"<mhocko@kernel.org>, "Roman Gushchin"<roman.gushchin@linux.dev>, "Shakeel Butt"<shakeel.butt@linux.dev>, "Muchun Song"<muchun.song@linux.dev>, "Andrew Morton"<akpm@linux-foundation.org>, "David Hildenbrand"<david@kernel.org>, "Pablo Neira Ayuso"<pablo@netfilter.org>, "Phil Sutter"<phil@nwl.cc>, "Shuah Khan"<shuah@kernel.org>, "Tejun Heo"<tj@kernel.org>, "Vladimir Davydov"<vdavydov.dev@gmail.com>, "Chris Down"<chris@chrisdown.name>, "Zhang Jiao"<zhangjiao2@cmss.chinamobile.com>, "Song Hu"<husong@kylinos.cn>, <cgroups@vger.kernel.org>, <netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
-Date: Mon, 16 Nov 2026 23:46:29 +0100
-Subject: Re: [PATCH RFC nf-next 6/9] netfilter: nfqueue: account saved skb bytes per queue
-
- > Alireza Asgari via B4 Relay <devnull+alireza.asgari.net@kernel.org> wrote: 
- > > --- a/net/netfilter/nfnetlink_queue.c 
- > > +++ b/net/netfilter/nfnetlink_queue.c 
- > > @@ -92,6 +92,8 @@ struct nfqnl_instance { 
- > >      unsigned int    queue_total; 
- > >      unsigned int    id_sequence;        /* 'sequence' of pkt ids */ 
- > >      struct list_head queue_list;        /* packets in queue */ 
- > > +    u64 mem_limit; 
- > > +    u64 mem_used; 
- >  
- > I think u32 is fine for those.  Or do you see a use case for 2**32 mbyte 
- > worth of queued packets? 
- >  
- > > +/* All release paths use the saved admission cost, including notification undo. */ 
- > > +static void nfqnl_mem_uncharge(struct nfqnl_instance *queue, 
- > > +                   struct nf_queue_entry *entry) 
- > > +{ 
- > > +    lockdep_assert_held(&queue->lock); 
- > > +    queue->mem_used -= entry->truesize; 
- > > +    entry->truesize = 0; 
- > > +} 
- > > + 
- > >  static struct nfqnl_instance * 
- > >  instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid) 
- > >  { 
- > > @@ -152,6 +176,7 @@ instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid) 
- > >      inst->queue_num = queue_num; 
- > >      inst->peer_portid = portid; 
- > >      inst->queue_maxlen = NFQNL_QMAX_DEFAULT; 
- > > +    inst->mem_limit = nfqnl_mem_limit(NFQNL_QMAX_DEFAULT); 
- > >      inst->copy_range = NFQNL_MAX_COPY_RANGE; 
- > >      inst->copy_mode = NFQNL_COPY_NONE; 
- > >      spin_lock_init(&inst->lock); 
- > > @@ -199,6 +224,7 @@ static void instance_destroy_work(struct work_struct *work) 
- > >      rcu_read_lock(); 
- > >      nfqnl_flush(inst, NULL, 0); 
- > >      rcu_read_unlock(); 
- > > +    WARN_ON_ONCE(inst->mem_used); 
- >  
- > I'd suggest DEBUG_NET_WARN_ONCE() here, unless you have a strong 
- > preference/reason for a full splat here. 
- > 
-
-
+I think we still need to go through the swapcache to synchronize
+incoming page faults on the writeback page, otherwise we could end up
+with 2 copies of the page, right?
 
