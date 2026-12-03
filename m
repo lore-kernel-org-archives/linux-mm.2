@@ -1,99 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11CD0606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C876E60A2604
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:11:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoL9W28F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVZW7bb3
 Received: by kanga.kvack.org (Postfix)
-	id 1487E6B00EF; Thu,  3 Dec 2026 14:01:46 -0500 (EST)
+	id C62696B00EF; Thu,  3 Dec 2026 14:11:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0F9396B05B1; Thu,  3 Dec 2026 14:01:46 -0500 (EST)
+	id BE5EF6B05B2; Thu,  3 Dec 2026 14:11:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 00EE16B05B2; Thu,  3 Dec 2026 14:01:45 -0500 (EST)
+	id AACC46B05B3; Thu,  3 Dec 2026 14:11:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C4DA86B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:01:45 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A406316081B
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:01:43 +0000 (UTC)
-X-FDA: 85503590886.05.1572BE1
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id EF63B1A001A
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:01:41 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NoL9W28F;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 92CAD6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:11:41 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 15ACF12086D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:11:41 +0000 (UTC)
+X-FDA: 85503616002.19.4193C7D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 7591840006
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:11:39 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BVZW7bb3;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796324502;
-	b=0rg1/Rpwnta6F3K796R9c2XcAADI4E5/lFtNQh90xAlc5x0bwEF33W4dDbH6T6xDxTtZbP
-	aOr+woZtJV9G7D0+X1NpBz7AaOINMM/qhVyyCmHZAo7nJUqOqIRGpxedL+cK6RZDaUONR8
-	3EEIzKoeamFRQAodjCdxtgbBnRU0pVI=
+	t=1796325099;
+	b=nevKodYwjv4j/7MhbEvT7pU/U+7v11UbPfbv7V/f4JEo33N87MzBESBDoDE8u+uUCUqQ+6
+	A/qP6e5mF+YBxli7BG+XH1tON7KFLYYhPPuz22RETFxFP4gJXfR9rG0UyXgbjRqU6trG1S
+	G6ZXsWqZ0dQkEd6lrxEvb188IOqWy1c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796324502;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	s=arc-20220608; t=1796325099;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=phIPulS8TFtJsCwtTY4RQVVL9zA9TIR9usrVeVdYQUs=;
-	b=UGGdV6kYeGymQPwTZSgTO2XS24MLBY9RllPBN6qBW/Ha93bI8k4gUwnm1lCwOxK8j+G0N3
-	0wknXgGDeorUxhGcppB6sjsQxNbYRFMDmuZyJzc8qfNeXBzeNaOluYAjSuMd0MCr0R4P8P
-	E2Jq7yRkCvK6JZEZuuWa2vkkFvUcESc=
+	bh=TDTEoeVTpM/1RVeq4h2ePdlCUCBZjUwTZSPBiNYdtSI=;
+	b=xd+VSFO2FmiZsIvIYCw35B65CAO9p2iEvN6yxPR7Hrg6zSYKjlRL+QIKIFHUqxvni6P59g
+	piUkbbODtDJZUDTeGsmQp05/ZpqP6eqIjcXn4QPC55Vkxc9XGfihEuvbC8hjL76aWK1Onh
+	OucDFBvY/fWjjjbZ61szGwns41vFO7w=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NoL9W28F;
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BVZW7bb3;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 072876224C;
-	Thu,  3 Dec 2026 19:01:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7CC1F00937;
-	Thu,  3 Dec 2026 19:01:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5136341163;
+	Thu,  3 Dec 2026 19:11:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E011F000C2;
+	Thu,  3 Dec 2026 19:11:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324500;
-	bh=phIPulS8TFtJsCwtTY4RQVVL9zA9TIR9usrVeVdYQUs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NoL9W28FlQtL62X1/GhDnR+0BLRGrpjDNelCt2ymjGHbnorm+YWHnMOB+sMuL6qk+
-	 LLCUOlxQz3bfscs2GH92qRWT0eY88JXEO3G7TOCDVuMG5bXXJdVtae1nuQJdxP8WoW
-	 HkgGOMun+n5wxwfBzSMgGDvxIBIpiaYAA6s8/LzXwgih5dgvwePXGwuhskkgVfe647
-	 V4d9kBApQ8aO/tcuZKtha+pMr5JOJKJUCXxkeeRtnOTmqjy+XM7TP/GOqBtDAfoDeJ
-	 sg0k3QhUouhp5Qtrz5o1Fd51okzktw5kEwsdJYTL6V2v+mGNJwo+U++hdFYYUHH0Uk
-	 Rxc+K/ujVFXGQ==
-Date: Thu, 3 Dec 2026 19:01:31 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Rik van Riel <riel@surriel.com>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, stable@vger.kernel.org, Kirk Swidowski <swidowski@google.com>, 
-	Huang Ying <ying.huang@linux.alibaba.com>
-Subject: Re: [PATCH v2] mm/rmap: avoid reusing batched TLB flush generations
-Message-ID: <axG4WPrPkjfIl8-7@pazuzu>
-References: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
-X-Stat-Signature: ndjxrtpx4d9wnm8zfms4fwn8dyjt45wn
+	s=k20260515; t=1796325098;
+	bh=TDTEoeVTpM/1RVeq4h2ePdlCUCBZjUwTZSPBiNYdtSI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BVZW7bb3illpuwdryMnF7DjPg0qDCJ7QGqQoYNSuwZ/q5shRkN2U2FTdEdXsaiiF7
+	 GYM/VHtMchAQxKvJQzA18pkQktowBPkngGGeQxLhWdYcwKyeeVTIM4jkFKUzLP3OJf
+	 rqiZ4+ZSqvxex90Ea6DZM0dMgigcU27KcT7g/JNIu2mkbcr+B0A9cn0g9ZcbeNOndE
+	 ehdQgGLM9o4pdqGj7S7s6PbHUYqniIorORto4F/KGH1SvVWgeST9moEZcXgQ9tWC7Q
+	 kabNkPM/0v8xO3n5gBO5oZ7HXQTkSSM9GA77HCNlXwR6trLjo8IvkQtL9eNKdBv90z
+	 v96f4Es66yywg==
+Message-ID: <sashiko-outbox-248471@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 05/19] mm/mglru: make generation page counters atomic
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
+ Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
+ Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
+ Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
+ Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
+ Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
+ Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
+ Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
+ Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
+ Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
+ Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
+ Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
+ Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261204-mglru-fg-v8-5-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-5-64f81c876c15@tencent.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:11:35 +0000
+X-Stat-Signature: 6guktd5xqxw7s3kqfn43y51km6wwy49p
+X-Rspamd-Queue-Id: 7591840006
 X-Rspam-User:
-X-Rspamd-Server: rspam11
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam10
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: EF63B1A001A
-X-HE-Tag: 1796324501-427488
-X-HE-Meta: U2FsdGVkX18KaEvQ+mkBUplYRgqeJR1upVsFEmqKDZffxmnIXtU3m2a3pH4kxg3ETbhnkLgAjE4G/GFUnzjFDtHtoRZ3Klc9ZTO7DNxQwp9bys71/Ccd8yJrNrvyXCLXB87gVz+7T7p+/v+nBzoeMvPg2Njs0EBvlR/KDAPI0207TdDPBIou2IpYdV5hXH5gpIgevACFP2V0Cd/Tru/LlFoN2dAlkRx18ihfEl68hFuzgJiomd3ztVoDnr7G905nXrZJb1VAyob/TaQjFpbxbs3lqblrJ9tK1PpouJ3zhslgCXdSz4xZfTTEKLPj6qv8VYpEy39R51lb+BOjvHUTgFEvRIKrCewc7NrEcHXt6nMwWxYqMmk/L/oyg/A0Afej76+YOYF0sRbo9BrXWXqQRRXyvZsAuNmKqKbUuxL9IIO+ZuDD9R6aEFh4Gv6R8kaA3/jU84DI9ViBbv5IN18U/onLMxpDL7AdDc2R7l+lQg1JW063ftHLZxxwoUnC9F0Muwnq73JGiSQwWdsZr0CfsmYXsvwe8fHYlUiU9G3f0u+8RDhJuys02zC5PimyqHUPn7VM+L64FlW58TUoZ2nzyzAfzfBdjIAcCs6XtK9tT6PLVx4pS7nIyOTe5Cclod+/zFDDG66UXJQMe4SHiMp1zvo39hS4LiauZ7PGYYgDf9kV+UBAXosoX/zggblJimo2D612tKVUoTslI6T4GxvrZh2/f4ObXKrubct5S7e/WhTyJUadcUoOQKimhB8w/5U43zL0173ff6pVPcaw5NZSpZDVxuVz1yk7jv8Nv4YYSRPCmg0WYWeO/IBQdOpQsN6IGo/WigMa15opq0AvNGhqcYcJf/OfzqIxVfEG52iiTUNOVlDdeRzM6KNlX4ONcvy2JjJNm+wxSr0+CZzhyixJ5W1HmH/xMPXQ/rXWzRcU8EtOAJAi7nWYyLLq6mm95nc+tUWn8WluWK0Hzsi5Ykm
- pFsS0PlT
- 0uAL0NUTX6fy1cp+VOxTqGmb+5IQeE1M1uBxEPw4t4BUhOYdbWPepDXy5xc5DudEW6MO2iZDXuuzxogT2kukhtaJUqmLKc39rI5T3VeMFT0Oz9PZ5CsrnI2an0s9RERmfjs3ZENGXrgvL+lcfARwgEgSW53ZBEgBlWWWAwSMLfTeVPjU9ngRiBNMpOKNzRP5S6oxDqcBuG/7w7M4NMh+Mqqp/601ImZ+OSCc0HcECeNe17wFmmwnPWtpIIHinQPD/T/iS31AXdiZXYupZR/P/9Zprl/7Dkkqh/zgRoJTaO/vae/IOhsHnwDlY5RYxdBlYQPSSHFckuVwn6ChWCHlwGCsUsmAgTy+iFTwcSCPI2wzs4CkRLqoNXb3BTLhaXI2R1JnzyFPIFKI6G0mH3McFwGQgEUJNWovuwdzZQsn4msHNT/NlqWEuu4o9ELSNhvEpTG9zcADFX4fZ0JGWCtBFLwadE2Z3Yf05walpDzUScmX9UNQmM1Bl9Pt08M6oPo35c4ycveF9OnAn81T1o0+3gMuzxjC9mq4UGFCpKjImWuGN1BdkzojE1bohfVuHcIKxEHqJgLp/pbKjoaugjvZ/RZiRvmVXRoCxvvEpHT15A/3I9wAPTJb7QCu8gRJvWMNBaA8DS2O1hZ6oaDsTXbz+I9JDG8RlCizyah06Sl7c+yL2JF4TrCQuKzDu0KpIlMZc2yeIcG2AYS6NGcoLZVQK9RBCkVE/UHRFqcwuO2ik0usogPFdKbxQAWa7tEEvMn+WGdX6
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796325099-222757
+X-HE-Meta: U2FsdGVkX18kdYRPq63B/F3W/n8aWEbn3KkLtvb58mlKOCy2XSUsynIL/kVbvmjihc58Ev+ZrM/w7+m0wcTtpQL8CNo7lK569IfMOQCl4tIBlJqbn2tLvFO0C6FEdjlSpZjb3trLs257tJEc5Yu/InLwoQoOfV/G3/SYXMQyaltjgq6+ejYqxVZtzASbcCgAzC2qNziOVBSmSa/BFkKnAAvr2qu9A0ggrsW7PFQYQgNnOLCvLCxSyZMaU7pBHIf8C5GUOqGGmsm/CkYZ35GCKuzYgzFLz2wvBDE8EwkymLfyjBctT6HREJ7zzcaaeo6zQtFFWNePZHXYvSKiEKLPclY6YDd3+b/hjEts6CIv/B0Gw3cI26TaDTmgIADZaap6NFrjGkd2QzwVaXq9dNkVIHQAZR9RitZAvrIfr+lvcy9MH/5n9LTtAuxnHQp6Iq4yP790I9esO5N7+zu+XnEsYjenCFwwHEEbwGO0mj1wlxYwuUWPxe1lodS6YX2d+WcXNCf9Canp/PH+Bi5H1qnkWZQz/1xi9btGuXjQMkpkuWv+nvy0UUC9p3STox81k20Sv2Hqc+Ve41mcwfn2D54TAx1urPi9p4L+4XZs083iVTHunH4JFWpSWLxl0feKPgtlkyUre/fUl3HPV5ozDp63gSEE4CbUe2DIf8k67+c8IjgwJf4/ZcrmYGMTJvq4serl8iK+yQjDUkl5R1fZnIDhzyeSYxVL+H+MMTktsusWBUlFB1B8LY5UFxvmAyq2QRsZqzJK1/dV069yztGdGLTLqsQPp7b+cWlmHpDEwOevBxqrN6jgHsEeNgs++DyzGG1BWGPr9J+JYSifA1e5Z/O7OhaAsCRJRSb9nN8IeTCMFKtPipQlQ+flrp3WNgvlOeVegua68qM9MYIoMrW7VFGwrucpTXLP6i9OA4lR3RYeiQ92s6/w/Q9hwZIVrXkYYr3mCegBxD92sqHNY0V6lLH
+ iiDvinxA
+ mYUO2VwUbz2IZse44jCuT/cx6SIbn52ahvHJKGsa3sQB4/BoKYw8SuqciQQIHuwmOaZwT6qtUb+kxWy5PX6Yrge11Fp71IKkj6PKoXD0Bu7qsRujcM4kdOnzRpbZcWB3o7NegR+nMePcZg+g/pGKZWXXVbwsUJ4eFGVbYJLwICFQBj1lUNPCqU+csuyjMtJP+70pQFvZr1XPdxmhqqeKO5XCqTl81cjjurmnXUXI68MFDzya8kKl2c/KkF97Sssil01lsVdLfg3f35isZvxSAXkzKC+pa5zi8GTnE1MzsOM2L156BtvxK9cLwtdt6w5nVOVMOll3x+tNNFxfM2bkpeA8GKJfNfcd00ihpX4o24a1w4L7lOIQIZoygSqOntLrl+pMwdXX6tmjLRMk4Of+1Sve/FnoQYkhIyyvHqKFPLSp/2E5rpUqS2PRZIgndFEmcUrWq94HR+/nVyrCg5Fa8zxrM3IcohghTrJNBqMFihSXr5YBFsMMXXIQy5i2sB77pXlDRzkcGhyuCMnqQhiUUpkjIFlvz8prC3JRFeTYmYP+4kq5QBBIm3Dme0paxN1VoD/YAUu1g0LSw/WM0ebzYu9ZpvCSqgAVNLGVZswmLFZcg/wj/TyLZblws8gLVZf2faZT25eOr2+EjHx0uN1yTv0FswrZV/s7aG3TvUAa1RO519iNw47JC9Dyo+YKxDdgj15PUJD+YKkFYVHmbdwAZRsDtHzOsBiIIZaa/PLtS2wwEBR/EI5eLfrbhklI2KhxMWOexIBQcuTtO8diq9WQtqmCMHLafACid5mI0tCWOhSyLpyFOlZG6AgphpBf8uu8FropjGUIhmZhYw0oTJDPwU6AjfGpQTEWSvQJNBa3MbW9ooTx+SIonhcQ+ksMN+s11TIuE++c9M5jSoGsT1shZhYEmL3SxlCjdYc4hLESLyuD4QAUwyzhq7xVbKhmqmL+KfvUuESaGwEOPhxbuBkjlmBXxH/Ij
+ abIlptIh
+ yIG0wVioSghRcJYUBPjmHo3m3Dpeqi7QDAsdgV0ea3DeVIfHocCIXSkW4kFiSEex9oD29AWm1lRaGo920M3ZUHp+TD7MYHnV8BsmvfJcpdrW4jDYHwHLJQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,254 +115,47 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Wed, Nov 25, 2026 at 10:34:46AM +0100, David Hildenbrand (Arm) wrote:
-> mm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed
-> counter into one atomic_t, and resets both once pending gets large.
-> flush_tlb_batched_pending() updates flushed with a cmpxchg() against the
-> value it read before flushing.
->
-> If the counters get reset and reach that same value again while
-> flush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that
-> happened in the meantime are considered flushed. A later zap can then
-> skip the flush and leave stale writable TLB entries behind.
->
-> Use two separate counters, never reset pending, and let the flusher
-> simply store the pending value it read before flushing. To keep pending
-> from wrapping around to flushed, pull flushed to pending - 1 once
-> pending is more than INT_MAX ahead.
->
-> Preventing the wrapping is primarily required because
-> try_to_unmap_flush() as called from migration and reclaim code does
-> *not* go through flush_tlb_batched_pending(), as it does not iterate
-> MMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there
-> would be a problem.
->
-> As the separate counters are no longer read atomically together, we must
-> read "flushed" before "pending" (acquire/release), so a reader can never
-> pair a just moved-forward "flushed" value with an older "pending" value.
->
-> We'll leave the barrier() between clearing the PTE and incrementing
-> "pending" alone for now: it should be a smp_mb__before_atomic(), but
-> existing arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the
-> TLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a
-> barrier. This should be cleaned up or documented separately.
->
-> As dup_mm() copies the counters using memcpy() while they can get
-> updated concurrently, a newly forked child could end up with "flushed"
-> being "pending + 1" and we could skip a later flush in the child. In
-> theory, this might have been possible before (load tearing), but two
-> separate counters make that easier to trigger. So let's just reset them to
-> 0 during fork(). Put it into the existing init_tlb_flush_pending() and
-> rename the function to make the name better match the wider scope.
->
-> Note: if a flusher stalls between reading "pending" and storing it,
-> while "pending" advances by an exact multiple of 2^32, the counters
-> could compare equal and we could miss a flush. The same applies to a
-> writer that stalls while moving "flushed" forward.
->
-> That is irrelevant in practice: both hold the PTL, so without PREEMPT_RT
-> they cannot get preempted, and wrapping within the ~20s soft lockup and
-> RCU stall timeouts would require more than 200 million batched unmaps
-> per second on a single mm, which is impossible in practice. Even with
-> PREEMPT_RT or long vCPU preemption, we would need minutes of unmap and
-> refault churn while the stalled task stays off the CPU, which is highly
-> unlikely and not a realistic attack vector.
->
-> This effectively adds 4 bytes to mm_struct. However, on common 64-bit
-> configs it fits into the existing padding, leaving the size unchanged.
->
-> [ david: use atomic_t instead of atomic64_t, reset counters during fork(),
->          adjust description ]
->
-> Fixes: 5ee2fa2f0636 ("mm/rmap: fix potential batched TLB flush race")
-> Cc: stable@vger.kernel.org
-> Reported-by: Kirk Swidowski <swidowski@google.com>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-Looks sensible so:
-
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> ---
-> Changes in v2:
-> - Reset counters during fork()
-> - Adjust description
-> - Pick up tags (thanks!)
-> - Link to v1: https://patch.msgid.link/20261124-rmap-v1-1-e3dc48a4b527@kernel.org
-> ---
->  include/linux/mm_inline.h |  6 +++-
->  include/linux/mm_types.h  |  3 +-
->  kernel/fork.c             |  2 +-
->  mm/rmap.c                 | 70 +++++++++++++++++++++--------------------------
->  4 files changed, 39 insertions(+), 42 deletions(-)
->
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index ab69b9930893f..71fa0596ff6f7 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -551,9 +551,13 @@ static inline bool anon_vma_name_eq(struct anon_vma_name *anon_name1,
->
->  void pfnmap_track_ctx_release(struct kref *ref);
->
-> -static inline void init_tlb_flush_pending(struct mm_struct *mm)
-> +static inline void mm_init_tlb_flush(struct mm_struct *mm)
->  {
->  	atomic_set(&mm->tlb_flush_pending, 0);
-> +#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
-> +	atomic_set(&mm->tlb_flush_batch_pending, 0);
-> +	atomic_set(&mm->tlb_flush_batch_flushed, 0);
-> +#endif
->  }
->
->  static inline void inc_tlb_flush_pending(struct mm_struct *mm)
-> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-> index 1ed35d258d2e3..9f51a0ec67451 100644
-> --- a/include/linux/mm_types.h
-> +++ b/include/linux/mm_types.h
-> @@ -1407,7 +1407,8 @@ struct mm_struct {
->  		atomic_t tlb_flush_pending;
->  #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
->  		/* See flush_tlb_batched_pending() */
-> -		atomic_t tlb_flush_batched;
-> +		atomic_t tlb_flush_batch_pending;
-> +		atomic_t tlb_flush_batch_flushed;
->  #endif
->  		struct uprobes_state uprobes_state;
->  #ifdef CONFIG_PREEMPT_RT
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 77d6c8fc38c66..63014f5fef42f 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -1109,7 +1109,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
->  	mm_pasid_init(mm);
->  	RCU_INIT_POINTER(mm->exe_file, NULL);
->  	mmu_notifier_subscriptions_init(mm);
-> -	init_tlb_flush_pending(mm);
-> +	mm_init_tlb_flush(mm);
->  #if defined(CONFIG_TRANSPARENT_HUGEPAGE) && !defined(CONFIG_SPLIT_PMD_PTLOCKS)
->  	mm->pmd_huge_pte = NULL;
->  #endif
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index 65646ed6fc453..038435994b99a 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -731,22 +731,12 @@ void try_to_unmap_flush_dirty(void)
->  		try_to_unmap_flush();
->  }
->
-> -/*
-> - * Bits 0-14 of mm->tlb_flush_batched record pending generations.
-> - * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
-> - */
-> -#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
-> -#define TLB_FLUSH_BATCH_PENDING_MASK			\
-> -	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
-> -#define TLB_FLUSH_BATCH_PENDING_LARGE			\
-> -	(TLB_FLUSH_BATCH_PENDING_MASK / 2)
-> -
->  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->  		unsigned long start, unsigned long end)
->  {
->  	struct tlbflush_unmap_batch *tlb_ubc = &current->tlb_ubc;
-> -	int batch;
->  	bool writable = pte_dirty(pteval);
-> +	unsigned int pending, flushed;
->
->  	if (!pte_accessible(mm, pteval))
->  		return;
-> @@ -755,23 +745,21 @@ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->  	tlb_ubc->flush_required = true;
->
->  	/*
-> -	 * Ensure compiler does not re-order the setting of tlb_flush_batched
-> +	 * Ensure compiler does not re-order the pending count update
->  	 * before the PTE is cleared.
->  	 */
->  	barrier();
-> -	batch = atomic_read(&mm->tlb_flush_batched);
-> -retry:
-> -	if ((batch & TLB_FLUSH_BATCH_PENDING_MASK) > TLB_FLUSH_BATCH_PENDING_LARGE) {
-> -		/*
-> -		 * Prevent `pending' from catching up with `flushed' because of
-> -		 * overflow.  Reset `pending' and `flushed' to be 1 and 0 if
-> -		 * `pending' becomes large.
-> -		 */
-> -		if (!atomic_try_cmpxchg(&mm->tlb_flush_batched, &batch, 1))
-> -			goto retry;
-> -	} else {
-> -		atomic_inc(&mm->tlb_flush_batched);
-> -	}
-> +	atomic_inc(&mm->tlb_flush_batch_pending);
-> +
-> +	/*
-> +	 * If no flusher ran for a long time, "pending" could wrap around and
-> +	 * catch up with "flushed". Move "flushed" forward to prevent that.
-> +	 */
-> +	pending = atomic_read(&mm->tlb_flush_batch_pending);
-> +	flushed = atomic_read(&mm->tlb_flush_batch_flushed);
-> +	if (unlikely(pending - flushed > INT_MAX))
-> +		/* Pairs with atomic_read_acquire() in flush_tlb_batched_pending() */
-> +		atomic_set_release(&mm->tlb_flush_batch_flushed, pending - 1);
->
->  	/*
->  	 * If the PTE was dirty then it's best to assume it's writable. The
-> @@ -805,25 +793,29 @@ static bool should_defer_flush(struct mm_struct *mm, enum ttu_flags flags)
->   * if required. This will cost one additional flush per reclaim cycle paid
->   * by the first operation at risk such as mprotect and mumap.
->   *
-> - * This must be called under the PTL so that an access to tlb_flush_batched
-> - * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronise
-> + * This must be called under the PTL so that an access to the batch counters
-> + * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
->   * via the PTL.
->   */
->  void flush_tlb_batched_pending(struct mm_struct *mm)
->  {
-> -	int batch = atomic_read(&mm->tlb_flush_batched);
-> -	int pending = batch & TLB_FLUSH_BATCH_PENDING_MASK;
-> -	int flushed = batch >> TLB_FLUSH_BATCH_FLUSHED_SHIFT;
-> +	/*
-> +	 * Read flushed before pending. Pairs with atomic_set_release() in
-> +	 * set_tlb_ubc_flush_pending(), which updates flushed without a flush.
-> +	 */
-> +	const int flushed = atomic_read_acquire(&mm->tlb_flush_batch_flushed);
-> +	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
->
-> -	if (pending != flushed) {
-> -		flush_tlb_mm(mm);
-> -		/*
-> -		 * If the new TLB flushing is pending during flushing, leave
-> -		 * mm->tlb_flush_batched as is, to avoid losing flushing.
-> -		 */
-> -		atomic_cmpxchg(&mm->tlb_flush_batched, batch,
-> -			       pending | (pending << TLB_FLUSH_BATCH_FLUSHED_SHIFT));
-> -	}
-> +	if (pending == flushed)
-> +		return;
-> +
-> +	flush_tlb_mm(mm);
-> +	/*
-> +	 * Only set "flushed" equal to "pending" after flushing the TLB.
-> +	 * Racing flushers that store an older value can only cause an extra
-> +	 * flush.
-> +	 */
-> +	atomic_set(&mm->tlb_flush_batch_flushed, pending);
->  }
->  #else
->  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->
-> ---
-> base-commit: 1c1815d259fc11f14cfd80f8cc37fc067bf6c69e
-> change-id: 20261123-rmap-9b4b4cd2f886
->
-> Best regards,
-> --
-> David Hildenbrand (Arm) <david@kernel.org>
->
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/mglru: commit message omits prep context and upcoming
+  lockless caller
 --
-Cheers, Lorenzo
+
+commit a2034c75d6befdcd48b6458cbf4699dbb663c968
+Author: Kairui Song <kasong@tencent.com>
+
+> mm/mglru: make generation page counters atomic
+>
+> No feature change, convert them to atomic so we can update them without
+> holding the LRU lock. A temporary underflow is fine: readers clamp a
+> negative value to zero, and the counters only need to be eventually
+> consistent.
+>
+> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+> Reviewed-by: SJ Park <sj@kernel.org>
+> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+> Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+> Tested-by: Tianyi Chen <hi@tychen.cc>
+> Signed-off-by: Kairui Song <kasong@tencent.com>
+
+[Severity: Low]
+As reported by Baoquan He on RFC [1], should this commit message state that
+this is a preparation patch and name the upcoming lockless caller
+(folio_inc_lru_refs())?
+
+Without that context, reading this commit in isolation does not explain why
+lrugen->nr_pages needs to become atomic_long_t or what "the lockless
+updaters" mentioned in the new __lru_gen_reparent_memcg() comment refer to.
+
+[1] https://lore.kernel.org/r/aoPGI__XtDJ08I96@MiWiFi-R3L-srv
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
+8-0-64f81c876c15@tencent.com?part=3D5
 
