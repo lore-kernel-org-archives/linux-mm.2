@@ -1,108 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63AAC606A33D
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFD30606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 06:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRh0lTOt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLZUOiA2
 Received: by kanga.kvack.org (Postfix)
-	id 0DFDA6B00EF; Thu,  3 Dec 2026 01:04:27 -0500 (EST)
+	id BA97C6B05B2; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0B6F36B05B1; Thu,  3 Dec 2026 01:04:27 -0500 (EST)
+	id B80DB6B05B3; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F35C76B05B2; Thu,  3 Dec 2026 01:04:26 -0500 (EST)
+	id ABD896B05B4; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 688FF6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:04:26 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id C9DCAA05E2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:04:25 +0000 (UTC)
-X-FDA: 85501632090.11.9263D36
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id E881D180003
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:04:23 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LRh0lTOt;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7FC916B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:16:13 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D6E7540584
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:16:11 +0000 (UTC)
+X-FDA: 85501661742.18.F8525DD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 4694480005
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:16:10 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OLZUOiA2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796277864;
-	b=w1IFLY2petq5oya+o3qhtpqpMcoH9/OFMedP1hNSEWsfZ3bbEN62wkBMKeB5hOUvjtTt10
-	exB0tKpjdisYtsNOuFKWPSDsmO8FCzbUl6gGqAFV2ecQPoZeoFZggPNcXV7GxIwNa16MnS
-	0vpgZrzkq8WQNDXD5xKZuZQGvar4HLE=
+	t=1796278570;
+	b=lxvJmi0C92B9mJRBTC5EP/EYbljqPiM9MJLImlug613MtaE+trF6kWKSJaeNGtTZsYMFBV
+	HLM88n48xM17iHsUZZN/VGuwjq4nskY/2qwjrIeNVwMWv3WKVIeASrCQu5/Ww/b8+i9HCO
+	e+DWS2txtjcVmdRFHKqxCmv+x5CXxdM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796277864;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796278570;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JRQeo2fAnVKdgy4mq9CFsx+mJy+QLFPYXJdMY12tn1Q=;
-	b=uLWkltajvq88l/VwkpwMYVu8LhigQp77zqoWW4mP21VgWZAMDblC3BpzdO2TAAo+Rn4sMA
-	RM4AJQG82MHUibYGf1JGZVX3Qq2RLClwlzAj0geo716Ybm6vjjZxUXqMFFT+jQraXv/D/F
-	Q9tEEMU7vIXennGuOXaguUp0Lb0NMr0=
+	bh=pwIFsxJnEXwmmtT27XKmitzTrb+Sf5wHVFVzDeSynrc=;
+	b=ay68W+KzUzG1CpLWiMJdJZfpNCAKnSgoCEcysquI9KP7pgDopUvWpA+Fkznigj9v/fsnYN
+	lSuxUcwNeSe8LRl5zm6YZBHKL4ol408Wx1dZ2kMnX4sXf7mY6pEYxSlRYXUCq4KARvOCK1
+	4GQ5K+SQcCI/0h8V7YRajjLV7ZoAtSs=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LRh0lTOt;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OLZUOiA2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1EDB042477
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:04:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018951F00893
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 06:04:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0BB0F611AA;
+	Thu,  3 Dec 2026 06:16:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800101F000C1;
+	Thu,  3 Dec 2026 06:16:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796277863;
-	bh=JRQeo2fAnVKdgy4mq9CFsx+mJy+QLFPYXJdMY12tn1Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LRh0lTOtQIwgfczyNwec+xht6cby8+b0ri2oB38airt4MtqeX/MgUeC3NJPEFCpEx
-	 0yoxjD+HY431AYYEEweQ8HDOhmV7gdm/0A29qJTkbLG9+j95YKb0XjuzixXRRM2nE0
-	 YAzht0VHYhsksuXWfco50th+mbVLO9EihglYLzqOVv5c60pXWspBvrLWgooYqx0aRS
-	 uOgPRj/sWqgZJXn8jGP5qAmfmL9rIVhY12s5MSlRmZsc7fg6BeQjqiVz0b0E8iFAlQ
-	 IyHcttSvTRBxSRoN+ZXudHt11dYJh5o4N+zAkDb8vllemrxzkH7yuz6ngadG19NMMQ
-	 i5618HvHyukng==
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-921d7db40bbso714416d6.3
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 22:04:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGiCPjkP/qvYB45Pk7Y/VJii46iKAF8o6OjBNfT2N7ObYOb5tZzxjYOVyYeQSfbzIJlYLZBtZtFVQ==@kvack.org
-X-Gm-Message-State: APuU4Z8tYbFgmr3/fFbJe6MMSrfYC3/u5XxGSeQTmE3GpEidp5FkwMmP
-	pe1K4bB5r/wfAQzYqOZTMT4QXJjHHz3ye2INQgtYzqUN1j4+yjkcoF8Zc4GQyVDmSlizgI2trAN
-	cLzA4UZbal27stytT2TUaJzYfKErtIb4=
-X-Received: by 2002:a05:6214:84cf:b0:91c:74be:97ad with SMTP id
- 6a1803df08f44-92134aa5b46mr712046166d6.44.1796277862448; Wed, 02 Dec 2026
- 22:04:22 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261202200056.3555477-1-elkin@google.com>
-In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 3 Dec 2026 14:04:10 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4ykOo5KK0zHffUrRgXryOk3an3R8rA_ZKque4yqOOjs4Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rkGnrSQeI0ka5_mrah6n6NYs5rNbi3sTpLjlthcSHgJeXNFanOKQvPr9Y
-Message-ID: <CAGsJ_4ykOo5KK0zHffUrRgXryOk3an3R8rA_ZKque4yqOOjs4Q@mail.gmail.com>
-Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
- and insert_pud()
-To: Elkin Cruz <elkin@google.com>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com
-Content-Type: text/plain; charset="UTF-8"
+	s=k20260515; t=1796278568;
+	bh=pwIFsxJnEXwmmtT27XKmitzTrb+Sf5wHVFVzDeSynrc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OLZUOiA2Cj477E+JMvgPgb2ZlEbAQoldxJKE4zZLWhqcG1WSub0deqBrjUxiAMBw/
+	 8e3dfymQ5uYokFDxjfkqqj6d3fSAyHJdTnqvgdgs5tpiz4kZg1xKhG+W8qL21WfBaw
+	 mH65Npq1MxDL/ScHas0J2pN3zrE8G2aiDF2XAZ0EPnZQt5wVk/9nxKuM4mWfl0WTs2
+	 6iAlMdqyvBcS5nyjHQM6GYof7B4dJTnu1aa5fCeNCIqp2wqxEvCeB6LbjdeT8MTNJa
+	 T/Q595rvQimPORYFHalgsQwqkQDs/uAvTCsb0fjvOlf4fVfxLiqHsfwy2Pzf1UKZNX
+	 zMqvLIZiXqbUQ==
+Message-ID: <sashiko-outbox-247223@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] lib/test_hmm: don't allocate device memory chunks under
+ mmap_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrey Mokrushin" <a.mokrushin@ideco.ru>, "Andrew Morton" <akpm@linux-foundation.org>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>
+Cc: linux-mm@kvack.org, lvc-project@linuxtesting.org
+In-Reply-To: <20261202061535.38176-1-a.mokrushin@ideco.ru>
+References: <20261202061535.38176-1-a.mokrushin@ideco.ru>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: uaixxwqhj6igc9b5m3g6btiourzrrc9p
-X-Rspamd-Queue-Id: E881D180003
-X-Rspamd-Server: rspam05
+Date: Thu, 03 Dec 2026 06:16:08 +0000
 X-Rspam-User:
+X-Rspamd-Queue-Id: 4694480005
+X-Stat-Signature: okdk9w1o61tcqww667hkzdx8fs6xmgqg
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796277863-800267
-X-HE-Meta: U2FsdGVkX1/OpmFSAd+QTJdM2IuiPmE6E+epVSZJCalxPcwb9O8IFWW7V8G4cMPu3zkeo3FOCiGJyeM5rQR2hPLxoZwTHwQ6+ps41dVzt26LsIwGrx7up8fvOfVqj+ZBOWZi7rkgeDagN9fHXqODMHKoCznx8KIj4DOM8fyfXfZWq4wrASO1tqZXD1iRBjPBPxm9cdpAtn0S+qrzHFXApsHgCBJHHiKmSoithiI1Q2Nh2d2lvoRB5SMFzc4UHAaDlocMKJDndwPK70rwMdqCCeBjtPGctEiWr9JFgZsNGZAEu1sh049ualBpvKiI4Rr4G+H64ab6bAEWm+CEZ49nJ640pZCy6eLb37y6TNNy7GkSENRHpK0u8bdQIlfO7Qr8Z9EbL3uzPzrbSDmI6gGq923AtXJz7Ivwzd6AyfHfhPVkrIYhdT1QW8yVTlODhRUm0bIFxCWXW6Ymjhqijo0Ote4XS2oNAoDyGfWb/bQmpBvkF6JoXGIv7VnD/ZoXnFUgT1JZvXga5Y0sknFeOzZhfaicisGVdGFKCcUSE35y3AWX9TuKf6ZsRQ59kccG1Kj9u8GRW47ZKa+opfneYwNcKVksDYSic7MS/5o3lVA58yfyRiHJoULkvQC2+UOmgBexjoWilMe+vV1eImruL5Cg4vYLV0GnQeqhy8ghy7S+tTRJKzJjrwC3lEbNmF9OpHJtn+45svK/tSu7dkuNJ699k7BVJHLXDC7EmoQBEol+xFs68JPEqIY3lOEeGLG8uGwpYea1RyTxZ2hAkG3YlVwrd3UawGX6X1x/HRpc3t9BvLRdXvtpBhlAoK4Bz2oTFurKfbmyP2CMrl3qQSKS1vS1cCpvVRNvjhAGv/5MVol7E14OTypjq+8FAvcjvZehUNs7cFYUXsovTP2YYXclJM4ScTWgc8N6nSQ4z+24RLw5eriRyATubBJN5nSyAfX+kSTKtLK/0S07Ky1cho0Pch9
- z+bIPi9H
- 1HVm7uCmV8HMpqcwMP+63Pnu6zHEDWZggoqzQDdcBmNnl5PtA07hdmLR7TzIdwmtFrSBQOvFZUAYEwfz4z+ez3hRYBc3jY09HyjkOH+sbOD7gsBW5Wx0XJ3gJ225hY2zOLITC8gyCLYit5N4/eV89VtfmQXmPxXyxGqP9bxnieuObSKcRDT2/RWcFIcc8G4fkNMwudE0QMljcpittc3lf7MEwQmYMdeYUblPXIA7It7FrDxWFvAHrb92H+a58w1X25tFlZUbeTC1hUpCnSpivst+c9k6XJ/+frh0ZqxzGjd8e+BJ3qwWsxG1XQKbRNS0pCdjViuFqo9TKXOPFacPtkvZgLFbIhfTqV+G5/As6qrQQljCeCTICZGCoWkDLbVnJ98sIfNlL8vK2D0dt/qpQLbRo+iUDMBXqWCcnytb2oODyXOqsc+ltQ9ehobYDSdlqDQlo0YuPp7Fa94g6bZAmxIj/EdWgfA0weGfZv2X0i4WWV0vMzmUOIEqEX+G1gJH6lQm3fv2f65+t03GsSwTHhh8mecp2gL84uuMzijIfXMfsrofLXaLXkAo9B1TmOUs58OBPALRYU6p96PnyfXooG8MVnyZzAHmkWmUw
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam02
+X-HE-Tag: 1796278570-16980
+X-HE-Meta: U2FsdGVkX18SDDDqEYn1GEdIK2vXGxHg+7gGanHm7SmMx9ZnDVuSrIX6XKbMM3CIfw/2PSnrzkyoEMFPVsEOW8Ruxo5H+kR2OyRZPvQGboEhmiPMcahF+YrvsziDevnk4FMh+cdxE/MwaBHUYIHz9OudohzNqizfXP8UajJgP/o2cYj3SbYPUtEuLpsPG5NbPDHztXaRDu6/2fgW8EZJyfnhsolEQsz4zNSY3f7cTj7y5iO2QIs0O5Huplk1mRxmGUFymOqt+y1jUsMDz7oHOgavnLI+Y/K548i8ihNzkNIC90JxHBQPrqThDHiqT45lqDBs+nRdS6IVYXv+hPWDPE5YAFIXmCdIm4jygW7VS/85sDdD9EU80ilvCrBUeaq9VzMzbDwUIacYv1oZ12Ennwg8ZsrBKxX5iPVOUD5eByAIV3KHKP8Dvi8XngKTC5E++WxXt1t+jHsjhU6fayoslS0Thfp3pUX9q+ZcsLn43fGOm9wlTXvGUG+Ih/XqnrgA6eGpTdEwWJUNppqkt0darQNjWRQkWuneK4xqgXG3lgRB35eu2z6zW188KBOM3Zw2l2Otw3SIR7fcidudOXXGLXOLcBMBthJXxMT1mTbWvOE7eFdPb3GR9q/lKDHHyRkZ85pYPQkC8NIR61Q5JpTzVNo1exs7qgpkzW0+Dp5fUTJsc3dAA1hlQEVppvKo4YA+DY9k60+suMvZ8wMYtQ/G0mYRNuDqZPiYgH2LWJKDlBFNiURIQueR5TSiD//72qG0sz+4zoop73MY47U2jQDWxhcQtESz9nkz51SXqeka5NGWcD2WimVCV0Lb782/9VyCx5VsFGzc4avRtWpXq707Z1zPRY9JLsFlIudwNbvud7H+BZHYm9YTe0v3vyXgVbpyS5ASYeogg2HhG7KKjI95ggJOKcnMnNK/DVokYFmzzwA72NeAKmpqg8neRJ8sVm+WRinuAKpehbN6ibKLe7X
+ fyQecmq/
+ +4GbJW2F3frD6lwEZWXIhkO1Oz9FRtZCDFuqOjHAOeJ+igLm9atTsJ8fBPVJfWo3dqpLLx5VwJGSIBZ+akjpZzGFDuQWYEDOtBTUxXFcE2c6lPHKeznqjDgEbAAC0k0uvAzXkHC41OjGieOvzDBt//wTHSOWnZPZ7IS2ij4ZGJ1EiNLSaDRC70TO8pugI2q3ZYgoBvsESUpEtgaPWdUjoTtXACfy06HqVCyEFJmpjn6D5ufVi2h3a30kxnMOM3t4aLP8kc9x9HcU8ZSlwFWEFm3FmU472Qd4NG2hbNhz24tl56sgj3cI9z3MiZlieEPyzPyd0vcrdn6a/0kwGjVoG7qyc83DBOHyaul82f19XV9LHF4PgnKzu37XerzTpEtmx+MoO0o5yN5WmmMVVdLLJsCGoIkBJl177ioB5RZ7N81a/dKt39TmXv6UCLW9QVqlunqw90oOXV6ahOIeOOz/OVzPXDu/EXLNP9MeZv4Vi6yH/sHBcyX6C+J5HVPmgYGnzt8p6jHsz1FxSyiAFjtpLL8SqWSREj3gEavy2WWNi6wC4cEObATKDi3RsGnPgHCUuepXa5Lh/oAbXM3pvf1gMypZK3Im7vrAUbvZTLaEa/ER7mhq/pcN2D5PcMZg9IJlrMDDrbIdrGf9EaGEF662C7nG5peuFfCLtGyGsjhrDKkf1p8b8nioFU8f4X4XpvARElYtRHAe1AFkv3CHcBH0mY7C5htdVDdMc2rHRh14u/+b967uiCmIhsG80xYYDIaFjhediPwnz0g8Yc7il1X8K81EhS2L0zDfE27g3aVIxVvWvHmFp+VVG36Tdypk029Fc21WBJtz6pqvC/rzUOGQPPVFHi2lhKRV5P+1mJwS4Fn48vJ6v/O6C6RYMsa58WDLPPObHHLcODIxsiiI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,20 +92,180 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 3, 2026 at 4:01=E2=80=AFAM Elkin Cruz <elkin@google.com> wrote:
->
-> insert_pmd() and insert_pud() currently check only that addr lies within
-> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-> mapping fits below vma->vm_end.
->
-> All current in-tree callers already validate VMA end alignment/bounds,
-> so no existing user triggers this. Harden both helpers defensively by
-> requiring addr + HPAGE_PMD_SIZE <=3D vma->vm_end in insert_pmd() and
-> addr + HPAGE_PUD_SIZE <=3D vma->vm_end in insert_pud().
->
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm/hmm/test: broken base-page fallback in
+  dmirror_migrate_alloc_and_copy()
+- [Medium] mm/hmm/test: partial split crash or loop in
+  dmirror_migrate_alloc_and_copy()
+- [Medium] mm/hmm/test: unbounded chunk allocation loop in
+  dmirror_migrate_to_device()
+--
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+commit acf453213f1810f4cf9d9256c95b4bd7dcb938c3
+Author: Andrey Mokrushin <a.mokrushin@ideco.ru>
+
+lib/test_hmm: don't allocate device memory chunks under mmap_lock
+
+This commit moves device memory chunk allocation out of
+dmirror_devmem_alloc_page() so that memremap_pages() is not called while
+holding mmap_lock, instead retrying the range in
+dmirror_migrate_to_device() after dropping mmap_lock and allocating the
+needed chunks.
+
+> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
+> index 893caab93bac2..8d9f51443d209 100644
+> --- a/lib/test_hmm.c
+> +++ b/lib/test_hmm.c
+[ ... ]
+> @@ -757,29 +757,9 @@ static int dmirror_allocate_chunk(struct dmirror_dev=
+ice *mdevice,
+>  		pfn++;
+>  	}
+> =20
+> -	ret =3D 0;
+> -	if (ppage) {
+> -		if (is_large) {
+> -			if (!mdevice->free_folios) {
+> -				ret =3D -ENOMEM;
+> -				goto err_unlock;
+> -			}
+> -			*ppage =3D folio_page(mdevice->free_folios, 0);
+> -			mdevice->free_folios =3D (*ppage)->zone_device_data;
+> -			mdevice->calloc +=3D HPAGE_PMD_NR;
+> -		} else if (mdevice->free_pages) {
+> -			*ppage =3D mdevice->free_pages;
+> -			mdevice->free_pages =3D (*ppage)->zone_device_data;
+> -			mdevice->calloc++;
+> -		} else {
+> -			ret =3D -ENOMEM;
+> -			goto err_unlock;
+> -		}
+> -	}
+> -err_unlock:
+>  	spin_unlock(&mdevice->lock);
+> =20
+> -	return ret;
+> +	return 0;
+
+[Severity: Medium]
+Can removing the !mdevice->free_folios check when is_large is true cause
+dmirror_migrate_to_device() to allocate 256 MB chunks in an unbounded
+loop?
+
+On architectures where HPAGE_PMD_SIZE exceeds DEVMEM_CHUNK_SIZE (such as
+64 KB base pages where HPAGE_PMD_SIZE is 512 MB and DEVMEM_CHUNK_SIZE is
+256 MB), pfn + HPAGE_PMD_NR <=3D pfn_last is never true, so
+dmirror_allocate_chunk(mdevice, true) puts every page onto
+mdevice->free_pages, leaves mdevice->free_folios empty, and returns 0.
+dmirror_migrate_to_device() then sets next =3D addr and retries the same
+range until memory or iomem_resource is exhausted.
+
+[ ... ]
+
+> @@ -874,9 +890,20 @@ static void dmirror_migrate_alloc_and_copy(struct mi=
+grate_vma *args,
+> =20
+>  		if (dmirror->flags & HMM_DMIRROR_FLAG_FAIL_ALLOC) {
+>  			dmirror->flags &=3D ~HMM_DMIRROR_FLAG_FAIL_ALLOC;
+> +			fail_alloc =3D true;
+>  			dpage =3D NULL;
+> -		} else
+> -			dpage =3D dmirror_devmem_alloc_page(dmirror, is_large);
+> +		} else {
+> +			bool empty =3D false;
+> +
+> +			dpage =3D dmirror_devmem_alloc_page(dmirror, is_large,
+> +							  &empty);
+> +			if (empty) {
+> +				/* Retried after a new chunk is allocated */
+> +				*need_chunk |=3D is_large ? DMIRROR_NEED_FOLIOS :
+> +							  DMIRROR_NEED_PAGES;
+> +				goto next;
+> +			}
+> +		}
+
+[Severity: Medium]
+Does jumping to next when is_large is true and mdevice->free_folios is
+empty break the fallback that splits a compound migration into base pages
+from mdevice->free_pages?
+
+dmirror_device_init() allocates the initial chunk with is_large =3D false,
+leaving mdevice->free_folios empty.  On HMM_DMIRROR_MEMORY_DEVICE_COHERENT
+devices, dmirror_allocate_chunk() uses a fixed physical address range that
+is already mapped by that initial chunk, so a later
+dmirror_allocate_chunk(mdevice, true) call always fails.  Before this
+change, that failure returned NULL from dmirror_devmem_alloc_page() and
+fell through to the if (!dpage) block to allocate order-0 pages from
+mdevice->free_pages; now goto next skips the split, and when
+dmirror_allocate_chunks() fails in dmirror_migrate_to_device(), the
+compound page is left unmigrated and dmirror_do_read() fails with -ENOENT.
+
+> =20
+>  		if (!dpage) {
+>  			struct folio *folio;
+> @@ -894,8 +921,22 @@ static void dmirror_migrate_alloc_and_copy(struct mi=
+grate_vma *args,
+>  				nr =3D folio_nr_pages(folio);
+>  			}
+> =20
+> +			/* Split into base pages only if all of them are free */
+> +			if (!dmirror_has_free_pages(dmirror->mdevice, nr)) {
+> +				*need_chunk |=3D DMIRROR_NEED_PAGES;
+> +				if (fail_alloc)
+> +					dmirror->flags |=3D HMM_DMIRROR_FLAG_FAIL_ALLOC;
+> +				goto next;
+> +			}
+> +
+>  			for (i =3D 0; i < nr && addr < args->end; i++) {
+> -				dpage =3D dmirror_devmem_alloc_page(dmirror, false);
+> +				bool empty =3D false;
+> +
+> +				dpage =3D dmirror_devmem_alloc_page(dmirror, false,
+> +								  &empty);
+> +				/* Only if another thread raced for the pages */
+> +				if (!dpage)
+> +					break;
+
+[Severity: Medium]
+What happens if dmirror_devmem_alloc_page() fails partway through this
+split loop (either because another thread took pages from
+mdevice->free_pages after dmirror_has_free_pages() dropped mdevice->lock,
+or because alloc_pages() failed)?
+
+If it fails at i > 0, dst[0 .. i-1] remain populated without
+MIGRATE_PFN_COMPOUND while dst[i .. nr-1] remain 0; when spage is NULL (an
+unbacked compound entry), __migrate_device_pages() then calls
+migrate_vma_insert_page() across all nr subpages and dereferences NULL in
+page_folio(migrate_pfn_to_page(*dst)) at entry i:
+
+mm/migrate_device.c:__migrate_device_pages() {
+    ...
+			if ((src_pfns[i] & MIGRATE_PFN_COMPOUND) &&
+				(!(dst_pfns[i] & MIGRATE_PFN_COMPOUND))) {
+				nr =3D migrate_vma_nr_pages(&src_pfns[i]);
+				src_pfns[i] &=3D ~MIGRATE_PFN_COMPOUND;
+			} else {
+				nr =3D 1;
+			}
+
+			for (j =3D 0; j < nr && i + j < npages; j++) {
+				src_pfns[i+j] |=3D MIGRATE_PFN_MIGRATE;
+				migrate_vma_insert_page(migrate,
+					addr + j * PAGE_SIZE,
+					&dst_pfns[i+j], &src_pfns[i+j]);
+			}
+    ...
+}
+
+If it fails at i =3D=3D 0, break exits the inner loop before src, dst and a=
+ddr
+are incremented, and the following continue re-runs the outer loop at the
+same address without setting *need_chunk.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202061535.3817=
+6-1-a.mokrushin@ideco.ru?part=3D1
 
