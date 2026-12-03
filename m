@@ -1,169 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0356B60A2604
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 353D9606A6A2
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 19:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=FK+S01bk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sx/bNKPn
 Received: by kanga.kvack.org (Postfix)
-	id 7A19D6B05B4; Thu,  3 Dec 2026 14:11:57 -0500 (EST)
+	id 5941E6B05B3; Thu,  3 Dec 2026 14:21:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 751256B05B5; Thu,  3 Dec 2026 14:11:57 -0500 (EST)
+	id 56B876B05B6; Thu,  3 Dec 2026 14:21:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5F5D36B05B6; Thu,  3 Dec 2026 14:11:57 -0500 (EST)
+	id 481A26B05B7; Thu,  3 Dec 2026 14:21:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8611D6B05B4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:11:56 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id EA16D140868
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:11:55 +0000 (UTC)
-X-FDA: 85503616590.06.722EF5A
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 26A02C0008
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:11:54 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=FK+S01bk;
-	spf=pass (imf22.hostedemail.com: domain of jeffxu@chromium.org designates 209.85.216.54 as permitted sender) smtp.mailfrom=jeffxu@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
+	by kanga.kvack.org (Postfix) with ESMTP id D18BE6B05B3
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 14:21:46 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 65B1F80118
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:21:46 +0000 (UTC)
+X-FDA: 85503641412.30.4559BD5
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id C12B540009
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 19:21:44 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Sx/bNKPn";
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796325114;
-	b=TgyLd5p8GAS/oizN4MoWoUUpKxnfdg0AosAxEZKJs9qL8XdWahRC5Ug0X2GSz6o87XAWN0
-	fH0I4ZGHdPUPVMOOvlWyEcPHR4Mz7JdrDldUiFn8RuqeFjjm7Or5khA6l4ux+UgsOqqtV2
-	uwhpSC6Ak1FAaKTsAUHbF+lwU2riXN0=
+	t=1796325704;
+	b=dzqlbiBPGhLNTl/sz8a4Q9U9Pym6Bcx8sOmUxc2iblcemGyKQWUPVDpZkkfDPeBJjdeMpc
+	xqJyK1F6yTWq6pIayKZmaBtgC0ty7TfL6GZizP4tQiypMJJvowokiCHY0BHebSZhsTh++e
+	vnyZTE1UZ37uDrAedvOXeNgWGQ6lqO0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796325114;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796325704;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZD07EgU87As+7tVLAb9lW3MtuxDT2jefkJ3sVMb7YLM=;
-	b=Yo6akMNulx2C7JhY746VCwoa7miQnaK70H0OQcJNKXNu5Q4lhmUeliivj6qIFKszM2C91z
-	5JXu5ddojFbmLbSgluIdZAYAZ2z9V0os0RmC9NGBlCqSL3jJFT9wVdBojv4uyjfAySIQNs
-	cA7kPTbLoZ5yVtIMEn62GOqamfXDndo=
+	bh=4tyWYep9v2qrj/jdfQ2qc1Zwn7yQ85XJihKbD77n0RE=;
+	b=b9F0LjJ9P7PyRawww9SC9efeylVLO6mmq7YD68pOKTAnvXG6j0Nsw6A8ErZqlGgJ5j7LUA
+	mERG/pMav99b3XWjMi+SfRZYbMV0FvIh/65XrIByFVPzkil9HKj5sjJQiP+KVWSd1hqZR0
+	Z26ySU1FRU/tsAg0aqPo1IoWMi3FV2k=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=chromium.org header.s=google header.b=FK+S01bk;
-	spf=pass (imf22.hostedemail.com: domain of jeffxu@chromium.org designates 209.85.216.54 as permitted sender) smtp.mailfrom=jeffxu@chromium.org;
-	dmarc=pass (policy=none) header.from=chromium.org
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b3f9cbafecso17442a91.3
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 11:11:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796325113; x=1796929913; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZD07EgU87As+7tVLAb9lW3MtuxDT2jefkJ3sVMb7YLM=;
-        b=FK+S01bkrmNqGGROBtD/TS4z8CRdaV/e52jaF3jSxSXP7AMnTKpGDfxeFjQQNnXmXl
-         PW+0hc2XWMlMjwACpZXYPFWk9aOJrY2thymcPGreagv9P0U48bKzMQa9y22SQTGreFkR
-         TJyITBpaXe3C+ZWWJCgAT9bTIjBidKPc7A368=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796325113; x=1796929913;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZD07EgU87As+7tVLAb9lW3MtuxDT2jefkJ3sVMb7YLM=;
-        b=IyTjvq6Xy68pZveTQtba8xLQvz3pmWOjRt3v3orpuKiRXH0Q/3wO7yOLWCm50hB9go
-         FrEA2e8dh8rFTVlk3/5iZ7i6pz64nhy7cVZVNNFV9kZTCIeK6XajEV/uspT5DlOGRFWS
-         JIfiWWVw+uBTWV/ORcJPvLM3TwVE/trS3Iy2GoGOkP83Fe26yE8vaE8MfjPPDRCTN/G6
-         xLTDJGYlHHtPCSk3Xne7kFeF7xRBFx4Kk0Mw0XRCYWANa2IqR/PcKi2hOLrmungA4Syh
-         Jli0qDH/3tNMa48TTdOW/0HD1P2GjYtKbOvca0xUtUGeybtJjeMvcohwo/Wy7K/Ejfcx
-         X3+g==
-X-Forwarded-Encrypted: i=1; AL+hErE9e0HvQKzKFplQHxKQV1hQPboI6kpNO/944jQBRLyoHUjkEX644Kuot22ZdttqloGeVyy3vTYSsA==@kvack.org
-X-Gm-Message-State: APuU4Z/lQp45NKIMJNywaL272NaY6tjr8zcTUlA2Bud2s1uh4SHT4kZq
-	vcH8WOBj5dzQdQhMyE8YsiS9/adqrbojyCUnSujJJDhLeuaQlo2qObMghSScCYl1OA==
-X-Gm-Gg: AZFdTZcIU9HOHrtj+Ty6nnJuDcF5uhJvOkI/Xeu32Abuxwg/4Bzr4LAEml3AS1qWI/r
-	Qm2u62bnDUSgx27WYU10ShkcaAsLh7dmO2DBffDvtseuFZu4JK80KeHw1XDJTGXwQ44BGO4V3eC
-	QQHpYYUp657XjKroXqzb+kdUgpLoVexSP+fJ+EdJv5FlmFhXSXCiEe11Pymx6PKZA2vAsZFG6dO
-	R4PV2Lz5JbNp1d7J8QY5UJH/aWsEP8qSlwEQCmTpNQrbPNENGaLOjhUXPLF8vG/DXfF3mIi55bO
-	oPLaUYtXrrRcw2xj3JqAI4AG9VoA4VTwVfH/9AIXgr+BB4X9J63WQNfgUdz4/2KLmUb3mp65FNN
-	FSxBMsD73mBBJhIll4m8B857OXyYFm31Z4L+Smx43AXHKeH5E5+wDsTTxHJnFWBDorkmsrYY5Og
-	87f2e15szOuS9CrG3Roo9n9bgiGOvBfCecpMYkNto9sjx/iWT/gvhSf9S4auvWEKp/oh/DjCY7E
-	2cka4l7L7vuj4hjacovAM1/HqP+vQSPe6ufCw5TlUXXXtpJZcMESREEvb/ajC481CQAbGQ2GbwH
-	1h+R9EXNazJ7Rq872Otdf90epv0q9U0TDxPEfaCJbUlxRzU+nZeD3FCgF6Z+DljZRVw64A==
-X-Received: by 2002:a17:90b:1b02:b0:3b3:cb03:8740 with SMTP id 98e67ed59e1d1-3b5ce2acb97mr3990474a91.5.1796325112897;
-        Thu, 03 Dec 2026 11:11:52 -0800 (PST)
-Received: from localhost (221.247.125.34.bc.googleusercontent.com. [34.125.247.221])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5ddc732b1sm92256a91.16.2026.12.03.11.11.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:11:52 -0800 (PST)
-From: Jeff Xu <jeffxu@chromium.org>
-To: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-Cc: Jeff Xu <jeffxu@chromium.org>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Alexander Potapenko <glider@google.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Marco Elver <elver@google.com>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Chia-I Wu <olvaffe@gmail.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Ian Rickards <ian.rickards@arm.com>,
-	Jann Horn <jannh@google.com>,
-	Jeff Vander Stoep <jeffv@google.com>,
-	Jeff Xu <jeffxu@google.com>,
-	Kees Cook <kees@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Collingbourne <peter@pcc.me.uk>,
-	=?UTF-8?q?Pierre-Cl=C3=A9ment=20Tosi?= <ptosi@google.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Tomasz Figa <tfiga@chromium.org>,
-	Will Deacon <will@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Allison Henderson <achender@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-mm@kvack.org,
-	kasan-dev@googlegroups.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	kexec@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	rds-devel@oss.oracle.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
-Date: Thu,  3 Dec 2026 11:11:48 -0800
-Message-ID: <20261203191148.331955-1-jeffxu@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <CAPAsAGwQ7n1jDjtpfwNsphmBGs349XuQKbu+WQ2V4VUcM7ae5A@mail.gmail.com>
-References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org> <7ed1f755-5759-4b5b-ae00-a814f16b7903@kernel.org> <20261124195455.164425-1-jeffxu@chromium.org> <CAPAsAGwQ7n1jDjtpfwNsphmBGs349XuQKbu+WQ2V4VUcM7ae5A@mail.gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 8fck4cg3be7disaz6qkoaihxrejtctrs
-X-Rspamd-Queue-Id: 26A02C0008
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Sx/bNKPn";
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F1C15600E6;
+	Thu,  3 Dec 2026 19:21:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2664F1F0092C;
+	Thu,  3 Dec 2026 19:21:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796325703;
+	bh=4tyWYep9v2qrj/jdfQ2qc1Zwn7yQ85XJihKbD77n0RE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Sx/bNKPn7Srr9wC7Ky1cHJ0r+4lZhLHkh3cBErfQ2oxB2AG1X7oCuXzk//p5zgZL8
+	 xLaDm17AzbbkMMTxQOymXt2cJ5yXPvCI3EbUPlQrc+y7/MX1BqkqOlYFmL6J/MZNuG
+	 +gAE59gEa0dbYbOiUdKsJgDe3crux0iBdZFCTgTwnEgWAZgYvdPgKWdQyCvPI4PBuZ
+	 0iMeN1gbulb5Gk/u4tIcOIVm8WoljR94fwB0Csz4hdK+wn0Rd43ZiY84lmbFLNw5R3
+	 MYoNAyLdtw4+34VX3QE3DNMIncv/XR0ZNwdd9Q4aPQoID6t/QcaDFX3cJdp1k9mEB1
+	 k9pjC+0MGcf+w==
+Message-ID: <sashiko-outbox-248490@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 06/19] mm/mglru: skip the flags cmpxchg when nothing
+ changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
+ Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
+ Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
+ Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
+ Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
+ Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
+ Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
+ Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
+ Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
+ Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
+ Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
+ Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
+ Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261204-mglru-fg-v8-6-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-6-64f81c876c15@tencent.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:21:39 +0000
+X-Rspamd-Queue-Id: C12B540009
+X-Stat-Signature: 6x51ss1aiq3xrwduno4p9zyhu51kgiti
 X-Rspam-User:
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796325114-294644
-X-HE-Meta: U2FsdGVkX19lBxCFT1Xneve85eGEdMUTLhMPo8qTq8GuAt5Pqt6g2xpIMIcKWb4DH+8QToUlzfPf78cXVhH6O83jtsZoJz3/0ka1FqEmN0VPkTHJljX6prn3wTRIPzxTQYKsFatKVW77k0H85UNYsx8A0M/5+UbVtZGMugLi/If9BhwlKBtGticLwu0HP1um3IzFlRCFLQ+byF+seAAuSN6SXqg+D8Y8yTdFAgSpVcKXzl8gqVyWrAO/w40HziVVIKOFDmTvPiYtCkwvYAek+SJHT+k1TkVyHZOdAgLnVb0clOkIZYaZb6zPFcCdOdAyYXx14qc6Fndm5f752bHdbh2g/712ga5+KG0gEiLYixaqV1YUvF6FtvqXT5+po1ww8mf/KrkRX9UhBmIkeew3X3AxYGoWhE6/k/dcDnA4gqe77ZFctQrdNKWUxTp1fEWUH2K9KnpCmTOljGcKRjdIc3agROp65MgAGxb8fYue9VULgiuu7BGZ0c9VElmq3zT2lgUh6UlXHiGCmHyYizBMdBpyCZQBJnnPhnuTn7FSYsmzkiz2lITWexE7wgvKJEWFbOPd/4vpc2b8G8MR3DowQ++0Z+etSXtzRP5CvASB5XQ5dPPEdylYpwL30KsPnbg+dErm4Oz24xy1CoxlmYuPPEokVnelURtI2v53Q6s/qqFOF6w4uXRl2gV6tIFjVRbBlfQt5XywVcOozVxpX42ERJLC/yRsluO3ZT5MXBUUh2fqGbS3R+IertW5WaaMWaRvlPgI4bVXbTidYRdmd9tL0R0+/yrf2fzH+spkgsyjWQrHZ3ZFo2pShpWAfi5/nkILXuUqs5sPZRFBkG8Y3MbdqZmYsy0Cr5kY6Jkn6Ea9HZ8F3Q85oDyUgtEqOyHnhYW6Pz0sgvwlZq8Ra9lw2QQB385BYOa62f2Fl9xvLvsYkhIIBJyZIwd31irN9bFXvwR+JbY+oCsPyIfelFuh8Va
- wSQ2z8WX
- QEWcyKKr1bkuPXE6QkeP7zL/AFvZz6icm5etHIlLgk8di6NJjt6wbG5LKeROXw0WgXRkcupsoEVdBv1Ott7HoTkcD/yuqYG9xTzWg5v/swlMr3/AgkvQ8kxw6eLwAVbMH914mWRPLRkUlPI3lug3Brxpb2x00Or9LGYgi+EKWdrQHZ9eDrNQZeumoWTf8Y25VilZE9JEYL011Vz9a/jLjAePQ5xgFCQJjk83L+G2kKHoQD3pOADhrkLC1zZRWst0OubdELHXf8N/kPvEiuRaMVxIrNxW1SUK17Z/lH2h8gFIffTKtPvwhRhQ5X8VHRCxPLfMxnptK/sWqDHDIlMcIfIrnNqsvoADv4688GRS9D0o2CO+SH5uMgJTn7E2G5iavbL3eoOjeEH1OTSvcUg7/Z8O8ujme+GN4oiXpInTpPUGDYzjYb9WT/x2WXjf5r/w0B762fTeovZrH4v148+QNpmM8PUhnv8Hz1Fws8Ftjr3QJrt/HAIs9pDezt4SJwWf4a4dVxEKOatMxhlREe2Yf250VStxMc/six58svzendltKuW501KVp+0WmQQ9qtXl3oXmy+ScozAl0gmUMUWdlDEXpay/YhHMygPQD6vaC1W2QNkpSJxHb2vLhCdv71JeSYgL9t16nsjZL3Rc=
+X-Rspamd-Server: rspam06
+X-HE-Tag: 1796325704-943846
+X-HE-Meta: U2FsdGVkX18ikd3zSL4gB7vScUgMnRJf1wgemX3KR1f3vVFam0qfyGgdGrGBgfPRq77Nkfai+lLhMNvIJd8ykOpwoUEWyVV4XdHOkecb8KX9FeZg/GfUtKeO2XpKc0QO3NQJT4geGp5slA6D/O2EStTl5dqjtzOzYF0K6DSMV3SZtdh0vXljPskdRp/Hyt8QB2aaBxtWayA5aCWmxtMTlmNKZfuwkzHqQ3yn8a6eEeGwTcg5T3yN/xFa9OfUnIYNru1zuxjDAANDET0jhigECRxCOVu0UbmROhLvn8nyM44/P39savMy0N07XDmZR7WdtlEI074/49vRGOZgdBl5I1tzjXiQftMY45q7XRImE2Z7RIXrLQJPPKMYXyQA1WoAXhF74GvdizDtMRY/fqvQtcGAMrlp764Ytwjnwsnlgl881/ByspRRG/Ci0BB26Q2wzmrBs7PiqrtUNLxqDxXjuShacwmLL7/jXSgoy/DR4dYG89AUk0sJ4pPdVzjs88BHYU31AcRFfLtSb+ZTTUyThOi+sQbay3JeWcmzbX0cU+DQFOYqR5a0XI3PzifjDDt3b1daUKj1CBY1be2g0zbBBKsyyagqW1wOzVVSwX3KlvBFcq/WsaTllccHu5q4zZOXom5bqu6XabHbHDh6ug33112laehAXpfPFPz0Y1YXeLJNA5W0ytWKo5UV6wcKU7meROTJ8hxekspNTT1E7tCJyGoTNp2jfb5yH0Mg/URwk1d2M7kd/NADTKPN9OqNUxSh2X9qcdbXp+w8Cha5ck8o5Kh6Kh5ILmiONlOC9auRbCBWFik5NDTmW1Ulr+dtkNy1SXsqRKo0WXlHBRLJKeDWPVFLBTyiSbDiMknYvMXJK7538OHHaue+fP3vVHsI7aXdGEFqkMg33ps9mtwS8YupagQcQnb/W/2ORhX5HHsTxdpUJALSjjyvl7ocyR+6XOrDobul5IvLNTCQxbziX3X
+ 05uXQZ1S
+ a3C/FUxQkO3nB6SN8JabQpdxB2za40e7mkHtg+zJDCOc4WKhLUguuiMiqt+ZNxNK57tyHNwh77UC+jzoBCpKiwjxrvZFZ+JJrRibBHf/4411rgL0f7Fd4V7KEuxgfMv22sL/WO+azQwXhUJMV6f+jhxn37j2mYplRRg0P0cRhW5IPSHP+Nebrm4FdQpBK49GKgMKNOTPAqLLHe3BUSbmN2CxO1eekFJHxwS5J01AKUNrHrz+d64308yIE/ew3akMsu+FhtKHM6lXX4ppUl2JQk1twijvLJgHrndoLB0hS2/zheTBxC3Xofaqs8QSxDtjL6nA3HxHCByVAvjx8e8Qf1KE6UicSORzCdoYIbwza97Nwnl0EUftuZIjXH5CuRbkDPa3A2JuXv308hBlsSrZJR3lzG/c1P04wdzcYS6d0cdkxqAMnw0bPsSjf3ToKgZqLGlwsLAIxGuS/K5TKtQclFryemC5fw3H5UR7GMfqlQ6gL138uWbkVyi/xzCRFz3QmxQxYe4S5a6JzWTl2WfYfn/tnSPJYx8Qjkgv3p7hLPoqmPiGw6ZmXUWcFCB3fPRQ6FPe2cSmTCzqFz2uIAK+VDT0uZ9pj1xOtU3cLW7kFOaHowz1g0ZmcHQhgD6zvF/g7GM0Bf1QrqZ4gkPgji2QOcHGRL9zfBTqVFgwR8T5xUywLbkR4JpEGWOu8MUIRusmzKwE1vNfL2UavMrElNYsY6n3ZMN2cqA6rrRUEiWLgF+v6788ZHZhBadlSEiPRZHY7Q98CjINPa9X80OfgmnxaFOU0Yd3CYKVuaxwiB+25pGbIebUzVE4auDkaHLguU5e6eDMmgODpl8MoPfvIlCzSCz3kBwsPpDL37DAGYUTume6bcShhiay2qnTKh6SDj+Fj6kgDoNXG1Un0yRqSAJ9uponXcrTHMxNvYdj7keFLrNvVXnA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -171,40 +114,43 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Tue, Dec 01, 2026 at 12:55:53PM -0600, Andrey Ryabinin wrote:
-> Jeff Xu <jeffxu@chromium.org> writes:
->
-> > /*
-> >  * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
-> >  * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
-> >  * free. These pages are meant for userspace data (e.g. anonymous and page
-> >  * cache pages, DMA-BUF, GPU/DRM buffers) rather than kernel data structures,
-> >  * and tagging every granule on allocation and free is expensive.
->
-> I think the comment should say that pages which user space
-> can map with PROT_MTE must not have a KASAN tag, and that __GFP_SKIP_KASAN
-> is what guarantees it for these allocations.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/mglru: commit log wrongly claims eviction callers hold LRU
+  lock
+--
 
-Makes sense. How does this updated comment look for v3?
+commit a5317d3a157c2dedaaf6eca7c4f4d2e09112b99c
+Author: Ridong Chen <ridong.chen@linux.dev>
 
-/*
- * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
- * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
- * free. Pages that userspace can map with PROT_MTE (such as anonymous,
- * shmem, and HugeTLB pages) must not carry an in-kernel KASAN tag,
- * otherwise userspace tags will mismatch page->flags and cause KASAN false
- * positives; __GFP_SKIP_KASAN guarantees the match-all tag (0xff) for these
- * allocations. Skipping tagging also avoids expensive per-granule MTE
- * tagging on large userspace buffers (e.g. DMA-BUF and GPU/DRM buffers).
- *
- * Security impact: under CONFIG_KASAN_HW_TAGS, kernel accesses to these
- * pages via page_address() or kmap_local_page() use the match-all tag
- * (0xff) and lose HW_TAGS out-of-bounds and use-after-free detection.
- * Callers that store kernel data structures in these pages should not use
- * GFP_HIGHUSER. Generic and SW_TAGS KASAN are unaffected.
- */
+mm/mglru: skip the flags cmpxchg when nothing changes
 
-Thanks,
-Jeff
+This commit skips the try_cmpxchg() on folio->flags in folio_update_gen()
+and folio_set_lru_refs() when the new flags value is identical to the old
+one.
+
+> No caller relies on the full barrier that the locked instruction
+> implied on the skipped path: the eviction and isolation callers run
+> under the LRU lock, and the others (page table walks,
+> folio_mark_accessed(), lru_gen_clear_refs()) only care about the
+> resulting flags value, which is already in place.
+
+[Severity: Low]
+Is the commit message accurate in claiming that the eviction callers run
+under the LRU lock?
+
+evict_folios() drops lruvec->lru_lock before shrink_folio_list() and calls
+folio_set_lru_refs() on isolated folios before move_folios_to_lru()
+re-acquires it.  lru_gen_set_refs() and folio_migrate_lru_refs() also call
+folio_set_lru_refs() without holding lruvec->lru_lock.
+
+The change itself is still safe since these callers work on isolated
+folios and do not rely on a full barrier here, so the commit log could
+describe that instead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
+8-0-64f81c876c15@tencent.com?part=3D6
 
