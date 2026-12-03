@@ -1,104 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F2AF606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:44:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3787606A32D
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RCWKnmkL
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=RR/894ZJ;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Hqs/Uyep
 Received: by kanga.kvack.org (Postfix)
-	id EE6AA6B05B6; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
+	id 8F2EE6B05B8; Thu,  3 Dec 2026 11:44:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EBE496B05B7; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
+	id 8A3E76B05BB; Thu,  3 Dec 2026 11:44:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D10B76B05B8; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
+	id 76B7D6B05BC; Thu,  3 Dec 2026 11:44:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A163E6B05B6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:43:57 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8E01F1406F8
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:43:56 +0000 (UTC)
-X-FDA: 85503243672.23.1A09D01
-Received: from mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 57BC51C0004
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:43:54 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RCWKnmkL;
-	spf=pass (imf21.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 050666B05B8
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:44:04 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 08B3D1A058D
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:44:04 +0000 (UTC)
+X-FDA: 85503244008.04.1157901
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 9701DC000C
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:44:00 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=worksmobile.com header.s=s20171120 header.b="RR/894ZJ";
+	dkim=pass header.d=skku.edu header.s=naverworks header.b="Hqs/Uyep";
+	dmarc=pass (policy=none) header.from=skku.edu;
+	spf=pass (imf10.hostedemail.com: domain of kyuwon.cho@skku.edu designates 125.209.209.51 as permitted sender) smtp.mailfrom=kyuwon.cho@skku.edu
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796316234;
-	b=zKTQhOPLDXsJsuLTQteTjxY/mwryQw+hkMXUoxV32b19M85w+fUTSBhQlccszaHCpiJc00
-	U7WAGOzEOuzPOV5RsM8mssJ8PBxWHKIuDwBbvOIpKzv4Q8nNk8JtVY7+NYVuOyqq+6Q1m9
-	wp58aILEmX6+s2xI5jhlLGYXjQFrdCk=
+	t=1796316242;
+	b=FkasDB7P39eC1fcgg6x/bRTf2cVZp8k2f4/hG6jxYUUnXDsoR2STbCzO8gpHQWo3f4nnJO
+	HcrXq+VwFC9Zs5FSQDsaeTuAnf7zu0/DoRVxNMzJV5tBalF0cw6fKNXoON1NqWgcicyv3Y
+	pJhrshJ4K+tW4EtKzO4TM0zcY+2JTUY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796316234;
+	s=arc-20220608; t=1796316242;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pGtfiRvmmRks3gRhfm4rAdhYjY05wdEP72GaNOQ6SSo=;
-	b=c5pPn9EKDn43XHmh6BLCxbiFloeAiEou+ETVh/mmzyqqx55zmytjKqTaJ9dMFi6CY3MpYY
-	NH8kk8JcGmhAIXsn8+r7hVKq8C0SkzrlLfCo12F8wBd3ft3MV92P43mcWqJfmVsuwQu3LJ
-	j4l0JseYHyYASb92JEEZb5DodYjWE/8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=LLY8XVcZy8Yv2VurKIl5CzI/9GtgomlAlRGTrx5I4O8=;
+	b=mgJhSUOzzDtMNunJO3DcB28TRgc8/vY1gCHztMiuLwPsyCql3bFOEIG6kIMI9RBcAPY73M
+	zujP3nECufzZg1WPDc1yrsz3LJYOD/cMILr9iGIGZCSz/GMhD3iFLoaOPvmBibXyE6DA+L
+	mhlfgD42TaE+z2bzDuV+kQQajwlQEOg=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=RCWKnmkL;
-	spf=pass (imf21.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=Zg+tE0UBjMrv7Y2hEfavwd2q3FWEm1Wl1OTnsc5eBjk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796316232; v=1; x=1796921032;
- b=RCWKnmkLGmWA1z0g9Pvz1S/YgbLJAJmFfG95CAJwIne4hSvQ07AbJ8KKhhO+FqABoI/tPcbY
- SuPdgp9TpwiZn6dXS27/vjjAL+PzLMrQMj6kuPrFSLxspBJiSRtjYlOQ1uzGRTKHSXJsLZQSbug
- Osjcwq1OY2xm1ys9Z7K6jAp8=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 55287fba70c1233e;
-	Thu, 03 Dec 2026 16:43:52 +0000
-X-Mizu-Trace-ID: 55287fba70c1233e
-X-Migadu-Flow: FLOW_OUT
-From: Baoquan He <baoquan.he@linux.dev>
-To: linux-mm@kvack.org
-Cc: akpm@linux-foundation.org,
-	david@kernel.org,
-	corbet@lwn.net,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	urezki@gmail.com,
-	hannes@cmpxchg.org,
-	yosry@kernel.org,
-	nphamcs@gmail.com,
-	baohua@kernel.org,
-	youngjun.park@lge.com,
-	kunwu.chan@gmail.com,
-	klarasmodin@gmail.com,
-	baoquan.he@linux.dev,
-	Kunwu Chan <chentao@kylinos.cn>,
-	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v8 02/14] mm: xswap support for zswap
-Date: Fri,  4 Dec 2026 00:43:24 +0800
-Message-ID: <20261203164336.864691-3-baoquan.he@linux.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261203164336.864691-1-baoquan.he@linux.dev>
-References: <20261203164336.864691-1-baoquan.he@linux.dev>
+	imf10.hostedemail.com;
+	dkim=pass header.d=worksmobile.com header.s=s20171120 header.b="RR/894ZJ";
+	dkim=pass header.d=skku.edu header.s=naverworks header.b="Hqs/Uyep";
+	dmarc=pass (policy=none) header.from=skku.edu;
+	spf=pass (imf10.hostedemail.com: domain of kyuwon.cho@skku.edu designates 125.209.209.51 as permitted sender) smtp.mailfrom=kyuwon.cho@skku.edu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316235;
+	bh=LmrlQPEpcqvCeR2nGIOTZ3OnfnvJmASSlgnwPvb+xl8=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=RR/894ZJtoLnCzaCTn/N/BWRR0qkM8veHh6lJDH8+lT7cr1zKiQBfp4ndVMoEmJnp
+	 fEeWh74AiOTNgcfwSVoSGxoLPUUI94L3lMHBVt4OzYjHpAhsIKj4HIpIo8x2N2liX3
+	 Y6dskzZuhUXUZArR8BsX7QnJYWrSTHm8+cyrTrwd66W9vD3CWC45n6ZXEKB+GpB0pK
+	 91OjLhusgr4gFa8sZcRxdIbbwMl0anvMdAXpbXmmZAqKULR5M3K96yK2CHax8y2Uw6
+	 rYiNBULUXm1Pi03zAvkw4iKo/7jN9Rs+6kacaJZZ0LYJ4dE4NxS1znU9c5KNHEtpBl
+	 sx/fW84xJEvKw==
+Received: from kr1-hmac-real-5 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id QIghkyZERfqJKzc8OlHPhw
+  for <linux-mm@kvack.org>;
+  Thu, 03 Dec 2026 16:43:55 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316235; bh=LmrlQPEpcqvCeR2nGIOTZ3OnfnvJmASSlgnwPvb+xl8=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Hqs/Uyep3OoA4JgLD2iUc13KQgwVe2OpJBtAQ7ECVolS+jUtzbARimUojtBYYAl3L
+	 Wg6oGexTwOPMUeKMEy4Ir4XQI8d9YU7hVyOZPvBhVCfaWXj1NepJmj71te8xNl9Vk4
+	 ZQiS4Oevd6Hrq6z0siDJrOgL+ERYe4JZLtXutDPi25HFfaZHvmpViK0Dwosh1aUqdh
+	 6YTMmfAMXQO/+rc2RaN+LxDaN2X7SjTK5jzJogrFOfqZ2/y/eIkaYMHr+/I5uUtfNJ
+	 Qd94OyYRmSUd7Zl4Dh/WJNMr6MrkKtT98179TeH2qI+H6858ONxb3S0Mc6oCs3B7S5
+	 LbCmjZK3zWkQw==
+X-Session-ID: 5FMEm4RoRs6CyJnukP+1sg
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IqY/KoMlFqJZ+Hm9Kq2q+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 5FMEm4RoRs6CyJnukP+1sg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:43:55 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Quanmin Yan <yanquanmin1@huawei.com>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: [PATCH] mm/damon/paddr: prevent address wrap in action walks
+Date: Fri,  4 Dec 2026 01:43:55 +0900
+Message-ID: <179614474316.1073623.13833808548597202010@skku.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-type: text/plain
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: w6f7mpkabxhd1jumepdy65h7d6bzu6ce
-X-Rspamd-Queue-Id: 57BC51C0004
-X-Rspam-User:
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam04
+X-Rspamd-Queue-Id: 9701DC000C
+X-Stat-Signature: b96ewabegxeefusndqhxrk3xkckpxceg
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796316234-77819
-X-HE-Meta: U2FsdGVkX1/a/1UUBHx5x7w28iMwsXMz/7xjChzswWFGKmwaNaAt/+nNMGiSmuOoPjcOwNIDzRjbbQHIPQLsmp5jSZswY78UJMX/htWAs9pfqvzPr5X0gT1XawAwYD8YBgAcD/8CPYV7iNmVviJ7TAr331j8wMHSxotYmlgMM2okSRVpT50bTDkt8KbcRn6liBft1YnzG7M0Dv523ZxI4meNBA/HpuOuNiGkRUPrVVaWGGdWSplnuEYiPOBAKtuqB0iszAZ5MspXWzqLVcrITlafrlcP//oclm5p662fgujoAfgkZu7VZ3lwN/9oSIVQLsiFch23DqfRXfIJMJoEb6+Z0Ui/r98/eRBs7KBpAfGaA2F8Q0uxJ4nBlkV7vAmyvuWC5GyLj2VaGhQbYSKl7n5JALl1shl17OgPK2HLWVyFMlEX6FeN++ScpfGf6l9E8zFCqlqw8qJgjhc6I6bW33aySZW2BkX8YZ4q+ZXkYA1SWXjAfBPCee4Ay8crZAR6OTeGR5tPxgTmyAbUi8yL08p8H7tRarkAaQf7Fx8x8E4WT/psJDfZgRePIAvag6/5fI04VDNC1bPfGSVmSkRCl3T6na5zSQn7cjS3FSp9z+iBpcTKDfq1wLHVNvEjAWWKiInWMclHRRRqWFYRXXq+Z0I0vG9dsft8OrfPwz2LJl0hbKBYGX4QnTag8aKyutWO7VC8G+PI97O62iH0FmKRIQSyIsHvc5lrmMsS6Sa4foS/sodZfWJ2VfCbUkZ6G8LYCqycia70Awwv7BkI9APB9S1jVVCsry53yJNvotJnGWnLMyciSnyLtGpQpru51vBvrPwm9UujkaezGItG1IzM6qmIaLYRPbhkmuhFH8YT2syDRe8AEtGYSfYutaos2ZZlnmoBJlzGEwYTXEdh0NKI3oriE/yeKeKR/c9J3LVyDuPxxPuRWq6w79WnuFiQipKZpab+GbVTJFZjYns0x4q
- VNcrSq/z
- UTI82bx1kiEpgN5MRifKLQp+tdIAQp9eOO/eCnuxiMKa95d1YKXkvf+4RpGYvjaib34NNBGfvkbBFQZseXkbS0nL04rNwwpicUeuEEgol1HFFbFZanRJNy//fZTVLSzCaT3Pi5x252D7ZkRGHlt88ingTNjMdY1QRvQXgxlSJI3bnYRI5fiEA/T0g7jMr9EYMqcqEFsdtekO1YDNcurNlJBwXLqjYFiVKom9w6nn8fJ8T46KJvQbG9WLtfPFzWKl3dBxamOuxHYzx0Zy/bUxD8lGHbyRRPBvy7xC+D4zys0ba1u5Z48FcymXslyx/BiD3TkJygkWJeN83actjTqoVdTIa82qsemVSL4MP2rRzvWl0/nhtilhrxYGJrd8jiERVEeeNv4QGFxBVn1TBQNUfAsNES/jLjE1jICC2Q+YzOlX085jHsu8apgUv2t9XiYF1m4eoTWPjNTSM1bDB27GvtxdC8XJZhL7vozlfdOvDK5zwkytB9uPpWjWBiQ+EB+5lgcQoepKwOT9ldM6MseWI/GU4o1LWGhfbMhvx
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-HE-Tag: 1796316240-544048
+X-HE-Meta: U2FsdGVkX19X7BnhR7tr4YOxv5f5atPOkPcYRSbqb7cu1394dkHpgPpy8f/PEKP1P13XB7vVTqLvSW9mL/9elkmlGUiXeyVwG5Hx0OjSrGsbnB2aYIEOcljSj+j49QvRkdFKlwHSIvYGbfmtOnEnyP001MsDMZ2M6TIi1JkjgLtrOmrxzeYoGAATmTWkLFm+oqqE4WiQbv2nuXqDW/QiGAtSlQA1tssfOT6yT2ITjEbGqJ3w5Bf4HUUbQWq3sK6JK0kEwq27Y8Z+aob80FTCeaMBAkrAWnn1CJe9r4RHkwlARAtDW6Rc38uy2f66PuP1g/eB5S6449IZhQBb10mM5dSriSobioOK2YmZZ0oPkn5TqX7Ezq0DhZYU/fxl8tMx6+Mg/XGJdlw6l8qm58uyivHkYiNSuC6nzbBJFWPCqAYRzeJNHNpzS7ef8uRsLks5aCRfNXWlrlK61hoqN0riqKFTPzPGqY5cL/HKqkP3JxlLV5RRCCk/0j78FoDlzXhf/X8/CBGhb5NGBFihguiXbYfmvjIh4W1DZDs6TdP+dUTuP09CfwLyqqLQzPRUJgpbKkS2wpPnhI9U1Z0nhO43PqcNAJAO5+bSAs5LC6At7t4Cwb/7e6hnA+s4HCXaHqJ6Sitz120QVuzESsQbqx9DhuWPViDOrKmEKL62wDTOOmqnmZhjf2eHxxxH4JN7Nyi37ENpv1OjJOVUFhOWEz0Hnl+taRQ0/el/NEK9LcNf3n/rGH26JCQuFOv/5M1ypva8SVkvUPH9SCSqZR7x7SpntVZoiacimnycrywlSGVyj9k+gdmTSe/LUY9Xdk4QjCGSOR/KwF09Ui1szwdt3CWvCZo5lo0HPqjurQl9uQxxNeyAy85eTbs+hSxSB5F2ZfvV/JDRSPq0lrbA5H/y7Hxxexttdh8B+w0BO1PeGN0/9uyprYzXjFJOCeogoNbdvH6HH2rgiSuEbMHy5e/1zmp
+ zseHgbqn
+ FabDv1XYXGzrMhisBdBvo+tk55DJTjS1+q+V/Cq4nOlXc7PfBXU0Aec3DXlTWt/tw64EwpTSz54G5NLlnpef87PNSjyhFZwbaYgv/GT8RDMpqC386sY0X2khCePqoVPPuUMVeuMj2QSFpoNqRMSe95pngCjWOqFFl5qALix1/q0mtNlaK5oIQO1cdfhcwFUNN8JT8NsqAg+kba4YuHX2Nc1QhT4JugWDbFXG1p7GRJdsffcDMlUhksUP6UB70qROP9lOmom0jNZAcPPQaQwfoNrZNRyFzfdMH12a6PYLjvDu/I1tm+BHEc4xUl054m2KlWgOeqjwfH7Orrsf4jELpcZPpDEmM4gRq0IxsEkvKcd19AoWaC1UZasy9KGfeqYMLKt76v9wjJlGM7VbVdSGisMUy6eFjXNiGeb8bAmE0VPyC8dsTKE2O4uOiQjFknAdlq28oPE1XYKC2r+p5djAt3pb15ndY7T/i8lWHjCV6VmJUA7LVbjX0+ctbSxiDD74Ng64LUD9cnyPeY+1x3S9yLQ1ntaawNt6znzwFTN7dwn8rtq+M8tScja0m2DN439gRx0NMqUr8r1KPYeTHzZ9PheD6hlaRZM/f0dIKp8L5h6rkYCI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,369 +113,185 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Li <chrisl@kernel.org>
+The physical-address DAMOS action loops advance their cursor by PAGE_SIZE
+or folio_size().  A region whose converted end is near the maximum
+physical address can make that addition wrap to zero.  The loop condition
+remains true and the DAMON worker scans almost the entire physical address
+domain.  Control operations such as damon_stop() then cannot complete:
 
-Introduce extendable swap device support - xswap.
+  INFO: task test:117 blocked for more than 10 seconds.
+  Call Trace:
+   __schedule (kernel/sched/core.c:7437)
+   schedule (kernel/sched/core.c:7529)
+   schedule_timeout (kernel/time/sleep_timeout.c:75)
+   wait_for_completion (kernel/sched/completion.c:153)
+   kthread_stop (kernel/kthread.c:760)
+   kthread_stop_put (kernel/kthread.c:781)
+   damon_stop (mm/damon/core.c:2207)
+   kernfs_fop_write_iter (fs/kernfs/file.c:345)
 
-An xswap device has no backing storage and no swap data section, so
-it wastes no disk space. Creation is via swapon(2) with the name
-"xswap", added in a later patch.
+Calculate each converted end once and saturate every page or folio advance
+at that end.  Apply the same cursor handling to pageout, LRU deactivation,
+migration, and stat actions because all four use the same open-ended
+addition.
 
-Zswap writeback is gated on whether a real (non-xswap) swap device is
-active. nr_real_swapfiles counts such devices and is maintained at
-swapon/swapoff only, so the gate reflects "a device exists to write
-back to" rather than "a device currently has free slots". This keeps
-writeback working even when the real swap device is full, and avoids
-a double decrement when a full device is swapped off.
-
-An xswap entry is not added to the zswap writeback LRU: with no backing
-store there is nothing to write it back to. zswap_lru_del() tolerates
-that, since an entry that was never added is on no list.
-
-An incompressible page is stored uncompressed only because it can be
-written back later, in LRU order. In this phase an xswap entry has no
-writeback target and never reaches the LRU, so such a page would be
-pinned in the pool for the lifetime of the entry. Reject it instead,
-the same way a writeback-disabled memcg is handled. A later phase gives
-xswap a physical backend, and the test becomes "this device has a
-writeback target".
-
-A VMA readahead walks the page table and can reach an entry on another
-device. Skip an xswap device there: its entries live only in zswap, so
-there is no IO to read ahead and a speculative read would take the entry
-out of zswap.
-
-An xswap entry is kept out of the zswap writeback LRU but still counts
-towards the pool size. With memcg disabled the shrinker walks the root
-LRU, finds no entry it can write back and is told -ENOENT without
-counting a failure, so the accept-threshold loop would spin. Count that
-as a failure; the worker then stops after its retry budget.
-
-Reviewed-by: Kunwu Chan <chentao@kylinos.cn>
-Co-developed-by: Baoquan He <hebaoquan@kylinos.cn>
-Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
-Signed-off-by: Chris Li <chrisl@kernel.org>
+Fixes: 85246435b249 ("mm/damon/paddr: support addr_unit for DAMOS_PAGEOUT")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- include/linux/swap.h |  2 ++
- mm/page_io.c         | 13 +++++++++++++
- mm/swap_state.c      | 24 +++++++++++++++++++-----
- mm/swapfile.c        | 34 ++++++++++++++++++++++++++++------
- mm/zswap.c           | 34 +++++++++++++++++++++++++++-------
- 5 files changed, 89 insertions(+), 18 deletions(-)
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.  The reproducer configures one paddr
+region whose addr_unit conversion ends at PHYS_ADDR_MAX, starts a DAMOS
+action, and requests that DAMON stop.  With the patch the cursor reaches
+the region end without wrapping and the stop request returns.
 
-diff --git a/include/linux/swap.h b/include/linux/swap.h
-index a3a98dc474c3..9b73a038e542 100644
---- a/include/linux/swap.h
-+++ b/include/linux/swap.h
-@@ -201,6 +201,7 @@ enum {
- 	SWP_STABLE_WRITES = (1 << 11),	/* no overwrite PG_writeback pages */
- 	SWP_SYNCHRONOUS_IO = (1 << 12),	/* synchronous IO is efficient */
- 	SWP_HIBERNATION = (1 << 13),	/* pinned for hibernation */
-+	SWP_XSWAP	= (1 << 14),	/* extendable swap device */
- 					/* add others here before... */
- };
- 
-@@ -378,6 +379,7 @@ void free_folio_and_swap_cache(struct folio *folio);
- void free_pages_and_swap_cache(struct encoded_page **, int);
- /* linux/mm/swapfile.c */
- extern atomic_long_t nr_swap_pages;
-+extern atomic_t nr_real_swapfiles;
- extern long total_swap_pages;
- extern atomic_t nr_rotate_swap;
- 
-diff --git a/mm/page_io.c b/mm/page_io.c
-index 12deab296718..54bdeab13641 100644
---- a/mm/page_io.c
-+++ b/mm/page_io.c
-@@ -259,6 +259,12 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
- 	}
- 	rcu_read_unlock();
- 
-+	/* No backing store: keep the folio; ctx->sis is not set yet. */
-+	if (unlikely(__swap_entry_to_info(folio->swap)->flags & SWP_XSWAP)) {
-+		folio_mark_dirty(folio);
-+		return AOP_WRITEPAGE_ACTIVATE;
-+	}
-+
- 	__swap_writeout(ctx, folio);
- 	return 0;
- out_unlock:
-@@ -516,6 +522,13 @@ void swap_read_folio(struct swap_io_ctx *ctx, struct folio *folio)
- 	if (zswap_load(folio) != -ENOENT)
- 		return;
- 
-+	if (unlikely(sis->flags & SWP_XSWAP)) {
-+		/* An xswap entry only lives in zswap: zswap_load() must hit. */
-+		WARN_ON_ONCE(1);
-+		folio_unlock(folio);
-+		return;
-+	}
-+
- 	/* We have to read from slower devices. Increase zswap protection. */
- 	zswap_folio_swapin(folio);
- 	swap_add_folio(ctx, folio, READ);
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index da65d75ceead..90cd99c25dfe 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -899,6 +899,10 @@ struct folio *swap_cluster_readahead(swp_entry_t entry, gfp_t gfp_mask,
- 	struct blk_plug plug;
- 	swp_entry_t ra_entry;
- 
-+	/* xswap entries live only in zswap; readahead does not help. */
-+	if (si->flags & SWP_XSWAP)
-+		goto skip;
-+
- 	mask = swapin_nr_pages(offset) - 1;
- 	if (!mask)
- 		goto skip;
-@@ -984,6 +988,7 @@ static int swap_vma_ra_win(struct vm_fault *vmf, unsigned long *start,
- static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
- 		struct mempolicy *mpol, pgoff_t targ_ilx, struct vm_fault *vmf)
- {
-+	struct swap_info_struct *si = __swap_entry_to_info(targ_entry);
- 	struct swap_io_ctx ctx = {};
- 	struct blk_plug plug;
- 	struct folio *folio;
-@@ -992,6 +997,10 @@ static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
- 	unsigned long start, end, addr;
- 	pgoff_t ilx = targ_ilx;
- 
-+	/* xswap entries live only in zswap; readahead does not help. */
-+	if (si->flags & SWP_XSWAP)
-+		goto skip;
-+
- 	win = swap_vma_ra_win(vmf, &start, &end);
- 	if (win == 1)
- 		goto skip;
-@@ -1000,7 +1009,7 @@ static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
- 
- 	blk_start_plug(&plug);
- 	for (addr = start; addr < end; ilx++, addr += PAGE_SIZE) {
--		struct swap_info_struct *si = NULL;
-+		struct swap_info_struct *entry_si = NULL;
- 		softleaf_t entry;
- 
- 		if (!pte++) {
-@@ -1020,14 +1029,19 @@ static struct folio *swap_vma_readahead(swp_entry_t targ_entry, gfp_t gfp_mask,
- 		 * holding a reference to, try to grab a reference, or skip.
- 		 */
- 		if (swp_type(entry) != swp_type(targ_entry)) {
--			si = get_swap_device(entry);
--			if (IS_ERR_OR_NULL(si))
-+			entry_si = get_swap_device(entry);
-+			if (IS_ERR_OR_NULL(entry_si))
-+				continue;
-+			/* An xswap entry lives only in zswap; there is no IO. */
-+			if (entry_si->flags & SWP_XSWAP) {
-+				put_swap_device(entry_si);
- 				continue;
-+			}
- 		}
- 		folio = swap_cache_read_folio(&ctx, entry, gfp_mask, mpol, ilx,
- 					      addr != vmf->address);
--		if (si)
--			put_swap_device(si);
-+		if (entry_si)
-+			put_swap_device(entry_si);
- 		if (!folio)
- 			continue;
- 		folio_put(folio);
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index d59fa8220862..558c4b75bf92 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -66,6 +66,7 @@ static void move_cluster(struct swap_info_struct *si,
- static DEFINE_SPINLOCK(swap_lock);
- static unsigned int nr_swapfiles;
- atomic_long_t nr_swap_pages;
-+atomic_t nr_real_swapfiles;
- /*
-  * Some modules use swappable objects and may try to swap them out under
-  * memory pressure (via the shrinker). Before doing so, they may wish to
-@@ -775,7 +776,8 @@ static void free_cluster(struct swap_info_struct *si, struct swap_cluster_info *
- 	/*
- 	 * If the swap is discardable, prepare discard the cluster
- 	 * instead of free it immediately. The cluster will be freed
--	 * after discard.
-+	 * after discard.  xswap has no bdev and never sets
-+	 * SWP_PAGE_DISCARD, so it always takes the free path below.
- 	 */
- 	if ((si->flags & (SWP_WRITEOK | SWP_PAGE_DISCARD)) ==
- 	    (SWP_WRITEOK | SWP_PAGE_DISCARD)) {
-@@ -1277,6 +1279,9 @@ static void del_from_avail_list(struct swap_info_struct *si, bool swapoff)
- 		 */
- 		lockdep_assert_held(&si->lock);
- 		si->flags &= ~SWP_WRITEOK;
-+		/* Count active devices, not merely those on the avail list. */
-+		if (!(si->flags & SWP_XSWAP))
-+			atomic_sub(1, &nr_real_swapfiles);
- 		atomic_long_or(SWAP_USAGE_OFFLIST_BIT, &si->inuse_pages);
- 	} else {
- 		/*
-@@ -1310,6 +1315,9 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
- 	if (swapon) {
- 		lockdep_assert_held(&si->lock);
- 		si->flags |= SWP_WRITEOK;
-+		/* A full device is still active and skips the add below. */
-+		if (!(si->flags & SWP_XSWAP))
-+			atomic_add(1, &nr_real_swapfiles);
- 	} else {
- 		if (!(READ_ONCE(si->flags) & SWP_WRITEOK))
- 			goto skip;
-@@ -1323,10 +1331,11 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
- 	/*
- 	 * When device is full and device is on the plist, only one updater will
- 	 * see (inuse_pages == si->pages) and will call del_from_avail_list. If
--	 * that updater happen to be here, just skip adding.
-+	 * that updater happen to be here, just skip adding.  @val still has
-+	 * the off-list bit, so compare its counter part.
- 	 */
- 	pages = si->pages;
--	if (val == pages) {
-+	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
- 		/* Just like the cmpxchg in del_from_avail_list */
- 		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
- 					    pages | SWAP_USAGE_OFFLIST_BIT))
-@@ -3330,7 +3339,8 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
- 
- 	destroy_swap_extents(p, p->swap_file);
- 
--	if (!(p->flags & SWP_SOLIDSTATE))
-+	if (!(p->flags & SWP_XSWAP) &&
-+	    !(p->flags & SWP_SOLIDSTATE))
- 		atomic_dec(&nr_rotate_swap);
- 
- 	mutex_lock(&swapon_mutex);
-@@ -3440,6 +3450,19 @@ static void swap_stop(struct seq_file *swap, void *v)
- 	mutex_unlock(&swapon_mutex);
+Found and tested on mainline fe6ff8d5d675 (v7.4-rc5); the patch is
+against the DAMON next tree at 88b4c437ff4c.
+
+ mm/damon/paddr.c | 46 ++++++++++++++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
+
+diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+index 2292f0d1aca9..cb67e0cd657d 100644
+--- a/mm/damon/paddr.c
++++ b/mm/damon/paddr.c
+@@ -36,6 +36,12 @@ static unsigned long damon_pa_core_addr(
+ 	return pa / addr_unit;
  }
  
-+static const char *swap_type_str(struct swap_info_struct *si)
++static phys_addr_t damon_pa_next_addr(phys_addr_t addr, phys_addr_t end,
++				      unsigned long size)
 +{
-+	struct file *file = si->swap_file;
-+
-+	if (si->flags & SWP_XSWAP)
-+		return "xswap\t";
-+
-+	if (S_ISBLK(file_inode(file)->i_mode))
-+		return "partition";
-+
-+	return "file\t";
++	return end - addr <= size ? end : addr + size;
 +}
 +
- static int swap_show(struct seq_file *swap, void *v)
+ static void damon_pa_mkold(phys_addr_t paddr)
  {
- 	struct swap_info_struct *si = v;
-@@ -3459,8 +3482,7 @@ static int swap_show(struct seq_file *swap, void *v)
- 	len = seq_file_path(swap, file, " \t\n\\");
- 	seq_printf(swap, "%*s%s\t%lu\t%s%lu\t%s%d\n",
- 			len < 40 ? 40 - len : 1, " ",
--			S_ISBLK(file_inode(file)->i_mode) ?
--				"partition" : "file\t",
-+			swap_type_str(si),
- 			bytes, bytes < 10000000 ? "\t" : "",
- 			inuse, inuse < 10000000 ? "\t" : "",
- 			si->prio);
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 6a66b898ab47..52f350b2c452 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -885,7 +885,8 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, struct hlist_node *node)
- }
- 
- static bool zswap_compress(struct folio *folio, long index,
--			   struct zswap_entry *entry, struct zswap_pool *pool)
-+			   struct zswap_entry *entry, struct zswap_pool *pool,
-+			   bool can_writeback)
+ 	struct folio *folio = damon_get_monitor_folio(PHYS_PFN(paddr));
+@@ -319,7 +325,7 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+ 		unsigned long addr_unit, struct damos *s,
+ 		unsigned long *sz_filter_passed)
  {
- 	struct zswap_comp_ctx *comp_ctx;
- 	struct scatterlist input, output;
-@@ -934,9 +935,13 @@ static bool zswap_compress(struct folio *folio, long index,
- 	 * save the content as is without a compression, to keep the LRU order
- 	 * of writebacks.  If writeback is disabled, reject the page since it
- 	 * only adds metadata overhead.  swap_writeout() will put the page back
--	 * to the active LRU list in the case.
-+	 * to the active LRU list in the case.  An xswap entry in this phase
-+	 * is never put on the LRU, so an incompressible page stored for it
-+	 * could never be reclaimed: reject it the same way.
- 	 */
- 	if (comp_ret) {
-+		if (!can_writeback)
-+			goto unlock;
- 		rcu_read_lock();
- 		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
- 			rcu_read_unlock();
-@@ -1093,6 +1098,11 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 	if (IS_ERR_OR_NULL(si))
- 		return -ENOENT;
- 
-+	if (si->flags & SWP_XSWAP) {
-+		put_swap_device(si);
-+		return -EINVAL;
-+	}
-+
- 	mpol = get_task_policy(current);
- 	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
- 					 NO_INTERLEAVE_INDEX);
-@@ -1508,10 +1518,15 @@ static void shrink_worker(struct work_struct *w)
- 		 * There are no writeback-candidate pages in the memcg.
- 		 * This is not an issue as long as we can find another memcg
- 		 * with pages in zswap. Skip this without incrementing attempts
--		 * and failures.
-+		 * and failures.  With memcg disabled there is no other memcg,
-+		 * so an empty walk is the last one and has to count.
- 		 */
--		if (ret == -ENOENT)
-+		if (ret == -ENOENT) {
-+			if (mem_cgroup_disabled() &&
-+			    ++failures == MAX_RECLAIM_RETRIES)
-+				break;
- 			goto resched;
-+		}
- 		++attempts;
- 
- 		if (ret && ++failures == MAX_RECLAIM_RETRIES)
-@@ -1531,6 +1546,7 @@ static bool zswap_store_page(struct folio *folio, long index,
- {
- 	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
- 	struct zswap_entry *entry, *old;
-+	bool can_writeback;
- 
- 	/* allocate entry */
- 	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
-@@ -1539,7 +1555,10 @@ static bool zswap_store_page(struct folio *folio, long index,
- 		return false;
+-	phys_addr_t addr, applied;
++	phys_addr_t addr, end, applied;
+ 	LIST_HEAD(folio_list);
+ 	bool install_young_filter = true;
+ 	struct damos_filter *filter;
+@@ -341,12 +347,13 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
  	}
  
--	if (!zswap_compress(folio, index, entry, pool))
-+	/* In this phase xswap has no device to write the page back to. */
-+	can_writeback = !(__swap_entry_to_info(page_swpentry)->flags & SWP_XSWAP);
-+
-+	if (!zswap_compress(folio, index, entry, pool, can_writeback))
- 		goto compress_failed;
+ 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
+-	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
++	end = damon_pa_phys_addr(r->ar.end, addr_unit);
++	while (addr < end) {
+ 		folio = damon_get_monitor_folio(PHYS_PFN(addr));
+ 		if (folio && !folio_test_lru(folio))
+ 			goto put_folio;
+ 		if (damon_pa_invalid_damos_folio(folio, s)) {
+-			addr += PAGE_SIZE;
++			addr = damon_pa_next_addr(addr, end, PAGE_SIZE);
+ 			continue;
+ 		}
  
- 	/*
-@@ -1598,7 +1617,8 @@ static bool zswap_store_page(struct folio *folio, long index,
- 	entry->objcg = objcg;
- 	entry->referenced = true;
- 	INIT_LIST_HEAD(&entry->lru);
--	zswap_lru_add(entry);
-+	if (can_writeback)
-+		zswap_lru_add(entry);
+@@ -364,7 +371,8 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+ 		else
+ 			list_add(&folio->lru, &folio_list);
+ put_folio:
+-		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
++		addr = damon_pa_next_addr(PFN_PHYS(folio_pfn(folio)), end,
++					  folio_size(folio));
+ 		folio_put(folio);
+ 	}
+ 	if (install_young_filter)
+@@ -380,14 +388,15 @@ static inline unsigned long damon_pa_de_activate(
+ 		struct damos *s, bool activate,
+ 		unsigned long *sz_filter_passed)
+ {
+-	phys_addr_t addr, applied = 0;
++	phys_addr_t addr, end, applied = 0;
+ 	struct folio *folio = NULL;
  
- 	return true;
+ 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
+-	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
++	end = damon_pa_phys_addr(r->ar.end, addr_unit);
++	while (addr < end) {
+ 		folio = damon_get_folio(PHYS_PFN(addr));
+ 		if (damon_pa_invalid_damos_folio(folio, s)) {
+-			addr += PAGE_SIZE;
++			addr = damon_pa_next_addr(addr, end, PAGE_SIZE);
+ 			continue;
+ 		}
  
-@@ -1667,7 +1687,7 @@ bool zswap_store(struct folio *folio)
- 	zswap_pool_put(pool);
- put_objcg:
- 	obj_cgroup_put(objcg);
--	if (!ret && zswap_pool_reached_full)
-+	if (!ret && zswap_pool_reached_full && atomic_read(&nr_real_swapfiles))
- 		queue_work(shrink_wq, &zswap_shrink_work);
- check_old:
- 	/*
+@@ -402,7 +411,8 @@ static inline unsigned long damon_pa_de_activate(
+ 			folio_deactivate(folio);
+ 		applied += folio_nr_pages(folio);
+ put_folio:
+-		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
++		addr = damon_pa_next_addr(PFN_PHYS(folio_pfn(folio)), end,
++					  folio_size(folio));
+ 		folio_put(folio);
+ 	}
+ 	s->last_applied = folio;
+@@ -427,15 +437,16 @@ static unsigned long damon_pa_migrate(struct damon_region *r,
+ 		unsigned long addr_unit, struct damos *s,
+ 		unsigned long *sz_filter_passed)
+ {
+-	phys_addr_t addr, applied;
++	phys_addr_t addr, end, applied;
+ 	LIST_HEAD(folio_list);
+ 	struct folio *folio = NULL;
+ 
+ 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
+-	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
++	end = damon_pa_phys_addr(r->ar.end, addr_unit);
++	while (addr < end) {
+ 		folio = damon_get_folio(PHYS_PFN(addr));
+ 		if (damon_pa_invalid_damos_folio(folio, s)) {
+-			addr += PAGE_SIZE;
++			addr = damon_pa_next_addr(addr, end, PAGE_SIZE);
+ 			continue;
+ 		}
+ 
+@@ -452,7 +463,8 @@ static unsigned long damon_pa_migrate(struct damon_region *r,
+ 				folio_is_file_lru(folio));
+ 		list_add(&folio->lru, &folio_list);
+ put_folio:
+-		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
++		addr = damon_pa_next_addr(PFN_PHYS(folio_pfn(folio)), end,
++					  folio_size(folio));
+ 		folio_put(folio);
+ 	}
+ 	applied = damon_migrate_pages(&folio_list, s->target_nid);
+@@ -465,23 +477,25 @@ static unsigned long damon_pa_stat(struct damon_region *r,
+ 		unsigned long addr_unit, struct damos *s,
+ 		unsigned long *sz_filter_passed)
+ {
+-	phys_addr_t addr;
++	phys_addr_t addr, end;
+ 	struct folio *folio = NULL;
+ 
+ 	if (!damos_ops_has_filter(s))
+ 		return 0;
+ 
+ 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
+-	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
++	end = damon_pa_phys_addr(r->ar.end, addr_unit);
++	while (addr < end) {
+ 		folio = damon_get_folio(PHYS_PFN(addr));
+ 		if (damon_pa_invalid_damos_folio(folio, s)) {
+-			addr += PAGE_SIZE;
++			addr = damon_pa_next_addr(addr, end, PAGE_SIZE);
+ 			continue;
+ 		}
+ 
+ 		if (!damos_pa_filter_out(s, folio))
+ 			*sz_filter_passed += folio_size(folio) / addr_unit;
+-		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
++		addr = damon_pa_next_addr(PFN_PHYS(folio_pfn(folio)), end,
++					  folio_size(folio));
+ 		folio_put(folio);
+ 	}
+ 	s->last_applied = folio;
 -- 
-2.54.0
+2.43.0
 
 
