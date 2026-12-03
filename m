@@ -1,107 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 630AF606A32C
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32F61606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 13:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=fM5f4Rv+
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2
 Received: by kanga.kvack.org (Postfix)
-	id 3F3886B00EF; Thu,  3 Dec 2026 08:05:21 -0500 (EST)
+	id 38F7B6B05B5; Thu,  3 Dec 2026 08:13:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3CB766B05B1; Thu,  3 Dec 2026 08:05:21 -0500 (EST)
+	id 340C06B05B6; Thu,  3 Dec 2026 08:13:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2E1166B05B3; Thu,  3 Dec 2026 08:05:21 -0500 (EST)
+	id 230406B05B7; Thu,  3 Dec 2026 08:13:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 100706B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:05:21 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id AC591A815E
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:05:15 +0000 (UTC)
-X-FDA: 85502692590.05.1B7A63E
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 08CA940006
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:05:11 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=zte.com.cn header.s=z202610 header.b=fM5f4Rv+;
-	dmarc=pass (policy=none) header.from=zte.com.cn;
-	spf=pass (imf01.hostedemail.com: domain of hu.shengming@zte.com.cn designates 160.30.148.35 as permitted sender) smtp.mailfrom=hu.shengming@zte.com.cn
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id F35766B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 08:13:32 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8B4F91A0638
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:13:32 +0000 (UTC)
+X-FDA: 85502713464.16.DF0AD2F
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	by imf26.hostedemail.com (Postfix) with ESMTP id BE4B0140007
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 13:13:29 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=FOPuJOA2;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf26.hostedemail.com: domain of m.szyprowski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.szyprowski@samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796303113;
-	b=V8gymeA/KO6yyfvpBWCsZNPpibnXNCA+C7Z+sokP7tToYi1kZKAGhA4F4osbT6O2KuLcvC
-	YJsljsNF+e3mSG2fHAeOq835N3j+abvo2EBmwNVIaOCEi0w/cdXBuuzNigeb+Zd2BdtXAf
-	5/JMAIa3Yvbmap1v7JP2W7VGb8LG+HM=
+	t=1796303610;
+	b=jecK++n4j3YIF2wJZSHsprpDb2QX3ykjNTiac+YcPilGWZAJuVS1T3Q97jUdKgCzLFzRv9
+	//BZzRdtV4+tGZGEwc8oPtV2OJgf6IPZWDMn7Le1E6V1OFtxbCy9bSshIkVgErDUPPiRaE
+	/TY7FfkhT+dI4eFRoSXh2mFaBCiuvNE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796303113;
+	s=arc-20220608; t=1796303610;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Vc7fFA6pI1NctJ9CBdi91ZigGFEPfdjraa1o7d+veDQ=;
-	b=kPZLzs3DR8CGkOSQprvcQVmzwozZ0fKJFGe2iRATKeSJHZxxV4aRYdf56OtLY2ETHCP7BX
-	cMa1l3rfpTjziKsYwlMVy1qdBHk50sTGQ5qkAIQ1ajmCX/49PDpGUZb99mi4H+NyfvQl+G
-	gcjAwtp++pMpaRobeTmvq7JWEmfqE20=
+	bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+	b=cedsMOxo+Cmoaj+Jwgr2KxwBqwUPAAw5HWLk5U7lioto9V1HEaqRqQVKLx4yECcsCe2rSI
+	ByuKDwQnZwtUXMvAfRmAioMfvObYMNUQbDVWKyqRZ/Ij8DMPmBkSmDIjEogNAfjkZT4hZe
+	E8+rYtDZLRsEKdMwArpSCgIRZQTrcQc=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=zte.com.cn header.s=z202610 header.b=fM5f4Rv+;
-	dmarc=pass (policy=none) header.from=zte.com.cn;
-	spf=pass (imf01.hostedemail.com: domain of hu.shengming@zte.com.cn designates 160.30.148.35 as permitted sender) smtp.mailfrom=hu.shengming@zte.com.cn
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jgFGV23l3z7QqdT;
-	Thu, 03 Dec 2026 21:05:06 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796303106;
-	bh=PfJ/pBtD9hSw90CaY5A1D1XwrwCXGhYfiBmkeJthOUk=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=fM5f4Rv+IZ7/az17n4rWtv25wjndDRxP275QnzL6GpTy36SnMHPinULd1O5+5zhGL
-	 JVCdzcVC9gcbGhXN2X8HcgOF4mSWKWzbN2vCP4aFS+Tp1eyOGZWcr8WauqROsohxDp
-	 CY91J1UvP9iv2snwfAliDOQLl/xJ7D/Mkjhc3NW3/pQV/WSZMrFM+3QiKwAy7Moffm
-	 bKw4HvXQpwtgOvb7W54ZiBqvlzx0nh0dcqREKF5Z13lGaNuS6JJNzKoK5JOl1e2n8o
-	 J5znD1ADTom4/b/FbjvV5Ge7CvPJ/ytFJKgPG4+r7JpuyG9aTeUePRCtHfsJliCePA
-	 SSnrOt7QVknQA==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6B3D4vjF079321;
-	Thu, 3 Dec 2026 21:04:57 +0800 (+08)
-	(envelope-from hu.shengming@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 3 Dec 2026 21:05:00 +0800 (CST)
-X-Zmail-TransId: 2afc6b1168fcc43-7381f
-X-Mailer: Zmail v1.0
-Message-ID: <20261203210500708QD9yUchjymzUYrMrgY3Fk@zte.com.cn>
-In-Reply-To: <33de2bce-50bc-4855-83e4-6f3c6704c43f@arm.com>
-References: 20261203165513646NPjqNhu4nc7m3b7zg9wRc@zte.com.cn,33de2bce-50bc-4855-83e4-6f3c6704c43f@arm.com
-Date: Thu, 3 Dec 2026 21:05:00 +0800 (CST)
+	imf26.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=FOPuJOA2;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf26.hostedemail.com: domain of m.szyprowski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.szyprowski@samsung.com
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796303607;
+	bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=FOPuJOA2ubCcICSb8mzurJdXV5UhWhtIpI/luSIA5bQ0AAY/4jPxfGa3H37FxIbRd
+	 lq068i8dtS6cZmEHRfffLeiZplyONIaw8vHXEdj0lRJ+yInMKOn0Hp6fgYC6AtjAFK
+	 1r6WgT4UTMzC1KjprmZ9kZmOJLyQKlcf9rSHJznc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322~twJ0S7rWL1909219092eucas1p1P;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131322eusmtip289d153dc65ddb108a15136dfaa8a2cab~twJvagisF2363823638eusmtip2T;
+	Thu,  3 Dec 2026 13:13:21 +0000 (GMT)
+Message-ID: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 3 Dec 2026 14:13:21 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-From: <hu.shengming@zte.com.cn>
-To: <dev.jain@arm.com>
-Cc: <akpm@linux-foundation.org>, <urezki@gmail.com>, <linux-mm@kvack.org>,
-        <baoquan.he@linux.dev>, <zhang.run@zte.com.cn>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gbW0vdm1hbGxvYzogc2tpcCBjbGVhcmluZyBwYWdlIGFycmF5IGluIHZmcmVlKCk=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B3D4vjF079321
-X-TLS: YES
-X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 21:05:06 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B116902.000/4jgFGV23l3z7QqdT
-X-Stat-Signature: 6ohicao8rupunksjmqdbnnjeaowq4cnb
-X-Rspamd-Queue-Id: 08CA940006
-X-Rspamd-Server: rspam10
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,CTE_8BIT_MISMATCH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas
+	<catalin.marinas@arm.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+	<christian.koenig@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
+	<joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Steven Price <steven.price@arm.com>, Sumit Semwal
+	<sumit.semwal@linaro.org>, Suzuki K Poulose <suzuki.poulose@arm.com>, Will
+	Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>, Madhavan
+	Srinivasan <maddy@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+	<svens@linux.ibm.com>, Dave Hansen <dave.hansen@linux.intel.com>, Kiryl
+	Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo
+	Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Haiyang Zhang
+	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+	<decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, Gerald
+	Schaefer <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org, dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	<CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+	<20261202095446.2029567-16-aneesh.kumar@kernel.org>
+X-Stat-Signature: pmiwtsmysujypd9oypm9peyk4rdbuosa
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BE4B0140007
 X-Rspam-User:
-X-HE-Tag: 1796303111-956456
-X-HE-Meta: U2FsdGVkX19s8n7LCqKO+KO5h4JIHD8AU6f+rkk7anT9yYSslZFjwrEUIpF9kAL2SndciSh8S+NoTGKZFdWl9yKQFsBQYCSPljgRv75xbPM3T/WgBu/wG8neLNp9R9HFOBwrW4GvgI797mC7tXnx0PfvF5wUZLp1sr96WyiME+d6LCtO3IMPb0Tx2YQ6Q/Cn5NNCmm06w0hmo3JVze6zEVfSJiWpFp/h2QnMxSlKl6dCsttep4FYK7lgy4ADYj3dHK5h3Sgu1SmE5o+uFLv6XmhIvSHKi34OXR2ltAIwCnijAJOb46/FfCwF6PMI+yfiaUxT1onJrwQHgUda1VzhgoKsbIz/NRttWSMJtDpDBvOHqlpVUY2kmBnx8sZT17LP5XQjFHQKqGwJjsaboC7rB1ZEtHNL8u1qokscQTU/b4/q/K9efjpr8vxGPqPAhauff91rqIgVJ5tOdWn1qvODht083c4KNANVafzVTLEIeON4neIdiwC4EcmCDwmunfJMpjlnj3c4gCDa/2Rnco4MQLVSm1hOys94pH+gRafzsv+/t6Z4DyCezC79+peoOzqubE/Rlt5wBtcdOTiR7JMHAip+0C8YUCjui7FjVjTwVzOSGweCKJl6m0BjqmxuJvaDiEwrkxFg5lfTS42msIO48Bu30mE+GZWSazvmn9UUfsr0pI6Fhh69BZ9d+v7lX4CAu7hfpkl/1DujUCXHNxoZhr7pJTlnrTdxakMe7Gqk72PTznISSNzGeg3JAMu5+IPClh9tmfoHdLsnr0xDe4pnJ1kC0e0qQNy7PGYfrM19SGOIfvs5s46f+oxRha0wHQZSq/aRRYpq7ypLAfQJs8SN+KlX5EHevEjFADN+nCH8TOW05U3pqsvn1cB3KLAldsX/TrNpZmWlBj98uC6RpbDC4So0AMDOsPGCiAFNMSdehbCK89/HlWs3F/2G+aeOi5BysuWffrZqGZp+PsairbR
- ldlUNGci
- ffQsLUIJw2X7Vir+Rtc0abgqoDYIZ9SWhFd8WHWsVvu+HplW9cm76Y85QkUi9uMarz2Un5rIKAXiD09yJwxdv6lU46NZ6O9/KzHoGre9n0wZbo9oM/6+CKhapAhJM7rWc99Hixlb7z7oWhiji96dlsxR1El8iEUzPjPawhdKhPn4MJxl++pQCqDE1r7l47/vo5sJPn5wEOUgr6BhXDZ4PR0SSV6Ry10ODalyUhPcti1ErOp1DBjKemyuZClF6L3T79XogJWS4xOIRtd1S2NFrP7+0nd+f4Q4ot4wZBpOnGmQPJKoHsmctTre0eH7vu9SrZZi0Nb8L+qsxEUT18yO2U0n+NalS+HvzKK7OJuC6o4jdfCnzV+bTFseLRYTWBa7gNW6HYIP4CN+y9AB/XiAGZwOyXMcPNdZTp+yUUA7HX2OYqLaxnA5Y7Tq2bUHhxvtnssW7gvJuWuR4xzGkDTD0sDfDPe+296cTCUP1rxFbattv9xZgLTuAtcNGhXvt3Vp2rArYU77f833TGESaju4vfCvayHtI5JmkrskE
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796303609-963092
+X-HE-Meta: U2FsdGVkX1+sHENzaM/q8tEWvO/AIdZ417EkV1bylBHtCVeS2Ix5VDOEWoVoNdZD1d9rq+D25jKfpplutL3cG1v3qSirPXPLBOtIU8ec3xmLMSAjAb8LDWNawZRSRxeqrw0zxltZKcQLnFICBe68wr0Sxarrget9eQMSjPohSQZhK1K1BPLZnyA8hNlYrV1PAgqaV94Wzh6mBOjIpRXQHwqb97fH6FcNRG7N5jjwCrnkMT2/KOSXE/TjpQNYUyBv5ohF4qTt0UhobOSQRNQMSLNMyawbnB4j9v1FyGSJqPp5Os3wJU4frgM3sTLQlBIVby14iMOz50AhZbT8vjxyklLBXvjvS3fFxQX+LQc3l///lLhmZM99KX39P1FLvoYcOurazdulp29ICSqcknVHfx8hpHUrwMPKvwMcNJPAYKGScWtmnr2M77RisyY7ts0zMdABho1zlYfGx8vYKOalgt6hm/ofFbbUO01WgGoUWcVEgKhp26tA8Cb+wICoA4Th4EgIzeIpS/RoILvus3DQPQBGAo5jxGUtg4qMq3uL7sW9OLXJDpqyoyk8pu0lXscVW+J/vE2R4TwExogrG5Ka3Wdci6qeXE5S5IGwTKtRzIRUnT1qZ9eUMVOkmfEhIbj66PTC2ewoY/AbVhs++BKiyT8cnpK37JcIhitItxzDQ8Hub3Kc0hDkoE6/w7zSBsElWCnq7QVuM2v4cCiJBFKQG4KuV2qt8RFhS1rozMaSCiXCSo4Gpl3/D3Q/UB91nTYvDRSR6tZMjEksNJ82399hJnquG+wJKJpjXBBX0UV1qL9mBmeHoK9jBNV68H5anpCsNqq9N8ZpUF1Pkx91wY/8KoaL73vEmbkMXt0rPnE7D60bX9zfqM1ZEeHCVzmt2KxKQMZ1Nd1Nbre08riRUlnBueTzk8kZKz9En1WQJVWPxdUt0C/ivmWTZTeRAJ2bj9FFqFN+C6fI6mOsB5JfszA
+ Fj3VG9Wy
+ kS5aoaMXn/NsjJDRH+c1NEzqOly0DpUyv2d+RMLc8DVSDV2yNPuBg7RS/MgKxsFEVCKk2Jeq70hZ05G/qtKa0Cdp12860oKVLE3Vgt2xaUABj2FLZyJnmnaV7N4VbHK+/UtBiKV18jUAnIIv7CgJjG5PKuy03Op4gqFhibA0JTqMH6aDhXcFKI7JtJCtetryb/sN12mT74VhKm8HKRSX8w5RolCcVVe5Xc4c/qnTedKRKZsWRUvxxJiYyPjw52XapnNDyx8Cbpomfrd70fOOgDW009UZF8ZpIIYSW
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,50 +128,291 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> On 03/12/26 2:25 pm, hu.shengming@zte.com.cn wrote:
-> > From: Shengming Hu <hu.shengming@zte.com.cn>
-> > 
-> > vm_area_free_pages() clears freed entries in vm->pages[].
-> > This is needed by vrealloc() shrink, which retains the array,
-> > but not by vfree(), which immediately releases it with kvfree().
-> > 
-> > Add a clear_pages parameter to skip clearing when the page
-> > array will be freed. Pass false from vfree() and true
-> > from vrealloc() shrink.
-> > 
-> > On a 64-bit system with 4 KiB pages, this avoids 2 MiB of
-> > unnecessary writes when freeing a 1 GiB vmalloc allocation.
-> > 
-> You could run test_vmalloc.c and check whether you get an
-> improvement. I expect you get it because that benchmark is
-> very sensitive.
+On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+> Confidential-computing shared DMA allocations require CMA backing memory
+> to be aligned to the architecture shared-memory granule. Passing explicit
+> alignment orders through the DMA allocation stack exposes this derived
+> constraint to callers and requires separate preferred and mandatory values.
+>
+> The DMA core already records whether an allocation needs shared backing in
+> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+> entry points and derive the mandatory alignment there before calling CMA.
+> Preserve the existing alignment clamping for ordinary allocations, while
+> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+> callers can fall back to the page allocator.
 
-Thanks for the suggestion. I ran test_vmalloc.c.
+Do we really need to pass the information about required alignment to every
+low-level allocator? I think that all low-level allocator obey the common rule
+that the buffer is aligned to the nearest power-of-2 larger/equal to the
+requested size.
 
-The vfree time is reduced by about 2%, corresponding to
-roughly 1.5-1.7% of the entire fix_size_alloc_test loop.
+IMHO it would be much easier to ensure that the caller simply aligns the
+requested buffer size to the shared-memory granule size?
 
-Test setup: x86-64 KVM guest, 8 vCPUs, 4 GiB RAM,
-running next-20261123. The test used a 1 GiB allocation
-with 50 loops and 10 repetitions.
 
-A two-boot A/B comparison was too noisy (3-5% variation).
-Instead, I used a temporary debugfs knob (not part of the
-patch) to switch clearing at runtime and ran five ABAB
-pairs within a single boot, after one warm-up run.
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  arch/arm/mm/dma-mapping.c   |  5 ++--
+>  drivers/iommu/dma-iommu.c   |  2 +-
+>  include/linux/dma-map-ops.h |  9 +++----
+>  kernel/dma/contiguous.c     | 47 ++++++++++++++++++++++++++++---------
+>  kernel/dma/direct.c         |  2 +-
+>  kernel/dma/ops_helpers.c    |  2 +-
+>  kernel/dma/pool.c           |  2 +-
+>  kernel/kexec_file.c         |  3 ++-
+>  8 files changed, 50 insertions(+), 22 deletions(-)
+>
+> diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
+> index fb2eb0ed7bb8..22888880b832 100644
+> --- a/arch/arm/mm/dma-mapping.c
+> +++ b/arch/arm/mm/dma-mapping.c
+> @@ -398,7 +398,8 @@ static void *__alloc_from_contiguous(struct device *dev, size_t size,
+>  	struct page *page;
+>  	void *ptr = NULL;
+>  
+> -	page = dma_alloc_from_contiguous(dev, count, order, gfp & __GFP_NOWARN);
+> +	page = dma_alloc_from_contiguous(dev, count, order, 0,
+> +					 gfp & __GFP_NOWARN);
+>  	if (!page)
+>  		return NULL;
+>  
+> @@ -866,7 +867,7 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
+>  		unsigned long order = get_order(size);
+>  		struct page *page;
+>  
+> -		page = dma_alloc_from_contiguous(dev, count, order,
+> +		page = dma_alloc_from_contiguous(dev, count, order, 0,
+>  						 gfp & __GFP_NOWARN);
+>  		if (!page)
+>  			goto error;
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..2d2781910740 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1646,7 +1646,7 @@ static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page = NULL;
+>  	void *cpu_addr;
+>  
+> -	page = dma_alloc_contiguous(dev, alloc_size, gfp);
+> +	page = dma_alloc_contiguous(dev, alloc_size, gfp, 0);
+>  	if (!page) {
+>  		cpu_addr = alloc_pages_exact_nid(node, alloc_size, gfp);
+>  		if (!cpu_addr)
+> diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
+> index afaf2c12189b..7a83942a10f3 100644
+> --- a/include/linux/dma-map-ops.h
+> +++ b/include/linux/dma-map-ops.h
+> @@ -99,10 +99,11 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>  		phys_addr_t limit, struct cma **res_cma, bool fixed);
+>  
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int order, bool no_warn);
+> +		unsigned int order, unsigned long attrs, bool no_warn);
+>  bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  				 int count);
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp);
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs);
+>  void dma_free_contiguous(struct device *dev, struct page *page, size_t size);
+>  
+>  void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
+> @@ -125,7 +126,7 @@ static inline int dma_contiguous_reserve_area(phys_addr_t size,
+>  	return -ENOSYS;
+>  }
+>  static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+> -		size_t count, unsigned int order, bool no_warn)
+> +		size_t count, unsigned int order, unsigned long attrs, bool no_warn)
+>  {
+>  	return NULL;
+>  }
+> @@ -136,7 +137,7 @@ static inline bool dma_release_from_contiguous(struct device *dev,
+>  }
+>  /* Use fallback alloc() and free() when CONFIG_DMA_CMA=n */
+>  static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> -		gfp_t gfp)
+> +		gfp_t gfp, unsigned long attrs)
+>  {
+>  	return NULL;
+>  }
+> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+> index 90937dc7c627..cb777c71ee38 100644
+> --- a/kernel/dma/contiguous.c
+> +++ b/kernel/dma/contiguous.c
+> @@ -39,6 +39,7 @@
+>  
+>  #include <asm/page.h>
+>  
+> +#include <linux/cc_shared.h>
+>  #include <linux/memblock.h>
+>  #include <linux/err.h>
+>  #include <linux/sizes.h>
+> @@ -357,19 +358,31 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>   * dma_alloc_from_contiguous() - allocate pages from contiguous area
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @count: Requested number of pages.
+> - * @align: Requested alignment of pages (in PAGE_SIZE order).
+> + * @align: Preferred alignment of pages (in PAGE_SIZE order).
+> + * @attrs: DMA allocation attributes.
+>   * @no_warn: Avoid printing message about failed allocation.
+>   *
+>   * This function allocates memory buffer for specified device. It uses
+>   * device specific contiguous memory area if available or the default
+>   * global one. Requires architecture specific dev_get_cma_area() helper
+>   * function.
+> + *
+> + * The preferred alignment is capped at CONFIG_CMA_ALIGNMENT. The internal
+> + * shared-allocation attribute requires at least the architecture shared
+> + * granule alignment and fails if that exceeds the CMA alignment limit.
+>   */
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int align, bool no_warn)
+> +		unsigned int align, unsigned long attrs, bool no_warn)
+>  {
+> -	if (align > CONFIG_CMA_ALIGNMENT)
+> -		align = CONFIG_CMA_ALIGNMENT;
+> +	unsigned int required_align = 0;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  
+>  	return cma_alloc(dev_get_cma_area(dev), count, align, no_warn);
+>  }
+> @@ -390,10 +403,9 @@ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  	return cma_release(dev_get_cma_area(dev), pages, count);
+>  }
+>  
+> -static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+> +static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp,
+> +				      unsigned int align)
+>  {
+> -	unsigned int align = min(get_order(size), CONFIG_CMA_ALIGNMENT);
+> -
+>  	return cma_alloc(cma, size >> PAGE_SHIFT, align, gfp & __GFP_NOWARN);
+>  }
+>  
+> @@ -402,6 +414,7 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @size:  Requested allocation size.
+>   * @gfp:   Allocation flags.
+> + * @attrs: DMA allocation attributes.
+>   *
+>   * tries to use device specific contiguous memory area if available, or it
+>   * tries to use per-numa cma, if the allocation fails, it will fallback to
+> @@ -412,8 +425,11 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * there is no need to waste CMA pages for that kind; it also helps reduce
+>   * fragmentations.
+>   */
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs)
+>  {
+> +	unsigned int required_align = 0;
+> +	unsigned int align = get_order(size);
+>  #ifdef CONFIG_DMA_NUMA_CMA
+>  	int nid = dev_to_node(dev);
+>  #endif
+> @@ -421,8 +437,17 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	/* CMA can be used only in the context which permits sleeping */
+>  	if (!gfpflags_allow_blocking(gfp))
+>  		return NULL;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  	if (dev->cma_area)
+> -		return cma_alloc_aligned(dev->cma_area, size, gfp);
+> +		return cma_alloc_aligned(dev->cma_area, size, gfp, align);
+> +
+>  	if (size <= PAGE_SIZE)
+>  		return NULL;
+>  
+> @@ -431,7 +456,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  		struct cma *cma = dma_contiguous_numa_area[nid];
+>  		struct page *page;
+>  		if (cma) {
+> -			page = cma_alloc_aligned(cma, size, gfp);
+> +			page = cma_alloc_aligned(cma, size, gfp, align);
+>  			if (page)
+>  				return page;
+>  		}
+> @@ -440,7 +465,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	if (!dma_contiguous_default_area)
+>  		return NULL;
+>  
+> -	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
+> +	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
+>  }
+>  
+>  /**
+> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+> index 4d05817d6245..77ada1f92ca6 100644
+> --- a/kernel/dma/direct.c
+> +++ b/kernel/dma/direct.c
+> @@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+>  	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+>  
+>  	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (page) {
+>  		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+>  		    (allow_highmem || !PageHighMem(page)))
+> diff --git a/kernel/dma/ops_helpers.c b/kernel/dma/ops_helpers.c
+> index 5cdf3f60cf47..11453e5ee0d3 100644
+> --- a/kernel/dma/ops_helpers.c
+> +++ b/kernel/dma/ops_helpers.c
+> @@ -66,7 +66,7 @@ struct page *dma_common_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page;
+>  	phys_addr_t phys;
+>  
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (!page) {
+>  		void *va = alloc_pages_exact_nid(dev_to_node(dev), size, gfp);
+>  
+> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+> index 5e8cf12e8222..088149b99103 100644
+> --- a/kernel/dma/pool.c
+> +++ b/kernel/dma/pool.c
+> @@ -99,7 +99,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>  		pool_size = 1 << (PAGE_SHIFT + order);
+>  		if (cma_in_zone(gfp))
+>  			page = dma_alloc_from_contiguous(NULL, 1 << order,
+> -							 order, false);
+> +							 order, 0, false);
+>  		if (!page)
+>  			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>  	} while (!page && order-- > 0);
+> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+> index b668ce8d68ee..5bcba818f046 100644
+> --- a/kernel/kexec_file.c
+> +++ b/kernel/kexec_file.c
+> @@ -702,7 +702,8 @@ static int kexec_alloc_contig(struct kexec_buf *kbuf)
+>  	if (kbuf->image->type == KEXEC_TYPE_CRASH)
+>  		return -EPERM;
+>  
+> -	p = dma_alloc_from_contiguous(NULL, nr_pages, get_order(kbuf->buf_align), true);
+> +	p = dma_alloc_from_contiguous(NULL, nr_pages,
+> +				      get_order(kbuf->buf_align), 0, true);
+>  	if (!p)
+>  		return -ENOMEM;
+>  
 
-The following numbers are averages over five runs for
-each setting. Each run consisted of 10 repeats × 50 loops.
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
-                             clear=1     clear=0     delta
-vfree, per call              7.394 ms    7.240 ms    -2.1%
-vmalloc, per call            3.444 ms    3.417 ms    -0.8%
-per repeat (avg)             541.9 ms    532.8 ms    -1.7%
-
-All five clear=1 runs were slower than all five clear=0
-runs, confirming a consistent improvement.
-
---
-With Best Regards,
-Shengming
 
