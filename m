@@ -1,106 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD65A606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:29:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F+5U1amZ
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3C5B606A33B
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 09:53:28 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id E95CE6B05C4; Thu,  3 Dec 2026 04:29:09 -0500 (EST)
+	id 9E8146B05B5; Thu,  3 Dec 2026 04:53:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E6D2F6B05C5; Thu,  3 Dec 2026 04:29:09 -0500 (EST)
+	id 997E46B05B6; Thu,  3 Dec 2026 04:53:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D82656B05C6; Thu,  3 Dec 2026 04:29:09 -0500 (EST)
+	id 887136B05BA; Thu,  3 Dec 2026 04:53:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B0BCF6B05C4
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:29:09 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 059221C3AD2
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:29:09 +0000 (UTC)
-X-FDA: 85502148018.10.6718E60
-Received: from mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 2510A4000F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:29:06 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=F+5U1amZ;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf17.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.85 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 660156B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:53:27 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5D261160528
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:53:26 +0000 (UTC)
+X-FDA: 85502209212.19.C4881FA
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 8BE7A4000E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 09:53:24 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=none;
+	spf=pass (imf27.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
+	dmarc=pass (policy=none) header.from=lst.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796290147;
-	b=pd5fIZV7PA0KSjV0GzMS/5pz57wGmy/lMMFsS0H+M5Q3JBcj/vOZDvyAvYhDkyTmSYe7TD
-	G82yH/FWb5iSJPuRITDwPO+cDmmnf02BqY0wynI+x3x+uEdYhVB9M/qRaixx/RSn+MlP3E
-	t7OkHZngbvKEeBHlG+6aPeC6lSnU3G0=
+	t=1796291604;
+	b=3p7t4fbP+SAaY6F6aPtXUkb4zWJJS+t0r4se2rZi9n2gRVtHt03TDOb+rWbi8MVdBt3CIR
+	GU6UTHSXlF3kiHWTBas+ByxD2qa7EW+hM9XUdZkNKh6bZRrJjjwyLlbxS/xwTxy20C4nn+
+	Bh2ZdSj7sQmh4c9lUW9lusnMRqK1x7g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796290147;
+	s=arc-20220608; t=1796291604;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xXtS8nqPI8bMiiZsI5aMJRhf4Xi82nV2lL/o/RcncNM=;
-	b=JK67doVWssZu3bluC4lwXVQuaOBvdt5tONxlNKEcxqwTZkCZ3MQMC1qjF2Hp0d3++iePLg
-	OLqgAs0YMM1784Nie78YeqtnM1lOqcze0q49hUyiNwUwtZOsZCGMP7R+1PLk+CkoSPF/Zs
-	viljA6epfBlwkuAwXmZ3iTqEIZImces=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=VFGwHiswrCu7jz+Mc+Hn4LIAMqNtKCL0jsBCBT1QckSMDMwk6Ziv0mLSJSBoN+HZdRLs47
+	LeZLQUgYGtQlHPfFTTpyw+ftMiiPwBSjN8EnS70f5qaMVQ0iHVVHTs9uDq/Q75LEa52bwB
+	jeYkcBEEidFx0nlM3iqcvZsz7Wu/T6o=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=F+5U1amZ;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf17.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.85 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=5qs+zHZlkyqRDMqx7SNWEDLyLXIGQ6DciwEgGF1OF3Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290145; v=1; x=1796894945;
- b=F+5U1amZa2jsQ5rxrizFWQK92rJRN1mRvh3qfFu0upO+O0zqm7TAG50SE86Ku5UupiILsDXi
- faNMn8ZbwQnTf3oo0I5F2nGByjcoa6NuhuMcoJm7RczuLHIyfZlIYgsgdtxxpLa5H28qzFb5xWi
- XDybLdOaw9SjsJ1ekDEi/vTI=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 092ff95cf74e0d8c;
-	Thu, 03 Dec 2026 09:29:05 +0000
-X-Mizu-Trace-ID: 092ff95cf74e0d8c
-X-Migadu-Flow: FLOW_OUT
-From: Hao Ge <hao.ge@linux.dev>
-To: Suren Baghdasaryan <surenb@google.com>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Potapenko <glider@google.com>,
-	Marco Elver <elver@google.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Dennis Zhou <dennis@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Christoph Lameter <cl@gentwo.org>
-Cc: linuxppc-dev@lists.ozlabs.org,
-	kasan-dev@googlegroups.com,
-	linux-mm@kvack.org,
-	Hao Ge <hao.ge@linux.dev>
-Subject: [PATCH v6 10/10] mm/percpu: stop unmapping the CPU that failed to map
-Date: Thu,  3 Dec 2026 17:27:28 +0800
-Message-Id: <20261203092728.157806-11-hao.ge@linux.dev>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261203092728.157806-1-hao.ge@linux.dev>
-References: <20261203092728.157806-1-hao.ge@linux.dev>
+	imf27.hostedemail.com;
+	dkim=none;
+	spf=pass (imf27.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
+	dmarc=pass (policy=none) header.from=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id B391B68C7B; Thu,  3 Dec 2026 10:53:19 +0100 (CET)
+Date: Thu, 3 Dec 2026 10:53:19 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: david@kernel.org, axboe@kernel.dk, akpm@linux-foundation.org,
+	viro@zeniv.linux.org.uk, osalvador@suse.de, logang@deltatee.com,
+	leon@kernel.org, kbusch@kernel.org, ssengar@linux.microsoft.com,
+	linux-block@vger.kernel.org, linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+Message-ID: <20261203095319.GB5091@lst.de>
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
+X-Rspamd-Server: rspam08
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2510A4000F
-X-Rspamd-Server: rspam12
-X-Stat-Signature: zpghjpdxrzhoegep9issw741n3tkry1k
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796290146-819184
-X-HE-Meta: U2FsdGVkX18AY709oI0JpRpIsRbzNHzPpaSPfA50FUq/naFuoakJrPWrAYdvjgiEiDa2eN5O/SeGFk7S4M7MKH9PkJLwILzSqaZvrjrEB1hs75cObAuNTY8ICKn/kVyvSjiU0GvOIczNeTqZXT+zZP7DD2c/38rzTqEDaUzKCWQ1Ox61Q516i6A9mA13OVHmcGCWlh4R3Wcr9q0cYx14LI/dfLwQA2NaXWrVNPE2N4L86/JoHsr/d5REzK9iOyP1e+ogYQhfFpP1Vkwp08V3zb3np8CNDA2m5MBRrGkclX/tAMKf2PCX1p+hqIg6oVYpvT5ujYCyIsnCxzYs06AIJUza2ESNh/+a7uRTTqRE0kvezegxe7QIzXgqW4NiQ3R4S7So/NLCK5z9s5Vf5AXQ1wnWmYkHha15p2yEYntFQv8pBgu+XvPs1rI25YlPkkEI0S3yZur7dVmuknWE15fqBgTHN03LnlRgrd5LPXaym/ti1pSKbYFRqZBjjmuYl0FoikV/Pr1NJpW5IrICi1skr6Q2e9d2OETfGPAFdheFCKcNXERJgprQ2fdJmqqQSx8N2keT681EnUIHtAQRNkznrJIxQrn9u1vFgtlfcB6whURYZtC/D4T6R9gUGkxU0uyC8AF/ith3o8KsrOYxiXtU7v9LTZ3fW6543TXUSC+PCZjFoRLBhRlweG/tXUigTI7ujwJgJKvwmWeSRYZ9gfklAK7IMSinqTb+VUhxDf3kvzZz2+WnXRw4A4x5g+KZJnpKi9XHrIKSaUE5PfeAuKGFHigtyCAD+lBwKGWdsIlzWRtYXF8kmDCH/+1Wm/AUZWwu0v6l81UWD8/QKb4tNf+zyjKOmEjVYkHpeT6Z2liRcSwlRYHyNKCoSDY2TnX6X/uBkhH5t0nbUPnoEG1mdIbY78tAWCPKGncHFFlB5/0dUXHH9/Vjoky/P0xkBJOss2EwfN7S4+x0NMUl0p0LP1N
- mcxAcVGR
- 31YiPwBMLrDIXcFi826ITABB6/QuZsF9hr+Tcb6yitl78y1GbCToEGfHcQaoitTVwoyC0EGq1e8HqBJAOvyL6ZpF9q6XcYVKOil1QVXqzPL1ftyUWFL3wTfLt5sOOo1hJil3skKiYvAQNqU4HqHclHn/UIVrCDdUVuECZkacoFevdN0qR88Bc/s4M3u5COzeTYJQr1s2SqU351zUf7r8vJqScMTuxbCllLmTwIGU97chmGGetfn1ubW2dhMWhroYT0lb1u7STjVeIDQPgdwu+RHVplYy4Y6bDL/6U4ZVaReD8FlXx0XvN61URzlWX+NnJQgUk6RvM6jfCOy5000Ee5nu/3yVtlZJhGFgPt7FvVzIxMtIonEFDuBdKrV+WTRgcb2pucER1gLhp8DXNg+s21S+RiPTisQOVpwov3PZqVJ4WvFspbR0pJMIFSJpK8m52Mhmc/lUjbNhU8UuFJ4IDfSlvhfcEDQLri5HT6oo6LpoOsgS8Vg5rzGsT3AiV4rrWAP1WAQn16af5bgA0PUh/sFXjgn+ir3JNQ6AcQdXBco7NhHDPPkL6oGMrlw==
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: emzccrnphnzncs6zsfxi7e1bd6uwgcp9
+X-Rspamd-Queue-Id: 8BE7A4000E
+X-HE-Tag: 1796291604-994914
+X-HE-Meta: U2FsdGVkX1/w6gtoq/Xw8POw3b8rhv6YHlbnhImyFYlQ9hKWfX2NxhSPg1g4BHfdy3pXCmF+rwwBm2XW0rCp9WM+T6fNOWnrdjC6ZBqFIMZECd2rr+nQRjJCCJ5STqhaQts0TJQfXxGA/fxdzfESf2X5rVqZJefgZnn3qVSHoJnzcbKrr2lu63lj2YeGh9v/trvZUwn5BMMFEx1qBd5mb1Ocjaf6iNi6QXhvSNpQ4z1lCQR9DgWkLaydicJ4F6D8PLXx2c0Izus4lNv3i7bZAH1Ob6NTsdlXmm+/n5ibs16T8QcaouvjObDqPzt9XPgq4i5D1OI4EOijN1eQsNiHY6YsxfUHpk3kI3Vw2lEYedLfqPH4vzhxzyhXFqZtE1gFEEQD2artqRZul2jyLPB1dAhe5TNbmOHHNJFJ5TrZsByM38WVI92W3VFVBYblAmE3cODBLqQDB3LvU38dq2JY7m3paqZGPgxbXio4PVF0rqA7dAxgNBUE6fSr9Cz6xk6FsRWLvUNhpzN3M+nU35uxlCBl+3CqatLoS+BlASAQttJ+KwuPSlSpreE4YuurWLdqheYpLfeE84800JzEvXXT5K1FMk6GrQ1kArD33VMzaKB5C7NgAE8LbkVmI44Qt53zgToTNBtLbrHEwUn8KFyC3T6yEDphCtIfdTc0y/TEj06H8Oe1M3Kw5OaXikr0nXJqRNPcuw8gDkMtjSFfr24Mw7c1fnrDgrxldAHP6kMiS6V/bt6NRArEuU5R4b1UArwNT44AgXdU39QEDu5ib2DudSZSCbH7oypmXgO1v2D1u1kEGkfx5pEtGO9I6mY9qvQ8NWyjptTXC5dzoRwAhvrTfMt5WGVd0ldW8QA9YSz4wsQUp66EWzF0u2ymJC0xAYJihmipzjKsNUu59NC/WZJosDOsE2Ugr/mVms7e06etVVBfrso4GBecoVCnfgJCQeFx9MErx3JbCixEEfztHae
+ OC2ufZqN
+ /o0tPLCTsQl0XfhKJbRmOSGIYKgmyrrNXzFYBhXmu+XSNJy6Tyb4yOXNrKb/ztLWGOwztELFTyWp8AfAeVyUUU/DszEd6y5BCGPx3hOjZ7i8PBwkjv4jYl9c+iaofjGrCl3bqpHr0fDHfCEP7G9p9zk46ErTeYPAP/Qe82sR5Lpiq5M6zF2wonVhiNrirNzzPKEX5pPCBocb0svadu1BC0pcwXY0HWDuyYqBttHUYFlb84BQBvzW4x8c9aZWn5OPsugSwUQ1Gl4tpOoCyEiSnfcf8O1zoCon2nXv6/d1fa2j5rwHx39IWOpkWJgq81O79P/Q8fj0ib+Bl9Xi+FdjzitP7B5JkZqGrx8waSoMZEcSDjDPRurm/VPIhRJF32zARbXgmS8pmJ6j11ioatUqJkRrViA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,36 +84,8 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__pcpu_map_pages() clears the PTEs it installed when it fails, so
-pcpu_map_pages() only has to tear down the CPUs it mapped before
-the failing one.
+Looks good:
 
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Signed-off-by: Hao Ge <hao.ge@linux.dev>
----
- mm/percpu-vm.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/mm/percpu-vm.c b/mm/percpu-vm.c
-index 509d8901835c..59d3a336a6bd 100644
---- a/mm/percpu-vm.c
-+++ b/mm/percpu-vm.c
-@@ -252,10 +252,11 @@ static int pcpu_map_pages(struct pcpu_chunk *chunk, struct page **pages,
- 	return 0;
- err:
- 	for_each_possible_cpu(tcpu) {
--		__pcpu_unmap_pages(pcpu_chunk_addr(chunk, tcpu, page_start),
--				   page_end - page_start);
-+		/* The failing CPU's partial mapping undoes itself */
- 		if (tcpu == cpu)
- 			break;
-+		__pcpu_unmap_pages(pcpu_chunk_addr(chunk, tcpu, page_start),
-+				   page_end - page_start);
- 	}
- 	pcpu_post_unmap_tlb_flush(chunk, page_start, page_end);
- 	return err;
--- 
-2.25.1
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
 
