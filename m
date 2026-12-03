@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F6A2606A322
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28167606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 01:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ANT68Qg9
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gB0Khucd
 Received: by kanga.kvack.org (Postfix)
-	id 7CF846B05BC; Wed,  2 Dec 2026 20:22:48 -0500 (EST)
+	id 86BD76B05BE; Wed,  2 Dec 2026 20:22:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7813F6B05BD; Wed,  2 Dec 2026 20:22:48 -0500 (EST)
+	id 81C486B05BF; Wed,  2 Dec 2026 20:22:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6BD7F6B05BE; Wed,  2 Dec 2026 20:22:48 -0500 (EST)
+	id 6E41C6B05C0; Wed,  2 Dec 2026 20:22:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4A33E6B05BC
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:22:48 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C2E84120565
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:47 +0000 (UTC)
-X-FDA: 85500922374.08.4ADC698
-Received: from mta1.migadu.com (out-227.mta1.migadu.com [95.215.58.227])
-	by imf29.hostedemail.com (Postfix) with ESMTP id A7FFF120005
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:45 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ANT68Qg9;
+	by kanga.kvack.org (Postfix) with ESMTP id 475FB6B05BE
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 20:22:49 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D6A60120565
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:48 +0000 (UTC)
+X-FDA: 85500922416.04.CE78AC6
+Received: from mta0.migadu.com (out-40.mta0.migadu.com [91.218.175.40])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 032FE4000B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 01:22:46 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gB0Khucd;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf29.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.227 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
+	spf=pass (imf12.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.40 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796260965;
-	b=6aAgiZx6tOcq87z0e/X/71od/u/I0gkLEbKpI8n00gj11YTeUeUberQIdsMgREsiztpraT
-	4UTqueJjqUxcxAqFHMT+QlTAjnZ+SQoO251VhVmNCIYoxOCORCcjVwrzXzNv3pu0qwDzhP
-	LtFKuemlrZmiwrHByyG0YIzuuv56pBA=
+	t=1796260967;
+	b=lTzuJmAYpVSJ0kLgL1LYhHLHZvGwcFgZmwnewAJX03D6FcNEqkR/sjwAqXx87VJxf/1rKj
+	G/u9tjLuJavP2i/itn+qlD5OhQKjj9849Ye3IUcSzz6AF/3higYvBMIRb3Lrc7bif8fY64
+	Dp0aPptGFORhhoY8L80VeD019F3dm9s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796260965;
+	s=arc-20220608; t=1796260967;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=juRoO4KdDZY8uowwCwEFu5vAa8buEud3XY5PWZABU8E=;
-	b=R+rhQVQ/6YboAFJ6TpFv24hbdF4gDlAGkefEanJ4IGzu1qFj3jMD8XfU/t0CDrbv99Nqic
-	Mp8msxG4adQ6o7VtB+9lel0nJ2lKIW9WoWgmbS/xCtT7mB0slNPexCtBJti+lCY57olrG3
-	zuiAhe/Z7zRThhFrm2KiFYBZo7QTj4k=
+	bh=8tDi55ZatBNy6y7uRs0D0Mp3BkGdscQ04TS+rXz3+dE=;
+	b=O457gty7ryxzkvxo5cMKidUejHTxWWLB5ovwAUjMCoy/e20BnayoobBkVZKPUmJGKiMPHh
+	eh5+ewrOuVEHo9PIaF2g6UTSU86QztomG6lRcGujQFX/zRw4Ns9RX4nkjaSiTCG+gIJkxC
+	x5Fm90GEOlTRXvwCkLV4I4tTPqLQEqw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ANT68Qg9;
+	imf12.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gB0Khucd;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf29.hostedemail.com: domain of ye.liu@linux.dev designates 95.215.58.227 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
+	spf=pass (imf12.hostedemail.com: domain of ye.liu@linux.dev designates 91.218.175.40 as permitted sender) smtp.mailfrom=ye.liu@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=n20E6gRkPUqdi1pE+MtIAEM60JtPQKcstE+PqCEj64o=;
+DKIM-Signature: a=rsa-sha256; bh=GYfadkBUH36c0WOd7RK5Y84A/3OVSteXizwxQ4kXrvg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796260964; v=1; x=1796865764;
- b=ANT68Qg96TQsX00BCFLMi9ZtPFGRl0nSZ3/vhxU7QHP7Yiq+9YTqZQTjSSujGP7IpbyJVW5c
- rb4Pmv2b69EJ0ZBcQ3DcZvTD9hsiFelVn/VIz2w9fpVReWTAOCjtrUaYFUSfILEY193kYRfsTP8
- fcQnboEF4i7tcDayH+BhT7k0=
+ t=1796260965; v=1; x=1796865765;
+ b=gB0Khucd1Q0hZscnqNPOcvi/Xid/gU3tens6sOG5HeYAzQG5w39gi2YCzha9YskQPKbDIJkc
+ C66QcSU62czQlQMijSoYs1et9JUPGKvpfH5ZxKXvDwXtafYrtTtHcQCPRRDidpkYOzf6EYhS1R8
+ mootll4TQClN/MQnov6bwZNI=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id d13f6b7b3e612822;
-	Thu, 03 Dec 2026 01:22:44 +0000
-X-Mizu-Trace-ID: d13f6b7b3e612822
+Received: by smtp.migadu.com with ESMTPS id a2171d73c6718741;
+	Thu, 03 Dec 2026 01:22:45 +0000
+X-Mizu-Trace-ID: a2171d73c6718741
 X-Migadu-Flow: FLOW_OUT
 From: Ye Liu <ye.liu@linux.dev>
-Date: Thu, 03 Dec 2026 09:22:17 +0800
-Subject: [PATCH 6/8] mm/vmalloc: report node count when falling back to a
- single node
+Date: Thu, 03 Dec 2026 09:22:18 +0800
+Subject: [PATCH 7/8] mm/vmalloc: drop the double negation in
+ vmap_insert_free_area()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-vmalloc_cleanup_1-v1-6-6ebde19040f4@linux.dev>
+Message-Id: <20261203-vmalloc_cleanup_1-v1-7-6ebde19040f4@linux.dev>
 References: <20261203-vmalloc_cleanup_1-v1-0-6ebde19040f4@linux.dev>
 In-Reply-To: <20261203-vmalloc_cleanup_1-v1-0-6ebde19040f4@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -75,18 +75,18 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, Ye Liu <ye.liu@linux.dev>, 
  Ye Liu <liuye@kylinos.cn>
 X-Mailer: b4 0.14.3
-X-Rspamd-Server: rspam07
-X-Rspamd-Queue-Id: A7FFF120005
+X-Stat-Signature: i7u3cid85kqpfskm9oas6qk5fdhr8szj
+X-Rspamd-Queue-Id: 032FE4000B
+X-Rspamd-Server: rspam05
+X-Rspam-User:
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: orf6n6peonyjdo14bp3r3fqstwz6q4ru
-X-Rspam-User:
-X-HE-Tag: 1796260965-777720
-X-HE-Meta: U2FsdGVkX182DhV9sLefPLvwzr1O0M8iZyCbEcuegRVcRxM/CQM4jiYw0pvnOtVx/7ZBK7J+sGnBU1NrqB0SZFovt9ljAY25YIOJ6i6f8MzAJ5eiCk4ZeumtNbBDia328DIGOCyTSJmXm3UNsCbVcGvMXElT/X92wmwwddqEeAMko8opcNERrgkOR+6MmV0dGdpJNwbm0TmWvlcle51roch6KNqHo6Q4GAI8K1dZw7JewnrT9sOu55w6GaniED9MdGLrr1l6DvD1tVwLDV5TdJS/vv2opSxTQm3boIKFi0VAbRKKDMou4Hq65YG5f3qLHQAgb8+3M4DLzewerMXRQ3cgafMfAwI4N+Xel2pyAeCbEnCxWV7WkY30fcaitT8RoVrOJWTwaww0cgtqPXC8dyLESWbTcYu+kcN6eV6J0wrJHOcB/3UePIw3C5cQaJJSGl1RF3JyMlTPHZER1Y9xeDScNBgAu6HqhXiTct+5DfCfnOI6MP1YsmHLmJ3mbbES31AtWw8Ssaj1MSHL5//w3nXENQS/6xsYTlmucu16gSNEGn4rsCMqas6lIVerCGuLqNb9/v7c4/mBf3EAe4j1DofPMt70MJIlmYs7tGV2ccaWIHt+68G973jWfHu67yr9VKVq84Kfjz23rhkdu+4hm8eyKx2F74zIre5CoakEW5L6dJDlZuhAitvovFDc330P5mdeUayn+dmzhGtFrV8f7AAasDpiWVshXqmzg4dJNkqZNSVk849EDgVGJ1H12h3UbKd78qTAGIX2bFzDQB378IhCJNOcH/scCL7crmXkt8uvQ0KAOsKFybDXG78GsBXXDK46LrL2IiVa/01xT3eO9DnFkl3Qr6EWiKGxib+DLchbPuCuRijuQU+tMXYJ4Ml0aw39qID4xrlPfSv9u2As0LvgHbPfaroOPi2NWVYPO12B2a1G04aBYAARaoJfzu9JYTkHPMlFYqTexYeTeZ+
- +vSEq5jm
- Yq6l+ehOLCqKcZDTEpSm0sUUcV5Tg7mHk2UquYBkWoTGnBjpK3I+HmFA2QpYJ8ueStJrCeugB2cDqnB50olmAlGOwkZOdNlex4GHtqrH9biIpuGnR9hkGaZ5yUmaC1/OTN8ajbg4xpM5woq+dQgqLCSLziwVLXsCi8QaI5QfNqYD4tItlWLBMBLSqHFr9clOu0Go4rfIwOmeQjrtfgQZCLq4F1Sgfy5LTyOWbh9QIDRxBq202s1cZgTxXInnbItJ1A9YXvtD5xYgHL8zed7YFhnL6sNXU7pRz3VgHIVanC1X3Id/2+JvcIZ4RMXr7nn/eX8GBkEJ9Cpeu4FNMk7Cs44l4uCe29esN5r+b7kn5it8Qlllup+5wUUcY33mG6eOez/1Dp8jnzbxIH7gm5d0NT9ZULsbG6V6xFqID6Lu6tgq2K9MTLI8Wp7PS1ah0mJc1N8vLypVw+ReiEmP5RMKK7rrv1D/wIPWLXKTX
+X-HE-Tag: 1796260966-995637
+X-HE-Meta: U2FsdGVkX18LAMg+3GOjQZ4IV7SBusQzchYdh+6gmvs8Zt/BvKm+VPpijVAWMBm83uaBRMJOtXQGCy+UxgE8E5tr9gAwIl7KFjj+32+z7ouysX7YYeneuVt5HgR2mcXPrps0vb5uqbpaSfAMvKYsEHOeK0HQt2J9QqIveOeOIMZcSX+39K6kK5IqAtRPMnomX3Wm8Jc0/bh6t1jxyuj2XR+dt6vbYGaDshCfHKJySklCDqodKzCZyanPb0w7Hym4davHw/hEkP/iushX3vLKMTP/P7qicg1grsCLTbBc6HFlHs0mjp0apfE+M+d9DF5rJV/151wDgsZyN/rNSMglszvrsRs44zIvKMN1pitgmpYbiNfgH6rit2GpwPHc0PslpYMVL/zN1WXdmcTusf9GMBuQFN76kAbDoOxiVyUg/ZLPWfjFFc4tAuaKRfIs5piHcuhNQHisBLa0sojEbqzlCMNcHBLxjHpMjxmWbEl/f7NyAvbjYM4ORX9YSCAJyLpBrU2N1jRITnGzqPiRzbWm6tZ9gZHE9MgIIZxRc18rjqYoK/Earh1aIDLEBGy3IoH7lcaxx5TVxLYKvmyps9Eso7om/rYlQBm4mwdzBFlwl5dTh23yu3GGFtDRwvR+mhb7rzJk/2q6l6W3g9s1GReEernBMomXsEjnNigVqeH7Hv8cJjnrMEk628Wl7dbCe9hYQMXGXw6XmYYk7+OCEnVfYiL2IoK26reeZqOr6cwTjHNoZwADaUS5tMVx5TYBa52ia4nYksg5JDBfIraps/TiNusgZv7pI4kp/pd3Ry5hC2ONvKtLw5tIG7cS7rVLPaB/WdYMIDD1DH0GjWuYsVJRfeeH76iYMiy2k9mToTZV8tumJw0r3zr4e+teB5RL730ho71A2boh4PR/Z3g3V8eMi/XlTz9WXbQnuJUcXQAb7epgUkXrhHbBDyn3FDl/zuUjHuwDoJPWdP3iYmj/CRE
+ ZCA3DNo0
+ pqrbyntnXkQC9SrHlVaH9x0A0e6ef+0IOlt/73LmJBe4sQsAW18437PYR+cluhZ109+ksMVgO0z0ETG7/8rW7ICXg34P29lD7iJgMvQ1+WM41bHsoYYzooHjeouy9Pr8WmMMMOLPTHzso0aasXD77euhl73a/a+bfFJIat12pa5KbeZJKfH7QhSj3TK1cgPlfZkG89hMNTahVqL28OfYNjNyvRAj8x5ST6vkwjX+NwwhW98hf0h/hGMCk/XFXrSjNLOs7O6IENYJVnn3FORTpUQH8QeGr9ODHygu0wdEvyB3G+DakEPAMcRVhXWD5ZMYwlTTNdfyEk+7jxITCoBWGXBe6y02ZGWSviGRu2x8AtqR4NqGNFHXBVVvdAwzCls7t9iR55vMeYyiDdsjCTz0gwoKemaIBbzu4U4lLgjfAuBJgVpyCbPkWwvhuFptQsF0hsLWDs1WakHY8lLAdpQlQmYvkUqMubPKUQk7X3SlG8GXbs4Ku7OQlIEbl+A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,29 +97,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ye Liu <liuye@kylinos.cn>
 
-When the multi-node array allocation fails, vmap_init_nodes() falls back
-to a single vmap node.  Report the requested node count and the fallback,
-and downgrade the message from error to warning since the kernel
-continues to function normally.
+Invert the WARN_ON_ONCE() check and return early to avoid the double
+negation.  No functional change.
 
 Signed-off-by: Ye Liu <liuye@kylinos.cn>
 ---
- mm/vmalloc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/vmalloc.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index e24d04d2f4a0..03cce37466d1 100644
+index 03cce37466d1..66206de44267 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -5701,7 +5701,7 @@ static void vmap_init_nodes(void)
- 			nr_vmap_nodes = n;
- 			vmap_nodes = vn;
- 		} else {
--			pr_err("Failed to allocate an array. Disable a node layer\n");
-+			pr_warn("Failed to allocate %d vmap nodes, falling back to one node\n", n);
- 		}
- 	}
- #endif
+@@ -5638,13 +5638,14 @@ static void __init vmap_insert_free_area(unsigned long start, unsigned long end)
+ {
+ 	struct vmap_area *free = kmem_cache_zalloc(vmap_area_cachep, GFP_NOWAIT);
+ 
+-	if (!WARN_ON_ONCE(!free)) {
+-		free->va_start = start;
+-		free->va_end = end;
+-		insert_vmap_area_augment(free, NULL,
+-					 &free_vmap_area_root,
+-					 &free_vmap_area_list);
+-	}
++	if (WARN_ON_ONCE(!free))
++		return;
++
++	free->va_start = start;
++	free->va_end = end;
++	insert_vmap_area_augment(free, NULL,
++				 &free_vmap_area_root,
++				 &free_vmap_area_list);
+ }
+ 
+ static void __init vmap_init_free_space(void)
 
 -- 
 2.25.1
