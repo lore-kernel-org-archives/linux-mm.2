@@ -1,137 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5681606A32F
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 04:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D87CA606A322
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 04:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Js8RMM9S
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cLL6GfpC
 Received: by kanga.kvack.org (Postfix)
-	id 5E3416B00EF; Wed,  2 Dec 2026 23:00:16 -0500 (EST)
+	id 004E76B05B2; Wed,  2 Dec 2026 23:09:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 593FA6B05B1; Wed,  2 Dec 2026 23:00:16 -0500 (EST)
+	id F1EAC6B05B3; Wed,  2 Dec 2026 23:09:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 45BE86B05B2; Wed,  2 Dec 2026 23:00:16 -0500 (EST)
+	id E0DDD6B05B4; Wed,  2 Dec 2026 23:09:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0BCA26B00EF
-	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:00:15 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4997F1A0569
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:00:15 +0000 (UTC)
-X-FDA: 85501319190.19.905631B
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 8650D180010
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:00:13 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Js8RMM9S;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 74.125.227.132 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7551B6B05B2
+	for <linux-mm@kvack.org>; Wed,  2 Dec 2026 23:09:31 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 056BD14059A
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:09:30 +0000 (UTC)
+X-FDA: 85501342542.02.4F7D88B
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 1642340006
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 04:09:26 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cLL6GfpC;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf07.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.110 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796270413;
-	b=VM2AAUrIrCb8NFK4vkKfoUQUyF2TaiYoXRXswPCKCk26Wf11Akpovqptx0wOeRu5BaN24x
-	PV+wJzcf69BrGmfKjH2E64aN164g8p6ztZ8s7K4BZ5giEIG71IqqnSH6LQ4YzduHdym6AW
-	vsJlPqvAt4rTGLLb4PAwWDNxY44ChNI=
+	t=1796270969;
+	b=rtoCqyNgEiN2bHxKCYZdJY+kbpfyz88sPJ8mfFxIY4r8BkmynXLvxS7uxd5Ov9OP398hlm
+	/rdEgH0UYJN+wdPubro/gTf3bzbrMJCER9NeNHGDu2deHyHxL21acH9ZtYSyqT1wK3msIn
+	rGIORoX+WWCYdaC6rzNZ+DyTj4f5U2k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796270413;
+	s=arc-20220608; t=1796270969;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=xCsr1kNUTGEtgs8f6RPspEANwfl+aCSCdNE2NR6lb6M=;
-	b=dAyR/m6ANMsnDoMw9RJpl2cByb4vvR2N4GKzT3I1rSN1016InCcov/MnB5KgoL14TGzQeX
-	5CvKsul0hisULJequtCkMGz5Hs4/Fgob6Ib7cIMir8LL290MmKhMCBsJJ9gYn/KmmY9LDs
-	aKEB62LBDyZoCdwgBR/W05h0UfVejtQ=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
+	b=A2aedBohubGXlRfYSjFzDlaVu6qLPx5X2OOJv22/tNPs3T/+fB8om0cnCBfVaBQnZCQ880
+	tgpY4OhBCyQC4QSCNbnBbhZ1LMQ4S5j8SkBxLsXRwp2RZjJMCWA0jvrpXP5r6v+Wid3RYB
+	hadtSWhaDTlPR/q3raEWbK8l2NiaL60=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Js8RMM9S;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 74.125.227.132 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f0640cb381so8459725ad.0
-        for <linux-mm@kvack.org>; Wed, 02 Dec 2026 20:00:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796270412; x=1796875212; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xCsr1kNUTGEtgs8f6RPspEANwfl+aCSCdNE2NR6lb6M=;
-        b=Js8RMM9S6N/52PoS2INi28ITiNrSPUX734zXayo+AuPzMNs2LnKgzM95QY24tn5ps9
-         +/eNERJoSy3YXyy7VOozI9Te4pUy+hJLnkQNHQWEHLxFeaY57z2gOXnyAyggz/oGMhCg
-         ByjvkJUB7wlJO9/kxWEbOF4s56rBdityAkwuTGJCUZqA968vEH2Js+DfXADk0lzjg3DJ
-         BQxovBd5SQvKBh94DU9LolanUcv7jj1W1itmLMg9peeXDA5K1ZQrQ4jJAylDkdFPbD/P
-         72m6En9OY06W44LUgJ9nzNU/VLLbFtissRHbiChs84+raXlyqwzbzUY09D1HC1W9JcTF
-         IaIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796270412; x=1796875212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xCsr1kNUTGEtgs8f6RPspEANwfl+aCSCdNE2NR6lb6M=;
-        b=yXqavzJWf5WyPd4gQivMMMT6d4efiza+wAlQK2yjZSVL779kCvnqL3qpn+2imw0hrO
-         ILL/82AnWVsZeri6LnP6Ky3pR7BoXFE7Xo3phtwNdtazj45BeaQNc/p9f+/luDUS+Ddv
-         3ItQOmcrtLTyV3c1BilumdgilNxiNtTqEI1hvHKtigG4nFeSCCff3wWayT1YT/yGVc/7
-         M3SuSTr0mJ2ygYevNuNnrxc7xL2RFJNp2uatgDdAwWB2fwhTj8oAbVIZXQB1BSVht8qa
-         C5KuW8AgIBV1gGxLo8Cnz/AW9a1zn3oM+43ODNc06IzdhuoSfayPr9iFGcBS2KrHojlH
-         fybA==
-X-Forwarded-Encrypted: i=1; AL+hErErn1wwmYWMWx4PP3Y3NUq/KG4pg+5/aWn5hfyfW7hkmbQPMxmWlXZTLsMIH3P5MggqRJDnYFekLg==@kvack.org
-X-Gm-Message-State: APuU4Z9VLJwY/HGK2I/oWsyevg6lgdKDWD8o0EKfxQjhyo3gBKrrR1iw
-	SQx9JemAuS3c2EuHdpJ2iFCwsi6wYSIoQjyqcxK7zembk9OFTri0743f
-X-Gm-Gg: AZFdTZdCdRewHe9603ACE8qEMQIgFieDWinirHGZW+H6I2zldUvQKhEDBfK9iboVRWB
-	Zra70rtt6RQkwh1shnPDO3PdC9uTdaI0aTedjUfRGJTc/2IcBWyX+/wZYyHMMWrfVu9EMNZ408i
-	XSDNDkwhvQzQukJPoUYukgNrosoShcf5vKy2sY4r0O8Y0kjLsu12J0tf6XVoptyxQzBjPhzCarr
-	IPxBKDxAYU8ZfEbp/EimpQdIlrwhwTbxKwRXfbFspb4vDvVzN2PhL5Gh/+9+lrP8lDFL3/uSHZH
-	Nx7wlRWT3J+KWd8nlg5XTaH2Qra+dj+QOMaidVE4eNrgvfnymEJJyZ/poFvNi+w6cn1/Qv+aDVr
-	PgZE+8h3NFqv8SQdLk5Urytuhl8SW7HSms/cumhhEW3nuErlyXljha2x0ruV2yqpH9kJLi6U+u6
-	T2crxAXZNZHm5k686WgHfD0MYpkE2sjOPsGWc8SGn/sK07dl0GVA/cC2gChntbvLmFLS5W9kgn0
-	/gVd3Wd+1V37Z29zlrIp4NEFwbKJKhl0lGzCAowNh+33PW3m+bEa2V79Ebp4VGZOXxJ5CqXacko
-	eybOlfZmIx43k6rXOaTndgBQCl/sqPOgyVZFA21d46H9D1KyWrgi3DOIuCYO1AmQ79tBGqqUBCT
-	4D6X4pYmq
-X-Received: by 2002:a17:90b:2543:b0:3b4:33a:4cf6 with SMTP id 98e67ed59e1d1-3b5ce28fa6emr1106400a91.4.1796270412225;
-        Wed, 02 Dec 2026 20:00:12 -0800 (PST)
-Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea770asm23649704a12.3.2026.12.02.20.00.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 20:00:11 -0800 (PST)
-From: Chuanhua Han <hanchuanhua802@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-mm@kvack.org,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Chuanhua Han <hanchuanhua802@gmail.com>,
-	Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: [PATCH v2] mm/mglru: fix the outdated can_swap field of the aging command
-Date: Thu,  3 Dec 2026 12:00:03 +0800
-Message-Id: <20261203040003.16978-1-hanchuanhua802@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	imf07.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=cLL6GfpC;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf07.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.110 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796270963; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=sD65MF3b+hxskOA8sNoFPmhA817VXnXd0E8vGdRB/oE=;
+	b=cLL6GfpCBnUa6yO98lJnbfcF/TpYcGZDzBZQQdqcShtO4JihHvPBFBSRbywFWN6Bnd5P33m1c5Apx+9gwa9czbnoHxfpPs2VPUVImHHmfc56PzZVa2LIqLZe5gEujB1Nuiyj6cG57WjnMWmW7dHxF6Ni3P51+6TTTW5bSYf7GOA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGCph30_1796270960;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGCph30_1796270960 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 12:09:21 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
+ <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
+ Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
+ Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
+ Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
+ <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
+ <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
+ <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
+ <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
+ while the node has room
+In-Reply-To: <20261202150538.294531-6-joshua.hahnjy@gmail.com> (Joshua Hahn's
+	message of "Wed, 2 Dec 2026 07:28:52 -0800")
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+	<20261130215258.2202513-3-joshua.hahnjy@gmail.com>
+	<87qzg1yv12.fsf@DESKTOP-5N7EMDA>
+	<20261201155714.294531-1-joshua.hahnjy@gmail.com>
+	<87fqwgzau0.fsf@DESKTOP-5N7EMDA>
+	<20261202150538.294531-6-joshua.hahnjy@gmail.com>
+Date: Thu, 03 Dec 2026 12:09:20 +0800
+Message-ID: <871p7zxaxb.fsf@DESKTOP-5N7EMDA>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: xhs5ymhjyftme3reebbx564kqrr9by9q
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 8650D180010
+Content-Type: text/plain; charset=ascii
+X-Stat-Signature: kmh5wqfqiytcso4imxt6p5dunndxaz5t
+X-Rspamd-Queue-Id: 1642340006
 X-Rspam-User:
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796270413-429195
-X-HE-Meta: U2FsdGVkX1+yDJl3bwgszgu9i2H6C/9QOhB3IZxFbLpMlqcmlfwcvSrPmC0AzvIv9injoBk4fA9N8q1Wq1GKErRPXM0y4Z+MHymF3Dyhb8f4FeECLl51SPECDojI2muXUS+dLfs9GQaU5ox7io48r+yxhCTfaOGROEPHKxInC0PeqM5b5GPuQ3XjSWQrLYOTse4w8j5DYTNXFkwchn5KqpAYWZsYKp+MGzpD8NEwjCjWGoMZ7KWZ6ceGx8V6xxMV4rSDatLzKj0XJtP0le5fJbroPitJA2fTAUwlIUViKkj18+jcJYtH7lhMKPG4sFca42CGxcoEav0xwvLVX/Utg0dfLDl59QxUbr+7HcjgVq0CDYhN7yk7GELTvwL31qhu6rtMMcJAGTksg3DNIDYhi5PwwZsda04iEAPCWbM7Z1fPJwE2TWwXnYWR5j9WAkvhfMfFS2/pw9qypGKFfUrGCrZ9aTLjyKRsYzmbOyK3aQQ11XDdmOvIJz6IO8QyxhJhQTjNEuSv/FWNZsyzcxQbZddtXab8ClUPM4+TJoDdGNe8oCqY93/iFSkIA/YHNQ3iTOBKdNxEPiuqRX7jWXs5AfxREN9kMW9F7+x4hCOXFKHgsOpDRpQDmB0M5DnEemdKsxBQwK+VBli2F0zlKwul5pRDb7cEDYAbQ9vC5loxSArXhT5yd7T6JNsglT9+BdW7pu2LOw33xfhMFDJ/I9uArc0vZlERcd0zxQvN+ixuK+nQ9xcUhLFjRUCyxwrTauuXqETQrb4Hk4mn4MqYlfZrcdn+fvm1YtJ1nOHRyR+lgg80eRW2nx2F/9Y+7jbzW8wSV+65gTPNdZj8oenr+UAS0wy4F2lO+QtIpNTdhFkwuHlIhudoeAU3mvqvUjzbbbQQaHYGK5YJjZZ77mdHsCr4/usS1sqxQdWq3E/z6nmRMp4RYVd6f/q+Ni81zZrr9sR8RsJNacB4yGRyS1OcpF4
- PhV14K86
- le1Sj3rXhPVjsD4cU2M4FCu79FpcfeADmVbrEHc0rVrIt5hNmbhvkov0Ijczwsuev14YTE2RAdrakeoumtPk/IBEyGXatAFrm0aAXrwG2om4vhks0lO1rstX7FS6XOFLMlF0GkhX7dtojVOL7cDwl+M5NsuR9KU3lQ9sYlXzSY6i3jRmQ1TP80L4GHsY3RCofilD1r1aOE/L+sXpVg18UwmWklnr44UpC3xgBmIoSiVYO7nR7La7cNyFMVCY36sYuatme7R/FNCxb/UoZKB8XAHvjkRH6qhPJ5TKjHHeV82Qgp6+nah76SfDepbT/lWqW4288Q9b5fe6NIGVEOGGHUkO79mj2JLp5YLWPcSuUPsRQafjpLFVA6112JRl5z/QQ/DtFcMxDkD3SO5na85NrDE4PFT7as4mdjATQ8WlPYIrhe1UN9Cjn3gUYh4LAtxpDQomVu2NY5ZVbqb/qcTSSZnKNC4py7BygYC79zO5ywzktOep8ifk3lcVFsChBSLLyFaXjqcU5NhreWvPjqqCms18DLqDB7a2O+v60+lQy1+NFmf/viRcSvdkY9UwqtpnWyIuncY2bgrbzdHA27BieJfFF+saSQfBYWETbAeCw3BzzZ26Z1utG6/c64mAEsNWcr9VEM+KCH3+GPev0jHTEAeMISDmF/g07G2zrjCcB8Mgq6vsUkuSiJwHxQUhh5oX6Mbhnd+nFcLKqPXpqImyxxhTTbYwhwpyiLAqd+8CfUxE92+TKsKXF1/qzC7PfLCAjmJ5k
+X-Rspamd-Server: rspam01
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796270966-893864
+X-HE-Meta: U2FsdGVkX197dJ74PrCDkA7z4Zp8HLin+GNzMQU7Ynobt2zioTJPOHsNM1z6JpaWL7m8vYRH4nboH+4Up76QqhOzfwLut1zOv+m/65vkGZUGGxJhb1ly0HodHuLdv3BP+A2gWiWxovRlymaVulhu8rINQ0hnbTB18VlSyv89fPjaeQrCEiK+HkswVs4UkhqeKUyl5TNYr/WHcrs18rRiUi1vENNOa9h6iLCDOojrk8iPwRGG8nsUNrZEwSJ/UPWsFu+aZIUe/49W+kH0U77nw5QkWHzvDQKkhI8xP4ThaaoD3WLG+8aTbSp+zvMW90eOvFvBlBNu6S3EnCOXtjAsDCj/Tu4C14ZjHSpPJhawUgnOCTAeKz4MvyX3XZJLgGb6BUH4ErES2l7hzYOWZ+jgeSmLVov2u/3Me20ldg1hAD8Gx17dxpr4TXXIZmCulcrkK2LhvhpkrLdW3K/O8Rca4pfz/2UlS4dhJeIqCakF8asDWrneYck7yWBuSEy9EdGt4thbX8YBJOVE7wuGViDERBor/pV/F+S45GcQBdlDdNwngb5Z64cNVkAjxl/4VVy12SWkfrr+1eEUKV/L9+Tb/id9qjHrEKFgT1USu2H2QXc+PFTr6QpKLM60AFwdxhU4RCsUy4JWCg8pyeSDEWL3wtSnyhQYYk6h9aQzPfNfvOPTp/Wk3j7iE7pcduXohttqY4wpNCgBJsjRcdkheNrBzJ6wf5DQe+ycB6Nxk+gyPCHJeBwWcxPoyylnoZ1z2h3XNZzUJj57+uHsmU1hOWJGkeiBsE3fjf+eKO4S+w0/KrkOqSW5wuzoWgVRP59J72clhq7qjBUb8+d2xWCSK5SSBugue5aCVkXYSCH/b5ggfIIMMQA830/OIlRgxk8O3cpKhK9yeLXLTmxFmXs+xYQaT5AxY4r5X8mT+dtiEiFaL21GuNWthQ2FlS9eS5CVLY3/En6RJLcMyZtCJg/HHX6
+ v0bq5SJr
+ Lg5JBLMU85rZ2n6OoRAtSyT3YqKGTvYlFGowDrxioQhaLERa4KYBbRZY0PTNgmVaS/3zaKRTSvFlTwLr7qZ+i2j0aMNUMZYmnLpaGceLFHi+acsfYbqNWh4PfW8zxX34VemrpXThI28hIPBtyqpEBDKji+9PodbI2J/Ox6n/nx3ZJdEJOOvlKE6MO3/TxgZ+qeoCz8JpslZf+2ZcUfIybEYDvlNMtixHqoKzWb7YQvEKvV46eYqx7N/CspeQIYUWEOLwp6GDcJUQdu3SzuwMCDNGQ0X/9u37V1vjEtcWp+eFNdHJ3IfalKlT5/FKGSH3QmhSwp6DTcf/36mhqRsaPWnI4gLh7CO6GHmHuRzRrFuIvJ5WvVd6MpuylWhvYfRFIUmeEhHG0MaTwhgFvSutbpm0+2PkN4iXgd11XEd5sfaZpmRpHFrFNg7ebicLRHFqxUpH7
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,53 +103,96 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chuanhua Han <hanchuanhua@xiaomi.com>
+Joshua Hahn <joshua.hahnjy@gmail.com> writes:
 
-The fourth field of the aging command in /sys/kernel/debug/lru_gen is
-documented as can_swap, but lru_gen_seq_write() parses it as a
-swappiness value, the same as for the eviction command.
-Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
-anonymous memory only") added "max" to this field, but documented it
-only for eviction.
+> On Wed, Dec 02, 2026 at 10:16:07AM +0800, Huang, Ying wrote:
+>> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+>> 
+>> > On Tue, Dec 01, 2026 at 09:45:13PM +0800, Huang, Ying wrote:
+>> >> Hi, Joshua,
+>> >> 
+>> >> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+>> >> 
+>> >> > When a memcg hits a memory limit, reclaim demotes folios from toptier
+>> >> > nodes and only swaps out the ones it fails to demote. Demoted folios
+>> >> > stay charged, so it does not bring the memcg closer to the limit.
+>> >> > It still counts towards reclaim progress though:
+>> >> > - try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
+>> >> >   pages are not swapped out.
+>> >> > - try_charge_memcg(): Demoted pages count towards progress, so retries
+>> >> >   are not used up.
+>> >> >
+>> >> > When toptier nodes have room, this is the undercommit case that commit
+>> >> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
+>> >> > describes at the end. A memcg at its limit keeps demoting its own memory
+>> >> > to the lower tier with no bound, as long as demotion target nodes have
+>> >> > capacity to take the demotions. This leads to memcg-limit bound
+>> >> > workloads on otherwise empty machines to run mostly out of the lower
+>> >> > tier. If NUMA balancing tiering mode is on, the demotions constantly
+>> >> > churn against promotion that then brings those pages back to DRAM.
+>> >> >
+>> >> > This has been observed in Meta production workloads, where we see
+>> >> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
+>> >> > continuously being hammered while DRAM still has 60% of its memory free.
+>> >> >
+>> >> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
+>> >> > node that pgdat_free_space_enough() considers to have enough room, as
+>> >> > long as memcg can swap. This is the same check that promotion makes
+>> >> > to determine when the toptier is full.
+>> >
+>> > [... snip ...]
+>> >
+>> >> > +	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
+>> >> > +	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
+>> >> > +	    pgdat_free_space_enough(pgdat))
+>> >
+>> > Hi Ying, I hope you have been doing well, thanks a lot for taking a
+>> > look at the patch!
+>> >
+>> >> pgdat_free_space_enough() is much larger than WMARK_PROMO.  Is it better
+>> >> to use a watermark that is closer to it?
+>> >
+>> > Yeah, that's a good point. Thinking about it again, I guess space_enough
+>> > is only the ratelimiting threshold, so it wouldn't make much heuristic
+>> > sense here anyways. Maybe pgdat_balanced() is a better fit here? Then
+>> > this check here will be in agreement with kswapd.
+>> 
+>> I'm not sure whether it's good to use pgdat_balanced() directly.  Could
+>> we use a simplified version with just some extra free space to deal with
+>> stats drift?
+>
+> I think you could have an iterator that just checks the usage against
+> the promo watermark, maybe like:
+>
+> for (zone) {
+> 	if (!managed_zone(zone))
+> 		continue;
+> 	if (zone_watemark_ok(zone, 0, promo_wmark_pages(zone),
+> 	                     ZONE_MOVABLE, 0))
+> 		return true;
+> }
+>
+> As for if we need the extra free space I'm not really sure. It would be
+> there to prevent an accidental demotion skip, but given that the drift
+> can be at most 125 pages per cpu, I'm not sure if it's big enough to
+> cause too much concern? Also I think this would push the error in the
+> other direction where we demote when we have enough room.
+>
+> I don't feel particularly strongly about this, just wanted to think out
+> loud. FWIW I think migrate_balanced_pgdat() does something similar.
+> If you think this will be a concern, I'd be happy to just change that
+> watermark check above to promo + step.
 
-For aging, the value decides which VMAs the page table walk scans: 0
-skips anon and shmem VMAs, "max" skips file VMAs other than shmem, and
-any value in [1, 200] scans both. Document the field as swappiness.
+[snip]
 
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+IIUC, if memory usage < DRAM size, we want reclaiming; if memory usage >
+DRAM + CXL size, we want demotion to create DRAM -> CXL -> swap memory
+hotness tiers.  And we demote in between as well.
+
+If so, I think it's better to use WMARK_PROMO + drift margin, to avoid
+missing the second situation.
+
 ---
-v1 -> v2:
- - Reword the subject to make it clear this is a doc fix (Barry)
- - Say "VMAs" instead of "pages" and mention shmem VMAs (Barry)
- - Fix the From/Signed-off-by mismatch (Barry)
- - Drop the test notes (Barry)
-v1: https://lore.kernel.org/linux-mm/20261202121419.4026587-1-hanchuanhua@xiaomi.com/
-
- Documentation/admin-guide/mm/multigen_lru.rst | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index 9cb54b4ff5d9..7c2c6af61fe0 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -122,10 +122,13 @@ the former is the largest and that of the latter is the smallest.
- Users can write the following command to ``lru_gen`` to create a new
- generation ``max_gen_nr+1``:
- 
--    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
-+    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
- 
--``can_swap`` defaults to the swap setting and, if it is set to ``1``,
--it forces the scan of anon pages when swap is off, and vice versa.
-+``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
-+and the valid range is [0-200, max]. If it is set to ``0``, the page
-+table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
-+file VMAs other than shmem; otherwise, it scans both. For any nonzero
-+value, anon and shmem VMAs are scanned even when swap is off.
- ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
- employs heuristics to reduce the overhead, which is likely to reduce
- the coverage as well.
--- 
-2.34.1
-
+Best Regards,
+Huang, Ying
 
