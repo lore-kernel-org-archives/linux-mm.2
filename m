@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E7E3606A332
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B7CE606A32C
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 20:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQuuWLJh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baecji9h
 Received: by kanga.kvack.org (Postfix)
-	id C2EC96B05C0; Thu,  3 Dec 2026 15:18:53 -0500 (EST)
+	id 2B9426B05B2; Thu,  3 Dec 2026 15:19:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C09F46B05C1; Thu,  3 Dec 2026 15:18:53 -0500 (EST)
+	id 290FC6B05BC; Thu,  3 Dec 2026 15:19:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B434D6B05C2; Thu,  3 Dec 2026 15:18:53 -0500 (EST)
+	id 1CE896B05C2; Thu,  3 Dec 2026 15:19:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 987C56B05C0
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:18:53 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 306B140154
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:18:53 +0000 (UTC)
-X-FDA: 85503785346.19.4DDC026
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id EA2086B05B2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 15:19:05 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7CC7F16015B
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:19:05 +0000 (UTC)
+X-FDA: 85503785850.09.DDE980D
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 76F071C0009
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:18:51 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bQuuWLJh;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sergeh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sergeh@kernel.org
+	by imf22.hostedemail.com (Postfix) with ESMTP id C5367C000E
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:19:03 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=baecji9h;
+	spf=pass (imf22.hostedemail.com: domain of sergeh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sergeh@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796329131;
-	b=1bScTFIAPhgHzz7JPcB5eiuPbq1yGtXhdnZY4PCxk70jv5ynqH7pkYc5qhUCiqDl6e4KT6
-	ILrj4DW196wKcvmfx5fgvbMz4AkaSTOf9xEZqCRzLmNyQXhK5vjqgyV/0RZ9k5rCAFCddH
-	rHQLiHmUMfsgKj7nH7TYFsGYIo8IUaM=
+	t=1796329143;
+	b=lDIk4zoeBMu9sq2dEEtj5+WZqZmpdsy4AzFo45oYDvX3OQPZTwNobFDyuGBC6mHkxxFtDJ
+	d35XKLt/G1IQh9lFA3isGxLh6qd7/zWJe8JiABfFCDJxj2HINkBXoyvF9p8eZEY8Ekcpat
+	MEyXZm1D0PelMeOWqSGqnrwWDKHz00I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796329131;
+	s=arc-20220608; t=1796329143;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=t+Ows3bx4igATbcJEp0UKfaQiPHimffY9W1IILYhWCg=;
-	b=VD3wA/lu3bl9yTHmXGQ3x5wEAhwUrjr1lGq6RrxZ63Qm4Atd74muY5iqEoh5id0esMoTT0
-	LBkcbr4pkxoyItIHq0sJhEOWyTGIe2HkA05Enq5VW3n/q/5WWnkcc6wljYjKUCo6+K5dwi
-	V7Ta1MgHRpQcI/XGO0VM/x1qmXKgDqc=
+	bh=J+bzAD4hskaID6bG/zxYp4tBEohXDQOMTPO2ke6mB6U=;
+	b=OVnGg+9PFSr/8lfwS97zlJVcQrUqCxY8EFooy+7EFnFuVlsN+ttEXVTHWEHwaGa93u1qUR
+	VbjGoX92VxgQzAls+bNsXK7ftJ3JuiMQsY5CKomKXIz5XCZZy/8u6p5w9uf7wqX6ct2my1
+	xDZVSUPgCKijuwb5+w+tRTXfyMqFq4A=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bQuuWLJh;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf18.hostedemail.com: domain of sergeh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sergeh@kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=baecji9h;
+	spf=pass (imf22.hostedemail.com: domain of sergeh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sergeh@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0FC3F60F27;
-	Thu,  3 Dec 2026 20:18:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D0A1F000C2;
-	Thu,  3 Dec 2026 20:18:49 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5D5606181C;
+	Thu,  3 Dec 2026 20:19:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E2A41F000CE;
+	Thu,  3 Dec 2026 20:19:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329130;
-	bh=t+Ows3bx4igATbcJEp0UKfaQiPHimffY9W1IILYhWCg=;
+	s=k20260515; t=1796329143;
+	bh=J+bzAD4hskaID6bG/zxYp4tBEohXDQOMTPO2ke6mB6U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bQuuWLJh5K63am/9TU+rH71qocPPOonOe9Fp8ZIpI2HmBgP36rZ3Xc+0y6u8GcdmL
-	 gMQVMS47Abnpygy1FXOmOs7klHuJ8RRaAdZ1XHQXqIu0o8W7V/QlWt72makDrrW46G
-	 7JkbjvYdo9HKz4e3+IH9U1y+fF0tWLUSPGGrY/F05Cp4sF3Jp8iBeq9w+PEkTcDuKg
-	 5r4QKw3PpSaQVX0HzVu2za4NVICqD/Lm8NwFCnCHrGrnp6rr+mV/+Bw8mcZ3bQF3M9
-	 6vg41XkadMt/zS6GIB7EbukC3Pr3N2P8bNyvVu9QsjeTo81wCdxTFk3qC3nrtyWn+0
-	 ySFKviY0T7jJQ==
-Date: Thu, 3 Dec 2026 14:18:42 -0600
+	b=baecji9hyl0aU0EfM82Z/3L3X7oOv9SU09cpqEJLsH2ZYFiWhTlRPmBv64EM4Unwu
+	 j+WnbfgJxAPOm72TsQKgULVmAj6YNybA4G5c3twnm2BJWvIO195yt0feKGJT+jypzZ
+	 Bdc+m2z/8w+ewBwGMmloa7QrR5xUm+ASYwAEsrx3ziAXr0vpL7J/X9cZN+EmECEFNn
+	 pewtaWV9oxfKtnPgnAZ2hwdWJUJlcGuaX7dmXzKlcmUmklE+DiOGREfnGG0l+Juaak
+	 bMr/N6Fl1AKm4YXqtiLMqW2uH01rM2YpvUaVfAfFMR7/9jNkIlZreU6+3SHmdvsjFe
+	 T2yVx1CfmkMRQ==
+Date: Thu, 3 Dec 2026 14:18:58 -0600
 From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
 To: Christian Brauner <brauner@kernel.org>
 Cc: Jann Horn <jannh@google.com>,
@@ -72,28 +72,28 @@ Cc: Jann Horn <jannh@google.com>,
 	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
 	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH RFC 03/19] perf: copy counter values after dropping
- ctx->mutex
-Message-ID: <axHOohXLX5a_Ubup@shallyn-amd>
+Subject: Re: [PATCH RFC 04/19] perf: copy ioctl arguments without ctx->mutex
+ held
+Message-ID: <axHOsq0ohP5JnXEP@shallyn-amd>
 References: <20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org>
- <20261124-work-exec-update_lock-v1-3-e489035395b8@kernel.org>
+ <20261124-work-exec-update_lock-v1-4-e489035395b8@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124-work-exec-update_lock-v1-3-e489035395b8@kernel.org>
-X-Rspamd-Queue-Id: 76F071C0009
+In-Reply-To: <20261124-work-exec-update_lock-v1-4-e489035395b8@kernel.org>
+X-Rspamd-Queue-Id: C5367C000E
+X-Rspamd-Server: rspam03
+X-Stat-Signature: mefah7d31qfcw6591d7n9ea6d393s48u
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 9ge9ygmr8hqqh6in6zpjet8cryitgq5n
-X-Rspamd-Server: rspam07
 X-Rspam-User:
-X-HE-Tag: 1796329131-378295
-X-HE-Meta: U2FsdGVkX18N8qIIT+cVkS/1O6MCNwKvfubm4YL72g/h6IBwRQ6rMC5BK4onfIyNpTu4mPwaIyn84jCHMNtGM9g4GCSmXCHTap/XS34wTLgYwYUH5uVr9wYAZfbzemZxa22fBbuEpSE73GNhf3ZX2rkt4uWul5uSIhb6ILT9mJYTp3ln9wLuFYoanbggNFxoICTJKp40evBAL6lzrVeHws+HLU9o25eiypf9dS35gk1aSbHZj3xZQyUQIS1JQikjwnTboOmZ4BJfuFwoYi5dSv5fQhXEf+vyZu/T+MwkUeZFrKABh/i06agQahi84Gsz65/z7u+yGzTdYisJCR+LXjZx05iz4299Lhpg97r1wJPQRhXNqHrBro9zGi9dnjELFBkfxnzjslarFVJzvR2ApOHrKBlJh5wLKyC/jFqMPnhl0brZBCzQA8IhFrs+OwMYBlxnEbYXVFwzDWBCRei6YcQ1wOtkD+1l7f7IaEFeHLemu4gJS2TBKU1sTGPN4IaYNTGsn33yIW3vPmqimarZuiC1yzv3yjKJz/aZE7/mFvSiMXF6J1oMZcwnHmyKQMg4hz1U9lP9S+e73ZlCoyS/PuxUI5uQ8bhKJk+9QP03mxd8lyF2LH6RdTByOB2SHlNdlo5qAzGs4ZaAqOe25xTlQibBJ2SW/iqYwLDslZ/gVXBGDzw5gz67x+2vY0wt6ZoCH5t5haJIFpaYAeFSeqJ7gmS4e6F5z+LxPONNvm5et0vqqU6gHmWVDj7lkWq0o88zRJHZ1MwfYOPlfn2TOdBIVhW9+7GqD+RCYWzVHYkh6Wbk6UgBLgpc3uIbWwTH0D2KwiaHute2H3XCDSX7XzJW5Hw6lbF/d40WHuXp4p8t3sXM0aRuaHBrd0sCHy9854JZt4FGWbUik+EaLcnNSI7hj82Yz7CHhnRSaVo+jp6PiV3lI1LsUlpfGNsHpdrjT410rSCfhUkQVQlEi2CFlXK
- zHyKYL44
- jVJzuYProVT09rw18zuAIClAHyBQ/wbjdAyeTiUVTbxYGckHB2BE9/pL9GEuNZYl/6SQg64xA+BmZ26buwuQISAat6764MKJRXF8S+RknCOnzoDFE362V/RH2ZPf79gvPf3sSEEIzC1EC2+wI7w/YYN7y91U9kHVOvHKgUdh2QmjFnjWRYFjZsvh/rUhPxO8++496NUIHkQZcqjBBsA1l43VmpZr+Mew9MhkD6KOgfIEIuJf2htK/8w5VTLGOkEkWtFG47a3popYV0RYuNHzQ9Fy9EfyypQQGRYag81V8EQUoDHmRRRMBduLhsdNHSMB6p79ACPFiu2MuM9xwfYEBroLP1AYTbXraZK+mz9KoP6khKDxOzCcydks/nfloP95xz5LHSVH2CfWM8Ap/8zHElGUz0JEbjYfp/jR3cOfyfESkrdYpPhG5zUA6A3r8AvtmTroyvNn5I2y5yPzNLjIVOlTgtVviJJ9IFCmVa38yKkC/rp8EGo9HsJ5KZIXq0Xd3KNbRDZD0BzbaljAsFbBhrH/tKw==
+X-HE-Tag: 1796329143-449101
+X-HE-Meta: U2FsdGVkX1+BQAAEdRrgKJcxMUiF+eYNDnjvqqcyjhfTtH3XWjr/kLpfm8vdIh2E29dIwS0aceRV4ceDJ3upIqo4OyvS2URVFX3yt0j2ODieGAUFyOUVHO+Bn3qfZM1l8cth26IaUfiN1vUYtfQpbun2tSpA8/pqOR2bR0KkpO6CIjtAFeXHNPOZNXiX+FwpA7xUZLrmSd+MRLfQCUR58JWjLHzs9eyRhgtrQrBbvbipUSvnOuU1p8KBjoEztKb+HpZRLSuFPXdcyonPaY6Bj/yJjHJKTxghB6X/vcfsFDfaeqR7d7pKL2yfanJrN59eSbX6sBJQg63bdGJvECaIlQTPYbuhCQPvr5uDC0hHYZ2JheZE2/ISLtTDKMPLxlPLUojc++LYjuY+QPjht58NaBcyae6pRkStu1gmsGrV0vn3wDLWSC0E1fptptBw06QjEpavqx1sHxRu7vE6yQzDf5iZoJfNg//lqjg1OIhvbEAfY+uYu/lGEGptq5uTsRo0Oru7Ohc4j5SQEWsBkZnf2nb7PuKxZX9tQ5Q9lswNb2Vi8qEPIP/YXcHtQ3z8cBSO6FfbH3C0LgH2isNDbC5bWV4RL68rCJ8TfOfN+6emagXW4RqKlSOSG5x0hScKWgJzdeqKBqIPTc4vABuzurMsMAgMeBLas+6EO0Z5D19t9iuo3Fw42GfZurFbkwO8uFVcY+oUYwYHvs+WLJtVkXMjvp8sN69ORGvx4lMBOmvpyVJU0+bRZEH7/PKfFttI9tBdWTVanEQKyi96sj9zlnlKtXapTNY8vHGnVYcXDWUTrgMP0RnsaNLecnOT/Zff8XiYYKYqiTdW/XCPYyf9RHKo4IscyHXLEVE7gGZ/S2odhEA4EYIoo7ezY89t++BzilaPgOMX+QvMp2SCQ43T84Z1qig8h1PGTY6P8DIgbpsjz44I/ZFRwwOcVuInUPSQAVcdeRqfOjrrykhhb4U+QGW
+ 9CBjqaSN
+ Uo4ygkP2SpxLPBMdd/ftzStvzC42y6PgK/nGFwHzyHzDDcJr/X7nol8t3/fsB451V2ottmkKz5me+1o7ItzgRVOEnWJP3H0qBKNhsQ/2Pf3DhnUJ33zEJREVCJjUTmEeYmlqfOWldbiPVkcWCHgxEmS1tk2G4iSY349F2dqCiWLtbHKED648+koLdgrkQ53H5aLb+0ILx/Rw491/ynwKwecWrkUvozL8mRvnt530yIa2+0FJrqgaHd1Uy6D55iolP9Q8b9e+dROuAPmw5pTu5gT70w9wxi27eKIoSitOpV8mKwu6ppPq7ICG/keQY+gBaWHGuNN8K2C9X8W3wMritNOHfcz16mcS0IUNFbDGREJUAoN77QyhsIe5xEEuFT2xZ8yaoRCdfyc0UGifeHuOl+/Wvlc9ie77/VUY3GOJq8wfw6y/WTYIesqedo731L/RG7KH1JQiMCi/jko9jCZLnKf0CNc6MXKFO/O1jIc4rcu1CxuNdnn47qDBDfQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,66 +102,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 11:58:26PM +0100, Christian Brauner wrote:
-> perf_read() copies the values to userspace with the mutex of the
-> event's context held. If that faults the mutex is held for as long as
-> the fault takes. With a buffer in a mapping of a file on a FUSE
-> filesystem or in a range registered with userfaultfd it's the caller who
-> decides how long that is:
+On Tue, Nov 24, 2026 at 11:58:27PM +0100, Christian Brauner wrote:
+> perf_ioctl() calls _perf_ioctl() with the mutex of the event's context
+> held and a number of commands access userspace from there:
 > 
->   locks held by perf-reader/212:
+> - PERF_EVENT_IOC_PERIOD copies the period from userspace.
+> 
+> - PERF_EVENT_IOC_ID copies the id to userspace.
+> 
+> - PERF_EVENT_IOC_SET_FILTER copies the filter string from userspace.
+> 
+> - PERF_EVENT_IOC_QUERY_BPF copies the query from userspace and the ids
+>   of the programs back.
+> 
+> - PERF_EVENT_IOC_MODIFY_ATTRIBUTES copies the attributes from userspace.
+> 
+> This is the same problem as for read(). If one of them faults the mutex
+> is held for as long as the fault takes and an exec of the task the event
+> counts for hangs with exec_update_lock held:
+> 
+>   locks held by perf-ioctl/217:
 >    #0: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_ctx_lock_nested+0x18f/0x360
-> 
-> Since commit 2e498d0a74e5 ("perf: Add support for event removal on
-> exec") perf_event_exec() takes that mutex whenever the task has a perf
-> context. And begin_new_exec() calls it with exec_update_lock held. So an
-> exec of the task the event counts for hangs past the point of no return
-> until the fault is resolved. It can't be killed either:
-> 
->   locks held by exec-task/211:
+>   locks held by exec-task/216:
 >    #0: (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb7/0x1400
 >    #1: (&sig->exec_update_lock){++++}-{4:4}, at: begin_new_exec+0xa4b/0x2df0
 >    #2: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_exec+0x17e/0xe40
+>   locks held by stat-reader/218:
+>    #0: (&p->lock){+.+.}-{4:4}, at: seq_read_iter+0xc5/0x1280
+>    #1: (&sig->exec_update_lock){++++}-{4:4}, at: do_task_stat+0x13b/0x2870
 > 
->   task:exec-task       state:D pid:211
->   Call Trace:
->    __schedule+0x1691/0x4b00
->    schedule+0xe0/0x2e0
->    schedule_preempt_disabled+0x11/0x20
->    __mutex_lock+0x6d7/0x2700
->    perf_event_exec+0x17e/0xe40
->    begin_new_exec+0x1c1e/0x2df0
->    load_elf_binary+0x340/0x4af0
->    bprm_execve+0x772/0x1400
->    do_execveat_common.isra.0+0x3d9/0x540
->    __x64_sys_execve+0x8c/0xc0
->    do_syscall_64+0x110/0x600
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> Copy what comes from userspace before the mutex is taken and what goes
+> to userspace after it has been dropped.
 > 
-> And everyone who needs the exec_update_lock of the task waits with it.
-> Since commit 6650527444da ("proc: protect ptrace_may_access() with
-> exec_update_lock (part 1)") that includes a read of /proc/<pid>/stat:
-> 
->   task:stat-reader     state:D pid:214
->   Call Trace:
->    __schedule+0x1691/0x4b00
->    schedule+0xe0/0x2e0
->    schedule_preempt_disabled+0x11/0x20
->    rwsem_down_read_slowpath+0x5cc/0x10c0
->    down_read_killable+0xf1/0x5f0
->    do_task_stat+0x13b/0x2870
->    proc_single_show+0x110/0x1d0
->    seq_read_iter+0x2e4/0x1280
->    seq_read+0x29b/0x550
->    vfs_read+0x171/0xb20
->    ksys_read+0x111/0x250
->    do_syscall_64+0x110/0x600
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> 
-> The values are gathered in a kernel buffer anyway. So hand that buffer
-> to perf_read() and copy it out after the mutex has been dropped. What a
-> read returns goes into a struct on the stack of perf_read() that the
-> helpers fill in.
+> PERF_EVENT_IOC_QUERY_BPF doesn't need the mutex. The programs of a
+> tracepoint are protected by bpf_event_mutex. So call
+> perf_event_query_prog_array() before the mutex is taken.
 > 
 > Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
 > Cc: stable@vger.kernel.org
@@ -170,118 +145,174 @@ On Tue, Nov 24, 2026 at 11:58:26PM +0100, Christian Brauner wrote:
 Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 
 > ---
->  kernel/events/core.c | 43 +++++++++++++++++++++++++------------------
->  1 file changed, 25 insertions(+), 18 deletions(-)
+>  kernel/events/core.c | 93 ++++++++++++++++++++++++++++++++--------------------
+>  1 file changed, 57 insertions(+), 36 deletions(-)
 > 
 > diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index e870f12c3ad81..f00eeded212c4 100644
+> index f00eeded212c4..5f648e00ae661 100644
 > --- a/kernel/events/core.c
 > +++ b/kernel/events/core.c
-> @@ -6188,8 +6188,15 @@ static int __perf_read_group_add(struct perf_event *leader,
->  	return ret;
->  }
+> @@ -6635,14 +6635,25 @@ static inline bool is_perf_file(struct fd f)
 >  
-> -static int perf_read_group(struct perf_event *event,
-> -				   u64 read_format, char __user *buf)
-> +/* What a read of an event returns, filled in with ctx->mutex held. */
-> +struct perf_read_buf {
-> +	size_t	count;		/* room in the buffer of the reader */
-> +	u64	values[5];	/* a single event */
-> +	u64	*group_values;	/* PERF_FORMAT_GROUP, allocated */
+>  static int perf_event_set_output(struct perf_event *event,
+>  				 struct perf_event *output_event);
+> -static int perf_event_set_filter(struct perf_event *event, void __user *arg);
+> +static int perf_event_set_filter(struct perf_event *event, char *filter_str);
+>  static int perf_copy_attr(struct perf_event_attr __user *uattr,
+>  			  struct perf_event_attr *attr);
+>  static int __perf_event_set_bpf_prog(struct perf_event *event,
+>  				     struct bpf_prog *prog,
+>  				     u64 bpf_cookie);
+>  
+> -static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned long arg)
+> +/*
+> + * What perf_ioctl() copies from userspace before it takes ctx->mutex and
+> + * what it copies back once it dropped it.
+> + */
+> +struct perf_ioctl_data {
+> +	u64			value;
+> +	char			*filter;
+> +	struct perf_event_attr	attr;
 > +};
 > +
-> +static int perf_read_group(struct perf_event *event, u64 read_format,
-> +			   struct perf_read_buf *rb)
+> +static long _perf_ioctl(struct perf_event *event, unsigned int cmd,
+> +			unsigned long arg, struct perf_ioctl_data *data)
 >  {
->  	struct perf_event *leader = event->group_leader, *child;
->  	struct perf_event_context *ctx = leader->ctx;
-> @@ -6218,23 +6225,20 @@ static int perf_read_group(struct perf_event *event,
+>  	void (*func)(struct perf_event *);
+>  	u32 flags = arg;
+> @@ -6665,22 +6676,11 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
+>  		return _perf_event_refresh(event, arg);
 >  
->  	mutex_unlock(&leader->child_mutex);
+>  	case PERF_EVENT_IOC_PERIOD:
+> -	{
+> -		u64 value;
+> +		return _perf_event_period(event, data->value);
 >  
-> -	ret = event->read_size;
-> -	if (copy_to_user(buf, values, event->read_size))
-> -		ret = -EFAULT;
-> -	goto out;
-> +	rb->group_values = values;
-> +	return event->read_size;
->  
->  unlock:
->  	mutex_unlock(&leader->child_mutex);
-> -out:
->  	kfree(values);
->  	return ret;
->  }
->  
-> -static int perf_read_one(struct perf_event *event,
-> -				 u64 read_format, char __user *buf)
-> +static int perf_read_one(struct perf_event *event, u64 read_format,
-> +			 struct perf_read_buf *rb)
->  {
->  	u64 enabled, running;
-> -	u64 values[5];
-> +	u64 *values = rb->values;
->  	int n = 0;
->  
->  	values[n++] = __perf_event_read_value(event, &enabled, &running);
-> @@ -6247,9 +6251,6 @@ static int perf_read_one(struct perf_event *event,
->  	if (read_format & PERF_FORMAT_LOST)
->  		values[n++] = atomic64_read(&event->lost_samples);
->  
-> -	if (copy_to_user(buf, values, n * sizeof(u64)))
-> -		return -EFAULT;
+> -		if (copy_from_user(&value, (u64 __user *)arg, sizeof(value)))
+> -			return -EFAULT;
 > -
->  	return n * sizeof(u64);
->  }
->  
-> @@ -6270,7 +6271,7 @@ static bool is_event_hup(struct perf_event *event)
->   * Read the performance event - simple non blocking version for now
->   */
->  static ssize_t
-> -__perf_read(struct perf_event *event, char __user *buf, size_t count)
-> +__perf_read(struct perf_event *event, struct perf_read_buf *rb)
->  {
->  	u64 read_format = event->attr.read_format;
->  	int ret;
-> @@ -6283,14 +6284,14 @@ __perf_read(struct perf_event *event, char __user *buf, size_t count)
->  	if (event->state == PERF_EVENT_STATE_ERROR)
+> -		return _perf_event_period(event, value);
+> -	}
+>  	case PERF_EVENT_IOC_ID:
+> -	{
+> -		u64 id = primary_event_id(event);
+> -
+> -		if (copy_to_user((void __user *)arg, &id, sizeof(id)))
+> -			return -EFAULT;
+> +		data->value = primary_event_id(event);
 >  		return 0;
+> -	}
 >  
-> -	if (count < event->read_size)
-> +	if (rb->count < event->read_size)
->  		return -ENOSPC;
+>  	case PERF_EVENT_IOC_SET_OUTPUT:
+>  	{
+> @@ -6695,7 +6695,7 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
+>  	}
 >  
->  	WARN_ON_ONCE(event->ctx->parent_ctx);
->  	if (read_format & PERF_FORMAT_GROUP)
-> -		ret = perf_read_group(event, read_format, buf);
-> +		ret = perf_read_group(event, read_format, rb);
->  	else
-> -		ret = perf_read_one(event, read_format, buf);
-> +		ret = perf_read_one(event, read_format, rb);
+>  	case PERF_EVENT_IOC_SET_FILTER:
+> -		return perf_event_set_filter(event, (void __user *)arg);
+> +		return perf_event_set_filter(event, data->filter);
 >  
->  	return ret;
->  }
-> @@ -6299,6 +6300,7 @@ static ssize_t
->  perf_read(struct file *file, char __user *buf, size_t count, loff_t *ppos)
+>  	case PERF_EVENT_IOC_SET_BPF:
+>  	{
+> @@ -6729,19 +6729,9 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
+>  		return 0;
+>  	}
+>  
+> -	case PERF_EVENT_IOC_QUERY_BPF:
+> -		return perf_event_query_prog_array(event, (void __user *)arg);
+> -
+> -	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES: {
+> -		struct perf_event_attr new_attr;
+> -		int err = perf_copy_attr((struct perf_event_attr __user *)arg,
+> -					 &new_attr);
+> +	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES:
+> +		return perf_event_modify_attr(event, &data->attr);
+>  
+> -		if (err)
+> -			return err;
+> -
+> -		return perf_event_modify_attr(event,  &new_attr);
+> -	}
+>  	default:
+>  		return -ENOTTY;
+>  	}
+> @@ -6758,6 +6748,7 @@ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 >  {
 >  	struct perf_event *event = file->private_data;
-> +	struct perf_read_buf rb = { .count = count };
 >  	struct perf_event_context *ctx;
->  	int ret;
+> +	struct perf_ioctl_data data;
+>  	long ret;
 >  
-> @@ -6307,9 +6309,14 @@ perf_read(struct file *file, char __user *buf, size_t count, loff_t *ppos)
+>  	/* Treat ioctl like writes as it is likely a mutating operation. */
+> @@ -6765,10 +6756,46 @@ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+>  	if (ret)
 >  		return ret;
 >  
+> +	/*
+> +	 * A copy from or to userspace can sleep in a page fault. Don't hold
+> +	 * ctx->mutex for it.
+> +	 */
+> +	data.filter = NULL;
+> +	switch (cmd) {
+> +	case PERF_EVENT_IOC_PERIOD:
+> +		if (copy_from_user(&data.value, (u64 __user *)arg,
+> +				   sizeof(data.value)))
+> +			return -EFAULT;
+> +		break;
+> +
+> +	case PERF_EVENT_IOC_SET_FILTER:
+> +		data.filter = strndup_user((void __user *)arg, PAGE_SIZE);
+> +		if (IS_ERR(data.filter))
+> +			return PTR_ERR(data.filter);
+> +		break;
+> +
+> +	case PERF_EVENT_IOC_QUERY_BPF:
+> +		/* Looks at the tracepoint's programs under bpf_event_mutex. */
+> +		return perf_event_query_prog_array(event, (void __user *)arg);
+> +
+> +	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES:
+> +		ret = perf_copy_attr((struct perf_event_attr __user *)arg,
+> +				     &data.attr);
+> +		if (ret)
+> +			return ret;
+> +		break;
+> +	}
+> +
 >  	ctx = perf_event_ctx_lock(event);
-> -	ret = __perf_read(event, buf, count);
-> +	ret = __perf_read(event, &rb);
+> -	ret = _perf_ioctl(event, cmd, arg);
+> +	ret = _perf_ioctl(event, cmd, arg, &data);
 >  	perf_event_ctx_unlock(event, ctx);
 >  
-> +	/* The copy can sleep in a page fault. Don't hold ctx->mutex for it. */
-> +	if (ret > 0 && copy_to_user(buf, rb.group_values ?: rb.values, ret))
-> +		ret = -EFAULT;
+> +	kfree(data.filter);
 > +
-> +	kfree(rb.group_values);
+> +	if (!ret && cmd == PERF_EVENT_IOC_ID &&
+> +	    copy_to_user((void __user *)arg, &data.value, sizeof(data.value)))
+> +		return -EFAULT;
+> +
+>  	return ret;
+>  }
+>  
+> @@ -12367,14 +12394,9 @@ perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
+>  	return ret;
+>  }
+>  
+> -static int perf_event_set_filter(struct perf_event *event, void __user *arg)
+> +static int perf_event_set_filter(struct perf_event *event, char *filter_str)
+>  {
+>  	int ret = -EINVAL;
+> -	char *filter_str;
+> -
+> -	filter_str = strndup_user(arg, PAGE_SIZE);
+> -	if (IS_ERR(filter_str))
+> -		return PTR_ERR(filter_str);
+>  
+>  #ifdef CONFIG_EVENT_TRACING
+>  	if (perf_event_is_tracing(event)) {
+> @@ -12399,7 +12421,6 @@ static int perf_event_set_filter(struct perf_event *event, void __user *arg)
+>  	if (has_addr_filter(event))
+>  		ret = perf_event_set_addr_filter(event, filter_str);
+>  
+> -	kfree(filter_str);
 >  	return ret;
 >  }
 >  
