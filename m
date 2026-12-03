@@ -1,109 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9682C606A32F
-	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC262606A32F
+	for <linux-mm@archiver.kernel.org>; Thu,  3 Dec 2026 16:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nN3Kd2ma
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faPMnIPJ
 Received: by kanga.kvack.org (Postfix)
-	id B4F506B00EF; Thu,  3 Dec 2026 11:17:00 -0500 (EST)
+	id BA1B96B05B5; Thu,  3 Dec 2026 11:18:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AFF266B05B5; Thu,  3 Dec 2026 11:17:00 -0500 (EST)
+	id B78D56B05B6; Thu,  3 Dec 2026 11:18:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A3D126B05B6; Thu,  3 Dec 2026 11:17:00 -0500 (EST)
+	id AB6596B05B7; Thu,  3 Dec 2026 11:18:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 813BF6B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:17:00 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2AA9940732
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:17:00 +0000 (UTC)
-X-FDA: 85503175800.17.96DFBB7
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7ADE56B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 11:18:35 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 084DCA8422
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:18:35 +0000 (UTC)
+X-FDA: 85503179790.01.8FE6F97
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 470FF120008
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:16:58 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nN3Kd2ma;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	by imf30.hostedemail.com (Postfix) with ESMTP id 1353E80011
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:18:32 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=faPMnIPJ;
+	spf=pass (imf30.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796314618;
-	b=5R6CneyBNx/dO6PmvPvzyubb5I8+kT1O/63E3I0OMtloqdUb+1UQbUGIbI6h5nXJNaHCA4
-	8cA6LEgazmCjrPSHUBt/eeeUUiM3MPPBtcwc5rDB86CRTiCOCkERKMmN6tZCAjn7IHuOUM
-	HFQU/Y9/ZacmzvlPGF/FuQLcjskCsYY=
+	t=1796314713;
+	b=uPUrhfPuwSY1MeaPOxIpDjUc8n8wN5WGF/huhSzUmw299cSlmabTomRZ6ns5vLS6FqVg7K
+	aykeO/3IOl/0zq/yyCSYWHW0vI7gdodoPqP/rVK8jt/JeXL9N/YM7g79RW3GWZcIkmgyDb
+	CazQRfji7tLWJzq7PZbOwV0xWSCf1Kk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796314618;
+	s=arc-20220608; t=1796314713;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8kRs3vOBww7LlV+r4DMamu/hsAohFm/EAmEgWaQSQkM=;
-	b=43mCe+31QQVDfDRt7QMDJmhMq6EZRU69KAM0Uksso3ouWLvZcL5fIhRZtWuUN8rgLJ79cw
-	F3r6anZ4pu7p2IbPR4wo7TiPvXcfrG8AaaFd81v4t8FfqWKBO+o54ahDtvLrIVKaqSfSqq
-	thtyQ17u+xDV+rYbXwSuL4YXE5f92d4=
+	bh=Y5cD5c49JXNOdmQrZWL83i/yofHGunHHqZ8uR0jd4mw=;
+	b=QB0CaAcb8bGy6Cn57ae2mgu239hOzKjF4eRJyI7lV5uaGZkWZ3pAggV9hS1nYaQTaUEjdr
+	MJSzGJBn2WdNnS0+y/smF4R7QVbE60TNufM8DJCnJDqvv4r9MRfyZrUFzZhWNQP6+hNPUj
+	QJrcI5aX7bWsNh+VtWuoCZGzQ1BDbk0=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nN3Kd2ma;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=faPMnIPJ;
+	spf=pass (imf30.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6ACB84029F
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:16:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326421F00925
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:16:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3899744FC2
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:18:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149151F00923
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 16:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314617;
-	bh=8kRs3vOBww7LlV+r4DMamu/hsAohFm/EAmEgWaQSQkM=;
+	s=k20260515; t=1796314712;
+	bh=Y5cD5c49JXNOdmQrZWL83i/yofHGunHHqZ8uR0jd4mw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nN3Kd2maxVBRqAhEcik1IvFmmkRbYVPyMojg7XA0wBCBycaxwFmiflKmZvD7GMKnD
-	 E+tlPLgkUARbU72yNuIZNfvUmwWxaCIKVXbw6qSiyeW/tLk9KoURR4pkgWLDe8puBK
-	 OgpYs9hJSOAB19NUzjCqftPIc6MSzA7tz43JFn+6zrKZXafP9PTqYdx/6/EipZVSkj
-	 UChXNKLD+rGRMhjt978XnxIgBIIBNwBT/4VhIjCoxj8kJrQ62eut3X01fn9gK4lIQZ
-	 aB3UL62aLLDMZt4x1UJISVCHHobAkb9wK2MrF2tHg0T+vyTFieeLvXTnTz0aoblHVG
-	 HEI8NujYctVJA==
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c525857cddcso3222166b.3
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 08:16:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEraht+Hn/usngQqHayKFyRLzTVuPMEITE8mSfbHrYLp6LzaKRbts1s/0USNcyWhdxCy3JsWMs5dA==@kvack.org
-X-Gm-Message-State: APuU4Z931dn4gFxvBqWtZgaT2uUTVsmFrskSyt4AUv9ZlJhSvSWoEXCq
-	oiBPhtLMLukifhXKABUc6EGY1rbdfpej7Ux27Jgs1o3luo7RyIR4+9/gypClaiu3ku4cMrAV+af
-	H2MWXpyGWzslgA+KUMg9mnQZTYH+Q+vY=
-X-Received: by 2002:a17:907:2d13:b0:c50:ca93:19a0 with SMTP id
- a640c23a62f3a-c513aab9bcemr3720607766b.40.1796314616097; Thu, 03 Dec 2026
- 08:16:56 -0800 (PST)
+	b=faPMnIPJ8LhQaQeFyJgCwcFq+Z4PyFV3w1r1PNoFK2vEG5xLs5MU6AMDviXtUageA
+	 L8Wpi6cQ2A9RHDCj18nUVOcKz3cEfRPZ6WqmIOyDGAbdlySaxztpKrDyM/XodXAjsb
+	 L1FVppi79uY8pJkJKSNBsBtkbIsc62hD2zR2Tg5XjB/bKr7yqKzUf83/Q2M8bnKY87
+	 gi6dgcxVU5C3bLOytkbwhVlpQO/vF3Ck6lS1JECr3NAp/XL09/eLSwLjFbF9Cn6TW3
+	 ZLoXPcaWaqzbvxbJzPoLhnpH/rOsV4H8rbHlfqQryWtbeTqFRyymz1bkUvnpg1zxd0
+	 uCYdvvHIfO6EA==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5118deebcfso5377766b.1
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 08:18:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHWId3jxbnth+XeNdAXHchhDhwB7a6pUxoI+xQbKKv6jjfPLBHwlCDhZrjM4eRYaItDTaEDeNraXw==@kvack.org
+X-Gm-Message-State: APuU4Z/pTS5HMEwkoi3Dr9Fw91e3ydJ5oQ00Y3Un6NICKQNIRWmuhsAm
+	YnQzU52kVw4FJ64C1v50m6LtXCBhx3oPleCXJii8IHvJIDBzWRh3HY89h+lBZnx48OyhzybaVGB
+	QTfERFGlvof/WIts+TTtUW8eysljEilM=
+X-Received: by 2002:a17:907:c07:b0:c50:c04d:cbb3 with SMTP id
+ a640c23a62f3a-c516adc890cmr3023850466b.0.1796314710933; Thu, 03 Dec 2026
+ 08:18:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
- <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
- <aw_SotsMY3wHiNcQ@google.com> <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
- <axDcRh5HUDWJQXfe@google.com> <CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com>
- <axDhwDyXvP7jRmoP@google.com> <axDknU_Jp0asc1nS@google.com>
- <18eda4bfd6c242a5.3137322e32332e3235332e313736.202733.0000sendgmr@google.com> <axD1mD2liCtT5rfN@google.com>
-In-Reply-To: <axD1mD2liCtT5rfN@google.com>
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CAKEwX=PmXNgxfaKSGD8NvpMx68pyvH5HU6cTKRKFXZh8nK6Yuw@mail.gmail.com>
+ <CAO9r8zPqGhpkwXaWj4Odxf0Pd4aLpMEyctnGqYLerVbyjHU6LQ@mail.gmail.com>
+ <CAKEwX=PPfqKKDFUPSoxEqnbjywCJzXdNzUS8HcC7PgYVsHtM7g@mail.gmail.com>
+ <CAO9r8zND4+r5WhixfvSfdYQ51GX+2m0G6E=e8Xf1nivvr91woQ@mail.gmail.com>
+ <CAEmasaV911ikTVF2Tx1y8Rkd1Ewk5v9o4gri5mB+dpJgahy6gg@mail.gmail.com>
+ <CAO9r8zNNUN7tCbD41i6pbuLG2zirD899Fyw8oFAdCWR4kb2JXQ@mail.gmail.com> <CAEmasaU5CaUS3KqrFoEekrk7EHch03HUXFp4UW5mmHVLTW1kxw@mail.gmail.com>
+In-Reply-To: <CAEmasaU5CaUS3KqrFoEekrk7EHch03HUXFp4UW5mmHVLTW1kxw@mail.gmail.com>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 3 Dec 2026 08:16:44 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com>
-X-Gm-Features: Aa3M54rZ3RYyPDguKZjyoziKykOXOSuZ5P5yoAySiSvTDNCWWQ4J5X44cp5KzXs
-Message-ID: <CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com>
-Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Chris Wiseman <chriswiseman@google.com>, Barry Song <baohua@kernel.org>, 
-	Nanzhe Zhao <nzzhao@126.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Minchan Kim <minchan@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
+Date: Thu, 3 Dec 2026 08:18:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOjJK7+bLOSddtaTLSzd4-SKUrmu4SG-gLuuZFZwcR+9A@mail.gmail.com>
+X-Gm-Features: Aa3M54oqML4gjHWL3RY51Kq4cYAZ7GCM3-7aJveiSdd_E4wtOymp4Z3PWNBVW2Q
+Message-ID: <CAO9r8zOjJK7+bLOSddtaTLSzd4-SKUrmu4SG-gLuuZFZwcR+9A@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Alexandre Ghiti <alexghiti@meta.com>
+Cc: Nhat Pham <nphamcs@gmail.com>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspam-User:
-X-Rspamd-Queue-Id: 470FF120008
-X-Stat-Signature: ny56wrd7nnwuhdygw979po6p9ju3oqjp
 X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796314618-271623
-X-HE-Meta: U2FsdGVkX19d7mvSF+UFDk802jRIBVrdM4pcVsP4rT1AIO92sYf2Jf6Ww4WVSsYA4nf3co+CDJzStI1py9HSf17DZPGjl9Jm1aEd9K9ZOJ2Q7yGgh729s7GQi6IQrWCX2Haxz35FQzWQ63yottkGn7RwJzt8SvSoliqobZ4iwi/cUH1UQlwjwxqcXJ9NckKnAGhqPwqcdnV9QslyvcB3jwX+NfL1zAfKC2w2cCdQbajTnqR4jkfYaALtvCVXcRjyvIef8DQ3R9q0SNWgNpVNmhHW1EGcfPFL0WPFsIQFX8jYCfOfTV66Bze/pYI2/qZVgkNFr29Iec3zMw0kQs+DYnld9iF+VXxhDEVbYg3+DvHfjajl42M+kBIbT0YEBAPKiU6cujcrHp6xb8tFmSFXKvySPvRW7/VF30QPPyv4GeYE4RrF8RQXc8VU1x+4QiLcdm9rMpryXBVPJQX4FfUMc4830lz9YihOMUa/XDv1qoG+oFDEGtClsUdTSs2c0YOBI5O2l3rM3H6iQRoYDfKx/pMrgq0tgVQeSLDCuDod4CDH9yrkmsXhVxz0ge/dVHsn6K0kvgjWs/mSEosrFeuyX2ZzdCVB6szkWvnJANFtsn9hJIMd/pPjVjnLCO72P+Wl4IXTrPATEVJhGWKGcQ2NIZ1AOsuDUpg04hmgvuwD50I5nfsRwiXS2Aq54iclUjFDfhwdFeSuJIXhWRA9fLf+rT9e99QY2fakqdl4dIlSh08Fne5wddbEv9fj5Rs2lVjqGfOgoJToDE6UHr1CmDSd+v+UbmmWKLi45f9TIOeJXI13B2vvn6BIuwvvfCkFbLf52P1t+GYtOEO/dwdqPkuvlotF3YAtrSChbQiymhWv0V/AW44ihnLzMlCJTXVP8dOs79qlBoUDOXASUGXSScpGSggpfO2F9ZuTsRtrdXv6vyAFAN6FdeDIcGTmBw+um6zENww6haDUee3sunoA0+B
- OkepOwrK
- C6ZraOY1qO1QDWGmtjsohmrTizCWyUb21VRdN2Kut8iq6gYXfGRCvm9SCjOb6zFJSRqrcXtqFFkDPeNFeqcnOgb1ZK6B/xL2qUMEFibG+1cbbQnfJpe33hcQJW5GI+mp2czH/SOPO0g7USr927epaHy8brnmrhxhffJjVFpcbjED+Dkle5SzuVwncZmc6aKL2KmNqC7Dw4yELtD+R1aVrSujnCPaC2WWE8lcxPLnm+wM2VTmyh2edva1oehcMkNPWUK/XzVqCiTzB/o4PM7eF2MNxTMCxDZ7PSazV8R8SdT1rYIFa0H0cwAt0t+W6xqpA/DreqDnd7bKKGN1FB/Fro03JKrW8pGUaehFHGT0ybePwO4KE8adgjOd0sMATe8dRX9e9XsHDgkjoNB6tzomNx/emSRozUKxVy/RAdB4rRa2+/uUsNkILlky1E9L4L5d7I4/hwPuQkJzKETXmKyC/G/u2NW4svlOoGw0m+ZI8QLkQozFOZ1xFmeiPdxaDUMea2oHUHuEU+nP9kFhsQ9azRzgLJT3zFWgO99uWYBKG6XMYNsZYHtt1prg5c86X5WNInP8/usCTJJnW6ADNW7iR1vcRYA==
+X-Stat-Signature: uxprdzpk4rqmru3u7q6y646tud8fxmog
+X-Rspamd-Server: rspam01
+X-Rspamd-Queue-Id: 1353E80011
+X-Rspam-User:
+X-HE-Tag: 1796314712-899090
+X-HE-Meta: U2FsdGVkX1+niXUhL5KiV7S0X3uOTp8l+DaK4ckNqUvvhgRisN1RX6a5UQOXuebY5iNmh7gT5yedLRE6TBKPQs8ppL1dh9qnWKtI1qWG++EZB/h7Jhwd8+KTKbyNc1XIwn4z8Me68wFCitKQqVtEar2Qd9LO/O6sIJYNecPJpRKJjuVIisFNVXWlt20Qba/LctQsHXzHeIpM9o6Nk6TLfidqZmuHJpYAIgW468OgqYp2W9GsZ4onAoJ+w4rQg5nkzsjODzfriQ0IPjzSC3iwTZd6Ytt672z+Xt9jcEYjHQ8UwOojqqcrbh3YoJcGMiOkEW8HC0KJdye2uB7flsMruMD6EvmFnqMHjrWmeQ44SIu8x82UvK70e22fqFurjUKGXMjSd/rToU2moaN6qSymtTnbXymrbSu6z+wXjx8cg44QRasxu+/8OntvXifjdQdhTzmhXNUt6kWl6jsUlzdOxRFZrRh8u5CYK0aUGyu3dS5ST9x3Dc8Xq0YTEDD2p5GfQYp2vncbDvvsIr9JdcnSQq5qt0xYDwYDBLIsrNnNlJrmwvmzBkdOekR4VWIQd6yGmhV49K3epQKSO57lmUKX2qUnd+gb+0rVFHELohwWHYgcomC2Se5yKyZL4I9edB6LxxiaaxJa50BIo3YBZsjms6nPQItR0sqN0EOWvmKf9R6T1159ZYWa8I1JBAxc7NSpq/OX5yUwSq9HGPBtqTiME3FZre6YSWd2HMNYQqNcHDptOAw3q6Ae5/oycyu7SkTu541yyDUqJ1Hqg77bcN+aKlwV/d30mVwjEkWbREBXiUweLh0KWc2AbfwFzGJ8rsGrSW+hQIjyZPDv1oK3O3CurOViUhiexOEyiY5gMJkxsmVFx3PI3iwYRBm0B3UQI35GTfd/JlNMSSiypudh2j2KbQogWzoXKJCPpU5f74Q35BlIzWqqD6qb/BEDvqdMqBzkhL2hDrvEr4D1+9fw+WQ
+ 4Z1JrYyG
+ 7e/6fiM3SgUFrGuC6c6QNSV6YozjwyhaR2u4It+B3vbHTS5RQu0nY2C0tYiL+FDSCbFItws5AHWV+UAiunMIGUPjz061pVlckhSrffrFCpuzMilOWKfKa/Iy+ZIMgnP9XvPFRRm4XdTNko5z8uxCkckDwhAtTdmB7OS1ZeZA6uu4NqFfpvNgmVXxRiRoG/NrhNlrhY2abg66ENxKHQgps6akm9F/njdMsRoDofh6fHPyUXoekc+T0if0HfgAUJmOHoxcIX60eafBf8JHv/q6HmFdmQa7zifR2XPpo6R9Drfl7kPf1s6xQt7i/uL+/XiC0kl8l/yCgS0npgXX6CR0Xm2Uv6+PHNY10+UM+R3TewjAvwTvci4R35EM4zhaAD0Yz1/TgMG8pEad3PEiJJgebxWNP3bkcokQbJTLEtuzYetxRR96Wscj2gXkZMNGyk6+0ePaWIAzHBw+VClZ+OsIGD4RCC8Yl75MuCo4YoAJsTSCVNsSqgzOQFnIe3aZaCKiFl+Ad
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,35 +119,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> > 3. The 10-second timer doesn't know about memory pressure, whereas the
-> > shrinker ran when reclaim wanted pages.  Not a blocker, just the first
-> > thing I'd watch if the Pixel numbers don't come back down.
+> > > > > > > >
+> > > > > > > > I wonder if both problems can be tackled at once if we handle this
+> > > > > > > > within the swap cache, and if the implementation would be simpler.
+> > > > > > >
+> > > > > > > Porting this solution to vswap kind of gives you the generic solution
+> > > > > > > that you're interested in.
+> > > > > > >
+> > > > > > > In vswap world, we add a per-swap-cluster array for the backend. So
+> > > > > > > instead of moving the shadow to the zswap tree during writeback, we
+> > > > > > > will move the shadow to that array instead (and everything else in
+> > > > > > > this patch series stay the same). That is plenty generic - it will
+> > > > > > > work for all form of backend transfer mechanisms that rely on swap
+> > > > > > > cache as the synchronization point.
+> > > > > > >
+> > > > > > > (I'm not sure if we'll have enough tags in 32 bit systems though -
+> > > > > > > might have to add a type field for that setup).
+> > > > > > >
+> > > > > > > So basically, this is another reason that you kind of need vswap for
+> > > > > > > efficient and sound backend transfer :)
+> > > > > >
+> > > > > > I agree that vswap provides a better place for this, but I honestly
+> > > > > > don't like shoving the shadow into the zswap entry in the meantime.
+> > > > > > Would this be cleaner / more generic if it's done within the
+> > > > > > swapcache? We can always move it to vswap later as needed.
+> > > > >
+> > > > > What do you mean by "within the swap cache"? The swap table slot that
+> > > > > used to hold the shadow now carries the swap cache folio, so we can't
+> > > > > really store it there. I guess we can tinker with the folio's fields?
+> > > > > Not sure if that's cleaner though...
+> > > >
+> > > > Hmm yeah.. I honestly wonder if we should table this (patch 3
+> > > > specifically) until vswap lands. More motivation for landing vswap :P
+> > > >
+> > >
+> > > Yes the virtual_table of vswap would be "prettier" (even though my llm
+> > > and I did not find an easy way to use it during writeback @Nhat).
+> > >
+> > > But as Nhat said (and unless someone has a better idea), this is the
+> > > only thing that would change with vswap, so it won't make it easier to
+> > > review.
+> > >
+> > > In addition, this fix then becomes totally un-backportable to stable
+> > > releases (this bug has been present since 5.9).
+> >
+> > I am not sure if this is stable-worthy to be honest. It's a
+> > performance thing and it has been a while, so I don't think that's an
+> > issue. Perhaps it doesn't look much better on top of vswap, but I
+> > think maintaining the shadow when moving a page between swap backends
+> > at least fits better there conceptually.
 >
-> So that 10 seconds cooldown is there because those slot-free calls don't
-> come alone, usually.  It's more likely to be a burst of slot-free's and
-> 10 seconds wait kind of tries to space them (burst and compaction) out.
+> Ok, I still need to go through Chris's answers, but the plan so far is
+> to send patch 1 (I'll try to teach swapcache about writeback as you
+> mentioned earlier)
 
-10 seconds could be too long or too short, and it can hit another
-slot-free burst. What if we kick the deferred work by a smaller amount
-every time instead of a fixed "10 seconds after first slot-free"?
-Basically, if (let's say) 1 second passes with no slot freeing, then
-the async compaction runs and checks the threshold?
+Not sure if that would be strictly better, it was just an idea, and
+the hope was mainly to get rid of patch 3 -- which I now realize is
+unrelated.
 
-Also, does compact_threshold belong in zsmalloc not zram, so that it
-can also be used for zswap? I also wonder if the proactive compaction
-zram interface should be deprecated in favor of just tuning the
-threshold to have a single mechanism for zsmalloc compaction.
+> on its own and rebase patches 2 and 3 on top of
+> vswap for later.
 
-> > Andrew, please drop mm-zsmalloc-remove-shrinker.patch from mm-new for
-> > now.  Once we have the Pixel 6 numbers, we can send a 2-patch series
-> > with Sergey's patch first and the shrinker removal second so git bisect
-> > doesn't hit a regressing commit.  Sergey, happy to carry your patch or
-> > rebase mine on top of yours, whichever you prefer.
->
-> I think your patch will go in as is, no need to rebase, the remaining
-> work will stack on top of it.  I guess we want shrinker replacement,
-> just need to figure out what do we replace it with.
-
-Might be better to put it at the end so that there's no intermittent
-regressions. Not a big deal tho.
+Thank you, and sorry if my response was disappointing.
 
