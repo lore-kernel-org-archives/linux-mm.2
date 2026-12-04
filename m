@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8468606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5687E606A330
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:52:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lv/LcSRH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHOg+s+S
 Received: by kanga.kvack.org (Postfix)
-	id 13C566B05B1; Fri,  4 Dec 2026 07:51:44 -0500 (EST)
+	id 5A85A6B05B7; Fri,  4 Dec 2026 07:52:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0EC136B05B7; Fri,  4 Dec 2026 07:51:44 -0500 (EST)
+	id 55A0D6B05BE; Fri,  4 Dec 2026 07:52:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF6496B05BE; Fri,  4 Dec 2026 07:51:43 -0500 (EST)
+	id 448246B05BF; Fri,  4 Dec 2026 07:52:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id CA6D16B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:51:43 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 587B11203C2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:51:43 +0000 (UTC)
-X-FDA: 85506287286.22.683543D
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 27CE36B05B7
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:52:01 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B957CA7CEE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:52:00 +0000 (UTC)
+X-FDA: 85506288000.24.29980C9
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 8A9962000A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:51:41 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Lv/LcSRH";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf05.hostedemail.com (Postfix) with ESMTP id D97B110000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:51:58 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EHOg+s+S;
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796388701;
-	b=du7QR9XjpVUD+we9diNohJRus31ZYwXk9gI8cAgAhzD4DqTI4OlO0GQALxM+6eOTGuBAKN
-	QaayNFeOApd1i01+QhcbL99keCRMXhIIAgF9seSs4tA01ad/Sfljt+41VqrCA2mvIj6tX9
-	XYET4o17lYMDf1MMY0gghZelLuO1t38=
+	t=1796388719;
+	b=Z+6V/s9HfldTm23nj/phLd/nGFTJwV3BFC/0vZzYzocC5Re1FlVLnyDhzNK1wWx35zBD7l
+	ScCDJHSUJnqRDrMWlm0aUpzVQWH3wOCqRS8AX5OBFQNtYDAlYyZE9gvsOzp4wIdbBeBbBD
+	4qDvC/EtD9fx7zesNlSMUD/pTYJtAOs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796388701;
+	s=arc-20220608; t=1796388719;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iVJt/gkd8X30KZFhrovRIW4AG41uSiV/5i3PvKbLhxg=;
-	b=HgKm6fqbiaTF/zQJJJnimSId7cvAVZYpKd9aR/rNXZeY/xfVSvmA+wIma3tHxnyZb9uW/1
-	NG7AbRk4Mrwsx2HE+YOZh3PceAbLSxN2B/4Dkg3zz9pUCYyWrYny9Ra6IUflIkAX0uswxt
-	qx6JrZxN5ZYbshrCS34h15PSmY+eKg4=
+	bh=/LpENz2u0IGfD+Xa4gc1jh79/tfWr0z+MjMKzEipS0I=;
+	b=XU7VVPSPJbVmZ0SyEYtMMGykmr17ZY5xRfWFP4Rr4NH6O+2Sa+iAADiHIkD8Ez0e9J6Rm8
+	+W0kY5npBFS9tCk3wlp2b3N+s9rOqumBnsgActjgJYiIac5y7rwrzQyGjlVTOa0oV1eljr
+	t/i3RhP+3CwUrXZXrbLkQnp1SdbkyrQ=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Lv/LcSRH";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EHOg+s+S;
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AF8BE4080C;
+	by sea.source.kernel.org (Postfix) with ESMTP id 304A7460AF;
+	Fri,  4 Dec 2026 12:51:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258351F00936;
 	Fri,  4 Dec 2026 12:51:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B051F00931;
-	Fri,  4 Dec 2026 12:51:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388700;
-	bh=iVJt/gkd8X30KZFhrovRIW4AG41uSiV/5i3PvKbLhxg=;
+	s=k20260515; t=1796388718;
+	bh=/LpENz2u0IGfD+Xa4gc1jh79/tfWr0z+MjMKzEipS0I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Lv/LcSRHzO1iHFG3h+io8rsjvgLqUKmWgR9XO1rO/JxV8N7cbHODQkqvAbHufbOp3
-	 7FRtiO0fI4pB/xRW0AA/NmBZv4q0FVifEWFHS7UiJ9hQh6h3tX1CpiT0jfqNe2iily
-	 Xm2faQYT/ZlqpT0Y2c1aHJ56m3lnSTGlR97d73MvFI3E5x1J4DIjGA49MSaZ9IKBtm
-	 6KZmrYu09ySp7LhZ7dULxuY6xd6riAHjPjy5pIzGx2hOxA8iPz9ysig3+8BNYC7V6J
-	 JCJBzcBp007R5VXmzba640H/o/A+1+KMf61s2DAw50yjFbvr2yLfmDBRzNCyyQgAqn
-	 yVgMIebZxcxhw==
+	b=EHOg+s+SBKt0az+kEOBGnz6criESfPP4VfaG+Y6ONmYRww+DHKsnAzrP5ucNsYEko
+	 FxuyQJsGaCOAYnKith8L4ZV7pXranHwWmzrhyYl7INnCf21M74KnHfm6zgDZ6UJ3UY
+	 FFKxhmQGuiVXKKOE4ayBuMnwVHXY8QsCKkuFzPI1JspmQtXjtCzGDf9dcolzEwzjSr
+	 YqDBvfwV3sIBFZB5o3qqTqGyoSguOlpQV9+CQBWjVc3RST1xIpem34HdYFut2hlfaV
+	 akVWd0vWlEE0MmBVygF+fLDLO8fQIOdSinGZkp8onJGWuax9fyFKvA3BYhDyi2aOmv
+	 GcldM3V1TFvuA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:49:55 +0100
-Subject: [PATCH v2 04/31] mm/shmem: fix commit limit bypass with very large
- shmem sizes
+Date: Fri, 04 Dec 2026 13:49:56 +0100
+Subject: [PATCH v2 05/31] mm/shmem: don't pin inodes with eviction held off
+ in the huge shrinker
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-4-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-5-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -120,26 +120,26 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2065; i=david@kernel.org;
- h=from:subject:message-id; bh=fe37e27evJejepHQgvl2+uuUehegpi8yVZYw+BmDZaA=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3jdDnipfXYJcuYY6Iho8njG/FNQpXbozN9Zepbl
- HuvZ/ztKGVhEONgkBVTZAkKvm/w8uW62mo3PmaYOaxMIEMYuDgFYCLB/owMXx33hQs/il9WGc7D
- bKwzbd+JA88mLlRgiGl55vMoafP/LQx/pdxX7F131yNixRLzd387p949OS/zo+Qvm8Tq/FN7pgt
- oMwMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2584; i=david@kernel.org;
+ h=from:subject:message-id; bh=BF3pPdmWUq0Ey9diP9swapiAGqwABMPgOAY2IOLuczc=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3TN1q1c26sx7+lbyxOPT8Vajc5+r05T2P79ooVs
+ wr3y7w411HKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEAkMYGXpS+NoZZuYrqPf+
+ 1XiinmX0xvVcs8ohBz+Rcplm8c6GekaGZblfStNeV5ysk7XzftH+es/BH8fE7nN4T8qZfL2X3Ua
+ JBwA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Queue-Id: 8A9962000A
-X-Stat-Signature: mmfg8sugm9xw9cps8k51tceowpd1a8n7
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: D97B110000D
 X-Rspam-User:
+X-Stat-Signature: is7wfow8g3fmui5bfxck83fr59b9ag9t
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796388701-214386
-X-HE-Meta: U2FsdGVkX19r7r2nWnnVEwb1kI5Lf9W0y5zdIW9xQxjZpAVh9rVIEx+ZRehERWo1RX/reae625xSAv+OEdHJR/PNHJeckMlx2WxsIpN4XP0/Ms7/cl5RlpueOE+i/Q0ldJU3h8CfHbt2nplOK/33djZVRlAj0Md48sh53GHFVWwzo79/R8PeTspHr2W1cU9Kv20uFkCqhLEqkpqoJd4SZhP+T9iLX/lRMb9PJguGBdwa9WH5G7bu9skhjFetJO1nV90ufwOHXhkf3AfnO8XzdzTBWOBj4W1Pl9S+mf+41xAsAb89D8vwzgLJioH7jTTZFOUCSa5GvWN8GH4ahyRfU7eaQkDXFhIQ81cPn/kwD2+EY1pcHeZNRbHn7ZPiWWYXwv3EazytBsBnYAWEZcT2VJ+ZJGiMFDQwbq0C8CYWHVFpGHmo5yXIpgQWDqfI51Qdhe8AWcE1jKv29yTPILgCbHpQTpI1jWnQBg7THm+dChwoPkSCVZzawmmWkKL6lLqZSwE9jBiLOf/JO63gGOBGsHQPwB+PrhgvgW0RVn1jqWi7oQMtn+B9EEE3W9cECycuAsrt3UUVwYkFBW6w639OzaFwlQRvpYZUhRrXSl3bE9yx3YqfGfnyGAGz3EHiZN0E0KYs1i4LwoMUUOhOwGdapf7S6fDe9rV4kiZOnMe4gYuVaPo1HUXkJcoZw8yiMztZAT3g63ZzyC1c3cmRYkvNO+01CvxX5dL9fNxAf6g3vL4Ry5am76vP35orRlJ2ZQgSot9xFd8jR08GSSUVBauXDQwjvPNVfI1ut1AEg8KzK3+blWi4myjVVrNuY3EszWXk4Bgz58AFtT6kUOtGfcDYd98xcEh+GPE+BEKjbVpTBpr91Qy/ztmlqChUAMY4df0obk0flG+ioDAW6hDIoasAJm64Y9LTdJYkKF10dvz65TrwePjX58IUFy8bk77r/qxU/rBTyURqtGVn5mBjdy4
- J9mM9YUG
- BDUdQz088+WqJRTknYWFY8gAPDcf1Tx/QMCBYPpiCUjaqh1IO2U5i6HCX7u2TcVX5dLm4Cdtatp7+m8+NnpOTHY/HTKzLTLwK2MSCSLvBbrTCyRMDgYUqNcGpN/uj5NLqODCP1nBWt0wGsUMX1A2G96OVB5stG4yxgEXgpIWGSYYRROeUSudlkOwTcMIkWQkfycmr6b7YJij0jFa777o6ZHeFTy/7Z69ZT4FuE1eaJFSbcuj+04q3SN5o98AGkonPiq8Vc8iiLN5HkckkI6idJHf0XRR79yKiQnlTnB/2WWVJTrP4BZBY05ImH1HKMzqo8iQ3WX2l5z0vshEQAOQbmXUvfEfhkODGCpA4HRW5GqKFcZXpj1qX3gZOW1qtmZsrxqjsu7+ctnRZNYZiyOmus6454tHmIozA0+Gkuo5YjbDUCgFGkGOyia9+SkgmYrhNtVpXlpkr/kafB5FtsA8ZRoGAj9rFguWVYFQuvRva6uUKoIEYN90Rp1gXtXAN/SEdVgfAIqU8tMdcdrKPrDWcR/QdhRz0o4XJgr7OG8K5RhP6jTzlOlUGs3IIx33iYWvLS1spYeVGpKLfMnBHR4BawX15yOIEORcsThc9UWVdf3ve+gnIvJ7njPEz1g==
+X-HE-Tag: 1796388718-856486
+X-HE-Meta: U2FsdGVkX1//ROMfsujt2P3quM6L1Le9HTrnS0kOM+WSIwGXfhakgOqZl7G5SO2pIqN30RTdDVK5sCJhzkjSc99DIEByE00/JYuhSeR8axx7QAvYK2AaaC5nH8vjvcH1LKwS67nX2d7k+RnnA8WE9lJeRXv2mqR3D+H2ik/gWzPnU8r8LTmZbCcaLf025o9f57FvN1B+BFQ/AiZzYpWA9zgowru9SZqmPW5BIt5jCaFngqzyFAVoifai+etw0gsLqmuzbxkwEhxMQPUqpFTp3H5skYJItmfVcwxqkq2ThgfadRSUk8BedmA4OkPBZ/fnNgzglD8zG1Gz0rJpkSN3DlQyDGJrLUGtUfSK8dF/PMfN/kAYdCzTeBNF0C2WmWh1BnmuLr5MYaeHyUNk/zRgXQjaV9s+V/SvplXMmXmTDgktosgYCB0bqe7q9w7yuPF7s6ib6+W4RZXR/Vyul7VGfdRkEDx8tFhugaQaCwXHFPM4GJjCcpPVLLUMQalfrp+9WDP0MuodIkYMV1iIwFW8c6PcAc/jU3ZU/FT35ycpUp+h+eW13iXh0FnB1NA3mYsGlCM9nj7vJ9thPCF+Yiaz4xCciO+un6Y4MBXIuARauerZA8M7+PaqDBurOt96jR8k3PTZWYNRNDWUutkBXXNIVFSaFEVIygSXSGqnOQLpRvGYJOSo2DOOtnOJ+pe8tqiD0z88+bhhq17w9yi73JTqbvUtShqqJD7AoXehRQDaMJT7bT528YqHj/UWND6Y7At4xfJiLyDbt8DoT6lj9BdNtYCvUvYS3ttGD8vyoNZ821gvP0hd3xHuv425OPzLKtJ2LZAQzmyCrCv1Kikx/rIGmGooPStPLOaGWiFX1DBBiyvgNrANy8mhJ1DcI97OVJdOWZQK+DzelxWO3ESUn8p+8ygyBFBIarwauK6Cwp9EOCrd2/hsy80EXHA1V5H76zIyZIhr+WbXeRPxOUCCH/a
+ qKQ4wiHi
+ esSDqCXAjWIZtn4Ps97Tj3qtINVrk54h/xVa6YkEFoyCC5Oe48FM44f4sEj7BpS9bXzl9S4h3zVopdDO1oLNh8ExNL9vtMjhIXZ5FS18miLQ3h71jXY2wvkk2NYK4lq4a7HGgQeGRxMQBKRorZuJ86RqLfqNmTsiWrhp5mvUmzf3adaEvmhUT9gKceWGHQRG/u5Zr6xrwS0uUg/5y2aeRb5Cm6mPpIXqReCUSloBlTIjWOZ7j+Zoeqtg6AUA4gorWXl1jyw0oNX8SBJQMf7E4fUMLQM4zhZIIqlawmHBEHBU1l/ThQuU1YfMFE8C6v+b1MaX6rS4hc8uIXpv3uh2TTm57rYLgk3slqCJFazs2Ac9fTY54/fwUC5qjBUL5+TGqn9O409BrfLQWGeju2ZWsEgpk7NkEypFENwreZSuqmi7yMx1mFwtGEHZmXI0SNhR4PsW4bcT6wE4ZF22q/jPBZlGctCEARILXdkGDZDrAD9ichRIu0X9OhX1P7YkS3qIv9zPWfL8V0qDIgupSyHUfvv/WEEOK9Z6FgYST5cNEMdugjKCPtXgq1AUZzlNk7xpV4eDL1dwXkz9ZrpeUMX9rRUVTgoQpmJaUIigrBgkNcRjpPRMjGerRbSFNQQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,54 +148,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
-for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
+shmem_unuse() disallows eviction of an inode while swapping in its
+pages, and shmem_evict_inode() waits until eviction is allowed again.
 
-With the default shmmax and shmall, userspace can trigger this through
-shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
+However, swapping in folios will end up allocating memory with __GFP_FS,
+possibly triggering direct reclaim, where the superblock shrinkers can
+drop the last reference to that very inode.
 
-Consequently, the resulting negative count makes __vm_enough_memory()
-succeed and lowers vm_committed_as such that it will go negative. This
-effectively disables the commit limit with vm.overcommit_memory = 2 for
-as long as the shmem file exists.
+For example, shmem_unused_huge_shrink() takes and drops an inode reference
+to split large folios beyond i_size:
 
-Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
-which cannot overflow. We now reject such problematic sizes with ENOMEM,
-like any other size above the limit.
+    swapoff                             another task
+    =======                             ============
+    shmem_unuse()
+      shmem_disallow_eviction()
+      shmem_swapin_folio()
+        direct reclaim
+          shmem_unused_huge_shrink()
+            igrab()
+                                        unlink(), close()
+            iput()
+              shmem_evict_inode()
+                waits for eviction to be allowed
 
-On 32-bit, VM_ACCT() can still return numbers that don't fit into
-the long that __vm_enough_memory() consumes. However, only ftruncate()
-to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
-shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
-or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
+Consequently, swapoff can deadlock against itself.
 
-This has low urgency, as it only affects systems with
-vm.overcommit_memory = 2.
+Let's fix it by not pinning inodes whose eviction is disallowed in
+shmem_unused_huge_shrink(), effectively skipping them in this reclaim pass.
+Within shmem, shmem_unused_huge_shrink() is the only place where reclaim
+takes and drops a temporary reference to a shmem inode.
 
-Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+We could also avoid the deadlock by swapping in under NOFS scope in
+shmem_unuse().  However, allocating a lot of folios under NOFS does not
+sound like the right approach.
+
+This has low urgency, as the race is hard to hit and swapoff is
+privileged.
+
+Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/shmem.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 7dfef65cfdbc4..58b337efe7b02 100644
+index 58b337efe7b02..798581db29853 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -88,7 +88,7 @@ static struct vfsmount *shm_mnt __ro_after_init;
+@@ -884,6 +884,16 @@ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
+ 	if (!spin_trylock(&info->lock))
+ 		return LRU_SKIP;
  
- #include "internal.h"
- 
--#define VM_ACCT(size)    (PAGE_ALIGN(size) >> PAGE_SHIFT)
-+#define VM_ACCT(size)    DIV_ROUND_UP_POW2(size, PAGE_SIZE)
- 
- /* Pretend that each entry is of this size in directory's i_size */
- #define BOGO_DIRENT_SIZE 20
++	/*
++	 * Do not grab temporary inode references if eviction is disallowed, as
++	 * we might later put the last remaining one and deadlock (e.g.,
++	 * swapoff).
++	 */
++	if (atomic_read(&info->stop_eviction)) {
++		spin_unlock(&info->lock);
++		return LRU_SKIP;
++	}
++
+ 	/* pin the inode */
+ 	inode = igrab(&info->vfs_inode);
+ 	/* inode is about to be evicted */
 
 -- 
 2.56.1
