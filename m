@@ -1,130 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35E3E606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41476606A330
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:30:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Nh+TBKfg
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j03QcKIo
 Received: by kanga.kvack.org (Postfix)
-	id 1E7806B05B9; Fri,  4 Dec 2026 04:29:59 -0500 (EST)
+	id D5A4D6B05BB; Fri,  4 Dec 2026 04:30:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1BE866B05BA; Fri,  4 Dec 2026 04:29:59 -0500 (EST)
+	id D30D76B05BC; Fri,  4 Dec 2026 04:30:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0D52F6B05BB; Fri,  4 Dec 2026 04:29:59 -0500 (EST)
+	id C6F0C6B05BD; Fri,  4 Dec 2026 04:30:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id CA5E56B05B9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:29:58 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E82351202DB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:57 +0000 (UTC)
-X-FDA: 85505778834.01.19FFD1D
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	by imf24.hostedemail.com (Postfix) with ESMTP id D84A0180005
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:55 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=Nh+TBKfg;
-	spf=pass (imf24.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 98AA16B05BB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:30:17 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1E18BC02E3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:30:17 +0000 (UTC)
+X-FDA: 85505779674.04.FAEA891
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 8687F40009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:30:15 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j03QcKIo;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796376596;
-	b=HoN5QIkIWsruiip6uMmWvBtDAKWcu+uQ6qlXYrJnmTJ5BGA7v5LH/GPvAaM2fDp41JhNMY
-	ouIVcaXsL8LRf4lmKKghI+V17M4ME2wGwFuGv2MVS67waj774bgmkifB4BGxwF/cvYmDnj
-	9z1ACyJWM7MuP0ucOOR7bHM9Q+dVt6M=
+	t=1796376615;
+	b=QkJ1A5PKRo4zdNwIGt/Z+UpIkDD+NnoJnWqxnUZjO14aIa8vUqSOvLV4loZ3zE7BHk8gcI
+	8garnkJBuJlfS7sN32Tiy4JbZyC8cZNxpCJZUyQFFy4YYYTLj8lLkhxp+aGeWCcXmG1g8Q
+	FSwgNJu4bvXc+sqVJ+8s+BmY27rM4R0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796376596;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796376615;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=z92E7zJlq5ikuyz0dwm0FpXWDjDy3VNlv0Xv0erpNzM=;
-	b=SIdgVlwB/0J8urqdXij5WfeTKEQw3/AUXDIuFwlQs/yjKxkOIAqiXSxdLktNl2MiyOB5o5
-	lHR6lkLAaOER/Yx4Tu1eKMzp4heb3cPMZConCraMvJ6pjA968qLphweMkzWNnYvrjkKLGY
-	OUQm+ts4rCkCybyqO9zNrHTFlbGywTQ=
+	bh=fvOVkZVauSE1IRY0o3YC7SITZtrRy4R5EZ9OuI7mu3E=;
+	b=1H3ufTnTh2l46ZnlmYZhW3Nd+vfDg1wLIURTSo3SAkVJsIHVIn5eWEWnTeRQ5i2jlTHgTJ
+	fmbdk3CQCNmD0z+4FELRVdhS6MO7bsHpJQlJJtrTsS0xZTO5mLW9esC6NIaaNX5ZuHC9Pd
+	At55b1eqFPF1MOrcR/lEZeIvrU3XqaY=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=Nh+TBKfg;
-	spf=pass (imf24.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so6691535e9.2
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 01:29:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796376594; x=1796981394; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z92E7zJlq5ikuyz0dwm0FpXWDjDy3VNlv0Xv0erpNzM=;
-        b=Nh+TBKfg3tB5KSR67AYAqmwokYH6iQi+A25uw8AIF/ABysR+0btnrWB5PyU6ZVsyPm
-         sH/oHZX4hixDDNARpyjtdvXIe8JqpiYhvSe2GJj7peXB0QP2taef1yJoGg7MFPWD+v7J
-         owXiyxKlup1mf/tT6Pb6DbddM0nP8HttnaTkQgYGdIVW6AgsT1oVn6eOatWLlNkkNrSn
-         BVDjHH1iOO1AIKy43QE+Ib5FZfqVlhZ9tHSlbtjbbUZM7x5XWRIjCwyrs7teYJLM7LP1
-         /6qH0i+8qFpfYv2gtnRtVu+rhDKlNBxo9uOufjAbpoCAuxanK+ZFB0qkbQNAqWjUcc60
-         2bgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376594; x=1796981394;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=z92E7zJlq5ikuyz0dwm0FpXWDjDy3VNlv0Xv0erpNzM=;
-        b=Xlr9O7OoPtINUF7eqJnZRT93TLtW3NKMqqgSuBvHD/TEC4NDq227hErz85Jp0Q65To
-         HH3rsysQeSFR6ociaXD6Zmiw5MEQXfCR66qUL/FsnonVaRGWDGxZeOVF7w64uzVOWtCc
-         ux2VlN2R76amHcqmj2TClxJjPdbj9KTm342trf2fq50zu/yDupK8NyZc4UR+aDe30xjb
-         wwnXCGOc0Ci45zJof74A5K+iFbxOVx0VzxB6eEv11THdH9+PplvntU9wRnPfNr1p6fuh
-         dW9h4PdIMu1mpCP/q2Wvv/doBi+VtcOY1VP51uxLAN9hWWC4cDMkP/X87zsbKB5hUndJ
-         8FZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHOmmGx/D4G895l07zcfa8VHgjBDO85iaAWKXAEEYf7Pv26ew4CoVw1I65ZJv7qRxGMbTJ2njcQtw==@kvack.org
-X-Gm-Message-State: APuU4Z9z/7WPJwH8e+P+14i6AGLRmSowQrqSDI3XkMg2q7V34ztbzpGe
-	c6RvD0IkAGsHH0nKSiVRHJv88NPJ1wGhisHZwBMN8UPgnTgSrJhbjYqIohpDhjh9Kqw=
-X-Gm-Gg: AZFdTZdMTfaYmR1X5t1qSbHxUmjZLXfQ6DqUowVuVCzXEnnHDZwNEqtqYzUexqHETAj
-	svYUU0aCRW1qiAGJptymDeOubMp9zacrO/wRFZIlsDG9bh1vyOmXk1p0X9fCFUjxRLqrVbmUo18
-	eodxZpvA3Y26I8z4Kmix3WXZ+eJlaLc6tpLTj5iya8+XOe/qwWAyHai/2+oBp2Kcjg0gnLZqu0e
-	9xhDaZvnHXowkERClLkq7J7KvnQdn9NPxJ99vRZGzJHADkgJfKjczLGJGcPxmi2Jh9g2c8/2JYe
-	dDjzasDqypB9FXJPyaxFkmywJ3G+iJjEyPvBTIISN6fPyNVyL3gxcXHwhr3e7QCBoQKdIL9kaJk
-	jGrze5XhRc7WAQ19DvmMDAxDkIKUvlWUFHvFj07cvmCIcLr4TRtwe4S3prQtalXTU3rsk1D/+O6
-	MiaIZFIk7Ducoj1I0em9TXpx/uGhVxkNK8LDeJqRuDu3mQx8WD+GlGTmssmgpTw60w+CsO0/17x
-	32layE62PCkDwIIoI97DwOylswUln+VoROkPK471T9nibRQbVH0EDK2ETMH+GCSYCUlFm7qsysp
-	z2k0kXLbC/QjEgoIsOw5gr0qXCP3zpdkftnjORvUSg==
-X-Received: by 2002:a05:600c:6285:b0:4a2:1a:a116 with SMTP id 5b1f17b1804b1-4bbeb60138fmr23548625e9.0.1796376594270;
-        Fri, 04 Dec 2026 01:29:54 -0800 (PST)
-Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6f0085sm30320175e9.4.2026.12.04.01.29.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:29:53 -0800 (PST)
-Date: Fri, 4 Dec 2026 10:29:52 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: wangwensheng <wsw9603@163.com>
-Cc: vbabka@kernel.org, hannes@cmpxchg.org, surenb@google.com,
-	brendan.jackman@linux.dev, ziy@nvidia.com,
-	akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
-	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev,
-	baohua@kernel.org, youngjun.park@lge.com, david@kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 2/2] mm/page_alloc: Move PF_MEMALLOC warning to nopage
- tag in the slowpath
-Message-ID: <axKIEH3vTwapq9Vg@tiehlicka>
-References: <20261203142306.468748-1-wsw9603@163.com>
- <20261203142306.468748-3-wsw9603@163.com>
- <axGlt4RCRwaRDND0@tiehlicka>
- <6164d115-448b-4649-80f6-28480b123ac0@163.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j03QcKIo;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F30E16219B;
+	Fri,  4 Dec 2026 09:30:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A420F1F000CE;
+	Fri,  4 Dec 2026 09:30:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796376614;
+	bh=fvOVkZVauSE1IRY0o3YC7SITZtrRy4R5EZ9OuI7mu3E=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=j03QcKIoKm6mHnPCQULFViUxisr04hXXEKEbfngQ9BAK0ZNYiRZR5lSuhYO+n+9Td
+	 PcNPKew2sy7RO/BOFjkvqCj259qI8x2ijFWn6dt0dfrmWvGLpW3fyNPwJxnkfPL8HD
+	 4nlj1Nzwd+3zcLDeyzwDdMHwsDKRBQCQSBRq/bVIT3S0ZSjpuHpq+NzHiClS2OK81p
+	 RyIU5tNUpAs877SKwwbSHrIsGqU5Z2Az6Sz8Xvhf6sVhGgrj522WxQ2o/A9/L9JZvd
+	 c329kWm6ClkQiVXao1m7S4cJsY1DWXcMtfWf8CoZOat8EacvyIoDPoEzvhegjGafPh
+	 s52SqK7K81VVw==
+Message-ID: <sashiko-outbox-249506@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 04/10] riscv: implement preemptible this_cpu read
+ and write operations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
+ il.com, 
+ morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261204085859.42277-5-cuiyunhui@bytedance.com>
+References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+ <20261204085859.42277-5-cuiyunhui@bytedance.com>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6164d115-448b-4649-80f6-28480b123ac0@163.com>
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D84A0180005
-X-Stat-Signature: xn59cksnamegqo3c43k94s7yo66q77eb
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 09:30:12 +0000
+X-Stat-Signature: cxban6ity7paf7yrhtuuj1k9mhuqimn8
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796376595-272770
-X-HE-Meta: U2FsdGVkX1+w6T0Wz/MqSPw8gUMtRAj03MqlOX6ocxLoO22dQdLcHLex9HjBFKw7uI5i0z+75loRi+DFDPc+gQP8hEWO1el8PsztAoUbPL78AvZNVOI2vsUmVRjyxRkgKcIqn+n+thCEUxbg6v0GowZ/avOgAYX/ouRQHm0Wawr3bOYVFZpoPPSbYuqS04kE+ayslr9uQmpGUu1UDof+ET5GIBEv0uUCQ4qAN81HdKdht+7KNQhLvDMvifyMX54nNLqzz4be8zU+TBOMpwMYKaB3hya4T51U+2EcauLE2HaZl9LeAsLs+d5vt379XqaKFwovj3oYDiZQHQl0rGcw+YjxQVVLIQbvg+sycWpxAw9z5zBehvOzatNU52IemynkFFDlQhGJs1UK08SleZuuKX5Dp6QYORm+Jp34iDXd9oBhW+M9TXzorcp6werd2yEYzmU+WgPkZ4GSMsD3MoPPcfnpDbbvFRV8HP6S/rrybvUzUmG4jQCefBIOE2NQUFhAYq9uwVInFq3qE+miN8FHLPouWV40+miozQl/LHew7vZTYogxWtUK1DchhtZYYZHZylWjrRv9nzUp3x6WLHThiwF3Yzh6RJUqZhgOxBhjmOcgVFngo2f07hxz1epJoThdOE/9+OsFMHycJy14yEa5bjPSAVteK41chytVNvSZj+8ACY67WmGGeUqniQm9BGVw0PwATM40GtK0AHDpdQ8iI6Y8/bQTJO1uqC/lNLyELp+0xBeAk/2fbYSOWae5J+xNZZERLqKt/uRx+Of0U2HoOoBwtmoVVdB5b75eH6TW7WTz7VK1+kKtfzezPahZ7HWOD2or2TN/GvodChHn/WFd6ndJL2oysOrJODfwHEbTbfSMKdR1hrzJUwHCbUHcCs2D6565INsuGUqS4oALRksvQsBszFnUsuLcH7vRtp+V/5ZDPAoNelqq4HSOm32NHU5B3ElIUz5/n+XtM/ErriS
- XN86JAlM
- PkGNRgK1WqVhBd0EYdxXdhFFZJtxJzXWoBpY+rHnFsEZHH4cvQJJGWt1FPLA6TfYKTmj3J5/UcLq/1P4bQPynSQKsr0FqpaDhfos4VzGYsLYx+W1HwmKQXEiopaLJ51N4vIqVjKohzDNl1T5h5G0ZAzppzQEqfAttOuuaSwiFm+UswASDsj7sHOK5vdWkgQEX11bt+uBL5etgQtUQhB69lCy9s968TsyWz05ZxSn0pv32TbX4pyBOtVVcYjgJyEpXSVBGOMVdV9+JJPl42lmKRRhRD8QjxLzeTuVmbawUzx441Mh7FLd/Q9P7z412PhG/v+bFfTfDUYc5O4cisLOta/Tq75JIGpEFmL74/9cGtByb48ysEJ3Jz0VLuXEa1cx1LZROo96nqIj6GvyPJ3SxWdQtjT8j1YRzKvtlY/9U9cIa8zTcH9iDqys44xKys2PtHv2V8Zbz4KcqhugiyOeypTptsm9wYubF2lsFTRDtEsfnql3JCd80MVWD4I2zuR5HQmI/+q2W5ObbiWV/6n8t7jYoZGj4qYDwibX/0xGWgBVCGw4nGKg88jOXDZ/ECA/W8qk/QqoWbTWG78+DJmc84yvRrQrhC1UsD/n51Hve8ohv96n9tOvlGODq4MlSCDgKQzaP4HtjXWBRrNl99lYgGgzcOQ==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 8687F40009
+X-HE-Tag: 1796376615-637997
+X-HE-Meta: U2FsdGVkX1/vSupN/72Au1scEkvP/Dkb/G0RtXRzq+sl6XPq8vjb+vRH2fie/XIzCeAFhl3uBa+6lxjqek9j+e6Tm051iIvp7OsIZpY0IquFk9DwwLXiPi+NJ2R9xM8qnLIQMIj9bKmGkQIrYXzfbk0LpN9tktvKSskITSw97jVUfrALXH0fVPUgzgFxKGKPsYdGuhI9sx5FlmQQJ3rY6p724QOjkK/OdO+ccYDW+39YMBUzGS9jmT5WqtlnfE6ovxyOakbphsz19f9rrx8Mk9CqI2nxn+/LI3IfUDrrDsiqI09zN1zxdcZYvO6c4W2SpQJ73xbLjpxkChb9bk40NzGCe6fRjOqCd/YtI2QM/Gqcxz05Uo/i7QdwfWU8gf/KEa9vpCUsFXdtxYWK0o8gtEN5KcwOtPyFh/r4DkIkfjE4YHA7nzTtakYDLQMtSHrxXul7G4P5/hMyv7ZFoSYg9YaciH5bm3aht9IndCDuGQamqPEZIZ2quwHdm4ithkZ4HzQTUFckYGjnlUJG+OBcJ2iceB9TCQSLJtr4/fc2het4ZNMkiuJxmCP6Eoa2v0ow4A+sWrusVsLmbnbtDAGx35ZAG8pMfyZjEN+Ye+8OyRRE/12CF03nlomhmDzelWWyCz4guVp9rUff7XHLVJlUejQV8OWDrby+HPpt5YWTL52K38sV99vLzFqwkHqQ/0qqerextCfB8FHt8mCDOi7NvRkrT5eJ41Gk5GZmdAe6m7wOqjhTJM76XqT3GVFu7EJNlq9NEe/wDR+VZvEFDzQroCqLDqV2CGUf1fh8Do8J36JKwmtSouRbkVKcebCFa/hUwXRHhBKeH95UXTfRJhOEBSggmnSW/QlOqQZ9LCVSkp/NfGSJoNNhm/CPKzK5ozlmmtzrzykiKbcDY9mKKEYddaIZ2fDlhJwdXx+3H51hfXbZbFQ8VmZNjA5JVTJOQyNffKu8ErhhI7uJkqrKmPl
+ uztWotss
+ PKzPj49Fj0iwlh//Q/i77pyPEM0zprwQhdCi4TDdmOW3gk4xTu0acbeaddKDhDn9bUt4O6QgOpb1eUgUeRr5Wp3FtKGVBqjApHlyxDV4w9Lj6UouPQ1vpz1rlXZEPfkkaeWhRqv6ijohUHDrcVu83D2SghDZ6mOugOnk2vOkLGwvI7VLPm5E/7eQDwrtuUHBtul5D6DprX+k7JYmxN6F2ThuM1nbYcp9mLYMw2HxUl2KZ/LvLkBMgp9deoltYRbi+AedmHqTFz2kER+Mr6hxd0TUdE/H/4X/H33GoEcBRCApc/aByxWCqKgf0C0WrEykR3ws0+BHZHJpCpnWGsgc5U6yXWNtb1z4lsPmSGEMkbcBye1j6pPHrH3qNlnJHdKhcYk9E6pJLdPMCBLkU95PbyGmL+SFC4vDubRjf1B7lZkc8wBJWEawzlM3SwQpj0DeB/SkqySCBk678/u5J0upGiK2TECnN3CN1jdli/c22Z/LijzXZbZXaXUsX9dsukCqjxC+PedGkANeHk35DWMsOLENlsYtAaSocRPJod1LSM4nqEFPQfpqgE4woHSgc7siUdmSRqjomZQ4+80QLCEwn8X6ifwsjzcRW+83RXIIv0nm/D9Fm+1H5HC1xyX+iPmi4UdwP3DMi5Sripp4AuFZMGnNwi6WSxUibKbkBcWA60zByIB3tYw/X5jn3LLo2k4SldjQhNvLkAbSCvqHJGMa20PGsZtmRsz5qXsvcFC9UbpV6JWPz7gzHxUXaX/MKxTQJv/JbACwLNazKKPej6QI8/dRxjR+bccaF898vPUx92ZdVlcWTbG9T225IkWM0eqFvDENUDjUaUsaBlKM+RqVmchkeGyKinSYTOYJCoOJZQfEipv6ZGfhU02RJxiu9ezuibQj9r5BYzV7lR4ErpAmUagJmVdQ1RBMxlAiiNLk3+oocAU43V+A8y/aGOCH5qxusxHKfSkSYaoeCYL+t18/BJx+UsQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,61 +93,109 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri 04-12-26 09:42:55, wangwensheng wrote:
-> 
-> 
-> On 12/4/26 01:24, Michal Hocko wrote:
-> > On Thu 03-12-26 22:23:06, Wang Wensheng wrote:
-> > > It is not uncommon to enter __alloc_pages_slowpath() with both
-> > > PF_MEMALLOC and __GFP_NOFAIL set during memory reclaim. The original
-> > > warning was placed where an allocation attempt had failed, intended to
-> > > alert about a potential silent stall: with PF_MEMALLOC, direct reclaim
-> > > cannot be performed, while __GFP_NOFAIL forces the allocation to keep
-> > > retrying.
-> > > 
-> > > Commit 903edea6c53f ("mm: warn about illegal __GFP_NOFAIL usage in
-> > > a more appropriate location and manner") moved this warning to the
-> > > very start of __alloc_pages_slowpath(), before any allocation attempt.
-> > > This causes frequent false positives: PF_MEMALLOC allows allocations
-> > > to ignore watermarks, and the fastpath only checks the low watermark,
-> > > so the first allocation attempt inside the slowpath is likely to
-> > > succeed.
-> > 
-> > So essentially you are telling that we shouldn't warn if the allocation
-> > just manages to succeeds because there are memory reserves available.
-> > While the intention of the code is to catch the unsupported GFP_NOFAIL
-> > use from the allocation context. See the difference?
-> > 
-> 
-> Am I right to understand that __GFP_NOFAIL must not be used together with
-> PF_MEMALLOC? In ext4, however, many memory allocation failures are hard to
-> handle gracefully. Meanwhile, PF_MEMALLOC is set within the reclaim path and
-> has no direct connection to ext4. This rule would therefore couple these two
-> subsystems, which seems difficult to adhere to.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] riscv: thread_info.pcpu_gprs splits cachelines and
+  false-shares task_struct
+--
 
-GFP_NOFAIL allocations from the memory reclaim context are simply
-broken! There is no way to guanratee any forward progress while being
-stuck in the page allocator which is blocking the reclaim. This is a
-dead lock scenario. See?
+commit 5e93938dbc3ac09b6f67a5c4d569de78c4baf9e3
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-> Besides, it does not make sense to emit warnings when user workloads remain
-> unaffected — I believe this should be a common understanding. Hence this
-> warning needs to be addressed. Do you have any alternative suggestions for
-> this scenario?
+riscv: implement preemptible this_cpu read and write operations
 
-Yes, do not require NOFAIL allocation from the memory reclaim path.
-Exactly what the warning tells you.
+This commit implements preemptible this_cpu_read() and this_cpu_write()
+operations for RISC-V using the recoverable per-CPU address sequence.
 
-> For additional context: this issue occurs on an embedded system. We have
-> very little free memory, the workload is stable with low memory usage
-> fluctuation. The same workload ran for a long time without trouble on older
-> kernels. On the new kernel, we only hit this warning rather than an OOM.
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
+cpu.h
+> index 6fc4cfd6b679e..d46a32c78c5dc 100644
+> --- a/arch/riscv/include/asm/percpu.h
+> +++ b/arch/riscv/include/asm/percpu.h
+> @@ -178,7 +178,73 @@ __percpu_##name##_amo_case_##sz(void __percpu *pcp, =
+unsigned long val)	\
+>  	(__force TYPEOF_UNQUAL(*__pcp_ptr))op(__pcp_ptr, ##args);	\
+>  })
+> =20
+> +#define PERCPU_RW_OPS(load, store, sz)					\
+> +static __always_inline unsigned long					\
+> +__percpu_read_##sz(const void __percpu *pcp)				\
+> +{									\
+> +	__PCPU_OP_CONTEXT();						\
+> +	unsigned long val;						\
+> +									\
+> +	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
+> +		load " %[val], 0(%[addr])\n"				\
+> +		__PCPU_GPRS_END(gprs)					\
+> +		: [gprs] "=3Dm" (__ti->pcpu_gprs),			\
+> +		  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),		\
+> +		  [val] "=3D&r" (val)					\
+> +		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
+> +		  [pcp] "r" (pcp)					\
+> +		: "memory");						\
+> +									\
+> +	return (u##sz)val;						\
+> +}									\
+> +									\
+> +static __always_inline void __percpu_write_##sz(void __percpu *pcp,	\
+> +				       unsigned long val)		\
+> +{									\
+> +	__PCPU_OP_CONTEXT();						\
+> +									\
+> +	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
+> +		store " %[val], 0(%[addr])\n"				\
+> +		__PCPU_GPRS_END(gprs)					\
+> +		: [gprs] "=3Dm" (__ti->pcpu_gprs),			\
+> +		  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr)		\
+> +		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
+> +		  [pcp] "r" (pcp), [val] "r" ((u##sz)val)		\
+> +		: "memory");						\
+> +}
 
-THis is not about how much memory there really is. This is about a wrong
-memory allocation use. If the caller can handle allocation failure
-gracefully it shouldn't use NOFAIL in the first place.
--- 
-Michal Hocko
-SUSE Labs
+[Severity: Medium]
+Does accessing __ti->pcpu_offset and __ti->pcpu_gprs on every this_cpu_read=
+()
+and this_cpu_write() split the per-CPU hot path across two cachelines and
+false-share with task_struct?
+
+On 64-bit RISC-V SMP (64-byte L1 cachelines), struct thread_info sits at
+offset 0 of struct task_struct, with pcpu_offset at offset 40 (cacheline 0)
+and pcpu_gprs at the end of struct thread_info (offset 72 or higher, in
+cacheline 1):
+
+arch/riscv/include/asm/thread_info.h:struct thread_info {
+    ...
+#ifdef CONFIG_SMP
+	unsigned long		pcpu_offset;
+#endif
+#ifdef CONFIG_SHADOW_CALL_STACK
+	void			*scs_base;
+	void			*scs_sp;
+#endif
+#ifdef CONFIG_64BIT
+	unsigned long		a0, a1, a2;
+#endif
+#ifdef CONFIG_RISCV_USER_CFI
+	struct cfi_state	user_cfi_state;
+#endif
+#ifdef CONFIG_SMP
+	unsigned short		pcpu_gprs;
+#endif
+};
+
+Cacheline 1 of task_struct also holds remote-accessed scheduler fields such
+as __state, saved_state, stack, usage, flags, on_cpu, on_rq, and wake_entry.
+Hot callers like mod_zone_state() invoke this_cpu_read() on every page
+allocation or free, dirtying cacheline 1 twice per access and causing
+cacheline bounces when remote CPUs wake or reference-count the running task.
+
+Moving pcpu_gprs next to pcpu_offset in struct thread_info (before a0/a1/a2
+and the optional shadow call stack and CFI fields) would keep both per-CPU
+fields in cacheline 0 and separate from remote-accessed task_struct fields.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085859.4227=
+7-1-cuiyunhui@bytedance.com?part=3D4
 
