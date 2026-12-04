@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98811606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B97F606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+C33LPK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7LQihxQ
 Received: by kanga.kvack.org (Postfix)
-	id B7C036B05CD; Fri,  4 Dec 2026 07:55:24 -0500 (EST)
+	id 0CE2E6B05CF; Fri,  4 Dec 2026 07:55:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B2D256B05CE; Fri,  4 Dec 2026 07:55:24 -0500 (EST)
+	id 0A6266B05D0; Fri,  4 Dec 2026 07:55:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9F4A36B05CF; Fri,  4 Dec 2026 07:55:24 -0500 (EST)
+	id EFF946B05D1; Fri,  4 Dec 2026 07:55:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 79CCA6B05CD
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:55:24 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 10CB1403D8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:55:24 +0000 (UTC)
-X-FDA: 85506296568.16.D333594
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 3C05020014
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:55:22 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E+C33LPK;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 9222C6B05CF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:55:42 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2DBB61A03AB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:55:42 +0000 (UTC)
+X-FDA: 85506297324.25.D60C484
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 5A3D31A000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:55:40 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T7LQihxQ;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796388922;
-	b=W0mwXHJlYUO7kWugzU+MEAPBBlBWZXbGQqS50oMRf00wZ40B0oKGxneEconyIPBaGvVgAo
-	VWSmXBxadf52wtk0HO932ZAnzNsn4vVtlmlcwIeJLmYKqft1yhcoqDil/LrNwNYVXDdX6l
-	gzUkM2JoDUZQQzK4n2D4qYxcguZiWz4=
+	t=1796388940;
+	b=GvLbT2CV4oyiycsXCJo5gs9kBs6qpZvF/rSjQKp9SHlBaUWOtk7JgTExbsLmgoa5Lmo6qY
+	FzcreUsErp9DeP14uYKFUUBUDuP9eOo0SWp2o+FFrXkM5IYO+RU/RNhHI1cWHCRKTReNFA
+	Qd99ZcbRnEQwpIaGqfrTce/5eYLYq54=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796388922;
+	s=arc-20220608; t=1796388940;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tCrR9x7KXc/K1KYU1RAuQuk8ahCv7s7bVsM0EWHsW9Q=;
-	b=un+AuDuUtXqew2Q+Wn0dmht4RHCI4tGb0ySQKTiu24R4Bs1dXL/XwOX9xCd6rt+K+4unQd
-	MfhbB+EpNqccOJeUoFpssj66LXq4EcW1IeEyUpwSCFq3/HB8P8FmpfX60dL5wm5YgOpbEy
-	ZzRf+Aw4uq5stuiEZ/SbtIhV7EhK3cU=
+	bh=P+bAbYEeT+n/hvACqUiD5YtA/+mwLlYezPkND4Gor/E=;
+	b=GqTMY9JvsdLjlRkMn9CzUsIK6QGCu87vznXANp4ArJAFtzj91wbd+VWZBOavfxpEa8x/Gs
+	rVKNwAq11+GVgK/3VmIxT6WOvhiwkCQvgiR2J52cNY8ovfX82gV4YE6vhiQHf9JPafzg1k
+	YamBhbNulN7uFWggbMsGveBO+0JmhoI=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E+C33LPK;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T7LQihxQ;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B6FBB633A7;
+	by sea.source.kernel.org (Postfix) with ESMTP id 76BB645CA9;
+	Fri,  4 Dec 2026 12:55:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076C41F0093B;
 	Fri,  4 Dec 2026 12:55:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 474361F00A02;
-	Fri,  4 Dec 2026 12:55:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388920;
-	bh=tCrR9x7KXc/K1KYU1RAuQuk8ahCv7s7bVsM0EWHsW9Q=;
+	s=k20260515; t=1796388939;
+	bh=P+bAbYEeT+n/hvACqUiD5YtA/+mwLlYezPkND4Gor/E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=E+C33LPKK5kfbnhiQB76tNdywOAkUjFhI0pOXuIlkewOfsD8BNqKCWkfyooNWTMd8
-	 P2MkEneaDrzj2gmVCpyKR0tyG+CazcoA6THnDq+j+CKkWknS8a8mBtLUH1xC5LnIdI
-	 QHZf/t1wbAuVc2MLu2D21QYyMIYI1tXhetDndNdWj2v45IoExiI7lxuTiRAt0pkXlg
-	 emUhZs4Aw/rTx9Mz82P04hTjXpdZDVXdArsrYvVcMKpMWy3vWuP1qto7+Mx1CunAje
-	 VqNGBtAdUbG4zlBurWmMbUQMCI3aXf9H0hWsBszNiA15IJVUzL4B+p3AwQb0B9O92Y
-	 IRnjjqKbzUPCA==
+	b=T7LQihxQLb1EgRHHWtdH7VvpNAv98PkJtAigw3CiCxNIDsLBY1luUDZ4lq8qUH76v
+	 AMNaBwP+lLAp/dPudImapj4lQpBGwhtZrMIwnLy52LpV7NufPyNopuLipeTtYRkpIn
+	 4mRvMYPWnJGbCb/ViAfh0IVskB5cwUHYgFtZLcHiGyuLqxCpgPryjagNhEWvsHAK1r
+	 endBTD6YYaYO0cP7Vx5ohorUEv04JzxUPu0Dz8RjU1Lo1vo2LSUoTVD6+JjCu1kCVu
+	 1X+cs27HW6LF+K0e2E1yq1kMeDsT1Fen8DTiX+leYQh7dJ4vcty9vv4mU6LtBlr91o
+	 IfURPyG5OXkcA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:07 +0100
-Subject: [PATCH v2 16/31] mm/memory: don't clear a PUD leaf as bad in a zap
+Date: Fri, 04 Dec 2026 13:50:08 +0100
+Subject: [PATCH v2 17/31] mm/memory: drop the swap device ref before
+ do_wp_page()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-16-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-17-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -116,30 +117,30 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3213; i=david@kernel.org;
- h=from:subject:message-id; bh=Mh6VhoYyoFjZyn++TD7LqB38lALhiINphZDIhVIOIo0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1/wrSQ8cBK/lAFr1KL7xzat4Sf6gT8V9bg2tW0f
- /X5j9krO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIdAuG/y6fHde5TODKijV6
- 7vNmls0fux+zlUwercqoTbkeXmZelcDI8OfPH/04MWWRlKUKkf2mZXOuTAu/UJxeJLZi8fqM0E/
- JzAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2226; i=david@kernel.org;
+ h=from:subject:message-id; bh=GdBaHNg1LTPxG/SU5Q5YGEOqQQEfUM7fc6IWXcQvnf8=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1vCp2yhi0iYgtHjNqWiidRp7Y5ubOuMuvaL7F6c
+ eKET+w5HaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzk8jOG//GLysNcRe/fehg1
+ 1YWB6390p7b2X+XWGfMcF3OemPv22hdGhqWrU05dyOvk/hcz8/a3MFc+vsgn9kvKf9kviLYyudE
+ UxQoA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam02
 X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 5A3D31A000B
+X-Stat-Signature: kbj7fgbtxzhnctt7mnrmcwhtr7i6rik7
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: z9gsyiqd6o6yupqiuno1hj89t6acasxi
-X-Rspamd-Queue-Id: 3C05020014
-X-HE-Tag: 1796388922-341286
-X-HE-Meta: U2FsdGVkX18IRm5xoY6N3EQy29QtZvoGF/5vdWygkG7emPKbhsj/uxjQJPAEZ37TDu2kl1by6RuBtrLhlbbDCcnEyE4m3vnsK8/jSu3crGAr4XzwUWEApr1d7Zhz0zsBtkVp7CUXN6BuK43vCfKzs6rI5HYfq0zJ0HPwxyAu4zl33CPBBlcgUoD8IfewLcLLD6BfNLgNuiol7goOTTf1aqwbtUOyEt8pXo/aBtCWsDLVNaHKNNwfK8RTLpu8AyXUkOclxiOpNRn/5UFcDpKyw53ix4crwZfotPRIT8jBXqH/ouR888YOuxKx235aNYVd2oVCHlgLgwH+wgkD2PvDfhoq5yrv3pIGqR0fxGfWDYtV881NqQCFLfbYJOXnbo8twmeMYfDMuCBKVbajEFXtPYbFpLl78uOGypn+KcDm2AcmrqlTrHlcD5fZ18pDhm/GmE1c/G3e4Fv6o2lUW4LP5ipT2PyeUMpqIyzXBUfoF2uIudsqwAG5ewN362mtnOO4AK82YJkqEWR3CkJt0HvqVoJU0wKonYQcFEbJTjGKDkI94Axnk32XaYZ1zhw7nszTJwpeUdF6SVC8cDrV1gYk8GM2nvt9zlEAvjPmdLImZMiL3ltYGilORIIXOT/qOTrqT2yCcqhBxhJNSMma73jGAx0ttcQgpc6+LI5Gv0yeIte++r69dPjEVv9uyB7/yZ5oGrvtvSIeImS7eK4ZqM07nuUcef09QlJIg3ON/8srZ7RyUn9D0gJwLoKZEPZag896ZFrQ9U4W8/n5P9dMQA+OZqj6OFKz4qqCuH7wjNG9+fX4bi3ebKN/1FxGPbNnAnH628WsEKu7qjpJFcloyqcqtHfnY7n9bZj03rl9uB2VVB0LAgS323E1TyAGm7yWXOsXAN4okfYCuyek0tJdXoXlDJllwLjcm6KAK5XbIlzDMeJ4gURkUGlhVCDdpsiJdKBMF+6jJoJIWLN0eamM0bR
- ooTn6bys
- 5RFNR4gpy26V6CcWH84ls4Shc1rQQsGcbEsLXqhWXb4lZMwxpe+YFCA6+GFRRrMifLDU6u6EEAyPQY7XiKZtYpvkfbgS4EUk10gCy7nay9c/aVrGAu8Q2T897iJ+vd3fAW0xqrB8jOS2WQtFxFnQwVknHv/RX2CyJO12yAhQ9LbqOqQwJgsXNh29egSDZdSiSXGatYPDr6s5J/XhjN4Zco8LK/Uas9de6uSWi6tqV4e7VXYL1mSKuw/8xtejEDUwXVYpQvLUE+kEMBbsLybqaKRoreD7SznfmGfEirEYXy8Nyszj76QpIILBc8dfncH56Nr66OuAzYuXQZcEeDYBBzBdI5JC/RAambG+y9hIl4ZKPsWCAIqTaO4/u5n5xX0qKOr/F1axpjugpN8/fmvBVRJiD5qnLWujQcY47r66DxaN8iqmPQHrrG8nVUrTolTi3rWLaOoelUVYX1Z/so2EJlm6OzzX0QwvUPUp8/7w9x3zFcH3FIfAKPDUAiHFqVndM3OuHH8TUSL9hPwJ12hvPgfXMigmaYIFUSkuayjAthLDNuibtIRndPURYzQ==
+X-HE-Tag: 1796388940-839750
+X-HE-Meta: U2FsdGVkX18n6XMXWTDpz2BLDcYe4zyaZ4hVdyR6Z2M+sA5F/Cxeotnuo3XOHoVkSIKYPgpPe59LWvlvR6jxpNvNyA7apR6alTuaI3gA2dDJ6DmJTIQ7YmWnEhEzktZ6ICPuQi2zF4uYnILYFgh2lHok59IoOf0WQnOtNEoDRtftu9Jb3WTobo5qZD1Og/nx8QvG1goP8ZSEHB46qqDLdA4Q1he+vhsxc9TXWyrdS8WU1qdcVy2n8GVLIuvsn+1Su2mQ28CCFGQpGXDUs8QKaCP5V2b1jYbIjYEJpUKzPDYMdvdQVjn58hPwMP/tTnzAdZH5D6PvQ5p9IXSlLnlICtVNW8sYTznMzNXEWSVfUxUu2TE31eb/Be7PgFJyGkCV+7ckCk4DyFBG+6iJTnrwwiMGcKeVQ3aTMoLqibNyZ0qPVQ+L22UBO7kKxb3nah6El5zgOls4QNCVCIxdbx6EehBHhkUIy4pTIpap05oDpm2iYUvBtO1ClwjyORpYGUej95xzH+sKlDONXy7ZgrvJ2hgLRIorO9MHE9abyRv+emdC4WKvWX7VWDpfXvivJ7mQCg8hQNoGkzBUfdHgDWxvrQT7qYpniV81Yzk7EgkYe7oLVoX8jbV4SwxJdGOOXCP0hOJ6RN0ddEEmDeG+3MxtRuA7d1dQaPoHn0wNEcObSwSVsTBBmSkZT3k3vRqsQDK+3bxP7xxP32splDshXMgNAaoDIni+kPiEQmOSFZVGiTLQo1tDUwkeTqrcWJoKDgnAV99ZyaFF51NWvcIXV0AWShosKX0jh9JcQs6MhFf5KJZarDFMHrJFeRLTZUHrDjB4bqyR8iG5/u4E8c/JbA3X6R5pub06EoF2y4artPE2sqa9JRvBrjjd2lim5HsMrJzFoXzNQtdISTRuWrbzDPIIAqSnd/+eHC7CznbnchPERpqsL0aApRrKaiAqhQYCr9D+e/FnLKkuNhSBnYKmxfb
+ tWunPqyW
+ qQJLCR9dDB68isz5+3hmM/5u2jC4sXTmA92eAtOswLYSGaeLLtKIFZbXjbwu80gtY5iaQxLsgPKe2C54SwcC4ZTWfz35svOT6iqpoT7A3VZTINq7AQaK8Yw8Ph7XjpJ52i+YoPYO3GIC44VYKQR2H58oQr6SQ9FPDrnjJ1eMQwoi/SKk7GSXxJ4W1le0ZY5zk6ZGyX3rA+Y/0QajTu5VmI5UQeP1pwrjRSq6UtXLo9qGaX01glBeTcPQjlXk2+c/IXSp5fAI4kUB4ybfwHD9qploTfkQQpiN72eYBgloHsNJTp1GNauatDIXFaltBKNtLfA1C9soOlLlUX1anhh82tZw/oP2xau+pS8vsYXFx8GMGfzPS0+yFB3qB3RK4xtE6pF2kgAfQnx7uWmWQZcUPpwURZ8iwcpx9sG0CcdxKnb5Yu4EtVZDVZlwg3CV28sIHJfHOQsEB15R7hvjI53SxTEBSp8DiK5d8T5SmuMAae54Dx+IjO1IX+eg0gTJV61CeBZxf03toAVDKa83WwIGABMWyRnfQpnPZ38hWPAuK1cjzaZfgZY3zxxJOu4fCdKIfXWZSFv/2iM8wW4ukt58a4fQ6kX+jZG/Etn4gV2Ylw2wTAMWc6Itu6B5B3gdxvTYHEfm08TysqwvfHWQQ3i5AlXrp/XmR0Dv4oXlBt4Rtnq7Jbng=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,90 +149,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A zap can race with a page fault that installs a PUD leaf, for example
-with device-dax or VFIO huge pfnmaps: MADV_DONTNEED only holds the VMA
-lock in read mode, and unmap_mapping_range() only the i_mmap_rwsem in
-read mode.
+From: Chris Mason <mason@kernel.org>
 
-zap_pud_range() reads the PUD entry multiple times without holding the
-PUD lock. If it first observes an empty entry, but a concurrent fault
-installs a leaf before pud_none_or_clear_bad(), pud_bad() will be true
-for the leaf, and pud_clear_bad() will clear it:
+swapoff kills si->users and waits for the last put_swap_device() with
+wait_for_completion(). do_swap_page() currently holds its reference to the
+swap device until it returns to the caller. If it ends up calling into
+do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
+until the user space handler has processed the event and woken up the
+thread:
 
-    zap_pud_range()                   __handle_mm_fault()
-    ===============                   ===================
-    pud_trans_huge(*pud) is false
-                                      create_huge_pud()
-                                        insert_pud()
-                                          set_pud_at()
-    pud_none_or_clear_bad()
-      pud_bad(*pud) is true
-      pud_clear_bad()
+    do_swap_page()                 swapoff
+    ==============                 =======
+    get_swap_device()
+    set_ptes()
+    folio_unlock()
+    do_wp_page()
+      handle_userfault()
+        schedule()
+                                   try_to_unuse() returns 0
+                                   percpu_ref_kill(&p->users)
+                                   wait_for_completion(&p->comp)
+    put_swap_device()
 
-Consequently, this leaves a stale TLB entry behind, leaks the folio
-reference, etc. Worse, a concurrent zap_huge_pud() or __split_huge_pud()
-can then read the cleared entry, and drop the mapcount and a reference
-of an unrelated folio.
+Consequently, swapoff hangs until the user space handler resolves the
+fault.
 
-Let's fix it by reading the PUD entry once, and by reading it again only
-after we split the leaf or failed to zap it. Skip a PUD leaf just like an
-empty entry.
+Let's fix it by dropping the swap device reference before calling
+do_wp_page().
 
-Note that, in contrast to zap_pmd_range(), there is no need to retry if
-we find a PUD leaf after we split the leaf or failed to zap it: there is
-no collapse that could move mapped PTEs into a PUD leaf, so such a leaf
-was installed by a concurrent fault.
+This has medium urgency, as an unprivileged process can make swapoff hang
+for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
 
-Keep falling through after splitting a PUD leaf, so we would zap any
-page table that a split might install in the future.
-
-This has medium urgency, as it can result in a use-after-free, but
-requires PUD mappings, such as device-dax or VFIO huge pfnmaps.
-
-Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
+Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: minor code cleanups, adjust comment and description ]
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/memory.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ mm/memory.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/mm/memory.c b/mm/memory.c
-index b794444db449f..60e07ab3306bc 100644
+index 60e07ab3306bc..ec98704eb2202 100644
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -2147,21 +2147,27 @@ static inline unsigned long zap_pud_range(struct mmu_gather *tlb,
- 				unsigned long addr, unsigned long end,
- 				struct zap_details *details)
- {
--	pud_t *pud;
-+	pud_t *pud, pudval;
- 	unsigned long next;
+@@ -5396,10 +5396,12 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+ 	 * drop the marker for a non-exclusive page.
+ 	 */
+ 	if ((vmf->flags & FAULT_FLAG_WRITE) && !pte_write(pte) && !rwp_restore) {
++		/* do_wp_page() may wait for uffd, clean up first. */
++		put_swap_device(si);
+ 		ret |= do_wp_page(vmf);
+ 		if (ret & VM_FAULT_ERROR)
+ 			ret &= VM_FAULT_ERROR;
+-		goto out;
++		return ret;
+ 	}
  
- 	pud = pud_offset(p4d, addr);
- 	do {
- 		next = pud_addr_end(addr, end);
--		if (pud_trans_huge(*pud)) {
-+		pudval = pudp_get(pud);
-+		if (pud_trans_huge(pudval)) {
- 			if (next - addr != HPAGE_PUD_SIZE)
- 				split_huge_pud(vma, pud, addr);
- 			else if (zap_huge_pud(tlb, vma, pud, addr))
- 				goto next;
-+			pudval = pudp_get(pud);
- 			/* fall through */
- 		}
--		if (pud_none_or_clear_bad(pud))
-+		if (pud_none(pudval) || pud_trans_huge(pudval))
- 			continue;
-+		if (unlikely(pud_bad(pudval))) {
-+			pud_clear_bad(pud);
-+			continue;
-+		}
- 		next = zap_pmd_range(tlb, vma, pud, addr, next, details);
- next:
- 		cond_resched();
+ 	/* No need to invalidate - it was non-present before */
 
 -- 
 2.56.1
