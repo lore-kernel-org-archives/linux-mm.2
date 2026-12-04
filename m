@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2715A606A337
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 06:11:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E276606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 06:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SxeMioI2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jSSDqp3+
 Received: by kanga.kvack.org (Postfix)
-	id 076C26B05B5; Fri,  4 Dec 2026 01:11:42 -0500 (EST)
+	id 454726B00EF; Fri,  4 Dec 2026 01:17:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 000906B05B6; Fri,  4 Dec 2026 01:11:41 -0500 (EST)
+	id 405886B05B1; Fri,  4 Dec 2026 01:17:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DE3666B05B7; Fri,  4 Dec 2026 01:11:41 -0500 (EST)
+	id 2F3636B05B2; Fri,  4 Dec 2026 01:17:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BA0646B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:11:41 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4F7191A0245
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:11:41 +0000 (UTC)
-X-FDA: 85505279202.04.A614E0C
-Received: from mta1.migadu.com (out-220.mta1.migadu.com [95.215.58.220])
-	by imf11.hostedemail.com (Postfix) with ESMTP id E911C40007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:11:38 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=SxeMioI2;
-	spf=pass (imf11.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.220 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 051CD6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:17:53 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D57A91C26F4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:17:52 +0000 (UTC)
+X-FDA: 85505294784.12.F0DD916
+Received: from mta0.migadu.com (out-109.mta0.migadu.com [91.218.175.109])
+	by imf10.hostedemail.com (Postfix) with ESMTP id CA909C000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:17:50 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=jSSDqp3+;
+	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.109 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796364699;
-	b=TW1frudshBSFLq811m7PI/h5XZctjSjzn8hs7hPQtFWi4F62vVB3dU2opTZo5mfcqJWjat
-	WumrJPfOnwzpCqtT1VjV/HGPR7RspBCuUpYRr1/JXYwR7pj5apwu4jVXHuoHbCLPO7PqJm
-	jy26sq+sG21U/V6kJpNCxBWisl8woQk=
+	t=1796365071;
+	b=RdYjN/l5jXariNldNQaxxQLnEXGTZRpFQYKJ/BZlXfva3/dYg+EUfpEq/gah2Ku9z8KbBM
+	KKvHekcCY8qCCqsvskgwn6KTsqU1x3e9ver7UGkoh+3/lJD/TwX7nUnWjffNpIUO7LJKaB
+	GaOASGi/+AT8gBZw8BVfBft/pv+VRiQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796364699;
+	s=arc-20220608; t=1796365071;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4kOCzKdWukWq/0RiPrWDMDsLbNgdDUcMmzxmfV/qzak=;
-	b=CNRjwSyxF5+akqD0fNMnQXVqArpWi16G3bLSEunXdzJ70hPyr1dZIKXIRzxlG+IkEjSGlv
-	z54YrlGsA+gmExnU/Nm9WnZr1gXln2H1ebehS+m3tY84iuc45pi7tw0aAS6riYs2QqWv5g
-	O63BLtFGXKLIzLiPB+11V+QX2hGkLc0=
+	bh=NPHzG15zwfglpJGZs818FxGK8PBfkRn7bUepdpTX62I=;
+	b=mQNOPgUKp/Kt5yjw4i8Gg2CORRkb1zJTQMy4/2c2uyrIjfUPdPHpDJ+at7wmz0jaZ/xfAl
+	C0g+KTWkKnkgPea+U14vHPLrlYJsm6pa10kZufDXyAlgVSnU4nm5a//1ERzSen4J3orR40
+	wCpa8Sn5FHkwSTBdRpKJj3/y1Ug6/6U=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=SxeMioI2;
-	spf=pass (imf11.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.220 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=jSSDqp3+;
+	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.109 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=4kOCzKdWukWq/0RiPrWDMDsLbNgdDUcMmzxmfV/qzak=;
+DKIM-Signature: a=rsa-sha256; bh=NPHzG15zwfglpJGZs818FxGK8PBfkRn7bUepdpTX62I=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796364697; v=1; x=1796969497;
- b=SxeMioI2hqjXA2yzxwY4yJ+pU92LhLm3cHfWhaSfvZf+HV89IducaS85Dfgl/cCfwMKqd0eV
- 67ufY4Ac7Tl+mDuUngd/ZeiGPSmZAJSEG+QdpzLI55jDkqIqGEmAufUf8l97VEoEz1xfXEpiKIu
- 2ZHrA2uV9YZOD2R2lrSo7S34=
+ t=1796365069; v=1; x=1796969869;
+ b=jSSDqp3+UcyWWYCMPahkNhj8f1bcPD0SUMUK/cTyIwmI2bOSgYzYwAZdg52YW8NrtSciu9Zx
+ abgGaaMebIJrnokLFzy4Zb/Baw7qftz3psKGhfexOMTN/JEgWAqvULvtWHXDaXc8GhZeb+Mo26x
+ e/bfvBm7ivGs1zaknRDoOcxM=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 237dab307d616922;
-	Fri, 04 Dec 2026 06:11:36 +0000
-X-Mizu-Trace-ID: 237dab307d616922
+Received: by smtp.migadu.com with ESMTPS id 8abf6b67eef481a0;
+	Fri, 04 Dec 2026 06:17:48 +0000
+X-Mizu-Trace-ID: 8abf6b67eef481a0
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 11/35] mm/hugetlb_cma: reset hugetlb_cma_size if the
- arch doesn't support it
+Subject: Re: [PATCH v2 14/35] hugetlbfs: fix integer overflow when punching
+ holes
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:11:10 +0800
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:17:19 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -133,23 +133,23 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  Jiaqi Yan <jiaqiyan@google.com>,
  Sashiko <sashiko-bot@kernel.org>
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <FF628144-DD72-4D37-9417-C1118D410BE0@linux.dev>
+Message-Id: <6BB802DB-7E76-4676-AAAE-8FB643ACDB7A@linux.dev>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: fzn6qhc1jgtj68uz7zijqef63pxggdmx
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: CA909C000D
 X-Rspam-User:
-X-Rspamd-Queue-Id: E911C40007
-X-Rspamd-Server: rspam09
+X-Stat-Signature: px1w1nodtbu6cehhg3y1pmwtxca813my
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796364698-77626
-X-HE-Meta: U2FsdGVkX1/NTZLb8vvH+5hGVDxoqwV239rrhcUXKX+jDQZnJqvVJV/4qswjsfABv8O8LhSmpKVVsz2LnbAMHXscMNsnq0sADwhypFE8cCuVmUJMFS6k6j2Z/SIuSq3S5UlHDfNgJZ6DP+KYWrqc7Rnt5lwn2kROhKVXsKDi3IpzJc0eDE4IR2iwred3EpCehwZcHEtf2hoNeQW52uV7MmvUfZj5N5PyxC6ES/izUH3qUO5tEqZV6JiKzZW6BNO8nDL/xaRGnwMJFPrOggJdsGZ8E3Cmtb9mEW2p3Tb99s4fppPRP4kEDqBs4/X+9iVXmllofqAeh5gGooCDBIs4PYRC62j/PrWA7IG8S2/tffQFn2flQc5NTOPc8WQmA11ydju9vPYNZNhg/+ZqqHZF29EltraVEIpiHJQLzMmC3GX1xKqNVyArDTxpL9GHmc3S1Z/Of5zUmCs2PjQsOo+0eEg0K0MiCfhlPB7EKpNf43lobMbknh/R/WnAdce7tTlrDlYaTUNtuocxFFXrl6SKu7qGPV/mV759xI7FR0Vg9CviiGTi+CpSB4QJmDLgwYHZ+nZ06j9Qxs2GzJ0En7GmIrY8nMQf6WGiXfHFerBrbECzkjR5grVYAVyxYaCToJByn0G+NawGO8ZoLl7NVDmqV8ANJu4O+IzKUGZ7D1XTlns9y5iKcxpNFCbpr5O79zYWcKSzacDrFxumMav1gugY23KzD0xX1jcojy9zkN7K56JDGk5oEYCtln8o2q8ZnA4Rh/8aCyCMkJU251tqqm0Mo33BLeRoW81CeY1HkZC4ZXH3fFyapitrAcgyqpQ/HtI2VCHIHzYpN2f9eJp01bFXzjnuf7kKBwgD9N0YoQJTOMwFjTpjJwloIdoPez3tuagfYW3CJ06Xipg5j+Xc+SIb7/g85eFGey1fCtsaV72Yk72a4RBaOLrS4NNAPWkerUlO9C0QtjH3McMDdzNGfww
- wkw0gImA
- Hed1Jl56ccsMB17k1vyG6Fessr8x9XvfVsjkSnFU7XJExGxfwza+Eqp35GxGf1H+6l8uylBCB2+N97ki6NEhKbYjMBl8ymK/7c6U837ln98ZiNScruHXkJWAcViOHUtqzePXUJzMZxUGTgncEfRYQWetoxGYX8h280DXDd0lryxCw0haMDXLmTdz3qeUjgIUQ1NZxfSgNdeCZB8Kl4GER8cR3BLPRLz/rWjTwtc5TkzuG2wH3RXTJ7e5HlpIxzFhnV50KWBrV3fLOjiOxQ9vIt/bFnP8PzIf/8w1cR/kapFt/0192yEnozK9i0qK439N8xjEGB03Mzo6PkdThVjztS/pOOvc5DjHgPI8zJMGgz95NbRr1VUpvh/AFnzBSHvtu7VpXA2R7iZ1vIrDfykdsBhNefOaMeUbunLJHgpxJQXYX7/dikKsf0300D1R5EI5Zx/AsQcvd9SSlbeJWUsy4WyqOyy5phUmcWjAtddLijRVq898FQg+1ONT6kyCUL/lC+LyR41NQg7qgutZyKhvsPnFFEf//FmRpS3GG1zfCEd3Ao5wg2j2C3URonWyY74yWLXIfo2be++p5AFW+sBdciglmygbOanyVEBDfvUgK0o2zF46mA21HEJV+LSkwVOZKtYQbKB3gWwwL6CcrdQBfz5PLqQ==
+X-HE-Tag: 1796365070-296797
+X-HE-Meta: U2FsdGVkX1+nNVGzcusYb7jj/4nROt3GbsK8gNQAx7QUx9aaCxa6K90fRAxAZ/Vcg1tLuHgtYRRWi04823N5jFnLZz0YC0XcpWaV50JznHkSRuRB0g/+NWalrTq5YR9YiX2vny8mZ4AFw1jSDql6rzhKML8byJY6SeWsPnJax1pYW+98iexE9Jln4oQdp50dOFs0wR2dkLGUgVA2WchjrDHcatW8Ja71XsjzPjsQx/wC1HJIwFLeZ+m82gFy9L9nKkb3g4jc9xnfCCUVHDPDatjodYwqHkQBLGLQYY3KVBkiok2NW10/5hBp3wSRxCaHB75B/sAdu2im9Ml+UrVkfWX2X/YdHAhSj6595E7Hw/iKP+TWwPBJR481W2Ej+sd2Rj6gYhF00LvX+jc3pZ+r47+3kLPyAYCP3jA+gQVM41e/TTMpJVEVebWMSnqAaAak0XbGs+w5AUZnGF8BfVjXFdF24pKzHMnsWrIaEzT8MamgsgLfWc1flAG3LWJvx5aLHYE0UfokNjL7T5MITCKM/sihlwM0gYPio8aeZLemN6IhNFZhBGaHvvIz25ku7Sdeb6h+1vDQtyHZ5hdyG98l469MCbq0hfcIskPSIqffjuMLrhIgyTL9AFCGBODQ/etseeq8G4YVmS+sbGXVA+pNk/lHnEMj0vfe7O0Dd3lolOqDGn1H46bSnWa4uaNnaECTbd/v1PFD9MJ/e4C+aYd41hBNmJS4QOj4r0qHvze5RPioUsgGaegkl1qoNxsu9r/bET6retPlK0C/UUbbDyC6Af9+mG44ztD1g0e9zmkPO/7s5JEw68+k2w8eO497AG/CV42VgsjPI2nggKzqFx5PVtmzovtCYch0V5PCmG09GPbnjSPDoI9B6foEmFWgO/Eiz93I1r1RRf0vRIAMX2M/AGsgy5GJXyTYYNySrOHwvXG799/3nTG7ehG0pqvxrs2qSyxBpzXz/HdquLR5oyb
+ c7QZxk1g
+ ACJdtXmJOaCy0AWMblEnYnRwm/rb4HYc6JttjJzShrUctQyxVADUQ+BmsuYIWTlEcVtYkH4h4DKnIRWctJXtgINCL4CNdGZp0VBtevXyCIuPDmwTUansT8VGFTN8hg+YqC7jv8d6SwRZGvxjuGlA072AE6+L8D7+4muFBFnlVrj/7+7tA23mUzhKi2KGgMY//jJTXyKNLGXlDHarcNQVPJeEJclIxOQyY/9Ifg6MgGfYewh5izJOD8KwYIjZ5xw0ds/MCYv4La54vNMDzzEgrTpVTFwtHU9+DNH2GHd+2XoiHqVktwct3bcI8dHCwpr20M+tC1QlbHYPi8hPpNQ+d8fGudwhjz2VnZOWEPmyrFZd+eqRfCXGXxg8vqD8ZCVKkrSyw8So9AgjFgURbzvVwboQASCoFqKV+7GHYAvM6GwJd4zlR0+o3KUUVuQhjG0zR60iiPKEi+Iq5UrYPvlZRIn/hv8sYnZBXxRIjYny0ogYIWMh/QUqeXt05pGlZdHCv+1q2DmDpnF16b9JkjVhLjLrPtUj9oqvXMBQRGIgA/8m7mMZFA8TVoUS7PQGftT2UA/ilDFBxUhLNVzikozz1LL4uCx9rfgJab/v1V1Pv03gJBqQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -163,40 +163,34 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 > On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
 wrote:
 >=20
-> With hugetlb_cma=3D, hugetlb_cma_reserve() reserves CMA areas for =
-gigantic
-> huge pages. If it ends up not reserving anything, it sets
-> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
-> the hugetlb CMA area exists.
->=20
-> However, if the architecture does not support hugetlb CMA,
-> hugetlb_cma_reserve() only warns and returns, but leaves
-> hugetlb_cma_size as set by the command line.
->=20
-> Consequently, we skip the boot-time allocation of gigantic huge pages,
-> which matters on architectures where gigantic huge pages are allocated =
+> hugetlbfs_punch_hole() rounds up the offset to find the first full =
+huge
+> page in the hole, and zeroes the partial huge page before it, starting =
 at
-> boot, like powerpc with the hash MMU in an LPAR, where the firmware
-> provides 16G pages. Further, we disable demotion of small huge pages =
-and
-> don't clear hugetlb_cma_only, so gigantic huge pages cannot be =
-allocated
-> at all.
+> the offset.
 >=20
-> This only affects architectures with gigantic huge pages but without
-> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU =
+> However, if the offset falls into the last possible huge page below
+> LLONG_MAX, but not at its start, rounding up overflows and hole_start
+> becomes LLONG_MIN.
+>=20
+> Consequently, we will zero from the start of that huge page, not from =
+the
+> offset.
+>=20
+> Reproduced by allocating that huge page with fallocate(), placing data =
 in
-> an LPAR.
+> it through udmabuf, and punching a hole starting inside it: the data
+> before the hole gets zeroed.
 >=20
-> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
-> the other paths that don't reserve anything.
+> Let's fix it by clamping hole_start to offset + len on overflow, as
+> there are no full huge pages in the hole in that case.
 >=20
-> This has low urgency, as it requires passing hugetlb_cma=3D on one of =
-these
-> architectures. No need to CC stable.
+> This has low urgency: hugetlbfs supports neither write() nor mmap() of
+> that last huge page, so only something like udmabuf could place data
+> there, which no reasonable use case does. No need to CC stable.
 >=20
-> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if =
-cma is enabled")
+> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate =
+hole punch")
 > Reported-by: Sashiko <sashiko-bot@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
