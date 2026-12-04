@@ -1,97 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90CC8606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 20:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDD05606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 20:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7U6fg1i
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ce3Ofcf2
 Received: by kanga.kvack.org (Postfix)
-	id 654AA6B05B2; Fri,  4 Dec 2026 15:34:01 -0500 (EST)
+	id A865E6B00EF; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 62C1A6B05B3; Fri,  4 Dec 2026 15:34:01 -0500 (EST)
+	id A10BC6B05B1; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 569826B05B4; Fri,  4 Dec 2026 15:34:01 -0500 (EST)
+	id 8D7D76B05B4; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 29C776B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:34:01 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0DFACA0579
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:34:00 +0000 (UTC)
-X-FDA: 85507452240.20.18EF956
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 512D514000C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:33:58 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I7U6fg1i;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CD1D6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:42:26 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id D78E81605A7
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:42:25 +0000 (UTC)
+X-FDA: 85507473450.06.E5AE467
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	by imf31.hostedemail.com (Postfix) with ESMTP id E5B3E20002
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 20:42:23 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Ce3Ofcf2;
+	spf=pass (imf31.hostedemail.com: domain of vdonnefort@google.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=vdonnefort@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796416438;
-	b=KYUHg7TEZgYsS71YK3yK3Jek+/C9vxLRvyjVgATWD7N4UpAefprk5SgOJOZGJRu1NbXoE4
-	XGCSFznFx9iBJZO1fkcWM+x1KG2FZv+nVP7yPmOekgPf1V3p3Oz7ibQ4JePPCIVtY9Jkg7
-	oEuEtgNBwswnlV7jEYxXgdoR9C24T5s=
+	t=1796416944;
+	b=4d37EbEJRvlu/qeOqkDYgp9oeGD2O5XOALj14qtZC2/SzyAnKu6nebTDZTdET8CO4/CrIU
+	BsYBT9+J2BMgazPRWY+qU5zQbwffb400//PWWhopHLUoS3xDehNxu74pV8Vzse7KABAucR
+	mM/tUmSiFiuy08zweIEmXcaXL1nd2B4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796416438;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796416944;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=A2ZBdd7Mz5HxH5vnnUuV2mPiphECjVnefsMpYeQdooA=;
-	b=SnQLmbvRdSbjrjCztC4M+kTDJKtx01hoIQS7++4yWXJ6AnIdR007qhb8CRYHPnfgh47bjh
-	w54nnCqqNTHMyxepM4le6CQ4DUHtQF5GZ4KExtZSphoO6fRqnH3LiPUQ9Ja+yYx1OnMpuf
-	VmXpC/dyZmHrdKZeKC+ivulV1pFs3Ks=
+	bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+	b=MQ32HjuWy39svnvJH60INph0KipkRQvNOFKK1CRkHC7gwTxzSkgRoDRScxFBmVrHEOY8Pr
+	f4V7r/RwWEmisw9v/UdcR97qmVD/IRRogL7N5YCthX5tssZj4F/1ZfsvulLURQeVmtOrIT
+	C/ZB6zMttmUNGi70iEOcL5PnBowQwmY=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I7U6fg1i;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 36B8243B83;
-	Fri,  4 Dec 2026 20:33:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358D71F00936;
-	Fri,  4 Dec 2026 20:33:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416437;
-	bh=A2ZBdd7Mz5HxH5vnnUuV2mPiphECjVnefsMpYeQdooA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I7U6fg1iIheUEV+LcIgf6d1Tbncn/IPnTDjLMN27EvlizDZX0En9Si88e+4jeHf02
-	 y9uwlScspW5pmrGjcD/0IOel7jtxbOZ8c8WaalXKYV+MHT0Dkb2fWeUeUu6I1I0yZ7
-	 NNVuyrX8XUg9dIhFKOrDqzth84jRow6FFAUoxBAETsqEt0Im/hHooBKZSkJP379TP5
-	 NQEH+VFKoGmexjFFCxrOx2QR350XizVo7+yKokVgX72wwyDgR1cHrVvISttv3PsXl/
-	 E1rT6RnSiw/gx6aC621IwJMUpBigkhfeOGhwqPx0XZ0Py3FQSOtCWAMNuWCrlrUBlB
-	 yRgMEMZ64VW/Q==
-Message-ID: <sashiko-outbox-250630@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] mm: list_lru: charge per-memcg lists and XArray
- nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Johannes Weiner" <hannes@cmpxchg.org>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Chris Mason" <mason@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, linux-mm@kvack.org, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Dave
- Chinner" <david@fromorbit.com>, "Harry Yoo" <harry@kernel.org>, "Hugh
- Dickins" <hughd@google.com>, "Kairui Song" <kasong@tencent.com>, "Matthew
- Wilcox" <willy@infradead.org>, "Muchun Song" <muchun.song@linux.dev>, "Qi
- Zheng" <qi.zheng@linux.dev>, "Qinyun Tan" <qinyuntan@linux.alibaba.com>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Zi Yan" <ziy@nvidia.com>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261204173929.2355221-2-hannes@cmpxchg.org>
-References: <20261204173929.2355221-1-hannes@cmpxchg.org>
- <20261204173929.2355221-2-hannes@cmpxchg.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 20:33:55 +0000
-X-Rspamd-Server: rspam04
+	imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Ce3Ofcf2;
+	spf=pass (imf31.hostedemail.com: domain of vdonnefort@google.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=vdonnefort@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so10075255e9.0
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 12:42:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796416942; x=1797021742; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+        b=Ce3Ofcf2J4JscKzffsIjD4YnKkdQ9qGky3VNltMGvZCvyxKPd5g/dWm1qdtAPhNpcU
+         upCQmxNMI8F/ZFX5i4Ro81ImLzp8k8FZ1JuPPy3zyfwf7c4B9pHEszsKM7b5np+slzGK
+         f/D2T7+E9Vi1zkIV0rMoe18AZrVWsgpbBG6d+ov/mv680JnJJ/Q4gDyuA5O6pZeJNU8S
+         DUt9c98gx1GZWPLWs/YMeTinoMICInDpMe6X5LCsPAmFokbqWo5g6DKTVn3BOnEovgdJ
+         hXnTemILzsFD9A17cZN5tdkbCjOhOwr+bRzy8D+NMCCVQIEG1bujVmO0QjYGxxTDLk4W
+         HEQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416942; x=1797021742;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+        b=AoAS7LtXmDuk2MOXKEnZADV5z0fcWXJah8fMZ/edmSK4oRlTFVqXKrINZlYGSlXdWU
+         QJKzG711qDpFoM36O9z2yPQPTLi84rF3o3Gxhf7TAnXEvmH2EJC1XpNJI5ali0wF5FnU
+         Cj4oHclmA5RRa4fYgmkwMnkLnh/oV0qGoNgVoMtn9gYEb6TPA6ikfrl9kDsE30C4pcVv
+         v4MqUU79uMk1HIq1steLCMiB9KOKlTj9FtrktyFpP3PyR+QqG6NAcsnwgMhFsR1+08KD
+         OiPAs4AEtamvcK1B89WHoFaE+thcJF372A8t8vKYXPL8ybvP5Eex3JicfXQtWYpp5yvP
+         F5Ew==
+X-Forwarded-Encrypted: i=1; AL+hErGNR0vCGdKv/WvwRI5whIiyNjcMPaAhcyQSWlNM/54LkVF7Mjuh0yHrjoXM/Pg7xAXooFj5chFcSw==@kvack.org
+X-Gm-Message-State: APuU4Z9P2x97znmgfPALIRmWgxqn88hoy37V6DXPAn9ybxX75KWxG5mM
+	mVpgNCNTX8ymAb0QnxIqd9RT0jGBTLgFJ0bAfNsDSbs/5kh8IJEWiju3Poar6qdp7w==
+X-Gm-Gg: AZFdTZeyCXmkj6h7EfnJ1URyHkz/DpWb7frOVtX6yvMj53jiWxwAITxSjsQM1ITNEPk
+	TN8T6noVGkL0fB5y26sFKCRxuG03vVzjR077BjOayiwkbGWdD84KMuVgrFFIKCq2uyKpq1BvmzE
+	6CPas3llqxsPMNeayYw3nWhnQfh9oD26ktoGEajceaj/ZJ8QNZKXANSUefcuM+C/APkR4wynUXF
+	DgH97p9wbeDE1+hMyXAJtK4FDdF0kQAjA5pg6VS4ED0rw7QeMwpI4unTCzQ7gLTA+5s5/Imcmzd
+	jqCfNFxTFNK1XIWQPUaSMRBZGVjuL8O/GEZO08wzHbTdNge/GeVLXBI1ibR26hwa1tyoUxbkCPT
+	Hf727s5KOJ2XnVC0UFCFu/X9VpeMsp1bXrQLj2tTY0YgKDrR3iDTbuQXk2yL6/fxqME5K1SaO2r
+	488oygwJxDjDSWQssote0OZUOzRPGK2CM8T5GMgcbVvoam0W0oTovKmy2dtJFq57KNq4ZDowz4d
+	TTNkFRdYOFXQmNmL2PsEQpzmX90CQlrmlYsJi6EblQ9VKkJGgQAkO6z2UZ1Gf9HEBjRXSviiOeM
+	6M880QBC7UP9Bu97MdfXUbw0IxJum/ZQnLE8A4rQsGmD15NZL17dczlz7a5EZiaFszxnyYd57qj
+	ys4JUTONV8EoAyyhb7eIo6pxMnjN6PdBmqr0GlxUnZg==
+X-Received: by 2002:a05:600c:e54a:10b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bbeb8d4973mr40644145e9.19.1796416941734;
+        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm7545224f8f.10.2026.12.04.12.42.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
+Date: Fri, 4 Dec 2026 20:42:17 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
+	akpm@linux-foundation.org, m.szyprowski@samsung.com,
+	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>, mark.rutland@arm.com,
+	hch@lst.de, ryan.roberts@arm.com, sumit.garg@kernel.org,
+	sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org,
+	david@kernel.org, danielmentz@google.com,
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
+Message-ID: <axMlqcGkay7HC2vf@google.com>
+References: <20261111110738.872947-1-vdonnefort@google.com>
+ <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: E5B3E20002
 X-Rspam-User:
-X-Rspamd-Queue-Id: 512D514000C
-X-Stat-Signature: pbchn1941h4ykhpuhbjincs34a7tmf4e
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: 494wgom7k7hz3k7e6t6d3ahoox4u3wik
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796416438-782287
-X-HE-Meta: U2FsdGVkX19A9JCpn7zeufjTsRyDHGhzFB0DfCmD8FGFAu+VIYYmJjPBBHM9G1DG0upRqe7f9jKnSYom2fa7qWz14GCfSPhqp8rKmHRQartwE3U586hA6X3XaF57K7tdsn+/d5YwljB71E2u0HgFHi8Bo61rHOQD1ZECEByUBXRK+tv9YPgdZdFcHBjBUClYw1w8E73q+XfH3+RJygrxDYBJlqB5yFrOdJtQPzjsvMa+G6ployDIh5tGeuq7Oe6eGN97UrD9yuejKoKgdIeCup8vWy2n8eJ+ZEU5Q4uS3qTBnpKZGNhjP6hA8W88n408XTPSXtRDJadXuhht37ryj+4n7e3FgQmL4JFicdSFr27wsKQsoILimkmTnk/yW1cbV+FNc/cAS2RVUIGrNtOx4wJRU+yc7518d0F0sNrwzawfW7eReeSuVwnLI3SyLA4tDpc66DS7mHafeFo8zcXki1q5fZ4gWLO84Mg3/jDcAgZ//+XBkrLGCAyCfmZc23DrOgPzNsHnQmtDeEjp5no4EicvDtGxfO0QAkLprO6fRE/daY/EuxO9YAKzZmVgEf+iNaOS4V4iPdqCka+QtxYXzh2lj8hF2kX/+KpTNExY0AvX8r7qcH2OcSoE6vANDyVJYWSsYBKUoSFwma+BeZz0iBzXABXfogUN8dn6wHB8MLktHFJCJK9WZ1oUpKEt0WX1TPsPfxmQRULwYXMjXuPJlBg0lSo2hddJwY2mrmmGwcctKP4eNkFKZBZh8MIgq7P1Flk0n9aBn4FEgmMAmzt5MoUaU+yPUYKNQWkOYx+h6E/QQ7bKQNZCkYUiCj22HeWbIQv1ZmTIDsHnQZxGnfZX4PwvzemX9l1Fa4u70YT2m24QcdGWO1R5+WB/kfhz86UfhWEx75ETLQP0m6EQSZIy0B3yu2hfPP8E3um1FCbewOpONSgm0fzpvgO5QgjauAy2zOisYCI5MZOMYIeiZ0B
- pX/QtapL
- EE0fr4dBYr8E76y+BGFbGqfR5Qg+9XE6LYUMpgLwZ4hRTwxDlcdpeA2teDTOxuzskZQ7DNPOVfD5kChA610dRx8uQ/gPzBLGIKGMzdeZPYGovoU4dsU3KvP27wcIvFh4x+nrDM9QGPgXKsSKN5sGiw1hcKPFk4xgllvJlNvrspif8xmbZvzyDzR2zJQDpQmtwC2NHh91FGtMS6hcx/7HMYG3BDUQ5KOYKZTnPHAz3aPSNwMJsQNPnJRr6Ioq5dKkjwUWSIUuM+Oz4Lvm3RKXOOtCFbztkzUbayOsOveT0bBsL9HxDdBHgJuhqe4Pl9rrc9vukrRWICr34TK695ae2sb2Kn58vjSV7aJS6RgYY4jU6cB2eDXJDb+QhDfOes5658UfLguEbqb9aS4xR2Tmed7q59uDb6XAbbguGV9QeF0tzgbm5YspsvLYWz3K6xHwzN/OTexkgihhXYH5Vsrb5z6jXIzl/UjZ2ZuYZMyZxvtGTwNqCAQtgKHeewuSgGWdMfU94rgzYZmmOFzUb7IKrpTnNiLr+LaxH5oGxj0a+QescrjUUVT7tIXA616RSpdXp74ZV5yPuNDYt5DM+hlvQyjhsc7uYBp7hInxOMLyKGH0L1M8RCgYe4vwO/+yQjutKm9abRk/7P9xHAgsidwasJsrMc4qUbIgegslj7ZFIq0vEb0miWsN2Zj5eK8SnhEadmD0cjreb3q8xXAhoRnONRTZp2VLwTIr+4CyZrlOVGGUwWY8dDmNn8xY/aAmFxEDiA6xYWKzZK5q93U9UzlwvE6C2GxDPdVpBaNsILZwjdeHnGYMtkhIuHfIkYIdS9B/tz5QDWeqGI92uE9uap7rP/YhBp/BtTMZSyE9tlygYKd+XKr1kxaCGYS3wSlwaDmHXbhv2PGz8+E3D3PfyZdshEBJRT0v4mvkanuvd4hJbYXy2AZI=
+X-HE-Tag: 1796416943-273541
+X-HE-Meta: U2FsdGVkX1/NRpF0NfhZ0QQK6x+u/ZafIy1naklXmbP1yproP1D/wv05oduhPcs7o/HCiDkbZtiiz97BxO98QEhfD+r9bw4/UctO7WG5mKsXSujLnUtOLNrrfsQeNT34DaDudRpRyi6z1Vr9eLJawxM0Py2WL5hV1AkRr+8kp+zBmcAvCKPqRyvdRwf6NPCz15WRvY6o1QJEhFljcaSpFhlNIKUdc3F3Iu+PoBV6dK6abC9F6BUAtpWDKHJt8xkPOE0gFRGIG53tyFRLZreE9LlP1FBv0K1jgxA/eMs9VbEd2MQVf85OVweXzqwymrbIH5qxxgQufxd3xUICQlW0GJJm1YXf235CSo5ckgSJvfno8GflnI4/LTJon/yPlyk8JcTItmzg6YpsMuQwr232e+sdWe2KS/G6tXBl3eQhAf9mcjtdvKFxYIvP1EfkonpolST8Zl163h4Pep/PZKSd1c4OzIQ8I6ZDcG5gMKNcVKBtSgRZnfIIBs0sVN145lZO+CpgyahbqqPqNt9xX+us8NE7M8IKMgiMnaDMvwtRn2K7AyFBOJt11V2dmIfBFQYreRyjzqpm8UMXZ/K8k7kZ2+i2MFpvAq6bP6EN8wMtpLd0xLhblPyrohEq0pD++WmbkDOPt6w8Fn3VVw+QXmE2dTQQ4GmmRdlkDEtivLGS5w2DnWT4APN4B0RA7aSmHYeS7RAF56e8m6i9/11BzkRmBriFCOI6c2lgkNR6qkAXk4mMNaKIWTuFbgDO+/hIwmJukMruPaPWa9vDzAyA7bqes2nKp2a2tf+Lh5NqahwOMLYc4xiZdk2h3RlJ7GidoqhwutdGqKor0fXsDUQpvoRIWa2zR4l8FrsuyNlJZ/Cx6JBPEagweTMnIduGBuqwM8LIkReD9FNxRNdSQazWSRg2PWLvwzgOiqbWOjj2P4CrI24vqZniL0Ql8Db9N6JyxGSDiCE6tX1ycRDP5/GW8Ni
+ uu+zb7Vp
+ jS4svNVryYUfZHni8j3GAkfKYVXjvLj5zPL3S1RnSBKn4bKq3XFXaC+boqmmMyV6yfT3V1TPMFW7vWXU6gkZZqPwFLeAfTOkuO4YFGCp07K8+tmVZDU42MaU0al2BW3IbGUTXfX76rUf0+O+CpW3//fsuQc7KpoCg5qzhtLBtioJVfidENHpxSOl8YFHIqUDpG3s/9GN7a1mYysMwwRypR0ZpK6LegnDP6Yiz5jSi33a+HY91sW3v6ucChC7hcRAQb4P/wsZrleyALbIsjC20BzN/m27U1nRjzvJfAYl2haUUsyabPDX19cGIxuKnMLw+V3t1CL8cJQo7OeeNTby8sS/jxLrYLO9CO485cLIif+8ukwSVdnya6xdDeGa2bezaIXKuxxNudQj3wpUplY6UXeJQ+oTb8gQ8Q3q2dUubNntOTUKgrbLJBzLA8ufOomTmOgDw7hAp6jy0isI+AJo62RDmTrTU7ogScBgG01E7csIR6nmoXCUVpDoaZu413PEauw3fduBW8M27sdXnCvEL3z72iXwx6HFkeCPU6Kyv73zVd/Rucn+7L3d1oqru6JsiG8k9edAqkIRf4qtWCpYjdMtey92QWTtvCAPzX6dw1URbjWWPZxOt+9LlbzcrejRpAEFKCXCTGC9a/VTalABXOwqydhitSqtvUCJGHdWL1WNvG0X7GXtcJVxQoa1/KwtnAGpc5zEwjBqmHCJaN3lChADaMKkIFzom+lBbzzU0Lp51AQgj7PBpUYdOqJrraB7u0hLSc62u+rjOM2/k7H+5A0T2QWoBSvyeKVviOJ3Gk2yNMt7Xo6RXCy9UQg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,170 +134,215 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Critical] mm: list_lru: infinite loop in __memcg_list_lru_alloc() on
-  XArray -ENOMEM
-- [High] mm: huge_memory: folio_memcg_alloc_deferred() still triggers
-  memcg OOM
-- [Medium] mm: shmem_unused_huge_add() can trigger memcg OOM after
-  charging list_lru
-- [Medium] mm: zswap_store() GFP_KERNEL list_lru charge can deadlock on
-  oom_lock
---
+On Wed, Dec 02, 2026 at 03:47:52PM +0000, Robin Murphy wrote:
+> On 11/11/2026 11:07 am, Vincent Donnefort wrote:
+> > This series is a follow-up to the discussion that has started here [1].
+> > 
+> > When memory is lent to the Secure world via FF-A, CPU speculative
+> > accesses from NS to the lent pages can still occur as long as it retains
+> > a cacheable mapping to it.
+> > 
+> > Ideally, lent memory would be "no-map" but that would mean giving up
+> > MiBs of useful memory, so let's try to do better with the help of a CMA
+> > pool.
+> > 
+> > On arm64, modifying the direct map at runtime is generally restricted
+> > because the linear map defaults to block mapping and splitting blocks at
+> > runtime may trigger fatal page fault, unless the CPU implements BBML3
+> > or the entire direct map was mapped at page granularity from boot.
+> > Forcing last-level mappings system-wide incurs a severe penalty we want
+> > to avoid. Instead, this series introduces targeted last-level mappings
+> > for designated memory regions, along with a generic "lendable-dma-pool"
+> > CMA driver to manage unmapping and remapping on lend/reclaim transitions:
+> 
+> This has a lot of conceptual overlap with the ongoing CoCo work here:
+> 
+> https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
+> 
+> Delegating memory to a Secure TEE should be the exact same thing as
+> delegating memory to a CCA guest in terms of kernel housekeeping - a page
+> goes into a different PAS and we can (and must) no longer touch it, that's
+> that. Shared memory is actually in the same boat too, it's just "delegated"
+> from a guest back to the host, and while the guest does still touch the
+> memory in this case, it's still a change of PAS (from Realm back to NS) with
+> a potentially similar degree of linear map manipulation.
 
-commit 6f3d882240ba7c4819b5952c2c4c0480a5d5931b
-Author: Chris Mason <mason@kernel.org>
+The way the isolation is enforced changes what the kernel has to do. On a CCA
+host, delegation is internal to KVM and doesn't unmap the linear map at all. So
+there's no abstraction to reuse.
 
-mm: list_lru: charge per-memcg lists and XArray nodes
+That series from Aneesh is strictly guest side, and is about sharing memory
+(contrary to lending the memory). And just like CCA on the host, it does leave
+the memory mapped into the linear map. I do not see any abstraction that
+could be reused either.
 
-This commit charges per-memcg list_lru_memcg allocations and lru->xa
-XArray nodes to the target memcg, and passes the folio's gfp mask into
-folio_memcg_alloc_deferred() instead of GFP_KERNEL.
+However, the MEMBLOCK_PTEMAP introduced in this series could benefit CCA guests
+by having a fixed-size pool known to contain last-level mappings while keeping
+the rest of the linear map with block mappings.
 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index d065b26a94dfa..329da86c388ef 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -1048,11 +1048,12 @@ static inline void hugepage_exit_sysfs(struct kob=
-ject *hugepage_kobj)
->  }
->  #endif /* CONFIG_SYSFS */
-> =20
-> -int folio_memcg_alloc_deferred(struct folio *folio)
-> +int folio_memcg_alloc_deferred(struct folio *folio, gfp_t gfp)
->  {
->  	if (mem_cgroup_disabled())
->  		return 0;
-> -	return folio_memcg_list_lru_alloc(folio, &deferred_split_lru, GFP_KERNE=
-L);
-> +	/* The folio's gfp: a failed charge falls back the way the folio's does=
-. */
-> +	return folio_memcg_list_lru_alloc(folio, &deferred_split_lru, gfp);
->  }
+> 
+> I appreciate that there are still differences, like some TEEs only being
+> prepared to share specific fixed ranges of memory, that justify some new DT
+> bindings and/or other specific discovery mechanisms, but beyond that can we
+> please try to converge on a single common abstraction of memory state,
+> rather than have multiple different implementations of the same thing? Not
+> to mention the potential for conflicts - what happens if a CCA guest wants
+> to interact directly with a TEE and tries to delegate a Realm IPA through
+> this standalone dma-pool mechanism?
 
-[Severity: High]
-Can folio_memcg_alloc_deferred() still invoke the memcg OOM killer when
-called with GFP_TRANSHUGE?
+the lendable-dma-pool doesn't delegate, it only lets the caller zap and restore
+the stage-1 direct map. The caller transport driver owns the actual delegation
+protocal.
 
-GFP_TRANSHUGE includes __GFP_DIRECT_RECLAIM | __GFP_IO | __GFP_FS and sets
-neither __GFP_NORETRY nor __GFP_RETRY_MAYFAIL.  A large folio charge with
-GFP_TRANSHUGE (for example from collapse_huge_page() or an MADV_HUGEPAGE
-fault) avoids mem_cgroup_oom() only because its order exceeds
-PAGE_ALLOC_COSTLY_ORDER.
+The guest would need to unmap that memory from its linear map.
 
-Here, __memcg_list_lru_alloc() charges order-0 slab and XArray nodes, so
-that order check does not apply.  If the just-charged folio pushed the
-cgroup to memory.max, this can OOM-kill a task in the cgroup (even from
-khugepaged) instead of falling back.  Adding __GFP_NORETRY avoids this.
+Do CCA guests support FF-A anyway? If it does, it would simply have to call the
+dma_zap_direct_map() before lending the memory (doesn't even need a pool, since
+can_set_direct_map() is already true for those guests).
 
-[ ... ]
+-- 
+Vincent
 
-> diff --git a/mm/list_lru.c b/mm/list_lru.c
-> index 5d4b660f9fe42..a00cd1f4ceeca 100644
-> --- a/mm/list_lru.c
-> +++ b/mm/list_lru.c
-> @@ -481,7 +481,7 @@ static struct list_lru_memcg *memcg_init_list_lru_one=
-(struct list_lru *lru, gfp_
->  static inline void memcg_init_list_lru(struct list_lru *lru, bool memcg_=
-aware)
->  {
->  	if (memcg_aware)
-> -		xa_init_flags(&lru->xa, XA_FLAGS_LOCK_IRQ);
-> +		xa_init_flags(&lru->xa, XA_FLAGS_LOCK_IRQ | XA_FLAGS_ACCOUNT);
->  	lru->memcg_aware =3D memcg_aware;
->  }
-> =20
-> @@ -591,10 +591,13 @@ static int __memcg_list_lru_alloc(struct mem_cgroup=
- *memcg,
->  {
->  	unsigned long flags;
->  	struct list_lru_memcg *mlru =3D NULL;
-> -	struct mem_cgroup *pos, *parent;
-> +	struct mem_cgroup *pos, *parent, *old_memcg;
->  	XA_STATE(xas, &lru->xa, 0);
-> +	int ret;
-> =20
-> -	gfp &=3D GFP_RECLAIM_MASK;
-> +	/* Charge the heads and the XArray nodes to @memcg, not to current. */
-> +	gfp =3D (gfp & GFP_RECLAIM_MASK) | __GFP_ACCOUNT;
-> +	old_memcg =3D set_active_memcg(memcg);
-
-[Severity: Medium]
-Does charging list_lru allocations here also allow shmem_unused_huge_add()
-to trigger a memcg OOM kill?
-
-In shmem_get_folio_gfp(), right after charging a large folio with a tail
-past i_size, shmem_unused_huge_add() passes the base GFP_HIGHUSER_MOVABLE
-mask into folio_memcg_list_lru_alloc() while holding folio_lock(folio).
-
-Because shmem_unused_huge_add() treats shrinklist allocation failure as
-non-fatal, hitting memory.max on this order-0 charge can spuriously
-OOM-kill a task in the cgroup.  Adding __GFP_NORETRY in
-shmem_unused_huge_alloc_lru() would avoid invoking the OOM killer.
-
-[Severity: Medium]
-Can zswap_store()'s GFP_KERNEL call to memcg_list_lru_alloc() now
-self-deadlock on oom_lock?
-
-During a global OOM (or SysRq-f via moom_callback()), out_of_memory()
-runs under oom_lock without PF_MEMALLOC and invokes the i915 OOM
-notifier:
-
-__alloc_pages_may_oom()                (holds oom_lock, no PF_MEMALLOC)
-  out_of_memory()
-    i915_gem_shrinker_oom()
-      ... -> __shmem_writeback()       (holds folio_lock)
-        shmem_write_folio() -> swap_writeout() -> zswap_store()
-          memcg_list_lru_alloc(..., &zswap_list_lru, GFP_KERNEL)
-            try_charge_memcg()
-              mem_cgroup_out_of_memory()
-                mutex_lock_killable(&oom_lock)  <-- self-deadlock
-
-Because PF_MEMALLOC is clear, try_charge_memcg() enters reclaim and OOM
-when the folio's memcg is at its limit; from moom_callback() (an
-unkillable kworker), oom_lock deadlocks permanently.  Passing
-GFP_NOWAIT or __GFP_NORETRY in zswap_store() falls back to swap writeout.
-
-[ ... ]
-
-> @@ -631,10 +636,12 @@ static int __memcg_list_lru_alloc(struct mem_cgroup=
- *memcg,
->  		} while (xas_nomem(&xas, gfp));
->  	} while (pos !=3D memcg && !css_is_dying(&pos->css));
-> =20
-> +	ret =3D xas_error(&xas);
->  	if (unlikely(mlru))
->  		kfree(mlru);
-> -
-> -	return xas_error(&xas);
-> +out:
-> +	set_active_memcg(old_memcg);
-> +	return ret;
->  }
-
-[Severity: Critical]
-Will this outer loop spin forever if xas_nomem() fails with -ENOMEM while
-populating an ancestor cgroup?
-
-In a nested hierarchy (root -> A -> B) where ancestor A is not yet in
-lru->xa and B is at memory.max, memcg_init_list_lru_one() can succeed
-while xas_store() and xas_nomem() fail to charge a radix_tree_node with
-GFP_NOWAIT (e.g. __filemap_add_folio() -> xas_store() for shadow_nodes).
-
-Because the outer while condition omits !xas_error(&xas) and pos !=3D memcg,
-the loop restarts on the same ancestor A with mlru still non-NULL and
-calls xas_set(&xas, pos->kmemcg_id), clearing XA_ERROR(-ENOMEM).  It then
-retries and fails forever without sleeping.
-
-When reached from __filemap_add_folio() under mapping->i_pages.xa_lock
-with IRQs disabled, this causes an immediate hard lockup (and an
-unkillable soft lockup on blocking paths like THP faults).  Checking
-!xas_error(&xas) in the outer while condition exits the loop on error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204173929.2355=
-221-1-hannes@cmpxchg.org?part=3D2
+> 
+> To me this still looks suspiciously like all the previous vendor-specific
+> "secure heap" proposals in a trenchcoat...
+> 
+> Thanks,
+> Robin.
+> 
+> > 
+> > 1. memblock:
+> >     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
+> > 
+> > 2. dma-mapping:
+> >     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
+> >       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
+> >       pages from the direct map and restore them.
+> > 
+> > 3. arm64 direct map support:
+> >     - Implement the "lendable-dma-pool" hooks.
+> > 
+> > 4. OP-TEE support:
+> >     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
+> >       dma_zap_direct_map() and dma_restore_direct_map().
+> > 
+> > Testing:
+> > ========
+> > 
+> > Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
+> > under both SMC and FF-A transports [2]
+> > 
+> > static void dump_direct_map(const char *label)
+> > {
+> > 	printf("\n=== %s ===\n", label);
+> > 	fflush(stdout);
+> > 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
+> > 	fflush(stdout);
+> > }
+> > 
+> > int main(int argc, char *argv[])
+> > {
+> > 	int heap_fd;
+> > 	int dmabuf_fd;
+> > 	struct dma_heap_allocation_data data = { 0 };
+> > 	size_t size = 1024 * 1024; /* 1MB */
+> > 
+> > 	if (argc > 1)
+> > 		size = strtoul(argv[1], NULL, 0);
+> > 
+> > 	dump_direct_map("BEFORE ALLOCATION");
+> > 
+> > 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
+> > 	if (heap_fd < 0) {
+> > 		perror("open /dev/dma_heap/protected,secure-video");
+> > 		return 1;
+> > 	}
+> > 
+> > 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
+> > 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
+> > 
+> > 	data.len = size;
+> > 	data.fd_flags = O_RDWR | O_CLOEXEC;
+> > 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
+> > 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
+> > 		close(heap_fd);
+> > 		return 1;
+> > 	}
+> > 
+> > 	dmabuf_fd = data.fd;
+> > 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
+> > 
+> > 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
+> > 
+> > 	printf("\nReleasing dmabuf_fd...\n");
+> > 	close(dmabuf_fd);
+> > 	close(heap_fd);
+> > 
+> > 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
+> > 
+> > 	return 0;
+> > }
+> > 
+> > [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
+> > [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
+> > 
+> > Changelog:
+> > 
+> > v3:
+> >    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
+> >      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
+> >    - move conflict check to flag-setting time in memblock_setclr_flag()
+> >      (Mike)
+> >    - Rebase onto v7.4-rc1.
+> > 
+> > v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
+> >    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
+> >    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
+> >    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
+> >    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
+> >    - dt-bindings: Document arm,ffa-lend-pool (Rob)
+> >    - Rework the Optee support with a separate ffa_lend_pool.c file.
+> >    - use walk_kernel_page_table_range_lockless() for
+> >      can_set_direct_map_range() to fix folded page table (Sashiko)
+> >    - Add missing TLB flush in ffa_prepare_lend()
+> >    - Disable hibernation
+> >    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
+> > 
+> > v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
+> > 
+> > Vincent Donnefort (8):
+> >    memblock: Introduce MEMBLOCK_PTEMAP
+> >    arm64: Add support for MEMBLOCK_PTEMAP
+> >    dma-contiguous: Expose rmem_cma_ops
+> >    dt-bindings: reserved-memory: Add lendable-dma-pool
+> >    dma-mapping: Introduce lendable-dma-pool
+> >    arm64: Introduce direct_map_is_ptemap()
+> >    arm64: Add support for lendable-dma-pool
+> >    optee: Add support for lendable-dma-pool
+> > 
+> >   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
+> >   arch/arm64/Kconfig                            |   1 +
+> >   arch/arm64/include/asm/set_memory.h           |   6 +
+> >   arch/arm64/mm/dma-mapping.c                   |  71 +++++
+> >   arch/arm64/mm/mmu.c                           |  22 +-
+> >   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
+> >   drivers/tee/optee/protmem.c                   |  48 +++-
+> >   include/linux/dma-map-ops.h                   |   9 +
+> >   include/linux/dma-mapping.h                   |  16 ++
+> >   include/linux/memblock.h                      |   9 +
+> >   kernel/dma/Kconfig                            |   3 +
+> >   kernel/dma/Makefile                           |   1 +
+> >   kernel/dma/contiguous.c                       |   4 +-
+> >   kernel/dma/contiguous.h                       |  10 +
+> >   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
+> >   mm/memblock.c                                 |  39 ++-
+> >   16 files changed, 630 insertions(+), 31 deletions(-)
+> >   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
+> >   create mode 100644 kernel/dma/contiguous.h
+> >   create mode 100644 kernel/dma/lendable.c
+> > 
+> > 
+> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> 
 
