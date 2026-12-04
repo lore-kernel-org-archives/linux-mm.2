@@ -1,92 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96F8D606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 01:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B002606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 01:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjwpNix5
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bsH4KIjU
 Received: by kanga.kvack.org (Postfix)
-	id 89E7B6B05B3; Thu,  3 Dec 2026 20:26:34 -0500 (EST)
+	id E9D0B6B05B5; Thu,  3 Dec 2026 20:31:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 828566B05B4; Thu,  3 Dec 2026 20:26:34 -0500 (EST)
+	id E4D3F6B05B6; Thu,  3 Dec 2026 20:31:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 764C16B05B5; Thu,  3 Dec 2026 20:26:34 -0500 (EST)
+	id D639B6B05B7; Thu,  3 Dec 2026 20:31:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 42F5C6B05B3
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:26:34 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 23F0C4022A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:26:32 +0000 (UTC)
-X-FDA: 85504560624.21.2469045
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 4FD9820005
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:26:30 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MjwpNix5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B10B26B05B5
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 20:31:32 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 27A8B120231
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:31:32 +0000 (UTC)
+X-FDA: 85504573224.09.5417FC3
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 6E69D4000A
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 01:31:30 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=bsH4KIjU;
+	spf=pass (imf12.hostedemail.com: domain of 38BcSawUKCMcryxv0t11tyr.p1zyv07A-zzx8npx.14t@flex--elkin.bounces.google.com designates 74.125.82.70 as permitted sender) smtp.mailfrom=38BcSawUKCMcryxv0t11tyr.p1zyv07A-zzx8npx.14t@flex--elkin.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796347590;
-	b=WLAkoF/UOEXPMKgnOsNP8av5o3p8kxicTVX05rFjpzG872Pciv2hvguVSamXMSzPIW1r88
-	Wghpfc0ys/JDTTFakctibTwCy+w2iYUTI2PKa7b4eDZdU7j1SfxBmkHseMBRQmKQz5Itth
-	N8hRhI2kV+V7tQoA+HUj8skcDx9mUNM=
+	t=1796347890;
+	b=ZRDH+MsxZ0gAQx4xPpJrDcnZ0lYxUOrc/uoGEV693ex+GykDnCGR4E4KoZvur/ehotct/k
+	SJMykF9CqqVhhGvmlx6g4ZVjkhBn3WCUNdpMlPTfZaOjfSfIY0UBQ1irIp3FlxIWhOyoGd
+	S7mXkvlXS5yD50OzFeIbsFRNnT32h6k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796347590;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796347890;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=n10AEcRpDpSRZ2ucaKXL5DiL8rNDjrOHT8aNZh2efX4=;
-	b=NYkq6cGrxYlZ/StaDa7RNazSck3HwZQjj1aVwbB/wnZYwRHw/e/HyCj90SFJgMw8LI/O7j
-	RnE86H25Obs/uWUsYCfe9qJw32OH0bUJ4bSQKxx7Zmy/fz3MZfvbUCjCeDKEOM6/SopJiA
-	5LSctaVUB/ay/6fxVnaTk+sowiR25EU=
+	bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+	b=Yl6j9YSpLEIun2qAosQkg7ayh50wktjOh8uWc6ylE9qt9elWTQZV0jTjUwqSci7f1IPo98
+	z0XJ1Qy6mYip5PL87HVBDvooCMAEYOpv3RTDFwi9GWJXwtyfd8hZ1fIRnCOCDaDiNT3F2v
+	Ruve6ZolwygmYAhyohOHJtYT+SoAqjs=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MjwpNix5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A9CD843B26;
-	Fri,  4 Dec 2026 01:26:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EAE11F000C2;
-	Fri,  4 Dec 2026 01:26:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796347588;
-	bh=n10AEcRpDpSRZ2ucaKXL5DiL8rNDjrOHT8aNZh2efX4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MjwpNix5PpmZd16HnaHI9O/vnnTX8LguGYqsevQujbduBpz3k3MHNFVJ+j35cMGWB
-	 WGxUROCKD5A+mwYjvjrX7myxdZqwhAG8Ewx9dihipiOmB5g2Hh+y8hTN8VWQOtQATj
-	 0xG9WQJSJHaVv4xpaEZpcn0emqmhvpUTVKJI/uGzd0mFvY9C3GwsucfCG8HrHFVT3f
-	 zZmlS3n3mS6F7ad87kmdB+FdsooU0oQNYq7MI97F+EApZpXF956raEApwtCcESKlGH
-	 VQpXppBUwRABWqbcxFccjqUpxraD+D7tQZhMyIdCy9c0be7BsGBUgd5GMp4oyDj0qa
-	 U66ahw5WkoHrw==
-Message-ID: <sashiko-outbox-248890@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] xarray: fix index jumping backwards in
- xas_find_marked()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Morton" <akpm@linux-foundation.org>, "Matthew Wilcox" <willy@infradead.org>
-Cc: linux-mm@kvack.org, "Qian Xiao" <heyheyco@gmail.com>
-In-Reply-To: <b0bf98a720f546f69ae25ce7a9ebf702.2@linux-foundation.org>
-References: <b0bf98a720f546f69ae25ce7a9ebf702.0@linux-foundation.org>
- <b0bf98a720f546f69ae25ce7a9ebf702.2@linux-foundation.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 01:26:28 +0000
-X-Rspamd-Server: rspam02
+	imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=bsH4KIjU;
+	spf=pass (imf12.hostedemail.com: domain of 38BcSawUKCMcryxv0t11tyr.p1zyv07A-zzx8npx.14t@flex--elkin.bounces.google.com designates 74.125.82.70 as permitted sender) smtp.mailfrom=38BcSawUKCMcryxv0t11tyr.p1zyv07A-zzx8npx.14t@flex--elkin.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5fe5174so861768c88.1
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 17:31:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796347889; x=1796952689; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+        b=bsH4KIjUUrJykWlzir135gr30AR33FdHo32r5B1PFJZgNuWcnuHLUTcl6VQhDEwVb6
+         t+gNXN4BL5fZHY+5nQFLce46/RFkxlwjqGBrn7wz8hC6EPMd9cmpau/xciW1WoNTy4Vm
+         OcZJGZIMjGkTdFfi+ANl7W7LB5pEYFUWeqiEdZoXCFVEUSHBew5OLX7ULOwmrcgSpB6V
+         fbrzxhmNDruIGhZwcM4y+BivvwHHcQwPwBDcAULgp78Z6pQ3fu1Im6UA7+x63CIESdzO
+         adXLf70Hn4qqAOjQLwi7ctv3SeXXeHbqs52J0X7x1co2ybmYP9tZnD8Ri6gfEZLca36E
+         xVGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796347889; x=1796952689;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+        b=Hwsn2Ivin8RDrLRQ97c3NixXWDI5+xIz6dMChcR5Io/9c3BpK4W17qfEbWwtmSBG2k
+         hTQ8YMee+53PnC1X3mTvKDPqbpAfk0cYjBcMJradHS/6gkWb8MhOitPGXtR2YaXbJmDf
+         S9rl2V9ujYhaICSlhdIzpm0sz+zQ9W4rN1ClQOwGEI0Tlz+U2CI4brjlca35iHW7KAvu
+         aTHAtJjUNLwfXcsWkOd6iQSioNONz8A2bu6wRGBzRCfhKntmd2emGGzwB5DpLBNHxOJ4
+         wkJOPE0AHzWBhCWeP4VXZc39VV24I4sYu1f9oTO4xCLcVwpuj/f99e1mIvppnAVs3vCj
+         cMew==
+X-Forwarded-Encrypted: i=1; AL+hErH6oUlXZAp+eQ7Cdk50QcV0Ir92y8E1QQulavq9ChBNE+MsKAjWiK+ohNFVh+0KuR+EEctaALNj8w==@kvack.org
+X-Gm-Message-State: APuU4Z9SUk/QJmk9BI/5EQ2jLXJrWgHq2dnA20Nt0AQICrUBnEqZu2V9
+	0TGG4Bn2JbfH7dOCh8UQ0Tdb/Ejh9SGAOf9pF+dV7D8Os8cwF+S73y4T/wmAkOwuXRvLitPdBdu
+	EjQ==
+X-Received: from dldz1-n1.prod.google.com ([2002:a05:701b:4181:10b0:19b:2ad6:6374])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:171c:b0:144:fdf0:9d91
+ with SMTP id a92af1059eb24-1b5d712e2fbmr436764c88.24.1796347888617; Thu, 03
+ Dec 2026 17:31:28 -0800 (PST)
+Date: Fri,  4 Dec 2026 01:31:26 +0000
+In-Reply-To: <c2f060a9-d437-481e-b910-8f188a436359@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
+References: <c2f060a9-d437-481e-b910-8f188a436359@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204013127.888382-1-elkin@google.com>
+Subject: Re: [PATCH] mm/migrate_device: use locked folio in migrate_device_{range,pfns}()
+From: Elkin Cruz <elkin@google.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, linux-mm@kvack.org, 
+	Lorenzo Stoakes <ljs@kernel.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	irogers@google.com, stable@vger.kernel.org, Hui Su <sh_def@163.com>, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 6E69D4000A
+X-Rspamd-Server: rspam03
+X-Stat-Signature: bdyim4sn66odx3zkcwrg6wdwgfzgf81j
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: ggawp9tre67ticwtyxuphw5ian1reyc5
-X-Rspamd-Queue-Id: 4FD9820005
-X-HE-Tag: 1796347590-55968
-X-HE-Meta: U2FsdGVkX1+RS/H1CGRMcXXm8ZRyD60n06x23j372qsVX1UXHH/di1BlHlIdZg0Dcc6L/VM4foEm+75w7LBMrDtvKs7V9JgMMGCkxuteCG54dmJG9XUHE3F0CDphQG+TTZUperJLOuEzoPAqiv9LfSfZW4YnS08Xeo4n+c2gs98QZbf8COP1w+xXsbCX0ydFOaDlKhhL7mxHYnCmAQSVYD3aEO4yqxHqW54D2lqmwQYGB8tfEVCg46zfjShzQnfcziVvcEqjYMnMO9lZBQ2ltEOFZ88wer3xViOZevNyoqwtKjyV3L0jxlz5L6la6693xSWp9jb9ehKFJQ94FCgV3c/H7/R4nIz129VvuOMb0jgzlZsMja6sNIGtbN24RgrjMBBBrjF0HfG/G85BwXkQU/WiINoWzVKj+SipbvvPJfvU1Pt8HfskYSH9vgYyMZDA8qgSQaWF9S/orwoBN9kCXvCL/HOXFn/EB04VJWrTHWBGuLqp8fn+jggwZYwrkUYIHUctQaoAaEbJM4/hJsAX9p2wHwauWR1Cc57RZ1xxaDPGOHGV/Gz7yJvmWjpxxOMfh4BaTqXup9OLka5bRERyUYn9q3C6ecWzwA4ljQtO3QBgZ77hoqs7P7ZTpC7V6C4AaZnb4/+8fZHGf9hOLiay+ltHXaOAUavVguJWgU1WDNLWvWagSDUuxNfCdPIeg6BNKwklsEtpe8rFwq5RRQWD0IqviheLbP3LMTb3H+J0e7mGWDLdiiADk2vdxKpLUcIk4UjkAFba8nt3jnxOJrMxTFkN2QCNz7G1VPuzIlPxTvLnjnxbXhu1Y8kNrda0cQA0kKg2oldZKJBfSY5VIyAAyP6yTZFmlGrBtHCxFqzNESZOsvIBaGMjipJAiW5E6v0Pme7RNu3+vK8en70ey0J1bWmACejxlVijgOr3ETnYOjnxniPTxg6y5VJB0ohQkzSkXRjU6vltuDzTbqayt/t
- bTb3sgXj
- Qrb8dNSKsOooaZrNXS2ICZfORIG0majF47xyENxYmRjGvlUdWgtcqYosmBZjgKZoLlP6XnTBlh5Ahhu4CGeTDFTelQDZxEp7viuyFNxJp+CcdPrq76yoGFckwNnfhzmJPkCVLR3pjrcwnR5aG1dMDj99hzjWylc/bBcLooD0g9XRV+1OovJrX0AwWPRggR65MEo+ygQ6JuijWdFz9MlHNCYEirrYDj0uWVNctnibTKdHnontvF8OjkAoPBzfAhLxCkU1bBlBDtsBSiaKgyUpvBW7ig/LHfIcgFfJ0n0gtD0bLmiIoG61xyP4OD2U2TSkDQIZeMx2g/TX0yIf15FMZ0jsJ2vfatQPSRjr4qHQUEZz+CD9IDsbE9xZ6f4Z+baEnygqGjcBSqo9EYrkDpwLAxDxzbHzwOje8K4zl8knOFR9MYTm1BOV154UiV21gRCZ2Aky4A6BsAHSOTMfk+iCvsvdZFPVVGgBsZNiw5MC9r6jO6AxbfqX9CudmYEf5Q06Bc/PDdYkb9Qx2RJQ0BGM7ErMcYW929+PAy0Z6buRURsXWkujTo8hW7aqQ8RuV5l5FIrWPdprQ76Tlc9/0W0ZVeNtaX6zs6enDa6fh5xVD0rCT0ZsbZKdp+DzULYLZYHpJqSFgb82xMWOyhbO7SGB3+h55sl37rIuvfquf+4/5hc1E7d7o1J8wT3lunxQ7SJeJ5NMtQsSZsCrMAbx2FrwAsm9irW+Eu7rjRM9RhUehzVP4HPw0LaFAfdpKe3KKsXnLKGBl1YCsdwTj0txjxYnMW0mXwJOIVOpzlPquc2iHZv9qZTIVt4f7GUw6bZ8qsDlYx/WxjIk3LTr+f1hvLsqud0oYlroQ5MHPFvQ0Wg3ZE4fWcdx4u1Nl4wXcnUkEW7CEh9EZMWbMMWZj6jHXJpJTD9rAHMYSyEu8yhtKv7WQ5ZOMOCiH0DClse3CG6o0w0aCsArYNZQPyHIDfRY/VFL7rjSrYW72
- 5mSJX4E/
- 1KcT9dLXT/L14IONZb4juA==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796347890-882498
+X-HE-Meta: U2FsdGVkX1/PztusqB4mVtJNz/k2v/ZrDTktEfcRKrr93JyO4RRxfsnSPF/cJiSs/p/7a1T0uZSt23I3dgIrJbX3t5bKxs1u/9YS5iJ9G148LT1rTdkWeCXctygS+3Snme5F5AwLPuLVbyilHAKtB1SCvDOlpFdRFB2Ihb6MzQ5EAtWYw2m9rCmWJRCvg7w2VIeqCZbvQURivOxFOJIAZ1CwAUaSCLRDzH7Y0hiRxtqvxNpRfapxX7/SbIBJEizsMTd+7y77vNOp207G2zK9ZRrbctUrB3bSxkuHeReRJODS6obglVOntuKZrSyOUnda/15sDr+OBpYeWATsRpKSGJOga79DnrZ9rx0mMM44bBKJxS9NjLzasvEkKhLdWxh1qYDS2RUBFjL+jkdIZE5lQQMjIg9eCatRyeLSaYMurFZ1Svyzj+/UEXCfrAjr0kNo9c/u6jz+sGHA4B9SXRs/u5Wwvwm5M0pImR/FyS58TCzD6SeRC1E3r7W78z10F7P+2tHaTeaNQ1cNlEEwbXREhLyRRXkSQfkSoUR3Eex1sNmYm5PdOoVlaFYgnnPWWe5Pfypq7yBh7zH5fcSrgxVrjjMCQICXPTA/3mYeyTSas3yfMiAY9WCsQiQG/LgwaXoKnSzQ90TvF2HC2OVmNpKFQBAA4rhy0LVXq7mM+LYsAnDGLDdVQAa9P4CESXhMiyl53ndWIBfI0dzdMmocfLkeM2NE4dGh5hdyo5dTECfteDGAwTdllJuxY+Et9bLZFgV96JtrtVDDz4uS8HFCp+/Ti4f3q2CXlJzOqkVJwVrI5OktsUdzpKeuScuZxp7V3oUCzs92UPM616CqJM1uqaz0VpYN6rCzCH+K2ktPTFzUFlYHhag/J66aBm5Nmq5HieKr8r/R+D/iMQFPWwH7IGhssmBJH9ALRnKLD3Flk9sgOZp2eGycx0tr8GjwWfjtD+dnl3qRZ0CDyeua+K1zlEX
+ sGfkbRZ4
+ RUcmZDWsiXEulQzKkaPWdomeD/2j+6yPMMuafT+j6GJNNmxvZXK2XW/I35bciA2Nk+HCmA2j8jdCumFfsl9kNwTU7wiawDQDNvsEa2gJLpu32gWfe4B2HmZabb6ib4wjCYVnPE1xz+5Bm1D9WWbwZ/XNtXfMJ6u6YBH+YS1gqWP3wLDKi7TRvHd9lTLDTzBvJj7p1mRvtOIaj4xlxZeaGiIiBVCN+XMB8yq0Is7wYrl//6rW6rqKc3Q8zBp/wAbJ42S/8xcLqDmefEPjI0mJQkH05I1WXr7iaIDhyzD7FZsQfPxWH2HZjXYeoaKJTSlubld0QBG1EbAt4sV4MOWOsMEp5OX4QrPU83f6YPKBwCHDWfixJkrKlTlVZwbTOt+kQTazsLC5XGAQFVgvZaPhqqboekj8AXtaci8P8CBt+cdQsAGq2GrSFpKdo5zYf4T+KsHzL6GVYLfbGROgGt2//32VtNRF7YNzVJWGf2ADO67c9GZgiZFwYDbeyev1iNymKYw6s0xIYdBqYcRUhgO1BZJ4qs6ncfi1gMh4tbUKq/HsFvZF9qN+2q0Q1xO1ft/RUeVVKzpdhIkM8Lur+rBesg87K5vonFey13KMbFTngeOhpNJaDOF7tk2xRQ0J/Mzg03Dxy58ZVYAmnmpbNKwB/kP4WMtJ4oqOZsvTwmyrrs9xmKB0eMJaiGos4+P1hQCCZUwonf2wYbspxKR/2YnWTjapzV8RmWGBcKkrKD5K6pB3JzzB9LUbuHEEy1BPL8GQ6DNblIbnJo2syyQX4uMMZP2M1nD234iGKfqgTEIWyA6BVXS3LOe8qxRO6p9FDzrH6z0Y3vCEUcwRSfMGogtrLny11Ayz0wCqO6znKngaQoZnQ9Temcu9xr+0+9X8Tfj5Z9VlNAmz5eHtjcapoOfNtJ7VN2tTznV+BhNXraEKLdV1KsUs9SmifinSeFg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,105 +116,24 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] xarray: missing retry check for in-place split in
-  xas_find_marked()
---
+On 2026-11-26, David Hildenbrand (Arm) wrote:
+> My memory came back, I asked for this exact change and we ended up with:
+>
+> https://lore.kernel.org/linux-mm/20260924041210.13d04b8be24495fc593665283d2e4453d449502f@163.com/
+>
+> Can you review that one? it does more refactoring, but I think it covers this
+> change as well.
 
-commit 0b16d0644fcf9d5b7e4eae2d0ccfab3c8c7a45b3
-Author: Qian Xiao <heyheyco@gmail.com>
+Hi David,
 
-xarray: fix index jumping backwards in xas_find_marked()
+Yes, Hui Su's v4 looks cleaner to me and covers my change, so if you want
+it to land, Hui's is nicer :). The only problem is that the patch is now a
+bit outdated, it needs to be rebased.
 
-This commit keeps xa_index unchanged when resolving a sibling slot in
-xas_find_marked(), realigns xa_offset with xa_index before advancing or
-pausing, and returns XA_RETRY_ENTRY if a concurrent tree change would move
-the search backwards or descend into the wrong node.
+Thanks,
+Elkin
 
-Link: https://patch.msgid.link/20261127222110.3755894-1-heyheyco@gmail.com
-
-> diff --git a/lib/xarray.c b/lib/xarray.c
-> index 8c09f6c6cd8f7..5b68f41480610 100644
-> --- a/lib/xarray.c
-> +++ b/lib/xarray.c
-
-[ ... ]
-
-> @@ -1512,14 +1523,14 @@ void *xas_find_marked(struct xa_state *xas, unsig=
-ned long max, xa_mark_t mark)
-> =20
->  		if (!advance) {
->  			entry =3D xa_entry(xas->xa, xas->xa_node, xas->xa_offset);
-> -			if (xa_is_sibling(entry)) {
-> +			if (xa_is_sibling(entry))
->  				xas->xa_offset =3D xa_to_sibling(entry);
-> -				xas_move_index(xas, xas->xa_offset);
-> -			}
->  		}
-> =20
->  		offset =3D xas_find_chunk(xas, advance, mark);
->  		if (offset > xas->xa_offset) {
-> +			if (offset <=3D get_offset(xas->xa_index, xas->xa_node))
-> +				return XA_RETRY_ENTRY;
->  			advance =3D false;
->  			xas_move_index(xas, offset);
->  			/* Mind the wrap */
-> @@ -1537,6 +1548,8 @@ void *xas_find_marked(struct xa_state *xas, unsigne=
-d long max, xa_mark_t mark)
->  			continue;
->  		if (!xa_is_node(entry))
->  			return entry;
-> +		if (xas->xa_offset !=3D get_offset(xas->xa_index, xas->xa_node))
-> +			return XA_RETRY_ENTRY;
->  		xas->xa_node =3D xa_to_node(entry);
->  		xas_set_offset(xas);
->  	}
-
-[Severity: Medium]
-Can xas_find_marked() still return a split entry from a lower slot or skip
-the entry at xas->xa_index when a marked multi-index entry is split in
-place?
-
-Suppose a marked multi-index entry covers slots 0..3 of a node and a search
-starts at index 3 with advance set to false:
-
-CPU0                                  CPU1
-xas_find_marked()
-  entry =3D xa_entry(..., 3) (sibling 0)
-  xas->xa_offset =3D 0
-                                      xas_split() / xas_try_split()
-                                        splits slots 0..3 in place;
-                                        slot 0 keeps mark and holds E0
-  offset =3D xas_find_chunk(..., false, mark)
-    returns 0 (not > xas->xa_offset)
-  entry =3D xa_entry(..., 0) (E0)
-  if (!xa_is_node(entry))
-    return E0;  <-- returns slot 0 with xa_index =3D=3D 3, xa_offset =3D=3D=
- 0
-
-Because offset equals xas->xa_offset, the first XA_RETRY_ENTRY check inside
-if (offset > xas->xa_offset) is bypassed, and because E0 is not a node,
-xas_find_marked() returns E0 before reaching the second XA_RETRY_ENTRY
-check.
-
-In xas_for_each_marked(), the caller receives E0 from slot 0 (below the
-starting index 3), and the next iteration realigns xas->xa_offset to
-xas->xa_index (3) with advance set to true, advancing to slot 4 and
-skipping the marked entry at slot 3.  In xa_find_after(), xas_sibling()
-sees xas->xa_offset < get_offset(xas->xa_index, xas->xa_node), treats E0 as
-a sibling covering index 3, and loops again, also skipping slot 3.
-
-Similarly, if slot 0 is concurrently erased after xas_find_chunk() sees the
-mark, xa_entry() reads NULL and hits continue with advance still false and
-xas->xa_offset at 0.  Follow-up commit "xarray: keep advancing after a
-concurrent sibling store" sets advance =3D true on the xa_is_sibling(entry)
-branch, but does not cover the non-node return or the NULL continue branch
-when xas->xa_offset !=3D get_offset(xas->xa_index, xas->xa_node).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/b0bf98a720f546f69ae=
-25ce7a9ebf702.0@linux-foundation.org?part=3D2
+PS: I have to get better at keeping up with the email. Sorry for keeping
+this in my inbox for two weeks :(
 
