@@ -1,103 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EDD4606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42B21606A338
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:51:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fhdkr5dP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wk+yZv90
 Received: by kanga.kvack.org (Postfix)
-	id A6E776B05B1; Fri,  4 Dec 2026 06:49:15 -0500 (EST)
+	id 236086B05B8; Fri,  4 Dec 2026 06:51:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A1F736B05B3; Fri,  4 Dec 2026 06:49:15 -0500 (EST)
+	id 1E68A6B05B9; Fri,  4 Dec 2026 06:51:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 90DF36B05B4; Fri,  4 Dec 2026 06:49:15 -0500 (EST)
+	id 0AF536B05BA; Fri,  4 Dec 2026 06:51:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5C2B96B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:49:15 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2391F40386
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:49:13 +0000 (UTC)
-X-FDA: 85506129786.26.91EC242
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 42ACA1C0007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fhdkr5dP;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D7E2D6B05B8
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:51:22 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 777581C3A4C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:51:22 +0000 (UTC)
+X-FDA: 85506135204.27.76587FF
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 8CCBD80007
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:51:20 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Wk+yZv90;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.49 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+	spf=pass (imf30.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=azpijr@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796384951;
-	b=GTDuMQlZKPRwhV0VW5x1I1EHQ8xC4A2HNNNtuws2C1TJ+tbC90QAtjhtwb0QNn95064Lbk
-	y0eheeUf4mKGMB6T8AMW+5da54sC/CER5Tw5Qd+MomzdIsBWU+SASXUAFN46mNjtJDzPIl
-	III1TRmRNsUMManXDpCYPMlsZbOS5XY=
+	t=1796385080;
+	b=n0fqFe0+ODJMWDfe4E0QetZLoPtLWvxwRqGW7FWNgT0wkONakkgKW2vxlzQA9b5f2cSYup
+	ry2UiVujtqGI35wSEpatVwm66qmMbyheBTf9Aa0w66PlNv9O3OqPJDNg4pkgjeIXwcIvTI
+	IvULii+LBQwK/VgeZKWZT7HK7D1q0qI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796384951;
+	s=arc-20220608; t=1796385080;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+68bfPZNSBM0lDhOU40By2g0STDvJj8CefcNMk5wE1M=;
-	b=e1UismZBjL3zsMhNWY2wJD3UCYpnOxIl5o5Ou7slcP3pJm7yxMJUIdqIdUotEUnLgECD5d
-	wyRMV4qWU/njukkMeg7K2LD2k+VEHOH82lwjcgSR9hh0td+3V5OnIZJmjYn6xlYnhmIeBO
-	HjnTx/VWr9rUIH2hjrcqbT7ni9vw2mQ=
+	bh=fzi3W1QG29xwoicRqlho2V1KF2anH/E+2/cMojGG1qo=;
+	b=2nnuhzDgqVSEUF4jsnk3yo9SDpxO0tflsUFK+kLHskYjrQaJ1Ej9zqAEup0QjysYq2k7Lm
+	/AYxlVcTo7aTjGfPTbpKWE21g0bE+UvIW0v74rDWIKeHm+1jaHUdPhUCqyHLsAq/wlQ20U
+	+Ptx3B9JK45EOl2aDL/Wl9g6bQubU4Q=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=fhdkr5dP;
+	imf30.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Wk+yZv90;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.49 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso359435f8f.2
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:49:11 -0800 (PST)
+	spf=pass (imf30.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso688894f8f.3
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:51:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796384950; x=1796989750; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796385079; x=1796989879; darn=kvack.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+68bfPZNSBM0lDhOU40By2g0STDvJj8CefcNMk5wE1M=;
-        b=fhdkr5dP5aX5fVNllFH0PEMBBumOofoET6vU5zA2HOy3sC4Rk3vDhVcmpnjzdVGKY0
-         EaInlleplpXoqmDaSCEAC3yaSm8hUgRKXUZ7lD558w1jp5d9d92Jp2jlmJnRpviVT+Sl
-         EWaMrIYSHhFhuLjhSKXMyCuCwziDkiFN8TE8X13Suv0yCikmCmboRhne3A7pby79in6f
-         QQPtzb9uCNjFI1go8vph6SPjfESvzIk/ZYUN9IXhPyJ3qkLayhPJuVAcrNGGj1MKiWey
-         Dd4GYWkvT681VFL3bh9tI38QAgJpnRISWmGW4BaghCGmo+M0CSGX1EZdqPRfwDazwh+t
-         hjBg==
+        bh=fzi3W1QG29xwoicRqlho2V1KF2anH/E+2/cMojGG1qo=;
+        b=Wk+yZv904xCd0DhTeMr4bNr5Z5JW1d36gIqu22WSN9jq3WBWkYqAiL0EvQKQTQUZSf
+         yoq3tgE2hD7x48ckzpUg51rfGzxqATVP32lIzel6ZDOdDSbpAtdda8i+5tVkW6peJamG
+         Ryt7udbYPvA/+wOo/47qK6tTqRJUyE+pD7PUqJMSMYsTGW/oQQfW6KIOsZfpk7IufbtM
+         ez6oP503+3pAgTcx1d96GvHFK8VshAy6b4rb9K+CwMResdV06ZGPUikzQiVG+UwiOmQR
+         ixo51G4KBqGUIl6fdSWwbmxhRYDYBEfX3dgf9BBce4hC78FkU0jJb+JQL5xPG1rHts8d
+         Jqfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384950; x=1796989750;
+        d=1e100.net; s=20260707; t=1796385079; x=1796989879;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+68bfPZNSBM0lDhOU40By2g0STDvJj8CefcNMk5wE1M=;
-        b=pJi32P+WkKa2A4Yb4CrDu+7F7Y9yVRQccj1PldOleKSvsqTN4KZrdKIjKLH+9qFzuu
-         ith65vfJWBppuk4lLkIabOru1NtQeaGEpklsK1FyySeUJ2XMh264wtfN+QvR2TfoOT7U
-         cVGW+gSoqv2jmCbTR0wumiPgkuoTH9BJrtoQrKrXVyC3w2PF9THojR5Fu4+Xuf4bqVqV
-         VBHFB4iPC924V0Fi7FlcRKhgXwMRl826bG5Ff5r6kPWKXGlhaopW1UXWhYIW62gx8aiE
-         sqyVqrUfjBQWL2sSi24OWzsgEKFOiMLlT4ZMM5AB2hJgsX10t392QhSlYWzEsVEEPxr/
-         4/Lg==
-X-Gm-Message-State: APuU4Z/lbsu7+iDnSIA4KrAskHS+/dfd07QmYb5qkclVOAutTBCucVNw
-	7SzxilK0qrvvzhNVhgPmUe+x/5wXRtt0aqLaMmqMmjGpe07HWH19M27U
-X-Gm-Gg: AZFdTZeFYDqGJejPVR5QJEhbGN+V7P/tEQ9LXS+aCFpIm/4a5uNaRBU0pIlhCZMT1jP
-	eeddSAPCeY4SkadwltE5gYPKbFIRdpocc8swvRaY8UfLIlw0rpJI5E00BQt/JCTF9RQWK++4UYx
-	nl4qb+8oPnoHMYyOpKsfaXTBrQSs2DBlX8AuVwyvSHJ1BDocLdd8YXBWv0hnkjh2zLRxi+EbrHy
-	CKv+gzoW9imMxHR2GhA6BWLvJFwZM95NRJP7R/71UJ82vWD2WCCFC2T2P7vM0n2M+fd1R8jApcY
-	lI46vOT6xXSs5Ih7PcgR08cwaFq7zIDKtg0LG+EHrir79mLKYLSnGDAgYbIWl5m1KGmAf6VL0DQ
-	IOCnC5rBIc6tELBInslD9up0XRhKjXkXDqhhE1NNQXTJlRTIlRalILin8zQ1eim2ymUa2ADlGR9
-	q0shexDT/yIb2wjCNnBpn0KprOnb/0xZ5AO2Ug4bYsIsjIoporzSwPeoe38N3r1en523MQW5RGl
-	igyUol1cQybPzvhyWPP58Irp9tuR9gO9bXlQhwqdY1rfDRihBi79NKHA0MZtrsDZvwxw3+jCaeb
-	JgslF4lUXG9Hafx8tLjI7EPmV15qZbDizExUiVfM890QobKXuBVYpzkN
-X-Received: by 2002:a05:6000:1884:b0:4a8:647c:f965 with SMTP id ffacd0b85a97d-4d1ea887511mr3941874f8f.41.1796384949666;
-        Fri, 04 Dec 2026 03:49:09 -0800 (PST)
+        bh=fzi3W1QG29xwoicRqlho2V1KF2anH/E+2/cMojGG1qo=;
+        b=lnk4dAapUM7zSTGG92N+N5FVUButyteuRjutkYfVPH7x3NG7HvZsbLqqLJY6+rAzdu
+         Ae3wYGzDeFxbrxUUhg2hWU1qbfKtrFNiFWuobXky/gD6k7OhNa2txyrPweROy2QIM0mj
+         QxH7Occ8do+RxtAwgmtg4XH+VsjCgTC7npDsCYwWDGs0JtfPZxbNaJJxZT7XEwT3drTE
+         end0LH6Hfgf70O66Amam710S5qwiEROnk9Od+BgPYLuWRcnQqXnaAH24bVu8P7tYwMKG
+         B8Wgl98HjvYVnueh4afrTIekPHXEYdzRkKtrbKOBNLmqkRA6oEiqtGLNZs1yrRKkaSUU
+         W9+w==
+X-Gm-Message-State: APuU4Z9L5XlGiFiBp3elFNPtfgkJhcAjQBO4gfDRPAvzB4Awga19pwQE
+	5WrtyGGiCjuZES4mefdGY3uwdBdXQ7I6TpK5/p7c0kzl2kcYtvUw1Uiq
+X-Gm-Gg: AZFdTZf9WcJDtMtfk3RefV8QPyTjHltvKgTrcmNYWa2rmEtyiK4JCqRJK2RS6hSy6kG
+	QyqpdTIZOd5Yo7h3br+HfMEtQf0Nw+6jEpSMHiWWrvVnSk2xk2WTELg+j2IsmRcLe7ZeJgpkpan
+	dJt61FbcYi0FJl9ZxUOAXruUFkGzD45hrdm5HHuCbxoopujq1l4glAdEAvFysUv9dp6Af7YrRMd
+	9qkshAateb/ipJY0bZpE3Ye0lfT31tknobW7HL1BPmXr4UQFW/9AenuZ1pjtn6G2NOp3frbWp4K
+	JpAev3jKHt6XHXxoebGZK2eDa3WeXsBjGPlgtZmjTz4UpaLFUugKeMQ7TA/kZzwe8R5dA7fIjne
+	nacH9z/2MfH+9XIzkum4JLdsQPGk1P3LOxJ450PF93t6KUcfesP2hlX9NgO+vYthZLCuzaqXA53
+	A2cSllGTCe4VPNgFm1FaZzfRIYpCa7R5wtjZK4PJHOMaXltwaYwpa/aPug1ngZ8IXtV2wMAJNrN
+	e61jVHBl3kikfXcVSgbosx/rILEHIV8TpEw8s45n8mAKC4BOKaMH8bWtt0has8RwE7lvwx1wWJ6
+	wD3wUBEI/Z9wYc1e1oqI4k9gz3PHjDs38gPOwjPtpo8w+bdOZfRFO6M=
+X-Received: by 2002:adf:e010:0:10b0:48c:58d5:30fb with SMTP id ffacd0b85a97d-4d1e2a13060mr2590800f8f.5.1796385079112;
+        Fri, 04 Dec 2026 03:51:19 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm4827470f8f.7.2026.12.04.03.49.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b54sm4331826f8f.17.2026.12.04.03.51.15
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:49:09 -0800 (PST)
-Message-ID: <837b6aff-4a85-403e-a271-45f2da9bdeeb@gmail.com>
-Date: Fri, 4 Dec 2026 12:49:05 +0100
+        Fri, 04 Dec 2026 03:51:18 -0800 (PST)
+Message-ID: <d270348b-23ea-4f5f-80fb-b77ff8b81e10@gmail.com>
+Date: Fri, 4 Dec 2026 12:51:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 31/35] mm/hugetlb: count migration entries at fork and
- unmap
+Subject: Re: [PATCH v2 32/35] mm/hugetlb: stop accounting HugetlbPages once
+ PMD tables were shared
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -136,25 +136,25 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-31-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-32-9bbeabb555d2@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-31-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-32-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+X-Stat-Signature: f9a33rcoje5mqasr7h3r6zzzcsck3neq
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: fabppot6qg9jgrtaufxtkz645zsypos5
-X-Rspamd-Queue-Id: 42ACA1C0007
-X-HE-Tag: 1796384951-503654
-X-HE-Meta: U2FsdGVkX1+OaRTMHXXsOES1xy01pTZpj8cbBgICwC8/3E6mN/oSEdG1f4nKfioXS/8IJbt7RfjqT3+pFr8syXD72bDAc9n8n7EOZi6CPrjbmPUdEC/WNtMVHZNGinSCRciO0rQ14GsPt9sKI9FjEzukgWXWa6NY97DCqFpSTOwZDiWiUraQaf51x355UFOBffI8VBlKl3uFkTTSYnBu3JK8DKYSnc7N/zRHrnytKgg16zlnlD+nwxJgSSfTvYXQ5zBQD1kLSH2QXv1JUSKL48V/jnmmrNdZSmtPR4J47AkCLG4LeAOB9nhSYl4g/UhBWVwBAhYrofrYFVQyQp4A0gqMX9rT4y2mpyhJWlpxK6yWL2M9fUKNImoZclwrDzISdMn6nG+I6ddDfMJ41J5qjFUlfJnFlpHEWTkgSjOm8v4M+sn0/YnLSSM7FI4PP8z01v78PjfoOJwhwX5NU5JuuqPPqUML3DgBkXhVDD4L0YTCJ0LLFqRT4OfCoG3vSGXk8oWdaxRwuUg/OOApbHfNd0D8DIoHhciQtgwZq739S/9ZIOGeh5LlLCKCVRrA0+6eTEk7ByHmGdOaiLCpe/Dn++X2XlyDv9dgp8Q+++V/o90cML21BbocYhIhhZedn9Fnx7Qe7l8hdqrR2CLQT6nwCa6puM3qB5d8XhYL0AicDL0TJJxegQLB1FxIyPS+eM/1rKIAcZJvxX8ieajmxrewD4R5YHL6NgibLqL8iKIvQAs9s2lCmFq8Enz9E/panxLg/VPLDBCeMj0YZhp11RafScsweBgDs1atyEI5PoI4GpjtAQhiiDlp1JPfdJC212S8r65xUJF1PjwW1395g5RrphXIo7fus+C07sG6s5mh7ZGMkNk0Xj9yRl7hHLYMe9xpgkJuFdy5oRFix191z16vOaLhXlHrSs6ozYAAMZQ/dQvMARVUO/wVGjdZPhJFJcOSJopv77cCerC6JOHOJ8U
- vuOFR8bd
- X2aKl7/uTQ1mpbIqWvmGrVO2ddWb7+HIyzjE+RmFR9/I574OAUJoRG/xhwPpZini03u20VymfqlY2Jw7QQaP84fjkirEyLiXj2uVp3e4KHMGOFK4LjoKQVxf3gIC+SP8BopHMub+z+Iv+K6v4zIRYKexvgLjsJ9Gd9Eo+a3HLeLVVc9rC9KYYvCziqVG2wIQ1a93LM2Z/uqlFzBJ9Yvpq02cZburEAkVJntMqfz5elbDkb+WwNIy4T86bRbSlh4F9OfRYHpUHJTcP1bEqURSsMQeSlSNOYyYQys3Kk32JbDpDMFWy6C8LpNwx+dnG96nMgT6Oy0ZkQibUwQo8WwBdlKZ6JWpTP7MvGTCWJpUPWH+3GAXWDBTxOkzgQQl2qXEg75qliSKRMV0Nk1UqWf8Tk3nd7WqdJU1jtjgGXY+hKEYOOv6OQ1Kw0L35/gdAj3T8srJzE8IGKdkmVOj5TYliCGv+cax2etFBKLgJAH2POFxOstH++E/0vbBsZv5eRtyDta7AcgRI5LRwIWWHvYP/jDhwgmGvfJXYeR/yYb6F0k1/stncQmzyRe+ADp6xE18EEXH2OwmuiiINS6UBH/+xLHi7glqMJOMnbyMtC6qKMdoMEc3s8lQXbkvrABZ2lyipkWeoEAdux8xP7r1XVqNlB3r6KecMnDyWcRo1UWqqOb/UnJAjM+tlJg5m6O9z2Thl8jFfZVXBNeEmunMQrSj3iLTfJHf+cKXh7PjfSwZ1pIOM64ROcAQ5JIQn6b1wXVRQnmU5KrZc+aCL5Fxh84m/Od276A==
+X-Rspamd-Queue-Id: 8CCBD80007
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796385080-188844
+X-HE-Meta: U2FsdGVkX19gAmNZYuo3lIUMzfjjR48ZCvrKBGnEO0dsQ9mKmaEUAjGzszH8PB4jBpOLZB94CzY6s9SLXXKZ/usg0vZ1nndpbtLBuFBu5MP5jgzvn3nAntugil0Ci0FRuI8z+bdOEXTkNSVMYG7Mt4C5mXokO25/aO/6Tr+2bW/sCd6h5GgJ0n/+Srsf1L6pTxpuSxDLtZed9ADzBSM3MybiiMZyLRoohzAnjIO49UQC+YKg1YX0XNHJCMZXrAQ6ntB8WOdVUHIyg6ohHHuUkMKyveWYWPvwPmD/YyDCMEapxoindE3euez0KmvMHuRJcSX2XMbYTM5osIehQFaNFGA+3mfc15yVhYqEuslsnBR5zPRY5+LYoCIzu7fVOC0O6VRnN9ENSYxSfuvKoma9PMw+nmmKkpiQAi4at7E38Dd2+WAK+VEWnM2GPnmSCv5/gBJfq1/GZaicC0a4NaLmNChaKEIQ7c9JKO6v3oPYPq/TKLlmCG6KKo1OcxLTexzeVmw8NZljrok8dgBr54Gi9B5ok/c5+SBeAfruz7aTlLoYIvdn7lc26MwOZsV/fdcj0tjEWVTq2FurBHdqOG4k3wRYaNFCuMPSyWkLij3KB49Unv49eDoywWK9F95tUC9aWyLYFFjVGGfJVeImJAjja/fGCIyNZjGQ+2T1FKkQXEUK0lHI5t5jezoCUhj9+ZhNNV1AyNKDHXPLlCYU6dlZ6CGfxC4A4CxqQkbsWmpaHU9+DLqzPUWf/aDiLKgR13AEmuxM+J5szC/MXNM+LoBj9rKITmwHZszxu8eoo9eQI6xbbIUlm1Zzg85Hw9m4R17AQDZp+EyysRhygxEmeq8RA/icXDdf98Q98eCW6pYO50wUGiHBodrU0X611yxj3ElZ/TT3kH3mQeEMjqQeeTzPbp+JnpnvQKSA93PB/p9hzahGTUK0T+KGZMJrm8LKLhiCM2bMcNDyxjUSXgYemO9
+ RYkREp4k
+ qqaK5rJavujTdNHzOhVD5wlFa3B0qLd4UYUUpq+DhwjuA/S2KUcWQpdfUCrLPbUmpV7ETqbVqSXA6utUIZrkC5mz3/w76ClUbb1gZKfou1jYXDdVP5LSxnzfapRIeq2DvndlUeLj8lXT/1HYhIyoYx0DM0lw38/D16E8HAGp6tptPSX+FbaLNklHbI4dU5FgdPogKfjgcGAKroNShaKuu7qmFEhClauZdIYRiNIiwzzrx3yEc3B5pOExnp/026dXBL08XsUJCc9H/lm6tOY/dsJZUxfbSvAwWzKtYcGw9hSCMh1mmj8erUwTr0WhXnSD2bSvgIY5ebbTSZVDR9mo8oB/eDXg/JOPuga7oyBAL2XnmSeI3466I/vtVFdJlYFoVi6pzrsE8YliwBfuL51RLZwWIEVoCXeXTXxvmEoPHBWJxQx8Nlfq2zFyCJDStPcoujQCE/FYs9QFMrUdjK9gnoKYilEpIvnelpthzcxEOt/1MsNTNJ+3Z+fXXG6PbegF0qHeLRx+061GrF2tDmMs3G4ayT3XBuE9Y8td9h0vixxIcMPgJo4TN23hMAJWUvxeXqxKwvpnRM7EaDn5rciktcXhDIB5RC5Qi/eMlITIdwhuiZjsx9piCj8EUeCloUtBMtYmEqqDKaEsj/xFlGmn7hjWnecPIcnE9njF7375CujuvNrTBZnmks3DN3nmM2YJRhU2SqsHjb7OVyWQkszzKLJ2WFZ4XzbkqyTGK4fX/qr3YiAkf22u1KvWamK+pls3Sq+zdIhMyOwK0Nj/UATLu+OUF1w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,21 +164,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> HugetlbPages in /proc/<pid>/status can be wrong, and even drop below
-> zero, if we fork() or unmap while mapped hugetlb folios are being
-> migrated.
+> Sharing hugetlb PMD tables can leave HugetlbPages in /proc/<pid>/status
+> too low or too high, or make it underflow: when (un)mapping a folio in a
+> shared PMD table, we only adjust mm->hugetlb_usage of the MM we process,
+> not of the other sharers.
 > 
-> There is an inconsistency: when installing migration entries we don't
-> adjust the counter, treating them as if they were present. However, when
-> copying or unmapping a migration entry, we don't adjust the counter like
-> we would for a present entry.
+> Accounting this precisely is not worth it for a statistic, so let's just
+> give up: once an MM shares a PMD table, set mm->hugetlb_usage of both
+> MMs to LONG_MIN / 2, and report negative values as 0. Later updates
+> cannot realistically make it positive again, as PMD table sharing is
+> 64-bit only.
 > 
-> Let's fix it by adjusting the counter also for migration entries in
-> these cases. Add pte_is_migration_entry() like we did for other softleaf
-> types already.
+> Document that HugetlbPages is 0 once a process shared hugetlb PMD page
+> tables.
 > 
-> This has low urgency and given that this has been around forever and
-> likely nobody cares, let's not CC stable.
+> This has low urgency, as it only affects a statistic. Let's not CC
+> stable.
 > 
 > Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to /proc/PID/status")
 > Reported-by: Chris Mason <mason@kernel.org>
