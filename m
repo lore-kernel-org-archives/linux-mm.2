@@ -1,92 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 361D3606A332
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACCCE606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKWFGtbv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oq+oZ4zh
 Received: by kanga.kvack.org (Postfix)
-	id 5AB446B05B6; Fri,  4 Dec 2026 08:29:00 -0500 (EST)
+	id 909A26B05B9; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 55C896B05B8; Fri,  4 Dec 2026 08:29:00 -0500 (EST)
+	id 8B9E96B05BB; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 498BD6B05B9; Fri,  4 Dec 2026 08:29:00 -0500 (EST)
+	id 7F65C6B05BC; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 253266B05B6
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:29:00 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B8073A0404
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:28:59 +0000 (UTC)
-X-FDA: 85506381198.01.27D2F79
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5DA726B05B9
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:30:12 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E92FE80407
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:30:11 +0000 (UTC)
+X-FDA: 85506384222.14.908BCF3
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 119AFC0014
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:28:57 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eKWFGtbv;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf03.hostedemail.com (Postfix) with ESMTP id 224832000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:30:09 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Oq+oZ4zh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796390938;
-	b=Qs5DATADVmoNoPTphmLlfKxGthBPr7PD7ugTSvaBhgoK0AYZ2NKr5JXjE/WpkY5EDQTFIA
-	mz8kf1DJOr9Npjy0T4qq9CjVdWNGL9JWycH4LBqg0Ob4uApOdjYo0sWxQgwas3ZPBSCZ/Q
-	g5n+s7gbQWoymhb7JvwbYiwatsD0Dfc=
+	t=1796391010;
+	b=kH7hbdH7BVsGvomwOmZduD3wwEirmwxmd2F9gpS3OfUp6MT+wZ8LuMf+BUmf+8vt/OdsfA
+	O2c2XpwocO49lxVU6nLJ9lwa/HRUZOl2V6zHormoN/b7aH9EG5F29dvZ8Ff7qxdKtxrcpM
+	DgWKt13mq4kkf5D6RYRCKnRSKsaEXqM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796390938;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cKzuTOPYFUTq53LtSi3OsEYoUwn7YD76XHK3ownjdII=;
-	b=HAMsQlJz0nFQ5Zt1QXRHoNU+12Yf7ebq/ZN8vB2O5Q2B6hPzY7tLSI0HJFUezWa3xagmtR
-	XOvo5PL/q4NqRiM2QH5ruhjtFcLJruXc3JvgOpBpVFgPkx1FKnFza8PVOeuJ7gUfMdY8el
-	4/Neo4S9I8PSapgztd2JV/49oe/iD0M=
+	s=arc-20220608; t=1796391010;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=1tWN5o3bGVIdRgHDbEQPJ0u2NPVa0wqM6TNCYpn1FL8=;
+	b=Ti6GXbKEAiFD/PjDsLucs+oUTNwSyw4C19V0L80+d030oawXq9tg0RAB+QJhfRftTx8hnZ
+	RkljU40A62t5MYlQJ6DWtVOJIt2TPxJljGtz6ypD7OgkjWs015heuR4qrZ+cfFqvBBf/X1
+	cEZlJ0t5eczvwb+2e54b8MfBhr0RBRc=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eKWFGtbv;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Oq+oZ4zh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4DF1741724;
-	Fri,  4 Dec 2026 13:28:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36641F00897;
-	Fri,  4 Dec 2026 13:28:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 145C74023C;
+	Fri,  4 Dec 2026 13:30:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F6631F000C2;
+	Fri,  4 Dec 2026 13:30:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390937;
-	bh=cKzuTOPYFUTq53LtSi3OsEYoUwn7YD76XHK3ownjdII=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eKWFGtbvem2wFdaVGR36bBMvps1KHnznZKMKQt4s2MpQoHUPgGA1Q36jISnghPVgC
-	 bIJWCoKjYjAtEvOCEenGKZZGBOdGrWES9HG4fgD/4xde4pTOvz1/O7929zNN9O5vTU
-	 D0dRtxJwlkxpwNYkGdS5PQuQnasGFnvbPMuRb49kELYd6JJPSguFxRNes4xLltU2+L
-	 NfRUGW9dkcx2dyLjHzUorWGxCjX6XQ7UhS9Uggbb1Bs4zWoDrHjCgQHMNklx19mp4v
-	 vbjlkJ3F7fy0SVIybRa0fumE+6VHUVX9xd5q7jvfjHQmH7FvBYQQUVR3QXIQ6DRfBA
-	 aqQddZeoz5amQ==
-Message-ID: <sashiko-outbox-249866@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/hugetlb_vmemmap: fix HWPoison race during vmemmap
- restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muchun Song" <songmuchun@bytedance.com>, "Oscar Salvador" <osalvador@suse.de>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "Mike
- Rapoport" <rppt@kernel.org>
-Cc: "Muchun Song" <muchun.song@linux.dev>, "David Hildenbrand" <david@kernel.org>, "Naoya
- Horiguchi" <nao.horiguchi@gmail.com>, "Joao Martins" <joao.m.martins@oracle.com>, linux-mm@kvack.org
-In-Reply-To: <20261204122056.85384-1-songmuchun@bytedance.com>
-References: <20261204122056.85384-1-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:28:56 +0000
-X-Stat-Signature: 5yhyxkz317pmap7aunqxk5yba8goae1q
+	s=k20260515; t=1796391008;
+	bh=1tWN5o3bGVIdRgHDbEQPJ0u2NPVa0wqM6TNCYpn1FL8=;
+	h=From:Date:Subject:To:Cc;
+	b=Oq+oZ4zhDnNxCow64Rthb8GmroGz/zuzLLHpuFWmYrwF0UG0qltNryjU7paegNI+b
+	 rLCxP5n8R6w4SfksEnSqetdH+S6FFebz+eF4c1+VKOQxX6+Ja34FQWjQR9MIzM5xTL
+	 FCfm4LTvOAvKtNiqAjikADpFACMYOput0bXDHRd635FyREIEvfbZjgQRD416LxB3XQ
+	 9smZd/AqbbLKoKxGH+aLDNYtGnPkSvvMI1STQBkOeh68WIQ6v2DaexXOZ07gtsAY1h
+	 7H0PXBPdyw0wDeyUzP1b3qo0DkKh0rXYYRwcQ0zHu/74HOiBaLOBfSNCqAXTOUoWYw
+	 uaT2rgC0XFEJw==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Fri, 04 Dec 2026 14:29:52 +0100
+Subject: [PATCH] mm/memory: don't clear the last cpupid in wp_page_reuse()
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-wp_reuse_cpupid-v1-1-c56ab5b5d79f@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ6CMBAF0KtM/pompRpDexVjSCkjjAtsOlRNC
+ Hc36PJt3gblIqwItKHwS1SeCwK1DSHNcZnYyIhAcNZdWmdP5p37wlW5T7lmGU3kcxy8986mDg0
+ hF77L5zdeb39rHR6c1qPBvn8BtBWzHXMAAAA=
+X-Change-ID: 20261203-wp_reuse_cpupid-ae4ab99920c8
+To: "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
+ Mel Gorman <mgorman@suse.de>, Peter Zijlstra <peterz@infradead.org>, 
+ Rik van Riel <riel@surriel.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Gregory Price <gourry@gourry.net>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>
+Cc: linux-mm@kvack.org, Simon Inizan <simon.inizan@arm.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4379; i=david@kernel.org;
+ h=from:subject:message-id; bh=0lmyrlXDCK9/8Z0UfoEcpF/lopUcB0aL6KOnC1TFBy0=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFDgTduXZgqqLK45pXew7+Np7zUSRw3u6AV/Zl3JOrN
+ kgn7f7m2FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBE8jcxMvRZpb64O3VH7K7c
+ RS8SVwlmrc/52niOqzotpkjpybkwVS5Ghna1hInz8wtFfruwKnTOmR59ND5DalI4036G5Q8Lo88
+ 2swEA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Rspamd-Queue-Id: 224832000B
+X-Stat-Signature: 5ffq8khgmb64ab531ppf6xhb77pat46p
 X-Rspam-User:
-X-Rspamd-Queue-Id: 119AFC0014
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796390937-560301
-X-HE-Meta: U2FsdGVkX1+Guzm7/4M7ffhcnMGY+rJcTNNKgGotqchwnlSOH9VVSGWQ2Sya7qcnDhZ3Mh2DAKiIH/QcCGKlzq7YtGC6xxrA0SJpghO1OrRtuoXlGjNXNjsWERVZP3Ix453zM0c1sWONTn5M2WovtoRgTQFuClYkV+n0azgPpLN0S+LydW2vpV1NbEdLVxE5f0F9Wd5OjoKgpX2f4WShEsPNFpoRN5oM/k73XH6auHpFLrHw24hgge7QxTtkV2zA/uVZAdC5vBUV9Rk5vyFscbY4R7z9KZcH4egBINPShZ/9Q3/N37n7Oim37zHxAVx6/XlSZmKqzQ2t0/ETIIf3hLRATsnJdz4dC2m1dIAoS4JsOxV4HoTDrBDvu4SAnLdze/C3Rv4REVKDB2sExulPc83RATn+MPfUE3k/TCZ4Ozn3MXPftod/vb/R55PKWMmxBbH1xhBKKCLWiC+yijDHsECr6sq9LLGXlTgqjN1dPprAc3ENbwue5LjQCWVOcrdfEAbdM2WSNu3+k4hxEogp1295cGB3gF2rdu7KZf8Av5a54WUS6GHVOx3sQEC2wFbWdC0z5lFppCnLJjQyMVjTAy5y5aeUPdZK6RMrrjtWExpVOyBgpbvWighidZN8F/FuwPQXb1a953iEBXI3wz0YZoZxSE8QI66KMQl0bHSbhCuKT6WyNf3YLxHwT3IM/DxB9x4zgmjvKFNGxetcWvhiYqFh/L3xVvwH+jGpg4tDfJhdO8X3Vd5KZHevc9CxHCWmSkrjnRKn4ykkiU/ZXdUcZgtYR4Dd1lRmT3KU/GMVou10sBCd5mow0BOSPerW061uFJX8JkcboNIO7ZtBqQMYDnlXBCZ7/i2W4M28VipwFmmPRy7OZISfQLLoZIVlXnHn7kkBVkTN13vcSSeEr/cAFY2I6I63iTBTt7NTDNdJrOP//UdggPxXqC4N0WhQW8igKyDs4aGhBWJsy3PsH8O
- n15jH4+o
- /enqojljQP2GBBAz8noCkNuo8B/FNebUaHwQe3VLbXYfq9TgegMJo9z+hItTVD8hrfYgmzxIHLODuCgNoJhOjKwnxqL8mQN7N90c3DeHC65cs4akzwAYEkTS7cVGKrGiLSmH9Puh2qLSOCWkk6gla669OeRjy1cNEx+3w+6gnkaR1sOmxItumX6sj9MDUi/ZU94jZ/FSFL+khUrfl9/lJKu+u2RoXwrOjg8LMLjWtcZMG4LtTwnXqWyaMLt6z3CnfxrEbPMnVY7QM8ZOmK3o+7w43I74bbrELgRWcO+xOTIoPVA37eeIrXVO6MCv0bhdrVtFmZMsN3nYj9NJD6QX9aROymtd+91FuV+cpUHo8ZCXU2vSWkwUxSJoE2x+B/kJrrPRZQ3tlixsf6/s6J4yxsvcKIZRp0KrjmvFv8Ind8vVWx1Q5XuclYEfpBe8t3YPrKMGiEOSf5v/7scXLLG1ITSf6cfY1CAB4cy6Yr58jo/iApAUW6JdRse/qhau2dR/qSwxV3YWZNAYDGMtZ20vWyhV02yK1xfKrOYAW0tPxEpLcx9BQFJWer43aBF1Ujf233tJnAolkotZIijRO8XD8sXAUMbol9guIyKjiNwRb3OH0A01BW9h6KIcj1g2jtmnzAMYFe/IFhBkvLmdl+JqpTpx7clAlbM/Vwm9ztxnQd69hmQJNcF+dtufn0VBg7EEiAmvWXP4DQUrMkWhDzfvh5mDWy1a3CBza4P7jshpa8nQI3rx3LjvvQTpaG0yByhIkuwDdDjtGN1a8fH12fbvA1q7WiE7Y3+wN4wcJkSjwHxGnKwI+l1+0XanyWKHGZrruS1yXP2u0J7ZXaY3QqogvkAlpndaNyckn7gtqzPB8kwjqmGpY6qZb59Y31SE8Z/L4wQ7gPYXp6bWpOdTd1z1eUMfmUfjW0LF9pkaEtfthgeSwL9zfMVl7SFBCog==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796391009-94205
+X-HE-Meta: U2FsdGVkX18Quk6TZsGSgX13GdNhaxLauGzJcW5AMljjGxT7R7l8xFfV4Cak4kQ5jmSRSarRLJoZ1hgVXEbha9h4fW/2dWeaAcHSFkBhxwKNcAygrnzxgrNj7RR0wX3ySTm0Gd4VCwkOMS44f8r9jV1sY3ZlvQzi04DEPrWfW00dmQz1EFf5EMTxJlPoYEMyHIKwUqqUUdRJ/9sJEWdw/TK7zIa2bu2yfO33/MrAQd7ZcwWfTZ/ZIQ50F7UHjyOpxjTamSL1/2JkCiNBocKUp7EqfSIJ8MoN3+TYUCjKXqVCwIda+eQOiQlNl1T3av3sM6cL37HtVbcW1JpDRlStl24gD0/H32V8shnF2Qm1Ke6QKWImXTqtWVQQ0bPZ4jgzpfoBYqihnGkJjt+/XkNAW4zV5V7N4oeRnNOwp1SNcuHjdNlLjRNkBftH83x1CsRTV5VPIMhPsfWg4knOn0NMNpttSdMz99MIFPaQgZA3RSnI77D4Hj/zYZ56bqsWHQGwppPyEJEnAXZTbfry30VTEqooASgU7jM6vtqxua4WZLf3PyhDsGOLoOAP7ABWtMRZyxC5jVPVhYCmIS8fLNJTT2fSIFUBhZ0P3nZmyJotl6Z3L7r4gnGM5ep0TP9lAkCfJ2ip8OM11U5Z0zFagrPlDkylb518YCniOd/2Bkma8e6GZp5VHxcUawHJXnUDHR7Y5w2YErZM1UUwN7AF8ebHfNS9BCiK4JMWkABQzPRPBnLsHhsW+z71T/5Sf3pcP3197Gg1ifMTJKKbafcdukM0m0mpVyl81+Y2+4OUBxg3p5B11gljKV3y3tJN+EGETfuohnAluMzCnOGKyit+gAD/66W5Xj/gocSl9+yvyxWS9evcfMEKrMxoWwnr/Ecbd/ZxhHrkep/8Ip6EOLZoUgrSGjMmmPEyeyoIrzMC1+sXQDisZZ4PLo8mbIW5u1RKfL+u4hTIOOHIAS5qjJvz3uI
+ aL5zk0mm
+ sA+8EIp8HKwHryQX+RFI62C2gnKAmoqTtMODGtiWa/RKe2wygtQn2wDLRKsGotn+hcXEDDnrwE8gYaTDQ0d5qq34Jh1AdqLRYVwqVH1tC1CwifhzSX5HpJSZc/BwROi0kCRlTzJaPjKAJArPWnqsDowTet6Po59Nb6bbpEj7GzYz7EOUtRBvJz1Tms6kOnCHmUiYHgOifEr63Cek6Fpo1NwtqLDHQyEWT0LR84M/2SAzUukqQUN+nIBki5jDOVJeTs6pA61978Q/H4K6EbvTlH0OEdKqmtCI+cC026mT6HVphu23tIZO0NBtwuanPpJs9PAk+Ou5EUj4eS4kkg/E8NSs4L4rqHWZmh+STM2uTH7TTXfqhN61x+7hFCiejZVYmbwvJuW9UHAjJuYAgKAsafZSoxyKvJou48fAFNwRlo4eEkgNvwFCCIJcF1f+5ODt3FCafLMtqaXMzNi7KSh6wEJtdJC3DuKMvFSCMgsCbm/RVzT14P1aIK3WXR5/PwhVAc85fSwoID585LzEAjYfUGqI0i0f6lWRhkzpQDAQKezZ1gLVlHjZPmjzTwB6KKqD8k1M5SResfgRYptJcrTKPrY96aWs+KcwrVFTsNYTdB3ntBNGt96NF7M7/oUviY1PmSc+aPwbW7UhC1bXrVBbzTYHu8g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,187 +110,118 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] mm/hugetlb: fs_reclaim deadlock on vmemmap_remap_rwsem via
-  shrinkers
-- [High] mm/memory-failure: folio_clear_hugetlb_hwpoison() sleeps in
-  atomic context
-- [High] mm/memory-failure: recursive vmemmap_remap_rwsem deadlock in
-  hwpoison path
-- [Medium] mm/hugetlb_vmemmap: vmemmap_remap_rwsem held across batched
-  GFP_KERNEL allocs
-- [Medium] mm/hugetlb_vmemmap: unconditional vmemmap_remap_rwsem lock on
-  empty restores
---
+NUMA balancing remembers the lower PID bits of the task that last triggered
+a NUMA hinting fault on a folio alongside the CPU.
 
-commit a61abe88805bf09f0b488bd7991e61609b7ee6c4
-Author: Muchun Song <muchun.song@linux.dev>
+Since 2013 through commit 8c8a743c5087 ("sched/numa: Use {cpu, pid} to
+create task groups for shared faults"), we reset that folio information
+when reusing a folio during a write fault.
 
-mm/hugetlb_vmemmap: fix HWPoison race during vmemmap restore
+That can result in some suboptimal behavior especially for anon folios:
 
-This commit hoists the vmemmap_remap_rwsem read lock out of
-vmemmap_restore_folio() into hugetlb_vmemmap_restore_folio() and
-hugetlb_vmemmap_restore_folios() so it stays held through the final TLB
-flush, and takes the write side in folio_clear_hugetlb_hwpoison().
+  (a) NUMA balancing records the task+CPU and decides to migrate the folio.
 
-> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-> index 336b1405cd6a3..66bfd46de2891 100644
-> --- a/mm/hugetlb_vmemmap.c
-> +++ b/mm/hugetlb_vmemmap.c
+  (b) Migration code maps the folio R/O, and on next write access we
+      reset that information.
 
-[ ... ]
+  (c) The next NUMA hinting fault then looks like a first access,
+      so a single access from another node can be enough to trigger the
+      NUMA balancing migration machinery again.
 
-> @@ -391,13 +394,14 @@ static int vmemmap_restore_folio(const struct folio=
- *folio, unsigned long flags)
->  	int ret, nid =3D folio_nid(folio);
->  	LIST_HEAD(vmemmap_pages);
-> =20
-> +	rwsem_assert_held(&vmemmap_remap_rwsem);
-> +
->  	start +=3D VMEMMAP_OPTIMIZATION_SIZE;
->  	ret =3D alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SI=
-ZE,
->  				      nid, GFP_KERNEL);
->  	if (ret)
->  		return ret;
-> =20
-> -	guard(rwsem_read)(&vmemmap_remap_rwsem);
->  	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
->  }
+As Simon Inizan reports, that can result in some unexpected folio
+migration back and forth between NUMA nodes for some workloads.
 
-[Severity: High]
-Can holding vmemmap_remap_rwsem across alloc_vmemmap_page_list() deadlock in
-direct reclaim?
+The original reasoning why we added that NUMA-hinting information reset was
+that the folio might now belong to an unrelated task. For example, after
+fork() a child might reuse an anonymous folio that its parent last
+accessed, and we don't want to group both tasks.
 
-Moving the lock above alloc_vmemmap_page_list(..., GFP_KERNEL) establishes a
-vmemmap_remap_rwsem -> fs_reclaim dependency, while
-folio_clear_hugetlb_hwpoison() now takes vmemmap_remap_rwsem for write.
-Under direct reclaim, a shrinker that unpins user-pinned hugetlb folios can
-drop the final reference to a poisoned non-HVO folio and synchronously take
-the write lock:
+However, since commit dabe1d992414 ("sched/numa: Be more careful about
+joining numa groups"), task_numa_group() only groups tasks that share the
+MM or that share the folio through a MAP_SHARED mapping, so a stale cpupid
+can no longer group tasks that merely shared an anonymous folio after
+fork().
 
-hugetlb_vmemmap_restore_folio()
-  down_read(&vmemmap_remap_rwsem)
-  vmemmap_restore_folio()
-    alloc_vmemmap_page_list(..., GFP_KERNEL)
-      <direct reclaim>
-        i915_gem_shrinker_scan()
-          ...
-            unpin_user_pages()
-              folio_put()
-                free_huge_folio()
-                  __update_and_free_hugetlb_folio()
-                    folio_clear_hugetlb_hwpoison()
-                      down_write(&vmemmap_remap_rwsem)  <-- deadlock
+The child's first NUMA hinting fault might still see the stale information,
+such that we treat it as a shared fault and delay migration until a later
+fault. CoW-reuse in the child is less common, so it shouldn't move the
+needle. If we ever care, we could decide based on whether we likely saw
+fork() before, because then we have to set PageAnonExclusive again.
 
-This hangs the reclaiming task on vmemmap_remap_rwsem and triggers a lockdep
-fs_reclaim circular dependency splat even across separate tasks.
+Further:
 
-> @@ -435,6 +439,7 @@ static int __hugetlb_vmemmap_restore_folio(struct fol=
-io *folio, unsigned long fl
->   */
->  int hugetlb_vmemmap_restore_folio(struct folio *folio)
->  {
-> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
->  	return __hugetlb_vmemmap_restore_folio(folio, 0);
->  }
-> =20
-> @@ -458,6 +463,7 @@ long hugetlb_vmemmap_restore_folios(struct list_head =
-*folio_list,
->  	long ret =3D 0;
->  	unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
-> =20
-> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
->  	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
->  		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
->  			ret =3D __hugetlb_vmemmap_restore_folio(folio, flags);
+  (1) do_huge_pmd_wp_page() doesn't reset that metadata, so our handling
+      is inconsistent.
+  (2) there are other valid cases where we run into wp_page_reuse()
+      without ever involving fork(), where that information is still
+      perfectly fine.
+  (3) In the context of pte-mapped THPs where we reuse individual pages,
+      it doesn't quite make sense.
 
-[Severity: Medium]
-Will holding vmemmap_remap_rwsem across the entire batch loop stall writers
-and cause a reader convoy under memory pressure?
+So let's just stop resetting that information in wp_page_reuse().
 
-alloc_vmemmap_page_list() allocates up to 4,095 pages per 1GB folio with
-GFP_KERNEL | __GFP_RETRY_MAYFAIL, so bulk callers such as
-set_max_huge_pages() can hold the global rwsem across prolonged reclaim and
-writeback stalls.  While held, any queued writer such as memory_failure() ->
-try_memory_failure_hugetlb() -> get_huge_page_for_hwpoison() blocks and, due
-to rwsem fairness, stalls all subsequent readers system-wide.
+Note that task_numa_group() will now also see accesses from different
+tasks that we previously treated as private first accesses, which is how
+it is supposed to work.
 
-Since vmemmap_restore_folio() skips the head page where
-HPG_vmemmap_optimized lives, deferring
-folio_clear_hugetlb_vmemmap_optimized() until after flush_tlb_all() with
-appropriate memory ordering would close the race without holding
-vmemmap_remap_rwsem across allocations or locking
-folio_clear_hugetlb_hwpoison().
+While at it, convert the VM_BUG_ON() to a VM_WARN_ON_ONCE().
 
-[Severity: Medium]
-Does this acquire the global vmemmap_remap_rwsem on empty or non-HVO
-restores?
+Cc: Simon Inizan <simon.inizan@arm.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+Hi,
 
-Hot paths like hugetlb_vm_op_close() and hugetlb_unreserve_pages() reach
-hugetlb_vmemmap_restore_folios() via return_unused_surplus_pages() ->
-update_and_free_pages_bulk() without checking list_empty().  In persistent
-pool setups with no surplus pages, every hugetlb unmap or unreserve now
-bounces the global vmemmap_remap_rwsem cacheline and sleeps behind any
-queued writer.
+this was reported internally; I don't really consider it a BUG, so
+no Fixes.
 
-> diff --git a/mm/memory-failure.c b/mm/memory-failure.c
-> index 227148d116dd9..32d13d216543c 100644
-> --- a/mm/memory-failure.c
-> +++ b/mm/memory-failure.c
-> @@ -2023,6 +2023,8 @@ static unsigned long folio_free_raw_hwp(struct foli=
-o *folio, bool move_flag)
-> =20
->  void folio_clear_hugetlb_hwpoison(struct folio *folio)
->  {
-> +	guard(vmemmap_remap)();
-> +
->  	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
->  		return;
->  	if (folio_test_hugetlb_vmemmap_optimized(folio))
+This resolves the issue with repeated migration back and forth that
+Simon was seeing.
 
-[Severity: High]
-Can folio_clear_hugetlb_hwpoison() now sleep in atomic context?
+I don't really know which benchmarks to run where we could see a
+regression through this change. Migration might now be delayed until a
+later NUMA hinting fault when a child reuses a folio after fork(), but I
+don't expect that to matter in practice.
 
-guard(vmemmap_remap)() calls down_write(&vmemmap_remap_rwsem), but
-folio_clear_hugetlb_hwpoison() is called from free_huge_folio() via
-update_and_free_hugetlb_folio(h, free_folio, true) ->
-__update_and_free_hugetlb_folio().  When a poisoned folio is not
-vmemmap-optimized, update_and_free_hugetlb_folio() bypasses free_hpage_work
-and runs inline even from atomic callers such as hugetlb_fault() under
-vmf.ptl or bio completion in blkdev_bio_end_io_async() ->
-bio_release_pages() -> folio_put().
+I'd assume most performance-sensitive workloads will use plenty of
+PMD-mapped THPs where the behavior was always like that.
 
-This triggers a sleep-in-atomic bug, or a hard lockup if the interrupted CPU
-already holds vmemmap_remap_rwsem.  At __update_and_free_hugetlb_folio(),
-the folio is already removed from the pool and restored, so the lock is only
-needed for the try_memory_failure_hugetlb() caller.
+So in the end this just makes the handling consistent.
+---
+ mm/memory.c | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-[Severity: High]
-Is there a recursive write-lock deadlock on vmemmap_remap_rwsem when
-get_huge_page_for_hwpoison() drops the last reference to a folio?
+diff --git a/mm/memory.c b/mm/memory.c
+index b794444db449f..c53950d01e3e6 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -3988,17 +3988,8 @@ static inline void wp_page_reuse(struct vm_fault *vmf, struct folio *folio)
+ 
+ 	VM_BUG_ON(!(vmf->flags & FAULT_FLAG_WRITE));
+ 	VM_WARN_ON(is_zero_pfn(pte_pfn(vmf->orig_pte)));
+-
+-	if (folio) {
+-		VM_BUG_ON(folio_test_anon(folio) &&
+-			  !PageAnonExclusive(vmf->page));
+-		/*
+-		 * Clear the folio's cpupid information as the existing
+-		 * information potentially belongs to a now completely
+-		 * unrelated process.
+-		 */
+-		folio_xchg_last_cpupid(folio, (1 << LAST_CPUPID_SHIFT) - 1);
+-	}
++	VM_WARN_ON_ONCE(folio && folio_test_anon(folio) &&
++			!PageAnonExclusive(vmf->page));
+ 
+ 	flush_cache_page(vma, vmf->address, pte_pfn(vmf->orig_pte));
+ 	entry = pte_mkyoung(vmf->orig_pte);
 
-get_huge_page_for_hwpoison() holds guard(vmemmap_remap)() across its
-out_unlock path, where it calls folio_put(folio) when count_increased is
-true (for example, on concurrent madvise(MADV_HWPOISON) calls against an
-already-poisoned non-HVO surplus folio):
+---
+base-commit: c03465593e556e594b4efb1f6cb26565f11dc8b8
+change-id: 20261203-wp_reuse_cpupid-ae4ab99920c8
 
-get_huge_page_for_hwpoison()
-  guard(vmemmap_remap)()                  /* down_write */
-  hugetlb_update_hwpoison()               /* PRE_POISONED -> out_unlock */
-  folio_put(folio)
-    free_huge_folio()
-      __update_and_free_hugetlb_folio()
-        folio_clear_hugetlb_hwpoison()
-          guard(vmemmap_remap)()          <-- self-deadlock
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
 
-This permanently deadlocks the task while holding mf_mutex, stalling all
-subsequent memory-failure handling and hugetlb vmemmap operations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204122056.8538=
-4-1-songmuchun@bytedance.com?part=3D1
 
