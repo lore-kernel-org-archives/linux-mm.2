@@ -1,152 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 750BD606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0C12606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=IOzlZxXG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oQj9DV2v
 Received: by kanga.kvack.org (Postfix)
-	id 7EE0A6B05B5; Thu,  3 Dec 2026 22:36:50 -0500 (EST)
+	id 9D5466B05B1; Thu,  3 Dec 2026 22:45:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7C54B6B05B6; Thu,  3 Dec 2026 22:36:50 -0500 (EST)
+	id 988E36B05B2; Thu,  3 Dec 2026 22:45:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6DC126B05B7; Thu,  3 Dec 2026 22:36:50 -0500 (EST)
+	id 89C1F6B05B3; Thu,  3 Dec 2026 22:45:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4AA616B05B5
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:36:50 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id C4F50A025D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:36:49 +0000 (UTC)
-X-FDA: 85504888938.25.185184C
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	by imf31.hostedemail.com (Postfix) with ESMTP id BFE0A20006
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=IOzlZxXG;
-	spf=pass (imf31.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.174 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6721B6B05B1
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:45:45 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B0D4C40255
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:45:44 +0000 (UTC)
+X-FDA: 85504911408.05.EE053A7
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 68694C000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:45:40 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=oQj9DV2v;
+	spf=pass (imf28.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796355408;
-	b=y+EV2nWTV1wgIP3IESZeNtcgOxEdt9MCMs46ehe/wEQ/wqHrwIE8B7H8tAirMB8gf1NqPA
-	FMgkXVdvEeNa4j5yfEZE/M2sZd7LGiq533do3Jjqg6g1bAcdXZE1Vt50W8KwdWb4jlNoRH
-	M42cr8jzd9bEQoyIOUDTyal/KC6SdUs=
+	t=1796355943;
+	b=oQj2z1QWhWTQT0U5UZ4B+H0btWj4KUFDHm8Bq2Qu2ZlaU4fmwWQFuowIbPFrLSeGiCoAy6
+	2hvnWCLXggRaPGTFH1J8ny8Kw3fvlDxYmPtS3WvYmVNktCLT7EeHolaXRvaJxf8tI52hwt
+	1C9pUUta6Fs56C9Fx8RJzqti/IfHm14=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796355407;
+	s=arc-20220608; t=1796355943;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
-	b=i+GmUxCbRACuIwnTydHJWyi4FcA+X4uJyHbIRyAiPP8NCP3avqh28WHpftLf/k+7WQt/BX
-	VFwtaptKwvDycmZqOp6bgOS3pbyA98x6ZUUs7s8YLy44D6jd8UIAAgM/Ji6syloBiq69qS
-	3yCa8bIJ/DvPXIEjMZZuhPxzuPKrrFk=
+	bh=bN3tenzIceispf5XdDPsIopJ7BXCQZFoVNLY/e5NinQ=;
+	b=ipBgMuBcSGF5fuk0OA+V14icD47hfA0M0sWwwd7O2ajwG2sRpOr3mtDJcUzwJfbftIw4Z+
+	nuZBEspeZVXBKp7WIrLnstv68unyeN1C/SvdaM6pO3MSv/w9IAJqQRIZSz0FRRbOtqPFvp
+	TJCgHizC89wFLdRYoE4ReemtdWhvj6A=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=IOzlZxXG;
-	spf=pass (imf31.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.174 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-949657a20d7so37107985a.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 19:36:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796355407; x=1796960207; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
-        b=IOzlZxXGUO4AYe9HDkbqn0PT3NUNNq7XyrGauSCM7BU09ew1LeNYyeZa6LtZ9Tru7r
-         0lJuT7u2g75cZYsPvpKtXbRRCBt7Akk3slM+KN48uDcJ5m0ic0vL8f79XMeIzCOx/HeZ
-         sFQPxHf2oNLxcLJXA1v8CektuexsfNWP7V6trQ0C/XsxtvYB3QZTyPR7kjl1RFdqLh+s
-         d/PK/GTPZtZqMAdgwql2XtjN3Ohqcwzef4gyv/IRqWD1wOBL5/BCAP0Rocbaik5b0eP2
-         AsCGJf16mzOOolHgtuNtJNB9nwJO6Ew0Bxm9xvh8szKr8aRtbUAI30Sivpl5XIriUzij
-         EH4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796355407; x=1796960207;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
-        b=YiC7l4VNkdvEqqUQw8qs4HCssI8bHaxfncxQEittRth9Kwn+FttVsWdoArciUGWCUY
-         DT2DjfTxjmM6zEK0HfA/V4Wizuj4h9kc1EEWqTZcVTZUFWILRct8R6uSLYNVdME3T9NI
-         UrxbVCV8vSbn3QuzURNsImH+DrNnY/iUPd6d359fSEjiGoPve9Kaa/izAAEflrf1S4ah
-         OIUHwO24oZ55S7HCzMizF2+u5+klj/pj5nRKFNxFlQxCVsC+VbdqQUEN3ARFPHuPQ3BJ
-         V3d9S34+mWbMt7HUVmm7vBuWrO/uioGGhKd3ccEwXoepte/VYchAVRYWX0ZO5iOOX5dK
-         vh4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEoJ4l3d9WGP8iqewXathWYTs9iKND3TXhqEKqHLvZxVlXK/DaZ8cC0V+bEuKbXEyQIlKjQz+2zJA==@kvack.org
-X-Gm-Message-State: APuU4Z/0ONYSTNsVZDinnxE77IjW8vimRJGhP8LQRC0p+/v+ZBHaamBf
-	ibZD2vsolREKfujR1INWouL+IjLHT/Z+FYBxnNP4UH/iLtsTjMys05o5Z6aO4c5U6As=
-X-Gm-Gg: AZFdTZeqXqrhoEcqPi8GU+Kjew/aikaLoxUzSy6v+LqhKmLFKB3qP5VJTK6J+CkAqpG
-	6k2u/4xtUii6QNQvOiqLq7NglZ2det083GMgR/UhChD32A91A9FHS72pN8iDbz/XxsMBVLqvBls
-	qMExcP9zLt+4gP6Wtzs7UfUUXUt4lvR/XQ+wwYUI/91g9STTwQaH2Mpp5mpZFKJTjNwVUt01MV5
-	N/NpEGJB8hgY3BdvFIlSV8EuscwUXgjODINSi70OTjQO1AFiF67dFsUmGE03959rmplOl4SXp5P
-	vDRKVcDIHFnmUpIULWaU8lAUB1EHxVmSQPMk1uL1U2uklvcL0OJn+jz3ltlLBqEdYsW4igkvE5+
-	CRZ1duiTMb4+lPHDgCdIY9GtAwXAhXjZdIocRQibDgv0X8E7Uda+whbUZUnvfHMi/yDCxM2SvUx
-	1rETDd09rIHCr8nxTyRWEWGyLhu78xQXXuHZla+9yGZdQ5Ez8Ikxlp5AF4DZ/xGNkganlRhxK1/
-	XTQX5NjOOcgsbVUz4lZep2rqNvlmWLZadnd/oJk2v7HET4eZMqRYhZW+ef4Is3ZJkQdOfnMEbjX
-	4ZdoQIyyWx4+3LnwUeJsmyqjpGRAlxd3l4NoKsNl1jUdmCLWRMhsdP1om/0a65NFMTOzJ7F/nLl
-	9nbDGSBY=
-X-Received: by 2002:a05:620a:4889:b0:93c:a191:88fe with SMTP id af79cd13be357-94a82690380mr117680885a.8.1796355406678;
-        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f5166c5sm131422285a.37.2026.12.03.19.36.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
+	imf28.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=oQj9DV2v;
+	spf=pass (imf28.hostedemail.com: domain of jiangtianfeng@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=jiangtianfeng@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796355936; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=bN3tenzIceispf5XdDPsIopJ7BXCQZFoVNLY/e5NinQ=;
+	b=oQj9DV2v7ZX2dUP4vmZI8oEKPRgEiXhX0MwY3qDZHnyyNMdIuxZbyI4sgmGAHhRGAFHPrW6FH7/blYXhDkQGI5BMG/vpDN4fdRrCTjJEj53fhly5szuwHVxk1f/pNSY/ZPbyp0hOhePU0XioYvOUdDuuzmDpChuD6EL6iohmxwk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGFrhlE_1796355925;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGFrhlE_1796355925 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 11:45:34 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: shivankg@amd.com
+Cc: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+	akpm@linux-foundation.org,
+	david@kernel.org,
+	ljs@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	surenb@google.com,
+	mhocko@suse.com,
+	bp@alien8.de,
+	ankur.a.arora@oracle.com,
+	dave.hansen@linux.intel.com,
+	tglx@kernel.org,
+	bharata@amd.com,
+	hsalunke@amd.com,
+	mingo@redhat.com,
+	hpa@zytor.com,
+	david.laight.linux@gmail.com,
+	rientjes@google.com,
+	torvalds@linuxfoundation.org,
+	tejavojjala@google.com,
+	nhuhuan@google.com,
+	pfalcato@suse.de,
+	peterz@infradead.org,
+	ziy@nvidia.com,
+	baolin.wang@linux.alibaba.com,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	ying.huang@linux.alibaba.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	tianruidong@linux.alibaba.com
+Subject: Re: [PATCH v4 1/6] mm/highmem: introduce copy_mc_can_batch() and __copy_mc_pages()
+Date: Fri,  4 Dec 2026 11:45:22 +0800
+Message-ID: <20261204034522.302814-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201-batpagecopy-v4-1-dd82a573e573@amd.com>
+References: <20261201-batpagecopy-v4-1-dd82a573e573@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 11/11] nodemask: add cpumask-style operation size
- bounds
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <aw9f3BAkEtF3-4TF@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-12-ynorov@nvidia.com>
- <179606877701.412063.14508847057119050581.b4-reply@b4>
- <aw9f3BAkEtF3-4TF@yury>
-Date: Thu, 03 Dec 2026 22:36:45 -0500
-Message-Id: <179635540504.2841792.2005044088717378533.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Stat-Signature: yug1iqugcy8kejxgstczmzo3zxia7z6h
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 8j4ehf79hdqn9qcmjegkre5cx3pom79c
 X-Rspam-User:
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 68694C000B
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: BFE0A20006
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796355407-875902
-X-HE-Meta: U2FsdGVkX1/HvIdwUTcGUFMDdlzOpScrea9nrHCeh6q2T9/T7Abf2RalL7j87j+y9HRgzgyvgu31Y0k/bStSnBnoLUvmRjTa32kQNqJ/CR92DF4Tia2scMjcdiTgcU0wj5gJZTCDorhQFOlX+9WN8wfq/Q4hHapqTltrRDCfcb7UgVR4yfN5nfYPZpmYRCj1DB/A/wi0APj23LGpObNgmD98jFZF0lgwitz6b3BiT427v6+hvPzPL0Hc2Z+zcoWP4j9A3At2od0NBI2EvoQJoeR1UHcopdk5sZt4kej94K481GKt/XcWjpCHDH9gm6yKDgi6+/epNMFWDjKxyPOiZfO+Wum8E9weUcwfX6t0JCCflDTccz5y0c51kQKfOWEZh/K1k7/E8lCNtVhPs+nNRJUfeq/85F+TbWdoGnfmMRBbhGh1Zh8zTLnn0dm4YGqSfjZ/ithgQyY5aMupFcMhGYikUInADDLB5lKm5CRLxpDNo+/O6Oj9l13OJXpkUgTBQJKFHyojqWtGgqxNSMCs2exeIEP46IY2v1ppvBLD5oYN4FKznfmkJfgN5wwh8jV1HFaSwvQ9FDsBpQoh1LIEXcjIenbUCxS2jFL8ozOwzveM5iiVPYfS7eCAKu6dWOGfBNjar0PyBTrhbw06aqRw842snH2/oOrnKoIiT0RsxTKWEvx585SjsC02e6/ewxQ4NoY9f+ohxUWc5rVlt9jjXQQDtNa2OTEru9CxKSspIjcnDg2k9E8SlK/kiEmxyfO/vI/M2ru89GObaCe1GCCUOwImre8eOe1IBzQj6JEng8mTiJ/rlZXF/sSccmo99FqiMeuhA/aW3kb6p0+FP7QUBtK6/A0mw4jjFZPwlQgZwDv9HgBBXFwC67psQuIAELavbqFW59qNm11XI/S/fgnVz5zb2g/qjDIufd3X9NQRorf68KzAh5NoadK1yeOU7YA4JCDhYADHUSJUSYYqhMJ
- vaCnoxPV
- wsK/R/9wwfY+hiYbdD6aEyhNP3AJUhyHtLs13k3bCVEt/8FIHS8wG3aUoE5t5btKmJA5fKyHxBJehuP6BTtvF0s6sRHPakOoYBKcFPbJZG2fuOX+ny8r9oOvE+dlHTo1CSjAnObrod+s10RldUILngIVh0GoulgDtMylRUPlO+Y2Q6sNvnwO44VqyeFioNvXHRVkHiNv92lUR8adquhZDn/Vv42eYfY8nbcNQT/BvXo/2zOohACAQWA2dSKYV4OxUdSwW9/4Semge1hXJsFoQfxPlZrmkoKDZZvuqoCw1K9qqiD0JQhVvPqe4fIEtcaH6KQ6gFWT2qzFqJUny8xaMZg4J+ncbylvIXdiV38kV+ncXCxrX8pNu68f9w4wmRInIcm/17Vc5qY8HQM0Rwtaithp0dqhnYyJi+OMmGl7B/EkZf219HH1DTaORbRN9tf+I2oTbKSIy4bZ7agp6cRN8XTyvEGcUY1XaHVoy2+Inl81zoDxd1FbqdmQ+fAQw1zAF6yfM
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796355940-500466
+X-HE-Meta: U2FsdGVkX1/aaaAtlz15K/PCqfHmxH+wi51ibYtHwCLgDZCaE+RfdOlWVY5Se/nKFtI87+BeYIRvfXj93HXpyge6gXHvYQBC6+I9EuFJ9GsRNPj+VwDBcT1hoz02TIfQBEMfiZl3fYzk/i2L4EKdZedqOdFRge2eMXIDyKnl/6zIqxU74gSUhfvf+KManZk5WitmDz1gkmeSuP8HI/yWtEjtjaDX40gJy3edwk95Oup1lmasUMtbt70ZnEP6oSpzEB+jLZyp9SKY3qMp/LtQ6kesPIScUSyN3W9Lqydvojr0/Va3wF9vN8ZIM4G1xAgav/NLqFmxPivR6aMml8EYOcYlTGSdMKbPkQabTqiTXZJJF1VfXBlDOcbAvh3eLhZCTk0bElzMR04n6LE2S1YPngokm1u/pM4Wnf51tlVf5eJZ3IZeswfzU0fHAfKIsBkslcDpTht9TJl0tnB3oABXAm/o3pXZgOuz+frtiqKtiR7Ukw80lKorPHmVD2vQq907vhNySG7+3Ld+84MQV/D/XEeRpNbmdP0/OH626uNtwQH9JO2X8DgIo0N7F4OCsvqQOdGIg4CZ7eqaI6kcF+cOA059dzJ2AoQDf7rSAd6dx3eeAlYyTWEE6WxMEkR3zA5zEi8JRFVrLi+HLIM6LXT5WiS0UZi0WckCVUQuzml+Y6qzBQEYnGBAAzd0ydWzNPv1m6FH7gmXBxjgoGuLv9rk5o1aaStCiZRlSuVeaDEe1ZpPyArHOyy1dvVKdetpyDyTyZDrhGAAu8L3WdEIzcHiJc5j0KYN3Bx+1KZYfpSYSvnGKJdLDg4dJtgPqnWm2xny6CnoUmmvaoMX68GFfB2JGVz7snA93owttEMvxu1ho3MTE1uwq+1yHWr28zNoscxvf0PTfjjGrRtpG1QNKOLVlROJjU2DWJhBkT96mC8cBjH2xBwan8WoskDSm4oEovFw2esQIZeqYh5WRKg2UNb
+ xmlH3WfS
+ gYuGuGpb6uhmEqSXO1mxYYyzhDUBw8u/C8COEyjpUrvRh/3C8ifmOxiZBd+sytQfZZ+IADgDHcnEdaR4wFd26pe/X3GJPgLozm77MM6INl2w2O0Ir2M4xc0DiNZd8HuZK8Vf4Ih8O4cbcZczfzUX4agD1o3F0uCbXFp44FpiAzwfKubVaPShAlAnOWdt7+HxkijaT81mQFaa2kQoWd46z/NUPKlg4eV69O+bkKdkzNvtlrkyXmS+AJDNtOkPl3Pxu7BuxOU5lyZpQIu0wnaWwzecf9AmliJKp7uDPQooHwntev0FS1kddAHP4sFgK6kPzKHuYvNTW2FmIOwO/rSfh29FUG75st3ntEVskWhsLC0tAgTnRcrgCju7wIE0Yo2PW1UFDH4UW/dS0FTFSLGclARmt7qBw+QSsCNqOuW1bvLQ90UtxTEV918ao28kMhG9AGZZOIknWqPO3dk0PR7c23YEhE0n7yh1jGyAKfY2YS4SueFssb7vBcrofV8TW9QvYLXZuZgnEif6IgCl0W7NDLMKDaDOHyFN8aa8XB3qc4ovwg3Y=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,71 +127,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-01 19:01 -0500, Yury Norov wrote:
-> > This breaks cpuset.mems :
-> > 
-> > 2 node host - {0,1}
-> > 
-> > echo 0-3:1/4 > cpuset.mems 
-> > before: succeeds - result: {0}
-> > now: ERANGE
-> 
-> Here user explicitly refers non-existing nodes 2 and 3. So, as for the
-> patch #3, it's unclear, do we erroneously accept the invalid input? 
->
+Hi Shivank,
 
-You assume they're non-existing.  They're not presently hotplugged.
+> Add copy_mc_can_batch(), which tells whether a page range can be copied
+> with a single copy_mc_to_kernel() call, and __copy_mc_pages(), which
+> does that copy.
 
-cpuset.mems can contain valid but empty nodes, and this is allowed.
+There is a pending interaction with the arm64 copy_mc work. I am
+preparing a respin of Ruidong's v15 series:
 
-> Any example with explicit boundaries is vulnerable. The above 0-3:1/4
-> would work fine for 2-node machine with MAX_NUMNODES == 1024. But if I
-> will recompile my kernel with MAX_NUMNODES == 2, it will return ERANGE.
-> It already happens on master, and nobody complains. 
-> 
-> > echo 0-1:1/_ > cpuset.mems
-> > before: succeeds - result: {0}
-> > now: {0,1}
-> 
-> Did you mean 0-1:1/N? 
-> 
-> I'm one of those who invented that N notation, and I'm pretty
-> confident that "2 nodes and 0-1:1/N" simply means all node".
->
+  https://lore.kernel.org/all/20260618092124.3901230-1-tianruidong@linux.alibaba.com/
 
-Before the patch, cpuset.mems parsed range endpoints against
-MAX_NUMNODES, then checked which nodes the pattern actually selected.
+The respin selects ARCH_HAS_COPY_MC when ACPI_APEI_SEA is enabled and
+provides architecture-specific copy_mc_highpage() and
+copy_mc_user_highpage() helpers. Consequently, ARCH_HAS_COPY_MC would
+also enable this raw-range fast path on preemptible arm64 kernels.
 
-After the patch, it rejects anything in [nr_node_ids, MAX_NUMNODES)
-before applying the pattern.
+Your range wrappers handle KMSAN metadata, but the arm64 helpers have
+additional semantics. When enabled, they reset the destination KASAN
+hardware tag and copy MTE tags and their page/folio state. The user
+variant also maintains the dcache-clean state needed for later
+icache/dcache synchronization. They queue the actual source page when
+either the data or MTE-tag copy fails; the latter failure has no
+copy_mc_to_kernel() residual from which to derive a PFN. The raw fast
+path would bypass these operations.
 
-For example MAX_NUMNODES=1024 and nr_node_ids=2, 0-3:1/4 used to succeed
-and selected only {0}.  Now it fails with ERANGE because the endpoint on
-the range is 3.
+Could we separate raw-range batching from ARCH_HAS_COPY_MC with an
+explicit opt-in, for example ARCH_HAS_COPY_MC_BATCH? The Kconfig help
+should state that selecting it requires the architecture's per-page
+helpers to have no additional semantics beyond the raw copy, KMSAN
+metadata and residual-based source-page queueing. That description is
+only about raw-range equivalence; the ordinary copy_mc_to_kernel()
+contract remains unchanged.
 
-Maybe we want that, maybe we don't.  We should be open about the change.
+copy_mc_can_batch() would then check ARCH_HAS_COPY_MC_BATCH instead of
+ARCH_HAS_COPY_MC. x86-64 and ppc64 can select the new symbol alongside
+ARCH_HAS_COPY_MC, preserving the fast path covered by this series.
+Other architectures retain your range helpers and caller conversions,
+but take their existing per-page fallback. No arm64 exclusion is needed
+for raw batching. The range-order change and its failure-order effects
+remain a separate review item; this opt-in only prevents bypassing the
+architecture helpers.
 
-Another scan, this can also affect the tmpfs mpol= mount option.
+This seems preferable to making arm64 disable PREEMPTION or dropping
+the generic range work, and leaves room for a future arm64 range helper
+that handles its tag/cache/failure semantics explicitly. x86-64 and
+ppc64 would retain responsibility for validating their respective raw
+fast paths; arm64 would validate the per-page fallback.
 
-At the very least, please note this in the changelog and make it
-obvious. I will likely test this all a bit further.
+Would that split work for v5? I think the selector and the x86/ppc
+selections belong in this series, so that adding a new ARCH_HAS_COPY_MC
+architecture cannot silently opt into raw batching. If you prefer a
+different ownership or ordering for the prerequisite, please let me
+know so we do not post competing versions.
 
-> I asked AI to find an example of using N in the group part of nodelist
-> description, and it found nothing deployed. I asked to check all distros
-> and major apps that would immediately observe this switch to runtime
-> nr_node_ids, and it found nothing again.
->
-
-"clanker says this breaks nothing in distro code" is not good evidence
-because we don't know else is using these interfaces.
-
-It's good data, but not itself an argument to go forcefully changing the
-ABI without discussion.
-
-I'm otherwise ok with the overall direction of this, I just don't want
-to overlook these rough edges.
-
--- 
-~Gregory
-
+Thanks,
+Jiangtian
 
