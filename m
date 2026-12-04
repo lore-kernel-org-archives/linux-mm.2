@@ -1,100 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01107606A69F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E756B606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx3VvDc/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQ4faqgr
 Received: by kanga.kvack.org (Postfix)
-	id 264D86B05BB; Fri,  4 Dec 2026 06:54:40 -0500 (EST)
+	id 046FE6B05BD; Fri,  4 Dec 2026 06:56:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 215526B05BC; Fri,  4 Dec 2026 06:54:40 -0500 (EST)
+	id F39F86B05BE; Fri,  4 Dec 2026 06:56:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1053E6B05BD; Fri,  4 Dec 2026 06:54:40 -0500 (EST)
+	id E50306B05BF; Fri,  4 Dec 2026 06:56:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DCC806B05BB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:54:39 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7B0A6A7D94
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:54:39 +0000 (UTC)
-X-FDA: 85506143478.30.916C750
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id D5CDB4000A
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fx3VvDc/";
-	spf=pass (imf12.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id BB8F26B05BD
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:56:45 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 51545A7C13
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:56:45 +0000 (UTC)
+X-FDA: 85506148770.10.8406F3D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 9B8CD40004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:56:43 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VQ4faqgr;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796385278;
-	b=A2+ITd+9p6Cj+QaEZRyYuGc+XjT+Ex+GFBtoFQQvWWf6Oj5mYM7tOkQnmvfXOPiChWYeBz
-	FzWX3fiYZz7tlEDRTx1nHHMWsC4bZsFYbN87QIKEAsoJsYhqcYlc//aIx4AGBXcYfeq1fH
-	cfVtsBMHIstHkud9OH0maCp5y8Wai1c=
+	t=1796385403;
+	b=U3sJClvMj8x1/KY+4drGBJCejahLxWMnIJEgkrlQH0BRFZVm7Jvlz20aNWTbySqmrtERHS
+	WUo001Qr//8GPsDToKlAbu1OL8ABZskht+Fv9wkCRhvq4lscR8HBxKg93e9LUDZ9fqKP5B
+	tXv/asrCWaQRRcRxyXECc2weR85hwOc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796385278;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
+	s=arc-20220608; t=1796385403;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
-	b=qjhxHJdeCiJPWsg0EKp7xRrOYOPTP4j/DVzQVUUuDbj3Aazy3Bb4Yb+2S6V9K9jFrqCTip
-	4ePmtNP4iw6RSAAJ3i1qdq4zxWQQIvf8v6j3D7gvVIcJFrAxcm1SrzUBms/4dtIOUqyGJh
-	JU5b6lCrRahrnXziS9iRw/2pb7vLyn4=
+	bh=4C6uD1E4aBt2Xq3I9o7lxyrIMNhslnPX9pkFe+EVYks=;
+	b=oYKPpaQqpoRoHHTd0gHlIRvOc/3cy6fNq3e58XHnxJsjAG94G7b8/HjF4UVgOCbUUJLfmK
+	dcMNZ5W2AocnRifiaJgrdpWup485h/tEqb1Cne0JgCKA6LwWux0PRAu1G2zeyFviBIY3M+
+	YouAUC3gH8k5p3DWCmtDldaz/Q5mhKY=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fx3VvDc/";
-	spf=pass (imf12.hostedemail.com: domain of netdev-bot+sashiko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=netdev-bot+sashiko@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VQ4faqgr;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 52ABB630CC;
-	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F5D1F000C2;
-	Fri,  4 Dec 2026 11:54:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7EC3F460AB;
+	Fri,  4 Dec 2026 11:56:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9801F00897;
+	Fri,  4 Dec 2026 11:56:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385277;
-	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fx3VvDc/8zeDqVepmWs0WsPUx/J5Qnmqxz2+Wb4h8klHLnGFpSZ0v++G7N5EzCNoB
-	 dL1bpBN23QhDUtmsdUqkB9hRKU1Ku1OAWeeJXC8AhASSkRTl9RRxxLq0dU2pck70my
-	 0zOaiK7MXWEAHeVooMCFl11zmo4M7SomWfsZizwPAyGyCp/Mq1XhJyAF8/yeodRNp7
-	 N3LCmSs3IEDXXHyzVYMBJXwBoQlJ4DiFOd7oZhaOOw4EsPAlpEaGEYZCBC8EiCTWgZ
-	 JiLBpvkSQs5AHJO7P7yMfZVOf8k2Y7fEQAPNWWvfRiNPC/m7bq93lUXL8UP6UxdwvN
-	 +jFs5sbWNffYA==
-Subject:
- Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
-From: netdev-bot+sashiko@kernel.org
-To: herbert@gondor.apana.org.au
-Cc: urezki@gmail.com, netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- torvalds@linux-foundation.org, liam@infradead.org, dave@stgolabs.net,
- mhocko@suse.com, bhe@redhat.com, glider@google.com, ryabinin.a.a@gmail.com,
- elver@google.com, mhocko@kernel.org, linux-crypto@vger.kernel.org,
- akpm@linux-foundation.org, tgraf@suug.ch, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org, ljs@kernel.org,
- mason@kernel.org, aliceryhl@google.com, andrewjballance@gmail.com,
- stable@vger.kernel.org, david@kernel.org, jordan@jrife.io,
- martin.lau@kernel.org, kuba@kernel.org
-Date: Fri, 04 Dec 2026 11:54:35 +0000
-Message-ID: <179638527524.3146.15958336218339553970@kernel.org>
-In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
-References: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	s=k20260515; t=1796385402;
+	bh=4C6uD1E4aBt2Xq3I9o7lxyrIMNhslnPX9pkFe+EVYks=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VQ4faqgrE77aqJzxtJJoHcJ0xiNKr6iZcOCtehkzAHiQT6pbeMt9aCj6hcjgncQiE
+	 wragk2B42uwllUQhWy8jQ8R8Ke1EmI9aPTxsSm/q6oR6JNvvvW70msmF48xnYDH6hI
+	 3K8wANZHgJjA4Ov63tFiQ5hxcjDaKz3SiwofY8pmarHQ6oSZAV6zYePCETLUOcEiWx
+	 sw4Nk2vq3+QVGv5OOITVwOV2ciK1VrGLSN6ozPqgQt9x5r7FhTgBlqHcmCqXYRgxPX
+	 RpxjI9H3uLk4gubboviXQye2WY6/GDeP/qBtOELw7d4fvoBzXYIZqnRQffAU9I2m8r
+	 P4Y9jj0HPTUGA==
+Message-ID: <sashiko-outbox-249738@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm: kmemleak: Keep full physical address for
+ OBJECT_PHYS objects
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Wiehler" <stefan.wiehler@nokia.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org
+In-Reply-To: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
+References: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 11:56:41 +0000
+X-Stat-Signature: u5h6bx8c4fwgojmsyrau8pojsnz7ferq
 X-Rspam-User:
-X-Rspamd-Queue-Id: D5CDB4000A
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 3z51wttqkzedzhe1fggax71dwtuk3yh1
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 9B8CD40004
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796385277-701172
-X-HE-Meta: U2FsdGVkX19bmdlFkl8MHcbm7o1Qb5922S6L3TRg5zakXn+4jbi4L1TSLKYam/Zun6FvYsMYExpckjLt6MzWLUD9JCc2aWkadG4cUgFiCzs+DP2gc8yolaw6LF0ZdQvoSe6VYQo38EI487F+k+YFHE2DuduF2y+GxOqq7YSXmIhFBQehOTnE3+i43Bl83KB7KcevtFT3WckFCyEUSK7VquLrNLrZuH1XYJodQNe9vgXhJRNloglIvZAmjdW4Kz+m8Epwux1LG/Mw3ChViL0BV8ALcILuugDxNqno19UnPfu0vxl0bJcnE1z9XDxPhg8SAX4OsyAD3odKkYjf5FLQWHOOwL5WtH8ZeXZ4aS4aPMaUgGqqxc7qnvtVhofCcivM1vUKnk1zJK0VLY66lWqZzQsGeIkvc9vEIdzm3MzibMb0btwnQ5FRugo1KR+vHB5jWx9o26zP5xfRjJPpwhsz/w9zHRu4nnOEvYHqdJDMo8ZBekMh1lE+IPw3M1+ZcbNHI3402K6BTawSFDQ9sUMJxYX4EC39zO2ePdlABmeIqC9PmcbWKYLbGePTvGWbAQmPeXFnUUzXrkgfuMuPpkWD46IAOjqUJob3ayE6b9h1aJqxyUpQSdBw7KrdqhTEZdtVizfl5imNxIMhGBAtWBNWB/UCijSqb/gwVLCm6lVlL6jDoIaW+DCKWtB6bmJOm50lYn7DK3qQ+ABL9P5aiHTskXWZpIJFboEHI/haK1j+wScddOeHdyQVETI46obRbO5cUld68d/nHg1msmduoZJXw4LuGWWf2u5jWK/kPOxV1SugYLtEklDDsZsuIRLJFgohdiyf0ftGyWZpn8iQf8DU9yV9egTW1ccyMkQvgxiwnuo4AYI2bvBcV2nacD9jlLG4wbawlSu2DkrVJAwjPLBs+kCMRE4QaSzmOLL2xOCGmZCRI8LwRGY1AOcnmxiDkGVkQFHeOTFXetbPKwb1NHS
- IcP4NXcU
- IYG8SSnsmCNfSRsrhLuDq9atgbR+XVyqj9XGuGNKW/Cz8ofGyaHY1TX2qnXknhYuyxMnVVvchB38i6GGZmo+lUDsugjrQQ9DWzZCzjF9ezAiDJljz6fmrufrxL1YkIPDW2WhlpUMViPf0K6mdSj7f21KxK7qlmVxyqVPJmDFxLvtVKx6OUvKElnBu5aovRGZRHUzzph8LLjgLuO/UvdVXGPY9zkPYQuueMv1fIPDxv9ouKvYE+dvju+8H7IE38MGVt2qkCS/xdrrU3An/O5M1smw4DT45HIxAIQeSqG+iYyA5lWJStX8btRjzq+x1w+LHPjkQzsDz71k8hESeWYkoWXp/EUEbnl0st2uY1l+2YRBxUm3cdDPzhq+NSoOrZ2jkgab6NlcWaYLAAvyx9RO5utiveA9OiPfiAw8n6CQvn/cLnxBOZUfsVyrUj7fNVlsXv9DvqepXCaRj5JZ6qeSM0/Ry/+dJPdnNWCtxYRKGfmkMboFKsgK5iktBXaPJ9bVk63GDtPaE9HfAId2kgfD/C6fS8CJG79Xg5C27ktV7/SUW+Az9PvuCNrX/0QmH91T/GS68AD+98Q4xNuvpdxH/jrw+qvkV2ed30/iIG+F3RMBGYrkfDrnJFBOyUHmQPKCGZRSwxtU3qXTJjgPz6NvmRg5qgsjacK0ZGOcRSUhv14PqUjJz6NYWTLFakdBb9tItOOXAFzqqqHJ63pMy+RW6Z/gTSXk8EQTOLtcOvm46Koiq0M0=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796385403-971918
+X-HE-Meta: U2FsdGVkX18KChwbcELTGnoosP7RoM0J5JbfwlmFvbMvf9lARojkyxnV7rOSCj3vr7dThNXCChMSy4LTX91tgOlFe5yeTaZLawpK2vho5LIPWnu6R15staSC+P2AAaaWAij3lLgwnuZFJrA52rQVyoJDavmCiJEIM0EJ3mirWrbwd7jQnh3qOmHdDyi9cUWmktzY93Z4AyV8DKLPixR+7YQC9h1adImjq0pNO2LzVAJT6NEArti+9dui670d49Pg+Rw+LiaeQgfOwr0Qc4LU+35R2UyTFpqQ6PSM7TwKy6DsOCRtDPEVgyVI2FHQlYcKLfBXSCcvQy4fP/zNaVk5HnFcnnDtRTUR519IOTHut8qDw5zFxsEfLmLUfFtQZREIYhk1N1yY1V+yR7MLfQfMR7fzrQznDYSJX+qTGja/+cKemnAoEqz0kpZtmfDlo7b9fTr65hp9z7Te+ckh4zvMaL87/SJzBxmXRumQThSMuQw8B6t6ovB5wsKgYFBrmm4NizVO4gGyHAp2CyP3Co3Xb1eho86ZYW+Uc3cT30/dIi0kJzPX7WSrl1Zc2gD7HC9Nn1e5JqTUKmu7OP2BOcANo7L4iRzTeI4w2w9aseeE5Vk+94QT2PnG/C8n4+/X5OB/RRoRwFvH33ETU27HfZAqLOyYE7IrOl3prm/u/ox6mbFi6cFcNt9lqmiflB00gs79tAE94Np6f2W393lXuyo7YZ28Uo8xerjmZH2siYAZWYrtepHIdHUYVpYUsTBjscV9/uHIQVvfZ0eCiyIdWUnVvfm1eNiilxYIrrNyYC161Ki+ucGcnVs79Ss1a3XYiPPp2ygIGKOl3biwXRnVN0BC8v207yym2CfJEHCpeFh4N9tKQbh0wDMTKYNNKKRMtZwsRVTQPBmRmoZb6DhHguvpBq2P8ReGwtNbl1eIagrUXpAIP9qCIXVo15+TbAgRA3xy5qCqVaBCR/i6IF06nMx
+ lKYJlA/T
+ taRvPnQ3uwPdXrpoxCdTJakJ8C3M1tCxgxIB960Q42y7Ud+DFSy4bTJV0TxtTkwUfEsjvmIZBfik1tZkl1XDJ8ANGS3BMCg+qex1HN4tKeW3gs8830kZ1XZpAwuKkx40a/ha8Zup/DsiDI2wGL71O39Tdee6fH3IkTTX0rZXmBSG86AlQlZUsw6PnufKL5HefNqJSZkurphn6YIQtvgnhK1VqkUt8Nwb+zUReszsqDU5jWD5gDNPxFZmHWpVBcqi3gZdN7rBU7dM4F/iu5iu0Tm0zttsYZ99P+YWBy6x3nedf0QvdikvGznGNyKUyJqlzh8tCCGdcAkJArT9UUeBSGVpx+tlxb3lzB1N+I0u5+6tzrtycudp4o2u3tP+HqprqTMSFsdFO9ucGC/JSkCt/CXsJwNqN7mRjpQxzWEzHVoKoe5eDqp3GhbKjz4OJdTziiqSxOoROwAjjEeGEMmDDCzMBXYgNWFBlMjlVd3umi+9kBRA3nLtcAJT7ApaYwZXqjujLQ5cR43CZ8WBkAoxuCEovVr7zzxbY+mpnhk18AXRSIJavVlv3jtDD2SbjZdQ7Pqdk43c6vYI6ZNJ1k2VxYyOcpK7hQPPJVG9Leer2pCFli/6or1CPq3Up+3l9XDwitCPo5ILmTBC+v9g2UKPkawRHYstfm46/428uRBfdFXptrNZRez4iT28w7aDGxpntRdk1Riq+gbSu6j6kqYTG9EZYFVvcDNMFXs5wTenvxtSQzNG3oaVwHO6mQdLTIskG+Eymlfv/Bbj9jDRSdwrdkRX/RWOb24SDfVndbRdftsZ99GgSCYLHZLAwib9hngIrLvkMYLrl6tG5Z88NcT+0QiWxyzPPAQ8lErTlb2aJ00pULms=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,116 +92,105 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Incomplete fix: the TCP BPF iterator keeps the same
-  kvmalloc(GFP_NOWAIT)-under-BH-spinlock deadlock that this patch…
-
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm: kmemleak: dump_str_object_info() truncates >4GB physical
+  addresses
+- [Low] mm: kmemleak: missing Fixes trailer for commit 0c24e061196c
+- [Low] mm: kmemleak u64 pointer adds struct padding and 32-bit lookup
+  overhead
 --
 
-bpf: udp: Do not call kvmalloc while holding BH spin lock
+commit 42bc9a7add9577059db2423f9b06da1b825a2889
+Author: Stefan Wiehler <stefan.wiehler@nokia.com>
 
-With this patch, bpf_iter_udp_realloc_batch() uses kmalloc instead of
-kvmalloc when it is called with GFP_NOWAIT. That call happens while the
-UDP bucket lock is held with BH disabled. The vmalloc fallback in kvmalloc
-takes plain spinlocks, so it can deadlock against softirq users of the
-same bucket lock.
+> mm: kmemleak: Keep full physical address for OBJECT_PHYS objects
+>
+> On 32-bit kernels with CONFIG_ARM_LPAE, kmemleak_alloc_phys() and the
+> other *_phys() helpers pass a phys_addr_t, but kmemleak stored the
+> address in an unsigned long. Memory above 4GB therefore lost its upper
+> bits. At scan time the lowmem check then compared the truncated page
+> frame against min_low_pfn/max_low_pfn, painted the object black, and
+> skipped scanning it.
+>
+> On our KeyStone II setup, the unflattened device tree lives in a
+> memblock above 4GB. Every pointer that only exists in that tree, such as
+> kobject names, property names and fwnode links created during
+> of_core_init(), was therefore reported as an unreferenced object.
+>
+> Store the object pointer as u64 and carry it through the object tree,
+> lookup, create, delete, paint and scan paths. Virtual addresses are
+> still untagged and cast to unsigned long where they are dereferenced
+> or printed.
+>
+> Signed-off-by: Stefan Wiehler <stefan.wiehler@nokia.com>
 
-> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-> index d784faf939c3b..613ea92e95b18 100644
-> --- a/net/ipv4/udp.c
-> +++ b/net/ipv4/udp.c
-> @@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
->  {
->  	union bpf_udp_iter_batch_item *new_batch;
->  
-> -	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-> -				  flags | __GFP_NOWARN);
-> +	if (flags != GFP_NOWAIT)
-> +		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-> +					  flags | __GFP_NOWARN);
-> +	else
-> +		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
-> +					 flags | __GFP_NOWARN);
+[Severity: Low]
+This fixes a bug introduced when physical addresses began being stored
+directly in struct kmemleak_object.pointer.  Should this include:
 
-[Severity: High]
-Does the TCP BPF iterator need the same change? The TCP twin of this
-helper in net/ipv4/tcp_ipv4.c still calls kvmalloc unconditionally:
+  Fixes: 0c24e061196c ("mm: kmemleak: add rbtree and store physical address=
+ for objects allocated with PA")
 
-net/ipv4/tcp_ipv4.c:bpf_iter_tcp_realloc_batch() {
-    ...
-	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-				  flags | __GFP_NOWARN);
-    ...
-}
+> diff --git a/mm/kmemleak.c b/mm/kmemleak.c
+> index d84c1e2c30478..428e2679dbcef 100644
+> --- a/mm/kmemleak.c
+> +++ b/mm/kmemleak.c
+> @@ -144,7 +144,8 @@ struct kmemleak_object {
+>  	/* object usage count; object freed when use_count =3D=3D 0 */
+>  	atomic_t use_count;
+>  	unsigned int del_state;		/* deletion state */
+> -	unsigned long pointer;
+> +	/* virtual or physical address of the block */
+> +	u64 pointer;
+>  	size_t size;
+>  	/* pass surplus references to this pointer */
+>  	unsigned long excess_ref;
 
-bpf_iter_tcp_batch() calls it with GFP_NOWAIT while it still holds the
-bucket lock:
+[Severity: Low]
+Could this use phys_addr_t instead of u64, and place size before pointer?
 
-net/ipv4/tcp_ipv4.c:bpf_iter_tcp_batch() {
-    ...
-	/* Batch size was still too small. Hold onto the lock while we try
-	 * again with a larger batch to make sure the current bucket's size
-	 * does not change in the meantime.
-	 */
-	err = bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT);
-    ...
-}
+On 32-bit SMP architectures with 8-byte u64 alignment (such as ARM EABI),
+putting u64 pointer before size adds 8 bytes of padding, growing struct
+kmemleak_object from 116 to 128 bytes (+192 KB for the default mem_pool)
+and pushing size into a second cacheline away from rb_node and pointer.
 
-For established and request sockets, that lock is the ehash bucket lock.
-It is taken with BH disabled, as bpf_iter_tcp_unlock_bucket() shows:
-
-	spin_unlock_bh(inet_ehash_lockp(hinfo, st->bucket));
-
-The softirq path takes the same ehash lock with a plain spin_lock(). One
-example is inet_ehash_insert(), which runs from tcp_v4_syn_recv_sock() and
-from request socket hashing.
-
-Suppose the batch is larger than PAGE_SIZE (more than 512 items) and the
-GFP_NOWAIT kmalloc fails. Then __kvmalloc_node_noprof() falls back to
-__vmalloc_node_range_noprof() with the same flags. vmalloc takes plain
-spinlocks such as free_vmap_area_lock without disabling BH.
-
-Could this deadlock the same way as the UDP case described in the commit
-message?
-
-CPU0
-  bpf_iter_tcp_batch()
-    spin_lock_bh(ehash bucket lock)
-    bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT)
-      kvmalloc -> __vmalloc_node_range_noprof()
-        spin_lock(&free_vmap_area_lock)      <- spins
-
-CPU1
-  holds free_vmap_area_lock with BH enabled
-  <irq, softirq runs on irq_exit>
-    tcp_v4_syn_recv_sock()
-      inet_ehash_insert()
-        spin_lock(same ehash bucket lock)    <- spins
-
-As far as I can tell, TCP is the only other caller under net/ that passes
-GFP_NOWAIT to a realloc_batch helper. The Fixes tag points at
-c6307674ed82, which made both iterators reach this path.
-
-Would it make sense to fix bpf_iter_tcp_realloc_batch() in the same patch?
-If not, could the commit message mention TCP, so that backports don't
-treat the regression as fully closed?
-
-> 	if (!new_batch)
-> 		return -ENOMEM;
+Using phys_addr_t avoids both the growth and 64-bit arithmetic in
+__lookup_object() and __link_object() on 32-bit !CONFIG_PHYS_ADDR_T_64BIT
+builds, while moving size before pointer eliminates the padding and
+cacheline split on 32-bit CONFIG_PHYS_ADDR_T_64BIT builds too.
 
 [ ... ]
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aw6KwbtmeFFSf_MS%40gondor.apana.org.au
+> @@ -593,7 +608,7 @@ static void put_object(struct kmemleak_object *object)
+>  /*
+>   * Look up an object in the object search tree and increase its use_coun=
+t.
+>   */
+> -static struct kmemleak_object *__find_and_get_object(unsigned long ptr, =
+int alias,
+> +static struct kmemleak_object *__find_and_get_object(u64 ptr, int alias,
+>  						     unsigned int objflags)
+>  {
+>  	unsigned long flags;
+
+[Severity: Medium]
+Should dump_str_object_info() and __dump_str_object_info() also be updated
+for 64-bit physical addresses?
+
+dump_str_object_info() still parses the debugfs dump=3D input into an
+unsigned long with kstrtoul() (and prints unknown addresses with 0x%08lx),
+so on 32-bit LPAE kernels looking up an OBJECT_PHYS object above 4GB
+returns -EINVAL.
+
+When widening dump_str_object_info() to kstrtou64() and
+__dump_str_object_info() to u64, the virtual and OBJECT_PERCPU lookups
+should be skipped when addr > ULONG_MAX; otherwise object_tree_addr()
+truncates the upper bits and can match an unrelated 32-bit object.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115429.2383=
+861-1-stefan.wiehler@nokia.com?part=3D1
 
