@@ -1,164 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0200F606A334
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B0F7606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrluTW6t
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sdfH7VhR
 Received: by kanga.kvack.org (Postfix)
-	id B81F56B05B5; Fri,  4 Dec 2026 03:21:19 -0500 (EST)
+	id 6ED5F6B05B7; Fri,  4 Dec 2026 03:21:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B32166B05B6; Fri,  4 Dec 2026 03:21:19 -0500 (EST)
+	id 69E1E6B05B8; Fri,  4 Dec 2026 03:21:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9D2796B05B7; Fri,  4 Dec 2026 03:21:19 -0500 (EST)
+	id 58D1D6B05B9; Fri,  4 Dec 2026 03:21:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1816A6B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:21:19 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4E39CC0277
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:21:18 +0000 (UTC)
-X-FDA: 85505605836.21.32CBF86
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 6939D40010
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:21:16 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VrluTW6t;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 32FEE6B05B7
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:21:35 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2E2D6802C5
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:21:33 +0000 (UTC)
+X-FDA: 85505606466.14.43383C7
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 22EEC140004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:21:31 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=sdfH7VhR;
+	spf=pass (imf26.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796372476;
-	b=PwDih4mCM6V+yz2kg9xgvDGOmb1xwCtH18DCjOq+tit25Ft/E8jPfNzaEBO9y3gqTxLFLs
-	CosVYthSfegGwOd+RjCUsyZqWnc4vNkoGhAiaK6Bc1LgY9G2wcOAA9Ur2mUX/nVhmRWSSO
-	0Z/i+NWUga8yMqBHngsSltXBJkufA2A=
+	t=1796372491;
+	b=hFI+DC/jb3kP/d3HTvCtUEG4ObXDTcCfwxpoDhTqFSb8Y7Ok8f8U6PtAwuiThq+5HjQwYZ
+	Po6+2D4uL5RiCHcSwjPrQM+xsHoVUKTyfUEkBZrrPFVBhT9h9iAbWLalT22SJXYMxTUAQ9
+	qWPJw+K0A5lnU1gT+4LWcYhhVv6Sumw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796372476;
+	s=arc-20220608; t=1796372491;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xp4jKUyE4w1PE4Ng43iRKzDjHtiD9PWwXaSaEjIJiCc=;
-	b=GysfRfFswhVxjOynRnd83daI+lzbt+ebIZ5Kl9kl8MSYcplPRfIYRtJmB3bDLLXq7VikvH
-	AUijRSs8fvU5juEQmZlTmI5WqPDCIMb556c0yqqC/smLuRaw3q4Dh06cIgGGaQwoMSOp+s
-	VVrHU2lJ7BvdLuORTvgXOX436FoZ+S8=
+	bh=6XdZu+1A1LMArduiIPvW0Pjl38u0BKTrrc9YtqezbAo=;
+	b=6Sx9aO0tGNFdvCgayK+tXB2oA6RAtC2Xa3ya0lz+gA0+lgchSESfUIUC3XTR6fMd2pqt5/
+	PzaNT6qmcrk6ed1cUrOw3MwoRVQGXIpDCKvAWluH+vLVKbN1AIMAS5DXItd7aUxx16+XTE
+	tjC7KjYjJ2Pryq2n2m9PLyo0HTvab6s=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VrluTW6t;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5BC56404CE;
-	Fri,  4 Dec 2026 08:21:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6481F000C2;
-	Fri,  4 Dec 2026 08:21:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796372475;
-	bh=xp4jKUyE4w1PE4Ng43iRKzDjHtiD9PWwXaSaEjIJiCc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VrluTW6tRjYgBh/bt+6K07vwbRu/NXjOGGEpA3twxg4DMGyiPIJ9HaqZRSaYMLbyG
-	 5gCgfLi4azZQJNEHh5YFy3g9w65gHLRF8+PFAsFPFdn12q6u4jVktYK9GAq6pgRveK
-	 yi68iQyduiZL3pHKACbXWh+VyEAxVE1prDJuXfI6zGQahoGR/VBP943HVMnWm4n7K/
-	 LkQr3tsNc3DdM7OsksvWCJGOf/G2/Ef3y8HFNOM4bV03wlril+vWHEKUJpS9UmyqPg
-	 yzqG6teqQsaQ9R6bEpfDQi1MKJiQFFSc9CRme84GBVuc0PKqaYcWZzyzlJc/2tlhaN
-	 arp3UfyWiel/g==
-Message-ID: <e39a2240-4abc-4076-b916-564b392cb3a2@kernel.org>
-Date: Fri, 4 Dec 2026 09:21:03 +0100
+	imf26.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=sdfH7VhR;
+	spf=pass (imf26.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 394D8497;
+	Fri,  4 Dec 2026 00:21:27 -0800 (PST)
+Received: from [10.164.19.62] (unknown [10.164.19.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 95BAB3F86F;
+	Fri,  4 Dec 2026 00:21:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796372490; bh=MFEkDnhLoAkikDcfavMqBXtJt8Z4DX6qySpMzeLphFM=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=sdfH7VhROpJveGvF8Ee401ihVFumDNEIFblgnH2E7Zzkk2P2ZM6iNvALt3jb5v1WJ
+	 B/Z3GgyWYEONTtUUlyqX0AoQi26gDUVFZ1dp0wfzSMUW491pMY74xa/KM1IiM64ghp
+	 /+AsFVuutY+Qwij97CHp8xn9k5U/YgHlxDOkWP4w=
+Message-ID: <03a8646d-eaea-4569-b0ca-ac87d2ffc35a@arm.com>
+Date: Fri, 4 Dec 2026 13:51:22 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/17] MAINTAINERS: remove inactive mm maintainers and
- reviewers
+Subject: Re: [PATCH 1/2] mm/swap: Don't warn if swap_cluster_alloc_table()
+ failed
+To: Wang Wensheng <wsw9603@163.com>, vbabka@kernel.org, hannes@cmpxchg.org,
+ surenb@google.com, mhocko@suse.com, brendan.jackman@linux.dev,
+ ziy@nvidia.com, akpm@linux-foundation.org, chrisl@kernel.org,
+ kasong@tencent.com, shikemeng@huaweicloud.com, nphamcs@gmail.com,
+ baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
+ david@kernel.org, linux-mm@kvack.org
+References: <20261203142306.468748-1-wsw9603@163.com>
+ <20261203142306.468748-2-wsw9603@163.com>
 Content-Language: en-US
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
- <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
- David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>,
- Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett"
- <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
- Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261203142306.468748-2-wsw9603@163.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 22EEC140004
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6939D40010
-X-Stat-Signature: o8g7piokgwf66mcs41a13bbpm7id3wfb
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: qisd34nxhsc4t86gtpookdhrx5ratk7p
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1796372476-555876
-X-HE-Meta: U2FsdGVkX1/w+4EtHsBw9Octz+kaViYGrrhAMQYV/4zo6SepzB6tnoovmvdLSVwOm0+/Jr7Afayzzn70xliC/s+lcN5gQm0KLvoIH4k/3sIscinUHq9/5IFyp6Mrqlf3k6sF2R50lmxemxvyg8NQMgdDfAf4TVzz129euY9agBMI3wgAS2p8p6JA40V99/Ph6BLJH3E0cxMa/wd/R82ZL+gmi/+6rRSIbQ7R04g3537N4MuXiG4oYi9XPZY2IpyUTC2/T+w866CEh9AOPql66pebfSJGuL5QhuLlh3RQMspf0CfFF1w9yNKPcjgiU6URknRTFqav1mEWloQUmUP06nVKVh3VdGObutGwxpFUg++y+q1Gn4pVYDLCQrknnZTfxrUeJQiD3lSBa9XXO6AZG6pvUNVaWvKGfyFoPxrldwrJd2kKDEyX9jJbhZocrzOrpzEqO4pQQCic7IWN9aN4SBWxuB8IOmD8eGEb+10JOhGutFQC1FrYn6FZZ15/wOQr8j6sh/7B1cRkyaY/lsTSSbOp/MBiSxzeSAeH0ON42GFUwdSFdq7dMXnU9l5MLEQ+smvIMk07FXFMr/NpvDUU+73Mt+SdKzAbsC6+1DlYG0lMR9yYHIYRieYZQ1Ot/6xFELlqHf7aLAm+9RN4f15cMsIYwgtzkPnEoPDwfGLbW3esl+QhArSPSyf+sBmFBlywvHagahelC/4gRxdTrwCeSyOjvtJ8zDqR1B5cgT/70uFkFZ3yqpXw233t+ayXlnZbdqPChvQLqyvXm64mhIQAWABb89whIHyNd5xfDgDsJukGe0Q+YDQEdwiQr+kLrTlBH6Y6AJapnZ81djszD1xentryWDJRvKquP6S9brzvi0YR7+P5yxxLpet75kbteD87vz8Up4bDI7Kkqkeqdn5OBvH9U+kgxblGoZJdPVev+KTygtN+KtUCg5zpgvdNvxEodav7HYZIAvBaBGHXIH1
- /XNyn2CE
- 7FC+iBaTcjI5lXgtY+NWxia1cI40fH3PTRP1zt9pD9GElU44EZqeCCQP6hb0rwUaFzYe/kv1bH50MRv8gIt6mfTG+YsKtecHZ3QocvXxYfEdEShTD5AXJVjgYJOSaTgd73lBKcsvELAZdTmQUqvRS3S/ydqk1MdcuU2qcFQ7r490UvPJPzt2f28jU7eZkBOBgvlB+7hqwnQITq77XUKoLTusp1MNOyS1yrbAXyQbdq9Fn4p/2C0rHW9ab9VjdmzYD7NXVxNaYEvUgGtfOnrbiXOouNynGZqpt9opaYwOK5RSc8tFf+vV+YEnHcJNyQyR1M8n/dDYg448nmA0/Wspd3UKD+68DL1+/6kgPOruy2WyK7vRFrDTvu5ag2ofihlvaKbDGlQfaGYf1Te7l6UFZLRgyfwybLq8+k3QkfYjnZhn30vPD21xu6hfkWTwatBGjGJ82i5Uu6lWobUAukd2kJ0bBjSriiTJ3SDlTqH3daynou07QsgcuwhX6t3fRPfPQBcKsrvLLDNkwcrZQFY/wbcJ7JiJ1t0tzQ4RQoxhL40woqUgl3cuhKd+/xuL+HFxtCglmdfmzpSDIBso=
+X-HE-Tag: 1796372491-390707
+X-HE-Meta: U2FsdGVkX18ad4rWFGF1Pz7IUQRQKp6nwycnGa0f5DuiSRIOwgJ54lBOyvNcOhu6v/vRkNiYTqYOFcXbmqTFFHXnfXNH3k6FrAVxsxA6qetxAiRPZ9CkrEIPv/VwsTIePfUWHfLh/7DvafNBjbMVoGIG5v0M64D2bFQQnWKQLP4mYrnbdwa8a0UeAFhkORSxlXYEDtkh2+RcDPzpWZrbLTIIcD7xzyfx6koktD7JoNoyej5xcroP5UWj/SLZhQvBexz722oOe/cKXJpnRghRZLkf5A1hjWPKIlN00by9kTAXCVnY1ia73zN+xqiJj/d0YBeno1NhUiSesA0Sa8wjCcw2ztS8KavYTkYjy4LYM1mde5n9ebZmP9BpYTKW7zshQ82FANT9CfTQXdbtL2BEfiG13dKRSBoaVDRCeTmZjRs/PhHP+wMGGQ2kdFiE/m1XvPv8FqZv00UxfHIsbinKpqCUqdfg8zfaEn27Vf2CmhOuCY2N2ay8gql+RVkzc+perwTMN3kvYfQ5wQAxyfzj2K3ow5LBqycE49NVyS6457qMZNGv3hTo3o3rF5LaUBXmYO83dMw82Aim0d/AegjXp167ZC6OHKpk9Edv03EIUmAarwrcY6eXJxst/ROAYFXTOlmbT30SMHMMzUM9X5JrX+od2ShEcgg3rgWdM+tALgO2OerfJrcrSesNDH29FwAAh+8ltAGk6ULmOylykVO1lcbjcDnbgZCWlDEg3g/HmIgNFBsQrfvVmXI1JNhrwRnuJl5ZZMY10kai93tIKi3H9iumPmePAffz6vexR52kDBLIdsmk9Wriq9aKaaV8gu0XWkg77wgaPj/2K0a7MkxjWylXUhtZgTMpPXMPnWD0cgIBwaZ9/wTN2/CLx3wGaTfpjGLFB/fZfYHx5DhYHSAPYocRmBMyBmBm5Q2VMcRDoonwSYVrJh5sIQJ0B03zdt44mRK+Bz/YZvQ34ksF68G
+ +Zr8nPbG
+ rTqNBGpzlbjZLmJr9fhTMTtKrZjkaLz34ZvA/wF+HppGG1J6ctDL25ImITUz940Xn6J2zxO92rH259sUmVnw3MP0x0vj88gP8bG1A4TqQNQq5vsKFLJQPOURzjiVY7AdmbiZGRAjGk+4f4om0okdtuvYLqaV1eZ+Yi6FptzHd9YNWCvLxSNLvJKZFkFv2X7L3QKdCPpEn2/DzIGajhYQMzQ9IauoeIMSoXmvbwo64X0LraQhrlPJEnNS9YF9KWrcsaFqzpbI1ACSr1w5WJ50ECq3cfoFiVZZ+fp4fsDzDRce9PeIsZ2wI4VtD1zxlvHHRSe739KnqSNdrj7O9L3x4ftped98wutH96mQnQjRBBsGQ9BWWMVnP5CK3ab8tmTrt18DdYMFwqvnLLCYNXE45R3mn8/CNmWRIYY6NeQKJ0heoMKqhjCL+6og/paAzgU1GryXFawHMP+GszA5xAai/ePDusePOsKfoXU4A6/uUlTozTNwiNLo9ZuB6nLwjWx6pE/2H/4xIDSF/72roBP9aTKTC+Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -167,60 +99,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 19:58, Lorenzo Stoakes (ARM) wrote:
-> mm has moved to a proactive model of maintainership, and as such,
-> MAINTAINERS needs to reflect those who are actively engaged in
-> maintainership and review upstream.
-> 
-> Therefore, this series removes maintainers and reviewers from mm entries in
-> which they are no longer active, based upon on-list activity over the past
-> year.
-> 
-> Activity is measured as replies on linux-mm to other people's patches which
-> touch the files listed in each entry.
-> 
-> Everybody removed accounted for less than 0.5% of the review in the entry
-> over the past 6 months. Only entries which saw at least 100 series over the
-> past year were considered.
-> 
-> Removals are per-entry, and a number of those removed remain active
-> elsewhere in mm.
-> 
-> This is no comment whatsoever on anybody's past contributions - it is
-> simply a bookkeeping exercise so the entries correctly reflect those who
-> are actively engaged in the community.
-> 
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-For ther record, I agree. As for a formal ack I felt that I only should send
-it for the part where I'm M: - thus slab.
 
-> ---
-> Lorenzo Stoakes (ARM) (17):
->       MAINTAINERS: remove inactive per-cpu maintainers
->       MAINTAINERS: remove inactive memcg maintainer
->       MAINTAINERS: remove inactive memory failure reviewer
->       MAINTAINERS: remove inactive GUP reviewers
->       MAINTAINERS: remove inactive migration reviewers
->       MAINTAINERS: remove inactive MGLRU reviewers
->       MAINTAINERS: remove inactive swap reviewer
->       MAINTAINERS: remove inactive KSM reviewer
->       MAINTAINERS: remove inactive slab reviewers
->       MAINTAINERS: remove inactive zswap reviewer
->       MAINTAINERS: remove inactive KHO reviewer
->       MAINTAINERS: remove inactive THP reviewers
->       MAINTAINERS: remove inactive userfaultfd reviewer
->       MAINTAINERS: remove inactive VMA reviewers
->       MAINTAINERS: remove inactive mm core reviewer
->       MAINTAINERS: remove inactive mm misc reviewer
->       MAINTAINERS: remove inactive rmap reviewers
+On 03/12/26 7:53 pm, Wang Wensheng wrote:
+> swap_cluster_alloc_table() is mostly used in the memory reclaim path
+> and should not warn when memory allocation fails. The actual user may
+> reclaim pagecache or slab to free up memory. Even if the user ultimately
+
+What if a process is doing madvise(MADV_PAGEOUT)? Then you may not be able
+to obtain memory by freeing pagecache/slab etc I think?
+
+
+> cannot obtain memory, it is more useful to issue the warning at the last
+> possible point.
 > 
->  MAINTAINERS | 28 ----------------------------
->  1 file changed, 28 deletions(-)
+> Signed-off-by: Wang Wensheng <wsw9603@163.com>
 > ---
-> base-commit: 996888d33a3e7fb548a0d85e85b4a5cfed0c8ec9
-> change-id: 20261201-cleanup-inactive-mm-maintainers-4950822d5d11
+>  mm/swapfile.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Cheers,
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 226230dda0aa..b8fc4e25f1f3 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -602,7 +602,7 @@ swap_cluster_populate(struct swap_info_struct *si,
+>  	local_unlock(&percpu_swap_cluster.lock);
+>  
+>  	ret = swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
+> -					     GFP_KERNEL, false);
+> +					     __GFP_NOWARN | GFP_KERNEL, false);
+>  
+>  	/*
+>  	 * Back to atomic context. We might have migrated to a new CPU with a
 
 
