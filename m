@@ -1,103 +1,162 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DADA606A337
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:36:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 049C1606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CRDCqlDS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ra5ubg6S
 Received: by kanga.kvack.org (Postfix)
-	id 403336B05B3; Fri,  4 Dec 2026 05:36:28 -0500 (EST)
+	id 20B406B00EF; Fri,  4 Dec 2026 05:38:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3B4216B05B4; Fri,  4 Dec 2026 05:36:28 -0500 (EST)
+	id 1E2D76B05B7; Fri,  4 Dec 2026 05:38:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2A4266B05B7; Fri,  4 Dec 2026 05:36:28 -0500 (EST)
+	id 0ABCD6B05B8; Fri,  4 Dec 2026 05:38:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 001C46B05B3
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:36:27 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 75DC4120310
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:36:27 +0000 (UTC)
-X-FDA: 85505946414.12.2F554C6
-Received: from mta0.migadu.com (out-213.mta0.migadu.com [91.218.175.213])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 51FBCC0005
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:36:25 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=CRDCqlDS;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf28.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.213 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D026B6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:38:03 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5A58E4033C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:38:03 +0000 (UTC)
+X-FDA: 85505950446.10.415AA8E
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 6E9F118000C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:38:01 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Ra5ubg6S;
+	spf=pass (imf16.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796380585;
-	b=tJqdhOcWy8FSab5nmXrYbm6iLMmnirIg7/FrE1HUsaYvuB1lJ/l1eZqjWRmG9509dbkr2G
-	v1g7gWGUy/XtfNaxSN7V6LTTxsJhYpDD8XidD/jgMb9usYuBG7zR01EvyooZh9rN+hKGk5
-	RW42CGkeM7ZpQC9VcVNs/nn5Z5wYgvU=
+	t=1796380681;
+	b=sQ383tFZ7w7mimn+8vxxCiRpXfxU7x4ur6a/0hRXTGq8M8QD/9Mg8ByhjJDm6KBGYWjK8u
+	z3VO9Uh60MGnkcPrG7GHGghFh9AZ4KiL8hAf8aYyxNB6qnJkSe82CuvtN5QgQa3doM5bLD
+	VFfnai0nmXHj19eb0t1opBTG7BbEmvA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796380585;
+	s=arc-20220608; t=1796380681;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lU7C0Xe4SWD0cp36nfe1ksD6HrDWvxncspyiI1vTSao=;
-	b=psAAOwBqY+mr6ZDIizTZD4GL89CMAVAKyxsD+6XTIRooT2ojy5J46nZd9ngiYq0lpLEWXn
-	9O3u6ICOzG6WN2+76YUvzPul182RgRyo60NkoQOGQiMGm2oVw2RxW4ry2Mkikhhkf7tplt
-	tNuO0C8gtYKkvsZ9CYVweIhcx7boe0k=
+	bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
+	b=49wl3C38ZD5CwAf/OQqHXmHBz7/DQO9CTVAZyy8kfHeh8PQGlS8p+npTr6QG6B6Xszbfg/
+	puevidWQ/MZQM36QkkiVwd5HK12zoZkZCGGMOrMu4LEQViSvpem33Zq60HZ+Keztd3EuTx
+	zMGS8iJ+eDGi1Fi5UIhXIN7UEjXAP5E=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=CRDCqlDS;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf28.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.213 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=i/fj1cKl9/A+rmgJDMHsPXtyNeEacCQP/xzDluK4zcM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796380583; v=1; x=1796985383;
- b=CRDCqlDSaKwbxZM6gum3WCPqWnOvnZVGFzNFXacBTJehU7WUEmhuLuAWHl0KOPJSvrIMVHzK
- LliwuRcvR7uC+smVtqN8rbDxbtg1LJyI5F+4wjoSf3Hoy7nYL91Tv1wBzpYqmUhCP7YRvLfgK/n
- nCXdW3Qjw2YZRq401QheB8pQ=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id c7ac2a6c8536e648;
-	Fri, 04 Dec 2026 10:36:23 +0000
-X-Mizu-Trace-ID: c7ac2a6c8536e648
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev>
-Date: Fri, 4 Dec 2026 18:36:14 +0800
+	imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Ra5ubg6S;
+	spf=pass (imf16.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so4616645e9.0
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 02:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796380680; x=1796985480; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
+        b=Ra5ubg6SsbtUuRuUJnNeuXsnZicuW8u92JHdUx73KBejEnY0OvB2CBxkKO2+4CYbQj
+         LK5e+jrD3t+MkeT3u5pd3CUHdiykiy1rhpvJhbMxkIM8+38mfSQGNgeaJV2R1Qzr0xiA
+         WgY1DMzqB/ShBS+YNabYKZUmHtWeGacz8K+WTFrdDHZcutJ7JxQQCeYiJXLwhSSvShym
+         auaOquqKBybWxnX+cPuUpBxPOty7yDEJzh3T+MU+UCLMG8+mbkWmxBY87qqnZERtQYr8
+         cZh+WYvesODo9FJWoqaoDke+OO0IPa8BfEMHgBBp3wcCK39RSTnnCxGTYshLO/92ktP6
+         HIhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380680; x=1796985480;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
+        b=A0V4dCC0mPIhH1I/IC2/2+l4XGnUc48i54uemLoSQUoRANtov+Lq8VayiI34nMR4HU
+         mSVRyFJl4wdfTBFre/ODff6MXJz9TQsxV62fnDJvKz1AJdyCL41Nltt4gZAETj5fjOJP
+         faqYBS6s2sgpaSRaHL+hh7NHyiMbIx3ei1asUu692NEilPtoz6U5zfUgl9Qjf/4k331U
+         StMRbQMrFb8Oyf2CqpSnhw+Yyk255x0sKb8L6hMLxbvSWg505Gsm7ZvJ2jdEb9DZ3U+S
+         x9jMnkOgQj5CZjj/Pqbj8OImdxzeIh1Vb97H0+No08XX1nwVQx5oQ56rVbLm3jvWgQOP
+         sfhw==
+X-Gm-Message-State: APuU4Z//JQOcMIgNcuJzi+s7zOe5k9KhdgSGiM6ehE10kGxbN2cKneB3
+	zW52iIbZroGjBLD5Ud+j16lejy/vzdJMxJCEdO7jXqwF305jJSJM8IQc
+X-Gm-Gg: AZFdTZcvIoKafszr0wNPAg0CQxz2SMNOy1LmirFq/LKMtYS+r23vr3ElD8KDFgue5c6
+	T6muFGAqIX9Zf18BoPI5oW98bL5bIALAEnm6GFt+62A9OWiZrUgbK3/mB6yhp90I7h+X1h5nH7o
+	ryUuVwEqhFUQHhGz7YqE7tfaSynZ4uMzQxZ711eSaSYbzDlh+3RNV4PX424q0VdgE/7FwtAiKV4
+	VzzkZ7axCqW4qooRukgUK3WRlafFt6CPXALp+t6Ej5eiSwwUJdDarzy4kEAnoKR+uIeDbtrvGgJ
+	F832i8NMEK2E7pYBNMSPTo90iiznqbwuyXTgA722ygjJygD+dSDiM5iCQ5DMrT1nCY/et9ReypV
+	5+H7NB+EWMEkvXJXfJUbSF5oKU/GZjxY0h3SWwNDp22d/aGL7w8gNhjgfAn6NN6LpU/HtX/m+CR
+	m+bozua/IJs29lg3Hw00vT8XBIzp+8/WDGe/Sx8BGtOYpYo6e03seekMtIxVap09+xzHd07gYsJ
+	RmrL6AlMiX+nI04q999BoNEbGs6Jk2HNQKl0EXH3cBQiGaQMvMRnpDdMJPk3hcuz5uCtt/X11Jl
+	iyv2+8F79J0SEnEB+L7zehXQIhhDVu3SAcKgiwmnxCjhfN/x8Wh/en4E+hDG6mojrz0Vr4DFgc6
+	J1A==
+X-Received: by 2002:a05:600c:3f10:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bbeb60246fmr32423415e9.0.1796380679893;
+        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm4267071f8f.48.2026.12.04.02.37.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
+Message-ID: <18d128f6-de1a-49da-8545-f8c8ee6d5818@gmail.com>
+Date: Fri, 4 Dec 2026 11:37:56 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/2] mm/mglru: shorten the lru_lock hold time in
- scan_folios()
-To: Kairui Song <ryncsn@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
+Subject: Re: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
+ migratable
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
  Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "open list:MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)" <linux-mm@kvack.org>,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261127060315.1119672-1-ridong.chen@linux.dev>
- <awnYv_mxag0b6Dny@KASONG-MC4>
- <42195463-c50b-4f80-ad2c-ecc106e4c2ae@linux.dev>
- <CAMgjq7BPMcW=F6KtMZe05Nq4kBqQp2Pv991YOt2qv_OLhkbsCw@mail.gmail.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <CAMgjq7BPMcW=F6KtMZe05Nq4kBqQp2Pv991YOt2qv_OLhkbsCw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: jft8a3ezninxgo999ore1fkchxa18qpf
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6E9F118000C
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 51FBCC0005
-X-HE-Tag: 1796380585-55056
-X-HE-Meta: U2FsdGVkX18ow5xUuQp9ZqoYe4wuyA0rYN4zMisfdNKqfv4UsalKiJsPeCiqmOY6SChenS0K3GExxutXjCp1ROtOETUpIlfFMdPHueTPzZEdG87s9nRw8WkVQcAXscZIhoRPtlpy4qB3k6VG8QeelzDKj7XkECQ81wrrJAEh0QbTGQ3bHxQlwOChUrYl0zJGNn8cvqrGz8Jd8a18iQU/eG10QpLkyMFwCK0Y75+uxnpn8Xy31peDbGhAmp5RBKNaPZ9zkC397yFCdMPwsQYca6N6S1i5n9rg19h9Tq0Hczk6Y6lKhH1LFvlLbIWCpBin0odB4BafFzurYBw8DxP0tLMYcysRLhvmgVU2YuhFVttR1iihq7LUtGJGmEyaxHsYILDSySzlUtAuJRAbRnieRqNbk449F6bXw//XnFXtbCLk4cQukk5d2QbztNwzXU6RejKaxUGhTB6xHzYTBgxk0pBMO04Lsv4C/K/3RV4DzwQEaOC0GWGjNuzXSZ62cHq/RZ025Jza4FljlOP4zKaaxguzaGglUb0pPEbYYMTOzCPIKxsjhsNIYeNIYdsQXBCk5DkHFdKKALTvttr220H7sxuBVvFnSzS2ep1jE1h1e9FrB0bCxy4i/8kk/BThwu8PDFdhQWWb93geDZOmU6nGCOLExmsL7vOKwM5YQdp7R6vpDtyrvZAZc7UYabqIyv+ov4MsCbDp2N2DDyCIgvgguCvYhz1k5c1+P4ubhfBpN1Ht6LqQslDxI3xxy+YZyg0zBSCjJhWrp4wasaGazGir3km6JFFGu0dGWzrXeYrgsipuMS9GA39PIKnZoIAP5IZ/e+hvvV7rEdLZTTEwDD56ykWLTNniVtVQVxZ3vUH/mb56onaVuYrz+xPKVRiaE8NeWVyBRbrwmhNpQ3eImVrrm/fOn1x0VNiLHkkY8nCA2BbrlJcorGomhc03DEFiUR8/nxtslyGPjGJVbRXBhAo
- LSxo+cPG
- qjKCfqCJrbhOLGjcSKvInYjQ1wBwI9/sMwpwk95R3JThbmigSmMCqUUB+eZeAKkATMPmXpEuEm+Okx0dbXxHdYrgdK2ULGN3Oo0DkQBws0ye2ztGlCE9WKrkQIZQNJUZWaaWux9sPcB9lkeDa08gQsa/fLD492UoZUy2gQbjmU7JL6FDZJevryk1ZTAqE+VMvmEIx3Ucg7boR9BlVmvZlm5ggRuDhPYMst6/uqcxKvGFs+C4cMiAu82Wl+mmwzDJUunw0eyAZjWBxqwdeY2W55VnXAtgFnCeNLKCyD9SCwXSZupRtSkyI6B4GCm4VZkMjtizb3Ll2tQO9S745vSBtxZyG921IDwgQpEOtmPA5j5qrYlS8/oTHEJqXBgvN6hyPSDVvjdDnXg1WBrUON4Q1vbUeyK/bH2lXNOX9s2+QH+rqTbI0pRI4YClNpu0bWd522QFn+xb4YuSJgxN5hEk4dXu9AVmHXao2W3DGB4T5Rk0YovWjiVjmte09BR8VlPOWBhDdtmpwniHicE6f93mfxQSAASRFPJhpOkXLxX5hkUkAZrq0lqolr2NFQDLUP1KVP20AgmQ6/kKmkRCqqz2iMtlk64/RwDpq7BWOcEgJKwsI8HqgoQlo1lG4TNxDnFkEW7zU+8cleuDvpiGaBYoSFyfKFBILHRb2PABDNQPdRV2l9W9C8QNCW4MjRysPaevrvLbfXDzo6HNgqeg=
+X-Stat-Signature: g5f4o7rrghistgwmm5s1nhpj6jnqrz85
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796380681-362410
+X-HE-Meta: U2FsdGVkX18Wt/TpLJrUH4bq0hkyUq9tx9SAVgCcDiaql3fBO0OeYWk/8T2wsXyAxpLkXrAmrtnOCa2989eY6RFROzZxYeXDhO+hmDxCyl8aKZzWJsuL9V4R6snfzXdz/yGBfTzqiXodZZHSvq48KTMN8kC1jq4zZHlhC6SJtqK4byH6qKMXWrS6iCvTt+CQiI4GpEiaA7btMPnYHhZbk9kjYyBMfibfrIsE1Q/LOuxzxBHAzVOhWabgcp+TbAzqbkMY1+3MLcUX4U8BIjo+hta5LaDOhnhrnF4/AVG8pwc/RKPACK++AsR+q+p4iE2QY78zgRTM3tc7YvHF/mXXA8cAxDDpqZT+XIraDFdbp0VU04EUDR23rEe9JqB/BCokajJFXP5siORv0GguhlXRvKPrtCnnVRzx1kemwYaPxNB62S/43SUd3Y6fnw739/veI5/P86faBp8tfQdt1pBNHJn+icwBLD4VKJEUHnotK8L3dIw9+B7zYfwcaGicv9rIZ48cIPXU6m3ZxdlkEhExTl9Wu733TFtzDp5YoHzRA9UPBjWAq9sVz2kaN9aIFC+BCeRbzWDrYIfKBOExatXSpcpCbw2izINUXWFWb21oGzJr7ZGDUbDIiHnrGgwLqr6zz2EKIFybplTfsVW7uvhOSvSq5LWgFT1qLF6S8iWDtC6okYNBlAxiA9U+87x/mU8KhR2jGSyZ/FmL5PZXuOchoC3mfqkQq4D3GZ/YU81saTwXmTqlvPqUt/biiTH5hlNI5eRea4PkYU9/GbNuW8+q/OIb4Hg/juy7GbeCwVzid1WlnHGD2xBoMCX1eY7NOLNJfULsNcsp1kpI/M8cx9N0xm+LYvz9gfaqLK0yDeyIEmPycTaEdURrgKfRdn+CR9ssyOsWakQpJOsCQXjx4+/zNQKyZgfqwC4dOmydtNaBDzWSSSEeNZ1fYGymOYSkoR/d1zAqP6zJPoZlzuGuXfb
+ SEsXetup
+ qnIlNitG3+QpfZTxxKPIV04gCYA3JLC0ITdPm+DzCKmfKz2a9iOlj16Rc63ZuHhwCPu8REkgK/ikgj0RUOR2FiyQbCVbXkEKsgK6JoBIoHm27WyzM0fLvXTGYV54RsPWDzSeew0sT4y0CCmRj4liYp88yRvJU5uGGaGtm7pELwCrIkz6EbBULldg14N5LILh1cd60twKE7Kwkikm6mgPtBIg5T9lcqp6gLlrNV3CaEoP4OSjM77Ci9C607TVHXsVh/hom4KvtoBsp207RNbFp4Lg1bHFWqlRfLJRjP4xK1euLrEAofUHfiZhue/WPdKbKIU2vJSz/5zxFX0hzH8Mi8nVAAVsr65TawTM7LOn1YfwVuz5HjvSO6g+Cxqcyxu9sKSy+YawpMLJqr4iU19/iPCnZJ+RzV4YuVmOCs+ikG704he0XweG03bOqQlTExB3iZTCXV9Lcd7ZIdiuim93w9PrxePLKGIHZjLwwfMOTf3TzMCeQjDDEwzr/Zs77OMz5I8FlDdqeXg5PDts2KEuKfZRmbrxcN35A9RUiMlxyjMJSYK4CR4SCuAuPmkfF1v+0mNqsCxfKhj8BvadMcGurZHZVN1gdXs5ip8Owue9xL8kPjvG8TwLiuGqjQq3krw6MjIDldGGrFZ48VlpO5sKkpbD82VivCmzLDGRfYfsVF5woloQbqGIbAW1F7hQvpO2N0iRg6tERq1oAH1FPKQpYPsnKth8PGnTe5WB8IJ982e0qpHJP0twDqlKK9Fr1su3nPZvaodut3QeE5hCm64/rRxlFjg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,156 +165,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 11/28/2026 4:30 PM, Kairui Song wrote:
-> On Sat, Nov 28, 2026 at 9:00 AM Ridong Chen <ridong.chen@linux.dev> wrote:
->>
->>
->>
->> On 11/28/2026 3:34 AM, Kairui Song wrote:
->>> On Fri, Nov 27, 2026 at 02:03:13PM +0800, Ridong Chen wrote:
->>>> From: Ridong Chen <chenridong@xiaomi.com>
->>>>
->>>> When many CPUs reclaim from the same lruvec, they spend most of their
->>>> time spinning on lru_lock, and the time scan_folios() holds the lock
->>>> limits reclaim throughput. With 24 threads refaulting file pages in one
->>>> memcg, about 40% of all cycles went to waiting for lru_lock here.
->>>>
->>>> This series takes per-folio work out of that critical section, along
->>>> the lines of what isolate_lru_folios() already does for the classical
->>>> LRU:
->>>>
->>>> 1. Update the node, memcg and zone LRU sizes once per zone instead of
->>>>      once per isolated folio.
->>>>
->>>> 2. Prefetch the previous folio, so the cache miss on its flags and list
->>>>      pointers is not taken while holding the lock.
->>>>
->>>> Tested on an i7-13700HX (8P+8E, 24 threads), turbo off and the
->>>> performance governor. 24 files of 128MiB on ext4 on brd, all threads
->>>> in one memcg with memory.max=1G, random 4K pread(), so nearly every
->>>> read refaults and every thread ends up in direct reclaim. Reads per
->>>> second per CPU, mean of 2 runs, with and without each patch in one
->>>> kernel and the runs interleaved:
->>>>
->>>>     CPUs      base    patch 1   patch 2   both
->>>>        1    426681     -0.4%     -0.2%    +0.3%
->>>>        2    387442     +0.7%     +1.2%    +1.4%
->>>>        4    360312     +1.0%     +1.5%    +2.1%
->>>>        8    314549     +2.5%     +2.5%    +3.3%
->>>>       12    235058     +3.2%     +4.3%    +5.6%
->>>>       16    184086     +9.4%     +9.2%   +11.2%
->>>>       24    124478    +15.5%    +16.5%   +21.6%
->>>>
->>>> The gain grows with the number of CPUs reclaiming from one lruvec;
->>>> with a few CPUs there is little contention and no measurable change.
->>>>
->>>> Ridong Chen (2):
->>>>     mm/mglru: update LRU sizes once per zone when isolating folios
->>>>     mm/mglru: prefetch the previous folio in scan_folios()
->>>>
->>>>    include/linux/mm_inline.h | 26 ++++++++++++++++++++++++--
->>>>    mm/vmscan.c               | 18 +++++++++++++++---
->>>>    2 files changed, 39 insertions(+), 5 deletions(-)
->>>
->>> Hi Ridong
->>>
->>> I have a different approach proposed about two years ago:
->>>
->>> https://lore.kernel.org/all/20240123184552.59758-1-ryncsn@gmail.com/
->>>
->>> I hesitated to push that as the end to end gain was not
->>> that large (5-10%) fio and it makes the code too complex.
->>> But I think that one may work very well for microbench.
->>>
->>> I tried to resurrect that 2 weeks ago, but realized it's not
->>> the best time at the moment, there are too many things in flight
->>> for MGLRU:
->>>
->>> https://github.com/ryncsn/linux/commits/b4/mglru-isolation/
->>>
->>> Perhaps we can discuss and see if using a "batch struct" could
->>> fit better later? It should also unify the aging batch too.
->>
->> Hi Kairui,
->>
->> Thanks for the pointers.
->>
->> I'm fine with handling the batching together with your batch struct
->> work later, and happy to fold the nr_taken[] part of patch 1 into it
->> when the time comes.
->>
->> Patch 2 (prefetch) is independent of that, though. It is the
->> one-liner Chris suggested for your v3 1/3, which he said he would ack
->> if resent on its own [1]; the inc_min_seq() half of it has since been
->> done by commit 5d3664f070f0 ("mm/mglru: move folios from oldest gen to
->> second-oldest gen from head to tail"). It is a no-op on archs without
->> prefetch, the same thing isolate_lru_folios() already does for the
->> classical LRU, and it gave +16.5% alone with 24 CPUs in my test.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
+> hugetlb_migratable for a new folio once they installed the PTE.
 > 
-> I'm actually a bit skeptical about the real effect of this, and the
-> previous work for inc_min_seq... for example if you read:
-> https://lwn.net/Articles/444336/
+> If they back out after adding the new folio to the page cache, for
+> example because the PTE changed or is no longer empty, the folio will
+> stay in the page cache without the migratable flag set.
 > 
-> In my previous attempt 2 years ago, I did more than just synthetic
-> microbenchmarks, on three different CPUs, 5900HX, i7-9700, 8255C and
-> 7K62. The results changed dramatically; it's not a x86 vs ARM thing,
-> but is strongly affected by the actual microarchitecture design (which
-> is not surprising). So my conclusion was that it isn't worth the
-> complexity, especially considering that modern hardware branch
-> prediction is much smarter and memory pressure is mostly random. In
-> the longterm we should work on getting rid of the LRU "as a double
-> linked list". The branch check may even bring negative effects, IMO.
+> Later faults will find it as an existing folio and never reset the flag.
+> Such a folio can never be isolated for migration, which breaks memory
+> offlining, alloc_contig_range(), longterm pinning and memory failure
+> handling.
 > 
->>
->> Would you be OK with taking the prefetch patch now, with batching left
->> for later? I can resend it as a standalone patch.
+> Worse, if the folio is not longterm pinnable, because it resides in
+> ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
+> forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
+> be fixed independently.
 > 
-> But that sounds ok to me, it wasn't too ugly now considering we
-> already have all the wheels. If that solves the problem for you, let's
-> have it.
+> Let's fix it by setting hugetlb folios migratable whenever (1) a new
+> anon folio gets mapped; or (2) a new folio was added to the page cache,
+> like hugetlbfs_fallocate() already does.
 > 
+> This has low urgency.
+> 
+> Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Hi Kairui,
+LGTM:
 
-Sorry for the late reply.
-
-I've been looking at MGLRU direct reclaim tail latency on Android.
-When many tasks enter direct reclaim at the same time they pile up on
-the same memcgs and slow each other down [1], so the time spent under
-lru_lock matters there.
-
-To check the prefetch on arm64, I ran the same kind of microbenchmark
-on an 8-CPU tablet: random 4K pread() on files 3x the memcg limit,
-one thread per CPU, all threads in one memcg, base and patched
-interleaved in one boot, 5 rounds each. Reads per second per thread:
-
-threads    base     prefetch
-    1     180688      +1.5%
-    2     189663      +2.0%
-    4     181787      +3.2%
-    6     168018      +3.8%
-    8     146523      +6.1%
-
- From 4 threads on, every round was faster, and there was no regression
-with 1 thread.
-
-So the gain is there on arm64 too, and the change is a single line,
-the same as isolate_lru_folios() already does. I'll resend the
-prefetch patch on its own and leave the batching for your batch
-struct work.
-
-[1] https://lore.kernel.org/linux-mm/20261119065043.398-1-ridong.chen@linux.dev/
-
-> For the batching part my concern is that how should we balance the
-> stack usage and batching size, vmscan have a bad history of causing
-> too many stack using, with a batch on stack it will get worse, perhaps
-> we should put it somewhere else, but I think this can be done later
-> too, after FG maybe.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
 -- 
-Best regards
-Ridong
-
+cheers,
+jose a. p-a
 
