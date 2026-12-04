@@ -1,109 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D6DE606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 23:29:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC857606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 23:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnLceh5Q
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hQbLvvZ7
 Received: by kanga.kvack.org (Postfix)
-	id 803326B00EF; Fri,  4 Dec 2026 18:29:10 -0500 (EST)
+	id B1EBD6B00EF; Fri,  4 Dec 2026 18:35:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7B3236B05B1; Fri,  4 Dec 2026 18:29:10 -0500 (EST)
+	id ACFAB6B05B1; Fri,  4 Dec 2026 18:35:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6C8546B05B3; Fri,  4 Dec 2026 18:29:10 -0500 (EST)
+	id A0CA76B05B2; Fri,  4 Dec 2026 18:35:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4CAD76B00EF
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:29:10 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id D25BAA064C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:29:09 +0000 (UTC)
-X-FDA: 85507893618.01.9B8E7F0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 5208BC0002
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:29:08 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cnLceh5Q;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 816D66B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:35:43 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id ED61E1C3F92
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:35:42 +0000 (UTC)
+X-FDA: 85507910124.08.21C00F0
+Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E78E940008
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:35:40 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hQbLvvZ7;
+	spf=pass (imf01.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796426948;
-	b=0HgXkStOaDQ0EFZUQipOiCSwEswT4/Jfy31xBLcU0fp060z/HAVTG2M5Duvx3oCb7kmpaN
-	efXmOEuXm8nKfn3qRsM/6yAVbElw9nO3NGUTS4Y/C3F4cVpDpc9ERLXWxxnSWOUxHLYy8g
-	oEIvP521TtrCavQjBeOlkRtPUOU7I9s=
+	t=1796427341;
+	b=hY4lBlTf7aA42ZVBQFzMIk+RzTAN/2frQ89UkZB4uZDjMoTlSrZjieXif7jokicJ92ulky
+	rC/ubnizZklswfjWIcQZfpFuNnNwmuap0Xe3RWuneli4Rb0tF/l9iOYLEH1kDY3WyN0/gz
+	JJaxFv1GaKT33WEHjM8UKgMBmsXjbjY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796426948;
+	s=arc-20220608; t=1796427341;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jKc8XMPTflGTD9CBXxANX+mo3DPURxZd3c6BGfeJA64=;
-	b=5RSSonzQyKyIXOuxvxuJ2ahJvmLCih705M5ywdhocHpqL7CAlp7xtrChqQPb8+ooOvHNem
-	0NZKyn6lrdYwr7lNs1llEUv4wsd8SoBImWuk01hZhhfC+V6QujXfERhenre8POj38VJHxp
-	zpPEjILyH9aSbKsxeUQkOQ1KsPqz3AY=
+	bh=2eWpjHR5G0wQzIeIdWm/wrbQ8A1qiuljTfroyDaZ9V4=;
+	b=gsnxZ/iBgHVeZqOYD9Lse005VcwYWE1qk9iScsNJTs13iYJgo71WAZKPg0x08pNtF8iX2x
+	Jal3AjVzz9Ckx0xzVmO+1ZLgnDoNe0rWeTqnOA1yOyndVf5SUVeycCRw2SSWRrAoqx5nJv
+	y9A0iajwAmlN7hXGocdUo8vPoxbe1Xo=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cnLceh5Q;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A010960112;
-	Fri,  4 Dec 2026 23:29:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ED331F00936;
-	Fri,  4 Dec 2026 23:28:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796426947;
-	bh=jKc8XMPTflGTD9CBXxANX+mo3DPURxZd3c6BGfeJA64=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=cnLceh5Q7C0X68PxEPZc21lR8AwfGkYEI2SKeY4/tceAO0E+813t80xJPQ0LXoCC6
-	 RJgamqifv6iV9twiPvccHNm/GDUoUbNcrtk2rVYxvgIIo96iNyWrV8W/wMvbpscPx+
-	 MDHSJLcoVQqZO+fnZrLivNnLFnu8AaGtmTzjo3KH1rcvc0I6T73O4AWGOd1PJh7VGo
-	 8fy/JFjQpLczemVoN8W7NB6p69hx9FSvMo52x0RFFKBTc8CrqJEjQCTaT3URhIMr3R
-	 P0lyTSFsiCmqO7C4dPY9Ll3YLYBiKvdgAMRIfSL2g/pJ19T7RPqsCjj2I6GjLZhfV9
-	 o6EUKVl276wjw==
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hQbLvvZ7;
+	spf=pass (imf01.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=T+o2WGXZZzFJAEF8wJbsvfYY09DNP4VfQSpi+hbpW/I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796427339; v=1; x=1797032139;
+ b=hQbLvvZ7u6EDSY97nFA6aOEaNLPGmjbpgaUsOd8AYHAXzBlmehS6TieqjcY6AeKIONf+X1JN
+ 0vMOUxNE+Hsk844rxCzmHd8igAqELcrMyvmaU1nHwtsPf/EP50s/e0E85AHJHhAGFskAnZ8FbT3
+ ik0B3jcO4wt/Ql0WvuJn3n2Q=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 891515435daf85b9;
+	Fri, 04 Dec 2026 23:35:39 +0000
+X-Mizu-Trace-ID: 891515435daf85b9
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 4 Dec 2026 15:35:33 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Espen Tveit <espen.tveit@outlook.com>
+Cc: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T.J. Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, "cgroups@vger.kernel.org" <cgroups@vger.kernel.org>, 
+	"linux-mm@kvack.org" <linux-mm@kvack.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
+ cgroup.freeze
+Message-ID: <axNOCs88_0jzptTL@linux.dev>
+References: <AMBPR01MB119790E74A4DD3605C1479FD8E54A2@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 00:28:56 +0100
-Message-Id: <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
- <mhonap@nvidia.com>
-To: "Alex Williamson" <alex@shazbot.org>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
- <20261204144900.286240-3-xinmengs@nvidia.com>
- <20261204161200.59447621@shazbot.org>
-In-Reply-To: <20261204161200.59447621@shazbot.org>
-X-Stat-Signature: hfmqkcpccwo1o49bto7sr3r4irny6nzw
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AMBPR01MB119790E74A4DD3605C1479FD8E54A2@AMBPR01MB11979.eurprd01.prod.exchangelabs.com>
+X-Rspam-User:
+X-Rspamd-Queue-Id: E78E940008
+X-Rspamd-Server: rspam03
+X-Stat-Signature: cg7nhqero1enkeexjoo5fru6qygdi8xb
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 5208BC0002
-X-HE-Tag: 1796426948-513756
-X-HE-Meta: U2FsdGVkX18rxhIH9j64pOO54pBwKqTY9/+mVsNYokHNrwqP48KbGl1i4du9nF5CUds6KHBRIg6qZjoWb1+D1iH5X3CTawhKzbUq/bSyT3XOrCk5pHpxeL/H8DDIcUJ5VeBiroI/xph7JEyphh+UkqeQiqKHPJRivIqdYPQlSfJkFGHFqqXD2NlyMO6ENJJgGLmJMVy+7/eSJBK40H/GNxQagIAFC0Cx1YyeZ65qU0SK4fE3gqHi0y0EhRGgB8pKkAIsezHUVqbpY2ieELTxSsRK+vQQfj6z7hJSsY6mba5i+dIQMeBHj1A0TMtTK7AU1jzfoVUNIQ0CagIsop7iacJwY1FJldbv872TAn3ZHYKGfBYqeYUsuQH7AAnO24tgl1hOGoW4v8Vbpp9QpFj+pqV+9qwoYOnbZWwweEKYjJVVKoI83oRBzJvQx5cNi6oBjGeyXXl78TR/UMbcC1SPq815Y4LmY/0ryIjgV5J1JGSg8qyPt8bSpBZ5JsTTgBERyeWVGq7jEsqNzWSSeFB9H2bJaJBItCmnLhBsP3ShFxu0rbdkWWMA/02abKQCOZFX+09gWYbL/FPhCX+biLzTA0fF0jpchn/X3IwADNR8NauPlWi9FzkgVbhBzX/shi8empSpD8GtMVVaV33TRuJaxr+GzYqkfda70dsGU9SzauD12FiFaf9HIBiaOB1Df12zSGew4p2nENecWbLIkHEiCBH0xZtKrKJ6316YQeUIUx8jPCK9l+WGObuVO5UcQ3fsQ27SW22Y9n+yK3utpUjdnd4HAV90gixQtbwz0QZId9tAMIzazBLBHZHRT6S1EzUWg/vrfuZo1j7MoI7e6N0w0/+IpgVqilftiELVdUk24Ud026lfY2Z+bJo7C+jnXpRM7CByqn3S5mBpZZWK6dmQtxpkJ0UahSamTc1abcSQt2z4o17w98TkJep/WkAN7Hu6686mFgYHBIkxFoiaMsO
- eEiXygl3
- xBoHVPUr22UfbzKjYtIyhJth70jqN2sY/n9d35ciQs7qSEs01XkFSPUTUeenV9zEZqB21eCYaBuOEG8U+goEdLd+jSlQLIDqeuRyEKbQTMuKMPY0tcV4a1etj7hnnlLsVwp4GRcaQlPGmXzS8ea/saDf83cbnYGp6asC6FQNu57wZquEvS4dRJ00ywpxscbWVD9Zkv1f3bpqXJId+ifEq5LcGc6/iD+knU4RUo5oSpkBZmhwKDZ6vyxJfzqBIOHpszvw8peTfbrWUdBKYVs3sLQghwc7XHI3vAFgvFLT6Xms133+d3Qz8f+r9FXEYmpQ2D0CSviN4m6gxH/tgsl0WaPAQZC0sIeWV2cg7FmzBY0tZ7yXCkMqBsgvIIW1AlVrQl5KxPfW0V/GVQc5wQJOrD+vueuiLna4O624zhWK1XjARkI2UpWLLfDo7W5l0zn8eRlIpMrBNcBgFinvev0UwZdgKjodUJZL+QZKrcoAA4Q8Y77Lz5JBlfqjf1bS4mUCL+r9Sm0+HJjfIfXValclguHu7iSPGu8GHJb/nyKHSsW4wDLVDXY72PzWboHEmGkv/AS0JKr4THb7TYOU=
+X-HE-Tag: 1796427340-239156
+X-HE-Meta: U2FsdGVkX19RdOya2aXgq4Zmigp7mF2C8v+uAOgEmlKlP0l5Kh8xVO7AxJSIcmHMHprxNdrIvXxBifztywsvl/LdtmYZnzksK5148O3wRH0gR7r6BzxxkyJwLXMfMxIVkxP71TbHw9FuhtsyzLxDIzDNN9N6iveiFmiJ+0xZDcRbUygt0dwWDiSKB9Nkql/CyZldGWmXet4pK62UOt8rKiVNk2Z3RkeNo6eljbqSemjoHtngEETjS9bHa3pvy1Z9I2HzRF8APBXXO976mBc4gQNRPEdefYbvNu8LvqAAXj8WTTv5sXayJ2Zqri29Ua2dfjL//2o1zMRckT+nW/yOJ28HeLDcaCWJMpi/yCyMlhOZXh7WMo0cwovFq7P3AjiFOgJNqUiZsizCjRT6g/j2lMYjEB3JqjMXVxEHLHIpdZI4je7OpzV+lui77YQwiiPidXpQLraFSvp/aHcQ9YIsyrA8V7O/nThzZSalEMkGrIGnRo0T75wcXLKbQFhZTXGeNDnEFmTyn4xgOoF9KhHjrXYY1dAvJqW5QXx34KWxTQ/DYpZazK3U6VtCrdfcHAcgTjo8RWkWvnT1G5OHqEuL0+qs4a9cNaOLpeE9CuFKSK+HspyFg5Uu589SGMcncM6cLTXzyuJ7HcYLNVrAhqQs2Oj/Ey0ZpBBqca8Dvp/2BZCCHIuWybcCUFljx89kX8cYWhdcF/KYdCbwrMTtbjTFntQdxlrbU+hZxITn8whVA/ytLUWB/8rSDHHUz9RItqPmu/mrYE/EJU+YOyru2tVSVjSNWbCTXLnIRoJvYdtxmLh5H+CgwMEe5GZpPGCwkz5jho6zPmhP7vosyVtsyvCFdeP19G2QtPAplxz0oTa4bLDr7wPIIgI82gLjEcsMpvzdOvZB413T66j6P6jB4tJ5ti2xn29O01H2FPrAsid/70PZ/dwl8jTewiLd/aU+k9aB/XD2jjYM+ePPYjKp/j2
+ PSfl2RiF
+ 5LkgOy2g8dMPLpyY/wtNntpTouUptR8i3z9Z2D7c/0LHfpB12Q+SwynIuwvP6NE+6GfwKwvG1hqyhKkxStW9A8KB36Jo3kPLSX6NtlsVPwew4/j/tkvtaQcodnDvpQjkhkFv2JQdgjXszoubxCZ9h6EVSxQlp+zY/Z7651gMSJvl2Rb250+jCpyw+PrAkHkJBz5OomJnYM12BtQUBB8x4BCpSAC7xzssigG69ivvisQn8ypp5nmzblx+6SmM69/3LW3/oWoxboIsQnkRe5jq/nitAcFfTLbXYylALknjtHMo/0diqz4zgFFGEbtOHSBAf/H7zbTZ3ITqgPbgnSx5JgSlumsdNBJTcIyzxP0Kkc7Wb/YhNNUfCLoy38tEocCH8L3ed8F3Rh7ieeYOnAttO1dlD24grtdv0Stk5Jam1zQdZnZM7aiJDfPH0psDzh3f6i17O/ZY1VSkeg+VeQtn1nCrDxAzT+Ao/uFBNGAbWFX3BvOTFYE7/AvuE7/LHELAo4FtINAKd50dpeA3TDliKnN5ul58saKZSQuAN8QpfQdr1rHZU1yxXRFxBGrcvz0R0k0EKqFWkTA0nEYnAiehcHZa2CP4XzLbfPHad
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,23 +98,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
-> Why do we require VFIO_PCI_CORE is builtin?  This is not really an
-> acceptable requirement.
+Hi Espen,
 
-This requirement does not come from the driver, but from the VFIO Rust core
-code. It is an existing build system limitation that exists for all subsyst=
-ems
-that have Rust code in the kernel.
+On Fri, Dec 04, 2026 at 11:16:50PM +0000, Espen Tveit wrote:
+> Hi Shakeel,
+> 
+> While experimenting with a TLA+ solver (warpspec) against patch 12, I
+> found two races between pass 1 and pass 2. Details follow (LLM-drafted,
+> cross-checked against the patch code):
 
-> Note Uwe's series[2].  If this makes v7.5, there will need to be some
-> post integration work to add support_driver_override during the rc
-> cycle.
-
-Indeed, this is on my radar; I already have a corresponding PCI patch prepa=
-red
-for this.
-
-Thanks,
-Danilo
+Thanks for the report, I will take a look. Can you also run your TLA+ solver
+against patch 11 ("cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze")?
 
