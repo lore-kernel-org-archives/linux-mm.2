@@ -1,139 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9A70606A339
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 291FA606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 03:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gw4tSKbN
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fhPNl+TV
 Received: by kanga.kvack.org (Postfix)
-	id F00026B05B6; Thu,  3 Dec 2026 22:25:14 -0500 (EST)
+	id 0D73D6B00EF; Thu,  3 Dec 2026 22:29:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EB0BD6B05B7; Thu,  3 Dec 2026 22:25:14 -0500 (EST)
+	id 061336B05B1; Thu,  3 Dec 2026 22:29:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DEE806B05B8; Thu,  3 Dec 2026 22:25:14 -0500 (EST)
+	id E6B956B05B4; Thu,  3 Dec 2026 22:29:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 62FD36B05B6
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:25:14 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D257A120211
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:25:13 +0000 (UTC)
-X-FDA: 85504859706.27.544BEB2
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	by imf09.hostedemail.com (Postfix) with ESMTP id DB6E9140003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:25:11 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=gw4tSKbN;
-	spf=pass (imf09.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AA49B6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 22:29:04 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 389DBA7881
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:29:03 +0000 (UTC)
+X-FDA: 85504869366.01.CAE68FE
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 775BA80009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:29:01 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=fhPNl+TV;
+	spf=pass (imf02.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796354712;
-	b=0BqcGaxcTHXpYhLxOGuPncQoXyS7vg/ATw5zGgXHvPoodU9j9lT7SyPfhXV4vK1Pb2HPud
-	Zp6692KmmOGRM0UIQ1+v9Yubb7wobokBFARtX75W02x+5h98NOSUw3Lp9s7PfsYh0JNJfN
-	BvBNptXqOb1WeFwT+Fv4oNOIK/b37M0=
+	t=1796354941;
+	b=QJMbzlfUYxeia5+uJnxWzSCvrrYgp4ZmGm4ZkMKRFNJUiJc8reh8nt/71TWqqkL47UhEAz
+	wIiapGA+zNdQZFzzmPxLUJLfJgTL3hYhKgQpBmg9tYkE0nOOakGgLXI+/eLKovDbpV2I97
+	l15weWifXnTN085FyD5oDJyGMk5Vs1Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796354712;
+	s=arc-20220608; t=1796354941;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hAXBwdJN3runhbzAiftzaykJt1rTkifEBe0aoBh6i38=;
-	b=HDdIKSXzwkjbzrKiNaYG01YRuhjR/uzaokTKNOjtzuBZY9e+Karn+4VBw8QULDeq7233gH
-	UzNSeWM/h9vXBUgArDcfgbx1zbmmtGYd59V/ZcEPy+ioD5GEenzxjH+dPaQRgoCnZK5e6A
-	9KeiT+CaS6LSksqSZo1oImEbSmTbuJY=
+	bh=INEO5VeBIUmCJ0sLpOdepdJ5N7VkduI5WdKWwJ7e3jk=;
+	b=MmFcyL9EvwgO5TFf8aDiQ1bmDekG98ZRlyySJfQn12syej/IPyqCLUPkeRNCJZ2Fhz6zM8
+	f33yBq0Gg2aOoMd8tQ6a7XopfYyI6nSG2BVeRDuAsTz8B4Sr0oTtDNw8SoGyBAxm3DZtuN
+	iBIwMMcc8A/tBaea165xQ1+RP8I8PdE=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=gw4tSKbN;
-	spf=pass (imf09.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b66d1a08ccso374529b3a.1
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 19:25:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796354711; x=1796959511; darn=kvack.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hAXBwdJN3runhbzAiftzaykJt1rTkifEBe0aoBh6i38=;
-        b=gw4tSKbNkAjXgRCGak9Xn9k/q8z5ywdigUXrTrAcg+vMmyCE6NjDEBWqGCGXMhyf4V
-         pFDmsxIDwjIkFs8gAuixH7w2bKquy00Zj+x+K7vuBIvlhHJ/syLThwGUrVea3SE1igKX
-         GfAd2wygf42F6blgeoBdOX+Eg5QIhunc+ME+jwEBzTwNX4qzHAZonecIh67AzPL1ZbGj
-         ZllJwez4tB9EoaELTMbjz20rLsdrC7XthP9y/gWyH5RPiDi0xxAI5NweKzaa0bWVEcJt
-         kCY1vc12gEluFhftNtjWklh3s88ozbAuGfjSVjH79khyc7g4uhhTN01Fj1PAD35UM+rM
-         aOFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354711; x=1796959511;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hAXBwdJN3runhbzAiftzaykJt1rTkifEBe0aoBh6i38=;
-        b=pt46FLM739Z7W7CsmvJEfBAGDUO7IIy5TNwxZjLcWrkRIwNaEemqC1ekY1dVPv3esD
-         r4c2A1nnriCcrp5vVOuN8dInTcwYoQbKK2r/RvnPYeRNkS1Moz//WGznJ9qafuy3JdYO
-         lqQmdQmPCY4fcOES7y1LWBrInVOoQ+5buazu32/fsLkcREAuBMDN6KN9whjAd99dHizd
-         pVRTfRAadZTiaU1aI0fPoH/2uzgDSTuorgqLSaNZWXq/qH3U/wOMWAG6tnZq9rrsbpiH
-         FMEk516yroNpeOBZUUE/axiISQ+4S1ZckVVKB0lIfNfS9Yyy161ZHWG1GwK8fPOznszp
-         YApQ==
-X-Forwarded-Encrypted: i=1; AL+hErFMS4z5kzZWfxkGtohbuzSLvb7wSfg3aZRjl7D+833sp7FTnI0LgekvOICZv0Us2Uli1ZSVvjhWeg==@kvack.org
-X-Gm-Message-State: APuU4Z+hpcF/oTg74z6p/xg9KtqPdH7fyraAW0r1dNILA/7IYmSqxD+z
-	QHPgcOUiL03H9gWslFgLLI7tilPALAQKN7LjUcHb8qFP4gl01hNN2CA4
-X-Gm-Gg: AZFdTZfuvn+WdKcuuez6RWGqhtO5DN4EmLoKuJW07qoFochVtp1ICtkdn22K8oDSBIL
-	F2WxOUhVKxJH7WXy8e3pFAc/ZRxbxJJJpZll6ZVrJmNDuR8zsA5sTwzB8XWww9mNOTJP+EYk1sj
-	AbmnQuPXh883JZCTUx0Q26GCcQL1rdF0cBcSsH9ZjD74m6BmBiLumMkc5uIw1m9xkt+4xaFWpmT
-	QX+0rjPmaW9yl+8KCY2dlis0OSdeqAxxsDG8/0P86L6u4muzraYbmqX5N9UA2jC2KPoaqDyfI6S
-	qcexasH54l+ZWWSrcRkY7m8fnuPtbHXihuKZsOVyi67J6yclZZ/WCRFiu8WdSVM7AcuztPTH3cI
-	JP8prb5MT/BZwmsJP/PgxtBPwQwNNUSj8K9l3uc07Zr4KjVysqRozJp1i49odWw8kkS9QS7FFnn
-	9oz9fBPQuF9LCgYVeAR2qFQRurEhNGRRLgiyN1maKKqi+sOskPSKSLd7u0tzXKy0mazTnq+yDbN
-	fjpDc17M07zuRkd0nRyrRZi83CE8efZS7zSzJUREmA6SBkYOpItcCdHwdpCvSPKw4SFqI/wIW3I
-	fJhzXhlSu7ArlC3tiF/PrXid7bw8aoMoGv2Q0kJ2hEXjI8ZRkEsY+26Ub/NhyNsjEkIyB8mxuDC
-	uBFyO7LHRpUx5hleeu4nXAdKUgKEdG/1YgQ==
-X-Received: by 2002:a05:6a00:4aca:b0:893:8a6:3801 with SMTP id d2e1a72fcca58-8de2cc49c50mr731042b3a.24.1796354710404;
-        Thu, 03 Dec 2026 19:25:10 -0800 (PST)
-Received: from localhost ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12abdcbdsm568677b3a.31.2026.12.03.19.25.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 19:25:10 -0800 (PST)
+	imf02.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=fhPNl+TV;
+	spf=pass (imf02.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=INEO5VeBIUmCJ0sLpOdepdJ5N7VkduI5WdKWwJ7e3jk=; b=fhPNl+TVT3MgvDB7hGir6TSST5
+	6D0LZfWWZ/8DIT3hogZOsPwZEvIgmuc0DhNPsLQLJWG/RI6l7LygUo1p0aSue75m7c9uMNo6lbx3V
+	0rK5a1LqR8Kub6FXl01GwMwDkecn3oqQe5UCcuNCgBIxptHPnfoaVNoxaHfdl+PZRxQ1FeamZ010P
+	QITRbaD2qJMM0JLpjZcAGRXCgFHnt6yRX4Y30eGAG5sG1KJYem0C8tckXISe2zxMS1Ahvixok9tIh
+	geVvXkutu4vJZWaKYdiXkhirHZzO+b691auE/jG463KOnNzGm0Ti+tafalENCh4Q5wtWCbR41Z5J3
+	BbtogUgw==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZJyk-0000000GWz9-3Xwi;
+	Fri, 04 Dec 2026 03:28:59 +0000
+Date: Thu, 3 Dec 2026 22:28:55 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, Jan Kara <jack@suse.cz>, 
+	Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Harrison Crosse <harrison@crosse.dev>
+Subject: Re: [PATCH 2/3] mm: gup: remove unused argument in
+ populate_vma_page_range()
+Message-ID: <3og3p45fvxyq6lzumt6v4oncaeg5ramgo2vkyaoggjiehql3n4@egk2i32d27f4>
+References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
+ <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 03:25:09 +0000
-Message-Id: <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Ben Gardon" <bgardon@google.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Roman Gushchin"
- <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>, "JP Kobryn"
- <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou"
- <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>,
- <benbwgardon@gmail.com>, <bpf@vger.kernel.org>, <linux-mm@kvack.org>,
- <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261202210415.517651-1-bgardon@google.com>
- <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
- <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
-In-Reply-To: <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
-X-Stat-Signature: 81udu9mz34ruxjiuqjgzrpi519qwmmyq
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
+X-Stat-Signature: zhixa4757cq8dzaorec8i67ok395mxw8
 X-Rspam-User:
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: DB6E9140003
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 775BA80009
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796354711-753409
-X-HE-Meta: U2FsdGVkX1+ZnLahD7HVxBOrTM60l/AAaOKT9om33DplZ9bnmrWGtz66GvqcHtcGXJXMKuWNMysehmR/yVK8VazAqmfLeUKvb8ATLclqy9lMs7iw6P7OjnXdSdYfU+TZ/MCl73NRTKuiwLQCnDu9/cG61ofmsB5i376UfFdPCy096xSWVJEHcDOQYerXno1NKXPlaoUUyHYLY9S5XA7yyqoYbdl23sYGKimAw7ctj68Vcv3ECBkhSOi/Ld9zZTDULl3/pyYoAZu1+d7hMQbZLTxDMdtu4GznKcmh7sXUv9P7uAqDE8UatwfmMsRDoHKtAj5PGGZLmLIhUO1na1vlW1+DxjWCQog2Wd3PTXkVUVzcB/CseEvZxfB3oc4a34S11HYPkWYzXrjU6juixpJ6XpzxYISYrPhyn4IA5/RO8Y1SvKtxkm9BWo+GtJZmboTOtQhUg8xiPhITKffS00woaMU61SuZfqe3N4SBf7YdgJacTlZ6C+qSZ4yj5/UaZ8lOxoA0tbg4PX3QD0xxSADsoMxiAwHZtF4qmsU5THSY0wx8zZewu3f+AkagIJ6fED1ZIgUrt559+NwU1QhopWt4Cbyd7iCj91vCkgTCV2cYiokUUhx8t+KNbrPN9D1beLh7+GFW+NR84M84uajH+EGSyuDj+kNYR0nTGKUxSPgRyqEFPC+wkr3w84NYMMM3mdyY1YQiL+gR2xTUDQ71Y8XRL5/LWgkLLMrnp1WAf80JGdaA/3Q+HB1rvPhW1F47/I9Xzd6YN//yAh+uhUko8UEfeb5wZO+rNRAofCx4mp3Za52igKomQFHwpWJt50TSs+s63fALcfwixOpT/Oj+IdlpzavGqdmS1UZ5V59LFsHxmNYUVo/ehM57MqUCShgLqHQIlW8R2G98bVTuddlYJR6SVEpT7cjDQPPWHMwIq+IWV1e+J+Wf0yKWX60Fp/MX8St8dOeQncBzneVO1vGEs94
- 6BxFfmB2
- GrEnTlwsBjsnmqbMxxIgRo2DfZ7ohiRt9SIjl7XsjCff6YEmp9IK70SP0pwohd9aVu2NTg1/8FHu3Tno1u89I280UC2VP5ShBpIsQJZVtpaGxhHkXSGXrCyVW+Kz1fUL+vVkVM0Kac1bgcZcRyw4kN1Kgeo5k+OwdsDTbxX8rl8/e0VY05KOjklYsu78T6bWe6yRtD45fW69tTzCTYg81wqUhe07ps1F+jlwE5AQAm736ccdc2AO+KVCY8PhS0ZZXyFwvOEmvtIlb78NnawMoBj4VqtWNwyt2ENppsaNF2lItT9EL9/ibx/eu7guOPydCMtX6eHo9iGIjns0ZIM07YXqeT90kR7h6EWABJAgiJVojVr7cBXpU7wH4/Dg8cs7nix7iAuG3QYU61SBYEBltn4Vmq5rHHHI/9mYkKFs/gTparcHe25e3/gu6Tom9/insKPJjiH5AZJBCft6F+qwbYmmjaRtYww6K/Ii/MrK9zsbey4DgBeW7pK6fy5UJdDszZRMeNhTj7COm+S4AJR3EvYTbislCDNjAdfUd9Xcz4D7K0OrgvuaVphej1H8j0DncOmj+RipMjXaSJpsuzlcYENjuZN19iYL2h9tgHnSNpFHARU20YRn9yJ/LfWFTiiyoksgsWEIUj5tMhEETyFs/684npi+88durRYYWnBMidcdVaT/ldfvnpEUOsqNPCgoXRG2a/dd6Sbk8fSwANyJHd125RxC7XTsQrmFuy6jByj/9ESdugFGvcFNWjbMjM6aNDa/YFMzNtU9ohsFGk080H2cIN8UZ55vmzAy4CEeNpVEVq64Usd8BJVasdcgbkfZa921O1sOFsO0zfVrMRFZ8K39nHA==
+X-HE-Tag: 1796354941-945457
+X-HE-Meta: U2FsdGVkX18aS6pt+QBDvnUH8YE4RnCW3yxIq6GzAxXjoCiInGAvfODvKYDbOqjhIJfpfh1/CiRtlKo9C90lgJIxG1UMX/JtwmEE348o6gHpusStXUbxlj6bJ7MNbwkmbgmeJqtyO/hZHnyBR83FSXZY04i2YQBUQYi4fUhH3kP3kTSaseZrM7+8W0fTgpOEuknw0WCNoQOmOwSL2h6gNKtlByiiBwZke3Sdf5zkdRJcHBMncIRoPyLxDM4bT8FL09FLqwA3ftDyDus8K24nrovtb2AcdEUrNflVrPfbMInC0ADgm4yTW6jSP5pipNHR7EHFPcuca48OVaXzfC+7VXHpSGXUX+OK378f4wcJwG/DeqGs+z3Tc7TQeT1v+RUtR/tgQnY5lXlMisC7JxnuQ7RIrz6yrMIutRUa0rSINYujOB9+bZBOqSBKt0kn5IDXJSYfSjqkNYM2wHfo3a/uhK3syaS6YcHZyn/oKL+qUGE35XP3nigMha2ozemSIFRD5hIHOCEDFi+lsFPEtW+T1EjvD/Tot1EZijRNATT/jY12AH7me4atIIZPNHvuGbeuC1fIAsH/ePgw/kTbR+kR0+hvmuj9QKWPwyTDk8R8o+kHH2L27cS5703gaEf68tCYM/laG4ntzbuEQHbTpUB3kWpNynqOOs5OPGYpt0TJfz3ix/WRvA0M1oFlZ8EQCr6eRDjEZAeKIUcjzEz4rrNllNl0gNrNMJS/CiZQ9UMY0+3SWiUMX6fIWoTSfZLE+D6xEhmEGsl+OeVuYVUcOyExJz6pgTxg/39xBubS8J6iZYXQSiJoMWRoPN5Yrn+YhNihZbWi1cordMWzngsBWJf7FvEXEWJJuLcenMHjq6c5urMbDIDDIxVCwh0YDAqWbsg7kUi4FF09V04iHknFib7t3lpLtZGcb5WZfV8wdNo1n1AbKWYuCqhf+D6LXVhnB4yWC9KtQ3L+/hu0kyJt7EJ
+ BI+tgsMz
+ vPdY7IUTcyNh7ZVdzB6muWDKVtoc4unVRUo4KbU+ZHIpR6N4zQ+EwTzHjJus7NdC4mojbm3aXyEAtFiMVEMgNlmR4XVHHnxAfI2vLK9guIM0CtjnGitmOwxvc0kx6xiU842I+TKGCoJMbSnGUovULl1Fh1jBVXBkB34hNsk/6bQoMt8g0wY7xyfRqswhh/g6zQyveFJrA5nKEi68szlSGxZ5roDXlOaG0PqknjLWPM5KOQr1B/ss6cR6ewgX0GChQshon/pe2vctXiyXymGkp28fRhI88AV2qk4IPPtCAQNW/eiqYmTmWsXXqtSQQXCrwBhMWsMhgDt80nCdsefhPfry1ERM7q688XCd0wM6GyPTLboalzVWe/0QO9iUPulzihy+Dw9qkHA72WCX4lrqRwNDSS3QVoQHTP4ncRmdn7cwUTAfyLSwJSLN2vxwOzrtZ5QRBscUFVwBbAnWiIVxLE1vHetc0u9T6i35OezUPD5OVM/t1fnYFHJMUliJYpn2KtRdkq9m/AIVYjQpg0k7lVQsNBftBf4mWhQ/OyDr1fWIho9WqMXnVPSYH7KcGdN8dePh0IilViPuN08tE9chkLz1Ar8Nz4x0vBGlexsPtr8OUc7e0Dg8I6Ug76vYANnrdgEdprOI+cBHaXBmoKmidCyMq4w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,31 +100,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 3, 2026 at 6:16 PM UTC, Ben Gardon wrote:
-> On Wed, Dec 2, 2026 at 5:24=E2=80=AFPM Alexei Starovoitov
-> <alexei.starovoitov@gmail.com> wrote:
->>
->> On Wed, Dec 02, 2026 at 01:03 PM Ben Gardon <bgardon@google.com> wrote:
->> > - Patch 11: A systemd-oomd style BPF OOM policy example and selftest.
->>
->> In v3 we agreed on a production ready policy that users can enable
->> without clang and kernel sources. Roman agreed in for v4:
->> https://lore.kernel.org/bpf/87zf5x1tqx.fsf@linux.dev/
->> but this v4 still doesn't have it.
->
-> Ah, my apologies, I missed the commitment to the policy being ready to
-> load without clang or src. If the systemd-oomd example is acceptable
-> for that purpose, I will figure out how to make it easily loadable.
->
-> Otherwise, the first application of the policy we have at Google is
-> proactively terminating processes at a global free memory watermark,
-> above the OOM threshold. We use this to prevent low priority batch
-> jobs from affecting other jobs. If that would be preferable, I can
-> include that instead of the systemd-oomd implementation and make it
-> auto-loadable.
->
-> Please let me know which you prefer and, if you prefer systemd oomd,
-> any feedback on it.
+On 26/12/03 03:17PM, Yeoreum Yun wrote:
+> Current users of populate_vma_page_range() set locked argument as NULL
+> always. Therefore, remove locked argument from it.
+> 
+> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-Not familiar with google one, so which ever is more generic is better.
+Nit, the argument is used, it's just always passed through as null.
+
+This also sounds like you found an existing issue, but you've removed
+the last caller that used to pass a non-NULL argument here.
+
+The code looks good, though.
+
+> ---
+>  mm/gup.c      | 4 ++--
+>  mm/internal.h | 2 +-
+>  mm/mmap.c     | 4 ++--
+>  mm/mprotect.c | 2 +-
+>  4 files changed, 6 insertions(+), 6 deletions(-)
+> 
+> diff --git a/mm/gup.c b/mm/gup.c
+> index d2ff0b667e37..4c0d00c37c21 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -1966,9 +1966,9 @@ static long __populate_vma_page_range(struct vm_area_struct *vma,
+>  
+>  
+>  long populate_vma_page_range(struct vm_area_struct *vma,
+> -		unsigned long start, unsigned long end, int *locked)
+> +		unsigned long start, unsigned long end)
+>  {
+> -	return __populate_vma_page_range(vma, start, end, locked, false);
+> +	return __populate_vma_page_range(vma, start, end, NULL, false);
+>  }
+>  
+>  /*
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 2132dd593b44..6d1dccd03284 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -945,7 +945,7 @@ struct anon_vma *folio_anon_vma(const struct folio *folio);
+>  #ifdef CONFIG_MMU
+>  void unmap_mapping_folio(struct folio *folio);
+>  extern long populate_vma_page_range(struct vm_area_struct *vma,
+> -		unsigned long start, unsigned long end, int *locked);
+> +		unsigned long start, unsigned long end);
+>  extern long faultin_page_range(struct mm_struct *mm, unsigned long start,
+>  		unsigned long end, bool write, int *locked);
+>  bool mlock_future_ok(const struct mm_struct *mm, bool is_vma_locked,
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index 7618e72766a5..4b104217a153 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -986,7 +986,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
+>  	if (expand_stack_locked(prev, addr))
+>  		return NULL;
+>  	if (vma_test(prev, VMA_LOCKED_BIT))
+> -		populate_vma_page_range(prev, addr, prev->vm_end, NULL);
+> +		populate_vma_page_range(prev, addr, prev->vm_end);
+>  	return prev;
+>  }
+>  #else
+> @@ -1010,7 +1010,7 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
+>  	if (expand_stack_locked(vma, addr))
+>  		return NULL;
+>  	if (vma_test(vma, VMA_LOCKED_BIT))
+> -		populate_vma_page_range(vma, addr, start, NULL);
+> +		populate_vma_page_range(vma, addr, start);
+>  	return vma;
+>  }
+>  #endif
+> diff --git a/mm/mprotect.c b/mm/mprotect.c
+> index e18d4e12fc34..209efa869174 100644
+> --- a/mm/mprotect.c
+> +++ b/mm/mprotect.c
+> @@ -851,7 +851,7 @@ mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
+>  	if (vma_flags_test(&new_vma_flags, VMA_WRITE_BIT) &&
+>  	    vma_flags_test(&old_vma_flags, VMA_LOCKED_BIT) &&
+>  	    !vma_flags_test_any(&old_vma_flags, VMA_WRITE_BIT, VMA_SHARED_BIT))
+> -		populate_vma_page_range(vma, start, end, NULL);
+> +		populate_vma_page_range(vma, start, end);
+>  
+>  	vm_stat_account(mm, vma_flags_to_legacy(old_vma_flags), -nrpages);
+>  	newflags = vma_flags_to_legacy(new_vma_flags);
+> 
+> -- 
+> 2.43.0
+> 
 
