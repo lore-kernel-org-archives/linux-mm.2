@@ -1,95 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A7EB606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3AA42606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qeZrg7aK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTdHnCKT
 Received: by kanga.kvack.org (Postfix)
-	id 793D56B00EF; Thu,  3 Dec 2026 23:06:27 -0500 (EST)
+	id 3FFD56B00EF; Thu,  3 Dec 2026 23:15:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 744A86B05B1; Thu,  3 Dec 2026 23:06:27 -0500 (EST)
+	id 3B0CB6B05B1; Thu,  3 Dec 2026 23:15:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 65AE16B05B2; Thu,  3 Dec 2026 23:06:27 -0500 (EST)
+	id 29F4A6B05B2; Thu,  3 Dec 2026 23:15:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 3B0356B00EF
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:06:26 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 9A7AFC026B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:06:25 +0000 (UTC)
-X-FDA: 85504963530.07.7BA67E2
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf07.hostedemail.com (Postfix) with ESMTP id F3EFE40006
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:06:23 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=qeZrg7aK;
-	spf=pass (imf07.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B3D1A6B00EF
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:15:38 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1E45F1C30F3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:15:38 +0000 (UTC)
+X-FDA: 85504986756.08.323BE59
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 37C7410000A
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:15:36 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FTdHnCKT;
+	spf=pass (imf05.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796357184;
-	b=i1MnKyi1MzYRLQ4BFhKU1x12zL7U+7aO/j7T1Pk8spBWTfOTCGSi+FzkOZZm0XskXVyqvH
-	nGHqWui2evJbckEoicRvlAuQ2BkNQibitewIH5czzkRaoR6S6VfP+feljalksBCov5cjDB
-	TzOCan6hdnli/6evzAXGz1NSEGNcVnU=
+	t=1796357736;
+	b=xbB+LBZCaZneqH6MVHweCD6dQbdcKyHShYmLqQNvfcmTBKeqKFzNgIUaDwCGbDQFpJQq9A
+	hi5O1DBNkEEO0hqJmh345HEcGsz+Gj16oHDKf71YC4cZSpK9PIztccnssfVa+BOXQuSVlb
+	rqNM9MEO4oSc4/3GJA9pttuuPH8zfOs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796357184;
+	s=arc-20220608; t=1796357736;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bZBMpEh+mg0q6iIAHeCQ5Ts4DH/1X17xOdb6g57ZlhY=;
-	b=e2+OFk1mYUulUhRgvtrG3LxppoF+/fEOpIqan25hk78k5QKMb6BG3XANtEXH20LiXw238A
-	ML/f5MnVvwQ0sVzR8R1NuzYW84sPkbW7951n6ApnN0pZRoCEuwyMBdR0tFzYsvV2EWCPv4
-	EfK33ZItyyHvT8+7oc69FTt/WrFtqSY=
+	bh=LthKFrs5DQOJWphxV8EewzpR3qIXLf2oxa9XMKebgDQ=;
+	b=4vx/4Q1T+uV1DXj7KglhSRx+hXO+a6ejrSpImW2ahXIj77kHpePhy1kGPZZqusVvtwMp3h
+	C2C5rMtmIHFjtW/j8znLjMSbxkOC2qYavqC8+6mhvatOx9MIwQAGN6eOrgy/HGrmT0Se3w
+	nyzUy2SbhD74bkYI4Y3mhLbxS/bMUMk=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=qeZrg7aK;
-	spf=pass (imf07.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=bZBMpEh+mg0q6iIAHeCQ5Ts4DH/1X17xOdb6g57ZlhY=; b=qeZrg7aK07f16sHmajQQpWkK1V
-	qwFlNWHIjw8ZvIVrakv4TxvhJTjX1TrV7AVkokOfcu/a1aLpKbs5AHvl82l4FPEI3C0QVcv1+WoVe
-	D1qRDQ7zCSUzevundy6aW/03niy+5kGX0dnhjtIc3+88iAHpLyDCONBO6mToJ79pYFDD+KiuNHUgV
-	okh6z4Pyvc4geIMR56fkcQk80njznb7V1TtXEyba2FZWZl/uJaZrRbSmXAOgMt/34uOseqfqXA+U9
-	GBWDzG1QmhUDi9xvPh/iida+J6b5aaM+8SfBsbQaVkohS4xCbqeK3Y0VzYbzESLA5/QBvIw2QzsRH
-	GGoU3t9w==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZKYi-0000000GaTo-28Q0;
-	Fri, 04 Dec 2026 04:06:19 +0000
-Date: Thu, 3 Dec 2026 23:06:05 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: sashiko-reviews@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from
- the oom killer
-Message-ID: <2opad4tkrq4pwriih5gld6elvqmi3o26zdptgxhj24gvhd7lrl@3k2lrcnjhrgj>
-References: <20261202095450.296675-10-mhocko@kernel.org>
- <20261202212147.379270-1-mhocko@kernel.org>
- <sashiko-outbox-246678@kernel.org>
- <axEsTXWnUA9cwArC@tiehlicka>
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FTdHnCKT;
+	spf=pass (imf05.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 375DC60606
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:15:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E501F00933
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:15:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796357734;
+	bh=LthKFrs5DQOJWphxV8EewzpR3qIXLf2oxa9XMKebgDQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FTdHnCKToaBh+fV1+Arn6QpnS38r5Yxlubk/MV33F5BGZ6mgv36awP68bc+LDLQrY
+	 Ep/fBI3nPXBjDd7fLMl8ePi6MCNDrnru8ZC4n5rFYZPiLbrA13FVwr5HNcL7VlFjI6
+	 71Zhk+SAEIFMZxZB43h0zlTkKcJLkbcFx/K6m45bPXdJLzLE6Qt409/lt4WB6PiDyg
+	 UBCvXHinDW+LjMVDWV0gwIYf7AeL5KOd3iyeSZ3csx4hGObh76Watd/EkxIC12isGL
+	 LuaQOuFe+5SPrx/pVK1DGaAqQbgan6+9Jygh3oA/vFGwa/ke55qg6+aLyzU0k3IWN/
+	 r1CSuUp57J78A==
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94a7cf5badbso68747885a.1
+        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 20:15:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHwSCJyti00ZRFYCVuIH0CgyXZoiiZc6Jwfr919lKzbzqvcXV6VGg4R259iDRf6AHefzYKckP6DAA==@kvack.org
+X-Gm-Message-State: APuU4Z8aDp3sH5OgfW+qv6210Atu5mWOKRniSpngAJAeAz6iYQhhIIXb
+	bHxeEMCHsY6VjMzep486Ulvbioti8YaaoZ0SRYlij4OYYVI+YYjkoWSkV2WQG9fjwWgbWgtaQGz
+	QWfmFZ92GtgeM25L1FPHTKaI2dFUyV08=
+X-Received: by 2002:a05:620a:44cd:b0:949:82b5:402d with SMTP id
+ af79cd13be357-94a8277abb8mr123365485a.12.1796357734303; Thu, 03 Dec 2026
+ 20:15:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axEsTXWnUA9cwArC@tiehlicka>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: F3EFE40006
+References: <20261123054746.2579253-3-senozhatsky@chromium.org> <20261204035642.582133-1-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261204035642.582133-1-chenhongfeng0212@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Fri, 4 Dec 2026 12:15:22 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yDdXCprwLa9gv=wWbjUhCnMy1tjYH3mOBx0oHmenjQ-g@mail.gmail.com>
+X-Gm-Features: Aa3M54rb9FVMMsRVXsj8j97YyF5ymiioTUbeljYDweKkXe9Etd7kYow1DlDI3pk
+Message-ID: <CAGsJ_4yDdXCprwLa9gv=wWbjUhCnMy1tjYH3mOBx0oHmenjQ-g@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] zram: keep the hot statistics per CPU
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, Brian Geffon <bgeffon@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, linux-mm@kvack.org, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Stat-Signature: 9cqodzk7wwakrgcz8g3b7nps13drzx5r
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 37C7410000A
+X-Stat-Signature: dpg1ysn195459eoany4remuw5sggj6jb
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796357183-591777
-X-HE-Meta: U2FsdGVkX18Ppw+OZu3/2hugZD+wQhDuRvz+NQEJGbeAlzQf9AkxMSBub5mW2Gb+wtnVb+otCUJed/8MHEW1vTawcWAvUwsWUjoy1gS4FXmyLToNINQuYV/DpkBmaJC6s7tq1SqEVHDRpgsYNeOyhFvDhK8gpo9qOsL/ep87u4pa76fONOLVSY2nzdNTkahoj46riFgxmKwYQy+9+jUCfnss5BayhT7LpaAibAPWDFomZpaigsQvRWhKyj3t/11xzroHZ+qf39YNmYqAWBd3vNdUzX6gtU2Er9FjqAyy4MiDeP2KHtulPHWZobBPSubbvchGor/nD506frHKMWT/86GmfvaoHOkS8bxDcVWAr54xfmr0YodHQPNJ4NJrbwVn5KqFjcTnFjeYC42s9gDxbfZ+Kp6TYM/QWBqZFQWcm5tOjnhapFs1d5hFwYepSfON1PfzP+Asr46XjOlrbunBkDe/deG7O390rZ9fow3gc6FLihPc0ZbSBpva3BeFh7srd7Fzn5KXbc7IbJ88ad+DpcvXi3f9/RprfLEfRhkCNdjSWgOk005iAk70I3laAuW2xSPB24tbABeiOtKCT5vaSX3Tg8g6X6ZZ8us9o34rhHE4+R9lwfRt5ppjftCjGMBsBFuoHo5SPXOAgYicahPKcJrGXeAqV7moA4D8c8wDqkaXai/85qPRpKx2dg4CIr4VZCC9/i/TkFRtJW4y+vWjbxXpliNHghjaHn9I/lbDD5KQ4gv+gyzDNkjXPedfKCrEuNuzRtYEzcdlTlT80Dtvb3HRPDXG3X8lEMpgjqKL6hj6Jj/Uhu/Nn8Pl1g1nHpPAcm/noIU20BPnUEg1IjTzL0sF8gZ09IKvoNw8P3k1JIzjFSc7eAUnN6ICtRz4GXIe7CHkReNtOISNGBt2BasvB+ikg73KBgXvWvo6KAfFdsW5dz2JiyijO63Fs7DdkVgmNNxDkXtXM/b+mfngHxv
- I/SBIVWe
- YxfqLNqi6DngVsHXJLBJABILdwPRnbFZBy/Vn5jC7wWdhC1t1dRDvBWFxLNg/1UUm/HZy8woNM9QqqnkcxjOd4hfqPErXWK7a3XVRuQxnbrKUKNHB06vXFUCgm1QoToIahcqjfH3hOUDuOGyqaxItRINA1Pqx/Pf5fcsAxomojqymEzCu8eE1/Akm4HRo1bObsv3IVGDWatDJI7Mp4Y6Rw4ZU61twpQU4wQ0U4X51yfRl6oat/oISK96vTsJgVS/xNRx/DtTMI84it9G1EvKvy4Awpfr2zI46B+qXaFMcKVt72AUOF5dyvI4FvQHgez4j0wo4V5A/UCkKC4S1Iywny8AISJhmkcP0pTp1QcdKoyE2PKpCysczVI4ffkoLWHx8iHEDbO1qHSWO37jGXOUzrFDhwyqq11hg1kEqhn1EaIIyvKhC53jNu6hqaCJ5nuPbJyMpungBv1nYqHajyM/uROcOWoZEEp21uMIzkqmyM7nugrJQVfN+oprg/KdGpZLSM5ptX7zwtE/nanSOiKkyxf6xYrh8IyiTyZ41GcA+u/7G+W73bPIWG1gp7BXCUkpgi2RwcNuDE2ykKYuXhtFjFX7xQ3bJKoEDFPo2eCPm28/G7r6BCwDrXpL6ruLw5YXmbpK1
+X-HE-Tag: 1796357736-150686
+X-HE-Meta: U2FsdGVkX1/388RkrreMltGn0o0lXjRosk2gwQybRq/n2R28bZfOjzZqQHFPBCi6FcN99vWt9MHy2afM50KY4nx0BHVJMhDxsEVn8lkxd/J0pGYC+Z3B5wC2zuBr/Wxvg8YizuRJc0rS1+GLH4Hdt0KOt+WpnXPPV2LuEifcIRbkUZR1srRYaeNOwtHZaRJmzIE8pa3j3wVDubQ0y1tTVZO8Ow2g+JafYnFrijgGH5pyGM+lJDO5tDV97pTd8Qf6kcjl8xGtK1caModw3fWh1eIBfCoapEvmx5o+3hY3JG+JG+Jw26ArjsRHQXrXEOGZNuMVpgDqNo0/SVZfoPowM/DUOBFZGHrdLvErzURrMzryW9dTF9UC4OjyJr1HqFN+vzOnl41UBmMg9x6uciPGZFFY8aYCOM/ujEBiNbk01UbBj4mM/FlEIwATvoBawX+KnT8f08zIN+zucC1+KYKDIFj4iXBCFl/UgWqEpljOVZw5oP5So+gC/SOqBLhxRw8AbC/OB392XrfYsQx14sfNnXQZF0cm0V0EjotFCznAJO/146zJNos+njvreNZxF7pdk9gI6jxtBUFeTct0sSFc94i8iGx9DwRS89JWVajfFgaYnTtmgfY3yG3BgXxte/o9Hf8M2TNwr97zgAbAbTngcP6CmUByE+BVcWW4bgXf1odxYTz9Jwotwj2xxRGV6k7NeTAXp34cQjZqsEwvF2MeayuEEoNBJ3s7bG6YWbhusVRtLFMsLgdTC+QmMDXp1QfwpJjlPdFJjRGOAVSUfjk9L7vm4WPkbTXLSKppHUqj9VKEO2csdDo2caIjz4njaoHX/WWV6DrxJPr10Eetc1NI4pDXwO4tjBnFhkxcF37tO3z8PoY/Pn/izgRxFgNuTVpSFkVOmI6eUFYPMO7rMHdTKjF1hGc9VgZZBRJr5uP0pAbpomQuc15MLcwE+XJn3wXXH0RQ/EKRXtgNkziYdNg
+ 4AX6XBq3
+ K9SD+XQq5+MwPIo4DHUXHgE/gvvFnHeDGbmRqkjPoqYKVcTXgM3SuW+5FinOC9EcGst52iOu7PMWejJ+YySL9BU6qwDlP40NyprAwbAJLix2VhCMXIxNBD1Ki9yBamqpzCAjw3MNOdHYx+G+mB0Mn/vYy5z2seEcpEMzPz6dSCni+hkxfPSi+vWPopjJI5Na+vw697gMSLeRL34P4q/S7tyEPy1QnXzDBTOjlMToxNkGfHFvyc4G1rgfs9BKJLw2/3FL09q3jmMQ1FeOu7F7p+fpIvPrKe3Oi+bEfBCpEruQyoHds1iaZ8lGjhgqZ87SQWWWQjZh7W1ew+FpFWo/D8l1yTYqCgPMHbamoQenT7Ku5EXLifESOklp4nYIzD/sLn5ZGwsFY92mIY8rp2FqZ44qYwq2AtY9a2SPfc4plgprnE3IP/9WWx2cZqrDVlpvXNREpsJTYgSp+ZmhNiBj7SR79s7Rw6azPRFOFEl5KQpNftckwE8uA1dQzzTjRDQgUIYsoye0DFLmIMtxsE7yr+3aYoQxRUoAFlsTwIk36dTylBRU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,181 +108,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26/12/03 09:46AM, Michal Hocko wrote:
-> On Wed 02-12-26 22:08:16, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Medium] mm: delaying MMF_OOM_SKIP in exit_mmap() breaks oom_reaper
-> >   synchronization
-> > - [Medium] mm, oom: redundant rcu_barrier() in exit_mmap() and
-> >   oom_reap_task()
-> > --
-> > 
-> > commit d8b9a20b6dcaba9ce0a826a457c923a1fe4ea9c1
-> > Author: Michal Hocko <mhocko@suse.com>
-> > 
-> > mm, oom: add rcu_barrier before hiding victim from the oom killer
-> > 
-> > This commit calls rcu_barrier() before setting MMF_OOM_SKIP in
-> > oom_reap_task() and exit_mmap(), and moves setting MMF_OOM_SKIP in
-> > exit_mmap() after free_pgtables() under mm_is_oom_victim(mm).
-> > 
-> > > diff --git a/mm/mmap.c b/mm/mmap.c
-> > > index ec55ccbb88055..deec8f3d20d05 100644
-> > > --- a/mm/mmap.c
-> > > +++ b/mm/mmap.c
-> > > @@ -1318,19 +1318,11 @@ void exit_mmap(struct mm_struct *mm)
-> > >  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
-> > >  	unmap_vmas(&tlb, &unmap);
-> > >  
-> > > -	/*
-> > > -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > > -	 * killer will only skip this mm if it's already freed all it can.
-> > > -	 */
-> > > +	/* Free batched pages during unmap_vmas ASAP for oom victims */
-> > >  	if (mm_is_oom_victim(mm))
-> > >  		tlb_flush_mmu(&tlb);
-> > >  	mmap_read_unlock(mm);
-> > >  
-> > > -	/*
-> > > -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
-> > > -	 * because the memory has been already unmapped.
-> > > -	 */
-> > > -	mm_flags_set(MMF_OOM_SKIP, mm);
-> > >  	mmap_write_lock(mm);
-> > >  	unmap.mm_wr_locked = true;
-> > >  	mt_clear_in_rcu(&mm->mm_mt);
-> > > @@ -1338,6 +1330,15 @@ void exit_mmap(struct mm_struct *mm)
-> > >  	free_pgtables(&tlb, &unmap);
-> > >  	tlb_finish_mmu(&tlb);
-> > >  
-> > > +	/*
-> > > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > > +	 * killer will only skip this mm if it's already freed all it can.
-> > > +	 */
-> > > +	if (mm_is_oom_victim(mm)) {
-> > > +		rcu_barrier();
-> > > +		mm_flags_set(MMF_OOM_SKIP, mm);
-> > > +	}
-> > 
-> > [Severity: Medium]
-> > Does delaying MMF_OOM_SKIP until after free_pgtables() and rcu_barrier(),
-> > and gating it on mm_is_oom_victim(mm), break exit_mmap() synchronization
-> > with oom_reap_task() and process_mrelease()?
-> > 
-> > oom_reap_task_mm() and oom_reap_task() rely on exit_mmap() setting
-> > MMF_OOM_SKIP before acquiring mmap_write_lock(mm):
-> > 
-> > mm/oom_kill.c:oom_reap_task_mm() {
-> > 	...
-> > 	/*
-> > 	 * MMF_OOM_SKIP is set by exit_mmap when the OOM reaper can't
-> > 	 * work on the mm anymore. The check for MMF_OOM_SKIP must run
-> > 	 * under mmap_lock for reading because it serializes against the
-> > 	 * mmap_write_lock();mmap_write_unlock() cycle in exit_mmap().
-> > 	 */
-> > 	if (mm_flags_test(MMF_OOM_SKIP, mm)) {
-> > 		trace_skip_task_reaping(tsk->pid);
-> > 		goto out_unlock;
-> > 	}
-> > 	...
-> > }
-> > 
-> > With MMF_OOM_SKIP moved after free_pgtables() and rcu_barrier(),
-> > exit_mmap() holds mmap_write_lock(mm) across sleeping anon_vma, i_mmap
-> > and RCU barrier waits while MMF_OOM_SKIP is still clear, even though
-> > unmap_vmas() and tlb_flush_mmu() have already freed the victim's
-> > anonymous pages.
-> 
-> Correct
-> 
-> > If oom_reap_task() runs during this phase,
-> > mmap_read_trylock(mm) fails repeatedly and oom_reap_task() finds
-> > MMF_OOM_SKIP unset after MAX_OOM_REAP_RETRIES, emitting false "unable to
-> > reap" warnings, task dumps, and debug_show_all_locks() output.
-> 
-> Right. This is likely unnecessary but I would consider it mostly
-> harmless. debug_show_all_locks is nop without CONFIG_LOCKDEP which is
-> the case for most production workloads. Dumping the victims stack
-> is more noisy than necessary but I would rather wait for this being a
-> real problem than developing a specific solution for that.
-> 
-> > Leaving MMF_OOM_SKIP unset between mmap_read_unlock(mm) and
-> > mmap_write_lock(mm) also lets oom_reap_task_mm() grab mmap_read_lock(mm)
-> > in that window, walk already-unmapped VMAs while blocking exit_mmap()
-> > from starting free_pgtables(), and set MMF_OOM_SKIP in oom_reap_task()
-> > before page tables are freed.
-> 
-> Yes. We cannot have both. oom_reaper is delayed to allow normal victim
-> to finish properly before meddling with it.
-> 
-> > In addition, gating mm_flags_set(MMF_OOM_SKIP, mm) on
-> > mm_is_oom_victim(mm) means processes killed from userspace never set
-> > MMF_OOM_SKIP in exit_mmap(), breaking the MMF_OOM_SKIP checks in
-> > process_mrelease().
-> 
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 0b19c720473a..eeb39eaeb23a 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
-> @@ -1330,10 +1330,9 @@ void exit_mmap(struct mm_struct *mm)
->  	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
->  	 * killer will only skip this mm if it's already freed all it can.
->  	 */
-> -	if (mm_is_oom_victim(mm)) {
-> +	if (mm_is_oom_victim(mm))
->  		rcu_barrier();
-> -		mm_flags_set(MMF_OOM_SKIP, mm);
-> -	}
-> +	mm_flags_set(MMF_OOM_SKIP, mm);
+On Fri, Dec 4, 2026 at 11:56=E2=80=AFAM Hongfeng Chen
+<chenhongfeng0212@gmail.com> wrote:
+>
+> From: Hongfeng Chen <hongfengchen@xiaomi.com>
+>
+> On Mon, Nov 23, 2026 at 02:47:37PM +0900, Sergey Senozhatsky wrote:
+> [..]
+> > +static void zram_stat_add(struct zram *zram, enum zram_pcpu_stat item,
+> > +                       s64 amount)
+> > +{
+> > +     struct zram_pcpu_stats *stats =3D get_cpu_ptr(zram->pcpu_stats);
+> > +
+> > +     local64_add(amount, &stats->stat[item]);
+> > +     put_cpu_ptr(zram->pcpu_stats);
+> > +}
+>
+> On x86 local64_add() is an add without the LOCK prefix, but on arm64,
+> which has no asm/local.h, it is a full atomic64_add(), and this patch
+> makes munmap() slower there.
 
-Since we don't set the MMF_OOM_SKIP first, doesn't that mean the reaper
-may continuously find this mm to try-lock, then fail while the
-rcu_barrier() is running with the mmap_write_lock() and rcu's
-barrier_mutex?
+Right. On x86, an RMW operation can be performed in a single
+instruction, which is atomic with respect to the local CPU.
+A LOCK prefix is needed to guarantee atomicity across CPUs
+for ordinary RMW instructions.
 
->  
->  	/*
->  	 * Walk the list again, actually closing and freeing it, with preemption
->  
-> > > diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> > > index 3fb70495f0826..6ff2650e1d58c 100644
-> > > --- a/mm/oom_kill.c
-> > > +++ b/mm/oom_kill.c
-> > > @@ -614,6 +614,13 @@ static void oom_reap_task(struct task_struct *tsk)
-> > >  done:
-> > >  	tsk->oom_reaper_list = NULL;
-> > >  
-> > > +	/*
-> > > +	 * Make sure that pre-exising call_rcu users will get a chance to
-> > > +	 * free up memory. This might have been exiting task itself as well
-> > > +	 * so call this before we hide the current victim from the oom killer.
-> > > +	 */
-> > > +	rcu_barrier();
-> > > +
-> > >  	/*
-> > >  	 * Hide this mm from OOM killer because it has been either reaped or
-> > >  	 * somebody can't call mmap_write_unlock(mm).
-> > 
-> > [Severity: Medium]
-> > Can oom_reap_task() and exit_mmap() both run a redundant rcu_barrier() on
-> > the same victim when MMF_OOM_SKIP is already set?
-> 
-> They can. Unless I miss something I do not see that as necessarily wrong
-> thing to do. On the oom_reaper side of things this could slow down
-> operation unnecessarily but this is not a fast path and it should
-> provide a way to ensure we do not allow oom killer to go after another
-> victim while there is memory being freed through rcu.
-> On the exit_mmap side we are flushing after the victims active
-> contribution to the rcu freed data structures from the page table
-> freeing.
-> 
-> So I would say prefer a simpler solution for now.
-> 
-> Let's see whether there is a general agreement with those decisions
-> before I send v3.
-> -- 
-> Michal Hocko
-> SUSE Labs
-> 
+On arm64, we have to rely on atomic instructions or disable
+preemption for CPU-local RMW operations.
+
+In your case, get_cpu_ptr() already disables preemption, so I
+think it's safe to switch to non-atomic operations on both x86
+and arm64, assuming there are no concurrent accesses from
+interrupt contexts.
+
+Hi Sergey,
+Could we squash Hongfeng's change into your original patch?
+
+Thanks,
+Barry
 
