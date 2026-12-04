@@ -1,211 +1,167 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4BEC606A32F
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B502A606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 10:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGKdwBWP
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZVrg/Nnt
 Received: by kanga.kvack.org (Postfix)
-	id 0FC396B05B4; Fri,  4 Dec 2026 05:21:03 -0500 (EST)
+	id 78B626B05BE; Fri,  4 Dec 2026 05:21:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0D4D66B05B5; Fri,  4 Dec 2026 05:21:03 -0500 (EST)
+	id 763846B05BF; Fri,  4 Dec 2026 05:21:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F2C356B05BE; Fri,  4 Dec 2026 05:21:02 -0500 (EST)
+	id 651F96B05C0; Fri,  4 Dec 2026 05:21:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D156C6B05B4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:21:02 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 58EFB1402F0
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:21:02 +0000 (UTC)
-X-FDA: 85505907564.25.69CB55B
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 6AB0A140004
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:21:00 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=jGKdwBWP;
-	spf=pass (imf26.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 4361C6B05BE
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 05:21:09 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A519A1C37C1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:21:08 +0000 (UTC)
+X-FDA: 85505907816.27.AB5F609
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by imf25.hostedemail.com (Postfix) with ESMTP id CAC1CA000E
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:21:06 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.microsoft.com header.s=default header.b="ZVrg/Nnt";
+	dmarc=pass (policy=none) header.from=linux.microsoft.com;
+	spf=pass (imf25.hostedemail.com: domain of namjain@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=namjain@linux.microsoft.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796379660;
-	b=u/HfhqZJ5xAUup+av2leYmE/ZaIFYOwl3tMVUOUVj0b/N6KYaaPGwUse6G12Q6CHDPwEeE
-	Qe0AC8BB3ZBe4afrnjkAIEp8YA2FgdbuRcGKcGix4aNkmWICMJsGCm1lWvZWW/FGneAjx6
-	UeHr2OYocJ03qomekt0Zftm4tnzhimU=
+	t=1796379667;
+	b=xOiKAuVzh/RTeEYIIXCVN/xIfbVbVF1bZ1RJTJ76D7kJSg/4FA/U5WNQGzpI7Lqa7oTczU
+	XDv7forEWgUBvpwExTc09LVYXGTxhXDWwapFX+worqXWDsLW2pepYnzym50f9Ry0ALlBJZ
+	3CXjWXNkqRkfJLMERiL3miPliD1mzZk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796379660;
+	s=arc-20220608; t=1796379667;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=z4qVy/ovfwOQiv/UE33C/yyTv6t9d+fmwD0cwZvnpFY=;
-	b=HOdo690Fz785HBlKBerKceNtdqzNzoS9kAGfACogFAZkonVkcmDicSra/DkvQ1re5yl6LI
-	NtaZfPUhbWXkG1q8KjJ5R85bnkA5Ez6DV4BgU3i36uu/bVxyg5KOOIoD/sMFeL4L0leJIJ
-	SSmjwudENL6B9sKR4eFNA4dTa6UXD88=
+	bh=CWzt2tGFtJoWs7yQokrPEzgq4OSWatTowrAUHdCJgNE=;
+	b=aOMKCevnu5ktyzw+c2xRN2eosSZa0TEJ9we7QDBLi3M5J8NwdUj9cR+NbWi4TsBnPFFPdi
+	d7InnkfpkrCO8+fZVd+yuskZMFaPCwOuASr9+XR6BVR+Y38uDGbK3/00Z2pS22yg/p33/Q
+	7pCOE4FemyU6k/iyEi6ujkNnPHlNYcU=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=jGKdwBWP;
-	spf=pass (imf26.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so6362515e9.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 02:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796379659; x=1796984459; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z4qVy/ovfwOQiv/UE33C/yyTv6t9d+fmwD0cwZvnpFY=;
-        b=jGKdwBWPaNB86d3ZwUlvDAO8z+585jhm3K4cTmk067AsJj7WZLW2I12sjPUP2BKfnQ
-         VW6jcAhrnJsJY6pOUYy28Kad9syug5BwLZRjq6Io1MsPS9FTr/xtmlz9neJ9K5zsGUsS
-         lzOUTsxV7nfOEOjjJKqc9abfbk3FOGb+BNuN/yKGrZUkcr19RjgkvhhnkYD3w6mDNH8B
-         E9/1JqYFOmFA6OXa7GNOhOo2aV6K8KvnhXvBcEVx1a1ZY8y2Yoc7nttsGw9KCuRBn/wC
-         I3OWfnh7c/2Nkej+XNpw2z4xcrOsNIDs1GsYj/XkUr9oOlJno1LhPNSHRCESdlKbIdyu
-         UjdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796379659; x=1796984459;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z4qVy/ovfwOQiv/UE33C/yyTv6t9d+fmwD0cwZvnpFY=;
-        b=RbS7G95B8mSxZhKlYEIzDBzn+gFZuHmFubZDfuIDqOF7szC50exFhyP5U2rF6JNXoy
-         Sp+AZSzfr4JdCvRPEBtnkAfbzF+zeq1QQhbC2HJ+MdvpfB2yRXpAB1vszA9vKTTOFkUQ
-         N3eRMZvyXZKS8XJ9okRuyPU/mLQ2Ir1HnWYNusnV0id5+zV8K6yHWmC6EPH9y9wVMoj4
-         5VK+gaFxvuwxMwI2K096YfroQJjkON0kJJ9TbXWF49q1Qy5ueJ5ZEoqAcJ/SvnBL2Ia7
-         1xRH2leKLW4bW2ryl8rTFJHeaRYrYktaP/Ea7NwIDleaDrtbHuAtP7X8vijA0SanwIkJ
-         35RA==
-X-Gm-Message-State: APuU4Z93mQY4+96I4AYmechT6Gar2HyaVeU1gISWMxqmCCIQuGfPDWsn
-	FyC2Dt4jWjJjOYNayhkTZxrlvNTcj08ZPj5JSlgvNZSHhM/53XfMppmq
-X-Gm-Gg: AZFdTZfquJd61tqtGRi3PiUKvZvSGvoHpMo/f18qg2g2kIQDSq4apEnGZD/BWF7SJWR
-	CGbtoRao7rQvfrvzJlWMQhzb0mA+rv50n+Lpw/f4sUwr0XXXITuloMG8bAlRbCjtqLnztfrbZJQ
-	aTAvTySTajqQSR2qiAMvOwXqO/IL9FkKyPYC4Ze68X/MfH5d7PumCIvDquphYmd5SSI/6HEQrLp
-	HMYF0lzQxKVLEeJzDAqEXSuV9vOhtnVJbT9Yv/Qya5vSiNRevKb1K9IAA89PLqjW6reRw5gXXfx
-	n3b6nb6UC7p3LrBe5eCDsx5juVP/mrPBbdUZl0Evnx6nMu533YlfXuYKslpkVDDJYOISRSdOohD
-	etxgkAOb0+NVQsHOeRFRaEzmIgNVuGvH8uxjMBNMf4nqKoddqM1mXphXaUo/MXJUGzgw5FDqKYP
-	5qz3085tkvDSBB5PAcn5sKFfL2qMjwgl48b/jY10L3uhyYJvRJS3GlX6FEI8pn93w8bDesEvzov
-	+98PRlXjNblzZ4u54dneHM2eOpN3Ozu5ZpRJwWx/GmRzHxjfxmZNGBoVdX+DjmgtbDW6BuIFkfV
-	+4DOMsv0TVWPX0he68qai90fl2J6bImKC8h1Q3QtxjIENs1mm9Lz+W4=
-X-Received: by 2002:a05:600c:8b10:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bbeb8bf30amr26676455e9.26.1796379658792;
-        Fri, 04 Dec 2026 02:20:58 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm4619349f8f.47.2026.12.04.02.20.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:20:58 -0800 (PST)
-Message-ID: <8a76df6a-de51-493d-8a79-61a6222ddff9@gmail.com>
-Date: Fri, 4 Dec 2026 11:20:54 +0100
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.microsoft.com header.s=default header.b="ZVrg/Nnt";
+	dmarc=pass (policy=none) header.from=linux.microsoft.com;
+	spf=pass (imf25.hostedemail.com: domain of namjain@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=namjain@linux.microsoft.com
+Received: from [192.168.1.70] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id B8F8220B7175;
+	Fri,  4 Dec 2026 02:21:01 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B8F8220B7175
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796379665;
+	bh=CWzt2tGFtJoWs7yQokrPEzgq4OSWatTowrAUHdCJgNE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZVrg/NntbkSRfNypmo4JIIgwf9dWds8hkP+dZiuhGN5sIG8iCYP1TZtHnB5wi0hnR
+	 Og8zLFIk9C/STFq2qBnY0iTd0y5phzzP3mpdgP/JFBDBA1Lj+yg8EIRVVinV9gTHCi
+	 yHTndT8S1VIz6TnwBOCnjibG9DrgRHXQmLBwPHNo=
+Message-ID: <dcefde13-1df5-4bfa-a879-805716e41b33@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 15:50:58 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 03/35] mm/hugetlb: restore the reservation when racing
- with another reservation
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+To: sashiko-reviews@lists.linux.dev, hch@lst.de, david@kernel.org,
+ axboe@kernel.dk, akpm@linux-foundation.org, viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org,
+ kbusch@kernel.org, ssengar@linux.microsoft.com, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+ <sashiko-outbox-249422@kernel.org>
 Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <sashiko-outbox-249422@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: zje5h54mswqf7b4t3i69gzikna9fq1hx
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6AB0A140004
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796379660-417195
-X-HE-Meta: U2FsdGVkX1+yQtDF06bsIWxL1RbTuWHJ2z8AYC43RRd8AF+kUfEwiCpnZ0IKqUGq6R80ZNQzBaR6ZAPQtgbJcfyxmFC6wh87Iu4dkGYxLbVmzHkq/WxnnYh6sSR4f3IHKGzEIOadYtSI3ggKgOSkrl06PcS8nmpntTFYMmeWlmucWeNhiSrfMC5m/MqaC9PUkPjmHxwpq0VIvCHKJe2pSiJzxj4XbqK6mGgaRoDKmyD8iv4zigxCJmmepi2julYeMM8rIzwrAvxzaHeuYCXcBjw5rGZouofFmxVtcCwWWOLDgqAd+vxgrBM9KGcTMM7W6YKJiKwX0tffu43YgYhoexHIquSryFQ4DtEBzfZw58ug3ZpVkQvZWbYHPQhXKro1xxNIRmJnN+CAqcC6RzPXGWW1noSt/yHU8e1QEYboYpjDltThufdoraVdMPgXG3lo1PFDzEAfE4zPhtRC66fSnnD718rUdAq+cJzsQ42TOElcKuRbiT6zF+hWColA4AwOC5S8vo6U1YOGFmpvFKlB1VZ9qX445NHKhfWUmfUDAKirdSMo1r/Q3p6JnQTSxiBFuuS3fjrBjPkFjZFm3mcUHj/GxtJmDSfs6YC+OukFJtQk/y3dQNU8suOXzIK1i+dWz6swolUYfrLPKkx6KDKgzXc9QgjQGdqp+3NGgz9nQCtpAepb7v5SrdjpHp7KCSQgOeXvjBmZgWjwtkW6tQUcc2H2H+zza995ZGNqr5or/ETuUrGR3vLCsIq6oQwUS1pTX89R3ES8OIxCZ4hzfCvlvxTpy8r7cj1tUUJzD2gDSrC70yDg3t7Tg4vDcj7GaM3tnei69vZTzv5PWWwSjCHGKWleuW2ZGuzqd2BPnkrWT64T3Vjve+ZeW3QyndNh5fG0DxITKP5AN9IpTHwMtO5oF43AfaUEui1SAs0phdaWfvSN2EHX4AZMqhnT3z/HZpXeoLe+GKpcszzo6KmytKN
- jsluKbVk
- 5BRY6rSj/ZWnaDO6ObfHCzy/SRvXPP+d7xwBFf0UmLkqduDMQ2xyOHOZ/xNwDthi6tWOX1YIH8+U3r+ouNhz18nIcPwbLPZn9vXHdTJyJWeMIypVRofsXywLjqrqoIhoI4gQhPEAJ7nhBuO7mZUAzc938D/koL0xy+H2Zsa+Bz6oXd1G5y/iWRx2XxYa7Xh4fbwFlXm/u69q8B69adxhXFjteJA3KU6L+YarbX5N3N7Qjr3VL1T2R4r8LCgWx46xvjMa4fpQHMGk5JN3O3qhLSsT5Tvl3KBL7yI+qRaVvA3R5OERlqq5bNKxQFABfSOevhDAGeW89vXsyulLQhSWETG74TR28KeW57HsHuzaKCHDh9FWNMOEaGx3eCeN88X35UzOSGZ6CqTZr5/+ZEuFvI9/zSBkehl+molc4onF9cX36kkvsSy+hY5pxmKhhJZyh1Ueth9UbpOpq66z+jWxX7d3bQa2J/YNgMIa39IGQKni1XnmEp+91W8FJknpoEF0OMkDpfr+wYqOgyDjGBXAZ24VHTtS4lj3EUw5gZ+eUaxAhJqV85ybR0AnopRvTQNJfIO2U/xtXeIRRk7lvcR5lyiWQ30Llu3YjJ7Iup20A++ltImcdh2YwKNSdpO43ARUMIxUjuMezGl/XMeov1CG3K/pU+VdzBzZGUV7DsVUKmDM1gYcJkELbhKkGiQeDizOIHBgwnodEYAFqOWe1pOGIcB9fGReiwQ57EJjSoDNIgOER6JTRkh65/IQ7XOBXGiCaZX3Jg/azVRQ1DcjjLQxqGmxn3g==
+X-Stat-Signature: dpuq4uhdbmcs11eimc8tqiazqhcur1di
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: CAC1CA000E
+X-HE-Tag: 1796379666-166068
+X-HE-Meta: U2FsdGVkX19U0TIeWE1QA3cPkFJUKwCD59lP9obdL22j3GYBpm832swPG8HA85wIZ7PfJJikxoOVlvpFSwZMk+LdImpsSMdQrTEu53j3PIgtsXV7MI4YF0/NhHkeQS+rnBS+a1e1IIgh9NGmWqWGu/Dyhg8Lqwntt3YaH+ZqutqZZG7aYZEvZFc9nYloZXACARhXMks0xD1qj8F50DbG+wQMR6U5nPNoarsueoVWiS0go/NMql+SfohHLBS0iCWrPw2w+qBoELcNjGCZ5KWoj0kpdSUxQBN/Z4QLV0MDR5LqUmOXmvN/BlfYcVbEhSdY+5jiHCZCufiIHZIiJgc3aR3Tu8jDUM255wzRBCc++K0GEP2V0VcHlujHPOfDDNgg/1HSf67fHBxJeJG7/2FiDTIfrp9APUISYG8v211vsozd/eaWtFJJ4NcMvj8erb1OSZ0JXgG1ovIYFRlGufh9KS06PfCM0NTQu0wwFarO5ASS4sl4SxLssnzKCoFyeOp+5tpDdcf3wVK7LbPoomxLtH0qZfiFp1qxATMG/VyurQQ7P5pOQ/mYKoNBl2S6GxEY1RvHP8EZ5skU9VesP4ftxxt8im+Z0wHpfZfNQBaKfSobyMlzhClvqbSWybn9PL/xpqOAnqXwR5UaRk9IEHt1rCJs1iEqdPjs8q8JEHAxDA+neTsolm1brUykfJN6ITVgAC3XvSqz+0su6F2qUs7qD9JABzEktsYTDnMbSXw/SMEy0ZXPjMj74rroLAsU8DXcccP0wkpgqZ+qJNJ0uqhWuFC3kUOhH16t4cQuJecm8k7hIrvnNaKJQZaQSQhGCdnq04MUDWiZH1L0pbWjt2hWm63chZchdmGXnhwwKiKPMShtKoxYIzYbA6m8JWqy7UoAYu5egXEGJVUZrAYm/7k1dGnC37x72kIDdLl60EFMjFyVa6BvIe1/EgH+MT4am5Pdz7jhykGcWAVjx1wpGCy
+ QXs/OmvA
+ RhQafjYW1qTHvsFPVUbcHBwp4tFZhjZyM47qC30LNXDvAVO63451WwrD7+EcgCVyWbgmjOlSfy4X/xOaotoBY+EjGeI/DDF+Ut00GBQ6kUI3cKOp9z1FrjWBsnOAm6pMqAWbXJrhb0Tl/bnK3HmQU/4eDy5osH2FjyGN//8dulmGe1JufQNKyU4nh/hGeKZXQ+JMNJ6F7yPTVgLgJrUktXVu30LRG7Nni/CNTHP5fqzDXl0pNRs0RffYu7Nl9PgqmFbP3KeIbqoOJaFSE3NKSHQFbCNAmjfBp9QggDVHOebe3P7+n2SFPAyu1vf7mmzY6/8VH+HlookzknJsHAqaquRiZb/ihGQ3fiSponhrsR5hUgsPI1aw/2m32Mu4C/aCeNAsMYcUVb0xe8wXi/7KDv0DWozWCbxZMznJoT3ighK9w1yf72fFzheTQe1FdLRZ3s5JLvRpXSuMpwLkvZhyl8IJRXmCDQEKaUFPGbtu8P1VokGqb+femyeJpB8TpIKr9qzMveJv7jXpDAyIi8kHahGYhQxVBbzphok32Z6wsoXL2kOSi4F8gncfArw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
 List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When we fault in a folio in a shared hugetlb mapping at an index that is
-> not reserved yet, alloc_hugetlb_folio() can race with
-> hugetlb_reserve_pages() reserving that index, for example, because
-> another process mmap()s the same file without MAP_NORESERVE.
-> 
-> vma_commit_reservation() will then find the racing reservation in the
-> reserve map after allocating the folio, and we consume that reservation
-> instead: we return our subpool charge, drop a global reservation and
-> uncharge the cgroup reservation of the folio. However, we don't set
-> HPG_restore_reserve on the folio.
-> 
-> If we then hit an error before the folio gets added to the page cache,
-> restore_reserve_on_error() assumes that alloc_hugetlb_folio() performed
-> the reservation in the reserve map and removes it, and free_huge_folio()
-> doesn't restore the global reservation. The reservation of the racing
-> mmap() is then gone, and a later fault at that index can fail with
-> SIGBUS.
-> 
-> Reproduced by artificially delaying alloc_hugetlb_folio() right before
-> vma_commit_reservation() during a failing UFFDIO_COPY, while another
-> process mmap()s the same file: once all unreserved huge pages are in
-> use, that process gets SIGBUS when touching its page.
-> 
-> Let's fix it by setting HPG_restore_reserve, so the error path keeps the
-> reservation in the reserve map and free_huge_folio() restores the global
-> reservation. On success, adding the folio to the page cache clears the
-> flag.
-> 
-> This has low urgency, as it requires an error after racing with another
-> mapping reserving the same index.
-> 
-> Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and hugetlb_reserve_pages")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-LGTM:
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+On 12/4/2026 2:13 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] iov_iter: inaccurate Fixes trailer cites 38446014648c instead of
+>    12da89e8844a
+> --
+> 
+> commit 41e8c0f2dd22c3f923973ea161eb22f302ba5525
+> Author: Naman Jain <namjain@linux.microsoft.com>
+> 
+>> iov_iter: Allow DMA-compatible device pages in bvec extraction
+>>
+>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+>> in a single bio") made bio_add_page() reject pages from different
+>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+>> with compatible DMA mapping requirements.
+>>
+>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+>> compatible zone device pages") allows these pages in separate bvecs.
+>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+>> prevents physically contiguous bvecs from different pgmaps from being
+>> merged into one segment.
+>>
+>> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+>> without checking their DMA compatibility. Direct I/O uses this helper,
+>> so a non-atomic request submitted as a single bio transfers only the
+>> data before the pgmap boundary and returns fewer bytes than requested.
+>>
+>> Fix this by moving zone_device_pages_compatible() from blk.h to
+>> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+>> zone_device_pages_dma_compatible() to make its purpose clear.
+>>
+>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> 
+> [Severity: Low]
+> Should the Fixes tag cite 12da89e8844a ("block: open code bio_add_page
+> and fix handling of mismatching P2P ranges") instead?
+> 
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") only touched bio_add_page() and
+> bio_integrity_add_page(), which 41c665aae2b5 ("block: relax pgmap check
+> in bio_add_page for compatible zone device pages") already fixed.
+> 
+> The separate check in the page-extraction loop came from 12da89e8844a
+> ("block: open code bio_add_page and fix handling of mismatching P2P
+> ranges") and was moved to iov_iter_extract_bvecs() by 91b73c458182
+> ("iov_iter: extract a iov_iter_extract_bvecs helper from bio code").
+> 
+> With Cc: stable@vger.kernel.org, the current Fixes tag targets older
+> stable trees that do not have iov_iter_extract_bvecs() and already carry
+> the bio_add_page() fix.
+> 
 
--- 
-cheers,
-jose a. p-a
+I think this is correct, we should use the Fix tag suggested here:
+
+Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of 
+mismatching P2P ranges")
+
+Please correct this if possible, while picking the patch, or let me know 
+if I should spin v3 for this change.
+
+Regards,
+Naman
+
 
