@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 000F1606A333
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16EFD606A330
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:51:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUCpVIfr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P87Vy4M1
 Received: by kanga.kvack.org (Postfix)
-	id 299B76B05BA; Fri,  4 Dec 2026 07:51:07 -0500 (EST)
+	id 29A7E6B05BC; Fri,  4 Dec 2026 07:51:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 249E56B05BB; Fri,  4 Dec 2026 07:51:07 -0500 (EST)
+	id 24BC06B05BD; Fri,  4 Dec 2026 07:51:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 139B46B05BC; Fri,  4 Dec 2026 07:51:07 -0500 (EST)
+	id 1399C6B05BE; Fri,  4 Dec 2026 07:51:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E33FA6B05BA
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:51:06 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 66AEBA77BE
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:51:06 +0000 (UTC)
-X-FDA: 85506285732.28.19457AA
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E08EC6B05BC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:51:25 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 77E331C3B08
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:51:25 +0000 (UTC)
+X-FDA: 85506286530.06.C55F6FD
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id A232140009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:51:04 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AUCpVIfr;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf01.hostedemail.com (Postfix) with ESMTP id A60F54000B
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:51:23 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P87Vy4M1;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796388664;
-	b=HtYdVSv/tZun3aJc0THcnVzVJ/+6IZN3WjAlV9EQG/Q3oow2OzARCfSDJYo8GIOkV5AHIN
-	JYbGPny0SONN40uKkWWV3YbC+hPNTUGYTOGgXHfe9d+pKw5RkkM7vz50JXPXB5onZoSGY/
-	NYefg0yo+tQ2sDJbi2Yn76fOkqDnicI=
+	t=1796388683;
+	b=FSznyOXhw8tCn/4V+/uh7micqHFuLI85p9IO7tdEHKb0GE370zlvZitcTvIyT66QCofAMC
+	S75QBqT9KXiMKLSASBAZafvdAhfIcQ0+TSvnWvmFBgLJJOH2pfGIhQc6ZN0twVlpBozSqM
+	YVUYfhkjRhVxKqjA8kjnHUfD/nTfl7E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796388664;
+	s=arc-20220608; t=1796388683;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=v2FDswEbVgjHTa/6MfLasYjj2ch++s3Ii3zl8sd2B00=;
-	b=nlva1xR07NVmadglJ5MIdc6GCAvWBfYmg61NuZ/g7EjtyBtDKO5aRUZT0T/4c2h9pSdrSW
-	IZ8Iv6d/cWqDtrrJlkmwLLDECmf7DIsycoOdQBWK/uuFdR3lsxO6MLoAynGCvbBm01/MnW
-	2J0leOkguHhfovZUDi4sL11OxGJ4MYs=
+	bh=Vw6tgoqLl9dcfvhegXK+X16GmPg6kDM2KzsAMnu4enE=;
+	b=XmJ33+1wLn4+xVLv/lc3aVLDZEptgpM9lkfpH7/L/30swe5CuvefRBZX8cpp7WKEnuII8p
+	rN37Hg01Up90xdLZuWh/iih/MpgfhXgZEinLN68QnUCmOzVzRv77UqneWHOmp9rzvmw4S3
+	6n8Zg9jGOzRjq5DH/j1vjOzv84EWGUs=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AUCpVIfr;
-	spf=pass (imf12.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P87Vy4M1;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3E43263375;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0B432629A7;
+	Fri,  4 Dec 2026 12:51:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7911F0093A;
 	Fri,  4 Dec 2026 12:51:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D742E1F00A0C;
-	Fri,  4 Dec 2026 12:50:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388663;
-	bh=v2FDswEbVgjHTa/6MfLasYjj2ch++s3Ii3zl8sd2B00=;
+	s=k20260515; t=1796388682;
+	bh=Vw6tgoqLl9dcfvhegXK+X16GmPg6kDM2KzsAMnu4enE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AUCpVIfryNgoS9lsSNx8O1fHj7Qam0tGxaMCKGirp01Z6BYUMA79fC86PASzm5rP/
-	 Q06OKaAh7AedHWWRf7uqxcVxb18t9B4r2nSkJRhSL6foVdKWoi60OsQYrcnyyIDbxe
-	 2Ugrod9ZZPXWm9AC5RQlPAjOJDsOmCaIeeBhQas+dRlJrh6PQfwyBBx0ttI9yknK1w
-	 ESSLf5AvpqMg1bmdQVQd/fzRPYXndaMcpQB0WknVTv5r5tTyNL3YtOaVQgtRdt7RKM
-	 6hAoZaqnGo7QCkH51ym5PCGq4K+DQXZ5gQLnDgGdB8IQxJ/fIFypzUQabI27Dw8nph
-	 FXg6azrRcMRUA==
+	b=P87Vy4M1OJzmqAyRIscFwhf0YzADoHgMMIbTkAiH8ros521FdTjb1ZwH5Pl1nTLm+
+	 lab4aHYIdFtZFZlPFEy9m20N2lXOLcNJ4vc+iDCbQwuy+JfVAHurgKqJUmXG4vF/Yq
+	 NslFKdVuiLVWlwRluAxMnVRj+Aar62+92O+2y3Be9JaE0tDNvS0GemC6RG7dldJroD
+	 zs6W/U0WixUR7QdLGrMjXFQ9yLUmcwHCLdtDHurX7Acc2IQJBDrCxYfnvo/7dTk8be
+	 s8Owvl8hRfaWLcRMjSnrfzYmjmpvQffKyBvaS/P8j/PKuURYnM0MYjXXln8NtOO0GQ
+	 x7PCa6+kyNd9g==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:49:53 +0100
-Subject: [PATCH v2 02/31] mm/shmem: don't skip parts of a split swap entry
- when punching holes
+Date: Fri, 04 Dec 2026 13:49:54 +0100
+Subject: [PATCH v2 03/31] mm/shmem: reject userfaultfd fills during hole
+ punch
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-2-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-3-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -118,28 +118,29 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
+ Chris Mason <mason@kernel.org>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3901; i=david@kernel.org;
- h=from:subject:message-id; bh=ypeuHNPjCaLjKGtz1i+10bzBN3GvNLeBOz5zgbIE4R4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv377dvHs/1LCPeOJTLXWU7Y2Cp5CgucidB72DSl9
- fATeWmfjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACaSdJvhf9WqN6/7PgebTptZ
- J8G907sx9di0GysbJf6En7woHxe+9zsjw9ymxUdyP+0qPZNkFOB6nvO5y/UJt9zcbslytM8KW9n
- WzAMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4944; i=david@kernel.org;
+ h=from:subject:message-id; bh=s9t+vzFBr4LD9VuRgUwmKMKgPx2wsQsQ6cqkyZcqjOQ=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv2b4MSlUMlx+87BuqZYUf2bs053zdj4o1qDK9r2z
+ 13f7l1qHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEwk7DQjw0OTyiN3fZSOMifW
+ snO/cPxrMCdBNWt6STDXecvQwIoLYQz/SzUOJ8Tl+m5TZVq78KBMnEf0ogfvJkf6PZvB3fJztUU
+ NMwA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: A232140009
-X-Stat-Signature: wksa999gya6df7jm7onarp6phhcwtczf
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796388664-213408
-X-HE-Meta: U2FsdGVkX1/z8eWp0d1RBBS39YmRcYn4Ev0yImDAn/8f7X+t3k5e/r6k9DpEiFhvgw6sYCa1cyIuGOKb1qPc2C68qS4OGaWQeT2QP7U65mnzpI4oAF9bcg/P4q1Aoa0t2WQNLPp70Rw0ERVqCilFYF6W2/SdrzXo5ecx2ZrH3alaKYmYPlAtf0bmsYDMAxWF59RUQIGUNUX9SElZRz9W3RaJAPdHEXolMAqrTWxxL2jd4s6iKWQt/R1fObwowD+THsS90ptQ474f9ifnJ6+DaT9+kDaY1gb4YvgJo4Z7ILhuEtV99EBSJlUkceZo4ez4skTibobqGlx2tKigBaJblQVEVIg8FonrSNM24SePUZtUQG1YyOYk7MF2dei63yv0R2FdpdbRAGq5f3tPx/WbxRTy5MWqZV/fOtkmTPVP446mob2Jz8ooC6mCiQbuYWwVhQLsA042SzTJM4TBoi/MPyGZnn32kunoywZkmCY+sK7XQ+QbyKNtoYoCY1dYJC+9B/gojuJoH+9kRlTS46Pi0etou3vE3VEA1mNbTOROWtBchwDIZS7Dr6bQCoei8Fzb2YGXdZUI7huaDSElWjjj5sNUaqQHuQla0Inw5qL7gTeEyYPChpe/yQw4YKVbDL/l03YGHSgJmPB6ZNJyaWOX1oHn9S1dtwjXyLh7PL/B7yb/1OG7A0hvDRQyf8SITp+QvzTAkGA9+y0KAGdi8eNJiyEO08rEfNzboOCHPPl4IqbU3IwOjhm4unpoSqNzBhmFWC9AJ7Yr1ZYSXJuMkGLq9K9PPB084DWY+AmrCX21vEaTDVzEqbSdiayAF4dGGuwYD5pt5IM3yn1ahS7yD0qEsjGFhTfaeZ+70YTVSHbvAyCu1FLjoZqCncNfuo7StmgbQ4TabGznTdLdWbdc/N8yW3zptptQGM7hfzjW0aKhS9lU4MxcAi/TIfCbjKaBxOXuN0aGSPMRns39IEgWH5E
- XExXBo7J
- QAiO5zvM9pvbg+otQxsQoie9h9YebKh4/+fbdDgzBZ4B0tX4bPHOMtrV7GID2OBr8PFaZInXQywK1fgSkgUeTSc30qPQMibHQdQW/Bj0YJ7inw1b3J8BQS1P5aUGmIhDBbADGfYIc9jpcVz+6ifpu6Se7ldCtrOutN1BHp2o5jfriynPFmCAIVWs3/XlQyWTQ4RGYyL2Fm/yZpQu0bJ9NHJMaybbjGMicCKJxDVjB9IHOJYz50TBfrC4CN5/XDDxJWOdepBVqgKefpCICzIg8MyuoQivDIK2j4HctIV3NaTXy51ATXX/bjbisWUc/E/cDX4mz7IkNSWH2YNCvU3kUtgcC+r/Y5DfON5oCvgQo19aDOGploXnJYidowDL3KlyD5eHBXCdsXIAtLDZAsWeRn33mAhFTLhPuo47fA1uY5j0WfXvsCH+rFf7eiCikxOdyJddSQfLpLhf1HX75Gfu61AuIk8OZm/xakdhTFNR776RXC4TfCphWCn55zQQ9hS4UWSLtjlFqwTQEI+nEI9k7cmruCG92kjqXZCLeNwnHvlWJlI58dXGdKfmHxjLdgwfSskBQCEH0O/MWJByOQ4WqOIhxwqzj/okLdqgQnsS/SSF/mPpLv7lvNb4d5g==
+X-Stat-Signature: kfubtz8cism7q7zc9f6mjgm8htabbmnj
+X-Rspamd-Queue-Id: A60F54000B
+X-HE-Tag: 1796388683-241387
+X-HE-Meta: U2FsdGVkX193RWddRv2P0fSz442IoaSNf0hAlIHiGFtKCm76dIPi96icFRYSGHwYUgt9fDR/uJlqbkrJLf5D4UI+oUFb25Y/MaCryTpMEcVx1GKeW1kQWn8ktMqhHtVDrCclcmWCR/kruHaIoUSEaWvTLJQ+KVUzbj1JrP6vg27lh2W9NWGjVuj/9GCmGExzSlsuC6P92LP6cEsh5mG5QJt5+PqtCSX4NSg6pADvBGF2XVzODmtBilyc1XIsj85T/gCBLXSI7mr66FD3oUag4/VhdUDA8r8kWYlRL4h/uBnxZprbibs1ObNjqFsLrQfaFjWSMBnA0pQcwKfcg/FSwkLjcW1n6x7zcxhlEZuUzWnL5qigMn+p91g7PT2xZr1mENzbYj4fmJ3AZfkcHttfEQ5uTj2p2Wx+x8tlbIJ4F5JxfLNRxFWyEagJeZ04Nv/uNb88oQRFsY6AiPlElPw7/hJQUjf/hILrs+hl5OS5hv0cebp49GTb4Wwbw8D53mMsL2WC/IOcgZ/2e2BAtP2Dov/a/7SScryTY2HMSHZShVVHgRfbQvcr9yKJlM8ZD5d/IkdPb0qaJbY6JYVEftg7+O2cIh5rw4KyvcTMF7S+75j99jiOatbPazk386UcTDdKkHqOchg6pBVAAPb7Rx4b/D9/g13FSkqosNdCC/h4MOdoUBfsIYNjb/B4gnPJulcWm0+BBz2rOJs7gEQgu3IEEyr2Gk0FPiCNDsQN/t7Q4E44RcWJd8uHGL3RN9bSuU2vxHkdO8EJq9va4H+3cAt/ZtA33QI8yu56JZmZzY0/oSDBK6bAY56yBfjpVkqNk5JgbVeulBxTVtD4PMg4JFVphunL/D7foU9qXBvc/3Iw62/muSsFDxRvJ3mLJMxzMMMXYgKgoFFqliKSKIFZc6eyUNnb3PhHE4VPdpx2YHsovhy3MYX60cWllzLneFONfp/IeukrocaSkG7HR7vAc75
+ j1HzWR3X
+ 6S5zMx2LnHaod+OR/6iquMqXJepk93SYIKWSL7D34l1RUqXhLtP1yqUjB/lNnpv29smKzOoFyL3ysk6b9cuz774EQFTg6ItLvnQvjk1AQM0earlv7ikk1FSHTwdD+aZevkkv1idKeW22+i2dAsQSX/oJVcGXBSOVa60EjtHJKaNA5xKyH9oOYPe9BL0otAfbZ8U5eH0Xw4t9JFv0Tyhy3X6MvfhhMs/KSdC7JLdqmVgC7JhWvyy5ZtZfonnsF902+CC/tP2exwk/1Jn+MeoDpvn2exwstztZwHw4X+Pwjh04cXInIHMjmgueO634jrYBJnpfUN0M+A9MQf8XNSgHvPewXOqgLwzvf8H2sb/W8nBGqmnBsi0E52lMSYm795tlodsDlAE3iLEXXHmtWlBoqCK6MBQya4X/dG2tUGhwxAXryZPSM2tYtBiTMhV0qUDEhqGlUpDn7jqQwn4taZZYZvhpPKKV9m0kMJUd8ywv7dOsYgjcbdiApPZe3+wxhQ3tGZx+Tu//9GZVtabE82Tw4m2i/fVh8UoNuqrAMWKVcbP6HOOeHG4kjkhVsatjD4CVcIs3RIvaT/ZT15QeMylG3wkM8zioAgmzAR0FeJNik5EO9EWpGGU+pYLebBMIOnUmLXg/mDUXCew3D+Q1UT6jC2Zvm57cI+z8prsCIBdIStVNEAJE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,104 +149,138 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The final loop in shmem_undo_range() looks up a batch of entries and
-calls shmem_free_swap() for each swap entry. Concurrently swapping in a
-folio that is smaller than the swap entry splits the entry. The first
-piece keeps the value of the original entry, so shmem_free_swap() only
-frees that piece and reports success. The loop then continues with the
-next entry of the batch, skipping the remaining pieces:
+While punching a shmem/tmpfs hole, regular page faults in the range wait
+for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+repeatedly walk the file's VMAs to unmap these pages, while holding
+i_rwsem.
 
-    hole punch                        read()
-    ==========                        ======
-    find_get_entries()
-      index 192: swap, order 6
-      index 256: swap, order 6
-                                      shmem_swapin_folio(), index 200
-                                        shmem_split_large_entry()
-    shmem_free_swap(), index 192
-      order 0 by now: frees 1 page
-    shmem_free_swap(), index 256
-      /* 193 to 255 are left behind */
+Consequently, punching a hole can become very slow if userfaultfd keeps
+filling the range, blocking other writers. Any user that can read the
+file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
 
-While truncate scans again until nothing is left, a hole punch only
-makes a single pass and does not revisit these entries.
+Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+return -EAGAIN when faults in the range are blocked, so user space can
+retry, instead of waiting in the uffd code.
 
-Consequently, punching a hole into a shmem/tmpfs file with large swap
-entries can leave old data behind if it races with a read of that range:
-fallocate() succeeds, but later reads return the old data instead of
-zeroes, and the swap space stays in use.
+Returning -EAGAIN simplifies the implementation. These ioctls already
+return -EAGAIN, including before making any progress: for example,
+UFFDIO_CONTINUE can encounter this when khugepaged removes a shmem page
+table concurrently.
 
-Let's fix it by letting shmem_free_swap() return the number of pages the
-swap entry covered, and looking up the remaining entries again starting
-at the first index that was not freed.
+QEMU, for example, prevents concurrent RAM discards and page placement
+during incoming postcopy entirely. Applications that allow concurrent
+hole punching and do not handle -EAGAIN could be affected, although
+existing races would already require proper -EAGAIN handling.
 
-As the first loop in shmem_undo_range() already frees all swap entries
-within the range, these additional lookups are rare.
+The existing uffd code already handles partial progress and wakes
+resolved faults properly.
 
-This has low urgency, as the race is hard to hit.
+Share the range check with shmem_falloc_wait() and preserve -EAGAIN from
+the filesystem in the UFFDIO_CONTINUE path.
 
-Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+This has medium urgency, as unprivileged users can make a hole punch,
+and writers of the file, stall for minutes.
+
+Fixes: 4c27fe4c4c84 ("userfaultfd: shmem: add shmem_mcopy_atomic_pte for userfaultfd support")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ mm/shmem.c       | 33 +++++++++++++++++++++++++++++----
+ mm/userfaultfd.c |  3 +++
+ 2 files changed, 32 insertions(+), 4 deletions(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 57eaa867028ef..a302ec07b36fd 100644
+index a302ec07b36fd..7dfef65cfdbc4 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -1207,9 +1207,11 @@ static void shmem_delete_from_page_cache(struct folio *folio, void *radswap)
+@@ -2973,6 +2973,15 @@ static int synchronous_wake_function(wait_queue_entry_t *wait,
+ 	return ret;
+ }
  
++static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
++{
++	struct shmem_falloc *falloc = inode->i_private;
++
++	lockdep_assert_held(&inode->i_lock);
++	return falloc && falloc->waitq &&
++	       pgoff >= falloc->start && pgoff < falloc->next;
++}
++
  /*
-  * Remove a swap entry or swapin-error marker wholly within [index, end].
-- * Return whether it was removed, counting freed swap pages in nr_swaps_freed.
-+ * Return the number of pages the entry covered, or 0 if it was not removed.
-+ * Only a swap entry holds swap slots: their number is added to
-+ * nr_swaps_freed.
-  */
--static bool shmem_free_swap(struct address_space *mapping,
-+static unsigned int shmem_free_swap(struct address_space *mapping,
- 		pgoff_t index, pgoff_t end, void *radswap, long *nr_swaps_freed)
- {
- 	XA_STATE(xas, &mapping->i_pages, index);
-@@ -1474,12 +1476,15 @@ static void shmem_undo_range(struct inode *inode, loff_t lstart, uoff_t lend,
- 			folio = fbatch.folios[i];
+  * Trinity finds that probing a hole which tmpfs is punching can
+  * prevent the hole-punch from ever completing: which in turn
+@@ -2998,10 +3007,7 @@ static vm_fault_t shmem_falloc_wait(struct vm_fault *vmf, struct inode *inode)
  
- 			if (xa_is_value(folio)) {
-+				unsigned int nr_pages;
- 				int order;
+ 	spin_lock(&inode->i_lock);
+ 	shmem_falloc = inode->i_private;
+-	if (shmem_falloc &&
+-	    shmem_falloc->waitq &&
+-	    vmf->pgoff >= shmem_falloc->start &&
+-	    vmf->pgoff < shmem_falloc->next) {
++	if (__shmem_faults_blocked(inode, vmf->pgoff)) {
+ 		wait_queue_head_t *shmem_falloc_waitq;
+ 		DEFINE_WAIT_FUNC(shmem_fault_wait, synchronous_wake_function);
  
- 				if (unfalloc)
- 					continue;
--				if (!shmem_free_swap(mapping, indices[i], end - 1,
--						     folio, &nr_swaps_freed)) {
-+				nr_pages = shmem_free_swap(mapping, indices[i],
-+							   end - 1, folio,
-+							   &nr_swaps_freed);
-+				if (!nr_pages) {
- 					pgoff_t base = indices[i];
+@@ -3492,6 +3498,19 @@ static struct folio *shmem_mfill_folio_alloc(struct vm_area_struct *vma,
+ 	return folio;
+ }
  
- 					order = shmem_confirm_swap(mapping, indices[i],
-@@ -1500,7 +1505,13 @@ static void shmem_undo_range(struct inode *inode, loff_t lstart, uoff_t lend,
- 					index = base;
- 					break;
- 				}
--				continue;
-+				/*
-+				 * A swapin may have split the entry after the
-+				 * lookup, so only a part of it might have been
-+				 * removed. Look up the rest.
-+				 */
-+				index = indices[i] + nr_pages;
-+				break;
- 			}
++static bool shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
++{
++	bool blocked;
++
++	if (likely(!READ_ONCE(inode->i_private)))
++		return false;
++
++	spin_lock(&inode->i_lock);
++	blocked = __shmem_faults_blocked(inode, pgoff);
++	spin_unlock(&inode->i_lock);
++	return blocked;
++}
++
+ static int shmem_mfill_filemap_add(struct folio *folio,
+ 				   struct vm_area_struct *vma,
+ 				   unsigned long addr)
+@@ -3502,6 +3521,9 @@ static int shmem_mfill_filemap_add(struct folio *folio,
+ 	gfp_t gfp = mapping_gfp_mask(mapping);
+ 	int err;
  
- 			folio_lock(folio);
++	if (shmem_faults_blocked(inode, pgoff))
++		return -EAGAIN;
++
+ 	__folio_set_locked(folio);
+ 	__folio_set_swapbacked(folio);
+ 
+@@ -3541,6 +3563,9 @@ static struct folio *shmem_get_folio_noalloc(struct inode *inode, pgoff_t pgoff)
+ 	struct folio *folio;
+ 	int err;
+ 
++	if (shmem_faults_blocked(inode, pgoff))
++		return ERR_PTR(-EAGAIN);
++
+ 	err = shmem_get_folio(inode, pgoff, 0, &folio, SGP_NOALLOC);
+ 	if (err)
+ 		return ERR_PTR(err);
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 65f7399e79b65..d7a9ca70fb954 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -683,6 +683,9 @@ static int mfill_atomic_pte_continue(struct mfill_state *state)
+ 	}
+ 
+ 	folio = ops->get_folio_noalloc(inode, pgoff);
++	/* Preserve retry requests from the filesystem. */
++	if (IS_ERR(folio) && PTR_ERR(folio) == -EAGAIN)
++		return -EAGAIN;
+ 	/* Our caller expects us to return -EFAULT if we failed to find folio */
+ 	if (IS_ERR_OR_NULL(folio))
+ 		return -EFAULT;
 
 -- 
 2.56.1
