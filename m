@@ -1,122 +1,84 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB7F0606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:51:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DfroeRNx
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F253F606A336
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 04:52:15 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id D7A7C6B05C1; Thu,  3 Dec 2026 23:51:54 -0500 (EST)
+	id 27DFC6B05C0; Thu,  3 Dec 2026 23:52:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D52AA6B05C2; Thu,  3 Dec 2026 23:51:54 -0500 (EST)
+	id 255D16B05C3; Thu,  3 Dec 2026 23:52:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C68826B05C3; Thu,  3 Dec 2026 23:51:54 -0500 (EST)
+	id 1933C6B05C4; Thu,  3 Dec 2026 23:52:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8EEF96B05C1
-	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:51:54 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id D81F114020C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:51:53 +0000 (UTC)
-X-FDA: 85505078106.25.5C52F2B
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 1C58A80009
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:51:51 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=DfroeRNx;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of yusq77@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=yusq77@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EA59A6B05C0
+	for <linux-mm@kvack.org>; Thu,  3 Dec 2026 23:52:14 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 73C7AC0246
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:52:14 +0000 (UTC)
+X-FDA: 85505078988.27.C8FBBAD
+Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 897E820004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:52:11 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=none;
+	spf=pass (imf13.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.51 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
+	dmarc=pass (policy=none) header.from=lge.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796359912;
-	b=AFxbwRnSkCIarlmyxKx5YRpXx/60m8rODrsCpwX9PsC+/WNdkRcS/7JY9Kh2KwYzpjUYXH
-	2Ozvt7FRbuolwiowYX09Xhl14dXqpYaJW5bk4+WP463ghAScGVKtAxqFl6WVj8OA0ciwSr
-	vm+/a4hSBBwGQxIL3ncarlmOqXa3j+8=
+	t=1796359932;
+	b=eVO/0nfIgpiXDZ2V0xXz5fqU/945qQIgz6dW4EsFCDPO82k1Qtjsp9i/X6bA0drgqQSUkd
+	Dg6Mp7Ra3WCm43bX3kxlHRXP45APrR5xU0A4hYsGhckIEEBTSfpAHMKNkVCFc/LOIV8L8D
+	r9B207ga7iZtucPolKKesXHxtj4Bzyo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796359912;
+	s=arc-20220608; t=1796359932;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=FAOOKo92Nkcjdfs2VW58YpyJptFbq4DkTlkWnNo1ZRY=;
-	b=D6Pa6mEyTEQIxDw1r6xDCPW2gy7l7L0Kb74SD5G837uksjEeEWespvKiYQt48vNii93UEJ
-	6s908/ovEn6hnemNT1o2ARbleCkzlJdtfSdro7BUNTbQkp/9/OMspZD/UB6IwgRVcDYqWx
-	yIIKeUUBcEEKVxeKxqGmintvY0CprmA=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6UrzbndPOXNwFLlOaxVVsxhQPQF+PRGfe1v5pVGpqhE=;
+	b=PWe7lbmXVy88sBhpoPWSnODezYBWAOi2QkPQ64ZA0hz1pKwSSjY3inI5VT5vNRG7jOghIU
+	2lWLdgi5J8vJONqkN9PhW2VJaZrGOl4QCllhQUNRhhKjXYb62Gfj6TOxLe8c6EP+WC6L64
+	L14f96rhY5pDwGN1YqkCRuxLq9Dpo94=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=DfroeRNx;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of yusq77@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=yusq77@gmail.com
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f037bc348dso2831815ad.0
-        for <linux-mm@kvack.org>; Thu, 03 Dec 2026 20:51:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796359911; x=1796964711; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FAOOKo92Nkcjdfs2VW58YpyJptFbq4DkTlkWnNo1ZRY=;
-        b=DfroeRNxaiLHzNIQYnu5s4A8SQKGGhwTPXretmVj3n3TF7Enyy6T9s+VCW3FuTxDmj
-         E5J3snrc+1u4AWJdH7ra2KlBvmW85YulKQbnTYKOqLDv6eTxScGlZTzxPbzHqDGRIFdh
-         O3c35rOUOyHUAKxIhiP1wvqc5qqx+GcwycUJNu3Bus2mcuL0Rz+cG/+5B9YZQQzVoBAw
-         qQTfVbekyuYIzMDa7KxPS9eVoYuBgM+g7EuzOZCcqsWHczwG/w0WUCID2oghdNCOmJrD
-         UdbqtOOkls8Wa90HUPWbuE7syXWW30GeS/KrYxN8tujNpXu96kAOhplE7ZPoo+HJ5MrN
-         7oLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796359911; x=1796964711;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FAOOKo92Nkcjdfs2VW58YpyJptFbq4DkTlkWnNo1ZRY=;
-        b=M5V75SGlw82WMuDRqjdyBB0QX20HqnQ4048rhPWcdGdRjDrQiu86saYnqy+MZ28eQ5
-         +k3JtgJAfiYn+IbrwU+S5jD95fVJAJnSoeNLhoDbThyaZPu/afG6Tp0FLY9BPJj6pzXV
-         k9F8NhmJBeoAvSFsOhZHaK86utZu9XuyBhyxZD+tY3Wp4ooIeN5/9HO0WLi0vzxR0NCU
-         hdBYTYoipt2A6KyX3qRC3fnEIH+F0ArVJNXgERYenaC1egojoPXF/guuBnmRdMNp4uzw
-         UlhMcR/9Tuq+V5vka6lZIDpGV3E34yZHu4Mi4CT3oz+O4m7iIOKo45nNN2kua7yrUKs3
-         lVkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFaNOC5q4l3cKgwhrIKCWX35orQGa+l5pTmNWQ79z3dzBaA2n8LQJVon3PAOAZrBSy6m5rSTW0sDQ==@kvack.org
-X-Gm-Message-State: APuU4Z+kFgw3Fh2oCUMjwFMuMcA1mt9wjUr9/DPC3TmhdPZP/CCuYn/Y
-	/zDi3rqxEdk5+YBdGkn0dS/3BAPGgdW8Sx4pM1sG2n7DVGodLtnZZy0Z
-X-Gm-Gg: AZFdTZfnYUiPMWuTngDFK6QPL/In7aZ1M3L2oQX90rzQEFwnEHrIwA+Z6ROIrpMOnce
-	UY+tJra59G8j5b+LOEkTsg2sLZBhvr4ikLCBA9olAHX9dKc9J0AZ0GuijiglvvG0uk5MIWWiSHi
-	5GiCJTHxHLRdiqc9KGu7KP2Cgs8Fhsv06bBWVYfekwcf1yfqf+NkBF9Ovry8/rKGWCYXEaiPsbc
-	UfPb1EnsTOg8l2NjZ4PSg3EUMQ03o3xlstSqD35x22UAL6h7ZkC3u8XaQu6ulCui4ee6NNi6paH
-	tu0MbXMoo1blkwb08sIc527LLKTwFZ7N/++H8b7QUwqwpdchZ6OIPyU1KfV0tTVDMMbrmqooixJ
-	2XKWerQBSBndhFHNWFVgBqs88oktgWeIMi+yoS4GFAdY57NCFWKs3MtSRCbL43nU4hTLdlpFU3p
-	UoheT5yyuwIjhmjJqMm+l3d8IOCxeP92e9Jfuts3P++Pa81pcuEWtMz9vdeU8+fiUymjnNr+Ry4
-	osafSPe4cQeu2F4w4U6FwSbV7GBPCHR95IJcdjx/p0QV5sKF1B8NMpz7DCHN0PK8EdlNE9XF/ds
-	lROBRuFnRO1iQQ4wFQ3WlgkPtP9eD0zWpqpK+A==
-X-Received: by 2002:a17:903:3905:b0:2ef:f37c:722 with SMTP id d9443c01a7336-2f1ba135620mr7560335ad.17.1796359910431;
-        Thu, 03 Dec 2026 20:51:50 -0800 (PST)
-Received: from ysq-QiTianM428-A376 ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c186sm4363065ad.31.2026.12.03.20.51.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 20:51:50 -0800 (PST)
-From: Franklin-Qi <yusq77@gmail.com>
-To: ocfs2-devel@lists.linux.dev
-Cc: Franklin-Qi <yusq77@gmail.com>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	linux-mm@kvack.org,
-	syzbot+00969d07ff718daa64c0@syzkaller.appspotmail.com
-Subject: [PATCH] ocfs2: destroy the jbd2 journal outside journal_shutdown_sem
-Date: Fri,  4 Dec 2026 12:51:31 +0800
-Message-ID: <20261204045133.110057-1-yusq77@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	imf13.hostedemail.com;
+	dkim=none;
+	spf=pass (imf13.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.23.51 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
+	dmarc=pass (policy=none) header.from=lge.com
+Received: from unknown (HELO lgeamrelo01.lge.com) (156.147.1.125)
+	by 156.147.23.51 with ESMTP; 4 Dec 2026 13:52:06 +0900
+X-Original-SENDERIP: 156.147.1.125
+X-Original-MAILFROM: youngjun.park@lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
+	by 156.147.1.125 with ESMTP; 4 Dec 2026 13:52:06 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+Date: Fri, 4 Dec 2026 13:52:06 +0900
+From: Youngjun Park <youngjun.park@lge.com>
+To: albin_yang@163.com
+Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
+	nphamcs@gmail.com, baoquan.he@linux.dev, baohua@kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	albinwyang@tencent.com, stable@vger.kernel.org
+Subject: Re: [PATCH v2] mm/swap: skip devices without SWP_PAGE_DISCARD in
+ swap_sync_discard()
+Message-ID: <axJG9m93sTXfrYmU@yjaykim-PowerEdge-T330>
+References: <20261204024446.3612318-1-albin_yang@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204024446.3612318-1-albin_yang@163.com>
 X-Rspam-User:
-X-Stat-Signature: r6ijpicafj3abmj6iwin93ssip58jgpp
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 897E820004
+X-Stat-Signature: c7aac5j147ssc8u5c95nqt9raa831nr7
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 1C58A80009
-X-HE-Tag: 1796359911-102531
-X-HE-Meta: U2FsdGVkX1/BEjycLkuc2GmbYvlfIOKuSqJGoLEAGpoedZC44CmxokfAc6FgsQpgZzItut0GD8YcKsr1T7oT9jzfMVusOF2fbeKi+9Y65XoYU9ZiQEWgKjatitfb1UY5GqV7Xgy4dw2cMcYlNvmyPUW9UjmFviTRzOx9Y9qzL7rqm2GXWzOr5qm/EPUhzPNlFJ1jcNVx9fkld+bmR2uV5RlSSR77vOacp9vCAXCADRPcuyzPfaLUz5+VH0TRJ1ctUYboYld5qThd+imLmNyb4ltvlJRqYYLLBS0sk4/kVB0Ggs6FpbKefl3EtyO8LRK0uCMiAr6B73amCv86DIdxOKbzYFUxjy+jSk9TBKzXKU0963VO5fGnBwaULwRjvyqVftllOS0WDj8GSTuTqtBy2nd29S2W84zXV07EA/CPRCTX/ViVhM0vx32LQBq8h/qhpHVqTu5IR0G1nY523+Tu1v10QPl4v8QWXO5cSiVeqSu8dzbP+zZSIHXlx55o0ituTPANO36nyrm3d2Bx8vlHxJNGgIjlDfjiQeTvG58nRTdmex/uypRJmucLuks+1g23lpuecRhEsIlM6zhgbPUdSUtLttNGUIJwYZVZL/K9/mP1xTiyPTlUFTQ8ZvBESbEjB9xQoHD+pXccHqxq+Ghxzulp5u8riyZ55vvU31rOdtp1aHyawCouv8Ks9cGflxlrhQUoZqAkczmIq8eBlRfAFZIzasvS4LGoKv3YaOgs3qDWoCs3OsWIsJXFE23co1nYyww+fPyNIbOZ3zyxoNI7aUTT9t2ZboK6uE7ofUbiNxBtR4/5wL08XjYuRpCi8wRw+mG95g2P1bQ1gfc5pGFzlMcsovg4qzSkLtvk4TnBD4+yvuhyncDcki45dPjNONwkl/w4XdPOfiC7S2dzLEIg1muj0RTABY/jp2X0UCOpjn4jZoN5AjaMeqsaMLfqCEfFSbysoOEQncaofWn6RCq
- 2CdGy/oc
- zDb4GyIp1wxp/oR/I2vFHj1AQVDhat7PI6HAZETn13qHs6R36Hdy0ppKTlbwdIk4Xt2rqSbrXioddYPuJ2u9lDjFrVguQddWAynurhJXtBSRtcM5e3oSOy4KfkqOGT7yilmLuE6nS0YcmEhF4r9K46dWGodh9X7vJO4/c2l4k33JY9mluwJWvEmiSzs1ywsMaVLtQ6t4fEx4Gqr5oO++W61vo/F/ZuJ7fCK7rf0LJD3Tq5tAqLTMhDjwwLzcx/AYlwLXJEq6IEs/CjfJZhLTOUSp0I5mg9tIRkOiJFdkLqPI9QEf0FItaKwK5+MPLZ8LhLMglCfO96BxjaQWeGdxlu9ZsELtRuE2Sk0uQkWM4MiufCAeIYPHbSIo5SKaahkV/t4zAfFl6b6AdQaDeDfP0zK77GLrJGYan5YP0xG4OAxdKi774erTzJTEgyYFwbhNQ7zsz414VRlrzMRBzIuRvuSV3wNYCAfkwGPbDeQ6ZvMroD98K56vqgS9mPWcVEJqcTI4iTagYOtP0cc4+QgHS+OtrtGGlukAU47k3QuN8SfgecNGlP+2u0nqzU3OhcM+kYZchKkUaWb+2Q5/RYxo/3EylGT9ghDSd0gjU67NEXP/VYrdQrRyeaxR1HO3/31S+L+MMn7QXDoKF7Ah5L0GgL8gNr9h/b2gX+bMt+/dQBBjXeCGhhgSp+2Q/b1YntRO70SzgFH/xLfMkZWAyAtIdqNQ0RdRDhigNtMiy6VWuF5v+mQK9x8aW+WoAdt4bPGuj7SQhOHXJmiIBift6C2oSoOqmnshBll0smh24Hevff0QmWhjV9b59i3Wu99l5vZFGob9TIj/yNYH2qZmPMJnnzow5HGN+Z6eNJHaJnCYL7Hl/HzfJZqH+6Mqz8yQuKky1FjF2d0BA90MslJsukas8H3nXTXdeamAJZrs5CytZZ14m568=
+X-HE-Tag: 1796359931-492742
+X-HE-Meta: U2FsdGVkX1/y+rGrJCDGF9fp0UlLBBnePaTKf0SDitYTI7nXvyeXYFDLvFIeEDuqkJtJXIp3pe3/nDerKNEx0dN0WVKqDhfCQ7ihe7wOpkBi3rPPuelliE6WZGRsNsQnJSxXbMPdzZJ8E756FouJaBNIzWKJm62eu3XKJD6mS0ZTN7PdR5fK+/jija2BeEkTsr3TFKrTxmSunpZRzPpfyLGDOHui5MeDGabSWqsENc+cqk4b5a/jmrCdIKhYi8WOveUwZFoMLNeVO4/ZQyhy+9BXV8peX3VZ0S/5ybHWG+8W/ldGxWxj914hYh/7uC6rtdOntzvNfXbvC4RAzRIf5vlCycgnaHzMxT0lPq+tbD4Abh7gY6tzDcghemYaiwi01MadNUfpjaTxIxJPVTQCGsjvrz8FxeSqOy1FKi0WKA1j8Zw4LQYW3+ZWKWsicR2vFZXFBQhYDSLeL+qpu/ZGx7yjZ6wANGkXsFAK4Ze/uNYHuhgf4lAs0Lz+0/6rjVx7uKjx4VOIN8z5fkH9E3yC0VWAKyStn6lYkstZ2QGai8rrJ3bJWhI/tGHhdh9xMTgVmGHQJW6EkG0InijcdUlXJmYndw95hADvzOmBA7x7sk0eTbcScsVHcvDBuUjCEVe86dV5UCCVHCKNMRAJO0s/na7q9HMAa1f67O5Ls8wXiC4ZZka2OUUpQzEZmLdv39y7wXnayzCB2xPVlPnpb+gFMT2jyzCFxhaqWPyQC9bzx/BOIfoIz1X/kwYyU0kmawi6eajIklfM+FqdQa5oQSD6Nf6qD3ObvqIbt1gOHGGapPmrBD4L+zSZb6KxZYlvDdsbmsVALNGYnVcRjK9UCntEqxKGrc+Q/2SKYkt+SbniVPFnG0mP8nh50LtevamRksKTNxuLVgNJLmhd21on/LPitURi9BU8JCF5vpqV9oFJI1KPYgOdv9Lv53+Z01M3zchEJG3wDcVwlc0SpeUdVhx
+ vsxuhePn
+ lBY8bbZOYAtjqqNFHfBE725M0YISEVkrspatPbz8m7VPybcxu60DGJy/22UvC6Sx4tDSNbqnBSd0St4xck0RFTkT/tgL9LZkZdP/b2Q234ii4OOrfg3Zf8e0RjCqUgVbrJKc7t7E63wbL8HR8QTu90lmyNuED88rhdpPO+Orxikd5vp49zT9NYQqwNJh3RZa31vXmDaJva7IKp4uAIR5uJXNkVCI4M7cs7ZCy1V8zzliA7OG+tpDUJl6p6QIxYP/4Q7c9PxTrmNa0YjmrI4beLzYEgGaR9yqFdq+H7iRWYvVMFsUzchp6ngQb6x0JycvfwePKIoIOAPKGRrFvDJb38aD6tCo4w7Aiv4ut8DFBUxv/ShEPuEuJPJZqK93uM3JXL/lP2NeMlWFA3OfVXl0s4lXO2Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,105 +87,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ocfs2_journal_shutdown() holds journal_shutdown_sem for write across
-jbd2_journal_destroy(). Destroying the journal frees its shrinker and
-takes shrinker_mutex. That mutex is also held around GFP_KERNEL
-allocations, so it ranks above fs_reclaim. ocfs2_evict_inode() takes
-the same rwsem for read from reclaim, and lockdep reports:
+On Fri, Dec 04, 2026 at 10:44:46AM +0800, albin_yang@163.com wrote:
+> From: Wei Yang <albinwyang@tencent.com>
 
-  journal_shutdown_sem -> shrinker_mutex -> fs_reclaim
-    -> journal_shutdown_sem
+Hi Wei
 
-The journal has already been flushed. Detach j_journal while holding
-the rwsem so ocfs2_clear_inode() skips jbd2_journal_release_jbd_inode(),
-then destroy the journal after dropping the lock.
+> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
+> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
+> 100% full), unpatched vs patched:
+> 
+>   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
+>   allocations in 30s         916,734   ->  6,216,609  (6.8x)
+>   per-page                   30.2 us   ->  4.0 us     (7.6x)
+>   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+> 
+> The per-allocation cost used to grow linearly with the device count
+> and is now independent of it.
+> 
+> Semantics are unchanged: swap stayed 100% full in both runs, so
+> allocation outcomes were identical, and swap_do_scheduled_discard()
+> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
+> with --discard=pages confirmed that flag-bearing devices still take
+> the original path: swap_do_scheduled_discard() was called once per
+> folio_alloc_swap() call, with no hung tasks or regression.
 
-Reproduced with the syzbot C reproducer in QEMU (PREEMPT_DYNAMIC, KASAN,
-PROVE_LOCKING, 4 GiB). On 007722b8211f, lockdep reports the cycle. With
-this patch, the same reproducer completes both unmounts and does not
-report it.
+Looking at your use case, there seems to be no discard device at all.
 
-Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
-Reported-by: syzbot+00969d07ff718daa64c0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=00969d07ff718daa64c0
-Signed-off-by: Franklin-Qi <yusq77@gmail.com>
----
- fs/ocfs2/inode.c   | 10 +++++-----
- fs/ocfs2/journal.c | 17 +++++++++++++----
- 2 files changed, 18 insertions(+), 9 deletions(-)
+What about counting SWP_PAGE_DISCARD devices like nr_rotate_swap, so we
+can skip the walk (and swap_lock) entirely when it's zero? Might be a
+bit local, but swap on discard devices isn't that common.
+It is just opinion for curios about your thought. no serious consideration plz :)
 
-diff --git a/fs/ocfs2/inode.c b/fs/ocfs2/inode.c
-index e225a96d3753..8f8db3528414 100644
---- a/fs/ocfs2/inode.c
-+++ b/fs/ocfs2/inode.c
-@@ -1318,13 +1318,13 @@ static void ocfs2_clear_inode(struct inode *inode)
- 	oi->ip_blkno = 0ULL;
- 
- 	/*
--	 * ip_jinode is used to track txns against this inode. The journal is
--	 * flushed before it is shut down, so an inode cleaned up after that
--	 * has nothing left to release. Hold the shutdown lock so a journal
--	 * found here stays allocated until the release has finished.
-+	 * ip_jinode tracks transactions against this inode. The journal is
-+	 * flushed before shutdown and j_journal is cleared under this rwsem
-+	 * before jbd2_journal_destroy(), so an inode cleaned up after that
-+	 * has nothing left to release.
- 	 */
- 	down_read(&osb->journal_shutdown_sem);
--	if (osb->journal)
-+	if (osb->journal && osb->journal->j_journal)
- 		jbd2_journal_release_jbd_inode(osb->journal->j_journal,
- 					       &oi->ip_jinode);
- 	up_read(&osb->journal_shutdown_sem);
-diff --git a/fs/ocfs2/journal.c b/fs/ocfs2/journal.c
-index 9c4a48887c9a..f11bc8967a6a 100644
---- a/fs/ocfs2/journal.c
-+++ b/fs/ocfs2/journal.c
-@@ -1067,6 +1067,7 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
- 	int status = 0;
- 	struct inode *inode = NULL;
- 	int num_running_trans = 0;
-+	journal_t *jbd2_journal;
- 
- 	BUG_ON(!osb);
- 
-@@ -1116,13 +1117,20 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
- 	}
- 
- 	/*
--	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
--	 * the journal is destroyed and freed.
-+	 * ocfs2_clear_inode() takes this rwsem from reclaim and releases
-+	 * ip_jinode only while j_journal is still set. The journal has
-+	 * already been flushed, so an inode evicted from here on has
-+	 * nothing to release. Clear the pointer before destroying the
-+	 * journal: jbd2_journal_destroy() frees its shrinker under
-+	 * shrinker_mutex, which is ordered above fs_reclaim.
- 	 */
- 	down_write(&osb->journal_shutdown_sem);
-+	jbd2_journal = journal->j_journal;
-+	journal->j_journal = NULL;
-+	up_write(&osb->journal_shutdown_sem);
- 
- 	/* Shutdown the kernel journal system */
--	if (!jbd2_journal_destroy(journal->j_journal) && !status) {
-+	if (!jbd2_journal_destroy(jbd2_journal) && !status) {
- 		/*
- 		 * Do not toggle if flush was unsuccessful otherwise
- 		 * will leave dirty metadata in a "clean" journal
-@@ -1131,7 +1139,8 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
- 		if (status < 0)
- 			mlog_errno(status);
- 	}
--	journal->j_journal = NULL;
-+
-+	down_write(&osb->journal_shutdown_sem);
- 
- 	OCFS2_I(inode)->ip_open_count--;
- 
+> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wei Yang <albinwyang@tencent.com>
+> ---
+> Changes in v2:
+>   - Point Fixes at f9e82f99b377 (Kairui Song)
+>   - Add Cc: stable (Kairui Song)
+> 
+> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
+> 
+>  mm/swapfile.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 226230dda0aa..e553bd2c20a7 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1509,6 +1509,8 @@ static bool swap_sync_discard(void)
+>  	spin_lock(&swap_lock);
+>  start_over:
+>  	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+> +		if (!(si->flags & SWP_PAGE_DISCARD))
+> +			continue;
+>  		spin_unlock(&swap_lock);
+>  		if (get_swap_device_info(si)) {
+>  			if (si->flags & SWP_PAGE_DISCARD)
 
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
--- 
-2.55.0
+This inner check should be redundant now, right? Can we drop it?
 
+Thanks,
+Youngjun
 
