@@ -1,87 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4FB4606BB4A
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 940C3606A68B
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:18:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBVdNxqW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqvNQHGp
 Received: by kanga.kvack.org (Postfix)
-	id EC4C66B05B1; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
+	id E6FDB6B00EF; Fri,  4 Dec 2026 13:18:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E4E496B05B2; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
+	id E20AF6B05B1; Fri,  4 Dec 2026 13:18:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D649D6B05B6; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
+	id D36266B05B2; Fri,  4 Dec 2026 13:18:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B6C8D6B05B1
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:03:23 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4AE761A0327
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:03:23 +0000 (UTC)
-X-FDA: 85507072686.26.1E094A7
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id ABF8C6B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:18:27 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 272BEA7EE4
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:18:27 +0000 (UTC)
+X-FDA: 85507110654.30.A35A7B7
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 86B492000D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:03:21 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gBVdNxqW;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf04.hostedemail.com (Postfix) with ESMTP id 8D19040004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:18:25 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TqvNQHGp;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796407401;
-	b=QeiPj/qK6vmYcaF/T3nd2jsK8zOQIfhWwsplR0gkYLH2yDLPb9i2LIn4JeHz5rwivkyFOq
-	/Ktem+X5moP+LqP8CIFyFZxAZRwP/8ndPdxLVO5oa4HzOfyNEMr+YrrqHJrO4fEAhDJ05i
-	0OP2j2fngiBP4Td7gs2bYfJQmDubvBU=
+	t=1796408305;
+	b=oLv8/qONhh38ftFLwwzp7wMxFnLbr7GZhmBDuwK9sr/U93xiohA2Bp0lRQlmWJMgD4RfXp
+	G3sJU54HLaM3VXrnmCjvXEjdd8aQ454thyswlFoQPTRTpEwDZ6phyyPtEBa2yBBO9f0MRV
+	QVtTvMV5aF31N4g6TA4wkqaOQ/mrZiU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796407401;
+	s=arc-20220608; t=1796408305;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
+	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Xc/S8hpuYbwC+5B2KoW/2rxrk/TEGAmwm6M94m+mbb4=;
-	b=S0h+3t+WahuAnOGa/q9M0TccgYWq9MUYtDoydWWfFmP3BVE11YE+xgqBiNmKnxLuU0HTXy
-	Bgz49kgi9L/7LotUfjNYL3Ekod7GKZAFrMlDBay4XAjFRP6bxEuAwa0L4WOj6GyhsevRIZ
-	nu9n/sSGdTvwfnWc1V+ZiWo4HpZOpIc=
+	bh=x+cKdL5zex10PKTLpmeNn96zNeLswNPnSLUP2A8RSvI=;
+	b=Eva7eGrN15Uo/Yf1fcwdF07goQzYmmdymVMKlupoBp4kWa4PHqvpH4IzOVeBKqnYPjvuFC
+	BvnII/oHt8joz0sFVScFIW+k35IJwLrMegKsjC/8rPU3y/0B4E8a8oA7PE5f0y6ZVQMfrb
+	ozkoaJbzspXvqoXaQhQ98vyWtN1fmtQ=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gBVdNxqW;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TqvNQHGp;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4B8D062F16;
-	Fri,  4 Dec 2026 18:03:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF65B1F0093B;
-	Fri,  4 Dec 2026 18:03:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DBD0B6299F;
+	Fri,  4 Dec 2026 18:18:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3EC51F00936;
+	Fri,  4 Dec 2026 18:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407399;
-	bh=Xc/S8hpuYbwC+5B2KoW/2rxrk/TEGAmwm6M94m+mbb4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=gBVdNxqWZeAWgWmubh0/QAqeJf+chJSXJ+Nyruc7hozMufB8uwHXRmDgO5sCg8Ref
-	 pO/yHSNx+3qEYUWzDpQrCKicvarlG+WlE+l+b2TywxC0q5pjTozqHuTVZxBGktVoAz
-	 E+5z49gxwyj/oKwpqB3zuwq2Ki/CXATzhrP2mSmq4jjK4/WVkmdmV8eOkr7RbppDpY
-	 AQdJqrMiwxoFKCPx+P2GlBdIDJW/2SHd/T3dJquNvWIBtyKVt/4IHN4U4R8L+3tAs+
-	 iLRQ+R7YPAWReQVn1wQ66zQ8tKoOhNa/gtBMvA9bzZ+++KerTj26IPQzwMdKGoTXdn
-	 vyVca34r/CJAA==
-Message-ID: <sashiko-outbox-250362@kernel.org>
+	s=k20260515; t=1796408304;
+	bh=x+cKdL5zex10PKTLpmeNn96zNeLswNPnSLUP2A8RSvI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TqvNQHGp/FRfM7t1TS6soE+ctjLLR4Mf8z8cYsgcdQB546xOvkNGToiqTvQLEQe+c
+	 mYs8PZ63xt51Ivz8SFewVQi05tAqDwcM4p90q2u7ULG5pQtrT2X8pAvBT6EBnDXZ8f
+	 Z/PDtErcKIkVefVEZHyDjYcJ9ECExYLpckJJt1MxL/NIA0XGcateoI0bBGb+qBKK71
+	 28Nw6QmkJyKvCcSAcOt9poPjnyxjg15M3Dn8nFpG/eROWONizQB9XFYnPMixMm1h9m
+	 063o0tOt6XGcK6Y8N9JoPl/CPye4/A/M+Lv96J8aEVadVuOhni6QSg5HnfkTgE19tI
+	 /oXrXcCcPj2Ow==
+Message-ID: <sashiko-outbox-250401@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/shmem: bypass swap readahead for zswap
+Subject: Re: [PATCH v5] mm/migrate: don't batch the TLB flush when there is
+ nothing to batch
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, hughd@google.com, david@kernel.org, baolin.wang@linux.alibaba.com, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, chrisl@kernel.org, kasong@tencent.com, baohua@kernel.org, shikemeng@huaweicloud.com, baoquan.he@linux.dev, youngjun.park@lge.com, alex@ghiti.fr, linux-mm@kvack.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
-In-Reply-To: <20261203180253.2129141-1-usama.arif@linux.dev>
-References: <20261203180253.2129141-1-usama.arif@linux.dev>
+To: "Zhiteng Qiu" <qiuzhiteng@hygon.cn>, "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>
+Cc: "Ying Huang" <ying.huang@linux.alibaba.com>, "Zi Yan" <ziy@nvidia.com>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>, "Alistair
+ Popple" <apopple@nvidia.com>, "Xin Hao" <xhao@linux.alibaba.com>, "Dave
+ Hansen" <dave.hansen@linux.intel.com>, "Yuan Zhong" <zhongyuan@hygon.cn>, "Shifei
+ Ge" <geshifei@hygon.cn>, "Jianyong Wu" <wujianyong@hygon.cn>, "Shijie Huang" <huangsj@hygon.cn>, "Yibin
+ Liu" <liuyibin@hygon.cn>, "Fengyu Wang" <wangfengyu@hygon.cn>, linux-mm@kvack.org
+In-Reply-To: <20261203181741.2318590-1-qiuzhiteng@hygon.cn>
+References: <20261203181741.2318590-1-qiuzhiteng@hygon.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:03:18 +0000
-X-Stat-Signature: o38tkmqjcoy7sbf67etemqfs5xctho3f
+Date: Fri, 04 Dec 2026 18:18:23 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 8D19040004
 X-Rspam-User:
-X-Rspamd-Queue-Id: 86B492000D
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: iwnetyfjspq7994tmtju4yia68cek1wd
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796407401-454528
-X-HE-Meta: U2FsdGVkX18JoCgLfo9cIvQ08S18qCJwfHimQYengaW5OjPuNCOxZm/C+Kg2/7f6kpzV6Wf2i9fnBAyCZCqKNVISEFFg758sak0My7L8xKUP7iw37vTF5jyQC0zT+BGwAEG2jA0bhkyiA8IZhX3Py4fe7cDv2oswBi0cwpkCTYcgpGNMnQVI3e6y3z881LGU0RG/jVu5sdjjWS6QyJ1NqjV2XwVYgkz4QMacth/cqe+USlE9/QiNEN/hL8jwC61/LQcnO5vl9eSk0jNvZ5ayukqRuGFc54DmjQLAeheQwd4NlOtmYQYJ+lZmKH4Xe9fW2XCvNyhfOYtnN+HTCTHUqY9cJPsftxhCKQG/f/f3E2QXTvJXnVModLQ3gzxWfisZ0C/gxGDm8qJ+GB6c1eG4HuIaO0lSbyOh0/RH0hGoT5HNG3Uj0z6M7dGGf1gGjFA6HadTwSYaRbHd3v1Uiinhts1eqmw37ir3MSsaO8pw89XVQfRBpp2AHzmndB5nl5x4iayCsSL4OVjnCZCBL7mV5T3E2nDYByKk9ExTmzqTKXln1ddz74TjcrshQkilOh6AVbvp2yFTQuuvsKMhBfRXFwpSBAdKtEySIKztWKcir8S4FvvJYkwRNxyH5fusb3Zf43X+FcPfuq2n4zDguooHimgtuZB2GoFSejYTcGK2s/OkOEdw6WPvtDSZS4GjRtcrUh6GXbPQCWqUgNqzqNJ2yKAdt3VnmAUrz7BlZaFL7DLl5qzwkn2flkPkqy4RL836QPPuBNshvY5L7lCvV3Ub9N8Glm4Ylrf+BuRSQO4PH8Rh+5m6IOS8kP/XF6X2LnEipD0wMr0tIUuLa/3ZCK/jbEAuwitkywUUKPrlPQSdE9Ea9N5KaDXfsIhHCqd0yPmwl9XKhU6VDlvNpKD+WALbVd6ApflcIRMpJCiRwNJ0We0qk5vdAT5miSMIHILaS4xOaGvqfkPFOH6NTyL5G98
- cLZc+JBp
- dI5pw0hhEEpfJj1BJAkTpcyUnfi/cvF0mTFejId+o0TYn8aOJfwoGxa2CpIkQNRCGbmg6EWK7BIA7ATgg4TJiaDsLT57jb8q9TxJ21N+tLzluYsZUonxyZY3tNpNG0CN7SOG6m7uDIpGtfFQVCgLwBxoFO2a8dvc1VPqEXKJUkt8A4DbvHGTqP5IYrezo/PVMOkF6JLtukzvFo+oL3vG/3b3eB1o9luwl5bc7jfoL5D/7+B8zC4Yamo8Ee3lHszoGCYiDBqt9hgoGNPBf/5nOVIMhdAH93It5t1gSRYc90uKwOzd+7kqUN128Uj7ekNEQafS7t+jbyYR0BhOAudGJOSmHi3Saq2Op6GrqB9GCZn3E3L27Bh29QoO+CDcBeOO2s6ibFFIrsv2TX39excXx6TKSmdM1RcOFNBPhm6IZn/4CmP3pBfZjIMrMGIwyPgnNcOZVbZseCHxE4B8s513hk1YhFUT+mJoGeh3UVm6dYSydtIaNcJ84dx1I5sPLK3PFOlCUsaqjGWnKeliqyy6OjbKIYc3zVZDbgKbcEmIFcLE/SJbgvND5UOjp34xeH+Wzwa7fGM7LO9azbtCoW5nhbVSGWF8tpkz0XNFZksHQhDxl0KIxg8sCXx+5F1LFxxLwxmOm/0mFF4sKV224MRRC6GCf9g85pUNj28Xjl3vtQKmo8Ly/JrHGUZ6c84eWGliLPq7aZYEbf9E32pi3yQbOPtGMSD4q866hm8hpQNwM94CHdI1QrBOP/Vi+4ke2BkDpgQw8O9puApmbz6NaGjOXWYRAC3wXJMBilLUv
+X-HE-Tag: 1796408305-657291
+X-HE-Meta: U2FsdGVkX1/G4HAxCmseRLfLyrqRHEQ/9rs/8hSWACrOn9FwsDtLE3DNqqNiXGJ+MUJbCKVqiUtJYT93WkVisQrsf6/YyCJglJIA87dSMxhfPQtTocYLNfw9t/zSuIQjed4XvmcUrlcIu/O5KJ6uqeNIebGe+7VWmJ9p4Dy3zkIEinfijlgPxsHZ3TTDorXAv4RlqjodM0VbfXKIdCH9xRybgPKlcuKFDmHONYK0u5qllc4WRuMioKoPKC4QIShUYvkF9bvpEhWt0hyjs9Sl72MDKy9uHyX8xNeSdacJ5j6KuoQNoAvGUz6CDp1xf5Z+O1bwRwfSES+2DzdF4yxvCiDc8KcEKgjaF9Fp0WbqdBh1K5RDZ3uocIcYVckjS9Aelo1EbSS7jfYBoOp08flu3VCB872YkdJE2TWf+TPtUlKOQPF4B7f8mD7MR1Y5G1u2OsVGYCxEw+sNilDC3kxYeHVbI7zB2ECRKjsjdp/EutpwV7fiRJ1Co/fsT4hpN31aBXdfX1mY4GNDfJlC478SPpfxFsQIhi0vRDkEgBsfXs8pwaWfUUau+LG7GkLwSeHtZWU3lw/rBMn/pjvCyRbHL7mOldOhAWBIqcyrwN/Sc5ZLkwCuNqXl1AgEyhe/EepTY8jl4t8TstyWhligd98LIQcB+O8wWNkigVjDtLB4GhimycZLbnL+i2RP1uAjHkNtuON/bVQDNynVPfv+wa0bKtFlKI4NPjolmJjQZ7G2+yx9aPjBiG1dUBmtrTzev5d9uhBj0243xKlC40D5WAS1iBX9JDRtR84WnXKdpLVNb/aqIA7UKkUG6gbWewQxVFqVtiMrsD6ZAZUQ6DfMKsr11OzTv57lBhe1znCw3/p9QKRTKy4lnwBoBF7v5EJBk2CYiwXIqNJLuiZNzvteqLf1S+l/ASQ/icJX0V8hKweYZN+GgUCEFf4DvUJW8MvCnWwOxWQ8EjPvw90IQ0xWjDD
+ MLcOje/q
+ Tr5gOMkfxZUpB6KrZt2lvkdTjuuWXP3RlSRNNF7pNkVsIVN7v95F+a1fx7j9FI2seZR+ndEY6Yg1kmTN8JsaaBlauINnUoKS3914lGt197zaKtF8yeJQC5eDd+h3gCPlMG7hvbQZWY2wOQNxxr1iO0rpf9d2ZqzbrIQ1tsHerCKH5/HmBJqGF0ix0dY49jpeGePgyeZ68PGlUyHJjd2csDRvCo+gkFbeoaAnJnamRR8IkwV8M/1evUF7nhIphPRpCk5NO4J37EuXtxqj5u8R+QnBnjQoxZm82WrarPJfeZmG5BjYB5bVjrihQi4aZ/IVIIk+FjjvFEIUcESl/y9dyrxRYzxVaJqTzM/aHzZgTe0VZVeDzYxmL8E5EXIT3JiWWa/q2vG36T44GDmq0kiaD1P7oYM9r3N2QAAfP9Nv9jhVGaDED1Se8DccS3A03E5XUNo/HKhyoQ403oob5K4Z/LY9JUZbgeqGKi7ueDu3Up5/EZEBbBGCvV2QfICp8RH3otR+5r7lJztHcqkX0fKpZiem4SOuSId3NbB6D+3V+wJlAVEbjjzhazduQkfSrUxvLDn+RrBleJeHXOMn7GcBhxG05VaVXD2UyfGqpIUaxBWdt8OwOLGq3XlJPO4l2/km5p3yyAgBvo1lL74lmwH3dvYnDfjd3mVZjzWrMvTaq1WgrdZ+EkgaKDzMPQV5xuPJe0IGFBdZdDmPJo1VIqHREO4LurzBh0tWz6QDL+mguAqUAFIPXXDOLZv/+s4Wjqn+pIJVXTG9uhiATyNeYRYcnH/TOsmoD73S7UqkVjAV9DjdruG6KFVDQtUSkz7nWzCx3M+RZqqwngbneQpDK6oCyoB3Mw59IueogHsVmtQDlY4kbPiY+1opiH4D9+qEBsF+MLTIwuk93zGEu76A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,26 +102,67 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm/shmem: commit message cites unresolvable commit SHA
-  7ed825f0f766
+- [Medium] mm: migrate_pages_batch() guesses deferred TLB flush via
+  flush_deferred
 --
 
-commit f2cb4c41748a7e427f2863efcefe5838c77ae7e0
-Author: Usama Arif <usama.arif@linux.dev>
+commit 15115ab4349d82d585db7d6e31ded84d79bfe478
+Author: Zhiteng Qiu <qiuzhiteng@hygon.cn>
 
-mm/shmem: bypass swap readahead for zswap
+mm/migrate: don't batch the TLB flush when there is nothing to batch
 
-This commit updates shmem_swapin_folio() to use swap_entry_synchronous() so
-that zswap entries bypass swap readahead just like synchronous swap devices.
+This commit lets migrate_pages_batch() omit TTU_BATCH_FLUSH during
+asynchronous migration when no deferred flush is tracked, only a single
+small folio remains, and the folio is not mapped shared.
 
-> Commit 7ed825f0f766 ("mm: bypass swap readahead for zswap") made
+Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
 
-[Severity: Low]
-Should this cite c5e8d8c2f4f2 ("mm: bypass swap readahead for zswap")
-instead?  The quoted commit hash does not exist in this tree, leaving a
-broken reference in git history.
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 96b66a272379f..731d661108f19 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+
+[ ... ]
+
+> @@ -2020,7 +2050,17 @@ static int migrate_pages_batch(struct list_head *f=
+rom,
+> =20
+>  			cond_resched_tasks_rcu_qs();
+> =20
+> -			rc =3D migrate_folio_unmap(folio, dst, mode, ret_folios);
+> +			ttu =3D folio_migrate_ttu_flags(folio, mode,
+> +						      &new_folios, flush_deferred);
+> +			/*
+> +			 * A folio that looks mapped here may leave a flush
+> +			 * queued, which the rest of the batch can merge with.
+> +			 */
+> +			if (ttu =3D=3D TTU_BATCH_FLUSH && folio_mapped(folio))
+> +				flush_deferred =3D true;
+> +
+> +			rc =3D migrate_folio_unmap(folio, dst, mode, ttu,
+> +						 ret_folios);
+
+[Severity: Medium]
+Can folio_migrate_ttu_flags() check current->tlb_ubc.flush_required
+directly instead of guessing with flush_deferred?
+
+Because flush_deferred is set before migrate_folio_unmap() runs, an earlier
+folio that bails out on folio_trylock() or writeback still latches it for
+the rest of the batch.  A trailing small private folio then still gets
+TTU_BATCH_FLUSH and bumps mm->tlb_flush_batched with no queued flush.
+
+Checking folio_mapped() unlocked can also miss a flush if a concurrent
+minor fault maps a page-cache folio before migrate_folio_unmap() locks it.
+try_to_migrate() then queues a flush while flush_deferred stays false, so a
+trailing small private folio flushes immediately before try_to_unmap_flush(=
+).
+
+A small try_to_unmap_flush_pending() helper in mm/internal.h reading
+current->tlb_ubc.flush_required (returning false without
+CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH) would give the exact state
+across retry passes and avoid flush_deferred altogether.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203180253.2129=
-141-1-usama.arif@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203181741.2318=
+590-1-qiuzhiteng@hygon.cn?part=3D1
 
