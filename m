@@ -1,113 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E57A606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36F12606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSNiqLx6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2
 Received: by kanga.kvack.org (Postfix)
-	id 97D866B05BA; Fri,  4 Dec 2026 07:19:33 -0500 (EST)
+	id 401126B05B5; Fri,  4 Dec 2026 07:20:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 92D416B05BB; Fri,  4 Dec 2026 07:19:33 -0500 (EST)
+	id 3B1566B05BB; Fri,  4 Dec 2026 07:20:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 81CD86B05BC; Fri,  4 Dec 2026 07:19:33 -0500 (EST)
+	id 27AA46B05BC; Fri,  4 Dec 2026 07:20:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3E8D46B05BA
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:19:33 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D47A7A7E17
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:19:32 +0000 (UTC)
-X-FDA: 85506206184.22.8672E40
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 3EA4E4000E
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:19:31 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mSNiqLx6;
-	spf=pass (imf07.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id F06086B05BB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:20:43 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 76D9180396
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:20:43 +0000 (UTC)
+X-FDA: 85506209166.18.B7128CC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id AD4362000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:20:41 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdifTza2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796386771;
-	b=7zqFk81RBSLaQjyodCQjPWVrwZWZYXcR/wXlMRfAb7lKuiYBJLd1lf4rP4P2JCMiUci8lu
-	Ea+DxGG5VWpMq1y7dZUWmmq/TLQEAu6NI0bYJc7g8BuZT9x5ipDd6xbg/q2/jMIzcayc1R
-	0cBol4c8xSww/EjdB3UPToNHb4ygXNA=
+	t=1796386841;
+	b=S7bc42LPLPBTe7zqmUGSqRNqV3uoqY1oRijy8kY2QUFGkXTwb5qnLTbIYZdjn0qzVrV6N2
+	lcpnD3LZkyo337L1SoK28SqcyYUrpNWSQzQ+9BX0U4AIDiAOEgARH0YSJdhd8JGwUONHYE
+	OPaf7lH+ta9tegy9uuN7AJIoK6AOsbs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796386771;
+	s=arc-20220608; t=1796386841;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Im4QfAsg2Hu8Oow5FozvUPgBYX9rcLOwFOBvYnm4ANg=;
-	b=hLRIfbKkXbb6veqClZU849qhUvkNNIxuBGoJoAEmuJr8ZPMSGB82T1XAi+dN1dX7HJn4xy
-	aXmhvtTVmfMLrowzfcIo3eGr1lyLCde0LNXXNIERBYfjnq1N+GggyMP2PQ24uf1enRQMEA
-	4N/bqTrDxoiQW50wlpV/tDgcWiE//GM=
+	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
+	b=8PtI82ktYRxq2p2alQU9M6C90MZC08drkuluyuufjLyQJUBJPks9CKkKyxD+bMeMbsoQXl
+	GrotPfyVB0/UZ9zhJu0SZDrfZYrOE614BG2LVImWLI+Rmb86dk4C0CeAV7zCe2NAhvwF2J
+	zVHTjwYqOWbu4FcR9xORIrRMvVlTSHA=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mSNiqLx6;
-	spf=pass (imf07.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UdifTza2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F3149631F9;
-	Fri,  4 Dec 2026 12:19:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21FD1F000CE;
-	Fri,  4 Dec 2026 12:19:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9E6BB45F29;
+	Fri,  4 Dec 2026 12:20:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B63A1F00897;
+	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386769;
-	bh=Im4QfAsg2Hu8Oow5FozvUPgBYX9rcLOwFOBvYnm4ANg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mSNiqLx61YAoX21jIWO9Rr/A8NCQMs/5gkGx41CYBBKSR/Iy4ocGG//SEf0SbJEuZ
-	 RQLZ9kwKtO56JNEZzEe374yGIF4JZM3HqIIZHvyzShjoAsHLZTVZYWZU5ag+ZKW6n9
-	 Zp2qm+eGVVwP6oo5EMbAXTvV61rEfPaod4zPeiNVyl2czkdvnOHWyTLzGWP1ua+Kls
-	 deKksmRqf0U1Obso+B9rQzOPRQ1dgPOca2UJ2x0eHKmDkyYA20f1CqruqZkUJTHxlM
-	 k6pyYvmtfO+Vten/jeF0FTygI0dsPFRFGzQujV+sSJPKl8ByzMI+OkIY//X2LvzE8i
-	 g2nnByDJwHF4g==
-Date: Fri, 4 Dec 2026 12:19:14 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-Message-ID: <axKudfuJamQd_i0G@gremlin>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
+	s=k20260515; t=1796386840;
+	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UdifTza262FmGXtgshj5eQdROe2aQlwCzmb9ddCmcl8KDx3k1pfszFRssr5MDbWBz
+	 W7PYzg4iekSaBH0wuXPecQ1gyeDNvakIHyZSbxUSrmUAY1KdzClpocTXr1i8Zz0VA/
+	 Oje6QznRn9EU0cido0ilaY3km6kl7dKsQJaDGPFEluF680QwYA1QA46VwkLgPt1TYJ
+	 nevX05TVjc5YOobF2t7DveeXRZLZq9lWInj9pP2lWEaoiObtc/4EhmxktNj9QnSO/l
+	 LlY17Ov4E750nUTdxIYuOuyX3TFGhZFYD71ENPk/g1uupHae1k4YiYvMOqehO8CVnx
+	 /tgAEtzq7gJew==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>,
+	Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org,
+	stable@vger.kernel.org,
+	Muhammad Usama Anjum <usama.anjum@arm.com>,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
+Date: Fri,  4 Dec 2026 13:20:24 +0100
+Message-ID: <179638673541.10322.9211891217991517574.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
-X-Stat-Signature: 5yud31sfbyb9aax5c5dui8j5i5p76yt5
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 3EA4E4000E
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796386771-125856
-X-HE-Meta: U2FsdGVkX1/4Ii+imhrasOCcunj1QaC2gbsQnnCTSgc6qLomTpGkpK9TZS3XKuNp68d8ntQxjURASkF0Z1akqyWgGhMYhstvKccWR3CgDDbUdxGcVNA8CZRiH3en3GxnsqGhcoUwo1a1Db2sRgCKyr5CShzYUyXOTp69u4KIktV7HAfNDYr3+AcfJ22enM8MqluAnxkDhd2E/DQWevCggrZyQMT8Mmg+DvvYPa4oNrF1clMYBTmGQ9ZG8VYodF2qU/4B9KhWlRxx1ExNKyVcrQ3nd3h3Hjg5RiRWF907Z4JRYVwC1GwHTuliSZ6PC8H3a/yndAKWhAlESfnrhC3WTtIUFnOCCy+ZrbgDqmZVgtycQlHBI6d8k6CDsHGT7q3kw1murb3Rrp/M1YPiiWVTwiXdLhzxF1HU72J+EHXe5PHJPsO6UU1/Nuc5nzdTjdmsW8U2P9a9BNH71NQGqy2GZNq2L4z3/hgckr+aK63q2W0/GE0aP9xEmRo46xokoegoAufG+x+dPGFZMDHzoxJLN0IcZqd1P8Z1O4SrWsPg3M4hcN1mA97if+8yJPpDvoDQ9UMGnrTz6H0EOPi88N8WNw2KRxZPPSphvizWihSB5Nj0Ey88Qs4U9zJKlYNxHnmf12WmdIu+jBwXoo8l0rsHj2DI0M1rgkWT2uQ6gFAw1jVmw7q3F1g6PUldsxk3/I4vhtNuxIzsqn30QzN0qxjkn9I+lnUU48c2HC0JLR2cp9PKdeQ9IhUj3VlYw2V7aypGSIJ3xj0gFim8FsZ9KYD0Oo8oRmbI2mcminCfZDi1UmHsFtEE5xIMa79TLeyri3GX7z9IFEqwkn1UNKXTJafDz2BfsAPNrYGSF2lxYpLxafw1JNl+yRnvEBO4JpWPxtbsguKWfywIiTii7BTs5CFYpoZowGvuZ2WvfDwILhMSeVQAmOSB+ceRHLwWaqUuuCj3u/f7sMcEENzo6/PpMLD
- 6U78OZIw
- 9WmUgdksyqVZKH1lN9ZIp1vtDw9ifY1RGs3wBVJpjcGKT8Ey35K+lQfYqOimu3aNyC7tHMdIthNthweK7JNXOWZYkwTwT1lKrZFV2HTX061oMf76UWJ5np1fYYiedX1YeAtEyu+tmO/ArkKpiL4wwATz17zSWluKIVYYlwiabfOTqMy87pXzfC76zSvh87sq/k8uiFLnzszYYqq92lbhQSa8GD7f4E3FUiVDZnWBE03y36doWp++j5e/8uyITFVFLfMqWXpp45GTT5O6J4Mzx2+ViMDWkReA3SzKKXdfWyaqzvg8HFdhNYGGA/7hDu8HmZUPVTmbAOxY0yJiNaK8S6mljwDQmjOG1ljmFN2TUuLlnb9dLBYvzVxY00EVhBjhYKuF45y/Yn94XWPQvNRQbiUGghcIhyYGcqxlkN0+27kxE1O10JNvKrPzMp0AdTYBhVyg9v58VwqMRxQQim9bKh1n0qk+Hpka20R064vrDtKhoQkTJO4x/izqhWutadDSAER3RBAEcgtpUiEUUjQCoNv/F+jyPjmeyV5Y7xlMPz0NfGHCDlokuj/AHoYBUqEVqfcG3WrnuTKIfMTkr9UETSI3jY7pkan0PBwsskkUANJ8uNk3RFvWetO2+cK5qId1oHL/FbvYaPXSR/ZjoZGj09utusA==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8k7p5h4z5citxaddk3mzwi59pgjfkfb1
+X-Rspamd-Queue-Id: AD4362000D
+X-HE-Tag: 1796386841-655542
+X-HE-Meta: U2FsdGVkX18Pw/EyPAiTeBhxh7BTQ5GPQYWa+FbkvWNLCSw3n04pNKeGmpjp4GSi/lIndnkjvWcmRpjKvfGFDRzxLbdwLwJBc4KtH+qb7EH1FOv5mlcftstcayrnimT4eXWLWs5IYJiMXQhqELbjXh5EHyi8PZdMDfaK4kb6kC5+JKXf4JOxxW1sBuistdtiHCXGBgo5hSD2WuN0aeYgNp2YlohWxXd3Um2GoKc/E89vPQrSxHSpwPoPPUUf4cD8xxCbAh/Cv8fQzbOjsX9iXiMzfbGdlxE7roAFVSAzjKoJ4jreDbAvLEb0dT9N/SrBFXKWASiMob5PpcveU+j7UCJIljj2m9nBPYS3uS8euWaNAkWi4GSs7m33NxebLmeqQQxU90YHIjH+N2AvoTpqx5zw4FYOKzw9ByYgHU2C5FDWP/Gz9Nq1u4Hj0gTd8J3QyHWdpl/yeyNszWs7Y+nwMtpBulKvnErmNjG76med/jQAH/iWVEVCBDfRqkb0YaBJi3j7SYxQulMLYkjL4ROAD2KhsYexPZPP4WWAhIXeCKKNCYUiRuZ17sICfe30CZzWxb1184iOhLFoVfE8glL94ZfiKRkCQ6i9Uv3l1cktFp8MN+Sr0lYbJcs98xrOBqs9Sb9FQ0q28PLfi81Fzd+LHqiz9nIXNY9VD+guZ3vrK196cFOB+izjh3eB8JBnPlajVxlRJ/NTfa6QZFMgXCyqoKIepXXGPAAnsAHyN2YkZmeEVswYipbBocdbOsDH8LA3XB5Jh2cs2oM9RnUt1yH32ohn9Uf1J2R84NBbxlXH+yGs/IlHoMOxO8l3RzwKKadOONHDALwNI0DKsdaReHFJY+jOZThtmZr8v3n1hBXyYVNzulnUF9RvXpJW/dE1LmaJEV/eDlS8jESlHKYl11NOO1cELEyc3KgFr4qDpZP3qt6QTiEYJaJLPAgWPwVGpvDcNLfLYxMVqHQtcslPMt0
+ AOaMGUUc
+ rEFpksWQ+U1K8MXqubTwLy36hi+LYslhaNvkB58FOjga4tqdCIuIxHXw/XlnwpmK28jQvfR7EHawK2n5XnYASy//5ZIugwap5tmN/CVBjEEYllxbHD1TLBRZK9QIppE/ltIg8ayAOaSadbfUxb0rqMDw6ZehzzY2Q3kKTw8n9teurzFwJaSQtidD87eZScTHAeaRhL0p2yi0wwSzIOE5/TqaFtm4za8/5CyfGABeURsJUI72dkm2m3aSkiXMqEvDpXAd3PNHcljL+84goOX77E7mGuA2gHDcgYWh8Fh2FBGMd1nOvAy/6eiwWuGfhow9Cx6mki5z4ZUhyt1nX4ZqkEQnIqZC6hCO6fWu0crf5CD6mW49+r85oWckFAQy97M6Dl9OFa/gwKRUUmxo2MeJ2P8GLWoc8bG7yNuST5lL3N3pWkifEjnYbuVFzuySzYt0UJYTdGrBVxJxryInp9zE2ZoKAZK3Ej/+OJZ8iKFT1Tk+pvxai0+TSG6pSRBFrasdz6vTOiMwPvTeeHpo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,134 +149,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 01:02:45AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> For the active/inactive LRU, madvise clears PG_referenced so that one more
-> access is not enough to reactivate a folio, and keeps PG_workingset on a
-> folio demoted out of the active list so its refault is still accounted as
-> a workingset refault (PSI).
->
-> MGLRU keeps that history in the folio's refs count instead, which now
-> lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-> those bits directly corrupts the count. The two hints want different
-> things:
->
-> - MADV_COLD resets the count in folio_deactivate(), which also requests
->   deactivation.
-> - MADV_PAGEOUT clears non-workingset refs and caps the rest at
->   LRU_REFS_WORKINGSET after isolation, before handing the folio to
->   reclaim_pages(). The hint marks the folio as cold, so the
->   eviction shadow records the capped count and does not inflate the
->   eviction/refault counters of the hot tiers that drive aging, while
->   folios at or above the workingset threshold keep their PSI
->   classification.
->
-> PG_young is cleared for both LRUs as before, so the referenced walk does
-> not count stale history as a recent access.
->
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+On Tue, 01 Dec 2026 17:07:02 +0000, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expand to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
+> 
+> This issue was recently reported by Christophe Leroy [1] for ppc32
+> preventing further code conversion to ptep_get()/pmdp_get()/... helper
+> and the same behavior can also be observed on arm64 when built with
+> 2- or 3-level page tables
+> 
+> [...]
 
-It'd be nice for us to figure out a way eventually to make this modular re:
-reclaim backends.
+Applied, thanks!
 
-The implementation looks sensible and you're breaking things out sensibly also
-so not objecting to it though :)
+I fixed up some more patch descriptions:
 
-Also hopefully Gregory's rework of the cold/pageout bits can make this even
-nicer (I realise I owe review on that, swamped etc. :)
+- * #1: fixed the subject (p4d|pud|pmd) and the Fixes: tag
+- * #10: fixed a typo in the subject
+- * #12: fixed two typos
+- * #16: minor wording tweaks
+- * #17: fixed the example (pmd_offset()) and a typo
+- * Only kept the link to Christophe's report in #16
 
-> ---
->  mm/madvise.c | 50 ++++++++++++++++++++++++++++++++++++--------------
->  1 file changed, 36 insertions(+), 14 deletions(-)
->
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 227f1c759668..28ffaf921e9f 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
->  				     FPB_MERGE_YOUNG_DIRTY);
->  }
->
-> +static void madvise_cold_prep_folio(struct folio *folio)
-> +{
-> +	/*
-> +	 * For the active/inactive LRU, a folio demoted out of the active
-> +	 * list should have PG_workingset so its refault is still accounted
-> +	 * as a workingset refault, and the referenced bit always needs to
-> +	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-> +	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
-> +	 */
-> +	if (!lru_gen_enabled()) {
-> +		folio_clear_lru_refs(folio);
-> +		if (folio_test_active(folio))
-> +			folio_set_workingset(folio);
-> +	} else {
-> +		folio_test_clear_young(folio);
-> +	}
-> +}
-> +
-> +static void madvise_pageout_prep_folio(struct folio *folio)
-> +{
-> +	unsigned int refs = folio_lru_refs(folio);
-> +
-> +	/*
-> +	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-> +	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
-> +	 * should not record its hotness in the high tier counters, but
-> +	 * the workingset classification is preserved for PSI.
-> +	 */
-> +	if (lru_gen_enabled())
-> +		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
-> +}
-> +
->  static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  				unsigned long addr, unsigned long end,
->  				struct mm_walk *walk)
-> @@ -442,12 +474,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
->  		}
->
-> -		folio_clear_referenced(folio);
-> -		folio_test_clear_young(folio);
-> -		if (folio_test_active(folio))
-> -			folio_set_workingset(folio);
-> +		madvise_cold_prep_folio(folio);
->  		if (pageout) {
->  			if (folio_isolate_lru(folio)) {
-> +				madvise_pageout_prep_folio(folio);
->  				if (folio_test_unevictable(folio))
->  					folio_putback_lru(folio);
->  				else
-> @@ -552,18 +582,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  			tlb_remove_tlb_entries(tlb, pte, nr, addr);
->  		}
->
-> -		/*
-> -		 * We are deactivating a folio for accelerating reclaiming.
-> -		 * VM couldn't reclaim the folio unless we clear PG_young.
-> -		 * As a side effect, it makes confuse idle-page tracking
-> -		 * because they will miss recent referenced history.
-> -		 */
-> -		folio_clear_referenced(folio);
-> -		folio_test_clear_young(folio);
-> -		if (folio_test_active(folio))
-> -			folio_set_workingset(folio);
-> +		madvise_cold_prep_folio(folio);
->  		if (pageout) {
->  			if (folio_isolate_lru(folio)) {
-> +				madvise_pageout_prep_folio(folio);
->  				if (folio_test_unevictable(folio))
->  					folio_putback_lru(folio);
->  				else
->
-> --
-> 2.56.1
->
->
+@Levi, your SoB was missing on the patches from Dave and me that you sent
+(#1-#7, #12, #15-#17, #20), so I added it.
 
---
-Cheers, Lorenzo
+Please shout if you disagree.
+
+
+tree: mm/core.git
+branch: core-7.5.folded
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+        https://git.kernel.org/mm/core/c/76a63570
+[02/20] ARM: mm: make nommu pgd_t a scalar
+        https://git.kernel.org/mm/core/c/de21e5a2
+[03/20] ARM: mm: make 2-level pgd_t a scalar
+        https://git.kernel.org/mm/core/c/88243a1d
+[04/20] ARM: mm: remove custom pgdp_get()
+        https://git.kernel.org/mm/core/c/871f447e
+[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/28d67fd4
+[06/20] MIPS: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/c6d9c3be
+[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
+        https://git.kernel.org/mm/core/c/e051d1ab
+[08/20] LoongArch: KVM: Don't pass stack copies of pXd to pXd_offset()
+        https://git.kernel.org/mm/core/c/fcb4277a
+[09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
+        https://git.kernel.org/mm/core/c/9e6637be
+[10/20] RISC-V: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
+        https://git.kernel.org/mm/core/c/f78ab32f
+[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascending order from PGD
+        https://git.kernel.org/mm/core/c/d12f330b
+[12/20] x86/mm: Introduce helper for checking direct map 1G page support
+        https://git.kernel.org/mm/core/c/30c870af
+[13/20] x86/mm: Use pgtable_level enum in effective_prot_pXd()
+        https://git.kernel.org/mm/core/c/88b129b3
+[14/20] x86/mm: Carve out the generic compile-time folded pgtable case in effective_prot()
+        https://git.kernel.org/mm/core/c/eabd8260
+[15/20] openrisc: mm: drop __pmd_offset()
+        https://git.kernel.org/mm/core/c/356d139f
+[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
+        https://git.kernel.org/mm/core/c/5a5dc605
+[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
+        https://git.kernel.org/mm/core/c/60d391ea
+[18/20] mm/pgtable: disallow pXd_page() and friends with folded dummy values
+        https://git.kernel.org/mm/core/c/88b2b135
+[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
+        https://git.kernel.org/mm/core/c/7f1e5a45
+[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
+        https://git.kernel.org/mm/core/c/7bd327d2
+
+-- 
+Cheers,
+
+David
 
