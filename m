@@ -1,96 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75626606A335
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93C76606A338
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 13:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYUHftuB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2yKs31q
 Received: by kanga.kvack.org (Postfix)
-	id 092F66B05BD; Fri,  4 Dec 2026 08:21:53 -0500 (EST)
+	id A0CFB6B05B7; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 043496B05BE; Fri,  4 Dec 2026 08:21:52 -0500 (EST)
+	id 9E36B6B05BF; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EC2DF6B05BF; Fri,  4 Dec 2026 08:21:52 -0500 (EST)
+	id 8F8EA6B05C0; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id CEC756B05BD
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:21:52 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 624E51203D4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:21:52 +0000 (UTC)
-X-FDA: 85506363264.19.AFA0E58
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D04D6B05B7
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:23:29 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E5C59A7F1A
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:23:28 +0000 (UTC)
+X-FDA: 85506367296.30.B422C21
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id C2FF040007
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:21:50 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IYUHftuB;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+	by imf13.hostedemail.com (Postfix) with ESMTP id 4026E2000D
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:23:27 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T2yKs31q;
+	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796390510;
-	b=z0fpGP68lq9x8alCAc+hqBI6kx7SPyxWbAxlbZpVbZbZhYtVN5IRV6znO430BHl+oVV1Az
-	hs4Zd/hVoKXxiu5WsubRBuHhvr3ZQswDgIVwDFqNwuRskgl/qrAVHqCp7snFomJn6ecZ8Q
-	wXXfIOH5M3zLjRt38I3wngmuYJVQpYQ=
+	t=1796390607;
+	b=rlQvqMjEC8bg9Tu5O/6tYKiSKlwmhyBxYM4MFbQ4j14briOvTsVs3Er59iT/2M4VG8mWpa
+	xKdikrJfMCyNjbDJgcsLUthH870pEOt941YiEUjRchTZ/SI13F2eTS54AqTTHqo8QLyEJe
+	zpS3Y0TEgjJtRc7FN071s89bvWpx5Hk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796390510;
+	s=arc-20220608; t=1796390607;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jeJ+YSeWLVe81vbmHT5y6L9I9hzbZy01NmVoiLeX6vY=;
-	b=caoXIvR3gYgIb2acaFKio/E3+bJZ3cGe0XQD7Myjss4ryVQ0n5iJAJds/AJlI7mjK7nOH2
-	eU0ssyHnHZ86ql3QVkSi0WQNz++KcR4HqnROuDYUi1dlEEc0kNURz0EsPaRAqK2XRp+4b1
-	7HTh0ZZEel8utNWbZLlQeZNGae6MdWo=
+	bh=NyYJ0ENXJ4jj+wpiShf1Jmxz1pcr03uNbJiR9CEKy9o=;
+	b=h4FDXiRg9j7o1GVMbM5QHRlItLPZ3lVC5zLtjJmXRouWoWLwyRaODIhAjpoXsSbZR7Vjtk
+	53Y8lhksfOJXGt6ySy/lhaeajVuMyLK7NZaqF7P/sWP+WEco6Y4ZKj3yOTGxPf5QDjd7K3
+	sC2HC/Un/Q67upP19bh2tOJv2I7HBqE=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IYUHftuB;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T2yKs31q;
+	spf=pass (imf13.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 39E0A600AD;
-	Fri,  4 Dec 2026 13:21:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DE251F00A1D;
-	Fri,  4 Dec 2026 13:21:49 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DBFAF62D92;
+	Fri,  4 Dec 2026 13:23:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539DE1F00A11;
+	Fri,  4 Dec 2026 13:23:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390509;
-	bh=jeJ+YSeWLVe81vbmHT5y6L9I9hzbZy01NmVoiLeX6vY=;
+	s=k20260515; t=1796390606;
+	bh=NyYJ0ENXJ4jj+wpiShf1Jmxz1pcr03uNbJiR9CEKy9o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IYUHftuBTpcns5hZ2IxwmDBLtEMXFlGU83r1Hqw7PT+ke7RdmEr5H+rXHd81SW+hV
-	 h+3ecg3WriSIw5LzClodOrgRZv3CYHAQRmFgtRlIn3GwqINGCyealW/AdLwdam91g4
-	 A4jbKoOK82pZUjGIcPWNAH5gnok9fJvnVU3D4lg0vAaOoZr5Ph7KUQa8830LK1r4DE
-	 qzoYQkoDI+SgNy0KFfJnXIssfjJkptaL1BbzNlmfqGoziTWI5lOT0qe9jv60mzrKwv
-	 TBtEj41zvmZn9+QvL406/gBRoVwETXvCg8oUHMlpto3y7rtsx7IQuY1zmqrM+0IODr
-	 U2nTi9TJ41EHA==
-Date: Fri, 4 Dec 2026 13:21:47 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, linux-mm@kvack.org, 
-	Hui Zhu <zhuhui@kylinos.cn>, Dev Jain <dev.jain@arm.com>, Zi Yan <ziy@nvidia.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
-	stable+noautosel@kernel.org
-Subject: Re: [PATCH] mm/compaction: annotate data race for
- zone->free_area[order].nr_free
-Message-ID: <axK-B9RDBMVGoJy8@thinkstation>
-References: <c2d7ae8fa2bb4eda87566a19f945d11e.1@linux-foundation.org>
+	b=T2yKs31qdH7MNdRKCTpuOwp+wPGswv23merL+UtAex9KjSY7+cyawVV7ciywOejV8
+	 NGSJSrv2VTXOHeJCsshb7qU4rGlTu+LB2ii1u074VhjogwihIEQIBzdHDf7wQt1tXq
+	 T3256xvCiR0x11Chp+zrJe1lgo4EZxUbX0YZAb4f7qTsTgUZUrQSivomZ8Nxq2q4mO
+	 YUyIHUsBiX17DBUGESy5BaJEoGY6j/wvhZo4hZfEMu6o7lyKcUI4caOBQyezLu+HUq
+	 HFYe011ce959cLOTxwMtBrGtkp21yYECZrRqJdnobbHXdyfNG1m/DeQrpMb6PWqtcX
+	 B3hKXOE3akP3A==
+Date: Fri, 4 Dec 2026 13:23:18 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Zi Yan <ziy@nvidia.com>
+Cc: David Hildenbrand <david@kernel.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
+ lazyfree reclaim
+Message-ID: <axK4JpigOca73bxS@gremlin>
+References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c2d7ae8fa2bb4eda87566a19f945d11e.1@linux-foundation.org>
-X-Rspamd-Server: rspam11
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+X-Stat-Signature: yc39ctsiqiwnby8yygayixpepibdgb51
 X-Rspam-User:
-X-Stat-Signature: odywm378hdzb5s319huicyckp8g84rus
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 4026E2000D
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C2FF040007
-X-HE-Tag: 1796390510-980232
-X-HE-Meta: U2FsdGVkX1+PtMBcS5YyaD5YuARQpkFVIqI2SrtC5SuQUS4SvntM34jblzcfpsC3vBZ6IEK2S60gBphc05csn3pNVfXVNvxXbCJTGiG28m3BPJFlX7f8RbQuiAe623J+xxi5BXoYNpvQhVOPQqWRkUkV/UJUcO6303XJl26ZIHbWX8WuvoSASmSFehE6L3z8IMHH40GVxQloFTdMXas6FPGA50K6k88ZY5sIuhoP5j9vMP5YqsDEJ3+aRt648L5TwRxruha2HjfU2Vw4sk2gTR6CyLmYjsg77bKA9HrnFZzHnI6R892uHlYFaFPVefh+ffdSYgrv8Sx7CvPbyHSzYS5JwOMFvWz0OnlEGcAtrN9oYHCCvStNsM+PXcLD/hUrlSH5IYxLjVsxRd75zknyUdNg99j4BIcvjqjWvsmxFPrbEL5qYqjuVFWTGTpQZ5fHmsxdE/T/f4nobFXilm/I6TFyQN7mg8qvc+q4l4e66FHBpfa5hCb3vzQq2K9Fc77uAQbyi4ScI55rfu2QaiQxfRLsNoBxhNG22dBptr/yovtGj3k98Tr14okGTHBbx1kSYnArG9QTPW/N7gVtAN+AVF2haAAr8aCgKSEcTe1CdcFH/MOK6X5e9/cY6zqc3dhoMS4iyvrE/7DY5R2AXQRC/BhZxGmG6K5NSYpOy5rZa/Va9rj5/aapwKZEL8PWW/C8ba85Q7vrMDbvdCuI6v5qOLdpTlTduJH+aDqHaGKrUYwSp06B//yCAN6z9hiPaEf0fYCiSLw2+5duk0hLZGVgTuE3MRywAPYw4CFjPI9nJB1Hgbjggb1w8eKAZkODn424zbpfj6pOH8ENfcLNApHHL6eDnXELu5Cp2DcmGcD8jnyLmr8PToTLTqtjLNOoLuQD7srcMHWWy+Ry5G0dBPVAUMl/3Sd8YyzWa8FwBfAJMQNxLrpd+H71RAvmzrBhv/pLvriEaqtDv9Jk98937yd
- 2EpFvoKk
- 1lkyUCarud9RvVuD9Q9rJmAWdaUlN+J1GI3eC5cSpybm9DL7dhsDEQtFDiN+sppIL3m6gE+SUwNXOnckZ7N7g2gGQf832A2JLlnsU4wjZhQZpAdGmay9u14EhdtyL/SRa2LEJowh6M+wHmHurMPofPuhYuTBcieY07WyJizt+//n5YCW/cvchLJH+qYg0iIKppEIO7I2Hdv3KJzgZBPJ/N4ZZ9IVYXFJP3T1OVOBwcK284RofuWpEShwGzZ50gFoQO6XOp0cBlmMNbS9b3/agtIVUsqbhrle2kHZ5DT1iVCiqRDlhLUyYjZW7knSatPmzpzxe6htSfpzEEIN7TYfkBluR5zXKPfRgC0IFTCTQUJX+G1Y3r0aFiBt2NpicfsLOWZUCTwqLxAQQR4yf6cbhRpcKkzElM+oEgSQCqu64qa7s816B3EzSJ7HF3c3PtsSYwdJEPjpRN1MpLElxl7wiK7bZ+gF/NWTVE6QQQwnc7c6kdeECk3Km8m2G/l72Q7nSp6TdaSm99HSF5KgIZdha70TYHj4IrbNUrCBgREizq2ym3xeBVPmkxjKgXfMBc/b3kZaj/wD1PIl6FnklgdJFylb93QeA834ry5CREVMsXcGTc/NTl+Bfm5cefzXoDpwn/AgwnyE4FuJqeC4b0Eu6jnLAohXcLWqJ7hwyFfPJeklBVWZzL5MmIPeSuyQml63yxwkuvgop0ltwY58MaGOzIHuqB/y/t9crSxVMs+AG0gobE8jO3KBSnFv4ZvaLLJw52IWhykbqGwgOilJ9KrvuLtMQNSkIx8j04yqWmuk9Pf4HFA/Zttre9ca9VmGxucx8Fy4prGw++AVs1oBBdxMrxojn8AaGx2KrHsVqPAh94/jOBPmz+GFguk64gmaUKBQj+e0HGrj4WJj2uO64pRC88Wfi9eXu2Wl6QWjLu9Ogks18dyJRg9NwEtQQKMVG5Do0JHpFsge0gRD0au2e6xHtehtvBdHp
- 70UidYzh
- D19l5BO/X4YfIBPvnNW08FLjM594Cr39QiIRgo2qKGCKiWFEGWIfuQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796390607-973318
+X-HE-Meta: U2FsdGVkX18AygmeTriiBOh8ClUboydP1P0EHwOKaMs+KUxLoO8ReU5EaUa9JCeqOBKsUMk4SxYnW3qA5zdj/RFIcPDpJS1WbQfjVmkxYKDwh+I/M13ihs2CLu9zxQIlU7RRSKsMNY5G5iqu9CiA8GjX4z9Knv7kxzl6hVA+F0oNT++ytPlSjUZ7xzYZCenc38BA8fJ3seUrENN6mnfVs65gAnyw3v15UPtCpjkEoS3ytlfNDZvXo4X+bVXj+6SizWEl8w/atsm8gkJGcTRSAacSlDfd+Rv6n4t3FrEh30I3fMET3RVP+s5/Br9N0QNs8MTXNkXmcWRn5qJf+F/dDWxilM8H9HeQCxNmty0SOO+rNkSt8aqlXNpNUSi8aHxkcfx2ZCrVlD19A69xSkgVMCM/LTWLurFPcmQc6yB3r3aG6JrkgyWuKVRqej+c2vPzQnniR0EuZAORqtYtD3FssCKXBGOL2fu9uRICjcVm4q6onWhVBf4z7sme+ZyX38759bKeRd8/v3c11nkRcr7Fez5ejmQawrmDMhT6xc2hY8yQ+VKDE/pabkXwkddtuC65dFXNKrCzkKO/f9ctZSxvox+wynVGNh5rQ/sRQ703yp8KH+BxHkb1TCSfonGQuE4igwd8SmH2hpw/eLKSCRZv5z1XlFGtmAJTHKpN71lc+5evpDlGbPI9BOrRJ0cq0MGPmDMQiDmnPqZRkn0vnmilEcy9OpNjYin1y4A9YaAhWEHgf6px1WsjY8U0SJr9uIPco9oN7RZ9stbsXSdYKOv42jcYN023h0r/1KORVjWszSGs/64MqmAtvm54JDStKYg52de4Q7Ul1wE57laz+xG58+0ZHGLgJmm7R+ZszpbejfdeAUKzil9HnnYyh4uMNOPV3vQX+KNw55bq9X+Qt2GuTFVrN/SA1QPPrtjgth3y/+HqymJE7Ymy59lHPEHO8UvVvGtITQzW0ZrFwugtJyJ
+ tQ+8eRG6
+ 1J7ouTlWOwlI/i8RxD62WPj9YQQGb1dV9S6Ec3GrGxOcvZc3A2kmiSa5jS5tZ/54T6Czp7IBAqODBavSFJa3NHo/OZkgZVPSywVDi+enUJYtUGnnEese2Y+x5uLwp64cLnfbQTZpWPBOkCmVIxymSbBFCgu15Gkm/BWI+F/y13GedFIZjVWC9+Ez9yzmcggMk5BVIfWUbHaOjPO4h5lbfS2zao3A0yycKvL0HT18gsmOe5tk5QO2TWVYsX3JGeJHc9qsosGvjK5Vi4bA2gEy6ZkdgnMwQe9QCeurojxGKBYbNo7YcebeEHiotmY4hOhVjjng3Ev7WeHKeMJUmhy4CHvEJC5/qcbyjGoqsGCWcLWnEdAGnIjY8Oz1QVAtPmXaZmnpsyrBoy4lWqnFrUQT+XW225cVPWFoOpTsZvUzeQB1S+TbJ3WEQSdZifzouOSpEAXMCZp3YJ2guEv9eBCmw+9pmhvWSO2PyDPCduqc0VicHqBT9dtCQQmXk83SK0389HIp8wnKTmjfK0FjSgunCjYiG53h9oKxKi5bhlUJqez24h+X/4MqjYvrxf8zhAu1r+hOm+BmzKtubyoo2VT9CpIzU0Bxfhywem9BVxQ0M6ff/WhZVJtFl7KU0+hoQpXYYK3MINWRHagoUvZkgFcqujajTGDfyn55QwKhguWdLqKtSSbxMTQfK0ZdW+3KMmU/y9p/ROKy5NhJ70I1vExbg9SiB/ogDnFkC5m2pJig7Rg1ykaierMzWn9Kd8a3a9tN6AKYkxnfUFtFevGHJ/qQFvDU+E0clbg9tUd+2eph1TfKJ6XPec+S1qMOhBJbJbErzg+AXjEcK/tsbFS9iHdlG8LQeDH2d5U51O74sfHX4WJ2fXeNOnU/Mbb1Iqg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,76 +102,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 11:47:11AM -0800, Andrew Morton wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
-> 
-> KCSAN reports a data-race on nr_free which also exists on mainline:
-> 
->   BUG: KCSAN: data-race in fast_isolate_freepages+0x284/0x1550 mm/compaction.c:1589
-> 
->   race at unknown origin, with read to 0xffff9894ff3dcb60 of 8 bytes by task 179078 on cpu 12:
->    fast_isolate_freepages+0x284/0x1550 mm/compaction.c:1589
->    isolate_freepages+0x52/0x650 mm/compaction.c:1722
->    compaction_alloc_noprof+0x36e/0x3e0 mm/compaction.c:1850
->    compaction_alloc+0x21/0x30 mm/compaction.c:1880
->    migrate_folio_unmap+0x7f/0x820 mm/migrate.c:1177
->    migrate_pages_batch+0x37e/0x1200 mm/migrate.c:1762
->    migrate_pages_sync+0xce/0x560 mm/migrate.c:1928
->    migrate_pages+0x8c6/0xc20 mm/migrate.c:2037
->    compact_zone+0x539/0x10b0 mm/compaction.c:2660
->    compact_zone_order+0x1b8/0x230 mm/compaction.c:2795
->    try_to_compact_pages+0x20b/0x630 mm/compaction.c:2851
->    __alloc_pages_direct_compact+0x98/0x2b0 mm/page_alloc.c:3722
->    __alloc_pages_slowpath.constprop.0+0x452/0xdf0 mm/page_alloc.c:4401
->    __alloc_pages_noprof+0x28a/0x2d0 mm/page_alloc.c:4794
->    alloc_pages_mpol_noprof+0x1b1/0x470 mm/mempolicy.c:2270
->    alloc_pages_noprof+0x7a/0xe0 mm/mempolicy.c:2347
->    io_mem_alloc_compound io_uring/io_uring.c:2848 [inline]
->    io_pages_map+0xb9/0x330 io_uring/io_uring.c:2892
->    io_allocate_scq_urings+0x231/0x300 io_uring/io_uring.c:3933
->    io_uring_create+0x29c/0x9c0 io_uring/io_uring.c:4091
->    io_uring_setup+0xb6/0x100 io_uring/io_uring.c:4203
->    __do_sys_io_uring_setup io_uring/io_uring.c:4230 [inline]
->    __se_sys_io_uring_setup io_uring/io_uring.c:4224 [inline]
->    __x64_sys_io_uring_setup+0x66/0xe0 io_uring/io_uring.c:4224
->    x64_sys_call+0x1816/0x1d90 arch/x86/include/generated/asm/syscalls_64.h:426
->    do_syscall_x64 arch/x86/entry/common.c:51 [inline]
->    do_syscall_64+0x70/0x2a0 arch/x86/entry/common.c:81
->    entry_SYSCALL_64_after_hwframe+0x76/0xe0
-> 
->   value changed: 0x00000000000002f4 -> 0x00000000000002f5
-> 
-> nr_free is only updated with zone->lock held, but fast_isolate_freepages()
-> and fast_find_migrateblock() read it locklessly to skip an order that has
-> no free pages.  page_alloc.o is excluded from KCSAN, so the writer is not
-> instrumented and the report is of unknown origin.
-> 
-> The race is benign: a stale zero only skips the order for this round, and
-> a stale non-zero just finds an empty MIGRATE_MOVABLE freelist under the
-> lock.  Annotate both reads with data_race(), following commit af1c31acc853
-> ("mm/vmstat: annotate data race for zone->free_area[order].nr_free"), and
-> say at each site why both stale directions are harmless.
-> 
-> No functional change intended.
-> 
-> Link: https://patch.msgid.link/20261102081919.80625-1-hui.zhu@linux.dev
-> Fixes: 70b44595eafe ("mm, compaction: use free lists to quickly locate a migration source")
-> Fixes: 5a811889de10 ("mm, compaction: use free lists to quickly locate a migration target")
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Dev Jain <dev.jain@arm.com>
-> Acked-by: Zi Yan <ziy@nvidia.com>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Brendan Jackman <brendan.jackman@linux.dev>
-> Cc: Johannes Weiner <hannes@cmpxchg.org>
-> Cc: <stable+noautosel@kernel.org> # KCSAN annotation only, no functional change
+On Thu, Dec 03, 2026 at 11:17:55PM -0500, Zi Yan wrote:
+> From: Kyle Zeng <kylebot@openai.com>
+>
+> __discard_anon_folio_pmd_locked() clears and flushes a huge PMD before
+> checking whether the folio can be discarded. If the folio was redirtied
+> or has unexpected references, it restores the original PMD. Reclaim holds
+> the PMD lock and the anon_vma read lock, but not the owning mmap_lock.
+>
+> Both zap_pmd_range() and mremap's get_old_pmd() can skip a none PMD
+> without taking its lock. A concurrent munmap() or whole-VMA
+> MREMAP_DONTUNMAP can therefore miss the PMD and later unlink the source
+> VMA from its anon_vma, leaving a restored mapping behind. The anon_vma
+> write lock taken by unlink_anon_vmas() waits for reclaim to finish, but
+> does not repeat the skipped page-table walk. Once the remaining VMA
+> links are removed, the folio's positive mapcount no longer guarantees a
+> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
+> unprivileged user reproduces a KASAN use-after-free in
+> folio_lock_anon_vma_read().
 
-Looks good to me,
-Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+As usual, have to say that MREMAP_DONTUNMAP was probably a mistake :))
 
--- 
-Cheers,
-Harry / Hyeonggon
+>
+> Use pmdp_invalidate() to keep a recognizable, non-none huge PMD while
+> the discard can still fail. Concurrent unmap and move operations then
+> have to synchronize on the PMD lock instead of skipping the mapping.
+> Clear the invalidated PMD only after the dirty and reference checks have
+> succeeded, before removing the rmap and withdrawing the deposited page
+> table. The full invalidation retains the TLB flush required for the
+> dirty and GUP-fast checks.
+>
+> Signed-off-by: Kyle Zeng <kylebot@openai.com>
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+
+LGTM so:
+
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+> To: Andrew Morton <akpm@linux-foundation.org>
+> To: David Hildenbrand <david@kernel.org>
+> To: Lance Yang <lance.yang@linux.dev>
+> Cc: Zi Yan <ziy@nvidia.com>
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Nico Pache <nico.pache@linux.dev>
+> Cc: Ryan Roberts <ryan.roberts@arm.com>
+> Cc: Dev Jain <dev.jain@arm.com>
+> Cc: Barry Song <baohua@kernel.org>
+> Cc: Usama Arif <usama.arif@linux.dev>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: Jason Gunthorpe <jgg@nvidia.com>
+> Cc: John Hubbard <jhubbard@nvidia.com>
+> Cc: Peter Xu <peterx@redhat.com>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  mm/huge_memory.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 716bcf6873656..72322bb86ff4f 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
+>  		return false;
+>  	}
+>
+> -	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
+> +	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
+>
+>  	/*
+>  	 * Syncing against concurrent GUP-fast:
+> -	 * - clear PMD; barrier; read refcount
+> +	 * - invalidate PMD; barrier; read refcount
+>  	 * - inc refcount; barrier; read PMD
+>  	 */
+
+Similar to comment on other patch, could we have a 'paired with' and
+ref. to the GUP-fast function to keep with memory barrier convention? I
+think in try_grab_folio_fast().
+
+>  	smp_mb();
+> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
+>  		return false;
+>  	}
+>
+> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
+>  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
+>  	zap_deposited_table(mm, pmdp);
+>  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+>
+> --
+> 2.53.0
+>
+
+--
+Cheers, Lorenzo
 
