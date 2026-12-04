@@ -1,167 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99304606A339
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 23:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA678606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 23:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=itWHIf3K;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pvVhnmvS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSrWnLov
 Received: by kanga.kvack.org (Postfix)
-	id 46DFA6B05B2; Fri,  4 Dec 2026 18:38:10 -0500 (EST)
+	id E6DDF6B00EF; Fri,  4 Dec 2026 18:46:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 41EAD6B05B3; Fri,  4 Dec 2026 18:38:10 -0500 (EST)
+	id DF7196B05B1; Fri,  4 Dec 2026 18:46:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 30F566B05B4; Fri,  4 Dec 2026 18:38:10 -0500 (EST)
+	id CE7F36B05B2; Fri,  4 Dec 2026 18:46:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id F34DC6B05B2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:38:09 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 325234056F
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:38:09 +0000 (UTC)
-X-FDA: 85507916298.19.4EDC464
-Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
-	by imf16.hostedemail.com (Postfix) with ESMTP id E6BB718000F
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:38:06 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=shazbot.org header.s=fm3 header.b=itWHIf3K;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="p vVhnmv";
-	dmarc=pass (policy=none) header.from=shazbot.org;
-	spf=pass (imf16.hostedemail.com: domain of alex@shazbot.org designates 202.12.124.138 as permitted sender) smtp.mailfrom=alex@shazbot.org
+	by kanga.kvack.org (Postfix) with ESMTP id A5C206B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:46:47 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2AFB440317
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:46:47 +0000 (UTC)
+X-FDA: 85507938054.27.71105BE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id A62A14000F
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 23:46:45 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fSrWnLov;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796427487;
-	b=MHagr5Puk0tar2kwHlmy/nvs2MXSPzMBqiZaQ644y+VqEPtsCapuC26TUorI8dCUeS9nV7
-	YvEVw59QMZFhso+sB60nTA+U4yEj6b0YaJEL9VOR9vQJdfIm9wDsGwB5bsoEPOI+FMQHr4
-	blErlEX0Ou8jrdYt/1C+3Uc0A9hM8bI=
+	t=1796428005;
+	b=HBeivYTf8XQ9UpbPxyO0wN3MAxTbN2qneE74pO/7TEyN/+PA8zdr69ghq/GFc/z34/JtZ+
+	qHbH9IG7JEPoPwbjmjKVlR4AroGxExnSi5xCoasqOJHd21CHqqVg/66L/0If91ljwtUbOf
+	AeXT0VGQjGUBps8reud294s/p9s09lc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796427487;
+	s=arc-20220608; t=1796428005;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FKlSmXc3gJQRUZFCes3fgIzBkY3XFmv1bV0VGUoVqbM=;
-	b=iq8TfFj+WvyA/NGfznhBF2gCKnYQJP1420J4U/bW6x5cHAPQaQixAI7p6idmpDnrWddncc
-	NhvGCmFUIskVnrkR7uLQA1Sa11YLpBsEMRPoEkMjE+kkw6w8MYo2l7n4Ohg7LFKCWonG8V
-	lRFAiMbp7UCtb6zDRKkcb1L+lvxy1fk=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=TnGeyffT1ixuWLHSHRVS8VIPasXWNlBYC3jyWL20sAk=;
+	b=8iBVGvHipvqVei5NOcUprYNcm1nhxYJ7GCndQONQouh1x/50EVPx45OUU4USB0m/RkmpH7
+	/m4T7B4KXIrnY77lZmCcn+mpr90sh47hk4vFlDQKFdZqLsKBsIjjI3pFZ4MHmGLJK3617e
+	en8qTwdNQYrDDY3cQO3lG0TeWiIXnxc=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=shazbot.org header.s=fm3 header.b=itWHIf3K;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="p vVhnmv";
-	dmarc=pass (policy=none) header.from=shazbot.org;
-	spf=pass (imf16.hostedemail.com: domain of alex@shazbot.org designates 202.12.124.138 as permitted sender) smtp.mailfrom=alex@shazbot.org
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailflow.stl.internal (Postfix) with ESMTP id 3972E1300577
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:38:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 18:38:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796427478;
-	 x=1796434678; bh=FKlSmXc3gJQRUZFCes3fgIzBkY3XFmv1bV0VGUoVqbM=; b=
-	itWHIf3KSf/KNNXoOSUZaATOEbyMlhn7hjDgK0dlGdlb09rt2Y4Jl/IMAKNrAj5X
-	IQN0cH9tsacRJTz2lpdMRfikohMlhZVq7gE1U+epsafDgg0K1ZTfX3TLG+HV/V/I
-	5umImN8ssnkwQP4na6lpZnE+2j11+BHGPAc5maz46DCC4yEm4rCCv5RNH8BTFQyy
-	97PZbyaeBXdtJVCQJYtqKB53uhWdgUhqbjQY/No/YWyEUOFCOMnB0yZzhgLY7DiA
-	b9XI04dwz++DZBsHjENEM+HOBJvsd2z84ek7mjp2+hDo9HK4ZlvG3oZhc6+nnm+r
-	6Ahj8rKMZlGpb3XXOpS4eA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796427478; x=
-	1796434678; bh=FKlSmXc3gJQRUZFCes3fgIzBkY3XFmv1bV0VGUoVqbM=; b=p
-	vVhnmvSDM+MpTAMkZ6oo/ExgmZjxrGT02abu3BIueojsE/+BVRqMi7olRvf+ZRCe
-	CDkgeBC24HksS9iudwqokVwqIwBCVfKw0euYf/XanJS2LC3M/GzXcslWFuQzf8c3
-	M8oaDNH0UoO6hqsY7l1hn6PeXf/qTbcOk6Zf9g0l36kJiX9OmfmlmdNU+twDS4Fy
-	bxGF3071AHN1dhVN7PLBhTKi1NLCK9n4ZgS1Fqi1W+L+466y731sRrcdUv3rn/l4
-	Nwdf3BEkA+VOnWmRbWBZZruMu84djXXc/JZhAHQX8P3HPzYAqspeFT6woKR2iFQ3
-	GWQaP3VfioEdgdBnPldAw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796427478; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
-	s=fm3:rsa-sha256:KKTWLs+cEwONKt0v6oOSb8aEPpZwffaVUfjksF5KlaccWrO
-	wDwH/CZZTzutKAsTvOSTdIG7VP3yduR0D1DBssr5HmhVgjvleMIUScKa4mft4nd2
-	AaGJqHkx+vptnE28/WumrJa9jqLPQzmksyDlQd6clowowyl/qOHcCB2UwHVpVTQw
-	GDwBusgx3WwZkjXvtFHS+NkUpqh0pq/OORQfoqSh2hs771tXshAlS6zBNPnJWBbI
-	D7d+h+G5HjgYE+zgtD0RTPdcdkZxoHw57385KM+F1at0E5m2DRsdnmljm6v53TdA
-	cbkj0UHYw64VVuyNZNMDhYU7WdUFhZ+eTkeYSBA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:98YG/fG62j6HECiiAku0UZ7BBzE2KGrPPy5yUbCXFxM=:Mr+CintTRC7OkVNZVwU29XsB2S61VxhN7bd7fIH8m/I=;
-X-ME-Sender: <xms:1k4Tayx5ZcuOwP1iyZCloYmqHRXeNXzrl4cRxDZAnUcq6L325hkz7w>
-    <xme:1k4Ta4ceiJFX1QTYezuEJGzRP0U4NE7EkELHMwsZY9TlDg9wkSRCAlZbw_5abdce1
-    CaaQxhTuajpnczHcAuiv-SoM3IHmrDIawzt0ysfuuwdnL7KDsE1oGnA>
-X-ME-Received: <xmr:1k4Ta49nuAFxpGXwaMh0sXXrKbbhzPi91MOEWZ0hC_Jkcbfu9fNdinczTBRWYA>
-X-ME-Proxy-Cause: dmFkZTFS2qnVtvFrbz2gEnYNW/9FdFahgXkakY4kU3y+ydv8jEsiOIkrwchPVeLIOVCQSj
-    tYJSEwmoY+WSZnveAM9zJOezqvFYZp8Dlr/QUyRE72MbdMo6xqFyifh6PK3U0LggxUJtqd
-    HRwk8cOHXcaXr1UFyAFovqgC7hNabVIQA27I6HjOJc3L/nI/Lm9cE8ajQrSph/CXDcrjE6
-    7k8H8fKgzyVigSQsOGo3mxhXxhapyMHqT9LAR1HDa/zFinWKuCqKTN2JTI5x/KRj6hVtJw
-    TZHkKVGVZfj0qr9Zl8NUJlp0pkmNYtbTX7Ht9MOqgqC93GVe+PQp/lqU35YeH6gLXvG9aK
-    YRUmngdtcIX9swB/Iy3/2RKET7RJQIvAQZmu+aETWCKb/LKtHizZvYHg8nbYWQd4qIfZqg
-    uAYw5KTj9pidiYC+jc6mC0JVAvX9lEXHNWxJ70afrLCLgMxUXTs0OBCUW4Y0eBcWfsZhZx
-    fyMYTWN+HTfEGF0UrR27nN7li/XjhP0YamV6qfckDTwJBTNKjpwb+/bLXNoC0fv/OOOctS
-    K/jA8j2liGgY6tc4XXouxY3ZX7baPGTdWhOqKYqxOFcYXmyYLHGOTPWc4NUKDvLo4LCnYH
-    DHjAfzzQqKJg90zkQyt/1WZsgp/4XC0FQSkmjd1JpYUjuidusIZBDofRnByw
-X-ME-Proxy: <xmx:1k4Ta5EawOfajchyvuJ8yZESqpkByaufJOEVqgRuisjN7FpYtMpZMw>
-    <xmx:1k4Ta4TbjCFeUS6PuUHD_BMTLOZJUlSOYIx20A9fHU6d-H8kpf5QuA>
-    <xmx:1k4Ta9AYwcOXbjcQ82nA5GOJym6wLnNhzAbb22dU6EMjoBWcyYvf_Q>
-    <xmx:1k4Ta6jvSesD_1vS0WA1YdwC4lXunjDa_yR8UgSUpJALuwJFgz4EtA>
-    <xmx:1k4Ta0VSZwOEUS2BwQu3EcCkaqlRlZ0Hs5Z4woY3idI5uqKr4QWraNKj>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 18:37:54 -0500 (EST)
-Date: Fri, 4 Dec 2026 16:37:53 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
- <mhonap@nvidia.com>, alex@shazbot.org
-Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-Message-ID: <20261204163753.4b4a9df8@shazbot.org>
-In-Reply-To: <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
-	<20261204144900.286240-3-xinmengs@nvidia.com>
-	<20261204161200.59447621@shazbot.org>
-	<DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fSrWnLov;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2125D60D11;
+	Fri,  4 Dec 2026 23:46:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861E51F00A06;
+	Fri,  4 Dec 2026 23:46:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796428004;
+	bh=TnGeyffT1ixuWLHSHRVS8VIPasXWNlBYC3jyWL20sAk=;
+	h=From:To:Cc:Subject:Date;
+	b=fSrWnLovjy1xzdYhoR84AeNNs5L40OZiufNVMdZ8VRdeSTovbQpy4tkcrx1r4UMcI
+	 GrtXnJqnIjLsKp3IlIF+0wUwKRnqbbUYnvO6jHkXxhtDEdJVms1ZM1srR7BIFdRRl0
+	 qZjXlOHRTXdgD6IBx3L6hO3REvkVPMrNQf+fIkCjfFGn8edc8HpRaHSKrc1sd2/IQS
+	 W9ZMuueWtnNOyj2irTMc8QwYtt8ru4P1lI9e7nhTCjeyitGdS/Cr3fG3s6nbrG7mSy
+	 r0xdOr7m/yRgiBYvnO1Nk7qvU3UkKwvv+BDwmxdho9ycNO+T5ChJRGkwxXfSI/xbKx
+	 H8emK7u0d+1dA==
+From: SJ Park <sj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <davidgow@davidgow.net>,
+	damon@lists.linux.dev,
+	kunit-dev@googlegroups.com,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH v3 0/3] mm/damon: treat DAMOS core filters as a primary target selection method
+Date: Fri,  4 Dec 2026 15:46:32 -0800
+Message-ID: <20261204234637.93274-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: E6BB718000F
-X-Stat-Signature: efydy9e5ykgudgtifurge85o8776kpnx
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796427486-61554
-X-HE-Meta: U2FsdGVkX1936oH2gMAnmLwcmT91vg7vpEgUWc50xJW5XTr/Qv091lDG4SoqPJ0VgQ1UV2jyvVpes7emfK9zi4okEnSiIfeVVrXwITaXuIExiBpmGdKH0oKhuLLGUxpWRVZLEVQYOSMXMv2fbtzLC4sGJBek6W85fEEsJRZOl9x/kCb6L/eSjMuuisS/k89fHKOuZ+2VLCecgZeoTJdYG1aygk8GeItgvVXKRIjOZwRTFd0D49w0xKKfMor5dqdpftH2ISVKnWaRarI6Qv+nT54O520GqeNzybPgHlxp2fT5tqHsrREaBkXamkmMWEeY7pLJbz+hL5QMFgB0h+CjIqAB8+MqumCDwHs1J7wpHKVtk209sqISulSgU2k8WZoI/+eE+7o3SiOPYgOMGtlmlkp1CRPOnyCyPJTe1vvQzYZHyH9aeR/Tr6hARUhyzC9flVcAKl7JQ9qeSqFUv2UOW9Vd/SgKwDHZyVkSrkFSXgVKvKKSUKknCgQ2FjCUUjjF2k6O1KuTpxYtZon82y4z7TWi/orTKLRjO0p+E3UrOjH8iCcUTflu1LU4PLhhZ8S3DTSTrSGfpqf0oIGcWBQVfqdtip0wHjPTAIkhrBZMNlf4MGRsEqkJOdQScm7D0o9/ieIzKQ/0X61svOGJJSw6l14Y8ee6mqLSMN3Jv2MmKCqaHDoOthCbPM/JWyedEIZVY1mZGU07nuHupl3kZQh7WLr+WUIqh6C6ffMEnHSE5e28TEa7qoTudv1RQmYzbfzY2DSisE8T5IPAaZs2DQjJAFx5iLMTW7H6HgLU1boa7Pbht2oYy7bDxlE9r3NoamdjHA9nxR+3bJh5wMd168juXew0hQI2BejmV7k4Xq5Wv8L4NcFqRwxiorwFoSkiRfM/NMZjsQajEagNIa3+MgC4uoA/rrCiEHIIyQcuyPiVPp2XENUdI5Q0s/GYD8VgUK6L8sfWlpwnc2WiK0h4trE
- uuU6xBTn
- 8C4C0I3zRUWp698yMOzoxyhX3u28fnKKq56bB1MtYgfzEUSNk6v6l8fCZMMTCZgHfNhztGSOlLvCNwEvhVPB8mtID6H5M7kBXWNBoTc9JtOvU/eyz339Klxb7NGqE3pfta9oV1glv8plsGVHI022mOM8zDjSel5q6G9kxNHfN9h4UUM3hl3ZPCkY4dEbADOLzQ7I2FGIN/rlSDV0voYH6eHzcHYvXMpTct1f5XEP+b6S6BewPdpSKcZcNja1qV1wKEp/7wInwMyy7SPY8ZYExvgVGYTlBrNa0zGwL3WzTFI2LHok2iUXQQkxdgnUnse6X2Y+nyl5Mp5FwuVrveDLz+fLdxz/GlaTW04NhcKofxwl5Lpg2KADpnAkh2Ufl+bv6PIET7bQUVWwpZclxP9V37pY1PwwkHFlrVJ5AiRf2jIhHtEDEYMxV+NjgQCdPXLPwbG6XcZiSoXKdjGejrU/w+FyFmB9JP1CYBh0opwWQ4QBhaNNtKxxbLGY6Zf7sl6yCyTFklZghV5IfnAb+nJD1IgCX46s7gh8uJ0snuVzy380SFG7tsMLv8XD77Fmeb2HuPVb9ahDFCseAj2sUTTx3y9KrvlLOa1VXF3JQaiivfTBrRPBB0haRkRU8ZeWYHo/Bf+FHkskJNctFVQk=
+X-Rspamd-Queue-Id: A62A14000F
+X-Stat-Signature: so6azpka5j8y9uh1f8qymr7wurbxn1o8
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796428005-426969
+X-HE-Meta: U2FsdGVkX1+CP2pPZwTsl09qqNDgYf6OrmaxOWcKiv1MDbNPP6QFiQe/XMpHg+90m+N4cIxlQI+cCvZqFWqwGBAU2wfzKR1FSG4b6xpGyT+IiM8YeB8CKh3hQtL95d1R25ylgcNtq3ArD6e4PcCkdYR+c4a8mR+RWos1DBA12I1h3L4jfLN/ckXXluBFBVbQyqYtkIhvSOv132Q8eAFGakVnUoGu6QjvNu55LCxvEhc0JbNir/FfYxX4XfZ1luciqelm6LRyKIW4y3dI+GcaCB50gnh9kcwQPTIioN2XYNVChsGR7Go7sMIaj5TIzE1UPSfCJkrMS9GOXYX0HryeQ8euwxjIpVmlve7pUCt3h1AE9JzxPgz95pBo3ccSsCQKqgS68OSzfwrehXHwSl+v9u6OL4LdLWZIoEkZ3tOGJ8XXHqqavdFIx69WsAB6Z/xCMy/Lv4fbXnl/Dj2ZZDy/M3X6XmjqpO0xj00WWVjFEwUShdGVjmzTHQlNkYydT0EVyHedOhitQNLRQovI4CaAPgVy4GhsOuKIeoOlvvMIisgQtOC454fnXnEjrpgym8gkKJao1EKV6waH2NpAy0vw2TeyAfFg86k8JqJaEpK4y3XWiMlnbY2W5xZTRt9A52yo10a+A+8FPi5CVDHmClkH7ElwpBpRKmtMLMMhIf19F+cPt25vUKWqqa/OjcTC0ycYacFOK1m5FCJfuo7ATd1/2A7rGpjAF0dqfFy3Puge3V2hy+Ze6S41GXL4J++vwUzjWnbVQF6rwZojx81RWyKJJ8wntAxFxPBvfikKSY1k/NO11qqplsBGKf04PGbKdY9Z0qAHExKe7PWUuyZ0OMZIaie5QEvka9eItskaJV6ZJKcwD/JsvNDtkgeaUqDNHp9pE5u3DqhtPk4faEsgEQ6XVmYsfCVJGTivl0oxvDCuAadSpEuZ0qkk+3X3hG2VAE//fM+MQBh6Jxfns6I5azz
+ hX3P0kwT
+ k5e48dPYtfILmijk9EEmzUiZTvH+cHjWpxtMI8zrxnSj6fkNmuh3q6XPzoFxpPd1UHacZx1f7E3BUwHLP0+q7Dnk5uGorrrnFWa5XeSY9te3s+qG2CS4a9FzBA+ryqDoir1BJBq4UyhLFwNaM+k32MPSbaPZnjv25CzS12nYtbjDN4nPM1eL/nLovpbWs20pJaJ9vOT2csFtIv1WlqjYdoCYPLO0HD9IR3V6AQTbjX4ynaSoTU94tesAfMbPaMTnYVq0ndwzUxVr2OOR78TUpEjmVTMA3nUQTWOp91+Wzb+htZT0+bd2+8LxuXGdxYroxCWombstwOJy0/hCu5k73/WUPLJFhkfgbMoIOda59CYTbWSvkFxlih4t3xL2LzQfgfYK0O6Eh8dC7CVmVzOieMtTIIuhwuwZsHcv7N5F/zYWqDZ7CYSj3G45OWnNGfITEvjHJ0ah/ulod7XE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -170,20 +96,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 05 Dec 2026 00:28:56 +0100
-"Danilo Krummrich" <dakr@kernel.org> wrote:
+DAMOS access pattern and core filters are treated as a primary and a
+secondary target region selection method, respectively.  DAMOS target
+regions are initially selected with the access pattern.  Later core
+filters are applied additionally when needed, in the middle of lower
+level operations.  DAMOS quota goal type eligible_mem_bp is ignoring the
+core filters.
 
-> On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
-> > Why do we require VFIO_PCI_CORE is builtin?  This is not really an
-> > acceptable requirement.  
-> 
-> This requirement does not come from the driver, but from the VFIO Rust core
-> code. It is an existing build system limitation that exists for all subsystems
-> that have Rust code in the kernel.
+Core filters are effectively applied on all places that
+damos_access_pattern is applied, except the eligible_mem_bp DAMOS quota
+goal type handling.
 
-Suggestions for where we can make a RUST_VFIO_PCI_ABSTRACTIONS Kconfig
-that depends on VFIO_PCI_CORE=y, allowing NOVA_VGPU_VFIO_PCI to depend
-on that and moving the requirement into Rust space?  Thanks,
+Promote DAMOS core filters to a primary target selection method.  Use it
+in the central high level place that the damos_access_pattern is
+handled. Split out damos_access_pattern to a function and call it
+directly from the eligible_mem_bp handling, to keep the old behavior.
 
-Alex
+Remove unit tests that were too duplicated and will fail after the
+change, via patch 1.  Make the promotion via patch 2.  Clarify the
+changed eligible_mem_bp behavior on the kernel-doc comment, via patch 3.
+
+Changes from v2
+- v2: https://lore.kernel.org/20261203150821.730276-1-sj@kernel.org
+- Test damos_access_pattern before core filters.
+- Remove redundant sz assignment in damos_apply_scheme().
+- Fixup commit message about damos_valid_target() parameters change.
+Changes from v1
+- v1: https://lore.kernel.org/20261202151518.618069-1-sj@kernel.org
+- Restore eligible_mem_bp behavior.
+- Wordsmith commit message.
+Changes from RFC v2
+- RFC v2: https://lore.kernel.org/20261201145302.91868-1-sj@kernel.org
+- Rebase to the latest mm-new.
+- Drop RFC.
+Changes from RFC
+- RFC: https://lore.kernel.org/20261130152242.90137-1-sj@kernel.org
+- Restore dasmos_test_apply_scheme_quota_sz().
+- Rebase to the latest mm-new.
+
+SJ Park (3):
+  mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
+  mm/damon/core: apply damos core filter in __damos_valid_target()
+  mm/damon/api: clarify node_eligible_mem_bp is access pattern-eligible
+
+ include/linux/damon.h       |   5 +-
+ mm/damon/core.c             |  31 +++---
+ mm/damon/tests/core-kunit.h | 210 ------------------------------------
+ 3 files changed, 22 insertions(+), 224 deletions(-)
+
+
+base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
+-- 
+2.47.3
 
