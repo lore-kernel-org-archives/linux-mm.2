@@ -1,92 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ED7B606A32D
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEAFB606A33F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 07:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WovHJqLz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xm9Gy211
 Received: by kanga.kvack.org (Postfix)
-	id C59A46B05BB; Fri,  4 Dec 2026 02:39:17 -0500 (EST)
+	id 052316B05B6; Fri,  4 Dec 2026 02:42:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C31226B05BC; Fri,  4 Dec 2026 02:39:17 -0500 (EST)
+	id 0027F6B05C1; Fri,  4 Dec 2026 02:42:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B6E896B05BD; Fri,  4 Dec 2026 02:39:17 -0500 (EST)
+	id E5FD76B05C2; Fri,  4 Dec 2026 02:42:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B4076B05BB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:39:17 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 346B8160207
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:39:12 +0000 (UTC)
-X-FDA: 85505499744.28.D13AFCC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 952551C0003
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:39:10 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WovHJqLz;
-	spf=pass (imf20.hostedemail.com: domain of snitzer@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=snitzer@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C745D6B05B6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 02:42:10 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5CEC4140258
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:42:10 +0000 (UTC)
+X-FDA: 85505507220.11.272E151
+Received: from mta1.migadu.com (out-151.mta1.migadu.com [95.215.58.151])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 5B664140002
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:42:08 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Xm9Gy211;
+	spf=pass (imf09.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.151 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796369950;
-	b=JB2ylQ+HF9WYwoWzQz3dllN3O3NuuB201g0spzTre/umIq6XnOApzi69/Dp9yM7AzbTVUB
-	ziCu6OJf3t7lSKAuvspookIWSmPcsF0m5u8tGwm+fFTB7Vw+B/yWYKmmxB+QAs+EOvJ0lC
-	YuVPejoCwLNFX8aaLYGaZLuasB9l5T8=
+	t=1796370128;
+	b=fib1/MPLMfMqw31AI2IZ/cOLZozvRKt10TNftCdTnpBK0idSb1c+u7i6eKqQJuejYH9LmP
+	vyNp4Sq6e7kKkOLgTUROm3F8J8VGWqjLNUIpEVZhJn+bBVcbT83maAmqFid0ktv/yfQX3G
+	lPjmAf5uU70JGitFgvZLNSfCIp7WtVk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796369950;
+	s=arc-20220608; t=1796370128;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:content-type:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=88r+nWMv6Yt2u4g4ZMA6qvUl6UlqwggOlZQRZju3Qnk=;
-	b=koy0RM0PmS1N7e9v1EWcPCmCLhTMXEP+O2KVIpnoR6csqsa0nPpHckayOihYREkrvrLV+1
-	Pjq676STR065nNQvvAGaUsdGX5FHBHQv8WGkqnWkAVrlxFBzPvbNveLjPI5Ht60CoS3Mth
-	lr1vMyCcwboXjxii0E3t8pmjG+u+L1E=
+	 in-reply-to:in-reply-to:references:dkim-signature;
+	bh=Vrg9/QwS7CJwPYKrHVKYtqYe6wm1glqP/mylrHYtgfE=;
+	b=n0qBf7v/1I7OKG8P/luvoj3K27E6K3hDQ1Peh5xFnLp19YD+VFnbhcM4Dk9/OX2tHTR5JA
+	czkiFXGERag7WeQg3H2FaJTpSDg9YWCU3LbyjDcMyDLpduKSDi0cJLroKSvOKbq43nLXxP
+	d8KS6T1DZlfQXSWBFJlp6M9dKVpEKgE=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WovHJqLz;
-	spf=pass (imf20.hostedemail.com: domain of snitzer@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=snitzer@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E5D1C45819;
-	Fri,  4 Dec 2026 07:39:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89E221F00936;
-	Fri,  4 Dec 2026 07:39:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369949;
-	bh=88r+nWMv6Yt2u4g4ZMA6qvUl6UlqwggOlZQRZju3Qnk=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=WovHJqLz3tMynS+ZHxXM+MCLD6PZy9cYJej+OZ13+JXGBHFzShMYsTML9PHAgS3HR
-	 +wFde2kx8vwrluiY/0lwJibSkeYgXVy3vBEwaJDRyPUJbLouG6C/VmGgVUAkpaXp2w
-	 pUZ2Tf6nVNib/RJ2WpNPiIE5bPy5MkJLaQQf9N4ysXB7j6krvLhVw5v+bg9ZzQaajB
-	 40wUrTyOljdxBk6H3Jvh8UBVP1L9UxCVLnep6owJSpfLvj4743S1fz3ZxkCaimmSk1
-	 Br1M4RV6oedpitZhY2wNYyEY+8Vl/B4xqRvS0kmRO+KO4W3xJl1L9fpHqGkVmUCv67
-	 kmcf/CCfVyuew==
-From: Mike Snitzer <snitzer@kernel.org>
-To: Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-mm@kvack.org,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH v13 7/7] NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD syncs
-Date: Fri,  4 Dec 2026 02:38:56 -0500
-Message-ID: <6d449a5fa8ed7d1ed8bb997383ff8fae040e448b.1796367526.git.snitzer@kernel.org>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <cover.1796367526.git.snitzer@kernel.org>
-References: <cover.1796367526.git.snitzer@kernel.org>
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Xm9Gy211;
+	spf=pass (imf09.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.151 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=0IyJxmWrGXsJYBtn51vQievnvlfZbVrQOCmpGBJp5h4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796370126; v=1; x=1796974926;
+ b=Xm9Gy211ImoNceKGz8fZga5pEAlJqwjagawNHlfVF4BL7vRPcP17nzj5JM/JEN5GtO56LyrP
+ nGlqqUDeXCJwmSiHfjI6RH27aNqRZ/XlYB98tNMoNx7t0Ai5f6X0CBbWuonkAV/o9dbmi5ZADfz
+ W5tnB5bu9ZyyklqYzULv3ILg=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id b98425db5bd32279;
+	Fri, 04 Dec 2026 07:42:06 +0000
+X-Mizu-Trace-ID: b98425db5bd32279
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 04 Dec 2026 07:42:07 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: hppiscas@163.com
+CC: bsegall@google.com, colyli@fygo.io, david@kernel.org,
+ dietmar.eggemann@arm.com, juri.lelli@redhat.com, kees@kernel.org,
+ kent.overstreet@linux.dev, kprateek.nayak@amd.com, liam@infradead.org,
+ linux-bcache@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, mgorman@suse.de, mhocko@suse.com, mingo@redhat.com,
+ peterz@infradead.org, rostedt@goodmis.org, rppt@kernel.org,
+ vbabka@kernel.org, vincent.guittot@linaro.org, vschneid@redhat.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_fork=3A_use_IS=5FENABLED=28CONFIG?=
+ =?US-ASCII?Q?=5FBCACHE=29_when_initializing_sequential=5Fio?=
+In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
+Message-ID: <1E3AAF9F-466E-46FA-9155-C885BBB81775@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 4hbmtmsc8u6yhqd1orqjrmnskzx9hb3w
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 5B664140002
 X-Rspam-User:
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: eaasohqeodieie3zruahq3wsakathzfg
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 952551C0003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796369950-826863
-X-HE-Meta: U2FsdGVkX1+0k+cdRftIHxieAY6WFR6SusnhCwDHzyKvMglKyoUWeChJKFodNaVhdDGxc7Z9F2RB/Cr7bUsQBEZ2BU4EW2AyFtJA6VhQya4RgRnDUYF43kyrxZ1Oxsm6kkBSg47+gs9v0HiMmdNSCbk81A4aJYuWA5Kn4/99vpbisQ2Gqh8UEBYwsdpY2VMQto/gUesf3zH/Dz83OprKdO18ExqbI6j5ytkkvmFjhymLhCz6BSQnwJdH2+6yz4nEdYt9JvxOXeD45lTWNe31e0cowc0b3obc5Ut6FRnWQAa+HwFEFjZZEpl/mVs7yTBtpzm6n0a0thIJdBEn3siqAnEu8/tR/PbVp3ZuO5vzEz3fOHt5ZLZx0dS8qkdLERO/ny039UGrXgUIn2vZtmfvoj7wAA/sqzClsm8aU8NciF3cT4aF2mxhj/HTUIby5P6Yg0m4lga/E0V/QZ3o3ZsnNqiLB6CgS4ELY2SW2yh5predEg2rzuTBrXJX/rrteVcd9ZSB+XpuyuHS4W/H5EEa/WaBi58+dCwdBLhyY/EDh6qunbaxRNcrcIQ1Apgu44SWBaFe2OwiYY9rNMm/9F56LnJQZUAHtk2k1ZTbvFpkK9rYM+P+dsg9lSonwS9FhIZ/IB7eGVGVvdg44IeOln+K/9eNDPBTjJNjx+Y1w5SaBZn5zcewwuallGsN6YCMj9bR+WOqr8jXeE9FKjk8pQU6CJk0AHoNF+L/tSZc22Kp9fAymL19lUsdrMnUNHYOkkY6SW+tqYLncMlIAhFZlgIEwzk+KUqQKtRRj9ymY5UwUpznFPHV+Y9xErvqgcxCpak7LjXe5Y6M2qjVi3R0rMnDoO8AsX2fEQwsCrqHydGM8CcR4oDuDgFaemrqcFPHfVWsqQvfF8QRjnCy0elei9nVniMrEuQCX9c4oB5aVsGU4cm1f/4vZNaSLrhFcdyXU1MluJHtZ9FgVEDx+h3F6DK
- FbWw5CAj
- /0qgx6pTm4AU3seQELuu3zaCUGUqkJgnO5uydOWotN6VSfMmxNF+utrrkr+jFF77BrJmMaqEeHDFprh4RCQ6ISzp1d/6e7I8DQmgzm8BA2MfG2253TRlJ1BuPIOM7duVS5DG8olB5HCufpN5fVkUZo5N5TSCxvGXAwstK32Mspwg+E0CWsfYjbBu3eWDReZ6mY/mRpMKB1YsHi0pGXBMW+aFdTcxCqJ8kevwP6OuxHe9vGRjaUtuoftv+qF7UCH7Tt947kmrsQDlgBDUS2Jwm7bnHuHw1O2XxrO1p1TGON2jXkQ8h0COwY2nqGNf/Dz5sgXo4tsd+PMn09OIs7ys/d1z/aP0RTBgXBf4aTAguan/jF1uwXTLZK2EuIvuHeaj+JNd76F2iuZBPFuVMzIweEsxQtQymqW/yEcAGqIYnhEzHx0jtevjXavCHBoTA6kAimmBEShgG+MmViaSxls561N2AnBTalNuO0AzIe8nJbAbJrZM=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796370128-445929
+X-HE-Meta: U2FsdGVkX18uhtVE7NSs51iD1jNIL7snrMCrF8dARyGgnZo4NYjlzq1ak6zzI90DLxE1Xbimg8rNn6vkAuq8aGHtlVYORIo9LUvqQz0y/1doRCCwb5j6z03EEFUkV1pG8bhpRpqdtOhY+/j9SLoEnDuwoLmARoUBOQFM/NxmBv3y/p5o27N+un/4+jR6YLmeZxR5Keo1jUd17jV4LQKCqNXc1lFak/jYiQMtSkRVWs29xD9vHbxEp8MA/WwIRlay2D479FnXQZzVLqBCNwHwjOvGoE/uTkLSCasi5NjlZNAmlBRJUEoi2Q4u9uCIipADG/pu1hrCU2zy5NoOPPwjcIOsbeVi5DIB4kzBhCTGJihP1SzzYrOmEO5XIDSKFgLFUqENxI6UDtRVH/bdhf5e0Mo4GxEUOYmZc3rwOh7F39WgSs65S67euamhCwcZkvqKgohthyLSONtZbUzWr/vshnt7xtz+22SzVg7HI9pdrWwHCnw42aMdqVgoer3AOuwY/dbFHQW0sKZ/Hy7wIaQm10briSXmQyBmDmmLCSUVy4+EmqOCbo3Ss6TVMj5AiZF8XEsXq3Yi5xT713vWTK2rPdeHAiNnTbtP5/40dfyucJpStkch+DChx9C4v0K9klTC3BuBCd5cCc9Fj20aQWW3chQv2J6bGU4bsdCiuPXk30SnFT8AShTn1xuzPn8sJSREsSVXLwStCfMBLVRKfiAYw7br2r6fOAwREPRoyWtoZ+8tS2l9L3aqZT+FbjdmCACuSJK/RcLNOgUqL0nSVJ3nyLLRJfthP/0As7f0Q/y4XALbrrdetUlvQj2FIrJQnFBwTO8UFBkVw/ovdw2MQ6fLlVdJp2DBNkKqpIXt3hCVwlSGfId7UJqtErtCCICixwXupmjatn2RoMGavZDp4Oa4YE7yL/FdEfhbSPHocS5arAN/0t5zKexwneCmIZz9EtIEsi33MSS5ovX+VIZi+YJ
+ D2rfFfP0
+ W8jx0unigDqRa9paByvTU8OKvbzPiXRGeXLLlWyUAdM0NjsVvgT/FfA4nQ+Lxb475JIAe7hQv25kz7aIcQtIaKLaFH0gk4mxCon2a/eg/uzIAnaT1sk2S/snsSsEObov2iElqDtKN+Wa/xtkUzGXT7Dw2bcFP1HtLPCB3opIAom3f7f3ZkfT2SnR05qqZZrr+l1g4X3DBKd8dexYF89Oj02plOdiwZb4UTtdFq++X96e965FwZNzmQWc62jxCx2NjGYd+nNe7b18Z8UVzLZg2ab8W4JU3lTqCW1yHbzEl5Y87MX/hiUQD2gt/hLLseluUAfVwsCP/GvaULGHViyz/QHL54EUgwALMaGo4GR0zICWwy7RNsZ4RjeY2zjN/7q3Kc19gSFGO8F1KYwyBqJQvkwcqo1J1j9pVSzIu3gA3Yms3fHuVFfjF8DxLlTTE2vd/gJMU4U94QNiVVOIpylSuZ9kJe15/XWkvEWFRz3Kav93bOJZOF9Gae4KCs5Ozt2U8+WSSOpHjTBuA8Q6QtYAUYaBxbjVoVANYln6lbkqtuKHG9zRvoQTTu8XA2lV9JlB1YdpCD4u0ZZ86dzuqbeF6JcYZOECcvXw+hMS4/VxaYcDC4ho=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,79 +98,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-NFSD splits a misaligned direct-mode WRITE into a direct middle and
-buffered DONTCACHE ends.  Each end covers its first or last unit, the
-smallest folio the mapping allows, only partially.  The other WRITEs
-that cover the rest of that unit share it.  The page cache keeps such a
-unit until a write completes it, and the write that completes it marks
-it dropbehind.
+On 4 December 2026 02:28:03 GMT, Pengpeng Hou <hppiscas@163.com> wrote:
+>When bcache is modular, fork copies the parent's sequential I/O counters
+>but skips the code that resets them for the child. On a miss in the
+>recent-I/O table, bcache folds the inherited count into the average
+>before updating the current count. The average is used to decide whether
+>to bypass the cache.
+>
+>Reset both counters for modular bcache as well as for built-in bcache.
+>Leave the bypass algorithm unchanged.
+>
+>The issue was found by our static-analysis tool and manually reviewed.
+>
+>Fixes: cafe56359144 ("bcache: A block layer cache")
 
-For a split WRITE that the client sends as FILE_SYNC or DATA_SYNC, NFSD
-takes IOCB_DSYNC off each segment and runs one vfs_fsync_range() over
-the whole WRITE.  Without IOCB_DSYNC, each buffered segment kicks
-DONTCACHE writeback, for folios that NFSD's own sync is about to write.
-Set IOCB_DONTCACHE_NOKICK on the segments of such a WRITE.
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
-Describe in nfsd-io-modes.rst how the shared pages are kept and
-dropped.
 
-Signed-off-by: Mike Snitzer <snitzer@kernel.org>
----
- Documentation/filesystems/nfs/nfsd-io-modes.rst | 16 ++++++++++++++++
- fs/nfsd/vfs.c                                   |  5 ++++-
- 2 files changed, 20 insertions(+), 1 deletion(-)
+>Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+>---
+>The original patch was prepared with Gemini. Codex assisted with this
+>review and revision (Assisted-by: gpt 5).
+>Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
+>runtime or hardware test was performed.
+>
+> kernel/fork.c | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
+>
+>diff --git a/kernel/fork.c b/kernel/fork.c
+>index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
+>--- a/kernel/fork.c
+>+++ b/kernel/fork.c
+>@@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
+> 	p->blocked_on = NULL; /* not blocked yet */
+> 	p->blocked_donor = NULL; /* nobody is boosting p yet */
+> 
+>-#ifdef CONFIG_BCACHE
+>+#if IS_ENABLED(CONFIG_BCACHE)
+> 	p->sequential_io	= 0;
+> 	p->sequential_io_avg	= 0;
+> #endif
+>
+>base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+>
+>
+>
 
-diff --git a/Documentation/filesystems/nfs/nfsd-io-modes.rst b/Documentation/filesystems/nfs/nfsd-io-modes.rst
-index 28235eceb0c7d..b59fa6e3fd44a 100644
---- a/Documentation/filesystems/nfs/nfsd-io-modes.rst
-+++ b/Documentation/filesystems/nfs/nfsd-io-modes.rst
-@@ -197,6 +197,22 @@ Misaligned WRITE:
-     above. Set it to N for a workload that reads back or rewrites what
-     it just wrote.
- 
-+    The page holding a start or end segment is shared with the other
-+    WRITEs that cover the rest of the page, which may arrive before,
-+    after or at the same time, from any client. So that the later WRITEs
-+    to such a page do not have to read it back from disk, the page cache
-+    keeps a page that a DONTCACHE write covers only partially until a
-+    write completes it, and drops it once it is written back. A page
-+    that no other WRITE completes stays cached until it is reclaimed.
-+    The first and last pages of a WRITE that is not split are handled
-+    the same way. A split FILE_SYNC or DATA_SYNC WRITE does not kick
-+    DONTCACHE writeback for its buffered segments: its own sync writes
-+    them back.
-+
-+    None of this applies when the start and end segments are normal
-+    buffered IO, or for a filesystem that does not use iomap for
-+    buffered writes.
-+
- Tracing:
-     The nfsd_read_direct trace event marks a READ that NFSD issues as
-     O_DIRECT. It records the offset and length the client requested.
-diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index a990c76dce0fc..67f4d3c7faaff 100644
---- a/fs/nfsd/vfs.c
-+++ b/fs/nfsd/vfs.c
-@@ -1556,7 +1556,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	 * Sync a split WRITE once, after its last segment, instead of after
- 	 * each segment that carries IOCB_DSYNC. A single segment keeps the
- 	 * flag so a direct overwrite can complete with FUA instead of a cache
--	 * flush.
-+	 * flush. The sync writes back the buffered DONTCACHE segments, so
-+	 * they do not kick DONTCACHE writeback.
- 	 */
- 	sync_flags = kiocb->ki_flags & (IOCB_DSYNC | IOCB_SYNC);
- 	if (nsegs == 1)
-@@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	*cnt = 0;
- 	for (i = 0; i < nsegs; i++) {
- 		kiocb->ki_flags = segments[i].flags & ~sync_flags;
-+		if (sync_flags)
-+			kiocb->ki_flags |= IOCB_DONTCACHE_NOKICK;
- 		trace_nfsd_write_direct(rqstp, fhp, kiocb->ki_pos,
- 					segments[i].iter.count,
- 					kiocb->ki_flags);
--- 
-2.52.0
-
+--- Thanks!
 
