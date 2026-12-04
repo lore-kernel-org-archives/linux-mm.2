@@ -1,101 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF9A6606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F011D606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 22:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=he/5dFZg
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kUa+csZJ
 Received: by kanga.kvack.org (Postfix)
-	id D12C56B05B7; Fri,  4 Dec 2026 17:40:54 -0500 (EST)
+	id E75BC6B00EF; Fri,  4 Dec 2026 17:42:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CEA456B05B8; Fri,  4 Dec 2026 17:40:54 -0500 (EST)
+	id E25A56B05B1; Fri,  4 Dec 2026 17:42:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BDBE76B05B9; Fri,  4 Dec 2026 17:40:54 -0500 (EST)
+	id D63266B05B9; Fri,  4 Dec 2026 17:42:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 417156B05B7
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:40:54 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A320E1A023C
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:40:53 +0000 (UTC)
-X-FDA: 85507771986.18.1E60996
-Received: from mta1.migadu.com (out-87.mta1.migadu.com [95.215.58.87])
-	by imf05.hostedemail.com (Postfix) with ESMTP id ABD6E10000B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:40:51 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="he/5dFZg";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.87 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 9A5446B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 17:42:05 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2CBAC4030C
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:42:05 +0000 (UTC)
+X-FDA: 85507775010.15.28C32E7
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 58F351C0004
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:42:02 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=kUa+csZJ;
+	spf=pass (imf20.hostedemail.com: domain of m.szyprowski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.szyprowski@samsung.com;
+	dmarc=pass (policy=none) header.from=samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796424052;
-	b=XwckLySY4AK87IyyYGt7Xzsq0geLl1c6wsmcMSCs+Ig2nQ+Im+7G7ki1A3FTEVeLnN2SV1
-	vFzA3DCmdB2r9p+04GitP6dM71X/yWesRKTxAAsImXu7/VTyXqJqs5TqEzw98Yvh7srWx8
-	A7Z6BKhnXhVwjPZuQPpTl+CYZaRTg1g=
+	t=1796424123;
+	b=cQuHkXwGJeb72827zT5qUE5ri1ez9qd8vxocE4oLovD5iwZdBYrTWICM1Wf5H/YHxinVjH
+	Yvp3LjXfnFIPOg5EAOOjNZZqadzdcFNmtZ3Iaw5xvocroAErww3Rp8/O473us9WXoJ/h/H
+	pAgP1gIdXMnqAx7ocqJbbLWJj7O8X+A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796424052;
+	s=arc-20220608; t=1796424123;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8UGfdkysyyU3mbA2RdXtwN1hR633cIPXs0CtkBL38hk=;
-	b=LOe9tY7tfRL1wn/VCYveBGhzj4ZafJb2JWfwXG5Uv1Ir8BWcd6WG7nnazuX+4FBv1CjqsK
-	tSoHfrvB9I1DK2t8eFMXQm9yA1977cH2P3FQ2+fDqKOXBDCpIQZe58MgbdrKMebl6ZmVPe
-	xayp2ButS+2/J2P0UFWvvV7lSn4Yb/U=
+	bh=zhsjFXFgnu+JGWEnjLWW/w1Pt3jDW0zIfy3In8c0rug=;
+	b=2seYzFo7XGtFwomG1AXllrwPZRSR5/OTeGx9/9VJ72kGC+isdbyFPhUvT/dL/GQFiwdy75
+	J2lb4UxI2Gg++deqE5NgEyfSmR1j98Ick1ItHYZY1VF5XnS2xl6rWJU5hxbHEqlyTL5nIz
+	xmXXdcLbmXVzuacwcMiYIDE3U2SNg0Q=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="he/5dFZg";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf05.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.87 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=yS/8X5nq7YoVBwEneL2zbVnVE0WXMlyPzeGhxVJc4Tw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796424050; v=1; x=1797028850;
- b=he/5dFZgfWoJ6YLT72dQrlGeuPTP3aBWInCZ2E3xSzajAdBjr6QhLTHwEEUInxkFEqvntPX1
- jfUfB/D5eBL/PNm66tz/GvUoy29uKP+nsbecy3dFXA0Tejm3u8yk3/MBguf6+6hkUNKZ5SSlaVP
- pGhIhBpg3rKHlAIyZ74d2WOM=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 237bbfc479ac3414;
-	Fri, 04 Dec 2026 22:40:33 +0000
-X-Mizu-Trace-ID: 237bbfc479ac3414
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Dennis Zhou <dennis@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Christoph Lameter <cl@gentwo.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Meta kernel team <kernel-team@meta.com>
-Subject: [PATCH 2/2] percpu_ref: defer the release function when the last put is in NMI
-Date: Fri,  4 Dec 2026 14:40:16 -0800
-Message-ID: <20261204224016.325944-3-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261204224016.325944-1-shakeel.butt@linux.dev>
-References: <20261204224016.325944-1-shakeel.butt@linux.dev>
+	imf20.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=kUa+csZJ;
+	spf=pass (imf20.hostedemail.com: domain of m.szyprowski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.szyprowski@samsung.com;
+	dmarc=pass (policy=none) header.from=samsung.com
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261204224159euoutp0248b69258999a6b16d5dcaeef565b1940~uLjgfdwIT0946209462euoutp02O
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 22:41:59 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261204224159euoutp0248b69258999a6b16d5dcaeef565b1940~uLjgfdwIT0946209462euoutp02O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796424119;
+	bh=zhsjFXFgnu+JGWEnjLWW/w1Pt3jDW0zIfy3In8c0rug=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=kUa+csZJp7CLopAw1yziE7ZvisL1Z1NIqa1cFlHo5gML5aUcpnvKvK+/xTM7c9wih
+	 GH+TWe7Dg3A86tCFctEgbRLH6AMOIJ6sgVcvRflpQsNGyFCLcK6E0a+SQF8T4s+Qyp
+	 nKDsXbX4KpfGU5nz9aLQfpiGdLes2mLIGvBrYNAU=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204224159eucas1p2f0808bfb9b92a70c0bf5d720358eddba~uLjf8T6301296512965eucas1p2I;
+	Fri,  4 Dec 2026 22:41:59 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204224158eusmtip2d5c0f408064fc5eef7d9176dd05f78f6~uLjfUibWe1137911379eusmtip2W;
+	Fri,  4 Dec 2026 22:41:58 +0000 (GMT)
+Message-ID: <8e314075-b032-4956-9f6a-7338178d6242@samsung.com>
+Date: Fri, 4 Dec 2026 23:41:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [REGRESSION] of: reserved_mem: allocate and map the
+ reserved_mem array early
+To: "Padhi, Beleswar" <b-padhi@ti.com>
+Cc: linux-mm@kvack.org, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, rppt@kernel.org, Rob Herring
+	<robh@kernel.org>, saravanak@kernel.org,
+	oreoluwa.babatunde@oss.qualcomm.com, chenwandun1@gmail.com,
+	akpm@linux-foundation.org, regressions@lists.linux.dev, Nishanth Menon
+	<nm@ti.com>
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <b6c27681-f4c5-491a-82c0-7475e256f881@ti.com>
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-CMS-MailID: 20261204224159eucas1p2f0808bfb9b92a70c0bf5d720358eddba
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261203193005eucas1p1ecfa9dac4a598a7231bd575954f5bfda
+X-EPHeader: CA
+X-CMS-RootMailID: 20261203193005eucas1p1ecfa9dac4a598a7231bd575954f5bfda
+References: <CGME20261203193005eucas1p1ecfa9dac4a598a7231bd575954f5bfda@eucas1p1.samsung.com>
+	<b6c27681-f4c5-491a-82c0-7475e256f881@ti.com>
+X-Stat-Signature: ee5eqcpxmetiqcyh7sxu4eaiaqykkh7p
 X-Rspam-User:
-X-Stat-Signature: g4g9ke4k5exk8z9dxs8qtaiehbqghpje
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: ABD6E10000B
-X-HE-Tag: 1796424051-8965
-X-HE-Meta: U2FsdGVkX1+gYLdphQ4E0HQ6HWmytzQHLwXOroYkdlcEiQq58MRibojX5KQUAu4bLLK4WAWr+4iwhUQeScABcsXe3yX1muEumPIHbDqoPnvn3g+0UPrG3cxHkECcSVuouLCaSH2Loi54ruxBzJYGsui01aYuEY6ZxyStb7ITwfqRJjdvtxFcFEHAXag1Wl8Jl956evlPl1RhjtiFoazMrdsE2xM/SMXnWtgUGpbBuhgCpyTHLiNwzcshKdWiXF77t8FmsiD+xNM0dESffKgQaqOCrLaaVEQ2KZ0Gx3kfHAx7JuGa3Q4jOvAE7nJBmhkm1lTQUu4gbVSz/JDLxUQukamYRNIFtU0jgKYRoTfA1xV3aSVOVpTgSvVvATn1WOGHwKzq2lfJi7qEW9djNNEbLZIzR1yCmbAQqhNceFcpCuiG6ui/CqG3ZJc6RBsNb8LChxIpeCe4vKHboRzs+KiLQkXi15KIQo3RP3hn7UnV6LzTxioAklSEBqNfMpX4ZEBFBhrFsXF/rnjs0/9Geq7uv0f3HRGqArVIs6K6qocbbinOrqp6IcwvWfD67TKUBJKiUEBCnmoq470yWLFLA6sPYXLGHB4gXr+MUTtfcsvl7yUy6B/U0PvDQE/DdlUCIDBFmTtV7Knu8p0rwM7B6cxbvAo9hXg/6wpbnexaHyTa/aR9oWO3KPmql9MlwfG9E10XYtilZ8T7L100XlBRjqnxDTne5aWZPn25JIYzccXsV4YY6blMpUKlU18M+oywCTEyoJBdrfCMfZfIIrfNGQxxgXlUv5sBEaoxIFc4CXuSWVJuDaRDyMM48sSbpBCdWdB5duPLTbFeFeFXDT1HVr6CSN0xdpTR0IDoh3UI87sN7S9BEMeWQpYTR/4JQ+03LAcMryG94MSBm3Cjy7o4qX5Yq5PjqXYxFeikjaFL2aNKDuEVc4u6PJLH4Nxgc3K8ZU+sih/G6tNjdcMSVrqOy9S
- UhM3iZdq
- 33i9UDCGS5TgRJ87uFRL1m+7Iu9EaKmB38KTk59GpupnRPWXLCq2lh3NANIeKQv2QJu35I6JntDWiRf9pmQqZRTsFmvHkopNMpV/h1KWwh+/ODPn5V5kBo3GrKSayl0eC0NAJtDd/cBvZOUnsguH2xQ40rj5sAyQqChreCtlcvTiXBNdcnydil/k3oy1NCGrKllgdZnCwBp7AZIZq9mOI9ZbWq2JF+qSY9jAgFlUdH2At6bJkTrptDuHvMIjvdn9306G7I368++NJT1sKL0cBuAWREaGyN+9/hZ9hNA7daVmmXtoCjmTeY2nWaaQWVVuSJX2g359wC1rW28WHOsHFXyxFiV/DDvUeoETo55TZPG1Nki8GVi4dnEoZtVjedZ4l++pvutJjap+m+N1Z4YpUmiE2cVD365ad+ve2sCEFq2oLwPvGBtoVx7QrQZyKtPIgAo1mGJAT6HyKS08Tu/IVxHp6h4vCs5z6aWKuifad+kORHvRjq+XiTBeFDB1jfVCxRukE
+X-Rspamd-Queue-Id: 58F351C0004
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796424122-862901
+X-HE-Meta: U2FsdGVkX18wtVWqGW91i7w4MeiuSxFmkdAPLjS+SeONe0ZTHc2Kafd9h+hny4sS2aKc6xN9vRnsbvwdar2HXAOZ0HDPkM6+WWEVWca01g9YN59ZIiMC9ldVuFZ0Y8fGtAtJMzWQGPJVw8g3BvvaBPzf1l26BR5bOlV0uFPuFEDnygck7cbc6VcOeGdrg0Eq/Ic2EtrR3r0XxokkT0XM5fmgTPhsMlmKLgYd0frxlykjHu0aHk3hptO2u+0LfG/2RfA0Z4NoNZ3scCEW37z03+9iK7xxy0Bh/ZsOO56Y8ew1WTD8ESevPv3w7/Aaugp7vl7QeNFObOGyOE0JQs3wgb0rNauvyOBeiJ1f4866xLf1HqNQ7RjENtfPDskYI3YSlpsBXeGC2/fEb91PrUOw4RtQVZyVO0ZyYxNYv7XdjAmuOpmzEIxvZ3n8KfoR0JFNjAPr7sJ7azdN7qlrXxTdzrvHvmi08xSNMp2E6K58CHJhjsHIkizO8TBISvLuLAltROBmboWqR34P0vlAQxJRd2rIz3cfiZGKvNOOD6+o//aPCYm1FPocH++f67USl21rPb7V4QNDju+3iObYZQ+WQ/tUShifLBIy94EsvZWM9b1mtqnIv6kqISwjtN1zubjUWDf4gF+oXklPkXQ4BfzQpR9BmqMrkSsrhSYYYRaRsyl2CTaFw1v6a1XCUEpGDxcR24tiohrFpDBq3c6Oy6lUe+poSKjCeg2rwZFJDc+w/eLm4RQQEws7x9bnoLc7t9MS+Ltdtwf6uiUxJ+Dn+yVqGFT6Qtx909Z8pL/MLjtDcOSo80lQU1mEza1HfdDnijdGq6iK5Kl3Zkddfhnuj28VKeL8BxIWeHF+buOrqvre9ELza02FINFb1CF3+rrRpd0iW3ON2Uyaxx2RRsmWbqmjmXSDB4xhIZNlpQb227T6SqMNULMOXKyeD9bcKiMGyyifs4zSatT5g9gf5ib3H77
+ S1Gxa+ya
+ 1c2GcXgUQ6XowBwO+qrmaMPfAkKFT4ge5Tsez2C/Mn/W0pyopd9aODbQxpPH5JeCww5wiNxS2+64F9L0uMnunG1AdpYXhWLKhuEzWZinfwUK6iDwaPoAYIzd5VPomX2QYNhGBELtWsOWbCdHBYn8DZHKyUTKXR9STtYHZOfogzxdzOVKXb9algK91NjplTh56G6Tqq+z7sr0gf/3Y+cYrkqZoU0qIfh8UsoYjg+rdXBiSoJO87Ffo7Q05ZPgHgxhXUJLNZsDr32roLw7VFXFLKm5HU1cb4Dja0+NnpnrWV6Bu9I2WKqUHWgy+/C3AEOhB5Pyy6X12S2xGWHuwZNB789vD4H8/lj0orcRYcecWYvi9S9auXog4uWkJmv5mY0nU2lCGTXeQJjcJmn8bCzG28AhurytWEADEUgNuKvRI/My/2t8HXbh43dtvXg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,239 +112,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The last put can happen in NMI, but release functions are not NMI safe.
-css_release() calls queue_work(). obj_cgroup_release() takes a spinlock
-and frees memory. If the NMI interrupted a holder of one of those locks
-on the same CPU, it deadlocks.
+On 03.12.2026 20:28, Padhi, Beleswar wrote:
+> After commit aa05faf815836 ("of: reserved_mem: allocate and map
+> the reserved_mem array early"), the boot has been broken on TI K2G EVM
+> boards on keystone_defconfig.
+>
+> 1. On next-20261103 the board prints nothing after "Starting kernel ..."
+> Same can be verified by fetching data from KernelCI dashboard.
+>
+> 2. With earlycon enabled (the only change on top of next-20261103), the
+> log ends here:
+>
+> ```
+> [    0.000000] Booting Linux on physical CPU 0x0
+> [    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-g1fac120bc25f (arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 23:21:13 IST 2026
+> [    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), cr=30c5387d
+> [    0.000000] CPU: div instructions available: patching division code
+> [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction cache
+> [    0.000000] OF: fdt: Machine model: Texas Instruments K2G General Purpose EVM
+> [    0.000000] earlycon: ns16550a0 MMIO32:0x0000000002530c00 (options '115200n8')
+> [    0.000000] printk: legacy bootconsole [ns16550a0] enabled
+> [    0.000000] Memory policy: Data cache writealloc
+> [    0.000000] Switching physical address space to 0x800000000
+>   <hang>
+> ```
+>
+> 3. Reverting only commit aa05faf81583 on next-20261103 makes the board
+> boot fine to userspace again:
+>
+> ```
+> [    0.000000] Booting Linux on physical CPU 0x0
+> [    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-gddae9990d91d (arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 12:04:37 IST 2026
+> [    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), cr=30c5387d
+> [    0.000000] CPU: div instructions available: patching division code
+> [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction cache
+> [    0.000000] OF: fdt: Machine model: Texas Instruments K2G General Purpose EVM
+> [    0.000000] Memory policy: Data cache writealloc
+> [    0.000000] Switching physical address space to 0x800000000
+> [    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
+> [    0.000000] Reserved memory: created CMA memory pool at 0x000000081f800000, size 8 MiB
+> [    0.000000] OF: reserved mem: initialized node dsp-common-memory@81f800000, compatible id shared-dma-pool
+> [    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff (8192 KiB) map reusable dsp-common-memory@81f800000
+> [    0.000000] Zone ranges:
+> [    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
+> [    0.000000]   Normal   empty
+> [    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
+> [    0.000000] Movable zone start for each node
+> [    0.000000] Early memory node ranges
+> [    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] Initmem setup node 0 em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] percpu: Embedded 16 pages/cpu s34252 r8192 d23092 u65536
+>
+> <...>
+> ```
+>
+> 4.The same holds on the latest tag next-20261202: reverting aa05faf81583
+> together with the two follow ups that depend on it: e4c9df05d81a ("of:
+> reserved_mem: Drop node_fixup, CMA can handle it internally again") and
+> c025fbcb8c91 ("of: reserved_mem: mark the early_memremap() array helpers
+> __init") also boots fine to userspace:
+>
+> ```
+> [    0.000000] Booting Linux on physical CPU 0x0
+> [    0.000000] Linux version 7.4.0-rc5-next-20261202-00003-g15aab7f330d7 (arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 20:47:32 IST 2026
+> [    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), cr=30c5387d
+> [    0.000000] CPU: div instructions available: patching division code
+> [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction cache
+> [    0.000000] OF: fdt: Machine model: Texas Instruments K2G General Purpose EVM
+> [    0.000000] Memory policy: Data cache writealloc
+> [    0.000000] Switching physical address space to 0x800000000
+> [    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
+> [    0.000000] Reserved memory: created CMA memory pool at 0x000000081f800000, size 8 MiB
+> [    0.000000] OF: reserved mem: initialized node dsp-common-memory@81f800000, compatible id shared-dma-pool
+> [    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff (8192 KiB) map reusable dsp-common-memory@81f800000
+> [    0.000000] Zone ranges:
+> [    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
+> [    0.000000]   Normal   empty
+> [    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
+> [    0.000000] Movable zone start for each node
+> [    0.000000] Early memory node ranges
+> [    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] Initmem setup node 0 em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] percpu: Embedded 16 pages/cpu s34636 r8192 d22708 u65536
+> <...>
+>
+> ```
+>
+> Board: TI K2G EVM (has Cortex-A15)
+> Defconfig: keystone_defconfig
+> Toolchain: Arm GNU Toolchain 12.3.Rel1
+>
+> Do you possibly have any ideas as to what is breaking in the code? Happy
+> to run any experiments or provide more info if you need any.
 
-This can happen on any architecture, for example:
 
-- A BPF tracing program in NMI drops the last reference to a removed
-  cgroup with bpf_cgroup_release().
-- free_pages_nolock() or kfree_nolock() in NMI drops the last reference
-  to the objcg of an offline memcg.
-- refill_stock() in NMI evicts a memcg stock slot that holds the last
-  reference to an offline memcg. drain_all_stock() can leave such slots
-  behind. This one doesn't happen on PREEMPT_RT, where the stocks are
-  not used in NMI.
+The key here is the "Switching physical address space to 0x800000000" line. It
+turned out that the address space switch on ARM 32bit omits updating the fixup
+PMD.
 
-When the count drops to zero in NMI, add the ref to a per-CPU list and
-call its release function from irq_work. The count is zero, so nobody
-can take a new reference in the meantime. Puts outside NMI don't
-change, and the new check only runs when the count reaches zero.
+This patch should fix this issue:
+https://lore.kernel.org/all/20261204223725.2775648-1-m.szyprowski@samsung.com/
 
-The list node shares memory with ->rcu, so struct percpu_ref_data does
-not grow. This is safe because ->rcu is only used while switching to
-atomic mode, and the switch holds a reference while it uses ->rcu.
-
-A user that can drop its last reference in NMI must wait for the
-release function before it frees, reinitializes or resurrects the ref.
-The kernel-doc now says so. css and objcg refs already work this way.
-
-Backport note: this adds a call to irq_work_queue(). SLUB selects
-IRQ_WORK since commit af92793e52c3 ("slab: Introduce kmalloc_nolock()
-and kfree_nolock()."). Older kernels can be built without IRQ_WORK, so
-backports may need to enable it.
-
-Fixes: fda01efc6160 ("bpf: Enable cgroups to be used as kptrs")
-Fixes: e8d78dbd0199 ("mm, bpf: Use memcg in try_alloc_pages().")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- include/linux/percpu-refcount.h | 36 +++++++++++++++++---
- lib/percpu-refcount.c           | 59 ++++++++++++++++++++++++++++++---
- 2 files changed, 87 insertions(+), 8 deletions(-)
-
-diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
-index c331f4b5b5c5..cf2938fa8216 100644
---- a/include/linux/percpu-refcount.h
-+++ b/include/linux/percpu-refcount.h
-@@ -51,6 +51,7 @@
- #define _LINUX_PERCPU_REFCOUNT_H
- 
- #include <linux/atomic.h>
-+#include <linux/llist.h>
- #include <linux/percpu.h>
- #include <linux/preempt.h>
- #include <linux/rcupdate.h>
-@@ -112,7 +113,16 @@ struct percpu_ref_data {
- 	percpu_ref_func_t	*confirm_switch;
- 	bool			force_atomic:1;
- 	bool			allow_reinit:1;
--	struct rcu_head		rcu;
-+	union {
-+		/* used while switching to atomic mode */
-+		struct rcu_head		rcu;
-+		/*
-+		 * Queues the release when the last put is in NMI.  The count
-+		 * can't reach zero while ->rcu is in use, because a switch
-+		 * holds a reference until its RCU callback is done with it.
-+		 */
-+		struct llist_node	nmi_release_node;
-+	};
- 	struct percpu_ref	*ref;
- };
- 
-@@ -145,6 +155,7 @@ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
- void percpu_ref_resurrect(struct percpu_ref *ref);
- void percpu_ref_reinit(struct percpu_ref *ref);
- bool percpu_ref_is_zero(struct percpu_ref *ref);
-+void __percpu_ref_release_nmi(struct percpu_ref *ref);
- 
- /**
-  * percpu_ref_kill - drop the initial ref
-@@ -368,13 +379,29 @@ static inline bool percpu_ref_tryget_live(struct percpu_ref *ref)
- 	return ret;
- }
- 
-+/*
-+ * Internal helper.  Call the release function of @ref, whose count just
-+ * dropped to zero.  Release functions are not written to run in NMI, so in
-+ * NMI the call is deferred to irq_work.
-+ */
-+static inline void __percpu_ref_release(struct percpu_ref *ref)
-+{
-+	if (unlikely(in_nmi()))
-+		__percpu_ref_release_nmi(ref);
-+	else
-+		ref->data->release(ref);
-+}
-+
- /**
-  * percpu_ref_put_many - decrement a percpu refcount
-  * @ref: percpu_ref to put
-  * @nr: number of references to put
-  *
-  * Decrement the refcount, and if 0, call the release function (which was passed
-- * to percpu_ref_init())
-+ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
-+ * runs later from irq_work.  A user that can drop the last reference in NMI
-+ * must wait for its release function before it frees, reinitializes or
-+ * resurrects @ref.
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-@@ -387,7 +414,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
- 	if (__ref_is_percpu(ref, &percpu_count))
- 		__percpu_ref_sub(ref, percpu_count, nr);
- 	else if (unlikely(atomic_long_sub_and_test(nr, &ref->data->count)))
--		ref->data->release(ref);
-+		__percpu_ref_release(ref);
- 
- 	rcu_read_unlock();
- }
-@@ -397,7 +424,8 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
-  * @ref: percpu_ref to put
-  *
-  * Decrement the refcount, and if 0, call the release function (which was passed
-- * to percpu_ref_init())
-+ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
-+ * runs later from irq_work, see percpu_ref_put_many().
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
-index 5def04e3a2c3..b12cc1568d29 100644
---- a/lib/percpu-refcount.c
-+++ b/lib/percpu-refcount.c
-@@ -3,6 +3,7 @@
- 
- #include <linux/cache.h>
- #include <linux/hash.h>
-+#include <linux/irq_work.h>
- #include <linux/kernel.h>
- #include <linux/sched.h>
- #include <linux/wait.h>
-@@ -91,7 +92,8 @@ static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
-  * to 0.  See the definitions of PERCPU_REF_INIT_* flags for flag behaviors.
-  *
-  * Note that @release must not sleep - it may potentially be called from RCU
-- * callback context by percpu_ref_kill().
-+ * callback context by percpu_ref_kill(), or from irq_work if the last
-+ * reference is dropped in NMI.
-  */
- int percpu_ref_init(struct percpu_ref *ref, percpu_ref_func_t *release,
- 		    unsigned int flags, gfp_t gfp)
-@@ -445,7 +447,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
-  * percpu_ref_is_zero - test whether a percpu refcount reached zero
-  * @ref: percpu_ref to test
-  *
-- * Returns %true if @ref reached zero.
-+ * Returns %true if @ref reached zero.  If the last reference was dropped in NMI,
-+ * this can return %true before the release function has run, see
-+ * percpu_ref_put_many().
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-@@ -476,7 +480,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_is_zero);
-  *
-  * Re-initialize @ref so that it's in the same state as when it finished
-  * percpu_ref_init() ignoring %PERCPU_REF_INIT_DEAD.  @ref must have been
-- * initialized successfully and reached 0 but not exited.
-+ * initialized successfully and reached 0 but not exited.  If the last
-+ * reference can be dropped in NMI, the release function must also have run,
-+ * see percpu_ref_put_many().
-  *
-  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
-  * this function is in progress.
-@@ -498,7 +504,8 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
-  *
-  * If @ref->release() frees @ref then the caller is responsible for
-  * guaranteeing that @ref->release() does not get called while this
-- * function is in progress.
-+ * function is in progress.  That includes a release that
-+ * percpu_ref_put_many() deferred from NMI.
-  *
-  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
-  * this function is in progress.
-@@ -521,3 +528,47 @@ void percpu_ref_resurrect(struct percpu_ref *ref)
- 	spin_unlock_irqrestore(lock, flags);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
-+
-+/*
-+ * Release functions take locks, free memory and queue work, none of which is
-+ * safe in NMI.  When the last reference is dropped in NMI, the ref is queued
-+ * here and its release function is called from irq_work on the same CPU.
-+ */
-+struct percpu_ref_nmi_release {
-+	struct llist_head	refs;
-+	struct irq_work		work;
-+};
-+
-+static void percpu_ref_nmi_release_fn(struct irq_work *work);
-+
-+static DEFINE_PER_CPU(struct percpu_ref_nmi_release, percpu_ref_nmi_release) = {
-+	.refs	= LLIST_HEAD_INIT(refs),
-+	.work	= IRQ_WORK_INIT(percpu_ref_nmi_release_fn),
-+};
-+
-+static void percpu_ref_nmi_release_fn(struct irq_work *work)
-+{
-+	struct percpu_ref_nmi_release *nmi_release =
-+		container_of(work, struct percpu_ref_nmi_release, work);
-+	struct percpu_ref_data *data, *next;
-+	struct llist_node *pos;
-+
-+	pos = llist_del_all(&nmi_release->refs);
-+	/* _safe because the release function may free @data */
-+	llist_for_each_entry_safe(data, next, pos, nmi_release_node)
-+		data->release(data->ref);
-+}
-+
-+/*
-+ * Called by percpu_ref_put_many() when the count of @ref drops to zero in
-+ * NMI.  Don't use outside percpu-refcount proper.
-+ */
-+void __percpu_ref_release_nmi(struct percpu_ref *ref)
-+{
-+	struct percpu_ref_nmi_release *nmi_release =
-+		this_cpu_ptr(&percpu_ref_nmi_release);
-+
-+	llist_add(&ref->data->nmi_release_node, &nmi_release->refs);
-+	irq_work_queue(&nmi_release->work);
-+}
-+EXPORT_SYMBOL_GPL(__percpu_ref_release_nmi);
+Best regards
 -- 
-2.53.1-Meta
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
 
