@@ -1,102 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB680606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35E3E606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YOSzoiYG
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Nh+TBKfg
 Received: by kanga.kvack.org (Postfix)
-	id 912A96B05B8; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
+	id 1E7806B05B9; Fri,  4 Dec 2026 04:29:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C2CE6B05B9; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
+	id 1BE866B05BA; Fri,  4 Dec 2026 04:29:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7D8786B05BA; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
+	id 0D52F6B05BB; Fri,  4 Dec 2026 04:29:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 594E46B05B8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id AFF281C35EC
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:34 +0000 (UTC)
-X-FDA: 85505777868.27.DB06647
-Received: from mta0.migadu.com (out-6.mta0.migadu.com [91.218.175.6])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 6E80BC0002
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:32 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=YOSzoiYG;
-	spf=pass (imf28.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.6 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id CA5E56B05B9
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:29:58 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E82351202DB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:57 +0000 (UTC)
+X-FDA: 85505778834.01.19FFD1D
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	by imf24.hostedemail.com (Postfix) with ESMTP id D84A0180005
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:55 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=Nh+TBKfg;
+	spf=pass (imf24.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796376573;
-	b=ih/L3mzLBHkbingUIvdlBKdfgcGqjTIt90Hn/ScC+HIvJySEgnvP6uIYe1ELgUkZz3jWR2
-	BTaSz4OG5U4Ve7WRlBserFrgciWPN3tcLqbZcnrC8xy9N4YdXJoAfL0GKmM29dk8NLieXJ
-	HZY32o5S5A6mM43kNu/p5RoF7qb5rko=
+	t=1796376596;
+	b=HoN5QIkIWsruiip6uMmWvBtDAKWcu+uQ6qlXYrJnmTJ5BGA7v5LH/GPvAaM2fDp41JhNMY
+	ouIVcaXsL8LRf4lmKKghI+V17M4ME2wGwFuGv2MVS67waj774bgmkifB4BGxwF/cvYmDnj
+	9z1ACyJWM7MuP0ucOOR7bHM9Q+dVt6M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796376573;
+	s=arc-20220608; t=1796376596;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=r5z5P/CTRWXpOKCBDRnShdE/0+v5EBkdrNfWiiz3cLQ=;
-	b=SfRT0vs6T9KJkIgSOumAp5Md7xyYxO5isjvxd87/o4JWTy5sPiyrGqSilLOdyqfnhcLpd+
-	89jnnnzlcs0tPgaHRNDH0lXuRKRbRgORrlT1zMJqze8oKNEr/0D/Ule/36xtE5eArVRsyX
-	z5VZ1h5HjZPMFA8I4T8HWmM2NTg4TLk=
+	bh=z92E7zJlq5ikuyz0dwm0FpXWDjDy3VNlv0Xv0erpNzM=;
+	b=SIdgVlwB/0J8urqdXij5WfeTKEQw3/AUXDIuFwlQs/yjKxkOIAqiXSxdLktNl2MiyOB5o5
+	lHR6lkLAaOER/Yx4Tu1eKMzp4heb3cPMZConCraMvJ6pjA968qLphweMkzWNnYvrjkKLGY
+	OUQm+ts4rCkCybyqO9zNrHTFlbGywTQ=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=YOSzoiYG;
-	spf=pass (imf28.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.6 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=SaWhl+jpjEgxc8RpnMdlxmPsLQeZPoxqXWXK/l1ZAsg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796376570; v=1; x=1796981370;
- b=YOSzoiYGYo5nG/UejqA8bqpfxK8oxpABAQ92TRhVayjFD+X0w1pEsAmE+TBjrmr85Wk+zl39
- Ty35qXzFgS6qZhVauMPBrFEuFh9V9lfsroKumtVNHr/BmfjIWUJ6viyNFKQxfYHzN6Q60rvhSCp
- 6zFrndf8merbvGt6+NxPvReY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 5be76bb6f357da8d;
-	Fri, 04 Dec 2026 09:29:30 +0000
-X-Mizu-Trace-ID: 5be76bb6f357da8d
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: songmuchun@bytedance.com
-Cc: akpm@linux-foundation.org,
-	rppt@kernel.org,
-	maddy@linux.ibm.com,
-	muchun.song@linux.dev,
-	david@kernel.org,
-	mpe@ellerman.id.au,
-	ritesh.list@gmail.com,
-	aneesh.kumar@linux.ibm.com,
-	pavrampu@linux.ibm.com,
-	lance.yang@linux.dev,
-	qi.zheng@linux.dev,
-	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 5/7] powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
-Date: Fri,  4 Dec 2026 17:29:21 +0800
-Message-ID: <20261204092921.65760-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261201115651.3400202-6-songmuchun@bytedance.com>
-References: <20261201115651.3400202-6-songmuchun@bytedance.com>
+	imf24.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=Nh+TBKfg;
+	spf=pass (imf24.hostedemail.com: domain of mhocko@suse.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so6691535e9.2
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 01:29:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796376594; x=1796981394; darn=kvack.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z92E7zJlq5ikuyz0dwm0FpXWDjDy3VNlv0Xv0erpNzM=;
+        b=Nh+TBKfg3tB5KSR67AYAqmwokYH6iQi+A25uw8AIF/ABysR+0btnrWB5PyU6ZVsyPm
+         sH/oHZX4hixDDNARpyjtdvXIe8JqpiYhvSe2GJj7peXB0QP2taef1yJoGg7MFPWD+v7J
+         owXiyxKlup1mf/tT6Pb6DbddM0nP8HttnaTkQgYGdIVW6AgsT1oVn6eOatWLlNkkNrSn
+         BVDjHH1iOO1AIKy43QE+Ib5FZfqVlhZ9tHSlbtjbbUZM7x5XWRIjCwyrs7teYJLM7LP1
+         /6qH0i+8qFpfYv2gtnRtVu+rhDKlNBxo9uOufjAbpoCAuxanK+ZFB0qkbQNAqWjUcc60
+         2bgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796376594; x=1796981394;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=z92E7zJlq5ikuyz0dwm0FpXWDjDy3VNlv0Xv0erpNzM=;
+        b=Xlr9O7OoPtINUF7eqJnZRT93TLtW3NKMqqgSuBvHD/TEC4NDq227hErz85Jp0Q65To
+         HH3rsysQeSFR6ociaXD6Zmiw5MEQXfCR66qUL/FsnonVaRGWDGxZeOVF7w64uzVOWtCc
+         ux2VlN2R76amHcqmj2TClxJjPdbj9KTm342trf2fq50zu/yDupK8NyZc4UR+aDe30xjb
+         wwnXCGOc0Ci45zJof74A5K+iFbxOVx0VzxB6eEv11THdH9+PplvntU9wRnPfNr1p6fuh
+         dW9h4PdIMu1mpCP/q2Wvv/doBi+VtcOY1VP51uxLAN9hWWC4cDMkP/X87zsbKB5hUndJ
+         8FZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHOmmGx/D4G895l07zcfa8VHgjBDO85iaAWKXAEEYf7Pv26ew4CoVw1I65ZJv7qRxGMbTJ2njcQtw==@kvack.org
+X-Gm-Message-State: APuU4Z9z/7WPJwH8e+P+14i6AGLRmSowQrqSDI3XkMg2q7V34ztbzpGe
+	c6RvD0IkAGsHH0nKSiVRHJv88NPJ1wGhisHZwBMN8UPgnTgSrJhbjYqIohpDhjh9Kqw=
+X-Gm-Gg: AZFdTZdMTfaYmR1X5t1qSbHxUmjZLXfQ6DqUowVuVCzXEnnHDZwNEqtqYzUexqHETAj
+	svYUU0aCRW1qiAGJptymDeOubMp9zacrO/wRFZIlsDG9bh1vyOmXk1p0X9fCFUjxRLqrVbmUo18
+	eodxZpvA3Y26I8z4Kmix3WXZ+eJlaLc6tpLTj5iya8+XOe/qwWAyHai/2+oBp2Kcjg0gnLZqu0e
+	9xhDaZvnHXowkERClLkq7J7KvnQdn9NPxJ99vRZGzJHADkgJfKjczLGJGcPxmi2Jh9g2c8/2JYe
+	dDjzasDqypB9FXJPyaxFkmywJ3G+iJjEyPvBTIISN6fPyNVyL3gxcXHwhr3e7QCBoQKdIL9kaJk
+	jGrze5XhRc7WAQ19DvmMDAxDkIKUvlWUFHvFj07cvmCIcLr4TRtwe4S3prQtalXTU3rsk1D/+O6
+	MiaIZFIk7Ducoj1I0em9TXpx/uGhVxkNK8LDeJqRuDu3mQx8WD+GlGTmssmgpTw60w+CsO0/17x
+	32layE62PCkDwIIoI97DwOylswUln+VoROkPK471T9nibRQbVH0EDK2ETMH+GCSYCUlFm7qsysp
+	z2k0kXLbC/QjEgoIsOw5gr0qXCP3zpdkftnjORvUSg==
+X-Received: by 2002:a05:600c:6285:b0:4a2:1a:a116 with SMTP id 5b1f17b1804b1-4bbeb60138fmr23548625e9.0.1796376594270;
+        Fri, 04 Dec 2026 01:29:54 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6f0085sm30320175e9.4.2026.12.04.01.29.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:29:53 -0800 (PST)
+Date: Fri, 4 Dec 2026 10:29:52 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: wangwensheng <wsw9603@163.com>
+Cc: vbabka@kernel.org, hannes@cmpxchg.org, surenb@google.com,
+	brendan.jackman@linux.dev, ziy@nvidia.com,
+	akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
+	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev,
+	baohua@kernel.org, youngjun.park@lge.com, david@kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 2/2] mm/page_alloc: Move PF_MEMALLOC warning to nopage
+ tag in the slowpath
+Message-ID: <axKIEH3vTwapq9Vg@tiehlicka>
+References: <20261203142306.468748-1-wsw9603@163.com>
+ <20261203142306.468748-3-wsw9603@163.com>
+ <axGlt4RCRwaRDND0@tiehlicka>
+ <6164d115-448b-4649-80f6-28480b123ac0@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: qxwyzsf8axq6ags7muxua7sgaccg9pt3
+In-Reply-To: <6164d115-448b-4649-80f6-28480b123ac0@163.com>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6E80BC0002
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: D84A0180005
+X-Stat-Signature: xn59cksnamegqo3c43k94s7yo66q77eb
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796376572-168967
-X-HE-Meta: U2FsdGVkX1834RLdlQxyX97q6ypWoLwRj/gFAWzj29MDwk2fd4H4xFMQJRmnGzMqtDiFTmW6CzZtXp0LgR+7YpllBzZL6BxilkVK/L6FO9kp7rwAIY2f3iFyV0bVOGP57JbjMmR/q89/QHYEzgl/13A6nCZZlEugHYh3eKzXzULlixRRyIH+87flGvdy1H6G/yhBaAqum5die+1mR5fRKURa1unqq49nSBQbKBznYCjLKLpZnrzYaDCGTtR+HmIPmOuRxVec653Ra/Px0adEOlsppFUNHnPDnT6mImKagQ+BaVFsuyxhPip/QSIy4X+phHX4kH+PZ6A138/qR4eByo/ZGuUrNBaOLoTwg4PJY0HdRe89xTmfzDTzeJt4axE0+cK3VPfBLYXC9DYsFBfzbzARHCryuDgjk7NnrAKvFk8L0gqJfGvi5r9bDA1LCS6RO87/Gj5RFDpJXUU0XGT6AbQKKGyJyFU3LtQeSso7ciJ6bWrEYuktvZtwz+16PvMqtR/bhb0YWgb40HCJTk1X32gBD17FAVn/LauEssMiZE1jtD39LLLM7ImcUsCWuntBd/sQCP1yVLORqHn7vJ+v5CVe621sgO6Q7kK1bajO9Xhu+abQ98wkEI20iN2c4wCNqaSUdoXY4M4ZXJUnsVJm7vwlY9Iciu8djZQfNT+f5Rm3aYsEJw/AlP/+kaAAXGN1di32vqdLP4+71JpiODiyA06wyduryJl2R52jdSR+NzmpNRrZsWX16S7VM1IGA5wZ9rUrQvhs1zrAzj7vEe1sJxIX41LDdgxNgndRRxfftnUSw/Bm5ymhfFAFu4UcuYZ2XdhGYe0gWCBnPidNWJII1w19gSaad2h4ecnlwqLNlVb/MDJBKk820AhfCb+jp3NrdgqE3fTArxTWdgP/UDQeCNH98elaytHTrlK4JMSKX3SYDqXVqWckRDkWoJTr992kwE0958/mPxbQhw5yxe3
- 11Y+FUQV
- LqMxICc1EdWawh/9QBG74PhvEwsDbKWxnWeJTd6USC7f06T1snlqLPizTUeYxVjEGSa133XhzhH+NcpFkw8bTgN8Bh0kZP3p/GszIQkJwjLJ732sNlOpe8pPEMJuZVfc9EGnHm8D2lfsli/hxAjMzA9Kz0wcQVrn1CZ4ENql2d5vGaNRm5b64xtX38DOXCRPhOt3BW8QhNqjbHHpILPwnM3MCnJVocEGbjPQZtGAnUau+KdWejEL8JTpO7vPObawvJsUIrAticgrZ5MrUWozpN/vZ7GVuuczkZYIxs/Sh/4Z01Ft35Px/Um0/dajhOsAlYabMrvs8QVrlaUIeOwCcS6FrY4rQN2aMeKGg6xnX3O1WLNUx8zHOBt4hB6bnaR9HRFTwt9PnLb5boF3fMS0VElMp9xV/3yUv/HYoJRgMtV8HuTfFcIqpnFJevj9ESZidFlCVNfomSdhlDL3XswaqxkXavPVK3AiUFO3k5NZODN5C/FpDVc2q6ZaM+nH0Liep39SOAnlEoQhO9A8bYHQEpQHzsDg22CyesudsUZ3FT80gu5icES/TQVTEPG6DEo5nqTxvcpupyO9HdypK0OI5lC/pqSu4zHzMfhZgM8JySzVNdSd7oI3JWLQr/fZb1HlM3Yq/I99DcyCZ2SfoV4EGSzpc1Vd2mG2zP5A5
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796376595-272770
+X-HE-Meta: U2FsdGVkX1+w6T0Wz/MqSPw8gUMtRAj03MqlOX6ocxLoO22dQdLcHLex9HjBFKw7uI5i0z+75loRi+DFDPc+gQP8hEWO1el8PsztAoUbPL78AvZNVOI2vsUmVRjyxRkgKcIqn+n+thCEUxbg6v0GowZ/avOgAYX/ouRQHm0Wawr3bOYVFZpoPPSbYuqS04kE+ayslr9uQmpGUu1UDof+ET5GIBEv0uUCQ4qAN81HdKdht+7KNQhLvDMvifyMX54nNLqzz4be8zU+TBOMpwMYKaB3hya4T51U+2EcauLE2HaZl9LeAsLs+d5vt379XqaKFwovj3oYDiZQHQl0rGcw+YjxQVVLIQbvg+sycWpxAw9z5zBehvOzatNU52IemynkFFDlQhGJs1UK08SleZuuKX5Dp6QYORm+Jp34iDXd9oBhW+M9TXzorcp6werd2yEYzmU+WgPkZ4GSMsD3MoPPcfnpDbbvFRV8HP6S/rrybvUzUmG4jQCefBIOE2NQUFhAYq9uwVInFq3qE+miN8FHLPouWV40+miozQl/LHew7vZTYogxWtUK1DchhtZYYZHZylWjrRv9nzUp3x6WLHThiwF3Yzh6RJUqZhgOxBhjmOcgVFngo2f07hxz1epJoThdOE/9+OsFMHycJy14yEa5bjPSAVteK41chytVNvSZj+8ACY67WmGGeUqniQm9BGVw0PwATM40GtK0AHDpdQ8iI6Y8/bQTJO1uqC/lNLyELp+0xBeAk/2fbYSOWae5J+xNZZERLqKt/uRx+Of0U2HoOoBwtmoVVdB5b75eH6TW7WTz7VK1+kKtfzezPahZ7HWOD2or2TN/GvodChHn/WFd6ndJL2oysOrJODfwHEbTbfSMKdR1hrzJUwHCbUHcCs2D6565INsuGUqS4oALRksvQsBszFnUsuLcH7vRtp+V/5ZDPAoNelqq4HSOm32NHU5B3ElIUz5/n+XtM/ErriS
+ XN86JAlM
+ PkGNRgK1WqVhBd0EYdxXdhFFZJtxJzXWoBpY+rHnFsEZHH4cvQJJGWt1FPLA6TfYKTmj3J5/UcLq/1P4bQPynSQKsr0FqpaDhfos4VzGYsLYx+W1HwmKQXEiopaLJ51N4vIqVjKohzDNl1T5h5G0ZAzppzQEqfAttOuuaSwiFm+UswASDsj7sHOK5vdWkgQEX11bt+uBL5etgQtUQhB69lCy9s968TsyWz05ZxSn0pv32TbX4pyBOtVVcYjgJyEpXSVBGOMVdV9+JJPl42lmKRRhRD8QjxLzeTuVmbawUzx441Mh7FLd/Q9P7z412PhG/v+bFfTfDUYc5O4cisLOta/Tq75JIGpEFmL74/9cGtByb48ysEJ3Jz0VLuXEa1cx1LZROo96nqIj6GvyPJ3SxWdQtjT8j1YRzKvtlY/9U9cIa8zTcH9iDqys44xKys2PtHv2V8Zbz4KcqhugiyOeypTptsm9wYubF2lsFTRDtEsfnql3JCd80MVWD4I2zuR5HQmI/+q2W5ObbiWV/6n8t7jYoZGj4qYDwibX/0xGWgBVCGw4nGKg88jOXDZ/ECA/W8qk/QqoWbTWG78+DJmc84yvRrQrhC1UsD/n51Hve8ohv96n9tOvlGODq4MlSCDgKQzaP4HtjXWBRrNl99lYgGgzcOQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,54 +133,60 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri 04-12-26 09:42:55, wangwensheng wrote:
+> 
+> 
+> On 12/4/26 01:24, Michal Hocko wrote:
+> > On Thu 03-12-26 22:23:06, Wang Wensheng wrote:
+> > > It is not uncommon to enter __alloc_pages_slowpath() with both
+> > > PF_MEMALLOC and __GFP_NOFAIL set during memory reclaim. The original
+> > > warning was placed where an allocation attempt had failed, intended to
+> > > alert about a potential silent stall: with PF_MEMALLOC, direct reclaim
+> > > cannot be performed, while __GFP_NOFAIL forces the allocation to keep
+> > > retrying.
+> > > 
+> > > Commit 903edea6c53f ("mm: warn about illegal __GFP_NOFAIL usage in
+> > > a more appropriate location and manner") moved this warning to the
+> > > very start of __alloc_pages_slowpath(), before any allocation attempt.
+> > > This causes frequent false positives: PF_MEMALLOC allows allocations
+> > > to ignore watermarks, and the fastpath only checks the low watermark,
+> > > so the first allocation attempt inside the slowpath is likely to
+> > > succeed.
+> > 
+> > So essentially you are telling that we shouldn't warn if the allocation
+> > just manages to succeeds because there are memory reserves available.
+> > While the intention of the code is to catch the unsupported GFP_NOFAIL
+> > use from the allocation context. See the difference?
+> > 
+> 
+> Am I right to understand that __GFP_NOFAIL must not be used together with
+> PF_MEMALLOC? In ext4, however, many memory allocation failures are hard to
+> handle gracefully. Meanwhile, PF_MEMALLOC is set within the reclaim path and
+> has no direct connection to ext4. This rule would therefore couple these two
+> subsystems, which seems difficult to adhere to.
 
-On Tue, Dec 01, 2026 at 07:56:49PM +0800, Muchun Song wrote:
->PowerPC radix vmemmap population can reuse an existing PMD mapping for
->a device DAX range marked HVO-enabled. The reused mapping is ordinary:
->its tail struct pages are not remapped to the shared tail page.
->
->Leaving the section marked HVO-enabled makes memmap_init_zone_device()
->treat the range as optimized and skip initializing real tail struct pages
->that remain in use. This first triggers a zone mismatch warning, then
->faults while initializing the pageblock flags:
->
->  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
->  Call Trace:
->    memmap_init_zone_device+0x164/0x430
->    memremap_pages+0x43c/0x93c
->    devm_memremap_pages+0x3c/0xa4
->    dev_dax_probe+0x264/0x3d0
->    dax_bus_probe+0x140/0x1c8
->
->  BUG: Kernel NULL pointer dereference on read at 0x00001400
->    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
->    memmap_init_zone_device+0x358/0x430
->
->Without these diagnostics, the uninitialized metadata remains latent until
->userspace accesses the device DAX range and triggers a later panic.
->
->Mark the section non-HVO when reusing a PMD mapping so its state matches
->the actual vmemmap layout and core ZONE_DEVICE code initializes all real
->struct pages.
->
->The Fixes target predates the section-based vmemmap optimization
->infrastructure, so this patch cannot be applied directly to some older
->kernels. Older kernels instead need to pass the vmemmap bounds to a
->range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
->a PMD leaf overlaps the range. This reuses the existing mapping normally
->and makes core ZONE_DEVICE code initialize all real tail entries.
->
->Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
->Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
->Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->Reported-by: Pavithra <pavrampu@linux.ibm.com>
->Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
->Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
->Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
->Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->---
+GFP_NOFAIL allocations from the memory reclaim context are simply
+broken! There is no way to guanratee any forward progress while being
+stuck in the page allocator which is blocking the reclaim. This is a
+dead lock scenario. See?
 
-Good catch1
+> Besides, it does not make sense to emit warnings when user workloads remain
+> unaffected — I believe this should be a common understanding. Hence this
+> warning needs to be addressed. Do you have any alternative suggestions for
+> this scenario?
 
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Yes, do not require NOFAIL allocation from the memory reclaim path.
+Exactly what the warning tells you.
+
+> For additional context: this issue occurs on an embedded system. We have
+> very little free memory, the workload is stable with low memory usage
+> fluctuation. The same workload ran for a long time without trouble on older
+> kernels. On the new kernel, we only hit this warning rather than an OOM.
+
+THis is not about how much memory there really is. This is about a wrong
+memory allocation use. If the caller can handle allocation failure
+gracefully it shouldn't use NOFAIL in the first place.
+-- 
+Michal Hocko
+SUSE Labs
 
