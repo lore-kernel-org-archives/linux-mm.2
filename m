@@ -1,97 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EE11606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6982B606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 15:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3mgKsMk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa6uWG5Q
 Received: by kanga.kvack.org (Postfix)
-	id 012266B05B8; Fri,  4 Dec 2026 10:17:57 -0500 (EST)
+	id 850566B05B1; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F31526B05BB; Fri,  4 Dec 2026 10:17:56 -0500 (EST)
+	id 827656B05BD; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E40D96B05BC; Fri,  4 Dec 2026 10:17:56 -0500 (EST)
+	id 763C26B05BE; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B61766B05B8
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:17:56 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 49C1B120480
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:17:56 +0000 (UTC)
-X-FDA: 85506655752.20.D1563EC
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5A7956B05B1
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 10:18:06 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4FD1A80466
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:18:05 +0000 (UTC)
+X-FDA: 85506656130.05.4CC0BFD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 9E1911C0011
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:17:54 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R3mgKsMk;
+	by imf03.hostedemail.com (Postfix) with ESMTP id AA34420009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 15:18:03 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wa6uWG5Q;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796397474;
-	b=rbiw/X0qdQvH34TqReSDC+R7oZfs0P1QppdbTpA4ADcUDaWCVrPJGwKEOyWyU7NbjlqWwy
-	6lRnbzREpwbfVKdPQ/ruNqbwwKvx5mEaB/D2WtygHviYWT6crkRWXwteFOdTrZvLo2jo04
-	OYxeAtaI37gk/wEAIbBugOpu3z6zzmk=
+	t=1796397483;
+	b=YSZjw7++2F071oaNME2zartYy+FBtcu1fq/s5h71tnHTtX2GBJgMBs718OG8C9p3masBSi
+	WzQjQvhIXfsuqwNRf6eccxCK+RCMOOXE6HoauoFfbCFqzEi6EjWss2i9lb1FICGEf9fhuT
+	66iKXtBn8ZWrWQ+1diMK8jNibY0PtA4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796397474;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:  content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796397483;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oQm71FEa7pSQ2h8K1PoeaOIKkTHDDhWC+nTxJyArwxk=;
-	b=DOmiXdpue9vfM+MiKcbHbSt2ZuJ0PK2aHqtrnm0tQwthuWIp7fUQICEvDpX0H0aunvEymI
-	kWV7j54wpc1D6zlv+Wi//Ix9NT1IgPNNsqdQfb11zjCa1LqZMYv6y8pNWu9mVlGjXSCv5Z
-	qSBqMv+q/4eBXf+QaMkswVSSwktM12I=
+	bh=HlhXqHVGzNe5LDUhHCWCQKHswjvCWPjcXTbIIkEg9DY=;
+	b=25+faM9I2fH8ew7gmgr74LxAqkQpeSFLvD5CRrWhT4HUjH5N8kzomIKjB1ymIHydj2hK4C
+	l14ilFwRXu53iwPq8XPQ1GZF2qIgCsDBgMiZXLf4Jdf6XAThR6pIG+18T4MlS0nRb27BtC
+	r2fN+2SSPBK3tmmG32KDilsCjkiuXvw=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R3mgKsMk;
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wa6uWG5Q;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BE64D419AF;
-	Fri,  4 Dec 2026 15:17:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED761F000C2;
-	Fri,  4 Dec 2026 15:17:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 06EFB40E49;
+	Fri,  4 Dec 2026 15:18:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DE51F00897;
+	Fri,  4 Dec 2026 15:18:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397473;
-	bh=oQm71FEa7pSQ2h8K1PoeaOIKkTHDDhWC+nTxJyArwxk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R3mgKsMklT9vDQkXOsYN3O4Irs6MLwQNhb8929+AxT//hqsqv0DgW7whyjb5LX3Aj
-	 jXhutf1GZhfS5J+YN0wJAuP5RDzjdO9JCrDSpV0s3oAaccRiBxVEZnvJ6BOobbvcY7
-	 mMLzv5vtqIiLFkemKUnwogNyVq5v/rpQYvLsMtljqLrnTwu/h5/S/7bzPLRECfnd6p
-	 yIUgPEyLTMYdMAR/e8sVMo2wydHNWXRTqjW1QYyVQlT8GL0mEbk7gdw6ga4mlpLV3v
-	 gZbG3y6KiyzzAY6lbthbwlNKvnqzL//DVzTTasYcR4BOUqpPr3rYOSWSoeyrzWInFW
-	 UgupxYmFXAqTA==
-Message-ID: <sashiko-outbox-250080@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] mm: gup: remove unused argument in
- populate_vma_page_range()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yeoreum Yun" <yeoreum.yun@arm.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "John
- Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, linux-mm@kvack.org, "Jan
- Kara" <jack@suse.cz>, "Josef Bacik" <josef@toxicpanda.com>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Jann Horn" <jannh@google.com>, "Pedro Falcato" <pfalcato@suse.de>
-Cc: "David Hildenbrand" <david@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Harrison
- Crosse" <harrison@crosse.dev>
-In-Reply-To: <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
-References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
- <20261203-infinite_mm_populate-v1-2-da5f1bccb3a2@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:17:52 +0000
-X-Rspamd-Server: rspam11
-X-Rspam-User:
-X-Stat-Signature: zxbpugh9tk6kk94384w3j6oue6cbpizm
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	s=k20260515; t=1796397482;
+	bh=HlhXqHVGzNe5LDUhHCWCQKHswjvCWPjcXTbIIkEg9DY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Wa6uWG5QPQTJfQdqRq3g0qe/Edwd3pCoyZ0tFdWvsSc5sHADEYXMspe4YMMjW7zhN
+	 K1NCj/c64RBilE7XoYyPPymj4l+odzItJlOUUq5p9N8zqpst4nKMPvZ9wwUsKuUWno
+	 KhKMmMpArVWMqoxVsZ5SLFO1Gn69sbTd/sHdy3lzHm/+tVmyc7pIdAmb4rxJRVxsEJ
+	 59KH6zw3u61d/HNeU/f4IM7mMgAEoKaJGb2CW7uFae/Nx6PBx+w7437inW2Sf6ahcu
+	 q1GjNqrNTMu8YoPLgpH6Yfx75f+rpCFGeMJN+s2+wfRTHLJIoPQe5UKjvwZViPFfQU
+	 Q+Co8DtejQfSw==
+From: SJ Park <sj@kernel.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Quanmin Yan <yanquanmin1@huawei.com>,
+	Aveline Noir <jm5905938@gmail.com>,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2 0/4] mm/damon/paddr: prevent address wrap in action walks
+Date: Fri,  4 Dec 2026 07:17:54 -0800
+Message-ID: <20261204151755.582087-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179636379461.1106205.17118044826561378975@skku.edu>
+References: 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: z6w6tjt3xsjsa461koeqwf594o6tfooi
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9E1911C0011
-X-HE-Tag: 1796397474-556574
-X-HE-Meta: U2FsdGVkX1/Wc0t2jNlpBlXRgolK5fkZxcO0CBpPC3pHys571nprKUcDVUT5jnN+FLP7vWMeJUwyzlrDEO5JZ0faZ30z9OYcx8IEFpTQYE2upLQQrit69czQFCN9fGsfkHJVTwzqQQiXBBzCu5iWIqSC/2fVgxld0OTx46eJvla+DUENhl//vZXo1/kW0KzmchYQGBmwcgHbArxwkY5RkycDcvXafI9RMfIKKGFmW9cf8U2hmRUQQkd8hYJLArR8lN+HFM8I6NRaZ6GK3FLnFFx/3pjDOfQ1mcTqP1qmmE3HFhrz4nZasdogdZOq1w56CoxkZCu4Bpt17qUdtxRxOz+obhxtMl58G7XENC4D+h0p77v08at7EaHKOm3h2jKySIEgRlFXCez+4+UKznGC+VaLRHrpUstMg23VbmkLBTsXQXZgSwndbs3YXIbaOD06cp4RPEXy5hA7mGQVVWa5LKIjy15+O/i49g4kreirhIf8TCkyh/wfQb2232/a+h9awY3ftWHFKFnHRoN07ZHRSPfqFoyC4KoQmWVM9jjo8nzRT4078ScnC+4Cj67u+kkKCFSoVE1GE+bulgdZNNPGBylcCbbp5aAWHD/fim0WQmObFP86l4Q06MfNxWfGWvXwU9cr04iaRvpXlMY80Rg+QcLeLrhdtOO3EjPQ1ZdX7BZuWtTA0C5ODKe4ux7lLV42YrLT5/Hp+QYRNMVUrgaCFaunBjkVOpQpCSXoXWpIN/70j2VkWMJH2pfprx0Beu43ExMt4mA4zwhIN6eETeLm6m/ns2bcIBdNL+JMNnPd/+IDT/OpJYZVAnu1+Z6eO/uRjTntoJdehJygQuFz9dvZPMbWEV+HwFGe6NhazijojnwYPm2BkTrTPHnyR/9OxWby7cqePi/W6jGaaZ5dzDMM3ivQF2EQR/axZq5+pk3hV1X8DwoUe1e+r6Br7bwHgRoN+q87vQlfm249nhDd9o8
- EplHfr6o
- LLPV82GjqOK8kco6OSrJ9r5hxZHJ0e1Se/rGs/m09pKq0ReRgS2L5VrcE7HJhMZ/IDgHfQwfFuQLd2e6VGQQ86QmpRsKjbLwZmBdDhFUa73ehpcXXXNJOyjYa3EXav2tWPmlDACx5uqQN495NW1A11EtfH6B9W1FQzPsrtOFi3NTLqULaNNszYAy9924EY6FnEnUOX7OLyjykTHN6xW+NU2MYAdwbZkXv3JuUl74iw1svXX1FNm+B4ii5xgPh2pXcsuQnyvO0vr2EMpIFObx53WhZLFYAXWBf4dTwcnlo7PVZ0OfpXHK0ool8yqu/O9tL/1SRqNbyLoO+BfkX4ncaAU5YCidA9Wp+syQ6eGPJRgjm/2m5XcurPHq0Nz1MVPDDvxj/uAmx0uv+MvIrwXTcs7yjP9Mi/2hXfVVhX4CMuFDTltWoB2qUOggs8l0vkzmdcKl3WQF9+HSf+7iOoqCotQIn6fYhsJx/tQG26aw8k8WcBIAAx9ExzVgCvN/gP0hYfkOzFi/gl+CCzowiv18yiRX4I4RecILR5ln647uzaptvX1OdADDHK7eXbyadU0t13QnxP3bXrOzkEQvcYv2vJVOHDdy8QMQM0si5QxGzm+X1CKjdlPNzKlhRz4txmIFZoC1mZdsG5nS7EvHzBksZrQOtnX4reQ1lqdCMxY/wfaqP+Zy9IQFIzFeNa6DWUAy1lxoiaGEG99gO/Jl6QAuX1K2mQw17rXXxbUtJjvEqYFfFfBXwpaiY6AUI6tv2DjPaH49zq7m6y15qtmturdyAk/4hbBhzxCiR4Xs7c/lZkRC3A2BIozPXM/Kh0eA4bd2igrRkRSRPtbbrASncwxsYzxSt/GLylravd+3bGLwO2shGdWr9xF9K0D5QYJirePUEtZKjU4GIGaxQalk=
+X-Rspam-User:
+X-Rspamd-Queue-Id: AA34420009
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796397483-171268
+X-HE-Meta: U2FsdGVkX18vDMnl1eQsWA21v29Tke9T4hHeccolORXu3bSjxgQb+F17rCNHQqc7i58Syr9WmbWSJvRdybf2XVS1f238UzFTtygDaWQ/TdbpnQaWULJonw4kyg0HfK2I7oBotEZwkBzvQG8RscC0uh67tcVjr4/NNCpKejJXR9XOOj/bp6oTeASlG3QhG5HGyVMS4zfVwTeLKpQ/YxG3/Qk3p824AvVR2872pWS8Sg67XSaRSjaMN0itDaNRTIprdKROxNyi7nBRatRpmxiq42Ig3CAErzSW7ApRnAM5HpxNeoJ5nCYrC0lu9GpIROp1Yqoc6VVmNu3MJOWRXPQgpGMPHKS0maPn4TcqGqFooTGt/KU6xrEFJjl4+xNppU3yAo5WfdSEhVp9723n49pxEmoNv0nkdVDA2VgiCVp7jextpbgFLDZLQx6oCue0oGkWXpLV0O/gAV8gIy/JnKtYoxGlcnRqvgL0W+eFBxO2ZwRDSpCU7FI1otYdSEwnfeUFOuoF7XvnVAydc6cLQjyGWUmrOOak5l4pWKXHLIuP/q3w8ohetXq0V+um0UwMkhm4jOHUXYeh3ZZZS5nPXj2ynN27Hwwg/3ZujmFcJAeK6dZ59Mt17B7oWl6Tv8waYejg0HSBU17l/83f7LpG9oFQVgTGoa5J1J+0ILveQREK0piOWdl3BBJudNgRmpSJgRdGF9K0Eym495i2cdYyAvpIKhDw7HDfWw6IPaMd2LhKzJT9LJ7NLBapyB7gE/EEr9M/2ESZrveRofj5+702uxF6+8KQ3LHFvmiY3ZUa1AFCFuuhTjcS+Tl6b1hMcN9lwcjUkkq8Gy8Zl7cvyqVRCaGWJYwfuahCdLZqTopgHXaioefar1MjPbdzVbyveerAWlYmreENee71zxepg0qWn+m5DVYChQMGyKRblQ4iOkTnvGvwXUFd8w0+xuJ9N6eChfz9v49/tYjhr/VP33BbkQV
+ nbmXUrZf
+ F1rit/6iNFtJKMMNb5ZocXdtCLeFszuqSmR0e28pfr9PIccVAtnojiPmQ+PFsdtl9pTfESp6OU4x2Axpl00yGCCnwPPfUuJaFNoUllAP2XEwI1ueuSadKjV66/S0Li5QX37j3wWLfN06cjCELz1tCP0C1RBgR1BzMRsXNCx2oezLj06bx8qNcM662o6TrKx8tOMYI3sj+C1jMqU7H0k0lA1yap0aWKrnI02azMWPJJL2DK0SfWwObRuuUmr1XgWES0mwUkrDSNoBhjnD1Io+NJFjnBFb6ALp7NWj6nFHNOYaHwrwSt0qb2pwPZNWWhQMCyYbJVmrKunNVXsttAmxnUVknwOnx4LcXnDXm51/KM/A02Q2eb+DAVOliQa1iOlWj2FPLEcafx91teZhHhz7Dk9MGkQPI6I1otATtszbaENWBb678cAFSuNz7LA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,50 +98,38 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: missing retry parameter in __populate_vma_page_range()
-  kernel-doc
---
+Hello Kyuwon,
 
-commit 2709f07a148327588fa4049cd5dfd07e980cd0f9
-Author: Yeoreum Yun <yeoreum.yun@arm.com>
 
-mm: gup: remove unused argument in populate_vma_page_range()
+Thank you for revisioning.  But, from the next time, please don't post a new
+version of a patch without ensuring the discussions on the previous version is
+completed.  Please reply to all comments unless it is clearly there is nothing
+to reply, and share your next version posting plan.  Then wait a sufficient
+time to ensure no person object to the plan.
 
-This commit removes the unused locked parameter from
-populate_vma_page_range() and updates its callers in mm/mmap.c and
-mm/mprotect.c to match, passing NULL directly to
-__populate_vma_page_range().
+On Fri,  4 Dec 2026 15:36:55 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index d2ff0b667e377..4c0d00c37c21d 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -1966,9 +1966,9 @@ static long __populate_vma_page_range(struct vm_are=
-a_struct *vma,
-> =20
-> =20
->  long populate_vma_page_range(struct vm_area_struct *vma,
-> -		unsigned long start, unsigned long end, int *locked)
-> +		unsigned long start, unsigned long end)
->  {
-> -	return __populate_vma_page_range(vma, start, end, locked, false);
-> +	return __populate_vma_page_range(vma, start, end, NULL, false);
->  }
+> The four physical-address DAMOS action walks can wrap their cursor near
+> PHYS_ADDR_MAX and then scan almost the entire physical address space.
 
-[Severity: Low]
-Should the kernel-doc comment on __populate_vma_page_range() also document
-the @retry parameter, or drop the /** marker since it is static?
+Please mention this is not just one more time iteration, but could be
+indefinite times repeat.
 
-Commit "mm: gup: handle fault retries in __mm_populate()" renamed the
-kernel-doc block to __populate_vma_page_range() and added bool retry to
-its signature, but left @retry out of the parameter list.  This triggers a
-scripts/kernel-doc parameter mismatch warning on W=3D1 builds.
+> Split the fixes by introducing commit so each can be backported
+> independently. Each patch open-codes the saturating advance requested by
+> SJ Park and carries its own Fixes and stable tags.
+> 
+> The conversion-hoisting optimization from v1 is posted separately and is
+> not marked for stable.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-infinite_m=
-m_populate-v1-0-da5f1bccb3a2@arm.com?part=3D2
+I now think the optimization is better to be made together with this series.  I
+left details about that and more comments to patch 1.  Most of the comments
+also be applied to other patches of this series.  Please read and reply.
+
+
+Thanks,
+SJ
+
+[...]
 
