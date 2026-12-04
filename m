@@ -1,101 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9832B606A330
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:30:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ws9C2aiw
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F4E0606A682
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 08:37:55 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 246A86B05B1; Fri,  4 Dec 2026 03:30:25 -0500 (EST)
+	id BA70A6B05B2; Fri,  4 Dec 2026 03:37:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1F78A6B05B4; Fri,  4 Dec 2026 03:30:25 -0500 (EST)
+	id B588C6B05B3; Fri,  4 Dec 2026 03:37:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0E5FE6B05BB; Fri,  4 Dec 2026 03:30:25 -0500 (EST)
+	id A6D7B6B05B4; Fri,  4 Dec 2026 03:37:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id D5FDA6B05B4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:30:24 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 707C6A02CB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:30:24 +0000 (UTC)
-X-FDA: 85505628768.23.8684D04
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 8230E18000D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:30:22 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Ws9C2aiw;
-	spf=pass (imf24.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7E1736B05B2
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 03:37:49 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0ED05802C0
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:37:49 +0000 (UTC)
+X-FDA: 85505647458.30.DE9C5D0
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 4617DC000E
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 08:37:47 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=none;
+	spf=pass (imf10.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.54 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796373022;
-	b=tIPI3nWSHP+QMk4RzyS21L86OI3TuMCmkCLoBT0K1JaVurJbuFh79VfRBQdlW8KlAoq/tN
-	Rr6U5ZbRCFk56B2lVA8knAeeJ7BQDYXpPd50VJkTq5Uui0/D0o0rBdVt7gFKr1f3lYuEp7
-	vUVZAdk5aHnWwPQLNYJRpmc/gMFPR6Q=
+	t=1796373467;
+	b=eYLU6sTwflEwwqYLpZUAX9tcnL8pWH3RsXUWtEVechqZxnQ+5N9hntVkzRP0NxIZZKXmN/
+	tEnsE9AXFXkRlcvKA6cqpLJygfHo9WqYX5SiuDPYNVnLEIae2kr8J2Lb6BeKgQrk+TQ0lz
+	eL4yNg0DnIKFOsbmI5gQ3A4UNXc+QWo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796373022;
+	s=arc-20220608; t=1796373467;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8iX3G8JIbTZJklLi5dH9yNRr+8Bepze49G/2rprdqLQ=;
-	b=0Y/QTK++jrnWXzx0n4iY0trmuzkVWlw1khVW3+csmisrjlcLdePIpyOsUkBbFLvL+HSZKK
-	3Bjfsc5mqpFmUnTZZhRid63zTKMJn2LB8jqDhma/uKros/cMYvz55P/dKSLHrPm7g9Ohwc
-	uJU1PkOy9D4c66yuP2zv84Yz8Oo92CQ=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references; bh=eP329/ppGmfRjGNU2z9HGuftaFeAeNchjvFcG5YpBkQ=;
+	b=VWhWq43xIeTDTmR6bERmrqQ9L89nG3pdjdMRww/gRAcD43J6+wMb/r13Y74LNjSnYdoSXk
+	kZuBVgKZfiooZ7/H6TRu3r85cEaDosKSmgolQidY8j8xdQ32jZ0HCZ3LKBlxJUv57WTFg/
+	Yej69tW95cCl8pwPvwTnw2FiH0DrMgM=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=Ws9C2aiw;
-	spf=pass (imf24.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 882B9497;
-	Fri,  4 Dec 2026 00:30:18 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4F0A83F86F;
-	Fri,  4 Dec 2026 00:30:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796373021; bh=Lzlmq6juQoD6UW/dowj9zhiAjFEpGUH7SnCUiS4VB5Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Ws9C2aiwKh0epJhJNxB9Sn81yMtIhk6vY/qfEsckTAJahuPfsBkukqrgKgDBf7IAc
-	 xwvxn77XV56yn1U0C1dc8ujG/JDgFtBNYdSXI8qeAvZtefc0DFnUdZxButfJfK1pLI
-	 2xnIJNFTHC5pILkom3WcpmMqZfF8Nou7XU6GMr8A=
-Date: Fri, 4 Dec 2026 08:30:15 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
-	Josef Bacik <josef@toxicpanda.com>,
+	imf10.hostedemail.com;
+	dkim=none;
+	spf=pass (imf10.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.54 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine)
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so4147345e9.2
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 00:37:47 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796373466; x=1796978266;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eP329/ppGmfRjGNU2z9HGuftaFeAeNchjvFcG5YpBkQ=;
+        b=E8mK3yv0mc9HDXiZwnt4qANwOt/wdCUWX0Dxvyx6S6r4tMLhQh1oBLxU6rEHqc3P+s
+         CTTopQyE1S6BMfECCRfiFMnG8l0ZGc3lTyAdyQ2BSgsWDQWBKkCtGssGOzT9+6eVyGyV
+         cRH4Xk4jslclPFSLMxzzt3LZraiZSTJSgt3bUIxRM5B3/yQ4UqImfxpBg5UMKyAUEgKZ
+         2BKzrKHWuE/izomNoE9sJTbI5TutZtH4BITmcpd458Xkb7rejf4jM+GT+mRqWU6lz8HD
+         GXVQQ6l04d8CzQPt8iIrupd9eph38gNliiZFV0k+Z6dEGixOh28RiI4j2XGvkjlgGKhS
+         lvPw==
+X-Forwarded-Encrypted: i=1; AL+hErEU9YqbDtPIDLEHJ9X/kC3pqmjpTeRHhum16Kavvp4S+ZTYdt7K34F+KraFO3UYPVjGbERYvymuRQ==@kvack.org
+X-Gm-Message-State: APuU4Z8rrNoFT6S0H+qS/w3dAhirkNHy4wyuiXvxvvMqouUuLAiGO9of
+	Lj4yKYWDzWELLvkUTBvkYkG/ADvTf+7h6dYDKlp3w9ONbUp/8aI4kBNP
+X-Gm-Gg: AZFdTZcw72KkNCSnHxN9SjZhAJXRQ6CLwsEzYQ2V1eqU5AB8NVGk3JU1G9+5rIyR1cJ
+	agwE1zE2sdD5k40NZNLx8v+AHBT+GQJ4UytCB5zbZh1MRwaYauSP/fcAC2UepS7JTMHBdmK26jt
+	uIP9rK3ZyLKAzLXiI/qFL23SUqcKW9pW/KugZhOXt8JnVPM17dcgJ9OrDVtbqMOGcIggVEH06zT
+	y33ru43V8b5759H41Qfr6CygzsZi2G5vpTckQzrAh54EUFchO8gncxkq7VPfCl84dJ22DPu716H
+	h+MTXKG/eTfd8mYl+xBhCzUbvwYB9sP1pPJMRmXWgHQ6Esm+jYzXXKepBKSoMloyl+gc1MAjLbm
+	2KuWrDi8qHK+RRK7H8PdlXXOlVbE/ksPAj6SP+KtcOYD3KhKSsghbX84T9BEGRYKqeOBq3/XOnN
+	DOuPsBQKd6+IZTcyrhcmd/qN6SrJBzMn65DElDs2V7DoVMlFLbAS/EWH0+7r9LkZ1jWqPCn2iaf
+	styaL64zyg7ft5O7qFCybW6+Oe+GdrvpcGVI9G5ZvgziGtnanRfKK+iG9+b+pZSoWNObxaZiRxd
+	jqJ7Ln5KQLecXKgcPBxMPqDdYVefu1c34iMYa2KS6q1FsQ==
+X-Received: by 2002:a05:600c:4f89:b0:4bb:6847:7927 with SMTP id 5b1f17b1804b1-4bbeb8cf403mr22373585e9.7.1796373465673;
+        Fri, 04 Dec 2026 00:37:45 -0800 (PST)
+Received: from tiehlicka (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm37951965e9.11.2026.12.04.00.37.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:37:45 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: Thomas Gleixner <tglx@linutronix.de>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Tejun Heo <tj@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Harrison Crosse <harrison@crosse.dev>
-Subject: Re: [PATCH 1/3] mm: gup: handle fault retries in __mm_populate()
-Message-ID: <axJ6F_epADx0JFqx@e129823.arm.com>
-References: <20261203-infinite_mm_populate-v1-0-da5f1bccb3a2@arm.com>
- <20261203-infinite_mm_populate-v1-1-da5f1bccb3a2@arm.com>
- <5tquqhc2n25vmdevfqsq76ws6r2cb4ifp2b3pz4fs6mrhjgio4@uktohq7tjr56>
+	Michal Koutny <mkoutny@suse.com>,
+	<linux-mm@kvack.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	cgroups mailinglist <cgroups@vger.kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Michal Hocko <mhocko@suse.com>
+Subject: [PATCH] futex: Allocate private hash before cgroup_can_fork()
+Date: Fri,  4 Dec 2026 09:37:31 +0100
+Message-ID: <20261204083731.564924-1-mhocko@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5tquqhc2n25vmdevfqsq76ws6r2cb4ifp2b3pz4fs6mrhjgio4@uktohq7tjr56>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 8230E18000D
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4617DC000E
+X-Stat-Signature: 98zezjpr69q5eniqeqzdzz9qzcwa7kqp
 X-Rspam-User:
-X-Stat-Signature: 9mjrwf93q14bo6ro615u5cy7twbpdmhi
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796373022-516124
-X-HE-Meta: U2FsdGVkX1/FizMZUdYoKQcYA8ighmCJCEwR+ID1eKjhuGFJvWRovab0DEP0AyuJL6ZQEhlMIdagy/5V3hyhd3ck3y/Zx37NWUTzjXfXF237xetKbzUPMfGbOyQhJDn9oly+aEIs84qgEiZLxInpJlCnUDqp1iu1bmdseSM6QzjhJRTvfo3ja01Uu8zpCtv0Wd8diFZvHkXT5JO5nSo5SucV8vXB5a7jdahswN1CN2ZGpuv99F4mru7yied6+6t84gNnm9cwyqAGxg8E1Crr6zyRvniqfI8oECHt/ureNYJcVYrT9UoHduHCDwNA/wTxklZJswbo4m3bk+PSfJ38EO9uN34uTenMbHb+7SQxuMvx2AdrdSqDfWCMPG92TZapw0zifiPxXbvpfTROifbwitz2cxLUfPgMmZzNECqo0/CaCPYP3tXbEae4jef6+4IqIGMgoUSp4SunzieidrVhinSiHBHSdYiW0MGNXEAHSDtWYTk7ZjZaR9kNDK4atNvOEJJjRSTfYw4ikKujfmeq/57ERzu+pahOMS77+6CqEJL3ZMTOoWF65+aS6RjTF8MElikHYe7/bYvqwJNtynSgUG6fd/Tdn56sb+tLagHrMD5S38lRj8Kvnmfhdl/+wNFNrncJmwTG7SIcU4aXBZSwKiSfkCduLniYyCTYImdZzH4fhghPTNf7A3KBI1d+G2rAA7FwG09qNqHaFJm0Pda6swNCN+S9OoveaJsKzbSd6SF/HDOLwshAtpJPMLxsgFjSi3Axn1558OwcOlVZ5sGafXlkqKAQAktPup9w8LLCPI/d1sBljbjHsfH7bgcJKfx1ASgujlOKzyy+zOhBcX4mzmZbP8xvBqctAZiDIKYCCkndGl8JyFSdq+ay0e22KBraVn+EQZJIPpGfekoqt8W/rsBMz6P9RlxSRPhvAZSXK3QTnskI8uRt8C5uvcdO6PrvY5+s7cT3L/ngH7CuyuN
- HvniY06l
- w3Yg/x9MEondOWpGzITmp82LQp5gAMgzCPT3A3RQpcdnmdfUcP+PwuLjVZb7VhVO9Ncv1y8hRwofjaXGAkxT/sudddKM58YdLcigeK0z+br5AlQ+OYVJlD9YrdA6f9YNSTe1EczIEXRK5BpsHFQupaDErKunYX7VQuBys41mv09D1BT4QDndELtkXkthNQfdhrsc5MeLMYl5/5sBZEmkCPsV0qOlwbu+y/L1cgYUuHS05vxrw2T6hL8WJ1Mu8nHFYEvl78/zT0nFHRjbJb0brjuz9w+mUCu+meahSumHZcYCZM2N/hBZxhQuMOC4heSYs5xHny4a+0fTdDYfuaOFBN5mX2Sf3XxGxmeuGM3dUMMGDzCmvUWiAIcN0U5eLrckYajoeDUCiAu+pYO1E9LgMUCX7hI2SiAo5kxwVloPU7eU01iWClWva7G/01EfrosQyYkgLLllc5J5vbwVPeSXDn6fiavExiqY0HijDDYZI/JwV8Pl/k41WnoUeilmnPYffQWvkKcNxICaitW6quX2klEUj63hOXfJ5erbKSYatB1US42SULz1DZqoQwPH4XcJ5Y4w6
+X-Rspamd-Pre-Result: action=add header;
+	module=dmarc;
+	Action set by DMARC
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-Rspam: Yes
+X-HE-Tag: 1796373467-66851
+X-HE-Meta: U2FsdGVkX18B2ctU0G/KWVO5dduzyUdsXw5mNJ81kfWHi9+lcc+UGSQobD7NBve1lLgqszUdHXMDNvvKHkGquf397Fq4Vit79TQYLFygRkU63+m+bY/jy9wK0WUam/BFGpD5rE2v7B6zM5YO9iBqbQGepnETMUlyoKD4cJ2sv9A4qbTDbn9MIqElqchXHNzyCm/FESCremAPSifmEU8wnc0xIHZ3sz+VtE9nTAm5ODuB6ogdBt4B/6wEfQev90UzhmEJcM/+XvwgC43ShgcyVX5xnkdhT0mCjJ5lCCt6aiB0B38RyxOaN2BgyyzQfY6IWo6vGmLRFeSowqqkOULhhCxnvgwZB8gkv5YVTksAEqGW49aTGkJpWZY1cTkzHUyaek/zv90NKa0dbOfqwOlZJdj6lBnindXJVZ1uiZpjtA5gENAPDPsRm2GJ+bD6RNah4eP9eC3f/B74nvtcCfGDb/6UHWqZlC+f5WTsscKdWBL8kOluB+wvL3rgFOHUnHzup/gkaz/MokIivilKU2xnfndKl0SQs7H35H43UzPeezGbBEwvhrb6hN3Z06/0KFo80yeQfMAatpx4E6o2IDeGUomSoZKdfS8auk7lhGK10f6vsW8e9WWl2xPPct4NfVz0MQfTO7P5Ds8k4srTjM0WGA6WH2707QC+xD7PidXkuftChhVNEbPJdVvULykNkcWrhVnZ9bWMQVoL16ScZ1kP60z1GhQeBdAbuAPK7Rda+eQJ8Q3MyUzpfgODwLN09J7V/8/HidYNVGlM5L6TefQSKBDkYT4dFGvit7x6EzLOoGHgo9Z+a8jHd/SU2AKZqOjtYadHftWzNwp3FERb8hxCrh0v5r62ZG/u46sM1O+Bub8SjpgfyjI+IIy9TZgNPNLVqsLBQC9cMwAcqsbGVpBfqjorEOQANUCXdy/XebL4yf9G7zmN6v3Yhqe9DKXC3ttjvky3ny+/NRCV2Mv+eEC
+ JhpvHH8C
+ od7EoCJFb4SXia7c/J4QlihK2yz4CHXYJH8ZaRlWuR9rloAkssfH1IMQbHOVVf8TumDjJ/1p9m90oyzDxO5hjC19Cv86QQC8K+tzbUb16TFa08qwmh8If+Gqlg94eHa7T8YyyD2trVwTyaI0njs1eoCBwjv1lbcEqbcib/K2gbjPvoOKfijws3XiqN/245sThrLJoTjK7Dcj2ssGoLzXNsdoIgUdYrxfECMyYYnh+zmVybEl+Atokh16uflNiT963qj9TNHAfcPvSpFpfxEiNWVEcyNmiEsdIEs+2B49+L3EsZKn5wl8l4lvmLNEonR65UWtm+gJvJJT32WwD6CRe6O4oAUIvUtVBr8aPUA/GlGACT114+Yj9cvno3MLenzopUaPyGdglMN6bLR8dmzPIL1onODm5uUeuSbX9RtPBu65I9P7cfAwSnCkH6sFeipn/HvNkuXyKC2dDXOIF0x4uqYlJbEhp8B5/ybweFIXmczqKsrYAPt9ZAtU5blP/jOaq4Bf+l/sm+KQuhDXxMzls5n2ChPU14y7l11CHNUoWCltTxy3rIkZxm3g9IYYlUdwK5EfB8VDArYCR4vqwoZj6lhzxlCq3zNHZqU0V0Jj+ENzYpYM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,371 +117,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 10:23:05PM -0500, Liam R. Howlett wrote:
-> On 26/12/03 03:17PM, Yeoreum Yun wrote:
-> > When populating a file mapping whose reads repeatedly fail,
-> > __mm_populate() can retry the same page indefinitely.
-> > 
-> > On the first fault, filemap_fault() may drop mmap_lock before reading
-> > the page and return VM_FAULT_RETRY without reporting the read error.
-> > __get_user_pages() then returns the number of pages processed, which
-> > may be zero. However, __mm_populate() retries the faulting page without
-> > FOLL_TRIED, allowing this sequence to repeat indefinitely.
-> > 
-> > To address this, track whether __get_user_pages() dropped mmap_lock
-> > After reacquiring the lock and looking up the VMA again, retry a single
-> > page with FOLL_TRIED.
-> > 
-> > Fixes: 6b4c9f446981 ("filemap: drop the mmap_sem for all blocking operations")
-> 
-> Cc: Stable ?
+From: Chris Mason <mason@kernel.org>
 
-Ah I missed. Thanks.
+A clone(CLONE_VM) that allocates a private futex hash can reclaim or
+sleep at a memory cgroup limit. A task migration between cgroups that
+starts meanwhile has to wait for the clone(), and every fork and exit on
+the machine can then stall behind the migration until the allocation
+finishes.
 
+copy_process() holds cgroup_threadgroup_rwsem for reading from
+cgroup_can_fork() until cgroup_post_fork(). With CLONE_VM it calls
+futex_hash_allocate_default() in between. If the mm has no private hash
+yet, or the thread group has outgrown the default one, that call makes a
+GFP_KERNEL_ACCOUNT allocation under the lock. Every fork and exit takes
+the same lock for reading, and a waiting writer blocks new readers:
 
-> 
-> > Co-developed-by: Harrison Crosse <harrison@crosse.dev>
-> 
-> You are missing Harrison's signed-off-by here.
+    clone(CLONE_VM)      holds the lock for reading, in memcg reclaim
+    cgroup.procs write   waits for that reader
+    every fork and exit  waits behind the writer
 
-Yeap. Will do.
+With CLONE_INTO_CGROUP, copy_process() also holds cgroup_mutex across
+the allocation, so other cgroup operations wait as well.
 
-> 
-> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> > ---
-> >  mm/gup.c | 27 ++++++++++++++++++++++-----
-> >  1 file changed, 22 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/mm/gup.c b/mm/gup.c
-> > index ec0bc9920216..d2ff0b667e37 100644
-> > --- a/mm/gup.c
-> > +++ b/mm/gup.c
-> > @@ -1886,7 +1886,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
-> >  }
-> >  
-> >  /**
-> > - * populate_vma_page_range() -  populate a range of pages in the vma.
-> > + * __populate_vma_page_range() -  populate a range of pages in the vma.
-> >   * @vma:   target vma
-> >   * @start: start address
-> >   * @end:   end address
-> 
-> Please add @retry: to the documentation, it'll create a warning for the
-> docs people otherwise.
+The fix used here is to allocate the hash before cgroup_can_fork() takes
+these locks.
 
-Okay. Thanks!
+Fixes: 7c4f75a21f63 ("futex: Allow automatic allocation of process wide futex hash")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+ kernel/fork.c | 28 +++++++++++++++++-----------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-> 
-> > @@ -1905,8 +1905,8 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
-> >   * If @locked is non-NULL, it must held for read only and may be
-> >   * released.  If it's released, *@locked will be set to 0.
-> >   */
-> > -long populate_vma_page_range(struct vm_area_struct *vma,
-> > -		unsigned long start, unsigned long end, int *locked)
-> > +static long __populate_vma_page_range(struct vm_area_struct *vma,
-> > +		unsigned long start, unsigned long end, int *locked, bool retry)
-> >  {
-> >  	struct mm_struct *mm = vma->vm_mm;
-> >  	unsigned long nr_pages = (end - start) / PAGE_SIZE;
-> > @@ -1949,8 +1949,10 @@ long populate_vma_page_range(struct vm_area_struct *vma,
-> >  	else
-> >  		gup_flags |= FOLL_FORCE;
-> >  
-> > -	if (locked)
-> > +	if (locked) {
-> >  		gup_flags |= FOLL_UNLOCKABLE;
-> > +		gup_flags |= (retry) ? FOLL_TRIED : 0;
-> > +	}
-> 
-> An if statement is longer, but worth it here, imo.
-> 
-> >  
-> >  	/*
-> >  	 * We made sure addr is within a VMA, so the following will
-> > @@ -1962,6 +1964,13 @@ long populate_vma_page_range(struct vm_area_struct *vma,
-> >  	return ret;
-> >  }
-> >  
-> > +
-> 
-> double blank line.
-
-Grr. Sorry. I'll get rid of it.
-
-> 
-> > +long populate_vma_page_range(struct vm_area_struct *vma,
-> > +		unsigned long start, unsigned long end, int *locked)
-> > +{
-> > +	return __populate_vma_page_range(vma, start, end, locked, false);
-> > +}
-> > +
-> >  /*
-> >   * faultin_page_range() - populate (prefault) page tables inside the
-> >   *			  given range readable/writable
-> > @@ -2028,10 +2037,12 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-> >  	struct vm_area_struct *vma = NULL;
-> >  	int locked = 0;
-> >  	long ret = 0;
-> > +	bool tried = false;
-> >  
-> >  	end = start + len;
-> >  
-> >  	for (nstart = start; nstart < end; nstart = nend) {
-> > +		unsigned long populate_end;
-> >  		/*
-> >  		 * We want to fault in pages for [nstart; end) address range.
-> >  		 * Find first corresponding VMA.
-> > @@ -2058,8 +2069,14 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-> >  		 * Now fault in a range of pages. populate_vma_page_range()
-> >  		 * double checks the vma flags, so that it won't mlock pages
-> >  		 * if the vma was already munlocked.
-> > +		 *
-> > +		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
-> > +		 * the faulting page with FOLL_TRIED, so the fault handler
-> > +		 * reports errors instead of making us retry forever.
-> >  		 */
-> > -		ret = populate_vma_page_range(vma, nstart, nend, &locked);
-> > +		populate_end = (tried) ? nstart + PAGE_SIZE : nend;
-> > +		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, tried);
-> > +		tried = !locked;
-> 
-> if the lock is dropped and another thread unmaps or moves the page, the
-> retry will look up the vma at or after the start address and will hit
-> the wrong one.
-> 
-> The initial patch saved the retry_addr to avoid this.
-
-You're right. I handled this in a separate wrapper in an earlier version
-(See another attached code), but dropped that handling while simplifying
-the code because the wrapper seemed overly complicated.
-I'm not sure why I overlooked it...
-
-Anyway, I think we don't need to save the retry_addr. it's enough to clear
-tried when it's required like:
-
-@@ -2028,17 +2037,20 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-        struct vm_area_struct *vma = NULL;
-        int locked = 0;
-        long ret = 0;
-+       bool tried = false;
-
-        end = start + len;
-
-        for (nstart = start; nstart < end; nstart = nend) {
-+               unsigned long populate_end;
-                /*
-                 * We want to fault in pages for [nstart; end) address range.
-                 * Find first corresponding VMA.
-                 */
-                if (!locked) {
-                        locked = 1;
--                       mmap_read_lock(mm);
-+                       if (mmap_read_lock_killable(mm))
-+                               return -EINTR;
-                        vma = find_vma_intersection(mm, nstart, end);
-                } else if (nstart >= vma->vm_end)
-                        vma = find_vma_intersection(mm, vma->vm_end, end);
-                        vma = find_vma_intersection(mm, nstart, end);
-                } else if (nstart >= vma->vm_end)
-                        vma = find_vma_intersection(mm, vma->vm_end, end);
-@@ -2050,16 +2062,28 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-                 * range with the first VMA. Also, skip undesirable VMA types.
-                 */
-                nend = min(end, vma->vm_end);
--               if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT))
-+               if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT)) {
-+                       tried = false;
-                        continue;
--               if (nstart < vma->vm_start)
-+               }
+diff --git a/kernel/fork.c b/kernel/fork.c
+index d55a7d21a8fb..154bfc8e1be9 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -2427,6 +2427,23 @@ __latent_entropy struct task_struct *copy_process(
+ 	p->rethooks.first = NULL;
+ #endif
+ 
++	/*
++	 * The futex hash is charged to current's memory cgroup, and the charge
++	 * can reclaim. So allocate it before cgroup_can_fork() takes
++	 * cgroup_threadgroup_rwsem for reading, which every fork and exit
++	 * needs, and, with CLONE_INTO_CGROUP, cgroup_mutex.
++	 */
++	if (need_futex_hash_allocate_default(clone_flags)) {
++		retval = futex_hash_allocate_default();
++		if (retval)
++			goto bad_fork_put_pidfd;
++		/*
++		 * If we fail beyond this point we don't free the allocated
++		 * futex hash map. We assume that another thread will be created
++		 * and makes use of it. The hash map is freed with the mm.
++		 */
++	}
 +
-+               if (nstart < vma->vm_start) {
-+                       tried = false;
-                        nstart = vma->vm_start;
-+               }
-+
-                /*
-                 * Now fault in a range of pages. populate_vma_page_range()
-                 * double checks the vma flags, so that it won't mlock pages
-                 * if the vma was already munlocked.
-+                *
-+                * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
-+                * the faulting page with FOLL_TRIED, so the fault handler
-+                * reports errors instead of making us retry forever.
-                 */
--               ret = populate_vma_page_range(vma, nstart, nend, &locked);
-+               populate_end = (tried) ? nstart + PAGE_SIZE : nend;
-+               ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, tried);
-+               tried = !locked;
-                if (ret < 0) {
-                        if (ignore_errors) {
-                                ret = 0;
-
-> 
-> >  		if (ret < 0) {
-> >  			if (ignore_errors) {
-> >  				ret = 0;
-> > 
-> > -- 
-> > 2.43.0
-> > 
-
-
----------&<--------
-
-mm/gup.c | 84 ++++++++++++++++++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 66 insertions(+), 18 deletions(-)
-
-diff --git a/mm/gup.c b/mm/gup.c
-index d19944c3e7915..8f77b6bf3d34d 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -1886,11 +1886,12 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
- }
-
- /**
-- * populate_vma_page_range() -  populate a range of pages in the vma.
-+ * __populate_vma_page_range() -  populate a range of pages in the vma.
-  * @vma:   target vma
-  * @start: start address
-  * @end:   end address
-  * @locked: whether the mmap_lock is still held
-+ * @retry: whether retry or not
-  *
-  * This takes care of mlocking the pages too if VM_LOCKED is set.
-  *
-@@ -1905,8 +1906,8 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
-  * If @locked is non-NULL, it must held for read only and may be
-  * released.  If it's released, *@locked will be set to 0.
-  */
--long populate_vma_page_range(struct vm_area_struct *vma,
--               unsigned long start, unsigned long end, int *locked)
-+static long __populate_vma_page_range(struct vm_area_struct *vma,
-+               unsigned long start, unsigned long end, int *locked, bool retry)
- {
-         struct mm_struct *mm = vma->vm_mm;
-         unsigned long nr_pages = (end - start) / PAGE_SIZE;
-@@ -1949,8 +1950,10 @@ long populate_vma_page_range(struct vm_area_struct *vma,
-         else
-                 gup_flags |= FOLL_FORCE;
-
--       if (locked)
-+       if (locked) {
-                 gup_flags |= FOLL_UNLOCKABLE;
-+               gup_flags |= (retry) ? FOLL_TRIED : 0;
-+       }
-
-         /*
-          * We made sure addr is within a VMA, so the following will
-@@ -1962,6 +1965,47 @@ long populate_vma_page_range(struct vm_area_struct *vma,
-         return ret;
- }
-
-+static long __populate_vma_page_range_locked(struct vm_area_struct *vma,
-+               unsigned long start, unsigned long end, int *locked)
-+{
-+       struct mm_struct *mm = current->mm;
-+       struct vm_area_struct *orig_vma = vma;
-+       long ret = 0;
-+
-+       ret = __populate_vma_page_range(vma, start, end, locked, false);
-+       if (ret < 0)
-+               return ret;
-+
-+retry:
-+       if (!*locked) {
-+               if (mmap_read_lock_killable(mm))
-+                       return -EINTR;
-+               *locked = 1;
-+
-+               vma = find_vma_intersection(mm, start, end);
-+               if (orig_vma != vma || start < vma->vm_start)
-+                       return 0;
-+       }
-+
-+       if (ret)
-+               return ret;
-+
-+       ret = __populate_vma_page_range(vma, start, start + PAGE_SIZE,
-+                                       locked, true);
-+       if (!*locked) {
-+               VM_WARN_ON_ONCE(ret != 0);
-+               goto retry;
-+       }
-+
-+       return ret;
-+}
-+
-+long populate_vma_page_range(struct vm_area_struct *vma,
-+               unsigned long start, unsigned long end, int *locked)
-+{
-+       return __populate_vma_page_range(vma, start, end, NULL, false);
-+}
-+
- /*
-  * faultin_page_range() - populate (prefault) page tables inside the
-  *                       given range readable/writable
-@@ -2027,25 +2071,27 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-         unsigned long end, nstart, nend;
-         struct vm_area_struct *vma = NULL;
-         int locked = 0;
-+       bool renew_vma = 1;
-         long ret = 0;
-
-         end = start + len;
-
-+       if (mmap_read_lock_killable(mm))
-+               return -EINTR;
-+       locked = 1;
-+
-         for (nstart = start; nstart < end; nstart = nend) {
-                 /*
-                  * We want to fault in pages for [nstart; end) address range.
-                  * Find first corresponding VMA.
-                  */
--               if (!locked) {
--                       locked = 1;
--                       if (mmap_read_lock_killable(mm))
--                               return -EINTR;
-+               if (renew_vma || nstart >= vma->vm_end) {
-                         vma = find_vma_intersection(mm, nstart, end);
--               } else if (nstart >= vma->vm_end)
--                       vma = find_vma_intersection(mm, vma->vm_end, end);
--
-+                       renew_vma = 0;
-+               }
-                 if (!vma)
-                         break;
-+
-                 /*
-                  * Set [nstart; nend) to intersection of desired address
-                  * range with the first VMA. Also, skip undesirable VMA types.
-@@ -2060,14 +2106,16 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-                  * double checks the vma flags, so that it won't mlock pages
-                  * if the vma was already munlocked.
-                  */
--               ret = populate_vma_page_range(vma, nstart, nend, &locked);
--               if (ret < 0) {
--                       if (ignore_errors) {
--                               ret = 0;
--                               continue;       /* continue at next VMA */
--                       }
--                       break;
-+               ret = __populate_vma_page_range_locked(vma, nstart, nend, &locked);
-+               if (!ret) {
-+                       renew_vma = 1;
-+               } else if (ret < 0) {
-+                       if (ret == -EINTR || !ignore_errors)
-+                               break;
-+                       ret = 0;
-+                       continue;       /* continue at next VMA */
-                 }
-+
-                 nend = nstart + ret * PAGE_SIZE;
-                 ret = 0;
-         }
-
+ 	/*
+ 	 * Ensure that the cgroup subsystem policies allow the new process to be
+ 	 * forked. It should be noted that the new process's css_set can be changed
+@@ -2450,17 +2467,6 @@ __latent_entropy struct task_struct *copy_process(
+ 	if (retval)
+ 		goto bad_fork_cancel_cgroup;
+ 
+-	if (need_futex_hash_allocate_default(clone_flags)) {
+-		retval = futex_hash_allocate_default();
+-		if (retval)
+-			goto bad_fork_cancel_cgroup;
+-		/*
+-		 * If we fail beyond this point we don't free the allocated
+-		 * futex hash map. We assume that another thread will be created
+-		 * and makes use of it. The hash map will be freed once the main
+-		 * thread terminates.
+-		 */
+-	}
+ 	/*
+ 	 * From this point on we must avoid any synchronous user-space
+ 	 * communication until we take the tasklist-lock. In particular, we do
 -- 
-Sincerely,
-Yeoreum Yun
+2.56.1
+
 
