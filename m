@@ -1,93 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C70B606A322
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 190BF606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyQvFkJc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrQdtVU3
 Received: by kanga.kvack.org (Postfix)
-	id 0C4866B05B4; Fri,  4 Dec 2026 04:22:29 -0500 (EST)
+	id E63426B00EF; Fri,  4 Dec 2026 04:27:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0755A6B05B5; Fri,  4 Dec 2026 04:22:29 -0500 (EST)
+	id E14196B05B3; Fri,  4 Dec 2026 04:27:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF6E86B05B6; Fri,  4 Dec 2026 04:22:28 -0500 (EST)
+	id D2A646B05B7; Fri,  4 Dec 2026 04:27:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C4EC66B05B4
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:22:28 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 57606802D2
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:22:28 +0000 (UTC)
-X-FDA: 85505759976.29.F9D8E43
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 9DF40100004
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:22:26 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nyQvFkJc;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id AA5396B00EF
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:27:07 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 753371402B6
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:27:04 +0000 (UTC)
+X-FDA: 85505771568.12.03EDD32
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id D89EB4000E
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:27:02 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YrQdtVU3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796376146;
-	b=QcREJSDltTQN2TygnEFsLHk9VypLi7G3gsINSBkR487LpAi6tjJ2dlZxZDRRmDqHpsiTWz
-	eMV88IQg7zyIt05/J3MsD5POjifbylYGqMghZVI9mkFJXrvJeD3bEB46Q4FFLsdUFuhbx+
-	7CT5JcfNNOctnrqGD2OJZJMluPnl+FQ=
+	t=1796376423;
+	b=fUKp2I7qFCFp3JLjX6qeC6QwS6L1n2D8tadrZ4/nQBQsfgUczw7ufAsDQBuUXRbqp5tsTW
+	Hg598833roQF221m7d6s5glBVytZ41vbYsXo8YnnlGhxymGJeNL2jwuzGuLxjDAx/GlEy4
+	volMihfxhmc0tUxK24/BGfNjiTvxiQI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796376146;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1796376423;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5daM9B6xPZP3sekMjDE09Gb5KMExQydX4NHrbTk5jxM=;
-	b=jC4zDPm6dqhMrfPJzuCJ4vWMYIEB++Szan8IO86xsfyWr5cVUGujWLFAmFxsJMObiaJuSQ
-	iiMSHnxh01LIifSVtPr9icloaXWs3xOroYBPD+fqrHKY1C7UXKbMyRiZkAb1jLcuZIaC2X
-	+4Vaiv2MErtjuBj3GazMKnJgTvbLXbk=
+	bh=LQbptFoMruJ1EFOUSEABo3UcQZGPmXCgmu8uh07W7ts=;
+	b=cekZ023yDC7Iamtsi3aAwQT7Whdlari22ATFkvd4dvaOVSD8BP5DLgL8DcJKJ4jwAlBfb0
+	W7HIXdDvT7DacbT4hBuzklMiuF3DyiExZz7ZeOEq4R1r5tAesQsp4xnfTt8p7c6jsW2/Kc
+	BldavtpiwNsA1Zx18v/Cs1PuWiG5sR4=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nyQvFkJc;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YrQdtVU3;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AFB4440349;
-	Fri,  4 Dec 2026 09:22:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519C71F000C2;
-	Fri,  4 Dec 2026 09:22:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9F5FE60A52;
+	Fri,  4 Dec 2026 09:27:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD37F1F000C2;
+	Fri,  4 Dec 2026 09:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796376145;
-	bh=5daM9B6xPZP3sekMjDE09Gb5KMExQydX4NHrbTk5jxM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=nyQvFkJc/deDh5sHd9mNPlLb2T2oi/9L3k5IqXrCR5rKkrQ/UAEsG/t3dpp5DZlar
-	 IY/FiPsvQ4ytZQXqbDXevRem3agb9m+w5JXpyOl0EzHdbWwOflEoGFwgN4UNQ2mqN6
-	 EB2/vrE5GqNPVznipFJKNbeO0vj8IvSzMEZXRUy0QzfW29Amlmd5PRrg7N0RWbicm4
-	 CK6KirA2mML2dtyew6H9tS2ZDKSheJXFBRegEHGnfYpRx131xBhenarREAmhM3aeHM
-	 +XcuVKTGvxHt2ySwu3ifN20A7f2hyte+fFjgJjqQ2YkQZTfu8obYcDnKpX/B7IBPQr
-	 6ieWQO5AcdCFw==
-Message-ID: <sashiko-outbox-249496@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 02/10] riscv: add infrastructure for preemptible
- this_cpu operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
- il.com, 
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261204085859.42277-3-cuiyunhui@bytedance.com>
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
- <20261204085859.42277-3-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:22:21 +0000
-X-Stat-Signature: xhz56ao7ziyytoooih5rtsujy9q75q3p
+	s=k20260515; t=1796376421;
+	bh=LQbptFoMruJ1EFOUSEABo3UcQZGPmXCgmu8uh07W7ts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YrQdtVU34OxZTmK2UB2UurCDZg1CXAB5RTfrKOWEoQhvnEQr43/5i+/ftElE4Sr4N
+	 HKrzOhN1ITIUJgZjG9HtGza9UVO0f2QfNAwsN39bxf3gYGJ+mKqaHoHOgIdxmkuUWo
+	 bNzJH0NzJS6VHror4RgUPH6N9sB1KQTGzTBf3XIM7zSA85+0PaIXHaAIjC/7dMqw3u
+	 ILTxeZMTkIal7PxYReprG9ZmtHxcw22q3Jos0uayHu/DLf19703VF9U/asSC7VI86q
+	 hc4ZE3CSx9kLnSOwumogUip+1g2teI3VqH07tV1NQnANFxebWFbQImIolNK796VQOM
+	 eMDJNiWt4YHRA==
+Date: Fri, 4 Dec 2026 09:26:56 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Rientjes <rientjes@google.com>, 
+	Ben Gardon <bgardon@google.com>, Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org, 
+	LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
+ in exit_mmap
+Message-ID: <axKEnjvt0jROIfTu@gremlin>
+References: <20261202212147.379270-1-mhocko@kernel.org>
+ <20261204090827.568530-1-mhocko@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204090827.568530-1-mhocko@kernel.org>
+X-Rspamd-Queue-Id: D89EB4000E
+X-Stat-Signature: 1dixodhck69zxaoor3aj677r6qg9skfo
 X-Rspam-User:
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9DF40100004
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796376146-399247
-X-HE-Meta: U2FsdGVkX19qPnJMORjf/bc6YVgx9OpP6JdAeNG5WjKqYsxJWyB1D71HNxpsOsZLSm50jny5+NmVn0Ah//SbXo+eflwzAyHVVxikM8F/wW4EHyT2yaCZdOvltvoVeRsxTFEczgnpLyKVZ7r958EdPxkLjGP4OVOnu6OJp2w4k+5+n+73DS/mT64IcVHccNVp7YDp5wzKLH8os42FHEPIZtlYsJgOyVQp9LriljscP729ncZoy8M59vZGy8QIkFqjkkw1HamQvY7YsYWmT4AFh5lRQFWTE5Cjt90j33kSpSRhcx6hAtNSxh96nEqxF/PbhiY3RiCXXXich45o4OgUWcDnzQmCRznPHZrn9iKSgawzgSpUBmZ8wJEhY5qveGLXl5wmQH5JHitpZrhUJeHfZenhmmmtv+qbOBaGX1om4b/znrYotxPaM7WHSaAUNgQrGGRRsAZOSxItEFJI52zFrXEVUnvh8tXo21qucxMih4An+SnW1mPgQFaoU2RX1kgRILJ3hDOfS9Lq+e9HML1hfqyxw8Tria0ZU525hRrYIOaWlZwvuw2YARaIR83BgGm+GqBMgxEcqtJqDPkiGfn9vV4CXvG38YoISKsAKLvGKLc0vn2fXOPFlRtE/0SDhPzbIIUVnLA8MBPK/6NhxnBFWyFzoipMmBdp5/Bo/aqhh0nlUs88VyFXqI9uj39MFdRHvu1WpsLLPTTOKidxMpnJPyHt4BBcw85C9ksud19KtGOwL7uih9dukJwdQU88L9ByZw1UvUDbFGQgIjxzrytZegfgTDkVpil10Unrp5RsmEW31Py9yXPpDIxJwSVnpJUEpJAAhQjsoxU60aVQXX6QqgpmJfi2uW2w+y2UxPkUEExFCj8xPDGvRVhVkklZplf/B/gGYaQvx1sBYyX/vGri4cP30rrk9bLIP7vHMXYfVc+cEuI0bJzSgNC1oiFc8H1AeEEwi9j8wPGKFMcntca
- ekK5UuwC
- JHVtySDLvzqEVFSZQrL9we7x5kVKVh3kA7cvopy0YfbXlazUBr2V+Eofi4BP0aNT1vwWa6tNR6mxuBY/ti467kQDc8ZYusGOrnaPPwDGJMthcpYTPb8M0JPYlND2LQKsDKmqQA1XbJKYsy0RuFoKrTbiaDH0+N6MGLlbRythrB4J80g926bNnXEdvGZNQqe4jnRkr1LKqiMNZuA9QECqW/e4e/mYDreMP6imtuAZ8+3ekvNdkUbllysZ8InSGQ+Q4ucunTuP7Otpr7sWH02nbRNXgw1VFF3vGd0CuSMbwLfV2MBYMfy5Pu8dotj0l66+rJLC8peSfvVFUXFML+Rsa1miBz3rc0wEqwGQHDUktfMdhb/pwJkSjfqTIuljC5Nlp5PeDhMwKro7uWO66heVegTvbXZpav9qHQ+0AFNUHFY3tmdern+1tHnTCLtKdIb7jj91Vmziyv7O2v6ncBYlwv6fTv61UJrcqrPouQWGWVnnnyuxSdLG9kasXx6xWWr0fH9GMsOdQY0OZrus8KOsErQqS5vefK06aWfVg6CFq46M8jSgG2oS/Yuz3TLcUoeSLyxyOANH8rKAN5fCZXhmtAjRLLbjnJg6T4Rp4wqHdiIhaTjx6fbDKRz9lD/t8R/XSNHLWJH0WSqgnkp8uZ6gy5ebUQFSVEFEZxvAWthFgW33urgZEpV0aZGq/hkQ5SiuNgAe+TPtzDd2Agkou3BvhkRledZE4UOmZa+aG6o0b2Z+bQdBzkatbtRnft515yK4gbSqqYYjL9nAArmGHgvLENwiJZ8TBXCZwpWwypwSxrbUaX70XAeGOAUvxGiSfQ9972UE35451CViqH4miTuZcw6gi05TEz+paJi7CBVYbxByHNscOpDKSm2kPJ7nnG77q6g3xlbRxy02CcJx8QlE/sLWE7lcZi0f5sVagI4+ejVfq57XdTTPZlcY8SaNWcMwQ8kTeq4651q4YmY4wadYUmy7xxvrF
- rZP16zX5
- VmZrIl9RjGkm243WkonAmQ==
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796376422-628312
+X-HE-Meta: U2FsdGVkX180fsNLhp2qfuJ5RlMenKpicxeQaU4n8Xz03G2KPOhjQkmAshOBZi5yOOdDtYL7/JyrOe5dcgpYKF7JgjvIibfPMbcJBot0XLzS+Awvj//zdxj55PGVhNh2frTjrKBYUzz1s2pvRyEcfTbRTHiIWdd9Zked1F+I+mSF6T+6+cO62A2veZHM2gkeP0DEj3FUeLOFoinsrIHm5VxhhO4xhuuXuB5pO1as8bh7+jY9Vg6X7FeaTB42WOx6A7Y1OliQU6U3/2txxfJyKRFdRVwUpWltx6XX+x+CjBSbVQuyPwOnyz3kV6abfTKM2HzjfOmTfFa+S8DuBEtnHMB7XpPH583AUlb8XS6cGZcupSiIczZcFrGNetoR0O/4kCTYCm69WrGidDKkl1QvF9QmJlxU09IAty/bzfaw/3oDiLtwaDG0MbOK8FuYP9nJjsX874CcitYVsmTgwh5+Dw9Icz5SAwXQoFGdMi9t2Husas0meHhvwtXcu3zQjOnYN6gW8xOBvxDTwZ8ymtEVYj42t3YfzNL2cP/Sx3Liz+39NnLKySKelAy/LNWnVHInfFvowNuPndLTXeXvlmlXkOlurpXZbObbKC+tCdfUiCLQ5GgSucK0kk2PNNmWJqZv/NyVauNoWd1wH+i27yRkbALemUupW8LXQQyIEGaVSzWvx3WKQ6MbWL/hoTdpEm3zWMbW/ws+C2N1pbOEWnazdcLUvyn04n7eZdG1KxXJxNykCX/iHne8G1jpdUh4VTcm7SL16dUW5IHu5bL/NRpI/lQlVSZSG34yZDnNUqhxxby5OiwO6L76uIM/HMqKulMXpw9ff00eHnjdGn6kKvsJIYiNbOSAB98qbskuSlLBHJ8AQEXrUzBd5z5Lzr1yhijYt9ZQE7/Lfdy4GVKC11DxVPbjpjcfdgM1rqGs/D4QJlfGyfZ3u2SWvUDON/F6Zkrblqmx71v8OZl7QGHJPb2
+ zOjk7fub
+ +PxsNAA9ibGqTG7P6vh8eM/XpP0yCxGxrSocM3PP1tWBUMjzphYXKoqQkYb01y4DOcki6Co9tqThwqCI/o22sFs2atKga4u4GigeXG+j/CRt8u+rhZMJHPmxr5mcaUDP17/2PuA1S9QrdSbbl3PlP8Lrc5MKRjBEkRXXNbajPXlttW3zMp2C337o10oEaTZ0sMiEYn0GOLiyqSyFUcH//jMg4qa7J2hmlJUhrWFKhop+X58ySEF6CK9BhcQLjcvQDlwXq4he/kPArcRDcPwViVOAgB+oNG3wJ27ySLHzldj7eD77AsoHnBRw2WYgcfhxguYVWwAtlVAz0QswmFFV3PIQy4D3ySgqv5ainYlqIAihhAtQUpvS56hHngurBZOj+nsCpIkE06riHrRVSOVQPxwnAfBw9VEBvpo60Wv41+2PB+5i6X4Zgn54OuiVn9VcrHLwfINVb4HbRKyG8h7eEpA6D97uSx0j0jkSAP6CiudvXpznRvLuZNM986d8mKdecs7YGPQMJy4U+Slaj/78Bhiu/IBta0H+YpHL/zihwAegwDC7lzkcA2FTi/NAstMMr8Yd27GYQzfDGXZI0s+2n+HF4pnCecYAbD24M
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,65 +96,103 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: thread_info.pcpu_gprs sits in second cacheline causing
-  false sharing
+On Fri, Dec 04, 2026 at 10:08:27AM +0100, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+>
+> OOM victim could have consumed quite a lot of memory through page tables
+> and those are currently released after we set MMF_OOM_SKIP in the
+> exit_mmap path. If the memory consumed through the address space is not
+> sufficient to recover from the OOM (e.g. most of it is shared memory
+> etc.) then we could go after another oom victim even though page tables
+> could have released enough memory to prevent from that.
+>
+> Move MMF_OOM_SKIP in exit_mmap path after page tables freeing to capture
+> as much memory as possible to be released. We need to wait for RCU
+> callbacks to see that memory freed.
+>
+> In order to prevent oom reaper or process_mrelease to stumble over freed
+> page tables they are checking MMF_OOM_SKIP under mmap_lock for read
+> which is synchronized with MMF_OOM_SKIP set under exclusive lock after
+> page tables are freed.
+>
+> The move is safe from the forward progress POV too because oom_reaper
+> will run concurrently in case the exit path gets stuck and also if RCU
+> callbacks are not making forward progress for whatever reason and it
+> will bail out by setting MMF_OOM_SKIP. Up until exit_mmap takes the
+> exclusive mmap_lock they will cooperate in releasing the address space.
+> We are going to see less memory freed by the oom reaper because it
+> cannot tear down page tables directly but that should be acceptable.
+> Please note that the reaper execution is delayed so the freeing should
+> be typically done the exit path.
+>
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+
+Nice, lovely to see my RCU page table work coming in useful here :))
+
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+> ---
+>  mm/mmap.c | 18 +++++++++---------
+>  1 file changed, 9 insertions(+), 9 deletions(-)
+>
+> Changes
+> since v1
+> 	- restore tlb_flush_mmu after unmap_vmas
+> since v2
+> 	- dropped rcu_barrier from the oom_reaper path as there might be
+> 	  an obscure case when RCU grace period might allocate
+> 	  https://lore.kernel.org/all/ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop/T/#u
+> 	- set MMF_OOM_SKIP unconditionally in exit_mmap path
+> 	- reworded the changelog to better describe the actual problem
+> 	  and explain the coordination and synchronization between exit,
+> 	  process_mrelease and oom_reaper
+>
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index 4cb18b217048..eeb39eaeb23a 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+>  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+>  	unmap_vmas(&tlb, &unmap);
+>
+> -	/*
+> -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> -	 * killer will only skip this mm if it's already freed all it can.
+> -	 */
+> +	/* Free batched pages during unmap_vmas ASAP for oom victims */
+>  	if (mm_is_oom_victim(mm))
+>  		tlb_flush_mmu(&tlb);
+>  	mmap_read_unlock(mm);
+>
+> -	/*
+> -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+> -	 * because the memory has been already unmapped.
+> -	 */
+> -	mm_flags_set(MMF_OOM_SKIP, mm);
+>  	mmap_write_lock(mm);
+>  	unmap.mm_wr_locked = true;
+>  	mt_clear_in_rcu(&mm->mm_mt);
+> @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+>  	free_pgtables(&tlb, &unmap);
+>  	tlb_finish_mmu(&tlb);
+>
+> +	/*
+> +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> +	 * killer will only skip this mm if it's already freed all it can.
+> +	 */
+> +	if (mm_is_oom_victim(mm))
+> +		rcu_barrier();
+> +	mm_flags_set(MMF_OOM_SKIP, mm);
+> +
+>  	/*
+>  	 * Walk the list again, actually closing and freeing it, with preemption
+>  	 * enabled, without holding any MM locks besides the unreachable
+> --
+> 2.56.1
+>
+
 --
-
-commit 0d0238bba2276b5a96d3ce6a47b34f916b2e4701
-Author: Yunhui Cui <cuiyunhui@bytedance.com>
-
-riscv: add infrastructure for preemptible this_cpu operations
-
-This commit adds per-task tracking of per-CPU address-generation registers =
-in
-struct thread_info and struct pt_regs, along with exception entry and exit
-handling to fix up those registers after CPU migration so RISC-V this_cpu
-operations can remain preemptible.
-
-Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
-Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
-
-[ ... ]
-
-> diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/as=
-m/thread_info.h
-> index 523e95c1eedb8..4a123d40fbf4d 100644
-> --- a/arch/riscv/include/asm/thread_info.h
-> +++ b/arch/riscv/include/asm/thread_info.h
-> @@ -79,6 +79,9 @@ struct thread_info {
->  #ifdef CONFIG_RISCV_USER_CFI
->  	struct cfi_state	user_cfi_state;
->  #endif
-> +#ifdef CONFIG_SMP
-> +	unsigned short		pcpu_gprs;
-> +#endif
->  };
-
-[Severity: Medium]
-Does placing pcpu_gprs at the end of struct thread_info put it in the second
-cacheline and cause false sharing with struct task_struct?
-
-On 64-bit SMP kernels, task_struct embeds thread_info at offset 0 (64-byte
-aligned) with pcpu_offset at offset 40.  Appending pcpu_gprs puts it in the
-second cacheline (offset 72 on defconfig), sharing it with remote-accessed
-task_struct fields like __state, usage, on_cpu, on_rq, and wake_entry.
-
-pcpu_gprs_entry unconditionally stores zero to pcpu_gprs on every trap in
-handle_exception() even when already zero, and each this_cpu operation writ=
-es
-pcpu_gprs twice while reading pcpu_offset from the first cacheline.  This
-dirties two cachelines and bounces owner->on_cpu in mutex_spin_on_owner().
-
-Placing pcpu_gprs in the first cacheline alongside pcpu_offset (ahead of
-colder fields like scs_base) and skipping the zero store in pcpu_gprs_entry
-when the loaded value is already zero would keep hot entry and per-CPU state
-in one cacheline and avoid false sharing with task_struct.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085859.4227=
-7-1-cuiyunhui@bytedance.com?part=3D2
+Cheers, Lorenzo
 
