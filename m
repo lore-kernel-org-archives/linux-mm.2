@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7C78606A69E
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DAB0C606A32C
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 12:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jc3LQI+Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpjEyjVP
 Received: by kanga.kvack.org (Postfix)
-	id E3F9D6B05D9; Fri,  4 Dec 2026 07:57:48 -0500 (EST)
+	id E8DBE6B05DB; Fri,  4 Dec 2026 07:58:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E17506B05DA; Fri,  4 Dec 2026 07:57:48 -0500 (EST)
+	id E65C86B05DC; Fri,  4 Dec 2026 07:58:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D2DCA6B05DB; Fri,  4 Dec 2026 07:57:48 -0500 (EST)
+	id D7EAF6B05DD; Fri,  4 Dec 2026 07:58:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id A6DE16B05D9
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:57:48 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 47F5AC03BE
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:57:48 +0000 (UTC)
-X-FDA: 85506302616.27.A16583F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 6AAEE1C0004
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:57:46 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jc3LQI+Q;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B97426B05DB
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 07:58:06 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5918D1C3748
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:58:06 +0000 (UTC)
+X-FDA: 85506303372.24.6C5A887
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 851A480012
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 12:58:04 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HpjEyjVP;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796389066;
-	b=EPORFD/wlnmF/nxZ9RkXLg3MbpwM4GxfMc39OfB5nvyzHCmpo9hJyowLxgw7fyYIRXxenT
-	XKBGX+DKpwnK12iaPYlbWvV75wnmQxcvM8klOFsbMvp9TiRggFIsnhXkrW99vKVv+26qi+
-	XChWb+0so16m0VIR19ZaYJ/lduE96Tw=
+	t=1796389084;
+	b=RVO60E8zXLDffRDaqoB6iTY5TBoZZdf564znxzerEysokM9FxO2jIiqSs1KKvc1KValLLe
+	1xzhRRjs+gcEBxRc9CDHst+Ue7ha9HZEDWhJEATEesbFo6BCsOZyKU2+lhZlJuE7+DbM0f
+	xpdSNF21F7L6FsCsmvvqsQklDPhwwQE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796389066;
+	s=arc-20220608; t=1796389084;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ua6py7r+WntFV+95D2TxPpycCFnTgrzCdQC8hosuKy8=;
-	b=smJ+zzJzYj7xT4HhJfH72xagzmtbLuvBFV6qZ9JL5xvVYkBFoDjXz+bSiEdTa+baC57AUM
-	4lqFmN6o07upIgTFRtuQFirtDpT6RugX2kRKm1tJkB27/Gc5Oe94/g+Ircln+/tObpviLF
-	PjF/HkjhLbjr7XElsbNi9sTsoeCWjvo=
+	bh=/5MRb1r4i4K6s9NcGPy3MZqw+RuyhZyo9TMFGMva3os=;
+	b=WfB/7WYzidyoZAz/yIedc1g2rdHHppP+FlemTn9d6oSDHvElIa1L+s4nkPLx+H2EnZ0N0z
+	Youa2PElPzz1GMv2Wbw2DS3mIdKWJaBEG19LeCwghgEiiNW7v0MU9+oPJvY3HR+gXiTlSm
+	RqlQdlI2GQBQUX9OX7gD6hF4ZyGLaPE=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jc3LQI+Q;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HpjEyjVP;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B068544D9C;
-	Fri,  4 Dec 2026 12:57:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F3F1F00935;
-	Fri,  4 Dec 2026 12:57:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0C96C62902;
+	Fri,  4 Dec 2026 12:58:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 780261F00931;
+	Fri,  4 Dec 2026 12:57:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389065;
-	bh=ua6py7r+WntFV+95D2TxPpycCFnTgrzCdQC8hosuKy8=;
+	s=k20260515; t=1796389083;
+	bh=/5MRb1r4i4K6s9NcGPy3MZqw+RuyhZyo9TMFGMva3os=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jc3LQI+QfuTq3GKoj1HVrRS9QSQ6MB0I2wOlcwxamDLmeK8QB7MQOxz0j9gc2pN90
-	 Kvm4kL+7RzSBMJ4W4hVrOtKAqtsETeHdediz9XthqIRjcOoaKSG/evQyTLO1oNHB4A
-	 Y5sLi/0UnLAl4li+ZJG8fbRmxIzUxtsZR5znGSuezCVu5FA2vHxGctl7+U+2P4OM5f
-	 91vEvwLaWjxwnOQCsjFTpAQa2tx2iBFWDpW3vdeVc8xFzEQ4+OWCPgCtdyCJ3okM+/
-	 nc5VlWorcOwg89EKG2gK4KGwju5Ks/qO0NA9aj5lgyKpt4fOyp5Z/zXOfsZ2Y9TffS
-	 d5qFks8GNcGyA==
+	b=HpjEyjVPEQLK8S/MG//En2uButZwadm8l4gc2yTEC9sm1QQm6dbVnZEZ/lg+E2scN
+	 qGRFXIDllVgSCFxrNCw8OVwc0+JDSnaJY70UoX+8JcZlMg4+0scKYiFRM9aLrQaVnI
+	 l+w9Vvm6U+SaTPJD2nwrxfGS3iy6P7yw2hrsevCUubX2owvHYR6xsPTP/2y1JsHHU7
+	 Mw5DMoNAIndsrIwesfg6bExO3uh9GQLsME+mrDmFel2C7Jc++MQWef+RKlV4mpXq1f
+	 cGydnWC85mfRLzi2KFOgAVzsaH33x0A5zoJwz+56QU1+HQDSJPDnaEDLfJ2jgMAd9I
+	 zA4sXAs8RC27A==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:15 +0100
-Subject: [PATCH v2 24/31] mm/mempolicy: reject an empty set of allowed
- nodes
+Date: Fri, 04 Dec 2026 13:50:16 +0100
+Subject: [PATCH v2 25/31] mm/ksm: look up the folio again in
+ cmp_and_merge_page()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-24-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -120,26 +120,26 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3011; i=david@kernel.org;
- h=from:subject:message-id; bh=Z8BjuGsv6HJrrbYyIAPgFNJkDTt0wuEXmJSyl4XgVXM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjMcLpp6QoIhM0X+Tc83lWNGFs8Yp0VvuBRqfLZw3
- 8M7qldudJSwMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjARBnuGfyrZsX0HIjd/YOMw
- bM7J/5oVfIzJKC5k/8vr/H+dUx+drmb4ZmJw70FJkPwR/d3hik6zBPfZPFtYy1TYGWC5aluawwR
- eAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1662; i=david@kernel.org;
+ h=from:subject:message-id; bh=VWAjoizusvd/qCaOWqizRNyvGJdNVP38ifvDvTcdMuE=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjO8eN9+x+HQxJ1fxGVX6Bd37NFfxhP38MXed5vV0
+ 5snrH2d2lHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEFt1iZHhlMb+G79HPU89O
+ qr7SaVjb/PX/eVP3XftND9a4VR9fqdXO8E9/P4ut3CXzT3rb7bfuZpwbys75bsldm5LwvUnL3Kz
+ sHXkA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspam-User:
-X-Rspamd-Queue-Id: 6AAEE1C0004
-X-Rspamd-Server: rspam03
-X-Stat-Signature: op3ecx1dwbo1q95egkd4xqcw8i76sebb
+X-Stat-Signature: ybnum33gx6p4gbjsnkdiy853omoh9fk1
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796389066-899363
-X-HE-Meta: U2FsdGVkX1+kaAtdfBGBYfl4qnGSGBoQitYFYQ1K0o3+1r0FB71uICgnVnDI6feewARUh+zCC7H0goINeJRhFp21qmkQM93eO+BazjlMfetSv5+vT3PwvhujfabhPJ9kLjBijWUbK3QxAF0YewbbrTkpBHlo3DEhJWeeK/ScxJduZxXn9xVxH3TJEk+b1x7jJhBBdWEQ+py23YIs7d4pzzvLHBaGjBkeLB7KqJIS9eNMQIfXyzkerbCUwS6IF/jX3i6jXb9ZSkfWM7RWR6I+lt0M3dXre/iJ8nfmpuUcYVSwB78VKjctuTU+bMNHFWH43v+wPwHWYmHsVzN9V6E8YPnfIGxcl4HYjCZb4RF5pDQeSSWHua+VAoMjovvuX09EIqXNQr6Hw82zqd01eNzp8F4jpyszcv7yxGpQ5gj2a2aUPo6+NMwmwXRGD3k+YqCQlKDJxRZauqLFo6m+RNEeEjAK8cXetkfdN5ZVuXso8CG/8zoL6g0UFL0YS2BaVroFwOD94Tp9qrgVbGlrIXhS9APWdeuDGa4yrp58tX4DTn9hQXBgjlPJvx8xXbDWS5XoDmOph21QBeSfU8hibDzDHk98/VB9+2HtGlMgXLuCIWJnrhCmwh0dQ3ljynef4wTFVg5gHKlaelGU1ia4NkuYAOOceb+snsL+Ev+xFdJrp17jesSJNZFojqrxOiwv3WBG7U6cU0SGcm2x9GchYiVf3wOA9cVIoMSRfx8nuFiyVVa/vZUgkTLguuvwfoT4YtBg5KOZWJqzmDEQ1LqKmXIlR8XnGOIYVNRVjr/lIHF9gCSlnpOWs63ugnBUGd/QKBYLAxdHkt92QR1Ux8CXkfO2vRmXvcqrXjnnE2S5MSHNYjpD8Mj2O69M8EQqOuw3P45AMSYXgibbM6s7mssZenwYTapjCuAQ5fWgJ/88o+w6JpUeGuNy7TBm9yqNhSEwbK87pgRWh2JG/UQEpUi8zLm
- PnuUCiSR
- Mym7D/gfZ02pG55MQ2/Kb5LEmZzqSGLoF3mXZClitezDDjs0q4ZQK5YMOCOAALmYOnSCbigysTpeiD9GjZtnmDHKlWHdQ0x3XsN92nWVpxMd2nmyppei3n5JoW1A9oZHi0hhew9kAS2JW4d0SxZXYLZwRAN/h7rd48TE74TmXBK2VEEUhrPh0GUCnW+pBvEXswl0dSh9kWvkYJ+YCA5k0iWnWTqqgbV9vS5DoLSckXNhZ3EcfOEi/k4V8yVpWTmvAo3S9ixrZE91uljFmLhFxxawrFptk5Uka6Fz8Rn64IVOOxazqStbVFLxGEzme+x1+055rQLJ3DsT6MBmP/m/NOswBhQfGAHwlijRLoWxG5KB64ydxkWGVXwrF5wUDSF/Ktvw7JiABUFFoglJrmKNDZ31XzuTbxI/dC+bJRuttcI9iqUwITVlA6B9DbmtD/hJtR1RNzc3gBWT/NOqK844wovUpBcuDrj8nq/LW99wZlQrp5k7HFSpjsNw5IqFkYed63TdfnfoxhaaL/EQMKMwqBrY4gdLn+fsNaVCQXM02FSjFS+a9yRizplo4EbFqnSYcTWSGMIhMY/i2gBLvP+XsXnhvLsQnzOe4WBp0gqv4J2IIXoOJqDOyy8la2rxprEzm+/4JxBI18fL8RispXIcCGjwNJQ==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 851A480012
+X-HE-Tag: 1796389084-969403
+X-HE-Meta: U2FsdGVkX1/vvexpPYAS8Lof6xbBpcINFRIuzZ90ZhbBjEYTCHfUB5wY45m1ojBZiFvDur7v0qfx3XWjoa+QcmO32cKsoeP9bIICyYHubLRxqb7c7KQxKQQFHXCS9gd3k7goOIrz0KtEX8aULt+lS2sKipXTAlSvGMzU9uu00JfE4Mvn37h6spbwbNXNkE2sKi3QrCIjdyymQOa2hWwWJMXmCHqMdJMDOTLIeUov0RrbXv6q/LjsHroByWxyztFsCZzE1gNx5iy5CQkLPtdvmxgfdRbWrAjpYvBb8MEY/upQ92YyN2bR5IOWA48DxxvT+aNYR/PZcrzMhd8z2xC5GrwSOPdG+G5x0t41ZM1OPSaL+o9bXhyz4C4vd8J32D9qM7tJCM3b9CfOdzm5oiQvMeMIdkREhbsrCp6facZDXk3Di32h5Gs0O6HNBg+utZ9BkBXIuUgPEHSZKMU10TJP/RqpZtK8viXeWXh4560ukjpwUBYc6Pt4Ovce45o0zNoZ79LR0DvLdD7u8dhwnsxHqxjt98t5f14fCA/nWWTZvScxGbUolOmeyiEJCu5EahpHacoEO3xj6umB1EiK7dIy9aqFuL0UxWEXAb805CzIA8SpkDArOpgojkUypGEhye0sAiiaFn+UV0Yre2+YEF3EfERpTVxwyxQkLP+v8uEx6DU1UoCRMrQYArPbSHcIaSGPvlvBKX6DJb0NRVxoTgITcdbwxdDw2isti1tsjAgfCuCMpCMmjIhr9fhSLgycqvdBdmUqLL91aPUAT0pb+SQVs6TUo9wNFan0kxUKitrYkwBZDMRfjjgKsgTtciy49LewBqR1xEYO1p70Mc0Ifx0nPV606Cu81acYat87Tvi8s6E1U+8o7g9CqiZ2mcO9VclLtzRhpN8ZeuLrChGCAC5jeLj13AWW51AVFtYVtBnnuap8I6qbFucPg5ivQReo4EAUFSfX8EAHTTjLD7fQpoY
+ Wx0yNMtA
+ XXtwXjJVfUv+kkCPtOAXpr/76NQT1je8oWPsVTRttHmjOLkod4U2ksBPUA0ydZrg5n4WbYVsboerLqbG/AQRBF20ZLswY1dzceLqPaSIYHW9TYpp+LCa4X62xTYRP+idV0OUYw0+EGB+8s/nG+n9Z8bsX5ZcuacEsnXNMF6Dio4/Y8m5/De9PpeoihOP1aCckxMFlSINI1GEPn0yMKyDrilTxNkrx/+3QwuLoV6n/JyOqCe+EAvZUFevPqSVjlegZMVzJU+CR7oj1GdlLVY4sabtNMqc8OE+RkooXM2zx7zWPGgSgeFDzwoHyNYKlEzNvDRKAgpdH58ajJn9kQ6/rXtynijE6qJnQbaLO5Qc/u+nMTdeJNOROo+2C/LSOStoFLBDrO834WNLoOp8cvPIgUfz11TT+iycFUdaQFQ5hbVf5cyN8ZE7NuRjcwhD+SrIX8GJI+JqPJkPAVIOy5J+ssG7R6g+j+wkPdR/C8+gyDbUyXLT2+uyFrY143axmhuk2ZwIUcucjT3gRnedH6hioFQrj/Ao5b15rAyMVOfiz9jicwJfCC//GLy3dJNIpgUedN8V+LTlM8lpoP60kfDTJh5W62iJMBx1X3qkZIQbszrkqWYKq1Et4EdpflKQn3MwIos/JRNxRRl7AcVBlt5J3NIPSIQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,78 +150,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chris Mason <mason@kernel.org>
 
-Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
-by zero when racing with memory offlining. I managed to reproduce this
-in a small VM with excessive set_mempolicy() calls while offlining
-memory:
+try_to_merge_two_pages() gets a page (not a folio) passed and can end
+up splitting a large folio in try_to_merge_one_page().
 
-  Oops: divide error: 0000 [#1] SMP
-  RIP: 0010:bitmap_fold+0x43/0x60
-  Call Trace:
-   ? mpol_relative_nodemask+0x26/0x40
-   ? mpol_set_nodemask+0x43/0x90
-   ? do_set_mempolicy+0x5e/0xe0
-   ? __x64_sys_set_mempolicy+0x6c/0x80
+However, cmp_and_merge_page() does not look up the page's folio again
+after possibly splitting it, but compares the stale folio against
+tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
 
-mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
-mpol_relative_nodemask() folds the user's nodemask modulo the weight of
-the result.
+Consequently, we can end up locking a folio we hold no reference on and
+never unlocking it, but unlocking another folio that someone else might
+have locked instead.
 
-If memory offlining just cleared the task's only allowed node in N_MEMORY,
-but cpuset did not update mems_allowed yet, the intersection is empty and
-nodes_fold() divides by zero.
+Let's fix it by looking up the folio after calling
+try_to_merge_two_pages().
 
-do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
-well.
+This has medium urgency, as ksmd can leave a folio locked.
 
-Let's fix it by failing with -EINVAL early if there is no allowed node
-with memory, just like ->create() would later fail for an empty nodemask.
-
-The same division by zero was originally reported by syzkaller for
-mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
-identified this path in mpol_set_nodemask() [3], but only the rebind
-path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
-to effective_mems, not mems_allowed").
-
-This has low urgency, as it is extremely unlikely to hit in practice.
-
-Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
+Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
 Cc: stable@vger.kernel.org
-Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
-Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
-Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
 Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: update description and comment; add reproduction details ]
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-Acked-by: Gregory Price (Meta) <gourry@gourry.net>
+[ david: simplify comment and description ]
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/mempolicy.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ mm/ksm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 8c1fe94a08971..7ca8d9f4375f1 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -491,9 +491,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
- 	if (!pol || pol->mode == MPOL_LOCAL)
- 		return 0;
+diff --git a/mm/ksm.c b/mm/ksm.c
+index 444bb7bb62cfe..90cc83275764d 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -2361,6 +2361,8 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
  
--	/* Check N_MEMORY */
--	nodes_and(nsc->mask1,
--		  cpuset_current_mems_allowed, node_states[N_MEMORY]);
-+	/*
-+	 * If we just offlined the last memory on a node, it might be gone from
-+	 * N_MEMORY before cpuset updates mems_allowed. Just fail in that case.
-+	 */
-+	if (!nodes_and(nsc->mask1,
-+		       cpuset_current_mems_allowed, node_states[N_MEMORY]))
-+		return -EINVAL;
- 
- 	VM_BUG_ON(!nodes);
- 
+ 		kfolio = try_to_merge_two_pages(rmap_item, page,
+ 						tree_rmap_item, tree_page);
++		/* We might have split the folio. */
++		folio = page_folio(page);
+ 		tree_folio = page_folio(tree_page);
+ 		/*
+ 		 * If both pages we tried to merge belong to the same (large)
 
 -- 
 2.56.1
