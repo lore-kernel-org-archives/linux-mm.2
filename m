@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2B38606A337
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16229606A32F
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 18:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KOsdFq+Z
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o55QYsJS
 Received: by kanga.kvack.org (Postfix)
-	id CA8C66B05BB; Fri,  4 Dec 2026 13:41:16 -0500 (EST)
+	id 2E4EE6B05BC; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C58E86B05BC; Fri,  4 Dec 2026 13:41:16 -0500 (EST)
+	id 295AF6B05BD; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B6E766B05BD; Fri,  4 Dec 2026 13:41:16 -0500 (EST)
+	id 1AC7A6B05BE; Fri,  4 Dec 2026 13:41:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3E5B16B05BB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:41:16 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id BDCBBA8058
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E7F6E6B05BC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 13:41:17 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 776D4120549
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:17 +0000 (UTC)
+X-FDA: 85507168194.23.C45065A
+Received: from mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 91648C000E
 	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:15 +0000 (UTC)
-X-FDA: 85507168110.08.A335820
-Received: from mta1.migadu.com (out-222.mta1.migadu.com [95.215.58.222])
-	by imf31.hostedemail.com (Postfix) with ESMTP id E063B20006
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 18:41:13 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KOsdFq+Z;
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=o55QYsJS;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.222 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	spf=pass (imf22.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796409674;
-	b=ffzsR+rBja69ByWKvKKEbFkTo5veRg3nPOK5Ey6AW/3/8LGDzosCNq6BqL7I1gox5Mta+q
-	qNVHvhKFzxQAQVjYZb3FRMLjS2Z24tfNmjxEnvM8Tr9qz4KzBxfeO30aOj0ZWeBGXdCWV2
-	KAG4wO0c4Ylti2YO+uN52qnoXvai3u0=
+	t=1796409675;
+	b=uaA3SIFKfDbCVXArOvgexwm49ZF0EpfLBUnlQz+1jOpabqtluI0GHFT1S4r0a2J00wgq/Z
+	qkh7xojLyfD+omW2YBc4W5rPLaN+aINAWz+GSt1KxcVxyujiyHWUju2GyZQOrWIQWaboex
+	MqZd42/1YZ4sfy/3uPbjG022x1NtkaY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796409674;
+	s=arc-20220608; t=1796409675;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eBpym1dflzj1Z1PJnHiZy7WCVntWLr9d92mrgcfeuYE=;
-	b=rHy99Kq5TDRrTCUhiHw1CmfPo1ee4dIkSRZYX2ypciFJgsZcQ9sNNa3NnmGLClxHTREDPj
-	7BOdCfng2CfYsOlZWH63M144Dq0JLtzcgGLdGuVYnNgrP2iBM6Kc1zTUVSAOF7VjtmVPwC
-	aOds9nnbWWKOb5cHVWKj1fTxZ6HgNy4=
+	bh=tVT9n/76+1tFnMULs333qQmBWkuagSc52r6ZsYQ9ChQ=;
+	b=0Y7qzxGRifVDXIoz0MxNBlZ8b9xkZiD20aQz4T0eJPBnYWKC4CXPZgletGEBt+6AcvvMQI
+	QcnEhHfB4LlxOvWx+7nFvQ9zFeVpURvw4WrP7D/5abuRLdVOy54IJ9LAFFkRmFmc2NdCph
+	FyH75mdEs6/R2cA2uSSuHPdXSE25Mcg=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KOsdFq+Z;
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=o55QYsJS;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf31.hostedemail.com: domain of shakeel.butt@linux.dev designates 95.215.58.222 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+	spf=pass (imf22.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.49 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=AaIPRpLKMR+HU7xX47wdhLn8wh5CRlYfweZj+TWELWw=;
+DKIM-Signature: a=rsa-sha256; bh=awcqoPLlfmWIwFOPx6uxjWOj2EzD3MTzf9zyayuAOkU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409672; v=1; x=1797014472;
- b=KOsdFq+Z+V/LUgZsLFjyd+Un7ejUMvjcoYncTht73vae0GnC4RYRcLzq3LqkQD3PPuCEru5k
- BfeO99lRhhmMI5NC+dOSyUya8LZGHzD4deIH722hDGXX1uieF2TqvfbxZzeWXCL5V/ugecsvy5E
- Tm5vBraYwvkUVrD/h1d+lJA8=
+ t=1796409674; v=1; x=1797014474;
+ b=o55QYsJS5pzwXlPymBt0dqWkawl6XwLgxzizmFtJI4g+Rx2LQa0NONkT50DNyICylunuGID0
+ Jn+HFEJPNEnqiXBZKCvKcHDYNsb+pn+JmH6wruCNZ8DUFbqmQcz8oLzVGkbrEGAVzg2YuLaCo+Z
+ 1tLMs8p7hWayFNK4GUWNeYUk=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 02eb5ba2cf163966;
-	Fri, 04 Dec 2026 18:41:12 +0000
-X-Mizu-Trace-ID: 02eb5ba2cf163966
+Received: by smtp.migadu.com with ESMTPS id 0d7069832dfe2c42;
+	Fri, 04 Dec 2026 18:41:14 +0000
+X-Mizu-Trace-ID: 0d7069832dfe2c42
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -75,27 +75,27 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 08/12] selftests/cgroup: test the frozen state of a cgroup with tasks and children
-Date: Fri,  4 Dec 2026 10:40:37 -0800
-Message-ID: <20261204184041.1489976-9-shakeel.butt@linux.dev>
+Subject: [PATCH v3 09/12] selftests/cgroup: test cgroup.kill in and below a threaded cgroup
+Date: Fri,  4 Dec 2026 10:40:38 -0800
+Message-ID: <20261204184041.1489976-10-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: mq7wyo5naaucm8rbyamxwhydc4jjm59h
+X-Stat-Signature: cpcqhif75dcxjjr1ob6x7eansuisbskd
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: E063B20006
-X-HE-Tag: 1796409673-999867
-X-HE-Meta: U2FsdGVkX191D0fk7uPQkWFJA/uvaM/I74DZzTbnuucXqIFyiPvfvBXAqTzlt81pn0AD6bmcx02XmQajwXmGJ/FvxqliirsoSPk4O1lvgcHlsBqzdfm3wXiorVc23Dym66sbCCKzklwNrIBlZbKvJQIqPjfIAsMt6kmC6vnhmWFGyw6IiJ1zPczLwpNnb05reQv/7Fdx5iA62kdHDanHq4gGWcwYtatoZAruMWOsKvRFeEZMdIrVoAc1pz96vpUDHCupg6xQbeSRQxxabLOzgP9eGhyih/Zr0JEtND7pcMWeJfh4r9Eld/9xvM59htrv1rV0Pge4eRanS9P+De8biW0gv3+gzg/P7W4N8jqfGN0oWGQ2WCh3wOFQePyoNwCUFxH9NFvebnadCjkvQksPP5iyH4I0Rd11XJs9sf1AZF66v9uGocpH7hRlM1/OAXAPZOKdC9jvUfn6MoZ+f6py1FR/Hg2VtSH7CPnMLXcsqRReAB+X1cR1KT833VXAFq1ht6A6wwVJb74cB8P5p9tee2UhI736wo4XdDPMT9YLV2tbU6hkBgrO0OJbVukjDlRQkujqgcrxeiBX0riK4lJY/KVbIS7F3N2eyB0zX7hlyZYdI8VO0UiEWzUGms03AbapgIDml/93ndo5gRTGqjSacbJwX4E7cH30Pina+DN4/gOiI20IXonBGtBk6Ce3GKRuIyBbU48d7X/NuxGDVA9yn/0DKJUFMvXXbe1DTP/rrUY+2OrIFWeh56aAA+kwN+CklTjJeI1+QnamYnIxGtIJexswakMzCr0LuhL/9HMtBwgZ2eMtUOAEYUHWHDLW/hxxCe+G09DsK/NVYblakesay6CVoWwo1LyXM6rpMz6++wHjrsZJgv5+NaStvjxDNeL/fox1F7YT4zJPvhtqa/u3TBbRqPyv+nMEf8m8qwc4rV1mbt9JTMaK/F2Grw8TwnoQ+mu70uUCsSKhOmrDVTi
- v8wY/2zN
- mljWh1omQDLnZ9AN6J7nceQF1LnyMsU2f7GmwT8TB+vDysVFiSgaCAm+Gu+nMgcxaE4h2J8wLWIMvgMxFW9Nk9+3cA4e1qf/Oz53ya7cxnY0vJm4IW4DhRpxQX8f5Nmpo5LbISUMNEWKWUAVhLQ1Rva3uSIOeOT9dcoCWM/3WN5Mbxz0bVhNVY81C9WEkM4RCQdnsXjI5y9gGS7jk/bSusB7u9HFSfFrnJotWsYqY1ZAbF4npyPL2pgCbV0cPZhAW58PsaAn5luIUFYvFXySalsdNPed1DIZTpwhJT6XzB5/q7b0Li4kq5dRv1MuiOMjvlZAubQIHNDebKMcZnq2LbGFYOaXnxLud9NUrjhu6IYGQ63MHRh5ZPEKq5N3LjEG1y/nv9DHzVqfd9TP27jjXy+hdQEBHfvQyQDySEKzJxeTQvviEU4akOv4oWmfD/GdXvVx82+eCURQ9JJ8UNKBDALsZpQ==
+X-Rspamd-Queue-Id: 91648C000E
+X-HE-Tag: 1796409675-403535
+X-HE-Meta: U2FsdGVkX18lQIFLNPjPzIqgnTpb8lwU7j+Z5oLoXDDUfhOHiMZ0rtsbsvLsS0lVfYynjzjlF0WfcmAY5RYHuvgYV3gTLdLP2od4Poj7TsnnYeCFVCIlG8AwTlQuN8F/sbawMG3Aw9ZrPvwyjtD0Rtlxy5AHBboxU7CPau/5toTYrinWIJIXvkhUtfx33XDb3kuRNaU/R6/vR1+uOizARpwCFL3Mzm/f4cbgUoFOmyBYCrb2czP/jnx4uLoC+n/XE/G76iJ611drc++0REjxre0Maw1eoeNVSgV1gFe+mniOMi4k7WSSBEUbWNuOo0eiL97Cd9rMkhCwMjOGnpv1lyh4H3vp4JxCEplpfy29OGW0Lvz/AJTNzGOxj/DlN+VlWoEZNnszeIFhP8DCrvhbb9p22m8hJqEvu4UbKJwxJxfw8kqdBhv45/Awp/PyJvYHsWRmnFq+ukW5LO8bUlYf/+w3k3awevYG5/1b8zrSR5vgEfcciuHL++dXY9pOwXJTpTZxBDn0bIosx1j+EmgZkd+mZiH+1UUWfAYkLsWl7E8jUvAJED6QFJUqbZ9K0TlQp6y5o1y7N4qVVYbDzH0pQaLbdM6s1EXWsYngdOyJyMMi3u0Z+XCVz+Y/iK987dVgDYAArnBosqO+Zf+zmF7csRopAol4LVwkra7IKdnWXnViT0spyyShnIKV3/RyCCPLVxOBQwsgp206DaqBrHIqEApjH7cVehlqy1Ob0jQWzyg8uWwl82LEGpUTgKY6F4naZlgnFxu+fpFjOoAg+xR9/UxhRW4nJWdM1SD6Jmuu/PRxPFn64xcD29eLNZHAc0vO3P8AWSAKgQ5LKW1JJvbBg5FjlwoOQpvrcN0LrzVqx+bS1tyx2NngpPpDjDQxNGig/Yx6iPA8qloYfXYoR6eBOBC4b4G8/P+m8IMRuHV3ksxFAsAhYz3Eu5caH71i1aYlj9BbYrH+G6Twa6S36TU
+ 18A9p5II
+ 4dsBB0UjGBUj7vscLolmnEkip2VOlh5WtU9J3JP5xK2r+7ha5elzUofx9eAEPDxfnglDR1felNBrfcum+bUCAFDSHW3HSjVNTFYjsa05qw5NaJIq/IPGJUgLh6IhSD4uhkp+mihXxbKFhYvHIbjd2Kf0/gtuly+JNKGiTRE7MHRGS6u7b2CLuuvhuLWedrNl0VMZsUFornOPprQsUDdSPIEsgfLkEkQzxDkOcqyNCjrz+DZnHUyM5Q6D+sgsWltdtGzeXk7D+9OyvCFLP0Qohl3RGGFI+nBnjWdnF2zBk/Iq+k+VjcGBGx7k3Zs7314/apVL0B/BTfzvSvJ46gD8Sy/8761b0hO7RWX7TTjw3ZHbDXR76V4SEnWm4cxAaFP11A2aAdy/16Xuxv0FJIVistbQU1++DJ/VczcxuoQBfXWtjFOQtB/lyqBZspa7R+hB+Y2HX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,157 +104,169 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a test for a cgroup that has tasks of its own and a child cgroup. It
-must report frozen only when its own tasks and the child are all frozen,
-and it must not stay frozen after a thaw.
+Check that writing cgroup.kill in a threaded cgroup fails with EOPNOTSUPP
+and kills nothing, and that the thread root can still kill a process whose
+thread was moved into the threaded cgroup.
 
-To get a task that the cgroup2 freezer can't stop, freeze it in a cgroup
-v1 freezer hierarchy. It then sleeps in the refrigerator, where the
-cgroup2 freezer can't trap it. A stopped task counts as frozen, and a
-thaw doesn't wake it. The test is skipped if the v1 freezer can't be
-mounted.
+This is existing behavior. The next patches change how cgroup.kill checks
+for threaded cgroups, and this test shows that the behavior stays the
+same.
 
-Without "cgroup/freezer: check own tasks and descendants for the frozen
-state", the parent reports frozen=1 while its child is not frozen.
+Also check that cgroup.kill fails with EOPNOTSUPP below a threaded
+cgroup: a thread root that became an invalid domain when its parent
+turned threaded, with a thread from outside in its threaded child. This
+test fails without "cgroup: refuse cgroup.kill below a threaded cgroup".
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- tools/testing/selftests/cgroup/test_freezer.c | 108 ++++++++++++++++++
- 1 file changed, 108 insertions(+)
+ tools/testing/selftests/cgroup/test_kill.c | 127 +++++++++++++++++++++
+ 1 file changed, 127 insertions(+)
 
-diff --git a/tools/testing/selftests/cgroup/test_freezer.c b/tools/testing/selftests/cgroup/test_freezer.c
-index 266b1a0f889f..92dd743ca7bb 100644
---- a/tools/testing/selftests/cgroup/test_freezer.c
-+++ b/tools/testing/selftests/cgroup/test_freezer.c
-@@ -4,6 +4,7 @@
- #include <sys/ptrace.h>
- #include <sys/types.h>
- #include <sys/mman.h>
-+#include <sys/mount.h>
- #include <unistd.h>
- #include <stdio.h>
- #include <errno.h>
-@@ -804,6 +805,112 @@ static int test_cgfreezer_vfork(const char *root)
+diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
+index 756bc7193d4b..e8db5b3356a4 100644
+--- a/tools/testing/selftests/cgroup/test_kill.c
++++ b/tools/testing/selftests/cgroup/test_kill.c
+@@ -471,6 +471,131 @@ static int test_cgkill_exited_leader_migrated(const char *root)
  	return ret;
  }
  
 +/*
-+ * A cgroup with tasks of its own and child cgroups is frozen only once its
-+ * tasks and all its descendants are frozen.
-+ *
-+ * A task frozen in a cgroup v1 freezer hierarchy sleeps in the refrigerator,
-+ * where the cgroup v2 freezer can't trap it, so its v2 cgroup can't freeze
-+ * until it is thawed.  A stopped task counts as frozen and isn't woken by a
-+ * thaw.
++ * cgroup.kill is refused in a threaded cgroup, as killing is directed at
++ * whole processes.  The thread root can still kill a process whose thread
++ * was moved into the threaded cgroup.
 + */
-+static int test_cgfreezer_nonleaf(const char *root)
++static int test_cgkill_threaded(const char *root)
 +{
-+	char *parent = NULL, *child = NULL, *staging = NULL, *v1cg = NULL;
-+	char v1root[] = "/tmp/cg_test_freezer_v1_XXXXXX";
-+	int ret = KSFT_FAIL, frozen_pid, stopped_pid, i;
-+	bool mounted = false;
++	char *parent = NULL, *threaded = NULL;
++	int ret = KSFT_FAIL;
++	pid_t pid = -ESRCH;
 +
-+	if (!mkdtemp(v1root))
-+		return KSFT_FAIL;
-+
-+	if (mount("none", v1root, "cgroup", 0, "freezer")) {
-+		debug("Can't mount the cgroup v1 freezer\n");
-+		ret = KSFT_SKIP;
-+		goto cleanup;
-+	}
-+	mounted = true;
-+
-+	parent = cg_name(root, "cg_test_nonleaf");
++	parent = cg_name(root, "cg_test_kill_thread_root");
 +	if (!parent)
 +		goto cleanup;
 +
-+	child = cg_name(parent, "child");
-+	staging = cg_name(root, "cg_test_nonleaf_staging");
-+	v1cg = cg_name(v1root, "cg_test_nonleaf");
-+	if (!child || !staging || !v1cg)
++	threaded = cg_name(parent, "threaded");
++	if (!threaded)
 +		goto cleanup;
 +
-+	if (cg_create(parent) || cg_create(child) || cg_create(staging) ||
-+	    cg_create(v1cg))
++	if (cg_create(parent) || cg_create(threaded))
 +		goto cleanup;
 +
-+	frozen_pid = cg_run_nowait(child, child_fn, NULL);
-+	stopped_pid = cg_run_nowait(staging, child_fn, NULL);
-+	if (frozen_pid < 0 || stopped_pid < 0 ||
-+	    cg_wait_for_proc_count(child, 1) ||
-+	    cg_wait_for_proc_count(staging, 1))
++	if (cg_write(threaded, "cgroup.type", "threaded"))
 +		goto cleanup;
 +
-+	/* Freeze one task in the v1 hierarchy and stop the other. */
-+	if (cg_enter(v1cg, frozen_pid) ||
-+	    cg_write(v1cg, "freezer.state", "FROZEN") ||
-+	    cg_read_strcmp_wait(v1cg, "freezer.state", "FROZEN\n"))
++	pid = cg_run_nowait(parent, child_fn, NULL);
++	if (pid < 0 || cg_wait_for_proc_count(parent, 1))
 +		goto cleanup;
 +
-+	if (kill(stopped_pid, SIGSTOP) ||
-+	    waitpid(stopped_pid, NULL, WUNTRACED) != stopped_pid)
++	if (cg_write_numeric(threaded, "cgroup.threads", pid))
++		goto cleanup;
++
++	if (cg_write(threaded, "cgroup.kill", "1") != -EOPNOTSUPP)
 +		goto cleanup;
 +
 +	/*
-+	 * Freeze the parent and move the stopped task in.  All of the
-+	 * parent's own tasks are frozen now, but its child isn't.
++	 * The refused write must not kill the child.  A SIGKILL from it would
++	 * end the child well within this delay.
 +	 */
-+	if (cg_freeze_nowait(parent, true) || cg_enter(parent, stopped_pid))
++	usleep(100000);
++	if (waitpid(pid, NULL, WNOHANG)) {
++		pid = -ESRCH;
 +		goto cleanup;
-+
-+	for (i = 0; i < 50; i++) {
-+		if (cg_check_frozen(parent, false) ||
-+		    cg_check_frozen(child, false))
-+			goto cleanup;
-+		usleep(10000);
 +	}
 +
-+	/* The thaw doesn't wake the stopped task, the parent stays thawed. */
-+	if (cg_freeze_nowait(parent, false) || cg_check_frozen(parent, false))
++	if (cg_kill_wait(parent))
 +		goto cleanup;
 +
-+	/* Once the task is thawed in v1, the whole subtree can freeze. */
-+	if (cg_write(v1cg, "freezer.state", "THAWED"))
-+		goto cleanup;
-+
-+	if (cg_freeze_wait(parent, true) || cg_check_frozen(child, true))
-+		goto cleanup;
-+
-+	if (cg_freeze_wait(parent, false))
++	if (cg_read_strcmp_wait(parent, "cgroup.events", "populated 0\n"))
 +		goto cleanup;
 +
 +	ret = KSFT_PASS;
 +
 +cleanup:
-+	/* SIGKILL doesn't wake up a task in the refrigerator. */
-+	if (mounted && v1cg)
-+		cg_write(v1cg, "freezer.state", "THAWED");
-+	cg_destroy(child);
-+	cg_destroy(parent);
-+	cg_destroy(staging);
-+	if (mounted) {
-+		cg_destroy(v1cg);
-+		umount(v1root);
++	if (pid > 0) {
++		kill(pid, SIGKILL);
++		wait_for_pid(pid);
 +	}
-+	rmdir(v1root);
-+	free(v1cg);
-+	free(staging);
-+	free(child);
++	if (threaded)
++		cg_destroy(threaded);
++	if (parent)
++		cg_destroy(parent);
++	free(threaded);
 +	free(parent);
 +	return ret;
 +}
 +
- /*
-  * Get the current frozen_usec for the cgroup.
-  */
-@@ -1479,6 +1586,7 @@ struct cgfreezer_test {
- 	T(test_cgfreezer_stopped),
- 	T(test_cgfreezer_ptraced),
- 	T(test_cgfreezer_vfork),
-+	T(test_cgfreezer_nonleaf),
- 	T(test_cgfreezer_time_empty),
- 	T(test_cgfreezer_time_simple),
- 	T(test_cgfreezer_time_populate),
++/*
++ * cgroup.kill also fails below a threaded cgroup.  Once a turns threaded, its
++ * child b, a thread root, becomes an invalid domain, and b's threaded child c
++ * joins the domain of a's parent.  A thread of a process outside of a can then
++ * join c, and killing b would kill that whole process.
++ */
++static int test_cgkill_below_threaded(const char *root)
++{
++	char *a = NULL, *b = NULL, *c = NULL;
++	int ret = KSFT_FAIL;
++	pid_t pid = -ESRCH;
++
++	a = cg_name(root, "cg_test_kill_below_threaded");
++	b = cg_name(root, "cg_test_kill_below_threaded/b");
++	c = cg_name(root, "cg_test_kill_below_threaded/b/c");
++	if (!a || !b || !c)
++		goto cleanup;
++
++	if (cg_create(a) || cg_create(b) || cg_create(c))
++		goto cleanup;
++
++	if (cg_write(c, "cgroup.type", "threaded") ||
++	    cg_write(a, "cgroup.type", "threaded"))
++		goto cleanup;
++
++	pid = cg_run_nowait(root, child_fn, NULL);
++	if (pid < 0)
++		goto cleanup;
++
++	if (cg_write_numeric(c, "cgroup.threads", pid))
++		goto cleanup;
++
++	if (cg_write(b, "cgroup.kill", "1") != -EOPNOTSUPP)
++		goto cleanup;
++
++	/* As in test_cgkill_threaded(), the refused write must not kill. */
++	usleep(100000);
++	if (waitpid(pid, NULL, WNOHANG)) {
++		pid = -ESRCH;
++		goto cleanup;
++	}
++
++	ret = KSFT_PASS;
++
++cleanup:
++	if (pid > 0) {
++		kill(pid, SIGKILL);
++		wait_for_pid(pid);
++	}
++	cg_destroy(c);
++	cg_destroy(b);
++	cg_destroy(a);
++	free(c);
++	free(b);
++	free(a);
++	return ret;
++}
++
+ #define T(x) { x, #x }
+ struct cgkill_test {
+ 	int (*fn)(const char *root);
+@@ -482,6 +607,8 @@ struct cgkill_test {
+ 	T(test_cgkill_clone_into_killed),
+ 	T(test_cgkill_exited_leader),
+ 	T(test_cgkill_exited_leader_migrated),
++	T(test_cgkill_threaded),
++	T(test_cgkill_below_threaded),
+ };
+ #undef T
+ 
 -- 
 2.53.1-Meta
 
