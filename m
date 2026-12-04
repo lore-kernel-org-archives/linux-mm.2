@@ -1,112 +1,161 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38020606A332
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 203F9606A32D
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 11:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGtBUtmE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YXpT4P3I
 Received: by kanga.kvack.org (Postfix)
-	id 69C336B05BB; Fri,  4 Dec 2026 06:12:37 -0500 (EST)
+	id 403856B05BD; Fri,  4 Dec 2026 06:12:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6737A6B05BD; Fri,  4 Dec 2026 06:12:37 -0500 (EST)
+	id 3DB3E6B05BE; Fri,  4 Dec 2026 06:12:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5B0466B05BE; Fri,  4 Dec 2026 06:12:37 -0500 (EST)
+	id 2F0E86B05BF; Fri,  4 Dec 2026 06:12:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 38E416B05BB
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:12:37 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 088746B05BD
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 06:12:46 -0500 (EST)
 Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id BBF1C160328
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:12:36 +0000 (UTC)
-X-FDA: 85506037512.02.425B5BD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id BAC221A000D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:12:34 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dGtBUtmE;
-	spf=pass (imf19.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9A2F31C23B3
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:12:46 +0000 (UTC)
+X-FDA: 85506037932.02.748ABEB
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 9EF8240009
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:12:44 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=YXpT4P3I;
+	spf=pass (imf04.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796382754;
-	b=gdXE/9cAIe4V8LSjCt1xcAJKBB8c1erUn/ZS28v+eLmvlaOa56u86FDkTcQsJUTqKpeg9c
-	d0kiFz1IOyT3uNChn8JOsNqatFzFuVIMHoui39jzAbf0ummjwJSVu9Oj06OEeCMwVHlPpS
-	ABWHS2AvsCgTK9ST7tauehwCcT9HXDY=
+	t=1796382764;
+	b=Bc1MWMfXt5xQ7e1QUGLUKlmo/H3Z8lACxL/LoXA/p5W9d2++H82TP993nxx/l1mPWDVQTP
+	FYlh5IybqYWToRGmT0twwomeEHtzFi2y6/TKgoD3+QAt3R6b37dW7Ocajtbdva2R6lavRp
+	yIoXf0+GokpqFlrb7BYh74hNNLvFLV4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796382754;
+	s=arc-20220608; t=1796382764;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3wav0nsM4BCr6qKYtZ1YHbON65oYFcvcRgLj65yQpzQ=;
-	b=4Pc95H5JcDIJnpLWOi+2G0CzACEUIr4YcwYSN+1xOr5cFQpq//j+wAIj16WmfK7jqt7kbI
-	K2iy883NfvBP7T3gfAVF2jTUyJ3jyOvrLhhRe3I45a5TVfwR+WRy7uFtZg8v+YHvFrOJK0
-	8qwVW+SUXF4t4bIKsZQN+ulpXMl0K0M=
+	bh=GqlC2N9dm1LycpIvzACICLBqGur0RarwP6EZ5tx6mW8=;
+	b=3zu7PQBA1g8SbM2bvduwv+BaeULUXY4hk2WAE78ys9B/AFutJ6lYVeda7HY9PELRAw2+4O
+	25/Ds/YCxR90BW52ls3LaK+pdoDPRtsdLLxhsCisfBFYPkNuEJ1nep/088ta5DHHRcjwWY
+	r/AmVNpNTDd2i/2HX7vyi0hKvXA8YaU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dGtBUtmE;
-	spf=pass (imf19.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4237B62EFE
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:12:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6BA1F00A1D
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 11:12:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382753;
-	bh=3wav0nsM4BCr6qKYtZ1YHbON65oYFcvcRgLj65yQpzQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dGtBUtmEpwoiFW38AWdGzclePu75N0ERqseqYP5mV5M+3v+GE3i1vJSYi3clOXNFI
-	 34OxfFyIu5WtEVzAAP3KQhhB47JxFync7Xb49TAzI4znVvU72YJuVENezviodfJxjh
-	 DnTPJ0UoavP3Sbrx7YeTxmFvIAwW3N4TafwOmEygbjBp76d6nVRioxVmwT5pVQun5i
-	 Sx9OG0j0BSLVAjBWdUKKnw6xN+pMAqy/PH+ApQnmUd8fzUYrulvupI6TwCUUIbrlX8
-	 VIZ4WNWmDrkpBz/NZaXdZQFFKZdCijkt2Uc5H9JzWrDQVt7fJHvlbV6tRMuTKzZzfn
-	 DzgHtUcrnxxWQ==
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-93f269e335eso96188185a.3
-        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:12:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE4Y455HMq3IT7n3txodq9dG5VpDJf5NHXpPIY4Xta8QacQbsUbM11rofrKZK6ivYacqbSvTVmI2Q==@kvack.org
-X-Gm-Message-State: APuU4Z9AqLGtD/vhmXuRhIPps90ObTVgDEw2eP5xQld0u7eKdRcsXmpb
-	Hnzs77hQdfhQ8CQCR2pnUxvxNwqvYFXJifEkU7xWTKGeNaw4CG/D/RtwgRHYh4EBcueTtR6PJoT
-	U2UUhm+crdaox2EFSU82zebZIB9M+0lQ=
-X-Received: by 2002:a05:620a:44d6:b0:93f:11ee:ba5f with SMTP id
- af79cd13be357-94a82f410a2mr223965385a.79.1796382752873; Fri, 04 Dec 2026
- 03:12:32 -0800 (PST)
+	imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=YXpT4P3I;
+	spf=pass (imf04.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so703612f8f.1
+        for <linux-mm@kvack.org>; Fri, 04 Dec 2026 03:12:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796382763; x=1796987563; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GqlC2N9dm1LycpIvzACICLBqGur0RarwP6EZ5tx6mW8=;
+        b=YXpT4P3Isb8hCItkZoDCKfe1aTbmKIkKrYj/rq+/U68b/F1V48Dt8kM6oBPYLpCM0e
+         vqLLarCOzeZU7kzJP5qGRMVroUK9Cq4uWQvRkaq4vEDSkf4Ho9uZXYOY7Xc5lKT0vfjQ
+         aMkO0B3OPvKRV8eXtooQyE+ILlZjr6kHk6wR1RkQzqUCrbd4Df9k8X/giNBKF4sx0GKr
+         cdzuZ+VzprK3F62QZWs61s6QgDwsttBL4VZvhS3ONFcS2K6b5xaQVm+2LepCqEqQNPVA
+         Zlnd9G+auVyMpQYh4JjW5aT0vd85i+h76tfUcZOBLAF0b0/e8KPfNq2CS4iUglWR1ZMO
+         g2mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796382763; x=1796987563;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GqlC2N9dm1LycpIvzACICLBqGur0RarwP6EZ5tx6mW8=;
+        b=1sbKHzofCDQWo3MFo6bgdOpGY9vjR91J0Ub7NSUBz293uKhO7XR7DA5kHUNKMxIPHG
+         8GxuyEXBU1Qk5BMHi4PyxL6QxnbzBTX1o+F8xXFepTobdSN1iRmdG/cAu2ks/wPr8op1
+         WmNjXGoSKWL53zeXHnjtEolXz638p0zoVjuvZXoPeBSt1q1zPBzcIsoC61Uv/hgpDDZO
+         0YTr8sjVWGNWINQ5aPCrTd5rR1pgM7xco4L1TiRIEaj6lJ1NOB2tACI5SKJeuYL0zkex
+         J989yWQLmmm5a1L1Gv599aDxJT60WBnJ/uATv0nJWHcbdo6F+z5PIzf7zjrvdJO6mqb+
+         poJQ==
+X-Gm-Message-State: APuU4Z9yaVjSqciXlLsVnDbOYEwS34Ow22uc53A9WMhZzv18LwmPrYl0
+	zIyh3YRIcLv+mBWMXz1BC0uYhpDRbT4cQxcf7MheX18GBvZqHF/E8T84
+X-Gm-Gg: AZFdTZeiP8emSDWq01tdnOxxhGQuOV9Wj6XkmRMGQEvxCD1B+KqHEoH9OF+QWh5F8zE
+	gKuhN9hpFNdxlUiIM6T/fl1AAQcDJioiuLZYIZEpP5JH909OrQPPOxqm/GxowT2dDAEW7YSLjAT
+	ILKqQXenxxYQTEZuw4ppc4vE6P8HdD3Ofc+jBgKjkI3ig2C1Z6ZbIxe83AV1fFw2g1wN/7lg6kL
+	XATytstRMxeLYMMweqWs8rubO0KlbSBInD0+nlMLvFNp0I8U47otJOLJw5iGOw3aA7ynIkUOxpd
+	g1waar5lxBDei0sk4gYLqxGJkJ2elYGvdkPT4EWtxnx22lLGS0aXaOGWsD0HKpC9NrY6Iq+Tdbj
+	OhOyX+aokjVjh9Vt/cnqhEWAdN6poWl6++JfqUDEVKAgwOAQ4Glv7dxJVKUG5/S9t3P9vKi25ml
+	mj0Z/roKSANqMzQrxESy/C/ZLM2kDtgW65C6uHgcy55K1tEq8/qMqkC0Kz/Ol4+hBGGh6dJg3oa
+	Bu4ubdHNmKp11PXmdtdmkwQ+lrs2+BVaA8XK0H22Dv4hgkjRp9S2alO8kxSe2Y63uESsCfzZi2l
+	y7f8zznfassUiKZzzquegHcdQ2XCRU0KWXRYnTJfj07wnQt8nPA1T+A=
+X-Received: by 2002:a5d:5d10:0:b0:48e:412:3813 with SMTP id ffacd0b85a97d-4d1e8db7b53mr3779180f8f.20.1796382763108;
+        Fri, 04 Dec 2026 03:12:43 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm4669703f8f.23.2026.12.04.03.12.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:12:42 -0800 (PST)
+Message-ID: <d9c2a49e-e489-4fc9-8f8a-4b0f90dff98e@gmail.com>
+Date: Fri, 4 Dec 2026 12:12:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261127060315.1119672-1-ridong.chen@linux.dev>
- <awnYv_mxag0b6Dny@KASONG-MC4> <42195463-c50b-4f80-ad2c-ecc106e4c2ae@linux.dev>
- <CAMgjq7BPMcW=F6KtMZe05Nq4kBqQp2Pv991YOt2qv_OLhkbsCw@mail.gmail.com>
- <ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev> <CAGsJ_4zOQQn=Gjxnam+A5w9ufNHEBxoB+KKLvcEP9a_378DCuw@mail.gmail.com>
- <e4597f98-912f-4feb-b61b-cbad651a3c11@linux.dev>
-In-Reply-To: <e4597f98-912f-4feb-b61b-cbad651a3c11@linux.dev>
-From: Barry Song <baohua@kernel.org>
-Date: Fri, 4 Dec 2026 19:12:21 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wVFdhpeBfuvk13dQWi2N2dsXDEv+RY+gvevS1p=zoY6w@mail.gmail.com>
-X-Gm-Features: Aa3M54pmEHObcHUbyv3DC84fSWzNKUiOguaAHViC-XJHFlUwQZg3bHkAWG6oZNk
-Message-ID: <CAGsJ_4wVFdhpeBfuvk13dQWi2N2dsXDEv+RY+gvevS1p=zoY6w@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] mm/mglru: shorten the lru_lock hold time in scan_folios()
-To: Ridong Chen <ridong.chen@linux.dev>
-Cc: Kairui Song <ryncsn@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, 
-	"open list:MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)" <linux-mm@kvack.org>, Ridong Chen <chenridong@xiaomi.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: yxp6dnd13qbfpwie7pn8q6zmyzjgaqac
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 19/35] hugetlbfs: recheck the vma range after the lock
+ wait
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-19-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-19-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: qszmpzmi8mbwuj8qqb3w4q49ohu3miek
 X-Rspam-User:
-X-Rspamd-Queue-Id: BAC221A000D
+X-Rspamd-Queue-Id: 9EF8240009
 X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796382754-494355
-X-HE-Meta: U2FsdGVkX18FhMc7zH6v/nq28GdWZPkq8y0F7Vrs3fHEDfNPdSVUiCzMym484ISUQzoDeELojeX0jRxORGyH75ZuzY2P68ZzM38Abt5z+7FetpbiJOl8/bFmxfAFjCEXVm6lCHaAIEPdGXrhcUr6HhhKMYR0C1FKrxt/lqSDdxIQes9gxL5Qt5UHOo+BJAE8V+5Gf84//KkZtwFaebYX7yQciyY0XkWC39+amoZX8uyJDEhli1eEnA22WcH4axWqZShpl3EIvCt04W+0aLK/o9uNQiqyqnk/c8Fi2qljts11uBpRTx4BU7SAb+Hz6JBwqc9iOcQiGDyCXu1JY55KegObUMXIKlFnAWkmtfMfcR+Wzw4fPRsXFUURQBpYJdn4S/CRmavkhjayhLw/CguxjpDMvM40MCCaKaIVbuoTz01QesqcmQxr2Xls3eFbZ9q2y5H1qX43QnxOsbRErNTy2vRLhdwfWoJZsC00MQAbz+k1STKbbFLsNTwK8RNVjH/CC40bioqy8AoiPv6fMRHDtOPWb1tsXuy6Jv4tbw98BzIcPyP3oLYATAfsPSPNxXPyde+oTJMYqIQ2pDU6YAS9OPi112GzQ04Z8e8pIwGeBC++7I0TWs3h42P1nDIx9wUZ2xdV0CiXzeNB7tiGbPBhsBTFnnkC/xOAee9YlnB2hwzWVR7U04GtHHnDHq5ohhDrYc+CIvrwyZVtFVsZJ8oSADJHpoSCPQmowPRqjNn+EYqHeJT4FQzfVZSfahQS2hCLDE7BWj9u2c4Qy+i1KNDZbmf/wECvf74xskk0Nsnt17288PNN4s7eAnyLjHUtauX+mtbTzK9lomkEJq3aABjEgiXznKBxnYBFDvQ14gbzJ/QqQj95hnNbIgVqoy0yH4qjQOUfINcBEou38Kd79PIiVr8MtTXtjeEQLI6eKf7QE9G+WS5E+PuQLvOiHHLuxuZDeLcTBGnbOR16dEP1gca
- l8C8H4UL
- llrgTnB/LzhijtgQG9dqnYoGOOR4yb6n1DIf6Zr9nECUwhX0vgHhJ470TvVk9u4MvX4GOZSn1qNmtJ+hGJxqgdJ7hyQqm+tY89tGMKSv6btWphk2SlBCk5BRzv52jnNJSGAfvFO/YB5wfY560LLdRl5CgJ1z4b8R+h/sRA/wJe4QaIXU69GdBSH/6aiw046fEA2ITW7iqvRx0SWDFmIv9j3REA2UuQxSCd9agQ1qnyM0rQ+G+nMVjOiq/8EFGCbyQRqo/b9HSvoY4mCFhe2KqVNcDlUnGopznTqrbe/NRUN2wvM2OS2a4Hksu+z+iJQiyJhRxEt4g3F3S5ZRXUStRKWQKZdi7Cv69Lgrsi/P5tglYpIcLFiSkzG6Ai24GExGizDN9NLQCoINas6icFV1WVqOael5IrCl7z/2STQUgqo25oiO5PynmHlPDfFK/E9msZuIITYxz0d4ZlVEcJeDuj+L90NB5oL4BBQ5WtmEYePcWBI4oIwE305ef7YSs7l5mR0oJ+WA22Eo9gRe/1BNcrVV9aQk8lP3luC7L8VPzGI09dC/A3S41/NWSxA==
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796382764-475085
+X-HE-Meta: U2FsdGVkX1/+JPRp2VtQkI62sOdVX/MfzooicwiF5J3i+5HwH4oJBHkwSWoYY/H4w1Sl/ESBMxjIb92CEr3DmIDFNhCcWPV9PlID3K9QPN01M8jYgjvpUXA9AgODVGBIUHdvH82b3BTfMPubauMXcojOjHYFn/gzQxfXAhZHyF+Z6+Yt1n86/NXJU6J8WAN8hg20JfrAEIgxdw1vmUsjFQzaT0v/L9WxhVtfLMjDfeL69WB8H8uIVhKJuM6JzSpo2NsBZ783sd2QbjSIelX9+NwwUml3Dz/T/0j6XxI1gpmH2mKyVUjfIOPt+lfaYp8O3gM1JoKrphwkLtAY1QqNw7n0A5JLGXliLoi1y7H935bf7jbKPMMg1+aUBfgItr2cD2pXr/mGaeJ+925xBunFQtpvtJg4kP4LYDWxxkutlWoknVeGAiJqFtBX9mzlh7VQxjUv8sz/fAJxJVjrUpoeTSRBkni6n6G9Uka41r5ivGY4lk86TofNdQyB3OysM3gz2I9X4T6NuDSX1KrZM7JUw3wlTWF42mcnZAXgZJIiIvwIgMb8DP7Jxu1Psx2ZlLJyvUhztltIhF9zg1QS4X+6EGahna5gnzUlee6HVUlmEZumwcIfyt1d2xwWMFbBwuDemAPnxVy4LTXdwd02epyZqGhAl97f9LkLpsjY300pFQ1xN/Gm606v6YS+0qo3pFA9rwmq47pYEl23e41ExEBv7NEhjETQL+gpb4t37YbRsy9cO8QDFGvqk46TvdagnXTQCi1wYNci+GjSHsOpwTfFr3bxMazvcY1Xzq2ouFkwNsCaXfIbw5COD0PHcoPHvM2b4IwL7uCUMA+ay690EFUYqoewW0Sfd5oAUQDA29+mpW5WimwV17Xg6L/VNYphLKd9THvt+lPi8ig7LB7cuqIAnu/M3tVquIFk5t4Z+lZmrMuWgTGyu/yGPSQahYXUKbegbbpd2kBFjG3pgkk8X31
+ 4FoJsn4T
+ n/XudrZ0ReHe+5LXniypSHTZ1E31WkuxpN44ooqm5tJGyKynBX2TDQFH5xZWceCzS2tcHTV7FRs3AeYxBJfxtn/12EdMHNl1oWCHoAOE0sybbWbREAH2ea1C3boggil3c7w3QBrPIo9kjpVuLaBCNC5h+cnZJabwE6uguXUfNYps7+SeXtGTk6xY6n16cqCUTdvtM71t9wB0ebsHAic84Nn5x4ChK6vCbiXYFVcfk/+XmJUksef6x6AzJ7ApZ4Six7cQjxFJHfTpqCMAcp+DAfB8UGQvFA54OX12V5GXRdy+NZn6Q6x1ET7jtGSkU75WVtygObU/Sx0zEp5VN2VCSjZrO7276lar0YfUaMbP2zpBs8MPWSVTiznbVqnAmMWZzQaxPkyCtHzKag+L3JVgSQJqLk0YEkFbRJVwUT/sA5/rNnclPX2TdLIQkNNsamSwmsCztWLzbQWvbgmWwMqcyQf3zx1ArTxjJwDm3GZDVh9kX/8hyPAWHBcg/R+WKashQcznK/ojCYkIyHbueXj95gbAOXXYyRPheWtVcjo5xgvzfKmSm7JkM9V95l/8Vj1V73CI9aRGxBTF1+PC+ZA3pQ9Oxuyl8ZPyoqkpLTi4l8DX3bZoaOHd5Nr5ZIqJD1g1SeIF0h9euWL9JIxQwwfaZRDUmPRmrG/+kc8mcGlMIgVDTMVF7EhR3k3rLNvWCOeTbyo65/agwwHppcb52PI4TFxew/jsAwe37mjZ/9I1FdmUsuIN44AIOQ/fZqZscnLBzP80vDbyZIyERJtkj+NckI6ZHJg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,76 +164,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 4, 2026 at 7:00=E2=80=AFPM Ridong Chen <ridong.chen@linux.dev> =
-wrote:
->
->
->
-> On 12/4/2026 6:51 PM, Barry Song wrote:
-> > On Fri, Dec 4, 2026 at 6:36=E2=80=AFPM Ridong Chen <ridong.chen@linux.d=
-ev> wrote:
-> > [...]
-> >>>
-> >>
-> >> Hi Kairui,
-> >>
-> >> Sorry for the late reply.
-> >>
-> >> I've been looking at MGLRU direct reclaim tail latency on Android.
-> >> When many tasks enter direct reclaim at the same time they pile up on
-> >> the same memcgs and slow each other down [1], so the time spent under
-> >> lru_lock matters there.
-> >>
-> >> To check the prefetch on arm64, I ran the same kind of microbenchmark
-> >> on an 8-CPU tablet: random 4K pread() on files 3x the memcg limit,
-> >> one thread per CPU, all threads in one memcg, base and patched
-> >> interleaved in one boot, 5 rounds each. Reads per second per thread:
-> >>
-> >> threads    base     prefetch
-> >>      1     180688      +1.5%
-> >>      2     189663      +2.0%
-> >>      4     181787      +3.2%
-> >>      6     168018      +3.8%
-> >>      8     146523      +6.1%
-> >>
-> >>   From 4 threads on, every round was faster, and there was no regressi=
-on
-> >> with 1 thread.
-> >
-> > I think this one-line change is fine if the data supports it.
-> > Usually, though, this kind of optimization warrants an explanation
-> > at the microarchitectural level, for example, using the top-down
-> > analysis model to identify where the CPU stalls.
-> >
-> > I assume prefetching reduces memory-bound stalls, but what I don't
-> > quite understand is why it provides a greater benefit in
-> > multithreaded workloads. Could this be due to increased cache
-> > contention and more frequent cache evictions?
-> >
->
-> The benchmark is concurrent reclaim on one memcg: all threads reclaim
-> from the same lruvec and serialize on lruvec_lock_irq(). The prefetch
-> shortens the critical section in scan_folios(), so the gain is in how
-> long the other reclaimers wait for the lock, not in the reclaimer
-> itself. With one thread nobody waits, so there is no change. With
-> more threads, the more of them wait, the bigger the gain.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> A hole punch or a truncation of a hugetlb file that races with a split
+> of a shared vma can lead to a use-after-free read of a page table, and
+> to an MMU notifier range with end <= start, which trips a WARN_ON_ONCE()
+> in KVM.
+> 
+> hugetlb_unmap_file_folio() computes the address of the folio in a vma
+> and walks the page tables to unmap the folio. As free_pgtables() unlinks
+> a vma from the rmap tree before it frees its page tables, i_mmap_rwsem
+> does not protect page tables outside of the vma, so walking them can
+> result in a use-after-free read.
+> 
+> The rmap tree walk guarantees that a found vma spans our folio. However,
+> when we have to fall back to locking the vma lock first and drop the
+> i_mmap_rwsem, we don't check whether that is still the case after we
+> acquired the vma lock and the i_mmap_rwsem. The following is then
+> possible:
+> 
+>     hugetlb_unmap_file_folio()          __split_vma(), new_below == 0
+>     ==========================          =============================
+>     hugetlb_vma_trylock_write() fails
+>     i_mmap_unlock_write()
+>     down_write(&vma_lock->rw_sema)
+>                                         vma_prepare()
+>                                           i_mmap_lock_write()
+>                                         vma->vm_end = addr
+>                                         vma_complete()
+>                                           i_mmap_unlock_write()
+>     i_mmap_lock_write()
+>     vma_lock->vma is not NULL
+>     vma_offset_start() >= vma->vm_end
+>     vma_offset_end() == vma->vm_end
+>     hugetlb_vma_maps_pfn(vma, v_start)
+>     unmap_hugepage_range(vma, v_start, v_end)
+> 
+> Similarly, a split with new_below == 1, where the vma keeps the upper
+> part and vm_start and vm_pgoff move up, or shrinking the vma with
+> mremap() can leave the vma not covering our folio.
+> 
+> Let's fix it by checking whether the possibly split vma still spans our
+> folio. Add a VM_WARN_ON_ONCE() to highlight the problem that was
+> previously missed.
+> 
+> This has medium urgency, as this is triggerable by unprivileged users.
+> 
+> Fixes: 40549ba8f8e0 ("hugetlb: use new vma_lock for pmd sharing synchronization")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Makes sense to me. So, in the single-threaded case, prefetching
-reduces memory-bound stalls, while in the multithreaded case,
-shorter lock hold times also help reduce lock contention.
+LGTM:
 
-Perhaps you could use toplev.py to measure memory-bound stalls in
-the single-threaded case and perf lock contention to quantify
-lock contention in the multithreaded case.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-I think people would appreciate seeing these results in the
-changelog. Personally, I'm quite interested in microarchitectural
-performance analysis using the top-down model.
-
-If collecting these data doesn't take too much time (and I suspect
-it won't), I'd appreciate it if you could include the results in
-the changelog when posting this as a standalone patch :-)
-
-Thanks,
-Barry
+-- 
+cheers,
+jose a. p-a
 
