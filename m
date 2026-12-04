@@ -1,93 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9419606A32C
-	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB680606A322
+	for <linux-mm@archiver.kernel.org>; Fri,  4 Dec 2026 09:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqCrnKp1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YOSzoiYG
 Received: by kanga.kvack.org (Postfix)
-	id F29DF6B05B5; Fri,  4 Dec 2026 04:28:08 -0500 (EST)
+	id 912A96B05B8; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F009D6B05B8; Fri,  4 Dec 2026 04:28:08 -0500 (EST)
+	id 8C2CE6B05B9; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E43CE6B05B5; Fri,  4 Dec 2026 04:28:08 -0500 (EST)
+	id 7D8786B05BA; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C000E6B05B5
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:28:08 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 689171C3520
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:28:08 +0000 (UTC)
-X-FDA: 85505774256.19.E396570
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id CEE8A1C000B
-	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:28:06 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UqCrnKp1;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 594E46B05B8
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 04:29:35 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id AFF281C35EC
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:34 +0000 (UTC)
+X-FDA: 85505777868.27.DB06647
+Received: from mta0.migadu.com (out-6.mta0.migadu.com [91.218.175.6])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 6E80BC0002
+	for <linux-mm@kvack.org>; Fri,  4 Dec 2026 09:29:32 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=YOSzoiYG;
+	spf=pass (imf28.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.6 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796376487;
-	b=BMD+76Mco3tDxpduMxTyZGEK0qAm/D+ZC26x/ngTzIBE3bHZvrzE1Ni8oS6U3dWWytdoem
-	Lda7xLN1pK7VE5Sk4HDHpzn7v7wVSKPfOdHCkVXQhqZRk/o5F4O1Skk79evxvf3pHyE//F
-	toB/dqiskypvt/ZW3KXCVGq3isC310Q=
+	t=1796376573;
+	b=ih/L3mzLBHkbingUIvdlBKdfgcGqjTIt90Hn/ScC+HIvJySEgnvP6uIYe1ELgUkZz3jWR2
+	BTaSz4OG5U4Ve7WRlBserFrgciWPN3tcLqbZcnrC8xy9N4YdXJoAfL0GKmM29dk8NLieXJ
+	HZY32o5S5A6mM43kNu/p5RoF7qb5rko=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796376487;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:content-type:content-type:
+	s=arc-20220608; t=1796376573;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KcdIWG81GO6mbkn/glDt7BK8VVtviDFkWB+V95fjqWM=;
-	b=6FNobqe4P3ZtBAm7A7GD0akDLQ+HIzBLVN5LRF8GVdgDWyRlx7lsmCt0HVDwxv8QiVP9Sl
-	iYG2Chxp2KN/UUfjWFFsmWqzq1ysUvD+cihw8Vub1YEXKBapz4FU8REwFP+Vx+Ls2TNpF0
-	xBbjTeKVoo3ME5QB1SJRKFoCsQfXdOw=
+	bh=r5z5P/CTRWXpOKCBDRnShdE/0+v5EBkdrNfWiiz3cLQ=;
+	b=SfRT0vs6T9KJkIgSOumAp5Md7xyYxO5isjvxd87/o4JWTy5sPiyrGqSilLOdyqfnhcLpd+
+	89jnnnzlcs0tPgaHRNDH0lXuRKRbRgORrlT1zMJqze8oKNEr/0D/Ule/36xtE5eArVRsyX
+	z5VZ1h5HjZPMFA8I4T8HWmM2NTg4TLk=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UqCrnKp1;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4264961EFB;
-	Fri,  4 Dec 2026 09:28:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1841F00897;
-	Fri,  4 Dec 2026 09:28:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796376486;
-	bh=KcdIWG81GO6mbkn/glDt7BK8VVtviDFkWB+V95fjqWM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=UqCrnKp1rSBtqEVxvMI1HOK0W+eo+/CDCL75NASQwQUmjXaP3eKgGfvXHa+uZkjuk
-	 IwhrJ10oVRzi2F1WH6xIRjB9pwvu9V1g3l4v2X2uNchagIGRBRbm+DNLp6dtCUkXAx
-	 c4T2V4vMa4xXTbMOlvfou/UoAbS3OYkeUIjRlr2XuoVrp7Agy15NPDDSaY86A6dQlb
-	 hWEBrEVTqn3tJzTTtvHZbnGF3n54QCxjf8judEXKTTFWYWsvdXxeTWq06IT88LmoD9
-	 hxT1sDango+80MVe6Pm4j2zTLtLYnyoNFyb3vXpg46tnRANN20dLFfpmcyCf6vpZjA
-	 IXby7hvWQWqCQ==
-Message-ID: <sashiko-outbox-249504@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 05/10] riscv: implement preemptible this_cpu void
- RMW operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gma
- il.com, 
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261204085859.42277-6-cuiyunhui@bytedance.com>
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
- <20261204085859.42277-6-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:28:03 +0000
-X-Rspamd-Queue-Id: CEE8A1C000B
-X-Stat-Signature: efqacsabazcwn3zqqb4wo5gq5bfxifwd
+	imf28.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=YOSzoiYG;
+	spf=pass (imf28.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.6 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=SaWhl+jpjEgxc8RpnMdlxmPsLQeZPoxqXWXK/l1ZAsg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796376570; v=1; x=1796981370;
+ b=YOSzoiYGYo5nG/UejqA8bqpfxK8oxpABAQ92TRhVayjFD+X0w1pEsAmE+TBjrmr85Wk+zl39
+ Ty35qXzFgS6qZhVauMPBrFEuFh9V9lfsroKumtVNHr/BmfjIWUJ6viyNFKQxfYHzN6Q60rvhSCp
+ 6zFrndf8merbvGt6+NxPvReY=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 5be76bb6f357da8d;
+	Fri, 04 Dec 2026 09:29:30 +0000
+X-Mizu-Trace-ID: 5be76bb6f357da8d
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: songmuchun@bytedance.com
+Cc: akpm@linux-foundation.org,
+	rppt@kernel.org,
+	maddy@linux.ibm.com,
+	muchun.song@linux.dev,
+	david@kernel.org,
+	mpe@ellerman.id.au,
+	ritesh.list@gmail.com,
+	aneesh.kumar@linux.ibm.com,
+	pavrampu@linux.ibm.com,
+	lance.yang@linux.dev,
+	qi.zheng@linux.dev,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 5/7] powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+Date: Fri,  4 Dec 2026 17:29:21 +0800
+Message-ID: <20261204092921.65760-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261201115651.3400202-6-songmuchun@bytedance.com>
+References: <20261201115651.3400202-6-songmuchun@bytedance.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: qxwyzsf8axq6ags7muxua7sgaccg9pt3
 X-Rspam-User:
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796376486-301466
-X-HE-Meta: U2FsdGVkX1/wO+k1IEcUcnX2dTTrj+YHT0sIFyXgkKtSr4OCx/1pfkZR4LYVFfAEw4Hm/cBjPYbnqA2vXzPJFr7U9+J0YXbRekPNDmKlA8jZhp6zFi6201MOTKAJFSBC2QaqSkNlxl7Z/eExgKlTd/xrdpsHSFrRh2lTT1ebcAqvYV57ArJYNZAVepZK1Nga6r1DFPIqPZxBiuQ+SznlfxwgZ30IpSDNpXZGVSYq3IhQ+L8jBbD34pcn+tH6EJe9389C2yMW05P+VN3P9fXDTpkziYUFRxkQR2K553+MuQWuNY7dQ01FLH8OMyPuDcjewQv/OC47WywvT3l+pFGlagmV0PbVdUTP0mP4XsYZKFSxm1MfI1n0UcqoreOb4WhNVj+0c/W8ud3PWfLzJV84Nq4XXiLIXVerlPD/I7pVjS5+YSI4iHYHcuQxIfTh7CGomLRPQ+Akr6hPX8Dv+vSsYOqZW20N3Qjyp1HQhLul1TH0jTdR5qftgxRE2MqJSQHiHmUyFx58ZwaLzAtnwnzmYpfRfTXCL2/DiLl6c+B8rRYtTccDw8xTU2t/aIAsArYGAXF7N1/jpw6PecWZbpHtEErKaG2SGSFjnhls3zHQbHLStOSDmOzr5C/jmcVDmkqHWRGLbNr3ZMZ3mZZH1Au1A7DnWPOdu98neQ1W5sowsW+unt4Z1eaf6zls9/GEou+fEkY7OHmuJn9RAyKUsmx6VFspNCI/pz+2ioOkIy2cNyzudl4OrUn6JIwRX3D4i/RquwmWp18zUTG3rlCkTMHqdnn6HE3/yT4Vd9psBvI5vp87zhuJYLjm/XQQwD0W4tFynhjNw64hyR/UvAc/nppisoC14vWTvEQTBpY01mXUOoYMkbENIqSQUVDGJGDOB95oqb9VuHuPQKgOJueadmA+3GXAAwZU2/U/trxDd0OGYOeNoczzJuL+KcL8YB/qp9IEjVrVH1m8+VaH41taLD7
- 7Dy7Lkb+
- LzED9xLHe9XMdshFwuyUpRepkzM+atBgIzGuHALEeGj2y683Ba3DDzzrW1wl6RgfhgkbCDi18ti6DxxW2386hpXvaLQKEpkShvsXUTxW5iwo8yF9+0luarXcNJEAXA7KjCvj7GCc50DPVTCNHTFrcZLh1PcBGHOuTuFdpwdc8hmpXzkO0ZjuLc4yIpm7bCyi5um6KAUHADUi+tY7HGKPfRU1OtauLU58LWZdjun6ZPhzfOvaVMRZgZvFAB+w0G4XQ3oU7M2UsWgUTcE4+7EE6VIvQdZR4dEy86XGBBuio0/13EGuRsCsZQrKXYGFX9uDKFslpv/eQYo0OCh+ZpPM9yonJBAuOXSjEEAzYlUoMNZZ0tgbS/EmK94nMC5lRGvQQ6IaTsX14fnPLDsUjDnDhH629NsJuxQqWqFvkJBiNtv5kmQb+qAWIVzk1iyMBOO22oXGRX1BlVMWVgqpD0J+pPRSxkSnlaOV4hI9sJeq0pIrWOEV1iNMzobOSzpjT1uSryDRZbylSGwHA/PwaIHHNxb7DK7mT65g84/682C0YvzikSMCgnCnwBO9qwTrcvimqGtEvt2w9gwcwC4VYHhs+LKlkxiLASXrRlsgvlKZU8WfLgFYmFT9cozzZJ6jw1QC50NvLgFUpUKXrpXvan+sl7IOQnIf8WRsaK3BOdvanKR+okvlAjVn0MCaAThQrUtZhgxN4jT1ep651CiSgDeTeVse2wfyLbNZSWsT5uxeQMUKTSiQpUeV/a/GkngQjF8qFwEu79VTQnlWz4xUQ6SQOJVOqOM8NUfkj77dDhEu7ezO43OL+TAyHpwPRyY47PHzMrTQBLU+bxHGo64EzcYCM7sA8+dKNCtrp9iCfE+QJvl2GeTVsJ7mAJAyxHePxF0+UbA/9K63eDIYC/zdMW4V7ky0CEMt/h2/iKHFgNVXQfQFJ8ZJrqruXuBc98SomzbbJ6/3uRxbaOf8GVBBTlrm/+mhZRWTm
- wH6vm0nV
- ZpkKRm4DWNc//uh+nvibHw==
+X-Rspamd-Queue-Id: 6E80BC0002
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796376572-168967
+X-HE-Meta: U2FsdGVkX1834RLdlQxyX97q6ypWoLwRj/gFAWzj29MDwk2fd4H4xFMQJRmnGzMqtDiFTmW6CzZtXp0LgR+7YpllBzZL6BxilkVK/L6FO9kp7rwAIY2f3iFyV0bVOGP57JbjMmR/q89/QHYEzgl/13A6nCZZlEugHYh3eKzXzULlixRRyIH+87flGvdy1H6G/yhBaAqum5die+1mR5fRKURa1unqq49nSBQbKBznYCjLKLpZnrzYaDCGTtR+HmIPmOuRxVec653Ra/Px0adEOlsppFUNHnPDnT6mImKagQ+BaVFsuyxhPip/QSIy4X+phHX4kH+PZ6A138/qR4eByo/ZGuUrNBaOLoTwg4PJY0HdRe89xTmfzDTzeJt4axE0+cK3VPfBLYXC9DYsFBfzbzARHCryuDgjk7NnrAKvFk8L0gqJfGvi5r9bDA1LCS6RO87/Gj5RFDpJXUU0XGT6AbQKKGyJyFU3LtQeSso7ciJ6bWrEYuktvZtwz+16PvMqtR/bhb0YWgb40HCJTk1X32gBD17FAVn/LauEssMiZE1jtD39LLLM7ImcUsCWuntBd/sQCP1yVLORqHn7vJ+v5CVe621sgO6Q7kK1bajO9Xhu+abQ98wkEI20iN2c4wCNqaSUdoXY4M4ZXJUnsVJm7vwlY9Iciu8djZQfNT+f5Rm3aYsEJw/AlP/+kaAAXGN1di32vqdLP4+71JpiODiyA06wyduryJl2R52jdSR+NzmpNRrZsWX16S7VM1IGA5wZ9rUrQvhs1zrAzj7vEe1sJxIX41LDdgxNgndRRxfftnUSw/Bm5ymhfFAFu4UcuYZ2XdhGYe0gWCBnPidNWJII1w19gSaad2h4ecnlwqLNlVb/MDJBKk820AhfCb+jp3NrdgqE3fTArxTWdgP/UDQeCNH98elaytHTrlK4JMSKX3SYDqXVqWckRDkWoJTr992kwE0958/mPxbQhw5yxe3
+ 11Y+FUQV
+ LqMxICc1EdWawh/9QBG74PhvEwsDbKWxnWeJTd6USC7f06T1snlqLPizTUeYxVjEGSa133XhzhH+NcpFkw8bTgN8Bh0kZP3p/GszIQkJwjLJ732sNlOpe8pPEMJuZVfc9EGnHm8D2lfsli/hxAjMzA9Kz0wcQVrn1CZ4ENql2d5vGaNRm5b64xtX38DOXCRPhOt3BW8QhNqjbHHpILPwnM3MCnJVocEGbjPQZtGAnUau+KdWejEL8JTpO7vPObawvJsUIrAticgrZ5MrUWozpN/vZ7GVuuczkZYIxs/Sh/4Z01Ft35Px/Um0/dajhOsAlYabMrvs8QVrlaUIeOwCcS6FrY4rQN2aMeKGg6xnX3O1WLNUx8zHOBt4hB6bnaR9HRFTwt9PnLb5boF3fMS0VElMp9xV/3yUv/HYoJRgMtV8HuTfFcIqpnFJevj9ESZidFlCVNfomSdhlDL3XswaqxkXavPVK3AiUFO3k5NZODN5C/FpDVc2q6ZaM+nH0Liep39SOAnlEoQhO9A8bYHQEpQHzsDg22CyesudsUZ3FT80gu5icES/TQVTEPG6DEo5nqTxvcpupyO9HdypK0OI5lC/pqSu4zHzMfhZgM8JySzVNdSd7oI3JWLQr/fZb1HlM3Yq/I99DcyCZ2SfoV4EGSzpc1Vd2mG2zP5A5
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,88 +104,55 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: pcpu_gprs false-shares task_struct cache line in
-  this_cpu RMWs
---
 
-commit fcc4ea085ec85e941f656b028f16ce10e5de0a9f
-Author: Yunhui Cui <cuiyunhui@bytedance.com>
+On Tue, Dec 01, 2026 at 07:56:49PM +0800, Muchun Song wrote:
+>PowerPC radix vmemmap population can reuse an existing PMD mapping for
+>a device DAX range marked HVO-enabled. The reused mapping is ordinary:
+>its tail struct pages are not remapped to the shared tail page.
+>
+>Leaving the section marked HVO-enabled makes memmap_init_zone_device()
+>treat the range as optimized and skip initializing real tail struct pages
+>that remain in use. This first triggers a zone mismatch warning, then
+>faults while initializing the pageblock flags:
+>
+>  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
+>  Call Trace:
+>    memmap_init_zone_device+0x164/0x430
+>    memremap_pages+0x43c/0x93c
+>    devm_memremap_pages+0x3c/0xa4
+>    dev_dax_probe+0x264/0x3d0
+>    dax_bus_probe+0x140/0x1c8
+>
+>  BUG: Kernel NULL pointer dereference on read at 0x00001400
+>    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
+>    memmap_init_zone_device+0x358/0x430
+>
+>Without these diagnostics, the uninitialized metadata remains latent until
+>userspace accesses the device DAX range and triggers a later panic.
+>
+>Mark the section non-HVO when reusing a PMD mapping so its state matches
+>the actual vmemmap layout and core ZONE_DEVICE code initializes all real
+>struct pages.
+>
+>The Fixes target predates the section-based vmemmap optimization
+>infrastructure, so this patch cannot be applied directly to some older
+>kernels. Older kernels instead need to pass the vmemmap bounds to a
+>range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
+>a PMD leaf overlaps the range. This reuses the existing mapping normally
+>and makes core ZONE_DEVICE code initialize all real tail entries.
+>
+>Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
+>Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
+>Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>Reported-by: Pavithra <pavrampu@linux.ibm.com>
+>Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
+>Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+>Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+>Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>---
 
-riscv: implement preemptible this_cpu void RMW operations
+Good catch1
 
-This commit wires the RISC-V this_cpu_{add,and,or}_{1,2,4,8} operations to
-the preemptible per-CPU AMO helpers instead of falling back to the generic
-implementations.
-
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-
-> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
-cpu.h
-> index d46a32c78c5dc..6d0a11b49563f 100644
-> --- a/arch/riscv/include/asm/percpu.h
-> +++ b/arch/riscv/include/asm/percpu.h
-
-[ ... ]
-
-> @@ -243,6 +260,27 @@ PERCPU_RW_OPS("lw", "sw", 32)
->  	_pcp_wrap(__percpu_write_64, pcp, (__force unsigned long)(val))
->  #endif
-> =20
-> +#define this_cpu_add_1(pcp, val)	_pcp_wrap(__percpu_add_amo_case_8, pcp,=
- val)
-> +#define this_cpu_add_2(pcp, val)	_pcp_wrap(__percpu_add_amo_case_16, pcp=
-, val)
-> +#define this_cpu_add_4(pcp, val)	_pcp_wrap(__percpu_add_amo_case_32, pcp=
-, val)
-> +#ifdef CONFIG_64BIT
-> +#define this_cpu_add_8(pcp, val)	_pcp_wrap(__percpu_add_amo_case_64, pcp=
-, val)
-> +#endif
-> +
-> +#define this_cpu_and_1(pcp, val)	_pcp_wrap(__percpu_and_amo_case_8, pcp,=
- val)
-> +#define this_cpu_and_2(pcp, val)	_pcp_wrap(__percpu_and_amo_case_16, pcp=
-, val)
-> +#define this_cpu_and_4(pcp, val)	_pcp_wrap(__percpu_and_amo_case_32, pcp=
-, val)
-> +#ifdef CONFIG_64BIT
-> +#define this_cpu_and_8(pcp, val)	_pcp_wrap(__percpu_and_amo_case_64, pcp=
-, val)
-> +#endif
-> +
-> +#define this_cpu_or_1(pcp, val)		_pcp_wrap(__percpu_or_amo_case_8, pcp, =
-val)
-> +#define this_cpu_or_2(pcp, val)		_pcp_wrap(__percpu_or_amo_case_16, pcp,=
- val)
-> +#define this_cpu_or_4(pcp, val)		_pcp_wrap(__percpu_or_amo_case_32, pcp,=
- val)
-> +#ifdef CONFIG_64BIT
-> +#define this_cpu_or_8(pcp, val)		_pcp_wrap(__percpu_or_amo_case_64, pcp,=
- val)
-> +#endif
-
-[Severity: Medium]
-Does placing pcpu_gprs at the end of struct thread_info cause split-line
-accesses and false sharing with task_struct on every this_cpu RMW?
-
-On RV64 SMP (L1_CACHE_BYTES =3D=3D 64 with CONFIG_THREAD_INFO_IN_TASK),
-pcpu_offset is at offset 40 (cache line 0), while pcpu_gprs follows a0,
-a1, and a2 at offset 72 (cache line 1).  Remotely accessed task_struct
-fields (__state, usage, on_cpu, wake_entry) share the rest of that line.
-
-Because these helpers read pcpu_offset and write pcpu_gprs twice on every
-call, hot paths like percpu_ref_get() now touch two cache lines of current
-and continuously dirty cache line 1, causing cross-CPU cacheline bouncing
-whenever another CPU wakes or takes a reference on the running task.
-
-Moving pcpu_gprs right after pcpu_offset (ahead of a0, a1, and a2) would
-keep both fields in cache line 0 and avoid false sharing with task_struct.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085859.4227=
-7-1-cuiyunhui@bytedance.com?part=3D5
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
